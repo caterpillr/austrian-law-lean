@@ -1194,24 +1194,24 @@ theorem keine_kompetenzluecke {A : Type} (bundesKompetenz : A → Bool) :
   rintro ⟨a, h1, h2⟩
   rcases BVG.Kompetenz.lueckenlos bundesKompetenz a with h | h <;> contradiction
 
-/-- **Frage:** Welche Beträge gelten im Juni 2026 je kWh qualifizierten Bahnstroms?
-    **Antwort:** 180 Millicent Satz und 640 Millicent Vergütungsbetrag. -/
+/-- **Frage:** Wie viel Vergütung steht für 10 000 kWh nicht selbst erzeugten, zum Normalsatz versteuerten Bahnstroms im Juni 2026 zu?
+    **Antwort:** 64 Euro (6 400 Cent), bei 0,0064 Euro je kWh. -/
 theorem steuerfrage_bahn1 :
-    AustrianLawLean.Stromabrechnung.bahn 2026 6 = some (180,640) := by decide +kernel
+    AustrianLawLean.Stromabrechnung.bahnVerguetungCent ⟨2026, 6⟩ 10000 = some 6400 := by decide +kernel
 
-/-- **Frage:** Welche Vergütung ergibt sich im Juni 2023?
-    **Antwort:** Bei 100 Millicent Satz ist die Vergütung null. -/
+/-- **Frage:** Gibt es für Bahnstrom aus dem Juni 2023 eine Antragsfrist auf Vergütung?
+    **Antwort:** Nein: Für Vorgänge von Mai 2022 bis Ende 2024 besteht kein Vergütungsanspruch (§ 7 Abs 12 ElAbgG). -/
 theorem steuerfrage_bahn2 :
-    AustrianLawLean.Stromabrechnung.bahn 2023 6 = some (100,0) := by decide +kernel
+    AustrianLawLean.Stromabrechnung.bahnAntragsende 2023 6 true = .keinVerguetungsanspruch := by decide +kernel
 /-- **Frage:** Wie hoch ist die gerundete Kommunalsteuer bei 1.095,17 Euro Monatsbasis 2026?
     **Antwort:** Ein Cent bei einem Betrieb in einer Gemeinde. -/
 theorem steuerfrage_steuerSelbstberechnung20261 :
-    AustrianLawLean.KommStG.Kommunalsteuer.steuerSelbstberechnung2026 109517 = 1 := by decide +kernel
+    AustrianLawLean.BAO.Lohnabgaben.steuerSelbstberechnet 2026 109517 = some 1 := by decide +kernel
 
 /-- **Frage:** Was ergibt sich einen Cent darunter?
     **Antwort:** Bei 1.095,16 Euro bleiben es null Cent. -/
 theorem steuerfrage_steuerSelbstberechnung20262 :
-    AustrianLawLean.KommStG.Kommunalsteuer.steuerSelbstberechnung2026 109516 = 0 := by decide +kernel
+    AustrianLawLean.BAO.Lohnabgaben.steuerSelbstberechnet 2026 109516 = some 0 := by decide +kernel
 /-- **Frage:** Darf ein am 29. Februar 2028 begonnenes Geschäftsjahr am 28. Februar 2029 enden?
     **Antwort:** Genau dieser Grenztag bleibt offen. -/
 theorem steuerfrage_zeitraum1 :
@@ -1233,14 +1233,14 @@ theorem steuerfrage_zurechnung2 :
     AustrianLawLean.UmgrStG.Zurechnung.zurechnung AustrianLawLean.AVG.Fristen.kalender2026 ⟨2026,3,1⟩ ⟨2026,1,1⟩ (some ⟨2026,2,1⟩)
       false false true .nichtGefordert = .ersatzstichtag := by decide +kernel
 /-- **Frage:** Genügt ein Onlinevertrag bei direkter Barzahlung für die Ausnahme?
-    **Antwort:** Nein, die unmittelbare Barzahlung schließt diesen Weg aus. -/
+    **Antwort:** Nein, § 6 BarUV nimmt diesen Fall nicht aus; ob eine andere Vorschrift ihn befreit, sagt § 6 nicht. -/
 theorem steuerfrage_onlineKassenausnahme1 :
-    AustrianLawLean.BAO.AufzeichnungenUndKasse.onlineKassenausnahme true true = false := by decide +kernel
+    AustrianLawLean.BAO.AufzeichnungenUndKasse.onlineKassenausnahme true true = .nichtGeregelt := by decide +kernel
 
-/-- **Frage:** Ist der qualifizierte Onlineumsatz ohne direkte Barzahlung begünstigt?
-    **Antwort:** Ja, hier geht es allein um die Registrierkasse. -/
+/-- **Frage:** Ist der qualifizierte Onlineumsatz ohne direkte Barzahlung von der Registrierkassenpflicht ausgenommen?
+    **Antwort:** Ja, § 6 BarUV nimmt ihn von der Registrierkassenpflicht aus; die Belegerteilung bleibt. -/
 theorem steuerfrage_onlineKassenausnahme2 :
-    AustrianLawLean.BAO.AufzeichnungenUndKasse.onlineKassenausnahme true false = true := by decide +kernel
+    AustrianLawLean.BAO.AufzeichnungenUndKasse.onlineKassenausnahme true false = .erfuellt := by decide +kernel
 /-- **Frage:** Welche Mindeststeuer ergibt ein volles Quartal einer gewöhnlichen AG 2026?
     **Antwort:** 875 Euro. -/
 theorem steuerfrage_viertel1 :
@@ -1280,21 +1280,23 @@ theorem steuerfrage_nachweis2 :
 /-- **Frage:** Ändert die Amtshandlung 2030 das Ende der Einhebungsverjährung?
     **Antwort:** Bei Fälligkeit 2024 und Festsetzungsende 2031 unterscheiden sich die Lesarten. -/
 theorem steuerfrage_konsens1 :
-    AustrianLawLean.Einhebungsvergleich.konsens 2024 [2030] 2031 = none := by decide +kernel
+    AustrianLawLean.BAO.ErhebungUndNachweise.konsens 2024 [2030] 2031 = none := by decide +kernel
 
 /-- **Frage:** Wo liegt das Ende im selben Jahresmodell ohne Unterbrechung?
     **Antwort:** Beide Lesarten ergeben 2031. -/
 theorem steuerfrage_konsens2 :
-    AustrianLawLean.Einhebungsvergleich.konsens 2024 [] 2031 = some 2031 := by decide +kernel
-/-- **Frage:** Entsteht im laufenden Modell bei null Werbeabgabe ein Zahlungstermin?
-    **Antwort:** Für den Nullfall wird kein Termin ausgegeben. -/
+    AustrianLawLean.BAO.ErhebungUndNachweise.konsens 2024 [] 2031 = some 2031 := by decide +kernel
+/-- **Frage:** Entsteht bei null Entgelt im Oktober 2026 ein Zahlungstermin der Werbeabgabe?
+    **Antwort:** Nein, das Ergebnis lautet ‚kein Umsatz‘ und nennt keinen Termin. -/
 theorem steuerfrage_zahlung1 :
-    AustrianLawLean.Werbungstermine.zahlung .klassisch 2026 10 0 0 = .keinUmsatz := by decide +kernel
+    AustrianLawLean.BAO.Werbungstermine.zahlung AustrianLawLean.AVG.Fristen.kalender2026 ⟨2026, 2027⟩ .freigrenze .klassisch 2026 10 0 0 =
+      .keinUmsatz := by decide +kernel
 
-/-- **Frage:** Wie behandelt das Modell einen Monat 13?
-    **Antwort:** Es weist die Eingabe zurück. -/
+/-- **Frage:** Wie behandelt das Modell bei der Werbeabgabe einen Monat 13?
+    **Antwort:** Es weist die Eingabe als ungültig zurück. -/
 theorem steuerfrage_zahlung2 :
-    AustrianLawLean.Werbungstermine.zahlung .klassisch 2026 13 0 1 = .ungueltig := by decide +kernel
+    AustrianLawLean.BAO.Werbungstermine.zahlung AustrianLawLean.AVG.Fristen.kalender2026 ⟨2026, 2027⟩ .freigrenze .klassisch 2026 13 0 1 =
+      .ungueltig := by decide +kernel
 /-- **Frage:** Was wird im Zweifel bei drei verkauften Einheiten zuerst verbraucht?
     **Antwort:** Zwei pauschale Einheiten vor einer aus dem Durchschnittspool. -/
 theorem steuerfrage_imZweifel1 :
@@ -1357,7 +1359,7 @@ theorem praxis_Zahlungsfolgen :
 /-- **Frage:** Ist eine Bundesabgabe von 499,94 Euro im Modell zuschlagsfähig?
     **Antwort:** Nein, der Höchstbetrag bleibt nach Rundung unter 50 Euro. -/
 theorem praxis_Zahlungsfolgen_grenze :
-    AustrianLawLean.BAO.Zahlungsfolgen.zuschlag true (some false) 49994 = .ausgeschlossen := by decide +kernel
+    AustrianLawLean.BAO.Zahlungsfolgen.zuschlag .bund true (some false) 49994 = .ausgeschlossen := by decide +kernel
 /-- **Frage:** Reicht bei 55.000 Euro maßgeblichem Vorjahresumsatz eine um einen Cent zu niedrige Vorauszahlung für den Entfall?
     **Antwort:** Nein. Der geschuldete Betrag muss im geprüften Fall bis zur Fälligkeit vollständig entrichtet sein. -/
 theorem praxis_Meldepflicht :
