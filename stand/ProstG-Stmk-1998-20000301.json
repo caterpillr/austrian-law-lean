@@ -1,0 +1,104 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000301",
+  "indizes": [
+    "4005 Sittlichkeitspolizei"
+  ],
+  "normen": [
+    {
+      "kurz": "ProstG Stmk 1998",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000301",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40033176",
+      "hash": "sha256:fea37c8b3b9d3a76786524f0bf4bfd96412df49651167907646f6bc6760457b4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StmkProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "ProstG Stmk 1998",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000301",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LST40004763",
+      "hash": "sha256:ddb1712b906137604c7dbd39dd78ec41a864b211f4c2a63e736b2d1b1ce9c4df",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StmkProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "ProstG Stmk 1998",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000301",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LST40004764",
+      "hash": "sha256:a621edbaf6b78a8858f8bca98cb4514d84e68be80ff92ed695712f95b932ab72",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StmkProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "ProstG Stmk 1998",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000301",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LST40033178",
+      "hash": "sha256:59ca55eb4cf32506cb0d13c323db905b61dfbf95ed04e78b30af0a99c2679608",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StmkProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "ProstG Stmk 1998",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000301",
+      "art": "§",
+      "nummer": "11a",
+      "dokumentnummer": "LST40004768",
+      "hash": "sha256:bf7e89a71b2a9fd15b7ea95565ea7d6284424ec1bae6405bdca0da1958c08b2b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StmkProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "ProstG Stmk 1998",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000301",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LST40033179",
+      "hash": "sha256:43e54df406f8ae6fb7faa5321fccd9a2edb81cb80203686dd3b97bde3de4f0ce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StmkProstG/Querschnitt.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "ProstG Stmk 1998 §10",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/StmkProstG/Querschnitt.lean"
+      ],
+      "notiz": "LVwG Steiermark 30.33-547/2024, 2.5.2024, ECLI:AT:LVWGST:2024:LVwG.30.33.547.2024"
+    }
+  ]
+}

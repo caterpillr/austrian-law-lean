@@ -1,0 +1,149 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000126",
+  "indizes": [
+    "27 Bundespolizei und Bundesgendarmerie"
+  ],
+  "normen": [
+    {
+      "kurz": "K-PRG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000126",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40008307",
+      "hash": "sha256:46c4a62f2773157a580cd5e30e913c0cba3322eea08df63b12c6070104a8e59b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/KtnProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "K-PRG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000126",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40008308",
+      "hash": "sha256:7c8455cc21e8c2c971d9a2fdd0e30351afc6d0c8a7cccc8aa5b26f604f0d4d9a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/KtnProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "K-PRG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000126",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT40009546",
+      "hash": "sha256:3c8554fd21b90158a976f8430ba973a0d3882666de6f6094b406d4c8e7739707",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/KtnProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "K-PRG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000126",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40009547",
+      "hash": "sha256:88cb821a732fa3320fdcd112707253d834bd9febb94a9297663c7d9dce7c8245",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/KtnProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "K-PRG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000126",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LKT40008311",
+      "hash": "sha256:f8a393d135189c1bfb8b0cb1b21b8fc140980e492004361b0aa6795c4ac7a6d4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/KtnProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "K-PRG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000126",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT40008312",
+      "hash": "sha256:ca6a1f85748e3c487a581068fc7aa71714fc2d9abb910e106b2eb5adc8dec73b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/KtnProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "K-PRG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000126",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LKT40008313",
+      "hash": "sha256:c04b826ae4bd68efa077db76b00fb7b132d6dbb7605deab74353ff6a1baeed43",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/KtnProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "K-PRG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000126",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LKT40009548",
+      "hash": "sha256:6ada00c62258e6ce5124ad062c4ef5e8a7d97379b97796e9c69d09b2e5263ea0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/KtnProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "K-PRG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000126",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LKT40009550",
+      "hash": "sha256:a5844e41069715b13499c8cad10341048072bea8f5aedbea37c39761538d5607",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/KtnProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "K-PRG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000126",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LKT12001598",
+      "hash": "sha256:5499f2c2ab2707f2d0f6f044dcfa56c13f8671338e1cd34b5ea10f7cab95af8e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/KtnProstG/Querschnitt.lean"
+      ]
+    }
+  ]
+}

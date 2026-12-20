@@ -1311,6 +1311,7 @@ import AustrianLawLean.Fragen.LandarbeitsG
 import AustrianLawLean.Fragen.Landesabgaben1
 import AustrianLawLean.Fragen.Landesabgaben2
 import AustrianLawLean.Fragen.Landespolizeistrafrecht
+import AustrianLawLean.Fragen.LandesProstitution
 import AustrianLawLean.Fragen.Landesumlagen
 import AustrianLawLean.Fragen.LandesVeranstaltungen
 import AustrianLawLean.Fragen.Landesverfassungen
@@ -1387,6 +1388,7 @@ import AustrianLawLean.Fragen.Studentenheim
 import AustrianLawLean.Fragen.Studium
 import AustrianLawLean.Fragen.Stufenbau
 import AustrianLawLean.Fragen.Suchtmittel
+import AustrianLawLean.Fragen.Tanzschulen
 import AustrianLawLean.Fragen.Teilzeitnutzung
 import AustrianLawLean.Fragen.Telekom
 import AustrianLawLean.Fragen.Testament
@@ -1813,6 +1815,7 @@ import AustrianLawLean.KtnBuG.Ausschank
 import AustrianLawLean.KtnCPG.Bewilligung
 import AustrianLawLean.KtnFischG.Fischkarte
 import AustrianLawLean.KtnFwG.Dienstpflicht
+import AustrianLawLean.KtnProstG.Querschnitt
 import AustrianLawLean.KtnSHG.Anspruch
 import AustrianLawLean.KtnSHG.Lebensunterhalt
 import AustrianLawLean.KtnStrG.Bauabstand
@@ -1845,6 +1848,8 @@ import AustrianLawLean.LandesAbg.WindkraftAllaussagen
 import AustrianLawLean.LandesAbg.Wohnsitzabgaben
 import AustrianLawLean.Landespolizeistrafrecht.Rahmen
 import AustrianLawLean.Landespolizeistrafrecht.Vergleich
+import AustrianLawLean.LandesProstitution
+import AustrianLawLean.LandesProstitution.Gemeinsam
 import AustrianLawLean.Landesverfassung.Aufloesung
 import AustrianLawLean.Landesverfassung.Organe
 import AustrianLawLean.Landesverfassung.Tabelle
@@ -1969,6 +1974,7 @@ import AustrianLawLean.NOeKGG.Anschluss
 import AustrianLawLean.NOeKGG.Besuch
 import AustrianLawLean.NOeKGG.Pflichtjahr
 import AustrianLawLean.NOeKGG.Strafe
+import AustrianLawLean.NOeProstG.Querschnitt
 import AustrianLawLean.NOeSHAG.Ersatz
 import AustrianLawLean.NOeVAG.Anzeige
 import AustrianLawLean.NoVAG.Abgabe
@@ -1996,6 +2002,7 @@ import AustrianLawLean.OoeLBG.Fristen
 import AustrianLawLean.OoePolStG.Strafrahmen
 import AustrianLawLean.OoeSHG.Anspruch
 import AustrianLawLean.OoeStrG.Bauabstand
+import AustrianLawLean.OoeTanzG.Bewilligung
 import AustrianLawLean.OoeWBFG.Foerderungswerber
 import AustrianLawLean.ORFBeitrG.Befreiung
 import AustrianLawLean.ORFBeitrG.Beitragspflicht
@@ -2303,7 +2310,9 @@ import AustrianLawLean.StmkFwG.Dienstpflicht
 import AustrianLawLean.StmkJagdG.Jagdkarte
 import AustrianLawLean.StmkLBG.Angehoerige
 import AustrianLawLean.StmkLBG.Fristen
+import AustrianLawLean.StmkProstG.Querschnitt
 import AustrianLawLean.StmkStrG.Bauabstand
+import AustrianLawLean.StmkTanzG.Bewilligung
 import AustrianLawLean.StmkVAG.Anzeige
 import AustrianLawLean.StmkWFG.Foerderungswerber
 import AustrianLawLean.StPO.AbbrechungErmittlungsverfahren
@@ -2422,6 +2431,7 @@ import AustrianLawLean.StVWien.Minderheitenrechte
 import AustrianLawLean.TabMG.Handelsspanne
 import AustrianLawLean.TabStG.Steuer
 import AustrianLawLean.TabStG.Steuerschuld
+import AustrianLawLean.Tanzschulen.Gemeinsam
 import AustrianLawLean.TBO.Querschnitt
 import AustrianLawLean.TEG.Todeszeitpunkt
 import AustrianLawLean.TEG.Verfahren
@@ -2854,6 +2864,8 @@ import AustrianLawLean.WrKGG.Betrieb
 import AustrianLawLean.WrKGG.Gruppen
 import AustrianLawLean.WrKGG.Personal
 import AustrianLawLean.WrParkG.Parkometer
+import AustrianLawLean.WrProstG.Querschnitt
+import AustrianLawLean.WrTanzG.Bewilligung
 import AustrianLawLean.WrTHG.Hundefuehrschein
 import AustrianLawLean.WrTHG.Leinenpflicht
 import AustrianLawLean.WrTHG.Strafen
