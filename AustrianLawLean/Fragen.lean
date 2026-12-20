@@ -17,6 +17,7 @@ import AustrianLawLean.EStG.Fahrzeugabgrenzung
 import AustrianLawLean.BAO.Zahlungsfolgen
 import AustrianLawLean.UStG.Meldepflicht
 import AustrianLawLean.UStG.Rechnungsbetraege
+import AustrianLawLean.EStG.BetrieblicheMeldung
 import AustrianLawLean.Altersgrenzen
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.MRG.Mietvertrag
@@ -1361,5 +1362,14 @@ theorem praxis_Rechnungsbetraege :
     **Antwort:** Ja, für diese einzelne Position. -/
 theorem praxis_Rechnungsbetraege_grenze :
     AustrianLawLean.UStG.Rechnungsbetraege.passend [(.normal,10003)] (.gesamt false false false 2001) true true = true := by decide +kernel
+/-- **Frage:** Kann eine geringe Lizenzgebühr ab 2026 allein wegen der Höhe von der Mitteilung ausgenommen werden?
+    **Antwort:** Nein. Die Ausnahme erfasst nur die Ziffern 1 bis 8. -/
+theorem praxis_BetrieblicheMeldung :
+    AustrianLawLean.EStG.BetrieblicheMeldung.honorar 2026 true [(.lizenz99a,1)] .lizenz99a = .melden := by decide +kernel
+
+/-- **Frage:** Gilt der bisherige Pauschalbetrag bei einem 2027 begonnenen Wirtschaftsjahr weiter?
+    **Antwort:** Der Modellzweig verweist auf die gesonderte Mobiliarprüfung. -/
+theorem praxis_BetrieblicheMeldung_grenze :
+    AustrianLawLean.EStG.BetrieblicheMeldung.wohnung 2027 12 0 false = .nurMobiliarPruefen := by decide +kernel
 
 end AustrianLawLean.Fragen

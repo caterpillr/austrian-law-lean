@@ -58,6 +58,7 @@
       "dateien": [
         "AustrianLawLean/ARG/Feiertage.lean",
         "AustrianLawLean/BAO/Zahlungsfolgen.lean",
+        "AustrianLawLean/EStG/BetrieblicheMeldung.lean",
         "AustrianLawLean/Faelle/Adventsgeschaeft.lean",
         "AustrianLawLean/Faelle/UrlaubUeberstunden.lean",
         "AustrianLawLean/OeZG/Offenhaltezeiten.lean",

@@ -444,3 +444,6 @@ Semantisches Review nach `.agents/skills/semantische-pruefung/SKILL.md` mit Abla
 ## Steuerrecht – weitere Modellgrenzen
 
 - [ ] Gemischte Sätze und Fremdwährungsbelege (`AustrianLawLean/UStG/Rechnungsbetraege.lean`). Rundung je Position und je Gruppe sind getrennte Modellannahmen. Bei Teilanzahlungen ist jeder zeitlich getrennte Teilbetrag mit eigenem Datum zu prüfen. Beim festen Ausweis ist die Centregel ausdrücklich vorzugeben. Externe Kurse werden nicht aus dem Gesetz abgeleitet. Bezug zu #1183. Art 91 MwStSystRL gibt den Bezug zum Steueranspruch vor. Die Rundungsvarianten bleiben ausdrücklich Modellannahmen. Bei Yen eine Untereinheit je Haupteinheit angeben, bei Eurocent hundert.
+## Steuerrecht – weitere Modellgrenzen
+
+- [ ] Arbeitsplatz und Mitteilungen nach § 109a (`AustrianLawLean/EStG/BetrieblicheMeldung.lean`). Die Fassung des § 4 vom 30. Juni 2026 (NOR40274822) ist wegen § 124b Z 495 einzubeziehen. § 1 der Verordnung im Vergleich mit NOR40274882. Bei gemischten Lizenz- und sonstigen Leistungen bleibt die Reichweite der Ausnahme offen. § 33 ist nur Bezugspunkt für den Grenzbetrag. Keine Tarifberechnung. Ab 2027 muss je Möbelaufwand die bereits erfolgte Berücksichtigung im Arbeitszimmer geprüft werden. Der Raum allein entscheidet darüber nicht.
