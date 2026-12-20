@@ -9,19 +9,26 @@ import AustrianLawLean.KlGG.Pachtzins
 einzelnen Daten (`rueckforderung_fristen_vergleich`, dort ausdrücklich ‚nicht allgemein bewiesen‘). Dieses Modul beweist den Vergleich für **jede**
 Leistung ab dem Jahr 2000, **jeden** Stichtag, **jede** Regel zum Fristende und **jeden** Kalender (auch bei offener Notifikation des Karfreitags).
 
-* Ist die Ablöse noch rückforderbar (`ja`), dann auch der Pachtzins aus derselben Leistung (`abloese_ja_pachtzins_ja`).
+* Ist die Ablöse noch rückforderbar (`ja`), dann auch der Pachtzins ab demselben Leistungsdatum (`abloese_ja_pachtzins_ja`).
 * Ist der Pachtzins verfristet (`nein`), dann auch die Ablöse (`pachtzins_nein_abloese_nein`).
 * Die Umkehrung gilt nicht (`pachtzins_ja_nicht_abloese_ja`, `rueckforderung_fristen_vergleich` im Grundmodul): Die Fristen sind verschieden lang.
 
+Voraussetzungen: ein gültiges Datum und `2000 ≤ jahr` sind Voraussetzungen des Hilfssatzes `Grundlagen.Datum.plusMonate_mono_monate`, keine
+Rechtsfrage. Der Beweis hängt daran, dass beide Fristen dieselbe Beginnregel haben (Leistung plus Jahre); eine andere Lesart des Fristbeginns
+trägt den Satz nicht automatisch. Die Sätze sind Aussagen über die Fristen (Ende ab demselben Datum), nicht über einen gemeinsamen Anspruch:
+Ablöse (§ 11 Abs 5) und Pachtzins (§ 5 Abs 4, § 11 Abs 6) sind verschiedene Ansprüche. Ohne Hemmung (§ 5 Abs 4 Satz 2, § 11 Abs 6 Satz 2, nicht
+modelliert): Ein `nein` beim Pachtzins heißt im Modell ‚nach Fristablauf ohne Hemmung‘. Offene Ausgänge (`offen`) behaupten die Hauptsätze nicht;
+`abloese_offen_pachtzins_nicht_nein` und `pachtzins_offen_abloese_nicht_ja` halten fest, was aus ihnen folgt. Rechtsprechung: keine eigene (siehe Grundmodul).
+
 Die Fassung des Gesetzes und die Lesart des Fristbeginns (Leistung plus Jahre mit Klemmregel, Lesart § 902 ABGB) übernimmt das
 Grundmodul unverändert; hier entsteht keine neue Lesart.
-
--- Modultabelle: § 11 Abs 5 Satz 2, § 5 Abs 4 Satz 1, § 11 Abs 6 Satz 1 KlGG, Allaussagen über beide Rückforderungsfristen | `abloese_ja_pachtzins_ja`, `pachtzins_nein_abloese_nein`
 
 ## Nicht modelliert
 
 * Hemmung und andere Rechtsfolgen der Rückforderung (siehe Grundmodul); keine neuen Gesetzesstellen.
 -/
+
+-- Modultabelle: § 11 Abs 5 Satz 2, § 5 Abs 4 Satz 1, § 11 Abs 6 Satz 1 KlGG, Allaussagen über beide Rückforderungsfristen | `abloese_ja_pachtzins_ja`, `pachtzins_nein_abloese_nein`
 
 namespace AustrianLawLean.KlGG.Pachtzins
 
@@ -51,7 +58,7 @@ theorem ende_jahre_mono (r : Fristende.Regel) (k : Fristende.Fristkalender) (lei
 
 /-- **Ablöse rückforderbar, dann auch der Pachtzins** (§ 11 Abs 5 Satz 2 gegen § 5 Abs 4 Satz 1 KlGG; Lesart des Fristbeginns wie im Grundmodul):
     Für jede gültige Leistung ab 2000, jeden Stichtag, jede Regel und jeden Kalender gilt: Ist die Rückforderung der Ablöse am Stichtag
-    in der Frist (`ja`), dann ist es die des überhöhten Pachtzinses aus derselben Leistung auch. -/
+    in der Frist (`ja`), dann ist es die des überhöhten Pachtzinses auch, wenn beide Fristen ab demselben Leistungsdatum gerechnet werden (Aussage über die Fristen, nicht über einen gemeinsamen Anspruch). -/
 theorem abloese_ja_pachtzins_ja (r : Fristende.Regel) (k : Fristende.Fristkalender) (leistung stichtag : Datum)
     (hg : leistung.gueltig = true) (h2000 : 2000 ≤ leistung.jahr)
     (h : abloeseRueckforderbar r k leistung stichtag = .ja) :
@@ -61,7 +68,7 @@ theorem abloese_ja_pachtzins_ja (r : Fristende.Regel) (k : Fristende.Fristkalend
   exact Fristende.rechtzeitig_ja_wenn_le_frueh (r.ende k (Datum.plusJahre leistung 3).toTag) stichtag.toTag (Nat.le_trans h1 h2)
 
 /-- **Pachtzins verfristet, dann auch die Ablöse** (Gegenstück zu `abloese_ja_pachtzins_ja`, ebenfalls für jede Leistung ab 2000, jeden Stichtag, jede Regel
-    und jeden Kalender): Ist die Rückforderung des überhöhten Pachtzinses verfristet (`nein`), dann die der Ablöse auch. -/
+    und jeden Kalender): Ist die Rückforderung des überhöhten Pachtzinses verfristet (`nein`), dann die der Ablöse auch. Im Modell ohne Hemmung (§ 5 Abs 4 Satz 2, § 11 Abs 6 Satz 2 sind nicht modelliert): Bei anhängigem Verfahren ist das `nein` des Pachtzinses nicht ‚verfristet‘. -/
 theorem pachtzins_nein_abloese_nein (r : Fristende.Regel) (k : Fristende.Fristkalender) (leistung stichtag : Datum)
     (hg : leistung.gueltig = true) (h2000 : 2000 ≤ leistung.jahr)
     (h : pachtzinsRueckforderbar r k leistung stichtag = .nein) :
@@ -70,6 +77,26 @@ theorem pachtzins_nein_abloese_nein (r : Fristende.Regel) (k : Fristende.Fristka
   have h2 := (ende_jahre_mono r k leistung hg h2000).2
   exact Fristende.rechtzeitig_nein_wenn_spaet_lt (r.ende k (Datum.plusJahre leistung 1).toTag) stichtag.toTag
     (Fristende.ende_frueh_le_spaet r k _) (Nat.lt_of_le_of_lt h2 h1)
+
+/-- Offener Ausgang: Ist die Ablöse `offen`, ist der Pachtzins nicht `nein` (ohne Hemmung, ab demselben Leistungsdatum). -/
+theorem abloese_offen_pachtzins_nicht_nein (r : Fristende.Regel) (k : Fristende.Fristkalender) (leistung stichtag : Datum)
+    (hg : leistung.gueltig = true) (h2000 : 2000 ≤ leistung.jahr)
+    (h : abloeseRueckforderbar r k leistung stichtag = .offen) :
+    pachtzinsRueckforderbar r k leistung stichtag ≠ .nein := by
+  intro h3
+  have := pachtzins_nein_abloese_nein r k leistung stichtag hg h2000 h3
+  rw [h] at this
+  exact Wertung.noConfusion this
+
+/-- Offener Ausgang: Ist der Pachtzins `offen`, ist die Ablöse nicht `ja` (ab demselben Leistungsdatum). -/
+theorem pachtzins_offen_abloese_nicht_ja (r : Fristende.Regel) (k : Fristende.Fristkalender) (leistung stichtag : Datum)
+    (hg : leistung.gueltig = true) (h2000 : 2000 ≤ leistung.jahr)
+    (h : pachtzinsRueckforderbar r k leistung stichtag = .offen) :
+    abloeseRueckforderbar r k leistung stichtag ≠ .ja := by
+  intro h1
+  have := abloese_ja_pachtzins_ja r k leistung stichtag hg h2000 h1
+  rw [h] at this
+  exact Wertung.noConfusion this
 
 /-- Beispiel zu `abloese_ja_pachtzins_ja` und `pachtzins_nein_abloese_nein`: Leistung am 10. Mai 2027, Stichtag 10. Mai 2028 (Ablöse `ja`, damit Pachtzins `ja`); Stichtag 11. Mai 2030 (Pachtzins `nein`, damit Ablöse `nein`). -/
 example :

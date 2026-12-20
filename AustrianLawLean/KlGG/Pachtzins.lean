@@ -240,7 +240,7 @@ theorem rueckforderung_schalttag :
     abloeseRueckforderbar .zivilrecht beispielKalender ⟨2028, 2, 29⟩ ⟨2029, 3, 1⟩ = .nein := by
   decide
 
-/-- Vergleich der beiden Fristen an Beispielen (nicht allgemein bewiesen): Am 10. Mai 2028 ist beides noch rückforderbar,
+/-- Vergleich der beiden Fristen an Beispielen (der Allsatz steht in `KlGG.Pachtzins.abloese_ja_pachtzins_ja` und `KlGG.Pachtzins.pachtzins_nein_abloese_nein`, Modul `KlGG/PachtzinsAllaussagen`): Am 10. Mai 2028 ist beides noch rückforderbar,
     am 10. Mai 2029 nur noch der überhöhte Pachtzins (drei Jahre), nicht mehr die Ablöse (ein Jahr). -/
 theorem rueckforderung_fristen_vergleich :
     abloeseRueckforderbar .zivilrecht beispielKalender ⟨2027, 5, 10⟩ ⟨2028, 5, 10⟩ = .ja ∧
