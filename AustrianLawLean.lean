@@ -1708,6 +1708,7 @@ import AustrianLawLean.JournG.Veraeusserung
 import AustrianLawLean.Jugendschutz
 import AustrianLawLean.Jugendschutz.Allaussagen
 import AustrianLawLean.Jugendschutz.Ausgehzeiten
+import AustrianLawLean.Jugendschutz.AusgehzeitenGrenzlesart
 import AustrianLawLean.KAKuG.Aufnahme
 import AustrianLawLean.KAKuG.Kostenbeitrag
 import AustrianLawLean.KAKuG.Krankengeschichte
