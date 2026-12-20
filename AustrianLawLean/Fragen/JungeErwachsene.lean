@@ -1,11 +1,10 @@
 import AustrianLawLean.WKJHG.JungeErwachsene
-import AustrianLawLean.OoeKJHG.JungeErwachsene
 import AustrianLawLean.KKJHG.JungeErwachsene
 
 /-!
-# Fragen: Hilfen für junge Erwachsene (Wien, Oberösterreich, Kärnten)
+# Fragen: Hilfen für junge Erwachsene (Wien, Kärnten)
 
-Beispielfragen an die Module `WKJHG/JungeErwachsene`, `OoeKJHG/JungeErwachsene` und `KKJHG/JungeErwachsene`. Die Antworten
+Beispielfragen an die Module `WKJHG/JungeErwachsene` und `KKJHG/JungeErwachsene`. Die Antworten
 gelten im Modell (siehe Dateikopf der Module): Eine Wertung wie „dringend notwendig“ ist nur dort als „ja“ eingesetzt, wo der
 Fragetext das sagt. Keine Rechtsauskunft. Siehe README.
 -/
@@ -36,18 +35,6 @@ theorem frage_wien_21_nein :
       = Wertung.Wertung.nein := by
   decide
 
-/-- **Frage:** Ich bin in Linz 19 Jahre alt und hatte an meinem 18. Geburtstag noch Erziehungshilfe. Ich stimme zu, die
-Hilfe ist zur Verselbständigung notwendig und solange nötig, wie es meine Lebenssituation verlangt, aber wir haben keine schriftliche Vereinbarung mit der Bezirksverwaltungsbehörde abgeschlossen.
-Bekomme ich Hilfe?
-**Antwort:** Offen. § 48 Abs 2 Oö. KJHG 2014 sagt, die Vereinbarung sei „abzuschließen“, aber nicht, dass die Hilfe ohne sie ausgeschlossen ist;
-das Modell gibt „offen“ (nie „ja“), solange die Vereinbarung fehlt (gilt für die befristete Fassung bis 31. Dezember 2028). -/
-theorem frage_linz_ohne_vereinbarung_offen :
-    OoeKJHG.JungeErwachsene.hilfeMoeglich
-      { alter := 19, erziehungshilfeBei18 := true, zustimmung := true, schriftlicheVereinbarung := false,
-        verselbstaendigungNotwendig := Wertung.Wertung.ja, weiterNotwendig := Wertung.Wertung.ja }
-      = Wertung.Wertung.offen := by
-  decide
-
 /-- **Frage:** Ich bin in Klagenfurt 19 Jahre alt, hatte an meinem 18. Geburtstag noch Erziehungshilfe und stimme zu. Das
 Jugendamt hält die Hilfe für dringend notwendig und solange nötig, wie es meine Lebenssituation verlangt. Muss es eine
 schriftliche Vereinbarung geben, und bekomme ich Hilfe?
@@ -58,20 +45,6 @@ theorem frage_klagenfurt_nach_paragraph_48_ja :
       { alter := 19, erziehungshilfeBei18 := true, zustimmung := true,
         dringendNotwendig := Wertung.Wertung.ja, weiterNotwendig := Wertung.Wertung.ja }
       = Wertung.Wertung.ja := by
-  decide
-
-/-- **Frage:** Könnte in Linz eine Hilfe ohne Vereinbarung gewährt werden, wenn dieselbe Person in Wien die Hilfe bekäme?
-**Antwort:** Offen. Mit denselben Tatsachen gibt das Modell für Wien (§ 33, der keine Vereinbarung nennt) „ja“ und für Linz „offen“
-(§ 48 Abs 2 nennt sie). Ob Wien die Vereinbarung über § 31 verlangt, ist nicht modelliert. -/
-theorem frage_linz_gegen_wien_im_modell :
-    WKJHG.JungeErwachsene.hilfeMoeglich
-      { alter := 19, erziehungshilfeBei18 := true, zustimmung := true,
-        dringendNotwendig := Wertung.Wertung.ja, weiterNotwendig := Wertung.Wertung.ja }
-      = Wertung.Wertung.ja ∧
-    OoeKJHG.JungeErwachsene.hilfeMoeglich
-      { alter := 19, erziehungshilfeBei18 := true, zustimmung := true, schriftlicheVereinbarung := false,
-        verselbstaendigungNotwendig := Wertung.Wertung.ja, weiterNotwendig := Wertung.Wertung.ja }
-      = Wertung.Wertung.offen := by
   decide
 
 /-- **Frage:** Ich bin in Wien 19 Jahre alt, hatte an meinem 18. Geburtstag noch Erziehungshilfe und stimme zu. Das Jugendamt hält die Hilfe für

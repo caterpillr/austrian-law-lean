@@ -38,9 +38,9 @@ und liefert für Kärnten nichts Gesondertes). Keine Rechtsprechung zu § 48 im 
 
 ## Befunde
 
-* **Gleiche Altersgrenze wie in Wien und Oberösterreich**: Ab Vollendung des 21. Lebensjahres ist die Hilfe „nein“, egal wie
+* **Gleiche Altersgrenze wie in Wien**: Ab Vollendung des 21. Lebensjahres ist die Hilfe „nein“, egal wie
   die Wertungen ausfallen (`keine_hilfe_ab_21`).
-* **§ 48 nennt keine schriftliche Vereinbarung** (anders als § 48 Abs 2 Oö. KJHG): Das Modell kennt in Kärnten kein Vereinbarungsfeld.
+* **§ 48 nennt keine schriftliche Vereinbarung**: Das Modell kennt in Kärnten kein Vereinbarungsfeld.
   Abs 3 erklärt aber „die Bestimmungen dieses Gesetzes“ für anwendbar (anstelle der Worte „Kinder oder Jugendliche“ tritt „junger Erwachsener“);
   ob eine andere Bestimmung eine Vereinbarung oder einen Hilfeplan verlangt, ist nicht gelesen und nicht modelliert. Das Beispiel `beispiel_alle_ja`
   zeigt nur, was § 48 allein ergibt.
