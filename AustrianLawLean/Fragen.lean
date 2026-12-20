@@ -1217,19 +1217,21 @@ theorem steuerfrage_steuerSelbstberechnung20262 :
 theorem steuerfrage_zeitraum1 :
     AustrianLawLean.UGB.Jahresabschluss.zeitraum ⟨2028,2,29⟩ ⟨2029,2,28⟩ = .grenzfall := by decide +kernel
 
-/-- **Frage:** Kann ein Geschäftsjahr zehn Jahre umfassen?
-    **Antwort:** Das überschreitet die modellierte Höchstdauer auch vor dem Jahr 2000. -/
+/-- **Frage:** Ist ein Geschäftsjahr vom 1. Jänner 1990 bis 31. Dezember 1999 zulässig?
+    **Antwort:** Nein, es überschreitet zwölf Monate; das Modell rechnet die Dauer auch vor dem Jahr 2000 (Zahlenbeispiel, kein Allsatz). -/
 theorem steuerfrage_zeitraum2 :
     AustrianLawLean.UGB.Jahresabschluss.zeitraum ⟨1990,1,1⟩ ⟨1999,12,31⟩ = .zuLang := by decide +kernel
-/-- **Frage:** Reicht eine rechtzeitige Meldung ohne geklärte Zurechnung am Ersatzstichtag?
-    **Antwort:** Das Ergebnis bleibt offen. -/
+/-- **Frage:** Reicht eine rechtzeitige Meldung für den Ersatzstichtag, wenn man verlangt, dass das Vermögen auch am Ersatzstichtag zuzurechnen war, und das offen ist?
+    **Antwort:** Offen: Nach dieser Lesart hängt der Ersatzstichtag an der Zurechnung am Ersatzstichtag; der Wortlaut von Satz 3 verlangt sie nicht. -/
 theorem steuerfrage_zurechnung1 :
-    AustrianLawLean.Zurechnung.zurechnung ⟨2026,1,1⟩ (some ⟨2026,2,1⟩) false false true none = none := by decide +kernel
+    AustrianLawLean.UmgrStG.Zurechnung.zurechnung AustrianLawLean.AVG.Fristen.kalender2026 ⟨2026,3,1⟩ ⟨2026,1,1⟩ (some ⟨2026,2,1⟩)
+      false false true (.gefordert .offen) = .ersatzstichtagOffen := by decide +kernel
 
-/-- **Frage:** Was ergibt die bestätigte Ersatzzurechnung bei sonst erfüllten Voraussetzungen?
-    **Antwort:** Für diese Eingaben gilt der Ersatzstichtag. -/
+/-- **Frage:** Was ergibt dieselbe Meldung nach dem Wortlaut von Satz 3, ohne die Zurechnung am Ersatzstichtag zu verlangen?
+    **Antwort:** Der Tag des Vertragsabschlusses gilt als Einbringungsstichtag. -/
 theorem steuerfrage_zurechnung2 :
-    AustrianLawLean.Zurechnung.zurechnung ⟨2026,1,1⟩ (some ⟨2026,2,1⟩) false false true (some true) = some .ersatzstichtag := by decide +kernel
+    AustrianLawLean.UmgrStG.Zurechnung.zurechnung AustrianLawLean.AVG.Fristen.kalender2026 ⟨2026,3,1⟩ ⟨2026,1,1⟩ (some ⟨2026,2,1⟩)
+      false false true .nichtGefordert = .ersatzstichtag := by decide +kernel
 /-- **Frage:** Genügt ein Onlinevertrag bei direkter Barzahlung für die Ausnahme?
     **Antwort:** Nein, die unmittelbare Barzahlung schließt diesen Weg aus. -/
 theorem steuerfrage_onlineKassenausnahme1 :
@@ -1242,12 +1244,14 @@ theorem steuerfrage_onlineKassenausnahme2 :
 /-- **Frage:** Welche Mindeststeuer ergibt ein volles Quartal einer gewöhnlichen AG 2026?
     **Antwort:** 875 Euro. -/
 theorem steuerfrage_viertel1 :
-    AustrianLawLean.KStG.KoerperschaftenUndGruppen.viertel .ag = 87500 := by decide +kernel
+    AustrianLawLean.KStG.KoerperschaftenUndGruppen.viertel .wieGmbH .ag = 87500 := by decide +kernel
 
-/-- **Frage:** Wie viel ergibt ein nicht volles Quartal im Mindeststeuermodell?
-    **Antwort:** Null Euro für dieses Quartal. -/
-theorem steuerfrage_viertel2 :
-    AustrianLawLean.KStG.KoerperschaftenUndGruppen.viertel .nichtVoll = 0 := by decide +kernel
+/-- **Frage:** Beginnt ein Wirtschaftsjahr am 1. Juli 2027, welche Körperschaftsteuer fällt bei 2 Millionen Euro Einkommen an?
+    **Antwort:** 460.000 Euro: Es gilt der Satz von 23 % auch über 1 Million Euro, weil die zweite Stufe erst für Wirtschaftsjahre gilt, die nach dem 31. Dezember 2027 beginnen. -/
+theorem steuerfrage_tarifWJ1 :
+    AustrianLawLean.KStG.Koerperschaftsteuer.tarifWJ ⟨2027, 7, 1⟩ 200000000 =
+      .steuer 46000000 := by decide +kernel
+
 /-- **Frage:** Wie hoch ist der pauschale Grundanteil bei 100.000 Einwohnern und elf Einheiten?
     **Antwort:** Bei anwendbarer Pauschale und 400 Euro je Quadratmeter sind es 30 Prozent. -/
 theorem steuerfrage_grundProzent1 :
@@ -1257,15 +1261,22 @@ theorem steuerfrage_grundProzent1 :
     **Antwort:** Bei sonst gleichen Voraussetzungen steigt der Ansatz auf 40 Prozent. -/
 theorem steuerfrage_grundProzent2 :
     AustrianLawLean.Grundanteil.grundProzent 100000 40000 10 = 40 := by decide +kernel
+
+/-- **Frage:** Welche Einwohnerzahl zählt für die erste Absetzung im Jahr 2026, wenn die letzte Volkszählung am 1. Jänner 2026 veröffentlicht wurde und die davor am 31. Dezember 2015?
+    **Antwort:** Die frühere (99.999): Es zählt das letzte Ergebnis, das vor dem Beginn des Kalenderjahres der ersten Absetzung veröffentlicht worden ist (§ 2 Abs 3 GrundanteilV). -/
+theorem steuerfrage_grundProzent3 :
+    AustrianLawLean.Grundanteil.massgebliche
+      [⟨⟨2015, 12, 31⟩, 99999⟩, ⟨⟨2026, 1, 1⟩, 120000⟩] 2026 = .zahl 99999 := by decide +kernel
+
 /-- **Frage:** Reicht eine Fahrtaufzeichnung ohne Zweck?
-    **Antwort:** Im geprüften Nachweisschema fehlt dann eine Angabe. -/
+    **Antwort:** Nein. Im geprüften Nachweisschema fehlt dann eine Pflichtangabe (§ 2 Abs 2 KmGV). -/
 theorem steuerfrage_nachweis1 :
-    AustrianLawLean.Kilometer.nachweis true true true true false true = false := by decide +kernel
+    AustrianLawLean.Kilometer.nachweis true true true true false .ja = .nein := by decide +kernel
 
 /-- **Frage:** Genügen alle Felder bei unzuverlässiger Aufzeichnung?
-    **Antwort:** Nein, die Verlässlichkeit ist gesondert vorausgesetzt. -/
+    **Antwort:** Nein. Die Verlässlichkeit ist gesondert vorausgesetzt (§ 2 Abs 1 KmGV). -/
 theorem steuerfrage_nachweis2 :
-    AustrianLawLean.Kilometer.nachweis true true true true true false = false := by decide +kernel
+    AustrianLawLean.Kilometer.nachweis true true true true true .nein = .nein := by decide +kernel
 /-- **Frage:** Ändert die Amtshandlung 2030 das Ende der Einhebungsverjährung?
     **Antwort:** Bei Fälligkeit 2024 und Festsetzungsende 2031 unterscheiden sich die Lesarten. -/
 theorem steuerfrage_konsens1 :
@@ -1287,12 +1298,12 @@ theorem steuerfrage_zahlung2 :
 /-- **Frage:** Was wird im Zweifel bei drei verkauften Einheiten zuerst verbraucht?
     **Antwort:** Zwei pauschale Einheiten vor einer aus dem Durchschnittspool. -/
 theorem steuerfrage_imZweifel1 :
-    AustrianLawLean.KryptoKosten.imZweifel ⟨3,135000⟩ 2 3 = some ⟨2,0,45000,⟨2,90000⟩⟩ := by decide +kernel
+    AustrianLawLean.KryptoKosten.imZweifel ⟨3,135000⟩ 2 3 = .aufteilung ⟨2,0,45000,⟨2,90000⟩⟩ := by decide +kernel
 
-/-- **Frage:** Wird eine Veräußerung ohne Menge ausgewertet?
-    **Antwort:** Nein, die Eingabe bleibt ohne Ergebnis. -/
+/-- **Frage:** Wird der Durchschnittspool angetastet, solange die pauschale Menge für die Veräußerung reicht?
+    **Antwort:** Nein. Bei einer Einheit aus zwei pauschalen Einheiten bleibt der Pool unverändert (§ 2 Abs 3 KryptowährungsVO). -/
 theorem steuerfrage_imZweifel2 :
-    AustrianLawLean.KryptoKosten.imZweifel ⟨3,135000⟩ 2 0 = none := by decide +kernel
+    AustrianLawLean.KryptoKosten.imZweifel ⟨3,135000⟩ 2 1 = .aufteilung ⟨1,1,0,⟨3,135000⟩⟩ := by decide +kernel
 /-- **Frage:** Gilt der neue Satz für den qualifizierten Umsatz bereits am 30. Juni 2026?
     **Antwort:** Im Beispiel bleibt es bei zehn Prozent. -/
 theorem steuerfrage_vorrang1 :
@@ -1329,15 +1340,15 @@ theorem praxis_Warenuebergang :
     **Antwort:** Nein, beide Gruppen bleiben jeweils unter der Schwelle; die Steuerschuld geht in keiner Gruppe über. -/
 theorem praxis_Warenuebergang_grenze :
     AustrianLawLean.UStG.Warenuebergang.gruppen AustrianLawLean.UStG.Warenuebergang.art199aEnde ⟨2026,12,20⟩ 300000 0 300000 0 = (some .nein, some .nein) := by decide +kernel
-/-- **Frage:** Reichen sechs zulässige Plätze samt Lenker für den Kleinbustest?
-    **Antwort:** Nein. Die Bauart muss mehr als sechs Personen zulassen. -/
+/-- **Frage:** Reichen sechs zulässige Plätze samt Lenker für den Kleinbustest, auch wenn das Äußere kastenwagenförmig ist?
+    **Antwort:** Nein. Die Bauart muss mehr als sechs Personen einschließlich des Lenkers zulassen (§ 5 Kfz-VO); der Kleinbus ist dann nicht ausgenommen. -/
 theorem praxis_Fahrzeugabgrenzung :
-    AustrianLawLean.EStG.Fahrzeugabgrenzung.bus true 6 = none := by decide +kernel
+    AustrianLawLean.EStG.Fahrzeugabgrenzung.bus .ja 6 = .verfehlt := by decide +kernel
 
-/-- **Frage:** Genügen sieben Plätze ohne die erforderliche Bauform?
-    **Antwort:** Nein, dieser Prüfweg liefert keine positive Einordnung. -/
+/-- **Frage:** Ist ein Fahrzeug mit sieben zulässigen Plätzen ein Kleinbus, solange nicht beurteilt ist, ob sein Äußeres kastenwagenförmig ist?
+    **Antwort:** Das ist offen: Die Kapazität genügt, das kastenwagenförmige Äußere ist noch zu entscheiden. -/
 theorem praxis_Fahrzeugabgrenzung_grenze :
-    AustrianLawLean.EStG.Fahrzeugabgrenzung.bus false 7 = none := by decide +kernel
+    AustrianLawLean.EStG.Fahrzeugabgrenzung.bus .offen 7 = .offen := by decide +kernel
 /-- **Frage:** Mindert die bloße Bekanntgabe einer noch unbezahlten Anzahlung die Zinsbasis?
     **Antwort:** Nein. Maßgeblich ist auch die Entrichtung. -/
 theorem praxis_Zahlungsfolgen :
@@ -1373,7 +1384,7 @@ theorem praxis_BetrieblicheMeldung :
     AustrianLawLean.EStG.BetrieblicheMeldung.honorar 2026 true [(.lizenz99a,1)] .lizenz99a = .melden := by decide +kernel
 
 /-- **Frage:** Gilt der bisherige Pauschalbetrag bei einem 2027 begonnenen Wirtschaftsjahr weiter?
-    **Antwort:** Der Modellzweig verweist auf die gesonderte Mobiliarprüfung. -/
+    **Antwort:** Nein. Für Wirtschaftsjahre, die nach dem 31. Dezember 2026 beginnen, gilt § 4 Abs 4 Z 8 in der neuen Fassung (§ 124b Z 495): nur ergonomisches Mobiliar bis 300 Euro; das Modell gibt `nurMobiliarPruefen` zurück. -/
 theorem praxis_BetrieblicheMeldung_grenze :
     AustrianLawLean.EStG.BetrieblicheMeldung.wohnung 2027 12 0 false = .nurMobiliarPruefen := by decide +kernel
 /-- **Frage:** Schließt ein anderer elektronischer Prüfpfad die Echtheit automatisch aus?

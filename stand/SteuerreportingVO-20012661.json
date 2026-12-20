@@ -17,7 +17,7 @@
         "AustrianLawLean/EStG/KapitalUndKryptomeldung.lean",
         "AustrianLawLean/EStG/Verlustausgleich.lean"
       ],
-      "notiz": "nur geprüft, ob eine Regel zum 31. 12. für den Verlustausgleich der Bank besteht (keine; Issue #85), nicht zitiert"
+      "notiz": "Abs 1 bis 3 in KapitalUndKryptomeldung (Anspruch, nominelles Datum, Korrekturvermerk); in Verlustausgleich nur geprüft, ob eine Regel zum 31. 12. für den Verlustausgleich der Bank besteht (keine; Issue #85)"
     },
     {
       "kurz": "SteuerreportingVO",
@@ -32,7 +32,7 @@
         "AustrianLawLean/EStG/KapitalUndKryptomeldung.lean",
         "AustrianLawLean/EStG/Verlustausgleich.lean"
       ],
-      "notiz": "nur geprüft, ob eine Regel zum 31. 12. für den Verlustausgleich der Bank besteht (keine; Issue #85), nicht zitiert"
+      "notiz": "In KapitalUndKryptomeldung als nicht modelliert geführt (Zuordnung von Einkünften zum Steuerreporting); in Verlustausgleich nur geprüft, ob eine Regel zum 31. 12. für den Verlustausgleich der Bank besteht (keine; Issue #85)"
     },
     {
       "kurz": "SteuerreportingVO",
