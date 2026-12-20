@@ -1275,15 +1275,17 @@ theorem steuerfrage_konsens1 :
     **Antwort:** Beide Lesarten ergeben 2031. -/
 theorem steuerfrage_konsens2 :
     AustrianLawLean.BAO.ErhebungUndNachweise.konsens 2024 [] 2031 = some 2031 := by decide +kernel
-/-- **Frage:** Entsteht im laufenden Modell bei null Werbeabgabe ein Zahlungstermin?
-    **Antwort:** Für den Nullfall wird kein Termin ausgegeben. -/
+/-- **Frage:** Entsteht bei null Entgelt im Oktober 2026 ein Zahlungstermin der Werbeabgabe?
+    **Antwort:** Nein, das Ergebnis lautet ‚kein Umsatz‘ und nennt keinen Termin. -/
 theorem steuerfrage_zahlung1 :
-    AustrianLawLean.Werbungstermine.zahlung .klassisch 2026 10 0 0 = .keinUmsatz := by decide +kernel
+    AustrianLawLean.BAO.Werbungstermine.zahlung AustrianLawLean.AVG.Fristen.kalender2026 ⟨2026, 2027⟩ .freigrenze .klassisch 2026 10 0 0 =
+      .keinUmsatz := by decide +kernel
 
-/-- **Frage:** Wie behandelt das Modell einen Monat 13?
-    **Antwort:** Es weist die Eingabe zurück. -/
+/-- **Frage:** Wie behandelt das Modell bei der Werbeabgabe einen Monat 13?
+    **Antwort:** Es weist die Eingabe als ungültig zurück. -/
 theorem steuerfrage_zahlung2 :
-    AustrianLawLean.Werbungstermine.zahlung .klassisch 2026 13 0 1 = .ungueltig := by decide +kernel
+    AustrianLawLean.BAO.Werbungstermine.zahlung AustrianLawLean.AVG.Fristen.kalender2026 ⟨2026, 2027⟩ .freigrenze .klassisch 2026 13 0 1 =
+      .ungueltig := by decide +kernel
 /-- **Frage:** Was wird im Zweifel bei drei verkauften Einheiten zuerst verbraucht?
     **Antwort:** Zwei pauschale Einheiten vor einer aus dem Durchschnittspool. -/
 theorem steuerfrage_imZweifel1 :
