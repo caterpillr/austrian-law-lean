@@ -44,6 +44,7 @@
       "dateien": [
         "AustrianLawLean/BAO/Abgabentermine.lean",
         "AustrianLawLean/BAO/Fristen.lean",
+        "AustrianLawLean/BAO/Zahlungsfolgen.lean",
         "AustrianLawLean/EStG/KapitalUndKryptomeldung.lean",
         "AustrianLawLean/ElAbgG/Jahresabrechnung.lean",
         "AustrianLawLean/Faelle/Steuerbescheid.lean",
@@ -315,12 +316,16 @@
       "nummer": "211",
       "dokumentnummer": "NOR40274683",
       "dateien": [
+        "AustrianLawLean/BAO/Zahlungsfolgen.lean",
         "AustrianLawLean/FinStrG/Tatbestand.lean"
       ],
       "bekannt": [
         "NOR40274685"
       ],
-      "notiz": "NOR40274685 (ab 2027-01-01, BGBl. I Nr. 97/2025, § 323 Abs 88): Abs 3 (Zumutbarkeit der elektronischen Überweisung) und neuer Abs 3a („Finanzamtszahlung“ oder „eps“-Verfahren); Abs 2 (Dreitagesfrist, im Modell nur als offener Punkt erwähnt) wörtlich gleich, Modell unverändert."
+      "notiz": "NOR40274685 (ab 2027-01-01, BGBl. I Nr. 97/2025, § 323 Abs 88): Abs 3 (Zumutbarkeit der elektronischen Überweisung) und neuer Abs 3a („Finanzamtszahlung“ oder „eps“-Verfahren); Abs 2 (Dreitagesfrist, in Zahlungsfolgen für Überweisungen modelliert) wörtlich gleich, Modell unverändert.",
+      "hash": "sha256:23fbd1f0ce0cfd05661658b9366b2cfb6704ab409728f05c0e8641ac63e21019",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20"
     },
     {
       "kurz": "BAO",
@@ -334,6 +339,7 @@
       "dateien": [
         "AustrianLawLean/BAO/Abgabentermine.lean",
         "AustrianLawLean/BAO/SelbstberechneteAbgaben.lean",
+        "AustrianLawLean/BAO/Zahlungsfolgen.lean",
         "AustrianLawLean/EStG/Abzugsteuer.lean",
         "AustrianLawLean/Einfuhr/Zoll.lean",
         "AustrianLawLean/ElAbgG/Jahresabrechnung.lean",
@@ -349,7 +355,7 @@
         "AustrianLawLean/StabAbgG/Abgabe.lean",
         "AustrianLawLean/WerbeAbgG/Abgabe.lean"
       ],
-      "notiz": "Abs 1 Satz 1 und 2 zitiert (Rundung auf Cent)"
+      "notiz": "Abs 1 Satz 1 und 2 zitiert (Rundung auf Cent) Abs 4 zum Tageszinssatz in Zahlungsfolgen."
     },
     {
       "kurz": "BAO",
@@ -610,6 +616,45 @@
       "hash_stand": "2026-12-20",
       "dateien": [
         "AustrianLawLean/BAO/AufzeichnungenUndKasse.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "135",
+      "dokumentnummer": "NOR40043933",
+      "hash": "sha256:6ae3cfa51e07113c6342155638787b4fae49e23b9e7a757c24b04fe6e3076071",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/BAO/Zahlungsfolgen.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "135a",
+      "dokumentnummer": "NOR40104659",
+      "hash": "sha256:eda879fef39b450d379caf0f02d5c28aabbe8d73faa1798194cea3edbe543813",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/BAO/Zahlungsfolgen.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "205",
+      "dokumentnummer": "NOR40246307",
+      "hash": "sha256:25ac9971d674ca2229d0fc36ba1f2db3a69c83227e1d8012387e2f5a4641fa63",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/BAO/Zahlungsfolgen.lean"
       ]
     }
   ],

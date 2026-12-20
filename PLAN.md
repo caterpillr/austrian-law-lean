@@ -435,3 +435,6 @@ Semantisches Review nach `.agents/skills/semantische-pruefung/SKILL.md` mit Abla
 ## Steuerrecht – weitere Modellgrenzen
 
 - [ ] Kleinbus, Kleinlastwagen und Leasing-Aktivposten (`AustrianLawLean/EStG/Fahrzeugabgrenzung.lean`). Die technische Begutachtung ist Eingabe. Die Kostenquote ist eine andere Frage als die zeitliche Verteilung. Kein vorzeitiges Ausscheiden. Der Sitzplatzzahl allein kommt keine abschließende Wirkung für die Fahrzeugform zu. Die angemessene Kostenbasis einschließlich der Behandlung der Vorsteuer ist vorzugeben. § 1 und § 4 der Kfz-VO sind Vorbedingungen. Beim Leasing ist die Behandlung des Restbestands am Vertragsende gesondert zu prüfen.
+## Steuerrecht – weitere Modellgrenzen
+
+- [ ] Entrichtung, Verspätungszuschlag und Anspruchszinsen (`AustrianLawLean/BAO/Zahlungsfolgen.lean`). Bei Gutschriften ist nur die bereits saldierte Überzahlung anzusetzen. Nur Überweisung und konstante Zinsabschnitte. Bei Satzwechsel oder wechselnden Anzahlungen ist die Zeitreihe getrennt zu prüfen. Die Tageszählung ist eine Lesart. Bei Bundesabgaben von 499,95 bis 499,99 Euro und bei Landes- und Gemeindeabgaben von 5 bis 9 Cent bleibt offen, ob die Rundung nach § 204 Abs 1 die Zehnprozentgrenze nach § 135 überschreiten darf. Im zweiten Fall entfällt nach § 135a die Mindesthöhe von 50 Euro. Erst durch Aufrunden entsteht ein voller Cent.

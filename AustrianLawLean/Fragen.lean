@@ -14,6 +14,7 @@ import AustrianLawLean.UStG.BinnenmarktUndEinfuhr
 import AustrianLawLean.UStG.Anzahlungsabgleich
 import AustrianLawLean.UStG.Warenuebergang
 import AustrianLawLean.EStG.Fahrzeugabgrenzung
+import AustrianLawLean.BAO.Zahlungsfolgen
 import AustrianLawLean.Altersgrenzen
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.MRG.Mietvertrag
@@ -1331,5 +1332,14 @@ theorem praxis_Fahrzeugabgrenzung :
     **Antwort:** Nein, dieser Prüfweg liefert keine positive Einordnung. -/
 theorem praxis_Fahrzeugabgrenzung_grenze :
     AustrianLawLean.EStG.Fahrzeugabgrenzung.bus false 7 = none := by decide +kernel
+/-- **Frage:** Mindert die bloße Bekanntgabe einer noch unbezahlten Anzahlung die Zinsbasis?
+    **Antwort:** Nein. Maßgeblich ist auch die Entrichtung. -/
+theorem praxis_Zahlungsfolgen :
+    AustrianLawLean.BAO.Zahlungsfolgen.basis 50000 (.nachforderung 10000 0) = 50000 := by decide +kernel
+
+/-- **Frage:** Ist eine Bundesabgabe von 499,94 Euro im Modell zuschlagsfähig?
+    **Antwort:** Nein, der Höchstbetrag bleibt nach Rundung unter 50 Euro. -/
+theorem praxis_Zahlungsfolgen_grenze :
+    AustrianLawLean.BAO.Zahlungsfolgen.zuschlag true (some false) 49994 = .ausgeschlossen := by decide +kernel
 
 end AustrianLawLean.Fragen
