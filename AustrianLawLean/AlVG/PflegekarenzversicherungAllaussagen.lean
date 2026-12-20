@@ -3,9 +3,9 @@ import AustrianLawLean.AlVG.Pflegekarenzversicherung
 /-!
 # Pflegekarenz-Versicherung: Aussagen für alle Eingaben (Art. 2 §§ 29 und 30 AlVG)
 
-Fassung: wie `AlVG.Pflegekarenzversicherung` (RIS, Arbeitslosenversicherungsgesetz 1977, Gesetzesnummer `10008407`: Art. 2 § 29 `NOR40254029`, Art. 2 § 30 `NOR40254030`; Zitate am 21. Dezember 2026 erneut gegen die geltende Fassung geprüft).
+Fassung: wie `AlVG.Pflegekarenzversicherung` (RIS, Arbeitslosenversicherungsgesetz 1977, Gesetzesnummer `10008407`: Art. 2 § 29 `NOR40254029`, Art. 2 § 30 `NOR40254030`; Zitate am 21. Dezember 2026 mit `tools/zitate.py` gegen den RIS-Text geprüft).
 
-`AlVG.Pflegekarenzversicherung` zeigt jede Regel an einzelnen Werten (`versichert_beispiele`, `grundlagen_beispiele`, `ruhegenuss_beispiele`, `versorgung_beispiele`, `bund_beispiele`). Dieses Modul beweist, was das Modell für **alle** Eingaben hergibt: wann die Ergebnisse der §§ 29 und 30 vorliegen, wie die Beiträge von Grundlage und Satz abhängen und was die fehlende Rundungsregel bedeutet. Die Definitionen des Moduls bleiben unverändert; neu ist nur die Zusammenfassung der beiden Beiträge von Abs 2 und Abs 4 (`bundGesamt`, **Anwendung**: der Text spricht von den Beiträgen „zur Kranken- und Pensionsversicherung“ in der Mehrzahl, nennt aber keine Gesamtsumme).
+`AlVG.Pflegekarenzversicherung` zeigt jede Regel an einzelnen Werten (`versichert_beispiele`, `grundlagen_beispiele`, `ruhegenuss_beispiele`, `versorgung_beispiele`, `bund_beispiele`). Dieses Modul beweist, was das Modell für **alle** Eingaben hergibt: wann die Ergebnisse der §§ 29 und 30 vorliegen, wie die Beiträge von Grundlage und Satz abhängen und was die fehlende Rundungsregel bedeutet. Die Definitionen des Grundmoduls bleiben unverändert; neu sind nur `abrunden` (Gedankenexperiment) und die Zusammenfassung der beiden Beiträge von Abs 2 und Abs 4 (`bundGesamt`, **Anwendung**: der Text spricht von den Beiträgen „zur Kranken- und Pensionsversicherung“ in der Mehrzahl, nennt aber keine Gesamtsumme).
 
 Zitate (Wortlaut wie im Modul `AlVG.Pflegekarenzversicherung`):
 * **Art. 2 § 29 Abs 2 Satz 1 AlVG:** „Besteht die Pflichtversicherung nur auf Grund des Abs. 1 weiter, so ist als Beitragsgrundlage für die Krankenversicherung der Richtsatz gemäß § 293 Abs. 1 lit. a sublit. bb ASVG und als Beitragsgrundlage für die Pensionsversicherung der im § 44 Abs. 1 Z 18 ASVG genannte Betrag heranzuziehen.“
@@ -14,12 +14,12 @@ Zitate (Wortlaut wie im Modul `AlVG.Pflegekarenzversicherung`):
 
 ## Befunde
 
-* **Alles oder nichts (`abs2_abs4_gleicher_bereich`, `versorgung_gdw`):** Die vier Ergebnisse der Abs 2 und 4 des § 29 (Beitragsgrundlagen, Umfang der Krankenversicherung, Beitragszeit, vom Bund getragener Beitrag) liegen für dieselben Eingaben vor, nämlich genau dann, wenn die Pflichtversicherung nur auf Grund des Abs 1 besteht; sonst sagt der Text nichts, und das Modell gibt für alle vier `none`, nie `false` und nie eine Ersatzzahl. Die Beitragsleistung an den Versorgungsträger (§ 30 Abs 1 Satz 1) liegt genau dann vor, wenn ein Dienstverhältnis besteht und es nicht der Pensionsversicherung unterliegt.
-* **§ 14d AVRAG bleibt für jede Eingabe offen (`ruhegenussfaehig_nie_nein`, `ruhegenussfaehig_offen_gdw`):** Für keine der fünf Karenzarten ergibt § 30 Abs 1 Satz 2 im Modell ein `nein`; `offen` steht genau bei § 14d. Das ist die Lesart des Schweigens (kein Umkehrschluss): Der Text nennt § 14d nicht, ordnet für ihn aber auch nichts an.
-* **Beiträge wachsen mit Grundlage und Satz (`beitrag_mono`, `bundGesamt_mono`):** Eine höhere Beitragsgrundlage oder ein höherer Satz führt nie zu einem niedrigeren Beitrag; ebenso die Summe der Beiträge von Kranken- und Pensionsversicherung, wenn Richtsatz, Betrag nach § 44 Abs 1 Z 18 ASVG oder einer der Sätze steigt (Sätze und Beträge sind Eingaben, die anderen Gesetze bestimmen sie).
-* **Die Rundung ist offen (`abrunden_summe_untergrenze`, `abrunden_summe_obergrenze`, `rundungsabstand_erreicht`):** Der Text nennt keine Rundung, das Modell rechnet mit Brüchen (Nenner 100). Rundet man auf ganze Cent ab, liegt die Summe der einzeln abgerundeten Beiträge von Kranken- und Pensionsversicherung nie über dem abgerundeten Gesamtbeitrag und höchstens einen Cent darunter; der Abstand von einem Cent kommt vor (Beispiel `rundungsabstand_erreicht`). Wo der Bund rundet, ist daher eine **Lesart**, die bis zu einem Cent je Fall ausmacht (je Versicherungszweig oder einmal über beide).
+* **Alles oder nichts (`abs2_abs4_gleicher_bereich`, `versorgung_gdw`, beide ausgewiesen):** Die vier Ergebnisse der Abs 2 und 4 des § 29 (Beitragsgrundlagen, Umfang der Krankenversicherung, Beitragszeit, vom Bund getragener Beitrag) liegen im Modell für dieselben Eingaben vor, nämlich genau dann, wenn die Pflichtversicherung nur auf Grund des Abs 1 besteht; sonst gibt das Modell für alle vier `none`, nie `false` und nie eine Ersatzzahl. **Lesart:** Satz 1 knüpft die Bedingung „nur auf Grund des Abs. 1“ ausdrücklich, Abs 2 Satz 2 und Abs 4 nicht; das Grundmodul liest sie dort mit (der Text sagt für den anderen Fall nichts). Die Beitragsleistung an den Versorgungsträger (§ 30 Abs 1 Satz 1) liegt genau dann vor, wenn ein Dienstverhältnis besteht und es nicht der Pensionsversicherung unterliegt.
+* **§ 14d AVRAG bleibt für jede Eingabe offen (`ruhegenussfaehig_nie_nein`, `ruhegenussfaehig_offen_gdw`):** Für keine der fünf Karenzarten (§ 14d AVRAG ist die Pflegeteilzeit) ergibt § 30 Abs 1 Satz 2 im Modell ein `nein`; das Modell liest nur die Karenzart, nicht die Voraussetzung des Satzes 1; `offen` steht genau bei § 14d. Das ist die Lesart des Schweigens (kein Umkehrschluss): Der Text nennt § 14d nicht, ordnet für ihn aber auch nichts an.
+* **Beiträge wachsen mit Grundlage und Satz (`beitrag_mono`, `bundGesamt_mono`, beide nur Monotonie der Multiplikation, ausgewiesen):** Eine höhere Beitragsgrundlage oder ein höherer Satz führt nie zu einem niedrigeren Beitrag; ebenso die Summe der Beiträge von Kranken- und Pensionsversicherung, wenn Richtsatz, Betrag nach § 44 Abs 1 Z 18 ASVG oder einer der Sätze steigt (Sätze und Beträge sind Eingaben, die anderen Gesetze bestimmen sie).
+* **Die Rundung ist offen (`abrunden_summe_untergrenze`, `abrunden_summe_obergrenze`, `bundGesamt_abrunden`, `rundungsabstand_erreicht`):** §§ 29 und 30 AlVG nennen keine Rundung, das Modell rechnet mit Brüchen (Nenner 100). Rundet man auf ganze Cent ab, liegt die Summe der einzeln abgerundeten Beiträge von Kranken- und Pensionsversicherung (je mit eigenem Satz) nie über dem abgerundeten Gesamtbeitrag und höchstens einen Cent darunter; der Abstand von einem Cent kommt vor (Beispiel `rundungsabstand_erreicht`). Wo der Bund rundet, ist daher eine **Lesart**, die bis zu einem Cent je Fall ausmacht (je Versicherungszweig oder einmal über beide).
 
-**Annahmen:** (1) Beträge in Cent, Sätze in ganzen Prozent (wie im Modul `AlVG.Pflegekarenzversicherung`); für Sätze mit Nachkommastellen gälte der Rundungsbefund mit dem entsprechend feineren Nenner. (2) Die Abrundung ist ein Gedankenexperiment zur offenen Rundung, keine Regel des Gesetzes. (3) `bundGesamt` ist eine **Anwendung** von Abs 2 und 4 (Summe der beiden Beiträge); der Satz für die Krankenversicherung und der für die Pensionsversicherung sind getrennte Eingaben.
+**Annahmen:** (1) Beträge in Cent, Sätze in ganzen Prozent (wie im Modul `AlVG.Pflegekarenzversicherung`); für Sätze mit Nachkommastellen ist der Rundungsbefund hier nicht bewiesen. (2) Die Abrundung ist ein Gedankenexperiment zur offenen Rundung, keine Regel des Gesetzes. (3) `bundGesamt` ist eine **Anwendung** von Abs 2 und 4 (Summe der beiden Beiträge); der Satz für die Krankenversicherung und der für die Pensionsversicherung sind getrennte Eingaben.
 
 ## Rechtsprechung
 
@@ -33,7 +33,7 @@ Keine eigene Abfrage; die Abfrage des Grundmoduls (Normen „AlVG §29“ und �
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 29, 30 AlVG, Allaussagen | `abs2_abs4_gleicher_bereich`, `beitrag_mono`, `rundungsabstand_erreicht`
+-- Modultabelle: §§ 29, 30 AlVG, Allaussagen | `ruhegenussfaehig_nie_nein`, `abrunden_summe_untergrenze`, `rundungsabstand_erreicht`
 
 namespace AustrianLawLean.AlVG.PflegekarenzversicherungAllaussagen
 
@@ -44,7 +44,7 @@ open AustrianLawLean.AlVG.Pflegekarenzversicherung
 /-! ## Wann die Ergebnisse vorliegen -/
 
 /-- Die Beitragsgrundlagen, der Umfang der Krankenversicherung, die Beitragszeit und der vom Bund getragene Beitrag
-    (§ 29 Abs 2 und 4) liegen für **alle** Eingaben genau dann vor (`isSome`), wenn die Pflichtversicherung nur auf Grund des Abs 1 besteht;
+    (§ 29 Abs 2 und 4; **Lesart:** die Bedingung „nur auf Grund des Abs. 1“ steht ausdrücklich nur in Abs 2 Satz 1 und wird für Satz 2 und Abs 4 mitgelesen) liegen für **alle** Eingaben genau dann vor (`isSome`), wenn die Pflichtversicherung nur auf Grund des Abs 1 besteht;
     sonst sind alle vier `none` („nicht geregelt“, nie `false` oder 0). Ausgewiesen: folgt durch Entfalten der vier Definitionen, schließt aber
     aus, dass eines der vier Ergebnisse einen anderen Bereich hat als die übrigen.
     @key art2p29/abs2/satz1, art2p29/abs2/satz2, art2p29/abs4 -/
@@ -76,7 +76,7 @@ example :
 
 /-! ## § 30 Abs 1 Satz 2: Ruhegenussfähigkeit für jede Karenzart -/
 
-/-- Für keine Karenzart ergibt § 30 Abs 1 Satz 2 im Modell `nein`: Die fünf Arten sind `ja` oder `offen`. Lesart des Schweigens: Der Text nennt § 14d AVRAG nicht
+/-- Für keine Karenzart (Voraussetzung des Satzes 1 nicht gelesen) ergibt § 30 Abs 1 Satz 2 im Modell `nein`: Die fünf Arten sind `ja` oder `offen`. Lesart des Schweigens: Der Text nennt § 14d AVRAG nicht
     und ordnet für ihn weder an noch schließt er aus. -/
 theorem ruhegenussfaehig_nie_nein (a : Avrag) : ruhegenussfaehig a ≠ .nein := by
   cases a <;> decide
@@ -91,7 +91,7 @@ example : ruhegenussfaehig .p14c = .ja ∧ ruhegenussfaehig .p14d = .offen := by
 
 /-! ## Beiträge in Abhängigkeit von Grundlage und Satz -/
 
-/-- Der Beitrag (Zähler) wächst mit der Beitragsgrundlage und mit dem Satz: kein niedrigerer Beitrag bei höherer Grundlage oder höherem Satz. Der Nenner ist immer 100. -/
+/-- Der Beitrag (Zähler) wächst mit der Beitragsgrundlage und mit dem Satz: kein niedrigerer Beitrag bei höherer Grundlage oder höherem Satz. Der Nenner ist immer 100. Ausgewiesen (Monotonie der Multiplikation). -/
 theorem beitrag_mono (g g' s s' : Nat) (hg : g ≤ g') (hs : s ≤ s') :
     (beitrag g s).1 ≤ (beitrag g' s').1 ∧ (beitrag g s).2 = (beitrag g' s').2 := by
   exact ⟨Nat.mul_le_mul hg hs, rfl⟩
@@ -112,7 +112,7 @@ theorem bundGesamt_summe (richtsatz betragZ18 satzKV satzPV : Nat) :
       some ((beitrag richtsatz satzKV).1 + (beitrag betragZ18 satzPV).1, 100) := by
   rfl
 
-/-- Die Summe der Bundesbeiträge sinkt nie, wenn Richtsatz, Betrag nach § 44 Abs 1 Z 18 ASVG oder einer der beiden Sätze steigt. -/
+/-- Für Pflichtversicherung nur auf Grund des Abs 1 (`nurAufGrundAbs1 = true`; sonst gibt es nichts zu vergleichen) sinkt die Summe der Beiträge nie, wenn Richtsatz, Betrag nach § 44 Abs 1 Z 18 ASVG oder einer der beiden Sätze steigt. Ausgewiesen (Monotonie der Multiplikation). -/
 theorem bundGesamt_mono (r r' z z' k k' p p' : Nat) (hr : r ≤ r') (hz : z ≤ z') (hk : k ≤ k') (hp : p ≤ p') :
     ∃ n n', bundGesamt true r z k p = some (n, 100) ∧ bundGesamt true r' z' k' p' = some (n', 100) ∧ n ≤ n' := by
   exact ⟨r * k + z * p, r' * k' + z' * p', rfl, rfl,
@@ -127,24 +127,39 @@ example : bundGesamt true 120000 40000 7 23 = some (120000 * 7 + 40000 * 23, 100
 /-- Auf ganze Cent abgerundet (Gedankenexperiment zur Lesart; das Gesetz nennt keine Rundung). -/
 def abrunden (b : Nat × Nat) : Nat := b.1 / b.2
 
-/-- Die einzeln abgerundeten Beiträge der Kranken- und Pensionsversicherung ergeben zusammen nie mehr als der abgerundete Gesamtbeitrag. -/
-theorem abrunden_summe_untergrenze (g₁ g₂ s : Nat) :
-    abrunden (beitrag g₁ s) + abrunden (beitrag g₂ s) ≤ abrunden (beitrag (g₁ + g₂) s) := by
-  simp only [abrunden, beitrag, Nat.add_mul]
+/-- Verbindung zu Abs 4: `bundGesamt` ist die Summe der Zähler von `bundTraegt` für die Krankenversicherungs- und die Pensionsversicherungsgrundlage
+    (Richtsatz und Betrag nach § 44 Abs 1 Z 18 ASVG); folgt `bundTraegt` einer Änderung, folgt `bundGesamt`. -/
+theorem bundGesamt_bundTraegt (r z k p : Nat) :
+    bundGesamt true r z k p =
+      (bundTraegt true r k).bind fun a => (bundTraegt true z p).map fun b => (a.1 + b.1, 100) := by
+  rfl
+
+/-- Die einzeln abgerundeten Beiträge der Kranken- und der Pensionsversicherung (je mit eigenem Satz) ergeben zusammen nie mehr als der abgerundete Gesamtbeitrag
+    und höchstens einen Cent weniger. -/
+theorem abrunden_summe_untergrenze (g₁ g₂ s₁ s₂ : Nat) :
+    abrunden (beitrag g₁ s₁) + abrunden (beitrag g₂ s₂) ≤ abrunden (g₁ * s₁ + g₂ * s₂, 100) := by
+  simp only [abrunden, beitrag]
   omega
 
-/-- … und höchstens einen Cent weniger. -/
-theorem abrunden_summe_obergrenze (g₁ g₂ s : Nat) :
-    abrunden (beitrag (g₁ + g₂) s) ≤ abrunden (beitrag g₁ s) + abrunden (beitrag g₂ s) + 1 := by
-  simp only [abrunden, beitrag, Nat.add_mul]
+/-- … und höchstens einen Cent weniger (Gegenstück zu `abrunden_summe_untergrenze`). -/
+theorem abrunden_summe_obergrenze (g₁ g₂ s₁ s₂ : Nat) :
+    abrunden (g₁ * s₁ + g₂ * s₂, 100) ≤ abrunden (beitrag g₁ s₁) + abrunden (beitrag g₂ s₂) + 1 := by
+  simp only [abrunden, beitrag]
   omega
 
-/-- Der Abstand von einem Cent kommt vor: Grundlagen 1 000,50 Euro und 400,50 Euro bei 7 %: einzeln abgerundet 70,03 und 28,03 Euro (zusammen 98,06 Euro),
-    zusammen abgerundet 98,07 Euro. Dazu zwei Fälle ohne Abstand (glatte Grundlagen) und der Fall der Schranke nach unten (Abstand 0). Welche Rundung der Bund
-    anwendet, sagt der Text nicht (Lesart). -/
+/-- Dasselbe für `bundGesamt`: abgerundeter Gesamtbeitrag gegen die einzeln abgerundeten Beiträge. -/
+theorem bundGesamt_abrunden (r z k p : Nat) :
+    ∃ n, bundGesamt true r z k p = some n ∧
+      abrunden (beitrag r k) + abrunden (beitrag z p) ≤ abrunden n ∧
+      abrunden n ≤ abrunden (beitrag r k) + abrunden (beitrag z p) + 1 := by
+  exact ⟨(r * k + z * p, 100), rfl, abrunden_summe_untergrenze r z k p, abrunden_summe_obergrenze r z k p⟩
+
+/-- Der Abstand von einem Cent kommt vor: Krankenversicherungsgrundlage 1 000,50 Euro bei 7 %, Pensionsversicherungsgrundlage 400,50 Euro bei 23 %:
+    einzeln abgerundet 70,03 und 92,11 Euro (zusammen 162,14 Euro), gesamt abgerundet 162,15 Euro. Dazu ein Fall ohne Abstand (glatte Grundlagen). Welche
+    Rundung der Bund anwendet, sagen §§ 29 und 30 AlVG nicht (Lesart). -/
 theorem rundungsabstand_erreicht :
-    abrunden (beitrag 100050 7) + abrunden (beitrag 40050 7) = 9806 ∧
-    abrunden (beitrag (100050 + 40050) 7) = 9807 ∧
-    abrunden (beitrag 100000 7) + abrunden (beitrag 40000 7) = abrunden (beitrag (100000 + 40000) 7) := by decide
+    abrunden (beitrag 100050 7) + abrunden (beitrag 40050 23) = 16214 ∧
+    bundGesamt true 100050 40050 7 23 = some (1621500, 100) ∧ abrunden (1621500, 100) = 16215 ∧
+    abrunden (beitrag 100000 7) + abrunden (beitrag 40000 23) = abrunden (100000 * 7 + 40000 * 23, 100) := by decide
 
 end AustrianLawLean.AlVG.PflegekarenzversicherungAllaussagen
