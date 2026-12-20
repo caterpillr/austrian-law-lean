@@ -2334,6 +2334,7 @@ import AustrianLawLean.StPO.Beschlagnahme
 import AustrianLawLean.StPO.Beschluesse
 import AustrianLawLean.StPO.Beweisantraege
 import AustrianLawLean.StPO.BeweisverfahrenHauptverhandlung
+import AustrianLawLean.StPO.BeweiswuerdigungFreispruch
 import AustrianLawLean.StPO.Datenabgleich
 import AustrianLawLean.StPO.DatenAmtshilfe
 import AustrianLawLean.StPO.Diversion
@@ -2365,12 +2366,14 @@ import AustrianLawLean.StPO.Kriminalpolizei
 import AustrianLawLean.StPO.KriminalpolizeiErmittlungsverfahren
 import AustrianLawLean.StPO.KronzeugenRuecktritt
 import AustrianLawLean.StPO.MolekulargenetischeUntersuchung
+import AustrianLawLean.StPO.NachsichtHausarrest
 import AustrianLawLean.StPO.ObservationVerdeckteErmittlung
 import AustrianLawLean.StPO.OeffentlichkeitHauptverhandlung
 import AustrianLawLean.StPO.OertlicheZustaendigkeit
 import AustrianLawLean.StPO.OpferAkteneinsichtAnsprueche
 import AustrianLawLean.StPO.OpferSchutzInformation
 import AustrianLawLean.StPO.Privatanklaeger
+import AustrianLawLean.StPO.ProtokollHauptverhandlungUrteil
 import AustrianLawLean.StPO.Protokollierung
 import AustrianLawLean.StPO.Rechte
 import AustrianLawLean.StPO.Rechtsmittelgerichte
@@ -2378,6 +2381,8 @@ import AustrianLawLean.StPO.Rechtsmittelschranken
 import AustrianLawLean.StPO.Rechtsschutzbeauftragter
 import AustrianLawLean.StPO.SachlicheZustaendigkeit
 import AustrianLawLean.StPO.SachverstaendigeDolmetscherLeichenbeschau
+import AustrianLawLean.StPO.SchlussvortraegeBeratung
+import AustrianLawLean.StPO.Schuldspruch
 import AustrianLawLean.StPO.SchutzBerufsgeheimnisse
 import AustrianLawLean.StPO.SenatAbstimmung
 import AustrianLawLean.StPO.Sicherstellung
@@ -2386,6 +2391,8 @@ import AustrianLawLean.StPO.StaatsanwaltschaftErmittlungsverfahren
 import AustrianLawLean.StPO.Uebersetzungshilfe
 import AustrianLawLean.StPO.Ueberwachung
 import AustrianLawLean.StPO.UeberwachungDurchfuehrungSchadenersatz
+import AustrianLawLean.StPO.UnzustaendigkeitAusdehnung
+import AustrianLawLean.StPO.UrteilVerkuendungAusfertigung
 import AustrianLawLean.StPO.Verfahrensgrundsaetze
 import AustrianLawLean.StPO.Verfahrensstellen
 import AustrianLawLean.StPO.Verhandlungsgrundsaetze
@@ -2394,6 +2401,7 @@ import AustrianLawLean.StPO.VerkehrAussenwelt
 import AustrianLawLean.StPO.VerlesungProtokolle
 import AustrianLawLean.StPO.VernehmungAngeklagterHauptverhandlung
 import AustrianLawLean.StPO.VernehmungBeschuldigter
+import AustrianLawLean.StPO.VertagungHauptverhandlung
 import AustrianLawLean.StPO.Verteidiger
 import AustrianLawLean.StPO.VerwahrungRechtsschutzDaten
 import AustrianLawLean.StPO.VerwertungVermoegenswerte
