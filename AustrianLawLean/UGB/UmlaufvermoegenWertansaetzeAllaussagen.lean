@@ -18,23 +18,23 @@ Keine eigene Abfrage: Alle Sätze dieses Moduls sind Eigenschaften des Modells, 
 ## Befunde
 
 * **Niederstwertprinzip (`ansatz_le_kosten`, `abschreibungswert_le_kosten`, `abschreibungswert_le_markt`, `abschreibungswert_eq_kosten_oder_vergleichswert`, `ansatz_nach_abschreibung`):**
-  Im Modell liegt der Wert nach § 207 nie über den Kosten und nie über dem maßgebenden Vergleichswert (Börsenkurs oder Marktpreis, ersatzweise beizulegender Wert) und ist genau einer von beiden;
+  Im Modell liegt der Wert nach § 207 nie über den Kosten und nie über dem maßgebenden Vergleichswert (Börsenkurs oder Marktpreis, ersatzweise beizulegender Wert) und ist gleich den Kosten oder gleich dem Vergleichswert (einschließendes Oder);
   wird er als Abschreibung von den Kosten abgezogen, ergibt § 206 Abs 1 genau diesen Wert. Die Obergrenze durch die Kosten ist eine Lesart: § 207 Satz 1 sagt für sich nur „niedrigerer Börsenkurs oder Marktpreis“,
-  die Grenze durch die Kosten folgt aus § 206 Abs 1 („Anschaffungs- oder Herstellungskosten, vermindert um Abschreibungen“). Der Wert ist in Kosten und Vergleichswert nicht fallend (`abschreibungswert_mono_kosten`, `abschreibungswert_mono_markt`).
+  die Grenze durch die Kosten folgt aus § 206 Abs 1 („Anschaffungs- oder Herstellungskosten, vermindert um Abschreibungen“). Der Wert ist in den Kosten, im Marktpreis und im beizulegenden Wert nicht fallend (`abschreibungswert_mono_kosten`, `abschreibungswert_mono_markt`, `abschreibungswert_mono_beizulegend`). Das Ausgangsmodul führt Börsenkurs und Marktpreis als einen Wert; § 207 Satz 1 spricht vom niedrigeren von beiden (Lesart: der Aufrufer übergibt den niedrigeren).
 * **Wertaufholung (`zuschreibung_geschaeftswert_keine`, `zuschreibung_nein_keine`, `zuschreibung_offen_offen`, `zuschreibung_obergrenze`, `zuschreibung_ohne_werterhoehung`):**
-  Beim Geschäfts(Firmen)wert ist das Ergebnis `keine`, was immer die Wertung zu den Gründen ist (feststehend schlägt offen); sonst folgt `keine` aus `nein`, `offen` aus `offen`.
+  Beim Geschäfts(Firmen)wert gibt das Modell `keine` (keine Zuschreibungspflicht; § 208 Abs 2 sagt nur, dass Abs 1 dort nicht gilt, ein Verbot der Zuschreibung ist das nicht), was immer die Wertung zu den Gründen ist (feststehend schlägt offen); sonst `keine` bei `nein` und `offen` bei `offen` (Lesart: der Umkehrschluss „bestehen die Gründe fort, keine Pflicht“ ist eine Lesart von Abs 1).
   Der Buchwert nach der Zuschreibung übersteigt die fortgeführten Kosten nie, wenn er sie vorher nicht überstieg. Beobachtung zum Modell: Liegt der beizulegende Wert nicht über dem Buchwert, antwortet das Modell `pflicht 0`
   (nicht `keine`); das ist dasselbe wirtschaftlich (Betrag null), aber ein anderer Konstruktor.
 * **Ansatz von Vertriebskosten (§ 206 Abs 3; `vertriebskosten_ja_gdw`, `vertriebskosten_ohne_kostenrechnung_nein`, `vertriebskosten_kurzer_auftrag_nein`, `vertriebskosten_dauer_mono`):**
-  `ja` genau dann, wenn alle vier Bedingungen des Modells feststehen; fehlt eine feststehend (keine verlässliche Kostenrechnung, Ausführung höchstens zwölf Monate), ist das Ergebnis `nein`, auch wenn die anderen Wertungen offen sind.
+  `ja` (Ansatz möglich, Wahlrecht) genau dann, wenn alle vier Bedingungen des Modells feststehen (Lesart: „soweit“ als „wenn“ gelesen, die Aufzählung als abschließend; das Ausgangsmodul zählt die Bedingungen anders, Dauer, Ausnahmefall, Kostenrechnung, drohende Verluste); fehlt eine feststehend (keine verlässliche Kostenrechnung, Ausführung höchstens zwölf Monate), ist das Ergebnis `nein`, auch wenn die anderen Wertungen offen sind.
   Ein späteres Ende der Ausführung kann die Dauerbedingung nur erfüllen, nie beenden.
 * **Festwert und Gruppenbewertung (§ 209; `festwert_ja_gdw`, `festwertAnpassung_none_gdw`, `festwertAnpassung_wert`, `gruppe_wertpapier_ja`, `gruppe_nein_gdw`):**
-  Der Festwert steht genau dann zu, wenn alle vier Bedingungen `ja` sind. Nach der Bestandsaufnahme ist der Festwert genau dann unbestimmt, wenn die Änderung offen ist und die Werte verschieden sind; sonst ist er der bisherige oder der neue Wert.
-  Für Wertpapiere ist die Gruppenbewertung zulässig, was immer die Wertungen zur Gleichartigkeit sind; `nein` genau dann, wenn keine der drei Gruppen in Betracht kommt (Gruppe 1 nur mit gleichartig und Finanzanlage-oder-Vorrat, Gruppe 3 nur mit beweglich).
-* **Gewogener Durchschnitt (`durchschnitt_untergrenze`, `durchschnitt_obergrenze`, `durchschnitt_gleicher_preis`):** Mit Menge mal Durchschnitt höchstens der Gesamtwert und weniger als Menge mal (Durchschnitt plus eins):
+  Der Festwert ist im Modell genau dann zulässig, wenn alle vier Bedingungen `ja` sind (Lesart: die Aufzählung ist abschließend). Nach der Bestandsaufnahme ist der Festwert genau dann unbestimmt, wenn die Änderung offen ist und die Werte verschieden sind; sonst ist er der bisherige oder der neue Wert (das Modell setzt stets den ganzen neuen Wert; das „insoweit“ des Wortlauts, eine teilweise Anpassung, ist nicht modelliert).
+  Lesart: die drei Gruppen des Abs 2 Satz 1 sind getrennte Möglichkeiten, Wertpapiere brauchen also keine Gleichartigkeit (Wortlautfrage ohne eigenen Rechtssatz). Für Wertpapiere ist die Gruppenbewertung zulässig, was immer die Wertungen zur Gleichartigkeit sind; `nein` genau dann, wenn keine der drei Gruppen in Betracht kommt (Gruppe 1 nur mit gleichartig und Finanzanlage-oder-Vorrat, Gruppe 3 nur mit beweglich).
+* **Gewogener Durchschnitt (`durchschnitt_untergrenze`, `durchschnitt_obergrenze`, `durchschnitt_gleicher_preis`):** Menge mal Durchschnitt ist höchstens der Gesamtwert (auch für die leere Liste, dort ist der Durchschnitt die Ersatzzahl 0), und bei Gesamtmenge über null ist der Gesamtwert kleiner als Menge mal (Durchschnitt plus eins) (Hypothese `0 < gesamtMenge`, ebenso beim gleichen Preis):
   die Ganzzahldivision rundet im Modell nach unten, um weniger als eine Geldeinheit je Stück; bei gleichem Preis aller Zugänge ist der Durchschnitt dieser Preis. Die Rundung nach unten ist eine Lesart des Modells (der Text nennt keine Rundung).
 * **Verbrauchsfolge (`endbestand_le_gesamtwert`, `endbestand_mono_menge`, `endbestand_gesamtbestand_fifo_lifo`, `fifo_lifo_fallende_preise`):** Der Endbestandswert übersteigt den Gesamtwert der Zugänge nie, wächst mit der Menge nicht
-  fallend und ist bei Endbestand gleich der gesamten Menge für beide Folgen derselbe; zwischen beiden Folgen unterscheiden Preisbewegungen: bei steigenden Preisen bewertet FIFO höher (Beispiel im Ausgangsmodul), bei fallenden niedriger (`fifo_lifo_fallende_preise`).
+  fallend und ist bei Endbestand gleich der gesamten Menge für beide Folgen derselbe; zwischen beiden Folgen unterscheiden Preisbewegungen: bei steigenden Preisen bewertet FIFO höher (Beispiel im Ausgangsmodul), bei fallenden niedriger (`fifo_lifo_fallende_preise`, nur ein Zahlenbeispiel, kein Allsatz). Ein Endbestand über der Gesamtmenge wird nicht als unmögliche Eingabe abgefangen (das Modell bewertet dann den ganzen Bestand).
 
 ## Nicht modelliert
 
@@ -44,7 +44,7 @@ Keine eigene Abfrage: Alle Sätze dieses Moduls sind Eigenschaften des Modells, 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 206 bis 209 UGB (Allaussagen zu Niederstwert, Zuschreibung, Vertriebskosten, Festwert, Durchschnitt und Verbrauchsfolge) | `abschreibungswert_eq_kosten_oder_vergleichswert`, `zuschreibung_geschaeftswert_keine`, `vertriebskosten_ja_gdw`, `durchschnitt_untergrenze`, `endbestand_gesamtbestand_fifo_lifo`
+-- Modultabelle: §§ 206 bis 209 UGB (Allaussagen zu Niederstwert, Zuschreibung, Vertriebskosten, Festwert, Durchschnitt und Verbrauchsfolge) | `abschreibungswert_eq_kosten_oder_vergleichswert`, `zuschreibung_obergrenze`, `vertriebskosten_ja_gdw`, `durchschnitt_untergrenze`, `endbestand_gesamtbestand_fifo_lifo`
 
 namespace AustrianLawLean.UGB.UmlaufvermoegenWertansaetze
 
@@ -76,6 +76,11 @@ theorem abschreibungswert_mono_kosten (k k' : Nat) (m : Option Nat) (b : Nat) (h
     umlaufAbschreibungswert k m b ≤ umlaufAbschreibungswert k' m b := by
   unfold umlaufAbschreibungswert; cases m <;> simp <;> omega
 
+/-- **Satz (nicht fallend im beizulegenden Wert):** Ohne Börsenkurs oder Marktpreis senkt ein höherer beizulegender Wert den Wert nach § 207 Satz 2 nie. -/
+theorem abschreibungswert_mono_beizulegend (k b b' : Nat) (h : b ≤ b') :
+    umlaufAbschreibungswert k none b ≤ umlaufAbschreibungswert k none b' := by
+  unfold umlaufAbschreibungswert; simp; omega
+
 /-- **Satz (nicht fallend im Marktpreis):** Ein höherer Börsenkurs oder Marktpreis senkt den Wert nie. -/
 theorem abschreibungswert_mono_markt (k m m' b : Nat) (h : m ≤ m') :
     umlaufAbschreibungswert k (some m) b ≤ umlaufAbschreibungswert k (some m') b := by
@@ -95,11 +100,11 @@ example :
 
 /-! ## § 208: Wertaufholung -/
 
-/-- **Satz (feststehend schlägt offen):** Beim Geschäfts(Firmen)wert gibt es nie eine Zuschreibung, gleich welche Wertung zu den Gründen vorliegt (auch `offen`). -/
+/-- **Satz (feststehend schlägt offen; ausgewiesen):** Beim Geschäfts(Firmen)wert gibt das Modell `keine` (keine Zuschreibungspflicht), gleich welche Wertung zu den Gründen vorliegt (auch `offen`). -/
 theorem zuschreibung_geschaeftswert_keine (b k v : Nat) (w : Wertung) : zuschreibung b k v w true = .keine := by
   unfold zuschreibung; simp
 
-/-- **Satz:** Bestehen die Gründe der Abschreibung noch (`nein`), gibt es keine Zuschreibung. -/
+/-- **Satz (ausgewiesen, Lesart):** Bestehen die Gründe der Abschreibung noch (`nein`), gibt das Modell keine Zuschreibung. -/
 theorem zuschreibung_nein_keine (b k v : Nat) (g : Bool) : zuschreibung b k v .nein g = .keine := by
   unfold zuschreibung; cases g <;> simp
 
@@ -120,7 +125,7 @@ theorem zuschreibung_hoechstens_werterhoehung (b k v c : Nat) (g : Bool) (h : zu
   cases g <;> simp at h
   omega
 
-/-- **Satz (Beobachtung zum Modell):** Liegt der beizulegende Wert nicht über dem Buchwert, ist die Zuschreibung bei feststehenden Gründen `pflicht 0`, nicht `keine`: Betrag null in beiden Fällen. -/
+/-- **Beobachtung zum Modell (ausgewiesen):** Liegt der beizulegende Wert nicht über dem Buchwert, ist die Zuschreibung bei feststehenden Gründen `pflicht 0`, nicht `keine`: Betrag null in beiden Fällen. -/
 theorem zuschreibung_ohne_werterhoehung (b k v : Nat) (hv : v ≤ b) : zuschreibung b k v .ja false = .pflicht 0 := by
   unfold zuschreibung; simp; omega
 
@@ -181,12 +186,12 @@ theorem festwertAnpassung_wert (bisher neu : Nat) (w : Wertung) (x : Nat) (h : f
   · left; exact h.symm
   · left; exact h.2.symm
 
-/-- **Satz (feststehend schlägt offen):** Für Wertpapiere ist die Gruppenbewertung zulässig, was immer die Wertungen zu Gleichartigkeit und Gleichwertigkeit sind und gleich ob Finanzanlage oder beweglich. -/
+/-- **Satz (feststehend schlägt offen):** Lesart: die drei Gruppen des Abs 2 Satz 1 sind getrennte Möglichkeiten, Wertpapiere brauchen also keine Gleichartigkeit (Wortlautfrage ohne eigenen Rechtssatz). Für Wertpapiere ist die Gruppenbewertung zulässig, was immer die Wertungen zu Gleichartigkeit und Gleichwertigkeit sind und gleich ob Finanzanlage oder beweglich. -/
 theorem gruppe_wertpapier_ja (gleichartig gleichwertig : Wertung) (f bw : Bool) :
     gruppenbewertungZulaessig gleichartig gleichwertig f true bw = .ja := by
   cases gleichartig <;> cases gleichwertig <;> cases f <;> cases bw <;> decide
 
-/-- **Satz (genau wenn keine Gruppe in Betracht kommt):** `nein` genau dann, wenn kein Wertpapier vorliegt, Gruppe 1 ausscheidet (keine Finanzanlage oder kein Vorrat, oder nicht gleichartig) und Gruppe 3 ausscheidet
+/-- **Satz (genau wenn keine Gruppe in Betracht kommt):** `nein` genau dann, wenn kein Wertpapier vorliegt, Gruppe 1 ausscheidet (weder Finanzanlage noch Vorrat, oder nicht gleichartig) und Gruppe 3 ausscheidet
     (nicht beweglich, oder weder gleichartig noch gleichwertig). -/
 theorem gruppe_nein_gdw (gleichartig gleichwertig : Wertung) (f w bw : Bool) :
     gruppenbewertungZulaessig gleichartig gleichwertig f w bw = .nein ↔
@@ -205,6 +210,7 @@ def gesamtWert (zugaenge : List (Nat × Nat)) : Nat := (zugaenge.map fun z => z.
 /-- Summe der Mengen der Zugänge. -/
 def gesamtMenge (zugaenge : List (Nat × Nat)) : Nat := (zugaenge.map fun z => z.1).sum
 
+/-- Hilfssatz (ausgewiesen): Eine Summenfaltung ist der Anfangswert plus die Summe der Bildliste. -/
 theorem foldl_add_summe (g : Nat × Nat → Nat) (l : List (Nat × Nat)) (a : Nat) :
     l.foldl (fun s z => s + g z) a = a + (l.map g).sum := by
   induction l generalizing a with
@@ -226,6 +232,7 @@ theorem durchschnitt_obergrenze (z : List (Nat × Nat)) (h : 0 < gesamtMenge z) 
   rw [gewogenerDurchschnitt_eq]
   exact Nat.lt_mul_div_succ _ h
 
+/-- Hilfssatz: Bei gleichem Preis `p` aller Zugänge ist der Gesamtwert Gesamtmenge mal `p`. -/
 theorem gesamtWert_gleicher_preis (z : List (Nat × Nat)) (p : Nat) (h : ∀ x ∈ z, x.2 = p) : gesamtWert z = gesamtMenge z * p := by
   unfold gesamtWert gesamtMenge
   induction z with
@@ -293,7 +300,7 @@ theorem endbestand_gesamtbestand_fifo_lifo (z : List (Nat × Nat)) (m : Nat) (h 
 example : endbestandWert .fifo [(10, 100), (30, 200)] 41 = 7000 ∧ endbestandWert .lifo [(10, 100), (30, 200)] 41 = 7000 :=
   ⟨by rw [endbestand_gesamtbestand_fifo_lifo _ 41 (by decide)]; decide, by decide⟩
 
-/-- **Satz (Gegenstück bei fallenden Preisen):** Fallen die Preise (erst 200, dann 100), bewertet FIFO einen Endbestand von 15 Stück niedriger als LIFO: 10 mal 100 plus 5 mal 200 gegen 15 mal 200 (Beispiel, kein Allsatz). -/
+/-- **Beispiel (Gegenstück bei fallenden Preisen, kein Allsatz):** Fallen die Preise (erst 200, dann 100), bewertet FIFO einen Endbestand von 15 Stück niedriger als LIFO: 10 mal 100 plus 5 mal 200 gegen 15 mal 200 (Beispiel, kein Allsatz). -/
 theorem fifo_lifo_fallende_preise :
     endbestandWert .fifo [(30, 200), (10, 100)] 15 = 2000 ∧ endbestandWert .lifo [(30, 200), (10, 100)] 15 = 3000 ∧
     endbestandWert .fifo [(30, 200), (10, 100)] 15 < endbestandWert .lifo [(30, 200), (10, 100)] 15 := by decide
