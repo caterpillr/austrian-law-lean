@@ -11,7 +11,7 @@ Fassung: wie `Jugendschutz.Ausgehzeiten` und die Module der Länder (`WrJSchG.Au
 
 `Jugendschutz.Ausgehzeiten` sagt im Kopf: Wird die Grenzminute in allen Ländern gleich als verboten gelesen, ‚ist zu erwarten, dass Ordnung und
 Monotonie bleiben (nicht bewiesen)‘, und bei länderweiser Lesart nach der Fassung zerfalle die Standardgruppe an den Grenzminuten, ‚das beweist
-dieses Modul nicht‘. Dieses Modul beweist beides. Es ist reine Lesart-Arbeit: Das Gesetz sagt nicht, ob 23:00 Uhr zur erlaubten oder zur
+dieses Modul nicht‘. Dieses Modul beweist für `erlaubteZeitG` die Monotonie, die Gleichheit der Standardgruppe, die Ordnung Oberösterreich und Salzburg gegen die Standardgruppe (nicht die echte Strenge und nicht die Unvergleichbarkeit) und den Zerfall der Standardgruppe nach der Fassung. Es ist reine Lesart-Arbeit: Das Gesetz sagt nicht, ob 23:00 Uhr zur erlaubten oder zur
 verbotenen Zeit gehört (Wortlautfrage ohne eigenen Rechtssatz, nicht als Spannung geführt); die Rechtsprechung dazu wurde nicht gesucht.
 
 ## Modell
@@ -22,7 +22,8 @@ verbotenen Zeit gehört (Wortlautfrage ohne eigenen Rechtssatz, nicht als Spannu
 * `lesartFassung` ordnet jedem Land die Lesart zu, die seine Formulierung nahelegt: Wien, Burgenland, Niederösterreich, Steiermark und
   Oberösterreich beschreiben die erlaubte Zeit, Kärnten, Salzburg, Tirol und Vorarlberg die verbotene (Zuordnung wie im Kopf von
   `Jugendschutz.Ausgehzeiten`, aus den Zitaten in den Länder-Modulen übernommen; sie ist eine **Lesart**, kein Gesetzesinhalt, und der Text
-  der Verbotsfassungen sagt ebensowenig, ob die Endminute des Verbots selbst verboten ist).
+  der Verbotsfassungen sagt ebensowenig, ob die Endminute des Verbots selbst verboten ist). Kärnten führt `KJSG.Querschnitt` mit der
+  Einheitslesart ‚erlaubt‘; hier wird es gegen diese Lesart nach seiner Verbotsformulierung gelesen.
 
 ## Befunde (für `erlaubteZeitG`, ohne Begleitung, Heimweg und Ausnahmen)
 
@@ -36,9 +37,9 @@ verbotenen Zeit gehört (Wortlautfrage ohne eigenen Rechtssatz, nicht als Spannu
   und zu jeder Uhrzeit dieselbe erlaubte Zeit genau dann, wenn sie dieselbe Lesart haben; Wien und Tirol unterscheiden sich um 23:00 Uhr
   für 13-Jährige (`wien_tirol_grenzminute`).
 * **Älter ist nie strenger bleibt nach der Fassung (`erlaubteZeitFassung_monoton`).**
-* **Oberösterreich ist dann nicht mehr strenger als jedes Land der Standardgruppe (`ooe_nicht_strenger_als_tirol`):** Um 5:00 Uhr ist ein
-  13-Jähriger in Oberösterreich erlaubt (geschlossene Lesart), in Tirol nicht. Die Abweichung liegt für Länder der Standardgruppe aber nur bei
-  dieser einen Minute (`ooe_strenger_als_standard_fassung`).
+* **Die Ordnung ‚Oberösterreich strenger als Standard‘ bricht gegenüber Tirol (`ooe_nicht_strenger_als_tirol`):** Um 5:00 Uhr ist ein
+  13-Jähriger in Oberösterreich erlaubt (geschlossene Lesart), in Tirol nicht. Gegenüber Wien, Burgenland, Niederösterreich und Steiermark bleibt sie
+  bestehen; gegenüber Kärnten, Tirol und Vorarlberg bricht sie nur bei 5:00 Uhr unter 16 Jahren (`ooe_strenger_als_standard_fassung`).
 
 ## Nicht modelliert
 
@@ -61,20 +62,20 @@ inductive Grenzminute
   deriving DecidableEq, Repr
 
 /-- Beginn der erlaubten Zeit (`lo`): ab `lo` in der Lesart `g`. -/
-def ab (g : Grenzminute) (lo t : Nat) : Bool :=
+def abG (g : Grenzminute) (lo t : Nat) : Bool :=
   match g with
   | .erlaubt => decide (lo ≤ t)
   | .verboten => decide (lo < t)
 
 /-- Ende der erlaubten Zeit (`hi`): bis `hi` in der Lesart `g`. -/
-def bis (g : Grenzminute) (hi t : Nat) : Bool :=
+def bisG (g : Grenzminute) (hi t : Nat) : Bool :=
   match g with
   | .erlaubt => decide (t ≤ hi)
   | .verboten => decide (t < hi)
 
 /-- Zeitraum von `lo` bis `hi` in Minuten, über Mitternacht, wenn `hi < lo` (wie `Uhrzeit.zwischen`, mit Lesart der Grenzen). -/
 def zeitG (g : Grenzminute) (lo hi t : Nat) : Bool :=
-  if lo ≤ hi then ab g lo t && bis g hi t else ab g lo t || bis g hi t
+  if lo ≤ hi then abG g lo t && bisG g hi t else abG g lo t || bisG g hi t
 
 /-- Die erlaubte Zeit eines Landes in der Lesart `g`: Tabelle von `erlaubteZeit_minuten` (Standardgruppe: unter 14 Jahren 5:00 bis 23:00,
     14 und 15 Jahre 5:00 bis 1:00, ab 16 frei; Oberösterreich 22:00 und 0:00; Salzburg zusätzlich unter 12 Jahren bis 21:00). -/
@@ -116,7 +117,7 @@ theorem erlaubteZeitG_iff (g : Grenzminute) (land : Bundesland) (alter : Nat) (t
              (12 ≤ alter ∧ alter < 14 ∧ 300 < t.minute ∧ t.minute < 1380) ∨
              (14 ≤ alter ∧ alter < 16 ∧ (300 < t.minute ∨ t.minute < 60)) ∨ 16 ≤ alter))) := by
   cases g <;> cases land <;>
-    (simp only [erlaubteZeitG, istStandard, zeitG, ab, bis]
+    (simp only [erlaubteZeitG, istStandard, zeitG, abG, bisG]
      by_cases h12 : alter < 12 <;> by_cases h14 : alter < 14 <;> by_cases h16 : alter < 16 <;>
       simp [h12, h14, h16] <;> omega)
 
@@ -184,7 +185,7 @@ theorem salzburg_strenger_als_standardG (g : Grenzminute) (land : Bundesland) (h
     Oberösterreich beschreiben die erlaubte Zeit (`.erlaubt`), Kärnten, Salzburg, Tirol und Vorarlberg die verbotene (`.verboten`). -/
 def lesartFassung : Bundesland → Grenzminute
   | .kaernten | .salzburg | .tirol | .vorarlberg => .verboten
-  | _ => .erlaubt
+  | .burgenland | .niederoesterreich | .oberoesterreich | .steiermark | .wien => .erlaubt
 
 /-- Die erlaubte Zeit eines Landes in der Lesart seiner Fassung. -/
 def erlaubteZeitFassung (land : Bundesland) (alter : Nat) (t : Uhrzeit) : Bool :=
@@ -221,8 +222,8 @@ theorem ooe_nicht_strenger_als_tirol :
     erlaubteZeitFassung .oberoesterreich 13 (Uhrzeit.um 5 0) = true ∧ erlaubteZeitFassung .tirol 13 (Uhrzeit.um 5 0) = false := by
   decide
 
-/-- **Die Abweichung ist auf die Minute 5:00 Uhr beschränkt:** Was in Oberösterreich (nach der Fassung) erlaubt ist, ist in jedem Land der
-    Standardgruppe (nach seiner Fassung) erlaubt, es sei denn, die Uhrzeit ist 5:00 Uhr und das Land liest offen; unter 16 Jahren. -/
+/-- **Die Abweichung ist auf die Minute 5:00 Uhr beschränkt:** Ist etwas in Oberösterreich (nach der Fassung) erlaubt, in einem Land der
+    Standardgruppe (nach seiner Fassung) aber nicht, dann ist die Uhrzeit 5:00 Uhr, das Alter unter 16 und das Land liest die Grenzminute als verboten. -/
 theorem ooe_strenger_als_standard_fassung (land : Bundesland) (h : istStandard land = true) (alter : Nat) (t : Uhrzeit)
     (ho : erlaubteZeitFassung .oberoesterreich alter t = true) (hn : erlaubteZeitFassung land alter t = false) :
     t.minute = 300 ∧ alter < 16 ∧ lesartFassung land = .verboten := by
