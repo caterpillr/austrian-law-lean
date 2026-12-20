@@ -845,6 +845,7 @@ import AustrianLawLean.EStG.LohnkontoEinbehaltung
 import AustrianLawLean.EStG.Lohnsteuer
 import AustrianLawLean.EStG.LohnsteuerAbzugsposten
 import AustrianLawLean.EStG.LohnsteuerBesondere
+import AustrianLawLean.EStG.LohnsteuerBesondereAllaussagen
 import AustrianLawLean.EStG.LohnsteuerkarteAbsetzbetraege
 import AustrianLawLean.EStG.LohnsteuerkarteGemeinde
 import AustrianLawLean.EStG.LohnsteuerPruefung
@@ -1329,6 +1330,7 @@ import AustrianLawLean.Fragen.Lehrerdienstrecht
 import AustrianLawLean.Fragen.Leiharbeit
 import AustrianLawLean.Fragen.Lenkberechtigung
 import AustrianLawLean.Fragen.Lohnsteuer
+import AustrianLawLean.Fragen.LohnsteuerBesondereAllaussagen
 import AustrianLawLean.Fragen.Maut
 import AustrianLawLean.Fragen.Mediation
 import AustrianLawLean.Fragen.Meinung
