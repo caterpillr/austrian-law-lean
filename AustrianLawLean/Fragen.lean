@@ -1359,12 +1359,14 @@ theorem praxis_Meldepflicht_grenze :
 /-- **Frage:** Reicht beim Tageskurs die bloße Angabe eines Zahlenwerts?
     **Antwort:** Nein. Im geprüften Fall fehlt der Kursnachweis. -/
 theorem praxis_Rechnungsbetraege :
-    AustrianLawLean.UStG.Rechnungsbetraege.euro (.tag false) 100 1 1 = none := by decide +kernel
+    AustrianLawLean.UStG.Rechnungsbetraege.umrechnen (.tag false) (.tag ⟨2026,1,15⟩) 100 100 1 1 =
+      .tageskursNichtBelegt := by decide +kernel
 
 /-- **Frage:** Sind für 100,03 Euro netto bei 20 Prozent im kaufmännischen Modell 20,01 Euro möglich?
-    **Antwort:** Ja, für diese einzelne Position. -/
+    **Antwort:** Ja, für diese einzelne Position im kaufmännischen Modell; das Gesetz schreibt keine Rundung vor, bei abgeschnittener Rundung weicht 20,01 Euro vom Modell ab. -/
 theorem praxis_Rechnungsbetraege_grenze :
-    AustrianLawLean.UStG.Rechnungsbetraege.passend [(.normal,10003)] (.gesamt false false false 2001) true true = true := by decide +kernel
+    AustrianLawLean.UStG.Rechnungsbetraege.passend [(.normal,10003)] (.gesamt false false false 2001) .jePosten .kaufmaennisch = .passt ∧
+    AustrianLawLean.UStG.Rechnungsbetraege.passend [(.normal,10003)] (.gesamt false false false 2001) .jePosten .abschneiden = .weichtAb := by decide +kernel
 /-- **Frage:** Kann eine geringe Lizenzgebühr ab 2026 allein wegen der Höhe von der Mitteilung ausgenommen werden?
     **Antwort:** Nein. Die Ausnahme erfasst nur die Ziffern 1 bis 8. -/
 theorem praxis_BetrieblicheMeldung :

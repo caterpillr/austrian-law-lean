@@ -134,7 +134,7 @@ Eintrag im Register der Befunde (`Befunde.Register`). Was „im Modell“ gilt, 
 - **Reicht bei 55.000 Euro maßgeblichem Vorjahresumsatz eine um einen Cent zu niedrige Vorauszahlung für den Entfall?** Nein. Der geschuldete Betrag muss im geprüften Fall bis zur Fälligkeit vollständig entrichtet sein. (`praxis_Meldepflicht`)
 - **Verhindert ein einziges Vorquartal mit 50.000,01 Euro die EU-Betragsbedingung?** Ja, auch bei niedrigem laufendem Umsatz. (`praxis_Meldepflicht_grenze`)
 - **Reicht beim Tageskurs die bloße Angabe eines Zahlenwerts?** Nein. Im geprüften Fall fehlt der Kursnachweis. (`praxis_Rechnungsbetraege`)
-- **Sind für 100,03 Euro netto bei 20 Prozent im kaufmännischen Modell 20,01 Euro möglich?** Ja, für diese einzelne Position. (`praxis_Rechnungsbetraege_grenze`)
+- **Sind für 100,03 Euro netto bei 20 Prozent im kaufmännischen Modell 20,01 Euro möglich?** Ja, für diese einzelne Position im kaufmännischen Modell; das Gesetz schreibt keine Rundung vor, bei abgeschnittener Rundung weicht 20,01 Euro vom Modell ab. (`praxis_Rechnungsbetraege_grenze`)
 - **Kann eine geringe Lizenzgebühr ab 2026 allein wegen der Höhe von der Mitteilung ausgenommen werden?** Nein. Die Ausnahme erfasst nur die Ziffern 1 bis 8. (`praxis_BetrieblicheMeldung`)
 - **Gilt der bisherige Pauschalbetrag bei einem 2027 begonnenen Wirtschaftsjahr weiter?** Der Modellzweig verweist auf die gesonderte Mobiliarprüfung. (`praxis_BetrieblicheMeldung_grenze`)
 - **Schließt ein anderer elektronischer Prüfpfad die Echtheit automatisch aus?** Offen. Die ausdrücklich genannten Wege sind hinreichend. (`praxis_Belegformen`)
