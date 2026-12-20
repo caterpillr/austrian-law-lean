@@ -136,6 +136,8 @@ Zweiter Lauf (voll, nach den neuen Sätzen; `-j 1`): 151 Mutanten, 124 gültig, 
 
 Handmutanten (Kopien unter `~/scratch/eo/tmp-Verwalter79/hm/`) für die Definitionen ohne gültigen Werkzeug-Mutanten (`vertreter80`, `begruendung80c`, `enthebung80c`, `einvernehmung80c`, `neubestellung80c`): 12 Mutanten, alle getötet; eine unveränderte Kopie übersetzt fehlerfrei. Die Sätze ohne brechenden Werkzeug-Mutanten (`zustelltag_rechtzeitig79`, `antrag80c_zustelltag`, `enthebung80c_beispiele`, `einvernehmung80c_beispiele`, `neubestellung80c_beispiele`) betreffen diese Definitionen oder gelten für alle Eingaben.
 
+Nachlauf nach dem Review: geändert sind nur Doc-Kommentare (Parameter in Worten), keine Definition und kein Satz; die Zahlen des zweiten Laufs gelten unverändert.
+
 ## Nicht modelliert
 
 Alle Stellen der §§ 79 bis 80d sind mit `@key` abgebildet. Nicht abgebildet sind die Führung der Verwalterliste, der Begriff des nahen Angehörigen nach § 32 IO (Wertung), die Höhe der Mindestentlohnung (gerechnet zu § 82 im Modul der §§ 81 bis 82c) und die Rechtssätze zu früheren Fassungen der §§ 79 und 80 (Anerkennung und Vollstreckung ausländischer Exekutionstitel).
@@ -189,7 +191,7 @@ structure Verwalter79 where
 
 /-! ## Bestellung, Kostenvorschuss, Anfechtung, Zwangsverwalter (§ 79) -/
 
-/-- **§ 79 Abs 1 Satz 1 und 2:** Ist ein Verwalter zu bestellen? `vorgesehen` ist der Ausgang der Bestimmung, die einen Verwalter vorsieht (etwa `Exekutionspaket19.verwalter20`). ‚nur …, wenn dies in diesem Gesetz vorgesehen ist‘ und ‚erst …, sobald ein Kostenvorschuss zur Deckung der Mindestentlohnung … erlegt worden ist‘ (`vorschussErlegt`) sind notwendige Bedingungen: fehlt der Vorschuss oder sieht das Gesetz nichts vor, `ausgeschlossen` (feststehend schlägt offen). Sind beide erfüllt, folgt die Pflicht aus der vorsehenden Bestimmung (ihr `besteht` bleibt, ihr `offen` auch), nicht aus § 79.
+/-- **§ 79 Abs 1 Satz 1 und 2:** Ist ein Verwalter zu bestellen? Der erste Parameter ist der Ausgang der Bestimmung, die einen Verwalter vorsieht (etwa `Exekutionspaket19.verwalter20`). ‚nur …, wenn dies in diesem Gesetz vorgesehen ist‘ und ‚erst …, sobald ein Kostenvorschuss zur Deckung der Mindestentlohnung … erlegt worden ist‘ (Tatsache) sind notwendige Bedingungen: fehlt der Vorschuss oder sieht das Gesetz nichts vor, `ausgeschlossen` (feststehend schlägt offen). Sind beide erfüllt, folgt die Pflicht aus der vorsehenden Bestimmung (ihr `besteht` bleibt, ihr `offen` auch), nicht aus § 79.
     * @key p79/abs1/satz1
     * @key p79/abs1/satz2 -/
 def bestellung79 (vorgesehen : Ausgang) (vorschussErlegt : Bool) : Ausgang :=
@@ -199,12 +201,12 @@ def bestellung79 (vorgesehen : Ausgang) (vorschussErlegt : Bool) : Ausgang :=
     | .offen => .offen
     | _ => .ausgeschlossen
 
-/-- **§ 79 Abs 2:** Ist die aufgetragene Frist zum Erlag des Kostenvorschusses (in Tagen, `tage`) zulässig bemessen? ‚binnen einer mindestens vierwöchigen Frist‘: unter 28 Tagen `ausgeschlossen`, ab 28 Tagen `besteht` (wie lang darüber, ist Ermessen des Gerichts).
+/-- **§ 79 Abs 2:** Ist die aufgetragene Frist zum Erlag des Kostenvorschusses (in Tagen) zulässig bemessen? ‚binnen einer mindestens vierwöchigen Frist‘: unter 28 Tagen `ausgeschlossen`, ab 28 Tagen `besteht` (wie lang darüber, ist Ermessen des Gerichts).
     * @key p79/abs2 -/
 def vorschussfrist79 (tage : Nat) : Ausgang :=
   if tage < 28 then .ausgeschlossen else .besteht
 
-/-- **§ 79 Abs 1 Satz 2 und Abs 2 mit § 20 (je Sicht):** Erfasst das bewilligte erweiterte Exekutionspaket am Tag `tag` die Exekutionsart `art`? Der Auftrag zum Erlag (Frist von `tage` Tagen ab der Zustellung `zustellung`, Ende über `Saeumnis55a.fristEnde56`, offener Rahmen) und der Tag des Erlags (`erlag`, keiner: `none`). Nach dem **Wortlaut** nennt § 79 keine Folge des fehlenden Vorschusses für den Umfang: wie bewilligt (`Exekutionspaket19.umfangNachVorschuss20`). Nach der **Rechtsprechung** (LG für ZRS Wien RWZ0000225, zweite Instanz) ist ohne Vorschuss auf das einfache Paket einzuschränken; **Folgerung** (nicht im Rechtssatz): ab dem Ablauf der Frist, im offenen Rahmen `offen`, vorher und nach einem Erlag wie mit Vorschuss.
+/-- **§ 79 Abs 1 Satz 2 und Abs 2 mit § 20 (je Sicht):** Erfasst das bewilligte erweiterte Exekutionspaket an einem Tag eine Exekutionsart? Der Auftrag zum Erlag (Frist in Tagen ab der Zustellung des Auftrags, Ende über `Saeumnis55a.fristEnde56`, offener Rahmen) und der Tag des Erlags (keiner: `none`). Nach dem **Wortlaut** nennt § 79 keine Folge des fehlenden Vorschusses für den Umfang: wie bewilligt (`Exekutionspaket19.umfangNachVorschuss20`). Nach der **Rechtsprechung** (LG für ZRS Wien RWZ0000225, zweite Instanz) ist ohne Vorschuss auf das einfache Paket einzuschränken; **Folgerung** (nicht im Rechtssatz): ab dem Ablauf der Frist, im offenen Rahmen `offen`, vorher und nach einem Erlag wie mit Vorschuss.
     * @key p79/abs2 -/
 def umfang79 (s : Sicht5b) (k : Fristkalender) (zustellung : KalenderTag) (tage : Nat) (erlag : Option KalenderTag) (tag : KalenderTag)
     (art : Exekutionsart19) : Ausgang :=
@@ -229,7 +231,7 @@ inductive Beschluss79 where
   | sonstiger
   deriving DecidableEq, Repr
 
-/-- **§ 79 Abs 3 und § 80c Abs 4 Satz 2 mit § 65 Abs 1 (je Sicht):** Ist der Rekurs zulässig? ‚ist nicht anfechtbar‘ (§ 79 Abs 3) und ‚ist kein Rekurs zulässig‘ (§ 80c Abs 4 Satz 2) erklären den Beschluss für unanfechtbar; für andere Beschlüsse sagen §§ 79 bis 80d das nicht, eine andere Bestimmung kann es (`andereBestimmung`, Wertung). Gerechnet mit `Rekurs65.rekurs65`.
+/-- **§ 79 Abs 3 und § 80c Abs 4 Satz 2 mit § 65 Abs 1 (je Sicht):** Ist der Rekurs zulässig? ‚ist nicht anfechtbar‘ (§ 79 Abs 3) und ‚ist kein Rekurs zulässig‘ (§ 80c Abs 4 Satz 2) erklären den Beschluss für unanfechtbar; für andere Beschlüsse sagen §§ 79 bis 80d das nicht, eine andere Bestimmung kann es (Wertung). Gerechnet mit `Rekurs65.rekurs65`.
     * @key p79/abs3
     * @key p80c/abs4/satz2 -/
 def rekurs79 (s : Sicht5b) (b : Beschluss79) (andereBestimmung abgesondertVersagt beschwer rechtsschutzinteresse : Wertung) : Ausgang :=
@@ -239,7 +241,7 @@ def rekurs79 (s : Sicht5b) (b : Beschluss79) (andereBestimmung abgesondertVersag
     | _ => .nein
   Rekurs65.rekurs65 s (Wertung.oder hier andereBestimmung) abgesondertVersagt beschwer rechtsschutzinteresse
 
-/-- **§ 79 Abs 4:** Gilt eine Rechtsfolge der §§ 79 bis 84 (`regel`, ihr Ausgang beim Verwalter) für die Art `a`? Beim Verwalter unmittelbar; beim Zwangsverwalter ‚soweit in diesem Gesetz nichts anderes angeordnet ist‘ (Wertung `andersAngeordnet`): nicht angeordnet, dann `regel`; angeordnet, dann sagt Abs 4 nichts (‚nicht geregelt‘); offen, dann `offen`, außer `regel` sagt selbst nichts.
+/-- **§ 79 Abs 4:** Gilt eine Rechtsfolge der §§ 79 bis 84 (ihr Ausgang beim Verwalter) für die Art des Verwalters? Beim Verwalter unmittelbar; beim Zwangsverwalter ‚soweit in diesem Gesetz nichts anderes angeordnet ist‘ (Wertung): nicht angeordnet, dann diese Rechtsfolge; angeordnet, dann sagt Abs 4 nichts (‚nicht geregelt‘); offen, dann `offen`, außer die Rechtsfolge sagt selbst nichts.
     * @key p79/abs4 -/
 def fuerArt79 (a : Art79) (andersAngeordnet : Wertung) (regel : Ausgang) : Ausgang :=
   match a with
@@ -290,7 +292,7 @@ def bestellbar80 (p : Person80) : Ausgang :=
         (Wertung.und (Wertung.und p.unabhaengigVomVerpflichteten p.unabhaengigVonGlaeubigern)
           (Wertung.und (Wertung.nicht p.naherAngehoeriger) (Wertung.nicht p.konkurrent)))))
 
-/-- **§ 80 Abs 2:** Ist dem Verwalter eine Bestellungsurkunde auszufertigen? ‚auf dessen Antrag‘ (`antrag`): `besteht`; ohne Antrag sagt Abs 2 nichts.
+/-- **§ 80 Abs 2:** Ist dem Verwalter eine Bestellungsurkunde auszufertigen? ‚auf dessen Antrag‘ (Tatsache): `besteht`; ohne Antrag sagt Abs 2 nichts.
     * @key p80/abs2 -/
 def urkunde80 (antrag : Bool) : Ausgang :=
   if antrag then .besteht else .nichtGeregelt
@@ -383,7 +385,7 @@ def keineAusListe80a (l : Lesart80a) (liste : List Listenperson80a) : Wertung :=
       (Wertung.ofBool (liste.all (fun p => !p.bereit)))
   | .zusammen => Wertung.nicht (irgendeine80a (liste.map (fun p => Wertung.und p.erfuellt (Wertung.ofBool p.bereit))))
 
-/-- **§ 80a Abs 3 (eine Lesart):** Kann das Gericht eine nicht in die Verwalterliste eingetragene Person auswählen? Wenn keine Person der Liste in Betracht kommt (`keineAusListe80a`) oder die Person außerhalb der Liste ‚besser geeignet‘ (`besserGeeignet80a` mit dem Vergleich `vergleich`) und ‚zur Übernahme bereit‘ (`bereit`) ist: `besteht`; sonst sagt Abs 3 nichts (‚kann … wenn‘, kein ‚nur‘).
+/-- **§ 80a Abs 3 (eine Lesart):** Kann das Gericht eine nicht in die Verwalterliste eingetragene Person auswählen? Wenn keine Person der Liste in Betracht kommt (`keineAusListe80a`) oder die Person außerhalb der Liste ‚besser geeignet‘ (`besserGeeignet80a` mit dem Vergleich der Eignung) und ‚zur Übernahme bereit‘ (Tatsache) ist: `besteht`; sonst sagt Abs 3 nichts (‚kann … wenn‘, kein ‚nur‘).
     * @key p80a/abs3 -/
 def ausserhalbNach80a (l : Lesart80a) (liste : List Listenperson80a) (vergleich : Abwaegung80a) (bereit : Bool) : Ausgang :=
   folgeWenn (Wertung.oder (keineAusListe80a l liste) (Wertung.und (besserGeeignet80a vergleich) (Wertung.ofBool bereit)))
@@ -399,7 +401,7 @@ def alle80a : List Wertung → Wertung
   | [] => .ja
   | w :: r => Wertung.und w (alle80a r)
 
-/-- **§ 80a Abs 4 Satz 1:** Darf die Person in verbundenen Verfahren bestellt werden? ‚In nach § 33 Abs. 1 verbundenen Verfahren‘ (`verbunden`, Tatsache) ‚ist dieselbe Person … zu bestellen, die die Voraussetzungen zur Bestellung in allen Verfahren erfüllt‘ (`erfuelltJe`, je Verfahren eine Wertung): erfüllt sie sie nicht in allen, `ausgeschlossen`; sonst wählt das Gericht (‚nicht geregelt‘). Nicht verbunden: ‚nicht geregelt‘. Keine Verfahren, oder verbunden mit weniger als zwei: `none`.
+/-- **§ 80a Abs 4 Satz 1:** Darf die Person in verbundenen Verfahren bestellt werden? ‚In nach § 33 Abs. 1 verbundenen Verfahren‘ (Tatsache) ‚ist dieselbe Person … zu bestellen, die die Voraussetzungen zur Bestellung in allen Verfahren erfüllt‘ (je Verfahren eine Wertung): erfüllt sie sie nicht in allen, `ausgeschlossen`; sonst wählt das Gericht (‚nicht geregelt‘). Nicht verbunden: ‚nicht geregelt‘. Keine Verfahren, oder verbunden mit weniger als zwei: `none`.
     * @key p80a/abs4/satz1 -/
 def verbunden80a (verbunden : Bool) (erfuelltJe : List Wertung) : Option Ausgang :=
   if erfuelltJe = [] then none
@@ -469,7 +471,7 @@ inductive Bezug80b where
   | zustellung
   deriving DecidableEq, Repr
 
-/-- **§ 80b Abs 2 Z 1 und 2 (Rückblick):** Liegt das Ende eines Mandats (`ende`) ‚innerhalb von `jahre` Jahren vor der Verwaltung‘ (Beginn `beginn`)? Gezählt mit `Grundlagen.Datum.plusJahre` (Jahrestag, 29. Februar wird zum 28.): `ja`, wenn das Ende plus `jahre` Jahre nach dem Beginn liegt, `nein`, wenn davor; genau am Jahrestag ist offen, ob der Tag noch dazugehört (`offen`).
+/-- **§ 80b Abs 2 Z 1 und 2 (Rückblick):** Liegt das Ende eines Mandats ‚innerhalb von‘ fünf oder drei ‚Jahren vor der Verwaltung‘ (Zahl der Jahre und Beginn der Verwaltung sind Eingaben)? Gezählt mit `Grundlagen.Datum.plusJahre` (Jahrestag, 29. Februar wird zum 28.): `ja`, wenn das Ende plus die Zahl der Jahre nach dem Beginn liegt, `nein`, wenn davor; genau am Jahrestag ist offen, ob der Tag noch dazugehört (`offen`).
     * Keine Stelle des Gesetzes; Baustein für `bekanntgabe80b`. -/
 def innerhalb80b (jahre : Nat) (ende beginn : KalenderTag) : Wertung :=
   let grenze := (ende.val.plusJahre jahre).toTag
@@ -495,7 +497,7 @@ def jedenfalls80b (v : Verwalter79) (beginn : KalenderTag) (m : Mandat80b) : Wer
     | .betreibenderGlaeubiger, some e => innerhalb80b 3 e beginn
     | _, some e => Wertung.ofBool (decide (beginn.val.toTag ≤ e.val.toTag))
 
-/-- **§ 80b Abs 2 und 3 (eine Lesart des Bezugstags):** Hat der Verwalter das Mandat dem Gericht anzuzeigen oder bekanntzugeben? Satz 1: Umstände, ‚die geeignet sind, seine Unabhängigkeit in Zweifel zu ziehen‘ (Wertung `zweifel`), ‚unverzüglich‘; Satz 2: ‚jedenfalls‘ die Mandate der Z 1 bis 3 (`jedenfalls80b`). Eines davon: `besteht`; keines: ‚nicht geregelt‘. Beginn der Verwaltung nach `Bezug80b`; eine Zustellung (`zustellung`) vor dem Bestellungsbeschluss ist unmöglich: `none`.
+/-- **§ 80b Abs 2 und 3 (eine Lesart des Bezugstags):** Hat der Verwalter das Mandat dem Gericht anzuzeigen oder bekanntzugeben? Satz 1: Umstände, ‚die geeignet sind, seine Unabhängigkeit in Zweifel zu ziehen‘ (Wertung), ‚unverzüglich‘; Satz 2: ‚jedenfalls‘ die Mandate der Z 1 bis 3 (`jedenfalls80b`). Eines davon: `besteht`; keines: ‚nicht geregelt‘. Beginn der Verwaltung nach `Bezug80b`; eine Zustellung vor dem Bestellungsbeschluss ist unmöglich: `none`.
     * @key p80b/abs2/satz1
     * @key p80b/abs2/satz2
     * @key p80b/abs3 -/
@@ -514,7 +516,7 @@ def bekanntgabeBeide80b (v : Verwalter79) (zustellung : KalenderTag) (zweifel : 
   | some a, some b => some (beide5b a b)
   | _, _ => none
 
-/-- **§ 80b Abs 4:** Sind die bekanntgegebenen Umstände den Parteien mitzuteilen? Bekanntgegeben (`bekanntgegeben`) und nicht zum Anlass einer Enthebung genommen (`deshalbEnthoben`): `besteht`; sonst sagt Abs 4 nichts.
+/-- **§ 80b Abs 4:** Sind die bekanntgegebenen Umstände den Parteien mitzuteilen? Bekanntgegeben und nicht zum Anlass einer Enthebung genommen (Tatsachen): `besteht`; sonst sagt Abs 4 nichts.
     * @key p80b/abs4 -/
 def mitteilung80b (bekanntgegeben deshalbEnthoben : Bool) : Ausgang :=
   if bekanntgegeben && !deshalbEnthoben then .besteht else .nichtGeregelt
@@ -531,7 +533,7 @@ inductive Antragsteller80c where
   | sonstiger
   deriving DecidableEq, Repr
 
-/-- **§ 80c Abs 1 Satz 1:** Kann der Antragsteller die Enthebung nach Abs 1 beantragen? Betreibender Gläubiger und Verpflichteter ‚innerhalb von 14 Tagen nach Zustellung des Beschlusses über die Bestellung‘ (Tag `zustellung`, Antrag am Tag `einbringung`): rechtzeitig `besteht`, nach dem Ende `ausgeschlossen` (Frist der Befugnis), im offenen Rahmen `offen` (`Saeumnis55a.fristEnde56`, Zustelltag zählt nicht, § 126 Abs 2 ZPO offen). Ein Antrag vor der Zustellung ist rechtzeitig. Andere Antragsteller: Abs 1 sagt nichts (Abs 2 bleibt).
+/-- **§ 80c Abs 1 Satz 1:** Kann der Antragsteller die Enthebung nach Abs 1 beantragen? Betreibender Gläubiger und Verpflichteter ‚innerhalb von 14 Tagen nach Zustellung des Beschlusses über die Bestellung‘ (Tag der Zustellung, Tag der Einbringung des Antrags): rechtzeitig `besteht`, nach dem Ende `ausgeschlossen` (Frist der Befugnis), im offenen Rahmen `offen` (`Saeumnis55a.fristEnde56`, Zustelltag zählt nicht, § 126 Abs 2 ZPO offen). Ein Antrag vor der Zustellung ist rechtzeitig. Andere Antragsteller: Abs 1 sagt nichts (Abs 2 bleibt).
     * @key p80c/abs1/satz1 -/
 def antrag80c (k : Fristkalender) (a : Antragsteller80c) (zustellung einbringung : KalenderTag) : Ausgang :=
   match a with
@@ -545,7 +547,7 @@ def begruendung80c (a : Antragsteller80c) : Ausgang :=
   | .sonstiger => .nichtGeregelt
   | _ => .besteht
 
-/-- **§ 80c Abs 2 mit § 80a Abs 4 Satz 2:** Hat das Exekutionsgericht den Verwalter zu entheben? ‚jederzeit aus wichtigen Gründen von Amts wegen oder auf Antrag‘ (Wertung `wichtigerGrund`; Zeitpunkt und Anlass sind unerheblich und deshalb keine Parameter) oder nach § 80a Abs 4 Satz 2 (`nach80a`, etwa aus `enthebung80a`): eines `besteht`, dann `besteht`; sonst `offen`, wenn eines offen ist, und ‚nicht geregelt‘, wenn keines etwas sagt.
+/-- **§ 80c Abs 2 mit § 80a Abs 4 Satz 2:** Hat das Exekutionsgericht den Verwalter zu entheben? ‚jederzeit aus wichtigen Gründen von Amts wegen oder auf Antrag‘ (Wertung; Zeitpunkt und Anlass sind unerheblich und deshalb keine Parameter) oder nach § 80a Abs 4 Satz 2 (Ausgang, etwa aus `enthebung80a`): eines `besteht`, dann `besteht`; sonst `offen`, wenn eines offen ist, und ‚nicht geregelt‘, wenn keines etwas sagt.
     * @key p80c/abs2 -/
 def enthebung80c (wichtigerGrund : Wertung) (nach80a : Ausgang) : Ausgang :=
   match folgeWenn wichtigerGrund, nach80a with
@@ -565,7 +567,7 @@ inductive Anzuhoeren80c where
   | betreibenderGlaeubiger
   deriving DecidableEq, Repr
 
-/-- **§ 80c Abs 3:** Ist die Person vor der Entscheidung über den Antrag (`antrag`; `none`: Enthebung von Amts wegen, keine Entscheidung über einen Antrag) einzuvernehmen? ‚Sofern dies rechtzeitig möglich ist‘ (Wertung `rechtzeitigMoeglich`): der Verwalter stets, ‚je nach der Person des Antragstellers‘ der Verpflichtete (beim Antrag des Gläubigers) oder der betreibende Gläubiger (beim Antrag des Verpflichteten); sonst sagt Abs 3 nichts.
+/-- **§ 80c Abs 3:** Ist die Person vor der Entscheidung über den Antrag (Antragsteller; `none`: Enthebung von Amts wegen, keine Entscheidung über einen Antrag) einzuvernehmen? ‚Sofern dies rechtzeitig möglich ist‘ (Wertung): der Verwalter stets, ‚je nach der Person des Antragstellers‘ der Verpflichtete (beim Antrag des Gläubigers) oder der betreibende Gläubiger (beim Antrag des Verpflichteten); sonst sagt Abs 3 nichts.
     * @key p80c/abs3 -/
 def einvernehmung80c (antrag : Option Antragsteller80c) (p : Anzuhoeren80c) (rechtzeitigMoeglich : Wertung) : Ausgang :=
   match antrag, p with
@@ -594,7 +596,7 @@ def neubestellung80c (w : Option Wegfall80c) : Ausgang :=
 
 /-! ## Informationsaustausch und Akteneinsicht (§ 80d) -/
 
-/-- **§ 80d Abs 1:** Haben Verwalter und Vollstreckungsorgan einander die Information über die Exekutionsart `art` zu erteilen? Bei verbundenen Verfahren (`verbunden`, Tatsache) ‚soweit die Verfahren die gleichen Exekutionsmittel umfassen‘ (beide Anträge erfassen `art`, `Exekutionspaket19.erfasst19`) und die Information für das andere Verfahren ‚von Bedeutung‘ ist (Wertung): `besteht`; sonst sagt Abs 1 nichts (‚soweit‘, kein ‚nur‘).
+/-- **§ 80d Abs 1:** Haben Verwalter und Vollstreckungsorgan einander die Information über eine Exekutionsart zu erteilen? Bei verbundenen Verfahren (Tatsache) ‚soweit die Verfahren die gleichen Exekutionsmittel umfassen‘ (beide Anträge erfassen die Art, `Exekutionspaket19.erfasst19`) und die Information für das andere Verfahren ‚von Bedeutung‘ ist (Wertung): `besteht`; sonst sagt Abs 1 nichts (‚soweit‘, kein ‚nur‘).
     * @key p80d/abs1 -/
 def information80d (verbunden : Bool) (a b : Antrag19) (art : Exekutionsart19) (bedeutung : Wertung) : Ausgang :=
   if verbunden && Exekutionspaket19.erfasst19 a art = .besteht && Exekutionspaket19.erfasst19 b art = .besteht then folgeWenn bedeutung
@@ -680,7 +682,7 @@ theorem bestellbar80_verbote (p : Person80) (h : p.naherAngehoeriger = .ja ∨ p
   have hu' : ∀ a : Wertung, Wertung.und .nein a = .nein := by intro a; cases a <;> rfl
   rcases h with h | h | h <;> simp [bestellbar80, h, Wertung.nicht, hu, hu', notwendigeBedingung]
 
-/-- Muster: eine geeignete, unabhängige Person mit der Rechtsform `r`. -/
+/-- Muster: eine geeignete, unabhängige Person mit der gegebenen Rechtsform. -/
 def musterPerson80 (r : Rechtsform80) : Person80 := ⟨r, .ja, .ja, .ja, .ja, .ja, .ja, .ja, .ja, .nein, .nein⟩
 
 /-- **§ 80 Abs 1 bis 3:** Die geeignete Person erfüllt die Voraussetzungen (‚nicht geregelt‘: das Gericht wählt), auch als juristische Person; ist die Unbescholtenheit offen, bleibt es offen; fehlt sie, ausgeschlossen. Bestellungsurkunde auf Antrag, ohne Antrag sagt Abs 2 nichts; den Vertreter gibt die juristische Person oder Personengesellschaft bekannt, für die natürliche Person sagt Abs 3 Satz 2 nichts. -/

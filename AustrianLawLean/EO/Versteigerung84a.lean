@@ -136,6 +136,8 @@ Alle Sätze sind vollständig bewiesen.
 
 Ohne gültigen Mutanten (zu klein für die Mutationen des Werkzeugs) sind `vorbehalt84a`, `oeffentlich85`, `beruecksichtigung85`, `vertretung85` und `urkundenZumAkt85`; sie sind über die Sätze geprüft, die sie verwenden.
 
+Nachlauf nach dem Review: geändert sind nur Doc-Kommentare (Parameter in Worten statt in Code-Schrift); keine Definition ist geändert, daher kein neuer Lauf.
+
 ## Nicht modelliert
 
 * Die Ziele der Verweise in § 84a und § 87 Abs 2 (Zwangsverwaltung von Liegenschaften, Verwertung beweglicher Sachen, Exekution auf Geldforderungen und auf bewegliche Sachen) sind im Projekt nicht modelliert; das Modul rechnet, welche Gruppe anzuwenden ist (`anwendung84a`, `anwendung87`), nicht ihren Inhalt.
@@ -189,12 +191,12 @@ def ziel84a : Gegenstand84a → Ziel84a
   | .verwertungBeweglich => .verwertungBeweglicheSachen
   | .ueberweisungZurEinziehung => .exekutionGeldforderungen
 
-/-- **Vorbehalt (§ 84a Satz 1, § 87 Abs 1 Satz 1 und Abs 2):** ‚Soweit dieses Gesetz nichts anderes bestimmt‘ bzw. ‚sofern nichts anderes bestimmt ist‘ (Wertung `andersBestimmt`): bestimmt die EO nichts anderes, `besteht` die Rechtsfolge; bestimmt sie anderes, gilt deren Regel (‚nicht geregelt‘); offen bleibt offen.
+/-- **Vorbehalt (§ 84a Satz 1, § 87 Abs 1 Satz 1 und Abs 2):** ‚Soweit dieses Gesetz nichts anderes bestimmt‘ bzw. ‚sofern nichts anderes bestimmt ist‘ (Wertung, ob das Gesetz anderes bestimmt): bestimmt die EO nichts anderes, `besteht` die Rechtsfolge; bestimmt sie anderes, gilt deren Regel (‚nicht geregelt‘); offen bleibt offen.
     * @key p84a/t1/satz1 -/
 def vorbehalt84a (andersBestimmt : Wertung) : Ausgang :=
   folgeWenn (Wertung.nicht andersBestimmt)
 
-/-- **§ 84a:** Sind die Bestimmungen der Gruppe `z` auf den Gegenstand `g` anzuwenden? Für die Gruppe, auf die Z 1 bis 3 verweisen (`ziel84a`), mit dem Vorbehalt (`vorbehalt84a`); für eine andere Gruppe sagt § 84a nichts.
+/-- **§ 84a:** Sind die Bestimmungen der Gruppe auf den Gegenstand anzuwenden? Für die Gruppe, auf die Z 1 bis 3 verweisen (`ziel84a`), mit dem Vorbehalt (`vorbehalt84a`); für eine andere Gruppe sagt § 84a nichts.
     * @key p84a/t1/satz1
     * @key p84a/z1
     * @key p84a/z2
@@ -213,7 +215,7 @@ inductive Termin85 where
   | verteilungstagsatzung
   deriving DecidableEq, Repr
 
-/-- **§ 85 Abs 1 und § 87 Abs 1 Satz 2 mit § 71:** Ist der Termin auf dem Weg `w` mit Edikt bekannt gemacht? Gerechnet über `Ediktsdatei71.bekanntmachung71`: durch Aufnahme in die Ediktsdatei immer; in Zeitungen oder sonst nur beim Versteigerungstermin, der ein Versteigerungsedikt ist, und wenn das Gericht es verfügt hat (`verfuegt`, Tatsache). Das Edikt über die Verteilungstagsatzung ist kein Versteigerungsedikt.
+/-- **§ 85 Abs 1 und § 87 Abs 1 Satz 2 mit § 71:** Ist der Termin auf dem gewählten Weg mit Edikt bekannt gemacht? Gerechnet über `Ediktsdatei71.bekanntmachung71`: durch Aufnahme in die Ediktsdatei immer; in Zeitungen oder sonst nur beim Versteigerungstermin, der ein Versteigerungsedikt ist, und wenn das Gericht es verfügt hat (Tatsache). Das Edikt über die Verteilungstagsatzung ist kein Versteigerungsedikt.
     * @key p85/abs1
     * @key p87/abs1/satz2 -/
 def edikt85 (t : Termin85) (w : Weg71) (verfuegt : Bool) : Ausgang :=
@@ -235,7 +237,7 @@ inductive Sache85 where
   | sonstige
   deriving DecidableEq, Repr
 
-/-- **§ 85 Abs 2 Satz 2:** Ist das geringste Gebot höchstens `betrag`? Das geringste Gebot ist der halbe Schätzwert (ohne Rundung verglichen: Schätzwert höchstens das Doppelte des Betrags), bei Gold- und Silbersachen ‚zumindest der Metallwert‘ (auch der Metallwert höchstens der Betrag).
+/-- **§ 85 Abs 2 Satz 2:** Ist das geringste Gebot höchstens der gegebene Betrag? Das geringste Gebot ist der halbe Schätzwert (ohne Rundung verglichen: Schätzwert höchstens das Doppelte des Betrags), bei Gold- und Silbersachen ‚zumindest der Metallwert‘ (auch der Metallwert höchstens der Betrag).
     * @key p85/abs2/satz1
     * @key p85/abs2/satz2 -/
 def geringstesHoechstens85 (s : Sache85) (schaetzwert betrag : Nat) : Bool :=
@@ -259,7 +261,7 @@ def beruecksichtigung85 (s : Sache85) (schaetzwert : Option Nat) (gebot : Nat) :
 
 /-! ## Versteigerungsstufen (§ 85 Abs 3) -/
 
-/-- **§ 85 Abs 3:** Darf das Gericht die Versteigerungsstufe `stufe` (in Cent) vorgeben? Bei der Versteigerung im Internet nicht (‚außer‘, `ausgeschlossen`). Sonst Befugnis (`besteht`) bis höchstens 5 Prozent des Schätzwerts, bei einem geringsten Gebot bis zu 100 000 Euro (`geringstesHoechstens85` mit 10 000 000 Cent) bis höchstens 10 Prozent; darüber `ausgeschlossen`. Eine Stufe von null Cent: `none`.
+/-- **§ 85 Abs 3:** Darf das Gericht die Versteigerungsstufe (in Cent) vorgeben? Bei der Versteigerung im Internet nicht (‚außer‘, `ausgeschlossen`). Sonst Befugnis (`besteht`) bis höchstens 5 Prozent des Schätzwerts, bei einem geringsten Gebot bis zu 100 000 Euro (`geringstesHoechstens85` mit 10 000 000 Cent) bis höchstens 10 Prozent; darüber `ausgeschlossen`. Eine Stufe von null Cent: `none`.
     * @key p85/abs3/satz1
     * @key p85/abs3/satz2 -/
 def stufe85 (imInternet : Bool) (s : Sache85) (schaetzwert stufe : Nat) : Option Ausgang :=
@@ -334,7 +336,7 @@ def vertretung85 : Handeln85 → Ausgang
   | .eigenerName => .nichtGeregelt
   | .fremderName _ n => notwendigeBedingung (Wertung.ofBool (nachgewiesen85 n))
 
-/-- **§ 85 Abs 2 Satz 3, Abs 4 bis 6 und § 86 Abs 3:** Darf das Anbot zugelassen werden? Ausgeschlossen, wenn der Bieter oder der Vollmachtgeber vom Bieten ausgeschlossen ist (Abs 4; ein Anbot im Namen einer ausgeschlossenen Person ist deren Bieten) oder der Bieter nach § 86 Abs 3 tatsächlich ausgeschlossen wurde (`ausgeschlossenNach86`, Tatsache). Sonst die notwendigen Bedingungen: Nachweis der Vertretung (`vertretung85`), geringstes Gebot (`beruecksichtigung85`) und die übrigen gesetzlichen Anforderungen (Abs 6, Wertung `anforderungenErfuellt`), zusammengeführt mit `kombiniere`. Sind alle erfüllt, ‚nicht geregelt‘ (§ 85 sagt nicht, dass zuzulassen ist). Ein Gebot von null Cent: `none`.
+/-- **§ 85 Abs 2 Satz 3, Abs 4 bis 6 und § 86 Abs 3:** Darf das Anbot zugelassen werden? Ausgeschlossen, wenn der Bieter oder der Vollmachtgeber vom Bieten ausgeschlossen ist (Abs 4; ein Anbot im Namen einer ausgeschlossenen Person ist deren Bieten) oder der Bieter nach § 86 Abs 3 tatsächlich ausgeschlossen wurde (Tatsache). Sonst die notwendigen Bedingungen: Nachweis der Vertretung (`vertretung85`), geringstes Gebot (`beruecksichtigung85`) und die übrigen gesetzlichen Anforderungen (Abs 6, Wertung, ob sie erfüllt sind), zusammengeführt mit `kombiniere`. Sind alle erfüllt, ‚nicht geregelt‘ (§ 85 sagt nicht, dass zuzulassen ist). Ein Gebot von null Cent: `none`.
     * @key p85/abs4/satz1
     * @key p85/abs4/satz2
     * @key p85/abs6 -/
@@ -353,7 +355,7 @@ def urkundenZumAkt85 : Handeln85 → Ausgang
   | .fremderName _ .oeffentlicheUrkunde | .fremderName _ .beglaubigteVollmacht => .besteht
   | _ => .nichtGeregelt
 
-/-- **§ 85 Abs 5 Satz 3:** Ist der Name des Vollmachtgebers erst nach Schluss der Versteigerung öffentlich bekannt zu geben? Bei einem Anbot im fremden Namen auf Antrag (`antrag`, Tatsache), wenn erhebliche Gründe vorliegen (Wertung): `besteht`; sonst sagt Satz 3 nichts.
+/-- **§ 85 Abs 5 Satz 3:** Ist der Name des Vollmachtgebers erst nach Schluss der Versteigerung öffentlich bekannt zu geben? Bei einem Anbot im fremden Namen auf Antrag (Tatsache), wenn erhebliche Gründe vorliegen (Wertung): `besteht`; sonst sagt Satz 3 nichts.
     * @key p85/abs5/satz3 -/
 def nameErstNachSchluss85 (h : Handeln85) (antrag : Bool) (erheblicheGruende : Wertung) : Ausgang :=
   match h with
@@ -380,7 +382,7 @@ inductive Lesart85 where
   | zugelassen
   deriving DecidableEq, Repr
 
-/-- **§ 85 Abs 7 (eine Lesart):** Ist der Bieter an sein Anbot gebunden? Nur ein zugelassenes Anbot bindet (`zugelassen`, Tatsache); sonst sagt Abs 7 nichts. Durch Einstellung des Verfahrens wird der Bieter frei (`ausgeschlossen`). ‚bis ein höheres Anbot abgegeben wird‘: mit einem höheren Anbot endet die Bindung (`ausgeschlossen`); ob ein nicht zugelassenes genügt, entscheidet die Lesart.
+/-- **§ 85 Abs 7 (eine Lesart):** Ist der Bieter an sein Anbot gebunden? Nur ein zugelassenes Anbot bindet (Tatsache); sonst sagt Abs 7 nichts. Durch Einstellung des Verfahrens wird der Bieter frei (`ausgeschlossen`). ‚bis ein höheres Anbot abgegeben wird‘: mit einem höheren Anbot endet die Bindung (`ausgeschlossen`); ob ein nicht zugelassenes genügt, entscheidet die Lesart.
     * @key p85/abs7/satz1
     * @key p85/abs7/satz2 -/
 def bindungNach85 (l : Lesart85) (zugelassen eingestellt : Bool) (h : Hoeher85) : Ausgang :=
@@ -401,7 +403,7 @@ def bindung85 (zugelassen eingestellt : Bool) (h : Hoeher85) : Ausgang :=
 def fortsetzung85 (hoeheresAnbot : Bool) : Ausgang :=
   if hoeheresAnbot then .besteht else .nichtGeregelt
 
-/-- **§ 85 Abs 8 Satz 2:** Kann eine Überlegungsfrist bewilligt werden? Auf Verlangen eines oder mehrerer Bieter (`verlangt`, Tatsache) eine ‚kurze‘ (Wertung): Befugnis (`besteht`); ohne Verlangen sagt Satz 2 nichts.
+/-- **§ 85 Abs 8 Satz 2:** Kann eine Überlegungsfrist bewilligt werden? Auf Verlangen eines oder mehrerer Bieter (Tatsache) eine ‚kurze‘ (Wertung): Befugnis (`besteht`); ohne Verlangen sagt Satz 2 nichts.
     * @key p85/abs8/satz2 -/
 def ueberlegungsfrist85 (verlangt : Bool) (kurz : Wertung) : Ausgang :=
   if verlangt then folgeWenn kurz else .nichtGeregelt
@@ -457,7 +459,7 @@ def vereinbarung86 (z : Zusage86) : Ausgang :=
 def einklagbar86 (z : Zusage86) : Ausgang :=
   if erfasst86 z then .ausgeschlossen else .nichtGeregelt
 
-/-- **§ 86 Abs 1 Satz 3:** Kann zurückgefordert werden, was für die Zusage wirklich gezahlt oder übergeben worden ist (`geleistet`, Tatsache)? Bei einer erfassten Zusage `besteht`; sonst sagt Satz 3 nichts.
+/-- **§ 86 Abs 1 Satz 3:** Kann zurückgefordert werden, was für die Zusage wirklich gezahlt oder übergeben worden ist (Tatsache)? Bei einer erfassten Zusage `besteht`; sonst sagt Satz 3 nichts.
     * @key p86/abs1/satz3 -/
 def rueckforderung86 (z : Zusage86) (geleistet : Bool) : Ausgang :=
   if erfasst86 z && geleistet then .besteht else .nichtGeregelt
@@ -484,7 +486,7 @@ inductive Verhalten86 where
   | keines
   deriving DecidableEq, Repr
 
-/-- **§ 86 Abs 2:** Kann das Gericht über die Person eine Ordnungsstrafe von `betrag` Cent verhängen? Über 10 000 Euro nicht (‚bis zu‘, `ausgeschlossen`, vorrangig). Sonst Befugnis (`besteht`), wenn sie ‚während des Versteigerungsverfahrens‘ eine Vereinbarung im Sinn des Abs 1 schließt oder zu schließen versucht; sonst sagt Abs 2 nichts. Die Bemessung bleibt Ermessen. Ein Betrag von null Cent: `none`.
+/-- **§ 86 Abs 2:** Kann das Gericht über die Person eine Ordnungsstrafe in der gegebenen Höhe (in Cent) verhängen? Über 10 000 Euro nicht (‚bis zu‘, `ausgeschlossen`, vorrangig). Sonst Befugnis (`besteht`), wenn sie ‚während des Versteigerungsverfahrens‘ eine Vereinbarung im Sinn des Abs 1 schließt oder zu schließen versucht; sonst sagt Abs 2 nichts. Die Bemessung bleibt Ermessen. Ein Betrag von null Cent: `none`.
     * @key p86/abs2 -/
 def ordnungsstrafe86 (z : Zusage86) (t : Zeitpunkt86) (v : Verhalten86) (betrag : Nat) : Option Ausgang :=
   if betrag = 0 then none
@@ -534,7 +536,7 @@ def ziel87 : Gegenstand87 → Ziel84a
   | .ertraegnisseZwangsverwaltung => .zwangsverwaltungLiegenschaften
   | .erloesVerwertung => .exekutionBeweglicheSachen
 
-/-- **§ 87 Abs 2:** Hat das Exekutionsgericht bei der Verteilung von `g` nach den Bestimmungen der Gruppe `z` vorzugehen? Für die Gruppe nach `ziel87` mit dem Vorbehalt (`vorbehalt84a`); für eine andere sagt Abs 2 nichts.
+/-- **§ 87 Abs 2:** Hat das Exekutionsgericht bei der Verteilung des Gegenstands nach den Bestimmungen der Gruppe vorzugehen? Für die Gruppe nach `ziel87` mit dem Vorbehalt (`vorbehalt84a`); für eine andere sagt Abs 2 nichts.
     * @key p87/abs2 -/
 def anwendung87 (g : Gegenstand87) (z : Ziel84a) (andersBestimmt : Wertung) : Ausgang :=
   if ziel87 g = z then vorbehalt84a andersBestimmt else .nichtGeregelt
@@ -549,7 +551,7 @@ inductive Aufgabe87a where
   | vollzugNachweisen
   deriving DecidableEq, Repr
 
-/-- **§ 87a:** Trifft den Verwalter (`Verwalter79.Art79`) die Aufgabe? ‚Der Verwalter‘: Den Verteilungsentwurf hat er zu erstellen (`besteht`); den Verteilungsbeschluss auszuführen, sobald er gefasst ist (`beschlussGefasst`, Tatsache); den Vollzug nachzuweisen, sobald die Verteilung vollzogen ist (`vollzogen`, Tatsache). Vorher sagt § 87a nichts. Den Zwangsverwalter nennt § 87a nicht, und § 79 Abs 4 erstreckt nur die §§ 79 bis 84 auf ihn: ‚nicht geregelt‘ (die Verteilung der Erträgnisse folgt § 87 Abs 2). Vollzogen ohne Beschluss ist unmöglich: `none`.
+/-- **§ 87a:** Trifft den Verwalter (`Verwalter79.Art79`) die Aufgabe? ‚Der Verwalter‘: Den Verteilungsentwurf hat er zu erstellen (`besteht`); den Verteilungsbeschluss auszuführen, sobald er gefasst ist (Tatsache); den Vollzug nachzuweisen, sobald die Verteilung vollzogen ist (Tatsache). Vorher sagt § 87a nichts. Den Zwangsverwalter nennt § 87a nicht, und § 79 Abs 4 erstreckt nur die §§ 79 bis 84 auf ihn: ‚nicht geregelt‘ (die Verteilung der Erträgnisse folgt § 87 Abs 2). Vollzogen ohne Beschluss ist unmöglich: `none`.
     * @key p87a/t1/satz1
     * @key p87a/t1/satz2 -/
 def pflicht87a (art : Verwalter79.Art79) (a : Aufgabe87a) (beschlussGefasst vollzogen : Bool) : Option Ausgang :=
@@ -562,7 +564,7 @@ def pflicht87a (art : Verwalter79.Art79) (a : Aufgabe87a) (beschlussGefasst voll
 
 /-! ## Verträge mit Dritten (§ 87b) -/
 
-/-- **§ 87b Satz 1:** Tritt der Ersteher in den Vertrag mit dem Dritten ein? ‚Mit Erteilung des Zuschlags‘ (`zuschlagErteilt`, Tatsache), wenn vom Bestand des Vertrags die Funktion und der Wert des Vermögensobjekts maßgeblich abhängen (je eine Wertung, Kleene-‚und‘): `besteht`; sonst sagt Satz 1 nichts.
+/-- **§ 87b Satz 1:** Tritt der Ersteher in den Vertrag mit dem Dritten ein? ‚Mit Erteilung des Zuschlags‘ (Tatsache), wenn vom Bestand des Vertrags die Funktion und der Wert des Vermögensobjekts maßgeblich abhängen (je eine Wertung, Kleene-‚und‘): `besteht`; sonst sagt Satz 1 nichts.
     * @key p87b/t1/satz1 -/
 def eintritt87b (zuschlagErteilt : Bool) (funktionHaengtAb wertHaengtAb : Wertung) : Ausgang :=
   if zuschlagErteilt then folgeWenn (Wertung.und funktionHaengtAb wertHaengtAb) else .nichtGeregelt
@@ -575,7 +577,7 @@ inductive Schritt87b where
   | feststellung
   deriving DecidableEq, Repr
 
-/-- **§ 87b Satz 2:** Hat das Exekutionsgericht den Schritt zu setzen? Nur ‚auf Antrag‘ (`antrag`, Tatsache; ohne Antrag sagt Satz 2 nichts): den Dritten einzuvernehmen (`besteht`) und den Eintritt festzustellen, so wie er nach `eintritt87b` ausgeht (`eintritt`).
+/-- **§ 87b Satz 2:** Hat das Exekutionsgericht den Schritt zu setzen? Nur ‚auf Antrag‘ (Tatsache; ohne Antrag sagt Satz 2 nichts): den Dritten einzuvernehmen (`besteht`) und den Eintritt festzustellen, so wie er nach `eintritt87b` ausgeht (Eingabe).
     * @key p87b/t1/satz2 -/
 def schritt87b (s : Schritt87b) (antrag : Bool) (eintritt : Ausgang) : Ausgang :=
   if !antrag then .nichtGeregelt
@@ -591,7 +593,7 @@ inductive Grund87b where
   | sonstiger
   deriving DecidableEq, Repr
 
-/-- **§ 87b Satz 3:** Ist der Dritte zur Kündigung berechtigt? Aus dem Vertragsübergang (nur wenn der Ersteher eingetreten ist, `eintritt`) nicht, ‚sofern ihm die Fortsetzung des Vertrags mit dem Ersteher zumutbar ist‘ (Wertung): `ausgeschlossen`; ist sie nicht zumutbar, sagt Satz 3 nichts. Sonstige Gründe bleiben ‚unberührt‘ (‚nicht geregelt‘).
+/-- **§ 87b Satz 3:** Ist der Dritte zur Kündigung berechtigt? Aus dem Vertragsübergang (nur wenn der Ersteher eingetreten ist, Ausgang nach `eintritt87b`) nicht, ‚sofern ihm die Fortsetzung des Vertrags mit dem Ersteher zumutbar ist‘ (Wertung): `ausgeschlossen`; ist sie nicht zumutbar, sagt Satz 3 nichts. Sonstige Gründe bleiben ‚unberührt‘ (‚nicht geregelt‘).
     * @key p87b/t1/satz3 -/
 def kuendigung87b (eintritt : Ausgang) (g : Grund87b) (zumutbar : Wertung) : Ausgang :=
   match g, eintritt with

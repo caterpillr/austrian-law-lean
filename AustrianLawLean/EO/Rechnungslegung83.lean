@@ -68,33 +68,35 @@ Zum geltenden Text der §§ 83 bis 84 gibt es unter den gelesenen Treffern keine
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
+* **Bezugstag des Rechnungsjahres (§ 83 Abs 1 Satz 2 und 3):** In welchen Kalendermonat ‚die Bestellung des Verwalters gefallen ist‘ und ab wann die Verwaltung ‚gedauert‘ hat, sagt der Text nicht genau: ab dem Bestellungsbeschluss oder ab seiner Zustellung an den Verwalter, an die § 81a Abs 1 Satz 2 die Befugnisse knüpft. `bezugstag83` nimmt die Lesart als Eingabe (`Verwalter79.Bezug80b`, wie in § 80b), `pflichtBeide83` und `saeumigBeide83` geben `offen`, wo die Lesarten abweichen (`pflicht83_lesarten`, `frist83_lesarten`).
 * **Fehlende Bekanntgabe der Rechtsfolge (§ 83a Satz 3 und 4):** Satz 4 verlangt, die Anerkennung in der Aufforderung bekanntzugeben, nennt aber keine Folge, wenn das unterbleibt. Nach dem Wortlaut tritt die Anerkennung trotzdem ein (Ordnungsvorschrift); liest man § 83a wie § 56, für den die Rechtsprechung die Säumnisfolge nur bei ausdrücklicher Ankündigung eintreten lässt (Analogie: OGH RS0002078 betrifft § 56), tritt sie nicht ein. `Lesart83a` rechnet beide, `anerkennungBeide83a` gibt dann `offen` (`anerkennung83a_beispiele`, `anerkennung83a_wie_56`).
-* **Verspätete Einwendungen (§ 83a Satz 3):** Ob Einwendungen nach dem Ende der gesetzten Frist noch ‚erhoben‘ sind, sagt der Text nicht. Das Modell zählt sie wie eine verspätete Äußerung nach § 56 Abs 3 nicht (Analogie: OGH RS0002096 betrifft § 56; gerechnet über `Saeumnis55a.fristVersaeumt56`).
+* **Verspätete Einwendungen (§ 83a Satz 3):** Ob Einwendungen nach dem Ende der gesetzten Frist noch ‚erhoben‘ sind, sagt der Text nicht. Das Modell zählt sie wie eine verspätete Äußerung nach § 56 Abs 3 nicht (Analogie: OGH RS0002096 betrifft § 56; gerechnet über `Saeumnis55a.fristVersaeumt56`). Für den Ausschluss des Rekurses nach § 83b Abs 2 gilt dieselbe Rechnung (`rekurs83b_nach_83a`, `rekurs83b_verspaetet`).
+* **Personen ohne Einwendungen (§ 83b Abs 2):** Ob ‚Den Personen, die keine Einwendungen erhoben haben‘ nur die nach § 83a Aufgeforderten meint oder nach dem Wortlaut jede Person, auch den Verwalter, der die Rechnung gelegt hat, sagt der Text nicht. `Kreis83b` rechnet beide, `rekursBeide83b` gibt dann `offen` (`rekurs83b_beispiele`).
 * **Rekurs gegen die Entscheidung über die Entlohnung (§ 83b Abs 2 und § 82c Abs 2):** Über Rechnung und Entlohnung ist gemeinsam zu entscheiden; Abs 2 schließt den Rekurs ‚gegen die Entscheidung über die Verwaltungsrechnung‘ aus. Ob das auch den Teil über die Entlohnung erfasst, rechnet `Lesart83b` getrennt, `rekursBeide83b` gibt dann `offen` (`rekurs83b_beispiele`).
 * **Höhe der Geldstrafe (§ 83c Abs 1, § 84 Abs 2):** Beide nennen keine Grenze, anders als § 86 Abs 2 (10 000 Euro). Ob über § 78 die Grenze des § 220 Abs 1 ZPO (2 000 Euro) gilt, rechnet `LesartGeldstrafe84`; bis 2 000 Euro stimmen beide Lesarten überein, darüber `offen` (`hoehe84_lesarten`).
+* **Umsatzsteuer bei der Einrechnung (§ 83c Abs 2 Satz 1):** ‚auf die ihm zugesprochene Entlohnung oder auf die ihm als Barauslagen gebührende Summe‘ nennt die Umsatzsteuer nicht, die § 82 Abs 1 Satz 1 neben der Entlohnung zuspricht. `Lesart83c` rechnet mit und ohne sie (`summe83c`); die Lesarten stimmen genau dann überein, wenn keine Umsatzsteuer zugesprochen ist oder Entlohnung und Barauslagen den Ersatz decken (`einrechnung83c_lesarten`).
 
 ## Befunde
 
 Alle Sätze sind vollständig bewiesen.
 
-* **Rechnungsjahr (`rechnungsjahr83_beispiele`):** Bestellung am 10. April 2025: das erste Rechnungsjahr endet am 30. April 2026, das zweite am 30. April 2027. Bestellung am 29. Februar 2028: am 28. Februar 2029, das vierte am 29. Februar 2032.
-* **Satz 3 folgt aus Satz 2 (`kuerzer83_vor_rechnungsjahr`):** Hat die Verwaltung kürzer als ein Jahr gedauert, endet sie vor dem Ende jedes Rechnungsjahres (für alle Eingaben ab 2000). Das erste Rechnungsjahr dauert mindestens ein Jahr; Satz 3 betrifft also Rechnungsjahre, die ohnehin nicht abgeschlossen sind, und stellt klar, dass dann nach Schluss zu berichten ist.
+* **Rechnungsjahr (`rechnungsjahr83_beispiele`, `pflicht83_lesarten`, `frist83_lesarten`):** Bezugstag 10. April 2025: das erste Rechnungsjahr endet am 30. April 2026, das zweite am 30. April 2027. Bezugstag 29. Februar 2028: am 28. Februar 2029, das vierte am 29. Februar 2032. Bestellung am 10. April, Zustellung am 5. Mai 2025: nach der Lesart der Bestellung endet das erste Rechnungsjahr am 30. April 2026, nach der der Zustellung am 31. Mai 2026 (Frist bis Sonntag, 14. Juni, Rahmen bis 15. Juni); dazwischen sind Pflicht und Säumnis `offen`.
+* **Satz 3 folgt aus Satz 2 (`kuerzer83_vor_rechnungsjahr`):** Hat die Verwaltung kürzer als ein Jahr gedauert, endet sie vor dem Ende jedes Rechnungsjahres (für alle Bezugstage ab 2000, also nach beiden Lesarten). Das erste Rechnungsjahr dauert mindestens ein Jahr; Satz 3 betrifft also Rechnungsjahre, die ohnehin nicht abgeschlossen sind, und stellt klar, dass dann nach Schluss zu berichten ist.
 * **Pflicht und Frist (`pflicht83_beispiele`, `frist83_feiertag`, `saeumig83_beispiele`):** Das erste Rechnungsjahr endet am 30. April 2026; der 14. Tag danach ist Christi Himmelfahrt (14. Mai), das Ende liegt im offenen Rahmen bis 15. Mai; am 16. Mai ist der Verwalter ohne Rechnung säumig. Endet es am 31. Oktober 2026, fällt der 14. Tag auf einen Samstag: Rahmen bis Montag, 16. November. Eine Rechnung ohne die nötigen Belege oder vor dem Abschluss beendet die Säumnis nicht.
 * **Zwangsverwalter (`pflichtArt83_zwangsverwalter`, `ueberwachung84_beispiele`):** Über § 79 Abs 4 gilt die Berichtspflicht für den Zwangsverwalter wie für den Verwalter, wenn das Gesetz nichts anderes anordnet (für alle Eingaben); ebenso im Beispiel die Überwachung.
 * **Anerkennung und § 56 (`anerkennung83a_wie_56`):** Die Anerkennung der Rechnung rechnet für die Aufgeforderten genau wie die Zustimmung des Säumigen nach § 56 (für alle Eingaben), die Lesart wie § 56 wie dessen Rechtsprechungssicht.
-* **Rechnung und Entlohnung (`aeusserung83a_wie_82c`, `rekurs83b_ohne_einwendungen`):** Zur Rechnung äußern können sich der Verpflichtete und der betreibende Gläubiger, dieselben Personen, die vor der Entscheidung über die Entlohnung einzuvernehmen sind (§ 82c Abs 2), über die nach § 82c Abs 2 gemeinsam mit der Rechnung entschieden wird. Wer keine Einwendungen erhoben hat, kann die Entscheidung über die Rechnung nicht anfechten (für jede Sicht und Lesart).
+* **Rechnung und Entlohnung (`aeusserung83a_wie_82c`, `rekurs83b_ohne_einwendungen`):** Zur Rechnung äußern können sich der Verpflichtete und der betreibende Gläubiger, dieselben Personen, die vor der Entscheidung über die Entlohnung einzuvernehmen sind (§ 82c Abs 2), über die nach § 82c Abs 2 gemeinsam mit der Rechnung entschieden wird. Eine aufgeforderte Person ohne Einwendungen kann die Entscheidung über die Rechnung nicht anfechten (für jede Sicht und Lesart); wer nach § 83a als anerkennend gilt, dem steht der Rekurs gegen die Rechnung nicht zu (`rekurs83b_nach_83a`, für alle Eingaben).
 * **Säumnis und Zwangsmittel (`verhalten83c_mit_83`, `mittel83c_beispiele`):** Ist der Verwalter mit der Rechnung säumig (am 16. Mai 2026 im Beispiel), hat ihn das Gericht nach § 83c zu verhalten (Pflicht) und kann ihn nach § 84 Abs 2 mit Geldstrafen anhalten (Befugnis); im offenen Fristrahmen ist die Pflicht offen. Abzüge und Zurückhaltung setzen eine zugesprochene Entlohnung voraus (`Taetigkeit81.Anspruch82`).
-* **Hereinbringung von Ersätzen (`hereinbringung83c_vollstaendig`, `hereinbringung83c_beispiele`):** Einrechnung und Exekution bringen zusammen den ganzen Ersatz herein; durch Exekution ist der Teil hereinzubringen, den Entlohnung, Umsatzsteuer und Barauslagen nicht decken, und nichts, wenn sie ihn decken (für alle Eingaben).
+* **Hereinbringung von Ersätzen (`hereinbringung83c_vollstaendig`, `einrechnung83c_lesarten`, `hereinbringung83c_beispiele`):** Einrechnung und Exekution bringen zusammen den ganzen Ersatz herein; durch Exekution ist der Teil hereinzubringen, den die Summe der Einrechnung nicht deckt, und nichts, wenn sie ihn deckt (für alle Eingaben und beide Lesarten zur Umsatzsteuer).
 * **Pflichten bei der Verteilung (`obliegenheit84_mit_87a`):** Erstellt der Verwalter den Verteilungsentwurf nach § 87a nicht, kann ihn das Gericht nach § 84 Abs 2 mit Geldstrafen anhalten und in dringenden Fällen einen besonderen Verwalter auf seine Kosten bestellen; beim Zwangsverwalter, den § 87a nicht nennt, nicht.
 * **Beschwerde und Enthebung (`einvernehmung84_gegen_80c`):** Vor der Entscheidung über eine Beschwerde ist der Verwalter stets einzuvernehmen, vor der über einen Enthebungsantrag nach § 80c Abs 3 ‚sofern dies rechtzeitig möglich ist‘; die Regeln stimmen genau dann überein, wenn das möglich ist (für alle Wertungen). Die Zwangsmittel des § 84 Abs 2 setzen den Verwalter nicht ab; ob eine Säumnis ein wichtiger Grund für die Enthebung nach § 80c Abs 2 ist, bleibt die Wertung in `Verwalter79.enthebung80c`.
 
 **Annahmen:**
 
 * Kodierung: Pflicht, Befugnis oder Rechtsfolge = `besteht`; ‚lediglich‘, ‚steht … nicht zu‘ = `ausgeschlossen`; ‚wenn‘ und ‚soweit‘ ohne ‚nur‘ = außerhalb ‚nicht geregelt‘; der Text schweigt = ‚nicht geregelt‘. Satz 4 des § 83a ist nach der Lesart des Wortlauts eine Ordnungsvorschrift ohne Folge.
-* Jedes Rechnungsjahr nach dem ersten dauert zwölf Monate; ‚kürzer als ein Jahr‘ rechnet vom Tag der Bestellung bis zum selben Tag des Folgejahres (29. Februar: 28. Februar). Tage ab dem Jahr 2000.
-* ‚wenn das Gericht nichts anderes anordnet‘, ob eine Rechnung überreicht und ob Einwendungen erhoben sind, sind Tatsachen; ob die Belege die nötigen sind, ob Bedenken bestehen, ob der Verwalter säumig, der Fall dringend, eine Erhebung erforderlich und die Entscheidung für jemanden von Belang ist, sind Wertungen ohne Voreinstellung.
-* ‚Personen, die keine Einwendungen erhoben haben‘ (§ 83b Abs 2) sind wie in § 83a Satz 3 die zur Äußerung Aufgeforderten; den Verwalter meint Abs 2 nicht.
-* Die Einrechnung nach § 83c Abs 2 erfasst die zugesprochene Entlohnung samt Umsatzsteuer und die Barauslagen (`Taetigkeit81.Anspruch82.gesamt`). Beträge in Cent; eine Geldstrafe von null Cent ist keine Eingabe (`none`).
+* Jedes Rechnungsjahr nach dem ersten dauert zwölf Monate; ‚kürzer als ein Jahr‘ rechnet vom Bezugstag bis zum selben Tag des Folgejahres (29. Februar: 28. Februar). Tage ab dem Jahr 2000.
+* ‚wenn das Gericht nichts anderes anordnet‘, ob eine Rechnung überreicht ist und die Tage der Zustellung des Bestellungsbeschlusses und der Einwendungen sind Tatsachen; ob jemand keine Einwendungen erhoben hat, ist für § 83b Abs 2 eine Wertung (bei den Aufgeforderten aus § 83a gerechnet); ob die Belege die nötigen sind, ob Bedenken bestehen, ob der Verwalter säumig, der Fall dringend, eine Erhebung erforderlich und die Entscheidung für jemanden von Belang ist, sind Wertungen ohne Voreinstellung.
+* Beträge in Cent; eine Geldstrafe von null Cent ist keine Eingabe (`none`).
 
 ## Mutationstest
 
@@ -105,6 +107,14 @@ Alle Sätze sind vollständig bewiesen.
 * `besondererVerwalter84`: Vertauschen der Argumente des symmetrischen ‚und‘.
 
 Ohne gültigen Mutanten (zu klein für die Mutationen des Werkzeugs) sind `rechnungsjahrEnde83`, `gelegenheit83a`, `sicht83a`, `genehmigung83b`, `verhalten83c`, `ueberwachung84`, `mittel84`, `geldstrafe84`, `beschwerde84` und `einvernehmung84`; deshalb brechen `aeusserung83a_wie_82c`, `einvernehmung84_gegen_80c`, `ueberwachung84_beispiele` und `beschwerde84_beispiele` unter keinem Mutanten. Sie sind über ihre Beispielsätze geprüft.
+
+Nachlauf nach dem Review (Bezugstag, Personenkreis, Umsatzsteuer; `--def` für die 16 geänderten oder neuen Definitionen `bezugstag83`, `rechnungsjahrEnde83`, `kuerzerAlsJahr83`, `pflicht83`, `pflichtBeide83`, `abschluss83`, `fristEnde83`, `saeumig83`, `saeumigBeide83`, `pflichtArt83`, `unanfechtbar83b`, `rekurs83b`, `rekursBeide83b`, `summe83c`, `einrechnung83c`, `exekution83c`): 81 Mutanten, 54 gültig, 42 getötet, 12 überlebt, 27 ungültig. Zwei Überlebende des ersten Nachlaufs (Ersetzen der Kombination ‚jede Person, ganze Entscheidung‘ in `rekursBeide83b`) tötet das Beispiel des Verwalters beim Teil über die Entlohnung in `rekurs83b_beispiele`. Die zwölf Überlebenden sind gleichwertig:
+
+* `pflichtBeide83`: Vertauschen der Argumente von `beide5b`, das symmetrisch ist.
+* `rekurs83b` und `rekursBeide83b` (fünfmal): Vertauschen von Beschwer und Rechtsschutzinteresse, die § 65 nur mit ‚und‘ verknüpft.
+* `rekursBeide83b` (sechsmal): Ersetzen einer der Kombinationen ‚Aufgeforderte, nur Rechnung‘, ‚Aufgeforderte, ganze Entscheidung‘ oder ‚jede Person, nur Rechnung‘ durch eine andere. Das Ergebnis hängt nur von der Menge der vier Ausgänge ab, und jede dieser drei Kombinationen ist für alle Eingaben gleich einer verbleibenden: bei einer aufgeforderten Person spielt der Personenkreis keine Rolle; bei anderen sind beide Kombinationen der Aufgeforderten gleich, und ‚jede Person, nur Rechnung‘ ist beim Teil über die Rechnung gleich ‚jede Person, ganze Entscheidung‘, beim Teil über die Entlohnung gleich den Kombinationen der Aufgeforderten.
+
+`rechnungsjahrEnde83` und `abschluss83` haben im Nachlauf keinen gültigen Mutanten; sie sind über `rechnungsjahr83_beispiele`, `frist83_lesarten` und `frist83_feiertag` geprüft.
 
 ## Nicht modelliert
 
@@ -129,7 +139,7 @@ open AustrianLawLean.EO.Zustaendigkeit5b (Sicht5b beide5b)
 
 /-! ## Rechnungsjahr, Bericht und Rechnung (§ 83) -/
 
-/-- Der letzte Tag des Kalendermonats, in den die Bestellung am Datum `b` fiel, im Jahr `n + 1` nach der Bestellung (als Datum).
+/-- Der letzte Tag des Kalendermonats, in den der Bezugstag (als Datum) fiel, im Jahr, das um die gegebene Zahl plus eins nach ihm liegt.
     * Keine Stelle des Gesetzes; Baustein für `rechnungsjahrEnde83`. -/
 def endeDatum83 (b : Datum) (n : Nat) : Datum :=
   ⟨b.jahr + 1 + n, b.monat, Datum.tageImMonat (b.jahr + 1 + n) b.monat⟩
@@ -143,23 +153,31 @@ theorem endeDatum83_gueltig (b : KalenderTag) (n : Nat) : (endeDatum83 b.val n).
   have hp := Datum.tageImMonat_pos (b.val.jahr + 1 + n) b.val.monat h1 h2
   simp [endeDatum83, Datum.gueltig, h1, h2, hp]
 
-/-- **§ 83 Abs 1 Satz 2:** Der letzte Tag des Rechnungsjahres `n + 1` (das erste ist `n = 0`). ‚Das erste Rechnungsjahr endet mit dem Kalendermonat, in den im Vorjahr die Bestellung des Verwalters gefallen ist‘: am letzten Tag dieses Monats im Jahr nach der Bestellung. Jedes weitere Rechnungsjahr dauert zwölf Monate (Annahme; der Text sagt nur ‚jedes Rechnungsjahres‘).
+/-- **§ 83 Abs 1 Satz 2 und 3 (Bezugstag, je Lesart):** Der Tag, in dessen Kalendermonat ‚die Bestellung des Verwalters gefallen ist‘ und ab dem die Dauer der Verwaltung zählt. Der Text sagt nicht, ob der Tag des Bestellungsbeschlusses oder der Tag seiner Zustellung an den Verwalter gemeint ist (§ 81a Abs 1 Satz 2 knüpft die Befugnisse an die Zustellung): Lesart als Eingabe, mit demselben Typ wie in § 80b (`Verwalter79.Bezug80b`). Eine Zustellung vor dem Beschluss ist unmöglich: `none`.
     * @key p83/abs1/satz2 -/
-def rechnungsjahrEnde83 (v : Verwalter79.Verwalter79) (n : Nat) : KalenderTag :=
-  ⟨endeDatum83 v.bestellung.val n, endeDatum83_gueltig v.bestellung n⟩
+def bezugstag83 (b : Verwalter79.Bezug80b) (v : Verwalter79.Verwalter79) (zustellung : KalenderTag) : Option KalenderTag :=
+  if zustellung.val.toTag < v.bestellung.val.toTag then none
+  else some (match b with
+    | .bestellung => v.bestellung
+    | .zustellung => zustellung)
+
+/-- **§ 83 Abs 1 Satz 2:** Der letzte Tag eines Rechnungsjahres, gezählt ab dem Bezugstag (`bezugstag83`); die Zahl null steht für das erste Rechnungsjahr. ‚Das erste Rechnungsjahr endet mit dem Kalendermonat, in den im Vorjahr die Bestellung des Verwalters gefallen ist‘: am letzten Tag dieses Monats im Jahr nach dem Bezugstag. Jedes weitere Rechnungsjahr dauert zwölf Monate (Annahme; der Text sagt nur ‚jedes Rechnungsjahres‘).
+    * @key p83/abs1/satz2 -/
+def rechnungsjahrEnde83 (beginn : KalenderTag) (n : Nat) : KalenderTag :=
+  ⟨endeDatum83 beginn.val n, endeDatum83_gueltig beginn n⟩
 
 /-- Wonach der Verwalter zu berichten und Rechnung zu legen hat (§ 83 Abs 1 Satz 1). -/
 inductive Anlass83 where
-  /-- Nach Abschluss des Rechnungsjahres `n + 1` (das erste ist `n = 0`). -/
+  /-- Nach Abschluss eines Rechnungsjahres (die Zahl null steht für das erste). -/
   | rechnungsjahr (n : Nat)
   /-- Nach Schluss der Verwaltung. -/
   | schluss
   deriving DecidableEq, Repr
 
-/-- **§ 83 Abs 1 Satz 3:** Hat die Verwaltung, die am Tag `schluss` geschlossen wurde, ‚kürzer als ein Jahr gedauert‘? Gerechnet ab dem Tag der Bestellung; das Jahr endet an demselben Tag des Folgejahres (29. Februar: 28. Februar, `Datum.plusJahre`).
+/-- **§ 83 Abs 1 Satz 3:** Hat die Verwaltung, die am gegebenen Tag geschlossen wurde, ‚kürzer als ein Jahr gedauert‘? Gerechnet ab dem Bezugstag (`bezugstag83`); das Jahr endet an demselben Tag des Folgejahres (29. Februar: 28. Februar, `Datum.plusJahre`).
     * @key p83/abs1/satz3 -/
-def kuerzerAlsJahr83 (v : Verwalter79.Verwalter79) (schluss : KalenderTag) : Bool :=
-  decide (schluss.val.toTag < (v.bestellung.val.plusJahre 1).toTag)
+def kuerzerAlsJahr83 (beginn schluss : KalenderTag) : Bool :=
+  decide (schluss.val.toTag < (beginn.val.plusJahre 1).toTag)
 
 /-- Liegt der Schluss der Verwaltung vor der Bestellung? Dann sind die Eingaben unmöglich.
     * Keine Stelle des Gesetzes; Baustein für `pflicht83`. -/
@@ -168,44 +186,59 @@ def vorBestellung83 (v : Verwalter79.Verwalter79) (schluss : Option KalenderTag)
   | some s => decide (s.val.toTag < v.bestellung.val.toTag)
   | none => false
 
-/-- **§ 83 Abs 1:** Hat der Verwalter aus diesem Anlass zu berichten und Rechnung zu legen? `schluss` ist der Tag, an dem die Verwaltung geschlossen wurde (`none`: sie läuft noch). ‚wenn das Gericht nichts anderes anordnet‘ (Tatsache `gerichtOrdnetAnderesAn`): sonst gilt die Anordnung (‚nicht geregelt‘). Nach Schluss der Verwaltung: `besteht`. Nach Abschluss eines Rechnungsjahres: `besteht`, wenn die Verwaltung bis zu seinem Ende gedauert hat; endet sie davor, schließt das Rechnungsjahr nicht ab (‚nicht geregelt‘); hat sie kürzer als ein Jahr gedauert, ist ‚lediglich nach Schluss der Verwaltung‘ zu berichten (Satz 3, `ausgeschlossen`). Schluss vor der Bestellung: `none`.
+/-- **§ 83 Abs 1 (eine Lesart des Bezugstags):** Hat der Verwalter aus diesem Anlass zu berichten und Rechnung zu legen? Eingaben sind der Tag der Zustellung des Bestellungsbeschlusses und der Tag, an dem die Verwaltung geschlossen wurde (keiner: sie läuft noch). ‚wenn das Gericht nichts anderes anordnet‘ (Tatsache): sonst gilt die Anordnung (‚nicht geregelt‘). Nach Schluss der Verwaltung: `besteht`. Nach Abschluss eines Rechnungsjahres: `besteht`, wenn die Verwaltung bis zu seinem Ende gedauert hat; endet sie davor, schließt das Rechnungsjahr nicht ab (‚nicht geregelt‘); hat sie kürzer als ein Jahr gedauert, ist ‚lediglich nach Schluss der Verwaltung‘ zu berichten (Satz 3, `ausgeschlossen`). Zustellung oder Schluss vor der Bestellung: `none`.
     * @key p83/abs1/satz1
     * @key p83/abs1/satz3 -/
-def pflicht83 (v : Verwalter79.Verwalter79) (gerichtOrdnetAnderesAn : Bool) (schluss : Option KalenderTag) (a : Anlass83) :
-    Option Ausgang :=
-  if vorBestellung83 v schluss then none
-  else if gerichtOrdnetAnderesAn then some .nichtGeregelt
-  else match a, schluss with
-    | .schluss, none => some .nichtGeregelt
-    | .schluss, some _ => some .besteht
-    | .rechnungsjahr _, none => some .besteht
-    | .rechnungsjahr n, some s =>
-      if kuerzerAlsJahr83 v s then some .ausgeschlossen
-      else if s.val.toTag < (rechnungsjahrEnde83 v n).val.toTag then some .nichtGeregelt
-      else some .besteht
+def pflicht83 (b : Verwalter79.Bezug80b) (v : Verwalter79.Verwalter79) (zustellung : KalenderTag) (gerichtOrdnetAnderesAn : Bool)
+    (schluss : Option KalenderTag) (a : Anlass83) : Option Ausgang :=
+  match bezugstag83 b v zustellung with
+  | none => none
+  | some t =>
+    if vorBestellung83 v schluss then none
+    else if gerichtOrdnetAnderesAn then some .nichtGeregelt
+    else match a, schluss with
+      | .schluss, none => some .nichtGeregelt
+      | .schluss, some _ => some .besteht
+      | .rechnungsjahr _, none => some .besteht
+      | .rechnungsjahr n, some s =>
+        if kuerzerAlsJahr83 t s then some .ausgeschlossen
+        else if s.val.toTag < (rechnungsjahrEnde83 t n).val.toTag then some .nichtGeregelt
+        else some .besteht
 
-/-- **§ 83 Abs 1 Satz 1:** Der Tag, nach dem die Frist läuft: das Ende des Rechnungsjahres oder der Schluss der Verwaltung (solange sie läuft, keiner).
+/-- **§ 83 Abs 1 (beide Lesarten des Bezugstags):** gleich, dann dieser Ausgang; sonst `offen`.
+    * @key p83/abs1/satz2 -/
+def pflichtBeide83 (v : Verwalter79.Verwalter79) (zustellung : KalenderTag) (gerichtOrdnetAnderesAn : Bool)
+    (schluss : Option KalenderTag) (a : Anlass83) : Option Ausgang :=
+  match pflicht83 .bestellung v zustellung gerichtOrdnetAnderesAn schluss a,
+      pflicht83 .zustellung v zustellung gerichtOrdnetAnderesAn schluss a with
+  | some x, some y => some (beide5b x y)
+  | _, _ => none
+
+/-- **§ 83 Abs 1 Satz 1 (eine Lesart des Bezugstags):** Der Tag, nach dem die Frist läuft: das Ende des Rechnungsjahres oder der Schluss der Verwaltung (solange sie läuft, keiner; Zustellung vor der Bestellung: keiner).
     * @key p83/abs1/satz1 -/
-def abschluss83 (v : Verwalter79.Verwalter79) (schluss : Option KalenderTag) : Anlass83 → Option KalenderTag
-  | .rechnungsjahr n => some (rechnungsjahrEnde83 v n)
+def abschluss83 (b : Verwalter79.Bezug80b) (v : Verwalter79.Verwalter79) (zustellung : KalenderTag) (schluss : Option KalenderTag) :
+    Anlass83 → Option KalenderTag
+  | .rechnungsjahr n => (bezugstag83 b v zustellung).map (fun t => rechnungsjahrEnde83 t n)
   | .schluss => schluss
 
-/-- **§ 83 Abs 1 Satz 1:** Das Ende der Frist ‚innerhalb von 14 Tagen nach Abschluss‘: über `Saeumnis55a.fristEnde56` (der Tag des Abschlusses zählt nicht; ob das Ende von einem Samstag, Sonntag oder Feiertag verschoben wird, ist ein offener Rahmen).
+/-- **§ 83 Abs 1 Satz 1 (eine Lesart des Bezugstags):** Das Ende der Frist ‚innerhalb von 14 Tagen nach Abschluss‘: über `Saeumnis55a.fristEnde56` (der Tag des Abschlusses zählt nicht; ob das Ende von einem Samstag, Sonntag oder Feiertag verschoben wird, ist ein offener Rahmen).
     * @key p83/abs1/satz1 -/
-def fristEnde83 (k : Fristkalender) (v : Verwalter79.Verwalter79) (schluss : Option KalenderTag) (a : Anlass83) : Option Ende :=
-  (abschluss83 v schluss a).map (fun t => Saeumnis55a.fristEnde56 k t 14)
+def fristEnde83 (k : Fristkalender) (b : Verwalter79.Bezug80b) (v : Verwalter79.Verwalter79) (zustellung : KalenderTag)
+    (schluss : Option KalenderTag) (a : Anlass83) : Option Ende :=
+  (abschluss83 b v zustellung schluss a).map (fun t => Saeumnis55a.fristEnde56 k t 14)
 
 /-- **§ 83 Abs 2:** Ist Rechnung gelegt? ‚mittels Überreichung einer mit den nötigen Belegen versehenen Rechnung‘: überreicht (Tatsache) und mit den nötigen Belegen versehen (Wertung); nicht überreicht: `nein`.
     * @key p83/abs2 -/
 def rechnungslegung83 (ueberreicht : Bool) (noetigeBelege : Wertung) : Wertung :=
   if ueberreicht then noetigeBelege else .nein
 
-/-- **§ 83 Abs 1 und 2 (für § 83c Abs 1):** Ist der Verwalter am Tag `heute` mit der Rechnungslegung säumig? Nur wenn die Pflicht besteht (`pflicht83`): die Rechnung ist nicht zwischen dem Abschluss und `heute` überreicht (am Tag `gelegt`) und mit den nötigen Belegen versehen (`rechnungslegung83`), und die Frist ist abgelaufen (`fristEnde83`; im offenen Rahmen `offen`). Besteht die Pflicht nicht, `nein`; unmögliche Eingaben `none`.
+/-- **§ 83 Abs 1 und 2 (für § 83c Abs 1, eine Lesart des Bezugstags):** Ist der Verwalter am Prüftag mit der Rechnungslegung säumig? Nur wenn die Pflicht besteht (`pflicht83`): die Rechnung ist nicht zwischen dem Abschluss und dem Prüftag überreicht (Tag der Überreichung, keiner: nicht überreicht) und mit den nötigen Belegen versehen (`rechnungslegung83`), und die Frist ist abgelaufen (`fristEnde83`; im offenen Rahmen `offen`). Besteht die Pflicht nicht, `nein`; unmögliche Eingaben `none`.
     * @key p83/abs1/satz1
     * @key p83/abs2 -/
-def saeumig83 (k : Fristkalender) (v : Verwalter79.Verwalter79) (gerichtOrdnetAnderesAn : Bool) (schluss : Option KalenderTag)
-    (a : Anlass83) (gelegt : Option KalenderTag) (noetigeBelege : Wertung) (heute : KalenderTag) : Option Wertung :=
-  match pflicht83 v gerichtOrdnetAnderesAn schluss a, abschluss83 v schluss a with
+def saeumig83 (k : Fristkalender) (b : Verwalter79.Bezug80b) (v : Verwalter79.Verwalter79) (zustellung : KalenderTag)
+    (gerichtOrdnetAnderesAn : Bool) (schluss : Option KalenderTag) (a : Anlass83) (gelegt : Option KalenderTag)
+    (noetigeBelege : Wertung) (heute : KalenderTag) : Option Wertung :=
+  match pflicht83 b v zustellung gerichtOrdnetAnderesAn schluss a, abschluss83 b v zustellung schluss a with
   | none, _ => none
   | some .besteht, some t =>
     let nichtGelegt : Wertung := match gelegt with
@@ -216,11 +249,21 @@ def saeumig83 (k : Fristkalender) (v : Verwalter79.Verwalter79) (gerichtOrdnetAn
     some (Wertung.und nichtGelegt (Wertung.nicht ((Saeumnis55a.fristEnde56 k t 14).rechtzeitig heute.val.toTag)))
   | _, _ => some .nein
 
-/-- **§ 83 Abs 1 mit § 79 Abs 4:** Die Pflicht nach `pflicht83` für den Verwalter oder den Zwangsverwalter (`Verwalter79.fuerArt79`): beim Zwangsverwalter, soweit das Gesetz nichts anderes anordnet (Wertung `gesetzOrdnetAnderesAn`).
+/-- **§ 83 Abs 1 und 2 (beide Lesarten des Bezugstags):** gleich, dann diese Wertung; sonst `offen`.
+    * @key p83/abs1/satz2 -/
+def saeumigBeide83 (k : Fristkalender) (v : Verwalter79.Verwalter79) (zustellung : KalenderTag) (gerichtOrdnetAnderesAn : Bool)
+    (schluss : Option KalenderTag) (a : Anlass83) (gelegt : Option KalenderTag) (noetigeBelege : Wertung) (heute : KalenderTag) :
+    Option Wertung :=
+  match saeumig83 k .bestellung v zustellung gerichtOrdnetAnderesAn schluss a gelegt noetigeBelege heute,
+      saeumig83 k .zustellung v zustellung gerichtOrdnetAnderesAn schluss a gelegt noetigeBelege heute with
+  | some x, some y => some (if x = y then x else .offen)
+  | _, _ => none
+
+/-- **§ 83 Abs 1 mit § 79 Abs 4:** Die Pflicht nach `pflicht83` für den Verwalter oder den Zwangsverwalter (`Verwalter79.fuerArt79`): beim Zwangsverwalter, soweit das Gesetz nichts anderes anordnet (Wertung).
     * @key p83/abs1/satz1 -/
-def pflichtArt83 (art : Verwalter79.Art79) (gesetzOrdnetAnderesAn : Wertung) (v : Verwalter79.Verwalter79) (gerichtOrdnetAnderesAn : Bool)
-    (schluss : Option KalenderTag) (a : Anlass83) : Option Ausgang :=
-  (pflicht83 v gerichtOrdnetAnderesAn schluss a).map (Verwalter79.fuerArt79 art gesetzOrdnetAnderesAn)
+def pflichtArt83 (art : Verwalter79.Art79) (gesetzOrdnetAnderesAn : Wertung) (b : Verwalter79.Bezug80b) (v : Verwalter79.Verwalter79)
+    (zustellung : KalenderTag) (gerichtOrdnetAnderesAn : Bool) (schluss : Option KalenderTag) (a : Anlass83) : Option Ausgang :=
+  (pflicht83 b v zustellung gerichtOrdnetAnderesAn schluss a).map (Verwalter79.fuerArt79 art gesetzOrdnetAnderesAn)
 
 /-! ## Äußerung zur Rechnung (§ 83a) -/
 
@@ -241,7 +284,7 @@ def gelegenheit83a (p : Person83a) : Ausgang :=
   | .sonstige => .nichtGeregelt
   | _ => .besteht
 
-/-- **§ 83a Satz 1:** Das Ende der ‚bestimmten Frist‘ von `tage` Tagen ab der Zustellung der Aufforderung (`Saeumnis55a.fristEnde56`, offener Rahmen). Eine Frist von null Tagen ist keine bestimmte Frist: `none`.
+/-- **§ 83a Satz 1:** Das Ende der ‚bestimmten Frist‘ (in Tagen) ab der Zustellung der Aufforderung (`Saeumnis55a.fristEnde56`, offener Rahmen). Eine Frist von null Tagen ist keine bestimmte Frist: `none`.
     * @key p83a/t1/satz1 -/
 def aeusserungsfrist83a (k : Fristkalender) (zustellung : KalenderTag) (tage : Nat) : Option Ende :=
   if tage = 0 then none else some (Saeumnis55a.fristEnde56 k zustellung tage)
@@ -265,7 +308,7 @@ def sicht83a : Lesart83a → Sicht5b
   | .wortlaut => .wortlaut
   | .wie56 => .rechtsprechung
 
-/-- **§ 83a Satz 3 und 4 (je Lesart):** Wird angenommen, dass die Person die gelegte Rechnung als richtig anerkennt? Nur für die nach Satz 1 Aufgeforderten (sonst und ohne Zustellung der Aufforderung ‚nicht geregelt‘). ‚keine Einwendungen erhoben‘: die Frist ist am Tag `heute` versäumt, Einwendungen (am Tag `einwendung`) nach dem Fristende zählen nicht (`Saeumnis55a.fristVersaeumt56`). Nach der **Lesart des Wortlauts** dann `besteht`; nach der **Lesart wie § 56** nur, wenn die Rechtsfolge in der Aufforderung bekanntgegeben ist (`angekuendigt`), sonst `ausgeschlossen`. Frist von null Tagen oder Einwendung vor der Zustellung: `none`.
+/-- **§ 83a Satz 3 und 4 (je Lesart):** Wird angenommen, dass die Person die gelegte Rechnung als richtig anerkennt? Nur für die nach Satz 1 Aufgeforderten (sonst und ohne Zustellung der Aufforderung ‚nicht geregelt‘). ‚keine Einwendungen erhoben‘: die Frist ist am Prüftag versäumt, Einwendungen (Tag der Einwendung, keiner: keine) nach dem Fristende zählen nicht (`Saeumnis55a.fristVersaeumt56`). Nach der **Lesart des Wortlauts** dann `besteht`; nach der **Lesart wie § 56** nur, wenn die Rechtsfolge in der Aufforderung bekanntgegeben ist (Tatsache), sonst `ausgeschlossen`. Frist von null Tagen oder Einwendung vor der Zustellung: `none`.
     * @key p83a/t1/satz3
     * @key p83a/t1/satz4 -/
 def anerkennung83a (l : Lesart83a) (k : Fristkalender) (p : Person83a) (zustellung : Option KalenderTag) (tage : Nat)
@@ -288,7 +331,7 @@ def anerkennungBeide83a (k : Fristkalender) (p : Person83a) (zustellung : Option
 
 /-! ## Entscheidung über die Rechnung (§ 83b) -/
 
-/-- **§ 83b Abs 1 Satz 1:** Ist die Rechnung zu genehmigen? ‚wenn nach dem Ergebnis der Prüfung keine Bedenken dagegen bestehen‘ (Wertung `bedenken`): ohne Bedenken `besteht`; mit Bedenken sagt der Satz nichts (kein ‚nur‘).
+/-- **§ 83b Abs 1 Satz 1:** Ist die Rechnung zu genehmigen? ‚wenn nach dem Ergebnis der Prüfung keine Bedenken dagegen bestehen‘ (Wertung): ohne Bedenken `besteht`; mit Bedenken sagt der Satz nichts (kein ‚nur‘).
     * @key p83b/abs1/satz1 -/
 def genehmigung83b (bedenken : Wertung) : Ausgang :=
   folgeWenn (Wertung.nicht bedenken)
@@ -300,9 +343,9 @@ def auftrag83b (inDerEntscheidung : Bool) : Ausgang :=
 
 /-- Wer gegen die Entscheidung über die Rechnung Rekurs erhebt (§ 83b Abs 2). -/
 inductive Rekurswerber83b where
-  /-- Eine nach § 83a Satz 1 zur Äußerung aufgeforderte Person; ob sie Einwendungen erhoben hat, ist eine Tatsache. -/
-  | aufgefordert (einwendungenErhoben : Bool)
-  /-- Der Verwalter. -/
+  /-- Eine nach § 83a Satz 1 zur Äußerung aufgeforderte Person (Verpflichteter oder betreibender Gläubiger). -/
+  | aufgefordert
+  /-- Der Verwalter, der die Rechnung gelegt hat. -/
   | verwalter
   /-- Jemand anderer. -/
   | sonstiger
@@ -324,26 +367,41 @@ inductive Lesart83b where
   | ganzeEntscheidung
   deriving DecidableEq, Repr
 
-/-- **§ 83b Abs 2:** Ist der angefochtene Teil für den Rekurswerber unanfechtbar? Für eine aufgeforderte Person ohne Einwendungen beim Teil über die Rechnung `ja`, beim Teil über die Entlohnung je Lesart; sonst `nein`. Den Verwalter meint Abs 2 nicht (Annahme: ‚Personen, die keine Einwendungen erhoben haben‘ sind wie in § 83a Satz 3 die Aufgeforderten).
+/-- Wen ‚Den Personen, die keine Einwendungen erhoben haben‘ (§ 83b Abs 2) meint (Lesart, keine Voreinstellung). -/
+inductive Kreis83b where
+  /-- Wie in § 83a Satz 3 nur die nach § 83a Satz 1 zur Äußerung Aufgeforderten; den Verwalter und andere meint Abs 2 nicht. -/
+  | aufgeforderte
+  /-- Nach dem Wortlaut jede Person, die keine Einwendungen erhoben hat, auch der Verwalter und andere. -/
+  | jedePerson
+  deriving DecidableEq, Repr
+
+/-- **§ 83b Abs 2 (je Lesart):** Ist der angefochtene Teil für den Rekurswerber unanfechtbar? Eingabe ist die Wertung, ob er keine Einwendungen erhoben hat; bei den Aufgeforderten ist das wie in § 83a Satz 3 die versäumte Äußerungsfrist (`Saeumnis55a.fristVersaeumt56`, verspätete Einwendungen zählen nicht; siehe `anerkennung83a` und `rekurs83b_nach_83a`). Erfasst sind nach `Kreis83b` nur die Aufgeforderten oder jede Person; erfasst und ohne Einwendungen beim Teil über die Rechnung so unanfechtbar, wie die Wertung ausfällt, beim Teil über die Entlohnung nur nach der Lesart der ganzen Entscheidung (`Lesart83b`); sonst `nein`.
     * @key p83b/abs2 -/
-def unanfechtbar83b (l : Lesart83b) (t : Teil83b) (r : Rekurswerber83b) : Wertung :=
-  match r, t, l with
-  | .aufgefordert false, .rechnung, _ => .ja
-  | .aufgefordert false, .entlohnung, .ganzeEntscheidung => .ja
-  | _, _, _ => .nein
+def unanfechtbar83b (kreis : Kreis83b) (l : Lesart83b) (t : Teil83b) (r : Rekurswerber83b) (keineEinwendungen : Wertung) : Wertung :=
+  let erfasst : Wertung := match kreis, r with
+    | _, .aufgefordert => keineEinwendungen
+    | .jedePerson, _ => keineEinwendungen
+    | .aufgeforderte, _ => .nein
+  match t, l with
+  | .rechnung, _ => erfasst
+  | .entlohnung, .ganzeEntscheidung => erfasst
+  | .entlohnung, .nurRechnung => .nein
 
 /-- **§ 83b Abs 2 mit § 65 Abs 1 (je Sicht und Lesart):** Ist der Rekurs zulässig? Gerechnet mit `Rekurs65.rekurs65`.
     * @key p83b/abs2 -/
-def rekurs83b (s : Sicht5b) (l : Lesart83b) (t : Teil83b) (r : Rekurswerber83b)
+def rekurs83b (s : Sicht5b) (kreis : Kreis83b) (l : Lesart83b) (t : Teil83b) (r : Rekurswerber83b) (keineEinwendungen : Wertung)
     (abgesondertVersagt beschwer rechtsschutzinteresse : Wertung) : Ausgang :=
-  Rekurs65.rekurs65 s (unanfechtbar83b l t r) abgesondertVersagt beschwer rechtsschutzinteresse
+  Rekurs65.rekurs65 s (unanfechtbar83b kreis l t r keineEinwendungen) abgesondertVersagt beschwer rechtsschutzinteresse
 
-/-- **§ 83b Abs 2 (beide Lesarten):** gleich, dann dieser Ausgang; sonst `offen`.
+/-- **§ 83b Abs 2 (alle Lesarten des Umfangs und des Personenkreises):** gleich, dann dieser Ausgang; sonst `offen`.
     * @key p83b/abs2 -/
-def rekursBeide83b (s : Sicht5b) (t : Teil83b) (r : Rekurswerber83b) (abgesondertVersagt beschwer rechtsschutzinteresse : Wertung) :
-    Ausgang :=
-  beide5b (rekurs83b s .nurRechnung t r abgesondertVersagt beschwer rechtsschutzinteresse)
-    (rekurs83b s .ganzeEntscheidung t r abgesondertVersagt beschwer rechtsschutzinteresse)
+def rekursBeide83b (s : Sicht5b) (t : Teil83b) (r : Rekurswerber83b) (keineEinwendungen : Wertung)
+    (abgesondertVersagt beschwer rechtsschutzinteresse : Wertung) : Ausgang :=
+  beide5b
+    (beide5b (rekurs83b s .aufgeforderte .nurRechnung t r keineEinwendungen abgesondertVersagt beschwer rechtsschutzinteresse)
+      (rekurs83b s .aufgeforderte .ganzeEntscheidung t r keineEinwendungen abgesondertVersagt beschwer rechtsschutzinteresse))
+    (beide5b (rekurs83b s .jedePerson .nurRechnung t r keineEinwendungen abgesondertVersagt beschwer rechtsschutzinteresse)
+      (rekurs83b s .jedePerson .ganzeEntscheidung t r keineEinwendungen abgesondertVersagt beschwer rechtsschutzinteresse))
 
 /-! ## Erfüllung der Rechnungslegungspflicht (§ 83c) -/
 
@@ -362,7 +420,7 @@ inductive Zwangsmittel83c where
   | zurueckhaltung
   deriving DecidableEq, Repr
 
-/-- **§ 83c Abs 1:** Steht das Zwangsmittel zur Verfügung? Geldstrafen: `besteht`. Abzüge und Zurückhaltung betreffen ‚die zugesprochene Entlohnung‘ (`zugesprochen`, der Anspruch nach `Taetigkeit81.Anspruch82`; keiner: `none`): ist eine Entlohnung zugesprochen, `besteht`; sonst sagt Abs 1 nichts. Unter den Mitteln wählt das Gericht.
+/-- **§ 83c Abs 1:** Steht das Zwangsmittel zur Verfügung? Geldstrafen: `besteht`. Abzüge und Zurückhaltung betreffen ‚die zugesprochene Entlohnung‘ (der zugesprochene Anspruch nach `Taetigkeit81.Anspruch82`; keiner: `none`): ist eine Entlohnung zugesprochen, `besteht`; sonst sagt Abs 1 nichts. Unter den Mitteln wählt das Gericht.
     * @key p83c/abs1 -/
 def mittel83c (m : Zwangsmittel83c) (zugesprochen : Option Taetigkeit81.Anspruch82) : Ausgang :=
   match m, zugesprochen with
@@ -370,15 +428,30 @@ def mittel83c (m : Zwangsmittel83c) (zugesprochen : Option Taetigkeit81.Anspruch
   | _, some a => if 0 < a.entlohnung then .besteht else .nichtGeregelt
   | _, none => .nichtGeregelt
 
-/-- **§ 83c Abs 2 Satz 1:** Der Teil des rechtskräftig auferlegten Ersatzes (`ersatz`, in Cent), der durch Einrechnung auf die zugesprochene Entlohnung (samt Umsatzsteuer) und die als Barauslagen gebührende Summe hereinzubringen ist (`Taetigkeit81.Anspruch82.gesamt`): so viel, wie der Anspruch deckt.
-    * @key p83c/abs2/satz1 -/
-def einrechnung83c (ersatz : Nat) (a : Taetigkeit81.Anspruch82) : Nat :=
-  min ersatz a.gesamt
+/-- Worauf nach § 83c Abs 2 Satz 1 eingerechnet wird (Lesart, keine Voreinstellung): ‚auf die ihm zugesprochene Entlohnung oder auf die ihm als Barauslagen gebührende Summe‘ nennt die Umsatzsteuer nicht. -/
+inductive Lesart83c where
+  /-- Die zugesprochene Entlohnung samt Umsatzsteuer und die Barauslagen (`Taetigkeit81.Anspruch82.gesamt`). -/
+  | mitUmsatzsteuer
+  /-- Nur die zugesprochene Entlohnung ohne Umsatzsteuer und die Barauslagen. -/
+  | ohneUmsatzsteuer
+  deriving DecidableEq, Repr
 
-/-- **§ 83c Abs 2 Satz 1:** Der Teil des Ersatzes, der durch Exekution auf das Vermögen des Verwalters hereinzubringen ist: was die Einrechnung nicht deckt (‚falls dies aber unausführbar wäre oder nicht vollen Erfolg hätte‘).
+/-- **§ 83c Abs 2 Satz 1 (je Lesart):** Die Summe in Cent, auf die der Ersatz eingerechnet wird: Entlohnung und Barauslagen, nach der einen Lesart samt Umsatzsteuer (`Taetigkeit81.Anspruch82.gesamt`).
     * @key p83c/abs2/satz1 -/
-def exekution83c (ersatz : Nat) (a : Taetigkeit81.Anspruch82) : Nat :=
-  ersatz - a.gesamt
+def summe83c (l : Lesart83c) (a : Taetigkeit81.Anspruch82) : Nat :=
+  match l with
+  | .mitUmsatzsteuer => a.gesamt
+  | .ohneUmsatzsteuer => a.entlohnung + a.barauslagen
+
+/-- **§ 83c Abs 2 Satz 1 (je Lesart):** Der Teil des rechtskräftig auferlegten Ersatzes (in Cent), der durch Einrechnung hereinzubringen ist: so viel, wie die Summe nach `summe83c` deckt.
+    * @key p83c/abs2/satz1 -/
+def einrechnung83c (l : Lesart83c) (ersatz : Nat) (a : Taetigkeit81.Anspruch82) : Nat :=
+  min ersatz (summe83c l a)
+
+/-- **§ 83c Abs 2 Satz 1 (je Lesart):** Der Teil des Ersatzes, der durch Exekution auf das Vermögen des Verwalters hereinzubringen ist: was die Einrechnung nicht deckt (‚falls dies aber unausführbar wäre oder nicht vollen Erfolg hätte‘).
+    * @key p83c/abs2/satz1 -/
+def exekution83c (l : Lesart83c) (ersatz : Nat) (a : Taetigkeit81.Anspruch82) : Nat :=
+  ersatz - summe83c l a
 
 /-- **§ 83c Abs 2 Satz 2:** Hat das Exekutionsgericht die Hereinbringung von Amts wegen zwangsweise durchzusetzen? Für ‚rechtskräftig auferlegte Ersätze‘ (Tatsache): `besteht`; sonst sagt Abs 2 nichts.
     * @key p83c/abs2/satz1
@@ -412,7 +485,7 @@ def mittel84 (m : Mittel84) (erforderlich : Wertung) : Ausgang :=
   | .erhebung => folgeWenn erforderlich
   | _ => .besteht
 
-/-- **§ 84 Abs 2:** Hat der Verwalter eine Obliegenheit versäumt? Besteht sie nach einer Bestimmung (`pflicht`, etwa `Versteigerung84a.pflicht87a` oder `pflicht83`), versäumt, wenn er ihr nicht oder nicht rechtzeitig nachkommt (`nicht` der Wertung `erfuellt`); besteht sie nicht oder ist die Eingabe unmöglich, `nein`; ist sie offen, `offen`, außer sie ist erfüllt.
+/-- **§ 84 Abs 2:** Hat der Verwalter eine Obliegenheit versäumt? Besteht sie nach einer Bestimmung (deren Ausgang, etwa `Versteigerung84a.pflicht87a` oder `pflicht83`), versäumt, wenn er ihr nicht oder nicht rechtzeitig nachkommt (Verneinung der Wertung, ob sie erfüllt ist); besteht sie nicht oder ist die Eingabe unmöglich, `nein`; ist sie offen, `offen`, außer sie ist erfüllt.
     * @key p84/abs2 -/
 def obliegenheit84 (pflicht : Option Ausgang) (erfuellt : Wertung) : Wertung :=
   match pflicht with
@@ -443,7 +516,7 @@ inductive LesartGeldstrafe84 where
   | wie220
   deriving DecidableEq, Repr
 
-/-- **§ 83c Abs 1 und § 84 Abs 2 (je Lesart):** Ist eine Geldstrafe von `betragCent` zulässig? Ohne Grenze `besteht`; nach § 220 Abs 1 ZPO mit § 78 (`Kosten74.sinngemaess78`, die EO ordnet keine Höhe an) bis 2 000 Euro `besteht`, darüber `ausgeschlossen`. Null Cent ist keine Geldstrafe: `none`.
+/-- **§ 83c Abs 1 und § 84 Abs 2 (je Lesart):** Ist eine Geldstrafe in der gegebenen Höhe (in Cent) zulässig? Ohne Grenze `besteht`; nach § 220 Abs 1 ZPO mit § 78 (`Kosten74.sinngemaess78`, die EO ordnet keine Höhe an) bis 2 000 Euro `besteht`, darüber `ausgeschlossen`. Null Cent ist keine Geldstrafe: `none`.
     * @key p83c/abs1
     * @key p84/abs2 -/
 def hoehe84 (l : LesartGeldstrafe84) (betragCent : Nat) : Option Ausgang :=
@@ -494,7 +567,7 @@ def einvernehmung84 (p : Anzuhoeren84) (vonBelang : Wertung) : Ausgang :=
 
 /-! ## Sätze -/
 
-/-- Ein Verwalter, bestellt am 10. April 2025 (erstes Rechnungsjahr bis 30. April 2026). -/
+/-- Ein Verwalter, bestellt am 10. April 2025 (erstes Rechnungsjahr bis 30. April 2026, wenn der Bezugstag im April liegt). -/
 def verwalterApril : Verwalter79.Verwalter79 := ⟨.natuerlichePerson, kt 2025 4 10⟩
 
 /-- Ein Verwalter, bestellt am 20. Oktober 2025 (erstes Rechnungsjahr bis 31. Oktober 2026). -/
@@ -503,93 +576,126 @@ def verwalterOktober : Verwalter79.Verwalter79 := ⟨.juristischePerson, kt 2025
 /-- Ein Verwalter, bestellt am 29. Februar 2028. -/
 def verwalterSchalttag : Verwalter79.Verwalter79 := ⟨.natuerlichePerson, kt 2028 2 29⟩
 
-/-- **§ 83 Abs 1 Satz 2:** Bestellung am 10. April 2025: das erste Rechnungsjahr endet am 30. April 2026, das zweite am 30. April 2027; Bestellung am 20. Oktober 2025: am 31. Oktober 2026. Bestellung am 29. Februar 2028: am 28. Februar 2029, das vierte am 29. Februar 2032. -/
+/-- **§ 83 Abs 1 Satz 2:** Bezugstag 10. April 2025: das erste Rechnungsjahr endet am 30. April 2026, das zweite am 30. April 2027; Bezugstag 20. Oktober 2025: am 31. Oktober 2026. Bezugstag 29. Februar 2028: am 28. Februar 2029, das vierte am 29. Februar 2032. Bestellung am 10. April 2025, Zustellung am 5. Mai 2025: nach der Lesart der Bestellung endet das erste Rechnungsjahr am 30. April 2026, nach der Lesart der Zustellung am 31. Mai 2026. Eine Zustellung am Tag des Beschlusses ist möglich, eine davor nicht. -/
 theorem rechnungsjahr83_beispiele :
-    (rechnungsjahrEnde83 verwalterApril 0).val = ⟨2026, 4, 30⟩ ∧ (rechnungsjahrEnde83 verwalterApril 1).val = ⟨2027, 4, 30⟩ ∧
-    (rechnungsjahrEnde83 verwalterOktober 0).val = ⟨2026, 10, 31⟩ ∧
-    (rechnungsjahrEnde83 verwalterSchalttag 0).val = ⟨2029, 2, 28⟩ ∧ (rechnungsjahrEnde83 verwalterSchalttag 3).val = ⟨2032, 2, 29⟩ := by
+    (rechnungsjahrEnde83 (kt 2025 4 10) 0).val = ⟨2026, 4, 30⟩ ∧ (rechnungsjahrEnde83 (kt 2025 4 10) 1).val = ⟨2027, 4, 30⟩ ∧
+    (rechnungsjahrEnde83 (kt 2025 10 20) 0).val = ⟨2026, 10, 31⟩ ∧
+    (rechnungsjahrEnde83 (kt 2028 2 29) 0).val = ⟨2029, 2, 28⟩ ∧ (rechnungsjahrEnde83 (kt 2028 2 29) 3).val = ⟨2032, 2, 29⟩ ∧
+    (bezugstag83 .bestellung verwalterApril (kt 2025 5 5)).map (fun t => (rechnungsjahrEnde83 t 0).val) = some ⟨2026, 4, 30⟩ ∧
+    (bezugstag83 .zustellung verwalterApril (kt 2025 5 5)).map (fun t => (rechnungsjahrEnde83 t 0).val) = some ⟨2026, 5, 31⟩ ∧
+    (bezugstag83 .zustellung verwalterApril (kt 2025 4 10)).map (·.val) = some ⟨2025, 4, 10⟩ ∧
+    bezugstag83 .bestellung verwalterApril (kt 2025 4 9) = none := by
   decide
 
-/-- **§ 83 Abs 1 Satz 2 und 3:** Hat die Verwaltung kürzer als ein Jahr gedauert, endet sie vor dem Ende jedes Rechnungsjahres (für alle Eingaben ab 2000): Satz 3 schließt nur Berichte über Rechnungsjahre aus, die nach Satz 2 ohnehin nicht abgeschlossen sind; er stellt klar, dass dann nur nach Schluss zu berichten ist. -/
-theorem kuerzer83_vor_rechnungsjahr (v : Verwalter79.Verwalter79) (s : KalenderTag) (n : Nat)
-    (h2000 : 2000 ≤ v.bestellung.val.jahr) (h : kuerzerAlsJahr83 v s = true) :
-    s.val.toTag < (rechnungsjahrEnde83 v n).val.toTag := by
-  have hb := v.bestellung.property
+/-- **§ 83 Abs 1 Satz 2 und 3:** Hat die Verwaltung kürzer als ein Jahr gedauert, endet sie vor dem Ende jedes Rechnungsjahres (für alle Bezugstage ab 2000, also nach beiden Lesarten): Satz 3 schließt nur Berichte über Rechnungsjahre aus, die nach Satz 2 ohnehin nicht abgeschlossen sind; er stellt klar, dass dann nur nach Schluss zu berichten ist. -/
+theorem kuerzer83_vor_rechnungsjahr (t s : KalenderTag) (n : Nat)
+    (h2000 : 2000 ≤ t.val.jahr) (h : kuerzerAlsJahr83 t s = true) :
+    s.val.toTag < (rechnungsjahrEnde83 t n).val.toTag := by
+  have hb := t.property
   simp only [Datum.gueltig, Bool.and_eq_true, decide_eq_true_eq] at hb
   obtain ⟨⟨⟨h1, h2⟩, _⟩, _⟩ := hb
   simp only [kuerzerAlsJahr83, decide_eq_true_eq] at h
-  have hj : (v.bestellung.val.monat - 1 + 12 * 1) / 12 = 1 := by omega
-  have hm : (v.bestellung.val.monat - 1 + 12 * 1) % 12 + 1 = v.bestellung.val.monat := by omega
-  have e1 : (v.bestellung.val.plusJahre 1).toTag ≤ (endeDatum83 v.bestellung.val 0).toTag := by
+  have hj : (t.val.monat - 1 + 12 * 1) / 12 = 1 := by omega
+  have hm : (t.val.monat - 1 + 12 * 1) % 12 + 1 = t.val.monat := by omega
+  have e1 : (t.val.plusJahre 1).toTag ≤ (endeDatum83 t.val 0).toTag := by
     simp only [Datum.plusJahre, Datum.plusMonate, hj, hm, Datum.toTag, endeDatum83, Nat.add_zero]
-    have := Nat.min_le_right v.bestellung.val.tag (Datum.tageImMonat (v.bestellung.val.jahr + 1) v.bestellung.val.monat)
+    have := Nat.min_le_right t.val.tag (Datum.tageImMonat (t.val.jahr + 1) t.val.monat)
     omega
-  have e2 : (endeDatum83 v.bestellung.val 0).toTag ≤ (endeDatum83 v.bestellung.val n).toTag := by
+  have e2 : (endeDatum83 t.val 0).toTag ≤ (endeDatum83 t.val n).toTag := by
     rcases Nat.eq_zero_or_pos n with hn | hn
     · subst hn; exact Nat.le_refl _
     · apply Nat.le_of_lt
-      apply Datum.toTag_lt _ _ (endeDatum83_gueltig v.bestellung 0) (endeDatum83_gueltig v.bestellung n)
+      apply Datum.toTag_lt _ _ (endeDatum83_gueltig t 0) (endeDatum83_gueltig t n)
       · simp only [endeDatum83]; omega
       · apply Datum.lt_of_monatsindex <;> simp only [endeDatum83] <;> omega
-  show s.val.toTag < (endeDatum83 v.bestellung.val n).toTag
+  show s.val.toTag < (endeDatum83 t.val n).toTag
   omega
 
-/-- **§ 83 Abs 1 (Bestellung am 10. April 2025):** Läuft die Verwaltung, ist nach dem ersten Rechnungsjahr zu berichten. Schluss am 1. März 2026 (kürzer als ein Jahr): kein Bericht über das Rechnungsjahr, nur nach Schluss. Schluss am 20. April 2026 (länger als ein Jahr, vor dem Ende des Rechnungsjahres): das Rechnungsjahr schließt nicht ab. Schluss am 30. April 2026: beides. Ordnet das Gericht anderes an, gilt die Anordnung. Schluss vor der Bestellung: unmöglich. Bestellung am 20. Oktober 2025: Schluss am 19. Oktober 2026 ist kürzer als ein Jahr, am 20. nicht. Bestellung am 29. Februar 2028: das Jahr endet am 28. Februar 2029. -/
+/-- **§ 83 Abs 1 (Bestellung am 10. April 2025, zugestellt am 14. April, Lesart der Bestellung):** Läuft die Verwaltung, ist nach dem ersten Rechnungsjahr zu berichten. Schluss am 1. März 2026 (kürzer als ein Jahr): kein Bericht über das Rechnungsjahr, nur nach Schluss. Schluss am 20. April 2026 (länger als ein Jahr, vor dem Ende des Rechnungsjahres): das Rechnungsjahr schließt nicht ab. Schluss am 30. April 2026: beides. Ordnet das Gericht anderes an, gilt die Anordnung. Schluss oder Zustellung vor der Bestellung: unmöglich. Bestellung am 20. Oktober 2025: Schluss am 19. Oktober 2026 ist kürzer als ein Jahr, am 20. nicht. Bestellung am 29. Februar 2028: das Jahr endet am 28. Februar 2029. -/
 theorem pflicht83_beispiele :
-    pflicht83 verwalterApril false none (.rechnungsjahr 0) = some .besteht ∧
-    pflicht83 verwalterApril false none .schluss = some .nichtGeregelt ∧
-    pflicht83 verwalterApril false (some (kt 2026 3 1)) (.rechnungsjahr 0) = some .ausgeschlossen ∧
-    pflicht83 verwalterApril false (some (kt 2026 3 1)) .schluss = some .besteht ∧
-    pflicht83 verwalterApril false (some (kt 2026 4 20)) (.rechnungsjahr 0) = some .nichtGeregelt ∧
-    pflicht83 verwalterApril false (some (kt 2026 4 30)) (.rechnungsjahr 0) = some .besteht ∧
-    pflicht83 verwalterApril false (some (kt 2026 4 30)) .schluss = some .besteht ∧
-    pflicht83 verwalterApril true none (.rechnungsjahr 0) = some .nichtGeregelt ∧
-    pflicht83 verwalterApril true (some (kt 2026 3 1)) .schluss = some .nichtGeregelt ∧
-    pflicht83 verwalterApril false (some (kt 2025 4 9)) .schluss = none ∧
-    pflicht83 verwalterApril false (some (kt 2025 4 10)) .schluss = some .besteht ∧
-    pflicht83 verwalterOktober false (some (kt 2026 10 19)) (.rechnungsjahr 0) = some .ausgeschlossen ∧
-    pflicht83 verwalterOktober false (some (kt 2026 10 20)) (.rechnungsjahr 0) = some .nichtGeregelt ∧
-    pflicht83 verwalterSchalttag false (some (kt 2028 2 28)) .schluss = none ∧
-    pflicht83 verwalterSchalttag false (some (kt 2029 2 27)) (.rechnungsjahr 0) = some .ausgeschlossen ∧
-    pflicht83 verwalterSchalttag false (some (kt 2029 2 28)) (.rechnungsjahr 0) = some .besteht := by
+    pflicht83 .bestellung verwalterApril (kt 2025 4 14) false none (.rechnungsjahr 0) = some .besteht ∧
+    pflicht83 .bestellung verwalterApril (kt 2025 4 14) false none .schluss = some .nichtGeregelt ∧
+    pflicht83 .bestellung verwalterApril (kt 2025 4 14) false (some (kt 2026 3 1)) (.rechnungsjahr 0) = some .ausgeschlossen ∧
+    pflicht83 .bestellung verwalterApril (kt 2025 4 14) false (some (kt 2026 3 1)) .schluss = some .besteht ∧
+    pflicht83 .bestellung verwalterApril (kt 2025 4 14) false (some (kt 2026 4 20)) (.rechnungsjahr 0) = some .nichtGeregelt ∧
+    pflicht83 .bestellung verwalterApril (kt 2025 4 14) false (some (kt 2026 4 30)) (.rechnungsjahr 0) = some .besteht ∧
+    pflicht83 .bestellung verwalterApril (kt 2025 4 14) false (some (kt 2026 4 30)) .schluss = some .besteht ∧
+    pflicht83 .bestellung verwalterApril (kt 2025 4 14) true none (.rechnungsjahr 0) = some .nichtGeregelt ∧
+    pflicht83 .bestellung verwalterApril (kt 2025 4 14) true (some (kt 2026 3 1)) .schluss = some .nichtGeregelt ∧
+    pflicht83 .bestellung verwalterApril (kt 2025 4 14) false (some (kt 2025 4 9)) .schluss = none ∧
+    pflicht83 .bestellung verwalterApril (kt 2025 4 14) false (some (kt 2025 4 10)) .schluss = some .besteht ∧
+    pflicht83 .bestellung verwalterApril (kt 2025 4 9) false none (.rechnungsjahr 0) = none ∧
+    pflicht83 .bestellung verwalterOktober (kt 2025 10 20) false (some (kt 2026 10 19)) (.rechnungsjahr 0) = some .ausgeschlossen ∧
+    pflicht83 .bestellung verwalterOktober (kt 2025 10 20) false (some (kt 2026 10 20)) (.rechnungsjahr 0) = some .nichtGeregelt ∧
+    pflicht83 .bestellung verwalterSchalttag (kt 2028 3 2) false (some (kt 2028 2 28)) .schluss = none ∧
+    pflicht83 .bestellung verwalterSchalttag (kt 2028 3 2) false (some (kt 2029 2 27)) (.rechnungsjahr 0) = some .ausgeschlossen ∧
+    pflicht83 .bestellung verwalterSchalttag (kt 2028 3 2) false (some (kt 2029 2 28)) (.rechnungsjahr 0) = some .besteht := by
+  decide
+
+/-- **§ 83 Abs 1 (Bezugstag, beide Lesarten; Bestellung am 10. April 2025, Zustellung am 5. Mai 2025):** Schluss am 15. Mai 2026: nach der Lesart der Bestellung ist über das erste Rechnungsjahr (bis 30. April) zu berichten, nach der Lesart der Zustellung schließt es erst am 31. Mai ab (beide: `offen`). Schluss am 4. Mai 2026: nach der Zustellung kürzer als ein Jahr, nur nach Schluss zu berichten (beide: `offen`); der Bericht nach Schluss ist nach beiden Lesarten zu erstatten. Bei laufender Verwaltung stimmen beide überein; eine Zustellung vor der Bestellung ist unmöglich. -/
+theorem pflicht83_lesarten :
+    pflicht83 .bestellung verwalterApril (kt 2025 5 5) false (some (kt 2026 5 15)) (.rechnungsjahr 0) = some .besteht ∧
+    pflicht83 .zustellung verwalterApril (kt 2025 5 5) false (some (kt 2026 5 15)) (.rechnungsjahr 0) = some .nichtGeregelt ∧
+    pflichtBeide83 verwalterApril (kt 2025 5 5) false (some (kt 2026 5 15)) (.rechnungsjahr 0) = some .offen ∧
+    pflicht83 .zustellung verwalterApril (kt 2025 5 5) false (some (kt 2026 5 4)) (.rechnungsjahr 0) = some .ausgeschlossen ∧
+    pflicht83 .zustellung verwalterApril (kt 2025 5 5) false (some (kt 2026 5 5)) (.rechnungsjahr 0) = some .nichtGeregelt ∧
+    pflichtBeide83 verwalterApril (kt 2025 5 5) false (some (kt 2026 5 4)) (.rechnungsjahr 0) = some .offen ∧
+    pflichtBeide83 verwalterApril (kt 2025 5 5) false (some (kt 2026 5 4)) .schluss = some .besteht ∧
+    pflicht83 .zustellung verwalterApril (kt 2025 5 5) false (some (kt 2025 4 20)) (.rechnungsjahr 0) = some .ausgeschlossen ∧
+    pflichtBeide83 verwalterApril (kt 2025 5 5) false none (.rechnungsjahr 0) = some .besteht ∧
+    pflichtBeide83 verwalterApril (kt 2025 4 9) false none (.rechnungsjahr 0) = none := by
   decide
 
 /-- **§ 83 Abs 1 Satz 1 (Fristende an einem Feiertag und an einem Samstag):** Das erste Rechnungsjahr endet am 30. April 2026; 14 Tage danach ist der 14. Mai 2026, Christi Himmelfahrt: das Ende liegt im offenen Rahmen zwischen dem 14. und dem 15. Mai. Am 14. Mai ist der Verwalter nicht säumig, am 15. offen, am 16. säumig. Endet es am 31. Oktober 2026, fällt der 14. Tag auf Samstag, den 14. November: Rahmen bis Montag, den 16. November. -/
 theorem frist83_feiertag :
-    fristEnde83 kalender2026 verwalterApril none (.rechnungsjahr 0) = some (.offen (kt 2026 5 14).val.toTag (kt 2026 5 15).val.toTag) ∧
-    fristEnde83 kalender2026 verwalterOktober none (.rechnungsjahr 0) = some (.offen (kt 2026 11 14).val.toTag (kt 2026 11 16).val.toTag) ∧
-    saeumig83 kalender2026 verwalterApril false none (.rechnungsjahr 0) none .ja (kt 2026 5 14) = some .nein ∧
-    saeumig83 kalender2026 verwalterApril false none (.rechnungsjahr 0) none .ja (kt 2026 5 15) = some .offen ∧
-    saeumig83 kalender2026 verwalterApril false none (.rechnungsjahr 0) none .ja (kt 2026 5 16) = some .ja ∧
-    saeumig83 kalender2026 verwalterOktober false none (.rechnungsjahr 0) none .ja (kt 2026 11 16) = some .offen ∧
-    saeumig83 kalender2026 verwalterOktober false none (.rechnungsjahr 0) none .ja (kt 2026 11 17) = some .ja := by
+    fristEnde83 kalender2026 .bestellung verwalterApril (kt 2025 4 14) none (.rechnungsjahr 0) =
+      some (.offen (kt 2026 5 14).val.toTag (kt 2026 5 15).val.toTag) ∧
+    fristEnde83 kalender2026 .bestellung verwalterOktober (kt 2025 10 20) none (.rechnungsjahr 0) =
+      some (.offen (kt 2026 11 14).val.toTag (kt 2026 11 16).val.toTag) ∧
+    saeumig83 kalender2026 .bestellung verwalterApril (kt 2025 4 14) false none (.rechnungsjahr 0) none .ja (kt 2026 5 14) = some .nein ∧
+    saeumig83 kalender2026 .bestellung verwalterApril (kt 2025 4 14) false none (.rechnungsjahr 0) none .ja (kt 2026 5 15) = some .offen ∧
+    saeumig83 kalender2026 .bestellung verwalterApril (kt 2025 4 14) false none (.rechnungsjahr 0) none .ja (kt 2026 5 16) = some .ja ∧
+    saeumig83 kalender2026 .bestellung verwalterOktober (kt 2025 10 20) false none (.rechnungsjahr 0) none .ja (kt 2026 11 16) = some .offen ∧
+    saeumig83 kalender2026 .bestellung verwalterOktober (kt 2025 10 20) false none (.rechnungsjahr 0) none .ja (kt 2026 11 17) = some .ja := by
   decide
 
-/-- **§ 83 Abs 1 und 2 (Bestellung am 10. April 2025, am 20. Mai 2026):** Am 15. Mai mit den nötigen Belegen überreicht: nicht säumig; ohne sie: säumig; ob sie reichen, offen: offen. Am 20. April (vor dem Abschluss) überreicht: säumig; am 30. April (Tag des Abschlusses) oder am 20. Mai selbst überreicht: nicht säumig. Erst am 21. Mai überreicht: am 20. säumig. Ordnet das Gericht anderes an: nicht säumig. Kürzer als ein Jahr: über das Rechnungsjahr nicht säumig. -/
+/-- **§ 83 Abs 1 Satz 1 (beide Lesarten des Bezugstags; Bestellung am 10. April 2025, Zustellung am 5. Mai 2025):** Nach der Lesart der Zustellung endet das erste Rechnungsjahr am Sonntag, 31. Mai 2026, die Frist am Sonntag, 14. Juni (Rahmen bis Montag, 15. Juni). Ohne Rechnung ist der Verwalter am 20. Mai nach der Lesart der Bestellung säumig, nach der der Zustellung nicht (beide: `offen`); am 16. Juni nach beiden. -/
+theorem frist83_lesarten :
+    fristEnde83 kalender2026 .zustellung verwalterApril (kt 2025 5 5) none (.rechnungsjahr 0) =
+      some (.offen (kt 2026 6 14).val.toTag (kt 2026 6 15).val.toTag) ∧
+    saeumig83 kalender2026 .bestellung verwalterApril (kt 2025 5 5) false none (.rechnungsjahr 0) none .ja (kt 2026 5 20) = some .ja ∧
+    saeumig83 kalender2026 .zustellung verwalterApril (kt 2025 5 5) false none (.rechnungsjahr 0) none .ja (kt 2026 5 20) = some .nein ∧
+    saeumigBeide83 kalender2026 verwalterApril (kt 2025 5 5) false none (.rechnungsjahr 0) none .ja (kt 2026 5 20) = some .offen ∧
+    saeumigBeide83 kalender2026 verwalterApril (kt 2025 5 5) false none (.rechnungsjahr 0) none .ja (kt 2026 6 16) = some .ja ∧
+    saeumigBeide83 kalender2026 verwalterApril (kt 2025 4 9) false none (.rechnungsjahr 0) none .ja (kt 2026 6 16) = none := by
+  decide
+
+/-- **§ 83 Abs 1 und 2 (Bestellung am 10. April 2025, Lesart der Bestellung, am 20. Mai 2026):** Am 15. Mai mit den nötigen Belegen überreicht: nicht säumig; ohne sie: säumig; ob sie reichen, offen: offen. Am 20. April (vor dem Abschluss) überreicht: säumig; am 30. April (Tag des Abschlusses) oder am 20. Mai selbst überreicht: nicht säumig. Erst am 21. Mai überreicht: am 20. säumig. Ordnet das Gericht anderes an: nicht säumig. Kürzer als ein Jahr: über das Rechnungsjahr nicht säumig. -/
 theorem saeumig83_beispiele :
-    saeumig83 kalender2026 verwalterApril false none (.rechnungsjahr 0) (some (kt 2026 5 15)) .ja (kt 2026 5 20) = some .nein ∧
-    saeumig83 kalender2026 verwalterApril false none (.rechnungsjahr 0) (some (kt 2026 5 15)) .nein (kt 2026 5 20) = some .ja ∧
-    saeumig83 kalender2026 verwalterApril false none (.rechnungsjahr 0) (some (kt 2026 5 15)) .offen (kt 2026 5 20) = some .offen ∧
-    saeumig83 kalender2026 verwalterApril false none (.rechnungsjahr 0) (some (kt 2026 4 20)) .ja (kt 2026 5 20) = some .ja ∧
-    saeumig83 kalender2026 verwalterApril false none (.rechnungsjahr 0) (some (kt 2026 4 30)) .ja (kt 2026 5 20) = some .nein ∧
-    saeumig83 kalender2026 verwalterApril false none (.rechnungsjahr 0) (some (kt 2026 5 20)) .ja (kt 2026 5 20) = some .nein ∧
-    saeumig83 kalender2026 verwalterApril false none (.rechnungsjahr 0) (some (kt 2026 5 21)) .ja (kt 2026 5 20) = some .ja ∧
-    saeumig83 kalender2026 verwalterApril true none (.rechnungsjahr 0) none .ja (kt 2026 5 20) = some .nein ∧
-    saeumig83 kalender2026 verwalterApril false (some (kt 2026 3 1)) (.rechnungsjahr 0) none .ja (kt 2026 5 20) = some .nein ∧
-    saeumig83 kalender2026 verwalterApril false (some (kt 2026 3 1)) .schluss none .ja (kt 2026 3 17) = some .ja ∧
-    saeumig83 kalender2026 verwalterApril false (some (kt 2025 3 1)) .schluss none .ja (kt 2026 3 17) = none ∧
+    saeumig83 kalender2026 .bestellung verwalterApril (kt 2025 4 14) false none (.rechnungsjahr 0) (some (kt 2026 5 15)) .ja (kt 2026 5 20) = some .nein ∧
+    saeumig83 kalender2026 .bestellung verwalterApril (kt 2025 4 14) false none (.rechnungsjahr 0) (some (kt 2026 5 15)) .nein (kt 2026 5 20) = some .ja ∧
+    saeumig83 kalender2026 .bestellung verwalterApril (kt 2025 4 14) false none (.rechnungsjahr 0) (some (kt 2026 5 15)) .offen (kt 2026 5 20) = some .offen ∧
+    saeumig83 kalender2026 .bestellung verwalterApril (kt 2025 4 14) false none (.rechnungsjahr 0) (some (kt 2026 4 20)) .ja (kt 2026 5 20) = some .ja ∧
+    saeumig83 kalender2026 .bestellung verwalterApril (kt 2025 4 14) false none (.rechnungsjahr 0) (some (kt 2026 4 30)) .ja (kt 2026 5 20) = some .nein ∧
+    saeumig83 kalender2026 .bestellung verwalterApril (kt 2025 4 14) false none (.rechnungsjahr 0) (some (kt 2026 5 20)) .ja (kt 2026 5 20) = some .nein ∧
+    saeumig83 kalender2026 .bestellung verwalterApril (kt 2025 4 14) false none (.rechnungsjahr 0) (some (kt 2026 5 21)) .ja (kt 2026 5 20) = some .ja ∧
+    saeumig83 kalender2026 .bestellung verwalterApril (kt 2025 4 14) true none (.rechnungsjahr 0) none .ja (kt 2026 5 20) = some .nein ∧
+    saeumig83 kalender2026 .bestellung verwalterApril (kt 2025 4 14) false (some (kt 2026 3 1)) (.rechnungsjahr 0) none .ja (kt 2026 5 20) = some .nein ∧
+    saeumig83 kalender2026 .bestellung verwalterApril (kt 2025 4 14) false (some (kt 2026 3 1)) .schluss none .ja (kt 2026 3 17) = some .ja ∧
+    saeumig83 kalender2026 .bestellung verwalterApril (kt 2025 4 14) false (some (kt 2025 3 1)) .schluss none .ja (kt 2026 3 17) = none ∧
     rechnungslegung83 false .ja = .nein := by
   decide
 
-/-- **§ 83 Abs 1 mit § 79 Abs 4 (Umfangssatz für den Verweis):** Für den Zwangsverwalter gilt die Pflicht wie für den Verwalter, wenn das Gesetz nichts anderes anordnet (für alle Eingaben); ordnet es anderes an, sagt § 83 nichts; ist das offen, bleibt die Pflicht offen, eine nicht bestehende Pflicht bleibt ‚nicht geregelt‘. -/
-theorem pflichtArt83_zwangsverwalter (v : Verwalter79.Verwalter79) (g : Bool) (s : Option KalenderTag) (a : Anlass83) :
-    pflichtArt83 .zwangsverwalter .nein v g s a = pflicht83 v g s a ∧
-    pflichtArt83 .zwangsverwalter .ja verwalterApril false none (.rechnungsjahr 0) = some .nichtGeregelt ∧
-    pflichtArt83 .zwangsverwalter .offen verwalterApril false none (.rechnungsjahr 0) = some .offen ∧
-    pflichtArt83 .zwangsverwalter .offen verwalterApril true none (.rechnungsjahr 0) = some .nichtGeregelt := by
+/-- **§ 83 Abs 1 mit § 79 Abs 4 (Umfangssatz für den Verweis):** Für den Zwangsverwalter gilt die Pflicht wie für den Verwalter, wenn das Gesetz nichts anderes anordnet (für alle Eingaben und beide Lesarten des Bezugstags); ordnet es anderes an, sagt § 83 nichts; ist das offen, bleibt die Pflicht offen, eine nicht bestehende Pflicht bleibt ‚nicht geregelt‘. -/
+theorem pflichtArt83_zwangsverwalter (b : Verwalter79.Bezug80b) (v : Verwalter79.Verwalter79) (z : KalenderTag) (g : Bool)
+    (s : Option KalenderTag) (a : Anlass83) :
+    pflichtArt83 .zwangsverwalter .nein b v z g s a = pflicht83 b v z g s a ∧
+    pflichtArt83 .zwangsverwalter .ja .bestellung verwalterApril (kt 2025 4 14) false none (.rechnungsjahr 0) = some .nichtGeregelt ∧
+    pflichtArt83 .zwangsverwalter .offen .bestellung verwalterApril (kt 2025 4 14) false none (.rechnungsjahr 0) = some .offen ∧
+    pflichtArt83 .zwangsverwalter .offen .bestellung verwalterApril (kt 2025 4 14) true none (.rechnungsjahr 0) = some .nichtGeregelt := by
   refine ⟨?_, by decide, by decide, by decide⟩
   simp only [pflichtArt83]
-  cases pflicht83 v g s a <;> rfl
+  cases pflicht83 b v z g s a <;> rfl
 
 /-- **§ 83a Satz 3 und 4 mit § 56:** Die Anerkennung rechnet für die Aufgeforderten wie die Zustimmung des Säumigen nach § 56 Abs 2 und 3 (`Saeumnis55a.zustimmung56`, Antrag einer Partei, gehörig aufgefordert, das Gesetz bestimmt nichts anderes), die Lesart des Wortlauts wie dessen Wortlaut, die Lesart wie § 56 wie dessen Rechtsprechung (für alle Eingaben). -/
 theorem anerkennung83a_wie_56 (l : Lesart83a) (k : Fristkalender) (p : Person83a) (hp : p ≠ .sonstige) (z : KalenderTag) (tage : Nat)
@@ -631,20 +737,55 @@ theorem aeusserung83a_wie_82c :
     gelegenheit83a .sonstige = .nichtGeregelt := by
   decide
 
-/-- **§ 83b Abs 2 mit § 65 Abs 1:** Wer keine Einwendungen erhoben hat, kann die Entscheidung über die Rechnung nicht anfechten (für jede Sicht, Lesart und alle übrigen Wertungen). -/
-theorem rekurs83b_ohne_einwendungen (s : Sicht5b) (l : Lesart83b) (a b r : Wertung) :
-    rekurs83b s l .rechnung (.aufgefordert false) a b r = .ausgeschlossen := by
-  cases s <;> cases a <;> cases b <;> cases r <;> rfl
+/-- **§ 83b Abs 2 mit § 65 Abs 1:** Eine aufgeforderte Person, die keine Einwendungen erhoben hat, kann die Entscheidung über die Rechnung nicht anfechten (für jede Sicht, beide Lesarten des Personenkreises und des Umfangs und alle übrigen Wertungen). -/
+theorem rekurs83b_ohne_einwendungen (s : Sicht5b) (kreis : Kreis83b) (l : Lesart83b) (a b r : Wertung) :
+    rekurs83b s kreis l .rechnung .aufgefordert .ja a b r = .ausgeschlossen := by
+  cases s <;> cases kreis <;> cases l <;> cases a <;> cases b <;> cases r <;> rfl
 
-/-- **§ 83b Abs 2 und § 82c (Wortlautsicht des § 65, nichts sonst ausgeschlossen):** Ohne Einwendungen: gegen die Rechnung kein Rekurs, gegen die gemeinsam gefällte Entscheidung über die Entlohnung je nach Lesart (`offen`). Mit Einwendungen, der Verwalter und andere: Rekurs zulässig. -/
+/-- **§ 83b Abs 2 mit § 83a Satz 3:** Wer nach § 83a (Lesart des Wortlauts) als anerkennend gilt, dem steht der Rekurs gegen die Entscheidung über die Rechnung nicht zu, wenn man die fehlenden Einwendungen wie dort rechnet: mit derselben Frist und ohne die verspäteten (`Saeumnis55a.fristVersaeumt56`; für alle Eingaben, Sichten und Lesarten). -/
+theorem rekurs83b_nach_83a (s : Sicht5b) (kreis : Kreis83b) (l : Lesart83b) (k : Fristkalender) (p : Person83a) (z : KalenderTag)
+    (tage : Nat) (e : Option KalenderTag) (ang : Bool) (heute : KalenderTag) (a b r : Wertung)
+    (h : anerkennung83a .wortlaut k p (some z) tage e ang heute = some .besteht) :
+    (Saeumnis55a.fristVersaeumt56 k z tage e heute).map (fun w => rekurs83b s kreis l .rechnung .aufgefordert w a b r) =
+      some .ausgeschlossen := by
+  cases p with
+  | sonstige => simp [anerkennung83a] at h
+  | verpflichteter | betreibenderGlaeubiger =>
+    simp only [anerkennung83a] at h
+    cases hf : Saeumnis55a.fristVersaeumt56 k z tage e heute with
+    | none => simp [hf] at h
+    | some w =>
+      rw [hf] at h
+      cases w with
+      | ja => exact congrArg some (rekurs83b_ohne_einwendungen s kreis l a b r)
+      | nein => simp [folgeWenn] at h
+      | offen => simp [folgeWenn] at h
+
+/-- **§ 83b Abs 2 und § 82c (Wortlautsicht des § 65, nichts sonst ausgeschlossen):** Aufgefordert und ohne Einwendungen: gegen die Rechnung kein Rekurs, gegen die gemeinsam gefällte Entscheidung über die Entlohnung je nach Lesart (`offen`); mit Einwendungen Rekurs zulässig, ist das offen, offen. Der Verwalter und andere ohne Einwendungen: nach der Lesart der Aufgeforderten zulässig, nach dem Wortlaut nicht (`offen`), beim Teil über die Entlohnung nur nach dem Wortlaut und der Lesart der ganzen Entscheidung nicht (`offen`); mit Einwendungen zulässig. -/
 theorem rekurs83b_beispiele :
-    rekursBeide83b .wortlaut .rechnung (.aufgefordert false) .nein .ja .ja = .ausgeschlossen ∧
-    rekurs83b .wortlaut .nurRechnung .entlohnung (.aufgefordert false) .nein .ja .ja = .besteht ∧
-    rekurs83b .wortlaut .ganzeEntscheidung .entlohnung (.aufgefordert false) .nein .ja .ja = .ausgeschlossen ∧
-    rekursBeide83b .wortlaut .entlohnung (.aufgefordert false) .nein .ja .ja = .offen ∧
-    rekursBeide83b .wortlaut .rechnung (.aufgefordert true) .nein .ja .ja = .besteht ∧
-    rekursBeide83b .wortlaut .rechnung .verwalter .nein .ja .ja = .besteht ∧
-    rekursBeide83b .wortlaut .entlohnung .sonstiger .nein .ja .ja = .besteht := by
+    rekursBeide83b .wortlaut .rechnung .aufgefordert .ja .nein .ja .ja = .ausgeschlossen ∧
+    rekurs83b .wortlaut .aufgeforderte .nurRechnung .entlohnung .aufgefordert .ja .nein .ja .ja = .besteht ∧
+    rekurs83b .wortlaut .aufgeforderte .ganzeEntscheidung .entlohnung .aufgefordert .ja .nein .ja .ja = .ausgeschlossen ∧
+    rekursBeide83b .wortlaut .entlohnung .aufgefordert .ja .nein .ja .ja = .offen ∧
+    rekursBeide83b .wortlaut .rechnung .aufgefordert .nein .nein .ja .ja = .besteht ∧
+    rekursBeide83b .wortlaut .rechnung .aufgefordert .offen .nein .ja .ja = .offen ∧
+    rekurs83b .wortlaut .aufgeforderte .nurRechnung .rechnung .verwalter .ja .nein .ja .ja = .besteht ∧
+    rekurs83b .wortlaut .jedePerson .nurRechnung .rechnung .verwalter .ja .nein .ja .ja = .ausgeschlossen ∧
+    rekurs83b .wortlaut .jedePerson .ganzeEntscheidung .entlohnung .verwalter .ja .nein .ja .ja = .ausgeschlossen ∧
+    rekurs83b .wortlaut .jedePerson .nurRechnung .entlohnung .verwalter .ja .nein .ja .ja = .besteht ∧
+    rekursBeide83b .wortlaut .rechnung .verwalter .ja .nein .ja .ja = .offen ∧
+    rekursBeide83b .wortlaut .rechnung .verwalter .nein .nein .ja .ja = .besteht ∧
+    rekursBeide83b .wortlaut .entlohnung .verwalter .ja .nein .ja .ja = .offen ∧
+    rekurs83b .wortlaut .jedePerson .nurRechnung .rechnung .sonstiger .ja .nein .ja .ja = .ausgeschlossen ∧
+    rekursBeide83b .wortlaut .entlohnung .sonstiger .nein .nein .ja .ja = .besteht := by
+  decide
+
+/-- **§ 83b Abs 2 mit § 83a (Aufforderung am 4. Mai 2026 zugestellt, Frist 14 Tage, Entscheidung am 1. Juni):** Einwendungen erst am 20. Mai zählen nicht: wie die Anerkennung nach § 83a ist der Rekurs gegen die Rechnung ausgeschlossen. Einwendungen am 10. Mai: der Rekurs ist zulässig. -/
+theorem rekurs83b_verspaetet :
+    (Saeumnis55a.fristVersaeumt56 kalender2026 (kt 2026 5 4) 14 (some (kt 2026 5 20)) (kt 2026 6 1)).map
+      (fun w => rekursBeide83b .wortlaut .rechnung .aufgefordert w .nein .ja .ja) = some .ausgeschlossen ∧
+    (Saeumnis55a.fristVersaeumt56 kalender2026 (kt 2026 5 4) 14 (some (kt 2026 5 10)) (kt 2026 6 1)).map
+      (fun w => rekursBeide83b .wortlaut .rechnung .aufgefordert w .nein .ja .ja) = some .besteht := by
   decide
 
 /-- **§ 83b Abs 1:** Ohne Bedenken ist zu genehmigen; mit Bedenken sagt Satz 1 nichts; offen bleibt offen. Aufträge in der Entscheidung kann das Gericht erteilen; außerhalb der Entscheidung trägt die Weisung nach § 84 Abs 1 Satz 2. -/
@@ -653,12 +794,12 @@ theorem genehmigung83b_beispiele :
     auftrag83b true = .besteht ∧ auftrag83b false = .nichtGeregelt ∧ mittel84 .weisung .nein = .besteht := by
   decide
 
-/-- **§ 83c Abs 1 mit § 83 und § 84 Abs 2 (Bestellung am 10. April 2025, keine Rechnung):** Am 16. Mai 2026 ist der Verwalter säumig: das Gericht hat ihn zu verhalten (Pflicht nach § 83c) und kann ihn durch Geldstrafen anhalten (Befugnis nach § 84 Abs 2); am 15. Mai ist beides offen, am 14. nicht geregelt. -/
+/-- **§ 83c Abs 1 mit § 83 und § 84 Abs 2 (Bestellung am 10. April 2025, Lesart der Bestellung, keine Rechnung):** Am 16. Mai 2026 ist der Verwalter säumig: das Gericht hat ihn zu verhalten (Pflicht nach § 83c) und kann ihn durch Geldstrafen anhalten (Befugnis nach § 84 Abs 2); am 15. Mai ist beides offen, am 14. nicht geregelt. -/
 theorem verhalten83c_mit_83 :
-    (saeumig83 kalender2026 verwalterApril false none (.rechnungsjahr 0) none .ja (kt 2026 5 16)).map verhalten83c = some .besteht ∧
-    (saeumig83 kalender2026 verwalterApril false none (.rechnungsjahr 0) none .ja (kt 2026 5 16)).map geldstrafe84 = some .besteht ∧
-    (saeumig83 kalender2026 verwalterApril false none (.rechnungsjahr 0) none .ja (kt 2026 5 15)).map verhalten83c = some .offen ∧
-    (saeumig83 kalender2026 verwalterApril false none (.rechnungsjahr 0) none .ja (kt 2026 5 14)).map verhalten83c =
+    (saeumig83 kalender2026 .bestellung verwalterApril (kt 2025 4 14) false none (.rechnungsjahr 0) none .ja (kt 2026 5 16)).map verhalten83c = some .besteht ∧
+    (saeumig83 kalender2026 .bestellung verwalterApril (kt 2025 4 14) false none (.rechnungsjahr 0) none .ja (kt 2026 5 16)).map geldstrafe84 = some .besteht ∧
+    (saeumig83 kalender2026 .bestellung verwalterApril (kt 2025 4 14) false none (.rechnungsjahr 0) none .ja (kt 2026 5 15)).map verhalten83c = some .offen ∧
+    (saeumig83 kalender2026 .bestellung verwalterApril (kt 2025 4 14) false none (.rechnungsjahr 0) none .ja (kt 2026 5 14)).map verhalten83c =
       some .nichtGeregelt := by
   decide
 
@@ -668,16 +809,27 @@ theorem mittel83c_beispiele :
     mittel83c .zurueckhaltung (some ⟨50000, 10000, 0⟩) = .besteht ∧ mittel83c .abzug (some ⟨1, 0, 0⟩) = .besteht ∧ mittel83c .abzug (some ⟨0, 0, 2000⟩) = .nichtGeregelt := by
   decide
 
-/-- **§ 83c Abs 2 Satz 1 mit § 82 Abs 1:** Einrechnung und Exekution bringen zusammen den ganzen Ersatz herein; Exekution ist nur nötig, soweit der Anspruch auf Entlohnung, Umsatzsteuer und Barauslagen (`Taetigkeit81.Anspruch82.gesamt`) den Ersatz nicht deckt (für alle Eingaben). -/
-theorem hereinbringung83c_vollstaendig (ersatz : Nat) (a : Taetigkeit81.Anspruch82) :
-    einrechnung83c ersatz a + exekution83c ersatz a = ersatz ∧ (exekution83c ersatz a = 0 ↔ ersatz ≤ a.gesamt) := by
+/-- **§ 83c Abs 2 Satz 1 mit § 82 Abs 1:** Einrechnung und Exekution bringen zusammen den ganzen Ersatz herein; Exekution ist nur nötig, soweit die Summe, auf die eingerechnet wird (`summe83c`), den Ersatz nicht deckt (für alle Eingaben und beide Lesarten). -/
+theorem hereinbringung83c_vollstaendig (l : Lesart83c) (ersatz : Nat) (a : Taetigkeit81.Anspruch82) :
+    einrechnung83c l ersatz a + exekution83c l ersatz a = ersatz ∧ (exekution83c l ersatz a = 0 ↔ ersatz ≤ summe83c l a) := by
   simp only [einrechnung83c, exekution83c]
   omega
 
-/-- **§ 83c Abs 2 (Ersatz 1 000 Euro, Entlohnung 600 Euro, Umsatzsteuer 120 Euro, Barauslagen 80 Euro):** 800 Euro durch Einrechnung, 200 Euro durch Exekution; ohne Anspruch alles durch Exekution. Von Amts wegen nur bei rechtskräftig auferlegtem Ersatz. -/
+/-- **§ 83c Abs 2 Satz 1 (beide Lesarten):** Mit Umsatzsteuer wird mindestens so viel eingerechnet wie ohne, höchstens um die Umsatzsteuer mehr; die Lesarten stimmen genau dann überein, wenn keine Umsatzsteuer zugesprochen ist oder Entlohnung und Barauslagen den Ersatz decken (für alle Eingaben). -/
+theorem einrechnung83c_lesarten (ersatz : Nat) (a : Taetigkeit81.Anspruch82) :
+    einrechnung83c .ohneUmsatzsteuer ersatz a ≤ einrechnung83c .mitUmsatzsteuer ersatz a ∧
+    einrechnung83c .mitUmsatzsteuer ersatz a ≤ einrechnung83c .ohneUmsatzsteuer ersatz a + a.umsatzsteuer ∧
+    (einrechnung83c .mitUmsatzsteuer ersatz a = einrechnung83c .ohneUmsatzsteuer ersatz a ↔
+      a.umsatzsteuer = 0 ∨ ersatz ≤ a.entlohnung + a.barauslagen) := by
+  simp only [einrechnung83c, summe83c, Taetigkeit81.Anspruch82.gesamt]
+  omega
+
+/-- **§ 83c Abs 2 (Ersatz 1 000 Euro, Entlohnung 600 Euro, Umsatzsteuer 120 Euro, Barauslagen 80 Euro):** Mit Umsatzsteuer 800 Euro durch Einrechnung und 200 Euro durch Exekution, ohne sie 680 und 320 Euro; ohne Anspruch alles durch Exekution. Von Amts wegen nur bei rechtskräftig auferlegtem Ersatz. -/
 theorem hereinbringung83c_beispiele :
-    einrechnung83c 100000 ⟨60000, 12000, 8000⟩ = 80000 ∧ exekution83c 100000 ⟨60000, 12000, 8000⟩ = 20000 ∧
-    exekution83c 100000 ⟨0, 0, 0⟩ = 100000 ∧ vonAmtsWegen83c true = .besteht ∧ vonAmtsWegen83c false = .nichtGeregelt := by
+    einrechnung83c .mitUmsatzsteuer 100000 ⟨60000, 12000, 8000⟩ = 80000 ∧ exekution83c .mitUmsatzsteuer 100000 ⟨60000, 12000, 8000⟩ = 20000 ∧
+    einrechnung83c .ohneUmsatzsteuer 100000 ⟨60000, 12000, 8000⟩ = 68000 ∧
+    exekution83c .ohneUmsatzsteuer 100000 ⟨60000, 12000, 8000⟩ = 32000 ∧
+    exekution83c .mitUmsatzsteuer 100000 ⟨0, 0, 0⟩ = 100000 ∧ vonAmtsWegen83c true = .besteht ∧ vonAmtsWegen83c false = .nichtGeregelt := by
   decide
 
 /-- **§ 83c Abs 1, § 84 Abs 2 und § 220 ZPO:** Bis 2 000 Euro ist die Geldstrafe nach beiden Lesarten zulässig (für alle Beträge); darüber nur ohne Grenze, die Lesarten gehen auseinander (`offen`). Eine Grenze nennt die EO selbst bei der Ordnungsstrafe des § 86 Abs 2 (10 000 Euro, `Versteigerung84a.ordnungsstrafe86`), hier nicht; ein Betrag von null Cent ist keine Geldstrafe. -/

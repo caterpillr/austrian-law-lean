@@ -85,10 +85,10 @@ Keine Spannung mit Rechtsprechung: Zu §§ 81a, 82a, 82b und 82c ist nichts verz
 * **‚kann auch gesetzliche Fristen überschreiten‘ (§ 81 Abs 9 Satz 2):** Ob der Vorbehalt des ersten Halbsatzes (Wahrung der Interessen des Verpflichteten oder Dritter) auch für die Fristen gilt, sagt der Text nicht: Lesart als Eingabe (`LesartFrist81`, `vollzugsfrist81_feiertag`).
 * **Ablehnung im Exekutionsantrag (§ 81 Abs 4):** ‚kann …, wenn … nicht … ablehnte‘ ist keine notwendige Bedingung; hat der Gläubiger abgelehnt, sagt Abs 4 nichts (`ratenvereinbarung81`).
 * **Nach dem Ende des Verfahrens (§ 81a Abs 1):** Was nach dem Ende des Exekutionsverfahrens mit den Befugnissen geschieht, sagt Abs 1 nicht (`befugt81a`, `befugt81a_grenzen`).
-* **Rundung (§ 82 Abs 1 Satz 2):** Eine Rundung nennt § 82 nicht; das Modell rechnet die Staffel genau in Hundertstel Cent (`staffel82`, `staffel82_grenzen`). Der Satz der Umsatzsteuer ist Eingabe (`Anspruch82`).
+* **Rundung (§ 82 Abs 1 Satz 2):** Eine Rundung nennt § 82 nicht. Das Modell rechnet die Staffel genau in Hundertstel Cent (`staffel82`, `staffel82_grenzen`); zugesprochen werden ganze Cent, und wie die Regel darauf zu runden ist (ab, auf, kaufmännisch), ist Lesart als Eingabe (`Rundung82`, `regelCent82`, `regelCent82_grenzen`, `zuspruch82_rundung`). Der Satz der Umsatzsteuer ist Eingabe (`Anspruch82`).
 * **‚nur einmal‘ (§ 82 Abs 3):** Ob der Mindestbetrag einmal für beide Tätigkeiten zusammen gilt oder der Tätigkeit als Verwalter zugeordnet wird, sagt der Text nicht: Lesart als Eingabe (`Lesart82`, `auchZwangsverwalter82_lesarten`, `auchZwangsverwalter82_einmal`).
-* **Mindestbetrag und Minderung (§ 82 Abs 1 Satz 2 mit § 82b):** Ob die Minderung auch unter 500 Euro führen kann, sagt der Text nicht: Lesart als Eingabe (`Lesart82b`, `zuspruch82_beispiele`). Das Modell liest ‚in der Regel‘ mit §§ 82a und 82b: ohne außergewöhnliche Umstände ist die Regelentlohnung zuzusprechen, ein anderer Betrag nicht (`zuspruch82_ohne_umstaende`); mit ihnen bleibt die Bemessung Ermessen (`offen`), wo der Betrag nicht von vornherein ausscheidet.
-* **‚zugleich mit der Rechnungslegung‘ (§ 82c Abs 1):** Ob der Anspruch zugleich geltend gemacht wurde, ist Tatsache; was gilt, wenn nicht, sagt § 82c nicht (`gemeinsam82c`).
+* **Mindestbetrag und Minderung (§ 82 Abs 1 Satz 2 mit § 82b):** Ob die Minderung auch unter 500 Euro führen kann, sagt der Text nicht: Lesart als Eingabe (`Lesart82b`, `zuspruch82_beispiele`). Das Modell liest ‚in der Regel‘ mit §§ 82a und 82b: ist keine Abweichung geboten, ist die Regelentlohnung zuzusprechen; über einen anderen Betrag sagt der Text dann nichts (‚nicht geregelt‘, kein Umkehrschluss, `zuspruch82_ohne_umstaende`). Ein höherer Betrag hängt nur an der Erhöhung nach § 82a, ein niedrigerer nur an der Verminderung nach § 82b; ist sie geboten, bleibt die Bemessung Ermessen (`offen`), wo der Betrag nicht von vornherein ausscheidet (`zuspruch82_richtung`).
+* **‚zugleich mit der Rechnungslegung‘ (§ 82c Abs 1):** Wann der Anspruch geltend gemacht wurde, ist Tatsache (`Geltendmachung82c`). Abs 1 ist eine Pflicht des Verwalters (`pflicht82c`); eine Folge ihrer Versäumung nennt § 82c nicht. Die Pflicht des Gerichts zur gemeinsamen Entscheidung (Abs 2 Satz 1) hängt nicht an ihr und gilt auch für einen später, vor der Entscheidung über die Rechnung geltend gemachten Anspruch; danach oder ohne Geltendmachung sagt § 82c nichts (`gemeinsam82c`, `gemeinsam82c_ohne_zugleich`).
 * **Frist der Rekursbeantwortung (§ 82c Abs 2 Satz 3):** offener Rahmen zwischen rechnerischem Ende und dem Ende nach § 126 Abs 2 ZPO (`rekurs82c_feiertag`), wie in `Verwalter79.antrag80c`.
 
 ## Befunde
@@ -98,18 +98,21 @@ Das Modul `Taetigkeit81` bildet §§ 81 bis 82c EO in Definitionen und Sätzen a
 * **Befugnisse und § 26a (`befugnis81_gegen_26a`, `befugnis81_nie_26a`, `befugnisse81_beispiele`):** Für alle Kalender und Lagen ist dem Verwalter das Öffnen nach § 26a verwehrt, auch wo es das Vollstreckungsorgan darf (Versuch am Feiertag 8. 12. 2026).
 * **Pfändung mit § 20 (`pfaendung81_wie_20`):** Für alle Arten darf der Verwalter genau die Arten des erweiterten Exekutionspakets ohne das Vermögensverzeichnis pfänden und verwerten (`Exekutionspaket19.imErweitertenPaket20`).
 * **Bekanntgabe der Verwertung (`bekanntgabe81_feiertag`, `bekanntgabe81_grenze`):** Verwertung am 22. 12. 2026: am 7. 12. rechtzeitig, am 8. 12. (Feiertag) `offen`, am 9. 12. nicht; Verwertung am 30. 11. 2026: nach dem Abstand bis 16. 11., nach den vollen Tagen bis 14. 11., am 15. 11. `offen`.
-* **Erlös (`anlage81_mit_77`, `erlag81_beispiele`):** Für alle Aufträge und Wertungen legt den Erlös entweder der Verwalter an oder nach dem Erlag das Gericht nach § 77 (`Kosten74.anlage77`), nie beide.
+* **Erlös (`anlage81_mit_77`, `erlag81_beispiele`):** Der Erlag setzt einen Auftrag auf Antrag des Gläubigers oder des Verpflichteten voraus (sonst ausgeschlossen, mit ihm sagt Abs 6 allein nichts). Für alle Aufträge und Wertungen legt den Erlös entweder der Verwalter an oder nach dem Erlag das Gericht nach § 77 (`Kosten74.anlage77`), nie beide.
 * **Abweichung und Fristen (`abs8_9_81_beispiele`, `vollzugsfrist81_feiertag`, `vollzugsfrist81_verwalter`):** Für alle Lesarten, Kalender und Tage ist, was für das Vollstreckungsorgan nach § 25 Abs 3 fristgerecht ist, auch für den Verwalter fristgerecht; am 10. 12. 2026 (Auftrag am 10. 11.) ist das Vollstreckungsorgan säumig, der Verwalter nach der eigenständigen Lesart nicht.
 * **Dauer und Haftung (`befugt81a_grenzen`, `sorgfalt81a_mit_1299`, `haftung81a_bekanntgabe`):** Die Befugnisse beginnen mit der Zustellung des Bestellungsbeschlusses. Für alle Übernahmen und Wertungen handelt pflichtwidrig, wer nach § 1299 ABGB den Mangel der Kenntnisse vertreten muss, und haftet für den verursachten Nachteil; eine versäumte Bekanntgabe nach § 81 Abs 5 ist pflichtwidrig.
 * **Entlohnung (`anspruch82_beispiel`, `staffel82_grenzen`, `regel82_mindest_monoton`, `bemessung82_beispiele`):** Bei 3 333,34 Euro übersteigt die Staffel den Mindestbetrag; für alle Bemessungsgrundlagen ist die Regelentlohnung mindestens 500 Euro und monoton. Erlös 10 000 Euro, 1 000 Euro an Dritte: 1 350 Euro.
 * **Zwangsverwalter (`auchZwangsverwalter82_lesarten`, `auchZwangsverwalter82_einmal`):** Für alle Beträge steht der Mindestbetrag in beiden Lesarten höchstens einmal zu; bei kleinen Beträgen weichen die Lesarten ab (500 oder 600 Euro).
-* **Abweichung von der Regel (`zuspruch82_beispiele`, `zuspruch82_mindest_grenze`, `zuspruch82_ohne_umstaende`, `auslagen82_beispiele`):** Für alle Lesarten, Bemessungsgrundlagen und Beträge ist ohne außergewöhnliche Umstände genau die Regelentlohnung zuzusprechen.
+* **Abweichung von der Regel (`zuspruch82_beispiele`, `zuspruch82_mindest_grenze`, `zuspruch82_ohne_umstaende`, `zuspruch82_richtung`):** Für alle Lesarten, Rundungen, Bemessungsgrundlagen und Beträge ist ohne gebotene Abweichung genau die Regelentlohnung zuzusprechen, ein anderer Betrag ab 500 Euro ist dann nicht geregelt; über einem höheren Betrag entscheidet nur die Erhöhung, über einem niedrigeren nur die Verminderung, und kein anderer Betrag als die Regel `besteht`.
+* **Rundung (`regelCent82_grenzen`, `zuspruch82_rundung`):** Bemessungsgrundlage 10 000,01 Euro: Staffel 1 500,0015 Euro; 1 500,00 Euro sind abgerundet und kaufmännisch die Regel, aufgerundet eine Verminderung ohne Ausschluss.
+* **Auslagen für Dritte (`auslagen82_beispiele`):** ohne Zustimmung des Gerichts ausgeschlossen; mit ihr oder beim Sachverständigen zur Schätzung sagt Abs 4 nichts (notwendige Bedingung).
+* **Geltendmachung (`gemeinsam82c_ohne_zugleich`):** Für alle Zeitpunkte erfüllt nur die Geltendmachung zugleich mit der Rechnungslegung die Pflicht des Verwalters; das Gericht entscheidet gemeinsam auch über einen später, vor der Entscheidung über die Rechnung geltend gemachten Anspruch.
 * **Rekurs (`rekurs82c_feiertag`, `rekurs82c_zustelltag`, `zweiseitig82c_mit_65`, `kostenersatz82c_gegen_78`):** Rekurs zugestellt am 24. 11. 2026: Beantwortung am 8. 12. rechtzeitig, am 9. 12. `offen`, am 10. 12. verspätet. § 82c ordnet die Zweiseitigkeit an, die § 65 Abs 3 Z 3 zulässt (`Rekurs65.zweiseitig65`); für alle Ausgänge der ZPO schließt § 82c Abs 2 Satz 4 den Kostenersatz aus, den § 78 (`Kosten74.sinngemaess78`) sonst weitergäbe.
 
 **Annahmen:**
 
-* Kodierung: Pflicht, Befugnis oder Anspruch = `besteht`; ‚nur‘ = notwendige Bedingung; ‚mit Ausnahme‘, ‚keiner gesonderten Ermächtigung‘, ‚findet nicht statt‘ = `ausgeschlossen`; ‚kann … wenn‘, ‚soweit‘ ohne ‚nur‘ und das Schweigen des Textes = ‚nicht geregelt‘.
-* Tage als `KalenderTag`, Beträge in Cent, Entlohnung in Hundertstel Cent. Zustellung, Ende des Verfahrens, Durchführung der Verwertung, Bekanntgabe, Auftrag, Antrag, Erlag, Ablehnung, Zustimmung und Erlöse sind Tatsachen; Erforderlichkeit, Sorgfalt, Pflichtwidrigkeit, Nachteil, Verursachung, Schutz der Interessen, außergewöhnliche Umstände, Gebotenheit, Angemessenheit und abweichende Anordnungen sind Wertungen.
+* Kodierung: Pflicht, Befugnis oder Anspruch = `besteht`; ‚nur‘ = notwendige Bedingung (fehlt sie, `ausgeschlossen`; ist sie erfüllt, ‚nicht geregelt‘); ‚in der Regel‘ ist kein ‚nur‘; ‚mit Ausnahme‘, ‚keiner gesonderten Ermächtigung‘, ‚findet nicht statt‘ = `ausgeschlossen`; ‚kann … wenn‘, ‚soweit‘ ohne ‚nur‘ und das Schweigen des Textes = ‚nicht geregelt‘.
+* Tage als `KalenderTag`, Beträge in Cent, die Staffel in Hundertstel Cent; zugesprochene Beträge in ganzen Cent (Rundung als Lesart). Zustellung, Ende des Verfahrens, Durchführung der Verwertung, Bekanntgabe, Auftrag, Antrag, Erlag, Ablehnung, Zustimmung, Erlöse und der Zeitpunkt der Geltendmachung sind Tatsachen; Erforderlichkeit, Sorgfalt, Pflichtwidrigkeit, Nachteil, Verursachung, Schutz der Interessen, die Gebotenheit einer Erhöhung oder Verminderung unter Berücksichtigung außergewöhnlicher Umstände, Angemessenheit und abweichende Anordnungen sind Wertungen.
 * Unmögliche Eingaben ergeben `none`: eine unmögliche Lage nach § 26a (`befugnis81`), ein Tag vor dem Erhalt des Auftrags (`vollzugsfristNach81`), Zustellung vor der Bestellung (`befugt81a`), mehr an Dritte geleistet als erlöst (`bemessung82`).
 
 ## Mutationstest
@@ -120,6 +123,8 @@ Zweiter Lauf (voll, nach den neuen Sätzen; `-j 1`): 129 Mutanten, 115 gültig, 
 
 Handmutanten (Kopien unter `~/scratch/eo/tmp-Taetigkeit81/hm/`) für die Definitionen ohne gültigen Werkzeug-Mutanten (`pfaendung81`, `betreten81`, `mitwirkung81`, `rechtsgeschaeft81`, `erlag81`, `ermaechtigung81`, `einvernahme82c`): 19 Mutanten, alle getötet; eine unveränderte Kopie übersetzt fehlerfrei. Die Sätze ohne brechenden Werkzeug-Mutanten (`befugnis81_nie_26a`, `pfaendung81_wie_20`, `rekurs82c_zustelltag`, `zweiseitig82c_mit_65`, `kostenersatz82c_gegen_78`) gelten für alle Eingaben über Definitionen ohne gültigen Werkzeug-Mutanten oder über fremde Module; `pfaendung81_wie_20` bricht bei den Handmutanten von `pfaendung81`.
 
+Nachlauf nach dem Review (`-j 1`, nur die geänderten und neuen Definitionen `erlag81`, `anlage81`, `auslagenDritte82`, `regelCent82`, `zuspruchNach82`, `zuspruch82`, `pflicht82c`, `gemeinsam82c`): erster Lauf 40 Mutanten, 36 gültig, 31 getötet, 5 überlebt, 4 ungültig; danach getötet mit `regelCent82_grenzen` (Bemessungsgrundlage 0: Staffel statt Regel beim Auf- und beim kaufmännischen Runden) und `zuspruch82_beispiele` (nur eine Lesart des Mindestbetrags in `zuspruch82`). Endstand: 40 Mutanten, 36 gültig, 34 getötet, 2 überlebt, 4 ungültig. Beide Überlebenden sind gleichwertig: vertauschte Argumente des Kleene-‚oder‘ (`zuspruchNach82`) und vertauschte Lesarten in `Zustaendigkeit5b.beide5b` (`zuspruch82`). Handmutanten für `erlag81` und `gemeinsam82c` (ohne gültigen Werkzeug-Mutanten) und `pflicht82c` (Kopien unter `~/scratch/eo/tmp-fix6/hm/`): 9 Mutanten, alle getötet; eine unveränderte Kopie übersetzt fehlerfrei.
+
 ## Nicht modelliert
 
 Alle Stellen der §§ 81 bis 82c sind mit `@key` abgebildet. Nicht abgebildet sind die Pfändung und Verwertung im Einzelnen (§§ 249 ff), die Rechnungslegung (§ 83), welcher Teil des Erlöses verdienstlich eingebracht ist (Eingabe), der Satz der Umsatzsteuer und die Entlohnung als Zwangsverwalter nach den Bestimmungen der Zwangsverwaltung (Eingabe in `auchZwangsverwalter82`), sowie die Rechtssätze zu früheren Fassungen der §§ 81 und 82.
@@ -127,7 +132,7 @@ Alle Stellen der §§ 81 bis 82c sind mit `@key` abgebildet. Nicht abgebildet si
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 81, 81a, 82, 82a, 82b, 82c EO | `befugnis81_nie_26a`, `pfaendung81_wie_20`, `bekanntgabe81_feiertag`, `vollzugsfrist81_verwalter`, `sorgfalt81a_mit_1299`, `staffel82_grenzen`, `regel82_mindest_monoton`, `auchZwangsverwalter82_einmal`, `zuspruch82_ohne_umstaende`, `kostenersatz82c_gegen_78`
+-- Modultabelle: §§ 81, 81a, 82, 82a, 82b, 82c EO | `befugnis81_nie_26a`, `pfaendung81_wie_20`, `bekanntgabe81_feiertag`, `vollzugsfrist81_verwalter`, `sorgfalt81a_mit_1299`, `staffel82_grenzen`, `regel82_mindest_monoton`, `auchZwangsverwalter82_einmal`, `zuspruch82_ohne_umstaende`, `zuspruch82_richtung`, `zuspruch82_rundung`, `gemeinsam82c_ohne_zugleich`, `kostenersatz82c_gegen_78`
 
 namespace AustrianLawLean.EO.Taetigkeit81
 
@@ -160,7 +165,7 @@ def befugnis81 (k : Fristkalender) : Befugnis81 → Option Ausgang
   | .oeffnen26a l => (Vollzugsort25b.oeffnungTuer26a k l).map fun _ => .ausgeschlossen
   | .sonstige organ => some organ
 
-/-- **§ 81 Abs 1 Satz 2:** Ist der Verwalter befugt, Vermögensobjekte der Art `art` zu pfänden und zu verwerten? ‚bewegliche Sachen, Forderungen und Vermögensrechte‘: Fahrnis, wiederkehrende und andere Forderungen und Rechte des beweglichen Vermögens `besteht`; das Vermögensverzeichnis und das unbewegliche Vermögen nennt Satz 2 nicht (‚nicht geregelt‘).
+/-- **§ 81 Abs 1 Satz 2:** Ist der Verwalter befugt, Vermögensobjekte einer Exekutionsart zu pfänden und zu verwerten? ‚bewegliche Sachen, Forderungen und Vermögensrechte‘: Fahrnis, wiederkehrende und andere Forderungen und Rechte des beweglichen Vermögens `besteht`; das Vermögensverzeichnis und das unbewegliche Vermögen nennt Satz 2 nicht (‚nicht geregelt‘).
     * @key p81/abs1/satz2 -/
 def pfaendung81 (art : Exekutionsart19) : Ausgang :=
   match art with
@@ -186,7 +191,7 @@ inductive Zusteller81 where
   | gericht
   deriving DecidableEq, Repr
 
-/-- **§ 81 Abs 1 Satz 3 und 4:** Hat die Zustellung der Mitteilung die Wirkung einer Zustellung im Exekutionsverfahren? Die Mitteilung des Verwalters, mit der ein Pfandrecht erworben wird (§ 294 Abs 2, § 328 Abs 2): sie hat ‚nachweislich zu geschehen‘ und ‚die Wirkung einer Zustellung‘ (`besteht`); für andere Mitteilungen sagt Satz 3 nichts. Das Gericht ‚kann‘ auf Ersuchen des Verwalters (`ersucht`) Zustellungen vornehmen, die Eintragung des Pfandrechts veranlassen und Vollzugshandlungen durch das Vollstreckungsorgan anordnen (`besteht`, ‚insbesondere wenn der Erwerb … durch Mitteilung nicht erreicht werden kann‘ ist ein Beispiel); ohne Ersuchen sagt Satz 4 nichts.
+/-- **§ 81 Abs 1 Satz 3 und 4:** Hat die Zustellung der Mitteilung die Wirkung einer Zustellung im Exekutionsverfahren? Die Mitteilung des Verwalters, mit der ein Pfandrecht erworben wird (§ 294 Abs 2, § 328 Abs 2): sie hat ‚nachweislich zu geschehen‘ und ‚die Wirkung einer Zustellung‘ (`besteht`); für andere Mitteilungen sagt Satz 3 nichts. Das Gericht ‚kann‘ auf Ersuchen des Verwalters (Tatsache) Zustellungen vornehmen, die Eintragung des Pfandrechts veranlassen und Vollzugshandlungen durch das Vollstreckungsorgan anordnen (`besteht`, ‚insbesondere wenn der Erwerb … durch Mitteilung nicht erreicht werden kann‘ ist ein Beispiel); ohne Ersuchen sagt Satz 4 nichts.
     * @key p81/abs1/satz3
     * @key p81/abs1/satz4 -/
 def zustellung81 (z : Zusteller81) (m : Mitteilung81) (ersucht : Bool) : Ausgang :=
@@ -234,7 +239,7 @@ inductive Mitwirkung81 where
   | auskunft
   deriving DecidableEq, Repr
 
-/-- **§ 81 Abs 2 Satz 2:** Hat die Person mitzuwirken? Einsicht in seine Bücher und Schriften gestattet der Verpflichtete (`besteht`); ‚alle erforderlichen Auskünfte‘ (Wertung `erforderlich`) geben er, seine Bediensteten und Beauftragten. Sonst sagt Satz 2 nichts.
+/-- **§ 81 Abs 2 Satz 2:** Hat die Person mitzuwirken? Einsicht in seine Bücher und Schriften gestattet der Verpflichtete (`besteht`); ‚alle erforderlichen Auskünfte‘ (Wertung) geben er, seine Bediensteten und Beauftragten. Sonst sagt Satz 2 nichts.
     * @key p81/abs2/satz2 -/
 def mitwirkung81 (p : Person81) (m : Mitwirkung81) (erforderlich : Wertung) : Ausgang :=
   match m, p with
@@ -258,14 +263,14 @@ def rechtsgeschaeft81 (g : Gegenueber81) (mitSichBringt : Wertung) : Ausgang :=
   | .dritter => folgeWenn mitSichBringt
   | .partei => .nichtGeregelt
 
-/-- **§ 81 Abs 4:** Kann der Verwalter mit dem Verpflichteten im Namen des betreibenden Gläubigers Ratenzahlungsvereinbarungen treffen? ‚wenn der betreibende Gläubiger dies nicht im Exekutionsantrag ablehnte‘ (`abgelehnt`): `besteht`; hat er abgelehnt, sagt Abs 4 nichts (‚kann … wenn‘, kein ‚nur‘).
+/-- **§ 81 Abs 4:** Kann der Verwalter mit dem Verpflichteten im Namen des betreibenden Gläubigers Ratenzahlungsvereinbarungen treffen? ‚wenn der betreibende Gläubiger dies nicht im Exekutionsantrag ablehnte‘ (Tatsache): `besteht`; hat er abgelehnt, sagt Abs 4 nichts (‚kann … wenn‘, kein ‚nur‘).
     * @key p81/abs4 -/
 def ratenvereinbarung81 (abgelehnt : Bool) : Ausgang :=
   if abgelehnt then .nichtGeregelt else .besteht
 
 /-! ## Verwertung, Erlös, Vorschuss, Ermächtigung, allgemeine Bestimmungen (§ 81 Abs 5 bis 9) -/
 
-/-- **§ 81 Abs 5 Satz 1 (Ende, Rückwärtsfrist, eine Zählweise):** Bis wann ist die Art der Verwertung samt voraussichtlich erzielbarem Erlös ‚zumindest 14 Tage vor‘ der Durchführung (Tag `durchfuehrung`) bekanntzugeben? Nach `Saeumnis55a.Zaehlung59a.abstand` rechnerisch 14, nach `Saeumnis55a.Zaehlung59a.volleTage` 15 Tage davor; ob ein freier Tag das Ende auf den vorangehenden Werktag vorverlegt, sagt der Text nicht (`Grundlagen.Fristende.Fristfunktion.rueckwaerts`: `offen` dazwischen). Wie `Saeumnis55a.bekanntgabeEnde59a` mit 14 statt 3 Tagen.
+/-- **§ 81 Abs 5 Satz 1 (Ende, Rückwärtsfrist, eine Zählweise):** Bis wann ist die Art der Verwertung samt voraussichtlich erzielbarem Erlös ‚zumindest 14 Tage vor‘ dem Tag der Durchführung bekanntzugeben? Nach `Saeumnis55a.Zaehlung59a.abstand` rechnerisch 14, nach `Saeumnis55a.Zaehlung59a.volleTage` 15 Tage davor; ob ein freier Tag das Ende auf den vorangehenden Werktag vorverlegt, sagt der Text nicht (`Grundlagen.Fristende.Fristfunktion.rueckwaerts`: `offen` dazwischen). Wie `Saeumnis55a.bekanntgabeEnde59a` mit 14 statt 3 Tagen.
     * @key p81/abs5/satz1 -/
 def bekanntgabeEnde81 (z : Zaehlung59a) (k : Fristkalender) (durchfuehrung : KalenderTag) : Ende :=
   let tage := match z with
@@ -273,7 +278,7 @@ def bekanntgabeEnde81 (z : Zaehlung59a) (k : Fristkalender) (durchfuehrung : Kal
     | .volleTage => 15
   Fristfunktion.rueckwaerts.ende k (durchfuehrung.val.toTag - tage)
 
-/-- **§ 81 Abs 5 Satz 1 (eine Zählweise):** Hat der Verwalter die beabsichtigte Art der Verwertung rechtzeitig bekanntgegeben (`bekanntgabe`, `none`: nicht)? Bis zum Ende (`bekanntgabeEnde81`) `ja`, im offenen Rahmen `offen`, danach oder gar nicht `nein`.
+/-- **§ 81 Abs 5 Satz 1 (eine Zählweise):** Hat der Verwalter die beabsichtigte Art der Verwertung rechtzeitig bekanntgegeben (Tag der Bekanntgabe, `none`: nicht)? Bis zum Ende (`bekanntgabeEnde81`) `ja`, im offenen Rahmen `offen`, danach oder gar nicht `nein`.
     * @key p81/abs5/satz1 -/
 def bekanntgegebenNach81 (z : Zaehlung59a) (k : Fristkalender) (durchfuehrung : KalenderTag) (bekanntgabe : Option KalenderTag) : Wertung :=
   match bekanntgabe with
@@ -301,27 +306,27 @@ inductive Auftrag81 where
   | antragSonstiger
   deriving DecidableEq, Repr
 
-/-- **§ 81 Abs 6:** Ist der Verwalter zum gerichtlichen Erlag oder zur Sicherstellung verpflichtet? ‚nur aufgrund eines auf Antrag des betreibenden Gläubigers oder des Verpflichteten ergangenen Auftrags des Exekutionsgerichts‘: mit einem solchen Auftrag `besteht` (der Auftrag verpflichtet), sonst `ausgeschlossen`.
+/-- **§ 81 Abs 6:** Ist der Verwalter zum gerichtlichen Erlag oder zur Sicherstellung verpflichtet? ‚nur aufgrund eines auf Antrag des betreibenden Gläubigers oder des Verpflichteten ergangenen Auftrags des Exekutionsgerichts‘: notwendige Bedingung. Ohne einen solchen Auftrag `ausgeschlossen`; mit ihm sagt Abs 6 allein nichts (‚nicht geregelt‘: die Pflicht folgt aus dem Auftrag des Gerichts, nicht aus einer Stelle des Gesetzes).
     * @key p81/abs6 -/
 def erlag81 (a : Auftrag81) : Ausgang :=
   match a with
-  | .antragGlaeubiger => .besteht
-  | .antragVerpflichteter => .besteht
+  | .antragGlaeubiger => .nichtGeregelt
+  | .antragVerpflichteter => .nichtGeregelt
   | _ => .ausgeschlossen
 
-/-- **§ 81 Abs 5 Satz 2 mit Abs 6:** Hat der Verwalter den Erlös (`erloes`: es gibt einen) ‚unverzüglich sicher und bestmöglich fruchtbringend anzulegen‘? `besteht`, außer er ist zum gerichtlichen Erlag verpflichtet (`erlag81`; dann legt das Gericht nach § 77 an, `Kosten74.anlage77`). Ohne Erlös sagt Satz 2 nichts.
+/-- **§ 81 Abs 5 Satz 2 mit Abs 6:** Hat der Verwalter den Erlös (Tatsache: es gibt einen) ‚unverzüglich sicher und bestmöglich fruchtbringend anzulegen‘? `besteht`, außer ein Auftrag zum gerichtlichen Erlag nach Abs 6 liegt vor (`erlag81` nicht `ausgeschlossen`; dann legt das Gericht nach § 77 an, `Kosten74.anlage77`). Ohne Erlös sagt Satz 2 nichts.
     * @key p81/abs5/satz2 -/
 def anlage81 (a : Auftrag81) (erloes : Bool) : Ausgang :=
   if !erloes then .nichtGeregelt
-  else if erlag81 a = .besteht then .nichtGeregelt
-  else .besteht
+  else if erlag81 a = .ausgeschlossen then .besteht
+  else .nichtGeregelt
 
-/-- **§ 81 Abs 7:** Kann die Handlung eines Dritten unterbleiben? Der Verwalter ‚ist berechtigt, für Handlungen von Dritten, die für die Durchführung seiner Tätigkeiten erforderlich sind‘ (Wertung), einen Kostenvorschuss vom betreibenden Gläubiger zu verlangen, ‚widrigenfalls die Handlung unterbleiben kann‘: verlangt (`verlangt`) und nicht erlegt (`erlegt`), dann `besteht` (soweit die Handlung erforderlich ist); sonst sagt Abs 7 nichts.
+/-- **§ 81 Abs 7:** Kann die Handlung eines Dritten unterbleiben? Der Verwalter ‚ist berechtigt, für Handlungen von Dritten, die für die Durchführung seiner Tätigkeiten erforderlich sind‘ (Wertung), einen Kostenvorschuss vom betreibenden Gläubiger zu verlangen, ‚widrigenfalls die Handlung unterbleiben kann‘: verlangt und nicht erlegt (Tatsachen), dann `besteht` (soweit die Handlung erforderlich ist); sonst sagt Abs 7 nichts.
     * @key p81/abs7 -/
 def unterbleiben81 (erforderlich : Wertung) (verlangt erlegt : Bool) : Ausgang :=
   if verlangt && !erlegt then folgeWenn erforderlich else .nichtGeregelt
 
-/-- **§ 81 Abs 8:** Bedarf der Verwalter zur Geltendmachung gepfändeter Forderungen und Vermögensrechte einer gesonderten Ermächtigung des Exekutionsgerichts? ‚keiner‘ (`ausgeschlossen`), ‚sofern in diesem Gesetz nichts anderes bestimmt ist‘ (Wertung `andersBestimmt`): ist anderes bestimmt, sagt Abs 8 nichts; offen bleibt offen.
+/-- **§ 81 Abs 8:** Bedarf der Verwalter zur Geltendmachung gepfändeter Forderungen und Vermögensrechte einer gesonderten Ermächtigung des Exekutionsgerichts? ‚keiner‘ (`ausgeschlossen`), ‚sofern in diesem Gesetz nichts anderes bestimmt ist‘ (Wertung): ist anderes bestimmt, sagt Abs 8 nichts; offen bleibt offen.
     * @key p81/abs8 -/
 def ermaechtigung81 (andersBestimmt : Wertung) : Ausgang :=
   match andersBestimmt with
@@ -329,7 +334,7 @@ def ermaechtigung81 (andersBestimmt : Wertung) : Ausgang :=
   | .ja => .nichtGeregelt
   | .offen => .offen
 
-/-- **§ 81 Abs 9:** Bindet eine allgemeine Bestimmung für das Vollstreckungsorgan den Verwalter? Satz 1: ‚Soweit in diesem Gesetz nichts anderes angeordnet ist‘ (Wertung `andersAngeordnet`), ist sie anzuwenden (`besteht`). Satz 2: Weicht der Verwalter ab (`abweichung`), darf er das, ‚soweit diese nicht zur Wahrung der Interessen des Verpflichteten oder Dritter geboten sind‘ (Wertung `schutzGeboten`): nicht geboten, dann bindet sie nicht (`ausgeschlossen`); geboten, dann bindet sie.
+/-- **§ 81 Abs 9:** Bindet eine allgemeine Bestimmung für das Vollstreckungsorgan den Verwalter? Satz 1: ‚Soweit in diesem Gesetz nichts anderes angeordnet ist‘ (Wertung), ist sie anzuwenden (`besteht`). Satz 2: Weicht der Verwalter ab (Tatsache), darf er das, ‚soweit diese nicht zur Wahrung der Interessen des Verpflichteten oder Dritter geboten sind‘ (Wertung): nicht geboten, dann bindet sie nicht (`ausgeschlossen`); geboten, dann bindet sie.
     * @key p81/abs9/satz1
     * @key p81/abs9/satz2 -/
 def allgemein81 (andersAngeordnet : Wertung) (abweichung : Bool) (schutzGeboten : Wertung) : Ausgang :=
@@ -356,7 +361,7 @@ inductive Handelnder81 where
   | verwalter
   deriving DecidableEq, Repr
 
-/-- **§ 81 Abs 9 Satz 2 mit § 25 Abs 3 (eine Lesart):** Ist die erste Vollzugshandlung am Tag `tag` fristgerecht? Für das Vollstreckungsorgan nach `Vollstreckungsorgan24.rechtzeitig25`. Der Verwalter ‚kann auch gesetzliche Fristen überschreiten, sofern solche Fristen in diesem Bundesgesetz vorgesehen sind‘ (die Frist des § 25 Abs 3 ist eine solche): nach `LesartFrist81.eigenstaendig` stets `ja`, nach `LesartFrist81.mitVorbehalt` nur, soweit der Schutz des Verpflichteten oder Dritter die Frist nicht gebietet (Wertung `schutzGeboten`); sonst wie beim Vollstreckungsorgan. Handlung vor Erhalt des Vollzugsauftrags: `none`.
+/-- **§ 81 Abs 9 Satz 2 mit § 25 Abs 3 (eine Lesart):** Ist die erste Vollzugshandlung an einem Tag fristgerecht? Für das Vollstreckungsorgan nach `Vollstreckungsorgan24.rechtzeitig25`. Der Verwalter ‚kann auch gesetzliche Fristen überschreiten, sofern solche Fristen in diesem Bundesgesetz vorgesehen sind‘ (die Frist des § 25 Abs 3 ist eine solche): nach `LesartFrist81.eigenstaendig` stets `ja`, nach `LesartFrist81.mitVorbehalt` nur, soweit der Schutz des Verpflichteten oder Dritter die Frist nicht gebietet (Wertung); sonst wie beim Vollstreckungsorgan. Handlung vor Erhalt des Vollzugsauftrags: `none`.
     * @key p81/abs9/satz2 -/
 def vollzugsfristNach81 (l : LesartFrist81) (a : Handelnder81) (schutzGeboten : Wertung) (k : Fristkalender) (duennBesiedelt : Wertung)
     (erhalt tag : KalenderTag) : Option Wertung :=
@@ -368,7 +373,7 @@ def vollzugsfristNach81 (l : LesartFrist81) (a : Handelnder81) (schutzGeboten : 
 
 /-! ## Dauer, Pflichten und Haftung (§ 81a) -/
 
-/-- **§ 81a Abs 1 Satz 1 und 2:** Hat der Verwalter `v` am Tag `tag` seine Befugnisse und Berechtigungen? Sie ‚treten mit Zustellung des Bestellungsbeschlusses an den Verwalter in Kraft‘ (Tag `zustellung`; vorher `ausgeschlossen`); er ist ‚für die Dauer des Exekutionsverfahrens zu bestellen‘ (Ende `ende`, `none`: dauert an): bis zum Ende `besteht`, danach sagt Abs 1 nichts. Zustellung vor dem Bestellungsbeschluss: `none`.
+/-- **§ 81a Abs 1 Satz 1 und 2:** Hat der Verwalter an einem Tag seine Befugnisse und Berechtigungen? Sie ‚treten mit Zustellung des Bestellungsbeschlusses an den Verwalter in Kraft‘ (Tag der Zustellung; vorher `ausgeschlossen`); er ist ‚für die Dauer des Exekutionsverfahrens zu bestellen‘ (Ende des Verfahrens, `none`: dauert an): bis zum Ende `besteht`, danach sagt Abs 1 nichts. Zustellung vor dem Bestellungsbeschluss: `none`.
     * @key p81a/abs1/satz1
     * @key p81a/abs1/satz2 -/
 def befugt81a (v : Verwalter79) (zustellung : KalenderTag) (ende : Option KalenderTag) (tag : KalenderTag) : Option Ausgang :=
@@ -378,7 +383,7 @@ def befugt81a (v : Verwalter79) (zustellung : KalenderTag) (ende : Option Kalend
     | some e => if e.val.toTag < tag.val.toTag then some .nichtGeregelt else some .besteht
     | none => some .besteht
 
-/-- **§ 81a Abs 1 Satz 3 mit § 1299 ABGB:** Wahrt der Verwalter die ‚durch den Gegenstand seiner Tätigkeit gebotene Sorgfalt (§ 1299 ABGB)‘? Muss er nach § 1299 Satz 1 ABGB den Mangel der Kenntnisse oder des Fleißes vertreten (`ABGB.Sachverstaendige.Uebernahme.vertrittMangel`), `nein`; sonst die Wertung `sonstSorgfaeltig`.
+/-- **§ 81a Abs 1 Satz 3 mit § 1299 ABGB:** Wahrt der Verwalter die ‚durch den Gegenstand seiner Tätigkeit gebotene Sorgfalt (§ 1299 ABGB)‘? Muss er nach § 1299 Satz 1 ABGB den Mangel der Kenntnisse oder des Fleißes vertreten (`ABGB.Sachverstaendige.Uebernahme.vertrittMangel`), `nein`; sonst die Wertung der Sorgfalt im Übrigen.
     * @key p81a/abs1/satz3 -/
 def sorgfalt81a (u : ABGB.Sachverstaendige.Uebernahme) (sonstSorgfaeltig : Wertung) : Wertung :=
   if u.vertrittMangel then .nein else sonstSorgfaeltig
@@ -420,12 +425,12 @@ structure Anspruch82 where
     * @key p82/abs1/satz1 -/
 def Anspruch82.gesamt (a : Anspruch82) : Nat := a.entlohnung + a.umsatzsteuer + a.barauslagen
 
-/-- **§ 82 Abs 2:** Die Bemessungsgrundlage in Cent: ‚der bei der Verwertung erzielte Bruttoerlös, um dessen Einbringlichmachung sich der Verwalter verdienstlich gemacht hat‘ (`bruttoerloes`; welcher Teil das ist, wertet das Gericht), ‚unter Abzug der Beträge, die davon an Dritte geleistet wurden‘ (`anDritte`). Mehr an Dritte geleistet, als erlöst wurde: `none`.
+/-- **§ 82 Abs 2:** Die Bemessungsgrundlage in Cent: ‚der bei der Verwertung erzielte Bruttoerlös, um dessen Einbringlichmachung sich der Verwalter verdienstlich gemacht hat‘ (welcher Teil das ist, wertet das Gericht), ‚unter Abzug der Beträge, die davon an Dritte geleistet wurden‘. Mehr an Dritte geleistet, als erlöst wurde: `none`.
     * @key p82/abs2 -/
 def bemessung82 (bruttoerloes anDritte : Nat) : Option Nat :=
   if bruttoerloes < anDritte then none else some (bruttoerloes - anDritte)
 
-/-- **§ 82 Abs 1 Satz 2 (Staffel):** Die Entlohnung nach den Hundertsätzen ohne Mindestbetrag, für die Bemessungsgrundlage `b` in Cent, **in Hundertstel Cent** (so bleibt das Ergebnis ganz; eine Rundung nennt § 82 nicht): 15 % von den ersten 22 000 Euro, 10 % vom Mehrbetrag bis 100 000 Euro, 8 % bis 500 000 Euro, 5 % bis 1 000 000 Euro, 1 % darüber.
+/-- **§ 82 Abs 1 Satz 2 (Staffel):** Die Entlohnung nach den Hundertsätzen ohne Mindestbetrag, für die Bemessungsgrundlage in Cent, **in Hundertstel Cent** (so bleibt das Ergebnis ganz; eine Rundung nennt § 82 nicht, sie ist Lesart in `regelCent82`): 15 % von den ersten 22 000 Euro, 10 % vom Mehrbetrag bis 100 000 Euro, 8 % bis 500 000 Euro, 5 % bis 1 000 000 Euro, 1 % darüber.
     * @key p82/abs1/satz2 -/
 def staffel82 (b : Nat) : Nat :=
   15 * min b 2200000 + 10 * min (b - 2200000) 7800000 + 8 * min (b - 10000000) 40000000 +
@@ -443,20 +448,20 @@ inductive Lesart82 where
   | alsVerwalter
   deriving DecidableEq, Repr
 
-/-- **§ 82 Abs 3 (eine Lesart):** Die Regelentlohnung in Hundertstel Cent, wenn der Verwalter ‚auch als Zwangsverwalter tätig‘ wird: Bemessungsgrundlage als Verwalter `bVerwalter` (Cent), Entlohnung als Zwangsverwalter ohne Mindestbetrag `zwang` (Hundertstel Cent; ihre Berechnung, über § 79 Abs 4 nach § 82 oder nach den Bestimmungen der Zwangsverwaltung, ist Eingabe). Der Mindestbetrag steht ‚nur einmal zu‘.
+/-- **§ 82 Abs 3 (eine Lesart):** Die Regelentlohnung in Hundertstel Cent, wenn der Verwalter ‚auch als Zwangsverwalter tätig‘ wird: Bemessungsgrundlage als Verwalter (Cent), Entlohnung als Zwangsverwalter ohne Mindestbetrag (Hundertstel Cent; ihre Berechnung, über § 79 Abs 4 nach § 82 oder nach den Bestimmungen der Zwangsverwaltung, ist Eingabe). Der Mindestbetrag steht ‚nur einmal zu‘.
     * @key p82/abs3 -/
 def auchZwangsverwalter82 (l : Lesart82) (bVerwalter zwang : Nat) : Nat :=
   match l with
   | .zusammen => max (staffel82 bVerwalter + zwang) 5000000
   | .alsVerwalter => regel82 bVerwalter + zwang
 
-/-- **§ 82 Abs 4:** Kann der Verwalter den Ersatz von Auslagen verlangen, die ihm durch die Heranziehung Dritter erwachsen sind? ‚nur …, wenn das Gericht zugestimmt hat‘ (`zugestimmt`): ohne Zustimmung `ausgeschlossen`; mit ihr `besteht` (Anspruch auf Ersatz der Barauslagen nach Abs 1 Satz 1). ‚Dies gilt nicht bei der Beiziehung eines Sachverständigen zur Schätzung‘ (`sachverstaendigerSchaetzung`): dann besteht der Anspruch nach Abs 1 Satz 1 auch ohne Zustimmung.
+/-- **§ 82 Abs 4:** Kann der Verwalter den Ersatz von Auslagen verlangen, die ihm durch die Heranziehung Dritter erwachsen sind? ‚nur …, wenn das Gericht zugestimmt hat‘ (Tatsache): notwendige Bedingung. Ohne Zustimmung `ausgeschlossen`; mit ihr sagt Abs 4 allein nichts (‚nicht geregelt‘; ein Anspruch folgt dann aus Abs 1 Satz 1, soweit es Barauslagen sind, `Anspruch82`). ‚Dies gilt nicht bei der Beiziehung eines Sachverständigen zur Schätzung‘ (Tatsache): dann greift die Bedingung nicht, und Abs 4 sagt auch ohne Zustimmung nichts.
     * @key p82/abs4/satz1
     * @key p82/abs4/satz2 -/
 def auslagenDritte82 (sachverstaendigerSchaetzung zugestimmt : Bool) : Ausgang :=
-  if sachverstaendigerSchaetzung || zugestimmt then .besteht else .ausgeschlossen
+  if sachverstaendigerSchaetzung || zugestimmt then .nichtGeregelt else .ausgeschlossen
 
-/-- **§ 82 Abs 5:** Kann das Gericht den Verwalter ermächtigen, aus den Erträgnissen Vorschüsse zu entnehmen? ‚auf seinen Antrag jederzeit‘ (`antrag`), ‚angemessene‘ Vorschüsse (Wertung): `besteht`; ohne Antrag sagt Abs 5 nichts.
+/-- **§ 82 Abs 5:** Kann das Gericht den Verwalter ermächtigen, aus den Erträgnissen Vorschüsse zu entnehmen? ‚auf seinen Antrag jederzeit‘ (Tatsache), ‚angemessene‘ Vorschüsse (Wertung): `besteht`; ohne Antrag sagt Abs 5 nichts.
     * @key p82/abs5 -/
 def vorschuss82 (antrag : Bool) (angemessen : Wertung) : Ausgang :=
   if antrag then folgeWenn angemessen else .nichtGeregelt
@@ -469,30 +474,76 @@ inductive Lesart82b where
   | unterschreitbar
   deriving DecidableEq, Repr
 
-/-- **§ 82 Abs 1 Satz 2, §§ 82a und 82b (eine Lesart):** Ist der Betrag `betrag` (Hundertstel Cent) als Entlohnung bei der Bemessungsgrundlage `b` (Cent) zuzusprechen? Die Regelentlohnung (`regel82`): ohne außergewöhnliche Umstände (Wertung `aussergewoehnlich`) `besteht`, mit ihnen `offen` (ob eine Abweichung geboten ist). Ein anderer Betrag nur, ‚soweit dies unter Berücksichtigung außergewöhnlicher Umstände geboten ist‘ (Erhöhung § 82a, Verminderung § 82b; Wertungen `aussergewoehnlich` und `geboten`, die Größe, Schwierigkeit, Erfolg, Einfachheit und Kürze des Verfahrens wertet das Gericht): beides `ja`, dann `besteht`, eines `nein`, dann `ausgeschlossen` (‚beträgt in der Regel‘). Unter 500 Euro nach `Lesart82b.mindestBleibt` stets `ausgeschlossen`.
+/-- Wie die Regelentlohnung (in Hundertstel Cent gerechnet) auf ganze Cent zu runden ist (§ 82 Abs 1 Satz 2; eine Rundung nennt § 82 nicht, Lesart, keine Voreinstellung). -/
+inductive Rundung82 where
+  /-- Abrunden auf den vollen Cent. -/
+  | ab
+  /-- Aufrunden auf den vollen Cent. -/
+  | auf
+  /-- Kaufmännisch runden: ab einem halben Cent auf, sonst ab. -/
+  | kaufmaennisch
+  deriving DecidableEq, Repr
+
+/-- **§ 82 Abs 1 Satz 2 (eine Rundung):** Die Regelentlohnung (`regel82`) für die Bemessungsgrundlage in Cent, gerundet auf ganze Cent nach der Lesart der Rundung.
+    * @key p82/abs1/satz2 -/
+def regelCent82 (r : Rundung82) (b : Nat) : Nat :=
+  match r with
+  | .ab => regel82 b / 100
+  | .auf => (regel82 b + 99) / 100
+  | .kaufmaennisch => (regel82 b + 50) / 100
+
+/-- **§ 82 Abs 1 Satz 2, §§ 82a und 82b (eine Lesart des Mindestbetrags, eine Rundung):** Ist der Betrag (in Cent) als Entlohnung bei der Bemessungsgrundlage (in Cent) zuzusprechen? Die Regelentlohnung (`regelCent82`) ‚beträgt in der Regel‘: ist weder eine Erhöhung nach § 82a noch eine Verminderung nach § 82b geboten (je eine Wertung: ‚soweit dies unter Berücksichtigung außergewöhnlicher Umstände geboten ist‘), `besteht`; sonst `offen`. Ein höherer Betrag ist eine Erhöhung (§ 82a), ein niedrigerer eine Verminderung (§ 82b), je nur mit der Wertung dieser Richtung: ist sie geboten oder offen, bleibt die Bemessung Ermessen (`offen`); ist sie nicht geboten, sagt der Text nichts (‚nicht geregelt‘: ‚in der Regel‘ ist kein ‚nur‘, kein Umkehrschluss). Unter 500 Euro nach `Lesart82b.mindestBleibt` stets `ausgeschlossen` (‚mindestens jedoch 500 Euro‘).
     * @key p82/abs1/satz2
     * @key p82a/t1
     * @key p82b/t1 -/
-def zuspruchNach82 (l : Lesart82b) (b betrag : Nat) (aussergewoehnlich geboten : Wertung) : Ausgang :=
-  if betrag = regel82 b then
-    match aussergewoehnlich with
+def zuspruchNach82 (l : Lesart82b) (r : Rundung82) (b betrag : Nat) (erhoehung minderung : Wertung) : Ausgang :=
+  let regel := regelCent82 r b
+  if betrag = regel then
+    match Wertung.oder erhoehung minderung with
     | .nein => .besteht
     | _ => .offen
-  else if l = .mindestBleibt && betrag < 5000000 then .ausgeschlossen
-  else befugnis (Wertung.und aussergewoehnlich geboten)
+  else if regel < betrag then
+    match erhoehung with
+    | .nein => .nichtGeregelt
+    | _ => .offen
+  else if l = .mindestBleibt && betrag < 50000 then .ausgeschlossen
+  else match minderung with
+    | .nein => .nichtGeregelt
+    | _ => .offen
 
-/-- **§§ 82 bis 82b (beide Lesarten):** gleich, dann dieser Ausgang; sonst `offen`.
+/-- **§§ 82 bis 82b (beide Lesarten des Mindestbetrags, eine Rundung):** gleich, dann dieser Ausgang; sonst `offen`.
     * @key p82b/t1 -/
-def zuspruch82 (b betrag : Nat) (aussergewoehnlich geboten : Wertung) : Ausgang :=
-  beide5b (zuspruchNach82 .mindestBleibt b betrag aussergewoehnlich geboten) (zuspruchNach82 .unterschreitbar b betrag aussergewoehnlich geboten)
+def zuspruch82 (r : Rundung82) (b betrag : Nat) (erhoehung minderung : Wertung) : Ausgang :=
+  beide5b (zuspruchNach82 .mindestBleibt r b betrag erhoehung minderung) (zuspruchNach82 .unterschreitbar r b betrag erhoehung minderung)
 
 /-! ## Geltendmachung und Entscheidung (§ 82c) -/
 
-/-- **§ 82c Abs 1 und Abs 2 Satz 1:** Hat das Gericht über den Anspruch gemeinsam mit der Entscheidung über die Rechnung zu entscheiden? Der Verwalter ‚hat zugleich mit der Rechnungslegung‘ seinen Anspruch geltend zu machen (`zugleich`, Tatsache); dann `besteht` die gemeinsame Entscheidung. Hat er ihn nicht zugleich geltend gemacht, sagt § 82c nichts darüber, wann zu entscheiden ist.
-    * @key p82c/abs1
+/-- Wann der Verwalter seinen Anspruch auf Entlohnung und Barauslagen geltend macht (§ 82c; Tatsache). -/
+inductive Geltendmachung82c where
+  /-- Zugleich mit der Rechnungslegung (Abs 1). -/
+  | zugleich
+  /-- Später als die Rechnungslegung, aber vor der Entscheidung über die Rechnung. -/
+  | spaeter
+  /-- Erst nach der Entscheidung über die Rechnung. -/
+  | nachEntscheidung
+  /-- Gar nicht. -/
+  | keine
+  deriving DecidableEq, Repr
+
+/-- **§ 82c Abs 1:** Erfüllt der Verwalter seine Pflicht, ‚zugleich mit der Rechnungslegung seinen Anspruch auf Entlohnung und Barauslagen geltend zu machen‘? Zugleich: `ja`; später oder gar nicht: `nein`. Eine Folge der Versäumung nennt Abs 1 nicht; die Pflicht des Gerichts nach Abs 2 Satz 1 hängt nicht daran (`gemeinsam82c`).
+    * @key p82c/abs1 -/
+def pflicht82c (g : Geltendmachung82c) : Wertung :=
+  match g with
+  | .zugleich => .ja
+  | _ => .nein
+
+/-- **§ 82c Abs 2 Satz 1:** Hat das Gericht über den Anspruch ‚gemeinsam mit der Entscheidung über die Rechnung zu entscheiden‘? Für jeden Anspruch, über den bei der Entscheidung über die Rechnung zu entscheiden ist: `besteht`, ob er zugleich mit der Rechnungslegung oder später geltend gemacht wurde (die Pflicht des Gerichts hängt nicht an Abs 1). Wird er erst nach der Entscheidung über die Rechnung oder gar nicht geltend gemacht, sagt § 82c nichts (‚nicht geregelt‘).
     * @key p82c/abs2/satz1 -/
-def gemeinsam82c (zugleich : Bool) : Ausgang :=
-  if zugleich then .besteht else .nichtGeregelt
+def gemeinsam82c (g : Geltendmachung82c) : Ausgang :=
+  match g with
+  | .zugleich => .besteht
+  | .spaeter => .besteht
+  | _ => .nichtGeregelt
 
 /-- Wer vor der Entscheidung über den Anspruch einzuvernehmen ist (§ 82c Abs 2 Satz 1). -/
 inductive Person82c where
@@ -521,7 +572,7 @@ inductive Schritt82c where
   | kostenersatz
   deriving DecidableEq, Repr
 
-/-- **§ 82c Abs 2 Satz 2 bis 4:** Zustellung der Rekursschrift: `besteht`. Rekursbeantwortung ‚binnen 14 Tagen ab Zustellung des Rekurses‘ (Tag `zustellung`, Einbringung `einbringung`; Ende über `Saeumnis55a.fristEnde56`, Zustelltag zählt nicht, § 126 Abs 2 ZPO offen): rechtzeitig `besteht`, danach `ausgeschlossen`, im offenen Rahmen `offen`. ‚Ein Kostenersatz findet im Rekursverfahren nicht statt‘: `ausgeschlossen`.
+/-- **§ 82c Abs 2 Satz 2 bis 4:** Zustellung der Rekursschrift: `besteht`. Rekursbeantwortung ‚binnen 14 Tagen ab Zustellung des Rekurses‘ (Tag der Zustellung und der Einbringung; Ende über `Saeumnis55a.fristEnde56`, Zustelltag zählt nicht, § 126 Abs 2 ZPO offen): rechtzeitig `besteht`, danach `ausgeschlossen`, im offenen Rahmen `offen`. ‚Ein Kostenersatz findet im Rekursverfahren nicht statt‘: `ausgeschlossen`.
     * @key p82c/abs2/satz2
     * @key p82c/abs2/satz3
     * @key p82c/abs2/satz4 -/
@@ -581,15 +632,15 @@ theorem bekanntgabe81_grenze :
     bekanntgegebenNach81 .volleTage (argKalender .offen) (kt 2026 11 30) (some (kt 2026 11 15)) = .offen ∧
     bekanntgegebenNach81 .volleTage (argKalender .offen) (kt 2026 11 30) (some (kt 2026 11 16)) = .nein := by decide +kernel
 
-/-- **§ 81 Abs 5 Satz 2 und Abs 6 mit § 77 (für alle Aufträge und Wertungen):** Ein Erlös ist anzulegen: vom Verwalter, oder nach dem aufgetragenen Erlag vom Gericht, soweit sich die Anlage empfiehlt (`Kosten74.anlage77`); nie beides. -/
+/-- **§ 81 Abs 5 Satz 2 und Abs 6 mit § 77 (für alle Aufträge und Wertungen):** Ein Erlös ist anzulegen: vom Verwalter, oder nach einem Auftrag zum Erlag, den Abs 6 nicht ausschließt, vom Gericht, soweit sich die Anlage empfiehlt (`Kosten74.anlage77`); nie beides. -/
 theorem anlage81_mit_77 (a : Auftrag81) (w : Wertung) :
-    (anlage81 a true = .besteht ∨ Kosten74.anlage77 (erlag81 a = .besteht) w = folgeWenn w) ∧
-    ¬ (anlage81 a true = .besteht ∧ erlag81 a = .besteht) := by
+    (anlage81 a true = .besteht ∨ Kosten74.anlage77 (erlag81 a ≠ .ausgeschlossen) w = folgeWenn w) ∧
+    ¬ (anlage81 a true = .besteht ∧ erlag81 a ≠ .ausgeschlossen) := by
   cases a <;> simp [anlage81, erlag81, Kosten74.anlage77]
 
-/-- **§ 81 Abs 6 und 7:** Erlag nur auf Antrag des Gläubigers oder Verpflichteten; von Amts wegen, ohne Auftrag oder auf Antrag eines anderen ausgeschlossen. Die Handlung eines Dritten kann unterbleiben, wenn der verlangte Vorschuss nicht erlegt ist und sie erforderlich ist. -/
+/-- **§ 81 Abs 6 und 7:** Erlag nur aufgrund eines Auftrags auf Antrag des Gläubigers oder Verpflichteten (dann sagt Abs 6 allein nichts); von Amts wegen, ohne Auftrag oder auf Antrag eines anderen ausgeschlossen. Die Handlung eines Dritten kann unterbleiben, wenn der verlangte Vorschuss nicht erlegt ist und sie erforderlich ist. -/
 theorem erlag81_beispiele :
-    erlag81 .antragGlaeubiger = .besteht ∧ erlag81 .antragVerpflichteter = .besteht ∧ erlag81 .vonAmtsWegen = .ausgeschlossen ∧
+    erlag81 .antragGlaeubiger = .nichtGeregelt ∧ erlag81 .antragVerpflichteter = .nichtGeregelt ∧ erlag81 .vonAmtsWegen = .ausgeschlossen ∧
     erlag81 .keiner = .ausgeschlossen ∧ erlag81 .antragSonstiger = .ausgeschlossen ∧
     anlage81 .keiner true = .besteht ∧ anlage81 .antragGlaeubiger true = .nichtGeregelt ∧ anlage81 .keiner false = .nichtGeregelt ∧
     unterbleiben81 .ja true false = .besteht ∧ unterbleiben81 .ja true true = .nichtGeregelt ∧
@@ -698,40 +749,84 @@ theorem auchZwangsverwalter82_einmal (l : Lesart82) (b z : Nat) :
     auchZwangsverwalter82 .zusammen b z ≤ auchZwangsverwalter82 .alsVerwalter b z := by
   cases l <;> simp only [auchZwangsverwalter82, regel82] <;> omega
 
-/-- **§ 82 Abs 4 und 5:** Auslagen für Dritte nur mit Zustimmung, beim Sachverständigen zur Schätzung auch ohne; Vorschüsse auf Antrag, soweit angemessen. -/
+/-- **§ 82 Abs 4 und 5:** Auslagen für Dritte ohne Zustimmung ausgeschlossen, mit ihr sagt Abs 4 nichts; beim Sachverständigen zur Schätzung greift die Bedingung nicht. Vorschüsse auf Antrag, soweit angemessen. -/
 theorem auslagen82_beispiele :
-    auslagenDritte82 false false = .ausgeschlossen ∧ auslagenDritte82 false true = .besteht ∧ auslagenDritte82 true false = .besteht ∧
+    auslagenDritte82 false false = .ausgeschlossen ∧ auslagenDritte82 false true = .nichtGeregelt ∧ auslagenDritte82 true false = .nichtGeregelt ∧
     vorschuss82 true .ja = .besteht ∧ vorschuss82 true .offen = .offen ∧ vorschuss82 false .ja = .nichtGeregelt := by decide
 
-/-- **§§ 82a und 82b (Lesarten):** Bemessungsgrundlage 10 000 Euro (Regel 1 500 Euro): die Regel ohne außergewöhnliche Umstände zuzusprechen, mit ihnen offen; 2 000 Euro bei außergewöhnlichen Umständen und Gebotenheit, sonst ausgeschlossen; 1 000 Euro ebenso. 400 Euro bei Bemessungsgrundlage 0 (Regel 500 Euro): nach ‚Mindestbetrag bleibt‘ ausgeschlossen, sonst zuzusprechen; zusammen `offen`. -/
+/-- **§§ 82a und 82b (Lesarten, abgerundet):** Bemessungsgrundlage 10 000 Euro (Regel 1 500 Euro): die Regel zuzusprechen, wenn keine Abweichung geboten ist, sonst offen. 2 000 Euro: bei gebotener oder offener Erhöhung offen, ohne sie nicht geregelt, auch wenn eine Minderung geboten ist; 1 000 Euro spiegelbildlich mit der Minderung. 400 Euro bei Bemessungsgrundlage 0 (Regel 500 Euro): nach ‚Mindestbetrag bleibt‘ ausgeschlossen, sonst offen (Minderung geboten) oder nicht geregelt (nicht geboten); zusammen in beiden Fällen `offen`. -/
 theorem zuspruch82_beispiele :
-    zuspruch82 1000000 15000000 .nein .nein = .besteht ∧ zuspruch82 1000000 15000000 .ja .ja = .offen ∧
-    zuspruch82 1000000 20000000 .ja .ja = .besteht ∧ zuspruch82 1000000 20000000 .nein .ja = .ausgeschlossen ∧
-    zuspruch82 1000000 20000000 .ja .nein = .ausgeschlossen ∧ zuspruch82 1000000 20000000 .ja .offen = .offen ∧
-    zuspruch82 1000000 10000000 .ja .ja = .besteht ∧ zuspruch82 1000000 10000000 .nein .nein = .ausgeschlossen ∧
-    zuspruchNach82 .mindestBleibt 0 4000000 .ja .ja = .ausgeschlossen ∧ zuspruchNach82 .unterschreitbar 0 4000000 .ja .ja = .besteht ∧
-    zuspruch82 0 4000000 .ja .ja = .offen ∧ zuspruch82 0 5000000 .nein .ja = .besteht := by decide
+    zuspruch82 .ab 1000000 150000 .nein .nein = .besteht ∧ zuspruch82 .ab 1000000 150000 .ja .nein = .offen ∧
+    zuspruch82 .ab 1000000 150000 .nein .offen = .offen ∧
+    zuspruch82 .ab 1000000 200000 .ja .nein = .offen ∧ zuspruch82 .ab 1000000 200000 .offen .nein = .offen ∧
+    zuspruch82 .ab 1000000 200000 .nein .ja = .nichtGeregelt ∧
+    zuspruch82 .ab 1000000 100000 .nein .ja = .offen ∧ zuspruch82 .ab 1000000 100000 .nein .offen = .offen ∧
+    zuspruch82 .ab 1000000 100000 .ja .nein = .nichtGeregelt ∧
+    zuspruchNach82 .mindestBleibt .ab 0 40000 .nein .ja = .ausgeschlossen ∧ zuspruchNach82 .unterschreitbar .ab 0 40000 .nein .ja = .offen ∧
+    zuspruchNach82 .unterschreitbar .ab 0 40000 .nein .nein = .nichtGeregelt ∧
+    zuspruch82 .ab 0 40000 .nein .ja = .offen ∧ zuspruch82 .ab 0 40000 .nein .nein = .offen ∧
+    zuspruch82 .ab 0 50000 .nein .nein = .besteht := by decide
 
-/-- **§ 82b, Lesart ‚Mindestbetrag bleibt‘ (Grenze):** Bemessungsgrundlage 10 000 Euro, außergewöhnliche Umstände und Minderung geboten: genau 500 Euro sind zuzusprechen, 499,9999 Euro nicht; nach der anderen Lesart auch dieser Betrag. -/
+/-- **§ 82b, Lesart ‚Mindestbetrag bleibt‘ (Grenze):** Bemessungsgrundlage 10 000 Euro, Minderung geboten: genau 500 Euro bleiben offen (Bemessung), 499,99 Euro sind ausgeschlossen; nach der anderen Lesart ist auch dieser Betrag offen. -/
 theorem zuspruch82_mindest_grenze :
-    zuspruchNach82 .mindestBleibt 1000000 5000000 .ja .ja = .besteht ∧
-    zuspruchNach82 .mindestBleibt 1000000 4999999 .ja .ja = .ausgeschlossen ∧
-    zuspruchNach82 .unterschreitbar 1000000 4999999 .ja .ja = .besteht := by decide
+    zuspruchNach82 .mindestBleibt .ab 1000000 50000 .nein .ja = .offen ∧
+    zuspruchNach82 .mindestBleibt .ab 1000000 49999 .nein .ja = .ausgeschlossen ∧
+    zuspruchNach82 .unterschreitbar .ab 1000000 49999 .nein .ja = .offen := by decide
+
+/-- **§ 82 Abs 1 Satz 2 (Rundung, Grenzen):** Über 1 000 000 Euro trägt jeder Cent einen Hundertstel Cent: Bei 1 000 000,00 Euro ist die Regel 6 810 000 Cent in allen Rundungen; ein Cent mehr rundet nur auf; 49 Cent mehr runden kaufmännisch ab, 50 Cent mehr auf. Bei Bemessungsgrundlage 0 ist die Regel in jeder Rundung der Mindestbetrag von 500 Euro. -/
+theorem regelCent82_grenzen :
+    regelCent82 .auf 100000000 = 6810000 ∧ regelCent82 .auf 100000001 = 6810001 ∧ regelCent82 .ab 100000001 = 6810000 ∧
+    regelCent82 .kaufmaennisch 100000049 = 6810000 ∧ regelCent82 .kaufmaennisch 100000050 = 6810001 ∧
+    regelCent82 .ab 100000099 = 6810000 ∧ regelCent82 .ab 100000100 = 6810001 ∧
+    regelCent82 .ab 0 = 50000 ∧ regelCent82 .auf 0 = 50000 ∧ regelCent82 .kaufmaennisch 0 = 50000 := by decide
+
+/-- **§ 82 Abs 1 Satz 2 (Rundung, Beispiel):** Bemessungsgrundlage 10 000,01 Euro: die Staffel ergibt 1 500,0015 Euro. Abgerundet und kaufmännisch gerundet ist die Regel 1 500,00 Euro, aufgerundet 1 500,01 Euro. 1 500,00 Euro ohne gebotene Abweichung: abgerundet und kaufmännisch zuzusprechen, aufgerundet eine Verminderung, über die § 82 ohne gebotene Minderung nichts sagt (nicht ausgeschlossen). -/
+theorem zuspruch82_rundung :
+    regel82 1000001 = 15000015 ∧ regelCent82 .ab 1000001 = 150000 ∧ regelCent82 .kaufmaennisch 1000001 = 150000 ∧
+    regelCent82 .auf 1000001 = 150001 ∧
+    zuspruch82 .ab 1000001 150000 .nein .nein = .besteht ∧ zuspruch82 .kaufmaennisch 1000001 150000 .nein .nein = .besteht ∧
+    zuspruch82 .auf 1000001 150000 .nein .nein = .nichtGeregelt ∧ zuspruch82 .auf 1000001 150001 .nein .nein = .besteht := by decide
 
 /-- **§ 82 Abs 1 Satz 1:** Entlohnung 1 350 Euro, Umsatzsteuer 270 Euro, Barauslagen 50 Euro: Anspruch 1 670 Euro; ohne Umsatzsteuer und Barauslagen die Entlohnung allein. -/
 theorem anspruch82_beispiel :
     Anspruch82.gesamt ⟨135000, 27000, 5000⟩ = 167000 ∧ Anspruch82.gesamt ⟨135000, 0, 0⟩ = 135000 := by decide
 
-/-- **§§ 82 bis 82b (für alle Lesarten, Bemessungsgrundlagen und Beträge):** Ohne außergewöhnliche Umstände ist genau die Regelentlohnung zuzusprechen; jeder andere Betrag ist ausgeschlossen. -/
-theorem zuspruch82_ohne_umstaende (l : Lesart82b) (b betrag : Nat) (g : Wertung) :
-    zuspruchNach82 l b betrag .nein g = if betrag = regel82 b then .besteht else .ausgeschlossen := by
+/-- **§§ 82 bis 82b (für alle Lesarten, Rundungen, Bemessungsgrundlagen und Beträge):** Ist weder eine Erhöhung noch eine Verminderung geboten, ist genau die Regelentlohnung zuzusprechen (`besteht`); ein anderer Betrag ab 500 Euro ist nicht ausgeschlossen, über ihn sagt der Text nichts (kein Umkehrschluss aus ‚in der Regel‘). -/
+theorem zuspruch82_ohne_umstaende (l : Lesart82b) (r : Rundung82) (b betrag : Nat) :
+    (zuspruchNach82 l r b betrag .nein .nein = .besteht ↔ betrag = regelCent82 r b) ∧
+    (50000 ≤ betrag → betrag ≠ regelCent82 r b → zuspruchNach82 l r b betrag .nein .nein = .nichtGeregelt) := by
   unfold zuspruchNach82
-  by_cases h : betrag = regel82 b
-  · simp [h]
-  · simp only [h, ite_false]
-    cases l <;> cases g <;> simp [befugnis, Wertung.und] <;> split <;> rfl
+  refine ⟨?_, fun h1 h2 => ?_⟩
+  · by_cases h : betrag = regelCent82 r b
+    · simp [h, Wertung.oder]
+    · simp only [h, ite_false, iff_false]
+      cases l <;> by_cases h3 : regelCent82 r b < betrag <;> by_cases h4 : betrag < 50000 <;> simp [h3, h4]
+  · have h4 : ¬ betrag < 50000 := Nat.not_lt.mpr h1
+    cases l <;> by_cases h3 : regelCent82 r b < betrag <;> simp [h2, h3, h4]
 
-/-- **§ 82c (Fristende am Feiertag):** Rekurs zugestellt am 24. November 2026: Rekursbeantwortung am Tag der Zustellung und am 8. Dezember rechtzeitig, am 9. Dezember `offen` (§ 126 Abs 2 ZPO), am 10. Dezember verspätet. Die Rekursschrift ist zuzustellen; Kostenersatz ausgeschlossen. Gemeinsam mit der Rechnung zu entscheiden, wenn zugleich geltend gemacht; Gläubiger und Verpflichteter einzuvernehmen. -/
+/-- **§§ 82a und 82b (für alle Lesarten, Rundungen, Bemessungsgrundlagen, Beträge und Wertungen):** Richtung getrennt: Über einem Betrag über der Regel entscheidet nur die Wertung der Erhöhung (§ 82a), über einem darunter nur die der Verminderung (§ 82b); ohne die gebotene Erhöhung ist ein höherer Betrag ‚nicht geregelt‘. Zuzusprechen (`besteht`) ist nie ein anderer Betrag als die Regel. -/
+theorem zuspruch82_richtung (l : Lesart82b) (r : Rundung82) (b betrag : Nat) (e e' m m' : Wertung) :
+    (regelCent82 r b < betrag →
+      zuspruchNach82 l r b betrag e m = zuspruchNach82 l r b betrag e m' ∧ zuspruchNach82 l r b betrag .nein m = .nichtGeregelt) ∧
+    (betrag < regelCent82 r b → zuspruchNach82 l r b betrag e m = zuspruchNach82 l r b betrag e' m) ∧
+    (zuspruchNach82 l r b betrag e m = .besteht → betrag = regelCent82 r b) := by
+  unfold zuspruchNach82
+  refine ⟨fun h => ?_, fun h => ?_, fun h => ?_⟩
+  · have h1 : betrag ≠ regelCent82 r b := Nat.ne_of_gt h
+    simp [h1, h]
+  · have h1 : betrag ≠ regelCent82 r b := Nat.ne_of_lt h
+    have h2 : ¬ regelCent82 r b < betrag := Nat.not_lt.mpr (Nat.le_of_lt h)
+    simp [h1, h2]
+  · by_cases h1 : betrag = regelCent82 r b
+    · exact h1
+    · simp only [h1, ite_false] at h
+      split at h
+      · split at h <;> simp_all
+      · split at h
+        · simp at h
+        · split at h <;> simp_all
+
+/-- **§ 82c (Fristende am Feiertag):** Rekurs zugestellt am 24. November 2026: Rekursbeantwortung am Tag der Zustellung und am 8. Dezember rechtzeitig, am 9. Dezember `offen` (§ 126 Abs 2 ZPO), am 10. Dezember verspätet. Die Rekursschrift ist zuzustellen; Kostenersatz ausgeschlossen. Gläubiger und Verpflichteter sind einzuvernehmen. -/
 theorem rekurs82c_feiertag :
     rekurs82c (argKalender .offen) (kt 2026 11 24) (kt 2026 11 24) .beantwortung = .besteht ∧
     rekurs82c (argKalender .offen) (kt 2026 11 24) (kt 2026 12 8) .beantwortung = .besteht ∧
@@ -739,9 +834,16 @@ theorem rekurs82c_feiertag :
     rekurs82c (argKalender .offen) (kt 2026 11 24) (kt 2026 12 10) .beantwortung = .ausgeschlossen ∧
     rekurs82c (argKalender .offen) (kt 2026 11 24) (kt 2026 12 10) .zustellung = .besteht ∧
     rekurs82c (argKalender .offen) (kt 2026 11 24) (kt 2026 12 10) .kostenersatz = .ausgeschlossen ∧
-    gemeinsam82c true = .besteht ∧ gemeinsam82c false = .nichtGeregelt ∧
     einvernahme82c .betreibenderGlaeubiger = .besteht ∧ einvernahme82c .verpflichteter = .besteht ∧
     einvernahme82c .anderer = .nichtGeregelt := by decide +kernel
+
+/-- **§ 82c Abs 1 und Abs 2 Satz 1 (für alle Zeitpunkte):** Die Pflicht des Verwalters ist nur bei Geltendmachung zugleich mit der Rechnungslegung erfüllt. Das Gericht hat dennoch über jeden Anspruch gemeinsam mit der Rechnung zu entscheiden, der vor dieser Entscheidung geltend gemacht ist, auch über einen später geltend gemachten; über einen erst nach ihr oder nie geltend gemachten sagt § 82c nichts. -/
+theorem gemeinsam82c_ohne_zugleich (g : Geltendmachung82c) :
+    (pflicht82c g = .ja ↔ g = .zugleich) ∧ pflicht82c g ≠ .offen ∧
+    (gemeinsam82c g = .besteht ↔ (g = .zugleich ∨ g = .spaeter)) ∧
+    (gemeinsam82c g = .nichtGeregelt ↔ (g = .nachEntscheidung ∨ g = .keine)) ∧
+    (pflicht82c g = .ja → gemeinsam82c g = .besteht) := by
+  cases g <;> decide
 
 /-- **§ 82c Abs 2 Satz 3 (für alle Kalender und Tage):** Eine Rekursbeantwortung am Tag der Zustellung des Rekurses ist rechtzeitig (`Verwalter79.zustelltag_rechtzeitig79`). -/
 theorem rekurs82c_zustelltag (k : Fristkalender) (z : KalenderTag) : rekurs82c k z z .beantwortung = .besteht := by
