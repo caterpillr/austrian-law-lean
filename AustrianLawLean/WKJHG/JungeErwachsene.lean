@@ -48,8 +48,10 @@ Geltendmachung von Kostenersatz kann für drei Jahre rückwirkend erfolgen. […
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "Hilfen für junge Erwachsene Kinder- und Jugendhilfe" --gericht Vwgh --text` (0 Treffer) und
-`ris.py judikatur "Kinder- und Jugendhilfegesetz § 33" --gericht Lvwg --text` (0 Treffer). Keine Rechtsprechung zu § 33
-im Modell.
+`ris.py judikatur "Kinder- und Jugendhilfegesetz § 33" --gericht Lvwg --text` (0 Treffer). Nachgeprüft am 20. 12. 2026:
+`ris.py judikatur "WKJHG 2013 §33"` (Lvwg und Vwgh je 0 Treffer). Keine Rechtsprechung zu § 33 im Modell. Hinweis: Die Wortsuche
+(18. 12. 2026) fand beim VwGH nur Ra 2024/11/0149 (22. 10. 2025, ECLI:AT:VWGH:2025:RA2024110149.L02) zu § 31 des steiermärkischen
+Gesetzes; sie betrifft weder Wien noch Kärnten und wird hier nicht angewandt (allenfalls Analogie).
 
 ## Befunde
 

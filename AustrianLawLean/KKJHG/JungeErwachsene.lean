@@ -34,7 +34,8 @@ jeweiligen grammatikalischen Form tritt.“
 
 Abgefragt: `ris.py judikatur "Hilfen für junge Erwachsene Kinder- und Jugendhilfe" --gericht Vwgh --text` (0 Treffer) und
 `ris.py judikatur "Kinder- und Jugendhilfegesetz § 33" --gericht Lvwg --text` (0 Treffer; die Suche galt dem Wiener Gesetz
-und liefert für Kärnten nichts Gesondertes). Keine Rechtsprechung zu § 48 im Modell.
+und liefert für Kärnten nichts Gesondertes). Nachgeprüft am 20. 12. 2026: `ris.py judikatur "K-KJHG §48"` (Lvwg und Vwgh
+je 0 Treffer). Keine Rechtsprechung zu § 48 im Modell.
 
 ## Befunde
 
