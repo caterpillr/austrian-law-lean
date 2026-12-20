@@ -52,9 +52,9 @@ Keine Spannung mit Rechtsprechung: Zu § 95 ist nichts verzeichnet; die zwei Rec
 ## Befunde
 
 * **Abgleich mit `EO.Pfandrecht88` (`fehlend94_wie_91`):** Eine Forderung ohne ziffernmäßig bestimmte Geldsumme ist in der Anmerkung nicht ‚im Sinn des § 91‘ bezeichnet; die weitere Pfändung ist dann nach § 91 Abs 2 ausgeschlossen.
-* **Vertragsmäßige Pfandrechte (`einschraenkung95_beispiele`, `einschraenkung95_vertrag`):** Ein ursprünglich vertragsmäßiges Pfandrecht bleibt für alle Eingaben aufrecht, auch wenn seine Vollstreckbarkeit nach § 90 angemerkt ist.
+* **Vertragsmäßige Pfandrechte (`einschraenkung95_beispiele`, `einschraenkung95_vertrag`):** Ein ursprünglich vertragsmäßiges Pfandrecht bleibt aufrecht, auch wenn seine Vollstreckbarkeit nach § 90 angemerkt ist und die übrigen Voraussetzungen der Einschränkung erfüllt sind.
 * **Beweislast (`einschraenkung95_beweis`):** Ohne bewiesene Umstände besteht die Befugnis zur Einschränkung für keine Eingabe.
-* **§ 96 und Baurecht (`wirkung96_baurecht`):** § 89 Abs 3 Satz 2 nennt das Baurecht nicht (`wirkung89` ‚nicht geregelt‘); über § 96 wirkt die Einverleibung am Baurecht gegen spätere Erwerber wie bei einer Liegenschaft, wenn nichts anderes bestimmt ist.
+* **§ 96 und Baurecht (`wirkung96_baurecht`):** § 89 Abs 3 Satz 2 nennt das Baurecht nicht (`wirkung89` ‚nicht geregelt‘); über § 96 wirkt die Einverleibung am Baurecht gegen spätere Erwerber wie bei dem in § 89 Abs 3 Satz 2 genannten Anteil, wenn nichts anderes bestimmt ist. Bei der Zwangsverwaltung fehlt eine Regel wie § 96; die Wirkung der Anmerkung am Baurecht ist dort `offen` (`Zwangsverwaltung97.wirkung98`).
 
 **Annahmen:**
 
@@ -62,6 +62,8 @@ Keine Spannung mit Rechtsprechung: Zu § 95 ist nichts verzeichnet; die zwei Rec
 * Tage als `KalenderTag`; Beträge in Cent.
 
 ## Mutationstest
+
+Nachlauf nach dem Review (20. Dezember 2026): Keine Definition geändert; `einschraenkung95_vertrag` ist seitdem ein Satz über Beispiele, die die Herkunft des Pfandrechts wirken lassen, und `wirkung96_baurecht` vergleicht das Baurecht über § 96 mit dem in § 89 Abs 3 Satz 2 genannten Anteil. Handmutanten gegen die neuen Sätze (Kopien unter `~/scratch/eo/tmp-Weiterer94/fix2/`): vertragsmäßiges Pfandrecht ‚nicht geregelt‘ oder wie ein zwangsweise begründetes, in `verweis96` bei ‚nicht anders bestimmt‘ ‚nicht geregelt‘: 3 Mutanten, alle getötet (`einschraenkung95_vertrag`, `einschraenkung95_beispiele`, `wirkung96_baurecht`, `wirkung96_beispiel`).
 
 Erster Lauf (`tools/mutiere.py` mit `-j 1`): 14 Mutanten, 12 gültig, 11 getötet, 1 überlebt, 2 ungültig. Der Überlebende ist gleichwertig: vertauschte Glieder des Kleene-‚und‘ in `einschraenkung95` (kommutativ). `wirkung96_baurecht` und `wirkung96_beispiel` hatten keinen brechenden Werkzeug-Mutanten; Handmutanten in `verweis96` (Kopien unter `~/scratch/eo/tmp-Weiterer94/hand/`): ohne Baurecht, bei ‚nicht anders bestimmt‘ immer `besteht`, bei ‚anders bestimmt‘ der Ausgang der Liegenschaft, bei offener Frage immer `offen`: 4 Mutanten, alle getötet (`einschraenkung95_anteil`, `verweis96_beispiele`, `wirkung96_baurecht`, `wirkung96_beispiel`).
 
@@ -82,7 +84,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
 open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
-open AustrianLawLean.EO.Zwangsverwaltung97 (Gegenstand97)
+open AustrianLawLean.EO.Zwangsverwaltung97 (Gegenstand97 spaetererErwerber97)
 open AustrianLawLean.EO.Pfandrecht88 (pfaendung91 wirkung89)
 
 /-! ## Weitere Pfändung desselben Superädifikats (§ 94) -/
@@ -185,9 +187,14 @@ theorem einschraenkung95_beispiele :
     einschraenkung95 .verpflichteter .vertragsmaessig .ja .ja .ja = .ausgeschlossen ∧
     einschraenkung95 .anderer .vertragsmaessig .offen .offen .offen = .ausgeschlossen := by decide
 
-/-- **§ 95 Abs 1 Satz 2 (für alle Eingaben):** Ein ursprünglich vertragsmäßiges Pfandrecht bleibt aufrecht. -/
-theorem einschraenkung95_vertrag (a : Antrag95) (g r b : Wertung) :
-    einschraenkung95 a .vertragsmaessig g r b = .ausgeschlossen := rfl
+/-- **§ 95 Abs 1 Satz 2:** Die Herkunft des Pfandrechts entscheidet: Bei denselben übrigen Eingaben ist die Einschränkung eines zwangsweise begründeten Pfandrechts befugt, ‚nicht geregelt‘ oder `offen`, die eines ursprünglich vertragsmäßigen stets `ausgeschlossen`. -/
+theorem einschraenkung95_vertrag :
+    einschraenkung95 .verpflichteter .zwangsweise .ja .ja .ja = .besteht ∧
+    einschraenkung95 .verpflichteter .vertragsmaessig .ja .ja .ja = .ausgeschlossen ∧
+    einschraenkung95 .verpflichteter .zwangsweise .ja .ja .offen = .offen ∧
+    einschraenkung95 .verpflichteter .vertragsmaessig .ja .ja .offen = .ausgeschlossen ∧
+    einschraenkung95 .anderer .zwangsweise .ja .ja .ja = .nichtGeregelt ∧
+    einschraenkung95 .anderer .vertragsmaessig .ja .ja .ja = .ausgeschlossen := by decide
 
 /-- **§ 95 Abs 2 (für alle Eingaben):** Sind die Umstände nicht bewiesen, besteht die Befugnis nie. -/
 theorem einschraenkung95_beweis (a : Antrag95) (p : Pfandrecht95) (g r : Wertung) :
@@ -214,15 +221,18 @@ theorem verweis96_beispiele :
     verweis96 .nein .ausgeschlossen .baurecht = .ausgeschlossen ∧
     verweis96 .offen .nichtGeregelt .baurecht = .nichtGeregelt ∧ verweis96 .offen .ausgeschlossen .baurecht = .offen := by decide
 
-/-- **§ 96 und § 89 Abs 3 Satz 2 (für alle Ränge):** Am Baurecht sagt § 89 Abs 3 Satz 2 nichts; über § 96 wirkt die Einverleibung gegen den Erwerber wie bei einer Liegenschaft, wenn das Gesetz nichts anderes bestimmt. -/
-theorem wirkung96_baurecht (r : Nat) (ro : Option GBG.Rangordnung.Anmerkung) (x : Nat) :
+/-- **§ 96 und § 89 Abs 3 Satz 2 (für alle Ränge):** Am Baurecht sagt § 89 Abs 3 Satz 2 nichts; über § 96 wirkt die Einverleibung am Baurecht gegen den Erwerber so, wie § 89 Abs 3 Satz 2 sie für den ausdrücklich genannten Liegenschaftsanteil rechnet, wenn das Gesetz nichts anderes bestimmt. -/
+theorem wirkung96_baurecht (r : Nat) (ro : Option GBG.Rangordnung.Anmerkung) (x : Nat) (w : Bool) :
     wirkung89 .baurecht r ro x = .nichtGeregelt ∧
-    verweis96 .nein (wirkung89 .liegenschaft r ro x) .baurecht = wirkung89 .liegenschaft r ro x := by
-  simp [wirkung89, verweis96]
+    verweis96 .nein (wirkung89 .liegenschaft r ro x) .baurecht = wirkung89 (.anteil w) r ro x := by
+  cases h : spaetererErwerber97 r ro x <;> simp [wirkung89, verweis96, h]
 
-/-- **§ 96, Beispiel:** Pfandrecht am Baurecht mit Rang 100, Erwerb mit Rang 101: über § 96 `besteht`. -/
+/-- **§ 96, Beispiel:** Pfandrecht am Baurecht mit Rang 100, Erwerb mit Rang 101: über § 96 `besteht`, bei offener Frage nach einer anderen Bestimmung `offen`. Für die Zwangsverwaltung fehlt eine Regel wie § 96: die angemerkte Zwangsverwaltung am Baurecht mit Rang 100 wirkt gegen denselben Erwerber nur `offen` (`Zwangsverwaltung97.wirkung98`). -/
 theorem wirkung96_beispiel :
     verweis96 .nein (wirkung89 .liegenschaft 100 none 101) .baurecht = .besteht ∧
-    verweis96 .nein (wirkung89 .liegenschaft 100 none 100) .baurecht = .nichtGeregelt := by decide
+    verweis96 .offen (wirkung89 .liegenschaft 100 none 101) .baurecht = .offen ∧
+    verweis96 .nein (wirkung89 .liegenschaft 100 none 100) .baurecht = .nichtGeregelt ∧
+    Zwangsverwaltung97.wirkung98 { Zwangsverwaltung97.musterEinleitung97 with gegenstand := .baurecht } none 101 = .offen := by
+  decide +kernel
 
 end AustrianLawLean.EO.Weiterer94

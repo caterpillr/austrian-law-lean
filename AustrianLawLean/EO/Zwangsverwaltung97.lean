@@ -87,6 +87,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 97 (31 Treffer; nur die ers
 * **Nur die Ausfertigung (§ 97 Abs 3):** Der Text erlässt die Vorlage einer Ausfertigung des Exekutionstitels, nicht die Bestätigung der Vollstreckbarkeit nach § 54 Abs 3; das Modell bleibt beim Wortlaut (`urkunde97`). Ein Pfandrecht ‚an der Liegenschaft‘: Ob die Regel auch für ein Pfandrecht an einem Anteil, Baurecht oder Superädifikat gilt, sagt der Text nicht (`offen`, wo es das Ergebnis ändert).
 * **Bezugstag und Ende des ‚letzten Jahres‘ (§ 97 Abs 4):** Ob das Jahr vom Antrag oder von der Bewilligung zurück zählt, sagt der Text nicht: `abs4_97` rechnet beide, wo sie abweichen `offen`. Ob eine Einstellung genau ein Jahr vor dem Bezugstag (am Jahrestag, `Datum.plusJahre`) noch ‚innerhalb des letzten Jahres‘ liegt, ist eine Frage der Zählweise: `offen`. Das Jahr ist keine Frist für eine Prozesshandlung; ein Jahrestag an einem Samstag, Sonntag oder Feiertag wird darum nicht verschoben (`abs4_97_feiertag`).
 * **‚Ab Zustellung‘ (§ 98a Satz 2):** Eine Rechtshandlung am Tag der Zustellung kann vor oder nach der Zustellung liegen; die Uhrzeit ist keine Eingabe: `offen` (`unwirksam98a_beispiele`).
+* **Baurecht und Liegenschaftsanteil in § 98 Abs 2:** Abs 2 nennt nur den ‚späteren Erwerber der Liegenschaft‘. § 97 Abs 1 nennt das Baurecht neben der Liegenschaft, den Anteil gar nicht; eine Regel wie § 96 für die Pfandrechtsbegründung fehlt bei der Zwangsverwaltung. Ob die Wirkung gegen spätere Erwerber auch beim Baurecht und beim Anteil eintritt, sagt der Text nicht: `wirkung98` gibt dort `offen`, wo sie bei einer Liegenschaft bestünde. Bei der Pfandrechtsbegründung nennt § 89 Abs 3 Satz 2 den Anteil ausdrücklich, das Baurecht erfasst § 96 (`Pfandrecht88.wirkung89_gegen_98`).
 * **Hinweis (§ 98a Satz 3):** Der Text nennt keine Folge eines fehlenden Hinweises; die Unwirksamkeit nach Satz 2 hängt nicht an ihm (`unwirksam98a` liest ihn nicht), der fehlende Hinweis ist ein Mangel des Beschlusses (`mangel98a`).
 
 ## Befunde
@@ -96,7 +97,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 97 (31 Treffer; nur die ers
 * **Einstellung im letzten Jahr (`abs4_97_grenzen`, `abs4_97_feiertag`):** Einstellung am 1. 3. 2025 mangels Erträgnissen, ohne Bescheinigung: Bewilligung am 28. 2. 2026 ausgeschlossen, am 1. 3. 2026 `offen`, am 2. 3. 2026 ‚nicht geregelt‘. Antrag am 28. 2., Bewilligung am 2. 3.: `offen` (Bezugstag).
 * **Abgleich mit `Antraege50.urkunde54` (`urkunde97_wie_54`, `urkunde97_beispiele`):** Ohne rechtskräftiges Pfandrecht rechnet § 97 Abs 3 für alle Eingaben wie § 54 Abs 3; mit Pfandrecht an der Liegenschaft entfällt die Ausfertigung, nicht die Bestätigung der Vollstreckbarkeit.
 * **Abgleich mit `Zustaendigkeit5b.gerichte5b` (`ersuchenAnmerkung98_nach_5b`, `vollzugsersuchen98_nach_5b`):** Ist das Bewilligungsgericht nach § 5b Abs 1 das Buchgericht, braucht es nie um die Anmerkung zu ersuchen (für alle Gerichte); um den Vollzug ersucht es genau dann, wenn die Liegenschaft nicht im Sprengel des Buchgerichts liegt (wie § 6a).
-* **Späterer Erwerber nach dem Rang (`wirkung98_ohne_rangordnung`, `wirkung98_beispiele`):** Ohne Rangordnung wirkt die Zwangsverwaltung gegen den Erwerber genau dann, wenn seine Eingabe später eingelangt ist als das Ersuchen um die Anmerkung (für alle Zeitpunkte); eine vorher angemerkte Rangordnung für die Veräußerung schützt ihn, wenn er innerhalb ihrer Frist einverleibt wird.
+* **Späterer Erwerber nach dem Rang (`wirkung98_ohne_rangordnung`, `wirkung98_beispiele`):** Ohne Rangordnung wirkt die Zwangsverwaltung gegen den Erwerber genau dann, wenn seine Eingabe später eingelangt ist als das Ersuchen um die Anmerkung (für alle Zeitpunkte); eine vorher angemerkte Rangordnung für die Veräußerung schützt ihn, wenn er innerhalb ihrer Frist einverleibt wird. Beim Baurecht und beim Anteil ist die Wirkung `offen` (Wortlautfrage).
 * **Unwirksamkeit ab Zustellung (`unwirksam98a_ab_zustellung`, `unwirksam98a_beispiele`):** Nach dem Tag der Zustellung ist jede nicht ordentliche Rechtshandlung über die Liegenschaft den Gläubigern gegenüber unwirksam (für alle Tage); am Tag der Zustellung `offen`, davor ‚nicht geregelt‘.
 
 **Annahmen:**
@@ -105,6 +106,8 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 97 (31 Treffer; nur die ers
 * Tage als `KalenderTag`; der Rang im Grundbuch als Zeitpunkt des Einlangens (Zahl, wie `GBG.Rangordnung`). Das ‚letzte Jahr‘ rechnet mit `Datum.plusJahre` (Klemmregel am Monatsende).
 
 ## Mutationstest
+
+Nachlauf nach dem Review (20. Dezember 2026, `tools/mutiere.py --def wirkung98`, `-j 1`): `wirkung98` gibt seitdem beim Baurecht und beim Anteil `offen` statt `besteht` (§ 98 Abs 2 nennt nur die Liegenschaft). 2 Mutanten, 0 gültig, 2 ungültig (vertauschte Argumente verschiedenen Typs, ein Wert außerhalb von `Ausgang`; nachgeprüft, kein Abbruch). Handmutanten (Kopien unter `~/scratch/eo/tmp-Zwangsverwaltung97/fix2/`): Liegenschaft `offen`, Superädifikat `besteht`, Baurecht und Anteil `besteht` (die frühere Fassung) oder ‚nicht geregelt‘, ohne Prüfung des Rangs: 5 Mutanten, alle getötet (`wirkung98_ohne_rangordnung`, `wirkung98_beispiele`).
 
 Zweiter Lauf (voll, nach der neuen Eingabe für das Objekt des Verpflichteten in `bewilligung97`; `tools/mutiere.py` mit `-j 1`): 74 Mutanten, 59 gültig, 57 getötet, 2 überlebt, 15 ungültig. Beide Überlebenden sind gleichwertig: vertauschte Glieder des Kleene-‚und‘ in `bewilligung97` (kommutativ) und vertauschte Sichten in `erfasstBeide97` (`Zustaendigkeit5b.beide5b` ist symmetrisch). `wegenLast97`, `erfasst97`, `ansuchen98` und `bewilligungBeide97` haben keinen gültigen Werkzeug-Mutanten; Handmutanten (Kopien unter `~/scratch/eo/tmp-Zwangsverwaltung97/hand/`), alle getötet: in `wegenLast97` die Substitution ohne vorrangigen Fruchtgenuss, ‚nicht geregelt‘ statt `ausgeschlossen`, die Sicht Wortlaut statt Rechtsprechung, ein zusätzliches Hindernis durch das Veräußerungs- und Belastungsverbot (getötet von `verbot97_unerheblich`); in `erfasst97` die Dienstbarkeit nach dem Wortlaut `besteht` und nach der Rechtsprechung `offen`, das Unternehmen ohne Forst- oder Landwirtschaft `besteht`, die Nutzung ‚nicht geregelt‘; in `ansuchen98` der Verwalter nach § 328 nach der Rechtsprechung ‚nicht geregelt‘, ein anderer `besteht`, der Zwangsverwalter ‚nicht geregelt‘; in `bewilligungBeide97` und `erfasstBeide97` zweimal die Sicht Rechtsprechung: 13 Mutanten, alle getötet (`bewilligung97_last`, `erfasst97_beispiele`, `ansuchen98_beispiele`, `verbot97_unerheblich`).
 
@@ -339,12 +342,17 @@ def vollzugsersuchen98 (g : Gegenstand97) (bewilligungsgericht exekutionsgericht
 
 /-! ## Wirkung gegen spätere Erwerber und nicht eingetragener Verpflichteter (§ 98 Abs 2 und 4) -/
 
-/-- **§ 98 Abs 2:** Kann die Zwangsverwaltung gegen den Erwerber durchgeführt werden? Die Anmerkung hat die Folge, dass die Zwangsverwaltung ‚gegen jeden späteren Erwerber der Liegenschaft durchgeführt werden kann‘: angemerkt und der Erwerber später im Rang (`spaetererErwerber97`; mit einer für die Veräußerung angemerkten Rangordnung, keine: `none`) `besteht`. Zu früheren Erwerbern, ohne Anmerkung und beim Superädifikat (§ 102 Abs 3) sagt Abs 2 nichts.
+/-- **§ 98 Abs 2:** Kann die Zwangsverwaltung gegen den Erwerber durchgeführt werden? Die Anmerkung hat die Folge, dass die Zwangsverwaltung ‚gegen jeden späteren Erwerber der Liegenschaft durchgeführt werden kann‘: bei einer Liegenschaft, angemerkt und der Erwerber später im Rang (`spaetererErwerber97`; mit einer für die Veräußerung angemerkten Rangordnung, keine: `none`), `besteht`. Abs 2 nennt nur die Liegenschaft, § 97 Abs 1 daneben das Baurecht, und für die Zwangsverwaltung gibt es keine Regel wie § 96: Ob Abs 2 beim Baurecht und beim Liegenschaftsanteil gilt, ist offen (Wortlautfrage), dort `offen`, wo er bei einer Liegenschaft wirkte. Zu früheren Erwerbern, ohne Anmerkung und beim Superädifikat (§ 102 Abs 3) sagt Abs 2 nichts.
     * @key p98/abs2 -/
 def wirkung98 (e : Einleitung97) (rangordnung : Option GBG.Rangordnung.Anmerkung) (erwerbEingelangt : Nat) : Ausgang :=
   match e.anmerkung with
   | some r =>
-    if buecherlich97 e.gegenstand && spaetererErwerber97 r rangordnung erwerbEingelangt then .besteht else .nichtGeregelt
+    if spaetererErwerber97 r rangordnung erwerbEingelangt then
+      match e.gegenstand with
+      | .liegenschaft => .besteht
+      | .superaedifikat => .nichtGeregelt
+      | _ => .offen
+    else .nichtGeregelt
   | none => .nichtGeregelt
 
 /-- **§ 98 Abs 4 Satz 1:** Steht der Zwangsverwaltung entgegen, dass der Verpflichtete nicht als Eigentümer eingetragen ist? Nicht eingetragen und die Exekutionsbewilligung nach § 335 Abs 1 angemerkt (Tatsachen): ‚steht nicht entgegen‘ (`ausgeschlossen`). Eingetragen oder nicht angemerkt: Satz 1 sagt nichts.
@@ -527,17 +535,19 @@ theorem vollzugsersuchen98_beispiele :
 /-- **Satz (§ 98 Abs 2, für alle Zeitpunkte):** Ohne Rangordnung wirkt die angemerkte Zwangsverwaltung einer Liegenschaft gegen den Erwerber genau dann, wenn seine Eingabe später eingelangt ist als das Ersuchen um die Anmerkung. -/
 theorem wirkung98_ohne_rangordnung (b : KalenderTag) (z : Option KalenderTag) (r x : Nat) :
     wirkung98 ⟨.liegenschaft, b, z, some r⟩ none x = .besteht ↔ r < x := by
-  simp [wirkung98, buecherlich97, spaetererErwerber97, GBG.Rangordnung.geht_vor, GBG.Rangordnung.rang]
-  exact ⟨of_decide_eq_true, decide_eq_true⟩
+  by_cases h : r < x <;> simp [wirkung98, spaetererErwerber97, GBG.Rangordnung.geht_vor, GBG.Rangordnung.rang, h]
 
-/-- **§ 98 Abs 2:** Anmerkung zum Zeitpunkt 100: Erwerber mit Eingabe zum Zeitpunkt 101 ist späterer Erwerber, mit 100 (gleicher Rang) oder 99 nicht. Rangordnung für die Veräußerung angesucht zum Zeitpunkt 90, Frist bis 200: Einverleibung zum Zeitpunkt 150 hat den Rang 90 (nicht später), zum Zeitpunkt 201 nach der Frist schon. Ohne Anmerkung und beim Superädifikat ‚nicht geregelt‘. -/
+/-- **§ 98 Abs 2:** Anmerkung zum Zeitpunkt 100: Erwerber mit Eingabe zum Zeitpunkt 101 ist späterer Erwerber, mit 100 (gleicher Rang) oder 99 nicht. Rangordnung für die Veräußerung angesucht zum Zeitpunkt 90, Frist bis 200: Einverleibung zum Zeitpunkt 150 hat den Rang 90 (nicht später), zum Zeitpunkt 201 nach der Frist schon. Ohne Anmerkung und beim Superädifikat ‚nicht geregelt‘; beim Baurecht und beim Anteil `offen` (Wortlautfrage), bei gleichem Rang auch dort ‚nicht geregelt‘. -/
 theorem wirkung98_beispiele :
     wirkung98 musterEinleitung97 none 101 = .besteht ∧ wirkung98 musterEinleitung97 none 100 = .nichtGeregelt ∧
     wirkung98 musterEinleitung97 none 99 = .nichtGeregelt ∧
     wirkung98 musterEinleitung97 (some ⟨90, 200⟩) 150 = .nichtGeregelt ∧
     wirkung98 musterEinleitung97 (some ⟨90, 200⟩) 201 = .besteht ∧
     wirkung98 { musterEinleitung97 with anmerkung := none } none 101 = .nichtGeregelt ∧
-    wirkung98 { musterEinleitung97 with gegenstand := .superaedifikat } none 101 = .nichtGeregelt := by decide +kernel
+    wirkung98 { musterEinleitung97 with gegenstand := .superaedifikat } none 101 = .nichtGeregelt ∧
+    wirkung98 { musterEinleitung97 with gegenstand := .baurecht } none 101 = .offen ∧
+    wirkung98 { musterEinleitung97 with gegenstand := .anteil true } none 101 = .offen ∧
+    wirkung98 { musterEinleitung97 with gegenstand := .baurecht } none 100 = .nichtGeregelt := by decide +kernel
 
 /-- **§ 98 Abs 4:** Nicht eingetragen, Bewilligung nach § 335 angemerkt: kein Hindernis (`ausgeschlossen`); nicht angemerkt oder eingetragen: ‚nicht geregelt‘. -/
 theorem eigentum98_beispiele :

@@ -93,12 +93,12 @@ Das Modul `Wirkung102` bildet §§ 102 bis 105 EO in Definitionen und Sätzen ab
 
 * **Superädifikat und § 297 ABGB (`gegenstand297_superaedifikat`, `gegenstand297_teil`, `anmerkungZeitpunkt102_superaedifikat`):** Für alle Lesarten und Bauwerke, die § 297 ABGB nicht dem Grundstück zuordnet, gilt § 102 (pfandweise Beschreibung, Anmerkung im Protokoll) und nicht § 98 (bücherliche Anmerkung); für die übrigen umgekehrt.
 * **§ 102 und § 98 (`anmerkung102_ergaenzt_98`):** Für alle Objekte ordnet nach der Bewilligung genau eine der beiden Bestimmungen die Anmerkung an.
-* **Erwerber (`gegenErwerber102_wie_98`, `gegenErwerber102_beispiele`):** Für alle Einleitungen wirkt die Zwangsverwaltung gegen jeden späteren Erwerber, gleich ob im Grundbuch oder im Protokoll angemerkt.
+* **Erwerber (`gegenErwerber102_wie_98`, `gegenErwerber102_beispiele`):** Für alle Einleitungen einer Liegenschaft oder eines Superädifikats wirkt die Zwangsverwaltung gegen jeden späteren Erwerber, gleich ob im Grundbuch oder im Protokoll angemerkt. Beim Baurecht und beim Liegenschaftsanteil ist die Wirkung nach § 98 Abs 2 `offen` (Wortlautfrage in `EO.Zwangsverwaltung97`).
 * **Erträgnisse (`ertraegnisse103_entzogen`, `ertraegnisse103_beispiele`):** Für alle Einleitungen ist nach der Anmerkung die Exekution auf die Erträgnisse auf anderem Weg ausgeschlossen (RS0123188), früher erworbene Rechte bleiben unberührt.
 * **Beitritt (`weitererGlaeubiger103_keine_besondere`, `weitererGlaeubiger103_beispiele`):** Für alle Eingaben gibt es keine besondere Zwangsverwaltung; weitere Gläubiger treten bei.
 * **Priorität (`zeitpunkt104_wie_anmerkung`, `vorrang104_rang`, `vorrang104_nicht_wechselseitig`):** Für alle Einleitungen ohne Bewilligung durch das Buchgericht ist der Zeitpunkt der Priorität der der Anmerkung; beitretende Gläubiger haben je eigenen Rang (RS0121903); zwei Gläubiger gehen einander nie wechselseitig vor.
 * **Wohnräume (`wohnt105_beispiele`, `ueberlassung105_spannung`, `ueberlassung105_wohnt`, `entscheidung105_lesarten`):** Bewilligt am 1. 12. 2026: eingezogen 2020 und geblieben `ja`, am 30. 11. ausgezogen `nein`, am Tag der Bewilligung `offen`. Für alle Sichten sind die unentbehrlichen Räume zu überlassen, wenn er dort wohnt.
-* **Räumung (`raeumung105_gesundheit`, `raeumung105_beispiele`):** Für alle Befugnisse ist die Räumung bei Gefährdung der Gesundheit ausgeschlossen.
+* **Räumung (`raeumung105_beispiele`):** Bei Gefährdung der Gesundheit ist die Räumung ausgeschlossen, auch nach einer Entziehung auf Antrag wegen Gefährdung der Verwaltung; ohne Gefährdung bleibt die Befugnis, bei ungewisser Gefährdung `offen`.
 
 **Annahmen:**
 
@@ -108,6 +108,8 @@ Das Modul `Wirkung102` bildet §§ 102 bis 105 EO in Definitionen und Sätzen ab
 * Unmögliche Eingaben ergeben `none`: Auszug vor dem Einzug (`wohnt105`).
 
 ## Mutationstest
+
+Nachlauf nach dem Review (20. Dezember 2026): Keine Definition dieses Moduls geändert. `gegenErwerber102` erbt von `Zwangsverwaltung97.wirkung98` die Wirkung `offen` beim Baurecht und beim Anteil; `gegenErwerber102_wie_98` rechnet seitdem über alle Gegenstände, `gegenErwerber102_beispiele` hat zwei Glieder zum Baurecht. Der Satz über die Gesundheit in § 105 Abs 2 (bloße Entfaltung) ist entfallen; die Räumung prüft `raeumung105_beispiele`. Die Mutanten von `wirkung98` stehen in `EO.Zwangsverwaltung97`.
 
 Werkzeug `tools/mutiere.py` mit `-j 1`. Erster Lauf: 98 Mutanten, 79 gültig, 54 getötet, 25 überlebt, 19 ungültig; 18 Überlebende lagen in den Beispiel-Einleitungen (unbenutzte Felder), zwei in `wohnt105` (Ein- und Auszug am selben Tag, Einzug am Tag der Bewilligung mit Auszug danach) und zwei in `ueberlassungNach105` (Wortlaut, Wohnen offen). Daraufhin: Beispiel-Einleitungen aus `Zwangsverwaltung97.musterEinleitung97`, neue Beispiele in `wohnt105_beispiele` und `ueberlassung105_spannung`, neue Sätze `anmerkungZeitpunkt102_superaedifikat` und `gegenstand297_teil`. Letzter voller Lauf: 69 Mutanten, 56 gültig, 51 getötet, 5 überlebt, 13 ungültig. Alle fünf Überlebenden sind gleichwertig:
 
@@ -124,7 +126,7 @@ Alle Stellen der §§ 102 bis 105 sind mit `@key` abgebildet; es gibt keine `@ni
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 102, 103, 104, 105 EO, OGH RS0002524, RS0002528, RS0121903, RS0123188 | `anmerkung102_ergaenzt_98`, `gegenErwerber102_wie_98`, `ertraegnisse103_entzogen`, `vorrang104_rang`, `vorrang104_nicht_wechselseitig`, `ueberlassung105_spannung`, `wohnt105_beispiele`, `raeumung105_gesundheit`
+-- Modultabelle: §§ 102, 103, 104, 105 EO, OGH RS0002524, RS0002528, RS0121903, RS0123188 | `anmerkung102_ergaenzt_98`, `gegenErwerber102_wie_98`, `ertraegnisse103_entzogen`, `vorrang104_rang`, `vorrang104_nicht_wechselseitig`, `ueberlassung105_spannung`, `wohnt105_beispiele`, `raeumung105_beispiele`
 
 namespace AustrianLawLean.EO.Wirkung102
 
@@ -189,7 +191,7 @@ def beschreibung102 (g : Gegenstand97) (urkundeHinterlegt bewilligt : Bool) : Au
 def anmerkungZeitpunkt102 (e : Einleitung97) (protokoll : Option Nat) : Option Nat :=
   if buecherlich97 e.gegenstand then e.anmerkung else protokoll
 
-/-- **§ 102 Abs 3 mit § 98 Abs 2:** Kann die bewilligte Zwangsverwaltung gegen den Erwerber durchgeführt werden? Beim Superädifikat ‚sobald die Bewilligung der Zwangsverwaltung angemerkt wurde … gegen jeden späteren Erwerber‘: angemerkt im Protokoll und der Erwerb (Zeitpunkt, im selben Maß wie die Anmerkung) später (`GBG.Rangordnung.geht_vor`; gleicher Zeitpunkt ist nicht später): `besteht`; sonst sagt Abs 3 nichts. Beim Objekt im öffentlichen Buch rechnet § 98 Abs 2 (`Zwangsverwaltung97.wirkung98`, ohne angemerkte Rangordnung).
+/-- **§ 102 Abs 3 mit § 98 Abs 2:** Kann die bewilligte Zwangsverwaltung gegen den Erwerber durchgeführt werden? Beim Superädifikat ‚sobald die Bewilligung der Zwangsverwaltung angemerkt wurde … gegen jeden späteren Erwerber‘: angemerkt im Protokoll und der Erwerb (Zeitpunkt, im selben Maß wie die Anmerkung) später (`GBG.Rangordnung.geht_vor`; gleicher Zeitpunkt ist nicht später): `besteht`; sonst sagt Abs 3 nichts. Beim Objekt im öffentlichen Buch rechnet § 98 Abs 2 (`Zwangsverwaltung97.wirkung98`, ohne angemerkte Rangordnung; beim Baurecht und beim Anteil `offen`).
     * @key p102/abs3 -/
 def gegenErwerber102 (e : Einleitung97) (protokoll : Option Nat) (erwerb : Nat) : Ausgang :=
   if buecherlich97 e.gegenstand then Zwangsverwaltung97.wirkung98 e none erwerb
@@ -419,17 +421,17 @@ theorem beschreibung102_lesarten :
     beschreibung102 .baurecht false true = .nichtGeregelt := by
   decide
 
-/-- **§ 102 Abs 3 und § 98 Abs 2:** Für alle Einleitungen und Zeitpunkte: Ist die Zwangsverwaltung im Zeitpunkt der Anmerkung angemerkt und erwirbt jemand danach, kann sie gegen ihn durchgeführt werden, gleich ob sie im Grundbuch (§ 98 Abs 2) oder im Protokoll (§ 102 Abs 3) angemerkt ist. -/
+/-- **§ 102 Abs 3 und § 98 Abs 2:** Für alle Einleitungen und Zeitpunkte: Ist die Zwangsverwaltung im Zeitpunkt der Anmerkung angemerkt und erwirbt jemand danach, kann sie bei einer Liegenschaft (§ 98 Abs 2, Grundbuch) und einem Superädifikat (§ 102 Abs 3, Protokoll) gegen ihn durchgeführt werden; beim Baurecht und beim Anteil ist das nach § 98 Abs 2 `offen`. -/
 theorem gegenErwerber102_wie_98 (e : Einleitung97) (protokoll : Option Nat) (a erwerb : Nat)
     (h : anmerkungZeitpunkt102 e protokoll = some a) (hl : a < erwerb) :
-    gegenErwerber102 e protokoll erwerb = .besteht := by
-  unfold anmerkungZeitpunkt102 at h
-  unfold gegenErwerber102 Zwangsverwaltung97.wirkung98 Zwangsverwaltung97.spaetererErwerber97
-  cases hb : buecherlich97 e.gegenstand <;> simp only [hb, ite_true, ite_false, Bool.false_eq_true] at h ⊢
-  · simp [h, GBG.Rangordnung.geht_vor, hl]
-  · simp [h, GBG.Rangordnung.rang, GBG.Rangordnung.geht_vor, hl]
+    gegenErwerber102 e protokoll erwerb =
+      (if e.gegenstand = .liegenschaft ∨ e.gegenstand = .superaedifikat then .besteht else .offen) := by
+  obtain ⟨g, b, z, an⟩ := e
+  cases g <;>
+    simp_all [anmerkungZeitpunkt102, gegenErwerber102, Zwangsverwaltung97.wirkung98, Zwangsverwaltung97.spaetererErwerber97,
+      buecherlich97, GBG.Rangordnung.geht_vor, GBG.Rangordnung.rang]
 
-/-- **§ 102 Abs 3:** Superädifikat, im Protokoll im Zeitpunkt 50 angemerkt: gegen einen Erwerber im Zeitpunkt 60 `besteht`, im selben Zeitpunkt und davor sagt Abs 3 nichts; ohne Anmerkung auch nicht. Liegenschaft (Rang 100): Erwerb im Rang 120 `besteht`, ein Protokoll zählt nicht. -/
+/-- **§ 102 Abs 3:** Superädifikat, im Protokoll im Zeitpunkt 50 angemerkt: gegen einen Erwerber im Zeitpunkt 60 `besteht`, im selben Zeitpunkt und davor sagt Abs 3 nichts; ohne Anmerkung auch nicht. Liegenschaft (Rang 100): Erwerb im Rang 120 `besteht`, ein Protokoll zählt nicht. Baurecht mit demselben Rang: Erwerb im Rang 120 `offen` (§ 98 Abs 2 nennt nur die Liegenschaft), im gleichen Rang ‚nicht geregelt‘. -/
 theorem gegenErwerber102_beispiele :
     gegenErwerber102 superaedifikat102 (some 50) 60 = .besteht ∧
     gegenErwerber102 superaedifikat102 (some 50) 50 = .nichtGeregelt ∧
@@ -437,7 +439,9 @@ theorem gegenErwerber102_beispiele :
     gegenErwerber102 superaedifikat102 none 60 = .nichtGeregelt ∧
     gegenErwerber102 liegenschaft102 none 120 = .besteht ∧
     gegenErwerber102 liegenschaft102 (some 200) 120 = .besteht ∧
-    gegenErwerber102 liegenschaft102 (some 50) 60 = .nichtGeregelt := by
+    gegenErwerber102 liegenschaft102 (some 50) 60 = .nichtGeregelt ∧
+    gegenErwerber102 { liegenschaft102 with gegenstand := .baurecht } none 120 = .offen ∧
+    gegenErwerber102 { liegenschaft102 with gegenstand := .baurecht } none 100 = .nichtGeregelt := by
   decide
 
 /-- **§ 103 Abs 1 (OGH RS0123188):** Für alle Einleitungen, angemerkt im Zeitpunkt a, nicht rechtskräftig eingestellt, ohne früher erworbenes Recht: Eine spätere Exekution auf die Erträgnisse auf anderem Weg ist ausgeschlossen, ‚Ab der Anmerkung … einer abgesonderten Exekutionsführung entzogen‘. -/
@@ -556,10 +560,6 @@ theorem entscheidung105_lesarten :
     entscheidung105 .rechtsprechung .konkurs .konkursgericht = .besteht ∧
     entscheidung105 .rechtsprechung .konkurs .exekutionsgericht = .nichtGeregelt := by
   decide
-
-/-- **§ 105 Abs 2:** Für alle Befugnisse: Gefährdet das Verlassen die Gesundheit, ist die Räumung ausgeschlossen, auch nach einer Entziehung auf Antrag wegen Gefährdung der Verwaltung. -/
-theorem raeumung105_gesundheit (b : Ausgang) :
-    raeumung105 b .ja = .ausgeschlossen := rfl
 
 /-- **§ 105 Abs 1 Satz 3 und Abs 2:** Auf Antrag bei Gefährdung der Verwaltung entzogen: Räumung ohne Gesundheitsgefahr `besteht`, mit ihr `ausgeschlossen`, ungewiss `offen`; ohne Antrag sagt Satz 3 nichts. -/
 theorem raeumung105_beispiele :

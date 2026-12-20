@@ -44,8 +44,6 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
-Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
-
 ## Rechtsprechung
 
 Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 99 (16 Treffer, nur die ersten zehn gelesen, die übrigen sechs nicht), § 99a (0 Treffer), § 99b (0 Treffer), § 99c (0 Treffer), § 100 (0 Treffer), § 101 (3 Treffer, alle gelesen). 0 Treffer heißt nur, dass unter der Norm im RIS (Justiz) nichts verzeichnet ist. VwGH/VfGH: nicht abgefragt. Rechtssätze im Wortlaut:
@@ -79,10 +77,10 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 99 (16 Treffer, nur die ers
 * **‚Sobald‘ (§ 99 Abs 1):** § 99 allein sagt nicht, dass vor dem Erlag nicht bestellt werden darf (`bestellungNach99`: ‚nicht geregelt‘); den Ausschluss bringt § 79 Abs 1 Satz 2 über § 79 Abs 4 (`bestellung99`, `bestellung99_mit_79`).
 * **Vorbehalt des § 99b:** ‚vorbehaltlich der Anwendung des § 14, § 27 Abs. 1 und § 41 Abs. 2‘ sagt nicht, wie die Bestimmungen zusammenwirken. Das Modell lässt § 99b zurücktreten, wenn das Gericht eine von ihnen anwendet (Tatsache, `Vorbehalt99b`); ob es sie anwenden darf, rechnen `Bewilligung7.beschraenkung14`, `Vollzugsort25b.umfang27` und `Einstellung39.ueberdeckung41`.
 * **‚voraussichtlich … im Lauf eines Jahres‘ (§ 99b):** Die Prognose des pfändbaren Betrags und der Beginn des Jahres sind Eingabe; `aufschiebung99b_existenzminimum` rechnet ein Beispiel mit gleichbleibendem Monatsbezug.
-* **‚§ 130 sinngemäß‘ (§ 99c Satz 3):** Statt der Rechtskraft des Einstellungsbeschlusses gilt die des Aufschiebungsbeschlusses (Tatsache); ‚Im Übrigen‘ greift erst nach Satz 2, deshalb keine Löschung der Anmerkung (`loeschung99c_vorrang`).
+* **‚§ 130 sinngemäß‘ (§ 99c Satz 3):** Statt der Rechtskraft des Einstellungsbeschlusses gilt die des Aufschiebungsbeschlusses (Tatsache); ‚Im Übrigen‘ greift erst nach Satz 2, deshalb keine Löschung der Anmerkung, obwohl § 130 sie verlangt (`folge99c_beispiele`).
 * **Neubestellung nach der Enthebung (§ 99c Satz 3):** Ob nach der Enthebung wegen der Aufschiebung § 80c Abs 4 Satz 1 über § 79 Abs 4 eine Neubestellung verlangt oder § 99c ‚anderes‘ anordnet, sagt der Text nicht: Lesart als Eingabe (`Lesart99c`, `neubestellung99c_lesarten`).
 * **Eigener Verwalter vor der Ernennung (§ 100 Abs 1):** Abs 1 verlangt den Auftrag an den zu ernennenden Verwalter, schließt aber nicht ausdrücklich aus, für den anderen Gläubiger einen eigenen zu bestellen (‚nicht geregelt‘, `beitritt100`); ausdrücklich ausgeschlossen ist das erst nach der Ernennung (Abs 2).
-* **‚fruchtloser Ablauf‘ (§ 101 Satz 2 und 3):** Ein Dartun nach dem Ende der Frist macht den Ablauf nach dem Modell nicht fruchtbar (wie `Saeumnis55a.fristVersaeumt56`); das Ende bleibt zwischen dem rechnerischen Ende und dem Ende nach § 126 Abs 2 ZPO offen. Satz 3 nennt ‚der Frist‘ ohne eigenen Auftrag; das Modell nimmt die Säumnis als Wertung (`einstellung101`).
+* **‚fruchtloser Ablauf‘ (§ 101 Satz 2 und 3):** Ein Dartun nach dem Ende der Frist macht den Ablauf nach dem Modell nicht fruchtbar (wie `Saeumnis55a.fristVersaeumt56`); das Ende bleibt zwischen dem rechnerischen Ende und dem Ende nach § 126 Abs 2 ZPO offen. Satz 3 nennt ‚der Frist‘ ohne eigenen Auftrag; das Modell liest sie als die Frist des Satzes 1 und rechnet sie wie in Satz 2 (`einstellung101`, `einstellung101_wie_abweisung101`).
 
 ## Befunde
 
@@ -92,17 +90,17 @@ Das Modul `Bestellung99` bildet §§ 99 bis 101 EO in Definitionen und Sätzen a
 * **Rekurs (`rekurs99_bestellung`):** Für alle Sichten und Wertungen ist der Rekurs gegen die Bestellung des Zwangsverwalters über § 79 Abs 3 und 4 ausgeschlossen (deckt sich mit RS0002833).
 * **Bekanntmachung (`bekanntmachung99_wie_71`, `bekanntmachung99_beispiele`):** Bestellung, Enthebung und Bestellung eines anderen Verwalters werden für alle Wege wie ein Edikt nach § 71 bekanntgemacht, das kein Versteigerungsedikt ist: in der Ediktsdatei, nicht in Zeitungen.
 * **Enthaltung (`enthaltung99_wortlaut_und_rechtsprechung`, `enthaltung99_nach_uebergabe`):** Nach der Rechtsprechung ist der Verpflichtete für alle Handlungen ab der Übergabe ausgeschaltet, auch ohne Zustellung; zwischen Zustellung und Übergabe weichen die Sichten ab.
-* **Aufschiebung und § 43 (`nachAufschiebung99_wie_43`):** Für alle Tage mit Übergabe vor dem Aufschiebungsansuchen setzt der Verwalter nach RS0120507 die Verwaltung fort, wie der Vollzug nach § 43 Abs 1 bestehen bleibt.
+* **Aufschiebung und § 43 (`nachAufschiebung99_beispiele`; Abgleich ohne eigenen Satz):** Nach der Übergabe setzt der Verwalter nach RS0120507 die Verwaltung fort, solange nicht auch die Aufhebung der Bestellung nach § 43 Abs 2 bewilligt ist; das passt zu § 43 Abs 1, nach dem der Vollzug einstweilen bestehen bleibt (`Aufschiebung42.bestehenBleiben43`). `nachAufschiebung99` nimmt die Übergabe als Tatsache, nicht als Tag, und rechnet daher nicht aus denselben Eingaben.
 * **Aufschiebung nach § 99b (`aufschiebung99b_grenze`, `aufschiebung99b_existenzminimum`, `aufschiebung99b_monoton`):** Forderung 10 000 Euro samt 500 Euro: 10 500 Euro voraussichtlich pfändbar genügen, ein Cent weniger nicht. Mit 3 000 Euro Monatsgrundlage ohne Unterhaltspflicht sind 14 212,80 Euro im Jahr pfändbar (`Existenzminimum.pfaendbar`), mit einer Unterhaltspflicht reicht derselbe Bezug für 14 212,80 Euro nicht. Für alle Beträge gilt: Wer bei einem Betrag aufzuschieben hat, auch bei jedem höheren.
-* **§ 99c und § 43 (`folge99c_und_43`, `loeschung99c_vorrang`, `folge99c_beispiele`):** Bei der Aufschiebung nach § 45a werden vollzogene Akte aufgehoben, wo § 43 Abs 1 sie bestehen ließe; für alle Tatsachen geht der Ausschluss der Löschung (Satz 2) der Löschung nach § 130 vor.
+* **§ 99c und § 43 (`folge99c_und_43`, `folge99c_beispiele`):** Bei der Aufschiebung nach § 45a werden vollzogene Akte aufgehoben, wo § 43 Abs 1 sie bestehen ließe; der Ausschluss der Löschung (Satz 2) geht der Löschung nach § 130 vor (die Folge liest die übrigen Tatsachen nicht).
 * **Beitritt (`bestellungMitBeitritt100_vorrang`, `bestellungMitBeitritt100_beispiel`):** Für alle Eingaben ist nach der Ernennung eines Verwalters kein neuer zu bestellen, auch mit Erlag des Vorschusses; sonst gilt `bestellung99`.
-* **Undurchführbarkeit (`abweisung101_feiertag`, `einstellung101_nach_ablauf`):** Auftrag zugestellt am 24. 11. 2026, 14 Tage: Abweisung am 8. 12. (Feiertag) nicht, am 9. 12. `offen`, ab 10. 12. Für alle Wertungen der Beseitigbarkeit ist nach fruchtlosem Ablauf einzustellen.
+* **Undurchführbarkeit (`abweisung101_feiertag`, `einstellung101_feiertag`, `einstellung101_nach_ablauf`, `einstellung101_wie_abweisung101`):** Auftrag zugestellt am 24. 11. 2026, 14 Tage: Abweisung am 8. 12. (Feiertag) nicht, am 9. 12. `offen`, ab 10. 12. Einstellung nach Satz 3 mit derselben Frist: am 10. 12., nicht beseitigbar sofort (`einstellung101_feiertag`). Für alle Wertungen der Beseitigbarkeit ist nach fruchtlosem Ablauf einzustellen (`einstellung101_nach_ablauf`), und für alle Eingaben fällt die Einstellung auf denselben Tag wie die Abweisung (`einstellung101_wie_abweisung101`).
 
 **Annahmen:**
 
 * Kodierung: Pflicht oder Rechtsfolge = `besteht`; ‚kann‘ = Befugnis (`besteht`, sonst ‚nicht geregelt‘); ‚keinen neuen Verwalter‘, ‚ist nicht zu veranlassen‘ = `ausgeschlossen`; Schweigen des Textes = ‚nicht geregelt‘.
-* Tage als `KalenderTag`. Erlag, Zustellung, Übergabe, Genehmigung, Auftrag, Ersuchen, Ernennung, Verständigung, Rechtskraft, Gericht des Antrags, und angewendeter Vorbehalt sind Tatsachen; das Exekutionsobjekt (Anteil ohne Wohnungseigentum) kommt als `Zwangsverwaltung97.Gegenstand97`; Undurchführbarkeit, Beseitigbarkeit und Säumnis sind Wertungen; der voraussichtlich pfändbare Jahresbetrag ist Eingabe (Prognose).
-* Unmögliche Eingaben ergeben `none`: Forderung null (`aufschiebung99b`), Frist von null Tagen und Dartun vor der Zustellung (`abweisung101`).
+* Tage als `KalenderTag`. Erlag, Zustellung, Übergabe, Genehmigung, Auftrag, Ersuchen, Ernennung, Verständigung, Rechtskraft, Gericht des Antrags, und angewendeter Vorbehalt sind Tatsachen; das Exekutionsobjekt (Anteil ohne Wohnungseigentum) kommt als `Zwangsverwaltung97.Gegenstand97`; Undurchführbarkeit und Beseitigbarkeit sind Wertungen; der Ablauf der Frist rechnet aus Zustellung, Tagen und Tag des Dartuns; der voraussichtlich pfändbare Jahresbetrag ist Eingabe (Prognose).
+* Unmögliche Eingaben ergeben `none`: Forderung null (`aufschiebung99b`), Frist von null Tagen und Dartun vor der Zustellung (`abweisung101`, `einstellung101`).
 
 ## Mutationstest
 
@@ -116,6 +114,8 @@ Werkzeug `tools/mutiere.py` mit `-j 1`. Erster Lauf: 85 Mutanten, 76 gültig, 68
 
 Handmutanten (Definitionen ohne Killer oder ohne gültigen Mutanten): `bekanntmachung99` Beitritt auf `besteht` und Weg fest auf die Ediktsdatei, `verstaendigung100` andere auf `besteht` und übrige auf ‚nicht geregelt‘: alle vier getötet.
 
+Nachlauf nach dem Review (Abtretung vor der Zustellung ‚nicht geregelt‘, Frist des § 101 Satz 3 über `Saeumnis55a.fristVersaeumt56`, zwei Sätze gestrichen) mit `--def` für die geänderten und berührten Definitionen (`enthaltungNach99`, `enthaltung99`, `einstellung101`, `folge99c`, `folge130`, `nachAufschiebung99`): 35 Mutanten, 29 gültig, 26 getötet, 3 überlebt, 6 ungültig (Typfehler im Mutanten, keine Störung durch parallele Builds). Die drei Überlebenden sind die oben begründeten gleichwertigen Mutanten von `enthaltung99`.
+
 ## Nicht modelliert
 
 Alle Stellen der §§ 99 bis 101 sind mit `@key` abgebildet; es gibt keine `@nicht-modelliert`-Stelle. Nicht abgebildet sind die Prozessführung des Verpflichteten vor der Einführung (RS0002823), die einstweilige Verwaltung im Versteigerungsverfahren (RS0002837), die Benützungsregelung unter Miteigentümern (RS0002857), §§ 109, 110 und 132 (RS0010765), die Mietzinse nach dem MG (RS0002866), die Pflicht zur Abklärung vorrangiger Pfandrechte bei der Versteigerung (RS0125449) und die Wirkung der Übergabe durch das Vollstreckungsorgan (Abs 3) über die Befugnis hinaus.
@@ -123,7 +123,7 @@ Alle Stellen der §§ 99 bis 101 sind mit `@key` abgebildet; es gibt keine `@nic
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 99, 99a, 99b, 99c, 100, 101 EO, OGH RS0120508, RS0120507, RS0002852 | `enthaltung99_wortlaut_und_rechtsprechung`, `bestellung99_wie_79`, `rekurs99_bestellung`, `aufschiebung99b_existenzminimum`, `aufschiebung99b_monoton`, `folge99c_und_43`, `loeschung99c_vorrang`, `bestellungMitBeitritt100_vorrang`, `abweisung101_feiertag`
+-- Modultabelle: §§ 99, 99a, 99b, 99c, 100, 101 EO, OGH RS0120508, RS0120507, RS0002852 | `enthaltung99_wortlaut_und_rechtsprechung`, `bestellung99_wie_79`, `rekurs99_bestellung`, `aufschiebung99b_existenzminimum`, `aufschiebung99b_monoton`, `folge99c_und_43`, `bestellungMitBeitritt100_vorrang`, `abweisung101_feiertag`
 
 namespace AustrianLawLean.EO.Bestellung99
 
@@ -205,7 +205,7 @@ inductive Handlung99 where
   | abtretungVonMietzinsen
   deriving DecidableEq, Repr
 
-/-- **§ 99 Abs 1 (je Sicht):** Hat sich der Verpflichtete der Handlung zu enthalten (`besteht`)? Zustellung der Verständigung, Übergabe der Liegenschaft an den Verwalter und Genehmigung des Exekutionsgerichts sind Tatsachen. Nach dem **Wortlaut** ist er zu verständigen, ‚dass er sich jeder Verwaltungshandlung, insbesondere jeder Verfügung über die … Erträgnisse, zu enthalten habe‘: nach der Zustellung `besteht`, vorher sagt § 99 nichts. Nach der **Rechtsprechung** hat die Verständigung ‚keine eigene Wirkung, sondern nur die Bedeutung einer Belehrung‘ (OGH RS0120508); bis zur Übergabe übt der Verpflichtete die Verwaltung aus (RS0120507: `ausgeschlossen`), ab der Übergabe ist er ausgeschaltet (RS0120508, RS0002857: `besteht`). Die Abtretung von Hauptmietzinsen nach der Zustellung und vor der Einführung des Verwalters ist nur mit Genehmigung des Exekutionsgerichts wirksam (RS0002852: ohne Genehmigung `besteht`, mit ihr `ausgeschlossen`).
+/-- **§ 99 Abs 1 (je Sicht):** Hat sich der Verpflichtete der Handlung zu enthalten (`besteht`)? Zustellung der Verständigung, Übergabe der Liegenschaft an den Verwalter und Genehmigung des Exekutionsgerichts sind Tatsachen. Nach dem **Wortlaut** ist er zu verständigen, ‚dass er sich jeder Verwaltungshandlung, insbesondere jeder Verfügung über die … Erträgnisse, zu enthalten habe‘: nach der Zustellung `besteht`, vorher sagt § 99 nichts. Nach der **Rechtsprechung** hat die Verständigung ‚keine eigene Wirkung, sondern nur die Bedeutung einer Belehrung‘ (OGH RS0120508); bis zur Übergabe übt der Verpflichtete die Verwaltung aus (RS0120507: `ausgeschlossen`), ab der Übergabe ist er ausgeschaltet (RS0120508, RS0002857: `besteht`). Die Abtretung von Hauptmietzinsen nach der Zustellung und vor der Einführung des Verwalters ist nur mit Genehmigung des Exekutionsgerichts wirksam (RS0002852: ohne Genehmigung `besteht`, mit ihr `ausgeschlossen`). Für die Abtretung vor der Zustellung sagt RS0002852 nichts (‚nicht geregelt‘).
     * @key p99/abs1 -/
 def enthaltungNach99 (s : Sicht5b) (h : Handlung99) (zugestellt uebergeben genehmigt : Bool) : Ausgang :=
   match s with
@@ -214,7 +214,9 @@ def enthaltungNach99 (s : Sicht5b) (h : Handlung99) (zugestellt uebergeben geneh
     if uebergeben then .besteht
     else match h with
       | .verwaltung => .ausgeschlossen
-      | .abtretungVonMietzinsen => if zugestellt && !genehmigt then .besteht else .ausgeschlossen
+      | .abtretungVonMietzinsen =>
+        if !zugestellt then .nichtGeregelt
+        else if genehmigt then .ausgeschlossen else .besteht
 
 /-- **§ 99 Abs 1 (beide Sichten):** gleich, dann dieser Ausgang; sonst `offen`.
     * @key p99/abs1 -/
@@ -411,14 +413,16 @@ def abweisung101 (g : Zustaendigkeit5b.Gerichte) (antragBei : Nat) (undurchfuehr
     | .offen => if fruchtlos = .nein then .nichtGeregelt else .offen
     | _ => .nichtGeregelt
 
-/-- **§ 101 Satz 3:** Ist die Zwangsverwaltung von Amts wegen einzustellen? Ergibt sich das Hindernis erst aus dem für das Vollzugsgericht maßgebenden Grundbuchsstand (Tatsache): kann es nicht beseitigt werden, ‚sofort‘ (`besteht`); kann es beseitigt werden, ‚nach fruchtlosem Ablauf der Frist‘ (Wertung, etwa aus `Saeumnis55a.fristVersaeumt56`). Ist die Beseitigbarkeit offen, ist die Einstellung nur dann sicher, wenn die Frist fruchtlos abgelaufen ist. Sonst sagt Satz 3 nichts.
+/-- **§ 101 Satz 3:** Ist die Zwangsverwaltung am Tag von Amts wegen einzustellen? Ergibt sich das Hindernis erst aus dem für das Vollzugsgericht maßgebenden Grundbuchsstand (Tatsache): kann es nicht beseitigt werden (Wertung), ‚sofort‘ (`besteht`; die Frist wird nicht gelesen); kann es beseitigt werden, ‚nach fruchtlosem Ablauf der Frist‘. Die Frist ist die des Satzes 1 zur Beseitigung; ihr Ablauf rechnet wie in `abweisung101` über `Saeumnis55a.fristVersaeumt56` (Zustellung des Auftrags, Tage, Tag des Dartuns als Eingabe). Ist die Beseitigbarkeit offen, ist die Einstellung nur nach fruchtlosem Ablauf sicher, sonst `offen`. Hindernis schon bei der Bewilligung: Satz 3 sagt nichts. Frist von null Tagen oder Dartun vor der Zustellung: `none`.
     * @key p101/t1/satz3 -/
-def einstellung101 (erstAusVollzugsstand : Bool) (beseitigbar fruchtlos : Wertung) : Ausgang :=
-  if !erstAusVollzugsstand then .nichtGeregelt
+def einstellung101 (erstAusVollzugsstand : Bool) (beseitigbar : Wertung) (k : Fristkalender) (zustellung : KalenderTag) (tage : Nat)
+    (dargetan : Option KalenderTag) (tag : KalenderTag) : Option Ausgang :=
+  if !erstAusVollzugsstand then some .nichtGeregelt
   else match beseitigbar with
-    | .nein => .besteht
-    | .ja => folgeWenn fruchtlos
-    | .offen => if fruchtlos = .ja then .besteht else .offen
+    | .nein => some .besteht
+    | .ja => (Saeumnis55a.fristVersaeumt56 k zustellung tage dargetan tag).map folgeWenn
+    | .offen => (Saeumnis55a.fristVersaeumt56 k zustellung tage dargetan tag).map fun fruchtlos =>
+        if fruchtlos = .ja then .besteht else .offen
 
 /-! ## Sätze -/
 
@@ -458,7 +462,7 @@ theorem bekanntmachung99_beispiele :
     bekanntmachung99 .andererVerwalter .ediktsdatei = .besteht ∧ bekanntmachung99 .bestellung .zeitung = .nichtGeregelt ∧
     bekanntmachung99 .andererVerwalter .sonst = .nichtGeregelt ∧ bekanntmachung99 .beitritt .ediktsdatei = .nichtGeregelt := by decide
 
-/-- **Spannung (OGH RS0120508, RS0120507, RS0002852):** Zugestellt, nicht übergeben: nach dem Wortlaut hat sich der Verpflichtete der Verwaltung zu enthalten, nach der Rechtsprechung verwaltet er noch (beide Sichten `offen`). Übergeben ohne Zustellung: Wortlaut ‚nicht geregelt‘, Rechtsprechung `besteht`. Zugestellt und übergeben: beide `besteht`. Abtretung von Mietzinsen nach Zustellung vor Übergabe: ohne Genehmigung beide `besteht`, mit Genehmigung nach der Rechtsprechung `ausgeschlossen`; vor der Zustellung nach der Rechtsprechung `ausgeschlossen`. -/
+/-- **Spannung (OGH RS0120508, RS0120507, RS0002852):** Zugestellt, nicht übergeben: nach dem Wortlaut hat sich der Verpflichtete der Verwaltung zu enthalten, nach der Rechtsprechung verwaltet er noch (beide Sichten `offen`). Übergeben ohne Zustellung: Wortlaut ‚nicht geregelt‘, Rechtsprechung `besteht`. Zugestellt und übergeben: beide `besteht`. Abtretung von Mietzinsen nach Zustellung vor Übergabe: ohne Genehmigung beide `besteht`, mit Genehmigung nach der Rechtsprechung `ausgeschlossen`; vor der Zustellung sagen beide Sichten nichts. -/
 theorem enthaltung99_wortlaut_und_rechtsprechung :
     enthaltungNach99 .wortlaut .verwaltung true false false = .besteht ∧
     enthaltungNach99 .rechtsprechung .verwaltung true false false = .ausgeschlossen ∧
@@ -469,8 +473,10 @@ theorem enthaltung99_wortlaut_und_rechtsprechung :
     enthaltung99 .abtretungVonMietzinsen true false false = .besteht ∧
     enthaltungNach99 .rechtsprechung .abtretungVonMietzinsen true false true = .ausgeschlossen ∧
     enthaltung99 .abtretungVonMietzinsen true false true = .offen ∧
-    enthaltungNach99 .rechtsprechung .abtretungVonMietzinsen false false false = .ausgeschlossen ∧
-    enthaltungNach99 .wortlaut .abtretungVonMietzinsen false false false = .nichtGeregelt := by decide
+    enthaltungNach99 .rechtsprechung .abtretungVonMietzinsen false false false = .nichtGeregelt ∧
+    enthaltungNach99 .rechtsprechung .abtretungVonMietzinsen false false true = .nichtGeregelt ∧
+    enthaltungNach99 .wortlaut .abtretungVonMietzinsen false false false = .nichtGeregelt ∧
+    enthaltung99 .abtretungVonMietzinsen false false false = .nichtGeregelt := by decide
 
 /-- **Satz (RS0120508, für alle Handlungen und Tatsachen):** Nach der Übergabe sind beide Sichten nie `ausgeschlossen`; nach der Rechtsprechung hat sich der Verpflichtete ab der Übergabe stets zu enthalten, auch ohne Zustellung der Verständigung. -/
 theorem enthaltung99_nach_uebergabe (h : Handlung99) (z g : Bool) :
@@ -488,11 +494,6 @@ theorem nachAufschiebung99_beispiele :
     nachAufschiebung99 true false .einfuehrung = .nichtGeregelt ∧ nachAufschiebung99 false false .einfuehrung = .ausgeschlossen ∧
     nachAufschiebung99 false false .verwaltung = .ausgeschlossen ∧ nachAufschiebung99 false false .verteilung = .nichtGeregelt ∧
     nachAufschiebung99 true true .verwaltung = .ausgeschlossen := by decide
-
-/-- **Abgleich mit `EO.Aufschiebung42` (§ 43 Abs 1 und RS0120507, für alle Tage):** Wurde die Liegenschaft vor dem Tag des Aufschiebungsansuchens übergeben, bleibt der Vollzug nach § 43 Abs 1 einstweilen bestehen, und nach der Rechtsprechung setzt der Verwalter die Verwaltung fort: beide `besteht`. -/
-theorem nachAufschiebung99_wie_43 (v a : KalenderTag) (h : v.val.toTag < a.val.toTag) :
-    Aufschiebung42.bestehenBleiben43 false v a = nachAufschiebung99 true false .verwaltung := by
-  simp [Aufschiebung42.bestehenBleiben43, nachAufschiebung99, h]
 
 /-- **Grenze (§ 99b):** Forderung 10 000 Euro samt 500 Euro Nebengebühren: voraussichtlich pfändbar 10 500 Euro im Jahr `besteht`, 10 499,99 Euro ‚nicht geregelt‘; mit angewendetem Vorbehalt (je Bestimmung) ‚nicht geregelt‘; ohne Exekution auf wiederkehrende Geldforderungen ‚nicht geregelt‘; Forderung null `none`. -/
 theorem aufschiebung99b_grenze :
@@ -534,6 +535,7 @@ theorem aufschiebung99b_monoton (w : Bool) (p p' f n : Nat) (v : Option Vorbehal
 theorem folge99c_beispiele :
     folge99c .besteht false .liegenschaft false .aufhebungVollzogenerAkte = .besteht ∧
     folge99c .besteht false .liegenschaft false .pfandrangErhalten = .besteht ∧
+    folge130 true .liegenschaft false .loeschungDerAnmerkung = .besteht ∧
     folge99c .besteht true .liegenschaft false .loeschungDerAnmerkung = .ausgeschlossen ∧
     folge99c .besteht false .liegenschaft false .enthebung = .besteht ∧
     folge99c .besteht false .liegenschaft false (.verstaendigung .betreibenderGlaeubiger) = .besteht ∧
@@ -553,11 +555,6 @@ theorem folge99c_beispiele :
     folge99c .offen false .liegenschaft true .herausgabeDesRestbetrags = .nichtGeregelt ∧
     folge99c .nichtGeregelt false .liegenschaft false .enthebung = .nichtGeregelt ∧
     folge99c .ausgeschlossen false .liegenschaft false .aufhebungVollzogenerAkte = .nichtGeregelt := by decide
-
-/-- **‚Im Übrigen‘ (§ 99c Satz 2 und 3 mit § 130 Abs 2 Satz 2, für alle Tatsachen):** § 130 verlangt die Löschung der Anmerkung, § 99c Satz 2 schließt sie aus; Satz 2 geht vor. -/
-theorem loeschung99c_vorrang (r : Bool) (g : Zwangsverwaltung97.Gegenstand97) (b : Bool) :
-    folge130 r g b .loeschungDerAnmerkung = .besteht ∧ folge99c .besteht r g b .loeschungDerAnmerkung = .ausgeschlossen :=
-  ⟨rfl, rfl⟩
 
 /-- **Abweichung von § 43 Abs 1 (`EO.Aufschiebung42`) und Abgleich mit `EO.Zahlungsvereinbarung45a`:** Übergabe am 1. 12., Aufschiebungsansuchen am 9. 12. 2026: nach § 43 Abs 1 bleibt der Vollzug bestehen; bei der Aufschiebung nach § 45a (Antrag des Gläubigers, Zahlungsvereinbarung) wird er nach § 99c aufgehoben und der Verwalter enthoben. Ist die Zahlungsvereinbarung offen, ist auch die Enthebung `offen`. -/
 theorem folge99c_und_43 :
@@ -619,15 +616,30 @@ theorem abweisung101_feiertag :
     abweisung101 ⟨1, 2⟩ 1 .ja .ja (argKalender .offen) (kt 2026 11 24) 14 (some (kt 2026 11 23)) (kt 2026 12 15) = none := by
   decide +kernel
 
-/-- **§ 101 Satz 3:** Hindernis erst beim Vollzug: nicht beseitigbar sofort einzustellen; beseitigbar nach fruchtlosem Ablauf, vorher ‚nicht geregelt‘; offene Beseitigbarkeit nach fruchtlosem Ablauf `besteht`, sonst `offen`; Hindernis schon bei der Bewilligung ‚nicht geregelt‘. -/
-theorem einstellung101_beispiele :
-    einstellung101 true .nein .nein = .besteht ∧ einstellung101 true .ja .ja = .besteht ∧
-    einstellung101 true .ja .nein = .nichtGeregelt ∧ einstellung101 true .ja .offen = .offen ∧
-    einstellung101 true .offen .ja = .besteht ∧ einstellung101 true .offen .nein = .offen ∧
-    einstellung101 false .nein .ja = .nichtGeregelt := by decide
+/-- **§ 101 Satz 3, Fristende auf einem Feiertag:** Hindernis erst beim Vollzug, Auftrag zugestellt am 24. 11. 2026, Frist 14 Tage (Ende 8. 12. oder 9. 12.). Nicht beseitigbar: am Tag der Zustellung schon einzustellen (‚sofort‘). Beseitigbar, ohne Dartun: am 8. 12. ‚nicht geregelt‘, am 9. 12. `offen`, am 10. 12. `besteht`; Dartun am 8. 12.: ‚nicht geregelt‘. Beseitigbarkeit offen: am 10. 12. `besteht`, am 1. 12. `offen`. Hindernis schon bei der Bewilligung ‚nicht geregelt‘. Frist null Tage `none`, außer beim nicht beseitigbaren Hindernis. -/
+theorem einstellung101_feiertag :
+    einstellung101 true .nein (argKalender .offen) (kt 2026 11 24) 14 none (kt 2026 11 24) = some .besteht ∧
+    einstellung101 true .ja (argKalender .offen) (kt 2026 11 24) 14 none (kt 2026 12 8) = some .nichtGeregelt ∧
+    einstellung101 true .ja (argKalender .offen) (kt 2026 11 24) 14 none (kt 2026 12 9) = some .offen ∧
+    einstellung101 true .ja (argKalender .offen) (kt 2026 11 24) 14 none (kt 2026 12 10) = some .besteht ∧
+    einstellung101 true .ja (argKalender .offen) (kt 2026 11 24) 14 (some (kt 2026 12 8)) (kt 2026 12 15) = some .nichtGeregelt ∧
+    einstellung101 true .offen (argKalender .offen) (kt 2026 11 24) 14 none (kt 2026 12 10) = some .besteht ∧
+    einstellung101 true .offen (argKalender .offen) (kt 2026 11 24) 14 none (kt 2026 12 1) = some .offen ∧
+    einstellung101 false .nein (argKalender .offen) (kt 2026 11 24) 14 none (kt 2026 12 10) = some .nichtGeregelt ∧
+    einstellung101 true .ja (argKalender .offen) (kt 2026 11 24) 0 none (kt 2026 12 10) = none ∧
+    einstellung101 true .nein (argKalender .offen) (kt 2026 11 24) 0 none (kt 2026 12 10) = some .besteht := by
+  decide +kernel
 
-/-- **Satz (§ 101 Satz 3, für alle Wertungen):** Ist die Frist fruchtlos abgelaufen, ist die Zwangsverwaltung bei einem Hindernis aus dem Vollzugsstand stets einzustellen, ob es beseitigt werden kann oder nicht. -/
-theorem einstellung101_nach_ablauf (b : Wertung) : einstellung101 true b .ja = .besteht := by
-  cases b <;> decide
+/-- **Satz (§ 101 Satz 3, für alle Wertungen und Fristen):** Ist die Frist am Tag fruchtlos abgelaufen (`Saeumnis55a.fristVersaeumt56` gibt `ja`), ist die Zwangsverwaltung bei einem Hindernis aus dem Vollzugsstand einzustellen, ob es beseitigt werden kann oder nicht. -/
+theorem einstellung101_nach_ablauf (b : Wertung) (k : Fristkalender) (z : KalenderTag) (t : Nat) (d : Option KalenderTag)
+    (tag : KalenderTag) (h : Saeumnis55a.fristVersaeumt56 k z t d tag = some .ja) :
+    einstellung101 true b k z t d tag = some .besteht := by
+  cases b <;> simp [einstellung101, h, folgeWenn]
+
+/-- **Satz 2 und Satz 3 (für alle Eingaben derselben Frist):** Ist nach Satz 1 aufgetragen und das Hindernis beseitigbar, fallen Abweisung (Satz 2) und Einstellung (Satz 3) auf denselben Tag: beide rechnen denselben fruchtlosen Ablauf. -/
+theorem einstellung101_wie_abweisung101 (g : Zustaendigkeit5b.Gerichte) (n : Nat) (u : Wertung) (k : Fristkalender) (z : KalenderTag)
+    (t : Nat) (d : Option KalenderTag) (tag : KalenderTag) (h : auftrag101 g n u .ja = .besteht) :
+    einstellung101 true .ja k z t d tag = abweisung101 g n u .ja k z t d tag := by
+  simp [einstellung101, abweisung101, h]
 
 end AustrianLawLean.EO.Bestellung99

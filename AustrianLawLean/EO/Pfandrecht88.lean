@@ -1,12 +1,13 @@
 import AustrianLawLean.EO.Zwangsverwaltung97
 import AustrianLawLean.EO.Rekurs65
+import AustrianLawLean.EO.Bewilligung7
 import AustrianLawLean.EO.Ediktsdatei71
 import AustrianLawLean.GBG.Eintragung
 
 /-!
 # Zwangsweise Pfandrechtsbegründung (§§ 88 bis 93 EO)
 
-Das Modul erfasst die Erste Abteilung (Zwangsweise Pfandrechtsbegründung) des Ersten Titels über die Exekution auf das unbewegliche Vermögen: die Begründung eines Pfandrechts an einer Liegenschaft, einem Liegenschaftsanteil, einem Superädifikat oder einem Baurecht auf Antrag des betreibenden Gläubigers (§ 88); die Einverleibung im öffentlichen Buch, den Verweis auf das GBG 1955 mit der Rekursfrist von 14 Tagen, die Bezeichnung als vollstreckbar und die Wirkung gegen spätere Erwerber (§ 89); die Anmerkung der Vollstreckbarkeit bei einem schon vertraglich einverleibten Pfandrecht (§ 90); beim Superädifikat den Erwerb durch pfandweise Beschreibung für eine ziffernmäßig bestimmte Geldsumme (§ 91), den Besitz des Verpflichteten (§ 92) und die Durchführung der Beschreibung (§ 93). Die Gegenstände und Lasten kommen aus `EO.Zwangsverwaltung97`, der Anstoß aus `Antraege50.bewilligungAuf54`, die Art der Eintragung aus `GBG.Eintragung`, der Rang aus `GBG.Rangordnung`, die Rekursfrist aus `ZPO.Bevollmaechtigte34.tagesfristEnde` (wie `Rekurs65.rekursfristEnde65`) und die öffentliche Bekanntmachung aus `Ediktsdatei71.bekanntmachung71`.
+Das Modul erfasst die Erste Abteilung (Zwangsweise Pfandrechtsbegründung) des Ersten Titels über die Exekution auf das unbewegliche Vermögen: die Begründung eines Pfandrechts an einer Liegenschaft, einem Liegenschaftsanteil, einem Superädifikat oder einem Baurecht auf Antrag des betreibenden Gläubigers (§ 88); die Einverleibung im öffentlichen Buch, den Verweis auf das GBG 1955 mit der Rekursfrist von 14 Tagen, die Bezeichnung als vollstreckbar und die Wirkung gegen spätere Erwerber (§ 89); die Anmerkung der Vollstreckbarkeit bei einem schon vertraglich einverleibten Pfandrecht (§ 90); beim Superädifikat den Erwerb durch pfandweise Beschreibung für eine ziffernmäßig bestimmte Geldsumme (§ 91), den Besitz des Verpflichteten (§ 92) und die Durchführung der Beschreibung (§ 93). Die Gegenstände und Lasten kommen aus `EO.Zwangsverwaltung97`, der Anstoß aus `Antraege50.bewilligungAuf54`, die Art der Eintragung aus `GBG.Eintragung`, der Rang aus `GBG.Rangordnung`, das Ende der Rekursfrist als offener Rahmen aus `Bewilligung7.rahmen7` (zwischen dem rechnerischen Ende und der Verschiebung nach § 126 Abs 2 ZPO), die Rechtzeitigkeit aus `ZPO.Rekursverfahren521.rechtzeitigNachFrist` mit `ZPO.Fristberechnung125.notfristEndeTag` und die öffentliche Bekanntmachung aus `Ediktsdatei71.bekanntmachung71`.
 
 Fassung: RIS, geltende Fassung vom 20. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 88 (`NOR40233595`), § 89 (`NOR40233596`), § 90 (`NOR40233597`), § 91 (`NOR40233598`), § 92 (`NOR40233599`), § 93 (`NOR40233600`).
 
@@ -34,6 +35,9 @@ Zitate:
   * § 93 Abs 3 Satz 2: „Wird dabei eine das Eigentumsrecht des Verpflichteten begründende oder beweisende Urkunde vorgefunden, so ist die Pfändung auf dieser Urkunde anzumerken.“
   * § 93 Abs 4: „Von der durchgeführten pfandweisen Beschreibung hat das Exekutionsgericht den betreibenden Gläubiger und den Verpflichteten zu verständigen; sie ist auch öffentlich bekanntzumachen.“
 * **Verweisziel § 123 Abs 1 GBG** (Gesetzesnummer `10001941`, `NOR12025638`, zum Vergleich der Rekursfrist): „Die Rekursfrist beträgt bei Zustellungen im Inland 30 Tage, bei Zustellungen im europäischen Ausland, mit Ausnahme von Island und den Färöern, 60 Tage, bei Zustellungen im außereuropäischen Auslande sowie in Island und den Färöern 90 Tage (§ 81).“
+* **Verweisziel § 81 GBG** (Gesetzesnummer `10001941`, `NOR40047036`):
+  * § 81 Abs 1: „Die nicht auf einen Kalendertag festgesetzten Fristen beginnen mit dem Tag nach der Zustellung.“
+  * § 81 Abs 2: „Bei ihrer Berechnung dürfen die Tage, während deren sich eine bei dem Grundbuchsgericht zu überreichende Schrift auf der Post befindet, nicht abgerechnet werden.“
 * **Verweisziel § 75 Abs 2 GBG** (Gesetzesnummer `10001941`, `NOR40047035`): „Das Grundbuchsgericht entscheidet in Angelegenheiten nach diesem Bundesgesetz im Verfahren außer Streitsachen. Die Vorschriften über das Verfahren außer Streitsachen sind, soweit in diesem Gesetz nichts anderes bestimmt wird, ergänzend heranzuziehen.“
 * **Verweisziel § 23 Abs 1 AußStrG** (Gesetzesnummer `20003047`, `NOR40124990`): „Die Bestimmungen der Zivilprozessordnung über die Fristen, ausgenommen § 222 ZPO, sind sinngemäß anzuwenden.“
 
@@ -61,7 +65,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 88 (41 Treffer; nur die ers
 * § 89, OGH **RS0000060** (`ECLI:AT:OGH0002:1975:RS0000060`, 4Ob599/75; 1975-11-04): »a) Wurde die Anmerkung der Rechtfertigung der Vormerkung bewilligt und im Lastenblatt vollzogen, ist das bisher nur vorgemerkte, also bedingte Pfandrecht im Sinne des § 41 GBG zu einem unbedingten geworden und gleichzeitig die Exekution zur Sicherstellung nach Maßgabe des vollstreckbaren Rückstandsausweises von selbst in eine Befriedigungsexekution übergegangen.« Einordnung: Vormerkung und Sicherstellung; nicht modelliert. Der Rechtssatz hat einen weiteren Teil b) (Fortsetzung durch Antrag auf Verwertung), hier nicht zitiert.
 * § 89, OGH **RS0002632** (`ECLI:AT:OGH0002:1975:RS0002632`, 4Ob599/75; 1975-11-04): »Hat sich das zunächst nur vorgemerkte Pfandrecht in ein vollstreckbares Pfandrecht iS der §§ 89, 88 EO verwandelt, auf Grund dessen die betreibende Gläubigerin unmittelbar beim Exekutionsgericht die Bewilligung der Verwertung der Pfandsachen verlangen kann, fehlt einer trotzdem gegen den Erwerber der Pfandliegenschaften erhobenen Hypothekarklage das notwendige Rechtsschutzbedürfnis.« Einordnung: Hypothekarklage gegen den Erwerber; nicht modelliert (die Wirkung gegen den späteren Erwerber rechnet `wirkung89`).
 * § 89, OGH **RS0002726** (`ECLI:AT:OGH0002:1975:RS0002726`, 5Ob58/75; 1975-05-06): »Betrifft die vor Konkurseröffnung angemerkte Rangordnung eine Höchstbetragshypothek, so kann sie nach Konkurseröffnung nicht zur Einverleibung eines richterlichen Pfandrechtes auf einen bestimmten Betrag ausgenützt werden.« Einordnung: Rangordnung und Insolvenz; nicht modelliert. Der zweite Satz des Rechtssatzes ist hier nicht zitiert.
-* § 89, OGH **RS0002729** (`ECLI:AT:OGH0002:1929:RS0002729`, 1Ob114/29; 1929-02-16): »Die nachträgliche Anmerkung der Vollstreckbarkeit eines die Vollstreckbarkeitsklausel enthaltenden Notariatsaktes, auf Grund dessen im Grundbuche das Pfandrecht einverleibt worden ist, kann nur mit Zustimmung des neuen Eigentümers erfolgen.« Einordnung: Rechtssatz zur früheren Rechtslage (1929; nach dem Inhalt heute § 90); siehe Spannungen, `anmerkung90`.
+* § 89, OGH **RS0002729** (`ECLI:AT:OGH0002:1929:RS0002729`, 1Ob114/29; 1929-02-16): »Die nachträgliche Anmerkung der Vollstreckbarkeit eines die Vollstreckbarkeitsklausel enthaltenden Notariatsaktes, auf Grund dessen im Grundbuche das Pfandrecht einverleibt worden ist, kann nur mit Zustimmung des neuen Eigentümers erfolgen.« Einordnung: **Folgerung:** Rechtssatz zur früheren Rechtslage (aus dem Jahr der Entscheidung 1929 und dem Inhalt gefolgert, die Fassungsgeschichte ist nicht gelesen; nach dem Inhalt heute § 90); siehe Spannungen, `anmerkung90`.
 * § 91, OGH **RS0005604** (`ECLI:AT:OGH0002:1984:RS0005604`, 4Ob313/84; 4Ob53/88; 1988-07-12): »Der Gegner der gefährdeten Partei erkennt mit dem Erlag des Befreiungsbetrages keineswegs die Zulässigkeit und die Berechtigung der EV an sich an; es bleibt ihm vielmehr auch nach einem iSd § 399 Abs 1 Z 3 EO ergangenen "Aufhebungs" -Beschluß des Gerichtes unbenommen, gegen die Bewilligung der EV - sofern die Frist dazu noch offen ist - Rekurs zu erheben.« Einordnung: Einstweilige Verfügung; nicht einschlägig.
 * § 92, OGH **RS0002732** (`ECLI:AT:OGH0002:1955:RS0002732`, 1Ob986/54; 1955-01-26): »Das Verfügungsrecht des Eigentümers besteht auch bei exekutiven Pfandrechten.« Einordnung: Verfügung des Eigentümers über das Pfandobjekt; nicht modelliert.
 * § 93, OGH **RS0110417** (`ECLI:AT:OGH0002:1998:RS0110417`, 3Ob178/98t; 1998-07-15): »Ist die Zustellung eines Versäumungsurteiles, gegen das Widerspruch erhoben wurde, der Aktenlage nach erfolgt, so wäre die Unwirksamkeit der Zustellung wegen mangelnder Prozeßfähigkeit des Beklagten vom Exekutionsgricht (= Titelgericht) bei der Beschlußfassung über den Exekutionsantrag nur bei Offenkundigkeit, nicht aber schon bei bloßen Bedenken gegen die mangelnde Prozeßfähigkeit zu berücksichtigen. Der Verpflichtete ist auf einen Einstellungsantrag zu verweisen.« Einordnung: Prüfung der Vollstreckbarkeit; nicht einschlägig.
@@ -86,21 +90,21 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 88 (41 Treffer; nur die ers
 
 **Rechtsprechung:** OGH RS0002729, 1 Ob 114/29, 16. 2. 1929: »Die nachträgliche Anmerkung der Vollstreckbarkeit eines die Vollstreckbarkeitsklausel enthaltenden Notariatsaktes, auf Grund dessen im Grundbuche das Pfandrecht einverleibt worden ist, kann nur mit Zustimmung des neuen Eigentümers erfolgen.«
 
-**Modell:** Der Rechtssatz erging 1929 zur damaligen Rechtslage und ist keine gleichrangige Sicht. `anmerkung90` folgt dem Wortlaut; wo der Rechtssatz greifen könnte (neuer Eigentümer ohne feststehende Zustimmung), ist eine nach dem Wortlaut bestehende Pflicht `offen`. `anmerkung90_beispiele` zeigt den Unterschied.
+**Modell:** Der Rechtssatz erging 1929; dass er die damalige, nicht die heutige Rechtslage betrifft, ist eine **Folgerung** aus dem Jahr und dem Inhalt (die Fassungsgeschichte ist nicht gelesen). Er ist darum keine gleichrangige Sicht. `anmerkung90` folgt dem Wortlaut; wo der Rechtssatz greifen könnte (neuer Eigentümer ohne feststehende Zustimmung), ist eine nach dem Wortlaut bestehende Pflicht `offen`. `anmerkung90_beispiele` zeigt den Unterschied.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **Baurecht in § 89 Abs 3 Satz 2:** Die Wirkung gegen spätere Erwerber nennt Liegenschaft und Liegenschaftsanteil; für das Baurecht ergibt sie sich erst über § 96 (`EO.Weiterer94`). `wirkung89` gibt für das Baurecht ‚nicht geregelt‘.
 * **‚vorausgehenden Bestellung‘ (§ 90):** Eine Bestellung am Tag des Eintritts der Vollstreckbarkeit kann vorausgehen oder nicht; die Uhrzeit ist keine Eingabe: `offen`.
-* **Fristende (§ 89 Abs 2):** Der Text entscheidet die Verschiebung, ein offener Rahmen nach `Bewilligung7.rahmen7` ist nicht nötig: § 89 Abs 2 verweist für Bewilligung und Vollzug auf das GBG, § 75 Abs 2 GBG auf das Verfahren außer Streitsachen, und § 23 Abs 1 AußStrG wendet die Fristbestimmungen der ZPO ‚ausgenommen § 222 ZPO‘ sinngemäß an. Das Ende rückt darum nach § 126 Abs 2 ZPO vom Samstag, Sonntag, Feiertag oder Karfreitag auf den nächsten Werktag; eine Hemmung nach § 222 ZPO gibt es nicht. Über § 78 EO ergäbe sich dasselbe. Ob Bestimmungen des GBG über den Fristlauf (etwa zur Zustellung im Ausland) etwas anderes bestimmen, ist nur für § 123 Abs 1 GBG gelesen, und diesen verdrängt die Maßgabe der 14 Tage.
+* **Fristende (§ 89 Abs 2):** § 89 Abs 2 verweist für Bewilligung und Vollzug auf das GBG. Das GBG regelt Fristen selbst in § 81 (Beginn mit dem Tag nach der Zustellung, Tage auf der Post zählen nicht, keine Erstreckung) und § 82 (keine Wiedereinsetzung), zum Ende an einem Samstag, Sonntag oder Feiertag aber nichts. Das Verfahren außer Streitsachen gilt nach § 75 Abs 2 GBG nur ergänzend, ‚soweit in diesem Gesetz nichts anderes bestimmt wird‘; über § 23 Abs 1 AußStrG führte es zu § 126 Abs 2 ZPO (Verschiebung auf den nächsten Werktag, keine Hemmung nach § 222 ZPO). Ob §§ 81 und 82 GBG die Fristen abschließend regeln, sagt der Text nicht. `rekursfristEnde89` führt das Ende darum als offenen Rahmen (`Bewilligung7.rahmen7` zwischen keiner Verschiebung und § 126 Abs 2 ZPO). Das rechnerische Ende folgt in beiden Lesarten aus § 81 Abs 1 GBG. Die Tage auf der Post (§ 81 Abs 2 GBG) sind keine Eingabe: Der Tag der Einbringung ist bei Postaufgabe der Tag der Übergabe an die Post. Ob § 82 GBG auch die Frist des § 89 Abs 2 erfasst, die in der EO bestimmt ist, bleibt ungeprüft; Wiedereinsetzung ist nicht modelliert.
 * **Antrag auf Beigebung eines Rechtsanwalts (§ 89 Abs 2):** Im Exekutionsverfahren verschiebt ein rechtzeitiger Antrag den Beginn der Rekursfrist (§ 464 Abs 3 ZPO über § 521 Abs 3 ZPO und § 78 EO, `Rekurs65.rekursRechtzeitig65`). Ob das im Grundbuchsverfahren über § 23 Abs 1 AußStrG ebenso gilt (§ 464 Abs 3 ZPO ist keine Bestimmung des Abschnitts über die Fristen), ist nicht gelesen: Wo der Antrag das Ergebnis ändert, ist es `offen`.
 
 ## Befunde
 
 * **Bewilligung und Lasten (`bewilligung88_beispiele`, `last88_und_97`, `bewilligung88_wie_97`):** Ohne Last und ohne die Voraussetzung des § 97 Abs 4 rechnen die zwangsweise Pfandrechtsbegründung und die Zwangsverwaltung für alle Eingaben gleich; bei einem Veräußerungs- und Belastungsverbot ist nach der Rechtsprechung die Pfandrechtsbegründung ausgeschlossen (LG Eisenstadt, zweite Instanz), die Zwangsverwaltung nicht (OGH).
 * **Abgleich mit `GBG.Eintragung` (`eintragung89_unbedingt`):** Die Pfandrechtsbegründung ist genau bei den Objekten im öffentlichen Buch eine Einverleibung und wirkt dann als unbedingter Erwerb (§ 8 Z 1 GBG); beim Superädifikat wird das Pfandrecht durch pfandweise Beschreibung erworben (für alle Gegenstände).
-* **Abgleich mit `Rekurs65` (`rekursfrist89_wie_65`, `rekursfrist89_beispiele`, `rechtzeitig89_gegen_65`):** Das Fristende des § 89 Abs 2 ist für alle Zustelltage dasselbe wie das der allgemeinen Rekursfrist der EO (`Rekurs65.rekursfristEnde65`, 14 Tage). Ohne Antrag auf Beigebung eines Rechtsanwalts rechnet auch die Rechtzeitigkeit für alle Eingaben gleich; mit einem Antrag weicht sie ab: Rekurs am 20. 12. nach Zustellung am 24. 11. und rechtzeitigem Antrag mit Beigebung ist nach § 65 rechtzeitig, nach § 89 Abs 2 `offen`. Ohne die Maßgabe gälten die 30 Tage des § 123 Abs 1 GBG. Zustellung am 24. 11. 2026: das Ende fällt auf den Feiertag 8. 12. und rückt auf den 9. 12.
-* **Abgleich mit `EO.Zwangsverwaltung97` (`wirkung89_wie_98`, `wirkung89_beispiele`):** Die Wirkung der Einverleibung gegen spätere Erwerber einer Liegenschaft rechnet für alle Ränge wie die Wirkung der Anmerkung der Zwangsverwaltung (§ 98 Abs 2).
+* **Abweichung von `Rekurs65` (`rekursfrist89_gegen_65`, `rekursfrist89_beispiele`, `rechtzeitig89_gegen_65`):** Das späteste Ende des Rahmens nach § 89 Abs 2 ist für alle Zustelltage das Ende der allgemeinen Rekursfrist der EO (`Rekurs65.rekursfristEnde65`, 14 Tage). Fällt das rechnerische Ende auf einen freien Tag, ist das Ende nach § 89 Abs 2 aber offen: Zustellung am 24. 11. 2026, rechnerisches Ende am Feiertag 8. 12.; ein Rekurs am 9. 12. ist nach § 65 rechtzeitig, nach § 89 Abs 2 `offen`. Mit einem Antrag auf Beigebung eines Rechtsanwalts weicht auch ein späterer Rekurs ab: Rekurs am 20. 12. nach Antrag und Beigebung ist nach § 65 rechtzeitig, nach § 89 Abs 2 `offen`. Ohne die Maßgabe gälten die 30 Tage des § 123 Abs 1 GBG.
+* **Abweichung von `EO.Zwangsverwaltung97` (`wirkung89_gegen_98`, `wirkung89_beispiele`):** Bei Liegenschaft und Superädifikat rechnet die Wirkung der Einverleibung gegen spätere Erwerber für alle Ränge wie die Wirkung der Anmerkung der Zwangsverwaltung (§ 98 Abs 2). Beim Anteil weichen sie ab: § 89 Abs 3 Satz 2 nennt ihn (`besteht`), § 98 Abs 2 nicht (`offen`). Beim Baurecht sagt § 89 Abs 3 Satz 2 nichts (das Baurecht erfasst erst § 96, `Weiterer94.wirkung96_baurecht`), § 98 Abs 2 gibt `offen`.
 * **Superädifikat (`pfaendung92_beispiele`, `bekanntmachung93_umfang`):** Ohne ziffernmäßig bestimmte Geldsumme oder ohne Besitz des Verpflichteten ist die Pfändung ausgeschlossen; die öffentliche Bekanntmachung erfolgt durch die Ediktsdatei (§ 71 Abs 1), in Zeitungen nur bei Versteigerungsedikten.
 
 **Annahmen:**
@@ -110,7 +114,9 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 88 (41 Treffer; nur die ers
 
 ## Mutationstest
 
-Nachlauf nach dem Nachauftrag (20. Dezember 2026, `tools/mutiere.py --def rekursfristEnde89 --def rekursRechtzeitig89`, `-j 1`): Das Fristende rechnet seitdem über `ZPO.Fristberechnung125.notfristEndeTag` im Rekursverfahren ohne Hemmung (§ 75 Abs 2 GBG, § 23 Abs 1 AußStrG), die Rechtzeitigkeit über `ZPO.Rekursverfahren521.rechtzeitigNachFrist` mit dem Antrag auf Beigebung eines Rechtsanwalts als Eingabe. 6 Mutanten, 4 gültig, 4 getötet, 0 überlebt, 2 ungültig. Handmutanten (Kopien unter `~/scratch/eo/tmp-Pfandrecht88/fix/`): Rechtzeitigkeit stets mit Antrag, stets ohne Antrag, Fristende mit Hemmung nach § 222 ZPO: 3 Mutanten, alle getötet (`rechtzeitig89_gegen_65`, `rekursfrist89_beispiele`, `rekursfrist89_wie_65`).
+Zweiter Nachlauf nach dem Review (20. Dezember 2026, `tools/mutiere.py --def rekursfristEnde89 --def rekursRechtzeitig89`, `-j 1`): Das Fristende ist seitdem ein offener Rahmen nach `Bewilligung7.rahmen7` (§ 81 GBG gelesen, Verschiebung nach § 126 Abs 2 ZPO offen), die Rechtzeitigkeit vergleicht die Lesart der ZPO (`ZPO.Rekursverfahren521.rechtzeitigNachFrist` mit dem Antrag) mit dem Rahmen ohne Antrag. 8 Mutanten, 5 gültig, 5 getötet, 0 überlebt, 3 ungültig (Argumente verschiedenen Typs). Die Wirkung gegen Erwerber ist seitdem über alle Gegenstände mit `Zwangsverwaltung97.wirkung98` abgeglichen (`wirkung89_gegen_98`); `wirkung89` ist unverändert.
+
+Erster Nachlauf nach dem Nachauftrag (20. Dezember 2026, `tools/mutiere.py --def rekursfristEnde89 --def rekursRechtzeitig89`, `-j 1`): Das Fristende rechnet seitdem über `ZPO.Fristberechnung125.notfristEndeTag` im Rekursverfahren ohne Hemmung (§ 75 Abs 2 GBG, § 23 Abs 1 AußStrG), die Rechtzeitigkeit über `ZPO.Rekursverfahren521.rechtzeitigNachFrist` mit dem Antrag auf Beigebung eines Rechtsanwalts als Eingabe. 6 Mutanten, 4 gültig, 4 getötet, 0 überlebt, 2 ungültig. Handmutanten (Kopien unter `~/scratch/eo/tmp-Pfandrecht88/fix/`): Rechtzeitigkeit stets mit Antrag, stets ohne Antrag, Fristende mit Hemmung nach § 222 ZPO: 3 Mutanten, alle getötet (Sätze `rechtzeitig89_gegen_65` und `rekursfrist89_beispiele` sowie der damalige Gleichheitssatz mit § 65).
 
 Erster Lauf (`tools/mutiere.py` mit `-j 1`): 62 Mutanten, 50 gültig, 44 getötet, 6 überlebt, 12 ungültig. Alle sechs Überlebenden sind gleichwertig: vertauschte Glieder des Kleene-‚und‘ in `bewilligung88` und zweimal in `anmerkung90` (kommutativ); vertauschte Argumente von `ZPO.Revisionszulaessigkeit502.kombiniere` in `pfaendung92` (symmetrisch); in `bekanntmachung93` je einer der beiden Schalter von `Ediktsdatei71.bekanntmachung71` auf wahr (die Zeitung verlangt beide). `hindernis88`, `bewilligungBeide88`, `erhebungen93` und `verstaendigung93` haben keinen gültigen Werkzeug-Mutanten; Handmutanten (Kopien unter `~/scratch/eo/tmp-Pfandrecht88/hand/`), alle getötet: in `hindernis88` ohne Gütergemeinschaft, Verbot ‚nicht geregelt‘, nur die Substitution mit vorrangigem Fruchtgenuss, Verbot nach dem Wortlaut; in `bewilligungBeide88` zweimal die Sicht Rechtsprechung; `erhebungen93` als notwendige Bedingung; in `verstaendigung93` Gläubiger oder Verpflichteter ‚nicht geregelt‘, ein anderer `besteht`; in `bekanntmachung93` beide Schalter wahr: 10 Mutanten, alle getötet (`bewilligung88_beispiele`, `last88_und_97`, `beschreibung93_beispiele`, `bekanntmachung93_umfang`).
 
@@ -123,13 +129,13 @@ Alle Stellen der §§ 88 bis 93 sind in Definitionen oder Sätzen zugeordnet; es
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 88, 89, 90, 91, 92, 93 EO, OGH RS0002729, LG Eisenstadt RES0000044 | `last88_und_97`, `bewilligung88_wie_97`, `eintragung89_unbedingt`, `rekursfrist89_wie_65`, `wirkung89_wie_98`, `anmerkung90_beispiele`
+-- Modultabelle: §§ 88, 89, 90, 91, 92, 93 EO, OGH RS0002729, LG Eisenstadt RES0000044 | `last88_und_97`, `bewilligung88_wie_97`, `eintragung89_unbedingt`, `rekursfrist89_gegen_65`, `rechtzeitig89_gegen_65`, `wirkung89_gegen_98`, `anmerkung90_beispiele`
 
 namespace AustrianLawLean.EO.Pfandrecht88
 
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender Ende argKalender)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn notwendigeBedingung kombiniere)
 open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
@@ -202,19 +208,23 @@ def rekursfristTage89 : Verfahren89 → Nat
   | .einverleibung89 => 14
   | .grundbuch123 => 30
 
-/-- **§ 89 Abs 2 mit § 75 Abs 2 GBG und § 23 Abs 1 AußStrG (Fristende):** Die Rekursfrist endet `rekursfristTage89` Tage nach der Zustellung (der Zustelltag zählt nicht). Die Fristbestimmungen der ZPO gelten sinngemäß, ohne § 222 ZPO: Ein Ende an einem Samstag, Sonntag, Feiertag oder Karfreitag rückt nach § 126 Abs 2 ZPO auf den nächsten Werktag, eine Hemmung gibt es nicht (`ZPO.Fristberechnung125.notfristEndeTag` im Rekursverfahren ohne Hemmung; siehe Wortlautfragen).
+/-- **§ 89 Abs 2 mit § 81 Abs 1 GBG (Fristende):** Die Rekursfrist beginnt mit dem Tag nach der Zustellung; ihr rechnerisches Ende liegt `rekursfristTage89` Tage nach der Zustellung. Ob ein Ende an einem Samstag, Sonntag, Feiertag oder Karfreitag nach § 126 Abs 2 ZPO (über § 75 Abs 2 GBG und § 23 Abs 1 AußStrG) auf den nächsten Werktag rückt oder ob §§ 81 und 82 GBG die Fristen abschließend regeln, ist offen (siehe Wortlautfragen): offener Rahmen nach `Bewilligung7.rahmen7` vom rechnerischen Ende bis zur Verschiebung, ohne Hemmung.
     * @key 10001700/p89/abs2 -/
-def rekursfristEnde89 (v : Verfahren89) (k : Fristkalender) (zustellung : KalenderTag) : Tag :=
-  ZPO.Fristberechnung125.notfristEndeTag k .rekurs ZPO.Fristberechnung125.Notfristlage.ohneHemmung zustellung.val.toTag (rekursfristTage89 v)
+def rekursfristEnde89 (v : Verfahren89) (k : Fristkalender) (zustellung : KalenderTag) : Ende :=
+  Bewilligung7.rahmen7 .keine .zpo126 k (zustellung.val.toTag + rekursfristTage89 v)
 
-/-- **§ 89 Abs 2 mit § 23 Abs 1 AußStrG:** Ist der am Tag der Einbringung eingebrachte Rekurs gegen Bewilligung oder Vollzug der Einverleibung rechtzeitig? Gerechnet über `ZPO.Rekursverfahren521.rechtzeitigNachFrist` mit 14 Tagen im Rekursverfahren ohne Hemmung nach § 222 ZPO: vom Tag der Zustellung bis zum Fristende `besteht`, danach `ausgeschlossen`, vor der Zustellung ‚nicht geregelt‘. Der Antrag auf Beigebung eines Rechtsanwalts ist Eingabe; ob er im Grundbuchsverfahren den Beginn verschiebt wie nach § 464 Abs 3 ZPO, ist nicht gelesen (siehe Wortlautfragen): Rechnen beide Lesarten (mit der Verschiebung und ohne Antrag) gleich, dieser Ausgang, sonst `offen`.
+/-- **§ 89 Abs 2:** Ist der am Tag der Einbringung eingebrachte Rekurs gegen Bewilligung oder Vollzug der Einverleibung rechtzeitig? Zwei äußere Lesarten (siehe Wortlautfragen): Nach den Fristbestimmungen der ZPO (über § 23 Abs 1 AußStrG) rechnet `ZPO.Rekursverfahren521.rechtzeitigNachFrist` mit 14 Tagen im Rekursverfahren ohne Hemmung, mit Verschiebung nach § 126 Abs 2 ZPO und mit dem Antrag auf Beigebung eines Rechtsanwalts als Eingabe (§ 464 Abs 3 ZPO verschiebt den Beginn). Nach dem GBG allein zählt das Ende des Rahmens `rekursfristEnde89` ohne den Antrag (`Ende.rechtzeitig`). Stimmen beide überein, dieser Ausgang (die Lesarten dazwischen liegen zwischen ihnen); sonst `offen`. Vor der Zustellung ‚nicht geregelt‘.
     * @key 10001700/p89/abs2 -/
 def rekursRechtzeitig89 (k : Fristkalender) (zustellung einbringung : KalenderTag) (a : Antrag464) : Ausgang :=
-  let mitAntrag := ZPO.Rekursverfahren521.rechtzeitigNachFrist k .rekurs ZPO.Fristberechnung125.Notfristlage.ohneHemmung
+  let nachZPO := ZPO.Rekursverfahren521.rechtzeitigNachFrist k .rekurs ZPO.Fristberechnung125.Notfristlage.ohneHemmung
     (rekursfristTage89 .einverleibung89) zustellung.val.toTag einbringung.val.toTag a
-  let ohneAntrag := ZPO.Rekursverfahren521.rechtzeitigNachFrist k .rekurs ZPO.Fristberechnung125.Notfristlage.ohneHemmung
-    (rekursfristTage89 .einverleibung89) zustellung.val.toTag einbringung.val.toTag .keiner
-  if mitAntrag = ohneAntrag then mitAntrag else .offen
+  let nachGBG : Ausgang :=
+    if einbringung.val.toTag < zustellung.val.toTag then .nichtGeregelt
+    else match (rekursfristEnde89 .einverleibung89 k zustellung).rechtzeitig einbringung.val.toTag with
+      | .ja => .besteht
+      | .nein => .ausgeschlossen
+      | .offen => .offen
+  if nachZPO = nachGBG then nachZPO else .offen
 
 /-! ## Bezeichnung und Wirkung (§ 89 Abs 3) -/
 
@@ -232,7 +242,7 @@ def wirkung89 (g : Gegenstand97) (rangPfandrecht : Nat) (rangordnung : Option GB
 
 /-! ## Anmerkung der Vollstreckbarkeit (§ 90) -/
 
-/-- **§ 90:** Ist die bücherliche Anmerkung der Vollstreckbarkeit zu bewilligen? Voraussetzungen: ein Pfandrecht ist für die Forderung einverleibt (Wertung; beim Höchstbetragspfandrecht gehört dazu, dass die Forderung dem gesicherten Rechtsverhältnis entspringt, OGH RS0000441, **Folgerung**), und die Bestellung ging dem Eintritt der Vollstreckbarkeit voraus (Tage; am selben Tag `offen`, danach sagt § 90 nichts). Dann auf Antrag des betreibenden Gläubigers ‚zu bewilligen‘ (`besteht`; der Anstoß nach `Antraege50.bewilligungAuf54`). OGH RS0002729 (1929, frühere Rechtslage) verlangt nach einem Eigentümerwechsel die Zustimmung des neuen Eigentümers; er ist keine gleichrangige Sicht: Wo er greifen könnte (Eigentümer gewechselt, Zustimmung nicht feststehend), wird ein `besteht` zu `offen`.
+/-- **§ 90:** Ist die bücherliche Anmerkung der Vollstreckbarkeit zu bewilligen? Voraussetzungen: ein Pfandrecht ist für die Forderung einverleibt (Wertung; beim Höchstbetragspfandrecht gehört dazu, dass die Forderung dem gesicherten Rechtsverhältnis entspringt, OGH RS0000441, **Folgerung**), und die Bestellung ging dem Eintritt der Vollstreckbarkeit voraus (Tage; am selben Tag `offen`, danach sagt § 90 nichts). Dann auf Antrag des betreibenden Gläubigers ‚zu bewilligen‘ (`besteht`; der Anstoß nach `Antraege50.bewilligungAuf54`). OGH RS0002729 (1929; frühere Rechtslage als Folgerung, siehe Spannungen) verlangt nach einem Eigentümerwechsel die Zustimmung des neuen Eigentümers; er ist keine gleichrangige Sicht: Wo er greifen könnte (Eigentümer gewechselt, Zustimmung nicht feststehend), wird ein `besteht` zu `offen`.
     * @key 10001700/p90/t1 -/
 def anmerkung90 (a : Anstoss54) (pfandrechtFuerDieForderung : Wertung) (bestellung vollstreckbarkeit : KalenderTag) (eigentuemerGewechselt : Bool)
     (zustimmungNeuerEigentuemer : Wertung) : Ausgang :=
@@ -374,45 +384,72 @@ theorem eintragung89_unbedingt (g : Gegenstand97) :
     (begruendung89 g = .pfandweiseBeschreibung ↔ g = .superaedifikat) := by
   cases g <;> simp [eintragungsart89, begruendung89, buecherlich97, GBG.Eintragung.wirkung]
 
-/-- **Abgleich mit `Rekurs65` (§ 89 Abs 2 und § 65, für alle Zustelltage):** Die Rekursfrist für Bewilligung und Vollzug der Einverleibung endet wie die allgemeine Rekursfrist der EO nach dem Wortlaut (14 Tage nach § 521 ZPO). -/
-theorem rekursfrist89_wie_65 (k : Fristkalender) (z : KalenderTag) :
-    rekursfristEnde89 .einverleibung89 k z = Rekurs65.rekursfristEnde65 .wortlaut k .anderer z := rfl
+/-- **Abweichung von `Rekurs65` (§ 89 Abs 2 und § 65, für alle Zustelltage):** Das späteste Ende des Rahmens ist das Ende der allgemeinen Rekursfrist der EO nach dem Wortlaut (14 Tage, § 126 Abs 2 ZPO, mit dem Karfreitag nach § 126 Abs 2 ZPO als freiem Tag). Das früheste ist das rechnerische Ende. -/
+theorem rekursfrist89_gegen_65 (k : Fristkalender) (z : KalenderTag) :
+    (rekursfristEnde89 .einverleibung89 k z).frueh = z.val.toTag + 14 ∧
+    (rekursfristEnde89 .einverleibung89 k z).spaet = Rekurs65.rekursfristEnde65 .wortlaut k .anderer z := by
+  open AustrianLawLean.Grundlagen.Fristende in
+  have hfest : ∀ (r : Regel) (t : Tag), (∀ kf, r.verschiebe k kf t = r.verschiebe k false t) →
+      r.ende k t = .am (r.verschiebe k false t) := by
+    intro r t h
+    rcases hk : k.karfreitagNotifiziert
+    · rw [ende_ja r k t hk, h]
+    · rw [ende_nein r k t hk]
+    · rw [ende_offen r k t hk, h true]; simp [Ende.aus]
+  have hkeine : ∀ kf t, Regel.keine.verschiebe k kf t = t := fun kf t => verschiebeP_werktag_bleibt _ _ _ rfl
+  have hzpo : ∀ kf, Regel.zpo126.verschiebe k kf (z.val.toTag + 14) = Regel.zpo126.verschiebe k false (z.val.toTag + 14) := by
+    intro kf; cases kf <;> rfl
+  have hge := verschiebe_nie_frueher Regel.zpo126 k false (z.val.toTag + 14)
+  simp only [rekursfristEnde89, rekursfristTage89, Bewilligung7.rahmen7]
+  rw [hfest .keine _ (fun kf => by rw [hkeine, hkeine]), hfest .zpo126 _ hzpo, hkeine]
+  refine ⟨by rw [aus_frueh]; exact Nat.min_eq_left hge, ?_⟩
+  rw [aus_spaet]
+  simp only [Ende.spaet]
+  rw [Nat.max_eq_right hge]
+  simp [Rekurs65.rekursfristEnde65, Rekurs65.rekursfristTage65, ZPO.Rekursverfahren521.rekursfristTage,
+    ZPO.Bevollmaechtigte34.tagesfristEnde]
 
-/-- **§ 89 Abs 2, Fristende am Feiertag:** Zustellung am 24. 11. 2026: die 14 Tage enden rechnerisch am Feiertag 8. 12. und rücken auf den 9. 12.; Rekurs am 9. 12. rechtzeitig, am 10. 12. nicht; vor der Zustellung ‚nicht geregelt‘; am Tag der Zustellung rechtzeitig. Ohne die Maßgabe (30 Tage, § 123 Abs 1 GBG) endete die Frist am Donnerstag, 24. 12. (nach § 126 Abs 2 ZPO kein Grund zur Verschiebung). -/
+/-- **§ 89 Abs 2, Fristende am Feiertag:** Zustellung am 24. 11. 2026: die 14 Tage enden rechnerisch am Feiertag 8. 12.; ob sie auf den 9. 12. rücken, ist offen. Rekurs am 8. 12. rechtzeitig, am 9. 12. `offen`, am 10. 12. nicht; vor der Zustellung ‚nicht geregelt‘; am Tag der Zustellung rechtzeitig. Ohne die Maßgabe (30 Tage, § 123 Abs 1 GBG) endete die Frist am Donnerstag, 24. 12. (kein freier Tag nach § 126 Abs 2 ZPO, beide Lesarten gleich). -/
 theorem rekursfrist89_beispiele :
-    rekursfristEnde89 .einverleibung89 (argKalender .offen) (kt 2026 11 24) = tagNr 2026 12 9 ∧
-    rekursRechtzeitig89 (argKalender .offen) (kt 2026 11 24) (kt 2026 12 9) .keiner = .besteht ∧
+    rekursfristEnde89 .einverleibung89 (argKalender .offen) (kt 2026 11 24) = .offen (tagNr 2026 12 8) (tagNr 2026 12 9) ∧
+    rekursRechtzeitig89 (argKalender .offen) (kt 2026 11 24) (kt 2026 12 8) .keiner = .besteht ∧
+    rekursRechtzeitig89 (argKalender .offen) (kt 2026 11 24) (kt 2026 12 9) .keiner = .offen ∧
     rekursRechtzeitig89 (argKalender .offen) (kt 2026 11 24) (kt 2026 12 10) .keiner = .ausgeschlossen ∧
     rekursRechtzeitig89 (argKalender .offen) (kt 2026 11 24) (kt 2026 11 23) .keiner = .nichtGeregelt ∧
     rekursRechtzeitig89 (argKalender .offen) (kt 2026 11 24) (kt 2026 11 24) .keiner = .besteht ∧
-    rekursfristEnde89 .grundbuch123 (argKalender .offen) (kt 2026 11 24) = tagNr 2026 12 24 := by decide +kernel
+    rekursfristEnde89 .grundbuch123 (argKalender .offen) (kt 2026 11 24) = .am (tagNr 2026 12 24) := by decide +kernel
 
-/-- **Abweichung von `Rekurs65` (§ 89 Abs 2 und § 65):** Ohne Antrag auf Beigebung eines Rechtsanwalts rechnet die Rechtzeitigkeit für alle Eingaben wie die allgemeine Rekursfrist der EO. Mit Antrag weicht sie ab: Zustellung am 24. 11. 2026, Antrag am 1. 12., Bescheid und Zustellung an den Anwalt am 10. und 11. 12., Rekurs am 20. 12.: nach § 65 rechtzeitig, nach § 89 Abs 2 `offen`; Rekurs am 5. 12. in beiden rechtzeitig. -/
+/-- **Abweichung von `Rekurs65` (§ 89 Abs 2 und § 65), Rechtzeitigkeit:** Zustellung am 24. 11. 2026. Ohne Antrag: Rekurs am 9. 12. nach § 65 rechtzeitig, nach § 89 Abs 2 `offen` (Ende am Feiertag); am 8. 12. in beiden rechtzeitig, am 10. 12. in beiden nicht. Mit Antrag am 1. 12., Bescheid und Zustellung an den Anwalt am 10. und 11. 12.: Rekurs am 20. 12. nach § 65 rechtzeitig, nach § 89 Abs 2 `offen`; Rekurs am 5. 12. in beiden rechtzeitig. -/
 theorem rechtzeitig89_gegen_65 :
-    (∀ k z e, rekursRechtzeitig89 k z e .keiner = Rekurs65.rekursRechtzeitig65 .wortlaut k .anderer z e .keiner) ∧
+    Rekurs65.rekursRechtzeitig65 .wortlaut (argKalender .offen) .anderer (kt 2026 11 24) (kt 2026 12 9) .keiner = .besteht ∧
+    rekursRechtzeitig89 (argKalender .offen) (kt 2026 11 24) (kt 2026 12 9) .keiner = .offen ∧
+    Rekurs65.rekursRechtzeitig65 .wortlaut (argKalender .offen) .anderer (kt 2026 11 24) (kt 2026 12 8) .keiner = .besteht ∧
+    Rekurs65.rekursRechtzeitig65 .wortlaut (argKalender .offen) .anderer (kt 2026 11 24) (kt 2026 12 10) .keiner = .ausgeschlossen ∧
     Rekurs65.rekursRechtzeitig65 .wortlaut (argKalender .offen) .anderer (kt 2026 11 24) (kt 2026 12 20)
       (.gestelltBeigegeben (tagNr 2026 12 1) (tagNr 2026 12 10) (tagNr 2026 12 11)) = .besteht ∧
     rekursRechtzeitig89 (argKalender .offen) (kt 2026 11 24) (kt 2026 12 20)
       (.gestelltBeigegeben (tagNr 2026 12 1) (tagNr 2026 12 10) (tagNr 2026 12 11)) = .offen ∧
     rekursRechtzeitig89 (argKalender .offen) (kt 2026 11 24) (kt 2026 12 5)
-      (.gestelltBeigegeben (tagNr 2026 12 1) (tagNr 2026 12 10) (tagNr 2026 12 11)) = .besteht := by
-  refine ⟨fun k z e => ?_, by decide +kernel⟩
-  simp [rekursRechtzeitig89, Rekurs65.rekursRechtzeitig65, Rekurs65.rekursfristTage65, rekursfristTage89,
-    ZPO.Rekursverfahren521.rekursfristTage]
+      (.gestelltBeigegeben (tagNr 2026 12 1) (tagNr 2026 12 10) (tagNr 2026 12 11)) = .besteht := by decide +kernel
 
-/-- **§ 89 Abs 2, Samstag:** Zustellung am 14. 11. 2026: die 14 Tage enden rechnerisch am Samstag, 28. 11., und rücken auf Montag, 30. 11. -/
+/-- **§ 89 Abs 2, Samstag:** Zustellung am 14. 11. 2026: die 14 Tage enden rechnerisch am Samstag, 28. 11.; ob sie auf Montag, 30. 11., rücken, ist offen. -/
 theorem rekursfrist89_samstag :
-    rekursfristEnde89 .einverleibung89 (argKalender .offen) (kt 2026 11 14) = tagNr 2026 11 30 := by decide +kernel
+    rekursfristEnde89 .einverleibung89 (argKalender .offen) (kt 2026 11 14) = .offen (tagNr 2026 11 28) (tagNr 2026 11 30) := by decide +kernel
 
 /-- **§ 89 Abs 3 Satz 1:** Bei der Einverleibung als vollstreckbar zu bezeichnen; beim Superädifikat sagt § 89 nichts. -/
 theorem bezeichnung89_beispiele :
     bezeichnung89 .liegenschaft = .besteht ∧ bezeichnung89 .baurecht = .besteht ∧
     bezeichnung89 .superaedifikat = .nichtGeregelt := by decide
 
-/-- **Abgleich mit `EO.Zwangsverwaltung97` (§ 89 Abs 3 Satz 2 und § 98 Abs 2, für alle Ränge):** Bei einer Liegenschaft wirkt die Einverleibung des Pfandrechts gegen den Erwerber genau so wie die angemerkte Zwangsverwaltung mit demselben Rang. -/
-theorem wirkung89_wie_98 (r : Nat) (ro : Option GBG.Rangordnung.Anmerkung) (x : Nat) (b : KalenderTag) (z : Option KalenderTag) :
-    wirkung89 .liegenschaft r ro x = Zwangsverwaltung97.wirkung98 ⟨.liegenschaft, b, z, some r⟩ ro x := by
-  simp [wirkung89, Zwangsverwaltung97.wirkung98, buecherlich97]
+/-- **Abweichung von `EO.Zwangsverwaltung97` (§ 89 Abs 3 Satz 2 und § 98 Abs 2, für alle Gegenstände und Ränge):** Bei Liegenschaft und Superädifikat wirken die Einverleibung des Pfandrechts und die angemerkte Zwangsverwaltung mit demselben Rang gegen den Erwerber gleich. Beim Anteil nennt § 89 Abs 3 Satz 2 die Wirkung, § 98 Abs 2 nicht: wo das Pfandrecht wirkt, ist die Zwangsverwaltung `offen`. Beim Baurecht sagt § 89 Abs 3 Satz 2 nichts; die Zwangsverwaltung ist dort `offen`, wo sie bei einer Liegenschaft wirkte. -/
+theorem wirkung89_gegen_98 (g : Gegenstand97) (r : Nat) (ro : Option GBG.Rangordnung.Anmerkung) (x : Nat) (b : KalenderTag)
+    (z : Option KalenderTag) :
+    ((g = .liegenschaft ∨ g = .superaedifikat) → wirkung89 g r ro x = Zwangsverwaltung97.wirkung98 ⟨g, b, z, some r⟩ ro x) ∧
+    (∀ w, g = .anteil w → wirkung89 g r ro x = .besteht → Zwangsverwaltung97.wirkung98 ⟨g, b, z, some r⟩ ro x = .offen) ∧
+    (g = .baurecht → wirkung89 g r ro x = .nichtGeregelt ∧
+      (wirkung89 .liegenschaft r ro x = .besteht → Zwangsverwaltung97.wirkung98 ⟨g, b, z, some r⟩ ro x = .offen)) := by
+  cases g <;> cases h : spaetererErwerber97 r ro x <;>
+    simp [wirkung89, Zwangsverwaltung97.wirkung98, h]
 
 /-- **§ 89 Abs 3 Satz 2:** Pfandrecht mit Rang 100: Erwerber eines Anteils mit Rang 101 ist späterer Erwerber, mit 100 nicht; Rangordnung 90 bis 200 schützt die Einverleibung zum Zeitpunkt 150. Baurecht und Superädifikat: ‚nicht geregelt‘ (Baurecht über § 96). -/
 theorem wirkung89_beispiele :

@@ -215,6 +215,19 @@
       "dateien": [
         "AustrianLawLean/EO/Pfandrecht88.lean"
       ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "81",
+      "dokumentnummer": "NOR40047036",
+      "hash": "sha256:590442cc40abbcbdede5dc206aaf7afcce3512a64553afcf6ed35792ecb03e6c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Pfandrecht88.lean"
+      ]
     }
   ],
   "judikatur": [
