@@ -30,6 +30,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (keine Rechtsprechun
   (§ 108 Abs 3 BAO), sagt der Text nicht. `EStG.Jahresausgleich.antragRechtzeitig` rechnet ohne Verschiebung; `antragRechtzeitigW` führt beide Lesarten (Lesart, mit
   `Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung`): bis zum rechnerischen Ende `ja`, nach dem verschobenen `nein`, dazwischen `offen`.
   Das Beispiel ist das Jahr 2026: rechnerisches Ende am Sonntag, dem 31. Dezember 2028, verschoben auf Dienstag, den 2. Jänner 2029 (Neujahr ist ein Feiertag).
+* § 72 Abs 2 Schlussteil Satz 2: Die Anwendbarkeit des § 108 Abs 3 BAO auf diese Frist ist nicht belegt (Rechtsprechung dazu nicht gefunden: die ersten 10 VwGH-Treffer zu BAO § 108 betreffen Abs 4). Gerechnet wird mit `fristendeAvg33` als Ersatz für die Regel der BAO, die im Wortlaut übereinstimmt (Samstag, Sonntag, Feiertag, Karfreitag, 24. Dezember).
+* § 73 Abs 3 Satz 4: Der Deckel gilt nur bei Bezügen nach § 72 Abs 3 Z 1 und 2. Bei einer Summe bis 120 000 S entfiele er, und die Vorschreibung wäre der volle Unterschied; das Modell gibt dort `0` (`vorschreibung_null_ohne_summenueberschuss`, Eigenschaft der Rechenform, nicht des Textes).
 * § 72 Abs 3 Z 3 und 4 lesen wir als Alternativen zu Z 1 und 2 (`EStG.Jahresausgleich.amtswegig`); `amtswegig_ohne_summe` zeigt, dass die Summengrenze dann keine Rolle spielt.
 
 ## Befunde
@@ -41,26 +43,26 @@ Alle Aussagen gelten im Modell von `EStG.Jahresausgleich` (Eingaben als Tatsache
   Bezügen nie über dem 120 000 S übersteigenden Betrag. Die Vorschreibung `0` kommt vor, wenn die Summe die Grenze nicht übersteigt (`vorschreibung_null_ohne_summenueberschuss`); das ist
   eine Folge der Rechenform (Abzug in `Nat`) und kein Text des Gesetzes.
 * **Kürzungen (`kuerzungen_vollstaendig`, `unterschiedsbetrag_eq`):** Jede Kürzung gehört genau einer Stelle (Finanzamt oder Arbeitgeber); die Summe beider Stellen
-  ist die Summe aller Beträge. Wer kürzt, ändert den Unterschiedsbetrag nicht (Annahme: alle Kürzungen im Modell sind Beträge ganzer Schilling, die einzeln und ohne Höchstgrenze abgezogen werden).
+  ist die Summe aller Beträge. Wer kürzt, ändert den Unterschiedsbetrag nicht (Aussage über die Rechenform: gilt für jede Zuordnung in `wer`; die Zuordnung selbst steht nur in `wer_zuordnung`; alle Posten werden einzeln und ohne Höchstgrenze abgezogen).
   Mehr Kürzungen machen den Unterschiedsbetrag nie größer (`unterschiedsbetrag_antiton_kuerzung`), ein höherer Arbeitslohn nie kleiner (`unterschiedsbetrag_mono_lohn`).
-* **Siebentel (`siebentel_schranken`, `siebentel_mono`):** Das Siebentel ist abgerundet; die als einbehalten geltende Lohnsteuer ist nie mehr als 6 % davon und höchstens einen
+* **Siebentel (`siebentel_schranken`, `siebentel_mono`):** Das Siebentel ist (Lesart: der Text sagt nichts zur Rundung) abgerundet; die als einbehalten geltende Lohnsteuer ist nie mehr als 6 % davon und höchstens einen
   Schilling weniger (abgerundet).
 * **Zuständigkeit (`zustaendigkeit_arbeitgeber_gdw`, `arbeitgeber_nur_ohne_stoerung`, `unterbleibt_bei_veranlagung`, `amtswegig_vorrang_vor_antrag`):** Arbeitgeber nur ohne Störung; Veranlagung sticht
   Amts wegen und Antrag; Amts wegen sticht den Antrag. **Lesart:** Der Arbeitgeber geht der Veranlagung vor (`arbeitgeber_vor_veranlagung`; § 72 Abs 4 nennt nur Abs 2 und 3).
 * **Summengrenze (`amtswegig_mono_summe`, `amtswegig_grenze_genau`, `amtswegig_ohne_summe`, `amtswegig_mit_antrag_nur_summe`):** Z 1 und 2 hängen genau an „über 120 000 S“ (nicht „ab“); Z 3 und 4 nicht an der Summe.
-* **Fristen für jedes gültige Datum (`antragRechtzeitig_gdw_jahr`, `antragRechtzeitig_mono`, `lohnzettelFrist_gdw`, `austauschAntrag_gdw`, `belege_nie_nein`):** Der Antrag ist rechtzeitig genau dann, wenn das Jahr
-  höchstens das zweitfolgende ist; 31. Jänner und 31. März sind jeweils der letzte Tag. Ohne die Beschränkung auf gültige Daten (Tag 1 bis 31, Monat 1 bis 12) gelten die Sätze nicht.
+* **Fristen für jedes gültige Datum (`antragRechtzeitig_gdw_jahr`, `antragRechtzeitig_mono`, `lohnzettelFrist_gdw`, `austauschAntrag_gdw`, `offene_ausgaenge_nie_nein`):** Der Antrag ist rechtzeitig genau dann, wenn das Jahr
+  höchstens das zweitfolgende ist (auch Daten vor dem Kalenderjahr zählen als rechtzeitig); 31. Jänner und 31. März sind jeweils der letzte Tag **ohne Verschiebung** auf einen Werktag (die Lesart zur Verschiebung ist nur für die Antragsfrist geführt, `antragRechtzeitigW`; der 31. Jänner 2027 ist ein Sonntag). Ohne die Beschränkung auf gültige Daten (Tag 1 bis 31, Monat 1 bis 12) gelten die Sätze nicht.
 * **Keine stillen Nein (`offene_ausgaenge_nie_nein`):** Wo der Text nur eine Bedingung nennt (Belege später, Vorlage später, Aufbewahrung, Datenträgeraustausch), lautet das Ergebnis nie `nein`.
 
 **Annahmen:** Gültige Daten (Tag 1 bis 31) nur dort, wo der Satz es verlangt; kein Feiertagskalender außer im Beispiel `antragRechtzeitigW`.
 
 ## Mutationstest
 
-Nicht ausgeführt (nur Sätze über unveränderte Definitionen; die Sätze scheitern an den Zahlen 120 000, 100, 6 und 12 der Definitionen, was die Beispiele im selben Modul an beiden Seiten belegen).
+`tools/mutiere.py` nicht ausgeführt; die neuen Sätze betreffen unveränderte Definitionen. Gedanklich geprüft (Reviewbericht): Die Grenze 120 000 (`amtswegig_grenze_genau`), 6 % und 7 (`siebentel_schranken`) und die Fristen sind durch Sätze gebunden; **nicht** gebunden sind die Zuordnung in `wer` (nur durch `wer_zuordnung`, ausgewiesen als Entfaltung), die Zahl 12 in `monatsteil` und die Grenze 100 in `festsetzungUnterbleibt` (dort prüft nur das Basismodul).
 
 ## Nicht modelliert
 
-* @nicht-modelliert p72/abs3/s1/satz3: Verordnungsermächtigung des Bundesministers für Finanzen, keine Rechenregel; ebenso wie in `EStG.Jahresausgleich` nicht modelliert
+* @nicht-modelliert 10004570/p72/abs3/s1/satz3: Verordnungsermächtigung des Bundesministers für Finanzen, keine Rechenregel; ebenso wie in `EStG.Jahresausgleich` nicht modelliert
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -217,12 +219,18 @@ theorem unterschiedsbetrag_mono_lohn (lohn lohn' : Nat) (l : List (Kuerzung × N
 example : unterschiedsbetrag 1000 [(.sonderausgaben, 300)] ≤ unterschiedsbetrag 1000 [] :=
   unterschiedsbetrag_antiton_kuerzung 1000 (.sonderausgaben, 300) []
 
-/-- **Satz (Monatsteil wächst mit dem Unterschiedsbetrag):** Abrunden auf zwölftel verkleinert nie die Reihenfolge. -/
+/-- **Satz (Monatsteil wächst mit dem Unterschiedsbetrag):** Der abgerundete Zwölftel ist monoton im Unterschiedsbetrag. -/
 theorem monatsteil_mono (u u' : Nat) (h : u ≤ u') : monatsteil u ≤ monatsteil u' := by
   unfold monatsteil
   omega
 
 example : monatsteil 94500 ≤ monatsteil 100000 := monatsteil_mono 94500 100000 (by decide)
+
+/-- **Satz (Zuordnung der Kürzungen, ausgewiesen als Entfaltung von `wer`):** Das Finanzamt kürzt Werbungskosten, Sonderausgaben, außergewöhnliche Belastungen, Landarbeiterfreibetrag und Freibetrag nach § 105; der Arbeitgeber die übrigen vier (§ 73 Abs 2 Z 1 und 2). -/
+theorem wer_zuordnung :
+    wer .werbungskosten = .finanzamt ∧ wer .sonderausgaben = .finanzamt ∧ wer .aussergewoehnlicheBelastungen = .finanzamt ∧
+    wer .landarbeiterfreibetrag = .finanzamt ∧ wer .freibetrag105 = .finanzamt ∧ wer .pauschbetraege = .arbeitgeber ∧
+    wer .betraegeNach62Abs2 = .arbeitgeber ∧ wer .kirchenbeitraege = .arbeitgeber ∧ wer .berufsverbandsbeitraege = .arbeitgeber := by decide
 
 /-! ## § 73 Abs 1 Satz 3: das Siebentel -/
 
@@ -265,7 +273,7 @@ theorem zustaendigkeit_arbeitgeber_gdw (f : Fall) : zustaendigkeit f = .arbeitge
       · simp [h1, h2, h3]
       · by_cases h4 : antragsgrund f = true <;> simp [h1, h2, h3, h4]
 
-/-- **Satz (Arbeitgeber nur ohne Störung, für alle Fälle):** Ist der Arbeitgeber zuständig, wurde keine Lohnsteuerkarte mit Ordnungszahl vorgelegt, keine Freibeträge nach § 63 berücksichtigt und nach Ablauf des Kalenderjahres kein Lohnzettel ausgestellt. -/
+/-- **Satz (Arbeitgeber nur ohne Störung, für alle Fälle):** Ist der Arbeitgeber zuständig, wurde eine Lohnsteuerkarte ohne Ordnungszahl vorgelegt, keine Freibeträge nach § 63 berücksichtigt und nach Ablauf des Kalenderjahres kein Lohnzettel ausgestellt. -/
 theorem arbeitgeber_nur_ohne_stoerung (f : Fall) (h : arbeitgeberZustaendig f = true) :
     f.lohnsteuerkarteOhneOrdnungszahl = true ∧ f.freibetraegeNach63 = false ∧ f.lohnzettelNachAblaufAusgestellt = false := by
   unfold arbeitgeberZustaendig at h
@@ -291,6 +299,9 @@ theorem arbeitgeber_vor_veranlagung (f : Fall) (h : arbeitgeberZustaendig f = tr
 
 example : zustaendigkeit { einArbeitgeber with veranlagt := true } = .arbeitgeber :=
   arbeitgeber_vor_veranlagung _ (by decide)
+
+/-- Gegenlesart (Abs 4 gilt auch für Abs 1): Dann wäre bei Veranlagung `.unterbleibt`; das Modell folgt ihr nicht. -/
+example : zustaendigkeit { einArbeitgeber with veranlagt := true } ≠ .unterbleibt := by decide
 
 /-! ## § 72 Abs 3: die Summengrenze -/
 
@@ -335,7 +346,7 @@ example : ∀ f : Fall, f.antragGestellt = true → amtswegig f = true → 12000
 /-! ## Fristen und Tage: für jedes gültige Datum -/
 
 /-- **Satz (Antragsfrist, für jedes gültige Datum):** Der Antrag auf Jahresausgleich für das Kalenderjahr `kj` ist (ohne Verschiebung des Fristendes) rechtzeitig genau dann, wenn er im Jahr `kj + 2` oder früher gestellt wird: „bis zum Ende des
-    zweitfolgenden Kalenderjahres“ (§ 72 Abs 2 Schlussteil Satz 2). Gültig für Daten mit Monat höchstens 12 und Tag höchstens 31. -/
+    zweitfolgenden Kalenderjahres“ (§ 72 Abs 2 Schlussteil Satz 2). Gültig für Daten mit Monat höchstens 12 und Tag höchstens 31; Daten vor dem Kalenderjahr selbst zählen als rechtzeitig (der Satz sagt nichts über den Beginn). -/
 theorem antragRechtzeitig_gdw_jahr (kj : Nat) (d : Datum) (hm : d.monat ≤ 12) (ht : d.tag ≤ 31) :
     antragRechtzeitig kj d = true ↔ d.jahr ≤ kj + 2 := by
   unfold antragRechtzeitig antragsfristEnde Datum.le
@@ -357,7 +368,7 @@ example : antragRechtzeitig 2026 ⟨2028, 6, 1⟩ = true :=
   antragRechtzeitig_mono 2026 ⟨2028, 6, 1⟩ ⟨2028, 12, 31⟩ (by decide) (by decide)
 
 /-- **Satz (Lohnzettel bis 31. Jänner, für jedes gültige Datum):** Die Übermittlung nach § 72 Abs 3 Schlussteil Satz 1 ist rechtzeitig genau dann, wenn sie im Kalenderjahr selbst oder im Jänner des Folgejahres geschieht
-    (Monat 1 bis 12, Tag höchstens 31). -/
+    (Monat 1 bis 12, Tag höchstens 31); auch frühere Jahre zählen als rechtzeitig. Ohne Verschiebung auf einen Werktag. -/
 theorem lohnzettelFrist_gdw (kj : Nat) (d : Datum) (hm1 : 1 ≤ d.monat) (hm : d.monat ≤ 12) (ht : d.tag ≤ 31) :
     lohnzettelFristAbs3 kj d = true ↔ d.jahr ≤ kj ∨ (d.jahr = kj + 1 ∧ d.monat = 1) := by
   unfold lohnzettelFristAbs3 Datum.le
@@ -398,7 +409,7 @@ example : austauschWaehrendJahr false ≠ .ja := austauschWaehrendJahr_nie_ja fa
 
 /-! ## Lesart: Fristende der Antragsfrist an einem freien Tag -/
 
-/-- **Lesart (Fristverschiebung):** Ob der Antrag nach § 72 Abs 2 Schlussteil Satz 2 am Tag `tag` rechtzeitig ist, wenn offen ist, ob ein Fristende an einem Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember auf den nächsten Werktag
+/-- **Lesart (Fristverschiebung; die BAO-Regel wird durch `fristendeAvg33` mit gleichem Wortlaut ersetzt, ihre Anwendbarkeit auf diese Frist ist nicht belegt):** Ob der Antrag nach § 72 Abs 2 Schlussteil Satz 2 am Tag `tag` rechtzeitig ist, wenn offen ist, ob ein Fristende an einem Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember auf den nächsten Werktag
     rückt (§ 108 Abs 3 BAO, der Text des EStG sagt es nicht): bis zum rechnerischen Ende `ja`, nach dem verschobenen Ende `nein`, dazwischen `offen`. -/
 def antragRechtzeitigW (kj : Nat) (tag : Datum) : Wertung :=
   Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung (antragsfristEnde kj) tag
