@@ -54,7 +54,7 @@ Keine Spannung mit Rechtsprechung: Zu § 95 ist nichts verzeichnet; die zwei Rec
 * **Abgleich mit `EO.Pfandrecht88` (`fehlend94_wie_91`):** Eine Forderung ohne ziffernmäßig bestimmte Geldsumme ist in der Anmerkung nicht ‚im Sinn des § 91‘ bezeichnet; die weitere Pfändung ist dann nach § 91 Abs 2 ausgeschlossen.
 * **Vertragsmäßige Pfandrechte (`einschraenkung95_beispiele`, `einschraenkung95_vertrag`):** Ein ursprünglich vertragsmäßiges Pfandrecht bleibt aufrecht, auch wenn seine Vollstreckbarkeit nach § 90 angemerkt ist und die übrigen Voraussetzungen der Einschränkung erfüllt sind.
 * **Beweislast (`einschraenkung95_beweis`):** Ohne bewiesene Umstände besteht die Befugnis zur Einschränkung für keine Eingabe.
-* **§ 96 und Baurecht (`wirkung96_baurecht`):** § 89 Abs 3 Satz 2 nennt das Baurecht nicht (`wirkung89` ‚nicht geregelt‘); über § 96 wirkt die Einverleibung am Baurecht gegen spätere Erwerber wie bei dem in § 89 Abs 3 Satz 2 genannten Anteil, wenn nichts anderes bestimmt ist. Bei der Zwangsverwaltung fehlt eine Regel wie § 96; die Wirkung der Anmerkung am Baurecht ist dort `offen` (`Zwangsverwaltung97.wirkung98`).
+* **§ 96 und Baurecht (`wirkung96_baurecht`):** § 89 Abs 3 Satz 2 nennt das Baurecht nicht (`wirkung89` ‚nicht geregelt‘); über § 96 wirkt die Einverleibung am Baurecht gegen spätere Erwerber wie bei dem in § 89 Abs 3 Satz 2 genannten Anteil, wenn nichts anderes bestimmt ist. Bei der Zwangsverwaltung ist § 131 die Regel wie § 96; ob § 98 Abs 2 mit dem Wort ‚Liegenschaft‘ etwas anderes bestimmt, ist offen, deshalb ist die Wirkung der Anmerkung am Baurecht dort `offen` (`Zwangsverwaltung97.wirkung98`).
 
 **Annahmen:**
 
@@ -227,7 +227,7 @@ theorem wirkung96_baurecht (r : Nat) (ro : Option GBG.Rangordnung.Anmerkung) (x 
     verweis96 .nein (wirkung89 .liegenschaft r ro x) .baurecht = wirkung89 (.anteil w) r ro x := by
   cases h : spaetererErwerber97 r ro x <;> simp [wirkung89, verweis96, h]
 
-/-- **§ 96, Beispiel:** Pfandrecht am Baurecht mit Rang 100, Erwerb mit Rang 101: über § 96 `besteht`, bei offener Frage nach einer anderen Bestimmung `offen`. Für die Zwangsverwaltung fehlt eine Regel wie § 96: die angemerkte Zwangsverwaltung am Baurecht mit Rang 100 wirkt gegen denselben Erwerber nur `offen` (`Zwangsverwaltung97.wirkung98`). -/
+/-- **§ 96, Beispiel:** Pfandrecht am Baurecht mit Rang 100, Erwerb mit Rang 101: über § 96 `besteht`, bei offener Frage nach einer anderen Bestimmung `offen`. Bei der Zwangsverwaltung ist offen, ob § 98 Abs 2 gegenüber § 131 anderes bestimmt: die angemerkte Zwangsverwaltung am Baurecht mit Rang 100 wirkt gegen denselben Erwerber nur `offen` (`Zwangsverwaltung97.wirkung98`). -/
 theorem wirkung96_beispiel :
     verweis96 .nein (wirkung89 .liegenschaft 100 none 101) .baurecht = .besteht ∧
     verweis96 .offen (wirkung89 .liegenschaft 100 none 101) .baurecht = .offen ∧
