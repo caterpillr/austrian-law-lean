@@ -37,6 +37,7 @@
       "dateien": [
         "AustrianLawLean/Pruefungen/Rechnung.lean",
         "AustrianLawLean/UStG/Anzahlungsabgleich.lean",
+        "AustrianLawLean/UStG/Belegformen.lean",
         "AustrianLawLean/UStG/Rechnung.lean",
         "AustrianLawLean/UStG/RechnungUndTarif.lean",
         "AustrianLawLean/UStG/Rechnungsbetraege.lean",
@@ -60,6 +61,7 @@
         "AustrianLawLean/Faelle/Zinshaus.lean",
         "AustrianLawLean/Pruefungen/Rechnung.lean",
         "AustrianLawLean/UStG/Anzahlungsabgleich.lean",
+        "AustrianLawLean/UStG/Belegformen.lean",
         "AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean",
         "AustrianLawLean/UStG/Kleinunternehmer.lean",
         "AustrianLawLean/UStG/RechnungUndTarif.lean",
@@ -314,6 +316,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/UStG/Belegformen.lean",
         "AustrianLawLean/UStG/Bemessungsaenderung.lean"
       ]
     },

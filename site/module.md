@@ -2286,6 +2286,7 @@
 | [`UStG/Anzahlungsabgleich.lean`](AustrianLawLean/UStG/Anzahlungsabgleich.lean) | Anzahlungen und Endrechnungen | `anzahlung_steuer_erhalten` |
 | [`UStG/Aufzeichnung.lean`](AustrianLawLean/UStG/Aufzeichnung.lean) | § 18 UStG 1994 | `z5z6_entfallen`, `grundstuecksumsaetze_halten_pflicht`, `durchschnittssatz_befreit`, `summe_je_satz_trennt` |
 | [`UStG/Ausfuhr.lean`](AustrianLawLean/UStG/Ausfuhr.lean) | §§ 7, 8, 9 UStG 1994 | `inlaendische_zweigniederlassung_nie_auslaendisch`, `ohne_buchnachweis_keine_ausfuhr`, `bearbeitung_unerheblich`, `gepaeck_ausruestung_nie`, `ausruestung_nur_fuer_auslaendischen_unternehmer` |
+| [`UStG/Belegformen.lean`](AustrianLawLean/UStG/Belegformen.lean) | Rechnungsberichtigung, elektronische Belege, Gutschriften und Tickets | `widerspruch_gutschrift_teil` |
 | [`UStG/Bemessungsaenderung.lean`](AustrianLawLean/UStG/Bemessungsaenderung.lean) | § 16 UStG 1994, OGH RS0064902 | `berichtigungsjahr_unabhaengig_von_leistung`, `uneinbringlich_dann_vereinnahmt_ausgleich`, `rueckgaengig_entfaellt_ganz`, `eust_herabsetzung_hoechstens_null` |
 | [`UStG/BinnenmarktUndEinfuhr.lean`](AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean) | EU-Erwerb, Lieferung und Einfuhrumsatzsteuer | `erwerb`, `steuertag`, `pruefe` |
 | [`UStG/Differenzbesteuerung.lean`](AustrianLawLean/UStG/Differenzbesteuerung.lean) | § 24 UStG 1994 | `kunst_regelbesteuert_nur_ueber_abs2`, `edelmetall_ausgenommen`, `grenze_beidseitig`, `bemessung_plus_steuer`, `lesarten_gehen_auseinander` |

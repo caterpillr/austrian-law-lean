@@ -3567,6 +3567,7 @@
     "wortlaut_vollstaendig": true,
     "status": "gilt",
     "dateien": [
+      "AustrianLawLean/UStG/Belegformen.lean",
       "AustrianLawLean/UStG/Vorsteuer.lean"
     ]
   },

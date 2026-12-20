@@ -18,6 +18,7 @@ import AustrianLawLean.BAO.Zahlungsfolgen
 import AustrianLawLean.UStG.Meldepflicht
 import AustrianLawLean.UStG.Rechnungsbetraege
 import AustrianLawLean.EStG.BetrieblicheMeldung
+import AustrianLawLean.UStG.Belegformen
 import AustrianLawLean.Altersgrenzen
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.MRG.Mietvertrag
@@ -1371,5 +1372,14 @@ theorem praxis_BetrieblicheMeldung :
     **Antwort:** Der Modellzweig verweist auf die gesonderte Mobiliarprüfung. -/
 theorem praxis_BetrieblicheMeldung_grenze :
     AustrianLawLean.EStG.BetrieblicheMeldung.wohnung 2027 12 0 false = .nurMobiliarPruefen := by decide +kernel
+/-- **Frage:** Schließt ein anderer elektronischer Prüfpfad die Echtheit automatisch aus?
+    **Antwort:** Offen. Die ausdrücklich genannten Wege sind hinreichend. -/
+theorem praxis_Belegformen :
+    AustrianLawLean.UStG.Belegformen.elektronisch .anderer true true true true true = none := by decide +kernel
+
+/-- **Frage:** Welche Daten stehen bei einer allein fehlenden Empfänger-UID bei 10.000,01 Euro brutto im inländischen Unternehmergeschäft gegenüber?
+    **Antwort:** Bei Ergänzung am 7. Jänner im laufenden Verfahren stehen der 12. Dezember und der 7. Jänner gegenüber. -/
+theorem praxis_Belegformen_grenze :
+    AustrianLawLean.UStG.Belegformen.abzugstage ⟨2025,12,10⟩ ⟨2025,12,12⟩ ⟨2026,1,7⟩ (.uidEmpfaenger 1000001 true) true true = .vergleich ⟨2025,12,12⟩ ⟨2026,1,7⟩ := by decide +kernel
 
 end AustrianLawLean.Fragen
