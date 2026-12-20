@@ -1,0 +1,109 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000597",
+  "indizes": [
+    "75 Grundverkehr"
+  ],
+  "normen": [
+    {
+      "kurz": "Vbg GVG",
+      "gesetzesnummer": "20000597",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LVB40037545",
+      "hash": "sha256:7c96a64bdbf0c94adbd4c787c9473d291bfd6150c81562408f238b2983c9b9f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/VGVG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg GVG",
+      "gesetzesnummer": "20000597",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LVB40037546",
+      "hash": "sha256:6cb276ce66a59cbdf7346ed71d685b23a34dd50006c42877662dbb3edcedac1d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/VGVG/Genehmigung.lean"
+      ],
+      "notiz": "Begriffe, nur als Verweis"
+    },
+    {
+      "kurz": "Vbg GVG",
+      "gesetzesnummer": "20000597",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LVB40037547",
+      "hash": "sha256:f91294e42b8fea0ff39c6d6612e64ff99545b2748c8e505e3916f2c126e40dd6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/VGVG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg GVG",
+      "gesetzesnummer": "20000597",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LVB40042427",
+      "hash": "sha256:7bcbee1e64de3a7b0a538c2d93c26bd0f8c002b807ee5c79debbbe41e6ce25bc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/VGVG/Genehmigung.lean"
+      ],
+      "notiz": "Bekanntmachung, nur als Verweis"
+    },
+    {
+      "kurz": "Vbg GVG",
+      "gesetzesnummer": "20000597",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LVB40037549",
+      "hash": "sha256:df9b473832ea4107448a2f257496b5d7fa66cb26a6f5dc6c28cc5e8c571f5469",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/VGVG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg GVG",
+      "gesetzesnummer": "20000597",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LVB40037550",
+      "hash": "sha256:dabd9cf93a117bacba58deef09b25521f3258274a329f26cd14a394f288fa86e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/VGVG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg GVG",
+      "gesetzesnummer": "20000597",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LVB40037551",
+      "hash": "sha256:e7ba168fbe2a97bac82c2becccd1066e5e2b0ab52e5a23546f02e6ff7bc19090",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/VGVG/Genehmigung.lean"
+      ]
+    }
+  ]
+}

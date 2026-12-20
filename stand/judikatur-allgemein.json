@@ -1398,6 +1398,33 @@
         "AustrianLawLean/KtnStrG/Bauabstand.lean"
       ],
       "notiz": "RIS-Kürzel LStG Krnt 2017; zu §§ 7, 47 bis 49 am 17. 12. 2026 0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "Grundverkehrsgesetz (Salzburg)",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SbgGVG/Genehmigung.lean"
+      ],
+      "notiz": "Abfrage ohne Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "Grundverkehrsgesetz (Steiermark)",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StmkGVG/Genehmigung.lean"
+      ],
+      "notiz": "Abfrage ohne Treffer; Lvwg-Treffer nicht gelesen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "Grundverkehrsgesetz (Vorarlberg)",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VGVG/Genehmigung.lean"
+      ],
+      "notiz": "Abfrage ohne Treffer"
     }
   ]
 }

@@ -1264,6 +1264,7 @@ import AustrianLawLean.Fragen.Grundrechte
 import AustrianLawLean.Fragen.Grundsteuer
 import AustrianLawLean.Fragen.Grundstuecksteilung
 import AustrianLawLean.Fragen.Grundverkehr4
+import AustrianLawLean.Fragen.GrundverkehrDrei
 import AustrianLawLean.Fragen.HaltenParkenAllgemein
 import AustrianLawLean.Fragen.Hausbesorger
 import AustrianLawLean.Fragen.Heeresgebuehren
@@ -2126,6 +2127,7 @@ import AustrianLawLean.SbgBauPolG.Querschnitt
 import AustrianLawLean.SbgCampG.Begriff
 import AustrianLawLean.SbgCampG.Stellplatz
 import AustrianLawLean.SbgFischG.Fischkarte
+import AustrianLawLean.SbgGVG.Genehmigung
 import AustrianLawLean.SbgLBG.Fristen
 import AustrianLawLean.SbgSHG.Ersatz
 import AustrianLawLean.SbgWFG.Foerderungswerber
@@ -2311,6 +2313,7 @@ import AustrianLawLean.StLSG.Strafrahmen
 import AustrianLawLean.StmkBauG.Querschnitt
 import AustrianLawLean.StmkBuG.Ausschank
 import AustrianLawLean.StmkFwG.Dienstpflicht
+import AustrianLawLean.StmkGVG.Genehmigung
 import AustrianLawLean.StmkJagdG.Jagdkarte
 import AustrianLawLean.StmkLBG.Angehoerige
 import AustrianLawLean.StmkLBG.Fristen
@@ -2762,6 +2765,7 @@ import AustrianLawLean.VGG.Geltungsbereich
 import AustrianLawLean.VGG.Mangel
 import AustrianLawLean.VGG.Rueckgriff
 import AustrianLawLean.VGG.Zwingend
+import AustrianLawLean.VGVG.Genehmigung
 import AustrianLawLean.VKG.Karenz
 import AustrianLawLean.VKrG.Verbraucherkredit
 import AustrianLawLean.VoBG.Einleitung

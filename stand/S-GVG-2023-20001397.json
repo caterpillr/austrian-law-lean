@@ -1,0 +1,81 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20001397",
+  "indizes": [
+    "6 Grundverkehr"
+  ],
+  "normen": [
+    {
+      "kurz": "S.GVG 2023",
+      "gesetzesnummer": "20001397",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40029588",
+      "hash": "sha256:cdd9a5092473a60080caca7986987ab3b0d08597d5004f0416781685af11b94a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/SbgGVG/Genehmigung.lean"
+      ],
+      "notiz": "Ziele des § 1 Abs 2 (in § 8 Abs 1 zitiert)"
+    },
+    {
+      "kurz": "S.GVG 2023",
+      "gesetzesnummer": "20001397",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LSB40029593",
+      "hash": "sha256:469e59e8b01940e1dbc59f08c49bcbf7684bb2abc516947af32729e796158c35",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/SbgGVG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "S.GVG 2023",
+      "gesetzesnummer": "20001397",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LSB40029594",
+      "hash": "sha256:6dcaea0d2e1983208e4bf61b7ef304e02187849d29294b7533473a305ef75429",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/SbgGVG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "S.GVG 2023",
+      "gesetzesnummer": "20001397",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LSB40029595",
+      "hash": "sha256:9462a7f9d06e6aa123598d3c31e9f59e04615e5a8c825b1a3ecd2922d3049535",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/SbgGVG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "S.GVG 2023",
+      "gesetzesnummer": "20001397",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LSB40029596",
+      "hash": "sha256:92693c98aaaca09dad786615a5de3cd2ddabd7674ceb8063308363eb02474752",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/SbgGVG/Genehmigung.lean"
+      ],
+      "notiz": "nur als Verweis auf Dauer 15 Jahre; Ausnahmen nicht modelliert"
+    }
+  ]
+}
