@@ -1,6 +1,6 @@
 # Review: Gesundheitsberufe (HebG, MTD-Gesetz 2024, PThG 2024, Psychologengesetz 2013)
 
-Gemini nicht verfügbar (Kontingent erschöpft); zwei frische Claude-Subagenten prüften unabhängig: (1) Gesetzestext gegen Modell nach der semantischen Prüfung, (2) nur die Lean-Aussagen.
+Zwei frische Claude-Subagenten prüften unabhängig: (1) Gesetzestext gegen Modell nach der semantischen Prüfung, (2) nur die Lean-Aussagen.
 
 Funde: Klasse 1: 0, Klasse 2: 0. Klasse 3: 1 (Review 1) und 3 (Review 2). Klasse 4: 6 und 6.
 

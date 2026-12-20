@@ -30,5 +30,23 @@
         "AustrianLawLean/HebG/Berechtigung.lean"
       ]
     }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "HebG 1994 §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/HebG/Berechtigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HebG 1994 §54a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/HebG/Berechtigung.lean"
+      ]
+    }
   ]
 }

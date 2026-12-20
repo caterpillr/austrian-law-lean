@@ -55,7 +55,7 @@ Modellierung allein.
 * Die Tätigkeit unter der Berufsbezeichnung (§ 57 Abs 1 Z 3 erste Alternative) und die Doppelnorm: § 3 Abs 5 verbietet die Führung, § 57 Abs 1 Z 3 und Z 4 stellen sie unter Strafe; modelliert ist das Verbot nach Abs 5 Z 1 und die Strafe nach Z 3 für die Titelführung.
 * Tätigkeitsverbote (§ 57 Abs 1 Z 1 und Z 2; Ausnahmen des Abs 3 für Logopädie in Krankenanstalten)
   und die Anordnungen der Z 4, zu denen auch § 3 Abs 5 gehört: der Titelfall wird nur über Z 3 erfasst.
-* Versuch (Abs 2) und Mindeststrafe: nicht modelliert.
+* Versuch (Abs 2): nicht modelliert. Eine Mindeststrafe nennt § 57 nicht; das Modell nimmt keine an.
 
 Keine Rechtsauskunft. Siehe README.
 -/

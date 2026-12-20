@@ -3,7 +3,7 @@
 Zwei frische Claude-Prüfer (Gesetzestext; nur Lean-Aussagen), getrennt beauftragt.
 
 
-Branch `pr/gesundheitsberufe-berufsrecht`, Diff `upstream/main...HEAD -- AustrianLawLean`. Offline, nur `.ris-cache/`. Keine Dateien geändert.
+Gegenstand: die Dateien unter `AustrianLawLean/` dieses Beitrags. Offline, nur `.ris-cache/`. Keine Dateien geändert.
 
 Ergebnis: Klasse 1: 0. Klasse 2: 0. Klasse 3: 3. Klasse 4: 5.
 

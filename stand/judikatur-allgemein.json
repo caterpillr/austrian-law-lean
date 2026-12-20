@@ -1398,6 +1398,65 @@
         "AustrianLawLean/KtnStrG/Bauabstand.lean"
       ],
       "notiz": "RIS-Kürzel LStG Krnt 2017; zu §§ 7, 47 bis 49 am 17. 12. 2026 0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "MTD-G 2024 §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/MTDG/Berechtigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MTD-G 2024 §57",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/MTDG/Berechtigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PsychotherapieG 2024 §8",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Berechtigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PsychotherapieG 2024 §55",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Berechtigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_2021110091_20221109L01@2026-12-20",
+        "JWR_2021110091_20221109L02@2026-12-20"
+      ],
+      "norm": "PsychotherapieG §13",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Berechtigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PsychologenG 2013 §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PsychG/Berechtigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PsychologenG 2013 §5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PsychG/Berechtigung.lean"
+      ]
     }
   ]
 }

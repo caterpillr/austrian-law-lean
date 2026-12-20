@@ -43,7 +43,7 @@ belegt. Der Wortlaut trägt die Modellierung allein.
 * Der partielle Berufszugang mit eigener Bezeichnung (§ 12 Abs 2b Z 1 HebG).
 * Die verwechselbaren Bezeichnungen des § 1 Abs 3 HebG: nur die Hauptbezeichnung „Hebamme“ ist erfasst.
 * Die Tätigkeit unter der Berufsbezeichnung (§ 54a Abs 1 Z 3 erste Alternative: „eine Tätigkeit unter der … Berufsbezeichnung … ausübt“) und die Tatbestände der Z 1, 2, 4 und 5 (Anordnungen nach § 4 bis § 6 HebG).
-* Mindeststrafe, Versuch (Abs 2) und Zuweisung der Geldstrafe (Abs 3): nicht modelliert.
+* Versuch (Abs 2) und Zuweisung der Geldstrafe (Abs 3): nicht modelliert. Eine Mindeststrafe nennt § 54a nicht; das Modell nimmt keine an.
 
 Keine Rechtsauskunft. Siehe README.
 -/

@@ -14,8 +14,10 @@ Zitate:
   ist berechtigt, wer an einer anerkannten inländischen postsekundären Bildungseinrichtung […] das
   Studium der Psychologie mit einem Gesamtausmaß von mindestens 300 ECTS Anrechnungspunkten
   erfolgreich absolviert hat.“
-* **§ 4 Abs 2 und 3 (Auszug):** Berechtigt sind außerdem, wer in Österreich die Studienrichtung
-  Psychologie mit dem akademischen Grad Magister oder Doktorat abgeschlossen hat, und wer einen in
+* **§ 4 Abs 2 und 3 (Auszug):** Berechtigt sind außerdem, wer in Österreich die Studienrichtung Psychologie mit dem
+  akademischen Grad Magister der Philosophie oder Magister der Naturwissenschaften oder das Studium der Psychologie als
+  erstes Fach nach der philosophischen Rigorosenordnung StGBl. Nr. 165/1945 mit dem Doktorat der Philosophie abgeschlossen
+  hat, und wer einen in
   Österreich nostrifizierten Abschluss eines Studiums der Psychologie nach Abs 1 nachweist (Abs 3: ein Studium
   ‚gemäß Abs. 1‘, das außerhalb der in Abs 1 genannten Vertragsparteien erfolgreich absolviert wurde).
 * **§ 4 Abs 4 Psychologengesetz 2013:** „Jede Bezeichnung, die geeignet ist, die Führung der
@@ -40,12 +42,15 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "PlG 2013 §4"` bei Vwgh und b
   300 ECTS-Anrechnungspunkten, und nur bei anerkannter Bildungseinrichtung und erfolgreichem Abschluss; die beiden
   Bedingungen sind Eingaben. Bei 299 Punkten reicht Abs 1 nicht, bei 300 ist die Zahl erfüllt, jeweils ohne Abs 2 und 3.
 * **Abs 2 kommt ohne 300 ECTS aus (`abs2_ohne_ects`):** Wer die Studienrichtung Psychologie in Österreich mit dem
-  Abschluss nach Abs 2 beendet hat (Magister der Philosophie oder der Naturwissenschaften; Doktorat der Philosophie nur
-  nach der Rigorosenordnung StGBl. Nr. 165/1945, Wortlaut im Einzelnen nicht geprüft), ist berechtigt, auch mit 0 ECTS im
-  Modell. Abs 3 (nostrifizierter Abschluss ‚gemäß Abs. 1‘) ist als Tatsache `abschlussAbs3` geführt und ebenfalls ohne
-  eigene ECTS-Prüfung verdrahtet; das ist eine Lesart (der Wortlaut schließt die 300 ECTS des Abs 1 nicht aus), dass sie den Unterschied zeigt, ist
-  `abs3_ohne_ects`: Mit `abschlussAbs3` und 0 ECTS ist `berechtigt` im Modell wahr; ein Leser, der die 300 ECTS auch für
-  Abs 3 verlangt, kommt zu `false`.
+  Abschluss nach Abs 2 beendet hat (Magister der Philosophie oder der Naturwissenschaften; Psychologie als erstes Fach
+  mit dem Doktorat der Philosophie nach der Rigorosenordnung StGBl. Nr. 165/1945), ist berechtigt, auch mit 0 ECTS im
+  Modell; Abs 2 nennt keine ECTS.
+* **Abs 3 ‚gemäß Abs. 1‘ ist eine offene Lesart, die als Eingabe geführt wird (`abs3_ohne_ects`):** Ob der nostrifizierte
+  Abschluss eines Studiums ‚gemäß Abs. 1‘ auch die 300 ECTS des Abs 1 verlangt, sagt der Text nicht ausdrücklich (der Verweis
+  spricht eher dafür); Rechtsprechung dazu gibt es nicht. Das Modell entscheidet das nicht: Das Feld `ects` gilt nur für den
+  Weg nach Abs 1, und die Eingabe `abschlussAbs3` setzt der Aufrufer nur, wenn der Abschluss nach seiner Lesart ‚gemäß Abs. 1‘
+  ist (bei der strengeren Lesart also nur mit 300 ECTS). `abs3_ohne_ects` zeigt, dass das Feld `ects` dann nicht mehr
+  gelesen wird.
 * **Täuschung ist eine Wertung (`taeuschend_ja_verstoss`, `taeuschend_offen_offen`):** § 4 Abs 4 untersagt Bezeichnungen,
   die „geeignet“ sind, die Führung vorzutäuschen. Das Modell führt das als `Wertung` (Voreinstellung `.offen`);
   Führt die Person eine andere Bezeichnung (`fuehrtAndereBezeichnung`), ergibt `ja` den Verstoß auch bei berechtigter Person (Lesart: Abs 4 gilt unabhängig von der Berechtigung; der Wortlaut ‚jede Bezeichnung‘ nennt keine Ausnahme) (der Satz entfaltet die Definition, ausgewiesen).
@@ -79,8 +84,8 @@ namespace AustrianLawLean.PsychG.Berechtigung
 * `ects`: Gesamtausmaß des Psychologiestudiums in ECTS-Anrechnungspunkten (Abs 1).
 * `anerkannteEinrichtung`: das Studium wurde an einer anerkannten Bildungseinrichtung absolviert (Abs 1; inländisch, EU, EWR, Schweiz).
 * `erfolgreichAbsolviert`: das Studium wurde erfolgreich absolviert (Abs 1).
-* `abschlussAbs2`: Abschluss nach Abs 2 (Magister der Philosophie oder der Naturwissenschaften, Doktorat der Philosophie nach der Rigorosenordnung; Wortlaut nicht geprüft).
-* `abschlussAbs3`: in Österreich nostrifizierter Abschluss nach Abs 3.
+* `abschlussAbs2`: Abschluss nach Abs 2 in Österreich (Magister der Philosophie oder der Naturwissenschaften in der Studienrichtung Psychologie, Psychologie als erstes Fach mit dem Doktorat der Philosophie nach der Rigorosenordnung StGBl. Nr. 165/1945).
+* `abschlussAbs3`: in Österreich nostrifizierter Abschluss eines Studiums der Psychologie ‚gemäß Abs. 1‘, außerhalb von EU, EWR und Schweiz absolviert (Abs 3); ob ‚gemäß Abs. 1‘ auch 300 ECTS verlangt, entscheidet der Aufrufer mit dieser Eingabe (offene Lesart, `ects` gilt nur für Abs 1).
 * `fuehrtPsychologin`: führt die Bezeichnung „Psychologin“ oder „Psychologe“.
 * `fuehrtAndereBezeichnung`: führt eine andere Bezeichnung, die mit „Psychologin“ oder „Psychologe“ in Verbindung gebracht werden kann (Abs 4).
 * `taeuschend`: Wertung, ob diese andere Bezeichnung geeignet ist, die Führung nach Abs 1 bis 3 vorzutäuschen (Abs 4). -/
@@ -142,8 +147,8 @@ theorem abs2_ohne_ects (f : Fall) (h : f.abschlussAbs2 = true) : berechtigt f = 
   unfold berechtigt
   simp [h]
 
-/-- Lesart (§ 4 Abs 3, ‚gemäß Abs. 1‘): Das Modell verlangt für den nostrifizierten Abschluss keine eigenen 300 ECTS;
-`abs3_ohne_ects` zeigt den Unterschied zur strengeren Lesart. Der Satz entfaltet die Definition, ausgewiesen. -/
+/-- § 4 Abs 3: Ist die Eingabe `abschlussAbs3` gesetzt, wird `ects` nicht mehr gelesen; ob ‚gemäß Abs. 1‘ 300 ECTS verlangt,
+liegt in dieser Eingabe (offene Lesart, siehe Befund). Der Satz entfaltet die Definition, ausgewiesen. -/
 theorem abs3_ohne_ects (f : Fall) (h : f.abschlussAbs3 = true) : berechtigt f = true := by
   unfold berechtigt
   simp [h]
