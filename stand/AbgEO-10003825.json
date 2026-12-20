@@ -194,7 +194,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/AbgEO/Gebuehren.lean"
+        "AustrianLawLean/AbgEO/Gebuehren.lean",
+        "AustrianLawLean/BAO/ErhebungUndNachweise.lean"
       ],
       "historisch": [
         "NOR40218062"
@@ -317,6 +318,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/AbgEO/Gebuehren.lean",
+        "AustrianLawLean/BAO/ErhebungUndNachweise.lean",
         "AustrianLawLean/Faelle/Abgabenexekution.lean"
       ]
     },

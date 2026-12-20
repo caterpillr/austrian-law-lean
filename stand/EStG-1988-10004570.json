@@ -137,6 +137,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/EStG/KapitalUndKryptomeldung.lean",
         "AustrianLawLean/EStG/Kapitalertraege.lean",
         "AustrianLawLean/EStG/KryptoAbzug.lean",
         "AustrianLawLean/EStG/Verlustausgleich.lean",
@@ -169,6 +170,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/EStG/KapitalUndKryptomeldung.lean",
         "AustrianLawLean/EStG/Kapitalertraege.lean",
         "AustrianLawLean/EStG/KryptoAbzug.lean",
         "AustrianLawLean/Faelle/Kryptowaehrungen.lean"
@@ -200,10 +202,21 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/EStG/BetrieblicheMeldung.lean",
         "AustrianLawLean/EStG/Gewinnermittlung.lean",
         "AustrianLawLean/Faelle/Nebenberuflich.lean"
       ],
-      "notiz": "nur Abs 3"
+      "notiz": "Abs 3 in Gewinnermittlung, Abs 4 Z 8 in BetrieblicheMeldung nach Maßgabe von § 124b Z 495.",
+      "historisch": [
+        "NOR40274822"
+      ],
+      "historische_hashes": {
+        "NOR40274822": {
+          "hash": "sha256:105a79cb885eb241cb5e716b1c480e3fded3b7a8431c93b38c8fefb2d8ee5067",
+          "hash_art": "norm-text-v1",
+          "hash_stand": "2026-06-30"
+        }
+      }
     },
     {
       "kurz": "EStG 1988",
@@ -229,10 +242,12 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/EStG/AnlagenUndFahrzeuge.lean",
+        "AustrianLawLean/EStG/Fahrzeugabgrenzung.lean",
         "AustrianLawLean/EStG/Vermietung.lean",
         "AustrianLawLean/Faelle/Zinshaus.lean"
       ],
-      "notiz": "Abs 1 und 1a"
+      "notiz": "Abs 6 Z 1 (Ausnahmen und Verordnungsermächtigung) und Z 2 (Leasing-Aktivposten) in Fahrzeugabgrenzung."
     },
     {
       "kurz": "EStG 1988",
@@ -262,6 +277,9 @@
         "AustrianLawLean/Aenderungen.lean",
         "AustrianLawLean/EAG/Steuerfolgen.lean",
         "AustrianLawLean/EStG/Altbestand.lean",
+        "AustrianLawLean/EStG/AnlagenUndFahrzeuge.lean",
+        "AustrianLawLean/EStG/BetrieblicheMeldung.lean",
+        "AustrianLawLean/EStG/EinkuenfteUndVermietung.lean",
         "AustrianLawLean/EStG/GeerbteWohnung.lean",
         "AustrianLawLean/EStG/Gewinnermittlung.lean",
         "AustrianLawLean/EStG/Krypto.lean",
@@ -277,7 +295,7 @@
         "AustrianLawLean/Faelle/Wertpapierdepot.lean",
         "AustrianLawLean/Faelle/Zinshaus.lean"
       ],
-      "notiz": "Z 357 (Anwendung der Dreifach-Regel auf nach dem 30. 6. 2020 angeschaffte Gebäude); Z 496 (§ 10 Abs 5), Z 497 (§ 16 Abs 1 Z 7 und 7a, § 41 Abs 1 Z 12, Inkrafttreten 1.1.2027), Z 500 (§ 2 Abs 2, § 41 Abs 1), Z 502 (§ 67 Abs 8 lit e, 1.1.2028)"
+      "notiz": "Z 357 (Anwendung der Dreifach-Regel auf nach dem 30. 6. 2020 angeschaffte Gebäude); Z 496 (§ 10 Abs 5), Z 497 (§ 16 Abs 1 Z 7 und 7a, § 41 Abs 1 Z 12, Inkrafttreten 1.1.2027), Z 500 (§ 2 Abs 2, § 41 Abs 1), Z 502 (§ 67 Abs 8 lit e, 1.1.2028); Z 495 für das Arbeitsplatzpauschale in BetrieblicheMeldung."
     },
     {
       "kurz": "EStG 1988",
@@ -361,6 +379,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/EStG/AnlagenUndFahrzeuge.lean",
+        "AustrianLawLean/EStG/EinkuenfteUndVermietung.lean",
         "AustrianLawLean/EStG/Krypto.lean"
       ]
     },
@@ -770,6 +790,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/EStG/EinkuenfteUndVermietung.lean",
         "AustrianLawLean/EStG/Einkunftsarten.lean"
       ]
     },
@@ -900,7 +921,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/EStG/AbsetzungAbnutzung.lean"
+        "AustrianLawLean/EStG/AbsetzungAbnutzung.lean",
+        "AustrianLawLean/EStG/AnlagenUndFahrzeuge.lean"
       ]
     },
     {
@@ -926,7 +948,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/EStG/AbsetzungAbnutzung.lean"
+        "AustrianLawLean/EStG/AbsetzungAbnutzung.lean",
+        "AustrianLawLean/EStG/AnlagenUndFahrzeuge.lean"
       ]
     },
     {
@@ -965,6 +988,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/EStG/AnlagenUndFahrzeuge.lean",
         "AustrianLawLean/EStG/Arbeitgeberleistungen.lean"
       ]
     },
@@ -2306,6 +2330,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/EStG/BetrieblicheMeldung.lean",
         "AustrianLawLean/EStG/VerrechnungMitteilungenWeitergeltung.lean"
       ]
     },
@@ -2534,6 +2559,8 @@
       "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/Aenderungen.lean",
+        "AustrianLawLean/EStG/BetrieblicheMeldung.lean",
+        "AustrianLawLean/EStG/EinkuenfteUndVermietung.lean",
         "AustrianLawLean/EStG/Vermietung.lean",
         "AustrianLawLean/EStG/Werbungskosten.lean",
         "AustrianLawLean/EStG/WerbungskostenAllgemein.lean",
@@ -2580,10 +2607,11 @@
       "bekannt": [
         "NOR40279911"
       ],
-      "notiz": "NOR40279911 (ab 2027-01-01): Abs 1 unverändert (2027-Werte in VO NOR40280617); neue 75/25-Aufteilung des Familienbonus Plus (Abs 3a Z 2-4) bereits in EStG/Absetzbetraege.lean modelliert.",
+      "notiz": "NOR40279911 (ab 2027-01-01): Abs 1 unverändert (2027-Werte in VO NOR40280617); neue 75/25-Aufteilung des Familienbonus Plus (Abs 3a Z 2-4) bereits in EStG/Absetzbetraege.lean modelliert. BetrieblicheMeldung verwendet nur den Grenzbetrag für 2026.",
       "dateien": [
         "AustrianLawLean/EStG/Absetzbetraege.lean",
         "AustrianLawLean/EStG/AbsetzbetraegeAllaussagen.lean",
+        "AustrianLawLean/EStG/BetrieblicheMeldung.lean",
         "AustrianLawLean/EStG/Tarif.lean",
         "AustrianLawLean/EStG/Tarifstellen.lean",
         "AustrianLawLean/EStG/Werbungskosten.lean",
@@ -2821,6 +2849,14 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/EStG/SonstigeBezuegeSteuersaetze.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EStG 1988 §20 Abs1 Z2 litb",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EStG/AnlagenUndFahrzeuge.lean"
       ]
     }
   ]

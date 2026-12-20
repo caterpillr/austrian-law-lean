@@ -27,7 +27,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/AktG/Grundzuege.lean"
+        "AustrianLawLean/AktG/Grundzuege.lean",
+        "AustrianLawLean/KStG/KoerperschaftenUndGruppen.lean"
       ]
     },
     {
