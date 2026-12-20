@@ -10,15 +10,15 @@ Werte (`decide`); hier stehen Aussagen **für alle Umsätze, Monate und Daten**,
 ## Was bewiesen ist (Aussagen mit `∀`; Beispiele stehen bei den Sätzen und in den Fragen)
 
 * **Voranmeldungszeitraum (§ 21 Abs 2):** das Quartal gilt genau dann, wenn der Vorjahresumsatz höchstens 100 000 Euro betrug, der Kalendermonat nicht gewählt wurde und
-  der Veranlagungszeitraum nicht abweicht (`voranmeldungszeitraum_quartal_gdw`); je kleiner der Umsatz, desto eher das Quartal (`quartal_monoton`); die Wahl des Monats und ein abweichender
+  der Veranlagungszeitraum nicht abweicht (`voranmeldungszeitraum_quartal_gdw`); je kleiner der Umsatz, desto eher das Quartal (Antitonie, `quartal_antiton_umsatz`); die Wahl des Monats und ein abweichender
   Veranlagungszeitraum führen bei jedem Umsatz zum Monat (`wahl_fuehrt_zum_monat`, `abweichung_fuehrt_zum_monat`).
 * **Fälligkeit (§ 21 Abs 1 Satz 1, Lesart des Moduls `Veranlagung`: der 15. des zweitfolgenden Monats):** für jeden Monat 1 bis 12 ist `faelligkeitstag` ein gültiger Kalendertag (`faelligkeitstag_gueltig`),
   liegt genau zwei Monate nach dem Ende des Zeitraums über die Monatsnummer, auch über den Jahreswechsel (`faelligkeitstag_zwei_monate_spaeter`), und spätere Zeiträume haben nie
   eine frühere Fälligkeit (`faelligkeitstag_monoton`).
-* **Gutschrift (§ 21 Abs 1 Satz 7):** `gutschriftTag` ist der späteste der beiden Tage, Einreichung und Tag nach Ablauf des Zeitraums (`gutschriftTag_kleinster_obere_schranke`); er ist nie früher als beide und gleich einem von ihnen.
-* **Kleinunternehmer ohne Erklärungspflicht (§ 21 Abs 6):** die Befreiung gilt genau dann, wenn alle vier Voraussetzungen vorliegen und der Umsatz ohne Hilfsgeschäfte die Grenze nicht übersteigt
-  (`befreit_gdw`); mehr Umsatz befreit nie (`befreit_monoton_umsatz`), mehr Hilfsgeschäfte befreien nie weniger (`befreit_monoton_hilfsgeschaefte`).
-* **Höchstbeträge (§ 21 Abs 9, § 21 Abs 3 Satz 4):** Erstattung und rückwirkender Überschuss sind nie größer als einer der beiden Beträge und je Betrag monoton (`erstattung_le_beantragt`, `erstattung_le_sitzstaat`, `erstattung_monoton`, `rueckwirkend_le_festgesetzt`, `rueckwirkend_le_vorangemeldet`).
+* **Gutschrift (§ 21 Abs 1 Satz 7):** `gutschriftTag` ist der späteste der beiden Tage, Einreichung und Tag nach Ablauf des Zeitraums (`gutschriftTag_kleinste_obere_schranke`); er ist nie früher als beide und gleich einem von ihnen.
+* **Kleinunternehmer ohne Erklärungspflicht (§ 21 Abs 6):** die Befreiung gilt genau dann, wenn Kleinunternehmer, kein abweichender Veranlagungszeitraum, keine zu entrichtende Steuer und der Umsatz höchstens Grenze plus Hilfsgeschäfte
+  (`befreit_gdw`); ein kleinerer Umsatz befreit nie weniger (`befreit_antiton_umsatz`), mehr Hilfsgeschäfte befreien nie weniger (`befreit_monoton_hilfsgeschaefte`).
+* **Höchstbeträge (§ 21 Abs 9, § 21 Abs 3 Satz 4):** Höchstbetrag der Erstattung und rückwirkender Überschuss sind nie größer als einer der beiden Beträge und je Betrag monoton (`hoechstbetrag_le_beantragt`, `hoechstbetrag_le_sitzstaat`, `hoechstbetrag_monoton`, `rueckwirkend_le_festgesetzt`, `rueckwirkend_le_vorangemeldet`).
 * **Monatsrechnung (§ 20 Abs 2 Z 2):** `ausMonatsnummer` macht `monatsnummer` rückgängig (`aus_monatsnummer`); die Einfuhrumsatzsteuer nach § 26 Abs 3 Z 2 fällt genau zwei Kalendermonate vor den Fälligkeitsmonat,
   auch über den Jahreswechsel (`einfuhrumsatzsteuer_zwei_monate_vorher`).
 
@@ -33,9 +33,9 @@ Keine eigene. Die Sätze dieses Moduls sind Aussagen über das Modell (Rechnung 
 * **Im Modell ändert kein Wochenende den Fälligkeitstag** (`faelligkeitstag_gueltig`: immer ein 15.); die Fälligkeit liegt für jeden Monat 1 bis 12 zwei Monate nach dem Ende des Zeitraums
   (`faelligkeitstag_zwei_monate_spaeter`). Ob ein Samstag, Sonntag oder Feiertag die Zahlungsfrist verschiebt, regelt das Modul `Veranlagung` nicht; der Satz sagt darüber nichts.
 * **Die Befreiung nach Abs 6 hängt an der Summe aus Grenze und Hilfsgeschäften** (`befreit_gdw`): Die Hilfsgeschäfte erhöhen den zulässigen Gesamtumsatz um genau ihren Betrag, nicht mehr.
-  Annahme: Hilfsgeschäfte sind im Gesamtumsatz enthalten (so rechnet `kleinunternehmerBefreit`); übersteigen sie den Umsatz, ist die Befreiung nur an die übrigen Voraussetzungen geknüpft.
-* **Rückwirkung auf den Einreichungstag oder den Tag nach Ablauf** (`gutschriftTag_kleinster_obere_schranke`): Die Gutschrift wirkt nie auf einen Tag vor dem Ablauf des Voranmeldungszeitraums
-  und nie früher als der Einreichungstag verlangt (Lesart des Moduls: `gutschriftTag` ist das Maximum beider Tage).
+  Annahme: Hilfsgeschäfte sind im Gesamtumsatz enthalten (so rechnet `kleinunternehmerBefreit`).
+* **Rückwirkung auf den Einreichungstag oder den Tag nach Ablauf** (`gutschriftTag_kleinste_obere_schranke`): Im Modell wirkt die Gutschrift auf den späteren der beiden Tage, Einreichungstag und Tag nach Ablauf
+  des Voranmeldungszeitraums, also nie auf einen Tag vor dem Ablauf und nie auf einen vor der Einreichung (Lesart des Moduls: `gutschriftTag` ist das Maximum beider Tage).
 
 ## Nicht modelliert
 
@@ -46,7 +46,7 @@ Keine eigene. Die Sätze dieses Moduls sind Aussagen über das Modell (Rechnung 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 20, 21 UStG 1994 (Allaussagen zu Quartal, Fälligkeit, Gutschrift, Befreiung, Erstattung) | `quartal_monoton`, `faelligkeitstag_zwei_monate_spaeter`, `befreit_gdw`
+-- Modultabelle: §§ 20, 21 UStG 1994 (Allaussagen zu Quartal, Fälligkeit, Gutschrift, Befreiung, Erstattung) | `quartal_antiton_umsatz`, `faelligkeitstag_zwei_monate_spaeter`, `befreit_gdw`
 
 namespace AustrianLawLean.UStG.VeranlagungAllaussagen
 
@@ -64,8 +64,8 @@ theorem voranmeldungszeitraum_quartal_gdw (umsatz : Nat) (wahl weicht : Bool) :
   · simp [h]
   · simp [h]
 
-/-- **Satz (Monotonie):** Hat ein Unternehmer bei einem Umsatz das Quartal, hat er es bei jedem kleineren Umsatz (gleiche Wahl, gleicher Veranlagungszeitraum) auch. -/
-theorem quartal_monoton {u u' : Nat} (h : u' ≤ u) (wahl weicht : Bool)
+/-- **Satz (Antitonie):** Hat ein Unternehmer bei einem Umsatz das Quartal, hat er es bei jedem kleineren Umsatz (gleiche Wahl, gleicher Veranlagungszeitraum) auch. -/
+theorem quartal_antiton_umsatz {u u' : Nat} (h : u' ≤ u) (wahl weicht : Bool)
     (hq : voranmeldungszeitraum u wahl weicht = .quartal) : voranmeldungszeitraum u' wahl weicht = .quartal := by
   rw [voranmeldungszeitraum_quartal_gdw] at hq ⊢
   obtain ⟨a, b, c⟩ := hq
@@ -76,7 +76,8 @@ theorem wahl_fuehrt_zum_monat (umsatz : Nat) (weicht : Bool) : voranmeldungszeit
   unfold voranmeldungszeitraum
   simp
 
-/-- **Satz:** Bei abweichendem Veranlagungszeitraum gilt bei jedem Umsatz und jeder Wahl der Monat (§ 20 Abs 1 Schlussteil Satz 3). -/
+/-- **Satz:** Bei abweichendem Veranlagungszeitraum gilt bei jedem Umsatz und jeder Wahl der Monat: § 21 Abs 2 findet nach dem Modul `Veranlagung` keine Anwendung
+    (§ 20 Abs 1 Schlussteil Satz 3, dort zitiert), es bleibt die Grundregel des Kalendermonats (§ 21 Abs 1 Satz 1). -/
 theorem abweichung_fuehrt_zum_monat (umsatz : Nat) (wahl : Bool) : voranmeldungszeitraum umsatz wahl true = .monat := by
   unfold voranmeldungszeitraum
   simp
@@ -133,7 +134,7 @@ theorem le_total_datum (a b : Datum) : Datum.le a b = true ∨ Datum.le b a = tr
 
 /-- **Satz (kleinste obere Schranke):** Der Gutschrifttag liegt nicht vor dem Einreichungstag und nicht vor dem Tag nach Ablauf des Zeitraums, ist einer von beiden und
     liegt vor jedem Tag, der beide Bedingungen erfüllt. -/
-theorem gutschriftTag_kleinster_obere_schranke (einreichung ende : Datum) :
+theorem gutschriftTag_kleinste_obere_schranke (einreichung ende : Datum) :
     Datum.le einreichung (gutschriftTag einreichung ende) = true ∧ Datum.le (Datum.folgetag ende) (gutschriftTag einreichung ende) = true ∧
     (gutschriftTag einreichung ende = einreichung ∨ gutschriftTag einreichung ende = Datum.folgetag ende) ∧
     ∀ x : Datum, Datum.le einreichung x = true → Datum.le (Datum.folgetag ende) x = true →
@@ -151,8 +152,9 @@ theorem gutschriftTag_kleinster_obere_schranke (einreichung ende : Datum) :
       · exact absurd h2 h
     · simp [Datum.le]
 
-/-- Beispiel (beide Ausgänge): Einreichung am 20. 1. 2026 für Ende Jänner wirkt auf den 1. 2. 2026, Einreichung am 10. 2. 2026 auf den 10. 2. 2026. -/
-example : gutschriftTag ⟨2026, 1, 20⟩ ⟨2026, 1, 31⟩ = ⟨2026, 2, 1⟩ ∧ gutschriftTag ⟨2026, 2, 10⟩ ⟨2026, 1, 31⟩ = ⟨2026, 2, 10⟩ := by decide
+/-- Beispiel (beide Ausgänge und der Grenzfall): Einreichung am 20. 1. 2026 für Ende Jänner wirkt auf den 1. 2. 2026, am 10. 2. 2026 auf den 10. 2. 2026, am 1. 2. 2026 (Tag nach Ablauf) auf den 1. 2. 2026. -/
+example : gutschriftTag ⟨2026, 1, 20⟩ ⟨2026, 1, 31⟩ = ⟨2026, 2, 1⟩ ∧ gutschriftTag ⟨2026, 2, 10⟩ ⟨2026, 1, 31⟩ = ⟨2026, 2, 10⟩ ∧
+    gutschriftTag ⟨2026, 2, 1⟩ ⟨2026, 1, 31⟩ = ⟨2026, 2, 1⟩ := by decide
 
 /-! ## Kleinunternehmer ohne Erklärungspflicht (§ 21 Abs 6) -/
 
@@ -169,8 +171,8 @@ theorem befreit_gdw (klein : Bool) (umsatz hilfs steuer : Nat) (weicht : Bool) :
   · rintro ⟨h1, h2, h3, h4⟩
     exact ⟨⟨⟨h1, h2⟩, by omega⟩, h4⟩
 
-/-- **Satz (Monotonie im Umsatz):** Wer bei einem Umsatz befreit ist, ist es bei jedem kleineren Umsatz auch. -/
-theorem befreit_monoton_umsatz {u u' : Nat} (h : u' ≤ u) (klein : Bool) (hilfs steuer : Nat) (weicht : Bool)
+/-- **Satz (Antitonie im Umsatz):** Wer bei einem Umsatz befreit ist, ist es bei jedem kleineren Umsatz auch. -/
+theorem befreit_antiton_umsatz {u u' : Nat} (h : u' ≤ u) (klein : Bool) (hilfs steuer : Nat) (weicht : Bool)
     (hb : kleinunternehmerBefreit klein u hilfs steuer weicht = true) :
     kleinunternehmerBefreit klein u' hilfs steuer weicht = true := by
   rw [befreit_gdw] at hb ⊢
@@ -190,16 +192,16 @@ example : kleinunternehmerBefreit true 7500000 2000000 0 false = true ∧ kleinu
 
 /-! ## Höchstbeträge (§ 21 Abs 9 und Abs 3 Satz 4) -/
 
-/-- **Satz:** Die Erstattung ist nie größer als der beantragte Betrag. -/
-theorem erstattung_le_beantragt (b a : Nat) : erstattungsHoechstbetrag b a ≤ b := by
+/-- **Satz:** Der Höchstbetrag der Erstattung ist nie größer als der beantragte Betrag. -/
+theorem hoechstbetrag_le_beantragt (b a : Nat) : erstattungsHoechstbetrag b a ≤ b := by
   unfold erstattungsHoechstbetrag; omega
 
-/-- **Satz:** Die Erstattung ist nie größer als der Vorsteuerabzug im Sitzstaat. -/
-theorem erstattung_le_sitzstaat (b a : Nat) : erstattungsHoechstbetrag b a ≤ a := by
+/-- **Satz:** Der Höchstbetrag der Erstattung ist nie größer als der Vorsteuerabzug im Sitzstaat. -/
+theorem hoechstbetrag_le_sitzstaat (b a : Nat) : erstattungsHoechstbetrag b a ≤ a := by
   unfold erstattungsHoechstbetrag; omega
 
-/-- **Satz (Monotonie):** Ein höherer Antrag und ein höherer Abzug im Sitzstaat ergeben nie weniger Erstattung. -/
-theorem erstattung_monoton {b b' a a' : Nat} (hb : b ≤ b') (ha : a ≤ a') :
+/-- **Satz (Monotonie):** Ein höherer Antrag und ein höherer Abzug im Sitzstaat ergeben nie einen kleineren Höchstbetrag. -/
+theorem hoechstbetrag_monoton {b b' a a' : Nat} (hb : b ≤ b') (ha : a ≤ a') :
     erstattungsHoechstbetrag b a ≤ erstattungsHoechstbetrag b' a' := by
   unfold erstattungsHoechstbetrag; omega
 
@@ -212,7 +214,8 @@ theorem rueckwirkend_le_vorangemeldet (f v : Nat) : rueckwirkenderUeberschuss f 
   unfold rueckwirkenderUeberschuss; omega
 
 /-- Beispiel: Beantragt 1 000 Euro, im Sitzstaat nur 600 Euro abziehbar: 600 Euro; festgesetzt 800, vorangemeldet 500: 500 wirken zurück. -/
-example : erstattungsHoechstbetrag 100000 60000 = 60000 ∧ rueckwirkenderUeberschuss 80000 50000 = 50000 := by decide
+example : erstattungsHoechstbetrag 100000 60000 = 60000 ∧ erstattungsHoechstbetrag 50000 60000 = 50000 ∧
+    rueckwirkenderUeberschuss 80000 50000 = 50000 ∧ rueckwirkenderUeberschuss 30000 50000 = 30000 := by decide
 
 /-! ## Monatsrechnung (§ 20 Abs 2 Z 2) -/
 
