@@ -22,7 +22,7 @@ Die Fassung ab 1. Jänner 2029 (LOO40025739, Abruf mit Stichtag 2. 1. 2029) unte
 Erziehungshilfen, die zum Zeitpunkt der Vollendung des 18. Lebensjahres „gewährt werden“ (Präsens, statt „gewährt wurden“),
 (b) Abs 1 nennt den Verselbständigungszweck nicht („… im Hilfeplan definierten Ziele notwendig sind“), und (c) Abs 2 bezieht die
 Vereinbarung auf die Behörde, die im Zeitpunkt der Vollendung des 18. Lebensjahres für die Erziehungshilfe zuständig war. Die
-Altersgrenze 21 bleibt in beiden Fassungen. Punkt (a) berührt gerade die Lesart „Zeitpunkt der Erziehungshilfe“ unten.
+Altersgrenze 21 bleibt in beiden Fassungen. Punkt (a) berührt gerade die Lesart ‚Zeitpunkt der Erziehungshilfe‘ unten.
 
 ## Lesarten
 
@@ -65,6 +65,8 @@ Rechtsprechung zu § 48 im Modell.
 
 Keine Rechtsauskunft. Siehe README.
 -/
+
+-- Modultabelle: § 48 Oö. KJHG 2014 | `hilfeMoeglich`, `ohne_vereinbarung_nie_ja`, `grenze_21`
 
 namespace AustrianLawLean.OoeKJHG.JungeErwachsene
 
