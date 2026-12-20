@@ -1296,12 +1296,12 @@ theorem steuerfrage_imZweifel2 :
 /-- **Frage:** Gilt der neue Satz für den qualifizierten Umsatz bereits am 30. Juni 2026?
     **Antwort:** Im Beispiel bleibt es bei zehn Prozent. -/
 theorem steuerfrage_vorrang1 :
-    AustrianLawLean.UStG.Anlagen.vorrang ⟨2026,6,30⟩ (.position 1 .ja) (some .zehn) = some .zehn := by decide +kernel
+    AustrianLawLean.UStG.Anlagen.vorrang ⟨2026,6,30⟩ (.position 1 .ja) (some .zehn) = .satz .zehn := by decide +kernel
 
 /-- **Frage:** Was gilt für denselben Umsatz am 1. Juli 2026?
     **Antwort:** Bei bestätigter Ausschließlichkeit haben 4,9 Prozent Vorrang. -/
 theorem steuerfrage_vorrang2 :
-    AustrianLawLean.UStG.Anlagen.vorrang ⟨2026,7,1⟩ (.position 1 .ja) (some .zehn) = some .viereinhalbNeun := by decide +kernel
+    AustrianLawLean.UStG.Anlagen.vorrang ⟨2026,7,1⟩ (.position 1 .ja) (some .zehn) = .satz .viereinhalbNeun := by decide +kernel
 /-- **Frage:** Verschiebt die Oktoberrechnung einen Erwerb vom 31. August bis Oktober?
     **Antwort:** Die Zeitregel begrenzt auf 15. September. -/
 theorem steuerfrage_steuertag1 :
@@ -1314,12 +1314,12 @@ theorem steuerfrage_steuertag2 :
 /-- **Frage:** Kann eine vor Leistung vereinnahmte Zahlung bei Quartalsmeldung erst mit Quartalsende steuerwirksam werden?
     **Antwort:** Ja. Bei Leistung im Juli und Vereinnahmung im April ist das Ende des zweiten Quartals maßgeblich. -/
 theorem praxis_Anzahlungsabgleich :
-    AustrianLawLean.UStG.Anzahlungsabgleich.steuerschuld .quartal ⟨2026,7,1⟩ ⟨2026,4,1⟩ = some ⟨2026,6,30⟩ := by decide +kernel
+    AustrianLawLean.UStG.Anzahlungsabgleich.steuerschuld .quartal ⟨2026,7,1⟩ ⟨2026,4,1⟩ = .ende ⟨2026,6,30⟩ := by decide +kernel
 
 /-- **Frage:** Ist der gleichzeitige Zahlungstag ohne Uhrzeit eindeutig eine Anzahlung?
     **Antwort:** Nein, die Abfolge ist offen. -/
 theorem praxis_Anzahlungsabgleich_grenze :
-    AustrianLawLean.UStG.Anzahlungsabgleich.steuerschuld .monat ⟨2026,5,1⟩ ⟨2026,5,1⟩ = none := by decide +kernel
+    AustrianLawLean.UStG.Anzahlungsabgleich.steuerschuld .monat ⟨2026,5,1⟩ ⟨2026,5,1⟩ = .abfolgeOffen := by decide +kernel
 /-- **Frage:** Greift bei erfassten Laptops die Grenze schon bei genau 5.000 Euro Entgelt?
     **Antwort:** Ja. Der unternehmerische Empfänger schuldet im geprüften Fall die Steuer. -/
 theorem praxis_Warenuebergang :
@@ -1359,12 +1359,14 @@ theorem praxis_Meldepflicht_grenze :
 /-- **Frage:** Reicht beim Tageskurs die bloße Angabe eines Zahlenwerts?
     **Antwort:** Nein. Im geprüften Fall fehlt der Kursnachweis. -/
 theorem praxis_Rechnungsbetraege :
-    AustrianLawLean.UStG.Rechnungsbetraege.euro (.tag false) 100 1 1 = none := by decide +kernel
+    AustrianLawLean.UStG.Rechnungsbetraege.umrechnen (.tag false) (.tag ⟨2026,1,15⟩) 100 100 1 1 =
+      .tageskursNichtBelegt := by decide +kernel
 
 /-- **Frage:** Sind für 100,03 Euro netto bei 20 Prozent im kaufmännischen Modell 20,01 Euro möglich?
-    **Antwort:** Ja, für diese einzelne Position. -/
+    **Antwort:** Ja, für diese einzelne Position im kaufmännischen Modell; das Gesetz schreibt keine Rundung vor, bei abgeschnittener Rundung weicht 20,01 Euro vom Modell ab. -/
 theorem praxis_Rechnungsbetraege_grenze :
-    AustrianLawLean.UStG.Rechnungsbetraege.passend [(.normal,10003)] (.gesamt false false false 2001) true true = true := by decide +kernel
+    AustrianLawLean.UStG.Rechnungsbetraege.passend [(.normal,10003)] (.gesamt false false false 2001) .jePosten .kaufmaennisch = .passt ∧
+    AustrianLawLean.UStG.Rechnungsbetraege.passend [(.normal,10003)] (.gesamt false false false 2001) .jePosten .abschneiden = .weichtAb := by decide +kernel
 /-- **Frage:** Kann eine geringe Lizenzgebühr ab 2026 allein wegen der Höhe von der Mitteilung ausgenommen werden?
     **Antwort:** Nein. Die Ausnahme erfasst nur die Ziffern 1 bis 8. -/
 theorem praxis_BetrieblicheMeldung :
@@ -1377,7 +1379,7 @@ theorem praxis_BetrieblicheMeldung_grenze :
 /-- **Frage:** Schließt ein anderer elektronischer Prüfpfad die Echtheit automatisch aus?
     **Antwort:** Offen. Die ausdrücklich genannten Wege sind hinreichend. -/
 theorem praxis_Belegformen :
-    AustrianLawLean.UStG.Belegformen.elektronisch .anderer true true true true true = none := by decide +kernel
+    AustrianLawLean.UStG.Belegformen.elektronisch .anderer true true true true .offen = .echtheitOffen := by decide +kernel
 
 /-- **Frage:** Welche Daten stehen bei einer allein fehlenden Empfänger-UID bei 10.000,01 Euro brutto im inländischen Unternehmergeschäft gegenüber?
     **Antwort:** Bei Ergänzung am 7. Jänner im laufenden Verfahren stehen der 12. Dezember und der 7. Jänner gegenüber. -/
