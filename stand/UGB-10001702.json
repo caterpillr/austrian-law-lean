@@ -2011,7 +2011,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/UGB/UmlaufvermoegenWertansaetze.lean"
+        "AustrianLawLean/UGB/UmlaufvermoegenWertansaetze.lean",
+        "AustrianLawLean/UGB/UmlaufvermoegenWertansaetzeAllaussagen.lean"
       ]
     },
     {
@@ -2024,7 +2025,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/UGB/UmlaufvermoegenWertansaetze.lean"
+        "AustrianLawLean/UGB/UmlaufvermoegenWertansaetze.lean",
+        "AustrianLawLean/UGB/UmlaufvermoegenWertansaetzeAllaussagen.lean"
       ]
     },
     {
@@ -2037,7 +2039,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/UGB/UmlaufvermoegenWertansaetze.lean"
+        "AustrianLawLean/UGB/UmlaufvermoegenWertansaetze.lean",
+        "AustrianLawLean/UGB/UmlaufvermoegenWertansaetzeAllaussagen.lean"
       ]
     },
     {
@@ -2050,7 +2053,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/UGB/UmlaufvermoegenWertansaetze.lean"
+        "AustrianLawLean/UGB/UmlaufvermoegenWertansaetze.lean",
+        "AustrianLawLean/UGB/UmlaufvermoegenWertansaetzeAllaussagen.lean"
       ]
     },
     {

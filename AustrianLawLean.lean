@@ -1404,6 +1404,7 @@ import AustrianLawLean.Fragen.Tilgung
 import AustrianLawLean.Fragen.Todeserklaerung
 import AustrianLawLean.Fragen.Tourismusabgaben
 import AustrianLawLean.Fragen.Umgruendung
+import AustrianLawLean.Fragen.UmlaufvermoegenAllaussagen
 import AustrianLawLean.Fragen.Umweltinformation
 import AustrianLawLean.Fragen.Unfall
 import AustrianLawLean.Fragen.Unfallversicherung
@@ -2602,6 +2603,7 @@ import AustrianLawLean.UGB.StilleGesellschaftEinlageGewinn
 import AustrianLawLean.UGB.UeberwachungUebermittlungspflicht
 import AustrianLawLean.UGB.UmladungVerdeckLadezeit
 import AustrianLawLean.UGB.UmlaufvermoegenWertansaetze
+import AustrianLawLean.UGB.UmlaufvermoegenWertansaetzeAllaussagen
 import AustrianLawLean.UGB.UnbeschraenkbarkeitBefugnisse
 import AustrianLawLean.UGB.UnternehmensbezogeneGeschaefte
 import AustrianLawLean.UGB.UnternehmensuebergangHaftung
