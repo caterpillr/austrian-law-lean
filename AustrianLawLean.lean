@@ -1415,6 +1415,7 @@ import AustrianLawLean.Fragen.VerwaltungspraxisWohnung
 import AustrianLawLean.Fragen.Verwaltungsverfahren
 import AustrianLawLean.Fragen.Volksbegehren
 import AustrianLawLean.Fragen.Vormerkungen
+import AustrianLawLean.Fragen.VwGGAufwandersatzAllaussagen
 import AustrianLawLean.Fragen.Waehlerevidenz
 import AustrianLawLean.Fragen.Waffen
 import AustrianLawLean.Fragen.WaldBegriff
@@ -2739,6 +2740,7 @@ import AustrianLawLean.VStG.Verjaehrung
 import AustrianLawLean.VwGG.AllgemeineBestimmungen
 import AustrianLawLean.VwGG.AufschiebendeWirkung
 import AustrianLawLean.VwGG.Aufwandersatz
+import AustrianLawLean.VwGG.AufwandersatzAllaussagen
 import AustrianLawLean.VwGG.AufwandersatzAntrag
 import AustrianLawLean.VwGG.AufwandersatzMehrere
 import AustrianLawLean.VwGG.AufwandersatzSonderfaelle
