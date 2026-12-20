@@ -608,14 +608,65 @@ theorem rueckstand_samstag :
   decide
 
 /-- **§ 12 Abs 2 lit a gegen § 6 Abs 2 lit d:** Dauert der Rückstand eines Generalpächters länger als drei Monate, dann bei
-    gleicher Mahnung der eines Unterpächters erst recht länger als einen Monat; die Umkehrung gilt nicht. Hier als Beispiel für den Gegensatz (der
-    Satz für jedes Datum ist nicht bewiesen). -/
+    gleicher Mahnung der eines Unterpächters erst recht länger als einen Monat; die Umkehrung gilt nicht. Hier als Beispiel für den Gegensatz
+    (der Satz für jedes Datum: `rueckstand_general_ja_unter_ja`). -/
 theorem rueckstandsfrist_beispiele :
     generalpaechterRueckstandUeberFrist .zivilrecht beispielKalender ⟨2027, 1, 15⟩ ⟨2027, 4, 16⟩ = .ja ∧
     unterpaechterRueckstandUeberFrist .zivilrecht beispielKalender ⟨2027, 1, 15⟩ ⟨2027, 4, 16⟩ = .ja ∧
     unterpaechterRueckstandUeberFrist .zivilrecht beispielKalender ⟨2027, 1, 15⟩ ⟨2027, 3, 1⟩ = .ja ∧
     generalpaechterRueckstandUeberFrist .zivilrecht beispielKalender ⟨2027, 1, 15⟩ ⟨2027, 3, 1⟩ = .nein := by
   decide
+
+/-- Hilfssatz zu `rueckstand_general_ja_unter_ja`: Liegt der späteste mögliche Fristablauf von `a` nicht nach dem von `b` (und ist bei `a` das früheste nicht nach dem spätesten), dann folgt aus
+    „der Rückstand dauert nach `b` länger“ (`nicht (b.rechtzeitig tag) = ja`) dasselbe für `a`. Ausgewiesen als Hilfssatz über `Ende`, keine Aussage über das Gesetz. -/
+theorem nicht_rechtzeitig_ja_mono (a b : Fristende.Ende) (tag : AVG.Fristen.Tag) (ha : a.frueh ≤ a.spaet) (hs : a.spaet ≤ b.spaet)
+    (h : Wertung.nicht (b.rechtzeitig tag) = .ja) : Wertung.nicht (a.rechtzeitig tag) = .ja := by
+  cases a with
+  | am t =>
+    cases b with
+    | am u =>
+      simp only [Fristende.Ende.spaet] at hs
+      try simp only [Fristende.Ende.spaet, Fristende.Ende.frueh] at ha
+      simp only [Fristende.Ende.rechtzeitig, Wertung.ofBool, Wertung.nicht] at h ⊢
+      by_cases h1 : tag ≤ u <;> by_cases h2 : tag ≤ t <;> simp [h1, h2] at h ⊢ <;> (unfold AVG.Fristen.Tag at *; omega)
+    | offen f s =>
+      simp only [Fristende.Ende.spaet] at hs
+      try simp only [Fristende.Ende.spaet, Fristende.Ende.frueh] at ha
+      simp only [Fristende.Ende.rechtzeitig, Wertung.ofBool, Wertung.nicht] at h ⊢
+      by_cases h1 : tag ≤ f <;> by_cases h2 : s < tag <;> by_cases h3 : tag ≤ t <;> simp [h1, h2, h3] at h ⊢ <;> (unfold AVG.Fristen.Tag at *; omega)
+  | offen f s =>
+    cases b with
+    | am u =>
+      simp only [Fristende.Ende.spaet] at hs
+      try simp only [Fristende.Ende.spaet, Fristende.Ende.frueh] at ha
+      simp only [Fristende.Ende.rechtzeitig, Wertung.ofBool, Wertung.nicht] at h ⊢
+      by_cases h1 : tag ≤ u <;> by_cases h2 : tag ≤ f <;> by_cases h3 : s < tag <;> simp [h1, h2, h3] at h ⊢ <;> (unfold AVG.Fristen.Tag at *; omega)
+    | offen f' s' =>
+      simp only [Fristende.Ende.spaet] at hs
+      try simp only [Fristende.Ende.spaet, Fristende.Ende.frueh] at ha
+      simp only [Fristende.Ende.rechtzeitig, Wertung.nicht] at h ⊢
+      by_cases h1 : tag ≤ f' <;> by_cases h2 : s' < tag <;> by_cases h3 : tag ≤ f <;> by_cases h4 : s < tag <;>
+        simp [h1, h2, h3, h4] at h ⊢ <;> (unfold AVG.Fristen.Tag at *; omega)
+
+/-- **§ 6 Abs 2 lit d gegen § 12 Abs 2 lit a, für jede Mahnung (Lesart: Frist ab der Mahnung, `rueckstandUeberFrist`):** Dauert der
+    Rückstand eines Generalpächters nach der Mahnung länger als drei Monate (`ja`), dann bei gleicher Mahnung, gleichem Stichtag,
+    gleicher Regel und gleichem Fristkalender für freie Tage auch der eines Unterpächters länger als einen Monat; die Umkehrung gilt nicht
+    (`rueckstandsfrist_beispiele`). Voraussetzung ist ein gültiges Datum der Mahnung ab dem Jahr 2000 (`Datum.plusMonate_mono_monate`).
+    Das gilt auch bei offener Notifikation des Karfreitags, weil nur das späteste mögliche Ende verglichen wird. -/
+theorem rueckstand_general_ja_unter_ja (r : Fristende.Regel) (k : Fristende.Fristkalender) (mahnung stichtag : Datum)
+    (hg : mahnung.gueltig = true) (h2000 : 2000 ≤ mahnung.jahr)
+    (h : generalpaechterRueckstandUeberFrist r k mahnung stichtag = .ja) :
+    unterpaechterRueckstandUeberFrist r k mahnung stichtag = .ja := by
+  have hm := Datum.plusMonate_mono_monate mahnung 1 3 hg h2000 (by omega)
+  have he := (Fristende.ende_mono r k _ _ hm).2
+  exact nicht_rechtzeitig_ja_mono _ _ _ (Fristende.ende_frueh_le_spaet r k _) he h
+
+/-- Nicht-Leerheit zu `rueckstand_general_ja_unter_ja` (die Voraussetzungen sind erfüllbar; das Ergebnis steht schon in
+    `rueckstandsfrist_beispiele`): Mahnung am 15. Januar 2027, Stichtag 16. April 2027: Beide Rückstände dauern
+    länger als die Frist. -/
+example : unterpaechterRueckstandUeberFrist .zivilrecht beispielKalender ⟨2027, 1, 15⟩ ⟨2027, 4, 16⟩ = .ja :=
+  rueckstand_general_ja_unter_ja _ _ _ _ (by decide) (by decide)
+    (by decide)
 
 /-- § 7 Abs 5 Satz 1 und § 12 Abs 6 Satz 1: Die **Bestimmung ordnet die Aufhebung der Kündigung an** (`ja`), wenn sie nur auf den
     Zahlungsrückstand gestützt ist, der geschuldete Betrag vor Schluss der Verhandlung erster Instanz gezahlt ist (bei § 7 Abs 5 auch
