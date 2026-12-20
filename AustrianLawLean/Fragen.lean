@@ -15,6 +15,7 @@ import AustrianLawLean.UStG.Anzahlungsabgleich
 import AustrianLawLean.UStG.Warenuebergang
 import AustrianLawLean.EStG.Fahrzeugabgrenzung
 import AustrianLawLean.BAO.Zahlungsfolgen
+import AustrianLawLean.UStG.Meldepflicht
 import AustrianLawLean.Altersgrenzen
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.MRG.Mietvertrag
@@ -1341,5 +1342,14 @@ theorem praxis_Zahlungsfolgen :
     **Antwort:** Nein, der Höchstbetrag bleibt nach Rundung unter 50 Euro. -/
 theorem praxis_Zahlungsfolgen_grenze :
     AustrianLawLean.BAO.Zahlungsfolgen.zuschlag true (some false) 49994 = .ausgeschlossen := by decide +kernel
+/-- **Frage:** Reicht bei 55.000 Euro maßgeblichem Vorjahresumsatz eine um einen Cent zu niedrige Vorauszahlung für den Entfall?
+    **Antwort:** Nein. Der geschuldete Betrag muss im geprüften Fall bis zur Fälligkeit vollständig entrichtet sein. -/
+theorem praxis_Meldepflicht :
+    AustrianLawLean.UStG.Meldepflicht.entfall 2026 5500000 0 false (.zahlung 100 (some 99)) = some false := by decide +kernel
+
+/-- **Frage:** Verhindert ein einziges Vorquartal mit 50.000,01 Euro die EU-Betragsbedingung?
+    **Antwort:** Ja, auch bei niedrigem laufendem Umsatz. -/
+theorem praxis_Meldepflicht_grenze :
+    AustrianLawLean.UStG.Meldepflicht.quartalsbedingung 1 [0,5000001,0,0] = some false := by decide +kernel
 
 end AustrianLawLean.Fragen

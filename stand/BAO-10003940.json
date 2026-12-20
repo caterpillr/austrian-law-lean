@@ -49,6 +49,7 @@
         "AustrianLawLean/ElAbgG/Jahresabrechnung.lean",
         "AustrianLawLean/Faelle/Steuerbescheid.lean",
         "AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean",
+        "AustrianLawLean/UStG/Meldepflicht.lean",
         "AustrianLawLean/UmgrStG/Einbringung.lean",
         "AustrianLawLean/UmgrStG/UebertragungUndGruendung.lean"
       ]
@@ -353,6 +354,7 @@
         "AustrianLawLean/MinStG/Steuersaetze.lean",
         "AustrianLawLean/NEHG/Literpreis.lean",
         "AustrianLawLean/StabAbgG/Abgabe.lean",
+        "AustrianLawLean/UStG/Meldepflicht.lean",
         "AustrianLawLean/WerbeAbgG/Abgabe.lean"
       ],
       "notiz": "Abs 1 Satz 1 und 2 zitiert (Rundung auf Cent) Abs 4 zum Tageszinssatz in Zahlungsfolgen."
@@ -628,7 +630,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/BAO/Zahlungsfolgen.lean"
+        "AustrianLawLean/BAO/Zahlungsfolgen.lean",
+        "AustrianLawLean/UStG/Meldepflicht.lean"
       ]
     },
     {

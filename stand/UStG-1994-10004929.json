@@ -94,7 +94,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean"
+        "AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean",
+        "AustrianLawLean/UStG/Meldepflicht.lean"
       ]
     }
   ]

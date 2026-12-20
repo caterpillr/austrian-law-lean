@@ -60,7 +60,8 @@
         "AustrianLawLean/BAO/Zahlungsfolgen.lean",
         "AustrianLawLean/Faelle/Adventsgeschaeft.lean",
         "AustrianLawLean/Faelle/UrlaubUeberstunden.lean",
-        "AustrianLawLean/OeZG/Offenhaltezeiten.lean"
+        "AustrianLawLean/OeZG/Offenhaltezeiten.lean",
+        "AustrianLawLean/UStG/Meldepflicht.lean"
       ]
     },
     {

@@ -379,6 +379,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/UStG/Meldepflicht.lean",
         "AustrianLawLean/UStG/Veranlagung.lean"
       ]
     },
