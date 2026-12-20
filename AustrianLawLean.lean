@@ -1300,6 +1300,7 @@ import AustrianLawLean.Fragen.Jagdabgaben
 import AustrianLawLean.Fragen.JagdLaender
 import AustrianLawLean.Fragen.Journalisten
 import AustrianLawLean.Fragen.JugendschutzAusgehzeiten
+import AustrianLawLean.Fragen.JugendschutzGrenzminute
 import AustrianLawLean.Fragen.JugendschutzLaender
 import AustrianLawLean.Fragen.KaerntnerJugendschutz
 import AustrianLawLean.Fragen.Kammerumlagen
@@ -1723,6 +1724,7 @@ import AustrianLawLean.JournG.Veraeusserung
 import AustrianLawLean.Jugendschutz
 import AustrianLawLean.Jugendschutz.Allaussagen
 import AustrianLawLean.Jugendschutz.Ausgehzeiten
+import AustrianLawLean.Jugendschutz.AusgehzeitenGrenzminute
 import AustrianLawLean.KAKuG.Aufnahme
 import AustrianLawLean.KAKuG.Kostenbeitrag
 import AustrianLawLean.KAKuG.Krankengeschichte
