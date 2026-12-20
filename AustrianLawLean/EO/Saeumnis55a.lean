@@ -52,8 +52,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 55a (6 Treffer, alle gelesen), § 56 (21 Treffer, nur die ersten zehn gelesen, die übrigen nicht gelesen), § 57 (1 Treffer, gelesen), § 58 (8 Treffer, alle gelesen), § 59 (2 Treffer, gelesen), § 59a (0 Treffer). VwGH/VfGH: nicht abgefragt. Rechtssätze im Wortlaut:
-* § 55a, OGH **RS0129430** (`ECLI:AT:OGH0002:2014:RS0129430`, 3Ob5/14b; 2014-02-19): »Hat das vom Grundbuchsgericht verschiedene Bewilligungsgericht auf ein sich aus dem Grundbuch ergebendes Bewilligungshindernis (hier: Belastungs‑ und Veräußerungsverbot) erkennbar nicht Bedacht genommen, hat das Grundbuchsgericht den Vollzug der bewilligten Eintragung abzulehnen.« Einordnung: Ergänzung zu § 55a: die Folge für das Grundbuchsgericht, wenn das Bewilligungsgericht den Grundbuchsstand übergangen hat (`vollzugAblehnen55a`).
-* § 55a, OGH **RS0126778** (`ECLI:AT:OGH0002:2011:RS0126778`, 3Ob175/10x; 2011-04-13): »Der Betreibende muss zwar grundsätzlich bei einem Antrag auf Exekution zur Sicherstellung durch Zwangsverwaltung (§ 374 EO) behaupten und bescheinigen, dass der Sicherungszweck durch Pfandrechtsvormerkung nicht vollständig erreicht werden kann. Die Behauptung kann aber unterbleiben, wenn dem Gericht nach dem für die Exekution bedeutsamen Grundbuchsstand (§ 55a EO) der Umstand bekannt ist, dass eine Pfandrechtsvormerkung wegen eines eingetragenen Veräußerungs- und Belastungsverbots unzulässig wäre.« Einordnung: Anwendung des § 55a auf die Behauptungslast nach § 374 (`behauptung374_55a`); die Zwangsverwaltung selbst ist nicht modelliert.
+* § 55a, OGH **RS0129430** (`ECLI:AT:OGH0002:2014:RS0129430`, 3Ob5/14b; 2014-02-19): »Hat das vom Grundbuchsgericht verschiedene Bewilligungsgericht auf ein sich aus dem Grundbuch ergebendes Bewilligungshindernis (hier: Belastungs‑ und Veräußerungsverbot) erkennbar nicht Bedacht genommen, hat das Grundbuchsgericht den Vollzug der bewilligten Eintragung abzulehnen.« Einordnung: Ergänzung zu § 55a: die Folge für das Grundbuchsgericht, wenn das Bewilligungsgericht den Grundbuchsstand übergangen hat; Sicht Rechtsprechung in `vollzugAblehnen55a`, siehe Spannung ‚Vollzug der Eintragung durch das Grundbuchsgericht‘.
+* § 55a, OGH **RS0126778** (`ECLI:AT:OGH0002:2011:RS0126778`, 3Ob175/10x; 2011-04-13): »Der Betreibende muss zwar grundsätzlich bei einem Antrag auf Exekution zur Sicherstellung durch Zwangsverwaltung (§ 374 EO) behaupten und bescheinigen, dass der Sicherungszweck durch Pfandrechtsvormerkung nicht vollständig erreicht werden kann. Die Behauptung kann aber unterbleiben, wenn dem Gericht nach dem für die Exekution bedeutsamen Grundbuchsstand (§ 55a EO) der Umstand bekannt ist, dass eine Pfandrechtsvormerkung wegen eines eingetragenen Veräußerungs- und Belastungsverbots unzulässig wäre.« Einordnung: Anwendung des § 55a auf die Behauptungslast nach § 374; Sicht Rechtsprechung in `behauptung374_55a`, siehe Spannung ‚Behauptung nach § 374 bei bekanntem Grundbuchsstand‘; die Zwangsverwaltung selbst ist nicht modelliert.
 * § 55a, LG Feldkirch **RFE0000183** (`ECLI:AT:LG00929:2008:RFE0000183`, 2R309/08v; 2008-12-03; Gericht zweiter Instanz, nicht bindend): »1. Auch wenn seit der Einführung des § 55a EO, der die amtswegige Berücksichtigung des Grundbuchsstandes anordnet, im Exekutionsverfahren in der Regel die Beibringung einer Grundbuchsabschrift nicht mehr erforderlich ist, kann die Notwendigkeit der Kenntnis des aktuellen Grundbuchstandes den Zuspruch der mit der Beschaffung einer Grundbuchsabfrage verbundenen Barauslagen rechtfertigen. 2. Die mit der automationsunterstützten Besorgung von Grundbuchsabschriften verbundene Mühewaltung eines Rechtsanwaltes stellt einen Vorgang dar, der von der Wertigkeit einer Besprechung im Fernsprechweg vergleichbar ist und daher nach TP 8 RAT zu entlohnen ist. Daraus folgt, dass solche Erhebungen (abgesehen von den damit verbundenen Barauslagen) durch den Einheitssatz nach § 23 RATG abgegolten sind.« Einordnung: Kosten der Grundbuchsabfrage, siehe Spannung ‚Kosten der Grundbuchsabfrage‘; nicht modelliert (Kostenrecht).
 * § 55a, OLG Wien **RW0000434** (`ECLI:AT:OLG0009:2008:RW0000434`, 1R82/08y; 2008-07-07; Gericht zweiter Instanz, nicht bindend): »1. Grundsätzlich darf die Exekution zur Sicherstellung durch Zwangsverwaltung nur dann bewilligt werden, wenn der Sicherungszweck nicht schon durch ein exekutives Pfandrecht oder eine bücherliche Pfandrechtsvormerkung erreichbar ist. Ein rechtsgeschäftliches Pfandrecht schließt die Zwangsverwaltung durch Sicherstellung hingegen nicht aus. 2. Solange ein Eigentümer eines allfälligen Superädifikates sein Recht nicht mit Klage nach § 37 EO geltend macht, ist ein Bauwerk als Zubehör im Liegenschaftsexekutionsverfahren zu behandeln. 3. Die Kosten der Einholung eines Firmenbuchauszuges sind bei einer Exekution nach § 331 EO im Zusammenhang mit Ansprüchen des Verpflichteten gegen eine Gesellschaft zur Rechtsverwirklichung notwendig.« Einordnung: Punkte 1 und 2 betreffen § 374 und das Superädifikat als Zubehör, Punkt 3 die Kosten eines Firmenbuchauszugs; keine Aussage zu § 55a selbst, nicht modelliert.
 * § 55a, LG für ZRS Graz **RGZ0000022** (`ECLI:AT:LG00638:2007:RGZ0000022`, 4R157/07y; 2007-05-24; Gericht zweiter Instanz, nicht bindend): »Kosten einer Grundbuchsabschrift stellen grundsätzlich keine zur Rechtsverwirklichung notwendigen Kosten mehr dar.« Einordnung: Kosten einer Grundbuchsabschrift, siehe Spannung ‚Kosten der Grundbuchsabfrage‘; nicht modelliert.
@@ -109,6 +109,24 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 55a (6 Treffer, alle gelese
 
 **Modell:** `wiedereinsetzung58` rechnet für das Verfahren der Vollstreckbarerklärung beide Sichten: nach dem Wortlaut ausgeschlossen, nach der Rechtsprechung § 146 ZPO (`ZPO.VersaeumungWiedereinsetzung.wiedereinsetzungPflicht`); `wiedereinsetzungBeide58` gibt dann `offen` (`wiedereinsetzung58_sichten`).
 
+### Vollzug der Eintragung durch das Grundbuchsgericht
+**Art:** Ergänzung
+
+**Wortlaut:** § 55a Satz 1 EO: „Ist für eine Entscheidung des Gerichts die Kenntnis des Grundbuchsstands von Bedeutung, so hat es diesen von Amts wegen zu erheben.“ (NOR40034052)
+
+**Rechtsprechung:** OGH RS0129430, 3Ob5/14b, 2014-02-19: »Hat das vom Grundbuchsgericht verschiedene Bewilligungsgericht auf ein sich aus dem Grundbuch ergebendes Bewilligungshindernis (hier: Belastungs‑ und Veräußerungsverbot) erkennbar nicht Bedacht genommen, hat das Grundbuchsgericht den Vollzug der bewilligten Eintragung abzulehnen.«
+
+**Modell:** § 55a sagt über den Vollzug durch das Grundbuchsgericht nichts. `vollzugAblehnen55a` rechnet beide Sichten: nach dem Wortlaut ‚nicht geregelt‘, nach der Rechtsprechung bei verschiedenen Gerichten und erkennbar übergangenem Hindernis `besteht`; `vollzugAblehnenBeide55a` gibt dann `offen` (`vollzugAblehnen55a_sichten`).
+
+### Behauptung nach § 374 bei bekanntem Grundbuchsstand
+**Art:** Ergänzung
+
+**Wortlaut:** § 55a Satz 1 EO: „Ist für eine Entscheidung des Gerichts die Kenntnis des Grundbuchsstands von Bedeutung, so hat es diesen von Amts wegen zu erheben.“ (NOR40034052)
+
+**Rechtsprechung:** OGH RS0126778, 3Ob175/10x, 2011-04-13: »Die Behauptung kann aber unterbleiben, wenn dem Gericht nach dem für die Exekution bedeutsamen Grundbuchsstand (§ 55a EO) der Umstand bekannt ist, dass eine Pfandrechtsvormerkung wegen eines eingetragenen Veräußerungs- und Belastungsverbots unzulässig wäre.«
+
+**Modell:** § 55a sagt über die Behauptungslast nach § 374 nichts (§ 374 ist nicht modelliert). `behauptung374_55a` rechnet beide Sichten: nach dem Wortlaut ‚nicht geregelt‘, nach der Rechtsprechung grundsätzlich `besteht`, bei aus dem Grundbuch bekanntem Verbot `ausgeschlossen`; `behauptungBeide374_55a` gibt für alle Eingaben `offen` (`behauptung374_55a_sichten`, `behauptungBeide374_55a_offen`).
+
 ### Kosten der Grundbuchsabfrage
 **Art:** Gerichte
 
@@ -120,12 +138,11 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 55a (6 Treffer, alle gelese
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **Bedeutung bei Satz 2 (§ 55a):** Satz 2 nennt keine eigene Voraussetzung. Das Modell nimmt an, dass die Bedeutung für eine Entscheidung (Satz 1) auch für die Einsicht in die Kartei gilt (`erhebung55a`). Für Superädifikate nennt § 55a nur die Kartei, für verbücherte Liegenschaften nur das Grundbuch; die jeweils andere Quelle ist ‚nicht geregelt‘.
+* **Bedeutung bei Satz 2 (§ 55a):** Satz 2 nennt keine eigene Voraussetzung. Ob die Bedeutung für eine Entscheidung (Satz 1) auch für die Einsicht in die Kartei gilt, ist eine Lesart (`Lesart55a`, `erhebungNach55a`): bedingt wie Satz 1 oder nach dem Wortlaut unbedingt. `erhebung55a` rechnet beide und gibt `offen`, wo sie abweichen (Bedeutung verneint oder offen, `erhebung55a_lesarten`); bei Bedeutung sind sie für alle Objekte und Quellen gleich (`erhebung55a_lesarten_gleich`). Für Superädifikate nennt § 55a nur die Kartei, für verbücherte Liegenschaften nur das Grundbuch; die jeweils andere Quelle ist ‚nicht geregelt‘.
 * **Fristende an einem freien Tag (§ 56 Abs 3):** Ob § 126 Abs 2 ZPO über § 78 EO das Ende einer vom Gericht gesetzten Äußerungsfrist verschiebt, sagt § 56 nicht: `offen` zwischen beiden Enden (`fristEnde56`, `fristVersaeumt56_feiertag`); der Rahmen ist derselbe wie bei `ZPO.Bevollmaechtigte34.tagesfristEndeOffen` (`fristEnde56_wie_34ZPO`).
 * **Zustimmung nach Ablauf der Äußerungsfrist (§ 58 Abs 3):** Langt die Zustimmung erst nach dem frühesten Ende der Äußerungsfrist ein, sagt der Text nicht, ob noch die Zustimmung oder schon der Ablauf maßgebend ist: `offen` zwischen beiden (`beginn58`, `beginn58_beispiele`).
-* **Zählweise der drei Tage (§ 59a Satz 3):** ‚mindestens drei Tage vor‘: der Verhandlungstag zählt nicht (Annahme); ob ein freier Tag das Ende auf den vorangehenden Werktag vorverlegt, sagt der Text nicht: `offen` dazwischen (`bekanntgabeEnde59a`, `anwesenheit59a_feiertag`). Der Satz endet in der RIS-Fassung ohne Schlusspunkt.
-* **Nicht beigezogener Schriftführer (§ 59 Abs 4):** Ob ein Schriftführer, der der Tagsatzung nicht beigezogen war, unterschreiben darf, sagt der Text nicht (‚nicht geregelt‘, `unterschrift59`).
-* **Voraussetzungen der Wort- und Bildübertragung (§ 59a Satz 1):** ‚sofern‘ wird wie in `ZPO.TagsatzungAnberaumung.videotagsatzungMoeglich` als abschließende Voraussetzung der Befugnis gelesen (`ZPO.FristenFestsetzung.befugnis`): fehlt eine, ist die Befugnis ausgeschlossen. So stimmen beide Modelle ohne Widerspruch überein (`video59a_wie_132a`).
+* **Zählweise der drei Tage (§ 59a Satz 3):** ‚mindestens drei Tage vor‘ kann den Abstand der Tage meinen (spätestens drei Tage vor dem Tag der Verhandlung) oder drei volle Tage dazwischen (spätestens vier Tage davor). Beides ist Lesart (`Zaehlung59a`, `bekanntgabeEnde59a`, `anwesenheitNach59a`); `anwesenheit59a` rechnet beide und gibt `offen`, wo sie abweichen. Ob ein freier Tag das Ende auf den vorangehenden Werktag vorverlegt, sagt der Text auch nicht: `offen` dazwischen (`anwesenheit59a_feiertag`). Der Satz endet in der RIS-Fassung ohne Schlusspunkt.
+* **Voraussetzungen der Wort- und Bildübertragung (§ 59a Satz 1):** § 132a Abs 1 Satz 2 ZPO sagt ‚Voraussetzung ist‘, § 59a nur ‚sofern‘, ohne ‚nur‘. Ob die Voraussetzungen abschließend sind (fehlt eine, ist die Befugnis ausgeschlossen, wie in `ZPO.TagsatzungAnberaumung.videotagsatzungMoeglich`) oder nur hinreichend (fehlt eine, sagt Satz 1 nichts), ist eine Lesart (`Lesart59a`, `videoNach59a`). `video59a` rechnet beide und gibt bei fehlender Voraussetzung `offen` (`video59a_lesarten`). Nur in der Lesart ‚abschließend‘ stimmt § 59a ohne Widerspruch mit § 132a ZPO überein (`video59a_wie_132a`).
 
 ## Befunde
 
@@ -139,22 +156,25 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 55a (6 Treffer, alle gelese
 * **Wiedereinsetzung (`wiedereinsetzung58_allgemein`, `wiedereinsetzung58_sichten`):** Für alle Anträge: im Exekutionsverfahren ausgeschlossen, im Prozess genau § 146 ZPO; bei der Vollstreckbarerklärung weichen die Sichten ab.
 * **Fristbeginn (`beginn58_beispiele`):** Zustimmung vor dem frühesten Ende der Äußerungsfrist: ihr Tag; keine Zustimmung: das Ende der Äußerungsfrist (offen 8. oder 9. 12.).
 * **Öffentlichkeit (`oeffentlich59_gegen_171ZPO`):** Die Verhandlung im Exekutionsverfahren ist nicht öffentlich, die vor dem erkennenden Gericht nach § 171 ZPO öffentlich.
-* **Protokoll (`protokoll59_wie_207ZPO`, `unterschrift59_gegen_212ZPO`):** Für Richter und Schriftführer dieselbe Protokollpflicht wie nach § 207 ZPO; die Unterschrift der Parteien, die die ZPO beim Vergleich verlangt, schließt § 59 Abs 4 aus.
-* **Videoverhandlung (`video59a_wie_132a`, `video59a_gegen_132a`):** Ohne Widerspruch und bei nicht erforderlicher Anwesenheit für alle Wertungen gleich wie § 132a ZPO; ein rechtzeitiger Widerspruch schließt nur nach der ZPO aus; der Versteigerungstermin nur nach § 59a.
-* **Rückwärtsfrist über den Feiertag (`anwesenheit59a_feiertag`):** Verhandlung am 11. 12. 2026: Bekanntgabe am 7. 12. rechtzeitig, am 8. 12. (Feiertag) `offen`, am 9. 12. nicht.
+* **Grundbuchsstand (`erhebung55a_lesarten`, `erhebung55a_lesarten_gleich`, `vollzugAblehnen55a_sichten`, `behauptungBeide374_55a_offen`):** Die Lesarten des Satzes 2 weichen nur ab, wenn die Bedeutung für eine Entscheidung verneint oder offen ist. Die Rechtssätze RS0129430 und RS0126778 gehen über § 55a hinaus; mit dem Wortlaut zusammen `offen`.
+* **Protokoll (`protokoll59_wie_207ZPO`, `unterschrift59_gegen_212ZPO`):** Für Richter und Schriftführer dieselbe Protokollpflicht wie nach § 207 ZPO; die Unterschrift der Parteien, die die ZPO beim Vergleich verlangt, schließt § 59 Abs 4 aus (‚nur‘), ebenso die eines nicht beigezogenen Schriftführers.
+* **Videoverhandlung (`video59a_wie_132a`, `video59a_lesarten`, `video59a_gegen_132a`):** In der Lesart ‚abschließend‘ ohne Widerspruch und bei nicht erforderlicher Anwesenheit für alle Wertungen gleich wie § 132a ZPO; fehlt eine Voraussetzung, schließt die ZPO aus, § 59a bleibt zwischen den Lesarten `offen`; ein rechtzeitiger Widerspruch schließt nur nach der ZPO aus; der Versteigerungstermin nur nach § 59a.
+* **Rückwärtsfrist über den Feiertag (`anwesenheit59a_feiertag`):** Verhandlung am 11. 12. 2026: Bekanntgabe am 7. 12. rechtzeitig, am 8. 12. (Feiertag) `offen`, am 9. 12. nicht; Verhandlung am 14. 12.: am 10. 12. rechtzeitig, am 11. 12. `offen` (Zählweise).
 
 **Annahmen:**
 
-* Kodierung: Pflicht und Befugnis = `besteht`; ‚nicht‘, ‚nicht mehr‘, ‚unerstreckbar‘, ‚findet nicht statt‘, ‚nur vom‘ und ‚lediglich‘ = `ausgeschlossen`; der Text schweigt = ‚nicht geregelt‘.
+* Kodierung: Pflicht und Befugnis = `besteht`; ‚nicht‘, ‚nicht mehr‘, ‚unerstreckbar‘, ‚findet nicht statt‘, ‚nur vom‘, ‚mit Ausnahme‘ und ‚lediglich‘ = `ausgeschlossen`; der Text schweigt = ‚nicht geregelt‘. Lesarten (`Lesart55a`, `Lesart59a`, `Zaehlung59a`) sind Eingaben ohne Voreinstellung; die Funktionen ohne Lesart rechnen beide.
 * Ladung, Erscheinen, Äußerung, Zustimmung, Ankündigung, Versteigerungstermin, Technik, schriftliche Bekanntgabe und Tage sind Tatsachen (Eingaben, Tage als `KalenderTag`); die Bedeutung des Grundbuchsstands, die Versäumung, die Tunlichkeit und die Erforderlichkeit der Anwesenheit sind Wertungen.
 * Das Verfahren (Exekutionsverfahren oder Prozess nach der ZPO) ist Eingabe über `Antraege50.Verfahren50`; § 58 Abs 2 Halbsatz 2 und OGH RS0001878 tragen die Trennung.
 * Der Zustelltag zählt bei § 56 Abs 3 nicht (§ 125 ZPO über § 78 EO).
 
 ## Mutationstest
 
-`tools/mutiere.py` mit `-j 1` (ohne das Muster `musterProtokoll59`): 95 Mutanten, 83 gültig, 79 getötet, 4 überlebt, 12 ungültig. Die 4 Überlebenden sind gleichwertig: ‚<‘ statt ‚≤‘ zwischen Äußerungstag und Stichtag in `fristVersaeumt56` (bei Gleichheit rechnen beide Zweige denselben Tag); ein verneintes Ankündigungsmerkmal in der Wortlaut-Sicht von `zustimmungBeide56` (die Wortlaut-Sicht liest es nicht); vertauschte Argumente von `Zustaendigkeit5b.beide5b` in `wiedereinsetzungBeide58` und des Kleene-‚und‘ in `video59a` (beide symmetrisch). Seit diesem Lauf sind keine Sätze hinzugekommen; er ist der Endstand.
+`tools/mutiere.py` mit `-j 1` (ohne das Muster `musterProtokoll59`): 95 Mutanten, 83 gültig, 79 getötet, 4 überlebt, 12 ungültig. Die 4 Überlebenden sind gleichwertig: ‚<‘ statt ‚≤‘ zwischen Äußerungstag und Stichtag in `fristVersaeumt56` (bei Gleichheit rechnen beide Zweige denselben Tag); ein verneintes Ankündigungsmerkmal in der Wortlaut-Sicht von `zustimmungBeide56` (die Wortlaut-Sicht liest es nicht); vertauschte Argumente von `Zustaendigkeit5b.beide5b` in `wiedereinsetzungBeide58` und des Kleene-‚und‘ in `video59a` (in der damaligen Fassung, heute in `videoNach59a`; beide symmetrisch). Dieser erste Lauf ist der Endstand für die im Review nicht geänderten Definitionen.
 
-Handmutanten (Kopien unter `~/scratch/eo/tmp-Saeumnis55a/`, nicht im Repo) für die Definitionen ohne gültigen Werkzeug-Mutanten und ohne Killer: `behauptung374_55a` (3 Zweige), `wiedereinsetzung58` (4 Zweige), `parteien59a` (feste Antwort statt `ZPO.TagsatzungAnberaumung.parteienRecht`) und `wiedereinsetzungBeide58` (Wortlaut-Sicht doppelt): 9 Handmutanten, 9 getötet (`grundbuch55a_rechtsprechung`, `wiedereinsetzung58_allgemein`, `wiedereinsetzung58_sichten`, `parteien59a_beispiele`).
+Handmutanten des ersten Laufs (Kopien unter `~/scratch/eo/tmp-Saeumnis55a/`, nicht im Repo) für die Definitionen ohne gültigen Werkzeug-Mutanten und ohne Killer: `wiedereinsetzung58` (4 Zweige), `parteien59a` (feste Antwort statt `ZPO.TagsatzungAnberaumung.parteienRecht`) und `wiedereinsetzungBeide58` (Wortlaut-Sicht doppelt), getötet von `wiedereinsetzung58_allgemein`, `wiedereinsetzung58_sichten` und `parteien59a_beispiele`; die damaligen Handmutanten zu `behauptung374_55a` sind durch den Nachlauf ersetzt.
+
+Nachlauf nach dem Review (Lesarten in § 55a Satz 2, § 59a Satz 1 und 3, Sichten zu RS0129430 und RS0126778, § 59 Abs 4), `tools/mutiere.py` mit `-j 1` nur für die geänderten und neuen Definitionen (`erhebungNach55a`, `erhebung55a`, `vollzugAblehnen55a`, `vollzugAblehnenBeide55a`, `behauptung374_55a`, `behauptungBeide374_55a`, `unterschrift59`, `videoNach59a`, `video59a`, `bekanntgabeEnde59a`, `anwesenheitNach59a`, `anwesenheit59a`): 37 Mutanten, 30 gültig, 25 getötet, 5 überlebt, 7 ungültig. Die 5 Überlebenden sind gleichwertig: vertauschte Argumente von `Zustaendigkeit5b.beide5b` in `erhebung55a` und `behauptungBeide374_55a` (symmetrisch); in `vollzugAblehnenBeide55a` vertauschte Wertungen in der Wortlaut-Sicht (sie liest sie nicht) und in der Rechtsprechungs-Sicht (Kleene-‚und‘, kommutativ); vertauschte Glieder des Kleene-‚und‘ in `videoNach59a`. Für `erhebungNach55a` und `behauptung374_55a` ohne gültigen Werkzeug-Mutanten 8 Handmutanten (je Zweig ein anderer Ausgang), alle getötet (`erhebung55a_beispiele`, `erhebung55a_lesarten`, `behauptung374_55a_sichten`, `behauptungBeide374_55a_offen`).
 
 ## Nicht modelliert
 
@@ -196,30 +216,61 @@ inductive Quelle55a where
   | kartei
   deriving DecidableEq, Repr
 
-/-- **§ 55a Satz 1 und 2:** Hat das Gericht den Stand von Amts wegen in dieser Quelle zu erheben? Ist die Kenntnis ‚für eine Entscheidung des Gerichts … von Bedeutung‘ (Wertung): bei einer verbücherten Liegenschaft im Grundbuch (Satz 1), bei unverbücherten Liegenschaften und Superädifikaten in der Liegenschafts- und Bauwerkskartei (Satz 2; Annahme: die Bedeutung des Satzes 1 gilt auch dort). Pflicht `besteht`; die andere Quelle nennt § 55a für das Objekt nicht (‚nicht geregelt‘).
+/-- Wie § 55a Satz 2 zur Voraussetzung des Satzes 1 steht (Lesart, keine Voreinstellung). -/
+inductive Lesart55a where
+  /-- Die Voraussetzung des Satzes 1 (die Kenntnis ist für eine Entscheidung von Bedeutung) gilt auch für die Einsicht in die Kartei. -/
+  | bedingt
+  /-- Satz 2 nach seinem Wortlaut, ohne eigene Voraussetzung: die Einsicht ist in jedem Fall zu nehmen. -/
+  | unbedingt
+  deriving DecidableEq, Repr
+
+/-- **§ 55a Satz 1 und 2 (eine Lesart):** Hat das Gericht den Stand von Amts wegen in dieser Quelle zu erheben? Bei einer verbücherten Liegenschaft im Grundbuch, wenn die Kenntnis ‚für eine Entscheidung des Gerichts … von Bedeutung‘ ist (Wertung, Satz 1). Bei unverbücherten Liegenschaften und Superädifikaten in der Liegenschafts- und Bauwerkskartei (Satz 2): nach `Lesart55a.bedingt` unter derselben Voraussetzung, nach `Lesart55a.unbedingt` stets (`besteht`). Die andere Quelle nennt § 55a für das Objekt nicht (‚nicht geregelt‘).
+    * @key p55a/t1/satz1
+    * @key p55a/t1/satz2 -/
+def erhebungNach55a (l : Lesart55a) (bedeutung : Wertung) (o : Objekt55a) (q : Quelle55a) : Ausgang :=
+  match o, q with
+  | .unbeweglich (.buecherlich _ _), .grundbuch => folgeWenn bedeutung
+  | .unbeweglich (.superaedifikat _), .kartei | .unverbuechert, .kartei =>
+    match l with
+    | .bedingt => folgeWenn bedeutung
+    | .unbedingt => .besteht
+  | _, _ => .nichtGeregelt
+
+/-- **§ 55a Satz 1 und 2 (beide Lesarten):** gleich, dann dieser Ausgang; sonst `offen` (`Zustaendigkeit5b.beide5b`).
     * @key p55a/t1/satz1
     * @key p55a/t1/satz2 -/
 def erhebung55a (bedeutung : Wertung) (o : Objekt55a) (q : Quelle55a) : Ausgang :=
-  let passend : Bool := match o, q with
-    | .unbeweglich (.buecherlich _ _), .grundbuch => true
-    | .unbeweglich (.superaedifikat _), .kartei => true
-    | .unverbuechert, .kartei => true
-    | _, _ => false
-  if passend then folgeWenn bedeutung else .nichtGeregelt
+  beide5b (erhebungNach55a .bedingt bedeutung o q) (erhebungNach55a .unbedingt bedeutung o q)
 
-/-- **§ 55a mit OGH RS0129430 (Rechtsprechung):** Hat das Grundbuchsgericht den Vollzug der bewilligten Eintragung abzulehnen? Wenn ‚das vom Grundbuchsgericht verschiedene Bewilligungsgericht‘ (Gerichte als Zahlen) ‚auf ein sich aus dem Grundbuch ergebendes Bewilligungshindernis … erkennbar nicht Bedacht genommen‘ hat (zwei Wertungen): `besteht`; dasselbe Gericht oder sonst ‚nicht geregelt‘.
+/-- **§ 55a mit OGH RS0129430 (je Sicht):** Hat das Grundbuchsgericht den Vollzug der bewilligten Eintragung abzulehnen? Nach dem **Wortlaut** sagt § 55a über den Vollzug durch das Grundbuchsgericht nichts (‚nicht geregelt‘). Nach der **Rechtsprechung**: wenn ‚das vom Grundbuchsgericht verschiedene Bewilligungsgericht‘ (Gerichte als Zahlen) ‚auf ein sich aus dem Grundbuch ergebendes Bewilligungshindernis … erkennbar nicht Bedacht genommen‘ hat (zwei Wertungen), `besteht`; dasselbe Gericht oder sonst ‚nicht geregelt‘.
     * @key p55a/t1/satz1 -/
-def vollzugAblehnen55a (bewilligungsgericht grundbuchsgericht : Nat) (hindernisAusGrundbuch nichtBedachtGenommen : Wertung) : Ausgang :=
-  if bewilligungsgericht = grundbuchsgericht then .nichtGeregelt
-  else folgeWenn (Wertung.und hindernisAusGrundbuch nichtBedachtGenommen)
+def vollzugAblehnen55a (s : Sicht5b) (bewilligungsgericht grundbuchsgericht : Nat) (hindernisAusGrundbuch nichtBedachtGenommen : Wertung) :
+    Ausgang :=
+  match s with
+  | .wortlaut => .nichtGeregelt
+  | .rechtsprechung =>
+    if bewilligungsgericht = grundbuchsgericht then .nichtGeregelt
+    else folgeWenn (Wertung.und hindernisAusGrundbuch nichtBedachtGenommen)
 
-/-- **§ 55a mit OGH RS0126778 (Rechtsprechung zu § 374):** Muss der Betreibende im Antrag auf Exekution zur Sicherstellung durch Zwangsverwaltung behaupten, dass der Sicherungszweck durch Pfandrechtsvormerkung nicht vollständig erreicht werden kann? ‚grundsätzlich‘ ja (`besteht`); die Behauptung ‚kann aber unterbleiben‘, wenn dem Gericht nach dem Grundbuchsstand (§ 55a) bekannt ist, dass die Vormerkung wegen eines eingetragenen Veräußerungs- und Belastungsverbots unzulässig wäre (Wertung): dann `ausgeschlossen`.
+/-- **§ 55a mit OGH RS0129430 (beide Sichten):** gleich, dann dieser Ausgang; sonst `offen`.
     * @key p55a/t1/satz1 -/
-def behauptung374_55a (verbotAusGrundbuchBekannt : Wertung) : Ausgang :=
-  match verbotAusGrundbuchBekannt with
-  | .ja => .ausgeschlossen
-  | .nein => .besteht
-  | .offen => .offen
+def vollzugAblehnenBeide55a (bewilligungsgericht grundbuchsgericht : Nat) (hindernisAusGrundbuch nichtBedachtGenommen : Wertung) : Ausgang :=
+  beide5b (vollzugAblehnen55a .wortlaut bewilligungsgericht grundbuchsgericht hindernisAusGrundbuch nichtBedachtGenommen)
+    (vollzugAblehnen55a .rechtsprechung bewilligungsgericht grundbuchsgericht hindernisAusGrundbuch nichtBedachtGenommen)
+
+/-- **§ 55a mit OGH RS0126778 (je Sicht, Rechtsprechung zu § 374):** Muss der Betreibende im Antrag auf Exekution zur Sicherstellung durch Zwangsverwaltung behaupten, dass der Sicherungszweck durch Pfandrechtsvormerkung nicht vollständig erreicht werden kann? Nach dem **Wortlaut** sagt § 55a über diese Behauptung nichts (‚nicht geregelt‘; § 374 ist nicht modelliert). Nach der **Rechtsprechung** ‚grundsätzlich‘ ja (`besteht`); die Behauptung ‚kann aber unterbleiben‘, wenn dem Gericht nach dem Grundbuchsstand (§ 55a) bekannt ist, dass die Vormerkung wegen eines eingetragenen Veräußerungs- und Belastungsverbots unzulässig wäre (Wertung): dann `ausgeschlossen`.
+    * @key p55a/t1/satz1 -/
+def behauptung374_55a (s : Sicht5b) (verbotAusGrundbuchBekannt : Wertung) : Ausgang :=
+  match s, verbotAusGrundbuchBekannt with
+  | .wortlaut, _ => .nichtGeregelt
+  | .rechtsprechung, .ja => .ausgeschlossen
+  | .rechtsprechung, .nein => .besteht
+  | .rechtsprechung, .offen => .offen
+
+/-- **§ 55a mit OGH RS0126778 (beide Sichten):** gleich, dann dieser Ausgang; sonst `offen`.
+    * @key p55a/t1/satz1 -/
+def behauptungBeide374_55a (verbotAusGrundbuchBekannt : Wertung) : Ausgang :=
+  beide5b (behauptung374_55a .wortlaut verbotAusGrundbuchBekannt) (behauptung374_55a .rechtsprechung verbotAusGrundbuchBekannt)
 
 /-! ## Säumnis und Zustimmung (§ 56) -/
 
@@ -424,32 +475,61 @@ inductive Unterzeichner59 where
   | partei
   deriving DecidableEq, Repr
 
-/-- **§ 59 Abs 4:** Ist die Unterschrift dieser Person erforderlich? ‚sofern nichts anderes … angeordnet ist‘ (Tatsache: dann ‚nicht geregelt‘), ‚nur vom Richter und dem der Tagsatzung beigezogenen Schriftführer‘: für sie `besteht`, für Parteien und Beteiligte `ausgeschlossen`; ein nicht beigezogener Schriftführer ist nicht genannt.
+/-- **§ 59 Abs 4:** Ist das Protokoll von dieser Person zu unterschreiben? ‚sofern nichts anderes … angeordnet ist‘ (Tatsache: dann ‚nicht geregelt‘), ‚nur vom Richter und dem der Tagsatzung beigezogenen Schriftführer‘: von ihnen `besteht`; von allen anderen nicht (`ausgeschlossen`, wegen ‚nur‘), auch nicht von einem Schriftführer, der der Tagsatzung nicht beigezogen war, und nicht von Parteien und Beteiligten.
     * @key p59/abs4 -/
 def unterschrift59 (u : Unterzeichner59) (andersAngeordnet : Bool) : Ausgang :=
   if andersAngeordnet then .nichtGeregelt
   else match u with
     | .richter => .besteht
     | .schriftfuehrer true => .besteht
-    | .schriftfuehrer false => .nichtGeregelt
+    | .schriftfuehrer false => .ausgeschlossen
     | .partei => .ausgeschlossen
 
 /-! ## Verhandlung mit Wort- und Bildübertragung (§ 59a) -/
 
-/-- **§ 59a Satz 1:** Kann das Gericht die Verhandlung, Tagsatzung oder Einvernehmung mit Wort- und Bildübertragung durchführen? ‚mit Ausnahme des Versteigerungstermins‘ (Tatsache: `ausgeschlossen`); sonst ‚sofern‘ die persönliche Anwesenheit nicht erforderlich ist (Wertung), die Vorgangsweise tunlich ist (Wertung) und die technischen Voraussetzungen vorhanden sind (Tatsache): Befugnis `besteht` (`ZPO.FristenFestsetzung.befugnis`), fehlt eine Voraussetzung, `ausgeschlossen`. Einen Widerspruch der Parteien kennt § 59a anders als § 132a ZPO nicht; die Parteien können die Vorgangsweise ‚lediglich anregen‘ (Satz 2, `parteien59a`). Abgleich: `video59a_wie_132a`, `video59a_gegen_132a`.
+/-- Wie ‚sofern‘ in § 59a Satz 1 zu lesen ist (Lesart, keine Voreinstellung). -/
+inductive Lesart59a where
+  /-- Abschließende Voraussetzungen, wie § 132a Abs 1 Satz 2 ZPO (‚Voraussetzung ist‘): fehlt eine, ist die Befugnis ausgeschlossen. -/
+  | abschliessend
+  /-- Hinreichende Voraussetzungen (‚sofern‘ ohne ‚nur‘): fehlt eine, sagt Satz 1 nichts. -/
+  | hinreichend
+  deriving DecidableEq, Repr
+
+/-- **§ 59a Satz 1 (eine Lesart):** Kann das Gericht die Verhandlung, Tagsatzung oder Einvernehmung mit Wort- und Bildübertragung durchführen? ‚mit Ausnahme des Versteigerungstermins‘ (Tatsache: `ausgeschlossen`); sonst ‚sofern‘ die persönliche Anwesenheit nicht erforderlich ist (Wertung), die Vorgangsweise tunlich ist (Wertung) und die technischen Voraussetzungen vorhanden sind (Tatsache), Kleene-‚und‘: dann Befugnis `besteht`. Fehlt eine Voraussetzung, nach `Lesart59a.abschliessend` `ausgeschlossen` (`ZPO.FristenFestsetzung.befugnis`), nach `Lesart59a.hinreichend` ‚nicht geregelt‘ (`folgeWenn`). Einen Widerspruch der Parteien kennt § 59a anders als § 132a ZPO nicht; die Parteien können die Vorgangsweise ‚lediglich anregen‘ (Satz 2, `parteien59a`).
+    * @key p59a/t1/satz1 -/
+def videoNach59a (l : Lesart59a) (versteigerungstermin : Bool) (anwesenheitErforderlich tunlich : Wertung) (technik : Bool) : Ausgang :=
+  if versteigerungstermin then .ausgeschlossen
+  else
+    let voraussetzungen := Wertung.und (Wertung.nicht anwesenheitErforderlich) (Wertung.und tunlich (Wertung.ofBool technik))
+    match l with
+    | .abschliessend => ZPO.FristenFestsetzung.befugnis voraussetzungen
+    | .hinreichend => folgeWenn voraussetzungen
+
+/-- **§ 59a Satz 1 (beide Lesarten):** gleich, dann dieser Ausgang; sonst `offen` (`Zustaendigkeit5b.beide5b`). Abgleich: `video59a_wie_132a`, `video59a_gegen_132a`.
     * @key p59a/t1/satz1 -/
 def video59a (versteigerungstermin : Bool) (anwesenheitErforderlich tunlich : Wertung) (technik : Bool) : Ausgang :=
-  if versteigerungstermin then .ausgeschlossen
-  else ZPO.FristenFestsetzung.befugnis (Wertung.und (Wertung.nicht anwesenheitErforderlich) (Wertung.und tunlich (Wertung.ofBool technik)))
+  beide5b (videoNach59a .abschliessend versteigerungstermin anwesenheitErforderlich tunlich technik)
+    (videoNach59a .hinreichend versteigerungstermin anwesenheitErforderlich tunlich technik)
 
 /-- **§ 59a Satz 2:** Können die Parteien die Vorgangsweise nach Satz 1 herbeiführen? Sie können sie ‚lediglich anregen‘, wie nach § 132a Abs 1 ZPO: gerechnet über `ZPO.TagsatzungAnberaumung.parteienRecht` (Anregung `besteht`, Antrag `ausgeschlossen`).
     * @key p59a/t1/satz2 -/
 def parteien59a (h : ZPO.TagsatzungAnberaumung.Parteihandlung) : Ausgang := ZPO.TagsatzungAnberaumung.parteienRecht h
 
-/-- **§ 59a Satz 3 (Ende, Rückwärtsfrist):** Bis wann ist die persönliche Anwesenheit ‚mindestens drei Tage vor‘ der Verhandlung (Tag `verhandlung`) bekanntzugeben? Rechnerisch drei Tage vor dem Tag der Verhandlung (Annahme: der Verhandlungstag zählt nicht); ob ein freier Tag das Ende auf den vorangehenden Werktag vorverlegt, sagt der Text nicht (`Fristfunktion.rueckwaerts`: `offen` dazwischen).
+/-- Wie ‚mindestens drei Tage vor‘ in § 59a Satz 3 zu zählen ist (Lesart, keine Voreinstellung). -/
+inductive Zaehlung59a where
+  /-- Abstand von drei Tagen: spätestens am dritten Tag vor dem Tag der Verhandlung. -/
+  | abstand
+  /-- Drei volle Tage dazwischen: spätestens am vierten Tag vor dem Tag der Verhandlung. -/
+  | volleTage
+  deriving DecidableEq, Repr
+
+/-- **§ 59a Satz 3 (Ende, Rückwärtsfrist, eine Zählweise):** Bis wann ist die persönliche Anwesenheit ‚mindestens drei Tage vor‘ der Verhandlung (Tag `verhandlung`) bekanntzugeben? Nach `Zaehlung59a.abstand` rechnerisch drei, nach `Zaehlung59a.volleTage` vier Tage vor dem Tag der Verhandlung; ob ein freier Tag das Ende auf den vorangehenden Werktag vorverlegt, sagt der Text nicht (`Fristfunktion.rueckwaerts`: `offen` dazwischen).
     * @key p59a/t1/satz3 -/
-def bekanntgabeEnde59a (k : Fristkalender) (verhandlung : KalenderTag) : Ende :=
-  Fristfunktion.rueckwaerts.ende k (verhandlung.val.toTag - 3)
+def bekanntgabeEnde59a (z : Zaehlung59a) (k : Fristkalender) (verhandlung : KalenderTag) : Ende :=
+  let tage := match z with
+    | .abstand => 3
+    | .volleTage => 4
+  Fristfunktion.rueckwaerts.ende k (verhandlung.val.toTag - tage)
 
 /-- Wer persönlich anwesend sein will (§ 59a Satz 3). -/
 inductive Person59a where
@@ -461,18 +541,25 @@ inductive Person59a where
   | andere
   deriving DecidableEq, Repr
 
-/-- **§ 59a Satz 3:** Ist die Person berechtigt, persönlich am Gericht anwesend zu sein? Parteien und sonstige geladene Personen, ‚wenn sie dies mindestens drei Tage vor der mündlichen Verhandlung, Tagsatzung oder Einvernehmung schriftlich bekanntgeben‘ (Tag der Bekanntgabe, `bekanntgabeEnde59a`): rechtzeitig `besteht`, im offenen Rahmen `offen`; sonst, nicht schriftlich, ohne Bekanntgabe oder für andere Personen ‚nicht geregelt‘.
+/-- **§ 59a Satz 3 (eine Zählweise):** Ist die Person berechtigt, persönlich am Gericht anwesend zu sein? Parteien und sonstige geladene Personen, ‚wenn sie dies mindestens drei Tage vor der mündlichen Verhandlung, Tagsatzung oder Einvernehmung schriftlich bekanntgeben‘ (Tag der Bekanntgabe, `bekanntgabeEnde59a`): rechtzeitig `besteht`, im offenen Rahmen `offen`; sonst, nicht schriftlich, ohne Bekanntgabe oder für andere Personen ‚nicht geregelt‘.
     * @key p59a/t1/satz3 -/
-def anwesenheit59a (k : Fristkalender) (p : Person59a) (verhandlung : KalenderTag) (bekanntgabe : Option KalenderTag) (schriftlich : Bool) :
-    Ausgang :=
+def anwesenheitNach59a (z : Zaehlung59a) (k : Fristkalender) (p : Person59a) (verhandlung : KalenderTag) (bekanntgabe : Option KalenderTag)
+    (schriftlich : Bool) : Ausgang :=
   match p, bekanntgabe with
   | .andere, _ => .nichtGeregelt
   | _, none => .nichtGeregelt
-  | _, some b => if schriftlich then folgeWenn ((bekanntgabeEnde59a k verhandlung).rechtzeitig b.val.toTag) else .nichtGeregelt
+  | _, some b => if schriftlich then folgeWenn ((bekanntgabeEnde59a z k verhandlung).rechtzeitig b.val.toTag) else .nichtGeregelt
+
+/-- **§ 59a Satz 3 (beide Zählweisen):** gleich, dann dieser Ausgang; sonst `offen` (`Zustaendigkeit5b.beide5b`).
+    * @key p59a/t1/satz3 -/
+def anwesenheit59a (k : Fristkalender) (p : Person59a) (verhandlung : KalenderTag) (bekanntgabe : Option KalenderTag) (schriftlich : Bool) :
+    Ausgang :=
+  beide5b (anwesenheitNach59a .abstand k p verhandlung bekanntgabe schriftlich)
+    (anwesenheitNach59a .volleTage k p verhandlung bekanntgabe schriftlich)
 
 /-! ## Sätze -/
 
-/-- **§ 55a:** Verbücherte Liegenschaft im Grundbuch, Superädifikat und unverbücherte Liegenschaft in der Kartei; die jeweils andere Quelle nennt § 55a nicht; ohne Bedeutung für eine Entscheidung keine Pflicht, offene Bedeutung bleibt offen. -/
+/-- **§ 55a (beide Lesarten des Satzes 2):** Verbücherte Liegenschaft im Grundbuch, Superädifikat und unverbücherte Liegenschaft in der Kartei; die jeweils andere Quelle nennt § 55a nicht; bei einer verbücherten Liegenschaft ohne Bedeutung für eine Entscheidung keine Pflicht, offene Bedeutung bleibt offen. -/
 theorem erhebung55a_beispiele :
     erhebung55a .ja (.unbeweglich (.buecherlich 1 2)) .grundbuch = .besteht ∧
     erhebung55a .ja (.unbeweglich (.buecherlich 1 2)) .kartei = .nichtGeregelt ∧
@@ -481,14 +568,48 @@ theorem erhebung55a_beispiele :
     erhebung55a .ja .unverbuechert .kartei = .besteht ∧
     erhebung55a .ja .unverbuechert .grundbuch = .nichtGeregelt ∧
     erhebung55a .nein (.unbeweglich (.buecherlich 1 2)) .grundbuch = .nichtGeregelt ∧
-    erhebung55a .offen .unverbuechert .kartei = .offen := by decide
+    erhebung55a .offen (.unbeweglich (.buecherlich 1 2)) .grundbuch = .offen := by decide
 
-/-- **§ 55a mit OGH RS0129430 und RS0126778:** Ablehnung des Vollzugs nur bei verschiedenen Gerichten und erkennbar übergangenem Hindernis; die Behauptung nach § 374 entfällt, wenn das Verbot aus dem Grundbuch bekannt ist. -/
-theorem grundbuch55a_rechtsprechung :
-    vollzugAblehnen55a 1 2 .ja .ja = .besteht ∧ vollzugAblehnen55a 2 2 .ja .ja = .nichtGeregelt ∧
-    vollzugAblehnen55a 1 2 .ja .nein = .nichtGeregelt ∧ vollzugAblehnen55a 1 2 .nein .ja = .nichtGeregelt ∧
-    vollzugAblehnen55a 1 2 .offen .ja = .offen ∧
-    behauptung374_55a .ja = .ausgeschlossen ∧ behauptung374_55a .nein = .besteht ∧ behauptung374_55a .offen = .offen := by decide
+/-- **§ 55a Satz 2, Lesarten:** Ohne Bedeutung für eine Entscheidung ist die Kartei nach `Lesart55a.bedingt` nicht einzusehen (‚nicht geregelt‘), nach dem Wortlaut ohne eigene Voraussetzung (`Lesart55a.unbedingt`) schon; beide zusammen `offen`, ebenso bei offener Bedeutung. Satz 1 (Grundbuch) hängt nicht von der Lesart ab. -/
+theorem erhebung55a_lesarten :
+    erhebungNach55a .bedingt .nein .unverbuechert .kartei = .nichtGeregelt ∧
+    erhebungNach55a .unbedingt .nein .unverbuechert .kartei = .besteht ∧
+    erhebung55a .nein .unverbuechert .kartei = .offen ∧
+    erhebungNach55a .bedingt .nein (.unbeweglich (.superaedifikat 2)) .kartei = .nichtGeregelt ∧
+    erhebungNach55a .unbedingt .nein (.unbeweglich (.superaedifikat 2)) .kartei = .besteht ∧
+    erhebung55a .nein (.unbeweglich (.superaedifikat 2)) .kartei = .offen ∧
+    erhebungNach55a .bedingt .offen .unverbuechert .kartei = .offen ∧
+    erhebungNach55a .unbedingt .offen .unverbuechert .kartei = .besteht ∧
+    erhebung55a .offen .unverbuechert .kartei = .offen ∧
+    erhebungNach55a .unbedingt .nein (.unbeweglich (.buecherlich 1 2)) .grundbuch = .nichtGeregelt ∧
+    erhebungNach55a .unbedingt .offen (.unbeweglich (.buecherlich 1 2)) .grundbuch = .offen ∧
+    erhebungNach55a .unbedingt .ja (.unbeweglich (.buecherlich 1 2)) .kartei = .nichtGeregelt := by decide
+
+/-- **§ 55a, Lesarten gleich bei Bedeutung (für alle Objekte und Quellen):** Ist die Kenntnis für eine Entscheidung von Bedeutung, ergeben beide Lesarten des Satzes 2 dasselbe. -/
+theorem erhebung55a_lesarten_gleich (o : Objekt55a) (q : Quelle55a) :
+    erhebungNach55a .bedingt .ja o q = erhebungNach55a .unbedingt .ja o q := by
+  cases o with
+  | unbeweglich u => cases u <;> cases q <;> rfl
+  | unverbuechert => cases q <;> rfl
+
+/-- **§ 55a mit OGH RS0129430 (je Sicht):** Nach der Rechtsprechung Ablehnung des Vollzugs nur bei verschiedenen Gerichten und erkennbar übergangenem Hindernis; nach dem Wortlaut sagt § 55a dazu nichts; beide zusammen dann `offen`. -/
+theorem vollzugAblehnen55a_sichten :
+    vollzugAblehnen55a .rechtsprechung 1 2 .ja .ja = .besteht ∧ vollzugAblehnen55a .wortlaut 1 2 .ja .ja = .nichtGeregelt ∧
+    vollzugAblehnenBeide55a 1 2 .ja .ja = .offen ∧ vollzugAblehnenBeide55a 2 2 .ja .ja = .nichtGeregelt ∧
+    vollzugAblehnen55a .rechtsprechung 2 2 .ja .ja = .nichtGeregelt ∧
+    vollzugAblehnen55a .rechtsprechung 1 2 .ja .nein = .nichtGeregelt ∧ vollzugAblehnen55a .rechtsprechung 1 2 .nein .ja = .nichtGeregelt ∧
+    vollzugAblehnenBeide55a 1 2 .nein .ja = .nichtGeregelt ∧
+    vollzugAblehnen55a .rechtsprechung 1 2 .offen .ja = .offen ∧ vollzugAblehnenBeide55a 1 2 .offen .ja = .offen := by decide
+
+/-- **§ 55a mit OGH RS0126778 (je Sicht):** Nach der Rechtsprechung entfällt die Behauptung nach § 374, wenn das Verbot aus dem Grundbuch bekannt ist, sonst ist sie grundsätzlich zu erheben; nach dem Wortlaut des § 55a ‚nicht geregelt‘. -/
+theorem behauptung374_55a_sichten :
+    behauptung374_55a .rechtsprechung .ja = .ausgeschlossen ∧ behauptung374_55a .rechtsprechung .nein = .besteht ∧
+    behauptung374_55a .rechtsprechung .offen = .offen ∧
+    behauptung374_55a .wortlaut .ja = .nichtGeregelt ∧ behauptung374_55a .wortlaut .nein = .nichtGeregelt := by decide
+
+/-- **§ 55a mit OGH RS0126778 (beide Sichten, für alle Wertungen):** Wortlaut und Rechtsprechung weichen immer ab; beide zusammen `offen`. -/
+theorem behauptungBeide374_55a_offen (w : Wertung) : behauptungBeide374_55a w = .offen := by
+  cases w <;> rfl
 
 /-- **§ 56 Abs 3 wie `ZPO.Bevollmaechtigte34.tagesfristEndeOffen` (für alle Kalender, Zustelltage und Fristen):** Der offene Rahmen des § 56 Abs 3 ist derselbe wie der des Bausteins für Tagesfristen, bei denen offen ist, ob § 126 Abs 2 ZPO greift. -/
 theorem fristEnde56_wie_34ZPO (k : Fristkalender) (z : KalenderTag) (n : Nat) :
@@ -628,40 +749,65 @@ theorem protokoll59_beispiele :
     fehlend59 { musterProtokoll59 with namenAnwesende := false, gangUndInhalt := false } = [.namenAnwesende, .gangUndInhalt] ∧
     feststellung59 true = .besteht ∧ feststellung59 false = .nichtGeregelt := by decide
 
-/-- **§ 59 Abs 4 gegen § 212 ZPO:** Wie nach der ZPO unterschreibt der Richter; der Partei, die nach der ZPO beim Vergleich unterschreibt, schließt § 59 Abs 4 die Unterschrift aus, sofern nichts anderes angeordnet ist. -/
+/-- **§ 59 Abs 4 gegen § 212 ZPO:** Wie nach der ZPO unterschreibt der Richter; der Partei, die nach der ZPO beim Vergleich unterschreibt, schließt § 59 Abs 4 die Unterschrift aus (‚nur‘), ebenso dem nicht beigezogenen Schriftführer, sofern nichts anderes angeordnet ist. -/
 theorem unterschrift59_gegen_212ZPO :
     unterschrift59 .richter false = ZPO.Verhandlungsprotokoll207.unterschriftErforderlich .leitenderRichter true false ∧
     unterschrift59 .partei false ≠ ZPO.Verhandlungsprotokoll207.unterschriftErforderlich .parteiOderVertreter true false ∧
-    unterschrift59 (.schriftfuehrer true) false = .besteht ∧ unterschrift59 (.schriftfuehrer false) false = .nichtGeregelt ∧
-    unterschrift59 .partei true = .nichtGeregelt := by decide
+    unterschrift59 (.schriftfuehrer true) false = .besteht ∧ unterschrift59 (.schriftfuehrer false) false = .ausgeschlossen ∧
+    unterschrift59 .partei true = .nichtGeregelt ∧ unterschrift59 (.schriftfuehrer false) true = .nichtGeregelt := by decide
 
-/-- **§ 59a Satz 1 wie § 132a Abs 1 ZPO ohne Widerspruch (für alle Wertungen und Fristen):** Ist die Anwesenheit nicht erforderlich und widerspricht niemand, ergibt § 59a dasselbe wie `ZPO.TagsatzungAnberaumung.videotagsatzungMoeglich`. -/
+/-- **§ 59a Satz 1 in der Lesart ‚abschließend‘ wie § 132a Abs 1 ZPO ohne Widerspruch (für alle Wertungen und Fristen):** Ist die Anwesenheit nicht erforderlich und widerspricht niemand, ergibt § 59a in `Lesart59a.abschliessend` dasselbe wie `ZPO.TagsatzungAnberaumung.videotagsatzungMoeglich`. Diese Lesart trägt § 132a Abs 1 Satz 2 ZPO (‚Voraussetzung ist‘), § 59a sagt nur ‚sofern‘ (`video59a_lesarten`). -/
 theorem video59a_wie_132a (tunlich : Wertung) (technik : Bool) (fristende : Tag) :
-    video59a false .nein tunlich technik =
+    videoNach59a .abschliessend false .nein tunlich technik =
       ZPO.TagsatzungAnberaumung.videotagsatzungMoeglich
         { tunlich := tunlich, technikVorhanden := technik, widerspruchAm := none, widerspruchsfristEnde := fristende,
           ausdruecklicheZustimmung := false } := by
   cases tunlich <;> cases technik <;> rfl
 
-/-- **Abweichung von § 132a ZPO:** Ein rechtzeitiger Widerspruch schließt nach der ZPO aus, nach § 59a nicht; der Versteigerungstermin und die erforderliche Anwesenheit schließen nach § 59a aus. -/
+/-- **§ 59a Satz 1, Lesarten:** Fehlt eine Voraussetzung (Vorgangsweise nicht tunlich, Anwesenheit erforderlich, keine Technik), ist die Befugnis in der Lesart ‚abschließend‘ ausgeschlossen, in der Lesart ‚hinreichend‘ ‚nicht geregelt‘; beide zusammen `offen`. Liegen alle vor, `besteht`; beim Versteigerungstermin in beiden Lesarten `ausgeschlossen`. -/
+theorem video59a_lesarten :
+    videoNach59a .abschliessend false .nein .nein true = .ausgeschlossen ∧
+    videoNach59a .hinreichend false .nein .nein true = .nichtGeregelt ∧
+    video59a false .nein .nein true = .offen ∧
+    videoNach59a .abschliessend false .ja .ja true = .ausgeschlossen ∧
+    videoNach59a .hinreichend false .ja .ja true = .nichtGeregelt ∧
+    videoNach59a .hinreichend false .nein .ja false = .nichtGeregelt ∧
+    videoNach59a .hinreichend false .nein .ja true = .besteht ∧
+    videoNach59a .hinreichend false .offen .ja true = .offen ∧
+    videoNach59a .hinreichend true .nein .ja true = .ausgeschlossen ∧
+    videoNach59a .abschliessend true .nein .ja true = .ausgeschlossen := by decide
+
+/-- **Abweichung von § 132a ZPO:** Ein rechtzeitiger Widerspruch schließt nach der ZPO aus, nach § 59a nicht; der Versteigerungstermin schließt nur nach § 59a aus. Fehlt eine Voraussetzung, schließt die ZPO aus (‚Voraussetzung ist‘), § 59a bleibt in seinen beiden Lesarten `offen`. -/
 theorem video59a_gegen_132a :
     video59a false .nein .ja true = .besteht ∧
     ZPO.TagsatzungAnberaumung.videotagsatzungMoeglich
         { tunlich := .ja, technikVorhanden := true, widerspruchAm := some (tagNr 2026 12 1), widerspruchsfristEnde := tagNr 2026 12 2,
           ausdruecklicheZustimmung := false } = .ausgeschlossen ∧
-    video59a true .nein .ja true = .ausgeschlossen ∧ video59a false .ja .ja true = .ausgeschlossen ∧
-    video59a false .offen .ja true = .offen ∧ video59a false .nein .ja false = .ausgeschlossen := by decide
+    video59a true .nein .ja true = .ausgeschlossen ∧
+    ZPO.TagsatzungAnberaumung.videotagsatzungMoeglich
+        { tunlich := .nein, technikVorhanden := true, widerspruchAm := none, widerspruchsfristEnde := tagNr 2026 12 2,
+          ausdruecklicheZustimmung := false } = .ausgeschlossen ∧
+    video59a false .nein .nein true = .offen ∧
+    video59a false .ja .ja true = .offen ∧ video59a false .offen .ja true = .offen ∧ video59a false .nein .ja false = .offen := by decide
 
 /-- **§ 59a Satz 2:** Die Parteien können die Vorgangsweise anregen, aber nicht beantragen. -/
 theorem parteien59a_beispiele : parteien59a .anregung = .besteht ∧ parteien59a .antrag = .ausgeschlossen := by decide
 
-/-- **§ 59a Satz 3, Rückwärtsfrist über einen Feiertag:** Verhandlung am Freitag, 11. Dezember 2026: drei Tage davor ist der 8. Dezember (Feiertag); offen zwischen dem vorangehenden Werktag 7. Dezember und dem 8. Dezember. Bekanntgabe am 7.: berechtigt; am 8.: offen; am 9.: nicht. Verhandlung am Montag, 14. Dezember: Ende am Freitag, 11. Dezember. -/
+/-- **§ 59a Satz 3, Rückwärtsfrist über einen Feiertag (beide Zählweisen):** Verhandlung am Freitag, 11. Dezember 2026: drei Tage davor ist der 8. Dezember (Feiertag), offen zwischen dem vorangehenden Werktag 7. Dezember und dem 8. Dezember; mit drei vollen Tagen dazwischen der Montag, 7. Dezember. Bekanntgabe am 7.: berechtigt; am 8.: offen (nach dem Abstand offen, mit vollen Tagen verspätet); am 9.: nicht. Verhandlung am Montag, 14. Dezember: Ende am Freitag, 11. Dezember, mit vollen Tagen am Donnerstag, 10. Dezember; Bekanntgabe am 10. berechtigt, am 11. offen. -/
 theorem anwesenheit59a_feiertag :
-    bekanntgabeEnde59a (argKalender .offen) (kt 2026 12 11) = .offen (tagNr 2026 12 7) (tagNr 2026 12 8) ∧
-    bekanntgabeEnde59a (argKalender .offen) (kt 2026 12 14) = .am (tagNr 2026 12 11) ∧
+    bekanntgabeEnde59a .abstand (argKalender .offen) (kt 2026 12 11) = .offen (tagNr 2026 12 7) (tagNr 2026 12 8) ∧
+    bekanntgabeEnde59a .volleTage (argKalender .offen) (kt 2026 12 11) = .am (tagNr 2026 12 7) ∧
+    bekanntgabeEnde59a .abstand (argKalender .offen) (kt 2026 12 14) = .am (tagNr 2026 12 11) ∧
+    bekanntgabeEnde59a .volleTage (argKalender .offen) (kt 2026 12 14) = .am (tagNr 2026 12 10) ∧
     anwesenheit59a (argKalender .offen) .partei (kt 2026 12 11) (some (kt 2026 12 7)) true = .besteht ∧
+    anwesenheitNach59a .abstand (argKalender .offen) .geladen (kt 2026 12 11) (some (kt 2026 12 8)) true = .offen ∧
+    anwesenheitNach59a .volleTage (argKalender .offen) .geladen (kt 2026 12 11) (some (kt 2026 12 8)) true = .nichtGeregelt ∧
     anwesenheit59a (argKalender .offen) .geladen (kt 2026 12 11) (some (kt 2026 12 8)) true = .offen ∧
     anwesenheit59a (argKalender .offen) .partei (kt 2026 12 11) (some (kt 2026 12 9)) true = .nichtGeregelt ∧
+    anwesenheit59a (argKalender .offen) .partei (kt 2026 12 14) (some (kt 2026 12 10)) true = .besteht ∧
+    anwesenheitNach59a .abstand (argKalender .offen) .partei (kt 2026 12 14) (some (kt 2026 12 11)) true = .besteht ∧
+    anwesenheitNach59a .volleTage (argKalender .offen) .partei (kt 2026 12 14) (some (kt 2026 12 11)) true = .nichtGeregelt ∧
+    anwesenheit59a (argKalender .offen) .partei (kt 2026 12 14) (some (kt 2026 12 11)) true = .offen ∧
     anwesenheit59a (argKalender .offen) .partei (kt 2026 12 11) (some (kt 2026 12 7)) false = .nichtGeregelt ∧
     anwesenheit59a (argKalender .offen) .partei (kt 2026 12 11) none true = .nichtGeregelt ∧
     anwesenheit59a (argKalender .offen) .andere (kt 2026 12 11) (some (kt 2026 12 7)) true = .nichtGeregelt := by decide +kernel

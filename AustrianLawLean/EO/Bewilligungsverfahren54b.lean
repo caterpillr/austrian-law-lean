@@ -10,11 +10,15 @@ import AustrianLawLean.EO.Vollzug16
 import AustrianLawLean.EO.Exekutionspaket19
 import AustrianLawLean.EO.Einstellung39
 import AustrianLawLean.EO.Mitwirkung27a
+import AustrianLawLean.EO.Antraege50
+import AustrianLawLean.EO.Saeumnis55a
+import AustrianLawLean.ZPO.FristenFestsetzung
+import AustrianLawLean.ZPO.Beweisregeln266
 
 /-!
 # Vereinfachtes Bewilligungsverfahren, Einspruch, Ausdehnung und Verfahrensgrundsätze (§§ 54b, 54c, 54d, 54e, 54f, 55 EO)
 
-Das Modul erfasst die Voraussetzungen des vereinfachten Bewilligungsverfahrens (§ 54b Abs 1 Z 1 bis 5: Exekution wegen Geldforderungen auf das bewegliche Vermögen, Kapital bis 50 000 Euro, keine anderen Urkunden, Herkunft des Titels, keine Bescheinigung der Entziehung) und seine Regeln (Abs 2: Angaben, keine Ausfertigung, Entscheidung nur auf Grund der Angaben, Aufforderung bei Bedenken), den Einspruch des Verpflichteten mit seinen Gründen, seiner Frist und seiner Wirkung auf den Vollzug (§ 54c), den Auftrag zur Vorlage des Titels (§ 54d), die Einstellung und Einschränkung (§ 54e), die Ausdehnung auf weitere Exekutionsmittel (§ 54f) und die Verfahrensgrundsätze des § 55 (ohne mündliche Verhandlung, Form der Einvernehmung, Vertrauensperson, Beweislast, amtswegige Erhebungen). Die Exekutionsmittel rechnen über `Exekutionspaket19.Exekutionsart19` und `Exekutionspaket19.Antrag19`, die Herkunft des Titels über `Exekutionstitel1.Ort2` und `Exekutionstitel1.gleichstellung2`, die Angaben nach § 7 Abs 1 über `Bewilligung7.Bestimmtheit7`, die Urkunden nach § 7 Abs 2 über `Bewilligung7.urkundenbeweis7`, die Fristen über `Bewilligung7.rahmen7`, die Einschränkung über `Einstellung39.massnahme41`, der neuerliche Vollzug über `Vollzug16.neuerlicherVollzug16`; die Sichten über `Zustaendigkeit5b.Sicht5b`.
+Das Modul erfasst die Voraussetzungen des vereinfachten Bewilligungsverfahrens (§ 54b Abs 1 Z 1 bis 5: Exekution wegen Geldforderungen auf das bewegliche Vermögen, Kapital bis 50 000 Euro, keine anderen Urkunden, Herkunft des Titels, keine Bescheinigung der Entziehung) und seine Regeln (Abs 2: Angaben, keine Ausfertigung, Entscheidung nur auf Grund der Angaben, Aufforderung bei Bedenken), den Einspruch des Verpflichteten mit seinen Gründen, seiner Frist und seiner Wirkung auf den Vollzug (§ 54c), den Auftrag zur Vorlage des Titels (§ 54d), die Einstellung und Einschränkung (§ 54e), die Ausdehnung auf weitere Exekutionsmittel (§ 54f) und die Verfahrensgrundsätze des § 55 (ohne mündliche Verhandlung, Form der Einvernehmung, Vertrauensperson, Beweislast, amtswegige Erhebungen). Die Exekutionsmittel rechnen über `Exekutionspaket19.Exekutionsart19` und `Exekutionspaket19.Antrag19`, die Herkunft des Titels über `Exekutionstitel1.Ort2` und `Antraege50.auslaendisch54` (wie § 54 Abs 3), die Urkunden und die Bestätigung über `Antraege50.urkunde54` und `Antraege50.ohneBestaetigung54`, die Angaben nach § 7 Abs 1 über `Bewilligung7.Bestimmtheit7`, die Urkunden nach § 7 Abs 2 über `Bewilligung7.urkundenbeweis7`, die Fristen über `Bewilligung7.rahmen7` und den Beginn nach § 124 ZPO über `ZPO.FristenFestsetzung.fristbeginn`, die Bescheinigung nach § 55 Abs 3 über `ZPO.Beweisregeln266`, die Einschränkung über `Einstellung39.massnahme41`, der neuerliche Vollzug über `Vollzug16.neuerlicherVollzug16`; die Sichten über `Zustaendigkeit5b.Sicht5b`.
 
 Fassung: RIS, geltende Fassung vom 20. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 54b (`NOR40233572`), § 54c (`NOR40234037`), § 54d (`NOR12038088`), § 54e (`NOR40066137`), § 54f (`NOR40233608`), § 55 (`NOR40237075`).
 
@@ -62,12 +66,14 @@ Zitate:
   * § 55 Abs 2 Satz 2: „Ausgenommen den Antrag auf Bewilligung der Exekution, kann das Gericht auch vor Beschlussfassungen, für die es das Gesetz nicht verlangt, behufs Feststellung der erheblichen Tatsachen die mündliche oder schriftliche Einvernehmung einer oder beider Parteien oder sonstiger Beteiligter anordnen und diese zur Beibringung der nötigen Urkunden und anderen Beweise auffordern.“
   * § 55 Abs 3: „Das Gericht kann jedoch die ihm nötig scheinenden Aufklärungen auch ohne Vermittlung der Parteien oder sonstigen Beteiligten einholen und zu diesem Zwecke von amtswegen alle hiezu geeigneten Erhebungen pflegen und nach Maßgabe der Vorschriften der ZPO die erforderlichen Bescheinigungen oder Beweisaufnahmen anordnen.“
 
+Verweisziele über § 78 Abs 1 EO (nur zitiert, ZPO): § 124 ZPO (`NOR12020257`): ‚Der Lauf einer richterlichen Frist beginnt, sofern nicht bei Festsetzung derselben etwas anderes bestimmt wurde, mit Zustellung des die Frist anordnenden Beschlusses an die Partei, welcher die Frist zugute kommt; wenn es aber einer Zustellung des Beschlusses nicht bedarf, mit der Verkündung des Beschlusses.‘ § 274 Abs 1 ZPO (`NOR12020409`): ‚Wer eine thatsächliche Behauptung glaubhaft zu machen hat (Bescheinigung), kann sich hiezu aller Beweismittel mit Ausnahme der eidlichen Vernehmung der Parteien bedienen. Eine Beweisaufnahme, die sich nicht sofort ausführen lässt, eignet sich nicht zum Zwecke der Glaubhaftmachung.‘
+
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
 Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 54b (12 Treffer), § 54c (15 Treffer), § 54d (5 Treffer), § 54e (13 Treffer), § 54f (3 Treffer), § 55 (46 Treffer). Zu §§ 54b, 54c, 54e und 55 sind nur die ersten zehn Treffer gelesen, die übrigen nicht (2, 5, 3 und 36); zu §§ 54d und 54f alle. VwGH/VfGH: nicht abgefragt. Zum Vergleich mit der früheren Fassung ist § 54b im RIS mit Datum 28. 2. 1997 abgefragt (`NOR12038086`). Rechtssätze im Wortlaut:
-* § 54b, OGH **RS0132802** (`ECLI:AT:OGH0002:2019:RS0132802`, 3Ob100/19f; 2019-08-29): »Jedenfalls für Exekutionstitel, die der EuGVVO 2012 unterliegen, ist im Exekutionsantrag für das vereinfachte Bewilligungsverfahren nach § 54b Abs2 Z 1 EO das Datum der Bescheinigung nach Art 53 EuGVVO 2012 anzugeben.« Einordnung: Bei Titeln nach der EuGVVO 2012 tritt die Bescheinigung nach Art 53 an die Stelle der Bestätigung; im Modell ist das die Eingabe, ob eine Bestätigung vorgesehen ist (`angaben54b`).
+* § 54b, OGH **RS0132802** (`ECLI:AT:OGH0002:2019:RS0132802`, 3Ob100/19f; 2019-08-29): »Jedenfalls für Exekutionstitel, die der EuGVVO 2012 unterliegen, ist im Exekutionsantrag für das vereinfachte Bewilligungsverfahren nach § 54b Abs2 Z 1 EO das Datum der Bescheinigung nach Art 53 EuGVVO 2012 anzugeben.« Einordnung: Bei Titeln nach der EuGVVO 2012 tritt die Bescheinigung nach Art 53 an die Stelle der Bestätigung; im Modell verlangt `angaben54b` den Tag für jeden Titel, für den § 54 Abs 3 Satz 2 die Bestätigung nicht erübrigt (`Antraege50.ohneBestaetigung54`).
 * § 54b, OGH **RS0132803** (`ECLI:AT:OGH0002:2019:RS0132803`, 3Ob100/19f; 2019-08-29): »Sofern die Voraussetzungen des § 54b Abs 1 Z 1 bis 5 EO erfüllt sind, hat das Gericht über einen Exekutionsantrag im vereinfachten Bewilligungsverfahren zu entscheiden, also zwingend danach vorzugehen.« Einordnung: Bestätigt den Wortlaut (Pflicht, `vereinfacht54b`: `besteht`); Quelle, kein eigener Rechtsprechungssatz.
 * § 54b, OGH **RS0118934** (`ECLI:AT:OGH0002:2004:RS0118934`, 3Ob265/03x; 3Ob58/17a; 2017-07-04): »Wenn im vereinfachten Bewilligungsverfahren (§ 54b EO) die geschuldete Leistung nach dem Exekutionstitel von einer Zug um Zug zu erbringenden Gegenleistung abhängt und im Exekutionsantrag auf diese Zug-um-Zug-Verpflichtung nicht hingewiesen wurde, ist die Exekution einzustellen (§ 54e Abs 1 EO); die Regeln über die Einschränkung der Exekution nach § 54e Abs 2 EO erweisen sich insoweit als unanwendbar. Auch eine Ergänzung der Exekutionsbewilligung nach einem entsprechenden Einspruch des Verpflichteten ist insoweit nicht zulässig.« Einordnung: Siehe § 54e.
 * § 54b, OGH **RS0129773** (`ECLI:AT:OGH0002:2014:RS0129773`, 3Ob176/14z; 2014-10-22): »§ 8 Abs 2 EO hat eine „Aufwertung“ (und nicht eine Abwertung) im Auge. Sie ermöglicht ‑ als Ausnahme von dem in § 7 Abs 1 EO begründeten Erfordernis der bestimmten Bezeichnung der geschuldeten Geldleistung ‑ die Hereinbringung eines zusätzlichen Betrages, der infolge Aufwertung aus einer Wertsicherungsklausel geschuldet wird. Eine Negativbehauptung, dass kein über den titelmäßig geschuldeten Betrag hinausgehender Betrag betrieben wird, wird weder von § 54 EO noch von § 54b Abs 2 EO gefordert.« Einordnung: Keine Negativbehauptung nach § 54b Abs 2; `angaben54b` verlangt nur die Angaben nach § 7 Abs 1 und den Tag der Bestätigung (bestätigt den Wortlaut). § 8 Abs 2 rechnet `Bewilligung7`.
@@ -76,12 +82,12 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 54b (12 Treffer), § 54c (1
 * § 54b, LG Eisenstadt **RES0000070** (`ECLI:AT:LG00309:2004:RES0000070`, 13R270/04k; 2004-11-08; Gericht zweiter Instanz, nicht bindend): »1. Legt der betreibende Gläubiger, obwohl über seinen Exekutionsantrag im vereinfachten Bewilligungsverfahren zu entscheiden ist, dennoch mit seinem Exekutionsantrag den Exekutionstitel vor, so kann das Gericht den vorgelegten Exekutionstitel in die Prüfung des Exekutionsantrages einbeziehen und das Ergebnis gegebenenfalls zum Anlass einer Abweisung des Exekutionsantrages nehmen. 2. Eine Formulierung in einem Scheidungsvergleich, wonach der Verpflichtete für die betreibende Partei "den Versicherungsbetrag an die Burgenländische Gebietskrankenkasse" zu zahlen hat, ist nicht ausreichend bestimmt im Sinne des § 7 EO.« Einordnung: Punkt 1 wie RWZ0000094 (siehe Spannungen; `grundlage54b`, `vorgelegterTitel54b`); Punkt 2 betrifft die Bestimmtheit nach § 7 (`Bewilligung7.bestimmt7`), nicht modelliert.
 * § 54b, LG Wels **RWE0000002** (`ECLI:AT:LG00519:1998:RWE0000002`, 22R457/97f; 1998-01-21; Gericht zweiter Instanz, nicht bindend): »Die Titelangaben können weder durch Vorlage des Exekutionstitels noch durch Angabe geleisteter Teilzahlungen ersetzt werden.« Einordnung: Die Angaben nach Abs 2 Z 1 sind im Antrag zu machen (`angaben54b`); der vorgelegte Titel ersetzt sie nicht. Bestätigt den Wortlaut.
 * § 54b, LG Feldkirch **RFE0000017** (`ECLI:AT:0LG0929:1997:RFE0000017`, 1R552/97b; 1997-11-28; Gericht zweiter Instanz, nicht bindend): »Im vereinfachten Bewilligungsverfahren sind Abweichungen bei der Bezeichnung der Person des aus dem Exekutionstitel Berechtigten von der betreibenden Partei im Antrag darzustellen.« Einordnung: Eine nicht dargestellte Abweichung bei der Person ist eine Abweichung der Angaben (`Abweichung54e.angaben`); bestätigt § 54e Abs 1 Z 2.
-* § 54b, LG für ZRS Wien **RWZ0000023** (`ECLI:AT:LG00003:1997:RWZ0000023`, 46R269/97t; 1997-02-28; Gericht zweiter Instanz, nicht bindend): »- "Innehalten des Vollzuges" kommt nur im vereinfachten Bewilligungsverfahren in Betracht; - wird Exekution zur Hereinbringung von Unterhaltsrückstand und laufenden Unterhaltes beantragt, dann ist im ordentlichen Bewilligungsverfahren zu entscheiden, wenn die dreifache Jahresleistung zusammen mit dem Rückstand die Grenze des § 54b Z2 EO (derzeit S 100.000[…]) übersteigt.« Einordnung: Zu einer früheren Fassung (100 000 S; der Halbsatz über wiederkehrende Leistungen fehlte noch, Fassung vom 28. 2. 1997). Siehe Spannungen; gerechnet in `kapital54b` und `vereinfacht54b`. Das Innehalten nach § 54c Abs 3 setzt den Einspruch und damit das vereinfachte Verfahren voraus (`innehalten54c`).
+* § 54b, LG für ZRS Wien **RWZ0000023** (`ECLI:AT:LG00003:1997:RWZ0000023`, 46R269/97t; 1997-02-28; Gericht zweiter Instanz, nicht bindend): »- "Innehalten des Vollzuges" kommt nur im vereinfachten Bewilligungsverfahren in Betracht; - wird Exekution zur Hereinbringung von Unterhaltsrückstand und laufenden Unterhaltes beantragt, dann ist im ordentlichen Bewilligungsverfahren zu entscheiden, wenn die dreifache Jahresleistung zusammen mit dem Rückstand die Grenze des § 54b Z2 EO (derzeit S 100.000[…]) übersteigt.« Einordnung: Rechtssatz zu einer früheren Fassung (100 000 S; der Halbsatz über wiederkehrende Leistungen fehlte noch, Fassung vom 28. 2. 1997). Der geltende Halbsatz ‚bei einer Exekution wegen Forderungen auf wiederkehrende Leistungen sind nur die bereits fälligen Ansprüche maßgebend‘ entscheidet die Frage; der Rechtssatz ist darum keine Sicht und keine Spannung, `z2_54b` rechnet nur den fälligen Rückstand (`vereinfacht54b_unterhalt`). Das Innehalten nach § 54c Abs 3 setzt den Einspruch und damit das vereinfachte Verfahren voraus (`innehalten54c`).
 * § 54c, OGH **RS0132804** (`ECLI:AT:OGH0002:2019:RS0132804`, 3Ob100/19f; 2019-08-29): »Die Aufzählung der Einspruchsgründe in § 54c Abs 1 zweiter Satz EO ist abschließend.« Einordnung: Bestätigt ‚nur‘ (`einspruch54c`: andere Gründe `ausgeschlossen`); Quelle.
 * § 54c, OGH **RS0131560** (`ECLI:AT:OGH0002:2017:RS0131560`, 3Ob58/17a; 2017-07-04): »Bringt der Verpflichtete im Einspruch vor, dass ein die Exekution deckender Exekutionstitel nicht existiere und die Bestätigung der Vollstreckbarkeit fehle, macht er damit einen tauglichen Einspruchsgrund iSd § 54c EO geltend, wenn der Titel die begehrte Exekution zwar inhaltlich deckt, jedoch kein Exekutionstitel iSd §§ 1 f EO vorliegt, weil ihm die Vollstreckbarerklärung für Österreich fehlt.« Einordnung: Die fehlende Vollstreckbarerklärung ist ein fehlender Titel (`Grund54c.titelFehlt`); bestätigt den Wortlaut.
 * § 54c, OGH **RS0125730** (`ECLI:AT:OGH0002:2010:RS0125730`, 3Ob25/10p; 2010-02-24): »Über Einspruch des Verpflichteten im vereinfachten Bewilligungsverfahren hat der Betreibende den Schiedsspruch (Exekutionstitel gemäß § 1 Z 16 EO) samt Vollstreckbarkeitsbestätigung vorzulegen.« Einordnung: Bestätigt § 54d Abs 1 für den Schiedsspruch (`pruefung54d`); Quelle.
-* § 54c, OGH **RS0121802** (`ECLI:AT:OGH0002:2007:RS0121802`, 3Ob228/06k; 2007-01-31): »§ 54e EO erfasst nicht den Fall, dass die Exekution von Anfang an nicht durch einen Exekutionstitel (vollständig) gedeckt war. Daher ist ein darauf gestützter Einspruch abzuweisen.« Einordnung: Siehe Spannungen; gerechnet in `einspruchserfolg54e` mit `Grund54c.nichtGedeckt`.
-* § 54c, OGH **RS0121801** (`ECLI:AT:OGH0002:2007:RS0121801`, 3Ob228/06k; 2007-01-31): »Wenn die mit einem Exekutionstitel festgesetzte Unterhaltspflicht nachträglich rechtskräftig herabgesetzt wurde, besteht aufgrund des Einspruchs des Verpflichteten nach § 54c Abs 1 EO keine gesetzliche Grundlage für eine Einstellung des Exekutionsverfahrens nach § 54e EO, weil keiner der besonderen Einstellungsgründe nach § 54e EO im vereinfachten Bewilligungsverfahren vorliegt.« Einordnung: Siehe Spannungen; gerechnet in `grund54c` und `einspruchserfolg54e` mit `Grund54c.nachtraeglicheAenderung`.
+* § 54c, OGH **RS0121802** (`ECLI:AT:OGH0002:2007:RS0121802`, 3Ob228/06k; 2007-01-31): »§ 54e EO erfasst nicht den Fall, dass die Exekution von Anfang an nicht durch einen Exekutionstitel (vollständig) gedeckt war. Daher ist ein darauf gestützter Einspruch abzuweisen.« Einordnung: Betrifft die Einstellung nach § 54e, nicht die Zulässigkeit des Einspruchs; siehe Spannungen; gerechnet in `einspruchserfolg54e` mit `Grund54c.nichtGedeckt`.
+* § 54c, OGH **RS0121801** (`ECLI:AT:OGH0002:2007:RS0121801`, 3Ob228/06k; 2007-01-31): »Wenn die mit einem Exekutionstitel festgesetzte Unterhaltspflicht nachträglich rechtskräftig herabgesetzt wurde, besteht aufgrund des Einspruchs des Verpflichteten nach § 54c Abs 1 EO keine gesetzliche Grundlage für eine Einstellung des Exekutionsverfahrens nach § 54e EO, weil keiner der besonderen Einstellungsgründe nach § 54e EO im vereinfachten Bewilligungsverfahren vorliegt.« Einordnung: Betrifft die Einstellung nach § 54e, nicht die Zulässigkeit des Einspruchs; siehe Spannungen; gerechnet in `einspruchserfolg54e` mit `Grund54c.nachtraeglicheAenderung`.
 * § 54c, LG für ZRS Wien **RWZ0000054** (`ECLI:AT:LG00003:1999:RWZ0000054`, 46R447/99x; 1999-12-06; Gericht zweiter Instanz, nicht bindend): »Für den erfolgreichen Einspruch im vereinfachten Bewilligungsverfahren gebühren der verpflichteten Partei Kosten nach TP 2 RAT.« Einordnung: Kosten nach dem RATG; nicht modelliert.
 * § 54c, LG Feldkirch **RFE0000048** (`ECLI:AT:LG00929:1999:RFE0000048`, 3R158/99d; 1999-05-12; Gericht zweiter Instanz, nicht bindend): »Das Exekutionsgericht ist nicht berechtigt und verpflichtet, einen verwaltungsbehördlichen Exekutionstitel auf dessen Übereinstimmung mit dem Gemeinschaftsrecht zu prüfen. Bei Anwendung innerstaatlichen Verfahrensrechts (mangels gemeinschaftsrechtlicher Vorschriften) darf nicht gegen das Diskriminierungsverbot und das Effizienzgebot verstoßen werden.« Einordnung: Kein Einspruchsgrund nach § 54c (im Modell `Grund54c.anderer`); das Unionsrecht ist nicht modelliert.
 * § 54c, LG Feldkirch **RFE0000033** (`ECLI:AT:LG00929:1998:RFE0000033`, 1R428/98v; 1998-09-08; Gericht zweiter Instanz, nicht bindend): »Es bildet keinen Einspruchsgrund nach § 54c Abs 1 EO, wenn der Verpflichtete behauptet, der nach außen hin vollstreckbare (eine Bestätigung der Vollstreckbarkeit aufweisende) Exekutionstitel sei nicht rechtswirksam zugestellt worden.« Einordnung: Die Bestätigung fehlt nicht; kein Grund nach Satz 2 (`Grund54c.anderer`); bestätigt den Wortlaut.
@@ -118,15 +124,6 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 54b (12 Treffer), § 54c (1
 
 ## Spannungen
 
-### Laufende wiederkehrende Leistungen zählen mit der dreifachen Jahresleistung zum Kapital
-**Art:** Novelle
-
-**Wortlaut:** § 54b Abs 1 Z 2 EO: „die hereinzubringende Forderung an Kapital 50.000 Euro nicht übersteigt; Prozesskosten oder Nebengebühren sind nur dann zu berücksichtigen, wenn sie allein Gegenstand des durchzusetzenden Anspruchs sind; bei einer Exekution wegen Forderungen auf wiederkehrende Leistungen sind nur die bereits fälligen Ansprüche maßgebend,“ (`NOR40233572`)
-
-**Rechtsprechung:** LG für ZRS Wien RWZ0000023, 1997 (zweite Instanz, zur Fassung vor dem Halbsatz über wiederkehrende Leistungen): »wird Exekution zur Hereinbringung von Unterhaltsrückstand und laufenden Unterhaltes beantragt, dann ist im ordentlichen Bewilligungsverfahren zu entscheiden, wenn die dreifache Jahresleistung zusammen mit dem Rückstand die Grenze des § 54b Z2 EO (derzeit S 100.000[…]) übersteigt.«
-
-**Modell:** `kapital54b` rechnet nach dem Wortlaut nur den fälligen Rückstand, nach der Rechtsprechung den Rückstand und die dreifache Jahresleistung; `vereinfacht54b` gibt dann nach der Rechtsprechung `ausgeschlossen`, `vereinfachtBeide54b` `offen` (`vereinfacht54b_unterhalt`). Hauptantwort ist der geltende Wortlaut.
-
 ### Der vorgelegte Titel als Grundlage der Entscheidung
 **Art:** Ergänzung
 
@@ -143,7 +140,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 54b (12 Treffer), § 54c (1
 
 **Rechtsprechung:** OGH RS0121802, Entscheidung von 2007: »§ 54e EO erfasst nicht den Fall, dass die Exekution von Anfang an nicht durch einen Exekutionstitel (vollständig) gedeckt war. Daher ist ein darauf gestützter Einspruch abzuweisen.« Ebenso für die nachträgliche Herabsetzung OGH RS0121801 (2007).
 
-**Modell:** Der Einspruch ist in beiden Fällen nach dem Wortlaut zulässig bzw. offen (`grund54c`); hat der Gläubiger den Titel rechtzeitig vorgelegt und stimmt er mit den Angaben überein, gibt § 54e nach dem Wortlaut nichts (‚nicht geregelt‘), nach der Rechtsprechung ist der Einspruch abzuweisen (`einspruchserfolg54e`: `ausgeschlossen`). Die Einstellung nach § 39 Abs 1 Z 10 bleibt (`nichtGedeckt54e_und_39`, Folgerung).
+**Modell:** Die Rechtssätze sprechen nur über die Einstellung, nicht über die Zulässigkeit des Einspruchs; `grund54c` rechnet beide Fälle nach dem Wortlaut (nicht gedeckt: tauglicher Grund; nachträgliche Änderung: offen). Hat der Gläubiger den Titel rechtzeitig vorgelegt und stimmt er mit den Angaben überein, gibt § 54e nach dem Wortlaut nichts (‚nicht geregelt‘), nach der Rechtsprechung ist der Einspruch abzuweisen (`einspruchserfolg54e`: `ausgeschlossen`). Die Einstellung nach § 39 Abs 1 Z 10 bleibt (`nichtGedeckt54e_und_39`, Folgerung).
 
 ### Kein Vorlageauftrag, wenn der Rückstandsausweis in der Bewilligung vollständig enthalten ist
 **Art:** Einschränkung
@@ -197,7 +194,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 54b (12 Treffer), § 54c (1
 
 **Rechtsprechung:** OGH RS0000035, zuletzt 2017: »Es ist Aufgabe des betreibenden Gläubigers einen unmittelbar erledigungsreifen Antrag zu stellen; keine weiteren Erhebungen des Gerichtes.« Dagegen für die Voraussetzungen der Vollstreckbarkeit beim Titelgericht OGH RS0001639 (zuletzt 2022): »Wird die Bewilligung der Exekution beim Titelgericht beantragt, so hat dieses das Vorliegen der Voraussetzungen für den Eintritt der Vollstreckbarkeit von Amts wegen zu prüfen.«
 
-**Modell:** `erhebungen55` gibt die Befugnis nach dem Wortlaut auch beim Bewilligungsantrag (Abs 3 nennt keine Ausnahme), nach der Rechtsprechung dort `ausgeschlossen`, außer für die Voraussetzungen der Vollstreckbarkeit (`erhebungen55_sichten`).
+**Modell:** `erhebungen55` gibt die Befugnis nach dem Wortlaut auch beim Bewilligungsantrag (Abs 3 nennt keine Ausnahme), nach der Rechtsprechung dort `ausgeschlossen`, außer für die Voraussetzungen der Vollstreckbarkeit (`erhebungen55_sichten`). Die angeordnete Bescheinigung oder Beweisaufnahme folgt derselben Befugnis (`anordnung55`).
 
 ### Die Befugnis des § 55 Abs 3 wird zur Pflicht
 **Art:** Ergänzung
@@ -211,38 +208,45 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 54b (12 Treffer), § 54c (1
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **Gemischter Antrag (§ 54b Abs 1 Z 1):** Beantragt der Gläubiger Exekution auf bewegliches und unbewegliches Vermögen, sagt der Text nicht, ob er Exekution ‚auf das bewegliche Vermögen beantragt‘: `offen`. Ebenso beim Exekutionspaket, wenn der Gläubiger etwas anderes beantragt (`z1_54b_beispiele`).
-* **Fristen des § 54b Abs 2 Z 3 Satz 2, § 54c Abs 2 und § 54d Abs 1:** Ob ein Ende an einem Samstag, Sonntag, Feiertag oder Karfreitag nach § 126 Abs 2 ZPO verschoben wird (über § 78 Abs 1 EO sinngemäß), sagt die EO nicht: offener Rahmen `Bewilligung7.rahmen7` zwischen keiner Verschiebung und § 126 ZPO; eine Hemmung nach § 222 ZPO gibt es nicht (§ 78 Abs 2 Z 3 EO; `einspruchsfrist54c_spaet_wie_126`). Wann die fünf Tage des § 54b Abs 2 Z 3 Satz 2 beginnen, sagt der Text nicht; das Modell nimmt die Zustellung der Aufforderung (wie § 54d Abs 1 Satz 2).
+* **Fristen des § 54b Abs 2 Z 3 Satz 2, § 54c Abs 2 und § 54d Abs 1:** Ob ein Ende an einem Samstag, Sonntag, Feiertag oder Karfreitag nach § 126 Abs 2 ZPO verschoben wird (über § 78 Abs 1 EO sinngemäß), sagt die EO nicht: offener Rahmen `Bewilligung7.rahmen7` zwischen keiner Verschiebung und § 126 ZPO; eine Hemmung nach § 222 ZPO gibt es nicht (§ 78 Abs 2 Z 3 EO; `einspruchsfrist54c_spaet_wie_126`). Wann die fünf Tage des § 54b Abs 2 Z 3 Satz 2 beginnen, sagt § 54b nicht; das rechnet § 124 ZPO über § 78 Abs 1 EO (Zustellung der Aufforderung an den Gläubiger, `beginn54b`), mit demselben Ende wie § 54d Abs 1 (`aufforderungsfrist54b_wie_54d`, `aufforderungsfrist54b_feiertag`). Erstreckung und Wiedereinsetzung schließt § 58 aus (`fristen54b_mit_58`).
+* **Einspruch vor der Zustellung (§ 54c Abs 2):** Der Verpflichtete kann von der Bewilligung vor ihrer Zustellung erfahren, etwa über den Drittschuldner. Ob ein Einspruch vor dem Beginn der Frist schon rechtzeitig ist, sagt der Text nicht: `offen` (`rechtzeitig54c`), ebenso ein anderer Rechtsbehelf nach Abs 1 Satz 3 (`alsEinspruch54c`).
+* **Kosten allein Gegenstand (§ 54b Abs 1 Z 2):** ‚nur dann zu berücksichtigen, wenn sie allein Gegenstand … sind‘ nennt eine notwendige Bedingung; dass sie dann mit ihrem Betrag zählen, ist eine Lesart. Bis 50 000 Euro ist Z 2 so oder so erfüllt, darüber `offen` (`z2_54b`, `kapital54b_grenze`).
+* **Vollstreckbarerklärung als ‚andere Urkunde‘ (§ 54b Abs 1 Z 3 und 4):** § 54 Abs 3 Satz 1 verlangt beim ausländischen Titel ‚auch die Vollstreckbarerklärung samt Bestätigung der Rechtskraft‘. Wörtlich sind das Urkunden neben dem Titel; dann wäre Z 3 für jeden ausländischen Titel verfehlt und die dritte Gruppe der Z 4 liefe leer (`z3_54b_lesarten`). Beide Lesarten (`LesartZ3_54b`, `vereinfachtBeide54b`), zusammen `offen` für den für vollstreckbar erklärten ausländischen Titel (`vereinfacht54b_beispiele`).
 * **Nachträgliche Änderung des Titels (§ 54c Abs 1 Satz 2):** Ob ein nachträglich herabgesetzter Titel die Exekution nicht mehr ‚deckt‘, sagt der Text nicht: `offen` (`grund54c`).
 * **Nach rechtskräftiger Entscheidung über den Einspruch (§ 54c Abs 3):** Das Innehalten endet mit der Rechtskraft; danach gilt wieder Satz 1 (`innehalten54c`).
-* **Prüfung auf andere Art (§ 54d Abs 2):** Abs 2 nennt die andere Art der Prüfung als Befugnis neben dem Auftrag nach Abs 1; das Modell knüpft sie wie Abs 1 an den rechtzeitigen Einspruch.
+* **Prüfung auf andere Art (§ 54d Abs 2):** Abs 2 nennt die andere Art der Prüfung als Befugnis neben dem Auftrag nach Abs 1 (‚auch‘), bindet sie aber nicht ausdrücklich an den rechtzeitigen Einspruch: bei rechtzeitigem Einspruch `besteht`, sonst `offen` (`pruefung54d`).
 
 ## Befunde
 
 Das Modul `Bewilligungsverfahren54b` bildet §§ 54b bis 55 in Definitionen und Sätzen ab; alle Sätze sind vollständig bewiesen.
 
-* **Voraussetzungen (`vereinfacht54b_beispiele`, `kapital54b_grenze`, `z3_54b_und_7`, `z4_54b_nach_2`):** Kapital 50 000 Euro: vereinfachtes Verfahren, um einen Cent mehr nicht (‚nicht geregelt‘); Kosten zählen nur, wenn sie allein Gegenstand sind. Für alle Termine und Wertungen: Verlangt § 7 Abs 2 Satz 2 Urkunden (`Bewilligung7.urkundenbeweis7` nicht ‚nicht geregelt‘), ist Z 3 nicht erfüllt. Ein Titel nach § 2 Abs 2 (ohne gesonderte Vollstreckbarerklärung) erfüllt Z 4 für jeden Akt.
-* **Unterhalt (`vereinfacht54b_unterhalt`):** Rückstand 1 000 Euro, laufender Unterhalt mit 20 000 Euro Jahresleistung: nach dem Wortlaut vereinfacht, nach RWZ0000023 nicht; beide Sichten `offen`.
-* **Angaben (`angaben54b_und_7`):** Für alle Angaben: Hat der Antrag sie vollständig, besteht auch nach § 7 Abs 1 kein Ausschluss (`Bewilligung7.bestimmt7`); fehlt eine, ist die Bewilligung nach § 7 Abs 1 ausgeschlossen.
-* **Einspruch und Fristen (`rechtzeitig54c_feiertag`, `einspruchsfrist54c_spaet_wie_126`, `z1_54e_feiertag`):** Zustellung am 24. 11. 2026: Einspruch am Dienstag, 8. 12. (Feiertag) rechtzeitig, am 9. 12. `offen`, am 10. 12. verspätet. Für alle Kalender und Tage ist das späteste Ende das Ende nach § 126 ZPO ohne Hemmung (`ZPO.Fristberechnung125.notfristEndeImVerfahren`). Vorlageauftrag am 3. 12.: Vorlage am 8. 12. rechtzeitig, am 9. 12. `offen`, am 10. 12. Einstellung nach Z 1.
+* **Voraussetzungen (`vereinfacht54b_beispiele`, `kapital54b_grenze`, `z3_54b_und_7`, `z3_54b_lesarten`, `z4_54b_nach_2`, `z4_54b_wie_54`):** Kapital 50 000 Euro: vereinfachtes Verfahren, um einen Cent mehr nicht (‚nicht geregelt‘); Kosten zählen neben Kapital nicht, allein über der Grenze `offen`. Für alle Lesarten, Termine und Wertungen: Verlangt § 7 Abs 2 Satz 2 Urkunden (`Bewilligung7.urkundenbeweis7` nicht ‚nicht geregelt‘), ist Z 3 nicht erfüllt. Ein Titel nach § 2 Abs 2 (ohne gesonderte Vollstreckbarerklärung) erfüllt Z 4 für jeden Akt. Für alle Orte und Titel verlangt Z 4 die Vollstreckbarerklärung genau dort, wo § 54 Abs 3 sie anzuschließen verlangt (`Antraege50.urkunde54`).
+* **Unterhalt (`vereinfacht54b_unterhalt`):** Rückstand 1 000 Euro, laufender Unterhalt mit 20 000 Euro Jahresleistung: vereinfacht, weil nur die fälligen Ansprüche maßgebend sind (RWZ0000023 erging zur früheren Fassung).
+* **Angaben (`angaben54b_und_7`, `angaben54b_beispiele`):** Für alle Angaben und Titel: Hat der Antrag sie vollständig, besteht auch nach § 7 Abs 1 kein Ausschluss (`Bewilligung7.bestimmt7`); fehlt eine, ist die Bewilligung nach § 7 Abs 1 ausgeschlossen. Den Tag der Bestätigung braucht es nicht bei Titeln, für die § 54 Abs 3 Satz 2 keine Bestätigung verlangt (`Antraege50.ohneBestaetigung54`).
+* **Einspruch und Fristen (`rechtzeitig54c_feiertag`, `einspruchsfrist54c_spaet_wie_126`, `aufforderungsfrist54b_wie_54d`, `fristen54b_mit_58`, `z1_54e_feiertag`):** Zustellung am 24. 11. 2026: Einspruch am Dienstag, 8. 12. (Feiertag) rechtzeitig, am 9. 12. `offen`, am 10. 12. verspätet, am Vortag der Zustellung `offen`. Die Frist der Aufforderung nach § 54b Abs 2 Z 3 beginnt nach § 124 ZPO mit ihrer Zustellung und endet wie die des Vorlageauftrags. Die Fristen der §§ 54b bis 54d sind nach § 58 Abs 1 unerstreckbar; gegen ihre Versäumung gibt es nach § 58 Abs 2 keine Wiedereinsetzung. Für alle Kalender und Tage ist das späteste Ende das Ende nach § 126 ZPO ohne Hemmung (`ZPO.Fristberechnung125.notfristEndeImVerfahren`). Vorlageauftrag am 3. 12.: Vorlage am 8. 12. rechtzeitig, am 9. 12. `offen`, am 10. 12. Einstellung nach Z 1.
 * **Ablauf (`ablauf54c_54e`):** Rechtzeitiger Einspruch mit tauglichem Grund, Vorlageauftrag, keine Vorlage bis 10. 12.: Einstellung `besteht`; Vorlage einer übereinstimmenden Ausfertigung am 7. 12.: ‚nicht geregelt‘.
 * **Einschränkung (`massnahme54e_zugUmZug`):** Teilgrund: nach dem Wortlaut Einschränkung wie § 41 Abs 1, bei verschwiegener Zug-um-Zug-Verpflichtung nach der Rechtsprechung Einstellung.
 * **Ausdehnung (`ausdehnung54f_nie_beide`, `neuerlicherVollzug54f_und_16`):** Für alle Eingaben besteht nie in derselben Sicht zugleich die Ausdehnung und der neuerliche Vollzug. Der Ausdehnungsantrag für ein bewilligtes Mittel ist ein Antrag auf neuerlichen Vollzug ohne die Bedingungen von RS0000599 (`Vollzug16.neuerlicherVollzug16`), die für einen neuen Exekutionsantrag gelten.
-* **§ 55 (`verfahren55_beispiele`, `vertrauensperson55_beispiele`):** Einvernehmung beim Bewilligungsantrag nach Abs 2 Satz 2 ausgeschlossen; die Vertrauensperson darf nur bei begründeter Besorgnis ausgeschlossen werden.
+* **§ 55 (`verfahren55_beispiele`, `vertrauensperson55_beispiele`, `anordnung55_wie_274ZPO`):** Einvernehmung beim Bewilligungsantrag nach Abs 2 Satz 2 ausgeschlossen; der Vertrauensperson kann die Anwesenheit untersagt werden, wenn begründete Besorgnis des Missbrauchs besteht (ohne sie bleibt das Recht nach Satz 5). Die Beweislast trägt der Antragsteller; Abs 3 erlaubt daneben amtswegige Erhebungen. Für alle Sichten und Mittel: Eine Bescheinigung kann das Gericht genau dann anordnen, wenn § 274 Abs 1 ZPO das Mittel zulässt, die Aufnahme sofort ausführbar ist und die Befugnis nach Abs 3 besteht.
 
 **Annahmen:**
 
-* Kodierung: Pflicht, Befugnis oder Rechtsfolge = `besteht`; ‚nur‘, ‚braucht … keine‘, ‚hemmt nicht‘, ‚nicht gebunden‘, ‚ohne vorherige mündliche Verhandlung‘ und ‚ausgenommen‘ = `ausgeschlossen`; ‚Norm schweigt‘ = ‚nicht geregelt‘.
+* Kodierung: Pflicht, Befugnis, Beweislast oder Rechtsfolge = `besteht`; ‚nur‘, ‚braucht … keine‘, ‚hemmt nicht‘, ‚nicht gebunden‘, ‚ohne vorherige mündliche Verhandlung‘ und ‚ausgenommen‘ = `ausgeschlossen`; ‚Norm schweigt‘ = ‚nicht geregelt‘.
 * Beträge in Cent; die Forderung ist Eingabe getrennt nach fälligem Kapital, Jahresleistung künftig fälliger wiederkehrender Leistungen und Prozesskosten samt Nebengebühren. Nichts hereinzubringen (alles null) ist unmöglich (`none`); ebenso ein Antrag mit leerer Liste der Exekutionsmittel.
-* Tage als `KalenderTag`. Die Fristen beginnen mit der Zustellung (der Tag zählt nicht mit, § 125 Abs 1 ZPO über § 78 Abs 1 EO). Einspruch vor der Zustellung der Bewilligung, Vorlage vor der Zustellung des Vorlageauftrags und ein Stichtag vor ihr sind unmöglich (`none`).
+* Tage als `KalenderTag`. Die Fristen beginnen mit der Zustellung (der Tag zählt nicht mit, § 125 Abs 1 ZPO über § 78 Abs 1 EO). Vorlage vor der Zustellung des Vorlageauftrags und ein Stichtag vor ihr sind unmöglich (`none`); ein Einspruch vor der Zustellung der Bewilligung ist möglich (`offen`, siehe oben).
 * § 54e steht im Abschnitt über das vereinfachte Bewilligungsverfahren; die Eingaben von `einstellung54e` setzen eine Bewilligung in diesem Verfahren voraus.
 
 ## Mutationstest
+
+Nachlauf nach dem Review (`tools/mutiere.py` mit `-j 1`, nur die geänderten und neuen Definitionen `z2_54b`, `z3_54b`, `z4_54b`, `vereinfacht54b`, `vereinfachtBeide54b`, `angaben54b`, `beginn54b`, `aufforderungsfristEnde54b`, `grund54c`, `einspruch54c`, `rechtzeitig54c`, `alsEinspruch54c`, `wiedereinsetzung54b`, `pruefung54d`, `beweis55`, `anordnung55`): 85 Mutanten, 68 gültig, 63 getötet, 5 überlebt, 17 ungültig. Zwei Überlebende in `beginn54b` (Zustellung nicht erforderlich; kein Zustelltag) waren gleichwertig, weil Erlassen und Zustellung derselbe Tag waren; `beginn54b` nimmt seither beide Tage, dazu `aufforderungsfrist54b_feiertag`. Zweiter Nachlauf für `beginn54b` und `aufforderungsfristEnde54b`: 12 Mutanten, 7 gültig, 7 getötet, 0 überlebt, 5 ungültig. Endstand: 3 Überlebende, alle gleichwertig: in `z3_54b` die Merkmale ‚selbst ausgestellt‘ und ‚Inhalt aufgenommen‘ beim Aufruf von `Antraege50.urkunde54` für die Vollstreckbarerklärung (dieser Zweig liest sie nicht); vertauschte Lesarten in `vereinfachtBeide54b` (`Zustaendigkeit5b.beide5b` ist symmetrisch). `wiedereinsetzung54b` hat keinen gültigen Werkzeug-Mutanten; seine drei Zweige bindet `fristen54b_mit_58`.
+
+Die folgenden Läufe betreffen den Stand vor dem Review (mit damaliger Sicht der Rechtsprechung in `vereinfacht54b`).
 
 Zweiter Lauf (voll, nach dem neuen Glied in `z1_54e_feiertag`; `tools/mutiere.py` mit `-j 1`): 161 Mutanten, 136 gültig, 129 getötet, 7 überlebt, 25 ungültig. Alle sieben Überlebenden sind gleichwertig (siehe unten).
 
 Erster Lauf (`-j 1`): 161 Mutanten, 136 gültig, 128 getötet, 8 überlebt, 25 ungültig. Danach getötet mit dem neuen Glied von `z1_54e_feiertag` (Stichtag am Tag der Zustellung): `z1_54e` mit `≤` statt `<` beim Vergleich von Stichtag und Zustellung.
 
-Gleichwertig und deshalb überlebend (7): in `vereinfacht54b` vertauschte Tatsachen von Z 3 (`z3_54b` verknüpft sie mit ‚oder‘), vertauschte Sichten in `vereinfachtBeide54b` (`Zustaendigkeit5b.beide5b` ist symmetrisch), vertauschte Glieder des Kleene-‚oder‘ in `aufforderung54b`, `einstellung54e` und `pflicht55` und des Kleene-‚und‘ in `z1_54e` (kommutativ), in `z1_54e` `<` statt `≤` beim Vergleich von Vorlage und Stichtag (liegt die Vorlage am Stichtag, ist der Stichtag nicht später als die Vorlage: rechtzeitig gibt beides `nein`, verspätet beides `ja`, im offenen Rahmen beides `offen`).
+Gleichwertig und deshalb überlebend (7): in `vereinfacht54b` vertauschte Tatsachen von Z 3 (`z3_54b` verknüpft sie mit ‚oder‘), vertauschte Sichten in der damaligen Fassung von `vereinfachtBeide54b` (`Zustaendigkeit5b.beide5b` ist symmetrisch), vertauschte Glieder des Kleene-‚oder‘ in `aufforderung54b`, `einstellung54e` und `pflicht55` und des Kleene-‚und‘ in `z1_54e` (kommutativ), in `z1_54e` `<` statt `≤` beim Vergleich von Vorlage und Stichtag (liegt die Vorlage am Stichtag, ist der Stichtag nicht später als die Vorlage: rechtzeitig gibt beides `nein`, verspätet beides `ja`, im offenen Rahmen beides `offen`).
 
 Handmutanten für die Definitionen ohne gültigen Werkzeug-Mutanten (`grundlage54b`, `massnahme54e`, `verhandlung55`) und für den Satz ohne brechenden Werkzeug-Mutanten `ausdehnung54f_nie_beide` (Kopien unter `~/scratch/eo/tmp-Bewilligungsverfahren54b/`): 10 Mutanten, alle getötet: `grundlage54b` mit vertauschten Ausgängen je Quelle und Sicht (`grundlage54b_sichten`); `massnahme54e` mit Teilumfang statt ganzem Umfang bei Zug um Zug, mit dem eingegebenen Umfang dort und mit ganzem Umfang sonst (`massnahme54e_zugUmZug`, der zweite Satz ohne brechenden Werkzeug-Mutanten); `verhandlung55` ohne Verneinung und mit `folgeWenn` (`verfahren55_beispiele`); `neuerlicherVollzug54f` mit neuerlichem Vollzug für ein beendetes Mittel in beiden Sichten (`ausdehnung54f_nie_beide`, `ausdehnung54f_sichten`).
 
@@ -250,7 +254,7 @@ Handmutanten für die Definitionen ohne gültigen Werkzeug-Mutanten (`grundlage5
 
 Alle Stellen der §§ 54b bis 55 sind in Definitionen oder Sätzen zugeordnet; es gibt keine `@nicht-modelliert`-Stelle.
 
-Als Eingabe statt gerechnet: ob ein Titel mit den Angaben übereinstimmt (Art der Abweichung), ob Bedenken bestehen, ob das Verfahren anhängig ist (RGZ0000098), ob eine Vertrauensperson missbraucht werden könnte, ob ein Umstand wesentlich und bewiesen ist. Die Folge fehlender Angaben (Verbesserung nach § 54a) rechnet das Modul zu §§ 50 bis 54a, nicht dieses. Der Verweis des § 55 Abs 3 auf die Vorschriften der ZPO über Bescheinigungen und Beweisaufnahmen ist nicht gerechnet (nur die Befugnis).
+Als Eingabe statt gerechnet: ob ein Titel mit den Angaben übereinstimmt (Art der Abweichung), ob Bedenken bestehen, ob das Verfahren anhängig ist (RGZ0000098), ob eine Vertrauensperson missbraucht werden könnte, ob ein Umstand wesentlich ist. Die Folge fehlender Angaben (Verbesserung nach § 54a) rechnet das Modul zu §§ 50 bis 54a, nicht dieses. Der Verweis des § 55 Abs 3 auf die Vorschriften der ZPO ist für die Bescheinigung über § 274 Abs 1 ZPO gerechnet (`anordnung55`); für eine Beweisaufnahme regeln die Vorschriften über die einzelnen Beweismittel (§§ 292 ff ZPO) ihre Durchführung, nicht die Befugnis, sie anzuordnen; sie sind nicht gerechnet.
 
 Nicht abgebildet sind die Kosten (RWZ0000054, RGZ0000101), die Ergänzung der Bewilligung nach einem Einspruch (RS0118934), das Unionsrecht (RFE0000048), die Beendigung der Forderungsexekution (RGZ0000098 Punkt 3, RWZ0000228), das Provisorialverfahren (RS0005577), die Meistbotsverteilung (RS0002022), das RStDG (RS0130204), das Insolvenzrecht (RS0000387) und die Nichtigkeit nach § 477 ZPO (RS0002099).
 
@@ -272,6 +276,7 @@ open AustrianLawLean.EO.Exekutionstitel1 (Akt1 Ort2)
 open AustrianLawLean.EO.Bewilligung7 (Bestimmtheit7 Termin7)
 open AustrianLawLean.EO.Exekutionspaket19 (Exekutionsart19 Antrag19)
 open AustrianLawLean.EO.Einstellung39 (Umfang41 Massnahme41)
+open AustrianLawLean.EO.Antraege50 (Titel54 ohneBestaetigung54 urkunde54 auslaendisch54)
 
 /-! ## Voraussetzungen des vereinfachten Bewilligungsverfahrens (§ 54b Abs 1) -/
 
@@ -286,35 +291,35 @@ def z1_54b : Antrag19 → Option Wertung
   | .ohneMittel nichtsAnderes => some (if nichtsAnderes then .ja else .offen)
   | .erweitert nichtsAnderes => some (if nichtsAnderes then .ja else .offen)
 
-/-- **§ 54b Abs 1 Z 2:** Die Grenze des Kapitals: 50 000 Euro, in Cent.
+/-- **§ 54b Abs 1 Z 2:** Übersteigt die hereinzubringende Forderung ‚an Kapital 50.000 Euro‘ (5 000 000 Cent) nicht? `rueckstand`: die bereits fälligen Ansprüche an Kapital; `jahresleistung`: die Jahresleistung der künftig fällig werdenden wiederkehrenden Leistungen (0: keine); `kostenUndNebengebuehren`: Prozesskosten und Nebengebühren. Bei wiederkehrenden Leistungen sind ‚nur die bereits fälligen Ansprüche maßgebend‘: es zählt der Rückstand, die künftigen Leistungen nicht (der geltende Halbsatz entscheidet das; LG für ZRS Wien RWZ0000023 erging zu einer Fassung ohne ihn). Kosten und Nebengebühren sind ‚nur dann zu berücksichtigen, wenn sie allein Gegenstand des durchzusetzenden Anspruchs sind‘: neben Kapital oder wiederkehrenden Leistungen zählen sie nicht. Sind sie allein Gegenstand, nennt ‚nur dann‘ nur die notwendige Bedingung; dass sie dann zählen, ist eine Lesart: bis 50 000 Euro ist Z 2 so oder so erfüllt (`ja`), darüber `offen`. Nichts hereinzubringen (alles null): `none`.
     * @key p54b/abs1/z2 -/
-def grenze54b : Nat := 5000000
-
-/-- **§ 54b Abs 1 Z 2 (je Sicht):** Das maßgebende Kapital der hereinzubringenden Forderung, in Cent. `rueckstand`: die bereits fälligen Ansprüche an Kapital; `jahresleistung`: die Jahresleistung der künftig fällig werdenden wiederkehrenden Leistungen (0: keine); `kostenUndNebengebuehren`: Prozesskosten und Nebengebühren. Diese zählen ‚nur dann‘, wenn sie allein Gegenstand des Anspruchs sind (kein Kapital, keine wiederkehrende Leistung). Bei wiederkehrenden Leistungen sind nach dem **Wortlaut** ‚nur die bereits fälligen Ansprüche maßgebend‘ (der Rückstand); nach der **Rechtsprechung** zur früheren Fassung (LG für ZRS Wien RWZ0000023) zählt die dreifache Jahresleistung dazu. Nichts hereinzubringen: `none`.
-    * @key p54b/abs1/z2 -/
-def kapital54b (s : Sicht5b) (rueckstand jahresleistung kostenUndNebengebuehren : Nat) : Option Nat :=
+def z2_54b (rueckstand jahresleistung kostenUndNebengebuehren : Nat) : Option Wertung :=
   if rueckstand = 0 ∧ jahresleistung = 0 then
-    if kostenUndNebengebuehren = 0 then none else some kostenUndNebengebuehren
-  else match s with
-    | .wortlaut => some rueckstand
-    | .rechtsprechung => some (rueckstand + 3 * jahresleistung)
+    if kostenUndNebengebuehren = 0 then none
+    else some (if kostenUndNebengebuehren ≤ 5000000 then .ja else .offen)
+  else some (Wertung.ofBool (decide (rueckstand ≤ 5000000)))
 
-/-- **§ 54b Abs 1 Z 2 (je Sicht):** Übersteigt das maßgebende Kapital (`kapital54b`) 50 000 Euro nicht? `none` wie `kapital54b`.
-    * @key p54b/abs1/z2 -/
-def z2_54b (s : Sicht5b) (rueckstand jahresleistung kostenUndNebengebuehren : Nat) : Option Wertung :=
-  (kapital54b s rueckstand jahresleistung kostenUndNebengebuehren).map fun k => Wertung.ofBool (decide (k ≤ grenze54b))
+/-- Wie ‚anderer Urkunden als des Exekutionstitels‘ in § 54b Abs 1 Z 3 die Vollstreckbarerklärung samt Rechtskraftbestätigung einordnet, die § 54 Abs 3 Satz 1 bei einem ausländischen Titel verlangt (Lesart, keine Voreinstellung). -/
+inductive LesartZ3_54b where
+  /-- Sie gehören zum ‚rechtskräftig für vollstreckbar erklärten ausländischen Exekutionstitel‘, den Z 4 nennt. -/
+  | zumTitel
+  /-- Wörtlich: Sie sind Urkunden neben dem Exekutionstitel, also ‚andere Urkunden‘. -/
+  | andere
+  deriving DecidableEq, Repr
 
-/-- **§ 54b Abs 1 Z 3:** Ist die Vorlage anderer Urkunden als des Exekutionstitels nicht vorgeschrieben? Nicht erfüllt, wenn § 7 Abs 2 Satz 2 den urkundlichen Beweis verlangt (Termin ohne Kalendertag, `Bewilligung7.ohneKalender7`, oder Vollstreckbarkeit abhängig vom Eintritt einer Tatsache) oder eine andere Vorschrift Urkunden verlangt (`andereUrkunde`, Tatsache; etwa § 9).
+/-- **§ 54b Abs 1 Z 3 (eine Lesart):** Ist die Vorlage anderer Urkunden als des Exekutionstitels nicht vorgeschrieben? Nicht erfüllt, wenn § 7 Abs 2 Satz 2 den urkundlichen Beweis verlangt (Termin ohne Kalendertag, `Bewilligung7.ohneKalender7`, oder Vollstreckbarkeit abhängig vom Eintritt einer Tatsache) oder eine andere Vorschrift Urkunden verlangt (`andereVorschrift`, Tatsache; etwa § 9). Die Urkunden des § 54 Abs 3 rechnet `Antraege50.urkunde54`: Ausfertigung und Bestätigung sind der Titel; verlangt Abs 3 die Vollstreckbarerklärung (ausländischer Titel, `Antraege50.auslaendisch54`), ist das nach `LesartZ3_54b.andere` eine andere Urkunde, nach `LesartZ3_54b.zumTitel` nicht.
     * @key p54b/abs1/z3 -/
-def z3_54b (t : Termin7) (vollstreckbarkeitVonTatsache andereUrkunde : Bool) : Bool :=
-  !(Bewilligung7.ohneKalender7 t || vollstreckbarkeitVonTatsache || andereUrkunde)
+def z3_54b (l : LesartZ3_54b) (t : Termin7) (vollstreckbarkeitVonTatsache : Bool) (o : Ort2) (titel : Titel54) (andereVorschrift : Bool) :
+    Bool :=
+  let nachAbs3 : Bool := match l with
+    | .zumTitel => false
+    | .andere => urkunde54 o titel false false .vollstreckbarerklaerung == .besteht
+  !(Bewilligung7.ohneKalender7 t || vollstreckbarkeitVonTatsache || andereVorschrift || nachAbs3)
 
-/-- **§ 54b Abs 1 Z 4:** Stützt sich der Gläubiger auf einen inländischen, einen diesem nach § 2 gleichgestellten (`Exekutionstitel1.gleichstellung2`) oder einen rechtskräftig für vollstreckbar erklärten ausländischen Titel (`vollstreckbarErklaert`, Tatsache)? Ob der Akt ein Exekutionstitel ist, prüft Z 4 nicht.
+/-- **§ 54b Abs 1 Z 4:** Stützt sich der Gläubiger auf einen inländischen, einen diesem nach § 2 gleichgestellten oder einen rechtskräftig für vollstreckbar erklärten ausländischen Titel (`vollstreckbarErklaert`, Tatsache)? Ausländisch ist ein Titel wie in § 54 Abs 3 (`Antraege50.auslaendisch54` mit `Exekutionstitel1.gleichstellung2`): nicht im Inland errichtet und von § 2 nicht gleichgestellt, auch der Akt einer dem Inland unterstellten Stelle im Ausland zu einer von § 2 Abs 1 nicht genannten Ziffer. Ob der Akt ein Exekutionstitel ist, prüft Z 4 nicht.
     * @key p54b/abs1/z4 -/
-def z4_54b (o : Ort2) (a : Akt1) (vollstreckbarErklaert : Bool) : Bool :=
-  match o with
-  | .inland => true
-  | _ => Exekutionstitel1.gleichstellung2 o a == .besteht || vollstreckbarErklaert
+def z4_54b (o : Ort2) (t : Titel54) (vollstreckbarErklaert : Bool) : Bool :=
+  !auslaendisch54 o t || vollstreckbarErklaert
 
 /-- Der Antrag, soweit § 54b Abs 1 ihn unterscheidet; Tatsachen außer der Bescheinigung der Entziehung (Wertung). -/
 structure Antrag54b where
@@ -330,45 +335,43 @@ structure Antrag54b where
   termin : Termin7
   /-- Die Vollstreckbarkeit hängt vom Eintritt einer zu beweisenden Tatsache ab (Z 3 mit § 7 Abs 2 Satz 2). -/
   vollstreckbarkeitVonTatsache : Bool
-  /-- Eine andere Vorschrift verlangt Urkunden (Z 3). -/
+  /-- Eine andere Vorschrift als § 54 Abs 3 verlangt Urkunden (Z 3). -/
   andereUrkunde : Bool
-  /-- Wo der Titel errichtet wurde (Z 4). -/
+  /-- Wo der Titel errichtet wurde (Z 3 und 4). -/
   ort : Ort2
-  /-- Der Akt (Z 4). -/
-  akt : Akt1
+  /-- Der Titel (Z 3 und 4, wie in § 54 Abs 3). -/
+  titel : Titel54
   /-- Der ausländische Titel ist rechtskräftig für vollstreckbar erklärt (Z 4). -/
   vollstreckbarErklaert : Bool
   /-- Der Gläubiger hat bescheinigt, dass ein Exekutionsobjekt durch Zustellung der Bewilligung vor der Pfändung entzogen würde (Z 5). -/
   entziehungBescheinigt : Wertung
   deriving DecidableEq
 
-/-- **§ 54b Abs 1 (je Sicht):** Hat das Gericht im vereinfachten Bewilligungsverfahren zu entscheiden? Liegen Z 1 bis 5 vor (Kleene-‚und‘; Z 5: nicht bescheinigt), Pflicht (`besteht`; OGH RS0132803: zwingend). Fehlt eine, sagt Abs 1 nach dem **Wortlaut** nichts (‚nicht geregelt‘, kein ‚nur‘). Nach der **Rechtsprechung** zur früheren Fassung ist bei überschrittener Grenze im ordentlichen Verfahren zu entscheiden (LG für ZRS Wien RWZ0000023: `ausgeschlossen`). `none` wie `z1_54b` und `kapital54b`.
+/-- **§ 54b Abs 1 (eine Lesart der Z 3):** Hat das Gericht im vereinfachten Bewilligungsverfahren zu entscheiden? Liegen Z 1 bis 5 vor (Kleene-‚und‘; Z 5: nicht bescheinigt), Pflicht (`besteht`; OGH RS0132803: zwingend). Fehlt eine, sagt Abs 1 nichts (‚nicht geregelt‘, kein ‚nur‘). `none` wie `z1_54b` und `z2_54b`.
     * @key p54b/abs1/satz1
     * @key p54b/abs1/z5 -/
-def vereinfacht54b (s : Sicht5b) (x : Antrag54b) : Option Ausgang :=
-  match z1_54b x.antrag, z2_54b s x.rueckstand x.jahresleistung x.kostenUndNebengebuehren with
+def vereinfacht54b (l : LesartZ3_54b) (x : Antrag54b) : Option Ausgang :=
+  match z1_54b x.antrag, z2_54b x.rueckstand x.jahresleistung x.kostenUndNebengebuehren with
   | some w1, some w2 =>
-    let w := Wertung.und w1 (Wertung.und w2 (Wertung.und (Wertung.ofBool (z3_54b x.termin x.vollstreckbarkeitVonTatsache x.andereUrkunde))
-      (Wertung.und (Wertung.ofBool (z4_54b x.ort x.akt x.vollstreckbarErklaert)) (Wertung.nicht x.entziehungBescheinigt))))
-    some (match s with
-      | .wortlaut => folgeWenn w
-      | .rechtsprechung => if w2 = .nein then .ausgeschlossen else folgeWenn w)
+    some (folgeWenn (Wertung.und w1 (Wertung.und w2
+      (Wertung.und (Wertung.ofBool (z3_54b l x.termin x.vollstreckbarkeitVonTatsache x.ort x.titel x.andereUrkunde))
+        (Wertung.und (Wertung.ofBool (z4_54b x.ort x.titel x.vollstreckbarErklaert)) (Wertung.nicht x.entziehungBescheinigt))))))
   | _, _ => none
 
-/-- **§ 54b Abs 1 (beide Sichten):** gleich, dann dieser Ausgang; sonst `offen` (`Zustaendigkeit5b.beide5b`).
+/-- **§ 54b Abs 1 (beide Lesarten der Z 3):** gleich, dann dieser Ausgang; sonst `offen` (`Zustaendigkeit5b.beide5b`).
     * @key p54b/abs1/satz1 -/
 def vereinfachtBeide54b (x : Antrag54b) : Option Ausgang :=
-  match vereinfacht54b .wortlaut x, vereinfacht54b .rechtsprechung x with
+  match vereinfacht54b .zumTitel x, vereinfacht54b .andere x with
   | some a, some b => some (beide5b a b)
   | _, _ => none
 
 /-! ## Regeln des vereinfachten Bewilligungsverfahrens (§ 54b Abs 2) -/
 
-/-- **§ 54b Abs 2 Z 1:** Enthält der Antrag die Angaben nach § 7 Abs 1 (`Bewilligung7.Bestimmtheit7`, alle sechs) und den Tag, an dem die Bestätigung der Vollstreckbarkeit erteilt wurde? Den Tag nur, wenn eine Bestätigung vorgesehen ist (`bestaetigungVorgesehen`; bei Titeln nach der EuGVVO 2012 die Bescheinigung nach Art 53, OGH RS0132802; beim Vergleich ohne erforderliche Bestätigung nicht, LG Eisenstadt RES0000110). Eine Negativbehauptung verlangt Z 1 nicht (OGH RS0129773). Die Folge fehlender Angaben nennt Z 1 nicht.
+/-- **§ 54b Abs 2 Z 1:** Enthält der Antrag die Angaben nach § 7 Abs 1 (`Bewilligung7.Bestimmtheit7`, alle sechs) und den Tag, an dem die Bestätigung der Vollstreckbarkeit erteilt wurde? Den Tag nur, wenn für den Titel eine Bestätigung vorgesehen ist: nicht bei Kostenbeschlüssen, Vergleichen und vollstreckbaren Notariatsakten (§ 54 Abs 3 Satz 2, `Antraege50.ohneBestaetigung54`; ebenso LG Eisenstadt RES0000110); bei Titeln nach der EuGVVO 2012 tritt die Bescheinigung nach Art 53 an ihre Stelle (OGH RS0132802). Eine Negativbehauptung verlangt Z 1 nicht (OGH RS0129773). Die Folge fehlender Angaben nennt Z 1 nicht.
     * @key p54b/abs2/satz1
     * @key p54b/abs2/z1 -/
-def angaben54b (angaben : Bestimmtheit7) (bestaetigungVorgesehen tagGenannt : Bool) : Wertung :=
-  Wertung.und angaben.alle (Wertung.ofBool (!bestaetigungVorgesehen || tagGenannt))
+def angaben54b (angaben : Bestimmtheit7) (t : Titel54) (tagGenannt : Bool) : Wertung :=
+  Wertung.und angaben.alle (Wertung.ofBool (ohneBestaetigung54 t || tagGenannt))
 
 /-- **§ 54b Abs 2 Z 2:** Ist eine Ausfertigung des Exekutionstitels dem Antrag anzuschließen? Im vereinfachten Bewilligungsverfahren ‚braucht‘ der Gläubiger ‚keine Ausfertigung … anzuschließen‘ (`ausgeschlossen`); sonst sagt Z 2 nichts (es gilt § 54 Abs 3).
     * @key p54b/abs2/z2 -/
@@ -416,12 +419,24 @@ def vorgelegterTitel54b (s : Sicht5b) (abweichung : Wertung) (e : Entscheid54b) 
 def aufforderung54b (bedenkenAusAngaben bedenkenAusGerichtsbekanntem : Wertung) : Ausgang :=
   folgeWenn (Wertung.oder bedenkenAusAngaben bedenkenAusGerichtsbekanntem)
 
-/-- **§ 54b Abs 2 Z 3 Satz 2 und § 54d Abs 1:** Das Ende der fünf Tage ab der Zustellung der Aufforderung bzw. des Vorlageauftrags (§ 54d Abs 1 Satz 2; für § 54b sagt der Text den Beginn nicht, Annahme). Der Tag der Zustellung zählt nicht mit; ein Ende an einem freien Tag liegt im offenen Rahmen zwischen keiner Verschiebung und § 126 Abs 2 ZPO (`Bewilligung7.rahmen7`).
-    * @key p54b/abs2/z3/satz2
+/-- **§ 54d Abs 1:** Das Ende der fünf Tage ab der Zustellung des Vorlageauftrags (‚Diese Frist beginnt mit Zustellung des Vorlageauftrags‘). Der Tag der Zustellung zählt nicht mit; ein Ende an einem freien Tag liegt im offenen Rahmen zwischen keiner Verschiebung und § 126 Abs 2 ZPO (`Bewilligung7.rahmen7`).
     * @key p54d/abs1/satz1
     * @key p54d/abs1/satz2 -/
 def vorlagefristEnde54 (k : Fristkalender) (zustellung : KalenderTag) : Ende :=
   Bewilligung7.rahmen7 .keine .zpo126 k (zustellung.val.toTag + 5)
+
+/-- **§ 54b Abs 2 Z 3 Satz 2 mit § 124 ZPO (über § 78 Abs 1 EO):** Mit welchem Tag beginnen die fünf Tage der Aufforderung? Satz 2 sagt es nicht. Die Dauer bestimmt das Gesetz, angeordnet wird die Frist aber durch die Aufforderung des Gerichts; für ihren Beginn gilt § 124 ZPO sinngemäß (`ZPO.FristenFestsetzung.fristbeginn`): ‚mit Zustellung des die Frist anordnenden Beschlusses an die Partei, welcher die Frist zugute kommt‘, hier die Zustellung der Aufforderung an den Gläubiger (die schriftliche Aufforderung bedarf der Zustellung; kein bei der Festsetzung bestimmter anderer Beginn), nicht der Tag, an dem das Gericht sie erlassen hat (`erlassen`). Ist zugestellt, gibt `fristbeginn` den Tag der Zustellung; der Ersatzwert von `Option.getD` wird nie gebraucht.
+    * @key p54b/abs2/z3/satz2 -/
+def beginn54b (erlassen zustellung : KalenderTag) : Tag :=
+  (ZPO.FristenFestsetzung.fristbeginn
+    { andererBeginn := none, zustellungErforderlich := true, zugestelltAm := some zustellung.val.toTag,
+      verkuendetAm := erlassen.val.toTag }).getD erlassen.val.toTag
+
+/-- **§ 54b Abs 2 Z 3 Satz 2:** Das Ende der fünf Tage ab dem Beginn nach § 124 ZPO (`beginn54b`); der Tag des Beginns zählt nicht mit; Rahmen wie `vorlagefristEnde54`. Zustellung vor dem Erlassen der Aufforderung ist unmöglich (`none`).
+    * @key p54b/abs2/z3/satz2 -/
+def aufforderungsfristEnde54b (k : Fristkalender) (erlassen zustellung : KalenderTag) : Option Ende :=
+  if zustellung.val.toTag < erlassen.val.toTag then none
+  else some (Bewilligung7.rahmen7 .keine .zpo126 k (beginn54b erlassen zustellung + 5))
 
 /-! ## Einspruch (§ 54c) -/
 
@@ -439,23 +454,21 @@ inductive Grund54c where
   | anderer
   deriving DecidableEq, Repr
 
-/-- **§ 54c Abs 1 Satz 2 (je Sicht):** Ist der Grund einer, mit dem der Einspruch geltend gemacht werden kann? Fehlender oder nicht deckender Titel samt Bestätigung und Abweichung von den Angaben: `ja`. Die nachträgliche Änderung: Ob der Titel die Exekution dann nicht mehr ‚deckt‘, sagt der **Wortlaut** nicht (`offen`); nach der **Rechtsprechung** ist sie kein Grund nach § 54e (OGH RS0121801: `nein`). Andere Gründe: `nein` (‚nur‘, abschließend: OGH RS0132804).
+/-- **§ 54c Abs 1 Satz 2:** Ist der Grund einer, mit dem der Einspruch geltend gemacht werden kann? Fehlender oder nicht deckender Titel samt Bestätigung und Abweichung von den Angaben: `ja`. Die nachträgliche Änderung: Ob der Titel die Exekution dann nicht mehr ‚deckt‘, sagt der Text nicht (`offen`). Andere Gründe: `nein` (‚nur‘, abschließend: OGH RS0132804). OGH RS0121802 und RS0121801 sprechen nur über die Einstellung nach § 54e, nicht über die Zulässigkeit des Einspruchs; sie wirken erst in `einspruchserfolg54e`.
     * @key p54c/abs1/satz2 -/
-def grund54c (s : Sicht5b) : Grund54c → Wertung
+def grund54c : Grund54c → Wertung
   | .titelFehlt => .ja
   | .nichtGedeckt => .ja
   | .abweichung => .ja
-  | .nachtraeglicheAenderung => match s with
-    | .wortlaut => .offen
-    | .rechtsprechung => .nein
+  | .nachtraeglicheAenderung => .offen
   | .anderer => .nein
 
-/-- **§ 54c Abs 1 Satz 1 und 2 (je Sicht):** Steht dem Verpflichteten der Einspruch mit diesem Grund zu? Gegen eine im vereinfachten Verfahren ergangene Bewilligung (`vereinfacht`) steht ihm der Einspruch zu (`verpflichteter`; Satz 1); er kann ‚nur‘ mit den Gründen des Satzes 2 geltend gemacht werden (`grund54c`): sonst `ausgeschlossen`. Andere Bewilligungen oder andere Personen: ‚nicht geregelt‘.
+/-- **§ 54c Abs 1 Satz 1 und 2:** Steht dem Verpflichteten der Einspruch mit diesem Grund zu? Gegen eine im vereinfachten Verfahren ergangene Bewilligung (`vereinfacht`) steht ihm der Einspruch zu (`verpflichteter`; Satz 1); er kann ‚nur‘ mit den Gründen des Satzes 2 geltend gemacht werden (`grund54c`): sonst `ausgeschlossen`. Andere Bewilligungen oder andere Personen: ‚nicht geregelt‘.
     * @key p54c/abs1/satz1
     * @key p54c/abs1/satz2 -/
-def einspruch54c (s : Sicht5b) (vereinfacht verpflichteter : Bool) (g : Grund54c) : Ausgang :=
+def einspruch54c (vereinfacht verpflichteter : Bool) (g : Grund54c) : Ausgang :=
   if vereinfacht && verpflichteter then
-    match grund54c s g with
+    match grund54c g with
     | .ja => .besteht
     | .nein => .ausgeschlossen
     | .offen => .offen
@@ -467,18 +480,17 @@ def einspruch54c (s : Sicht5b) (vereinfacht verpflichteter : Bool) (g : Grund54c
 def einspruchsfristEnde54c (k : Fristkalender) (zustellung : KalenderTag) : Ende :=
   Bewilligung7.rahmen7 .keine .zpo126 k (zustellung.val.toTag + 14)
 
-/-- **§ 54c Abs 2:** Ist der am Tag `einbringung` erhobene Einspruch rechtzeitig? Bis zum frühesten Ende `ja`, nach dem spätesten `nein`, dazwischen `offen`. Vor der Zustellung (die Frist beginnt erst mit ihr): `none`.
+/-- **§ 54c Abs 2:** Ist der am Tag `einbringung` erhobene Einspruch rechtzeitig? Vom Tag der Zustellung bis zum frühesten Ende `ja`, nach dem spätesten `nein`, dazwischen `offen`. Vor der Zustellung an den Verpflichteten ist der Einspruch möglich (er kann von der Bewilligung früher erfahren, etwa über den Drittschuldner); ob er vor dem Beginn der Frist schon zulässig ist, sagt der Text nicht: `offen`.
     * @key p54c/abs2/satz1
     * @key p54c/abs2/satz2 -/
-def rechtzeitig54c (k : Fristkalender) (zustellung einbringung : KalenderTag) : Option Wertung :=
-  if einbringung.val.toTag < zustellung.val.toTag then none
-  else some ((einspruchsfristEnde54c k zustellung).rechtzeitig einbringung.val.toTag)
+def rechtzeitig54c (k : Fristkalender) (zustellung einbringung : KalenderTag) : Wertung :=
+  if einbringung.val.toTag < zustellung.val.toTag then .offen
+  else (einspruchsfristEnde54c k zustellung).rechtzeitig einbringung.val.toTag
 
-/-- **§ 54c Abs 1 Satz 3:** Ist ein anderer Rechtsbehelf oder ein Rechtsmittel als Einspruch zu behandeln? Wenn damit die Mängel des Satzes 2 geltend gemacht werden (`maengelNachSatz2`, Tatsache) und innerhalb der Einspruchsfrist (`rechtzeitig54c`): `besteht`; sonst sagt Satz 3 nichts. `none` wie `rechtzeitig54c`.
+/-- **§ 54c Abs 1 Satz 3:** Ist ein anderer Rechtsbehelf oder ein Rechtsmittel als Einspruch zu behandeln? Wenn damit die Mängel des Satzes 2 geltend gemacht werden (`maengelNachSatz2`, Tatsache) und innerhalb der Einspruchsfrist (`rechtzeitig54c`): `besteht`; vor der Zustellung `offen` wie dort; sonst sagt Satz 3 nichts.
     * @key p54c/abs1/satz3 -/
-def alsEinspruch54c (k : Fristkalender) (zustellung einbringung : KalenderTag) (maengelNachSatz2 : Bool) : Option Ausgang :=
-  (rechtzeitig54c k zustellung einbringung).map fun r =>
-    if maengelNachSatz2 then folgeWenn r else .nichtGeregelt
+def alsEinspruch54c (k : Fristkalender) (zustellung einbringung : KalenderTag) (maengelNachSatz2 : Bool) : Ausgang :=
+  if maengelNachSatz2 then folgeWenn (rechtzeitig54c k zustellung einbringung) else .nichtGeregelt
 
 /-- **§ 54c Abs 3:** Ist mit dem weiteren Vollzug innezuhalten? Ohne Einspruch sagt Abs 3 nichts. Die Erhebung des Einspruchs hemmt den Vollzug nicht (Satz 1: `ausgeschlossen`), außer der Vollzug ist bei den Verwertungshandlungen angelangt (`verwertungAnstehend`) und über den Einspruch ist nicht rechtskräftig entschieden: dann hat das Exekutionsgericht von Amts wegen innezuhalten (Satz 2: `besteht`). Nach der rechtskräftigen Entscheidung gilt wieder Satz 1.
     * @key p54c/abs3/satz1
@@ -487,6 +499,15 @@ def innehalten54c (einspruchErhoben verwertungAnstehend rechtskraeftigEntschiede
   if !einspruchErhoben then .nichtGeregelt
   else if verwertungAnstehend && !rechtskraeftigEntschieden then .besteht
   else .ausgeschlossen
+
+/-- **§§ 54b bis 54d mit § 58 Abs 2:** Ist gegen die Versäumung einer Frist der §§ 54b bis 54d (Einspruch: `Wertung.nicht` von `rechtzeitig54c`; Vorlage: `z1_54e`) die Wiedereinsetzung zu bewilligen? Versäumt (`ja`): Das Versäumen geschieht im Exekutionsverfahren, dort ‚findet‘ die Wiedereinsetzung ‚nicht statt‘ (`Saeumnis55a.wiedereinsetzungBeide58` mit `Antraege50.Verfahren50.exekutionsverfahren`: `ausgeschlossen`). Nicht versäumt: nichts zu heilen (‚nicht geregelt‘). Offen: `offen` zwischen beiden.
+    * @key p54c/abs2/satz1
+    * @key p54d/abs1/satz1 -/
+def wiedereinsetzung54b (versaeumt : Wertung) (a : ZPO.VersaeumungWiedereinsetzung.Wiedereinsetzungsantrag) : Ausgang :=
+  match versaeumt with
+  | .nein => .nichtGeregelt
+  | .ja => Saeumnis55a.wiedereinsetzungBeide58 (.allgemein .exekutionsverfahren) a
+  | .offen => beide5b .nichtGeregelt (Saeumnis55a.wiedereinsetzungBeide58 (.allgemein .exekutionsverfahren) a)
 
 /-! ## Vorlageauftrag (§ 54d) -/
 
@@ -498,13 +519,14 @@ inductive Pruefart54d where
   | andereArt
   deriving DecidableEq, Repr
 
-/-- **§ 54d Abs 1 und 2 (je Sicht):** Hat das Gericht so zu prüfen bzw. darf es so prüfen? Bei rechtzeitigem Einspruch (Wertung, `rechtzeitig54c`) ist der Vorlageauftrag zu erteilen (Abs 1: `besteht`); die Prüfung auf andere Art ist daneben zulässig (Abs 2: Befugnis, `besteht`). Ist der Rückstandsausweis im Antrag oder in der Ausfertigung der Bewilligung vollständig enthalten (`rueckstandsausweisEnthalten`), ist nach der **Rechtsprechung** zweiter Instanz kein Vorlageauftrag zu erteilen (LG für ZRS Wien RWZ0000047, LG Salzburg RSA0000012: `ausgeschlossen`); der **Wortlaut** kennt diese Ausnahme nicht. Ohne rechtzeitigen Einspruch sagt § 54d nichts.
+/-- **§ 54d Abs 1 und 2 (je Sicht):** Hat das Gericht so zu prüfen bzw. darf es so prüfen? Bei rechtzeitigem Einspruch (Wertung, `rechtzeitig54c`) ist der Vorlageauftrag zu erteilen (Abs 1: `besteht`); ohne rechtzeitigen Einspruch sagt Abs 1 nichts. Ist der Rückstandsausweis im Antrag oder in der Ausfertigung der Bewilligung vollständig enthalten (`rueckstandsausweisEnthalten`), ist nach der **Rechtsprechung** zweiter Instanz kein Vorlageauftrag zu erteilen (LG für ZRS Wien RWZ0000047, LG Salzburg RSA0000012: `ausgeschlossen`); der **Wortlaut** kennt diese Ausnahme nicht. Abs 2: Das Gericht ‚kann auch auf andere Art prüfen‘ (Befugnis, `besteht`) neben dem Auftrag bei rechtzeitigem Einspruch; an den rechtzeitigen Einspruch bindet Abs 2 die Befugnis nicht ausdrücklich, ob sie auch sonst besteht, sagt der Text nicht (`offen`). Die Sichten unterscheiden sich bei Abs 2 nicht.
     * @key p54d/abs1/satz1
     * @key p54d/abs2 -/
 def pruefung54d (s : Sicht5b) (rechtzeitig : Wertung) (rueckstandsausweisEnthalten : Bool) (p : Pruefart54d) : Ausgang :=
   match p, s with
   | .vorlageauftrag, .rechtsprechung => if rueckstandsausweisEnthalten then .ausgeschlossen else folgeWenn rechtzeitig
-  | _, _ => folgeWenn rechtzeitig
+  | .vorlageauftrag, .wortlaut => folgeWenn rechtzeitig
+  | .andereArt, _ => if rechtzeitig = .ja then .besteht else .offen
 
 /-! ## Einstellung und Einschränkung (§ 54e) -/
 
@@ -668,10 +690,10 @@ def vertrauensperson55 (muendlich verlangt untersagt : Bool) (besorgnis : Wertun
     | .offen => .offen
   else .besteht
 
-/-- **§ 55 Abs 2 Satz 1:** Darf das Gericht den Umstand seiner Entscheidung über den Antrag zugrunde legen? Alle wesentlichen Umstände ‚sind von dem Antragsteller zu beweisen‘: Für einen wesentlichen Umstand ist der Beweis notwendige Bedingung (nicht bewiesen: `ausgeschlossen`; bewiesen: ‚nicht geregelt‘). Für einen unwesentlichen sagt Satz 1 nichts.
+/-- **§ 55 Abs 2 Satz 1:** Trägt der Antragsteller die Beweislast für den Umstand? Alle für die beantragte Entscheidung oder Verfügung wesentlichen Umstände ‚sind von dem Antragsteller zu beweisen‘: `besteht`; für einen unwesentlichen sagt Satz 1 nichts. Satz 1 hat kein ‚nur‘: Ein vom Antragsteller nicht bewiesener Umstand ist nicht schon ausgeschlossen, weil das Gericht nach Abs 3 (‚jedoch‘) die Aufklärung auch selbst einholen kann (`erhebungen55`).
     * @key p55/abs2/satz1 -/
-def beweis55 (wesentlich : Bool) (bewiesen : Wertung) : Ausgang :=
-  if wesentlich then notwendigeBedingung bewiesen else .nichtGeregelt
+def beweis55 (wesentlich : Bool) : Ausgang :=
+  if wesentlich then .besteht else .nichtGeregelt
 
 /-- **§ 55 Abs 2 Satz 2:** Kann das Gericht vor der Beschlussfassung die Einvernehmung der Parteien oder Beteiligten anordnen und sie zur Beibringung von Beweisen auffordern? Verlangt das Gesetz die Einvernehmung, gilt dieses (Satz 2 sagt nichts). Sonst: ‚Ausgenommen den Antrag auf Bewilligung der Exekution‘ (`ausgeschlossen`); bei anderen Beschlussfassungen Befugnis (`besteht`).
     * @key p55/abs2/satz2 -/
@@ -687,6 +709,23 @@ def erhebungen55 (s : Sicht5b) (bewilligungsantrag vollstreckbarkeit : Bool) : A
   | .wortlaut => .besteht
   | .rechtsprechung => if bewilligungsantrag && !vollstreckbarkeit then .ausgeschlossen else .besteht
 
+/-- Was das Gericht nach § 55 Abs 3 ‚nach Maßgabe der Vorschriften der ZPO‘ anordnet. -/
+inductive Anordnung55 where
+  /-- Eine Bescheinigung (Glaubhaftmachung, § 274 ZPO) mit diesem Mittel; `sofortAusfuehrbar`: die Beweisaufnahme lässt sich sofort ausführen (Tatsache). -/
+  | bescheinigung (m : ZPO.Beweisregeln266.Bescheinigungsmittel) (sofortAusfuehrbar : Bool)
+  /-- Eine Beweisaufnahme nach den Vorschriften der ZPO über das Beweisverfahren. -/
+  | beweisaufnahme
+  deriving DecidableEq, Repr
+
+/-- **§ 55 Abs 3 mit § 274 Abs 1 ZPO (je Sicht):** Kann das Gericht die Bescheinigung oder Beweisaufnahme von Amts wegen anordnen? Die Befugnis rechnet `erhebungen55` (mit ihren Sichten). ‚nach Maßgabe der Vorschriften der ZPO‘: Eine Bescheinigung ist mit allen Beweismitteln außer der eidlichen Vernehmung der Parteien zulässig (`ZPO.Beweisregeln266.alsBescheinigungsmittel`) und nur mit einer Beweisaufnahme, die sich sofort ausführen lässt (`ZPO.Beweisregeln266.fuerGlaubhaftmachungGeeignet`); fehlt eines, `ausgeschlossen`. Eine Beweisaufnahme folgt den Vorschriften über die einzelnen Beweismittel (§§ 292 ff ZPO), die hier nicht gerechnet sind; die Befugnis bleibt die nach `erhebungen55`.
+    * @key p55/abs3 -/
+def anordnung55 (s : Sicht5b) (bewilligungsantrag vollstreckbarkeit : Bool) : Anordnung55 → Ausgang
+  | .bescheinigung m sofort =>
+    if ZPO.Beweisregeln266.alsBescheinigungsmittel m = .ausgeschlossen ||
+        ZPO.Beweisregeln266.fuerGlaubhaftmachungGeeignet sofort = .ausgeschlossen then .ausgeschlossen
+    else erhebungen55 s bewilligungsantrag vollstreckbarkeit
+  | .beweisaufnahme => erhebungen55 s bewilligungsantrag vollstreckbarkeit
+
 /-- **§ 55 Abs 3 (je Sicht):** Ist das Gericht zu solchen Erhebungen verpflichtet? Nach dem **Wortlaut** ‚kann‘ (keine Pflicht: ‚nicht geregelt‘). Nach der **Rechtsprechung** wird die Befugnis zur Pflicht, wenn eine verlässliche Klärung die Stellungnahme des Antragsgegners erfordert (OGH RS0016150) oder von Amts wegen zu berücksichtigende Tatsachen zu klären sind (OGH RS0002099): je eine Wertung, Kleene-‚oder‘, `besteht`.
     * @key p55/abs3 -/
 def pflicht55 (s : Sicht5b) (stellungnahmeErforderlich vonAmtsWegenZuBeruecksichtigen : Wertung) : Ausgang :=
@@ -699,7 +738,7 @@ def pflicht55 (s : Sicht5b) (stellungnahmeErforderlich vonAmtsWegenZuBeruecksich
 /-- Ein Antrag im vereinfachten Bewilligungsverfahren für die Beispiele: Fahrnisexekution, 1 000 Euro Rückstand, sofort fällig, inländisches Urteil, keine Bescheinigung.
     * Keine Stelle des Gesetzes; Beispiel. -/
 def musterAntrag54b : Antrag54b :=
-  ⟨.mittel [.fahrnis], 100000, 0, 0, .sofort, false, false, .inland, .urteil .ja .nein, false, .nein⟩
+  ⟨.mittel [.fahrnis], 100000, 0, 0, .sofort, false, false, .inland, .akt (.urteil .ja .nein), false, .nein⟩
 
 /-- **§ 54b Abs 1 Z 1:** Fahrnis und Forderung `ja`; nur unbewegliches `nein`; gemischt `offen`; Paket ohne anderes `ja`, mit anderem `offen`; erweitertes Paket `ja`; leere Liste `none`. -/
 theorem z1_54b_beispiele :
@@ -708,74 +747,31 @@ theorem z1_54b_beispiele :
     z1_54b (.ohneMittel false) = some .offen ∧ z1_54b (.erweitert true) = some .ja ∧
     z1_54b (.erweitert false) = some .offen ∧ z1_54b (.mittel []) = none := by decide
 
-/-- **§ 54b Abs 1 Z 2, Grenze (je Sicht):** Rückstand 50 000 Euro: `ja`, um einen Cent mehr `nein`. Kosten zählen nur, wenn sie allein Gegenstand sind: 40 000 Euro Kosten neben 1 Cent Kapital zählen nicht, allein 50 000,01 Euro `nein`. Nach der Rechtsprechung zählt die dreifache Jahresleistung: Rückstand 1 Cent und Jahresleistung 16 666,66 Euro `ja`, 16 666,67 Euro `nein`; nach dem Wortlaut beide `ja`. Nichts hereinzubringen: `none`. -/
+/-- **§ 54b Abs 1 Z 2, Grenze:** Rückstand 50 000 Euro: `ja`, um einen Cent mehr `nein`. Kosten neben Kapital zählen nicht: 40 000 Euro Kosten neben 1 Cent Kapital `ja`. Kosten allein: bis 50 000 Euro `ja`, darüber `offen` (Lesart). Nur künftige wiederkehrende Leistungen zählen nicht: Rückstand 1 Cent oder 0 und Jahresleistung 16 666,67 Euro `ja`, auch neben Kosten über der Grenze. Nichts hereinzubringen: `none`. -/
 theorem kapital54b_grenze :
-    z2_54b .wortlaut 5000000 0 0 = some .ja ∧ z2_54b .wortlaut 5000001 0 0 = some .nein ∧
-    z2_54b .wortlaut 1 0 4000000 = some .ja ∧ z2_54b .wortlaut 0 0 5000001 = some .nein ∧
-    z2_54b .wortlaut 0 0 5000000 = some .ja ∧
-    z2_54b .rechtsprechung 1 1666666 0 = some .ja ∧ z2_54b .rechtsprechung 1 1666667 0 = some .nein ∧
-    z2_54b .wortlaut 1 1666667 0 = some .ja ∧ z2_54b .wortlaut 0 1666667 0 = some .ja ∧
-    z2_54b .rechtsprechung 0 1666667 0 = some .nein ∧
-    kapital54b .rechtsprechung 0 0 0 = none ∧ kapital54b .wortlaut 0 0 0 = none := by decide
+    z2_54b 5000000 0 0 = some .ja ∧ z2_54b 5000001 0 0 = some .nein ∧
+    z2_54b 1 0 4000000 = some .ja ∧ z2_54b 0 0 5000001 = some .offen ∧
+    z2_54b 0 0 5000000 = some .ja ∧ z2_54b 1 0 6000000 = some .ja ∧
+    z2_54b 1 1666667 0 = some .ja ∧ z2_54b 0 1666667 0 = some .ja ∧ z2_54b 0 1666667 6000000 = some .ja ∧
+    z2_54b 0 0 0 = none := by decide
 
-/-- **§ 54b Abs 1 Z 3 mit § 7 Abs 2 Satz 2 (für alle Termine und Wertungen):** Ist Z 3 erfüllt, verlangt § 7 Abs 2 Satz 2 keine Urkunden (`Bewilligung7.urkundenbeweis7` ‚nicht geregelt‘); verlangt er sie, ist Z 3 nicht erfüllt. -/
-theorem z3_54b_und_7 (t : Termin7) (v a : Bool) (u : Wertung) :
-    (z3_54b t v a = true → Bewilligung7.urkundenbeweis7 t v u = .nichtGeregelt) ∧
-    (Bewilligung7.urkundenbeweis7 t v u ≠ .nichtGeregelt → z3_54b t v a = false) := by
+/-- **§ 54b Abs 1 Z 3 mit § 7 Abs 2 Satz 2 (für alle Lesarten, Termine, Titel und Wertungen):** Ist Z 3 erfüllt, verlangt § 7 Abs 2 Satz 2 keine Urkunden (`Bewilligung7.urkundenbeweis7` ‚nicht geregelt‘); verlangt er sie, ist Z 3 nicht erfüllt. -/
+theorem z3_54b_und_7 (l : LesartZ3_54b) (t : Termin7) (v : Bool) (o : Ort2) (ti : Titel54) (a : Bool) (u : Wertung) :
+    (z3_54b l t v o ti a = true → Bewilligung7.urkundenbeweis7 t v u = .nichtGeregelt) ∧
+    (Bewilligung7.urkundenbeweis7 t v u ≠ .nichtGeregelt → z3_54b l t v o ti a = false) := by
   unfold z3_54b Bewilligung7.urkundenbeweis7
-  cases h : Bewilligung7.ohneKalender7 t <;> cases v <;> cases a <;> cases u <;> simp [notwendigeBedingung]
+  cases h : Bewilligung7.ohneKalender7 t <;> cases v <;> cases u <;> simp [notwendigeBedingung]
 
-/-- **§ 54b Abs 1 Z 3:** Sofort vollstreckbarer Titel ohne andere Urkunde: erfüllt; Termin nach einer Tatsache, Vollstreckbarkeit von einer Tatsache oder eine andere Urkunde: nicht erfüllt. -/
+/-- **§ 54b Abs 1 Z 3:** Sofort vollstreckbarer Titel ohne andere Urkunde: erfüllt; Termin nach einer Tatsache, Vollstreckbarkeit von einer Tatsache oder eine andere Vorschrift: nicht erfüllt. Ausländischer, für vollstreckbar erklärter Titel: nach `LesartZ3_54b.zumTitel` erfüllt, nach `LesartZ3_54b.andere` nicht; ein Titel nach § 2 Abs 2 nach beiden erfüllt. -/
 theorem z3_54b_beispiele :
-    z3_54b .sofort false false = true ∧ z3_54b (.nachTatsache (kt 2026 12 1) 14) false false = false ∧
-    z3_54b .sofort true false = false ∧ z3_54b .sofort false true = false := by decide
-
-/-- **§ 54b Abs 1 Z 4 mit § 2 Abs 2 (für alle Akte):** Ein Titel, der nach § 2 Abs 2 ohne gesonderte Vollstreckbarerklärung zu vollstrecken ist, erfüllt Z 4; ebenso jeder inländische. -/
-theorem z4_54b_nach_2 (a : Akt1) (e : Bool) :
-    z4_54b .auslandOhneVollstreckbarerklaerung a e = true ∧ z4_54b .inland a e = true := by
-  simp [z4_54b, Exekutionstitel1.gleichstellung2]
-
-/-- **§ 54b Abs 1 Z 4:** Sonstiger ausländischer Titel nur mit Vollstreckbarerklärung; Schiedsspruch einer dem Inland unterstellten Stelle im Ausland (von § 2 Abs 1 nicht erfasst) ohne Erklärung nicht, ein Urteil dort schon. -/
-theorem z4_54b_beispiele :
-    z4_54b .auslandSonst (.urteil .ja .nein) true = true ∧ z4_54b .auslandSonst (.urteil .ja .nein) false = false ∧
-    z4_54b .auslandUnterInlaendischerBehoerde (.schiedsspruch .ja) false = false ∧
-    z4_54b .auslandUnterInlaendischerBehoerde (.urteil .ja .nein) false = true := by decide
-
-/-- **§ 54b Abs 1 (je Sicht):** Der Musterantrag: vereinfacht (`besteht`). Bescheinigung der Entziehung: ‚nicht geregelt‘, offen: `offen`. Kapital 50 000,01 Euro: Wortlaut ‚nicht geregelt‘, Rechtsprechung `ausgeschlossen` (RWZ0000023). Andere Urkunde verlangt oder ausländischer Titel ohne Erklärung: ‚nicht geregelt‘. Leere Liste der Mittel: `none`. -/
-theorem vereinfacht54b_beispiele :
-    vereinfacht54b .wortlaut musterAntrag54b = some .besteht ∧
-    vereinfacht54b .rechtsprechung musterAntrag54b = some .besteht ∧
-    vereinfacht54b .wortlaut { musterAntrag54b with entziehungBescheinigt := .ja } = some .nichtGeregelt ∧
-    vereinfacht54b .wortlaut { musterAntrag54b with entziehungBescheinigt := .offen } = some .offen ∧
-    vereinfacht54b .wortlaut { musterAntrag54b with rueckstand := 5000001 } = some .nichtGeregelt ∧
-    vereinfacht54b .rechtsprechung { musterAntrag54b with rueckstand := 5000001 } = some .ausgeschlossen ∧
-    vereinfacht54b .wortlaut { musterAntrag54b with andereUrkunde := true } = some .nichtGeregelt ∧
-    vereinfacht54b .rechtsprechung { musterAntrag54b with andereUrkunde := true } = some .nichtGeregelt ∧
-    vereinfacht54b .wortlaut { musterAntrag54b with ort := .auslandSonst } = some .nichtGeregelt ∧
-    vereinfacht54b .wortlaut { musterAntrag54b with antrag := .mittel [.unbeweglich] } = some .nichtGeregelt ∧
-    vereinfacht54b .wortlaut { musterAntrag54b with antrag := .mittel [] } = none ∧
-    vereinfachtBeide54b { musterAntrag54b with antrag := .mittel [] } = none := by decide
-
-/-- **§ 54b Abs 1 Z 2, Unterhalt (je Sicht, RWZ0000023):** Rückstand 1 000 Euro, laufender Unterhalt mit 20 000 Euro Jahresleistung: nach dem Wortlaut vereinfacht (`besteht`), nach der Rechtsprechung zur früheren Fassung nicht (61 000 Euro: `ausgeschlossen`); beide `offen`. -/
-theorem vereinfacht54b_unterhalt :
-    vereinfacht54b .wortlaut { musterAntrag54b with jahresleistung := 2000000 } = some .besteht ∧
-    vereinfacht54b .rechtsprechung { musterAntrag54b with jahresleistung := 2000000 } = some .ausgeschlossen ∧
-    vereinfachtBeide54b { musterAntrag54b with jahresleistung := 2000000 } = some .offen ∧
-    vereinfachtBeide54b musterAntrag54b = some .besteht := by decide
-
-/-- **§ 54b Abs 2 Z 1 mit § 7 Abs 1 (für alle Angaben):** Hat der Antrag die Angaben vollständig, ist die Bewilligung nach § 7 Abs 1 nicht ausgeschlossen (`Bewilligung7.bestimmt7` ‚nicht geregelt‘); fehlt eine Angabe, fehlen die Angaben nach Z 1 und die Bewilligung ist nach § 7 Abs 1 ausgeschlossen. -/
-theorem angaben54b_und_7 (a : Bestimmtheit7) (b t : Bool) :
-    (angaben54b a b t = .ja → Bewilligung7.bestimmt7 false a a = .nichtGeregelt) ∧
-    (a.alle = .nein → angaben54b a b t = .nein ∧ Bewilligung7.bestimmt7 false a a = .ausgeschlossen) := by
-  unfold angaben54b Bewilligung7.bestimmt7
-  cases h : a.alle <;> cases b <;> cases t <;> simp [Wertung.und, Wertung.ofBool, notwendigeBedingung]
-
-/-- **§ 54b Abs 2 Z 1:** Ohne vorgesehene Bestätigung braucht es keinen Tag (RES0000110); mit vorgesehener Bestätigung ohne Tag fehlen die Angaben. -/
-theorem angaben54b_beispiele :
-    angaben54b ⟨.ja, .ja, .ja, .ja, .ja, .ja⟩ true true = .ja ∧
-    angaben54b ⟨.ja, .ja, .ja, .ja, .ja, .ja⟩ true false = .nein ∧
-    angaben54b ⟨.ja, .ja, .ja, .ja, .ja, .ja⟩ false false = .ja ∧
-    angaben54b ⟨.ja, .ja, .ja, .ja, .offen, .ja⟩ false false = .offen := by decide
+    z3_54b .zumTitel .sofort false .inland (.akt (.urteil .ja .nein)) false = true ∧
+    z3_54b .andere .sofort false .inland (.akt (.urteil .ja .nein)) false = true ∧
+    z3_54b .zumTitel (.nachTatsache (kt 2026 12 1) 14) false .inland (.akt (.urteil .ja .nein)) false = false ∧
+    z3_54b .zumTitel .sofort true .inland (.akt (.urteil .ja .nein)) false = false ∧
+    z3_54b .zumTitel .sofort false .inland (.akt (.urteil .ja .nein)) true = false ∧
+    z3_54b .zumTitel .sofort false .auslandSonst (.akt (.urteil .ja .nein)) false = true ∧
+    z3_54b .andere .sofort false .auslandSonst (.akt (.urteil .ja .nein)) false = false ∧
+    z3_54b .andere .sofort false .auslandOhneVollstreckbarerklaerung (.akt (.urteil .ja .nein)) false = true := by decide
 
 /-- **§ 54b Abs 2 Z 2 und Z 3 (je Sicht):** Keine Ausfertigung nötig; Grundlage nur die Angaben (vorgelegter Titel: Wortlaut `ausgeschlossen`, Rechtsprechung `besteht`); bei Abweichung vom vorgelegten Titel nach der Rechtsprechung Abweisung, keine Teilbewilligung (RWZ0000094); Aufforderung bei Bedenken aus den Angaben oder gerichtsbekannten Tatsachen. -/
 theorem grundlage54b_sichten :
@@ -792,26 +788,101 @@ theorem grundlage54b_sichten :
     aufforderung54b .nein .ja = .besteht ∧ aufforderung54b .ja .nein = .besteht ∧
     aufforderung54b .nein .nein = .nichtGeregelt ∧ aufforderung54b .nein .offen = .offen := by decide
 
-/-- **§ 54c Abs 1 (je Sicht):** Gegen eine Bewilligung im vereinfachten Verfahren: fehlender Titel, nicht deckender Titel und Abweichung `besteht`; anderer Grund `ausgeschlossen` (RS0132804); nachträgliche Änderung Wortlaut `offen`, Rechtsprechung `ausgeschlossen` (RS0121801). Ordentliche Bewilligung oder nicht der Verpflichtete: ‚nicht geregelt‘. -/
-theorem einspruch54c_beispiele :
-    einspruch54c .wortlaut true true .titelFehlt = .besteht ∧ einspruch54c .wortlaut true true .nichtGedeckt = .besteht ∧
-    einspruch54c .rechtsprechung true true .abweichung = .besteht ∧ einspruch54c .wortlaut true true .anderer = .ausgeschlossen ∧
-    einspruch54c .wortlaut true true .nachtraeglicheAenderung = .offen ∧
-    einspruch54c .rechtsprechung true true .nachtraeglicheAenderung = .ausgeschlossen ∧
-    einspruch54c .wortlaut false true .titelFehlt = .nichtGeregelt ∧ einspruch54c .wortlaut true false .titelFehlt = .nichtGeregelt := by decide
+/-- **§ 54b Abs 1 Z 3 und Z 4 (Lesarten, für alle Eingaben):** Nach `LesartZ3_54b.andere` ist Z 3 für jeden ausländischen Titel im Sinn von § 54 Abs 3 (`Antraege50.auslaendisch54`) nicht erfüllt, gleich ob er für vollstreckbar erklärt ist; die dritte Gruppe der Z 4 (‚rechtskräftig für vollstreckbar erklärten ausländischen‘) führte dann nie ins vereinfachte Verfahren. Nach `LesartZ3_54b.zumTitel` hängt Z 3 nicht vom Ort ab. -/
+theorem z3_54b_lesarten (t : Termin7) (v : Bool) (o : Ort2) (ti : Titel54) (a : Bool) (h : auslaendisch54 o ti = true) :
+    z3_54b .andere t v o ti a = false ∧ z3_54b .zumTitel t v o ti a = z3_54b .zumTitel t v .inland ti a := by
+  constructor
+  · simp [z3_54b, urkunde54, h]
+  · simp [z3_54b]
 
-/-- **§ 54c Abs 2, Feiertag:** Zustellung am Dienstag, 24. 11. 2026; das rechnerische Ende ist Dienstag, 8. 12. (Feiertag). Einspruch am Tag der Zustellung und am 8. 12. `ja`, am 9. 12. `offen` (Rahmen bis § 126 ZPO), am 10. 12. `nein`; am Vortag der Zustellung `none`. Ein anderer Rechtsbehelf mit den Mängeln am 8. 12. ist als Einspruch zu behandeln, am 10. 12. nicht, ohne die Mängel nie. -/
+/-- **§ 54b Abs 1 Z 4 mit § 2 Abs 2 (für alle Akte):** Ein Titel, der nach § 2 Abs 2 ohne gesonderte Vollstreckbarerklärung zu vollstrecken ist, erfüllt Z 4, auch ohne Vollstreckbarerklärung. -/
+theorem z4_54b_nach_2 (a : Akt1) (e : Bool) : z4_54b .auslandOhneVollstreckbarerklaerung (.akt a) e = true := by
+  simp [z4_54b, auslaendisch54, Exekutionstitel1.gleichstellung2]
+
+/-- **§ 54b Abs 1 Z 4 mit § 54 Abs 3 Satz 1 (für alle Orte, Titel und Tatsachen):** Z 4 verlangt die Vollstreckbarerklärung genau für die Titel, für die § 54 Abs 3 sie dem Antrag anzuschließen verlangt (`Antraege50.urkunde54`); beide behandeln auch den Akt einer dem Inland unterstellten Stelle im Ausland gleich. -/
+theorem z4_54b_wie_54 (o : Ort2) (t : Titel54) (e : Bool) :
+    z4_54b o t e = (!(urkunde54 o t false false .vollstreckbarerklaerung == .besteht) || e) := by
+  cases h : auslaendisch54 o t <;> simp [z4_54b, urkunde54, h]
+
+/-- **§ 54b Abs 1 Z 4:** Sonstiger ausländischer Titel nur mit Vollstreckbarerklärung; Schiedsspruch einer dem Inland unterstellten Stelle im Ausland (von § 2 Abs 1 nicht erfasst) ohne Erklärung nicht, mit ihr schon; ein Urteil dort auch ohne; ein inländischer Titel immer. -/
+theorem z4_54b_beispiele :
+    z4_54b .auslandSonst (.akt (.urteil .ja .nein)) true = true ∧ z4_54b .auslandSonst (.akt (.urteil .ja .nein)) false = false ∧
+    z4_54b .auslandUnterInlaendischerBehoerde (.akt (.schiedsspruch .ja)) false = false ∧
+    z4_54b .auslandUnterInlaendischerBehoerde (.akt (.schiedsspruch .ja)) true = true ∧
+    z4_54b .auslandUnterInlaendischerBehoerde (.akt (.urteil .ja .nein)) false = true ∧
+    z4_54b .inland (.akt (.schiedsspruch .ja)) false = true := by decide
+
+/-- **§ 54b Abs 1 (Lesarten der Z 3):** Der Musterantrag: vereinfacht (`besteht`). Bescheinigung der Entziehung: ‚nicht geregelt‘, offen: `offen`. Kapital 50 000,01 Euro: ‚nicht geregelt‘; Kosten allein über der Grenze: `offen`. Andere Urkunde verlangt oder ausländischer Titel ohne Erklärung: ‚nicht geregelt‘. Ausländischer Titel mit Vollstreckbarerklärung: nach `LesartZ3_54b.zumTitel` vereinfacht, nach `LesartZ3_54b.andere` ‚nicht geregelt‘, zusammen `offen`. Leere Liste der Mittel: `none`. -/
+theorem vereinfacht54b_beispiele :
+    vereinfacht54b .zumTitel musterAntrag54b = some .besteht ∧ vereinfachtBeide54b musterAntrag54b = some .besteht ∧
+    vereinfacht54b .zumTitel { musterAntrag54b with entziehungBescheinigt := .ja } = some .nichtGeregelt ∧
+    vereinfacht54b .zumTitel { musterAntrag54b with entziehungBescheinigt := .offen } = some .offen ∧
+    vereinfacht54b .zumTitel { musterAntrag54b with rueckstand := 5000001 } = some .nichtGeregelt ∧
+    vereinfacht54b .zumTitel { musterAntrag54b with rueckstand := 0, kostenUndNebengebuehren := 5000001 } = some .offen ∧
+    vereinfacht54b .zumTitel { musterAntrag54b with andereUrkunde := true } = some .nichtGeregelt ∧
+    vereinfacht54b .zumTitel { musterAntrag54b with ort := .auslandSonst } = some .nichtGeregelt ∧
+    vereinfacht54b .zumTitel { musterAntrag54b with ort := .auslandSonst, vollstreckbarErklaert := true } = some .besteht ∧
+    vereinfacht54b .andere { musterAntrag54b with ort := .auslandSonst, vollstreckbarErklaert := true } = some .nichtGeregelt ∧
+    vereinfachtBeide54b { musterAntrag54b with ort := .auslandSonst, vollstreckbarErklaert := true } = some .offen ∧
+    vereinfacht54b .zumTitel { musterAntrag54b with antrag := .mittel [.unbeweglich] } = some .nichtGeregelt ∧
+    vereinfacht54b .zumTitel { musterAntrag54b with antrag := .mittel [] } = none ∧
+    vereinfachtBeide54b { musterAntrag54b with antrag := .mittel [] } = none := by decide
+
+/-- **§ 54b Abs 1 Z 2, Unterhalt:** Rückstand 1 000 Euro, laufender Unterhalt mit 20 000 Euro Jahresleistung: vereinfacht (`besteht`), weil ‚nur die bereits fälligen Ansprüche maßgebend‘ sind; die dreifache Jahresleistung (61 000 Euro mit dem Rückstand) zählt nach dem geltenden Wortlaut nicht (LG für ZRS Wien RWZ0000023 erging zur früheren Fassung). Ein Rückstand über der Grenze: ‚nicht geregelt‘. -/
+theorem vereinfacht54b_unterhalt :
+    vereinfacht54b .zumTitel { musterAntrag54b with jahresleistung := 2000000 } = some .besteht ∧
+    vereinfachtBeide54b { musterAntrag54b with jahresleistung := 2000000 } = some .besteht ∧
+    vereinfachtBeide54b { musterAntrag54b with rueckstand := 5000001, jahresleistung := 2000000 } = some .nichtGeregelt := by decide
+
+/-- **§ 54b Abs 2 Z 1 mit § 7 Abs 1 (für alle Angaben und Titel):** Hat der Antrag die Angaben vollständig, ist die Bewilligung nach § 7 Abs 1 nicht ausgeschlossen (`Bewilligung7.bestimmt7` ‚nicht geregelt‘); fehlt eine Angabe, fehlen die Angaben nach Z 1 und die Bewilligung ist nach § 7 Abs 1 ausgeschlossen. -/
+theorem angaben54b_und_7 (a : Bestimmtheit7) (ti : Titel54) (t : Bool) :
+    (angaben54b a ti t = .ja → Bewilligung7.bestimmt7 false a a = .nichtGeregelt) ∧
+    (a.alle = .nein → angaben54b a ti t = .nein ∧ Bewilligung7.bestimmt7 false a a = .ausgeschlossen) := by
+  unfold angaben54b Bewilligung7.bestimmt7
+  cases h : a.alle <;> cases ohneBestaetigung54 ti <;> cases t <;> simp [Wertung.und, Wertung.ofBool, notwendigeBedingung]
+
+/-- **§ 54b Abs 2 Z 1 mit § 54 Abs 3 Satz 2:** Urteil: ohne Tag der Bestätigung fehlen die Angaben; Kostenbeschluss, Vergleich und Notariatsakt brauchen keine Bestätigung (`Antraege50.ohneBestaetigung54`) und daher keinen Tag (wie RES0000110); offene Angaben `offen`. -/
+theorem angaben54b_beispiele :
+    angaben54b ⟨.ja, .ja, .ja, .ja, .ja, .ja⟩ (.akt (.urteil .ja .nein)) true = .ja ∧
+    angaben54b ⟨.ja, .ja, .ja, .ja, .ja, .ja⟩ (.akt (.urteil .ja .nein)) false = .nein ∧
+    angaben54b ⟨.ja, .ja, .ja, .ja, .ja, .ja⟩ .kostenbeschluss false = .ja ∧
+    angaben54b ⟨.ja, .ja, .ja, .ja, .ja, .ja⟩ (.akt (.vergleichVorOrgan .ja)) false = .ja ∧
+    angaben54b ⟨.ja, .ja, .ja, .ja, .ja, .ja⟩ (.akt (.notariatsakt .ja)) false = .ja ∧
+    angaben54b ⟨.ja, .ja, .ja, .ja, .offen, .ja⟩ .kostenbeschluss false = .offen := by decide
+
+/-- **§ 54b Abs 2 Z 3 Satz 2 mit § 124 ZPO (für alle Kalender und Tage):** Die fünf Tage der Aufforderung beginnen mit ihrer Zustellung, nicht mit ihrem Erlassen (`beginn54b`, über `ZPO.FristenFestsetzung.fristbeginn`), und enden wie die Frist des Vorlageauftrags nach § 54d Abs 1 Satz 2 (`vorlagefristEnde54`). -/
+theorem aufforderungsfrist54b_wie_54d (k : Fristkalender) (e z : KalenderTag) (h : e.val.toTag ≤ z.val.toTag) :
+    beginn54b e z = z.val.toTag ∧ aufforderungsfristEnde54b k e z = some (vorlagefristEnde54 k z) := by
+  have hn : ¬ z.val.toTag < e.val.toTag := Nat.not_lt.mpr h
+  simp [beginn54b, aufforderungsfristEnde54b, vorlagefristEnde54, ZPO.FristenFestsetzung.fristbeginn, hn]
+
+/-- **§ 54b Abs 2 Z 3 Satz 2, Feiertag:** Aufforderung erlassen am Montag, 30. 11. 2026, zugestellt am Donnerstag, 3. 12.: Beginn am 3. 12. (nicht am 30. 11.), rechnerisches Ende Dienstag, 8. 12. (Feiertag): am 8. 12. rechtzeitig, am 9. 12. `offen`, am 10. 12. verspätet. Zustellung vor dem Erlassen: `none`. -/
+theorem aufforderungsfrist54b_feiertag :
+    beginn54b (kt 2026 11 30) (kt 2026 12 3) = (kt 2026 12 3).val.toTag ∧
+    (aufforderungsfristEnde54b kalender2026 (kt 2026 11 30) (kt 2026 12 3)).map (fun e => e.rechtzeitig (kt 2026 12 8).val.toTag) = some .ja ∧
+    (aufforderungsfristEnde54b kalender2026 (kt 2026 11 30) (kt 2026 12 3)).map (fun e => e.rechtzeitig (kt 2026 12 9).val.toTag) = some .offen ∧
+    (aufforderungsfristEnde54b kalender2026 (kt 2026 11 30) (kt 2026 12 3)).map (fun e => e.rechtzeitig (kt 2026 12 10).val.toTag) = some .nein ∧
+    aufforderungsfristEnde54b kalender2026 (kt 2026 12 3) (kt 2026 11 30) = none := by decide
+
+/-- **§ 54c Abs 1:** Gegen eine Bewilligung im vereinfachten Verfahren: fehlender Titel, nicht deckender Titel und Abweichung `besteht`; anderer Grund `ausgeschlossen` (RS0132804); nachträgliche Änderung `offen` (ob der Titel dann nicht mehr ‚deckt‘, sagt der Text nicht; RS0121801 betrifft nur die Einstellung). Ordentliche Bewilligung oder nicht der Verpflichtete: ‚nicht geregelt‘. -/
+theorem einspruch54c_beispiele :
+    einspruch54c true true .titelFehlt = .besteht ∧ einspruch54c true true .nichtGedeckt = .besteht ∧
+    einspruch54c true true .abweichung = .besteht ∧ einspruch54c true true .anderer = .ausgeschlossen ∧
+    einspruch54c true true .nachtraeglicheAenderung = .offen ∧
+    einspruch54c false true .titelFehlt = .nichtGeregelt ∧ einspruch54c true false .titelFehlt = .nichtGeregelt := by decide
+
+/-- **§ 54c Abs 2, Feiertag:** Zustellung am Dienstag, 24. 11. 2026; das rechnerische Ende ist Dienstag, 8. 12. (Feiertag). Einspruch am Tag der Zustellung und am 8. 12. `ja`, am 9. 12. `offen` (Rahmen bis § 126 ZPO), am 10. 12. `nein`; am Vortag der Zustellung (vor dem Beginn der Frist) `offen`. Ein anderer Rechtsbehelf mit den Mängeln am 8. 12. ist als Einspruch zu behandeln, am 10. 12. nicht, am Vortag der Zustellung `offen`, ohne die Mängel nie. -/
 theorem rechtzeitig54c_feiertag :
-    rechtzeitig54c kalender2026 (kt 2026 11 24) (kt 2026 11 24) = some .ja ∧
-    rechtzeitig54c kalender2026 (kt 2026 11 24) (kt 2026 12 8) = some .ja ∧
-    rechtzeitig54c kalender2026 (kt 2026 11 24) (kt 2026 12 9) = some .offen ∧
-    rechtzeitig54c kalender2026 (kt 2026 11 24) (kt 2026 12 10) = some .nein ∧
-    rechtzeitig54c kalender2026 (kt 2026 11 24) (kt 2026 11 23) = none ∧
-    alsEinspruch54c kalender2026 (kt 2026 11 24) (kt 2026 12 8) true = some .besteht ∧
-    alsEinspruch54c kalender2026 (kt 2026 11 24) (kt 2026 12 10) true = some .nichtGeregelt ∧
-    alsEinspruch54c kalender2026 (kt 2026 11 24) (kt 2026 12 9) true = some .offen ∧
-    alsEinspruch54c kalender2026 (kt 2026 11 24) (kt 2026 12 8) false = some .nichtGeregelt ∧
-    alsEinspruch54c kalender2026 (kt 2026 11 24) (kt 2026 11 23) true = none := by decide
+    rechtzeitig54c kalender2026 (kt 2026 11 24) (kt 2026 11 24) = .ja ∧
+    rechtzeitig54c kalender2026 (kt 2026 11 24) (kt 2026 12 8) = .ja ∧
+    rechtzeitig54c kalender2026 (kt 2026 11 24) (kt 2026 12 9) = .offen ∧
+    rechtzeitig54c kalender2026 (kt 2026 11 24) (kt 2026 12 10) = .nein ∧
+    rechtzeitig54c kalender2026 (kt 2026 11 24) (kt 2026 11 23) = .offen ∧
+    alsEinspruch54c kalender2026 (kt 2026 11 24) (kt 2026 12 8) true = .besteht ∧
+    alsEinspruch54c kalender2026 (kt 2026 11 24) (kt 2026 12 10) true = .nichtGeregelt ∧
+    alsEinspruch54c kalender2026 (kt 2026 11 24) (kt 2026 12 9) true = .offen ∧
+    alsEinspruch54c kalender2026 (kt 2026 11 24) (kt 2026 11 23) true = .offen ∧
+    alsEinspruch54c kalender2026 (kt 2026 11 24) (kt 2026 12 8) false = .nichtGeregelt := by decide
 
 /-- **§ 54c Abs 2 mit § 126 ZPO und § 78 Abs 2 Z 3 EO (für alle Kalender und Tage):** Das späteste Ende der Einspruchsfrist ist das Ende nach § 126 Abs 2 ZPO ohne Hemmung nach § 222 ZPO (`ZPO.Fristberechnung125.notfristEndeImVerfahren` außerhalb eines Rechtsmittelverfahrens); der Rahmen ist derselbe wie `ZPO.Bevollmaechtigte34.tagesfristEndeOffen`. -/
 theorem einspruchsfrist54c_spaet_wie_126 (k : Fristkalender) (z : KalenderTag) (a : ZPO.Fristberechnung125.Verfahrensart222) (g : Bool) :
@@ -828,18 +899,33 @@ theorem einspruchsfrist54c_spaet_wie_126 (k : Fristkalender) (z : KalenderTag) (
     ZPO.Fristberechnung125.hemmung222]
   simp [h2, Ende.spaet]
 
+/-- **§§ 54b bis 54d mit § 58 Abs 1 und 2 (für alle Wiedereinsetzungsanträge):** Die fünf Tage der Aufforderung (§ 54b Abs 2 Z 3 Satz 2), die 14 Tage des Einspruchs (§ 54c Abs 2) und die fünf Tage des Vorlageauftrags (§ 54d Abs 1) sind ‚im gegenwärtigen Gesetz bestimmte Fristen‘, für die §§ 54b bis 54d nichts anderes anordnen: unerstreckbar (`Saeumnis55a.erstreckung58`). Gegen ihre Versäumung gibt es keine Wiedereinsetzung (`wiedereinsetzung54b`): Einspruch am 10. 12. nach Zustellung am 24. 11. 2026 (verspätet) und Vorlage nach dem Vorlageauftrag vom 3. 12. bis zum 10. 12. nicht nachgeholt: `ausgeschlossen`; Einspruch am 9. 12. (Rahmen offen): `offen`; am 8. 12.: nichts versäumt. -/
+theorem fristen54b_mit_58 (a : ZPO.VersaeumungWiedereinsetzung.Wiedereinsetzungsantrag) :
+    Saeumnis55a.erstreckung58 true false = .ausgeschlossen ∧
+    wiedereinsetzung54b (Wertung.nicht (rechtzeitig54c kalender2026 (kt 2026 11 24) (kt 2026 12 10))) a = .ausgeschlossen ∧
+    wiedereinsetzung54b (Wertung.nicht (rechtzeitig54c kalender2026 (kt 2026 11 24) (kt 2026 12 9))) a = .offen ∧
+    wiedereinsetzung54b (Wertung.nicht (rechtzeitig54c kalender2026 (kt 2026 11 24) (kt 2026 12 8))) a = .nichtGeregelt ∧
+    (z1_54e .wortlaut kalender2026 (kt 2026 12 3) none (kt 2026 12 10)).map (fun z => wiedereinsetzung54b z a) = some .ausgeschlossen := by
+  have h10 : rechtzeitig54c kalender2026 (kt 2026 11 24) (kt 2026 12 10) = .nein := by decide
+  have h9 : rechtzeitig54c kalender2026 (kt 2026 11 24) (kt 2026 12 9) = .offen := by decide
+  have h8 : rechtzeitig54c kalender2026 (kt 2026 11 24) (kt 2026 12 8) = .ja := by decide
+  have hz : z1_54e .wortlaut kalender2026 (kt 2026 12 3) none (kt 2026 12 10) = some .ja := by decide
+  rw [h10, h9, h8, hz]
+  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+
 /-- **§ 54c Abs 3:** Einspruch erhoben, Verwertung steht an, nicht rechtskräftig entschieden: innehalten (`besteht`); vor der Verwertung oder nach rechtskräftiger Entscheidung hemmt der Einspruch nicht (`ausgeschlossen`); ohne Einspruch ‚nicht geregelt‘. -/
 theorem innehalten54c_beispiele :
     innehalten54c true true false = .besteht ∧ innehalten54c true false false = .ausgeschlossen ∧
     innehalten54c true true true = .ausgeschlossen ∧ innehalten54c false true false = .nichtGeregelt := by decide
 
-/-- **§ 54d (je Sicht):** Rechtzeitiger Einspruch: Vorlageauftrag `besteht`, Prüfung auf andere Art `besteht`. Rückstandsausweis enthalten: nach der Rechtsprechung kein Vorlageauftrag (RWZ0000047: `ausgeschlossen`), die Prüfung auf andere Art bleibt; nach dem Wortlaut `besteht`. Kein rechtzeitiger Einspruch: ‚nicht geregelt‘; offen: `offen`. -/
+/-- **§ 54d (je Sicht):** Rechtzeitiger Einspruch: Vorlageauftrag `besteht`, Prüfung auf andere Art `besteht`. Rückstandsausweis enthalten: nach der Rechtsprechung kein Vorlageauftrag (RWZ0000047: `ausgeschlossen`), die Prüfung auf andere Art bleibt; nach dem Wortlaut `besteht`. Kein rechtzeitiger Einspruch: Vorlageauftrag ‚nicht geregelt‘, Prüfung auf andere Art `offen` (Abs 2 bindet sie nicht an Abs 1); offen: `offen`. -/
 theorem pruefung54d_sichten :
     pruefung54d .wortlaut .ja false .vorlageauftrag = .besteht ∧ pruefung54d .rechtsprechung .ja false .vorlageauftrag = .besteht ∧
     pruefung54d .wortlaut .ja true .vorlageauftrag = .besteht ∧ pruefung54d .rechtsprechung .ja true .vorlageauftrag = .ausgeschlossen ∧
     pruefung54d .rechtsprechung .ja true .andereArt = .besteht ∧ pruefung54d .wortlaut .ja false .andereArt = .besteht ∧
     pruefung54d .wortlaut .nein false .vorlageauftrag = .nichtGeregelt ∧ pruefung54d .rechtsprechung .offen false .vorlageauftrag = .offen ∧
-    pruefung54d .rechtsprechung .nein true .andereArt = .nichtGeregelt := by decide
+    pruefung54d .rechtsprechung .nein true .andereArt = .offen ∧ pruefung54d .wortlaut .nein false .andereArt = .offen ∧
+    pruefung54d .wortlaut .offen false .andereArt = .offen := by decide
 
 /-- **§ 54e Abs 1 Z 1, Feiertag:** Zustellung des Vorlageauftrags am Donnerstag, 3. 12. 2026; das rechnerische Ende ist Dienstag, 8. 12. (Feiertag). Vorlage einer Ausfertigung am Tag der Zustellung oder am 8. 12.: `nein`; am 9. 12. `offen`; am 10. 12. `ja`. Ohne Vorlage am Stichtag 8. 12. `nein` (die Frist läuft), am 9. 12. `offen`, am 10. 12. `ja`. Vorlage am 11. 12., Stichtag 10. 12.: zählt noch nicht (`ja`). Stichtag am Tag der Zustellung ohne Vorlage: `nein`. Stichtag oder Vorlage vor der Zustellung: `none`. -/
 theorem z1_54e_feiertag :
@@ -873,8 +959,8 @@ theorem einstellung54e_beispiele :
 
 /-- **§§ 54c bis 54e, Ablauf:** Zustellung der Bewilligung am 24. 11. 2026, Einspruch am 1. 12. (rechtzeitig) wegen fehlenden Titels: Vorlageauftrag; zugestellt am 3. 12., keine Vorlage bis 10. 12.: Einstellung (`besteht`). Vorlage einer übereinstimmenden Ausfertigung am 7. 12.: ‚nicht geregelt‘. -/
 theorem ablauf54c_54e :
-    rechtzeitig54c kalender2026 (kt 2026 11 24) (kt 2026 12 1) = some .ja ∧
-    einspruch54c .wortlaut true true .titelFehlt = .besteht ∧
+    rechtzeitig54c kalender2026 (kt 2026 11 24) (kt 2026 12 1) = .ja ∧
+    einspruch54c true true .titelFehlt = .besteht ∧
     pruefung54d .wortlaut .ja false .vorlageauftrag = .besteht ∧
     (z1_54e .wortlaut kalender2026 (kt 2026 12 3) none (kt 2026 12 10)).map (fun z => einspruchserfolg54e .wortlaut .titelFehlt z .keine)
       = some .besteht ∧
@@ -934,7 +1020,7 @@ theorem neuerlicherVollzug54f_und_16 :
     neuerlicherVollzug54f .wortlaut true true .ja .fahrnis .bewilligtAnhaengig = .besteht ∧
     neuerlicherVollzug54f .rechtsprechung true true .ja .fahrnis .bewilligtAnhaengig = .besteht := by decide
 
-/-- **§ 55 Abs 1 Satz 1 bis 4 und Abs 2:** Keine Verhandlung, soweit nichts anderes geboten; die angeordnete Einvernehmung ist an die Vorschriften der Verhandlung, gleichzeitige Anwesenheit, Protokoll und Äußerung nicht gebunden; schriftlich oder mit Aktenvermerk genügt. Beweis wesentlicher Umstände notwendig; Einvernehmung nach Abs 2 Satz 2 nicht beim Bewilligungsantrag. -/
+/-- **§ 55 Abs 1 Satz 1 bis 4, Abs 2 und Abs 3:** Keine Verhandlung, soweit nichts anderes geboten; die angeordnete Einvernehmung ist an die Vorschriften der Verhandlung, gleichzeitige Anwesenheit, Protokoll und Äußerung nicht gebunden; schriftlich oder mit Aktenvermerk genügt. Die Beweislast für wesentliche Umstände trägt der Antragsteller; ‚jedoch‘ kann das Gericht die Aufklärung außerhalb der Bewilligung (dort nach dem Wortlaut auch) selbst einholen. Einvernehmung nach Abs 2 Satz 2 nicht beim Bewilligungsantrag. -/
 theorem verfahren55_beispiele :
     verhandlung55 .nein = .ausgeschlossen ∧ verhandlung55 .ja = .nichtGeregelt ∧ verhandlung55 .offen = .offen ∧
     erfordernis55 true .vorschriftenDerVerhandlung = .ausgeschlossen ∧ erfordernis55 true .gleichzeitigeAnwesenheit = .ausgeschlossen ∧
@@ -942,8 +1028,8 @@ theorem verfahren55_beispiele :
     erfordernis55 false .protokoll = .nichtGeregelt ∧
     form55 true .schriftlich = .besteht ∧ form55 true .muendlichBeurkundet = .besteht ∧
     form55 true .muendlichOhneVermerk = .nichtGeregelt ∧ form55 false .schriftlich = .nichtGeregelt ∧
-    beweis55 true .nein = .ausgeschlossen ∧ beweis55 true .ja = .nichtGeregelt ∧ beweis55 true .offen = .offen ∧
-    beweis55 false .nein = .nichtGeregelt ∧
+    beweis55 true = .besteht ∧ beweis55 false = .nichtGeregelt ∧
+    erhebungen55 .wortlaut false false = .besteht ∧ erhebungen55 .rechtsprechung false false = .besteht ∧
     einvernehmungAnordnen55 false true = .ausgeschlossen ∧ einvernehmungAnordnen55 false false = .besteht ∧
     einvernehmungAnordnen55 true true = .nichtGeregelt := by decide
 
@@ -958,6 +1044,23 @@ theorem erhebungen55_sichten :
     erhebungen55 .wortlaut true false = .besteht ∧ erhebungen55 .rechtsprechung true false = .ausgeschlossen ∧
     erhebungen55 .rechtsprechung true true = .besteht ∧ erhebungen55 .rechtsprechung false false = .besteht ∧
     beide5b (erhebungen55 .wortlaut true false) (erhebungen55 .rechtsprechung true false) = .offen := by decide
+
+/-- **§ 55 Abs 3 mit § 274 Abs 1 ZPO (für alle Sichten, Lagen, Mittel und Tatsachen, Umfangssatz):** Eine Bescheinigung kann das Gericht genau dann anordnen, wenn das Mittel nach § 274 Abs 1 Satz 1 ZPO zulässig ist, die Beweisaufnahme sich nach Satz 2 sofort ausführen lässt und die Befugnis nach `erhebungen55` besteht. -/
+theorem anordnung55_wie_274ZPO (s : Sicht5b) (b v : Bool) (m : ZPO.Beweisregeln266.Bescheinigungsmittel) (so : Bool) :
+    anordnung55 s b v (.bescheinigung m so) = .besteht ↔
+      (ZPO.Beweisregeln266.alsBescheinigungsmittel m = .besteht ∧ ZPO.Beweisregeln266.fuerGlaubhaftmachungGeeignet so = .besteht ∧
+        erhebungen55 s b v = .besteht) := by
+  cases s <;> cases b <;> cases v <;> cases m <;> cases so <;> decide
+
+/-- **§ 55 Abs 3 mit § 274 ZPO:** Bescheinigung durch Urkunde, sofort ausführbar: nach dem Wortlaut `besteht`; durch eidliche Parteienvernehmung oder nicht sofort ausführbar `ausgeschlossen`. Beweisaufnahme `besteht`; beim Bewilligungsantrag nach der Rechtsprechung `ausgeschlossen` (RS0000035), außer zur Vollstreckbarkeit. -/
+theorem anordnung55_beispiele :
+    anordnung55 .wortlaut true false (.bescheinigung .urkunde true) = .besteht ∧
+    anordnung55 .wortlaut false false (.bescheinigung .parteienvernehmungEidlich true) = .ausgeschlossen ∧
+    anordnung55 .wortlaut false false (.bescheinigung .zeuge false) = .ausgeschlossen ∧
+    anordnung55 .wortlaut false false .beweisaufnahme = .besteht ∧
+    anordnung55 .rechtsprechung true false .beweisaufnahme = .ausgeschlossen ∧
+    anordnung55 .rechtsprechung true true .beweisaufnahme = .besteht ∧
+    anordnung55 .rechtsprechung true false (.bescheinigung .urkunde true) = .ausgeschlossen := by decide
 
 /-- **§ 55 Abs 3 (je Sicht):** Pflicht zu Erhebungen: nach dem Wortlaut keine (‚nicht geregelt‘), nach der Rechtsprechung, wenn die Klärung die Stellungnahme des Antragsgegners erfordert (RS0016150) oder von Amts wegen zu berücksichtigende Tatsachen betrifft (RS0002099). -/
 theorem pflicht55_sichten :

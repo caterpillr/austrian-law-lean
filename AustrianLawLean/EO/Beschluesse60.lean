@@ -30,7 +30,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 60 (1 Treffer), § 61 (2 Treffer), § 62 (7 Treffer); alle Treffer gelesen. VwGH/VfGH: nicht abgefragt. Rechtssätze im Wortlaut:
-* § 60, OGH **RS0002138** (`ECLI:AT:OGH0002:1972:RS0002138`, 5Ob99/72; 1972-05-02): »Die Abnahme eines Minderjährigen durch das Vollstreckungsorgan ist eine dem Vollstreckungsorgan nach § 19 AußStrG obliegende Tätigkeit. Sie fällt unter jene Amtshandlungen, die den Vollstreckungsorganen neben ihrer Tätigkeit auf Grund der Exekutionsordnung vom Gericht aufgetragen werden können. Auf die über solche Amtshandlungen aufgenommenen Protokolle ist § 60 EO sinngemäß anzuwenden. Diese Protokolle (Berichte) unterscheiden sich ua von den Verhandlungsprotokollen iS der ZPO dadurch, daß sie nur vom Vollstreckungsorgan und nicht von den Parteien zu unterfertigen sind, daß sie ferner nicht in Gegenwart der Parteien diktiert werden müssen, sondern häufig nachträglich vom Vollstreckungsorgan verfaßt werden. Ihre Ergänzung oder die Klarstellung ihres Inhaltes erfolgt in der Regel durch die Einholung eines zusätzlichen Berichtes des Vollstreckungsorganes. Es ist aber auch eine Vernehmung der an der versuchten Kindesabnahme beteiligten Personen zulässig. Die Bestimmungen der ZPO über den Widerspruch gegen ein Verhandlungsprotokoll greifen nach § 78 EO nur dort Platz, wo im Rahmen der Tätigkeit des Exekutionsgerichtes Verhandlungsprotokolle aufzunehmen sind.« Einordnung: Entscheidung zum AußStrG in der Fassung von 1972 (§ 19 AußStrG alt). § 60 sinngemäß für vom Gericht aufgetragene Amtshandlungen außerhalb der EO (Analogie, siehe Spannungen; gerechnet in `protokoll60` mit `Handlung60.aufgetrageneAmtshandlung`); nur das Vollstreckungsorgan, nicht die Parteien unterschreiben (siehe Spannungen; `unterschrift60`). Diktat, Ergänzung durch Bericht und Widerspruch nach der ZPO: nicht modelliert.
+* § 60, OGH **RS0002138** (`ECLI:AT:OGH0002:1972:RS0002138`, 5Ob99/72; 1972-05-02): »Die Abnahme eines Minderjährigen durch das Vollstreckungsorgan ist eine dem Vollstreckungsorgan nach § 19 AußStrG obliegende Tätigkeit. Sie fällt unter jene Amtshandlungen, die den Vollstreckungsorganen neben ihrer Tätigkeit auf Grund der Exekutionsordnung vom Gericht aufgetragen werden können. Auf die über solche Amtshandlungen aufgenommenen Protokolle ist § 60 EO sinngemäß anzuwenden. Diese Protokolle (Berichte) unterscheiden sich ua von den Verhandlungsprotokollen iS der ZPO dadurch, daß sie nur vom Vollstreckungsorgan und nicht von den Parteien zu unterfertigen sind, daß sie ferner nicht in Gegenwart der Parteien diktiert werden müssen, sondern häufig nachträglich vom Vollstreckungsorgan verfaßt werden. Ihre Ergänzung oder die Klarstellung ihres Inhaltes erfolgt in der Regel durch die Einholung eines zusätzlichen Berichtes des Vollstreckungsorganes. Es ist aber auch eine Vernehmung der an der versuchten Kindesabnahme beteiligten Personen zulässig. Die Bestimmungen der ZPO über den Widerspruch gegen ein Verhandlungsprotokoll greifen nach § 78 EO nur dort Platz, wo im Rahmen der Tätigkeit des Exekutionsgerichtes Verhandlungsprotokolle aufzunehmen sind.« Einordnung: Rechtssatz zu älterer Rechtslage: Entscheidung zum AußStrG in der Fassung von 1972 (§ 19 AußStrG alt, die Abnahme eines Minderjährigen als dem Vollstreckungsorgan aufgetragene Tätigkeit). Dass er unter dem geltenden AußStrG fortgilt, ist nicht belegt; er wird darum nicht als gleichrangige Sicht gerechnet, sondern die Sicht Rechtsprechung gibt `offen`. Betroffen: § 60 sinngemäß für vom Gericht aufgetragene Amtshandlungen außerhalb der EO (Analogie, siehe Spannungen; `protokoll60` mit `Handlung60.aufgetrageneAmtshandlung`) und die Unterschrift nur des Vollstreckungsorgans, nicht der Parteien (siehe Spannungen; `unterschrift60`). Diktat, Ergänzung durch Bericht und Widerspruch nach der ZPO: nicht modelliert.
 * § 61, OGH **RS0112270** (`ECLI:AT:OGH0002:1999:RS0112270`, 3Ob28/99k; 3Ob73/03m; 2003-03-26): »Eine Partei hat nicht das Recht, die Erteilung einer bestimmten Weisung zu beantragen. Es steht ihr nur die Vollzugsbeschwerde nach § 68 EO offen.« Einordnung: Über den Wortlaut hinaus (‚von amtswegen‘ schließt einen Antrag der Partei nicht ausdrücklich aus); gerechnet in `antrag61` (siehe Spannungen). Die Vollzugsbeschwerde nach § 68 ist nicht modelliert.
 * § 61, LG Krems/Donau **RKR0000154** (`ECLI:AT:LG00129:1998:RKR0000154`, 1R191/97m; 1998-09-02; Gericht zweiter Instanz, nicht bindend): »Die Bestimmung des Versteigerungsortes ist ein Vorgang des Exekutionsvollzuges. Die Parteien können auf diesen Vorgang nur durch Vollzugsbeschwerde Einfluß nehmen. Von dieser Möglichkeit abgesehen, steht den Parteien kein eigener Antrag a« Einordnung: Der Rechtssatz ist im RIS abgeschnitten; soweit lesbar, wie RS0112270 (kein eigener Antrag der Parteien, nur Vollzugsbeschwerde); gerechnet in `antrag61`.
 * § 62, OGH **RS0116953** (`ECLI:AT:OGH0002:2002:RS0116953`, 3Ob236/02f; 3Ob214/02w; 3Ob14/03k; 3Ob8/03b; 3Ob208/03i; 3Ob215/05x; 3Ob57/06p; 3Ob36/09d; 3Ob187/09k; 3Ob196/09h; 3Ob91/11w; 3Ob61/12k; 3Ob130/15m; 3Ob228/16z; 3Ob95/18v; 3Ob230/21a; 2022-01-26): »Im Liegenschaftsexekutionsverfahren erfolgt nach neuer Rechtslage (EO-Novelle 2000) die Bekanntgabe des Schätzwertes zwar gemäß § 62 letzter Halbsatz EO in Form eines Beschlusses, die Parteien des Exekutionsverfahrens und die in § 144 EO genannten Buchberechtigten haben jedoch kein Rekursrecht, sondern nur die Möglichkeit, gegen den ihnen bekannt gegebenen Schätzwert Einwendungen zu erheben. In einem solchen Fall hat der Exekutionsrichter nach § 145 EO vorzugehen. Selbst wenn Einwendungen gemäß § 144 EO erhoben wurden, ist die beschlussmäßige Festsetzung des Schätzwertes nicht vorgesehen; es ist über die Einwendungen auch dann nicht beschlussmäßig zu entscheiden, wenn sie der Richter als unzulässig oder unberechtigt ansieht.« Einordnung: Die Bekanntgabe des Schätzwerts ist eine Verfügung und ergeht als Beschluss (bestätigt § 62); über die Einwendungen ordnen §§ 144 und 145 anderes an (in `form62` die Wertung, ob das Gesetz etwas anderes anordnet). Das Rekursrecht und §§ 144, 145 sind nicht modelliert.
@@ -43,25 +43,25 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 60 (1 Treffer), § 61 (2 Tr
 
 ## Spannungen
 
-### § 60 gilt sinngemäß für aufgetragene Amtshandlungen außerhalb der EO
+### Protokoll über eine aufgetragene Amtshandlung außerhalb der EO
 **Art:** Analogie
 
 **Wortlaut:** § 60 Abs 1 EO: „Über die durch ein Vollstreckungsorgan vorgenommenen Exekutionshandlung ist von demselben ein kurzes Protokoll aufzunehmen.“ (`NOR40237079`)
 
-**Rechtsprechung:** OGH RS0002138, Entscheidung von 1972: »Auf die über solche Amtshandlungen aufgenommenen Protokolle ist § 60 EO sinngemäß anzuwenden.«
+**Rechtsprechung:** OGH RS0002138, 5Ob99/72, 1972-05-02 (Rechtssatz zu älterer Rechtslage, § 19 AußStrG alt): »Auf die über solche Amtshandlungen aufgenommenen Protokolle ist § 60 EO sinngemäß anzuwenden.«
 
-**Modell:** `protokoll60` gibt für eine vom Gericht aufgetragene Amtshandlung außerhalb der EO nach dem Wortlaut ‚nicht geregelt‘ (sie ist keine Exekutionshandlung), nach der Rechtsprechung `besteht`; beide Sichten zusammen `offen` (`protokoll60_sichten`).
+**Modell:** `protokoll60` gibt für eine vom Gericht aufgetragene Amtshandlung außerhalb der EO nach dem Wortlaut ‚nicht geregelt‘ (sie ist keine Exekutionshandlung). Der Rechtssatz ist zu älterer Rechtslage ergangen, seine Fortgeltung ist nicht belegt: die Sicht Rechtsprechung gibt `offen`, nicht `besteht`; beide Sichten zusammen `offen` (`protokoll60_sichten`).
 
-### Das Protokoll unterschreiben nur das Vollstreckungsorgan, nicht die Parteien
+### Unterschrift der Parteien unter dem Protokoll des Vollstreckungsorgans
 **Art:** Ergänzung
 
 **Wortlaut:** § 60 Abs 2 Satz 4 EO: „Das Protokoll ist vom Vollstreckungsorgan zu unterschreiben.“ (`NOR40237079`)
 
-**Rechtsprechung:** OGH RS0002138, Entscheidung von 1972: »Diese Protokolle (Berichte) unterscheiden sich ua von den Verhandlungsprotokollen iS der ZPO dadurch, daß sie nur vom Vollstreckungsorgan und nicht von den Parteien zu unterfertigen sind, daß sie ferner nicht in Gegenwart der Parteien diktiert werden müssen, sondern häufig nachträglich vom Vollstreckungsorgan verfaßt werden.«
+**Rechtsprechung:** OGH RS0002138, 5Ob99/72, 1972-05-02 (Rechtssatz zu älterer Rechtslage, § 19 AußStrG alt): »Diese Protokolle (Berichte) unterscheiden sich ua von den Verhandlungsprotokollen iS der ZPO dadurch, daß sie nur vom Vollstreckungsorgan und nicht von den Parteien zu unterfertigen sind, daß sie ferner nicht in Gegenwart der Parteien diktiert werden müssen, sondern häufig nachträglich vom Vollstreckungsorgan verfaßt werden.«
 
-**Modell:** `unterschrift60` verlangt die Unterschrift des Vollstreckungsorgans (`besteht`); die der Parteien regelt der Wortlaut nicht (‚nicht geregelt‘, Satz 3 setzt ein vom Gläubiger unterfertigtes Protokoll als möglich voraus), nach der Rechtsprechung ist sie kein Erfordernis (`ausgeschlossen`). Anders als beim gerichtlichen Vergleich nach § 209 Abs 3 Satz 2 ZPO (`unterschrift60_und_209`).
+**Modell:** `unterschrift60` verlangt die Unterschrift des Vollstreckungsorgans (`besteht`); die der Parteien regelt der Wortlaut nicht (‚nicht geregelt‘, Satz 3 setzt ein vom Gläubiger unterfertigtes Protokoll als möglich voraus). Der Rechtssatz betrifft die Protokolle über Amtshandlungen nach § 19 AußStrG alt und ist zu älterer Rechtslage ergangen; die Sicht Rechtsprechung gibt darum `offen`, nicht `ausgeschlossen`. Beim gerichtlichen Vergleich nach § 209 Abs 3 Satz 2 ZPO ist die Unterschrift der Parteien erforderlich (`unterschrift60_und_209`).
 
-### Kein Antrag einer Partei auf eine bestimmte Weisung
+### Antrag einer Partei auf eine bestimmte Weisung
 **Art:** Ergänzung
 
 **Wortlaut:** § 61 EO: „Wenn eine Exekutionshandlung vom Vollstreckungsorgan nicht gesetzgemäß oder auftraggemäß ausgeführt wurde, hat das Gericht von amtswegen dem Vollstreckungsorgan die Weisungen zu erteilen, welche zur Behebung der unterlaufenen Fehler oder sonst zum richtigen Vollzug der Exekutionshandlung nötig sind.“ (`NOR40237080`)
@@ -79,14 +79,14 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 60 (1 Treffer), § 61 (2 Tr
 
 Das Modul `Beschluesse60` bildet §§ 60, 61 und 62 in Definitionen und Sätzen ab; alle Sätze sind vollständig bewiesen.
 
-* **Protokoll (`protokoll60_sichten`, `protokoll60_nur_vollstreckungsorgan`):** Für alle Handlungen und Sichten besteht die Protokollpflicht nach § 60 Abs 1 nur für ein Vollstreckungsorgan, und dann handelt es im Auftrag und unter Leitung des Gerichts (`Vollzug16.imAuftragDesGerichts16`); für die aufgetragene Amtshandlung außerhalb der EO gehen die Sichten auseinander.
+* **Protokoll (`protokoll60_sichten`, `protokoll60_nur_vollstreckungsorgan`):** Für alle Handlungen und Sichten besteht die Protokollpflicht nach § 60 Abs 1 nur für ein Vollstreckungsorgan, und dann handelt es im Auftrag und unter Leitung des Gerichts (`Vollzug16.imAuftragDesGerichts16`); für die aufgetragene Amtshandlung außerhalb der EO bleibt sie `offen` (Rechtssatz zu älterer Rechtslage).
 * **Inhalt und Beleg (`vorgabenErfuellt60_beispiele`, `beleg60_beispiele`):** Fehlt bei einer geleisteten Zahlung die Beurkundung oder die Unterschrift, sind die Vorgaben nicht erfüllt; ohne Zahlung kommt es auf die Beurkundung nicht an. Der Beleg ist nur nötig, wenn nicht das vom Gläubiger unterfertigte Protokoll die unmittelbare Übergabe ausweist.
 * **Weisung (`weisung61_gdw_25`, `antrag61_sichten`):** Für alle Wertungen ist die Weisung nach § 61 genau dann zu erteilen, wenn die Tätigkeit des Vollstreckungsorgans mit denselben Wertungen nach § 25 Abs 1 Satz 1 unzulässig ist (`Vollstreckungsorgan24.taetigkeit25`); Annahme: gesetzgemäß heißt im gesetzlichen Wirkungskreis, auftraggemäß heißt innerhalb der Aufträge.
 * **Form (`form62_wie_425`, `form62_beispiele`):** Ordnet das Gesetz nichts anderes an, rechnet § 62 für alle Eingaben wie § 425 Abs 1 ZPO: Beschluss genau dann, wenn kein durch Klage eingeleiteter Streit (dort: kein Urteil vorgeschrieben) zu entscheiden ist.
 
 **Annahmen:**
 
-* Kodierung: Pflicht oder Rechtsfolge = `besteht`; von der Rechtsprechung ausgeschlossen = `ausgeschlossen`; ‚Norm schweigt‘ = ‚nicht geregelt‘. Wer die Handlung vornimmt (Gericht, Vollstreckungsorgan, Verwalter), ob eine Zahlung geleistet und ob Beträge übernommen wurden, sind Tatsachen; ob die wesentlichen Vorgänge angegeben, eine Beurkundung erforderlich und eine Handlung gesetzgemäß oder auftraggemäß ist, sind Wertungen.
+* Kodierung: Pflicht oder Rechtsfolge = `besteht`; von der Rechtsprechung ausgeschlossen = `ausgeschlossen`; ‚Norm schweigt‘ = ‚nicht geregelt‘. Ein Rechtssatz zu älterer Rechtslage, dessen Fortgeltung nicht belegt ist (RS0002138), ergibt in der Sicht Rechtsprechung `offen`. Wer die Handlung vornimmt (Gericht, Vollstreckungsorgan, Verwalter), ob eine Zahlung geleistet und ob Beträge übernommen wurden, sind Tatsachen; ob die wesentlichen Vorgänge angegeben, eine Beurkundung erforderlich und eine Handlung gesetzgemäß oder auftraggemäß ist, sind Wertungen.
 * Die Vorgaben des § 60 Abs 2 nennen keine Rechtsfolge für ein mangelhaftes Protokoll; `vorgabenErfuellt60` sagt nur, ob sie erfüllt sind (keine Unwirksamkeit). Ob ein mangelhaftes Protokoll eine nicht gesetzgemäß ausgeführte Exekutionshandlung im Sinn des § 61 ist, ist Wertung der Eingabe von `weisung61`.
 
 ## Mutationstest
@@ -94,6 +94,8 @@ Das Modul `Beschluesse60` bildet §§ 60, 61 und 62 in Definitionen und Sätzen 
 `tools/mutiere.py` mit `-j 1`: 18 Mutanten, 16 gültig, 13 getötet, 3 überlebt, 2 ungültig. Alle drei Überlebenden sind gleichwertig: vertauschte Sichten in `protokollBeide60` (`Zustaendigkeit5b.beide5b` ist symmetrisch), vertauschte Glieder des Kleene-‚und‘ in `beurkundung60` und des Kleene-‚oder‘ in `weisung61` (kommutativ). Nach dem Lauf sind keine Sätze hinzugekommen.
 
 Handmutanten für die Definitionen ohne gültigen Werkzeug-Mutanten (`protokoll60`, `unterschrift60`, `entgegennahme60`, `antrag61`; Kopien unter `~/scratch/eo/tmp-Beschluesse60/`): 10 Mutanten, alle getötet: `protokoll60` mit ‚nicht geregelt‘ statt `besteht` für die Exekutionshandlung und für die aufgetragene Amtshandlung nach der Rechtsprechung, mit `besteht` für die übrigen Fälle (`protokoll60_sichten`, `protokoll60_nur_vollstreckungsorgan`); `unterschrift60` mit vertauschten Ausgängen je Unterzeichner und Sicht (`unterschrift60_und_209`); `entgegennahme60` mit verneinter Wertung und mit `ausschlussWenn` (`abs3_60_beispiele`); `antrag61` mit vertauschten Ausgängen je Sicht (`antrag61_sichten`). Damit haben auch die Sätze ohne brechenden Werkzeug-Mutanten (`protokoll60_sichten`, `protokoll60_nur_vollstreckungsorgan`, `unterschrift60_und_209`) je einen brechenden Mutanten.
+
+Nachlauf nach dem Review (RS0002138 als Rechtssatz zu älterer Rechtslage: Sicht Rechtsprechung `offen` in `protokoll60` und `unterschrift60`), `tools/mutiere.py` mit `-j 1` für `protokoll60`, `protokollBeide60` und `unterschrift60`: 3 Mutanten, 1 gültig, 0 getötet, 1 überlebt, 2 ungültig. Der Überlebende ist gleichwertig (vertauschte Sichten in `protokollBeide60`, `Zustaendigkeit5b.beide5b` ist symmetrisch). Für `protokoll60` und `unterschrift60` ohne gültigen Werkzeug-Mutanten 8 neue Handmutanten (je Zweig ein anderer Ausgang, darunter die alten Ausgänge `besteht` und `ausgeschlossen` der Rechtsprechungs-Sicht), alle getötet (`protokoll60_sichten`, `unterschrift60_und_209`).
 
 ## Nicht modelliert
 
@@ -125,12 +127,12 @@ inductive Handlung60 where
   | aufgetrageneAmtshandlung
   deriving DecidableEq, Repr
 
-/-- **§ 60 Abs 1 (je Sicht):** Ist über die Handlung ein kurzes Protokoll aufzunehmen, von dem Organ, das sie vorgenommen hat? Nur für ein Vollstreckungsorgan (`Vollzug16.Organ16.vollstreckungsorgan`); vollzieht das Gericht unmittelbar oder ein Verwalter, sagt Abs 1 nichts. Über eine Exekutionshandlung `besteht`. Über eine aufgetragene Amtshandlung außerhalb der EO sagt der **Wortlaut** nichts (‚nicht geregelt‘), nach der **Rechtsprechung** gilt § 60 sinngemäß (OGH RS0002138: `besteht`).
+/-- **§ 60 Abs 1 (je Sicht):** Ist über die Handlung ein kurzes Protokoll aufzunehmen, von dem Organ, das sie vorgenommen hat? Nur für ein Vollstreckungsorgan (`Vollzug16.Organ16.vollstreckungsorgan`); vollzieht das Gericht unmittelbar oder ein Verwalter, sagt Abs 1 nichts. Über eine Exekutionshandlung `besteht`. Über eine aufgetragene Amtshandlung außerhalb der EO sagt der **Wortlaut** nichts (‚nicht geregelt‘). Nach der **Rechtsprechung** gilt § 60 sinngemäß (OGH RS0002138), aber zu älterer Rechtslage (§ 19 AußStrG alt); ihre Fortgeltung ist nicht belegt: `offen`.
     * @key p60/abs1 -/
 def protokoll60 (s : Sicht5b) (o : Organ16) (h : Handlung60) : Ausgang :=
   match o, h, s with
   | .vollstreckungsorgan, .exekutionshandlung, _ => .besteht
-  | .vollstreckungsorgan, .aufgetrageneAmtshandlung, .rechtsprechung => .besteht
+  | .vollstreckungsorgan, .aufgetrageneAmtshandlung, .rechtsprechung => .offen
   | _, _, _ => .nichtGeregelt
 
 /-- **§ 60 Abs 1 (beide Sichten):** gleich, dann dieser Ausgang; sonst `offen` (`Zustaendigkeit5b.beide5b`).
@@ -179,13 +181,13 @@ inductive Unterzeichner60 where
   | partei
   deriving DecidableEq, Repr
 
-/-- **§ 60 Abs 2 Satz 4 (je Sicht):** Ist die Unterschrift erforderlich? Die des Vollstreckungsorgans: `besteht`. Die einer Partei regelt der **Wortlaut** nicht (‚nicht geregelt‘; Satz 3 setzt ein vom Gläubiger unterfertigtes Protokoll als möglich voraus); nach der **Rechtsprechung** sind diese Protokolle nur vom Vollstreckungsorgan und nicht von den Parteien zu unterfertigen (OGH RS0002138: `ausgeschlossen`).
+/-- **§ 60 Abs 2 Satz 4 (je Sicht):** Ist die Unterschrift erforderlich? Die des Vollstreckungsorgans: `besteht`. Die einer Partei regelt der **Wortlaut** nicht (‚nicht geregelt‘; Satz 3 setzt ein vom Gläubiger unterfertigtes Protokoll als möglich voraus); nach der **Rechtsprechung** sind diese Protokolle nur vom Vollstreckungsorgan und nicht von den Parteien zu unterfertigen (OGH RS0002138), aber zu älterer Rechtslage (§ 19 AußStrG alt); ihre Fortgeltung ist nicht belegt: `offen`.
     * @key p60/abs2/satz4 -/
 def unterschrift60 (s : Sicht5b) : Unterzeichner60 → Ausgang
   | .vollstreckungsorgan => .besteht
   | .partei => match s with
     | .wortlaut => .nichtGeregelt
-    | .rechtsprechung => .ausgeschlossen
+    | .rechtsprechung => .offen
 
 /-- **§ 60 Abs 3:** Hat das Vollstreckungsorgan Anträge und Erklärungen der Parteien entgegenzunehmen? Wenn sie mit seiner Amtshandlung in Zusammenhang stehen (Wertung): `besteht`; sonst sagt Abs 3 nichts.
     * @key p60/abs3 -/
@@ -223,12 +225,12 @@ def form62 (klagestreit : Bool) (gesetzOrdnetAnderesAn : Wertung) : Ausgang :=
 
 /-! ## Sätze -/
 
-/-- **§ 60 Abs 1 (je Sicht):** Exekutionshandlung eines Vollstreckungsorgans: beide Sichten `besteht`. Aufgetragene Amtshandlung: Wortlaut ‚nicht geregelt‘, Rechtsprechung `besteht` (RS0002138), beide `offen`. Vollzieht das Gericht oder ein Verwalter: ‚nicht geregelt‘. -/
+/-- **§ 60 Abs 1 (je Sicht):** Exekutionshandlung eines Vollstreckungsorgans: beide Sichten `besteht`. Aufgetragene Amtshandlung: Wortlaut ‚nicht geregelt‘, Rechtsprechung zu älterer Rechtslage `offen` (RS0002138), beide `offen`. Vollzieht das Gericht oder ein Verwalter: ‚nicht geregelt‘. -/
 theorem protokoll60_sichten :
     protokoll60 .wortlaut .vollstreckungsorgan .exekutionshandlung = .besteht ∧
     protokoll60 .rechtsprechung .vollstreckungsorgan .exekutionshandlung = .besteht ∧
     protokoll60 .wortlaut .vollstreckungsorgan .aufgetrageneAmtshandlung = .nichtGeregelt ∧
-    protokoll60 .rechtsprechung .vollstreckungsorgan .aufgetrageneAmtshandlung = .besteht ∧
+    protokoll60 .rechtsprechung .vollstreckungsorgan .aufgetrageneAmtshandlung = .offen ∧
     protokollBeide60 .vollstreckungsorgan .aufgetrageneAmtshandlung = .offen ∧
     protokollBeide60 .vollstreckungsorgan .exekutionshandlung = .besteht ∧
     protokoll60 .rechtsprechung .gericht .exekutionshandlung = .nichtGeregelt ∧
@@ -264,13 +266,13 @@ theorem beleg60_beispiele :
     beleg60 .gerichtsvollzieher false false = .nichtGeregelt ∧
     beleg60 .andererGerichtsbediensteter false false = .nichtGeregelt := by decide
 
-/-- **Abweichung § 60 Abs 2 Satz 4 (Rechtsprechung) und § 209 Abs 3 ZPO:** Die Unterschrift des Vollstreckungsorgans ist erforderlich wie die des leitenden Richters; die einer Partei ist beim Protokoll nach § 60 nach der Rechtsprechung kein Erfordernis (RS0002138), beim Verhandlungsprotokoll über einen Vergleich nach § 209 Abs 3 Satz 2 ZPO aber erforderlich (`ZPO.Verhandlungsprotokoll207.unterschriftErforderlich`). Nach dem Wortlaut des § 60 ‚nicht geregelt‘. -/
+/-- **§ 60 Abs 2 Satz 4 und § 209 Abs 3 ZPO:** Die Unterschrift des Vollstreckungsorgans ist erforderlich wie die des leitenden Richters. Die einer Partei ist beim Verhandlungsprotokoll über einen Vergleich nach § 209 Abs 3 Satz 2 ZPO erforderlich (`ZPO.Verhandlungsprotokoll207.unterschriftErforderlich`); beim Protokoll nach § 60 nach dem Wortlaut ‚nicht geregelt‘, nach der Rechtsprechung zu älterer Rechtslage (RS0002138) `offen`. -/
 theorem unterschrift60_und_209 :
     unterschrift60 .wortlaut .vollstreckungsorgan = .besteht ∧
     unterschrift60 .rechtsprechung .vollstreckungsorgan = .besteht ∧
     ZPO.Verhandlungsprotokoll207.unterschriftErforderlich .leitenderRichter false false = .besteht ∧
     unterschrift60 .wortlaut .partei = .nichtGeregelt ∧
-    unterschrift60 .rechtsprechung .partei = .ausgeschlossen ∧
+    unterschrift60 .rechtsprechung .partei = .offen ∧
     beide5b (unterschrift60 .wortlaut .partei) (unterschrift60 .rechtsprechung .partei) = .offen ∧
     ZPO.Verhandlungsprotokoll207.unterschriftErforderlich .parteiOderVertreter true false = .besteht := by decide
 
