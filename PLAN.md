@@ -414,3 +414,4 @@ Semantisches Review nach `.agents/skills/semantische-pruefung/SKILL.md` mit Abla
 ## Steuerrecht – offene Prüfungen der Modellgrenzen
 
 - [ ] Elektrizitätsabgabe und Bahnstrom (`AustrianLawLean/ElAbgG/Jahresabrechnung.lean`). **Modellabweichung** (`bahn`) — ElAbgG § 4 Abs. 3. Die bisherigen Werte 18, 64 und 132 werden im Grundmodul auf 180, 640 und 1.320 Millicent berichtigt. Ein Euro entspricht 100.000 Millicent.
+- [ ] Fristen und Lohnabgaben (`AustrianLawLean/BAO/Abgabentermine.lean`). **Modellabweichung** (`steuerSelbstberechnung2026`) — KommStG § 9 und BAO § 204. Bei 109.517 Cent ergibt die gerundete Selbstberechnung einen Cent, die bestehende Abrundung null. Der Satz hoechstensEinCent begrenzt die Differenz.
