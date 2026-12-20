@@ -103,6 +103,10 @@ Raten (`abzugBeiRaten`) ist die Rundung des anteiligen Abzugs auf ganze Cent ein
 dieselbe wie in `UStG.Anzahlungsabgleich` und `UStG.Rechnungsbetraege`), weil weder § 12 noch Rz 1819 eine
 Methode nennen.
 
+## Mutationstest
+
+`tools/mutiere.py` (20. Dezember 2026): 67 Mutanten, 55 gültig, 54 getötet, 1 überlebt, 12 ungültig. Der überlebende Mutant betrifft `steuerschuldner` (vorbestehend, nicht Gegenstand von #1182). Ohne brechenden Mutanten bleiben die Sätze `kein_abzug_ohne_leistungsdatum` und `ratenAnteil_hoechstens`.
+
 ## Nicht modelliert
 
 * Einfuhrumsatzsteuer (Abs 1 Z 2), innergemeinschaftlicher Erwerb (Abs 1 Z 3 für den Erwerb), die
