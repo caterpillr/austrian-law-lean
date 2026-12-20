@@ -792,6 +792,7 @@ import AustrianLawLean.ESAEG.Anlegerentschaedigung
 import AustrianLawLean.ESAEG.Deckung
 import AustrianLawLean.ESAEG.Erstattung
 import AustrianLawLean.EStG.AbfuhrHaftung
+import AustrianLawLean.EStG.AbfuhrHaftungAllaussagen
 import AustrianLawLean.EStG.Absetzbetraege
 import AustrianLawLean.EStG.AbsetzbetraegeAllaussagen
 import AustrianLawLean.EStG.AbsetzungAbnutzung
@@ -1139,6 +1140,7 @@ import AustrianLawLean.FPG.SchubhaftDauer
 import AustrianLawLean.FPG.Strafen
 import AustrianLawLean.Fragen
 import AustrianLawLean.Fragen.Abfall
+import AustrianLawLean.Fragen.AbfuhrHaftungAllaussagen
 import AustrianLawLean.Fragen.Abgabenarten
 import AustrianLawLean.Fragen.Abgabenexekution
 import AustrianLawLean.Fragen.Abgabenverfahren

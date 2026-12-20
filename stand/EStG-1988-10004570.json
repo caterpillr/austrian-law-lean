@@ -1657,7 +1657,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/EStG/AbfuhrHaftung.lean"
+        "AustrianLawLean/EStG/AbfuhrHaftung.lean",
+        "AustrianLawLean/EStG/AbfuhrHaftungAllaussagen.lean"
       ]
     },
     {
@@ -1670,7 +1671,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/EStG/AbfuhrHaftung.lean"
+        "AustrianLawLean/EStG/AbfuhrHaftung.lean",
+        "AustrianLawLean/EStG/AbfuhrHaftungAllaussagen.lean"
       ]
     },
     {
@@ -1683,7 +1685,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/EStG/AbfuhrHaftung.lean"
+        "AustrianLawLean/EStG/AbfuhrHaftung.lean",
+        "AustrianLawLean/EStG/AbfuhrHaftungAllaussagen.lean"
       ]
     },
     {
@@ -1696,7 +1699,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/EStG/AbfuhrHaftung.lean"
+        "AustrianLawLean/EStG/AbfuhrHaftung.lean",
+        "AustrianLawLean/EStG/AbfuhrHaftungAllaussagen.lean"
       ]
     },
     {
@@ -1709,7 +1713,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/EStG/AbfuhrHaftung.lean"
+        "AustrianLawLean/EStG/AbfuhrHaftung.lean",
+        "AustrianLawLean/EStG/AbfuhrHaftungAllaussagen.lean"
       ]
     },
     {
