@@ -1314,12 +1314,12 @@ theorem steuerfrage_steuertag2 :
 /-- **Frage:** Kann eine vor Leistung vereinnahmte Zahlung bei Quartalsmeldung erst mit Quartalsende steuerwirksam werden?
     **Antwort:** Ja. Bei Leistung im Juli und Vereinnahmung im April ist das Ende des zweiten Quartals maßgeblich. -/
 theorem praxis_Anzahlungsabgleich :
-    AustrianLawLean.UStG.Anzahlungsabgleich.steuerschuld .quartal ⟨2026,7,1⟩ ⟨2026,4,1⟩ = some ⟨2026,6,30⟩ := by decide +kernel
+    AustrianLawLean.UStG.Anzahlungsabgleich.steuerschuld .quartal ⟨2026,7,1⟩ ⟨2026,4,1⟩ = .ende ⟨2026,6,30⟩ := by decide +kernel
 
 /-- **Frage:** Ist der gleichzeitige Zahlungstag ohne Uhrzeit eindeutig eine Anzahlung?
     **Antwort:** Nein, die Abfolge ist offen. -/
 theorem praxis_Anzahlungsabgleich_grenze :
-    AustrianLawLean.UStG.Anzahlungsabgleich.steuerschuld .monat ⟨2026,5,1⟩ ⟨2026,5,1⟩ = none := by decide +kernel
+    AustrianLawLean.UStG.Anzahlungsabgleich.steuerschuld .monat ⟨2026,5,1⟩ ⟨2026,5,1⟩ = .abfolgeOffen := by decide +kernel
 /-- **Frage:** Greift bei erfassten Laptops die Grenze schon bei genau 5.000 Euro Entgelt?
     **Antwort:** Ja. Der unternehmerische Empfänger schuldet im geprüften Fall die Steuer. -/
 theorem praxis_Warenuebergang :
