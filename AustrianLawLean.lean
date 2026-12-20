@@ -835,6 +835,7 @@ import AustrianLawLean.EStG.ImmoEStParteienvertreter
 import AustrianLawLean.EStG.Jahresausgleich
 import AustrianLawLean.EStG.Kapitalertraege
 import AustrianLawLean.EStG.KapitalertragsteuerAbfuhr
+import AustrianLawLean.EStG.KapitalertragsteuerAbfuhrAllaussagen
 import AustrianLawLean.EStG.KapitalUndKryptomeldung
 import AustrianLawLean.EStG.Kinderzuschlag
 import AustrianLawLean.EStG.KinderzuschlagAllaussagen
@@ -1288,6 +1289,7 @@ import AustrianLawLean.Fragen.JugendschutzAusgehzeiten
 import AustrianLawLean.Fragen.JugendschutzLaender
 import AustrianLawLean.Fragen.KaerntnerJugendschutz
 import AustrianLawLean.Fragen.Kammerumlagen
+import AustrianLawLean.Fragen.KapitalertragsteuerAbfuhr
 import AustrianLawLean.Fragen.Kapitalmarkt
 import AustrianLawLean.Fragen.Kartellrecht
 import AustrianLawLean.Fragen.Katastrophenfonds
