@@ -60,13 +60,13 @@ Keine Spannung zwischen Rechtssätzen.
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **‚Verurteilung nahe liegt‘ in § 210 Abs 1:** Die Wertung, ob eine Verurteilung nahe liegt, und ob ein Grund für die Einstellung oder den Rücktritt vorliegt, ist Eingabe. Dass die Staatsanwaltschaft ohne die Voraussetzungen keine Anklage einbringen darf, sagt der Text nicht; das Modell rechnet die Pflicht nur bei Vorliegen aller Voraussetzungen (hinreichend), sonst nicht geregelt.
-* **‚Erforderlichenfalls‘ in § 211 Abs 2 Satz 1:** Ob die Zuständigkeit des angerufenen Gerichts begründet werden muss, ist Eingabe (`zustaendigkeitBegruendungErforderlich`); ein fehlender Bestandteil ist damit nur bei erforderlicher Begründung ein Mangel.
+* **‚Erforderlichenfalls‘ in § 211 Abs 2 Satz 1:** Ob die Zuständigkeit des angerufenen Gerichts begründet werden muss, ist Eingabe (zustaendigkeitBegruendungErforderlich); ein fehlender Bestandteil ist damit nur bei erforderlicher Begründung ein Mangel.
 * **‚Anklageschrift‘ und ‚Strafantrag‘:** § 211 beschreibt den Inhalt der Anklageschrift; den Inhalt des Strafantrags regelt § 211 nicht (nicht geregelt).
 * **‚Berichte und Verständigungen‘ (§ 210 Abs 3 Satz 2):** Das Modell rechnet die Adressatin (Gericht) erst nach Einbringen der Anklage; davor sagt Satz 2 nichts.
 
 ## Befunde
 
-* **Anklage und Form (`anklage_beispiele`):** Anklage nur bei allen vier Voraussetzungen und beim zuständigen Gericht; Anklageschrift beim Kollegialgericht, Strafantrag beim Einzelrichter und beim Bezirksgericht.
+* **Anklage und Form (`anklage_beispiele_stpo210`):** Anklage nur bei allen vier Voraussetzungen und beim zuständigen Gericht; Anklageschrift beim Kollegialgericht, Strafantrag beim Einzelrichter und beim Bezirksgericht.
 * **Rollen und Maßnahmen (`anklage_wirkung_beispiele`):** Das Gericht leitet das Hauptverfahren, die Staatsanwaltschaft ist Beteiligte; Festnahme und Zwangsmittel ordnet das Gericht an, die Kriminalpolizei führt durch und berichtet an das Gericht; Einstellungsanträge sind nicht mehr zulässig oder gegenstandslos.
 * **Anklageschrift (`anklageschrift_beispiele`, `anklage_rechtsprechung_beispiele`):** Pflichtbestandteile; Zweifel am Prozessgegenstand gehen zu Lasten der Staatsanwaltschaft; sie muss sich nicht mit jedem entgegenstehenden Umstand auseinandersetzen.
 
@@ -83,7 +83,7 @@ Alle Stellen sind einer Definition oder einem Satz zugeordnet (`@key`). Nicht ge
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 210, 211 StPO, OGH RS0126851, RS0126852, RS0131447, RS0132892, OLG Linz RL0000204 | `anklage_beispiele`, `anklage_wirkung_beispiele`, `anklageschrift_beispiele`, `anklage_rechtsprechung_beispiele`
+-- Modultabelle: §§ 210, 211 StPO, OGH RS0126851, RS0126852, RS0131447, RS0132892, OLG Linz RL0000204 | `anklage_beispiele_stpo210`, `anklage_wirkung_beispiele`, `anklageschrift_beispiele`, `anklage_rechtsprechung_beispiele`
 
 namespace AustrianLawLean.StPO.AnklageErhebung
 
@@ -279,7 +279,7 @@ def auseinandersetzungMitEntgegenstehendem (s : Stelle) (urteilsgericht : Bool) 
 /-! ## Beispiele -/
 
 /-- Beispiele zu § 210 Abs 1 (Form und Pflicht zur Anklage). -/
-theorem anklage_beispiele :
+theorem anklage_beispiele_stpo210 :
     anklageform .geschworenengericht = .anklageschrift ∧ anklageform .schoeffengericht = .anklageschrift ∧
     anklageform .landesgerichtEinzelrichter = .strafantrag ∧ anklageform .bezirksgericht = .strafantrag ∧
     anklageEinzubringen .geschworenengericht (muster .lebenslang) .ja .ja .nein .nein = .besteht ∧

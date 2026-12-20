@@ -111,24 +111,24 @@ Gelesen und nicht übernommen:
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **‚Binnen 14 Tagen‘ (§ 213 Abs 2 Satz 1):** Der Text nennt keinen Beginn; das Modell beginnt mit der Zustellung der Anklageschrift an den Angeklagten (Abs 1), in Haft nach Abs 3 mit der zuletzt bewirkten Zustellung; solange eine der beiden Zustellungen aussteht, ist das Ende offen. Das Ende rechnet nach `StPO.Fristberechnung84.fristende` (Tagesfrist, § 84 Abs 1 Z 3 und 5).
+* **‚Binnen 14 Tagen‘ (§ 213 Abs 2 Satz 1):** Der Text nennt keinen Beginn; das Modell beginnt mit der Zustellung der Anklageschrift an den Angeklagten (Abs 1), in Haft nach Abs 3 mit der zuletzt bewirkten Zustellung; solange eine der beiden Zustellungen aussteht, ist das Ende offen. Das Ende rechnet nach `StPO.Fristberechnung84.fristende` (Tagesfrist, § 84 Abs 1 Z 3 und 5) mit einem Ende: Die Einspruchsfrist läuft vorwärts, und Z 5 ordnet die Verschiebung eines auf einen Samstag, Sonntag oder Feiertag fallenden Fristendes auf den nächsten Werktag ohne Vorbehalt an; zwei Enden führt das Modell nur dort, wo der Text die Rechnung offen lässt (die rückwärts laufende Vorbereitungsfrist des § 221 Abs 2 in `StPO.VorbereitungHauptverhandlung`, Fristen nach Monaten).
 * **‚Zu Unrecht nachträglich fortgesetzt‘ (§ 212 Z 8) und ‚erforderlicher Antrag fehlt‘ (Z 7):** Die Wertungen sind Eingaben.
-* **‚Abs 1‘ und ‚Abs 6‘ des § 215:** Ein verspäteter oder von einem Nichtberechtigten eingebrachter Einspruch ist nach Abs 1 zurückzuweisen; liegt zugleich kein Fall der Abs 2 bis 4 vor, nennt auch Abs 6 den Einspruch als abzuweisen. Das Modell rechnet beide Pflichten nach ihrem Wortlaut, ohne eine Rangfolge zu ergänzen.
+* **‚Abs 1‘ und ‚Abs 6‘ des § 215:** Ein verspäteter oder von einem Nichtberechtigten eingebrachter Einspruch ist nach Abs 1 zurückzuweisen; liegt zugleich kein Fall der Abs 2 bis 4 vor, nennt auch Abs 6 den Einspruch als abzuweisen. Das Modell rechnet den Vorrang des Abs 1 als Lesart (ein unzulässiger Einspruch wird nicht in der Sache erledigt: `erledigungPflicht`, Satz `erledigung_unzulaessig_hat_vorrang`); zwischen den Gruppen der Abs 2 bis 4 ergänzt es keine Rangfolge (Abs 5: Erledigung je Anklagepunkt).
 * **‚§ 212 Abs 5‘ in RL0000179:** Der Rechtssatz stützt die Unzulässigkeit der Teilzurückweisung bei Z 3 darauf, dass eine ‚§ 212 Abs 5 StPO entsprechende Regelung‘ fehle; der geltende § 212 hat keinen Absatz 5. Das Modell rechnet nur das Ergebnis des Rechtssatzes (keine Teilzurückweisung beim Einzelrichter) und stellt es der ausdrücklichen Regel des § 215 Abs 5 Satz 1 für das Oberlandesgericht gegenüber; welche Regelung der Rechtssatz meint, wurde nicht geprüft.
 * **‚Gesetzliche Grundlage der Verbandsrechte‘:** RS0133393 und RS0133395 stützen das Einspruchsrecht des Verbandes auf § 15 Abs 1 Satz 2 und § 14 Abs 1 VbVG; das Modell rechnet die Rechtssätze und nicht die VbVG-Vorschriften (siehe `VbVG`).
 
 ## Befunde
 
 * **Einspruchsgründe (`einspruchsgruende_beispiele`):** Der Einspruch steht zu, wenn mindestens einer der acht Gründe vorliegt; Z 2 nur, wenn die Verurteilung nicht einmal für möglich zu halten ist; Z 4 nur bei gravierenden Formgebrechen; der belangte Verband hat das Recht im gemeinsam geführten Verfahren.
-* **Zustellung und Frist (`einspruch_frist_beispiele`, `einspruch_zustellung_beispiele`):** vierzehn Tage ab Zustellung, in Haft ab der zuletzt bewirkten Zustellung; Ausfolgung an den Angeklagten, Zustellung an den Verteidiger.
+* **Zustellung und Frist (`einspruch_frist_beispiele_stpo213`, `einspruch_zustellung_beispiele`):** vierzehn Tage ab Zustellung, in Haft ab der zuletzt bewirkten Zustellung; Ausfolgung an den Angeklagten, Zustellung an den Verteidiger.
 * **Gericht und Oberlandesgericht (`einspruch_gericht_beispiele`, `einspruch_olg_beispiele`):** Rechtswirksamkeit, Vorlage, Anhörung, Haft, Rechtsmittel.
-* **Erledigung (`einspruch_erledigung_beispiele`, `einspruch_rechtsprechung_beispiele`):** Eine Erledigungsart je Gruppe von Gründen; die Rechtssätze zu Vorlage, Verweisung und Teilerledigung.
+* **Erledigung (`einspruch_erledigung_beispiele`, `erledigung_unzulaessig_hat_vorrang`, `einspruch_z5_bruecke`, `einspruch_rechtsprechung_beispiele`):** Eine Erledigungsart je Gruppe von Gründen; die Rechtssätze zu Vorlage, Verweisung und Teilerledigung.
 
 **Annahmen:** Alle Wertungen sind Eingaben.
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 126 Mutanten, 116 gültig, 101 getötet, 15 überlebt, 10 ungültig. Die 15 Überlebenden vertauschen nur die Operanden von `Wertung.und` und `Wertung.oder` oder die Argumente von `fristende`; dazu `a < v` statt `a ≤ v` in `einspruchFristEnde` (bei gleichen Zustellungstagen ist das Ergebnis dasselbe); sie sind gleichwertig. Acht Definitionen haben keinen gültigen Mutanten (Aufzählungen und `if … then .besteht else .nichtGeregelt`). Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-08.md`).
+Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 128 Mutanten, 117 gültig, 103 getötet, 14 überlebt, 11 ungültig. Die 14 Überlebenden vertauschen nur die Operanden von `Wertung.und` und `Wertung.oder` oder die Argumente von `fristende`; dazu `a < v` statt `a ≤ v` in `einspruchFristEnde` (bei gleichen Zustellungstagen ist das Ergebnis dasselbe); sie sind gleichwertig. Acht Definitionen haben keinen gültigen Mutanten (Aufzählungen und `if … then .besteht else .nichtGeregelt`). Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-08.md`).
 
 ## Nicht modelliert
 
@@ -137,7 +137,7 @@ Alle Stellen sind einer Definition oder einem Satz zugeordnet (`@key`). Nicht ge
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 212, 213, 214, 215 StPO, OGH RS0142708, RS0132893, RS0133393, RS0133395, RS0130635, RS0128066, RS0125453, RS0124618, RS0124585, RS0125228, RS0132320, OLG Linz RL0000121, RL0000179, RL0000171, RL0000077 | `einspruchsgruende_beispiele`, `einspruch_frist_beispiele`, `einspruch_zustellung_beispiele`, `einspruch_gericht_beispiele`, `einspruch_olg_beispiele`, `einspruch_erledigung_beispiele`, `einspruch_rechtsprechung_beispiele`
+-- Modultabelle: §§ 212, 213, 214, 215 StPO, OGH RS0142708, RS0132893, RS0133393, RS0133395, RS0130635, RS0128066, RS0125453, RS0124618, RS0124585, RS0125228, RS0132320, OLG Linz RL0000121, RL0000179, RL0000171, RL0000077 | `einspruchsgruende_beispiele`, `einspruch_frist_beispiele_stpo213`, `einspruch_zustellung_beispiele`, `einspruch_gericht_beispiele`, `einspruch_olg_beispiele`, `einspruch_erledigung_beispiele`, `erledigung_unzulaessig_hat_vorrang`, `einspruch_z5_bruecke`, `einspruch_rechtsprechung_beispiele`
 
 namespace AustrianLawLean.StPO.EinspruchAnklageschrift
 
@@ -228,7 +228,7 @@ def z5Sachlich (g : Hauptverfahrensgericht) (t : Anklagetat) : Wertung :=
   | .besteht => .nein
   | _ => .offen
 
-/-- § 212 Satz 1 mit Z 1 bis 8: Gegen die Anklageschrift steht dem Angeklagten Einspruch zu, wenn einer der Gründe vorliegt (hinreichend: `besteht`, sonst nicht geregelt). Z 5 gibt die Wertung `sachlichUnzustaendig` der Lage wieder, die aus `z5Sachlich` gerechnet werden kann.
+/-- § 212 Satz 1 mit Z 1 bis 8: Gegen die Anklageschrift steht dem Angeklagten Einspruch zu, wenn einer der Gründe vorliegt (hinreichend: `besteht`, sonst nicht geregelt). Z 5 gibt die Eingabe sachlichUnzustaendig der Lage wieder; sie kann aus `z5Sachlich` gerechnet werden (Brückensatz `einspruch_z5_bruecke`).
     * @key p212/t1/satz1
     * @key p212/z3
     * @key p212/z6
@@ -487,7 +487,7 @@ structure Erledigungslage where
   verspaetet : Wertung
   nichtBerechtigt : Wertung
 
-/-- § 215 Abs 1, 2, 3, 4 Satz 1 und Abs 6: Das Oberlandesgericht weist verspätete Einsprüche und solche von nicht berechtigten Personen als unzulässig zurück (Abs 1); in den Fällen des § 212 Z 1, 2 und 7 gibt es dem Einspruch Folge und stellt das Verfahren ein (Abs 2); in den Fällen der Z 3, 4 und 8 weist es die Anklageschrift zurück (Abs 3); in den Fällen der Z 5 und 6 weist es die Sache dem zuständigen Gericht zu (Abs 4 Satz 1); liegt keiner der Fälle der Abs 2 bis 4 vor, weist es den Einspruch ab (Abs 6). Pflichten, hinreichende Bedingungen.
+/-- § 215 Abs 1, 2, 3, 4 Satz 1 und Abs 6: Das Oberlandesgericht weist verspätete Einsprüche und solche von nicht berechtigten Personen als unzulässig zurück (Abs 1); in den Fällen des § 212 Z 1, 2 und 7 gibt es dem Einspruch Folge und stellt das Verfahren ein (Abs 2); in den Fällen der Z 3, 4 und 8 weist es die Anklageschrift zurück (Abs 3); in den Fällen der Z 5 und 6 weist es die Sache dem zuständigen Gericht zu (Abs 4 Satz 1); liegt keiner der Fälle der Abs 2 bis 4 vor, weist es den Einspruch ab (Abs 6). Pflichten, hinreichende Bedingungen. Rangfolge (Lesart aus dem Aufbau des § 215: ein unzulässiger Einspruch wird nicht in der Sache erledigt): Ist der Einspruch verspätet oder von einem Nichtberechtigten eingebracht (`ja`), besteht nur die Zurückweisung als unzulässig, die Erledigungen in der Sache sind `ausgeschlossen`; ist das offen, bleiben sie `offen`, soweit sie sonst bestünden oder offen wären (Satz `erledigung_unzulaessig_hat_vorrang`). Treffen Gründe aus verschiedenen Gruppen der Abs 2 bis 4 zusammen, besteht jede der betroffenen Erledigungen für ihren Teil (Abs 5 lässt die Erledigung je Anklagepunkt zu).
     * @key p215/abs1
     * @key p215/abs2
     * @key p215/abs3
@@ -498,12 +498,21 @@ def erledigungPflicht (l : Erledigungslage) (e : Erledigung) : Ausgang :=
   let z127 := Wertung.oder (Wertung.oder z.rechtlicherGrundGegenVerurteilung (z2Verdacht z)) z.erforderlicherAntragFehlt
   let z348 := Wertung.oder (Wertung.oder z.sachverhaltNichtSoWeitGeklaert z.wesentlicherFormmangel) z.zuUnrechtFortgesetzt
   let z56 := Wertung.oder z.sachlichUnzustaendig z.oertlichUnzustaendig
+  let abs1 := Wertung.oder l.verspaetet l.nichtBerechtigt
+  let inDerSache : Ausgang :=
+    match e with
+    | .unzulaessigZurueckweisen => .nichtGeregelt
+    | .verfahrenEinstellen => vonWertungHinreichend z127
+    | .anklageschriftZurueckweisen => vonWertungHinreichend z348
+    | .sacheZuweisen => vonWertungHinreichend z56
+    | .einspruchAbweisen => vonWertungHinreichend (Wertung.nicht (Wertung.oder (Wertung.oder z127 z348) z56))
   match e with
-  | .unzulaessigZurueckweisen => vonWertungHinreichend (Wertung.oder l.verspaetet l.nichtBerechtigt)
-  | .verfahrenEinstellen => vonWertungHinreichend z127
-  | .anklageschriftZurueckweisen => vonWertungHinreichend z348
-  | .sacheZuweisen => vonWertungHinreichend z56
-  | .einspruchAbweisen => vonWertungHinreichend (Wertung.nicht (Wertung.oder (Wertung.oder z127 z348) z56))
+  | .unzulaessigZurueckweisen => vonWertungHinreichend abs1
+  | _ =>
+    match abs1 with
+    | .ja => .ausgeschlossen
+    | .nein => inDerSache
+    | .offen => if inDerSache = .nichtGeregelt then .nichtGeregelt else .offen
 
 /-- § 215 Abs 3 Schlussteil: Durch die Zurückweisung der Anklageschrift wird das Hauptverfahren beendet und das Ermittlungsverfahren wieder eröffnet; für die anderen Erledigungen sagt § 215 nichts über den Abschnitt (`none`).
     * @key p215/abs3 -/
@@ -598,7 +607,7 @@ theorem einspruchsgruende_beispiele :
   decide
 
 /-- Beispiele zur Frist des Einspruchs (Kalender `argKalender .offen`): Zustellung am Donnerstag, 10. Dezember 2026, Ende Donnerstag, 24. Dezember 2026; in Haft mit Zustellung an den Verteidiger am 14. Dezember das Ende am Montag, 28. Dezember 2026; solange eine Zustellung aussteht, ist das Ende offen. -/
-theorem einspruch_frist_beispiele :
+theorem einspruch_frist_beispiele_stpo213 :
     einspruchFristEnde (argKalender .offen) false (some (tagNr 2026 12 10)) none = some (.am (tagNr 2026 12 24)) ∧
     einspruchFristEnde (argKalender .offen) false none (some (tagNr 2026 12 10)) = none ∧
     einspruchFristEnde (argKalender .offen) true (some (tagNr 2026 12 10)) (some (tagNr 2026 12 14)) = some (.am (tagNr 2026 12 28)) ∧
@@ -687,9 +696,33 @@ theorem einspruch_erledigung_beispiele :
     erledigungPflicht { k with verspaetet := .ja } .unzulaessigZurueckweisen = .besteht ∧
     erledigungPflicht { k with nichtBerechtigt := .ja } .unzulaessigZurueckweisen = .besteht ∧
     erledigungPflicht { k with nichtBerechtigt := .offen } .unzulaessigZurueckweisen = .offen ∧
+    erledigungPflicht { k with verspaetet := .ja } .einspruchAbweisen = .ausgeschlossen ∧
+    erledigungPflicht { k with verspaetet := .ja, lage := { keinGrund with rechtlicherGrundGegenVerurteilung := .ja } } .verfahrenEinstellen = .ausgeschlossen ∧
+    erledigungPflicht { k with nichtBerechtigt := .ja, lage := { keinGrund with oertlichUnzustaendig := .ja } } .sacheZuweisen = .ausgeschlossen ∧
+    erledigungPflicht { k with verspaetet := .offen } .einspruchAbweisen = .offen ∧
+    erledigungPflicht { k with verspaetet := .offen } .verfahrenEinstellen = .nichtGeregelt ∧
+    erledigungPflicht { k with verspaetet := .offen, lage := { keinGrund with rechtlicherGrundGegenVerurteilung := .ja } } .verfahrenEinstellen = .offen ∧
+    erledigungPflicht { k with lage := { keinGrund with rechtlicherGrundGegenVerurteilung := .ja, sachlichUnzustaendig := .ja } } .verfahrenEinstellen = .besteht ∧
+    erledigungPflicht { k with lage := { keinGrund with rechtlicherGrundGegenVerurteilung := .ja, sachlichUnzustaendig := .ja } } .sacheZuweisen = .besteht ∧
     erledigungPflicht { k with lage := { keinGrund with oertlichUnzustaendig := .offen } } .einspruchAbweisen = .offen ∧
     abschnittNachErledigung .anklageschriftZurueckweisen = some .ermittlungsverfahren ∧ abschnittNachErledigung .verfahrenEinstellen = none ∧
     abschnittNachErledigung .einspruchAbweisen = none := by
+  decide
+
+/-- **Vorrang des Abs 1:** Ist der Einspruch verspätet oder von einem Nichtberechtigten eingebracht (`ja`), besteht außer der Zurückweisung als unzulässig keine Erledigung (für jede Lage der Einspruchsgründe). -/
+theorem erledigung_unzulaessig_hat_vorrang (l : Erledigungslage) (h : l.verspaetet = .ja ∨ l.nichtBerechtigt = .ja) (e : Erledigung)
+    (he : e ≠ .unzulaessigZurueckweisen) : erledigungPflicht l e = .ausgeschlossen := by
+  have h1 : Wertung.oder l.verspaetet l.nichtBerechtigt = .ja := by
+    rcases h with h | h
+    · simp [h, Wertung.oder]
+    · rw [h]; cases l.verspaetet <;> rfl
+  cases e <;> simp_all [erledigungPflicht]
+
+/-- Brückensatz zu § 212 Z 5 (`StPO.SachlicheZustaendigkeit.zustaendigkeit`): Die Eingabe sachlichUnzustaendig aus `z5Sachlich` gerechnet: Ein Bezirksgericht, das für eine Tat mit lebenslanger Strafdrohung angerufen ist, ist sachlich nicht zuständig (Einspruch `besteht`); das Geschworenengericht ist es (ohne weiteren Grund `nichtGeregelt`); eine offene Zuständigkeit macht den Einspruch offen. -/
+theorem einspruch_z5_bruecke :
+    einspruchZu { keinGrund with sachlichUnzustaendig := z5Sachlich .bezirksgericht (muster .lebenslang) } = .besteht ∧
+    einspruchZu { keinGrund with sachlichUnzustaendig := z5Sachlich .geschworenengericht (muster .lebenslang) } = .nichtGeregelt ∧
+    einspruchZu { keinGrund with sachlichUnzustaendig := z5Sachlich .bezirksgericht { muster (.freiheitsstrafeMonate 0 9) with ausnuetzungAmtsstellung := .offen } } = .offen := by
   decide
 
 /-- Beispiele zu den Rechtssätzen zu § 215 (Vorlage an den Obersten Gerichtshof, Teilerledigung, Begründung). -/

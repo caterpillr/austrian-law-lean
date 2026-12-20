@@ -60,13 +60,14 @@ Gelesen und nicht übernommen:
 
 **Rechtsprechung:** OGH RS0133340 (`ECLI:AT:OGH0002:2020:RS0133340`), 2020: »Voraussetzung für die Anwendung von § 209a StPO ist, dass der Täter freiwillig an die Staatsanwaltschaft herantritt, um sein Wissen zu offenbaren. Eine bloße Kontaktaufnahme mit der Polizei genügt nicht.«
 
-**Modell:** Beide Lesarten stehen nebeneinander: `herantretenGenuegt` hat die Eingabe lesart (Wortlaut: Staatsanwaltschaft und Kriminalpolizei genügen; Rechtssatz: nur die Staatsanwaltschaft, bloße Kontaktaufnahme mit der Polizei nein, mehr als bloße Kontaktaufnahme mit der Kriminalpolizei bleibt offen, da der Rechtssatz sie nicht nennt).
+**Modell:** Beide Lesarten stehen nebeneinander: `herantretenGenuegt` hat die Eingabe Lesart (Wortlaut: Staatsanwaltschaft und Kriminalpolizei genügen; Rechtssatz: nur die Staatsanwaltschaft, bloße Kontaktaufnahme mit der Polizei nein, mehr als bloße Kontaktaufnahme mit der Kriminalpolizei bleibt offen, da der Rechtssatz sie nicht nennt). `rechtAufVorgehen` verbindet die Lesart mit dem Recht: Nach dem Wortlaut ist das Herantreten eine hinreichende Bedingung neben den übrigen; nach dem Rechtssatz ist es eine Voraussetzung (notwendig), ohne freiwilliges Herantreten an die Staatsanwaltschaft ist das Recht `ausgeschlossen`.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **‚360 Tagessätze‘ in Abs 3 Satz 2 und ‚100 Tagessätze‘ in Abs 7 Satz 2:** Ob zu dem Geldbetrag, der einer Geldstrafe von 360 Tagessätzen entspricht, die Kosten des Strafverfahrens hinzukommen (so § 200 Abs 2 Satz 1 für 180 Tagessätze), sagt der Text nicht. Das Modell führt beide Lesarten als Eingabe (`Kostenlesart`); die Brücken zu `StPO.Diversion.geldbetragHoechstCent` und `VbVG.Ruecktritt.geldbetragHoechstCent` rechnen mit den Kosten.
 * **Beginn der Dreimonatsfrist (Abs 6 Satz 2):** Der Text nennt für ‚binnen drei Monaten‘ keinen Beginn; Satz 1 verlangt die Zustellung der Anordnung samt Begründung, Satz 3 nennt für den Fall der Aktenübersendung das Einlangen des Aktes. Das Modell beginnt mit der Zustellung (Satz 1) und, wenn der Akt auf Verlangen übersandt wird, mit dessen Einlangen (Satz 3).
-* **‚Sinngemäß‘ in § 209b Abs 2 Satz 2:** § 209a Abs 5 Z 2 nennt als dritte Alternative die Verschleierung der eigenen führenden Tätigkeit in einer in Abs 1 Z 3 genannten Verabredung, Vereinigung oder Organisation; sie betrifft Mitarbeiter bei einer kartellrechtlichen Zuwiderhandlung nicht. Das Modell rechnet sie bei § 209b nicht (`z2Umstaende`).
+* **‚Sinngemäß‘ in § 209b Abs 2 Satz 2:** § 209a Abs 5 Z 2 nennt als dritte Alternative die Verschleierung der eigenen führenden Tätigkeit in einer in Abs 1 Z 3 genannten Verabredung, Vereinigung oder Organisation; ob sie bei § 209b sinngemäß gilt, sagt der Text nicht (eine Verabredung, Vereinigung oder Organisation im Sinn des Abs 1 Z 3 ist die kartellrechtliche Zuwiderhandlung nicht, eine führende Tätigkeit im Unternehmen könnte aber sinngemäß gemeint sein). Das Modell führt die Lesart als Eingabe verschleierungSinngemaessBei209b (`z2Umstaende`); die Lesarten gehen nur auseinander, wenn allein die Verschleierung vorliegt, dann ist das Ergebnis `offen`.
+* **‚Frist von vierzehn Tagen‘ (Abs 5 Schlussteil) und ‚binnen drei Monaten‘ (Abs 6 Satz 2):** Die vorwärts laufende Tagesfrist des Abs 5 rechnet das Modell nach § 84 Abs 1 Z 3 und 5 mit einem Ende (`anordnungInFrist`, `StPO.Fristberechnung84.fristende`): Z 5 ordnet die Verschiebung auf den nächsten Werktag für Fristen ohne Vorbehalt an, und `StPO.Fristberechnung84` rechnet Tagesfristen ebenso. Die Monatsfrist des Abs 6 führt dagegen beide Enden, weil § 84 die Zählung nach Monaten nicht regelt (siehe dort); zwei Enden führt das Modell überall dort, wo der Text die Rechnung offen lässt (rückwärts laufende oder nach Monaten bemessene Fristen).
 * **‚Es sei denn, die Staatsanwaltschaft hat … nicht binnen vierzehn Tagen … gestellt‘ (Abs 5 Schlussteil):** Gemeint sind die für die Wiederaufnahme erforderlichen Anordnungen; das Modell prüft sie am Tag der Anordnung, fehlt eine, am gegebenen Tag.
 
 ## Befunde
@@ -80,7 +81,7 @@ Gelesen und nicht übernommen:
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 69 Mutanten, 68 gültig, 59 getötet, 9 überlebt, 1 ungültig. Die 9 Überlebenden vertauschen nur die Operanden von `Wertung.und` und `Wertung.oder` oder die Argumente von `fristende` (die Addition von Tag und Anzahl ist vertauschbar); sie sind gleichwertig. Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-08.md`).
+Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 73 Mutanten, 71 gültig, 62 getötet, 9 überlebt, 2 ungültig. Die 9 Überlebenden vertauschen nur die Operanden von `Wertung.und` und `Wertung.oder` oder die Argumente von `fristende` (die Addition von Tag und Anzahl ist vertauschbar); sie sind gleichwertig. Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-08.md`).
 
 ## Nicht modelliert
 
@@ -151,10 +152,14 @@ def herantretenGenuegt (l : Lesart) (h : Herantreten) (freiwillig : Wertung) : W
     | .kriminalpolizeiBlosseKontaktaufnahme => .nein
     | .kriminalpolizeiMehrAlsKontaktaufnahme => Wertung.und freiwillig .offen
 
-/-- § 209a Abs 1 Schlussteil: Der Täter hat nach Maßgabe der Abs 2 und 3 das Recht, ein Vorgehen nach den §§ 199, 200 bis 203 und 205 bis 209 zu verlangen, wenn er freiwillig herantritt, ein reumütiges Geständnis (§ 34 Abs 1 Z 17 StGB) über seinen Tatbeitrag ablegt und sein Wissen über neue Tatsachen oder Beweismittel offenbart, deren Kenntnis wesentlich dazu beiträgt, die umfassende Aufklärung der Taten über den eigenen Tatbeitrag hinaus zu fördern oder eine führende Person auszuforschen (Recht, hinreichende Bedingungen; nach Maßgabe der Abs 2 und 3: hier nicht gerechnet, siehe dort).
+/-- § 209a Abs 1 Schlussteil: Der Täter hat nach Maßgabe der Abs 2 und 3 das Recht, ein Vorgehen nach den §§ 199, 200 bis 203 und 205 bis 209 zu verlangen, wenn er freiwillig herantritt, ein reumütiges Geständnis (§ 34 Abs 1 Z 17 StGB) über seinen Tatbeitrag ablegt und sein Wissen über neue Tatsachen oder Beweismittel offenbart, deren Kenntnis wesentlich dazu beiträgt, die umfassende Aufklärung der Taten über den eigenen Tatbeitrag hinaus zu fördern oder eine führende Person auszuforschen (Recht, hinreichende Bedingungen; nach Maßgabe der Abs 2 und 3: hier nicht gerechnet, siehe dort). Das Herantreten rechnet `herantretenGenuegt` in der gewählten Lesart: Nach dem Wortlaut ist es eine der Bedingungen; nach RS0133340 ist das freiwillige Herantreten an die Staatsanwaltschaft eine »Voraussetzung«, also notwendig: Fehlt es (`nein`), ist das Recht `ausgeschlossen`, und die Erfüllung der anderen Bedingungen ändert daran nichts (Spannung, siehe oben).
     * @key p209a/abs1/s1 -/
-def rechtAufVorgehen (katalogtat herantritt reumuetigesGestaendnis wissenOffenbartUndWesentlich : Wertung) : Ausgang :=
-  vonWertungHinreichend (Wertung.und (Wertung.und katalogtat herantritt) (Wertung.und reumuetigesGestaendnis wissenOffenbartUndWesentlich))
+def rechtAufVorgehen (l : Lesart) (h : Herantreten) (freiwillig : Wertung) (katalogtat reumuetigesGestaendnis wissenOffenbartUndWesentlich : Wertung) : Ausgang :=
+  let herantritt := herantretenGenuegt l h freiwillig
+  let hinreichend := vonWertungHinreichend (Wertung.und (Wertung.und katalogtat herantritt) (Wertung.und reumuetigesGestaendnis wissenOffenbartUndWesentlich))
+  match l with
+  | .wortlaut => hinreichend
+  | .rechtssatz => if vonWertungNotwendig herantritt = .ausgeschlossen then .ausgeschlossen else hinreichend
 
 /-! ## Abs 2 bis 4: vorläufiger Rücktritt, Auflagen, Einstellung -/
 
@@ -209,13 +214,13 @@ inductive Grundlage where
   | kartell209b
   deriving DecidableEq, Repr
 
-/-- § 209a Abs 5 Z 2 (und § 209b Abs 2 Satz 2): Die zur Verfügung gestellten Unterlagen und Informationen waren falsch, vermochten keinen wesentlichen Beitrag im Sinn des Abs 1 zu liefern oder wurden nur zur Verschleierung der eigenen führenden Tätigkeit in einer in Abs 1 Z 3 genannten Verabredung, Vereinigung oder Organisation gegeben; die Verschleierungsalternative gilt nur bei der Kronzeugenregelung (siehe Spannungen).
+/-- § 209a Abs 5 Z 2 (und § 209b Abs 2 Satz 2): Die zur Verfügung gestellten Unterlagen und Informationen waren falsch, vermochten keinen wesentlichen Beitrag im Sinn des Abs 1 zu liefern oder wurden nur zur Verschleierung der eigenen führenden Tätigkeit in einer in Abs 1 Z 3 genannten Verabredung, Vereinigung oder Organisation gegeben; die Verschleierungsalternative gilt bei der Kronzeugenregelung stets; bei § 209b („sinngemäß“) ist sie eine Lesart, die Eingabe verschleierungSinngemaessBei209b (`ja`: auch bei § 209b, `nein`: nur die ersten beiden Alternativen, `offen`: offen, sobald allein die Verschleierung vorliegt; siehe Spannungen).
     * @key p209a/abs5/z2
     * @key p209b/abs2/satz2 -/
-def z2Umstaende (g : Grundlage) (falsch keinWesentlicherBeitrag nurZurVerschleierung : Wertung) : Wertung :=
+def z2Umstaende (g : Grundlage) (falsch keinWesentlicherBeitrag nurZurVerschleierung verschleierungSinngemaessBei209b : Wertung) : Wertung :=
   match g with
   | .kronzeuge209a => Wertung.oder (Wertung.oder falsch keinWesentlicherBeitrag) nurZurVerschleierung
-  | .kartell209b => Wertung.oder falsch keinWesentlicherBeitrag
+  | .kartell209b => Wertung.oder (Wertung.oder falsch keinWesentlicherBeitrag) (Wertung.und verschleierungSinngemaessBei209b nurZurVerschleierung)
 
 /-- § 209a Abs 5 Schlussteil, Frist: Die Anordnungen der Staatsanwaltschaft für die Wiederaufnahme müssen binnen vierzehn Tagen ab Zustellung der das Verfahren beendenden Entscheidung gestellt sein, in der einer der Umstände der Z 1 oder 2 festgestellt wurde. `ja` bis zum letzten Tag, `nein` danach; ohne Anordnung zählt der gegebene Tag. Fristen über `StPO.Fristberechnung84.fristende`.
     * @key p209a/abs5/s1 -/
@@ -283,9 +288,16 @@ theorem kronzeuge_anspruch_beispiele :
     herantretenGenuegt .rechtssatz .staatsanwaltschaft .ja = .ja ∧
     herantretenGenuegt .rechtssatz .kriminalpolizeiMehrAlsKontaktaufnahme .ja = .offen ∧
     herantretenGenuegt .rechtssatz .staatsanwaltschaft .nein = .nein ∧
-    rechtAufVorgehen .ja .ja .ja .ja = .besteht ∧ rechtAufVorgehen .ja .ja .nein .ja = .nichtGeregelt ∧
-    rechtAufVorgehen .ja .ja .ja .offen = .offen ∧
-    rechtAufVorgehen .nein .ja .ja .ja = .nichtGeregelt ∧ rechtAufVorgehen .ja .nein .ja .ja = .nichtGeregelt ∧
+    rechtAufVorgehen .wortlaut .staatsanwaltschaft .ja .ja .ja .ja = .besteht ∧ rechtAufVorgehen .wortlaut .staatsanwaltschaft .ja .ja .nein .ja = .nichtGeregelt ∧
+    rechtAufVorgehen .wortlaut .staatsanwaltschaft .ja .ja .ja .offen = .offen ∧
+    rechtAufVorgehen .wortlaut .staatsanwaltschaft .ja .nein .ja .ja = .nichtGeregelt ∧
+    rechtAufVorgehen .wortlaut .kriminalpolizeiBlosseKontaktaufnahme .ja .ja .ja .ja = .besteht ∧
+    rechtAufVorgehen .wortlaut .staatsanwaltschaft .nein .ja .ja .ja = .nichtGeregelt ∧
+    rechtAufVorgehen .rechtssatz .staatsanwaltschaft .ja .ja .ja .ja = .besteht ∧
+    rechtAufVorgehen .rechtssatz .kriminalpolizeiBlosseKontaktaufnahme .ja .ja .ja .ja = .ausgeschlossen ∧
+    rechtAufVorgehen .rechtssatz .staatsanwaltschaft .nein .ja .ja .ja = .ausgeschlossen ∧
+    rechtAufVorgehen .rechtssatz .staatsanwaltschaft .ja .ja .nein .ja = .nichtGeregelt ∧
+    rechtAufVorgehen .rechtssatz .kriminalpolizeiMehrAlsKontaktaufnahme .ja .ja .ja .ja = .offen ∧
     vorlaeufigerRuecktritt false false .nein = .besteht ∧ vorlaeufigerRuecktritt true false .nein = .nichtGeregelt ∧
     vorlaeufigerRuecktritt false true .nein = .nichtGeregelt ∧ vorlaeufigerRuecktritt false false .ja = .nichtGeregelt ∧
     vorlaeufigerRuecktritt false false .offen = .offen := by
@@ -314,8 +326,10 @@ theorem bruecke_geldbetrag_200 (t k : Nat) :
 
 /-- Beispiele zu § 209a Abs 5 und 6 (Wiederaufnahme, Frist, Zustellung, Entscheidung). -/
 theorem kronzeuge_kontrolle_beispiele :
-    z2Umstaende .kronzeuge209a .nein .nein .ja = .ja ∧ z2Umstaende .kartell209b .nein .nein .ja = .nein ∧
-    z2Umstaende .kartell209b .ja .nein .nein = .ja ∧ z2Umstaende .kronzeuge209a .ja .nein .nein = .ja ∧ z2Umstaende .kronzeuge209a .nein .ja .nein = .ja ∧ z2Umstaende .kronzeuge209a .nein .nein .nein = .nein ∧
+    z2Umstaende .kronzeuge209a .nein .nein .ja .nein = .ja ∧ z2Umstaende .kartell209b .nein .nein .ja .nein = .nein ∧
+    z2Umstaende .kartell209b .nein .nein .ja .ja = .ja ∧ z2Umstaende .kartell209b .nein .nein .ja .offen = .offen ∧
+    z2Umstaende .kartell209b .ja .nein .nein .nein = .ja ∧ z2Umstaende .kronzeuge209a .ja .nein .nein .nein = .ja ∧
+    z2Umstaende .kronzeuge209a .nein .ja .nein .nein = .ja ∧ z2Umstaende .kronzeuge209a .nein .nein .nein .nein = .nein ∧
     wiederaufnahmeMoeglich .ja .nein .ja = .besteht ∧ wiederaufnahmeMoeglich .nein .ja .ja = .besteht ∧
     wiederaufnahmeMoeglich .nein .nein .ja = .nichtGeregelt ∧ wiederaufnahmeMoeglich .ja .nein .nein = .nichtGeregelt ∧
     wiederaufnahmeMoeglich .ja .offen .ja = .besteht ∧ wiederaufnahmeMoeglich .nein .offen .ja = .offen ∧

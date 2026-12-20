@@ -1,4 +1,5 @@
 import AustrianLawLean.StPO.Beschluesse
+import AustrianLawLean.StPO.Diversion
 import AustrianLawLean.StPO.Verfahrensstellen
 
 /-!
@@ -6,7 +7,7 @@ import AustrianLawLean.StPO.Verfahrensstellen
 
 Fassung: RIS, geltende Fassung vom 20. Dezember 2026, CC BY 4.0, StPO (Gesetzesnummer `10002326`): § 206 (`NOR40217882`), § 207 (`NOR40092949`), § 208 (`NOR40189466`), § 209 (`NOR40092951`).
 
-Das Modul rechnet die Schlussbestimmungen des 11. Hauptstücks (Diversion): **die Rechte und Interessen der Opfer** (§ 206: Interessenprüfung, Vertrauensperson, Information, Zeit zur Stellungnahme, Verständigung bei Wiedergutmachung), **die Information des Beschuldigten** (§ 207), **die Abklärung durch den Tatausgleich und die Änderung eines Anbots** (§ 208 Abs 1 und 2), **die Verständigung vom Rücktritt** (§ 208 Abs 3) und **den Rücktritt, die Beschlüsse und die Beschwerde** (§ 209: Wege vor und nach der Anklage, Beschlussfassung, Anhörung der Staatsanwaltschaft, Beschwerderecht, Hauptverhandlung und aufschiebende Wirkung). Die Voraussetzungen und Formen der Diversion selbst (§§ 198 bis 205) stehen in `StPO.Diversion`; das Modul führt zu `StPO.Beschluesse` eine Brücke.
+Das Modul rechnet die Schlussbestimmungen des 11. Hauptstücks (Diversion): **die Rechte und Interessen der Opfer** (§ 206: Interessenprüfung, Vertrauensperson, Information, Zeit zur Stellungnahme, Verständigung bei Wiedergutmachung), **die Information des Beschuldigten** (§ 207), **die Abklärung durch den Tatausgleich und die Änderung eines Anbots** (§ 208 Abs 1 und 2), **die Verständigung vom Rücktritt** (§ 208 Abs 3) und **den Rücktritt, die Beschlüsse und die Beschwerde** (§ 209: Wege vor und nach der Anklage, Beschlussfassung, Anhörung der Staatsanwaltschaft, Beschwerderecht, Hauptverhandlung und aufschiebende Wirkung). Die Voraussetzungen und Formen der Diversion selbst (§§ 198 bis 205) stehen in `StPO.Diversion`; das Modul führt zu `StPO.Beschluesse` (aufschiebende Wirkung) und zu `StPO.Diversion` (Voraussetzungen der §§ 198 f als Eingabe des Rechts auf Diversion, nachträgliche Fortsetzung nach § 205) Brücken.
 
 Zitate:
 * **§ 206 StPO:**
@@ -80,12 +81,13 @@ Keine Spannung zwischen Rechtssätzen.
 * **Abklärung und Anbot (`abklaerung_beispiele`):** Die Staatsanwaltschaft kann den Tatausgleich ersuchen; ein niedrigerer Geldbetrag oder ein geändertes Anbot nur auf begründeten Antrag und bei erfordernden neuen Umständen.
 * **Verständigung (`verstaendigung_ruecktritt_beispiele`):** Vom Rücktritt sind Kriminalpolizei, Beschuldigter, Opfer und das befasste Gericht zu verständigen; hat das Gericht eingestellt, obliegt es diesem.
 * **Beschlüsse und Beschwerde (`beschluesse_diversion_beispiele`, `beschwerde_diversion_beispiele`, `rechtsprechung_diversion_beispiele`):** Beschlussfassung nach Verfahrensstand; Anhörung vor Beschlussfassung; Beschwerde nur der Staatsanwaltschaft und nur zum Zweck des Fehlens der Voraussetzungen; Hauptverhandlung nach unerledigter Beschwerde nicht zulässig.
+* **Brücke zu `StPO.Diversion` (`recht_auf_diversion_gdw_diversion_geboten`, `diversion_bruecke_beispiele`):** Das Recht auf ein Vorgehen nach dem 11. Hauptstück besteht genau dann, wenn die Prüfung nach § 198 Diversion gebietet (sonst nicht geregelt); die aufschiebende Wirkung der Beschwerde knüpft an die nachträgliche Fortsetzung nach § 205.
 
 **Annahmen:** Alle Wertungen sind Eingaben.
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 69 Mutanten, 65 gültig, 63 getötet, 2 überlebt, 4 ungültig. Die 2 Überlebenden vertauschen nur die Operanden von `Wertung.oder` (gleichwertig). Sieben Definitionen haben keinen gültigen Mutanten (Aufzählungen und `if … then .besteht else .nichtGeregelt`). Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-08.md`).
+Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 70 Mutanten, 66 gültig, 63 getötet, 3 überlebt, 4 ungültig. Zwei Überlebende vertauschen nur die Operanden von `Wertung.oder` (gleichwertig); der dritte ersetzt in `aufschiebendeWirkungBeiFortsetzung` `aufschiebendeWirkungGegenFortsetzung` durch `umstaendeDarzustellen`, das für `Bool` dieselbe Abbildung (`true` auf `besteht`, `false` auf `nichtGeregelt`) liefert (gleichwertig). Acht Definitionen haben keinen gültigen Mutanten (Aufzählungen, `if … then .besteht else .nichtGeregelt` und die Brücke `voraussetzungenDerDiversionGegeben` über `Wertung.ofBool`); deshalb bricht auch der Satz `recht_auf_diversion_gdw_diversion_geboten` kein Mutant. Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-08.md`).
 
 ## Nicht modelliert
 
@@ -94,7 +96,7 @@ Alle Stellen sind einer Definition oder einem Satz zugeordnet (`@key`). Nicht ge
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 206, 207, 208, 209 StPO, OGH RS0128395, RS0128231, RS0128369, RS0132562, RS0132561, RS0128154, RS0132560, OLG Linz RL0000158 | `opfer_diversion_beispiele`, `beschuldigter_information_beispiele`, `abklaerung_beispiele`, `verstaendigung_ruecktritt_beispiele`, `beschluesse_diversion_beispiele`, `beschwerde_diversion_beispiele`, `rechtsprechung_diversion_beispiele`
+-- Modultabelle: §§ 206, 207, 208, 209 StPO, OGH RS0128395, RS0128231, RS0128369, RS0132562, RS0132561, RS0128154, RS0132560, OLG Linz RL0000158 | `opfer_diversion_beispiele`, `beschuldigter_information_beispiele`, `abklaerung_beispiele`, `verstaendigung_ruecktritt_beispiele`, `beschluesse_diversion_beispiele`, `beschwerde_diversion_beispiele`, `rechtsprechung_diversion_beispiele`, `recht_auf_diversion_gdw_diversion_geboten`, `diversion_bruecke_beispiele`
 
 namespace AustrianLawLean.StPO.DiversionBestimmungen
 
@@ -331,6 +333,16 @@ def rechtAufDiversion (g : Gegenstand) (voraussetzungenNach198f : Wertung) : Aus
   | .vorgehenNachHauptstueck => vonWertungHinreichend voraussetzungenNach198f
   | .bestimmteArtDerErledigung => .ausgeschlossen
 
+/-- Brücke zu `StPO.Diversion.ergebnis` (§§ 198 f): Die Voraussetzungen der §§ 198 f liegen vor (`ja`), wenn die Prüfung nach § 198 zu dem Ergebnis kommt, dass nach dem 11. Hauptstück vorzugehen ist; sonst fehlt eine Voraussetzung (`nein`: Sachverhalt nicht geklärt, Einstellung geht vor, Diversion unzulässig oder Bestrafung geboten). Der Fall ist ein Tatsachenbefund; die Wertungen darin stehen als Eingaben im Fall.
+    * @key p209/abs1/satz1 -/
+def voraussetzungenDerDiversionGegeben (f : Diversion.Fall) : Wertung :=
+  Wertung.ofBool (decide (Diversion.ergebnis f = .diversionGeboten))
+
+/-- Brücke zu `StPO.Diversion.fortsetzung` (§ 205 Abs 1 bis 3) und § 209 Abs 3 Satz 2: Die aufschiebende Wirkung der Beschwerde (`besteht`) knüpft an die nachträgliche Fortsetzung des Strafverfahrens; diese liegt vor, wenn die Prüfung nach § 205 `fortsetzen` ergibt. Bei einem endgültigen Rücktritt (`nurWiederaufnahme`), bei möglichem Absehen und ohne Fortsetzungsgrund liegt keine Fortsetzung nach § 205 vor (`nichtGeregelt`).
+    * @key p209/abs3/satz2 -/
+def aufschiebendeWirkungBeiFortsetzung (v : Diversion.Vorgang) : Ausgang :=
+  aufschiebendeWirkungGegenFortsetzung (decide (Diversion.fortsetzung v = .fortsetzen))
+
 /-- Die Art einer Entscheidung, für die geprüft wird, ob sie über die Stichhaltigkeit der Anklage entscheidet (RS0128231). -/
 inductive Entscheidungsart where
   | diversionsentscheidung
@@ -424,6 +436,25 @@ theorem beschwerde_diversion_beispiele :
     hauptverhandlungZulaessig true = .ausgeschlossen ∧ hauptverhandlungZulaessig false = .nichtGeregelt ∧
     aufschiebendeWirkungGegenFortsetzung true = .besteht ∧ aufschiebendeWirkungGegenFortsetzung false = .nichtGeregelt ∧
     Beschluesse.aufschiebendeWirkung .ja = .nichtGeregelt := by
+  decide
+
+/-- Brücke zu `StPO.Diversion` (§§ 198 f): Das Recht auf ein Vorgehen nach dem 11. Hauptstück besteht genau dann, wenn die Prüfung nach § 198 ergibt, dass nach dem 11. Hauptstück vorzugehen ist (RS0128395: hinreichende Bedingung, `besteht`; fehlt sie, `nichtGeregelt`, kein Umkehrschluss auf ein fehlendes Recht). -/
+theorem recht_auf_diversion_gdw_diversion_geboten (f : Diversion.Fall) :
+    rechtAufDiversion .vorgehenNachHauptstueck (voraussetzungenDerDiversionGegeben f) = .besteht ↔ Diversion.ergebnis f = .diversionGeboten := by
+  unfold rechtAufDiversion voraussetzungenDerDiversionGegeben
+  by_cases h : Diversion.ergebnis f = .diversionGeboten <;> simp [h, vonWertungHinreichend, Wertung.ofBool]
+
+/-- Beispiele zu den Brücken zu `StPO.Diversion`: Körperverletzung mit sechs Monaten bis fünf Jahren Strafdrohung (§ 198 Abs 2 Z 1: gerade noch zulässig) gibt das Recht auf das Vorgehen; bei schwerer Schuld (Z 2) oder sechs Jahren Höchstmaß nicht (`nichtGeregelt`); bei nicht geklärtem Sachverhalt ebenfalls nicht. Die nachträgliche Fortsetzung nach § 205 Abs 2 Z 1 (Leistung fehlt) hat aufschiebende Wirkung der Beschwerde; nach endgültigem Rücktritt oder ohne Fortsetzungsgrund gibt es keine Fortsetzung nach § 205. -/
+theorem diversion_bruecke_beispiele :
+    rechtAufDiversion .vorgehenNachHauptstueck (voraussetzungenDerDiversionGegeben { drohung := .freiheitsstrafeMonate 6 60 }) = .besteht ∧
+    rechtAufDiversion .vorgehenNachHauptstueck (voraussetzungenDerDiversionGegeben { drohung := .freiheitsstrafeMonate 6 72 }) = .nichtGeregelt ∧
+    rechtAufDiversion .vorgehenNachHauptstueck (voraussetzungenDerDiversionGegeben { drohung := .freiheitsstrafeMonate 0 12, schwereSchuld := true }) = .nichtGeregelt ∧
+    rechtAufDiversion .vorgehenNachHauptstueck (voraussetzungenDerDiversionGegeben { drohung := .freiheitsstrafeMonate 0 12, sachverhaltGeklaert := false }) = .nichtGeregelt ∧
+    rechtAufDiversion .bestimmteArtDerErledigung (voraussetzungenDerDiversionGegeben { drohung := .freiheitsstrafeMonate 6 60 }) = .ausgeschlossen ∧
+    aufschiebendeWirkungBeiFortsetzung { leistungFehlt := true } = .besteht ∧
+    aufschiebendeWirkungBeiFortsetzung { endgueltigZurueckgetreten := true, leistungFehlt := true } = .nichtGeregelt ∧
+    aufschiebendeWirkungBeiFortsetzung { pflichtenVerletzt := true, absehenVertretbar := true } = .nichtGeregelt ∧
+    aufschiebendeWirkungBeiFortsetzung {} = .nichtGeregelt := by
   decide
 
 /-- Beispiele zu den Rechtssätzen (Beschwerdezweck, Einschränkung, Recht auf Diversion, Stichhaltigkeit, Doppelverfolgung). -/

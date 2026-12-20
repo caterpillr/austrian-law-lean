@@ -43,14 +43,14 @@ Keine Spannung zwischen Rechtssätzen.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **‚Alle Personen‘ in § 197b Abs 1:** Der Text spricht von ‚Personen‘, die im Fall eines Ermittlungsverfahrens von der Einstellung zu verständigen wären. Das sind der Beschuldigte und die Antragsberechtigten; ob auch die Kriminalpolizei und das Gericht (Behörden) darunter fallen, sagt der Text nicht. Das Modell führt die Lesart als Eingabe (`behoerdenAlsPersonen`), bei offener Lesart bleibt die Verständigung dieser Behörden offen. Der Rechtsschutzbeauftragte ist in Abs 2 Satz 2 ausdrücklich genannt.
+* **‚Alle Personen‘ in § 197b Abs 1:** Der Text spricht von ‚Personen‘, die im Fall eines Ermittlungsverfahrens von der Einstellung zu verständigen wären. Das sind der Beschuldigte und die Antragsberechtigten; ob auch die Kriminalpolizei und das Gericht (Behörden) darunter fallen, sagt der Text nicht. Das Modell führt die Lesart als Eingabe (behoerdenAlsPersonen), bei offener Lesart bleibt die Verständigung dieser Behörden offen. Der Rechtsschutzbeauftragte ist in Abs 2 Satz 2 ausdrücklich genannt.
 * **‚Sinngemäß‘ in § 197a Abs 1 Satz 2:** Die §§ 25 bis 27 werden für das Absehen angewendet; das Modell rechnet die zuständige Staatsanwaltschaft nach `ermittlungszustaendigkeit` (§§ 25 bis 28a). Ob für das Absehen eine unzuständige Staatsanwaltschaft den Anzeigenden verweisen oder weiterleiten muss, folgt aus den §§ 25 bis 27 selbst und steht dort.
 * **‚Mit Ausnahme des Abs. 1 vorletzter und letzter Satz‘ in § 197c Satz 2:** Der Verweis ist auf § 196 Abs 1 gelesen (§ 195 Abs 1 hat nur einen Satz); ausgenommen sind damit die Ermittlungsaufträge und Aufklärungsverlangen des Gerichts (Satz 3) und das Vorgehen nach § 107 Abs 2 (Satz 4). Für Anträge nach § 197c entsteht diese Befugnis damit nicht aus § 196; ob sie sich aus anderen Vorschriften ergibt, sagt der Text nicht (nicht geregelt).
 * **Fristen bei sinngemäßer Anwendung von § 195 Abs 2:** § 197b Abs 2 Satz 2 verweist nur auf § 194 Abs 3, nicht auf § 194 Abs 2 (Verlangen der Begründung); das Modell rechnet die Frist deshalb ab der Verständigung vom Absehen (vierzehn Tage) und ohne Verständigung drei Monate ab dem Absehen, ohne Begründungsverlangen. Das Datum des Absehens tritt an die Stelle der Einstellung.
 
 ## Befunde
 
-* **Absehen (`absehen_beispiele`):** Zu den beiden Fällen kommt der Fall, dass ein sonstiger rechtlicher Grund offen ist; ohne Anfangsverdacht und ohne rechtliche Unzulässigkeit besteht keine Pflicht, sondern nur offen oder nicht geregelt. Bei verjährter Tat kann nach dem Absehen kein Ermittlungsverfahren eingeleitet werden.
+* **Absehen (`absehen_beispiele_stpo197a`):** Zu den beiden Fällen kommt der Fall, dass ein sonstiger rechtlicher Grund offen ist; ohne Anfangsverdacht und ohne rechtliche Unzulässigkeit besteht keine Pflicht, sondern nur offen oder nicht geregelt. Bei verjährter Tat kann nach dem Absehen kein Ermittlungsverfahren eingeleitet werden.
 * **Verständigung (`absehen_verstaendigung_beispiele`):** Nur im ersten Fall; im zweiten Fall sagt § 197b nichts. Die Einsicht in die Akten richtet sich beim Beschuldigten nach §§ 51 bis 53, beim Opfer nach § 68.
 * **Antrag auf Verfolgung (`antrag_verfolgung_beispiele`):** Antragsberechtigt sind im ersten Fall Personen, die Opfer sein könnten; Rechtzeitigkeit, Berechtigung und Form sind Wertungen, bei offener Berechtigung bleibt die Entscheidung offen.
 
@@ -67,7 +67,7 @@ Alle Stellen sind einer Definition oder einem Satz zugeordnet (`@key`). Nicht ge
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 197a, 197b, 197c StPO, OGH RS0143744 | `absehen_beispiele`, `absehen_verstaendigung_beispiele`, `antrag_verfolgung_beispiele`
+-- Modultabelle: §§ 197a, 197b, 197c StPO, OGH RS0143744 | `absehen_beispiele_stpo197a`, `absehen_verstaendigung_beispiele`, `antrag_verfolgung_beispiele`
 
 namespace AustrianLawLean.StPO.AbsehenEinleitung
 
@@ -209,7 +209,7 @@ def entscheidungUeberAntrag (e : Entscheidung) (ersterFall koennteOpferSein rech
 /-! ## Beispiele -/
 
 /-- Beispiele zu § 197a (Absehen, Zuständigkeit, Einleitung nach Absehen). -/
-theorem absehen_beispiele :
+theorem absehen_beispiele_stpo197a :
     fuehrungUnzulaessig { tatbestandsmerkmalFehlt := .ja, ausnahmesatzVerwirklicht := .nein } = .ja ∧
     fuehrungUnzulaessig { tatbestandsmerkmalFehlt := .nein, ausnahmesatzVerwirklicht := .nein } = .offen ∧
     fuehrungUnzulaessig { tatbestandsmerkmalFehlt := .nein, ausnahmesatzVerwirklicht := .nein, sonstigerRechtlicherGrund := .nein } = .nein ∧

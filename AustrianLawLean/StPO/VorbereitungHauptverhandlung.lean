@@ -148,7 +148,7 @@ Gelesen und nicht übernommen:
 
 **Rechtsprechung:** OGH RS0098369 (`ECLI:AT:OGH0002:1995:RS0098369`), 2025-06-04: »War der Angeklagte im Vorverfahren und in der Hauptverhandlung umfassend geständig und wird auch in der Beschwerde die Notwendigkeit einer besonderen Vorbereitung der Verteidigung nicht dargetan, so ist unzweifelhaft erkennbar, daß die Verkürzung der Vorbereitungsfrist auf die Entscheidung keinen dem Angeklagten nachteiligen Einfluß üben konnte.«
 
-**Modell:** Dieselbe Lesart: Nach dem Wortlaut ist die Nichtigkeit nicht an einen Einfluss auf die Entscheidung gebunden; nach dem Rechtssatz bleibt die Verkürzung folgenlos, wenn unzweifelhaft erkennbar ist, dass sie keinen nachteiligen Einfluss üben konnte (`keinNachteiligerEinfluss`: umfassend geständig und keine besondere Vorbereitung dargetan). Der Rechtssatz sagt nicht ausdrücklich „Nichtigkeit entfällt“; er stellt fest, der Einfluss sei auszuschließen. Das Modell liest das als Ausschluss der Nichtigkeit und trägt die Lesart als Eingabe.
+**Modell:** Dieselbe Lesart: Nach dem Wortlaut ist die Nichtigkeit nicht an einen Einfluss auf die Entscheidung gebunden; nach dem Rechtssatz bleibt die Verkürzung folgenlos, wenn unzweifelhaft erkennbar ist, dass sie keinen nachteiligen Einfluss üben konnte (`keinNachteiligerEinfluss`: umfassend geständig und keine besondere Vorbereitung dargetan). Der Rechtssatz sagt nicht ausdrücklich „Nichtigkeit entfällt“; er stellt fest, der Einfluss sei auszuschließen. Das Modell liest das als Ausschluss der Nichtigkeit und trägt die Lesart als Eingabe. Der Rechtssatz nennt eine hinreichende Bedingung für den fehlenden Nachteil; fehlt eine der beiden Voraussetzungen, folgt daraus kein nachteiliger Einfluss, das Ergebnis ist `offen` (`keinNachteiligerEinfluss`).
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
@@ -158,35 +158,34 @@ Gelesen und nicht übernommen:
 * **‚Soll‘ in § 221 Abs 2 Satz 3 und § 222 Abs 1 Satz 1:** Die Sollvorschriften (Ladung von Zeugen drei Tage vor; Beweisanträge so rechtzeitig, dass die Beweisaufnahme noch möglich ist) nennen keine Rechtsfolge. Das Modell rechnet nur, ob die Sollfrist eingehalten ist (`zeugenladungSollfrist`), und für § 222 die Folgen, die die Rechtssätze ausschließen (`folgeNichtRechtzeitigerBeweisantrag`).
 * **‚Gleiches gilt‘ in § 221 Abs 1 Satz 7:** Satz 7 überträgt die Ausnahme auf Opfer und Privatbeteiligte bei erheblicher Verzögerung; für Opfer betrifft sie die Verständigung (Satz 4), für Privatbeteiligte die Ladung (Satz 6). Das Modell wendet Satz 7 so an.
 * **‚In die er die Anträge gemäß Abs. 1 aufzunehmen hat‘ (§ 222 Abs 3 Satz 1):** Der Text nennt für die Pflicht des Verteidigers keine Rechtsfolge; das Modell rechnet nur das Recht zur Gegenäußerung (`gegenaeusserungMoeglich`).
-* **‚Im Übrigen‘ in § 227 Abs 1:** Der Text sagt nicht, in welchen Fällen § 72 Abs 3 „vorzugehen“ ist; das Modell übernimmt die Antwort der Brücke `StPO.Privatanklaeger.verstaendigungErforderlich` und stellt ein, soweit nichts nach § 72 Abs 3 zu veranlassen ist.
+* **‚Im Übrigen‘ in § 227 Abs 1:** Der Text sagt nicht, in welchen Fällen § 72 Abs 3 „vorzugehen“ ist, und nicht, ob „im Übrigen“ bedeutet ‚soweit nach § 72 Abs 3 nichts zu veranlassen ist‘ oder ‚darüber hinaus in jedem Fall‘. Das Modell übernimmt die Antwort der Brücke `StPO.Privatanklaeger.verstaendigungErforderlich` und führt die Lesart als Eingabe (`einstellungDurchVorsitzenden`, Voreinstellung der Wertung: `offen`): Die Lesarten gehen nur auseinander, wenn nach § 72 Abs 3 vorzugehen ist; dann ist das Ergebnis `offen`.
 * **Rücktritt als Beendigung (RS0124396):** Ob der Rücktritt vor der Hauptverhandlung das Verfahren auch ohne Beschluss beendet (Rechtssatz zur Fassung §§ 227 Abs 1, 447 aF), sagt der geltende Text nicht; das Modell rechnet nur den Beschluss.
 
 ## Befunde
 
 * **Beteiligte (`beteiligter_beispiele`):** Staatsanwaltschaft, Angeklagter, Haftungsbeteiligter, Privatankläger, Subsidiarankläger und Privatbeteiligter sind Beteiligte; wer es nicht ist, kann Zwischenentscheidungen in der Hauptverhandlung nicht anfechten, außer eine Ausnahme sagt es ausdrücklich (RS0125789).
-* **Ladung und Verständigung (`ladung_beispiele`, `verstaendigung_beispiele`):** Pflicht zur Ladung der Beteiligten und Vertreter; Privatbeteiligte entfallen bei Nichtbefolgung eines Auftrags, Verzicht oder erheblicher Verzögerung; Opfer nur auf Verlangen und ohne anderweitige Kenntnis.
+* **Ladung und Verständigung (`ladung_beispiele_stpo221`, `verstaendigung_beispiele_stpo221`):** Pflicht zur Ladung der Beteiligten und Vertreter; Privatbeteiligte entfallen bei Nichtbefolgung eines Auftrags, Verzicht oder erheblicher Verzögerung; Opfer nur auf Verlangen und ohne anderweitige Kenntnis.
 * **Fristen (`vorbereitungsfrist_beispiele`, `verteidiger_wechsel_beispiele`, `vorbereitungsfrist_bruecken`):** acht Tage, bei längerer Dauer 14 Tage, mit zwei Enden; Nichtigkeit nach Lesart; Wechsel des Verteidigers verlängert nicht; Anklageausdehnung löst keine neue Frist aus.
 * **Beweisanträge (`beweisantrag_beispiele`, `beweisantrag_rechtsprechung_beispiele`):** Liste der Beweismittel samt Beweisthema spätestens drei Tage vor der Hauptverhandlung; sonst Vorbehalt; ein verspäteter Antrag führt weder zur Nichtigkeit noch zur Präklusion.
 * **Vertagung (`vertagung_beispiele`, `vertagung_rechtsprechung_beispiele`):** Vertagungsgründe; Grenzen bei Verhinderung des Verteidigers und anderer Beteiligter; kein selbständiges Rechtsmittel.
-* **Rücktritt und Zurückziehen (`ruecktritt_beispiele`, `austausch_beispiele`, `austausch_bruecke`):** Rücktritt vor der Hauptverhandlung (§ 72 Abs 3 oder Einstellungsbeschluss), in der Hauptverhandlung (Freispruch); Austausch der Anklageschrift unter den Voraussetzungen des Abs 2.
+* **Rücktritt und Zurückziehen (`ruecktritt_beispiele_stpo227`, `austausch_beispiele_stpo227`, `austausch_bruecke`):** Rücktritt vor der Hauptverhandlung (§ 72 Abs 3 oder Einstellungsbeschluss), in der Hauptverhandlung (Freispruch); Austausch der Anklageschrift unter den Voraussetzungen des Abs 2.
 
 **Annahmen:** Alle Wertungen und Lesarten sind Eingaben. Der Kalender ist `Grundlagen.Fristende.argKalender`; die Tage sind Kalendertage.
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 105 Mutanten, 95 gültig, 86 getötet, 9 überlebt, 10 ungültig. Die 9 Überlebenden vertauschen nur die Operanden von `Wertung.und` und `Wertung.oder` oder die Argumente von `mindestfristEnde` (Tag und Anzahl sind vertauschbar); sie sind gleichwertig. Die Sätze `beweisantrag_rechtsprechung_beispiele` und `vertagung_rechtsprechung_beispiele` prüfen nur Definitionen ohne gültigen Mutanten (Aufzählungen und `match` über Wertungen). Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-08.md`).
+Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 123 Mutanten, 107 gültig, 98 getötet, 9 überlebt, 16 ungültig. Die 9 Überlebenden vertauschen nur die Operanden von `Wertung.und` und `Wertung.oder` oder die Argumente von `mindestfristEnde` (Tag und Anzahl sind vertauschbar); sie sind gleichwertig. Die Sätze `beweisantrag_rechtsprechung_beispiele` und `vertagung_rechtsprechung_beispiele` prüfen nur Definitionen, für die das Werkzeug keinen gültigen Mutanten bildet (Aufzählungen und `match` über Wertungen); sie sind deshalb von Hand gegengeprüft: je Definition ein Mutant (`vonWertungNotwendig` durch `vonWertungAusloesend` oder `vonWertungHinreichend` ersetzt, ein `ausgeschlossen`-Zweig auf `nichtGeregelt` gesetzt, ein Zweig der Aufzählung geändert); alle zehn Mutanten brechen einen Beispielsatz (`folgeNichtRechtzeitigerBeweisantrag`, `abweisungVorHauptverhandlung`, `eigenerBeweiswert`, `schlussfolgerungPrivaterBeruecksichtigen`, `verhandlungsfaehigkeitsZweifel`, `nichtigkeitsgrundZ4Moeglich`). Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-08.md`).
 
 ## Nicht modelliert
 
 * @nicht-modelliert p223/t1: Der Paragraph ist aufgehoben (Text „(Aufgehoben)“); er enthält keine Rechenregel.
-* @nicht-modelliert p221/abs4/satz2: Verweis „Auf § 32 Abs. 2 ist Bedacht zu nehmen“ ohne eigene Rechenregel (der Text nennt weder Zahl noch Folge); die Rechenregel des § 32 Abs 2 steht in `StPO.SachlicheZustaendigkeit.geschlechterregelErfuellt`.
 
 Nicht gerechnet: der Inhalt des Beschlusses des Vorsitzenden im Einzelnen, die Zustellung der Ladung selbst (§ 83, `StPO.AnzeigeBekanntmachung`) und die Wiedereröffnung des Beweisverfahrens.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 220, 221, 222, 223, 226, 227 StPO, OGH RS0125789, RS0098367, RS0098365, RS0098279, RS0098329, RS0098306, RS0098369, RS0098131, RS0130225, RS0133044, RS0098392, RS0097853, RS0132094, RS0097914, RS0124430, RS0099099, RS0099244, RS0098653, RS0098081, RS0098086, RS0098099, RS0121277, RS0128877, RS0111320 | `beteiligter_beispiele`, `ladung_beispiele`, `verstaendigung_beispiele`, `vorbereitungsfrist_beispiele`, `verteidiger_wechsel_beispiele`, `vorbereitungsfrist_bruecken`, `beweisantrag_beispiele`, `beweisantrag_rechtsprechung_beispiele`, `vertagung_beispiele`, `vertagung_rechtsprechung_beispiele`, `ruecktritt_beispiele`, `austausch_beispiele`, `austausch_bruecke`
+-- Modultabelle: §§ 220, 221, 222, 223, 226, 227 StPO, OGH RS0125789, RS0098367, RS0098365, RS0098279, RS0098329, RS0098306, RS0098369, RS0098131, RS0130225, RS0133044, RS0098392, RS0097853, RS0132094, RS0097914, RS0124430, RS0099099, RS0099244, RS0098653, RS0098081, RS0098086, RS0098099, RS0121277, RS0128877, RS0111320 | `beteiligter_beispiele`, `ladung_beispiele_stpo221`, `verstaendigung_beispiele_stpo221`, `vorbereitungsfrist_beispiele`, `verteidiger_wechsel_beispiele`, `vorbereitungsfrist_bruecken`, `beweisantrag_beispiele`, `beweisantrag_rechtsprechung_beispiele`, `vertagung_beispiele`, `vertagung_rechtsprechung_beispiele`, `ruecktritt_beispiele_stpo227`, `austausch_beispiele_stpo227`, `austausch_bruecke`
 
 namespace AustrianLawLean.StPO.VorbereitungHauptverhandlung
 
@@ -224,10 +223,11 @@ def beteiligterDesHauptverfahrens : Rolle → Ausgang
   | .staatsanwaltschaft | .angeklagter | .haftungsbeteiligter | .privatanklaeger | .subsidiaranklaeger | .privatbeteiligter => .besteht
   | _ => .nichtGeregelt
 
-/-- Rechtsprechung (RS0125789): Zwischenentscheidungen in der Hauptverhandlung können von Personen, die nicht Beteiligte im Sinn des § 220 sind, nicht angefochten werden, von ausdrücklich gesetzlich normierten Ausnahmen abgesehen (§ 243 Abs 1): Für Nichtbeteiligte ohne Ausnahme ausgeschlossen; sonst sagt der Rechtssatz nichts (`nichtGeregelt`).
+/-- Rechtsprechung (RS0125789): Zwischenentscheidungen in der Hauptverhandlung können von Personen, die nicht Beteiligte im Sinn des § 220 sind (zum Beispiel Zeugen), nicht angefochten werden, von ausdrücklich gesetzlich normierten Ausnahmen abgesehen (§ 243 Abs 1): Für Nichtbeteiligte ohne Ausnahme ausgeschlossen; der Verteidiger und der Vertreter eines Beteiligten handeln für einen Beteiligten, der Rechtssatz sagt zu ihnen nichts (`nichtGeregelt`), ebenso für Beteiligte und bei einer ausdrücklichen gesetzlichen Ausnahme.
     * Rechtsprechung zu § 220. -/
 def zwischenentscheidungAnfechtbar (r : Rolle) (ausdruecklicheGesetzlicheAusnahme : Bool) : Ausgang :=
-  if beteiligterDesHauptverfahrens r = .besteht || ausdruecklicheGesetzlicheAusnahme then .nichtGeregelt else .ausgeschlossen
+  if beteiligterDesHauptverfahrens r = .besteht || r = .verteidiger || r = .vertreterEinesBeteiligten || ausdruecklicheGesetzlicheAusnahme
+  then .nichtGeregelt else .ausgeschlossen
 
 /-! ## § 221 Abs 1: Ladung und Verständigung -/
 
@@ -290,12 +290,15 @@ def zuVerstaendigen (v : Verstaendigter) (bedingungErfuellt : Wertung) : Ausgang
   match v with
   | .prozessbegleitung | .bewaehrungshelfer | .kriminalpolizei => vonWertungHinreichend bedingungErfuellt
 
-/-- § 221 Abs 1 Satz 4 und 7: Opfer sind vom Termin nur zu verständigen, soweit sie dies im Rahmen einer Vernehmung nach § 165 verlangt haben und nicht ohnedies durch eine Ladung als Zeuge oder durch die gewährte Prozessbegleitung Kenntnis erhalten (`besteht`, sonst `ausgeschlossen`); die Verständigung darf bei erheblicher Verzögerung des Verfahrens unterbleiben (Satz 7, `ausgeschlossen`).
+/-- § 221 Abs 1 Satz 4 und 7: Opfer sind vom Termin „nur zu verständigen, soweit“ sie dies im Rahmen einer Vernehmung nach § 165 verlangt haben und nicht ohnedies durch eine Ladung als Zeuge oder durch die gewährte Prozessbegleitung Kenntnis erhalten: Das ist eine notwendige Bedingung (fehlt sie, `ausgeschlossen`; ist sie erfüllt, sagt der Satz nicht mehr, `nichtGeregelt`; offen bleibt `offen`). Die Verständigung darf bei erheblicher Verzögerung des Verfahrens unterbleiben (Satz 7, `ausgeschlossen`); ist die Verzögerung offen, bleibt es `offen`, sofern die Bedingung des Satzes 4 nicht ohnehin fehlt.
     * @key p221/abs1/satz4
     * @key p221/abs1/satz7 -/
 def opferZuVerstaendigen (verlangtNach165 alsZeugeGeladen prozessbegleitungGewaehrt erheblicheVerzoegerung : Wertung) : Ausgang :=
-  entfaelltBei erheblicheVerzoegerung
-    (vonWertungAusloesend (Wertung.und verlangtNach165 (Wertung.nicht (Wertung.oder alsZeugeGeladen prozessbegleitungGewaehrt))))
+  let satz4 := vonWertungNotwendig (Wertung.und verlangtNach165 (Wertung.nicht (Wertung.oder alsZeugeGeladen prozessbegleitungGewaehrt)))
+  match erheblicheVerzoegerung with
+  | .ja => .ausgeschlossen
+  | .nein => satz4
+  | .offen => if satz4 = .ausgeschlossen then .ausgeschlossen else .offen
 
 /-- § 221 Abs 1 Satz 5: Erforderlichenfalls ist für die Bestellung eines Verteidigers und die Beiziehung eines Dolmetschers Vorsorge zu treffen (§§ 61 und 126): Ist es erforderlich, `besteht` die Pflicht; sonst sagt der Text nichts.
     * @key p221/abs1/satz5 -/
@@ -314,7 +317,7 @@ def verteidigerVorsorgeErforderlich (notwendig : Ausgang) (schonBestellt : Bool)
     * @key p221/abs2/satz1 -/
 def vorbereitungstage (fallDesAbs4 : Bool) : Nat := if fallDesAbs4 then 14 else 8
 
-/-- Die zwei Enden einer Mindestfrist von `tage` Tagen ab der Zustellung (`ereignis`): das rechnerische Ende ohne Verschiebung und das nach § 84 Abs 1 Z 5 auf den nächsten Werktag verschobene Ende (`StPO.Fristberechnung84.fristende`); fallen sie zusammen, steht das Ende fest, sonst ist es offen.
+/-- Die zwei Enden einer Mindestfrist von einer Zahl von Tagen ab der Zustellung (dem Ereignis): das rechnerische Ende ohne Verschiebung und das nach § 84 Abs 1 Z 5 auf den nächsten Werktag verschobene Ende (`StPO.Fristberechnung84.fristende`); fallen sie zusammen, steht das Ende fest, sonst ist es offen.
     * @key p221/abs2/satz1 -/
 def mindestfristEnde (k : Fristkalender) (ereignis : Tag) (tage : Nat) : Ende := Ende.aus (ereignis + tage) (fristende k ereignis tage)
 
@@ -350,10 +353,12 @@ inductive Person where
   | verteidiger
   deriving DecidableEq, Repr
 
-/-- Rechtsprechung (RS0098369): Ist der Angeklagte im Vorverfahren und in der Hauptverhandlung umfassend geständig und wird die Notwendigkeit einer besonderen Vorbereitung der Verteidigung nicht dargetan, so ist unzweifelhaft erkennbar, dass die Verkürzung keinen nachteiligen Einfluss üben konnte (`ja`); fehlt eines von beidem, ist es nicht erkennbar (`nein`); offene Eingaben bleiben offen.
+/-- Rechtsprechung (RS0098369): Ist der Angeklagte im Vorverfahren und in der Hauptverhandlung umfassend geständig und wird die Notwendigkeit einer besonderen Vorbereitung der Verteidigung nicht dargetan, so ist unzweifelhaft erkennbar, dass die Verkürzung keinen nachteiligen Einfluss üben konnte (`ja`). Das ist eine hinreichende Bedingung: Fehlt eines von beidem, schließt der Rechtssatz andere Wege zum fehlenden Nachteil nicht aus, das Ergebnis ist `offen` (nie `nein`); offene Eingaben bleiben offen. Das Ergebnis `ja` heißt ‚kein Einfluss unzweifelhaft erkennbar‘; `nein` an der Stelle der Eingabe von `nichtigkeitWegenKurzerFrist` heißt ‚ein nachteiliger Einfluss steht fest‘.
     * Rechtsprechung zu § 221. -/
 def keinNachteiligerEinfluss (umfassendGestaendig besondereVorbereitungNichtDargetan : Wertung) : Wertung :=
-  Wertung.und umfassendGestaendig besondereVorbereitungNichtDargetan
+  match Wertung.und umfassendGestaendig besondereVorbereitungNichtDargetan with
+  | .ja => .ja
+  | _ => .offen
 
 /-- § 221 Abs 2 Satz 1 („bei sonstiger Nichtigkeit“) mit RS0098306 und RS0098369: Die Nichtigkeit tritt ein (`besteht`), wenn die Frist nicht gewahrt ist und die Betroffenen nicht in die Verkürzung eingewilligt haben (`ausgeschlossen`, wenn sie gewahrt ist oder eingewilligt wurde). Nach dem Wortlaut gilt das für den Angeklagten und den Verteidiger; nach dem Rechtssatz RS0098306 nur für den Angeklagten (für den Verteidiger `ausgeschlossen`), und nach RS0098369 nicht, wenn unzweifelhaft erkennbar ist, dass die Verkürzung ohne nachteiligen Einfluss war (`ausgeschlossen`). Eine Rüge in der Hauptverhandlung ist keine Voraussetzung (RS0097942, siehe oben).
     * @key p221/abs2/satz1 -/
@@ -429,6 +434,21 @@ def verhandlungsortErlaubt (o : Ort) (zweckWahrheitsfindung : Wertung) (imSpreng
     * @key p221/abs4/satz1 -/
 def ersatzrichterZuLaden (laengereDauerZuErwarten : Wertung) : Ausgang := vonWertungHinreichend laengereDauerZuErwarten
 
+/-- § 221 Abs 4 Satz 2 (Brücke zu `StPO.SachlicheZustaendigkeit.geschlechterregelErfuellt`, § 32 Abs 2): Auf § 32 Abs 2 ist Bedacht zu nehmen: Sind Ersatzrichter und Ersatzschöffen zu laden (Satz 1, `besteht`), ist die Geschlechterregel an der Besetzung nach dem Eintritt der Ersatzleute zu messen. Ist die Regel dann verletzt, muss bei der Auswahl der Ersatzleute Bedacht auf sie genommen werden (`besteht`); ist sie erfüllt oder sind keine Ersatzleute zu laden, ist nichts zu veranlassen (`nichtGeregelt`); offene Eingaben bleiben `offen`. Der Satz ist eine Sollvorschrift ohne genannte Rechtsfolge: Er knüpft weder Nichtigkeit noch ein Verbot an eine nicht erfüllte Regel.
+    * @key p221/abs4/satz2 -/
+def ersatzbesetzungBedachtErforderlich {G : Type} [DecidableEq G] (laengereDauerZuErwarten : Wertung) (s : Hauptverfahrensgericht)
+    (t : AustrianLawLean.StPO.SachlicheZustaendigkeit.Straftatbestand) (angeklagter verletzte : G)
+    (geschworeneNachEintritt richterUndSchoeffenNachEintritt : List G) : Ausgang :=
+  let regel := AustrianLawLean.StPO.SachlicheZustaendigkeit.geschlechterregelErfuellt s t angeklagter verletzte geschworeneNachEintritt richterUndSchoeffenNachEintritt
+  match ersatzrichterZuLaden laengereDauerZuErwarten with
+  | .besteht =>
+    match regel with
+    | .nein => .besteht
+    | .offen => .offen
+    | .ja => .nichtGeregelt
+  | .offen => if regel = .ja then .nichtGeregelt else .offen
+  | _ => .nichtGeregelt
+
 /-! ## § 222: Beweisanträge vor der Hauptverhandlung -/
 
 /-- Die Folgen, die ein nicht rechtzeitig gestellter Beweisantrag haben könnte. -/
@@ -496,10 +516,10 @@ def eigenerBeweiswert : Beizieher → Ausgang
   | .privater => .ausgeschlossen
   | .gericht => .nichtGeregelt
 
-/-- Rechtsprechung (RS0133044): Die Schlussfolgerungen einer privaten Person mit besonderem Fachwissen sind zur Begründung eines Beweisantrags lediglich im Fall der beabsichtigten Widerlegung eines die Anklage stützenden Sachverständigengutachtens (§ 222 Abs 3) zu berücksichtigen (`besteht`, sonst `ausgeschlossen`).
+/-- Rechtsprechung (RS0133044): Die Schlussfolgerungen einer privaten Person mit besonderem Fachwissen sind zur Begründung eines Beweisantrags »lediglich im Fall« der beabsichtigten Widerlegung eines die Anklage stützenden Sachverständigengutachtens (§ 222 Abs 3) zu berücksichtigen: notwendige, nicht hinreichende Bedingung (ohne Widerlegungsabsicht `ausgeschlossen`; mit ihr sagt der Rechtssatz nicht mehr, `nichtGeregelt`).
     * Rechtsprechung zu § 222. -/
 def schlussfolgerungPrivaterBeruecksichtigen (widerlegungDesAnklagegutachtens : Wertung) : Ausgang :=
-  vonWertungAusloesend widerlegungDesAnklagegutachtens
+  vonWertungNotwendig widerlegungDesAnklagegutachtens
 
 /-! ## § 226: Vertagung -/
 
@@ -608,14 +628,15 @@ def nichtigkeitsgrundZ4Moeglich (w : Antragsweg) (nachProtokollGestellt : Wertun
 def nach72Abs3Vorzugehen (ruecktrittVorBeginnDerHauptverhandlung : Bool) (verstaendigungNach72Abs3 : Ausgang) : Ausgang :=
   if ruecktrittVorBeginnDerHauptverhandlung then verstaendigungNach72Abs3 else .nichtGeregelt
 
-/-- § 227 Abs 1, zweiter Teil („im Übrigen“): Soweit nach § 72 Abs 3 nichts zu veranlassen ist (die Brücke liefert `nichtGeregelt`), ist das Verfahren durch Beschluss des Vorsitzenden einzustellen (`besteht`); ist nach § 72 Abs 3 vorzugehen, steht die Einstellung dort (`nichtGeregelt`).
+/-- § 227 Abs 1, zweiter Teil („im Übrigen“): Der Text sagt nicht, ob das Verfahren auch dann durch Beschluss des Vorsitzenden einzustellen ist, wenn nach § 72 Abs 3 vorzugehen ist; die Lesart ist die Eingabe einstellungAuchNebenDemVorgehenNach72Abs3: `nein` liest „im Übrigen“ als ‚soweit nach § 72 Abs 3 nichts zu veranlassen ist‘ (dann `besteht` die Einstellung nur, wenn die Brücke `nichtGeregelt` liefert; ist nach § 72 Abs 3 vorzugehen, steht die Einstellung dort, `nichtGeregelt`), `ja` liest es als ‚darüber hinaus‘ (die Einstellung `besteht` in jedem Fall des Rücktritts vor Beginn), bei `offen` ist das Ergebnis `offen`, sobald die Lesarten auseinandergehen (die Brücke liefert `besteht` oder `offen`). Außerhalb eines Rücktritts vor Beginn der Hauptverhandlung sagt Abs 1 nichts.
     * @key p227/abs1 -/
-def einstellungDurchVorsitzenden (ruecktrittVorBeginnDerHauptverhandlung : Bool) (verstaendigungNach72Abs3 : Ausgang) : Ausgang :=
+def einstellungDurchVorsitzenden (ruecktrittVorBeginnDerHauptverhandlung : Bool) (verstaendigungNach72Abs3 : Ausgang)
+    (einstellungAuchNebenDemVorgehenNach72Abs3 : Wertung) : Ausgang :=
   if !ruecktrittVorBeginnDerHauptverhandlung then .nichtGeregelt
   else
     match verstaendigungNach72Abs3 with
-    | .besteht => .nichtGeregelt
-    | .offen => .offen
+    | .besteht => vonWertungHinreichend einstellungAuchNebenDemVorgehenNach72Abs3
+    | .offen => if einstellungAuchNebenDemVorgehenNach72Abs3 = .ja then .besteht else .offen
     | _ => .besteht
 
 /-- Wie ein Rücktritt der Staatsanwaltschaft zu erledigen ist. -/
@@ -624,10 +645,22 @@ inductive Erledigung where
   | einstellungsbeschluss
   deriving DecidableEq, Repr
 
-/-- Rechtsprechung (RS0098081): Der Rücktritt in der Hauptverhandlung ist (auch nach Vertagung über Monatsfrist) mit Freispruch zu erledigen, die Zurückziehung der Anklage außerhalb der Hauptverhandlung mit Einstellungsbeschluss.
+/-- Die Lage, in der die Staatsanwaltschaft von der Anklage zurücktritt, soweit RS0098081 sie nennt. -/
+inductive Ruecktrittslage where
+  /-- Der Rücktritt in der Hauptverhandlung (auch nach Vertagung über Monatsfrist). -/
+  | inDerHauptverhandlung
+  /-- Die Zurückziehung der Anklage außerhalb der Hauptverhandlung. -/
+  | ausserhalbDerHauptverhandlung
+  /-- Jede andere Lage; der Rechtssatz sagt dazu nichts. -/
+  | andereLage
+  deriving DecidableEq, Repr
+
+/-- Rechtsprechung (RS0098081): Der Rücktritt in der Hauptverhandlung ist (auch nach Vertagung über Monatsfrist) mit Freispruch zu erledigen (`some freispruch`), die Zurückziehung der Anklage außerhalb der Hauptverhandlung mit Einstellungsbeschluss (`some einstellungsbeschluss`); für andere Lagen sagt der Rechtssatz nichts (`none`).
     * Rechtsprechung zu § 227. -/
-def erledigungDesRuecktritts (inDerHauptverhandlung : Bool) : Erledigung :=
-  if inDerHauptverhandlung then .freispruch else .einstellungsbeschluss
+def erledigungDesRuecktritts : Ruecktrittslage → Option Erledigung
+  | .inDerHauptverhandlung => some .freispruch
+  | .ausserhalbDerHauptverhandlung => some .einstellungsbeschluss
+  | .andereLage => none
 
 /-- Rechtsprechung (RS0098086): Keine Beeinträchtigung der Rechte der Staatsanwaltschaft und damit nicht deren Legitimation zur Nichtigkeitsbeschwerde, wenn ein Faktum, von dem ein Rücktritt außerhalb der Hauptverhandlung erfolgte, nicht beschlussmäßig eingestellt, sondern (formal unrichtig) freigesprochen wurde (`ausgeschlossen`); sonst sagt der Rechtssatz nichts.
     * Rechtsprechung zu § 227. -/
@@ -651,13 +684,13 @@ inductive Austauschlage where
   | geschworenengerichtAusgesetztVorVerweisung
   deriving DecidableEq, Repr
 
-/-- § 227 Abs 2 Satz 1 mit RS0098099, RS0121277 und RS0128877: Die Staatsanwaltschaft hat das Recht, die eingebrachte Anklageschrift unter gleichzeitiger Einbringung einer neuen zurückzuziehen, wenn dies erforderlich ist, um eine gemeinsame Verfahrensführung wegen neuer Vorwürfe oder einer auf Grund neuer Tatsachen oder Beweismittel geänderten rechtlichen Beurteilung zu ermöglichen (Recht, hinreichend); nach Anordnung der Hauptverhandlung liegt es zumindest ohne diese Voraussetzungen nicht im Ermessen der Staatsanwaltschaft, den Strafantrag gegen eine Anklageschrift auszutauschen (`ausgeschlossen`); nach einer Vertagung ist der Austausch bei zwischenzeitigen, die sachliche Zuständigkeit verändernden gerichtlichen Erhebungen zulässig (hinreichend); bei Aussetzung der Entscheidung des Geschworenengerichts ist das Zurückziehen vor der Verweisung unzulässig und wirkungslos (`ausgeschlossen`).
+/-- § 227 Abs 2 Satz 1 mit RS0098099, RS0121277 und RS0128877: Die Staatsanwaltschaft hat das Recht, die eingebrachte Anklageschrift unter gleichzeitiger Einbringung einer neuen zurückzuziehen, wenn dies erforderlich ist, um eine gemeinsame Verfahrensführung wegen neuer Vorwürfe oder einer auf Grund neuer Tatsachen oder Beweismittel geänderten rechtlichen Beurteilung zu ermöglichen (Recht, hinreichend); nach Anordnung der Hauptverhandlung liegt es ‚zumindest, wenn nicht die Voraussetzungen des § 227 Abs 2 gegeben sind‘ nicht im Ermessen der Staatsanwaltschaft, den Strafantrag gegen eine Anklageschrift auszutauschen (ohne die Voraussetzungen `ausgeschlossen`; sind sie gegeben, sagt der Rechtssatz nichts, `nichtGeregelt`; Abs 2 spricht nur von der Anklageschrift); nach einer Vertagung ist der Austausch bei zwischenzeitigen, die sachliche Zuständigkeit verändernden gerichtlichen Erhebungen zulässig (hinreichend); bei Aussetzung der Entscheidung des Geschworenengerichts ist das Zurückziehen vor der Verweisung unzulässig und wirkungslos (`ausgeschlossen`).
     * @key p227/abs2/satz1 -/
 def austauschMoeglich (l : Austauschlage) (voraussetzungenDesAbs2 zwischenzeitigeErhebungenAendernZustaendigkeit : Wertung) : Ausgang :=
   match l with
   | .vorBeginnDerHauptverhandlung => vonWertungHinreichend voraussetzungenDesAbs2
   | .nachVertagungVorNaechsterHauptverhandlung => vonWertungHinreichend zwischenzeitigeErhebungenAendernZustaendigkeit
-  | .strafantragGegenAnklageschriftNachAnordnung => vonWertungAusloesend voraussetzungenDesAbs2
+  | .strafantragGegenAnklageschriftNachAnordnung => vonWertungNotwendig voraussetzungenDesAbs2
   | .geschworenengerichtAusgesetztVorVerweisung => .ausgeschlossen
 
 /-- § 227 Abs 2 Satz 2: Mit der neuen Anklageschrift ist nach den Bestimmungen des 12. Hauptstücks zu verfahren (Pflicht, `besteht`, wenn sie eingebracht wurde; sonst sagt der Text nichts). Die Brücke zu `StPO.EinspruchAnklageschrift.einspruchFristEnde` zeigt, was das für den Einspruch heißt (neue Zustellung, neue Frist).
@@ -674,11 +707,13 @@ theorem beteiligter_beispiele :
     beteiligterDesHauptverfahrens .subsidiaranklaeger = .besteht ∧ beteiligterDesHauptverfahrens .privatbeteiligter = .besteht ∧
     beteiligterDesHauptverfahrens .opfer = .nichtGeregelt ∧ beteiligterDesHauptverfahrens .verteidiger = .nichtGeregelt ∧
     zwischenentscheidungAnfechtbar .zeuge false = .ausgeschlossen ∧ zwischenentscheidungAnfechtbar .zeuge true = .nichtGeregelt ∧
-    zwischenentscheidungAnfechtbar .angeklagter false = .nichtGeregelt := by
+    zwischenentscheidungAnfechtbar .angeklagter false = .nichtGeregelt ∧
+    zwischenentscheidungAnfechtbar .verteidiger false = .nichtGeregelt ∧ zwischenentscheidungAnfechtbar .vertreterEinesBeteiligten false = .nichtGeregelt ∧
+    zwischenentscheidungAnfechtbar .opfer false = .ausgeschlossen ∧ zwischenentscheidungAnfechtbar .sachverstaendiger false = .ausgeschlossen := by
   decide
 
 /-- Beispiele zur Ladung (§ 221 Abs 1 Satz 1, 2, 6 und 7). -/
-theorem ladung_beispiele :
+theorem ladung_beispiele_stpo221 :
     ladungspflicht .angeklagter .nein .nein .nein = .besteht ∧ ladungspflicht .vertreterEinesBeteiligten .nein .nein .nein = .besteht ∧
     ladungspflicht .zeuge .nein .nein .nein = .nichtGeregelt ∧
     ladungspflicht .privatbeteiligter .nein .nein .nein = .besteht ∧ ladungspflicht .privatbeteiligter .ja .nein .nein = .ausgeschlossen ∧
@@ -692,10 +727,10 @@ theorem ladung_beispiele :
   decide
 
 /-- Beispiele zur Verständigung (§ 221 Abs 1 Satz 3, 4, 5 und 7) und zur Brücke zu § 61 (`StPO.Verteidiger`). -/
-theorem verstaendigung_beispiele :
+theorem verstaendigung_beispiele_stpo221 :
     zuVerstaendigen .prozessbegleitung .ja = .besteht ∧ zuVerstaendigen .bewaehrungshelfer .nein = .nichtGeregelt ∧
     zuVerstaendigen .kriminalpolizei .ja = .besteht ∧ zuVerstaendigen .kriminalpolizei .offen = .offen ∧
-    opferZuVerstaendigen .ja .nein .nein .nein = .besteht ∧ opferZuVerstaendigen .nein .nein .nein .nein = .ausgeschlossen ∧
+    opferZuVerstaendigen .ja .nein .nein .nein = .nichtGeregelt ∧ opferZuVerstaendigen .nein .nein .nein .offen = .ausgeschlossen ∧ opferZuVerstaendigen .nein .nein .nein .nein = .ausgeschlossen ∧
     opferZuVerstaendigen .ja .ja .nein .nein = .ausgeschlossen ∧ opferZuVerstaendigen .ja .nein .ja .nein = .ausgeschlossen ∧
     opferZuVerstaendigen .ja .nein .nein .ja = .ausgeschlossen ∧ opferZuVerstaendigen .ja .nein .nein .offen = .offen ∧
     opferZuVerstaendigen .offen .nein .nein .nein = .offen ∧
@@ -734,8 +769,10 @@ theorem vorbereitungsfrist_beispiele :
     nichtigkeitWegenKurzerFrist .wortlaut .angeklagter .ja .nein .nein = .ausgeschlossen ∧
     nichtigkeitWegenKurzerFrist .wortlaut .angeklagter .nein .ja .nein = .ausgeschlossen ∧
     nichtigkeitWegenKurzerFrist .wortlaut .angeklagter .offen .nein .nein = .offen ∧
-    keinNachteiligerEinfluss .ja .ja = .ja ∧ keinNachteiligerEinfluss .ja .nein = .nein ∧ keinNachteiligerEinfluss .nein .ja = .nein ∧
-    keinNachteiligerEinfluss .ja .offen = .offen := by
+    keinNachteiligerEinfluss .ja .ja = .ja ∧ keinNachteiligerEinfluss .ja .nein = .offen ∧ keinNachteiligerEinfluss .nein .ja = .offen ∧
+    keinNachteiligerEinfluss .nein .nein = .offen ∧ keinNachteiligerEinfluss .ja .offen = .offen ∧
+    nichtigkeitWegenKurzerFrist .rechtssatz .angeklagter .nein .nein (keinNachteiligerEinfluss .ja .ja) = .ausgeschlossen ∧
+    nichtigkeitWegenKurzerFrist .rechtssatz .angeklagter .nein .nein (keinNachteiligerEinfluss .ja .nein) = .offen := by
   decide +kernel
 
 /-- Beispiele zum Wechsel des Verteidigers und zu den Rechtssätzen zur Frist (RS0098367, RS0098365, RS0098279, RS0098329, RS0098131). -/
@@ -761,7 +798,13 @@ theorem vorbereitungsfrist_bruecken :
     verhandlungsortErlaubt .andererOrtImSprengel .ja true = .besteht ∧ verhandlungsortErlaubt .andererOrtImSprengel .nein true = .nichtGeregelt ∧
     verhandlungsortErlaubt .andererOrtImSprengel .ja false = .nichtGeregelt ∧ verhandlungsortErlaubt .andererOrtImSprengel .offen true = .offen ∧
     ersatzrichterZuLaden .ja = .besteht ∧ vorbereitungstage (decide (ersatzrichterZuLaden .ja = .besteht)) = 14 ∧
-    ersatzrichterZuLaden .nein = .nichtGeregelt ∧ vorbereitungstage (decide (ersatzrichterZuLaden .nein = .besteht)) = 8 := by
+    ersatzrichterZuLaden .nein = .nichtGeregelt ∧ vorbereitungstage (decide (ersatzrichterZuLaden .nein = .besteht)) = 8 ∧
+    ersatzbesetzungBedachtErforderlich .ja .schoeffengericht ⟨201, 0, none, none, none⟩ true false [] [true, true] = .besteht ∧
+    ersatzbesetzungBedachtErforderlich .ja .schoeffengericht ⟨201, 0, none, none, none⟩ true false [] [true, false] = .nichtGeregelt ∧
+    ersatzbesetzungBedachtErforderlich .ja .schoeffengericht ⟨127, 0, none, none, none⟩ true false [] [true, true] = .nichtGeregelt ∧
+    ersatzbesetzungBedachtErforderlich .nein .schoeffengericht ⟨201, 0, none, none, none⟩ true false [] [true, true] = .nichtGeregelt ∧
+    ersatzbesetzungBedachtErforderlich .offen .schoeffengericht ⟨201, 0, none, none, none⟩ true false [] [true, true] = .offen ∧
+    ersatzbesetzungBedachtErforderlich .offen .schoeffengericht ⟨201, 0, none, none, none⟩ true false [] [true, false] = .nichtGeregelt := by
   decide
 
 /-- Beispiele zu den Beweisanträgen (§ 222 Abs 1 bis 3; Kalender `argKalender .offen`): Mitteilung am Montag, 14. Dezember 2026, Hauptverhandlung am Freitag, 18. Dezember: drei Tage sind bis zum 17. Dezember gewahrt. -/
@@ -784,7 +827,8 @@ theorem beweisantrag_rechtsprechung_beispiele :
     abweisungVorHauptverhandlung .ja = .ausgeschlossen ∧ abweisungVorHauptverhandlung .nein = .nichtGeregelt ∧
     abweisungVorHauptverhandlung .offen = .offen ∧
     eigenerBeweiswert .privater = .ausgeschlossen ∧ eigenerBeweiswert .gericht = .nichtGeregelt ∧
-    schlussfolgerungPrivaterBeruecksichtigen .ja = .besteht ∧ schlussfolgerungPrivaterBeruecksichtigen .nein = .ausgeschlossen := by
+    schlussfolgerungPrivaterBeruecksichtigen .ja = .nichtGeregelt ∧ schlussfolgerungPrivaterBeruecksichtigen .nein = .ausgeschlossen ∧
+    schlussfolgerungPrivaterBeruecksichtigen .offen = .offen := by
   decide
 
 /-- Beispiele zur Vertagung (§ 226 Abs 1 bis 4). -/
@@ -820,14 +864,18 @@ theorem vertagung_rechtsprechung_beispiele :
   decide
 
 /-- Beispiele zum Rücktritt (§ 227 Abs 1; Brücke zu `StPO.Privatanklaeger.verstaendigungErforderlich`, § 72 Abs 3). -/
-theorem ruecktritt_beispiele :
+theorem ruecktritt_beispiele_stpo227 :
     nach72Abs3Vorzugehen true (AustrianLawLean.StPO.Privatanklaeger.verstaendigungErforderlich true false false) = .besteht ∧
-    einstellungDurchVorsitzenden true (AustrianLawLean.StPO.Privatanklaeger.verstaendigungErforderlich true false false) = .nichtGeregelt ∧
+    einstellungDurchVorsitzenden true (AustrianLawLean.StPO.Privatanklaeger.verstaendigungErforderlich true false false) .nein = .nichtGeregelt ∧
+    einstellungDurchVorsitzenden true (AustrianLawLean.StPO.Privatanklaeger.verstaendigungErforderlich true false false) .ja = .besteht ∧
+    einstellungDurchVorsitzenden true (AustrianLawLean.StPO.Privatanklaeger.verstaendigungErforderlich true false false) .offen = .offen ∧
     nach72Abs3Vorzugehen true (AustrianLawLean.StPO.Privatanklaeger.verstaendigungErforderlich false false false) = .nichtGeregelt ∧
-    einstellungDurchVorsitzenden true (AustrianLawLean.StPO.Privatanklaeger.verstaendigungErforderlich false false false) = .besteht ∧
-    nach72Abs3Vorzugehen false .besteht = .nichtGeregelt ∧ einstellungDurchVorsitzenden false .nichtGeregelt = .nichtGeregelt ∧
-    einstellungDurchVorsitzenden true .offen = .offen ∧
-    erledigungDesRuecktritts true = .freispruch ∧ erledigungDesRuecktritts false = .einstellungsbeschluss ∧
+    einstellungDurchVorsitzenden true (AustrianLawLean.StPO.Privatanklaeger.verstaendigungErforderlich false false false) .nein = .besteht ∧
+    einstellungDurchVorsitzenden true (AustrianLawLean.StPO.Privatanklaeger.verstaendigungErforderlich false false false) .offen = .besteht ∧
+    nach72Abs3Vorzugehen false .besteht = .nichtGeregelt ∧ einstellungDurchVorsitzenden false .nichtGeregelt .ja = .nichtGeregelt ∧
+    einstellungDurchVorsitzenden true .offen .nein = .offen ∧ einstellungDurchVorsitzenden true .offen .ja = .besteht ∧
+    erledigungDesRuecktritts .inDerHauptverhandlung = some .freispruch ∧ erledigungDesRuecktritts .ausserhalbDerHauptverhandlung = some .einstellungsbeschluss ∧
+    erledigungDesRuecktritts .andereLage = none ∧
     staatsanwaltschaftBeschwert true true = .ausgeschlossen ∧ staatsanwaltschaftBeschwert true false = .nichtGeregelt ∧
     staatsanwaltschaftBeschwert false true = .nichtGeregelt ∧
     kostenersatzNach393a true true .ja = .nichtGeregelt ∧ kostenersatzNach393a true true .nein = .ausgeschlossen ∧
@@ -836,12 +884,12 @@ theorem ruecktritt_beispiele :
   decide
 
 /-- Beispiele zum Austausch der Anklageschrift (§ 227 Abs 2). -/
-theorem austausch_beispiele :
+theorem austausch_beispiele_stpo227 :
     austauschMoeglich .vorBeginnDerHauptverhandlung .ja .nein = .besteht ∧ austauschMoeglich .vorBeginnDerHauptverhandlung .nein .ja = .nichtGeregelt ∧
     austauschMoeglich .vorBeginnDerHauptverhandlung .offen .nein = .offen ∧
     austauschMoeglich .nachVertagungVorNaechsterHauptverhandlung .nein .ja = .besteht ∧
     austauschMoeglich .nachVertagungVorNaechsterHauptverhandlung .ja .nein = .nichtGeregelt ∧
-    austauschMoeglich .strafantragGegenAnklageschriftNachAnordnung .ja .nein = .besteht ∧
+    austauschMoeglich .strafantragGegenAnklageschriftNachAnordnung .ja .nein = .nichtGeregelt ∧
     austauschMoeglich .strafantragGegenAnklageschriftNachAnordnung .nein .ja = .ausgeschlossen ∧
     austauschMoeglich .strafantragGegenAnklageschriftNachAnordnung .offen .nein = .offen ∧
     austauschMoeglich .geschworenengerichtAusgesetztVorVerweisung .ja .ja = .ausgeschlossen ∧

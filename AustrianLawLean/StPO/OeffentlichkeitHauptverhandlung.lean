@@ -89,6 +89,7 @@ Keine Spannung zwischen Rechtssätzen.
 * **‚Beteiligter‘ und ‚Opfer‘ in § 229 Abs 1 Satz 1:** Beteiligte sind die in § 220 genannten Personen (Brücke `StPO.VorbereitungHauptverhandlung.beteiligterDesHauptverfahrens`); das Opfer ist nur dann Beteiligter, wenn es Privatbeteiligter ist, und ist hier ausdrücklich genannt.
 * **‚Insoweit … geboten‘ in § 229 Abs 2 Satz 2:** Der Text nennt die Begrenzung, aber keine Folge für den Fall, dass das Überwiegen fehlt; das Modell rechnet das Überwiegen als hinreichende Bedingung des Umfangs (`umfangGeboten`) und leitet daraus nicht aus, dass jeder weitergehende Ausschluss verboten sei.
 * **‚Sinngemäß‘ in § 230 Abs 2 Satz 3:** § 160 Abs 2 und 3 regeln die Vertrauensperson des Zeugen; wie sie sinngemäß für Angeklagte, Opfer, Privatbeteiligte und Privatankläger gelten, sagt § 230 nicht. Das Modell überträgt den Ausschlussgrund des § 160 Abs 2 Satz 3 und die Beiziehung nach Abs 3 (`vertrauenspersonZutritt`, `vertrauenspersonJedenfalls`) und führt das Ergebnis der Brücke als Eingabe.
+* **‚Drei Personen‘ in § 230 Abs 2 Satz 2:** Das Zahlwort nennt eine Obergrenze, keinen Pflichtwert (Lesart: der Angeklagte oder das Opfer kann auch eine oder zwei Personen verlangen); ob ein Verlangen von mehr als drei Personen auf drei gekürzt wird oder nichts bewirkt, sagt der Text nicht (`vertrauenspersonZutritt`: nicht geregelt).
 * **‚Auch kann das Gericht den anwesenden Personen‘ in § 230a Satz 2:** Der Text nennt für die Geheimhaltungspflicht keine ausdrückliche Voraussetzung; Satz 1 steht davor („Soweit die Öffentlichkeit einer Verhandlung ausgeschlossen worden ist“). Das Modell rechnet Satz 2 ohne weitere Bedingung als Ermächtigung gegenüber den anwesenden Personen (`geheimhaltungAuferlegbar`), ohne den Ausschluss zur Voraussetzung zu machen.
 * **‚Unzweifelhaft‘ in RS0053667:** Der Rechtssatz verlangt, dass ein Grund des § 229 unzweifelhaft gegeben ist; die Wertung, ob ein Grund vorliegt, ist Eingabe, und das Modell unterscheidet nicht nach dem Grad der Gewissheit (`offen` ist offen).
 
@@ -104,7 +105,7 @@ Keine Spannung zwischen Rechtssätzen.
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 46 Mutanten, 43 gültig, 41 getötet, 2 überlebt, 3 ungültig. Die 2 Überlebenden vertauschen nur die Operanden von `Wertung.oder` (gleichwertig). Der Satz `hv_oeffentlichkeit_beispiele` prüft nur Definitionen ohne gültigen Mutanten (Aufzählungen und `match` über Wertungen). Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-08.md`).
+Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 51 Mutanten, 47 gültig, 45 getötet, 2 überlebt, 4 ungültig. Die 2 Überlebenden vertauschen nur die Operanden von `Wertung.oder` (gleichwertig; `nichtigkeitZ3Dargetan`, `ausschlussZulaessig`). Der Satz `hv_oeffentlichkeit_beispiele` prüft nur Definitionen, für die das Werkzeug keinen gültigen Mutanten bildet (`oeffentlichkeitAusgeschlossen`, `nichtigkeitDurchVerstoss`: `match` über Aufzählungen und Wertungen); er ist deshalb von Hand gegengeprüft: fünf Mutanten (`vonWertungNotwendig` durch `vonWertungAusloesend`, `vonWertungAusloesend` durch `vonWertungNotwendig` oder `vonWertungHinreichend`, `vonWertungHinreichend` durch `vonWertungAusloesend` bei der faktischen Hinderung, `zutrittWarMoeglich` auf `nichtGeregelt`) brechen alle den Satz. Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-08.md`).
 
 ## Nicht modelliert
 
@@ -141,11 +142,12 @@ inductive Beschraenkung where
   | zutrittWarMoeglich
   deriving DecidableEq, Repr
 
-/-- Rechtsprechung zu § 228 Abs 1: Ob die Öffentlichkeit ausgeschlossen ist (`besteht`). Eine generelle Maßnahme des Gerichts liegt nur dann als Ausschluss vor, wenn sie so weit geht, dass die Kontrollfunktion der Allgemeinheit wesentlich eingeschränkt wird (RS0098120; die Wertung ist die Eingabe wirkung, `ja` oder `nein`); Beschränkungen wegen der Raumverhältnisse und der Ordnung sind gestattet, wenn sie nicht so weit gehen, dass sie einem tatsächlichen Ausschluss gleichkommen (RS0128996); Einzelmaßnahmen gegen individuell bestimmte Personen beschränken die Öffentlichkeit nicht (RS0098120, `ausgeschlossen`); ein nichtigkeitsbegründender Ausschluss kann auch durch faktische Hinderung verwirklicht werden (RS0117048, hinreichend: bei faktischer Hinderung `besteht`, sonst nicht geregelt); war der Zutritt möglich, liegt keine Verletzung vor (RS0098167, `ausgeschlossen`).
+/-- Rechtsprechung zu § 228 Abs 1: Ob die Öffentlichkeit ausgeschlossen ist (`besteht`). Ein Ausschluss der Öffentlichkeit liegt »nur dann vor«, wenn die angeordnete generelle Maßnahme des Gerichtes so weit geht, dass die Kontrollfunktion der Allgemeinheit wesentlich eingeschränkt wird (RS0098120; notwendige Bedingung: die Wertung der Eingabe wirkung ist `nein`: `ausgeschlossen`; `ja` allein entscheidet nichts: `nichtGeregelt`; hinreichend ist nur die faktische Hinderung); Beschränkungen wegen der Raumverhältnisse und der Ordnung sind gestattet, solange sie nicht so weit gehen, dass sie einem tatsächlichen Ausschluss gleichkommen (RS0128996; dort ist das Gleichkommen die Definition des Ausschlusses, daher `besteht` bei `ja`, `ausgeschlossen` bei `nein`); Einzelmaßnahmen gegen individuell bestimmte Personen beschränken die Öffentlichkeit nicht (RS0098120, `ausgeschlossen`); ein nichtigkeitsbegründender Ausschluss kann auch durch faktische Hinderung verwirklicht werden (RS0117048, hinreichend: bei faktischer Hinderung `besteht`, sonst nicht geregelt); war der Zutritt möglich, liegt keine Verletzung vor (RS0098167, `ausgeschlossen`).
     * @key p228/abs1 -/
 def oeffentlichkeitAusgeschlossen (b : Beschraenkung) (wirkung : Wertung) : Ausgang :=
   match b with
-  | .generelleMassnahme | .raumverhaeltnisseOderOrdnung => vonWertungAusloesend wirkung
+  | .generelleMassnahme => vonWertungNotwendig wirkung
+  | .raumverhaeltnisseOderOrdnung => vonWertungAusloesend wirkung
   | .einzelmassnahmeGegenBestimmtePersonen | .zutrittWarMoeglich => .ausgeschlossen
   | .faktischeHinderung => vonWertungHinreichend wirkung
 
@@ -261,16 +263,22 @@ def z3Grund (anonymitaet : Ausgang) (nurHypothetischeMoeglichkeitOhneVorbringen 
     | .offen => .offen
     | _ => .nein
 
-/-- § 229 Abs 1 Satz 1 mit Z 1 bis 3 und RS0053667: Die Öffentlichkeit einer Hauptverhandlung darf von Amts wegen oder auf Antrag eines Beteiligten des Verfahrens (Brücke zu `StPO.VorbereitungHauptverhandlung.beteiligterDesHauptverfahrens`) oder eines Opfers ausgeschlossen werden, wegen Gefährdung der öffentlichen Ordnung oder der nationalen Sicherheit (Z 1), vor Erörterung des persönlichen Lebens- oder Geheimnisbereiches (Z 2) oder zum Schutz der Identität (Z 3) (Ermächtigung: hinreichend, wenn einer der Gründe vorliegt; ein Antrag anderer Personen ist nicht geregelt). Ein Ausschluss kommt nach RS0053667 nur in Frage, wenn einer der Gründe gegeben ist.
+/-- § 229 Abs 1 Satz 1 mit Z 1 bis 3 und RS0053667: Die Öffentlichkeit einer Hauptverhandlung darf von Amts wegen oder auf Antrag eines Beteiligten des Verfahrens (Brücke zu `StPO.VorbereitungHauptverhandlung.beteiligterDesHauptverfahrens`) oder eines Opfers ausgeschlossen werden, wegen Gefährdung der öffentlichen Ordnung oder der nationalen Sicherheit (Z 1), vor Erörterung des persönlichen Lebens- oder Geheimnisbereiches (Z 2) oder zum Schutz der Identität (Z 3) (Ermächtigung: hinreichend, wenn einer der Gründe vorliegt; ein Antrag anderer Personen ist nicht geregelt). Ein Ausschluss kommt nach RS0053667 »nur dann in Frage«, wenn eine der Voraussetzungen des § 229 gegeben ist (notwendige Bedingung): liegt keiner der drei Gründe vor (alle `nein`), ist der Ausschluss `ausgeschlossen`, auch bei einem Antrag anderer Personen; ist einer gegeben, `besteht` er (so § 229 Abs 1 Satz 1: „darf … ausgeschlossen werden“); bei offenen Gründen `offen`.
     * @key p229/abs1/satz1
     * @key p229/abs1/z1
     * @key p229/abs1/z2
     * @key p229/abs1/z3 -/
 def ausschlussZulaessig (v : Veranlassung) (z1 z2 z3 : Wertung) : Ausgang :=
-  let grund := vonWertungHinreichend (Wertung.oder (Wertung.oder z1 z2) z3)
+  let grund := vonWertungAusloesend (Wertung.oder (Wertung.oder z1 z2) z3)
   match v with
   | .vonAmtsWegen => grund
-  | .aufAntrag r => if beteiligterDesHauptverfahrens r = .besteht || r = .opfer then grund else .nichtGeregelt
+  | .aufAntrag r =>
+    if beteiligterDesHauptverfahrens r = .besteht || r = .opfer then grund
+    else
+      match grund with
+      | .ausgeschlossen => .ausgeschlossen
+      | .offen => .offen
+      | _ => .nichtGeregelt
 
 /-- Rechtsprechung (RS0098334): Das Interesse der Parteien am Ausschluss hat hinter dem Interesse der Allgemeinheit an der öffentlichen Durchführung von Strafverhandlungen grundsätzlich zurückzutreten, soweit nicht das Gesetz ausdrücklich eine Ausnahme bestimmt: Das Parteiinteresse allein rechtfertigt den Ausschluss nicht (`ausgeschlossen`), außer das Gesetz bestimmt eine Ausnahme (dann sagt der Rechtssatz nichts, `nichtGeregelt`).
     * Rechtsprechung zu § 229. -/
@@ -336,11 +344,11 @@ def niemalsAuszuschliessen : Teilnehmer → Ausgang
   | .richterDesDienststandes | .staatsanwaltDesDienststandes | .richteramtsanwaerter | .rechtspraktikant | .verteidiger => .ausgeschlossen
   | .vertrauensperson | .sonstigerZuhoerer => .nichtGeregelt
 
-/-- § 230 Abs 2 Satz 2 und 3 (Brücke zu `StPO.ZeugenvernehmungDurchfuehrung.ausschlussDerVertrauensperson`, § 160 Abs 2 sinngemäß): Angeklagte, Opfer, Privatbeteiligte oder Privatankläger können verlangen, dass drei Personen ihres Vertrauens der Zutritt gestattet werde (Recht, `besteht`, wenn die Person in einer dieser Rollen genau drei Personen verlangt und kein Ausschlussgrund nach § 160 Abs 2 Satz 3 vorliegt; liegt ein Ausschlussgrund vor, sagt der Text nichts, `nichtGeregelt`; ist er offen, bleibt es `offen`).
+/-- § 230 Abs 2 Satz 2 und 3 (Brücke zu `StPO.ZeugenvernehmungDurchfuehrung.ausschlussDerVertrauensperson`, § 160 Abs 2 sinngemäß): Angeklagte, Opfer, Privatbeteiligte oder Privatankläger können verlangen, dass drei Personen ihres Vertrauens der Zutritt gestattet werde. Das Zahlwort ist eine Obergrenze, kein fester Wert (Lesart: höchstens drei Personen): Das Recht besteht (`besteht`), wenn die Person in einer dieser Rollen eine bis drei Personen verlangt und kein Ausschlussgrund nach § 160 Abs 2 Satz 3 vorliegt; für mehr als drei Personen, für keine Person und für andere Rollen sagt der Text nichts (`nichtGeregelt`); liegt ein Ausschlussgrund vor, sagt der Text ebenfalls nichts (`nichtGeregelt`); ist er offen, bleibt es `offen`.
     * @key p230/abs2/satz2
     * @key p230/abs2/satz3 -/
 def vertrauenspersonZutritt (r : Rolle) (verlangtePersonen : Nat) (ausschlussgrundNach160 : Ausgang) : Ausgang :=
-  if (r = .angeklagter || r = .opfer || r = .privatbeteiligter || r = .privatanklaeger) && verlangtePersonen = 3 then
+  if (r = .angeklagter || r = .opfer || r = .privatbeteiligter || r = .privatanklaeger) && 1 ≤ verlangtePersonen && verlangtePersonen ≤ 3 then
     match ausschlussgrundNach160 with
     | .besteht => .nichtGeregelt
     | .offen => .offen
@@ -389,7 +397,7 @@ def beschlussZuBeurkunden (geheimhaltungBeschlossen : Bool) : Ausgang := if gehe
 
 /-- Beispiele zu § 228 Abs 1 (Ausschluss, Nichtigkeit, Rechtssätze zur Öffentlichkeit). -/
 theorem hv_oeffentlichkeit_beispiele :
-    oeffentlichkeitAusgeschlossen .generelleMassnahme .ja = .besteht ∧ oeffentlichkeitAusgeschlossen .generelleMassnahme .nein = .ausgeschlossen ∧
+    oeffentlichkeitAusgeschlossen .generelleMassnahme .ja = .nichtGeregelt ∧ oeffentlichkeitAusgeschlossen .generelleMassnahme .nein = .ausgeschlossen ∧
     oeffentlichkeitAusgeschlossen .generelleMassnahme .offen = .offen ∧
     oeffentlichkeitAusgeschlossen .raumverhaeltnisseOderOrdnung .nein = .ausgeschlossen ∧
     oeffentlichkeitAusgeschlossen .raumverhaeltnisseOderOrdnung .ja = .besteht ∧
@@ -425,7 +433,8 @@ theorem hv_teilnahme_beispiele :
 
 /-- Beispiele zum Ausschluss (§ 229 Abs 1, 2 und 4; Brücke zu `StPO.ZeugenvernehmungDurchfuehrung.anonymitaetGestattbar`, § 162). -/
 theorem hv_ausschluss_beispiele :
-    ausschlussZulaessig .vonAmtsWegen .ja .nein .nein = .besteht ∧ ausschlussZulaessig .vonAmtsWegen .nein .nein .nein = .nichtGeregelt ∧
+    ausschlussZulaessig .vonAmtsWegen .ja .nein .nein = .besteht ∧ ausschlussZulaessig .vonAmtsWegen .nein .nein .nein = .ausgeschlossen ∧ ausschlussZulaessig (.aufAntrag .zeuge) .nein .nein .nein = .ausgeschlossen ∧
+    ausschlussZulaessig (.aufAntrag .zeuge) .nein .nein .offen = .offen ∧ ausschlussZulaessig (.aufAntrag .angeklagter) .nein .nein .nein = .ausgeschlossen ∧
     ausschlussZulaessig .vonAmtsWegen .nein .nein .offen = .offen ∧
     ausschlussZulaessig (.aufAntrag .angeklagter) .nein .ja .nein = .besteht ∧ ausschlussZulaessig (.aufAntrag .opfer) .nein .nein .ja = .besteht ∧
     ausschlussZulaessig (.aufAntrag .zeuge) .ja .ja .ja = .nichtGeregelt ∧
@@ -464,7 +473,9 @@ theorem hv_vertrauensperson_bruecke :
     vertrauenspersonZutritt .angeklagter 3 (AustrianLawLean.StPO.ZeugenvernehmungDurchfuehrung.ausschlussDerVertrauensperson .nein .nein .nein .nein) = .besteht ∧
     vertrauenspersonZutritt .opfer 3 (AustrianLawLean.StPO.ZeugenvernehmungDurchfuehrung.ausschlussDerVertrauensperson .ja .nein .nein .nein) = .nichtGeregelt ∧
     vertrauenspersonZutritt .privatbeteiligter 3 (AustrianLawLean.StPO.ZeugenvernehmungDurchfuehrung.ausschlussDerVertrauensperson .offen .nein .nein .nein) = .offen ∧
-    vertrauenspersonZutritt .privatanklaeger 2 .nichtGeregelt = .nichtGeregelt ∧ vertrauenspersonZutritt .zeuge 3 .nichtGeregelt = .nichtGeregelt ∧
+    vertrauenspersonZutritt .privatanklaeger 2 .nichtGeregelt = .besteht ∧ vertrauenspersonZutritt .angeklagter 1 .nichtGeregelt = .besteht ∧
+    vertrauenspersonZutritt .angeklagter 4 .nichtGeregelt = .nichtGeregelt ∧ vertrauenspersonZutritt .angeklagter 0 .nichtGeregelt = .nichtGeregelt ∧
+    vertrauenspersonZutritt .opfer 2 .besteht = .nichtGeregelt ∧ vertrauenspersonZutritt .zeuge 3 .nichtGeregelt = .nichtGeregelt ∧
     vertrauenspersonJedenfalls .opfer (AustrianLawLean.StPO.ZeugenvernehmungDurchfuehrung.vertrauenspersonBeizuziehen .nein 13) = .besteht ∧
     vertrauenspersonJedenfalls .opfer (AustrianLawLean.StPO.ZeugenvernehmungDurchfuehrung.vertrauenspersonBeizuziehen .nein 14) = .nichtGeregelt ∧
     vertrauenspersonJedenfalls .angeklagter (AustrianLawLean.StPO.ZeugenvernehmungDurchfuehrung.vertrauenspersonBeizuziehen .offen 20) = .offen ∧
@@ -475,7 +486,7 @@ theorem hv_vertrauensperson_bruecke :
 /-- Beispiele zu § 230a. -/
 theorem hv_geheimhaltung_beispiele :
     veroeffentlichungUntersagt .ja = .besteht ∧ veroeffentlichungUntersagt .nein = .nichtGeregelt ∧ veroeffentlichungUntersagt .offen = .offen ∧
-    veroeffentlichungUntersagt (match oeffentlichkeitAusgeschlossen .generelleMassnahme .ja with | .besteht => Wertung.ja | .offen => Wertung.offen | _ => Wertung.nein) = .besteht ∧
+    veroeffentlichungUntersagt (match oeffentlichkeitAusgeschlossen .faktischeHinderung .ja with | .besteht => Wertung.ja | .offen => Wertung.offen | _ => Wertung.nein) = .besteht ∧
     geheimhaltungAuferlegbar true = .besteht ∧ geheimhaltungAuferlegbar false = .nichtGeregelt ∧
     beschlussZuBeurkunden true = .besteht ∧ beschlussZuBeurkunden false = .nichtGeregelt := by
   decide
