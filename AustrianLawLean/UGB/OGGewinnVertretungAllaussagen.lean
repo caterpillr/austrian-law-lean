@@ -1,0 +1,339 @@
+import AustrianLawLean.UGB.OGGewinnVertretung
+
+/-!
+# Offene Gesellschaft: Allaussagen zu Ergebnisverteilung, Auszahlung, Entnahme und Gesamthand (§§ 120 bis 124 UGB)
+
+Fassung: RIS, geltende Fassung vom 16. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 120 (`NOR40069836`), § 121 (`NOR40165284`), § 122 (`NOR40069838`), § 124 (`NOR40069840`).
+Dieses Modul ändert keine Definition aus `OGGewinnVertretung`; es beweist dazu Aussagen für alle Eingaben, wo dort nur Einzelwerte mit `decide` geprüft sind.
+Zitate (wörtlich, RIS; die vollständigen Zitate stehen im Kopf von `OGGewinnVertretung`):
+* **§ 120:** „Am Schluß jedes Geschäftsjahrs wird auf Grund des Jahresabschlusses oder, wenn nach den Vorschriften des Dritten Buches keine Pflicht zur Rechnungslegung besteht, nach den Ergebnissen einer sonstigen Abrechnung der Gewinn oder der Verlust des Jahres ermittelt und für jeden Gesellschafter sein Anteil daran berechnet.“
+* **§ 121 Abs 1 Satz 2:** „Enthält der Gesellschaftsvertrag eine abweichende Bestimmung nur über den Anteil am Gewinn oder über den Anteil am Verlust, so gilt sie im Zweifel für Gewinn und Verlust.“
+* **§ 121 Abs 3 Satz 2:** „Der diesen Betrag übersteigende Teil des Jahresgewinns wird sodann den Gesellschaftern im Verhältnis ihrer Beteiligung zugewiesen.“
+* **§ 122 Abs 1 Satz 2:** „Der Anspruch kann jedoch nicht geltend gemacht werden, soweit die Auszahlung zum offenbaren Schaden der Gesellschaft gereicht, die Gesellschafter ein anderes beschließen oder der Gesellschafter vereinbarungswidrig seine Einlage nicht geleistet hat.“
+* **§ 122 Abs 2:** „Im Übrigen ist ein Gesellschafter nicht befugt, ohne Einwilligung der anderen Gesellschafter Entnahmen zu tätigen.“
+* **§ 124 Abs 1:** „Soweit im Gesellschaftsvertrag nichts anderes bestimmt ist, kann ein Gesellschafter nicht ohne Zustimmung aller Gesellschafter über seinen Gesellschaftsanteil verfügen.“
+* **§ 124 Abs 3 Satz 2:** „Ausgenommen sind die einem Gesellschafter aus der Geschäftsführung zustehenden Ansprüche, soweit deren Befriedigung vor der Auseinandersetzung verlangt werden kann, sowie die Ansprüche auf einen Gewinnanteil oder auf das, was dem Gesellschafter bei der Auseinandersetzung zukommt.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Keine eigene. Die Rechtssätze zu §§ 124 und 126 stehen im Kopf von `OGGewinnVertretung` (RS0061550 betrifft die Zustimmung des Beitretenden, die der Satz `verfuegung_ja_nur_mit_vertrag` mitführt, aber nicht beweist).
+
+## Spannungen
+
+Keine eigenen. Die Wortlautfragen (Rundung, „im Zweifel“, „angemessen“) stehen im Kopf von `OGGewinnVertretung`; die Rundung ist eine **Lesart** des Modells (je Anteil abgerundet, der Rest bleibt unverteilt), und `anteilsbetraege_rest_lt_laenge` zeigt, wie groß dieser Rest höchstens werden kann.
+
+## Befunde
+
+* **Verteilung verteilt nie mehr als den Betrag (`anteilsbetraege_summe_le`, `verteilung_summe_le`):** Für jeden Betrag und jede Liste von Gewichten ist die Summe der Anteile höchstens der Betrag, und der unverteilte Rest ist kleiner als die Zahl der Gesellschafter (`anteilsbetraege_rest_lt_laenge`, Annahme: die Gewichtssumme ist nicht null). Das gilt im Modell mit Abrunden je Anteil (Annahme 1 von `OGGewinnVertretung`, **Lesart**); der Text nennt die Rundung nicht.
+* **Gleiche Gewichte, gleiche Anteile (`anteilsbetraege_gleiche_gewichte`):** Bei `n` gleichen Gewichten bekommt jeder Gesellschafter `betrag / n` (abgerundet). Im Ergebnis des Modells hat niemand mehr als der andere.
+* **Wann die Verteilung offen ist (`verteilung_offen_gdw`):** Genau dann, wenn der Vertrag nichts bestimmt und nicht alle Gesellschafter in gleichem Ausmaß zur Mitwirkung verpflichtet sind (§ 121 Abs 2, Wertung, nicht berechenbar). Bei jeder vertraglichen Abweichung gibt das Modell immer eine Verteilung.
+* **Zweifelsregel für jede Abrede (`gewichte_nur_gewinn`, `gewichte_nur_verlust`, `gewichte_beide`):** Eine Abrede nur über den Gewinn gilt für den Gewinn immer, für den Verlust im Zweifel (§ 121 Abs 1 Satz 2), und sonst nicht; das Gesetz gilt dann für den Verlust (Lesart des Modells: ohne Abrede gelten die Kapitalanteile). Eine Abrede über beide ist vom Willen unabhängig.
+* **Arbeitsgesellschafter (`arbeitsgesellschafter_summe_le`, `arbeitsgesellschafter_none_gdw`):** Der Betrag für die Arbeitsgesellschafter ist nie größer als der Jahresgewinn, die Summe aus ihm und dem Rest nach Beteiligung nie größer als der Jahresgewinn; ohne bestimmten angemessenen Betrag kein Ergebnis.
+* **Auszahlbarer Betrag (`auszahlbar_le`, `auszahlbar_beschluss`, `auszahlbar_punkt_gdw`, `auszahlbar_monoton`):** Die Spanne ist nie umgekehrt und nie größer als der Gewinnanteil; ein Beschluss der Gesellschafter sperrt alles; sie ist genau dann ein Punkt, wenn der Schaden entschieden ist (`ja` oder `nein`) oder sein Betrag die Auszahlung nicht verkleinert; ein größerer Gewinnanteil lässt den auszahlbaren Betrag nie sinken.
+* **Entnahme (`entnahme_ja_gdw`, `entnahme_nein_gdw`, `entnahme_einwilligung_aendert_ja_nicht`, `entnahme_monoton`):** Ohne Einwilligung genügt der sicher auszahlbare Betrag (Gewinnanspruch); mehr ist nur mit Einwilligung überhaupt möglich, und auch dann nicht mehr als `offen`. Die Einwilligung macht aus einer Entnahme nie ein `ja`, das sie nicht schon ohne sie wäre; je größer die Entnahme, desto schlechter das Ergebnis (`ja` vor `offen` vor `nein`). Annahme: die Spanne ist geordnet (`auszahlbar_le`).
+* **Verfügung über den Anteil (`verfuegung_ja_nur_mit_vertrag`, `verfuegung_nie_ja_ohne_vertrag`):** Ein `ja` gibt es nur, wenn der Vertrag die Verfügung erlaubt; ohne Vertragsabrede höchstens `offen`, bei Übertragung an einen Dritten ohne Zustimmung des Beitretenden `nein` (RS0061550, über den Wortlaut hinaus). Ohne Vertragsabrede und ohne Zustimmung aller nie etwas anderes als `nein`.
+* **Ansprüche aus dem Gesellschaftsverhältnis (`verbotUebertragungPfaendung_gdw`, ausgewiesen):** Das Verbot des Abs 3 Satz 1 gilt genau dann nicht, wenn der Anspruch ein Gewinnanteil, ein Auseinandersetzungsguthaben oder ein vor der Auseinandersetzung verlangbarer Geschäftsführungsanspruch ist.
+
+**Annahmen:** Wie in `OGGewinnVertretung` (Beträge in Cent, Gewichte in Listen, Abrunden). `verteilung_summe_le` gilt für jede Eingabe; die Schranke für den Rest braucht eine Gewichtssumme ungleich null.
+
+## Nicht modelliert
+
+Wie in `OGGewinnVertretung`: das Gerichtsverfahren des Entzugs (§ 127) und die Bemessung des angemessenen Betrags für Arbeitsgesellschafter. Dieses Modul sagt zu §§ 126 und 127 nichts Neues.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: §§ 120 bis 122, 124 UGB (Allaussagen: Verteilung höchstens der Betrag, Rest kleiner als die Zahl der Gesellschafter, Zweifelsregel, auszahlbarer Betrag, Entnahme, Verfügung) | `anteilsbetraege_summe_le`, `anteilsbetraege_rest_lt_laenge`, `verteilung_offen_gdw`, `auszahlbar_le`, `entnahme_ja_gdw`, `verfuegung_nie_ja_ohne_vertrag`
+
+namespace AustrianLawLean.UGB.OGGewinnVertretungAllaussagen
+
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.UGB.OGGewinnVertretung
+open AustrianLawLean.UGB.OGAnmeldungBeteiligung (massgeblich)
+
+/-! ## § 120: Der Anteil am Ergebnis -/
+
+/-- Hilfssatz: Die auf `S` bezogenen abgerundeten Anteile summieren sich, mit `S` multipliziert, auf höchstens `b` mal die Summe der Gewichte. -/
+theorem summe_div_mul_le (l : List Nat) (b S : Nat) :
+    (l.map (fun g => b * g / S)).sum * S ≤ b * l.sum := by
+  induction l with
+  | nil => simp
+  | cons g t ih =>
+    simp only [List.map_cons, List.sum_cons]
+    have h1 : b * g / S * S ≤ b * g := Nat.div_mul_le_self _ _
+    calc (b * g / S + (t.map (fun g => b * g / S)).sum) * S
+        = b * g / S * S + (t.map (fun g => b * g / S)).sum * S := Nat.add_mul _ _ _
+      _ ≤ b * g + b * t.sum := Nat.add_le_add h1 ih
+      _ = b * (g + t.sum) := by rw [Nat.mul_add]
+
+/-- Hilfssatz: Die Anteile und die Reste der Division ergeben zusammen genau `b` mal die Summe der Gewichte. -/
+theorem summe_div_mod (l : List Nat) (b S : Nat) :
+    (l.map (fun g => b * g / S)).sum * S + (l.map (fun g => b * g % S)).sum = b * l.sum := by
+  induction l with
+  | nil => simp
+  | cons g t ih =>
+    simp only [List.map_cons, List.sum_cons]
+    have h := Nat.div_add_mod (b * g) S
+    -- `S * (b * g / S) + b * g % S = b * g`
+    calc (b * g / S + (t.map (fun g => b * g / S)).sum) * S + (b * g % S + (t.map (fun g => b * g % S)).sum)
+        = (S * (b * g / S) + b * g % S) + ((t.map (fun g => b * g / S)).sum * S + (t.map (fun g => b * g % S)).sum) := by
+          rw [Nat.add_mul, Nat.mul_comm (b * g / S) S]; omega
+      _ = b * g + b * t.sum := by rw [h, ih]
+      _ = b * (g + t.sum) := by rw [Nat.mul_add]
+
+/-- Hilfssatz: Jeder Rest einer Division durch `S` ist kleiner als `S`, die Summe von `n` Resten also höchstens `n * (S - 1)`. -/
+theorem summe_mod_le (l : List Nat) (b S : Nat) (hS : 0 < S) :
+    (l.map (fun g => b * g % S)).sum ≤ l.length * (S - 1) := by
+  induction l with
+  | nil => simp
+  | cons g t ih =>
+    simp only [List.map_cons, List.sum_cons, List.length_cons]
+    have h1 : b * g % S < S := Nat.mod_lt _ hS
+    have : (t.length + 1) * (S - 1) = t.length * (S - 1) + (S - 1) := by rw [Nat.add_mul, Nat.one_mul]
+    omega
+
+/-- **Satz (§ 120, alle Beträge und Gewichte):** Die Länge der Anteilsliste ist die Zahl der Gewichte (jeder Gesellschafter hat einen Anteil). -/
+theorem anteilsbetraege_length (betrag : Nat) (gewichte : List Nat) :
+    (anteilsbetraege betrag gewichte).length = gewichte.length := by
+  simp [anteilsbetraege]
+
+/-- **Satz (§ 120, alle Beträge und Gewichte; Lesart: Abrunden je Anteil):** Die Anteile ergeben zusammen höchstens den Betrag. Es wird nie mehr verteilt, als da ist. -/
+theorem anteilsbetraege_summe_le (betrag : Nat) (gewichte : List Nat) :
+    (anteilsbetraege betrag gewichte).sum ≤ betrag := by
+  unfold anteilsbetraege
+  by_cases h : gewichte.sum = 0
+  · rw [h]
+    have hs : ∀ l : List Nat, (l.map (fun g => betrag * g / 0)).sum = 0 := by
+      intro l; induction l with
+      | nil => rfl
+      | cons g t ih => simp only [List.map_cons, List.sum_cons]; rw [ih, Nat.div_zero]
+    rw [hs]; exact Nat.zero_le _
+  · have hpos : 0 < gewichte.sum := Nat.pos_of_ne_zero h
+    have h1 := summe_div_mul_le gewichte betrag gewichte.sum
+    exact Nat.le_of_mul_le_mul_right (by simpa [Nat.mul_comm] using h1) hpos
+
+/-- Hilfssatz (reine Arithmetik): Aus `x * S + r = betrag * S`, `x ≤ betrag` und `r ≤ n * (S - 1)` mit `0 < n` und `0 < S` folgt `betrag - x < n`. -/
+theorem rest_arith (betrag x r S n : Nat) (h1 : x * S + r = betrag * S) (hle : x ≤ betrag) (h2 : r ≤ n * (S - 1))
+    (hS : 0 < S) (hn : 0 < n) : betrag - x < n := by
+  obtain ⟨p, hp⟩ : ∃ p, betrag = x + p := ⟨betrag - x, by omega⟩
+  subst hp
+  have h3 : p * S = r := by rw [Nat.add_mul] at h1; omega
+  have h4 : n * (S - 1) < n * S := Nat.mul_lt_mul_of_pos_left (by omega) hn
+  have h5 : p * S < n * S := by omega
+  have : x + p - x = p := by omega
+  rw [this]
+  exact Nat.lt_of_mul_lt_mul_right h5
+
+/-- **Satz (§ 120, Rest; Lesart: Abrunden je Anteil):** Ist die Summe der Gewichte nicht null, so bleibt höchstens ein Rest unverteilt, der kleiner ist als die Zahl der Gesellschafter
+    (höchstens ein Cent je Gesellschafter weniger eins). -/
+theorem anteilsbetraege_rest_lt_laenge (betrag : Nat) (gewichte : List Nat) (hS : 0 < gewichte.sum) :
+    betrag - (anteilsbetraege betrag gewichte).sum < gewichte.length := by
+  have hn : 0 < gewichte.length := by
+    cases gewichte with
+    | nil => simp at hS
+    | cons _ _ => simp
+  exact rest_arith betrag _ _ gewichte.sum gewichte.length
+    (by have := summe_div_mod gewichte betrag gewichte.sum; unfold anteilsbetraege; omega)
+    (anteilsbetraege_summe_le betrag gewichte)
+    (summe_mod_le gewichte betrag gewichte.sum hS) hS hn
+
+/-- **Beispiel zu `anteilsbetraege_summe_le` und `anteilsbetraege_rest_lt_laenge`:** 100 Cent auf drei gleiche Gewichte: 99 verteilt, ein Rest von 1 (kleiner als drei). -/
+example : (anteilsbetraege 100 [1, 1, 1]).sum = 99 ∧ 100 - (anteilsbetraege 100 [1, 1, 1]).sum = 1 ∧ 1 < [1, 1, 1].length := by decide
+
+/-- **Satz (§ 120, gleiche Gewichte):** Bei `n` gleichen, positiven Gewichten bekommt jeder Gesellschafter dasselbe, nämlich `betrag / n` (abgerundet). -/
+theorem anteilsbetraege_gleiche_gewichte (betrag n g : Nat) (hg : 0 < g) :
+    ∀ x ∈ anteilsbetraege betrag (List.replicate n g), x = betrag / n := by
+  intro x hx
+  unfold anteilsbetraege at hx
+  simp only [List.mem_map, List.mem_replicate] at hx
+  obtain ⟨y, ⟨_, hy⟩, rfl⟩ := hx
+  subst hy
+  simp only [List.sum_replicate_nat]
+  exact Nat.mul_div_mul_right betrag n hg
+
+/-- **Beispiel zu `anteilsbetraege_gleiche_gewichte`:** 1000 Cent auf drei gleiche Gewichte: 333 für jeden. -/
+example : anteilsbetraege 1000 (List.replicate 3 7) = [333, 333, 333] := by decide
+
+/-! ## § 121: Verteilung und Zweifelsregel -/
+
+/-- **Satz (§ 121 Abs 1 und 2, alle Eingaben):** Die Verteilung ist genau dann `offen`, wenn der Vertrag keine Abweichung nennt und nicht alle Gesellschafter in gleichem Ausmaß zur Mitwirkung verpflichtet sind.
+    Mit einer vertraglichen Abweichung gibt das Modell immer eine Verteilung (§ 108: der Vertrag geht vor). -/
+theorem verteilung_offen_gdw (gleich : Bool) (a : Abweichung) (k : List Nat) (n f : Bool) (betrag : Nat) :
+    verteilung gleich a k n f betrag = .offen ↔ (a = .keine ∧ gleich = false) := by
+  cases a <;> cases gleich <;> simp [verteilung]
+
+/-- **Beispiel zu `verteilung_offen_gdw`:** Ohne Abrede und bei ungleicher Mitwirkung offen, mit Abrede nicht. -/
+example : verteilung false .keine [60, 40] false true 1000 = .offen ∧
+    verteilung false (.beide [1, 1] [1, 3]) [60, 40] false true 1000 ≠ .offen := by decide
+
+/-- **Satz (§ 121, alle Eingaben):** Was die Verteilung zuweist, ergibt zusammen höchstens den Betrag. -/
+theorem verteilung_summe_le (gleich : Bool) (a : Abweichung) (k : List Nat) (n f : Bool) (betrag : Nat) (xs : List Nat)
+    (h : verteilung gleich a k n f betrag = .zugewiesen xs) : xs.sum ≤ betrag := by
+  unfold verteilung at h
+  cases a <;> simp only [] at h
+  · split at h
+    · injection h with h; subst h; exact anteilsbetraege_summe_le _ _
+    · cases h
+  all_goals (injection h with h; subst h; exact anteilsbetraege_summe_le _ _)
+
+/-- **Beispiel zu `verteilung_summe_le`:** Verteilung von 1000 Cent auf 60 : 40 : 33 ergibt weniger als 1000 (ein Rest bleibt). -/
+example : ∃ xs, verteilung true .keine [60, 40, 33] false true 1000 = .zugewiesen xs ∧ xs.sum < 1000 := by
+  exact ⟨[451, 300, 248], by decide, by decide⟩
+
+/-- **Satz (§ 121 Abs 1 Satz 2, für jede Abrede nur über den Gewinn):** Für den Gewinn gilt die Abrede immer; für den Verlust gilt sie im Zweifel,
+    steht aber fest, dass sie nur für den Gewinn gewollt ist, gelten für den Verlust die Kapitalanteile (Lesart: ohne Abrede nach § 121 Abs 1 Satz 1). -/
+theorem gewichte_nur_gewinn (g k : List Nat) (n : Bool) :
+    gewichte (.nurGewinn g) k n true = g ∧ gewichte (.nurGewinn g) k n false = (if n then k else g) := by
+  cases n <;> simp [gewichte]
+
+/-- **Satz (§ 121 Abs 1 Satz 2, spiegelbildlich, für jede Abrede nur über den Verlust).** -/
+theorem gewichte_nur_verlust (v k : List Nat) (n : Bool) :
+    gewichte (.nurVerlust v) k n false = v ∧ gewichte (.nurVerlust v) k n true = (if n then k else v) := by
+  cases n <;> simp [gewichte]
+
+/-- **Satz (§ 121 Abs 1 Satz 1, Abrede über beide):** Das Gewicht richtet sich nur danach, ob Gewinn oder Verlust verteilt wird, nie nach dem vermuteten Willen. -/
+theorem gewichte_beide (g v k : List Nat) (n n' f : Bool) :
+    gewichte (.beide g v) k n f = gewichte (.beide g v) k n' f := by
+  cases f <;> simp [gewichte]
+
+/-- **Beispiel zu `gewichte_nur_gewinn`:** Abrede 1 : 1 nur über den Gewinn; im Zweifel gilt sie auch für den Verlust, bei feststehendem Willen nicht. -/
+example : gewichte (.nurGewinn [1, 1]) [60, 40] false false = [1, 1] ∧ gewichte (.nurGewinn [1, 1]) [60, 40] true false = [60, 40] := by decide
+
+/-- **Satz (§ 121 Abs 3, alle Eingaben):** Ist der angemessene Betrag bestimmt, so ist der Betrag der Arbeitsgesellschafter höchstens der Jahresgewinn, und der Betrag samt dem Rest nach Beteiligung
+    übersteigt ihn nicht; ist er nicht bestimmt, gibt es kein Ergebnis (die Wertung ist keine Zahl). -/
+theorem arbeitsgesellschafter_summe_le (j : Nat) (b : Nat) (beteiligung : List Nat) (a : Nat) (xs : List Nat)
+    (h : arbeitsgesellschafterZuweisung j (some b) beteiligung = some (a, xs)) : a ≤ j ∧ a + xs.sum ≤ j := by
+  unfold arbeitsgesellschafterZuweisung at h
+  injection h with h
+  injection h with h1 h2
+  subst h1; subst h2
+  have := anteilsbetraege_summe_le (j - min b j) beteiligung
+  constructor <;> omega
+
+/-- **Satz (§ 121 Abs 3 Satz 1):** Ohne bestimmten angemessenen Betrag gibt es kein Ergebnis, mit ihm immer eines. -/
+theorem arbeitsgesellschafter_none_gdw (j : Nat) (b : Option Nat) (beteiligung : List Nat) :
+    arbeitsgesellschafterZuweisung j b beteiligung = none ↔ b = none := by
+  cases b <;> simp [arbeitsgesellschafterZuweisung]
+
+/-- **Beispiel zu `arbeitsgesellschafter_summe_le`:** Der angemessene Betrag 1500 übersteigt den Jahresgewinn 1000; die Zuweisung bleibt bei 1000. -/
+example : arbeitsgesellschafterZuweisung 1000 (some 1500) [1, 1] = some (1000, [0, 0]) := by decide
+
+/-! ## § 122: Auszahlung und Entnahme -/
+
+/-- **Satz (§ 122 Abs 1, alle Eingaben):** Die Spanne des auszahlbaren Betrags ist geordnet und höchstens der Gewinnanteil. -/
+theorem auszahlbar_le (g : Nat) (s : Sperre) : (auszahlbar g s).1 ≤ (auszahlbar g s).2 ∧ (auszahlbar g s).2 ≤ g := by
+  unfold auszahlbar
+  rcases s with ⟨w, b, r, sch⟩
+  by_cases hb : b = true
+  · simp [hb]
+  · simp only [hb]
+    cases w <;> simp <;> omega
+
+/-- **Satz (§ 122 Abs 1 Satz 2, Beschluss):** Haben die Gesellschafter ein anderes beschlossen, ist nichts auszahlbar, gleich was sonst vorliegt. -/
+theorem auszahlbar_beschluss (g : Nat) (w : Wertung) (r sch : Nat) : auszahlbar g ⟨w, true, r, sch⟩ = (0, 0) := by
+  simp [auszahlbar]
+
+/-- **Satz (§ 122 Abs 1 Satz 2, Spanne):** Die Spanne ist genau dann ein Punkt, wenn der Schaden entschieden ist (`ja` oder `nein`) oder sein Betrag die Auszahlung nicht verkleinert. -/
+theorem auszahlbar_punkt_gdw (g : Nat) (s : Sperre) (hb : s.anderesBeschlossen = false) :
+    (auszahlbar g s).1 = (auszahlbar g s).2 ↔
+      (s.offenbarerSchaden ≠ .offen ∨ g - min g s.einlageRueckstand - min (g - min g s.einlageRueckstand) s.schadensbetrag = g - min g s.einlageRueckstand) := by
+  rcases s with ⟨w, b, r, sch⟩
+  simp only at hb
+  subst hb
+  cases w <;> simp [auszahlbar]
+
+/-- **Satz (§ 122 Abs 1, Monotonie):** Ein größerer Gewinnanteil lässt den auszahlbaren Betrag in keinem Ende der Spanne sinken. -/
+theorem auszahlbar_monoton (g g' : Nat) (s : Sperre) (h : g ≤ g') :
+    (auszahlbar g s).1 ≤ (auszahlbar g' s).1 ∧ (auszahlbar g s).2 ≤ (auszahlbar g' s).2 := by
+  unfold auszahlbar
+  rcases s with ⟨w, b, r, sch⟩
+  by_cases hb : b = true
+  · simp [hb]
+  · simp only [hb]
+    cases w <;> simp <;> omega
+
+/-- **Beispiel zu `auszahlbar_le` und `auszahlbar_monoton`:** Bei offenem Schaden von 400 Cent ist von 1000 zwischen 600 und 1000 auszahlbar, von 1200 zwischen 800 und 1200. -/
+example : auszahlbar 1000 ⟨.offen, false, 0, 400⟩ = (600, 1000) ∧ auszahlbar 1200 ⟨.offen, false, 0, 400⟩ = (800, 1200) := by decide
+
+/-- **Satz (§ 122 Abs 2, Lesart: Entnahmen bis zum sicher auszahlbaren Betrag sind der Gewinnanspruch):** Die Entnahme ist genau dann zulässig, wenn der Betrag im sicher auszahlbaren Bereich liegt. -/
+theorem entnahme_ja_gdw (b : Nat) (a : Nat × Nat) (e : Bool) :
+    entnahmeZulaessig b a e = .ja ↔ b ≤ a.1 := by
+  unfold entnahmeZulaessig
+  by_cases h1 : b ≤ a.1
+  · simp [h1]
+  · by_cases h2 : (e = true ∨ b ≤ a.2) <;> simp [h1, h2]
+
+/-- **Satz (§ 122 Abs 2, „nicht befugt“):** Die Entnahme ist genau dann unzulässig, wenn sie über dem sicher auszahlbaren Bereich liegt, die anderen nicht eingewilligt haben und sie
+    auch im offenen Bereich nicht Platz hat. -/
+theorem entnahme_nein_gdw (b : Nat) (a : Nat × Nat) (e : Bool) :
+    entnahmeZulaessig b a e = .nein ↔ (a.1 < b ∧ e = false ∧ a.2 < b) := by
+  unfold entnahmeZulaessig
+  cases e <;> by_cases h1 : b ≤ a.1 <;> by_cases h2 : b ≤ a.2 <;> simp [h1, h2] <;> omega
+
+/-- **Satz (§ 122 Abs 2, „im Übrigen“):** Die Einwilligung der anderen macht aus einer Entnahme nie ein `ja`, das sie nicht schon ohne sie wäre; sie kann nur ein `nein` zu einem `offen` machen. -/
+theorem entnahme_einwilligung_aendert_ja_nicht (b : Nat) (a : Nat × Nat) :
+    (entnahmeZulaessig b a true = .ja ↔ entnahmeZulaessig b a false = .ja) ∧ entnahmeZulaessig b a true ≠ .nein := by
+  refine ⟨by rw [entnahme_ja_gdw, entnahme_ja_gdw], ?_⟩
+  unfold entnahmeZulaessig; split <;> simp
+
+/-- **Satz (§ 122 Abs 2, Monotonie):** Wer mehr entnehmen will, bekommt nie ein besseres Ergebnis: Ist die größere Entnahme zulässig, ist es auch die kleinere; ist die kleinere unzulässig, ist es auch die größere. -/
+theorem entnahme_monoton (b b' : Nat) (a : Nat × Nat) (e : Bool) (h : b ≤ b') :
+    (entnahmeZulaessig b' a e = .ja → entnahmeZulaessig b a e = .ja) ∧
+    (entnahmeZulaessig b a e = .nein → entnahmeZulaessig b' a e = .nein) := by
+  constructor
+  · intro h1
+    rw [entnahme_ja_gdw] at h1 ⊢
+    omega
+  · intro h1
+    rw [entnahme_nein_gdw] at h1 ⊢
+    obtain ⟨x, y, z⟩ := h1
+    exact ⟨by omega, y, by omega⟩
+
+/-- **Beispiel zu `entnahme_ja_gdw` und `entnahme_nein_gdw`:** Bei der Spanne (0, 1000) ist jede Entnahme offen oder unzulässig, nie sicher zulässig; über 1000 ohne Einwilligung unzulässig, mit ihr offen. -/
+example : entnahmeZulaessig 1 (0, 1000) false = .offen ∧ entnahmeZulaessig 1001 (0, 1000) false = .nein ∧ entnahmeZulaessig 1001 (0, 1000) true = .offen := by decide
+
+/-- **Satz (§ 122, Zusammenspiel mit `auszahlbar`):** Wer mehr entnehmen will als der Gewinnanteil, bekommt nie ein `ja`: Auch der günstigste Sperrfall lässt keine sichere Entnahme über dem Gewinnanteil zu. -/
+theorem entnahme_ueber_gewinnanteil_nie_ja (g : Nat) (s : Sperre) (b : Nat) (e : Bool) (h : g < b) :
+    entnahmeZulaessig b (auszahlbar g s) e ≠ .ja := by
+  intro hja
+  rw [entnahme_ja_gdw] at hja
+  have := auszahlbar_le g s
+  omega
+
+/-- **Beispiel zu `entnahme_ueber_gewinnanteil_nie_ja`:** Bei 1000 Cent Gewinnanteil ist die Entnahme von 1001 Cent ohne Sperre nicht zulässig. -/
+example : entnahmeZulaessig 1001 (auszahlbar 1000 ⟨.nein, false, 0, 0⟩) false = .nein := by decide
+
+/-! ## § 124: Gesamthandbindung -/
+
+/-- **Satz (§ 124 Abs 1, alle Eingaben):** Ein `ja` gibt es nur, wenn der Gesellschaftsvertrag die Verfügung ausdrücklich erlaubt. -/
+theorem verfuegung_ja_nur_mit_vertrag (v : Option Bool) (z d b : Bool)
+    (h : verfuegungUeberAnteilZulaessig v z d b = .ja) : v = some true := by
+  unfold verfuegungUeberAnteilZulaessig massgeblich at h
+  cases v with
+  | none => simp [Option.getD] at h; split at h <;> simp_all
+  | some x => cases x <;> simp_all [Option.getD]
+
+/-- **Satz (§ 124 Abs 1, Lesart ‚Zustimmung ist notwendig, nicht hinreichend‘):** Ohne Abrede im Vertrag ist das Ergebnis nie `ja`; ohne Zustimmung aller `nein`; bei Übertragung an einen Dritten ohne
+    Zustimmung des Beitretenden ebenfalls `nein` (RS0061550, über den Wortlaut hinaus). -/
+theorem verfuegung_nie_ja_ohne_vertrag (z d b : Bool) :
+    verfuegungUeberAnteilZulaessig none z d b ≠ .ja ∧
+    (z = false → verfuegungUeberAnteilZulaessig none z d b = .nein) ∧
+    (d = true → b = false → verfuegungUeberAnteilZulaessig none z d b = .nein) := by
+  cases z <;> cases d <;> cases b <;> simp [verfuegungUeberAnteilZulaessig, massgeblich]
+
+/-- **Beispiel zu `verfuegung_nie_ja_ohne_vertrag`:** Alle stimmen zu, an einen Dritten, der Beitretende nicht: `nein`; mit seiner Zustimmung `offen`. -/
+example : verfuegungUeberAnteilZulaessig none true true false = .nein ∧ verfuegungUeberAnteilZulaessig none true true true = .offen := by decide
+
+/-- **Satz (§ 124 Abs 3 Satz 1 und 2, ausgewiesen: entfaltet die Definition):** Das Verbot der Übertragung und Pfändung gilt genau dann nicht, wenn der Anspruch ein Gewinnanteil, ein Auseinandersetzungsguthaben oder
+    ein vor der Auseinandersetzung verlangbarer Geschäftsführungsanspruch ist; die Ausnahmen des Satzes 2 sind also abschließend. -/
+theorem verbotUebertragungPfaendung_gdw (a : Anspruchsart) (v : Bool) :
+    verbotUebertragungPfaendung a v = false ↔
+      (a = .gewinnanteil ∨ a = .auseinandersetzungsguthaben ∨ (a = .geschaeftsfuehrung ∧ v = true)) := by
+  cases a <;> cases v <;> simp [verbotUebertragungPfaendung]
+
+/-- **Beispiel zu `verbotUebertragungPfaendung_gdw`:** Ein sonstiger Anspruch bleibt gesperrt, auch wenn er vor der Auseinandersetzung verlangbar wäre; der Gewinnanteil nicht. -/
+example : verbotUebertragungPfaendung .sonstiger true = true ∧ verbotUebertragungPfaendung .gewinnanteil false = false := by decide
+
+end AustrianLawLean.UGB.OGGewinnVertretungAllaussagen
