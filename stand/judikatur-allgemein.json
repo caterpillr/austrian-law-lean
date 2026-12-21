@@ -1398,6 +1398,71 @@
         "AustrianLawLean/KtnStrG/Bauabstand.lean"
       ],
       "notiz": "RIS-Kürzel LStG Krnt 2017; zu §§ 7, 47 bis 49 am 17. 12. 2026 0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "Anti-GesichtsverhüllungsG §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AGesVG/Verhuellungsverbot.lean"
+      ],
+      "notiz": "RIS-Kürzel Anti-GesichtsverhüllungsG (AGesVG, Gesetzesnummer 20009892); am 21. 12. 2026 abgefragt (Rechtssätze, `tools/rechtsprechung.py norm`); unter dem Kürzel AGesVG findet das RIS nichts"
+    },
+    {
+      "gesichtet": [],
+      "norm": "Anti-GesichtsverhüllungsG §1",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/AGesVG/Verhuellungsverbot.lean"
+      ],
+      "notiz": "RIS-Kürzel Anti-GesichtsverhüllungsG (AGesVG, Gesetzesnummer 20009892); am 21. 12. 2026 abgefragt (Rechtssätze, `tools/rechtsprechung.py norm`); unter dem Kürzel AGesVG findet das RIS nichts"
+    },
+    {
+      "gesichtet": [],
+      "norm": "Anti-GesichtsverhüllungsG §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AGesVG/Verhuellungsverbot.lean",
+        "AustrianLawLean/AGesVG/Strafe.lean"
+      ],
+      "notiz": "RIS-Kürzel Anti-GesichtsverhüllungsG (AGesVG, Gesetzesnummer 20009892); am 21. 12. 2026 abgefragt (Rechtssätze, `tools/rechtsprechung.py norm`); unter dem Kürzel AGesVG findet das RIS nichts"
+    },
+    {
+      "gesichtet": [],
+      "norm": "Anti-GesichtsverhüllungsG §2",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/AGesVG/Verhuellungsverbot.lean",
+        "AustrianLawLean/AGesVG/Strafe.lean"
+      ],
+      "notiz": "RIS-Kürzel Anti-GesichtsverhüllungsG (AGesVG, Gesetzesnummer 20009892); am 21. 12. 2026 abgefragt (Rechtssätze, `tools/rechtsprechung.py norm`); unter dem Kürzel AGesVG findet das RIS nichts"
+    },
+    {
+      "gesichtet": [],
+      "norm": "Anti-GesichtsverhüllungsG §3",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/AGesVG/Vollziehung.lean"
+      ],
+      "notiz": "RIS-Kürzel Anti-GesichtsverhüllungsG (AGesVG, Gesetzesnummer 20009892); am 21. 12. 2026 abgefragt (Rechtssätze, `tools/rechtsprechung.py norm`); unter dem Kürzel AGesVG findet das RIS nichts"
+    },
+    {
+      "gesichtet": [],
+      "norm": "Anti-GesichtsverhüllungsG §4",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/AGesVG/Vollziehung.lean"
+      ],
+      "notiz": "RIS-Kürzel Anti-GesichtsverhüllungsG (AGesVG, Gesetzesnummer 20009892); am 21. 12. 2026 abgefragt (Rechtssätze, `tools/rechtsprechung.py norm`); unter dem Kürzel AGesVG findet das RIS nichts"
+    },
+    {
+      "gesichtet": [],
+      "norm": "Anti-GesichtsverhüllungsG §5",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/AGesVG/Vollziehung.lean"
+      ],
+      "notiz": "RIS-Kürzel Anti-GesichtsverhüllungsG (AGesVG, Gesetzesnummer 20009892); am 21. 12. 2026 abgefragt (Rechtssätze, `tools/rechtsprechung.py norm`); unter dem Kürzel AGesVG findet das RIS nichts"
     }
   ]
 }
