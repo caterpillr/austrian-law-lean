@@ -113,6 +113,8 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 332 (12 T
 * `ende332`, `≤` statt `<`: bei gleicher Tageszahl sind beide Enden derselbe Tag.
 * Tausch der Argumente von `Zustaendigkeit5b.beide5b` in `verwertung333` und `aufloesung333` und von `Wertung.und` in `abschluss333`: symmetrisch; in `bestandvertrag333` der Tausch der beiden Übersendungen im Aufruf von `abschluss333`, das in ihnen symmetrisch ist.
 
+Nach der Ergänzung des Gegenstands (`Vermoegensrecht326.vorbehalt341`) und der Beschränkung von `bestandvertrag333` auf Vermietung und Verpachtung Nachlauf (`-j 2`) nur über `verwertungNach333`, `verwertung333`, `bestandvertrag333` und `art334`: 27 Mutanten, 11 gültig, 9 getötet, 2 überlebt, 16 ungültig; die zwei sind die genannten Vertauschungen in `verwertung333` und `bestandvertrag333`.
+
 Ohne gültigen Mutanten des Werkzeugs: `zwangsverwaltung332`, `sinngemaess332`, `ablauf332`, `beendet332`, `uebersendung333`, `versteigerung334`. Handmutanten (Kopien unter `~/scratch/eo/tmp-A18/hm`): `zwangsverwaltung332` mit ‚nicht geregelt‘ für Jagd und Fischerei, `sinngemaess332` mit notwendiger Bedingung, `ablauf332` mit Verschiebung nach § 126 ZPO, `beendet332` mit ‚besteht‘ ohne Befristung, `uebersendung333` mit ‚nicht geregelt‘ für den Verpflichteten, `versteigerung334` mit `folgeWenn`: alle sechs getötet.
 
 ## Nicht modelliert
@@ -341,12 +343,13 @@ def uebersandt333 (k : Fristkalender) (abschluss : KalenderTag) (uebersendung : 
 def abschluss333 (k : Fristkalender) (abschluss : KalenderTag) (anGlaeubiger anVerpflichteten : Option KalenderTag) : Ausgang :=
   notwendigeBedingung (Wertung.und (uebersandt333 k abschluss anGlaeubiger) (uebersandt333 k abschluss anVerpflichteten))
 
-/-- **§ 333 Abs 1 und 2 zusammen:** Kann das Vermögensrecht am Tag des Abschlusses vermietet oder verpachtet werden? Die Befugnis nach Abs 1 (`verwertung333`), außer Abs 2 schließt den Abschluss an diesem Tag aus (`abschluss333`: dann `ausgeschlossen`; offen: `offen`, wenn die Befugnis nicht schon fehlt).
+/-- **§ 333 Abs 1 und 2 zusammen:** Kann das Vermögensrecht am Tag des Abschlusses auf diese Art verwertet werden? Nur Vermietung und Verpachtung sind Bestandverträge; für jede andere Art verlangt Abs 2 keine Übersendung, es bleibt bei `verwertung333`. Sonst die Befugnis nach Abs 1 (`verwertung333`), außer Abs 2 schließt den Abschluss an diesem Tag aus (`abschluss333`: dann `ausgeschlossen`; offen: `offen`, wenn die Befugnis nicht schon fehlt).
     * @key p333/abs1
     * @key p333/abs2 -/
 def bestandvertrag333 (k : Fristkalender) (a : Verwertungsart331) (g : Gegenstand331) (hoeher : Wertung) (abschluss : KalenderTag)
     (anGlaeubiger anVerpflichteten : Option KalenderTag) : Ausgang :=
-  match abschluss333 k abschluss anGlaeubiger anVerpflichteten with
+  if !(a == .vermietung || a == .verpachtung) then verwertung333 a g hoeher
+  else match abschluss333 k abschluss anGlaeubiger anVerpflichteten with
   | .ausgeschlossen => .ausgeschlossen
   | .offen => if verwertung333 a g hoeher = .ausgeschlossen then .ausgeschlossen else .offen
   | _ => verwertung333 a g hoeher
@@ -494,7 +497,7 @@ theorem uebersandt333_feiertag :
     uebersandtNach333 .abstand argKalender (kt 2026 12 21) (some (kt 2026 12 7)) = .ja ∧
     uebersandtNach333 .volleTage argKalender (kt 2026 12 22) (some (kt 2026 12 8)) = .nein := by decide +kernel
 
-/-- **§ 333 Abs 1 und 2 (Gläubiger und Verpflichteter entscheiden):** Höherer Erlös, Abschluss am 22. 12. 2026. Beide am 1. 12. übersandt: Vermietung zulässig. Dem Verpflichteten erst am 9. 12.: `ausgeschlossen`, ebenso, wenn nur der Gläubiger zu spät war oder einer gar nichts bekam; am 8. 12. (offener Rahmen) `offen`. Kein höherer Erlös und rechtzeitig: `offen` (Lesarten); kein höherer Erlös und zu spät: `ausgeschlossen`. Einem anderen ist nicht zu übersenden. -/
+/-- **§ 333 Abs 1 und 2 (Gläubiger und Verpflichteter entscheiden):** Höherer Erlös, Abschluss am 22. 12. 2026. Beide am 1. 12. übersandt: Vermietung zulässig. Dem Verpflichteten erst am 9. 12.: `ausgeschlossen`, ebenso, wenn nur der Gläubiger zu spät war oder einer gar nichts bekam; am 8. 12. (offener Rahmen) `offen`. Kein höherer Erlös und rechtzeitig: `offen` (Lesarten); kein höherer Erlös und zu spät: `ausgeschlossen`. Verkauf und Zwangsverwaltung sind keine Bestandverträge: ohne Übersendung `besteht`. Vermietung eines Unternehmens: ‚nicht geregelt‘ (§ 341 Abs 1 entscheidet). Einem anderen ist nicht zu übersenden. -/
 theorem bestandvertrag333_beispiele :
     bestandvertrag333 argKalender .vermietung .sonstiges .ja (kt 2026 12 22) (some (kt 2026 12 1)) (some (kt 2026 12 1)) = .besteht ∧
     bestandvertrag333 argKalender .vermietung .sonstiges .ja (kt 2026 12 22) (some (kt 2026 12 1)) (some (kt 2026 12 9)) = .ausgeschlossen ∧
@@ -505,6 +508,9 @@ theorem bestandvertrag333_beispiele :
     bestandvertrag333 argKalender .vermietung .sonstiges .nein (kt 2026 12 22) (some (kt 2026 12 1)) (some (kt 2026 12 8)) = .offen ∧
     bestandvertrag333 argKalender .anZahlungsStatt .sonstiges .ja (kt 2026 12 22) (some (kt 2026 12 1)) (some (kt 2026 12 8)) = .offen ∧
     bestandvertrag333 argKalender .vermietung .sonstiges .nein (kt 2026 12 22) (some (kt 2026 12 1)) none = .ausgeschlossen ∧
+    bestandvertrag333 argKalender .verkauf .sonstiges .nein (kt 2026 12 22) none none = .besteht ∧
+    bestandvertrag333 argKalender .zwangsverwaltung .unternehmen .ja (kt 2026 12 22) none (some (kt 2026 12 8)) = .besteht ∧
+    bestandvertrag333 argKalender .vermietung .unternehmen .ja (kt 2026 12 22) (some (kt 2026 12 1)) (some (kt 2026 12 1)) = .nichtGeregelt ∧
     abschluss333 argKalender (kt 2026 12 22) (some (kt 2026 12 1)) (some (kt 2026 12 1)) = .nichtGeregelt ∧
     uebersendung333 .glaeubiger = .besteht ∧ uebersendung333 .verpflichteter = .besteht ∧
     uebersendung333 .sonstiger = .nichtGeregelt := by decide +kernel

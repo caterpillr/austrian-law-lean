@@ -177,6 +177,8 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 326 (9 Tr
 * `zustaendig330`: Verneinung des Antrags in `LesartVerweis329.ganz`; die andere Lesart gibt ‚nicht geregelt‘, beide zusammen also offen, gleich ob der Antrag gestellt ist.
 * `haftung328`, `kosten328`: `Teil328.verstaendigung` statt `Teil328.folgen`; `verweis328` gibt für beide ‚besteht‘.
 
+Nach der Ergänzung des Gegenstands Nachlauf (`-j 2`) nur über `vorbehalt341` und `art331`: 11 Mutanten, 10 gültig, 9 getötet, 1 überlebt (die genannte Vertauschung in `art331`), 1 ungültig.
+
 Ohne gültigen Mutanten des Werkzeugs: `uebertragbarkeit326`, `unternehmen326`, `gepfaendet328`, `verweis328`, `artNach331`. Handmutanten (Kopien unter `~/scratch/eo/tmp-A18/hm`): `uebertragbarkeit326` mit zweimal der Wortlautsicht, `unternehmen326` mit `folgeWenn` statt `ausschlussWenn`, `gepfaendet328` mit ‚nein‘ beim verbücherten Recht und mit offen ohne Dritten, `verweis328` mit ‚besteht‘ für die Auftragspflicht, `artNach331` mit ‚nicht geregelt‘ für die Rechtsprechung zur Überlassung an Zahlungs statt und mit ‚besteht‘ für sonstige Arten: alle sieben getötet.
 
 ## Nicht modelliert

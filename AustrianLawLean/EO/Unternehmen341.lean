@@ -109,6 +109,8 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung: Die gelesenen Rechtssätze 
 * `bekanntmachung342`, Versteigerungsedikt oder Verfügung auf wahr (zwei Mutanten): `Ediktsdatei71.bekanntmachung71` braucht für andere Wege beides, für die Ediktsdatei keines von beiden.
 * `befugnis343`, Zustimmung verneint im Aufruf der Lesart `Lesart343.nur343`, und `vollzug345`, Eingaben verneint im Aufruf der Lesart `Lesart345.rekursausschluss` (zwei Mutanten): diese Lesarten lesen die Eingabe nicht.
 
+Nach der Ergänzung des Gegenstands in `Vermoegensrecht326.art331` Nachlauf (`-j 2`) nur über `verwertung341` und `art341`: 7 Mutanten, 3 gültig, 3 getötet, 4 ungültig.
+
 `angabe342` hat keinen gültigen Werkzeug-Mutanten, `rekurs345_wie294` keinen brechenden. Zwei Handmutanten (Kopien unter `~/scratch/eo/tmp-B18/`): das Exekutionsmittel in `angabe342` auf ‚nicht geregelt‘ bricht `bekanntmachung342_beispiele`; Z 1 in `unanfechtbarNach345` auf das Zahlungsverbot bricht `rekurs345_wie294` und `rekurs345_beispiele`.
 
 ## Nicht modelliert
