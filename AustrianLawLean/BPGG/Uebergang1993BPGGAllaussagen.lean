@@ -12,7 +12,7 @@ allgemein; hier stehen Aussagen **für alle Tage, Verfahrensstände und Beträge
 
 * **Verfahrensstand am Stichtag für jeden Abschlusstag** (§ 43 Abs 1 Satz 1, Abs 2 Satz 1): `verfahrensstand_abgeschlossen_gdw`, `verfahrensstand_am_stichtag_gdw` und
   `verfahrensstand_nichtabgeschlossen_gdw` ordnen jeden Abschlusstag genau einem der drei Stände zu; ohne Abschluss ist das Verfahren nie abgeschlossen. Alle drei sind
-  **ausgewiesen** (sie schreiben die Fallunterscheidung von `verfahrensstand` um); Schlüsselsatz ist `bisherige_bestimmungen_gdw`.
+  **ausgewiesen** (sie schreiben die Fallunterscheidung von `verfahrensstand` um); Schlüsselsatz ist `stichtag_offen_beide`.
 * **Bisheriges Recht gilt für jeden Zeitpunkt nur vor dem Stichtag** (§ 43 Abs 2 Satz 1): `bisherige_bestimmungen_gdw` (angeordnet genau dann, wenn der Zeitpunkt vor dem
   Stichtag liegt und das Verfahren am Stichtag nicht abgeschlossen war), `bisherige_bestimmungen_ab_stichtag` (ab dem Stichtag nie angeordnet, gleich welcher Stand),
   `bisherige_bestimmungen_offen_gdw` (offen nur bei Rechtskraft am Stichtag selbst und Zeitpunkt davor).
@@ -23,14 +23,15 @@ allgemein; hier stehen Aussagen **für alle Tage, Verfahrensstände und Beträge
 * **Überleitung in die Stufe 2 nur unter allen Voraussetzungen** (§ 38 Abs 1 Satz 1): `ueberleitung_stufe2_gdw` (Rechtsgrundlage nach § 3, Rechtskraft spätestens am
   30. Juni 1993 und Personenkreis bejaht, und dann immer mit Wirkung vom 1. Juli 1993); `ueberleitung_landesrecht_nie` und `ueberleitung_spaet_nie` (Feststehendes schlägt
   Offenes: auch bei offenem Personenkreis ist die Überleitung ausgeschlossen); `ueberleitung_offen_gdw`; `giltAlsZuerkannt_gdw` (Stufe 2 gilt als zuerkannt genau bei erfolgter Überleitung).
-* **Anrechnung nach § 39 Abs 2 für jeden Betrag:** Für Zeiträume bis einschließlich 30. Juni 1993 bleibt das Pflegegeld unverändert (`anrechnung_vor_stichtag`); eine höhere
-  Auszahlung lässt es nie steigen (`nach_anrechnung_antitone`); ohne Auszahlung bleibt es unverändert (`anrechnung_ohne_auszahlung`); es wird genau dann null, wenn die bisherige
+* **Anrechnung nach § 39 Abs 2 für jeden Betrag:** Für Zeiträume bis einschließlich 30. Juni 1993 rechnet das Modell nichts an (`anrechnung_vor_stichtag`; § 39 Abs 2 schweigt dazu, die Null ist die Lesart des Modells); eine höhere
+  Auszahlung lässt es nie steigen (`nach_anrechnung_antitone`); ohne Auszahlung bleibt es unverändert (`anrechnung_ohne_auszahlung`); für Zeiträume nach dem 30. Juni 1993 wird es genau dann null, wenn die bisherige
   Leistung das Pflegegeld erreicht (`nach_anrechnung_null_gdw`). Die Deckelung mit dem Pflegegeld ist eine Lesart der Modelldefinition (Kopf von `BPGG/Uebergang1993BPGG.lean`, Überschuss
   der Anrechnung), keine Aussage des Satzes.
 * **Beginn des höheren Pflegegeldes nach § 40 Abs 1:** Der frühestmögliche Beginn liegt nie vor dem 1. Juli 1993 und nie vor dem Tag, an dem die Voraussetzungen vorliegen
-  (`erhoehung_beginn_nie_frueher`); er ist genau einer der beiden Tage (`spaeter_eq_einer`), `spaeter` ist symmetrisch (`spaeter_comm`). Bei Antrag nach dem 31. Dezember 1993 oder ohne
+  (`erhoehung_beginn_nie_frueher`); er ist genau einer der beiden Tage (`spaeter_eq_einer`), `spaeter` ist symmetrisch (`spaeter_symmetrisch_bpgg`). Bei Antrag nach dem 31. Dezember 1993 oder ohne
   Bezug bestimmt die Norm keinen Beginn (`erhoehung_antrag_zu_spaet`, `erhoehung_ohne_bezug`).
-* **Weitere Stichtagsnormen für jeden Tag:** `rueckersatz_gdw` (§ 41: bisheriges Recht genau für Bezugstage vor dem 1. Juli 1993), `einstellung_gdw` (§ 39 Abs 1),
+* **Hinweis zur Art der Sätze:** Sofern nicht anders vermerkt, entfalten die Sätze zu den §§ 38 bis 42 (`ueberleitung_*`, `giltAlsZuerkannt_gdw`, `abs25_gdw`, `einstellung_gdw`, `anrechnung_*`, `erhoehung_antrag_zu_spaet`, `erhoehung_ohne_bezug`) die Fallunterscheidung der Definition für beliebige Tage und Beträge (**ausgewiesen**); sie sind keine Schlüsselsätze. Tage werden ohne Fristverschiebung verglichen (Stichtage, keine Fristen im Sinn des AVG).
+* **Weitere Stichtagsnormen für jeden Tag:** `rueckersatz_altes_recht_gdw` (§ 41: bisheriges Recht genau für Bezugstage vor dem 1. Juli 1993), `einstellung_gdw` (§ 39 Abs 1),
   `anspruchsuebergang_gdw` (§ 42) und `abs25_gdw` (§ 38 Abs 1 Satz 3: Anträge bis einschließlich 30. Juni 1994).
 * **Antragsfrist:** Wer bis zum Stichtag der Norm antragt, ist in jedem Verfahrensrecht rechtzeitig (`antrag_bis_ende_rechtzeitig`); im ASVG-Zweig ist danach für jeden Kalender
   offen (`asvg_antrag_nach_ende_offen`).
@@ -45,15 +46,15 @@ Keine eigene. Die Sätze sind Aussagen über das Modell (Tage und Beträge), kei
 Alle Befunde gelten für das Modell und seine Annahmen aus `BPGG/Uebergang1993BPGG.lean` (Tage sind Eingaben, Rechtskraft am Stichtag selbst ist eine offene Lesart); sie sagen nichts
 über Fälle außerhalb der Bausteine.
 
-* **Die Rechtskraft am Stichtag selbst bleibt für jeden 1. Juli und jeden Zeitpunkt davor offen** (`stichtag_offen_beide`, `bisherige_bestimmungen_offen_gdw`): Das Modell entscheidet die Lesart
-  ‚am 1. Juli 1993 noch nicht abgeschlossen‘ nicht; das Ergebnis `offen` tritt in keinem anderen Fall auf. Der Unterschied zwischen den Lesarten ist ein
+* **Die Rechtskraft am 1. Juli 1993 selbst lässt für jeden Zeitpunkt davor das materielle Recht offen** (`stichtag_offen_beide`, `bisherige_bestimmungen_offen_gdw`): Das Modell entscheidet die Lesart
+  ‚am 1. Juli 1993 noch nicht abgeschlossen‘ nicht; bei `bisherigeBestimmungen` tritt `offen` in keinem anderen Fall auf (das Verfahrensrecht ist hier für beliebige erste Entscheidung offen, auch für Eingaben, die § 43 Abs 1 Satz 2 anders regeln könnte). Der Unterschied zwischen den Lesarten ist ein
   Satz des Moduls (`rechtskraft_am_stichtag_offen` in `BPGG/Uebergang1993BPGG.lean`: ein Tag später angeordnet, ein Tag früher nicht angeordnet).
 * **Feststehendes schlägt Offenes bei der Überleitung** (`ueberleitung_landesrecht_nie`, `ueberleitung_spaet_nie`): Ist die Leistung ausschließlich landesrechtlich oder erst nach dem 30. Juni 1993
   rechtskräftig zuerkannt, ist die Überleitung ausgeschlossen, auch wenn die Zugehörigkeit zum Personenkreis offen ist. ‚Ausgeschlossen‘ heißt hier: § 38 Abs 1 ordnet nichts an
   (`nichtErfasst`), nicht ‚verneint‘.
-* **Die Anrechnung kann das Pflegegeld nur bis null senken** und lässt es für Zeiträume bis 30. Juni 1993 unberührt (`anrechnung_vor_stichtag`, `nach_anrechnung_antitone`). Annahme: Das
-  Modell deckelt die Anrechnung mit dem Pflegegeld; der Satz selbst nennt keine Obergrenze.
-* **Das höhere Pflegegeld nach § 40 Abs 1 beginnt nie vor dem 1. Juli 1993** (`erhoehung_beginn_nie_frueher`), gleich wann die Voraussetzungen vorlagen. Das Ergebnis ist der frühestmögliche Beginn, kein Anspruch.
+* **Mehr bisherige Leistung bringt nie mehr Pflegegeld** (`nach_anrechnung_antitone`); für Zeiträume bis 30. Juni 1993 rechnet das Modell nichts an (`anrechnung_vor_stichtag`, Lesart). Annahme: Das
+  Modell deckelt die Anrechnung mit dem Pflegegeld; der Satz selbst nennt keine Obergrenze; ein Satz über eine andere Lesart fehlt.
+* **Das höhere Pflegegeld nach § 40 Abs 1 kann frühestens ab dem 1. Juli 1993 beginnen** (`erhoehung_beginn_nie_frueher`), gleich wann die Voraussetzungen vorlagen. Das Ergebnis ist der frühestmögliche Beginn, kein Anspruch.
 
 ## Nicht modelliert
 
@@ -63,7 +64,7 @@ Alle Befunde gelten für das Modell und seine Annahmen aus `BPGG/Uebergang1993BP
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 38 bis 43 BPGG (Allaussagen zu `BPGG/Uebergang1993BPGG.lean`) | `bisherige_bestimmungen_gdw`, `ueberleitung_stufe2_gdw`, `erhoehung_beginn_nie_frueher`
+-- Modultabelle: §§ 38 bis 43 BPGG (Allaussagen zu `BPGG/Uebergang1993BPGG.lean`) | `stichtag_offen_beide`, `nach_anrechnung_antitone`, `erhoehung_beginn_nie_frueher`
 
 namespace AustrianLawLean.BPGG.Uebergang1993BPGGAllaussagen
 
@@ -183,7 +184,7 @@ theorem erfasst_materielles_recht_gdw (ab ee : Option Datum) (h : verfahrensrech
   unfold materiellesRecht1993 bisherigeBestimmungen
   by_cases hz : Datum.lt z beginnNeuesRecht = true <;> simp [hz, hv]
 
-/-- **Rechtskraft am Stichtag selbst macht beide Absätze offen:** Fällt die Rechtskraft auf den 1. Juli 1993, ist das anzuwendende Verfahrensrecht (Abs 1) offen und für jeden Zeitpunkt vor dem
+/-- **Rechtskraft am 1. Juli 1993 macht beide Absätze offen (für beliebige erste Entscheidung, auch eine, die Abs 1 Satz 2 anders ordnen könnte):** Fällt die Rechtskraft auf den 1. Juli 1993, ist das anzuwendende Verfahrensrecht (Abs 1) offen und für jeden Zeitpunkt vor dem
 Stichtag auch das materielle Recht (Abs 2). -/
 theorem stichtag_offen_beide (ee : Option Datum) (z : Datum) (hz : Datum.lt z beginnNeuesRecht = true) :
     verfahrensrecht (some beginnNeuesRecht) ee = .offen ∧ materiellesRecht1993 (some beginnNeuesRecht) z = .offen := by
@@ -268,13 +269,13 @@ theorem abs25_gdw (e : Bool) (antrag : Datum) :
 
 /-! ## § 39 bis § 42 -/
 
-/-- **§ 39 Abs 1 für jeden Tag:** Als eingestellt gilt die bisherige Leistung genau an den Tagen nach dem 30. Juni 1993. -/
+/-- **§ 39 Abs 1 für jeden Tag (Lesart des Moduls: die Leistung besteht am 30. Juni noch):** Als eingestellt gilt die bisherige Leistung genau an den Tagen nach dem 30. Juni 1993. -/
 theorem einstellung_gdw (t : Datum) :
     bisherigeLeistungEingestellt t = .angeordnet ↔ Datum.lt letzterTagAltesRecht t = true := by
   unfold bisherigeLeistungEingestellt
   by_cases h : Datum.lt letzterTagAltesRecht t = true <;> simp [h]
 
-/-- **§ 39 Abs 2, Zeiträume bis 30. Juni 1993:** Das Pflegegeld bleibt unverändert, gleich wie viel ausbezahlt wurde. -/
+/-- **§ 39 Abs 2, Zeiträume bis 30. Juni 1993:** Das Modell rechnet nichts an (der Satz schweigt dazu; Lesart), das Pflegegeld bleibt in der Rechnung also unverändert, gleich wie viel ausbezahlt wurde. -/
 theorem anrechnung_vor_stichtag (t : Datum) (a p : Nat) (h : Datum.lt letzterTagAltesRecht t = false) :
     pflegegeldNachAnrechnung t a p = p := by
   simp [pflegegeldNachAnrechnung, angerechneterBetrag, h]
@@ -303,13 +304,13 @@ example :
     pflegegeldNachAnrechnung ⟨1993, 7, 1⟩ 19999 20000 = 1 ∧ pflegegeldNachAnrechnung ⟨1993, 7, 1⟩ 20000 20000 = 0 := by
   decide
 
-/-- **§ 41 für jeden Bezugstag:** Das bisherige Recht gilt für den Rückersatz genau für Bezugstage vor dem 1. Juli 1993. -/
-theorem rueckersatz_gdw (t : Datum) :
+/-- **§ 41 für jeden Bezugstag (ausgewiesen; für spätere Bezugstage ordnet die Norm nichts an, das ist nicht ‚gilt nicht‘):** Das bisherige Recht gilt für den Rückersatz genau für Bezugstage vor dem 1. Juli 1993. -/
+theorem rueckersatz_altes_recht_gdw (t : Datum) :
     bisherigesRueckersatzrecht t = .angeordnet ↔ Datum.lt t beginnNeuesRecht = true := by
   unfold bisherigesRueckersatzrecht
   by_cases h : Datum.lt t beginnNeuesRecht = true <;> simp [h]
 
-/-- **§ 42 für jeden Tag:** Der Anspruchsübergang bezieht sich auf das Pflegegeld genau dann, wenn der Anspruch zum 30. Juni 1993 übergegangen ist und der Tag nicht vor dem 1. Juli 1993 liegt. -/
+/-- **§ 42 zweiter Halbsatz für jeden Tag (ausgewiesen; sonst keine Aussage der Norm, `none`):** Der Anspruchsübergang bezieht sich auf das Pflegegeld genau dann, wenn der Anspruch zum 30. Juni 1993 übergegangen ist und der Tag nicht vor dem 1. Juli 1993 liegt. -/
 theorem anspruchsuebergang_gdw (u : Bool) (t : Datum) :
     anspruchsuebergangBezieht u t = some .pflegegeld ↔ u = true ∧ Datum.lt t beginnNeuesRecht = false := by
   cases u <;> by_cases h : Datum.lt t beginnNeuesRecht = true <;> simp [anspruchsuebergangBezieht, h]
@@ -340,7 +341,7 @@ private theorem le_spaeter_rechts (a b : Datum) : Datum.le b (spaeter a b) = tru
     omega
 
 /-- **`spaeter` ist symmetrisch** (für beliebige Tage; macht den Überlebenden ‚Argumente vertauscht‘ in `hoeheresPflegegeldAb` gleichwertig). -/
-theorem spaeter_comm (a b : Datum) : spaeter a b = spaeter b a := by
+theorem spaeter_symmetrisch_bpgg (a b : Datum) : spaeter a b = spaeter b a := by
   obtain ⟨ja, ma, ta⟩ := a
   obtain ⟨jb, mb, tb⟩ := b
   unfold spaeter
@@ -354,7 +355,7 @@ theorem spaeter_comm (a b : Datum) : spaeter a b = spaeter b a := by
     simp only [Datum.lt, Bool.or_eq_false_iff, Bool.and_eq_false_iff, decide_eq_false_iff_not, beq_eq_false_iff_ne] at h1 h2
     omega
 
-/-- **§ 40 Abs 1: Der frühestmögliche Beginn liegt nie vor dem 1. Juli 1993 und nie vor dem Tag, an dem die Voraussetzungen vorliegen** (für jeden Antrags- und Voraussetzungstag). -/
+/-- **§ 40 Abs 1: Der frühestmögliche Beginn (‚kann frühestens‘) liegt nie vor dem 1. Juli 1993 und nie vor dem Tag, an dem die Voraussetzungen vorliegen** (für jeden Antrags- und Voraussetzungstag). -/
 theorem erhoehung_beginn_nie_frueher (b : Bool) (antrag v t : Datum) (h : hoeheresPflegegeldAb b antrag v = .ab t) :
     Datum.le beginnNeuesRecht t = true ∧ Datum.le v t = true := by
   unfold hoeheresPflegegeldAb at h
