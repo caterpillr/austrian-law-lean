@@ -82,7 +82,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung: Zu § 338 gibt es keinen Tr
 
 ## Nicht modelliert
 
-* Die Durchsetzung nach § 354 (§ 337 Abs 1 Satz 2) ist nicht modelliert; `durchsetzung337` rechnet nur, ob das Gericht auf Antrag des Verwalters durchsetzen kann.
+* Die Durchsetzung nach § 354 (§ 337 Abs 1 Satz 2) steht in `Handlung353`; `durchsetzung337` rechnet nur, ob das Gericht auf Antrag des Verwalters durchsetzen kann.
 * Was der Schrankfachvertrag bei Verlust des Schlüssels, der Urkunden oder des Losungsworts vorsieht (§ 337 Abs 2 Satz 1), ist Eingabe.
 
 Keine Rechtsauskunft. Siehe README.
@@ -199,7 +199,7 @@ inductive Antrag337 where
   | keiner
   deriving DecidableEq, Repr
 
-/-- **§ 337 Abs 1 Satz 2:** Kann das Gericht die Mitwirkung des Verpflichteten durchsetzen (Befugnis)? Besteht die Pflicht zur Mitwirkung (`mitwirkung337`), ‚auch auf Antrag des Verwalters‘: auf seinen Antrag `besteht`. Das ‚auch‘ schließt andere Wege nicht aus: auf Antrag des Gläubigers oder von Amts wegen sagt Satz 2 nichts. Wie durchgesetzt wird, bestimmt § 354 (nicht modelliert).
+/-- **§ 337 Abs 1 Satz 2:** Kann das Gericht die Mitwirkung des Verpflichteten durchsetzen (Befugnis)? Besteht die Pflicht zur Mitwirkung (`mitwirkung337`), ‚auch auf Antrag des Verwalters‘: auf seinen Antrag `besteht`. Das ‚auch‘ schließt andere Wege nicht aus: auf Antrag des Gläubigers oder von Amts wegen sagt Satz 2 nichts. Wie durchgesetzt wird, bestimmt § 354 (`Handlung353.anhaltung354`).
     * @key p337/abs1/satz2 -/
 def durchsetzung337 (gepfaendet : Bool) (a : Antrag337) : Ausgang :=
   if mitwirkung337 gepfaendet = .besteht && a = .verwalter then .besteht else .nichtGeregelt

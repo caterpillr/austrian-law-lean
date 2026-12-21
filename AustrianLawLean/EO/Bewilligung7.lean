@@ -282,7 +282,7 @@ Nachlauf nach dem Review (`-j 1 --def nachweisErforderlich8 --def zugUmZug8 --de
 
 * @nicht-modelliert p7/abs5/satz2: Anmerkung des RIS zum aufgehobenen Abs 6 (BGBl. I Nr. 86/2021); kein Normtext.
 
-Als Eingabe statt gerechnet: die Exekutionsart nach §§ 350 und 367 (`Exekutionsart8`; diese Paragraphen sind noch nicht modelliert, Paket 19) und ob ein Beweis nach § 10 urkundlich erbracht werden kann (`urteil10`). § 7 Abs 4 rechnet den Titel nach § 1 Z 13 über `Exekutionstitel1.Akt1` (`abs4Titel7`).
+Als Eingabe statt gerechnet: die Exekutionsart nach §§ 350 und 367 (`Exekutionsart8`; die Paragraphen selbst rechnen `Buechereintragung350` und `Willenserklaerung367`) und ob ein Beweis nach § 10 urkundlich erbracht werden kann (`urteil10`). § 7 Abs 4 rechnet den Titel nach § 1 Z 13 über `Exekutionstitel1.Akt1` (`abs4Titel7`).
 
 Nicht abgebildet sind die Verfahren über die Aufhebung der Bestätigung (Zwischenstreit, Bewertung), die Einstellung wegen Überdeckung (§ 41 Abs 2) über die Beschränkung nach § 14 hinaus, die Kosten verbindbarer Anträge und die übrigen als ‚nicht modelliert‘ eingeordneten Rechtssätze.
 

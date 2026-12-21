@@ -19,7 +19,7 @@ Abfragen am 14. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §907a"` (3 Tr
 * **§ 907a, LG Korneuburg RKO0000030** (`ECLI:AT:LG00119:2021:RKO0000030`, 22 R 171/21h, 2021; Gericht erster oder zweiter Instanz, kein Höchstgericht): Der Umstand, dass der Fluggast den Flugpreis im Voraus mittels Kreditkarte gezahlt hat, mache diese Kreditkarte nicht zu einem »vom Gläubiger bekannt gegebenen Bankkonto« im Sinn des § 907a ABGB, sodass eine ohne gesonderte (allenfalls schlüssige) Vereinbarung auf die Kreditkarte vorgenommene Zahlung nicht schuldbefreiend sei. Das Modell führt es über die Eingabe `kontoBekanntgegeben`.
 * **§ 907b, OGH RS0061064** (`ECLI:AT:OGH0002:1990:RS0061064`, 7 Entscheidungen, zuletzt 2021): »Eine geschuldete Fremdwährung ist weder für den Schuldner noch für den Gläubiger durch eine andere Fremdwährung substituierbar. Eine Befugnis, in irgendeiner Währung seiner Wahl zu bezahlen, besteht daher nicht.« Das Modell führt es als `zahlungErlaubt`.
 * **§ 907b, OGH RS0133278** (`ECLI:AT:OGH0002:2020:RS0133278`, 1 Entscheidung, 2020): Die Referenzkurse der EZB seien unverbindliche Richtkurse; ob der von der Bank ermittelte Briefkurs objektiv richtig ist, könne nur im Einzelfall durch Sachverständige geklärt werden. Nicht modelliert; der Kurswert ist Eingabe.
-* Die Rechtssätze **RS0107960** und **RS0010472** zu § 905 Abs 2 nennen eine Gefahrtragungsregel für Geldzahlungen; siehe `ABGB.ErfuellungZeitOrt` (Hinweis zur Zählung).
+* Der Rechtssatz **RS0107960** zu § 905 Abs 2 nennt eine Gefahrtragungsregel für Geldzahlungen; siehe `ABGB.ErfuellungZeitOrt` (Hinweis zur Zählung).
 
 ## Spannungen
 
