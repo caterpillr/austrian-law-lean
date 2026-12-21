@@ -1,0 +1,46 @@
+{
+  "gesetzesnummer": "10007643",
+  "normen": [
+    {
+      "kurz": "GütbefG 1995",
+      "gesetzesnummer": "10007643",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR11007775",
+      "dateien": [
+        "AustrianLawLean/GuetbefG/Gueltigkeitsdauer.lean"
+      ],
+      "notiz": "Kopf (§ 0), nur für die Fassungsangabe"
+    },
+    {
+      "kurz": "GütbefG 1995",
+      "gesetzesnummer": "10007643",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40278984",
+      "dateien": [
+        "AustrianLawLean/GuetbefG/Gueltigkeitsdauer.lean"
+      ]
+    },
+    {
+      "kurz": "GütbefG 1995",
+      "gesetzesnummer": "10007643",
+      "art": "§",
+      "nummer": "7a",
+      "dokumentnummer": "NOR40270527",
+      "dateien": [
+        "AustrianLawLean/GuetbefG/Gueltigkeitsdauer.lean"
+      ]
+    },
+    {
+      "kurz": "GütbefG 1995",
+      "gesetzesnummer": "10007643",
+      "art": "§",
+      "nummer": "7b",
+      "dokumentnummer": "NOR40147544",
+      "dateien": [
+        "AustrianLawLean/GuetbefG/Gueltigkeitsdauer.lean"
+      ]
+    }
+  ]
+}

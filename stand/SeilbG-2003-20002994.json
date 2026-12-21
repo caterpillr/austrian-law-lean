@@ -1,0 +1,79 @@
+{
+  "gesetzesnummer": "20002994",
+  "normen": [
+    {
+      "kurz": "SeilbG 2003",
+      "gesetzesnummer": "20002994",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR30003262",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Konzession.lean"
+      ],
+      "notiz": "Kopf (§ 0) des Gesetzes, nur für die Fassungsangabe"
+    },
+    {
+      "kurz": "SeilbG 2003",
+      "gesetzesnummer": "20002994",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40209219",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Konzession.lean"
+      ],
+      "notiz": "zitiert, nicht modelliert (Regelwert der Konzessionsdauer)"
+    },
+    {
+      "kurz": "SeilbG 2003",
+      "gesetzesnummer": "20002994",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40209220",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Konzession.lean"
+      ],
+      "notiz": "zitiert, nicht modelliert (Erlöschen)"
+    },
+    {
+      "kurz": "SeilbG 2003",
+      "gesetzesnummer": "20002994",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40209221",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Konzession.lean"
+      ]
+    },
+    {
+      "kurz": "SeilbG 2003",
+      "gesetzesnummer": "20002994",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40209291",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Konzession.lean"
+      ]
+    },
+    {
+      "kurz": "SeilbG 2003",
+      "gesetzesnummer": "20002994",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40209233",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Konzession.lean"
+      ],
+      "notiz": "zitiert, nicht modelliert (Baufrist)"
+    },
+    {
+      "kurz": "SeilbG 2003",
+      "gesetzesnummer": "20002994",
+      "art": "§",
+      "nummer": "49a",
+      "dokumentnummer": "NOR40209295",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Konzession.lean"
+      ]
+    }
+  ]
+}
