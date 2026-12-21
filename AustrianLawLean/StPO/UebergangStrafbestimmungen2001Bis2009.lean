@@ -181,7 +181,7 @@ theorem art10_nach_inkraft (inkraft d : Datum) (h : Datum.lt d inkraft = false) 
 
 /-- Beispiele zu Art. 10 mit Inkrafttreten am 1. Oktober 2002 (so die Rechtslage nach RS0118097; der Artikel nennt den Tag nicht): Urteil am
     30. September 2002 besteht: altes Recht; am 1. Oktober 2002: nichts geregelt; aufgehoben durch Nichtigkeitsbeschwerde: Ergebnis des Vergleichs,
-    ohne Vergleich nicht bestimmt; aufgehoben durch Erneuerung des Strafverfahrens (nur in diesem Artikel genannter fünfter Grund). -/
+    ohne Vergleich nicht bestimmt; aufgehoben durch Erneuerung des Strafverfahrens (anders als in Art. 20 StPO genannter fünfter Grund). -/
 theorem art10_beispiele :
     rechtNachArt10 ⟨2002, 10, 1⟩ (some ⟨2002, 9, 30⟩) none none = some .altes ∧
     rechtNachArt10 ⟨2002, 10, 1⟩ (some ⟨2002, 10, 1⟩) none none = none ∧

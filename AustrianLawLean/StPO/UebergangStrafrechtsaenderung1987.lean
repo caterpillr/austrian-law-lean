@@ -5,7 +5,7 @@ import AustrianLawLean.StGB.Uebergang1987
 
 Fassung: RIS, geltende Fassung vom 21. Dezember 2026, CC BY 4.0, StPO (Gesetzesnummer `10002326`): Art. 20 (`NOR12160234`).
 
-Der Artikel enthält die Übergangsregeln eines Änderungsgesetzes von 1987: Urteil erster Instanz vor dem Inkrafttreten (Abs 1), Feststellung beim Wegfall der Unterbringungsvoraussetzungen (Abs 2), bedingte Entlassung (Abs 3), Zuständigkeit bei anhängigen Verfahren (Abs 4), Strafregisterauskunft (Abs 6), Verordnungen (Abs 7) und Verweisungen (Abs 8). Er hat denselben Wortlaut wie Art. 20 StGB (`NOR12160231`), dessen Regeln das Modul `StGB.Uebergang1987` rechnet. Dieses Modul rechnet nichts ein zweites Mal: Die Sätze beweisen für die Stellen der StPO-Fassung, was die Funktionen des StGB-Moduls zu jeder Stelle ergeben, und zwar für alle Tage und Eingaben, nicht nur für Beispiele; wo der Wortlaut eine notwendige Bedingung nennt („nur“, „frühestens“), steht in den Sätzen nur diese Richtung (siehe Spannungen).
+Der Artikel enthält die Übergangsregeln eines Änderungsgesetzes von 1987: Urteil erster Instanz vor dem Inkrafttreten (Abs 1), Feststellung beim Wegfall der Unterbringungsvoraussetzungen (Abs 2), bedingte Entlassung (Abs 3), Zuständigkeit bei anhängigen Verfahren (Abs 4), Strafregisterauskunft (Abs 6), Verordnungen (Abs 7) und Verweisungen (Abs 8). Er hat denselben Wortlaut wie Art. 20 StGB (`NOR12160231`), dessen Regeln das Modul `StGB.Uebergang1987` rechnet. Dieses Modul rechnet nichts ein zweites Mal: Die Sätze beweisen für die Stellen der StPO-Fassung, was die Funktionen des StGB-Moduls zu jeder Stelle ergeben, und zwar für alle Tage und Eingaben; nur Abs 4 Satz 1 ist ein einzelner Fall, und die Aufhebung durch Erneuerung steht in Abs 1 Satz 2 und Abs 4 Satz 3 nur als Beispiel. Wo der Wortlaut eine notwendige Bedingung nennt („nur“, „frühestens“), steht in den Sätzen nur diese Richtung (siehe Spannungen).
 
 Zitate:
 * **Art. 20 StPO (BGBl. Nr. 605/1987):**
@@ -37,7 +37,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt, weil keine Rec
 
 **Wortlautfragen** (nicht als Spannung geführt):
 * Abs 1 Satz 2 nennt die Erneuerung des Strafverfahrens nicht (anders als die gleich lautenden Regeln in Art. 10, 12 und 79). Eine Aufhebung aus diesem Grund fällt nach dem Wortlaut nicht unter den zweiten Satz; das StGB-Modul lässt dann Satz 1 stehen. Das ist eine Lesart, die der Text nahelegt, aber nicht ausdrücklich sagt; der Satz `art20_abs1_satz2` beweist sie als Beispiel für die Erneuerung.
-* Abs 6 sagt „kann nur durch eine neue Verurteilung aufgehoben werden, die entweder … oder …“ und nennt damit eine notwendige Bedingung. Das StGB-Modul liest die beiden Bedingungen zugleich als hinreichend (ist eine erfüllt, ist die Beschränkung aufgehoben); der Text sagt das nicht. `art20_abs6` beweist darum nur die notwendige Richtung (ohne neue Verurteilung oder ohne beide Bedingungen bleibt die Beschränkung).
+* Abs 6 sagt „kann nur durch eine neue Verurteilung aufgehoben werden, die entweder … oder …“ und nennt damit nur eine notwendige Bedingung. Ohne neue Verurteilung oder wenn beide Bedingungen verneint sind, bleibt die Beschränkung; sonst ist die Aufhebung offen und nie bejaht (`art20_abs6`).
 * Abs 3 und Abs 7 Satz 2 sagen „frühestens“ und „können bereits von dem … folgenden Tag an“: Das sind Untergrenzen, keine Befugnis allein. Die Sätze sagen deshalb nur, ob der Absatz der Entscheidung oder dem Inkrafttreten entgegensteht, nicht, dass sie zulässig sind.
 * Abs 4 Satz 1 spricht von „anhängigen“ Strafverfahren, Satz 2 vom Fall, dass Anklageschrift oder Strafantrag noch nicht eingebracht sind, Satz 3 von „Dieses Gericht“. Das StGB-Modul liest ‚anhängig‘ als ‚Anklage oder Strafantrag eingebracht‘ und ‚dieses Gericht‘ als das nunmehr zuständige Gericht (Satz 2); der Text sagt beides nicht ausdrücklich.
 * Abs 5 sagt „bis zum Inkrafttreten“: gelesen als die Tage vor dem Tag des Inkrafttretens.
@@ -46,19 +46,19 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt, weil keine Rec
 ## Befunde
 
 * **Abs 1 (`art20_abs1_satz1`, `art20_abs1_satz2`):** Für jeden Stichtag und jeden Urteilstag davor: Besteht das Urteil, gilt das alte Recht (die Bestimmungen sind nicht anzuwenden); an oder nach dem Stichtag sagt der Satz nichts. Vier Gründe führen zu den §§ 1, 61 StGB, die Erneuerung nicht.
-* **Abs 2 (`art20_abs2_satz1`, `art20_abs2_satz2`):** Entfallen die Voraussetzungen, stellt das Vollzugsgericht (bei Untergebrachten) oder das erkennende Gericht fest; steht das Entfallen nicht fest, folgt keine Zuständigkeit. Rechtzeitigkeit: Wirksamkeit am 1. März 1988 genügt, einen Tag später nicht; der Tag der Prüfung nach § 24 Abs 2 zweiter Satz StGB zählt mit.
-* **Abs 3, Abs 7 (`art20_abs3`, `art20_abs7_satz1`, `art20_abs7_satz2`):** Beide Grenzen einzeln; drei früheste Tage für Verordnungen (1. März 1988, 1. Jänner 1989, 1. Jänner 1990).
+* **Abs 2 (`art20_abs2_satz1`, `art20_abs2_satz2`):** Ist die Unterbringung angeordnet und entfallen die Voraussetzungen, stellt das Vollzugsgericht (bei Untergebrachten) oder das erkennende Gericht fest; steht das Entfallen nicht fest, ist es offen, sonst ist der Satz nicht einschlägig. Rechtzeitigkeit: Wirksamkeit am 1. März 1988 genügt, einen Tag später nicht; der Tag der Prüfung nach § 24 Abs 2 zweiter Satz StGB zählt mit.
+* **Abs 3, Abs 7 (`art20_abs3`, `art20_abs7_satz1`, `art20_abs7_satz2`):** Für alle Tage: Der Absatz steht genau dann nicht entgegen, wenn die Untergrenzen eingehalten sind; drei früheste Tage für Verordnungen (1. März 1988, 1. Jänner 1989, 1. Jänner 1990).
 * **Abs 4 (`art20_abs4_satz1`, `art20_abs4_satz2`, `art20_abs4_satz3`):** Anklage eingebracht und Urteil besteht: bisheriges Gericht; Anklage nicht eingebracht: nunmehr zuständiges Gericht; nach Aufhebung aus den vier Gründen: nunmehr zuständiges Gericht, ob die Anklage eingebracht war oder die Angabe fehlt; nach Erneuerung bleibt es beim bisherigen.
-* **Abs 5, 6, 8 (`art20_abs5`, `art20_abs6`, `art20_abs8_satz2`):** Der Ersetzungsausdruck gilt nur vor dem Inkrafttreten; eine Beschränkung der Auskunft bleibt ohne neue Verurteilung; eine ersetzte Bestimmung führt zur neuen, ohne Ersetzung sagt Abs 8 nichts.
+* **Abs 5, 6, 8 (`art20_abs5`, `art20_abs6`, `art20_abs8_satz2`):** Der Ersetzungsausdruck gilt nur vor dem Inkrafttreten; eine Beschränkung der Auskunft bleibt ohne neue Verurteilung oder ohne beide Bedingungen und ist sonst offen; eine ersetzte Bestimmung führt zur neuen, ohne Ersetzung sagt Abs 8 nichts.
 
 **Annahmen:**
 
 * Das Inkrafttreten (Abs 1, 4, 5) ist Eingabe; „vor dem Inkrafttreten“ heißt vor dem Tag des Inkrafttretens.
-* Das Modul beweist nur über die Funktionen des Moduls `StGB.Uebergang1987`; ein Fehler dort würde hier nicht auffallen, soweit er die Sätze nicht verletzt. Dort gilt für Abs 6 die Lesart „hinreichend“ (siehe Spannungen), hier wird sie nicht bewiesen.
+* Das Modul beweist nur über die Funktionen des Moduls `StGB.Uebergang1987`; ein Fehler dort würde hier nicht auffallen, soweit er die Sätze nicht verletzt.
 
 ## Mutationstest
 
-Lauf am 21. Dezember 2026 (`-j 2`, Verzeichnis `~/scratch/mut/s20/`). Das Modul hat keine eigenen Definitionen, das Werkzeug erzeugt dafür 0 Mutanten. Die Sätze rechnen über `StGB.Uebergang1987`; darum wurde dessen Mutation mit einem eigenen Kopplungslauf gegen dieses Modul gerechnet (die Theoreme des mutierten Moduls entfernt, nur die Sätze dieses Moduls prüfen): 64 Mutanten, 55 gültig, 53 getötet, 2 überlebt, 9 ungültig. Die zwei Überlebenden: der Wechsel von „oder“ zu „und“ in `StGB.Uebergang1987.beschraenkungAufgehoben` (gewollt: der Satz zu Abs 6 beweist nur die notwendige Richtung, siehe Spannungen) und die Vertauschung der Operanden von „und“ (kommutativ, gleichwertig). Der Baustein `StGB.UebergangUrteilsregel` unter Abs 1: 30 Mutanten, 24 gültig, 15 getötet, 9 überlebt; die Überlebenden liegen in Teilen (Liste der Aufhebungsgründe mit Erneuerung, Günstigkeitsvergleich), die Art. 20 nicht benutzt, die Sätze zu Abs 1 werden getötet. Satz ohne brechenden Mutanten: `art20_abs8_satz2` (hängt an der Ersetzungsfunktion, für die es keinen gültigen Mutanten gibt; nur von Hand prüfbar). Definitionen ohne Killer: keine eigenen.
+Lauf am 21. Dezember 2026 (`-j 2`, Verzeichnis `~/scratch/mut/s20fix/`). Das Modul hat keine eigenen Definitionen, das Werkzeug erzeugt dafür 0 Mutanten. Die Sätze rechnen über `StGB.Uebergang1987`; darum wurde dessen Mutation mit einem eigenen Kopplungslauf gegen dieses Modul gerechnet (die Theoreme des mutierten Moduls entfernt, nur die Sätze dieses Moduls prüfen): 67 Mutanten, 59 gültig, 58 getötet, 1 überlebt, 8 ungültig. Der Überlebende vertauscht die Operanden von „oder“ in `StGB.Uebergang1987.beschraenkungAufgehoben` (kommutativ, gleichwertig). Der Baustein `StGB.UebergangUrteilsregel` unter Abs 1: 30 Mutanten, 24 gültig, 15 getötet, 9 überlebt; die Überlebenden liegen in Teilen (Liste der Aufhebungsgründe mit Erneuerung, Günstigkeitsvergleich), die Art. 20 nicht benutzt, die Sätze zu Abs 1 werden getötet. Satz ohne brechenden Mutanten: `art20_abs8_satz2` (hängt an der Ersetzungsfunktion, für die es keinen gültigen Mutanten gibt; nur von Hand prüfbar). Definitionen ohne Killer: keine eigenen.
 
 ## Nicht modelliert
 
@@ -112,46 +112,37 @@ theorem art20_abs1_satz2 (inkraft d : Datum) (h : Datum.lt d inkraft = true) (g 
 
 /-! ## Abs 2: Feststellung beim Wegfall der Unterbringungsvoraussetzungen -/
 
-/-- Art 20 Abs 2 Satz 1: Entfallen die Voraussetzungen der Unterbringung (die Wertung steht fest ja), stellt das während der Unterbringung das
-    Vollzugsgericht fest, sonst das erkennende Gericht; entfallen sie nicht (nein) oder steht es nicht fest (offen), ist der Satz nicht
-    anzuwenden oder offen (kein Ergebnis).
+/-- Art 20 Abs 2 Satz 1: Ist die Unterbringung angeordnet und entfallen ihre Voraussetzungen, stellt das während der Unterbringung das
+    Vollzugsgericht fest, sonst das erkennende Gericht; entfallen sie nicht, ist der Satz nicht einschlägig; steht es nicht fest, ist es offen.
+    Ohne Anordnung ist der Satz nicht einschlägig.
     @key art20/abs2/satz1 -/
 theorem art20_abs2_satz1 (untergebracht : Bool) (w : Wertung) :
-    feststellungsgericht .ja untergebracht =
-      some (if untergebracht then Feststellungsgericht.vollzugsgericht else Feststellungsgericht.erkennendesGericht) ∧
-    (w ≠ .ja → feststellungsgericht w untergebracht = none) := by
-  constructor
-  · cases untergebracht <;> rfl
-  · intro h
-    cases w
-    · exact absurd rfl h
-    · rfl
-    · rfl
+    feststellungsgericht true .ja untergebracht =
+      .zustaendig (if untergebracht then Feststellungsgericht.vollzugsgericht else Feststellungsgericht.erkennendesGericht) ∧
+    feststellungsgericht true .nein untergebracht = .nichtEinschlaegig ∧
+    feststellungsgericht true .offen untergebracht = .offen ∧
+    feststellungsgericht false w untergebracht = .nichtEinschlaegig :=
+  ⟨rfl, rfl, rfl, rfl⟩
 
-/-- Art 20 Abs 2 Satz 2: Das Vollzugsgericht trifft die Feststellung so rechtzeitig, dass sie mit dem 1. März 1988 wirksam werden kann: Wirksamkeit
-    am 1. März 1988 genügt, einen Tag später nicht; das erkennende Gericht spätestens anlässlich der Prüfung nach § 24 Abs 2 zweiter Satz
-    StGB: am Tag der Prüfung rechtzeitig, einen Tag danach nicht.
+/-- Art 20 Abs 2 Satz 2: Das Vollzugsgericht trifft die Feststellung so rechtzeitig, dass sie mit dem 1. März 1988 wirksam werden kann: für
+    jeden Wirksamkeitstag bis zum 1. März 1988; das erkennende Gericht spätestens anlässlich der Prüfung nach § 24 Abs 2 zweiter Satz StGB:
+    für jeden Feststellungstag bis zum Tag der Prüfung.
     @key art20/abs2/satz2 -/
 theorem art20_abs2_satz2 :
     (∀ w : Datum, vollzugsgerichtRechtzeitig w = true ↔ Datum.le w ⟨1988, 3, 1⟩ = true) ∧
-    (∀ f p : Datum, erkennendesGerichtRechtzeitig f p = true ↔ Datum.le f p = true) ∧
-    vollzugsgerichtRechtzeitig ⟨1988, 3, 1⟩ = true ∧ vollzugsgerichtRechtzeitig ⟨1988, 3, 2⟩ = false ∧
-    erkennendesGerichtRechtzeitig ⟨1990, 5, 1⟩ ⟨1990, 5, 1⟩ = true ∧ erkennendesGerichtRechtzeitig ⟨1990, 5, 2⟩ ⟨1990, 5, 1⟩ = false := by
-  refine ⟨fun w => Iff.rfl, fun f p => Iff.rfl, ?_⟩
-  decide
+    (∀ f p : Datum, erkennendesGerichtRechtzeitig f p = true ↔ Datum.le f p = true) :=
+  ⟨fun _ => Iff.rfl, fun _ _ => Iff.rfl⟩
 
 /-! ## Abs 3: bedingte Entlassung -/
 
 /-- Art 20 Abs 3: Entscheidungen über die bedingte Entlassung können ab dem Tag nach der Kundmachung getroffen werden, dürfen aber frühestens mit
-    1. März 1988 wirksam werden. Beide Grenzen einzeln: Kundmachung am 31. Dezember 1987, Entscheidung am 1. Jänner 1988, Wirksamkeit am
-    1. März 1988: Abs 3 steht nicht entgegen; Entscheidung am Kundmachungstag selbst oder Wirksamkeit am 29. Februar 1988: Abs 3 steht entgegen.
-    Ob die Entscheidung sonst zulässig ist, regelt § 46 StGB, nicht dieser Absatz.
+    1. März 1988 wirksam werden. Für alle Tage steht Abs 3 genau dann nicht entgegen, wenn beide Untergrenzen eingehalten sind. Ob die
+    Entscheidung sonst zulässig ist, regelt § 46 StGB, nicht dieser Absatz.
     @key art20/abs3 -/
-theorem art20_abs3 :
-    entlassungsentscheidungZulaessig ⟨1987, 12, 31⟩ ⟨1988, 1, 1⟩ ⟨1988, 3, 1⟩ = true ∧
-    entlassungsentscheidungZulaessig ⟨1987, 12, 31⟩ ⟨1987, 12, 31⟩ ⟨1988, 3, 1⟩ = false ∧
-    entlassungsentscheidungZulaessig ⟨1987, 12, 31⟩ ⟨1988, 1, 1⟩ ⟨1988, 2, 29⟩ = false := by
-  decide
+theorem art20_abs3 (kund entscheidung wirksam : Datum) :
+    entlassungStehtNichtEntgegen kund entscheidung wirksam = true ↔
+      Datum.le (Datum.folgetag kund) entscheidung = true ∧ Datum.le ⟨1988, 3, 1⟩ wirksam = true := by
+  simp [entlassungStehtNichtEntgegen, stichtag]
 
 /-! ## Abs 4: Zuständigkeit bei anhängigen Verfahren -/
 
@@ -201,33 +192,31 @@ theorem art20_abs5 (heute inkraft : Datum) :
     simp [ersetzungsausdruck, h]
 
 /-- Art 20 Abs 6: Eine nach früherem Recht eingetretene Beschränkung der Strafregisterauskunft kann „nur“ durch eine neue Verurteilung aufgehoben werden,
-    die „entweder“ selbst nicht der Beschränkung unterliegt „oder“ insgesamt eine Beschränkung nicht mehr zulässig macht. Bewiesen wird nur die
-    notwendige Richtung: Ohne neue Verurteilung bleibt die Beschränkung (nein), und mit neuer Verurteilung, bei der keine der beiden Bedingungen
-    vorliegt, ebenso. Dass eine erfüllte Bedingung allein schon aufhebt, sagt der Text nicht; das StGB-Modul liest es so (Lesart, siehe Spannungen), und
-    der Satz beweist es hier nicht.
+    die „entweder“ selbst nicht der Beschränkung unterliegt „oder“ insgesamt eine Beschränkung nicht mehr zulässig macht. Ohne neue Verurteilung
+    bleibt die Beschränkung; mit neuer Verurteilung bleibt sie genau dann sicher, wenn beide Bedingungen verneint sind; bejaht wird die
+    Aufhebung nie, denn der Text nennt nur eine notwendige Bedingung.
     @key art20/abs6 -/
-theorem art20_abs6 (a b : Wertung) :
-    beschraenkungAufgehoben false a b = .nein ∧ beschraenkungAufgehoben true .nein .nein = .nein := by
-  constructor <;> rfl
+theorem art20_abs6 (n : Bool) (a b : Wertung) :
+    beschraenkungAufgehoben false a b = .nein ∧
+    (beschraenkungAufgehoben true a b = .nein ↔ a = .nein ∧ b = .nein) ∧
+    beschraenkungAufgehoben n a b ≠ .ja := by
+  cases n <;> cases a <;> cases b <;> decide
 
-/-- Art 20 Abs 7 Satz 1: Verordnungen können ab dem Tag nach der Kundmachung erlassen werden: am Folgetag steht Satz 1 dem Erlass nicht entgegen, am
-    Kundmachungstag selbst steht er entgegen.
+/-- Art 20 Abs 7 Satz 1: Verordnungen können ab dem Tag nach der Kundmachung erlassen werden: Satz 1 steht genau den Tagen ab dem Folgetag nicht entgegen.
     @key art20/abs7/satz1 -/
-theorem art20_abs7_satz1 :
-    (∀ kund erlassen : Datum, verordnungErlassbar kund erlassen = true ↔ Datum.le (Datum.folgetag kund) erlassen = true) ∧
-    verordnungErlassbar ⟨1987, 12, 31⟩ ⟨1988, 1, 1⟩ = true ∧ verordnungErlassbar ⟨1987, 12, 31⟩ ⟨1987, 12, 31⟩ = false := by
-  refine ⟨fun k e => Iff.rfl, ?_⟩
-  decide
+theorem art20_abs7_satz1 (kund erlassen : Datum) :
+    verordnungErlassStehtNichtEntgegen kund erlassen = true ↔ Datum.le (Datum.folgetag kund) erlassen = true :=
+  Iff.rfl
 
 /-- Art 20 Abs 7 Satz 2: Verordnungen dürfen frühestens mit 1. März 1988, auf Grund der Art. XIX Abs 2 und 3 frühestens mit 1. Jänner 1989, auf Grund
-    des Art. XIX Abs 4 frühestens mit 1. Jänner 1990 in Kraft treten (notwendige Bedingung): je Grundlage steht der früheste Tag dem Inkrafttreten
-    nicht entgegen, ein Tag davor steht entgegen.
+    des Art. XIX Abs 4 frühestens mit 1. Jänner 1990 in Kraft treten (notwendige Bedingung): für jeden Tag steht Satz 2 je Grundlage genau
+    dann nicht entgegen, wenn er nicht vor diesem Tag liegt.
     @key art20/abs7/satz2 -/
-theorem art20_abs7_satz2 :
-    verordnungInKraftZulaessig .sonstige ⟨1988, 3, 1⟩ = true ∧ verordnungInKraftZulaessig .sonstige ⟨1988, 2, 29⟩ = false ∧
-    verordnungInKraftZulaessig .artXIXAbs2und3 ⟨1989, 1, 1⟩ = true ∧ verordnungInKraftZulaessig .artXIXAbs2und3 ⟨1988, 12, 31⟩ = false ∧
-    verordnungInKraftZulaessig .artXIXAbs4 ⟨1990, 1, 1⟩ = true ∧ verordnungInKraftZulaessig .artXIXAbs4 ⟨1989, 12, 31⟩ = false := by
-  decide
+theorem art20_abs7_satz2 (t : Datum) :
+    (verordnungInKraftStehtNichtEntgegen .sonstige t = true ↔ Datum.le ⟨1988, 3, 1⟩ t = true) ∧
+    (verordnungInKraftStehtNichtEntgegen .artXIXAbs2und3 t = true ↔ Datum.le ⟨1989, 1, 1⟩ t = true) ∧
+    (verordnungInKraftStehtNichtEntgegen .artXIXAbs4 t = true ↔ Datum.le ⟨1990, 1, 1⟩ t = true) :=
+  ⟨Iff.rfl, Iff.rfl, Iff.rfl⟩
 
 /-- Art 20 Abs 8 Satz 2: Eine in anderen Bundesgesetzen verwiesene Bestimmung, an deren Stelle eine neue tritt (Eintrag der Zuordnung), führt zur neuen;
     ohne Eintrag sagt der Satz nichts (keine Aussage, nicht „entfallen“).
