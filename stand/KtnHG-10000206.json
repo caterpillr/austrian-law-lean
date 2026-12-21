@@ -1,0 +1,49 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000206",
+  "normen": [
+    {
+      "kurz": "KtnHG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000206",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40019528",
+      "hash": "sha256:9f8040f0f345690a7acb7cf35edecbf40654f9bd97c9684dbbb58cce294f5e47",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/KtnHG/Anwendungsbereich.lean"
+      ]
+    },
+    {
+      "kurz": "KtnHG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000206",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LKT40019531",
+      "hash": "sha256:d456abc9711ab98d36fd158f9f662a92d0e3dd9a32bbf09513d72ac3f4d79d08",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/KtnHG/Bewilligung.lean",
+        "AustrianLawLean/KtnHG/Anwendungsbereich.lean"
+      ]
+    },
+    {
+      "kurz": "KtnHG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000206",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LKT40017110",
+      "hash": "sha256:25f05a971f7f9ba7a26e30ab2481b5145e55a9b6c7883b675944c6473459408c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/KtnHG/Aenderungen.lean"
+      ]
+    }
+  ]
+}
