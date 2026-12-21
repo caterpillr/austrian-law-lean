@@ -39,7 +39,8 @@ Abfrage nicht durchgeführt: Das Modul stützt sich auf den Wortlaut.
 * § 45 Abs 1 (Sitzungsplan für sechs Monate): ob eine Sitzung im Sitzungsplan steht, ändert nach Abs 3 Satz 2 nur die Form der
   Verständigung, nicht die Länge der Frist; das Modell prüft die Form nicht.
 * § 45 Abs 2 Satz 1 und 2: die Monatsfrist für die Sitzung und die Aufsichtsbehörde mit Vertreter (Abs 2a) sind nicht gerechnet.
-* § 45 Abs 3 Satz 2 bis 4 und Abs 4 (Kundmachung an der Amtstafel mit Hinweis auf § 54 Abs 6).
+* § 45 Abs 3 Satz 2 (nachweisbare Zustellung, wenn die Sitzung nicht im Sitzungsplan steht) und Abs 4 (Kundmachung an der Amtstafel mit
+  Hinweis auf § 54 Abs 6; sie hat eine eigene Frist, die nicht gerechnet ist).
 * § 47 (Anwesenheitspflicht und Ersatzmitglieder) und § 50 Abs 2 (Auflösung bei Beschlussunfähigkeit).
 * § 51 Abs 3 und 4 (Abstimmungsart, geheime Wahl, Stellenbesetzung).
 
@@ -66,8 +67,7 @@ def beschlussfaehig (anwesend mitglieder : Nat) (ordnungsgemaess : Bool) : Bool 
 def verlangenReicht (verlangende mitglieder : Nat) : Bool := mindestensEinTeil 4 verlangende mitglieder
 
 /-- § 51 Abs 1 und 2: mehr als die Hälfte der anwesenden Stimmberechtigten stimmt zu; Enthaltung wirkt wie Nein. -/
-def beschluss (ja anwesend : Nat) : Ergebnis :=
-  if mehrAlsHaelfte ja anwesend then .angenommen else .abgelehnt
+def beschluss (ja anwesend : Nat) : Ergebnis := einfacheMehrheit ja anwesend
 
 /-! ## Einberufung -/
 
@@ -98,6 +98,6 @@ example : beschluss 6 10 = .angenommen ∧ beschluss 5 10 = .abgelehnt := by dec
 /-- Gleichstand ist nie angenommen; die Enthaltung zählt als Nein (§ 51 Abs 2). -/
 theorem beschluss_gleichstand_abgelehnt (n : Nat) : beschluss n (2 * n) = .abgelehnt := by
   unfold beschluss
-  simp only [mehrAlsHaelfte_gleichstand_abgelehnt, Bool.false_eq_true, ite_false]
+  exact einfacheMehrheit_gleichstand n
 
 end AustrianLawLean.OoeGO.Gemeinderat

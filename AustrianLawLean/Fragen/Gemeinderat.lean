@@ -78,7 +78,7 @@ theorem frage_bgld_bescheid_vorsitz :
     AustrianLawLean.BgldGO.Gemeinderat.beschluss 5 10 .ja true = .angenommen := by
   decide
 
-/-! ## Niederösterreich: fünf Tage, die Verschiebung offen -/
+/-! ## Niederösterreich: fünf Tage, die Verschiebung auf den Werktag -/
 
 /-- **Frage:** In Niederösterreich wird der Gemeinderat vier Tage vor der Sitzung eingeladen. Ist das rechtzeitig?
 **Antwort:** Nein, die Einberufung muss spätestens am fünften Tag vor der Sitzung zugestellt sein (§ 45 Abs 3 NÖ GO). -/
@@ -86,13 +86,13 @@ theorem frage_noe_vier_tage :
     AustrianLawLean.NOeGO.Gemeinderat.vorlauf 4 false = .nein := by
   decide
 
-/-- **Frage:** In Niederösterreich ist die Sitzung an einem Donnerstag, die Einladung wird am Samstag fünf Tage vorher zugestellt.
-Ist sie rechtzeitig?
-**Antwort:** Offen. Der Stichtag fällt auf einen Samstag; nach § 45 Abs 3 NÖ GO verschiebt sich die Frist dann auf den Werktag davor.
-Diese Verschiebung ist im Modell nicht gerechnet, daher bleibt die Frage offen. -/
+/-- **Frage:** In Niederösterreich ist die Sitzung am Donnerstag, 22. Oktober 2026, die Einladung wird am Samstag, 17. Oktober 2026
+(fünf Tage vorher) zugestellt, ein Mitglied erscheint nicht und gibt keine Kenntnis bekannt. Ist sie rechtzeitig?
+**Antwort:** Im Modell nein. Der fünfte Tag vor der Sitzung ist ein Samstag; nach § 45 Abs 3 NÖ GO verlängert sich die Frist auf den
+vorhergehenden Werktag, den Freitag, 16. Oktober 2026 (`vorlaufDatum`, Lesart im Befund des Moduls). -/
 theorem frage_noe_fuenf_tage_samstag :
-    AustrianLawLean.NOeGO.Gemeinderat.vorlauf 5 false = .offen := by
-  decide
+    AustrianLawLean.NOeGO.Gemeinderat.vorlaufDatum ⟨2026, 10, 22⟩ ⟨2026, 10, 17⟩ false = .nein := by
+  decide +kernel
 
 /-! ## Oberösterreich: die Hälfte und die Dringlichkeit -/
 

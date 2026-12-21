@@ -48,6 +48,8 @@ Abfrage nicht durchgeführt: Das Modul stützt sich auf den Wortlaut.
 * § 51 Abs 2: der Sitzungsplan, seine Genehmigung und die Abweichung davon (Satz 4 und 5).
 * § 56 Abs 2 Satz 3 (Hinweis auf die zweite Einberufung) und Abs 4 (Beschlüsse nur über Tagesordnungspunkte).
 * § 57 Abs 2 bis 4 (Art der Abstimmung, geheime Abstimmung bei Bescheiden).
+* § 57 Abs 7 („Der Bürgermeister stimmt nur dann mit, wenn er Mitglied des Gemeinderates ist“): wer zu den „anwesenden
+  Stimmberechtigten“ zählt, ist Eingabe des Aufrufers.
 
 ## Lesarten
 
@@ -82,8 +84,7 @@ def verlangenReicht (verlangende istStand : Nat) : Bool := mindestensEinTeil 3 v
 
 /-- § 57 Abs 1, 5 und 6: einfache Mehrheit der anwesenden Stimmberechtigten; Enthaltung gilt als Nein, und bei
 Gleichstand ist der Antrag abgelehnt. -/
-def beschluss (ja anwesend : Nat) : Ergebnis :=
-  if mehrAlsHaelfte ja anwesend then .angenommen else .abgelehnt
+def beschluss (ja anwesend : Nat) : Ergebnis := einfacheMehrheit ja anwesend
 
 /-! ## Vorlauf -/
 
@@ -126,6 +127,6 @@ example : beschluss 6 10 = .angenommen ∧ beschluss 5 10 = .abgelehnt := by dec
 /-- Gleichstand ist nie angenommen (§ 57 Abs 6). -/
 theorem beschluss_gleichstand_abgelehnt (n : Nat) : beschluss n (2 * n) = .abgelehnt := by
   unfold beschluss
-  simp only [mehrAlsHaelfte_gleichstand_abgelehnt, Bool.false_eq_true, ite_false]
+  exact einfacheMehrheit_gleichstand n
 
 end AustrianLawLean.StmkGO.Gemeinderat

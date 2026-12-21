@@ -12,7 +12,7 @@ Quelle: RIS, Kärntner Allgemeine Gemeindeordnung - K-AGO, LGBl. Nr. 66/1998, Ge
 * **§ 35 Abs 2** (`LKT40017179`): „Die Einberufung zu den Sitzungen ist den Mitgliedern des Gemeinderates unter
   schriftlicher Bekanntgabe der Tagesordnung mindestens eine Woche, in dringenden Fällen mindestens 24 Stunden vor der
   Sitzung gegen Nachweis zuzustellen.“ Abs 1 Satz 2: „… wenn ein Mitglied des Gemeindevorstandes oder wenigstens ein
-  Viertel der Mitglieder des Gemeinderates dies unter Vorschlag der Tagesordnung verlangen.“ Satz 3 und 4: „Die Sitzung
+  Viertel der Mitglieder des Gemeinderates dies unter Vorschlag der Tagesordnung verlangen.“ Satz 3: „Die Sitzung
   ist innerhalb von drei Wochen anzuberaumen.“
 * **§ 37 Abs 1** (`LKT40009141`): „Der Gemeinderat ist – sofern die Gesetze nicht anderes bestimmen – beschlußfähig, wenn
   mit dem Bürgermeister oder seinem Stellvertreter mindestens zwei Drittel seiner Mitglieder anwesend sind.“ Abs 2
@@ -81,8 +81,7 @@ def viertelErreicht (verlangende mitglieder : Nat) : Bool := mindestensEinTeil 4
 /-- § 39 Abs 1 und 2: einfache Mehrheit der anwesenden Mitglieder, Stimmenthaltung zählt als Nein. `ja` sind die
 Zustimmungen, `anwesend` alle anwesenden Mitglieder. Ein Beschluss braucht „die einfache Mehrheit“; die Lesart
 „mehr als die Hälfte“ ist im Dateikopf begründet. -/
-def beschluss (ja anwesend : Nat) : Ergebnis :=
-  if mehrAlsHaelfte ja anwesend then .angenommen else .abgelehnt
+def beschluss (ja anwesend : Nat) : Ergebnis := einfacheMehrheit ja anwesend
 
 /-! ## Vorlauf -/
 
@@ -103,7 +102,7 @@ example : beschlussfaehig 7 10 true = true ∧ beschlussfaehig 6 10 true = false
 /-- Der Vorsitz muss anwesend sein, auch wenn genug Mitglieder da sind. -/
 example : beschlussfaehig 10 10 false = false ∧ beschlussfaehig 10 10 true = true := by decide
 
-/-- Zweite Sitzung: die Hälfte reicht; bei sechs von zehn ist sie erreicht, bei vier nicht. -/
+/-- Zweite Sitzung: die Hälfte reicht; bei fünf von zehn ist sie erreicht, bei vier nicht. -/
 example : beschlussfaehigZweiteSitzung 5 10 true = true ∧ beschlussfaehigZweiteSitzung 4 10 true = false := by
   decide
 
@@ -135,13 +134,14 @@ example : beschluss 3 6 = .abgelehnt := by decide
 Antrag abgelehnt (`beschluss_gleichstand_abgelehnt`). -/
 theorem beschluss_gleichstand_abgelehnt (n : Nat) : beschluss n (2 * n) = .abgelehnt := by
   unfold beschluss
-  simp only [mehrAlsHaelfte_gleichstand_abgelehnt, Bool.false_eq_true, ite_false]
+  exact einfacheMehrheit_gleichstand n
 
 /-- Keine Mehrheit ohne Zustimmung der Mehrheit der Anwesenden: wer weniger als die Hälfte hat, verliert. -/
 theorem beschluss_ohne_mehrheit (ja anwesend : Nat) (h : 2 * ja ≤ anwesend) :
     beschluss ja anwesend = .abgelehnt := by
-  unfold beschluss mehrAlsHaelfte
+  unfold beschluss einfacheMehrheit mehrAlsHaelfte
   have : ¬ (2 * ja > anwesend) := by omega
-  simp [this]
+  have hm : ¬ (anwesend < ja) := by omega
+  simp [this, hm]
 
 end AustrianLawLean.KtnAGO.Gemeinderat

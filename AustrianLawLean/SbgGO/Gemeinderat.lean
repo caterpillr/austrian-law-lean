@@ -38,12 +38,14 @@ Abfrage nicht durchgeführt: Das Modul stützt sich auf den Wortlaut.
 * **Mehr Anwesende bei Sonderfällen (`beschlussfaehigSonderfall`).** Bei Ehrungen, Geschäftsordnung, Misstrauen und dringlicher
   Behandlung braucht es zwei Drittel, sonst die Hälfte. Ob ein Gegenstand ein solcher Sonderfall ist, ist eine Tatfrage des
   Gegenstands; das Modell nimmt sie als Eingabe.
-* **Eine Woche Vorlauf, drei Tage nur im Einvernehmen (`vorlauf`).** Das Einvernehmen mit der Gemeindevorstehung ist eine Tatsache,
-  die das Modell nicht feststellt; ohne sie gilt die Woche.
+* **Eine Woche Vorlauf, drei Tage nur im Einvernehmen (`vorlauf`).** Zwischen 72 und 167 Stunden ist das Ergebnis `offen`: das
+  Einvernehmen mit der Gemeindevorstehung (Tatsache) und die besondere Dringlichkeit (Wertung) sind keine Eingaben des Modells.
+  Ohne Einvernehmen reicht die Woche, darunter wäre die Einberufung nicht rechtzeitig; das Modell sagt das nicht, es bleibt `offen`.
 
 ## Nicht modelliert
 
-* § 30 Abs 1 Satz 1 (Zusammentreten nach Notwendigkeit, mindestens vierteljährlich) und Abs 2 (gesetzwidrige Sitzung ohne Einberufung
+* § 30 Abs 1 Satz 1 (Zusammentreten nach Notwendigkeit, mindestens vierteljährlich), Satz 2 (Frist „spätestens … für einen Tag in den
+  nächsten zwei Wochen“, nicht gerechnet) und Abs 2 (gesetzwidrige Sitzung ohne Einberufung
   nach Abs 1 und die Aufhebung der Beschlüsse innerhalb von sechs Monaten).
 * § 30 Abs 3 Z 2 (nachweisliche Zustellung auf Verlangen) und die Berechnung der Rechtzeitigkeit nach § 27 Abs 1.
 * § 31 Abs 3 (neuerliche Sitzung bei fehlender Beschlussfähigkeit): sie wird nicht als eigene Schwelle modelliert.
@@ -77,10 +79,12 @@ def verlangenReicht (verlangende mitglieder : Nat) : Bool := mindestensEinTeil 4
 /-- § 35 Abs 1 (offene Abstimmung; bei Stimmzetteln gilt nach § 35 Abs 2 Satz 2 Gleichstand als abgelehnt, das ist hier
 nicht modelliert): `ja` zählt die Zustimmungen ohne den Vorsitz, `vorsitzJa` ist die Stimme des Vorsitzes, und `anwesend`
 zählt alle Anwesenden einschließlich des Vorsitzes. Die Vorsitzende oder der Vorsitzende stimmt zuletzt; bei
-Stimmengleichheit gilt die Meinung, für die sie oder er gestimmt hat. Enthaltung zählt als Nein. -/
+Stimmengleichheit gilt die Meinung, für die sie oder er gestimmt hat. Enthaltung zählt als Nein. Eine unmögliche Eingabe
+(mehr Zustimmungen einschließlich des Vorsitzes als Anwesende) entscheidet das Modell nicht: `offen`. -/
 def beschluss (ja anwesend : Nat) (vorsitzJa : Bool) : Ergebnis :=
   let zustimmung := if vorsitzJa then ja + 1 else ja
-  if mehrAlsHaelfte zustimmung anwesend then .angenommen
+  if anwesend < zustimmung then .offen
+  else if mehrAlsHaelfte zustimmung anwesend then .angenommen
   else if vorsitzJa && 2 * zustimmung = anwesend then .angenommen
   else .abgelehnt
 
@@ -113,10 +117,23 @@ theorem sonderfall_schwerer (a m : Nat) (h : beschlussfaehigSonderfall a m true 
 dagegen nicht. -/
 example : beschluss 6 10 false = .angenommen ∧ beschluss 5 10 false = .abgelehnt := by decide
 
-/-- Stichentscheid: vier Zustimmungen ohne Vorsitz und zehn Anwesende. Stimmt der Vorsitz zu, gilt der Antrag als
-angenommen; stimmt er nicht zu, ist er abgelehnt. -/
-theorem beschluss_stichentscheid :
-    beschluss 4 10 true = .angenommen ∧ beschluss 4 10 false = .abgelehnt := by decide
+/-- Stichentscheid bei offener Abstimmung, für jede Zahl `n ≥ 1` (ohne Vorsitz `n - 1` Zustimmungen, `2 * n` Anwesende):
+stimmt der Vorsitz zu, gilt der Antrag als angenommen; stimmt er nicht zu, ist er abgelehnt. -/
+theorem beschluss_stichentscheid (n : Nat) (hn : 1 ≤ n) :
+    beschluss (n - 1) (2 * n) true = .angenommen ∧ beschluss (n - 1) (2 * n) false = .abgelehnt := by
+  unfold beschluss mehrAlsHaelfte
+  have h1 : n - 1 + 1 = n := by omega
+  constructor
+  · simp only [h1, ite_true]
+    have a : ¬ (2 * n < n) := by omega
+    have b : ¬ (2 * n > 2 * n) := by omega
+    simp [a, b]
+  · have a : ¬ (2 * n < n - 1) := by omega
+    have b : ¬ (2 * (n - 1) > 2 * n) := by omega
+    simp [a, b]
+
+/-- Beispiel: vier Zustimmungen ohne Vorsitz, zehn Anwesende. -/
+example : beschluss 4 10 true = .angenommen ∧ beschluss 4 10 false = .abgelehnt := by decide
 
 /-- Hat der Vorsitz nicht zugestimmt, ist Gleichstand bei offener Abstimmung abgelehnt: dann gilt die Gegenmeinung. -/
 theorem gleichstand_ohne_vorsitz_abgelehnt (ja anwesend : Nat) (h : 2 * ja = anwesend) :
@@ -124,6 +141,7 @@ theorem gleichstand_ohne_vorsitz_abgelehnt (ja anwesend : Nat) (h : 2 * ja = anw
   unfold beschluss
   simp only [Bool.false_eq_true, ite_false, Bool.false_and]
   have hn : ¬ (2 * ja > anwesend) := by omega
-  simp [mehrAlsHaelfte, hn]
+  have hm : ¬ (anwesend < ja) := by omega
+  simp [mehrAlsHaelfte, hn, hm]
 
 end AustrianLawLean.SbgGO.Gemeinderat

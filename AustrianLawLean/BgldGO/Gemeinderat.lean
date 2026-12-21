@@ -45,7 +45,11 @@ Abfrage nicht durchgeführt: Das Modul stützt sich auf den Wortlaut.
 * Die Frist „16 Tage“ wird nicht als Fristende gerechnet (Kalendertage oder Werktage, § 32 AVG ist nicht geprüft).
 * § 41 Abs 1 Satz 3 (unbesetzte Mandate ohne Ersatzmitglied) ist eine Eingabe: die Zahl der Mitglieder ist die der besetzten
   Mandate, das Modell rechnet sie nicht selbst aus.
-* § 42 Abs 3 und 4 (Stimmzettel, Vertretung nach § 30, Stimmrecht der Mitglieder nach § 17a).
+* § 42 Abs 1 Satz 9 und 10 (ein Bürgermeister nach § 17 Abs 4a hat kein Stimmrecht und lässt sich bei Bescheiden nach § 30 vertreten):
+  Hat der Vorsitz kein Stimmrecht, gibt es kein „wofür der Vorsitzende gestimmt hat“ in dieser Person; wer dann den Ausschlag
+  gibt, ist nicht modelliert, `vorsitzJa` ist eine Eingabe, die dort nicht ohne Weiteres vorliegt. § 42 Abs 2 (Stimmzettel) und
+  Abs 3 (persönliche Stimmabgabe) und Satz 3 bis 5 des Abs 1 (Form der Abstimmung): nicht modelliert.
+* Unmögliche Eingaben (mehr Zustimmungen als Anwesende) entscheidet `beschluss` nicht: das Ergebnis ist dort `offen`.
 
 -/
 
@@ -66,7 +70,9 @@ def vorlauf (tage : Nat) (erschienenRechtzeitig : Bool) : Wertung :=
 def beschlussfaehig (anwesend mitglieder : Nat) (alleEingeladen : Bool) : Bool :=
   alleEingeladen && mindestensZweiDrittel anwesend mitglieder
 
-/-- § 41 Abs 2: neue Sitzung nach einem Verlangen, beschlussfähig mit mindestens der Hälfte. -/
+/-- § 41 Abs 2: zweite Sitzung nach Beschlussunfähigkeit (Abs 2 Satz 1 knüpft an „in diesem Falle“ an), beschlussfähig mit
+mindestens der Hälfte der Mitglieder. Dass die erste Sitzung ordnungsgemäß einberufen und beschlussunfähig war, ist Eingabe
+des Aufrufers, nicht geprüft. -/
 def beschlussfaehigZweiteSitzung (anwesend mitglieder : Nat) : Bool := mindestensHaelfte anwesend mitglieder
 
 /-- § 36 Abs 2: ein Viertel der Mitglieder verlangt die Einberufung. -/
@@ -76,7 +82,8 @@ def verlangenReicht (verlangende mitglieder : Nat) : Bool := mindestensEinTeil 4
 abgelehnt, außer bei Bescheiden: dort gilt als beschlossen, wofür der Vorsitz gestimmt hat (`vorsitzJa`). Ob die Sache
 eine Bescheid-Angelegenheit ist, ist die Wertung `bescheid`; bei `offen` bleibt auch das Ergebnis offen. -/
 def beschluss (ja anwesend : Nat) (bescheid : Wertung) (vorsitzJa : Bool) : Ergebnis :=
-  if mehrAlsHaelfte ja anwesend then .angenommen
+  if anwesend < ja then .offen
+  else if mehrAlsHaelfte ja anwesend then .angenommen
   else if 2 * ja < anwesend then .abgelehnt
   else match bescheid with
     | .ja => if vorsitzJa then .angenommen else .abgelehnt
@@ -116,13 +123,18 @@ example : beschluss 6 10 .nein false = .angenommen := by decide
 theorem beschluss_gleichstand_ohne_bescheid (n : Nat) (v : Bool) :
     beschluss (n) (2 * n) .nein v = .abgelehnt := by
   unfold beschluss
-  simp only [mehrAlsHaelfte_gleichstand_abgelehnt, Bool.false_eq_true, ite_false]
+  have h0 : ¬ (2 * n < n) := by omega
   have : ¬ (2 * n < 2 * n) := by omega
-  simp [this]
+  simp [mehrAlsHaelfte_gleichstand_abgelehnt, h0, this]
 
-/-- Gleichstand bei einem Bescheid entscheidet der Vorsitz: fünf von zehn, Vorsitz dafür, ist angenommen; ohne ihn abgelehnt. -/
-theorem beschluss_gleichstand_bescheid :
-    beschluss 5 10 .ja true = .angenommen ∧ beschluss 5 10 .ja false = .abgelehnt := by decide
+/-- Gleichstand bei einem Bescheid entscheidet der Vorsitz, für alle Gleichstände `2 * n` von `2 * n`: Vorsitz dafür ist
+angenommen, Vorsitz dagegen abgelehnt (Voraussetzung `ja ≤ anwesend` ist hier erfüllt, es ist genau die Hälfte). -/
+theorem beschluss_gleichstand_bescheid (n : Nat) :
+    beschluss n (2 * n) .ja true = .angenommen ∧ beschluss n (2 * n) .ja false = .abgelehnt := by
+  unfold beschluss
+  have h0 : ¬ (2 * n < n) := by omega
+  have h1 : ¬ (2 * n < 2 * n) := by omega
+  simp [mehrAlsHaelfte_gleichstand_abgelehnt, h0, h1]
 
 /-- Ist die Bescheid-Frage offen, bleibt auch ein Gleichstand offen. -/
 example : beschluss 5 10 .offen true = .offen := by decide

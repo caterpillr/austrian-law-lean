@@ -24,16 +24,22 @@ Abfrage nicht durchgeführt: Das Modul stützt sich auf den Wortlaut.
 
 ## Befunde
 
-* **Fünf Werktage, nicht Kalendertage (`rechtzeitig_fuenf_werktage`).** Die Einladung muss fünf Werktage vor der Sitzung
-  eingelangt sein. Das Modell nimmt die Zahl der Werktage als Eingabe; wie man Werktage zählt, sagt die Gemeindeordnung nicht.
+* **Fünf Werktage, nicht Kalendertage (`rechtzeitig_fuenf_werktage`).** Nach § 34 Abs 2 Satz 3 ist die Einladung rechtzeitig, „wenn“
+  sie spätestens fünf Werktage vor dem Beginn der Sitzung eingelangt ist. Lesart: Das Modell liest das als hinreichende Bedingung
+  (fünf Werktage reichen sicher). Ob eine Einladung mit vier Werktagen unrechtzeitig ist, sagt der Text nicht ausdrücklich;
+  `rechtzeitigFestgestellt` ist dort `false` und heißt nur „nicht festgestellt“, nicht „unrechtzeitig“. Die Zahl der Werktage
+  ist eine Eingabe; wie man Werktage zählt, sagt die Gemeindeordnung nicht.
 * **Mehr als die Hälfte reicht zur Beschlussfähigkeit (`beschlussfaehig_mehr_als_haelfte`).** Anders als in Kärnten, der
   Steiermark, dem Burgenland und Niederösterreich verlangt Tirol nicht zwei Drittel.
 * **Stimmengleichheit ist abgelehnt (`beschluss_gleichstand_abgelehnt`).** Enthaltung zählt als Nein.
 
 ## Nicht modelliert
 
-* § 34 Abs 1 erster Satz (vierteljährliche Mindestsitzung), § 34 Abs 2 Satz 3 und 4 (Form der Zustellung, Telegrafie und
-  automationsunterstützte Übermittlung) und § 34 Abs 3 (Befangenheit und Verhinderung).
+* § 34 Abs 1 Satz 1 (vierteljährliche Mindestsitzung), § 34 Abs 1 Satz 2 (Einberufung „innerhalb einer Woche“ nach dem
+  Verlangen) und Satz 3 (Beginn der Sitzung „innerhalb von zwei Wochen“): die Fristen sind nicht gerechnet, das Modell prüft
+  nur das Drittel (`verlangenReicht`).
+* § 34 Abs 2 Satz 1, 2 und 4 (schriftliche Einladung, Inhalt, Form der Zustellung, Telegrafie und automationsunterstützte
+  Übermittlung) und § 34 Abs 3 (Befangenheit und Verhinderung).
 * Die Zählung der Werktage: die Gemeindeordnung definiert „Werktag“ nicht; ob Samstage oder Feiertage zählen, ist offen.
   Das Modell nimmt die Zahl als Eingabe und entscheidet die Zählweise nicht.
 * § 35 Abs 2 (Aufnahme von Verhandlungsgegenständen, die nicht auf der Tagesordnung stehen) und § 35 Abs 3 (Dringlichkeit mit
@@ -48,8 +54,9 @@ namespace AustrianLawLean.TirGO.Gemeinderat
 
 open AustrianLawLean.GemeindeOrdnung.Beschluss
 
-/-- § 34 Abs 2: die Einladung ist rechtzeitig, wenn sie spätestens fünf Werktage vor der Sitzung eingelangt ist.
-Die Zahl der Werktage ist eine Eingabe; die Zählweise ist offen (Dateikopf). -/
+/-- § 34 Abs 2 Satz 3: die Einladung ist rechtzeitig, wenn sie spätestens fünf Werktage vor der Sitzung eingelangt ist.
+Lesart: „wenn“ als hinreichende Bedingung; `true` heißt „steht als rechtzeitig fest“, `false` heißt nur „nicht festgestellt“,
+nicht „unrechtzeitig“ (Befund). Die Zahl der Werktage ist eine Eingabe; die Zählweise ist offen (Dateikopf). -/
 def rechtzeitigFestgestellt (werktage : Nat) : Bool := 5 ≤ werktage
 
 /-- § 44: beschlussfähig, wenn mehr als die Hälfte der Mitglieder anwesend ist. -/
@@ -60,15 +67,15 @@ def verlangenReicht (verlangende mitglieder : Nat) : Bool := mindestensEinTeil 3
 
 /-- § 45 Abs 2: die Mehrheit der Stimmen der anwesenden Mitglieder; Enthaltung gilt als Nein; bei Gleichstand ist der
 Antrag abgelehnt. -/
-def beschluss (ja anwesend : Nat) : Ergebnis :=
-  if mehrAlsHaelfte ja anwesend then .angenommen else .abgelehnt
+def beschluss (ja anwesend : Nat) : Ergebnis := einfacheMehrheit ja anwesend
 
 /-! ## Einberufung -/
 
-/-- Beispiel: fünf Werktage reichen; vier nicht. -/
+/-- Beispiel: fünf Werktage stehen als rechtzeitig fest; bei vier steht es nicht fest. -/
 example : rechtzeitigFestgestellt 5 = true ∧ rechtzeitigFestgestellt 4 = false := by decide
 
-/-- Grenze: der fünfte Werktag ist noch rechtzeitig, der vierte nicht mehr. -/
+/-- Grenze: fünf Werktage stehen als rechtzeitig fest, bei vier Werktagen steht das nicht fest (ob die Einladung dann
+unrechtzeitig ist, sagt der Text nicht; Lesart im Befund). -/
 theorem rechtzeitig_fuenf_werktage : rechtzeitigFestgestellt 5 = true ∧ rechtzeitigFestgestellt 4 = false := by
   decide
 
@@ -77,7 +84,7 @@ theorem rechtzeitig_fuenf_werktage : rechtzeitigFestgestellt 5 = true ∧ rechtz
 /-- Beispiel: zehn Mitglieder, sechs Anwesende sind beschlussfähig (mehr als die Hälfte); fünf nicht. -/
 example : beschlussfaehig 6 10 = true ∧ beschlussfaehig 5 10 = false := by decide
 
-/-- Mehr als die Hälfte heißt bei geradem Mitgliederstand: die Hälfte allein reicht nicht. -/
+/-- Mehr als die Hälfte heißt bei geradem Mitgliederstand `2 * n`: genau die Hälfte (`n` Anwesende) reicht nicht. -/
 theorem beschlussfaehig_mehr_als_haelfte (n : Nat) : beschlussfaehig n (2 * n) = false := by
   unfold beschlussfaehig mehrAlsHaelfteDerMitglieder
   simp only [decide_eq_false_iff_not]
@@ -91,6 +98,6 @@ example : beschluss 6 10 = .angenommen ∧ beschluss 5 10 = .abgelehnt := by dec
 /-- Gleichstand ist nie angenommen (§ 45 Abs 2 Satz 3). -/
 theorem beschluss_gleichstand_abgelehnt (n : Nat) : beschluss n (2 * n) = .abgelehnt := by
   unfold beschluss
-  simp only [mehrAlsHaelfte_gleichstand_abgelehnt, Bool.false_eq_true, ite_false]
+  exact einfacheMehrheit_gleichstand n
 
 end AustrianLawLean.TirGO.Gemeinderat

@@ -36,6 +36,12 @@ inductive Ergebnis where
 /-- Einfache Mehrheit der anwesenden Mitglieder: mehr als die Hälfte stimmt zu, `ja` von `anwesend`. -/
 def mehrAlsHaelfte (ja anwesend : Nat) : Bool := 2 * ja > anwesend
 
+/-- Einfache Mehrheit mit Gleichstand als Ablehnung, für die Gesetze ohne Stichentscheid und ohne weitere Bedingung:
+mehr als die Hälfte der Anwesenden stimmt zu, sonst abgelehnt. Eine unmögliche Eingabe (mehr Zustimmungen als Anwesende) entscheidet
+das Modell nicht: `offen`. -/
+def einfacheMehrheit (ja anwesend : Nat) : Ergebnis :=
+  if anwesend < ja then .offen else if mehrAlsHaelfte ja anwesend then .angenommen else .abgelehnt
+
 /-- Mindestens zwei Drittel der Mitglieder sind anwesend: `2 * mitglieder ≤ 3 * anwesend`. -/
 def mindestensZweiDrittel (anwesend mitglieder : Nat) : Bool := 2 * mitglieder ≤ 3 * anwesend
 
@@ -68,6 +74,14 @@ example : mehrAlsHaelfte 5 10 = false ∧ mehrAlsHaelfte 6 10 = true := by decid
 theorem mehrAlsHaelfte_gleichstand_abgelehnt (n : Nat) : mehrAlsHaelfte n (2 * n) = false := by
   simp only [mehrAlsHaelfte, decide_eq_false_iff_not]
   omega
+
+/-- Bei Gleichstand (`ja` genau die Hälfte der Anwesenden) ist `einfacheMehrheit` abgelehnt, für jedes `n`. -/
+theorem einfacheMehrheit_gleichstand (n : Nat) : einfacheMehrheit n (2 * n) = .abgelehnt := by
+  have h1 : ¬ (2 * n < n) := by omega
+  simp [einfacheMehrheit, mehrAlsHaelfte_gleichstand_abgelehnt, h1]
+
+/-- Unmögliche Eingabe: mehr Zustimmungen als Anwesende ist `offen`, nicht angenommen. -/
+example : einfacheMehrheit 11 10 = .offen := by decide
 
 /-- Die Zweidrittelschwelle ist genau die Aufrundung der Teilzahl: `anwesend ≥ ⌈2 · mitglieder / 3⌉`.
 Das ist die Regel des § 56 Abs 3 StmkGO („jede sich ergebende Teilzahl nach oben aufzurunden“). -/

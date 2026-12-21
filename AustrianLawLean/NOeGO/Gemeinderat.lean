@@ -1,5 +1,7 @@
 import AustrianLawLean.GemeindeOrdnung.Beschluss
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.ARG.Feiertage
 
 /-!
 # NÖ Gemeindeordnung 1973: Einberufung, Beschlussfähigkeit und Abstimmung des Gemeinderates
@@ -30,18 +32,27 @@ Abfrage nicht durchgeführt: Das Modul stützt sich auf den Wortlaut.
 
 ## Befunde
 
-* **Fünf Tage, mit einer Verschiebung am Wochenende und an Feiertagen (`vorlauf`).** Weniger als fünf Tage ist nicht
+* **Fünf Tage, mit einer Verschiebung am Wochenende und an Feiertagen (`vorlauf`, `vorlaufDatum`).** Weniger als fünf Tage ist nicht
   rechtzeitig, außer das Mitglied erscheint oder gibt Kenntnis bekannt. Fünf oder mehr Tage sind nicht immer genug: fällt
-  der Stichtag auf einen Samstag, Sonntag oder Feiertag, verschiebt der Text die Frist auf den Werktag davor. Diese Verschiebung
-  ist nicht modelliert; deshalb ist der Vorlauf ab fünf Tagen `offen` und nicht `ja`; wie weit die Verschiebung reicht, ist eine offene Lesart.
+  der Stichtag auf einen Samstag, Sonntag oder Feiertag, verschiebt der Text die Frist auf den Werktag davor. `vorlauf` zählt nur
+  Tage und kann diese Verschiebung nicht rechnen; deshalb ist dort der Vorlauf ab fünf Tagen `offen` und nicht `ja`. `vorlaufDatum`
+  rechnet mit den Daten von Zustellung und Sitzung: der Stichtag (fünf Tage vor der Sitzung) rückt, wenn er auf einen Samstag, Sonntag
+  oder Feiertag nach dem Kalender des ARG fällt, auf den vorhergehenden Werktag zurück (`Grundlagen.Fristende.rueckVerschiebeP`).
+  Lesart (nicht ausgewiesen im Text, Kopf): „Werktag“ ist hier ein Tag, der nicht Samstag, Sonntag oder Feiertag ist, denn der Satz
+  nennt den Samstag ausdrücklich neben Sonn- und Feiertag; „verlängert sich diese Frist auf den vorhergehenden Werktag“ ist so
+  gelesen, dass die Einberufung dann spätestens am vorhergehenden Werktag zugestellt sein muss (die Frist des Vorlaufs wird länger, nie kürzer).
 * **Zwei Drittel zur Zeit der Beschlussfassung, in der zweiten Sitzung mehr als die Hälfte (`beschlussfaehig_zweidrittel`).**
 * **Enthaltung ist unzulässig (`beschluss_gleichstand_abgelehnt`).** Wer nicht zustimmt, stimmt gegen den Antrag; ein Gleichstand
   ist abgelehnt.
 
 ## Nicht modelliert
 
-* § 45 Abs 2 Satz 2 (Frist „drei Wochen“) und die Verschiebung nach § 45 Abs 3 Satz 2 (Samstag, Sonntag, Feiertag): die
-  Kalender sind nicht gerechnet; siehe Befunde.
+* § 45 Abs 2 (Frist „acht Tage“ zur Einberufung und „drei Wochen“ zur Abhaltung nach dem Verlangen): nicht gerechnet, nur das
+  Drittel (`verlangenReicht`).
+* § 45 Abs 3 Satz 1 und die Verschiebung nach Satz 2 gerechnet nur in `vorlaufDatum` (Daten); `vorlauf` (Tage) rechnet sie nicht.
+* § 48 Abs 2 Satz 1 und § 48 Abs 3 (die zweite Sitzung setzt die zweite Einberufung und das Nichterscheinen voraus, ausdrücklicher
+  Hinweis in der zweiten Einberufung): `beschlussfaehigZweiteSitzung` prüft nur die Anwesenheit, die Voraussetzungen sind Annahme des Aufrufers.
+* Unmögliche Eingaben (mehr Zustimmungen als Anwesende) entscheidet `beschluss` nicht: das Ergebnis ist dort `offen`.
 * § 45 Abs 3 Satz 3 bis 6 (elektronische Übermittlung, Zustellgesetz, telefonische Bekanntgabe).
 * § 45 Abs 4 (Abwesenheit von der Abgabestelle) und § 47 (Befreiung von der Anwesenheitspflicht).
 * § 50 (Befangenheit) und § 51 Abs 3 (Form der Abstimmung).
@@ -62,6 +73,23 @@ Kenntnis bekannt gegeben hat. -/
 def vorlauf (tage : Nat) (geheilt : Bool) : Wertung :=
   if geheilt then .ja else if 5 ≤ tage then .offen else .nein
 
+/-- Frei von Fristende im Sinn von § 45 Abs 3 Satz 2: Samstag, Sonntag (Wochentag 5 und 6 nach `AVG.Fristen.wtNr`) oder gesetzlicher
+Feiertag nach § 7 Abs 2 ARG. -/
+def stichtagFrei (t : AustrianLawLean.AVG.Fristen.Tag) : Bool :=
+  decide (5 ≤ AustrianLawLean.AVG.Fristen.wtNr t) ||
+    AustrianLawLean.ARG.Feiertage.istFeiertag (AustrianLawLean.Grundlagen.Datum.ofTag t)
+
+/-- § 45 Abs 3 Satz 1 und 2: der späteste Tag der Zustellung. Der Stichtag ist der fünfte Tag vor der Sitzung; fällt er auf einen
+Samstag, Sonntag oder Feiertag, ist es der vorhergehende Werktag (`rueckVerschiebeP`, höchstens `maxVerschiebung` Schritte). -/
+def stichtag (sitzung : AustrianLawLean.Grundlagen.Datum) : AustrianLawLean.AVG.Fristen.Tag :=
+  AustrianLawLean.Grundlagen.Fristende.rueckVerschiebeP stichtagFrei AustrianLawLean.AVG.Fristen.maxVerschiebung (sitzung.toTag - 5)
+
+/-- § 45 Abs 3: wie `vorlauf`, aber aus den Daten von Zustellung und Sitzung, mit der Verschiebung des Stichtags auf den
+vorhergehenden Werktag (Lesart im Befund). Ohne Heilung ist die Zustellung am Stichtag oder früher `ja`, später `nein`; `geheilt`
+(Erscheinen oder Kenntnisbekanntgabe) ist immer `ja`. -/
+def vorlaufDatum (sitzung zustellung : AustrianLawLean.Grundlagen.Datum) (geheilt : Bool) : Wertung :=
+  if geheilt then .ja else if zustellung.toTag ≤ stichtag sitzung then .ja else .nein
+
 /-- § 48 Abs 1: beschlussfähig, wenn mindestens zwei Drittel der Mitglieder zur Zeit der Beschlussfassung anwesend sind. -/
 def beschlussfaehig (anwesend mitglieder : Nat) : Bool := mindestensZweiDrittel anwesend mitglieder
 
@@ -73,8 +101,7 @@ def verlangenReicht (verlangende mitglieder : Nat) : Bool := mindestensEinTeil 3
 
 /-- § 51 Abs 1, 2 und 4: mehr als die Hälfte der anwesenden Mitglieder stimmt zu. Enthaltung gibt es nicht; `ja` und
 `anwesend` zählen alle Stimmen, `anwesend - ja` sind die Gegenstimmen. Bei Gleichstand ist der Antrag abgelehnt. -/
-def beschluss (ja anwesend : Nat) : Ergebnis :=
-  if mehrAlsHaelfte ja anwesend then .angenommen else .abgelehnt
+def beschluss (ja anwesend : Nat) : Ergebnis := einfacheMehrheit ja anwesend
 
 /-! ## Einberufung -/
 
@@ -94,6 +121,21 @@ theorem vorlauf_fuenf_tage (tage : Nat) :
     simp [h, hn]
   · have hl : tage < 5 := by omega
     simp [h, hl]
+
+/-- Grenzfall ohne Verschiebung: Sitzung am Mittwoch, 14. Oktober 2026; der fünfte Tag davor ist Freitag, 9. Oktober 2026
+(Werktag). Zustellung am 9. Oktober ist rechtzeitig, am 10. Oktober (Samstag) nicht. -/
+example : vorlaufDatum ⟨2026, 10, 14⟩ ⟨2026, 10, 9⟩ false = .ja ∧ vorlaufDatum ⟨2026, 10, 14⟩ ⟨2026, 10, 10⟩ false = .nein := by
+  decide +kernel
+
+/-- Grenzfall mit Verschiebung vom Wochenende: Sitzung am Donnerstag, 22. Oktober 2026; der fünfte Tag davor ist Samstag,
+17. Oktober 2026, die Frist rückt auf Freitag, 16. Oktober 2026: Zustellung am 16. Oktober ist rechtzeitig, am 17. Oktober (Samstag) nicht. -/
+example : vorlaufDatum ⟨2026, 10, 22⟩ ⟨2026, 10, 16⟩ false = .ja ∧ vorlaufDatum ⟨2026, 10, 22⟩ ⟨2026, 10, 17⟩ false = .nein := by
+  decide +kernel
+
+/-- Grenzfall Feiertag: Sitzung am Sonntag, 13. Dezember 2026; der fünfte Tag davor ist Dienstag, 8. Dezember 2026 (Mariä Empfängnis,
+Feiertag), die Frist rückt auf Montag, 7. Dezember 2026: Zustellung am 7. Dezember ist rechtzeitig, am 8. Dezember nicht. -/
+example : vorlaufDatum ⟨2026, 12, 13⟩ ⟨2026, 12, 7⟩ false = .ja ∧ vorlaufDatum ⟨2026, 12, 13⟩ ⟨2026, 12, 8⟩ false = .nein := by
+  decide +kernel
 
 /-! ## Beschlussfähigkeit -/
 
@@ -121,6 +163,6 @@ example : beschluss 6 10 = .angenommen ∧ beschluss 5 10 = .abgelehnt := by dec
 /-- Gleichstand ist nie angenommen (§ 51 Abs 4). -/
 theorem beschluss_gleichstand_abgelehnt (n : Nat) : beschluss n (2 * n) = .abgelehnt := by
   unfold beschluss
-  simp only [mehrAlsHaelfte_gleichstand_abgelehnt, Bool.false_eq_true, ite_false]
+  exact einfacheMehrheit_gleichstand n
 
 end AustrianLawLean.NOeGO.Gemeinderat
