@@ -660,6 +660,7 @@ import AustrianLawLean.BVG.VfGHWahlen
 import AustrianLawLean.BVG.VfGHZustaendigkeit
 import AustrianLawLean.BVG.Volksanwaltschaft
 import AustrianLawLean.BVG.VolksanwaltschaftOrganisation
+import AustrianLawLean.BVG.VolksanwaltschaftOrganisationAllaussagen
 import AustrianLawLean.BVG.Vollziehung
 import AustrianLawLean.BVwAbgV.Tarif
 import AustrianLawLean.BWAG.Abgabe
@@ -1463,6 +1464,7 @@ import AustrianLawLean.Fragen.VerwaltungspraxisWegzug
 import AustrianLawLean.Fragen.VerwaltungspraxisWertpapiere
 import AustrianLawLean.Fragen.VerwaltungspraxisWohnung
 import AustrianLawLean.Fragen.Verwaltungsverfahren
+import AustrianLawLean.Fragen.VolksanwaltschaftAllaussagen
 import AustrianLawLean.Fragen.Volksbegehren
 import AustrianLawLean.Fragen.Vormerkungen
 import AustrianLawLean.Fragen.Waehlerevidenz
