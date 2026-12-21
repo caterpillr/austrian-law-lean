@@ -1307,6 +1307,7 @@ import AustrianLawLean.Fragen.Kohleabgabe
 import AustrianLawLean.Fragen.KommunalsteuerAllaussagen
 import AustrianLawLean.Fragen.Konsumentenschutz
 import AustrianLawLean.Fragen.Kopftuchverbot
+import AustrianLawLean.Fragen.KorruptionAllaussagen
 import AustrianLawLean.Fragen.Kraftstoff
 import AustrianLawLean.Fragen.Krankenstand
 import AustrianLawLean.Fragen.Krankenversicherung
@@ -2229,6 +2230,7 @@ import AustrianLawLean.StGB.Kindesmissbrauchsmaterial
 import AustrianLawLean.StGB.Koerperverletzung
 import AustrianLawLean.StGB.Kommunikationsgeheimnis
 import AustrianLawLean.StGB.Korruption
+import AustrianLawLean.StGB.KorruptionAllaussagen
 import AustrianLawLean.StGB.Krida
 import AustrianLawLean.StGB.KriminelleVereinigung
 import AustrianLawLean.StGB.Kurpfuscherei
