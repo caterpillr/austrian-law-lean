@@ -2168,7 +2168,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/EStG/Arbeitgebererklaerung.lean"
+        "AustrianLawLean/EStG/Arbeitgebererklaerung.lean",
+        "AustrianLawLean/EStG/ArbeitgebererklaerungAllaussagen.lean"
       ]
     },
     {
@@ -2181,7 +2182,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/EStG/Arbeitgebererklaerung.lean"
+        "AustrianLawLean/EStG/Arbeitgebererklaerung.lean",
+        "AustrianLawLean/EStG/ArbeitgebererklaerungAllaussagen.lean"
       ]
     },
     {

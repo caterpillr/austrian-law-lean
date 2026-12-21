@@ -830,6 +830,7 @@ import AustrianLawLean.EStG.Anlage2MutterTochter
 import AustrianLawLean.EStG.AnlagenUndFahrzeuge
 import AustrianLawLean.EStG.Anwendungsbeginn
 import AustrianLawLean.EStG.Arbeitgebererklaerung
+import AustrianLawLean.EStG.ArbeitgebererklaerungAllaussagen
 import AustrianLawLean.EStG.Arbeitgeberleistungen
 import AustrianLawLean.EStG.Bausparpraemie
 import AustrianLawLean.EStG.Belastung
@@ -1175,6 +1176,7 @@ import AustrianLawLean.Fragen.Abschluss2
 import AustrianLawLean.Fragen.Absetzbetraege
 import AustrianLawLean.Fragen.Adoption
 import AustrianLawLean.Fragen.Amtshaftung
+import AustrianLawLean.Fragen.ArbeitgebererklaerungAllaussagen
 import AustrianLawLean.Fragen.Arbeitnehmerschutz
 import AustrianLawLean.Fragen.Arbeitslosenversicherung
 import AustrianLawLean.Fragen.Arbeitsvertragscheck
