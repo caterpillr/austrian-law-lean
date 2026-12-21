@@ -11,16 +11,16 @@ dieses Modul ändert dort nichts, es beweist nur mehr über dieselben Definition
 Hier stehen Aussagen für **alle** Eingaben:
 
 * **Stimmrechtsmehrheit (§ 244 Abs 2 Z 1, Abs 4, Abs 5):** `mehrheit_zugerechnete_helfen`, `mehrheit_eigene_anteile_helfen`, `mehrheit_abzug_schadet`
-  (Richtung jeder Größe), `mehrheit_nie_zwei_direkte` (zwei Gesellschafter mit verschiedenen unmittelbaren Rechten haben nicht beide die Mehrheit),
+  (Richtung jeder Größe), `mehrheit_nie_zwei_direkte` (zwei Gesellschafter, deren unmittelbare Rechte sich nicht überschneiden, haben nicht beide die Mehrheit),
   `beherrschung_ja_bei_mehrheit` (feststehend schlägt offen), `beherrschung_nein_gdw`, `beherrschung_ja_gdw`.
 * **Pflicht (§ 244 Abs 1, 2):** `pflicht_unterschied_nur_privatstiftung` (nur eine Privatstiftung mit Sitz im Inland unterscheidet Wortlaut und Rechtsprechung,
-  RS0124997), `pflicht_privatstiftung_gdw` (und genau dann, wenn Leitung oder Beherrschung nicht verneint ist), `pflicht_feststehend_trotz_offen`.
+  RS0124997), `pflicht_privatstiftung_gdw` (und genau dann, wenn nicht beide, Leitung und Beherrschung, verneint sind), `pflicht_feststehend_trotz_offen`.
 * **Minderheit (§ 244 Abs 7 Satz 2, § 245 Abs 1 Z 1 lit c, Z 2):** `antrag_minderheit_gdw_drittland` (die Antragsschwelle ist die der qualifizierten Minderheit
   bei Sitz im Drittland), `qualifiziert_eu_impl_drittland`, `qualifiziert_mono_anteil`, `qualifiziert_anti_nennkapital`, und der Wechsel der Schwelle bei
-  **14 Millionen Euro Nennkapital** (`schwelle_eu_unter_14_mio`, `schwelle_eu_ab_14_mio`, `schwelle_drittland_unter_14_mio`, `schwelle_drittland_ab_14_mio`;
+  **14 Millionen Euro Nennkapital** (`schwelle_eu_bis_14_mio`, `schwelle_eu_ab_14_mio`, `schwelle_drittland_bis_14_mio`, `schwelle_drittland_ab_14_mio`;
   `schwelle_antrag_ab_14_mio`): bis dahin entscheidet allein der Prozentsatz, danach allein der Betrag.
 * **Größenmerkmale (§ 246 Abs 1, Abs 4):** `merkmale_mono_schwellen`, `merkmale_anti_kennzahlen`, `merkmale_arbeitnehmer_ueber_beide_noetig`,
-  `merkmale_arbeitnehmer_im_rahmen`, `schwellen_ordnung` (die Sätze ab 2024 sind je Merkmal höher als die bis 2023, netto niedriger als brutto),
+  `merkmale_arbeitnehmer_im_rahmen`, `schwellen_ordnung` (die Sätze ab 2024 sind bei Bilanzsumme und Umsatzerlösen höher als die bis 2023, die Arbeitnehmerzahl bleibt; netto nicht höher als brutto; *ausgewiesen*, Vergleich der Konstanten),
   `schwellen_fuenf_viertel`, `befreit_alt_impl_neu` (wer nach den Schwellen bis 2023 befreit war, ist es bei denselben Kennzahlen nach denen ab 2024),
   `befreit_neu_nicht_impl_alt` (die Umkehrung gilt nicht), `befreit_mono_schwellen`, `befreit_anti_kennzahlen`, `netto_impl_brutto_schwellen`.
 * **Stufe nach § 246 Abs 2 (RS0125598):** `wirksam_aendert_nur_bei_zwei_gleichen`, `wirksam_gleich_unabhaengig_von_bisher`,
@@ -31,29 +31,29 @@ Hier stehen Aussagen für **alle** Eingaben:
   `voraussetzungAbs1_drittland_unabhaengig`, `voraussetzungAbs1_drittland_ja_impl_eu_ja`, `voraussetzungAbs1_ohne_einbeziehung`,
   `groessenbefreiung_oeffentliches_interesse` (*ausgewiesen*, folgt unmittelbar aus der Definition).
 
-Alle Sätze gelten im Modell. **Lesarten**, die sie voraussetzen und die schon in `UGB.KonzernabschlussPflicht` stehen: „oder“ in „10% des Nennkapitals oder den anteiligen Betrag von 1 400 000 Euro“ (§ 245 Abs 1 Z 1 lit c) und in „den zwanzigsten Teil des Nennkapitals oder den anteiligen Betrag von 700 000 Euro“ (§ 244 Abs 7 Satz 2) heißt: jede der beiden
-Größen genügt; die beiden Stichtage des § 246 Abs 1 und die zwei Geschäftsjahre des Abs 2 sind dieselbe Folge von Stichtagen; welcher Schwellensatz gilt, wählt der Aufrufer.
+Alle Sätze gelten im Modell. **Lesarten**, die sie voraussetzen: „oder“ in „10% des Nennkapitals oder den anteiligen Betrag von 1 400 000 Euro“ (§ 245 Abs 1 Z 1 lit c) und in „den zwanzigsten Teil des Nennkapitals oder den anteiligen Betrag von 700 000 Euro“ (§ 244 Abs 7 Satz 2) heißt: jede der beiden
+Größen genügt (diese Lesart steht erst hier, nicht in `UGB.KonzernabschlussPflicht`, wo `qualifizierteMinderheit` sie voraussetzt; die andere Lesart „jeweils der höhere Wert“ verlangte bei 100 Millionen Euro Nennkapital 10 Millionen statt 1,4 Millionen Euro, siehe `lesart_oder_gegen_hoeherer_wert`); die beiden Stichtage des § 246 Abs 1 und die zwei Geschäftsjahre des Abs 2 sind dieselbe Folge von Stichtagen; welcher Schwellensatz gilt, wählt der Aufrufer.
 Die Sätze zu den Schwellen ab 2024 sagen nichts darüber, ab wann die Anmerkungen gelten.
 
 ## Befunde
 
-* **Die Schwelle der Minderheit wechselt bei 14 Millionen Euro Nennkapital (`schwelle_eu_unter_14_mio`, `schwelle_eu_ab_14_mio`, `schwelle_drittland_unter_14_mio`,
+* **Die Schwelle der Minderheit wechselt bei 14 Millionen Euro Nennkapital (`schwelle_eu_bis_14_mio`, `schwelle_eu_ab_14_mio`, `schwelle_drittland_bis_14_mio`,
   `schwelle_drittland_ab_14_mio`, `schwelle_antrag_ab_14_mio`).** Unter der Annahme, dass „oder“ jede der beiden Größen genügen lässt: Bei einem Nennkapital bis 14 Millionen Euro entscheidet
   nur der Hundertsatz (10 % bei Sitz in der EU oder im EWR, 5 % im Drittland und beim Antrag nach § 244 Abs 7), ab 14 Millionen Euro nur der Betrag (1 400 000 beziehungsweise 700 000 Euro);
   bei genau 14 Millionen Euro fallen beide zusammen. Der Betrag wirkt also als Deckel des Hundertsatzes. Das folgt aus den Zahlen des Gesetzes, die Rechtsprechung dazu wurde nicht gesucht.
-* **Die Antragsschwelle des § 244 Abs 7 und die Sperrminderheit des § 245 bei Sitz im Drittland sind im Modell dieselbe Schwelle (`antrag_minderheit_gdw_drittland`).** Das Gesetz
+* **Die Antragsschwelle des § 244 Abs 7 und die qualifizierte Minderheit des § 245 Abs 1 Z 2 (Sitz im Drittland) sind im Modell dieselbe Schwelle (`antrag_minderheit_gdw_drittland`).** Das Gesetz
   nennt zweimal „den zwanzigsten Teil des Nennkapitals oder den anteiligen Betrag von 700 000 Euro“ beziehungsweise „5 % … oder 700 000 Euro“; das Modell hat dafür zwei Funktionen, die dasselbe
   rechnen. Kein Befund über das Recht, sondern über die Konsistenz des Modells: Ändert eine Novelle eine der beiden Schwellen, bricht dieser Satz.
 * **Wer im EU-Fall verlangen kann, kann es auch im Drittland (`qualifiziert_eu_impl_drittland`):** Die EU-Schwelle ist die höhere; eine Minderheit, die sie erreicht, erreicht die niedrigere auch.
-* **Die höheren Schwellen ab 2024 sind je Merkmal genau das Fünffache durch vier (`schwellen_fuenf_viertel`) und niemals strenger (`befreit_alt_impl_neu`).** Mit den Schwellen ab 2024 ist
+* **Die höheren Schwellen ab 2024 sind bei Bilanzsumme und Umsatzerlösen das Fünffache durch vier der früheren, die Arbeitnehmerzahl bleibt bei 250 (`schwellen_fuenf_viertel`, *ausgewiesen*: Vergleich der Konstanten des Modells); sie sind niemals strenger (`befreit_alt_impl_neu`).** Mit den Schwellen ab 2024 ist
   bei gleichen Kennzahlen jede Befreiung gegeben, die es mit denen bis 2023 gab; umgekehrt nicht (`befreit_neu_nicht_impl_alt`). Welcher Satz für welches Geschäftsjahr gilt, sagt das Modell nicht.
-* **Ein einzelnes abweichendes Geschäftsjahr ändert die Stufe der Befreiung nie (`wirksam_einzelnes_abweichendes_jahr`, `wirksam_nach_wechsel_haelt_ein_jahr`).** Wechsel gibt es nur,
+* **Ein einzelnes abweichendes Geschäftsjahr ändert die Stufe der Befreiung in der Reihe `z, !z, z` nie (`wirksam_einzelnes_abweichendes_jahr`, `wirksam_nach_wechsel_haelt_ein_jahr`).** Wechsel gibt es nur,
   wenn die Merkmale an zwei aufeinanderfolgenden Stichtagen gleich ausgehen; das ist die Lesart des Modells von § 246 Abs 2 mit RS0125598, nicht mehr.
 * **Feststehend schlägt offen:** Fehlt eine der fünf Voraussetzungen des § 245 Abs 2 sicher, ist die Befreiung ausgeschlossen, auch wenn die übrigen offen sind und auch wenn Abs 1 offen ist
   (`voraussetzungenAbs2_nein_gdw`, `befreiung_ausgeschlossen_bei_abs2_nein`). Hat das Mutterunternehmen sicher die Stimmrechtsmehrheit, ist die Beherrschung `ja`, gleich was bei Z 2 bis 4 offen ist
-  (`beherrschung_ja_bei_mehrheit`).
+  (`beherrschung_ja_bei_mehrheit`, *ausgewiesen*).
 * **Die Privatstiftung ist der einzige Fall, in dem Wortlaut und Rechtsprechung bei der Pflicht auseinandergehen (`pflicht_unterschied_nur_privatstiftung`).** Der Wortlaut schweigt dort
-  (`nichtGeregelt`), die Rechtsprechung (RS0124997) bejaht die Pflicht, sobald Leitung oder Beherrschung nicht verneint ist (`pflicht_privatstiftung_gdw`). Der Satz hängt am Modell, das den Wortlaut
+  (`nichtGeregelt`), die Rechtsprechung (RS0124997) bejaht die Pflicht oder lässt sie offen, sobald nicht beide, Leitung und Beherrschung, verneint sind (`pflicht_privatstiftung_gdw`). Der Satz hängt am Modell, das den Wortlaut
   für Kapitalgesellschaften unverändert lässt.
 
 ## Nicht modelliert
@@ -65,7 +65,7 @@ Wie in `UGB.KonzernabschlussPflicht`. Neu hier nicht hinzugekommen. Nicht bewies
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 244, 245, 246 UGB (Ergänzung zu `UGB/KonzernabschlussPflicht.lean`; Rechtsprechung dort) | `schwelle_eu_ab_14_mio`, `antrag_minderheit_gdw_drittland`, `befreit_alt_impl_neu`, `wirksam_nach_wechsel_haelt_ein_jahr`, `voraussetzungenAbs2_nein_gdw`, `beherrschung_ja_bei_mehrheit`, `pflicht_unterschied_nur_privatstiftung`
+-- Modultabelle: §§ 244, 245, 246 UGB (Ergänzung zu `UGB/KonzernabschlussPflicht.lean`; Rechtsprechung dort) | `schwelle_eu_ab_14_mio`, `antrag_minderheit_gdw_drittland`, `befreit_alt_impl_neu`, `wirksam_nach_wechsel_haelt_ein_jahr`, `voraussetzungenAbs2_nein_gdw`, `pflicht_unterschied_nur_privatstiftung`
 
 namespace AustrianLawLean.UGB.KonzernabschlussPflichtAllaussagen
 
@@ -96,8 +96,8 @@ theorem mehrheit_abzug_schadet (s : Stimmrechte) (k l : Nat)
   simp only [Stimmrechte.mehrheit, decide_eq_true_eq] at h ⊢
   omega
 
-/-- § 244 Abs 2 Z 1: Zwei verschiedene Gesellschafter können nicht beide die Mehrheit der Stimmrechte aus ihren **unmittelbaren** Rechten haben: Haben beide (ohne zugerechnete oder abzuziehende Rechte)
-    dieselbe Gesamtzahl und dieselben eigenen Anteile des Tochterunternehmens vor sich, und sind ihre Rechte verschieden (zusammen nicht mehr als die verbleibenden Stimmrechte), hat höchstens einer die Mehrheit.
+/-- § 244 Abs 2 Z 1: Zwei Gesellschafter können nicht beide die Mehrheit der Stimmrechte aus ihren **unmittelbaren** Rechten haben: Haben beide (ohne zugerechnete oder abzuziehende Rechte)
+    dieselbe Gesamtzahl und dieselben eigenen Anteile des Tochterunternehmens vor sich, und machen ihre Rechte zusammen nicht mehr als die verbleibenden Stimmrechte aus, hat höchstens einer die Mehrheit.
     Die Aussage gilt nur für die Mehrheit nach Z 1; Z 2 bis 4 können zu mehreren Mutterunternehmen führen (Beherrschung ist keine Ausschließlichkeit). -/
 theorem mehrheit_nie_zwei_direkte (s t : Stimmrechte)
     (hs : s.zugerechnet = 0 ∧ s.fuerRechnungAnderer = 0 ∧ s.alsSicherheit = 0)
@@ -109,10 +109,11 @@ theorem mehrheit_nie_zwei_direkte (s t : Stimmrechte)
   simp only [Stimmrechte.mehrheit, decide_eq_true_eq] at h1 h2
   omega
 
-/-- Beispiel zu `mehrheit_nie_zwei_direkte`: Bei 100 Stimmen haben 60 und 40 nicht beide die Mehrheit; nur die 60 haben sie. -/
-example : (Stimmrechte.mk 60 0 0 0 100 0).mehrheit = true ∧ (Stimmrechte.mk 40 0 0 0 100 0).mehrheit = false := by decide
+/-- Beispiel zu `mehrheit_nie_zwei_direkte`: Bei 100 Stimmen haben 60 und 40 nicht beide die Mehrheit; nur die 60 haben sie, bei 50 und 50 hat keiner sie. -/
+example : (Stimmrechte.mk 60 0 0 0 100 0).mehrheit = true ∧ (Stimmrechte.mk 40 0 0 0 100 0).mehrheit = false ∧
+    (Stimmrechte.mk 50 0 0 0 100 0).mehrheit = false := by decide
 
-/-- § 244 Abs 2 Z 1 bis 4: Hat das Mutterunternehmen sicher die Stimmrechtsmehrheit, ist die Beherrschung `ja`, was auch immer bei Z 2 bis 4 offen ist (feststehend schlägt offen). -/
+/-- § 244 Abs 2 Z 1 bis 4: Hat das Mutterunternehmen sicher die Stimmrechtsmehrheit, ist die Beherrschung `ja`, was auch immer bei Z 2 bis 4 offen ist (feststehend schlägt offen; *ausgewiesen*, folgt aus der Definition). -/
 theorem beherrschung_ja_bei_mehrheit (s : Stimmrechte) (h : s.mehrheit = true) (z2 z3 z4 : Wertung) :
     beherrschung s z2 z3 z4 = .ja := by
   unfold beherrschung
@@ -141,8 +142,8 @@ theorem pflicht_unterschied_nur_privatstiftung (r : Rechtsform) (p s : Bool) (e 
   cases r <;> cases p <;> cases s <;>
     simp_all [pflichtMitRechtsprechung, pflichtWortlaut, istKapitalgesellschaft]
 
-/-- § 244 Abs 1 Satz 1 mit RS0124997: Bei einer Privatstiftung mit Sitz im Inland (keine Kapitalgesellschaft) weicht die Rechtsprechung vom Wortlaut ab genau dann, wenn weder die einheitliche Leitung noch die
-    Beherrschung verneint ist: Nur dann schweigt der Wortlaut (`nichtGeregelt`), während die Rechtsprechung die Pflicht bejaht oder offen lässt. -/
+/-- § 244 Abs 1 Satz 1 mit RS0124997: Bei einer Privatstiftung mit Sitz im Inland (keine Kapitalgesellschaft) weicht die Rechtsprechung vom Wortlaut ab genau dann, wenn nicht beide, einheitliche Leitung und
+    Beherrschung, verneint sind: Der Wortlaut schweigt dort immer (`nichtGeregelt`); die Rechtsprechung bejaht die Pflicht oder lässt sie offen, sobald eine der beiden Wertungen nicht `nein` ist. -/
 theorem pflicht_privatstiftung_gdw (e b : Wertung) :
     pflichtMitRechtsprechung .andere true true e b ≠ pflichtWortlaut .andere true e b ↔ Wertung.oder e b ≠ .nein := by
   cases e <;> cases b <;> simp [pflichtMitRechtsprechung, pflichtWortlaut, istKapitalgesellschaft, wennDann, Wertung.oder]
@@ -177,9 +178,9 @@ theorem qualifiziert_anti_nennkapital (sitz : Sitz) (a n n' : Nat) (hle : n' ≤
     qualifizierteMinderheit sitz a n' = true := by
   cases sitz <;> simp only [qualifizierteMinderheit, decide_eq_true_eq] at h ⊢ <;> omega
 
-/-- § 245 Abs 1 Z 1 lit c (EU oder EWR): Bis zu einem Nennkapital von 14 Millionen Euro (1 400 000 000 Cent) entscheidet nur der Hundertsatz: 10 % des Nennkapitals
+/-- § 245 Abs 1 Z 1 lit c (EU oder EWR): Bis einschließlich 14 Millionen Euro Nennkapital (1 400 000 000 Cent) entscheidet nur der Hundertsatz: 10 % des Nennkapitals
     (Lesart: „oder“ lässt jede der beiden Größen genügen). -/
-theorem schwelle_eu_unter_14_mio (a n : Nat) (hn : n ≤ 1400000000) :
+theorem schwelle_eu_bis_14_mio (a n : Nat) (hn : n ≤ 1400000000) :
     qualifizierteMinderheit .euOderEwr a n = true ↔ n ≤ 10 * a := by
   simp only [qualifizierteMinderheit, decide_eq_true_eq]
   omega
@@ -191,7 +192,7 @@ theorem schwelle_eu_ab_14_mio (a n : Nat) (hn : 1400000000 ≤ n) :
   omega
 
 /-- § 245 Abs 1 Z 2 (Drittland): Bis zu einem Nennkapital von 14 Millionen Euro entscheidet nur der Hundertsatz: 5 % des Nennkapitals. -/
-theorem schwelle_drittland_unter_14_mio (a n : Nat) (hn : n ≤ 1400000000) :
+theorem schwelle_drittland_bis_14_mio (a n : Nat) (hn : n ≤ 1400000000) :
     qualifizierteMinderheit .drittland a n = true ↔ n ≤ 20 * a := by
   simp only [qualifizierteMinderheit, decide_eq_true_eq]
   omega
@@ -209,10 +210,23 @@ theorem schwelle_antrag_ab_14_mio (a n : Nat) (hn : 1400000000 ≤ n) :
   rw [antrag_minderheit_gdw_drittland]
   exact schwelle_drittland_ab_14_mio a n hn
 
-/-- Beispiel zu `schwelle_eu_ab_14_mio` und `schwelle_eu_unter_14_mio`: Bei 100 Millionen Euro Nennkapital (10 000 000 000 Cent) genügen 1 400 000 Euro (obwohl nur 1,4 %), bei 5 Millionen Euro
-    (500 000 000 Cent) braucht es 500 000 Euro (10 %), und 499 999 Euro (49 999 900 Cent) genügen nicht. -/
+/-- Beispiel zu `schwelle_eu_ab_14_mio` und `schwelle_eu_bis_14_mio`: Bei 100 Millionen Euro Nennkapital (10 000 000 000 Cent) genügen 1 400 000 Euro (obwohl nur 1,4 %), bei 5 Millionen Euro
+    (500 000 000 Cent) braucht es 500 000 Euro (10 %), und 499 999,99 Euro (49 999 999 Cent) genügen nicht. -/
 example : qualifizierteMinderheit .euOderEwr 140000000 10000000000 = true ∧ qualifizierteMinderheit .euOderEwr 139999999 10000000000 = false ∧
-    qualifizierteMinderheit .euOderEwr 50000000 500000000 = true ∧ qualifizierteMinderheit .euOderEwr 49999990 500000000 = false := by decide
+    qualifizierteMinderheit .euOderEwr 50000000 500000000 = true ∧ qualifizierteMinderheit .euOderEwr 49999999 500000000 = false := by decide
+
+/-- Bei genau 14 Millionen Euro Nennkapital fallen Hundertsatz und Betrag zusammen: Die Schwelle ist dort 1 400 000 Euro (EU) beziehungsweise 700 000 Euro (Drittland), nach beiden Formen. -/
+theorem schwelle_bei_14_mio :
+    (∀ a, qualifizierteMinderheit .euOderEwr a 1400000000 = true ↔ 140000000 ≤ a) ∧ (∀ a, qualifizierteMinderheit .drittland a 1400000000 = true ↔ 70000000 ≤ a) :=
+  ⟨fun a => schwelle_eu_ab_14_mio a _ (by omega), fun a => schwelle_drittland_ab_14_mio a _ (by omega)⟩
+
+/-- Beispiel zu `schwelle_eu_bis_14_mio` und `schwelle_eu_ab_14_mio` an der Grenze: Bei 14 000 000,01 Euro Nennkapital genügen 1 400 000 Euro, obwohl 10 % davon mehr wären. -/
+example : qualifizierteMinderheit .euOderEwr 140000000 1400000001 = true ∧ ¬ (1400000001 ≤ 10 * 140000000) := by decide
+
+/-- Gegenlesart zu „oder“ (kein Satz des Gesetzes): Verlangte man den **höheren** der beiden Werte, bräuchte es bei 100 Millionen Euro Nennkapital 10 Millionen Euro statt 1,4 Millionen Euro; das Modell folgt der „oder“-Lesart
+    (`qualifizierteMinderheit`). -/
+theorem lesart_oder_gegen_hoeherer_wert :
+    qualifizierteMinderheit .euOderEwr 140000000 10000000000 = true ∧ ¬ (10000000000 ≤ 10 * 140000000) := by decide
 
 /-! ## § 246: Größenmerkmale und Schwellen -/
 
@@ -250,6 +264,9 @@ theorem merkmale_arbeitnehmer_im_rahmen (s : Schwellen) (b u a : Nat) (ha : a �
   by_cases h1 : b ≤ s.bilanzsumme <;> by_cases h2 : u ≤ s.umsatz <;> by_cases h3 : a ≤ s.arbeitnehmer <;>
     simp [h1, h2, h3] <;> omega
 
+/-- Beispiel zu `merkmale_arbeitnehmer_im_rahmen` und `merkmale_arbeitnehmer_ueber_beide_noetig` (Bruttoschwellen bis 2023): Mit 250 Arbeitnehmern genügt die Bilanzsumme im Rahmen allein, mit 251 nicht. -/
+example : merkmaleZutreffen bruttoBis2023 2400000000 9000000000 250 = true ∧ merkmaleZutreffen bruttoBis2023 2400000000 9000000000 251 = false := by decide
+
 /-- § 246 Abs 1 Z 1 und 2 mit Abs 4 (Anm. 1 bis 4): Die Schwellen ab 2024 sind je Merkmal nicht niedriger als die bis 2023, und die der Nettomethode je Merkmal nicht höher als die der Bruttomethode (je Zeitraum). -/
 theorem schwellen_ordnung :
     schwellenLe bruttoBis2023 bruttoAb2024 ∧ schwellenLe nettoBis2023 nettoAb2024 ∧
@@ -257,7 +274,7 @@ theorem schwellen_ordnung :
   refine ⟨?_, ?_, ?_, ?_⟩ <;> unfold schwellenLe <;> decide
 
 /-- § 246 Abs 4 Anm. 1 bis 4: Die Beträge ab 2024 sind bei Bilanzsumme und Umsatzerlösen je das Fünffache durch vier der früheren (30 : 24, 60 : 48, 25 : 20, 50 : 40), die Arbeitnehmerzahl ist unverändert 250.
-    Das ist eine Aussage über die im Modell stehenden Zahlen (Anmerkungen BGBl. II Nr. 318/2024), nicht über die Verordnungsermächtigung. -/
+    *Ausgewiesen:* eine Aussage über die im Modell stehenden Zahlen (Anmerkungen BGBl. II Nr. 318/2024), nicht über die Verordnungsermächtigung. -/
 theorem schwellen_fuenf_viertel :
     4 * bruttoAb2024.bilanzsumme = 5 * bruttoBis2023.bilanzsumme ∧ 4 * bruttoAb2024.umsatz = 5 * bruttoBis2023.umsatz ∧
     4 * nettoAb2024.bilanzsumme = 5 * nettoBis2023.bilanzsumme ∧ 4 * nettoAb2024.umsatz = 5 * nettoBis2023.umsatz ∧
@@ -330,7 +347,7 @@ theorem wirksam_gleich_unabhaengig_von_bisher (bisher bisher' z : Bool) :
     wirksamBefreit bisher z z = wirksamBefreit bisher' z z := by
   simp [wirksamBefreit]
 
-/-- § 246 Abs 2 mit RS0125598: Ein einzelnes abweichendes Geschäftsjahr ändert den Stand nie: War der Stand `z`, und ist ein Jahr `!z` und das nächste wieder `z`, bleibt der Stand
+/-- § 246 Abs 2 mit RS0125598: Ein einzelnes abweichendes Geschäftsjahr ändert den Stand in dieser Reihe nie (Stand `z`, Stichtage `z`, `!z`, `z`; andere Reihen folgen aus `wirksam_aendert_nur_bei_zwei_gleichen`): War der Stand `z`, und ist ein Jahr `!z` und das nächste wieder `z`, bleibt der Stand
     über beide Jahre `z`. -/
 theorem wirksam_einzelnes_abweichendes_jahr (z : Bool) :
     wirksamBefreit z z (!z) = z ∧ wirksamBefreit (wirksamBefreit z z (!z)) (!z) z = z := by
@@ -358,25 +375,25 @@ theorem voraussetzungenAbs2_ja_gdw (z1 z2 z3 z4 z5 : Wertung) :
     voraussetzungenAbs2 z1 z2 z3 z4 z5 = .ja ↔ (z1 = .ja ∧ z2 = .ja ∧ z3 = .ja ∧ z4 = .ja ∧ z5 = .ja) := by
   cases z1 <;> cases z2 <;> cases z3 <;> cases z4 <;> cases z5 <;> decide
 
-/-- § 245 Abs 1 und 2: Fehlt eine Voraussetzung des Abs 2 sicher, ist die Befreiung ausgeschlossen, auch wenn Abs 1 offen ist (feststehend schlägt offen; Abs 3 nicht eingerechnet, es gilt `false`). -/
+/-- § 245 Abs 1 und 2: Fehlt eine Voraussetzung des Abs 2 sicher, ist die Befreiung ausgeschlossen, auch wenn Abs 1 offen ist (feststehend schlägt offen; Abs 3 nicht eingerechnet, es gilt `false`). *Ausgewiesen:* folgt durch Entfalten der Definition. -/
 theorem befreiung_ausgeschlossen_bei_abs2_nein (abs1 : Wertung) : befreiung false abs1 .nein = .ausgeschlossen := by
   cases abs1 <;> rfl
 
-/-- § 245 Abs 3: Für eine Gesellschaft im Sinn des § 189a Z 1 lit a (kapitalmarktorientiert) ist die Befreiung ausgeschlossen, gleich wie Abs 1 und 2 ausgehen. -/
+/-- § 245 Abs 3: Für eine Gesellschaft im Sinn des § 189a Z 1 lit a (kapitalmarktorientiert) ist die Befreiung ausgeschlossen, gleich wie Abs 1 und 2 ausgehen. *Ausgewiesen:* folgt durch Entfalten der Definition. -/
 theorem befreiung_kapitalmarkt_ausgeschlossen (abs1 abs2 : Wertung) : befreiung true abs1 abs2 = .ausgeschlossen := by
   simp [befreiung]
 
-/-- § 245 Abs 1 bis 3: Die Befreiung besteht genau dann, wenn die Gesellschaft nicht kapitalmarktorientiert ist und Abs 1 und Abs 2 bejaht sind. -/
+/-- § 245 Abs 1 bis 3: Die Befreiung besteht genau dann, wenn die Gesellschaft nicht kapitalmarktorientiert ist und Abs 1 und Abs 2 bejaht sind. *Ausgewiesen:* folgt durch Entfalten der Definition. -/
 theorem befreiung_besteht_gdw (kapitalmarkt : Bool) (abs1 abs2 : Wertung) :
     befreiung kapitalmarkt abs1 abs2 = .besteht ↔ (kapitalmarkt = false ∧ abs1 = .ja ∧ abs2 = .ja) := by
   cases kapitalmarkt <;> cases abs1 <;> cases abs2 <;> decide
 
-/-- § 245 Abs 1 Z 2 (Drittland): Der Anteilsbesitz und die Zustimmung der anderen Anteilsinhaber sind unerheblich; nur das Verlangen der Minderheit oder des Aufsichtsrats zählt. -/
+/-- § 245 Abs 1 Z 2 (Drittland): Der Anteilsbesitz und die Zustimmung der anderen Anteilsinhaber sind unerheblich; nur das Verlangen der Minderheit oder des Aufsichtsrats zählt. *Ausgewiesen:* folgt durch Entfalten der Definition. -/
 theorem voraussetzungAbs1_drittland_unabhaengig (einbezogen : Bool) (a a' : Nat) (z z' : Bool) (v : Wertung) :
     voraussetzungAbs1 einbezogen .drittland a z v = voraussetzungAbs1 einbezogen .drittland a' z' v := by
   cases einbezogen <;> rfl
 
-/-- § 245 Abs 1 Z 1 und Z 2: Ist die Voraussetzung bei Sitz im Drittland sicher erfüllt (niemand hat rechtzeitig verlangt), ist sie es auch bei Sitz in der EU oder im EWR, bei jedem Anteilsbesitz. -/
+/-- § 245 Abs 1 Z 1 und Z 2: Ist die Voraussetzung bei Sitz im Drittland sicher erfüllt (niemand hat rechtzeitig verlangt), ist sie es auch bei Sitz in der EU oder im EWR, bei jedem Anteilsbesitz, **bei demselben Verlangen** `v` (in der Wirklichkeit hängt das Verlangen vom Sitz ab, siehe `qualifiziert_eu_impl_drittland`). -/
 theorem voraussetzungAbs1_drittland_ja_impl_eu_ja (einbezogen : Bool) (a a' : Nat) (z z' : Bool) (v : Wertung)
     (h : voraussetzungAbs1 einbezogen .drittland a z v = .ja) : voraussetzungAbs1 einbezogen .euOderEwr a' z' v = .ja := by
   have oj : ∀ x : Wertung, Wertung.oder x .ja = .ja := by intro x; cases x <;> rfl
@@ -385,7 +402,7 @@ theorem voraussetzungAbs1_drittland_ja_impl_eu_ja (einbezogen : Bool) (a a' : Na
   · have hv : Wertung.nicht v = .ja := by simpa [voraussetzungAbs1] using h
     simp only [voraussetzungAbs1, Bool.true_eq_false, ite_false, hv, oj]
 
-/-- § 245 Abs 1 Satz 1: Ist das Mutterunternehmen in keinen übergeordneten Konzernabschluss einbezogen, ist die Voraussetzung für jeden Sitz, Anteilsbesitz, jede Zustimmung und jedes Verlangen verneint. -/
+/-- § 245 Abs 1 Satz 1: Ist das Mutterunternehmen in keinen übergeordneten Konzernabschluss einbezogen, ist die Voraussetzung für jeden Sitz, Anteilsbesitz, jede Zustimmung und jedes Verlangen verneint. *Ausgewiesen:* folgt durch Entfalten der Definition. -/
 theorem voraussetzungAbs1_ohne_einbeziehung (sitz : Sitz) (a : Nat) (z : Bool) (v : Wertung) :
     voraussetzungAbs1 false sitz a z v = .nein := by
   cases sitz <;> rfl
