@@ -816,6 +816,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/EO/Unterlassung355.lean",
         "AustrianLawLean/KSchG/Strafbestimmungen.lean"
       ]
     },

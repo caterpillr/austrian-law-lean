@@ -127,6 +127,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/EO/Drittschuldnererklaerung300a.lean",
+        "AustrianLawLean/EO/Gemeinschaftsversteigerung352a.lean",
         "AustrianLawLean/EO/Verwalter308.lean",
         "AustrianLawLean/ZPO/Kosten.lean",
         "AustrianLawLean/ZPO/Kostenersatz41.lean"
@@ -316,6 +317,7 @@
       "dateien": [
         "AustrianLawLean/EO/Drittschuldnererklaerung300a.lean",
         "AustrianLawLean/EO/Gewaltschutz.lean",
+        "AustrianLawLean/EO/Handlung353.lean",
         "AustrianLawLean/EO/Ueberweisung303.lean",
         "AustrianLawLean/EO/Verwalter308.lean",
         "AustrianLawLean/EO/Verwertung269.lean",
@@ -341,7 +343,10 @@
         "AustrianLawLean/EO/Drittschuldnererklaerung300a.lean",
         "AustrianLawLean/EO/Freihandverkauf335.lean",
         "AustrianLawLean/EO/Gewaltschutz.lean",
+        "AustrianLawLean/EO/Haft360.lean",
+        "AustrianLawLean/EO/Handlung353.lean",
         "AustrianLawLean/EO/Ueberweisung303.lean",
+        "AustrianLawLean/EO/Unterlassung355.lean",
         "AustrianLawLean/EO/Verkauf264.lean",
         "AustrianLawLean/EO/Verwalter308.lean",
         "AustrianLawLean/EO/Verwertung269.lean",
@@ -1994,6 +1999,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
+        "AustrianLawLean/EO/Gemeinschaftsversteigerung352a.lean",
         "AustrianLawLean/ZPO/VersaeumungWiedereinsetzung.lean"
       ]
     },
@@ -2683,6 +2689,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
+        "AustrianLawLean/EO/Unterlassung355.lean",
         "AustrianLawLean/ZPO/Strafen220.lean"
       ]
     },
@@ -7083,6 +7090,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-19",
       "dateien": [
+        "AustrianLawLean/EO/Raeumung349.lean",
         "AustrianLawLean/ZPO/Bestandverfahren568.lean"
       ]
     },

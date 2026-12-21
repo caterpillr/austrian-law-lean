@@ -128,7 +128,7 @@ Nachlauf nach dem Review (nur die geänderten und neuen Definitionen `alsOrgan27
 
 * @nicht-modelliert p30/abs1/satz2: Die Bedachtnahme darauf, wann der Vollzug am wahrscheinlichsten erfolgreich ist, ist eine Einschätzung des Vollstreckungsorgans ohne Zahl, Frist oder Ausnahme. Der Text nennt keine Rechtsfolge einer Missachtung; das Modell nimmt keine an (Annahme) und rechnet die Zulässigkeit der Zeit nur nach Abs 2 (`vollzugszeit30`).
 
-Ferner nicht abgebildet: die Erzwingung nach §§ 346 ff selbst (Zwangsstrafen, Haftdauer; im Projekt nicht modelliert, `erzwingung27a` und `haft27a` geben nur die Befugnis), wer nach dem Völkerrecht Immunität genießt (Eingabe), die Beweislast nach RS0128009, die Einstellung nach § 39 Abs 1 Z 2 und RS0000683 und der nicht einschlägige Rechtssatz RS0110840.
+Ferner nicht abgebildet: die Erzwingung nach §§ 346 ff selbst (Zwangsstrafen, Haftdauer; in `Herausgabe346`, `Handlung353` und `Haft360`, `erzwingung27a` und `haft27a` geben nur die Befugnis), wer nach dem Völkerrecht Immunität genießt (Eingabe), die Beweislast nach RS0128009, die Einstellung nach § 39 Abs 1 Z 2 und RS0000683 und der nicht einschlägige Rechtssatz RS0110840.
 
 Keine Rechtsauskunft. Siehe README.
 -/
