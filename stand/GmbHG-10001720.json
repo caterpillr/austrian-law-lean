@@ -250,6 +250,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/EO/Gesellschaftsanteil339.lean",
         "AustrianLawLean/GmbHG/Geschaeftsanteile75.lean",
         "AustrianLawLean/GmbHG/Gesellschafter.lean"
       ]

@@ -770,6 +770,7 @@ import AustrianLawLean.EO.Drittschuldnererklaerung300a
 import AustrianLawLean.EO.Durchfuehrung276
 import AustrianLawLean.EO.Edikt167
 import AustrianLawLean.EO.Ediktsdatei71
+import AustrianLawLean.EO.Eigentumsvorbehalt336
 import AustrianLawLean.EO.Einmalig291d
 import AustrianLawLean.EO.Einstellung128
 import AustrianLawLean.EO.Einstellung148
@@ -783,6 +784,8 @@ import AustrianLawLean.EO.Existenzminimum
 import AustrianLawLean.EO.Fahrnis249
 import AustrianLawLean.EO.Forderungen289
 import AustrianLawLean.EO.Freibetrag291a
+import AustrianLawLean.EO.Freihandverkauf335
+import AustrianLawLean.EO.Gesellschaftsanteil339
 import AustrianLawLean.EO.Gewaltschutz
 import AustrianLawLean.EO.Kontenschutz292i
 import AustrianLawLean.EO.Kosten74
@@ -805,10 +808,12 @@ import AustrianLawLean.EO.Ueberweisung303
 import AustrianLawLean.EO.Umfang299
 import AustrianLawLean.EO.Unpfaendbar250
 import AustrianLawLean.EO.Unterhaltsexekution
+import AustrianLawLean.EO.Unternehmen341
 import AustrianLawLean.EO.Verbindung23
 import AustrianLawLean.EO.Verbindung33
 import AustrianLawLean.EO.Verkauf264
 import AustrianLawLean.EO.Verkaufsverwahrung274f
+import AustrianLawLean.EO.Vermoegensrecht326
 import AustrianLawLean.EO.Vermoegensverzeichnis47
 import AustrianLawLean.EO.Versteigerung133
 import AustrianLawLean.EO.Versteigerung84a
@@ -838,6 +843,7 @@ import AustrianLawLean.EO.Zuschlag182
 import AustrianLawLean.EO.Zustaendigkeit3
 import AustrianLawLean.EO.Zustaendigkeit5b
 import AustrianLawLean.EO.Zwangsverwalter106
+import AustrianLawLean.EO.Zwangsverwaltung332
 import AustrianLawLean.EO.Zwangsverwaltung97
 import AustrianLawLean.EPG.Aufloesung
 import AustrianLawLean.EPG.Aufteilung
