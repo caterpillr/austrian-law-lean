@@ -608,14 +608,62 @@ theorem rueckstand_samstag :
   decide
 
 /-- **§ 12 Abs 2 lit a gegen § 6 Abs 2 lit d:** Dauert der Rückstand eines Generalpächters länger als drei Monate, dann bei
-    gleicher Mahnung der eines Unterpächters erst recht länger als einen Monat; die Umkehrung gilt nicht. Hier als Beispiel für den Gegensatz (der
-    Satz für jedes Datum ist nicht bewiesen). -/
+    gleicher Mahnung der eines Unterpächters erst recht länger als einen Monat; die Umkehrung gilt nicht. Hier als Beispiel für den Gegensatz
+    (der Satz für jedes Datum: `rueckstand_general_unter`). -/
 theorem rueckstandsfrist_beispiele :
     generalpaechterRueckstandUeberFrist .zivilrecht beispielKalender ⟨2027, 1, 15⟩ ⟨2027, 4, 16⟩ = .ja ∧
     unterpaechterRueckstandUeberFrist .zivilrecht beispielKalender ⟨2027, 1, 15⟩ ⟨2027, 4, 16⟩ = .ja ∧
     unterpaechterRueckstandUeberFrist .zivilrecht beispielKalender ⟨2027, 1, 15⟩ ⟨2027, 3, 1⟩ = .ja ∧
     generalpaechterRueckstandUeberFrist .zivilrecht beispielKalender ⟨2027, 1, 15⟩ ⟨2027, 3, 1⟩ = .nein := by
   decide
+
+/-- **§ 12 Abs 2 lit a gegen § 6 Abs 2 lit d, für jedes Datum** (Lesart: Frist ab der Mahnung, siehe `rueckstandUeberFrist`; Voraussetzung
+    ein gültiges Mahnungsdatum ab dem Jahr 2000, wie bei `Grundlagen.Datum.plusMonate_mono_monate`): Dauert der Rückstand eines Generalpächters länger
+    als drei Monate (`ja`), dann der eines Unterpächters bei gleicher Mahnung länger als einen Monat (`ja`); ist er beim Unterpächter noch
+    nicht länger als einen Monat (`nein`), dann beim Generalpächter erst recht nicht (`nein`). Die Umkehrungen gelten nicht
+    (`rueckstandsfrist_beispiele`: Mahnung 15. 1. 2027, Stichtag 1. 3. 2027). -/
+theorem rueckstand_general_unter (r : Fristende.Regel) (k : Fristende.Fristkalender) (mahnung stichtag : Datum)
+    (hd : mahnung.gueltig = true) (h2000 : 2000 ≤ mahnung.jahr) :
+    (generalpaechterRueckstandUeberFrist r k mahnung stichtag = .ja →
+      unterpaechterRueckstandUeberFrist r k mahnung stichtag = .ja) ∧
+    (unterpaechterRueckstandUeberFrist r k mahnung stichtag = .nein →
+      generalpaechterRueckstandUeberFrist r k mahnung stichtag = .nein) := by
+  have hm := Datum.plusMonate_mono_monate mahnung 1 3 hd h2000 (by decide)
+  have hE := Fristende.ende_mono r k _ _ hm
+  have h1 := Fristende.ende_frueh_le_spaet r k (Datum.plusMonate mahnung 1).toTag
+  have h3 := Fristende.ende_frueh_le_spaet r k (Datum.plusMonate mahnung 3).toTag
+  constructor
+  · intro h
+    have hn : (fristEndeAb r k mahnung 3).rechtzeitig stichtag.toTag = .nein := by
+      unfold generalpaechterRueckstandUeberFrist rueckstandUeberFrist at h
+      cases hh : (fristEndeAb r k mahnung 3).rechtzeitig stichtag.toTag <;> simp [hh, Wertung.nicht] at h ⊢
+    have hs := Fristende.spaet_lt_of_rechtzeitig_nein _ _ hn
+    have : (fristEndeAb r k mahnung 1).rechtzeitig stichtag.toTag = .nein :=
+      Fristende.rechtzeitig_nein_wenn_spaet_lt _ _ h1 (Nat.lt_of_le_of_lt hE.2 hs)
+    unfold unterpaechterRueckstandUeberFrist rueckstandUeberFrist
+    simp only [fristEndeAb] at this ⊢
+    rw [this]; rfl
+  · intro h
+    have hn : (fristEndeAb r k mahnung 1).rechtzeitig stichtag.toTag = .ja := by
+      unfold unterpaechterRueckstandUeberFrist rueckstandUeberFrist at h
+      cases hh : (fristEndeAb r k mahnung 1).rechtzeitig stichtag.toTag <;> simp [hh, Wertung.nicht] at h ⊢
+    have hs := Fristende.le_frueh_of_rechtzeitig_ja _ _ hn
+    have : (fristEndeAb r k mahnung 3).rechtzeitig stichtag.toTag = .ja :=
+      Fristende.rechtzeitig_ja_wenn_le_frueh _ _ (Nat.le_trans hs hE.1)
+    unfold generalpaechterRueckstandUeberFrist rueckstandUeberFrist
+    simp only [fristEndeAb] at this ⊢
+    rw [this]; rfl
+
+/-- Anwendung von `rueckstand_general_unter` auf Zahlen: Mahnung am 15. 1. 2027, Stichtag 16. 4. 2027 (drei Monate überschritten) ⇒ beim
+    Unterpächter länger als einen Monat; Stichtag 15. 2. 2027 (ein Monat noch nicht überschritten) ⇒ beim Generalpächter erst recht nicht. -/
+example :
+    generalpaechterRueckstandUeberFrist .zivilrecht beispielKalender ⟨2027, 1, 15⟩ ⟨2027, 4, 16⟩ = .ja ∧
+    unterpaechterRueckstandUeberFrist .zivilrecht beispielKalender ⟨2027, 1, 15⟩ ⟨2027, 4, 16⟩ = .ja ∧
+    unterpaechterRueckstandUeberFrist .zivilrecht beispielKalender ⟨2027, 1, 15⟩ ⟨2027, 2, 15⟩ = .nein ∧
+    generalpaechterRueckstandUeberFrist .zivilrecht beispielKalender ⟨2027, 1, 15⟩ ⟨2027, 2, 15⟩ = .nein := by
+  refine ⟨by decide, ?_, by decide, ?_⟩
+  · exact (rueckstand_general_unter _ _ _ _ (by decide) (by decide)).1 (by decide)
+  · exact (rueckstand_general_unter _ _ _ _ (by decide) (by decide)).2 (by decide)
 
 /-- § 7 Abs 5 Satz 1 und § 12 Abs 6 Satz 1: Die **Bestimmung ordnet die Aufhebung der Kündigung an** (`ja`), wenn sie nur auf den
     Zahlungsrückstand gestützt ist, der geschuldete Betrag vor Schluss der Verhandlung erster Instanz gezahlt ist (bei § 7 Abs 5 auch
