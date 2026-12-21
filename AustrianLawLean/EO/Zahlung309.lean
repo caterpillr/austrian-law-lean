@@ -233,7 +233,7 @@ inductive Nachweis309 where
   | keiner
   deriving DecidableEq, Repr
 
-/-- **§ 309 Abs 2:** Ist die angeordnete Herausgabe (Tatsache) nach den §§ 346 bis 348 zu bewirken? Ist die Verpflichtung zur Gegenleistung durch ein Urteil festgestellt oder durch beweiskräftige Urkunden darzutun: `besteht` (bei Urkunden `folgeWenn`). Sonst sagt Abs 2 nichts (kein ‚nur‘). Die §§ 346 bis 348 selbst sind nicht modelliert.
+/-- **§ 309 Abs 2:** Ist die angeordnete Herausgabe (Tatsache) nach den §§ 346 bis 348 zu bewirken? Ist die Verpflichtung zur Gegenleistung durch ein Urteil festgestellt oder durch beweiskräftige Urkunden darzutun: `besteht` (bei Urkunden `folgeWenn`). Sonst sagt Abs 2 nichts (kein ‚nur‘). Die §§ 346 bis 348 selbst rechnet `Herausgabe346`.
     * @key p309/abs2 -/
 def vollzug309 (angeordnet : Bool) (n : Nachweis309) : Ausgang :=
   if !angeordnet then .nichtGeregelt

@@ -765,6 +765,7 @@ import AustrianLawLean.EO.Bestellung99
 import AustrianLawLean.EO.Bewilligung63
 import AustrianLawLean.EO.Bewilligung7
 import AustrianLawLean.EO.Bewilligungsverfahren54b
+import AustrianLawLean.EO.Buechereintragung350
 import AustrianLawLean.EO.Dienstbarkeit224
 import AustrianLawLean.EO.Drittschuldner292f
 import AustrianLawLean.EO.Drittschuldnererklaerung300a
@@ -786,8 +787,13 @@ import AustrianLawLean.EO.Fahrnis249
 import AustrianLawLean.EO.Forderungen289
 import AustrianLawLean.EO.Freibetrag291a
 import AustrianLawLean.EO.Freihandverkauf335
+import AustrianLawLean.EO.Gemeinschaft351
+import AustrianLawLean.EO.Gemeinschaftsversteigerung352a
 import AustrianLawLean.EO.Gesellschaftsanteil339
 import AustrianLawLean.EO.Gewaltschutz
+import AustrianLawLean.EO.Haft360
+import AustrianLawLean.EO.Handlung353
+import AustrianLawLean.EO.Herausgabe346
 import AustrianLawLean.EO.Kontenschutz292i
 import AustrianLawLean.EO.Kosten74
 import AustrianLawLean.EO.Lasten200
@@ -797,6 +803,7 @@ import AustrianLawLean.EO.Pfaendung253
 import AustrianLawLean.EO.Pfaendung294
 import AustrianLawLean.EO.Pfandrecht88
 import AustrianLawLean.EO.Protokoll193
+import AustrianLawLean.EO.Raeumung349
 import AustrianLawLean.EO.Rang215
 import AustrianLawLean.EO.Rechnungslegung83
 import AustrianLawLean.EO.Rekurs65
@@ -809,6 +816,7 @@ import AustrianLawLean.EO.Ueberweisung303
 import AustrianLawLean.EO.Umfang299
 import AustrianLawLean.EO.Unpfaendbar250
 import AustrianLawLean.EO.Unterhaltsexekution
+import AustrianLawLean.EO.Unterlassung355
 import AustrianLawLean.EO.Unternehmen341
 import AustrianLawLean.EO.Verbindung23
 import AustrianLawLean.EO.Verbindung33
@@ -835,6 +843,7 @@ import AustrianLawLean.EO.Vollzug252a
 import AustrianLawLean.EO.Vollzugsort25b
 import AustrianLawLean.EO.Weiterer94
 import AustrianLawLean.EO.Wiederversteigerung205
+import AustrianLawLean.EO.Willenserklaerung367
 import AustrianLawLean.EO.Wirkung102
 import AustrianLawLean.EO.Zahlung309
 import AustrianLawLean.EO.Zahlungsunfaehigkeit49a
