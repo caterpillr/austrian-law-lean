@@ -1,0 +1,290 @@
+import AustrianLawLean.StGB.UnterlassungVerhinderung
+
+/-!
+# Allaussagen zu §§ 286 und 287 StGB (Unterlassung der Verhinderung, Volltrunkenheit)
+
+Fassung: wie `StGB.UnterlassungVerhinderung` (RIS, geltende Fassung am 13. Dezember 2026; § 286 `NOR12029835`, § 287 `NOR40173728`, Gesetzesnummer `10002296`).
+Dort stehen Beispiele und Einzelwerte; dieses Modul beweist für **alle** Eingaben, was dort nur an einzelnen Werten gezeigt ist: Welche Freiheitsstrafen der Rahmen mit Deckel zulässt (Satz 2 beider Paragraphen),
+wo genau die Schwelle „ein Jahr übersteigend“ liegt, dass ein feststehendes Fehlen eines Merkmals ein offenes anderes schlägt (AGENTS.md: feststehend schlägt offen), dass ein feststehender
+Ausschluss des Abs 2 die Strafbarkeit aufhebt, und wie die Indizstufen der Blutalkoholkonzentration verlaufen.
+
+Der Wortlaut der Paragraphen steht im Kopf von `StGB.UnterlassungVerhinderung` (hier kein neues Zitat).
+
+Keine neue Auslegung: Alles hier folgt aus den Definitionen und Annahmen des Moduls `StGB.UnterlassungVerhinderung` (Obergrenze des Strafrahmens der nicht verhinderten Tat als Schwelle: Annahme dort).
+Sätze, die nur eine Definition entfalten, sind als „ausgewiesen“ gekennzeichnet.
+
+## Rechtsprechung
+
+Keine eigene: Die Rechtssätze stehen im Kopf von `StGB.UnterlassungVerhinderung`; dieses Modul fügt ihnen nichts hinzu.
+
+## Spannungen
+
+Keine belegte Spannung (keine Rechtsprechung gelesen).
+
+## Befunde
+
+* **Strafrahmen mit Deckel (`strafeZulaessig_gdw`, `rauschStrafeZulaessig_gdw`):** Für jede Obergrenze der Tat und jede Zahl von Monaten gilt: Eine Freiheitsstrafe ist zulässig genau dann, wenn sie die Grenze des Satzes 1
+  (24 bzw. 36 Monate) und die Obergrenze der nicht verhinderten Tat bzw. der Rauschtat nicht überschreitet. Daraus folgt: Nie strenger als die Tat (`strafe_nie_strenger_als_tat`, `rauschstrafe_nie_strenger_als_tat`).
+* **Schwelle (`uebersteigtEinJahr_gdw`, `unterlassen_bis_zwoelf_kein_tatbestand`):** Bis zu zwölf Monaten Obergrenze der Tat ist § 286 für jede Belegung aller Merkmale (auch offener) nicht erfüllt; ab dreizehn hängt es nur an den
+  Merkmalen (`unterlassen_ab_dreizehn_muster`).
+* **Feststehend schlägt offen (`unterlassen_nein_schlaegt_offen`, `rausch_nein_schlaegt_offen`):** Verneint der Aufrufer ein Merkmal, ist der Tatbestand nicht erfüllt, gleich wie die übrigen Merkmale belegt sind.
+* **Ausschluss des Abs 2 (`unterlassen_ausschluss_hebt_auf`):** Steht ein Ausschlussgrund fest, ist der Täter nicht zu bestrafen, außer ein Tatbestandsmerkmal steht als fehlend fest.
+* **Ergebnis des § 287 ist nie „nicht zu bestrafen“ (`rausch_nie_nichtZuBestrafen`)**, weil § 287 keinen Ausschlussgrund kennt; das Modell setzt dort `.nein` (Annahme des Moduls).
+* **Indiz (`indiz_gdw`, `indiz_monoton`):** Die Stufen der Blutalkoholkonzentration sind monoton und die Grenzen liegen genau bei 25 und 30 Zehntelpromille.
+
+**Annahmen:** wie in `StGB.UnterlassungVerhinderung`; die Blutalkoholkonzentration in Zehntelpromille.
+
+## Nicht modelliert
+
+Wie in `StGB.UnterlassungVerhinderung`.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: §§ 286, 287 StGB, Allaussagen | `strafeZulaessig_gdw`, `unterlassen_bis_zwoelf_kein_tatbestand`, `unterlassen_nein_schlaegt_offen`, `indiz_gdw`
+
+namespace AustrianLawLean.StGB.UnterlassungVerhinderung
+
+open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.StGB.Ehre (Strafrahmen)
+
+/-! ### Hilfssätze zu `und` -/
+
+/-- Ausgewiesen (Fallunterscheidung über `und`): Ein feststehendes `nein` links schlägt alles. -/
+theorem und_nein_links (b : Wertung) : und .nein b = .nein := by cases b <;> rfl
+
+/-- Ausgewiesen (Fallunterscheidung über `und`): Ein feststehendes `nein` rechts schlägt alles. -/
+theorem und_nein_rechts (a : Wertung) : und a .nein = .nein := by cases a <;> rfl
+
+/-- Ausgewiesen: `und` ist genau dann `nein`, wenn eine Seite `nein` ist. -/
+theorem und_eq_nein (a b : Wertung) : und a b = .nein ↔ (a = .nein ∨ b = .nein) := by
+  cases a <;> cases b <;> simp [und]
+
+/-- Ausgewiesen (Fallunterscheidung über `oder`): Ein feststehendes `ja` links entscheidet. -/
+theorem oder_ja_links (b : Wertung) : oder .ja b = .ja := by cases b <;> rfl
+
+/-- Ausgewiesen (Fallunterscheidung über `oder`): Ein feststehendes `ja` rechts entscheidet. -/
+theorem oder_ja_rechts (a : Wertung) : oder a .ja = .ja := by cases a <;> rfl
+
+/-! ### Strafrahmen mit Deckel -/
+
+/-- **Satz (§ 286 Abs 1 Satz 1 und 2, für alle Eingaben):** Eine Freiheitsstrafe von `m` Monaten ist zulässig genau dann, wenn sie höchstens 24 Monate beträgt (Satz 1)
+    und die Obergrenze `t` der nicht verhinderten Tat nicht überschreitet (Satz 2). Beispiele: `strafeZulaessig_gdw_beispiel`. -/
+theorem strafeZulaessig_gdw (t m : Nat) : strafeZulaessig t m = true ↔ (m ≤ 24 ∧ m ≤ t) := by
+  simp [strafeZulaessig, rahmen286Gedeckelt, Strafrahmen.zulaessig]
+  omega
+
+/-- Beispiel zu `strafeZulaessig_gdw`: Tat mit 18 Monaten: 18 zulässig, 19 nicht; Tat mit 60 Monaten: 24 zulässig, 25 nicht. -/
+theorem strafeZulaessig_gdw_beispiel :
+    strafeZulaessig 18 18 = true ∧ strafeZulaessig 18 19 = false ∧ strafeZulaessig 60 24 = true ∧ strafeZulaessig 60 25 = false := by
+  decide
+
+/-- **Satz (nie strenger als die nicht verhinderte Tat, § 286 Abs 1 Satz 2):** Für jede Obergrenze `t` und jede zulässige Strafe `m` gilt `m ≤ t`; ebenso `m ≤ 24`. -/
+theorem strafe_nie_strenger_als_tat (t m : Nat) (h : strafeZulaessig t m = true) : m ≤ t ∧ m ≤ 24 :=
+  ⟨((strafeZulaessig_gdw t m).1 h).2, ((strafeZulaessig_gdw t m).1 h).1⟩
+
+/-- **Satz (§ 287 Abs 1 Satz 1 und 2, für alle Eingaben):** zulässig genau dann, wenn höchstens 36 Monate und höchstens die Obergrenze `t` der Rauschtat. -/
+theorem rauschStrafeZulaessig_gdw (t m : Nat) : rauschStrafeZulaessig t m = true ↔ (m ≤ 36 ∧ m ≤ t) := by
+  simp [rauschStrafeZulaessig, rahmen287Gedeckelt, Strafrahmen.zulaessig]
+  omega
+
+/-- Beispiel zu `rauschStrafeZulaessig_gdw`: Rauschtat mit 12 Monaten: 12 zulässig, 13 nicht; Rauschtat mit 120 Monaten: 36 zulässig, 37 nicht. -/
+theorem rauschStrafeZulaessig_gdw_beispiel :
+    rauschStrafeZulaessig 12 12 = true ∧ rauschStrafeZulaessig 12 13 = false ∧
+    rauschStrafeZulaessig 120 36 = true ∧ rauschStrafeZulaessig 120 37 = false := by
+  decide
+
+/-- **Satz (nie strenger als die Rauschtat, § 287 Abs 1 Satz 2):** Jede zulässige Strafe ist höchstens so hoch wie die Obergrenze der Rauschtat und höchstens 36 Monate. -/
+theorem rauschstrafe_nie_strenger_als_tat (t m : Nat) (h : rauschStrafeZulaessig t m = true) : m ≤ t ∧ m ≤ 36 :=
+  ⟨((rauschStrafeZulaessig_gdw t m).1 h).2, ((rauschStrafeZulaessig_gdw t m).1 h).1⟩
+
+/-- **Satz (Deckel nur bis zur Satz-1-Grenze, § 286):** Die Obergrenze des Ergebnisrahmens ist für jede Tat das Minimum aus 24 und `t`; sie wächst mit `t`
+    (Monotonie) und erreicht 24 genau ab `t = 24`. -/
+theorem rahmen286Gedeckelt_bis (t : Nat) :
+    (rahmen286Gedeckelt t).bisMonaten = min 24 t ∧ (rahmen286Gedeckelt t).bisMonaten ≤ 24 ∧
+    ((rahmen286Gedeckelt t).bisMonaten = 24 ↔ 24 ≤ t) := by
+  simp [rahmen286Gedeckelt]
+  omega
+
+/-! ### Die Schwelle „ein Jahr übersteigend“ -/
+
+/-- **Satz (Schwelle, für alle Obergrenzen):** `uebersteigtEinJahr h` gilt genau dann, wenn `h` mindestens 13 Monate beträgt. Ausgewiesen als Entfaltung von
+    `decide`; der Nutzen liegt im Folgenden (`unterlassen_bis_zwoelf_kein_tatbestand`). -/
+theorem uebersteigtEinJahr_gdw (h : Nat) : uebersteigtEinJahr h = true ↔ 13 ≤ h := by
+  simp [uebersteigtEinJahr]
+  omega
+
+/-- **Satz (bis zwölf Monate nie § 286, für jede Belegung):** Beträgt die Obergrenze der nicht verhinderten Tat höchstens zwölf Monate, ist der Tatbestand des § 286 nicht erfüllt
+    und das Ergebnis `keinTatbestand`, **gleich wie alle Wertungen belegt sind** (auch offen oder bejaht, auch bei bejahtem Ausschlussgrund des Abs 2: feststehend schlägt offen).
+    Beispiel: `unterlassen_bis_zwoelf_beispiel`. -/
+theorem unterlassen_bis_zwoelf_kein_tatbestand (u : Unterlassen) (h : u.tatHoechststrafeMonate ≤ 12) :
+    u.tatbestand = .nein ∧ u.beurteile = .keinTatbestand := by
+  have hs : uebersteigtEinJahr u.tatHoechststrafeMonate = false := by
+    have : ¬ (uebersteigtEinJahr u.tatHoechststrafeMonate = true) := fun hh => by
+      have := (uebersteigtEinJahr_gdw _).1 hh
+      omega
+    simpa using this
+  have ht : u.tatbestand = .nein := by
+    unfold Unterlassen.tatbestand
+    rw [hs]
+    simp [ofBool, und_nein_rechts]
+  refine ⟨ht, ?_⟩
+  unfold Unterlassen.beurteile
+  rw [ht]
+  rfl
+
+/-- Beispiel zu `unterlassen_bis_zwoelf_kein_tatbestand`: Alle Merkmale bejaht und alle Ausschlussgründe verneint, Obergrenze zwölf Monate: kein Tatbestand; dreizehn: erfüllt. -/
+theorem unterlassen_bis_zwoelf_beispiel :
+    (musterUnterlassen 12).beurteile = .keinTatbestand ∧ (musterUnterlassen 13).beurteile = .tatbestandErfuellt ⟨0, 13, none⟩ := by
+  decide
+
+/-- **Satz (Muster, für jede Obergrenze):** Mit allen Merkmalen bejaht und allen Ausschlussgründen verneint ist das Ergebnis für jede Obergrenze `m` der nicht verhinderten Tat
+    `keinTatbestand` bis zwölf Monate und sonst `tatbestandErfuellt` mit dem Rahmen bis `min 24 m`. -/
+theorem unterlassen_ab_dreizehn_muster (m : Nat) :
+    (musterUnterlassen m).beurteile =
+      if 12 < m then .tatbestandErfuellt ⟨0, min 24 m, none⟩ else .keinTatbestand := by
+  by_cases h : 12 < m
+  · have hs : uebersteigtEinJahr m = true := (uebersteigtEinJahr_gdw m).2 (by omega)
+    simp [h, Unterlassen.beurteile, Unterlassen.tatbestand, Unterlassen.ausschluss, musterUnterlassen, hs,
+      auswerten, rahmen286Gedeckelt, ofBool, und, oder]
+  · have hs : uebersteigtEinJahr m = false := by
+      have : ¬ (uebersteigtEinJahr m = true) := fun hh => by
+        have := (uebersteigtEinJahr_gdw _).1 hh
+        omega
+      simpa using this
+    simp [h, Unterlassen.beurteile, Unterlassen.tatbestand, Unterlassen.ausschluss, musterUnterlassen, hs,
+      auswerten, ofBool, und, oder]
+
+/-! ### Feststehend schlägt offen -/
+
+/-- **Satz (§ 286: ein verneintes Merkmal genügt, für jede Belegung der übrigen):** Verneint der Aufrufer eines der fünf Wertungsmerkmale des Tatbestands (Vorsatz, strafbare Handlung, Unterlassen, physisch-reale Möglichkeit,
+    Versuch), ist der Tatbestand nicht erfüllt, auch wenn alles andere offen ist. Die Schwelle des Jahres ist ein weiteres Merkmal (`unterlassen_bis_zwoelf_kein_tatbestand`). Beispiel: `unterlassen_nein_beispiel`. -/
+theorem unterlassen_nein_schlaegt_offen (u : Unterlassen)
+    (h : u.vorsatzVorsatztat = .nein ∨ u.strafbareHandlung = .nein ∨ u.unterlassen = .nein ∨
+         u.physischRealMoeglich = .nein ∨ u.zumindestVersucht = .nein) :
+    u.tatbestand = .nein ∧ u.beurteile = .keinTatbestand := by
+  have ht : u.tatbestand = .nein := by
+    unfold Unterlassen.tatbestand
+    rcases h with h | h | h | h | h <;> rw [h] <;> simp [und_nein_links, und_nein_rechts]
+  refine ⟨ht, ?_⟩
+  unfold Unterlassen.beurteile
+  rw [ht]
+  rfl
+
+/-- Beispiel zu `unterlassen_nein_schlaegt_offen`: Der Vorsatz ist verneint, alles andere offen (Voreinstellung): kein Tatbestand, nicht „offen“. -/
+theorem unterlassen_nein_beispiel :
+    ({ tatHoechststrafeMonate := 13, vorsatzVorsatztat := .nein } : Unterlassen).beurteile = .keinTatbestand := by
+  decide
+
+/-- **Satz (§ 286 Abs 2, für jede Belegung):** Steht ein Ausschlussgrund fest (`ja`) und ist der Tatbestand nicht ausgeschlossen (nicht `nein`), ist das Ergebnis `nichtZuBestrafen`,
+    auch wenn andere Merkmale offen sind. Beispiel: `unterlassen_ausschluss_beispiel`. -/
+theorem unterlassen_ausschluss_hebt_auf (u : Unterlassen) (hz : u.tatbestand ≠ .nein)
+    (h : u.abs2Z1 = .ja ∨ u.abs2Z2 = .ja ∨ u.abs2Z3 = .ja) : u.beurteile = .nichtZuBestrafen := by
+  have ha : u.ausschluss = .ja := by
+    unfold Unterlassen.ausschluss
+    rcases h with h | h | h <;> rw [h] <;> simp [oder_ja_links, oder_ja_rechts]
+  unfold Unterlassen.beurteile
+  rw [ha]
+  generalize u.tatbestand = t at hz
+  cases t <;> simp_all [auswerten]
+
+/-- Beispiel zu `unterlassen_ausschluss_hebt_auf`: Seelsorger-Mitteilung (Z 2) bejaht, übrige Merkmale offen, Obergrenze der Tat 13 Monate: nicht zu bestrafen. -/
+theorem unterlassen_ausschluss_beispiel :
+    ({ tatHoechststrafeMonate := 13, abs2Z2 := .ja } : Unterlassen).beurteile = .nichtZuBestrafen := by
+  decide
+
+/-- **Satz (§ 286: Rahmen im Ergebnis, für jede Eingabe):** Ist der Tatbestand erfüllt, ist der Rahmen im Ergebnis der gedeckelte Rahmen der Tat; seine Obergrenze liegt dann zwischen 13 und 24 Monaten. -/
+theorem unterlassen_erfuellt_rahmen (u : Unterlassen) (r : Strafrahmen) (h : u.beurteile = .tatbestandErfuellt r) :
+    r = rahmen286Gedeckelt u.tatHoechststrafeMonate ∧ 13 ≤ u.tatHoechststrafeMonate ∧ 13 ≤ r.bisMonaten ∧ r.bisMonaten ≤ 24 := by
+  have h13 : 13 ≤ u.tatHoechststrafeMonate := by
+    rcases Nat.lt_or_ge u.tatHoechststrafeMonate 13 with hc | hc
+    · have := (unterlassen_bis_zwoelf_kein_tatbestand u (by omega)).2
+      rw [this] at h
+      cases h
+    · exact hc
+  have hr : r = rahmen286Gedeckelt u.tatHoechststrafeMonate := by
+    unfold Unterlassen.beurteile auswerten at h
+    split at h <;> first | (cases h; done) | skip
+    all_goals first | (injection h with h; exact h.symm) | (cases h)
+  refine ⟨hr, h13, ?_, ?_⟩ <;> rw [hr] <;> simp [rahmen286Gedeckelt] <;> omega
+
+/-- Beispiel zu `unterlassen_erfuellt_rahmen`: Obergrenze der Tat 60 Monate: Rahmen bis 24. -/
+theorem unterlassen_erfuellt_rahmen_beispiel :
+    (musterUnterlassen 60).beurteile = .tatbestandErfuellt ⟨0, 24, none⟩ := by
+  decide
+
+/-- **Satz (§ 287: ein verneintes Merkmal genügt, für jede Belegung der übrigen):** Verneint der Aufrufer eines der vier Tatbestandsmerkmale, ist der Tatbestand des § 287 nicht erfüllt und das
+    Ergebnis `keinTatbestand`, auch wenn alles andere offen ist. Beispiel: `rausch_nein_beispiel`. -/
+theorem rausch_nein_schlaegt_offen (v : Volltrunkenheit)
+    (h : v.versetztSichInRausch = .nein ∨ v.ueberwiegendBerauschung = .nein ∨
+         v.rauschSchliesstZurechnungsfaehigkeitAus = .nein ∨ v.rauschtatVerbrechenOderVergehen = .nein) :
+    v.tatbestand = .nein ∧ v.beurteile = .keinTatbestand := by
+  have ht : v.tatbestand = .nein := by
+    unfold Volltrunkenheit.tatbestand
+    rcases h with h | h | h | h <;> rw [h] <;> simp [und_nein_links, und_nein_rechts]
+  refine ⟨ht, ?_⟩
+  unfold Volltrunkenheit.beurteile
+  rw [ht]
+  rfl
+
+/-- Beispiel zu `rausch_nein_schlaegt_offen`: Der Rausch schließt die Zurechnungsfähigkeit nicht aus (verneint), alles andere offen: kein Tatbestand. -/
+theorem rausch_nein_beispiel :
+    ({ rauschtatHoechststrafeMonate := 12, rauschSchliesstZurechnungsfaehigkeitAus := .nein } : Volltrunkenheit).beurteile = .keinTatbestand := by
+  decide
+
+/-- **Satz (§ 287 kennt keinen Ausschlussgrund, für jede Eingabe):** Das Ergebnis ist nie `nichtZuBestrafen`; es ist `keinTatbestand`, `offen` oder `tatbestandErfuellt` mit dem gedeckelten Rahmen
+    (Annahme des Moduls: kein Ausschlussgrund, `auswerten … .nein`). -/
+theorem rausch_nie_nichtZuBestrafen (v : Volltrunkenheit) : v.beurteile ≠ .nichtZuBestrafen := by
+  unfold Volltrunkenheit.beurteile auswerten
+  cases v.tatbestand <;> simp
+
+/-- **Satz (§ 287: Rahmen im Ergebnis, für jede Eingabe):** Ist der Tatbestand erfüllt, ist der Rahmen im Ergebnis der gedeckelte Rahmen der Rauschtat, mit Obergrenze höchstens 36 Monate. -/
+theorem rausch_erfuellt_rahmen (v : Volltrunkenheit) (r : Strafrahmen) (h : v.beurteile = .tatbestandErfuellt r) :
+    r = rahmen287Gedeckelt v.rauschtatHoechststrafeMonate ∧ r.bisMonaten ≤ 36 := by
+  have hr : r = rahmen287Gedeckelt v.rauschtatHoechststrafeMonate := by
+    unfold Volltrunkenheit.beurteile auswerten at h
+    cases ht : v.tatbestand <;> rw [ht] at h <;> simp at h
+    exact h.symm
+  refine ⟨hr, ?_⟩
+  rw [hr]
+  simp [rahmen287Gedeckelt]
+  omega
+
+/-! ### Indiz der Blutalkoholkonzentration -/
+
+/-- **Satz (Indizstufen, für jede Konzentration):** `indiziert` genau ab 30 Zehntelpromille, `keinIndiz` genau unter 25, dazwischen `nurInBesonderenFaellen` (RS0089898: Modell der Stufen).
+    Die Stufen und ihre Grenzen sind Modellannahme zu RS0089898 und RS0089826 (Indiz, kein Erfahrungssatz). Beispiele: `rausch_indiz_grenzen`. -/
+theorem indiz_gdw (n : Nat) :
+    (indiz n = .indiziert ↔ 30 ≤ n) ∧ (indiz n = .keinIndiz ↔ n < 25) ∧
+    (indiz n = .nurInBesonderenFaellen ↔ 25 ≤ n ∧ n < 30) := by
+  unfold indiz
+  by_cases h1 : 30 ≤ n
+  · simp [h1]; omega
+  · by_cases h2 : 25 ≤ n
+    · simp [h1, h2]; omega
+    · simp [h1, h2]; omega
+
+/-- Rang einer Indizstufe (für die Ordnung): kein Indiz 0, nur in besonderen Fällen 1, indiziert 2. -/
+def Indiz.rang : Indiz → Nat
+  | .keinIndiz => 0
+  | .nurInBesonderenFaellen => 1
+  | .indiziert => 2
+
+/-- **Satz (Monotonie, für alle Konzentrationen):** Eine höhere Blutalkoholkonzentration hat nie eine niedrigere Indizstufe. -/
+theorem indiz_monoton (a b : Nat) (h : a ≤ b) : (indiz a).rang ≤ (indiz b).rang := by
+  unfold indiz
+  by_cases ha1 : 30 ≤ a <;> by_cases ha2 : 25 ≤ a <;> by_cases hb1 : 30 ≤ b <;> by_cases hb2 : 25 ≤ b <;>
+    simp [ha1, ha2, hb1, hb2, Indiz.rang] <;> omega
+
+/-- Beispiel zu `indiz_monoton`: 2,4, 2,5, 3,0 Promille steigen von keinem Indiz über „nur in besonderen Fällen“ zu „indiziert“. -/
+theorem indiz_monoton_beispiel :
+    (indiz 24).rang = 0 ∧ (indiz 25).rang = 1 ∧ (indiz 30).rang = 2 := by
+  decide
+
+/-- **Satz (ein Vergehen, für jede Zahl von Taten, RS0095936):** Die Zahl der Vergehen nach § 287 ist höchstens eins und genau dann eins, wenn es mindestens eine Tat gibt. -/
+theorem anzahlVergehen_gdw (n : Nat) : anzahlVergehen n ≤ 1 ∧ (anzahlVergehen n = 1 ↔ 1 ≤ n) := by
+  simp [anzahlVergehen]
+  omega
+
+end AustrianLawLean.StGB.UnterlassungVerhinderung
