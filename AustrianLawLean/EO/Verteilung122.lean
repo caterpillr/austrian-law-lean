@@ -139,6 +139,7 @@ Das Modul `Verteilung122` bildet §§ 122 bis 127 EO in Definitionen und Sätzen
 * **Abgleich mit `Ertraege113` (`stufen124_wie_121`, `offen124_beispiele`):** Stufen aus je einer Forderung rechnen für alle Beträge wie `Ertraege113.zahlungen121`; was unmittelbar berichtigt ist, bleibt in Z 2 und Z 3 außer Ansatz (Grundsteuer 500 Euro, davon 200 Euro berichtigt: 300 Euro in Z 2).
 * **§ 125 und § 104 (`vorgehend125_wie_104`, `vorgehend125_beispiele`):** Ohne vorher erworbenes Pfandrecht geht ein betreibender Gläubiger für alle Zeitpunkte genau dann vor, wenn `Wirkung102.vorrang104` ihn gegenüber dem später Betreibenden vorgehen lässt (bei der Liegenschaft, für alle Wertungen der Frage nach § 131); ein früheres Pfandrecht kehrt die Reihenfolge um.
 * **Z 3 und § 126 getrennt (`stelle124_getrennt`, `stelle124_beispiele`):** Für alle Eingaben steht eine Leistung nie zugleich vor und nach dem betreibenden Gläubiger.
+* **Grenze je Anspruch (`stufen124_je`):** Für alle Rundungen, Überschüsse und Stufen erhält kein Anspruch mehr als seinen Betrag, und jede Stufe behält ihre Länge (nachgezogen mit EO Paket 11).
 * **Bekanntmachung (`bekanntmachung123_wie_71`):** Für alle Wege rechnet § 123 Abs 2 wie § 71 für ein Edikt, das kein Versteigerungsedikt ist.
 * **Fristen am Feiertag (`gebuehr124_feiertag`, `abgabe125_feiertag`, `kosten127_feiertag`):** Der Zeitraum von drei Jahren vor der Bewilligung am 8. 12. 2026 endet am Jahrestag ohne Verschiebung. Bei der Tagsatzung am 22. 12. 2026 fällt das rechnerische Ende der Anmeldefrist auf den Feiertag 8. 12.: offen bis zum 7. 12.
 * **§ 129 Abs 2 (`einstellung129_aus_verteilung`):** Was dem betreibenden Gläubiger nach den Vorrangigen bleibt, ist die Eingabe von `Einstellung128.ertragsfall129`: 1 000 Euro bei 4 000 Euro Jahreszinsen sind genau ein Viertel, bei 4 000,04 Euro weniger.
@@ -937,6 +938,54 @@ theorem stufen124_erhaltung (r : Rundung125) : ∀ (u : Nat) (ls : List (List Na
     · have ht := (tilgung125_hoechstens r u l).1
       simp only [stufen124, rest126, h, ↓reduceIte, List.map_cons, List.sum_cons, summe_null124_stufen]
       refine ⟨by omega, fun h2 => by omega⟩
+
+/-- Hilfssatz: In Stufen aus lauter Nullen ist jede Zuweisung höchstens der Betrag.
+    * Keine Stelle des Gesetzes; Baustein für `stufen124_je`. -/
+theorem null124_je : ∀ ls : List (List Nat), ∀ p ∈ (ls.map fun m => m.map fun _ => (0 : Nat)).zip ls, ∀ q ∈ p.1.zip p.2, q.1 ≤ q.2
+  | [] => by simp
+  | m :: ls => by
+    intro p hp q hq
+    simp only [List.map_cons, List.zip_cons_cons, List.mem_cons] at hp
+    rcases hp with rfl | hp
+    · have : ∀ m : List Nat, ∀ q ∈ (m.map fun _ => (0 : Nat)).zip m, q.1 ≤ q.2 := by
+        intro m
+        induction m with
+        | nil => simp
+        | cons x m ih =>
+          intro q hq
+          simp only [List.map_cons, List.zip_cons_cons, List.mem_cons] at hq
+          rcases hq with rfl | hq
+          · exact Nat.zero_le _
+          · exact ih q hq
+      exact this m q hq
+    · exact null124_je ls p hp q hq
+
+/-- **§§ 124 und 125 (für alle Rundungen, Überschüsse und Stufen):** Behält jede Stufe ihre Länge, und erhält kein Anspruch mehr als seinen Betrag? Ja; Grenze je Anspruch neben der Summe in `stufen124_erhaltung`. -/
+theorem stufen124_je (r : Rundung125) : ∀ (u : Nat) (ls : List (List Nat)),
+    (stufen124 r u ls).map List.length = ls.map List.length ∧
+    ∀ p ∈ (stufen124 r u ls).zip ls, ∀ q ∈ p.1.zip p.2, q.1 ≤ q.2
+  | _, [] => by simp [stufen124]
+  | u, l :: ls => by
+    by_cases h : l.sum ≤ u
+    · have ih := stufen124_je r (u - l.sum) ls
+      simp only [stufen124, h, ↓reduceIte, List.map_cons, List.zip_cons_cons, List.mem_cons]
+      refine ⟨by rw [ih.1], ?_⟩
+      intro p hp
+      rcases hp with rfl | hp
+      · exact zip_selbst125 l
+      · exact ih.2 p hp
+    · have ht := tilgung125_hoechstens r u l
+      simp only [stufen124, h, ↓reduceIte, List.map_cons, List.zip_cons_cons, List.mem_cons, List.map_map]
+      refine ⟨?_, ?_⟩
+      · rw [ht.2.1]
+        congr 1
+        apply List.map_congr_left
+        intro m _
+        simp
+      · intro p hp
+        rcases hp with rfl | hp
+        · exact ht.2.2
+        · exact null124_je ls p hp
 
 /-- **Verteilung (Beispiel):** Erträgnisse 10 000 Euro, unmittelbar berichtigte Auslagen 2 000 und 1 000 Euro: Ertragsüberschüsse 7 000 Euro. Verwalter 700 Euro (Z 1), Grundsteuer 300 Euro (Z 2), Hypothekarzinsen mit Vorrang 1 000 Euro (Z 3), zwei betreibende Gläubiger gleichen Rangs mit 3 000 und 1 000 Euro (§ 125), nachstehende Zinsen 500 Euro (§ 126 Satz 1): alle ganz berichtigt, dem Verpflichteten bleiben 500 Euro (§ 126 Satz 2). Bei Erträgnissen von 6 000 Euro bleiben für die betreibenden Gläubiger 1 000 Euro: 750 und 250 Euro nach dem Verhältnis, die nachstehenden Zinsen und der Verpflichtete erhalten nichts. -/
 theorem verteilung126_beispiel :

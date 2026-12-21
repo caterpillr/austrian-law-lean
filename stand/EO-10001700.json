@@ -2451,7 +2451,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/EO/Verteilung122.lean"
+        "AustrianLawLean/EO/Verteilung122.lean",
+        "AustrianLawLean/EO/Verteilung209.lean"
       ]
     },
     {
@@ -2464,7 +2465,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/EO/Einstellung128.lean"
+        "AustrianLawLean/EO/Einstellung128.lean",
+        "AustrianLawLean/EO/Verteilung209.lean"
       ]
     },
     {
@@ -2477,7 +2479,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/EO/Einstellung128.lean"
+        "AustrianLawLean/EO/Einstellung128.lean",
+        "AustrianLawLean/EO/Verteilung209.lean"
       ]
     },
     {
@@ -2503,7 +2506,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/EO/Aufschiebung153.lean"
+        "AustrianLawLean/EO/Aufschiebung153.lean",
+        "AustrianLawLean/EO/Lasten200.lean"
+      ],
+      "historisch": [
+        "NOR40009524"
       ]
     },
     {
@@ -2516,7 +2523,12 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/EO/Aufschiebung153.lean"
+        "AustrianLawLean/EO/Aufschiebung153.lean",
+        "AustrianLawLean/EO/Wiederversteigerung205.lean"
+      ],
+      "historisch": [
+        "NOR12021077",
+        "NOR40009526"
       ]
     },
     {
@@ -2529,7 +2541,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/EO/Aufschiebung153.lean"
+        "AustrianLawLean/EO/Aufschiebung153.lean",
+        "AustrianLawLean/EO/Wiederversteigerung205.lean"
+      ],
+      "historisch": [
+        "NOR40009527"
       ]
     },
     {
@@ -2542,7 +2558,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/EO/Aufschiebung153.lean"
+        "AustrianLawLean/EO/Aufschiebung153.lean",
+        "AustrianLawLean/EO/Wiederversteigerung205.lean"
+      ],
+      "historisch": [
+        "NOR40009528"
       ]
     },
     {
@@ -2555,7 +2575,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/EO/Aufschiebung153.lean"
+        "AustrianLawLean/EO/Aufschiebung153.lean",
+        "AustrianLawLean/EO/Wiederversteigerung205.lean"
+      ],
+      "historisch": [
+        "NOR40009529"
       ]
     },
     {
@@ -2611,7 +2635,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/EO/Einstellung148.lean"
+        "AustrianLawLean/EO/Einstellung148.lean",
+        "AustrianLawLean/EO/Lasten200.lean"
+      ],
+      "historisch": [
+        "NOR40163860"
       ]
     },
     {
@@ -2637,7 +2665,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/EO/Einstellung148.lean"
+        "AustrianLawLean/EO/Einstellung148.lean",
+        "AustrianLawLean/EO/Lasten200.lean"
+      ],
+      "historisch": [
+        "NOR40009523"
       ]
     },
     {
@@ -2885,7 +2917,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/EO/Einstellung148.lean"
+        "AustrianLawLean/EO/Einstellung148.lean",
+        "AustrianLawLean/EO/Lasten200.lean"
       ],
       "historisch": [
         "NOR40009569"
@@ -2901,7 +2934,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/EO/Aufschiebung153.lean"
+        "AustrianLawLean/EO/Aufschiebung153.lean",
+        "AustrianLawLean/EO/Lasten200.lean"
       ],
       "historisch": [
         "NOR40009571"
@@ -2917,7 +2951,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/EO/Aufschiebung153.lean"
+        "AustrianLawLean/EO/Aufschiebung153.lean",
+        "AustrianLawLean/EO/Lasten200.lean"
       ],
       "historisch": [
         "NOR40009572"
@@ -2933,7 +2968,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/EO/Einstellung148.lean"
+        "AustrianLawLean/EO/Einstellung148.lean",
+        "AustrianLawLean/EO/Wiederversteigerung205.lean"
       ],
       "historisch": [
         "NOR40009573"
@@ -2949,7 +2985,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/EO/Einstellung148.lean"
+        "AustrianLawLean/EO/Einstellung148.lean",
+        "AustrianLawLean/EO/Wiederversteigerung205.lean"
       ],
       "historisch": [
         "NOR40009574"
@@ -2965,7 +3002,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/EO/Einstellung148.lean"
+        "AustrianLawLean/EO/Einstellung148.lean",
+        "AustrianLawLean/EO/Wiederversteigerung205.lean"
       ],
       "historisch": [
         "NOR40009576"
@@ -3388,6 +3426,297 @@
       ],
       "notiz": "EO § 160 idF bis 30. 6. 2021 (Neugliederung durch BGBl. I Nr. 86/2021, heute § 192); nur für die Einordnung der Rechtsprechung zitiert",
       "ausser_kraft": "2021-06-30"
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "203",
+      "dokumentnummer": "NOR40233709",
+      "hash": "sha256:101249bbe6bc2eff86d5b641324aea31851afe2a715c8aed15416d8fefbca87a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Lasten200.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "204",
+      "dokumentnummer": "NOR40233710",
+      "hash": "sha256:5c4adf5da3090a4dc78167f694724429ffa980a21c80ef651e6d575f500f7576",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Lasten200.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "195",
+      "dokumentnummer": "NOR40234082",
+      "hash": "sha256:8e1920b602849f7380db35c8c3ae0a2bfdfc3dba9539e2910c1b4f1b6b469ec5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Ueberbot195.lean"
+      ],
+      "historisch": [
+        "NOR40009564"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "196",
+      "dokumentnummer": "NOR40234083",
+      "hash": "sha256:2f04487b4ef063dd214a8919169fc5c57a8223836b2ff4aa0ca44aa62628f18b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Ueberbot195.lean"
+      ],
+      "historisch": [
+        "NOR40009565",
+        "NOR40163862"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "197",
+      "dokumentnummer": "NOR40234084",
+      "hash": "sha256:47589a95828d126e66bc7ea9ecd239385ac29c7b2e45571b3979d94cef0cd289",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Ueberbot195.lean"
+      ],
+      "historisch": [
+        "NOR40009566",
+        "NOR40096462"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "198",
+      "dokumentnummer": "NOR40234085",
+      "hash": "sha256:aff6f44085375df8d24d470d321abdd2e63c2856e9699afe997ad187982979f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Ueberbot195.lean"
+      ],
+      "historisch": [
+        "NOR40163865"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "199",
+      "dokumentnummer": "NOR40233729",
+      "hash": "sha256:69cf4556c293ffd940b7ed7d01c9dd29787335bc4b93ada154c529046a8715fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Ueberbot195.lean"
+      ],
+      "historisch": [
+        "NOR40009568"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "193",
+      "dokumentnummer": "NOR40237094",
+      "hash": "sha256:4bf8c71c8e9ac8e0883d5b6df5725076c9c0c6f10f1872e1c0555fc54e8dbf78",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Protokoll193.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "194",
+      "dokumentnummer": "NOR40237095",
+      "hash": "sha256:676e6ef89ef8480c30b847b7263a6b3f3faffaf95a9d53523530ca46da3fcfc2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Protokoll193.lean"
+      ],
+      "historisch": [
+        "NOR12021117",
+        "NOR40009563"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "152a",
+      "dokumentnummer": "NOR40096458",
+      "dateien": [
+        "AustrianLawLean/EO/Lasten200.lean"
+      ],
+      "notiz": "EO § 152a idF bis 30. 6. 2021 (Neugliederung durch BGBl. I Nr. 86/2021, heute § 202); nur für die Einordnung der Rechtsprechung zitiert",
+      "ausser_kraft": "2021-06-30"
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "153a",
+      "dokumentnummer": "NOR40009525",
+      "dateien": [
+        "AustrianLawLean/EO/Lasten200.lean"
+      ],
+      "notiz": "EO § 153a idF bis 30. 6. 2021 (Neugliederung durch BGBl. I Nr. 86/2021, heute § 204); nur für die Einordnung der Rechtsprechung zitiert",
+      "ausser_kraft": "2021-06-30"
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "161",
+      "dokumentnummer": "NOR40009533",
+      "dateien": [
+        "AustrianLawLean/EO/Protokoll193.lean"
+      ],
+      "notiz": "EO § 161 idF bis 30. 6. 2021 (Neugliederung durch BGBl. I Nr. 86/2021, heute § 193); nur für die Einordnung der Rechtsprechung zitiert",
+      "ausser_kraft": "2021-06-30"
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "207",
+      "dokumentnummer": "NOR40233713",
+      "hash": "sha256:47b73ca27008751d51e1de15b0434e3e6d115581c2dccc0213615f6153a5d4e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Wiederversteigerung205.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "215",
+      "dokumentnummer": "NOR40233745",
+      "hash": "sha256:b26820fd9f68926612049b421708f222715b4266e4bf7a29e51501f3af36988c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Rang215.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "216",
+      "dokumentnummer": "NOR40237098",
+      "hash": "sha256:92678628ee7949e97de032eea7c94b39ea008482312e3028d80d5967ee4f9200",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Rang215.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "216a",
+      "dokumentnummer": "NOR40233702",
+      "hash": "sha256:4e8fd3ef7f0357840c444f1c1dc684870338376ce4c4204be3faa80d8888058c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Rang215.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "217",
+      "dokumentnummer": "NOR40237099",
+      "hash": "sha256:f8ce315360d54b33c87e2ab4d5c50cfd99afd8d091efd853ebff7d864f61cf27",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Rang215.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "218",
+      "dokumentnummer": "NOR40237163",
+      "hash": "sha256:3d8972fd6db9e1e1d571e73ee330e462679668384cda07e62d43e7ea49f8ed61",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Rang215.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "209",
+      "dokumentnummer": "NOR40234086",
+      "hash": "sha256:06bfe24befd01432853e1cb00e6f56448a461ff2eff942221c794d632ffb2396",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Verteilung209.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "211",
+      "dokumentnummer": "NOR40234088",
+      "hash": "sha256:e837cf718cc03ccd6f3928ab52cf409c12283ef41a21c3cfdcad26aab319c6d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Verteilung209.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "213",
+      "dokumentnummer": "NOR40234090",
+      "hash": "sha256:173cc94735e8592b5a0d6b4a1dd562357ad23259dd30ce12271cbd61d43f1165",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Verteilung209.lean"
+      ]
     }
   ],
   "judikatur": [

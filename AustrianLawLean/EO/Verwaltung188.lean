@@ -353,7 +353,7 @@ inductive Antragsteller190 where
   | betreibenderGlaeubiger
   /-- Ein auf der Liegenschaft pfandrechtlich sichergestellter Gläubiger. -/
   | pfandglaeubiger
-  /-- Der Ersteher; das Feld sagt, ob er mit dem Erlag des Meistbots säumig ist (Tatsache: die Frist für den Erlag setzen die Versteigerungsbedingungen, nicht das Gesetz). -/
+  /-- Der Ersteher; das Feld sagt, ob er mit dem Erlag des Meistbots säumig ist (Tatsache; die Frist für den Erlag setzt § 201 Abs 1: zwei Monate ab Rechtskraft der Zuschlagserteilung, gerechnet in `Lasten200.rechtzeitig201`). -/
   | ersteher (saeumig : Bool)
   /-- Jemand anderer. -/
   | sonstiger
