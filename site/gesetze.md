@@ -5,8 +5,8 @@
 Diese Seite zeigt, **welche Paragraphen eines Gesetzes das Projekt erfasst hat**, und zwar Paragraph für Paragraph. Der Weg dorthin
 führt von den **Sachgebieten** unten (Zahlen und Anteil im Modell) auf die Seite eines Sachgebiets mit der Tabelle seiner Gesetze. In jeder
 dieser Tabellen führt ein Klick auf das Kürzel zur Seite des Gesetzes mit der Gliederung und den Anteilen und von dort zu den Tabellen aller
-Paragraphen mit Überschrift, Status und Lean-Modul; der Titel führt zum Gesetz im RIS. Eine eigene Seite haben bisher die Gesetze, deren Gliederung
-abgeholt ist (zuerst die Gesetze mit den meisten erfassten Bestimmungen); bei den übrigen steht das Kürzel ohne Link. [Was die Zahlen heißen](#wie-gezahlt-wird),
+Paragraphen mit Überschrift, Status und Lean-Modul; der Titel führt zum Gesetz im RIS. Eine eigene Seite hat jedes Bundesgesetz der Tabellen (bei einem
+Gesetz mit höchstens 60 Bestimmungen steht die Tabelle aller Bestimmungen gleich dort); bei den Landesgesetzen steht das Kürzel noch ohne Link. [Was die Zahlen heißen](#wie-gezahlt-wird),
 steht darunter.
 
 Sehr viele kleine Vorschriften derselben Art (etwa rund 240 Verordnungen, die je eine Notarstelle errichten) stehen gesammelt auf

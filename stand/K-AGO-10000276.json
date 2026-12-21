@@ -1,0 +1,51 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000276",
+  "indizes": [
+    "11 Organisation der Gemeindeverwaltung"
+  ],
+  "normen": [
+    {
+      "kurz": "K-AGO",
+      "gesetzesnummer": "10000276",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LKT40017179",
+      "hash": "sha256:ecb079d12abf1e291dfa9d60beab2034c0833ed5bbaf52bb5ebee3fd8428d0d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Gemeinderat.lean"
+      ]
+    },
+    {
+      "kurz": "K-AGO",
+      "gesetzesnummer": "10000276",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LKT40009141",
+      "hash": "sha256:d96faa0ae47f252ef683ad0ab133222eba7fc6277aeb4a23da19b129ec9536fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Gemeinderat.lean"
+      ]
+    },
+    {
+      "kurz": "K-AGO",
+      "gesetzesnummer": "10000276",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LKT40015699",
+      "hash": "sha256:54ac01a2a3ac905796188138a056292bfb11a98c21926f79cbe274ddac0cb958",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Gemeinderat.lean"
+      ]
+    }
+  ]
+}

@@ -19,6 +19,48 @@
       ],
       "notiz": "Markt- und Stadterhebung (Gruppe markt-stadterhebung): § 3 Abs 1 Marktgemeinde, Abs 2 Stadtgemeinde",
       "land": "Burgenland"
+    },
+    {
+      "kurz": "BgldGO 2003",
+      "gesetzesnummer": "20000221",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LBG40028814",
+      "hash": "sha256:5840a658d05ab824ae87c914b0f68ebafd7db460036aa8e5d60a0a932b67a1f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/BgldGO/Gemeinderat.lean"
+      ]
+    },
+    {
+      "kurz": "BgldGO 2003",
+      "gesetzesnummer": "20000221",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LBG40004145",
+      "hash": "sha256:c6c3d343e74b58f650fc74d08e7af83e7c57a94337cf9f22df08c017edd86355",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/BgldGO/Gemeinderat.lean"
+      ]
+    },
+    {
+      "kurz": "BgldGO 2003",
+      "gesetzesnummer": "20000221",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LBG40028815",
+      "hash": "sha256:71eaf76f831976f71ee15bd8e90be2887adb4204d5ff3e6b4bf722e1b5307ab4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/BgldGO/Gemeinderat.lean"
+      ]
     }
   ]
 }

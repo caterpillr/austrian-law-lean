@@ -3,7 +3,7 @@
 
 Quellen (alles offline, nur Standardbibliothek):
 
-* `site/gesetze/liste.json`: die Gesetze mit Detailseite (Kürzel, Gesetzesnummer, Titel),
+* `site/gesetze/liste.json`: die Gesetze mit Detailseite, das sind alle Bundesgesetze der Tabellen (Kürzel, Gesetzesnummer, Titel),
 * `site/gesetze/<kürzel>.json`: Liste aller geltenden Dokumente mit Überschrift und Gliederung
   (`tools/gesetze_gliederung.py abholen`),
 * `stand.json`: welche Bestimmungen das Modell erfasst, mit Hash und Lean-Modulen,
@@ -53,6 +53,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SEITEN_GRENZE = 46000   # Byte je Seite für Tabellenzeilen (die Seite selbst bleibt so unter 60 KB, Grenze nach AGENTS.md 3b: 100 KB)
 TEILEN_AB = 22000       # eine Einheit mit Untereinheiten wird schon darüber geteilt (je Hauptstück oder Abschnitt eine Seite)
 KOPF_MAX = 8            # so viele Zeilen vor der ersten Untereinheit hängen an der ersten Seite
+GANZ_MAX = 60           # Ein Gesetz mit höchstens so vielen Bestimmungen (und Tabellenzeilen unter SEITEN_GRENZE) hat keine Unterseiten: die Tabelle steht auf seiner Seite
 RIS_GESETZ = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage={kreis}&Gesetzesnummer={nr}"
 LAND_KREIS = {"Burgenland": "LrBgld", "Kärnten": "LrK", "Niederösterreich": "LrNO", "Oberösterreich": "LrOO",
               "Salzburg": "LrSbg", "Steiermark": "LrStmk", "Tirol": "LrT", "Vorarlberg": "LrVbg", "Wien": "LrW"}
@@ -643,9 +644,9 @@ def ergaenzen(stand_map: dict[str, dict], eintraege: list[dict], gnr: str, index
 
 
 def gesetz_seitenname(kurz: str) -> str:
-    """Name der Seite eines Gesetzes unter `gesetze/`: Kurzname klein, Leerzeichen als Bindestrich („EStG 1988“ →
-    „estg-1988“)."""
-    return "-".join(kurz.lower().split())
+    """Name der Seite eines Gesetzes unter `gesetze/`: Kurzname klein, ASCII, Bindestriche („EStG 1988“ → „estg-1988“,
+    „AÜG“ → „aueg“); siehe `gesetze_gliederung.seitenname`."""
+    return gg.seitenname(kurz)
 
 
 # --- Seite je Gesetz -----------------------------------------------------------------------------------
@@ -664,10 +665,13 @@ def gesetz_seiten(g: dict, stand: dict, daten: dict, index: dict | None = None,
     nachfolger = nachfolger_zuordnen(normen, zeilen_nor)
     stand_map = ergaenzen(roh, eintraege, g["gesetzesnummer"], index, ziele, set(nachfolger.values()))
     wurzel = gliederung_bauen(eintraege)
-    seiten = seiten_planen(wurzel, stand_map)
+    # Ein kleines Gesetz (höchstens GANZ_MAX Bestimmungen) braucht keine Gliederung und keine Unterseiten: Die Tabelle aller Bestimmungen, mit
+    # einer Zeile je Abschnitt, steht gleich auf seiner Seite, solange sie unter der Seitengrenze bleibt (Zeilen mit vielen Modulen sind lang)
+    ganz = len(eintraege) <= GANZ_MAX and sum(kosten(d, stand_map) for d in eintraege) <= SEITEN_GRENZE
+    seiten = [Seite(wurzel, wurzel.alle())] if ganz else seiten_planen(wurzel, stand_map)
     belegt: set[str] = set()
     for s in seiten:
-        s.rel_url = f"gesetze/{slg}/{seitenname(s, belegt)}.html"
+        s.rel_url = f"gesetze/{slg}.html" if ganz else f"gesetze/{slg}/{seitenname(s, belegt)}.html"
     seite_der: dict[str, Seite] = {}
     for sp in seiten:
         for d in sp.zeilen:
@@ -679,8 +683,8 @@ def gesetz_seiten(g: dict, stand: dict, daten: dict, index: dict | None = None,
     erfasst = sum(1 for d in eintraege if erfasst_ist_d(d, stand_map))
     out: list[dict] = []
     einheiten: list[dict] = []   # dieselben Seiten als Daten für Astro
-    # Seiten mit den Tabellen
-    for s in seiten:
+    # Seiten mit den Tabellen (ein kleines Gesetz hat keine: seine Tabelle steht auf der Seite des Gesetzes)
+    for s in ([] if ganz else seiten):
         n_s = len(s.zeilen)
         x_s = sum(1 for d in s.zeilen if erfasst_ist_d(d, stand_map))
         pfad = " › ".join(k.name for k in s.knoten.pfad()) or s.knoten.name
@@ -761,11 +765,14 @@ def gesetz_seiten(g: dict, stand: dict, daten: dict, index: dict | None = None,
         zeigen(wurzel, 0)
         return zeilen, punkte
 
+    zeilen, punkte = [], []
     for tiefe_max in (4, 3, 2, 1, 0):
+        if ganz:
+            break
         zeilen, punkte = gliederung(tiefe_max)
         if sum(len(z) for z in zeilen) <= 34000:
             break
-    for sp in seite_von.get(0, []):
+    for sp in ([] if ganz else seite_von.get(0, [])):
         n_s = len(sp.zeilen)
         x_s = sum(1 for d in sp.zeilen if erfasst_ist_d(d, stand_map))
         zeilen.insert(0, gl_zeile(0, f'<a href="{e(sp.rel_url)}">Kopf des Gesetzes</a>', x_s, n_s))
@@ -783,8 +790,11 @@ def gesetz_seiten(g: dict, stand: dict, daten: dict, index: dict | None = None,
           "Titel), wie auf der [Karte](karte.html). **Erfasst** heißt: Der Paragraph steht in `stand.json` mit Hash (eine Bestimmung "
           "ohne Normtext, etwa der Kopf „§ 0“, mit dem Vermerk dazu), und mindestens ein Lean-Modul zitiert ihn. Das sagt nichts über die Qualität; ob dazu eine Definition oder ein "
           "Satz steht, zeigt das verlinkte Modul. Die Überschriften und die Gliederung stammen aus dem RIS "
-          "(`tools/gesetze_gliederung.py`).\n",
-          "## Gliederung\n", "\n".join(zeilen) + "\n"]
+          "(`tools/gesetze_gliederung.py`).\n"]
+    if ganz:
+        md += ["## Bestimmungen\n", tabelle_html(seiten[0], stand_map) + "\n"]
+    else:
+        md += ["## Gliederung\n", "\n".join(zeilen) + "\n"]
     if ausserhalb:
         md.append("## Im Modell, aber nicht in der geltenden Fassung\n")
         md.append(f"Diese {len(ausserhalb)} Bestimmungen stehen in `stand.json`, haben aber in der geltenden Fassung vom "
@@ -802,6 +812,8 @@ def gesetz_seiten(g: dict, stand: dict, daten: dict, index: dict | None = None,
                    "ris": RIS_GESETZ.format(kreis="Bundesnormen", nr=g["gesetzesnummer"]), "gliederung": punkte,
                    "ausserhalb": aus_daten,
                    "einheiten": einheiten}
+    if ganz:   # kleines Gesetz: statt der Gliederung die Tabelle aller Bestimmungen (Astro: `tabelle`)
+        daten_astro["tabelle"] = tabelle_daten(seiten[0], stand_map)
     zahlen = {"kurz": kurz, "gesetzesnummer": g["gesetzesnummer"], "titel": g["titel"], "gesamt": gesamt,
               "erfasst": erfasst, "ausserhalb": len(ausserhalb), "seiten": len(seiten),
               "stand_map": stand_map, "rel_url": f"gesetze/{slg}.html", "daten": daten_astro}

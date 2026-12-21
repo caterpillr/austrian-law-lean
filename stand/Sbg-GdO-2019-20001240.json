@@ -19,6 +19,48 @@
       ],
       "notiz": "Markt- und Stadterhebung (Gruppe markt-stadterhebung): § 2 Abs 2 Markt und Stadt",
       "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg GO 2019",
+      "gesetzesnummer": "20001240",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LSB40023445",
+      "hash": "sha256:d344d1c84b59d1de055ebb8e639582c6273bdcbd3a7bcdbd3dee75672a51fe68",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/SbgGO/Gemeinderat.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg GO 2019",
+      "gesetzesnummer": "20001240",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LSB40023446",
+      "hash": "sha256:9125cdf5031a51e24d1960f680b0bb1c8704522b00be9dd29b247f0388e01039",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/SbgGO/Gemeinderat.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg GO 2019",
+      "gesetzesnummer": "20001240",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LSB40023450",
+      "hash": "sha256:9b460f7be7df5d6cb5503c247f58f31641b736a2ec90c1bc7b1fc8200d52cc9b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/SbgGO/Gemeinderat.lean"
+      ]
     }
   ]
 }
