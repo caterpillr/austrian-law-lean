@@ -339,6 +339,7 @@
       "dateien": [
         "AustrianLawLean/EO/Abbruch277b.lean",
         "AustrianLawLean/EO/Drittschuldnererklaerung300a.lean",
+        "AustrianLawLean/EO/Freihandverkauf335.lean",
         "AustrianLawLean/EO/Gewaltschutz.lean",
         "AustrianLawLean/EO/Ueberweisung303.lean",
         "AustrianLawLean/EO/Verkauf264.lean",
@@ -7003,6 +7004,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-19",
       "dateien": [
+        "AustrianLawLean/EO/Gesellschaftsanteil339.lean",
         "AustrianLawLean/ZPO/Aufkuendigung560.lean"
       ]
     },
