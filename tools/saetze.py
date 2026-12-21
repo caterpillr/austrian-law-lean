@@ -625,11 +625,20 @@ def _suche(name: str) -> Path | None:
     return None
 
 
+_GF_PFAD: dict[str, Path] = {}
+
+
 def _gf(gesnr: str) -> Path | None:
+    """Neueste gespeicherte Gesamtfassung des Gesetzes im Zwischenspeicher. Treffer werden je Lauf gemerkt: Das Durchsuchen
+    der Verzeichnisse (je rund 17 000 Dateien) bei jedem Aufruf kostete `tools/stellen.py` Minuten. Fehlschläge werden
+    nicht gemerkt, damit eine im Lauf geholte Fassung gefunden wird."""
+    if gesnr in _GF_PFAD:
+        return _GF_PFAD[gesnr]
     for d in cache_verzeichnisse():
         f = sorted(glob.glob(str(d / f"GF_{gesnr}_*.html")))
         if f:
-            return Path(f[-1])
+            _GF_PFAD[gesnr] = Path(f[-1])
+            return _GF_PFAD[gesnr]
     return None
 
 

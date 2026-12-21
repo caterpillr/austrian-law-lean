@@ -25,6 +25,17 @@ neue Arbeitspakete (Milestones) definieren, Gesetzesänderungen erkennen und jed
      Insolvenzordnung (Unternehmensinsolvenz), Wettbewerbs- und Immaterialgüterrecht.
   Die konkreten Arbeitspakete samt Kandidaten-Paragraphen und empfohlener Reihenfolge stehen in
   `PLAN.md` („Reihenfolge und Langfrist-Plan“).
+* **Regelungsgehalt und Kataloge (Harald, 21. 12. 2026):** Das Ziel „100 %“ gilt für den Regelungsgehalt:
+  Voraussetzungen und Rechtsfolgen, Fristen, Beträge, Zuständigkeiten, Verfahren. Normen oder Anlagen, die nur
+  aufzählen oder Inhalte beschreiben (Lehrstoff je Fach in Lehrplänen, Ausbildungs- und Prüfungsstoff,
+  Stoff-, Berufs- oder Ortslisten ohne eigene Rechtsfolge), heißen **Katalog**: Formalisiert wird ihr Rahmen
+  (wer erfasst ist, Geltung, Übergang, Stundenausmaß, Verweise); der Katalog selbst höchstens als Daten nach einem
+  Schema (wie die Gruppen kleiner Vorschriften, Abschnitt 3), nie Wort für Wort als Lean-Logik. Tarife, Gebühren
+  und Tabellen, mit denen gerechnet wird, sind kein Katalog. Staatsverträge und Kundmachungen über ihren
+  Geltungsbereich zählen vorerst nicht zum Ziel (eigenes späteres Vorhaben), außer das innerstaatliche Recht
+  verweist unmittelbar auf sie (z. B. EMRK). Die Einstufung als Katalog steht je Gesetz bzw. Anlage mit Begründung
+  im Stand und ist prüfbar; Webseite und Karte zeigen den Anteil am Regelungsgehalt (Ziel) und den Anteil an allen
+  Dokumenten getrennt. Im Zweifel gilt Regelungsgehalt.
 * **Keine Rechtsauskunft:** Jede Datei weist ausdrücklich darauf hin („Keine Rechtsauskunft. Siehe
   README.“).
 

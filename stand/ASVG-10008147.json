@@ -45,6 +45,7 @@
       "dateien": [
         "AustrianLawLean/ASVG/Beitragsgrundlage.lean",
         "AustrianLawLean/EO/Existenzminimum.lean",
+        "AustrianLawLean/EO/Freibetrag291a.lean",
         "AustrianLawLean/Faelle/Einbuergerung.lean",
         "AustrianLawLean/Faelle/Elektrikerin.lean",
         "AustrianLawLean/Faelle/Unterhaltsvorschuss.lean",

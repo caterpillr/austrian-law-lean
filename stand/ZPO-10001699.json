@@ -329,9 +329,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/EO/Abbruch277b.lean",
         "AustrianLawLean/EO/Gewaltschutz.lean",
         "AustrianLawLean/EO/Verkauf264.lean",
         "AustrianLawLean/EO/Verwertung269.lean",
+        "AustrianLawLean/EO/Verwertungsversuch280.lean",
         "AustrianLawLean/Faelle/Werklohnklage.lean",
         "AustrianLawLean/GlBG/Fristen.lean",
         "AustrianLawLean/UbG/Fristen.lean",
@@ -1171,6 +1173,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
+        "AustrianLawLean/EO/Pfaendung294.lean",
         "AustrianLawLean/ZPO/Zustellungsbevollmaechtigter.lean"
       ]
     },
@@ -3355,6 +3358,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
+        "AustrianLawLean/EO/Drittschuldner292f.lean",
+        "AustrianLawLean/EO/Einmalig291d.lean",
+        "AustrianLawLean/EO/Zusammenrechnung292.lean",
         "AustrianLawLean/ZPO/Beweisregeln266.lean"
       ]
     },
