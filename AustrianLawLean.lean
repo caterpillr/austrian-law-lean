@@ -857,6 +857,7 @@ import AustrianLawLean.EStG.Krypto
 import AustrianLawLean.EStG.KryptoAbzug
 import AustrianLawLean.EStG.Leitungsrechte
 import AustrianLawLean.EStG.LohnkontoEinbehaltung
+import AustrianLawLean.EStG.LohnkontoEinbehaltungAllaussagen
 import AustrianLawLean.EStG.Lohnsteuer
 import AustrianLawLean.EStG.LohnsteuerAbzugsposten
 import AustrianLawLean.EStG.LohnsteuerBesondere
@@ -1343,6 +1344,7 @@ import AustrianLawLean.Fragen.Lebensmittel
 import AustrianLawLean.Fragen.Lehrerdienstrecht
 import AustrianLawLean.Fragen.Leiharbeit
 import AustrianLawLean.Fragen.Lenkberechtigung
+import AustrianLawLean.Fragen.LohnkontoEinbehaltungAllaussagen
 import AustrianLawLean.Fragen.Lohnsteuer
 import AustrianLawLean.Fragen.Maut
 import AustrianLawLean.Fragen.Mediation
