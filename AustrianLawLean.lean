@@ -768,10 +768,12 @@ import AustrianLawLean.EO.Ertraege113
 import AustrianLawLean.EO.Exekutionspaket19
 import AustrianLawLean.EO.Exekutionstitel1
 import AustrianLawLean.EO.Existenzminimum
+import AustrianLawLean.EO.Fahrnis249
 import AustrianLawLean.EO.Gewaltschutz
 import AustrianLawLean.EO.Kosten74
 import AustrianLawLean.EO.Lasten200
 import AustrianLawLean.EO.Mitwirkung27a
+import AustrianLawLean.EO.Pfaendung253
 import AustrianLawLean.EO.Pfandrecht88
 import AustrianLawLean.EO.Protokoll193
 import AustrianLawLean.EO.Rang215
@@ -782,6 +784,7 @@ import AustrianLawLean.EO.Schaetzung140
 import AustrianLawLean.EO.Taetigkeit81
 import AustrianLawLean.EO.Termin177
 import AustrianLawLean.EO.Ueberbot195
+import AustrianLawLean.EO.Unpfaendbar250
 import AustrianLawLean.EO.Unterhaltsexekution
 import AustrianLawLean.EO.Verbindung23
 import AustrianLawLean.EO.Verbindung33
@@ -791,10 +794,12 @@ import AustrianLawLean.EO.Versteigerung84a
 import AustrianLawLean.EO.Verteilung122
 import AustrianLawLean.EO.Verteilung209
 import AustrianLawLean.EO.Verteilungsbeschluss229
+import AustrianLawLean.EO.Verwahrung258
 import AustrianLawLean.EO.Verwalter79
 import AustrianLawLean.EO.Verwaltung188
 import AustrianLawLean.EO.Vollstreckungsorgan24
 import AustrianLawLean.EO.Vollzug16
+import AustrianLawLean.EO.Vollzug252a
 import AustrianLawLean.EO.Vollzugsort25b
 import AustrianLawLean.EO.Weiterer94
 import AustrianLawLean.EO.Wiederversteigerung205

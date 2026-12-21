@@ -5477,7 +5477,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
-        "AustrianLawLean/ABGB/Verwahrung.lean"
+        "AustrianLawLean/ABGB/Verwahrung.lean",
+        "AustrianLawLean/EO/Verwahrung258.lean"
       ]
     },
     {
