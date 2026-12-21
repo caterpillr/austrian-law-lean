@@ -28,7 +28,12 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/EO/Existenzminimum.lean"
+        "AustrianLawLean/EO/Existenzminimum.lean",
+        "AustrianLawLean/EO/Forderungen289.lean"
+      ],
+      "historisch": [
+        "NOR12037741",
+        "NOR40134794"
       ]
     },
     {
@@ -42,7 +47,12 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/EO/Existenzminimum.lean",
+        "AustrianLawLean/EO/Forderungen289.lean",
         "AustrianLawLean/Faelle/Lohnpfaendung.lean"
+      ],
+      "historisch": [
+        "NOR40099726",
+        "NOR40187911"
       ]
     },
     {
@@ -56,7 +66,11 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/EO/Existenzminimum.lean",
+        "AustrianLawLean/EO/Forderungen289.lean",
         "AustrianLawLean/Faelle/Lohnpfaendung.lean"
+      ],
+      "historisch": [
+        "NOR12021218"
       ]
     },
     {
@@ -70,7 +84,11 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/EO/Existenzminimum.lean",
+        "AustrianLawLean/EO/Forderungen289.lean",
         "AustrianLawLean/Faelle/Lohnpfaendung.lean"
+      ],
+      "historisch": [
+        "NOR12021220"
       ]
     },
     {
@@ -84,6 +102,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/EO/Existenzminimum.lean",
+        "AustrianLawLean/EO/Forderungen289.lean",
         "AustrianLawLean/EO/Unterhaltsexekution.lean",
         "AustrianLawLean/Faelle/Lohnpfaendung.lean"
       ]
@@ -98,6 +117,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/EO/Forderungen289.lean",
         "AustrianLawLean/EO/Unterhaltsexekution.lean",
         "AustrianLawLean/Faelle/Lohnpfaendung.lean"
       ]
@@ -186,6 +206,7 @@
       "notiz": "Nur Abs 1 Z 2 zitiert, als Parallelnorm zu § 16 Abs 1 Z 3 AbgEO (Analogie, Issue #386).",
       "dateien": [
         "AustrianLawLean/AbgEO/Sachen.lean",
+        "AustrianLawLean/EO/Abbruch277b.lean",
         "AustrianLawLean/EO/Einstellung39.lean"
       ]
     },
@@ -467,6 +488,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
+        "AustrianLawLean/EO/Abbruch277b.lean",
         "AustrianLawLean/EO/Mitwirkung27a.lean"
       ]
     },
@@ -833,6 +855,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
+        "AustrianLawLean/EO/Abbruch277b.lean",
         "AustrianLawLean/EO/Einwendungen35.lean"
       ]
     },
@@ -899,6 +922,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
+        "AustrianLawLean/EO/Erloes282b.lean",
         "AustrianLawLean/EO/Zahlungsvereinbarung45a.lean"
       ]
     },
@@ -977,6 +1001,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
+        "AustrianLawLean/EO/Abbruch277b.lean",
         "AustrianLawLean/EO/Pfaendung253.lean",
         "AustrianLawLean/EO/Vermoegensverzeichnis47.lean"
       ],
@@ -994,6 +1019,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
+        "AustrianLawLean/EO/Abbruch277b.lean",
         "AustrianLawLean/EO/Vermoegensverzeichnis47.lean"
       ]
     },
@@ -1112,9 +1138,11 @@
       "hash_stand": "2026-12-20",
       "dateien": [
         "AustrianLawLean/EO/Durchfuehrung276.lean",
+        "AustrianLawLean/EO/Erloes282b.lean",
         "AustrianLawLean/EO/Saeumnis55a.lean",
         "AustrianLawLean/EO/Verkaufsverwahrung274f.lean",
-        "AustrianLawLean/EO/Verwertung269.lean"
+        "AustrianLawLean/EO/Verwertung269.lean",
+        "AustrianLawLean/EO/Verwertungsversuch280.lean"
       ]
     },
     {
@@ -1487,6 +1515,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
+        "AustrianLawLean/EO/Erloes282b.lean",
         "AustrianLawLean/EO/Kosten74.lean"
       ]
     },
@@ -1799,7 +1828,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/EO/Versteigerung84a.lean"
+        "AustrianLawLean/EO/Abbruch277b.lean",
+        "AustrianLawLean/EO/Versteigerung84a.lean",
+        "AustrianLawLean/EO/Verwertungsversuch280.lean"
       ]
     },
     {
@@ -2333,6 +2364,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
+        "AustrianLawLean/EO/Erloes282b.lean",
         "AustrianLawLean/EO/Verteilung122.lean"
       ],
       "historisch": [
@@ -2349,6 +2381,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
+        "AustrianLawLean/EO/Erloes282b.lean",
+        "AustrianLawLean/EO/Forderungen289.lean",
         "AustrianLawLean/EO/Verteilung122.lean"
       ]
     },
@@ -2362,6 +2396,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
+        "AustrianLawLean/EO/Erloes282b.lean",
         "AustrianLawLean/EO/Verteilung122.lean"
       ]
     },
@@ -2470,6 +2505,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
+        "AustrianLawLean/EO/Erloes282b.lean",
         "AustrianLawLean/EO/Verteilung122.lean",
         "AustrianLawLean/EO/Verteilung209.lean"
       ]
@@ -2485,6 +2521,7 @@
       "hash_stand": "2026-12-20",
       "dateien": [
         "AustrianLawLean/EO/Einstellung128.lean",
+        "AustrianLawLean/EO/Erloes282b.lean",
         "AustrianLawLean/EO/Verteilung209.lean"
       ]
     },
@@ -2499,6 +2536,7 @@
       "hash_stand": "2026-12-20",
       "dateien": [
         "AustrianLawLean/EO/Einstellung128.lean",
+        "AustrianLawLean/EO/Erloes282b.lean",
         "AustrianLawLean/EO/Verteilung209.lean"
       ]
     },
@@ -2513,6 +2551,7 @@
       "hash_stand": "2026-12-20",
       "dateien": [
         "AustrianLawLean/EO/Einstellung128.lean",
+        "AustrianLawLean/EO/Erloes282b.lean",
         "AustrianLawLean/EO/Verteilungsbeschluss229.lean"
       ],
       "historisch": [
@@ -2616,7 +2655,8 @@
       "hash_stand": "2026-12-20",
       "dateien": [
         "AustrianLawLean/EO/Aufschiebung153.lean",
-        "AustrianLawLean/EO/Verwaltung188.lean"
+        "AustrianLawLean/EO/Verwaltung188.lean",
+        "AustrianLawLean/EO/Verwertungsversuch280.lean"
       ],
       "historisch": [
         "NOR40009530"
@@ -2632,7 +2672,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/EO/Einstellung148.lean"
+        "AustrianLawLean/EO/Einstellung148.lean",
+        "AustrianLawLean/EO/Verwertungsversuch280.lean"
       ]
     },
     {
@@ -2658,8 +2699,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
+        "AustrianLawLean/EO/Abbruch277b.lean",
         "AustrianLawLean/EO/Einstellung148.lean",
-        "AustrianLawLean/EO/Lasten200.lean"
+        "AustrianLawLean/EO/Lasten200.lean",
+        "AustrianLawLean/EO/Verwertungsversuch280.lean"
       ],
       "historisch": [
         "NOR40163860"
@@ -3015,7 +3058,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
+        "AustrianLawLean/EO/Abbruch277b.lean",
         "AustrianLawLean/EO/Einstellung148.lean",
+        "AustrianLawLean/EO/Verwertungsversuch280.lean",
         "AustrianLawLean/EO/Wiederversteigerung205.lean"
       ],
       "historisch": [
@@ -3590,6 +3635,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
+        "AustrianLawLean/EO/Abbruch277b.lean",
         "AustrianLawLean/EO/Protokoll193.lean"
       ],
       "historisch": [
@@ -3669,6 +3715,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
+        "AustrianLawLean/EO/Erloes282b.lean",
         "AustrianLawLean/EO/Rang215.lean"
       ]
     },
@@ -3695,6 +3742,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
+        "AustrianLawLean/EO/Erloes282b.lean",
         "AustrianLawLean/EO/Rang215.lean"
       ]
     },
@@ -3708,6 +3756,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
+        "AustrianLawLean/EO/Erloes282b.lean",
         "AustrianLawLean/EO/Rang215.lean"
       ]
     },
@@ -3747,6 +3796,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
+        "AustrianLawLean/EO/Erloes282b.lean",
         "AustrianLawLean/EO/Verteilung209.lean"
       ]
     },
@@ -3760,7 +3810,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/EO/Ansprueche219.lean"
+        "AustrianLawLean/EO/Ansprueche219.lean",
+        "AustrianLawLean/EO/Erloes282b.lean"
       ],
       "historisch": [
         "NOR12021142",
@@ -3777,7 +3828,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/EO/Ansprueche219.lean"
+        "AustrianLawLean/EO/Ansprueche219.lean",
+        "AustrianLawLean/EO/Erloes282b.lean"
       ],
       "historisch": [
         "NOR12021143",
@@ -3794,7 +3846,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/EO/Ansprueche219.lean"
+        "AustrianLawLean/EO/Ansprueche219.lean",
+        "AustrianLawLean/EO/Erloes282b.lean"
       ],
       "historisch": [
         "NOR12021144",
@@ -3828,7 +3881,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/EO/Ansprueche219.lean"
+        "AustrianLawLean/EO/Ansprueche219.lean",
+        "AustrianLawLean/EO/Erloes282b.lean"
       ],
       "historisch": [
         "NOR12021146",
@@ -4042,6 +4096,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
+        "AustrianLawLean/EO/Erloes282b.lean",
         "AustrianLawLean/EO/Verteilungsbeschluss229.lean"
       ],
       "historisch": [
@@ -4075,6 +4130,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
+        "AustrianLawLean/EO/Erloes282b.lean",
         "AustrianLawLean/EO/Verteilungsbeschluss229.lean"
       ],
       "historisch": [
@@ -4091,6 +4147,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
+        "AustrianLawLean/EO/Erloes282b.lean",
         "AustrianLawLean/EO/Verteilungsbeschluss229.lean"
       ],
       "historisch": [
@@ -4107,6 +4164,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
+        "AustrianLawLean/EO/Erloes282b.lean",
         "AustrianLawLean/EO/Verteilungsbeschluss229.lean"
       ],
       "historisch": [
@@ -4139,7 +4197,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/EO/Ausfolgung235.lean"
+        "AustrianLawLean/EO/Ausfolgung235.lean",
+        "AustrianLawLean/EO/Erloes282b.lean"
       ],
       "historisch": [
         "NOR40009605"
@@ -4220,6 +4279,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
+        "AustrianLawLean/EO/Abbruch277b.lean",
         "AustrianLawLean/EO/Durchfuehrung276.lean",
         "AustrianLawLean/EO/Fahrnis249.lean",
         "AustrianLawLean/EO/Verkauf264.lean",
@@ -4451,7 +4511,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/EO/Pfaendung253.lean"
+        "AustrianLawLean/EO/Erloes282b.lean",
+        "AustrianLawLean/EO/Pfaendung253.lean",
+        "AustrianLawLean/EO/Verwertungsversuch280.lean"
       ],
       "historisch": [
         "NOR12021180",
@@ -4503,7 +4565,8 @@
       "dateien": [
         "AustrianLawLean/EO/Verkaufsverwahrung274f.lean",
         "AustrianLawLean/EO/Versteigerungsort274.lean",
-        "AustrianLawLean/EO/Verwahrung258.lean"
+        "AustrianLawLean/EO/Verwahrung258.lean",
+        "AustrianLawLean/EO/Verwertungsversuch280.lean"
       ],
       "historisch": [
         "NOR12021183",
@@ -4591,11 +4654,14 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
+        "AustrianLawLean/EO/Abbruch277b.lean",
         "AustrianLawLean/EO/Durchfuehrung276.lean",
+        "AustrianLawLean/EO/Erloes282b.lean",
         "AustrianLawLean/EO/Verkaufsverwahrung274f.lean",
         "AustrianLawLean/EO/Versteigerungsort274.lean",
         "AustrianLawLean/EO/Verwahrung258.lean",
-        "AustrianLawLean/EO/Verwertung269.lean"
+        "AustrianLawLean/EO/Verwertung269.lean",
+        "AustrianLawLean/EO/Verwertungsversuch280.lean"
       ],
       "historisch": [
         "NOR12021199",
@@ -4700,6 +4766,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
+        "AustrianLawLean/EO/Erloes282b.lean",
         "AustrianLawLean/EO/Verkauf264.lean",
         "AustrianLawLean/EO/Verkaufsverwahrung274f.lean",
         "AustrianLawLean/EO/Verwertung269.lean"
@@ -4915,7 +4982,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/EO/Verkaufsverwahrung274f.lean"
+        "AustrianLawLean/EO/Abbruch277b.lean",
+        "AustrianLawLean/EO/Verkaufsverwahrung274f.lean",
+        "AustrianLawLean/EO/Verwertungsversuch280.lean"
       ],
       "historisch": [
         "NOR12021200",
@@ -4948,7 +5017,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/EO/Durchfuehrung276.lean"
+        "AustrianLawLean/EO/Abbruch277b.lean",
+        "AustrianLawLean/EO/Durchfuehrung276.lean",
+        "AustrianLawLean/EO/Erloes282b.lean"
       ],
       "historisch": [
         "NOR12021201",
@@ -4966,6 +5037,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
+        "AustrianLawLean/EO/Abbruch277b.lean",
         "AustrianLawLean/EO/Durchfuehrung276.lean"
       ],
       "historisch": [
@@ -5040,6 +5112,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
+        "AustrianLawLean/EO/Forderungen289.lean",
         "AustrianLawLean/EO/Verkauf264.lean"
       ]
     },
@@ -5053,7 +5126,14 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/EO/Verkaufsverwahrung274f.lean"
+        "AustrianLawLean/EO/Erloes282b.lean",
+        "AustrianLawLean/EO/Verkaufsverwahrung274f.lean",
+        "AustrianLawLean/EO/Verwertungsversuch280.lean"
+      ],
+      "historisch": [
+        "NOR12021206",
+        "NOR12038166",
+        "NOR40096479"
       ]
     },
     {
@@ -5066,6 +5146,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
+        "AustrianLawLean/EO/Erloes282b.lean",
         "AustrianLawLean/EO/Verkaufsverwahrung274f.lean"
       ]
     },
@@ -5079,7 +5160,332 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/EO/Durchfuehrung276.lean"
+        "AustrianLawLean/EO/Abbruch277b.lean",
+        "AustrianLawLean/EO/Durchfuehrung276.lean",
+        "AustrianLawLean/EO/Erloes282b.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "277b",
+      "dokumentnummer": "NOR40233779",
+      "hash": "sha256:fdb58b2d245d6bed0436bd42fc425c51c28f2880a7af4031d86dffcc7916ad36",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Abbruch277b.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "278",
+      "dokumentnummer": "NOR40233780",
+      "hash": "sha256:cb9a21811c12fbacd40443538441448a081b9692c7ef0e5fdb7a1d5ce4a0b64a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Abbruch277b.lean",
+        "AustrianLawLean/EO/Erloes282b.lean",
+        "AustrianLawLean/EO/Verwertungsversuch280.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "278a",
+      "dokumentnummer": "NOR40233781",
+      "hash": "sha256:a7b96473bee7c62760de3a390b5b799ff1e3dad5c5689ec79250ba35589d5b38",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Abbruch277b.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "279a",
+      "dokumentnummer": "NOR40066146",
+      "hash": "sha256:8046c71e138baec9cb9ac515db49e67c486065b81e3358e81f0a48e4dfe40f02",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Abbruch277b.lean"
+      ],
+      "historisch": [
+        "NOR12021205",
+        "NOR12038165"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "281",
+      "dokumentnummer": "NOR40233783",
+      "hash": "sha256:6564f5f8c1eb704e971c6383e5d874f642e2ccfe7f8c6b4b2e861a0dd0161888",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Verwertungsversuch280.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "281a",
+      "dokumentnummer": "NOR40187909",
+      "hash": "sha256:016daf81f353601630a6e089e3fc74058089df793ed790ddfec1a253f3c66d1e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Verwertungsversuch280.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "281b",
+      "dokumentnummer": "NOR40233784",
+      "hash": "sha256:500a71bb90b4a8c18d21c8c4ba74108485ee02502add205c6825e18149c7be05",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Verwertungsversuch280.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "282",
+      "dokumentnummer": "NOR40233785",
+      "hash": "sha256:d992b73267c7c98c406fdd14038e3ac1e97deabaa2d78aa1a0eb221561d045ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Verwertungsversuch280.lean"
+      ],
+      "historisch": [
+        "NOR12021208"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "282a",
+      "dokumentnummer": "NOR40233786",
+      "hash": "sha256:e52efbbc9a3f66ce99263107506d1082b7e52bc992004f067b0d3ea86f1e6141",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Verwertungsversuch280.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "282b",
+      "dokumentnummer": "NOR40096482",
+      "hash": "sha256:83cbc5415859f8753159c299bd1048c17083048ddb32bf6bb6d14c46dc67ced6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Erloes282b.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "283",
+      "dokumentnummer": "NOR40237124",
+      "hash": "sha256:b920c567a92e8ed73f3917722143a1cabcbef6cb9d3b095d1c27a6c73bed5739",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Erloes282b.lean"
+      ],
+      "historisch": [
+        "NOR40066147"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "284",
+      "dokumentnummer": "NOR40237125",
+      "hash": "sha256:3cb4370d6d5153ccb7e0d5702dba229595c2c9ddb4345ae7cb713df54499da56",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Erloes282b.lean"
+      ],
+      "historisch": [
+        "NOR12038170"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "285",
+      "dokumentnummer": "NOR40237126",
+      "hash": "sha256:e4cdf17861ab8405c988e8df6c2183e46cbd4680002807038afd70b95a375dd0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Erloes282b.lean",
+        "AustrianLawLean/EO/Verwertungsversuch280.lean"
+      ],
+      "historisch": [
+        "NOR40096483"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "286",
+      "dokumentnummer": "NOR40233789",
+      "hash": "sha256:67923e25db1979ba9b154b069fd8dddc4080e472b8d4126cac524fdaa9b5e4e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Erloes282b.lean"
+      ],
+      "historisch": [
+        "NOR40041587"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "287",
+      "dokumentnummer": "NOR40234145",
+      "hash": "sha256:022131fa981bfaca0af30e0e3966c621866510e4173e5e0032a857de614c85e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Erloes282b.lean"
+      ],
+      "historisch": [
+        "NOR12038173"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "288",
+      "dokumentnummer": "NOR40237128",
+      "hash": "sha256:0ae61fcdce7cfbcff193320cb0be668571f82f4553ffda4ace88fd542588da1c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Erloes282b.lean"
+      ],
+      "historisch": [
+        "NOR12038174"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "289",
+      "dokumentnummer": "NOR40233790",
+      "hash": "sha256:524cc66744b1ba67f2870e5d57f4d0ffdc42d9f84886acc1c70cdb4e0b601630",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Forderungen289.lean"
+      ],
+      "historisch": [
+        "NOR12038175"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "290c",
+      "dokumentnummer": "NOR40234149",
+      "hash": "sha256:a33e968dbe368c8c0de5546af1ac42f348205bf31682e4a101a60342f88ef3e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Forderungen289.lean"
+      ],
+      "historisch": [
+        "NOR12021219"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "346a",
+      "dokumentnummer": "NOR40066155",
+      "hash": "sha256:a34a2fe3f017429243a1b2a3b66c0af16ac4d0010b664e222f9fa3512799836a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Abbruch277b.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "292",
+      "dokumentnummer": "NOR40187912",
+      "hash": "sha256:db8d1baffa5d30d05550ccaff09dc7dc902b54ab96f1889bf13c3c1e5708a8a0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Forderungen289.lean"
+      ],
+      "historisch": [
+        "NOR12021226"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "295",
+      "dokumentnummer": "NOR40233801",
+      "hash": "sha256:117b463478c9bf0b3bc1a17ba8b657adc0c98be15edfc0c3f34705fce7e9b93a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Forderungen289.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "291d",
+      "dokumentnummer": "NOR40234153",
+      "hash": "sha256:643e4ce6373f060049ae07c3dd5e79382c9adf3636ca73a21646e03b967cac85",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Forderungen289.lean"
       ]
     }
   ],
