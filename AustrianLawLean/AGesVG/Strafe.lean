@@ -29,7 +29,7 @@ Keine Abweichung zwischen Wortlaut und Rechtsprechung belegt.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **‚Gemäß § 50 VStG in der Höhe von bis zu 150 Euro‘ gegen die Grenze von 90 Euro in § 50 Abs 1 Satz 2 VStG (§ 2 Abs 1 Satz 2):** Das AGesVG nennt selbst die Höhe von 150 Euro und die Organstrafverfügung „gemäß § 50 VStG“; § 50 Abs 1 Satz 2 VStG nennt „bis zu 90 Euro“ und den Vorbehalt ‚soweit die Verwaltungsvorschriften nicht anderes bestimmen‘. Das Modell liest den Vorbehalt so, dass das AGesVG die Grenze von 90 Euro für diesen Tatbestand verdrängt; die übrigen Voraussetzungen des § 50 Abs 1 Satz 1 VStG (ermächtigtes Organ, dienstliche Wahrnehmung oder Geständnis) gelten weiter. Das ist eine Lesart ohne Rechtssatz (Annahme 1); der Satz `ueber_vstg_grenze` zeigt den Unterschied: Die allgemeine Funktion des VStG verneint 150 Euro, die des AGesVG bejaht sie. Ob § 50 Abs 1 Satz 2 VStG (‚durch Verordnung bestimmen‘) neben dem Gesetz noch eine Verordnung verlangt, sagt der Text nicht; das Modell prüft es nicht.
+* **‚Gemäß § 50 VStG in der Höhe von bis zu 150 Euro‘ (§ 2 Abs 1 Satz 2):** Die Grenze von 90 Euro steht nur in § 50 Abs 1 Satz 2 VStG und gilt für die Verordnung des obersten Organs (‚soweit die Verwaltungsvorschriften nicht anderes bestimmen‘); § 50 Abs 1 Satz 1 VStG hat keine Betragsgrenze. Das AGesVG ist eine solche Verwaltungsvorschrift und bestimmt die Höhe selbst (bis zu 150 Euro). Die Organstrafverfügung bis 150 Euro ist damit eine Sonderregel über den Vorbehalt des Satzes 2, kein Gegensatz zum VStG; die übrigen Voraussetzungen des Satzes 1 (ermächtigtes Organ, dienstliche Wahrnehmung oder Geständnis) gelten weiter. Offen ist nur die kleine Frage, ob neben dem Gesetz noch eine Verordnung des obersten Organs nötig ist (Satz 2: ‚durch Verordnung … bestimmen‘); der Text des AGesVG bestimmt den Tatbestand selbst und sagt dazu nichts, das Modell prüft es nicht.
 * **‚Bis zu 150 Euro‘ (§ 2 Abs 1 Satz 1):** Der Text nennt nur eine Obergrenze. Eine Untergrenze steht nicht im AGesVG; ob das VStG eine allgemeine Mindeststrafe kennt, ist nicht untersucht. Das Modell prüft nur die Obergrenze.
 * **‚Kann … geahndet werden‘ (§ 2 Abs 1 Satz 2):** Befugnis, keine Pflicht. Das Modell sagt nur, ob die Organstrafverfügung möglich ist, nicht, dass sie verhängt werden muss.
 
@@ -38,22 +38,22 @@ Keine Abweichung zwischen Wortlaut und Rechtsprechung belegt.
 * **Die Obergrenze gilt beidseitig (`strafe_grenze`):** 150 Euro (15 000 Cent) sind noch zulässig, 150,01 Euro nicht; null Cent liegt im Rahmen, weil der Text keine Untergrenze nennt.
 * **Nur bei erfüllten Voraussetzungen (`strafe_nur_bei_verstoss`, `strafe_offen_bei_offenem_verstoss`):** Ohne Verstoß ist die Strafe nach § 2 nicht zulässig; bei offenem Verstoß ist sie offen, es sei denn, der Betrag liegt über 150 Euro (dann feststehend nein).
 * **Die Organstrafverfügung liegt nie über dem Strafrahmen (`organstrafverfuegung_unter_strafrahmen`).**
-* **Das VStG ist enger als das AGesVG (`ueber_vstg_grenze`, `vstg_grenze_unter_agesvg`):** Was § 50 Abs 1 VStG (bis 90 Euro) zulässt, lässt das AGesVG auch zu; 150 Euro lässt nur das AGesVG zu (Lesart zum Vorbehalt ‚soweit die Verwaltungsvorschriften nicht anderes bestimmen‘).
+* **Sonderregel über den Vorbehalt des § 50 Abs 1 Satz 2 VStG (`vstg_grenze_unter_agesvg`, `vstg_verordnung_bis_90_agesvg_bis_150`, Beispiele `beispiele_vstg_grenze`):** Was die Verordnung nach § 50 Abs 1 VStG (bis 90 Euro) zulässt, lässt das AGesVG auch zu; über 90 Euro verneint die Funktion des VStG-Moduls jeden Betrag, das AGesVG bejaht jeden bis 150 Euro.
 * **Die Voraussetzungen des § 50 VStG bleiben (`organstrafverfuegung_nur_bei_wahrnehmung_oder_gestaendnis`, `organstrafverfuegung_nur_mit_ermaechtigtem_organ`):** Ohne dienstliche Wahrnehmung oder Geständnis (etwa bei Anzeige eines Privaten) oder ohne ermächtigtes Organ ist sie nicht möglich.
 * **Beispiele:** `strafe_beispiele`, `organstrafverfuegung_beispiele`.
 
-**Annahmen:** (1) § 2 Abs 1 Satz 2 verweist „gemäß § 50 VStG“ auf die Organstrafverfügung; das Modell übernimmt aus § 50 Abs 1 Satz 1 VStG die Voraussetzungen, dass ein besonders geschultes, ermächtigtes Organ die Übertretung selbst wahrgenommen hat oder sie vor ihm eingestanden wurde, und nicht den Teil über die Verordnung (siehe die Wortlautfrage zur Grenze von 90 Euro). (2) Fehlt eine dieser Voraussetzungen, ist die Organstrafverfügung nicht möglich; das heißt nicht, dass die Übertretung nicht verfolgt werden kann. (3) Beträge in Cent.
+**Annahmen:** (1) § 2 Abs 1 Satz 2 verweist „gemäß § 50 VStG“ auf die Organstrafverfügung; das AGesVG bestimmt die Höhe selbst, als Verwaltungsvorschrift im Sinn des Vorbehalts in § 50 Abs 1 Satz 2 VStG. Das Modell übernimmt aus § 50 Abs 1 Satz 1 VStG die Voraussetzungen, dass ein besonders geschultes, ermächtigtes Organ die Übertretung selbst wahrgenommen hat oder sie vor ihm eingestanden wurde, und nicht den Teil über die Verordnung des obersten Organs und die 90 Euro. (2) Fehlt eine dieser Voraussetzungen, ist die Organstrafverfügung nicht möglich; das heißt nicht, dass die Übertretung nicht verfolgt werden kann. (3) Beträge in Cent.
 
 ## Nicht modelliert
 
 * Die Zahlungsfrist von zwei Wochen, der Ausschluss von Rechtsmitteln und die Anzeige bei Verweigerung der Zahlung (§ 50 Abs 6 VStG): siehe `VStG.Strafverfahren`.
 * Die Strafbemessung im Einzelnen (§ 19 VStG), die Ersatzfreiheitsstrafe (§ 16 VStG) und andere Verfahrensarten (Anonymverfügung, Strafverfügung): nicht untersucht, nur die Obergrenze des § 2 Abs 1 Satz 1 ist modelliert.
-* Das Verhältnis zu Strafen nach anderen Gesetzen bei demselben Sachverhalt (§ 22 VStG): siehe `Versammlung` für das Vermummungsverbot nach § 9 VersG.
+* Das Verhältnis zu Strafen nach anderen Gesetzen bei demselben Sachverhalt (§ 22 VStG): siehe `Versammlung` für das Vermummungsverbot nach § 9 VersG (Kumulation nach § 22 Abs 2 VStG, ob sich die Strafdrohungen ausschließen, ist offen).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 2 Abs 1 Satz 1 und 2 AGesVG (Geldstrafe bis 150 Euro, Organstrafverfügung nach § 50 VStG), VwGH Ro 2020/01/0006 | `strafe_grenze`, `strafe_nur_bei_verstoss`, `organstrafverfuegung_unter_strafrahmen`, `ueber_vstg_grenze`, `vstg_grenze_unter_agesvg`
+-- Modultabelle: § 2 Abs 1 Satz 1 und 2 AGesVG (Geldstrafe bis 150 Euro, Organstrafverfügung nach § 50 VStG), VwGH Ro 2020/01/0006 | `strafe_grenze`, `strafe_nur_bei_verstoss`, `organstrafverfuegung_unter_strafrahmen`, `beispiele_vstg_grenze`, `vstg_verordnung_bis_90_agesvg_bis_150`, `vstg_grenze_unter_agesvg`
 
 namespace AustrianLawLean.AGesVG.Strafe
 
@@ -180,9 +180,25 @@ theorem vstg_grenze_unter_agesvg (g : Anzeigegrund) (d o : Bool) (euro : Nat)
   have : euro * 100 ≤ 15000 := by omega
   simp [hg, ho, this]
 
-/-- Die 150 Euro des AGesVG gehen über die 90 Euro des VStG: Die allgemeine Funktion verneint 150 Euro, die des AGesVG bejaht sie (Lesart zu ‚soweit die Verwaltungsvorschriften
-    nicht anderes bestimmen‘); 91 bis 150 Euro liegen dazwischen. -/
-theorem ueber_vstg_grenze :
+/-- **Satz (Allsatz, Sonderregel über den Vorbehalt):** Über 90 Euro verneint die Funktion des VStG-Moduls (Verordnung des obersten Organs) jeden Betrag, in jedem Anzeigegrund und
+    mit jeder Verordnungs- und Ermächtigungslage; das AGesVG bejaht jeden Betrag von 91 bis 150 Euro bei dienstlicher Wahrnehmung oder Geständnis und ermächtigtem Organ
+    (ein Verstoß vorausgesetzt). Der Satz zeigt die Sonderregel, nicht einen Widerspruch. -/
+theorem vstg_verordnung_bis_90_agesvg_bis_150 (g : Anzeigegrund) (d o : Bool) (euro : Nat) (h90 : 90 < euro) :
+    VStG.Strafverfahren.organstrafverfuegungMoeglich g d o euro = false ∧
+    (euro ≤ 150 → (g = .dienstlicheWahrnehmung ∨ g = .gestaendnis) → o = true →
+      organstrafverfuegungMoeglich .verwaltungsuebertretung g o (euroInCent euro) = .ja) := by
+  constructor
+  · unfold VStG.Strafverfahren.organstrafverfuegungMoeglich
+    have : ¬ euro ≤ 90 := by omega
+    simp [this]
+  · intro h150 hg ho
+    subst ho
+    unfold organstrafverfuegungMoeglich euroInCent organstrafverfuegungHoechstCent
+    have : euro * 100 ≤ 15000 := by omega
+    rcases hg with rfl | rfl <;> simp [this]
+
+/-- Beispiele zur Sonderregel: Die Funktion des VStG-Moduls verneint 150, 91 und 151 Euro und bejaht 90 Euro; die des AGesVG bejaht 150 und 91 Euro und verneint 151 Euro. -/
+theorem beispiele_vstg_grenze :
     VStG.Strafverfahren.organstrafverfuegungMoeglich .dienstlicheWahrnehmung true true 150 = false ∧
     VStG.Strafverfahren.organstrafverfuegungMoeglich .dienstlicheWahrnehmung true true 91 = false ∧
     VStG.Strafverfahren.organstrafverfuegungMoeglich .dienstlicheWahrnehmung true true 90 = true ∧

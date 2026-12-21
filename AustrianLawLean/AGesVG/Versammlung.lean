@@ -5,13 +5,14 @@ import AustrianLawLean.VersG.Ordnung
 # Verhüllungsverbot und Vermummungsverbot bei Versammlungen (§ 2 AGesVG, § 9 Abs 1 Z 1 VersG)
 
 Fassung: RIS, geltende Fassung vom 21. Dezember 2026, CC BY 4.0, Anti-Gesichtsverhüllungsgesetz (AGesVG, BGBl. I Nr. 68/2017,
-Gesetzesnummer `20009892`): § 2 (`NOR40193539`). Zum Vergleich § 9 Abs 1 Z 1 und Abs 3 des Versammlungsgesetzes 1953 in der Fassung des Moduls
+Gesetzesnummer `20009892`): § 2 (`NOR40193539`). Zum Vergleich § 22 Abs 2 VStG (`NOR40147707`, RIS 21. Dezember 2026) und § 9 Abs 1 Z 1 und Abs 3 des Versammlungsgesetzes 1953 in der Fassung des Moduls
 `VersG.Ordnung` (dort wörtlich zitiert und mit Dokumentnummer). Dieses Modul hat keine eigene Bestimmung; es verbindet zwei Verbote, die auf
 denselben Sachverhalt treffen können.
 
 Zitate:
 * **§ 2 Abs 1 Satz 1 AGesVG (Merkmale):** „Wer an öffentlichen Orten oder in öffentlichen Gebäuden seine Gesichtszüge durch Kleidung oder andere Gegenstände in einer Weise verhüllt oder verbirgt, dass sie nicht mehr erkennbar sind, begeht eine Verwaltungsübertretung“.
 * **§ 9 Abs 1 Z 1 VersG (nur zum Vergleich, wie im Modul `VersG.Ordnung` zitiert):** ‚An einer Versammlung dürfen keine Personen teilnehmen, 1. die ihre Gesichtszüge durch Kleidung oder andere Gegenstände verhüllen oder verbergen, um ihre Wiedererkennung im Zusammenhang mit der Versammlung zu verhindern‘.
+* **§ 22 Abs 2 VStG, Satz 1 (nur zum Vergleich gelesen):** ‚Hat jemand durch mehrere selbstständige Taten mehrere Verwaltungsübertretungen begangen oder fällt eine Tat unter mehrere einander nicht ausschließende Strafdrohungen, so sind die Strafen nebeneinander zu verhängen.‘
 * **§ 9 Abs 3 VersG:** ‚Darüber hinaus kann von der Durchsetzung der Verbote nach Abs. 1 abgesehen werden, wenn eine Gefährdung der öffentlichen Ordnung, Ruhe und Sicherheit nicht zu besorgen ist.‘
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
@@ -28,9 +29,9 @@ Keine Abweichung zwischen Wortlaut und Rechtsprechung belegt.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **Konkurrenz beider Verbote:** Ob und wie eine Person, die bei einer Versammlung an einem öffentlichen Ort ihre Gesichtszüge zur Verhinderung der Wiedererkennung verhüllt, nach beiden Normen belangt werden kann (Spezialität, Kumulation nach § 22 VStG), sagt weder das AGesVG noch das VersG; das Modell führt dafür den eigenen Ausgang ‚beide anwendbar, Verhältnis nicht geregelt‘ (`konkurrenz`, `konkurrenz_beide_nicht_geregelt`) und entscheidet es nicht.
+* **Konkurrenz beider Verbote:** Ob und wie eine Person, die bei einer Versammlung an einem öffentlichen Ort ihre Gesichtszüge zur Verhinderung der Wiedererkennung verhüllt, nach beiden Normen belangt werden kann sagt weder das AGesVG noch das VersG. Für Strafdrohungen, die einander nicht ausschließen, ordnet § 22 Abs 2 VStG die Kumulation an (die Strafen sind nebeneinander zu verhängen); offen ist nur, ob sich die beiden Strafdrohungen ausschließen (Spezialität, Konsumtion). Das Modell führt dafür den eigenen Ausgang ‚beide verletzt, Ausschluss offen‘ (`konkurrenz`, `konkurrenz_beide_ausschluss_offen`) und entscheidet es nicht.
 * **Absehen von der Durchsetzung (§ 9 Abs 3 VersG):** Das VersG erlaubt, von der Durchsetzung des Verbots abzusehen, wenn keine Gefährdung der öffentlichen Ordnung zu besorgen ist; das AGesVG kennt keine solche Befugnis. Ob die Behörde nach dem AGesVG absehen kann, wenn nach § 9 Abs 3 VersG abgesehen werden darf, sagt kein Text; das Modell lässt § 9 Abs 3 VersG nicht in die Zuordnung eingehen.
-* **‚Im Rahmen … Veranstaltungen‘ (§ 2 Abs 2 AGesVG) gegenüber ‚Versammlung‘ (VersG):** Ob eine Versammlung eine künstlerische, kulturelle oder traditionelle Veranstaltung im Sinn des Abs 2 sein kann (etwa ein Fest oder Umzug), ist weder im Text noch in einem gelesenen Rechtssatz beantwortet; das Modell nimmt die Gründe des Abs 2 als Eingaben (`lage`, siehe `Verhuellungsverbot`).
+* **‚Im Rahmen … Veranstaltungen‘ (§ 2 Abs 2 AGesVG) gegenüber ‚Versammlung‘ (VersG):** Ob eine Versammlung eine künstlerische, kulturelle oder traditionelle Veranstaltung im Sinn des Abs 2 sein kann (etwa ein Fest oder Umzug), ist weder im Text noch in einem gelesenen Rechtssatz beantwortet; das Modell nimmt die Gründe des Abs 2 als Eingaben (die Eingabe zu den Gründen, siehe `Verhuellungsverbot`).
 * **Absicht:** § 9 Abs 1 Z 1 VersG verlangt die Absicht, die Wiedererkennung zu verhindern; § 2 AGesVG verlangt sie nicht (VwGH: die Gründe sind für den Tatbestand unerheblich). Eine Verhüllung ohne diese Absicht (etwa bei einer Versammlung aus gesundheitlichen Gründen) kann also nur unter das AGesVG fallen (`nur_agesvg_ohne_absicht`).
 
 ## Befunde
@@ -40,20 +41,20 @@ Keine Abweichung zwischen Wortlaut und Rechtsprechung belegt.
 * **Z 2 des § 9 VersG (Gegenstände mit sich führen) ist keine Verhüllung (`ohne_verhuellung_kein_agesvg_tatbestand`):** Wer nicht verhüllt, erfüllt § 2 AGesVG nicht, unabhängig vom Ort und der Erkennbarkeit.
 * **Beide Verbote greifen auseinander (`konkurrenz_beispiele`, `nur_agesvg_ohne_absicht`, `nur_versg_im_geschlossenen_raum`):** Eine Versammlung in einem nicht öffentlichen Raum fällt nur unter das VersG, eine Verhüllung ohne
   Wiedererkennungsabsicht nur unter das AGesVG, die Vermummung bei einer Versammlung auf einer Straße unter beide.
-* **Beide anwendbar (`konkurrenz_beide_nicht_geregelt`, Allsatz `konkurrenz_beide_allsatz`):** Treffen beide zu, bleibt es bei ‚Verhältnis nicht geregelt‘; das Modell macht daraus nicht ‚nur eines‘.
+* **Beide verletzt (`konkurrenz_beide_ausschluss_offen`, Allsatz `konkurrenz_beide_allsatz`):** Treffen beide zu, bleibt es bei ‚Ausschluss der Strafdrohungen offen‘ (bei Ausschluss gäbe es nur eine Strafe, sonst nach § 22 Abs 2 VStG beide nebeneinander); das Modell macht daraus nicht ‚nur eines‘ und nicht ‚beide‘.
 
 **Annahmen:** (1) Das Modul vergleicht nur die Tatbestände (Verbotsnorm), nicht die Rechtsfolgen (Verwaltungsstrafe nach § 19 VersG gegenüber § 2 AGesVG). (2) Die Verhüllung nach § 9 Abs 1 Z 1 VersG und die nach § 2 AGesVG wird
 als dieselbe Tatsache (Gesichtszüge durch Kleidung oder andere Gegenstände verhüllt oder verborgen) gelesen; die Wortlaute stimmen in diesem Teil überein.
 
 ## Nicht modelliert
 
-* Die Strafen und das Verfahren nach dem VersG im Einzelnen (siehe `VersG.Ordnung`), die Konkurrenzregeln des VStG (§ 22), die Spezialität von § 9 VersG gegenüber § 2 AGesVG.
+* Die Strafen und das Verfahren nach dem VersG im Einzelnen (siehe `VersG.Ordnung`), die Rechtsfolge der Kumulation nach § 22 Abs 2 VStG (nur zitiert), die Frage, ob sich beide Strafdrohungen ausschließen (Spezialität von § 9 VersG gegenüber § 2 AGesVG, Konsumtion).
 * § 9 Abs 2 VersG (Festnahme, gelinderes Mittel) und die Ausnahmen des § 2 Abs 2 AGesVG im Rahmen einer Versammlung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 2 AGesVG mit § 9 Abs 1 Z 1 VersG (Verhüllungsverbot und Vermummungsverbot bei Versammlungen, Konkurrenz nicht geregelt) | `versg_z1_tatbestand_agesvg`, `ohne_verhuellung_kein_agesvg_tatbestand`, `konkurrenz_beide_nicht_geregelt`, `nur_agesvg_ohne_absicht`
+-- Modultabelle: § 2 AGesVG mit § 9 Abs 1 Z 1 VersG (Verhüllungsverbot und Vermummungsverbot bei Versammlungen, Beide verletzt, Ausschluss der Strafdrohungen offen) | `versg_z1_tatbestand_agesvg`, `ohne_verhuellung_kein_agesvg_tatbestand`, `konkurrenz_beide_ausschluss_offen`, `nur_agesvg_ohne_absicht`
 
 namespace AustrianLawLean.AGesVG.Versammlung
 
@@ -75,8 +76,9 @@ inductive Konkurrenz where
   | nurVersammlungsverbot
   /-- Nur das Verhüllungsverbot (§ 2 AGesVG). -/
   | nurVerhuellungsverbot
-  /-- Beide sind verletzt; ihr Verhältnis regelt kein Text. -/
-  | beideVerhaeltnisNichtGeregelt
+  /-- Beide sind verletzt. § 22 Abs 2 VStG ordnet für einander nicht ausschließende Strafdrohungen die Kumulation an („so sind die Strafen nebeneinander zu verhängen“);
+      offen ist nur, ob sich die beiden Strafdrohungen ausschließen (Spezialität, Konsumtion). -/
+  | beideVerletztAusschlussOffen
   /-- Nicht entschieden. -/
   | offen
   deriving DecidableEq, Repr
@@ -86,7 +88,7 @@ def konkurrenz : Wertung → Wertung → Konkurrenz
   | .nein, .nein => .keinVerbot
   | .ja, .nein => .nurVersammlungsverbot
   | .nein, .ja => .nurVerhuellungsverbot
-  | .ja, .ja => .beideVerhaeltnisNichtGeregelt
+  | .ja, .ja => .beideVerletztAusschlussOffen
   | _, _ => .offen
 
 /-- Das Zusammentreffen für einen Sachverhalt: der Verstoß nach § 9 Abs 1 VersG (`Vermummung.verstoss`) und die Verwaltungsübertretung nach § 2 AGesVG über beide Lesarten (`verwaltungsuebertretungW`). Das Absehen nach
@@ -124,16 +126,16 @@ theorem nur_versg_im_geschlossenen_raum :
     let t : Tat := ⟨⟨.staendig, .nein, false⟩, .kleidungOderGegenstand, .ja, false⟩
     konkurrenzFuer v t (fun _ => .nein) = .nurVersammlungsverbot := by decide
 
-/-- **Satz:** Vermummung bei einer Versammlung auf einer Straße (öffentlicher Ort), Gesichtszüge nicht erkennbar, kein Grund des Abs 2: beide Verbote, ihr Verhältnis ist nicht geregelt. -/
-theorem konkurrenz_beide_nicht_geregelt :
+/-- **Satz:** Vermummung bei einer Versammlung auf einer Straße (öffentlicher Ort), Gesichtszüge nicht erkennbar, kein Grund des Abs 2: beide Verbote; ob sich die Strafdrohungen ausschließen, ist offen (sonst Kumulation nach § 22 Abs 2 VStG). -/
+theorem konkurrenz_beide_ausschluss_offen :
     let v : Vermummung := { verhuellt := true, umWiedererkennungZuVerhindern := .ja }
     let t : Tat := ⟨⟨.staendig, .ja, false⟩, .kleidungOderGegenstand, .ja, false⟩
-    konkurrenzFuer v t (fun _ => .nein) = .beideVerhaeltnisNichtGeregelt := by decide
+    konkurrenzFuer v t (fun _ => .nein) = .beideVerletztAusschlussOffen := by decide
 
 /-- **Satz (Brücke, Allsatz):** Für jede Vermummung mit Absicht, die an einem öffentlichen Ort bei nicht erkennbaren Gesichtszügen begangen wird und für die kein Grund des Abs 2 vorliegt, treffen beide Verbote zu. -/
 theorem konkurrenz_beide_allsatz (v : Vermummung) (hv : v.verhuellt = true) (ha : v.umWiedererkennungZuVerhindern = .ja) (ort : Ort)
     (ho : oeffentlichW ort = .ja) (r : Bool) :
-    konkurrenzFuer v (ausVermummung v ort .ja r) (fun _ => .nein) = .beideVerhaeltnisNichtGeregelt := by
+    konkurrenzFuer v (ausVermummung v ort .ja r) (fun _ => .nein) = .beideVerletztAusschlussOffen := by
   have ht := versg_z1_tatbestand_agesvg v hv ort ho r
   have hv9 : v.verstoss = .ja := by
     unfold Vermummung.verstoss
@@ -155,6 +157,6 @@ theorem konkurrenz_beide_allsatz (v : Vermummung) (hv : v.verhuellt = true) (ha 
 /-- Beispiele: alle Ausgänge von `konkurrenz` an den Wertungen. -/
 theorem konkurrenz_beispiele :
     konkurrenz .nein .nein = .keinVerbot ∧ konkurrenz .ja .nein = .nurVersammlungsverbot ∧ konkurrenz .nein .ja = .nurVerhuellungsverbot ∧
-    konkurrenz .ja .ja = .beideVerhaeltnisNichtGeregelt ∧ konkurrenz .offen .nein = .offen ∧ konkurrenz .ja .offen = .offen := by decide
+    konkurrenz .ja .ja = .beideVerletztAusschlussOffen ∧ konkurrenz .offen .nein = .offen ∧ konkurrenz .ja .offen = .offen := by decide
 
 end AustrianLawLean.AGesVG.Versammlung

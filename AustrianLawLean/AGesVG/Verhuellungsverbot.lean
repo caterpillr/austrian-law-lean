@@ -206,7 +206,8 @@ inductive Ausnahmegrund where
   | gesundheitlicheGruende
   /-- „berufliche Gründe“. -/
   | beruflicheGruende
-  /-- Freie Meinungsäußerung durch ein Stilmittel (nur in der Lesart des VfGH). -/
+  /-- Freie Meinungsäußerung durch ein Stilmittel (nur in der Lesart des VfGH). Vorbehalt nach VfGH E2000/2025: Geht es von vornherein bloß um die Vereitelung oder
+      Erschwerung der Feststellung der Identität, steht Art 10 EMRK einer Bestrafung nach § 2 nicht entgegen; ob dieser Vorbehalt greift, ist eine Wertung und bleibt Eingabe (die Eingabe zu den Gründen). -/
   | freieMeinungsaeusserung
   deriving DecidableEq, Repr
 
