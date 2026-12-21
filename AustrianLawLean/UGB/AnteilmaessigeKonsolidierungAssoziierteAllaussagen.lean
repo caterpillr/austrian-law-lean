@@ -13,9 +13,9 @@ Der Wortlaut der Normen steht im Ausgangsmodul; hier wird nichts Neues zitiert. 
 
 * **Der Rest hängt nicht von der Reihenfolge ab (`rest_pos_formel`, `rest_neg_formel`, `rest_perm_pos`, `rest_perm_neg`):** Im Modell verbleibt bei positivem Unterschiedsbetrag `u` genau `max 0 (u - S)`, wobei `S` die Summe der positiven Mehrwerte ist (negative Mehrwerte ordnen nichts zu); bei negativem Unterschiedsbetrag spiegelbildlich `min 0 (u - T)` mit der Summe `T` der negativen Mehrwerte. Daraus folgt für jede Umordnung der Posten dasselbe Ergebnis. Die Frage nach der Reihenfolge, die der Text offen lässt (Abschnitt ‚Spannungen‘ des Ausgangsmoduls), ändert damit **im Modell** den Rest nicht, nur die Verteilung auf die einzelnen Posten.
 * **Der Rest bleibt auf der Seite des Unterschiedsbetrags (`rest_grenzen_pos`, `rest_grenzen_neg`):** Aus einem positiven Unterschiedsbetrag wird nie ein negativer Rest und umgekehrt; der Rest ist nie größer als der Ausgangsbetrag. Jeder weitere Posten lässt den Rest höchstens schrumpfen (`rest_anfuegen_pos`, `rest_anfuegen_neg`).
-* **Wann nichts übrig bleibt (`rest_null_gdw_pos`, `restart_keiner_gdw`):** Bei positivem Unterschiedsbetrag verbleibt genau dann nichts (`restart = .keiner`), wenn die positiven Mehrwerte zusammen den Unterschiedsbetrag erreichen (nicht nur übersteigen: bei Gleichheit bleibt null).
+* **Wann nichts übrig bleibt (`rest_pos_formel`, `restart_keiner_gdw`):** Bei positivem Unterschiedsbetrag verbleibt genau dann nichts (`restart = .keiner`), wenn die positiven Mehrwerte zusammen den Unterschiedsbetrag erreichen (nicht nur übersteigen: bei Gleichheit bleibt null).
 * **Zuordnung im Einzelnen (`zugeordnet_null_gdw`, `zugeordnet_vorzeichen`, `zugeordnet_grenzen_neg`):** Es wird genau dann etwas zugeordnet, wenn Unterschiedsbetrag und Mehrwert dasselbe Vorzeichen haben und beide nicht null sind; der zugeordnete Betrag hat dieses Vorzeichen.
-* **Folgewert (`folgewert_anti_ausschuettung`, `folgewert_mono_veraenderung`, `folgewert_ausschuettung_gleich_veraenderung`; Rechenregel, im Modell):** Mehr Ausschüttung senkt den Wertansatz, mehr Eigenkapitalveränderung hebt ihn; wird genau die Veränderung ausgeschüttet, bleibt der Wertansatz unverändert. Das folgt aus der Lesart des Ausgangsmoduls (Veränderung vor Ausschüttung) und ist als Rechenregel ausgewiesen.
+* **Folgewert (`folgewert_anti_ausschuettung`, `folgewert_mono_veraenderung`, `folgewert_ausschuettung_gleich_veraenderung`; Rechenregel, im Modell):** Mehr Ausschüttung lässt den Wertansatz nicht steigen, mehr Eigenkapitalveränderung lässt ihn nicht sinken; wird genau die Veränderung ausgeschüttet, bleibt der Wertansatz unverändert. Das folgt aus der Lesart des Ausgangsmoduls (Veränderung vor Ausschüttung) und ist als Rechenregel ausgewiesen.
 * **Anteilsprobe (`anteilsbetrag_eindeutig`, `anteilsbetrag_existiert_gdw`):** Der Anteil in Promille bestimmt den Betrag eindeutig. Ein ganzzahliger Betrag in Cent, der dem Anteil exakt entspricht, existiert genau dann, wenn `1000` das Produkt aus Gesamtbetrag und Promille teilt. Beispiel: von einem Zwischenergebnis von 1 Cent kann bei 25 % kein Anteil in ganzen Cent exakt weggelassen werden (der Text nennt keine Rundung; das Modell rundet nicht, Lesart des Ausgangsmoduls).
 
 ## Nicht modelliert
@@ -213,11 +213,11 @@ example :
 
 /-! ## § 264 Abs 4 Satz 1: Folgewert -/
 
-/-- **Satz (Rechenregel, ausgewiesen):** Mehr Ausschüttung senkt den Wertansatz. -/
+/-- **Satz (Rechenregel, ausgewiesen):** Mehr Ausschüttung lässt den Wertansatz nicht steigen. -/
 theorem folgewert_anti_ausschuettung (v e a a' : Int) (h : a ≤ a') : folgewert v e a' ≤ folgewert v e a := by
   unfold folgewert; omega
 
-/-- **Satz (Rechenregel, ausgewiesen):** Eine größere Eigenkapitalveränderung hebt den Wertansatz. -/
+/-- **Satz (Rechenregel, ausgewiesen):** Eine größere Eigenkapitalveränderung lässt den Wertansatz nicht sinken. -/
 theorem folgewert_mono_veraenderung (v e e' a : Int) (h : e ≤ e') : folgewert v e a ≤ folgewert v e' a := by
   unfold folgewert; omega
 

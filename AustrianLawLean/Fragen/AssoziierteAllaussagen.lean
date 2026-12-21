@@ -17,7 +17,7 @@ open AustrianLawLean.UGB.AnteilmaessigeKonsolidierungAssoziierte
 
 /-- **Frage:** Beim Erwerb einer Beteiligung an einem assoziierten Unternehmen beträgt der Unterschiedsbetrag 1 000 Euro; die Wertansätze haben Mehrwerte von 300, −200 und 500 Euro. Ändert sich der
     verbleibende Unterschiedsbetrag, wenn ich die Posten in anderer Reihenfolge zuordne?
-    **Antwort:** Nein, im Modell. § 264 Abs 2 Satz 1 sagt zur Reihenfolge nichts; das Modell ordnet der Reihe nach, höchstens bis zum Mehrwert und nur bei gleichem Vorzeichen. Dann verbleibt bei positivem
+    **Antwort:** Offen im Gesetz, nein im Modell. § 264 Abs 2 Satz 1 sagt zur Reihenfolge nichts; das Modell ordnet der Reihe nach, höchstens bis zum Mehrwert und nur bei gleichem Vorzeichen. Dann verbleibt bei positivem
     Unterschiedsbetrag der Betrag abzüglich der Summe der positiven Mehrwerte (hier 1 000 − 800 = 200 Euro), für jede Umordnung gleich; der negative Mehrwert ordnet nichts zu. Verschieden kann nur die Verteilung auf
     die einzelnen Posten sein. -/
 theorem frage_reihenfolge_zuordnung :
@@ -30,14 +30,14 @@ theorem frage_reihenfolge_zuordnung :
 
 /-- **Frage:** Der Unterschiedsbetrag beträgt 1 000 Euro, die Wertansätze haben Mehrwerte von 600 und 400 Euro. Bleibt ein Geschäfts(Firmen)wert übrig, der nach § 261 zu behandeln wäre?
     **Antwort:** Nein, im Modell: Die positiven Mehrwerte erreichen zusammen genau den Unterschiedsbetrag, der Rest ist null (`.keiner`). Schon bei 999,99 Euro Mehrwerten bliebe ein Cent übrig
-    (Geschäftswert). Allgemein bleibt bei positivem Unterschiedsbetrag genau dann nichts übrig, wenn die positiven Mehrwerte zusammen den Betrag erreichen. -/
+    (Geschäftswert). Im Modell bleibt allgemein bei positivem Unterschiedsbetrag genau dann nichts übrig, wenn die positiven Mehrwerte zusammen den Betrag erreichen. -/
 theorem frage_nichts_uebrig :
     restart 100000 [60000, 40000] = .keiner ∧ restart 100000 [60000, 39999] = .geschaeftswert ∧
     (∀ (u : Int) (ms : List Int), 0 < u → (restart u ms = .keiner ↔ u ≤ summePositive ms)) :=
   ⟨by decide, by decide, fun u ms hu => restart_keiner_gdw u ms hu⟩
 
 /-- **Frage:** Das Mutterunternehmen hält 25 % am assoziierten Unternehmen; das Zwischenergebnis beträgt 1 Cent. Darf es nach § 264 Abs 5 Satz 4 genau den anteiligen Betrag weglassen?
-    **Antwort:** Nein, im Modell (in ganzen Cent): Der Text nennt keine Rundung, und das Modell rundet nicht; ein exakter Anteil in ganzen Cent existiert nur, wenn 1 000 das Produkt aus
+    **Antwort:** Offen im Gesetz; im Modell gibt es keinen exakten Anteil in ganzen Cent: Der Text nennt keine Rundung, und das Modell rundet nicht; ein exakter Anteil in ganzen Cent existiert nur, wenn 1 000 das Produkt aus
     Zwischenergebnis und Promille teilt (hier 1 · 250 = 250: nicht teilbar). Bei 100 Cent wären es genau 25 Cent. Ob das Gesetz einen gerundeten Betrag meint, sagt es nicht. -/
 theorem frage_anteil_ganze_cent :
     anteiligWeggelassenKorrekt 25 100 250 = true ∧
