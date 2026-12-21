@@ -83,3 +83,25 @@ Nachgetragen, was die Erledigung oben ankündigt, aber im Text noch fehlte: Das 
 Klammer in `frage_unter_vierzig_vh` ist bereinigt, `mehrarbeitSchliesstAus_mono` verspricht nicht mehr, dass eine höhere Grenze die Wirkung „nimmt“
 (bewiesen ist nur die schwache Monotonie), `abgeltung_gedeckelt` spricht vom Zeitraum der Eingaben statt von einem Monat (Abs 5 Satz 4 ist nicht modelliert).
 Neu ist der Abschnitt `## Rechtsprechung` im Kopf: keine eigene Abfrage, VwGH und VfGH auch im Ausgangsmodul nicht abgefragt.
+
+## Review der Maintainer (21. 12. 2026)
+
+Semantisches Review von PR #1226 (beide Module, Befunde in `site/befunde.md`, Modulkopf) gegen Wortlaut und Hausregeln. Sätze, Richtungen und Grenzwerte stimmen (Randbeispiele 231/230, 154/153, 1000/1001, 2000/2001, 55000/55001 nachgerechnet); keine Klasse 1. Befunde und Erledigung:
+
+* **K2 Nr. 1** (`anpassungErforderlich_gdw` als Befund, ohne „ausgewiesen“; „beide Richtungen“ als Scheinbefund; „genau dann“ bei „sofern“): Der Satz ist als ausgewiesen gekennzeichnet und steht nicht mehr unter den Befunden, sondern unter „Ausgewiesene Sätze (kein Befund)“. Docstring und Eintrag nennen: Abs 5 Satz 6 spricht nur von Lohnerhöhungen, die Anpassung in beide Richtungen ist Modellwahl, „genau dann“ ist kein Umkehrschluss.
+* **K2 Nr. 2** (`arbeitszeitVerringert_ja_gdw`, `durchrechnung_ja_gdw`, `entgeltUndAbfertigungErfuellt_gdw` ohne „ausgewiesen“ und als Beleg im Befund): Alle drei Docstrings tragen „(Ausgewiesen: entfaltet die Definition.)“; sie stehen nicht mehr in den Befunden, sondern in der Liste der ausgewiesenen Sätze.
+* **K2 Nr. 3** (Band-Befund als gleichrangiger Fund am Wortlaut, `site/befunde.md`): Befund und Seiteneintrag sind als Modelleigenschaft formuliert („Im Modell …, Lesart …“, ausdrücklich „kein Fund am Wortlaut“); „vorherige Normalarbeitszeit“ in Abs 3 Satz 1 ist als Stütze der Lesart genannt.
+* **K2 Nr. 4** (Aussage zum höheren Lohnausgleich breiter als der Satz): Befund, Seiteneintrag, Docstring von `lohnausgleichAufwand_hoeher_ohne_wirkung` und Frage sagen „bei gleichen Dienstgeberbeiträgen“ (Eingabe; in der Wirklichkeit fallen höhere Beiträge an); die Lesart „Deckel beim aufgerundeten Betrag“ steht im Eintrag.
+* **K2 Nr. 5** (`frage_unter_vierzig_vh`, Vorbehalt zu Abs 3 am Ende): Der Vorbehalt (Durchrechnung nicht verdrahtet; ob eine feste Quote unter 40 vH darunter fallen kann, lässt der Text offen) steht jetzt am Anfang der Antwort.
+* **K3 Nr. 1** (Code-Schrift): ja/nein/offen, Lohnausgleich-Formel und „ausgeschlossen“ in Befunden, Eintrag und Docstrings ohne Code-Schrift; Satznamen bleiben.
+* **K3 Nr. 5** (Satz 4 statt Satz 7): Die 80 vH stehen mit Abs 5 Satz 1 und 7; Satz 4 (Teilbeträge) ist als nicht modelliert genannt, auch im Docstring von `abgeltung_gedeckelt`.
+* **K3 Nr. 6** („genau“/„nur dann“ bei `mehrarbeitSchliesstAus_gdw`, `ausgeschlossen_gdw`): Docstrings sagen „Im Modell …“ und nennen § 28 Abs 1 („so gebührt … kein“) und Abs 4 Satz 1 als Rechtsfolge; das Gegenteil ist Modellwahl.
+* **K3 Nr. 2** (`frage_unter_vierzig_vh` zu eng): Der Satz ist jetzt ein Allsatz über alle Arbeitszeiten unter 154 (bei bisher 385), mit der Grenze 154 als ja und dem dritten Teil für jede Normalarbeitszeit als Folge der Lesart; die Frage nennt „weniger als 40 vH“.
+* **K3 Nr. 3** (`frage_883_wochen` ohne Kontrast): Ein zweites Konjunkt zeigt, dass bei 884 Wochen und denselben Eingaben offen herauskommt; die Antwort sagt das.
+* **K3 Nr. 4** (`frage_hoeherer_lohnausgleich` schwer lesbar): Antwort in kurze Sätze gegliedert; zuerst „für das zusätzliche Entgelt selbst: nein“, dann der Vorbehalt zu Dienstgeberbeiträgen.
+* **K3 Nr. 7** (Stellenbezug): `tools/stellen.py` ist beim Gate zu bestätigen; nicht Teil dieses Commits.
+* **K4 Nr. 3** („kein Befund“-Bullet unter `## Befunde`): In einen eigenen Abschnitt „Ausgewiesene Sätze (kein Befund)“ verschoben; der Bezugszeitraum-Satz trägt dort den Hinweis, dass nur bisherige Arbeitszeit und Oberwert ersetzt werden.
+* **K4 Nr. 4** (Zeitbezug): Kurzer Befund „Zeitbezug“ ergänzt (Z 2 „im letzten Jahr“, Z 3 lit a „in den letzten zwölf vollen Kalendermonaten“ als Einzelwerte der Eingaben).
+* Nicht geändert (K4 Nr. 1, 2, 5, 6): Fragen an das Ausgangsmodul (Durchrechnung über sechs Monate nein oder offen) und Bestätigungen ohne Handlungsbedarf.
+
+Geprüft: beide Module gebaut, `tools/hinweise.py --nur-fehler` ohne Fehler, `tools/zitate.py` ohne Fund in den beiden Dateien. Kein Gate, keine Mutation (Beweise unverändert, nur Prosa und die zwei Fragesätze).
