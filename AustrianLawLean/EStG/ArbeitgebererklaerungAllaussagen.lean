@@ -19,10 +19,10 @@ Vollendung des 18. Lebensjahres am Geburtstag), nicht unmittelbar für den Geset
 * **Monat des 18. Geburtstags (`monat18_gleicher_monat`, `lesarten_monat18_gdw`):** Für jedes gültige Geburtsdatum liegt der Monat im Jahr plus 18 und im Geburtsmonat; die beiden Lesarten
   („Vollendung am Geburtstag“ und „mit Ablauf des Vortags“) gehen genau dann auseinander, wenn das Kind an einem Monatsersten geboren ist (auch bei einem 29. Februar bleibt der Geburtsmonat).
 * **Sperren des Familienbonus Plus (`fbpSperre_*`):** Ohne Familienbeihilfenanspruch ist jeder Monat gesperrt; mit beiden neuen Erklärungen ist bei Anspruch nie etwas gesperrt; der Monat des
-  18. Geburtstags selbst ist nie gesperrt und jeder spätere Monat ohne neue Erklärung gesperrt (bei Aufteilung nicht „zur Gänze“); bei „zur Gänze“ sperrt Z 5 genau die Monate nach dem Voraussetzungsmonat (und bei keinem anderen Anteil etwas); und eine einmal eingetretene Sperre endet in einem späteren Monat nicht.
-* **Haftungsobergrenze (`haftungsobergrenze_*`):** Sie ist nie größer als der richtig berechnete Betrag, genau dann null, wenn mindestens so viel einbehalten wurde, wie richtig war, und sinkt
-  mit dem Einbehalt (Cent).
-* **Wirkung der Änderung (`aenderungWirksamAb_*`):** Die Wirkung beginnt für jede Erklärung am 1. Jänner des Folgejahres (`aenderungWirksamAb_folgejahr`) und liegt nach dem Tag der Erklärung; Erklärungen desselben Jahres wirken am selben Tag.
+  18. Geburtstags selbst ist nie gesperrt und jeder spätere Monat ohne neue Erklärung gesperrt (für jede Aufteilung); bei „zur Gänze“ sperrt Z 5 genau die Monate nach dem Voraussetzungsmonat (und bei keinem anderen Anteil etwas); und bei gleichbleibendem Anspruch und gleichbleibenden Erklärungen endet eine einmal eingetretene Sperre in einem späteren Monat nicht (eine neue Erklärung beendet sie nach Z 4 Satz 2 und Z 5 Satz 2).
+* **Haftungsobergrenze (`haftungsobergrenze_*`):** Sie ist nie größer als der richtig berechnete Betrag, genau dann null, wenn mindestens so viel einbehalten wurde, wie richtig war, und steigt
+  mit dem Einbehalt nie (Cent).
+* **Wirkung der Änderung (`aenderungWirksamAb_*`):** Die Wirkung einer Erklärung, die das Modell als Änderung der Höhe bei gleichbleibenden Verhältnissen behandelt (Z 3), beginnt am 1. Jänner des Folgejahres (`aenderungWirksamAb_folgejahr`) und liegt nach dem Tag der Erklärung; Erklärungen desselben Jahres wirken am selben Tag.
 * **Anteile (`aufteilungInErklaerung_gdw`):** Die genannten Anteile sind genau die mit mindestens einem Viertel.
 
 ## Mutationstest
@@ -38,6 +38,8 @@ Sätze ohne brechenden Mutanten: `vorlagen_teilliste` und `vorlagen_neues_paar` 
 
 Nur Allaussagen zu bestehenden Definitionen; nicht bewiesen sind Aussagen über das Zusammenspiel mit dem Steuerabzug (§ 82) und über Lesarten, die das Ausgangsmodul nicht führt.
 
+Fristverschiebung (§ 903 ABGB, § 33 Abs 2 AVG) bei Fristende an einem Samstag, Sonntag oder Feiertag: im Ausgangsmodul nicht modelliert, daher auch hier nicht; ob sie für die Meldung nach Abs 4 gilt, ist offen.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -50,7 +52,7 @@ open AustrianLawLean.EStG.Absetzbetraege (Aufteilung)
 
 /-! ## Vorlagen (Abs 6 Z 1) -/
 
-/-- Die Listenprüfung `familienbonusVorlagenZulaessig` sagt genau: Je zwei Vorlagen desselben Anspruchsberechtigten für dasselbe Kind nennen denselben Arbeitgeber
+/-- Lesart: Abs 6 Z 1 sagt nicht „gleichzeitig“ (anders als Abs 5); das Modell verbietet auch aufeinanderfolgende Arbeitgeber, wenn beide Vorlagen in der Liste stehen. Die Listenprüfung `familienbonusVorlagenZulaessig` sagt genau: Je zwei Vorlagen desselben Anspruchsberechtigten für dasselbe Kind nennen denselben Arbeitgeber
     (Abs 6 Z 1: „nur einem“; Lesart: gleichzeitige Vorlagen bei demselben Arbeitgeber sind kein Verstoß). -/
 theorem vorlagen_zulaessig_gdw (l : List Vorlage) :
     familienbonusVorlagenZulaessig l = true ↔
@@ -172,7 +174,7 @@ example : meldungRechtzeitig ⟨2026, 1, 31⟩ ⟨2026, 2, 28⟩ = true ∧ meld
 
 /-! ## Monat des 18. Geburtstags (Abs 6 Z 4) -/
 
-/-- Der Monat des 18. Geburtstags liegt im Geburtsmonat des Jahres plus 18 (auch beim 29. Februar). -/
+/-- Der Monat des 18. Geburtstags liegt im Geburtsmonat des Jahres plus 18 (auch beim 29. Februar; ausgewiesen: Entfaltung von `Datum.geburtstag`). -/
 theorem monat18_gleicher_monat (geb : Datum) : monatDes18Geburtstags geb = (geb.jahr + 18, geb.monat) := by
   simp [monatDes18Geburtstags, Datum.geburtstag]
 
@@ -250,7 +252,7 @@ theorem fbpSperre_z5_nur_ganz (monat : Nat × Nat) (geburt : Datum) (a : Aufteil
     fbpSperre monat geburt true true a vm n5 = .nichtGesperrt := by
   cases a <;> simp_all [fbpSperre]
 
-/-- Eine Sperre endet in einem späteren Monat nicht (Monotonie in der Zeit; die Erklärungen bleiben dieselben). -/
+/-- Bei gleichbleibendem Anspruch und gleichbleibenden Erklärungen endet eine Sperre in einem späteren Monat nicht (Monotonie in der Zeit; nach Z 4 Satz 2 und Z 5 Satz 2 beendet erst eine neue Erklärung die Sperre). -/
 theorem fbpSperre_monoton (monat monat' : Nat × Nat) (geburt : Datum) (anspruch n18 : Bool) (a : Aufteilung) (vm : Option (Nat × Nat)) (n5 : Bool)
     (hm : monatNach monat' monat = true ∨ monat' = monat) (h : fbpSperre monat geburt anspruch n18 a vm n5 = .gesperrt) :
     fbpSperre monat' geburt anspruch n18 a vm n5 = .gesperrt := by
@@ -275,7 +277,7 @@ example : fbpSperre (2028, 5) ⟨2010, 5, 20⟩ true false .halb none false = .n
 
 /-! ## Haftungsobergrenze (Abs 7) -/
 
-/-- Die Haftungsobergrenze übersteigt nie den richtig berechneten Betrag. -/
+/-- Die Haftungsobergrenze übersteigt nie den richtig berechneten Betrag (ausgewiesen: Entfaltung der Differenz). -/
 theorem haftungsobergrenze_le (r e : Nat) : haftungsobergrenzeCent r e ≤ r := by
   simp [haftungsobergrenzeCent]
 
@@ -283,7 +285,7 @@ theorem haftungsobergrenze_le (r e : Nat) : haftungsobergrenzeCent r e ≤ r := 
 theorem haftungsobergrenze_null_gdw (r e : Nat) : haftungsobergrenzeCent r e = 0 ↔ r ≤ e := by
   simp [haftungsobergrenzeCent]; omega
 
-/-- Mehr Einbehalt senkt die Obergrenze nie (und weniger Einbehalt hebt sie nie). -/
+/-- Mehr Einbehalt hebt die Obergrenze nie (die Obergrenze ist antiton im Einbehalt). -/
 theorem haftungsobergrenze_anti (r e e' : Nat) (h : e ≤ e') : haftungsobergrenzeCent r e' ≤ haftungsobergrenzeCent r e := by
   simp [haftungsobergrenzeCent]; omega
 
@@ -297,12 +299,12 @@ example : haftungsobergrenzeCent 50000 42000 = 8000 ∧ haftungsobergrenzeCent 5
 
 /-! ## Wirkung der Änderung (Abs 6 Z 3) -/
 
-/-- Die Wirkung einer Erklärung über eine Änderung beginnt für jede Erklärung an einem 1. Jänner, der nach dem Tag der Erklärung liegt. -/
+/-- Die Wirkung einer Erklärung über eine Änderung beginnt (Z 3, Modell: „erst ab“) an einem 1. Jänner, der nach dem Tag der Erklärung liegt. -/
 theorem aenderungWirksamAb_nach (e : Datum) :
     (aenderungWirksamAb e).monat = 1 ∧ (aenderungWirksamAb e).tag = 1 ∧ Datum.lt e (aenderungWirksamAb e) = true := by
   simp [aenderungWirksamAb, Datum.lt]
 
-/-- Die Wirkung beginnt am 1. Jänner des Folgejahres des Erklärungsjahres (nicht später). -/
+/-- Die Wirkung beginnt am 1. Jänner des Folgejahres des Erklärungsjahres (Ausweisung: Entfaltung von `aenderungWirksamAb`, `rfl`). -/
 theorem aenderungWirksamAb_folgejahr (e : Datum) : (aenderungWirksamAb e).jahr = e.jahr + 1 := rfl
 
 /-- Erklärungen desselben Kalenderjahres wirken am selben Tag. -/
@@ -319,7 +321,7 @@ theorem aufteilungInErklaerung_gdw (a : Aufteilung) : aufteilungInErklaerung a =
 
 example : aufteilungInErklaerung .halb = true ∧ aufteilungInErklaerung .null = false := by decide
 
-/-- Jede Begünstigung verlangt mindestens zwei und höchstens sieben Angaben; der Familienbonus Plus verlangt die meisten. -/
+/-- Zählung der Listeneinträge von `erklaerungsangaben` (ausgewiesen, keine Aussage über den Gesetzestext): Jede Begünstigung verlangt mindestens zwei und höchstens sieben Angaben; der Familienbonus Plus verlangt die meisten. -/
 theorem angabenzahl_schranken (b : Beguenstigung) : 2 ≤ angabenzahl b ∧ angabenzahl b ≤ angabenzahl .familienbonusPlus := by
   cases b <;> decide
 
