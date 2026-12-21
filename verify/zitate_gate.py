@@ -34,17 +34,22 @@ def _normen(nummern: set[str]) -> set[str]:
 
 def zaehlen() -> tuple[dict[str, int], dict[str, str], int]:
     zitate.OFFLINE = True
+    zitate.merken()
     zahlen: dict[str, int] = {}
     meldungen: dict[str, str] = {}
     uebersprungen = 0
+    nicht_pruefbar = 0   # Zahl der NOR-/L??-Nummern in NICHT_PRUEFBAR (die Menge wächst nur; neu zählen nur, wenn sie gewachsen ist)
     for f in sorted((ROOT / "AustrianLawLean").rglob("*.lean")):
         rel = f.relative_to(ROOT).as_posix()
-        vorher = len(_normen(zitate.NICHT_PRUEFBAR))
+        groesse = len(zitate.NICHT_PRUEFBAR)
         puffer = io.StringIO()
         with contextlib.redirect_stdout(puffer):
             n = zitate.pruefen(Path(rel))
-        if len(_normen(zitate.NICHT_PRUEFBAR)) > vorher:
-            uebersprungen += 1
+        if len(zitate.NICHT_PRUEFBAR) != groesse:
+            nachher = len(_normen(zitate.NICHT_PRUEFBAR))
+            if nachher > nicht_pruefbar:
+                uebersprungen += 1
+            nicht_pruefbar = nachher
         if n:
             zahlen[rel] = n
             meldungen[rel] = puffer.getvalue()

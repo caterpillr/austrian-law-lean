@@ -840,7 +840,8 @@ def rohtext(nor: str, ueberschriften: bool = True) -> str | None:
         if e and e.get("gesetzesnummer"):
             # nur gleich bezeichnete Blöcke (kein „§ 8“ → „Art. 1 § 8“ wie in gf_treffer): die Menge der offline
             # prüfbaren Zitate bleibt dieselbe wie vor Paket 28 (Ratsche in verify/zitate_gate.py)
-            treffer = [f for b, f in gf_bloecke(e["gesetzesnummer"]) if b == norm_pid(e)]
+            ziel = norm_pid(e)
+            treffer = [f for b, f in gf_bloecke(e["gesetzesnummer"]) if b == ziel]
             frag = treffer[0] if len(treffer) == 1 else None
     if frag is None:
         return None
