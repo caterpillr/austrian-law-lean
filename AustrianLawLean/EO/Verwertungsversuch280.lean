@@ -119,7 +119,7 @@ Frühere Fassungen (Fassung zum Datum abgefragt, Geltungszeitraum nicht ermittel
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **‚binnen einem Monat, bei Gegenständen nach § 274 Abs. 2 innerhalb von sechs Monaten‘ (§ 280 Abs 1 Satz 1):** ab dem Versteigerungstermin; ob sich das Ende an einem freien Tag verschiebt, lässt der Text offen (offener Rahmen); die Gegenstände nach § 274 Abs 2 je `Verkaufsverwahrung274f.Lesart275`. Nach Ablauf sagt Satz 1 nichts (kein ‚nur‘).
-* **‚Wird auch hiebei‘ (§ 280 Abs 2 Satz 2):** von Amts wegen ein weiterer Termin nach dem zweiten erfolglosen Versuch; nach dem dritten sagt Abs 2 nichts.
+* **‚Wird auch hiebei‘ (§ 280 Abs 2 Satz 2):** von Amts wegen ein weiterer Termin nach dem zweiten erfolglosen Versuch; ob auch nach jedem weiteren, lässt der Text offen (Satz 1 ist nicht auf den ersten Versuch beschränkt): `Lesart280`, beide gerechnet, zusammen ‚offen‘ (`weitererTermin280_beispiele`).
 * **‚im Versteigerungstermin‘ (§ 280 Abs 3):** im Internet gibt es keinen Termin, in dem sich jemand meldet (Annahme).
 * **‚binnen 14 Tagen‘ (§ 281 Abs 1 Satz 1) und ‚binnen vier Wochen‘ (Abs 3):** die 14 Tage ab der Zustellung der Aufforderung (Annahme); die vier Wochen ab der Aufforderung oder ab dem Ende der Abholfrist (`Lesart281`).
 * **‚binnen 14 Tagen‘ (§ 281a Abs 1 Satz 2):** ab der Bekanntgabe der Versandkosten oder ab der Verständigung vom Zuschlag (`Lesart281a`).
@@ -143,11 +143,11 @@ Das Modul `Verwertungsversuch280` bildet §§ 280, 281, 281a, 281b, 282 und 282a
 
 * Kodierung: Pflicht, Befugnis oder Rechtsfolge = `besteht`; ‚ohne Verständigung‘ und ‚nur der Verpflichtete und die betreibenden Gläubiger‘ = für die anderen `ausgeschlossen`; Schweigen des Textes = ‚nicht geregelt‘. Für `versaeumt281`, `zahlungNach281a` und `abholung281a` heißt `besteht`: säumig; für `abgelaufenNach282a`: die Frist ist abgelaufen.
 * Beträge in Cent. Ort, Ausgang der Versteigerung, Zahl der Versuche, Antrag, Meldung, Tage, Zahlungen, Abholung, Versendung, Selbstabholung, Ausschluss, Pfandrecht und Art der Aufschiebung sind Tatsachen; Interesse am Erwerb, krasser Verstoß, erheblicher Aufwand und die Wertungen der §§ 150 und 158 sind Wertungen.
-* Bei Einstellung kommt der Verkauf unter dem geringsten Gebot nicht zum Zug; der Hinweis nach § 281 Abs 2 Satz 2 ist dann ‚nicht geregelt‘.
+* Bei Einstellung kommt der Verkauf unter dem geringsten Gebot nicht zum Zug; der Hinweis nach § 281 Abs 2 Satz 2 (`hinweis281`, getrennt von der Aufforderung `aufforderung281`) ist dann ‚nicht geregelt‘.
 
 ## Mutationstest
 
-Werkzeug `tools/mutiere.py` mit `-j 1`, Verzeichnis `~/scratch/mut/eo/Verwertungsversuch280`. Erster Lauf: 248 Mutanten, 183 gültig, 160 getötet, 23 überlebt, 65 ungültig (Fehler in einer Definition, meist `Option`-Ersetzungen). Danach neue Fälle in `freihand280_feiertag` (sechs Monate ab 8. 6. 2026, offener Wert), `verwahrung281_lesarten` (5. und 6. 1. 2027, Tag der Zustellung), `zahlung281a_feiertag` und `abholung281a_feiertag` (Tag der Verständigung) und `abgelaufen282a_feiertag` (Tag der Pfändung). Nachlauf `--def freihandNach280 --def verwahrungNach281 --def verwahrung281 --def zahlungNach281a --def abholung281a --def abgelaufenNach282a`: 71 Mutanten, 51 gültig, 49 getötet, 2 überlebt, 20 ungültig. Nach der Umstellung des § 282a Abs 2 auf `Pfaendung253.endeNach256Mit` Nachlauf `--def fristEndeNach282a --def abgelaufenNach282a --def abgelaufen282a`: 28 Mutanten, 19 gültig, 15 getötet, 4 überlebt, 9 ungültig. Die verbleibenden 14 Überlebenden sind gleichwertig:
+Werkzeug `tools/mutiere.py` mit `-j 1`, Verzeichnis `~/scratch/mut/eo/Verwertungsversuch280`. Erster Lauf: 248 Mutanten, 183 gültig, 160 getötet, 23 überlebt, 65 ungültig (Fehler in einer Definition, meist `Option`-Ersetzungen). Danach neue Fälle in `freihand280_feiertag` (sechs Monate ab 8. 6. 2026, offener Wert), `verwahrung281_lesarten` (5. und 6. 1. 2027, Tag der Zustellung), `zahlung281a_feiertag` und `abholung281a_feiertag` (Tag der Verständigung) und `abgelaufen282a_feiertag` (Tag der Pfändung). Nachlauf `--def freihandNach280 --def verwahrungNach281 --def verwahrung281 --def zahlungNach281a --def abholung281a --def abgelaufenNach282a`: 71 Mutanten, 51 gültig, 49 getötet, 2 überlebt, 20 ungültig. Nach der Umstellung des § 282a Abs 2 auf `Pfaendung253.endeNach256Mit` Nachlauf `--def fristEndeNach282a --def abgelaufenNach282a --def abgelaufen282a`: 28 Mutanten, 19 gültig, 15 getötet, 4 überlebt, 9 ungültig. Nach dem Review (Lesart280; `aufforderung281` und `hinweis281` getrennt) Nachlauf `--def weitererTerminNach280 --def weitererTermin280 --def aufforderung281 --def hinweis281`: 25 Mutanten, 19 gültig, 18 getötet, 1 überlebt (vertauschte Argumente von `beide5b` in `weitererTermin280`, symmetrisch), 6 ungültig; für `aufforderung281` und `hinweis281` erzeugt das Werkzeug keinen gültigen Mutanten, `versaeumt281_feiertag` prüft alle vier Anlässe beider Funktionen. Die verbleibenden 14 Überlebenden sind gleichwertig:
 
 * vertauschte Argumente von `beide5b` (symmetrisch) in `freihandNach280`, `freihand280`, `verwahrung281`, `zahlung281a`, `ausschluss281a`, `sperreNach282`, `sperre282` und `abgelaufen282a`, und von `Wertung.oder` in `neuausbieten281b`;
 * zwei Verneinungen von Eingaben, die der Aufruf nicht liest: dieselben Gegenstände in der Lesart ‚jede Versteigerung‘ (`sperreNach282`) und die Einstellung vor der Pfändung in der Wortlaut-Sicht (`sperre282`).
@@ -249,15 +249,32 @@ def aufhebungNach280 (s : Sicht5b) (krasserVerstoss : Wertung) : Ausgang :=
   | .wortlaut => .nichtGeregelt
   | .rechtsprechung => notwendigeBedingung krasserVerstoss
 
-/-- **§ 280 Abs 2:** Ist ein weiterer Versteigerungstermin festzulegen? Für Gegenstände, für die das geringste Gebot nicht erzielt wurde (`Ergebnis278.unverkauft`): nach dem ersten erfolglosen Versuch ‚auf Antrag des betreibenden Gläubigers‘ (Tatsache) `besteht`, ohne Antrag sagt Satz 1 nichts; nach dem zweiten (‚Wird auch hiebei … nicht erzielt‘) ‚von Amts wegen‘ `besteht`. Nach dem dritten sagt Abs 2 nichts (dann § 281 Abs 1). Bei anderem Ausgang ‚nicht geregelt‘. Unmöglich (`none`): null Versuche.
+/-- Wie weit ‚Wird auch hiebei das geringste Gebot nicht erzielt‘ (§ 280 Abs 2 Satz 2) reicht (Lesart, keine Voreinstellung): ‚hiebei‘ kann nur den Termin nach Satz 1 meinen oder jeden weiteren Termin, auch den nach Satz 2 selbst festgelegten. -/
+inductive Lesart280 where
+  /-- Nur der zweite Versuch (der Termin nach Satz 1): danach sagt Abs 2 nichts. -/
+  | nurZweiter
+  /-- Jeder weitere Versuch: nach jedem erfolglosen Termin von Amts wegen ein weiterer. -/
+  | jederWeitere
+  deriving DecidableEq, Repr
+
+/-- **§ 280 Abs 2 (je Lesart):** Ist ein weiterer Versteigerungstermin festzulegen? Für Gegenstände, für die das geringste Gebot nicht erzielt wurde (`Ergebnis278.unverkauft`), nach der Zahl der erfolglosen Versuche: nach dem ersten ‚auf Antrag des betreibenden Gläubigers‘ (Tatsache) `besteht`, ohne Antrag sagt Satz 1 nichts (kein ‚nur‘, doch Satz 2 setzt erst danach an); nach dem zweiten (‚Wird auch hiebei … nicht erzielt‘) ‚von Amts wegen‘ `besteht`. Nach dem dritten und jedem weiteren je `Lesart280`: `nurZweiter` ‚nicht geregelt‘ (dann § 281 Abs 1), `jederWeitere` `besteht`; Satz 1 gilt ohnehin nach jedem erfolglosen Versuch, auf Antrag also `besteht` in beiden Lesarten. Bei anderem Ausgang ‚nicht geregelt‘. Unmöglich (`none`): null Versuche.
+    * @key p280/abs2/satz1
+    * @key p280/abs2/satz2 -/
+def weitererTerminNach280 (l : Lesart280) (e : Ergebnis278) (versuche : Nat) (antrag : Bool) : Option Ausgang :=
+  if versuche = 0 then none
+  else if e != .unverkauft then some .nichtGeregelt
+  else if antrag then some .besteht
+  else if versuche = 1 then some .nichtGeregelt
+  else if versuche = 2 then some .besteht
+  else some (if l = .jederWeitere then .besteht else .nichtGeregelt)
+
+/-- **§ 280 Abs 2 (beide Lesarten):** gleich, dann dieser Ausgang; sonst `offen`; `none` wie dort.
     * @key p280/abs2/satz1
     * @key p280/abs2/satz2 -/
 def weitererTermin280 (e : Ergebnis278) (versuche : Nat) (antrag : Bool) : Option Ausgang :=
-  if versuche = 0 then none
-  else if e != .unverkauft then some .nichtGeregelt
-  else if versuche = 1 then some (if antrag then .besteht else .nichtGeregelt)
-  else if versuche = 2 then some .besteht
-  else some .nichtGeregelt
+  match weitererTerminNach280 .nurZweiter e versuche antrag, weitererTerminNach280 .jederWeitere e versuche antrag with
+  | some x, some y => some (beide5b x y)
+  | _, _ => none
 
 /-- **§ 280 Abs 3:** Ist der Gegenstand im selben Termin neuerlich auszubieten? Wurde für ihn das geringste Gebot nicht erzielt (`Ergebnis278.unverkauft`) und meldet sich im Versteigerungstermin (Tatsache) eine Person mit einem Interesse am Erwerb (Wertung): `besteht`. Im Internet gibt es keinen Termin, in dem sich jemand meldet (‚nicht geregelt‘, Annahme; dort § 278a). Sonst sagt Abs 3 nichts.
     * @key p280/abs3 -/
@@ -280,14 +297,17 @@ inductive Anlass281 where
   | anderer
   deriving DecidableEq, Repr
 
-/-- **§ 281 Abs 1 Satz 1 und Abs 2 Satz 2:** Ist der Verpflichtete schriftlich aufzufordern, die Gegenstände binnen 14 Tagen abzuholen, mit dem Hinweis, dass sie sonst auch unter dem geringsten Gebot verkauft werden können? Bei den drei Anlässen des Satzes 1: `besteht`; bei einem anderen sagt Abs 1 nichts. Beim eingestellten Verfahren kommt Abs 2 nicht zum Zug (es wird nicht mehr verkauft): der Hinweis ‚nicht geregelt‘ (Annahme).
-    * @key p281/abs1/satz1
-    * @key p281/abs2/satz2 -/
-def aufforderung281 (a : Anlass281) (hinweis : Bool) : Ausgang :=
-  match a with
+/-- **§ 281 Abs 1 Satz 1:** Ist der Verpflichtete schriftlich aufzufordern, die Gegenstände binnen 14 Tagen abzuholen? Bei den drei Anlässen des Satzes 1 (nicht aus freier Hand verkauft, nicht versteigert, Verfahren eingestellt): `besteht`; bei einem anderen sagt Abs 1 nichts. Den Hinweis nach Abs 2 Satz 2 gibt `hinweis281`.
+    * @key p281/abs1/satz1 -/
+def aufforderung281 : Anlass281 → Ausgang
   | .anderer => .nichtGeregelt
-  | .eingestellt => if hinweis then .nichtGeregelt else .besteht
   | _ => .besteht
+
+/-- **§ 281 Abs 2 Satz 2:** Ist der Verpflichtete in der Aufforderung darauf hinzuweisen, dass die Gegenstände sonst auch unter dem geringsten Gebot verkauft werden können? Nach einem erfolglosen Freihandverkauf oder Versteigerungsversuch: `besteht`. Beim eingestellten Verfahren kommt Abs 2 nicht zum Zug (es wird nicht mehr verkauft): ‚nicht geregelt‘ (Annahme). Ohne Aufforderung (anderer Anlass) gibt es keinen Hinweis darin: ‚nicht geregelt‘.
+    * @key p281/abs2/satz2 -/
+def hinweis281 : Anlass281 → Ausgang
+  | .nichtVerkauft | .nichtVersteigert => .besteht
+  | .eingestellt | .anderer => .nichtGeregelt
 
 /-- **§ 281 Abs 1 Satz 1 und Abs 2 Satz 1:** Hat der Verpflichtete am Tag die Abholung versäumt? ‚binnen 14 Tagen‘ ab der Zustellung der Aufforderung (Annahme; der Zustelltag zählt nicht, über `Saeumnis55a.fristEnde56`, offener Rahmen); hat er bis zum Ende nicht abgeholt (Tatsache) oder die Kosten nicht gezahlt (Tatsache): `besteht` (versäumt), im Rahmen `offen`, vorher ‚nicht geregelt‘. Unmöglich (`none`): ein Tag vor der Zustellung.
     * @key p281/abs1/satz1
@@ -641,10 +661,14 @@ theorem kaeufer280_sichten :
     aufhebungNach280 .rechtsprechung .nein = .ausgeschlossen ∧ aufhebungNach280 .rechtsprechung .ja = .nichtGeregelt ∧
     aufhebungNach280 .wortlaut .ja = .nichtGeregelt := by decide
 
-/-- **§ 280 Abs 2 und 3 (Beispiele):** Nach dem ersten erfolglosen Versuch ein weiterer Termin nur auf Antrag, nach dem zweiten von Amts wegen, nach dem dritten sagt Abs 2 nichts; verkauft: nichts; null Versuche: unmöglich. Meldet sich im Termin ein Interessent, ist neuerlich auszubieten; im Internet nicht. -/
+/-- **§ 280 Abs 2 und 3 (Beispiele):** Nach dem ersten erfolglosen Versuch ein weiterer Termin auf Antrag, ohne Antrag sagt Abs 2 nichts; nach dem zweiten von Amts wegen; nach dem dritten ohne Antrag je Lesart (nur der zweite Versuch: nichts; jeder weitere: von Amts wegen), zusammen `offen`; auf Antrag nach jedem Versuch; verkauft: nichts; null Versuche: unmöglich. Meldet sich im Termin ein Interessent, ist neuerlich auszubieten; im Internet nicht. -/
 theorem weitererTermin280_beispiele :
     weitererTermin280 .unverkauft 1 true = some .besteht ∧ weitererTermin280 .unverkauft 1 false = some .nichtGeregelt ∧
-    weitererTermin280 .unverkauft 2 false = some .besteht ∧ weitererTermin280 .unverkauft 3 true = some .nichtGeregelt ∧
+    weitererTermin280 .unverkauft 2 false = some .besteht ∧ weitererTermin280 .unverkauft 3 true = some .besteht ∧
+    weitererTerminNach280 .nurZweiter .unverkauft 3 false = some .nichtGeregelt ∧
+    weitererTerminNach280 .jederWeitere .unverkauft 3 false = some .besteht ∧
+    weitererTerminNach280 .jederWeitere .unverkauft 1 false = some .nichtGeregelt ∧
+    weitererTermin280 .unverkauft 3 false = some .offen ∧ weitererTermin280 .unverkauft 4 false = some .offen ∧
     weitererTermin280 (.zugeschlagen 5000) 1 true = some .nichtGeregelt ∧ weitererTermin280 .unverkauft 0 true = none ∧
     neuausbieten280 .auktionshalle .unverkauft true .ja = .besteht ∧
     neuausbieten280 .ortDerGegenstaende .unverkauft true .offen = .offen ∧
@@ -652,7 +676,7 @@ theorem weitererTermin280_beispiele :
     neuausbieten280 .ortDerGegenstaende (.zugeschlagen 5000) true .ja = .nichtGeregelt ∧
     neuausbieten280 (.internet .justizAuktion) .unverkauft true .ja = .nichtGeregelt := by decide
 
-/-- **§ 281 Abs 1 und 2 (Feiertag):** Aufforderung zugestellt am Dienstag, 24. November 2026: die 14 Tage enden am 8. Dezember (Feiertag); am 8. 12. nicht versäumt, am 9. 12. `offen`, ab 10. 12. versäumt. Abgeholt und gezahlt: nichts; abgeholt, aber Kosten nicht gezahlt: versäumt. Tag vor der Zustellung: unmöglich. Die Aufforderung bei allen drei Anlässen, der Hinweis nicht bei Einstellung. -/
+/-- **§ 281 Abs 1 und 2 (Feiertag):** Aufforderung zugestellt am Dienstag, 24. November 2026: die 14 Tage enden am 8. Dezember (Feiertag); am 8. 12. nicht versäumt, am 9. 12. `offen`, ab 10. 12. versäumt. Abgeholt und gezahlt: nichts; abgeholt, aber Kosten nicht gezahlt: versäumt. Tag vor der Zustellung: unmöglich. Die Aufforderung bei allen drei Anlässen, der Hinweis nur nach erfolglosem Verkauf oder Versuch, nicht bei Einstellung. -/
 theorem versaeumt281_feiertag :
     versaeumt281 kalender2026 (kt 2026 11 24) (kt 2026 12 8) false false = some .nichtGeregelt ∧
     versaeumt281 kalender2026 (kt 2026 11 24) (kt 2026 12 9) false false = some .offen ∧
@@ -661,9 +685,10 @@ theorem versaeumt281_feiertag :
     versaeumt281 kalender2026 (kt 2026 11 24) (kt 2026 12 10) true false = some .besteht ∧
     versaeumt281 kalender2026 (kt 2026 11 24) (kt 2026 11 24) false false = some .nichtGeregelt ∧
     versaeumt281 kalender2026 (kt 2026 11 24) (kt 2026 11 23) false false = none ∧
-    aufforderung281 .nichtVerkauft true = .besteht ∧ aufforderung281 .nichtVersteigert true = .besteht ∧
-    aufforderung281 .eingestellt false = .besteht ∧ aufforderung281 .eingestellt true = .nichtGeregelt ∧
-    aufforderung281 .anderer false = .nichtGeregelt := by decide
+    aufforderung281 .nichtVerkauft = .besteht ∧ aufforderung281 .nichtVersteigert = .besteht ∧
+    aufforderung281 .eingestellt = .besteht ∧ aufforderung281 .anderer = .nichtGeregelt ∧
+    hinweis281 .nichtVerkauft = .besteht ∧ hinweis281 .nichtVersteigert = .besteht ∧
+    hinweis281 .eingestellt = .nichtGeregelt ∧ hinweis281 .anderer = .nichtGeregelt := by decide
 
 /-- **§ 281 Abs 1 Satz 2 und Abs 2 Satz 1 (Beispiele):** Kosten 30 Euro gezahlt: auszufolgen; 29,99 Euro: Satz 2 sagt nichts; mehr gezahlt: unmöglich; am Ort der Gegenstände nichts. Nach versäumter Abholung darf der Gegenstand auch um 10 Euro bei einem geringsten Gebot von 50 Euro verkauft werden; ist die Versäumnis offen, `offen`; sonst nicht. -/
 theorem preis281_beispiele :

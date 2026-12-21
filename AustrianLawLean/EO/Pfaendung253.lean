@@ -180,6 +180,7 @@ Das Modul `Pfaendung253` bildet §§ 253 bis 257 EO in Definitionen und Sätzen 
 * **§ 253 Abs 1 Satz 3 (`kennzeichnung253_nie_beide`):** Marken und Anzeigen sind nie beide geboten.
 * **§ 257 Abs 1 Satz 2 (`anmerkung257_umfang`):** Umfang des Klammerverweises auf § 253 Abs 2, ausgewiesen.
 * **§ 256 Abs 2 mit § 282a Abs 2 (`endeNach256Mit_beispiel`), nachgezogen mit EO Paket 15:** `endeNach256Mit` nimmt die Verlängerung um die Dauer einer Aufschiebung des Verkaufsverfahrens als Eingabe; `endeNach256` ist sie mit null Tagen und rechnet wie bisher. 61 Tage Aufschiebung nach einer Pfändung am 8. 10. 2024 ergeben dasselbe Ende wie eine Pfändung am 8. 12. 2024.
+* **§ 256 Abs 2 mit § 282a Abs 2 (`erloeschen256_aufschiebung`), nachgezogen mit dem Review zu EO Paket 15:** Auch `erloeschenNach256` und `erloeschen256` nehmen die Verlängerung in Tagen als Eingabe (Tage statt eines Aufrufs von `Verwertungsversuch280`, das dieses Modul importiert). Pfändung am 8. 10. 2024, nicht gehörig fortgesetzt, am 20. 11. 2026: ohne Aufschiebung erloschen, mit 61 Tagen Aufschiebung nicht; am 10. 12. 2026 erloschen.
 
 **Annahmen:**
 
@@ -191,7 +192,7 @@ Das Modul `Pfaendung253` bildet §§ 253 bis 257 EO in Definitionen und Sätzen 
 
 ## Mutationstest
 
-Werkzeug `tools/mutiere.py` mit `-j 1`, Verzeichnis `~/scratch/mut/eo/Pfaendung253`. Erster Lauf: 118 Mutanten, 101 gültig, 90 getötet, 11 überlebt, 17 ungültig (Fehler in einer Definition). Danach ein Fall in `erloeschen256_feiertag` (Tag der Pfändung: nicht erloschen statt unmöglich); Nachlauf `--def erloeschenNach256`: 8 Mutanten, 6 gültig, 6 getötet, 0 überlebt, 2 ungültig. Die übrigen zehn Überlebenden sind gleichwertig:
+Werkzeug `tools/mutiere.py` mit `-j 1`, Verzeichnis `~/scratch/mut/eo/Pfaendung253`. Erster Lauf: 118 Mutanten, 101 gültig, 90 getötet, 11 überlebt, 17 ungültig (Fehler in einer Definition). Danach ein Fall in `erloeschen256_feiertag` (Tag der Pfändung: nicht erloschen statt unmöglich); Nachlauf `--def erloeschenNach256`: 8 Mutanten, 6 gültig, 6 getötet, 0 überlebt, 2 ungültig. Nach dem Review zu EO Paket 15 (Verlängerung nach § 282a Abs 2 als Eingabe) Nachlauf `--def erloeschenNach256 --def erloeschen256`: 16 Mutanten, 12 gültig, 9 getötet, 3 überlebt, 4 ungültig; die vertauschten Tage der Aufschiebung und der Verlängerung in der Sicht der Rechtsprechung tötet seither ein Fall mit `Lesart256.hemmtNicht` in `erloeschen256_aufschiebung` (Nachlauf `--def erloeschen256`: 8, 6 gültig, 4 getötet, 2 überlebt, gleichwertig wie unten). Die übrigen zehn Überlebenden sind gleichwertig:
 
 * `frage253a`, `auskunft255` und `erloeschen256` mit vertauschten Sichten: `beide5b` ist symmetrisch.
 * `kennzeichnung253`, `aufnahmeNach253a` und `auskunftNach255` mit vertauschten Argumenten von `Wertung.und`: die Konjunktion ist symmetrisch.
@@ -506,23 +507,25 @@ def endeNach256 (s : Sicht5b) (l : Lesart256) (k : Fristkalender) (sicherung : B
     (vollstreckbar : Option KalenderTag) (hemmungTage aufschiebungTage : Nat) : Option Ende :=
   endeNach256Mit s l k sicherung pfaendung vollstreckbar hemmungTage aufschiebungTage 0
 
-/-- **§ 256 Abs 2 (je Sicht und Lesart):** Ist das Pfandrecht am Tag erloschen? ‚nach zwei Jahren‘ (`endeNach256`, Ende vorbei: `Bewilligung7.fristAbgelaufen7`), ‚wenn das Verkaufsverfahren nicht gehörig fortgesetzt wurde‘ (Wertung; nach OGH RS0003582 nur, wenn der Gläubiger die Ausnützung des Pfandrechts zwecklos verzögert): `besteht`; offen `offen`; sonst sagt Abs 2 nichts. Läuft die Frist noch nicht (Sicherungspfandrecht vor der Vollstreckbarkeit): ‚nicht geregelt‘. Ein Tag vor der Pfändung ist unmöglich: `none`. Nur für das Pfandrecht an körperlichen Sachen (OGH RS0003586: nicht auf das Anspruchspfandrecht auszudehnen).
+/-- **§ 256 Abs 2 (je Sicht und Lesart):** Ist das Pfandrecht am Tag erloschen? ‚nach zwei Jahren‘ (`endeNach256`, Ende vorbei: `Bewilligung7.fristAbgelaufen7`), ‚wenn das Verkaufsverfahren nicht gehörig fortgesetzt wurde‘ (Wertung; nach OGH RS0003582 nur, wenn der Gläubiger die Ausnützung des Pfandrechts zwecklos verzögert): `besteht`; offen `offen`; sonst sagt Abs 2 nichts. Läuft die Frist noch nicht (Sicherungspfandrecht vor der Vollstreckbarkeit): ‚nicht geregelt‘. Ein Tag vor der Pfändung ist unmöglich: `none`. Nur für das Pfandrecht an körperlichen Sachen (OGH RS0003586: nicht auf das Anspruchspfandrecht auszudehnen). Die Frist ist um die Tage einer Aufschiebung nach § 282a Abs 2 verlängert (`verlaengerungTage`, Zahl der Tage, über `endeNach256Mit`; welche Aufschiebung zählt, bestimmt `Verwertungsversuch280.fristEndeNach282a`; ohne Aufschiebung null). Nachgezogen mit dem Review zu EO Paket 15.
     * @key p256/abs2 -/
 def erloeschenNach256 (s : Sicht5b) (l : Lesart256) (k : Fristkalender) (sicherung : Bool) (pfaendung : KalenderTag)
-    (vollstreckbar : Option KalenderTag) (hemmungTage aufschiebungTage : Nat) (nichtGehoerigFortgesetzt : Wertung)
+    (vollstreckbar : Option KalenderTag) (hemmungTage aufschiebungTage verlaengerungTage : Nat) (nichtGehoerigFortgesetzt : Wertung)
     (tag : KalenderTag) : Option Ausgang :=
   if tag.val.toTag < pfaendung.val.toTag then none
-  else match endeNach256 s l k sicherung pfaendung vollstreckbar hemmungTage aufschiebungTage with
+  else match endeNach256Mit s l k sicherung pfaendung vollstreckbar hemmungTage aufschiebungTage verlaengerungTage with
     | none => some .nichtGeregelt
     | some e => some (folgeWenn (Wertung.und nichtGehoerigFortgesetzt (Bewilligung7.fristAbgelaufen7 e tag.val.toTag)))
 
-/-- **§ 256 Abs 2 (beide Sichten, je Lesart):** gleich, dann dieser Ausgang; sonst `offen`. Tag vor der Pfändung: `none`.
+/-- **§ 256 Abs 2 mit § 282a Abs 2 (beide Sichten, je Lesart):** gleich, dann dieser Ausgang; sonst `offen`; die Verlängerung nach § 282a Abs 2 in Tagen wie in `erloeschenNach256`. Tag vor der Pfändung: `none`.
     * @key p256/abs2 -/
 def erloeschen256 (l : Lesart256) (k : Fristkalender) (sicherung : Bool) (pfaendung : KalenderTag)
-    (vollstreckbar : Option KalenderTag) (hemmungTage aufschiebungTage : Nat) (nichtGehoerigFortgesetzt : Wertung)
+    (vollstreckbar : Option KalenderTag) (hemmungTage aufschiebungTage verlaengerungTage : Nat) (nichtGehoerigFortgesetzt : Wertung)
     (tag : KalenderTag) : Option Ausgang :=
-  match erloeschenNach256 .wortlaut l k sicherung pfaendung vollstreckbar hemmungTage aufschiebungTage nichtGehoerigFortgesetzt tag,
-    erloeschenNach256 .rechtsprechung l k sicherung pfaendung vollstreckbar hemmungTage aufschiebungTage nichtGehoerigFortgesetzt tag with
+  match erloeschenNach256 .wortlaut l k sicherung pfaendung vollstreckbar hemmungTage aufschiebungTage verlaengerungTage
+      nichtGehoerigFortgesetzt tag,
+    erloeschenNach256 .rechtsprechung l k sicherung pfaendung vollstreckbar hemmungTage aufschiebungTage verlaengerungTage
+      nichtGehoerigFortgesetzt tag with
   | some a, some b => some (beide5b a b)
   | _, _ => none
 
@@ -716,25 +719,25 @@ theorem register254_auskunft255_beispiele :
 theorem erloeschen256_feiertag :
     endeNach256 .wortlaut .hemmt (argKalender .offen) false (kt 2024 12 8) none 0 0 =
       some (.offen (kt 2026 12 8).val.toTag (kt 2026 12 9).val.toTag) ∧
-    erloeschen256 .hemmt (argKalender .offen) false (kt 2024 12 8) none 0 0 .ja (kt 2026 12 8) = some .nichtGeregelt ∧
-    erloeschen256 .hemmt (argKalender .offen) false (kt 2024 12 8) none 0 0 .ja (kt 2026 12 9) = some .offen ∧
-    erloeschen256 .hemmt (argKalender .offen) false (kt 2024 12 8) none 0 0 .ja (kt 2026 12 10) = some .besteht ∧
-    erloeschen256 .hemmt (argKalender .offen) false (kt 2024 12 8) none 0 0 .nein (kt 2026 12 10) = some .nichtGeregelt ∧
-    erloeschen256 .hemmt (argKalender .offen) false (kt 2024 12 8) none 0 0 .offen (kt 2026 12 10) = some .offen ∧
-    erloeschen256 .hemmt (argKalender .offen) false (kt 2024 12 8) none 0 0 .ja (kt 2024 12 8) = some .nichtGeregelt ∧
-    erloeschen256 .hemmt (argKalender .offen) false (kt 2024 12 8) none 0 0 .ja (kt 2024 12 7) = none := by
+    erloeschen256 .hemmt (argKalender .offen) false (kt 2024 12 8) none 0 0 0 .ja (kt 2026 12 8) = some .nichtGeregelt ∧
+    erloeschen256 .hemmt (argKalender .offen) false (kt 2024 12 8) none 0 0 0 .ja (kt 2026 12 9) = some .offen ∧
+    erloeschen256 .hemmt (argKalender .offen) false (kt 2024 12 8) none 0 0 0 .ja (kt 2026 12 10) = some .besteht ∧
+    erloeschen256 .hemmt (argKalender .offen) false (kt 2024 12 8) none 0 0 0 .nein (kt 2026 12 10) = some .nichtGeregelt ∧
+    erloeschen256 .hemmt (argKalender .offen) false (kt 2024 12 8) none 0 0 0 .offen (kt 2026 12 10) = some .offen ∧
+    erloeschen256 .hemmt (argKalender .offen) false (kt 2024 12 8) none 0 0 0 .ja (kt 2024 12 8) = some .nichtGeregelt ∧
+    erloeschen256 .hemmt (argKalender .offen) false (kt 2024 12 8) none 0 0 0 .ja (kt 2024 12 7) = none := by
   decide +kernel
 
 /-- **§ 256 Abs 2 (Sichten und Lesarten), Spannungen ‚Beginn und Hemmung der zwei Jahre‘ und ‚Aufschiebung nach § 45a‘:** Pfändung am 2. 3. 2026, Ende am Donnerstag, 2. 3. 2028. Sieben Tage Hemmung aus Ursachen außerhalb des Willensbereichs: nach dem Wortlaut am 3. 3. 2028 erloschen, nach der Rechtsprechung erst ab 10. 3. (zusammen `offen`). Dazu 30 Tage Aufschiebung nach § 45a: in der Lesart ‚hemmt‘ am 10. 3. nicht erloschen, in der Lesart ‚hemmt nicht‘ schon (nach der Rechtsprechung). Sicherungspfandrecht, noch nicht vollstreckbar: nach der Rechtsprechung läuft keine Frist; vollstreckbar seit 2. 3. 2027: Ende 2. 3. 2029. -/
 theorem erloeschen256_sichten :
-    erloeschenNach256 .wortlaut .hemmt (argKalender .offen) false (kt 2026 3 2) none 7 0 .ja (kt 2028 3 3) = some .besteht ∧
-    erloeschenNach256 .rechtsprechung .hemmt (argKalender .offen) false (kt 2026 3 2) none 7 0 .ja (kt 2028 3 3) = some .nichtGeregelt ∧
-    erloeschenNach256 .rechtsprechung .hemmt (argKalender .offen) false (kt 2026 3 2) none 7 0 .ja (kt 2028 3 9) = some .nichtGeregelt ∧
-    erloeschenNach256 .rechtsprechung .hemmt (argKalender .offen) false (kt 2026 3 2) none 7 0 .ja (kt 2028 3 10) = some .besteht ∧
-    erloeschen256 .hemmt (argKalender .offen) false (kt 2026 3 2) none 7 0 .ja (kt 2028 3 3) = some .offen ∧
-    erloeschenNach256 .rechtsprechung .hemmt (argKalender .offen) false (kt 2026 3 2) none 7 30 .ja (kt 2028 3 10) = some .nichtGeregelt ∧
-    erloeschenNach256 .rechtsprechung .hemmtNicht (argKalender .offen) false (kt 2026 3 2) none 7 30 .ja (kt 2028 3 10) = some .besteht ∧
-    erloeschenNach256 .rechtsprechung .hemmt (argKalender .offen) true (kt 2026 3 2) none 0 0 .ja (kt 2030 1 2) = some .nichtGeregelt ∧
+    erloeschenNach256 .wortlaut .hemmt (argKalender .offen) false (kt 2026 3 2) none 7 0 0 .ja (kt 2028 3 3) = some .besteht ∧
+    erloeschenNach256 .rechtsprechung .hemmt (argKalender .offen) false (kt 2026 3 2) none 7 0 0 .ja (kt 2028 3 3) = some .nichtGeregelt ∧
+    erloeschenNach256 .rechtsprechung .hemmt (argKalender .offen) false (kt 2026 3 2) none 7 0 0 .ja (kt 2028 3 9) = some .nichtGeregelt ∧
+    erloeschenNach256 .rechtsprechung .hemmt (argKalender .offen) false (kt 2026 3 2) none 7 0 0 .ja (kt 2028 3 10) = some .besteht ∧
+    erloeschen256 .hemmt (argKalender .offen) false (kt 2026 3 2) none 7 0 0 .ja (kt 2028 3 3) = some .offen ∧
+    erloeschenNach256 .rechtsprechung .hemmt (argKalender .offen) false (kt 2026 3 2) none 7 30 0 .ja (kt 2028 3 10) = some .nichtGeregelt ∧
+    erloeschenNach256 .rechtsprechung .hemmtNicht (argKalender .offen) false (kt 2026 3 2) none 7 30 0 .ja (kt 2028 3 10) = some .besteht ∧
+    erloeschenNach256 .rechtsprechung .hemmt (argKalender .offen) true (kt 2026 3 2) none 0 0 0 .ja (kt 2030 1 2) = some .nichtGeregelt ∧
     endeNach256 .rechtsprechung .hemmt (argKalender .offen) true (kt 2026 3 2) (some (kt 2027 3 2)) 0 0 =
       some (.am (kt 2029 3 2).val.toTag) := by
   decide +kernel
@@ -751,10 +754,23 @@ theorem endeNach256Mit_beispiel :
       some (.offen (kt 2026 12 8).val.toTag (kt 2026 12 9).val.toTag) := by
   decide +kernel
 
+/-- **§ 256 Abs 2 mit § 282a Abs 2 (Erlöschen nach Aufschiebung, Beispiel):** Pfändung am 8. 10. 2024, nicht gehörig fortgesetzt, am 20. 11. 2026: ohne Verlängerung in beiden Sichten erloschen; mit 61 Tagen Aufschiebung nach § 282a Abs 2 läuft die Frist noch (bis 8. oder 9. 12. 2026), ‚nicht geregelt‘; am 10. 12. 2026 erloschen. Die Verlängerung wirkt auch in der Lesart `Lesart256.hemmtNicht` (sie ist keine Hemmung nach § 45a). Die Verlängerung wirkt auch in der Lesart `Lesart256.hemmtNicht` (sie ist keine Aufschiebung nach § 45a im Sinn der Lesart). -/
+theorem erloeschen256_aufschiebung :
+    erloeschen256 .hemmt (argKalender .offen) false (kt 2024 10 8) none 0 0 0 .ja (kt 2026 11 20) = some .besteht ∧
+    erloeschenNach256 .wortlaut .hemmt (argKalender .offen) false (kt 2024 10 8) none 0 0 61 .ja (kt 2026 11 20) =
+      some .nichtGeregelt ∧
+    erloeschenNach256 .rechtsprechung .hemmtNicht (argKalender .offen) false (kt 2024 10 8) none 0 0 61 .ja (kt 2026 11 20) =
+      some .nichtGeregelt ∧
+    erloeschen256 .hemmt (argKalender .offen) false (kt 2024 10 8) none 0 0 61 .ja (kt 2026 11 20) = some .nichtGeregelt ∧
+    erloeschen256 .hemmtNicht (argKalender .offen) false (kt 2024 10 8) none 0 0 61 .ja (kt 2026 11 20) = some .nichtGeregelt ∧
+    erloeschen256 .hemmt (argKalender .offen) false (kt 2024 10 8) none 0 0 61 .ja (kt 2026 12 9) = some .offen ∧
+    erloeschen256 .hemmt (argKalender .offen) false (kt 2024 10 8) none 0 0 61 .ja (kt 2026 12 10) = some .besteht := by
+  decide +kernel
+
 /-- **§ 256 Abs 2 (für alle Sichten, Lesarten, Kalender, Tage):** Ist das Verkaufsverfahren gehörig fortgesetzt worden (Wertung `nein`), erlischt das Pfandrecht nach Abs 2 nie. -/
 theorem erloeschen256_gehoerig (s : Sicht5b) (l : Lesart256) (k : Fristkalender) (sich : Bool) (p : KalenderTag)
-    (v : Option KalenderTag) (h a : Nat) (t : KalenderTag) :
-    erloeschenNach256 s l k sich p v h a .nein t ≠ some .besteht := by
+    (v : Option KalenderTag) (h a z : Nat) (t : KalenderTag) :
+    erloeschenNach256 s l k sich p v h a z .nein t ≠ some .besteht := by
   unfold erloeschenNach256
   split
   · simp
