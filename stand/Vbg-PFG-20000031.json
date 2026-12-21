@@ -1,0 +1,79 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000031",
+  "indizes": [
+    "02 Landtag"
+  ],
+  "normen": [
+    {
+      "kurz": "Vbg. PFG",
+      "gesetzesnummer": "20000031",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "1a",
+      "dokumentnummer": "LVB40042926",
+      "hash": "sha256:4c897263cc117b306255cc52f439bbbbda00e8f76bb06a2607926737ef6eec5a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/VbgPFG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. PFG",
+      "gesetzesnummer": "20000031",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LVB40000453",
+      "hash": "sha256:f3166d722fbed4cde348e064369f5cf1dcf41029b143050614c3be2b70195fd5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/VbgPFG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. PFG",
+      "gesetzesnummer": "20000031",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LVB40042917",
+      "hash": "sha256:2187c684756ef836eba90444f44542c6fde325117eaf2d1e44998f8f72e655e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/VbgPFG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. PFG",
+      "gesetzesnummer": "20000031",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LVB40000455",
+      "hash": "sha256:0cb473cffb06bfbcaabeff40c9bfc77895726f38f5355828359d133ee4d0543b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/VbgPFG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. PFG",
+      "gesetzesnummer": "20000031",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LVB40042921",
+      "hash": "sha256:83a71329fc4ec50c2877b2a5446118b674f695716f95063bd36ff0da0dcb1562",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/VbgPFG/Foerderung.lean"
+      ]
+    }
+  ]
+}
