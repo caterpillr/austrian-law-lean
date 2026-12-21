@@ -33,7 +33,7 @@ theorem frage_landesrecht_offen :
     Satz 1 BPGG?
     **Antwort:** Offen. Ob ein Verfahren, das am Stichtag rechtskräftig wird, ‚am 1. Juli 1993 noch nicht rechtskräftig abgeschlossen‘ war, sagt der Wortlaut nicht; das Modell
     entscheidet die Lesart nicht (`bisherige_bestimmungen_offen_gdw`). Bei einem laufenden Verfahren gilt das bisherige Recht für jeden Zeitpunkt vor dem 1. Juli 1993, ab diesem Tag ordnet
-    § 43 Abs 2 nichts an (`bisherige_bestimmungen_ab_stichtag`). -/
+    § 43 Abs 2 nichts an (`bisherige_bestimmungen_gdw`, `bisherige_bestimmungen_ab_stichtag`). -/
 theorem frage_rechtskraft_am_stichtag :
     bisherigeBestimmungen beginnNeuesRecht (some beginnNeuesRecht) letzterTagAltesRecht = .offen ∧
     bisherigeBestimmungen beginnNeuesRecht none letzterTagAltesRecht = .angeordnet ∧
@@ -41,8 +41,7 @@ theorem frage_rechtskraft_am_stichtag :
   decide
 
 /-- **Frage:** Jemand erhält für Juli 1993 noch 50 Euro der früheren Leistung ausbezahlt, das Pflegegeld beträgt 200 Euro. Wie viel Pflegegeld bleibt nach § 39 Abs 2 BPGG?
-    **Antwort:** 150 Euro für den Zeitraum ab 1. Juli 1993 (Anrechnung der bisherigen Leistung); für Zeiträume bis einschließlich 30. Juni 1993 bleibt es bei den 200 Euro
-    (`anrechnung_vor_stichtag`). Wurde mehr als das Pflegegeld ausbezahlt, bleibt im Modell nichts übrig (Lesart: Deckelung mit dem Pflegegeld, `nach_anrechnung_null_gdw`). -/
+    **Antwort:** 150 Euro (Beispielbetrag, im Modell in Cent) für den Zeitraum ab 1. Juli 1993 (Anrechnung der bisherigen Leistung); für Zeiträume bis einschließlich 30. Juni 1993 rechnet das Modell nichts an (`anrechnung_vor_stichtag`; § 39 Abs 2 schweigt dazu, die Null ist eine Lesart). Wurde mehr als das Pflegegeld ausbezahlt, bleibt im Modell nichts übrig (Lesart: Deckelung mit dem Pflegegeld, `nach_anrechnung_null_gdw`). -/
 theorem frage_anrechnung_juli :
     pflegegeldNachAnrechnung ⟨1993, 7, 1⟩ 5000 20000 = 15000 ∧ pflegegeldNachAnrechnung ⟨1993, 6, 30⟩ 5000 20000 = 20000 ∧
     pflegegeldNachAnrechnung ⟨1993, 7, 1⟩ 25000 20000 = 0 := by
