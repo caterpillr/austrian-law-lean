@@ -1442,6 +1442,7 @@ import AustrianLawLean.Fragen.Urlaub
 import AustrianLawLean.Fragen.Urlaubskarenz
 import AustrianLawLean.Fragen.Verband
 import AustrianLawLean.Fragen.Verbrechensopfer
+import AustrianLawLean.Fragen.VerbrechensopferAntrag
 import AustrianLawLean.Fragen.Vergnuegungssteuer
 import AustrianLawLean.Fragen.Verjaehrungsfristen
 import AustrianLawLean.Fragen.Vermoegen
@@ -2843,6 +2844,7 @@ import AustrianLawLean.VoBG.Einleitung
 import AustrianLawLean.VoBG.Eintragung
 import AustrianLawLean.VOG.Anspruch
 import AustrianLawLean.VOG.Antrag
+import AustrianLawLean.VOG.AntragAllaussagen
 import AustrianLawLean.VOG.Ausschluss
 import AustrianLawLean.VOG.Leistungen
 import AustrianLawLean.VoGrG.Amtssprache
