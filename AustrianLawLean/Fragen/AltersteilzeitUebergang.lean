@@ -25,11 +25,11 @@ theorem frage_abs1_fenster :
     abs1Anwendbar (d 2003 3 31) true true true = none ∧ abs1Anwendbar (d 2004 1 1) true true true = none :=
   ⟨fun w hm ht0 ht hj hm4 => (abs1_fenster_alle_tage w hm ht0 ht).2 ⟨hj, hm4⟩, by decide, by decide, by decide, by decide⟩
 
-/-- **Frage:** Mein Regelpensionsalter liegt höchstens fünf Jahre entfernt. Kann die Höchstdauer der Altersteilzeit bei einem späteren Beginn der Laufzeit länger sein als bei einem
+/-- **Frage:** Mein Regelpensionsalter liegt höchstens fünf Jahre entfernt. Kann das Altersteilzeitgeld bei einem späteren Beginn der Laufzeit für längere Zeit gebühren als bei einem
 früheren Beginn (§ 82 Abs 8 AlVG)?
-**Antwort:** Nein. Im Modell wird die Höchstdauer mit späterem Laufzeitbeginn nie länger (`hoechstdauer_antiton`), und sie beträgt nie weniger als dreieinhalb und nie mehr als
-viereinhalb Jahre (`hoechstdauer_schranken`): Beginn 2026 viereinhalb Jahre, 2027 vier, 2028 dreieinhalb. Für Laufzeiten ab 2029 lässt der Text die Dauer offen und das Modell trifft keine
-Aussage (`some .offen`). -/
+**Antwort:** Soweit das Modell eine Höchstdauer bestimmt, Nein: Sie wird mit späterem Laufzeitbeginn nie länger (`hoechstdauer_antiton`) und beträgt mindestens dreieinhalb und höchstens
+viereinhalb Jahre (`hoechstdauer_schranken`): Beginn 2026 viereinhalb Jahre, 2027 vier, 2028 dreieinhalb. Ab Laufzeit 2029 ist es offen: Der Text nennt dort keine Obergrenze (das Modell
+liefert `some .offen`; wörtlich träfen Z 1 und Z 2 weiter zu, was länger wäre). Das Modell nimmt sonst bei überschneidenden Ziffern die spätere. -/
 theorem frage_hoechstdauer_nie_laenger :
     (∀ (a b : Datum) (n m : Nat), Datum.le a b = true → hoechstdauerHalbjahre true a = some (.halbjahre n) →
       hoechstdauerHalbjahre true b = some (.halbjahre m) → m ≤ n) ∧
@@ -37,14 +37,15 @@ theorem frage_hoechstdauer_nie_laenger :
     hoechstdauerHalbjahre true (d 2028 6 15) = some (.halbjahre 7) ∧ hoechstdauerHalbjahre true (d 2029 6 15) = some .offen :=
   ⟨fun a b n m hab ha hb => hoechstdauer_antiton a b hab n m ha hb, by decide, by decide, by decide, by decide⟩
 
-/-- **Frage:** Bei einer Blockzeitvereinbarung beginnt die Laufzeit am 1. Dezember 2026, der Anspruch auf Altersteilzeitgeld aber erst im März 2027. Ist offen, ob für den
-Lohnausgleich die Neufassung des § 27 gilt (§ 82 Abs 7 Satz 4 und 5 AlVG)?
-**Antwort:** Nein. Im Modell ist dieser Fall nicht offen: Beginnt die Laufzeit nach dem 31. Oktober 2026, ist die Berechnung nach der Neufassung `ja`, und zwar für jeden Anspruchsbeginn
-(`berechnung_blockzeit_ja`). Offen bleibt die Frage nur für Laufzeiten bis 31. Oktober 2026 mit späterem Anspruchsbeginn (Beispiel Laufzeit 1. 10. 2026, Anspruch 1. 11. 2026). Beginnt der Anspruch nicht vor der Laufzeit, liegt er nach Laufzeitbeginn ebenfalls nach dem 31. Oktober 2026; das Modell stützt
-das `ja` auf den Laufzeitbeginn (Satz 4). -/
+/-- **Frage:** Bei einer Blockzeitvereinbarung beginnt die Laufzeit am 1. Dezember 2026, der Anspruch auf Altersteilzeitgeld aber erst im März 2027. Ist offen, ob die Neufassung von § 27 Abs 2
+Z 3 lit a und Abs 5 erster Satz (Lohnausgleich) gilt (§ 82 Abs 7 Satz 4 und 5 AlVG)?
+**Antwort:** Nein, es ist nicht offen: Die Neufassung gilt. Im Modell ist die Berechnung `ja`, wenn die Laufzeit nach dem 31. Oktober 2026 beginnt, für jeden Anspruchsbeginn
+(`berechnung_blockzeit_ja`); offen ist sie nur bei Laufzeit bis 31. Oktober 2026 und Anspruchsbeginn ab 1. November 2026 (`berechnung_blockzeit_offen_nur`, Beispiel Laufzeit 1. 10. 2026,
+Anspruch 1. 11. 2026). Der übrige Lohnausgleich bleibt nach Satz 3 bei der Fassung BGBl. I Nr. 118/2023. -/
 theorem frage_blockzeit_neufassung :
     (∀ l a a' : Datum, neuesRechtBlockzeit l = true → neueBerechnungBlockzeit l a = .ja ∧ neueBerechnungBlockzeit l a = neueBerechnungBlockzeit l a') ∧
-    neueBerechnungBlockzeit (d 2026 12 1) (d 2027 3 1) = .ja ∧ neueBerechnungBlockzeit (d 2026 10 1) (d 2026 11 1) = .offen :=
-  ⟨fun l a a' h => berechnung_blockzeit_ja l a a' h, by decide, by decide⟩
+    neueBerechnungBlockzeit (d 2026 12 1) (d 2027 3 1) = .ja ∧ neueBerechnungBlockzeit (d 2026 10 1) (d 2026 11 1) = .offen ∧
+    (∀ l a : Datum, neueBerechnungBlockzeit l a = .offen → neuesRechtBlockzeit l = false) :=
+  ⟨fun l a a' h => berechnung_blockzeit_ja l a a' h, by decide, by decide, fun l a h => (berechnung_blockzeit_offen_nur l a h).1⟩
 
 end AustrianLawLean.Fragen.AltersteilzeitUebergang
