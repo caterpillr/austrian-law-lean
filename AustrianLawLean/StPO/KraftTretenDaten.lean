@@ -136,7 +136,7 @@ Alle Stellen sind einer Definition oder einem Satz zugeordnet (`@key`). Nicht ge
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 514 StPO (Inkrafttreten und Außerkrafttreten der Novellen als Daten), OGH RS0126611 | `rueckwirkung_beispiele`, `fenster_beispiele`, `fenster46_beispiele`, `abs46_lesarten`, `zahlen`
+-- Modultabelle: § 514 StPO (Inkrafttreten und Außerkrafttreten der Novellen als Daten), OGH RS0126611 | `rueckwirkung_beispiele`, `fenster_beispiele`, `fenster46_beispiele`, `paragraph75Abs5_beispiele`, `zahlen`
 
 namespace AustrianLawLean.StPO.KraftTretenDaten
 
@@ -509,7 +509,7 @@ def abs45 : List Eintrag :=
     ⟨"45", [⟨2020, 24⟩], .inKraft, .folgetagKundmachung⟩
   ]
 
-/-- § 514 Abs 46: Bestimmungen in der Fassung 148/2020: 1. Jänner 2021 ... ... gleichzeitig entfallen § 66 Abs 2 und 4. § 390 Abs 1a und § 393 Abs 4a: ‚mit 31. Dezember 2026 wieder außer Kraft‘ (Lesart: ab diesem Tag, `fenster46`; zur Gegenlesart siehe `abs46_lesarten`).
+/-- § 514 Abs 46: Bestimmungen in der Fassung 148/2020: 1. Jänner 2021 ... ... gleichzeitig entfallen § 66 Abs 2 und 4. § 390 Abs 1a und § 393 Abs 4a: ‚mit 31. Dezember 2026 wieder außer Kraft‘ (eingetragen ist der genannte Tag; ob das Außerkrafttreten mit seinem Beginn oder Ablauf gemeint ist, ist Eingabe in `fenster46`).
     @key p514/abs46/satz1, p514/abs46/satz2 -/
 def abs46 : List Eintrag :=
   [
