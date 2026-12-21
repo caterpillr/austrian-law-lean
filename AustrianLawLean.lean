@@ -2340,6 +2340,7 @@ import AustrianLawLean.StmkVAG.Anzeige
 import AustrianLawLean.StmkWFG.Foerderungswerber
 import AustrianLawLean.StPO.AbbrechungErmittlungsverfahren
 import AustrianLawLean.StPO.AbsehenEinleitung
+import AustrianLawLean.StPO.AbstimmungWahrspruch
 import AustrianLawLean.StPO.Akteneinsicht
 import AustrianLawLean.StPO.AnklageErhebung
 import AustrianLawLean.StPO.AntragEinstellung
@@ -2350,11 +2351,13 @@ import AustrianLawLean.StPO.AugenscheinTatrekonstruktion
 import AustrianLawLean.StPO.AusbleibenZeugenHauptverhandlung
 import AustrianLawLean.StPO.AusfuehrungNichtigkeitsbeschwerde
 import AustrianLawLean.StPO.AusschliessungBefangenheit
+import AustrianLawLean.StPO.AussetzungUrteilSchwurgerichtshof
 import AustrianLawLean.StPO.Bankauskunft
 import AustrianLawLean.StPO.Beendigung
 import AustrianLawLean.StPO.BeginnBeweisverfahrenGeschworene
 import AustrianLawLean.StPO.BeginnHauptverhandlung
 import AustrianLawLean.StPO.BeitragKostenVerteidigung
+import AustrianLawLean.StPO.BeratungGeschworene
 import AustrianLawLean.StPO.BerufungOberlandesgericht
 import AustrianLawLean.StPO.Beschlagnahme
 import AustrianLawLean.StPO.Beschluesse
@@ -2370,6 +2373,7 @@ import AustrianLawLean.StPO.EinspruchAnklageschrift
 import AustrianLawLean.StPO.EinspruchRechtsverletzung
 import AustrianLawLean.StPO.EinstellungFortfuehrung
 import AustrianLawLean.StPO.EntscheidungOgh
+import AustrianLawLean.StPO.EntscheidungOghGeschworene
 import AustrianLawLean.StPO.ErgebnisseEinsichtVerwendung
 import AustrianLawLean.StPO.ErkundigungenVernehmungen
 import AustrianLawLean.StPO.ErmittlungsmassnahmenDefinitionen
@@ -2411,6 +2415,7 @@ import AustrianLawLean.StPO.Rechte
 import AustrianLawLean.StPO.RechtsbelehrungGeschworene
 import AustrianLawLean.StPO.RechtsmittelBerechtigte
 import AustrianLawLean.StPO.Rechtsmittelgerichte
+import AustrianLawLean.StPO.RechtsmittelGeschworenengericht
 import AustrianLawLean.StPO.Rechtsmittelschranken
 import AustrianLawLean.StPO.Rechtsschutzbeauftragter
 import AustrianLawLean.StPO.SachlicheZustaendigkeit
@@ -2428,11 +2433,13 @@ import AustrianLawLean.StPO.Ueberwachung
 import AustrianLawLean.StPO.UeberwachungDurchfuehrungSchadenersatz
 import AustrianLawLean.StPO.UnzustaendigkeitAusdehnung
 import AustrianLawLean.StPO.UrteilVerkuendungAusfertigung
+import AustrianLawLean.StPO.VerbesserungWahrspruch
 import AustrianLawLean.StPO.Verfahrensgrundsaetze
 import AustrianLawLean.StPO.Verfahrensstellen
 import AustrianLawLean.StPO.Verhandlungsgrundsaetze
 import AustrianLawLean.StPO.VerhandlungsleitungOrdnung
 import AustrianLawLean.StPO.VerkehrAussenwelt
+import AustrianLawLean.StPO.VerkuendungAusfertigungGeschworene
 import AustrianLawLean.StPO.VerlesungProtokolle
 import AustrianLawLean.StPO.VernehmungAngeklagterHauptverhandlung
 import AustrianLawLean.StPO.VernehmungBeschuldigter
