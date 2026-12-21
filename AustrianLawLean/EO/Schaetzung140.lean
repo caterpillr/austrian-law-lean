@@ -5,6 +5,7 @@ import AustrianLawLean.ABGB.SachenBeweglichkeit
 import AustrianLawLean.EO.Saeumnis55a
 import AustrianLawLean.EO.Versteigerung133
 import AustrianLawLean.EO.Vollzugsort25b
+import AustrianLawLean.EO.Pfaendung253
 
 /-!
 # Zwangsversteigerung: Schätzung, Bekanntgabe des Schätzwerts, Versteigerungsbedingungen und Zubehör (§§ 140 bis 147 EO)
@@ -192,6 +193,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 140 (28 Treffer; nur die er
 * **Zwei Jahre (`unterbleiben142_grenzen`, `zubehoer142_beispiele`, `folge142_beispiele`):** Stichtag 15. 12. 2024: Entscheidung am 15. 12. 2026 innerhalb, am 16. 12. nicht; Stichtag 29. 2. 2024: bis 28. 2. 2026.
 * **Umfang (`ermitteln143_beispiele`):** Geht eine Last von Rechts wegen über, ist nur der Wert mit der Last zu ermitteln.
 * **Fristen (`erklaerung144_feiertag`, `ergaenzung145_grenzen`, `rechtzeitig146_feiertag`):** Fristende am Feiertag 8. 12. 2026: am 9. 12. `offen` (§ 126 Abs 2 ZPO), ab 10. 12. abgelaufen.
+* **Beschreibung des Zubehörs, nachgezogen mit EO Paket 13 (`schritt140_beispiele`, `schritt140_wie_253`):** § 140 Abs 3 Satz 2 rechnet über `Pfaendung253` (§ 253 `NOR40237113`, § 254 `NOR12038132`, § 257 `NOR40237115`): Ist das Zubehör sicher zu beschreiben, macht der Sachverständige für alle Angaben dieselben Angaben wie im Pfändungsprotokoll und legt es vor; das Gericht merkt nur bereits gepfändetes Zubehör an. Ist die Zubehöreigenschaft offen, werden die Pflichten `offen`. Nicht gerechnet sind § 253 Abs 1 Satz 3 (Pfändungsmarken), Abs 3 (Rechte Dritter) und Abs 4 (Verständigung, Ablichtung): ob sie bei der Beschreibung durch den Sachverständigen ‚sinngemäß‘ passen, lässt der Text offen.
 * **Versteigerungsbedingungen (`festlegung146_taxativ`, `festlegung146_beispiele`):** Bei offenkundigem höherem Erlös in den Fällen der Z 1 bis 3a auch ohne Antrag; Z 4 und 5 nie von Amts wegen und nie ohne Zustimmung.
 
 **Annahmen:**
@@ -201,13 +203,12 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 140 (28 Treffer; nur die er
 
 ## Mutationstest
 
-`tools/mutiere.py` (20. Dezember 2026, `-j 1`): 114 Mutanten, 96 gültig, 91 getötet, 5 überlebt, 18 ungültig (Fehler in einer Definition). Ein Überlebender war echt (`zweiJahre142`: ‚≤‘ statt ‚<‘ bei der Entscheidung am Stichtag); seither prüft `unterbleiben142_grenzen` diesen Tag, Nachlauf `--def zweiJahre142`: 7 Mutanten, 6 gültig, 6 getötet. Die übrigen 4 sind gleichwertig: sie vertauschen symmetrische Argumente (`beide5b` in `gutachten141`, `Wertung.und` in `ergaenzung145` und `festlegungNach146`, `Wertung.oder` in `festlegungNach146`). Nachlauf 21. Dezember 2026 für § 141 Abs 3a Satz 2 (`--def zeugen141 --def vorschuss141`): 12 Mutanten, 10 gültig, 9 getötet, 1 überlebt, 2 ungültig; der Überlebende vertauscht die Argumente von `Vollzugsort25b.zeugenPflicht26` (‚oder‘, gleichwertig). Der Satz ist `zeugen141_beispiele`; `EO.Edikt167` ruft die beiden Funktionen für § 176 Abs 3 Satz 2 auf.
+`tools/mutiere.py` (20. Dezember 2026, `-j 1`): 114 Mutanten, 96 gültig, 91 getötet, 5 überlebt, 18 ungültig (Fehler in einer Definition). Ein Überlebender war echt (`zweiJahre142`: ‚≤‘ statt ‚<‘ bei der Entscheidung am Stichtag); seither prüft `unterbleiben142_grenzen` diesen Tag, Nachlauf `--def zweiJahre142`: 7 Mutanten, 6 gültig, 6 getötet. Die übrigen 4 sind gleichwertig: sie vertauschen symmetrische Argumente (`beide5b` in `gutachten141`, `Wertung.und` in `ergaenzung145` und `festlegungNach146`, `Wertung.oder` in `festlegungNach146`). Nachlauf 21. Dezember 2026 für § 141 Abs 3a Satz 2 (`--def zeugen141 --def vorschuss141`): 12 Mutanten, 10 gültig, 9 getötet, 1 überlebt, 2 ungültig; der Überlebende vertauscht die Argumente von `Vollzugsort25b.zeugenPflicht26` (‚oder‘, gleichwertig). Der Satz ist `zeugen141_beispiele`; `EO.Edikt167` ruft die beiden Funktionen für § 176 Abs 3 Satz 2 auf. Nachlauf mit EO Paket 13 für § 140 Abs 3 Satz 2 (`--def schritt140`, Verzeichnis `~/scratch/mut/eo/Schaetzung140-p13`): 8 Mutanten, 5 gültig, 5 getötet, 0 überlebt, 3 ungültig.
 
 ## Nicht modelliert
 
-Nicht abgebildet sind die Bewertung selbst (Verfahren, Werte und Beträge), die Rechtsmittel gegen den Schätzwert und die Neuschätzung (RS0116953, RS0002300, RS0002826, RS0002836) (die Rechtsmittelbeschränkung des § 239 Abs 1 Z 3 und ihre Grenze nach RS0002693 rechnet `Ausfolgung235.rekursNach239`), die Folge eines nicht erlegten Kostenvorschusses (RS0002844), der Umfang der Haftung des Sachverständigen (RS0127857), der Inhalt der Versteigerungsbedingungen und des Edikts (RS0002793, RS0002851) und die Wirkung der Beschreibung des Zubehörs gegen Dritte (RS0002802, RS0002816) und vom sinngemäßen Verweis in § 141 Abs 3a Satz 2 alles außer den Zeugen (§ 26 Abs 1 Satz 3) und dem Kostenvorschuss (§ 26a Abs 2 Satz 1), etwa die Arbeitskräfte und Kosten (§ 26a Abs 2 Satz 2 und Abs 3); welche weiteren Teile ‚sinngemäß‘ passen, lässt der Text offen.
+Nicht abgebildet sind die Bewertung selbst (Verfahren, Werte und Beträge), die Rechtsmittel gegen den Schätzwert und die Neuschätzung (RS0116953, RS0002300, RS0002826, RS0002836) (die Rechtsmittelbeschränkung des § 239 Abs 1 Z 3 und ihre Grenze nach RS0002693 rechnet `Ausfolgung235.rekursNach239`), die Folge eines nicht erlegten Kostenvorschusses (RS0002844), der Umfang der Haftung des Sachverständigen (RS0127857), der Inhalt der Versteigerungsbedingungen und des Edikts (RS0002793, RS0002851) und die Wirkung der Beschreibung des Zubehörs gegen Dritte (RS0002802, RS0002816) und vom sinngemäßen Verweis in § 141 Abs 3a Satz 2 alles außer den Zeugen (§ 26 Abs 1 Satz 3) und dem Kostenvorschuss (§ 26a Abs 2 Satz 1), etwa die Arbeitskräfte und Kosten (§ 26a Abs 2 Satz 2 und Abs 3); welche weiteren Teile ‚sinngemäß‘ passen, lässt der Text offen. Vom sinngemäßen Verweis in § 140 Abs 3 Satz 2 sind § 253 Abs 1 Satz 3, Abs 3 und Abs 4 nicht gerechnet (nachgezogen mit EO Paket 13, `schritt140`).
 
-* @nicht-modelliert p140/abs3/satz2: Verweis auf die Beschreibung bei der Fahrnisexekution (§§ 253, 254 Abs 2 und 257), die das Projekt noch nicht abbildet.
 * @nicht-modelliert p141/abs1/satz1: Die Schätzung nach dem Liegenschaftsbewertungsgesetz ist eine Bewertung, keine Rechtsfolge; das Gesetz ist nicht abgebildet.
 
 Keine Rechtsauskunft. Siehe README.
@@ -278,6 +279,32 @@ def zubehoer140 (v : ABGB.SachenBeweglichkeit.Verbindung294) (maschineAngemerkt 
     * @key p140/abs3/satz1 -/
 def beschreibung140 (g : Gegenstand97) (aufLiegenschaft : Bool) (zubehoer : Wertung) : Ausgang :=
   if aufLiegenschaft then liegenschaft238 g (folgeWenn zubehoer) else .nichtGeregelt
+
+/-- Ein Schritt der Beschreibung des Liegenschaftszubehörs, auf den § 140 Abs 3 Satz 2 verweist. -/
+inductive Schritt140 where
+  /-- Das Gericht: Anmerkung auf dem vorhandenen Pfändungsprotokoll (§ 257 Abs 1 Satz 1). -/
+  | anmerkung
+  /-- Das Gericht: eine Angabe in dieser Anmerkung (§ 257 Abs 1 Satz 2). -/
+  | angabeAnmerkung (a : Pfaendung253.Angabe257)
+  /-- Der Sachverständige: eine Angabe des Protokolls (§ 253 Abs 1 Satz 2 und Abs 2). -/
+  | angabe (a : Pfaendung253.Angabe253)
+  /-- Der Sachverständige: Vorlage des Protokolls an das Exekutionsgericht (§ 254 Abs 2). -/
+  | vorlage
+  deriving DecidableEq, Repr
+
+/-- **§ 140 Abs 3 Satz 2:** Ist dieser Schritt bei der Beschreibung des Zubehörs zu setzen? Nur wenn das Zubehör nach Satz 1 zu beschreiben ist (`beschreibung140`); dann rechnen die Schritte sinngemäß über `Pfaendung253`: das Gericht merkt bereits gepfändetes Zubehör (Tatsache) auf dem vorhandenen Pfändungsprotokoll an (`Pfaendung253.weg257`, Angaben `Pfaendung253.anmerkung257`), der Sachverständige macht die Angaben des § 253 (`Pfaendung253.pflicht253`) und legt das Protokoll vor (`Pfaendung253.vorlage254`). Ist die Beschreibung `offen`, wird eine Pflicht `offen`; sagt Satz 1 nichts, sagt auch Satz 2 nichts. Nicht gerechnet sind § 253 Abs 1 Satz 3, Abs 3 und Abs 4: ob sie ‚sinngemäß‘ passen, lässt der Text offen.
+    * @key p140/abs3/satz2 -/
+def schritt140 (g : Gegenstand97) (aufLiegenschaft : Bool) (zubehoer : Wertung) (bereitsGepfaendet : Bool) (s : Schritt140) : Ausgang :=
+  let r : Ausgang := match s with
+    | .anmerkung => Pfaendung253.weg257 bereitsGepfaendet .anmerkung
+    | .angabeAnmerkung a => if bereitsGepfaendet then Pfaendung253.anmerkung257 a else .nichtGeregelt
+    | .angabe a => Pfaendung253.pflicht253 a
+    | .vorlage => Pfaendung253.vorlage254 true
+  match beschreibung140 g aufLiegenschaft zubehoer, r with
+  | .besteht, x => x
+  | .offen, .besteht => .offen
+  | .offen, x => x
+  | _, _ => .nichtGeregelt
 
 /-! ## Vornahme der Schätzung (§ 141) -/
 
@@ -650,6 +677,27 @@ theorem beschreibung140_beispiele :
     beschreibung140 .liegenschaft true .nein = .nichtGeregelt ∧ beschreibung140 .liegenschaft false .ja = .nichtGeregelt ∧
     beschreibung140 .baurecht true .ja = .offen ∧
     beschreibung140 .liegenschaft true (zubehoer140 ⟨false, true, false, true, true⟩ false) = .besteht := by decide
+
+/-- **§ 140 Abs 3 Satz 2 (Beispiele):** Zubehör auf der Liegenschaft: der Sachverständige gibt Erlös und Forderung an, die ziffermäßigen Nebengebühren nicht, und legt das Protokoll vor; das Gericht merkt nur bereits gepfändetes Zubehör an, mit Name und Forderung. Zubehöreigenschaft offen: die Pflichten `offen`. Nicht auf der Liegenschaft: nichts. -/
+theorem schritt140_beispiele :
+    schritt140 .liegenschaft true .ja false (.angabe .erloes) = .besteht ∧
+    schritt140 .liegenschaft true .ja false (.angabe .nebengebuehrenZiffermaessig) = .ausgeschlossen ∧
+    schritt140 .liegenschaft true .ja false .vorlage = .besteht ∧
+    schritt140 .liegenschaft true .ja false .anmerkung = .nichtGeregelt ∧
+    schritt140 .liegenschaft true .ja true .anmerkung = .besteht ∧
+    schritt140 .liegenschaft true .ja true (.angabeAnmerkung .name) = .besteht ∧
+    schritt140 .liegenschaft true .ja false (.angabeAnmerkung .name) = .nichtGeregelt ∧
+    schritt140 .liegenschaft true .offen true .anmerkung = .offen ∧
+    schritt140 .liegenschaft true .offen false (.angabe .nebengebuehrenZiffermaessig) = .ausgeschlossen ∧
+    schritt140 .liegenschaft true .offen false .anmerkung = .nichtGeregelt ∧
+    schritt140 .liegenschaft false .ja true .vorlage = .nichtGeregelt ∧
+    schritt140 .liegenschaft true .nein true .vorlage = .nichtGeregelt ∧
+    schritt140 .baurecht true .ja false .vorlage = .offen := by decide
+
+/-- **§ 140 Abs 3 Satz 2 mit § 253 (für alle Angaben):** Ist das Zubehör sicher zu beschreiben, rechnet jede Angabe des Sachverständigen wie das Pfändungsprotokoll nach § 253 (`Pfaendung253.pflicht253`). -/
+theorem schritt140_wie_253 (a : Pfaendung253.Angabe253) :
+    schritt140 .liegenschaft true .ja false (.angabe a) = Pfaendung253.pflicht253 a := by
+  cases a <;> rfl
 
 /-- **§ 141 Abs 2:** Verschiedene Arten von Grundstücken und Beiziehung unerlässlich: besondere Sachverständige; offen `offen`; nicht unerlässlich oder nur eine Art: nicht geregelt. -/
 theorem sachverstaendige141_beispiele :
