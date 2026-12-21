@@ -45,7 +45,7 @@ Abfrage nicht durchgeführt: Das Modul stützt sich auf den Wortlaut.
 
 -/
 
--- Modultabelle: §§ 45 Abs 2 und 3, 50 Abs 1, 51 Abs 1 und 2 OÖ GO (Oberösterreich) | `vorlauf_sieben_tage`, `beschlussfaehig_haelfte`, `beschluss_gleichstand_abgelehnt`
+-- Modultabelle: §§ 45 Abs 2 und 3, 50 Abs 1, 51 Abs 1 und 2 OÖ GO (Oberösterreich) | `vorlauf_sieben_tage`, `beschlussfaehig_genau_haelfte`, `OoeGO.Gemeinderat.beschluss_gleichstand_abgelehnt`
 
 namespace AustrianLawLean.OoeGO.Gemeinderat
 

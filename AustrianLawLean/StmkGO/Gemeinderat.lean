@@ -57,7 +57,7 @@ Abfrage nicht durchgeführt: Das Modul stützt sich auf den Wortlaut.
 
 -/
 
--- Modultabelle: §§ 51 Abs 2 bis 4, 56 Abs 1 bis 3, 57 Abs 1, 5, 6 StmkGO (Steiermark) | `vorlauf_woche`, `beschlussfaehig_aufgerundet`, `beschlussfaehig_istStand`, `beschluss_gleichstand_abgelehnt`
+-- Modultabelle: §§ 51 Abs 2 bis 4, 56 Abs 1 bis 3, 57 Abs 1, 5, 6 StmkGO (Steiermark) | `vorlauf_woche`, `beschlussfaehig_aufgerundet`, `beschlussfaehig_istStand`, `StmkGO.Gemeinderat.beschluss_gleichstand_abgelehnt`
 
 namespace AustrianLawLean.StmkGO.Gemeinderat
 
