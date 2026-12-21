@@ -1,0 +1,21 @@
+{
+  "gesetzesnummer": "10008040",
+  "indizes": [
+    "58/01 Bergrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "MinroG",
+      "gesetzesnummer": "10008040",
+      "art": "§",
+      "nummer": "146",
+      "dokumentnummer": "NOR12091460",
+      "hash": "sha256:017bbaf3570ba1ed8671e4923b2f0cf393de2e5f4b2fbd7a08bd558907e1b23f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Bergwerk241.lean"
+      ]
+    }
+  ]
+}

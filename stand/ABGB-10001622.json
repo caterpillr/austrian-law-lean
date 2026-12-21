@@ -5776,8 +5776,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
-        "AustrianLawLean/KSchG/Ruecktrittsfolgen.lean",
-        "AustrianLawLean/ABGB/Zinsen.lean"
+        "AustrianLawLean/ABGB/Zinsen.lean",
+        "AustrianLawLean/EO/Ansprueche219.lean",
+        "AustrianLawLean/KSchG/Ruecktrittsfolgen.lean"
       ],
       "notiz": "im KSchG-Modul nur als Verweis wörtlich zitiert, nicht modelliert; Abs 2 und 3 modelliert in ABGB/Zinsen.lean"
     },
