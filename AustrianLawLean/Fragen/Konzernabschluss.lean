@@ -1,0 +1,41 @@
+import AustrianLawLean.UGB.KonzernabschlussPflichtAllaussagen
+
+/-!
+# Fragen: Konzernabschluss (Minderheitsschwellen, Größenschwellen, Stufe der Befreiung)
+
+Beispielfragen an die Module `UGB.KonzernabschlussPflicht` und `UGB.KonzernabschlussPflichtAllaussagen` (§§ 244 bis 246 UGB).
+Die Antworten gelten im Modell (siehe Dateikopf der Module); was dem Modell als Wertung oder Tatsache zugrunde liegt, steht im Sachverhalt der Frage. Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.Fragen.Konzernabschluss
+
+open AustrianLawLean.UGB.KonzernabschlussPflicht AustrianLawLean.UGB.KonzernabschlussPflichtAllaussagen in
+/-- **Frage:** Die Tochtergesellschaft hat ein Nennkapital von 100 Millionen Euro. Eine Minderheit hält Anteile im Wert von 1,4 Millionen Euro (1,4 %). Kann sie bei Sitz der Mutter in der EU verlangen, dass ein
+    Teilkonzernabschluss aufgestellt wird (§ 245 Abs 1 Z 1 lit c UGB)? Und wie viel braucht sie, wenn das Nennkapital nur 5 Millionen Euro beträgt?
+    **Antwort:** Ja bei 100 Millionen Euro; bei 5 Millionen Euro braucht sie 500 000 Euro (10 %). Nach dem Wortlaut genügt „10% des Nennkapitals oder den anteiligen Betrag von 1 400 000 Euro“ (Lesart: „oder“ lässt jede der
+    beiden Größen genügen). Ab einem Nennkapital von 14 Millionen Euro entscheidet allein der Betrag, bis dahin allein der Hundertsatz (`schwelle_eu_ab_14_mio`, `schwelle_eu_unter_14_mio`). -/
+theorem frage_minderheit_verlangen :
+    qualifizierteMinderheit .euOderEwr 140000000 10000000000 = true ∧ qualifizierteMinderheit .euOderEwr 50000000 500000000 = true ∧
+    qualifizierteMinderheit .euOderEwr 49999999 500000000 = false := by
+  decide
+
+open AustrianLawLean.UGB.KonzernabschlussPflicht AustrianLawLean.UGB.KonzernabschlussPflichtAllaussagen in
+/-- **Frage:** Ein Mutterunternehmen mit Bilanzsumme 28 Millionen Euro und 55 Millionen Euro Umsatzerlösen bei 100 Arbeitnehmern (an beiden Stichtagen; die Nettozahlen des Konzerns liegen weit darüber) ist nach den
+    Schwellen ab 2024 (30 und 60 Millionen Euro, Anm. 1 und 2 zu § 246 Abs 1 Z 1) befreit, nach denen bis 2023 nicht. Gilt das auch umgekehrt: Wer nach den Schwellen bis 2023 befreit war, ist es auch nach denen ab 2024?
+    **Antwort:** Ja, bei denselben Kennzahlen (`befreit_alt_impl_neu`); das Beispiel zeigt die Gegenrichtung: Nach den Schwellen ab 2024 ist das Mutterunternehmen befreit, nach denen bis 2023 nicht
+    (`befreit_neu_nicht_impl_alt`). Welcher Schwellensatz für ein Geschäftsjahr gilt, sagt das Modell nicht; das wählt der Aufrufer. -/
+theorem frage_schwellen_alt_neu :
+    befreitNachKennzahlen bruttoAb2024 nettoAb2024 ⟨2800000000, 5500000000, 100⟩ ⟨2800000000, 5500000000, 100⟩ ⟨9000000000, 9000000000, 999⟩ ⟨9000000000, 9000000000, 999⟩ = true ∧
+    befreitNachKennzahlen bruttoBis2023 nettoBis2023 ⟨2800000000, 5500000000, 100⟩ ⟨2800000000, 5500000000, 100⟩ ⟨9000000000, 9000000000, 999⟩ ⟨9000000000, 9000000000, 999⟩ = false := by
+  decide
+
+open AustrianLawLean.UGB.KonzernabschlussPflicht AustrianLawLean.UGB.KonzernabschlussPflichtAllaussagen in
+/-- **Frage:** Ein Mutterunternehmen war von der Pflicht zum Konzernabschluss befreit. Im Geschäftsjahr 2025 überschreitet es die Größenmerkmale, im Jahr 2026 liegt es wieder darunter. Ist es 2026
+    noch befreit (§ 246 Abs 2 UGB)?
+    **Antwort:** Ja (nach dem Modell von Abs 2 mit RS0125598). Die Rechtsfolgen treten erst ein, wenn die Merkmale an den Abschlussstichtagen von zwei aufeinanderfolgenden Geschäftsjahren zutreffen
+    (oder nicht zutreffen); ein einzelnes abweichendes Jahr ändert den Stand nie (`wirksam_einzelnes_abweichendes_jahr`). -/
+theorem frage_ausreisserjahr :
+    wirksamBefreit true true false = true ∧ wirksamBefreit (wirksamBefreit true true false) false true = true := by
+  decide
+
+end AustrianLawLean.Fragen.Konzernabschluss
