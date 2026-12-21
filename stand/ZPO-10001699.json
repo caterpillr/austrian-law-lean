@@ -1173,6 +1173,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
+        "AustrianLawLean/EO/Pfaendung294.lean",
         "AustrianLawLean/ZPO/Zustellungsbevollmaechtigter.lean"
       ]
     },
@@ -3357,6 +3358,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
+        "AustrianLawLean/EO/Drittschuldner292f.lean",
+        "AustrianLawLean/EO/Einmalig291d.lean",
+        "AustrianLawLean/EO/Zusammenrechnung292.lean",
         "AustrianLawLean/ZPO/Beweisregeln266.lean"
       ]
     },

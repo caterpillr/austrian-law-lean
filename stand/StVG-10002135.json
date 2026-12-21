@@ -75,9 +75,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/StVG/Arbeitsverguetung.lean",
+        "AustrianLawLean/EO/Einmalig291d.lean",
+        "AustrianLawLean/Faelle/Strafvollzug.lean",
         "AustrianLawLean/Fragen/Strafvollzug.lean",
-        "AustrianLawLean/Faelle/Strafvollzug.lean"
+        "AustrianLawLean/StVG/Arbeitsverguetung.lean"
       ],
       "notiz": "Hausgeld und Rücklage; Abs 1 und 3 zitiert"
     },
@@ -233,6 +234,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/EO/Einmalig291d.lean",
         "AustrianLawLean/StVG/BedingteEntlassung.lean"
       ],
       "notiz": "Entlassungshilfe; nur Abs 3 (Zuschuss bei geringen Beträgen) zitiert"
@@ -289,6 +291,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/EO/Einmalig291d.lean",
         "AustrianLawLean/StVG/BedingteEntlassung.lean"
       ],
       "notiz": "Entlassung; nur Abs 3 (Zuschuss für Strafen über drei Monate) zitiert"
