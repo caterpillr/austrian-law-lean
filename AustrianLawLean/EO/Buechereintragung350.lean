@@ -97,6 +97,8 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 350 (42 T
 
 Ohne gültigen Mutanten des Werkzeugs: `erforderlichNach350`, `unmittelbar350`, `konformat350`; neun Handmutanten, alle getötet.
 
+Sätze, die kein Werkzeug-Mutant bricht: `rechtsgrund350_wie_433` bricht der Handmutant `erforderlichNach350` mit ‚besteht‘ beim Rechtsgrund; `konformat350_beispiele` brechen zwei Handmutanten von `konformat350` (beide Linien wenden § 528 Abs 2 Z 2 ZPO an, keine wendet ihn an) (Kopien unter `~/scratch/eo/tmp-fix19/`). `gegenleistung350_nachweis` betrifft nur `Bewilligung7.zugUmZug8` und `Einstellung39.sicht7`, keine Definition dieses Moduls; kein Mutant dieses Moduls kann den Satz brechen.
+
 ## Nicht modelliert
 
 * @nicht-modelliert p350/abs6/satz2: Die Stelle ist nur die Anmerkung des RIS, dass Abs 7 aufgehoben ist; sie enthält keine Regel.

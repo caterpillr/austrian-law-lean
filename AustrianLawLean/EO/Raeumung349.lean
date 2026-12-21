@@ -97,6 +97,8 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 349 (81 T
 
 Ohne gültigen Mutanten des Werkzeugs: `personNach349`, `veranlassung349`; drei Handmutanten, alle getötet.
 
+Sätze, die kein Werkzeug-Mutant bricht, brechen Handmutanten (Kopien unter `~/scratch/eo/tmp-fix19/`): `titel349_beispiele` (`titel349` mit nie bestimmtem Gegenstand), `vollzug349_ohne_mittel` (`vollzug349` trotz fehlender Bereitstellung mit der Pflicht). Gleichwertig ist `titel349` mit einem anderen dritten Argument von `Bewilligung7.bestimmt7`, das nur im Fall des § 308a Abs 5 gelesen wird.
+
 ## Nicht modelliert
 
 * Alle Stellen des § 349 sind zugeordnet; es gibt keine `@nicht-modelliert`-Stelle.

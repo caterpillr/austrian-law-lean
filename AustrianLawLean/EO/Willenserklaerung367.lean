@@ -1,4 +1,5 @@
 import AustrianLawLean.EO.Antraege50
+import AustrianLawLean.EO.Buechereintragung350
 import AustrianLawLean.EO.Haft360
 
 /-!
@@ -8,7 +9,7 @@ Ab wann eine nach dem Titel geschuldete Willenserklärung als abgegeben gilt, wi
 
 Fassung: RIS, geltende Fassung vom 21. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 367 (`NOR40234174`), § 368 (`NOR40237134`), § 369 (`NOR40234176`).
 
-Zitierte Normen außerhalb der Fassung: EO § 5c Abs 2 (`NOR40233500`, in `Zustaendigkeit5b`, über `Zustaendigkeit5b.Exekution5`), § 8 Abs 1 (`NOR40233495`, in `Bewilligung7`, über `Bewilligung7.zugUmZug8`), § 54 Abs 2 Z 3 (`NOR40237074`, in `Antraege50`, über `Antraege50.angabenZ3_54`), § 74 (`NOR40234045`, in `Kosten74`), § 354 (`NOR40233873`, in `Handlung353`) und § 355 (`NOR40234171`, in `Unterlassung355`); GBG (Gesetzesnummer 10001941) § 33 Abs 1 lit d (`NOR40173191`).
+Zitierte Normen außerhalb der Fassung: EO § 5c Abs 2 (`NOR40233500`, in `Zustaendigkeit5b`, über `Zustaendigkeit5b.Exekution5`), § 8 Abs 1 (`NOR40233495`, in `Bewilligung7`, über `Bewilligung7.zugUmZug8`), § 350 Abs 1 (`NOR40233869`, in `Buechereintragung350`, über `Buechereintragung350.durchEintragung350`), § 54 Abs 2 Z 3 (`NOR40237074`, in `Antraege50`, über `Antraege50.angabenZ3_54`), § 74 (`NOR40234045`, in `Kosten74`), § 354 (`NOR40233873`, in `Handlung353`) und § 355 (`NOR40234171`, in `Unterlassung355`); GBG (Gesetzesnummer 10001941) § 33 Abs 1 lit d (`NOR40173191`).
 
 Zitate:
 * **§ 367 EO:**
@@ -62,7 +63,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 367 (43 T
 
 **Rechtsprechung:** OGH RS0004552, 5Ob39/25h, 2025-11-20: »Erklärungen der verpflichteten Partei gelten nach § 367 EO mit Eintritt der Vollstreckbarkeit als abgegeben und zwar nicht nur der betreibenden Partei gegenüber, sondern auch anderen (zum Beispiel dem Vermieter oder Hausverwalter) gegenüber, ohne dass eine besondere Exekutionsbewilligung notwendig ist.«
 
-**Modell:** Der Wortlaut stellt beim Urteil auf die Rechtskraft ab, ebenso OGH RS0012239 und RS0011645; OGH RS0004552 nennt die Vollstreckbarkeit. Die Rechtssätze sind also nicht einheitlich: `eintritt367` rechnet den Wortlaut und RS0004552, `abgegeben367` gibt zwischen beiden Tagen offen (`abgegeben367_beispiele`).
+**Modell:** Der Wortlaut stellt beim Urteil auf die Rechtskraft ab, ebenso OGH RS0012239 und RS0011645; OGH RS0004552 nennt die Vollstreckbarkeit. Die Rechtssätze sind also nicht einheitlich: `eintritt367` rechnet beide Linien, `abgegebenNach367` gibt zwischen den beiden Tagen nach dem Wortlaut das Ergebnis der Rechtskraft und nach der Rechtsprechung offen (`abgegeben367_beispiele`, `abgegeben367_zwischen_den_tagen`).
 
 ### Wörtliche Anführung im Titel
 **Art:** Einschränkung
@@ -80,7 +81,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 367 (43 T
 
 **Rechtsprechung:** OGH RS0004526, 5Ob139/17b, 2017-12-21: »Eine durch Exekutionstitel festgelegte Erklärung, in die Eigentumsübertragung an einer Liegenschaft einzuwilligen, stellt nicht bloß die Abgabe einer Willenserklärung im Sinn des § 367 EO dar, bei welcher eine Exekutionsführung weder zulässig noch erforderlich wäre, vielmehr ist ein derartiger Exekutionstitel grundsätzlich gem § 350 EO, also jedenfalls wahlweise - durch Exekution vollstreckbar.«
 
-**Modell:** Der Wortlaut sagt nicht, ob daneben Exekution geführt werden kann. `weg367` gibt nach der Rechtsprechung bei Liegenschaftseigentum die Wahl zwischen § 350 und dem Grundbuchsgesuch, schließt § 354 aus (OGH RS0011645) und bei einer bloßen Willenserklärung auch § 350 (`weg367_beispiele`).
+**Modell:** Der Wortlaut sagt nicht, ob daneben Exekution geführt werden kann. `weg367` gibt nach der Rechtsprechung bei Liegenschaftseigentum die Wahl zwischen § 350 und dem Grundbuchsgesuch, schließt § 354 aus (OGH RS0011645) und bei einer bloßen Willenserklärung auch § 350 (`weg367_beispiele`). Für andere bücherliche Rechte (Pfandrecht, Dienstbarkeit, Löschung) nennt RS0004526 keine Ausnahme; § 350 Abs 1 erfasst sie, und OGH RS0004572 (in `Buechereintragung350`) lässt Exekution nach § 350 und Einverleibung allgemein zu: beide Wege stehen auch dort offen (`weg367_wie_350`).
 
 ### Kein Anspruch aus § 368
 **Art:** Ergänzung
@@ -118,7 +119,8 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 367 (43 T
 ## Befunde
 
 * **§ 367 Abs 2 gegen § 8 Abs 1 (`gegenleistung367_wie_8`):** Für alle Titel, Tage und Wertungen schließen beide Bestimmungen bei fehlendem Beweis der erbrachten Gegenleistung gleich aus; bei einer anderen Exekution hindert der fehlende Nachweis nach dem Wortlaut nicht (`gegenleistung367_gegen_andere`).
-* **§ 367 Abs 1 (`abgegeben367_beispiele`):** Zwischen Rechtskraft und Vollstreckbarkeit eines Urteils hängt die Wirkung davon ab, welchem Rechtssatz man folgt.
+* **§ 367 Abs 1 (`abgegeben367_beispiele`):** Zwischen Rechtskraft und Vollstreckbarkeit eines Urteils hängt die Wirkung davon ab, welchem Rechtssatz man folgt; für alle solchen Tage gibt die Rechtsprechung offen (`abgegeben367_zwischen_den_tagen`).
+* **§ 367 gegen § 350 (`weg367_wie_350`):** Betrifft die Erklärung ein bücherliches Recht (Eigentum oder ein anderes), steht die Exekution nach § 350 für jeden Anspruch offen, den § 350 Abs 1 nennt.
 * **§ 369 Abs 2 (`bezeichnung369_beispiele`):** Wer für die Kosten Exekution auf das unbewegliche Vermögen will, muss Vermögen und Mittel in jeder Lesart schon im ersten Antrag bezeichnen.
 
 **Annahmen:**
@@ -130,9 +132,9 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 367 (43 T
 
 ## Mutationstest
 
-`tools/mutiere.py` mit `-j 1`, zweiter voller Lauf: 34 Mutanten, 26 gültig, 21 getötet, 5 überlebt, 8 ungültig. Erster Lauf: 19 getötet, 7 überlebt; zwei Mutanten zum Merkmal ‚Recht‘ sind seither durch neue Glieder in `bezeichnung369_beispiele` getötet. Die fünf Überlebenden sind gleichwertig: vertauschte Argumente von `Zustaendigkeit5b.beide5b` (`abgegeben367`, `einschlussBeide369`, `bezeichnung369`) und `Wertung.oder` (`abgegebenNach367`), die symmetrisch sind; in `bezeichnung369` das verneinte Merkmal ‚Recht‘ in der Lesart der eigenen Pflicht, die es nicht liest.
+`tools/mutiere.py` mit `-j 2`, voller Lauf: 38 Mutanten, 30 gültig, 24 getötet, 6 überlebt, 8 ungültig. Die sechs Überlebenden sind gleichwertig: vertauschte Argumente von `Zustaendigkeit5b.beide5b` (`abgegebenNach367`, `abgegeben367`, `einschlussBeide369`, `bezeichnung369`) und `Wertung.oder` (`abgegebenNach367`), die symmetrisch sind; in `bezeichnung369` das verneinte Merkmal ‚Recht‘ in der Lesart der eigenen Pflicht, die es nicht liest.
 
-14 Handmutanten (Kopien unter `~/scratch/eo/tmp-B19/`) für `eintritt367`, `wirkung368` und `klage368` (kein gültiger Werkzeug-Mutant) sowie `abgegeben367` und `einschlussBeide369` (kein Killer), alle getötet; sie brechen auch `wirkung368_sichten` und `klage368_beispiele`, die kein Werkzeug-Mutant bricht.
+14 Handmutanten (Kopien unter `~/scratch/eo/tmp-B19/`) für `eintritt367`, `wirkung368` und `klage368` (kein gültiger Werkzeug-Mutant) sowie `abgegeben367` und `einschlussBeide369` (kein Killer), alle getötet; sie brechen auch `wirkung368_sichten` und `klage368_beispiele`, die kein Werkzeug-Mutant bricht. Nach der Aufteilung in zwei Linien und drei Inhalte sieben weitere (Kopien unter `~/scratch/eo/tmp-fix19/`) für `eintritt367` (drei), `abgegebenNach367` (nur eine Linie) und `weg367` (drei: anderes bücherliches Recht wie eine bloße Erklärung behandelt), alle getötet.
 
 ## Nicht modelliert
 
@@ -142,7 +144,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 367 (43 T
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 367, 368, 369 EO, OGH RS0004552, RS0123582, RS0004526, RS0004748, RS0004778 | `gegenleistung367_wie_8`, `abgegeben367_beispiele`, `weg367_beispiele`, `klage368_beispiele`, `bezeichnung369_beispiele`
+-- Modultabelle: §§ 367, 368, 369 EO, OGH RS0004552, RS0123582, RS0004526, RS0004748, RS0004778 | `gegenleistung367_wie_8`, `abgegeben367_zwischen_den_tagen`, `weg367_wie_350`, `klage368_beispiele`, `bezeichnung369_beispiele`
 
 namespace AustrianLawLean.EO.Willenserklaerung367
 
@@ -165,13 +167,28 @@ inductive Titel367 where
   | anderer (berechtigtAb : Option KalenderTag)
   deriving DecidableEq, Repr
 
-/-- **§ 367 Abs 1 (Zeitpunkt, je Sicht):** An welchem Tag tritt die Wirkung nach Abs 1 ein (none: noch nicht)? Bei einem Urteil nach dem **Wortlaut** mit der Rechtskraft (ebenso OGH RS0012239 und RS0011645), nach OGH RS0004552 (Sicht **Rechtsprechung**) ‚mit Eintritt der Vollstreckbarkeit‘. Bei einem anderen Titel, sobald er zum Antrag auf Exekutionsbewilligung berechtigt.
+/-- Womit die Wirkung bei einem Urteil eintritt (§ 367 Abs 1); die Rechtssätze sind nicht einheitlich. -/
+inductive Linie367 where
+  /-- Mit der Rechtskraft (Wortlaut; ebenso OGH RS0012239 und RS0011645). -/
+  | rechtskraft
+  /-- Mit der Vollstreckbarkeit (OGH RS0004552). -/
+  | vollstreckbarkeit
+  deriving DecidableEq, Repr
+
+/-- **§ 367 Abs 1 (Zeitpunkt, je Linie):** An welchem Tag tritt die Wirkung nach Abs 1 ein (none: noch nicht)? Bei einem Urteil mit der Rechtskraft (Wortlaut, OGH RS0012239 und RS0011645) oder ‚mit Eintritt der Vollstreckbarkeit‘ (OGH RS0004552). Bei einem anderen Titel, sobald er zum Antrag auf Exekutionsbewilligung berechtigt.
     * @key p367/abs1 -/
-def eintritt367 (s : Sicht5b) (t : Titel367) : Option KalenderTag :=
-  match t, s with
-  | .urteil r _, .wortlaut => r
-  | .urteil _ v, .rechtsprechung => v
+def eintritt367 (l : Linie367) (t : Titel367) : Option KalenderTag :=
+  match t, l with
+  | .urteil r _, .rechtskraft => r
+  | .urteil _ v, .vollstreckbarkeit => v
   | .anderer b, _ => b
+
+/-- **§ 367 Abs 1 (je Linie):** Ist die Wirkung an diesem Tag eingetreten? Ab dem Tag nach `eintritt367`: ‚besteht‘; vorher sagt Abs 1 nichts.
+    * @key p367/abs1 -/
+def wirkung367 (l : Linie367) (t : Titel367) (tag : KalenderTag) : Ausgang :=
+  match eintritt367 l t with
+  | none => .nichtGeregelt
+  | some e => if e.val.toTag ≤ tag.val.toTag then .besteht else .nichtGeregelt
 
 /-- Die Gegenleistung, von der die Verpflichtung zur Erklärung abhängt: **eine** Einordnung (§ 367 Abs 2). -/
 inductive Gegenleistung367 where
@@ -194,23 +211,31 @@ def bewirkt367 (g : Gegenleistung367) (tag : KalenderTag) : Wertung :=
   | .sichergestellt => .nein
   | .bewirkt am bewiesen => Wertung.und (Wertung.ofBool (decide (am.val.toTag ≤ tag.val.toTag))) bewiesen
 
-/-- **§ 367 (je Sicht):** Gilt die Willenserklärung an diesem Tag als abgegeben? Ab dem Eintritt nach Abs 1 (`eintritt367`): ‚besteht‘; vorher sagt Abs 1 nichts (die Erklärung kann freiwillig abgegeben werden). Ist die Gegenleistung nicht bewirkt (`bewirkt367`), tritt die Wirkung nicht ein: ‚ausgeschlossen‘. Nach der **Rechtsprechung** muss die Erklärung im Titel wörtlich angeführt sein (Wertung; OGH RS0123582): sonst ‚ausgeschlossen‘. Der **Wortlaut** nennt nur den ‚Inhalt des Exekutionstitels‘.
+/-- **§ 367 (je Sicht):** Gilt die Willenserklärung an diesem Tag als abgegeben? Ab dem Eintritt nach Abs 1 (`wirkung367`): ‚besteht‘, nach dem **Wortlaut** mit der Rechtskraft; die **Rechtsprechung** nennt teils die Rechtskraft, teils die Vollstreckbarkeit, zwischen beiden Tagen ‚offen‘; vorher sagt Abs 1 nichts (die Erklärung kann freiwillig abgegeben werden). Ist die Gegenleistung nicht bewirkt (`bewirkt367`), tritt die Wirkung nicht ein: ‚ausgeschlossen‘. Nach der **Rechtsprechung** muss die Erklärung im Titel wörtlich angeführt sein (Wertung; OGH RS0123582): sonst ‚ausgeschlossen‘. Der **Wortlaut** nennt nur den ‚Inhalt des Exekutionstitels‘.
     * @key p367/abs1
     * @key p367/abs2 -/
 def abgegebenNach367 (s : Sicht5b) (t : Titel367) (woertlichAngefuehrt : Wertung) (g : Gegenleistung367) (tag : KalenderTag) : Ausgang :=
-  let wirkung : Ausgang := match eintritt367 s t with
-    | none => .nichtGeregelt
-    | some e => if e.val.toTag ≤ tag.val.toTag then .besteht else .nichtGeregelt
   let ohneGegenleistung := Wertung.nicht (bewirkt367 g tag)
   match s with
-  | .wortlaut => ausschlussUeber44 ohneGegenleistung wirkung
-  | .rechtsprechung => ausschlussUeber44 (Wertung.oder ohneGegenleistung (Wertung.nicht woertlichAngefuehrt)) wirkung
+  | .wortlaut => ausschlussUeber44 ohneGegenleistung (wirkung367 .rechtskraft t tag)
+  | .rechtsprechung => ausschlussUeber44 (Wertung.oder ohneGegenleistung (Wertung.nicht woertlichAngefuehrt))
+      (beide5b (wirkung367 .rechtskraft t tag) (wirkung367 .vollstreckbarkeit t tag))
 
 /-- **§ 367 (beide Sichten):** gleich, dann dieser Ausgang; sonst ‚offen‘.
     * @key p367/abs1
     * @key p367/abs2 -/
 def abgegeben367 (t : Titel367) (woertlichAngefuehrt : Wertung) (g : Gegenleistung367) (tag : KalenderTag) : Ausgang :=
   beide5b (abgegebenNach367 .wortlaut t woertlichAngefuehrt g tag) (abgegebenNach367 .rechtsprechung t woertlichAngefuehrt g tag)
+
+/-- Was die geschuldete Erklärung betrifft: **eine** Einordnung. -/
+inductive Inhalt367 where
+  /-- Eine bloße Willenserklärung ohne bücherliches Recht (etwa die Zustimmung zu einem Vertrag). -/
+  | blosseErklaerung
+  /-- Die Einwilligung in die Übertragung des Eigentums an einer Liegenschaft. -/
+  | liegenschaftseigentum
+  /-- Die Einwilligung in die Einräumung, Übertragung, Beschränkung oder Aufhebung eines anderen bücherlichen Rechtes (Pfandrecht, Dienstbarkeit, Löschung). -/
+  | anderesBuecherlichesRecht
+  deriving DecidableEq, Repr
 
 /-- Wie der Gläubiger aus dem Titel weiter vorgehen will. -/
 inductive Weg367 where
@@ -222,16 +247,16 @@ inductive Weg367 where
   | exekution354
   deriving DecidableEq, Repr
 
-/-- **§ 367 Abs 1 (weiteres Vorgehen, je Sicht):** Steht der Weg offen, wenn die Erklärung als abgegeben gilt (Ausgang)? Der **Wortlaut** sagt dazu nichts. Nach der **Rechtsprechung** besteht bei der Einwilligung in eine Eigentumsübertragung an einer Liegenschaft die Wahl zwischen § 350 und dem Grundbuchsgesuch (OGH RS0011645, RS0004526); die Erzwingung der Unterschrift nach § 354 ist unzulässig (OGH RS0011645). Bei einer bloßen Willenserklärung ist eine Exekution ‚weder zulässig noch erforderlich‘ (OGH RS0004526). Gilt die Erklärung nicht als abgegeben, sagen diese Rechtssätze nichts.
+/-- **§ 367 Abs 1 (weiteres Vorgehen, je Sicht):** Steht der Weg offen, wenn die Erklärung als abgegeben gilt (Ausgang)? Der **Wortlaut** des § 367 sagt dazu nichts. Nach der **Rechtsprechung** besteht bei der Einwilligung in eine Eigentumsübertragung an einer Liegenschaft die Wahl zwischen § 350 und dem Grundbuchsgesuch (OGH RS0011645, RS0004526); die Erzwingung der Unterschrift nach § 354 ist unzulässig (OGH RS0011645). Dasselbe gilt für andere bücherliche Rechte: § 350 Abs 1 erfasst jede Einräumung, Übertragung, Beschränkung und Aufhebung, und nach OGH RS0004572 sind aus rechtskräftigen Urteilen Exekution nach § 350 und Einverleibung möglich; dass die Unterschrift auch hier nicht nach § 354 zu erzwingen ist, folgt aus dem Grund des RS0011645 (das Urteil ersetzt sie), der Rechtssatz selbst betrifft einen Kaufvertrag. Nur bei einer bloßen Willenserklärung ist eine Exekution ‚weder zulässig noch erforderlich‘ (OGH RS0004526). Gilt die Erklärung nicht als abgegeben, sagen diese Rechtssätze nichts.
     * @key p367/abs1 -/
-def weg367 (s : Sicht5b) (abgegeben : Ausgang) (liegenschaftseigentum : Bool) (w : Weg367) : Ausgang :=
+def weg367 (s : Sicht5b) (abgegeben : Ausgang) (inhalt : Inhalt367) (w : Weg367) : Ausgang :=
   match s with
   | .wortlaut => .nichtGeregelt
   | .rechtsprechung =>
     unter18 (alsWertung18 abgegeben) (match w with
       | .exekution354 => .ausgeschlossen
-      | .exekution350 => if liegenschaftseigentum then .besteht else .ausgeschlossen
-      | .grundbuchsgesuch => if liegenschaftseigentum then .besteht else .nichtGeregelt)
+      | .exekution350 => if inhalt = .blosseErklaerung then .ausgeschlossen else .besteht
+      | .grundbuchsgesuch => if inhalt = .blosseErklaerung then .nichtGeregelt else .besteht)
 
 /-! ## Interesse und Schadenersatz (§ 368) -/
 
@@ -328,17 +353,29 @@ def bezeichnung369 (ersterAntrag : Bool) (kostenantrag : Antrag19) (mitVerwalter
 /-- Ein Urteil, rechtskräftig am 8. 12. 2026, vollstreckbar am 22. 12. 2026 (Muster für Beispiele). -/
 def musterUrteil367 : Titel367 := .urteil (some (kt 2026 12 8)) (some (kt 2026 12 22))
 
-/-- **§ 367 Abs 1 (Beispiele, Sichten):** Das Urteil wird am 8. 12. rechtskräftig und am 22. 12. vollstreckbar: Nach dem Wortlaut gilt die Erklärung am 8. 12. als abgegeben, am 7. 12. noch nicht; nach OGH RS0004552 erst am 22. 12.; dazwischen offen. Ein Vergleich wirkt, sobald er zum Exekutionsantrag berechtigt. Ist die Erklärung im Titel nicht wörtlich angeführt, schließt die Rechtsprechung aus. -/
+/-- **§ 367 Abs 1 (Beispiele, Sichten):** Das Urteil wird am 8. 12. rechtskräftig und am 22. 12. vollstreckbar: Nach dem Wortlaut gilt die Erklärung am 8. 12. als abgegeben, am 7. 12. noch nicht; nach OGH RS0004552 erst am 22. 12.; in der Sicht der Rechtsprechung ist es dazwischen offen, am 7. 12. noch nicht geregelt. Wird ein Urteil vor der Rechtskraft vollstreckbar, ist es dazwischen ebenso offen. Ein Vergleich wirkt, sobald er zum Exekutionsantrag berechtigt. Ist die Erklärung im Titel nicht wörtlich angeführt, schließt die Rechtsprechung aus. -/
 theorem abgegeben367_beispiele :
     abgegebenNach367 .wortlaut musterUrteil367 .ja .keine (kt 2026 12 8) = .besteht ∧
     abgegebenNach367 .wortlaut musterUrteil367 .ja .keine (kt 2026 12 7) = .nichtGeregelt ∧
-    abgegebenNach367 .rechtsprechung musterUrteil367 .ja .keine (kt 2026 12 21) = .nichtGeregelt ∧
+    abgegebenNach367 .rechtsprechung musterUrteil367 .ja .keine (kt 2026 12 7) = .nichtGeregelt ∧
+    abgegebenNach367 .rechtsprechung musterUrteil367 .ja .keine (kt 2026 12 8) = .offen ∧
+    abgegebenNach367 .rechtsprechung musterUrteil367 .ja .keine (kt 2026 12 21) = .offen ∧
+    abgegebenNach367 .rechtsprechung musterUrteil367 .ja .keine (kt 2026 12 22) = .besteht ∧
+    abgegebenNach367 .wortlaut (.urteil none (some (kt 2026 12 8))) .ja .keine (kt 2026 12 8) = .nichtGeregelt ∧
+    abgegebenNach367 .rechtsprechung (.urteil none (some (kt 2026 12 8))) .ja .keine (kt 2026 12 8) = .offen ∧
     abgegeben367 musterUrteil367 .ja .keine (kt 2026 12 21) = .offen ∧ abgegeben367 musterUrteil367 .ja .keine (kt 2026 12 22) = .besteht ∧
     abgegeben367 (.anderer (some (kt 2026 12 8))) .ja .keine (kt 2026 12 8) = .besteht ∧
     abgegeben367 (.anderer none) .ja .keine (kt 2026 12 8) = .nichtGeregelt ∧
     abgegebenNach367 .wortlaut musterUrteil367 .nein .keine (kt 2026 12 22) = .besteht ∧
     abgegebenNach367 .rechtsprechung musterUrteil367 .nein .keine (kt 2026 12 22) = .ausgeschlossen ∧
     abgegeben367 musterUrteil367 .nein .keine (kt 2026 12 22) = .offen := by decide
+
+/-- **§ 367 Abs 1 (für alle Urteile und Tage):** Ist das Urteil an einem Tag rechtskräftig, aber noch nicht vollstreckbar, gibt die Sicht der Rechtsprechung offen und der Wortlaut die Abgabe, wenn keine Gegenleistung aussteht und die Erklärung wörtlich angeführt ist. -/
+theorem abgegeben367_zwischen_den_tagen (r v tag : KalenderTag) (h1 : r.val.toTag ≤ tag.val.toTag) (h2 : tag.val.toTag < v.val.toTag) :
+    abgegebenNach367 .rechtsprechung (.urteil (some r) (some v)) .ja .keine tag = .offen ∧
+    abgegebenNach367 .wortlaut (.urteil (some r) (some v)) .ja .keine tag = .besteht := by
+  have h3 : ¬ v.val.toTag ≤ tag.val.toTag := by omega
+  simp [abgegebenNach367, wirkung367, eintritt367, h1, h3, bewirkt367, beide5b, Wertung.nicht, Wertung.oder, ausschlussUeber44]
 
 /-- **§ 367 Abs 2 (Beispiele):** Ohne Bewirkung, bei bloßer Sicherstellung oder nur behaupteter Bewirkung tritt die Wirkung nicht ein; bewirkt am 23. 12.: am 22. 12. noch nicht, am 23. 12. schon; ist der Beweis offen, offen. -/
 theorem gegenleistung367_beispiele :
@@ -353,17 +390,14 @@ theorem gegenleistung367_beispiele :
 theorem gegenleistung367_wie_8 (t : Titel367) (x y b : Wertung) (am tag : KalenderTag) (h : am.val.toTag ≤ tag.val.toTag) :
     abgegebenNach367 .wortlaut t x (.bewirkt am b) tag = .ausgeschlossen ↔
       Bewilligung7.zugUmZug8 .wortlaut .willenserklaerung367 y b = .ausgeschlossen := by
-  have hw : (match eintritt367 .wortlaut t with
-    | none => Ausgang.nichtGeregelt
-    | some e => if e.val.toTag ≤ tag.val.toTag then .besteht else .nichtGeregelt) ≠ .ausgeschlossen := by
+  have hw : wirkung367 .rechtskraft t tag ≠ .ausgeschlossen := by
+    unfold wirkung367
     split
     · simp
     · split <;> simp
   revert hw
   simp only [abgegebenNach367, bewirkt367, h, decide_true, Wertung.ofBool]
-  generalize (match eintritt367 .wortlaut t with
-    | none => Ausgang.nichtGeregelt
-    | some e => if e.val.toTag ≤ tag.val.toTag then .besteht else .nichtGeregelt) = w
+  generalize wirkung367 .rechtskraft t tag = w
   intro hw
   cases b <;> cases w <;> first | exact absurd rfl hw | (cases y <;> decide)
 
@@ -372,14 +406,22 @@ theorem gegenleistung367_gegen_andere :
     Bewilligung7.zugUmZug8 .wortlaut .andere .ja .nein = .nichtGeregelt ∧
     abgegebenNach367 .wortlaut musterUrteil367 .ja .nichtBewirkt (kt 2026 12 22) = .ausgeschlossen := by decide
 
-/-- **§ 367 Abs 1 (Wege, Sichten):** Gilt die Einwilligung in die Eigentumsübertragung als abgegeben, kann der Gläubiger nach der Rechtsprechung zwischen § 350 und dem Grundbuchsgesuch wählen, die Unterschrift aber nicht nach § 354 erzwingen; bei einer bloßen Willenserklärung ist auch § 350 ausgeschlossen. Der Wortlaut sagt dazu nichts. -/
+/-- **§ 367 Abs 1 (Wege, Sichten):** Gilt die Einwilligung in die Eigentumsübertragung als abgegeben, kann der Gläubiger nach der Rechtsprechung zwischen § 350 und dem Grundbuchsgesuch wählen, die Unterschrift aber nicht nach § 354 erzwingen; bei einem anderen bücherlichen Recht stehen beide Wege ebenso offen, bei einer bloßen Willenserklärung ist auch § 350 ausgeschlossen. Der Wortlaut sagt dazu nichts. -/
 theorem weg367_beispiele :
-    weg367 .rechtsprechung .besteht true .exekution350 = .besteht ∧ weg367 .rechtsprechung .besteht true .grundbuchsgesuch = .besteht ∧
-    weg367 .rechtsprechung .besteht true .exekution354 = .ausgeschlossen ∧
-    weg367 .rechtsprechung .besteht false .exekution350 = .ausgeschlossen ∧
-    weg367 .rechtsprechung .besteht false .grundbuchsgesuch = .nichtGeregelt ∧
-    weg367 .rechtsprechung .nichtGeregelt true .exekution350 = .nichtGeregelt ∧
-    weg367 .wortlaut .besteht true .exekution354 = .nichtGeregelt := by decide
+    weg367 .rechtsprechung .besteht .liegenschaftseigentum .exekution350 = .besteht ∧ weg367 .rechtsprechung .besteht .liegenschaftseigentum .grundbuchsgesuch = .besteht ∧
+    weg367 .rechtsprechung .besteht .liegenschaftseigentum .exekution354 = .ausgeschlossen ∧
+    weg367 .rechtsprechung .besteht .anderesBuecherlichesRecht .exekution350 = .besteht ∧
+    weg367 .rechtsprechung .besteht .anderesBuecherlichesRecht .grundbuchsgesuch = .besteht ∧
+    weg367 .rechtsprechung .besteht .anderesBuecherlichesRecht .exekution354 = .ausgeschlossen ∧
+    weg367 .rechtsprechung .besteht .blosseErklaerung .exekution350 = .ausgeschlossen ∧
+    weg367 .rechtsprechung .besteht .blosseErklaerung .grundbuchsgesuch = .nichtGeregelt ∧
+    weg367 .rechtsprechung .nichtGeregelt .liegenschaftseigentum .exekution350 = .nichtGeregelt ∧
+    weg367 .wortlaut .besteht .liegenschaftseigentum .exekution354 = .nichtGeregelt := by decide
+
+/-- **§ 367 Abs 1 gegen § 350 Abs 1 (für jeden Anspruch, den § 350 Abs 1 nennt):** Gilt die Einwilligung als abgegeben und betrifft sie ein bücherliches Recht, gibt § 367 in der Sicht der Rechtsprechung für die Exekution nach § 350 dasselbe Ergebnis wie § 350 Abs 1 selbst. -/
+theorem weg367_wie_350 (i : Inhalt367) (a : Buechereintragung350.Anspruch350) (hi : i ≠ .blosseErklaerung) (ha : a ≠ .anderes) :
+    weg367 .rechtsprechung .besteht i .exekution350 = Buechereintragung350.durchEintragung350 a := by
+  cases i <;> cases a <;> first | exact absurd rfl hi | exact absurd rfl ha | decide
 
 /-- **§ 368 Abs 1 (Sichten):** Ein bestehender Anspruch wird nicht berührt; dass keiner begründet wird, sagt erst die Rechtsprechung. -/
 theorem wirkung368_sichten :

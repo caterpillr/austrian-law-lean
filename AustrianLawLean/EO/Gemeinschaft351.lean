@@ -124,6 +124,8 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 351 (37 T
 
 Ohne gültigen Mutanten des Werkzeugs: `bindung351`, `unverkaeuflich352`; drei Handmutanten, alle getötet.
 
+Sätze, die kein Werkzeug-Mutant bricht, brechen Handmutanten (Kopien unter `~/scratch/eo/tmp-fix19/`): `unanfechtbar351_eingeschraenkt` (endgültige Teilung nur nach dem Wortlaut anfechtbar), `kosten351_nie_74` (`kosten351` ohne `nichtAnzuwenden74`), `rolle352_gleich` (nur die Rolle des Gläubigers oder nur die offene des Verpflichteten gelesen, zwei Mutanten).
+
 ## Nicht modelliert
 
 * Alle Stellen der §§ 351, 352 und 352c sind zugeordnet; es gibt keine `@nicht-modelliert`-Stelle.
