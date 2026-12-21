@@ -1,3 +1,5 @@
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
+
 /-!
 # Gemeinderat: gemeinsame Grundbegriffe für Sitzung und Beschluss (sieben Gemeindeordnungen)
 
@@ -12,8 +14,9 @@ Brüche werden als Kreuzmultiplikation geprüft (kein Bruch, keine Rundung). „
 `2 * mitglieder ≤ 3 * anwesend`. Die Aufrundung einer Teilzahl (Steiermark, § 56 Abs 3) ist dieselbe Schwelle, siehe
 `mindestensZweiDrittel_iff_aufgerundet`.
 
-Ergebnis einer Abstimmung: `angenommen`, `abgelehnt` oder `offen`. `offen` heißt: der Text entscheidet den Fall nicht
-allein, etwa wenn eine Dringlichkeit oder eine Einvernehmen-Frage erst festgestellt werden müsste.
+Ergebnis einer Abstimmung: `angenommen`, `abgelehnt` oder `offen`. `offen` kommt in zwei Fällen vor: bei einer unmöglichen Eingabe
+(mehr Zustimmungen als Anwesende), die das Modell nicht entscheidet, und im Burgenland bei einem Gleichstand, dessen Bescheid-Eigenschaft
+eine offene Wertung ist. Dringlichkeit und Einvernehmen sind `Wertung`en in den Vorlauf-Funktionen der Module, nicht hier.
 
 Die Lesart „einfache Mehrheit“ ist hier „mehr als die Hälfte der anwesenden Mitglieder stimmt zu“. Das ist die Lesart,
 die die Texte selbst bestätigen, wo sie den Gleichstand regeln: Stimmenthaltung oder Nein zählen gegen den Antrag, und
@@ -95,5 +98,8 @@ example : (2 * 10 + 2) / 3 = 7 := by decide
 
 /-- Die Zahl der Vorlauf-Stunden: eine Woche sind 168 Stunden, ein Tag 24 Stunden. -/
 example : vorlaufReicht 168 168 = true ∧ vorlaufReicht 167 168 = false := by decide
+
+instance : AustrianLawLean.Grundlagen.WertungSchnittstelle.Verfeinerbar Ergebnis :=
+  AustrianLawLean.Grundlagen.WertungSchnittstelle.Verfeinerbar.flach Ergebnis.offen
 
 end AustrianLawLean.GemeindeOrdnung.Beschluss

@@ -49,7 +49,9 @@ Abfrage nicht durchgeführt: Das Modul stützt sich auf den Wortlaut.
   nach Abs 1 und die Aufhebung der Beschlüsse innerhalb von sechs Monaten).
 * § 30 Abs 3 Z 2 (nachweisliche Zustellung auf Verlangen) und die Berechnung der Rechtzeitigkeit nach § 27 Abs 1.
 * § 31 Abs 3 (neuerliche Sitzung bei fehlender Beschlussfähigkeit): sie wird nicht als eigene Schwelle modelliert.
-* § 33 (Öffentlichkeit) und § 35 Abs 2 bis 5 (Abstimmung durch Stimmzettel, Verbot bei behördlichen Entscheidungen).
+* § 33 (Öffentlichkeit) und § 35 Abs 2 (Abstimmung durch Stimmzettel auf Verlangen).
+* § 31 Abs 1 Satz 2 (unbesetzte Mandate und Mandate von Mitgliedern, die mehr als drei Monate ferngeblieben sind, bleiben bei der erforderlichen Zahl außer Betracht): `mitglieder` ist als bereinigte Zahl Eingabe des Aufrufers.
+* § 30 Abs 5 bis 8 (Tagesordnung, Aufnahme von Gegenständen, Dringlichkeitsanträge, Änderung der Tagesordnung): nicht modelliert; Abs 7 betrifft die Anträge zur dringlichen Behandlung des Sonderfalls in § 31 Abs 2.
 
 -/
 
@@ -76,7 +78,7 @@ def beschlussfaehigSonderfall (anwesend mitglieder : Nat) (ordnungsgemaess : Boo
 /-- § 30 Abs 1: ein Viertel der Mitglieder verlangt die Einberufung. -/
 def verlangenReicht (verlangende mitglieder : Nat) : Bool := mindestensEinTeil 4 verlangende mitglieder
 
-/-- § 35 Abs 1 (offene Abstimmung; bei Stimmzetteln gilt nach § 35 Abs 2 Satz 2 Gleichstand als abgelehnt, das ist hier
+/-- § 35 Abs 1 (offene Abstimmung; bei Stimmzetteln gilt nach § 35 Abs 2 Gleichstand als abgelehnt, das ist hier
 nicht modelliert): `ja` zählt die Zustimmungen ohne den Vorsitz, `vorsitzJa` ist die Stimme des Vorsitzes, und `anwesend`
 zählt alle Anwesenden einschließlich des Vorsitzes. Die Vorsitzende oder der Vorsitzende stimmt zuletzt; bei
 Stimmengleichheit gilt die Meinung, für die sie oder er gestimmt hat. Enthaltung zählt als Nein. Eine unmögliche Eingabe
@@ -143,5 +145,8 @@ theorem gleichstand_ohne_vorsitz_abgelehnt (ja anwesend : Nat) (h : 2 * ja = anw
   have hn : ¬ (2 * ja > anwesend) := by omega
   have hm : ¬ (anwesend < ja) := by omega
   simp [mehrAlsHaelfte, hn, hm]
+
+/-- Grenze des Verlangens (1/4 der Mitglieder): bei 8 Mitgliedern reichen 2, 1 nicht. -/
+example : verlangenReicht 2 8 = true ∧ verlangenReicht 1 8 = false := by decide
 
 end AustrianLawLean.SbgGO.Gemeinderat

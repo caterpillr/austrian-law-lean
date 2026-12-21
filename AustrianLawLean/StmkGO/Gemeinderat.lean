@@ -32,9 +32,9 @@ Abfrage nicht durchgeführt: Das Modul stützt sich auf den Wortlaut.
 
 ## Befunde
 
-* **Zwei Drittel, aufgerundet (`beschlussfaehig_aufgerundet`).** Bei zehn Mitgliedern braucht es sieben, nicht sechs.
+* **Zwei Drittel, aufgerundet (`beschlussfaehig_aufgerundet_beispiel`; Allsatz `Beschluss.mindestensZweiDrittel_iff_aufgerundet`).** Bei zehn Mitgliedern braucht es sieben, nicht sechs.
   Die Aufrundung ist dieselbe Schwelle wie die Kreuzmultiplikation; das beweist `mindestensZweiDrittel_iff_aufgerundet`.
-* **Die Mitgliederzahl ist der Ist-Stand (`beschlussfaehig_istStand`).** Nicht die volle Zahl des § 15 Abs 1, sondern
+* **Die Mitgliederzahl ist der Ist-Stand (`beschlussfaehig_istStand_beispiel`).** Im Modell ist der Ist-Stand eine Eingabe; das Beispiel zeigt nur die Zahlen. Nicht die volle Zahl des § 15 Abs 1, sondern
   die am Tag der Sitzung tatsächlich angehörenden Mitglieder zählen.
 * **Dringlichkeit in 48 Stunden braucht einen Beschluss des Vorstandes (`vorlauf`).** Ohne ihn gilt eine Woche; zwischen
   48 Stunden und einer Woche ist die Frage offen.
@@ -42,10 +42,10 @@ Abfrage nicht durchgeführt: Das Modul stützt sich auf den Wortlaut.
 
 ## Nicht modelliert
 
-* § 51 Abs 3 Satz 3 bis 6 (Form der Zustellung, Zustellgesetz, Heilung bei Erscheinen oder Abwesenheitsmitteilung). Die
+* § 51 Abs 3 Satz 2 bis 5 (Form der Zustellung, Zustellgesetz, Heilung bei Erscheinen oder Abwesenheitsmitteilung); das `nein` von `vorlauf` gilt daher nur ohne Heilung. Die
   Heilung ist nicht modelliert, weil sie zusätzliche Tatsachen braucht.
 * § 51 Abs 4 Satz 2: die Frist „binnen drei Wochen“ ist nicht als Fristende gerechnet, nur als Text.
-* § 51 Abs 2: der Sitzungsplan, seine Genehmigung und die Abweichung davon (Satz 4 und 5).
+* § 51 Abs 2: der Sitzungsplan, seine Genehmigung und die Abweichung davon (letzte Sätze).
 * § 56 Abs 2 Satz 3 (Hinweis auf die zweite Einberufung) und Abs 4 (Beschlüsse nur über Tagesordnungspunkte).
 * § 57 Abs 2 bis 4 (Art der Abstimmung, geheime Abstimmung bei Bescheiden).
 * § 57 Abs 7 („Der Bürgermeister stimmt nur dann mit, wenn er Mitglied des Gemeinderates ist“): wer zu den „anwesenden
@@ -59,7 +59,7 @@ Abfrage nicht durchgeführt: Das Modul stützt sich auf den Wortlaut.
 
 -/
 
--- Modultabelle: §§ 51 Abs 2 bis 4, 56 Abs 1 bis 3, 57 Abs 1, 5, 6 StmkGO (Steiermark) | `vorlauf_woche`, `beschlussfaehig_aufgerundet`, `beschlussfaehig_istStand`, `StmkGO.Gemeinderat.beschluss_gleichstand_abgelehnt`
+-- Modultabelle: §§ 51 Abs 2 bis 4, 56 Abs 1 bis 3, 57 Abs 1, 5, 6 StmkGO (Steiermark) | `vorlauf_woche`, `beschlussfaehig_aufgerundet_beispiel`, `beschlussfaehig_istStand_beispiel`, `StmkGO.Gemeinderat.beschluss_gleichstand_abgelehnt`
 
 namespace AustrianLawLean.StmkGO.Gemeinderat
 
@@ -88,7 +88,9 @@ def beschluss (ja anwesend : Nat) : Ergebnis := einfacheMehrheit ja anwesend
 
 /-! ## Vorlauf -/
 
-/-- Beispiel: eine Woche reicht; 48 Stunden allein nur mit Beschluss des Vorstandes. -/
+/-- Lesart: „eine Woche vor dem Tag des Sitzungstermins“ ist als 168 Stunden gezählt; der Text zählt nach Tagen, so dass eine Zustellung
+mit weniger als 168 Stunden Abstand am Tag davor nach dem Wortlaut noch rechtzeitig sein kann (das Modell sagt dann `offen` oder `nein`,
+entscheidet also die Tagesfrage nicht). Beispiel: eine Woche reicht; 48 Stunden allein nur mit Beschluss des Vorstandes. -/
 example : vorlauf 168 = .ja ∧ vorlauf 48 = .offen ∧ vorlauf 47 = .nein := by decide
 
 /-- Grenze der Woche: 167 Stunden sind nicht mehr die Regel; bei 168 ist der Vorlauf ausreichend. -/
@@ -97,7 +99,7 @@ theorem vorlauf_woche : vorlauf 168 = .ja ∧ vorlauf 167 = .offen := by decide
 /-! ## Beschlussfähigkeit -/
 
 /-- Aufrundung: bei zehn Mitgliedern sind sieben nötig; sechs reichen nicht (2/3 von 10 sind 6,67, also 7). -/
-theorem beschlussfaehig_aufgerundet : beschlussfaehig 7 10 true = true ∧ beschlussfaehig 6 10 true = false := by decide
+theorem beschlussfaehig_aufgerundet_beispiel : beschlussfaehig 7 10 true = true ∧ beschlussfaehig 6 10 true = false := by decide
 
 /-- Bei sieben Mitgliedern reichen fünf (2/3 von 7 sind 4,67, also 5). Die Teilzahl ist nicht abgerundet. -/
 example : beschlussfaehig 5 7 true = true ∧ beschlussfaehig 4 7 true = false := by decide
@@ -106,7 +108,7 @@ example : beschlussfaehig 5 7 true = true ∧ beschlussfaehig 4 7 true = false :
 example : beschlussfaehig 10 10 false = false := by decide
 
 /-- Der Ist-Stand zählt: wenn ein Mitglied ausgeschieden ist, sinkt die Zahl der benötigten Anwesenden. -/
-theorem beschlussfaehig_istStand : beschlussfaehig 6 9 true = true ∧ beschlussfaehig 6 10 true = false := by decide
+theorem beschlussfaehig_istStand_beispiel : beschlussfaehig 6 9 true = true ∧ beschlussfaehig 6 10 true = false := by decide
 
 /-- Zweite Sitzung: die Hälfte reicht, bei zehn Mitgliedern also fünf. -/
 example : beschlussfaehigZweiteSitzung 5 10 = true ∧ beschlussfaehigZweiteSitzung 4 10 = false := by decide
@@ -128,5 +130,8 @@ example : beschluss 6 10 = .angenommen ∧ beschluss 5 10 = .abgelehnt := by dec
 theorem beschluss_gleichstand_abgelehnt (n : Nat) : beschluss n (2 * n) = .abgelehnt := by
   unfold beschluss
   exact einfacheMehrheit_gleichstand n
+
+/-- Grenze des Verlangens (1/3 der Mitglieder): bei 9 Mitgliedern reichen 3, 2 nicht. -/
+example : verlangenReicht 3 9 = true ∧ verlangenReicht 2 9 = false := by decide
 
 end AustrianLawLean.StmkGO.Gemeinderat

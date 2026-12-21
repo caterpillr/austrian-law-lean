@@ -47,7 +47,7 @@ in dieser Sitzung abgefragt worden.
 * § 37 Abs 3 und 5 (Befangenheit, Beschlussunfähigkeit wegen Befangenheit; § 40): die Zahl der nicht befangenen Mitglieder
   ist als Eingabe nicht modelliert.
 * § 39 Abs 3 (Verstoß gegen Abs 1 und 2 führt zur Anwendung des § 35 Abs 4).
-* Die Frist „innerhalb von drei Wochen“ und „innerhalb einer Woche“ bei Verlangen wird in Tagen gezählt, nicht als
+* Die Frist „innerhalb von drei Wochen“ bei Verlangen wird nicht gerechnet, nicht als
   Fristende; das Modell rechnet kein Fristende aus.
 
 -/
@@ -85,7 +85,7 @@ def beschluss (ja anwesend : Nat) : Ergebnis := einfacheMehrheit ja anwesend
 
 /-! ## Vorlauf -/
 
-/-- Beispiel: eine Woche Vorlauf reicht; einen Tag weniger ist nicht mehr die Regel. -/
+/-- Beispiel: eine Woche Vorlauf reicht; mit 167 Stunden (eine Stunde weniger) ist es nicht mehr sicher die Regel. -/
 example : vorlauf 168 = .ja ∧ vorlauf 167 = .offen := by decide
 
 /-- Grenzen der Dringlichkeit: 24 Stunden sind noch offen (mit Dringlichkeit), 23 Stunden nicht mehr. -/
@@ -95,7 +95,7 @@ theorem vorlauf_grenze_dringlich : vorlauf 24 = .offen ∧ vorlauf 23 = .nein :=
 theorem vorlauf_ab_woche (stunden : Nat) (h : 168 ≤ stunden) : vorlauf stunden = .ja := by
   simp [vorlauf, h]
 
-/-- Grenze der Woche: 168 Stunden sind `ja`, 167 nicht mehr (Zahlenbeispiel; Allsatz: `vorlauf_ab_woche`). -/
+/-- Lesart: „eine Woche“ ist als 168 Stunden gezählt; ob Wochenende oder Feiertag am Stichtag etwas verschieben, regelt der Text nicht (nicht gerechnet). Grenze der Woche: 168 Stunden sind `ja`, 167 nicht mehr (Zahlenbeispiel; Allsatz: `vorlauf_ab_woche`). -/
 theorem vorlauf_woche : vorlauf 168 = .ja ∧ vorlauf 167 ≠ .ja := by decide
 
 /-! ## Beschlussfähigkeit -/
@@ -151,5 +151,8 @@ theorem beschluss_ohne_mehrheit (ja anwesend : Nat) (h : 2 * ja ≤ anwesend) :
   have : ¬ (2 * ja > anwesend) := by omega
   have hm : ¬ (anwesend < ja) := by omega
   simp [this, hm]
+
+/-- Grenze des Verlangens (1/4 der Mitglieder): bei 8 Mitgliedern reichen 2, 1 nicht. -/
+example : viertelErreicht 2 8 = true ∧ viertelErreicht 1 8 = false := by decide
 
 end AustrianLawLean.KtnAGO.Gemeinderat

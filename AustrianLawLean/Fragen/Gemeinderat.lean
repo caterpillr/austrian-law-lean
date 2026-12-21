@@ -70,8 +70,7 @@ theorem frage_bgld_sieben_tage :
     AustrianLawLean.BgldGO.Gemeinderat.vorlauf 7 false = .nein := by
   decide
 
-/-- **Frage:** Im Burgenland geht es um einen Bescheid. Fünf von zehn Anwesenden stimmen dafür, die Bürgermeisterin stimmt
-ebenfalls dafür. Ist der Antrag beschlossen?
+/-- **Frage:** Im Burgenland geht es um einen Bescheid. Fünf von zehn Anwesenden, einschließlich der Bürgermeisterin, stimmen dafür. Ist der Antrag beschlossen?
 **Antwort:** Ja, bei Stimmengleichheit in einer Bescheid-Angelegenheit gilt als beschlossen, wofür der Vorsitz gestimmt hat
 (§ 42 Abs 1 BgldGO). -/
 theorem frage_bgld_bescheid_vorsitz :

@@ -41,7 +41,7 @@ Abfrage nicht durchgeführt: Das Modul stützt sich auf den Wortlaut.
 ## Nicht modelliert
 
 * § 36 Abs 1, Abs 3a (elektronische Einberufung), Abs 4 (Hinterlegung bei nicht möglicher Zustellung) und die Zustellung an
-  Haushaltsangehörige (Abs 3 Satz 3). Die Heilung bei Abwesenheit ist nicht modelliert.
+  Haushaltsangehörige (Abs 3). § 36 Abs 2 (Verlangen der Aufsichtsbehörde, Schriftform), § 41 Abs 2 Satz 2 (Pflicht zur Einberufung auf Verlangen eines Viertels) und § 42 Abs 1 Satz 3 bis 5 (Form der Abstimmung) sind nicht modelliert.
 * Die Frist „16 Tage“ wird nicht als Fristende gerechnet (Kalendertage oder Werktage, § 32 AVG ist nicht geprüft).
 * § 41 Abs 1 Satz 3 (unbesetzte Mandate ohne Ersatzmitglied) ist eine Eingabe: die Zahl der Mitglieder ist die der besetzten
   Mandate, das Modell rechnet sie nicht selbst aus.
@@ -70,7 +70,7 @@ def vorlauf (tage : Nat) (erschienenRechtzeitig : Bool) : Wertung :=
 def beschlussfaehig (anwesend mitglieder : Nat) (alleEingeladen : Bool) : Bool :=
   alleEingeladen && mindestensZweiDrittel anwesend mitglieder
 
-/-- § 41 Abs 2: zweite Sitzung nach Beschlussunfähigkeit (Abs 2 Satz 1 knüpft an „in diesem Falle“ an), beschlussfähig mit
+/-- § 41 Abs 2: zweite Sitzung nach Beschlussunfähigkeit (Abs 2 knüpft mit „in diesem Falle“ daran an), beschlussfähig mit
 mindestens der Hälfte der Mitglieder. Dass die erste Sitzung ordnungsgemäß einberufen und beschlussunfähig war, ist Eingabe
 des Aufrufers, nicht geprüft. -/
 def beschlussfaehigZweiteSitzung (anwesend mitglieder : Nat) : Bool := mindestensHaelfte anwesend mitglieder
@@ -138,7 +138,22 @@ theorem beschluss_gleichstand_bescheid (n : Nat) (hn : 1 ≤ n) :
   have h2 : ¬ (n = 0) := by omega
   simp [mehrAlsHaelfte_gleichstand_abgelehnt, h0, h1, h2]
 
+/-- Monotonie von `beschluss` in der Wertung `bescheid` (Schnittstelle `Grundlagen.WertungSchnittstelle`): wer die Bescheid-Frage
+entscheidet, verfeinert das Ergebnis. -/
+theorem beschluss_monoton (ja anwesend : Nat) (v : Bool) :
+    AustrianLawLean.Grundlagen.WertungSchnittstelle.Monoton (fun w : Wertung => beschluss ja anwesend w v) := by
+  intro w w' h
+  simp only [AustrianLawLean.Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert,
+    Wertung.Verfeinert] at *
+  unfold beschluss
+  by_cases c1 : anwesend < ja <;> by_cases c2 : ja = 0 <;> by_cases c3 : mehrAlsHaelfte ja anwesend = true <;>
+    by_cases c4 : 2 * ja < anwesend <;>
+    cases w <;> cases w' <;> cases v <;> simp_all
+
 /-- Ist die Bescheid-Frage offen, bleibt auch ein Gleichstand offen. -/
 example : beschluss 5 10 .offen true = .offen := by decide
+
+/-- Grenze des Verlangens (1/4 der Mitglieder): bei 8 Mitgliedern reichen 2, 1 nicht. -/
+example : verlangenReicht 2 8 = true ∧ verlangenReicht 1 8 = false := by decide
 
 end AustrianLawLean.BgldGO.Gemeinderat

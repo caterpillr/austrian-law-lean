@@ -38,7 +38,8 @@ Abfrage nicht durchgeführt: Das Modul stützt sich auf den Wortlaut.
 
 * § 45 Abs 1 (Sitzungsplan für sechs Monate): ob eine Sitzung im Sitzungsplan steht, ändert nach Abs 3 Satz 2 nur die Form der
   Verständigung, nicht die Länge der Frist; das Modell prüft die Form nicht.
-* § 45 Abs 2 Satz 1 und 2: die Monatsfrist für die Sitzung und die Aufsichtsbehörde mit Vertreter (Abs 2a) sind nicht gerechnet.
+* § 45 Abs 2 (Wochenfrist zur Einberufung, Monatsfrist für die Sitzung nach dem Verlangen) und die Aufsichtsbehörde mit Vertreter (Abs 2a) sind nicht gerechnet.
+* § 51 Abs 2 (Vorsitz stimmt zuletzt, Zusätze) und § 51 Abs 5: nicht modelliert.
 * § 45 Abs 3 Satz 2 (nachweisbare Zustellung, wenn die Sitzung nicht im Sitzungsplan steht) und Abs 4 (Kundmachung an der Amtstafel mit
   Hinweis auf § 54 Abs 6; sie hat eine eigene Frist, die nicht gerechnet ist).
 * § 47 (Anwesenheitspflicht und Ersatzmitglieder) und § 50 Abs 2 (Auflösung bei Beschlussunfähigkeit).
@@ -99,5 +100,8 @@ example : beschluss 6 10 = .angenommen ∧ beschluss 5 10 = .abgelehnt := by dec
 theorem beschluss_gleichstand_abgelehnt (n : Nat) : beschluss n (2 * n) = .abgelehnt := by
   unfold beschluss
   exact einfacheMehrheit_gleichstand n
+
+/-- Grenze des Verlangens (1/4 der Mitglieder): bei 8 Mitgliedern reichen 2, 1 nicht. -/
+example : verlangenReicht 2 8 = true ∧ verlangenReicht 1 8 = false := by decide
 
 end AustrianLawLean.OoeGO.Gemeinderat

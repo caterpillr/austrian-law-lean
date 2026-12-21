@@ -104,4 +104,7 @@ theorem beschluss_gleichstand_abgelehnt (n : Nat) : beschluss n (2 * n) = .abgel
   unfold beschluss
   exact einfacheMehrheit_gleichstand n
 
+/-- Grenze des Verlangens (1/3 der Mitglieder): bei 9 Mitgliedern reichen 3, 2 nicht. -/
+example : verlangenReicht 3 9 = true ∧ verlangenReicht 2 9 = false := by decide
+
 end AustrianLawLean.TirGO.Gemeinderat
