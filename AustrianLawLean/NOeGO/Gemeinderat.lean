@@ -28,7 +28,8 @@ Die Bestimmungen (Dokumentnummern `LNO…`):
 
 ## Rechtsprechung
 
-Abfrage nicht durchgeführt: Das Modul stützt sich auf den Wortlaut.
+Abgefragt am 21. Dezember 2026 über die RIS-Webseite: Index „Gemeindeordnung Niederösterreich“ (VwGH) mit „Gemeinderat Sitzung“: 0 Treffer; mit „Gemeinderatssitzung“: drei Treffer. VwGH 17. 12. 1996, 94/01/0797, VwGH 30. 5. 2000, 96/05/0188 und VwGH 3. 7. 2002, 2002/08/0063 betreffen Pflichtverletzung, Vorsitz und Referat bzw. Erwerbstätigkeit, keine der in §§ 45, 48, 51 modellierten Fragen (Einberufungsfrist, Beschlussfähigkeit, Mehrheit). Länderübergreifend (VfGH) fand sich nichts zu Einberufung oder Beschlussfähigkeit, das diese Bestimmung betrifft (Treffer: Wahlanfechtungen und Halteverbotsverordnung Innsbruck).
+Keine Entscheidung zur Verschiebung der Fünf-Tage-Frist oder zur Heilung (§ 45 Abs 3) gefunden.
 
 ## Befunde
 

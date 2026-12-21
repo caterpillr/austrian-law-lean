@@ -25,7 +25,7 @@ Die Bestimmungen (Dokumentnummern `LBG…`):
 
 ## Rechtsprechung
 
-Abfrage nicht durchgeführt: Das Modul stützt sich auf den Wortlaut.
+Abgefragt am 21. Dezember 2026 über die RIS-Webseite: Norm „GdO Bgld 2003 §41“ (VwGH): 0 Treffer; Index „Gemeindeordnung Burgenland“ mit „Gemeinderat Sitzung“: zwei Treffer, beide VwGH 20. 11. 2018. Gelesen ist der Rechtssatz zu Ra 2016/16/0042 (ECLI:AT:VWGH:2018:RA2016160042.L02): er betrifft die rechtzeitige Bekanntgabe und Bestimmtheit der Tagesordnung (§ 38), also eine hier nicht modellierte Bestimmung. Ra 2017/16/0019 (gleicher Tag) ist nur in der Trefferliste gesehen, nicht gelesen. Zu §§ 36, 41, 42 (Einberufung, Beschlussfähigkeit, Stimmengleichheit) gefunden: nichts. Länderübergreifend (VfGH) fand sich nichts zu Einberufung oder Beschlussfähigkeit, das diese Bestimmung betrifft (Treffer: Wahlanfechtungen und Halteverbotsverordnung Innsbruck).
 
 ## Befunde
 

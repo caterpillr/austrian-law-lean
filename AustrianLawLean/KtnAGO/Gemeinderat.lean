@@ -24,8 +24,8 @@ Quelle: RIS, Kärntner Allgemeine Gemeindeordnung - K-AGO, LGBl. Nr. 66/1998, Ge
 
 ## Rechtsprechung
 
-Abfrage nicht durchgeführt: Dieses Modul stützt sich auf den Wortlaut. Keine Entscheidung zu § 37 Abs 2 oder § 39 ist
-in dieser Sitzung abgefragt worden.
+Abgefragt am 21. Dezember 2026 über die RIS-Webseite: Norm „AGO Krnt 1998 §37“ (VwGH): 0 Treffer; Suchworte „Allgemeine Gemeindeordnung beschlußfähig zwei Drittel“: drei Treffer zu Jagd- und Anliegerbeitragsrecht, nicht einschlägig; Index „Gemeindeordnung Kärnten“ mit „Gemeinderat Sitzung Einberufung“: ein Treffer (VwGH 19. 9. 2023, Wahlanfechtung, Art 141 B-VG), nicht einschlägig. Länderübergreifend (VfGH) fand sich nichts zu Einberufung oder Beschlussfähigkeit, das diese Bestimmung betrifft (Treffer: Wahlanfechtungen und Halteverbotsverordnung Innsbruck).
+Keine Entscheidung zu §§ 35, 37, 39 K-AGO gefunden; das ist kein Beleg, dass es keine gibt (die Norm-Abfrage lieferte wegen der RIS-Schreibweise keine Treffer).
 
 ## Befunde
 

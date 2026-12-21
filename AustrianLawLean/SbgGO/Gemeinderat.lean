@@ -28,7 +28,8 @@ Die Bestimmungen (Dokumentnummern `LSB…`):
 
 ## Rechtsprechung
 
-Abfrage nicht durchgeführt: Das Modul stützt sich auf den Wortlaut.
+Abgefragt am 21. Dezember 2026 über die RIS-Webseite: Index „Gemeindeordnung Salzburg“ (VwGH) mit „Gemeinderatssitzung“: 0 Treffer; mit „Gemeindevertretung Sitzung“: ein Treffer, VwGH 16. 6. 2003, 2000/02/0206 (Arbeitslosenversicherung, Vizebürgermeister), nicht einschlägig. Länderübergreifend (VfGH) fand sich nichts zu Einberufung oder Beschlussfähigkeit, das diese Bestimmung betrifft (Treffer: Wahlanfechtungen und Halteverbotsverordnung Innsbruck).
+Keine Entscheidung zu §§ 30, 31, 35 Sbg. GdO 2019 gefunden; Normabfragen für „GdO Slbg 2019“ und die Vorgängerin 1994 sind nicht gelaufen.
 
 ## Befunde
 

@@ -24,7 +24,8 @@ Die Bestimmungen (Dokumentnummern `LOO…`):
 
 ## Rechtsprechung
 
-Abfrage nicht durchgeführt: Das Modul stützt sich auf den Wortlaut.
+Abgefragt am 21. Dezember 2026 über die RIS-Webseite: Index „Gemeindeordnung Oberösterreich“ (VwGH) mit „Gemeinderatssitzung“: ein Treffer, VwGH 15. 7. 2003, 2002/05/0460 (Bescheidentwurf als Grundlage der Beratung); er betrifft weder Einladungsfrist noch Beschlussfähigkeit noch Mehrheit. Länderübergreifend (VfGH) fand sich nichts zu Einberufung oder Beschlussfähigkeit, das diese Bestimmung betrifft (Treffer: Wahlanfechtungen und Halteverbotsverordnung Innsbruck).
+Keine Entscheidung zu §§ 45, 50, 51 Oö. GO gefunden; die Norm-Abfrage ist nicht gelaufen.
 
 ## Befunde
 
