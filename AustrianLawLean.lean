@@ -2343,11 +2343,13 @@ import AustrianLawLean.StPO.AnzeigeBekanntmachung
 import AustrianLawLean.StPO.AufbereitungAuswertungDaten
 import AustrianLawLean.StPO.AugenscheinTatrekonstruktion
 import AustrianLawLean.StPO.AusbleibenZeugenHauptverhandlung
+import AustrianLawLean.StPO.AusfuehrungNichtigkeitsbeschwerde
 import AustrianLawLean.StPO.AusschliessungBefangenheit
 import AustrianLawLean.StPO.Bankauskunft
 import AustrianLawLean.StPO.Beendigung
 import AustrianLawLean.StPO.BeginnHauptverhandlung
 import AustrianLawLean.StPO.BeitragKostenVerteidigung
+import AustrianLawLean.StPO.BerufungOberlandesgericht
 import AustrianLawLean.StPO.Beschlagnahme
 import AustrianLawLean.StPO.Beschluesse
 import AustrianLawLean.StPO.Beweisantraege
@@ -2361,6 +2363,7 @@ import AustrianLawLean.StPO.Durchsuchung
 import AustrianLawLean.StPO.EinspruchAnklageschrift
 import AustrianLawLean.StPO.EinspruchRechtsverletzung
 import AustrianLawLean.StPO.EinstellungFortfuehrung
+import AustrianLawLean.StPO.EntscheidungOgh
 import AustrianLawLean.StPO.ErgebnisseEinsichtVerwendung
 import AustrianLawLean.StPO.ErkundigungenVernehmungen
 import AustrianLawLean.StPO.ErmittlungsmassnahmenDefinitionen
@@ -2370,6 +2373,7 @@ import AustrianLawLean.StPO.FahndungDefinitionen
 import AustrianLawLean.StPO.FestnahmeAnordnungDurchfuehrung
 import AustrianLawLean.StPO.Fristberechnung84
 import AustrianLawLean.StPO.GerichtErmittlungsverfahren
+import AustrianLawLean.StPO.GerichtstagOgh
 import AustrianLawLean.StPO.Grundbegriffe
 import AustrianLawLean.StPO.Haft
 import AustrianLawLean.StPO.HaftHoechstdauer
@@ -2385,6 +2389,8 @@ import AustrianLawLean.StPO.KriminalpolizeiErmittlungsverfahren
 import AustrianLawLean.StPO.KronzeugenRuecktritt
 import AustrianLawLean.StPO.MolekulargenetischeUntersuchung
 import AustrianLawLean.StPO.NachsichtHausarrest
+import AustrianLawLean.StPO.Nichtigkeitsgruende
+import AustrianLawLean.StPO.NichtoeffentlicheBeratungOgh
 import AustrianLawLean.StPO.ObservationVerdeckteErmittlung
 import AustrianLawLean.StPO.OeffentlichkeitHauptverhandlung
 import AustrianLawLean.StPO.OertlicheZustaendigkeit
@@ -2394,6 +2400,7 @@ import AustrianLawLean.StPO.Privatanklaeger
 import AustrianLawLean.StPO.ProtokollHauptverhandlungUrteil
 import AustrianLawLean.StPO.Protokollierung
 import AustrianLawLean.StPO.Rechte
+import AustrianLawLean.StPO.RechtsmittelBerechtigte
 import AustrianLawLean.StPO.Rechtsmittelgerichte
 import AustrianLawLean.StPO.Rechtsmittelschranken
 import AustrianLawLean.StPO.Rechtsschutzbeauftragter
@@ -2433,6 +2440,7 @@ import AustrianLawLean.StPO.ZeugenvernehmungDurchfuehrung
 import AustrianLawLean.StPO.ZeugenvernehmungHauptverhandlung
 import AustrianLawLean.StPO.ZustaendigkeitStaatsanwaltschaft
 import AustrianLawLean.StPO.ZwangsgewaltBeugemittelOrdnungsstrafen
+import AustrianLawLean.StPO.ZwischenfaelleHauptverhandlung
 import AustrianLawLean.StudFG.Beihilfe
 import AustrianLawLean.StudFG.Studienwechsel
 import AustrianLawLean.StudHG.Heimbetrieb

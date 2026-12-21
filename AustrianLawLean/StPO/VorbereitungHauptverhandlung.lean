@@ -396,7 +396,7 @@ def vorbereitungsfristErforderlich : Fristanlass → Ausgang
   | .ladungZurHauptverhandlung => .besteht
   | .anklageausdehnungInDerHauptverhandlung | .anklagemodifizierung => .ausgeschlossen
 
-/-- Der Nichtigkeitsgrund, auf den sich eine Behinderung bei der Vorbereitung stützen könnte: die Verletzung einer Vorschrift mit ausdrücklich angeordneter Nichtigkeit (Z 3 des § 281) oder die ungerechtfertigte Ablehnung eines Antrags (Z 4). -/
+/-- Der Nichtigkeitsgrund, auf den sich eine Behinderung bei der Vorbereitung stützen könnte: die Verletzung einer Vorschrift mit ausdrücklich angeordneter Nichtigkeit (Z 3 des § 281) oder die ungerechtfertigte Ablehnung eines Antrags (Z 4). Teil des Katalogs in `Nichtigkeitsgruende.Nichtigkeitsgrund` (Einbettung: `Nichtigkeitsgruende.Nichtigkeitsgrund.vonVorbereitung`). -/
 inductive Nichtigkeitsgrund where
   | z3
   | z4
