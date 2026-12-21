@@ -229,13 +229,16 @@ def pruefen(ziele: list[Path], streng: bool = False, holen: bool = False) -> Erg
             erg.fehler.append(f"{t.datei}:{t.zeile}: Schlüssel {t.schluessel} gibt es im Text nicht "
                               f"(vorhanden: {', '.join(sorted({s.absatz.split('/', 2)[-1] for s in st}))}; "
                               f"python3 tools/saetze.py {g} {pid})")
+    tags_je_paragraph: dict[str, list[str]] = {}   # „Gesetzesnummer/Kennung“ → Schlüssel, in der Reihenfolge der Tags
+    for t in alle_tags:
+        tags_je_paragraph.setdefault("/".join(t.schluessel.split("/")[:2]), []).append(t.schluessel)
     for (g, pid), namen in sorted(paragraphen.items()):
         try:
             st = stellen_von(g, pid, holen)
         except saetze.TextFehlt as e:
             erg.fehler.append(f"{', '.join(sorted(namen))}: {e}")
             continue
-        tags = [t.schluessel for t in alle_tags if t.schluessel.split("/")[:2] == [g, pid]]
+        tags = tags_je_paragraph.get(f"{g}/{pid}", [])
         absaetze: dict[str, list[saetze.Stelle]] = {}
         for s in st:
             absaetze.setdefault(s.absatz, []).append(s)
