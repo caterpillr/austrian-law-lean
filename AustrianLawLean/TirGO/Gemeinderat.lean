@@ -21,7 +21,7 @@ Die Bestimmungen (Dokumentnummern `LTI…`):
 ## Rechtsprechung
 
 Abgefragt am 21. Dezember 2026 über die RIS-Webseite: Normen „GdO Tir 2001 §34“ und „TGO 2001 §34“ (VwGH): je 0 Treffer; Suchworte „Tiroler Gemeindeordnung Einberufung Gemeinderat Werktage“: 0 Treffer; Index „Gemeindeordnung Tirol“ mit „Gemeinderat Sitzung“: zwei Treffer, davon VwGH 21. 5. 2015, Ra 2014/06/0024 (Beschlussunfähigkeit des Gemeindevorstandes wegen Befangenheit nach § 48 Abs 6; der Gemeindevorstand, nicht der Gemeinderat, daher für §§ 34, 44, 45 nicht einschlägig), und VwGH 19. 2. 1993, 89/17/0222 (Gemeindewahl). Länderübergreifend (VfGH) fand sich nichts zu Einberufung oder Beschlussfähigkeit, das diese Bestimmung betrifft (Treffer: Wahlanfechtungen und Halteverbotsverordnung Innsbruck).
-Keine Entscheidung zu den Fünf-Werktage-Regeln gefunden; wie „fünf Werktage“ zu zählen ist, bleibt Lesart (siehe `## Lesarten`).
+Norm „GdO Tir 2001 §34“ und „§44“ (RIS-Schreibweise, VwGH, 21. Dezember 2026): je 0 Treffer; „§45“: ein Treffer, VwGH 22. 6. 2004, 2003/06/0184 (ECLI:AT:VWGH:2004:2003060184.X01, gelesen): ein Bescheid ohne rechtmäßig zustande gekommenen Kollegialbeschluss gilt als von einem unzuständigen Organ erlassen (Stammrechtssatz zum Gemeindevorstand; Übertragung auf Beschlüsse des Gemeinderats Analogie, nicht modelliert). Keine Entscheidung zu den Fünf-Werktage-Regeln gefunden; wie „fünf Werktage“ zu zählen ist, bleibt Lesart (siehe `## Lesarten`).
 
 ## Befunde
 
