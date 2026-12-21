@@ -1,0 +1,149 @@
+import AustrianLawLean.Grundlagen.Fristende
+
+/-!
+# Salzburger Parteienförderungsgesetz: Jahresbetrag aus Sockel und Steigerung, Antragsfrist (§§ 3, 4)
+
+Fassung: RIS, Landesrecht Salzburg, Salzburger Parteienförderungsgesetz (Gesetzesnummer `10000389`), konsolidierte Fassung vom
+21. Dezember 2026, StF LGBl Nr 79/1981, letzte Änderung LGBl Nr 133/2025. Dokumentnummern: § 3 (`LSB40000341`), § 4 (`LSB40030175`,
+in Kraft bis 31. Dezember 2026; ab 1. Jänner 2027 `LSB40030177`, Abs 1 bis 3 wortgleich).
+
+Zitate (wörtlich, RIS, CC BY 4.0):
+* **§ 3 Abs 2:** „Die Parteienförderung ist bis längstens 1. September des Jahres zu beantragen, das dem Jahr, für das die Förderung
+  begehrt wird, vorangeht.“
+* **§ 3 Abs 2 Satz 2:** „Der Antrag einer auf Grund einer Landtagswahl neu im Landtag vertretenen Partei gilt auch als rechtzeitig
+  gestellt, wenn er binnen drei Monaten ab dem Wahltag bei der Landesregierung einlangt.“
+* **§ 4 Abs 1:** „Der Jahresbetrag der Parteienförderung umfaßt den Sockelbetrag und den Steigerungsbetrag.“
+* **§ 4 Abs 2:** „Der Sockelbetrag ist unabhängig von der im Salzburger Landtag gegebenen Mandatszahl; er beträgt für die
+  Landtagspartei 112.950 €.“
+* **§ 4 Abs 3:** „Der Steigerungsbetrag ist so zu berechnen, dass der Landtagspartei je ihr zugehörigem Mitglied des Salzburger
+  Landtages, das in einem ihrer Wahlvorschläge für die letzte Landtagswahl enthalten war, ein Betrag in der Höhe des 1,11-Fachen des
+  Sockelbetrages zusteht.“
+* **§ 4 Abs 4 Satz 1 (Fassung `LSB40030177`, ab 1. Jänner 2027):** „Der Sockelbetrag ist mit dem von der Bundesanstalt Statistik Austria
+  verlautbarten Verbraucherpreisindex 2005 oder mit dem an dessen Stelle tretenden amtlichen Index jeweils für den Monat Mai des
+  vorhergegangenen und des zweitvorhergegangenen Jahres wertgesichert.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+Modelliert sind: der Jahresbetrag der Landtagspartei aus Sockel und Steigerung (§ 4 Abs 1 bis 3), mit dem maßgeblichen Sockelbetrag
+als Eingabe, und die Antragsfrist 1. September des Vorjahres (§ 3 Abs 2 Satz 1).
+
+**Lesarten und Annahmen:**
+* Antrags- und Übermittlungstage sind als gültige Kalendertage vorausgesetzt.
+* § 4 Abs 2 nennt 112 950 Euro, § 4 Abs 4 sichert den Betrag wert. Abs 4 war nach § 16 Abs 7 ab 2019 bis zum Ende der
+  16. Gesetzgebungsperiode und ist nach § 16 Abs 10 für 2026 nicht anzuwenden; davor und dazwischen erfolgte Anpassungen wirken fort,
+  und das Modell rechnet sie nicht nach. Der für das Förderjahr maßgebliche Sockelbetrag ist deshalb eine Eingabe; `grundsockelCent` ist
+  nur der Betrag des Gesetzestexts.
+* Der Jahresbetrag wird in Hundertstel Cent geführt, damit auch bei einem wertgesicherten Sockel nichts gerundet wird.
+* Die Zahl der der Partei zugehörigen Mitglieder des Landtags, die in einem ihrer Wahlvorschläge enthalten waren, ist eine Eingabe (§ 4 Abs 3), ebenso die Vertretung im Landtag.
+* Für eine nicht im Landtag vertretene Partei nennt § 4 keinen Betrag; das Modell sagt dann „nicht geregelt“ (`none`), nicht null.
+* Angenommen ist, dass kein Fall des § 4 Abs 2a vorliegt (ein Mitglied mehrerer Parteien) und dass das Förderjahr kein Wahljahr ist (Abs 5).
+* Ob ein 1. September, der auf einen freien Tag fällt, auf den nächsten Werktag rückt (§ 33 Abs 2 AVG), sagt das Gesetz nicht; zwischen
+  beiden Enden ist das Ergebnis offen.
+
+## Rechtsprechung
+
+Abfrage vom 21. Dezember 2026 (RIS, Volltextsuche ‚Salzburger Parteienförderungsgesetz‘, VfGH, VwGH, LVwG): keine Treffer. Keine
+Aussage dieses Moduls stützt sich auf eine Entscheidung.
+
+## Befunde
+
+* **Der Sockelbetrag ist wertgesichert:** § 4 Abs 2 nennt 112 950 Euro, Abs 4 passt den Betrag an den Verbraucherpreisindex an (§ 16 Abs 7
+  und 10 setzen das für einzelne Jahre aus). Der Betrag eines Jahres steht deshalb nicht im Gesetzestext.
+* **Jedes weitere Mitglied bringt das 1,11-Fache des Sockels (`jahresbetrag_je_mitglied`):** Mit dem Betrag des Gesetzestexts sind das
+  125 374,50 Euro, für zwei Mitglieder zusammen mit dem Sockel 363 699 Euro (Rechenbeispiel).
+* **Die Antragsfrist liegt vor dem Jahr, für das gefördert wird (`sbgAntragsfrist_grenze`):** Für das Förderjahr 2027 ist der Antrag am
+  1. September 2026 rechtzeitig, am 2. September 2026 nicht mehr (ohne neu vertretene Parteien). Fällt der 1. September auf einen freien
+  Tag, ist bis zum nächsten Werktag offen.
+
+## Nicht modelliert
+
+* § 1 (Landtagsparteien) und § 2 (Antragsteller, zustellungsbevollmächtigter Vertreter).
+* § 3 Abs 1 (jährliche Leistung), Abs 3 (Vierteljahresraten), Abs 4 (Empfänger) und die Dreimonatsfrist des Abs 2 Satz 2.
+* § 4 Abs 2a (Mitglied mehrerer Parteien), Abs 4 (Rechnung der Wertsicherung samt Rundung auf 10 Cent) und Abs 5 (Wahljahr, Anrechnung).
+* § 5 bis § 14 (Entscheidung, Verwendung, Rückzahlung, Prüfung, Offenlegung, Fraktionenförderung, Wahlwerbungskostenbeitrag).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: §§ 3, 4 Salzburger Parteienförderungsgesetz: Sockel, Steigerung je Mitglied, Antragsfrist | `jahresbetrag_je_mitglied`, `sbgAntragsfrist_wochenende`
+
+namespace AustrianLawLean.SbgPFG.Foerderung
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
+
+/-- § 4 Abs 2: der im Gesetz genannte Sockelbetrag in Cent (112 950 Euro), ohne Wertsicherung nach Abs 4. -/
+def grundsockelCent : Nat := 11295000
+
+/-- Eine Partei für die Förderung. Beide Felder sind Tatsachen ohne Voreinstellung. -/
+structure Landtagspartei where
+  /-- § 4 Abs 2: die Partei ist im Salzburger Landtag vertreten. -/
+  landtagsvertreten : Bool
+  /-- § 4 Abs 3: Mitglieder des Landtages, die in einem Wahlvorschlag der Partei enthalten waren. -/
+  mitglieder : Nat
+
+/-- § 4 Abs 1 bis 3: Jahresbetrag in Hundertstel Cent: Sockel plus je Mitglied das 1,11-Fache des Sockels. `sockelCent` ist der für das
+Förderjahr maßgebliche Sockelbetrag (Abs 2 mit Abs 4). `none`: nicht im Landtag vertreten, § 4 nennt dafür keinen Betrag.
+Angenommen ist, dass kein Fall des Abs 2a oder Abs 5 vorliegt. -/
+def jahresbetragHundertstelCent (sockelCent : Nat) (p : Landtagspartei) : Option Nat :=
+  if p.landtagsvertreten then some (100 * sockelCent + p.mitglieder * (111 * sockelCent)) else none
+
+/-- § 3 Abs 2: Antrag bis 1. September des Jahres vor dem Förderjahr. Ob ein freier Tag die Frist verschiebt, ist offen. Für eine nach einer
+Landtagswahl neu vertretene Partei macht ein Verstreichen dieser Frist den Antrag nicht sicher verspätet (Satz 2, nicht modelliert). -/
+def rechtzeitig (foerderJahr : Nat) (antrag : Datum) (neuVertreten : Bool) : Wertung :=
+  match rechtzeitigMitOderOhneVerschiebung { jahr := foerderJahr - 1, monat := 9, tag := 1 } antrag with
+  | .ja => .ja
+  | w => if neuVertreten then .offen else w
+
+/-! ## Sätze -/
+
+/-- § 4 Abs 1 bis 3 mit dem Betrag des Gesetzestexts: zwei Mitglieder ergeben 363 699 Euro (in Hundertstel Cent). -/
+theorem jahresbetrag_grundsockel :
+    jahresbetragHundertstelCent grundsockelCent { landtagsvertreten := true, mitglieder := 2 } = some (100 * 36369900) := by
+  decide
+
+/-- § 4 Abs 3: jedes weitere Mitglied erhöht den Jahresbetrag einer vertretenen Partei um das 1,11-Fache des Sockels (in Hundertstel Cent). -/
+theorem jahresbetrag_je_mitglied (s m : Nat) :
+    jahresbetragHundertstelCent s { landtagsvertreten := true, mitglieder := m + 1 } =
+      (jahresbetragHundertstelCent s { landtagsvertreten := true, mitglieder := m }).map (· + 111 * s) := by
+  simp [jahresbetragHundertstelCent, Nat.succ_mul, Nat.add_assoc]
+
+example : jahresbetragHundertstelCent grundsockelCent { landtagsvertreten := true, mitglieder := 2 } =
+    (jahresbetragHundertstelCent grundsockelCent { landtagsvertreten := true, mitglieder := 1 }).map (· + 111 * grundsockelCent) :=
+  jahresbetrag_je_mitglied _ 1
+
+/-- § 4 (ausgewiesen, entfaltet die Definition): ohne Vertretung im Landtag ist kein Betrag geregelt. -/
+theorem jahresbetrag_nicht_vertreten (s m : Nat) :
+    jahresbetragHundertstelCent s { landtagsvertreten := false, mitglieder := m } = none := rfl
+
+example : jahresbetragHundertstelCent grundsockelCent { landtagsvertreten := false, mitglieder := 5 } = none := by decide
+
+/-- § 4 Abs 1 bis 3: ein höherer Sockel oder mehr Mitglieder senken den Jahresbetrag einer vertretenen Partei nie. -/
+theorem sbgJahresbetrag_nie_sinkend (s t a b : Nat) (hs : s ≤ t) (hm : a ≤ b) :
+    ∃ x y, jahresbetragHundertstelCent s { landtagsvertreten := true, mitglieder := a } = some x ∧
+      jahresbetragHundertstelCent t { landtagsvertreten := true, mitglieder := b } = some y ∧ x ≤ y := by
+  refine ⟨_, _, rfl, rfl, ?_⟩
+  exact Nat.add_le_add (Nat.mul_le_mul_left _ hs) (Nat.mul_le_mul hm (Nat.mul_le_mul_left _ hs))
+
+example : ∃ x y, jahresbetragHundertstelCent grundsockelCent { landtagsvertreten := true, mitglieder := 1 } = some x ∧
+    jahresbetragHundertstelCent grundsockelCent { landtagsvertreten := true, mitglieder := 2 } = some y ∧ x ≤ y :=
+  sbgJahresbetrag_nie_sinkend _ _ 1 2 (Nat.le_refl _) (by decide)
+
+/-- § 3 Abs 2: für das Förderjahr 2027 ist ein Antrag am 1. September 2026 rechtzeitig, am 2. September 2026 nicht mehr. -/
+theorem sbgAntragsfrist_grenze :
+    rechtzeitig 2027 ⟨2026, 9, 1⟩ false = .ja ∧ rechtzeitig 2027 ⟨2026, 9, 2⟩ false = .nein := by
+  decide +kernel
+
+/-- Der 1. September 2029 ist ein Samstag: am Montag, 3. September 2029, ist offen, ob der Antrag noch rechtzeitig ist. -/
+theorem sbgAntragsfrist_wochenende : rechtzeitig 2030 ⟨2029, 9, 3⟩ false = .offen := by
+  decide +kernel
+
+/-- § 3 Abs 2 Satz 2 ist nicht modelliert: für eine neu vertretene Partei sagt das Modell nie „verspätet“. -/
+theorem sbgAntragsfrist_neu_vertreten (j : Nat) (d : Datum) : rechtzeitig j d true ≠ .nein := by
+  unfold rechtzeitig
+  split <;> simp
+
+example : rechtzeitig 2027 ⟨2026, 9, 2⟩ true ≠ .nein := sbgAntragsfrist_neu_vertreten _ _
+
+end AustrianLawLean.SbgPFG.Foerderung
