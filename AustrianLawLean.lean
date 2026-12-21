@@ -575,6 +575,7 @@ import AustrianLawLean.BPGG.Pflegekarenzgeld
 import AustrianLawLean.BPGG.ProjekteVerweisungenBPGG
 import AustrianLawLean.BPGG.SachleistungenZuwendungen
 import AustrianLawLean.BPGG.Uebergang1993BPGG
+import AustrianLawLean.BPGG.Uebergang1993BPGGAllaussagen
 import AustrianLawLean.BPGG.UebergangAngehoerigenbonusBPGG
 import AustrianLawLean.BPGG.UebergangBis1999BPGG
 import AustrianLawLean.BPGG.UebergangLaenderBPGG
@@ -1385,6 +1386,7 @@ import AustrianLawLean.Fragen.PensionskasseErtrag
 import AustrianLawLean.Fragen.Personenstand
 import AustrianLawLean.Fragen.Pflege
 import AustrianLawLean.Fragen.Pflegegeld
+import AustrianLawLean.Fragen.PflegegeldUeberleitung1993
 import AustrianLawLean.Fragen.Pflichten
 import AustrianLawLean.Fragen.Pickerl
 import AustrianLawLean.Fragen.PraemienAllaussagen
