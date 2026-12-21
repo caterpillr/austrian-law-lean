@@ -17,23 +17,27 @@ Zitate (Wortlaut aus `UGB.OGAnmeldungBeteiligung`, dort gegen den RIS-Text gepr�
 
 ## Was bewiesen ist
 
+Voraussetzung der Sätze zur Verteilung: Summe der Kapitalanteile größer als null (nötig für `nachschuss_rest_lt`).
+
 * **Verteilung der Nachschüsse** (`nachschussVerteilung`, Lesart: ganzzahlig abgerundet, ein Rest bleibt unverteilt; der Text nennt keine Rundung): Die Anteile summieren
   sich nie auf mehr als den beschlossenen Betrag (`nachschuss_summe_le`); der unverteilte Rest ist kleiner als die Zahl der Gesellschafter (`nachschuss_rest_lt`) und dieser
   Wert wird erreicht (`nachschuss_rest_scharf`); mehr Kapitalanteil bringt nie weniger Nachschuss, mehr beschlossener Betrag nie weniger Nachschuss je Gesellschafter.
 * **Verhältnis zur Beteiligung:** Verteilt wird nach denselben Zählern wie die Beteiligung (`nachschuss_nach_beteiligung`); die Zähler der Beteiligung ergeben stets
   den Nenner (`beteiligung_zaehler_summe`).
 * **Alle Kapitalanteile null:** Der Text sagt zum Verhältnis ‚null zu null‘ nichts. Das Modell (Division durch null ergibt in Lean null) verteilt dann nichts
-  (`nachschuss_alle_null`); das ist ein Modellergebnis ‚nicht geregelt‘, kein ‚es besteht kein Nachschuss‘.
+  (`nachschuss_alle_null`); das ist ein Modellergebnis ‚nicht geregelt‘, kein ‚es besteht kein Nachschuss‘. `beteiligung` behandelt dieselbe Lage anders (`gleicheTeile`, Abs 1 Satz 2); beide Funktionen sind in diesem Punkt nicht aufeinander abgestimmt, die Lesart ist im Code entschieden, nicht offen gelassen (Wortlautfrage ohne Rechtssatz).
 * **Offen und Wertungen:** `beteiligung` ist genau dann `.offen`, wenn ein Beitrag keinen bestimmten Wert hat (`beteiligung_offen_gdw`). `nachschusspflicht` ist genau
   dann `.besteht`, wenn die Pflicht im Vertrag steht oder beide Wertungen `ja` sind (`nachschusspflicht_besteht_gdw`), und genau dann `.offen`, wenn sie nicht im Vertrag
   steht, keine Wertung `nein` ist und eine `offen` ist (`nachschusspflicht_offen_gdw`); eine verneinte Wertung schlägt eine offene (`nachschusspflicht_nein_schlaegt_offen`).
-* **Austritt und Ausschluss nach Abs 4 Satz 2:** Das Recht gibt Satz 2 genau dem, der weder zugestimmt noch geleistet hat (`austritt_gdw`, `ausschluss_gdw`).
+* **Austritt und Ausschluss nach Abs 4 Satz 2:** Satz 2 erfasst genau den Personenkreis, der weder zugestimmt noch geleistet hat (`austritt_gdw`, `ausschluss_gdw`).
 
 ## Nicht modelliert
 
 Rundung durch den Text (keine), Verteilung eines Rests, Stimmenmehrheit (`OGBeschlussfassung`), Frist des Austritts (Wertung), Rechtsfolge des Austritts (§ 109 Abs 4 Satz 4,
 `stichtagAuseinandersetzung`).
 -/
+
+-- Modultabelle: § 109 Abs 1 und 4 UGB | `nachschuss_summe_le`, `nachschuss_rest_lt`, `nachschusspflicht_offen_gdw`
 
 namespace AustrianLawLean.UGB.OGBeteiligungAllaussagen
 
@@ -114,10 +118,11 @@ theorem nachschuss_rest_lt (betrag : Nat) (ks : List Nat) (hS : 0 < ks.sum) :
 /-- Zu `nachschuss_summe_le` und `nachschuss_rest_lt`: 1000 Cent auf [60, 40] ohne Rest; 100 Cent auf drei gleiche Anteile mit Rest 1. -/
 example : (nachschussVerteilung 1000 [60, 40]).sum = 1000 ∧ (nachschussVerteilung 100 [1, 1, 1]).sum = 99 ∧ 100 < 99 + 3 := by decide
 
-/-- **Der Rest `n - 1` wird erreicht** (die Schranke von `nachschuss_rest_lt` ist scharf): Bei `n + 1` gleichen Kapitalanteilen und dem Betrag `n` bekommt jeder null, der Rest
-    ist der ganze Betrag `n`, also `Länge - 1`. Der Satz ist für jedes `n` bewiesen. -/
+/-- **Der Rest `Länge - 1` wird erreicht** (die Schranke von `nachschuss_rest_lt` ist scharf): Bei `n + 1` gleichen Kapitalanteilen und dem Betrag `n` werden null Cent verteilt
+    (Summe 0, Länge `n + 1`), der Rest ist also `n = Länge - 1`. Für jedes `n` bewiesen. -/
 theorem nachschuss_rest_scharf (n : Nat) :
-    (nachschussVerteilung n (List.replicate (n + 1) 1)).sum = 0 := by
+    (nachschussVerteilung n (List.replicate (n + 1) 1)).sum = 0 ∧ (List.replicate (n + 1) 1).length = n + 1 := by
+  refine ⟨?_, by simp⟩
   have hs : (List.replicate (n + 1) 1).sum = n + 1 := by simp
   unfold nachschussVerteilung
   rw [hs]
@@ -134,12 +139,12 @@ theorem nachschuss_rest_scharf (n : Nat) :
 /-- Zu `nachschuss_rest_scharf`: Betrag 4 auf fünf gleiche Anteile: jeder null, Rest 4. -/
 example : nachschussVerteilung 4 (List.replicate 5 1) = [0, 0, 0, 0, 0] := by decide
 
-/-- **Mehr Kapitalanteil, nie weniger Nachschuss** (bei gleicher Gesamtsumme der Anteile, für jeden Betrag).
+/-- **Mehr Kapitalanteil, nie weniger Nachschuss** (Rechenausdruck `betrag * k / S` des Anteils in `nachschussVerteilung`, bei gleicher Summe `S`; ausgewiesen: er entfaltet die Division).
     @key p109/abs4/satz1 -/
 theorem nachschuss_anteil_mono_kapital (betrag S k k' : Nat) (h : k ≤ k') : betrag * k / S ≤ betrag * k' / S :=
   Nat.div_le_div_right (Nat.mul_le_mul_left _ h)
 
-/-- **Ein höherer beschlossener Betrag bringt jedem Gesellschafter nie weniger.** -/
+/-- **Ein höherer beschlossener Betrag bringt jedem Gesellschafter nie weniger** (Rechenausdruck des Anteils; ausgewiesen). -/
 theorem nachschuss_anteil_mono_betrag (b b' S k : Nat) (h : b ≤ b') : b * k / S ≤ b' * k / S :=
   Nat.div_le_div_right (Nat.mul_le_mul_right _ h)
 
@@ -164,7 +169,7 @@ theorem alle_bestimmt_gdw (bs : List Beitrag) :
     (bs.map Beitrag.kapitalanteil).all Option.isSome = true ↔ ¬ ∃ b ∈ bs, b.kapitalanteil = none := by
   simp [List.all_eq_true, Option.isSome_iff_ne_none]
 
-/-- **Die Zähler der Beteiligung ergeben den Nenner, und der Nenner ist positiv** (für jede Liste von Beiträgen).
+/-- **Die Zähler der Beteiligung ergeben den Nenner, und der Nenner ist positiv** (für jede Liste von Beiträgen; im Kern Entfaltung der Definition, ausgewiesen).
     @key p109/abs1/satz1 -/
 theorem beteiligung_zaehler_summe (bs : List Beitrag) (z : List Nat) (n : Nat)
     (h : beteiligung bs = .nachKapitalanteilen z n) : z.sum = n ∧ 0 < n := by
@@ -203,7 +208,7 @@ theorem beteiligung_offen_gdw (bs : List Beitrag) :
 example : beteiligung [.einlage 300, .einlage 100] = .nachKapitalanteilen [300, 100] 400 ∧ 300 + 100 = 400 ∧
     beteiligung [.einlage 100, .dienste none] = .offen := by decide
 
-/-- **Die Nachschüsse werden nach denselben Zählern verteilt wie die Beteiligung bestimmt ist** (Abs 4 Satz 1 „im Verhältnis ihrer Kapitalanteile“, Lesart: der Kapitalanteil
+/-- **Die Nachschüsse werden (ausgewiesen: Entfaltung der Definition) nach denselben Zählern verteilt wie die Beteiligung bestimmt ist** (Abs 4 Satz 1 „im Verhältnis ihrer Kapitalanteile“, Lesart: der Kapitalanteil
     nach Abs 1 Satz 1): Wo die Beteiligung nach Kapitalanteilen bestimmt ist, ist die Verteilung `betrag * zähler / nenner` je Gesellschafter.
     @key p109/abs4/satz1 -/
 theorem nachschuss_nach_beteiligung (bs : List Beitrag) (z : List Nat) (n : Nat) (betrag : Nat)
@@ -237,7 +242,7 @@ theorem nachschusspflicht_nein_schlaegt_offen (s f : Wertung) (h : s = .nein ∨
     nachschusspflicht false s f = .keine := by
   cases s <;> cases f <;> simp_all <;> decide
 
-/-- **Eine Vereinbarung im Gesellschaftsvertrag geht vor**: Steht die Pflicht im Vertrag, besteht sie bei jeder Wertung (Annahme des Moduls `OGAnmeldungBeteiligung`, § 108). -/
+/-- **Eine Vereinbarung im Gesellschaftsvertrag geht vor** (ausgewiesen: Entfaltung der Definition): Steht die Pflicht im Vertrag, besteht sie bei jeder Wertung (Annahme des Moduls `OGAnmeldungBeteiligung`, § 108). -/
 theorem nachschusspflicht_vertrag_vorrang (s f : Wertung) : nachschusspflicht true s f = .besteht := by
   cases s <;> cases f <;> decide
 
@@ -245,7 +250,7 @@ theorem nachschusspflicht_vertrag_vorrang (s f : Wertung) : nachschusspflicht tr
 example : nachschusspflicht false .ja .ja = .besteht ∧ nachschusspflicht false .ja .offen = .offen ∧
     nachschusspflicht false .nein .offen = .keine ∧ nachschusspflicht true .nein .nein = .besteht := by decide
 
-/-- **Austritt: das Recht nach Satz 2 gibt es genau dem, der weder zugestimmt noch geleistet hat** (für alle Eingaben; sonst `none`, ‚Satz 2 gibt das Recht nicht‘, nicht ‚kein Recht‘).
+/-- **Austritt: Satz 2 erfasst genau den Personenkreis, der weder zugestimmt noch geleistet hat** (ob das Recht besteht, hängt dann noch an der Wertung ‚angemessene Frist‘, `austritt_reicht_wertung_durch`) (für alle Eingaben; sonst `none`, ‚Satz 2 gibt das Recht nicht‘, nicht ‚kein Recht‘).
     @key p109/abs4/satz2 -/
 theorem austritt_gdw (z g : Bool) (w : Wertung) :
     austrittNachSatz2 z g w ≠ none ↔ (z = false ∧ g = false) := by
