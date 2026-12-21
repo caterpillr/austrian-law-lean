@@ -101,6 +101,24 @@ class TestDaten(unittest.TestCase):
             self.assertRegex(g["gesetzesnummer"], r"^\d{8}$")
             self.assertTrue(g["titel"])
             self.assertNotIn("hervorgehoben", g, "die Karten oben auf gesetze.html gibt es nicht mehr")
+        for was, f in (("Seitenname", gg.seitenname), ("Dateiname", lambda k: gg.dateiname(k).lower())):
+            namen = [f(k) for k in kurz]
+            self.assertEqual(len(set(namen)), len(namen), f"{was} doppelt: {[n for n in namen if namen.count(n) > 1]}")
+        for k in kurz:   # Seite und Datei: ASCII, ohne Umlaute und Sonderzeichen
+            self.assertRegex(gg.seitenname(k), r"^[a-z0-9]+(-[a-z0-9]+)*$", k)
+            self.assertRegex(gg.dateiname(k), r"^[A-Za-z0-9][A-Za-z0-9 .\-]*$", k)
+
+    def test_seitenname_und_dateiname(self) -> None:
+        """Namen bleiben für die bisherigen Gesetze gleich; Umlaute und Sonderzeichen werden umschrieben."""
+        self.assertEqual(gg.seitenname("EStG 1988"), "estg-1988")
+        self.assertEqual(gg.seitenname("B-VG"), "b-vg")
+        self.assertEqual(gg.seitenname("AÜG"), "aueg")
+        self.assertEqual(gg.seitenname("AußStrG"), "aussstrg")
+        self.assertEqual(gg.seitenname("Anpassungsfaktor 2020 (BGBl. II Nr. 308/2019)"), "anpassungsfaktor-2020-bgbl-ii-nr-308-2019")
+        self.assertLessEqual(len(gg.seitenname("x" * 200)), 80)
+        self.assertEqual(gg.dateiname("BDG 1979"), "BDG 1979")
+        self.assertEqual(gg.dateiname("ÄrzteG 1998"), "aerzteg-1998")
+        self.assertEqual(gg.dateiname("Elementarpädagogik 2022/23 (Bund – Länder)"), "elementarpaedagogik-2022-23-bund-laender")
 
     def test_dateien_pruefen(self) -> None:
         for g in gg.gesetze_liste():
@@ -237,7 +255,39 @@ class TestSeiten(unittest.TestCase):
         cls.stand = stand_laden()
 
     def seiten_von(self, kurz: str) -> list[dict]:
-        return [s for s in self.seiten if s["rel_url"].startswith(f"gesetze/{gs.gesetz_seitenname(kurz)}/")]
+        """Die Seiten mit den Tabellen eines Gesetzes: die Unterseiten, bei einem kleinen Gesetz (`## Bestimmungen`) dessen eigene Seite
+        bis zur Tabelle „Im Modell, aber nicht in der geltenden Fassung“."""
+        slg = gs.gesetz_seitenname(kurz)
+        aus = [s for s in self.seiten if s["rel_url"].startswith(f"gesetze/{slg}/")]
+        haupt = next(s for s in self.seiten if s["rel_url"] == f"gesetze/{slg}.html")
+        if "\n## Bestimmungen\n" in haupt["md"]:
+            aus.append({**haupt, "md": haupt["md"].split("\n## Im Modell, aber nicht")[0]})
+        return aus
+
+    def test_kleine_gesetze_ohne_unterseiten(self) -> None:
+        """Ein Gesetz, dessen Tabellenzeilen zusammen höchstens `GANZ_AUF_EINER_SEITE` Byte brauchen, hat keine Unterseiten und keine Gliederung:
+        die Tabelle aller Bestimmungen steht auf seiner Seite (`tabelle` in den Daten für Astro); jedes andere Gesetz hat die Gliederung."""
+        kleine = 0
+        for z in self.zahlen["detail"]:
+            slg = gs.gesetz_seitenname(z["kurz"])
+            haupt = next(s["md"] for s in self.seiten if s["rel_url"] == f"gesetze/{slg}.html")
+            eintraege = gg.laden(z["kurz"])["eintraege"]
+            gross = sum(gs.kosten(d, z["stand_map"]) for d in eintraege) > gs.GANZ_AUF_EINER_SEITE
+            subs = [s for s in self.seiten if s["rel_url"].startswith(f"gesetze/{slg}/")]
+            if gross:
+                self.assertIn("\n## Gliederung\n", haupt, z["kurz"])
+                self.assertNotIn("tabelle", z["daten"], z["kurz"])
+                self.assertTrue(subs and z["daten"]["einheiten"], z["kurz"])
+            else:
+                kleine += 1
+                self.assertNotIn("\n## Gliederung\n", haupt, z["kurz"])
+                self.assertIn("\n## Bestimmungen\n", haupt, z["kurz"])
+                self.assertEqual(subs, [], z["kurz"])
+                self.assertEqual(z["daten"]["einheiten"], [], z["kurz"])
+                zeilen = [r for r in z["daten"]["tabelle"] if r["art"] == "zeile"]
+                self.assertEqual(len(zeilen), len(eintraege), z["kurz"])
+                self.assertEqual(z["seiten"], 1, z["kurz"])
+        self.assertTrue(kleine, "kein kleines Gesetz in der Liste")
 
     def test_zahlen_wie_stand_json(self) -> None:
         """Unabhängig nachgezählt: erfasst = Norm in stand.json mit Modulen und mit Hash (nicht dem des leeren Textes) oder mit dem Vermerk
@@ -584,6 +634,9 @@ class TestSeiten(unittest.TestCase):
         """Jede Zeile der Gliederung: Name links, Zahl und schmaler Fortschrittsbalken rechts, eingerückt über `--t`; keine dicken Balken."""
         for z in self.zahlen["detail"]:
             haupt = next(s["md"] for s in self.seiten if s["rel_url"] == z["rel_url"])
+            if "\n## Bestimmungen\n" in haupt:   # kleines Gesetz: statt der Gliederung die Tabelle (`test_kleine_gesetze_ohne_unterseiten`)
+                self.assertNotIn('<div class="gl"', haupt, z["kurz"])
+                continue
             zeilen = re.findall(r'<div class="gl" style="--t:(\d+)">', haupt)
             self.assertTrue(zeilen, z["kurz"])
             self.assertEqual(len(zeilen), haupt.count('<progress class="fb"'), z["kurz"])
@@ -595,6 +648,10 @@ class TestSeiten(unittest.TestCase):
         zeile = re.compile(r'<div class="gl" style="--t:0"><span class="gn">.*?</span><span class="gw">([\d ]+) von ([\d ]+) · ')
         for z in self.zahlen["detail"]:
             haupt = next(s["md"] for s in self.seiten if s["rel_url"] == z["rel_url"])
+            if "\n## Bestimmungen\n" in haupt:   # kleines Gesetz: die Zeilen der Tabelle sind alle Bestimmungen
+                tabelle = haupt.split("\n## Im Modell, aber nicht")[0]
+                self.assertEqual(len(NOR_LINK.findall(tabelle)), z["gesamt"], z["kurz"])
+                continue
             paare = [(int(x.replace("\u00a0", "").replace(" ", "")), int(y.replace("\u00a0", "").replace(" ", ""))) for x, y in zeile.findall(haupt)]
             self.assertTrue(paare, z["kurz"])
             self.assertEqual((sum(x for x, _ in paare), sum(y for _, y in paare)), (z["erfasst"], z["gesamt"]), z["kurz"])

@@ -24,12 +24,22 @@ const titel = `${g.kurz}: ${g.titel}`;
 <h1 id={anker(titel)}>{titel}</h1>
 <p class="gz"><Balken x={g.x} n={g.n} /> <b>{zahl(g.x)} von {zahl(g.n)} Paragraphen erfasst ({prozent(g.x, g.n)})</b>. Fassung vom {g.fassung}. Gesetz im RIS: <a class="ris" href={g.ris}>Gesetzesnummer {g.gesetzesnummer}</a>.</p>
 <p>Gezählt wird jede geltende Bestimmung (ein Dokument des RIS: Paragraph, Artikel, Anlage, auch der Kopf „§ 0“ mit dem Titel), wie auf der <a href={ziel('karte.html')}>Karte</a>. <strong>Erfasst</strong> heißt: Der Paragraph steht in <code>stand.json</code> mit Hash (eine Bestimmung ohne Normtext, etwa der Kopf „§ 0“, mit dem Vermerk dazu), und mindestens ein Lean-Modul zitiert ihn. Das sagt nichts über die Qualität; ob dazu eine Definition oder ein Satz steht, zeigt das verlinkte Modul. Die Überschriften und die Gliederung stammen aus dem RIS (<code>tools/gesetze_gliederung.py</code>).</p>
+{g.tabelle ? <>
+<h2 id="bestimmungen">Bestimmungen</h2>
+<StatusLegende />
+<div class="table-wrap"><table class="gesetze sortierbar"><thead><tr><th data-filter="text">§ / Art.</th><th data-filter="text">Überschrift</th><th data-filter="wahl">Status</th><th data-filter="text">Lean-Module</th></tr></thead><tbody>{g.tabelle.map((r) =>
+  r.art === 'gruppe'
+    ? <tr id={r.id} class="gruppe" data-tiefe={r.tiefe}><th colspan="4">{r.name} <span class="zahl">({zahl(r.x)} von {zahl(r.n)})</span></th></tr>
+    : <tr id={r.id ?? undefined}><td><a class="ris" href={r.ris}>{r.nr}</a></td><td>{r.ueberschrift}<Hinweis h={r.hinweis} /></td><StatusPunkt status={r.status} /><td>{r.module && <Module module={r.module} />}</td></tr>
+)}</tbody></table></div>
+</> : <>
 <h2 id="gliederung">Gliederung</h2>
 {g.gliederung.map((p) => <>{
   p.art === 'gl' ? <div class="gl" style={`--t:${p.tiefe}`}><span class="gn">{p.href ? <a href={ziel(p.href)}>{p.name}</a> : p.name}</span><span class="gw">{zahl(p.x)} von {zahl(p.n)} · {prozent(p.x, p.n)}</span><Fortschritt x={p.x} n={p.n} /></div>
   : p.art === 'teile' ? <div class="gl-teile" style={`--t:${p.tiefe}`}>{p.teile.map((t, i) => <>{i > 0 && ' · '}<a href={ziel(t.href)}>{t.bez}</a> <span class="zahl">{zahl(t.x)} von {zahl(t.n)}</span></>)}</div>
   : <div class="gl" style="--t:0"><span class="gn"><a href={ziel(p.href)}>Kopf des Gesetzes</a></span><span class="gw">{zahl(p.x)} von {zahl(p.n)} · {prozent(p.x, p.n)}</span><Fortschritt x={p.x} n={p.n} /></div>
 }{'\n'}</>)}
+</>}
 {g.ausserhalb.length > 0 && <>
 <h2 id="im-modell-aber-nicht-in-der-geltenden-fassung">Im Modell, aber nicht in der geltenden Fassung</h2>
 <p>Diese {g.ausserhalb.length} Bestimmungen stehen in <code>stand.json</code>, haben aber in der geltenden Fassung vom {g.fassung} kein Gegenstück im RIS (aufgehoben oder durch eine andere Dokumentnummer ersetzt); sie zählen oben nicht mit, auch wenn der Punkt „erfasst“ sagt (er zeigt nur, ob das Modell sie zitiert).</p>
