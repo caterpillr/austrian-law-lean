@@ -13,7 +13,7 @@ Wert liegt in den Sätzen mit Zahlen: dort ist der Unterschied zwischen den Gese
 
 Die Staffel der Kündigungsfristen ist in allen drei Gesetzen gleich (Salzburg § 117, Tirol § 95, Steiermark § 36, Abs 1).
 Die Befristungsregel ist in Salzburg und der Steiermark gleich, in Tirol nicht. Die Höchstdauer der Probezeit ist in Salzburg
-und der Steiermark drei Monate, in Tirol ein Monat. Die Begründungsschwelle ist in Salzburg zwei Jahre, in Tirol und der
+und der Steiermark drei Monate; Tirol nennt nur den ersten Monat (was darüber liegt, ist im Modell ‚nicht geregelt‘). Die Begründungsschwelle ist in Salzburg zwei Jahre, in Tirol und der
 Steiermark ein Jahr (in der Steiermark bei Teilzeit unter der Hälfte zwei Jahre).
 
 ## Befunde
@@ -68,8 +68,8 @@ theorem probezeit_gleich_sbg_stmk (beginn ende : Datum) :
 Steiermark die Höchstdauer von drei Monaten ein (ohne Angemessenheit), in Tirol ist er vom Wortlaut (erster Monat) nicht gedeckt:
 nicht geregelt. -/
 theorem probezeit_unterschied_beispiel :
-    AustrianLawLean.SbgGVBG.Dienstverhaeltnis.probezeitHoechstdauerEingehalten ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ = true ∧
-    AustrianLawLean.StmkGVBG.Dienstverhaeltnis.probezeitEingehalten ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ = true ∧
+    AustrianLawLean.SbgGVBG.Dienstverhaeltnis.probezeitHoechstdauerEingehalten ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ = .ja ∧
+    AustrianLawLean.StmkGVBG.Dienstverhaeltnis.probezeitEingehalten ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ = .ja ∧
     AustrianLawLean.TirGVBG.Dienstverhaeltnis.probezeitAusgang ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ = .nichtGeregelt := by
   decide
 

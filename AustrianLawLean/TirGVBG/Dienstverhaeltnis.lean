@@ -36,12 +36,12 @@ enden. Für die Berechnung der Kündigungsfrist gilt § 70 Abs. 9 sinngemäß.�
 * **Dauer in vollen Monaten (Lesart):** wie im Modul zu Salzburg: Dauern werden in vollen Monaten gerechnet; die
   Zurechnung früherer Dienstzeiten nach § 70 Abs 9 ist nicht modelliert (die Dauer ist Eingabe).
 * **Probezeit als Datum (Anwendung):** ‚ersten Monat des Dienstverhältnisses‘ wird als Datum gerechnet: die Probezeit gilt
-  bis einschließlich des Tages `ende`, der vor dem Datum einen Monat nach dem Beginn liegen muss (Lesart wie in SbgGVBG).
+  bis einschließlich des Tages `ende`, der vor dem Datum einen Monat nach dem Beginn liegen muss (Lesart wie in SbgGVBG). Am
+  geklemmten Tag (Beginn am 31. Jänner, ein Monat danach geklemmt der 28. Februar) gibt das Modell ‚nicht geregelt‘ aus, nie
+  ‚unzulässig‘; die offene Zählweise ändert den Ausgang also nicht.
 * **Nur der erste Monat (offen, Umkehrschluss):** Abs 6 nennt als Probezeit ausdrücklich nur den ersten Monat („kann“, kein
   „nur“). Dass eine längere Probezeit ausgeschlossen ist, folgt aus dem Wortlaut nur als Umkehrschluss; das Modell
   entscheidet das nicht, sondern gibt für eine Probezeit über den ersten Monat hinaus ‚nicht geregelt‘ aus (`ProbezeitAusgang`).
-* **Dauer in vollen Monaten (Lesart):** Ob ein angefangener Monat zählt, sagt der Text nicht; die Grenzen rechnen mit vollen
-  Monaten.
 * **Ausnahmen des Abs 5 (Parameter):** Ob ein Fall der Litera a bis c vorliegt, ist eine Tatsache und geht als Eingabe
   `ausnahme` ein; das Modell rechnet dann nicht weiter (`ausnahmeNichtModelliert`).
 * **Mündlich unter einem Jahr (Wortlaut):** Der Text erlaubt die mündliche Kündigung ausdrücklich als Zusatzmöglichkeit;

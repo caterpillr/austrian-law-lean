@@ -31,10 +31,11 @@ open AustrianLawLean.TirGVBG.Dienstverhaeltnis in
 theorem frage_tirol_probezeit_bis_februar : probezeitAusgang ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ = .nichtGeregelt := by decide
 
 open AustrianLawLean.TirGVBG.Dienstverhaeltnis in
-/-- **Frage:** Eine Tiroler Gemeinde kündigt einer Vertragsbediensteten nach elf Monaten Dienstzeit mündlich und ohne Angabe von
-Gründen. Ist das zulässig?
-    **Antwort:** Ja, nach § 94 Abs 1 G-VBG darf der Dienstgeber unter einem ununterbrochenen Jahr auch mündlich und ohne Angabe
-    des Grundes kündigen. Kündigungsbeschränkungen außerhalb des § 94 Abs 1 sind nicht modelliert. -/
+/-- **Frage:** Eine Tiroler Gemeinde will einer Vertragsbediensteten nach elf Monaten Dienstzeit kündigen. Darf sie das mündlich und
+ohne Angabe von Gründen tun?
+    **Antwort:** Ja, was Form und Begründung betrifft: Nach § 94 Abs 1 G-VBG darf der Dienstgeber unter einem ununterbrochenen
+    Jahr auch mündlich und ohne Angabe des Grundes kündigen. Ob die Kündigung sonst wirksam ist (Kündigungsbeschränkungen außerhalb
+    des § 94 Abs 1, Frist), ist nicht modelliert. -/
 theorem frage_tirol_muendlich_elf_monate : kuendigungsform 11 = .muendlichOhneGrund := by decide
 
 open AustrianLawLean.StmkGVBG.Dienstverhaeltnis in

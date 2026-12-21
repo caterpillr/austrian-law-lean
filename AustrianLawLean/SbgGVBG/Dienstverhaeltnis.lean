@@ -42,9 +42,11 @@ Kalendermonats zu enden. Bei der Berechnung der Kündigungsfrist ist § 113 Abs.
   deshalb auch mit vollen Monaten. Die Zurechnung früherer Dienstzeiten nach § 113 Abs 10 (sinngemäß) ist nicht modelliert; die Dauer ist Eingabe.
 * **Probezeit bis zum letzten Tag (Lesart):** Die Probezeit gilt bis einschließlich des Tages `ende`; die Höchstdauer ist
   eingehalten, wenn `ende` vor dem Datum drei Monate nach dem Beginn liegt (`Datum.plusMonate`, Klemmregel bei Monatsenden).
-  Beginnt die Probezeit am 1. Jänner, ist der letzte zulässige Tag der 31. März. Bei Monatsenden klemmt der Kalender: Beginn am
-  30. November 2026 ergibt als Datum drei Monate danach den 28. Februar 2027; der letzte zulässige Tag ist dann der
-  27. Februar (`sbg_probezeit_klemmregel`). Ob der Text das so meint, sagt er nicht.
+  Beginnt die Probezeit am 1. Jänner, ist der letzte zulässige Tag der 31. März.
+* **Klemmregel (offene Zählweise):** Fehlt der Tag des Beginns im Zielmonat, gehen zwei Zählweisen auseinander: Beginn am
+  30. November 2026 ergibt als Datum drei Monate danach (geklemmt) den 28. Februar 2027, der letzte Tag wäre dann der 27. Februar;
+  zählt man die drei Monate vom Vortag des Beginns (29. November), endet die Frist mit dem 28. Februar. Der Text nennt keine
+  Zählweise; das Modell gibt für den geklemmten Tag `offen` aus (`sbg_probezeit_klemmregel`).
 * **Dauer seit Beginn (Lesart):** § 116 Abs 1 Satz 4 („nach Ablauf eines Jahres“) wird als Dauer des befristeten
   Dienstverhältnisses seit seinem Beginn gelesen.
 * **Keine Begründung vor zwei Jahren (Ausgang ‚nicht geregelt‘):** Der Text ordnet die Angabe der Gründe erst nach zwei
@@ -146,16 +148,21 @@ def befristetKuendigungGemeinde (dauerMonate : Nat) : BefristetKuendigung :=
   else .mitGruenden
 
 /-- § 10a Satz 1 Gem-VBG: Die Höchstdauer der Probezeit ist drei Monate. Die Probezeit gilt bis einschließlich des Tages `ende`
-(Lesart); eingehalten ist die Höchstdauer, wenn `ende` vor dem Datum drei Monate nach dem Beginn liegt (Klemmregel des Kalenders,
-`Datum.plusMonate`). -/
-def probezeitHoechstdauerEingehalten (beginn ende : Datum) : Bool :=
-  Datum.lt ende (Datum.plusMonate beginn 3)
+(Lesart). `ja`: `ende` liegt vor dem Datum drei Monate nach dem Beginn (`Datum.plusMonate`). Fehlt der Tag des Beginns im
+dritten Monat danach (Klemmregel, etwa Beginn am 30. November), ist der geklemmte Tag selbst `offen`: Ob er noch zur Probezeit
+gehören darf, hängt an der Zählweise, die der Text nicht nennt (Lesart im Kopf). Später: `nein`. -/
+def probezeitHoechstdauerEingehalten (beginn ende : Datum) : Wertung :=
+  let grenze := Datum.plusMonate beginn 3
+  if Datum.lt ende grenze then .ja
+  else if ende = grenze ∧ grenze.tag < beginn.tag then .offen
+  else .nein
 
-/-- § 10a Gem-VBG: Die Probezeit ist wirksam, wenn die Höchstdauer eingehalten ist (feststehend aus den Daten) und die
-Dauer im Verhältnis zur erwarteten Dauer und Art der Tätigkeit steht (Wertung `verhaeltnis`, Satz 2). Überschreitet
-die Probezeit die Höchstdauer, ist das Ergebnis `.nein`, auch wenn die Wertung offen ist (feststehend schlägt offen). -/
+/-- § 10a Gem-VBG: Die Probezeit ist wirksam, wenn die Höchstdauer eingehalten ist (aus den Daten, Satz 1) und die
+Dauer im Verhältnis zur erwarteten Dauer und Art der Tätigkeit steht (Wertung `verhaeltnis`, Satz 2), verknüpft nach Kleene
+(`Wertung.und`). Überschreitet die Probezeit die Höchstdauer, ist das Ergebnis `.nein`, auch wenn die Wertung offen ist
+(feststehend schlägt offen). -/
 def probezeitWirksam (beginn ende : Datum) (verhaeltnis : Wertung) : Wertung :=
-  if probezeitHoechstdauerEingehalten beginn ende then verhaeltnis else .nein
+  Wertung.und (probezeitHoechstdauerEingehalten beginn ende) verhaeltnis
 
 /-- § 10a Satz 3 Gem-VBG: Bei Verlängerung für dieselbe Funktion und dieselben Aufgaben gilt keine neue Probezeit. `true` heißt:
 Satz 3 greift, es gibt keine neue Probezeit; `false` heißt nur, dass Satz 3 nicht greift (der Text regelt dann hier nichts). -/
@@ -200,8 +207,8 @@ theorem sbg_befristet_grenze :
 /-- Grenze beidseitig (§ 10a Satz 1): Beginn am 1. Jänner 2027: letzter zulässiger Tag der Probezeit ist der 31. März 2027, am
 1. April nicht mehr. -/
 theorem sbg_probezeit_grenze :
-    probezeitHoechstdauerEingehalten ⟨2027, 1, 1⟩ ⟨2027, 3, 31⟩ = true ∧
-    probezeitHoechstdauerEingehalten ⟨2027, 1, 1⟩ ⟨2027, 4, 1⟩ = false := by
+    probezeitHoechstdauerEingehalten ⟨2027, 1, 1⟩ ⟨2027, 3, 31⟩ = .ja ∧
+    probezeitHoechstdauerEingehalten ⟨2027, 1, 1⟩ ⟨2027, 4, 1⟩ = .nein := by
   decide
 
 /-- Grenze beidseitig (§ 11 Abs 1): 2 Verlängerungen mit zusammen 24 Monaten zulässig, 25 Monate nicht, eine dritte Verlängerung
@@ -214,8 +221,8 @@ theorem sbg_befristung_grenze :
 /-- Feststehend schlägt offen: eine überschrittene Probezeit ist `.nein`, auch bei offener Wertung. -/
 theorem probezeit_ueberschritten_nein (verhaeltnis : Wertung) :
     probezeitWirksam ⟨2027, 1, 1⟩ ⟨2027, 4, 2⟩ verhaeltnis = .nein := by
-  have h : probezeitHoechstdauerEingehalten ⟨2027, 1, 1⟩ ⟨2027, 4, 2⟩ = false := by decide
-  simp [probezeitWirksam, h]
+  have h : probezeitHoechstdauerEingehalten ⟨2027, 1, 1⟩ ⟨2027, 4, 2⟩ = .nein := by decide
+  simp [probezeitWirksam, h, Wertung.und]
 
 /-- Beispiel (Nicht-Leerheit): Probezeit bis 31. März 2027 mit angemessener Wertung ist wirksam. -/
 example : probezeitWirksam ⟨2027, 1, 1⟩ ⟨2027, 3, 31⟩ .ja = .ja := by decide
@@ -226,12 +233,20 @@ example : probezeitWirksam ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ .offen = .offen := 
 /-- Beispiel: bei Verlängerung für dieselbe Funktion greift Satz 3 (keine neue Probezeit), bei anderer Funktion greift er nicht. -/
 example : keineNeueProbezeit true true = true ∧ keineNeueProbezeit true false = false := by decide
 
-/-- Klemmregel des Kalenders (Lesart): Beginn am 30. November 2026, drei Monate danach ist der 28. Februar 2027; der letzte
-zulässige Tag der Probezeit ist der 27. Februar, am 28. Februar nicht mehr. -/
+/-- Klemmregel des Kalenders (offene Zählweise): Beginn am 30. November 2026, drei Monate danach ist (geklemmt) der 28. Februar
+2027. Der 27. Februar als letzter Tag hält die Höchstdauer ein; der 28. Februar ist offen (zählt man vom Vortag des Beginns,
+29. November, endet die Frist am 28. Februar, sonst am 27.); der 1. März hält sie nicht ein. Ohne Klemmregel (Beginn am 1. Jänner)
+gibt es keinen offenen Tag: der 1. April ist `nein` (`sbg_probezeit_grenze`). -/
 theorem sbg_probezeit_klemmregel :
-    probezeitHoechstdauerEingehalten ⟨2026, 11, 30⟩ ⟨2027, 2, 27⟩ = true ∧
-    probezeitHoechstdauerEingehalten ⟨2026, 11, 30⟩ ⟨2027, 2, 28⟩ = false := by
+    probezeitHoechstdauerEingehalten ⟨2026, 11, 30⟩ ⟨2027, 2, 27⟩ = .ja ∧
+    probezeitHoechstdauerEingehalten ⟨2026, 11, 30⟩ ⟨2027, 2, 28⟩ = .offen ∧
+    probezeitHoechstdauerEingehalten ⟨2026, 11, 30⟩ ⟨2027, 3, 1⟩ = .nein := by
   decide
+
+/-- Beispiel: am offenen Tag der Klemmregel bleibt die Wirksamkeit offen, auch wenn die Angemessenheit bejaht ist; eine verneinte
+Angemessenheit entscheidet trotzdem (`nein`). -/
+example : probezeitWirksam ⟨2026, 11, 30⟩ ⟨2027, 2, 28⟩ .ja = .offen ∧
+    probezeitWirksam ⟨2026, 11, 30⟩ ⟨2027, 2, 28⟩ .nein = .nein := by decide
 
 /-- Beispiel: Kündigung nach 30 Monaten, Frist 2 Monate, mit Begründungspflicht. -/
 example : kuendigungsfrist 30 = .monate 2 ∧ begruendungUnbefristet 30 = .pflicht := by decide

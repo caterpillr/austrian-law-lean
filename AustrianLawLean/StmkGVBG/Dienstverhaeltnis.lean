@@ -33,7 +33,8 @@ Abs 2 (Auszug): „… mit dem Ablauf eines Kalendermonates zu enden. Bei der Be
 
 * **Dauer in vollen Monaten (Lesart):** wie in den anderen Modulen der Gruppe; ob ein angefangener Monat zählt, sagt der Text
   nicht. Die Zurechnung früherer Dienstzeiten nach § 24 Abs 10 ist nicht modelliert; die Dauer ist Eingabe.
-* **Probezeit bis zum letzten Tag (Lesart):** wie in SbgGVBG: die Probezeit gilt bis einschließlich des Tages `ende`.
+* **Probezeit bis zum letzten Tag (Lesart):** wie in SbgGVBG: die Probezeit gilt bis einschließlich des Tages `ende`; bei der
+  Klemmregel (Beginn an einem Tag, den der dritte Monat danach nicht hat) ist der geklemmte Tag `offen` (`stmk_probezeit_klemmregel`).
 * **Teilzeit unter der Hälfte (Tatsache):** Ob die Wochenarbeitszeit weniger als die Hälfte der Vollzeit beträgt, ist eine
   Eingabe (`teilzeitUnterHaelfte`) und keine Voreinstellung.
 * **Keine Regelung vor einem Jahr (Ausgang ‚nicht geregelt‘):** § 35 Abs 1 ordnet die schriftliche Kündigung mit Grund erst ab
@@ -83,6 +84,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.StmkGVBG.Dienstverhaeltnis
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.GemVBG
 
 /-- § 36 Abs 1 GVBG: Kündigungsfrist nach der Dauer des Dienstverhältnisses in vollen Monaten. Staffel: weniger als 6 Monate
@@ -110,10 +112,14 @@ def begruendungStmk (dauerMonate : Nat) (teilzeitUnterHaelfte : Bool) : Begruend
   let schwelle := if teilzeitUnterHaelfte then 24 else 12
   if schwelle ≤ dauerMonate then .schriftlichMitGrund else .nichtGeregelt
 
-/-- § 8 Abs 4 GVBG: Probezeit höchstens drei Monate. Eingehalten ist sie, wenn der letzte Tag `ende` vor dem Datum drei Monate nach
-dem Beginn liegt (`Datum.plusMonate`, Lesart). -/
-def probezeitEingehalten (beginn ende : Datum) : Bool :=
-  Datum.lt ende (Datum.plusMonate beginn 3)
+/-- § 8 Abs 4 Satz 4 GVBG: Probezeit höchstens drei Monate. `ja`, wenn der letzte Tag `ende` vor dem Datum drei Monate nach dem
+Beginn liegt (`Datum.plusMonate`, Lesart); der geklemmte Tag bei fehlendem Monatstag ist `offen` (offene Zählweise wie in
+`AustrianLawLean.SbgGVBG.Dienstverhaeltnis.probezeitHoechstdauerEingehalten`); später `nein`. -/
+def probezeitEingehalten (beginn ende : Datum) : Wertung :=
+  let grenze := Datum.plusMonate beginn 3
+  if Datum.lt ende grenze then .ja
+  else if ende = grenze ∧ grenze.tag < beginn.tag then .offen
+  else .nein
 
 /-- § 8 Abs 4 GVBG: Befristung, zwei Verlängerungen, insgesamt höchstens zwei Jahre (24 Monate). Die Karenzfälle des Abs 4 Satz 3
 sind Tatsachen (`ausnahme`) und ergeben `ausnahmeNichtModelliert`. -/
@@ -157,8 +163,16 @@ theorem stmk_befristung_grenze :
 /-- Grenze beidseitig (§ 8 Abs 4): Beginn am 1. Jänner 2027: letzter zulässiger Tag der Probezeit ist der 31. März 2027, am
 1. April nicht mehr. -/
 theorem stmk_probezeit_grenze :
-    probezeitEingehalten ⟨2027, 1, 1⟩ ⟨2027, 3, 31⟩ = true ∧
-    probezeitEingehalten ⟨2027, 1, 1⟩ ⟨2027, 4, 1⟩ = false := by
+    probezeitEingehalten ⟨2027, 1, 1⟩ ⟨2027, 3, 31⟩ = .ja ∧
+    probezeitEingehalten ⟨2027, 1, 1⟩ ⟨2027, 4, 1⟩ = .nein := by
+  decide
+
+/-- Klemmregel (offene Zählweise): Beginn am 31. Jänner 2027, drei Monate danach ist (geklemmt) der 30. April; der 29. April hält
+die Höchstdauer ein, der 30. April ist offen, der 1. Mai nicht. -/
+theorem stmk_probezeit_klemmregel :
+    probezeitEingehalten ⟨2027, 1, 31⟩ ⟨2027, 4, 29⟩ = .ja ∧
+    probezeitEingehalten ⟨2027, 1, 31⟩ ⟨2027, 4, 30⟩ = .offen ∧
+    probezeitEingehalten ⟨2027, 1, 31⟩ ⟨2027, 5, 1⟩ = .nein := by
   decide
 
 /-- Beispiel (Nicht-Leerheit): Kündigung nach 30 Monaten, Frist 2 Monate, schriftlich mit Grund. -/
