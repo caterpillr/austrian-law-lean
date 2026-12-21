@@ -5,6 +5,8 @@ import AustrianLawLean.StPO.EinspruchAnklageschrift
 import AustrianLawLean.StPO.AntragFortfuehrung
 import AustrianLawLean.StPO.BeginnHauptverhandlung
 import AustrianLawLean.StPO.Schuldspruch
+import AustrianLawLean.StPO.VerfahrenVorLandesgericht
+import AustrianLawLean.StPO.Mandatsverfahren
 
 /-!
 # Der Gang des Strafverfahrens (StPO) als Diagramm
@@ -22,12 +24,12 @@ verlinkten Modulen (`Beendigung`, `AntragFortfuehrung`, `AnklageErhebung`, `Eins
 
 * **Die erste Phase folgt `Beendigung.ausgang` (`ablaufWeg_endet_im_ergebnis`, `ablaufWeg_folgt_kanten`, `ablaufWeg_antworten`):** Für jede Lage führt der Weg über die Fragen nach §§ 190, 191, 192 und 198 in den Knoten,
   der dem Ausgang entspricht.
-* **Der übrige Weg ist von Hand gesetzt.** Gebunden sind dort die Fristen und die Form der Anklage (`form_kanten`).
+* **Der übrige Weg ist von Hand gesetzt.** Gebunden sind dort die Fristen und die Form der Anklage (`form_kanten`); dass die Ausgänge vollständig sind, ist nicht bewiesen. ‚Geringfügigkeit‘ und ‚Diversion geboten‘ sind Wertungen, das Modul rechnet sie als ja oder nein.
 * **Jeder Knoten ist ein Link (`ablauf_verlinkt`).**
 
 ## Nicht modelliert
 
-* Die Zuweisung an ein anderes Gericht und die Vorlage an den Obersten Gerichtshof (§ 215 Abs 4), die Vorbereitung der Hauptverhandlung, das Mandatsverfahren (§ 491), das Verfahren vor dem Geschworenengericht und
+* Die Vorlage an den Obersten Gerichtshof (§ 215 Abs 4), die Vorbereitung der Hauptverhandlung, das Mandatsverfahren im Einzelnen (§ 491), das Verfahren vor dem Geschworenengericht und
   besondere Verfahren. Die Diversion ist nur als Ergebnis gezeichnet, nicht ihre Durchführung.
 
 Keine Rechtsauskunft. Siehe README.
@@ -71,8 +73,8 @@ theorem einspruchsfrist_diagramm (k : Grundlagen.Fristende.Fristkalender) (a : A
     EinspruchAnklageschrift.einspruchFristEnde k false (some a) none =
       some (.am (Fristberechnung84.fristende k a einspruchsfristTage)) := rfl
 
-/-- **Satz (Anmelde- und Ausführungsfrist):** drei Tage und vier Wochen, so wie die Kanten sie nennen. -/
-theorem rechtsmittelfristen_diagramm : anmeldefrist = 3 ∧ ausfuehrungsfristWochen = 4 := by decide
+/-- **Satz (die Fristen der Kanten):** vierzehn Tage für die Fortführung, drei Tage für die Anmeldung, vier Wochen für die Ausführung, so wie die Kantentexte sie nennen. -/
+theorem rechtsmittelfristen_diagramm : fortfuehrungsfristTage = 14 ∧ anmeldefrist = 3 ∧ ausfuehrungsfristWochen = 4 := by decide
 
 /-- Der Endknoten bzw. Knoten zum Ausgang des Ermittlungsverfahrens. -/
 def ausgangKnoten : Beendigung.Ausgang → String
@@ -85,6 +87,26 @@ def ausgangKnoten : Beendigung.Ausgang → String
 /-- Die Kante mit dem Anschluss ‚ja‘ oder ‚nein‘. -/
 private def k (von nach beschriftung : String) : Kante := { von := von, nach := nach, beschriftung := beschriftung }
 
+/-- Der Name eines Spruchkörpers, wie ihn die Kantentexte nennen. -/
+def gerichtName : Hauptverfahrensgericht → String
+  | .bezirksgericht => "Bezirksgericht"
+  | .landesgerichtEinzelrichter => "Einzelrichter"
+  | .schoeffengericht => "Schöffengericht"
+  | .geschworenengericht => "Geschworenengericht"
+
+/-- Der Knoten zu einer Form der Anklage. -/
+def formKnoten : AnklageErhebung.Anklageform → String
+  | .anklageschrift => "anklageschrift"
+  | .strafantrag => "strafantrag"
+
+/-- Die Kanten von der Frage nach der Form: je Form eine, beschriftet mit den Gerichten, bei denen `anklageform` sie gibt. -/
+def formKanten : List Kante :=
+  ([.anklageschrift, .strafantrag] : List AnklageErhebung.Anklageform).map fun f =>
+    { von := "form", nach := formKnoten f,
+      beschriftung := "\noder ".intercalate
+        ((([.bezirksgericht, .landesgerichtEinzelrichter, .schoeffengericht, .geschworenengericht] : List Hauptverfahrensgericht).filter
+          fun g => decide (AnklageErhebung.anklageform g = f)).map gerichtName) }
+
 /-- Das Diagramm zum Gang des Strafverfahrens. -/
 def ablaufDiagramm : Diagramm where
   titel := "Gang eines Strafverfahrens"
@@ -93,18 +115,24 @@ def ablaufDiagramm : Diagramm where
     [ kn "ermittlung" "Ermittlungsverfahren" .anfang `AustrianLawLean.StPO.Beendigung ``Beendigung.ausgang "NOR40267188",
       kn "q190" "Einstellungsgrund?\n(§ 190)" .zwischen `AustrianLawLean.StPO.Beendigung ``Beendigung.einstellungGeboten "NOR40267188",
       kn "q191" "Geringfügigkeit?\n(§ 191)" .zwischen `AustrianLawLean.StPO.Beendigung ``Beendigung.geringfuegig "NOR40092941",
-      kn "q192" "Einstellung nach § 192\n(oder anderer Grund)\ngemeldet?" .zwischen `AustrianLawLean.StPO.Beendigung ``Beendigung.ausgang "NOR40173769",
+      kn "q192" "Absehen nach § 192 (einzelne\nvon mehreren Taten, Ermessen) oder\nanderer Einstellungsgrund?" .zwischen `AustrianLawLean.StPO.Beendigung ``Beendigung.ausgang "NOR40173769",
       kn "qdiv" "Diversion geboten?\n(§§ 198 ff)" .zwischen `AustrianLawLean.StPO.Diversion ``Diversion.ergebnis "NOR40189442",
-      kn "e190" "Einstellung\n(§ 190)" .ende `AustrianLawLean.StPO.Beendigung ``Beendigung.einstellungGeboten "NOR40267188",
-      kn "e191" "Einstellung\nwegen Geringfügigkeit (§ 191)" .ende `AustrianLawLean.StPO.Beendigung ``Beendigung.geringfuegig "NOR40092941",
-      kn "e192" "Einstellung\n(§ 192 oder anderer Grund)" .ende `AustrianLawLean.StPO.Beendigung ``Beendigung.Ausgang.einstellung192 "NOR40173769",
+      kn "e190" "Einstellung\n(§ 190)" .zwischen `AustrianLawLean.StPO.Beendigung ``Beendigung.einstellungGeboten "NOR40267188",
+      kn "e191" "Einstellung\nwegen Geringfügigkeit (§ 191)" .zwischen `AustrianLawLean.StPO.Beendigung ``Beendigung.geringfuegig "NOR40092941",
+      kn "e192" "Einstellung\n(§ 192 oder anderer Grund)" .zwischen `AustrianLawLean.StPO.Beendigung ``Beendigung.Ausgang.einstellung192 "NOR40173769",
       kn "diversion" "Rücktritt von der\nVerfolgung (Diversion)" .ende `AustrianLawLean.StPO.Diversion ``Diversion.ergebnis "NOR40189442",
       kn "fortfuehrung" "Antrag auf Fortführung\n(§ 195, Opfer)" .zwischen `AustrianLawLean.StPO.AntragFortfuehrung ``AntragFortfuehrung.opferFristEnde "NOR40267189",
+      kn "fortentscheid" "Staatsanwaltschaft oder\nGericht entscheidet\n(§§ 195, 196)" .zwischen `AustrianLawLean.StPO.AntragFortfuehrung ``AntragFortfuehrung.entscheidung "NOR40181051",
+      kn "fortabgewiesen" "Antrag zurück- oder\nabgewiesen (§ 196 Abs 2)" .ende `AustrianLawLean.StPO.AntragFortfuehrung ``AntragFortfuehrung.entscheidung "NOR40181051",
       kn "weiter" "Verfolgung geht weiter" .zwischen `AustrianLawLean.StPO.Beendigung ``Beendigung.Ausgang.weiterVerfolgung "NOR40092952",
       kn "form" "Anklage beim zuständigen Gericht:\nwelche Form?\n(§ 210 Abs 1)" .zwischen `AustrianLawLean.StPO.AnklageErhebung ``AnklageErhebung.anklageform "NOR40092952",
       kn "anklageschrift" "Anklageschrift\n(Schöffen- und Geschworenengericht)" .zwischen `AustrianLawLean.StPO.AnklageErhebung ``AnklageErhebung.anklageEinzubringen "NOR40092952",
       kn "strafantrag" "Strafantrag\n(Einzelrichter, Bezirksgericht)" .zwischen `AustrianLawLean.StPO.AnklageErhebung ``AnklageErhebung.anklageform "NOR40092952",
-      kn "einspruch" "Einspruch: Oberlandesgericht\nentscheidet (§§ 214, 215)" .zwischen `AustrianLawLean.StPO.EinspruchAnklageschrift ``EinspruchAnklageschrift.erledigungPflicht "NOR40189472",
+      kn "pruefung" "Gericht prüft den\nStrafantrag\n(§§ 450, 451, 485)" .zwischen `AustrianLawLean.StPO.VerfahrenVorLandesgericht ``VerfahrenVorLandesgericht.erledigungNach485 "NOR40189478",
+      kn "strafzurueck" "Unzuständigkeit, Zurückweisung\noder Einstellung" .ende `AustrianLawLean.StPO.VerfahrenVorLandesgericht ``VerfahrenVorLandesgericht.erledigungNach485 "NOR40189478",
+      kn "strafverfuegung" "Strafverfügung ohne\nHauptverhandlung (§ 491)" .ende `AustrianLawLean.StPO.Mandatsverfahren ``Mandatsverfahren.strafverfuegungBefugnis "NOR40164043",
+      kn "anderesgericht" "Zuweisung an das zuständige\nGericht (§ 215 Abs 4)" .ende `AustrianLawLean.StPO.EinspruchAnklageschrift ``EinspruchAnklageschrift.erledigungPflicht "NOR40189472",
+      kn "einspruch" "Oberlandesgericht entscheidet\n(§§ 213 Abs 6, 214, 215)" .zwischen `AustrianLawLean.StPO.EinspruchAnklageschrift ``EinspruchAnklageschrift.erledigungPflicht "NOR40189472",
       kn "einstellung215" "Einstellung\nauf Einspruch (§ 215 Abs 2)" .ende `AustrianLawLean.StPO.EinspruchAnklageschrift ``EinspruchAnklageschrift.erledigungPflicht "NOR40189472",
       kn "rechtswirksam" "Anklageschrift rechtswirksam\n(§ 213 Abs 4)" .zwischen `AustrianLawLean.StPO.EinspruchAnklageschrift ``EinspruchAnklageschrift.rechtswirksamkeitBewirkt "NOR40050672",
       kn "hauptverhandlung" "Hauptverhandlung\n(§ 239)" .zwischen `AustrianLawLean.StPO.BeginnHauptverhandlung ``BeginnHauptverhandlung.hauptverhandlungBegonnen "NOR40221595",
@@ -117,21 +145,28 @@ def ablaufDiagramm : Diagramm where
       k "q191" "e191" "ja", k "q191" "q192" "nein",
       k "q192" "e192" "ja", k "q192" "qdiv" "nein",
       k "qdiv" "diversion" "ja", k "qdiv" "weiter" "nein",
-      { von := "e190", nach := "fortfuehrung", beschriftung := s!"binnen {fortfuehrungsfristTage} Tagen ab\nVerständigung (§ 195 Abs 2)", frist := true },
-      { von := "e191", nach := "fortfuehrung", beschriftung := s!"binnen {fortfuehrungsfristTage} Tagen", frist := true },
-      { von := "e192", nach := "fortfuehrung", beschriftung := s!"binnen {fortfuehrungsfristTage} Tagen", frist := true },
-      k "weiter" "form" "Verurteilung nahe liegend",
-      k "form" "anklageschrift" "Kollegialgericht", k "form" "strafantrag" "sonst",
-      { von := "anklageschrift", nach := "einspruch", beschriftung := s!"Einspruch binnen {einspruchsfristTage} Tagen\n(§ 213 Abs 2)", frist := true },
-      k "anklageschrift" "rechtswirksam" "kein fristgerechter\nEinspruch",
-      k "einspruch" "rechtswirksam" "Einspruch abgewiesen\n(§ 215 Abs 6)",
+      { von := "e190", nach := "fortfuehrung", beschriftung := "binnen vierzehn Tagen\nab Verständigung (§ 195 Abs 2)", frist := true },
+      { von := "e191", nach := "fortfuehrung", beschriftung := "binnen vierzehn Tagen\nab Verständigung", frist := true },
+      { von := "e192", nach := "fortfuehrung", beschriftung := "binnen vierzehn Tagen\nab Verständigung", frist := true },
+      k "fortfuehrung" "fortentscheid" "",
+      k "fortentscheid" "ermittlung" "Verfahren wird\nfortgeführt",
+      k "fortentscheid" "fortabgewiesen" "",
+      k "weiter" "form" "Sachverhalt geklärt und\nVerurteilung nahe liegend",
+      k "weiter" "ermittlung" "sonst: weiter\nermitteln" ] ++ formKanten ++
+    [ { von := "anklageschrift", nach := "einspruch", beschriftung := "Einspruch binnen 14 Tagen ab\nZustellung (§ 213 Abs 2), oder\nBedenken des Gerichts (§ 213 Abs 6)", frist := true },
+      k "anklageschrift" "rechtswirksam" "kein fristgerechter Einspruch\nund keine Bedenken gegen die\nZuständigkeit (§ 213 Abs 4)",
+      k "einspruch" "rechtswirksam" "sonst: abgewiesen\n(§ 215 Abs 6)",
       k "einspruch" "einstellung215" "§ 215 Abs 2",
+      k "einspruch" "anderesgericht" "§ 215 Abs 4",
       k "einspruch" "ermittlung" "Anklageschrift zurückgewiesen\n(§ 215 Abs 3)",
       k "rechtswirksam" "hauptverhandlung" "",
-      k "strafantrag" "hauptverhandlung" "",
+      k "strafantrag" "pruefung" "",
+      k "pruefung" "strafzurueck" "",
+      k "pruefung" "strafverfuegung" "auf Antrag der\nStaatsanwaltschaft",
+      k "pruefung" "hauptverhandlung" "sonst",
       k "hauptverhandlung" "urteil" "",
-      { von := "urteil", nach := "anmeldung", beschriftung := s!"binnen {anmeldefrist} Tagen", frist := true },
-      { von := "anmeldung", nach := "rechtsmittel", beschriftung := "binnen vier Wochen\nab Anmeldung oder Zustellung", frist := true } ]
+      { von := "urteil", nach := "anmeldung", beschriftung := "binnen drei Tagen ab\nVerkündung oder Verständigung", frist := true },
+      { von := "anmeldung", nach := "rechtsmittel", beschriftung := "Ausführung binnen vier Wochen ab\nAnmeldung oder späterer Zustellung\nder Urteilsabschrift", frist := true } ]
 
 /-- Der Weg durch die erste Phase: `Beendigung.ausgang` bestimmt den Fallunterschied. -/
 def ablaufWeg (g : Beendigung.Einstellungsgruende) (stoerwertGering geboten : Bool) (d : Diversion.Fall) : List String :=
@@ -175,11 +210,14 @@ theorem ablaufWeg_antworten (g : Beendigung.Einstellungsgruende) (s b : Bool) (d
   all_goals simp only [*, Bool.false_eq_true, ↓reduceIte, decide_true, decide_false]
   all_goals rfl
 
-/-- **Satz (die Form der Anklage):** Die Kante ‚Kollegialgericht‘ führt zur Anklageschrift genau für die Gerichte, bei denen `anklageform` die Anklageschrift gibt. -/
-theorem form_kanten (s : Hauptverfahrensgericht) :
-    (AnklageErhebung.anklageform s = .anklageschrift ↔ s = .schoeffengericht ∨ s = .geschworenengericht) ∧
-    (AnklageErhebung.anklageform s = .strafantrag ↔ s = .bezirksgericht ∨ s = .landesgerichtEinzelrichter) := by
-  cases s <;> decide
+/-- Führen in die beiden Knoten der Anklage genau die Kanten von der Frage nach der Form, mit den Gerichten der Funktion, und geht von ihr keine andere aus? -/
+def formKantenStimmen (d : Diagramm) : Bool :=
+  (d.kanten.filter fun e => e.von == "form" || e.nach == "anklageschrift" || e.nach == "strafantrag").map (fun e => (e.von, e.nach, e.beschriftung)) ==
+    [("form", "anklageschrift", "Schöffengericht\noder Geschworenengericht"), ("form", "strafantrag", "Bezirksgericht\noder Einzelrichter")]
+
+/-- **Satz (die Form der Anklage):** Die Kanten zur Anklageschrift und zum Strafantrag sind genau die von der Frage nach der Form, beschriftet mit den Gerichten, bei denen `anklageform` die jeweilige Form gibt. -/
+theorem form_kanten : formKantenStimmen ablaufDiagramm = true ∧ ∀ g, hatKante ablaufDiagramm "form" (formKnoten (AnklageErhebung.anklageform g)) = true :=
+  ⟨by decide +kernel, fun g => by cases g <;> decide +kernel⟩
 
 /-- **Satz (jeder Knoten ist ein Link).** -/
 theorem ablauf_verlinkt : alleKnotenVerlinkt ablaufDiagramm = true := by decide +kernel

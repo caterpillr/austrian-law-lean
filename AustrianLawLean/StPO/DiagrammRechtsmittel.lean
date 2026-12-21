@@ -12,19 +12,20 @@ Dieses Modul **ändert kein Modul der StPO**. Es zeichnet für jeden Spruchkörp
 
 ## Befunde
 
-* **Ein Rechtsmittel ist genau dann gezeichnet, wenn die Funktion eine Anmeldefrist nennt (`kanten_nur_mit_frist`)**; die Instanz am Ende jeder Kette ist die der Funktion (`instanz_kanten`).
+* **Ein Rechtsmittel ist genau dann gezeichnet, wenn die Funktion eine Anmeldefrist nennt (`kanten_nur_mit_frist`)**; die Instanz am Ende jeder Kette ist die der Funktion (`instanz_kanten`), und darüber hinaus steht keine Kante im Bild (`kanten_genau`).
+* **Die Nichtigkeitsbeschwerde gegen Urteile des Bezirksgerichts und des Einzelrichters ist kein Ausgang:** Sie ist nicht gezeichnet; die Nichtigkeitsgründe werden dort mit der Berufung geltend gemacht (Kantentext).
 * **Ist außer über die Berufung auch über eine Nichtigkeitsbeschwerde zu entscheiden, entscheidet der Oberste Gerichtshof auch über die Berufung (`nb_und_berufung_an_ogh`)**, außer er geht nach § 285i vor.
 * **Jeder Knoten ist ein Link (`rechtsmittel_verlinkt`).**
 
 ## Nicht modelliert
 
-* Die Beschwerde gegen Beschlüsse, der Einspruch gegen Abwesenheitsurteile, Wiederaufnahme und Erneuerung; die Ausnahmen der Fristläufe (Abwesenheit: Verständigung; Verlängerung) stehen in den Modulen, nicht im Bild.
+* Die Beschwerde gegen Beschlüsse, der Einspruch gegen Abwesenheitsurteile (§ 427 Abs 3), Wiederaufnahme und Erneuerung; die Ausnahmen der Fristläufe (Abwesenheit: Verständigung; Verlängerung) stehen in den Modulen, nicht im Bild.
   Die Ausführungsfristen beider Rechtsmittel sind vier Wochen und rücken auf den nächsten Werktag (§ 84 Abs 1 Z 3 und 5).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Rechtsmittel gegen Urteile nach Spruchkörper als Diagramm (Anmelde- und Ausführungsfrist, Instanz), Links auf Code und RIS | `kanten_nur_mit_frist`, `instanz_kanten`, `nb_und_berufung_an_ogh`, `rechtsmittel_verlinkt`
+-- Modultabelle: Rechtsmittel gegen Urteile nach Spruchkörper als Diagramm (Anmelde- und Ausführungsfrist, Instanz), Links auf Code und RIS | `kanten_nur_mit_frist`, `instanz_kanten`, `kanten_genau`, `nb_und_berufung_an_ogh`, `rechtsmittel_verlinkt`
 
 namespace AustrianLawLean.StPO.DiagrammRechtsmittel
 
@@ -88,21 +89,37 @@ private def urteil (id text nor : String) : Knoten :=
 private def ber (id text nor : String) : Knoten :=
   kn id text .zwischen `AustrianLawLean.StPO.Beendigung ``Beendigung.ausfuehrungsfristEnde nor
 
+/-- Die Frist in Worten, wie das Gesetz sie nennt (drei Tage). -/
+def tageWort (n : Nat) : String := if n = 3 then "drei" else toString n
+
+/-- Was das Rechtsmittel gegen dieses Urteil angreifen kann: Gegen Urteile des Bezirksgerichts und des Einzelrichters geht die Berufung auch wegen Nichtigkeitsgründen (§ 464 Z 1, § 489 Abs 1), gegen Urteile
+    des Schöffen- und Geschworenengerichts nur gegen Strafe und privatrechtliche Ansprüche (§ 283 Abs 1, § 346). -/
+def rechtsmittelText (g : Hauptverfahrensgericht) : Rechtsmittelart → String
+  | .nichtigkeitsbeschwerde => "Nichtigkeitsbeschwerde"
+  | .berufung => match g with
+    | .bezirksgericht | .landesgerichtEinzelrichter => "Berufung (auch wegen Nichtigkeit)"
+    | .schoeffengericht | .geschworenengericht => "Berufung (nur Strafe und Ansprüche)"
+
 /-- Die Kante ‚Anmeldung‘: nur, wenn `anmeldetage` eine Frist nennt, sonst leer. -/
 def anmeldeKanten (g : Hauptverfahrensgericht) (r : Rechtsmittelart) : List Kante :=
   match anmeldetage g r with
   | some n =>
     [{ von := urteilKnoten g, nach := angemeldetKnoten g r,
-       beschriftung := (if r = .berufung then "Berufung" else "Nichtigkeitsbeschwerde") ++ s!": Anmeldung\nbinnen {n} Tagen", frist := true }]
+       beschriftung := rechtsmittelText g r ++ s!":\nanmelden binnen {tageWort n} Tagen ab\nVerkündung oder Verständigung", frist := true }]
   | none => []
 
-/-- Die Kante ‚Ausführung‘ zur Instanz, je Gericht und Rechtsmittel einmal. -/
+/-- Der Text der Ausführungsfrist (§ 285 Abs 1, § 294 Abs 2, § 467 Abs 1). -/
+def ausfuehrungsText : String := "Ausführung binnen vier Wochen ab\nAnmeldung oder späterer Zustellung\nder Urteilsabschrift"
+
+/-- Die Kante ‚Ausführung‘ zur Instanz, je Gericht und Rechtsmittel einmal. Bei der Berufung am Kollegialgericht sagt sie, dass das Oberlandesgericht nur über die Berufung allein (oder nach § 285i) entscheidet. -/
 def ausfuehrungsKante (g : Hauptverfahrensgericht) (r : Rechtsmittelart) : Kante :=
   { von := angemeldetKnoten g r, nach := instanzKnoten (rechtsmittelgericht g r),
-    beschriftung := match r with
-      | .berufung => "Ausführung binnen vier Wochen"
-      | .nichtigkeitsbeschwerde => "Ausführung binnen vier Wochen",
+    beschriftung := if r = .berufung ∧ rechtsmittelgericht g r = .oberlandesgericht ∧ angemeldetKnoten g r = "kber" then
+      "Berufung allein (oder § 285i):\n" ++ ausfuehrungsText else ausfuehrungsText,
     frist := true }
+
+/-- Die Beschriftung der Kante, mit der die Berufung neben der Nichtigkeitsbeschwerde an den Obersten Gerichtshof geht (§ 296 Abs 1). -/
+def mitNbText : String := "neben Nichtigkeitsbeschwerde,\naußer § 285i (§ 296 Abs 1)"
 
 /-- Das Diagramm: vier Urteile, die angemeldeten Rechtsmittel und die Instanzen. -/
 def rechtsmittelDiagramm : Diagramm where
@@ -118,8 +135,7 @@ def rechtsmittelDiagramm : Diagramm where
       ber "kber" "Berufung angemeldet\n(§ 294)" "NOR40267194",
       kn "knb" "Nichtigkeitsbeschwerde\nangemeldet (§ 285)" .zwischen `AustrianLawLean.StPO.AusfuehrungNichtigkeitsbeschwerde
         ``AusfuehrungNichtigkeitsbeschwerde.nichtigkeitsbeschwerdeAusfuehrungEnde "NOR40124606",
-      kn "kein" "Nichtigkeitsbeschwerde\nnicht zulässig\n(§§ 463, 489)" .verletzt `AustrianLawLean.StPO.Beendigung ``Beendigung.anmeldefristTage "NOR40093569",
-      kn "lg" "Landesgericht\n(Senat)" .ende `AustrianLawLean.StPO.Rechtsmittelgerichte ``Rechtsmittelgerichte.rechtsmittelgericht "NOR40263194",
+      kn "lg" "Landesgericht\n(Senat)" .ende `AustrianLawLean.StPO.Rechtsmittelgerichte ``Rechtsmittelgerichte.rechtsmittelgericht "NOR40279849",
       kn "olg" "Oberlandesgericht" .ende `AustrianLawLean.StPO.Rechtsmittelgerichte ``Rechtsmittelgerichte.rechtsmittelgericht "NOR40263194",
       kn "ogh" "Oberster Gerichtshof" .ende `AustrianLawLean.StPO.Rechtsmittelgerichte ``Rechtsmittelgerichte.rechtsmittelgericht "NOR40050493" ]
   kanten :=
@@ -129,13 +145,11 @@ def rechtsmittelDiagramm : Diagramm where
     anmeldeKanten .geschworenengericht .berufung ++ anmeldeKanten .geschworenengericht .nichtigkeitsbeschwerde ++
     [ ausfuehrungsKante .bezirksgericht .berufung, ausfuehrungsKante .landesgerichtEinzelrichter .berufung,
       ausfuehrungsKante .schoeffengericht .berufung, ausfuehrungsKante .schoeffengericht .nichtigkeitsbeschwerde,
-      { von := "ubg", nach := "kein", beschriftung := "" }, { von := "uer", nach := "kein", beschriftung := "" },
-      { von := "kber", nach := "ogh", beschriftung := "auch über Nichtigkeits-\nbeschwerde zu entscheiden\n(§ 296 Abs 1)", linie := .gestrichelt } ]
+      { von := "kber", nach := "ogh", beschriftung := mitNbText, linie := .gestrichelt } ]
 
-/-- **Satz (Rechtsmittel nur mit Frist):** Die Kante vom Urteil zum angemeldeten Rechtsmittel steht genau dann im Bild, wenn `anmeldefristTage` eine Frist nennt; sonst führt für die Nichtigkeitsbeschwerde eine Kante zum Knoten ‚nicht zulässig‘. -/
+/-- **Satz (Rechtsmittel nur mit Frist):** Die Kante vom Urteil zum angemeldeten Rechtsmittel steht genau dann im Bild, wenn `anmeldefristTage` eine Frist nennt. -/
 theorem kanten_nur_mit_frist (g : Hauptverfahrensgericht) (r : Rechtsmittelart) :
-    hatKante rechtsmittelDiagramm (urteilKnoten g) (angemeldetKnoten g r) = (anmeldetage g r).isSome ∨ (anmeldetage g r = none ∧
-      hatKante rechtsmittelDiagramm (urteilKnoten g) "kein" = true) := by
+    hatKante rechtsmittelDiagramm (urteilKnoten g) (angemeldetKnoten g r) = (anmeldetage g r).isSome := by
   cases g <;> cases r <;> decide +kernel
 
 /-- **Satz (die Instanz ist die der Funktion):** Zu jedem zulässigen Rechtsmittel führt eine Kante vom angemeldeten Rechtsmittel zum Gericht `rechtsmittelgericht`. -/
@@ -144,11 +158,27 @@ theorem instanz_kanten (g : Hauptverfahrensgericht) (r : Rechtsmittelart) (h : (
   revert h
   cases g <;> cases r <;> decide +kernel
 
-/-- **Satz (Berufung neben der Nichtigkeitsbeschwerde):** Ohne Rückziehung und nicht zur Wahrung des Gesetzes entscheidet der Oberste Gerichtshof über die Berufung mit (`besteht`), außer nach § 285i ist das Oberlandesgericht zuständig. -/
+/-- Alle Kanten, die die Funktionen verlangen: je zulässigem Rechtsmittel die Anmeldung und der Weg zur Instanz, dazu die Kante des § 296 Abs 1. -/
+def sollKanten : List (String × String) :=
+  ([.bezirksgericht, .landesgerichtEinzelrichter, .schoeffengericht, .geschworenengericht] : List Hauptverfahrensgericht).flatMap (fun g =>
+    ([.berufung, .nichtigkeitsbeschwerde] : List Rechtsmittelart).flatMap fun r =>
+      if (anmeldetage g r).isSome then [(urteilKnoten g, angemeldetKnoten g r), (angemeldetKnoten g r, instanzKnoten (rechtsmittelgericht g r))] else []) ++ [("kber", "ogh")]
+
+/-- Enthält das Diagramm genau die Kanten von `sollKanten`, jede einmal? -/
+def kantenStimmen (d : Diagramm) : Bool :=
+  let paare := d.kanten.map fun e => (e.von, e.nach)
+  paare.all (sollKanten.contains ·) && sollKanten.all (paare.contains ·) && decide paare.Nodup
+
+/-- **Satz (keine Kante zu viel, keine falsche, keine fehlt):** Jede Kante des Bildes ist eine, die die Funktionen verlangen, oder die des § 296 Abs 1, und jede davon steht genau einmal da. -/
+theorem kanten_genau : kantenStimmen rechtsmittelDiagramm = true := by decide +kernel
+
+/-- **Satz (Berufung neben der Nichtigkeitsbeschwerde):** Ohne Rückziehung und nicht zur Wahrung des Gesetzes entscheidet der Oberste Gerichtshof über die Berufung mit (`besteht`), außer nach § 285i ist das
+    Oberlandesgericht zuständig; so sagen es die Beschriftungen der beiden Kanten von der angemeldeten Berufung. -/
 theorem nb_und_berufung_an_ogh (w : Grundlagen.Wertung.Wertung) :
     BerufungOberlandesgericht.oghEntscheidetUeberBerufung true true false .keine w none = .besteht ∧
     BerufungOberlandesgericht.oghEntscheidetUeberBerufung true true false .keine w (some .oberlandesgericht) = .ausgeschlossen ∧
-    hatKante rechtsmittelDiagramm "kber" "ogh" = true := by
+    kantenText rechtsmittelDiagramm "kber" "ogh" = mitNbText ∧
+    kantenText rechtsmittelDiagramm "kber" "olg" = "Berufung allein (oder § 285i):\n" ++ ausfuehrungsText := by
   cases w <;> decide +kernel
 
 /-- **Satz (Fristen):** Jede Anmeldefrist im Bild ist drei Tage. -/

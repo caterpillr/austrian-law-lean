@@ -15,8 +15,8 @@ Dieses Modul **ändert kein Modul der StPO**. Es zeichnet zwei Bilder (DOT, `Gru
 
 ## Nicht modelliert
 
-* Die Festnahme (§ 170, in `Haft.festnahme`), das Verfahren der Haftverhandlung und der Beschwerde, die Kaution, der Hausarrest und die Verlängerung nach § 178 Abs 2 und 3 im Bild (die Aufrechterhaltung über
-  sechs Monate und die neuerliche Haft stehen in `HaftHoechstdauer`).
+* Die Festnahme (§ 170, in `Haft.festnahme`), das Verfahren der Haftverhandlung und der Beschwerde, die Kaution, der Hausarrest und die neuerliche Haft nach § 178 Abs 3 im Bild; die Voraussetzungen des § 178 Abs 2
+  für die Haft über sechs Monate stehen in `HaftHoechstdauer`, das Bild nennt nur den Vorbehalt.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -166,14 +166,21 @@ theorem uhaft_endknoten_erreichbar :
         some "andereHaft", some "voraussetzungenOffen", some "verhaeltnisOffen"] := by
   decide +kernel
 
-/-- Der Text einer Haftfrist. -/
+/-- Der Text einer Haftfrist im Wortlaut des § 175 Abs 2. -/
 def dauerText : Dauer → String
   | .tage n => s!"{n} Tage"
-  | .monate 1 => "1 Monat"
+  | .monate 1 => "einen Monat"
+  | .monate 2 => "zwei Monate"
   | .monate n => s!"{n} Monate"
 
-/-- Die Beschriftung der Kante zur Fortsetzung Nummer `n`: die Haftfrist nach `haftfrist n`. -/
-def fristKante (n : Nat) : String := "längstens " ++ dauerText (haftfrist n)
+/-- Der Beginn der Haftfrist nach `n` Fortsetzungen (§ 175 Abs 2 Z 1 bis 3). -/
+def fristBeginn : Nat → String
+  | 0 => "ab Verhängung"
+  | 1 => "ab erstmaliger Fortsetzung"
+  | _ => "ab weiterer Fortsetzung"
+
+/-- Die Beschriftung der Kante zur Fortsetzung Nummer `n`: die Haftfrist nach `haftfrist n` mit ihrem Beginn. -/
+def fristKante (n : Nat) : String := "längstens " ++ dauerText (haftfrist n) ++ "\n" ++ fristBeginn n
 
 /-- Die Haftfristen und die Höchstdauer: oben die Kette der Haftfristen, unten der Baum der Höchstdauer. -/
 def haftfristenDiagramm : Diagramm where
@@ -184,21 +191,23 @@ def haftfristenDiagramm : Diagramm where
       kn "erste" "erste Fortsetzung\n(Haftverhandlung)" .zwischen `AustrianLawLean.StPO.Haft ``Haft.haftfrist "NOR40189439",
       kn "weitere" "weitere Fortsetzung" .zwischen `AustrianLawLean.StPO.Haft ``Haft.haftfrist "NOR40189439",
       kn "anklage" "Anklage eingebracht:\nHaftbeschluss nicht mehr durch\ndie Haftfrist begrenzt (§ 175 Abs 5)" .ende `AustrianLawLean.StPO.Haft ``Haft.wirksamkeit "NOR40189439",
+      kn "enthaftung" "Enthaftung\n(§ 175 Abs 1)" .ende `AustrianLawLean.StPO.Haft ``Haft.haftfrist "NOR40189439",
       kn "hoechst" "Höchstdauer bis zum Beginn\nder Hauptverhandlung (§ 178 Abs 1)" .anfang `AustrianLawLean.StPO.HaftHoechstdauer ``HaftHoechstdauer.hoechstdauerMonate "NOR40164026",
       kn "qgrundh" "Haftgrund?" .zwischen `AustrianLawLean.StPO.Haft ``Haft.haftgrund "NOR40281254",
       kn "qverdunkelung" "nur Verdunkelungsgefahr?" .zwischen `AustrianLawLean.StPO.HaftHoechstdauer ``HaftHoechstdauer.nurVerdunkelung "NOR40164026",
       kn "qverbrechen" "Verbrechen?" .zwischen `AustrianLawLean.StPO.HaftHoechstdauer ``HaftHoechstdauer.hoechstdauerMonate "NOR40164026",
       kn "qfuenf" "mit mehr als 5 Jahren bedroht?" .zwischen `AustrianLawLean.StPO.HaftHoechstdauer ``HaftHoechstdauer.hoechstdauerMonate "NOR40164026",
       kn "keine" "keine Untersuchungshaft\n(kein Haftgrund)" .ende `AustrianLawLean.StPO.HaftHoechstdauer ``HaftHoechstdauer.hoechstdauerMonate "NOR40164026",
-      kn "h2" "2 Monate" .ende `AustrianLawLean.StPO.HaftHoechstdauer ``HaftHoechstdauer.hoechstdauerMonate "NOR40164026",
-      kn "h6" "6 Monate" .ende `AustrianLawLean.StPO.HaftHoechstdauer ``HaftHoechstdauer.hoechstdauerMonate "NOR40164026",
-      kn "h12" "12 Monate" .ende `AustrianLawLean.StPO.HaftHoechstdauer ``HaftHoechstdauer.hoechstdauerMonate "NOR40164026",
-      kn "h24" "24 Monate" .ende `AustrianLawLean.StPO.HaftHoechstdauer ``HaftHoechstdauer.hoechstdauerMonate "NOR40164026" ]
+      kn "h2" "höchstens zwei Monate" .ende `AustrianLawLean.StPO.HaftHoechstdauer ``HaftHoechstdauer.hoechstdauerMonate "NOR40164026",
+      kn "h6" "höchstens sechs Monate" .ende `AustrianLawLean.StPO.HaftHoechstdauer ``HaftHoechstdauer.hoechstdauerMonate "NOR40164026",
+      kn "h12" "höchstens ein Jahr\n(über sechs Monate nur\nnach § 178 Abs 2)" .ende `AustrianLawLean.StPO.HaftHoechstdauer ``HaftHoechstdauer.hoechstdauerMonate "NOR40164026",
+      kn "h24" "höchstens zwei Jahre\n(über sechs Monate nur\nnach § 178 Abs 2)" .ende `AustrianLawLean.StPO.HaftHoechstdauer ``HaftHoechstdauer.hoechstdauerMonate "NOR40164026" ]
   kanten :=
     [ { von := "verhaengung", nach := "erste", beschriftung := fristKante 0, frist := true },
       { von := "erste", nach := "weitere", beschriftung := fristKante 1, frist := true },
       { von := "weitere", nach := "weitere", beschriftung := fristKante 2, frist := true },
       k "verhaengung" "anklage" "Anklage", k "erste" "anklage" "Anklage", k "weitere" "anklage" "Anklage",
+      k "verhaengung" "enthaftung" "sonst", k "erste" "enthaftung" "sonst", k "weitere" "enthaftung" "sonst",
       k "hoechst" "qgrundh" "",
       k "qgrundh" "keine" "nein", k "qgrundh" "qverdunkelung" "ja",
       k "qverdunkelung" "h2" "ja", k "qverdunkelung" "qverbrechen" "nein",
@@ -208,7 +217,7 @@ def haftfristenDiagramm : Diagramm where
 /-- **Satz (die Fristkanten sind die Fristen der Funktion):** Die drei gestrichelten Kanten tragen die Fristen von `haftfrist` für 0, 1 und 2 Fortsetzungen, und jede weitere Fortsetzung hat die dritte. -/
 theorem haftfrist_kanten :
     (haftfristenDiagramm.kanten.filter (·.frist)).map (·.beschriftung) = [fristKante 0, fristKante 1, fristKante 2] ∧
-    fristKante 0 = "längstens 14 Tage" ∧ fristKante 1 = "längstens 1 Monat" ∧ fristKante 2 = "längstens 2 Monate" ∧
+    fristKante 0 = "längstens 14 Tage\nab Verhängung" ∧ fristKante 1 = "längstens einen Monat\nab erstmaliger Fortsetzung" ∧ fristKante 2 = "längstens zwei Monate\nab weiterer Fortsetzung" ∧
     ∀ n, haftfrist (n + 2) = haftfrist 2 := by
   refine ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, fun n => rfl⟩
 

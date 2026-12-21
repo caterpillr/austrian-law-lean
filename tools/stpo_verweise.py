@@ -33,10 +33,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from zpo_verweise import schluessel  # noqa: E402  (`p6/abs3` → `6`)
+from zpo_verweise import KOPF, ohne_fassung, schluessel  # noqa: E402  (`p6/abs3` → `6`)
 
 ZIEL = ROOT / "AustrianLawLean" / "StPO" / "DiagrammVerweiseDaten.lean"
-KOPF = "-- Fassung des Gesetzestextes: "
 HAUPTSTUECK = re.compile(r"(\d+[a-z]?)\. Hauptstück")
 TEIL = re.compile(r"(\d+)\. (?:TEIL|Teil)")
 BREITE = 32
@@ -162,10 +161,6 @@ def erzeugen() -> tuple[str, str]:
         raise FileNotFoundError("keine Gesamtfassung der StPO im Zwischenspeicher (python3 tools/verweise.py StPO holt sie)")
     erg = bst.gesetz(gid)
     return lean_text(alle, kanten_der_abschnitte(erg["kanten"], abschnitt_von), erg["fassung"]), erg["fassung"]
-
-
-def ohne_fassung(text: str) -> str:
-    return "\n".join(z for z in text.splitlines() if not z.startswith(KOPF))
 
 
 def main(argv: list[str]) -> int:
