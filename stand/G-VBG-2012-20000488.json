@@ -1,0 +1,54 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000488",
+  "indizes": [
+    "2400 Gemeindebedienstete"
+  ],
+  "normen": [
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LTI40051640",
+      "hash": "sha256:6d87d11aed5a48048b40a18241d0076cf80184e7e262f72231799a59a0189b3b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Dienstverhaeltnis.lean"
+      ],
+      "notiz": "Abs 4 bis 6 zitiert"
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "94",
+      "dokumentnummer": "LTI40049691",
+      "hash": "sha256:0c47ff84fca184a3d81026152d91f3fe82740b8e9ddf95d0ab389afebe52c359",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Dienstverhaeltnis.lean"
+      ],
+      "notiz": "Abs 1 zitiert"
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "95",
+      "dokumentnummer": "LTI40032282",
+      "hash": "sha256:d7d7c0937859b10d8d5a866bb548e8a15f5068474977c38cdb027ef1d842ac34",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Dienstverhaeltnis.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert"
+    }
+  ]
+}
