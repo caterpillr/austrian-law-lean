@@ -45,21 +45,38 @@ def schalttageMin (k : Nat) : Nat := k / 4 - (k + 96) / 100 + (k + 96) / 400
 theorem schalttageMin_periode (q r : Nat) : schalttageMin (400 * q + r) = 97 * q + schalttageMin r := by
   simp only [schalttageMin]; omega
 
-/-- Kernel-Rechnung über einen Zyklus von 400 Jahren: für Beginn `r < 400` und Länge `s < 400`. -/
-theorem schaltjahre_untergrenze_klein_bool :
-    (List.range 400).all (fun r => (List.range 400).all (fun s =>
-      decide (schalttageMin s + schaltjahreBis r ≤ schaltjahreBis (r + s)))) = true := by
-  decide +kernel
+/-- Prüfung für `schaltjahre_untergrenze_klein`: Beginnjahre `100 · c` bis `100 · c + 99` und alle Längen unter 400, in vier
+    Blöcken, damit die Kernel-Rechnung klein bleibt. -/
+def schaltjahre_untergrenze_klein_block (c : Nat) : Bool :=
+  (List.range 100).all (fun i => (List.range 400).all (fun s =>
+    decide (schalttageMin s + schaltjahreBis (100 * c + i) ≤ schaltjahreBis (100 * c + i + s))))
 
-/-- `schaltjahre_untergrenze_klein_bool` als Aussage. -/
+/-- Kernel-Rechnung über die vier Blöcke von je 100 Beginnjahren. -/
+theorem schaltjahre_untergrenze_klein_bloecke :
+    schaltjahre_untergrenze_klein_block 0 = true ∧ schaltjahre_untergrenze_klein_block 1 = true ∧
+    schaltjahre_untergrenze_klein_block 2 = true ∧ schaltjahre_untergrenze_klein_block 3 = true := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> decide +kernel
+
+/-- `schaltjahre_untergrenze_klein_bloecke` als Aussage. -/
 theorem schaltjahre_untergrenze_klein :
     ∀ r < 400, ∀ s < 400, schalttageMin s + schaltjahreBis r ≤ schaltjahreBis (r + s) := by
   intro r hr s hs
-  have h := schaltjahre_untergrenze_klein_bool
-  rw [List.all_eq_true] at h
-  have h1 := h r (List.mem_range.2 hr)
-  rw [List.all_eq_true] at h1
-  simpa using h1 s (List.mem_range.2 hs)
+  have h := schaltjahre_untergrenze_klein_bloecke
+  have key : ∀ c, c < 4 → schaltjahre_untergrenze_klein_block c = true → r / 100 = c →
+      schalttageMin s + schaltjahreBis r ≤ schaltjahreBis (r + s) := by
+    intro c _ hc hrc
+    simp only [schaltjahre_untergrenze_klein_block, List.all_eq_true] at hc
+    have h1 := hc (r % 100) (List.mem_range.2 (Nat.mod_lt _ (by omega)))
+    have h2 := h1 s (List.mem_range.2 hs)
+    rw [show 100 * c + r % 100 = r by omega] at h2
+    simpa using h2
+  obtain ⟨h0, h1, h2, h3⟩ := h
+  have : r / 100 < 4 := by omega
+  rcases (by omega : r / 100 = 0 ∨ r / 100 = 1 ∨ r / 100 = 2 ∨ r / 100 = 3) with e | e | e | e
+  · exact key 0 (by omega) h0 e
+  · exact key 1 (by omega) h1 e
+  · exact key 2 (by omega) h2 e
+  · exact key 3 (by omega) h3 e
 
 /-- **Untere Schranke für die Schaltjahre unter `k` aufeinanderfolgenden Jahren, für jedes `k` und jeden Beginn** (Periode 400
     auf `schaltjahre_untergrenze_klein` zurückgeführt). -/
