@@ -1,0 +1,128 @@
+import AustrianLawLean.KtnAGO.Gemeinderat
+import AustrianLawLean.StmkGO.Gemeinderat
+import AustrianLawLean.TirGO.Gemeinderat
+import AustrianLawLean.BgldGO.Gemeinderat
+import AustrianLawLean.NOeGO.Gemeinderat
+import AustrianLawLean.OoeGO.Gemeinderat
+import AustrianLawLean.SbgGO.Gemeinderat
+
+/-!
+# Fragen: Gemeinderat in sieben Landes-Gemeindeordnungen (Einberufung, Beschlussfähigkeit, Beschluss)
+
+Beispielfragen an die Module der Gemeindeordnungen Kärnten, Steiermark, Tirol, Burgenland, Niederösterreich, Oberösterreich und
+Salzburg. Die Antworten gelten im Modell, mit den dort genannten Lesarten. Eine Antwort, die weder mit „Ja“ noch mit „Nein“
+beginnt, ist offen. Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.Fragen.Gemeinderat
+
+/-! ## Kärnten: Einladung und Beschlussfähigkeit -/
+
+/-- **Frage:** In Kärnten wird der Gemeinderat am Montagabend für Dienstagfrüh eingeladen. Ist die Einladung rechtzeitig?
+**Antwort:** Nein, zwölf Stunden Vorlauf reichen nicht: die Einladung braucht eine Woche, und nur in dringenden Fällen
+genügen 24 Stunden (§ 35 Abs 2 K-AGO). -/
+theorem frage_ktn_einladung_montag :
+    AustrianLawLean.KtnAGO.Gemeinderat.vorlauf 12 = .nein := by
+  decide
+
+/-- **Frage:** Sind in Kärnten bei einem Gemeinderat mit 14 Mitgliedern neun Mitglieder mit dem Bürgermeister da?
+**Antwort:** Nein, zwei Drittel von 14 sind 9,33, also mindestens zehn Mitglieder (§ 37 Abs 1 K-AGO). -/
+theorem frage_ktn_neun_von_vierzehn :
+    AustrianLawLean.KtnAGO.Gemeinderat.beschlussfaehig 9 14 true = false := by
+  decide
+
+/-! ## Steiermark: Aufrundung und Gleichstand -/
+
+/-- **Frage:** Der Steiermärkische Gemeinderat hat zehn Mitglieder, sechs sind anwesend. Kann er beschließen?
+**Antwort:** Nein, zwei Drittel von zehn sind 6,67 und werden aufgerundet auf sieben (§ 56 Abs 3 StmkGO). -/
+theorem frage_stmk_sechs_von_zehn :
+    AustrianLawLean.StmkGO.Gemeinderat.beschlussfaehig 6 10 true = false := by
+  decide
+
+/-- **Frage:** In der Steiermark stimmen bei zehn Anwesenden fünf für einen Antrag, fünf dagegen. Ist er beschlossen?
+**Antwort:** Nein, bei Stimmengleichheit gilt der Antrag als abgelehnt (§ 57 Abs 6 StmkGO). -/
+theorem frage_stmk_gleichstand :
+    AustrianLawLean.StmkGO.Gemeinderat.beschluss 5 10 = .abgelehnt := by
+  decide
+
+/-! ## Tirol: Werktage und die Hälfte -/
+
+/-- **Frage:** In Tirol wurde die Einladung fünf Werktage vor der Sitzung zugestellt. Reicht das?
+**Antwort:** Ja, fünf Werktage genügen (§ 34 Abs 2 TirGO). Ob Samstage als Werktage zählen, sagt das Gesetz nicht; hier
+wird die Zahl der Werktage als gegeben angenommen. -/
+theorem frage_tir_fuenf_werktage :
+    AustrianLawLean.TirGO.Gemeinderat.rechtzeitigFestgestellt 5 = true := by
+  decide
+
+/-- **Frage:** In Tirol sind bei einem Gemeinderat mit 14 Mitgliedern acht anwesend. Ist er beschlussfähig?
+**Antwort:** Ja, mehr als die Hälfte der Mitglieder ist anwesend (§ 44 TirGO). -/
+theorem frage_tir_acht_von_vierzehn :
+    AustrianLawLean.TirGO.Gemeinderat.beschlussfaehig 8 14 = true := by
+  decide
+
+/-! ## Burgenland: acht Tage und der Vorsitz bei Bescheiden -/
+
+/-- **Frage:** Im Burgenland wird der Gemeinderat sieben Tage vor der Sitzung eingeladen, und ein Mitglied erscheint nicht.
+Reicht das?
+**Antwort:** Nein, die Einberufung muss spätestens am achten Tag vor der Sitzung zukommen (§ 36 Abs 3 BgldGO). Rechtzeitiges
+Erscheinen würde den Mangel beheben (§ 41 Abs 1), das ist hier nicht der Fall. -/
+theorem frage_bgld_sieben_tage :
+    AustrianLawLean.BgldGO.Gemeinderat.vorlauf 7 false = .nein := by
+  decide
+
+/-- **Frage:** Im Burgenland geht es um einen Bescheid. Fünf von zehn Anwesenden stimmen dafür, die Bürgermeisterin stimmt
+ebenfalls dafür. Ist der Antrag beschlossen?
+**Antwort:** Ja, bei Stimmengleichheit in einer Bescheid-Angelegenheit gilt als beschlossen, wofür der Vorsitz gestimmt hat
+(§ 42 Abs 1 BgldGO). -/
+theorem frage_bgld_bescheid_vorsitz :
+    AustrianLawLean.BgldGO.Gemeinderat.beschluss 5 10 .ja true = .angenommen := by
+  decide
+
+/-! ## Niederösterreich: fünf Tage, die Verschiebung offen -/
+
+/-- **Frage:** In Niederösterreich wird der Gemeinderat vier Tage vor der Sitzung eingeladen. Ist das rechtzeitig?
+**Antwort:** Nein, die Einberufung muss spätestens am fünften Tag vor der Sitzung zugestellt sein (§ 45 Abs 3 NÖ GO). -/
+theorem frage_noe_vier_tage :
+    AustrianLawLean.NOeGO.Gemeinderat.vorlauf 4 false = .nein := by
+  decide
+
+/-- **Frage:** In Niederösterreich ist die Sitzung an einem Donnerstag, die Einladung wird am Samstag fünf Tage vorher zugestellt.
+Ist sie rechtzeitig?
+**Antwort:** Offen. Der Stichtag fällt auf einen Samstag; nach § 45 Abs 3 NÖ GO verschiebt sich die Frist dann auf den Werktag davor.
+Diese Verschiebung ist im Modell nicht gerechnet, daher bleibt die Frage offen. -/
+theorem frage_noe_fuenf_tage_samstag :
+    AustrianLawLean.NOeGO.Gemeinderat.vorlauf 5 false = .offen := by
+  decide
+
+/-! ## Oberösterreich: die Hälfte und die Dringlichkeit -/
+
+/-- **Frage:** In Oberösterreich wird ein Gemeinderat 23 Stunden vorher eingeladen, und es liegt kein besonders dringender Fall vor.
+Ist das rechtzeitig?
+**Antwort:** Nein, 24 Stunden sind die Untergrenze und gelten nur in besonders dringenden Fällen (§ 45 Abs 3 OÖ GO). -/
+theorem frage_ooe_dreiundzwanzig_stunden :
+    AustrianLawLean.OoeGO.Gemeinderat.vorlauf 23 = .nein := by
+  decide
+
+/-- **Frage:** In Oberösterreich sind bei einem Gemeinderat mit 100 Mitgliedern genau 50 da. Ist er beschlussfähig?
+**Antwort:** Ja, wenigstens die Hälfte der Mitglieder genügt (§ 50 Abs 1 OÖ GO). -/
+theorem frage_ooe_fuenfzig_von_hundert :
+    AustrianLawLean.OoeGO.Gemeinderat.beschlussfaehig 50 100 true = true := by
+  decide
+
+/-! ## Salzburg: der Vorsitz gibt den Stichentscheid -/
+
+/-- **Frage:** In Salzburg wird offen abgestimmt. Bei zehn Anwesenden stimmen vier Mitglieder zu, die Bürgermeisterin stimmt
+ebenfalls zu. Ist der Antrag angenommen?
+**Antwort:** Ja, bei Stimmengleichheit gilt die Meinung des Vorsitzes (§ 35 Abs 1 SbgGO). -/
+theorem frage_sbg_vorsitz_stichentscheid :
+    AustrianLawLean.SbgGO.Gemeinderat.beschluss 4 10 true = .angenommen := by
+  decide
+
+/-- **Frage:** In Salzburg wird die Gemeindevertretung zwei Tage vor der Sitzung eingeladen. Reicht das?
+**Antwort:** Nein, die Einberufung muss spätestens eine Woche vor dem Sitzungstermin übermittelt sein (§ 30 Abs 3 SbgGO);
+drei Tage sind nur im Einvernehmen mit der Gemeindevorstehung möglich. -/
+theorem frage_sbg_zwei_tage :
+    AustrianLawLean.SbgGO.Gemeinderat.vorlauf 48 = .nein := by
+  decide
+
+end AustrianLawLean.Fragen.Gemeinderat

@@ -1,0 +1,131 @@
+import AustrianLawLean.GemeindeOrdnung.Beschluss
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# Steiermärkische Gemeindeordnung 1967: Einberufung, Beschlussfähigkeit und Abstimmung des Gemeinderates
+
+Keine Rechtsauskunft. Siehe README.
+
+Quelle: RIS, Steiermärkische Gemeindeordnung 1967, Gesetzesnummer 20000218, Fassung vom 21. Dezember 2026, CC BY 4.0.
+Die Bestimmungen (Dokumentnummern `LST…`):
+
+* **§ 51 Abs 3** (`LST40032531`): die Verständigung „hat … spätestens eine Woche vor dem Tag des Sitzungstermins zuzukommen“.
+  Der Satz gilt, wenn kein Sitzungsplan genehmigt ist (Abs 2 letzter Satz, Abs 3 erster Satz). Abs 2 verlangt für den Sitzungsplan
+  ebenfalls eine Woche Vorlauf.
+* **§ 51 Abs 4** (`LST40032531`): „Der Bürgermeister hat den Gemeinderat einzuberufen, wenn es wenigstens von einem Drittel der
+  Gemeinderatsmitglieder oder von der Aufsichtsbehörde schriftlich unter Bekanntgabe mindestens eines Tagesordnungspunktes
+  verlangt wird. Diese Sitzung hat binnen drei Wochen ab Einlangen des Antrages beim Gemeindeamt stattzufinden.“ Satz 3: der
+  Gemeindevorstand kann im Fall besonderer Dringlichkeit die Zustellung „spätestens 48 Stunden vor Beginn der
+  Gemeinderatssitzung“ festlegen.
+* **§ 56 Abs 1 bis 3** (`LST40028661`): „Der Gemeinderat ist beschlussfähig, wenn sämtliche Mitglieder ordnungsgemäß zur
+  Sitzung einberufen wurden (§ 51) und mindestens zwei Drittel der Mitglieder des Gemeinderates zur Zeit der Beschlussfassung
+  anwesend sind.“ Abs 2: „Die Beschlussfähigkeit in dieser Sitzung ist gegeben, wenn mindestens die Hälfte der Mitglieder des
+  Gemeinderates anwesend ist.“ Abs 3: „Bei der Berechnung der Beschlußfähigkeit ist jede sich ergebende Teilzahl nach oben
+  aufzurunden.“
+* **§ 57 Abs 1, 5 und 6** (`LST40003464`): „… die einfache Mehrheit der in
+  beschlußfähiger Anzahl anwesenden Stimmberechtigten erforderlich.“ Abs 5: „Stimmenthaltung gilt als Ablehnung.“ Abs 6:
+  „Bei Stimmengleichheit gilt ein Antrag als abgelehnt.“
+
+## Rechtsprechung
+
+Abfrage nicht durchgeführt: Das Modul stützt sich auf den Wortlaut.
+
+## Befunde
+
+* **Zwei Drittel, aufgerundet (`beschlussfaehig_aufgerundet`).** Bei zehn Mitgliedern braucht es sieben, nicht sechs.
+  Die Aufrundung ist dieselbe Schwelle wie die Kreuzmultiplikation; das beweist `mindestensZweiDrittel_iff_aufgerundet`.
+* **Die Mitgliederzahl ist der Ist-Stand (`beschlussfaehig_istStand`).** Nicht die volle Zahl des § 15 Abs 1, sondern
+  die am Tag der Sitzung tatsächlich angehörenden Mitglieder zählen.
+* **Dringlichkeit in 48 Stunden braucht einen Beschluss des Vorstandes (`vorlauf`).** Ohne ihn gilt eine Woche; zwischen
+  48 Stunden und einer Woche ist die Frage offen.
+* **Stimmengleichheit ist abgelehnt (`beschluss_gleichstand_abgelehnt`).** Enthaltung zählt als Nein.
+
+## Nicht modelliert
+
+* § 51 Abs 3 Satz 3 bis 6 (Form der Zustellung, Zustellgesetz, Heilung bei Erscheinen oder Abwesenheitsmitteilung). Die
+  Heilung ist nicht modelliert, weil sie zusätzliche Tatsachen braucht.
+* § 51 Abs 4 Satz 2: die Frist „binnen drei Wochen“ ist nicht als Fristende gerechnet, nur als Text.
+* § 51 Abs 2: der Sitzungsplan, seine Genehmigung und die Abweichung davon (Satz 4 und 5).
+* § 56 Abs 2 Satz 3 (Hinweis auf die zweite Einberufung) und Abs 4 (Beschlüsse nur über Tagesordnungspunkte).
+* § 57 Abs 2 bis 4 (Art der Abstimmung, geheime Abstimmung bei Bescheiden).
+
+## Lesarten
+
+* Die Anwesenheit zum Zeitpunkt der Beschlussfassung (§ 56 Abs 1) ist hier die Anwesenheit bei der Abstimmung.
+* Die Grenze „eine Woche“ ist als 168 Stunden gezählt (Kalendertage, ohne Werktag-Regel). Die Wochenend- und
+  Feiertagsfrage ist im Gesetz nicht geregelt und hier nicht entschieden.
+
+-/
+
+-- Modultabelle: §§ 51 Abs 2 bis 4, 56 Abs 1 bis 3, 57 Abs 1, 5, 6 StmkGO (Steiermark) | `vorlauf_woche`, `beschlussfaehig_aufgerundet`, `beschlussfaehig_istStand`, `beschluss_gleichstand_abgelehnt`
+
+namespace AustrianLawLean.StmkGO.Gemeinderat
+
+open AustrianLawLean.GemeindeOrdnung.Beschluss
+open AustrianLawLean.Grundlagen.Wertung
+
+/-- § 51 Abs 3 und Abs 2: eine Woche (168 Stunden) Vorlauf. Der Vorlauf in Stunden; 48 Stunden nur mit einem
+Beschluss des Gemeindevorstandes nach § 51 Abs 4 Satz 3, daher `offen`. Darunter `nein`. -/
+def vorlauf (stunden : Nat) : Wertung :=
+  if 168 ≤ stunden then .ja else if 48 ≤ stunden then .offen else .nein
+
+/-- § 56 Abs 1: beschlussfähig, wenn mindestens zwei Drittel der Mitglieder (Ist-Stand) anwesend sind, aufgerundet
+(§ 56 Abs 3). `istStand` ist die Zahl der am Tag der Sitzung angehörenden Mitglieder. -/
+def beschlussfaehig (anwesend istStand : Nat) (ordnungsgemaess : Bool) : Bool :=
+  ordnungsgemaess && mindestensZweiDrittel anwesend istStand
+
+/-- § 56 Abs 2: zweite Sitzung, mindestens die Hälfte der Mitglieder (Ist-Stand). -/
+def beschlussfaehigZweiteSitzung (anwesend istStand : Nat) : Bool := mindestensHaelfte anwesend istStand
+
+/-- § 51 Abs 4: ein Drittel der Mitglieder verlangt die Einberufung. -/
+def verlangenReicht (verlangende istStand : Nat) : Bool := mindestensEinTeil 3 verlangende istStand
+
+/-- § 57 Abs 1, 5 und 6: einfache Mehrheit der anwesenden Stimmberechtigten; Enthaltung gilt als Nein, und bei
+Gleichstand ist der Antrag abgelehnt. -/
+def beschluss (ja anwesend : Nat) : Ergebnis :=
+  if mehrAlsHaelfte ja anwesend then .angenommen else .abgelehnt
+
+/-! ## Vorlauf -/
+
+/-- Beispiel: eine Woche reicht; 48 Stunden allein nur mit Beschluss des Vorstandes. -/
+example : vorlauf 168 = .ja ∧ vorlauf 48 = .offen ∧ vorlauf 47 = .nein := by decide
+
+/-- Grenze der Woche: 167 Stunden sind nicht mehr die Regel; bei 168 ist der Vorlauf ausreichend. -/
+theorem vorlauf_woche : vorlauf 168 = .ja ∧ vorlauf 167 = .offen := by decide
+
+/-! ## Beschlussfähigkeit -/
+
+/-- Aufrundung: bei zehn Mitgliedern sind sieben nötig; sechs reichen nicht (2/3 von 10 sind 6,67, also 7). -/
+theorem beschlussfaehig_aufgerundet : beschlussfaehig 7 10 true = true ∧ beschlussfaehig 6 10 true = false := by decide
+
+/-- Bei sieben Mitgliedern reichen fünf (2/3 von 7 sind 4,67, also 5). Die Teilzahl ist nicht abgerundet. -/
+example : beschlussfaehig 5 7 true = true ∧ beschlussfaehig 4 7 true = false := by decide
+
+/-- Ohne ordnungsgemäße Einberufung ist der Gemeinderat nicht beschlussfähig, auch mit allen Anwesenden (§ 56 Abs 1 Satz 1). -/
+example : beschlussfaehig 10 10 false = false := by decide
+
+/-- Der Ist-Stand zählt: wenn ein Mitglied ausgeschieden ist, sinkt die Zahl der benötigten Anwesenden. -/
+theorem beschlussfaehig_istStand : beschlussfaehig 6 9 true = true ∧ beschlussfaehig 6 10 true = false := by decide
+
+/-- Zweite Sitzung: die Hälfte reicht, bei zehn Mitgliedern also fünf. -/
+example : beschlussfaehigZweiteSitzung 5 10 = true ∧ beschlussfaehigZweiteSitzung 4 10 = false := by decide
+
+/-- Die erste Sitzung braucht mehr als die zweite: jede beschlussfähige Sitzung nach § 56 Abs 1 ist es auch nach Abs 2. -/
+theorem zweite_sitzung_leichter (a m : Nat) (h : beschlussfaehig a m true = true) :
+    beschlussfaehigZweiteSitzung a m = true := by
+  unfold beschlussfaehig at h
+  simp only [Bool.true_and] at h
+  unfold beschlussfaehigZweiteSitzung
+  exact zweiDrittel_stark_genug a m h
+
+/-! ## Beschluss -/
+
+/-- Beispiel: sechs von zehn Anwesenden stimmen zu, das reicht; fünf von zehn nicht. -/
+example : beschluss 6 10 = .angenommen ∧ beschluss 5 10 = .abgelehnt := by decide
+
+/-- Gleichstand ist nie angenommen (§ 57 Abs 6). -/
+theorem beschluss_gleichstand_abgelehnt (n : Nat) : beschluss n (2 * n) = .abgelehnt := by
+  unfold beschluss
+  simp only [mehrAlsHaelfte_gleichstand_abgelehnt, Bool.false_eq_true, ite_false]
+
+end AustrianLawLean.StmkGO.Gemeinderat

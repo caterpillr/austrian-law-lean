@@ -1,0 +1,103 @@
+import AustrianLawLean.GemeindeOrdnung.Beschluss
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# Oö. Gemeindeordnung 1990: Einberufung, Beschlussfähigkeit und Abstimmung des Gemeinderates
+
+Keine Rechtsauskunft. Siehe README.
+
+Quelle: RIS, Oö. Gemeindeordnung 1990, Gesetzesnummer 10000288, Fassung vom 21. Dezember 2026, CC BY 4.0.
+Die Bestimmungen (Dokumentnummern `LOO…`):
+
+* **§ 45 Abs 2** (`LOO40025958`): „Der Bürgermeister ist verpflichtet, eine Sitzung des Gemeinderates binnen einer Woche
+  einzuberufen, wenn dies wenigstens ein Viertel der Mitglieder des Gemeinderates oder die Aufsichtsbehörde verlangt.“ Die
+  Sitzung „ist spätestens innerhalb eines Monats … anzuberaumen“.
+* **§ 45 Abs 3** (`LOO40025958`): „Jedes Mitglied des Gemeinderates ist von der Abhaltung der Sitzung mindestens sieben Tage, in
+  besonders dringenden Fällen 24 Stunden vorher schriftlich unter Bekanntgabe des Tages, der Beginnzeit, des Ortes und der
+  Tagesordnung der Sitzung zu verständigen.“
+* **§ 50 Abs 1** (`LOO12003761`): „Der Gemeinderat ist, sofern die Gesetze nichts anderes bestimmen, beschlußfähig, wenn die
+  Mitglieder (Ersatzmitglieder) ordnungsgemäß zur Sitzung eingeladen wurden und wenigstens die Hälfte der Mitglieder,
+  einschließlich der einberufenen Ersatzmitglieder, anwesend sind.“
+* **§ 51 Abs 1 und 2** (`LOO40019338`): „Zu einem Beschluß des Gemeinderates ist, sofern die Gesetze nichts anderes bestimmen,
+  die Zustimmung von mehr als der Hälfte der in beschlußfähiger Anzahl anwesenden Stimmberechtigten erforderlich. Kommt die
+  erforderliche Mehrheit nicht zustande, so ist der Antrag abgelehnt.“ Abs 2: „Wer sich der Stimme enthält, lehnt den Antrag ab.“
+
+## Rechtsprechung
+
+Abfrage nicht durchgeführt: Das Modul stützt sich auf den Wortlaut.
+
+## Befunde
+
+* **Sieben Tage, oder 24 Stunden in besonders dringenden Fällen (`vorlauf`).** Ob der Fall „besonders dringend“ ist, sagt der
+  Text nicht näher; das Modell führt die Dringlichkeit als Wertung, also `offen`.
+* **Die Hälfte der Mitglieder reicht zur Beschlussfähigkeit (`beschlussfaehig_genau_haelfte`).** Zusammen mit Salzburg hat
+  Oberösterreich die niedrigste Regelschwelle der sieben Gesetze; Tirol verlangt mehr als die Hälfte.
+* **Enthaltung wirkt wie Nein (`beschluss_gleichstand_abgelehnt`).**
+
+## Nicht modelliert
+
+* § 45 Abs 1 (Sitzungsplan für sechs Monate): ob eine Sitzung im Sitzungsplan steht, ändert nach Abs 3 Satz 2 nur die Form der
+  Verständigung, nicht die Länge der Frist; das Modell prüft die Form nicht.
+* § 45 Abs 2 Satz 1 und 2: die Monatsfrist für die Sitzung und die Aufsichtsbehörde mit Vertreter (Abs 2a) sind nicht gerechnet.
+* § 45 Abs 3 Satz 2 bis 4 und Abs 4 (Kundmachung an der Amtstafel mit Hinweis auf § 54 Abs 6).
+* § 47 (Anwesenheitspflicht und Ersatzmitglieder) und § 50 Abs 2 (Auflösung bei Beschlussunfähigkeit).
+* § 51 Abs 3 und 4 (Abstimmungsart, geheime Wahl, Stellenbesetzung).
+
+-/
+
+-- Modultabelle: §§ 45 Abs 2 und 3, 50 Abs 1, 51 Abs 1 und 2 OÖ GO (Oberösterreich) | `vorlauf_sieben_tage`, `beschlussfaehig_haelfte`, `beschluss_gleichstand_abgelehnt`
+
+namespace AustrianLawLean.OoeGO.Gemeinderat
+
+open AustrianLawLean.GemeindeOrdnung.Beschluss
+open AustrianLawLean.Grundlagen.Wertung
+
+/-- § 45 Abs 3: mindestens sieben Tage (168 Stunden); in besonders dringenden Fällen 24 Stunden, und dann ist die
+Dringlichkeit eine Wertung (`offen`). Darunter `nein`. -/
+def vorlauf (stunden : Nat) : Wertung :=
+  if 168 ≤ stunden then .ja else if 24 ≤ stunden then .offen else .nein
+
+/-- § 50 Abs 1: beschlussfähig, wenn die Mitglieder einschließlich der einberufenen Ersatzmitglieder zur Hälfte da sind.
+`anwesend` zählt die einberufenen Ersatzmitglieder mit. -/
+def beschlussfaehig (anwesend mitglieder : Nat) (ordnungsgemaess : Bool) : Bool :=
+  ordnungsgemaess && mindestensHaelfte anwesend mitglieder
+
+/-- § 45 Abs 2: ein Viertel der Mitglieder verlangt die Einberufung. -/
+def verlangenReicht (verlangende mitglieder : Nat) : Bool := mindestensEinTeil 4 verlangende mitglieder
+
+/-- § 51 Abs 1 und 2: mehr als die Hälfte der anwesenden Stimmberechtigten stimmt zu; Enthaltung wirkt wie Nein. -/
+def beschluss (ja anwesend : Nat) : Ergebnis :=
+  if mehrAlsHaelfte ja anwesend then .angenommen else .abgelehnt
+
+/-! ## Einberufung -/
+
+/-- Beispiel: sieben Tage reichen; sechs Tage (144 Stunden) nur mit Dringlichkeit. -/
+example : vorlauf 168 = .ja ∧ vorlauf 144 = .offen := by decide
+
+/-- Grenze: 167 Stunden sind nicht mehr die Regel, 24 Stunden sind die Untergrenze der Dringlichkeit. -/
+theorem vorlauf_sieben_tage : vorlauf 168 = .ja ∧ vorlauf 167 = .offen ∧ vorlauf 23 = .nein := by decide
+
+/-! ## Beschlussfähigkeit -/
+
+/-- Beispiel: zehn Mitglieder, fünf anwesend, beschlussfähig; vier nicht. -/
+example : beschlussfaehig 5 10 true = true ∧ beschlussfaehig 4 10 true = false := by decide
+
+/-- Ohne ordnungsgemäße Einladung ist der Gemeinderat nicht beschlussfähig (§ 50 Abs 1 Satz 1). -/
+example : beschlussfaehig 10 10 false = false := by decide
+
+/-- Bei ordnungsgemäßer Einladung ist die Beschlussfähigkeit genau die Schwelle „mehr als“ nicht, sondern die Hälfte:
+`m ≤ 2 * a`. Der Satz ist eine Umformung der Schwelle, keine eigene Regel des Gesetzes. -/
+theorem beschlussfaehig_genau_haelfte (a m : Nat) : beschlussfaehig a m true = true ↔ m ≤ 2 * a := by
+  simp [beschlussfaehig, mindestensHaelfte]
+
+/-! ## Beschluss -/
+
+/-- Beispiel: sechs von zehn stimmen zu, das reicht; fünf von zehn nicht. -/
+example : beschluss 6 10 = .angenommen ∧ beschluss 5 10 = .abgelehnt := by decide
+
+/-- Gleichstand ist nie angenommen; die Enthaltung zählt als Nein (§ 51 Abs 2). -/
+theorem beschluss_gleichstand_abgelehnt (n : Nat) : beschluss n (2 * n) = .abgelehnt := by
+  unfold beschluss
+  simp only [mehrAlsHaelfte_gleichstand_abgelehnt, Bool.false_eq_true, ite_false]
+
+end AustrianLawLean.OoeGO.Gemeinderat
