@@ -1,5 +1,5 @@
 import AustrianLawLean.StPO.RechtsmittelBerechtigte
-import AustrianLawLean.StPO.IIIWiderrufBedingten
+import AustrianLawLean.StPO.WiderrufBedingteNachsicht
 import AustrianLawLean.StPO.SachlicheZustaendigkeit
 
 /-!
@@ -7,7 +7,7 @@ import AustrianLawLean.StPO.SachlicheZustaendigkeit
 
 Fassung: RIS, geltende Fassung vom 21. Dezember 2026, CC BY 4.0, StPO (Gesetzesnummer `10002326`): § 492 (`NOR40250160`), § 493 (`NOR12030828`), § 494 (`NOR12040880`).
 
-Das Modul rechnet, **was das Urteil über die bedingte Nachsicht enthält und was dem Verurteilten zu erklären und zuzustellen ist** (§ 492: Aufnahme in das Urteil, Belehrung, Urkunde mit drei Bestandteilen nach Rechtskraft), **wie die Nachsicht angefochten wird** (§ 493 Abs 1: Berufung zugunsten und zum Nachteil des Verurteilten, aufschiebende Wirkung nur beim Vollzug, Brücke zu `RechtsmittelBerechtigte.berufungWegenStrafe`; Abs 2: Nichtigkeit bei Überschreitung der Befugnisse, mit dem Grund des jeweiligen Gerichts) und **wie über Weisungen und Bewährungshilfe entschieden wird** (§ 494: Beschluss, nicht im Urteil, wer entscheidet, Verständigung des Verletzten, Verkündung und Protokoll). Brücken: Die Berufung rechnet über `RechtsmittelBerechtigte.berufungWegenStrafe`, `personBerechtigtZumVorteil` und `personBerechtigtZumNachteil`; die nachträgliche Bewährungshilfe über `IIIWiderrufBedingten.weisungenMoeglich`. Nicht gerechnet: der Inhalt der Weisungen (§§ 50 f StGB) und die Voraussetzungen der bedingten Nachsicht (Modul `StGB.BedingteNachsicht`).
+Das Modul rechnet, **was das Urteil über die bedingte Nachsicht enthält und was dem Verurteilten zu erklären und zuzustellen ist** (§ 492: Aufnahme in das Urteil, Belehrung, Urkunde mit drei Bestandteilen nach Rechtskraft), **wie die Nachsicht angefochten wird** (§ 493 Abs 1: Berufung zugunsten und zum Nachteil des Verurteilten, aufschiebende Wirkung höchstens beim Vollzug und beim Eintritt der Rechtsfolge, sonst ausgeschlossen, Brücke zu `RechtsmittelBerechtigte.berufungWegenStrafe`; Abs 2: Nichtigkeit bei Überschreitung der Befugnisse, mit dem Grund des jeweiligen Gerichts) und **wie über Weisungen und Bewährungshilfe entschieden wird** (§ 494: Beschluss, nicht im Urteil, wer entscheidet, Verständigung des Verletzten, Verkündung und Protokoll). Brücken: Die Berufung rechnet über `RechtsmittelBerechtigte.berufungWegenStrafe`, `personBerechtigtZumVorteil` und `personBerechtigtZumNachteil`; die nachträgliche Bewährungshilfe über `WiderrufBedingteNachsicht.weisungenMoeglich`. Nicht gerechnet: der Inhalt der Weisungen (§§ 50 f StGB) und die Voraussetzungen der bedingten Nachsicht (Modul `StGB.BedingteNachsicht`).
 
 Zitate:
 * **§ 492 StPO:**
@@ -50,7 +50,7 @@ Gelesen und nicht übernommen:
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **‚nur, soweit‘ (§ 493 Abs 1 Satz 2):** Die aufschiebende Wirkung hat die Berufung nur beim Vollzug der Strafe oder der Unterbringung und beim Eintritt der Rechtsfolge; sonst ausgeschlossen; das Modell rechnet das Ende der Wirkung nicht.
+* **‚nur, soweit‘ (§ 493 Abs 1 Satz 2):** Das ‚nur‘ nennt die Bereiche, in denen die Berufung höchstens aufschiebende Wirkung hat (Vollstreckung der Strafe, Vollstreckung der Unterbringung, Eintritt der Rechtsfolge): notwendige Bedingung. Außerhalb dieser Bereiche ist die Wirkung ausgeschlossen; innerhalb sagt das ‚nur‘ allein nicht, dass sie eintritt (nicht geregelt). Das Modell rechnet das Ende der Wirkung nicht.
 * **‚sobald die Entscheidung rechtskräftig geworden ist‘ (§ 492 Abs 2):** Vor der Rechtskraft sagt der Text über die Zustellung der Urkunde nichts (nicht geregelt).
 * **‚Befugnisse überschritten‘ (§ 493 Abs 2):** Der Text sagt nicht, was darunter fällt; das Modell führt die Überschreitung als Wertung und rechnet nur den von RS0091481 genannten Fall (fehlende Probezeit).
 * **Welcher Nichtigkeitsgrund (§ 493 Abs 2):** Der Absatz nennt drei Gründe (§§ 281 Abs 1 Z 11, 345 Abs 1 Z 13, 468 Abs 1 Z 4), nicht, welcher für welches Gericht gilt; das Modell ordnet sie dem Gericht zu, dessen Verfahren der Grund jeweils gilt (Bezirksgericht Z 4 des § 468, Geschworenengericht Z 13 des § 345, Schöffengericht und Einzelrichter des Landesgerichts Z 11 des § 281 wegen § 488 Abs 1).
@@ -58,15 +58,15 @@ Gelesen und nicht übernommen:
 ## Befunde
 
 * **Urteil und Belehrung (`urteil_beispiele`, `urkunde_vollstaendig_gdw`):** Die gewährte Nachsicht ist in das Urteil aufzunehmen; der Verurteilte ist zu belehren; die Urkunde ist nach der Rechtskraft zuzustellen und enthält den wesentlichen Inhalt, die Verpflichtungen und die Widerrufsgründe.
-* **Anfechtung (`berufung_beispiele`, `berufungBefugt_aus_wegen_strafe`):** Die Berufung gegen die Nachsicht steht denen zu, die wegen der Strafe berufen können, in der Richtung, in der sie berechtigt sind; der Privatbeteiligte nicht; Weisungen und Bewährungshilfe sind nicht mit Berufung anfechtbar.
-* **Wirkung (`wirkung_beispiele`):** Aufschiebende Wirkung hat die Berufung nur beim Vollzug der Strafe oder der Unterbringung und beim Eintritt der Rechtsfolge.
+* **Anfechtung (`berufung_beispiele`, `berufungBefugt_aus_wegen_strafe`):** Die Berufung gegen die Nachsicht steht denen zu, die wegen der Strafe berufen können, in der Richtung, in der sie berechtigt sind; der Privatbeteiligte nicht; Weisungen sind nicht mit Berufung anfechtbar; für die Bewährungshilfe sagt der Rechtssatz nichts.
+* **Wirkung (`wirkung_beispiele`):** Aufschiebende Wirkung kann die Berufung nur beim Vollzug der Strafe oder der Unterbringung und beim Eintritt der Rechtsfolge haben (dort nicht geregelt, ob sie eintritt); sonst ist sie ausgeschlossen.
 * **Nichtigkeit (`nichtigkeit_beispiele`):** Fehlt die Probezeit bei gewährter Nachsicht, ist die Strafbefugnis überschritten; der Nichtigkeitsgrund hängt vom Gericht ab.
-* **Weisungen (`weisungen_beispiele`):** Weisungen und Bewährungshilfe ergehen mit Beschluss, nicht im Urteil und nicht gemeinsam ausgefertigt; der Verletzte ist bei unmittelbarer Berührung zu verständigen; in der Hauptverhandlung entscheidet das erkennende Gericht, sonst der Vorsitzende.
+* **Weisungen (`weisungen_beispiele`):** Weisungen und Bewährungshilfe ergehen mit Beschluss, Weisungen nicht im Urteil, beide nicht gemeinsam mit dem Urteil ausgefertigt; für andere Entscheidungen sagen die Rechtssätze dazu nichts; die nachträgliche Bewährungshilfe kommt nur dem Gericht des Erstverfahrens oder anlässlich einer neuen Verurteilung mit Absehen vom Widerruf in Betracht (dort nicht geregelt, ob sie angeordnet wird), sonst ist sie ausgeschlossen; der Verletzte ist bei unmittelbarer Berührung zu verständigen; in der Hauptverhandlung entscheidet das erkennende Gericht, sonst der Vorsitzende.
 
 **Annahmen:** Alle Wertungen und Tatsachen sind Eingaben (Voreinstellung nur offen).
 
 ## Mutationstest
-Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026): 34 Mutanten, 31 gültig, 31 getötet, 0 überlebt, 3 ungültig. Sätze ohne brechenden Mutanten im Lauf (2 von 7): `berufungBefugt_aus_wegen_strafe`, `wirkung_beispiele`; beide sind mit Handmutanten gebrochen. Für vier Definitionen hat das Werkzeug keinen gültigen Mutanten (`berufungGegen`, `aufschiebendeWirkungDerBerufung`, `behandlung494`, `verstaendigungDesVerletzten`): Handmutanten (14, auch für `berufungBefugt`): alle 14 getötet, nachdem die Beispiele zu `behandlung494` und `verstaendigungDesVerletzten` ergänzt waren. Nicht gezielt geprüft: die Beispielsätze selbst und gleichzeitig verdeckte Fehler.
+Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026, nach dem Fix der Review-Befunde): 34 Mutanten, 31 gültig, 31 getötet, 0 überlebt, 3 ungültig. Sätze ohne brechenden Mutanten im Lauf (2 von 7): `berufungBefugt_aus_wegen_strafe`, `wirkung_beispiele`. Für vier Definitionen hat das Werkzeug keinen gültigen Mutanten (`berufungGegen`, `aufschiebendeWirkungDerBerufung`, `behandlung494`, `verstaendigungDesVerletzten`); ihre Beispiele sind nach dem Fix um die Fälle `nichtGeregelt` und `ausgeschlossen` erweitert. Handmutanten des ersten Laufs sind nach dem Fix nicht wiederholt; das Werkzeug deckt die neu gerechneten Zweige ab. Nicht gezielt geprüft: die Beispielsätze selbst und gleichzeitig verdeckte Fehler.
 
 ## Nicht modelliert
 
@@ -80,7 +80,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.StPO.VerfahrenBedingterStrafnachsicht
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.StPO.IIIWiderrufBedingten (Ausspruch weisungenMoeglich)
+open AustrianLawLean.StPO.WiderrufBedingteNachsicht (Ausspruch weisungenMoeglich)
 open AustrianLawLean.StPO.RechtsmittelBerechtigte (Rechtsmittelwerber berufungWegenStrafe personBerechtigtZumVorteil personBerechtigtZumNachteil)
 open AustrianLawLean.StPO.SachlicheZustaendigkeit (Hauptverfahrensgericht)
 open AustrianLawLean.StPO.Verfahrensstellen
@@ -182,11 +182,13 @@ inductive Gegenstand493 where
   | nachsichtOderUnterbleiben
   /-- Die Dauer der Probezeit (RS0101839). -/
   | probezeitdauer
-  /-- Eine Weisung oder die Anordnung der Bewährungshilfe (RS0120887). -/
-  | weisungOderBewaehrungshilfe
+  /-- Eine Weisung nach §§ 50 f StGB (RS0120887). -/
+  | weisung
+  /-- Die Anordnung der Bewährungshilfe (der Rechtssatz RS0120887 nennt nur Weisungen). -/
+  | bewaehrungshilfe
   deriving DecidableEq, Repr
 
-/-- Rechtsprechung (RS0101839, RS0120887) zu § 493: Die Dauer der Probezeit ist mit Berufung anfechtbar (Lesart zu einer früheren Fassung, Eingabe: ja heißt wie die Nachsicht, nein ausgeschlossen); Weisungen und die Anordnung der Bewährungshilfe sind nur mit Beschwerde anfechtbar, nicht mit Berufung (ausgeschlossen).
+/-- Rechtsprechung (RS0101839, RS0120887) zu § 493: Die Dauer der Probezeit ist mit Berufung anfechtbar (Lesart zu einer früheren Fassung, Eingabe: ja heißt wie die Nachsicht, nein ausgeschlossen); Weisungen nach §§ 50 f StGB sind nur mit Beschwerde anfechtbar, nicht mit Berufung (ausgeschlossen); zur Anordnung der Bewährungshilfe sagt der Rechtssatz nichts (nicht geregelt).
     * Rechtsprechung zu § 493. -/
 def berufungGegen (g : Gegenstand493) (b : Rechtsmittelwerber) (r : Richtung) (probezeitAnfechtbar : Wertung) : Ausgang :=
   match g with
@@ -196,7 +198,8 @@ def berufungGegen (g : Gegenstand493) (b : Rechtsmittelwerber) (r : Richtung) (p
     | .ja => berufungBefugt b r
     | .nein => .ausgeschlossen
     | .offen => .offen
-  | .weisungOderBewaehrungshilfe => .ausgeschlossen
+  | .weisung => .ausgeschlossen
+  | .bewaehrungshilfe => .nichtGeregelt
 
 /-- Wofür die Berufung aufschiebende Wirkung haben kann (§ 493 Abs 1 Satz 2). -/
 inductive Wirkungsbereich where
@@ -210,11 +213,11 @@ inductive Wirkungsbereich where
   | sonstiges
   deriving DecidableEq, Repr
 
-/-- § 493 Abs 1 Satz 2: Die Berufung hat nur, soweit es sich um die Vollstreckung der Strafe oder der Unterbringung oder um den Eintritt der Rechtsfolge handelt, aufschiebende Wirkung (besteht dort, sonst ausgeschlossen: „nur“).
+/-- § 493 Abs 1 Satz 2: Die Berufung hat nur, soweit es sich um die Vollstreckung der Strafe oder der Unterbringung oder um den Eintritt der Rechtsfolge handelt, aufschiebende Wirkung („nur, soweit“: notwendige Bedingung). Für etwas anderes ist die Wirkung ausgeschlossen; für die drei genannten Bereiche sagt das ‚nur‘ allein nicht, dass sie eintritt (nicht geregelt).
     @key p493/abs1/satz2 -/
 def aufschiebendeWirkungDerBerufung (w : Wirkungsbereich) : Ausgang :=
   match w with
-  | .vollstreckungDerStrafe | .vollstreckungDerUnterbringung | .eintrittDerRechtsfolge => .besteht
+  | .vollstreckungDerStrafe | .vollstreckungDerUnterbringung | .eintrittDerRechtsfolge => .nichtGeregelt
   | .sonstiges => .ausgeschlossen
 
 /-- Rechtsprechung (RS0091481) zu § 493: Die Unterlassung der Festsetzung einer Probezeit bei Gewährung der bedingten Nachsicht ist eine Überschreitung der Strafbefugnis (ja); sonst entscheidet die Wertung sonstigeUeberschreitung (Eingabe).
@@ -260,14 +263,15 @@ theorem berufung_beispiele :
     berufungGegen .probezeitdauer .angeklagter .zugunsten .nein = .ausgeschlossen ∧
     berufungGegen .probezeitdauer .angeklagter .zugunsten .offen = .offen ∧
     berufungGegen .probezeitdauer .angeklagter .zumNachteil .ja = .nichtGeregelt ∧
-    berufungGegen .weisungOderBewaehrungshilfe .staatsanwaltschaft .zumNachteil .ja = .ausgeschlossen := by
+    berufungGegen .weisung .staatsanwaltschaft .zumNachteil .ja = .ausgeschlossen ∧
+    berufungGegen .bewaehrungshilfe .staatsanwaltschaft .zumNachteil .ja = .nichtGeregelt := by
   decide
 
-/-- Beispiele zur Wirkung der Berufung. -/
+/-- Beispiele zur Wirkung der Berufung: In den drei Bereichen des Satzes 2 sagt das ‚nur‘ allein nichts, für alles andere ist die Wirkung ausgeschlossen. -/
 theorem wirkung_beispiele :
-    aufschiebendeWirkungDerBerufung .vollstreckungDerStrafe = .besteht ∧
-    aufschiebendeWirkungDerBerufung .vollstreckungDerUnterbringung = .besteht ∧
-    aufschiebendeWirkungDerBerufung .eintrittDerRechtsfolge = .besteht ∧
+    aufschiebendeWirkungDerBerufung .vollstreckungDerStrafe = .nichtGeregelt ∧
+    aufschiebendeWirkungDerBerufung .vollstreckungDerUnterbringung = .nichtGeregelt ∧
+    aufschiebendeWirkungDerBerufung .eintrittDerRechtsfolge = .nichtGeregelt ∧
     aufschiebendeWirkungDerBerufung .sonstiges = .ausgeschlossen := by
   decide
 
@@ -312,13 +316,13 @@ structure Behandlung494 where
   nichtigkeitsbeschwerde : Ausgang
   deriving DecidableEq, Repr
 
-/-- § 494 Abs 1 Satz 1 und Rechtsprechung: Über die Erteilung von Weisungen und die Anordnung der Bewährungshilfe entscheidet das Gericht mit Beschluss (besteht); Weisungen und das Gebot nach § 26 Abs 2 FinStrG dürfen nicht in das Urteil aufgenommen werden (RS0101841, ausgeschlossen), sind nicht gemeinsam mit dem Urteil auszufertigen (RS0126528, ausgeschlossen) und nicht mit Nichtigkeitsbeschwerde anfechtbar (RS0120887, RS0086112, ausgeschlossen); für die Bewährungshilfe und anderes sagen die Rechtssätze nichts über das Urteil.
+/-- § 494 Abs 1 Satz 1 und Rechtsprechung: Über die Erteilung von Weisungen und die Anordnung der Bewährungshilfe entscheidet das Gericht mit Beschluss (besteht); Weisungen und das Gebot nach § 26 Abs 2 FinStrG dürfen nicht in das Urteil aufgenommen werden (RS0101841, ausgeschlossen), sind nicht mit Nichtigkeitsbeschwerde anfechtbar (RS0120887, RS0086112, ausgeschlossen) und nicht gemeinsam mit dem Urteil auszufertigen (RS0126528, ausgeschlossen); für die Bewährungshilfe nennt RS0126528 die gesonderte Ausfertigung (ausgeschlossen), über das Urteil und die Nichtigkeitsbeschwerde sagen die Rechtssätze nichts (nicht geregelt); für eine andere Entscheidung nennt RS0126528 nur die ‚anderen als die in § 494a genannten, in Zusammenhang mit einem Urteil ergehenden Beschlüsse‘, nichts davon gilt für jede andere Entscheidung (nicht geregelt).
     @key p494/abs1/satz1 -/
 def behandlung494 (g : Gegenstand494) : Behandlung494 :=
   match g with
   | .weisung | .gebotNachFinStrG => ⟨.besteht, .ausgeschlossen, .ausgeschlossen, .ausgeschlossen⟩
   | .bewaehrungshilfe => ⟨.besteht, .nichtGeregelt, .ausgeschlossen, .nichtGeregelt⟩
-  | .anderes => ⟨.nichtGeregelt, .nichtGeregelt, .ausgeschlossen, .nichtGeregelt⟩
+  | .anderes => ⟨.nichtGeregelt, .nichtGeregelt, .nichtGeregelt, .nichtGeregelt⟩
 
 /-- Wer nach § 494 Abs 1 Satz 2 entscheidet. -/
 inductive Entscheider where
@@ -341,13 +345,13 @@ def verstaendigungDesVerletzten (g : Gegenstand494) (beruehrtInteressenUnmittelb
   | .weisung | .gebotNachFinStrG => vonWertungHinreichend beruehrtInteressenUnmittelbar
   | .bewaehrungshilfe | .anderes => .nichtGeregelt
 
-/-- Rechtsprechung (RS0133463) zu § 494: Die nachträgliche Anordnung der Bewährungshilfe kommt dem Gericht des Erstverfahrens zu (besteht); einem anderen Gericht nur aus Anlass der neuerlichen Verurteilung, wenn es vom Widerruf absieht oder die Strafe nicht nachträglich ausspricht (Brücke `IIIWiderrufBedingten.weisungenMoeglich`), sonst ausgeschlossen. Die Eingabe ist der Ausspruch des anderen Gerichts, falls es einen trifft.
+/-- Rechtsprechung (RS0133463) zu § 494: Die nachträgliche Anordnung der Bewährungshilfe kann „nur vom Gericht des Erstverfahrens“ angeordnet werden und kommt bei einem anderen Gericht „nur in Betracht, wenn“ es aus Anlass der neuerlichen Verurteilung nach § 494a Abs 6 vom Widerruf absieht (beides notwendige Bedingungen). Ist keine der beiden Bedingungen erfüllt, ist die Anordnung ausgeschlossen; ist eine erfüllt, sagt der Rechtssatz allein nicht, dass sie angeordnet wird (nicht geregelt). Für das andere Gericht rechnet die Brücke `WiderrufBedingteNachsicht.weisungenMoeglich`, ob der Ausspruch (Eingabe, falls das Gericht einen trifft) Weisungen und Bewährungshilfe zulässt.
     * Rechtsprechung zu § 494. -/
 def bewaehrungshilfeNachtraeglich (gerichtDesErstverfahrens : Bool) (ausspruchDesAnderenGerichts : Option Ausspruch) : Ausgang :=
-  if gerichtDesErstverfahrens then .besteht
+  if gerichtDesErstverfahrens then .nichtGeregelt
   else
     match ausspruchDesAnderenGerichts with
-    | some a => if weisungenMoeglich a = .besteht then .besteht else .ausgeschlossen
+    | some a => if weisungenMoeglich a = .besteht then .nichtGeregelt else .ausgeschlossen
     | none => .ausgeschlossen
 
 /-- Die Teile eines Beschlusses nach § 494 Abs 1 im Protokoll. -/
@@ -370,14 +374,16 @@ theorem weisungen_beispiele :
     behandlung494 .weisung = ⟨.besteht, .ausgeschlossen, .ausgeschlossen, .ausgeschlossen⟩ ∧
     behandlung494 .gebotNachFinStrG = behandlung494 .weisung ∧
     behandlung494 .bewaehrungshilfe = ⟨.besteht, .nichtGeregelt, .ausgeschlossen, .nichtGeregelt⟩ ∧
-    behandlung494 .anderes = ⟨.nichtGeregelt, .nichtGeregelt, .ausgeschlossen, .nichtGeregelt⟩ ∧
+    behandlung494 .anderes = ⟨.nichtGeregelt, .nichtGeregelt, .nichtGeregelt, .nichtGeregelt⟩ ∧
     entscheidetUeber .erkennendesGericht true = .besteht ∧ entscheidetUeber .vorsitzender false = .besteht ∧
     entscheidetUeber .erkennendesGericht false = .nichtGeregelt ∧ entscheidetUeber .vorsitzender true = .nichtGeregelt ∧
     verstaendigungDesVerletzten .weisung .ja = .besteht ∧ verstaendigungDesVerletzten .weisung .nein = .nichtGeregelt ∧
     verstaendigungDesVerletzten .weisung .offen = .offen ∧ verstaendigungDesVerletzten .gebotNachFinStrG .ja = .besteht ∧ verstaendigungDesVerletzten .bewaehrungshilfe .ja = .nichtGeregelt ∧
-    bewaehrungshilfeNachtraeglich true none = .besteht ∧ bewaehrungshilfeNachtraeglich false none = .ausgeschlossen ∧
-    bewaehrungshilfeNachtraeglich false (some .z2Absehen) = .besteht ∧ bewaehrungshilfeNachtraeglich false (some .z1Unterbleiben) = .besteht ∧
+    bewaehrungshilfeNachtraeglich true none = .nichtGeregelt ∧ bewaehrungshilfeNachtraeglich true (some .z4Widerruf) = .nichtGeregelt ∧
+    bewaehrungshilfeNachtraeglich false none = .ausgeschlossen ∧
+    bewaehrungshilfeNachtraeglich false (some .z2Absehen) = .nichtGeregelt ∧ bewaehrungshilfeNachtraeglich false (some .z1Unterbleiben) = .nichtGeregelt ∧
     bewaehrungshilfeNachtraeglich false (some .z4Widerruf) = .ausgeschlossen ∧
+    bewaehrungshilfeNachtraeglich false (some .z3Strafausspruch) = .ausgeschlossen ∧
     beschlussInHauptverhandlung true .spruch = .besteht ∧ beschlussInHauptverhandlung true .begruendung = .nichtGeregelt ∧
     beschlussInHauptverhandlung false .spruch = .nichtGeregelt := by
   decide

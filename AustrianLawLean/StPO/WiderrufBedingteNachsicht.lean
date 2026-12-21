@@ -7,7 +7,7 @@ import AustrianLawLean.StGB.Widerruf
 
 Fassung: RIS, geltende Fassung vom 21. Dezember 2026, CC BY 4.0, StPO (Gesetzesnummer `10002326`): § 494a (`NOR40250161`), § 494b (`NOR12030831`), § 495 (`NOR40250162`), § 496 (`NOR40235965`).
 
-Das Modul rechnet, **welchen Ausspruch das erkennende Gericht bei einer Verurteilung wegen einer Tat vor Ablauf der Probezeit trifft** (§ 494a Abs 1: Unterbleiben des nachträglichen Strafausspruchs, Absehen vom Widerruf, nachträglicher Strafausspruch, Widerruf; Brücke zu `StGB.Widerruf.widerruf`), **welches Gericht den Widerruf aussprechen darf** (Abs 2: Grenzen für den Einzelrichter des Landesgerichts und das Bezirksgericht, Vorbehalt), **wen es hören muss und wann es davon absehen kann** (Abs 3), **in welcher Form entschieden wird** (Abs 4), **was zugleich mit dem Absehen vom Widerruf angeordnet werden kann** (Abs 6, Brücke zu `StGB.Widerruf.verlaengerungAbs3`) und **wen es zu verständigen hat** (Abs 7); ferner **die Widerrufspräklusion** (§ 494b), **welches Gericht außerhalb des § 494a über den Widerruf entscheidet und wen es hört** (§ 495: Abs 1 das Gericht der ersten Instanz, Abs 2 das Gericht des zuletzt rechtskräftigen Urteils bei nachträglicher Verurteilung, Abs 3 Anhörung) und **die Festnahme und Vorführung zur Mahnung** (§ 496: Haftfrist ein Monat, höchstens drei Monate). Brücken: `StGB.Widerruf.widerruf` für die Widerrufsvoraussetzungen und `StGB.Widerruf.verlaengerungAbs3` für die Probezeitgrenzen. Die Fristen des § 496 rechnen über `AntragEinstellung.endeMitOderOhneVerschiebung`. Nicht gerechnet: die Voraussetzungen der §§ 15 und 16 JGG im Einzelnen (Eingaben) und der Inhalt der Weisungen.
+Das Modul rechnet, **welchen Ausspruch das erkennende Gericht bei einer Verurteilung wegen einer Tat vor Ablauf der Probezeit trifft** (§ 494a Abs 1: Unterbleiben des nachträglichen Strafausspruchs, Absehen vom Widerruf, nachträglicher Strafausspruch, Widerruf; Brücken zu `StGB.Widerruf.widerruf` für die Strafe und `StGB.Widerruf.widerruf54` für die Unterbringung), **welches Gericht den Widerruf aussprechen darf** (Abs 2: Grenzen für den Einzelrichter des Landesgerichts und das Bezirksgericht, Vorbehalt), **wen es hören muss und wann es davon absehen kann** (Abs 3), **in welcher Form entschieden wird** (Abs 4), **was zugleich mit dem Absehen vom Widerruf angeordnet werden kann** (Abs 6, Brücke zu `StGB.Widerruf.verlaengerungAbs3`) und **wen es zu verständigen hat** (Abs 7); ferner **die Widerrufspräklusion** (§ 494b), **welches Gericht außerhalb des § 494a über den Widerruf entscheidet und wen es hört** (§ 495: Abs 1 das Gericht der ersten Instanz, Abs 2 das Gericht des zuletzt rechtskräftigen Urteils bei nachträglicher Verurteilung, Abs 3 Anhörung) und **die Festnahme und Vorführung zur Mahnung** (§ 496: Haftfrist ein Monat, höchstens drei Monate). Brücken: `StGB.Widerruf.widerruf` (§ 53 StGB) und `StGB.Widerruf.widerruf54` (§ 54 StGB: Unterbringung und bedingte Entlassung aus der Anstalt) für die Widerrufsvoraussetzungen und `StGB.Widerruf.verlaengerungAbs3` für die Probezeitgrenzen. Die Fristen des § 496 rechnen über `AntragEinstellung.endeMitOderOhneVerschiebung`. Nicht gerechnet: die Voraussetzungen der §§ 15 und 16 JGG im Einzelnen (Eingaben) und der Inhalt der Weisungen.
 
 Zitate:
 * **§ 494a StPO:**
@@ -83,7 +83,8 @@ Gelesen und nicht übernommen:
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **‚Voraussetzungen für das Absehen vom Widerruf‘ (§ 494a Abs 1 Z 2):** Der Text nennt sie nicht; das Modell liest sie als ‚Voraussetzungen des Widerrufs nach § 53 StGB nicht erfüllt‘ (`StGB.Widerruf.widerruf` ergibt nein) und lässt Z 2 und Z 4 einander ausschließen (`z2_und_z4_nie_zugleich`).
+* **‚Voraussetzungen für das Absehen vom Widerruf‘ (§ 494a Abs 1 Z 2):** Der Text nennt sie nicht. Das Modell führt sie als Lesart (Eingabe der Lage, Voreinstellung offen); liest der Aufrufer sie als Gegenstück des Widerrufs (die Voraussetzungen des Widerrufs nach § 53 StGB, bei der Unterbringung nach § 54 StGB, sind nicht erfüllt), schließen Z 2 und Z 4 einander aus (`z2_und_z4_nie_zugleich`); mit einer anderen Eingabe können beide zugleich zutreffen (`ausspruch_beispiele`).
+* **‚Voraussetzungen für den Widerruf‘ bei der Unterbringung (§ 494a Abs 1 Z 2 und 4):** Der Text nennt neben der bedingten Nachsicht und der bedingten Entlassung nicht ausdrücklich die Unterbringung; § 494a Abs 2 Satz 2 nennt die bedingte Entlassung aus einer Unterbringung nach § 21 StGB, § 495 Abs 1 die Nachsicht der Unterbringung. Das Modell rechnet für die Unterbringung die Voraussetzungen des § 54 StGB (zusätzlich Gefährlichkeit, bei der Entwöhnungsanstalt nicht aussichtslos) über `StGB.Widerruf.widerruf54`.
 * **Z 1 und Z 3 gleichzeitig (§ 494a Abs 1):** Beide Ziffern knüpfen an die Voraussetzungen der §§ 15 und 16 JGG an; der Text sagt nicht, was bei gleichzeitigem Vorliegen beider Voraussetzungen gilt; das Modell führt beide Ergebnisse, jedes aus seiner Eingabe.
 * **‚zu Unrecht‘ (§ 494b):** Es steht nach dem Wortlaut beim Ausspruch nach Z 3 oder 4; ob es auch für die unterbliebene Verlängerung bei Z 2 gilt, sagt der Text nicht; das Modell führt es für beide, weil RS0122488 die rechtsrichtig unterlassene Verlängerung von der Präklusion ausnimmt.
 * **‚jenes höherer Ordnung‘ (§ 495 Abs 2):** Sind mehrere Gerichte höherer Ordnung beteiligt, nennt der Text nur das Gericht, dessen Urteil zuletzt rechtskräftig wurde; das Modell wählt unter den Gerichten der höchsten Ordnung das mit der spätesten Rechtskraft und gibt bei gleichem Tag offen.
@@ -92,10 +93,10 @@ Gelesen und nicht übernommen:
 
 ## Befunde
 
-* **Ausspruch (`z2_und_z4_nie_zugleich`, `ausspruch_beispiele`):** Bei einer Tat vor Ablauf der Probezeit nach einem Vorbehalt der Strafe sind Z 1 und Z 3 möglich, nach einer bedingten Nachsicht oder Entlassung Z 2 oder Z 4, je nach `StGB.Widerruf.widerruf`; Z 2 und Z 4 treffen nie zugleich zu.
-* **Zuständigkeit (`befugnis_beispiele`):** Der Einzelrichter des Landesgerichts darf den Widerruf nur bei Strafen und Strafresten bis 60 Monate aussprechen, das Bezirksgericht bis 12 Monate; der Widerruf aus lebenslanger Strafe oder Unterbringung nach § 21 StGB bleibt dem Schöffen- oder Geschworenengericht; darüber hinaus ist der Vorbehalt auszusprechen.
+* **Ausspruch (`z2_und_z4_nie_zugleich`, `ausspruch_beispiele`):** Bei einer Tat vor Ablauf der Probezeit nach einem Vorbehalt der Strafe sind Z 1 und Z 3 möglich, nach einer bedingten Nachsicht oder Entlassung Z 2 oder Z 4, je nach `StGB.Widerruf.widerruf` (Strafe) oder `StGB.Widerruf.widerruf54` (Unterbringung); der Widerruf nach Z 4 setzt die Anhörung des Angeklagten voraus (RS0111829); bei der Lesart ‚Absehen ist das Gegenstück des Widerrufs‘ treffen Z 2 und Z 4 nie zugleich zu.
+* **Zuständigkeit (`befugnis_beispiele`):** Der Einzelrichter des Landesgerichts darf den Widerruf nur bei Strafen und Strafresten bis 60 Monate aussprechen, das Bezirksgericht bis 12 Monate; der Widerruf aus lebenslanger Strafe oder Unterbringung nach § 21 StGB bleibt dem Schöffen- oder Geschworenengericht; darüber hinaus ist der Vorbehalt auszusprechen; wo das Gericht entscheiden darf, ist er ausgeschlossen.
 * **Anhörung (`anhoerung_beispiele`):** Der Ankläger ist stets zu hören; der Angeklagte beim Abwesenheitsurteil nur bei Z 1 oder 2 nicht; der Bewährungshelfer nicht, wenn weder Strafausspruch noch Widerruf in Betracht gezogen wird.
-* **Form (`form_beispiele`):** Die Ausspruche außer dem Strafausspruch nach Z 3 erster Satz und der Vorbehalt ergehen mit Beschluss, gemeinsam mit dem Urteil; andere Beschlüsse nicht gemeinsam.
+* **Form (`form_beispiele`):** Die Aussprüche außer dem Strafausspruch nach Z 3 erster Satz und der Vorbehalt ergehen mit Beschluss, gemeinsam mit dem Urteil; andere Beschlüsse nicht gemeinsam.
 * **Präklusion (`praeklusion_beispiele`):** Unterbleibt ein gebotener Ausspruch, den der Ankläger nicht anfocht, und war die frühere Verurteilung bei der Urteilsfällung aktenkundig, ist der spätere Widerruf ausgeschlossen.
 * **Zuständigkeit nach § 495 (`zustaendigkeit_495_beispiele`):** Bei nachträglicher Verurteilung entscheidet das Gericht höherer Ordnung, dessen Urteil zuletzt rechtskräftig wurde.
 * **Haft (`haft_496_beispiele`):** Die Haftfrist endet einen Monat nach dem Beginn, die Höchstdauer nach drei Monaten, bei Samstag, Sonntag oder Feiertag offen zwischen dem Tag und dem nächsten Werktag.
@@ -103,7 +104,7 @@ Gelesen und nicht übernommen:
 **Annahmen:** Alle Wertungen und Tatsachen sind Eingaben (Voreinstellung nur offen). Gerichte sind Nummern, Tage Nat-Tage des Fristkalenders (`Fristende.Fristkalender`); der Beginn der Haft ist der Tag der Festnahme (der Text nennt keinen).
 
 ## Mutationstest
-Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026): 101 Mutanten, 88 gültig, 85 getötet, 3 überlebt, 13 ungültig. Alle drei Überlebenden sind gleichwertig: die Operanden von `Wertung.und` in `praeklusion` und in `festnahmeZulaessig` vertauscht (kommutativ) und die Zahl der obersten Stufe in `rang` (nur die Ordnung zählt, `rang_steigt` prüft sie für alle drei Paare). Sätze ohne brechenden Mutanten im Lauf (2 von 9): `z2_und_z4_nie_zugleich`, `anhoerung_beispiele`; beide sind mit Handmutanten gebrochen. Für fünf Definitionen hat das Werkzeug keinen gültigen Mutanten (`ausspruchNach494a`, `absehenVomAngeklagten`, `anhoerungErforderlich`, `einsichtGenuegt`, `weisungenMoeglich`): Handmutanten (17: Zeilen auf nicht geregelt gesetzt, Wertungen vertauscht, Verneinung gesetzt): alle 17 getötet, nachdem Beispiele ergänzt waren. Nicht gezielt geprüft: die Beispielsätze selbst und gleichzeitig verdeckte Fehler.
+Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026, nach dem Fix der Review-Befunde): 105 Mutanten, 90 gültig, 87 getötet, 3 überlebt, 15 ungültig. Alle drei Überlebenden sind gleichwertig: die Operanden von `Wertung.und` in `praeklusion` und in `festnahmeZulaessig` vertauscht (kommutativ) und die Zahl der obersten Stufe in `rang` (nur die Ordnung zählt, `rang_steigt` prüft sie für alle drei Paare). Sätze ohne brechenden Mutanten im Lauf (2 von 10): `z2_und_z4_nie_zugleich`, `anhoerung_beispiele`. Für vier Definitionen hat das Werkzeug keinen gültigen Mutanten (`absehenVomAngeklagten`, `anhoerungErforderlich`, `einsichtGenuegt`, `weisungenMoeglich`). Die Beispieleingaben `beispielLage494a`, `beispielAnlassMitWiderruf` und `beispielAnlassOhneWiderruf` sind nicht mutiert; der Zweig des Schuldspruchs unter Vorbehalt in `widerrufsgrund494a` ist durch `widerrufsgrund_beispiele` gebunden (er war im ersten Lauf ohne Killer). Handmutanten des ersten Laufs sind nach dem Fix nicht wiederholt; das Werkzeug deckt die neu gerechneten Zweige ab. Nicht gezielt geprüft: die Beispielsätze selbst und gleichzeitig verdeckte Fehler.
 
 ## Nicht modelliert
 
@@ -116,13 +117,13 @@ Keine Rechtsauskunft. Siehe README.
 
 -- Modultabelle: §§ 494a, 494b, 495, 496 StPO, OGH RS0101961, RS0101952, RS0111829, RS0126528, RS0101830, RS0111521, RS0101849 | `z2_und_z4_nie_zugleich`, `befugnis_beispiele`, `anhoerung_beispiele`, `praeklusion_beispiele`, `zustaendigkeit_495_beispiele`, `haft_496_beispiele`
 
-namespace AustrianLawLean.StPO.IIIWiderrufBedingten
+namespace AustrianLawLean.StPO.WiderrufBedingteNachsicht
 
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender Ende)
-open AustrianLawLean.StGB.Widerruf (Anlass widerruf verlaengerungAbs3)
+open AustrianLawLean.StGB.Widerruf (Anlass Massnahme widerruf widerruf54 verlaengerungAbs3)
 open AustrianLawLean.StPO.AntragEinstellung (endeMitOderOhneVerschiebung vonWertungVerbot)
 open AustrianLawLean.StPO.SachlicheZustaendigkeit (Hauptverfahrensgericht)
 open AustrianLawLean.StPO.Verfahrensstellen
@@ -134,10 +135,12 @@ open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 inductive Vorsanktion where
   /-- Schuldspruch unter Vorbehalt der Strafe. -/
   | schuldspruchUnterVorbehalt
-  /-- Bedingte Nachsicht einer Strafe. -/
+  /-- Bedingte Nachsicht einer Strafe (§ 53 StGB). -/
   | bedingteNachsicht
-  /-- Bedingte Entlassung. -/
+  /-- Bedingte Entlassung aus einer Freiheitsstrafe (§ 53 StGB). -/
   | bedingteEntlassung
+  /-- Bedingte Nachsicht der Unterbringung in einer Anstalt für entwöhnungsbedürftige Rechtsbrecher oder bedingte Entlassung aus einer Anstalt nach §§ 21 bis 23 StGB (§ 54 StGB), mit der Art der Maßnahme. -/
+  | unterbringung (m : Massnahme)
   deriving DecidableEq, Repr
 
 /-- § 494a Abs 1 Satz 1: Wird jemand wegen einer strafbaren Handlung verurteilt, die er vor Ablauf der Probezeit nach einem Schuldspruch unter Vorbehalt der Strafe, einer bedingten Nachsicht oder bedingten Entlassung begangen hat, so hat das erkennende Gericht nach den folgenden Bestimmungen vorzugehen: Die beiden Voraussetzungen zusammen sind hinreichend (besteht); fehlt eine, sagt der Satz nichts (nicht geregelt).
@@ -157,7 +160,7 @@ inductive Ausspruch where
   | z4Widerruf
   deriving DecidableEq, Repr
 
-/-- Die Eingaben zu § 494a Abs 1: die frühere Sanktion, die Voraussetzungen der §§ 15 und 16 JGG für das Unterbleiben und für den nachträglichen Ausspruch der Strafe (Wertungen) und der Anlass des Widerrufs nach § 53 StGB. -/
+/-- Die Eingaben zu § 494a Abs 1: die frühere Sanktion, die Voraussetzungen der §§ 15 und 16 JGG für das Unterbleiben und für den nachträglichen Ausspruch der Strafe (Wertungen), der Anlass des Widerrufs nach § 53 StGB, die Voraussetzungen des Absehens vom Widerruf (Lesart), bei der Unterbringung die Gefährlichkeit und die Aussichtslosigkeit der Behandlung (§ 54 StGB) und die Anhörung des Angeklagten (RS0111829). -/
 structure Lage494a where
   /-- Die frühere Sanktion. -/
   vorsanktion : Vorsanktion
@@ -167,26 +170,41 @@ structure Lage494a where
   nachtraeglichVoraussetzungen : Wertung
   /-- Die Eingaben des Widerrufs nach § 53 StGB. -/
   widerrufsanlass : Anlass
+  /-- Z 2: Die Voraussetzungen für das Absehen vom Widerruf liegen vor (Wertung; der Text nennt sie nicht: Lesart. Liest der Aufrufer sie als Gegenstück des Widerrufs, gibt er das Gegenteil von `WiderrufBedingteNachsicht.widerrufsgrund494a` ein). -/
+  absehenVoraussetzungen : Wertung
+  /-- § 54 Abs 1 StGB (nur bei der Unterbringung): Die Gefährlichkeit, gegen die sich die vorbeugende Maßnahme richtet, besteht noch (Wertung). -/
+  gefaehrlichkeitBesteht : Wertung
+  /-- § 54 Abs 6 StGB (nur bei der bedingten Entlassung aus der Anstalt nach § 22 StGB): Die Fortsetzung der Behandlung scheint von vornherein aussichtslos (Wertung). -/
+  behandlungAussichtslos : Wertung
+  /-- RS0111829: Der Angeklagte wurde vor der Entscheidung gehört. -/
+  angeklagterAngehoert : Bool
   deriving Repr
 
-/-- § 494a Abs 1 Z 1 bis 4: Liegen die Voraussetzungen vor, ist der jeweilige Ausspruch zu treffen (hinreichend). Z 1 und Z 3 betreffen den Schuldspruch unter Vorbehalt der Strafe; Z 2 und Z 4 die bedingte Nachsicht oder Entlassung: Z 4 gilt, wenn der Widerruf nach `StGB.Widerruf.widerruf` zu bejahen ist, Z 2, wenn er zu verneinen ist (Brücke zum Strafgesetzbuch).
+/-- Die Voraussetzungen des Widerrufs nach der früheren Sanktion (§ 494a Abs 1 Z 4): bei der bedingten Nachsicht und Entlassung aus einer Strafe nach § 53 StGB (Brücke `StGB.Widerruf.widerruf`), bei der Unterbringung nach § 54 StGB (Brücke `StGB.Widerruf.widerruf54`, die die Voraussetzungen des § 53 mit der Gefährlichkeit und der Aussichtslosigkeit der Behandlung verbindet); beim Schuldspruch unter Vorbehalt der Strafe gibt es keinen Widerruf (nein). -/
+def widerrufsgrund494a (l : Lage494a) : Wertung :=
+  match l.vorsanktion with
+  | .schuldspruchUnterVorbehalt => .nein
+  | .bedingteNachsicht | .bedingteEntlassung => widerruf l.widerrufsanlass
+  | .unterbringung m => widerruf54 m (widerruf l.widerrufsanlass) l.gefaehrlichkeitBesteht l.behandlungAussichtslos
+
+/-- § 494a Abs 1 Z 1 bis 4: Liegen die Voraussetzungen vor, ist der jeweilige Ausspruch zu treffen (hinreichend). Z 1 und Z 3 betreffen den Schuldspruch unter Vorbehalt der Strafe. Z 2 und Z 4 betreffen die bedingte Nachsicht oder Entlassung, auch aus der Unterbringung: Z 4 (Widerruf) besteht, wenn die Voraussetzungen des Widerrufs vorliegen (`widerrufsgrund494a`: § 53 StGB über `StGB.Widerruf.widerruf`, bei der Unterbringung § 54 StGB über `StGB.Widerruf.widerruf54`) und der Angeklagte gehört wurde; ohne die Anhörung ist Z 4 ausgeschlossen (RS0111829: ‚Kein Widerruf ohne Anhörung des Angeklagten‘, notwendige Bedingung). Z 2 (Absehen) besteht, wenn die Voraussetzungen des Absehens vorliegen (Lesart, Eingabe der Lage, siehe Spannungen). Beim Schuldspruch unter Vorbehalt sagt der Text zu Z 2 und Z 4 nichts, bei der bedingten Nachsicht, Entlassung und Unterbringung zu Z 1 und Z 3 nichts (nicht geregelt).
     @key p494a/abs1/z1, p494a/abs1/z2, p494a/abs1/z3, p494a/abs1/z4 -/
 def ausspruchNach494a (l : Lage494a) (a : Ausspruch) : Ausgang :=
   match a, l.vorsanktion with
   | .z1Unterbleiben, .schuldspruchUnterVorbehalt => vonWertungHinreichend l.unterbleibenVoraussetzungen
   | .z3Strafausspruch, .schuldspruchUnterVorbehalt => vonWertungHinreichend l.nachtraeglichVoraussetzungen
-  | .z2Absehen, .bedingteNachsicht => vonWertungHinreichend (Wertung.nicht (widerruf l.widerrufsanlass))
-  | .z2Absehen, .bedingteEntlassung => vonWertungHinreichend (Wertung.nicht (widerruf l.widerrufsanlass))
-  | .z4Widerruf, .bedingteNachsicht => vonWertungHinreichend (widerruf l.widerrufsanlass)
-  | .z4Widerruf, .bedingteEntlassung => vonWertungHinreichend (widerruf l.widerrufsanlass)
+  | .z2Absehen, .schuldspruchUnterVorbehalt => .nichtGeregelt
+  | .z4Widerruf, .schuldspruchUnterVorbehalt => .nichtGeregelt
+  | .z2Absehen, _ => vonWertungHinreichend l.absehenVoraussetzungen
+  | .z4Widerruf, _ => if l.angeklagterAngehoert then vonWertungHinreichend (widerrufsgrund494a l) else .ausgeschlossen
   | _, _ => .nichtGeregelt
 
-/-- Das Absehen vom Widerruf (Z 2) und der Widerruf (Z 4) treffen nie zugleich zu: Beide folgen aus derselben Wertung des § 53 StGB, die eine aus ihrer Bejahung, die andere aus ihrer Verneinung. -/
-theorem z2_und_z4_nie_zugleich (l : Lage494a) :
+/-- Liest der Aufrufer das Absehen vom Widerruf als Gegenstück des Widerrufs (die Eingabe der Voraussetzungen des Absehens ist das Gegenteil von `widerrufsgrund494a`), treffen Z 2 und Z 4 nie zugleich zu. Bei einer anderen Eingabe ist das nicht gesagt (`ausspruch_beispiele`). -/
+theorem z2_und_z4_nie_zugleich (l : Lage494a) (h : l.absehenVoraussetzungen = Wertung.nicht (widerrufsgrund494a l)) :
     ¬ (ausspruchNach494a l .z2Absehen = .besteht ∧ ausspruchNach494a l .z4Widerruf = .besteht) := by
   unfold ausspruchNach494a
-  cases l.vorsanktion <;> cases widerruf l.widerrufsanlass <;>
-    simp [vonWertungHinreichend, Wertung.nicht]
+  cases hv : l.vorsanktion <;> cases hw : widerrufsgrund494a l <;> cases hb : l.angeklagterAngehoert <;>
+    simp [vonWertungHinreichend, Wertung.nicht, h, hb, widerrufsgrund494a, hv] at * <;> simp_all
 
 /-- Die Höchstgrenze für einen Ausspruch nach Abs 1 Z 4 in Monaten (Abs 2 Satz 1): Einzelrichter beim Landesgericht fünf Jahre, Bezirksgericht ein Jahr; das Schöffen- und das Geschworenengericht haben im Satz 1 keine Grenze. -/
 def grenzeMonate (g : Hauptverfahrensgericht) : Option Nat :=
@@ -196,7 +214,7 @@ def grenzeMonate (g : Hauptverfahrensgericht) : Option Nat :=
   | .schoeffengericht => none
   | .geschworenengericht => none
 
-/-- § 494a Abs 2 Satz 1 und 2: Ein Ausspruch nach Abs 1 Z 4 steht dem Einzelrichter beim Landesgericht nur bei Strafen und Strafresten zu, die das Ausmaß von je fünf Jahren nicht übersteigen, und dem Bezirksgericht nur bei solchen, die je ein Jahr nicht übersteigen („nur“: notwendige Bedingung, ein Überschreiten schließt aus); der Widerruf einer bedingten Entlassung aus einer Unterbringung nach § 21 Abs 1 oder 2 StGB oder einer lebenslangen Freiheitsstrafe ist dem Landesgericht als Schöffen- oder Geschworenengericht vorbehalten (für Bezirksgericht und Einzelrichter ausgeschlossen, für Schöffen- und Geschworenengericht besteht die Befugnis).
+/-- § 494a Abs 2 Satz 1 und 2: Ein Ausspruch nach Abs 1 Z 4 steht dem Einzelrichter beim Landesgericht nur bei Strafen und Strafresten zu, die das Ausmaß von je fünf Jahren nicht übersteigen, und dem Bezirksgericht nur bei solchen, die je ein Jahr nicht übersteigen („nur“: notwendige Bedingung, ein Überschreiten schließt aus); der Widerruf einer bedingten Entlassung aus einer Unterbringung nach § 21 Abs 1 oder 2 StGB oder einer lebenslangen Freiheitsstrafe ist dem Landesgericht als Schöffen- oder Geschworenengericht vorbehalten (für Bezirksgericht und Einzelrichter ausgeschlossen, für Schöffen- und Geschworenengericht besteht die Befugnis). Die Befugnis des Gerichts sagt nichts über die Anhörung des Angeklagten: Ohne Anhörung ist der Widerruf nach RS0111829 ausgeschlossen, das rechnet `ausspruchNach494a` (Z 4) und für den Vorbehalt `vorbehaltsausspruch`.
     @key p494a/abs2/satz1, p494a/abs2/satz2 -/
 def widerrufsbefugnis (g : Hauptverfahrensgericht) (strafenUndRestMonate : List Nat) (vorbehaltenNachSatz2 : Bool) : Ausgang :=
   let ueberGrenze :=
@@ -207,12 +225,14 @@ def widerrufsbefugnis (g : Hauptverfahrensgericht) (strafenUndRestMonate : List 
   else if vorbehaltenNachSatz2 then .besteht
   else .nichtGeregelt
 
-/-- § 494a Abs 2 Satz 3: Soweit das erkennende Gericht sonach eine Entscheidung nach Abs 1 Z 4 nicht treffen darf (die Befugnis ist ausgeschlossen), hat es auszusprechen, dass die Entscheidung über den Widerruf dem Gericht vorbehalten bleibt, dem sonst die Entscheidung zukäme. Rechtsprechung (RS0101961, RS0111829): Ist die Anhörung des Angeklagten nicht möglich (Abwesenheitsurteil) und das Gericht sachlich zuständig, ist der Vorbehaltsbeschluss ausgeschlossen; die Entscheidung geht auf das Gericht des § 495 Abs 1 über.
+/-- § 494a Abs 2 Satz 3: Soweit das erkennende Gericht sonach eine Entscheidung nach Abs 1 Z 4 nicht treffen darf (die Befugnis ist ausgeschlossen), hat es auszusprechen, dass die Entscheidung über den Widerruf dem Gericht vorbehalten bleibt, dem sonst die Entscheidung zukäme („soweit“: Der Vorbehalt besteht nur, wo das Gericht nicht entscheiden darf; darf es entscheiden, ist er ausgeschlossen, RS0101961). Rechtsprechung (RS0101961, RS0111829): Ist die Anhörung des Angeklagten nicht möglich (Abwesenheitsurteil) und das Gericht sachlich zuständig, ist der Vorbehaltsbeschluss ausgeschlossen; die Entscheidung geht auf das Gericht des § 495 Abs 1 über. Steht die Befugnis nicht fest (nicht geregelt), sagt der Satz nichts; ist sie offen, ist es auch der Vorbehalt.
     @key p494a/abs2/satz3 -/
 def vorbehaltsausspruch (befugnis : Ausgang) (anhoerungUnmoeglich : Bool) : Ausgang :=
   match befugnis with
   | .ausgeschlossen => .besteht
-  | _ => if anhoerungUnmoeglich then .ausgeschlossen else .nichtGeregelt
+  | .besteht => .ausgeschlossen
+  | .offen => .offen
+  | .nichtGeregelt => if anhoerungUnmoeglich then .ausgeschlossen else .nichtGeregelt
 
 /-- Die Art der Entscheidung, in der das Gericht die Aussprüche trifft. -/
 inductive Urteilsart where
@@ -351,22 +371,59 @@ def weisungenMoeglich (a : Ausspruch) : Ausgang :=
   | .z1Unterbleiben | .z2Absehen => .besteht
   | .z3Strafausspruch | .z4Widerruf => .nichtGeregelt
 
-/-- § 494a Abs 7: Das erkennende Gericht hat unverzüglich alle Gerichte zu verständigen, deren Vorentscheidungen von einer Entscheidung nach den vorstehenden Bestimmungen betroffen sind: Ein Gericht ist zu verständigen (besteht), wenn eine seiner Vorentscheidungen betroffen ist (Wertung je Vorentscheidung, `ja` genügt); sonst sagt der Satz nichts. Die Vorentscheidungen sind Paare aus Gerichtsnummer und Betroffenheit.
+/-- § 494a Abs 7: Das erkennende Gericht hat unverzüglich alle Gerichte zu verständigen, deren Vorentscheidungen von einer Entscheidung nach den vorstehenden Bestimmungen betroffen sind: Ein Gericht ist zu verständigen (besteht), wenn eine seiner Vorentscheidungen betroffen ist (Wertung je Vorentscheidung, ja genügt); sonst sagt der Satz nichts. Die Vorentscheidungen sind Paare aus Gerichtsnummer und Betroffenheit.
     @key p494a/abs7 -/
 def verstaendigungspflicht (vorentscheidungen : List (Nat × Wertung)) (gericht : Nat) : Ausgang :=
   vonWertungHinreichend
     (vorentscheidungen.foldl (fun acc v => if v.1 = gericht then Wertung.oder acc v.2 else acc) Wertung.nein)
 
-/-- Beispiele zu § 494a Abs 1: Ausspruch nach Vorsanktion; Vorbehalt der Strafe führt zu Z 1 oder Z 3 nach der Eingabe, bedingte Nachsicht zu Z 2 oder Z 4 nach dem Widerruf. -/
+/-- Ein Anlass, bei dem der Widerruf nach § 53 StGB zu bejahen ist (Verurteilung wegen einer Tat in der Probezeit, Vollzug geboten). -/
+def beispielAnlassMitWiderruf : Anlass := ⟨true, .inProbezeit, .ja, false, .nein, .nein, .nein⟩
+
+/-- Ein Anlass, bei dem der Widerruf zu verneinen ist (Vollzug nicht geboten). -/
+def beispielAnlassOhneWiderruf : Anlass := ⟨true, .inProbezeit, .nein, false, .nein, .nein, .nein⟩
+
+/-- Eine Lage für Beispiele: bedingte Nachsicht einer Strafe, Anlass mit Widerruf, Absehen nicht gegeben, Gefährlichkeit nicht gegeben, Behandlung nicht aussichtslos, Angeklagter gehört. -/
+def beispielLage494a : Lage494a := ⟨.bedingteNachsicht, .nein, .nein, beispielAnlassMitWiderruf, .nein, .nein, .nein, true⟩
+
+/-- Beispiele zu den Voraussetzungen des Widerrufs nach der früheren Sanktion (§ 494a Abs 1 Z 4): beim Schuldspruch unter Vorbehalt der Strafe kein Widerruf, bei der bedingten Nachsicht und Entlassung der Widerruf nach § 53 StGB, bei der Unterbringung zusätzlich Gefährlichkeit (§ 54 StGB). -/
+theorem widerrufsgrund_beispiele :
+    widerrufsgrund494a { beispielLage494a with vorsanktion := .schuldspruchUnterVorbehalt } = .nein ∧
+    widerrufsgrund494a { beispielLage494a with vorsanktion := .schuldspruchUnterVorbehalt, widerrufsanlass := { beispielAnlassMitWiderruf with gebotenAbs1 := .offen } } = .nein ∧
+    widerrufsgrund494a beispielLage494a = .ja ∧
+    widerrufsgrund494a { beispielLage494a with vorsanktion := .bedingteEntlassung, widerrufsanlass := beispielAnlassOhneWiderruf } = .nein ∧
+    widerrufsgrund494a { beispielLage494a with vorsanktion := .unterbringung .entlassung21, gefaehrlichkeitBesteht := .ja } = .ja ∧
+    widerrufsgrund494a { beispielLage494a with vorsanktion := .unterbringung .entlassung21, gefaehrlichkeitBesteht := .nein } = .nein := by
+  decide
+
+/-- Beispiele zu § 494a Abs 1: Ausspruch nach Vorsanktion; Vorbehalt der Strafe führt zu Z 1 oder Z 3 nach der Eingabe, bedingte Nachsicht zu Z 2 oder Z 4 nach dem Widerruf; die Unterbringung rechnet nach § 54 StGB (Gefährlichkeit, Aussichtslosigkeit der Behandlung bei § 22 StGB); ohne Anhörung ist Z 4 ausgeschlossen; die Lesart des Absehens entscheidet Z 2, auch neben Z 4. -/
 theorem ausspruch_beispiele :
     vorgehenNach494a true true = .besteht ∧ vorgehenNach494a true false = .nichtGeregelt ∧
-    ausspruchNach494a ⟨.schuldspruchUnterVorbehalt, .ja, .nein, ⟨false, .inProbezeit, .nein, false, .nein, .nein, .nein⟩⟩ .z1Unterbleiben = .besteht ∧
-    ausspruchNach494a ⟨.schuldspruchUnterVorbehalt, .ja, .nein, ⟨false, .inProbezeit, .nein, false, .nein, .nein, .nein⟩⟩ .z3Strafausspruch = .nichtGeregelt ∧
-    ausspruchNach494a ⟨.schuldspruchUnterVorbehalt, .ja, .nein, ⟨false, .inProbezeit, .nein, false, .nein, .nein, .nein⟩⟩ .z4Widerruf = .nichtGeregelt ∧
-    ausspruchNach494a ⟨.bedingteNachsicht, .nein, .nein, ⟨true, .inProbezeit, .ja, false, .nein, .nein, .nein⟩⟩ .z4Widerruf = .besteht ∧
-    ausspruchNach494a ⟨.bedingteNachsicht, .nein, .nein, ⟨true, .inProbezeit, .ja, false, .nein, .nein, .nein⟩⟩ .z2Absehen = .nichtGeregelt ∧
-    ausspruchNach494a ⟨.bedingteEntlassung, .nein, .nein, ⟨true, .inProbezeit, .nein, false, .nein, .nein, .nein⟩⟩ .z2Absehen = .besteht ∧
-    ausspruchNach494a ⟨.bedingteEntlassung, .nein, .nein, ⟨true, .inProbezeit, .offen, false, .nein, .nein, .nein⟩⟩ .z4Widerruf = .offen := by
+    ausspruchNach494a { beispielLage494a with vorsanktion := .schuldspruchUnterVorbehalt, unterbleibenVoraussetzungen := .ja } .z1Unterbleiben = .besteht ∧
+    ausspruchNach494a { beispielLage494a with vorsanktion := .schuldspruchUnterVorbehalt, nachtraeglichVoraussetzungen := .ja } .z3Strafausspruch = .besteht ∧
+    ausspruchNach494a { beispielLage494a with vorsanktion := .schuldspruchUnterVorbehalt, unterbleibenVoraussetzungen := .ja } .z3Strafausspruch = .nichtGeregelt ∧
+    ausspruchNach494a { beispielLage494a with vorsanktion := .schuldspruchUnterVorbehalt } .z4Widerruf = .nichtGeregelt ∧
+    ausspruchNach494a { beispielLage494a with vorsanktion := .schuldspruchUnterVorbehalt, absehenVoraussetzungen := .ja } .z2Absehen = .nichtGeregelt ∧
+    ausspruchNach494a beispielLage494a .z1Unterbleiben = .nichtGeregelt ∧
+    ausspruchNach494a beispielLage494a .z4Widerruf = .besteht ∧
+    ausspruchNach494a beispielLage494a .z2Absehen = .nichtGeregelt ∧
+    ausspruchNach494a { beispielLage494a with angeklagterAngehoert := false } .z4Widerruf = .ausgeschlossen ∧
+    ausspruchNach494a { beispielLage494a with vorsanktion := .bedingteEntlassung, widerrufsanlass := beispielAnlassOhneWiderruf, absehenVoraussetzungen := .ja } .z2Absehen = .besteht ∧
+    ausspruchNach494a { beispielLage494a with vorsanktion := .bedingteEntlassung, widerrufsanlass := beispielAnlassOhneWiderruf } .z4Widerruf = .nichtGeregelt ∧
+    ausspruchNach494a { beispielLage494a with vorsanktion := .bedingteEntlassung, widerrufsanlass := { beispielAnlassMitWiderruf with gebotenAbs1 := .offen } } .z4Widerruf = .offen ∧
+    ausspruchNach494a { beispielLage494a with absehenVoraussetzungen := .ja } .z2Absehen = .besteht ∧
+    ausspruchNach494a { beispielLage494a with absehenVoraussetzungen := .ja } .z4Widerruf = .besteht ∧
+    ausspruchNach494a { beispielLage494a with absehenVoraussetzungen := .offen } .z2Absehen = .offen ∧
+    ausspruchNach494a { beispielLage494a with vorsanktion := .unterbringung .entlassung21, gefaehrlichkeitBesteht := .ja } .z4Widerruf = .besteht ∧
+    ausspruchNach494a { beispielLage494a with vorsanktion := .unterbringung .entlassung21, gefaehrlichkeitBesteht := .nein } .z4Widerruf = .nichtGeregelt ∧
+    ausspruchNach494a { beispielLage494a with vorsanktion := .unterbringung .entlassung21, gefaehrlichkeitBesteht := .offen } .z4Widerruf = .offen ∧
+    ausspruchNach494a { beispielLage494a with vorsanktion := .unterbringung .entlassung21, gefaehrlichkeitBesteht := .ja, angeklagterAngehoert := false } .z4Widerruf = .ausgeschlossen ∧
+    ausspruchNach494a { beispielLage494a with vorsanktion := .unterbringung .entlassung22, gefaehrlichkeitBesteht := .ja, behandlungAussichtslos := .ja } .z4Widerruf = .nichtGeregelt ∧
+    ausspruchNach494a { beispielLage494a with vorsanktion := .unterbringung .entlassung22, gefaehrlichkeitBesteht := .ja } .z4Widerruf = .besteht ∧
+    ausspruchNach494a { beispielLage494a with vorsanktion := .unterbringung .nachsichtEntwoehnung, gefaehrlichkeitBesteht := .ja, behandlungAussichtslos := .ja } .z4Widerruf = .besteht ∧
+    ausspruchNach494a { beispielLage494a with vorsanktion := .unterbringung .entlassung21, widerrufsanlass := beispielAnlassOhneWiderruf, gefaehrlichkeitBesteht := .ja } .z4Widerruf = .nichtGeregelt ∧
+    ausspruchNach494a { beispielLage494a with vorsanktion := .unterbringung .entlassung23, absehenVoraussetzungen := .ja } .z2Absehen = .besteht ∧
+    ausspruchNach494a { beispielLage494a with vorsanktion := .unterbringung .entlassung23 } .z1Unterbleiben = .nichtGeregelt := by
   decide
 
 /-- Beispiele zu § 494a Abs 2: Der Einzelrichter darf bei 60 Monaten Strafe widerrufen, bei 61 nicht; das Bezirksgericht bei 12, nicht bei 13; das Schöffengericht unbegrenzt; der Widerruf aus lebenslanger Strafe bleibt dem Schöffen- oder Geschworenengericht, sonst ist der Vorbehalt auszusprechen, außer bei Abwesenheitsurteil ohne Anhörung. -/
@@ -380,7 +437,8 @@ theorem befugnis_beispiele :
     widerrufsbefugnis .schoeffengericht [10] true = .besteht ∧
     widerrufsbefugnis .geschworenengericht [10] true = .besteht ∧
     vorbehaltsausspruch .ausgeschlossen false = .besteht ∧ vorbehaltsausspruch .ausgeschlossen true = .besteht ∧
-    vorbehaltsausspruch .nichtGeregelt true = .ausgeschlossen ∧ vorbehaltsausspruch .nichtGeregelt false = .nichtGeregelt := by
+    vorbehaltsausspruch .nichtGeregelt true = .ausgeschlossen ∧ vorbehaltsausspruch .nichtGeregelt false = .nichtGeregelt ∧
+    vorbehaltsausspruch .besteht false = .ausgeschlossen ∧ vorbehaltsausspruch .offen false = .offen := by
   decide
 
 /-- Beispiele zu § 494a Abs 3: Der Ankläger ist immer zu hören; der Angeklagte beim Abwesenheitsurteil bei Z 1 und 2 nicht, bei Z 4 doch, bei Z 3 je nach Lesart (offen bleibt offen); bei der Strafverfügung mit Z 1 nicht; der Bewährungshelfer nicht, wenn weder Strafausspruch noch Widerruf in Betracht kommen. -/
@@ -599,12 +657,15 @@ theorem zustaendigkeit_495_beispiele :
 
 /-! ## § 496: Festnahme und Vorführung -/
 
-/-- § 496 Abs 1 Satz 1 und Abs 2 Satz 2: Die Kriminalpolizei ist von sich aus berechtigt (besteht), wenn wegen Gefahr im Verzug eine Anordnung der Staatsanwaltschaft (Abs 1) oder des Gerichts (Abs 2) nicht rechtzeitig eingeholt werden kann; sonst sagt der Text nichts.
-    @key p496/abs2/satz2 -/
-def kriminalpolizeiBerechtigt (gefahrImVerzug anordnungRechtzeitigEinholbar : Bool) : Ausgang :=
-  if gefahrImVerzug && !anordnungRechtzeitigEinholbar then .besteht else .nichtGeregelt
+/-- § 496 Abs 1 Satz 1 (zweiter Halbsatz) und Abs 2 Satz 2: Zur zulässigen Festnahme (Abs 1, Eingabe: das Ergebnis von `festnahmeZulaessig`) oder Vorführung (Abs 2, Eingabe: das Ergebnis von `vorfuehrungZulaessig`) ist die Kriminalpolizei von sich aus berechtigt, wenn wegen Gefahr im Verzug eine Anordnung der Staatsanwaltschaft (Abs 1) oder des Gerichts (Abs 2) nicht rechtzeitig eingeholt werden kann. Hinreichend: Ist die Maßnahme zulässig (besteht) und kann die Anordnung nicht rechtzeitig eingeholt werden, besteht die Berechtigung; ist die Zulässigkeit offen, ist es auch die Berechtigung; sonst sagt der Satz nichts (nicht geregelt).
+    @key p496/abs1/satz1, p496/abs2/satz2 -/
+def kriminalpolizeiBerechtigt (massnahmeZulaessig : Ausgang) (anordnungWegenGefahrImVerzugNichtRechtzeitigEinholbar : Bool) : Ausgang :=
+  match massnahmeZulaessig with
+  | .besteht => if anordnungWegenGefahrImVerzugNichtRechtzeitigEinholbar then .besteht else .nichtGeregelt
+  | .offen => if anordnungWegenGefahrImVerzugNichtRechtzeitigEinholbar then .offen else .nichtGeregelt
+  | .ausgeschlossen | .nichtGeregelt => .nichtGeregelt
 
-/-- § 496 Abs 1 Satz 1: Wenn auf Grund bestimmter Tatsachen anzunehmen ist, dass die bedingte Nachsicht widerrufen werde, und der Verurteilte aus diesem Grund flüchten werde (§ 173 Abs 2 Z 1 und Abs 3), ist seine Festnahme zulässig (besteht, beide Annahmen als Wertungen); fehlt eine, sagt der Satz nichts. Die Kriminalpolizei ist von sich aus berechtigt unter den Voraussetzungen von `kriminalpolizeiBerechtigt`.
+/-- § 496 Abs 1 Satz 1: Wenn auf Grund bestimmter Tatsachen anzunehmen ist, dass die bedingte Nachsicht widerrufen werde, und der Verurteilte aus diesem Grund flüchten werde (§ 173 Abs 2 Z 1 und Abs 3), ist seine Festnahme zulässig (besteht, beide Annahmen als Wertungen); fehlt eine, sagt der Satz nichts. Die Berechtigung der Kriminalpolizei von sich aus rechnet `kriminalpolizeiBerechtigt` mit diesem Ergebnis.
     @key p496/abs1/satz1 -/
 def festnahmeZulaessig (widerrufAnzunehmen fluchtAnzunehmen : Wertung) : Ausgang :=
   vonWertungHinreichend (Wertung.und widerrufAnzunehmen fluchtAnzunehmen)
@@ -620,7 +681,7 @@ def haftUeberHoechstdauer (k : Fristkalender) (beginn : { d : Datum // d.gueltig
   vonWertungVerbot
     (Wertung.nicht ((endeMitOderOhneVerschiebung k (beginn.val.plusMonate 3).toTag).rechtzeitig heute))
 
-/-- § 496 Abs 2 Satz 1: Wenn auf Grund bestimmter Tatsachen anzunehmen ist, dass ein Verurteilter, der unter gerichtlicher Aufsicht nach § 52a oder § 52b StGB steht, ihm erteilte Weisungen nicht befolgt oder sich dem Einfluss des Bewährungshelfers entzieht, ist die Vorführung zur sofortigen Erteilung einer förmlichen Mahnung zulässig (besteht); ohne die gerichtliche Aufsicht ist sie nicht zulässig (ausgeschlossen: der Satz nennt nur den Verurteilten unter Aufsicht, die Aufsicht ist notwendig).
+/-- § 496 Abs 2 Satz 1: Wenn auf Grund bestimmter Tatsachen anzunehmen ist, dass ein Verurteilter, der unter gerichtlicher Aufsicht nach § 52a oder § 52b StGB steht, ihm erteilte Weisungen nicht befolgt oder sich dem Einfluss des Bewährungshelfers entzieht, ist die Vorführung zur sofortigen Erteilung einer förmlichen Mahnung zulässig (hinreichend: besteht bei Aufsicht und Annahme); ohne die gerichtliche Aufsicht oder ohne die Annahme sagt der Satz nichts (nicht geregelt: der Text hat kein ‚nur‘); ist die Annahme offen, ist es auch das Ergebnis. Die Berechtigung der Kriminalpolizei von sich aus rechnet `kriminalpolizeiBerechtigt`.
     @key p496/abs2/satz1 -/
 def vorfuehrungZulaessig (unterAufsicht52a52b : Bool) (annahmeNichtbefolgungOderEntzug : Wertung) : Ausgang :=
   if unterAufsicht52a52b then vonWertungHinreichend annahmeNichtbefolgungOderEntzug else .nichtGeregelt
@@ -628,9 +689,13 @@ def vorfuehrungZulaessig (unterAufsicht52a52b : Bool) (annahmeNichtbefolgungOder
 /-- Beispiele zu § 496: Festnahme und Vorführung; die Haftfrist von einem Monat und die Höchstdauer von drei Monaten, mit Verschiebung vom Samstag, 26. Dezember 2026, auf den Montag, 28. Dezember 2026 (offen, ob § 84 Abs 1 Z 5 sie verschiebt). -/
 theorem haft_496_beispiele :
     festnahmeZulaessig .ja .ja = .besteht ∧ festnahmeZulaessig .ja .nein = .nichtGeregelt ∧ festnahmeZulaessig .ja .offen = .offen ∧
-    kriminalpolizeiBerechtigt true false = .besteht ∧ kriminalpolizeiBerechtigt true true = .nichtGeregelt ∧
-    kriminalpolizeiBerechtigt false false = .nichtGeregelt ∧
+    kriminalpolizeiBerechtigt (festnahmeZulaessig .ja .ja) true = .besteht ∧ kriminalpolizeiBerechtigt (festnahmeZulaessig .ja .ja) false = .nichtGeregelt ∧
+    kriminalpolizeiBerechtigt (festnahmeZulaessig .ja .nein) true = .nichtGeregelt ∧
+    kriminalpolizeiBerechtigt (festnahmeZulaessig .ja .offen) true = .offen ∧ kriminalpolizeiBerechtigt (festnahmeZulaessig .ja .offen) false = .nichtGeregelt ∧
+    kriminalpolizeiBerechtigt (vorfuehrungZulaessig true .ja) true = .besteht ∧ kriminalpolizeiBerechtigt (vorfuehrungZulaessig false .ja) true = .nichtGeregelt ∧
+    kriminalpolizeiBerechtigt .ausgeschlossen true = .nichtGeregelt ∧
     vorfuehrungZulaessig true .ja = .besteht ∧ vorfuehrungZulaessig false .ja = .nichtGeregelt ∧ vorfuehrungZulaessig true .offen = .offen ∧
+    vorfuehrungZulaessig true .nein = .nichtGeregelt ∧
     haftfristEnde496 (argKalender .offen) ⟨⟨2026, 11, 26⟩, by decide⟩ = .offen (tagNr 2026 12 26) (tagNr 2026 12 28) ∧
     haftfristEnde496 (argKalender .offen) ⟨⟨2026, 11, 24⟩, by decide⟩ = .am (tagNr 2026 12 24) ∧
     haftUeberHoechstdauer (argKalender .offen) ⟨⟨2026, 9, 26⟩, by decide⟩ (tagNr 2026 12 26) = .nichtGeregelt ∧
@@ -639,4 +704,4 @@ theorem haft_496_beispiele :
     haftUeberHoechstdauer (argKalender .offen) ⟨⟨2026, 9, 26⟩, by decide⟩ (tagNr 2026 12 29) = .ausgeschlossen := by
   decide +kernel
 
-end AustrianLawLean.StPO.IIIWiderrufBedingten
+end AustrianLawLean.StPO.WiderrufBedingteNachsicht

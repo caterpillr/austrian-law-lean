@@ -1,5 +1,5 @@
 import AustrianLawLean.StPO.VerfahrenVorLandesgericht
-import AustrianLawLean.StPO.IIIWiderrufBedingten
+import AustrianLawLean.StPO.WiderrufBedingteNachsicht
 import AustrianLawLean.StPO.AusschliessungBefangenheit
 import AustrianLawLean.StPO.Fristberechnung84
 import AustrianLawLean.StGB.BedingteNachsicht
@@ -9,7 +9,7 @@ import AustrianLawLean.StGB.BedingteNachsicht
 
 Fassung: RIS, geltende Fassung vom 21. Dezember 2026, CC BY 4.0, StPO (Gesetzesnummer `10002326`): § 491 (`NOR40164043`), § 491a (`NOR12030825`), § 491b (`NOR12030826`).
 
-Das Modul rechnet, **wann das Gericht eine Strafverfügung erlassen kann** (§ 491 Abs 1: Antrag der Staatsanwaltschaft, Vergehen, Vernehmung und ausdrücklicher Verzicht auf die Hauptverhandlung, kein Grund für ein anderes Vorgehen, ausreichende Ergebnisse und keine Beeinträchtigung des Opfers; nach einer durchgeführten Hauptverhandlung nicht mehr), **welche Strafe sie enthalten darf** (Abs 2: Geldstrafe oder bis zu einem Jahr bedingt nachgesehene Freiheitsstrafe bei Vertretung durch einen Verteidiger; Vorbehalt des Widerrufs), **was zur Klärung vernommen werden kann** (Abs 3), **was sie enthalten und wem sie zuzustellen ist** (Abs 4 und 5), **wer binnen vier Wochen Einspruch erheben kann und wann er zurückzuweisen ist** (Abs 6 und 7, mit der Beschwerde und ihrer aufschiebenden Wirkung), **was auf einen zulässigen Einspruch folgt** (Abs 8: Hauptverhandlung, Ausschluss des Richters der Strafverfügung, Sperrwirkung der Strafverfügung) und **wann sie einem rechtskräftigen Urteil gleichsteht** (Abs 9). § 491a und § 491b sind aufgehoben. Brücken: Die Gründe für ein anderes Vorgehen rechnen über `VerfahrenVorLandesgericht.erledigungNach485` (Z 2: Vorgehen nach § 450, Zurückweisung nach § 485 Abs 1 Z 2 oder 3); die bedingte Nachsicht der Freiheitsstrafe über `StGB.BedingteNachsicht.nachsicht43`; der Vorbehalt über `IIIWiderrufBedingten.anwendbareRegelung`; der Ausschluss des Richters über `AusschliessungBefangenheit.ausschlussAbs2`; die Einspruchsfrist über `Fristberechnung84.wochenfristEnde`. Nicht gerechnet: die Beilage des Strafantrags zur Zustellung (Abs 5), der Inhalt der Zustellung nach § 83 Abs 3, das Vorgehen nach § 69.
+Das Modul rechnet, **wann das Gericht eine Strafverfügung erlassen kann** (§ 491 Abs 1: Antrag der Staatsanwaltschaft, Vergehen, Vernehmung und ausdrücklicher Verzicht auf die Hauptverhandlung, kein Grund für ein anderes Vorgehen, ausreichende Ergebnisse und keine Beeinträchtigung des Opfers; nach einer durchgeführten Hauptverhandlung nicht mehr), **welche Strafe sie enthalten darf** (Abs 2: Geldstrafe oder bis zu einem Jahr bedingt nachgesehene Freiheitsstrafe bei Vertretung durch einen Verteidiger; Vorbehalt des Widerrufs), **was zur Klärung vernommen werden kann** (Abs 3), **was sie enthalten und wem sie zuzustellen ist** (Abs 4 und 5), **wer binnen vier Wochen Einspruch erheben kann und wann er zurückzuweisen ist** (Abs 6 und 7, mit der Beschwerde und ihrer aufschiebenden Wirkung), **was auf einen zulässigen Einspruch folgt** (Abs 8: Hauptverhandlung, Ausschluss des Richters der Strafverfügung, Sperrwirkung der Strafverfügung) und **wann sie einem rechtskräftigen Urteil gleichsteht** (Abs 9). § 491a und § 491b sind aufgehoben. Brücken: Die Gründe für ein anderes Vorgehen rechnen über `VerfahrenVorLandesgericht.erledigungNach485` (Z 2: Vorgehen nach § 450, Zurückweisung nach § 485 Abs 1 Z 2 oder 3); die bedingte Nachsicht der Freiheitsstrafe über `StGB.BedingteNachsicht.nachsicht43`; der Vorbehalt über `WiderrufBedingteNachsicht.anwendbareRegelung`; der Ausschluss des Richters über `AusschliessungBefangenheit.ausschlussAbs2`; die Einspruchsfrist über `Fristberechnung84.wochenfristEnde`. Nicht gerechnet: die Beilage des Strafantrags zur Zustellung (Abs 5), der Inhalt der Zustellung nach § 83 Abs 3, das Vorgehen nach § 69.
 
 Zitate:
 * **§ 491 StPO:**
@@ -53,7 +53,7 @@ Gelesen und nicht übernommen:
 
 ## Spannungen
 
-**Fristbeginn bei mehreren Berechtigten (§ 491 Abs 6 und 9):** Der Einspruch kann von der Staatsanwaltschaft, dem Angeklagten und dem Opfer „binnen vier Wochen ab Zustellung“ erhoben werden; ihnen wird die Strafverfügung jeweils gesondert zugestellt (Abs 5). Der Text sagt nicht, ob die Strafverfügung erst nach Ablauf der letzten Frist rechtskräftig wird (Abs 9: „wird ein Einspruch nicht erhoben“). Das Modell rechnet für die Gleichstellung mit dem Urteil mit dem Zustellungstag, den der Aufrufer eingibt (Annahme: der späteste Zustellungstag aller Berechtigten).
+**Fristbeginn bei mehreren Berechtigten (§ 491 Abs 6 und 9):** Der Einspruch kann von der Staatsanwaltschaft, dem Angeklagten und dem Opfer „binnen vier Wochen ab Zustellung“ erhoben werden; ihnen wird die Strafverfügung jeweils gesondert zugestellt (Abs 5). Der Text sagt nicht, ob die Strafverfügung erst nach Ablauf der letzten dieser Fristen einem rechtskräftigen Urteil gleichsteht oder schon mit dem Ablauf einer ungenutzten Frist (Abs 9: „wird ein Einspruch nicht erhoben“). Das Modell führt es als Lesart (Eingabe, Voreinstellung offen, `strafverfuegungWieUrteil`): Es rechnet für jeden Berechtigten das Fristende und gibt, solange nur ein Teil der Fristen abgelaufen ist, das Ergebnis nach der Lesart (offen bei offener Lesart); sind alle abgelaufen, gleichstellend in beiden Lesarten.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
@@ -69,12 +69,12 @@ Gelesen und nicht übernommen:
 * **Strafe (`strafe_beispiele`, `vorbehalt_nie_494a`):** Freiheitsstrafe nur mit Verteidiger, höchstens zwölf Monate und bedingt; der Widerruf ist dem Gericht nach § 495 vorzubehalten, nie dem Gericht nach § 494a.
 * **Inhalt und Zustellung (`strafverfuegung_vollstaendig_gdw`, `inhalt_beispiele`):** Die Strafverfügung ist vollständig, wenn alle fünf Bestandteile enthalten sind; zuzustellen ist sie dem Angeklagten und dem Opfer, dem Verteidiger und dem Vertreter, wenn es sie gibt.
 * **Einspruch (`einspruch_beispiele`):** Die Frist endet vier Wochen nach der Zustellung (am 28. Dezember 2026 bei Zustellung am 27. November 2026, weil der 25. Dezember ein Feiertag, der 26. ein Samstag und der 27. ein Sonntag ist); verspätet, nicht berechtigt oder verzichtet führt zur Zurückweisung, sonst folgt die Hauptverhandlung.
-* **Folgen (`folgen_beispiele`):** Der Richter der Strafverfügung ist von der Hauptverhandlung ausgeschlossen; die Strafverfügung steht nach Ablauf der Frist ohne Einspruch oder nach wirksamer Zurückweisung einem rechtskräftigen Urteil gleich.
+* **Folgen (`folgen_beispiele`):** Der Richter der Strafverfügung ist von der Hauptverhandlung ausgeschlossen; die Strafverfügung steht nach Ablauf der Fristen ohne Einspruch (bei mehreren Berechtigten nach der Lesart) oder nach wirksamer Zurückweisung einem rechtskräftigen Urteil gleich.
 
-**Annahmen:** Alle Wertungen und Tatsachen sind Eingaben (Voreinstellung nur offen). Tage sind Nat-Tage des Fristkalenders (`Fristende.Fristkalender`); die Frist beginnt mit dem Zustellungstag, den der Aufrufer eingibt (der Text sagt „ab Zustellung“).
+**Annahmen:** Alle Wertungen und Tatsachen sind Eingaben (Voreinstellung nur offen). Tage sind Nat-Tage des Fristkalenders (`Fristende.Fristkalender`); die Frist beginnt mit dem Zustellungstag, den der Aufrufer je Berechtigtem eingibt (der Text sagt „ab Zustellung“).
 
 ## Mutationstest
-Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026): 69 Mutanten, 66 gültig, 62 getötet, 4 überlebt, 3 ungültig. Alle vier Überlebenden sind gleichwertig: dreimal die Operanden von `Wertung.und` oder `Wertung.oder` vertauscht (kommutativ) und in `strafeZulaessig` die Eingabe der Obergrenze nach § 41 Abs 3 StGB auf wahr statt falsch gesetzt (die Grenze von 24 oder 60 Monaten liegt über den zwölf Monaten des § 491 Abs 2 und ist ohne Wirkung). Satz ohne brechenden Mutanten im Lauf (1 von 8): `keine_strafverfuegung_nach_hauptverhandlung`; er ist mit Handmutanten gebrochen. `beispielLage` ist ein Musterfall und nicht mutiert. Für `widerrufVorbehalten` hat das Werkzeug keinen gültigen Mutanten: Handmutanten (4, davon 2 für `strafverfuegungBefugnis`): alle 4 getötet, nachdem Beispiele ergänzt waren. Nicht gezielt geprüft: die Beispielsätze selbst und gleichzeitig verdeckte Fehler.
+Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026, nach dem Fix der Review-Befunde): 71 Mutanten, 67 gültig, 63 getötet, 4 überlebt, 4 ungültig. Alle vier Überlebenden sind gleichwertig: dreimal die Operanden von `Wertung.und` oder `Wertung.oder` vertauscht (kommutativ) und in `strafeZulaessig` die Eingabe der Obergrenze nach § 41 Abs 3 StGB auf wahr statt falsch gesetzt (die Grenze von 24 oder 60 Monaten liegt über den zwölf Monaten des § 491 Abs 2 und ist ohne Wirkung). Satz ohne brechenden Mutanten im Lauf (1 von 8): `keine_strafverfuegung_nach_hauptverhandlung`. Der frühere Handmutant in `keinGrundFuerAnderesVorgehen` (`zurueckweisenUndEinstellen` gegen `zurueckweisen`) bricht jetzt ein Beispiel in `strafverfuegung_beispiele`. `beispielLage` ist ein Musterfall und nicht mutiert. Für `widerrufVorbehalten` hat das Werkzeug keinen gültigen Mutanten. Handmutanten des ersten Laufs sind nach dem Fix nicht wiederholt; das Werkzeug deckt die neu gerechneten Zweige ab. Nicht gezielt geprüft: die Beispielsätze selbst und gleichzeitig verdeckte Fehler.
 
 ## Nicht modelliert
 
@@ -97,7 +97,7 @@ open AustrianLawLean.StGB.BedingteNachsicht (nachsicht43)
 open AustrianLawLean.StPO.AusschliessungBefangenheit (Vortaetigkeit ausschlussAbs2)
 open AustrianLawLean.StPO.EinspruchAnklageschrift (Einspruchslage keinGrund)
 open AustrianLawLean.StPO.Fristberechnung84 (wochenfristEnde)
-open AustrianLawLean.StPO.IIIWiderrufBedingten (Widerrufsfall Regelung anwendbareRegelung)
+open AustrianLawLean.StPO.WiderrufBedingteNachsicht (Widerrufsfall Regelung anwendbareRegelung)
 open AustrianLawLean.StPO.SachlicheZustaendigkeit (Hauptverfahrensgericht)
 open AustrianLawLean.StPO.VerfahrenVorLandesgericht (erledigungNach485)
 open AustrianLawLean.StPO.Verfahrensstellen
@@ -191,7 +191,7 @@ theorem vorbehalt_nie_494a (f : Widerrufsfall) : vorbehaltenFuer f ≠ .para494a
 
 /-- § 491 Abs 2 Satz 2: Ein Ausspruch nach § 494a Abs 1 Z 4 (Widerruf) ist dem nach § 495 zuständigen Gericht vorzubehalten (besteht); für die anderen Aussprüche sagt der Satz nichts.
     @key p491/abs2/satz2 -/
-def widerrufVorbehalten (a : IIIWiderrufBedingten.Ausspruch) : Ausgang :=
+def widerrufVorbehalten (a : WiderrufBedingteNachsicht.Ausspruch) : Ausgang :=
   match a with
   | .z4Widerruf => .besteht
   | .z1Unterbleiben | .z2Absehen | .z3Strafausspruch => .nichtGeregelt
@@ -231,6 +231,12 @@ theorem strafverfuegung_beispiele :
     strafverfuegungBefugnis { beispielLage with einspruchslage := { keinGrund with wesentlicherFormmangel := .ja } } = .nichtGeregelt ∧
     keinGrundFuerAnderesVorgehen { beispielLage with einspruchslage := { keinGrund with sachlichUnzustaendig := .offen } } = .offen ∧
     keinGrundFuerAnderesVorgehen beispielLage = .ja ∧
+    keinGrundFuerAnderesVorgehen { beispielLage with einspruchslage := { keinGrund with rechtlicherGrundGegenVerurteilung := .ja } } = .nein ∧
+    keinGrundFuerAnderesVorgehen { beispielLage with einspruchslage := { keinGrund with erforderlicherAntragFehlt := .ja } } = .nein ∧
+    keinGrundFuerAnderesVorgehen { beispielLage with einspruchslage := { keinGrund with wesentlicherFormmangel := .ja } } = .nein ∧
+    keinGrundFuerAnderesVorgehen { beispielLage with einspruchslage := { keinGrund with sachlichUnzustaendig := .ja } } = .nein ∧
+    strafverfuegungBefugnis { beispielLage with einspruchslage := { keinGrund with rechtlicherGrundGegenVerurteilung := .ja } } = .nichtGeregelt ∧
+    strafverfuegungBefugnis { beispielLage with einspruchslage := { keinGrund with erforderlicherAntragFehlt := .ja } } = .nichtGeregelt ∧
     vorbehaltenFuer .neueTatInProbezeit = .para495Abs1 ∧ vorbehaltenFuer .nachtraeglicheVerurteilung55 = .para495Abs2 ∧
     widerrufVorbehalten .z4Widerruf = .besteht ∧ widerrufVorbehalten .z2Absehen = .nichtGeregelt ∧
     widerrufVorbehalten .z1Unterbleiben = .nichtGeregelt ∧ widerrufVorbehalten .z3Strafausspruch = .nichtGeregelt ∧
@@ -374,12 +380,19 @@ def richterAusgeschlossen (hatStrafverfuegungErlassen : Bool) (andereVortaetigke
 def neuerlicheVerfolgungUnzulaessig (strafverfuegungErlassen wegenDerselbenStraftat : Bool) : Ausgang :=
   if strafverfuegungErlassen && wegenDerselbenStraftat then .ausgeschlossen else .nichtGeregelt
 
-/-- § 491 Abs 9: Wird ein Einspruch nicht erhoben oder als unzulässig zurückgewiesen, so steht die Strafverfügung einem rechtskräftigen Urteil gleich und ist nach den Bestimmungen des 19. Hauptstückes zu vollstrecken (besteht): bei wirksamer Zurückweisung (nach der Beschwerde, Abs 7 Satz 2) oder wenn nach Ablauf der Einspruchsfrist kein Einspruch erhoben wurde; sonst nicht geregelt.
+/-- § 491 Abs 9: Wird ein Einspruch nicht erhoben oder als unzulässig zurückgewiesen, so steht die Strafverfügung einem rechtskräftigen Urteil gleich und ist nach den Bestimmungen des 19. Hauptstückes zu vollstrecken (besteht): bei wirksamer Zurückweisung (nach der Beschwerde, Abs 7 Satz 2) oder wenn kein Einspruch erhoben wurde und die Einspruchsfristen aller Berechtigten abgelaufen sind (die Zustellungstage sind Eingaben, je Berechtigtem der Tag der Zustellung nach Abs 5; keine Zustellung: nicht geregelt); sonst nicht geregelt. Ist nur ein Teil der Fristen abgelaufen, sagt der Text nicht, ob die Gleichstellung schon eintritt: Lesart (Eingabe: ja heißt erst nach der letzten Frist, dann nicht geregelt; nein heißt schon mit der abgelaufenen, ungenutzten Frist, dann besteht; offen heißt offen).
     @key p491/abs9 -/
-def strafverfuegungWieUrteil (k : Fristkalender) (zustellung heute : Tag) (einspruchWurdeErhoben zurueckweisungWirksam : Bool) : Ausgang :=
+def strafverfuegungWieUrteil (k : Fristkalender) (zustellungen : List Tag) (heute : Tag) (einspruchWurdeErhoben zurueckweisungWirksam : Bool)
+    (erstNachDerLetztenFrist : Wertung) : Ausgang :=
+  let abgelaufen := fun z => decide (einspruchsfristEnde k z < heute)
   if zurueckweisungWirksam then .besteht
-  else if einspruchWurdeErhoben then .nichtGeregelt
-  else if einspruchsfristEnde k zustellung < heute then .besteht
+  else if einspruchWurdeErhoben || zustellungen.isEmpty then .nichtGeregelt
+  else if zustellungen.all abgelaufen then .besteht
+  else if zustellungen.any abgelaufen then
+    (match erstNachDerLetztenFrist with
+      | .ja => .nichtGeregelt
+      | .nein => .besteht
+      | .offen => .offen)
   else .nichtGeregelt
 
 /-- Beispiele zu § 491 Abs 6 bis 9: Frist vier Wochen mit Verschiebung (Zustellung am Freitag, 27. November 2026: Ende am Montag, 28. Dezember 2026; Zustellung am Donnerstag, 26. November 2026: Ende am 24. Dezember 2026), Zurückweisung nach Grund, Beschwerde, Hauptverhandlung, Rechtskraft. -/
@@ -399,16 +412,24 @@ theorem einspruch_beispiele :
     hauptverhandlungAnzuordnen (argKalender .offen) .angeklagter (tagNr 2026 11 27) (tagNr 2026 12 1) false .offen = .offen := by
   decide +kernel
 
-/-- Beispiele zu § 491 Abs 8 und 9: Der Richter der Strafverfügung ist ausgeschlossen, andere Richter nur bei Vortätigkeit; Sperre; die Strafverfügung steht nach Fristablauf ohne Einspruch dem Urteil gleich, vorher und bei Einspruch nicht. -/
+/-- Beispiele zu § 491 Abs 8 und 9: Der Richter der Strafverfügung ist ausgeschlossen, andere Richter nur bei Vortätigkeit; Sperre; die Strafverfügung steht nach Ablauf der Fristen ohne Einspruch dem Urteil gleich, vorher und bei Einspruch nicht; bei mehreren Berechtigten (Zustellung am 27. November und am 1. Dezember 2026, Fristenden am 28. und 29. Dezember) entscheidet am 29. Dezember die Lesart. -/
 theorem folgen_beispiele :
     richterAusgeschlossen true [] = .ja ∧ richterAusgeschlossen false [] = .nein ∧
     richterAusgeschlossen false [.beweisaufnahme] = .ja ∧ richterAusgeschlossen false [.urteilMitgewirkt false] = .nein ∧
     neuerlicheVerfolgungUnzulaessig true true = .ausgeschlossen ∧ neuerlicheVerfolgungUnzulaessig true false = .nichtGeregelt ∧
     neuerlicheVerfolgungUnzulaessig false true = .nichtGeregelt ∧
-    strafverfuegungWieUrteil (argKalender .offen) (tagNr 2026 11 27) (tagNr 2026 12 29) false false = .besteht ∧
-    strafverfuegungWieUrteil (argKalender .offen) (tagNr 2026 11 27) (tagNr 2026 12 28) false false = .nichtGeregelt ∧
-    strafverfuegungWieUrteil (argKalender .offen) (tagNr 2026 11 27) (tagNr 2026 12 29) true false = .nichtGeregelt ∧
-    strafverfuegungWieUrteil (argKalender .offen) (tagNr 2026 11 27) (tagNr 2026 12 1) true true = .besteht := by
+    strafverfuegungWieUrteil (argKalender .offen) [tagNr 2026 11 27] (tagNr 2026 12 29) false false .nein = .besteht ∧
+    strafverfuegungWieUrteil (argKalender .offen) [tagNr 2026 11 27] (tagNr 2026 12 28) false false .nein = .nichtGeregelt ∧
+    strafverfuegungWieUrteil (argKalender .offen) [tagNr 2026 11 27] (tagNr 2026 12 29) true false .nein = .nichtGeregelt ∧
+    strafverfuegungWieUrteil (argKalender .offen) [tagNr 2026 11 27] (tagNr 2026 12 1) true true .nein = .besteht ∧
+    strafverfuegungWieUrteil (argKalender .offen) [] (tagNr 2026 12 29) false false .nein = .nichtGeregelt ∧
+    strafverfuegungWieUrteil (argKalender .offen) [tagNr 2026 11 27, tagNr 2026 12 1] (tagNr 2026 12 30) false false .ja = .besteht ∧
+    strafverfuegungWieUrteil (argKalender .offen) [tagNr 2026 11 27, tagNr 2026 12 1] (tagNr 2026 12 30) false false .nein = .besteht ∧
+    strafverfuegungWieUrteil (argKalender .offen) [tagNr 2026 11 27, tagNr 2026 12 1] (tagNr 2026 12 29) false false .ja = .nichtGeregelt ∧
+    strafverfuegungWieUrteil (argKalender .offen) [tagNr 2026 11 27, tagNr 2026 12 1] (tagNr 2026 12 29) false false .nein = .besteht ∧
+    strafverfuegungWieUrteil (argKalender .offen) [tagNr 2026 11 27, tagNr 2026 12 1] (tagNr 2026 12 29) false false .offen = .offen ∧
+    strafverfuegungWieUrteil (argKalender .offen) [tagNr 2026 11 27, tagNr 2026 12 1] (tagNr 2026 12 28) false false .nein = .nichtGeregelt ∧
+    strafverfuegungWieUrteil (argKalender .offen) [tagNr 2026 11 27, tagNr 2026 12 1] (tagNr 2026 12 29) true false .nein = .nichtGeregelt := by
   decide +kernel
 
 end AustrianLawLean.StPO.Mandatsverfahren

@@ -2400,6 +2400,7 @@ import AustrianLawLean.StPO.EinspruchAnklageschrift
 import AustrianLawLean.StPO.EinspruchBezirksgericht
 import AustrianLawLean.StPO.EinspruchRechtsverletzung
 import AustrianLawLean.StPO.EinstellungFortfuehrung
+import AustrianLawLean.StPO.EndgueltigeNachsichtBeschwerde
 import AustrianLawLean.StPO.EntscheidungDurchUrteil
 import AustrianLawLean.StPO.EntscheidungOgh
 import AustrianLawLean.StPO.EntscheidungOghGeschworene
@@ -2426,8 +2427,6 @@ import AustrianLawLean.StPO.HauptverfahrenBezirksgericht
 import AustrianLawLean.StPO.HausarrestBewaehrungshilfe
 import AustrianLawLean.StPO.Hinterbliebene
 import AustrianLawLean.StPO.IdentitaetKoerperlicheUntersuchung
-import AustrianLawLean.StPO.IIIWiderrufBedingten
-import AustrianLawLean.StPO.IVEndgueltigeNachsicht
 import AustrianLawLean.StPO.KautionSicherheitsleistung
 import AustrianLawLean.StPO.KontradiktorischeVernehmung
 import AustrianLawLean.StPO.Kostenersatzpflicht
@@ -2505,6 +2504,7 @@ import AustrianLawLean.StPO.VorlaeufigeUnterbringung
 import AustrianLawLean.StPO.VorschussBundOpfer
 import AustrianLawLean.StPO.VortraegeObmannWahl
 import AustrianLawLean.StPO.Wahrung
+import AustrianLawLean.StPO.WiderrufBedingteNachsicht
 import AustrianLawLean.StPO.WiederaufnahmeGruende
 import AustrianLawLean.StPO.WiederaufnahmeVerfahren
 import AustrianLawLean.StPO.WiedereinsetzungVorigerStand

@@ -57,13 +57,13 @@ Gelesen und nicht übernommen:
 * **§ 484:** RS0097639 (Abweisung des Haftantrags als Ablehnung nach § 179 Abs 5, Beschwerde an den ‚Gerichtshof zweiter Instanz‘: Haftrecht in früherer Gliederung, gerechnet in den Modulen zur Haft), RS0108341 (Tätigkeit des Untersuchungsrichters nach Schließung der Voruntersuchung: Einrichtung der früheren Fassung).
 * **§ 485:** RS0131309 (Bezugspunkt der Zuständigkeitsprüfung ist der Prozessgegenstand; die Subsumtion nimmt der Einzelrichter selbst vor: Grundsatz der Zuständigkeit, gerechnet im Modul `SachlicheZustaendigkeit`), RS0125311 (Kompetenzkonflikt nach § 38 nur mittelbar: Zuständigkeitsstreit, keine Bedingung des § 485), RS0123445 (Abtretung zur Verbindung nur im gleichen Verfahrensstadium: zu § 38 und § 28), RS0132698 (kein Anspruch aus Art 6 und Art 13 MRK auf Entscheidung ohne Hauptverhandlung: Aussage ohne Bedingung, ein Modell mit festem Ergebnis wäre keines), RL0000214 (Ansteckungsgefahr bei COVID-19: Einzelfall), RL0000193 (Verfolgungshandlung innerhalb der Dreimonatsfrist: Einzelfall zu § 261 Abs 1 und § 91 Abs 2).
 * **§ 488:** RS0127071 (gekürzte Urteilsausfertigung bei vorbeugender Maßnahme mit Freiheitsentziehung unzulässig: Modul zur Ausfertigung des Urteils, § 270 Abs 4), RS0098099 (Austausch des Strafantrags gegen eine Anklageschrift nach Anordnung der Hauptverhandlung, ‚§ 488 Z 8‘ in früherer Gliederung), RS0130180 (Haftbeschlüsse nach einem Unzuständigkeitsurteil gelten für die restliche Dauer der Fristen des § 175 Abs 2: Haftrecht), RS0100290 (Verfahrenserneuerung bei fehlendem Geständnis nach § 458 Abs 2 in früherer Fassung), RS0115825 (Zuständigkeit der Ratskammer: Einrichtung der früheren Fassung), RS0111477 (Beweisergänzung nach ‚§ 488 Z 2‘ in früherer Gliederung), RS0096367 (wie zu § 483).
-* **§ 490:** RS0067950 (Mediengesetz, Ratskammer, ‚§ 490 Abs 3‘ in früherer Fassung), RS0101827 (‚§ 490 Abs 2‘ in früherer Fassung: Zuständigkeit des Einzelrichters für den Widerruf nach § 495; der geltende § 490 hat keinen Abs 2, das Modul `IIIWiderrufBedingten` rechnet die Zuständigkeit nach § 495 selbst), RS0101086 (Voruntersuchung nach bewilligter Wiederaufnahme: Einrichtung der früheren Fassung).
+* **§ 490:** RS0067950 (Mediengesetz, Ratskammer, ‚§ 490 Abs 3‘ in früherer Fassung), RS0101827 (‚§ 490 Abs 2‘ in früherer Fassung: Zuständigkeit des Einzelrichters für den Widerruf nach § 495; der geltende § 490 hat keinen Abs 2, das Modul `WiderrufBedingteNachsicht` rechnet die Zuständigkeit nach § 495 selbst), RS0101086 (Voruntersuchung nach bewilligter Wiederaufnahme: Einrichtung der früheren Fassung).
 
 ## Spannungen
 
 **RS0098131 und RS0098140 (Verteidigerzwang):** Beide Rechtssätze beziehen sich auf § 41 Abs 4 in früherer Fassung (jetzt § 61 Abs 1 Z 5, Modul `Verteidiger`) und sagen, der Verteidigerzwang hänge „ausschließlich“ von der Strafdrohung des Anklagevorwurfs ab. Der geltende § 61 Abs 1 kennt weitere Fälle (Haft, Unterbringung). Das Modell übernimmt nur die Aussage, dass der Anklagevorwurf, nicht der Schuldspruch und nicht die ausschöpfbare Strafe, die Strafdrohung bestimmt (`verteidigerzwang`, Eingabe: Höchststrafe des Anklagevorwurfs), und lässt die übrigen Gründe des § 61 aus `Verteidiger.notwendigeVerteidigung` wirken; das Wort ‚ausschließlich‘ ist nicht übernommen.
 
-**§ 488 Abs 3 Satz 2 und § 261 Abs 2:** Satz 2 sagt, der Ankläger habe die Anträge zu stellen, nennt aber keine Frist. § 488 Abs 1 Satz 1 verweist auf das Schöffenverfahren, dessen § 261 Abs 2 eine Dreimonatsfrist bei sonstigem Verlust des Verfolgungsrechts kennt. Ob sie hier gilt, ist eine Lesart (Eingabe, Voreinstellung offen; `anklaegerAntraegeNach488Abs3`).
+**§ 488 Abs 3 Satz 2 und § 261 Abs 2:** Satz 2 sagt, der Ankläger habe die Anträge zu stellen, nennt aber keine Frist. § 488 Abs 1 Satz 1 verweist auf das Schöffenverfahren, dessen § 261 Abs 2 eine Dreimonatsfrist bei sonstigem Verlust des Verfolgungsrechts kennt. Ob sie hier gilt, ist eine Lesart (Eingabe, Voreinstellung offen); die Pflicht des Satzes 2 rechnet `anklaegerAntraegePflicht`, den Verlust des Verfolgungsrechts nach der Lesart `verlustNach488Abs3`.
 
 **§ 484 Satz 3 und § 213 Abs 3:** § 213 Abs 3 hat zwei Teile (Ausfolgung an den Verhafteten, Einspruchsfrist nach der letzten Zustellung). Im Strafantragsverfahren gibt es keinen Einspruch gegen den Strafantrag (der Einzelrichter prüft ihn nach § 485 von Amts wegen); der zweite Teil hat dort kein Gegenstück, das Modell rechnet nur den ersten.
 
@@ -82,14 +82,14 @@ Gelesen und nicht übernommen:
 * **Strafantrag (`strafantrag_vollstaendig_gdw`, `zustellung_484_beispiele`):** Der Strafantrag ist vollständig, wenn die Angaben des § 211 Abs 1 nicht fehlen und die Beweise bezeichnet sind; zuzustellen ist der Strafantrag, eine Rechtsbelehrung nur bei Gebot; der Verhaftete bekommt ihn sogleich ausgefolgt (`sinngemaess_wie_213`).
 * **Erledigung (`erledigung_485_beispiele`, `z1_nach_anordnung_ausgeschlossen`):** Vor der Anordnung der Hauptverhandlung: Zurückweisung bei den Fällen der Z 3, 4, 8 des § 212, Zurückweisung mit Einstellung bei Z 1, 2, 7, sonst Anordnung; nach der Anordnung ist ein Beschluss nach Z 1 ausgeschlossen.
 * **Beschwerde und Frist (`verlust_485_beispiele`):** Die Beschwerde der Staatsanwaltschaft hat gegen Beschlüsse nach Z 1 und Z 2 aufschiebende Wirkung; die Dreimonatsfrist des Abs 2 endet (am 10. März 2027 bei Beginn am 10. Dezember 2026, offen zwischen dem 13. und 15. März 2027) mit dem Verlust des Verfolgungsrechts.
-* **Hauptverfahren (`einzelrichter_488_beispiele`, `verteidigerzwang_grenze`):** Die Vorschriften des Schöffenverfahrens gelten, soweit nichts anderes bestimmt ist; der Einzelrichter erfüllt die Aufgaben des Vorsitzenden und des Schöffengerichts; ohne Verteidiger nimmt der Angeklagte dessen Rechte selbst wahr; Verteidigerzwang vor dem Einzelrichter gibt es bei mehr als 36 Monaten Strafdrohung des Anklagevorwurfs.
+* **Hauptverfahren (`einzelrichter_488_beispiele`, `verteidigerzwang_grenze`):** Die Vorschriften des Schöffenverfahrens gelten, soweit nichts anderes bestimmt ist; der Einzelrichter erfüllt die Aufgaben des Vorsitzenden und des Schöffengerichts; ohne Verteidiger nimmt der Angeklagte dessen Rechte selbst wahr; Verteidigerzwang vor dem Einzelrichter gibt es bei mehr als 36 Monaten Strafdrohung des Anklagevorwurfs oder bei Haft oder Unterbringung (Eingaben); der Ankläger hat nach dem rechtskräftigen Unzuständigkeitsurteil die Anträge zu stellen (`anklaegerAntraegePflicht`), der Verlust des Verfolgungsrechts folgt der Lesart zur Dreimonatsfrist (`verlustNach488Abs3`).
 * **Wiederaufnahme (`gericht_490_beispiele`):** Das 16. Hauptstück gilt; über die Bewilligung in den Fällen der §§ 352 bis 356 entscheidet der Einzelrichter des Landesgerichts.
 
 **Annahmen:** Alle Wertungen und Tatsachen sind Eingaben (Voreinstellung nur offen). Tage sind Nat-Tage des Fristkalenders (`Fristende.Fristkalender`); der Beginn der Dreimonatsfrist ist der Tag, an dem der Beschluss rechtswirksam wurde (der Text sagt „Sobald“).
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026): 64 Mutanten, 48 gültig, 43 getötet, 5 überlebt, 16 ungültig. Alle fünf Überlebenden sind gleichwertig: viermal die Operanden von `Wertung.oder` in `erledigungNach485` vertauscht (kommutativ) und in `verteidigerzwang` die Eingabe `urteilSchoeffenOderGeschworenengericht` auf wahr statt falsch gesetzt (sie wirkt nur in der Stufe des Rechtsmittelverfahrens, nicht in der Hauptverhandlung). Sätze ohne brechenden Mutanten im Lauf (3 von 12): `z1_nach_anordnung_ausgeschlossen`, `schoeffenvorschrift_wie_447`, `hauptstueck_wie_480`; sie sind mit Handmutanten gebrochen. Für acht Definitionen hat das Werkzeug keinen gültigen Mutanten (`zuzustellen`, `pruefungspflicht`, `vorgehenBeiOertlicherUnzustaendigkeit`, `kostenersatzAuftrag`, `schoeffenvorschriftGilt`, `einzelrichterErfuelltAufgaben`, `unzustaendigkeitsentscheidungAlsUrteil`, `sechzehntesHauptstueckGilt490`): Handmutanten (20, auch für `erledigungNach485`: Zeilen der Auswahl vertauscht, auf nicht geregelt gesetzt, Bedingung entfernt): 19 getötet, 1 ungültig (nicht erschöpfende Auswahl). Nicht gezielt geprüft: die Beispielsätze selbst und gleichzeitig verdeckte Fehler.
+Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026, nach dem Fix der Review-Befunde): 66 Mutanten, 50 gültig, 45 getötet, 5 überlebt, 16 ungültig. Alle fünf Überlebenden sind gleichwertig: viermal die Operanden von `Wertung.oder` in `erledigungNach485` vertauscht (kommutativ) und in `verteidigerzwang` die feste Eingabe ‚Urteil des Schöffen- oder Geschworenengerichts‘ der Verteidigerlage auf wahr statt falsch gesetzt (sie wirkt nur in der Stufe des Rechtsmittelverfahrens, nicht in der Hauptverhandlung). Sätze ohne brechenden Mutanten im Lauf (3 von 12): `z1_nach_anordnung_ausgeschlossen`, `schoeffenvorschrift_wie_447`, `hauptstueck_wie_480`. Für acht Definitionen hat das Werkzeug keinen gültigen Mutanten (`zuzustellen`, `pruefungspflicht`, `vorgehenBeiOertlicherUnzustaendigkeit`, `kostenersatzAuftrag`, `schoeffenvorschriftGilt`, `einzelrichterErfuelltAufgaben`, `unzustaendigkeitsentscheidungAlsUrteil`, `sechzehntesHauptstueckGilt490`). Handmutanten des ersten Laufs sind nach dem Fix nicht wiederholt; das Werkzeug deckt die neu gerechneten Zweige ab. Nicht gezielt geprüft: die Beispielsätze selbst und gleichzeitig verdeckte Fehler.
 
 ## Nicht modelliert
 
@@ -117,7 +117,7 @@ open AustrianLawLean.StPO.RechtsmittelBerechtigte (Rechtsmittelwerber)
 open AustrianLawLean.StPO.SachlicheZustaendigkeit (Hauptverfahrensgericht)
 open AustrianLawLean.StPO.UnzustaendigkeitAusdehnung (dreimonatsfristEnde verlustDesVerfolgungsrechts)
 open AustrianLawLean.StPO.Verfahrensstellen
-open AustrianLawLean.StPO.Verteidiger (Verteidigerlage notwendigeVerteidigung)
+open AustrianLawLean.StPO.Verteidiger (Verteidigerlage Unterbringungsverfahren notwendigeVerteidigung)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 
 /-! ## § 484: Strafantrag und Zustellung -/
@@ -382,16 +382,16 @@ theorem selbstwahrnehmung_wie_457 (b : Bool) :
     verteidigerrechteSelbstWahrnehmen b = AustrianLawLean.StPO.HauptverfahrenBezirksgericht.rechteDesVerteidigersSelbstWahrnehmen b := by
   cases b <;> rfl
 
-/-- Rechtsprechung (RS0098131, RS0098140; früheres § 41 Abs 4, jetzt § 61 Abs 1 Z 5) zu § 488: Verteidigerzwang vor dem Einzelrichter des Landesgerichts besteht nach der Strafdrohung der dem Angeklagten im Strafantrag zur Last gelegten Tat; dass die Strafdrohung nicht ausgeschöpft werden darf, ist unentscheidend. Die Eingabe ist deshalb die Höchststrafe des Anklagevorwurfs in Monaten (nicht die des Schuldspruchs); gerechnet wird über `Verteidiger.notwendigeVerteidigung` (Haft und Unterbringung bleiben Eingaben der Lage).
+/-- Rechtsprechung (RS0098131, RS0098140; früheres § 41 Abs 4, jetzt § 61 Abs 1 Z 5) zu § 488: Verteidigerzwang vor dem Einzelrichter des Landesgerichts besteht nach der Strafdrohung der dem Angeklagten im Strafantrag zur Last gelegten Tat; dass die Strafdrohung nicht ausgeschöpft werden darf, ist unentscheidend. Die Eingabe ist deshalb die Höchststrafe des Anklagevorwurfs in Monaten (nicht die des Schuldspruchs); gerechnet wird über `Verteidiger.notwendigeVerteidigung`: Haft und Unterbringung sind Eingaben; fest ist die Stufe der Hauptverhandlung vor dem Einzelrichter des Landesgerichts, deshalb ist das Urteil des Schöffen- oder Geschworenengerichts (ein Merkmal des Rechtsmittelverfahrens) ohne Wirkung.
     * Rechtsprechung zu § 488. -/
-def verteidigerzwang (inHaft : Bool) (hoechststrafeDesAnklagevorwurfsMonate : Nat) (ausnahmeStgb : Bool) : Ausgang :=
+def verteidigerzwang (inHaft : Bool) (unterbringung : Unterbringungsverfahren) (hoechststrafeDesAnklagevorwurfsMonate : Nat) (ausnahmeStgb : Bool) : Ausgang :=
   notwendigeVerteidigung
-    { inHaft := inHaft, unterbringung := .keine, stufe := .hauptverhandlung, gericht := .landesgerichtEinzelrichter,
+    { inHaft := inHaft, unterbringung := unterbringung, stufe := .hauptverhandlung, gericht := .landesgerichtEinzelrichter,
       hoechststrafeMonate := hoechststrafeDesAnklagevorwurfsMonate, ausnahmeStgb := ausnahmeStgb, urteilSchoeffenOderGeschworenengericht := false }
 
 /-- Ohne Haft besteht Verteidigerzwang vor dem Einzelrichter genau dann, wenn die Strafdrohung des Anklagevorwurfs drei Jahre (36 Monate) übersteigt und kein Fall des § 129 Abs 2 Z 1 oder § 164 Abs 4 StGB vorliegt. -/
 theorem verteidigerzwang_grenze (m : Nat) (a : Bool) :
-    verteidigerzwang false m a = .besteht ↔ (36 < m ∧ a = false) := by
+    verteidigerzwang false .keine m a = .besteht ↔ (36 < m ∧ a = false) := by
   unfold verteidigerzwang notwendigeVerteidigung AustrianLawLean.StPO.Verteidiger.hauptverhandlungNotwendig
   cases a <;> simp
 
@@ -423,9 +423,14 @@ def unzustaendigkeitsentscheidungAlsUrteil (r : Gerichtsrang) : Ausgang :=
 def unzustaendigkeitsurteil (ansichtSchoeffenOderGeschworenengerichtZustaendig : Wertung) (beteiligteAngehoert : Bool) : Ausgang :=
   if beteiligteAngehoert then vonWertungHinreichend ansichtSchoeffenOderGeschworenengerichtZustaendig else .nichtGeregelt
 
-/-- § 488 Abs 3 Satz 2: Sobald das Unzuständigkeitsurteil rechtskräftig wurde, hat der Ankläger die zur Fortführung des Verfahrens erforderlichen Anträge zu stellen (besteht). Der Satz nennt keine Frist; ob die Dreimonatsfrist des § 261 Abs 2 bei sonstigem Verlust des Verfolgungsrechts gilt (Verweisung des Abs 1 Satz 1), ist eine Lesart (Eingabe): bei `ja` rechnet `UnzustaendigkeitAusdehnung.verlustDesVerfolgungsrechts`, bei `nein` gibt es keinen Verlust (nichtGeregelt), bei offen bleibt es offen, wenn die Lesart einen Verlust ergäbe.
+/-- § 488 Abs 3 Satz 2: Sobald das Unzuständigkeitsurteil rechtskräftig wurde, hat der Ankläger die zur Fortführung des Verfahrens erforderlichen Anträge zu stellen: Die Pflicht besteht, wenn das Urteil rechtskräftig ist (hinreichend); vorher sagt der Satz nichts (nicht geregelt). Der Satz nennt keine Frist: den Verlust des Verfolgungsrechts rechnet `verlustNach488Abs3`.
     * @key p488/abs3/satz2 -/
-def anklaegerAntraegeNach488Abs3 (urteilRechtskraeftig : Bool) (frist261Abs2Gilt : Wertung) (k : Fristkalender)
+def anklaegerAntraegePflicht (urteilRechtskraeftig : Bool) : Ausgang :=
+  if urteilRechtskraeftig then .besteht else .nichtGeregelt
+
+/-- § 488 Abs 3 Satz 2 (Frist): Der Satz nennt keine Frist; ob die Dreimonatsfrist des § 261 Abs 2 bei sonstigem Verlust des Verfolgungsrechts gilt (Verweisung des Abs 1 Satz 1), ist eine Lesart (Eingabe: ja heißt, sie gilt, dann rechnet `UnzustaendigkeitAusdehnung.verlustDesVerfolgungsrechts` über `UnzustaendigkeitAusdehnung.dreimonatsfristEnde` ab der Rechtskraft; nein heißt, es gibt keinen Verlust, nicht geregelt; offen heißt offen, wenn die Lesart einen Verlust ergäbe). Vor der Rechtskraft sagt der Satz nichts (nicht geregelt). Die Pflicht des Satzes selbst rechnet `anklaegerAntraegePflicht`.
+    * @key p488/abs3/satz2 -/
+def verlustNach488Abs3 (urteilRechtskraeftig : Bool) (frist261Abs2Gilt : Wertung) (k : Fristkalender)
     (rechtskraftAm : { d : Datum // d.gueltig = true }) (heute : Tag) (genuegendeHandlungInDerFrist : Bool) : Ausgang :=
   if urteilRechtskraeftig then
     (let verlust := verlustDesVerfolgungsrechts (dreimonatsfristEnde k rechtskraftAm) heute genuegendeHandlungInDerFrist
@@ -435,7 +440,7 @@ def anklaegerAntraegeNach488Abs3 (urteilRechtskraeftig : Bool) (frist261Abs2Gilt
      | .offen => if verlust = .nichtGeregelt then .nichtGeregelt else .offen)
   else .nichtGeregelt
 
-/-- Beispiele zu § 488: Verweisung (beide Gegenstände, alle Wertungen); Aufgaben; Selbstwahrnehmung; Verteidigerzwang an der Grenze (36 und 37 Monate, mit Haft, mit Ausnahme); Nichtigkeit; Urteilsform; Unzuständigkeitsurteil; Anträge des Anklägers mit den Lesarten der Frist. -/
+/-- Beispiele zu § 488: Verweisung (beide Gegenstände, alle Wertungen); Aufgaben; Selbstwahrnehmung; Verteidigerzwang an der Grenze (36 und 37 Monate, mit Haft, mit Ausnahme); Nichtigkeit; Urteilsform; Unzuständigkeitsurteil; Pflicht des Anklägers nach dem rechtskräftigen Unzuständigkeitsurteil und Verlust des Verfolgungsrechts mit den Lesarten der Frist. -/
 theorem einzelrichter_488_beispiele :
     schoeffenvorschriftGilt .hauptverfahren .nein = .besteht ∧ schoeffenvorschriftGilt .rechtsmittelGegenUrteile .nein = .besteht ∧
     schoeffenvorschriftGilt .hauptverfahren .ja = .nichtGeregelt ∧ schoeffenvorschriftGilt .hauptverfahren .offen = .offen ∧
@@ -443,19 +448,21 @@ theorem einzelrichter_488_beispiele :
     einzelrichterErfuelltAufgaben .vorsitzender = .besteht ∧ einzelrichterErfuelltAufgaben .schoeffengericht = .besteht ∧
     einzelrichterErfuelltAufgaben .andere = .nichtGeregelt ∧
     verteidigerrechteSelbstWahrnehmen false = .besteht ∧ verteidigerrechteSelbstWahrnehmen true = .nichtGeregelt ∧
-    verteidigerzwang false 36 false = .nichtGeregelt ∧ verteidigerzwang false 37 false = .besteht ∧
-    verteidigerzwang false 60 true = .nichtGeregelt ∧ verteidigerzwang true 12 false = .besteht ∧
+    verteidigerzwang false .keine 36 false = .nichtGeregelt ∧ verteidigerzwang false .keine 37 false = .besteht ∧
+    verteidigerzwang false .keine 60 true = .nichtGeregelt ∧ verteidigerzwang true .keine 12 false = .besteht ∧
+    verteidigerzwang false .forensischTherapeutischNach21 0 false = .besteht ∧ verteidigerzwang false .anstaltNach22Oder23 0 false = .besteht ∧
     nichtigkeitWegenFehlendemVerteidiger .besteht false = .besteht ∧ nichtigkeitWegenFehlendemVerteidiger .besteht true = .nichtGeregelt ∧
     nichtigkeitWegenFehlendemVerteidiger .offen false = .offen ∧ nichtigkeitWegenFehlendemVerteidiger .nichtGeregelt false = .nichtGeregelt ∧
     unzustaendigkeitsentscheidungAlsUrteil .hoeher = .besteht ∧ unzustaendigkeitsentscheidungAlsUrteil .gleichOderNiedriger = .ausgeschlossen ∧
     unzustaendigkeitsurteil .ja true = .besteht ∧ unzustaendigkeitsurteil .ja false = .nichtGeregelt ∧
     unzustaendigkeitsurteil .nein true = .nichtGeregelt ∧ unzustaendigkeitsurteil .offen true = .offen ∧
-    anklaegerAntraegeNach488Abs3 false .ja (argKalender .offen) ⟨⟨2026, 12, 10⟩, by decide⟩ (tagNr 2027 3 11) false = .nichtGeregelt ∧
-    anklaegerAntraegeNach488Abs3 true .ja (argKalender .offen) ⟨⟨2026, 12, 10⟩, by decide⟩ (tagNr 2027 3 11) false = .besteht ∧
-    anklaegerAntraegeNach488Abs3 true .nein (argKalender .offen) ⟨⟨2026, 12, 10⟩, by decide⟩ (tagNr 2027 3 11) false = .nichtGeregelt ∧
-    anklaegerAntraegeNach488Abs3 true .offen (argKalender .offen) ⟨⟨2026, 12, 10⟩, by decide⟩ (tagNr 2027 3 11) false = .offen ∧
-    anklaegerAntraegeNach488Abs3 true .offen (argKalender .offen) ⟨⟨2026, 12, 10⟩, by decide⟩ (tagNr 2027 3 10) false = .nichtGeregelt ∧
-    anklaegerAntraegeNach488Abs3 true .ja (argKalender .offen) ⟨⟨2026, 12, 10⟩, by decide⟩ (tagNr 2027 3 11) true = .nichtGeregelt := by
+    anklaegerAntraegePflicht true = .besteht ∧ anklaegerAntraegePflicht false = .nichtGeregelt ∧
+    verlustNach488Abs3 false .ja (argKalender .offen) ⟨⟨2026, 12, 10⟩, by decide⟩ (tagNr 2027 3 11) false = .nichtGeregelt ∧
+    verlustNach488Abs3 true .ja (argKalender .offen) ⟨⟨2026, 12, 10⟩, by decide⟩ (tagNr 2027 3 11) false = .besteht ∧
+    verlustNach488Abs3 true .nein (argKalender .offen) ⟨⟨2026, 12, 10⟩, by decide⟩ (tagNr 2027 3 11) false = .nichtGeregelt ∧
+    verlustNach488Abs3 true .offen (argKalender .offen) ⟨⟨2026, 12, 10⟩, by decide⟩ (tagNr 2027 3 11) false = .offen ∧
+    verlustNach488Abs3 true .offen (argKalender .offen) ⟨⟨2026, 12, 10⟩, by decide⟩ (tagNr 2027 3 10) false = .nichtGeregelt ∧
+    verlustNach488Abs3 true .ja (argKalender .offen) ⟨⟨2026, 12, 10⟩, by decide⟩ (tagNr 2027 3 11) true = .nichtGeregelt := by
   decide +kernel
 
 /-! ## § 490: Wiederaufnahme, Erneuerung, Wiedereinsetzung -/
