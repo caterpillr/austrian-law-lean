@@ -24,8 +24,7 @@ theorem frage_400_jahre_hoechstens (d : Grundlagen.Datum) (hd : d.gueltig = true
 
 open Grundlagen.Datum in
 /-- **Frage:** Kann eine Frist von 200 Jahren rechnerisch 73 050 Tage lang sein (50 Schalttage)?
-    **Antwort:** Nein, höchstens 73 049 Tage, weil das Jahr 2100 (oder ein anderes Jahrhundertjahr, das nicht durch 400 teilbar
-    ist) im Fenster liegt; 73 049 Tage kommen vor, etwa vom 1. Jänner 2000 bis zum 1. Jänner 2200. -/
+    **Antwort:** Nein, höchstens 73 049 Tage, denn unter 200 Jahren gibt es höchstens 49 Schaltjahre (`schalttageMax 200`); 73 049 Tage kommen vor, etwa vom 1. Jänner 2000 bis zum 1. Jänner 2200. -/
 theorem frage_200_jahre_hoechstens (d : Grundlagen.Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
     toTag (plusJahre d 200) ≤ toTag d + 73049 ∧
     toTag (plusJahre ⟨2000, 1, 1⟩ 200) = toTag ⟨2000, 1, 1⟩ + 73049 := by

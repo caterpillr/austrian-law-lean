@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.DatumJahre
 
 Dieses Modul enthält keine Gesetzeszitate. Es ergänzt `Grundlagen/DatumJahre.lean` (ohne dessen Definitionen oder Sätze zu
 ändern). Dort gilt die obere Schranke `jahreObergrenze k = 365 · k + (k + 3) / 4` für jedes `k`, ist aber nur bis `k = 103`
-als scharf bewiesen (`jahre_schranken_erreicht`); die Kopfzeile nennt die Schärfe darüber als nicht bewiesen. Ab 104 Jahren ist
+als scharf bewiesen (`jahre_schranken_erreicht`); die Kopfzeile nennt die Schärfe darüber als nicht bewiesen. Ab 197 Jahren ist
 die Schranke nicht mehr scharf: Unter 200 Jahren gibt es höchstens 49 Schaltjahre statt 50, unter 400 Jahren genau 97 statt 100
 (`jahreObergrenzeAlle_lt`). Hier steht die scharfe Schranke für jedes `k`.
 
@@ -13,8 +13,8 @@ die Schranke nicht mehr scharf: Unter 200 Jahren gibt es höchstens 49 Schaltjah
 
 * **Meiste Schalttage unter `k` Jahren (`schalttageMax`):** `(k + 3) / 4 − (k + 3) / 100 + (k + 303) / 400` (ganzzahlig). Unter `k`
   aufeinanderfolgenden Jahren gibt es für jeden Beginn höchstens so viele Schaltjahre (`schaltjahre_obergrenze_alle`), und für jedes
-  `k` gibt es einen Beginn, bei dem es genau so viele sind (`schalttageMax_erreicht`). Das Ergebnis ist bis `k = 104` die Zahl
-  `(k + 3) / 4` aus `DatumJahre.lean` (`schalttageMax_eq_bis_104`), danach kleiner (`schalttageMax_lt`: 200 Jahre 49, 204 Jahre 50,
+  `k` gibt es einen Beginn, bei dem es genau so viele sind (`schalttageMax_erreicht`). Das Ergebnis ist bis `k = 196` die Zahl
+  `(k + 3) / 4` aus `DatumJahre.lean` (`schalttageMax_eq_bis_196`), ab 197 kleiner (`schalttageMax_lt`: 200 Jahre 49, 204 Jahre 50,
   400 Jahre 97 statt 100). Die Formel ist für 400 Jahre periodisch (`schalttageMax_periode`).
 * **Frist von `k` Jahren, scharfe obere Schranke für jedes `k` (`jahre_laenge_obergrenze_alle`, `jahre_obergrenze_scharf`):** Für jedes
   gültige Datum `d` ab 2000 liegt `plusJahre d k` höchstens `jahreObergrenzeAlle k = 365 · k + schalttageMax k` Tage nach `d`; und für
@@ -37,8 +37,7 @@ namespace AustrianLawLean.Grundlagen
 namespace Datum
 
 /-- Meiste Schalttage unter `k` aufeinanderfolgenden Jahren: `(k + 3) / 4 − (k + 3) / 100 + (k + 303) / 400` (ganzzahlig). Das ist
-    die Zählung der durch 4 teilbaren Jahre für den günstigsten Beginn, abzüglich der Jahrhundertjahre, die dann noch im Fenster
-    liegen, plus der durch 400 teilbaren. Scharf für jedes `k` (`schalttageMax_erreicht`); die Formel wurde gegen die Auszählung
+    die Formel `(k + 3) / 4 − (k + 3) / 100 + (k + 303) / 400`, hergeleitet durch Auszählen (Kernel-Rechnung über einen Zyklus). Scharf für jedes `k` (`schalttageMax_erreicht`); die Formel wurde gegen die Auszählung
     über alle 400 Beginne für `k` bis 1 199 geprüft, bewiesen wird sie hier durch Kernel-Rechnung über einen Zyklus. -/
 def schalttageMax (k : Nat) : Nat := (k + 3) / 4 - (k + 3) / 100 + (k + 303) / 400
 
@@ -90,13 +89,13 @@ theorem schaltjahre_obergrenze_alle (y k : Nat) :
   rw [show 400 * (y / 400 + k / 400) + (y % 400 + k % 400) = y + k by omega] at p3
   omega
 
-/-- Für `k` bis 104 ist `schalttageMax` die Zahl `(k + 3) / 4` aus `DatumJahre.lean`. Kernel-Rechnung über die 105 Fälle. -/
-theorem schalttageMax_eq_bis_104 : ∀ k ≤ 104, schalttageMax k = (k + 3) / 4 := by
+/-- Für `k` bis 196 ist `schalttageMax` die Zahl `(k + 3) / 4` aus `DatumJahre.lean`. Kernel-Rechnung über die 197 Fälle. -/
+theorem schalttageMax_eq_bis_196 : ∀ k ≤ 196, schalttageMax k = (k + 3) / 4 := by
   decide +kernel
 
-/-- Ab 200 Jahren ist `schalttageMax` kleiner als `(k + 3) / 4` (200 Jahre: 49 statt 50; 400 Jahre: 97 statt 100). Ausgewiesen
+/-- Ab 197 Jahren ist `schalttageMax` kleiner als `(k + 3) / 4` (200 Jahre: 49 statt 50; 400 Jahre: 97 statt 100). Ausgewiesen
     (Rechenregel); die Lücke wächst mit `k`. -/
-theorem schalttageMax_lt (k : Nat) (h : 200 ≤ k) : schalttageMax k < (k + 3) / 4 := by
+theorem schalttageMax_lt (k : Nat) (h : 197 ≤ k) : schalttageMax k < (k + 3) / 4 := by
   simp only [schalttageMax]; omega
 
 /-- Die Schranke wird erreicht, für `k < 400`: ein Beginn `y < 400` mit genau `schalttageMax k` Schaltjahren (Kernel-Rechnung
@@ -152,21 +151,21 @@ theorem jahre_kern_obergrenze_alle (j m t k : Nat) (hj : 2000 ≤ j) (hm1 : 1 �
         simp [a, b] at s0 s1 ⊢ <;> omega
 
 /-- Obere Schranke in Tagen für eine Frist von `k` vollen Jahren, für jedes `k`: 365 Tage je Jahr und die meisten möglichen
-    Schalttage (`schalttageMax`). Für `k` bis 104 ist das `jahreObergrenze` (`jahreObergrenzeAlle_eq`). -/
+    Schalttage (`schalttageMax`). Für `k` bis 196 ist das `jahreObergrenze` (`jahreObergrenzeAlle_eq`). -/
 def jahreObergrenzeAlle (k : Nat) : Nat := 365 * k + schalttageMax k
 
-/-- Für `k` bis 104 stimmt `jahreObergrenzeAlle` mit `jahreObergrenze` aus `DatumJahre.lean` überein; ab 200 ist es kleiner. -/
-theorem jahreObergrenzeAlle_eq (k : Nat) (h : k ≤ 104) : jahreObergrenzeAlle k = jahreObergrenze k := by
-  simp only [jahreObergrenzeAlle, jahreObergrenze, schalttageMax_eq_bis_104 k h]
+/-- Ausgewiesen (folgt aus `schalttageMax_eq_bis_196`): Für `k` bis 196 stimmt `jahreObergrenzeAlle` mit `jahreObergrenze` aus `DatumJahre.lean` überein; ab 197 ist es kleiner. -/
+theorem jahreObergrenzeAlle_eq (k : Nat) (h : k ≤ 196) : jahreObergrenzeAlle k = jahreObergrenze k := by
+  simp only [jahreObergrenzeAlle, jahreObergrenze, schalttageMax_eq_bis_196 k h]
 
-/-- Ab 200 Jahren ist `jahreObergrenzeAlle` kleiner als `jahreObergrenze`. -/
-theorem jahreObergrenzeAlle_lt (k : Nat) (h : 200 ≤ k) : jahreObergrenzeAlle k < jahreObergrenze k := by
+/-- Ausgewiesen (folgt aus `schalttageMax_lt`): Ab 197 Jahren ist `jahreObergrenzeAlle` kleiner als `jahreObergrenze`. -/
+theorem jahreObergrenzeAlle_lt (k : Nat) (h : 197 ≤ k) : jahreObergrenzeAlle k < jahreObergrenze k := by
   have := schalttageMax_lt k h
   simp only [jahreObergrenzeAlle, jahreObergrenze]; omega
 
 /-- **Eine Frist von `k` vollen Jahren ist für jedes `k` höchstens `jahreObergrenzeAlle k` Tage lang** (Beginn ein gültiges Datum
     ab 2000; derselbe Tag im Jahr `k` später, 29. Februar im Nichtschaltjahr als 28. Februar). Schärfer als `jahre_obergrenze`
-    ab 200 Jahren (`jahreObergrenzeAlle_lt`); 200 Jahre: 73 049 statt 73 050 Tage, 400 Jahre: 146 097 statt 146 100. -/
+    ab 197 Jahren (`jahreObergrenzeAlle_lt`); 200 Jahre: höchstens 73 049 statt 73 050 Tage, 400 Jahre: höchstens 146 097 statt 146 100. -/
 theorem jahre_laenge_obergrenze_alle (d : Datum) (k : Nat) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
     toTag (plusJahre d k) ≤ toTag d + jahreObergrenzeAlle k := by
   obtain ⟨j, m, t⟩ := d
@@ -183,7 +182,7 @@ theorem jahre_laenge_obergrenze_alle (d : Datum) (k : Nat) (hd : d.gueltig = tru
   simp only [jahreObergrenzeAlle]
   omega
 
-/-- Zum Beginn am 1. Jänner: `k` Jahre sind `365 · k` Tage plus die Schaltjahre unter den Jahren `2000 + y` bis `2000 + y + k − 1`. -/
+/-- Ausgewiesen (Rechnung aus den Definitionen): zum Beginn am 1. Jänner: `k` Jahre sind `365 · k` Tage plus die Schaltjahre unter den Jahren `2000 + y` bis `2000 + y + k − 1`. -/
 theorem jahre_laenge_jaenner_ober (y k : Nat) :
     toTag (plusJahre ⟨2000 + y, 1, 1⟩ k) = toTag ⟨2000 + y, 1, 1⟩ + 365 * k + (schaltjahreBis (y + k) - schaltjahreBis y) := by
   have hp : plusJahre ⟨2000 + y, 1, 1⟩ k = ⟨2000 + y + k, 1, 1⟩ := by
@@ -210,7 +209,7 @@ theorem jahre_obergrenze_scharf (k : Nat) :
 
 /-- Beispiel zu `jahre_laenge_obergrenze_alle` und `jahre_obergrenze_scharf`: 104 Jahre ab dem 1. 1. 2301 sind 37 986 Tage (26 Schalttage),
     genau `jahreObergrenzeAlle 104` und gleich `jahreObergrenze 104`; 200 Jahre ab dem 1. 1. 2000 sind 73 049 Tage, einen weniger als
-    `jahreObergrenze 200`; 400 Jahre sind immer 146 097 Tage, nicht 146 100. -/
+    `jahreObergrenze 200`; 400 Jahre ab dem 1. 1. 2000 sind 146 097 Tage (nicht 146 100); mehr als 146 097 kommt nie vor (`jahre_laenge_obergrenze_alle`). -/
 theorem jahre_obergrenze_alle_beispiel :
     jahreObergrenzeAlle 104 = jahreObergrenze 104 ∧
     toTag (plusJahre ⟨2301, 1, 1⟩ 104) = toTag ⟨2301, 1, 1⟩ + jahreObergrenzeAlle 104 ∧
@@ -219,11 +218,12 @@ theorem jahre_obergrenze_alle_beispiel :
     jahreObergrenzeAlle 400 = 146097 ∧ jahreObergrenze 400 = 146100 := by
   decide +kernel
 
-/-- Beispiel zu `schalttageMax_erreicht` und `schalttageMax_lt`: 200 Jahre ab 2000 haben 49 Schaltjahre (2100 fehlt), 204 Jahre ab 2201
-    haben 50, 400 Jahre immer 97. -/
+/-- Beispiel zu `schalttageMax_erreicht` und `schalttageMax_lt`: 200 Jahre ab 2000 haben 49 Schaltjahre (2100 fehlt), 204 Jahre
+    höchstens 50 (`schalttageMax`), 400 Jahre höchstens 97, und zwischen den Jahren 100 und 500 sind es genau 97; die Grenze liegt bei 196 gegen 197 Jahre. -/
 theorem schalttage_max_beispiel :
     schaltjahreBis 200 - schaltjahreBis 0 = 49 ∧ schalttageMax 200 = 49 ∧
-    schalttageMax 204 = 50 ∧ schalttageMax 400 = 97 ∧ schaltjahreBis 500 - schaltjahreBis 100 = 97 := by
+    schalttageMax 204 = 50 ∧ schalttageMax 400 = 97 ∧
+    schalttageMax 196 = (196 + 3) / 4 ∧ schalttageMax 197 < (197 + 3) / 4 ∧ schaltjahreBis 500 - schaltjahreBis 100 = 97 := by
   decide
 
 end Datum
