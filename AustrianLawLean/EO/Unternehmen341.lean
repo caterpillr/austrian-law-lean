@@ -83,7 +83,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung: Die gelesenen Rechtssätze 
 * **‚eine Exekution auf einzelne Vermögensobjekte … nicht zulässig‘ (§ 342 Abs 3):** Ob es auf den Tag des Antrags oder der Bewilligung ankommt, sagt der Text nicht: `Lesart342`; am Tag der Bekanntmachung offen (`sperre342_beispiele`). ‚solange … anhängig‘: bis alle Verfahren rechtskräftig eingestellt sind (`anhaengig342`, `sperre342_endet71a`).
 * **§ 343 neben § 112 (über § 332 Abs 2 Satz 1):** Ob der Zwangsverwalter eines Unternehmens für Verfügungen über die ordentliche Verwaltung hinaus die Zustimmung nach § 112 braucht, sagt § 343 nicht: `Lesart343`; ohne Bedürftigkeit oder mit Zustimmung gleich (`befugnis343_wie109`).
 * **‚aus dem letzten Jahr vor deren Bekanntmachung in der Ediktsdatei‘ (§ 344 Abs 1):** gezählt wie § 120 Abs 2 Z 3, aber ab der Bekanntmachung statt der Bewilligung (`zeitraum344_wie120`, `zeitraum344_gegen120`); am Jahrestag offen.
-* **‚§ 259 Abs. 2 letzter Satz‘ (§ 345 Abs 2):** Seit BGBl. I Nr. 86/2021 hat § 259 Abs 2 drei Sätze; der letzte betrifft den Transport, der Rekursausschluss steht in Satz 2 (in der Fassung vor 2021 verwies § 345 Abs 2 auf § 289). `Lesart345` rechnet beide Verweise (`rekurs345_beispiele`, `rekurs345_wie259`).
+* **‚§ 259 Abs. 2 letzter Satz‘ (§ 345 Abs 2):** Der letzte der drei Sätze des § 259 Abs 2 betrifft den Transport und stand schon vor 2021 dort. Den Rekursausschluss fügte BGBl. I Nr. 86/2021 als Satz 2 davor ein; bis dahin verwies § 345 Abs 2 auf § 289. Wörtlich trifft der Verweis also den Transportsatz, dem Gegenstand des § 345 nach den Rekursausschluss. `Lesart345` rechnet beide Verweise (`rekurs345_beispiele`, `rekurs345_wie259`).
 
 ## Befunde
 
@@ -104,12 +104,10 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung: Die gelesenen Rechtssätze 
 
 ## Mutationstest
 
-`tools/mutiere.py` mit `-j 1`: 100 Mutanten, 88 gültig, 76 getötet, 12 überlebt, 12 ungültig. Alle Definitionen mit gültigen Mutanten haben einen Killer. Die zwölf Überlebenden geben für alle Eingaben dasselbe wie das Original:
+`tools/mutiere.py` mit `-j 2`, voller Lauf nach dem Review: 101 Mutanten, 88 gültig, 76 getötet, 12 überlebt, 13 ungültig. Alle Definitionen mit gültigen Mutanten haben einen Killer. Die zwölf Überlebenden geben für alle Eingaben dasselbe wie das Original:
 * Vertauschte Argumente symmetrischer Bausteine: `kombiniere` (`zulaessig341`), `Wertung.und` (`unwirksam341`, `begleichung344`), `Zustaendigkeit5b.beide5b` (`sperre342`, `befugnis343`, `rekurs345`, `vollzug345`).
 * `bekanntmachung342`, Versteigerungsedikt oder Verfügung auf wahr (zwei Mutanten): `Ediktsdatei71.bekanntmachung71` braucht für andere Wege beides, für die Ediktsdatei keines von beiden.
 * `befugnis343`, Zustimmung verneint im Aufruf der Lesart `Lesart343.nur343`, und `vollzug345`, Eingaben verneint im Aufruf der Lesart `Lesart345.rekursausschluss` (zwei Mutanten): diese Lesarten lesen die Eingabe nicht.
-
-Nach der Ergänzung des Gegenstands in `Vermoegensrecht326.art331` Nachlauf (`-j 2`) nur über `verwertung341` und `art341`: 7 Mutanten, 3 gültig, 3 getötet, 4 ungültig.
 
 `angabe342` hat keinen gültigen Werkzeug-Mutanten, `rekurs345_wie294` keinen brechenden. Zwei Handmutanten (Kopien unter `~/scratch/eo/tmp-B18/`): das Exekutionsmittel in `angabe342` auf ‚nicht geregelt‘ bricht `bekanntmachung342_beispiele`; Z 1 in `unanfechtbarNach345` auf das Zahlungsverbot bricht `rekurs345_wie294` und `rekurs345_beispiele`.
 
@@ -389,7 +387,7 @@ inductive Beschluss345 where
 inductive Lesart345 where
   /-- Auf den letzten Satz der geltenden Fassung: Abs 2 Satz 3 (Vollzug nur bei bereitgestellten Transportmitteln); einen Rekursausschluss enthält er nicht. -/
   | woertlich
-  /-- Auf den Rekursausschluss (§ 259 Abs 2 Satz 2), den der Verweis vor der Einfügung des Satzes 3 traf. -/
+  /-- Auf den Rekursausschluss (§ 259 Abs 2 Satz 2): Er kam mit BGBl. I Nr. 86/2021 als Satz 2 in § 259 Abs 2, zugleich mit dem Verweis des § 345 Abs 2, der davor § 289 nannte; § 345 handelt vom Rekurs. -/
   | rekursausschluss
   deriving DecidableEq, Repr
 
@@ -486,13 +484,14 @@ theorem unwirksam341_gegen138 :
     Versteigerung133.unwirksam138 ⟨.liegenschaft, kt 2026 11 2, some (kt 2026 11 3), some 10⟩ 20 .ersteher true .nein false = .besteht ∧
     unwirksam341 (.ohneDritten (some (kt 2026 11 2))) (kt 2026 11 3) .verfuegungSachen .anderer = .nichtGeregelt := by decide +kernel
 
-/-- **§ 342 Abs 1 und 2 (Beispiele):** Bekanntmachung in der Ediktsdatei, nicht in Zeitungen; Angaben nach Abs 1; Eintragung im Firmenbuch nur bei eingetragenem Verpflichteten. -/
+/-- **§ 342 Abs 1 und 2 (Beispiele):** Bekanntmachung in der Ediktsdatei, nicht in Zeitungen; Angaben nach Abs 1; Eintragung von Zwangsverwaltung, Zwangsverwalter, Unternehmen und Exekutionsmittel im Firmenbuch, nur bei eingetragenem Verpflichteten. -/
 theorem bekanntmachung342_beispiele :
     bekanntmachung342 true .ediktsdatei = .besteht ∧ bekanntmachung342 true .zeitung = .nichtGeregelt ∧
     bekanntmachung342 false .ediktsdatei = .nichtGeregelt ∧
     angabe342 .zwangsverwalter = .besteht ∧ angabe342 .unternehmen = .besteht ∧ angabe342 .exekutionsmittel = .besteht ∧
     angabe342 .zwangsverwaltung = .nichtGeregelt ∧ angabe342 .sonstiges = .nichtGeregelt ∧
     firmenbuch342 true .zwangsverwaltung = .besteht ∧ firmenbuch342 true .zwangsverwalter = .besteht ∧
+    firmenbuch342 true .unternehmen = .besteht ∧ firmenbuch342 true .exekutionsmittel = .besteht ∧
     firmenbuch342 true .sonstiges = .nichtGeregelt ∧ firmenbuch342 false .zwangsverwaltung = .nichtGeregelt := by decide
 
 /-- **§ 342 Abs 3 (Randtag, Lesarten, Rolle eines anderen Gläubigers):** Bekanntmachung am 9. 12. 2026. Antrag eines anderen Gläubigers auf Exekution in eine Maschine des Unternehmens am 8. 12., bewilligt am 10. 12.: nach der Lesart des Antrags zulässig, nach der der Bewilligung nicht (offen). Antrag am 10. 12.: ausgeschlossen; am 9. 12. bewilligt am 9. 12.: offen; beide vor dem 9. 12.: nichts. Sind die Verfahren eingestellt, das Objekt kein einzelnes Vermögensobjekt oder keine Bekanntmachung: nichts. Bewilligung vor dem Antrag: unmöglich. -/

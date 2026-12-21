@@ -1,4 +1,5 @@
 import AustrianLawLean.EO.Ueberweisung303
+import AustrianLawLean.EO.Vermoegensrecht326
 import AustrianLawLean.EO.Verwahrung258
 import AustrianLawLean.EO.Kosten74
 import AustrianLawLean.EO.Vollstreckungsorgan24
@@ -11,7 +12,7 @@ Wann bei Pfändung des Anwartschaftsrechts des Vorbehaltskäufers das Pfandrecht
 
 Fassung: RIS, geltende Fassung vom 21. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 336 (`NOR40233856`), § 337 (`NOR40233857`), § 338 (`NOR40233858`).
 
-Zitierte Normen außerhalb der Fassung: EO § 24 (`NOR12038076`, in `Vollstreckungsorgan24`, über `Vollstreckungsorgan24.einschreiten24`), § 56 Abs 3 (`NOR40237076`, in `Saeumnis55a`, über `Saeumnis55a.fristEnde56` als Fristbaustein), § 74 Abs 1 Satz 1 (`NOR40234045`, in `Kosten74`, über `Kosten74.ersatz74`), § 259 Abs 3 Satz 1 (`NOR40237117`, in `Verwahrung258`, über `Verwahrung258.sonst259` und `Verwahrung258.art259`), § 298 (`NOR40234160`, in `Pfaendung294`, nur im Vergleich genannt), § 307 Abs 1, 3 und 4 (`NOR40233829`, in `Ueberweisung303`, über `Ueberweisung303.befugnis307`, `Ueberweisung303.pflicht307` und `Ueberweisung303.entlassung307`); nur zitiert, ohne eigene Rechnung: EO § 327 Abs 2 (Leistungsverbot), § 329 Abs 1 (Befugnisse des Verwalters, in `Vermoegensrecht326`), § 354 (Durchsetzung der Mitwirkung); § 126 Abs 2 ZPO über § 78 EO (Verschiebung des Fristendes, im offenen Rahmen von `Bewilligung7.rahmen7`).
+Zitierte Normen außerhalb der Fassung: EO § 24 (`NOR12038076`, in `Vollstreckungsorgan24`, über `Vollstreckungsorgan24.einschreiten24`), § 56 Abs 3 (`NOR40237076`, in `Saeumnis55a`, über `Saeumnis55a.fristEnde56` als Fristbaustein), § 74 Abs 1 Satz 1 (`NOR40234045`, in `Kosten74`, über `Kosten74.ersatz74`), § 259 Abs 3 Satz 1 (`NOR40237117`, in `Verwahrung258`, über `Verwahrung258.art259`), § 298 (`NOR40234160`, in `Pfaendung294`, nur im Vergleich genannt), § 307 Abs 1, 3 und 4 (`NOR40233829`, in `Ueberweisung303`, über `Ueberweisung303.befugnis307`, `Ueberweisung303.pflicht307` und `Ueberweisung303.entlassung307`), § 328 Abs 4 Satz 2 (`NOR40233848`, in `Vermoegensrecht326`, über `Vermoegensrecht326.rangfolge328` und `Vermoegensrecht326.vorrang328`); nur zitiert, ohne eigene Rechnung: EO § 327 Abs 2 (Leistungsverbot), § 329 Abs 1 (Befugnisse des Verwalters, in `Vermoegensrecht326`), § 125 Abs 1 ZPO über § 78 EO und § 902 Abs 1 ABGB (Tag des Erhalts zählt nicht mit), § 354 (Durchsetzung der Mitwirkung); § 126 Abs 2 ZPO über § 78 EO (Verschiebung des Fristendes, im offenen Rahmen von `Bewilligung7.rahmen7`).
 
 Zitate:
 * **§ 336 EO:**
@@ -50,9 +51,9 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung: Zu § 338 gibt es keinen Tr
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **‚Es hat den Rang des Pfandrechts am Anwartschaftsrecht‘ (§ 336 Abs 1 Satz 2):** Der Rang folgt dem Tag der Pfändung des Anwartschaftsrechts, auch gegenüber Pfandrechten, die zwischen Pfändung und Zahlung an der Sache begründet werden (`vorrang336_vor_entstehung`); am selben Tag sagt Satz 2 nichts über die Reihenfolge (`offen`).
+* **‚Es hat den Rang des Pfandrechts am Anwartschaftsrecht‘ (§ 336 Abs 1 Satz 2):** Der Rang folgt dem Tag der Pfändung des Anwartschaftsrechts, auch gegenüber Pfandrechten, die zwischen Pfändung und Zahlung an der Sache begründet werden (`vorrang336_vor_entstehung`); am selben Tag sagt Satz 2 nichts über die Reihenfolge (offen).
 * **‚als weitere Exekutionskosten zu bestimmen‘ (§ 336 Abs 2 Satz 2):** Ob das eine Anordnung ‚für einzelne Fälle‘ im Sinn des § 74 Abs 1 Satz 1 ist (Ersatz ohne Verlangen und ohne Prüfung der Notwendigkeit) oder nur die Einordnung als Kosten, sagt der Text nicht: `Lesart336`, `ersatz336` gibt offen, wo die Lesarten abweichen (`ersatz336_lesarten`).
-* **‚binnen 14 Tagen nach Erhalt‘ (§ 336 Abs 3):** Zählweise mit oder ohne den Tag des Erhalts (`Zaehlung336`) und offene Verschiebung bei einem Ende an einem Samstag, Sonntag oder Feiertag (`Bewilligung7.rahmen7` über `Saeumnis55a.fristEnde56`); am Randtag offen (`unwirksam336_feiertag`: Erhalt am 24. 11. 2026, Ende am 8. 12. oder 7. 12.).
+* **‚binnen 14 Tagen nach Erhalt‘ (§ 336 Abs 3):** Der Tag des Erhalts zählt nicht mit, der 14. Tag liegt in der Frist (`unwirksam336_werktag`). Offen ist nur, ob ein Ende an einem Samstag, Sonntag oder Feiertag verschoben wird (`Bewilligung7.rahmen7` über `Saeumnis55a.fristEnde56`; `unwirksam336_feiertag`: Erhalt am 24. 11. 2026, Ende am 8. 12., offen am 9. 12.).
 * **‚auch auf Antrag des Verwalters‘ (§ 337 Abs 1 Satz 2):** Das ‚auch‘ schließt einen Antrag des Gläubigers nicht aus; ohne Antrag des Verwalters sagt Satz 2 nichts (`mitwirkung337_beispiele`).
 * **‚die zu leistende Sache‘ (§ 338 Abs 2 Satz 2):** Ob Satz 2 nur die beweglichen Sachen des Satzes 1 oder jede Sache des Abs 1 erfasst, sagt der Text nicht: `Lesart338`, bei einer unbeweglichen Sache offen (`verwahrer338_beispiele`).
 * **‚§ 307 gilt auch‘ (§ 338 Abs 2 Satz 1):** § 307 Abs 1 setzt Pfändung und Überweisung einer Geldforderung voraus; bei Ansprüchen auf Sachen gibt es keine Überweisung, die Pfändung des Anspruchs tritt an ihre Stelle (Annahme). Das Antragsrecht nach § 292g in § 307 Abs 4 betrifft nur Geldforderungen und bleibt ohne Frage (`verweis338_umfang`).
@@ -60,10 +61,11 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung: Zu § 338 gibt es keinen Tr
 ## Befunde
 
 * **§ 336 Abs 1 Satz 2 (`vorrang336_vor_entstehung`):** Für alle Tage geht ein Pfandrecht, das zwischen Pfändung des Anwartschaftsrechts und Zahlung begründet wird, dem Pfandrecht an der Sache nach, obwohl dieses an jenem Tag noch nicht entstanden ist.
+* **§ 336 Abs 1 Satz 2 und § 328 Abs 4 Satz 2 (`vorrang336_wie328`):** Für alle Tage antworten `vorrang336` und `Vermoegensrecht326.vorrang328` auf die Rangfrage gleich.
 * **§ 336 Abs 2 mit Abs 1 (`verwertung336_pfandrecht`):** Für alle Zahler und Tage ist die Sache nach Abs 2 Satz 1 nie zu verwerten, bevor das Pfandrecht nach Abs 1 Satz 1 besteht.
 * **§ 336 Abs 2 Satz 2 mit § 74 (`ersatz336_sonderregel`):** Als Sonderregel ist der vom Verwalter mit dem Geld des Gläubigers gezahlte Restkaufpreis für alle Eingaben zu ersetzen, gleich ob verlangt und wie die Notwendigkeit gewertet wird.
 * **§ 337 Abs 2 Satz 2 mit § 24 (`beiziehung337_wie24`):** Für alle Organe und Wertungen ist bei angeordneter Öffnung genau das Organ beizuziehen, das nach § 24 als Vollstreckungsorgan einschreiten darf.
-* **§ 338 Abs 2 Satz 2 und § 259 Abs 3 (`verwahrer338_wie259`):** Für alle Lesarten und Wertungen beantwortet § 338 Abs 2 Satz 2 bei beweglichen Sachen auf Antrag die Frage nach dem Verwahrer genau wie `Verwahrung258.art259` (dieselbe Eignung zum Erlag, die auch `Pfaendung294.verwahrung298` liest).
+* **§ 338 Abs 2 Satz 2 und § 259 Abs 3 (`verwahrer338_wie259`):** Für alle Lesarten und Wertungen ist bei beweglichen Sachen auf Antrag genau dann ein Verwahrer zu bestellen, wenn ihn `Verwahrung258.art259` vorsieht. Bei einer zum Erlag geeigneten Sache schließt § 259 ihn mit ‚sonst‘ aus, § 338 Abs 2 Satz 2 (‚Wenn … nicht eignet‘) sagt dazu nichts.
 
 **Annahmen:**
 
@@ -73,7 +75,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung: Zu § 338 gibt es keinen Tr
 
 ## Mutationstest
 
-`tools/mutiere.py` mit `-j 1`: 100 Mutanten, 88 gültig, 81 getötet, 7 überlebt, 12 ungültig. Alle Sätze und Definitionen haben einen tötenden Mutanten. Die sieben Überlebenden geben für alle Eingaben dasselbe wie das Original:
+`tools/mutiere.py` mit `-j 2`, voller Lauf nach dem Review: 91 Mutanten, 78 gültig, 71 getötet, 7 überlebt, 13 ungültig. Alle Sätze und Definitionen haben einen tötenden Mutanten. Die sieben Überlebenden geben für alle Eingaben dasselbe wie das Original:
 * `ersatzNach336` (zwei Mutanten: Verlangen verneint, verursacht auf nein) und `ersatz336` (Verlangen verneint im ersten Aufruf): In der Lesart als Sonderregel ist `kosten336` dort immer ‚besteht‘, `Kosten74.ersatz74` gibt dann die Sonderregel zurück und liest weder Verlangen noch Posten (`ersatz336_sonderregel`).
 * `ersatz336`, `verwahrer338` (vertauschte Argumente von `Zustaendigkeit5b.beide5b`) und `unwirksam336` (vertauschte Argumente von `Wertung.und`): symmetrisch.
 * `beiziehung337`, Titel und Antrag vertauscht: `anordnung337` ist nur bei Titel und Antrag ‚besteht‘, und nur dieser Fall führt zur Beiziehung; alle anderen Fälle geben in beiden Fassungen ‚nicht geregelt‘.
@@ -99,6 +101,7 @@ open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
 open AustrianLawLean.ZPO.Kostenersatz41 (Posten)
 open AustrianLawLean.EO.Zustaendigkeit5b (beide5b)
 open AustrianLawLean.EO.Vollstreckungsorgan24 (Organ24 einschreiten24)
+open AustrianLawLean.EO.Vermoegensrecht326 (rangfolge328 vorrang328)
 
 /-! ## Anwartschaftsrecht des Vorbehaltskäufers (§ 336) -/
 
@@ -111,13 +114,11 @@ def pfandrecht336 (pfaendung zahlung : Option KalenderTag) (tag : KalenderTag) :
     else some (if z.val.toTag ≤ tag.val.toTag then .besteht else .nichtGeregelt)
   | _, _ => some .nichtGeregelt
 
-/-- **§ 336 Abs 1 Satz 2:** Geht das Pfandrecht an der Sache einem anderen Pfandrecht an derselben Sache vor, das an einem bestimmten Tag begründet wurde? ‚Es hat den Rang des Pfandrechts am Anwartschaftsrecht‘: Maßgeblich ist der Tag der Pfändung des Anwartschaftsrechts, nicht der Tag der Zahlung. Früher begründet als das andere: `besteht`; später: `ausgeschlossen`; am selben Tag sagt Satz 2 nichts über die Reihenfolge (`offen`). Zahlung vor der Pfändung: `none` wie in `pfandrecht336`.
+/-- **§ 336 Abs 1 Satz 2:** Geht das Pfandrecht an der Sache einem anderen Pfandrecht an derselben Sache vor, das an einem bestimmten Tag begründet wurde? ‚Es hat den Rang des Pfandrechts am Anwartschaftsrecht‘: Maßgeblich ist der Tag der Pfändung des Anwartschaftsrechts, nicht der Tag der Zahlung. Früher als das andere: besteht; später: ausgeschlossen; am selben Tag offen (`Vermoegensrecht326.rangfolge328`, dieselbe Rechnung wie § 328 Abs 4 Satz 2, `vorrang336_wie328`). Zahlung vor der Pfändung: none wie in `pfandrecht336`.
     * @key p336/abs1/satz2 -/
 def vorrang336 (pfaendung zahlung anderes : KalenderTag) : Option Ausgang :=
   if zahlung.val.toTag < pfaendung.val.toTag then none
-  else if pfaendung.val.toTag < anderes.val.toTag then some .besteht
-  else if anderes.val.toTag < pfaendung.val.toTag then some .ausgeschlossen
-  else some .offen
+  else some (rangfolge328 pfaendung.val.toTag anderes.val.toTag)
 
 /-- Wer den Restkaufpreis zahlt (§ 336 Abs 1 und 2). -/
 inductive Zahler336 where
@@ -165,31 +166,18 @@ def ersatz336 (z : Zahler336) (verlangt : Bool) (notwendig : Wertung) (betrag : 
   | some a, some b => some (beide5b a b)
   | _, _ => none
 
-/-- Wie die 14 Tage ‚nach Erhalt des Leistungsverbots‘ gezählt werden (Wortlautfrage). -/
-inductive Zaehlung336 where
-  /-- Ohne den Tag des Erhalts (wie § 125 Abs 1 ZPO über § 78 EO und § 902 Abs 1 ABGB): Ende am 14. Tag danach. -/
-  | ohneErhaltstag
-  /-- Mit dem Tag des Erhalts: Ende einen Tag früher. -/
-  | mitErhaltstag
-  deriving DecidableEq, Repr
-
-/-- **§ 336 Abs 3 (Ende der 14 Tage, eine Zählweise):** über `Saeumnis55a.fristEnde56` (14 oder 13 Tage nach dem Erhalt). Ob das Ende an einem Samstag, Sonntag oder Feiertag verschoben wird (bloßer Zeitablauf einer Sperre oder Frist mit Verschiebung nach § 126 Abs 2 ZPO über § 78 EO), sagt der Text nicht: offener Rahmen (`Bewilligung7.rahmen7`).
+/-- **§ 336 Abs 3 (Ende der 14 Tage):** ‚binnen 14 Tagen nach Erhalt des Leistungsverbots‘: Der Tag des Erhalts zählt nicht mit (§ 125 Abs 1 ZPO über § 78 EO, § 902 Abs 1 ABGB), das Ende ist der 14. Tag danach und liegt in der Frist (`Saeumnis55a.fristEnde56`). Ob ein Ende an einem Samstag, Sonntag oder Feiertag verschoben wird (bloßer Zeitablauf oder Frist mit Verschiebung nach § 126 Abs 2 ZPO über § 78 EO), sagt der Text nicht: offener Rahmen (`Bewilligung7.rahmen7`).
     * @key p336/abs3 -/
-def endeNach336 (z : Zaehlung336) (k : Fristkalender) (erhalt : KalenderTag) : Ende :=
-  Saeumnis55a.fristEnde56 k erhalt (match z with
-    | .ohneErhaltstag => 14
-    | .mitErhaltstag => 13)
+def ende336 (k : Fristkalender) (erhalt : KalenderTag) : Ende :=
+  Saeumnis55a.fristEnde56 k erhalt 14
 
-/-- **§ 336 Abs 3 (beide Zählweisen):** Erklärt der Vorbehaltsverkäufer den Rücktritt am Tag ‚binnen 14 Tagen nach Erhalt des Leistungsverbots‘? Vor dem Erhalt `nein`; am Tag des Erhalts und danach bis zum Ende (`endeNach336`) `ja`, nach dem spätesten Ende `nein`; weichen Zählweisen oder Rahmen ab, `offen`.
+/-- **§ 336 Abs 3:** Erklärt der Vorbehaltsverkäufer den Rücktritt am Tag ‚binnen 14 Tagen nach Erhalt des Leistungsverbots‘? Vor dem Erhalt nein; vom Tag des Erhalts bis zum Ende (`ende336`) ja, im offenen Rahmen an einem freien Tag offen, danach nein.
     * @key p336/abs3 -/
 def binnen336 (k : Fristkalender) (erhalt ruecktritt : KalenderTag) : Wertung :=
   if ruecktritt.val.toTag < erhalt.val.toTag then .nein
-  else
-    let a := (endeNach336 .ohneErhaltstag k erhalt).rechtzeitig ruecktritt.val.toTag
-    let b := (endeNach336 .mitErhaltstag k erhalt).rechtzeitig ruecktritt.val.toTag
-    if a = b then a else .offen
+  else (ende336 k erhalt).rechtzeitig ruecktritt.val.toTag
 
-/-- **§ 336 Abs 3:** Ist der Rücktritt des Vorbehaltsverkäufers unwirksam? Binnen 14 Tagen nach Erhalt des Leistungsverbots (`binnen336`, die Frist selbst) ‚ist unwirksam, sofern dieser nicht zur Abwendung schwerer persönlicher oder wirtschaftlicher Nachteile des Vorbehaltsverkäufers unerlässlich ist‘ (Wertung): `besteht`. Außerhalb der 14 Tage oder wenn der Rücktritt unerlässlich ist, sagt Abs 3 nichts (kein ‚nur‘: ob er dann wirksam ist, richtet sich nach dem Vertrag); am Randtag `offen`.
+/-- **§ 336 Abs 3:** Ist der Rücktritt des Vorbehaltsverkäufers unwirksam? Binnen 14 Tagen nach Erhalt des Leistungsverbots (`binnen336`, die Frist selbst) ‚ist unwirksam, sofern dieser nicht zur Abwendung schwerer persönlicher oder wirtschaftlicher Nachteile des Vorbehaltsverkäufers unerlässlich ist‘ (Wertung): besteht. Außerhalb der 14 Tage oder wenn der Rücktritt unerlässlich ist, sagt Abs 3 nichts (kein ‚nur‘: ob er dann wirksam ist, richtet sich nach dem Vertrag); im offenen Rahmen offen.
     * @key p336/abs3 -/
 def unwirksam336 (k : Fristkalender) (erhalt ruecktritt : KalenderTag) (unerlaesslich : Wertung) : Ausgang :=
   folgeWenn (Wertung.und (binnen336 k erhalt ruecktritt) (Wertung.nicht unerlaesslich))
@@ -312,12 +300,12 @@ inductive Lesart338 where
   | alleSachen
   deriving DecidableEq, Repr
 
-/-- **§ 338 Abs 2 Satz 2 (eine Lesart):** Hat das Gericht einen Verwahrer zu bestellen, an den der Drittschuldner die Sache herausgibt? ‚auf Antrag des Drittschuldners‘ (notwendige Bedingung: ohne Antrag `ausgeschlossen`). Mit Antrag dieselbe Frage wie § 259 Abs 3 Satz 1 (‚sonst … Verwahrer‘): eignet sich die Sache zum gerichtlichen Erlag (Wertung), `ausgeschlossen`; eignet sie sich nicht, `besteht`; offen `offen` (`Verwahrung258.sonst259`). Eine unbewegliche Sache erfasst Satz 2 nur in der Lesart `Lesart338.alleSachen`, sonst sagt er dazu nichts.
+/-- **§ 338 Abs 2 Satz 2 (eine Lesart):** Hat das Gericht einen Verwahrer zu bestellen, an den der Drittschuldner die Sache herausgibt? ‚auf Antrag des Drittschuldners‘ (notwendige Bedingung: ohne Antrag ausgeschlossen). Mit Antrag: eignet sich die Sache nicht zum gerichtlichen Erlag (Wertung), besteht. ‚Wenn sich … nicht eignet‘ ist eine hinreichende Bedingung: Für eine geeignete Sache sagt Satz 2 nichts (anders als § 259 Abs 3 Satz 1 mit ‚sonst‘, `verwahrer338_wie259`). Eine unbewegliche Sache erfasst Satz 2 nur in der Lesart `Lesart338.alleSachen`, sonst sagt er dazu nichts.
     * @key p338/abs2/satz2 -/
 def verwahrerNach338 (l : Lesart338) (s : Sache338) (antrag : Bool) (erlagGeeignet : Wertung) : Ausgang :=
   match l, s with
   | .nurBeweglich, .unbeweglich => .nichtGeregelt
-  | _, _ => if antrag then Verwahrung258.sonst259 erlagGeeignet else .ausgeschlossen
+  | _, _ => if antrag then folgeWenn (Wertung.nicht erlagGeeignet) else .ausgeschlossen
 
 /-- **§ 338 Abs 2 Satz 2 (beide Lesarten):** gleich, dann dieser Ausgang; sonst `offen`.
     * @key p338/abs2/satz2 -/
@@ -340,7 +328,13 @@ theorem vorrang336_vor_entstehung (p z a : KalenderTag) (h1 : p.val.toTag < a.va
     vorrang336 p z a = some .besteht ∧ pfandrecht336 (some p) (some z) a = some .nichtGeregelt := by
   have h3 : ¬ z.val.toTag < p.val.toTag := by omega
   have h4 : ¬ z.val.toTag ≤ a.val.toTag := by omega
-  simp [vorrang336, pfandrecht336, h1, h3, h4]
+  simp [vorrang336, rangfolge328, pfandrecht336, h1, h3, h4]
+
+/-- **§ 336 Abs 1 Satz 2 und § 328 Abs 4 Satz 2 (für alle Tage):** Ist nach der Pfändung gezahlt, antwortet `vorrang336` genau wie `Vermoegensrecht326.vorrang328` für eine durch eine Maßnahme des Verwalters erlangte Sache: Beide Sätze geben dem Pfandrecht den Rang des gepfändeten Rechts. -/
+theorem vorrang336_wie328 (p z a : KalenderTag) (h : p.val.toTag ≤ z.val.toTag) :
+    vorrang336 p z a = some (vorrang328 .erklaerung true p.val.toTag a.val.toTag) := by
+  have h' : ¬ z.val.toTag < p.val.toTag := by omega
+  simp [vorrang336, vorrang328, h']
 
 /-- **§ 336 Abs 1 Satz 2 (Beispiele):** Gepfändet am 2. 11.; ein anderes Pfandrecht vom 1. 11. geht vor, eines vom 3. 11. nach, eines vom selben Tag offen; Zahlung vor der Pfändung unmöglich. -/
 theorem vorrang336_beispiele :
@@ -385,12 +379,11 @@ theorem ersatz336_lesarten :
     ersatz336 .verpflichteter true .ja 500000 = some .nichtGeregelt ∧
     ersatz336 .verwalterMitGlaeubigergeld true .ja 0 = none := by decide
 
-/-- **§ 336 Abs 3 (Feiertag, Zählweisen):** Erhalt des Leistungsverbots am 24. 11. 2026. Ohne den Erhaltstag enden die 14 Tage am 8. 12. (Feiertag; offen bis zum 9. 12.), mit ihm am 7. 12. Ein Rücktritt am 7. 12. ist unwirksam; am 8. und 9. 12. offen; am 10. 12. sagt Abs 3 nichts. Am Tag des Erhalts unwirksam, davor nichts. Ist der Rücktritt unerlässlich, sagt Abs 3 nichts. -/
+/-- **§ 336 Abs 3 (Feiertag):** Erhalt des Leistungsverbots am 24. 11. 2026: Der 14. Tag ist der 8. 12. (Feiertag), der offene Rahmen reicht bis zum 9. 12. Ein Rücktritt am 7. und am 8. 12. ist unwirksam, am 9. 12. offen; am 10. 12. sagt Abs 3 nichts. Am Tag des Erhalts unwirksam, davor nichts. Ist der Rücktritt unerlässlich, sagt Abs 3 nichts. -/
 theorem unwirksam336_feiertag :
-    endeNach336 .ohneErhaltstag kalender2026 (kt 2026 11 24) = .offen (tagNr 2026 12 8) (tagNr 2026 12 9) ∧
-    endeNach336 .mitErhaltstag kalender2026 (kt 2026 11 24) = .am (tagNr 2026 12 7) ∧
+    ende336 kalender2026 (kt 2026 11 24) = .offen (tagNr 2026 12 8) (tagNr 2026 12 9) ∧
     unwirksam336 kalender2026 (kt 2026 11 24) (kt 2026 12 7) .nein = .besteht ∧
-    unwirksam336 kalender2026 (kt 2026 11 24) (kt 2026 12 8) .nein = .offen ∧
+    unwirksam336 kalender2026 (kt 2026 11 24) (kt 2026 12 8) .nein = .besteht ∧
     unwirksam336 kalender2026 (kt 2026 11 24) (kt 2026 12 9) .nein = .offen ∧
     unwirksam336 kalender2026 (kt 2026 11 24) (kt 2026 12 10) .nein = .nichtGeregelt ∧
     unwirksam336 kalender2026 (kt 2026 11 24) (kt 2026 11 24) .nein = .besteht ∧
@@ -398,10 +391,11 @@ theorem unwirksam336_feiertag :
     unwirksam336 kalender2026 (kt 2026 11 24) (kt 2026 12 7) .ja = .nichtGeregelt ∧
     unwirksam336 kalender2026 (kt 2026 11 24) (kt 2026 12 7) .offen = .offen := by decide +kernel
 
-/-- **§ 336 Abs 3 (Werktag):** Erhalt am 2. 12. 2026: Ende am 16. 12. (Mittwoch) oder mit dem Erhaltstag am 15. 12.; am 15. 12. unwirksam, am 16. 12. offen, am 17. 12. sagt Abs 3 nichts. -/
+/-- **§ 336 Abs 3 (Werktag):** Erhalt am 2. 12. 2026: Der 14. Tag ist Mittwoch, 16. 12.; ein Rücktritt an diesem Tag ist noch unwirksam, am 17. 12. sagt Abs 3 nichts. -/
 theorem unwirksam336_werktag :
+    ende336 kalender2026 (kt 2026 12 2) = .am (tagNr 2026 12 16) ∧
     unwirksam336 kalender2026 (kt 2026 12 2) (kt 2026 12 15) .nein = .besteht ∧
-    unwirksam336 kalender2026 (kt 2026 12 2) (kt 2026 12 16) .nein = .offen ∧
+    unwirksam336 kalender2026 (kt 2026 12 2) (kt 2026 12 16) .nein = .besteht ∧
     unwirksam336 kalender2026 (kt 2026 12 2) (kt 2026 12 17) .nein = .nichtGeregelt := by decide +kernel
 
 /-- **§ 337 Abs 1 (Beispiele, Rollen):** Mitwirkungspflicht bei gepfändeten Rechten; das Gericht kann sie auf Antrag des Verwalters durchsetzen, auf Antrag des Gläubigers oder von Amts wegen sagt Satz 2 nichts. -/
@@ -454,15 +448,17 @@ theorem hinterlegung338_beispiele :
     pflicht338 .beweglich true true .ja true = .besteht ∧ pflicht338 .beweglich true true .ja false = .ausgeschlossen ∧
     entlassung338 .beweglich true true = .besteht ∧ entlassung338 .beweglich true false = .nichtGeregelt := by decide
 
-/-- **§ 338 Abs 2 Satz 2 und § 259 Abs 3 Satz 1 (für alle Lesarten und Wertungen):** Auf Antrag des Drittschuldners beantwortet § 338 Abs 2 Satz 2 bei beweglichen Sachen die Frage ‚Verwahrer?‘ genau wie `Verwahrung258.art259` für die Verwahrung durch einen Verwahrer, mit derselben Eignung zum Erlag (dieselbe Eingabe liest `Pfaendung294.verwahrung298` für das Handpfand). -/
+/-- **§ 338 Abs 2 Satz 2 und § 259 Abs 3 Satz 1 (für alle Lesarten und Wertungen):** Auf Antrag des Drittschuldners ist bei beweglichen Sachen genau dann ein Verwahrer zu bestellen, wenn `Verwahrung258.art259` die Verwahrung durch einen Verwahrer vorsieht, und genau dann ist es offen. Nur bei einer geeigneten Sache unterscheidet sich der Wortlaut: § 259 schließt den Verwahrer mit ‚sonst‘ aus, § 338 sagt nichts. -/
 theorem verwahrer338_wie259 (l : Lesart338) (w a : Wertung) (b : Bool) :
-    verwahrerNach338 l .beweglich true w = Verwahrung258.art259 w a b .verwahrer ∧
-    verwahrer338 .beweglich true w = Verwahrung258.art259 w a b .verwahrer := by
+    (verwahrerNach338 l .beweglich true w = .besteht ↔ Verwahrung258.art259 w a b .verwahrer = .besteht) ∧
+    (verwahrerNach338 l .beweglich true w = .offen ↔ Verwahrung258.art259 w a b .verwahrer = .offen) ∧
+    (verwahrerNach338 l .beweglich true w = .nichtGeregelt ↔ Verwahrung258.art259 w a b .verwahrer = .ausgeschlossen) ∧
+    verwahrer338 .beweglich true w = verwahrerNach338 l .beweglich true w := by
   cases l <;> cases w <;> cases a <;> cases b <;> decide
 
-/-- **§ 338 Abs 2 Satz 2 (Beispiele, Lesarten):** Ohne Antrag des Drittschuldners nie; mit Antrag bei einer zum Erlag ungeeigneten beweglichen Sache ja, bei einer geeigneten nicht; bei einer Liegenschaft weichen die Lesarten ab (offen). -/
+/-- **§ 338 Abs 2 Satz 2 (Beispiele, Lesarten):** Ohne Antrag des Drittschuldners nie; mit Antrag bei einer zum Erlag ungeeigneten beweglichen Sache ja, bei einer geeigneten sagt Satz 2 nichts; bei einer Liegenschaft weichen die Lesarten ab (offen). -/
 theorem verwahrer338_beispiele :
-    verwahrer338 .beweglich true .nein = .besteht ∧ verwahrer338 .beweglich true .ja = .ausgeschlossen ∧
+    verwahrer338 .beweglich true .nein = .besteht ∧ verwahrer338 .beweglich true .ja = .nichtGeregelt ∧
     verwahrer338 .beweglich true .offen = .offen ∧ verwahrer338 .beweglich false .nein = .ausgeschlossen ∧
     verwahrerNach338 .nurBeweglich .unbeweglich true .nein = .nichtGeregelt ∧
     verwahrerNach338 .alleSachen .unbeweglich true .nein = .besteht ∧

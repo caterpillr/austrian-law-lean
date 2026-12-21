@@ -51,6 +51,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 335 (1 Tr
 * **Ende der drei Monate an einem freien Tag (Abs 2 Satz 1, Abs 3 Satz 1):** ob § 126 ZPO verschiebt, sagt der Text nicht; offener Rahmen über `Bewilligung7.rahmen7` (`verkauf335_feiertag`, `antrag335_samstag`).
 * **Verkauf nach dem Ende der Frist (Abs 2 Satz 1 mit Abs 3 Satz 2):** Abs 2 nennt nur die Befugnis ‚binnen drei Monaten‘; nach dem Ende ist der Verkauf unterblieben und der Verwalter hat ‚von deren Verwertung abzusehen‘: `verkaufNach335` gibt ‚ausgeschlossen‘ (**Folgerung**).
 * **Antrag auf Zwangsverwaltung, solange kein Zwangsverwalter bestellt ist (Abs 3 Satz 2):** ob ‚sonst dem Verpflichteten‘ auch diesen Fall meint, sagt der Text nicht: `uebergabe335` gibt offen.
+* **Zwangsverwalter bestellt ohne fristgerechten Antrag des Gläubigers (Abs 3 Satz 2 gegen Abs 4):** Abs 3 Satz 2 ordnet die Übergabe an den Zwangsverwalter an, Abs 4 die Überlassung an den Verpflichteten; `uebergabe335` gibt für beide offen (`uebergabe335_beispiele`).
 * **Anspruch auf Einverleibung eines Liegenschaftsanteils oder Baurechts:** ob ‚Liegenschaft‘ ihn meint, sagt § 335 nicht; `liegenschaft335` gibt offen. Das Superädifikat nennt Abs 6 selbst.
 * **Käufer an Stelle des Erstehers (Abs 1 Satz 2 mit § 138 Abs 2):** sinngemäß, `gegenueber335`.
 
@@ -59,6 +60,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 335 (1 Tr
 * **Fristen und Folgen (`verkauf335_feiertag`, `antrag335_samstag`, `uebergabe335_beispiele`):** Die Befugnis zum Verkauf, die Pflicht zur Verständigung, der Antrag des Gläubigers, die Übergabe und die Überlassung lesen die beiden Fristen; Ende am Feiertag 8. 12. 2026 und am Samstag 5. 12. 2026 mit offenem Rahmen.
 * **Beide Fristen gleich gebaut (`antragsfrist335_wie_verkaufsfrist`):** für alle Tage dieselbe Rechnung ab ihrem Beginn.
 * **Abs 3 Satz 2 und Abs 4 (`uebergabe335_nie_zwei`):** In allen geprüften Fällen (beide Antragsarten, mit und ohne Zwangsverwalter, Anträge innerhalb, im offenen Rahmen und nach der Frist, ohne Antrag, an drei Tagen) besteht höchstens eine Übergabe.
+* **Abs 3 Satz 2 und Abs 4 (`uebergabe335_zwangsverwalter`):** Für alle Eingaben: ist ein Zwangsverwalter bestellt, steht nie fest, dass die Liegenschaft dem Verpflichteten zu überlassen ist.
 * **Abs 3 Satz 3 mit § 98 Abs 2 und § 138 (`rang335_beispiele`):** Im Rang der Anmerkung nach Abs 1 wirkt die Zwangsverwaltung oder Zwangsversteigerung gegen einen Erwerber, der zwischen beiden Anmerkungen eingelangt ist; ohne Abs 3 Satz 3 nicht.
 * **Abs 1 mit § 98 Abs 4 und § 135a (`anmerkung335_eigentum`):** Ist die Exekutionsbewilligung angemerkt, steht die fehlende Eintragung des Verpflichteten weder der Zwangsverwaltung noch der Zwangsversteigerung entgegen.
 * **Abs 4 und Abs 5 Z 2 (`loeschung335_nach4`):** Für alle Eingaben: wer nach Abs 4 überlassen musste und überlassen hat, dessen Anmerkung ist auf Antrag des Verpflichteten zu löschen.
@@ -73,11 +75,10 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 335 (1 Tr
 
 ## Mutationstest
 
-`tools/mutiere.py` mit `-j 1`. Erster Lauf: 150 Mutanten, 107 gültig, 84 getötet, 23 überlebt, 43 ungültig. Gegen die Überlebenden kamen Beispiele mit dem Erwerb allein, mit Urkunden nach der Liegenschaft, mit dem Verkauf am ersten Tag der Frist, mit einem Kaufvertrag vor dem Beginn, mit dem Antrag am Tag der Verständigung, mit einem verspäteten und einem offenen Antrag auf Zwangsverwaltung ohne Zwangsverwalter und mit den Listen aus `uebergaben335` dazu; die Beispieldaten heißen jetzt `beispielUebernahme335` (vom Werkzeug nicht mutiert, vorher drei Mutanten an einem nicht gelesenen Tag). Zweiter voller Lauf: 134 Mutanten, 94 gültig, 84 getötet, 10 überlebt, 40 ungültig. Gleichwertige Überlebende:
+`tools/mutiere.py` mit `-j 2`, voller Lauf nach dem Review: 139 Mutanten, 97 gültig, 89 getötet, 8 überlebt, 42 ungültig. Gleichwertige Überlebende:
 * `≤` statt `<` in `uebernahme335`, `ausloeser335` (zweimal) und `beginn335`: bei gleicher Tageszahl derselbe Tag.
-* Tausch der Argumente von `Wertung.und` in `verstaendigungNach335` und `uebergabe335` (zweimal): symmetrisch.
+* Tausch der Argumente von `Wertung.und` in `verstaendigungNach335` und `uebergabe335`: symmetrisch.
 * `verkaufsfristEnde335` statt `antragsfristEnde335` in `fristgerecht335` und `uebergabe335`: dieselbe Rechnung (`antragsfrist335_wie_verkaufsfrist`).
-* `uebergaben335`: Verneinung des Zwangsverwalters im Aufruf für die freie Verfügung, die ihn nicht liest.
 
 Ohne gültigen Mutanten des Werkzeugs: `einleitung335`, `wirkung335`, `vorrang335`, `rang335`. Handmutanten (Kopien unter `~/scratch/eo/tmp-A18/hm`): `einleitung335` ohne Anmerkung, `wirkung335` ohne `liegenschaft335`, `vorrang335` mit dem Baurecht, `rang335` mit dem eigenen Rang: alle vier getötet.
 
@@ -348,9 +349,9 @@ inductive Uebergabe335 where
   deriving DecidableEq, Repr
 
 /-- **§ 335 Abs 3 Satz 2 und Abs 4:** Hat der Verwalter an einem Tag die Liegenschaft so zu übergeben oder zu überlassen? Nach der Verständigung (keine: ‚nicht geregelt‘):
-    * Fristgerechter Antrag (`fristgerecht335`) und ein Zwangsverwalter bestellt (Tatsache): dem Zwangsverwalter `besteht`.
+    * Ein Zwangsverwalter bestellt (Tatsache) und fristgerechter Antrag (`fristgerecht335`): dem Zwangsverwalter besteht. Ist er ohne fristgerechten Antrag des Gläubigers bestellt (oder das offen), treffen Abs 3 Satz 2 (‚im Fall der Bestellung eines Zwangsverwalters diesem‘) und Abs 4 (dem Verpflichteten zur freien Verfügung) zusammen; welcher Satz vorgeht, sagt der Text nicht: beide offen, nie besteht die freie Verfügung.
     * Fristgerechter Antrag auf Zwangsversteigerung: ‚sonst dem Verpflichteten‘ `besteht`. Bei einem Antrag auf Zwangsverwaltung, solange kein Zwangsverwalter bestellt ist, sagt der Text nicht, ob ‚sonst‘ auch diesen Fall meint: `offen`.
-    * Frist abgelaufen (nach `antragsfristEnde335`; im offenen Rahmen `offen`) ohne fristgerechten Antrag: zur freien Verfügung `besteht` (Abs 4).
+    * Frist abgelaufen (nach `antragsfristEnde335`; im offenen Rahmen offen) ohne fristgerechten Antrag und ohne Zwangsverwalter: zur freien Verfügung besteht (Abs 4).
     Sonst sagen die Sätze nichts.
     * @key p335/abs3/satz2
     * @key p335/abs4 -/
@@ -362,7 +363,9 @@ def uebergabe335 (k : Fristkalender) (verstaendigung : Option KalenderTag) (antr
     let fg := fristgerecht335 k verstaendigung antrag
     let art : Option Antrag335 := antrag.map Prod.fst
     match u with
-    | .anZwangsverwalter => folgeWenn (Wertung.und fg (Wertung.ofBool zwangsverwalterBestellt))
+    | .anZwangsverwalter =>
+      if !zwangsverwalterBestellt then .nichtGeregelt
+      else if fg = .ja then .besteht else .offen
     | .anVerpflichteten =>
       if zwangsverwalterBestellt then .nichtGeregelt
       else if art = some .zwangsversteigerung then folgeWenn fg
@@ -370,7 +373,8 @@ def uebergabe335 (k : Fristkalender) (verstaendigung : Option KalenderTag) (antr
       else .nichtGeregelt
     | .freieVerfuegung =>
       let abgelaufen := Wertung.nicht ((antragsfristEnde335 k v).rechtzeitig tag.val.toTag)
-      folgeWenn (Wertung.und abgelaufen (Wertung.nicht fg))
+      let frei := folgeWenn (Wertung.und abgelaufen (Wertung.nicht fg))
+      if zwangsverwalterBestellt && frei = .besteht then .offen else frei
 
 /-- **§ 335 Abs 3 Satz 3 (Rang):** In welchem Rang erfolgt die Anmerkung nach § 98 Abs 1 oder § 137 Abs 1 (im Zeitpunkt ihres Einlangens)? Gibt es eine Anmerkung nach Abs 1 (ihr Rang, keine: `none`), in deren Rang; sonst in ihrem eigenen.
     * @key p335/abs3/satz3 -/
@@ -511,7 +515,7 @@ def uebergaben335 (k : Fristkalender) (v : Option KalenderTag) (a : Option (Antr
     List Ausgang :=
   [uebergabe335 k v a z tag .anZwangsverwalter, uebergabe335 k v a z tag .anVerpflichteten, uebergabe335 k v a z tag .freieVerfuegung]
 
-/-- **§ 335 Abs 3 Satz 2 und Abs 4 (die Folgen lesen die Frist):** Verständigung am 5. 9. 2026. Ohne Antrag: am 7. 12. `offen`, ab 8. 12. dem Verpflichteten zur freien Verfügung zu überlassen. Antrag auf Zwangsverwaltung am 1. 10. und Zwangsverwalter bestellt: ihm zu übergeben, nicht dem Verpflichteten, nicht frei; noch nicht bestellt: an den Verpflichteten `offen`. Antrag auf Zwangsversteigerung: dem Verpflichteten zu übergeben (nicht frei). Antrag erst am 8. 12.: wie ohne Antrag (auch auf Zwangsverwaltung ohne Zwangsverwalter: nicht an den Verpflichteten), im offenen Rahmen am 7. 12. `offen`. -/
+/-- **§ 335 Abs 3 Satz 2 und Abs 4 (die Folgen lesen die Frist):** Verständigung am 5. 9. 2026. Ohne Antrag: am 7. 12. offen, ab 8. 12. dem Verpflichteten zur freien Verfügung zu überlassen. Antrag auf Zwangsverwaltung am 1. 10. und Zwangsverwalter bestellt: ihm zu übergeben, nicht dem Verpflichteten, nicht frei; noch nicht bestellt: an den Verpflichteten offen. Antrag auf Zwangsversteigerung: dem Verpflichteten zu übergeben (nicht frei). Antrag erst am 8. 12.: wie ohne Antrag (auch auf Zwangsverwaltung ohne Zwangsverwalter: nicht an den Verpflichteten); ist trotzdem ein Zwangsverwalter bestellt, sind die Übergabe an ihn und die freie Verfügung offen; im offenen Rahmen am 7. 12. offen. -/
 theorem uebergabe335_beispiele :
     uebergabe335 argKalender (some (kt 2026 9 5)) none false (kt 2026 12 7) .freieVerfuegung = .offen ∧
     uebergabe335 argKalender (some (kt 2026 9 5)) none false (kt 2026 12 8) .freieVerfuegung = .besteht ∧
@@ -533,7 +537,12 @@ theorem uebergabe335_beispiele :
     uebergabe335 argKalender (some (kt 2026 9 5)) (some (.zwangsversteigerung, kt 2026 12 7)) false (kt 2026 12 8) .anVerpflichteten =
       .offen ∧
     uebergabe335 argKalender (some (kt 2026 9 5)) (some (.zwangsverwaltung, kt 2026 12 8)) true (kt 2026 12 9) .freieVerfuegung =
+      .offen ∧
+    uebergabe335 argKalender (some (kt 2026 9 5)) (some (.zwangsverwaltung, kt 2026 12 8)) true (kt 2026 12 9) .anZwangsverwalter =
+      .offen ∧
+    uebergabe335 argKalender (some (kt 2026 9 5)) (some (.zwangsverwaltung, kt 2026 12 8)) false (kt 2026 12 9) .freieVerfuegung =
       .besteht ∧
+    uebergaben335 argKalender (some (kt 2026 9 5)) none true (kt 2026 12 4) = [.offen, .nichtGeregelt, .nichtGeregelt] ∧
     uebergabe335 argKalender (some (kt 2026 9 5)) (some (.sonstiger, kt 2026 10 1)) false (kt 2026 12 8) .anVerpflichteten =
       .nichtGeregelt ∧
     uebergabe335 argKalender (some (kt 2026 9 5)) (some (.zwangsverwaltung, kt 2026 12 8)) false (kt 2026 12 9) .anVerpflichteten =
@@ -553,6 +562,16 @@ theorem uebergabe335_nie_zwei :
         some (.zwangsverwaltung, kt 2026 12 7), some (.zwangsversteigerung, kt 2026 12 7), some (.zwangsverwaltung, kt 2026 12 8)],
       ∀ z ∈ [true, false], ∀ t ∈ [kt 2026 12 4, kt 2026 12 7, kt 2026 12 8],
         ((uebergaben335 argKalender (some (kt 2026 9 5)) a z t).filter (· == .besteht)).length ≤ 1 := by decide +kernel
+
+/-- **§ 335 Abs 3 Satz 2 und Abs 4 (für alle Eingaben):** Ist ein Zwangsverwalter bestellt, steht nie fest, dass die Liegenschaft dem Verpflichteten zu übergeben oder zur freien Verfügung zu überlassen ist. -/
+theorem uebergabe335_zwangsverwalter (k : Fristkalender) (v : Option KalenderTag) (a : Option (Antrag335 × KalenderTag)) (t : KalenderTag) :
+    uebergabe335 k v a true t .freieVerfuegung ≠ .besteht ∧ uebergabe335 k v a true t .anVerpflichteten = .nichtGeregelt := by
+  cases v with
+  | none => simp [uebergabe335]
+  | some v =>
+    refine ⟨?_, by simp [uebergabe335]⟩
+    simp only [uebergabe335, Bool.true_and, decide_eq_true_eq]
+    split <;> simp_all
 
 /-- **§ 335 Abs 3 Satz 3 mit § 98 Abs 2:** Anmerkung nach Abs 1 im Zeitpunkt 5, Anmerkung der Zwangsverwaltung im Zeitpunkt 9; ein Erwerber, eingelangt im Zeitpunkt 7: im Rang der Anmerkung nach Abs 1 wirkt die Zwangsverwaltung gegen ihn, ohne Abs 3 Satz 3 nicht. Gleich mit § 138 für die Zwangsversteigerung. Beide Anmerkungen: Ersetzung. -/
 theorem rang335_beispiele :

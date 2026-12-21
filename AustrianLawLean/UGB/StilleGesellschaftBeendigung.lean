@@ -81,7 +81,7 @@ Nicht abgefragt: VwGH und VfGH. 0 Treffer heißt nur: Unter der Norm ist im RIS 
 
 * § 184 Abs 1 Satz 1 (Verweis auf §§ 132, 134 und § 339 EO): Die Kündigungsfristen und -termine der OG regeln §§ 132 und 134 (Kündigung der Gesellschaft); sie stehen im Paket zur offenen Gesellschaft und sind hier nicht wiederholt.
 * § 185 Abs 2 Satz 2 (sinngemäße Anwendung des § 136, Fürsorgepflicht beim Tod oder Konkurs eines Gesellschafters): Verweis auf § 136, der in diesem Repository nicht modelliert ist; die Rechtsfolge steht dort.
-* § 184 Abs 1 Satz 1, Kündigung nach § 339 Abs 1 EO: nicht modelliert; die Kündigung durch einen Gesellschafter rechnet `kuendigungStilleGesellschaft` (§§ 132, 134).
+* § 184 Abs 1 Satz 1, Kündigung nach § 339 Abs 1 EO: hier nicht gerechnet; die Kündigung durch den Verwalter in der Exekution auf Vermögensrechte rechnet `EO.Gesellschaftsanteil339.verwalter339`. Die Kündigung durch einen Gesellschafter rechnet `kuendigungStilleGesellschaft` (§§ 132, 134).
 * § 188 Abs 3 (Vorschriften der Insolvenzordnung über die Geltendmachung der Anfechtung und deren Wirkung): Verweis auf die Insolvenzordnung.
 * Die Einantwortung an mehrere Erben und das Entstehen mehrerer Gesellschaften (RS0131532).
 * Wie der Inhaber das „Guthaben“ des stillen Gesellschafters berechnet (§ 186 Abs 1): Das Gesetz nennt keine Rechnung; das Modell prüft nur die Art der Leistung.
@@ -116,7 +116,7 @@ def fristloseKuendigungNachSatz2 (wichtigerGrund : Wertung) (_aufBestimmteZeit :
 
 /-- Abs 1 Satz 1: Auf die Kündigung der stillen Gesellschaft durch einen Gesellschafter finden §§ 132 und 134 entsprechende Anwendung: Ist sie für unbestimmte Zeit eingegangen
     (oder nach § 134 gleichgestellt), kann die Kündigung nur für den Schluss eines Geschäftsjahrs erfolgen und muss mindestens sechs Monate davor stattfinden (`OGAufloesung.kuendigungZulaessig`).
-    Die Kündigung nach § 339 Abs 1 EO ist nicht modelliert.
+    Die Kündigung nach § 339 Abs 1 EO rechnet nicht diese Definition, sondern `EO.Gesellschaftsanteil339.verwalter339`.
     @key 10001702/p184/abs1/satz1 -/
 def kuendigungStilleGesellschaft (d : OGAufloesung.Dauer) (istSchlussEinesGeschaeftsjahrs : Bool) (kuendigung schluss : Datum) : Wertung :=
   OGAufloesung.kuendigungZulaessig d istSchlussEinesGeschaeftsjahrs kuendigung schluss

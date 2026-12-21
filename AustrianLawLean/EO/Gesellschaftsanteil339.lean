@@ -1,6 +1,7 @@
 import AustrianLawLean.EO.Vermoegensrecht326
 import AustrianLawLean.EO.Bewilligung7
 import AustrianLawLean.UGB.OGAufloesung
+import AustrianLawLean.ZPO.Aufkuendigung560
 import AustrianLawLean.GmbHG.Geschaeftsanteile75
 
 /-!
@@ -10,7 +11,7 @@ Wann der Verwalter eine Gesellschaft oder die Mitgliedschaft in einer Genossensc
 
 Fassung: RIS, geltende Fassung vom 21. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 339 (`NOR40233859`), § 340 (`NOR40233860`).
 
-Zitierte Normen außerhalb der Fassung: EO § 7 (`NOR40233494`, in `Bewilligung7`, über `Bewilligung7.rahmen7` als Fristbaustein), § 330 Abs 4 Z 4 (`NOR40233850`) und § 331 Abs 1 und Abs 2 Z 5 (`NOR40233851`, beide in `Vermoegensrecht326`, über `Vermoegensrecht326.Verwertungsart331`, `Vermoegensrecht326.genehmigung331` und `Vermoegensrecht326.bestellpflicht330`); UGB (Gesetzesnummer 10001702) § 132 Abs 1 und § 134 (`NOR40069848`, `NOR40069850`, in `UGB.OGAufloesung`, über `UGB.OGAufloesung.kuendigungRechtzeitig`, `UGB.OGAufloesung.spaetesterKuendigungstag` und `UGB.OGAufloesung.kuendigungZulaessig`); GmbHG (Gesetzesnummer 10001720) § 76 Abs 2 Satz 3 (`NOR40233217`, in `GmbHG.Geschaeftsanteile75`, über `GmbHG.Geschaeftsanteile75.vertraglicheVoraussetzungen76`); nur zitiert, ohne eigene Rechnung: § 141 Abs 2 UGB (`NOR40233272`, Ausscheiden mit dem Ende des Geschäftsjahrs, in `UGB.AuseinandersetzungAusscheidendenGesellschafter`), § 184 Abs 1 UGB (Verweis der stillen Gesellschaft auf § 339 Abs 1), § 62 Abs 2 AktG (im Normtext des § 340 Abs 1 Satz 1), § 126 Abs 2 ZPO über § 78 EO (im offenen Rahmen von `Bewilligung7.rahmen7`).
+Zitierte Normen außerhalb der Fassung: EO § 7 (`NOR40233494`, in `Bewilligung7`, über `Bewilligung7.rahmen7` als Fristbaustein), § 330 Abs 4 Z 4 (`NOR40233850`) und § 331 Abs 1 und Abs 2 Z 5 (`NOR40233851`, beide in `Vermoegensrecht326`, über `Vermoegensrecht326.Verwertungsart331`, `Vermoegensrecht326.genehmigung331` und `Vermoegensrecht326.bestellpflicht330`); UGB (Gesetzesnummer 10001702) § 132 Abs 1 und § 134 (`NOR40069848`, `NOR40069850`, in `UGB.OGAufloesung`, über `UGB.OGAufloesung.kuendigungRechtzeitig`, `UGB.OGAufloesung.spaetesterKuendigungstag` und `UGB.OGAufloesung.kuendigungZulaessig`); GmbHG (Gesetzesnummer 10001720) § 76 Abs 2 Satz 3 (`NOR40233217`, in `GmbHG.Geschaeftsanteile75`, über `GmbHG.Geschaeftsanteile75.vertraglicheVoraussetzungen76`); ZPO § 560 (`NOR12020706`, in `ZPO.Aufkuendigung560`, über `ZPO.Aufkuendigung560.monateVorTermin560` als Baustein der Rückrechnung); nur zitiert, ohne eigene Rechnung: § 141 Abs 2 UGB (`NOR40233272`, Ausscheiden mit dem Ende des Geschäftsjahrs, in `UGB.AuseinandersetzungAusscheidendenGesellschafter`), § 184 Abs 1 UGB (Verweis der stillen Gesellschaft auf § 339 Abs 1), § 62 Abs 2 AktG (im Normtext des § 340 Abs 1 Satz 1), § 126 Abs 2 ZPO über § 78 EO (im offenen Rahmen von `Bewilligung7.rahmen7`).
 
 Zitate:
 * **§ 339 EO:**
@@ -49,7 +50,8 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung: Zu § 339 gibt es keinen Tr
 
 * **‚so kann der betreibende Gläubiger nach Abs. 1 oder Abs. 2 nur kündigen, wenn‘ (§ 339 Abs 3):** Ob Abs 3 dem Gläubiger die Befugnis der Abs 1 und 2 überträgt oder nur eine notwendige Bedingung setzt, sagt der Text nicht: `Lesart339`, `glaeubiger339` gibt offen, wo die Lesarten abweichen (`glaeubiger339_beispiele`). Ohne Vollzugsversuch ist die Kündigung durch den Gläubiger in beiden Lesarten ausgeschlossen (`glaeubiger339_ohne_versuch`).
 * **‚Ist kein Verwalter bestellt‘ (§ 339 Abs 3) und § 330 Abs 4 Z 4:** Für die Kündigung eines Gesellschaftsverhältnisses ist jedenfalls ein Verwalter zu bestellen (`glaeubiger339_bestellpflicht`); Abs 3 bleibt nur für den Fall, dass trotzdem keiner bestellt ist.
-* **‚innerhalb der letzten sechs Monate‘ (§ 339 Abs 3):** Gezählt von der Kündigung zurück; am Tag, der nach seiner Zahl dem Tag des Versuchs entspricht, offen (Zählweise mit oder ohne den Tag des Versuchs, `versuchInnerhalb339`).
+* **‚innerhalb der letzten sechs Monate‘ (§ 339 Abs 3):** Von der Kündigung zurückgerechnet (`beginn339`); am Tag des Beginns selbst offen (ob er mitzählt), ebenso zwischen dem Tag gleicher Zahl und dem Monatsletzten, wenn am letzten Tag eines kürzeren Monats gekündigt wird (`versuchInnerhalb339_monatsende`).
+* **‚der zustimmungsberechtigten Gesellschaft oder dem … zustimmungsberechtigten Gesellschafter‘ (§ 340 Abs 1 Satz 2):** Sind beide zustimmungsberechtigt und einigt sich nur einer, sagt das ‚oder‘ nicht, ob das genügt: `einigung340` gibt offen (`schaetzung340_beispiele`). Satz 1 (‚sowie‘) verlangt die Bekanntgabe an beide (`bekanntgabe340_beispiele`).
 * **‚sechs Monate vor dem Ende des Geschäftsjahrs‘ (§ 339 Abs 1 und 2):** Dieselbe zurückgerechnete Frist wie in § 132 Abs 1 UGB (`rechtzeitig339`, `termin339_monatsende`), fällt der späteste Tag auf einen Feiertag, offen (`verwalter339_feiertag`); ‚ohne Rücksicht darauf, ob sie für bestimmte Zeit eingegangen ist‘ geht über § 132 Abs 1 UGB hinaus (`verwalter339_bestimmteZeit`).
 * **‚innerhalb von zwei Monaten nach Benachrichtigung‘ (§ 340 Abs 1 Satz 3) und ‚binnen zwei Monaten‘ (§ 340 Abs 3 Satz 2):** Monatsfrist mit offenem Rahmen bei einem Ende an einem freien Tag (`ende340`); den Beginn der zwei Monate in Abs 3 Satz 2 nennt der Text nicht, das Modell nimmt die Verständigung nach Satz 1 (Annahme).
 * **‚Verkauf‘ (§ 340 Abs 3 Satz 1):** Ob auch die öffentliche Versteigerung erfasst ist, sagt der Text nicht: `Lesart340`, bei Versteigerung offen (`verstaendigung340_beispiele`).
@@ -70,7 +72,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung: Zu § 339 gibt es keinen Tr
 
 ## Mutationstest
 
-`tools/mutiere.py` mit `-j 1`. Erster Lauf: 105 Mutanten, 95 gültig, 87 getötet, 8 überlebt, 10 ungültig. Gegen die Überlebenden: Beispiele für einen Vollzugsversuch am Tag der Kündigung, eine Übernahme am Tag der Benachrichtigung, Erklärung und Zahlung am Tag der Verständigung und je eine Lesart des § 340 Abs 3 Satz 1; zwei Prüfungen in `uebernommen340` und `zustimmung340`, die das Ergebnis nie änderten (Übernahme nach dem Tag der Frage, Tag vor der Benachrichtigung), sind entfallen. Endstand: 100 Mutanten, 90 gültig, 88 getötet, 2 überlebt, 10 ungültig. Die zwei Überlebenden sind vertauschte Argumente von `Zustaendigkeit5b.beide5b` (`verstaendigung340`) und `Wertung.und` (`aufgriff340`): symmetrisch.
+`tools/mutiere.py` mit `-j 2`, voller Lauf nach dem Review: 108 Mutanten, 97 gültig, 95 getötet, 2 überlebt, 11 ungültig. Die zwei Überlebenden sind vertauschte Argumente von `Zustaendigkeit5b.beide5b` (`verstaendigung340`) und `Wertung.und` (`aufgriff340`): symmetrisch.
 
 `termin339` hat keinen gültigen Werkzeug-Mutanten; ein Handmutant (ein Tag früher, Kopie unter `~/scratch/eo/tmp-B18/`) bricht `termin339_monatsende`. `glaeubiger339_bestellpflicht` prüft nur Definitionen aus `Vermoegensrecht326` (Teil A) und wird hier nicht mutiert.
 
@@ -95,6 +97,7 @@ open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
 open AustrianLawLean.EO.Zustaendigkeit5b (beide5b)
 open AustrianLawLean.EO.Vermoegensrecht326 (Verwertungsart331 Gegenstand331 genehmigung331 bestellpflicht330)
 open AustrianLawLean.UGB.OGAufloesung (Dauer)
+open AustrianLawLean.ZPO.Aufkuendigung560 (monateVorTermin560)
 
 /-! ## Kündigung der Gesellschaft (§ 339) -/
 
@@ -131,17 +134,21 @@ def verwalter339 (bestellt : Bool) (e : Erfasst339) (gjEnde kuendigung : Kalende
   if bestellt && e ≠ .anderes then mitGenehmigung339 genehmigt (folgeWenn (rechtzeitig339 kuendigung gjEnde))
   else .nichtGeregelt
 
-/-- **§ 339 Abs 3 (‚innerhalb der letzten sechs Monate‘):** Liegt der ergebnislose Vollzugsversuch bei einer Exekution auf bewegliche Sachen des Gesellschafters (Tag; `none`: keiner) innerhalb der letzten sechs Monate vor der Kündigung? Nach der Kündigung `nein`; sonst `ja`, solange die Kündigung vor dem Tag liegt, der sechs Monate nach dem Versuch nach seiner Zahl entspricht (`Datum.plusMonate`), an diesem Tag `offen` (Zählweise mit oder ohne den Tag des Versuchs), danach `nein`. Ein Zeitablauf, keine Verschiebung an freien Tagen.
+/-- **§ 339 Abs 3 (Beginn der ‚letzten sechs Monate‘):** Der Tag sechs Monate vor der Kündigung, von ihr zurückgerechnet über `ZPO.Aufkuendigung560.monateVorTermin560`: der Tag gleicher Zahl, fehlt er, der letzte Tag des Monats. Liegt die Kündigung am letzten Tag eines kürzeren Monats, kann auch der letzte Tag des Zielmonats gemeint sein; der Text sagt es nicht, dann offen zwischen beiden (`Ende.aus`). Ein Zeitraum, keine Verschiebung an freien Tagen.
+    * @key p339/abs3 -/
+def beginn339 (kuendigung : KalenderTag) : Ende :=
+  Ende.aus (monateVorTermin560 .zahlgleich kuendigung.val 6).toTag (monateVorTermin560 .monatsende kuendigung.val 6).toTag
+
+/-- **§ 339 Abs 3 (‚innerhalb der letzten sechs Monate‘):** Liegt der ergebnislose Vollzugsversuch bei einer Exekution auf bewegliche Sachen des Gesellschafters (Tag; none: keiner) innerhalb der letzten sechs Monate vor der Kündigung? Nach der Kündigung oder vor dem Beginn (`beginn339`) nein; am Tag des Beginns selbst (ob er mitzählt) und in dessen offenem Rahmen offen; danach bis zum Tag der Kündigung ja.
     * @key p339/abs3 -/
 def versuchInnerhalb339 (versuch : Option KalenderTag) (kuendigung : KalenderTag) : Wertung :=
   match versuch with
   | none => .nein
   | some v =>
-    let grenze := (v.val.plusMonate 6).toTag
     if kuendigung.val.toTag < v.val.toTag then .nein
-    else if kuendigung.val.toTag < grenze then .ja
-    else if kuendigung.val.toTag = grenze then .offen
-    else .nein
+    else if v.val.toTag < (beginn339 kuendigung).frueh then .nein
+    else if v.val.toTag ≤ (beginn339 kuendigung).spaet then .offen
+    else .ja
 
 /-- Was § 339 Abs 3 dem betreibenden Gläubiger gibt (Wortlautfrage, keine Voreinstellung). -/
 inductive Lesart339 where
@@ -170,18 +177,18 @@ def glaeubiger339 (bestellt : Bool) (e : Erfasst339) (versuch : Option KalenderT
 
 /-! ## Vinkulierte Gesellschaftsanteile (§ 340) -/
 
-/-- Wessen Zustimmung die Übertragung des Anteils bedarf (§ 340 Abs 1 Satz 1, § 76 Abs 2 GmbHG, § 62 Abs 2 AktG). -/
-inductive Zustimmender340 where
-  /-- Die Gesellschaft. -/
-  | gesellschaft
-  /-- Ein nach dem Gesellschaftsvertrag zustimmungsberechtigter Gesellschafter. -/
-  | gesellschafter
+/-- Wessen Zustimmung die Übertragung des Anteils bedarf (§ 340 Abs 1 Satz 1, § 76 Abs 2 GmbHG, § 62 Abs 2 AktG; Tatsachen). Beide können nebeneinander zustimmungsberechtigt sein; keiner von beiden: frei übertragbar. -/
+structure Zustimmende340 where
+  /-- Die Gesellschaft ist zustimmungsberechtigt. -/
+  gesellschaft : Bool
+  /-- Ein Gesellschafter ist nach dem Gesellschaftsvertrag zustimmungsberechtigt. -/
+  gesellschafter : Bool
   deriving DecidableEq, Repr
 
-/-- **§ 340 Abs 1 Satz 1 (Anwendungsbereich):** Ist der Anteil an einer Kapitalgesellschaft (Tatsache) ‚nur mit Zustimmung der Gesellschaft oder eines Gesellschafters übertragbar‘ (wessen Zustimmung; `none`: frei übertragbar)?
+/-- **§ 340 Abs 1 Satz 1 (Anwendungsbereich):** Ist der Anteil an einer Kapitalgesellschaft (Tatsache) ‚nur mit Zustimmung der Gesellschaft oder eines Gesellschafters übertragbar‘ (mindestens einer von beiden zustimmungsberechtigt)?
     * @key p340/abs1/satz1 -/
-def anwendbar340 (kapitalgesellschaft : Bool) (z : Option Zustimmender340) : Bool :=
-  kapitalgesellschaft && z.isSome
+def anwendbar340 (kapitalgesellschaft : Bool) (z : Zustimmende340) : Bool :=
+  kapitalgesellschaft && (z.gesellschaft || z.gesellschafter)
 
 /-- Wem der Schätzwert bekannt zu geben ist (§ 340 Abs 1 Satz 1). -/
 inductive Person340 where
@@ -199,10 +206,10 @@ inductive Person340 where
   | anderer
   deriving DecidableEq, Repr
 
-/-- **§ 340 Abs 1 Satz 1 und Abs 2 Satz 1:** Ist der Person der Schätzwert unter Verständigung von der Pfändung bekannt zu geben (Pflicht)? Im Anwendungsbereich (`anwendbar340`) dem Verpflichteten, dem betreibenden Gläubiger, jedem Gläubiger, der ‚bis dahin‘ die Pfändung erwirkt hat, und der Gesellschaft oder dem Gesellschafter, wenn gerade ihre Zustimmung nötig ist: `besteht`. Soll der Anteil durch Zwangsverwaltung verwertet werden (Art der Verwertung, `Vermoegensrecht326.Verwertungsart331`), ‚bedarf es nicht‘ der Bekanntgabe: `ausgeschlossen` (Abs 2 Satz 1). Sonst sagt Satz 1 nichts.
+/-- **§ 340 Abs 1 Satz 1 und Abs 2 Satz 1:** Ist der Person der Schätzwert unter Verständigung von der Pfändung bekannt zu geben (Pflicht)? Im Anwendungsbereich (`anwendbar340`) dem Verpflichteten, dem betreibenden Gläubiger, jedem Gläubiger, der ‚bis dahin‘ die Pfändung erwirkt hat, und der zustimmungsberechtigten Gesellschaft ‚sowie‘ dem zustimmungsberechtigten Gesellschafter, sind es beide, beiden: besteht. Soll der Anteil durch Zwangsverwaltung verwertet werden (Art der Verwertung, `Vermoegensrecht326.Verwertungsart331`), ‚bedarf es nicht‘ der Bekanntgabe: ausgeschlossen (Abs 2 Satz 1). Sonst sagt Satz 1 nichts.
     * @key p340/abs1/satz1
     * @key p340/abs2/satz1 -/
-def bekanntgabe340 (kapitalgesellschaft : Bool) (z : Option Zustimmender340) (a : Verwertungsart331) : Person340 → Ausgang
+def bekanntgabe340 (kapitalgesellschaft : Bool) (z : Zustimmende340) (a : Verwertungsart331) : Person340 → Ausgang
   | p =>
     if !anwendbar340 kapitalgesellschaft z then .nichtGeregelt
     else if a = .zwangsverwaltung then .ausgeschlossen
@@ -210,14 +217,26 @@ def bekanntgabe340 (kapitalgesellschaft : Bool) (z : Option Zustimmender340) (a 
       | .verpflichteter => .besteht
       | .betreibenderGlaeubiger => .besteht
       | .pfandglaeubiger b => if b then .besteht else .nichtGeregelt
-      | .gesellschaft => if z = some .gesellschaft then .besteht else .nichtGeregelt
-      | .gesellschafter => if z = some .gesellschafter then .besteht else .nichtGeregelt
+      | .gesellschaft => if z.gesellschaft then .besteht else .nichtGeregelt
+      | .gesellschafter => if z.gesellschafter then .besteht else .nichtGeregelt
       | .anderer => .nichtGeregelt
 
-/-- **§ 340 Abs 1 Satz 2:** Kann die Schätzung unterbleiben (Befugnis)? Im Anwendungsbereich, wenn der Anteil einen Börsenpreis hat (Tatsache) oder sich der betreibende Gläubiger, der Verpflichtete und der Zustimmungsberechtigte über den Übernahmspreis einigen (je eine Tatsache): `besteht`. Fehlt einer der drei bei der Einigung und gibt es keinen Börsenpreis, sagt Satz 2 nichts (kein ‚nur‘).
+/-- **§ 340 Abs 1 Satz 2 (Einigung der Zustimmungsberechtigten):** Haben sich ‚die zustimmungsberechtigte Gesellschaft oder der … zustimmungsberechtigte Gesellschafter‘ über den Übernahmspreis geeinigt (Beteiligung an der Einigung je eine Tatsache)? Es zählt nur, wer zustimmungsberechtigt ist. Sind es beide und hat sich nur einer geeinigt, sagt das ‚oder‘ nicht, ob das genügt: offen.
     * @key p340/abs1/satz2 -/
-def schaetzung340 (anwendbar boersenpreis glaeubiger verpflichteter zustimmungsberechtigter : Bool) : Ausgang :=
-  if anwendbar && (boersenpreis || (glaeubiger && verpflichteter && zustimmungsberechtigter)) then .besteht
+def einigung340 (z : Zustimmende340) (gesellschaftEinig gesellschafterEinig : Bool) : Wertung :=
+  match z.gesellschaft, z.gesellschafter with
+  | true, true => if gesellschaftEinig = gesellschafterEinig then Wertung.ofBool gesellschaftEinig else .offen
+  | true, false => Wertung.ofBool gesellschaftEinig
+  | false, true => Wertung.ofBool gesellschafterEinig
+  | false, false => .nein
+
+/-- **§ 340 Abs 1 Satz 2:** Kann die Schätzung unterbleiben (Befugnis)? Im Anwendungsbereich (`anwendbar340`), wenn der Anteil einen Börsenpreis hat (Tatsache) oder sich der betreibende Gläubiger, der Verpflichtete (je eine Tatsache) und die Zustimmungsberechtigten (`einigung340`) über den Übernahmspreis einigen: besteht. Fehlt einer bei der Einigung und gibt es keinen Börsenpreis, sagt Satz 2 nichts (kein ‚nur‘).
+    * @key p340/abs1/satz2 -/
+def schaetzung340 (kapitalgesellschaft : Bool) (z : Zustimmende340)
+    (boersenpreis glaeubiger verpflichteter gesellschaftEinig gesellschafterEinig : Bool) : Ausgang :=
+  if !anwendbar340 kapitalgesellschaft z then .nichtGeregelt
+  else if boersenpreis then .besteht
+  else if glaeubiger && verpflichteter then folgeWenn (einigung340 z gesellschaftEinig gesellschafterEinig)
   else .nichtGeregelt
 
 /-- **§ 340 Abs 1 Satz 3 (Ende der zwei Monate):** ‚innerhalb von zwei Monaten nach Benachrichtigung des Zustimmungsberechtigten‘: der Tag, der nach seiner Zahl dem Tag der Benachrichtigung entspricht (`Datum.plusMonate`, Klemmregel). Ob ein Ende an einem Samstag, Sonntag oder Feiertag nach § 126 Abs 2 ZPO über § 78 EO verschoben wird, sagt der Text nicht: offener Rahmen (`Bewilligung7.rahmen7`).
@@ -245,7 +264,7 @@ def uebernommen340 (k : Fristkalender) (benachrichtigung : KalenderTag) (u : Opt
       (ende340 k benachrichtigung).rechtzeitig x.tag.val.toTag
     else .nein
 
-/-- **§ 340 Abs 1 Satz 3:** Bedarf die Verwertung am Tag der Zustimmung? Im Anwendungsbereich und nach der Benachrichtigung des Zustimmungsberechtigten (Tag; `none`: nicht benachrichtigt): Sind die zwei Monate abgelaufen (der Tag liegt nach `ende340`) und wurde der Anteil nicht binnen der Frist übernommen (`uebernommen340`), ‚so bedarf es zur Verwertung nicht der Zustimmung‘: `ausgeschlossen` (die Zustimmung als Erfordernis). Sonst sagt Satz 3 nichts; am Randtag `offen`. Ein Schätzwert von null Cent ist unmöglich (`none`).
+/-- **§ 340 Abs 1 Satz 3:** Bedarf die Verwertung am Tag der Zustimmung? Im Anwendungsbereich und nach der Benachrichtigung des Zustimmungsberechtigten (Tag; none: nicht benachrichtigt): Sind die zwei Monate abgelaufen (der Tag liegt nach `ende340`) und wurde der Anteil nicht binnen der Frist übernommen (`uebernommen340`), ‚so bedarf es zur Verwertung nicht der Zustimmung‘: ausgeschlossen (die Zustimmung als Erfordernis). Sonst sagt Satz 3 nichts; am Randtag offen. Sind Gesellschaft und Gesellschafter nebeneinander zustimmungsberechtigt, beantwortet die Funktion die Frage für jeden Zustimmungsberechtigten mit seiner Benachrichtigung und seiner Zulassung des Käufers. Ein Schätzwert von null Cent ist unmöglich (none).
     * @key p340/abs1/satz3 -/
 def zustimmung340 (k : Fristkalender) (anwendbar : Bool) (benachrichtigung : Option KalenderTag) (u : Option Uebernahme340)
     (schaetzwert : Nat) (tag : KalenderTag) : Option Ausgang :=
@@ -361,32 +380,61 @@ theorem glaeubiger339_beispiele :
     glaeubiger339 true .auseinandersetzung (some (kt 2026 6 8)) (kt 2027 6 8) (kt 2026 12 7) true = .nichtGeregelt ∧
     glaeubiger339 false .anderes (some (kt 2026 6 8)) (kt 2027 6 8) (kt 2026 12 7) true = .nichtGeregelt := by decide +kernel
 
+/-- **§ 339 Abs 3 (Monatsende, von der Kündigung zurück):** Kündigung am 31. 8. 2026: Die sechs Monate beginnen am 28. 2. 2026; ein Versuch an diesem Tag ist offen, am 27. 2. zu früh, am 1. 3. innerhalb. Kündigung am 28. 2. 2027 (letzter Tag des Monats): Beginn am 28. 8. oder 31. 8. 2026; ein Versuch am 27. 8. ist zu früh, am 28. und 31. 8. offen, am 1. 9. innerhalb. Auch die Kündigung des Gläubigers liest den Zeitraum: am 31. 8. 2026 zum 28. 2. 2027 mit einem Versuch vom 27. 2. ausgeschlossen, vom 28. 2. offen, vom 1. 3. nach der Lesart der übertragenen Befugnis besteht. -/
+theorem versuchInnerhalb339_monatsende :
+    beginn339 (kt 2026 8 31) = .am (tagNr 2026 2 28) ∧
+    versuchInnerhalb339 (some (kt 2026 2 27)) (kt 2026 8 31) = .nein ∧
+    versuchInnerhalb339 (some (kt 2026 2 28)) (kt 2026 8 31) = .offen ∧
+    versuchInnerhalb339 (some (kt 2026 3 1)) (kt 2026 8 31) = .ja ∧
+    beginn339 (kt 2027 2 28) = .offen (tagNr 2026 8 28) (tagNr 2026 8 31) ∧
+    versuchInnerhalb339 (some (kt 2026 8 27)) (kt 2027 2 28) = .nein ∧
+    versuchInnerhalb339 (some (kt 2026 8 28)) (kt 2027 2 28) = .offen ∧
+    versuchInnerhalb339 (some (kt 2026 8 31)) (kt 2027 2 28) = .offen ∧
+    versuchInnerhalb339 (some (kt 2026 9 1)) (kt 2027 2 28) = .ja ∧
+    glaeubiger339 false .auseinandersetzung (some (kt 2026 2 27)) (kt 2027 2 28) (kt 2026 8 31) true = .ausgeschlossen ∧
+    glaeubigerNach339 .befugnisUebertragen false .auseinandersetzung (some (kt 2026 2 28)) (kt 2027 2 28) (kt 2026 8 31) true = .offen ∧
+    glaeubigerNach339 .befugnisUebertragen false .auseinandersetzung (some (kt 2026 3 1)) (kt 2027 2 28) (kt 2026 8 31) true = .besteht := by
+  decide +kernel
+
 /-- **§ 339 Abs 3 (für alle Eingaben):** Ohne ergebnislosen Vollzugsversuch kann der Gläubiger in keiner Lesart kündigen, wenn kein Verwalter bestellt ist. -/
 theorem glaeubiger339_ohne_versuch (l : Lesart339) (e : Erfasst339) (g k : KalenderTag) (gen : Bool) (he : e ≠ .anderes) :
     glaeubigerNach339 l false e none g k gen = .ausgeschlossen := by
   cases l <;> cases gen <;> simp [glaeubigerNach339, he, versuchInnerhalb339, mitGenehmigung339, genehmigung331,
     Vermoegensrecht326.genehmigungspflichtig331, notwendigeBedingung]
 
-/-- **§ 340 Abs 1 Satz 1 und Abs 2 Satz 1 (Beispiele, Rollen):** GmbH-Anteil mit Zustimmung der Gesellschaft, Verkauf geplant: Verpflichteter, betreibender Gläubiger, Pfandgläubiger bis dahin und die Gesellschaft erhalten den Schätzwert; ein später pfändender Gläubiger, ein Gesellschafter ohne Zustimmungsrecht und andere nicht. Bei Zwangsverwaltung keine Bekanntgabe; frei übertragbare Anteile oder keine Kapitalgesellschaft: nichts. -/
+/-- **§ 340 Abs 1 Satz 1 und Abs 2 Satz 1 (Beispiele, Rollen):** GmbH-Anteil mit Zustimmung der Gesellschaft, Verkauf geplant: Verpflichteter, betreibender Gläubiger, Pfandgläubiger bis dahin und die Gesellschaft erhalten den Schätzwert; ein später pfändender Gläubiger, ein Gesellschafter ohne Zustimmungsrecht und andere nicht. Sind Gesellschaft und Gesellschafter zustimmungsberechtigt, erhalten ihn beide. Bei Zwangsverwaltung keine Bekanntgabe; frei übertragbare Anteile oder keine Kapitalgesellschaft: nichts. -/
 theorem bekanntgabe340_beispiele :
-    bekanntgabe340 true (some .gesellschaft) .verkauf .verpflichteter = .besteht ∧
-    bekanntgabe340 true (some .gesellschaft) .verkauf .betreibenderGlaeubiger = .besteht ∧
-    bekanntgabe340 true (some .gesellschaft) .verkauf (.pfandglaeubiger true) = .besteht ∧
-    bekanntgabe340 true (some .gesellschaft) .verkauf (.pfandglaeubiger false) = .nichtGeregelt ∧
-    bekanntgabe340 true (some .gesellschaft) .verkauf .gesellschaft = .besteht ∧
-    bekanntgabe340 true (some .gesellschaft) .verkauf .gesellschafter = .nichtGeregelt ∧
-    bekanntgabe340 true (some .gesellschafter) .verkauf .gesellschafter = .besteht ∧
-    bekanntgabe340 true (some .gesellschafter) .verkauf .gesellschaft = .nichtGeregelt ∧
-    bekanntgabe340 true (some .gesellschaft) .verkauf .anderer = .nichtGeregelt ∧
-    bekanntgabe340 true (some .gesellschaft) .zwangsverwaltung .verpflichteter = .ausgeschlossen ∧
-    bekanntgabe340 true none .verkauf .verpflichteter = .nichtGeregelt ∧
-    bekanntgabe340 false (some .gesellschaft) .verkauf .verpflichteter = .nichtGeregelt := by decide
+    bekanntgabe340 true ⟨true, false⟩ .verkauf .verpflichteter = .besteht ∧
+    bekanntgabe340 true ⟨true, false⟩ .verkauf .betreibenderGlaeubiger = .besteht ∧
+    bekanntgabe340 true ⟨true, false⟩ .verkauf (.pfandglaeubiger true) = .besteht ∧
+    bekanntgabe340 true ⟨true, false⟩ .verkauf (.pfandglaeubiger false) = .nichtGeregelt ∧
+    bekanntgabe340 true ⟨true, false⟩ .verkauf .gesellschaft = .besteht ∧
+    bekanntgabe340 true ⟨true, false⟩ .verkauf .gesellschafter = .nichtGeregelt ∧
+    bekanntgabe340 true ⟨false, true⟩ .verkauf .gesellschafter = .besteht ∧
+    bekanntgabe340 true ⟨false, true⟩ .verkauf .gesellschaft = .nichtGeregelt ∧
+    bekanntgabe340 true ⟨true, true⟩ .verkauf .gesellschaft = .besteht ∧
+    bekanntgabe340 true ⟨true, true⟩ .verkauf .gesellschafter = .besteht ∧
+    bekanntgabe340 true ⟨true, false⟩ .verkauf .anderer = .nichtGeregelt ∧
+    bekanntgabe340 true ⟨true, false⟩ .zwangsverwaltung .verpflichteter = .ausgeschlossen ∧
+    bekanntgabe340 true ⟨false, false⟩ .verkauf .verpflichteter = .nichtGeregelt ∧
+    bekanntgabe340 false ⟨true, false⟩ .verkauf .verpflichteter = .nichtGeregelt := by decide
 
-/-- **§ 340 Abs 1 Satz 2 (Beispiele, Rollen):** Börsenpreis genügt; sonst entscheiden Gläubiger, Verpflichteter und Zustimmungsberechtigter je für sich: fehlt einer bei der Einigung, sagt Satz 2 nichts. -/
+/-- **§ 340 Abs 1 Satz 2 (Beispiele, Rollen):** Börsenpreis genügt; sonst entscheiden Gläubiger, Verpflichteter und Zustimmungsberechtigter je für sich: fehlt einer bei der Einigung, sagt Satz 2 nichts. Die Einigung eines nicht zustimmungsberechtigten Gesellschafters ersetzt die der Gesellschaft nicht und umgekehrt. Sind beide zustimmungsberechtigt, genügt die Einigung beider, die nur eines ist offen. Frei übertragbar oder keine Kapitalgesellschaft: nichts. -/
 theorem schaetzung340_beispiele :
-    schaetzung340 true true false false false = .besteht ∧ schaetzung340 true false true true true = .besteht ∧
-    schaetzung340 true false false true true = .nichtGeregelt ∧ schaetzung340 true false true false true = .nichtGeregelt ∧
-    schaetzung340 true false true true false = .nichtGeregelt ∧ schaetzung340 false true true true true = .nichtGeregelt := by decide
+    schaetzung340 true ⟨true, false⟩ true false false false false = .besteht ∧
+    schaetzung340 true ⟨true, false⟩ false true true true false = .besteht ∧
+    schaetzung340 true ⟨true, false⟩ false true true false true = .nichtGeregelt ∧
+    schaetzung340 true ⟨false, true⟩ false true true false true = .besteht ∧
+    schaetzung340 true ⟨false, true⟩ false true true true false = .nichtGeregelt ∧
+    schaetzung340 true ⟨true, true⟩ false true true true true = .besteht ∧
+    schaetzung340 true ⟨true, true⟩ false true true true false = .offen ∧
+    schaetzung340 true ⟨true, true⟩ false true true false true = .offen ∧
+    schaetzung340 true ⟨true, true⟩ false true true false false = .nichtGeregelt ∧
+    schaetzung340 true ⟨true, false⟩ false false true true true = .nichtGeregelt ∧
+    schaetzung340 true ⟨true, false⟩ false true false true true = .nichtGeregelt ∧
+    schaetzung340 true ⟨false, false⟩ true true true true true = .nichtGeregelt ∧
+    schaetzung340 false ⟨true, false⟩ true true true true true = .nichtGeregelt ∧
+    einigung340 ⟨false, false⟩ true true = .nein := by decide
 
 /-- **§ 340 Abs 1 Satz 3 (Feiertag, Rolle des Zustimmungsberechtigten):** Benachrichtigung am 8. 10. 2026, Schätzwert 1 000 000 Cent. Die zwei Monate enden am 8. 12. (Feiertag; offen bis 9. 12.). Ohne Übernahme ist die Zustimmung am 10. 12. entbehrlich, am 9. 12. offen, am 7. 12. sagt Satz 3 nichts. Übernimmt ein zugelassener Käufer am 1. 12. (oder schon am Tag der Benachrichtigung) zum Schätzwert, bleibt die Zustimmung nötig (nichts entfällt); ist der Käufer nicht zugelassen oder der Preis zu niedrig, entfällt sie. Ein Schätzwert von null ist unmöglich. -/
 theorem zustimmung340_feiertag :

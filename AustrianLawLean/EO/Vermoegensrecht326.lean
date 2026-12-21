@@ -144,6 +144,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 326 (9 Tr
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **‚solange ein Aufteilungsverfahren nicht eingeleitet wurde oder nicht … Einzelrechte begründet wurden‘ (§ 326 Abs 2 Z 1):** unpfändbar, bis eines von beiden geschehen ist, oder bis beides geschehen ist. `Lesart326`; `aufteilung326` gibt offen, wo die Lesarten abweichen (`unpfaendbar326_beispiele`). OGH RS0134902 spricht nebenbei für die erste Lesart (siehe Rechtsprechung).
+* **‚nicht (Z 1) …, oder (Z 2) …‘ (§ 330 Abs 2):** Einstellung, wenn eines von beiden fehlt, oder erst, wenn beides fehlt. `Lesart330`; `einstellung330` gibt offen, wo die Lesarten abweichen (`einstellung330_beispiele`).
 * **Miteigentumsanteile, die nicht durch Teilung verwertet werden sollen (§ 326 Abs 1 Satz 2):** als Liegenschaftsanteile von §§ 88 ff erfasst (`vermoegensrecht326`: ‚nein‘, **Folgerung** aus Satz 1).
 * **Wer die Drittschuldnererklärung aufträgt (§ 328 Abs 5 Satz 1):** wer nach Abs 2 das Zahlungsverbot zustellt (‚gleichzeitig mit dem Zahlungsverbot‘), oder wahlweise Gericht und Verwalter. `Lesart328`; `auftrag328` gibt offen, wo sie abweichen; nie dürfen beide zugleich (`auftrag328_nie_beide`).
 * **Pflicht des Gerichts nach § 301 Abs 1 Satz 1 neben dem ‚kann‘ (§ 328 Abs 5 Satz 1):** `verweis328` gibt für diesen Teil des Verweises offen.
@@ -160,26 +161,25 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 326 (9 Tr
 * **§ 328 Abs 5 und § 301 (`auftrag328_wie301`, `auftrag328_nie_beide`, `haftung328_feiertag`):** Der Auftrag folgt in der ersten Lesart § 301 Abs 1; Haftung und Kosten lesen die Frist von vier Wochen: Zustellung am 10. 11. 2026, rechnerisches Ende am Feiertag 8. 12., am 9. 12. offen, ab 10. 12. Haftung.
 * **§ 329 Abs 1 und § 308 Abs 1 (`befugnis329_wie308`):** Ist der Verwalter zur Geltendmachung befugt, so auch zum Empfang der Zahlung nach § 308.
 * **§ 329 und § 330 Abs 3 (`zustaendig330_nie_zwei`, `zustaendig330_genau_einer`, `zustaendig330_beispiele`):** Für alle Eingaben sind nie zwei zugleich zuständig; ohne Verwalter und ohne offene Sicht genau einer. Jede Rolle entscheidet in einem Beispiel, auch Verwalter bestellt und Antrag des Gläubigers zugleich.
-* **§ 326 Abs 2 Z 4 (`unternehmen326_grenzen`):** Mit vier Arbeitnehmern wird die Prägung vermutet (widerlegbar), mit fünf nicht.
+* **§ 326 Abs 2 Z 4 (`unternehmen326_grenzen`, `unternehmen326_feststellung`):** Ist nichts bewiesen, wird die Prägung mit vier Arbeitnehmern vermutet, mit fünf nicht; eine Feststellung in die eine oder andere Richtung geht der Vermutung für alle Eingaben vor.
+* **§ 328 Abs 4 Satz 2 und § 336 Abs 1 Satz 2 (`rangfolge328`):** Beide Sätze bestimmen den Rang mit denselben Worten und rechnen dieselbe Rangfolge (`Eigentumsvorbehalt336.vorrang336_wie328`).
 
 **Annahmen:**
 
 * Kodierung: Befugnis, Pflicht oder Zuständigkeit = ‚besteht‘; ‚unpfändbar‘, ‚unwirksam‘, ‚darf nur‘ nicht erfüllt = ‚ausgeschlossen‘; ‚auf Antrag‘ (§ 327 Abs 1, § 330 Abs 1 und 2) und ‚bedürfen der Genehmigung‘ als notwendige Bedingung; ‚insbesondere‘ = Beispiele einer offenen Liste; Schweigen = ‚nicht geregelt‘.
-* Tage als `KalenderTag`, Beträge in Cent. Antrag, Bestellung, Bewilligung, Zustellungen, Arbeitnehmerzahl, Art und Gegenstand der Verwertung sind Tatsachen; vermögenswert, unübertragbar, geprägt, erforderlich, Befriedigung und höherer Erlös (§ 330 Abs 2) sind Wertungen ohne Voreinstellung.
+* Tage als `KalenderTag`, Beträge in Cent. Antrag, Bestellung, Bewilligung, Zustellungen, Arbeitnehmerzahl, Art und Gegenstand der Verwertung sind Tatsachen; vermögenswert, unübertragbar, erforderlich, Befriedigung und höherer Erlös (§ 330 Abs 2) sind Wertungen ohne Voreinstellung; zur Prägung (§ 326 Abs 2 Z 4) nimmt das Modell den Stand der Feststellung (`Praegung326`).
 * Unmögliche Eingaben ergeben none (Haftung und Kosten vor der Zustellung des Auftrags).
 * Gesetzliche Feiertage nach dem Kalender (`Grundlagen.Fristende.anerkannterFeiertag`); das Ende der vier Wochen an einem freien Tag liegt im offenen Rahmen zwischen keiner Verschiebung und § 126 ZPO (wie `Drittschuldnererklaerung300a.erklaerungsfristEnde301`).
 
 ## Mutationstest
 
-`tools/mutiere.py` mit `-j 1`. Erster Lauf: 174 Mutanten, 162 gültig, 145 getötet, 17 überlebt, 12 ungültig. Gegen die Überlebenden kamen ein Fall mit zwei Gehältern beim selben Drittschuldner und der Sachleistung bei einem anderen in `zusammenrechnung326_beispiele` und die Zwangsverwaltung ohne Genehmigung in `genehmigung331_beispiele` dazu. Zweiter voller Lauf: 174 Mutanten, 162 gültig, 147 getötet, 15 überlebt, 12 ungültig. Gleichwertige Überlebende:
-* Tausch der Argumente von `Wertung.und`, `Wertung.oder` und `Zustaendigkeit5b.beide5b` (in `vermoegensrecht326`, `aufteilung326`, `uebertragbarkeitNach326`, `anordnung327`, `auftrag328`, `einstellung330`, `ermaechtigung330`, `zustaendig330`, `art331`): symmetrisch.
+`tools/mutiere.py` mit `-j 2`, voller Lauf nach dem Review: 197 Mutanten, 182 gültig, 165 getötet, 17 überlebt, 15 ungültig. Gleichwertige Überlebende:
+* Tausch der Argumente von `Wertung.und`, `Wertung.oder` und `Zustaendigkeit5b.beide5b` (in `vermoegensrecht326`, `aufteilung326`, `uebertragbarkeitNach326`, `anordnung327`, `auftrag328`, `einstellungNach330` (zweimal), `einstellung330`, `ermaechtigung330`, `zustaendig330`, `art331`): symmetrisch.
 * Verneinung einer Tatsache im Aufruf einer Lesart oder Sicht, die sie nicht liest (`auftrag328`: ermittelt in `Lesart328.wahlweise`; `ermaechtigung330`: Antrag im Wortlaut; `zustaendig330`: Antrag in `LesartVerweis329.umfang`).
 * `zustaendig330`: Verneinung des Antrags in `LesartVerweis329.ganz`; die andere Lesart gibt ‚nicht geregelt‘, beide zusammen also offen, gleich ob der Antrag gestellt ist.
 * `haftung328`, `kosten328`: `Teil328.verstaendigung` statt `Teil328.folgen`; `verweis328` gibt für beide ‚besteht‘.
 
-Nach der Ergänzung des Gegenstands Nachlauf (`-j 2`) nur über `vorbehalt341` und `art331`: 11 Mutanten, 10 gültig, 9 getötet, 1 überlebt (die genannte Vertauschung in `art331`), 1 ungültig.
-
-Ohne gültigen Mutanten des Werkzeugs: `uebertragbarkeit326`, `unternehmen326`, `gepfaendet328`, `verweis328`, `artNach331`. Handmutanten (Kopien unter `~/scratch/eo/tmp-A18/hm`): `uebertragbarkeit326` mit zweimal der Wortlautsicht, `unternehmen326` mit `folgeWenn` statt `ausschlussWenn`, `gepfaendet328` mit ‚nein‘ beim verbücherten Recht und mit offen ohne Dritten, `verweis328` mit ‚besteht‘ für die Auftragspflicht, `artNach331` mit ‚nicht geregelt‘ für die Rechtsprechung zur Überlassung an Zahlungs statt und mit ‚besteht‘ für sonstige Arten: alle sieben getötet.
+Ohne gültigen Mutanten des Werkzeugs: `uebertragbarkeit326`, `unternehmen326`, `gepfaendet328`, `verweis328`, `artNach331`. Handmutanten (Kopien unter `~/scratch/eo/tmp-A18/hm`): `uebertragbarkeit326` mit zweimal der Wortlautsicht, `unternehmen326` mit `folgeWenn` statt `ausschlussWenn`, `gepfaendet328` mit ‚nein‘ beim verbücherten Recht und mit offen ohne Dritten, `verweis328` mit ‚besteht‘ für die Auftragspflicht, `artNach331` mit ‚nicht geregelt‘ für die Rechtsprechung zur Überlassung an Zahlungs statt und mit ‚besteht‘ für sonstige Arten: alle sieben getötet. Bei `art331` ist der einzige gültige Mutant die genannte Vertauschung; ein Handmutant ohne die Prüfung von `vorbehalt341` bricht `art331_beispiele`.
 
 ## Nicht modelliert
 
@@ -361,20 +361,33 @@ def uebertragbarkeit326 (unuebertragbar ausuebungUebertragbar : Wertung) : Ausga
 def sachleistung326 (nachSV : Bool) : Ausgang :=
   if nachSV then .ausgeschlossen else .nichtGeregelt
 
-/-- **§ 326 Abs 2 Z 4 Satz 1 und 2 (Prägung):** Ist das Unternehmen derart durch die Person des Unternehmers geprägt, dass Verwaltung oder Verpachtung ohne seine Arbeitskraft nicht möglich ist? Satz 2 vermutet das bei einem Kleinunternehmen (Wertung), das vom Unternehmer allein oder mit höchstens vier Arbeitnehmern betrieben wird (Zahl der Arbeitnehmer, Tatsache). Eine Vermutung ist widerlegbar: greift sie, ist die Prägung `ja`, außer sie ist widerlegt (Wertung des Gegenbeweises); greift sie nicht, entscheidet die Wertung der Prägung. Ob die Vermutung greift, offen: beide Wege, gleich dann dieser Wert, sonst `offen`.
+/-- Was über die Prägung des Unternehmens durch die Person des Unternehmers feststeht (§ 326 Abs 2 Z 4). Eine einzige Eingabe: Der Gegenbeweis gegen die Vermutung des Satzes 2 ist nichts anderes als die Feststellung, dass das Unternehmen nicht geprägt ist; Prägung und Widerlegung können sich darum nicht widersprechen. -/
+inductive Praegung326 where
+  /-- Die Prägung steht fest. -/
+  | festgestellt
+  /-- Es steht fest, dass das Unternehmen nicht geprägt ist (eine Vermutung ist damit widerlegt). -/
+  | widerlegt
+  /-- Weder das eine noch das andere ist bewiesen. -/
+  | unbewiesen
+  /-- Die Wertung ist noch nicht getroffen. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- **§ 326 Abs 2 Z 4 Satz 1 und 2 (Prägung):** Ist das Unternehmen derart durch die Person des Unternehmers geprägt, dass Verwaltung oder Verpachtung ohne seine Arbeitskraft nicht möglich ist? Eine Feststellung (`Praegung326`) entscheidet in beide Richtungen, gleich ob vermutet wird. Ist nichts bewiesen, wird die Prägung nach Satz 2 bei einem Kleinunternehmen (Wertung) vermutet, das vom Unternehmer allein oder mit höchstens vier Arbeitnehmern betrieben wird (Zahl, Tatsache): ja; greift die Vermutung nicht oder ist das offen, bleibt es offen (wer dann den Nachteil trägt, sagt Z 4 nicht). Eine noch nicht getroffene Wertung bleibt offen.
     * @key p326/abs2/z4/satz1
     * @key p326/abs2/z4/satz2 -/
-def gepraegt326 (gepraegt kleinunternehmen widerlegt : Wertung) (arbeitnehmer : Nat) : Wertung :=
-  let mitVermutung := Wertung.nicht widerlegt
-  match Wertung.und kleinunternehmen (Wertung.ofBool (decide (arbeitnehmer ≤ 4))) with
-  | .ja => mitVermutung
-  | .nein => gepraegt
-  | .offen => if mitVermutung = gepraegt then gepraegt else .offen
+def gepraegt326 (p : Praegung326) (kleinunternehmen : Wertung) (arbeitnehmer : Nat) : Wertung :=
+  match p with
+  | .festgestellt => .ja
+  | .widerlegt => .nein
+  | .unbewiesen =>
+    if Wertung.und kleinunternehmen (Wertung.ofBool (decide (arbeitnehmer ≤ 4))) = .ja then .ja else .offen
+  | .offen => .offen
 
-/-- **§ 326 Abs 2 Satz 1 und Z 4:** Ist das Unternehmen unpfändbar? Geprägt (`gepraegt326`): `ausgeschlossen`; nicht geprägt: Z 4 sagt nichts.
+/-- **§ 326 Abs 2 Satz 1 und Z 4:** Ist das Unternehmen unpfändbar? Geprägt (`gepraegt326`): ausgeschlossen (die Pfändung); nicht geprägt: Z 4 sagt nichts.
     * @key p326/abs2/z4/satz1 -/
-def unternehmen326 (gepraegt kleinunternehmen widerlegt : Wertung) (arbeitnehmer : Nat) : Ausgang :=
-  ausschlussWenn (gepraegt326 gepraegt kleinunternehmen widerlegt arbeitnehmer)
+def unternehmen326 (p : Praegung326) (kleinunternehmen : Wertung) (arbeitnehmer : Nat) : Ausgang :=
+  ausschlussWenn (gepraegt326 p kleinunternehmen arbeitnehmer)
 
 /-- **§ 326 Abs 3:** Darf der wiederkehrende Anspruch auf Herausgabe und Leistung beweglicher Sachen gegen den Drittschuldner (Nummer) auf diesem Weg in Exekution gezogen werden? Der Tatbestand: ein wiederkehrender Anspruch (Tatsache) auf eine Sachleistung gegen den Drittschuldner (unter den Bezügen), daneben eine Geldforderung in fortlaufenden Bezügen (Tatsache), die beschränkt pfändbar ist; ob Geldforderung und Sachleistung zusammenzurechnen sind, rechnet § 292 Abs 1 (`Zusammenrechnung292.zusammenrechnungAbs1_292`, mit dessen Sichten). ‚darf nur durch Zusammenrechnung‘: notwendige Bedingung; ohne Zusammenrechnung `ausgeschlossen`, mit ihr ‚nicht geregelt‘. Ist die Zusammenrechnung nach § 292 Abs 1 offen, ohne Zusammenrechnung `offen`. Fehlt der Tatbestand, sagt Abs 3 nichts.
     * @key p326/abs3 -/
@@ -479,11 +492,16 @@ def zustellung328 (verwalterBestimmt : Bool) : Verwerter330 → Ausgang
 def beschreibung328 (bestellt : Bool) (erforderlich : Wertung) : Ausgang :=
   if bestellt then folgeWenn erforderlich else .nichtGeregelt
 
-/-- **§ 328 Abs 4 Satz 1 und 2:** Geht das Pfandrecht an einer Forderung, einem Anspruch oder einer Sache, die durch die Maßnahme entstanden ist, einem anderen Recht (Rang als Zeitpunkt) vor? Das Pfandrecht erfasst, was durch Ausübung der Befugnisse nach § 329 Abs 1 entsteht (Maßnahme außer der Verwertung, Tatsache der Entstehung), und hat den Rang des gepfändeten Rechts: früher als das andere Recht `besteht`; sonst und ohne Erfassung sagt Abs 4 nichts.
+/-- **§ 328 Abs 4 Satz 2 (‚hat den Rang des gepfändeten Rechts‘):** Geht ein Pfandrecht mit diesem Rang (Zeitpunkt) dem anderen Recht vor? Früher: besteht; später: ausgeschlossen (das andere geht vor); im selben Zeitpunkt sagt der Satz nichts über die Reihenfolge: offen. Dieselbe Rechnung benützt § 336 Abs 1 Satz 2 (`Eigentumsvorbehalt336.vorrang336`), der den Rang mit den gleichen Worten bestimmt.
+    * @key p328/abs4/satz2 -/
+def rangfolge328 (rang anderer : Nat) : Ausgang :=
+  if rang < anderer then .besteht else if anderer < rang then .ausgeschlossen else .offen
+
+/-- **§ 328 Abs 4 Satz 1 und 2:** Geht das Pfandrecht an einer Forderung, einem Anspruch oder einer Sache, die durch die Maßnahme entstanden ist, einem anderen Recht (Rang als Zeitpunkt) vor? Das Pfandrecht erfasst, was durch Ausübung der Befugnisse nach § 329 Abs 1 entsteht (Maßnahme außer der Verwertung, Tatsache der Entstehung), und hat den Rang des gepfändeten Rechts: `rangfolge328`. Ohne Erfassung sagt Abs 4 nichts.
     * @key p328/abs4/satz1
     * @key p328/abs4/satz2 -/
 def vorrang328 (m : Massnahme329) (entstanden : Bool) (rangRecht anderer : Nat) : Ausgang :=
-  if entstanden && m != .verwertung && decide (rangRecht < anderer) then .besteht else .nichtGeregelt
+  if entstanden && m != .verwertung then rangfolge328 rangRecht anderer else .nichtGeregelt
 
 /-- Wer die Drittschuldnererklärung nach § 328 Abs 5 Satz 1 auftragen darf (‚das Gericht oder der Verwalter‘, Wortlautfrage). -/
 inductive Lesart328 where
@@ -568,12 +586,30 @@ def unwirksam329 (betrifftRecht : Bool) (gepfaendet : Wertung) : Ausgang :=
 
 /-! ## Exekution ohne Verwalter (§ 330 Abs 2 und 3) -/
 
-/-- **§ 330 Abs 2:** Ist die Exekution unter Aufhebung aller vollzogenen Exekutionsakte einzustellen? ‚auf Antrag des Verpflichteten‘ (notwendige Bedingung: ohne Antrag `ausgeschlossen`). Mit Antrag, wenn der voraussichtlich erzielbare Erlös der beabsichtigten Verwertung nicht die umfassendste und schnellste Befriedigung bringt, mit Bedacht auf die Interessen des Verpflichteten (Z 1, Wertung, ob er sie bringt), oder nicht unter Berücksichtigung der Kosten höher ist als der mit einem Verwalter erzielbare (Z 2, Wertung, ob er höher ist): `besteht`.
+/-- Wie ‚wenn der … Erlös nicht (Z 1) …, oder (Z 2) …‘ in § 330 Abs 2 zu lesen ist (Wortlautfrage, keine Voreinstellung). -/
+inductive Lesart330 where
+  /-- Es genügt, dass eines von beiden fehlt: der Erlös bringt nicht die umfassendste und schnellste Befriedigung, oder er ist nicht höher. -/
+  | einesFehlt
+  /-- Beides muss fehlen: der Erlös erfüllt weder Z 1 noch Z 2. -/
+  | keinesVonBeiden
+  deriving DecidableEq, Repr
+
+/-- **§ 330 Abs 2 (eine Lesart):** Ist die Exekution unter Aufhebung aller vollzogenen Exekutionsakte einzustellen? ‚auf Antrag des Verpflichteten‘ (notwendige Bedingung: ohne Antrag ausgeschlossen). Mit Antrag, wenn der voraussichtlich erzielbare Erlös der beabsichtigten Verwertung nicht die umfassendste und schnellste Befriedigung bringt, mit Bedacht auf die Interessen des Verpflichteten (Z 1, Wertung, ob er sie bringt), oder nicht unter Berücksichtigung der Kosten höher ist als der mit einem Verwalter erzielbare (Z 2, Wertung, ob er höher ist): nach `Lesart330.einesFehlt` genügt eines, nach `Lesart330.keinesVonBeiden` muss beides fehlen. Dann besteht, sonst sagt Abs 2 nichts.
+    * @key p330/abs2/satz1
+    * @key p330/abs2/z1
+    * @key p330/abs2/z2 -/
+def einstellungNach330 (l : Lesart330) (antrag : Bool) (befriedigung hoeher : Wertung) : Ausgang :=
+  if antrag then folgeWenn (match l with
+    | .einesFehlt => Wertung.oder (Wertung.nicht befriedigung) (Wertung.nicht hoeher)
+    | .keinesVonBeiden => Wertung.und (Wertung.nicht befriedigung) (Wertung.nicht hoeher))
+  else .ausgeschlossen
+
+/-- **§ 330 Abs 2 (beide Lesarten):** gleich, dann dieser Ausgang; sonst offen.
     * @key p330/abs2/satz1
     * @key p330/abs2/z1
     * @key p330/abs2/z2 -/
 def einstellung330 (antrag : Bool) (befriedigung hoeher : Wertung) : Ausgang :=
-  if antrag then folgeWenn (Wertung.oder (Wertung.nicht befriedigung) (Wertung.nicht hoeher)) else .ausgeschlossen
+  beide5b (einstellungNach330 .einesFehlt antrag befriedigung hoeher) (einstellungNach330 .keinesVonBeiden antrag befriedigung hoeher)
 
 /-- **§ 330 Abs 3 Satz 1 (je Sicht):** Hat das Exekutionsgericht den Gläubiger zur Maßnahme zu ermächtigen? Nur wenn kein Verwalter bestellt ist (Tatsache; sonst ‚nicht geregelt‘) und für die Maßnahmen des Satzes 1 (die Verwertung obliegt nach Satz 2 dem Gericht: ‚nicht geregelt‘). Nach dem **Wortlaut** `besteht`. Nach der **Rechtsprechung** ist das Gericht an die Anträge des Gläubigers gebunden (OGH RS0134397): ohne Antrag auf die Maßnahme (Tatsache) `ausgeschlossen`.
     * @key p330/abs3/satz1 -/
@@ -722,13 +758,17 @@ theorem unpfaendbar326_beispiele :
     uebertragbarkeit326 .offen .nein = .offen ∧
     sachleistung326 true = .ausgeschlossen ∧ sachleistung326 false = .nichtGeregelt := by decide
 
-/-- **§ 326 Abs 2 Z 4 (Grenze der Vermutung):** Kleinunternehmen mit vier Arbeitnehmern: vermutet geprägt (unpfändbar), außer widerlegt; mit fünf greift die Vermutung nicht, es entscheidet die Wertung der Prägung. Ohne Arbeitnehmer (‚allein‘) vermutet. Ob Kleinunternehmen, offen: gleiche Wege dann dieser Wert, sonst `offen`. -/
+/-- **§ 326 Abs 2 Z 4 (Grenze der Vermutung):** Nichts bewiesen: Kleinunternehmen mit vier Arbeitnehmern oder ohne (‚allein‘) vermutet geprägt (unpfändbar); mit fünf, ohne Kleinunternehmen oder wenn das offen ist, offen. Steht die Prägung fest, unpfändbar auch mit fünf; ist sie widerlegt, sagt Z 4 auch bei vier nichts. Ist die Wertung noch nicht getroffen, offen. -/
 theorem unternehmen326_grenzen :
-    unternehmen326 .nein .ja .nein 4 = .ausgeschlossen ∧ unternehmen326 .nein .ja .nein 5 = .nichtGeregelt ∧
-    unternehmen326 .ja .ja .nein 5 = .ausgeschlossen ∧ unternehmen326 .nein .ja .ja 4 = .nichtGeregelt ∧
-    unternehmen326 .nein .ja .nein 0 = .ausgeschlossen ∧ unternehmen326 .nein .nein .nein 0 = .nichtGeregelt ∧
-    unternehmen326 .ja .offen .nein 2 = .ausgeschlossen ∧ unternehmen326 .nein .offen .nein 2 = .offen ∧
-    unternehmen326 .offen .ja .offen 3 = .offen := by decide
+    unternehmen326 .unbewiesen .ja 4 = .ausgeschlossen ∧ unternehmen326 .unbewiesen .ja 5 = .offen ∧
+    unternehmen326 .unbewiesen .ja 0 = .ausgeschlossen ∧ unternehmen326 .unbewiesen .nein 0 = .offen ∧
+    unternehmen326 .unbewiesen .offen 2 = .offen ∧
+    unternehmen326 .festgestellt .ja 5 = .ausgeschlossen ∧ unternehmen326 .widerlegt .ja 4 = .nichtGeregelt ∧
+    unternehmen326 .offen .ja 3 = .offen := by decide
+
+/-- **§ 326 Abs 2 Z 4 (für alle Eingaben):** Eine Feststellung geht der Vermutung vor: Steht die Prägung fest, ist das Unternehmen unpfändbar, steht ihr Fehlen fest, sagt Z 4 nichts, gleich ob ein Kleinunternehmen vorliegt und wie viele Arbeitnehmer es hat. -/
+theorem unternehmen326_feststellung (k : Wertung) (n : Nat) :
+    unternehmen326 .festgestellt k n = .ausgeschlossen ∧ unternehmen326 .widerlegt k n = .nichtGeregelt := ⟨rfl, rfl⟩
 
 /-- **§ 326 Abs 3 und § 292 Abs 1 (für alle Eingaben):** Schließt Abs 3 einen Exekutionsweg aus, so sind Geldforderung und Sachleistung beim Drittschuldner nach § 292 Abs 1 zusammenzurechnen: der Weg, den Abs 3 verlangt, steht offen. -/
 theorem zusammenrechnung326_292 (d : Nat) (bs : List Bezug292) (w f z : Bool) (h : zusammenrechnung326 d bs w f z = .ausgeschlossen) :
@@ -777,13 +817,14 @@ theorem zustellung328_wie294 (b : Bool) :
     zustellung328 b .verwalter = Pfaendung294.verwalter294 true (.verstaendigung b) := by
   cases b <;> decide
 
-/-- **§ 328 Abs 2 bis 4 (Beispiele):** Zustellung durch den Verwalter, sonst das Gericht, nie der Gläubiger; Beschreibung, wenn erforderlich; das Pfandrecht an einer durch Kündigung entstandenen Forderung im Rang des gepfändeten Rechts vor einem späteren Recht, nicht vor einem früheren; aus der Verwertung entsteht nichts nach Abs 4. -/
+/-- **§ 328 Abs 2 bis 4 (Beispiele):** Zustellung durch den Verwalter, sonst das Gericht, nie der Gläubiger; Beschreibung, wenn erforderlich; das Pfandrecht an einer durch Kündigung entstandenen Forderung im Rang des gepfändeten Rechts vor einem späteren Recht, nach einem früheren, bei gleichem Zeitpunkt offen; aus der Verwertung entsteht nichts nach Abs 4. -/
 theorem pfaendung328_beispiele :
     zustellung328 true .verwalter = .besteht ∧ zustellung328 true .gericht = .nichtGeregelt ∧
     zustellung328 false .gericht = .besteht ∧ zustellung328 false .verwalter = .nichtGeregelt ∧
     zustellung328 true .glaeubiger = .nichtGeregelt ∧
     beschreibung328 true .ja = .besteht ∧ beschreibung328 true .offen = .offen ∧ beschreibung328 false .ja = .nichtGeregelt ∧
-    vorrang328 .kuendigung true 5 6 = .besteht ∧ vorrang328 .kuendigung true 5 5 = .nichtGeregelt ∧
+    vorrang328 .kuendigung true 5 6 = .besteht ∧ vorrang328 .kuendigung true 5 5 = .offen ∧
+    vorrang328 .kuendigung true 5 4 = .ausgeschlossen ∧
     vorrang328 .kuendigung false 5 6 = .nichtGeregelt ∧ vorrang328 .verwertung true 5 6 = .nichtGeregelt := by decide
 
 /-- **§ 328 Abs 5 und § 301 Abs 1 (für alle Eingaben):** Nach `Lesart328.mitZahlungsverbot` erteilt das Gericht den Auftrag genau dann, wenn es ihn nach § 301 Abs 1 mit `Drittschuldnererklaerung300a.Lesart301.abs1` zu erteilen hat (ohne anderen Antrag des Gläubigers). Beide Vorschriften verteilen die Rollen gleich. -/
@@ -852,7 +893,7 @@ theorem zustaendig330_genau_einer (b a : Bool) (m : Massnahme329) :
 /-- **§ 329 und § 330 Abs 3 (jede Rolle entscheidet):** Mit Verwalter ist er zuständig, der Gläubiger mit Antrag offen (§ 308 Abs 4 nach `LesartVerweis329.ganz`), ohne Antrag ebenso offen; das Gericht nicht. Ohne Verwalter: der Gläubiger mit Antrag; ohne Antrag offen (RS0134397); die Verwertung beim Gericht, der Gläubiger dafür nicht. Kündigung mit Verwalter und Antrag: nur der Verwalter, der Gläubiger ‚nicht geregelt‘. -/
 theorem zustaendig330_beispiele :
     zustaendig330 true true .geltendmachung .verwalter = .besteht ∧
-    zustaendig330 true true .geltendmachung .glaeubiger = .offen ∧
+    zustaendig330 true true .geltendmachung .glaeubiger = .offen ∧ zustaendig330 true false .geltendmachung .glaeubiger = .offen ∧
     glaeubigerNach329 .ganz true .geltendmachung = .besteht ∧ glaeubigerNach329 .ganz false .geltendmachung = .ausgeschlossen ∧
     zustaendig330 true true .geltendmachung .gericht = .nichtGeregelt ∧
     zustaendig330 true true .kuendigung .glaeubiger = .nichtGeregelt ∧
@@ -865,11 +906,15 @@ theorem zustaendig330_beispiele :
     zustaendig330 false true .verwertung .glaeubiger = .nichtGeregelt ∧
     zustaendig330 false true .kuendigung .gericht = .nichtGeregelt := by decide
 
-/-- **§ 330 Abs 2 (Beispiele):** Ohne Antrag des Verpflichteten keine Einstellung; mit Antrag, wenn der Erlös nicht die umfassendste und schnellste Befriedigung bringt oder nicht höher ist als mit Verwalter; bringt er sie und ist er höher, ‚nicht geregelt‘; offen bleibt offen. -/
+/-- **§ 330 Abs 2 (Beispiele, Lesarten):** Ohne Antrag des Verpflichteten keine Einstellung. Mit Antrag: Bringt der Erlös nicht die umfassendste und schnellste Befriedigung und ist er auch nicht höher als mit Verwalter, ist nach beiden Lesarten einzustellen; fehlt nur eines, weichen die Lesarten ab (offen); fehlt keines, sagt Abs 2 nichts. -/
 theorem einstellung330_beispiele :
-    einstellung330 false .nein .nein = .ausgeschlossen ∧ einstellung330 true .nein .ja = .besteht ∧
-    einstellung330 true .ja .nein = .besteht ∧ einstellung330 true .ja .ja = .nichtGeregelt ∧
-    einstellung330 true .offen .ja = .offen := by decide
+    einstellung330 false .nein .nein = .ausgeschlossen ∧ einstellung330 true .nein .nein = .besteht ∧
+    einstellung330 true .nein .ja = .offen ∧ einstellung330 true .ja .nein = .offen ∧
+    einstellungNach330 .einesFehlt true .nein .ja = .besteht ∧ einstellungNach330 .einesFehlt true .ja .nein = .besteht ∧
+    einstellungNach330 .keinesVonBeiden true .nein .ja = .nichtGeregelt ∧
+    einstellungNach330 .keinesVonBeiden true .ja .nein = .nichtGeregelt ∧
+    einstellung330 true .ja .ja = .nichtGeregelt ∧ einstellung330 true .offen .ja = .offen ∧
+    einstellung330 true .offen .nein = .offen := by decide
 
 /-- **§ 331 Abs 1 (Beispiele):** Die genannten Arten und die Kündigung: Verwertung; sonstige: ‚nicht geregelt‘; Überlassung an Zahlungs statt: Wortlaut und Rechtsprechung (RS0004220) weichen ab. Beim Unternehmen sagt § 331 Abs 1 zu Verkauf und Vermietung nichts (§ 341 Abs 1 entscheidet), Zwangsverwaltung und Verpachtung wie sonst. -/
 theorem art331_beispiele :
