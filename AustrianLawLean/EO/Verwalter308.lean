@@ -67,7 +67,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 308 (146 
 
 **Rechtsprechung:** OGH RS0003874, 3Ob122/25z, 2025-09-24: »Die Überweisung einer gepfändeten Forderung zur Einziehung bewirkt gem § 308 EO vor allem, daß grundsätzlich nur mehr der Überweisungsgläubiger berechtigt ist, die überwiesene Forderung gegen den Drittschuldner im Prozeßverfahren (SpR 220 alt, GlUNF 6448, SZ 15/210, JBl 1965,591 = EvBl 1965/223, SZ 27/271, SZ 39/177) oder im Exekutionsverfahren geltend zu machen.« OGH RS0003897, 7Ob102/18b, 2019-03-20: »Die Forderungspfändung durch den betreibenden Gläubiger schließt die Geltendmachung der überwiesenen Forderung durch den Verpflichteten dann nicht aus, wenn der Überweisungsgläubiger dem zustimmt.«
 
-**Modell:** `klageNach308` gibt nach dem Wortlaut ‚nicht geregelt‘ (Satz 1 ermächtigt den Einzieher, schließt den Verpflichteten aber nicht ausdrücklich aus), nach der Rechtsprechung nach der Überweisung `ausgeschlossen`, außer mit Zustimmung, für den Überschuss (OGH RS0003969) oder bei vorher erhobener Klage (OGH RS0003959); `klage308` gibt dort `offen` (`klage308_beispiele`). § 308a regelt die beschränkt pfändbaren Forderungen eigens (`klagerecht308a`).
+**Modell:** `klageNach308` gibt nach dem Wortlaut ‚nicht geregelt‘ (Satz 1 ermächtigt den Einzieher, schließt den Verpflichteten aber nicht ausdrücklich aus), nach der Rechtsprechung nach der Überweisung ausgeschlossen, außer mit Zustimmung, für den Überschuss (OGH RS0003969) oder bei vorher erhobener Klage (OGH RS0003959); `klage308` gibt dort offen (`klage308_beispiele`). § 308a regelt die beschränkt pfändbaren Forderungen eigens (`klagerecht308a`).
 
 ### Ablauf der drei Monate bis zur Entscheidung
 **Art:** Ergänzung
@@ -76,20 +76,21 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 308 (146 
 
 **Rechtsprechung:** OGH RS0115021, 8ObA40/01t, 2001-03-29: »Ist die Dreimonatsfrist erst nach Klagseinbringung durch den Verpflichteten, aber vor der Entscheidung des Gerichts abgelaufen, darf die Klage nicht mehr aus diesem Grund zurückgewiesen werden, sondern es ist über den vom Verpflichteten geltend gemachten Anspruch meritorisch zu entscheiden.«
 
-**Modell:** `z2Nach308a` prüft den Ablauf nach dem Wortlaut am Tag der Klage, nach der Rechtsprechung am Tag der Entscheidung; `z2_308a` gibt `offen`, wenn die Frist dazwischen abläuft (`z2_308a_beispiele`).
+**Modell:** `z2Nach308a` prüft den Ablauf nach dem Wortlaut am Tag der Klage, nach der Rechtsprechung am Tag der Entscheidung; `z2_308a` gibt offen, wenn die Frist dazwischen abläuft (`z2_308a_beispiele`).
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **‚Abtretung der überwiesenen Forderung‘ (§ 308 Abs 3):** ab der Begründung des Pfandrechts oder erst ab der Überweisung ohne Einfluss. Lesart `Lesart308`; `einfluss308` gibt offen, wo die Lesarten abweichen (`einfluss308_beispiele`).
-* **‚drei Monate seit der Überweisung und dem Eintritt der Fälligkeit‘ (§ 308a Abs 1 Z 2):** gelesen als drei Monate ab dem späteren der beiden Ereignisse (`dreiMonate308a`, Monatsende geklemmt mit `Datum.plusMonate`); am letzten Tag `offen`.
+* **‚drei Monate seit der Überweisung und dem Eintritt der Fälligkeit‘ (§ 308a Abs 1 Z 2):** gelesen als drei Monate ab dem späteren der beiden Ereignisse (`dreiMonate308a`, Monatsende geklemmt mit `Datum.plusMonate`); am letzten Tag offen.
 * **‚binnen 14 Tagen nach der Zustellung der Streitverkündung‘ (§ 308a Abs 1 Z 1):** Frist im Rechtsstreit: der Zustelltag zählt nicht, ein Ende an einem freien Tag rückt nach § 126 Abs 2 ZPO weiter (`eintrittsfristEnde308a`, `eintritt308a_feiertag`); eine andere Zählweise ist hier nicht angelegt.
-* **‚insoweit nicht der betreibende Gläubiger … eintritt‘ (§ 308a Abs 1 Z 1):** nach rechtzeitigem Eintritt `ausgeschlossen`, auch wenn zugleich die drei Monate abgelaufen sind (der Gläubiger führt den Rechtsstreit, Abs 2 Satz 2).
+* **‚insoweit nicht der betreibende Gläubiger … eintritt‘ (§ 308a Abs 1 Z 1):** nach rechtzeitigem Eintritt ausgeschlossen, auch wenn zugleich die drei Monate abgelaufen sind (der Gläubiger führt den Rechtsstreit, Abs 2 Satz 2).
 * **‚bis zur Höhe des hereinzubringenden Betrags‘ (§ 308 Abs 1 Satz 1):** dieselbe Grenze wie § 303 Abs 1 mit dem hereinzubringenden Betrag als vollstreckbarer Forderung und als Pfandrechtsbetrag (`Ueberweisung303.hoechstbetrag303`).
 
 ## Befunde
 
 * **§ 308 Abs 1 und § 303 Abs 1 (`befugnis308_hoechstens`):** Für alle Eingaben übersteigt ein Begehren, zu dem der Einzieher befugt ist, nie den Höchstbetrag nach `Ueberweisung303.hoechstbetrag303`.
-* **§ 303 Abs 1 und § 308 Abs 4 (`einzieher308_vollstaendig`):** Für alle Eingaben regeln beide zusammen die Überweisung an den Gläubiger immer (nie ‚nicht geregelt‘, nie `offen`).
+* **§ 303 Abs 1 und § 308 Abs 4 (`ueberweisung308_ergaenzt303`):** Für alle Eingaben gibt genau eine der beiden Vorschriften zur Überweisung an den Gläubiger ‚nicht geregelt‘ und die andere antwortet: ohne Verwalter die Pflicht nach § 303 Abs 1, mit Verwalter die Befugnis auf Antrag nach § 308 Abs 4. Pflicht und Befugnis bleiben getrennte Funktionen (Review-Fix: die frühere Funktion, die beide zu einem Ausgang zusammensetzte, ist entfernt).
+* **§ 289 Abs 1 und § 308 Abs 4 (`ueberweisung308_weg289`):** Für alle Anträge: wo `Forderungen289.weg289` die Überweisung wegen eines zu bestellenden Verwalters nicht regelt, antwortet § 308 Abs 4 nach dem Antrag; wo `weg289` sie bejaht, schweigt § 308 Abs 4. Kein Widerspruch mehr zwischen beiden.
 * **§ 300a Abs 1 und § 308 Abs 3 (`einfluss308_nach300a`):** Für alle Tage: steht eine Abtretung nach § 300a Abs 1 der Erfassung entgegen und liegt die Überweisung nicht vor der Begründung des Pfandrechts, sagt § 308 Abs 3 zu ihr nichts; beide Vorschriften greifen nie zugleich.
 * **§ 308a Abs 3 und § 235 ZPO (`aenderung308a_sondernorm`):** Die Klagsänderung auf Leistung an den Gläubiger ist möglich, auch wo § 235 Abs 3 ZPO sie wegen Überschreitung der Zuständigkeit ausschlösse.
 * **§ 308a Abs 2 Satz 2 (`umfang308a_summe`):** Für alle Beträge ergeben der Rest des Verpflichteten und der Eintritt den eingeklagten Betrag.
@@ -99,7 +100,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 308 (146 
 
 * Kodierung: Befugnis oder Pflicht = ‚besteht‘; ‚weder … befugt‘, ‚nicht entgegengestellt‘, ‚ohne Einfluss‘, ‚gilt nicht‘ = ‚ausgeschlossen‘; ‚bedarf der Zustimmung‘, ‚hat … vorauszugehen‘, ‚auf Antrag‘ als notwendige Bedingung; ‚bis zur Höhe‘ und ‚vier Wochen nicht überschreitend‘ = ‚ausgeschlossen‘ darüber; Schweigen = ‚nicht geregelt‘.
 * Tage als `KalenderTag`, Beträge in Cent. Rolle, Antrag, Zustimmung, Einvernehmung, Klage, Überweisung, Streitverkündung, Eintritt, Beitritt, Hinweis und Zustellungen sind Tatsachen; Rechtsbestand, Fälligkeit, rechtzeitige Zahlung, Angemessenheit der Frist und die Ersatzpflicht des Beklagten sind Wertungen oder Ausgänge als Eingabe.
-* Unmögliche Eingaben ergeben `none`: Eintritt vor der Zustellung der Streitverkündung, eine Frist von null Tagen, ein Eintritt über den eingeklagten Betrag.
+* Unmögliche Eingaben ergeben none: Eintritt vor der Zustellung der Streitverkündung, eine Frist von null Tagen, ein Eintritt über den eingeklagten Betrag.
 * Gesetzliche Feiertage nach dem Kalender (`Grundlagen.Fristende.anerkannterFeiertag`).
 
 ## Mutationstest
@@ -109,6 +110,8 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 308 (146 
 * `klage308`: Verneinung einer der vier Tatsachen im Aufruf der Wortlautsicht, die sie nicht liest (vier Mutanten; im zweiten vollen Lauf außerdem der Tausch der Argumente von `Zustaendigkeit5b.beide5b`, symmetrisch).
 * `eintrittsfristEnde308a`: Zustelltag und Tage vertauscht; `ZPO.Bevollmaechtigte34.tagesfristEnde` addiert beide.
 * `dreiMonate308a`, `≤` gegen `<`: bei gleicher Tageszahl sind Überweisung und Fälligkeit derselbe Tag.
+
+**Review-Fix (Paket 17, Befunde 1, 2 und 6):** Die Zusammensetzung aus § 303 Abs 1 und § 308 Abs 4 ist entfernt, Pflicht und Befugnis bleiben getrennt (`ueberweisung308_ergaenzt303`, `ueberweisung308_weg289`); `befugnis308_beispiele` hat Fälle mit beiden Rollen zugleich. Nachlauf `--def ueberweisung308 --def befugnis308` mit `-j 2`: 12 Mutanten, 11 gültig, 10 getötet, 1 überlebt, 1 ungültig. Überlebt nur der Tausch der Argumente von `Wertung.und` in `befugnis308` (symmetrisch, wie im zweiten vollen Lauf).
 
 Ohne gültigen Mutanten des Werkzeugs: `z2Nach308a`, `entbindung308a`, `zuspruch308a`. Handmutanten (Kopien unter `~/scratch/eo/tmp-A17/hm`): `z2Nach308a` mit vertauschten Tagen der Sichten bricht `z2_308a_beispiele`; `entbindung308a` mit verneinter Wertung und `zuspruch308a` mit ‚nicht geregelt‘ bei offener Ersatzpflicht brechen `kosten308a_beispiele`.
 
@@ -121,7 +124,7 @@ Ohne gültigen Mutanten des Werkzeugs: `z2Nach308a`, `entbindung308a`, `zuspruch
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 308, 308a EO, OGH RS0003874, RS0003897, RS0115021 | `befugnis308_hoechstens`, `einzieher308_vollstaendig`, `einfluss308_nach300a`, `z2_308a_beispiele`, `aenderung308a_sondernorm`
+-- Modultabelle: §§ 308, 308a EO, OGH RS0003874, RS0003897, RS0115021 | `befugnis308_hoechstens`, `ueberweisung308_ergaenzt303`, `ueberweisung308_weg289`, `einfluss308_nach300a`, `z2_308a_beispiele`, `aenderung308a_sondernorm`
 
 namespace AustrianLawLean.EO.Verwalter308
 
@@ -229,11 +232,6 @@ def einfluss308 (begruendung : KalenderTag) (ueberweisung : Option KalenderTag) 
 def ueberweisung308 (verwalterBestellt antrag : Bool) : Ausgang :=
   if !verwalterBestellt then .nichtGeregelt
   else if antrag then .besteht else .ausgeschlossen
-
-/-- **§ 303 Abs 1 mit § 308 Abs 4:** Ist dem Gläubiger die Forderung zur Einziehung zu überweisen bzw. darf sie ihm überwiesen werden? Ohne Verwalter nach `Ueberweisung303.berechtigt303`, mit Verwalter nach `ueberweisung308`.
-    * @key p308/abs4 -/
-def einzieher308 (verwalterBestellt antrag : Bool) : Ausgang :=
-  if verwalterBestellt then ueberweisung308 verwalterBestellt antrag else berechtigt303 verwalterBestellt .glaeubiger
 
 /-- **§ 308 Abs 1 Satz 1 (je Sicht):** Darf der Verpflichtete die überwiesene Forderung selbst einklagen (außerhalb des § 308a)? Der Wortlaut nennt nur den Einzieher (‚nicht geregelt‘). Nach der Rechtsprechung ist grundsätzlich nur mehr der Überweisungsgläubiger berechtigt (OGH RS0003874: `ausgeschlossen`), außer der Gläubiger stimmt zu (OGH RS0003897), es geht um den Teil über der betriebenen Forderung (OGH RS0003969; nur auf gerichtlichen Erlag, OGH RS0003982) oder die Klage war schon vor Pfändung und Überweisung erhoben (OGH RS0003959; dann auf gerichtlichen Erlag): dann ‚nicht geregelt‘. Ohne Überweisung ‚nicht geregelt‘ (OGH RS0003969).
     * @key p308/abs1/satz1 -/
@@ -401,7 +399,7 @@ def klagezustellung308a (nachZ2 : Bool) : Ausgang :=
 
 /-! ## Sätze -/
 
-/-- **§ 308 Abs 1 (Beispiele):** Hereinzubringen 1 000 Euro: der Gläubiger darf 1 000 Euro begehren, nicht 1 000,01 Euro; der Verwalter mit 50 Euro Entlohnungsbetrag 1 050 Euro. Fehlt der Rechtsbestand, ausgeschlossen; Klage bei ausgebliebener Zahlung; Erlass ausgeschlossen; Vergleich ohne Zustimmung des Gerichts ausgeschlossen, mit ihr ‚nicht geregelt‘; ohne Überweisung ‚nicht geregelt‘. -/
+/-- **§ 308 Abs 1 (Beispiele):** Hereinzubringen 1 000 Euro: der Gläubiger darf 1 000 Euro begehren, nicht 1 000,01 Euro; der Verwalter mit 50 Euro Entlohnungsbetrag 1 050 Euro. Fehlt der Rechtsbestand, ausgeschlossen; Klage bei ausgebliebener Zahlung; Erlass ausgeschlossen; Vergleich ohne Zustimmung des Gerichts ausgeschlossen, mit ihr ‚nicht geregelt‘; ohne Überweisung ‚nicht geregelt‘. Verwalter bestellt und zugleich überwiesen (§ 308 Abs 4): beide Rollen sind befugt, jede mit ihrem Höchstbetrag. -/
 theorem befugnis308_beispiele :
     befugnis308 false true .glaeubiger 100000 5000 (.begehren 100000 .ja .ja) = .besteht ∧
     befugnis308 false true .glaeubiger 100000 5000 (.begehren 100001 .ja .ja) = .ausgeschlossen ∧
@@ -413,7 +411,11 @@ theorem befugnis308_beispiele :
     befugnis308 true false .verwalter 100000 5000 .schiedsrichter = .ausgeschlossen ∧
     befugnis308 false true .glaeubiger 100000 5000 (.vergleich false) = .ausgeschlossen ∧
     befugnis308 false true .glaeubiger 100000 5000 (.vergleich true) = .nichtGeregelt ∧
-    befugnis308 false false .glaeubiger 100000 5000 .empfang = .nichtGeregelt := by decide
+    befugnis308 false false .glaeubiger 100000 5000 .empfang = .nichtGeregelt ∧
+    befugnis308 true true .verwalter 100000 5000 .empfang = .besteht ∧
+    befugnis308 true true .glaeubiger 100000 5000 .empfang = .besteht ∧
+    befugnis308 true true .glaeubiger 100000 5000 (.begehren 100001 .ja .ja) = .ausgeschlossen ∧
+    befugnis308 true true .verwalter 100000 5000 (.begehren 105000 .ja .ja) = .besteht := by decide
 
 /-- **§ 308 Abs 1 Satz 1 (für alle Eingaben):** Ein Begehren, das `besteht`, übersteigt nie den Höchstbetrag des § 303 Abs 1 (`Ueberweisung303.hoechstbetrag303`). -/
 theorem befugnis308_hoechstens (vb u : Bool) (e : Einzieher303) (h en b : Nat) (bs f : Wertung)
@@ -450,14 +452,25 @@ theorem einfluss308_nach300a (p u a : KalenderTag) (hu : p.val.toTag ≤ u.val.t
   have h5 : a.val.toTag < u.val.toTag := by omega
   simp [einfluss308, einflussNach308, beide5b, h3, h4, ha, h5]
 
-/-- **§ 303 Abs 1 und § 308 Abs 4 (für alle Eingaben):** Zusammen regeln sie die Überweisung an den Gläubiger immer: nie ‚nicht geregelt‘, nie `offen`. -/
-theorem einzieher308_vollstaendig (b a : Bool) : einzieher308 b a ≠ .nichtGeregelt ∧ einzieher308 b a ≠ .offen := by
+/-- **§ 303 Abs 1 und § 308 Abs 4 (für alle Eingaben):** Die Pflicht nach § 303 Abs 1 (`Ueberweisung303.berechtigt303` für den Gläubiger) und die Befugnis nach § 308 Abs 4 (`ueberweisung308`) teilen sich die Fälle: genau eine der beiden Vorschriften gibt ‚nicht geregelt‘, die andere antwortet (ohne Verwalter § 303, mit Verwalter § 308 Abs 4), und keine gibt `offen`. -/
+theorem ueberweisung308_ergaenzt303 (b a : Bool) :
+    (berechtigt303 b .glaeubiger = .nichtGeregelt ↔ ueberweisung308 b a ≠ .nichtGeregelt) ∧
+    berechtigt303 b .glaeubiger ≠ .offen ∧ ueberweisung308 b a ≠ .offen := by
   cases b <;> cases a <;> decide
+
+/-- **§ 289 Abs 1 und § 308 Abs 4 (für alle Anträge):** Wo `Forderungen289.weg289` die Überweisung an den Gläubiger nicht regelt, weil ein Verwalter zu bestellen ist, antwortet § 308 Abs 4 nach dem Antrag (mit `besteht`, ohne `ausgeschlossen`); wo `weg289` sie bejaht, sagt § 308 Abs 4 nichts. Die beiden Funktionen widersprechen einander nie. -/
+theorem ueberweisung308_weg289 (a : Forderungen289.Antrag289) (antrag : Bool) :
+    (Forderungen289.weg289 a .ueberweisung = some .nichtGeregelt →
+      ueberweisung308 true antrag = (if antrag then .besteht else .ausgeschlossen)) ∧
+    (Forderungen289.weg289 a .ueberweisung = some .besteht →
+      ueberweisung308 (Forderungen289.bestellung289 a == some .besteht) antrag = .nichtGeregelt) := by
+  cases a with
+  | mk e u s => cases e <;> cases u <;> cases s <;> cases antrag <;> decide
 
 /-- **§ 308 Abs 4 (Beispiele):** Mit Verwalter nur auf Antrag; ohne Verwalter sagt Abs 4 nichts, § 303 Abs 1 verlangt die Überweisung. -/
 theorem ueberweisung308_beispiele :
     ueberweisung308 true true = .besteht ∧ ueberweisung308 true false = .ausgeschlossen ∧ ueberweisung308 false true = .nichtGeregelt ∧
-    einzieher308 true true = .besteht ∧ einzieher308 true false = .ausgeschlossen ∧ einzieher308 false false = .besteht := by decide
+    berechtigt303 false .glaeubiger = .besteht ∧ berechtigt303 true .glaeubiger = .nichtGeregelt := by decide
 
 /-- **§ 308 Abs 1 Satz 1, Klage des Verpflichteten (Beispiele):** Überwiesen, ohne Zustimmung, ohne Überschuss: Wortlaut und Rechtsprechung weichen ab (`offen`); mit Zustimmung, für den Überschuss oder bei vorher erhobener Klage ‚nicht geregelt‘; ohne Überweisung ‚nicht geregelt‘. -/
 theorem klage308_beispiele :

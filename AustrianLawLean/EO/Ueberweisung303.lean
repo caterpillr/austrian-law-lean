@@ -46,7 +46,7 @@ Zitate:
 ## Rechtsprechung
 
 Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 303 (12 Treffer), § 304 (4 Treffer), § 305 (3 Treffer), § 306 (10 Treffer), § 307 (67 Treffer); zu §§ 303 und 307 sind nur die ersten zehn gelesen. Nicht abgefragt: VwGH und VfGH. Gerichte zweiter Instanz unter den Treffern: keine. Die Treffer zu §§ 304 und 305 und ein Teil derer zu §§ 303 und 306 betreffen frühere Fassungen mit anderer Gliederung. Rechtssätze im Wortlaut:
-* § 303, OGH **RS0003969** (`ECLI:AT:OGH0002:1952:RS0003969`, 2Ob16/52; 3Ob264/55; 2Ob524/37; 3Ob30/52; 3Ob630/54; 8Ob275/64 (8Ob276/64); 5Ob313/66; 1Ob119/71; 3Ob53/74; 2Ob542/83; 7Ob278/99d; 6Ob113/02i; 3Ob295/03h; 6Ob89/03m; 7Ob102/18b; 2019-03-20): »Die Pfändung einer Forderung ohne Überweisung schließt eine Klage des Verpflichteten auf gerichtlichen Erlag nicht aus. Nach Überweisung der Forderung kann der Verpflichtete immer noch den über die einzutreibende Forderung hinausgehenden Teil der gepfändeten Forderung einklagen.« Einordnung: Klage des Verpflichteten auf den Überschuss; begründet hier das ‚bis zur Höhe‘ in `umfang303` (darüber `ausgeschlossen` für den Einzieher); die Klage selbst in `Verwalter308.klageNach308`.
+* § 303, OGH **RS0003969** (`ECLI:AT:OGH0002:1952:RS0003969`, 2Ob16/52; 3Ob264/55; 2Ob524/37; 3Ob30/52; 3Ob630/54; 8Ob275/64 (8Ob276/64); 5Ob313/66; 1Ob119/71; 3Ob53/74; 2Ob542/83; 7Ob278/99d; 6Ob113/02i; 3Ob295/03h; 6Ob89/03m; 7Ob102/18b; 2019-03-20): »Die Pfändung einer Forderung ohne Überweisung schließt eine Klage des Verpflichteten auf gerichtlichen Erlag nicht aus. Nach Überweisung der Forderung kann der Verpflichtete immer noch den über die einzutreibende Forderung hinausgehenden Teil der gepfändeten Forderung einklagen.« Einordnung: Klage des Verpflichteten auf den Überschuss; begründet hier das ‚bis zur Höhe‘ in `umfang303` (darüber ausgeschlossen für den Einzieher); die Klage selbst in `Verwalter308.klageNach308`.
 * § 303, OGH **RS0003833** (`ECLI:AT:OGH0002:1992:RS0003833`, 2Ob38/92; 3Ob204/05d; 2006-06-27): »Bevor eine Einstellung der Exekution erfolgt, gelten die Pfändung und die Überweisung für den Drittschuldner als aufrecht. Solange Zahlungsverbot und Überweisungsbeschluss wirksam bestehen, muss der Drittschuldner dem Überweisungsgläubiger zahlen.« Einordnung: Wirkung der Überweisung bis zur Einstellung (Zahlung an den Überweisungsgläubiger); keine Stelle dieses Moduls: nicht modelliert.
 * § 303, OGH **RS0000280** (`ECLI:AT:OGH0002:1969:RS0000280`, 3Ob127/69; 3Ob311/04p (3Ob312/04k); 2005-07-27): »Ist die Verpflichtung zur Leistung der betriebenen Forderung von der Erbringung oder Sicherstellung einer Zug um Zug zu erbringenden Gegenleistung abhängig, so ist zwar die Forderungsexekution mit einem auf die Zug-um-Zug-Leistung hinweisenden Beisatz zu bewilligen, die Bewilligung der Überweisung ist jedoch bis zur Erbringung oder Sicherstellung der Gegenleistung vorzubehalten.« Einordnung: **Einschränkung** (siehe Spannungen): `ueberweisungNach303` mit offener Gegenleistung.
 * § 303, OGH **RS0061776** (`ECLI:AT:OGH0002:1994:RS0061776`, 3Ob191/94; 3Ob311/04p (3Ob312/04k); 2005-07-27): »Ein Exekutionsantrag auf Pfändung einer Geldforderung ist nicht deshalb abzuweisen, weil ein Überweisungsantrag nicht gestellt wurde.« Einordnung: Pfändung ohne Überweisungsantrag zulässig; betrifft die Bewilligung der Pfändung (§ 294): nicht modelliert.
@@ -91,7 +91,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 303 (12 T
 
 **Rechtsprechung:** OGH RS0000280, 3Ob311/04p, 2005-07-27: »Ist die Verpflichtung zur Leistung der betriebenen Forderung von der Erbringung oder Sicherstellung einer Zug um Zug zu erbringenden Gegenleistung abhängig, so ist zwar die Forderungsexekution mit einem auf die Zug-um-Zug-Leistung hinweisenden Beisatz zu bewilligen, die Bewilligung der Überweisung ist jedoch bis zur Erbringung oder Sicherstellung der Gegenleistung vorzubehalten.«
 
-**Modell:** `ueberweisungNach303` gibt nach dem Wortlaut die Pflicht wie `berechtigt303`, nach der Rechtsprechung bei offener Gegenleistung `ausgeschlossen` (vorbehalten); `ueberweisung303` gibt dort `offen` (`ueberweisung303_beispiele`). `berechtigt303` selbst bleibt beim Wortlaut (gemeinsamer Baustein).
+**Modell:** `ueberweisungNach303` gibt nach dem Wortlaut die Pflicht wie `berechtigt303`, nach der Rechtsprechung bei offener Gegenleistung ausgeschlossen (vorbehalten); `ueberweisung303` gibt dort offen (`ueberweisung303_beispiele`). `berechtigt303` selbst bleibt beim Wortlaut (gemeinsamer Baustein).
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
@@ -103,7 +103,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 303 (12 T
 
 ## Befunde
 
-* **§ 303 Abs 1 und § 289 (`berechtigt303_weg289`, `berechtigt303_weg289_glaeubiger`):** Für jeden Antrag ist die Einziehung durch den Verwalter nach § 303 Abs 1 dieselbe wie der Weg der Einziehung nach `Forderungen289.weg289`. Abweichung: Ist ein Verwalter zu bestellen, gibt `Forderungen289.weg289` für die Überweisung `besteht`, § 303 Abs 1 regelt sie dann nicht (sie folgt aus § 308 Abs 4 auf Antrag, `Verwalter308.einzieher308`). Kein Widerspruch: `weg289` fragt, ob der Weg offensteht; das ältere Modul ist nicht geändert.
+* **§ 303 Abs 1 und § 289 (`berechtigt303_weg289`, `berechtigt303_weg289_glaeubiger`):** Für jeden Antrag rechnen § 303 Abs 1 und `Forderungen289.weg289` beide Wege gleich: die Einziehung durch den Verwalter und die Überweisung an den Gläubiger. Ist ein Verwalter zu bestellen, regeln beide die Überweisung nicht; sie geht dann nur auf Antrag nach § 308 Abs 4 (`Verwalter308.ueberweisung308`, `Verwalter308.ueberweisung308_ergaenzt303`). Bis zum Review-Fix gab `weg289` hier ‚besteht‘ und widersprach damit § 308 Abs 4; `weg289` ist berichtigt.
 * **§ 303 Abs 1 (`umfang303_hoechstens`):** Für alle Eingaben ist ein Betrag, den der Gläubiger nach `umfang303` einziehen darf, höchstens die vollstreckbare Forderung.
 * **§ 303 Abs 3 (`interesse303_abs3`):** Für jede Wertung des Interesses: Ist der Drittschuldner häufig befasst, hat er nicht angeregt und liegt nach keiner Lesart ein Fall des § 292 Abs 2 vor, fehlt das Interesse.
 * **Fristen mit Feiertag (`zahlung303_feiertag`, `sperre304_grenzen`, `zuwarten304_feiertag`):** Einlangen am 5. 12. 2026: Ende am 7. 12. (mit erstem Tag) oder 8./9. 12. (ohne, mit oder ohne Verschiebung); Zustellung am 10. 11. 2026: Leistung bis 7. 12. gesperrt, am 8. 12. offen; Zustellung am 13. 10. 2026: acht Wochen enden am 8. 12. (Feiertag), offen bis 9. 12.
@@ -114,12 +114,14 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 303 (12 T
 
 * Kodierung: Pflicht oder Befugnis = ‚besteht‘; ‚nur‘, ‚erst‘, ‚auf Antrag‘ als notwendige Bedingung = ‚ausgeschlossen‘ ohne sie; ‚bis zur Höhe‘ und ‚nicht jedoch länger‘ = ‚ausgeschlossen‘ darüber; Schweigen des Textes = ‚nicht geregelt‘. Bei `berechtigt303` (Verwalter), `befugnis303`, `befugnis307`, `entlassung307` heißt ‚besteht‘ Befugnis, sonst Pflicht.
 * Tage als `KalenderTag`, Beträge in Cent. Bestellung des Verwalters, Überweisung, vereinfachtes Verfahren, Zugänge, Termine, Anträge, Klage und Erlag sind Tatsachen; Interesse der Parteien, Unverzüglichkeit, Erforderlichkeit der Auskunft, unklare Sach- oder Rechtslage und offene Gegenleistung sind Wertungen.
-* Unmögliche Eingaben ergeben `none`: Zahlung vor dem Einlangen, Auszahlungstermin nicht nach der Zustellung, Leistung vor der Zustellung, ein Antrag nach § 289 auf nichts.
+* Unmögliche Eingaben ergeben none: Zahlung vor dem Einlangen, Auszahlungstermin nicht nach der Zustellung, Leistung vor der Zustellung, ein Antrag nach § 289 auf nichts.
 * Gesetzliche Feiertage nach dem Kalender (`Grundlagen.Fristende.anerkannterFeiertag`); ob § 126 Abs 2 ZPO eine Frist des Verwalters oder des Drittschuldners verschiebt, ist offen (offener Rahmen).
 
 ## Mutationstest
 
 `tools/mutiere.py` mit `-j 1`. Erster Lauf: 136 Mutanten, 113 gültig, 99 getötet, 14 überlebt, 23 ungültig. Gegen die Überlebenden kamen `fall303_beispiele` (Lesarten des Falls nach § 292 Abs 2 einzeln und zusammen, offene Zugehörigkeit zum Katalog des § 290a) und Beispiele in `zuwarten304_feiertag` (Ende nach der Lesart ab der Sperre, Leistung am Tag der Zustellung) und `pflicht306_beispiele` (Urkunden an den Verwalter) dazu. Zweiter voller Lauf: 136 Mutanten, 113 gültig, 110 getötet, 3 überlebt, 23 ungültig. Die drei Überlebenden sind gleichwertig: Tausch der Argumente von `Wertung.und` (Kleene-Konjunktion, symmetrisch) in `interesseNach303`, `befugnis303` und `zahlungRechtzeitig303`. Nachlauf auf die danach ergänzten `ueberweisungNach303` und `ueberweisung303`: 5 Mutanten, 4 gültig, 4 getötet, 0 überlebt, 1 ungültig.
+
+**Review-Fix (Paket 17, Befunde 2, 3 und 7):** `zuwartenNach304` liest jetzt die Sperre des Satzes 1; `rolle303` (beide Rollen zugleich, `pflicht306_beispiele`) und `interesseNach303` (Interesse verneint, Fall der Zusammenrechnung liegt vor, `fall303_beispiele`) haben neue Beispiele. Nachlauf `--def zuwartenNach304 --def rolle303 --def interesseNach303` mit `-j 2`: 25 Mutanten, 20 gültig, 19 getötet, 1 überlebt, 5 ungültig. Überlebt nur der Tausch der Argumente von `Wertung.und` in `interesseNach303` (symmetrisch). Die Mutanten des Reviews (Verwalterrolle nur ohne Überweisung; Interesse übergangen) brechen jetzt `pflicht306_beispiele` bzw. `fall303_beispiele`.
 
 Ohne gültigen Mutanten des Werkzeugs: `ueberwiesen305`, `verweis305`, `verteilung307`. Handmutanten (Kopien unter `~/scratch/eo/tmp-A17/hm`): `verweis305` mit ‚besteht‘ für private Drittschuldner und `ueberwiesen305` mit fest privatem Drittschuldner brechen `ueberwiesen305_beispiele`; `verteilung307` mit vertauschten Rangstufen der Z 1 und Z 2 bricht `verteilung307_beispiel`.
 
@@ -348,13 +350,16 @@ def zuwartenEnde304 (l : Lesart304) (k : Fristkalender) (zustellung : KalenderTa
     | .abZustellung => 56
     | .nachSperre => 84)
 
-/-- **§ 304 Satz 3 (eine Lesart):** Ist die Leistung oder Hinterlegung am Tag von der Befugnis zum Zuwarten gedeckt? Im vereinfachten Verfahren (Tatsache): spätestens am nächsten Auszahlungstermin (Tag, Tatsache) und innerhalb der acht Wochen (`zuwartenEnde304`): `besteht`; nach den acht Wochen ‚nicht jedoch länger‘: `ausgeschlossen`; nach dem Termin, aber innerhalb der acht Wochen: ‚nicht geregelt‘ (die Befugnis reicht nur bis zum Termin); am offenen Rand `offen`. Ohne vereinfachtes Verfahren sagt Satz 3 nichts. Ein Termin nicht nach der Zustellung oder eine Leistung vor ihr: `none`.
+/-- **§ 304 Satz 3 (eine Lesart):** Ist die Leistung oder Hinterlegung am Tag von der Befugnis zum Zuwarten gedeckt? Im vereinfachten Verfahren (Tatsache): Eine Leistung, solange die vier Wochen des Satzes 1 noch sperren (dieselbe Sperre wie `sperreNach304`, über `Einmalig291d.auszahlung291d` ab der Zustellung), ist kein Zuwarten: Satz 3 sagt dazu nichts (‚nicht geregelt‘; ob sie erlaubt ist, beantwortet `sperre304`); am Randtag der Sperre `offen`. Danach spätestens am nächsten Auszahlungstermin (Tag, Tatsache) und innerhalb der acht Wochen (`zuwartenEnde304`): `besteht`; nach den acht Wochen ‚nicht jedoch länger‘: `ausgeschlossen`; nach dem Termin, aber innerhalb der acht Wochen: ‚nicht geregelt‘ (die Befugnis reicht nur bis zum Termin); am offenen Rand `offen`. Ohne vereinfachtes Verfahren sagt Satz 3 nichts. Ein Termin nicht nach der Zustellung oder eine Leistung vor ihr: `none`.
     * @key p304/t1/satz3 -/
 def zuwartenNach304 (l : Lesart304) (k : Fristkalender) (vereinfacht : Bool) (zustellung termin leistung : KalenderTag) :
     Option Ausgang :=
   if termin.val.toTag ≤ zustellung.val.toTag || leistung.val.toTag < zustellung.val.toTag then none
   else if !vereinfacht then some .nichtGeregelt
-  else match (zuwartenEnde304 l k zustellung).rechtzeitig leistung.val.toTag with
+  else match Einmalig291d.auszahlung291d zustellung leistung with
+  | .ausgeschlossen => some .nichtGeregelt
+  | .offen => some .offen
+  | _ => match (zuwartenEnde304 l k zustellung).rechtzeitig leistung.val.toTag with
     | .nein => some .ausgeschlossen
     | .offen => some .offen
     | .ja => some (if leistung.val.toTag ≤ termin.val.toTag then .besteht else .nichtGeregelt)
@@ -470,10 +475,11 @@ theorem berechtigt303_weg289 (a : Antrag289) : berechtigtNach289_303 a .verwalte
   cases a with
   | mk e u s => cases e <;> cases u <;> cases s <;> rfl
 
-/-- **§ 303 Abs 1 und § 289 Abs 1 (Abweichung, für alle Anträge mit Verwalter):** Ist nach dem Antrag ein Verwalter zu bestellen, steht der Weg der Überweisung nach `Forderungen289.weg289` offen, § 303 Abs 1 regelt die Überweisung an den Gläubiger dann aber nicht (sie folgt aus § 308 Abs 4 auf Antrag). -/
-theorem berechtigt303_weg289_glaeubiger (a : Antrag289) (h : bestellung289 a = some .besteht) :
-    weg289 a .ueberweisung = some .besteht ∧ berechtigtNach289_303 a .glaeubiger = some .nichtGeregelt := by
-  simp [weg289, berechtigtNach289_303, h, berechtigt303]
+/-- **§ 303 Abs 1 und § 289 Abs 1 (für alle Anträge):** Die Überweisung an den Gläubiger rechnet `berechtigtNach289_303` genau wie der Weg der Überweisung nach `Forderungen289.weg289`: ohne Verwalter `besteht`, mit zu bestellendem Verwalter regeln beide sie nicht (sie folgt dann aus § 308 Abs 4 auf Antrag, `Verwalter308.ueberweisung308`), beim leeren Antrag `none`. -/
+theorem berechtigt303_weg289_glaeubiger (a : Antrag289) :
+    berechtigtNach289_303 a .glaeubiger = weg289 a .ueberweisung := by
+  cases a with
+  | mk e u s => cases e <;> cases u <;> cases s <;> rfl
 
 /-- **§ 303 Abs 1 und OGH RS0000280 (Beispiele):** Ohne Verwalter und ohne offene Gegenleistung ist zu überweisen; bei offener Zug-um-Zug-Gegenleistung weichen Wortlaut und Rechtsprechung ab (`offen`), ebenso wenn das offen ist; mit Verwalter sagt Abs 1 nichts. -/
 theorem ueberweisung303_beispiele :
@@ -525,7 +531,7 @@ theorem interesse303_beispiele :
     befugnis303 true (some (.vorschuss false .z1)) .ja = .nichtGeregelt := by
   decide
 
-/-- **§ 303 Abs 3 mit § 292 Abs 2 (Beispiele):** Zwei beschränkt pfändbare Bezüge gegen verschiedene Drittschuldner: die Voraussetzung liegt vor, angeordnet ist ohne Antrag nichts; daher weichen die Lesarten ab (`offen`), mit Antrag auf Zusammenrechnung liegt der Fall nach beiden vor. Ist einer nach fremdem Recht unpfändbar, weichen Wortlaut und Rechtsprechung des § 292 ab (`offen`). Eine Forderung mit offener Zugehörigkeit zum Katalog des § 290a gibt eine offene Befugnis. -/
+/-- **§ 303 Abs 3 mit § 292 Abs 2 (Beispiele):** Zwei beschränkt pfändbare Bezüge gegen verschiedene Drittschuldner: die Voraussetzung liegt vor, angeordnet ist ohne Antrag nichts; daher weichen die Lesarten ab (`offen`), mit Antrag auf Zusammenrechnung liegt der Fall nach beiden vor; dann gilt die Wertung des Interesses, ein verneintes Interesse bleibt verneint (Abs 3 nimmt nur die Vermutung weg). Ist einer nach fremdem Recht unpfändbar, weichen Wortlaut und Rechtsprechung des § 292 ab (`offen`). Eine Forderung mit offener Zugehörigkeit zum Katalog des § 290a gibt eine offene Befugnis. -/
 theorem fall303_beispiele :
     fallNach303 .voraussetzung [⟨1, .geld, .ja, false, 100000⟩, ⟨2, .geld, .ja, true, 100000⟩] [] = .offen ∧
     fallNach303 .anordnung [⟨1, .geld, .ja, false, 100000⟩, ⟨2, .geld, .ja, true, 100000⟩]
@@ -535,6 +541,8 @@ theorem fall303_beispiele :
     interesse303 .ja true false [⟨1, .geld, .ja, false, 100000⟩, ⟨2, .geld, .ja, false, 100000⟩] [] = .offen ∧
     interesse303 .ja true false [⟨1, .geld, .ja, false, 100000⟩, ⟨2, .geld, .ja, false, 100000⟩]
       [⟨.zusammenrechnung, .betreibenderGlaeubiger⟩] = .ja ∧
+    interesse303 .nein true false [⟨1, .geld, .ja, false, 100000⟩, ⟨2, .geld, .ja, false, 100000⟩]
+      [⟨.zusammenrechnung, .betreibenderGlaeubiger⟩] = .nein ∧
     befugnis303 true (some (.leistung (.z2 .offen))) .ja = .offen := by
   decide
 
@@ -575,7 +583,7 @@ theorem sperre304_grenzen :
     bekanntgabe304 true = .besteht ∧ bekanntgabe304 false = .nichtGeregelt := by
   decide +kernel
 
-/-- **§ 304 Satz 3, Fristende an einem Feiertag:** Zustellung am 13. Oktober 2026: acht Wochen enden rechnerisch am 8. Dezember (Feiertag), mit Verschiebung am 9.; ab dem Ende der Sperre (Lesart) am 5. Jänner 2027. Termin am 20. Dezember 2026: Leistung am 7. 12. gedeckt; am 9. 12. offen; am 21. 12. nach Lesart nicht geregelt (nach dem Termin) bzw. ausgeschlossen, zusammen offen; Termin am 30. 11.: Leistung am 1. 12. nicht geregelt. Ohne vereinfachtes Verfahren nicht geregelt; Termin am Tag der Zustellung unmöglich. -/
+/-- **§ 304 Satz 3, Fristende an einem Feiertag:** Zustellung am 13. Oktober 2026: acht Wochen enden rechnerisch am 8. Dezember (Feiertag), mit Verschiebung am 9.; ab dem Ende der Sperre (Lesart) am 5. Jänner 2027. Termin am 20. Dezember 2026: Leistung am 7. 12. gedeckt; am 9. 12. offen; am 21. 12. nach Lesart nicht geregelt (nach dem Termin) bzw. ausgeschlossen, zusammen offen; Termin am 30. 11.: Leistung am 1. 12. nicht geregelt. Eine Leistung am Tag der Zustellung (13. 10.) oder sonst während der Sperre des Satzes 1 (bis 9. 11., am 10. 11. offen nach Zählweise) ist kein Zuwarten: nicht geregelt, wie `sperre304` sie sperrt; ab 11. 11. gedeckt. Ohne vereinfachtes Verfahren nicht geregelt; Termin am Tag der Zustellung unmöglich. -/
 theorem zuwarten304_feiertag :
     zuwartenEnde304 .abZustellung (argKalender .offen) (kt 2026 10 13) = .offen (tagNr 2026 12 8) (tagNr 2026 12 9) ∧
     zuwarten304 (argKalender .offen) true (kt 2026 10 13) (kt 2026 12 20) (kt 2026 12 7) = some .besteht ∧
@@ -587,7 +595,11 @@ theorem zuwarten304_feiertag :
     zuwarten304 (argKalender .offen) true (kt 2026 10 13) (kt 2026 11 30) (kt 2026 11 30) = some .besteht ∧
     zuwarten304 (argKalender .offen) false (kt 2026 10 13) (kt 2026 12 20) (kt 2026 12 7) = some .nichtGeregelt ∧
     zuwarten304 (argKalender .offen) true (kt 2026 10 13) (kt 2026 10 13) (kt 2026 12 7) = none ∧
-    zuwarten304 (argKalender .offen) true (kt 2026 10 13) (kt 2026 12 20) (kt 2026 10 13) = some .besteht ∧
+    zuwarten304 (argKalender .offen) true (kt 2026 10 13) (kt 2026 12 20) (kt 2026 10 13) = some .nichtGeregelt ∧
+    sperre304 .privat [⟨.drittschuldner, .zustellung, kt 2026 10 13⟩] true (kt 2026 10 13) = .ausgeschlossen ∧
+    zuwarten304 (argKalender .offen) true (kt 2026 10 13) (kt 2026 12 20) (kt 2026 11 9) = some .nichtGeregelt ∧
+    zuwarten304 (argKalender .offen) true (kt 2026 10 13) (kt 2026 12 20) (kt 2026 11 10) = some .offen ∧
+    zuwarten304 (argKalender .offen) true (kt 2026 10 13) (kt 2026 12 20) (kt 2026 11 11) = some .besteht ∧
     zuwartenEnde304 .nachSperre (argKalender .offen) (kt 2026 10 13) = .am (tagNr 2027 1 5) := by
   decide +kernel
 
@@ -603,10 +615,14 @@ theorem ueberwiesen305_beispiele :
     verweis305 .oeffentlich = .besteht ∧ verweis305 .privat = .nichtGeregelt := by
   decide +kernel
 
-/-- **§ 306 (Beispiele):** Auskunft an den bestellten Verwalter nach Wertung, Urkunden an den Gläubiger nach Überweisung; ohne Rolle nicht geregelt. Sicherheit bei Teilüberweisung nur auf Antrag; Ersichtlichmachung auf ausgefolgten Urkunden. -/
+/-- **§ 306 (Beispiele):** Auskunft an den bestellten Verwalter nach Wertung, Urkunden an den Gläubiger nach Überweisung; ist trotz Verwalter überwiesen (§ 308 Abs 4), bestehen beide Rollen zugleich und beide erhalten Auskunft und Urkunden; ohne Rolle nicht geregelt. Sicherheit bei Teilüberweisung nur auf Antrag; Ersichtlichmachung auf ausgefolgten Urkunden. -/
 theorem pflicht306_beispiele :
     pflicht306 .verwalter true false (.auskunft .ja) = .besteht ∧
     pflicht306 .verwalter false true (.auskunft .ja) = .nichtGeregelt ∧
+    pflicht306 .verwalter true true (.auskunft .ja) = .besteht ∧
+    pflicht306 .glaeubiger true true (.auskunft .ja) = .besteht ∧
+    pflicht306 .verwalter true true (.urkunden true) = .besteht ∧
+    pflicht306 .glaeubiger true true (.urkunden true) = .besteht ∧
     pflicht306 .glaeubiger false true (.urkunden true) = .besteht ∧
     pflicht306 .glaeubiger true false (.urkunden true) = .nichtGeregelt ∧
     pflicht306 .glaeubiger false true (.urkunden false) = .nichtGeregelt ∧

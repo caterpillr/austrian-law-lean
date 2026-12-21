@@ -130,7 +130,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 309 (2 Tr
 
 * Kodierung: Pflicht, Befugnis oder Rechtsfolge = ‚besteht‘; ‚auf Antrag‘ = notwendige Bedingung (auch beim Kurator nach § 314 Abs 1); ‚unbeschadet‘ und ‚nicht anzuwenden‘ = ausgeschlossen; ‚kann‘ und ‚Ist … so‘ ohne ‚nur‘ = ‚nicht geregelt‘ außerhalb. Bei `beitritt310`, `verzicht311` und `kurator314abs2` heißt ‚besteht‘ Befugnis, sonst Pflicht oder Wirkung.
 * Gegenleistung, Antrag, Art der Überweisung, Klage, Wohnort, Pfändung, Streitverkündung, Tage, Mitteilung, Verständigung, Verzicht, Urkunden, Kosten, wiederkehrende Leistungen, Tilgung, Beträge in Cent, Empfänger, Bestätigung, Verwalterbestellung, Aufhebung nach § 306, Zahl der Gläubiger, Einigung und Art der Forderung sind Tatsachen; Beweiskraft der Urkunden, Verzögerung, Schaden, Zustimmung und Zahlungsvereinbarung nach § 45a, Sicherheit und ‚unverzüglich‘ sind Wertungen.
-* Unmögliche Eingaben ergeben `none`: eine Verständigung vor der Mitteilung des Verzichts; eine Forderung oder Verbindlichkeit von null Cent; ein gebührender Betrag über der Forderung; mehr gezahlt als geschuldet; Zahlung vor dem Einlangen; unmögliche Beträge des § 323 Abs 2.
+* Unmögliche Eingaben ergeben none: eine Verständigung vor der Mitteilung des Verzichts; eine Forderung oder Verbindlichkeit von null Cent; ein gebührender Betrag über der Forderung; mehr gezahlt als geschuldet; Zahlung vor dem Einlangen; unmögliche Beträge des § 323 Abs 2.
 * Die Herausgabe nach §§ 346 bis 348 (§ 309 Abs 2) und die Einstellung selbst (§ 312 Abs 2 mit §§ 39 f) sind nur als Folge modelliert.
 
 ## Mutationstest

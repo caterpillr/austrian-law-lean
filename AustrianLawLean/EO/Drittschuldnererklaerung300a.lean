@@ -49,7 +49,7 @@ Zitate:
 ## Rechtsprechung
 
 Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 300a (6 Treffer), § 301 (36 Treffer), § 302 (14 Treffer); zu §§ 301 und 302 sind nur die ersten zehn gelesen. Nicht abgefragt: VwGH und VfGH. Gerichte zweiter Instanz unter den Treffern: OLG Graz (RG0000124), OLG Wien (RW0000516, RW0000472, RW0000634), LG Klagenfurt (RKL0000031), LG für ZRS Wien (RWZ0000090, RWZ0000095), LG St. Pölten (RSP0000068), LG für ZRS Graz (RGZ0000023), LG Eisenstadt (RES0000123, RES0000059), LG Krems an der Donau (RKR0000017, RKR0000015), LG Linz (RLI0000024) und ein Landesgericht mit dem ECLI-Gerichtscode LG00469 (RRD0000015, RRD0000006). Rechtssätze im Wortlaut:
-* § 300a, OGH **RS0109092** (`ECLI:AT:OGH0002:1997:RS0109092`, 3Ob2078/96a; 1Ob101/09y; 3Ob87/26d; 2026-06-23): »Die Forderungsexekution geht bei einer früher erfolgten Zession ins Leere.« Einordnung: Bestätigt `entgegenNach300a`: eine vorher abgetretene Forderung erfasst das Pfandrecht nicht (`besteht`, die Abtretung steht entgegen).
+* § 300a, OGH **RS0109092** (`ECLI:AT:OGH0002:1997:RS0109092`, 3Ob2078/96a; 1Ob101/09y; 3Ob87/26d; 2026-06-23): »Die Forderungsexekution geht bei einer früher erfolgten Zession ins Leere.« Einordnung: Bestätigt `entgegenNach300a`: eine vorher abgetretene Forderung erfasst das Pfandrecht nicht (besteht, die Abtretung steht entgegen).
 * § 300a, OGH **RS0106417** (`ECLI:AT:OGH0002:1996:RS0106417`, 3Ob2155/96z; 3Ob87/26d; 2026-06-23): »Bei Forderungsabtretung geht die Exekution ins Leere. Der Zessionar der gepfändeten Geldforderung hat keine Beteiligtenstellung im Exekutionsverfahren und damit keine Legitimation zum Antrag auf Einstellung der Exekution.« Einordnung: Erster Satz wie RS0109092; die fehlende Beteiligtenstellung des Zessionars (Antrag auf Einstellung) ist nicht modelliert.
 * § 300a, OGH **RS0113042** (`ECLI:AT:OGH0002:2000:RS0113042`, 8Ob312/98k; 2000-01-27): »1. § 300a Abs 2 EO sieht vor, dass das vertragliche Pfandrecht nur Bezüge erfasst, die fällig geworden sind, nachdem der Anspruch gerichtlich geltend gemacht oder der Gläubiger - auf Grund einer mit dem Schuldner getroffenen Vereinbarung - einen Verwertungsanspruch hat und dies dem Drittschuldner angezeigt wurde. Als gerichtliche Geltendmachung ist im Konkurs die Anmeldung der Forderung anzusehen. Wurde ab Eröffnung des Schuldenregulierungsverfahrens der pfändbare Teil der Bezüge des Schuldners gemäß § 187 Abs 1 Z 5 KO auf ein Massekonto des Konkursgerichtes erlegt wurde, ist bezüglich dieser Beträge das Konkursgericht als Drittschuldner anzusehen und ist die nach § 300a Abs 2 EO erforderliche Anzeige mit der Forderungsanmeldung erfolgt. 2. Zahlungen auf Grund eines vertraglichen Pfandrechts hat der Drittschuldner gemäß § 300a Abs 2 3. Satz EO erst vorzunehmen, sobald der Gläubiger einen Anspruch auf Verwertung hat und dies dem Drittschuldner angezeigt wurde. Einen Anspruch auf Verwertung hat der Gläubiger schon bei Vorliegen eines Exekutionstitels. Soweit die gesicherte Forderung in der Prüfungstagsatzung vom Schuldner anerkannt wurde, ist das Vorliegen eines Exekutionstitels und dessen Anzeige an den Drittschuldner zu bejahen.« Einordnung: Im Konkurs gilt die Anmeldung als gerichtliche Geltendmachung: `bezugErfasst300a` nimmt den Tag der Geltendmachung als Eingabe (Folgerung); Insolvenzfolgen nicht modelliert.
 * § 300a, OGH **RS0109093** (`ECLI:AT:OGH0002:1997:RS0109093`, 3Ob2078/96a; 1997-12-17): »Auch die sicherungsweise Forderungsabtretung - bei der allerdings die Publizitätsvorschriften einzuhalten sind, fällt unter § 300a Abs 1 (und nicht unter § 300a Abs 2) EO.« Einordnung: **Einschränkung** (siehe Spannungen): `entgegenNach300a` mit `Vorgang300a.sicherungsabtretung`.
@@ -85,7 +85,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 300a (6 T
 
 **Rechtsprechung:** OGH RS0109093, 3Ob2078/96a, 1997-12-17: »Auch die sicherungsweise Forderungsabtretung - bei der allerdings die Publizitätsvorschriften einzuhalten sind, fällt unter § 300a Abs 1 (und nicht unter § 300a Abs 2) EO.«
 
-**Modell:** `entgegenNach300a` gibt für eine vorherige Sicherungsabtretung nach dem Wortlaut `besteht` (Übertragung), nach der Rechtsprechung nur mit eingehaltener Publizität (Wertung); `entgegen300a` gibt ohne Publizität `offen` (`entgegen300a_beispiele`).
+**Modell:** `entgegenNach300a` gibt für eine vorherige Sicherungsabtretung nach dem Wortlaut besteht (Übertragung), nach der Rechtsprechung nur mit eingehaltener Publizität (Wertung); `entgegen300a` gibt ohne Publizität offen (`entgegen300a_beispiele`).
 
 ### Inhaltsleere Drittschuldnererklärung
 **Art:** Gerichte
@@ -94,7 +94,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 300a (6 T
 
 **Rechtsprechung:** LG Klagenfurt (Gericht zweiter Instanz) RKL0000031, 1R334/07y, 2007-12-21: »Ist die Drittschuldnererklärung inhaltsleer iS des § 301 Abs 1 EO geblieben, können dafür keine Kosten zuerkannt werden.«
 
-**Modell:** `anspruchNach302` gibt nach dem Wortlaut für jede abgegebene Erklärung `besteht`, nach der Rechtsprechung für eine inhaltsleere `ausgeschlossen`; `anspruch302` gibt dort `offen` (`kosten302_beispiele`).
+**Modell:** `anspruchNach302` gibt nach dem Wortlaut für jede abgegebene Erklärung besteht, nach der Rechtsprechung für eine inhaltsleere ausgeschlossen; `anspruch302` gibt dort offen (`kosten302_beispiele`).
 
 ### Ersatz bei Verfahrenshilfe des Gläubigers
 **Art:** Gerichte
@@ -103,23 +103,27 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 300a (6 T
 
 **Rechtsprechung:** LG St. Pölten (Gericht zweiter Instanz) RSP0000068, 7R97/07f, 2007-12-03: »Die Gewährung der Verfahrenshilfe im Umfang des § 64 Abs 1 Z 1 lit a bis f ZPO befreit die betreibende Partei nicht von der Verpflichtung zum Ersatz der Kosten der Drittschuldnererklärung.« LG Eisenstadt (Gericht zweiter Instanz) RES0000123, 13R55/07x, 2007-04-24: »Die nach § 64 Abs 1 Z 1 ZPO bewilligte Verfahrenshilfe umfasst auch die Kosten des Drittschuldners für seine Drittschuldneräußerung.«
 
-**Modell:** `auferlegungNach302` gibt nach dem Wortlaut die Auferlegung ohne Unterschied; in der Rechtsprechung, die uneinheitlich ist (wie RSP0000068 auch RGZ0000023 und RKR0000017, wie RES0000123 auch RWZ0000095), mit Verfahrenshilfe `offen`; `auferlegung302` gibt dort `offen` (`kosten302_beispiele`).
+**Modell:** `auferlegungNach302` gibt nach dem Wortlaut die Auferlegung ohne Unterschied; in der Rechtsprechung, die uneinheitlich ist (wie RSP0000068 auch RGZ0000023 und RKR0000017, wie RES0000123 auch RWZ0000095), mit Verfahrenshilfe offen; `auferlegung302` gibt dort offen (`kosten302_beispiele`).
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **‚Zahlungen auf Grund des vertraglichen Pfandrechts‘ (§ 300a Abs 2 Satz 4):** jede Zahlung oder nur die auf fortlaufende Bezüge des Satzes 3. Lesart `Lesart300a`; `zahlung300a` gibt offen, wo die Lesarten abweichen (`zahlung300a_beispiele`).
-* **‚vor seiner Begründung‘ (§ 300a Abs 1, Abs 2 Satz 1):** am selben Tag ist die Reihenfolge unbekannt (`vorher300a` gibt `offen`).
+* **‚vor seiner Begründung‘ (§ 300a Abs 1, Abs 2 Satz 1):** am selben Tag ist die Reihenfolge unbekannt (`vorher300a` gibt offen).
 * **‚binnen vier Wochen‘ (§ 301 Abs 1), ‚innerhalb einer Woche nach Ende des Monats‘ (§ 301 Abs 4):** Fristen eines Dritten, keine Prozesshandlungen; ob § 126 Abs 2 ZPO ein Ende an einem freien Tag verschiebt, ist offen (offener Rahmen, `erklaerung301_feiertag`, `verstaendigung301_frist`).
 * **‚zu gleichen Teilen‘ (§ 302 Abs 2 Satz 3):** Rundung in Cent als Eingabe (`Verteilung122.Rundung125`, `anteile302`).
 * **‚sofern dadurch der unpfändbare Betrag nicht geschmälert wird; sonst‘ (§ 302 Abs 3 Satz 1):** ganz oder teilweise vom Verpflichteten; dieselbe Wortlautfrage wie § 292h Abs 1 (`Drittschuldner292f.Lesart292h` als Eingabe von `einbehalt302`).
-* **Auftrag durch Gericht und Verwalter (§ 301 Abs 1 und 5):** Ist ein Verwalter bestellt, die Forderung aber nicht von ihm ermittelt, obliegt die Zustellung nach § 294 Abs 2 nicht ihm; dann geben `auftrag301` (Gericht) und `verwalter301` (Verwalter) beide `besteht`. Der Text löst das nicht auf.
+* **Auftrag durch Gericht und Verwalter (§ 301 Abs 1 und 5):** Ist ein Verwalter bestellt, die Forderung aber nicht von ihm ermittelt, obliegt die Zustellung nach § 294 Abs 2 nicht ihm; ob dann Abs 1 (Gericht) oder Abs 5 (Verwalter) vorgeht, löst der Text nicht auf. Lesart `Lesart301` als Eingabe von `auftragNach301` und `verwalterNach301`; `auftrag301` und `verwalter301` geben dort offen (`auftrag301_beispiele`). Nach keiner Lesart sind Gericht und Verwalter zugleich zuständig (`auftrag301_verwalter301`).
+* **‚nicht‘ bzw. ‚überhaupt nicht … erfüllt‘ (§ 301 Abs 3 Satz 1 und 3) bei verspäteter Abgabe:** ob die Frist zur Pflicht gehört (verspätet = nicht erfüllt) oder eine nachgeholte Erklärung nach ihrem Inhalt zählt. Lesart `Verspaetung301` als Eingabe von `nichtErfuelltNach301`; `nichtErfuellt301` gibt offen, wo die Lesarten abweichen. Ohne Abgabe ist die Pflicht erst nach dem Fristende nicht erfüllt, im offenen Rahmen der Verschiebung offen (`nichtErfuellt301_beispiele`).
+* **Fristen und Folgen (§ 301 Abs 3 und 4, Review-Fix):** Kosten, Haftung und die Haftung nach Abs 4 lesen das Fristende selbst (`kosten301`, `haftung301`, `haftungAbs4_301` über `verstossAm301` bzw. `verstaendigungsfristEnde301`); ein auf einen freien Tag fallendes Ende wirkt so bis in die Folge (`kosten301_beispiele`, `haftung301_abs4`). Die Obergrenze von 1 000 Euro je Bezugsende steckt in `haftungAbs4_301`.
 
 ## Befunde
 
 * **§ 301 Abs 2 und § 303 Abs 1 (`uebersendung301_wie303`):** Für alle Eingaben geht die Abschrift der Erklärung an den, der nach § 303 Abs 1 einzieht (`Ueberweisung303.berechtigt303`).
 * **§ 301 Abs 1 und § 125 ZPO (`erklaerungsfrist301_woche`):** Für jeden Kalender und jeden Zustelltag ist das frühe Ende der Erklärungsfrist das Ende der Vierwochenfrist nach `ZPO.Fristberechnung125.wochenfristEnde`.
-* **§ 301 Abs 5 und § 294 Abs 2 Satz 2 (`verwalter301_aufforderung294`):** Für alle Eingaben obliegt dem Verwalter, der nach § 294 auffordern darf, auch der Auftrag; eine unbedingte Pflicht hat er nie.
-* **§ 301 Abs 3 und § 43 ZPO (`kosten301_wie_kostenfolge`):** Für alle Beträge und jedes Ermessen: hat der Gläubiger nicht mehr eingeklagt als gerechtfertigt, gibt auch `ZPO.Kosten.kostenfolge` vollen Ersatz durch den Beklagten.
+* **§ 301 Abs 5 und § 294 Abs 2 Satz 2 (`verwalter301_aufforderung294`):** Für alle Eingaben obliegt dem Verwalter, der nach § 294 auffordern darf, auch der Auftrag (nach beiden Lesarten); eine unbedingte Pflicht hat er nie.
+* **§ 301 Abs 1 und Abs 5 (`auftrag301_verwalter301`):** Für jede Lesart und alle Eingaben: erteilt das Gericht den Auftrag, ist der Verwalter dafür nicht zuständig.
+* **§ 301 Abs 3 und § 43 ZPO (`kosten301_wie_kostenfolge`):** Für jeden Kalender, alle Tage und Beträge und jedes Ermessen: ist bis zu einem Stichtag sicher nach dem Fristende keine Erklärung abgegeben, schuldhaft, und hat der Gläubiger nicht mehr eingeklagt als gerechtfertigt, gibt `kosten301` die Kosten und auch `ZPO.Kosten.kostenfolge` vollen Ersatz durch den Beklagten.
+* **§ 301 Abs 4 mit Abs 3 (`haftung301_abs4`):** Beendigung am 15. 1. 2027, Fristende Sonntag, 7. 3. (offen bis 8. 3.); ohne Verständigung haftet der Drittschuldner ab 9. 3. für höchstens 1 000 Euro, am 8. 3. offen.
 * **Beträge (`rest300a_summe`, `hoechstbetrag301_hoechstens`, `anteile302_hoechstens`, `einbehalt302_summe`):** Für alle Eingaben: erfasster Rest und übertragener Teil ergeben die Forderung; die Haftung nach Abs 4 ist höchstens 1 000 Euro und der Schaden; abgerundete Teile übersteigen den Ersatz nie; was vom Verpflichteten und vom Gläubiger einbehalten wird, ergibt den Ersatz.
 * **§ 300a Abs 1 und § 308 Abs 3 (`Verwalter308.einfluss308_nach300a`):** Eine Abtretung, die nach § 300a Abs 1 entgegensteht, ist nie zugleich nach § 308 Abs 3 ‚ohne Einfluss‘.
 
@@ -127,7 +131,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 300a (6 T
 
 * Kodierung: Pflicht oder Befugnis = ‚besteht‘; ‚nicht entgegen‘ = ‚ausgeschlossen‘; ‚nur … sobald‘, ‚erst … sobald‘ als notwendige Bedingung; Schweigen = ‚nicht geregelt‘. Bei `entgegen300a` heißt ‚besteht‘, dass der Vorgang der Erfassung entgegensteht.
 * Tage als `KalenderTag`, Beträge in Cent. Abtretung, Verpfändung, Anzeige, Antrag, Bestellung, Ermittlung, Zustellung, Abgabe, Erfüllung, Obsiegen, Beendigung, Überweisung, Einbehalt und Verfahrenshilfe sind Tatsachen; Reihenfolge am selben Tag, Publizität, Verschulden, Ursächlichkeit und die Voraussetzungen des § 43 Abs 2 ZPO sind Wertungen.
-* Unmögliche Eingaben ergeben `none`: mehr übertragen als die Forderung, Abgabe vor der Zustellung, null Gläubiger, ein erloschenes und nicht wieder aufgelebtes Pfandrecht (`begruendung300a`), ein Antrag nach § 289 auf nichts.
+* Unmögliche Eingaben ergeben none: mehr übertragen als die Forderung, Abgabe oder Stichtag vor der Zustellung des Auftrags, Verständigung oder Stichtag vor der Beendigung, null Gläubiger, ein erloschenes und nicht wieder aufgelebtes Pfandrecht (`begruendung300a`), ein Antrag nach § 289 auf nichts.
 * Gesetzliche Feiertage nach dem Kalender (`Grundlagen.Fristende.anerkannterFeiertag`).
 
 ## Mutationstest
@@ -140,10 +144,14 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 300a (6 T
 
 Ohne gültigen Mutanten des Werkzeugs: `rang300a`, `bestimmung302`. Handmutanten (Kopien unter `~/scratch/eo/tmp-A17/hm`): `rang300a` ohne die vertraglichen Pfandrechte bricht `rang300a_beispiele`; `bestimmung302` mit ‚nicht geregelt‘ bei offener Auferlegung bricht `kosten302_beispiele`.
 
+**Review-Fix (Paket 17, Befunde 4 und 5):** Nachlauf `--def` auf die neuen und geänderten Definitionen zu § 301 (`auftragNach301`, `auftrag301`, `verwalterNach301`, `verwalter301`, `nichtErfuelltNach301`, `nichtErfuellt301`, `verstoss301`, `verstossAm301`, `kosten301`, `haftung301`, `haftungAbs4_301`) mit `-j 2`: 87 Mutanten, 64 gültig, 53 getötet, 11 überlebt, 23 ungültig. Echt waren drei: `verwalterNach301` mit vertauschter Lesart bei der Pflicht, `nichtErfuelltNach301` mit `≤` (Abgabe am Stichtag) und `verstossAm301` bzw. `haftungAbs4_301` mit `≤` (Abgabe am Zustelltag, Verständigung oder Stichtag am Tag der Beendigung); dagegen kamen Beispiele in `auftrag301_beispiele`, `nichtErfuellt301_beispiele`, `kosten301_beispiele` und `haftung301_abs4` dazu. Nachlauf auf diese vier: 45 Mutanten, 28 gültig, 26 getötet, 2 überlebt, 17 ungültig. Gleichwertig sind:
+* Tausch der Argumente von `Wertung.und` in `haftung301` und `haftungAbs4_301`, von `beide5b` in `verwalter301` und von `verstaendigung301` in `haftungAbs4_301` (beide Tatsachen werden mit ‚und‘ verknüpft): symmetrisch.
+* Verneinung, ob der Verwalter die Forderung ermittelt hat, im Aufruf der Lesart `Lesart301.abs5` in `auftrag301` und `verwalter301`: nach dieser Lesart entscheidet nur, ob ein Verwalter bestellt ist.
+
 ## Nicht modelliert
 
 * ‚nach Maßgabe ihrer Fälligkeit‘ (§ 300a Abs 2 Satz 5): wann zu hinterlegen ist; das Modell fragt je Bezug und Tag nur, ob die Pflicht besteht.
-* Inhalt und Richtigkeit der Erklärung im Einzelnen (§ 301 Abs 1 Z 1 bis 5): der Verstoß ist Eingabe (`Erfuellung301`, Wertungen).
+* Inhalt und Richtigkeit der Erklärung im Einzelnen (§ 301 Abs 1 Z 1 bis 5): ob sie richtig, unrichtig oder unvollständig ist, ist Eingabe (`Erfuellung301`, Wertungen); ob sie überhaupt erfüllt ist, folgt aus der Frist (`nichtErfuellt301`).
 * Teilweiser Kostenersatz bei Überklagung (OLG Graz RG0000124), höhere als die festen Kosten, Umsatzsteuer, Form und Verbesserung der Erklärung (siehe Rechtsprechung).
 
 Keine Rechtsauskunft. Siehe README.
@@ -278,13 +286,27 @@ def begruendung300a (urspruenglich : KalenderTag) (erloschen wiederaufgelebt : B
 
 /-! ## Auftrag zur Drittschuldnererklärung (§ 301 Abs 1, 2 und 5) -/
 
-/-- **§ 301 Abs 1 Satz 1 mit § 294 Abs 2 Satz 1:** Hat das Gericht dem Drittschuldner mit dem Zahlungsverbot die Erklärung aufzutragen? ‚Sofern‘ der Gläubiger nichts anderes beantragt und die Zustellung nicht dem Verwalter obliegt (`Pfaendung294.verwalter294`: Verwalter bestellt und Forderung von ihm ermittelt): `besteht`; sonst ‚nicht geregelt‘ (Abs 5 regelt den Verwalter).
+/-- Wer den Auftrag erteilt, wenn ein Verwalter bestellt ist, die Forderung aber nicht von ihm ermittelt wurde (§ 301 Abs 1 Satz 1 gegen Abs 5, Wortlautfrage). -/
+inductive Lesart301 where
+  /-- Abs 1 geht vor: Das Gericht erteilt den Auftrag, weil die Zustellung nach § 294 Abs 2 nicht dem Verwalter obliegt; Abs 5 erfasst nur die vom Verwalter ermittelten Forderungen. -/
+  | abs1
+  /-- Abs 5 geht vor: Ist ein Verwalter bestellt, obliegt ihm der Auftrag für jede Forderung; das Gericht erteilt ihn nicht. -/
+  | abs5
+  deriving DecidableEq, Repr
+
+/-- **§ 301 Abs 1 Satz 1 mit § 294 Abs 2 Satz 1 (eine Lesart):** Hat das Gericht dem Drittschuldner mit dem Zahlungsverbot die Erklärung aufzutragen? ‚Sofern‘ der Gläubiger nichts anderes beantragt und die Zustellung nicht dem Verwalter obliegt (`Pfaendung294.verwalter294`: Verwalter bestellt und Forderung von ihm ermittelt): `besteht`; sonst ‚nicht geregelt‘ (Abs 5 regelt den Verwalter). Ist ein Verwalter bestellt, die Forderung aber nicht von ihm ermittelt: nach `Lesart301.abs1` das Gericht (`besteht`), nach `Lesart301.abs5` der Verwalter (‚nicht geregelt‘).
     * @key p301/abs1/satz1 -/
-def auftrag301 (andersBeantragt verwalterBestellt ermittelt : Bool) : Ausgang :=
+def auftragNach301 (l : Lesart301) (andersBeantragt verwalterBestellt ermittelt : Bool) : Ausgang :=
   if andersBeantragt then .nichtGeregelt
   else match Pfaendung294.verwalter294 verwalterBestellt (.mitteilung ermittelt) with
     | .besteht => .nichtGeregelt
-    | _ => .besteht
+    | _ => if verwalterBestellt && l == .abs5 then .nichtGeregelt else .besteht
+
+/-- **§ 301 Abs 1 Satz 1 (beide Lesarten):** gleich, dann dieser Ausgang; sonst `offen`.
+    * @key p301/abs1/satz1 -/
+def auftrag301 (andersBeantragt verwalterBestellt ermittelt : Bool) : Ausgang :=
+  beide5b (auftragNach301 .abs1 andersBeantragt verwalterBestellt ermittelt)
+    (auftragNach301 .abs5 andersBeantragt verwalterBestellt ermittelt)
 
 /-- **§ 301 Abs 1 Satz 1 (Frist):** ‚binnen vier Wochen‘ ab der Zustellung des Auftrags; der Zustelltag zählt nicht (§ 125 ZPO), Ende am gleichnamigen Wochentag. Ob ein Ende an einem freien Tag nach § 126 Abs 2 ZPO verschoben wird, ist offen (Erklärung eines Dritten, keine Prozesshandlung): offener Rahmen nach `Saeumnis55a.fristEnde56`; das frühe Ende ist das der Wochenfrist nach `ZPO.Fristberechnung125.wochenfristEnde` (`erklaerungsfrist301_woche`).
     * @key p301/abs1/satz1 -/
@@ -352,18 +374,21 @@ inductive Frage301 where
   | pflicht
   deriving DecidableEq, Repr
 
-/-- **§ 301 Abs 5:** Ist ein Verwalter bestellt (Tatsache), ‚obliegt‘ ihm der Auftrag (`zustaendig`: `besteht`); ‚er kann aber davon absehen‘: eine unbedingte Pflicht gibt es nicht (`pflicht`: `ausgeschlossen`). Ohne Verwalter ‚nicht geregelt‘.
+/-- **§ 301 Abs 5 (eine Lesart):** Ist ein Verwalter bestellt (Tatsache), ‚obliegt‘ ihm der Auftrag (`zustaendig`: `besteht`); ‚er kann aber davon absehen‘: eine unbedingte Pflicht gibt es nicht (`pflicht`: `ausgeschlossen`). Ohne Verwalter ‚nicht geregelt‘. Für eine nicht von ihm ermittelte Forderung (Tatsache) obliegt ihm der Auftrag nur nach `Lesart301.abs5`; nach `Lesart301.abs1` erteilt ihn das Gericht (beide Fragen ‚nicht geregelt‘).
     * @key p301/abs5 -/
-def verwalter301 (bestellt : Bool) : Frage301 → Ausgang
-  | .zustaendig => if bestellt then .besteht else .nichtGeregelt
-  | .pflicht => if bestellt then .ausgeschlossen else .nichtGeregelt
+def verwalterNach301 (l : Lesart301) (bestellt ermittelt : Bool) : Frage301 → Ausgang
+  | .zustaendig => if bestellt && (ermittelt || l == .abs5) then .besteht else .nichtGeregelt
+  | .pflicht => if bestellt && (ermittelt || l == .abs5) then .ausgeschlossen else .nichtGeregelt
+
+/-- **§ 301 Abs 5 (beide Lesarten):** gleich, dann dieser Ausgang; sonst `offen`.
+    * @key p301/abs5 -/
+def verwalter301 (bestellt ermittelt : Bool) (f : Frage301) : Ausgang :=
+  beide5b (verwalterNach301 .abs1 bestellt ermittelt f) (verwalterNach301 .abs5 bestellt ermittelt f)
 
 /-! ## Folgen einer Pflichtverletzung (§ 301 Abs 3 und 4) -/
 
-/-- Wie der Drittschuldner seine Pflichten nach § 301 Abs 1 erfüllt hat. -/
+/-- Wie die abgegebene Erklärung (bzw. Verständigung nach Abs 4) ausgefallen ist. Ob die Pflicht überhaupt nicht erfüllt ist, folgt aus Abgabetag und Fristende (`nichtErfuellt301`). -/
 inductive Erfuellung301 where
-  /-- Überhaupt nicht. -/
-  | nicht
   /-- Unrichtig. -/
   | unrichtig
   /-- Unvollständig. -/
@@ -372,27 +397,85 @@ inductive Erfuellung301 where
   | richtig
   deriving DecidableEq, Repr
 
-/-- **§ 301 Abs 3 Satz 1 und 3 (Verstoß):** Liegt ein Verstoß vor? Nicht erfüllt: wenn schuldhaft (Wertung); unrichtig oder unvollständig: wenn vorsätzlich oder grob fahrlässig (Wertung); richtig: `nein`.
+/-- Ob eine verspätet abgegebene Erklärung (Verständigung) die Pflicht ‚nicht‘ bzw. ‚überhaupt nicht‘ erfüllt (§ 301 Abs 3 Satz 1 und 3, Wortlautfrage). -/
+inductive Verspaetung301 where
+  /-- Die Frist gehört zur Pflicht: wer erst nach dem Fristende abgibt, hat sie nicht erfüllt. -/
+  | nichtErfuellt
+  /-- Eine nachgeholte Abgabe erfüllt die Pflicht; dann zählt nur ihr Inhalt. -/
+  | nachInhalt
+  deriving DecidableEq, Repr
+
+/-- **§ 301 Abs 3 Satz 1 und 3 (nicht erfüllt, eine Lesart):** Ist die Pflicht am Stichtag (Tag der Beurteilung) nicht erfüllt? Nach dem Fristende (Eingabe, etwa `erklaerungsfristEnde301` oder `verstaendigungsfristEnde301`): ohne Abgabe bis zum Stichtag nach dem Ende `ja`, bis zum Ende `nein` (die Frist läuft noch), im offenen Rahmen `offen`; mit Abgabe bis zum Stichtag nach `Verspaetung301.nachInhalt` `nein`, nach `Verspaetung301.nichtErfuellt` `ja`, wenn die Abgabe nach dem Ende liegt (im Rahmen `offen`). Eine Abgabe nach dem Stichtag zählt am Stichtag nicht. -/
+def nichtErfuelltNach301 (v : Verspaetung301) (ende : Ende) (abgabe : Option KalenderTag) (stichtag : KalenderTag) : Wertung :=
+  let laeuft := ende.rechtzeitig stichtag.val.toTag
+  match abgabe with
+  | some d =>
+    if stichtag.val.toTag < d.val.toTag then Wertung.nicht laeuft
+    else match v with
+      | .nachInhalt => .nein
+      | .nichtErfuellt => Wertung.nicht (ende.rechtzeitig d.val.toTag)
+  | none => Wertung.nicht laeuft
+
+/-- **§ 301 Abs 3 Satz 1 und 3 (nicht erfüllt, beide Lesarten):** gleich, dann diese Wertung; sonst `offen`. -/
+def nichtErfuellt301 (ende : Ende) (abgabe : Option KalenderTag) (stichtag : KalenderTag) : Wertung :=
+  let a := nichtErfuelltNach301 .nichtErfuellt ende abgabe stichtag
+  let b := nichtErfuelltNach301 .nachInhalt ende abgabe stichtag
+  if a = b then a else .offen
+
+/-- **§ 301 Abs 3 Satz 1 und 3 (Verstoß, gegeben ob nicht erfüllt):** Nicht erfüllt (Wertung, aus `nichtErfuellt301`): wenn schuldhaft (Wertung); erfüllt, aber unrichtig oder unvollständig: wenn vorsätzlich oder grob fahrlässig (Wertung); richtig: `nein`. Ist offen, ob erfüllt, und geben beide Zweige dasselbe, dieses; sonst `offen`.
     * @key p301/abs3/satz1
     * @key p301/abs3/satz3 -/
-def verstoss301 (e : Erfuellung301) (schuldhaft vorsatzOderGrob : Wertung) : Wertung :=
-  match e with
-  | .nicht => schuldhaft
-  | .unrichtig => vorsatzOderGrob
-  | .unvollstaendig => vorsatzOderGrob
-  | .richtig => .nein
+def verstoss301 (nicht : Wertung) (e : Erfuellung301) (schuldhaft vorsatzOderGrob : Wertung) : Wertung :=
+  let a := schuldhaft
+  let b := match e with
+    | .unrichtig => vorsatzOderGrob
+    | .unvollstaendig => vorsatzOderGrob
+    | .richtig => .nein
+  match nicht with
+  | .ja => a
+  | .nein => b
+  | .offen => if a = b then a else .offen
 
-/-- **§ 301 Abs 3 Satz 1 und 2:** Sind dem Drittschuldner, der im Drittschuldnerprozess (§ 308) obsiegt (Tatsache), die gesamten Kosten des Verfahrens aufzuerlegen? Bei einem Verstoß (`verstoss301`), wenn der Gläubiger nicht mehr eingeklagt hat, als ihm nach der Erklärungslage zustand (eingeklagter Betrag höchstens der gerechtfertigte, Cent; nach OLG Wien RW0000472 eine geschätzte Bemessungsgrundlage), oder wenn sinngemäß die Voraussetzungen und das Ermessen des § 43 Abs 2 ZPO vorliegen (Wertung): `besteht`. Ein Drittschuldner, der nicht obsiegt, trägt die Kosten nach § 41 ZPO; das regelt Abs 3 nicht.
+/-- Die Lage der Drittschuldnererklärung nach § 301 Abs 1 (Tatsachen und Wertungen). -/
+structure Erklaerung301 where
+  /-- Tag der Zustellung des Auftrags. -/
+  zustellung : KalenderTag
+  /-- Tag der Abgabe der Erklärung; keine Abgabe: `none`. -/
+  abgabe : Option KalenderTag
+  /-- Wie die abgegebene Erklärung ausgefallen ist (ohne Abgabe ohne Bedeutung). -/
+  inhalt : Erfuellung301
+  /-- Verschulden an der Nichterfüllung (Wertung). -/
+  schuldhaft : Wertung
+  /-- Vorsatz oder grobe Fahrlässigkeit bei unrichtiger oder unvollständiger Erklärung (Wertung). -/
+  vorsatzOderGrob : Wertung
+  deriving DecidableEq, Repr
+
+/-- **§ 301 Abs 1 Satz 1 mit Abs 3 Satz 1 und 3 (Verstoß am Stichtag):** Liegt am Stichtag ein Verstoß vor? Nicht erfüllt nach der Erklärungsfrist (`nichtErfuellt301` mit `erklaerungsfristEnde301`; ein freier Tag am Ende wirkt über den offenen Rahmen), dann `verstoss301`. Eine Abgabe oder ein Stichtag vor der Zustellung des Auftrags ist unmöglich: `none`.
+    * @key p301/abs1/satz1
+    * @key p301/abs3/satz1
+    * @key p301/abs3/satz3 -/
+def verstossAm301 (k : Fristkalender) (x : Erklaerung301) (stichtag : KalenderTag) : Option Wertung :=
+  if stichtag.val.toTag < x.zustellung.val.toTag then none
+  else match x.abgabe with
+    | some d => if d.val.toTag < x.zustellung.val.toTag then none
+      else some (verstoss301 (nichtErfuellt301 (erklaerungsfristEnde301 k x.zustellung) x.abgabe stichtag) x.inhalt
+        x.schuldhaft x.vorsatzOderGrob)
+    | none => some (verstoss301 (nichtErfuellt301 (erklaerungsfristEnde301 k x.zustellung) none stichtag) x.inhalt
+        x.schuldhaft x.vorsatzOderGrob)
+
+/-- **§ 301 Abs 3 Satz 1 und 2:** Sind dem Drittschuldner, der im Drittschuldnerprozess (§ 308) obsiegt (Tatsache), die gesamten Kosten des Verfahrens aufzuerlegen? Bei einem Verstoß am Stichtag (`verstossAm301`, mit der Erklärungsfrist), wenn der Gläubiger nicht mehr eingeklagt hat, als ihm nach der Erklärungslage zustand (eingeklagter Betrag höchstens der gerechtfertigte, Cent; nach OLG Wien RW0000472 eine geschätzte Bemessungsgrundlage), oder wenn sinngemäß die Voraussetzungen und das Ermessen des § 43 Abs 2 ZPO vorliegen (Wertung): `besteht`. Ein Drittschuldner, der nicht obsiegt, trägt die Kosten nach § 41 ZPO; das regelt Abs 3 nicht. `none` wie `verstossAm301`.
     * @key p301/abs3/satz1
     * @key p301/abs3/satz2 -/
-def kosten301 (verstoss : Wertung) (obsiegt : Bool) (klagebetrag gerechtfertigt : Nat) (abs2 : Wertung) : Ausgang :=
-  if !obsiegt then .nichtGeregelt
-  else folgeWenn (Wertung.und verstoss (Wertung.oder (Wertung.ofBool (decide (klagebetrag ≤ gerechtfertigt))) abs2))
+def kosten301 (k : Fristkalender) (x : Erklaerung301) (stichtag : KalenderTag) (obsiegt : Bool) (klagebetrag gerechtfertigt : Nat)
+    (abs2 : Wertung) : Option Ausgang :=
+  (verstossAm301 k x stichtag).map fun verstoss =>
+    if !obsiegt then .nichtGeregelt
+    else folgeWenn (Wertung.und verstoss (Wertung.oder (Wertung.ofBool (decide (klagebetrag ≤ gerechtfertigt))) abs2))
 
-/-- **§ 301 Abs 3 Satz 3:** Haftet der Drittschuldner dem betreibenden Gläubiger für den Schaden? Bei einem Verstoß (`verstoss301`) für den Schaden, der ‚dadurch‘ entsteht (Wertung): `besteht`; sonst ‚nicht geregelt‘.
+/-- **§ 301 Abs 3 Satz 3:** Haftet der Drittschuldner dem betreibenden Gläubiger für den Schaden? Bei einem Verstoß am Stichtag (`verstossAm301`, mit der Erklärungsfrist) für den Schaden, der ‚dadurch‘ entsteht (Wertung): `besteht`; sonst ‚nicht geregelt‘. `none` wie `verstossAm301`.
     * @key p301/abs3/satz3 -/
-def haftung301 (verstoss dadurch : Wertung) : Ausgang :=
-  folgeWenn (Wertung.und verstoss dadurch)
+def haftung301 (k : Fristkalender) (x : Erklaerung301) (stichtag : KalenderTag) (dadurch : Wertung) : Option Ausgang :=
+  (verstossAm301 k x stichtag).map fun verstoss => folgeWenn (Wertung.und verstoss dadurch)
 
 /-- **§ 301 Abs 3 Satz 4:** Sind dem Drittschuldner die Folgen bei Zustellung des Auftrags bekanntzugeben? Wenn ihm der Auftrag zugestellt wird (Tatsache): `besteht`; sonst ‚nicht geregelt‘.
     * @key p301/abs3/satz4 -/
@@ -414,10 +497,41 @@ def folgemonatsende301 (d : KalenderTag) : Nat :=
 def verstaendigungsfristEnde301 (k : Fristkalender) (beendigung : KalenderTag) : Ende :=
   Bewilligung7.rahmen7 .keine .zpo126 k (folgemonatsende301 beendigung + 7)
 
-/-- **§ 301 Abs 4 Satz 2:** Wie viel (Cent) des Schadens ersetzt der Drittschuldner, der die Verständigung nach Abs 4 versäumt hat (Haftung nach `haftung301`)? Höchstens 1 000 Euro je Bezugsende.
+/-- **§ 301 Abs 4 Satz 2:** Wie viel (Cent) des Schadens ersetzt der Drittschuldner höchstens, der die Verständigung nach Abs 4 versäumt hat? Höchstens 1 000 Euro je Bezugsende und nie mehr als der Schaden.
     * @key p301/abs4 -/
 def hoechstbetrag301 (schaden : Nat) : Nat :=
   min schaden 100000
+
+/-- Die Lage der Verständigung nach § 301 Abs 4 (Tatsachen und Wertungen). -/
+structure Verstaendigung301 where
+  /-- Ob eine wiederkehrende Forderung gepfändet wurde. -/
+  wiederkehrend : Bool
+  /-- Ob die Beendigung des Rechtsverhältnisses nach wie vor besteht. -/
+  nachWieVor : Bool
+  /-- Tag der Beendigung. -/
+  beendigung : KalenderTag
+  /-- Tag der Verständigung; keine: `none`. -/
+  verstaendigt : Option KalenderTag
+  /-- Wie die Verständigung ausgefallen ist (ohne Verständigung ohne Bedeutung). -/
+  inhalt : Erfuellung301
+  /-- Verschulden an der Nichterfüllung (Wertung). -/
+  schuldhaft : Wertung
+  /-- Vorsatz oder grobe Fahrlässigkeit bei unrichtiger oder unvollständiger Verständigung (Wertung). -/
+  vorsatzOderGrob : Wertung
+  deriving DecidableEq, Repr
+
+/-- **§ 301 Abs 4 mit Abs 3 Satz 3:** Haftet der Drittschuldner dem betreibenden Gläubiger für den Betrag (Cent) des Schadens, der ‚dadurch‘ (Wertung) entsteht, dass er die Verständigung nach Abs 4 nicht oder fehlerhaft erfüllt? Ohne Pflicht nach `verstaendigung301` ‚nicht geregelt‘. Sonst ‚Abs. 3 ist anzuwenden‘: Verstoß am Stichtag nach der Verständigungsfrist (`nichtErfuellt301` mit `verstaendigungsfristEnde301`, dann `verstoss301`); ein Betrag über `hoechstbetrag301` des Schadens ist `ausgeschlossen` (‚beschränkt‘), bis dahin haftet er bei Verstoß und Ursache (`besteht`, sonst ‚nicht geregelt‘, offen bleibt `offen`). Eine Verständigung oder ein Stichtag vor der Beendigung ist unmöglich: `none`.
+    * @key p301/abs4 -/
+def haftungAbs4_301 (k : Fristkalender) (v : Verstaendigung301) (stichtag : KalenderTag) (dadurch : Wertung)
+    (schaden betrag : Nat) : Option Ausgang :=
+  let vor := fun (d : KalenderTag) => d.val.toTag < v.beendigung.val.toTag
+  if vor stichtag || (match v.verstaendigt with | some d => vor d | none => false) then none
+  else match verstaendigung301 v.wiederkehrend v.nachWieVor with
+    | .besteht =>
+      let n := nichtErfuellt301 (verstaendigungsfristEnde301 k v.beendigung) v.verstaendigt stichtag
+      if hoechstbetrag301 schaden < betrag then some .ausgeschlossen
+      else some (folgeWenn (Wertung.und (verstoss301 n v.inhalt v.schuldhaft v.vorsatzOderGrob) dadurch))
+    | x => some x
 
 /-! ## Kosten der Erklärung (§ 302) -/
 
@@ -554,15 +668,27 @@ theorem begruendung300a_beispiele :
     begruendung300a (kt 2026 3 2) true true = some (kt 2026 3 2) ∧ begruendung300a (kt 2026 3 2) true false = none ∧
     begruendung300a (kt 2026 3 2) false false = some (kt 2026 3 2) := by decide
 
-/-- **§ 301 Abs 1 Satz 1 (Beispiele):** Ohne anderen Antrag und ohne zustellenden Verwalter hat das Gericht den Auftrag zu erteilen; obliegt die Zustellung dem Verwalter (bestellt, Forderung von ihm ermittelt) oder hat der Gläubiger anderes beantragt, ‚nicht geregelt‘. -/
+/-- **§ 301 Abs 1 Satz 1 und Abs 5 (Beispiele):** Ohne Verwalter und ohne anderen Antrag hat das Gericht den Auftrag zu erteilen; obliegt die Zustellung dem Verwalter (bestellt, Forderung von ihm ermittelt) oder hat der Gläubiger anderes beantragt, ‚nicht geregelt‘. Verwalter bestellt, Forderung nicht von ihm ermittelt: nach `Lesart301.abs1` das Gericht, nach `Lesart301.abs5` der Verwalter; zusammen für Gericht und Verwalter `offen` (nicht mehr beide zuständig). -/
 theorem auftrag301_beispiele :
-    auftrag301 false false false = .besteht ∧ auftrag301 false true false = .besteht ∧
-    auftrag301 false true true = .nichtGeregelt ∧ auftrag301 true false false = .nichtGeregelt := by decide
+    auftrag301 false false false = .besteht ∧ auftrag301 false true true = .nichtGeregelt ∧
+    auftrag301 true false false = .nichtGeregelt ∧
+    auftragNach301 .abs1 false true false = .besteht ∧ auftragNach301 .abs5 false true false = .nichtGeregelt ∧
+    auftrag301 false true false = .offen ∧
+    verwalterNach301 .abs1 true false .zustaendig = .nichtGeregelt ∧ verwalterNach301 .abs5 true false .zustaendig = .besteht ∧
+    verwalterNach301 .abs1 true false .pflicht = .nichtGeregelt ∧ verwalterNach301 .abs5 true false .pflicht = .ausgeschlossen ∧
+    verwalter301 true false .zustaendig = .offen ∧ verwalter301 true false .pflicht = .offen ∧
+    verwalter301 true true .zustaendig = .besteht ∧ verwalter301 true true .pflicht = .ausgeschlossen ∧
+    verwalter301 false false .zustaendig = .nichtGeregelt ∧ verwalter301 false true .pflicht = .nichtGeregelt := by decide
 
-/-- **§ 301 Abs 5 und § 294 Abs 2 Satz 2 (für alle Eingaben):** Darf der Verwalter nach § 294 auffordern, obliegt ihm auch der Auftrag nach § 301 Abs 5; eine unbedingte Pflicht hat er nie. -/
+/-- **§ 301 Abs 1 und Abs 5 (für alle Eingaben und jede Lesart):** Nie sind Gericht und Verwalter zugleich für den Auftrag zuständig: gibt `auftragNach301` `besteht`, gibt `verwalterNach301` für die Zuständigkeit ‚nicht geregelt‘. -/
+theorem auftrag301_verwalter301 (l : Lesart301) (b e : Bool) (h : auftragNach301 l false b e = .besteht) :
+    verwalterNach301 l b e .zustaendig = .nichtGeregelt := by
+  cases l <;> cases b <;> cases e <;> simp_all [auftragNach301, verwalterNach301, Pfaendung294.verwalter294]
+
+/-- **§ 301 Abs 5 und § 294 Abs 2 Satz 2 (für alle Eingaben):** Darf der Verwalter nach § 294 auffordern, obliegt ihm auch der Auftrag nach § 301 Abs 5 (nach beiden Lesarten); eine unbedingte Pflicht hat er nie. -/
 theorem verwalter301_aufforderung294 (b e : Bool) (h : Pfaendung294.aufforderung294 b e = .besteht) :
-    verwalter301 b .zustaendig = .besteht ∧ verwalter301 b .pflicht = .ausgeschlossen := by
-  cases b <;> cases e <;> simp_all [Pfaendung294.aufforderung294, verwalter301]
+    verwalter301 b e .zustaendig = .besteht ∧ verwalter301 b e .pflicht = .ausgeschlossen := by
+  cases b <;> cases e <;> simp_all [Pfaendung294.aufforderung294, verwalter301, verwalterNach301, beide5b]
 
 /-- **Wochenfrist (für alle Kalender und Tage):** Das frühe Ende der Erklärungsfrist ist das Ende der Vierwochenfrist nach § 125 ZPO (`ZPO.Fristberechnung125.wochenfristEnde`). -/
 theorem erklaerungsfrist301_woche (k : Fristkalender) (z : KalenderTag) :
@@ -604,24 +730,85 @@ theorem uebersendung301_wie303 (b : Bool) (e : Einzieher303) :
     uebersendung301 b (.abschrift e) = berechtigt303 b e := by
   cases b <;> cases e <;> rfl
 
-/-- **§ 301 Abs 3 Satz 1 und 2 (Beispiele):** Schuldhaft keine Erklärung, Drittschuldner obsiegt, Gläubiger nicht überklagt: Kosten aufzuerlegen; überklagt ohne § 43 Abs 2: ‚nicht geregelt‘; überklagt mit offenem § 43 Abs 2: `offen`; Drittschuldner unterliegt: ‚nicht geregelt‘; richtig erklärt: ‚nicht geregelt‘. -/
-theorem kosten301_beispiele :
-    kosten301 (verstoss301 .nicht .ja .nein) true 100000 100000 .nein = .besteht ∧
-    kosten301 (verstoss301 .nicht .ja .nein) true 100001 100000 .nein = .nichtGeregelt ∧
-    kosten301 (verstoss301 .unrichtig .nein .ja) true 200000 100000 .offen = .offen ∧
-    kosten301 (verstoss301 .nicht .ja .nein) false 100000 100000 .nein = .nichtGeregelt ∧
-    kosten301 (verstoss301 .richtig .ja .ja) true 100000 100000 .ja = .nichtGeregelt := by decide
+/-- **§ 301 Abs 3 (nicht erfüllt, Beispiele):** Zustellung des Auftrags am 10. November 2026, Fristende 8. Dezember (Feiertag), mit Verschiebung 9. Dezember. Ohne Abgabe: am 8. 12. läuft die Frist noch (`nein`), am 9. `offen`, am 10. nicht erfüllt. Abgabe am 9. 12.: nach `Verspaetung301.nichtErfuellt` `offen` (Rahmen), nach `Verspaetung301.nachInhalt` erfüllt; zusammen `offen`. Abgabe am 10. 12.: die Lesarten weichen ab (`offen`). Abgabe am 8. 12.: erfüllt. Abgabe am 12. 12., beurteilt am 10.: am Stichtag noch nicht abgegeben, nicht erfüllt; eine Abgabe am Stichtag selbst zählt (nach `Verspaetung301.nachInhalt` erfüllt). -/
+theorem nichtErfuellt301_beispiele :
+    nichtErfuellt301 (erklaerungsfristEnde301 argKalender (kt 2026 11 10)) none (kt 2026 12 8) = .nein ∧
+    nichtErfuellt301 (erklaerungsfristEnde301 argKalender (kt 2026 11 10)) none (kt 2026 12 9) = .offen ∧
+    nichtErfuellt301 (erklaerungsfristEnde301 argKalender (kt 2026 11 10)) none (kt 2026 12 10) = .ja ∧
+    nichtErfuelltNach301 .nichtErfuellt (erklaerungsfristEnde301 argKalender (kt 2026 11 10)) (some (kt 2026 12 9)) (kt 2026 12 20) = .offen ∧
+    nichtErfuelltNach301 .nachInhalt (erklaerungsfristEnde301 argKalender (kt 2026 11 10)) (some (kt 2026 12 9)) (kt 2026 12 20) = .nein ∧
+    nichtErfuelltNach301 .nichtErfuellt (erklaerungsfristEnde301 argKalender (kt 2026 11 10)) (some (kt 2026 12 10)) (kt 2026 12 20) = .ja ∧
+    nichtErfuellt301 (erklaerungsfristEnde301 argKalender (kt 2026 11 10)) (some (kt 2026 12 10)) (kt 2026 12 20) = .offen ∧
+    nichtErfuellt301 (erklaerungsfristEnde301 argKalender (kt 2026 11 10)) (some (kt 2026 12 8)) (kt 2026 12 20) = .nein ∧
+    nichtErfuellt301 (erklaerungsfristEnde301 argKalender (kt 2026 11 10)) (some (kt 2026 12 12)) (kt 2026 12 10) = .ja ∧
+    nichtErfuelltNach301 .nachInhalt (erklaerungsfristEnde301 argKalender (kt 2026 11 10)) (some (kt 2026 12 10)) (kt 2026 12 10) = .nein := by
+  decide +kernel
 
-/-- **§ 301 Abs 3 Satz 2 und § 43 ZPO (für alle Eingaben):** Ergibt `kosten301` die Kosten, weil der Gläubiger nicht mehr eingeklagt hat, als gerechtfertigt war, sieht `ZPO.Kosten.kostenfolge` mit dem gerechtfertigten Betrag als zugesprochenem gleich vollen Ersatz durch den Beklagten vor. -/
-theorem kosten301_wie_kostenfolge (k g : Nat) (e : ZPO.Kosten.Ermessen) (h : k ≤ g) :
-    kosten301 .ja true k g .nein = .besteht ∧ ZPO.Kosten.kostenfolge k g e = .beklagterErsetztAlles := by
+/-- **§ 301 Abs 3 Satz 1 bis 3 (Kosten und Haftung mit Frist, Beispiele):** Zustellung am 10. November 2026, keine Erklärung, schuldhaft; Drittschuldner obsiegt, Gläubiger nicht überklagt. Beurteilt am 10. 12.: Kosten aufzuerlegen, Haftung bei Ursache; am 9. 12. (Rahmen der Verschiebung) beides `offen`; am 8. 12. läuft die Frist noch: ‚nicht geregelt‘. Rechtzeitige richtige Erklärung am 8. 12.: ‚nicht geregelt‘; rechtzeitige grob fahrlässig unrichtige: Kosten. Überklagt ohne § 43 Abs 2: ‚nicht geregelt‘; mit offenem § 43 Abs 2: `offen`; Drittschuldner unterliegt: ‚nicht geregelt‘. Stichtag oder Abgabe vor der Zustellung: unmöglich; eine richtige Abgabe am Zustelltag: ‚nicht geregelt‘. -/
+theorem kosten301_beispiele :
+    kosten301 argKalender ⟨kt 2026 11 10, none, .richtig, .ja, .nein⟩ (kt 2026 12 10) true 100000 100000 .nein = some .besteht ∧
+    haftung301 argKalender ⟨kt 2026 11 10, none, .richtig, .ja, .nein⟩ (kt 2026 12 10) .ja = some .besteht ∧
+    kosten301 argKalender ⟨kt 2026 11 10, none, .richtig, .ja, .nein⟩ (kt 2026 12 9) true 100000 100000 .nein = some .offen ∧
+    haftung301 argKalender ⟨kt 2026 11 10, none, .richtig, .ja, .nein⟩ (kt 2026 12 9) .ja = some .offen ∧
+    kosten301 argKalender ⟨kt 2026 11 10, none, .richtig, .ja, .nein⟩ (kt 2026 12 8) true 100000 100000 .nein = some .nichtGeregelt ∧
+    kosten301 argKalender ⟨kt 2026 11 10, some (kt 2026 12 8), .richtig, .ja, .ja⟩ (kt 2026 12 20) true 100000 100000 .ja =
+      some .nichtGeregelt ∧
+    kosten301 argKalender ⟨kt 2026 11 10, some (kt 2026 12 8), .unrichtig, .nein, .ja⟩ (kt 2026 12 20) true 100000 100000 .nein =
+      some .besteht ∧
+    haftung301 argKalender ⟨kt 2026 11 10, some (kt 2026 12 8), .unvollstaendig, .ja, .nein⟩ (kt 2026 12 20) .ja = some .nichtGeregelt ∧
+    kosten301 argKalender ⟨kt 2026 11 10, none, .richtig, .ja, .nein⟩ (kt 2026 12 10) true 100001 100000 .nein = some .nichtGeregelt ∧
+    kosten301 argKalender ⟨kt 2026 11 10, none, .richtig, .ja, .nein⟩ (kt 2026 12 10) true 100001 100000 .offen = some .offen ∧
+    kosten301 argKalender ⟨kt 2026 11 10, none, .richtig, .ja, .nein⟩ (kt 2026 12 10) false 100000 100000 .ja = some .nichtGeregelt ∧
+    haftung301 argKalender ⟨kt 2026 11 10, none, .richtig, .ja, .nein⟩ (kt 2026 12 10) .nein = some .nichtGeregelt ∧
+    haftung301 argKalender ⟨kt 2026 11 10, none, .richtig, .ja, .nein⟩ (kt 2026 11 9) .ja = none ∧
+    haftung301 argKalender ⟨kt 2026 11 10, some (kt 2026 11 9), .richtig, .ja, .nein⟩ (kt 2026 12 10) .ja = none ∧
+    haftung301 argKalender ⟨kt 2026 11 10, some (kt 2026 11 10), .richtig, .ja, .nein⟩ (kt 2026 12 10) .ja = some .nichtGeregelt := by
+  decide +kernel
+
+/-- **§ 301 Abs 3 Satz 1 und 3 (Verstoß, Beispiele):** Nicht erfüllt: das Verschulden; erfüllt, unrichtig oder unvollständig: Vorsatz oder grobe Fahrlässigkeit; richtig: kein Verstoß; offen, ob erfüllt: gleiche Zweige geben ihr Ergebnis, sonst `offen`. -/
+theorem verstoss301_beispiele :
+    verstoss301 .ja .richtig .ja .nein = .ja ∧ verstoss301 .nein .richtig .ja .ja = .nein ∧
+    verstoss301 .nein .unrichtig .nein .ja = .ja ∧ verstoss301 .nein .unvollstaendig .ja .nein = .nein ∧
+    verstoss301 .offen .unrichtig .ja .ja = .ja ∧ verstoss301 .offen .richtig .ja .nein = .offen := by decide
+
+/-- **§ 301 Abs 3 Satz 2 und § 43 ZPO (für alle Eingaben):** Gibt der Drittschuldner bis zum Stichtag keine Erklärung ab, ist das Fristende vor dem Stichtag sicher vorbei und schuldhaft, und hat der Gläubiger nicht mehr eingeklagt, als gerechtfertigt war, ergibt `kosten301` die Kosten, und `ZPO.Kosten.kostenfolge` sieht mit dem gerechtfertigten Betrag als zugesprochenem gleich vollen Ersatz durch den Beklagten vor. -/
+theorem kosten301_wie_kostenfolge (k : Fristkalender) (z t : KalenderTag) (inh : Erfuellung301) (vg : Wertung) (kb g : Nat)
+    (e : ZPO.Kosten.Ermessen) (h : kb ≤ g) (hz : z.val.toTag ≤ t.val.toTag)
+    (hf : (erklaerungsfristEnde301 k z).rechtzeitig t.val.toTag = .nein) :
+    kosten301 k ⟨z, none, inh, .ja, vg⟩ t true kb g .nein = some .besteht ∧
+      ZPO.Kosten.kostenfolge kb g e = .beklagterErsetztAlles := by
   constructor
-  · simp [kosten301, h, Wertung.ofBool, Wertung.oder, Wertung.und, folgeWenn]
+  · have hz' : ¬ t.val.toTag < z.val.toTag := by omega
+    simp [kosten301, verstossAm301, hz', nichtErfuellt301, nichtErfuelltNach301, hf, verstoss301, h, Wertung.nicht,
+      Wertung.ofBool, Wertung.oder, Wertung.und, folgeWenn]
   · simp [ZPO.Kosten.kostenfolge, h]
 
-/-- **§ 301 Abs 3 Satz 3 und Abs 4 (Grenzen):** Haftung nur mit Verstoß und Ursache; die Haftung nach Abs 4 ist höchstens 1 000 Euro (genau 1 000 Euro bleibt, ein Cent mehr wird gekappt) und nie mehr als der Schaden. -/
-theorem haftung301_grenzen :
-    haftung301 .ja .ja = .besteht ∧ haftung301 .ja .nein = .nichtGeregelt ∧ haftung301 .offen .ja = .offen ∧
+/-- **§ 301 Abs 4 (Haftung mit Frist und Obergrenze, Beispiele):** Wiederkehrende Forderung, Beendigung am 15. Jänner 2027, Ende der Verständigungsfrist Sonntag, 7. März (mit Verschiebung 8. März). Keine Verständigung, schuldhaft, Schaden 1 500 Euro: beurteilt am 9. März haftet er für 1 000 Euro, nicht für 1 000,01 Euro; am 8. März `offen`; am 7. März läuft die Frist noch (‚nicht geregelt‘). Rechtzeitige richtige Verständigung am 5. März: ‚nicht geregelt‘. Schaden 500 Euro: 500 Euro ja, 500,01 Euro nein. Keine wiederkehrende Forderung: ‚nicht geregelt‘. Stichtag oder Verständigung vor der Beendigung: unmöglich; eine richtige Verständigung am Tag der Beendigung und ein Stichtag an diesem Tag: ‚nicht geregelt‘. -/
+theorem haftung301_abs4 :
+    haftungAbs4_301 argKalender ⟨true, true, kt 2027 1 15, none, .richtig, .ja, .nein⟩ (kt 2027 3 9) .ja 150000 100000 = some .besteht ∧
+    haftungAbs4_301 argKalender ⟨true, true, kt 2027 1 15, none, .richtig, .ja, .nein⟩ (kt 2027 3 9) .ja 150000 100001 =
+      some .ausgeschlossen ∧
+    haftungAbs4_301 argKalender ⟨true, true, kt 2027 1 15, none, .richtig, .ja, .nein⟩ (kt 2027 3 8) .ja 150000 100000 = some .offen ∧
+    haftungAbs4_301 argKalender ⟨true, true, kt 2027 1 15, none, .richtig, .ja, .nein⟩ (kt 2027 3 7) .ja 150000 100000 =
+      some .nichtGeregelt ∧
+    haftungAbs4_301 argKalender ⟨true, true, kt 2027 1 15, some (kt 2027 3 5), .richtig, .ja, .ja⟩ (kt 2027 3 9) .ja 150000 1000 =
+      some .nichtGeregelt ∧
+    haftungAbs4_301 argKalender ⟨true, true, kt 2027 1 15, none, .richtig, .ja, .nein⟩ (kt 2027 3 9) .ja 50000 50000 = some .besteht ∧
+    haftungAbs4_301 argKalender ⟨true, true, kt 2027 1 15, none, .richtig, .ja, .nein⟩ (kt 2027 3 9) .ja 50000 50001 =
+      some .ausgeschlossen ∧
+    haftungAbs4_301 argKalender ⟨false, true, kt 2027 1 15, none, .richtig, .ja, .nein⟩ (kt 2027 3 9) .ja 50000 1000 =
+      some .nichtGeregelt ∧
+    haftungAbs4_301 argKalender ⟨true, true, kt 2027 1 15, none, .richtig, .ja, .nein⟩ (kt 2027 1 14) .ja 50000 1000 = none ∧
+    haftungAbs4_301 argKalender ⟨true, true, kt 2027 1 15, some (kt 2027 1 14), .richtig, .ja, .nein⟩ (kt 2027 3 9) .ja 50000 1000 =
+      none ∧
+    haftungAbs4_301 argKalender ⟨true, true, kt 2027 1 15, some (kt 2027 1 15), .richtig, .ja, .nein⟩ (kt 2027 3 9) .ja 50000 1000 =
+      some .nichtGeregelt ∧
+    haftungAbs4_301 argKalender ⟨true, true, kt 2027 1 15, none, .richtig, .ja, .nein⟩ (kt 2027 1 15) .ja 50000 1000 =
+      some .nichtGeregelt := by
+  decide +kernel
+
+/-- **§ 301 Abs 4 (Grenzen):** genau 1 000 Euro bleibt, ein Cent mehr wird gekappt, und nie mehr als der Schaden. -/
+theorem hoechstbetrag301_grenzen :
     hoechstbetrag301 100000 = 100000 ∧ hoechstbetrag301 100001 = 100000 ∧ hoechstbetrag301 5000 = 5000 := by decide
 
 /-- **§ 301 Abs 4 (für alle Schäden):** höchstens 1 000 Euro und höchstens der Schaden. -/
