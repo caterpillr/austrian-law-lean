@@ -94,6 +94,8 @@ Ja. Geprüft:
   `test_gruppen_formal`, `test_gesetzesgruppen`, `test_gesetze`, `test_umfang_karte`, `test_stand_daten`,
   `test_merge_stand`, `test_module_erzeugen`, `test_parallel`, `test_integrieren`.
 
+- Negativkontrollen `nice -n 10 ionice -c3 verify/check_negative.sh` am Ende einmal: **OK, 31 Kontrollen, alle abgelehnt (1350 s)**.
+
 Auffälligkeit, nicht von den Änderungen: `hinweise` meldet in der **alten und der neuen** Fassung zwei Fehler
 (`EO/Einstellung148.lean:101`, `EO/Wiederversteigerung205.lean:98`, ECLI:AT:LG00129:2005:RKR0000015). Die Ursache liegt im
 aktuellen `.ris-cache` (Änderung durch andere Sitzungen), nicht im Code. Das Gate wird daran unabhängig von diesem Branch rot.
