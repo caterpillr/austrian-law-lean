@@ -12,6 +12,7 @@ dass die Nummern der Instanzen Bestimmungen ihres Gesetzes sind; und dass Karte,
 from __future__ import annotations
 
 import json
+import os
 import re
 import shutil
 import sys
@@ -149,6 +150,19 @@ class Echt(unittest.TestCase):
         (`.ris-cache/gruppen/<Gesetzesnummer>_<Stichtag>.json`, auch der des Haupt-Checkouts), gegen deren Nummern."""
         umfang = {(e["kreis"], e["gesetzesnummer"]): e["dokumente"] for e in UMFANG["gesetze"]}
         geprueft = 0
+        verzeichnisse: dict[Path, dict[str, list[Path]]] = {}   # je Zwischenspeicher: Namen der Dateien `<vorn>JJJJ-MM-TT.json` nach `vorn`
+
+        def andere_staende(ordner: Path, vorn: str) -> list[Path]:
+            """Wie `sorted((ordner / UNTER).glob(f"{vorn}????-??-??.json"))`, aber das Verzeichnis (tausende Dateien) nur einmal lesen."""
+            if ordner not in verzeichnisse:
+                nach_vorn: dict[str, list[Path]] = {}
+                unter = ordner / gruppen_formal.UNTER
+                for n in sorted(os.listdir(unter)) if unter.is_dir() else []:
+                    if re.fullmatch(r".{4}-.{2}-.{2}\.json", n[-15:]) and len(n) > 15 and not n.startswith("."):
+                        nach_vorn.setdefault(n[:-15], []).append(unter / n)
+                verzeichnisse[ordner] = nach_vorn
+            return verzeichnisse[ordner].get(vorn, [])
+
         for i in self.liste:
             self.assertLessEqual(len(i.dokumente), umfang[(i.kreis, i.gesetzesnummer)] + 2, f"{i.gruppe} {i.gesetzesnummer}: mehr Nummern als Dokumente")
             # Landesrecht liegt unter `land_<Land>_<Nummer>_…` (`Quelle.bestimmungen(…, land=…)`), Bundesrecht unter `<Nummer>_…`
@@ -162,7 +176,7 @@ class Echt(unittest.TestCase):
             # unter `<Name ohne Stichtag>_<Datum>.json`; ihre Nummern gehören ebenfalls zum Gesetz.
             vorn = name[: -len(f"{gruppen_formal.STICHTAG}.json")]
             for ordner in zwischenspeicher.leseverzeichnisse(ROOT):
-                for andere in sorted((ordner / gruppen_formal.UNTER).glob(f"{vorn}????-??-??.json")):
+                for andere in andere_staende(ordner, vorn):
                     ids |= {d["Data"]["Metadaten"]["Technisch"]["ID"] for d in json.loads(andere.read_text(encoding="utf-8"))}
             self.assertEqual(sorted(i.dokumente - ids), [], f"{i.gruppe} {i.gesetzesnummer}: Nummer ist kein Dokument des Gesetzes")
             geprueft += 1
@@ -189,15 +203,20 @@ class Echt(unittest.TestCase):
         self.assertEqual([i for i in self.liste if i.kreis is None], [], "jede Instanz steht in site/umfang.json")
         ge.je_gesetz(self.liste)  # wirft bei einer doppelten Vorschrift
         gruppen = {g["id"]: g for g in gg.laden(ROOT)}
+        pruefer = {gid: gg.pruefer(g["regel"]) for gid, g in gruppen.items()}
+        erster: dict[tuple, dict] = {}   # der erste Eintrag je (Kreis, Gesetzesnummer), wie `next(...)` ihn fände
+        for x in UMFANG["gesetze"]:
+            erster.setdefault((x["kreis"], x["gesetzesnummer"]), x)
         for i in self.liste:
-            e = next(x for x in UMFANG["gesetze"] if x["kreis"] == i.kreis and x["gesetzesnummer"] == i.gesetzesnummer)
-            self.assertTrue(gg.passt(gruppen[i.gruppe]["regel"], e), f"{i.gruppe}: {e['titel']}")
+            e = erster[(i.kreis, i.gesetzesnummer)]
+            self.assertTrue(pruefer[i.gruppe](e), f"{i.gruppe}: {e['titel']}")
 
     def test_instanzen_sind_alle_mitglieder(self) -> None:
         """Eine formal erfasste Gruppe hat zu jedem Eintrag in `site/umfang.json` eine Instanz (sonst zählt ein Teil nicht)."""
         gruppen = {g["id"]: g for g in gg.laden(ROOT)}
         for gid in ge.dateien():
-            soll = {(e["kreis"], e["gesetzesnummer"]) for e in UMFANG["gesetze"] if gg.passt(gruppen[gid]["regel"], e)}
+            passt_zu = gg.pruefer(gruppen[gid]["regel"])
+            soll = {(e["kreis"], e["gesetzesnummer"]) for e in UMFANG["gesetze"] if passt_zu(e)}
             ist = {(i.kreis, i.gesetzesnummer) for i in self.liste if i.gruppe == gid}
             self.assertEqual(ist - soll, set(), f"{gid}: Instanz ohne Eintrag in der Gruppe")
             # Die Daten sind vom 16. 12. 2026, der Umfang vom 9. 12. 2026: Mitglieder ohne Instanz kann es nur geben, wenn der Umfang jünger ist.
