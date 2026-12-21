@@ -29,7 +29,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/EO/Existenzminimum.lean",
-        "AustrianLawLean/EO/Forderungen289.lean"
+        "AustrianLawLean/EO/Forderungen289.lean",
+        "AustrianLawLean/EO/Kontenschutz292i.lean"
       ],
       "historisch": [
         "NOR12037741",
@@ -46,8 +47,13 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/EO/Drittschuldner292f.lean",
+        "AustrianLawLean/EO/Einmalig291d.lean",
         "AustrianLawLean/EO/Existenzminimum.lean",
         "AustrianLawLean/EO/Forderungen289.lean",
+        "AustrianLawLean/EO/Freibetrag291a.lean",
+        "AustrianLawLean/EO/Pfaendung294.lean",
+        "AustrianLawLean/EO/Zusammenrechnung292.lean",
         "AustrianLawLean/Faelle/Lohnpfaendung.lean"
       ],
       "historisch": [
@@ -65,8 +71,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/EO/Einmalig291d.lean",
         "AustrianLawLean/EO/Existenzminimum.lean",
         "AustrianLawLean/EO/Forderungen289.lean",
+        "AustrianLawLean/EO/Freibetrag291a.lean",
         "AustrianLawLean/Faelle/Lohnpfaendung.lean"
       ],
       "historisch": [
@@ -83,8 +91,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/EO/Einmalig291d.lean",
         "AustrianLawLean/EO/Existenzminimum.lean",
         "AustrianLawLean/EO/Forderungen289.lean",
+        "AustrianLawLean/EO/Freibetrag291a.lean",
         "AustrianLawLean/Faelle/Lohnpfaendung.lean"
       ],
       "historisch": [
@@ -101,9 +111,14 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/EO/Drittschuldner292f.lean",
+        "AustrianLawLean/EO/Einmalig291d.lean",
         "AustrianLawLean/EO/Existenzminimum.lean",
         "AustrianLawLean/EO/Forderungen289.lean",
+        "AustrianLawLean/EO/Freibetrag291a.lean",
+        "AustrianLawLean/EO/Kontenschutz292i.lean",
         "AustrianLawLean/EO/Unterhaltsexekution.lean",
+        "AustrianLawLean/EO/Zusammenrechnung292.lean",
         "AustrianLawLean/Faelle/Lohnpfaendung.lean"
       ]
     },
@@ -118,7 +133,10 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/EO/Forderungen289.lean",
+        "AustrianLawLean/EO/Freibetrag291a.lean",
+        "AustrianLawLean/EO/Kontenschutz292i.lean",
         "AustrianLawLean/EO/Unterhaltsexekution.lean",
+        "AustrianLawLean/EO/Zusammenrechnung292.lean",
         "AustrianLawLean/Faelle/Lohnpfaendung.lean"
       ]
     },
@@ -207,7 +225,8 @@
       "dateien": [
         "AustrianLawLean/AbgEO/Sachen.lean",
         "AustrianLawLean/EO/Abbruch277b.lean",
-        "AustrianLawLean/EO/Einstellung39.lean"
+        "AustrianLawLean/EO/Einstellung39.lean",
+        "AustrianLawLean/EO/Pfaendung294.lean"
       ]
     },
     {
@@ -698,7 +717,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/EO/Exekutionspaket19.lean"
+        "AustrianLawLean/EO/Exekutionspaket19.lean",
+        "AustrianLawLean/EO/Pfaendung294.lean"
       ]
     },
     {
@@ -1003,6 +1023,7 @@
       "dateien": [
         "AustrianLawLean/EO/Abbruch277b.lean",
         "AustrianLawLean/EO/Pfaendung253.lean",
+        "AustrianLawLean/EO/Pfaendung294.lean",
         "AustrianLawLean/EO/Vermoegensverzeichnis47.lean"
       ],
       "historisch": [
@@ -1275,7 +1296,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/EO/Bewilligungsverfahren54b.lean"
+        "AustrianLawLean/EO/Bewilligungsverfahren54b.lean",
+        "AustrianLawLean/EO/Freibetrag291a.lean",
+        "AustrianLawLean/EO/Kontenschutz292i.lean"
       ]
     },
     {
@@ -1555,6 +1578,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
+        "AustrianLawLean/EO/Drittschuldner292f.lean",
         "AustrianLawLean/EO/Kosten74.lean"
       ]
     },
@@ -2365,6 +2389,7 @@
       "hash_stand": "2026-12-20",
       "dateien": [
         "AustrianLawLean/EO/Erloes282b.lean",
+        "AustrianLawLean/EO/Umfang299.lean",
         "AustrianLawLean/EO/Verteilung122.lean"
       ],
       "historisch": [
@@ -2383,6 +2408,7 @@
       "dateien": [
         "AustrianLawLean/EO/Erloes282b.lean",
         "AustrianLawLean/EO/Forderungen289.lean",
+        "AustrianLawLean/EO/Umfang299.lean",
         "AustrianLawLean/EO/Verteilung122.lean"
       ]
     },
@@ -3232,6 +3258,7 @@
       "hash_stand": "2026-12-21",
       "dateien": [
         "AustrianLawLean/EO/Edikt167.lean",
+        "AustrianLawLean/EO/Kontenschutz292i.lean",
         "AustrianLawLean/EO/Verwertung269.lean"
       ]
     },
@@ -4563,6 +4590,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
+        "AustrianLawLean/EO/Pfaendung294.lean",
         "AustrianLawLean/EO/Verkaufsverwahrung274f.lean",
         "AustrianLawLean/EO/Versteigerungsort274.lean",
         "AustrianLawLean/EO/Verwahrung258.lean",
@@ -5411,7 +5439,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/EO/Forderungen289.lean"
+        "AustrianLawLean/EO/Forderungen289.lean",
+        "AustrianLawLean/EO/Pfaendung294.lean"
       ],
       "historisch": [
         "NOR12038175"
@@ -5427,7 +5456,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/EO/Forderungen289.lean"
+        "AustrianLawLean/EO/Forderungen289.lean",
+        "AustrianLawLean/EO/Kontenschutz292i.lean",
+        "AustrianLawLean/EO/Zusammenrechnung292.lean"
       ],
       "historisch": [
         "NOR12021219"
@@ -5456,7 +5487,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/EO/Forderungen289.lean"
+        "AustrianLawLean/EO/Einmalig291d.lean",
+        "AustrianLawLean/EO/Forderungen289.lean",
+        "AustrianLawLean/EO/Zusammenrechnung292.lean"
       ],
       "historisch": [
         "NOR12021226"
@@ -5472,7 +5505,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/EO/Forderungen289.lean"
+        "AustrianLawLean/EO/Forderungen289.lean",
+        "AustrianLawLean/EO/Pfaendung294.lean"
+      ],
+      "historisch": [
+        "NOR12021242"
       ]
     },
     {
@@ -5485,7 +5522,343 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
+        "AustrianLawLean/EO/Einmalig291d.lean",
         "AustrianLawLean/EO/Forderungen289.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "291c",
+      "dokumentnummer": "NOR40234152",
+      "hash": "sha256:57dcf0fa5cfdafd25d045408245045ef6041d2c89ec66410a03204341ebbc4d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Freibetrag291a.lean"
+      ],
+      "historisch": [
+        "NOR12021223"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "291e",
+      "dokumentnummer": "NOR40234154",
+      "hash": "sha256:28335a1e3722ff0ea3de8e7e0610c44fd1404f9ca17efca1b667d74b197c9f60",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Einmalig291d.lean"
+      ],
+      "historisch": [
+        "NOR12021225"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "291f",
+      "dokumentnummer": "NOR40233812",
+      "hash": "sha256:fd919a5663d01d7c0df988e38353bcda486f2f4a57c86387d7e3aca99fd86233",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Einmalig291d.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "292a",
+      "dokumentnummer": "NOR40233793",
+      "hash": "sha256:ec4a3fc26e2e80504efa1767c58766a141a50f5910f77461bf5212d4fabfd7e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Zusammenrechnung292.lean"
+      ],
+      "historisch": [
+        "NOR12021227"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "292b",
+      "dokumentnummer": "NOR40233794",
+      "hash": "sha256:38679210f5abcfb1442fb4d65eb77a3a4a6bed6d8350b8adb9680d8349c4217b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Freibetrag291a.lean",
+        "AustrianLawLean/EO/Zusammenrechnung292.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "292c",
+      "dokumentnummer": "NOR40234156",
+      "hash": "sha256:c07f4b37f2a5c8fb64f9c63e2e541cde39bcb6eaa436e73aa3d88f07939582a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Zusammenrechnung292.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "292d",
+      "dokumentnummer": "NOR40234157",
+      "hash": "sha256:fd2b4683c9895436c7f3c766ae1589370fb3de2448602b646ece1e2e842b86f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Zusammenrechnung292.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "292e",
+      "dokumentnummer": "NOR40233795",
+      "hash": "sha256:48f253e72e07828fdaeb2ae140c48ef171aac3da09c267f6f12bdaf2e55a136b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Zusammenrechnung292.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "292i",
+      "dokumentnummer": "NOR40233796",
+      "hash": "sha256:f16f9933dc46401934c35af8059c2c819be541104a440ad0714b1cf1d0777ac2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Kontenschutz292i.lean"
+      ],
+      "historisch": [
+        "NOR12036403"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "292j",
+      "dokumentnummer": "NOR40233799",
+      "hash": "sha256:e98ae12f92801df2ddac79ce8dd4d61121004601dbb527286a15a7a91d0edb3a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Kontenschutz292i.lean"
+      ],
+      "historisch": [
+        "NOR40021420"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "293",
+      "dokumentnummer": "NOR40234159",
+      "hash": "sha256:81b8c0815b202377e2f0295230824a464bd1064768b985d4c32d5963c35507b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Kontenschutz292i.lean"
+      ],
+      "historisch": [
+        "NOR12021239"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "294",
+      "dokumentnummer": "NOR40233800",
+      "hash": "sha256:7609d8149ce426a04d85b904c99aa24852331ff025561814cdd07330474660b4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Pfaendung294.lean",
+        "AustrianLawLean/EO/Umfang299.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "296",
+      "dokumentnummer": "NOR40233803",
+      "hash": "sha256:5ee7a8386d56f9f7e206f981a780e87da95cec6d1b31a54b1b30585f9c732e7a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Pfaendung294.lean"
+      ],
+      "historisch": [
+        "NOR12021243"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "297",
+      "dokumentnummer": "NOR40233802",
+      "hash": "sha256:43f7291f1baab9111041a92a44f5c76b3f559fbd13000d27f0a62c6cc92fddb6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Pfaendung294.lean",
+        "AustrianLawLean/EO/Umfang299.lean"
+      ],
+      "historisch": [
+        "NOR12021244"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "298",
+      "dokumentnummer": "NOR40234160",
+      "hash": "sha256:05186c9746a0fda46bbc194577cde3eaaa6d01d7e7dc414f194bfe01602c1c49",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Pfaendung294.lean"
+      ],
+      "historisch": [
+        "NOR12021245"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "299",
+      "dokumentnummer": "NOR40233805",
+      "hash": "sha256:769c95c5948445829becd2943080c5cab26069f9830170faf6b98ab578347841",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Umfang299.lean"
+      ],
+      "historisch": [
+        "NOR40066152"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "299a",
+      "dokumentnummer": "NOR40187913",
+      "hash": "sha256:b355a355d12b38f55960f82c61bfc94a85cde06ea698ec5bee7a680084e06d9f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Umfang299.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "300",
+      "dokumentnummer": "NOR40237129",
+      "hash": "sha256:a6bff0687893f7197dc8c7bc0cbd14802e4b5e25399f30016b35cfe1d4a5227d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Umfang299.lean"
+      ],
+      "historisch": [
+        "NOR12021248"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "292f",
+      "dokumentnummer": "NOR40233797",
+      "hash": "sha256:8ec2bda6e91ae62a4dbdc47472b3fec46d2f88bf1c531807b36e191bbb437a4d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Drittschuldner292f.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "292g",
+      "dokumentnummer": "NOR40233798",
+      "hash": "sha256:a4bea1e9141af8b3a8d4304aad0fdce41d6db3981064b56494a5600a9032a16e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Drittschuldner292f.lean",
+        "AustrianLawLean/EO/Zusammenrechnung292.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "292h",
+      "dokumentnummer": "NOR40021419",
+      "hash": "sha256:73e38a3e381175a8a4be7e655e08888beaebafc8e9eb12f8e1ceef62f93d1b40",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Drittschuldner292f.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "292k",
+      "dokumentnummer": "NOR12021237",
+      "notiz": "EO § 292k idF BGBl. Nr. 628/1991, Fassung 1. 3. 1992 bis 30. 6. 2021 (Neugliederung durch BGBl. I Nr. 86/2021, heute § 292g); nur für die Einordnung der Rechtsprechung zitiert",
+      "ausser_kraft": "2021-06-30",
+      "dateien": [
+        "AustrianLawLean/EO/Drittschuldner292f.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "294a",
+      "dokumentnummer": "NOR40214650",
+      "notiz": "EO § 294a idF BGBl. I Nr. 100/2018, Fassung 1. 1. 2020 bis 30. 6. 2021 (Neugliederung durch BGBl. I Nr. 86/2021, heute § 295); nur für die Einordnung der Rechtsprechung zitiert",
+      "ausser_kraft": "2021-06-30",
+      "dateien": [
+        "AustrianLawLean/EO/Pfaendung294.lean",
+        "AustrianLawLean/EO/Umfang299.lean"
       ]
     }
   ],
