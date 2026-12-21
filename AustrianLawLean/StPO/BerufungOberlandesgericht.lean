@@ -1,5 +1,6 @@
 import AustrianLawLean.StPO.EntscheidungOgh
 import AustrianLawLean.StPO.GerichtstagOgh
+import AustrianLawLean.StPO.NichtoeffentlicheBeratungOgh
 import AustrianLawLean.StPO.Nichtigkeitsgruende
 import AustrianLawLean.StPO.Rechtsmittelschranken
 import AustrianLawLean.StPO.Verfahrensstellen
@@ -9,7 +10,7 @@ import AustrianLawLean.StPO.Verfahrensstellen
 
 Fassung: RIS, geltende Fassung vom 20. Dezember 2026, CC BY 4.0, StPO (Gesetzesnummer `10002326`): § 295 (`NOR40093289`), § 296 (`NOR40267195`).
 
-Das Modul rechnet, **woran das Oberlandesgericht bei der Berufung gebunden ist** (§ 295 Abs 1: die der Berufung unterzogenen Punkte, der Ausspruch über die Schuld und das anzuwendende Strafgesetz; die Berufung zugunsten Mitschuldiger von Amts wegen), **das Verschlechterungsverbot und die Geldstrafe an Stelle einer bedingten Freiheitsstrafe** (§ 295 Abs 2), **den Ausschluss von Rechtsmitteln** (§ 295 Abs 3) und **wie der Oberste Gerichtshof über eine mit der Nichtigkeitsbeschwerde verbundene Berufung entscheidet** (§ 296: Akten, Zuständigkeit, nichtöffentliche Sitzung, Gerichtstag, Ladung und Vorführung, Privatbeteiligter). Brücken: Das Verschlechterungsverbot rechnet über `EntscheidungOgh.verschlimmerungsverbot` und `EntscheidungOgh.strengereStrafeNachParagraph16` (also über § 16), die Vorführung über `GerichtstagOgh.vorfuehrungNach286Abs2` und `GerichtstagOgh.vorgehenNach153Abs4`, die Z 11 über `Nichtigkeitsgruende.Nichtigkeitsgrund`.
+Das Modul rechnet, **woran das Oberlandesgericht bei der Berufung gebunden ist** (§ 295 Abs 1: die der Berufung unterzogenen Punkte, der Ausspruch über die Schuld und das anzuwendende Strafgesetz; die Berufung zugunsten Mitschuldiger von Amts wegen), **das Verschlechterungsverbot und die Geldstrafe an Stelle einer bedingten Freiheitsstrafe** (§ 295 Abs 2), **den Ausschluss von Rechtsmitteln** (§ 295 Abs 3) und **wie der Oberste Gerichtshof über eine mit der Nichtigkeitsbeschwerde verbundene Berufung entscheidet** (§ 296: Akten, Zuständigkeit, nichtöffentliche Sitzung, Gerichtstag, Ladung und Vorführung, Privatbeteiligter). Brücken: Das Verschlechterungsverbot rechnet über `EntscheidungOgh.verschlimmerungsverbot` und `EntscheidungOgh.strengereStrafeNachParagraph16` (also über § 16), die Vorführung über `GerichtstagOgh.vorfuehrungNach286Abs2` und `GerichtstagOgh.vorgehenNach153Abs4`, die Z 11 über `Nichtigkeitsgruende.Nichtigkeitsgrund`, die Zuständigkeit nach § 285i über `NichtoeffentlicheBeratungOgh.berufungZustaendigkeit285i` (ein Satz belegt für alle Eingaben, dass `oghEntscheidetUeberBerufung` und diese Funktion übereinstimmen).
 
 Zitate:
 * **§ 295 StPO:**
@@ -38,7 +39,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph 
 * **OGH RS0100300** (`ECLI:AT:OGH0002:1963:RS0100300`): »Im Verfahren über die Berufung gegen Urteile der Gerichtshöfe erster Instanz besteht kein Neuerungsverbot (Neue Milderungsgründe).« Gerechnet in `neuerungsverbotBeiBerufung` (kein Neuerungsverbot bei der Berufung gegen Urteile der Gerichtshöfe erster Instanz), ebenso RS0120232 (soweit sie das Fehlen des Neuerungsverbots bei der Berufung festhält).
 * **OGH RS0100700** (`ECLI:AT:OGH0002:1989:RS0100700`): »Das Verschlimmerungsverbot erstreckt sich seit dem StRÄG 1987 punktuell auf jedes einzelne Übelskriterium einer Sanktion, also auf Strafart, Strafmaß und bedingte Strafnachsicht, in jeweils gesonderter Bewertung, wobei aber dem Angeklagten die Möglichkeit eingeräumt ist, im Interesse einer von ihm angestrebten Milderung der Strafart (Freiheitsstrafe) prozessual ausnahmsweise auch eine teilweise Verschärfung der über ihn verhängten Sanktion (bedingte Freiheitsstrafe), jedoch nur in Bezug auf deren sofortige Vollstreckbarkeit (unbedingte Geldstrafe), zu beantragen oder in Kauf zu nehmen.« Gerechnet in `strafeImBerufungsverfahren` über `EntscheidungOgh.verschlimmerungsverbot` (Ausnahme: Milderung der Strafart auf Antrag).
 * **OGH RS0133326** (`ECLI:AT:OGH0002:2020:RS0133326`): »Die StPO, insbesondere deren § 296 Abs 1, bietet keine Grundlage für eine Kompetenz des Obersten Gerichtshofs zur Entscheidung über eine Berufung des Angeklagten im Rahmen der Erledigung einer Nichtigkeitsbeschwerde zur Wahrung des Gesetzes.« Gerechnet in `oghEntscheidetUeberBerufung` (keine Kompetenz des Obersten Gerichtshofs bei der Nichtigkeitsbeschwerde zur Wahrung des Gesetzes).
-* **OGH RS0097250** (`ECLI:AT:OGH0002:1966:RS0097250`): »Wird eine Nichtigkeitsbeschwerde zurückgezogen und entfällt hiedurch jegliche Sachentscheidung des OGH über eine solche, ist er zur Entscheidung über eine zugleich erhobene Berufung nicht mehr zuständig (Hier: Rückziehung der Nichtigkeitsbeschwerde noch vor der Anberaumung des Gerichtstages). In sinngemäßer Anwendung des § 285 b Abs 6 StPO sind die Akten an den Gerichtshof zweiter Instanz zu leiten.« Gerechnet in `oghEntscheidetUeberBerufung` (wird die Nichtigkeitsbeschwerde zurückgezogen und entfällt die Sachentscheidung, ist er zur Entscheidung über die Berufung nicht zuständig; die Akten gehen an den Gerichtshof zweiter Instanz), ebenso RS0100008 und RS0100095 (Rückziehung im Gerichtstag).
+* **OGH RS0097250** (`ECLI:AT:OGH0002:1966:RS0097250`): »Wird eine Nichtigkeitsbeschwerde zurückgezogen und entfällt hiedurch jegliche Sachentscheidung des OGH über eine solche, ist er zur Entscheidung über eine zugleich erhobene Berufung nicht mehr zuständig (Hier: Rückziehung der Nichtigkeitsbeschwerde noch vor der Anberaumung des Gerichtstages). In sinngemäßer Anwendung des § 285 b Abs 6 StPO sind die Akten an den Gerichtshof zweiter Instanz zu leiten.« Rechtssatz zu § 285b Abs 6 aF (aufgehoben durch BGBl Nr 605/1987), ebenso RS0100008, RS0100095 und RS0100101. Gerechnet in `oghEntscheidetUeberBerufung` für die Rückziehung vor dem Gerichtstag (unstrittig: der Oberste Gerichtshof ist nicht zuständig, die Akten gehen an den Gerichtshof zweiter Instanz); für die Rückziehung im Gerichtstag nur als Lesart (RS0100008 und RS0100095 gegen RS0100101, siehe Spannungen).
 * **OGH RS0100243** (`ECLI:AT:OGH0002:1989:RS0100243`): »Ist nur eine Nichtigkeitsbeschwerde angemeldet, aber auch eine Berufung ausgeführt worden, so weist der OGH die Berufung zurück.« Gerechnet in `berufungZurueckzuweisen`.
 * **OGH RS0099894** (`ECLI:AT:OGH0002:1976:RS0099894`): »Eine gegen den Ausspruch über die Schuld ausgeführte Berufung wird (arg e contr § 283 Abs 1 StPO) gemäß §§ 294 Abs 4, 296 Abs 2 StPO bereits in nicht öffentlicher Sitzung zurückgewiesen.« Gerechnet in `nichtoeffentlicheBeratungUeberBerufung` (die Schuldberufung ist ein Grund nach § 294 Abs 4 und wird nichtöffentlich zurückgewiesen), ebenso RS0100080 (sofortige Zurückweisung der unzulässigen Schuldberufung).
 
@@ -46,7 +47,7 @@ Gelesen und nicht übernommen: RS0090610 (§ 31 StGB: Rücksicht auf das zwische
 
 ## Spannungen
 
-* **RS0100101 steht den Rechtssätzen RS0100008 und RS0100095 entgegen:** Nach RS0100101 (ECLI 1959) hat der Oberste Gerichtshof auch bei Rückziehung der Nichtigkeitsbeschwerde im Gerichtstag in nichtöffentlicher Sitzung über die Berufung zu entscheiden; nach RS0100008 (1980) und RS0100095 (1978) fehlt es bei Rückziehung im Gerichtstag an seiner Zuständigkeit, die Akten gehen an das Oberlandesgericht. Das RIS führt beide Rechtssätze mit Fundstellen bis 1993. Das Modell folgt den späteren Rechtssätzen (kein Zuständigkeitsfall des Obersten Gerichtshofs bei entfallener Sachentscheidung, `oghEntscheidetUeberBerufung`) und rechnet RS0100101 nicht.
+* **Rückziehung der Nichtigkeitsbeschwerde im Gerichtstag (RS0100101 gegen RS0100008 und RS0100095):** Alle vier Rechtssätze zur Rückziehung (auch RS0097250, vor dem Gerichtstag) nennen den 1987 aufgehobenen § 285b Abs 6 (Rechtssätze zu früherer Fassung); das geltende Gesetz sagt zur Rückziehung nichts. Für die Rückziehung vor dem Gerichtstag sind die Rechtssätze einig (RS0097250: Akten an das Oberlandesgericht): `ausgeschlossen`. Für die Rückziehung im Gerichtstag widersprechen sie einander: Nach RS0100101 (1959) hat der Oberste Gerichtshof auch bei Rückziehung der Nichtigkeitsbeschwerde im Gerichtstag in nichtöffentlicher Sitzung über die Berufung zu entscheiden; nach RS0100008 (1980) und RS0100095 (1978) fehlt es bei Rückziehung im Gerichtstag an seiner Zuständigkeit, die Akten gehen an das Oberlandesgericht. Das RIS führt beide Linien mit Fundstellen bis 1993; ‚der spätere folgt‘ trägt nicht. Das Modell macht daraus eine Lesart-Eingabe (`oghEntscheidetUeberBerufung`): bei Divergenz `offen`.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
@@ -63,7 +64,7 @@ Gelesen und nicht übernommen: RS0090610 (§ 31 StGB: Rücksicht auf das zwische
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 54 Mutanten, 53 gültig, 53 getötet, 0 überlebt, 1 ungültig. Definition ohne gültigen Mutanten: `bindungAnAusspruch`.
+Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026): 51 Mutanten, 49 gültig, 49 getötet, 0 überlebt, 2 ungültig. Definition ohne gültigen Mutanten: `bindungAnAusspruch`.
 
 ## Nicht modelliert
 
@@ -72,7 +73,7 @@ Keine Stelle ausgenommen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 295, 296 StPO, OGH RS0130617, RS0109969, RS0116586, RS0100300, RS0100700, RS0133326, RS0097250, RS0100243, RS0099894 | `berufung_295_beispiele`, `strafe_295_beispiele`, `berufung_296_beispiele`, `gerichtstag_296_beispiele`
+-- Modultabelle: §§ 295, 296 StPO, OGH RS0130617, RS0109969, RS0116586, RS0100300, RS0100700, RS0133326, RS0097250, RS0100243, RS0099894 | `berufung_295_beispiele`, `strafe_295_beispiele`, `berufung_296_beispiele`, `gerichtstag_296_beispiele`, `oghEntscheidet_stimmt_mit_285i`
 
 namespace AustrianLawLean.StPO.BerufungOberlandesgericht
 
@@ -80,6 +81,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.StPO.EntscheidungOgh (strengereStrafeNachParagraph16 verschlimmerungsverbot Uebelskriterium)
 open AustrianLawLean.StPO.GerichtstagOgh (vorfuehrungNach286Abs2 vorgehenNach153Abs4)
 open AustrianLawLean.StPO.Nichtigkeitsgruende (Nichtigkeitsgrund)
+open AustrianLawLean.StPO.NichtoeffentlicheBeratungOgh (berufungZustaendigkeit285i)
 open AustrianLawLean.StPO.Rechtsmittelschranken (Strafe)
 open AustrianLawLean.StPO.Verfahrensstellen
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
@@ -170,14 +172,41 @@ theorem strafe_295_beispiele :
 def aktenstueckeDerBerufungBeilegen (nichtigkeitsbeschwerdeZuEntscheiden berufungZuEntscheiden : Bool) : Ausgang :=
   if nichtigkeitsbeschwerdeZuEntscheiden && berufungZuEntscheiden then .besteht else .nichtGeregelt
 
-/-- § 296 Abs 1 Satz 2 mit RS0133326, RS0097250, RS0100008, RS0100095: Ist außer über die Berufung auch über eine Nichtigkeitsbeschwerde zu entscheiden, entscheidet der Oberste Gerichtshof, sofern er nicht nach § 285i vorgeht, auch über die Berufung (`besteht`). Geht er nach § 285i vor, entscheidet er nicht (`ausgeschlossen`: das Oberlandesgericht). Keine Zuständigkeit hat er bei der Nichtigkeitsbeschwerde zur Wahrung des Gesetzes (RS0133326) und wenn die Sachentscheidung über die Nichtigkeitsbeschwerde entfällt, etwa durch Rückziehung (RS0097250, RS0100008, RS0100095: die Akten gehen an den Gerichtshof zweiter Instanz): jeweils `ausgeschlossen`. Fehlt Nichtigkeitsbeschwerde oder Berufung, sagt der Satz nichts (`nichtGeregelt`).
+/-- Ob und wann die Nichtigkeitsbeschwerde zurückgezogen wurde. -/
+inductive Rueckziehung where
+  /-- Die Nichtigkeitsbeschwerde wurde nicht zurückgezogen. -/
+  | keine
+  /-- Sie wurde vor dem Gerichtstag zurückgezogen. -/
+  | vorDemGerichtstag
+  /-- Sie wurde im Gerichtstag zurückgezogen. -/
+  | imGerichtstag
+  deriving DecidableEq, Repr
+
+/-- § 296 Abs 1 Satz 2 mit RS0133326 und den Rechtssätzen zur Rückziehung (RS0097250, RS0100008, RS0100095, RS0100101; Rechtssätze zu § 285b Abs 6 aF): Ist außer über die Berufung auch über eine Nichtigkeitsbeschwerde zu entscheiden, entscheidet der Oberste Gerichtshof, sofern er nicht nach § 285i vorgeht, auch über die Berufung (`besteht`). Geht er nach § 285i vor, entscheidet nach der Zuständigkeit des § 285i (Eingabe: Ergebnis von `NichtoeffentlicheBeratungOgh.berufungZustaendigkeit285i`) das Oberlandesgericht (dann `ausgeschlossen`), bei einer Berufung nach § 294 Abs 4 der Oberste Gerichtshof (`besteht`). Keine Zuständigkeit hat er bei der Nichtigkeitsbeschwerde zur Wahrung des Gesetzes (RS0133326, `ausgeschlossen`). Wurde die Nichtigkeitsbeschwerde vor dem Gerichtstag zurückgezogen, entfällt die Sachentscheidung: `ausgeschlossen` (RS0097250: die Akten gehen an das Oberlandesgericht). Bei Rückziehung im Gerichtstag widersprechen sich die Rechtssätze (RS0100008 und RS0100095: die Sachentscheidung entfällt, `ausgeschlossen`; RS0100101: der Oberste Gerichtshof entscheidet nichtöffentlich über die Berufung, `besteht`); die Lesart ist Eingabe, bei Divergenz `offen`. Fehlt die Nichtigkeitsbeschwerde oder die Berufung, sagt der Satz nichts (`nichtGeregelt`).
     * @key p296/abs1/satz2 -/
-def oghEntscheidetUeberBerufung (nichtigkeitsbeschwerdeZuEntscheiden berufungZuEntscheiden vorgehenNach285i
-    nichtigkeitsbeschwerdeZurWahrungDesGesetzes sachentscheidungEntfaellt : Bool) : Ausgang :=
-  if nichtigkeitsbeschwerdeZurWahrungDesGesetzes || sachentscheidungEntfaellt then .ausgeschlossen
-  else if !(nichtigkeitsbeschwerdeZuEntscheiden && berufungZuEntscheiden) then .nichtGeregelt
-  else if vorgehenNach285i then .ausgeschlossen
-  else .besteht
+def oghEntscheidetUeberBerufung (nichtigkeitsbeschwerdeZuEntscheiden berufungZuEntscheiden nichtigkeitsbeschwerdeZurWahrungDesGesetzes : Bool)
+    (rueckziehung : Rueckziehung) (sachentscheidungEntfaelltBeiRueckziehungImGerichtstag : Wertung)
+    (zustaendigkeitNach285i : Option Gerichtsstufe) : Ausgang :=
+  if nichtigkeitsbeschwerdeZurWahrungDesGesetzes then .ausgeschlossen
+  else if !berufungZuEntscheiden then .nichtGeregelt
+  else
+    match rueckziehung with
+    | .vorDemGerichtstag => .ausgeschlossen
+    | .imGerichtstag =>
+      match sachentscheidungEntfaelltBeiRueckziehungImGerichtstag with
+      | .ja => .ausgeschlossen
+      | .nein => .besteht
+      | .offen => .offen
+    | .keine =>
+      if !nichtigkeitsbeschwerdeZuEntscheiden then .nichtGeregelt
+      else if zustaendigkeitNach285i = some .oberlandesgericht then .ausgeschlossen
+      else .besteht
+
+/-- Die Zuständigkeit nach § 285i und die Entscheidung des § 296 Abs 1 Satz 2 stimmen für alle Eingaben überein: Ohne Rückziehung und bei Nichtigkeitsbeschwerde und Berufung (nicht zur Wahrung des Gesetzes) ist der Oberste Gerichtshof nach § 296 genau dann nicht zuständig, wenn nach § 285i das Oberlandesgericht über die Berufung entscheidet. -/
+theorem oghEntscheidet_stimmt_mit_285i (l : Wertung) (a b c d : Bool) :
+    (oghEntscheidetUeberBerufung true true false .keine l (berufungZustaendigkeit285i a b c d) = .ausgeschlossen) ↔
+      berufungZustaendigkeit285i a b c d = some .oberlandesgericht := by
+  cases l <;> cases a <;> cases b <;> cases c <;> cases d <;> decide
 
 /-- RS0100243: Ist nur eine Nichtigkeitsbeschwerde angemeldet, aber auch eine Berufung ausgeführt worden, weist der Oberste Gerichtshof die Berufung zurück (`besteht`); sonst sagt der Rechtssatz nichts (`nichtGeregelt`).
     * Rechtsprechung zu § 296. -/
@@ -212,16 +241,24 @@ def vorfuehrungDesVerhafteten (angeklagterVerhaftet verzichtDurchVerteidigerAusd
 def privatbeteiligterVorzuladen (berufungGegenPrivatrechtlicheAnsprueche : Bool) : Ausgang :=
   if berufungGegenPrivatrechtlicheAnsprueche then .besteht else .nichtGeregelt
 
-/-- Beispiele zu § 296 Abs 1 und 2: Akten; Zuständigkeit des Obersten Gerichtshofs und ihre Ausschlüsse; Zurückweisung; nichtöffentliche Beratung. -/
+/-- Beispiele zu § 296 Abs 1 und 2: Akten; Zuständigkeit des Obersten Gerichtshofs und ihre Ausschlüsse (nach § 285i, bei Rückziehung vor dem Gerichtstag und mit der Lesart bei Rückziehung im Gerichtstag); Zurückweisung; nichtöffentliche Beratung. -/
 theorem berufung_296_beispiele :
     aktenstueckeDerBerufungBeilegen true true = .besteht ∧ aktenstueckeDerBerufungBeilegen true false = .nichtGeregelt ∧
     aktenstueckeDerBerufungBeilegen false true = .nichtGeregelt ∧
-    oghEntscheidetUeberBerufung true true false false false = .besteht ∧
-    oghEntscheidetUeberBerufung true true true false false = .ausgeschlossen ∧
-    oghEntscheidetUeberBerufung true true false true false = .ausgeschlossen ∧
-    oghEntscheidetUeberBerufung true true false false true = .ausgeschlossen ∧
-    oghEntscheidetUeberBerufung true false false false false = .nichtGeregelt ∧
-    oghEntscheidetUeberBerufung false true false false false = .nichtGeregelt ∧
+    oghEntscheidetUeberBerufung true true false .keine .nein none = .besteht ∧
+    oghEntscheidetUeberBerufung true true false .keine .nein (some .oberlandesgericht) = .ausgeschlossen ∧
+    oghEntscheidetUeberBerufung true true false .keine .nein (some .obersterGerichtshof) = .besteht ∧
+    oghEntscheidetUeberBerufung true true true .keine .nein none = .ausgeschlossen ∧
+    oghEntscheidetUeberBerufung false true false .vorDemGerichtstag .nein none = .ausgeschlossen ∧
+    oghEntscheidetUeberBerufung false true false .imGerichtstag .ja none = .ausgeschlossen ∧
+    oghEntscheidetUeberBerufung false true false .imGerichtstag .nein none = .besteht ∧
+    oghEntscheidetUeberBerufung false true false .imGerichtstag .offen none = .offen ∧
+    oghEntscheidetUeberBerufung false false false .imGerichtstag .ja none = .nichtGeregelt ∧
+    oghEntscheidetUeberBerufung true false false .keine .nein none = .nichtGeregelt ∧
+    oghEntscheidetUeberBerufung false true false .keine .nein none = .nichtGeregelt ∧
+    oghEntscheidetUeberBerufung true true false .keine .nein (berufungZustaendigkeit285i true true false false) = .ausgeschlossen ∧
+    oghEntscheidetUeberBerufung true true false .keine .nein (berufungZustaendigkeit285i true true false true) = .besteht ∧
+    oghEntscheidetUeberBerufung true true false .keine .nein (berufungZustaendigkeit285i false false false false) = .besteht ∧
     berufungZurueckzuweisen false true true = .besteht ∧ berufungZurueckzuweisen true true true = .nichtGeregelt ∧
     berufungZurueckzuweisen false true false = .nichtGeregelt ∧
     nichtoeffentlicheBeratungUeberBerufung true true false false = .nichtGeregelt ∧

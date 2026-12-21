@@ -51,12 +51,12 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph 
 * **OGH RS0118545** (`ECLI:AT:OGH0002:2004:RS0118545`): »Ein erfolgreich geltend gemachter Feststellungsmangel berechtigt den Obersten Gerichtshof zu einer Entscheidung in der Sache selbst (§ 288 Abs 2 Z 3 erster Satz StPO), wenn dieser eine sogenannte prozessuale Tatsache betrifft. Die Frage der Verjährung betrifft kein prozessuales Verfolgungshindernis, vielmehr einen materiellen Strafaufhebungsgrund, sodass eine Entscheidung in der Sache selbst grundsätzlich ausscheidet. Der Oberste Gerichtshof sieht jedoch von einer Verweisung an die erste Instanz - aus prozessökonomischen Gründen - ab, wenn die vermisste Feststellung auch in einem weiteren Rechtsgang nicht zu erwarten ist.« Gerechnet in `tatsachengrundlage` und `erkenntnisNach288` (prozessuale Tatsache: der Oberste Gerichtshof entscheidet in der Sache selbst; Verjährung ist keine prozessuale Tatsache), ebenso RS0100178 (er stellt prozessuale Tatsachen auf Grund der Aktenlage selbst fest).
 * **OGH RS0100239** (`ECLI:AT:OGH0002:1958:RS0100239`): »Fehlt es zwar an Tatsachenfeststellungen, die bei richtiger rechtlicher Beurteilung der angeklagten Tat für den vom Erstgericht gefällten Schuldspruch unentbehrlich sind, ist aber nach der Aktenlage keinesfalls zu erwarten, dass solche Feststellungen mit zureichender Begründung auf Grund eines neuen Rechtsganges getroffen werden könnten, so verweist der OGH nach Aufhebung des angefochtenen Urteiles die Sache nicht zu neuer Verhandlung und Entscheidung an das Erstgericht zurück, sondern fällt selbst sogleich einen Freispruch.« Gerechnet in `erkenntnisNach288` (sofortiger Freispruch statt Verweisung, wenn Feststellungen nicht zu erwarten sind).
 * **OGH RS0100318** (`ECLI:AT:OGH0002:1979:RS0100318`): »Verweisung der Strafsache an das zuständige Bezirksgericht, wenn der Gerichtshof nur auf ein Vergehen, welches in die Zuständigkeit des Bezirksgerichtes fällt, erkannt hat und dieser Schuldspruch auf Grund einer Nichtigkeitsbeschwerde des Angeklagten aufgehoben wurde.« Gerechnet in `verweisungAnBezirksgericht` (Verweisung an das zuständige Bezirksgericht, wenn nur ein bezirksgerichtliches Vergehen übrig bleibt).
-* **OGH RS0126141** (`ECLI:AT:OGH0002:2010:RS0126141`): »Bei Geltendmachung des Nichtigkeitsgrundes des § 281a StPO ist auf die Verdachtsannahmen des Oberlandesgerichts abzustellen.« Gerechnet in `beschwerdeNach281aBegruendet` über `nichtigkeitNach281a` (maßgeblich sind die Verdachtsannahmen des Oberlandesgerichts), ebenso RS0099868 (ohne Einspruch gegen die Anklageschrift kann der Grund nicht verwirklicht sein).
+* **OGH RS0126141** (`ECLI:AT:OGH0002:2010:RS0126141`): »Bei Geltendmachung des Nichtigkeitsgrundes des § 281a StPO ist auf die Verdachtsannahmen des Oberlandesgerichts abzustellen.« Gerechnet in `beschwerdeNach281aBegruendet` über `nichtigkeitNach281a` (maßgeblich sind die Verdachtsannahmen des Oberlandesgerichts); RS0099868 (ohne Einspruch gegen die Anklageschrift kann der Grund nicht verwirklicht sein) ist ein Rechtssatz zu früherer Fassung (§ 281a aF) und nur als Lesart in `nichtigkeitNach281a` berücksichtigt.
 * **OGH RS0100194** (`ECLI:AT:OGH0002:1988:RS0100194`): »Mit dem Schuldspruch sind auch darauf gegründete Widerrufsbeschlüsse aufzuheben.« Gerechnet in `mitaufzuheben` (Widerrufsbeschlüsse).
 * **OGH RS0119278** (`ECLI:AT:OGH0002:2004:RS0119278`): »Erfasst eine Verurteilung ein oder mehrere Verbrechen nach § 28 Abs 2 SMG und ein oder mehrere Vergehen nach § 27 SMG, ist bei Aufhebung des gesamten Schuldspruchs wegen Verbrechens nach § 28 Abs 2 SMG auch jener wegen der oder des bezeichneten Vergehen(s) nach § 289 StPO zu kassieren, um eine (für den Fall der Erledigung des Anklagevorwurfs wegen Verbrechens auf andere Weise als durch Schuldspruch) allfällige gesetzlich gebotene Diversion (§§ 35 Abs 1, 37 SMG in den Fällen des § 27 Abs 1« Gerechnet in `mitaufzuheben` (Vergehen nach § 27 SMG bei Aufhebung des Schuldspruchs wegen Verbrechens nach § 28 Abs 2 SMG).
 * **OGH RS0100108** (`ECLI:AT:OGH0002:1979:RS0100108`): »Bei Aufhebung der Anstaltsunterbringung (hier: nach § 21 Abs 2 StGB) ist im Hinblick auf den faktischen Zusammenhang (§ 289 StPO) auch der übrige Strafausspruch aufzuheben.« Gerechnet in `mitaufzuheben` (übriger Strafausspruch bei Aufhebung der Anstaltsunterbringung), ebenso RS0091644 (Vorhaftanrechnung bei Aufhebung des Strafanspruchs).
 * **OGH RS0129172** (`ECLI:AT:OGH0002:2013:RS0129172`): »„Dieselben Gründe“ iSd § 290 Abs 1 zweiter Satz zweiter Fall StPO sind bei Vorliegen eines Begründungsmangels nach § 281 Abs 1 Z 5 StPO dann gegeben, wenn konkret der dieselbe Tat betreffende Ausspruch des Gerichts über entscheidende Tatsachen beim Begünstigten in gleicher Weise mangelhaft ist wie beim Nichtigkeitswerber.« Gerechnet in `dieselbenGruendeBeiBegruendungsmangel`.
-* **OGH RS0119220** (`ECLI:AT:OGH0002:2004:RS0119220`): »Macht der Angeklagte keine Nichtigkeit nach § 281 Abs 1 Z 11 StPO geltend, bedarf diese keiner amtswegigen Wahrnehmung nach § 290 Abs 1 StPO, wenn zu dessen Vorteil auch die Berufung ergriffen wurde und steht einer Zurückweisung der Nichtigkeitsbeschwerde nicht entgegen. In diesem Fall hat der Gerichtshof zweiter Instanz bei seinem Sanktionsausspruch die vorliegende Nichtigkeit zu berücksichtigen.« Gerechnet in `pruefungVonAmtsWegen` (keine amtswegige Wahrnehmung der Z 11, wenn zu Gunsten des Angeklagten auch die Berufung ergriffen wurde).
+* **OGH RS0119220** (`ECLI:AT:OGH0002:2004:RS0119220`): »Macht der Angeklagte keine Nichtigkeit nach § 281 Abs 1 Z 11 StPO geltend, bedarf diese keiner amtswegigen Wahrnehmung nach § 290 Abs 1 StPO, wenn zu dessen Vorteil auch die Berufung ergriffen wurde und steht einer Zurückweisung der Nichtigkeitsbeschwerde nicht entgegen. In diesem Fall hat der Gerichtshof zweiter Instanz bei seinem Sanktionsausspruch die vorliegende Nichtigkeit zu berücksichtigen.« Gerechnet in `pruefungVonAmtsWegen` (keine amtswegige Wahrnehmung der Z 11 zum Nachteil, wenn zu Gunsten des Angeklagten auch die Berufung ergriffen wurde; der Anlass des Mitangeklagten bleibt unberührt).
 * **OGH RS0100700** (`ECLI:AT:OGH0002:1989:RS0100700`): »Das Verschlimmerungsverbot erstreckt sich seit dem StRÄG 1987 punktuell auf jedes einzelne Übelskriterium einer Sanktion, also auf Strafart, Strafmaß und bedingte Strafnachsicht, in jeweils gesonderter Bewertung, wobei aber dem Angeklagten die Möglichkeit eingeräumt ist, im Interesse einer von ihm angestrebten Milderung der Strafart (Freiheitsstrafe) prozessual ausnahmsweise auch eine teilweise Verschärfung der über ihn verhängten Sanktion (bedingte Freiheitsstrafe), jedoch nur in Bezug auf deren sofortige Vollstreckbarkeit (unbedingte Geldstrafe), zu beantragen oder in Kauf zu nehmen.« Gerechnet in `verschlimmerungsverbot` (jedes Übelskriterium gesondert; Ausnahme bei Milderung der Strafart auf Antrag).
 * **OGH RS0100547** (`ECLI:AT:OGH0002:1990:RS0100547`): »Das Verschlimmerungsverbot erstreckt sich auch auf (mit aufgehobene) Beschlüsse nach § 494a StPO.« Gerechnet in `verschlimmerungsverbot` (Beschlüsse nach § 494a), ebenso RS0100493 (nicht auf das Adhäsionserkenntnis) und RS0100540 (bedingte Strafnachsicht samt Probezeit); RS0100510 (eine nicht mehr behebbare Verweisung des Privatbeteiligten auf den Zivilrechtsweg bleibt von der Aufhebung des Schuldspruchs unberührt) ist in `verschlimmerungsverbot` über den Gegenstand `privatrechtlicherAnspruch` gerechnet.
 * **OGH RS0100444** (`ECLI:AT:OGH0002:1984:RS0100444`): »Die förmliche Aufhebung der auf dem kassierten Urteilsausspruch beruhenden Anordnungen, Beschlüsse und Verfügungen, insbesonders der Endverfügung, erübrigt sich: Die sich aus einer gänzlichen oder teilweisen Urteilsaufhebung ergebenden rechtslogischen Folgen bedürfen eines, sei es konstitutiven, sei es deklaratorischen Formalakts der Rechtsmittelinstanz nicht.« Gerechnet in `foermlicheAufhebungNoetig`.
@@ -71,9 +71,8 @@ Gelesen und nicht übernommen: RS0100279 (auch der Einzelrichter ist gebunden: �
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **‚Z. 9 bis 11‘ und Z 10a (§ 290 Abs 1 Satz 2):** Ob Z 10a zu den Gründen ‚Z 9 bis 11‘ zählt, sagt das Gesetz nicht; das Modell lässt die Frage `offen` (`inZ9Bis11`).
-* **‚Z. 1 bis 5a‘ und Z 1a (§ 288 Abs 2 Z 1):** Das Modell zählt Z 1a als Z 1 bis 5a (die Aufzählung in § 281 Abs 1 reiht Z 1a zwischen Z 1 und Z 2).
-* **§ 288 Abs 2 Satz 1 ‚soweit‘:** ‚soweit angefochten und durch den Nichtigkeitsgrund berührt‘ ist als Grenze gelesen: was nicht angefochten oder nicht berührt ist, wird nicht aufgehoben (`aufzuheben`).
+* **Bereichsangaben mit eingeschobenen Gründen (§ 288 Abs 2 Z 1 ‚Z 1 bis 5a‘ mit Z 1a, § 290 Abs 1 Satz 2 ‚Z 9 bis 11‘ mit Z 10a):** Das Gesetz sagt nicht, ob ein eingeschobener Grund zwischen den genannten Enden im Bereich liegt. Das Modell rechnet in beiden Fällen dieselbe Lesart (`Nichtigkeitsgrund.imBereichLesart`, Eingabe, bei Divergenz `offen`), nicht in einem Fall nach der Reihenfolge und im anderen als offen (`erkenntnisNach288`, `inZ9Bis11`).
+* **§ 288 Abs 2 Satz 1 ‚soweit‘ gegen § 290 Abs 1 Satz 2 und § 289:** ‚Soweit angefochten und durch den Nichtigkeitsgrund berührt‘ ist keine harte Grenze: § 290 Abs 1 Satz 2 lässt den Obersten Gerichtshof von Amts wegen so vorgehen, als wäre der Grund geltend gemacht, und § 289 hebt untrennbar Zusammenhängendes mit auf. Das Modell sagt deshalb bei einem nicht angefochtenen oder nicht berührten Teil nur `nichtGeregelt` (kein Ausschluss) und nimmt das Ergebnis von `pruefungVonAmtsWegen` als Eingabe (`aufzuheben`).
 * **§ 292 Satz 4 ‚Das gleiche gilt‘:** Das Modell liest den Verweis auf Satz 3 (die Zustellung kann bei unbekanntem Aufenthalt unterbleiben), nicht auf Satz 2.
 
 ## Befunde
@@ -85,7 +84,7 @@ Gelesen und nicht übernommen: RS0100279 (auch der Einzelrichter ist gebunden: �
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 112 Mutanten, 103 gültig, 101 getötet, 2 überlebt, 9 ungültig. Beide Überlebenden sind gleichwertig: `entwederAnlass` ist in den Anlässen symmetrisch (Vertauschung in `pruefungVonAmtsWegen`), und der Zweig `offen` von `beschwerdeNach281aBegruendet` ist nicht erreichbar, weil `nichtigkeitNach281a` nie `offen` liefert. Definitionen ohne gültigen Mutanten: `hauptverhandlungVernichten`, `beschraenkungAufGeltendgemachte`, `entwederAnlass`, `gleichschriftMitteilen`, `gesetzesverletzungAussprechen`.
+Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026): 111 Mutanten, 100 gültig, 98 getötet, 2 überlebt, 11 ungültig. Beide Überlebenden sind gleichwertig: `ortUnzustaendig` und `feststellungNach215Abs6` stehen in `beschwerdeNach281aBegruendet` nur in einer Konjunktion (symmetrisch), und `Nichtigkeitsgruende.anlaesseVerbinden` ist in den beiden Anlässen symmetrisch (Vertauschung in `pruefungVonAmtsWegen`). Definitionen ohne gültigen Mutanten: `hauptverhandlungVernichten`, `beschraenkungAufGeltendgemachte`, `inZ9Bis11`, `gleichschriftMitteilen`, `gesetzesverletzungAussprechen`.
 
 ## Nicht modelliert
 
@@ -99,7 +98,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.StPO.EntscheidungOgh
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.StPO.Nichtigkeitsgruende (Nichtigkeitsgrund nichtigkeitNach281a)
+open AustrianLawLean.StPO.Nichtigkeitsgruende (Nichtigkeitsgrund nichtigkeitNach281a anlaesseVerbinden)
 open AustrianLawLean.StPO.Rechtsmittelschranken (Strafe strafeSchlechter schlechterstellung Gegenstand)
 open AustrianLawLean.StPO.Verfahrensstellen
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
@@ -124,10 +123,15 @@ inductive Erkenntnis288 where
   | freispruchInDerSache
   deriving DecidableEq, Repr
 
-/-- § 288 Abs 2 Satz 1: Ist die Nichtigkeitsbeschwerde begründet, so ist das Urteil, soweit es angefochten und durch den Nichtigkeitsgrund berührt ist, aufzuheben. Was nicht angefochten oder nicht berührt ist, wird nicht aufgehoben (`ausgeschlossen`); sonst folgt die Aufhebung der Begründetheit: ist die Beschwerde begründet, `besteht` sie, ist sie unbegründet, sagt der Satz nichts (`nichtGeregelt`; Abs 1 verwirft).
+/-- § 288 Abs 2 Satz 1: Ist die Nichtigkeitsbeschwerde begründet, so ist das Urteil, soweit es angefochten und durch den Nichtigkeitsgrund berührt ist, aufzuheben. Die Aufhebung folgt der Begründetheit (hinreichend: `ja` ist `besteht`, `nein` sagt nichts, `offen` bleibt `offen`) für das, was durch den Nichtigkeitsgrund berührt ist; was nicht berührt ist, wird von Abs 2 nicht erfasst (`nichtGeregelt`). Was nicht angefochten ist, wird nach § 288 nicht aufgehoben, aber § 290 Abs 1 Satz 2 lässt den Obersten Gerichtshof von Amts wegen so vorgehen, als wäre der Nichtigkeitsgrund geltend gemacht worden (Eingabe: Ergebnis von `pruefungVonAmtsWegen`): Ist das `besteht`, gilt der Teil als angefochten; ist es `offen`, bleibt es `offen`; sonst sagt § 288 nichts (`nichtGeregelt`). ‚Soweit‘ ist damit keine harte Grenze: Ein Ausschluss folgt aus dem Text nicht, und die Aussprüche, die mit der Aufhebung untrennbar zusammenhängen, hebt § 289 mit auf (`mitaufzuheben`).
     * @key p288/abs2/satz1 -/
-def aufzuheben (begruendet : Wertung) (angefochten beruehrt : Bool) : Ausgang :=
-  if angefochten && beruehrt then vonWertungHinreichend begruendet else .ausgeschlossen
+def aufzuheben (begruendet : Wertung) (angefochten beruehrt : Bool) (vonAmtsWegenNach290 : Ausgang) : Ausgang :=
+  if !beruehrt then .nichtGeregelt
+  else if angefochten then vonWertungHinreichend begruendet
+  else match vonAmtsWegenNach290 with
+    | .besteht => vonWertungHinreichend begruendet
+    | .offen => .offen
+    | _ => .nichtGeregelt
 
 /-- § 288 Abs 2 Z 3 und RS0118545, RS0100178: Die Tatsachen sind festgestellt (`ja`), wenn das Urteil sie feststellt; fehlt die Feststellung, aber betrifft sie eine prozessuale Tatsache, stellt sie der Oberste Gerichtshof auf Grund der Aktenlage selbst fest (`ja`). Eine materielle Tatsache wie die Verjährung (Strafaufhebungsgrund) ist keine prozessuale Tatsache (`nein`).
     * Rechtsprechung zu § 288. -/
@@ -136,26 +140,29 @@ def tatsachengrundlage (imUrteilFestgestellt prozessualeTatsache : Bool) : Wertu
   else if prozessualeTatsache then .ja
   else .nein
 
-/-- § 288 Abs 1 und Abs 2 (Z 1, 2, 2a, 3) mit RS0118545 und RS0100239: Ist die Nichtigkeitsbeschwerde unbegründet, wird sie verworfen. Ist sie begründet, ordnet der Oberste Gerichtshof bei Z 1 bis 5a eine neue Hauptverhandlung an; bei Z 6 und 7 trägt er dem Schöffengericht die Verhandlung und Urteilsfällung auf; bei Z 10a verweist er mit dem Auftrag, nach dem 11. Hauptstück vorzugehen; in allen anderen Fällen (Z 8, 9, 10, 11) erkennt er in der Sache selbst, sofern die Tatsachen festgestellt sind. Fehlen sie, verweist er die Sache zu neuer Verhandlung, es sei denn, solche Feststellungen sind nach der Aktenlage keinesfalls mehr zu erwarten: dann fällt er selbst den Freispruch. Ist die Begründetheit, die Tatsachengrundlage oder die Erwartung offen, bleibt das Erkenntnis offen (`none`).
+/-- § 288 Abs 1 und Abs 2 (Z 1, 2, 2a, 3) mit RS0118545 und RS0100239: Ist die Nichtigkeitsbeschwerde unbegründet, wird sie verworfen. Ist sie begründet, ordnet der Oberste Gerichtshof bei Z 1 bis 5a eine neue Hauptverhandlung an (die eingeschobenen Gründe Z 1a und 5a zwischen den genannten Enden folgen der gemeinsamen Lesart `Nichtigkeitsgrund.imBereichLesart`, Eingabe; Z 5a ist selbst ein Ende); bei Z 6 und 7 trägt er dem Schöffengericht die Verhandlung und Urteilsfällung auf; bei Z 10a verweist er mit dem Auftrag, nach dem 11. Hauptstück vorzugehen; in allen anderen Fällen (Z 8, 9, 10, 11) erkennt er in der Sache selbst, sofern die Tatsachen festgestellt sind. Fehlen sie, verweist er die Sache zu neuer Verhandlung, es sei denn, solche Feststellungen sind nach der Aktenlage keinesfalls mehr zu erwarten: dann fällt er selbst den Freispruch. Ist die Begründetheit, die Tatsachengrundlage oder die Erwartung offen, bleibt das Erkenntnis offen (`none`).
     * @key p288/abs1, p288/abs2/z1, p288/abs2/z2, p288/abs2/z2a, p288/abs2/z3/satz1, p288/abs2/z3/satz2 -/
-def erkenntnisNach288 (begruendet : Wertung) (g : Nichtigkeitsgrund) (tatsachenFestgestellt neueFeststellungenZuErwarten : Wertung) :
-    Option Erkenntnis288 :=
+def erkenntnisNach288 (begruendet : Wertung) (g : Nichtigkeitsgrund) (eingeschobeneGruendeGehoeren : Wertung)
+    (tatsachenFestgestellt neueFeststellungenZuErwarten : Wertung) : Option Erkenntnis288 :=
   match begruendet with
   | .nein => some .verwerfung
   | .offen => none
   | .ja =>
-    if g.imBereich .z1 .z5a then some .neueHauptverhandlung
-    else if g = .z6 ∨ g = .z7 then some .auftragZuVerhandlungUndUrteil
-    else if g = .z10a then some .verweisungNachElftemHauptstueck
-    else
-      match tatsachenFestgestellt with
-      | .ja => some .entscheidungInDerSache
-      | .offen => none
-      | .nein =>
-        match neueFeststellungenZuErwarten with
-        | .nein => some .freispruchInDerSache
-        | .ja => some .verweisungWegenFehlenderTatsachen
+    match g.imBereichLesart .z1 .z5a eingeschobeneGruendeGehoeren with
+    | .ja => some .neueHauptverhandlung
+    | .offen => none
+    | .nein =>
+      if g = .z6 ∨ g = .z7 then some .auftragZuVerhandlungUndUrteil
+      else if g = .z10a then some .verweisungNachElftemHauptstueck
+      else
+        match tatsachenFestgestellt with
+        | .ja => some .entscheidungInDerSache
         | .offen => none
+        | .nein =>
+          match neueFeststellungenZuErwarten with
+          | .nein => some .freispruchInDerSache
+          | .ja => some .verweisungWegenFehlenderTatsachen
+          | .offen => none
 
 /-- § 288 Abs 2 Z 2 Halbsatz 2: Die Verhandlung und Urteilsfällung hat sich im Fall der Z 7 auf die unerledigt gebliebenen Anklagepunkte zu beschränken (`besteht` für einen unerledigten Anklagepunkt bei Z 7; ein erledigter Punkt ist `ausgeschlossen`); bei Z 6 sagt der Halbsatz nichts (`nichtGeregelt`).
     * @key p288/abs2/z2 -/
@@ -177,25 +184,30 @@ def verweisungAnBezirksgericht (e : Erkenntnis288) (bezirksgerichtZustaendig : B
       if bezirksgerichtZustaendig then .besteht else .nichtGeregelt
   | _ => .nichtGeregelt
 
-/-- Beispiele zu § 288: Verwerfung bei unbegründeter Beschwerde; neue Hauptverhandlung bei Z 1 bis 5a (auch Z 1a); Auftrag bei Z 6 und 7; Verweisung bei Z 10a; Entscheidung in der Sache bei Z 9 mit festgestellten Tatsachen; Verweisung oder Freispruch bei fehlenden Tatsachen; Aufhebung nur soweit angefochten und berührt; prozessuale Tatsache festgestellt; Bezirksgericht. -/
+/-- Beispiele zu § 288: Verwerfung bei unbegründeter Beschwerde; neue Hauptverhandlung bei Z 1 bis 5a (auch Z 1a); Auftrag bei Z 6 und 7; Verweisung bei Z 10a; Entscheidung in der Sache bei Z 9 mit festgestellten Tatsachen; Verweisung oder Freispruch bei fehlenden Tatsachen; Aufhebung nur soweit berührt, bei nicht angefochtenem Teil über die amtswegige Prüfung (Brücke im Satz zu § 290); prozessuale Tatsache festgestellt; Bezirksgericht. -/
 theorem erkenntnis_288_beispiele :
-    erkenntnisNach288 .nein .z9b .ja .ja = some .verwerfung ∧
-    erkenntnisNach288 .offen .z9b .ja .ja = none ∧
-    erkenntnisNach288 .ja .z1 .ja .ja = some .neueHauptverhandlung ∧
-    erkenntnisNach288 .ja .z1a .ja .ja = some .neueHauptverhandlung ∧
-    erkenntnisNach288 .ja .z5a .ja .ja = some .neueHauptverhandlung ∧
-    erkenntnisNach288 .ja .z6 .ja .ja = some .auftragZuVerhandlungUndUrteil ∧
-    erkenntnisNach288 .ja .z7 .ja .ja = some .auftragZuVerhandlungUndUrteil ∧
-    erkenntnisNach288 .ja .z10a .ja .ja = some .verweisungNachElftemHauptstueck ∧
-    erkenntnisNach288 .ja .z9b .ja .ja = some .entscheidungInDerSache ∧
-    erkenntnisNach288 .ja .z11 .ja .ja = some .entscheidungInDerSache ∧
-    erkenntnisNach288 .ja .z8 .ja .ja = some .entscheidungInDerSache ∧
-    erkenntnisNach288 .ja .z10 .nein .ja = some .verweisungWegenFehlenderTatsachen ∧
-    erkenntnisNach288 .ja .z10 .nein .nein = some .freispruchInDerSache ∧
-    erkenntnisNach288 .ja .z10 .nein .offen = none ∧
-    erkenntnisNach288 .ja .z10 .offen .ja = none ∧
-    aufzuheben .ja true true = .besteht ∧ aufzuheben .ja false true = .ausgeschlossen ∧ aufzuheben .ja true false = .ausgeschlossen ∧
-    aufzuheben .nein true true = .nichtGeregelt ∧ aufzuheben .offen true true = .offen ∧
+    erkenntnisNach288 .nein .z9b .ja .ja .ja = some .verwerfung ∧
+    erkenntnisNach288 .offen .z9b .ja .ja .ja = none ∧
+    erkenntnisNach288 .ja .z1 .nein .ja .ja = some .neueHauptverhandlung ∧
+    erkenntnisNach288 .ja .z1a .ja .ja .ja = some .neueHauptverhandlung ∧
+    erkenntnisNach288 .ja .z1a .offen .ja .ja = none ∧
+    erkenntnisNach288 .ja .z1a .nein .ja .ja = some .entscheidungInDerSache ∧
+    erkenntnisNach288 .ja .z5a .nein .ja .ja = some .neueHauptverhandlung ∧
+    erkenntnisNach288 .ja .z6 .ja .ja .ja = some .auftragZuVerhandlungUndUrteil ∧
+    erkenntnisNach288 .ja .z7 .ja .ja .ja = some .auftragZuVerhandlungUndUrteil ∧
+    erkenntnisNach288 .ja .z10a .ja .ja .ja = some .verweisungNachElftemHauptstueck ∧
+    erkenntnisNach288 .ja .z9b .ja .ja .ja = some .entscheidungInDerSache ∧
+    erkenntnisNach288 .ja .z11 .ja .ja .ja = some .entscheidungInDerSache ∧
+    erkenntnisNach288 .ja .z8 .ja .ja .ja = some .entscheidungInDerSache ∧
+    erkenntnisNach288 .ja .z10 .ja .nein .ja = some .verweisungWegenFehlenderTatsachen ∧
+    erkenntnisNach288 .ja .z10 .ja .nein .nein = some .freispruchInDerSache ∧
+    erkenntnisNach288 .ja .z10 .ja .nein .offen = none ∧
+    erkenntnisNach288 .ja .z10 .ja .offen .ja = none ∧
+    aufzuheben .ja true true .nichtGeregelt = .besteht ∧ aufzuheben .ja false true .nichtGeregelt = .nichtGeregelt ∧
+    aufzuheben .ja true false .nichtGeregelt = .nichtGeregelt ∧ aufzuheben .ja false true .besteht = .besteht ∧
+    aufzuheben .ja false true .offen = .offen ∧ aufzuheben .ja false true .ausgeschlossen = .nichtGeregelt ∧
+    aufzuheben .nein true true .nichtGeregelt = .nichtGeregelt ∧ aufzuheben .offen true true .nichtGeregelt = .offen ∧
+    aufzuheben .nein false true .besteht = .nichtGeregelt ∧
     tatsachengrundlage true false = .ja ∧ tatsachengrundlage false true = .ja ∧ tatsachengrundlage false false = .nein ∧
     verhandlungsumfangZ2 .z7 true = .besteht ∧ verhandlungsumfangZ2 .z7 false = .ausgeschlossen ∧ verhandlungsumfangZ2 .z6 true = .nichtGeregelt ∧
     tatsacheZugrundeZulegen true false = .besteht ∧ tatsacheZugrundeZulegen true true = .ausgeschlossen ∧ tatsacheZugrundeZulegen false false = .nichtGeregelt := by
@@ -212,10 +224,10 @@ theorem bezirksgericht_beispiele :
 
 /-! ## § 288a: Nichtigkeitsbeschwerde nach § 281a -/
 
-/-- Brücke zu `Nichtigkeitsgruende.nichtigkeitNach281a` (RS0126141, RS0099868): Die Nichtigkeitsbeschwerde nach § 281a ist begründet (`ja`), wenn der Grund besteht; fehlt eine Voraussetzung oder ist er ausgeschlossen, ist sie nicht begründet (`nein`).
+/-- Brücke zu `Nichtigkeitsgruende.nichtigkeitNach281a` (RS0126141, RS0125453 und die Lesart zu RS0099868): Die Nichtigkeitsbeschwerde nach § 281a ist begründet (`ja`), wenn der Grund besteht; fehlt eine Voraussetzung oder ist er ausgeschlossen, ist sie nicht begründet (`nein`); ist die Lesart zum Einspruch offen und trägt der Wortlaut, bleibt es `offen`.
     * Rechtsprechung zu § 288a. -/
-def beschwerdeNach281aBegruendet (einspruchErhoben ortUnzustaendig feststellungNach215Abs6 : Bool) : Wertung :=
-  match nichtigkeitNach281a einspruchErhoben ortUnzustaendig feststellungNach215Abs6 with
+def beschwerdeNach281aBegruendet (einspruchErhoben : Bool) (einspruchNachFrueheremRechtssatzNotwendig : Wertung) (ortUnzustaendig feststellungNach215Abs6 : Bool) : Wertung :=
+  match nichtigkeitNach281a einspruchErhoben einspruchNachFrueheremRechtssatzNotwendig ortUnzustaendig feststellungNach215Abs6 with
   | .besteht => .ja
   | .offen => .offen
   | _ => .nein
@@ -224,11 +236,13 @@ def beschwerdeNach281aBegruendet (einspruchErhoben ortUnzustaendig feststellungN
     * @key p288a/t1 -/
 def hauptverhandlungVernichten (begruendet : Wertung) : Ausgang := vonWertungHinreichend begruendet
 
-/-- Beispiele zu § 288a: Ohne Einspruch ist die Beschwerde nicht begründet, mit Einspruch, Unzuständigkeit und Feststellung nach § 215 Abs 6 besteht die Vernichtung. -/
+/-- Beispiele zu § 288a: Ohne Einspruch ist die Beschwerde nach der Lesart zum früheren Rechtssatz nicht begründet, nach dem Wortlaut allein schon; mit Einspruch, Unzuständigkeit und Feststellung nach § 215 Abs 6 besteht die Vernichtung. -/
 theorem paragraph288a_beispiele :
-    hauptverhandlungVernichten (beschwerdeNach281aBegruendet true true true) = .besteht ∧
-    hauptverhandlungVernichten (beschwerdeNach281aBegruendet false true true) = .nichtGeregelt ∧
-    hauptverhandlungVernichten (beschwerdeNach281aBegruendet true false true) = .nichtGeregelt ∧
+    hauptverhandlungVernichten (beschwerdeNach281aBegruendet true .ja true true) = .besteht ∧
+    hauptverhandlungVernichten (beschwerdeNach281aBegruendet false .ja true true) = .nichtGeregelt ∧
+    hauptverhandlungVernichten (beschwerdeNach281aBegruendet false .nein true true) = .besteht ∧
+    hauptverhandlungVernichten (beschwerdeNach281aBegruendet false .offen true true) = .offen ∧
+    hauptverhandlungVernichten (beschwerdeNach281aBegruendet true .nein false true) = .nichtGeregelt ∧
     hauptverhandlungVernichten .offen = .offen := by
   decide
 
@@ -301,42 +315,34 @@ theorem mitaufhebung_beispiele :
 def beschraenkungAufGeltendgemachte (ausdruecklichOderDeutlichGeltendGemacht : Wertung) : Ausgang :=
   vonWertungNotwendig ausdruecklichOderDeutlichGeltendGemacht
 
-/-- Die Gründe der Z 9 bis 11 des § 281 Abs 1: Z 9 (a bis c), Z 10 und Z 11 sind es (`ja`), die übrigen nicht (`nein`); ob Z 10a dazu zählt, sagt das Gesetz nicht (`offen`).
+/-- Die Gründe der Z 9 bis 11 des § 281 Abs 1: Z 9 (a bis c), Z 10 und Z 11 sind es (`ja`), die übrigen nicht (`nein`); ob Z 10a dazu zählt, sagt das Gesetz nicht: die gemeinsame Lesart für eingeschobene Gründe (`Nichtigkeitsgrund.imBereichLesart`, Eingabe) entscheidet, bei Divergenz bleibt es `offen`.
     * Rechtsprechung zu § 290. -/
-def inZ9Bis11 (g : Nichtigkeitsgrund) : Wertung :=
-  match g with
-  | .z9a | .z9b | .z9c | .z10 | .z11 => .ja
-  | .z10a => .offen
-  | _ => .nein
+def inZ9Bis11 (g : Nichtigkeitsgrund) (eingeschobeneGruendeGehoeren : Wertung) : Wertung :=
+  g.imBereichLesart .z9a .z11 eingeschobeneGruendeGehoeren
 
 /-- RS0129172: „Dieselben Gründe“ im Sinn des § 290 Abs 1 zweiter Satz zweiter Fall sind bei einem Begründungsmangel nach § 281 Abs 1 Z 5 dann gegeben (`ja`), wenn konkret der dieselbe Tat betreffende Ausspruch über entscheidende Tatsachen beim Begünstigten in gleicher Weise mangelhaft ist wie beim Nichtigkeitswerber; sonst bleibt die Frage `offen` (der Rechtssatz sagt nur „dann, wenn“).
     * Rechtsprechung zu § 290. -/
 def dieselbenGruendeBeiBegruendungsmangel (dieselbeTat ausspruchGleichMangelhaft : Bool) : Wertung :=
   if dieselbeTat && ausspruchGleichMangelhaft then .ja else .offen
 
-/-- Verbindet zwei hinreichende Anlässe: besteht einer, besteht die Rechtsfolge; sonst ist sie offen, wenn einer offen ist, sonst nicht geregelt. -/
-def entwederAnlass : Ausgang → Ausgang → Ausgang
-  | .besteht, _ => .besteht
-  | _, .besteht => .besteht
-  | .offen, _ => .offen
-  | _, .offen => .offen
-  | _, _ => .nichtGeregelt
-
-/-- § 290 Abs 1 Satz 2 mit RS0119220: Überzeugt sich der Oberste Gerichtshof aus Anlass einer von wem immer ergriffenen Nichtigkeitsbeschwerde, dass zum Nachteil des Angeklagten das Strafgesetz unrichtig angewendet wurde (§ 281 Abs 1 Z 9 bis 11) oder dass dieselben Gründe, auf denen seine Verfügung zugunsten eines Angeklagten beruht, auch einem Mitangeklagten zustatten kommen, der die Nichtigkeitsbeschwerde nicht ergriffen hat, hat er von Amts wegen so vorzugehen, als wäre der Nichtigkeitsgrund geltend gemacht worden (`besteht`). Ist der Grund geltend gemacht, gibt es nichts nachzuholen (`nichtGeregelt`). Macht der Angeklagte die Z 11 nicht geltend und wurde zu seinem Vorteil auch die Berufung ergriffen, bedarf sie keiner amtswegigen Wahrnehmung (`ausgeschlossen`, RS0119220). Beide Anlässe sind hinreichend (`nein` entscheidet nichts).
+/-- § 290 Abs 1 Satz 2 mit RS0119220: Überzeugt sich der Oberste Gerichtshof aus Anlass einer von wem immer ergriffenen Nichtigkeitsbeschwerde, dass zum Nachteil des Angeklagten das Strafgesetz unrichtig angewendet wurde (§ 281 Abs 1 Z 9 bis 11) oder dass dieselben Gründe, auf denen seine Verfügung zugunsten eines Angeklagten beruht, auch einem Mitangeklagten zustatten kommen, der die Nichtigkeitsbeschwerde nicht ergriffen hat, hat er von Amts wegen so vorzugehen, als wäre der Nichtigkeitsgrund geltend gemacht worden (`besteht`). Beide Anlässe sind hinreichend (`nein` entscheidet nichts) und verbinden sich über `Nichtigkeitsgruende.anlaesseVerbinden`. Ob Z 10a zu ‚Z 9 bis 11‘ zählt, entscheidet die Lesart (Eingabe). Ist der Grund geltend gemacht, gibt es nichts nachzuholen (`nichtGeregelt`). Macht der Angeklagte die Z 11 nicht geltend und wurde zu seinem Vorteil auch die Berufung ergriffen, bedarf sie keiner amtswegigen Wahrnehmung (RS0119220): Das sperrt nur den Anlass zum Nachteil des Angeklagten, nicht den Anlass des Mitangeklagten (`ausgeschlossen` nur, wenn der Mitangeklagte keinen Anlass gibt).
     * @key p290/abs1/satz2 -/
-def pruefungVonAmtsWegen (g : Nichtigkeitsgrund) (geltendGemacht berufungZumVorteilErgriffen : Bool)
+def pruefungVonAmtsWegen (g : Nichtigkeitsgrund) (eingeschobeneGruendeGehoeren : Wertung) (geltendGemacht berufungZumVorteilErgriffen : Bool)
     (zumNachteilUnrichtigAngewendet gleicheGruendeMitangeklagter : Wertung) (mitangeklagterHatBeschwerdeErgriffen : Bool) : Ausgang :=
   if geltendGemacht then .nichtGeregelt
-  else if g = .z11 && berufungZumVorteilErgriffen then .ausgeschlossen
   else
-    let nachteil :=
-      match inZ9Bis11 g with
-      | .ja => vonWertungHinreichend zumNachteilUnrichtigAngewendet
-      | .offen => .offen
-      | .nein => .nichtGeregelt
-    let mitangeklagter :=
+    let nachteil : Ausgang :=
+      if g = .z11 && berufungZumVorteilErgriffen then .ausgeschlossen
+      else
+        match inZ9Bis11 g eingeschobeneGruendeGehoeren with
+        | .ja => vonWertungHinreichend zumNachteilUnrichtigAngewendet
+        | .offen => .offen
+        | .nein => .nichtGeregelt
+    let mitangeklagter : Ausgang :=
       if mitangeklagterHatBeschwerdeErgriffen then .nichtGeregelt else vonWertungHinreichend gleicheGruendeMitangeklagter
-    entwederAnlass nachteil mitangeklagter
+    match anlaesseVerbinden nachteil mitangeklagter with
+    | .nichtGeregelt => if nachteil = .ausgeschlossen then .ausgeschlossen else .nichtGeregelt
+    | r => r
 
 /-- § 290 Abs 1 Satz 3: Ist der im § 281 Abs 1 Z 11 angeführte Nichtigkeitsgrund geltend gemacht worden, so ist so vorzugehen, als wäre auch die Berufung ergriffen worden (`besteht`); sonst sagt der Satz nichts (`nichtGeregelt`).
     * @key p290/abs1/satz3 -/
@@ -376,18 +382,26 @@ def strengereStrafeNachParagraph16 (nurZugunstenErgriffen : Bool) (neu alt : Str
 theorem amtswegig_290_beispiele :
     beschraenkungAufGeltendgemachte .ja = .nichtGeregelt ∧ beschraenkungAufGeltendgemachte .nein = .ausgeschlossen ∧
     beschraenkungAufGeltendgemachte .offen = .offen ∧
-    inZ9Bis11 .z9a = .ja ∧ inZ9Bis11 .z11 = .ja ∧ inZ9Bis11 .z10a = .offen ∧ inZ9Bis11 .z5 = .nein ∧
+    inZ9Bis11 .z9a .nein = .ja ∧ inZ9Bis11 .z11 .nein = .ja ∧ inZ9Bis11 .z10 .nein = .ja ∧ inZ9Bis11 .z10a .ja = .ja ∧
+    inZ9Bis11 .z10a .nein = .nein ∧ inZ9Bis11 .z10a .offen = .offen ∧ inZ9Bis11 .z5 .ja = .nein ∧
     dieselbenGruendeBeiBegruendungsmangel true true = .ja ∧ dieselbenGruendeBeiBegruendungsmangel true false = .offen ∧
     dieselbenGruendeBeiBegruendungsmangel false true = .offen ∧
-    pruefungVonAmtsWegen .z10 false false .ja .nein false = .besteht ∧
-    pruefungVonAmtsWegen .z10 false false .nein .nein false = .nichtGeregelt ∧
-    pruefungVonAmtsWegen .z5 false false .ja .nein false = .nichtGeregelt ∧
-    pruefungVonAmtsWegen .z5 false false .nein .ja false = .besteht ∧
-    pruefungVonAmtsWegen .z5 false false .nein .ja true = .nichtGeregelt ∧
-    pruefungVonAmtsWegen .z10 true false .ja .ja false = .nichtGeregelt ∧
-    pruefungVonAmtsWegen .z11 false true .ja .nein false = .ausgeschlossen ∧
-    pruefungVonAmtsWegen .z11 false false .ja .nein false = .besteht ∧
-    pruefungVonAmtsWegen .z10a false false .ja .nein false = .offen ∧
+    pruefungVonAmtsWegen .z10 .nein false false .ja .nein false = .besteht ∧
+    pruefungVonAmtsWegen .z10 .nein false false .nein .nein false = .nichtGeregelt ∧
+    pruefungVonAmtsWegen .z5 .nein false false .ja .nein false = .nichtGeregelt ∧
+    pruefungVonAmtsWegen .z5 .nein false false .nein .ja false = .besteht ∧
+    pruefungVonAmtsWegen .z5 .nein false false .nein .ja true = .nichtGeregelt ∧
+    pruefungVonAmtsWegen .z10 .nein true false .ja .ja false = .nichtGeregelt ∧
+    pruefungVonAmtsWegen .z11 .nein false true .ja .nein false = .ausgeschlossen ∧
+    pruefungVonAmtsWegen .z11 .nein false true .ja .ja false = .besteht ∧
+    pruefungVonAmtsWegen .z11 .nein false true .ja .ja true = .ausgeschlossen ∧
+    pruefungVonAmtsWegen .z11 .nein false false .ja .nein false = .besteht ∧
+    pruefungVonAmtsWegen .z10a .ja false false .ja .nein false = .besteht ∧
+    pruefungVonAmtsWegen .z10a .nein false false .ja .nein false = .nichtGeregelt ∧
+    pruefungVonAmtsWegen .z10a .offen false false .ja .nein false = .offen ∧
+    pruefungVonAmtsWegen .z10a .nein false false .ja .ja false = .besteht ∧
+    aufzuheben .ja false true (pruefungVonAmtsWegen .z10 .nein false false .ja .nein false) = .besteht ∧
+    aufzuheben .ja false true (pruefungVonAmtsWegen .z5 .nein false false .nein .nein false) = .nichtGeregelt ∧
     berufungMitZuBehandeln .z11 true = .besteht ∧ berufungMitZuBehandeln .z11 false = .nichtGeregelt ∧ berufungMitZuBehandeln .z10 true = .nichtGeregelt := by
   decide
 

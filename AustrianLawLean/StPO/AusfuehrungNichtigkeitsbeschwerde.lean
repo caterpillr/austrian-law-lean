@@ -47,18 +47,18 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt am 20. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph (§ 285: 112 Treffer, § 285a: 143, § 285b: 33, § 285j: 0; **die übrigen nicht abgefragt**). Nicht abgefragt: VwGH und VfGH.
 * **OGH RS0100170** (`ECLI:AT:OGH0002:1989:RS0100170`): »Es gibt nur eine Rechtsmittelausführung. Beachtlich ist die früher bei Gericht (Erstgericht) eingelangte.« Gerechnet in `beachtlicheAusfuehrung` (es gibt nur eine Rechtsmittelausführung; beachtlich ist die früher eingelangte).
 * **OGH RS0106655** (`ECLI:AT:OGH0002:1997:RS0106655`): »Eine Verweisung auf die Ausführungen in einer anderen Nichtigkeitsbeschwerde (der Staatsanwaltschaft) ist als Verstoß gegen die Vorschriften der §§ 285 Abs 1, 285a Z 2 StPO unzulässig.« Gerechnet in `zurueckweisungZ2` (die Verweisung auf die Ausführungen in einer anderen Nichtigkeitsbeschwerde ist unzulässig), ebenso RS0100063 (Verweisung auf die Beschwerden der Mitangeklagten, auch mit beigelegten Abschriften).
-* **OGH RS0100183** (`ECLI:AT:OGH0002:1991:RS0100183`): »Werden die angeführten Nichtigkeitsgründe (hier: Z 5 und Z 5a des § 281 Abs 1 StPO) nicht getrennt dargestellt; so gehen Unklarheiten, die durch diese Art der Rechtsmittelausführung bedingt sein könnten, zu Lasten des Beschwerdeführers, denn es obliegt ihm, die einzelnen Nichtigkeitsgründe deutlich und bestimmt zu bezeichnen und insbesondere jene Tatumstände, die einen Nichtigkeitsgrund bilden sollen, ausdrücklich oder doch durch deutliche Hinweisungen anzuführen (§ 285a Z 2 StPO).« Gerechnet in `zurueckweisungZ2` (nicht getrennt dargestellte Gründe: Unklarheiten gehen zu Lasten des Beschwerdeführers; Eingabe `deutlichUndBestimmtBezeichnet`).
-* **OGH RS0116751** (`ECLI:AT:OGH0002:2002:RS0116751`): »Ein nach Urteilsverkündung in Anwesenheit seines Verteidigers von einem prozessfähigen Angeklagten ausdrücklich erklärter Rechtsmittelverzicht ist unwiderruflich - dessen Motiv ohne Bedeutung. Selbst wenn dem Angeklagten eine Rechtsmittelerklärung abgefordert wird, bevor er sich mit seinem Verteidiger beraten konnte oder der Verzicht infolge verfehlter Rechtsmittelbelehrung oder vor dieser spontan erfolgt, gilt Gegenteiliges nur, wenn die Anmeldung unmittelbar, nachdem der anwesende Verteidiger den Angeklagten über die Rechtslage ins Bild setzen konnte, geschieht.« Gerechnet in `zurueckweisungZ1` (ein ausdrücklich erklärter Rechtsmittelverzicht des prozessfähigen Angeklagten nach Urteilsverkündung in Anwesenheit des Verteidigers ist unwiderruflich, dessen Motiv ohne Bedeutung: Eingabe `verzichtRechtswirksamAbgegeben`).
+* **OGH RS0100183** (`ECLI:AT:OGH0002:1991:RS0100183`): »Werden die angeführten Nichtigkeitsgründe (hier: Z 5 und Z 5a des § 281 Abs 1 StPO) nicht getrennt dargestellt; so gehen Unklarheiten, die durch diese Art der Rechtsmittelausführung bedingt sein könnten, zu Lasten des Beschwerdeführers, denn es obliegt ihm, die einzelnen Nichtigkeitsgründe deutlich und bestimmt zu bezeichnen und insbesondere jene Tatumstände, die einen Nichtigkeitsgrund bilden sollen, ausdrücklich oder doch durch deutliche Hinweisungen anzuführen (§ 285a Z 2 StPO).« Gerechnet in `zurueckweisungZ2` (nicht getrennt dargestellte Gründe: Unklarheiten gehen zu Lasten des Beschwerdeführers; Eingabe über die deutliche und bestimmte Bezeichnung).
+* **OGH RS0116751** (`ECLI:AT:OGH0002:2002:RS0116751`): »Ein nach Urteilsverkündung in Anwesenheit seines Verteidigers von einem prozessfähigen Angeklagten ausdrücklich erklärter Rechtsmittelverzicht ist unwiderruflich - dessen Motiv ohne Bedeutung. Selbst wenn dem Angeklagten eine Rechtsmittelerklärung abgefordert wird, bevor er sich mit seinem Verteidiger beraten konnte oder der Verzicht infolge verfehlter Rechtsmittelbelehrung oder vor dieser spontan erfolgt, gilt Gegenteiliges nur, wenn die Anmeldung unmittelbar, nachdem der anwesende Verteidiger den Angeklagten über die Rechtslage ins Bild setzen konnte, geschieht.« Gerechnet in `zurueckweisungZ1` (ein ausdrücklich erklärter Rechtsmittelverzicht des prozessfähigen Angeklagten nach Urteilsverkündung in Anwesenheit des Verteidigers ist unwiderruflich, dessen Motiv ohne Bedeutung: Eingabe über den rechtswirksam abgegebenen Verzicht).
 * **OGH RS0132571** (`ECLI:AT:OGH0002:2019:RS0132571`): »Die in § 84 Abs 2 StPO idF BGBl I 2004/19 vorgesehene generelle Möglichkeit protokollarischen Anbringens in Strafsachen wurde mit dem Budgetbegleitgesetz 2011 (BGBl I 2010/111) beseitigt (vgl § 84 Abs 2 StPO idgF). Die Nichtigkeitsbeschwerde (und auch die Berufung) kann weiterhin mündlich, wenngleich nur unmittelbar nach Urteilsverkündung gegenüber dem Verhandlungsrichter angemeldet werden. Mündliche Rechtsmittelanmeldung zu einem späteren Zeitpunkt innerhalb der dreitägigen Frist außerhalb der zum Urteil führenden Gerichtssitzung entfaltet keine Wirkung.« Gerechnet in `anmeldungWirksam` (mündliche Anmeldung nur unmittelbar nach der Urteilsverkündung; eine spätere mündliche Anmeldung innerhalb der dreitägigen Frist entfaltet keine Wirkung).
 * **OGH RS0135501** (`ECLI:AT:OGH0002:2025:RS0135501`): »Wird die Nichtigkeitsbeschwerde zurückgezogen, bevor der Oberste Gerichtshof über die Beschwerde gegen die Zurückweisung dieser Nichtigkeitsbeschwerde durch das Erstgericht entschieden hat, entfällt der Bezugspunkt der Zulässigkeitsentscheidung, weshalb die Beschwerde mangels Beschwerdeinteresses zurückzuweisen ist.« Gerechnet in `beschwerdeNach285bZurueckzuweisen` (wird die Nichtigkeitsbeschwerde vor der Entscheidung des Obersten Gerichtshofs zurückgezogen, ist die Beschwerde mangels Beschwerdeinteresses zurückzuweisen).
 * **OGH RS0100049** (`ECLI:AT:OGH0002:1985:RS0100049`): »Im Zusammenhang mit einer gegen die Zurückweisung einer Nichtigkeitsbeschwerde durch den Gerichtshof erster Instanz erhobenen Beschwerde nach § 285 b StPO kommt eine Maßnahme nach § 290 Abs 1 StPO nicht in Betracht. Eine solche kann vielmehr nur "aus Anlaß einer Nichtigkeitsbeschwerde" getroffen werden.« Gerechnet in `massnahmeNach290ImBeschwerdeverfahren` (im Beschwerdeverfahren nach § 285b keine Maßnahme nach § 290 Abs 1).
 * **OGH RS0130473** (`ECLI:AT:OGH0002:2015:RS0130473`): »Der Oberste Gerichtshof kann auch im Beschwerdeverfahren nach § 285b Abs 2 – 5 StPO vom Erstgericht weitere Aufklärungen verlangen.« Gerechnet in `aufklaerungImBeschwerdeverfahren` (der Oberste Gerichtshof kann auch im Beschwerdeverfahren nach § 285b Abs 2 bis 5 weitere Aufklärungen verlangen).
 
-Gelesen und nicht übernommen: RS0111311 (Instruktionsrüge bei Eventualfrage: Geschworenenverfahren, nicht § 285 Abs 1 für das Schöffengericht), RS0119220 (Z 11 und Berufung: § 290, Modul `EntscheidungOgh`), RS0109958, RS0118429, RS0130729 und RS0099911 (Darstellung einzelner Rügen: Einzelfälle der deutlichen und bestimmten Bezeichnung, keine Bedingung des Gesetzes), RS0043962 (Art 6 MRK und Anfechtbarkeit: Allgemeinsatz ohne Bedingung), RS0126057 (Anfechtung des Beschlusses nach § 271 Abs 7: Protokoll, Modul `ProtokollHauptverhandlungUrteil`), RS0106464 (Grundrechtsbeschwerde: andere Rechtsgrundlage), RS0116961 (Geschworenenverfahren: Fragenrüge), RS0099945 (Rechtsmittelverzicht: gerechnet in `RechtsmittelBerechtigte.verzichtWiderruflich`), RS0098783 und RS0108489 (Protokoll und Gerichtstag: Einzelfälle), RS0100142 (nur der Schuldspruch bekämpft: Modul `NichtoeffentlicheBeratungOgh`, § 285d Abs 1 Z 1), RS0100095, RS0100101, RS0097250 und RS0100008 (Zurückziehung im Gerichtstag und Zuständigkeit für die Berufung: Modul `NichtoeffentlicheBeratungOgh`, § 285i), RS0100243 (nur Nichtigkeitsbeschwerde angemeldet, aber Berufung ausgeführt: Modul `BerufungOberlandesgericht`).
+Gelesen und nicht übernommen: RS0111311 (Instruktionsrüge bei Eventualfrage: Geschworenenverfahren, nicht § 285 Abs 1 für das Schöffengericht), RS0119220 (Z 11 und Berufung: § 290, Modul `EntscheidungOgh`), RS0109958, RS0118429, RS0130729 und RS0099911 (Darstellung einzelner Rügen: Einzelfälle der deutlichen und bestimmten Bezeichnung, keine Bedingung des Gesetzes), RS0043962 (Art 6 MRK und Anfechtbarkeit: Allgemeinsatz ohne Bedingung), RS0126057 (Anfechtung des Beschlusses nach § 271 Abs 7: Protokoll, Modul `ProtokollHauptverhandlungUrteil`), RS0106464 (Grundrechtsbeschwerde: andere Rechtsgrundlage), RS0116961 (Geschworenenverfahren: Fragenrüge), RS0099945 (Rechtsmittelverzicht: gerechnet in `RechtsmittelBerechtigte.verzichtWiderruflich`), RS0098783 und RS0108489 (Protokoll und Gerichtstag: Einzelfälle), RS0100142 (nur der Schuldspruch bekämpft: Modul `NichtoeffentlicheBeratungOgh`, § 285d Abs 1 Z 1), RS0100095, RS0100101, RS0097250 und RS0100008 (Zurückziehung der Nichtigkeitsbeschwerde und Zuständigkeit für die Berufung: Modul `BerufungOberlandesgericht`, Rechtssätze zu § 285b Abs 6 aF), RS0100243 (nur Nichtigkeitsbeschwerde angemeldet, aber Berufung ausgeführt: Modul `BerufungOberlandesgericht`).
 
 ## Spannungen
 
-* **Keine Spannung zwischen Gesetz und Rechtsprechung gefunden.** RS0132571 beschränkt die mündliche Anmeldung der Nichtigkeitsbeschwerde auf die Zeit unmittelbar nach der Urteilsverkündung; das ist eine Auslegung der Form und als Eingabe `unmittelbarNachVerkuendung` gerechnet.
+* **Keine Spannung zwischen Gesetz und Rechtsprechung gefunden.** RS0132571 beschränkt die mündliche Anmeldung der Nichtigkeitsbeschwerde auf die Zeit unmittelbar nach der Urteilsverkündung; das ist eine Auslegung der Form und als Eingabe (unmittelbar nach der Verkündung) gerechnet.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
@@ -72,23 +72,24 @@ Gelesen und nicht übernommen: RS0111311 (Instruktionsrüge bei Eventualfrage: G
 * **Vier Wochen von der Anmeldung, bei späterer Zustellung der Urteilsabschrift von dieser (`nichtigkeitsbeschwerdeAusfuehrungEnde`):** Das Ende rückt nach § 84 Abs 1 Z 5 auf den nächsten Werktag; das alte Modul `Beendigung` rechnet 28 Tage ohne Verschiebung und bleibt damit nie später (`ausfuehrung_nie_frueher_als_beendigung`).
 * **Verlängerung mit Hemmung (`ausfuehrungsfristEndeMitVerlaengerung`):** Die Frist läuft von der Antragstellung bis zur Bekanntmachung nicht; ein Antrag vor Fristbeginn lässt die Frist erst mit der Bekanntmachung beginnen. Unmögliche Eingaben (Bekanntmachung vor Antrag, Antrag nach Fristende) ergeben `none`.
 * **Die Beschwerde nach § 285b hat keine aufschiebende Wirkung (`aufschiebendeWirkungBeschwerde`).**
+* **Anhörung und Stattgebung (`entscheidungOghNachAnhoerung`, `ausfuehrungsfristNachStattgebung`):** Die Anhörung des Generalprokurators ist Pflicht, sobald die Beschwerde an den Obersten Gerichtshof gelangt ist; ein Umkehrschluss auf eine Entscheidung ohne Anhörung ist nicht gezogen (`nichtGeregelt`). Das neue Ende der Ausführungsfrist gibt es nur bei Stattgebung der Beschwerde.
+* **Die Beschwerdefrist nach § 285b Abs 2 ist die allgemeine Beschwerdefrist (`beschwerdefrist_285b_ist_14_tage`):** kein eigener Rechenschritt, nur ein Satz über die Definition.
 
 **Annahmen:** Die Wertungen (extremer Umfang, ausreichende Vorbereitung, deutliche und bestimmte Bezeichnung) und die Tage sind Eingaben. Der Kalender ist `Grundlagen.Fristende.argKalender`. Die Fristen laufen nach § 84.
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 129 Mutanten, 112 gültig, 107 getötet, 5 überlebt, 17 ungültig. Alle fünf Überlebenden sind gleichwertig: Zwei vertauschen in `wiedervorlageEnde`, `einsendungEnde` und im zweiten Zweig von `ausfuehrungsfristEndeMitVerlaengerung` nur die Argumente von `fristende` (`fristende k e n` rechnet mit der Summe `e + n`, symmetrisch); `antragstag < beginn` statt `≤` ändert nichts, weil bei gleichem Tag beide Zweige denselben Wert liefern (28 − 0); `none => true` in `anmeldungWirksam` ist für die festen Eingaben `landesgerichtKollegial` und `nichtigkeitsbeschwerde` nicht erreichbar. Definitionen ohne gültigen Mutanten: `beschwerdegruendeBezeichnet`, `beschwerdeNach285bEnde`.
+Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026): 130 Mutanten, 114 gültig, 109 getötet, 5 überlebt, 16 ungültig. Alle fünf Überlebenden sind gleichwertig: Drei vertauschen in `wiedervorlageEnde`, `einsendungEnde` und im zweiten Zweig von `ausfuehrungsfristEndeMitVerlaengerung` nur die Argumente von `fristende` (`fristende k e n` rechnet mit der Summe `e + n`, symmetrisch); `antragstag < beginn` statt `≤` ändert nichts, weil bei gleichem Tag beide Zweige denselben Wert liefern (28 − 0); `none => true` in `anmeldungWirksam` ist für die festen Eingaben `landesgerichtKollegial` und `nichtigkeitsbeschwerde` nicht erreichbar. Der Satz `beschwerdefrist_285b_ist_14_tage` (`rfl`) bricht keinen Mutanten, weil er keine Definition dieses Moduls festlegt. Definition ohne gültigen Mutanten: `beschwerdegruendeBezeichnet`.
 
 ## Nicht modelliert
 
 * @nicht-modelliert p285b/abs5/satz2: Anmerkung der Redaktion (Abs 6 aufgehoben durch BGBl Nr 605/1987), keine Rechtsnorm.
-* @nicht-modelliert p285b/abs4: Die Anhörung des Generalprokurators und die nichtöffentliche Sitzung sind Verfahrensgestaltung des Obersten Gerichtshofs; gerechnet ist nur die Voraussetzung der Anhörung (`entscheidungOghNachAnhoerung`), nicht der Inhalt der Entscheidung.
 * @nicht-modelliert p285/abs5/satz2: Die Übersendung der Akten an den Obersten Gerichtshof und dessen Entscheidung sind Verfahrensgang ohne Voraussetzung und Rechtsfolge, die rechenbar wäre; die Entscheidung des Obersten Gerichtshofs steht in den Modulen `NichtoeffentlicheBeratungOgh` und `EntscheidungOgh`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 285, 285a, 285b, 285j StPO, OGH RS0100170, RS0106655, RS0100183, RS0116751, RS0132571, RS0135501, RS0100049, RS0130473 | `ausfuehrung_285_beispiele`, `verlaengerung_285_beispiele`, `zurueckweisung_285a_beispiele`, `beschwerde_285b_beispiele`, `paragraph285j_beispiele`
+-- Modultabelle: §§ 285, 285a, 285b, 285j StPO, OGH RS0100170, RS0106655, RS0100183, RS0116751, RS0132571, RS0135501, RS0100049, RS0130473 | `ausfuehrung_285_beispiele`, `verlaengerung_285_beispiele`, `zurueckweisung_285a_beispiele`, `beschwerde_285b_beispiele`, `paragraph285j_beispiele`, `beschwerdefrist_285b_ist_14_tage`
 
 namespace AustrianLawLean.StPO.AusfuehrungNichtigkeitsbeschwerde
 
@@ -324,10 +325,10 @@ def beschlussFruehestens (g : Zurueckweisungsgrund) (ausfuehrungUeberreicht fris
   | .z1 => .nichtGeregelt
   | .z2 | .z3 => if ausfuehrungUeberreicht || fristAbgelaufen then .nichtGeregelt else .ausgeschlossen
 
-/-- § 285b Abs 2: Das Ende der Frist von vierzehn Tagen für die Beschwerde an den Obersten Gerichtshof nach der Bekanntmachung des Beschlusses (Brücke zu `Beschluesse.beschwerdefristEnde`; die Frist ist nach RS0135526 nicht verlängerbar, § 285 Abs 2 gilt hier nicht analog).
+/-- § 285b Abs 2: Die Beschwerdefrist von vierzehn Tagen nach der Bekanntmachung des Beschlusses ist die allgemeine Beschwerdefrist des § 88 Abs 1 (`Beschluesse.beschwerdefristEnde`, vierzehn Tage); die Frist ist nach RS0135526 nicht verlängerbar, § 285 Abs 2 gilt hier nicht analog. Der Satz belegt, dass die Frist des § 285b Abs 2 mit der allgemeinen Beschwerdefrist übereinstimmt (der Satz folgt aus der Definition und ist kein eigener Rechenschritt).
     * @key p285b/abs2 -/
-def beschwerdeNach285bEnde (k : Fristkalender) (bekanntmachung : Tag) : Tag :=
-  AustrianLawLean.StPO.Beschluesse.beschwerdefristEnde k bekanntmachung
+theorem beschwerdefrist_285b_ist_14_tage (k : Fristkalender) (bekanntmachung : Tag) :
+    AustrianLawLean.StPO.Beschluesse.beschwerdefristEnde k bekanntmachung = fristende k bekanntmachung 14 := rfl
 
 /-- § 285b Abs 2: Das Landesgericht hat die Beschwerde binnen weiteren drei Tagen an den Obersten Gerichtshof einzusenden: das Ende dieser Ordnungsfrist ab dem Tag des Einlangens der Beschwerde (§ 84 Abs 1 Z 3 und Z 5); eine Rechtsfolge nennt der Text nicht.
     * @key p285b/abs2 -/
@@ -338,15 +339,15 @@ def einsendungEnde (k : Fristkalender) (einlangenDerBeschwerde : Tag) : Tag := f
 def aufschiebendeWirkungBeschwerde (beschwerdeNach285b : Bool) : Ausgang :=
   if beschwerdeNach285b then .ausgeschlossen else .nichtGeregelt
 
-/-- § 285b Abs 4: Der Oberste Gerichtshof entscheidet über die Beschwerde in nichtöffentlicher Sitzung nach Anhörung des Generalprokurators: Ohne die Anhörung ist die Entscheidung `ausgeschlossen` (notwendige Bedingung), mit ihr `besteht` die Entscheidung in nichtöffentlicher Sitzung.
+/-- § 285b Abs 4: Der Oberste Gerichtshof entscheidet über die Beschwerde in nichtöffentlicher Sitzung nach Anhörung des Generalprokurators. Ist die Beschwerde an den Obersten Gerichtshof gelangt, `besteht` die Pflicht zur Anhörung und zur Entscheidung in nichtöffentlicher Sitzung; sonst sagt der Absatz nichts (`nichtGeregelt`). Aus dem Text folgt weder, dass eine Entscheidung ohne Anhörung ausgeschlossen ist, noch eine Rechtsfolge des Unterlassens.
     * @key p285b/abs4 -/
-def entscheidungOghNachAnhoerung (generalprokuratorAngehoert : Bool) : Ausgang :=
-  if generalprokuratorAngehoert then .besteht else .ausgeschlossen
+def entscheidungOghNachAnhoerung (beschwerdeAnDenOghGelangt : Bool) : Ausgang :=
+  if beschwerdeAnDenOghGelangt then .besteht else .nichtGeregelt
 
-/-- § 285b Abs 5 Satz 1: Gibt der Oberste Gerichtshof der Beschwerde Folge, so läuft im Fall des § 285a Z 1 die Frist zur Ausführung, sofern diese nicht schon erstattet ist, vom Tage der Bekanntmachung der Entscheidung des Obersten Gerichtshofes (das Ende: vier Wochen ab diesem Tag, `some`); sonst kein neues Ende (`none`).
+/-- § 285b Abs 5 Satz 1: Gibt der Oberste Gerichtshof der Beschwerde Folge (Eingabe: stattgegeben), so läuft im Fall des § 285a Z 1 die Frist zur Ausführung, sofern diese nicht schon erstattet ist, vom Tage der Bekanntmachung der Entscheidung des Obersten Gerichtshofes (das Ende: vier Wochen ab diesem Tag, `some`); sonst, ohne Stattgebung oder in den anderen Fällen, kein neues Ende (`none`).
     * @key p285b/abs5/satz1 -/
-def ausfuehrungsfristNachStattgebung (k : Fristkalender) (g : Zurueckweisungsgrund) (bekanntmachungDerEntscheidung : Tag) (ausfuehrungSchonErstattet : Bool) : Option Tag :=
-  if g == .z1 && !ausfuehrungSchonErstattet then some (wochenfristEnde k bekanntmachungDerEntscheidung 4) else none
+def ausfuehrungsfristNachStattgebung (k : Fristkalender) (beschwerdeStattgegeben : Bool) (g : Zurueckweisungsgrund) (bekanntmachungDerEntscheidung : Tag) (ausfuehrungSchonErstattet : Bool) : Option Tag :=
+  if beschwerdeStattgegeben && g == .z1 && !ausfuehrungSchonErstattet then some (wochenfristEnde k bekanntmachungDerEntscheidung 4) else none
 
 /-- § 285b Abs 5 Satz 1: Gleichzeitig mit der Bekanntmachung ist dem Beschwerdeführer, wenn es nicht bereits geschehen ist, eine Ausfertigung des Urteils zuzustellen: im Fall des § 285a Z 1 `besteht` die Pflicht, wenn die Ausfertigung noch nicht zugestellt ist; sonst `nichtGeregelt`.
     * @key p285b/abs5/satz1 -/
@@ -372,14 +373,15 @@ def aufklaerungImBeschwerdeverfahren (imBeschwerdeverfahrenNach285b : Bool) : Au
 theorem beschwerde_285b_beispiele :
     beschlussFruehestens .z2 false false = .ausgeschlossen ∧ beschlussFruehestens .z3 true false = .nichtGeregelt ∧
     beschlussFruehestens .z3 false true = .nichtGeregelt ∧ beschlussFruehestens .z1 false false = .nichtGeregelt ∧
-    beschwerdeNach285bEnde (argKalender .offen) (tagNr 2026 12 10) = tagNr 2026 12 24 ∧
+    AustrianLawLean.StPO.Beschluesse.beschwerdefristEnde (argKalender .offen) (tagNr 2026 12 10) = tagNr 2026 12 24 ∧
     einsendungEnde (argKalender .offen) (tagNr 2026 12 24) = tagNr 2026 12 28 ∧
     einsendungEnde (argKalender .offen) (tagNr 2026 12 14) = tagNr 2026 12 17 ∧
     aufschiebendeWirkungBeschwerde true = .ausgeschlossen ∧ aufschiebendeWirkungBeschwerde false = .nichtGeregelt ∧
-    entscheidungOghNachAnhoerung true = .besteht ∧ entscheidungOghNachAnhoerung false = .ausgeschlossen ∧
-    ausfuehrungsfristNachStattgebung (argKalender .offen) .z1 (tagNr 2026 12 1) false = some (tagNr 2026 12 29) ∧
-    ausfuehrungsfristNachStattgebung (argKalender .offen) .z1 (tagNr 2026 12 1) true = none ∧
-    ausfuehrungsfristNachStattgebung (argKalender .offen) .z2 (tagNr 2026 12 1) false = none ∧
+    entscheidungOghNachAnhoerung true = .besteht ∧ entscheidungOghNachAnhoerung false = .nichtGeregelt ∧
+    ausfuehrungsfristNachStattgebung (argKalender .offen) true .z1 (tagNr 2026 12 1) false = some (tagNr 2026 12 29) ∧
+    ausfuehrungsfristNachStattgebung (argKalender .offen) true .z1 (tagNr 2026 12 1) true = none ∧
+    ausfuehrungsfristNachStattgebung (argKalender .offen) true .z2 (tagNr 2026 12 1) false = none ∧
+    ausfuehrungsfristNachStattgebung (argKalender .offen) false .z1 (tagNr 2026 12 1) false = none ∧
     urteilsausfertigungZuzustellen .z1 false = .besteht ∧ urteilsausfertigungZuzustellen .z1 true = .nichtGeregelt ∧
     urteilsausfertigungZuzustellen .z3 false = .nichtGeregelt ∧
     beschwerdeNach285bZurueckzuweisen true = .besteht ∧ beschwerdeNach285bZurueckzuweisen false = .nichtGeregelt ∧

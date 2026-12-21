@@ -7,7 +7,7 @@ import AustrianLawLean.StPO.Verfahrensstellen
 
 Fassung: RIS, geltende Fassung vom 20. Dezember 2026, CC BY 4.0, StPO (Gesetzesnummer `10002326`): § 280 (`NOR40093269`), § 282 (`NOR40110150`), § 283 (`NOR40093273`).
 
-Das Modul rechnet, **welche Rechtsmittel gegen das Urteil des Schöffengerichts offenstehen und an welches Gericht sie gehen** (§ 280), **wer die Nichtigkeitsbeschwerde ergreifen kann** zum Vorteil und zum Nachteil des Angeklagten (§ 282, mit dem Sonderfall des Privatbeteiligten) und **wogegen und von wem die Berufung ergriffen werden kann** (§ 283: Strafausspruch, Anrechnung, Feststellung nach § 260 Abs 2, privatrechtliche Ansprüche, Verweisung auf den Zivilrechtsweg). Brücken: das Gericht nach § 280 Satz 2 wird aus `Rechtsmittelgerichte.rechtsmittelgericht` gerechnet (§§ 33, 34), der Fall des § 282 Abs 2 (Privatbeteiligter) ist die Ausnahme in `Nichtigkeitsgruende.z234ZumNachteil` (§ 281 Abs 3 Satz 2).
+Das Modul rechnet, **welche Rechtsmittel gegen das Urteil des Schöffengerichts offenstehen und an welches Gericht sie gehen** (§ 280), **wer die Nichtigkeitsbeschwerde ergreifen kann** zum Vorteil und zum Nachteil des Angeklagten (§ 282, mit dem Sonderfall des Privatbeteiligten) und **wogegen und von wem die Berufung ergriffen werden kann** (§ 283: Strafausspruch, Anrechnung, Feststellung nach § 260 Abs 2, privatrechtliche Ansprüche, Verweisung auf den Zivilrechtsweg). Brücken: das Gericht nach § 280 Satz 2 wird aus `Rechtsmittelgerichte.rechtsmittelgericht` gerechnet (§§ 33, 34), der Fall des § 282 Abs 2 (Privatbeteiligter) ist die Ausnahme in `Nichtigkeitsgruende.z234ZumNachteil` (§ 281 Abs 3 Satz 2), der Beispielsatz verbindet beide. Die Berufung wegen der Strafe (§ 283 Abs 2 Satz 1) wird aus § 282 gerechnet: berechtigt ist, wer zugunsten oder zum Nachteil des Angeklagten die Nichtigkeitsbeschwerde ergreifen kann (`personBerechtigtZumVorteil`, `personBerechtigtZumNachteil`), außer dem Privatbeteiligten; zwei Sätze (`berufungWegenStrafe_aus_282`, `privatbeteiligter_nur_im_fall_282_abs2`) belegen die Verbindung für alle Eingaben.
 
 Zitate:
 * **§ 280 StPO:**
@@ -66,7 +66,7 @@ Gelesen und nicht übernommen: RS0106264 (die Frage, welchen rechtserheblichen I
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 40 Mutanten, 36 gültig, 35 getötet, 1 überlebt, 4 ungültig. Der Überlebende vertauscht nur Operanden von `Wertung.und` in `zumNachteilBerechtigt` (kommutativ); er ist gleichwertig. Definitionen ohne gültigen Mutanten: `rechtsmittelOffen`, `beschwerVoraussetzung`, `privatbeteiligtenAntragGeruegt`, `berufungsausspruch`, `nichtigkeitsbeschwerdeGegenAusspruch`, `berufungWegenStrafe`, `berufungGegenPrivatrechtlicheAnsprueche`, `berufungGegenVerweisung`.
+Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026): 68 Mutanten, 63 gültig, 62 getötet, 1 überlebt, 5 ungültig. Der Überlebende vertauscht nur Operanden von `Wertung.und` in `zumNachteilBerechtigt` (kommutativ); er ist gleichwertig. Definitionen ohne gültigen Mutanten: `rechtsmittelOffen`, `beschwerVoraussetzung`, `privatbeteiligtenAntragGeruegt`, `berufungsausspruch`, `nichtigkeitsbeschwerdeGegenAusspruch`, `berufungGegenPrivatrechtlicheAnsprueche`, `berufungGegenVerweisung`.
 
 ## Nicht modelliert
 
@@ -75,7 +75,7 @@ Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 40 Mutanten, 36 gülti
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 280, 282, 283 StPO, OGH RS0099067, RS0099013, RS0098904, RS0099894, RS0098959, RS0098338, RS0099034, RS0098988, RS0134775, RS0126727, RS0130946, RS0099945 | `paragraph280_beispiele`, `nichtigkeitsbeschwerde_282_beispiele`, `berufung_283_beispiele`
+-- Modultabelle: §§ 280, 282, 283 StPO, OGH RS0099067, RS0099013, RS0098904, RS0099894, RS0098959, RS0098338, RS0099034, RS0098988, RS0134775, RS0126727, RS0130946, RS0099945 | `paragraph280_beispiele`, `nichtigkeitsbeschwerde_282_beispiele`, `berufung_283_beispiele`, `berufungWegenStrafe_aus_282`, `privatbeteiligter_nur_im_fall_282_abs2`
 
 namespace AustrianLawLean.StPO.RechtsmittelBerechtigte
 
@@ -179,19 +179,24 @@ inductive Rechtsmittelwerber where
   | andere
   deriving DecidableEq, Repr
 
+/-- Die Personen, die nach § 282 Abs 1 Satz 1 die Nichtigkeitsbeschwerde zugunsten des Angeklagten ergreifen können: der Angeklagte, sein gesetzlicher Vertreter und die Staatsanwaltschaft. -/
+def personBerechtigtZumVorteil (b : Rechtsmittelwerber) : Bool :=
+  b == .angeklagter || b == .gesetzlicherVertreterDesAngeklagten || b == .staatsanwaltschaft
+
+/-- Die Personen, die nach § 282 Abs 2 Satz 1 die Nichtigkeitsbeschwerde zum Nachteil des Angeklagten ergreifen können: die Staatsanwaltschaft, der Privatankläger und (eingeschränkt) der Privatbeteiligte. -/
+def personBerechtigtZumNachteil (b : Rechtsmittelwerber) : Bool :=
+  b == .staatsanwaltschaft || b == .privatanklaeger || b == .privatbeteiligter
+
 /-- § 282 Abs 1 Satz 1 (mit RS0134775): Zugunsten des Angeklagten kann die Nichtigkeitsbeschwerde sowohl von ihm selbst als auch von seinem gesetzlichen Vertreter und von der Staatsanwaltschaft ergriffen werden: Die Genannten haben die Befugnis (`besteht`), andere Personen nicht ausdrücklich (`nichtGeregelt`, kein ‚nur‘ im Text). Die Staatsanwaltschaft kann im kollegialgerichtlichen Verfahren die Beschwerde nicht gegen den Willen des Angeklagten zu dessen Vorteil ergreifen (`ausgeschlossen`); bei offenem Willen bleibt es `offen`.
     * @key p282/abs1/satz1 -/
 def zumVorteilBerechtigt (b : Rechtsmittelwerber) (kollegialgerichtlichesVerfahren : Bool) (gegenDenWillenDesAngeklagten : Wertung) : Ausgang :=
-  match b with
-  | .angeklagter | .gesetzlicherVertreterDesAngeklagten => .besteht
-  | .staatsanwaltschaft =>
-    if kollegialgerichtlichesVerfahren then
-      (match gegenDenWillenDesAngeklagten with
-        | .ja => .ausgeschlossen
-        | .nein => .besteht
-        | .offen => .offen)
-    else .besteht
-  | _ => .nichtGeregelt
+  if !personBerechtigtZumVorteil b then .nichtGeregelt
+  else if b == .staatsanwaltschaft && kollegialgerichtlichesVerfahren then
+    (match gegenDenWillenDesAngeklagten with
+      | .ja => .ausgeschlossen
+      | .nein => .besteht
+      | .offen => .offen)
+  else .besteht
 
 /-- § 282 Abs 1 Satz 2: Soweit es sich um die Beurteilung der geltend gemachten Nichtigkeitsgründe handelt, ist die zugunsten des Angeklagten von anderen ergriffene Nichtigkeitsbeschwerde als von ihm selbst eingelegt anzusehen: Die Fiktion `besteht` für jeden anderen Beschwerdeführer, der zugunsten des Angeklagten Beschwerde ergreift; beim Angeklagten selbst und bei einer Beschwerde zum Nachteil ist sie nicht anwendbar (`nichtGeregelt`).
     * @key p282/abs1/satz2 -/
@@ -213,18 +218,17 @@ def privatbeteiligtenAntragGeruegt (a : Antragsgegenstand) : Ausgang :=
   | .beweisantrag => .nichtGeregelt
   | .sonstigerAntrag => .ausgeschlossen
 
+/-- Der in § 282 Abs 2 geregelte Fall, den § 281 Abs 3 Satz 2 ausnimmt: Beschwerde des Privatbeteiligten gegen einen Freispruch aus Z 4 (Eingabe der Ausnahme in `Nichtigkeitsgruende.z234ZumNachteil`; die Zeile in `zumNachteilBerechtigt` für den Privatbeteiligten folgt aus derselben Definition). -/
+def istFallDes282Abs2 (b : Rechtsmittelwerber) (u : Urteilsart) (g : Nichtigkeitsgrund) : Bool :=
+  b == .privatbeteiligter && u == .freispruch && g == .z4
+
 /-- § 282 Abs 2 Satz 1 und 2: Zum Nachteil des Angeklagten kann die Nichtigkeitsbeschwerde nur vom Staatsanwalt oder vom Privatankläger sowie vom Privatbeteiligten ergriffen werden, von diesem nur im Fall eines Freispruchs und aus dem Grund des § 281 Abs 1 Z 4 und nur, soweit er wegen des Freispruchs auf den Zivilrechtsweg verwiesen wurde und erkennbar ist, dass die Abweisung eines von ihm gestellten Antrags einen nachteiligen Einfluss auf seine privatrechtlichen Ansprüche zu üben vermochte. Staatsanwaltschaft und Privatankläger haben die Befugnis (`besteht`), der Privatbeteiligte nur bei Freispruch, Z 4, Verweisung und erkennbarem Einfluss (alle erfüllt: `besteht`, eine verneint: `ausgeschlossen`, sonst `offen`); alle anderen sind `ausgeschlossen` („nur“). Die Erben des Privatbeteiligten sind vom Text nicht genannt (`ausgeschlossen`).
     * @key p282/abs2/satz1, p282/abs2/satz2 -/
 def zumNachteilBerechtigt (b : Rechtsmittelwerber) (u : Urteilsart) (g : Nichtigkeitsgrund) (aufZivilrechtswegVerwiesen einflussErkennbar : Wertung) : Ausgang :=
-  match b with
-  | .staatsanwaltschaft | .privatanklaeger => .besteht
-  | .privatbeteiligter =>
-    vonWertungAusloesend (Wertung.und (Wertung.ofBool (u == .freispruch && g == .z4)) (Wertung.und aufZivilrechtswegVerwiesen einflussErkennbar))
-  | _ => .ausgeschlossen
-
-/-- Der in § 282 Abs 2 geregelte Fall, den § 281 Abs 3 Satz 2 ausnimmt: Beschwerde des Privatbeteiligten gegen einen Freispruch aus Z 4 (Brücke zu `Nichtigkeitsgruende.z234ZumNachteil`). -/
-def istFallDes282Abs2 (b : Rechtsmittelwerber) (u : Urteilsart) (g : Nichtigkeitsgrund) : Bool :=
-  b == .privatbeteiligter && u == .freispruch && g == .z4
+  if !personBerechtigtZumNachteil b then .ausgeschlossen
+  else if b == .privatbeteiligter then
+    vonWertungAusloesend (Wertung.und (Wertung.ofBool (istFallDes282Abs2 b u g)) (Wertung.und aufZivilrechtswegVerwiesen einflussErkennbar))
+  else .besteht
 
 /-- Rechtsprechung (RS0126727) zu § 282: Stellt der Betroffene seine Zurechnungsunfähigkeit im Tatzeitpunkt in Frage, führt er die Nichtigkeitsbeschwerde unzulässig zu seinem Nachteil aus (`ausgeschlossen`); sonst sagt der Rechtssatz nichts (`nichtGeregelt`).
     * Rechtsprechung zu § 282. -/
@@ -283,13 +287,25 @@ def nichtigkeitsbeschwerdeGegenAusspruch (a : Urteilsausspruch) : Ausgang :=
   | .privatrechtlicheAnsprueche => .ausgeschlossen
   | _ => .nichtGeregelt
 
-/-- § 283 Abs 2 Satz 1: Wegen des Ausspruches über die Strafe kann die Berufung von allen zur Ergreifung der Nichtigkeitsbeschwerde Berechtigten mit Ausnahme des Privatbeteiligten ergriffen werden: der Angeklagte, sein gesetzlicher Vertreter, die Staatsanwaltschaft und der Privatankläger haben die Befugnis (`besteht`), der Privatbeteiligte ist `ausgeschlossen`; für Personen, die nicht zur Nichtigkeitsbeschwerde berechtigt sind, sagt der Satz nichts (`nichtGeregelt`).
+/-- § 283 Abs 2 Satz 1: Wegen des Ausspruches über die Strafe kann die Berufung von allen zur Ergreifung der Nichtigkeitsbeschwerde Berechtigten mit Ausnahme des Privatbeteiligten ergriffen werden. Gerechnet aus § 282: Berechtigt ist, wer zugunsten (`personBerechtigtZumVorteil`: Angeklagter, gesetzlicher Vertreter, Staatsanwaltschaft) oder zum Nachteil (`personBerechtigtZumNachteil`: Staatsanwaltschaft, Privatankläger, Privatbeteiligter) die Nichtigkeitsbeschwerde ergreifen kann; der Privatbeteiligte ist ausdrücklich ausgenommen (`ausgeschlossen`). Wer nach § 282 nicht berechtigt ist, den Satz sagt nichts (`nichtGeregelt`); die Erben des Angeklagten nennt § 282 nicht.
     * @key p283/abs2/satz1 -/
 def berufungWegenStrafe (b : Rechtsmittelwerber) : Ausgang :=
-  match b with
-  | .angeklagter | .gesetzlicherVertreterDesAngeklagten | .staatsanwaltschaft | .privatanklaeger => .besteht
-  | .privatbeteiligter => .ausgeschlossen
-  | _ => .nichtGeregelt
+  if b == .privatbeteiligter then .ausgeschlossen
+  else if personBerechtigtZumVorteil b || personBerechtigtZumNachteil b then .besteht
+  else .nichtGeregelt
+
+/-- Brücke zwischen § 283 Abs 2 Satz 1 und § 282 (für alle Rechtsmittelwerber): Wer wegen der Strafe berufen kann, ist nicht der Privatbeteiligte und ist zugunsten oder zum Nachteil des Angeklagten zur Nichtigkeitsbeschwerde berechtigt (in der Rechnung der Funktionen `zumVorteilBerechtigt` oder `zumNachteilBerechtigt`). -/
+theorem berufungWegenStrafe_aus_282 (b : Rechtsmittelwerber) (h : berufungWegenStrafe b = .besteht) :
+    b ≠ .privatbeteiligter ∧
+      (zumVorteilBerechtigt b false .nein = .besteht ∨ zumNachteilBerechtigt b .schuldspruch .z1 .nein .nein = .besteht) := by
+  revert h
+  cases b <;> decide
+
+/-- Die Ausnahme des § 281 Abs 3 Satz 2 und das Recht des Privatbeteiligten nach § 282 Abs 2 stimmen überein: Beschwerde des Privatbeteiligten zum Nachteil ist nur im Fall des § 282 Abs 2 möglich (`besteht` nur, wenn `istFallDes282Abs2` gilt). -/
+theorem privatbeteiligter_nur_im_fall_282_abs2 (u : Urteilsart) (g : Nichtigkeitsgrund) (a e : Wertung)
+    (h : zumNachteilBerechtigt .privatbeteiligter u g a e = .besteht) : istFallDes282Abs2 .privatbeteiligter u g = true := by
+  revert h
+  cases u <;> cases g <;> cases a <;> cases e <;> decide
 
 /-- § 283 Abs 2 Satz 2: Eine unterbliebene oder fehlerhafte Anrechnung einer Vorhaft oder einer im Ausland verbüßten Strafe kann mit Berufung nur dann geltend gemacht werden, wenn die Berufung zugleich aus anderen Gründen ergriffen wird: sonst `ausgeschlossen`, mit anderen Gründen erfüllt das die notwendige Bedingung (`nichtGeregelt`).
     * @key p283/abs2/satz2 -/

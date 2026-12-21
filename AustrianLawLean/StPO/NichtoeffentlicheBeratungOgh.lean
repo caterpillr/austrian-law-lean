@@ -39,7 +39,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 20. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph (§ 285c: 11 Treffer, § 285d: 56, § 285e: 12, § 285f: 25, § 285g und § 285h: 0, § 285i: 15; **die übrigen nicht abgefragt**). Nicht abgefragt: VwGH und VfGH.
 * **OGH RS0120606** (`ECLI:AT:OGH0002:2006:RS0120606`): »Der Oberste Gerichtshof kann zum Vorteil des Angeklagten oder Betroffenen Nichtigkeit aus § 281 Abs 1 Z 11 - aus Gründen der Zweckmäßigkeit - auch in nichtöffentlicher Sitzung wahrnehmen, ohne die Entscheidung einem Gerichtstag zur öffentlichen Verhandlung vorbehalten zu müssen (WK-StPO § 285 i Rz 4).« Gerechnet in `z11ZumVorteilNichtoeffentlich` (Z 11 zum Vorteil auch in nichtöffentlicher Sitzung wahrnehmbar).
-* **OGH RS0100253** (`ECLI:AT:OGH0002:1975:RS0100253`): »§ 285e StPO findet auch Anwendung, wenn sich bei der nichtöffentlichen Beratung über eine zugunsten des Angeklagten ergriffene, lediglich auf formelle Nichtigkeitsgründe gestützte Nichtigkeitsbeschwerde (§ 285d Abs 1 StPO) die Notwendigkeit der amtswegigen Wahrnehmung eines Feststellungsmangels ergibt (§ 290 Abs 1 StPO).« Gerechnet in `sofortFolgeGeben` (§ 285e gilt auch bei lediglich auf formelle Gründe gestützter Beschwerde, wenn sich ein amtswegig wahrzunehmender Feststellungsmangel zeigt: Eingabe `neueHauptverhandlungNichtZuVermeiden`).
+* **OGH RS0100253** (`ECLI:AT:OGH0002:1975:RS0100253`): »§ 285e StPO findet auch Anwendung, wenn sich bei der nichtöffentlichen Beratung über eine zugunsten des Angeklagten ergriffene, lediglich auf formelle Nichtigkeitsgründe gestützte Nichtigkeitsbeschwerde (§ 285d Abs 1 StPO) die Notwendigkeit der amtswegigen Wahrnehmung eines Feststellungsmangels ergibt (§ 290 Abs 1 StPO).« Gerechnet in `sofortFolgeGeben` (§ 285e gilt auch bei lediglich auf formelle Gründe gestützter Beschwerde, wenn sich ein amtswegig wahrzunehmender Feststellungsmangel zeigt: Eingabe: neue Hauptverhandlung nicht zu vermeiden).
 * **OGH RS0100268** (`ECLI:AT:OGH0002:1975:RS0100268`): »Überzeugt sich der OGH aus Anlass einer zugunsten des Angeklagten erhobenen Nichtigkeitsbeschwerde, dass das Urteil mit vom Angeklagten nicht geltend gemachter, jedoch nach dem § 290 Abs 1 StPO zu beachtender (materieller) Nichtigkeit (Feststellungsmängel) behaftet ist, so hebt er das Urteil - mit Zustimmung der GP in nichtöffentlicher Sitzung gemäß dem § 285 e StPO auf, ohne auf die (gleichfalls auf Aufhebung gerichtete) Nichtigkeitsbeschwerde einzugehen.« Gerechnet in `sofortFolgeGeben` (zugunsten des Angeklagten, nach § 290 Abs 1 zu beachtende Nichtigkeit: Aufhebung in nichtöffentlicher Sitzung).
 * **OGH RS0100087** (`ECLI:AT:OGH0002:1971:RS0100087`): »Auch wenn richtigerweise die dem OGH zur Entscheidung vorgelegte Nichtigkeitsbeschwerde vom Erstgericht als verspätet hätte zurückgewiesen werden sollen, ist der § 290 Abs 1 StPO anwendbar.« Gerechnet in `zurueckweisungNichtoeffentlichZ1` (auch eine verspätete, vom Erstgericht zurückzuweisen gewesene Nichtigkeitsbeschwerde kann der Oberste Gerichtshof nach § 285d Abs 1 Z 1 zurückweisen, und § 290 Abs 1 bleibt anwendbar).
 * **OGH RS0119838** (`ECLI:AT:OGH0002:2005:RS0119838`): »Werden materiell-rechtliche Nichtigkeitsgründe schriftlich nicht gesetzmäßig dargestellt, kann eine öffentliche Verhandlung entfallen. Diese Regelung besteht auch vor dem vom Europäischen Gerichtshof für Menschenrechte extensiv ausgelegten Gebot des public hearing (Art 6 Abs 1 EMRK), weil dessen Schutzzweck nur bei einer Erörterung zugänglichen (Rechts-)Fragen unter Beachtung des dadurch verursachten Aufwandes greift.« Gerechnet in `zurueckweisungNichtoeffentlichZ1` (nicht gesetzmäßig dargestellte materiell-rechtliche Nichtigkeitsgründe: Zurückweisung bei nichtöffentlicher Beratung, eine öffentliche Verhandlung kann entfallen).
@@ -58,19 +58,20 @@ Gelesen und nicht übernommen: RS0105625 und RS0105664 (EGMR: Waffengleichheit u
 
 * **‚Nur dann zuerst … wenn … beantragt‘ (§ 285c Abs 1):** gerechnet als notwendige Bedingung (der Antrag des Generalprokurators oder des Berichterstatters).
 * **‚Kann … sofort zurückgewiesen werden‘ (§ 285d Abs 1):** gerechnet als hinreichende Bedingung einer Befugnis, nicht als Pflicht und nicht als Ausschluss anderer Wege.
+* **‚Z 1 bis 8‘ (§ 285d Abs 1 Z 2):** Z 1a und Z 5a stehen mit Buchstabenzusatz zwischen den genannten Ziffern; der Text sagt nicht, ob sie zum Bereich gehören. Das Modell rechnet die gemeinsame Lesart `Nichtigkeitsgrund.imBereichLesart` (Eingabe, siehe Modul `Nichtigkeitsgruende`).
 * **‚Offenbar unbegründet‘ (§ 285d Abs 1 Z 2):** Wertung und Eingabe; ‚einstimmig‘ ist eine Tatsache der Beratung.
 * **‚Gleiches gilt‘ (§ 285e Satz 2):** gelesen als Befugnis zum sofortigen Folgegeben auch dann, wenn nach dem 11. Hauptstück oder § 37 SMG vorzugehen sein wird (Diversion).
 
 ## Befunde
 
-* **Die Z 2 des § 285d umfasst nicht die Z 9, 10 und 10a (`zurueckweisungNichtoeffentlichZ2`):** Die Befugnis zur sofortigen Zurückweisung wegen offenbarer Unbegründetheit gilt für Z 1 bis 8 und 11 und für § 281a, nicht für die materiell-rechtlichen Gründe Z 9, 10 und 10a; für diese bleibt Z 1 (nicht gesetzmäßig dargestellt, RS0119838).
-* **Das Oberlandesgericht entscheidet die verbundene Berufung (`berufungZustaendigkeit285i`)**, außer bei unzulässiger Berufung (Oberster Gerichtshof, RS0100042).
+* **Die Z 2 des § 285d umfasst nicht die Z 9, 10 und 10a (`zurueckweisungNichtoeffentlichZ2`):** Die Befugnis zur sofortigen Zurückweisung wegen offenbarer Unbegründetheit gilt für Z 1 bis 8 und 11 und für § 281a, nicht für die materiell-rechtlichen Gründe Z 9 und 10 und (außerhalb der Bereichsangabe) Z 10a; Z 1a und Z 5a zwischen den genannten Enden folgen der gemeinsamen Lesart (Eingabe) und sind bei Divergenz `offen`; für diese bleibt Z 1 (nicht gesetzmäßig dargestellt, RS0119838).
+* **Das Oberlandesgericht entscheidet die verbundene Berufung (`berufungZustaendigkeit285i`)**, außer bei unzulässiger Berufung (Oberster Gerichtshof, RS0100042); die Funktion rechnet nur innerhalb der Voraussetzungen des § 285i (sonst `none`), die Zuständigkeit bei Rückziehung der Nichtigkeitsbeschwerde im Gerichtstag steht im Modul `BerufungOberlandesgericht`.
 
 **Annahmen:** Die Wertungen (offenbar unbegründet, neue Hauptverhandlung unvermeidbar) und die Tatsachen (Antrag, Einstimmigkeit, verbundene Berufung) sind Eingaben.
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 57 Mutanten, 49 gültig, 48 getötet, 1 überlebt, 8 ungültig. Der Überlebende vertauscht nur die Operanden einer `Wertung.oder`-Verbindung in `sofortFolgeGeben` (kommutativ); er ist gleichwertig. Definition ohne gültigen Mutanten: `z11ZumVorteilNichtoeffentlich`.
+Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026): 58 Mutanten, 50 gültig, 48 getötet, 2 überlebt, 8 ungültig. Beide Überlebenden sind gleichwertig: Sie vertauschen nur die Operanden einer `Wertung.und`- und einer `Wertung.oder`-Verbindung (`zurueckweisungNichtoeffentlichZ2`, `sofortFolgeGeben`; kommutativ). Definition ohne gültigen Mutanten: `z11ZumVorteilNichtoeffentlich`.
 
 ## Nicht modelliert
 
@@ -116,13 +117,14 @@ def zurueckweisungNichtoeffentlichZ1 (nach285aZurueckzuweisen : Ausgang) (grundD
   else if nach285aZurueckzuweisen == .offen || grundDurchEntscheidungDesOghBeseitigt == .offen then .offen
   else .nichtGeregelt
 
-/-- § 285d Abs 1 Z 2: Stützt sich die Nichtigkeitsbeschwerde auf die in § 281 Abs 1 Z 1 bis 8 und 11 oder in § 281a angegebenen Nichtigkeitsgründe und erachtet der Oberste Gerichtshof einstimmig, dass sie ohne weitere Erörterung als offenbar unbegründet zu verwerfen sei, kann sie sofort zurückgewiesen werden. Hinreichende Bedingung: Befugnis `besteht`, wenn Grund im Bereich (Z 1 bis 8, Z 11, § 281a), Einstimmigkeit und offenbare Unbegründetheit zusammenkommen; sonst `nichtGeregelt`, bei offener Wertung `offen`. Die Z 9, 10 und 10a sind nicht im Bereich.
+/-- § 285d Abs 1 Z 2: Stützt sich die Nichtigkeitsbeschwerde auf die in § 281 Abs 1 Z 1 bis 8 und 11 oder in § 281a angegebenen Nichtigkeitsgründe und erachtet der Oberste Gerichtshof einstimmig, dass sie ohne weitere Erörterung als offenbar unbegründet zu verwerfen sei, kann sie sofort zurückgewiesen werden. Hinreichende Bedingung: Befugnis `besteht`, wenn Grund im Bereich (Z 1 bis 8, Z 11, § 281a), Einstimmigkeit und offenbare Unbegründetheit zusammenkommen; sonst `nichtGeregelt`, bei offener Wertung `offen`. Die Z 9 und 10 sind nicht im Bereich. Die eingeschobenen Gründe Z 1a und Z 5a zwischen Z 1 und Z 8 (Z 10a liegt außerhalb) behandelt die gemeinsame Lesart `Nichtigkeitsgrund.imBereichLesart` (Eingabe, bei Divergenz `offen`).
     * @key p285d/abs1/z2 -/
-def zurueckweisungNichtoeffentlichZ2 (g : Option Nichtigkeitsgrund) (istParagraph281a einstimmig : Bool) (offenbarUnbegruendet : Wertung) : Ausgang :=
-  let imBereich := istParagraph281a || (match g with
-    | some g => g.imBereich .z1 .z8 || g == .z11
-    | none => false)
-  vonWertungHinreichend (Wertung.und (Wertung.ofBool (imBereich && einstimmig)) offenbarUnbegruendet)
+def zurueckweisungNichtoeffentlichZ2 (g : Option Nichtigkeitsgrund) (istParagraph281a einstimmig : Bool) (offenbarUnbegruendet : Wertung)
+    (eingeschobeneGruendeGehoeren : Wertung) : Ausgang :=
+  let imBereich : Wertung := if istParagraph281a then .ja else (match g with
+    | some g => Wertung.oder (g.imBereichLesart .z1 .z8 eingeschobeneGruendeGehoeren) (Wertung.ofBool (g == .z11))
+    | none => .nein)
+  vonWertungHinreichend (Wertung.und (Wertung.und imBereich (Wertung.ofBool einstimmig)) offenbarUnbegruendet)
 
 /-- § 285d Abs 2: Der Beschluss kann bei der nichtöffentlichen Beratung auch dann ergehen, wenn wegen anderer Nichtigkeitsgründe oder weil sich der Oberste Gerichtshof die Ausübung der Befugnis nach § 290 Abs 1 vorbehalten will, ein Gerichtstag anzuberaumen ist: Dann ist das Ergebnis des Beschlusses nach Abs 1 nicht gehindert (`besteht`, wenn Abs 1 `besteht`); sonst sagt Abs 2 nichts (`nichtGeregelt`).
     * @key p285d/abs2 -/
@@ -138,12 +140,15 @@ theorem zurueckweisung_285d_beispiele :
     zurueckweisungNichtoeffentlichZ1 .besteht .nein = .besteht ∧ zurueckweisungNichtoeffentlichZ1 .nichtGeregelt .ja = .besteht ∧
     zurueckweisungNichtoeffentlichZ1 .nichtGeregelt .nein = .nichtGeregelt ∧ zurueckweisungNichtoeffentlichZ1 .offen .nein = .offen ∧
     zurueckweisungNichtoeffentlichZ1 .nichtGeregelt .offen = .offen ∧
-    zurueckweisungNichtoeffentlichZ2 (some .z4) false true .ja = .besteht ∧ zurueckweisungNichtoeffentlichZ2 (some .z11) false true .ja = .besteht ∧
-    zurueckweisungNichtoeffentlichZ2 (some .z8) false true .ja = .besteht ∧ zurueckweisungNichtoeffentlichZ2 (some .z1a) false true .ja = .besteht ∧
-    zurueckweisungNichtoeffentlichZ2 (some .z9a) false true .ja = .nichtGeregelt ∧ zurueckweisungNichtoeffentlichZ2 (some .z10) false true .ja = .nichtGeregelt ∧
-    zurueckweisungNichtoeffentlichZ2 (some .z10a) false true .ja = .nichtGeregelt ∧ zurueckweisungNichtoeffentlichZ2 none true true .ja = .besteht ∧
-    zurueckweisungNichtoeffentlichZ2 (some .z4) false false .ja = .nichtGeregelt ∧ zurueckweisungNichtoeffentlichZ2 (some .z4) false true .nein = .nichtGeregelt ∧
-    zurueckweisungNichtoeffentlichZ2 (some .z4) false true .offen = .offen ∧ zurueckweisungNichtoeffentlichZ2 none false true .ja = .nichtGeregelt ∧
+    zurueckweisungNichtoeffentlichZ2 (some .z4) false true .ja .nein = .besteht ∧ zurueckweisungNichtoeffentlichZ2 (some .z11) false true .ja .nein = .besteht ∧
+    zurueckweisungNichtoeffentlichZ2 (some .z8) false true .ja .nein = .besteht ∧ zurueckweisungNichtoeffentlichZ2 (some .z1) false true .ja .nein = .besteht ∧
+    zurueckweisungNichtoeffentlichZ2 (some .z1a) false true .ja .ja = .besteht ∧ zurueckweisungNichtoeffentlichZ2 (some .z1a) false true .ja .nein = .nichtGeregelt ∧
+    zurueckweisungNichtoeffentlichZ2 (some .z1a) false true .ja .offen = .offen ∧ zurueckweisungNichtoeffentlichZ2 (some .z5a) false true .ja .ja = .besteht ∧
+    zurueckweisungNichtoeffentlichZ2 (some .z5a) false true .ja .nein = .nichtGeregelt ∧
+    zurueckweisungNichtoeffentlichZ2 (some .z9a) false true .ja .ja = .nichtGeregelt ∧ zurueckweisungNichtoeffentlichZ2 (some .z10) false true .ja .ja = .nichtGeregelt ∧
+    zurueckweisungNichtoeffentlichZ2 (some .z10a) false true .ja .ja = .nichtGeregelt ∧ zurueckweisungNichtoeffentlichZ2 none true true .ja .nein = .besteht ∧
+    zurueckweisungNichtoeffentlichZ2 (some .z4) false false .ja .nein = .nichtGeregelt ∧ zurueckweisungNichtoeffentlichZ2 (some .z4) false true .nein .nein = .nichtGeregelt ∧
+    zurueckweisungNichtoeffentlichZ2 (some .z4) false true .offen .nein = .offen ∧ zurueckweisungNichtoeffentlichZ2 none false true .ja .nein = .nichtGeregelt ∧
     teilbeschlussTrotzGerichtstag true .besteht = .besteht ∧ teilbeschlussTrotzGerichtstag true .offen = .offen ∧
     teilbeschlussTrotzGerichtstag true .ausgeschlossen = .nichtGeregelt ∧ teilbeschlussTrotzGerichtstag false .besteht = .nichtGeregelt ∧
     zurueckweisungNichtoeffentlichZ1 (AustrianLawLean.StPO.AusfuehrungNichtigkeitsbeschwerde.zurueckweisungNach285a .nichtGeregelt .besteht .nichtGeregelt) .nein = .besteht := by
@@ -204,12 +209,12 @@ theorem weitere_beschluesse_beispiele :
 
 /-! ## § 285i: Die verbundene Berufung -/
 
-/-- § 285i und RS0100042, RS0097284: Weist der Oberste Gerichtshof in nichtöffentlicher Sitzung die Nichtigkeitsbeschwerde oder die Beschwerde gegen deren Zurückweisung durch das Landesgericht zurück und war mit der Nichtigkeitsbeschwerde die Berufung verbunden (Satz 1), oder wird der Nichtigkeitsbeschwerde eines Angeklagten sofort Folge gegeben (§ 285e) und hätte der Oberste Gerichtshof nur noch über die Berufung in Ansehung eines anderen Angeklagten zu entscheiden (Satz 2), entscheidet über die Berufung das Oberlandesgericht (das Gericht aus `Rechtsmittelgerichte.rechtsmittelgericht` für die Berufung gegen das Urteil des Schöffengerichts); ist die Berufung nach § 294 Abs 4 zurückzuweisen, entscheidet nach § 296 Abs 2 der Oberste Gerichtshof (RS0100042). Sonst nichts (`none`).
+/-- § 285i und RS0100042, RS0097284: Weist der Oberste Gerichtshof in nichtöffentlicher Sitzung die Nichtigkeitsbeschwerde oder die Beschwerde gegen deren Zurückweisung durch das Landesgericht zurück und war mit der Nichtigkeitsbeschwerde die Berufung verbunden (Satz 1), oder wird der Nichtigkeitsbeschwerde eines Angeklagten sofort Folge gegeben (§ 285e) und hätte der Oberste Gerichtshof nur noch über die Berufung in Ansehung eines anderen Angeklagten zu entscheiden (Satz 2), entscheidet über die Berufung das Oberlandesgericht (das Gericht aus `Rechtsmittelgerichte.rechtsmittelgericht` für die Berufung gegen das Urteil des Schöffengerichts); ist in diesen Fällen die Berufung nach § 294 Abs 4 zurückzuweisen, entscheidet nach § 296 Abs 2 der Oberste Gerichtshof (RS0100042). Außerhalb der Voraussetzungen des § 285i sagt die Funktion nichts (`none`), auch wenn die Berufung unzulässig ist.
     * @key p285i/t1/satz1, p285i/t1/satz2 -/
 def berufungZustaendigkeit285i (zurueckgewiesenNichtoeffentlich berufungVerbunden folgeGegebenUndNurBerufungEinesAnderenAngeklagten berufungNach294Abs4Zurueckzuweisen : Bool) : Option Gerichtsstufe :=
-  if berufungNach294Abs4Zurueckzuweisen then some .obersterGerichtshof
-  else if (zurueckgewiesenNichtoeffentlich && berufungVerbunden) || folgeGegebenUndNurBerufungEinesAnderenAngeklagten then
-    some (AustrianLawLean.StPO.Rechtsmittelgerichte.rechtsmittelgericht .schoeffengericht .berufung)
+  if (zurueckgewiesenNichtoeffentlich && berufungVerbunden) || folgeGegebenUndNurBerufungEinesAnderenAngeklagten then
+    if berufungNach294Abs4Zurueckzuweisen then some .obersterGerichtshof
+    else some (AustrianLawLean.StPO.Rechtsmittelgerichte.rechtsmittelgericht .schoeffengericht .berufung)
   else none
 
 /-- Die Nichtigkeit aus Z 11 (zum Vorteil, nicht aufgegriffen) bei zurückgewiesener Nichtigkeitsbeschwerde und verbundener Berufung zum Vorteil nimmt das Oberlandesgericht wahr (RS0119220, RS0122140, RS0114427, RS0116499, RS0116501): das Ergebnis ist das Gericht der Berufung; sonst `none`.
@@ -228,7 +233,7 @@ def delegierungMoeglich (imVerfahrenNach285i : Bool) : Ausgang :=
 theorem berufung_285i_beispiele :
     berufungZustaendigkeit285i true true false false = some .oberlandesgericht ∧ berufungZustaendigkeit285i true false false false = none ∧
     berufungZustaendigkeit285i false true false false = none ∧ berufungZustaendigkeit285i false false true false = some .oberlandesgericht ∧
-    berufungZustaendigkeit285i true true false true = some .obersterGerichtshof ∧ berufungZustaendigkeit285i false false false true = some .obersterGerichtshof ∧
+    berufungZustaendigkeit285i true true false true = some .obersterGerichtshof ∧ berufungZustaendigkeit285i false false false true = none ∧
     z11WahrgenommenDurch true true true = some .oberlandesgericht ∧ z11WahrgenommenDurch true true false = none ∧
     z11WahrgenommenDurch false true true = none ∧ z11WahrgenommenDurch true false true = none ∧
     delegierungMoeglich true = .ausgeschlossen ∧ delegierungMoeglich false = .nichtGeregelt := by
