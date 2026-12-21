@@ -15,6 +15,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ABGB/Eigentum.lean",
+        "AustrianLawLean/EO/Verwertung269.lean",
         "AustrianLawLean/Faelle/EBike.lean"
       ]
     },

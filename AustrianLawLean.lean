@@ -758,6 +758,7 @@ import AustrianLawLean.EO.Bewilligung63
 import AustrianLawLean.EO.Bewilligung7
 import AustrianLawLean.EO.Bewilligungsverfahren54b
 import AustrianLawLean.EO.Dienstbarkeit224
+import AustrianLawLean.EO.Durchfuehrung276
 import AustrianLawLean.EO.Edikt167
 import AustrianLawLean.EO.Ediktsdatei71
 import AustrianLawLean.EO.Einstellung128
@@ -788,15 +789,19 @@ import AustrianLawLean.EO.Unpfaendbar250
 import AustrianLawLean.EO.Unterhaltsexekution
 import AustrianLawLean.EO.Verbindung23
 import AustrianLawLean.EO.Verbindung33
+import AustrianLawLean.EO.Verkauf264
+import AustrianLawLean.EO.Verkaufsverwahrung274f
 import AustrianLawLean.EO.Vermoegensverzeichnis47
 import AustrianLawLean.EO.Versteigerung133
 import AustrianLawLean.EO.Versteigerung84a
+import AustrianLawLean.EO.Versteigerungsort274
 import AustrianLawLean.EO.Verteilung122
 import AustrianLawLean.EO.Verteilung209
 import AustrianLawLean.EO.Verteilungsbeschluss229
 import AustrianLawLean.EO.Verwahrung258
 import AustrianLawLean.EO.Verwalter79
 import AustrianLawLean.EO.Verwaltung188
+import AustrianLawLean.EO.Verwertung269
 import AustrianLawLean.EO.Vollstreckungsorgan24
 import AustrianLawLean.EO.Vollzug16
 import AustrianLawLean.EO.Vollzug252a
