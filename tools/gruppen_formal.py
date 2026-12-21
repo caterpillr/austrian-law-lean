@@ -342,8 +342,9 @@ def eintraege(gruppe_id: str, root: Path = ROOT) -> list[Eintrag]:
     gruppen = gesetzesgruppen.laden(root)
     g = next(x for x in gruppen if x["id"] == gruppe_id)
     umfang = json.loads((root / "site" / "umfang.json").read_text(encoding="utf-8"))["gesetze"]
+    passt_zu = gesetzesgruppen.pruefer(g["regel"])
     aus = [Eintrag(e["gesetzesnummer"], e["titel"], None if e["kreis"] == "Bund" else e["kreis"])
-           for e in umfang if gesetzesgruppen.passt(g["regel"], e)]
+           for e in umfang if passt_zu(e)]
     return sorted(aus, key=lambda e: e.gesetzesnummer)
 
 
