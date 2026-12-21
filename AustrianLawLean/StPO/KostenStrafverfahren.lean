@@ -100,6 +100,8 @@ Gelesen und nicht übernommen:
 
 * **‚Im Fall des § 126 Abs 2a‘ (§ 381 Abs 1 Z 2a):** Ob der Pauschalbeitrag von 159 Euro an die Stelle der Gebühren der Dolmetscher tritt oder neben sie, sagt der Text nicht; das Modell rechnet nur den Betrag der Pauschale (`dolmetscherPauschalbeitrag`), nicht die Verbindung mit den Gebühren.
 * **‚Darf den Betrag nicht übersteigen‘ (§ 381 Abs 4 Satz 1):** Der Satz deckelt den Höchstbetrag; ob auch die Untergrenze des Landesgerichts gegen die des Bezirksgerichts getauscht wird, sagt er nicht. Das Modell deckelt nur den Höchstbetrag (`hoechstbetragPauschalkosten`); die Untergrenzen des Abs 3 bleiben, sie liegen im Rahmen der Deckelung.
+* **‚Soweit‘ (§ 381 Abs 1 Z 5) und ‚nur‘ bei der Sicherstellung (RS0135362):** Der erhebliche Beitrag zur Aufklärung der Tat ist notwendige Bedingung der Z 5: Ist er gegeben, folgt die Zugehörigkeit daraus allein nicht (nicht geregelt); fehlt er, ist Z 5 ausgeschlossen; bei offener Wertung ist das Ergebnis offen. Ebenso ist die Anordnung der Staatsanwaltschaft oder des Gerichts bei einer Sicherstellung notwendige Bedingung der Z 5 (`KostenStrafverfahren.zifferFuerSicherstellung`).
+* **‚Privatanklage vor dem Bezirksgericht‘ (§ 381 Abs 4 Satz 2):** Eine Privatanklage kennt nur das Bezirksgericht; der Entfall des Pauschalkostenbeitrags gilt nur dort (Eingabe: das Gericht). Für ein anderes Gericht sagt der Satz nichts (nicht geregelt).
 * **‚Insoweit‘ und die vier Fälle der Gefährdung (§ 388 Abs 3 Satz 2):** Der Text lässt offen, wie sich die Teilbeträge der vier genannten Gefährdungen zueinander verhalten; das Modell nimmt als nachzusehenden Teil den größten der vier Teilbeträge (Annahme: die Teile überschneiden sich).
 * **‚Bis zu 250 Euro‘ (§ 388 Abs 1 und 2):** Abs 1 nennt einen Beitrag zu den Kosten der Z 1 bis 3, Abs 2 einen Pauschalkostenbeitrag; beide haben dieselbe Grenze, das Modell rechnet sie mit einem Betrag (Annahme).
 * **‚Soweit sich aus besonderen gesetzlichen Vorschriften nichts anderes ergibt‘ (§ 381 Abs 2) und ‚sofern die besonderen Vorschriften … nichts anderes bestimmen‘ (§ 380):** Ob eine besondere Vorschrift etwas anderes bestimmt, ist Eingabe (Wertung); das Gesetz nennt sie nicht.
@@ -107,15 +109,15 @@ Gelesen und nicht übernommen:
 ## Befunde
 
 * **Gebührenfreiheit (`gebuehrenfrei_beispiele`):** Ohne abweichende Sondervorschrift sind in Strafsachen keine Gebühren zu entrichten; bestimmt eine Sondervorschrift anderes, sagt § 380 nichts (kein Umkehrschluss auf ‚Gebühren sind zu entrichten‘); ob eine Sondervorschrift anderes bestimmt, ist offen, wenn die Wertung offen ist.
-* **Rahmen (`rahmen_beispiele`):** Die Grenzen des Pauschalkostenbeitrags je Gericht, beidseitig (Geschworenengericht 500 bis 10 000 Euro, Schöffengericht 250 bis 5 000 Euro, Einzelrichter 150 bis 3 000 Euro, Bezirksgericht 50 bis 1 000 Euro); bei bezirksgerichtlicher Verurteilung durch ein Landesgericht höchstens 1 000 Euro; bei Privatanklage vor dem Bezirksgericht ohne Hauptverhandlung und ohne aufgelaufene Zeugen- und Sachverständigengebühren kein Pauschalkostenbeitrag.
-* **Kostenarten (`kostenarten_beispiele`):** Z 5 (Ermittlungsmaßnahmen) nur, soweit erheblicher Beitrag zur Aufklärung (Wertung) und bei Anordnung (RS0135362); Z 6 ohne die Kosten des Vollzugs einer Freiheitsstrafe; Übersetzungshilfe nach § 56 kein Teil der vom Angeklagten zu ersetzenden Kosten; Pauschale für Dolmetscher 159 Euro, für die Prozessbegleitung bis 1 000 Euro.
+* **Rahmen (`rahmen_beispiele`):** Die Grenzen des Pauschalkostenbeitrags je Gericht, beidseitig (Geschworenengericht 500 bis 10 000 Euro, Schöffengericht 250 bis 5 000 Euro, Einzelrichter 150 bis 3 000 Euro, Bezirksgericht 50 bis 1 000 Euro); bei bezirksgerichtlicher Verurteilung durch ein Landesgericht höchstens 1 000 Euro; bei Privatanklage vor dem Bezirksgericht ohne Hauptverhandlung und ohne aufgelaufene Zeugen- und Sachverständigengebühren kein Pauschalkostenbeitrag (bei einem anderen Gericht sagt der Satz nichts).
+* **Kostenarten (`kostenarten_beispiele`):** Z 5 (Ermittlungsmaßnahmen) nur, soweit erheblicher Beitrag zur Aufklärung (Wertung; ‚ja‘ allein genügt nicht: nicht geregelt, ‚nein‘ schließt aus) und bei Anordnung (RS0135362); Z 6 ohne die Kosten des Vollzugs einer Freiheitsstrafe; Übersetzungshilfe nach § 56 kein Teil der vom Angeklagten zu ersetzenden Kosten; Pauschale für Dolmetscher 159 Euro, für die Prozessbegleitung bis 1 000 Euro.
 * **Diversion (`kostenbeitrag_beispiele`):** Der Kostenbeitrag bis 250 Euro ist notwendige Bedingung des vorläufigen Rücktritts, der vorläufigen Einstellung, der gemeinnützigen Leistungen und des Tatausgleichs; soweit die Zahlung den Unterhalt oder die Schadensgutmachung gefährdet, ist sie nachzusehen.
 
 **Annahmen:** Alle Wertungen und Tatsachen sind Eingaben (Voreinstellung nur ‚offen‘). Beträge sind Cent.
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026, Lauf nach den Änderungen aus dem ersten Lauf): 75 Mutanten, 68 gültig, 68 getötet, 0 überlebt, 7 ungültig. Im ersten Lauf überlebten zwei Mutanten an den Konstanten, die `beschwerdeBesetzung` an `zaehltZuDenKosten` weitergab; die Funktion nimmt diese zwei Tatsachen jetzt als Eingaben, neue Beispiele decken sie ab. Sätze ohne brechenden Mutanten: `gebuehrenfrei_beispiele` (der Mutant von Hand, `gebuehrenfrei` ohne Verneinung der Wertung, bricht ihn). Definitionen ohne Killer: keine. Definitionen ohne gültigen Mutanten: `gebuehrenfrei`, `vomBundVorgeschossen`, `beruecksichtigen`, `weisungsinhaltZulaessig`.
+Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026, Lauf nach den Änderungen aus dem Review): 76 Mutanten, 69 gültig, 69 getötet, 0 überlebt, 7 ungültig. Im ersten Lauf überlebten zwei Mutanten an den Konstanten, die `beschwerdeBesetzung` an `zaehltZuDenKosten` weitergab; die Funktion nimmt diese zwei Tatsachen jetzt als Eingaben, neue Beispiele decken sie ab. Sätze ohne brechenden Mutanten: `gebuehrenfrei_beispiele` (von Hand gebrochen: `KostenStrafverfahren.gebuehrenfrei` bei offener Wertung ‚nicht geregelt‘; der Bau scheitert an diesem Satz). Definitionen ohne Killer: keine. Definitionen ohne gültigen Mutanten: `KostenStrafverfahren.gebuehrenfrei`, `vomBundVorgeschossen`, `KostenStrafverfahren.beruecksichtigen`, `weisungsinhaltZulaessig`.
 
 ## Nicht modelliert
 
@@ -177,8 +179,8 @@ inductive Kostenart where
   | prozessbegleitungspauschale
   deriving DecidableEq, Repr
 
-/-- § 381 Abs 1 Satz 1 und Z 1 bis 9, Abs 6 Satz 1: Die Kosten, die von der zum Kostenersatz verpflichteten Partei zu ersetzen sind, umfassen die neun Arten. Z 5 gilt nur, soweit die Ermittlungsmaßnahmen einen erheblichen Beitrag zur Aufklärung der Tat geleistet haben (Wertung; ist sie `ja`, ist die Art umfasst, bei `nein` sagt Z 5 nichts: `nichtGeregelt`); Z 6 nimmt die Kosten des Vollzuges einer Freiheitsstrafe aus (`ausgeschlossen`, wenn die Kosten solche des Vollzugs sind; ob eine andere Ziffer sie erfasst, sagt der Text nicht).
-    Die Kosten für Übersetzungshilfe (§ 56) bilden keinen Teil der vom Angeklagten zu ersetzenden Kosten (Abs 6 Satz 1): Ist der Ersatzpflichtige der Angeklagte und sind es Kosten der Übersetzungshilfe, ist jede Art `ausgeschlossen` (die Sperre schlägt die Ziffer, wenn sie feststeht); für den Privatankläger sagt der Satz nichts. Alle übrigen Arten sind umfasst (`besteht`).
+/-- § 381 Abs 1 Satz 1 und Z 1 bis 9, Abs 6 Satz 1: Die Kosten, die von der zum Kostenersatz verpflichteten Partei zu ersetzen sind, umfassen die neun Arten. Z 5 gilt nur, soweit die Ermittlungsmaßnahmen einen erheblichen Beitrag zur Aufklärung der Tat geleistet haben (Wertung; „soweit“ ist notwendige Bedingung: bei `nein` ist die Art `ausgeschlossen`, bei `ja` folgt daraus allein nichts, `nichtGeregelt`, bei `offen` bleibt es `offen`); Z 6 nimmt die Kosten des Vollzuges einer Freiheitsstrafe aus (`ausgeschlossen`, wenn die Kosten solche des Vollzugs sind; ob eine andere Ziffer sie erfasst, sagt der Text nicht).
+    Die Kosten für Übersetzungshilfe (§ 56) bilden keinen Teil der vom Angeklagten zu ersetzenden Kosten (Abs 6 Satz 1): Ist der Ersatzpflichtige der Angeklagte und sind es Kosten der Übersetzungshilfe, ist jede Art `ausgeschlossen` (die Sperre schlägt die Ziffer, wenn sie feststeht); für den Privatankläger sagt der Satz nichts. Alle übrigen Arten sind umfasst (`besteht`); für Z 5 sagt die Bestimmung bei erheblichem Beitrag nur, dass die Art nicht schon deshalb ausscheidet.
     * @key p381/abs1/satz1
     * @key p381/abs1/z1
     * @key p381/abs1/z2
@@ -194,7 +196,7 @@ def zaehltZuDenKosten (k : Kostenart) (erheblicherBeitragZurAufklaerung : Wertun
   geltendmachungMoeglich
     (if kostenDerUebersetzungshilfe && ersatzpflichtigerIstAngeklagter then .ausgeschlossen else .nichtGeregelt)
     (match k with
-      | .ermittlungsmassnahmen => vonWertungHinreichend erheblicherBeitragZurAufklaerung
+      | .ermittlungsmassnahmen => vonWertungNotwendig erheblicherBeitragZurAufklaerung
       | .vollstreckungDesUrteils => if vollzugEinerFreiheitsstrafe then .ausgeschlossen else .besteht
       | _ => .besteht)
 
@@ -206,12 +208,12 @@ inductive Sicherstellungsanlass where
   | aufAnordnungOderAuftrag
   deriving DecidableEq, Repr
 
-/-- Rechtsprechung (RS0135361, RS0135362) zu § 381 Abs 1 Z 1 und Z 5: Die Kosten einer von der Kriminalpolizei aus eigenem durchgeführten Sicherstellung sind von dieser selbst zu tragen; sie sind Teil der ‚Kosten der Ermittlungen der Kriminalpolizei‘ nach Z 1 und fließen in den Pauschalkostenbeitrag ein (Z 1: `besteht`). Von Z 5 sind bloß solche Sicherstellungen erfasst, denen eine staatsanwaltschaftliche Anordnung oder ein gerichtlicher Auftrag zugrunde lag (aus eigenem: Z 5 `ausgeschlossen`); bei Anordnung gilt Z 5 nach ihrem Text, soweit ein erheblicher Beitrag zur Aufklärung geleistet wurde (Wertung), und Z 1 sagt der Rechtssatz nichts (`nichtGeregelt`). Für jede andere Ziffer sagen die Rechtssätze nichts.
+/-- Rechtsprechung (RS0135361, RS0135362) zu § 381 Abs 1 Z 1 und Z 5: Die Kosten einer von der Kriminalpolizei aus eigenem durchgeführten Sicherstellung sind von dieser selbst zu tragen; sie sind Teil der ‚Kosten der Ermittlungen der Kriminalpolizei‘ nach Z 1 und fließen in den Pauschalkostenbeitrag ein (Z 1: `besteht`). Von Z 5 sind bloß solche Sicherstellungen erfasst, denen eine staatsanwaltschaftliche Anordnung oder ein gerichtlicher Auftrag zugrunde lag (aus eigenem: Z 5 `ausgeschlossen`); bei Anordnung gilt Z 5 nach ihrem Text nur, soweit ein erheblicher Beitrag zur Aufklärung geleistet wurde (Wertung, notwendige Bedingung: `nein` ist `ausgeschlossen`, `ja` allein `nichtGeregelt`), und Z 1 sagt der Rechtssatz nichts (`nichtGeregelt`). Für jede andere Ziffer sagen die Rechtssätze nichts.
     * Rechtsprechung zu § 381. -/
 def zifferFuerSicherstellung (a : Sicherstellungsanlass) (z : Kostenart) (erheblicherBeitragZurAufklaerung : Wertung) : Ausgang :=
   match z with
   | .pauschalkostenbeitrag => if a = .ausEigenemDerKriminalpolizei then .besteht else .nichtGeregelt
-  | .ermittlungsmassnahmen => if a = .ausEigenemDerKriminalpolizei then .ausgeschlossen else vonWertungHinreichend erheblicherBeitragZurAufklaerung
+  | .ermittlungsmassnahmen => if a = .ausEigenemDerKriminalpolizei then .ausgeschlossen else vonWertungNotwendig erheblicherBeitragZurAufklaerung
   | _ => .nichtGeregelt
 
 /-- Eine Kostenposition, deren Ziffer die Rechtsprechung festlegt (RS0131741). -/
@@ -271,17 +273,17 @@ def pauschalrahmenCent : Hauptverfahrensgericht → Nat × Nat
 def hoechstbetragPauschalkosten (g : Hauptverfahrensgericht) (lediglichBezirksgerichtlicheVerurteilung : Bool) : Nat :=
   if g ≠ .bezirksgericht && lediglichBezirksgerichtlicheVerurteilung then (pauschalrahmenCent .bezirksgericht).2 else (pauschalrahmenCent g).2
 
-/-- § 381 Abs 4 Satz 2: Im Verfahren vor den Bezirksgerichten aufgrund einer Privatanklage ist ein Pauschalkostenbeitrag nicht zu bestimmen, wenn keine Hauptverhandlung stattgefunden hat und auch keine Zeugen- oder Sachverständigengebühren aufgelaufen sind: Sind alle drei Umstände gegeben, ist die Bestimmung `ausgeschlossen`; fehlt einer, sagt der Satz nichts (`nichtGeregelt`, kein Umkehrschluss auf eine Pflicht zur Bestimmung).
+/-- § 381 Abs 4 Satz 2: Im Verfahren vor den Bezirksgerichten aufgrund einer Privatanklage ist ein Pauschalkostenbeitrag nicht zu bestimmen, wenn keine Hauptverhandlung stattgefunden hat und auch keine Zeugen- oder Sachverständigengebühren aufgelaufen sind: Ist das Gericht das Bezirksgericht, liegt eine Privatanklage vor und sind die beiden anderen Umstände gegeben, ist die Bestimmung `ausgeschlossen`; fehlt einer, sagt der Satz nichts (`nichtGeregelt`, kein Umkehrschluss auf eine Pflicht zur Bestimmung). Vor einem anderen Gericht gibt es die Ausnahme nicht (der Satz nennt nur das Verfahren vor den Bezirksgerichten): Das Gericht ist Eingabe, so dass die Lage ‚Privatanklage vor dem Geschworenengericht‘ keinen eigenen Ausnahmefall ergibt.
     * @key p381/abs4/satz2 -/
-def pauschalbeitragZuBestimmen (privatanklageVorDemBezirksgericht keineHauptverhandlung keineZeugenOderSachverstaendigengebuehren : Bool) : Ausgang :=
-  if privatanklageVorDemBezirksgericht && keineHauptverhandlung && keineZeugenOderSachverstaendigengebuehren then .ausgeschlossen else .nichtGeregelt
+def pauschalbeitragZuBestimmen (g : Hauptverfahrensgericht) (privatanklage keineHauptverhandlung keineZeugenOderSachverstaendigengebuehren : Bool) : Ausgang :=
+  if g = .bezirksgericht && privatanklage && keineHauptverhandlung && keineZeugenOderSachverstaendigengebuehren then .ausgeschlossen else .nichtGeregelt
 
 /-- § 381 Abs 3 und 4: Ein bemessener Pauschalkostenbeitrag (Cent) ist zulässig (`besteht`), wenn er in den Grenzen des Gerichts liegt (Untergrenze und Obergrenze, mit dem Deckel nach Abs 4 Satz 1) und nicht nach Abs 4 Satz 2 entfällt; liegt er außerhalb, ist er `ausgeschlossen`; entfällt er nach Abs 4 Satz 2, ist nur der Betrag null zulässig (`besteht`), jeder andere `ausgeschlossen`.
     * @key p381/abs3/satz1
     * @key p381/abs4/satz1
     * @key p381/abs4/satz2 -/
-def pauschalbeitragZulaessig (g : Hauptverfahrensgericht) (lediglichBezirksgerichtlicheVerurteilung privatanklageVorDemBezirksgericht keineHauptverhandlung keineZeugenOderSachverstaendigengebuehren : Bool) (bemessen : Nat) : Ausgang :=
-  match pauschalbeitragZuBestimmen privatanklageVorDemBezirksgericht keineHauptverhandlung keineZeugenOderSachverstaendigengebuehren with
+def pauschalbeitragZulaessig (g : Hauptverfahrensgericht) (lediglichBezirksgerichtlicheVerurteilung privatanklage keineHauptverhandlung keineZeugenOderSachverstaendigengebuehren : Bool) (bemessen : Nat) : Ausgang :=
+  match pauschalbeitragZuBestimmen g privatanklage keineHauptverhandlung keineZeugenOderSachverstaendigengebuehren with
   | .ausgeschlossen => if bemessen = 0 then .besteht else .ausgeschlossen
   | _ => if (pauschalrahmenCent g).1 ≤ bemessen && bemessen ≤ hoechstbetragPauschalkosten g lediglichBezirksgerichtlicheVerurteilung then .besteht else .ausgeschlossen
 
@@ -458,8 +460,10 @@ theorem rahmen_beispiele :
     hoechstbetragPauschalkosten .landesgerichtEinzelrichter true = 100000 ∧ hoechstbetragPauschalkosten .landesgerichtEinzelrichter false = 300000 ∧
     hoechstbetragPauschalkosten .geschworenengericht true = 100000 ∧ hoechstbetragPauschalkosten .bezirksgericht true = 100000 ∧
     pauschalbeitragZulaessig .landesgerichtEinzelrichter true false false false 100000 = .besteht ∧ pauschalbeitragZulaessig .landesgerichtEinzelrichter true false false false 100001 = .ausgeschlossen ∧
-    pauschalbeitragZuBestimmen true true true = .ausgeschlossen ∧ pauschalbeitragZuBestimmen false true true = .nichtGeregelt ∧
-    pauschalbeitragZuBestimmen true false true = .nichtGeregelt ∧ pauschalbeitragZuBestimmen true true false = .nichtGeregelt ∧
+    pauschalbeitragZuBestimmen .bezirksgericht true true true = .ausgeschlossen ∧ pauschalbeitragZuBestimmen .bezirksgericht false true true = .nichtGeregelt ∧
+    pauschalbeitragZuBestimmen .bezirksgericht true false true = .nichtGeregelt ∧ pauschalbeitragZuBestimmen .bezirksgericht true true false = .nichtGeregelt ∧
+    pauschalbeitragZuBestimmen .geschworenengericht true true true = .nichtGeregelt ∧ pauschalbeitragZuBestimmen .schoeffengericht true true true = .nichtGeregelt ∧
+    pauschalbeitragZulaessig .geschworenengericht false true true true 50000 = .besteht ∧ pauschalbeitragZulaessig .geschworenengericht false true true true 0 = .ausgeschlossen ∧
     pauschalbeitragZulaessig .bezirksgericht false true true true 0 = .besteht ∧ pauschalbeitragZulaessig .bezirksgericht false true true true 5000 = .ausgeschlossen ∧
     pauschalbeitragZulaessig .bezirksgericht false true true false 5000 = .besteht ∧
     beruecksichtigen .pauschalkostenbeitrag .vermoegen = .besteht ∧ beruecksichtigen .pauschalkostenbeitrag .belastungDerBehoerden = .besteht ∧
@@ -476,7 +480,7 @@ theorem rahmen_beispiele :
 
 /-- Beispiele zu den Kostenarten: Ziffer 5 nur bei erheblichem Beitrag, Ziffer 6 ohne den Vollzug einer Freiheitsstrafe, Übersetzungshilfe für den Angeklagten ausgeschlossen, für den Privatankläger nicht; der Vorschuss des Bundes mit Ausnahme der Ziffern 3 und 7 bis 9; die Pauschale für Dolmetscher (159 Euro bei Bestellung, sonst keine) und Prozessbegleitung (höchstens 1 000 Euro); die Ziffern der Sicherstellung und des Einschaltungsentgelts. -/
 theorem kostenarten_beispiele :
-    zaehltZuDenKosten .ermittlungsmassnahmen .ja false false false = .besteht ∧ zaehltZuDenKosten .ermittlungsmassnahmen .nein false false false = .nichtGeregelt ∧
+    zaehltZuDenKosten .ermittlungsmassnahmen .ja false false false = .nichtGeregelt ∧ zaehltZuDenKosten .ermittlungsmassnahmen .nein false false false = .ausgeschlossen ∧
     zaehltZuDenKosten .ermittlungsmassnahmen .offen false false false = .offen ∧
     zaehltZuDenKosten .vollstreckungDesUrteils .nein false false false = .besteht ∧ zaehltZuDenKosten .vollstreckungDesUrteils .nein true false false = .ausgeschlossen ∧
     zaehltZuDenKosten .pauschalkostenbeitrag .nein false false false = .besteht ∧ zaehltZuDenKosten .gerichtsgebuehren .nein false false false = .besteht ∧
@@ -491,7 +495,7 @@ theorem kostenarten_beispiele :
     dolmetscherPauschalbeitrag true = some 15900 ∧ dolmetscherPauschalbeitrag false = none ∧
     prozessbegleitungsPauschale 100000 = 100000 ∧ prozessbegleitungsPauschale 100001 = 100000 ∧ prozessbegleitungsPauschale 99999 = 99999 ∧
     zifferFuerSicherstellung .ausEigenemDerKriminalpolizei .pauschalkostenbeitrag .ja = .besteht ∧ zifferFuerSicherstellung .ausEigenemDerKriminalpolizei .ermittlungsmassnahmen .ja = .ausgeschlossen ∧
-    zifferFuerSicherstellung .aufAnordnungOderAuftrag .ermittlungsmassnahmen .ja = .besteht ∧ zifferFuerSicherstellung .aufAnordnungOderAuftrag .ermittlungsmassnahmen .nein = .nichtGeregelt ∧
+    zifferFuerSicherstellung .aufAnordnungOderAuftrag .ermittlungsmassnahmen .ja = .nichtGeregelt ∧ zifferFuerSicherstellung .aufAnordnungOderAuftrag .ermittlungsmassnahmen .nein = .ausgeschlossen ∧
     zifferFuerSicherstellung .aufAnordnungOderAuftrag .ermittlungsmassnahmen .offen = .offen ∧ zifferFuerSicherstellung .aufAnordnungOderAuftrag .pauschalkostenbeitrag .ja = .nichtGeregelt ∧
     zifferFuerSicherstellung .ausEigenemDerKriminalpolizei .gerichtsgebuehren .ja = .nichtGeregelt ∧
     kostenpositionZiffer .einschaltungsentgeltUrteilsveroeffentlichung = .vollstreckungDesUrteils ∧ kostenpositionZiffer .sicherstellungAusEigenem = .pauschalkostenbeitrag ∧

@@ -2,7 +2,6 @@ import AustrianLawLean.StPO.Verfahrensstellen
 import AustrianLawLean.StPO.ZustaendigkeitStaatsanwaltschaft
 import AustrianLawLean.StPO.Nichtigkeitsgruende
 import AustrianLawLean.StPO.AntragFortfuehrung
-import AustrianLawLean.StPO.Diversion
 
 /-!
 # Kostenersatzpflicht: wer die Kosten des Strafverfahrens trägt, wie mehrere haften, Kosten des Rechtsmittels und Eintreibung (§§ 389 bis 391 StPO)
@@ -10,11 +9,10 @@ import AustrianLawLean.StPO.Diversion
 Fassung: RIS, geltende Fassung vom 21. Dezember 2026, CC BY 4.0, StPO (Gesetzesnummer `10002326`): § 389 (`NOR40093488`), § 390 (`NOR40229383`), § 390a (`NOR12030715`), § 391 (`NOR12030716`).
 
 Das Modul rechnet, **wer die Kosten des Strafverfahrens zu tragen hat** (§ 389 Abs 1: der Angeklagte bei Schuldspruch; § 390 Abs 1: sonst in der Regel der Bund, auf Begehren eines Privatanklägers
-oder auf Antrag eines Privatbeteiligten dieser, mit den Ausnahmen für Ehrdelikte im Wege der Telekommunikation und bei Diversion; Abs 3: nie die Staatsanwaltschaft; Abs 4: der Anzeiger bei wissentlich falscher Anzeige),
+oder auf Antrag eines Privatbeteiligten dieser (soweit sie tragen, trägt der Bund nicht: ‚soweit‘ nennt keine Quote, der Bund ist dann ‚nicht geregelt‘), mit den Ausnahmen für Ehrdelikte im Wege der Telekommunikation und bei Diversion; Abs 3: nie die Staatsanwaltschaft; Abs 4: der Anzeiger bei wissentlich falscher Anzeige),
 **in welchem Umfang** (§ 389 Abs 2: nur die Kosten des Schuldspruchs; Abs 3 Satz 1: nicht die Erben), **wie mehrere haften** (§ 389 Abs 3 Satz 2 und 3: Angeklagte; § 390 Abs 2: Privatankläger und
 Privatbeteiligte), **wer die Kosten des Rechtsmittelverfahrens und des Wiederaufnahmeverfahrens trägt** (§ 390a) und **wann die Kosten einzutreiben oder für uneinbringlich zu erklären sind**
-(§ 391). Die Brücken führen zu `StPO.AntragFortfuehrung` (derselbe Maßstab der Eintreibung und Haftung beim Fortführungsantrag, § 196 Abs 2) und zu `StPO.Diversion` (der Höchstbetrag des Geldbetrags
-nach § 200 Abs 2 zählt die nach § 389 Abs 2 und 3 und § 391 Abs 1 ersatzfähigen Kosten). Was zu den Kosten zählt, steht in `StPO.KostenStrafverfahren` (§§ 380 bis 388), die Kosten der Vertretung in
+(§ 391). Die Brücken führen zu `StPO.AntragFortfuehrung` (derselbe Maßstab der Eintreibung und Haftung beim Fortführungsantrag, § 196 Abs 2; die Uneinbringlichkeit ruft dessen Erklärung auf). Was zu den Kosten zählt, steht in `StPO.KostenStrafverfahren` (§§ 380 bis 388), die Kosten der Vertretung in
 `StPO.KostenVertretung` (§§ 393 bis 395).
 
 Zitate:
@@ -60,7 +58,6 @@ Abgefragt am 21. Dezember 2026 (RIS, Justiz, mit Text, erste 10 Treffer je Parag
 * **OGH RS0108345** (`ECLI:AT:OGH0002:1997:RS0108345`, 14Os61/97; 15Os107/97 (15Os108/97); 14Os19/04; 15Os10/09y; 15Os54/11x; 15Os53/11z; 15Os52/10a (15Os187/10d; 15Os188/10a); 15Os152/11h; 15Os75/13p (15Os82/13t; 15Os21/14y; 15Os22/14w); 15Os70/13b (15Os71/13z; 15Os19/14d; 15Os20/14a); 15Os63/13y (15Os8/14m; 15Os9/14h); 15Os29/15a; 15Os154/14g (15Os81/15y; 15Os82/15w); 15Os115/14x; 14Os144/15f; 12Os119/16s; 13Os18/17x; 12Os65/17a (12Os66/17y); 13Os23/17g; 15Os48/20b; 12Os142/23h; 15Os153/24z (15Os154/24x; 15Os155/24v; 15Os156/24s); 21Ds8/25a; 22Ds2/26b; 2026-09-16; zu § 390a): »Der Verurteilte hat die Kosten des Rechtsmittelverfahrens über ein gänzlich erfolgloses Rechtsmittel seines Gegners, sei es der Staatsanwalt, der Privatankläger oder der Privatbeteiligte, niemals zu ersetzen (1.Satz). Wenn ein solches gänzlich erfolgloses Rechtsmittel vom Privatankläger oder vom Privatbeteiligten ergriffen worden ist, hat dieser - unbeschadet der den Verurteilten im übrigen treffenden Kostenersatzpflicht - die besonderen Kosten des Verfahrens über sein erfolgloses Rechtsmittel zu ersetzen (2.Satz); dies alles unabhängig davon, ob der Verurteilte selbst auch ein Rechtsmittel eingelegt hat, für welchen Verfahrensaufwand er nach dem 1.Halbsatz des § 390a StPO zu haften hat.« Gerechnet in `rechtsmittelkostenDesVerpflichteten` und `kostenDesGanzErfolglosenRechtsmittels`.
 * **OGH RS0105881** (`ECLI:AT:OGH0002:1996:RS0105881`, 13Os94/96 (13Os95/96); 14Os70/04; 14Os72/04; 14Os86/04; 13Os123/04; 14Os124/04; 14Os147/04; 13Os13/06w; 13Os62/06a; 15Os70/07v; 13Os29/09b; 12Os99/16z; 14Os28/17z; 24Ds6/22z; 24Ds4/25k; 13Os31/26x; 2026-05-27; zu § 390a): »Für erfolgreiche Rechtsmittel enthält § 390a Abs 1 StPO keine Sonderbestimmung über den Kostenersatz; die Kosten (siehe auch § 381 Abs 1 StPO) eines solchen Rechtsmittels fallen daher den (nach §§ 389, 390 StPO grundsätzlich) zum Kostenersatz Verpflichteten auch dann zur Last, wenn sie erfolgreiche Rechtsmittelwerber sind.« Gerechnet in `rechtsmittelkostenDesVerpflichteten` (auch erfolgreiche Rechtsmittelwerber).
 * **OGH RS0088683** (`ECLI:AT:OGH0002:1978:RS0088683`, 10Os195/77; 12Os80/82; 10Os119/85; 14Os38/88; 15Os16/90; 14Os48/92; 14Os13/97; 12Os49/24h; 2024-06-27; zu § 390a): »Dem gemäß § 389 StPO zum Kostenersatz verpflichteten Angeklagten fallen auch die Kosten des von seinem gesetzlichen Vertreter (§ 39 JGG) erfolglos ergriffenen Rechtsmittel zur Last.« Gerechnet in `rechtsmittelkostenDesVerpflichteten` (Rechtsmittel des gesetzlichen Vertreters).
-* **OGH RS0101552** (`ECLI:AT:OGH0002:1984:RS0101552`, 13Os90/84; 11Os136/23v; 11Os143/23y (11Os5/24f); 12Os1/26b; 2026-03-24; zu § 390a): »Keine Kostenersatzpflicht nach erfolglosem Wiedereinsetzungsantrag (Ausführung im Akt).« Gerechnet in `kostenersatzNachErfolglosemAntrag` (Wiedereinsetzung).
 * **OGH RS0110754** (`ECLI:AT:OGH0002:1998:RS0110754`, 14Os96/98 (14Os97/98); 12Os28/03 (12Os29/03); 15Os164/03 (15Os165/03); 14Os138/06k; 15Os52/10a (15Os187/10d; 15Os188/10a); 15Os75/13p (15Os82/13t; 15Os21/14y; 15Os22/14w); 15Os70/13b (15Os71/13z; 15Os19/14d; 15Os20/14a); 15Os63/13y (15Os8/14m; 15Os9/14h); 13Os115/20s (13Os116/20p); 11Os19/25s; 2025-04-01; zu § 390a): »Das Verfahren auf Grund einer zur Wahrung des Gesetzes ergriffenen Nichtigkeitsbeschwerde kennt keine Kostenersatzpflicht, weil es sich hiebei nicht um ein Rechtsmittelverfahren handelt.« Gerechnet in `kostenersatzNachErfolglosemAntrag` (Nichtigkeitsbeschwerde zur Wahrung des Gesetzes).
 * **OLG Linz RL0000208** (`ECLI:AT:OLG0459:2020:RL0000208`, 9Bs337/19a; 2020-01-08; Norm StPO § 390a): »Ein Strafblock betreffend den Vollzug mehrerer Freiheitsstrafen wird durch die rechtskräftige Entscheidung des Vollzugsgerichts über die bedingte Entlassung jedenfalls abgeschlossen; ein nach dieser Entscheidung angeordneter Strafvollzug löst somit einen neuen Strafblock (also eine neue Strafzeitberechnung) aus. Kosten des Wiederaufnahmeverfahrens bilden weitere Kosten des Strafverfahrens; im Verfahren wegen bedingter Entlassung ist aber ein grundsätzlicher Kostenersatz nicht vorgesehen, sodass § 390a Abs 2 StPO im Wiederaufnahmeverfahren betreffend einen Beschluss nach § 46 Abs 1 StGB nicht anzuwenden ist.« Gerechnet in `kostenersatzNachErfolglosemAntrag` (Wiederaufnahme zu einem Beschluss über die bedingte Entlassung).
 * **OGH RS0101332** (`ECLI:AT:OGH0002:1977:RS0101332`, 9Os74/77 (9Os75/77); 11Os19/80; 13Os54/81; 13Os90/81; 13Os72/82 (13Os96/82); 11Os135/84 (11Os136/84; 11Os137/84); 13Os178/84; 11Os150/85 (11Os151/85); 9Os33/87 (9Os34/87; 9Os35/87; 9Os36/87); 14Os57/89; 14Os78/90 (14Os79/90); 15Os116/96 (15Os117/96; 15Os118/96; 15Os119/96; 15Os120/96); 14Os32/99; 15Os33/09f (15Os34/09b; 15Os35/09z; 15Os36/09x); 15Os18/12d; 15Os123/13x (15Os124/13v); 12Os36/20s (12Os37/20p; 12Os38/20k; 12Os39/20g; 12Os40/20d; 12Os41/20a; 12Os42/20y; 12Os43/20w); 13Os47/21t; 14Os73/22z; 15Os124/23h; 14Os4/25g; 22Ds9/25f; 15Os112/25x (15Os113/25v); 2025-10-20; zu § 389): »Die Pflicht zum Ersatz der Kosten des Rechtsmittelverfahrens ist im § 390 a StPO in Abhängigkeit von der Kostenersatzpflicht nach den §§ 389 und 390 StPO geregelt; fehlt in der erstinstanzlichen Entscheidung ein Ausspruch über die Kostenersatzpflicht und wird dies nicht gerügt, darf das Rechtsmittelgericht diesen Anspruch weder ausdrücklich nachholen noch stillschweigend fingieren.« Gerechnet in `nachholungDesKostenausspruchs` (das Rechtsmittelgericht darf einen fehlenden Ausspruch nicht nachholen).
@@ -72,7 +69,7 @@ Abgefragt am 21. Dezember 2026 (RIS, Justiz, mit Text, erste 10 Treffer je Parag
 Gelesen und nicht übernommen:
 * **§ 389:** RS0101475 (OGH; allgemeiner Ausspruch über die Kostenersatzpflicht im Urteil, die Höhe in gesondertem Beschluss: Verfahrensform, gerechnet in `StPO.KostenVertretung` bei § 395), RS0101497 (OGH; nur Schlagwort „Gesonderte Festsetzung der Kosten bei mehreren Beschuldigten“, ohne Rechtssatz zum Rechnen), RS0101464 (OGH; wann die Rechtsmittelinstanz einen neuen Kostenausspruch aufnimmt: Form des Urteils, die das Modell nicht abbildet), RS0131530 (OGH; Verteidigerkosten eines Mitangeklagten: gerechnet in `StPO.KostenVertretung`), RS0107487 (OGH; Entschädigungsverfahren nach dem Mediengesetz: anderes Gesetz).
 * **§ 390:** RS0035919 (OGH; Kostenersatz bei gemeinsamer Vertretung durch einen Rechtsanwalt nach Kopfteilen: zivilrechtlicher Kostenersatz, anderes Verfahren), RS0101347 und RS0101521 (OGH; Ausspruch im Urteil und Voraussetzung für die Bestimmung der Verteidigungskosten nach § 395: gerechnet in `StPO.KostenVertretung`), RS0129436 und RS0097026 (OGH; der Ausspruch gehört in die das Verfahren erledigende Entscheidung, auch in einen Einstellungsbeschluss: Form der Entscheidung, nicht Rechtsfolge), RS0134255 (OGH, 2022; aus § 390 Abs 1a folgt kein Anspruch auf Rückerstattung der Gerichtsgebühren: der Text nennt keinen Anspruchsgrund, das Modell hat kein Feld dafür), RS0134254 (OGH, 2022; keine Pflicht des Gerichts, das Fehlen der Voraussetzungen der Ersatzpflicht ausdrücklich festzustellen: Form), RS0101604 (OGH; die Kostenentscheidung ist nur mit Kostenbeschwerde anfechtbar: Rechtsmittelweg, nicht Inhalt der §§ 389 bis 391), RS0101335 (OGH; die Entscheidung über die Kostenersatzpflicht ist obligatorisch: ohne eigene Rechenregel, im Modell ist die Kostentragung stets eine Ausgabe), RS0126968 (OGH; Erneuerungsverfahren im selbständigen Verfahren nach § 8a MedienG: anderes Gesetz).
-* **§ 390a:** RS0101342 und RS0101332 sind in `kostenersatzNachRechtsmittel` und `nachholungDesKostenausspruchs` gerechnet (siehe oben).
+* **§ 390a:** RS0101342 und RS0101332 sind in `kostenersatzNachRechtsmittel` und `nachholungDesKostenausspruchs` gerechnet (siehe oben). RS0101552 (OGH, 1984; zu § 390a): »Keine Kostenersatzpflicht nach erfolglosem Wiedereinsetzungsantrag (Ausführung im Akt).« Nur ein Stichwort ohne Rechtssatztext (der Verweis „Ausführung im Akt“ nennt keine Voraussetzung und keinen Umfang), daher keine Rechenregel; für den erfolglosen Wiedereinsetzungsantrag sagt das Modell nichts (nicht übernommen, Altersvermerk: 1984).
 * **§ 391:** RG0000126 (OLG Graz, 2016; Verfassungsmäßigkeit des § 393a Abs 1: gerechnet in `StPO.BeitragKostenAngeklagter`), RS0059329 (OGH, 1985; Zurückbehaltungsrecht des Bundes nach dem Gerichtlichen Einbringungsgesetz: anderes Gesetz), RS0100605 (OGH, 1976; unzulässige Aufnahme eines Kostenbestimmungsbeschlusses in ein Urteil nach § 227 FinStrG: anderes Gesetz), RS0088586 (OGH, 1965; Nachlass der Kosten nach § 44 Abs 2 JGG 1961: das Jugendgerichtsgesetz in früherer Fassung, anderes Gesetz), RS0096264 (OGH, 1964; Besetzung beim Schöffengericht für den Beschluss über Uneinbringlichkeit: Altersvermerk, die Gerichtsorganisation hat sich seither geändert), RS0059350 (OGH, 1955; nur Schlagwort „Nachträgliche Feststellung der Einbringlichkeit der Pauschalkosten“, ohne Rechtssatz zum Rechnen; der Gesetzestext § 391 Abs 2 Satz 2 ist in `nachtraeglichErklaerbar` gerechnet).
 
 ## Spannungen
@@ -84,11 +81,12 @@ Gelesen und nicht übernommen:
 
 **Rechtsprechung:** OLG Wien RW0000209 (`ECLI:AT:OLG0009:1997:RW0000209`): Mit der Bestimmung des Pauschalkostenbeitrags bringt das Gericht zum Ausdruck, dass es den Betrag für einbringlich erachtet; darin liegt auch die Ablehnung der Uneinbringlicherklärung, und gegen diese Ablehnung ist erst recht keine Beschwerde zulässig, wenn sie nach amtswegiger Prüfung erfolgt. Dagegen OLG Innsbruck RI0000076 (`ECLI:AT:OLG0819:1998:RI0000076`): § 391 hindere nicht, dass sowohl gegen die amtswegige Uneinbringlicherklärung als auch gegen die tatsächliche Kostenbestimmung die Beschwerde auch dann zulässig ist, wenn nicht lediglich eine Herabsetzung, sondern die Uneinbringlichkeitserklärung der Pauschalkosten begehrt wird. OGH RS0112226: Der Ausschluss bezieht sich nur auf die Ablehnung eines Antrags, nicht auf die Aufhebung eines Beschlusses, mit dem die Kosten für uneinbringlich erklärt wurden.
 
-**Modell:** Der Text sperrt die Beschwerde nur gegen die Ablehnung eines Antrags. Das Modell trägt die Lesart der beiden Oberlandesgerichte zur amtswegigen Ablehnung als Eingabe (`Lesart`) und rechnet je Lesart: Wien sperrt auch die amtswegige Ablehnung, Innsbruck sperrt sie nicht (der Text sagt dazu nichts). Die Entscheidung des Obersten Gerichtshofs liegt nicht vor (nicht abgefragt: ob es weitere Rechtssätze gibt).
+**Modell:** Der Text sperrt die Beschwerde nur gegen die Ablehnung eines Antrags. Das Modell trägt die Lesart der beiden Oberlandesgerichte zur amtswegigen Ablehnung als Eingabe (`Kostenersatzpflicht.Lesart`) und rechnet je Lesart: Wien sperrt auch die amtswegige Ablehnung, Innsbruck sperrt sie nicht (der Text sagt dazu nichts); bei offener Lesart ist das Ergebnis dort offen, wo die Lesarten verschieden antworten (Satz `lesarten_gehen_nur_bei_amtswegiger_ablehnung_auseinander`). Die Entscheidung des Obersten Gerichtshofs liegt nicht vor (nicht abgefragt: ob es weitere Rechtssätze gibt).
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **‚Antragsteller (§ 71 Abs 1)‘ (§ 390 Abs 1a):** Der Text nennt neben dem Privatankläger den Antragsteller nach § 71 Abs 1; das Modell fasst beide in einer Person zusammen (Annahme), den Privatbeteiligten nennt Abs 1a nicht, er ist daher nicht in die Sperre einbezogen.
+* **‚Begehren‘, ‚Antrag‘ und Anzeige (§ 390 Abs 1 Satz 1, Abs 4):** Trägt ein Privatankläger, ein Privatbeteiligter oder ein Anzeiger die Kosten (auf Begehren, auf Antrag oder bei wissentlich falscher Anzeige), trägt der Bund sie nicht (nicht geregelt); ist eine dieser drei Lagen offen, ist auch der Bund offen. Dieselbe Lage ergibt nie zugleich ‚Bund trägt‘ und eine andere Person (Satz `bund_nie_zugleich_mit_anderen`, für alle Eingaben).
 * **‚In der Regel‘ (§ 390 Abs 1 Satz 1):** Wann der Bund die Kosten nicht trägt, nennt der Text nicht abschließend; das Modell führt die Ausnahme als Wertung (Voreinstellung offen).
 * **‚Soweit‘ (§ 390 Abs 1 Satz 2):** Der Text verteilt die Kosten nach dem Anteil des Einschreitens; das Modell trägt nur, ob der Privatankläger oder der Privatbeteiligte überhaupt ersatzpflichtig ist, nicht die Höhe der Anteile.
 * **‚Besondere Gründe‘ (§ 389 Abs 3 Satz 3):** Wann das Gericht die Haftung zur ungeteilten Hand beschränkt, ist Wertung, das Modell führt sie als Eingabe.
@@ -96,17 +94,17 @@ Gelesen und nicht übernommen:
 
 ## Befunde
 
-* **Kostentragung (`kostentragung_beispiele`):** Bei Schuldspruch besteht die Ersatzpflicht des Angeklagten; die Staatsanwaltschaft haftet nie; der Privatbeteiligte nie bei Diversion; der Privatankläger bei Ehrdelikten im Wege der Telekommunikation nur bei wissentlich falschem Vorwurf (`nein` sperrt).
+* **Kostentragung (`kostentragung_beispiele`):** Bei Schuldspruch besteht die Ersatzpflicht des Angeklagten; die Staatsanwaltschaft haftet nie; der Privatbeteiligte nie bei Diversion; der Privatankläger bei Ehrdelikten im Wege der Telekommunikation nur bei wissentlich falschem Vorwurf (‚nein‘ sperrt); der Bund nie zugleich mit Privatankläger, Privatbeteiligtem oder Anzeiger (Begehren, Antrag und Anzeige wirken im Bund-Zweig).
 * **Umfang (`umfang_beispiele`):** Bei Teilfreispruch nur die auf den Schuldspruch entfallenden Kosten, nie mehr als die Gesamtkosten; Erben nie; die Beschränkung im Urteil nur bei besonderen Kosten oder wenigen Fakten (RS0057035).
-* **Haftung (`haftung_beispiele`):** Eigener Pauschalbeitrag und eigene Verteidigungskosten einzeln, andere Kosten zur ungeteilten Hand; mehrere Privatankläger wegen derselben Handlung und derselben Personen zur ungeteilten Hand, sonst einzeln.
+* **Haftung (`haftung_beispiele`):** Eigener Pauschalbeitrag und eigene Verteidigungskosten einzeln, andere Kosten zur ungeteilten Hand; mehrere Privatankläger wegen derselben Handlung und derselben Personen zur ungeteilten Hand, sonst einzeln; ein einzelner Ankläger oder ein ganz erfolgloses Auftreten ohne Haftung (`haftungMehrererAnklaeger`).
 * **Rechtsmittelkosten (`rechtsmittelkosten_beispiele`):** Kosten eines ganz erfolglosen Rechtsmittels des Gegners nie, die Kosten eines erfolgreichen Rechtsmittels des Verpflichteten auch; Wiedereinsetzung und Nichtigkeitsbeschwerde zur Wahrung des Gesetzes ohne Ersatzpflicht.
-* **Eintreibung (`eintreibung_beispiele`):** Nur einzutreiben, soweit weder Unterhalt noch Schadensgutmachung gefährdet sind (notwendige Bedingung); Beschwerde gegen die Ablehnung eines Antrags nie.
+* **Eintreibung (`eintreibung_beispiele`):** Nur einzutreiben, soweit weder Unterhalt noch Schadensgutmachung gefährdet sind (‚insoweit‘ ist ein Teilbetrag: Kosten abzüglich des größeren der beiden Gefährdungsteile, `Kostenersatzpflicht.einzutreiben` rechnet den Betrag; obere Grenze, notwendige Bedingung); Beschwerde gegen die Ablehnung eines Antrags nie, bei der amtswegigen Ablehnung je nach Lesart.
 
 **Annahmen:** Alle Wertungen und Tatsachen sind Eingaben (Voreinstellung nur ‚offen‘). Beträge sind Cent.
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026, Lauf nach den Änderungen aus dem ersten Lauf): 53 Mutanten, 52 gültig, 51 getötet, 1 überlebt, 1 ungültig. Der Überlebende ist gleichwertig: In `einzutreiben` sind die Operanden von `Wertung.oder` vertauscht (kommutativ). Der Überlebende des ersten Laufs (`&&` zu `||` in `kostentragung` beim Privatbeteiligten) ist durch zwei neue Beispiele getötet (Schuldspruch mit Antrag; weder Schuldspruch noch Antrag). Sätze ohne brechenden Mutanten: `staatsanwaltschaft_nie_kostenpflichtig`, `angeklagter_bei_schuldspruch`, `privatbeteiligter_nie_bei_diversion`, `privatanklaeger_ehrdelikt_ohne_wissentlichkeit`, `einzelhaftung_der_eigenen_kosten`, `bruecke_diversion_hoechstbetrag`; von Hand gebrochen durch je einen Mutanten (Staatsanwaltschaft nicht ausgeschlossen; Verneinung beim Schuldspruch; Diversion ohne Ausschluss; `vonWertungHinreichend` statt `vonWertungNotwendig` bei der Wissentlichkeit; `.andere` einzeln; `max` statt `min` in `ersatzfaehigeKosten`). Definitionen ohne Killer: keine. Definitionen ohne gültigen Mutanten: `haftungMehrererAngeklagter` (der Mutant von Hand bricht `einzelhaftung_der_eigenen_kosten`), `nachtraeglichErklaerbar`.
+Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026, Lauf nach den Änderungen aus dem Review): 65 Mutanten, 57 gültig, 57 getötet, 0 überlebt, 8 ungültig. Der Überlebende des ersten Laufs (`&&` zu `||` in `kostentragung` beim Privatbeteiligten) ist durch zwei neue Beispiele getötet (Schuldspruch mit Antrag; weder Schuldspruch noch Antrag). Sätze ohne brechenden Mutanten: `staatsanwaltschaft_nie_kostenpflichtig`, `einzelhaftung_der_eigenen_kosten` und `lesarten_gehen_nur_bei_amtswegiger_ablehnung_auseinander`; von Hand gebrochen durch je einen Mutanten (Staatsanwaltschaft ‚nicht geregelt‘ statt ausgeschlossen; die eigenen Kosten zur ungeteilten Hand; die Ablehnung auf Antrag hängt von der Lesart ab), der Bau scheitert jeweils am Satz und an einem Beispiel. Definitionen ohne Killer: keine. Definitionen ohne gültigen Mutanten: `angeklagterTraegt`, `anzeigerTraegt`, `haftungMehrererAngeklagter`, `nachtraeglichErklaerbar`, `beschwerdeGegenUneinbringlichkeitsentscheidung`.
 
 ## Nicht modelliert
 
@@ -118,7 +116,7 @@ Alle übrigen Stellen sind einer Definition oder einem Satz zugeordnet (`@key`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 389 bis 391 StPO, OGH RS0101342, RS0133966, RS0057035, RS0114561, RS0099057, RS0101558, RS0108345, RS0105881, RS0088683, RS0101552, RS0110754, RS0101332, RS0112226, RS0130103, OLG RL0000208, RW0000209, RI0000076 | `kostentragung_beispiele`, `umfang_beispiele`, `haftung_beispiele`, `rechtsmittelkosten_beispiele`, `eintreibung_beispiele`, `staatsanwaltschaft_nie_kostenpflichtig`, `bruecke_einzutreiben_antragfortfuehrung`
+-- Modultabelle: §§ 389 bis 391 StPO, OGH RS0101342, RS0133966, RS0057035, RS0114561, RS0099057, RS0101558, RS0108345, RS0105881, RS0088683, RS0110754, RS0101332, RS0112226, RS0130103, OLG RL0000208, RW0000209, RI0000076 | `kostentragung_beispiele`, `umfang_beispiele`, `haftung_beispiele`, `rechtsmittelkosten_beispiele`, `eintreibung_beispiele`, `staatsanwaltschaft_nie_kostenpflichtig`, `bund_nie_zugleich_mit_anderen`, `bruecke_einzutreiben_antragfortfuehrung`, `bruecke_haftung_antragfortfuehrung`
 
 namespace AustrianLawLean.StPO.Kostenersatzpflicht
 
@@ -166,7 +164,40 @@ structure Lage where
   /-- Es liegt eine Ausnahme von der Regel vor, dass bei Beendigung auf andere Weise der Bund die Kosten trägt. -/
   ausnahmeVonDerRegel : Wertung := .offen
 
-/-- § 389 Abs 1, § 390 Abs 1 bis 4: Die Kostentragung je Person. Der Angeklagte ist bei Schuldspruch zu verpflichten (hinreichend). Der Bund trägt bei Beendigung auf andere Weise in der Regel (Wertung: Ausnahme nein heißt `besteht`; bei Schuldspruch regelt die Bestimmung nichts). Der Privatankläger trägt bei Beendigung auf andere Weise und Begehren des Privatanklägers; bei Ehrdelikten im Wege der Telekommunikation nur bei wissentlich falschem Vorwurf (notwendig). Der Privatbeteiligte trägt bei Beendigung auf andere Weise und Antrag allein; bei Diversion nie (Satz 3). Die Staatsanwaltschaft nie (Abs 3, `ausgeschlossen`). Der Anzeiger bei wissentlich falscher Anzeige (hinreichend).
+/-- § 389 Abs 1: Im Fall eines Schuldspruchs ist der Angeklagte zum Ersatz der Kosten zu verpflichten (hinreichend; ohne Schuldspruch sagt § 389 Abs 1 nichts).
+    * @key p389/abs1 -/
+def angeklagterTraegt (l : Lage) : Ausgang := hinreichend l.schuldspruch
+
+/-- § 390 Abs 1 Satz 2 und 3 und Abs 1a: Der Privatankläger trägt, wenn das Verfahren auf andere Weise als durch Schuldspruch endet und auf sein Begehren stattgefunden hat (hinreichend); bei einem Ehrdelikt im Wege der Telekommunikation nur, wenn er den Vorwurf wissentlich falsch erhoben hat („nur“: notwendige Bedingung, `nein` ist `ausgeschlossen`).
+    * @key p390/abs1/satz2
+    * @key p390/abs1a -/
+def privatanklaegerTraegt (l : Lage) : Ausgang :=
+  geltendmachungMoeglich
+    (if l.ehrdeliktImWegeDerTelekommunikation then vonWertungNotwendig l.vorwurfWissentlichFalsch else .nichtGeregelt)
+    (hinreichend (!l.schuldspruch && l.aufBegehrenDesPrivatanklaegers))
+
+/-- § 390 Abs 1 Satz 2 und 3: Der Privatbeteiligte trägt, wenn das Verfahren auf andere Weise als durch Schuldspruch endet und gemäß § 72 lediglich auf seinen Antrag stattgefunden hat (hinreichend); wird das Strafverfahren nach dem 11. Hauptstück beendet, trifft ihn kein Kostenersatz (`ausgeschlossen`).
+    * @key p390/abs1/satz2
+    * @key p390/abs1/satz3 -/
+def privatbeteiligterTraegt (l : Lage) : Ausgang :=
+  geltendmachungMoeglich
+    (if l.beendetNachDemElftenHauptstueck then .ausgeschlossen else .nichtGeregelt)
+    (hinreichend (!l.schuldspruch && l.nurAufAntragDesPrivatbeteiligten))
+
+/-- § 390 Abs 4: Wurde das Strafverfahren durch eine wissentlich falsche Anzeige veranlasst, hat der Anzeiger die Kosten zu ersetzen (hinreichend; die Wertung `nein` sagt nichts).
+    * @key p390/abs4 -/
+def anzeigerTraegt (l : Lage) : Ausgang := vonWertungHinreichend l.anzeigeWissentlichFalsch
+
+/-- § 390 Abs 1 Satz 1 mit Satz 2 und Abs 4: Wird das Strafverfahren auf andere Weise als durch Schuldspruch beendigt, trägt die Kosten in der Regel der Bund. Soweit das Verfahren auf Begehren des Privatanklägers oder lediglich auf Antrag des Privatbeteiligten stattgefunden hat oder durch eine wissentlich falsche Anzeige veranlasst wurde, trifft der Ersatz diese Personen (Satz 2, Abs 4); „soweit“ nennt keine Quote, das Modell rechnet nur, ob die Ausnahme eingreift: Trägt einer von ihnen (`besteht`), ist der Bund `nichtGeregelt` (nie `besteht`; was bleibt, regelt der Text nicht), ist das bei einem von ihnen `offen` und bei keinem `besteht`, bleibt es `offen`. Sonst `besteht` die Pflicht des Bundes, wenn keine weitere Ausnahme von der Regel vorliegt (Wertung `ausnahmeVonDerRegel`, Voreinstellung offen). Bei Schuldspruch regelt die Bestimmung nichts.
+    * @key p390/abs1/satz1 -/
+def bundTraegt (l : Lage) : Ausgang :=
+  if l.schuldspruch then .nichtGeregelt
+  else match privatanklaegerTraegt l, privatbeteiligterTraegt l, anzeigerTraegt l with
+    | .besteht, _, _ | _, .besteht, _ | _, _, .besteht => .nichtGeregelt
+    | .offen, _, _ | _, .offen, _ | _, _, .offen => .offen
+    | _, _, _ => vonWertungHinreichend (Wertung.nicht l.ausnahmeVonDerRegel)
+
+/-- § 389 Abs 1, § 390 Abs 1 bis 4: Die Kostentragung je Person (die Teile stehen in `angeklagterTraegt`, `bundTraegt`, `privatanklaegerTraegt`, `privatbeteiligterTraegt` und `anzeigerTraegt`). Die Staatsanwaltschaft trägt nie (Abs 3, `ausgeschlossen`).
     * @key p389/abs1
     * @key p390/abs1/satz1
     * @key p390/abs1/satz2
@@ -176,23 +207,17 @@ structure Lage where
     * @key p390/abs4 -/
 def kostentragung (p : Person) (l : Lage) : Ausgang :=
   match p with
-  | .angeklagter => hinreichend l.schuldspruch
-  | .bund => if l.schuldspruch then .nichtGeregelt else vonWertungHinreichend (Wertung.nicht l.ausnahmeVonDerRegel)
-  | .privatanklaeger =>
-      geltendmachungMoeglich
-        (if l.ehrdeliktImWegeDerTelekommunikation then vonWertungNotwendig l.vorwurfWissentlichFalsch else .nichtGeregelt)
-        (hinreichend (!l.schuldspruch && l.aufBegehrenDesPrivatanklaegers))
-  | .privatbeteiligter =>
-      geltendmachungMoeglich
-        (if l.beendetNachDemElftenHauptstueck then .ausgeschlossen else .nichtGeregelt)
-        (hinreichend (!l.schuldspruch && l.nurAufAntragDesPrivatbeteiligten))
+  | .angeklagter => angeklagterTraegt l
+  | .bund => bundTraegt l
+  | .privatanklaeger => privatanklaegerTraegt l
+  | .privatbeteiligter => privatbeteiligterTraegt l
   | .staatsanwaltschaft => .ausgeschlossen
-  | .anzeiger => vonWertungHinreichend l.anzeigeWissentlichFalsch
+  | .anzeiger => anzeigerTraegt l
 
-/-- Rechtsprechung (RS0099057) zu § 389 Abs 2 und § 390: Wurde ein Privatanklageverfahren teils mit Schuldspruch, teils mit Freispruch erledigt, trifft die Kostenersatzpflicht jede der Parteien nur insoweit, als sie unterlegen ist: der Angeklagte für die auf den Schuldspruch, der Privatankläger für die auf den Freispruch entfallenden Kosten. Das Modell nennt je Teil den Träger.
+/-- Rechtsprechung (RS0099057) zu § 389 Abs 2 und § 390: Wurde ein Privatanklageverfahren teils mit Schuldspruch, teils mit Freispruch erledigt, trifft die Kostenersatzpflicht jede der Parteien nur insoweit, als sie unterlegen ist: der Angeklagte für die auf den Schuldspruch, der Privatankläger für die auf den Freispruch entfallenden Kosten. Das Modell nennt je Teil den Träger (Eingabe: die Kosten entfallen auf den Schuldspruch, sonst auf den Freispruch).
     * Rechtsprechung zu § 389. -/
-def kostentragungBeiTeilfreispruchPrivatanklage (teil : Bool) : Person :=
-  if teil then .angeklagter else .privatanklaeger
+def kostentragungBeiTeilfreispruchPrivatanklage (entfaelltAufDenSchuldspruch : Bool) : Person :=
+  if entfaelltAufDenSchuldspruch then .angeklagter else .privatanklaeger
 
 /-! ## § 389 Abs 2 und 3 Satz 1: Umfang -/
 
@@ -239,11 +264,11 @@ def haftungMehrererAngeklagter : Kostenposten → Haftung
 def beschraenkungDerHaftung (k : Kostenposten) (besondereGruende : Wertung) : Ausgang :=
   if k = .andere then vonWertungHinreichend besondereGruende else .nichtGeregelt
 
-/-- § 390 Abs 2 Satz 1 und 2: Haben mehrere Privatankläger oder Privatbeteiligte wegen derselben Handlung erfolglos Bestrafung derselben Personen begehrt, haften sie zur ungeteilten Hand; haben sie erfolglos die Bestrafung verschiedener Personen oder derselben Personen wegen verschiedener Handlungen begehrt, haftet jeder für die besonderen Kosten seines Antrags und für den Pauschalkostenbeitrag, der zu entrichten gewesen wäre, wenn seine Anklage den einzigen Gegenstand gebildet hätte (einzeln, dazu die Anteile an den gemeinsamen Kosten nach dem Maß der Beteiligung).
+/-- § 390 Abs 2 Satz 1 und 2: Haben mehrere Privatankläger oder Privatbeteiligte wegen derselben Handlung erfolglos Bestrafung derselben Personen begehrt, haften sie zur ungeteilten Hand; haben sie erfolglos die Bestrafung verschiedener Personen oder derselben Personen wegen verschiedener Handlungen begehrt, haftet jeder für die besonderen Kosten seines Antrags und für den Pauschalkostenbeitrag, der zu entrichten gewesen wäre, wenn seine Anklage den einzigen Gegenstand gebildet hätte (einzeln, dazu die Anteile an den gemeinsamen Kosten nach dem Maß der Beteiligung). Beide Sätze setzen voraus, dass sie erfolglos begehrt haben (`erfolglos`) und dass es mehrere sind (`anzahl` mindestens zwei); sonst regelt Abs 2 die Haftung nicht (`none`).
     * @key p390/abs2/satz1
     * @key p390/abs2/satz2 -/
-def haftungMehrererAnklaeger (dieselbeHandlungDieselbenPersonen : Bool) (anzahl : Nat) : Haftung :=
-  if dieselbeHandlungDieselbenPersonen && 2 ≤ anzahl then .ungeteilteHand else .einzeln
+def haftungMehrererAnklaeger (erfolglos dieselbeHandlungDieselbenPersonen : Bool) (anzahl : Nat) : Option Haftung :=
+  if erfolglos && 2 ≤ anzahl then some (if dieselbeHandlungDieselbenPersonen then .ungeteilteHand else .einzeln) else none
 
 /-! ## § 390a: Kosten des Rechtsmittelverfahrens und des Wiederaufnahmeverfahrens -/
 
@@ -294,30 +319,44 @@ def nachholungDesKostenausspruchs (ausspruchFehltImUrteilDerErstenInstanz rechts
 inductive Antragsart where
   /-- Das Begehren um Wiederaufnahme des Verfahrens (Abs 2). -/
   | wiederaufnahme
-  /-- Der Antrag auf Wiedereinsetzung in den vorigen Stand (RS0101552). -/
-  | wiedereinsetzung
   /-- Die Nichtigkeitsbeschwerde zur Wahrung des Gesetzes (RS0110754). -/
   | nichtigkeitsbeschwerdeZurWahrungDesGesetzes
   deriving DecidableEq, Repr
 
-/-- § 390a Abs 2 mit RS0101552, RS0110754 und RL0000208: Für die durch ein erfolgloses Begehren um Wiederaufnahme des Verfahrens verursachten Kosten haftet der Antragsteller (hinreichend). Nach einem erfolglosen Wiedereinsetzungsantrag gibt es keine Kostenersatzpflicht, ebenso nicht im Verfahren auf Grund einer Nichtigkeitsbeschwerde zur Wahrung des Gesetzes (es ist kein Rechtsmittelverfahren; je `ausgeschlossen`). Im Wiederaufnahmeverfahren zu einem Beschluss über die bedingte Entlassung (§ 46 Abs 1 StGB) ist Abs 2 nicht anzuwenden (`ausgeschlossen`), weil dort kein grundsätzlicher Kostenersatz vorgesehen ist.
+/-- § 390a Abs 2 mit RS0110754 und RL0000208: Für die durch ein erfolgloses Begehren um Wiederaufnahme des Verfahrens verursachten Kosten haftet der Antragsteller (hinreichend). Im Verfahren auf Grund einer Nichtigkeitsbeschwerde zur Wahrung des Gesetzes gibt es keine Kostenersatzpflicht (es ist kein Rechtsmittelverfahren; `ausgeschlossen`). Zum erfolglosen Wiedereinsetzungsantrag sagt das Modell nichts (RS0101552 ist nur ein Stichwort, siehe Kopf). Im Wiederaufnahmeverfahren zu einem Beschluss über die bedingte Entlassung (§ 46 Abs 1 StGB) ist Abs 2 nicht anzuwenden (`ausgeschlossen`), weil dort kein grundsätzlicher Kostenersatz vorgesehen ist.
     * @key p390a/abs2 -/
 def kostenersatzNachErfolglosemAntrag (a : Antragsart) (erfolglos betrifftBeschlussUeberBedingteEntlassung : Bool) : Ausgang :=
   match a with
   | .wiederaufnahme => if betrifftBeschlussUeberBedingteEntlassung then .ausgeschlossen else hinreichend erfolglos
-  | .wiedereinsetzung | .nichtigkeitsbeschwerdeZurWahrungDesGesetzes => .ausgeschlossen
+  | .nichtigkeitsbeschwerdeZurWahrungDesGesetzes => .ausgeschlossen
 
 /-! ## § 391: Eintreibung und Uneinbringlichkeit -/
 
-/-- § 391 Abs 1 Satz 1: Die Kosten sind vom Ersatzpflichtigen nur insoweit einzutreiben, als dadurch weder der zu einer einfachen Lebensführung notwendige Unterhalt des Ersatzpflichtigen und seiner Familie, für deren Unterhalt er zu sorgen hat, noch die Erfüllung der aus der strafbaren Handlung entspringenden Pflicht zur Schadensgutmachung gefährdet wird (notwendige Bedingung: ist einer der beiden gefährdet, `ausgeschlossen`; sind beide nicht gefährdet, ist damit nicht gesagt, dass eingetrieben wird, `nichtGeregelt`).
-    * @key p391/abs1/satz1 -/
-def einzutreiben (unterhaltGefaehrdet schadensgutmachungGefaehrdet : Wertung) : Ausgang :=
-  vonWertungNotwendig (Wertung.nicht (Wertung.oder unterhaltGefaehrdet schadensgutmachungGefaehrdet))
+/-- Die Teilbeträge der Kosten (Cent), deren Eintreibung den notwendigen Unterhalt des Ersatzpflichtigen und seiner Familie (`unterhalt`) oder die Erfüllung der Pflicht zur Schadensgutmachung (`schadensgutmachung`) gefährden würde (§ 391 Abs 1 Satz 1). Das Gericht bemisst sie; sie sind Eingaben (kein Betrag: `0`, die Gefährdung betrifft den ganzen Betrag: die Kosten).
+    Annahme: Die beiden Teile überschneiden sich (dasselbe Vermögen deckt beide Pflichten nur einmal), der nicht einzutreibende Teil ist der größere. -/
+structure Gefaehrdung391 where
+  /-- Der Teil, dessen Eintreibung den zu einer einfachen Lebensführung notwendigen Unterhalt gefährden würde. -/
+  unterhalt : Nat
+  /-- Der Teil, dessen Eintreibung die Erfüllung der Pflicht zur Schadensgutmachung gefährden würde. -/
+  schadensgutmachung : Nat
+  deriving DecidableEq, Repr
 
-/-- § 391 Abs 2 Satz 1: Ist nach den im Verfahren hervorgekommenen Umständen mit Grund anzunehmen, dass die Kosten wegen Mittellosigkeit auch nicht zum Teil hereingebracht werden können, hat das Gericht, soweit tunlich, gleich bei Schöpfung des Erkenntnisses die Kosten für uneinbringlich zu erklären (hinreichend; ist die Erklärung nicht tunlich, entfällt die Entscheidung über die Einbringlichkeit, `nichtGeregelt`).
+/-- § 391 Abs 1 Satz 1: Der Teil der Kosten, der wegen der Gefährdung nicht einzutreiben ist: der größere der beiden Teilbeträge (Annahme: sie überschneiden sich). -/
+def nichtEinzutreibenderTeil (g : Gefaehrdung391) : Nat := max g.unterhalt g.schadensgutmachung
+
+/-- § 391 Abs 1 Satz 1: Die Kosten sind vom Ersatzpflichtigen nur insoweit einzutreiben, als dadurch weder der zu einer einfachen Lebensführung notwendige Unterhalt des Ersatzpflichtigen und seiner Familie, für deren Unterhalt er zu sorgen hat, noch die Erfüllung der aus der strafbaren Handlung entspringenden Pflicht zur Schadensgutmachung gefährdet wird: Der Höchstbetrag, der eingetrieben werden darf (Cent), sind die Kosten abzüglich des nicht einzutreibenden Teils (nie unter null). „nur insoweit“ ist Obergrenze: Ob der Höchstbetrag auch einzutreiben ist, sagt die Bestimmung nicht.
+    * @key p391/abs1/satz1 -/
+def hoechstbetragEinzutreiben (kosten : Nat) (g : Gefaehrdung391) : Nat := kosten - nichtEinzutreibenderTeil g
+
+/-- § 391 Abs 1 Satz 1: Soll ein Betrag (Cent) eingetrieben werden, der über dem Höchstbetrag liegt, ist die Eintreibung insoweit `ausgeschlossen` (für den ganzen Betrag, der Höchstbetrag ist das Maß der Zulässigkeit); bis zum Höchstbetrag sagt der Satz nicht, dass eingetrieben wird (`nichtGeregelt`, notwendige Bedingung, nicht hinreichende).
+    * @key p391/abs1/satz1 -/
+def einzutreiben (kosten betrag : Nat) (g : Gefaehrdung391) : Ausgang :=
+  if hoechstbetragEinzutreiben kosten g < betrag then .ausgeschlossen else .nichtGeregelt
+
+/-- § 391 Abs 2 Satz 1: Ist nach den im Verfahren hervorgekommenen Umständen mit Grund anzunehmen, dass die Kosten wegen Mittellosigkeit auch nicht zum Teil hereingebracht werden können, hat das Gericht, soweit tunlich, gleich bei Schöpfung des Erkenntnisses die Kosten für uneinbringlich zu erklären (hinreichend; ist die Erklärung nicht tunlich, entfällt die Entscheidung über die Einbringlichkeit, `nichtGeregelt`). Das Modul ruft dafür `StPO.AntragFortfuehrung.uneinbringlichZuErklaeren` auf, die Regel für den Pauschalkostenbeitrag beim Fortführungsantrag, der nach § 196 Abs 2 Satz 5 auf § 391 verweist; es führt sie nicht ein zweites Mal.
     * @key p391/abs2/satz1 -/
 def kostenUneinbringlich (mittellosigkeitAnzunehmen : Wertung) (tunlichBeiSchoepfungDesErkenntnisses : Bool) : Ausgang :=
-  vonWertungHinreichend (Wertung.und mittellosigkeitAnzunehmen (Wertung.ofBool tunlichBeiSchoepfungDesErkenntnisses))
+  AustrianLawLean.StPO.AntragFortfuehrung.uneinbringlichZuErklaeren mittellosigkeitAnzunehmen tunlichBeiSchoepfungDesErkenntnisses
 
 /-- § 391 Abs 2 Satz 2: Der Beschluss, womit die Kosten für uneinbringlich erklärt werden, kann jederzeit aufgehoben werden (ist ein solcher Beschluss ergangen, `besteht` die Befugnis; sonst gibt es nichts aufzuheben).
     * @key p391/abs2/satz2 -/
@@ -340,19 +379,23 @@ inductive Uneinbringlichkeitsentscheidung where
   | unterlassung
   deriving DecidableEq, Repr
 
-/-- Die Lesart zur amtswegigen Ablehnung: die des Oberlandesgerichts Wien (RW0000209: ausgeschlossen) oder die des Oberlandesgerichts Innsbruck (RI0000076: § 391 hindert die Beschwerde nicht). -/
+/-- Die Lesart zur amtswegigen Ablehnung: die des Oberlandesgerichts Wien (RW0000209: ausgeschlossen), die des Oberlandesgerichts Innsbruck (RI0000076: § 391 hindert die Beschwerde nicht) oder noch nicht entschieden (`offen`: die beiden Lesarten gehen auseinander, der Oberste Gerichtshof ist nicht abgefragt). -/
 inductive Lesart where
   | olgWien
   | olgInnsbruck
+  | offen
   deriving DecidableEq, Repr
 
-/-- § 391 Abs 3 Satz 1 mit RS0112226, RS0130103, RW0000209, RI0000076: Gegen die Ablehnung eines Antrags, die Kosten für uneinbringlich zu erklären, ist kein Rechtsmittel zulässig (`ausgeschlossen`). Der Ausschluss gilt nicht für die Aufhebung eines Beschlusses, womit die Kosten für uneinbringlich erklärt wurden (`nichtGeregelt`, die Zulässigkeit regelt § 392). Die Unterlassung einer Erklärung kann nicht mit Beschwerde geltend gemacht werden (`ausgeschlossen`), weil dann keine Entscheidung ergeht. Zur amtswegigen Ablehnung gehen die Oberlandesgerichte auseinander (Spannung).
+/-- § 391 Abs 3 Satz 1 mit RS0112226, RS0130103, RW0000209, RI0000076: Gegen die Ablehnung eines Antrags, die Kosten für uneinbringlich zu erklären, ist kein Rechtsmittel zulässig (`ausgeschlossen`). Der Ausschluss gilt nicht für die Aufhebung eines Beschlusses, womit die Kosten für uneinbringlich erklärt wurden (`nichtGeregelt`, die Zulässigkeit regelt § 392). Die Unterlassung einer Erklärung kann nicht mit Beschwerde geltend gemacht werden (`ausgeschlossen`), weil dann keine Entscheidung ergeht. Zur amtswegigen Ablehnung gehen die Oberlandesgerichte auseinander (Spannung): Je nach Lesart `ausgeschlossen` (Wien) oder `nichtGeregelt` (Innsbruck), bei offener Lesart `offen`; für alle anderen Entscheidungen hängt das Ergebnis nicht von der Lesart ab.
     * @key p391/abs3/satz1 -/
 def beschwerdeGegenUneinbringlichkeitsentscheidung (e : Uneinbringlichkeitsentscheidung) (l : Lesart) : Ausgang :=
   match e with
   | .ablehnungAufAntrag | .unterlassung => .ausgeschlossen
   | .aufhebung => .nichtGeregelt
-  | .ablehnungAmtswegig => if l = .olgWien then .ausgeschlossen else .nichtGeregelt
+  | .ablehnungAmtswegig => match l with
+    | .olgWien => .ausgeschlossen
+    | .olgInnsbruck => .nichtGeregelt
+    | .offen => .offen
 
 /-! ## Sätze -/
 
@@ -361,20 +404,20 @@ theorem staatsanwaltschaft_nie_kostenpflichtig (l : Lage) : kostentragung .staat
 
 /-- Der Angeklagte ist bei Schuldspruch zu verpflichten, für jede Lage (§ 389 Abs 1). -/
 theorem angeklagter_bei_schuldspruch (l : Lage) (h : l.schuldspruch = true) : kostentragung .angeklagter l = .besteht := by
-  simp [kostentragung, hinreichend, h]
+  simp [kostentragung, angeklagterTraegt, hinreichend, h]
 
 /-- Bei Schuldspruch regelt § 390 Abs 1 Satz 1 für den Bund nichts, für jede Lage. -/
 theorem bund_bei_schuldspruch_nichtGeregelt (l : Lage) (h : l.schuldspruch = true) : kostentragung .bund l = .nichtGeregelt := by
-  simp [kostentragung, h]
+  simp [kostentragung, bundTraegt, h]
 
 /-- Bei einer Beendigung nach dem 11. Hauptstück trifft den Privatbeteiligten kein Kostenersatz, für jede Lage (§ 390 Abs 1 Satz 3). -/
 theorem privatbeteiligter_nie_bei_diversion (l : Lage) (h : l.beendetNachDemElftenHauptstueck = true) : kostentragung .privatbeteiligter l = .ausgeschlossen := by
-  simp [kostentragung, h, geltendmachungMoeglich]
+  simp [kostentragung, privatbeteiligterTraegt, h, geltendmachungMoeglich]
 
 /-- Bei einem Ehrdelikt im Wege der Telekommunikation trifft den Privatankläger kein Kostenersatz, wenn er den Vorwurf nicht wissentlich falsch erhoben hat (§ 390 Abs 1a), für jede Lage. -/
 theorem privatanklaeger_ehrdelikt_ohne_wissentlichkeit (l : Lage) (h1 : l.ehrdeliktImWegeDerTelekommunikation = true) (h2 : l.vorwurfWissentlichFalsch = .nein) :
     kostentragung .privatanklaeger l = .ausgeschlossen := by
-  simp [kostentragung, h1, h2, vonWertungNotwendig, geltendmachungMoeglich]
+  simp [kostentragung, privatanklaegerTraegt, h1, h2, vonWertungNotwendig, geltendmachungMoeglich]
 
 /-- Die ersatzfähigen Kosten bei Teilfreispruch übersteigen weder die Gesamtkosten noch die auf den Schuldspruch entfallenden Kosten (§ 389 Abs 2), für alle Beträge. -/
 theorem teilfreispruch_nie_ueber_beiden (g a : Nat) : ersatzfaehigeKosten g a true ≤ g ∧ ersatzfaehigeKosten g a true ≤ a := by
@@ -395,11 +438,14 @@ theorem erben_haften_nie (rk : Bool) (h : rk = true) : uebergangAufErben rk = .a
 theorem einzelhaftung_der_eigenen_kosten (k : Kostenposten) : haftungMehrererAngeklagter k = .ungeteilteHand ↔ k = .andere := by
   cases k <;> simp [haftungMehrererAngeklagter]
 
-/-- Die Haftung zur ungeteilten Hand setzt dieselbe Handlung, dieselben Personen und mindestens zwei Ankläger voraus (§ 390 Abs 2), für jede Anzahl. -/
-theorem ungeteilte_hand_setzt_gleichen_gegenstand_voraus (d : Bool) (n : Nat) (h : haftungMehrererAnklaeger d n = .ungeteilteHand) : d = true ∧ 2 ≤ n := by
+/-- Die Haftung zur ungeteilten Hand setzt Erfolglosigkeit, dieselbe Handlung, dieselben Personen und mindestens zwei Ankläger voraus (§ 390 Abs 2), für jede Anzahl. -/
+theorem ungeteilte_hand_setzt_gleichen_gegenstand_voraus (e d : Bool) (n : Nat) (h : haftungMehrererAnklaeger e d n = some .ungeteilteHand) :
+    e = true ∧ d = true ∧ 2 ≤ n := by
   unfold haftungMehrererAnklaeger at h
   split at h
-  · rename_i hc; simp at hc; exact hc
+  · rename_i hc
+    simp at hc
+    cases d <;> simp_all
   · cases h
 
 /-- Kosten eines ganz erfolglos gebliebenen Rechtsmittels des Gegners trägt der Verpflichtete nie, für jeden Grund und jede Eingabe (§ 390a Abs 1 Satz 1, RS0108345). -/
@@ -417,30 +463,52 @@ theorem erfolgloses_rechtsmittel_des_gegners_traegt_der_werber (w : Rechtsmittel
     rechtsmittelkostenDesVerpflichteten .besteht w true false = .ausgeschlossen ∧ kostenDesGanzErfolglosenRechtsmittels w true = .besteht := by
   rcases h with rfl | rfl <;> decide
 
-/-- Brücke zu `StPO.AntragFortfuehrung`: Für den Maßstab der Eintreibung des Pauschalkostenbeitrags beim Fortführungsantrag (§ 196 Abs 2 Satz 5 mit § 391 Abs 1) gilt derselbe Maßstab wie hier, wenn die Schadensgutmachung nicht gefährdet ist: für jede Wertung des Unterhalts.
-    -/
-theorem bruecke_einzutreiben_antragfortfuehrung (u : Wertung) :
-    einzutreiben u .nein = AustrianLawLean.StPO.AntragFortfuehrung.einzutreiben u := by
-  cases u <;> rfl
-
-/-- Brücke zu `StPO.AntragFortfuehrung`: Die Uneinbringlichkeitserklärung (§ 391 Abs 2 Satz 1) stimmt mit der des Fortführungsantrags überein, für alle Eingaben. -/
-theorem bruecke_uneinbringlich_antragfortfuehrung (m : Wertung) (t : Bool) :
-    kostenUneinbringlich m t = AustrianLawLean.StPO.AntragFortfuehrung.uneinbringlichZuErklaeren m t := rfl
-
-/-- Brücke zu `StPO.AntragFortfuehrung`: Die Haftung mehrerer Privatankläger bei derselben Handlung und denselben Personen stimmt mit der Haftung mehrerer Opfer beim Fortführungsantrag (§ 196 Abs 2 Satz 3) überein, für jede Anzahl. Haben sie Verschiedenes begehrt, haftet jeder einzeln, auch bei hoher Zahl.
-    -/
-theorem bruecke_haftung_antragfortfuehrung (n : Nat) :
-    haftungMehrererAnklaeger true n = AustrianLawLean.StPO.AntragFortfuehrung.haftungDerOpfer n ∧ haftungMehrererAnklaeger false n = .einzeln := by
-  unfold haftungMehrererAnklaeger AustrianLawLean.StPO.AntragFortfuehrung.haftungDerOpfer
+/-- Brücke zu `StPO.AntragFortfuehrung`: Für den Maßstab der Eintreibung des Pauschalkostenbeitrags beim Fortführungsantrag (§ 196 Abs 2 Satz 5 mit § 391 Abs 1) gilt derselbe Maßstab wie hier, wenn die Schadensgutmachung nicht gefährdet ist: für alle Kosten, Beträge und jeden gefährdeten Teil des Unterhalts (beide Seiten rechnen unabhängig: dort ein Teilbetrag, hier das Maximum zweier). -/
+theorem bruecke_einzutreiben_antragfortfuehrung (k b u : Nat) :
+    einzutreiben k b ⟨u, 0⟩ = AustrianLawLean.StPO.AntragFortfuehrung.einzutreiben k b u := by
+  unfold einzutreiben hoechstbetragEinzutreiben nichtEinzutreibenderTeil AustrianLawLean.StPO.AntragFortfuehrung.einzutreiben
   simp
 
-/-- Brücke zu `StPO.Diversion`: Der Höchstbetrag des Geldbetrags nach § 200 Abs 2 (180 Tagessätze zuzüglich der im Fall einer Verurteilung zu ersetzenden Kosten) wird bei Teilfreispruch nie größer als bei den Gesamtkosten, wenn man als Kosten die nach § 389 Abs 2 ersatzfähigen ansetzt, für jeden Tagessatz und alle Beträge.
-    -/
-theorem bruecke_diversion_hoechstbetrag (t g a : Nat) (b : Bool) :
-    AustrianLawLean.StPO.Diversion.geldbetragHoechstCent t (ersatzfaehigeKosten g a b) ≤ AustrianLawLean.StPO.Diversion.geldbetragHoechstCent t g := by
-  unfold AustrianLawLean.StPO.Diversion.geldbetragHoechstCent
-  have := ersatzfaehige_nie_ueber_gesamt g a b
+/-- Die Eintreibung eines Betrags über den Kosten ist stets ausgeschlossen (§ 391 Abs 1 Satz 1, auch ohne jede Gefährdung), für alle Kosten und jeden gefährdeten Teil. -/
+theorem nie_mehr_einzutreiben_als_kosten (k b : Nat) (g : Gefaehrdung391) (h : k < b) : einzutreiben k b g = .ausgeschlossen := by
+  unfold einzutreiben hoechstbetragEinzutreiben
+  have : k - nichtEinzutreibenderTeil g ≤ k := Nat.sub_le _ _
+  simp; omega
+
+/-- Ist die Eintreibung des ganzen Betrags nicht ausgeschlossen, bleibt der nicht gefährdete Teil: Der Höchstbetrag zusammen mit dem nicht einzutreibenden Teil übersteigt die Kosten nie, und ein gefährdeter Teil ab der Höhe der Kosten lässt nichts mehr zu (Teilbetrag, nicht „alles oder nichts“: ein kleinerer gefährdeter Teil lässt den Rest zu). -/
+theorem teilbetrag_nicht_alles_oder_nichts (k : Nat) (g : Gefaehrdung391) :
+    hoechstbetragEinzutreiben k g + nichtEinzutreibenderTeil g ≥ k ∧ (k ≤ nichtEinzutreibenderTeil g → hoechstbetragEinzutreiben k g = 0) := by
+  unfold hoechstbetragEinzutreiben
   omega
+
+/-- Brücke zu `StPO.AntragFortfuehrung`: Die Uneinbringlichkeit nach § 391 Abs 2 Satz 1 ist nur dann `besteht`, wenn die Mittellosigkeit anzunehmen ist und die Erklärung tunlich ist (für alle Eingaben); sie ruft die Erklärung des Fortführungsantrags auf und führt sie nicht ein zweites Mal. -/
+theorem uneinbringlich_nur_bei_mittellosigkeit_und_tunlichkeit (m : Wertung) (t : Bool) (h : kostenUneinbringlich m t = .besteht) :
+    m = .ja ∧ t = true := by
+  cases m <;> cases t <;> simp_all [kostenUneinbringlich, AustrianLawLean.StPO.AntragFortfuehrung.uneinbringlichZuErklaeren, vonWertungHinreichend, Wertung.und, Wertung.ofBool]
+
+/-- Brücke zu `StPO.AntragFortfuehrung`: Die Haftung mehrerer Privatankläger bei erfolgloser Begehren wegen derselben Handlung und derselben Personen stimmt mit der Haftung mehrerer Opfer beim Fortführungsantrag (§ 196 Abs 2 Satz 3) überein, für jede Anzahl ab zwei. Haben sie Verschiedenes begehrt, haftet jeder einzeln, auch bei hoher Zahl. -/
+theorem bruecke_haftung_antragfortfuehrung (n : Nat) (h : 2 ≤ n) :
+    haftungMehrererAnklaeger true true n = some (AustrianLawLean.StPO.AntragFortfuehrung.haftungDerOpfer n) ∧ haftungMehrererAnklaeger true false n = some .einzeln := by
+  unfold haftungMehrererAnklaeger AustrianLawLean.StPO.AntragFortfuehrung.haftungDerOpfer
+  simp [h]
+
+/-- Der Bund trägt die Kosten nie zugleich mit einer der anderen Personen, die als Träger nach den Sätzen 2 bis 4 des § 390 Abs 1 und Abs 4 in Betracht kommen (die Ausnahmen wirken im Zweig des Bundes): Wo für den Bund `besteht` gilt, gilt es für den Angeklagten, den Privatankläger, den Privatbeteiligten und den Anzeiger nicht, für jede Lage und jede Eingabe der Wertungen. -/
+theorem bund_nie_zugleich_mit_anderen (l : Lage) (h : kostentragung .bund l = .besteht) :
+    kostentragung .angeklagter l ≠ .besteht ∧ kostentragung .privatanklaeger l ≠ .besteht ∧
+    kostentragung .privatbeteiligter l ≠ .besteht ∧ kostentragung .anzeiger l ≠ .besteht := by
+  obtain ⟨a, b, c, d, e, f, g, w⟩ := l
+  cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> cases f <;> cases g <;> cases w <;> revert h <;> decide
+
+/-- Beispiel zum Begehren: Dieselbe Lage (Beendigung ohne Schuldspruch auf Begehren des Privatanklägers, keine Ausnahme sonst) gibt für den Privatankläger `besteht` und für den Bund `nichtGeregelt`, nicht zugleich `besteht`; ohne Begehren und Antrag gibt sie für den Bund `besteht`, für den Privatankläger `nichtGeregelt`. -/
+theorem begehren_und_antrag_wirken_im_bund_zweig :
+    kostentragung .privatanklaeger { schuldspruch := false, aufBegehrenDesPrivatanklaegers := true, nurAufAntragDesPrivatbeteiligten := false, beendetNachDemElftenHauptstueck := false, ehrdeliktImWegeDerTelekommunikation := false, ausnahmeVonDerRegel := .nein, anzeigeWissentlichFalsch := .nein } = .besteht ∧
+    kostentragung .bund { schuldspruch := false, aufBegehrenDesPrivatanklaegers := true, nurAufAntragDesPrivatbeteiligten := false, beendetNachDemElftenHauptstueck := false, ehrdeliktImWegeDerTelekommunikation := false, ausnahmeVonDerRegel := .nein, anzeigeWissentlichFalsch := .nein } = .nichtGeregelt ∧
+    kostentragung .bund { schuldspruch := false, aufBegehrenDesPrivatanklaegers := false, nurAufAntragDesPrivatbeteiligten := true, beendetNachDemElftenHauptstueck := false, ehrdeliktImWegeDerTelekommunikation := false, ausnahmeVonDerRegel := .nein, anzeigeWissentlichFalsch := .nein } = .nichtGeregelt ∧
+    kostentragung .bund { schuldspruch := false, aufBegehrenDesPrivatanklaegers := false, nurAufAntragDesPrivatbeteiligten := false, beendetNachDemElftenHauptstueck := false, ehrdeliktImWegeDerTelekommunikation := false, ausnahmeVonDerRegel := .nein, anzeigeWissentlichFalsch := .ja } = .nichtGeregelt ∧
+    kostentragung .bund { schuldspruch := false, aufBegehrenDesPrivatanklaegers := true, nurAufAntragDesPrivatbeteiligten := false, beendetNachDemElftenHauptstueck := false, ehrdeliktImWegeDerTelekommunikation := true, ausnahmeVonDerRegel := .nein, vorwurfWissentlichFalsch := .nein, anzeigeWissentlichFalsch := .nein } = .besteht ∧
+    kostentragung .bund { schuldspruch := false, aufBegehrenDesPrivatanklaegers := false, nurAufAntragDesPrivatbeteiligten := true, beendetNachDemElftenHauptstueck := true, ehrdeliktImWegeDerTelekommunikation := false, ausnahmeVonDerRegel := .nein, anzeigeWissentlichFalsch := .nein } = .besteht ∧
+    kostentragung .bund { schuldspruch := false, aufBegehrenDesPrivatanklaegers := true, nurAufAntragDesPrivatbeteiligten := false, beendetNachDemElftenHauptstueck := false, ehrdeliktImWegeDerTelekommunikation := true, anzeigeWissentlichFalsch := .nein } = .offen := by
+  decide
 
 /-! ## Beispiele -/
 
@@ -448,8 +516,8 @@ theorem bruecke_diversion_hoechstbetrag (t g a : Nat) (b : Bool) :
 theorem kostentragung_beispiele :
     kostentragung .angeklagter { schuldspruch := true, aufBegehrenDesPrivatanklaegers := false, nurAufAntragDesPrivatbeteiligten := false, beendetNachDemElftenHauptstueck := false, ehrdeliktImWegeDerTelekommunikation := false } = .besteht ∧
     kostentragung .angeklagter { schuldspruch := false, aufBegehrenDesPrivatanklaegers := false, nurAufAntragDesPrivatbeteiligten := false, beendetNachDemElftenHauptstueck := false, ehrdeliktImWegeDerTelekommunikation := false } = .nichtGeregelt ∧
-    kostentragung .bund { schuldspruch := false, aufBegehrenDesPrivatanklaegers := false, nurAufAntragDesPrivatbeteiligten := false, beendetNachDemElftenHauptstueck := false, ehrdeliktImWegeDerTelekommunikation := false, ausnahmeVonDerRegel := .nein } = .besteht ∧
-    kostentragung .bund { schuldspruch := false, aufBegehrenDesPrivatanklaegers := false, nurAufAntragDesPrivatbeteiligten := false, beendetNachDemElftenHauptstueck := false, ehrdeliktImWegeDerTelekommunikation := false, ausnahmeVonDerRegel := .ja } = .nichtGeregelt ∧
+    kostentragung .bund { schuldspruch := false, aufBegehrenDesPrivatanklaegers := false, nurAufAntragDesPrivatbeteiligten := false, beendetNachDemElftenHauptstueck := false, ehrdeliktImWegeDerTelekommunikation := false, ausnahmeVonDerRegel := .nein, anzeigeWissentlichFalsch := .nein } = .besteht ∧
+    kostentragung .bund { schuldspruch := false, aufBegehrenDesPrivatanklaegers := false, nurAufAntragDesPrivatbeteiligten := false, beendetNachDemElftenHauptstueck := false, ehrdeliktImWegeDerTelekommunikation := false, ausnahmeVonDerRegel := .ja, anzeigeWissentlichFalsch := .nein } = .nichtGeregelt ∧
     kostentragung .bund { schuldspruch := false, aufBegehrenDesPrivatanklaegers := false, nurAufAntragDesPrivatbeteiligten := false, beendetNachDemElftenHauptstueck := false, ehrdeliktImWegeDerTelekommunikation := false } = .offen ∧
     kostentragung .privatanklaeger { schuldspruch := false, aufBegehrenDesPrivatanklaegers := true, nurAufAntragDesPrivatbeteiligten := false, beendetNachDemElftenHauptstueck := false, ehrdeliktImWegeDerTelekommunikation := false } = .besteht ∧
     kostentragung .privatanklaeger { schuldspruch := false, aufBegehrenDesPrivatanklaegers := true, nurAufAntragDesPrivatbeteiligten := false, beendetNachDemElftenHauptstueck := false, ehrdeliktImWegeDerTelekommunikation := true, vorwurfWissentlichFalsch := .nein } = .ausgeschlossen ∧
@@ -476,16 +544,17 @@ theorem umfang_beispiele :
     nachholungDesKostenausspruchs true true = .ausgeschlossen ∧ nachholungDesKostenausspruchs true false = .nichtGeregelt ∧ nachholungDesKostenausspruchs false true = .nichtGeregelt := by
   decide
 
-/-- Beispiele zur Haftung: Eigener Pauschalbeitrag, Verteidigung, besonderes Ereignis und Verschulden einzeln, andere Kosten zur ungeteilten Hand; die Beschränkung nur bei den anderen Kosten und nur bei besonderen Gründen; mehrere Ankläger wegen derselben Handlung und derselben Personen zur ungeteilten Hand, sonst einzeln, ein einzelner Ankläger einzeln. -/
+/-- Beispiele zur Haftung: Eigener Pauschalbeitrag, Verteidigung, besonderes Ereignis und Verschulden einzeln, andere Kosten zur ungeteilten Hand; die Beschränkung nur bei den anderen Kosten und nur bei besonderen Gründen; mehrere Ankläger, die erfolglos wegen derselben Handlung und derselben Personen begehrt haben, zur ungeteilten Hand, bei Verschiedenem einzeln; ein einzelner Ankläger oder ein Begehren, das nicht erfolglos war, regelt Abs 2 nicht. -/
 theorem haftung_beispiele :
     haftungMehrererAngeklagter .eigenerPauschalbeitrag = .einzeln ∧ haftungMehrererAngeklagter .eigeneVerteidigung = .einzeln ∧
     haftungMehrererAngeklagter .besonderesEreignis = .einzeln ∧ haftungMehrererAngeklagter .besonderesVerschulden = .einzeln ∧ haftungMehrererAngeklagter .andere = .ungeteilteHand ∧
     beschraenkungDerHaftung .andere .ja = .besteht ∧ beschraenkungDerHaftung .andere .nein = .nichtGeregelt ∧ beschraenkungDerHaftung .andere .offen = .offen ∧
     beschraenkungDerHaftung .eigeneVerteidigung .ja = .nichtGeregelt ∧
-    haftungMehrererAnklaeger true 2 = .ungeteilteHand ∧ haftungMehrererAnklaeger true 1 = .einzeln ∧ haftungMehrererAnklaeger false 2 = .einzeln := by
+    haftungMehrererAnklaeger true true 2 = some .ungeteilteHand ∧ haftungMehrererAnklaeger true true 1 = none ∧ haftungMehrererAnklaeger true false 2 = some .einzeln ∧
+    haftungMehrererAnklaeger false true 2 = none ∧ haftungMehrererAnklaeger false false 3 = none := by
   decide
 
-/-- Beispiele zu den Rechtsmittelkosten: Ein ganz erfolgloses Rechtsmittel der Staatsanwaltschaft, des Privatanklägers oder des Privatbeteiligten belastet den Verpflichteten nie; ein erfolgreiches Rechtsmittel des Verpflichteten, ein Rechtsmittel des gesetzlichen Vertreters, auch ein erfolgloses, und ein nur teilweise erfolgreiches Rechtsmittel des Gegners belasten ihn bei bestehendem Grund; die Kosten einer amtswegigen Maßnahme nie; ohne Grund sagt der Satz nichts; Wiederaufnahme: der Antragsteller haftet bei Erfolglosigkeit, nicht beim Beschluss über die bedingte Entlassung; Wiedereinsetzung und Nichtigkeitsbeschwerde zur Wahrung des Gesetzes nie. -/
+/-- Beispiele zu den Rechtsmittelkosten: Ein ganz erfolgloses Rechtsmittel der Staatsanwaltschaft, des Privatanklägers oder des Privatbeteiligten belastet den Verpflichteten nie; ein erfolgreiches Rechtsmittel des Verpflichteten, ein Rechtsmittel des gesetzlichen Vertreters, auch ein erfolgloses, und ein nur teilweise erfolgreiches Rechtsmittel des Gegners belasten ihn bei bestehendem Grund; die Kosten einer amtswegigen Maßnahme nie; ohne Grund sagt der Satz nichts; Wiederaufnahme: der Antragsteller haftet bei Erfolglosigkeit, nicht beim Beschluss über die bedingte Entlassung; die Nichtigkeitsbeschwerde zur Wahrung des Gesetzes nie. -/
 theorem rechtsmittelkosten_beispiele :
     rechtsmittelkostenDesVerpflichteten .besteht .staatsanwaltschaft true false = .ausgeschlossen ∧ rechtsmittelkostenDesVerpflichteten .besteht .privatanklaeger true false = .ausgeschlossen ∧
     rechtsmittelkostenDesVerpflichteten .besteht .privatbeteiligter true false = .ausgeschlossen ∧
@@ -497,19 +566,30 @@ theorem rechtsmittelkosten_beispiele :
     kostenDesGanzErfolglosenRechtsmittels .staatsanwaltschaft true = .nichtGeregelt ∧ kostenDesGanzErfolglosenRechtsmittels .verpflichteter true = .nichtGeregelt ∧
     kostenersatzNachErfolglosemAntrag .wiederaufnahme true false = .besteht ∧ kostenersatzNachErfolglosemAntrag .wiederaufnahme false false = .nichtGeregelt ∧
     kostenersatzNachErfolglosemAntrag .wiederaufnahme true true = .ausgeschlossen ∧
-    kostenersatzNachErfolglosemAntrag .wiedereinsetzung true false = .ausgeschlossen ∧ kostenersatzNachErfolglosemAntrag .nichtigkeitsbeschwerdeZurWahrungDesGesetzes true false = .ausgeschlossen := by
+    kostenersatzNachErfolglosemAntrag .nichtigkeitsbeschwerdeZurWahrungDesGesetzes true false = .ausgeschlossen := by
   decide
 
-/-- Beispiele zur Eintreibung: Nur einzutreiben, soweit weder Unterhalt noch Schadensgutmachung gefährdet sind: Gefährdet einer, `ausgeschlossen`; keiner, `nichtGeregelt`; offen bleibt offen, aber eine feststehende Gefährdung schlägt offen. Die Uneinbringlichkeit bei Mittellosigkeit und Tunlichkeit; die Aufhebung nur bei ergangenem Beschluss; die Beschwerde nie gegen die Ablehnung eines Antrags oder die Unterlassung, bei der amtswegigen Ablehnung je nach Lesart. -/
+/-- Beispiele zur Eintreibung (Cent): Von Kosten von 100 000 Cent ist nur insoweit einzutreiben, als weder Unterhalt noch Schadensgutmachung gefährdet sind: Ist ein Teil gefährdet (der größere der beiden Teile zählt), sind höchstens die Kosten abzüglich dieses Teils einzutreiben, der übrige Betrag bleibt einzutreiben (nur der Mehrbetrag ist `ausgeschlossen`, beidseitig: der Höchstbetrag selbst nicht, ein Cent mehr schon); ohne Gefährdung bis zu den Kosten; ein gefährdeter Teil ab der Höhe der Kosten lässt nichts zu. Die Uneinbringlichkeit bei Mittellosigkeit und Tunlichkeit; die Aufhebung nur bei ergangenem Beschluss; die Beschwerde nie gegen die Ablehnung eines Antrags oder die Unterlassung, bei der amtswegigen Ablehnung je nach Lesart (offen bei offener Lesart). -/
 theorem eintreibung_beispiele :
-    einzutreiben .ja .nein = .ausgeschlossen ∧ einzutreiben .nein .ja = .ausgeschlossen ∧ einzutreiben .nein .nein = .nichtGeregelt ∧
-    einzutreiben .offen .nein = .offen ∧ einzutreiben .offen .ja = .ausgeschlossen ∧ einzutreiben .nein .offen = .offen ∧
+    hoechstbetragEinzutreiben 100000 ⟨30000, 0⟩ = 70000 ∧ hoechstbetragEinzutreiben 100000 ⟨30000, 50000⟩ = 50000 ∧ hoechstbetragEinzutreiben 100000 ⟨0, 0⟩ = 100000 ∧ hoechstbetragEinzutreiben 100000 ⟨100000, 0⟩ = 0 ∧
+    hoechstbetragEinzutreiben 100000 ⟨150000, 0⟩ = 0 ∧
+    einzutreiben 100000 70000 ⟨30000, 0⟩ = .nichtGeregelt ∧ einzutreiben 100000 70001 ⟨30000, 0⟩ = .ausgeschlossen ∧
+    einzutreiben 100000 50000 ⟨30000, 50000⟩ = .nichtGeregelt ∧ einzutreiben 100000 50001 ⟨0, 50000⟩ = .ausgeschlossen ∧
+    einzutreiben 100000 100000 ⟨0, 0⟩ = .nichtGeregelt ∧ einzutreiben 100000 100001 ⟨0, 0⟩ = .ausgeschlossen ∧ einzutreiben 100000 1 ⟨100000, 0⟩ = .ausgeschlossen ∧
     kostenUneinbringlich .ja true = .besteht ∧ kostenUneinbringlich .ja false = .nichtGeregelt ∧ kostenUneinbringlich .nein true = .nichtGeregelt ∧ kostenUneinbringlich .offen true = .offen ∧
     erklaerungAufhebbar true = .besteht ∧ erklaerungAufhebbar false = .nichtGeregelt ∧
     nachtraeglichErklaerbar .ja = .besteht ∧ nachtraeglichErklaerbar .nein = .nichtGeregelt ∧ nachtraeglichErklaerbar .offen = .offen ∧
     beschwerdeGegenUneinbringlichkeitsentscheidung .ablehnungAufAntrag .olgWien = .ausgeschlossen ∧ beschwerdeGegenUneinbringlichkeitsentscheidung .ablehnungAufAntrag .olgInnsbruck = .ausgeschlossen ∧
+    beschwerdeGegenUneinbringlichkeitsentscheidung .ablehnungAufAntrag .offen = .ausgeschlossen ∧
     beschwerdeGegenUneinbringlichkeitsentscheidung .unterlassung .olgInnsbruck = .ausgeschlossen ∧ beschwerdeGegenUneinbringlichkeitsentscheidung .aufhebung .olgWien = .nichtGeregelt ∧
-    beschwerdeGegenUneinbringlichkeitsentscheidung .ablehnungAmtswegig .olgWien = .ausgeschlossen ∧ beschwerdeGegenUneinbringlichkeitsentscheidung .ablehnungAmtswegig .olgInnsbruck = .nichtGeregelt := by
+    beschwerdeGegenUneinbringlichkeitsentscheidung .aufhebung .offen = .nichtGeregelt ∧
+    beschwerdeGegenUneinbringlichkeitsentscheidung .ablehnungAmtswegig .olgWien = .ausgeschlossen ∧ beschwerdeGegenUneinbringlichkeitsentscheidung .ablehnungAmtswegig .olgInnsbruck = .nichtGeregelt ∧
+    beschwerdeGegenUneinbringlichkeitsentscheidung .ablehnungAmtswegig .offen = .offen := by
   decide
+
+/-- Die Lesarten der Oberlandesgerichte gehen nur bei der amtswegigen Ablehnung auseinander (Wien `ausgeschlossen`, Innsbruck `nichtGeregelt`), bei offener Lesart ist das Ergebnis dort `offen`; bei jeder anderen Entscheidung hängt es nicht von der Lesart ab (für jede Entscheidung und jede Lesart). -/
+theorem lesarten_gehen_nur_bei_amtswegiger_ablehnung_auseinander (e : Uneinbringlichkeitsentscheidung) (l1 l2 : Lesart) (h : e ≠ .ablehnungAmtswegig) :
+    beschwerdeGegenUneinbringlichkeitsentscheidung e l1 = beschwerdeGegenUneinbringlichkeitsentscheidung e l2 := by
+  cases e <;> simp_all [beschwerdeGegenUneinbringlichkeitsentscheidung]
 
 end AustrianLawLean.StPO.Kostenersatzpflicht

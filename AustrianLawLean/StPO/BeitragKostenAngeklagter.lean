@@ -3,6 +3,7 @@ import AustrianLawLean.StPO.SachlicheZustaendigkeit
 import AustrianLawLean.StPO.VorbereitungHauptverhandlung
 import AustrianLawLean.StPO.Verfahrensstellen
 import AustrianLawLean.StPO.Fristberechnung84
+import AustrianLawLean.StPO.Nichtigkeitsgruende
 
 /-!
 # Beitrag zu den Kosten der Verteidigung im Hauptverfahren (§ 393a StPO)
@@ -41,8 +42,8 @@ Abgefragt am 21. Dezember 2026 (RIS, Justiz, mit Text, erste 10 Treffer). Treffe
 * **OLG Linz RL0000132** (`ECLI:AT:OLG0459:2013:RL0000132`, 9Bs59/13k; 2013-04-12; Norm StPO § 393a): »Der mit dem persönlichen Erscheinen des Angeklagten vor Gericht verbundene Aufwand ist vom strafprozessualen Kostenbegriff nicht umfasst und generell nicht ersatzfähig. Der Freigesprochene hat nach § 393a StPO keinen Anspruch gegen den Bund auf Ersatz seiner Fahrtkosten als bare Auslagen für die Anreise zur Hauptverhandlung.« Gerechnet in `barauslageErsatzfaehig` (Fahrtkosten des Angeklagten zur Hauptverhandlung nicht ersatzfähig).
 * **OLG Linz RL0000127** (`ECLI:AT:OLG0459:2012:RL0000127`, 8Bs107/12k; 2012-10-23; Norm StPO § 393a): »Kein Ersatz der mit der Einholung eines Privatgutachtens, welches sowohl bei der Befragung des (Gerichts‑)Sachverständigen dienlich war als auch in die Urteilsbegründung Eingang fand, verbundenen Kosten, wenn bei diesem eine Befundaufnahme im Vordergrund stand, welche, über entsprechenden Antrag, auch vom (Gerichts‑)Sachverständigen hätte durchgeführt werden können.« Gerechnet in `barauslageErsatzfaehig` (Privatgutachten, Befundaufnahme im Vordergrund).
 * **OLG Graz RG0000074** (`ECLI:AT:OLG0639:2011:RG0000074`, 8Bs480/11s; 2011-12-07; Norm StPO § 393a): »Der Ersatz der Kosten eines Privatgutachtens im Rahmen des Barauslagenersatzes nach § 393a StPO kommt dann nicht in Betracht, wenn der später Freigesprochene in der Hauptverhandlung keinen entsprechenden Beweisantrag auf Einholung eines gerichtlichen Sachverständigengutachtens gestellt hat« Gerechnet in `barauslageErsatzfaehig` (Privatgutachten nur bei Beweisantrag auf ein gerichtliches Gutachten).
-* **OGH RS0101435** (`ECLI:AT:OGH0002:1994:RS0101435`, 12Os16/94 (12Os17/94); 11Os126/98 (11Os127/98); 1998-11-03; zu § 393a): »Ein in einem ausgeschiedenen Verfahren ergangener Freispruch begründet einen Kostenersatzanspruch nach § 393 a Abs 1 StPO nur dann, wenn auch die übrige Anklage durch Freispruch erledigt ist.« Gerechnet in `anspruchBeiAusgeschiedenemVerfahren` (Freispruch im ausgeschiedenen Verfahren), mit Brücke zu `StPO.VorbereitungHauptverhandlung` (RS0111320: Einstellung nach § 227 Abs 1).
-* **OGH RS0111320** (`ECLI:AT:OGH0002:1998:RS0111320`, 11Os126/98 (11Os127/98); 1998-11-03; zu § 393a): »In einem nach § 57 StPO getrennt geführten Verfahren steht dem ehemaligen Beschuldigten nach Einstellung gemäß § 227 Abs 1 StPO (hier aus dem Grund des § 34 Abs 2 StPO) nur dann ein Anspruch auf Kostenersatz nach § 393a StPO zu, wenn das konnexe Verfahren nicht mit einem Schuldspruch geendet hat.« Gerechnet in `StPO.VorbereitungHauptverhandlung.kostenersatzNach393a`; hier nur als Brücke `bruecke_ausgeschiedenes_verfahren`.
+* **OGH RS0101435** (`ECLI:AT:OGH0002:1994:RS0101435`, 12Os16/94 (12Os17/94); 11Os126/98 (11Os127/98); 1998-11-03; zu § 393a): »Ein in einem ausgeschiedenen Verfahren ergangener Freispruch begründet einen Kostenersatzanspruch nach § 393 a Abs 1 StPO nur dann, wenn auch die übrige Anklage durch Freispruch erledigt ist.« Gerechnet in `anspruchBeiAusgeschiedenemVerfahren` (Freispruch im ausgeschiedenen Verfahren), über `anspruchImGetrenntenVerfahren` mit der Sperre des Freispruchs im ausgeschiedenen Verfahren (Satz `ausgeschiedenes_verfahren_freispruch`; Altersvermerk: von 1994, zur Fassung vor der Strafprozessreform).
+* **OGH RS0111320** (`ECLI:AT:OGH0002:1998:RS0111320`, 11Os126/98 (11Os127/98); 1998-11-03; zu § 393a): »In einem nach § 57 StPO getrennt geführten Verfahren steht dem ehemaligen Beschuldigten nach Einstellung gemäß § 227 Abs 1 StPO (hier aus dem Grund des § 34 Abs 2 StPO) nur dann ein Anspruch auf Kostenersatz nach § 393a StPO zu, wenn das konnexe Verfahren nicht mit einem Schuldspruch geendet hat.« Gerechnet in `StPO.VorbereitungHauptverhandlung.kostenersatzNach393a` und hier über `anspruchImGetrenntenVerfahren` (Einstellung nach § 227 ruft diese Funktion auf, Satz `bruecke_getrenntes_verfahren_227`; Altersvermerk: von 1998, zur Fassung vor der Strafprozessreform).
 * **OGH RS0133372** (`ECLI:AT:OGH0002:2020:RS0133372`, 14Os91/20v; 2020-11-11; zu § 393a): »Art 6 Abs 3 lit c MRK gewährt keinen Anspruch auf (vollen) Ersatz der von einem (rechtskräftig) Freigesprochenen aufgewendeten Verteidigerkosten.« Abgebildet im Satz `beitrag393a_nie_ueber_hoechstmass` (kein Anspruch auf vollen Ersatz: der Beitrag kennt nur Höchstbeträge).
 * **OGH RS0133374** (`ECLI:AT:OGH0002:2020:RS0133374`, 14Os91/20v; 2020-11-11; zu § 393a): »Nach Gesetzeslage (§ 393a StPO) und ständiger Rechtsprechung existiert kein durchsetzbarer Anspruch auf (vollen) Ersatz der von einem (rechtskräftig) Freigesprochenen aufgewendeten Verteidigerkosten. Der im Einklang mit dieser Rechtslage stehende Zuspruch eines geringeren als des begehrten Beitrags zu Verteidigerkosten stellt daher keinen Eingriff in eine Forderung (hier: einen Ersatzanspruch gegen den Bund), auf deren Bestehen der Antragsteller legitimerweise hätte vertrauen können, und damit auch keine Verletzung von Art 1 des 1. ZPMRK dar.« Abgebildet im Satz `beitrag393a_nie_ueber_hoechstmass` (derselbe Gedanke zu Art 1 des 1. ZPMRK).
 
@@ -62,7 +63,8 @@ Gelesen und nicht übernommen:
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **‚Nicht lediglich auf Grund einer Privatanklage‘ (Abs 1 Satz 1):** Der Text beschreibt, für wen der Anspruch gegen den Bund besteht; für einen Angeklagten, der lediglich auf Grund einer Privatanklage oder der Anklage eines Privatbeteiligten angeklagt ist, sagt § 393a nichts (`nichtGeregelt`, kein Ausschluss); das Modell schließt nicht aus.
+* **‚Nicht lediglich auf Grund einer Privatanklage‘ (Abs 1 Satz 1):** Der Text beschreibt, für wen der Anspruch gegen den Bund besteht; für einen Angeklagten, der lediglich auf Grund einer Privatanklage oder der Anklage eines Privatbeteiligten angeklagt ist, sagt § 393a nichts (nicht geregelt, kein Ausschluss); das Modell schließt nicht aus.
+* **‚Nötig gewesene‘ und ‚Beitrag zu den Kosten des Verteidigers‘ (Abs 1 Satz 2):** Der Beitrag zu den Kosten des Verteidigers entfällt „im Fall des § 61 Abs. 2“ (Verfahrenshilfeverteidiger); das Modell trägt das als eigene Aussage (`verteidigerbeitragUmfasst`), dieselbe wie bei `BeitragKostenVerteidigung.umfasst` (§ 196a Abs 1 Satz 2) (Satz `bruecke_verteidigerbeitrag_wie_196a`).
 * **‚Soweit‘ (Abs 3 Satz 1):** Der Ausschluss gilt nur insoweit; das Modell trägt nur, ob er überhaupt eingreift, nicht den Teilbetrag.
 * **‚Bei sonstigem Ausschluss‘ (Abs 4):** Ob § 84 Abs 1 Z 5 das Ende verschiebt, sagt der Text nicht; das Ergebnis führt beide Enden.
 * **‚Längere Dauer der Hauptverhandlung (§ 221 Abs 4)‘ (Abs 2 Schlussteil):** Der Verweis nennt keine Zahl der Tage; das Modell führt das Merkmal als Wertung (Eingabe).
@@ -70,16 +72,17 @@ Gelesen und nicht übernommen:
 ## Befunde
 
 * **Anspruch (`anspruch393a_beispiele`):** Freispruch und die genannten Einstellungen mit Antrag ergeben den Anspruch; ohne Antrag oder bei Schuldspruch nicht; bei Privatanklage sagt § 393a nichts.
-* **Höhe (`hoechstmass393a_beispiele`):** Grundbeträge 30 000, 13 000 und 5 000 Euro beidseitig, die Hälfte mehr bei längerer Hauptverhandlung (45 000, 19 500, 7 500 Euro), das Doppelte bei extremem Umfang (60 000, 26 000, 10 000 Euro); eine Erhöhung nur, wenn die Wertung `ja` ist.
+* **Höhe (`hoechstmass393a_beispiele`):** Grundbeträge 30 000, 13 000 und 5 000 Euro beidseitig, die Hälfte mehr bei längerer Hauptverhandlung (45 000, 19 500, 7 500 Euro), das Doppelte bei extremem Umfang (60 000, 26 000, 10 000 Euro); eine Erhöhung nur, wenn die Wertung ‚ja‘ ist. Der festgesetzte Beitrag ist bei offenen Wertungen eine Spanne (`Beitragshoehe.offen`), sonst ein Betrag.
 * **Ausschluss (`ausschluss393a_beispiele`):** Vorsatz, Zurechnungsunfähigkeit, Zurücknahme der Ermächtigung und späterer Wegfall der Strafbarkeit schließen aus; fehlt jeder Grund, bleibt der Anspruch, wie ihn die Grundlage bestimmt.
 * **Frist (`frist393a_beispiele`):** Drei Jahre nach Verständigung, bei sonstigem Ausschluss.
+* **Getrenntes Verfahren (`anspruch393a_beispiele`):** Der Freispruch im ausgeschiedenen Verfahren begründet den Anspruch nur, wenn auch die übrige Anklage durch Freispruch erledigt ist; die Einstellung nach § 227 im getrennt geführten Verfahren nach RS0111320.
 * **Auslagen (`auslagen393a_beispiele`):** Vorgeschossene Aktenabschriften zählen bei wirtschaftlicher Belastung; Spesen des Verteidigers und Fahrtkosten des Angeklagten nie; Privatgutachten nur bei gestelltem Beweisantrag.
 
-**Annahmen:** Alle Wertungen und Tatsachen sind Eingaben (Voreinstellung nur ‚offen‘). Beträge sind Cent.
+**Annahmen:** Alle Wertungen und Tatsachen sind Eingaben (Voreinstellung nur ‚offen‘). Beträge sind Cent. Bei offener Wertung (längere Dauer, extremer Umfang) steht der Beitrag über dem sicheren Höchstmaß nicht fest: Das Ergebnis ist eine Spanne, kein gekappter Betrag.
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026, Lauf nach den Änderungen aus dem ersten Lauf): 35 Mutanten, 30 gültig, 28 getötet, 2 überlebt, 5 ungültig. Die 2 Überlebenden sind gleichwertig: In `ersatzanspruch` sind Operanden von `Wertung.oder` vertauscht (kommutativ und assoziativ). Sätze ohne brechenden Mutanten: `verfahrenshilfeverteidiger_kein_verteidigerbeitrag` (beweist eine Eigenschaft von `StPO.BeitragKostenVerteidigung.umfasst`, einer Definition eines anderen Moduls; kein Mutant dieser Datei erreicht sie), `bruecke_ausgeschiedenes_verfahren` und `frist393a_beispiele` (von Hand gebrochen: `vonWertungHinreichend` statt `vonWertungNotwendig`; verspätet nur `nichtGeregelt`). Definitionen ohne Killer: keine. Definitionen ohne gültigen Mutanten: `anspruchBeiAusgeschiedenemVerfahren`, `erhoehungMoeglich`, `sicheresHoechstmass`, `antragRechtzeitig`.
+Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026, Lauf nach den Änderungen aus dem Review): 49 Mutanten, 42 gültig, 40 getötet, 2 überlebt, 7 ungültig. Die 2 Überlebenden sind gleichwertig: In `BeitragKostenAngeklagter.ersatzanspruch` sind Operanden von `Wertung.oder` vertauscht (kommutativ und assoziativ). Sätze ohne brechenden Mutanten: `getrenntes_verfahren_die_bedingungen_sind_verschieden` und `frist393a_beispiele`; von Hand gebrochen (der Freispruch im ausgeschiedenen Verfahren hängt von der Wertung zum konnexen Verfahren ab; eine verspätete oder rechtzeitige Antragstellung ergibt ‚besteht‘ statt ‚nicht geregelt‘), der Bau scheitert jeweils am Satz. Der Satz `verfahrenshilfeverteidiger_kein_verteidigerbeitrag` hängt jetzt an der eigenen Definition `verteidigerbeitragUmfasst` und ist gebrochen worden. Definitionen ohne Killer: keine. Definitionen ohne gültigen Mutanten: `anspruchBeiAusgeschiedenemVerfahren`, `BeitragKostenAngeklagter.erhoehungMoeglich`, `BeitragKostenAngeklagter.sicheresHoechstmass`, `moeglichesHoechstmass`, `BeitragKostenAngeklagter.antragRechtzeitig`.
 
 ## Nicht modelliert
 
@@ -90,7 +93,7 @@ Alle übrigen Stellen sind einer Definition oder einem Satz zugeordnet (`@key`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 393a StPO, OGH RS0101439, RS0101435, RS0133372, RS0133374, OLG RL0000132, RL0000127, RG0000074 | `anspruch393a_beispiele`, `hoechstmass393a_beispiele`, `ausschluss393a_beispiele`, `frist393a_beispiele`, `auslagen393a_beispiele`, `beitrag393a_nie_ueber_hoechstmass`, `bruecke_hoechstmass_wie_196a`
+-- Modultabelle: § 393a StPO, OGH RS0101439, RS0101435, RS0133372, RS0133374, OLG RL0000132, RL0000127, RG0000074 | `anspruch393a_beispiele`, `hoechstmass393a_beispiele`, `ausschluss393a_beispiele`, `frist393a_beispiele`, `auslagen393a_beispiele`, `beitrag393a_nie_ueber_hoechstmass`, `beitrag393a_ueber_grundbetrag_nur_mit_erhoehung`, `bruecke_hoechstmass_wie_196a`, `bruecke_getrenntes_verfahren_227`, `ausgeschiedenes_verfahren_freispruch`, `bruecke_verteidigerbeitrag_wie_196a`, `verfahrenshilfeverteidiger_kein_verteidigerbeitrag`
 
 namespace AustrianLawLean.StPO.BeitragKostenAngeklagter
 
@@ -101,6 +104,7 @@ open AustrianLawLean.Grundlagen.Fristende (argKalender Fristkalender Ende)
 open AustrianLawLean.StPO.Verfahrensstellen
 open AustrianLawLean.StPO.SachlicheZustaendigkeit (Hauptverfahrensgericht)
 open AustrianLawLean.StPO.BeitragKostenVerteidigung (Hoechstmass hoechstmassCent antragsfristEnde)
+open AustrianLawLean.StPO.Nichtigkeitsgruende (geltendmachungMoeglich)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 
 /-! ## Abs 1: Anspruch -/
@@ -140,6 +144,17 @@ def anspruch (b : Beendigung393a) (lediglichAufGrundPrivatanklage antragGestellt
 def anspruchBeiAusgeschiedenemVerfahren (uebrigeAnklageDurchFreispruchErledigt : Wertung) : Ausgang :=
   vonWertungNotwendig uebrigeAnklageDurchFreispruchErledigt
 
+/-- Rechtsprechung (RS0101435, RS0111320) zu § 393a Abs 1 bei getrennt geführtem oder ausgeschiedenem Verfahren: Der Anspruch aus § 393a Abs 1 (`anspruch`) wird durch zwei verschiedene Sperren begrenzt, je nach Art der Beendigung. Ein Freispruch in einem ausgeschiedenen Verfahren begründet den Anspruch nur, wenn auch die übrige Anklage durch Freispruch erledigt ist (RS0101435, `anspruchBeiAusgeschiedenemVerfahren`). Die Einstellung nach § 227 Abs 1 in einem nach § 57 getrennt geführten Verfahren begründet ihn nur, wenn das konnexe Verfahren nicht mit einem Schuldspruch geendet hat (RS0111320, `StPO.VorbereitungHauptverhandlung.kostenersatzNach393a`). Die beiden Bedingungen sind nicht dieselbe (Freispruch der übrigen Anklage gegenüber ‚nicht mit Schuldspruch geendet‘, zum Beispiel durch Einstellung); jede wirkt nur bei ihrer Beendigung. Das Ergebnis verbindet die Sperre mit dem Anspruch: `ausgeschlossen`, wenn die einschlägige Sperre ausgeschlossen ist; im Übrigen wie `anspruch`.
+    * Rechtsprechung zu § 393a. -/
+def anspruchImGetrenntenVerfahren (b : Beendigung393a) (lediglichAufGrundPrivatanklage antragGestellt ausgeschiedenesVerfahren : Bool)
+    (uebrigeAnklageDurchFreispruchErledigt : Wertung) (getrenntGefuehrtNach57 : Bool) (konnexesVerfahrenNichtMitSchuldspruchGeendet : Wertung) : Ausgang :=
+  geltendmachungMoeglich
+    (match b with
+      | .freispruch => if ausgeschiedenesVerfahren then anspruchBeiAusgeschiedenemVerfahren uebrigeAnklageDurchFreispruchErledigt else .nichtGeregelt
+      | .einstellung227 => AustrianLawLean.StPO.VorbereitungHauptverhandlung.kostenersatzNach393a getrenntGefuehrtNach57 true konnexesVerfahrenNichtMitSchuldspruchGeendet
+      | _ => .nichtGeregelt)
+    (anspruch b lediglichAufGrundPrivatanklage antragGestellt)
+
 /-- Die Bar-Auslagen, über die die Rechtsprechung zu § 393a Abs 1 Satz 2 entscheidet. -/
 inductive Auslage where
   /-- Vom Verteidiger vorgeschossene Aktenabschriften (RS0101439). -/
@@ -164,6 +179,12 @@ def barauslageErsatzfaehig (a : Auslage) (belastetWirtschaftlich : Wertung) (bew
       | .ja => .ausgeschlossen
       | .nein => .nichtGeregelt
       | .offen => .offen
+
+/-- § 393a Abs 1 Satz 2 (zweiter Teil): Der Beitrag umfasst außer im Fall des § 61 Abs 2 auch einen Beitrag zu den Kosten des Verteidigers, dessen sich der Angeklagte bedient: Ein Verfahrenshilfeverteidiger nach § 61 Abs 2 begründet ihn nicht (`ausgeschlossen`); sonst `besteht` er, wenn sich der Angeklagte eines Verteidigers bedient, andernfalls `nichtGeregelt`.
+    * @key p393a/abs1/satz2 -/
+def verteidigerbeitragUmfasst (verteidigerBeigezogen verteidigerNachParagraph61Abs2 : Bool) : Ausgang :=
+  if verteidigerNachParagraph61Abs2 then .ausgeschlossen
+  else if verteidigerBeigezogen then .besteht else .nichtGeregelt
 
 /-! ## Abs 2: Höhe -/
 
@@ -199,10 +220,27 @@ def sicheresHoechstmass (laengereDauerDerHauptverhandlung extremerUmfang : Wertu
   else if erhoehungMoeglich .eineinhalbfach laengereDauerDerHauptverhandlung extremerUmfang = .besteht then .eineinhalbfach
   else .grundbetrag
 
-/-- § 393a Abs 2 Satz 1: Der Beitrag ist unter Bedachtnahme auf den Umfang des Verfahrens, die Komplexität der Tat- und Rechtsfragen und das Ausmaß des notwendigen oder zweckmäßigen Einsatzes des Verteidigers festzusetzen (das Ergebnis dieser Bemessung ist die Eingabe in Cent) und darf das nach den Wertungen sichere Höchstmaß nicht übersteigen.
+/-- Das Höchstmaß, das auch dann gilt, wenn jede offene Wertung zugunsten der Erhöhung ausgeht: das Doppelte, wenn der extreme Umfang `ja` oder `offen` ist, sonst die Hälfte mehr, wenn die längere Dauer `ja` oder `offen` ist, sonst der Grundbetrag.
+    * @key p393a/abs2/s1 -/
+def moeglichesHoechstmass (laengereDauerDerHauptverhandlung extremerUmfang : Wertung) : Hoechstmass :=
+  if erhoehungMoeglich .doppelt laengereDauerDerHauptverhandlung extremerUmfang ≠ .nichtGeregelt then .doppelt
+  else if erhoehungMoeglich .eineinhalbfach laengereDauerDerHauptverhandlung extremerUmfang ≠ .nichtGeregelt then .eineinhalbfach
+  else .grundbetrag
+
+/-- Die Höhe des Beitrags nach § 393a Abs 2: Entweder steht der Betrag fest (`betrag`), oder er hängt an einer offenen Wertung (`offen`): Der bemessene Betrag liegt über dem sicheren Höchstmaß, aber das Höchstmaß ist offen; die Kappung liegt dann irgendwo zwischen dem sicheren und dem möglichen Höchstbetrag (beide in Cent). -/
+inductive Beitragshoehe where
+  | betrag (cent : Nat)
+  | offen (sicherBis moeglichBis : Nat)
+  deriving DecidableEq, Repr
+
+/-- § 393a Abs 2 Satz 1: Der Beitrag ist unter Bedachtnahme auf den Umfang des Verfahrens, die Komplexität der Tat- und Rechtsfragen und das Ausmaß des notwendigen oder zweckmäßigen Einsatzes des Verteidigers festzusetzen (das Ergebnis dieser Bemessung ist die Eingabe in Cent) und darf das Höchstmaß nicht übersteigen. Liegt der bemessene Betrag unter dem sicheren Höchstmaß, ist er der Beitrag. Sonst ist der Beitrag der gekappte Betrag, wenn das Höchstmaß feststeht (sicheres und mögliches Höchstmaß fallen zusammen); hängt es an einer offenen Wertung (längere Dauer, extremer Umfang), steht der Beitrag nicht fest (`offen` mit der Spanne), kein gekappter Betrag.
     * @key p393a/abs2/satz1 -/
-def beitragFestgesetzt (g : Hauptverfahrensgericht) (bemessen : Nat) (laengereDauerDerHauptverhandlung extremerUmfang : Wertung) : Nat :=
-  min bemessen (hoechstbetragCent g (sicheresHoechstmass laengereDauerDerHauptverhandlung extremerUmfang))
+def beitragFestgesetzt (g : Hauptverfahrensgericht) (bemessen : Nat) (laengereDauerDerHauptverhandlung extremerUmfang : Wertung) : Beitragshoehe :=
+  let sicher := hoechstbetragCent g (sicheresHoechstmass laengereDauerDerHauptverhandlung extremerUmfang)
+  let moeglich := hoechstbetragCent g (moeglichesHoechstmass laengereDauerDerHauptverhandlung extremerUmfang)
+  if bemessen ≤ sicher then .betrag bemessen
+  else if sicher = moeglich then .betrag sicher
+  else .offen sicher moeglich
 
 /-! ## Abs 3: Ausschluss -/
 
@@ -231,32 +269,67 @@ def antragRechtzeitig (k : Fristkalender) (verstaendigung : Option { d : Datum /
 
 /-! ## Sätze -/
 
-/-- Der festgesetzte Beitrag übersteigt in keinem Fall den Höchstbetrag mit Erhöhung (kein Anspruch auf vollen Ersatz, RS0133372, RS0133374), für jedes Gericht, jede Bemessung und jede Eingabe der Wertungen. -/
+/-- Ein feststehender Beitrag übersteigt in keinem Fall den Höchstbetrag mit Erhöhung und nie den bemessenen Betrag (kein Anspruch auf vollen Ersatz, RS0133372, RS0133374), für jedes Gericht, jede Bemessung und jede Eingabe der Wertungen; bei offenem Höchstmaß liegt die Spanne in diesem Rahmen. -/
 theorem beitrag393a_nie_ueber_hoechstmass (g : Hauptverfahrensgericht) (b : Nat) (w1 w2 : Wertung) :
-    beitragFestgesetzt g b w1 w2 ≤ hoechstbetragCent g .doppelt ∧ beitragFestgesetzt g b w1 w2 ≤ b := by
+    (∀ n, beitragFestgesetzt g b w1 w2 = .betrag n → n ≤ hoechstbetragCent g .doppelt ∧ n ≤ b) ∧
+    (∀ s m, beitragFestgesetzt g b w1 w2 = .offen s m → s ≤ m ∧ m ≤ hoechstbetragCent g .doppelt ∧ s < b) := by
   have h : ∀ h : Hoechstmass, hoechstbetragCent g h ≤ hoechstbetragCent g .doppelt := by
     intro h; cases g <;> cases h <;> decide
+  have hsm : hoechstbetragCent g (sicheresHoechstmass w1 w2) ≤ hoechstbetragCent g (moeglichesHoechstmass w1 w2) := by
+    cases w1 <;> cases w2 <;> cases g <;> decide
   unfold beitragFestgesetzt
-  exact ⟨Nat.le_trans (Nat.min_le_right _ _) (h _), Nat.min_le_left _ _⟩
+  constructor
+  · intro n hn
+    simp only at hn
+    split at hn
+    · rename_i hc
+      cases hn
+      exact ⟨Nat.le_trans hc (h _), Nat.le_refl _⟩
+    · split at hn
+      · cases hn
+        rename_i hc hd
+        exact ⟨h _, by omega⟩
+      · cases hn
+  · intro sx m hm'
+    simp only at hm'
+    split at hm'
+    · cases hm'
+    · split at hm'
+      · cases hm'
+      · cases hm'
+        rename_i hc hd
+        exact ⟨hsm, h _, by omega⟩
 
-/-- Ein Beitrag über dem Grundbetrag setzt voraus, dass die Erhöhung um die Hälfte oder auf das Doppelte möglich ist (Schlussteil von Abs 2), für jedes Gericht. -/
-theorem beitrag393a_ueber_grundbetrag_nur_mit_erhoehung (g : Hauptverfahrensgericht) (b : Nat) (w1 w2 : Wertung)
-    (h : grundHoechstbetragCent g < beitragFestgesetzt g b w1 w2) :
+/-- Ein feststehender Beitrag über dem Grundbetrag setzt voraus, dass die Erhöhung um die Hälfte oder auf das Doppelte möglich ist (Schlussteil von Abs 2), für jedes Gericht. -/
+theorem beitrag393a_ueber_grundbetrag_nur_mit_erhoehung (g : Hauptverfahrensgericht) (b : Nat) (w1 w2 : Wertung) (n : Nat)
+    (hn : beitragFestgesetzt g b w1 w2 = .betrag n) (h : grundHoechstbetragCent g < n) :
     erhoehungMoeglich .eineinhalbfach w1 w2 = .besteht ∨ erhoehungMoeglich .doppelt w1 w2 = .besteht := by
-  unfold beitragFestgesetzt sicheresHoechstmass at h
-  split at h
+  unfold beitragFestgesetzt at hn
+  simp only at hn
+  have hs : n ≤ hoechstbetragCent g (sicheresHoechstmass w1 w2) := by
+    split at hn
+    · cases hn; assumption
+    · split at hn
+      · cases hn; exact Nat.le_refl _
+      · cases hn
+  unfold sicheresHoechstmass at hs
+  split at hs
   · right; assumption
-  · split at h
+  · split at hs
     · left; assumption
     · exfalso
-      have := Nat.min_le_right b (hoechstbetragCent g .grundbetrag)
-      simp [hoechstbetragCent] at this h
+      simp [hoechstbetragCent] at hs
       omega
 
-/-- Ein Verfahrenshilfeverteidiger (§ 61 Abs 2) begründet keinen Beitrag zu den Kosten des Verteidigers (Abs 1 Satz 2 „außer im Fall des § 61 Abs 2“), für jede Eingabe: Der Aufbau ist derselbe wie in § 196a Abs 1 Satz 2.
-    * @key p393a/abs1/satz2 -/
-theorem verfahrenshilfeverteidiger_kein_verteidigerbeitrag (w : Wertung) (v : Bool) :
-    AustrianLawLean.StPO.BeitragKostenVerteidigung.umfasst .verteidigerkosten w v true = .ausgeschlossen := rfl
+/-- Brücke zu `StPO.BeitragKostenVerteidigung`: Der Beitrag zu den Kosten des Verteidigers (Abs 1 Satz 2, „außer im Fall des § 61 Abs 2“) folgt demselben Aufbau wie in § 196a Abs 1 Satz 2: `verteidigerbeitragUmfasst` stimmt für jede Eingabe mit `StPO.BeitragKostenVerteidigung.umfasst` für die Verteidigerkosten überein (unabhängig von der Wertung der baren Auslagen). -/
+theorem bruecke_verteidigerbeitrag_wie_196a (w : Wertung) (v n : Bool) :
+    verteidigerbeitragUmfasst v n = AustrianLawLean.StPO.BeitragKostenVerteidigung.umfasst .verteidigerkosten w v n := by
+  unfold verteidigerbeitragUmfasst AustrianLawLean.StPO.BeitragKostenVerteidigung.umfasst
+  rfl
+
+/-- Ein Verfahrenshilfeverteidiger nach § 61 Abs 2 begründet keinen Beitrag zu den Kosten des Verteidigers, für jede Eingabe (Abs 1 Satz 2). -/
+theorem verfahrenshilfeverteidiger_kein_verteidigerbeitrag (v : Bool) : verteidigerbeitragUmfasst v true = .ausgeschlossen := by
+  simp [verteidigerbeitragUmfasst]
 
 /-- Brücke zu `StPO.BeitragKostenVerteidigung`: Die Höchstbeträge von § 393a Abs 2 und § 196a Abs 1 Satz 4 und Abs 2 haben dasselbe Verhältnis der Erhöhung (die Hälfte mehr, das Doppelte), für jedes Gericht und jedes Höchstmaß. -/
 theorem bruecke_hoechstmass_wie_196a (g : Hauptverfahrensgericht) (h : Hoechstmass) :
@@ -274,10 +347,21 @@ theorem zurechnungsunfaehigkeit_schliesst_aus (gr : Ausgang) (v : Wertung) (a b 
     ersatzanspruch gr v true a b = .ausgeschlossen := by
   cases v <;> cases a <;> cases b <;> simp [ersatzanspruch, Wertung.oder, Wertung.ofBool]
 
-/-- Brücke zu `StPO.VorbereitungHauptverhandlung`: Der Anspruch bei einem getrennt geführten Verfahren folgt für den Freispruch (RS0101435) und für die Einstellung nach § 227 Abs 1 (RS0111320) demselben Aufbau: notwendig ist, dass das übrige oder konnexe Verfahren nicht mit einem Schuldspruch endete; für jede Wertung. -/
-theorem bruecke_ausgeschiedenes_verfahren (w : Wertung) :
-    anspruchBeiAusgeschiedenemVerfahren w = AustrianLawLean.StPO.VorbereitungHauptverhandlung.kostenersatzNach393a true true w := by
-  cases w <;> rfl
+/-- Brücke zu `StPO.VorbereitungHauptverhandlung`: Bei der Einstellung nach § 227 Abs 1 in einem getrennt geführten Verfahren ist der Anspruch `ausgeschlossen`, wenn das konnexe Verfahren mit einem Schuldspruch geendet hat (RS0111320: die Sperre kommt aus `StPO.VorbereitungHauptverhandlung.kostenersatzNach393a`), für jede Eingabe der übrigen Merkmale. -/
+theorem bruecke_getrenntes_verfahren_227 (l a aus : Bool) (u : Wertung) :
+    anspruchImGetrenntenVerfahren .einstellung227 l a aus u true .nein = .ausgeschlossen := by
+  cases l <;> cases a <;> cases aus <;> cases u <;> decide
+
+/-- Bei einem Freispruch in einem ausgeschiedenen Verfahren ist der Anspruch `ausgeschlossen`, wenn die übrige Anklage nicht durch Freispruch erledigt ist (RS0101435), für jede Eingabe der übrigen Merkmale. -/
+theorem ausgeschiedenes_verfahren_freispruch (l a b : Bool) (k : Wertung) :
+    anspruchImGetrenntenVerfahren .freispruch l a true .nein b k = .ausgeschlossen := by
+  cases l <;> cases a <;> cases b <;> cases k <;> decide
+
+/-- Die beiden Rechtssätze sind nicht dieselbe Bedingung und wirken je nur bei ihrer Beendigung: Beim Freispruch ändert die Bedingung der Einstellung (konnexes Verfahren mit Schuldspruch) nichts, bei der Einstellung nach § 227 die Bedingung des Freispruchs (übrige Anklage nicht freigesprochen) nichts; für jede Wertung. -/
+theorem getrenntes_verfahren_die_bedingungen_sind_verschieden (u k : Wertung) :
+    anspruchImGetrenntenVerfahren .freispruch false true true u true k = anspruchImGetrenntenVerfahren .freispruch false true true u false .ja ∧
+    anspruchImGetrenntenVerfahren .einstellung227 false true true u true k = anspruchImGetrenntenVerfahren .einstellung227 false true false .ja true k := by
+  cases u <;> cases k <;> decide
 
 /-! ## Beispiele -/
 
@@ -287,19 +371,26 @@ theorem anspruch393a_beispiele :
     anspruch .einstellung451Abs2 false true = .besteht ∧ anspruch .einstellung485Abs1Z3 false true = .besteht ∧ anspruch .einstellungNachWiederaufnahmeOderErneuerung false true = .besteht ∧
     anspruch .freispruch false false = .nichtGeregelt ∧ anspruch .schuldspruch false true = .nichtGeregelt ∧ anspruch .andere false true = .nichtGeregelt ∧
     anspruch .freispruch true true = .nichtGeregelt ∧
-    anspruchBeiAusgeschiedenemVerfahren .nein = .ausgeschlossen ∧ anspruchBeiAusgeschiedenemVerfahren .ja = .nichtGeregelt ∧ anspruchBeiAusgeschiedenemVerfahren .offen = .offen := by
+    anspruchBeiAusgeschiedenemVerfahren .nein = .ausgeschlossen ∧ anspruchBeiAusgeschiedenemVerfahren .ja = .nichtGeregelt ∧ anspruchBeiAusgeschiedenemVerfahren .offen = .offen ∧
+    anspruchImGetrenntenVerfahren .freispruch false true true .nein false .ja = .ausgeschlossen ∧ anspruchImGetrenntenVerfahren .freispruch false true true .ja true .nein = .besteht ∧
+    anspruchImGetrenntenVerfahren .freispruch false true true .offen false .ja = .offen ∧ anspruchImGetrenntenVerfahren .freispruch false true false .nein false .ja = .besteht ∧
+    anspruchImGetrenntenVerfahren .einstellung227 false true false .nein true .nein = .ausgeschlossen ∧ anspruchImGetrenntenVerfahren .einstellung227 false true false .nein true .ja = .besteht ∧
+    anspruchImGetrenntenVerfahren .einstellung227 false true false .nein false .nein = .besteht ∧ anspruchImGetrenntenVerfahren .einstellung227 false false false .nein true .ja = .nichtGeregelt ∧
+    verteidigerbeitragUmfasst true false = .besteht ∧ verteidigerbeitragUmfasst true true = .ausgeschlossen ∧ verteidigerbeitragUmfasst false false = .nichtGeregelt := by
   decide
 
-/-- Beispiele zur Höhe (Cent), beidseitig: Grundbeträge 3 000 000, 1 300 000, 500 000; die Hälfte mehr 4 500 000, 1 950 000, 750 000; das Doppelte 6 000 000, 2 600 000, 1 000 000; eine Erhöhung nur bei `ja`; ein Beitrag knapp über dem Grundbetrag wird gekappt, solange die Erhöhung nicht feststeht. -/
+/-- Beispiele zur Höhe (Cent), beidseitig: Grundbeträge 3 000 000, 1 300 000, 500 000; die Hälfte mehr 4 500 000, 1 950 000, 750 000; das Doppelte 6 000 000, 2 600 000, 1 000 000; eine Erhöhung nur bei `ja`; ein Beitrag knapp über dem Grundbetrag wird gekappt, wenn feststeht, dass die Erhöhung nicht möglich ist, und bleibt offen (mit der Spanne), solange sie offen ist. -/
 theorem hoechstmass393a_beispiele :
     grundHoechstbetragCent .geschworenengericht = 3000000 ∧ grundHoechstbetragCent .schoeffengericht = 3000000 ∧ grundHoechstbetragCent .landesgerichtEinzelrichter = 1300000 ∧ grundHoechstbetragCent .bezirksgericht = 500000 ∧
     hoechstbetragCent .schoeffengericht .eineinhalbfach = 4500000 ∧ hoechstbetragCent .landesgerichtEinzelrichter .eineinhalbfach = 1950000 ∧ hoechstbetragCent .bezirksgericht .eineinhalbfach = 750000 ∧
     hoechstbetragCent .schoeffengericht .doppelt = 6000000 ∧ hoechstbetragCent .landesgerichtEinzelrichter .doppelt = 2600000 ∧ hoechstbetragCent .bezirksgericht .doppelt = 1000000 ∧
     erhoehungMoeglich .eineinhalbfach .ja .nein = .besteht ∧ erhoehungMoeglich .eineinhalbfach .nein .ja = .nichtGeregelt ∧ erhoehungMoeglich .eineinhalbfach .offen .nein = .offen ∧
     erhoehungMoeglich .doppelt .nein .ja = .besteht ∧ erhoehungMoeglich .doppelt .ja .nein = .nichtGeregelt ∧ erhoehungMoeglich .grundbetrag .nein .nein = .besteht ∧
-    beitragFestgesetzt .bezirksgericht 600000 .nein .nein = 500000 ∧ beitragFestgesetzt .bezirksgericht 500000 .nein .nein = 500000 ∧ beitragFestgesetzt .bezirksgericht 499999 .nein .nein = 499999 ∧
-    beitragFestgesetzt .bezirksgericht 600000 .ja .nein = 600000 ∧ beitragFestgesetzt .bezirksgericht 800000 .ja .nein = 750000 ∧ beitragFestgesetzt .bezirksgericht 600000 .offen .nein = 500000 ∧
-    beitragFestgesetzt .bezirksgericht 1100000 .nein .ja = 1000000 ∧ beitragFestgesetzt .landesgerichtEinzelrichter 2000000 .nein .ja = 2000000 := by
+    beitragFestgesetzt .bezirksgericht 600000 .nein .nein = .betrag 500000 ∧ beitragFestgesetzt .bezirksgericht 500000 .nein .nein = .betrag 500000 ∧ beitragFestgesetzt .bezirksgericht 499999 .nein .nein = .betrag 499999 ∧
+    beitragFestgesetzt .bezirksgericht 600000 .ja .nein = .betrag 600000 ∧ beitragFestgesetzt .bezirksgericht 800000 .ja .nein = .betrag 750000 ∧
+    beitragFestgesetzt .bezirksgericht 600000 .offen .nein = .offen 500000 750000 ∧ beitragFestgesetzt .bezirksgericht 500000 .offen .nein = .betrag 500000 ∧
+    beitragFestgesetzt .bezirksgericht 900000 .offen .nein = .offen 500000 750000 ∧ beitragFestgesetzt .bezirksgericht 1100000 .offen .offen = .offen 500000 1000000 ∧
+    beitragFestgesetzt .bezirksgericht 1100000 .nein .ja = .betrag 1000000 ∧ beitragFestgesetzt .landesgerichtEinzelrichter 2000000 .nein .ja = .betrag 2000000 := by
   decide
 
 /-- Beispiele zum Ausschluss: Vorsatz, Zurechnungsunfähigkeit, Zurücknahme der Ermächtigung und späterer Wegfall der Strafbarkeit schließen aus; fehlt jeder Grund, bleibt die Grundlage; offener Vorsatz bei sonst keinem Grund bleibt offen; ein feststehender Grund schlägt offen. -/
