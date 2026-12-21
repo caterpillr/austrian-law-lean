@@ -257,5 +257,13 @@ if [ "$rc" = 2 ]; then
 elif [ "$rc" != 0 ]; then
   python3 tools/zpo_verweise.py --pruefen || true; fail=1
 fi
+# 19. Dasselbe für die Seite Strafprozess (tools/stpo_verweise.py, `AustrianLawLean/StPO/DiagrammVerweiseDaten.lean`).
+python3 verify/test_stpo_verweise.py || fail=1
+rc=0; python3 tools/stpo_verweise.py --pruefen > /dev/null 2>&1 || rc=$?
+if [ "$rc" = 2 ]; then
+  echo "stpo_verweise --pruefen übersprungen (kein Zwischenspeicher mit der Gesamtfassung der StPO)"
+elif [ "$rc" != 0 ]; then
+  python3 tools/stpo_verweise.py --pruefen || true; fail=1
+fi
 [ "$fail" = 0 ] && echo "OK: Quellen"
 exit "$fail"

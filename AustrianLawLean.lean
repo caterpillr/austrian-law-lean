@@ -2426,6 +2426,12 @@ import AustrianLawLean.StPO.BeweisverfahrenHauptverhandlung
 import AustrianLawLean.StPO.BeweiswuerdigungFreispruch
 import AustrianLawLean.StPO.Datenabgleich
 import AustrianLawLean.StPO.DatenAmtshilfe
+import AustrianLawLean.StPO.DiagrammAblauf
+import AustrianLawLean.StPO.DiagrammHaft
+import AustrianLawLean.StPO.DiagrammRechtsmittel
+import AustrianLawLean.StPO.DiagrammVerweise
+import AustrianLawLean.StPO.DiagrammVerweiseDaten
+import AustrianLawLean.StPO.DiagrammZustaendigkeit
 import AustrianLawLean.StPO.Diversion
 import AustrianLawLean.StPO.DiversionBestimmungen
 import AustrianLawLean.StPO.Durchsuchung
