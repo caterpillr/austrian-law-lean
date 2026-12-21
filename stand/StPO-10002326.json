@@ -6765,6 +6765,332 @@
       "dateien": [
         "AustrianLawLean/StPO/SelbstaendigesVermoegensverfahren.lean"
       ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "483",
+      "dokumentnummer": "NOR40093583",
+      "ohne_normtext": "2026-12-21",
+      "notiz": "aufgehoben durch BGBl. I Nr. 93/2007; im RIS nur die Anmerkung, kein Normtext; im Modell @nicht-modelliert",
+      "dateien": [
+        "AustrianLawLean/StPO/VerfahrenVorLandesgericht.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "484",
+      "dokumentnummer": "NOR40093584",
+      "hash": "sha256:5c357e07640cd396a7e22dc517f1b77b2a85524ad33317a911beabaeb66e6491",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/VerfahrenVorLandesgericht.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "485",
+      "dokumentnummer": "NOR40189478",
+      "hash": "sha256:3f2c6bcb2f5d57810788ec07214edf12981d39cf2f27876a01cef3fe3b3274de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/VerfahrenVorLandesgericht.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "488",
+      "dokumentnummer": "NOR40106022",
+      "hash": "sha256:2617ebc9f3e80adbffd7361717382265f492dc9fd755166403f04a8bc22908fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/VerfahrenVorLandesgericht.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "490",
+      "dokumentnummer": "NOR40138173",
+      "hash": "sha256:f4ff1ca434a06483a2014f0035edede9200a5b200927f23d797e32ebae5d8f2c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/VerfahrenVorLandesgericht.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "494a",
+      "dokumentnummer": "NOR40250161",
+      "hash": "sha256:88425d5fe97564ee3b8e87fa49b346462466047395e04a4525cd2105200dffea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/WiderrufBedingteNachsicht.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "494b",
+      "dokumentnummer": "NOR12030831",
+      "hash": "sha256:d4703e078e23dc2d3b963b553f9d24f1cad90358748806131e6f1aca755abeaa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/WiderrufBedingteNachsicht.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "495",
+      "dokumentnummer": "NOR40250162",
+      "hash": "sha256:a915c4f8994e489cbf142171848db42725b16e619f2aa4f5150e3cdd75349866",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/WiderrufBedingteNachsicht.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "496",
+      "dokumentnummer": "NOR40235965",
+      "hash": "sha256:a986bf88eeefd4d7e8a191a5565c054994ec0be86d52d5a971d835d8532be43e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/WiderrufBedingteNachsicht.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "491",
+      "dokumentnummer": "NOR40164043",
+      "hash": "sha256:bbad6b1c6994054c3750a6731b272d1b958009823509f33eefffd4da3ef81fba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/Mandatsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "491a",
+      "dokumentnummer": "NOR12030825",
+      "hash": "sha256:21c50df5faf23e7be03fe257cab3c83c32ec2e7a05087bbac5f54e481a57514f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/Mandatsverfahren.lean"
+      ],
+      "notiz": "aufgehoben durch BGBl. Nr. 423/1974, Art. I Z. 148; im RIS nur der Vermerk „Aufgehoben“; im Modell @nicht-modelliert"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "491b",
+      "dokumentnummer": "NOR12030826",
+      "hash": "sha256:21c50df5faf23e7be03fe257cab3c83c32ec2e7a05087bbac5f54e481a57514f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/Mandatsverfahren.lean"
+      ],
+      "notiz": "aufgehoben durch BGBl. Nr. 423/1974, Art. I Z. 148; im RIS nur der Vermerk „Aufgehoben“; im Modell @nicht-modelliert"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "492",
+      "dokumentnummer": "NOR40250160",
+      "hash": "sha256:a11979a09a708aa64bec72d042e280bbedd4ec414b5ab9e15b60c99dff6682a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/VerfahrenBedingterStrafnachsicht.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "493",
+      "dokumentnummer": "NOR12030828",
+      "hash": "sha256:745da4d1ab949477efe82ed1739b0d232c6f97786ff27f15be461a310781a03c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/VerfahrenBedingterStrafnachsicht.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "494",
+      "dokumentnummer": "NOR12040880",
+      "hash": "sha256:02fd66a6a1de1163c1914b3b0c59541397e61f6d570db34ac37fce125e26ecbb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/VerfahrenBedingterStrafnachsicht.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "497",
+      "dokumentnummer": "NOR40250163",
+      "hash": "sha256:391c61b8081c91c7dcb6ddbaa8955c5548f85c3a23f9b90e21b47b323ed5fc71",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/EndgueltigeNachsichtBeschwerde.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "498",
+      "dokumentnummer": "NOR40105164",
+      "hash": "sha256:126b09b73318eb7fd0a483df5573e2501b6b678f62c6d01b7aea81216c6d3f19",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/EndgueltigeNachsichtBeschwerde.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "499",
+      "dokumentnummer": "NOR40093593",
+      "hash": "sha256:9eb58c6d0d02c068285031ab1b1a4b39f6681f11ed2737a8f5cf3a7d012e8823",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/AusuebungStrafgerichtsbarkeitSoldaten.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "500",
+      "dokumentnummer": "NOR12030837",
+      "hash": "sha256:3fe599e2a87b5d707dccb2beeb4426eebd1efdf9671ce07def1e641ed5a65013",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/AusuebungStrafgerichtsbarkeitSoldaten.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "501",
+      "dokumentnummer": "NOR40093594",
+      "hash": "sha256:df65613cefac0f3aa43b7fd56305c8dcf38decb24c9a971c79f20fddf3cea26c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/AusuebungStrafgerichtsbarkeitSoldaten.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "502",
+      "dokumentnummer": "NOR40093945",
+      "hash": "sha256:99d1e5478cc0592ebd34c0a35417ccac9c7bd064d81bff38deb71a6532e9e5fb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/AusuebungStrafgerichtsbarkeitSoldaten.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "503",
+      "dokumentnummer": "NOR40093596",
+      "hash": "sha256:355c82cb17dba0e9be4184282a7050f94489ae5f2e909e3998be0f502c4a8207",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/AusuebungStrafgerichtsbarkeitSoldaten.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "504",
+      "dokumentnummer": "NOR40093597",
+      "hash": "sha256:68a5506c307f083cb8f68403b2080de13af966047c1d6fc8a2a96731f2c7a2bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/AusuebungStrafgerichtsbarkeitSoldaten.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "505",
+      "dokumentnummer": "NOR40093598",
+      "hash": "sha256:34eb251855accdd9929b6c4765d456ec6fb9643c6169fda33bca1b9cd6cd3de7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/ZustellungUndVernehmungSoldaten.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "506",
+      "dokumentnummer": "NOR40093599",
+      "hash": "sha256:e1e58ca7c92824b855c22ac469a217d7f4f797be7d79a5150a2d134300e3af2b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/ZustellungUndVernehmungSoldaten.lean"
+      ]
     }
   ],
   "judikatur": [

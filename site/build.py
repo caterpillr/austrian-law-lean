@@ -1544,6 +1544,7 @@ FRAGEN_GRUPPE = {
     "LandesProstitution": 7,  # AustrianLawLean/Fragen/LandesProstitution.lean
     "Tanzschulen": 5,  # AustrianLawLean/Fragen/Tanzschulen.lean
     "FeuerwehrLaender": 6,  # AustrianLawLean/Fragen/FeuerwehrLaender.lean
+    "GemeindeVertragsbedienstete": 2,  # AustrianLawLean/Fragen/GemeindeVertragsbedienstete.lean
     "Todeserklaerung": 1,  # AustrianLawLean/Fragen/Todeserklaerung.lean
     "Verschollenheitsfristen": 1,  # AustrianLawLean/Fragen/Verschollenheitsfristen.lean
     "Verbraucherkauf, Fernabsatz und Gewährleistung": 4, "Erbrecht und Pflichtteil": 1, "Arbeitsrecht": 2,
@@ -2348,13 +2349,14 @@ def umfang_karte_block() -> str:
     if not (ROOT / "site" / "umfang.json").exists():
         return "<p><em>Die Zählung (site/umfang.json) fehlt noch.</em></p>"
     sys.path.insert(0, str(ROOT / "tools"))
+    import gesetze_gliederung
     import gesetze_seite
     import umfang_karte
     umfang = json.loads((ROOT / "site" / "umfang.json").read_text(encoding="utf-8"))
     stand = stand_gesamt()
     liste = json.loads((ROOT / "site" / "gesetze" / "liste.json").read_text(encoding="utf-8"))["gesetze"]
     seiten = {g["gesetzesnummer"]: f"gesetze/{gesetze_seite.gesetz_seitenname(g['kurz'])}.html" for g in liste
-              if (ROOT / "site" / "gesetze" / f"{g['kurz']}.json").exists()}
+              if (ROOT / "site" / "gesetze" / f"{gesetze_gliederung.dateiname(g['kurz'])}.json").exists()}
     DATEN_UMFANG.update(umfang_karte.karte_daten(umfang, stand, seiten))
     return einschub({"umfangKarte": {"daten": "umfang-karte.json"}})
 
