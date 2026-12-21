@@ -541,7 +541,7 @@ def fristenAusgeloestDurchNeuerlicheZustellung (berichtigungNachZustellungDerUrt
   if !berichtigungNachZustellungDerUrteilsabschrift then .nichtGeregelt
   else if neuerlicheZustellungErfolgt then .besteht else .ausgeschlossen
 
-/-- Beispiele zu § 271 Abs 7: Das Berichtigungsverfahren erst nach der Fertigstellung; Schreib- und Rechenfehler nach der engeren Lesart immer; die Berichtigung nur bei Erheblichkeit, Unrichtigkeit und, bei Verbindung mit einem Rechtsmittel, Bedeutung für die Ausführung; die amtswegige Berichtigung bis zur Entscheidung des Rechtsmittelgerichts, anders als die Änderung des verkündeten Urteils (Brücke zu `UrteilVerkuendungAusfertigung.aenderungNachVerkuendung`); der Antrag nach der Frist ist unzulässig (Berufung: Anmeldung am 10. Dezember 2026, Fristende nach 28 Tagen, Brücke zu `Beendigung.ausfuehrungsfristEnde`); die Parteien erhalten Gelegenheit zur Stellungnahme in angemessener Frist; die Anfechtung setzt den Beschluss außer Kraft; die Rechtsmittelerklärung gehört nicht zum Protokoll; erst die neuerliche Zustellung löst die Fristen aus. -/
+/-- Beispiele zu § 271 Abs 7: Das Berichtigungsverfahren erst nach der Fertigstellung; Schreib- und Rechenfehler nach der engeren Lesart immer; die Berichtigung nur bei Erheblichkeit, Unrichtigkeit und, bei Verbindung mit einem Rechtsmittel, Bedeutung für die Ausführung; die amtswegige Berichtigung bis zur Entscheidung des Rechtsmittelgerichts, anders als die Änderung des verkündeten Urteils (Brücke zu `UrteilVerkuendungAusfertigung.aenderungNachVerkuendung`); der Antrag nach der Frist ist unzulässig (Berufung: Anmeldung am 10. Dezember 2026, vier Wochen später, am 7. Jänner 2027, Brücke zu `Beendigung.ausfuehrungsfristEnde`); die Parteien erhalten Gelegenheit zur Stellungnahme in angemessener Frist; die Anfechtung setzt den Beschluss außer Kraft; die Rechtsmittelerklärung gehört nicht zum Protokoll; erst die neuerliche Zustellung löst die Fristen aus. -/
 theorem berichtigung_beispiele_271 :
     berichtigungsverfahrenMoeglich .ja = .nichtGeregelt ∧ berichtigungsverfahrenMoeglich .nein = .ausgeschlossen ∧ berichtigungsverfahrenMoeglich .offen = .offen ∧
     schreibUndRechenfehlerBerichtigen .schreibfehler .nurFormgebrechenUndAuslassungen = .besteht ∧
@@ -558,7 +558,7 @@ theorem berichtigung_beispiele_271 :
     rechtsmittelerklaerungImProtokoll true .zuProtokollieren = .besteht ∧ rechtsmittelerklaerungImProtokoll true .teilDesProtokollsNachParagraph271 = .ausgeschlossen ∧
     rechtsmittelerklaerungImProtokoll true .berichtigungsbeschlussNachAbs7 = .ausgeschlossen ∧
     rechtsmittelerklaerungImProtokoll false .zuProtokollieren = .nichtGeregelt ∧
-    Beendigung.ausfuehrungsfristEnde (tagNr 2026 12 10) none = tagNr 2026 12 10 + 28 ∧
+    Beendigung.ausfuehrungsfristEnde (argKalender .offen) (tagNr 2026 12 10) none = tagNr 2027 1 7 ∧
     antragZulaessigNachFrist (tagNr 2027 1 7) (tagNr 2027 1 7) = .nichtGeregelt ∧ antragZulaessigNachFrist (tagNr 2027 1 8) (tagNr 2027 1 7) = .ausgeschlossen ∧
     UrteilVerkuendungAusfertigung.beschwerdeGegenBerichtigung (argKalender .offen) (tagNr 2026 12 10) (tagNr 2026 12 24) true false = .besteht ∧
     stellungnahmeEinzuraeumen true false = .besteht ∧ stellungnahmeEinzuraeumen false true = .besteht ∧ stellungnahmeEinzuraeumen false false = .nichtGeregelt ∧
