@@ -466,8 +466,8 @@ example : wechselkennzeichen [35250, 62640] = 62640 ∧ wechselkennzeichen [] = 
 
 /-! ## Sätze -/
 
-/-- Befund: Ein rein elektrischer Pkw zahlt immer mindestens 5,50 Euro im Monat, ganz gleich wie klein
-    Leistung und Gewicht sind. -/
+/-- Befund: Ein rein elektrischer Pkw zahlt immer mindestens 5,50 Euro im Monat (5500 Tausendstel Euro), ganz
+    gleich wie klein Leistung und Gewicht sind. -/
 theorem elektro_pkw_zahlt_immer (kw kg : Nat) : 5500 ≤ elektroPkw kw kg := by
   unfold elektroPkw kwTeilElektroPkw kgTeilElektroPkw stufen
   omega
