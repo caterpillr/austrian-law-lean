@@ -99,6 +99,7 @@ Gelesen und nicht übernommen:
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **‚Die in demselben Jahre noch nicht beeidigt worden sind‘ in § 240a Abs 1 Satz 1:** Das Modell liest den Relativsatz als Umfang der Pflicht: Wer im Kalenderjahr schon beeidigt ist, muss nicht erneut beeidigt werden (‚ausgeschlossen‘, gestützt auf Abs 3 Satz 1); der Text sagt es nicht ausdrücklich. Das Kalenderjahr ist keine Frist nach § 84, es wird über die Jahreszahlen verglichen.
+* **‚Nur solche, die keinem Religionsbekenntnis angehören …, werden durch Handschlag verpflichtet‘ in § 240a Abs 2 Satz 2:** ‚Nur‘ nennt eine notwendige Bedingung: Wer zu keiner der beiden Gruppen gehört, wird nicht durch Handschlag verpflichtet (‚ausgeschlossen‘). Dass jemand aus der Gruppe durch Handschlag verpflichtet werden muss, sagt der Text nicht; das Modell führt es als Lesart-Eingabe (`handschlagStattEid`), bei ‚offen‘ ist das Ergebnis ‚offen‘, bei ‚nein‘ ‚nicht geregelt‘ (Beispiele in `beeidigung_beispiele_240a`). Nachgezogen im Review zu StPO Paket 12 (§ 305 Abs 2 Satz 2 ruft dieselbe Funktion auf).
 * **‚In Begleitung einer Wache‘ in § 239 Satz 2:** Der Satz sagt nicht, ob die Wache auch bei nicht inhaftierten Angeklagten zulässig ist; das Modell rechnet nur die Pflicht in Untersuchungshaft und lässt sonst ‚nicht geregelt‘.
 * **‚Soweit sie nicht erst für einen späteren Zeitpunkt vorgeladen worden sind‘ in § 241 Abs 1 Satz 1:** Das Modell liest den Nebensatz als Grenze der Pflicht zum Aufruf (‚ausgeschlossen‘ für später Geladene).
 * **‚Bei mehreren Angeklagten‘ in § 244 Abs 1 Satz 3:** Das Modell liest ‚mehreren‘ als mindestens zwei; bei einem Angeklagten sagt der Satz nichts.
@@ -107,7 +108,7 @@ Gelesen und nicht übernommen:
 
 * **Beginn und Erscheinen (`beginn_beispiele_239`, `erscheinen_beispiele_239`):** Die Verhandlung beginnt mit dem Aufruf in Anwesenheit; der Angeklagte erscheint ungefesselt; die Zuschaltung ist nur in den Fällen des § 174 Abs 1 möglich; eine Fesselung macht das Urteil nicht nichtig.
 * **Befragung (`befragung_beispiele_240`):** Die persönlichen Verhältnisse des Angeklagten sind zu erfragen, andere erforderlichenfalls.
-* **Beeidigung der Schöffen (`beeidigung_beispiele_240a`):** Je Kalenderjahr einmal, Eid oder bei fehlendem Bekenntnis oder Eidesverbot Handschlag; ohne Beeidigung im Jahr Nichtigkeit, sonst nicht.
+* **Beeidigung der Schöffen (`beeidigung_beispiele_240a`):** Je Kalenderjahr einmal, Eid oder bei fehlendem Bekenntnis oder Eidesverbot Handschlag (‚nur‘ ist notwendige Bedingung: ohne Gruppenzugehörigkeit kein Handschlag; die Zugehörigkeit allein löst ihn nach dem Text nicht aus, das ist eine Lesart-Eingabe); ohne Beeidigung im Jahr Nichtigkeit, sonst nicht.
 * **Zeugen (`aufruf_beispiele_241`):** Zeugen und Sachverständige werden aufgerufen, soweit sie nicht für später geladen sind; der Vorsitzende kann Sachverständige im Saal behalten.
 * **Anklagevortrag (`anklagevortrag_beispiele_244`):** Alle Anklagepunkte außer den entfallenen, mit Bezug auf jeden Angeklagten; nach dem Vortrag vergewissert sich der Vorsitzende; Mängel des Vortrags begründen keine Nichtigkeit.
 
@@ -115,7 +116,7 @@ Gelesen und nicht übernommen:
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 53 Mutanten, 53 gültig, 51 getötet, 2 überlebt, 0 ungültig. Die 2 Überlebenden vertauschen nur die Operanden von `Wertung.oder` und `Wertung.und`; sie sind gleichwertig. Der Satz `befragung_beispiele_240` hat keinen brechenden Mutanten des Werkzeugs; von Hand: ohne die Rolle des Befragten (`befragungUeber`) schlagen die Beispiele zu Zeugen und Sachverständigen fehl.
+Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026, nach dem Fix an `handschlagStattEid`): 54 Mutanten, 53 gültig, 51 getötet, 2 überlebt, 1 ungültig. Die 2 Überlebenden vertauschen nur die Operanden von `Wertung.oder` (in `handschlagStattEid`) und `Wertung.und` (in `aufhebungDurchNichtigkeitsbeschwerdeZurWahrungDesGesetzes`); sie sind gleichwertig. Der Satz `befragung_beispiele_240` hat keinen brechenden Mutanten des Werkzeugs; von Hand: ohne die Rolle des Befragten (`befragungUeber`) schlagen die Beispiele zu Zeugen und Sachverständigen fehl. Definitionen ohne gültigen Mutanten: `vorlageEntspricht`, `gehoertZurHauptverhandlung`, `befragungUeber`, `vorkehrungenGegenVerabredung`, `verbleibenImSitzungssaal`, `begruendungImVortrag`, `nichtigkeitWegen`, `imEinzelnenImProtokoll`.
 
 ## Nicht modelliert
 
@@ -268,11 +269,14 @@ def beeidigungErforderlich (jahrDerLetztenBeeidigung : Option Nat) (jahrDerVerha
     | .ausgeschlossen => .besteht
     | a => a
 
-/-- § 240a Abs 2: Jeder Schöffe wird einzeln aufgerufen und antwortet: ‚Ich schwöre, so wahr mir Gott helfe.‘; das Religionsbekenntnis macht keinen Unterschied (Satz 1). Nur solche, die keinem Religionsbekenntnis angehören oder deren Bekenntnis die Eidesleistung untersagt, werden durch Handschlag verpflichtet (Satz 2): Die Verpflichtung durch Handschlag besteht (`besteht`) bei einem dieser Merkmale, sonst ist sie `ausgeschlossen` (es bleibt beim Eid).
+/-- § 240a Abs 2: Jeder Schöffe wird einzeln aufgerufen und antwortet: ‚Ich schwöre, so wahr mir Gott helfe.‘; das Religionsbekenntnis macht keinen Unterschied (Satz 1). Nur solche, die keinem Religionsbekenntnis angehören oder deren Bekenntnis die Eidesleistung untersagt, werden durch Handschlag verpflichtet (Satz 2). ‚Nur‘ nennt eine notwendige Bedingung: Gehört der Schöffe zu keiner der beiden Gruppen, ist die Verpflichtung durch Handschlag `ausgeschlossen` (es bleibt beim Eid). Gehört er zu einer Gruppe, sagt der Text nicht, dass er durch Handschlag verpflichtet werden muss (er nennt die Gruppe als Schranke, nicht als Auslöser): Ob die Zugehörigkeit hinreicht (Lesart, dritte Eingabe: `ja` die Zugehörigkeit löst den Handschlag aus, `nein` sie tut es nicht), entscheidet die Lesart-Wertung; `ja` gibt `besteht`, `nein` `nichtGeregelt`, `offen` `offen`. Bei offener Zugehörigkeit bleibt es `offen`, wenn keine der beiden Gruppen feststeht.
     * @key p240a/abs2/satz1
     * @key p240a/abs2/satz2 -/
-def handschlagStattEid (keinBekenntnis bekenntnisUntersagtEid : Wertung) : Ausgang :=
-  vonWertungAusloesend (Wertung.oder keinBekenntnis bekenntnisUntersagtEid)
+def handschlagStattEid (keinBekenntnis bekenntnisUntersagtEid zugehoerigkeitLoestHandschlagAus : Wertung) : Ausgang :=
+  match Wertung.oder keinBekenntnis bekenntnisUntersagtEid with
+  | .nein => .ausgeschlossen
+  | .ja => vonWertungHinreichend zugehoerigkeitLoestHandschlagAus
+  | .offen => .offen
 
 /-- § 240a Abs 3 Satz 2: Die Beeidigung ist im Verhandlungsprotokoll und fortlaufend in einem besonderen Buche zu beurkunden (Ordnungsvorschrift: ist beides geschehen, `besteht`, sonst `nichtGeregelt`; die Unterlassung begründet keine Nichtigkeit, RS0098251).
     * Rechtsprechung zu § 240a. -/
@@ -305,8 +309,11 @@ theorem beeidigung_beispiele_240a :
     beeidigungGilt 2026 2026 = .besteht ∧ beeidigungGilt 2025 2026 = .ausgeschlossen ∧ beeidigungGilt 2026 2025 = .nichtGeregelt ∧
     beeidigungErforderlich none 2026 = .besteht ∧ beeidigungErforderlich (some 2026) 2026 = .ausgeschlossen ∧
     beeidigungErforderlich (some 2025) 2026 = .besteht ∧ beeidigungErforderlich (some 2027) 2026 = .nichtGeregelt ∧
-    handschlagStattEid .ja .nein = .besteht ∧ handschlagStattEid .nein .ja = .besteht ∧ handschlagStattEid .nein .nein = .ausgeschlossen ∧
-    handschlagStattEid .nein .offen = .offen ∧
+    handschlagStattEid .ja .nein .ja = .besteht ∧ handschlagStattEid .nein .ja .ja = .besteht ∧ handschlagStattEid .nein .nein .ja = .ausgeschlossen ∧
+    handschlagStattEid .nein .nein .nein = .ausgeschlossen ∧ handschlagStattEid .nein .nein .offen = .ausgeschlossen ∧
+    handschlagStattEid .ja .nein .nein = .nichtGeregelt ∧ handschlagStattEid .nein .ja .nein = .nichtGeregelt ∧
+    handschlagStattEid .ja .nein .offen = .offen ∧ handschlagStattEid .ja .offen .nein = .nichtGeregelt ∧
+    handschlagStattEid .nein .offen .ja = .offen ∧ handschlagStattEid .offen .offen .ja = .offen ∧
     beurkundungErfuellt true true = .besteht ∧ beurkundungErfuellt true false = .nichtGeregelt ∧ beurkundungErfuellt false true = .nichtGeregelt ∧
     nichtigkeitWegenSchoeffenbeeidigung false = .besteht ∧ nichtigkeitWegenSchoeffenbeeidigung true = .ausgeschlossen ∧
     besetzungswidrigWegenFehlenderBeeidigung true = .ausgeschlossen ∧ besetzungswidrigWegenFehlenderBeeidigung false = .nichtGeregelt ∧
