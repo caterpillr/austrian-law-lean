@@ -797,7 +797,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/AlVG/KontrollmeldungAuszahlung.lean"
+        "AustrianLawLean/AlVG/KontrollmeldungAuszahlung.lean",
+        "AustrianLawLean/AlVG/KontrollmeldungAuszahlungAllaussagen.lean"
       ]
     },
     {
@@ -810,7 +811,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/AlVG/KontrollmeldungAuszahlung.lean"
+        "AustrianLawLean/AlVG/KontrollmeldungAuszahlung.lean",
+        "AustrianLawLean/AlVG/KontrollmeldungAuszahlungAllaussagen.lean"
       ]
     },
     {
@@ -823,7 +825,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/AlVG/KontrollmeldungAuszahlung.lean"
+        "AustrianLawLean/AlVG/KontrollmeldungAuszahlung.lean",
+        "AustrianLawLean/AlVG/KontrollmeldungAuszahlungAllaussagen.lean"
       ]
     },
     {
@@ -849,7 +852,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/AlVG/KontrollmeldungAuszahlung.lean"
+        "AustrianLawLean/AlVG/KontrollmeldungAuszahlung.lean",
+        "AustrianLawLean/AlVG/KontrollmeldungAuszahlungAllaussagen.lean"
       ]
     },
     {
@@ -875,7 +879,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/AlVG/KontrollmeldungAuszahlung.lean"
+        "AustrianLawLean/AlVG/KontrollmeldungAuszahlung.lean",
+        "AustrianLawLean/AlVG/KontrollmeldungAuszahlungAllaussagen.lean"
       ]
     },
     {

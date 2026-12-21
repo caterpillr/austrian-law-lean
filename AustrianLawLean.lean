@@ -341,6 +341,7 @@ import AustrianLawLean.AlVG.Evaluierung83
 import AustrianLawLean.AlVG.Gesetzeskopf
 import AustrianLawLean.AlVG.Inkrafttreten79
 import AustrianLawLean.AlVG.KontrollmeldungAuszahlung
+import AustrianLawLean.AlVG.KontrollmeldungAuszahlungAllaussagen
 import AustrianLawLean.AlVG.KrankenfuersorgePflegekarenz
 import AustrianLawLean.AlVG.KrankenversicherungLeistungsbezug
 import AustrianLawLean.AlVG.Leistungshoehe
@@ -1306,6 +1307,7 @@ import AustrianLawLean.Fragen.Koerperverletzung
 import AustrianLawLean.Fragen.Kohleabgabe
 import AustrianLawLean.Fragen.KommunalsteuerAllaussagen
 import AustrianLawLean.Fragen.Konsumentenschutz
+import AustrianLawLean.Fragen.KontrollmeldungAllaussagen
 import AustrianLawLean.Fragen.Kopftuchverbot
 import AustrianLawLean.Fragen.Kraftstoff
 import AustrianLawLean.Fragen.Krankenstand
