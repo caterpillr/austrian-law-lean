@@ -41,6 +41,7 @@ from __future__ import annotations
 
 import argparse
 import datetime
+import functools
 import json
 import re
 import sys
@@ -144,6 +145,12 @@ def _alle_namen_und_map(kuerzel: set[str]) -> tuple[list[str], dict[str, str]]:
 
 
 def _baue_fundstellen_muster(kuerzel: set[str]) -> tuple[re.Pattern[str], re.Pattern[str], dict[str, str]]:
+    return _baue_fundstellen_muster_fuer(frozenset(kuerzel))
+
+
+@functools.lru_cache(maxsize=4)
+def _baue_fundstellen_muster_fuer(kuerzel: frozenset[str]) -> tuple[re.Pattern[str], re.Pattern[str], dict[str, str]]:
+    """Die Muster je Menge von Kürzeln einmal bauen (`finde_fundstellen` wird für jede der rund 3000 Dateien gerufen)."""
     namen, kanon = _alle_namen_und_map(kuerzel)
     alt = "|".join(re.escape(k) for k in namen)
     # 1. Vorwärts: `<Kürzel/Langform> [des BMF] [sagen] [in] Rz <Nr>` (inkl. Aufzählungen mit `,` / `und`)
@@ -163,7 +170,7 @@ def _baue_fundstellen_muster(kuerzel: set[str]) -> tuple[re.Pattern[str], re.Pat
 
 def finde_fundstellen(text: str, kuerzel: set[str]) -> list[tuple[str, str]]:
     """Liefert sortierte eindeutige `(richtlinie, rz)`-Paare aus einem Lean-Quelltext."""
-    if not kuerzel:
+    if not kuerzel or "Rz" not in text:   # beide Muster verlangen „Rz“
         return []
     pat_vor, pat_rueck, kanon = _baue_fundstellen_muster(kuerzel)
     gefunden: set[tuple[str, str]] = set()
@@ -609,6 +616,8 @@ def pruefe_zitate(root: Path, kuerzel: set[str]) -> tuple[list[str], int, dict[s
         for start_zeile, abschnitt in _teile_abschnitte(src):
             if abschnitt.lstrip().startswith(_ABSCHNITTSGRENZE_PREFIXE):
                 aktuelle_rl = None
+            if "Rz" not in abschnitt:   # ohne „Rz“ findet keines der Muster etwas: `treffer` bliebe leer
+                continue
 
             zitate_treffer = [(m.start(), m.end(), m.group(1)) for m in _ZITAT_RE.finditer(abschnitt)]
             zitat_spannen = [(a, b) for a, b, _ in zitate_treffer]

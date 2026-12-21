@@ -17,6 +17,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -251,6 +252,76 @@ class NachmergenTest(unittest.TestCase):
         self.assertEqual(stand_daten.nachmergen_befehl(self.w), 1)
         self.assertIn("<<<<<<<", (self.w / "stand" / "ABGB-10001622.json").read_text(encoding="utf-8"))
         self.assertTrue(stand_daten.pruefen(self.w))   # bleibt rot, bis von Hand gelöst
+
+
+class JudikaturGesetzTest(unittest.TestCase):
+    """`judikatur_gesetz`: längster Kurzname am Anfang der Norm, der am Wortende steht (BGB gegen BGBl)."""
+    G1, G2 = (None, "1"), (None, "2")
+
+    def test_wortgrenze_bgb_gegen_bgbl(self):
+        ziele = {"BGB": self.G1}
+        self.assertIsNone(stand_daten.judikatur_gesetz("BGBl", ziele))
+        self.assertIsNone(stand_daten.judikatur_gesetz("BGBl. I Nr. 1/2000", ziele))
+        self.assertIsNone(stand_daten.judikatur_gesetz("BGB1", ziele))
+        self.assertEqual(stand_daten.judikatur_gesetz("BGB § 1", ziele), self.G1)
+        self.assertEqual(stand_daten.judikatur_gesetz("BGB", ziele), self.G1)
+        self.assertEqual(stand_daten.judikatur_gesetz("BGB§1", ziele), self.G1)
+        self.assertEqual(stand_daten.judikatur_gesetz("BGB/1", ziele), self.G1)
+
+    def test_laengster_anfang_und_kuerzerer_bei_abweichender_grenze(self):
+        ziele = {"EM": self.G2, "EMRK": self.G1, "AB": self.G2, "ABGB": self.G1}
+        self.assertEqual(stand_daten.judikatur_gesetz("EMRK Art 6", ziele), self.G1)
+        self.assertEqual(stand_daten.judikatur_gesetz("EM RK", ziele), self.G2)          # EMRK passt nicht, der kürzere Anfang schon
+        self.assertEqual(stand_daten.judikatur_gesetz("ABGB §1", ziele), self.G1)
+        self.assertIsNone(stand_daten.judikatur_gesetz("ABGBx §1", ziele))               # weder ABGB noch AB steht am Wortende
+        self.assertIsNone(stand_daten.judikatur_gesetz("StGB §1", ziele))
+        self.assertIsNone(stand_daten.judikatur_gesetz("", ziele))
+
+    def test_mehrdeutiger_laengster_kurzname_gilt(self):
+        """Ist der längste Kurzname mehrdeutig (Wert None), wird nicht auf einen kürzeren ausgewichen."""
+        ziele = {"ABGB": None, "AB": self.G2}
+        self.assertIsNone(stand_daten.judikatur_gesetz("ABGB §1", ziele))
+
+    def test_leerer_kurzname_als_letzter_ausweg(self):
+        self.assertEqual(stand_daten.judikatur_gesetz("§ 1", {"": self.G1}), self.G1)
+
+
+class NamenRevTest(unittest.TestCase):
+    def _repo(self, w: Path) -> None:
+        def git(*a):
+            subprocess.run(["git", "-C", str(w), *a], check=True, capture_output=True)
+        git("init", "-q")
+        git("config", "user.email", "t@example.invalid")
+        git("config", "user.name", "Test")
+        d = {"stand": "2026-01-01", "normen": [norm("ÄndG", "20000001", "1", "NOR1"), norm("BGB", "20000002", "1", "NOR2")]}
+        stand_daten.speichern(d, w / "stand")
+        git("add", "-A")
+        git("commit", "-qm", "x")
+
+    def test_namen_aus_der_revision(self):
+        with tempfile.TemporaryDirectory() as t:
+            w = Path(t)
+            self._repo(w)
+            namen = stand_daten._namen_rev("HEAD", w)
+            self.assertEqual(sorted(namen.values()), sorted(f.name for f in (w / "stand").glob("*.json")
+                                                            if f.name not in (stand_daten.KOPF, stand_daten.ALLGEMEIN)))
+            self.assertEqual(set(namen), {(None, "20000001"), (None, "20000002")})
+
+    def test_fehlendes_objekt_meldet_klar(self):
+        with tempfile.TemporaryDirectory() as t:
+            w = Path(t)
+            self._repo(w)
+            echt = subprocess.run
+
+            def run(cmd, *a, **k):
+                if cmd[:3] == ["git", "cat-file", "--batch"]:
+                    return subprocess.CompletedProcess(cmd, 0, stdout=b"HEAD:stand/x.json missing\n", stderr=b"")
+                return echt(cmd, *a, **k)
+            with unittest.mock.patch.object(stand_daten.subprocess, "run", run):
+                with self.assertRaisesRegex(RuntimeError, "keine Datei der Revision.*missing"):
+                    stand_daten._namen_rev("HEAD", w)
+                with self.assertRaisesRegex(RuntimeError, "keine Datei der Revision.*missing"):
+                    stand_daten.laden_rev("HEAD", w)
 
 
 class LadenRevTest(unittest.TestCase):

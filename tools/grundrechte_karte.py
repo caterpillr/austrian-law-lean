@@ -29,6 +29,7 @@ Seitengröße: `AGENTS.md` 3b, Wächter `verify/check_seitengroesse.sh`).
 """
 from __future__ import annotations
 
+import functools
 import html
 import json
 import re
@@ -71,6 +72,7 @@ def datei_text(datei: str) -> str | None:
     return _TEXTE[datei]
 
 
+@functools.cache
 def text_ohne_luecken(datei: str) -> str:
     """Wie `datei_text`, ohne die Abschnitte „Nicht modelliert“ und „Nicht nachgerechnet“: Was dort steht, ist ausdrücklich
     nicht gerechnet, eine Erwähnung des Artikels dort ist keine Verwendung (Beziehungen der Karte)."""
@@ -93,8 +95,10 @@ def importe_der_bibliothek() -> set[str]:
     return {m.replace(".", "/") + ".lean" for m in re.findall(r"^import AustrianLawLean\.(\S+)$", t, re.M)}
 
 
+@functools.cache
 def importgraph() -> dict[str, set[str]]:
-    """Datei → Dateien, die sie direkt importiert (nur Module der Bibliothek)."""
+    """Datei → Dateien, die sie direkt importiert (nur Module der Bibliothek). Je Lauf einmal gelesen (die Seiten rufen es mehrfach);
+    wer das Ergebnis erhält, ändert es nicht."""
     graph: dict[str, set[str]] = {}
     for p in sorted(LEAN.rglob("*.lean")):
         rel = p.relative_to(LEAN).as_posix()
@@ -150,6 +154,23 @@ def muster_fuer(schluessel: list[str]) -> re.Pattern[str] | None:
     return re.compile(rf"{zeichen}\s?{n}{ende}{ZUSATZ}{filler}\s+{alias}\b|\b{alias}\s+{zeichen}\s?{n}{ende}")
 
 
+def vorfilter_fuer(schluessel: list[str]) -> str | None:
+    """Teil des Musters von `muster_fuer`, der in jedem Treffer vorkommen muss (Gesetzeskürzel): Steht er nicht im Text, lohnt
+    die Suche mit dem ganzen Muster nicht (nur eine Beschleunigung, das Ergebnis ist gleich)."""
+    kurz, art, _ = schluessel
+    m = re.fullmatch(r"MRK (\d+)\. ZP", kurz)
+    if m and art == "Art":
+        return r"(?:ZP|Zusatzprotokoll)"
+    return ALIAS.get(kurz)
+
+
+@functools.cache
+def _vorfilter_trifft(vorfilter: str, datei: str, mit_luecken: bool) -> bool:
+    t = (datei_text(datei) or "") if mit_luecken else text_ohne_luecken(datei)
+    return re.search(vorfilter, t) is not None
+
+
+@functools.cache
 def sammlung_dateien() -> dict[str, list[str]]:
     return {s: sorted(f"{s}/{p.name}" for p in (LEAN / s).glob("*.lean")) for s in SAMMLUNGEN}
 
@@ -170,14 +191,14 @@ def beziehungen(eintrag: dict, stand: dict, sammlungen: dict[str, list[str]], gr
         normen += norm_eintraege(stand, s)
     zitierende = {d.removeprefix("AustrianLawLean/") for n in normen for d in n.get("dateien", [])}
     dokumente = sorted({n["dokumentnummer"] for n in normen if n.get("dokumentnummer")})
-    muster = [m for m in (muster_fuer(s) for s in eintrag["norm"]) if m]
+    muster = [(m, vorfilter_fuer(s)) for s in eintrag["norm"] if (m := muster_fuer(s))]
     out: dict = {"normen": normen, "dokumente": dokumente}
     for s in SAMMLUNGEN:
         treffer = set()
         for d in sammlungen[s]:
             if d in zitierende:
                 treffer.add(d)
-            elif muster and any(m.search(text_ohne_luecken(d)) for m in muster):
+            elif any(_vorfilter_trifft(vf, d, False) and m.search(text_ohne_luecken(d)) for m, vf in muster):
                 # Ein Praxisfall nennt oft Artikel aus dem Referat der Entscheidung oder dem Vorbringen; er rechnet nur, was
                 # er importiert. Dort zählt ein Treffer im Text nur, wenn der Praxisfall ein Modul des Eintrags importiert.
                 if s == "Praxisfaelle" and not (graph.get(d, set()) & set(eintrag["module"])):
@@ -190,7 +211,7 @@ def beziehungen(eintrag: dict, stand: dict, sammlungen: dict[str, list[str]], gr
         verz = datei.split("/")[0]
         if verz.endswith(".lean") or verz in KEIN_EINFACHGESETZ or datei in haeufigkeit:
             return
-        if geteilt and datei not in zitierende and not any(m.search(datei_text(datei) or "") for m in muster):
+        if geteilt and datei not in zitierende and not any(_vorfilter_trifft(vf, datei, True) and m.search(datei_text(datei) or "") for m, vf in muster):
             return
         einfach[verz][datei].add(via)
 
