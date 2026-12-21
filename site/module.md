@@ -348,6 +348,7 @@
 | [`AlVG/KontrollmeldungAuszahlung.lean`](AustrianLawLean/AlVG/KontrollmeldungAuszahlung.lean) | §§ 49, 50, 51, 52, 53, 54, 55 AlVG | `verlust_beispiele`, `anzeige_beispiele`, `cent_beispiele` |
 | [`AlVG/KrankenfuersorgePflegekarenz.lean`](AustrianLawLean/AlVG/KrankenfuersorgePflegekarenz.lean) | §§ 31, 32 AlVG | `feststehend_schlaegt_offen`, `abs3_gleiche_voraussetzungen`, `hoechstdauer_beispiele` |
 | [`AlVG/KrankenversicherungLeistungsbezug.lean`](AustrianLawLean/AlVG/KrankenversicherungLeistungsbezug.lean) | §§ 40, 40a, 41, 42, 43, 43a AlVG | `beitragsgrundlage_ist_leistung`, `ausgleich_schliesst`, `krankengeld_beispiele` |
+| [`AlVG/KrankenversicherungLeistungsbezugAllaussagen.lean`](AustrianLawLean/AlVG/KrankenversicherungLeistungsbezugAllaussagen.lean) | §§ 41, 42, 43a AlVG (Allaussagen) | `abgeltungstage_null_gdw`, `ausgleich_nach_zwoelf_monaten`, `einmalzahlung_jaenner_staffel_gdw` |
 | [`AlVG/Leistungshoehe.lean`](AustrianLawLean/AlVG/Leistungshoehe.lean) | §§ 20, 21a AlVG | `tagesbetrag_beispiele`, `kind_beispiele`, `partner_beispiele`, `familienzuschlag_beispiele`, `anpassung_beispiele`, `dauerstufe_beispiele` |
 | [`AlVG/Notstandshilfe.lean`](AustrianLawLean/AlVG/Notstandshilfe.lean) | §§ 33, 36 AlVG, VwGH Ra 2024/08/0048 | `notstandshilfe_nie_hoeher`, `notstandshilfe_beispiele` |
 | [`AlVG/NotstandshilfeEinkommen.lean`](AustrianLawLean/AlVG/NotstandshilfeEinkommen.lean) | §§ 35, 36a, 36b, 36c, 37, 38 AlVG | `einkommen_beispiele`, `mitteilungsfrist_beispiele`, `fortbezug_beispiele` |

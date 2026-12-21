@@ -343,6 +343,7 @@ import AustrianLawLean.AlVG.Inkrafttreten79
 import AustrianLawLean.AlVG.KontrollmeldungAuszahlung
 import AustrianLawLean.AlVG.KrankenfuersorgePflegekarenz
 import AustrianLawLean.AlVG.KrankenversicherungLeistungsbezug
+import AustrianLawLean.AlVG.KrankenversicherungLeistungsbezugAllaussagen
 import AustrianLawLean.AlVG.Leistungshoehe
 import AustrianLawLean.AlVG.Notstandshilfe
 import AustrianLawLean.AlVG.NotstandshilfeEinkommen
@@ -1320,6 +1321,7 @@ import AustrianLawLean.Fragen.Kopftuchverbot
 import AustrianLawLean.Fragen.Kraftstoff
 import AustrianLawLean.Fragen.Krankenstand
 import AustrianLawLean.Fragen.Krankenversicherung
+import AustrianLawLean.Fragen.KrankenversicherungLeistungsbezugAllaussagen
 import AustrianLawLean.Fragen.Kriegsopfer
 import AustrianLawLean.Fragen.Krypto
 import AustrianLawLean.Fragen.KuendigungDauerschuld
