@@ -74,7 +74,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 264 (6 Tr
 
 **Rechtsprechung:** OGH RS0003553, 7Ob255/57, 1957-10-02: »die Exekutionsordnung knüpft weder an die Unterlassung dieser Zustellung noch an einen entgegen der Vorschrift des § 266 Abs 1 EO durchgeführten Verkauf Nichtigkeitsfolgen.«
 
-**Modell:** `ungueltigNach266` gibt bei einem Verkauf entgegen Abs 1 nach dem Wortlaut ‚nicht geregelt‘ (der Text nennt keine Folge), nach der Rechtsprechung für die Ungültigkeit `ausgeschlossen`; zusammen `offen` (`ungueltig266_sichten`).
+**Modell:** `ungueltigNach266` gibt bei einem Verkauf entgegen Abs 1 nach dem Wortlaut ‚nicht geregelt‘ (der Text nennt keine Folge), nach der Rechtsprechung ist die Ungültigkeit ausgeschlossen; zusammen offen (`ungueltig266_sichten`).
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
@@ -90,8 +90,8 @@ Das Modul `Verkauf264` bildet §§ 264 bis 268 EO in Definitionen und Sätzen ab
 
 * **§ 264 Satz 2 (`aufschub264_satz2`):** Für alle Lesarten und möglichen Eingaben besteht bei einer Forderung nach § 321 keine Pflicht zur Aufschiebung.
 * **§ 264 mit § 249a Abs 1 Z 3 (`aufschub264_mit_249a`):** Für alle Lesarten, Beträge und Wertungen: wo § 264 aufschiebt, ist Z 3 des § 249a mit demselben Erlös nicht erfüllt.
-* **Fristende auf einem Feiertag (`innehalten264a_feiertag`, `innehalten264a_grenze`):** Innehalten ab 8. 8. 2026: die vier Monate enden am Feiertag 8. 12. oder am 9. 12. (`offen`), ab 10. 12. ausgeschlossen; Beginn am 31. 5.: Ende am 30. 9.
-* **§ 266 (`verkauf266_ohne_sicherheit`, `verkauf266_beide_strenger`):** Für alle Lesarten und Wertungen ist der Verkauf vor Rechtskraft nur wegen Wertverlusts ohne Sicherheit ausgeschlossen; die Lesart ‚beide Fälle‘ ist strenger.
+* **Fristende auf einem Feiertag (`innehalten264a_feiertag`, `innehalten264a_grenze`):** Innehalten ab 8. 8. 2026: die vier Monate enden am Feiertag 8. 12. oder am 9. 12. (am 9. 12. offen), ab 10. 12. ausgeschlossen; Beginn am 31. 5.: Ende am 30. 9.
+* **§ 266 (`verkauf266_ohne_sicherheit`, `verkauf266_sperre_abs2`, `verkauf266_beide_strenger`):** Für alle Lesarten und Wertungen ist der Verkauf vor Rechtskraft nur wegen Wertverlusts ohne Sicherheit ausgeschlossen, ebenso stets vor Leistung einer bestimmten Sicherheit (Abs 2); die Lesart ‚beide Fälle‘ ist strenger.
 * **§ 267 mit § 139 (`beitritt267_wie_139`, `beitritt267_gegen_139`):** Für alle Folgen und Einleitungen rechnet § 139 bei vorliegender Anmerkung wie § 267; ohne Anmerkung schließt nur § 267 das besondere Verfahren aus.
 * **§ 268 Abs 1 Z 1 mit § 261 Abs 3 (`preis268_grenzen`):** Der Börsenpreis des Verkaufstags auf den Cent genau.
 
@@ -108,8 +108,10 @@ Werkzeug `tools/mutiere.py` mit `-j 1`, Verzeichnis `~/scratch/mut/eo/Verkauf264
 
 * `aufschub264`, `innehalten264a`, `verkauf266` und `ungueltig266` mit vertauschten Lesarten oder Sichten: `beide5b` ist symmetrisch.
 * `bewilligung265` und `umstaende266` (zwei Stellen) mit vertauschten Argumenten von `Wertung.und` oder `Wertung.oder`: symmetrisch.
-* `vorbehalt264` mit anderem dritten Argument von `Bewilligung7.beschraenkung14` in der Sicht des Wortlauts (diese Sicht liest es nicht) und mit `ja` statt `offen`, wenn die Sichten des § 14 auseinandergehen (unerreichbar: ohne Pfandrechtsbegründung neben Forderungsexekution greift § 14 in beiden Sichten gleich).
+* `vorbehalt264` mit anderem dritten Argument von `Bewilligung7.beschraenkung14` in der Sicht des Wortlauts (diese Sicht liest es nicht) und mit ja statt offen, wenn die Sichten des § 14 auseinandergehen (unerreichbar: ohne Pfandrechtsbegründung neben Forderungsexekution greift § 14 in beiden Sichten gleich).
 * `ungueltig266` mit verneintem Verstoß in der Sicht des Wortlauts: diese Sicht liest ihn nicht.
+
+Nachlauf nach dem Review (Abs 2 als eigene Sperre in jeder Lesart), `--def verkaufNach266 --def verkauf266`: 26 Mutanten, 18 gültig, 16 getötet, 2 überlebt, 8 ungültig; die Überlebenden vertauschen die Argumente von `Wertung.und` und von `beide5b` (symmetrisch).
 
 Ohne gültigen Mutanten blieben `freihand268`, `namenspapier268`, `verwalter268` und `bekanntmachung268` (reine Muster oder Aufrufe); ihre Werte prüfen `freihand268_beispiele` und `verwalter268_grenzen`.
 
@@ -284,21 +286,24 @@ def umstaende266 (l : Lesart266) (verderblich wertverlust sicherheit : Wertung) 
   | .nurWertverlust => Wertung.oder verderblich (Wertung.und wertverlust sicherheit)
   | .beideFaelle => Wertung.und (Wertung.oder verderblich wertverlust) sicherheit
 
-/-- **§ 266 Abs 1 und 2 (je Lesart):** Darf vor Eintritt der Rechtskraft der Pfändungsbewilligung (Tatsache) zum Verkauf geschritten werden? ‚nur dann …, wenn‘ die Umstände vorliegen (`umstaende266`): notwendige Bedingung (fehlen sie, `ausgeschlossen`; liegen sie vor, ‚nicht geregelt‘). Abs 2: Vor Leistung der Sicherheit ‚darf der Verkauf nicht stattfinden‘, wo die Lesart eine Sicherheit verlangt (in `umstaende266` enthalten). Nach Eintritt der Rechtskraft sagt § 266 nichts. Unmögliche Sicherheit (`sicherheit266` gibt `none`): `none`.
+/-- **§ 266 Abs 1 und 2 (je Lesart):** Darf vor Eintritt der Rechtskraft der Pfändungsbewilligung (Tatsache) zum Verkauf geschritten werden? ‚nur dann …, wenn‘ die Umstände vorliegen (`umstaende266`): notwendige Bedingung (fehlen sie, `ausgeschlossen`; liegen sie vor, ‚nicht geregelt‘). Abs 2: Hat das Exekutionsgericht eine Sicherheit bestimmt (Tatsache), ‚darf der Verkauf nicht stattfinden‘ vor ihrer Leistung (`sicherheit266`), in jeder Lesart; die Lesart betrifft nur Abs 1. Nach Eintritt der Rechtskraft sagt § 266 nichts. Unmögliche Sicherheit (`sicherheit266` gibt `none`) und eine geleistete Sicherheit, die nicht bestimmt ist: `none`.
     * @key p266/abs1
     * @key p266/abs2 -/
-def verkaufNach266 (l : Lesart266) (rechtskraeftig : Bool) (verderblich wertverlust : Wertung) (sicherheit : Option Wertung) :
-    Option Ausgang :=
+def verkaufNach266 (l : Lesart266) (rechtskraeftig : Bool) (verderblich wertverlust : Wertung) (bestimmt : Bool)
+    (sicherheit : Option Wertung) : Option Ausgang :=
   match sicherheit with
   | none => none
-  | some s => if rechtskraeftig then some .nichtGeregelt else some (notwendigeBedingung (umstaende266 l verderblich wertverlust s))
+  | some s =>
+    if !bestimmt && s != .nein then none
+    else if rechtskraeftig then some .nichtGeregelt
+    else some (notwendigeBedingung (Wertung.und (umstaende266 l verderblich wertverlust s) (if bestimmt then s else .ja)))
 
 /-- **§ 266 Abs 1 und 2 (beide Lesarten):** gleich, dann dieser Ausgang; sonst `offen`. `none` wie `verkaufNach266`.
     * @key p266/abs1
     * @key p266/abs2 -/
-def verkauf266 (rechtskraeftig : Bool) (verderblich wertverlust : Wertung) (sicherheit : Option Wertung) : Option Ausgang :=
-  match verkaufNach266 .nurWertverlust rechtskraeftig verderblich wertverlust sicherheit,
-      verkaufNach266 .beideFaelle rechtskraeftig verderblich wertverlust sicherheit with
+def verkauf266 (rechtskraeftig : Bool) (verderblich wertverlust : Wertung) (bestimmt : Bool) (sicherheit : Option Wertung) : Option Ausgang :=
+  match verkaufNach266 .nurWertverlust rechtskraeftig verderblich wertverlust bestimmt sicherheit,
+      verkaufNach266 .beideFaelle rechtskraeftig verderblich wertverlust bestimmt sicherheit with
   | some a, some b => some (beide5b a b)
   | _, _ => none
 
@@ -497,29 +502,37 @@ theorem sicherheit266_grenzen :
     sicherheit266 (some 100000) 100000 .offen = some .offen ∧ sicherheit266 none 100000 .ja = some .nein ∧
     sicherheit266 (some 0) 100 .ja = none := by decide
 
-/-- **§ 266 Abs 1 und 2 (Lesarten):** Verderbliche Sachen ohne Sicherheit: nach der Lesart ‚nur beim Wertverlust‘ nicht ausgeschlossen, nach ‚beide Fälle‘ ausgeschlossen, zusammen `offen`. Wertverlust ohne Sicherheit: in beiden Lesarten ausgeschlossen, nach ‚beide Fälle‘ auch bei zugleich verderblichen Sachen; mit Sicherheit in beiden nicht. Weder noch: ausgeschlossen. Nach Rechtskraft: nichts. Unmögliche Sicherheit: `none`. -/
+/-- **§ 266 Abs 1 und 2 (Lesarten):** Verderbliche Sachen, keine Sicherheit bestimmt: nach der Lesart ‚nur beim Wertverlust‘ nicht ausgeschlossen, nach ‚beide Fälle‘ ausgeschlossen, zusammen `offen`. Wertverlust ohne Sicherheit: in beiden Lesarten ausgeschlossen, nach ‚beide Fälle‘ auch bei zugleich verderblichen Sachen; mit Sicherheit in beiden nicht. Weder noch: ausgeschlossen. Nach Rechtskraft: nichts. Unmögliche Sicherheit oder eine geleistete, die nicht bestimmt ist: `none`. -/
 theorem verkauf266_lesarten :
-    verkaufNach266 .nurWertverlust false .ja .nein (some .nein) = some .nichtGeregelt ∧
-    verkaufNach266 .beideFaelle false .ja .nein (some .nein) = some .ausgeschlossen ∧
-    verkaufNach266 .beideFaelle false .ja .ja (some .nein) = some .ausgeschlossen ∧
-    verkauf266 false .ja .nein (some .nein) = some .offen ∧
-    verkauf266 false .nein .ja (some .nein) = some .ausgeschlossen ∧
-    verkauf266 false .nein .ja (some .ja) = some .nichtGeregelt ∧
-    verkauf266 false .nein .nein (some .ja) = some .ausgeschlossen ∧
-    verkauf266 false .nein .offen (some .ja) = some .offen ∧
-    verkauf266 true .nein .nein (some .nein) = some .nichtGeregelt ∧
-    verkauf266 false .ja .ja (sicherheit266 (some 0) 0 .ja) = none := by decide
+    verkaufNach266 .nurWertverlust false .ja .nein false (some .nein) = some .nichtGeregelt ∧
+    verkaufNach266 .beideFaelle false .ja .nein false (some .nein) = some .ausgeschlossen ∧
+    verkaufNach266 .beideFaelle false .ja .ja false (some .nein) = some .ausgeschlossen ∧
+    verkauf266 false .ja .nein false (some .nein) = some .offen ∧
+    verkauf266 false .nein .ja false (some .nein) = some .ausgeschlossen ∧
+    verkauf266 false .nein .ja true (some .ja) = some .nichtGeregelt ∧
+    verkauf266 false .nein .nein true (some .ja) = some .ausgeschlossen ∧
+    verkauf266 false .nein .offen true (some .ja) = some .offen ∧
+    verkauf266 true .nein .nein false (some .nein) = some .nichtGeregelt ∧
+    verkauf266 false .ja .nein true (sicherheit266 (some 100000) 99999 .ja) = some .ausgeschlossen ∧
+    verkauf266 false .ja .nein true (sicherheit266 (some 100000) 100000 .ja) = some .nichtGeregelt ∧
+    verkauf266 false .ja .nein false (some .ja) = none ∧
+    verkauf266 false .ja .ja true (sicherheit266 (some 0) 0 .ja) = none := by decide
 
 /-- **§ 266 Abs 2 (für alle Lesarten und Wertungen):** Ist der Wertverlust der einzige mögliche Grund (die Sachen verderben nicht), ist der Verkauf vor Rechtskraft ohne geleistete Sicherheit stets ausgeschlossen. -/
-theorem verkauf266_ohne_sicherheit (l : Lesart266) (w : Wertung) :
-    verkaufNach266 l false .nein w (some .nein) = some .ausgeschlossen := by
-  cases l <;> cases w <;> rfl
+theorem verkauf266_ohne_sicherheit (l : Lesart266) (w : Wertung) (b : Bool) :
+    verkaufNach266 l false .nein w b (some .nein) = some .ausgeschlossen := by
+  cases l <;> cases w <;> cases b <;> rfl
+
+/-- **§ 266 Abs 2 (für alle Lesarten und Wertungen):** Ist eine Sicherheit bestimmt und nicht geleistet, darf vor Rechtskraft nicht verkauft werden, auch bei verderblichen Sachen und in der Lesart ‚nur beim Wertverlust‘. -/
+theorem verkauf266_sperre_abs2 (l : Lesart266) (v w : Wertung) :
+    verkaufNach266 l false v w true (some .nein) = some .ausgeschlossen := by
+  cases l <;> cases v <;> cases w <;> rfl
 
 /-- **§ 266 Abs 1 (für alle Wertungen):** Was die Lesart ‚beide Fälle‘ vor Rechtskraft zulässt, lässt auch die Lesart ‚nur beim Wertverlust‘ zu. -/
-theorem verkauf266_beide_strenger (v w s : Wertung) :
-    verkaufNach266 .beideFaelle false v w (some s) = some .nichtGeregelt →
-      verkaufNach266 .nurWertverlust false v w (some s) = some .nichtGeregelt := by
-  cases v <;> cases w <;> cases s <;> decide
+theorem verkauf266_beide_strenger (v w s : Wertung) (b : Bool) :
+    verkaufNach266 .beideFaelle false v w b (some s) = some .nichtGeregelt →
+      verkaufNach266 .nurWertverlust false v w b (some s) = some .nichtGeregelt := by
+  cases v <;> cases w <;> cases s <;> cases b <;> decide
 
 /-- **§ 266 Abs 1 (Sichten), Spannung (OGH RS0003553):** Ein Verkauf entgegen Abs 1: nach dem Wortlaut keine Folge genannt, nach der Rechtsprechung keine Ungültigkeit, zusammen `offen`; ohne Verstoß sagt keine Sicht etwas. -/
 theorem ungueltig266_sichten :

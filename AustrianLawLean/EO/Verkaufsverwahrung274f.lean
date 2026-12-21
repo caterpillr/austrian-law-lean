@@ -69,7 +69,7 @@ Rechtssätze im Wortlaut:
 
 **Rechtsprechung:** OGH RS0001610, 3Ob184/88, zuletzt 3Ob144/04d, 2004-11-24: »Steht für gepfändete Gegenstände weder ein Schätz- noch ein Bleistiftwert fest, so sind sie, wenn bis zum Versteigerungstermin noch ausreichend Zeit zur Verfügung steht, zwecks Bemessung der bei der Aufschiebung der Exekution aufzuerlegenden Sicherheit zu schätzen. Dem steht § 275 Abs 2 Satz 2 EO nicht entgegen. Den Aufschiebungswerber trifft die Beweislast und die Pflicht, die Kosten der Schätzung vorzuschießen.«
 
-**Modell:** `vorgaengigNach275` gibt für das Begehren des Aufschiebungswerbers nach dem Wortlaut `ausgeschlossen` (‚nur auf Begehren … eines Gläubigers‘), nach der Rechtsprechung `besteht`, wenn weder Schätz- noch Bleistiftwert feststeht und die Zeit reicht; `kostenNach275` lässt ihn nach der Rechtsprechung vorschießen. `vorgaengig275_beispiele` zeigt den Unterschied (`offen` über beide Sichten).
+**Modell:** `vorgaengigNach275` gibt für das Begehren des Aufschiebungswerbers nach dem Wortlaut ‚ausgeschlossen‘ (‚nur auf Begehren … eines Gläubigers‘), nach der Rechtsprechung ‚besteht‘, wenn weder Schätz- noch Bleistiftwert feststeht und die Zeit reicht; `kostenNach275` lässt ihn nach der Rechtsprechung vorschießen. `vorgaengig275_beispiele` zeigt den Unterschied (‚offen‘ über beide Sichten).
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
@@ -83,13 +83,13 @@ Rechtssätze im Wortlaut:
 Das Modul `Verkaufsverwahrung274f` bildet §§ 274f, 274g, 275 und 275a EO in Definitionen und Sätzen ab; alle Sätze sind vollständig bewiesen.
 
 * **§ 274f Satz 2 mit § 274e Abs 2 (`schaden274f_nur_aufbewahrung`):** Für alle Orte und Tatsachen: Mitteilung und Schritte nach § 274e Abs 2 treffen nur, wen Satz 1 zur Aufbewahrung verpflichtet.
-* **§ 274g (`verstaendigung274g_mitgeteilt`, `verstaendigung274g_beispiele`):** Für alle Behörden und Handlungen: hat die Behörde das Pfandrecht mitgeteilt, stimmen beide Lesarten überein; sonst ist die Pflicht gegenüber der zuständigen Abgabenbehörde `offen`.
-* **§ 275 Abs 1 Satz 2 mit § 141 Abs 2 (`verschiedene275_wie_141`):** Für alle Eingaben gibt § 275 Abs 1 Satz 2 denselben Ausgang wie § 141 Abs 2, wenn ‚größere Mengen oder größerer Wert‘ an die Stelle von ‚unerlässlich‘ tritt; `besteht` heißt in § 275 eine Befugnis (‚können‘), in § 141 eine Pflicht.
+* **§ 274g (`verstaendigung274g_mitgeteilt`, `verstaendigung274g_beispiele`):** Für alle Behörden und Handlungen: hat die Behörde das Pfandrecht mitgeteilt, stimmen beide Lesarten überein; sonst ist die Pflicht gegenüber der zuständigen Abgabenbehörde ‚offen‘.
+* **§ 275 Abs 1 Satz 2 mit § 141 Abs 2 (`verschiedene275_wie_141`):** Für alle Eingaben gibt § 275 Abs 1 Satz 2 denselben Ausgang wie § 141 Abs 2, wenn ‚größere Mengen oder größerer Wert‘ an die Stelle von ‚unerlässlich‘ tritt; ‚besteht‘ heißt in § 275 eine Befugnis (‚können‘), in § 141 eine Pflicht.
 * **§ 275 Abs 2 Satz 2 (`ersatz275_grenze`):** Für alle Beträge ist der Ersatz höchstens die Kosten der vorgängigen Schätzung und höchstens die ersparten Kosten.
 * **§ 275 Abs 4 (`bestimmer275_eindeutig`):** Für alle Vollzieher und Orte bestimmt höchstens einer den Sachverständigen.
 * **§ 275 Abs 5 Satz 1 (`experte275_nur_haus`):** Für alle Lesarten und Gegenstände: außerhalb des Versteigerungshauses ist der Experte des Hauses ausgeschlossen.
 * **Verschätzen (`verschaetzen275_68`):** Nach der Rechtsprechung ist der Zuschlag wegen eines bloßen Verschätzens nicht mit Vollzugsbeschwerde anfechtbar.
-* **§ 275a (`innehalten275a_beispiele`, `zeitraum275a_feiertag`):** Innehalten am Samstag, 5. 12. 2026: der dritte Tag ist der Feiertag 8. 12.; bis 8. 12. `ja`, am 9. 12. `offen`, ab 10. 12. `nein`.
+* **§ 275a (`innehalten275a_beispiele`, `zeitraum275a_feiertag`):** Innehalten am Samstag, 5. 12. 2026: der dritte Tag ist der Feiertag 8. 12.; bis 8. 12. ‚ja‘, am 9. 12. ‚offen‘, ab 10. 12. ‚nein‘.
 
 **Annahmen:**
 
@@ -108,6 +108,8 @@ Werkzeug `tools/mutiere.py` mit `-j 1`, Verzeichnis `~/scratch/mut/eo/Verkaufsve
 
 Ein früherer Lauf mutierte auch den Gerichtsvollzieher der Beispiele (zwei gleichwertige Überlebende, weil `Mitwirkung27a.alsOrgan27a` beim Gerichtsvollzieher die Wertungen nicht liest); er heißt seither `musterGv275` und bleibt wie alle Musterfälle unmutiert.
 
+Nachlauf nach dem Review (‚nur‘ in § 275 Abs 5 Satz 1 als notwendige Bedingung; `--def zulaessigNach275`, `-j 1`): 4 Mutanten, 3 gültig, 3 getötet, 0 überlebt, 1 ungültig.
+
 ## Nicht modelliert
 
 * @nicht-modelliert p275/abs5/satz3: Aufhebungsvermerk (‚Abs. 6 aufgehoben durch Art. 1 Z 221, BGBl. I Nr. 86/2021‘), kein geltender Text.
@@ -122,8 +124,7 @@ namespace AustrianLawLean.EO.Verkaufsverwahrung274f
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender kalender2026)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
-open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
-open AustrianLawLean.ZPO.FristenFestsetzung (befugnis)
+open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn notwendigeBedingung)
 open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
 open AustrianLawLean.EO.Zustaendigkeit5b (Sicht5b beide5b)
 open AustrianLawLean.EO.Fahrnis249 (Vollzieher249b regel249b)
@@ -314,12 +315,12 @@ def gegenstand275 (l : Lesart275) (g : Gegenstand259) (wertvoll : Wertung) : Wer
   | .nurZ2 => wertvoll
   | .z1UndZ2 => (z1Wertung274 g).oder wertvoll
 
-/-- **§ 275 Abs 5 Satz 1 (je Lesart):** Darf die Person zum Sachverständigen bestimmt werden? ‚nur ein allgemein beeideter gerichtlicher Sachverständiger‘ (`besteht`, andere `ausgeschlossen`); im Versteigerungshaus bei Gegenständen nach § 274 Abs 2 (`gegenstand275`) ‚auch‘ ein anerkannter, ständig zugezogener Experte des Hauses (Befugnis; ist der Gegenstand keiner, `ausgeschlossen`).
+/-- **§ 275 Abs 5 Satz 1 (je Lesart):** Darf die Person zum Sachverständigen bestimmt werden? ‚nur ein allgemein beeideter gerichtlicher Sachverständiger‘: notwendige Bedingung, beim beeideten folgt daraus allein nichts (‚nicht geregelt‘), andere `ausgeschlossen`; im Versteigerungshaus bei Gegenständen nach § 274 Abs 2 (`gegenstand275`) ‚auch‘ ein anerkannter, ständig zugezogener Experte des Hauses (ebenso notwendige Bedingung: ist der Gegenstand keiner, `ausgeschlossen`, sonst ‚nicht geregelt‘).
     * @key p275/abs5/satz1 -/
 def zulaessigNach275 (l : Lesart275) (o : Ort274) (g : Gegenstand259) (wertvoll : Wertung) : Person275 → Ausgang
-  | .beeidet => .besteht
+  | .beeidet => .nichtGeregelt
   | .experteHaus anerkannt staendig =>
-    if o = .versteigerungshaus && anerkannt && staendig then befugnis (gegenstand275 l g wertvoll) else .ausgeschlossen
+    if o = .versteigerungshaus && anerkannt && staendig then notwendigeBedingung (gegenstand275 l g wertvoll) else .ausgeschlossen
   | .andere => .ausgeschlossen
 
 /-- **§ 275 Abs 5 Satz 1 (beide Lesarten):** gleich, dann dieser Ausgang; sonst `offen`.
@@ -470,13 +471,13 @@ theorem bestimmer275_eindeutig (v : Vollzieher249b) (o : Ort274) (a b : Bestimme
     bestimmer275 v o a = .besteht → bestimmer275 v o b = .besteht → a = b := by
   cases a <;> cases b <;> cases o <;> simp [bestimmer275]
 
-/-- **§ 275 Abs 5 Satz 1 (Beispiele):** Ein beeideter Sachverständiger immer, eine andere Person nie. Der anerkannte, ständige Experte im Versteigerungshaus bei Kostbarkeiten in beiden Lesarten; bei einem technischen Gerät ohne großen Wert nur in der Lesart beider Ziffern (`offen`); bei anderen Gegenständen ohne großen Wert nicht; ein nicht ständig zugezogener Experte nicht. -/
+/-- **§ 275 Abs 5 Satz 1 (Beispiele):** Beim beeideten Sachverständigen sagt das ‚nur‘ allein nichts, eine andere Person nie. Der anerkannte, ständige Experte im Versteigerungshaus bei Kostbarkeiten in beiden Lesarten nicht gesperrt; bei einem technischen Gerät ohne großen Wert nur in der Lesart beider Ziffern (`offen`); bei anderen Gegenständen ohne großen Wert nicht; ein nicht ständig zugezogener Experte nicht. -/
 theorem experte275_lesarten :
-    zulaessig275 .versteigerungshaus .anderer .nein .beeidet = .besteht ∧
+    zulaessig275 .versteigerungshaus .anderer .nein .beeidet = .nichtGeregelt ∧
     zulaessig275 .versteigerungshaus .anderer .ja .andere = .ausgeschlossen ∧
-    zulaessig275 .versteigerungshaus .anderer .ja (.experteHaus true true) = .besteht ∧
+    zulaessig275 .versteigerungshaus .anderer .ja (.experteHaus true true) = .nichtGeregelt ∧
     zulaessigNach275 .nurZ2 .versteigerungshaus .technischesGeraet .nein (.experteHaus true true) = .ausgeschlossen ∧
-    zulaessigNach275 .z1UndZ2 .versteigerungshaus .technischesGeraet .nein (.experteHaus true true) = .besteht ∧
+    zulaessigNach275 .z1UndZ2 .versteigerungshaus .technischesGeraet .nein (.experteHaus true true) = .nichtGeregelt ∧
     zulaessig275 .versteigerungshaus .technischesGeraet .nein (.experteHaus true true) = .offen ∧
     zulaessig275 .versteigerungshaus .anderer .nein (.experteHaus true true) = .ausgeschlossen ∧
     zulaessig275 .versteigerungshaus .anderer .offen (.experteHaus true true) = .offen ∧

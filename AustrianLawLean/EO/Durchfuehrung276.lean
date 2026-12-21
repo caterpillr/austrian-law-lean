@@ -71,10 +71,10 @@ Keine: zu §§ 276 bis 277a verzeichnet das RIS keine Rechtsprechung.
 Das Modul `Durchfuehrung276` bildet §§ 276, 277 und 277a EO in Definitionen und Sätzen ab; alle Sätze sind vollständig bewiesen.
 
 * **§ 276 Abs 1 mit § 274 Abs 2 (`versteigerer276_justiz`):** Für alle Vollzieher: auf Justiz-Auktion.at versteigert kein Versteigerer, auf einer anderen Plattform darf er es.
-* **§ 276 Abs 3 mit § 179 (`vadium276_beispiele`):** Bei Fahrnissen braucht kein Bieter ein Vadium (keine Pflicht, `ausgeschlossen`), bei Liegenschaften jeder nicht befreite Bieter.
+* **§ 276 Abs 3 mit § 179 (`vadium276_beispiele`):** Bei Fahrnissen braucht kein Bieter ein Vadium (keine Pflicht, ‚ausgeschlossen‘), bei Liegenschaften jeder nicht befreite Bieter.
 * **§ 276 Abs 2 mit § 277 Abs 3 (`angaben276_in_277`):** Für alle Angaben: was beim Ausbieten nach § 276 Abs 2 anzugeben ist, ist auch im Internet nach § 277 Abs 3 anzugeben.
 * **§ 277 Abs 2 (`vorerst277_grenze`):** Erlös gleich Forderungen, Nebengebühren und Kosten: es kommt auf die Annahme an; ein Cent weniger: alle Gegenstände dürfen versteigert werden.
-* **§ 277 Abs 3 Z 4 (`bietfrist277_feiertag`):** Beginn Samstag, 28. 11. 2026: sechs Tage sind zu kurz, sieben genügen; das Ende der vier Wochen fällt auf Samstag, 26. 12. (Stefanitag): bis 26. 12. `ja`, 27. und 28. 12. `offen`, ab 29. 12. `nein`.
+* **§ 277 Abs 3 Z 4 (`bietfrist277_feiertag`):** Beginn Samstag, 28. 11. 2026: sechs Tage sind zu kurz, sieben genügen; das Ende der vier Wochen fällt auf Samstag, 26. 12. (Stefanitag): bis 26. 12. ‚ja‘, 27. und 28. 12. ‚offen‘, ab 29. 12. ‚nein‘.
 * **§ 277a mit § 271 (`sofortkauf277a_wie_271`):** Für alle Schätzwerte und Preise rechnet der Sofortkauf im Internet vor dem ersten Gebot und ohne Ausschluss wie § 271 vor Beginn der Versteigerung für eine Sache ohne Liebhaberwert.
 
 **Annahmen:**
@@ -89,6 +89,8 @@ Das Modul `Durchfuehrung276` bildet §§ 276, 277 und 277a EO in Definitionen un
 Werkzeug `tools/mutiere.py` mit `-j 1`, Verzeichnis `~/scratch/mut/eo/Durchfuehrung276`. Erster Lauf: 72 Mutanten, 66 gültig, 58 getötet, 8 überlebt, 6 ungültig (Fehler in einer Definition). Sieben Überlebende waren echt: sechs Listenmutanten in `angaben277` (eine Ziffer fehlt oder steht doppelt) und `bietfrist277` mit ‚höchstens‘ statt ‚vor‘ dem Beginn für `none`; seither prüfen `fehlend277_beispiele` die volle Liste im Internet ohne Angaben und `bietfrist277_feiertag` ein Ende am Tag des Beginns. Nachlauf `--def angaben277 --def bietfrist277`: 25 Mutanten, 22 gültig, 22 getötet, 0 überlebt, 3 ungültig. Gleichwertig bleibt `vorerst277` mit vertauschten Nebengebühren und Kosten: `reicht277` addiert beide.
 
 Ohne gültigen Mutanten des Werkzeugs: `weise276`, `vadium276`, `anwendung279_277`, `hoechstgebot277`, `gebot277`, `ausschluss277a`; ihre Fälle prüfen die Beispielsätze.
+
+Nachlauf nach dem Review (`weise276` ohne größere Mengen ‚nicht geregelt‘; `--def weise276`, `-j 1`): 0 Mutanten; die Fälle prüft `vadium276_beispiele`.
 
 ## Nicht modelliert
 
@@ -105,7 +107,6 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender kalender2026)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn ausschlussWenn notwendigeBedingung)
-open AustrianLawLean.ZPO.FristenFestsetzung (befugnis)
 open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
 open AustrianLawLean.EO.Fahrnis249 (Vollzieher249b regel249b)
 open AustrianLawLean.EO.Pfaendung253 (Partei253)
@@ -148,11 +149,11 @@ inductive Weise276 where
   | partienweise
   deriving DecidableEq, Repr
 
-/-- **§ 276 Abs 2:** Sind die Pfandstücke so auszubieten? Einzeln: `besteht`. Partienweise ‚auch‘, wenn größere Mengen gleichartiger Gegenstände zum Verkauf gelangen (Wertung): Befugnis (`besteht`); sonst bleibt es beim Einzelausbot (`ausgeschlossen`).
+/-- **§ 276 Abs 2:** Sind die Pfandstücke so auszubieten? Einzeln: `besteht`. Partienweise ‚auch‘, wenn größere Mengen gleichartiger Gegenstände zum Verkauf gelangen (Wertung): Befugnis (`besteht`); sonst sagt Abs 2 nichts (kein ‚nur‘, ‚nicht geregelt‘).
     * @key p276/abs2 -/
 def weise276 (mengen : Wertung) : Weise276 → Ausgang
   | .einzeln => .besteht
-  | .partienweise => befugnis mengen
+  | .partienweise => folgeWenn mengen
 
 /-- Die Angaben beim Ausbieten (§ 276 Abs 2) und bei der Versteigerung im Internet (§ 277 Abs 3). -/
 inductive Angabe277 where
@@ -339,10 +340,10 @@ theorem versteigerer276_justiz (v : Vollzieher249b) :
     versteigerer276 v (.internet .andere) .versteigerer = .besteht := by
   constructor <;> rfl
 
-/-- **§ 276 Abs 2 und 3 (Beispiele):** Einzeln immer; partienweise nur bei größeren Mengen gleichartiger Gegenstände. Fahrnis: kein Vadium; Liegenschaft: der sonstige Bieter muss, der Staat nicht. -/
+/-- **§ 276 Abs 2 und 3 (Beispiele):** Einzeln immer; partienweise bei größeren Mengen gleichartiger Gegenstände, sonst sagt Abs 2 nichts. Fahrnis: kein Vadium; Liegenschaft: der sonstige Bieter muss, der Staat nicht. -/
 theorem vadium276_beispiele :
     weise276 .nein .einzeln = .besteht ∧ weise276 .ja .partienweise = .besteht ∧
-    weise276 .nein .partienweise = .ausgeschlossen ∧ weise276 .offen .partienweise = .offen ∧
+    weise276 .nein .partienweise = .nichtGeregelt ∧ weise276 .offen .partienweise = .offen ∧
     vadium276 .fahrnis = .ausgeschlossen ∧ vadium276 (.liegenschaft .sonstiger) = .besteht ∧
     vadium276 (.liegenschaft .staatOderLand) = .ausgeschlossen := by decide
 

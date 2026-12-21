@@ -91,7 +91,7 @@ Rechtssätze im Wortlaut:
 
 **Rechtsprechung:** OGH RS0003696, 3Ob123/84, zuletzt 3Ob22/16f, 2016-05-18: »Bei einem Verkauf in der Auktionshalle kommt der Kundmachung des Edikts zur Erzielung möglichst vieler Anbote lange nicht die Bedeutung zu wie bei einem Verkauf an Ort und Stelle beim Verpflichteten, sodass bei Fehlen der Kundmachung die Versteigerung zwar gesetzwidrig, aber nicht ungültig ist.«
 
-**Modell:** `ungueltigNach274` gibt nach dem Wortlaut ‚nicht geregelt‘ (er sagt nichts über die Gültigkeit), nach der Rechtsprechung bei der Auktionshalle `ausgeschlossen` (nicht ungültig), sonst nur bei sabotierter Erlöserzielung und erkennbarem Mangel (notwendige Bedingungen); `ungueltig274_beispiele`.
+**Modell:** `ungueltigNach274` gibt nach dem Wortlaut ‚nicht geregelt‘ (er sagt nichts über die Gültigkeit), nach der Rechtsprechung ohne Kundmachung bei der Auktionshalle ‚ausgeschlossen‘ (nicht ungültig), an anderen Orten ‚nicht geregelt‘ nur bei sabotierter Erlöserzielung und erkennbarem Mangel; mit Kundmachung nur bei erkennbarem Mangel (RS0003703; alles notwendige Bedingungen); `ungueltig274_beispiele`.
 
 ### Kein Antrag der Parteien auf einen Versteigerungsort
 **Art:** Ergänzung
@@ -100,13 +100,13 @@ Rechtssätze im Wortlaut:
 
 **Rechtsprechung:** LG Krems an der Donau (zweite Instanz) RKR0000154, 1R191/97m, 1998-09-02: »Die Parteien können auf diesen Vorgang nur durch Vollzugsbeschwerde Einfluß nehmen.«
 
-**Modell:** `einflussNach274` gibt für den Antrag einer Partei nach dem Wortlaut ‚nicht geregelt‘, nach der Rechtsprechung `ausgeschlossen`; die Vollzugsbeschwerde rechnet in beiden Sichten über `Rekurs65.vollzugsbeschwerde68` (`einfluss274_beispiele`).
+**Modell:** `einflussNach274` gibt für den Antrag einer Partei nach dem Wortlaut ‚nicht geregelt‘, nach der Rechtsprechung ‚ausgeschlossen‘; die Vollzugsbeschwerde rechnet in beiden Sichten über `Rekurs65.vollzugsbeschwerde68` (`einfluss274_beispiele`).
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **‚kann erfolgen‘ (§ 274 Abs 1):** Ohne ‚nur‘ sagt Abs 1 über andere Orte nichts (`ort274`).
 * **‚insbesondere‘ (§ 274 Abs 2 Z 1 und 2):** Die Aufzählungen nennen Orte, an denen die Versteigerung vorgesehen ist oder in Betracht kommt; andere Orte schließen sie nicht aus (`z1_274`, `z2_274`). In Z 1 gehört ‚wertvoll‘ zum Gegenstand (anders als in § 259 Abs 1a, wo die Aufzählung Beispiele kleiner Gegenstände nennt): `z1_274_erlag259`.
-* **‚Räume des Versteigerungshauses‘ (§ 274 Abs 3 Z 4):** Abs 3 gilt auch für die Auktionshalle und Justiz-Auktion.at; ob die Räume reichen, ist Wertung (Eingabe).
+* **‚Räume des Versteigerungshauses‘ (§ 274 Abs 3 Z 4):** Abs 3 gilt auch für die Auktionshalle und Justiz-Auktion.at, Z 4 nennt aber nur die Räume des Versteigerungshauses; das Modell rechnet Z 4 nur dort (`abs3_274`). Ob die Räume reichen, ist Wertung (Eingabe).
 * **‚unter Berücksichtigung der Kosten ein höherer Erlös‘ (§ 274 Abs 2 Schlussteil Satz 2):** Das Modell vergleicht Erlös weniger Kosten (Annahme); ‚offenkundig‘ bleibt Wertung (`anderePlattform274_grenze`).
 * **‚Transport‘ (§ 274a Abs 1 Satz 2):** Das Modell liest den Transport als die Überstellung des Satzes 1 (Annahme).
 * **‚mangels eines solchen‘ (§ 274b Abs 2):** Ob ein zu kleiner Vorschuss für den Rest auf den Erlös verweist, sagt der Text nicht: Lesart `Lesart274b` (`berichtigung274b_lesarten`); die Teile übersteigen die Kosten nie (`berichtigung274b_summe`).
@@ -117,11 +117,11 @@ Das Modul `Versteigerungsort274` bildet §§ 274 bis 274e EO in Definitionen und
 
 * **§ 274 Abs 2 Z 1 mit § 259 Abs 1a (`z1_274_erlag259`):** Für alle Gegenstände und Wertungen eignet sich jeder Gegenstand, den Z 1 für Justiz-Auktion.at vorsieht, in der Lesart der Beispiele auch zum gerichtlichen Erlag.
 * **§ 274 Abs 3 mit § 259 Abs 3 (`ausschluss274_wie_259`):** Für alle Sachen und Wertungen: ist die Sache nach Abs 3 von der Auktionshalle ausgeschlossen, ist auch die Verwahrung in der Auktionshalle nach § 259 ausgeschlossen.
-* **Waffen nur bei Justiz-Auktion.at (`waffe274_nur_plattform`):** Für alle Sachen, die nur Waffe sind, schließt Abs 3a die Plattform aus, Auktionshalle und Versteigerungshaus nicht; die Ablehnung der Übernahme bleibt `ausgeschlossen` (`ablehnung274_beispiele`).
+* **Waffen nur bei Justiz-Auktion.at (`waffe274_nur_plattform`):** Für alle Sachen, die nur Waffe sind, schließt Abs 3a die Plattform aus, Auktionshalle und Versteigerungshaus nicht; die Ablehnung der Übernahme bleibt ausgeschlossen (`ablehnung274_beispiele`).
 * **§ 274 Abs 2 mit § 250 Abs 2 (`ueberstellung274_250`, `ueberstellung274_gleich_250`):** Für alle Beträge: verbietet § 274 die Überstellung bei offenkundig überwiegenden Kosten, so hat das Vollstreckungsorgan bei geringem Wert auch nach § 250 Abs 2 von der Pfändung abzusehen; bei Kosten gleich dem Erlös verbietet § 274 nichts, § 250 Abs 2 greift schon.
 * **Grenzen (`anderePlattform274_grenze`, `ueberstellung274_grenze`, `vorschuss274a_beispiele`):** Gleicher Nettoerlös: andere Plattform ausgeschlossen, ein Cent mehr und offenkundig: nicht ausgeschlossen; Kosten gleich dem Erlös: Überstellung nicht verboten, ein Cent mehr und offenkundig: verboten; gleicher Sprengel: Vorschuss für den Transport nur bei fraglicher Einbringung.
 * **§ 274b (`berichtigung274b_summe`):** Für alle Lesarten und Beträge: Vorschuss, Erlös und ungeregelter Rest ergeben genau die Kosten.
-* **§ 274d Abs 1 Satz 2 (`uebergabe274d_nur`):** Für alle Vollzieher: wird ein Frachtführer herangezogen, ist die Überstellung durch den, der vollzieht, keine Pflicht mehr (`ausgeschlossen`), die Übergabe an den Frachtführer gilt wie beim Vollstreckungsorgan.
+* **§ 274d Abs 1 Satz 2 (`uebergabe274d_nur`):** Für alle Vollzieher: wird ein Frachtführer herangezogen, ist die Überstellung durch den, der vollzieht, keine Pflicht mehr (‚ausgeschlossen‘ im Sinn von keine Pflicht), die Übergabe an den Frachtführer gilt wie beim Vollstreckungsorgan.
 
 **Annahmen:**
 
@@ -139,6 +139,8 @@ Werkzeug `tools/mutiere.py` mit `-j 1`, Verzeichnis `~/scratch/mut/eo/Versteiger
 * `ungueltig274` mit verneinter Kundmachung in der Sicht des Wortlauts: diese Sicht liest die Tatsache nicht.
 
 Ohne gültigen Mutanten des Werkzeugs (Typfehler oder nichts zu mutieren): `ort274`, `bestimmung274`, `gesichtspunkt274`, `vorbehalt274`, `z2_274`, `versteigerer274`, `anderePlattform274`, `traeger274b`, `uebergabe274d`; ihre Fälle prüfen die Beispielsätze.
+
+Nachlauf nach dem Review (Z 4 des Abs 3 nur im Versteigerungshaus, Erkennbarkeit auch mit Kundmachung, Übergabe je Ort; `--def abs3_274 --def ausschluss274 --def ablehnung274 --def ungueltigNach274 --def uebergabe274d --def zeitgerecht274c`, `-j 1`): erst 35 Mutanten, 34 gültig, 32 getötet, 2 überlebt, 1 ungültig; echt war `ablehnung274` mit einem anderen Ort für das Versteigerungshaus (seither prüft `ablehnung274_beispiele` zu kleine Räume in Haus und Halle). Zweiter Lauf: 35 Mutanten, 34 gültig, 33 getötet, 1 überlebt, 1 ungültig. Gleichwertig: `ablehnung274` mit dem Ort der Gegenstände statt der Auktionshalle als Ort für `abs3_274` (Z 4 zählt an beiden nicht).
 
 ## Nicht modelliert
 
@@ -260,20 +262,21 @@ structure Sache274 where
   waffe : Wertung
   deriving DecidableEq, Repr
 
-/-- **§ 274 Abs 3 Z 1 bis 8:** Fällt die Sache unter eine Ziffer des Abs 3? Z 2 nur, solange nicht desinfiziert, Z 3 nur vor der Reinigung (Tatsachen).
+/-- **§ 274 Abs 3 Z 1 bis 8:** Fällt die Sache an diesem Ort unter eine Ziffer des Abs 3? Z 2 nur, solange nicht desinfiziert, Z 3 nur vor der Reinigung (Tatsachen). Z 4 nennt nur die ‚Räume des Versteigerungshauses‘ und zählt deshalb nur dort.
     * @key p274/abs3 -/
-def abs3_274 (s : Sache274) : Wertung :=
+def abs3_274 (s : Sache274) (o : Ort274) : Wertung :=
+  let raum := if o = .versteigerungshaus then s.raumReichtNicht else .nein
   s.gefaehrlich.oder ((s.ansteckend.und (Wertung.ofBool !s.desinfiziert)).oder
-    ((s.verunreinigt.und (Wertung.ofBool !s.gereinigt)).oder (s.raumReichtNicht.oder
+    ((s.verunreinigt.und (Wertung.ofBool !s.gereinigt)).oder (raum.oder
       (s.verderblich.oder (s.tierOderPflanze.oder (s.altmaterial.oder s.pornographisch))))))
 
 /-- **§ 274 Abs 3 und 3a:** Ist die Sache von der Aufnahme zum Verkauf an diesem Ort (oder von der Versteigerung über Justiz-Auktion.at) ausgeschlossen? Auktionshalle und Versteigerungshaus: nach Abs 3 (`abs3_274`, `ausgeschlossen`, offen `offen`); Justiz-Auktion.at: nach Abs 3 ‚sowie‘ Abs 3a (Waffen). Für eine andere Plattform und die übrigen Orte sagen Abs 3 und 3a nichts.
     * @key p274/abs3
     * @key p274/abs3a -/
 def ausschluss274 (s : Sache274) : Ort274 → Ausgang
-  | .auktionshalle => ausschlussWenn (abs3_274 s)
-  | .versteigerungshaus => ausschlussWenn (abs3_274 s)
-  | .internet .justizAuktion => ausschlussWenn ((abs3_274 s).oder s.waffe)
+  | .auktionshalle => ausschlussWenn (abs3_274 s .auktionshalle)
+  | .versteigerungshaus => ausschlussWenn (abs3_274 s .versteigerungshaus)
+  | .internet .justizAuktion => ausschlussWenn ((abs3_274 s (.internet .justizAuktion)).oder s.waffe)
   | _ => .nichtGeregelt
 
 /-- Ein Ergebnis unter dem Vorbehalt des Ausschlusses nach § 274 Abs 3 und 3a: ausgeschlossen, dann `ausgeschlossen`; ist der Ausschluss offen, `offen`; sonst das Ergebnis.
@@ -332,8 +335,8 @@ def ueberstellung274 (ueberstellung verwahrung versteigerung erloes : Nat) (offe
 /-- **§ 274 Abs 4:** Darf die Stelle die Übernahme zum Verkauf ablehnen? Die Auktionshalle und das Versteigerungshaus, das sich bereit erklärt hat (Tatsache), ‚nur …, wenn die Gegenstände nach Abs. 3 ausgeschlossen sind‘ (notwendige Bedingung über `abs3_274`: nicht ausgeschlossen `ausgeschlossen`, ausgeschlossen ‚nicht geregelt‘, offen `offen`). Abs 3a (Waffen) gilt nur für Justiz-Auktion.at und gibt keinen Grund zur Ablehnung. Für ein Versteigerungshaus ohne Erklärung und andere Orte sagt Abs 4 nichts.
     * @key p274/abs4 -/
 def ablehnung274 (s : Sache274) (bereitErklaert : Bool) : Ort274 → Ausgang
-  | .auktionshalle => notwendigeBedingung (abs3_274 s)
-  | .versteigerungshaus => if bereitErklaert then notwendigeBedingung (abs3_274 s) else .nichtGeregelt
+  | .auktionshalle => notwendigeBedingung (abs3_274 s .auktionshalle)
+  | .versteigerungshaus => if bereitErklaert then notwendigeBedingung (abs3_274 s .versteigerungshaus) else .nichtGeregelt
   | _ => .nichtGeregelt
 
 /-- **§ 274 Abs 5 mit § 249b Abs 1:** Darf der, der vollzieht, den Versteigerer heranziehen? ‚nur solche …, die einer Versteigerung im Internet die Bestimmungen dieses Gesetzes zugrunde legen‘ (Tatsache, notwendige Bedingung): ohne sie `ausgeschlossen`, mit ihr ‚nicht geregelt‘; über `Fahrnis249.regel249b`.
@@ -341,13 +344,13 @@ def ablehnung274 (s : Sache274) (bereitErklaert : Bool) : Ort274 → Ausgang
 def heranziehen274 (v : Vollzieher249b) (zugrundeGelegt : Bool) : Ausgang :=
   regel249b v (notwendigeBedingung (Wertung.ofBool zugrundeGelegt))
 
-/-- **OGH RS0003696 und RS0003703 zu § 274 (je Sicht):** Ist die Versteigerung ungültig? Nach dem **Wortlaut** sagen §§ 274 ff nichts über die Gültigkeit (‚nicht geregelt‘). Nach der **Rechtsprechung** ist eine Versteigerung ohne Kundmachung (Tatsache) in der Auktionshalle ‚zwar gesetzwidrig, aber nicht ungültig‘ (`ausgeschlossen`); an anderen Orten ‚nur dann ungültig‘, wenn die Erzielung höherer Erlöse sabotiert wird (Wertung), und nur bei einem für den Käufer erkennbaren Mangel (Wertung, RS0003703); beides notwendige Bedingungen. Mit Kundmachung sagen die Rechtssätze nichts.
+/-- **OGH RS0003696 und RS0003703 zu § 274 (je Sicht):** Ist die Versteigerung ungültig? Nach dem **Wortlaut** sagen §§ 274 ff nichts über die Gültigkeit (‚nicht geregelt‘). Nach der **Rechtsprechung** ist eine Versteigerung ohne Kundmachung (Tatsache) in der Auktionshalle ‚zwar gesetzwidrig, aber nicht ungültig‘ (`ausgeschlossen`); an anderen Orten ‚nur dann ungültig‘, wenn die Erzielung höherer Erlöse sabotiert wird (Wertung, RS0003696). Bei jeder Versteigerung, auch mit Kundmachung, ist die Aufhebung ‚nur‘ bei einem für den Käufer erkennbaren Mangel möglich (Wertung, RS0003703). Alles notwendige Bedingungen.
     * @key p274/abs1 -/
 def ungueltigNach274 (s : Sicht5b) (o : Ort274) (kundgemacht : Bool) (sabotiert erkennbar : Wertung) : Ausgang :=
   match s with
   | .wortlaut => .nichtGeregelt
   | .rechtsprechung =>
-    if kundgemacht then .nichtGeregelt
+    if kundgemacht then notwendigeBedingung erkennbar
     else if o = .auktionshalle then .ausgeschlossen
     else notwendigeBedingung (sabotiert.und erkennbar)
 
@@ -449,7 +452,7 @@ def besichtigung274c (o : Ort274) (entfallenGelassen : Bool) : Ausgang :=
   | .internet _ => if entfallenGelassen then .ausgeschlossen else .besteht
   | _ => .besteht
 
-/-- **§ 274c Abs 2 Satz 1:** Ist die Überstellung so zeitgerecht, dass die Pfandstücke zur Besichtigung ausgestellt werden können? Überstellt nach dem ersten Tag der Besichtigung: `nein`; sonst die Wertung, ob sie ausgestellt werden können. Ist die Besichtigung keine Pflicht (`besichtigung274c`), gilt Satz 1 ihr gegenüber nicht.
+/-- **§ 274c Abs 2 Satz 1:** Ist die Überstellung so zeitgerecht, dass die Pfandstücke zur Besichtigung ausgestellt werden können? Überstellt nach dem ersten Tag der Besichtigung: `nein`; sonst die Wertung, ob sie ausgestellt werden können. Ob überhaupt eine Besichtigung stattfindet, sagt `besichtigung274c`; diese Funktion fragt nur nach dem Zeitpunkt.
     * @key p274c/abs2/satz1 -/
 def zeitgerecht274c (ueberstellung besichtigung : KalenderTag) (ausstellbar : Wertung) : Wertung :=
   if besichtigung.val.toTag < ueberstellung.val.toTag then .nein else ausstellbar
@@ -488,7 +491,7 @@ inductive Handlung274d where
   | anFrachtfuehrer
   deriving DecidableEq, Repr
 
-/-- **§ 274d Abs 1 und Abs 3 Satz 1 mit § 249b Abs 1:** Obliegt die Handlung dem, der vollzieht? Bei einer Versteigerung, zu der überstellt wird (nicht am Ort der Gegenstände): Ohne Heranziehung eines Frachtführers oder Versteigerers ist zu überstellen und dem Versteigerer, der Auktionshalle oder dem Versteigerungshaus zu übergeben (`besteht`); über die Übergabe an einen Frachtführer sagt Satz 1 nichts. Wird ein Frachtführer oder ein Versteigerer herangezogen (Tatsache), ‚obliegt … nur die Übergabe an diese‘ (`besteht`); die übrigen Handlungen sind keine Pflicht (`ausgeschlossen` heißt hier: keine Pflicht). Am Ort der Gegenstände und an anderen Orten sagt § 274d nichts. Über `Fahrnis249.regel249b`.
+/-- **§ 274d Abs 1 und Abs 3 Satz 1 mit § 249b Abs 1:** Obliegt die Handlung dem, der vollzieht? Bei einer Versteigerung, zu der überstellt wird (nicht am Ort der Gegenstände): Ohne Heranziehung eines Frachtführers oder Versteigerers ist zu überstellen (`besteht`), dem Versteigerer zu übergeben nur auf einer Plattform, auf der einer zu bestellen ist (`versteigerer274`), der Auktionshalle oder dem Versteigerungshaus nur bei der Versteigerung dort; sonst und über die Übergabe an einen Frachtführer sagt § 274d nichts. Wird ein Frachtführer oder ein Versteigerer herangezogen (Tatsache), ‚obliegt … nur die Übergabe an diese‘ (`besteht`); die übrigen Handlungen sind keine Pflicht (`ausgeschlossen` heißt hier: keine Pflicht). Am Ort der Gegenstände und an anderen Orten sagt § 274d nichts. Über `Fahrnis249.regel249b`.
     * @key p274d/abs1/satz1
     * @key p274d/abs1/satz2
     * @key p274d/abs3/satz1 -/
@@ -498,8 +501,10 @@ def uebergabe274d (v : Vollzieher249b) (o : Ort274) (herangezogen : Option Trans
   | .anderer => .nichtGeregelt
   | _ =>
     regel249b v (match herangezogen, h with
+      | none, .ueberstellen => .besteht
+      | none, .anVersteigerer => if versteigerer274 o = .besteht then .besteht else .nichtGeregelt
+      | none, .anHalleOderHaus => if o = .auktionshalle || o = .versteigerungshaus then .besteht else .nichtGeregelt
       | none, .anFrachtfuehrer => .nichtGeregelt
-      | none, _ => .besteht
       | some .frachtfuehrer, .anFrachtfuehrer => .besteht
       | some .versteigerer, .anVersteigerer => .besteht
       | some _, _ => .ausgeschlossen)
@@ -606,6 +611,8 @@ theorem ausschluss274_beispiele :
     ausschluss274 { musterSache274 with verunreinigt := .ja } .auktionshalle = .ausgeschlossen ∧
     ausschluss274 { musterSache274 with verunreinigt := .ja, gereinigt := true } .auktionshalle = .nichtGeregelt ∧
     ausschluss274 { musterSache274 with raumReichtNicht := .ja } .versteigerungshaus = .ausgeschlossen ∧
+    ausschluss274 { musterSache274 with raumReichtNicht := .ja } .auktionshalle = .nichtGeregelt ∧
+    ausschluss274 { musterSache274 with raumReichtNicht := .ja } (.internet .justizAuktion) = .nichtGeregelt ∧
     ausschluss274 { musterSache274 with verderblich := .ja } .auktionshalle = .ausgeschlossen ∧
     ausschluss274 { musterSache274 with tierOderPflanze := .ja } .auktionshalle = .ausgeschlossen ∧
     ausschluss274 { musterSache274 with altmaterial := .ja } .auktionshalle = .ausgeschlossen ∧
@@ -614,18 +621,20 @@ theorem ausschluss274_beispiele :
     ausschluss274 musterSache274 .auktionshalle = .nichtGeregelt := by decide
 
 /-- **§ 274 Abs 3a (für alle Sachen, die nur Waffe sein können):** Ist eine Sache unter keiner Ziffer des Abs 3, schließt die Waffeneigenschaft nur Justiz-Auktion.at aus, nie Auktionshalle oder Versteigerungshaus. -/
-theorem waffe274_nur_plattform (s : Sache274) (h : abs3_274 s = .nein) (hw : s.waffe = .ja) :
+theorem waffe274_nur_plattform (s : Sache274)
+    (h : abs3_274 s (.internet .justizAuktion) = .nein ∧ abs3_274 s .auktionshalle = .nein ∧ abs3_274 s .versteigerungshaus = .nein)
+    (hw : s.waffe = .ja) :
     ausschluss274 s (.internet .justizAuktion) = .ausgeschlossen ∧
     ausschluss274 s .auktionshalle = .nichtGeregelt ∧ ausschluss274 s .versteigerungshaus = .nichtGeregelt := by
-  simp [ausschluss274, h, hw, Wertung.oder, ausschlussWenn]
+  simp [ausschluss274, h.1, h.2.1, h.2.2, hw, Wertung.oder, ausschlussWenn]
 
-/-- **§ 274 Abs 3 mit § 259 Abs 3 Satz 4 (für alle Sachen und Eingaben):** Ist die Sache nach Abs 3 von der Auktionshalle ausgeschlossen, ist auch die Verwahrung in der Auktionshalle nach `Verwahrung258.art259` ausgeschlossen, wenn dessen Eingabe zum Ausschluss `abs3_274` ist. -/
+/-- **§ 274 Abs 3 mit § 259 Abs 3 Satz 4 (für alle Sachen und Eingaben):** Ist die Sache nach Abs 3 von der Auktionshalle ausgeschlossen, ist auch die Verwahrung in der Auktionshalle nach `Verwahrung258.art259` ausgeschlossen, wenn dessen Eingabe zum Ausschluss `abs3_274` für die Auktionshalle ist. -/
 theorem ausschluss274_wie_259 (s : Sache274) (e : Wertung) (leiter : Bool) (h : ausschluss274 s .auktionshalle = .ausgeschlossen) :
-    Verwahrung258.art259 e (abs3_274 s) leiter .auktionshalle = .ausgeschlossen := by
+    Verwahrung258.art259 e (abs3_274 s .auktionshalle) leiter .auktionshalle = .ausgeschlossen := by
   simp only [ausschluss274] at h
-  cases hw : abs3_274 s <;> simp_all [ausschlussWenn, Verwahrung258.art259]
+  cases hw : abs3_274 s .auktionshalle <;> simp_all [ausschlussWenn, Verwahrung258.art259]
 
-/-- **§ 274 Abs 4 (Beispiele):** Ohne Merkmal des Abs 3 darf weder die Halle noch das bereite Haus ablehnen; mit Merkmal ‚nicht geregelt‘; offen `offen`. Die Waffe ist kein Grund zur Ablehnung. Ein Haus ohne Erklärung und andere Orte: nichts. -/
+/-- **§ 274 Abs 4 (Beispiele):** Ohne Merkmal des Abs 3 darf weder die Halle noch das bereite Haus ablehnen; mit Merkmal ‚nicht geregelt‘; offen `offen`. Die Waffe ist kein Grund zur Ablehnung, zu kleine Räume nur im Versteigerungshaus. Ein Haus ohne Erklärung und andere Orte: nichts. -/
 theorem ablehnung274_beispiele :
     ablehnung274 musterSache274 true .auktionshalle = .ausgeschlossen ∧
     ablehnung274 musterSache274 true .versteigerungshaus = .ausgeschlossen ∧
@@ -633,6 +642,8 @@ theorem ablehnung274_beispiele :
     ablehnung274 { musterSache274 with verderblich := .ja } true .auktionshalle = .nichtGeregelt ∧
     ablehnung274 { musterSache274 with verderblich := .offen } false .auktionshalle = .offen ∧
     ablehnung274 musterWaffe274 true .auktionshalle = .ausgeschlossen ∧
+    ablehnung274 { musterSache274 with raumReichtNicht := .ja } true .versteigerungshaus = .nichtGeregelt ∧
+    ablehnung274 { musterSache274 with raumReichtNicht := .ja } true .auktionshalle = .ausgeschlossen ∧
     ablehnung274 musterSache274 true (.internet .justizAuktion) = .nichtGeregelt := by decide
 
 /-- **§ 274 Abs 2 Z 1 und 2 (Beispiele):** Ein Buch und ein wertvoller Tonträger sind auf Justiz-Auktion.at zu versteigern, ein nicht wertvoller Tonträger und ein anderer Gegenstand nicht nach Z 1; ein gefährliches Gerät ist ausgeschlossen, eine Waffe auch; ein offenes Merkmal `offen`. Kostbarkeiten kommen im Haus und im Internet in Betracht, nicht nach Z 2 in der Halle; ist das Merkmal offen, `offen`. -/
@@ -703,7 +714,7 @@ theorem ueberstellung274_gleich_250 (a b c : Nat) (w : Wertung) :
   simp [ueberstellung274, kostenUebersteigen274, ausschlussWenn, Unpfaendbar250.nichtZuPfaenden250,
     AbgEO.Einstellung.ertragNichtUeberKosten, Wertung.und, Wertung.ofBool, folgeWenn]
 
-/-- **OGH RS0003696, RS0003703 (Sichten), Spannung:** Ohne Kundmachung in der Auktionshalle: nach der Rechtsprechung nicht ungültig, nach dem Wortlaut nichts (zusammen `offen`). Am Ort der Gegenstände ohne Sabotage: nicht ungültig; mit Sabotage und erkennbarem Mangel: nichts weiter. Mit Kundmachung: beide nichts. -/
+/-- **OGH RS0003696, RS0003703 (Sichten), Spannung:** Ohne Kundmachung in der Auktionshalle: nach der Rechtsprechung nicht ungültig, nach dem Wortlaut nichts (zusammen `offen`). Am Ort der Gegenstände ohne Sabotage: nicht ungültig; mit Sabotage und erkennbarem Mangel: nichts weiter. Mit Kundmachung: ohne erkennbaren Mangel nach der Rechtsprechung nicht ungültig, mit ihm nichts weiter. -/
 theorem ungueltig274_beispiele :
     ungueltigNach274 .rechtsprechung .auktionshalle false .ja .ja = .ausgeschlossen ∧
     ungueltig274 .auktionshalle false .ja .ja = .offen ∧
@@ -711,7 +722,10 @@ theorem ungueltig274_beispiele :
     ungueltigNach274 .rechtsprechung .ortDerGegenstaende false .ja .nein = .ausgeschlossen ∧
     ungueltig274 .ortDerGegenstaende false .ja .ja = .nichtGeregelt ∧
     ungueltigNach274 .rechtsprechung .ortDerGegenstaende false .offen .ja = .offen ∧
-    ungueltig274 .auktionshalle true .nein .nein = .nichtGeregelt := by decide
+    ungueltigNach274 .rechtsprechung .auktionshalle true .nein .nein = .ausgeschlossen ∧
+    ungueltigNach274 .rechtsprechung .ortDerGegenstaende true .nein .nein = .ausgeschlossen ∧
+    ungueltigNach274 .rechtsprechung .ortDerGegenstaende true .nein .offen = .offen ∧
+    ungueltig274 .auktionshalle true .nein .ja = .nichtGeregelt := by decide
 
 /-- **§ 274a Abs 1 (Beispiele):** Vorschuss für die Verwahrung immer; für den Transport bei Sachen im selben Sprengel nur bei fraglicher Einbringung, in einem anderen Sprengel immer, im anderen Sprengel am Ort des Gerichts wieder nur bei fraglicher Einbringung; offen `offen`. Der Verwalter, für den das Gesetz anderes bestimmt: nichts. -/
 theorem vorschuss274a_beispiele :
@@ -763,11 +777,17 @@ theorem besichtigung274c_beispiele :
     bekanntgabe274c .glaeubiger .nein .zugleich = .nichtGeregelt ∧
     bekanntgabe274c .sonstiger .ja .termin = .nichtGeregelt := by decide
 
-/-- **§ 274d Abs 1 und 3 (Beispiele):** Ohne Frachtführer: überstellen und übergeben. Mit Frachtführer: nur die Übergabe an ihn; mit Versteigerer: nur an ihn. Am Ort der Gegenstände: nichts. -/
+/-- **§ 274d Abs 1 und 3 (Beispiele):** Ohne Frachtführer: überstellen und an Halle oder Haus übergeben, an einen Versteigerer nur auf einer anderen Plattform, nie an Halle oder Haus bei der Internet-Versteigerung. Mit Frachtführer: nur die Übergabe an ihn; mit Versteigerer: nur an ihn. Am Ort der Gegenstände: nichts. -/
 theorem uebergabe274d_beispiele :
     uebergabe274d (.organ .gerichtsvollzieher .nein .nein) .auktionshalle none .ueberstellen = .besteht ∧
     uebergabe274d (.organ .gerichtsvollzieher .nein .nein) .auktionshalle none .anHalleOderHaus = .besteht ∧
     uebergabe274d (.organ .gerichtsvollzieher .nein .nein) .auktionshalle none .anFrachtfuehrer = .nichtGeregelt ∧
+    uebergabe274d (.organ .gerichtsvollzieher .nein .nein) .auktionshalle none .anVersteigerer = .nichtGeregelt ∧
+    uebergabe274d (.organ .gerichtsvollzieher .nein .nein) (.internet .justizAuktion) none .anVersteigerer = .nichtGeregelt ∧
+    uebergabe274d (.organ .gerichtsvollzieher .nein .nein) (.internet .andere) none .anVersteigerer = .besteht ∧
+    uebergabe274d (.organ .gerichtsvollzieher .nein .nein) (.internet .andere) none .anHalleOderHaus = .nichtGeregelt ∧
+    uebergabe274d (.organ .gerichtsvollzieher .nein .nein) (.internet .justizAuktion) none .ueberstellen = .besteht ∧
+    uebergabe274d (.organ .gerichtsvollzieher .nein .nein) .versteigerungshaus none .anHalleOderHaus = .besteht ∧
     uebergabe274d (.organ .gerichtsvollzieher .nein .nein) .versteigerungshaus (some .frachtfuehrer) .anFrachtfuehrer = .besteht ∧
     uebergabe274d (.organ .gerichtsvollzieher .nein .nein) .versteigerungshaus (some .frachtfuehrer) .ueberstellen = .ausgeschlossen ∧
     uebergabe274d (.organ .gerichtsvollzieher .nein .nein) (.internet .andere) (some .versteigerer) .anVersteigerer = .besteht ∧
