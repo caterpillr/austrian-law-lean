@@ -379,7 +379,7 @@ inductive Ansuchender98 where
   | glaeubiger
   /-- Der Zwangsverwalter. -/
   | zwangsverwalter
-  /-- Der Verwalter, dem die Liegenschaft nach § 328 Abs 1 übergeben wurde (OGH RS0120626). -/
+  /-- Der Verwalter, dem die Liegenschaft nach § 328 Abs 1 in der Fassung vor 2021 übergeben wurde (OGH RS0120626, 2006); heute der Verwalter nach § 335 (Modul EO.Freihandverkauf335), der die Liegenschaft nach § 335 Abs 3 Satz 2 übergibt. -/
   | verwalter328
   /-- Ein anderer. -/
   | anderer

@@ -84,7 +84,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 145 (1 Tr
 * **Vertretung (`handelnWirksam`, `handeln_beispiele`):** Mehrere Liquidatoren handeln gemeinsam, soweit nichts anderes bestimmt oder einer ermächtigt ist; bei Kollision eines von zwei Gemeinschaftsvertretern wird der andere nicht alleinvertretungsbefugt (RS0049011).
 
 **Annahmen:**
-* Der Verwalter nach § 146 Abs 2 Satz 2 und § 145 Abs 2 ist der Verwalter, der nach § 338 Abs 1 EO bzw. § 339 Abs 1 EO die Kündigung erklärt hat; sein Amt ist Tatsache im Sachverhalt.
+* Der Verwalter nach § 146 Abs 2 Satz 2 und § 145 Abs 2 ist der Verwalter, der nach § 339 Abs 1 EO die Kündigung erklärt hat (`EO.Gesellschaftsanteil339.verwalter339`). § 146 Abs 2 Satz 2 nennt im Wortlaut „§ 338 Abs. 1 EO“; der geltende § 338 EO betrifft Ansprüche auf Herausgabe und Leistung von Sachen, die Kündigung der Gesellschaft regelt § 339 Abs 1 EO, auf den auch § 145 Abs 2 verweist. Sein Amt ist Tatsache im Sachverhalt.
 * Die Stimmen bei § 147 werden gezählt (Zahl der Beteiligten, Zahl der Ja- und Nein-Stimmen); wer „Beteiligter“ ist, folgt aus `beteiligter`.
 
 ## Mutationstest
@@ -193,7 +193,7 @@ inductive Lesart where
   | rechtsprechung
   deriving DecidableEq, Repr
 
-/-- § 146 Abs 2 Satz 2 und RS0114803: Ist der Antragsteller ein Beteiligter? Nach dem Wortlaut gelten die Gesellschafter und im Fall des § 338 Abs 1 EO auch der kündigende Verwalter als Beteiligte; der Interessent an der Verwertung ist nach dem Wortlaut `offen`,
+/-- § 146 Abs 2 Satz 2 und RS0114803: Ist der Antragsteller ein Beteiligter? Nach dem Wortlaut gelten die Gesellschafter und auch der kündigende Verwalter als Beteiligte (der Text nennt dafür § 338 Abs. 1 EO, gemeint ist die Kündigung nach § 339 Abs 1 EO, siehe Annahmen); der Interessent an der Verwertung ist nach dem Wortlaut `offen`,
     nach der Rechtsprechung antragsberechtigt (`ja`). Für sonstige Personen sagt keine Quelle etwas (`offen`).
     @key p146/abs2/satz2 -/
 def beteiligter (l : Lesart) (a : Antragsteller) : Wertung :=

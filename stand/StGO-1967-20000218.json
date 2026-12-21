@@ -1,0 +1,51 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000218",
+  "indizes": [
+    "1000 Gemeindeordnung"
+  ],
+  "normen": [
+    {
+      "kurz": "StGO 1967",
+      "gesetzesnummer": "20000218",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "LST40032531",
+      "hash": "sha256:28bac7766bc793b699c6064daf323566fa7447aafeb7c2d0ee5c44a4230d7e17",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StmkGO/Gemeinderat.lean"
+      ]
+    },
+    {
+      "kurz": "StGO 1967",
+      "gesetzesnummer": "20000218",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "LST40028661",
+      "hash": "sha256:457a77d3b1b75dd93834ac914673b834e63a249231fd639f37dc6b5e350c1633",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StmkGO/Gemeinderat.lean"
+      ]
+    },
+    {
+      "kurz": "StGO 1967",
+      "gesetzesnummer": "20000218",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "LST40003464",
+      "hash": "sha256:11a01dd566c6d334a0374b9e448240be4f7fb407029f297cc5df7de97c789b79",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StmkGO/Gemeinderat.lean"
+      ]
+    }
+  ]
+}

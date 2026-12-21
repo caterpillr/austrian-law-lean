@@ -79,7 +79,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 28 (1 Tre
 
 * @nicht-modelliert p29/abs4: aufgehoben (BGBl. I Nr. 120/2005), kein Text.
 * @nicht-modelliert p31/abs1/satz1: Verweisnorm auf die Insolvenzgesetze (§ 77a IO, nicht gelesen); welche Entscheidungen einzutragen sind, steht dort.
-* @nicht-modelliert p31/abs2: Verweisnorm auf § 342 EO (Zwangsverwaltung); nicht gelesen.
+* @nicht-modelliert p31/abs2: Verweisnorm auf § 342 EO (Zwangsverwaltung). Die Eintragung im Firmenbuch nach § 342 Abs 2 EO rechnet `EO.Unternehmen341.firmenbuch342`; dieses Modul ruft sie nicht auf.
 * Der Maßstab der „deutlichen“ Unterscheidung (Rechtssätze `RS0061820`, `RS0061851`) und das Vorgehen bei Verwechslungsgefahr (Beanstandung der Anmeldung).
 
 Keine Rechtsauskunft. Siehe README.
