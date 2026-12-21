@@ -10,7 +10,7 @@ import AustrianLawLean.StPO.Rechtsmittelgerichte
 
 Fassung: RIS, geltende Fassung vom 20. Dezember 2026, CC BY 4.0, StPO (Gesetzesnummer `10002326`): § 285 (`NOR40124606`), § 285a (`NOR40093276`), § 285b (`NOR40093277`), § 285j (`NOR40166312`).
 
-Das Modul rechnet **die Fristen und Voraussetzungen der Ausführung der Nichtigkeitsbeschwerde** (§ 285: vier Wochen, Verlängerung bei extremem Umfang des Verfahrens samt Hemmung, Gegenausführung), **die Zurückweisung durch das Landesgericht** (§ 285a: zu spät oder von Nichtberechtigtem oder Verzichtendem, Nichtigkeitsgrund nicht deutlich und bestimmt bezeichnet, Form), **den Beschluss und die Beschwerde dagegen** (§ 285b) und **die Verständigung des Verfassungsgerichtshofes** (§ 285j). Brücken (gerechnete Ergebnisse fremder Module): die Ausführungsfrist ist durch einen Satz mit `Beendigung.ausfuehrungsfristEnde` verbunden (`ausfuehrung_nie_frueher_als_beendigung`), die Anmeldefrist rechnet über `Beendigung.anmeldefristTage` (drei Tage) und `Fristberechnung84.tagesfristRechtzeitig`, die Beschwerdefrist des § 285b Abs 2 über `Beschluesse.beschwerdefristEnde`, der Katalog der Gründe über `Nichtigkeitsgruende.grundImKatalog` und das Recht zur Beschwerde über `RechtsmittelBerechtigte.zumNachteilBerechtigt`.
+Das Modul rechnet **die Fristen und Voraussetzungen der Ausführung der Nichtigkeitsbeschwerde** (§ 285: vier Wochen, Verlängerung bei extremem Umfang des Verfahrens samt Hemmung, Gegenausführung), **die Zurückweisung durch das Landesgericht** (§ 285a: zu spät oder von Nichtberechtigtem oder Verzichtendem, Nichtigkeitsgrund nicht deutlich und bestimmt bezeichnet, Form), **den Beschluss und die Beschwerde dagegen** (§ 285b) und **die Verständigung des Verfassungsgerichtshofes** (§ 285j). Brücken (gerechnete Ergebnisse fremder Module): die Ausführungsfrist ist durch einen Satz mit `Beendigung.ausfuehrungsfristEnde` verbunden (`ausfuehrung_wie_beendigung`), die Anmeldefrist rechnet über `Beendigung.anmeldefristTage` (drei Tage) und `Fristberechnung84.tagesfristRechtzeitig`, die Beschwerdefrist des § 285b Abs 2 über `Beschluesse.beschwerdefristEnde`, der Katalog der Gründe über `Nichtigkeitsgruende.grundImKatalog` und das Recht zur Beschwerde über `RechtsmittelBerechtigte.zumNachteilBerechtigt`.
 
 Zitate:
 * **§ 285 StPO:**
@@ -69,7 +69,7 @@ Gelesen und nicht übernommen: RS0111311 (Instruktionsrüge bei Eventualfrage: G
 
 ## Befunde
 
-* **Vier Wochen von der Anmeldung, bei späterer Zustellung der Urteilsabschrift von dieser (`nichtigkeitsbeschwerdeAusfuehrungEnde`):** Das Ende rückt nach § 84 Abs 1 Z 5 auf den nächsten Werktag; das alte Modul `Beendigung` rechnet 28 Tage ohne Verschiebung und bleibt damit nie später (`ausfuehrung_nie_frueher_als_beendigung`).
+* **Vier Wochen von der Anmeldung, bei späterer Zustellung der Urteilsabschrift von dieser (`nichtigkeitsbeschwerdeAusfuehrungEnde`):** Das Ende rückt nach § 84 Abs 1 Z 5 auf den nächsten Werktag; `Beendigung.ausfuehrungsfristEnde` rechnet die Berufungsfrist der §§ 294 und 467 im selben Wortlaut ebenso (`ausfuehrung_wie_beendigung`).
 * **Verlängerung mit Hemmung (`ausfuehrungsfristEndeMitVerlaengerung`):** Die Frist läuft von der Antragstellung bis zur Bekanntmachung nicht; ein Antrag vor Fristbeginn lässt die Frist erst mit der Bekanntmachung beginnen. Unmögliche Eingaben (Bekanntmachung vor Antrag, Antrag nach Fristende) ergeben `none`.
 * **Die Beschwerde nach § 285b hat keine aufschiebende Wirkung (`aufschiebendeWirkungBeschwerde`).**
 * **Anhörung und Stattgebung (`entscheidungOghNachAnhoerung`, `ausfuehrungsfristNachStattgebung`):** Die Anhörung des Generalprokurators ist Pflicht, sobald die Beschwerde an den Obersten Gerichtshof gelangt ist; ein Umkehrschluss auf eine Entscheidung ohne Anhörung ist nicht gezogen (`nichtGeregelt`). Das neue Ende der Ausführungsfrist gibt es nur bei Stattgebung der Beschwerde.
@@ -119,17 +119,9 @@ def nichtigkeitsbeschwerdeAusfuehrungEnde (k : Fristkalender) (anmeldung : Tag) 
 def ausfuehrungRechtzeitig (k : Fristkalender) (anmeldung : Tag) (zustellungDerUrteilsabschrift : Option Tag) (ueberreichung : Tag) : Bool :=
   decide (ueberreichung ≤ nichtigkeitsbeschwerdeAusfuehrungEnde k anmeldung zustellungDerUrteilsabschrift)
 
-/-- **Brücke zu `Beendigung.ausfuehrungsfristEnde`:** Das alte Modul rechnet vier Wochen als 28 Tage ohne Verschiebung auf den nächsten Werktag; das Ende nach § 84 liegt nie davor. -/
-theorem ausfuehrung_nie_frueher_als_beendigung (k : Fristkalender) (anmeldung : Tag) (z : Option Tag) :
-    AustrianLawLean.StPO.Beendigung.ausfuehrungsfristEnde anmeldung z ≤ nichtigkeitsbeschwerdeAusfuehrungEnde k anmeldung z := by
-  have h := fristende_nie_frueher k (ausfuehrungsbeginn anmeldung z) 28
-  unfold nichtigkeitsbeschwerdeAusfuehrungEnde wochenfristEnde
-  cases z with
-  | none => simpa [AustrianLawLean.StPO.Beendigung.ausfuehrungsfristEnde, ausfuehrungsbeginn] using h
-  | some z =>
-    by_cases hz : anmeldung < z
-    · simpa [AustrianLawLean.StPO.Beendigung.ausfuehrungsfristEnde, ausfuehrungsbeginn, hz] using h
-    · simpa [AustrianLawLean.StPO.Beendigung.ausfuehrungsfristEnde, ausfuehrungsbeginn, hz] using h
+/-- **Brücke zu `Beendigung.ausfuehrungsfristEnde`:** § 285 Abs 1 Satz 1 (Nichtigkeitsbeschwerde) und § 294 Abs 2 Satz 2, § 467 Abs 1 (Berufung) sagen gleichlautend „binnen vier Wochen“ ab Anmeldung oder späterer Zustellung; die Fristen enden am selben Tag. Die Verlängerung nach § 285 Abs 2 ist hier nicht erfasst. -/
+theorem ausfuehrung_wie_beendigung (k : Fristkalender) (anmeldung : Tag) (z : Option Tag) :
+    AustrianLawLean.StPO.Beendigung.ausfuehrungsfristEnde k anmeldung z = nichtigkeitsbeschwerdeAusfuehrungEnde k anmeldung z := rfl
 
 /-- § 285 Abs 1 Satz 2: Die Nichtigkeitsgründe sind in der Schrift oder bei Anmeldung einzeln und bestimmt zu bezeichnen, widrigens auf die Beschwerde vom Obersten Gerichtshof keine Rücksicht zu nehmen ist (notwendige Bedingung): `nein` ist `ausgeschlossen`, `ja` sagt nichts weiter (`nichtGeregelt`), `offen` bleibt `offen`.
     * @key p285/abs1/satz2 -/
@@ -232,16 +224,11 @@ def anmeldungWirksam (k : Fristkalender) (anwesend mundlich unmittelbarNachVerku
     | some f => tagesfristRechtzeitig k (AustrianLawLean.StPO.Beendigung.fristbeginn anwesend verkuendung verstaendigung) f anmeldung
     | none => false) && (!mundlich || unmittelbarNachVerkuendung)
 
-/-- **Brücke zu `Beendigung.anmeldungRechtzeitig`:** Was das alte Modul als rechtzeitig rechnet (ohne Verschiebung auf den nächsten Werktag), ist auch nach § 84 rechtzeitig. -/
-theorem anmeldung_alt_rechtzeitig_dann_auch_nach_84 (k : Fristkalender) (anwesend : Bool) (verkuendung verstaendigung anmeldung : Tag)
-    (h : AustrianLawLean.StPO.Beendigung.anmeldungRechtzeitig .landesgerichtKollegial .nichtigkeitsbeschwerde anwesend verkuendung verstaendigung anmeldung = some true) :
-    anmeldungWirksam k anwesend false false verkuendung verstaendigung anmeldung = true := by
-  have h2 := fristende_nie_frueher k (AustrianLawLean.StPO.Beendigung.fristbeginn anwesend verkuendung verstaendigung) 3
-  simp only [AustrianLawLean.StPO.Beendigung.anmeldungRechtzeitig, AustrianLawLean.StPO.Beendigung.anmeldefristTage, Option.map_some,
-    Option.some.injEq, decide_eq_true_eq] at h
-  simp only [anmeldungWirksam, AustrianLawLean.StPO.Beendigung.anmeldefristTage, tagesfristRechtzeitig, Bool.not_false, Bool.true_or, Bool.and_true,
-    decide_eq_true_eq]
-  exact Nat.le_trans h h2
+/-- **Brücke zu `Beendigung.anmeldungRechtzeitig`:** Für die schriftliche Anmeldung sagen beide Module dasselbe. -/
+theorem anmeldung_wie_beendigung (k : Fristkalender) (anwesend : Bool) (verkuendung verstaendigung anmeldung : Tag) :
+    AustrianLawLean.StPO.Beendigung.anmeldungRechtzeitig k .landesgerichtKollegial .nichtigkeitsbeschwerde anwesend verkuendung verstaendigung anmeldung
+      = some (anmeldungWirksam k anwesend false false verkuendung verstaendigung anmeldung) := by
+  simp [anmeldungWirksam, AustrianLawLean.StPO.Beendigung.anmeldungRechtzeitig, AustrianLawLean.StPO.Beendigung.anmeldefristTage]
 
 /-- § 285a Z 1: Das Landesgericht hat die Nichtigkeitsbeschwerde zurückzuweisen, wenn sie zu spät angemeldet oder von einer Person eingebracht wurde, der sie nicht zukommt oder die auf sie verzichtet hat (RS0116751: der Verzicht ist unwiderruflich). Die Pflicht `besteht`, wenn die Anmeldung unwirksam ist oder der Verzicht rechtswirksam abgegeben wurde oder die Befugnis fehlt; ob sie fehlt, kommt als Ergebnis von `RechtsmittelBerechtigte` (`ausgeschlossen`: fehlt; `besteht`: besteht; sonst `offen`). Fehlt jeder Grund, sagt die Z nichts (`nichtGeregelt`).
     * @key p285a/z1 -/

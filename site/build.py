@@ -188,6 +188,7 @@ DIAGRAMM_SEITEN = [
     ("site/dot.md", "diagramme/ablaeufe.html"),
     ("site/stufenbau.md", "diagramme/stufenbau.html"),
     ("site/zpo-diagramme.md", "diagramme/zpo.html"),
+    ("site/stpo-diagramme.md", "diagramme/stpo.html"),
 ]
 # Unterseiten unter „Verwandte Projekte“ (je Projekt oder Gruppe eine Seite): (Quelle, Ausgabe). Navigation „Verwandte Projekte“.
 VERWANDTE_SEITEN = [
@@ -2478,12 +2479,23 @@ def zpo_ohne_verweis() -> str:
     return f"<p>{'; '.join(links)}.</p>" if links else "<p>Keine.</p>"
 
 
+def stpo_ohne_verweis() -> str:
+    """Die Abschnitte der StPO, die im Diagramm `stpo-verweise` nicht vorkommen: Daten aus `StPO/DiagrammVerweiseDaten.lean`, gezeichnete Knoten aus `site/dot/stpo-verweise.dot`."""
+    daten = (ROOT / "AustrianLawLean" / "StPO" / "DiagrammVerweiseDaten.lean").read_text(encoding="utf-8")
+    abschnitte = re.findall(r'\{ name := "([a-z0-9]+)", beschriftung := "([^"]*)"', daten)
+    gezeichnet = set(re.findall(r'^\s*"([a-z0-9]+)" \[label=', (ROOT / "site" / "dot" / "stpo-verweise.dot").read_text(encoding="utf-8"), flags=re.M))
+    namen = [html.escape(b.replace("\\n", " ")) for n, b in abschnitte if n not in gezeichnet]
+    return f"<p>{'; '.join(namen)}.</p>" if namen else "<p>Keine.</p>"
+
+
 def dot_platzhalter(text: str) -> str:
     """Ersetzt `<!-- DOT:name -->` durch den DOT-Text, `<!-- SVG:name|Beschreibung -->` durch das eingebettete SVG
     (`svg_inline`) und `<!-- LEAN:Datei#namen -->` durch den Lean-Auszug."""
     text = re.sub(r"<!-- DOT:([^ ]+) -->", lambda m: dot_text(m.group(1)), text)
     text = re.sub(r"<!-- SVG:([a-z0-9-]+)\|(.*?) -->", lambda m: svg_inline(m.group(1), m.group(2)), text)
     text = text.replace("<!-- ZPO_OHNE_VERWEIS -->", zpo_ohne_verweis())
+    if "<!-- STPO_OHNE_VERWEIS -->" in text:
+        text = text.replace("<!-- STPO_OHNE_VERWEIS -->", stpo_ohne_verweis())
     return re.sub(r"<!-- LEAN:([^ ]+) -->", lambda m: lean_auszug(m.group(1)), text)
 
 

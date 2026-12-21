@@ -89,16 +89,24 @@ theorem frage_opfer_berufung :
       .berufungPrivatrechtlich = true := by
   decide
 
-open StPO.Beendigung in
-/-- **Frage:** Der Einzelrichter des Landesgerichts verkündet in Anwesenheit des Angeklagten ein
-    Urteil. Am vierten Tag danach will er Berufung anmelden. Ist das noch rechtzeitig?
+open StPO.Beendigung AVG.Fristen Grundlagen.Fristende in
+/-- **Frage:** Der Einzelrichter des Landesgerichts verkündet am Dienstag, dem 1. Dezember 2026, in
+    Anwesenheit des Angeklagten ein Urteil. Am vierten Tag danach, Samstag, dem 5. Dezember, will er
+    Berufung anmelden. Ist das noch rechtzeitig?
     **Antwort:** Nein, die Berufung ist binnen drei Tagen nach der Verkündung anzumelden (§ 489 Abs 1
-    mit § 466 Abs 1 StPO); am dritten Tag wäre sie noch rechtzeitig gewesen. Eine
+    mit § 466 Abs 1 StPO), also bis Freitag, den 4. Dezember. Fällt der dritte Tag aber auf einen
+    Samstag, Sonntag oder Feiertag, gilt der nächste Werktag (§ 84 Abs 1 Z 5 StPO): Bei Verkündung am
+    Donnerstag, dem 10. Dezember, ist noch am Montag, dem 14. Dezember, rechtzeitig angemeldet. Eine
     Nichtigkeitsbeschwerde gibt es gegen dieses Urteil nicht. -/
 theorem frage_berufung_anmelden :
-    anmeldungRechtzeitig .landesgerichtEinzelrichter .berufung true 0 0 4 = some false ∧
-    anmeldungRechtzeitig .landesgerichtEinzelrichter .berufung true 0 0 3 = some true ∧
-    anmeldungRechtzeitig .landesgerichtEinzelrichter .nichtigkeitsbeschwerde true 0 0 3 = none := by
-  decide
+    anmeldungRechtzeitig (argKalender .offen) .landesgerichtEinzelrichter .berufung true
+      (tagNr 2026 12 1) (tagNr 2026 12 1) (tagNr 2026 12 5) = some false ∧
+    anmeldungRechtzeitig (argKalender .offen) .landesgerichtEinzelrichter .berufung true
+      (tagNr 2026 12 1) (tagNr 2026 12 1) (tagNr 2026 12 4) = some true ∧
+    anmeldungRechtzeitig (argKalender .offen) .landesgerichtEinzelrichter .berufung true
+      (tagNr 2026 12 10) (tagNr 2026 12 10) (tagNr 2026 12 14) = some true ∧
+    anmeldungRechtzeitig (argKalender .offen) .landesgerichtEinzelrichter .nichtigkeitsbeschwerde true
+      (tagNr 2026 12 1) (tagNr 2026 12 1) (tagNr 2026 12 4) = none := by
+  decide +kernel
 
 end AustrianLawLean.Fragen.Strafprozess

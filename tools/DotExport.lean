@@ -7,6 +7,11 @@ import AustrianLawLean.ZPO.DiagrammAblauf
 import AustrianLawLean.ZPO.DiagrammVerfahrensgang
 import AustrianLawLean.ZPO.DiagrammVerweise
 import AustrianLawLean.ZPO.DiagrammWiedereinsetzung
+import AustrianLawLean.StPO.DiagrammAblauf
+import AustrianLawLean.StPO.DiagrammHaft
+import AustrianLawLean.StPO.DiagrammRechtsmittel
+import AustrianLawLean.StPO.DiagrammVerweise
+import AustrianLawLean.StPO.DiagrammZustaendigkeit
 
 /-!
 # Schreibt die DOT-Dateien der Beispiele (AP 200)
@@ -37,7 +42,13 @@ def beispiele : List (String × Diagramm) :=
     ("zpo-berufung", ZPO.DiagrammVerfahrensgang.berufungDiagramm),
     ("zpo-revision", ZPO.DiagrammVerfahrensgang.revisionDiagramm),
     ("zpo-wiedereinsetzung", ZPO.DiagrammWiedereinsetzung.wiedereinsetzungDiagramm),
-    ("zpo-verweise", ZPO.DiagrammVerweise.verweisDiagramm) ]
+    ("zpo-verweise", ZPO.DiagrammVerweise.verweisDiagramm),
+    ("stpo-ablauf", StPO.DiagrammAblauf.ablaufDiagramm),
+    ("stpo-zustaendigkeit", StPO.DiagrammZustaendigkeit.zustaendigkeitDiagramm),
+    ("stpo-uhaft", StPO.DiagrammHaft.uhaftDiagramm),
+    ("stpo-haftfristen", StPO.DiagrammHaft.haftfristenDiagramm),
+    ("stpo-rechtsmittel", StPO.DiagrammRechtsmittel.rechtsmittelDiagramm),
+    ("stpo-verweise", StPO.DiagrammVerweise.verweisDiagramm) ]
 
 def main (args : List String) : IO Unit := do
   let verz := args.headD "site/dot"
