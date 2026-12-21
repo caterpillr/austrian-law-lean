@@ -310,6 +310,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/EO/Gewaltschutz.lean",
+        "AustrianLawLean/EO/Verwertung269.lean",
         "AustrianLawLean/Faelle/Werklohnklage.lean",
         "AustrianLawLean/UbG/Fristen.lean",
         "AustrianLawLean/VfGG/FristberechnungVfGH.lean",
@@ -329,6 +330,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/EO/Gewaltschutz.lean",
+        "AustrianLawLean/EO/Verkauf264.lean",
+        "AustrianLawLean/EO/Verwertung269.lean",
         "AustrianLawLean/Faelle/Werklohnklage.lean",
         "AustrianLawLean/GlBG/Fristen.lean",
         "AustrianLawLean/UbG/Fristen.lean",
