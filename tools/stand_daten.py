@@ -177,9 +177,11 @@ def _judikatur_ziele(normen: list[dict]) -> dict[str, tuple | None]:
     return {k: (next(iter(g)) if len(g) == 1 else None) for k, g in ziele.items()}
 
 
-def judikatur_gesetz(norm: str, ziele: dict[str, tuple | None]) -> tuple | None:
-    """Gesetz eines judikatur-Eintrags über den längsten Kurznamen am Anfang von `norm`; None, wenn keiner oder mehrdeutig."""
-    for k in sorted(ziele, key=len, reverse=True):
+def judikatur_gesetz(norm: str, ziele: dict[str, tuple | None], kurznamen: list[str] | None = None) -> tuple | None:
+    """Gesetz eines judikatur-Eintrags über den längsten Kurznamen am Anfang von `norm`; None, wenn keiner oder mehrdeutig.
+    `kurznamen`: die Schlüssel von `ziele`, längste zuerst (`sorted(ziele, key=len, reverse=True)`), wenn der Aufrufer sie schon
+    hat; bei vielen Einträgen spart das das Sortieren je Eintrag."""
+    for k in (kurznamen if kurznamen is not None else sorted(ziele, key=len, reverse=True)):
         if norm.startswith(k) and (len(norm) == len(k) or not norm[len(k)].isalnum()):
             return ziele[k]
     return None
@@ -218,8 +220,13 @@ def verteilen(daten: dict, vorhandene_namen: dict[tuple, str] | None = None,
     if ziele is None:
         ziele = _judikatur_ziele(daten.get("normen", []))
     allgemein = []
+    kurznamen = sorted(ziele, key=len, reverse=True)
+    gesetz_je_norm: dict[str, tuple | None] = {}   # viele Einträge haben dieselbe Norm
     for j in daten.get("judikatur", []):
-        g = judikatur_gesetz(j.get("norm", ""), ziele)
+        norm = j.get("norm", "")
+        if norm not in gesetz_je_norm:
+            gesetz_je_norm[norm] = judikatur_gesetz(norm, ziele, kurznamen)
+        g = gesetz_je_norm[norm]
         if g is None or g not in gesetze:
             allgemein.append(j)
         else:

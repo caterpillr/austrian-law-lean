@@ -143,26 +143,38 @@ def laden(root: Path = ROOT) -> list[dict]:
     return gruppen
 
 
+def _pruefer(regel: dict):
+    """Die Regel einer Gruppe als Funktion `eintrag -> bool` (Ausdruck einmal übersetzt, Listen als Mengen): für `zuordnen`, das
+    jeden Eintrag gegen jede Gruppe hält."""
+    liste = {tuple(x) for x in regel.get("liste", []) if isinstance(x, (list, tuple))}
+    ohne = set(regel.get("ohne", []))
+    titel = re.compile(regel["titel"]) if "titel" in regel else None
+
+    def passt_zu(eintrag: dict) -> bool:
+        if (eintrag["kreis"], eintrag["gesetzesnummer"]) in liste:
+            return True
+        if titel is None or eintrag["gesetzesnummer"] in ohne:
+            return False
+        if "typ" in regel and eintrag["typ"] not in regel["typ"]:
+            return False
+        if "kreis" in regel and eintrag["kreis"] not in regel["kreis"]:
+            return False
+        return titel.search(eintrag["titel"] or "") is not None
+    return passt_zu
+
+
 def passt(regel: dict, eintrag: dict) -> bool:
     """Passt ein Eintrag aus `site/umfang.json` (kreis, gesetzesnummer, titel, typ) auf die Regel einer Gruppe?"""
-    schluessel = [eintrag["kreis"], eintrag["gesetzesnummer"]]
-    if schluessel in regel.get("liste", []):
-        return True
-    if "titel" not in regel or eintrag["gesetzesnummer"] in regel.get("ohne", []):
-        return False
-    if "typ" in regel and eintrag["typ"] not in regel["typ"]:
-        return False
-    if "kreis" in regel and eintrag["kreis"] not in regel["kreis"]:
-        return False
-    return re.search(regel["titel"], eintrag["titel"] or "") is not None
+    return _pruefer(regel)(eintrag)
 
 
 def zuordnen(gesetze: list[dict], gruppen: list[dict]) -> dict[tuple[str, str], str]:
     """(Rechtskreis, Gesetzesnummer) → ID der Gruppe; jeder Eintrag höchstens einer Gruppe, sonst `ValueError`."""
     aus: dict[tuple[str, str], str] = {}
     doppelt = []
+    pruefer = [(g["id"], _pruefer(g["regel"])) for g in gruppen]
     for e in gesetze:
-        treffer = [g["id"] for g in gruppen if passt(g["regel"], e)]
+        treffer = [gid for gid, passt_zu in pruefer if passt_zu(e)]
         if len(treffer) > 1:
             doppelt.append(f'{e["kreis"]} {e["gesetzesnummer"]} „{e["titel"]}“: {", ".join(treffer)}')
         elif treffer:
