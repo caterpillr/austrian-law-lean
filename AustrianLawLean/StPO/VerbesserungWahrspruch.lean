@@ -51,7 +51,7 @@ Gelesen und nicht übernommen:
 
 **Rechtsprechung:** OGH RS0101159 (`ECLI:AT:OGH0002:1993:RS0101159`), zuletzt 2012-11-21: »Der Widerspruch muß sich aus der Vergleichung der Antworten der Geschworenen insgesamt auf die einzelnen Fragen ergeben, darf aber nicht aus der Vergleichung der Zahl der Stimmen hergeleitet werden, die diesen Antworten zugrunde liegen.«
 
-**Modell:** Der Wortlaut nennt den inneren Widerspruch ohne Eingrenzung. Das Modell rechnet `widerspruchAusDemVergleichDerAntworten`: Ergibt der Vergleich der Antworten einen Widerspruch, besteht er; wird er nur aus den Stimmenzahlen hergeleitet, liegt er nicht vor.
+**Modell:** Der Wortlaut nennt den inneren Widerspruch ohne Eingrenzung. Das Modell rechnet `widerspruchAusDemVergleichDerAntworten` mit der Herleitung als Eingabe: Aus der Stimmenzahl hergeleitet liegt er nicht vor (Verbot); aus dem Vergleich der Antworten hergeleitet muss der Vergleich einen Widerspruch ergeben („muss sich ergeben“: notwendige Bedingung, kein Fall von ‚besteht‘).
 
 ### Unterlassener Verbesserungsauftrag bei Widerspruch zur Niederschrift: keine Nichtigkeit (RS0101212)
 **Art:** Einschränkung
@@ -74,7 +74,7 @@ Gelesen und nicht übernommen:
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **„Zwei Ausfertigungen“ in § 333 Satz 2 und „mindestens zwei“ in § 310 Abs 4:** Der Wortlaut des § 333 nennt genau zwei Ausfertigungen; § 310 Abs 4, auf den § 332 Abs 5 verweist, verlangt mindestens zwei. Das Modell rechnet für § 333 genau zwei (`ausfertigungenAnDenObmann`): weniger als zwei sind eine Verletzung, mehr als zwei sagt der Wortlaut nicht; für § 332 Abs 5 gilt die Rechnung des § 310 Abs 4 (`ausfertigungenNachParagraph332Abs5`).
-* **„In der Regel“ in § 332 Abs 3:** Die Ausnahmen regelt Abs 4; das Modell rechnet das Abgehen nach der Verlesung nur dann als ausgeschlossen, wenn kein Ausnahmefall nach Abs 4 vorliegt (`abgehenVonDerMeinung`); weitere Ausnahmen kennt der Text nicht.
+* **„In der Regel“ in § 332 Abs 3:** Die Ausnahmen regelt Abs 4; das Modell rechnet das Abgehen nach der Verlesung nur dann als ausgeschlossen, wenn kein Ausnahmefall nach Abs 4 vorliegt und keine weitere Ausnahme von der Regel anzunehmen ist (`abgehenVonDerMeinung` mit der Wertung ‚weitere Ausnahme von der Regel‘ als Eingabe, `offen` bleibt `offen`); „in der Regel“ lässt weitere Ausnahmen zu, der Text nennt keine.
 * **Überzeugung des Schwurgerichtshofs in Abs 4:** Dass der Wahrspruch undeutlich, unvollständig oder widersprüchlich ist, ist eine Wertung des Gerichts nach Anhörung beider Seiten; die Wertung ist Eingabe (`verbesserungAufzutragen`).
 
 ## Befunde
@@ -88,7 +88,7 @@ Gelesen und nicht übernommen:
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026): 76 Mutanten, 76 gültig, 75 getötet, 1 überlebt, 0 ungültig. Der eine Überlebende vertauscht in `verbesserungAufzutragen` nur Operanden von `Wertung.oder` (kommutativ, gleichwertig). Sätze ohne brechenden Mutanten: keine. Definitionen ohne Killer: keine. Definitionen ohne gültigen Mutanten: `nichtigkeitWegenUnterlassenemAuftrag`.
+Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026, nach dem Fix des Reviews): 74 Mutanten, 74 gültig, 73 getötet, 1 überlebt, 0 ungültig. Der eine Überlebende vertauscht in `verbesserungAufzutragen` nur Operanden von `Wertung.oder` (kommutativ, gleichwertig). Sätze ohne brechenden Mutanten: `widerspruch_herleitung_unabhaengig` (∀-Satz über `widerspruchAusDemVergleichDerAntworten`; die Definition ist durch `abgehen_widerspruch_332_beispiele` gebunden und hat keinen gültigen Mutanten). Definitionen ohne Killer: keine. Definitionen ohne gültigen Mutanten: `widerspruchAusDemVergleichDerAntworten`, `nichtigkeitWegenUnterlassenemAuftrag`.
 
 ## Nicht modelliert
 
@@ -97,11 +97,12 @@ Keine Stelle dieses Moduls ist ausgenommen; alle Sätze sind einer Funktion zuge
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 332, 333 StPO, OGH RS0100762, RS0101159, RS0101190, RS0101195, RS0101212, RS0116945, RS0121340, RS0131377, RS0131379 | `verbesserung_332_333_beispiele`
+-- Modultabelle: §§ 332, 333 StPO, OGH RS0100762, RS0101159, RS0101190, RS0101195, RS0101212, RS0116945, RS0121340, RS0131377, RS0131379 | `verbesserung_332_333_beispiele`, `abgehen_widerspruch_332_beispiele`, `widerspruch_herleitung_unabhaengig`
 
 namespace AustrianLawLean.StPO.VerbesserungWahrspruch
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.StPO.AntragEinstellung (vonWertungVerbot)
 open AustrianLawLean.StPO.FragenFestsetzung (neufassungBeiStattgabe ausfertigungenFuerGeschworene)
 open AustrianLawLean.StPO.RechtsmittelGeschworenengericht (z9Nichtigkeit345 z10Grund345)
 open AustrianLawLean.StPO.Verfahrensstellen
@@ -128,11 +129,12 @@ def uebergabeAnDenVorsitzenden (aufzeichnungVomObmannUnterschrieben niederschrif
 def unterzeichnungUndVerlesung (vorsitzenderUnterzeichnet schriftfuehrerLiest schriftfuehrerFertigtMit : Bool) : Ausgang :=
   if vorsitzenderUnterzeichnet && schriftfuehrerLiest && schriftfuehrerFertigtMit then .besteht else .ausgeschlossen
 
-/-- § 332 Abs 3: Nach der Verlesung kann in der Regel kein Geschworener von seiner Meinung abgehen. Ist die Verlesung erfolgt und liegt kein Ausnahmefall vor (die Ausnahmen regelt Abs 4), ist das Abgehen
-    `ausgeschlossen`; sonst sagt der Satz nichts (`nichtGeregelt`).
+/-- § 332 Abs 3: Nach der Verlesung kann „in der Regel“ kein Geschworener von seiner Meinung abgehen. Vor der Verlesung und im Ausnahmefall des Abs 4 sagt der Satz nichts (`nichtGeregelt`). Nach der Verlesung ohne
+    Ausnahmefall nach Abs 4 ist das Abgehen `ausgeschlossen`, wenn es keine weitere Ausnahme von der Regel gibt: Ob der Fall eine weitere Ausnahme ist, lässt „in der Regel“ offen und ist die Wertung
+    ‚weitere Ausnahme von der Regel‘ (Eingabe; `ja` sagt nichts, `nein` ist `ausgeschlossen`, `offen` bleibt `offen`).
     * @key p332/abs3 -/
-def abgehenVonDerMeinung (verlesungErfolgt ausnahmefallNachAbs4 : Bool) : Ausgang :=
-  if verlesungErfolgt && !ausnahmefallNachAbs4 then .ausgeschlossen else .nichtGeregelt
+def abgehenVonDerMeinung (verlesungErfolgt ausnahmefallNachAbs4 : Bool) (weitereAusnahmeVonDerRegel : Wertung) : Ausgang :=
+  if verlesungErfolgt && !ausnahmefallNachAbs4 then vonWertungVerbot (Wertung.nicht weitereAusnahmeVonDerRegel) else .nichtGeregelt
 
 /-! ## § 332 Abs 4: Der Verbesserungsauftrag -/
 
@@ -148,14 +150,30 @@ def verbesserungAufzutragen (missverstaendnisBehauptet anklaegerUndVerteidigerAn
       (Wertung.und (Wertung.ofBool anklaegerUndVerteidigerAngehoert)
         (Wertung.oder (Wertung.oder undeutlich unvollstaendig) (Wertung.oder widersprechend widerspruchZurNiederschrift))))
 
+/-- Woraus der Widerspruch des Wahrspruchs (§ 332 Abs 4) hergeleitet wird. -/
+inductive HerleitungDesWiderspruchs where
+  /-- Aus der Vergleichung der Antworten der Geschworenen insgesamt auf die einzelnen Fragen. -/
+  | ausVergleichDerAntworten
+  /-- Aus der Vergleichung der Zahl der Stimmen, die den Antworten zugrunde liegen. -/
+  | ausStimmenzahlen
+  deriving DecidableEq, Repr
+
 /-- Rechtsprechung (RS0101159) zu § 332: Der Widerspruch muss sich aus der Vergleichung der Antworten der Geschworenen insgesamt auf die einzelnen Fragen ergeben, darf aber nicht aus der Vergleichung der Zahl der
-    Stimmen hergeleitet werden, die diesen Antworten zugrunde liegen. Ergibt der Vergleich der Antworten einen Widerspruch (`ja`), besteht er (`besteht`); sonst, wenn er nur aus den Stimmenzahlen hergeleitet wird,
-    liegt er nicht vor (`ausgeschlossen`); im Übrigen `nichtGeregelt` (offen bleibt `offen`).
+    Stimmen hergeleitet werden, die diesen Antworten zugrunde liegen. „Muss sich ergeben“ ist eine notwendige Bedingung: Wird der Widerspruch aus dem Vergleich der Antworten hergeleitet, ergibt aber der Vergleich
+    keinen Widerspruch (`nein`), ist er `ausgeschlossen`; ergibt er einen (`ja`), sagt der Rechtssatz nichts (`nichtGeregelt`; dass der Widerspruch dann vorliegt, steht im Wortlaut des Abs 4), offen bleibt `offen`.
+    Wird der Widerspruch aus der Stimmenzahl hergeleitet, ist er `ausgeschlossen` (Verbot, unabhängig vom Vergleich).
     * Rechtsprechung zu § 332. -/
-def widerspruchAusDemVergleichDerAntworten (vergleichDerAntworten : Wertung) (nurAusStimmenzahlenHergeleitet : Bool) : Ausgang :=
-  if vergleichDerAntworten = .ja then .besteht
-  else if nurAusStimmenzahlenHergeleitet then .ausgeschlossen
-  else vonWertungHinreichend vergleichDerAntworten
+def widerspruchAusDemVergleichDerAntworten (h : HerleitungDesWiderspruchs) (vergleichErgibtWiderspruch : Wertung) : Ausgang :=
+  match h with
+  | .ausStimmenzahlen => .ausgeschlossen
+  | .ausVergleichDerAntworten => vonWertungNotwendig vergleichErgibtWiderspruch
+
+/-- Hergeleitet aus der Stimmenzahl ist der Widerspruch für jede Wertung zum Vergleich ausgeschlossen (das Verbot des Rechtssatzes hängt nicht vom Vergleich ab); wird er aus dem Vergleich hergeleitet, hängt das
+    Ergebnis nur von der Wertung zum Vergleich ab (notwendige Bedingung). -/
+theorem widerspruch_herleitung_unabhaengig (w : Wertung) :
+    widerspruchAusDemVergleichDerAntworten .ausStimmenzahlen w = .ausgeschlossen ∧
+    widerspruchAusDemVergleichDerAntworten .ausVergleichDerAntworten w = vonWertungNotwendig w := by
+  cases w <;> decide
 
 /-- Rechtsprechung (RS0100762, erster Teil) zu § 332: Nötigenfalls hat der Vorsitzende für die Einhaltung des § 331 Abs 3 durch den Obmann zu sorgen und diesem die ergänzende Angabe der etwa fehlenden Erwägungen in
     der Niederschrift aufzutragen: Fehlen Erwägungen, ist der Auftrag zu erteilen (`besteht`); sonst sagt der Rechtssatz nichts (`nichtGeregelt`).
@@ -282,14 +300,10 @@ theorem verbesserung_332_333_beispiele :
     begebenInsBeratungszimmer false true true true = .ausgeschlossen ∧
     uebergabeAnDenVorsitzenden true true true = .besteht ∧ uebergabeAnDenVorsitzenden true false true = .ausgeschlossen ∧
     unterzeichnungUndVerlesung true true true = .besteht ∧ unterzeichnungUndVerlesung true false true = .ausgeschlossen ∧
-    abgehenVonDerMeinung true false = .ausgeschlossen ∧ abgehenVonDerMeinung true true = .nichtGeregelt ∧ abgehenVonDerMeinung false false = .nichtGeregelt ∧
     verbesserungAufzutragen true false .nein .nein .nein .nein = .besteht ∧
     verbesserungAufzutragen false true .ja .nein .nein .nein = .besteht ∧ verbesserungAufzutragen false true .nein .nein .nein .ja = .besteht ∧
     verbesserungAufzutragen false false .ja .ja .ja .ja = .nichtGeregelt ∧ verbesserungAufzutragen false true .nein .nein .nein .nein = .nichtGeregelt ∧
     verbesserungAufzutragen false true .offen .nein .nein .nein = .offen ∧
-    widerspruchAusDemVergleichDerAntworten .ja false = .besteht ∧ widerspruchAusDemVergleichDerAntworten .ja true = .besteht ∧
-    widerspruchAusDemVergleichDerAntworten .nein true = .ausgeschlossen ∧ widerspruchAusDemVergleichDerAntworten .nein false = .nichtGeregelt ∧
-    widerspruchAusDemVergleichDerAntworten .offen false = .offen ∧ widerspruchAusDemVergleichDerAntworten .offen true = .ausgeschlossen ∧
     ergaenzungDerErwaegungenAufzutragen true = .besteht ∧ ergaenzungDerErwaegungenAufzutragen false = .nichtGeregelt ∧
     z10VoraussetzungenNachRechtsprechung true false .ja .nein = .besteht ∧ z10VoraussetzungenNachRechtsprechung false false .ja .nein = .nichtGeregelt ∧
     z10VoraussetzungenNachRechtsprechung false true .nein .ja = .besteht ∧ z10VoraussetzungenNachRechtsprechung false false .nein .ja = .nichtGeregelt ∧
@@ -312,6 +326,15 @@ theorem verbesserung_332_333_beispiele :
     geschworenenBerechtigtZu .beanstandeteAntwortAendern false = .besteht ∧ geschworenenBerechtigtZu .neueOderGeaenderteFrageBeantworten true = .besteht ∧
     geschworenenBerechtigtZu .neueOderGeaenderteFrageBeantworten false = .nichtGeregelt ∧ geschworenenBerechtigtZu .andereAntwortAendern true = .ausgeschlossen ∧
     ausfertigungenAnDenObmann 2 = .besteht ∧ ausfertigungenAnDenObmann 1 = .ausgeschlossen ∧ ausfertigungenAnDenObmann 3 = .nichtGeregelt := by
+  decide
+
+/-- Beispiele zu § 332 Abs 3 und zur Rechtsprechung RS0101159: Das Abgehen von der Meinung ist nach der Verlesung ohne Ausnahmefall des Abs 4 und ohne weitere Ausnahme von der Regel ausgeschlossen, bei einer weiteren Ausnahme sagt der Satz nichts, bei offener Wertung bleibt es offen; vor der Verlesung und im Ausnahmefall des Abs 4 sagt der Satz nichts. Der Widerspruch aus der Stimmenzahl ist ausgeschlossen, der aus dem Vergleich der Antworten verlangt, dass der Vergleich einen Widerspruch ergibt (notwendige Bedingung). -/
+theorem abgehen_widerspruch_332_beispiele :
+    abgehenVonDerMeinung true false .nein = .ausgeschlossen ∧ abgehenVonDerMeinung true false .ja = .nichtGeregelt ∧ abgehenVonDerMeinung true false .offen = .offen ∧
+    abgehenVonDerMeinung true true .nein = .nichtGeregelt ∧ abgehenVonDerMeinung false false .nein = .nichtGeregelt ∧
+    widerspruchAusDemVergleichDerAntworten .ausVergleichDerAntworten .ja = .nichtGeregelt ∧ widerspruchAusDemVergleichDerAntworten .ausStimmenzahlen .ja = .ausgeschlossen ∧
+    widerspruchAusDemVergleichDerAntworten .ausVergleichDerAntworten .nein = .ausgeschlossen ∧ widerspruchAusDemVergleichDerAntworten .ausStimmenzahlen .nein = .ausgeschlossen ∧
+    widerspruchAusDemVergleichDerAntworten .ausVergleichDerAntworten .offen = .offen ∧ widerspruchAusDemVergleichDerAntworten .ausStimmenzahlen .offen = .ausgeschlossen := by
   decide
 
 end AustrianLawLean.StPO.VerbesserungWahrspruch

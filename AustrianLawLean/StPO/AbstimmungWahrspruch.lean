@@ -88,7 +88,7 @@ Gelesen und nicht übernommen:
 
 * **Zählung der teilweisen Bejahung (§ 331 Abs 1 Satz 1):** Wie eine nur teilweise Bejahung als Stimme zählt (für die Frage mit der Beschränkung oder nicht), sagt der Wortlaut nicht; `frageBejaht` rechnet mit den Zahlen der Ja- und Nein-Stimmen, die Zuordnung der teilweisen Bejahung ist Eingabe.
 * **Günstigere Meinung bei Gleichstand (§ 331 Abs 1 Satz 1):** Welche Antwort die dem Angeklagten günstigere Meinung ist (‚ja‘ oder ‚nein‘), hängt von der Frage ab (bei der Schuldfrage ‚nein‘, bei einer Frage nach einem Rechtfertigungsgrund ‚ja‘); das Modell nimmt es als Eingabe (`frageBejaht`).
-* **Zusatzfragen bei Enthaltung (§ 331 Abs 1 Satz 2):** Ob die Zusatzfrage zu Gunsten oder zu Ungunsten des Angeklagten formuliert ist, bestimmt, welche Stimmen die „günstigsten“ sind; das Modell rechnet beide Zuordnungen (`zusatzfrageBejaht`, Brücke `enthaltung_wie_senat_bruecke`).
+* **Zusatzfragen bei Enthaltung (§ 331 Abs 1 Satz 2):** Ob die Zusatzfrage zu Gunsten oder zu Ungunsten des Angeklagten formuliert ist, bestimmt, welche Stimmen die „günstigsten“ sind; das Modell rechnet beide Zuordnungen (`zusatzfrageBejaht`, Brücke `enthaltung_wie_senat_bruecke`); Enthaltungen zählen dabei nur, wenn die Voraussetzungen des Satzes 2 vorliegen (`enthaltungErlaubt`), sonst rechnet `zusatzfrageBejaht` nichts (`nichtGeregelt`).
 
 ## Befunde
 
@@ -100,7 +100,7 @@ Gelesen und nicht übernommen:
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026): 58 Mutanten, 57 gültig, 57 getötet, 0 überlebt, 1 ungültig. Der eine zuerst überlebende Mutant (vertauschte Eingaben von `stimmenNachEnthaltung` in `zusatzfrageBejaht`) ist durch zwei Beispiele mit Enthaltungen getötet. Sätze ohne brechenden Mutanten: keine. Definitionen ohne Killer: keine. Definitionen ohne gültigen Mutanten: `stimmabgabeZulaessig`, `kumulativfrageBeiMittaeternNachteilig`, `niederschriftAlsAnfechtungsgegenstand`.
+Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026, nach dem Fix des Reviews): 63 Mutanten, 62 gültig, 62 getötet, 0 überlebt, 1 ungültig. Sätze ohne brechenden Mutanten: keine. Definitionen ohne Killer: keine. Definitionen ohne gültigen Mutanten: `stimmabgabeZulaessig`, `kumulativfrageBeiMittaeternNachteilig`, `niederschriftAlsAnfechtungsgegenstand`.
 
 ## Nicht modelliert
 
@@ -222,14 +222,20 @@ def stimmenNachEnthaltung (guenstigereStimmen nachteiligereStimmen enthaltungen 
   (guenstigereStimmen + enthaltungen, nachteiligereStimmen)
 
 /-- Die Zusatzfrage mit Enthaltungen im Ganzen: Zählt man die Enthaltungen den günstigeren Stimmen zu (`stimmenNachEnthaltung`), ist die Zusatzfrage bejaht, wenn auf die nachteiligere Meinung mehr als die Hälfte
-    der Stimmen entfällt; bei Gleichstand gilt die günstigere. Die nachteiligere Meinung ist je nach Frage ‚ja‘ oder ‚nein‘, das ist die Eingabe `jaIstDieGuenstigereMeinung`.
+    der Stimmen entfällt; bei Gleichstand gilt die günstigere. Ob ‚ja‘ die dem Angeklagten günstigere Meinung ist, ist die Eingabe (bei der Zusatzfrage nach einem Rechtfertigungsgrund ist es ‚ja‘, bei einer
+    Zusatzfrage nach einem erschwerenden Umstand ‚nein‘). Enthaltungen zählen nur, wenn § 331 Abs 1 Satz 2 sie erlaubt (`enthaltungErlaubt` ergibt `besteht`: Schuldfrage zuungunsten bejaht, der Geschworene überstimmt,
+    Zusatzfrage für diesen Fall gestellt); gibt es Enthaltungen ohne diese Erlaubnis, rechnet der Satz nichts (`nichtGeregelt`), weil die Enthaltung dann nicht zu den vorgesehenen Stimmen gehört. Ohne Enthaltungen
+    hängt das Ergebnis nicht von der Erlaubnis ab.
     * @key p331/abs1/satz1
     * @key p331/abs1/satz2 -/
-def zusatzfrageBejaht (jaStimmen neinStimmen enthaltungen : Nat) (jaIstDieGuenstigereMeinung : Bool) : Ausgang :=
-  let zugezaehlt :=
-    if jaIstDieGuenstigereMeinung then stimmenNachEnthaltung jaStimmen neinStimmen enthaltungen
-    else (jaStimmen, neinStimmen + enthaltungen)
-  frageBejaht zugezaehlt.1 zugezaehlt.2 jaIstDieGuenstigereMeinung
+def zusatzfrageBejaht (schuldfrageZuUngunstenBejaht ueberstimmt zusatzfrageFuerDiesenFallGestellt : Bool)
+    (jaStimmen neinStimmen enthaltungen : Nat) (jaIstDieGuenstigereMeinung : Bool) : Ausgang :=
+  if 0 < enthaltungen ∧ enthaltungErlaubt schuldfrageZuUngunstenBejaht ueberstimmt zusatzfrageFuerDiesenFallGestellt ≠ .besteht then .nichtGeregelt
+  else
+    let zugezaehlt :=
+      if jaIstDieGuenstigereMeinung then stimmenNachEnthaltung jaStimmen neinStimmen enthaltungen
+      else (jaStimmen, neinStimmen + enthaltungen)
+    frageBejaht zugezaehlt.1 zugezaehlt.2 jaIstDieGuenstigereMeinung
 
 /-- Brücke zu § 41 (`SenatAbstimmung.entscheidung`): Für die Stimmen der Geschworenen stimmt `frageBejaht` mit der Entscheidung des Senats nach § 41 Abs 1 überein, wenn man die dem Angeklagten günstigere Meinung als
     Meinung 0 und die nachteiligere als Meinung 1 zählt: Die Frage ist genau dann zu ungunsten (nachteiligere Meinung) bejaht, wenn § 41 die Meinung 1 ergibt. Gerechnet für alle Verteilungen der acht Stimmen, in
@@ -251,9 +257,12 @@ theorem frage_331_abs1_beispiele :
     enthaltungErlaubt true true true = .besteht ∧ enthaltungErlaubt false true true = .nichtGeregelt ∧ enthaltungErlaubt true false true = .nichtGeregelt ∧
     enthaltungErlaubt true true false = .nichtGeregelt ∧
     stimmenNachEnthaltung 3 5 2 = (5, 5) ∧ stimmenNachEnthaltung 0 3 0 = (0, 3) ∧
-    zusatzfrageBejaht 5 2 1 false = .besteht ∧ zusatzfrageBejaht 4 3 1 false = .ausgeschlossen ∧ zusatzfrageBejaht 3 4 1 false = .ausgeschlossen ∧ zusatzfrageBejaht 3 4 1 true = .besteht ∧
-    zusatzfrageBejaht 4 3 1 true = .besteht ∧ zusatzfrageBejaht 4 2 2 false = .ausgeschlossen ∧
-    zusatzfrageBejaht 1 5 2 true = .ausgeschlossen ∧ zusatzfrageBejaht 0 3 5 true = .besteht := by
+    zusatzfrageBejaht true true true 5 2 1 false = .besteht ∧ zusatzfrageBejaht true true true 4 3 1 false = .ausgeschlossen ∧ zusatzfrageBejaht true true true 3 4 1 false = .ausgeschlossen ∧ zusatzfrageBejaht true true true 3 4 1 true = .besteht ∧
+    zusatzfrageBejaht true true true 4 3 1 true = .besteht ∧ zusatzfrageBejaht true true true 4 2 2 false = .ausgeschlossen ∧
+    zusatzfrageBejaht true true true 1 5 2 true = .ausgeschlossen ∧ zusatzfrageBejaht true true true 0 3 5 true = .besteht ∧
+    zusatzfrageBejaht false true true 5 2 1 false = .nichtGeregelt ∧ zusatzfrageBejaht true false true 5 2 1 false = .nichtGeregelt ∧
+    zusatzfrageBejaht true true false 3 4 1 true = .nichtGeregelt ∧
+    zusatzfrageBejaht false false false 3 5 0 false = frageBejaht 3 5 false ∧ zusatzfrageBejaht true true true 3 5 0 false = frageBejaht 3 5 false := by
   decide
 
 /-- Brücke zu § 42 Abs 3 Satz 2 (`SenatAbstimmung.stimmenMitEnthaltungen`): Wer sich enthält, dessen Stimme wird bei § 42 der günstigsten abgegebenen Meinung zugezählt; § 331 Abs 1 Satz 2 zählt sie der dem Angeklagten

@@ -69,7 +69,7 @@ Gelesen und nicht übernommen:
 
 **Rechtsprechung:** OGH RS0121890 (`ECLI:AT:OGH0002:2007:RS0121890`), zuletzt 2022-07-27: »Verliest der Obmann der Geschworenen entgegen § 340 Abs 2 StPO nicht die an diese gerichteten Fragen, sondern bloß deren Bezeichnung, kann diese Formverletzung keinen dem Angeklagten nachteiligen Einfluss auf die Entscheidung üben, wenn eine Verwechslung der Fragen und Antworten auszuschließen ist.«
 
-**Modell:** Der Wortlaut droht Nichtigkeit an; der Rechtssatz nimmt sie zum Vorteil des Angeklagten, wenn eine Verwechslung der Fragen und Antworten auszuschließen ist. Das Modell rechnet `nichtigkeitWegenVerlesung`: Die Verletzung begründet Nichtigkeit nach Z 4; zum Vorteil des Angeklagten ist sie nach Abs 3 gesperrt, wenn unzweifelhaft erkennbar ist, dass die Formverletzung keinen nachteiligen Einfluss üben konnte (Wertung als Eingabe); zum Nachteil gilt Abs 3 nicht.
+**Modell:** Der Wortlaut droht Nichtigkeit an; der Rechtssatz nimmt sie zum Vorteil des Angeklagten, wenn eine Verwechslung der Fragen und Antworten auszuschließen ist. Das Modell rechnet `nichtigkeitWegenVerlesung`: Die Verletzung begründet Nichtigkeit nach Z 4; zum Vorteil des Angeklagten ist sie nach Abs 3 gesperrt, wenn unzweifelhaft erkennbar ist, dass die Formverletzung keinen nachteiligen Einfluss üben konnte (Wertung als Eingabe); zum Nachteil gilt Abs 4 (die Z 4 nur bei erkennbarem, die Anklage beeinträchtigendem Einfluss und bei Widerspruch, Begehren der Entscheidung und sofortigem Vorbehalt des Anklägers; fehlt eine Bedingung, ist die Geltendmachung ausgeschlossen).
 
 ### § 340 Abs 2: nur die tatsächlich beantworteten Fragen sind zu verlesen (RS0101315)
 **Art:** Einschränkung
@@ -96,7 +96,7 @@ Gelesen und nicht übernommen:
 
 **Rechtsprechung:** OGH RS0101323 (`ECLI:AT:OGH0002:1993:RS0101323`), zuletzt 2012-05-10: »an den dem Urteil zugrundeliegenden Wahrspruch der Geschworenen, so wie er sich aus der bei den Akten befindlichen Aufzeichnung über die den Laienrichtern gestellten Fragen und die darauf erteilten Antworten ergibt, gebunden, nicht jedoch an deren - infolge Verstoßes gegen § 342 StPO fehlerhafte - Wiedergabe in der Urteilsausfertigung«
 
-**Modell:** RS0125533 stellt für das Urteil auf die Ausfertigung ab, RS0101323 für den Wahrspruch auf die bei den Akten befindliche Aufzeichnung; beide Aussagen betreffen verschiedene Gegenstände. Das Modell trennt sie über die Aufzählungstypen `Erhebungsgegenstand` und `Quelle342` (`massgebendeQuelle`): Für das Urteil ist die Ausfertigung maßgebend, für den Wahrspruch die Aufzeichnung; andere Paarungen sagt kein Rechtssatz.
+**Modell:** RS0125533 stellt für das Urteil auf die Ausfertigung ab, RS0101323 für den Wahrspruch auf die bei den Akten befindliche Aufzeichnung; beide Aussagen betreffen verschiedene Gegenstände. Das Modell trennt sie über die Aufzählungstypen `Erhebungsgegenstand` und `Quelle342` (`massgebendeQuelle`): Für das Urteil ist die Ausfertigung maßgebend; auf ein vom verkündeten Urteil abweichendes Urteil darf das Rechtsmittelgericht „amtswegig“ keine Rücksicht nehmen (nur für die amtswegige Prüfung ausgeschlossen, Eingabe ‚amtswegige Prüfung‘); für den Wahrspruch ist die Aufzeichnung maßgebend; andere Paarungen sagt kein Rechtssatz.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
@@ -107,14 +107,14 @@ Gelesen und nicht übernommen:
 
 ## Befunde
 
-* **Mitteilung des Wahrspruchs (`verlesung_340_beispiele`):** Aufforderung, Eingangsformel, Verlesung in Gegenwart aller Geschworenen mit der Antwort unmittelbar nach jeder Frage; die Nichtigkeit zum Nachteil immer, zum Vorteil nur ohne erkennbar fehlenden Nachteil; nur beantwortete Fragen sind zu verlesen; die Rüge braucht eine positive Behauptung.
+* **Mitteilung des Wahrspruchs (`verlesung_340_beispiele`):** Aufforderung, Eingangsformel, Verlesung in Gegenwart aller Geschworenen mit der Antwort unmittelbar nach jeder Frage; die Nichtigkeit zum Nachteil nur bei allen Bedingungen des Abs 4 (`verlesung_zum_nachteil_wie_abs4`), zum Vorteil nur ohne erkennbar fehlenden Nachteil; nur beantwortete Fragen sind zu verlesen; die Rüge braucht eine positive Behauptung.
 * **Verkündung, Ausfertigung, Protokoll (`verkuendung_ausfertigung_341_343_beispiele`, `ausfertigung_342_bruecke`):** Urteil mit Gründen, Aussetzungsbeschluss ohne; öffentliche Sitzung und Gegenwart (bei Abwesenheit des Angeklagten eine Maßnahme nach § 269); Rechtsmittelbelehrung; die Ausfertigung mit allen Bestandteilen des § 270 Abs 2, den Namen und den Fragen samt Antworten; kein Bezug auf die Niederschrift; keine Sachverhaltsschilderung; die maßgebende Quelle; Schriftführer, Protokollvermerk, Namen; das Beratungsprotokoll ist nicht Gegenstand der Nichtigkeitsbeschwerde.
 
 **Annahmen:** Alle Wertungen und Tatsachen sind Eingaben (Voreinstellung nur ‚offen‘). Die Rechnung der Ausfertigung nimmt die Bestandteile des § 270 Abs 2 aus dem Modul zu § 270; die Frist des § 270 Abs 1 und der Abs 3 sind nur im Text dort erwähnt und hier nicht geprüft. Zu § 342 sind nur die ersten zehn von 18 Treffern gelesen.
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026): 54 Mutanten, 51 gültig, 51 getötet, 0 überlebt, 3 ungültig. Sätze ohne brechenden Mutanten: keine. Definitionen ohne Killer: keine. Definitionen ohne gültigen Mutanten: `sachverhaltsschilderung`, `massgebendeQuelle`, `protokollvermerkZulaessig`, `nameImProtokoll`.
+Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026, nach dem Fix des Reviews): 55 Mutanten, 53 gültig, 53 getötet, 0 überlebt, 2 ungültig. Sätze ohne brechenden Mutanten: keine. Definitionen ohne Killer: keine. Definitionen ohne gültigen Mutanten: `sachverhaltsschilderung`, `protokollvermerkZulaessig`, `nameImProtokoll`.
 
 ## Nicht modelliert
 
@@ -123,15 +123,15 @@ Keine Stelle dieses Moduls ist ausgenommen; alle Sätze sind einer Funktion zuge
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 340, 341, 342, 343 StPO, OGH RS0101305, RS0101315, RS0121890, RS0101317, RS0101321, RS0101322, RS0101323, RS0125533, RS0133773 | `verlesung_340_beispiele`, `verkuendung_ausfertigung_341_343_beispiele`, `ausfertigung_342_bruecke`
+-- Modultabelle: §§ 340, 341, 342, 343 StPO, OGH RS0101305, RS0101315, RS0121890, RS0101317, RS0101321, RS0101322, RS0101323, RS0125533, RS0133773 | `verlesung_340_beispiele`, `verlesung_zum_nachteil_wie_abs4`, `verkuendung_ausfertigung_341_343_beispiele`, `ausfertigung_342_bruecke`
 
 namespace AustrianLawLean.StPO.VerkuendungAusfertigungGeschworene
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.StPO.BeweiswuerdigungFreispruch (Urteilsart)
-open AustrianLawLean.StPO.Nichtigkeitsgruende (geltendmachungMoeglich)
+open AustrianLawLean.StPO.Nichtigkeitsgruende (geltendmachungMoeglich Richtung)
 open AustrianLawLean.StPO.ProtokollHauptverhandlungUrteil (Vermerkart)
-open AustrianLawLean.StPO.RechtsmittelGeschworenengericht (Nichtigkeitsgrund345 Z4Vorschrift345 z4Nichtigkeit345 zumVorteilGesperrt345)
+open AustrianLawLean.StPO.RechtsmittelGeschworenengericht (Nichtigkeitsgrund345 Z4Vorschrift345 z4Nichtigkeit345 zumNachteilGesperrt345 zumVorteilGesperrt345)
 open AustrianLawLean.StPO.UrteilVerkuendungAusfertigung (Abwesenheitsmassnahme Ausfertigungsbestandteil ausfertigungsbestandteile massnahmeBeiAbwesenheit)
 open AustrianLawLean.StPO.Verfahrensstellen
 open AustrianLawLean.StPO.ZustaendigkeitStaatsanwaltschaft (hinreichend)
@@ -160,13 +160,31 @@ def verlesungDerFragenUndDesWahrspruchs (fragenVerlesen inGegenwartAllerGeschwor
 /-- § 340 Abs 2, zweiter Teil (‚bei sonstiger Nichtigkeit‘, Brücke zu § 345 Abs 1 Z 4, `RechtsmittelGeschworenengericht.z4Nichtigkeit345`, und zu Abs 3, `zumVorteilGesperrt345`) mit RS0121890: Die Verletzung des
     § 340 Abs 2 ist mit Nichtigkeit bedroht (Z 4). Zum Vorteil des Angeklagten kann sie nach § 345 Abs 3 nicht geltend gemacht werden, wenn unzweifelhaft erkennbar ist, dass die Formverletzung auf die Entscheidung
     keinen dem Angeklagten nachteiligen Einfluss üben konnte; nach RS0121890 ist das etwa der Fall, wenn der Obmann bloß die Bezeichnung der Fragen verliest und eine Verwechslung von Fragen und Antworten auszuschließen
-    ist (diese Wertung ist Eingabe). Zum Nachteil des Angeklagten gilt Abs 3 nicht.
+    ist (diese Wertung ist Eingabe). Zum Nachteil des Angeklagten gilt Abs 3 nicht, sondern Abs 4: Die Z 4 kann nur geltend gemacht werden, wenn erkennbar ist, dass die Formverletzung einen die Anklage beeinträchtigenden
+    Einfluss üben konnte, und wenn sich außerdem der Ankläger widersetzt, die Entscheidung des Schwurgerichtshofs begehrt und sich sofort die Nichtigkeitsbeschwerde vorbehalten hat (notwendige Bedingungen, außer im Fall des
+    § 282 Abs 2 für den Privatbeteiligten). Die Richtung ist Eingabe; zum Nachteil rechnet `RechtsmittelGeschworenengericht.zumNachteilGesperrt345`, zum Vorteil `zumVorteilGesperrt345`; die Sperre und die Verletzung
+    verbindet `Nichtigkeitsgruende.geltendmachungMoeglich`.
     * @key p340/abs2
     * Rechtsprechung zu § 340. -/
-def nichtigkeitWegenVerlesung (verletzt unzweifelhaftKeinNachteiligerEinfluss : Wertung) (zumVorteilGeltendGemacht : Bool) : Ausgang :=
-  if zumVorteilGeltendGemacht
-  then geltendmachungMoeglich (zumVorteilGesperrt345 .z4 unzweifelhaftKeinNachteiligerEinfluss) (z4Nichtigkeit345 (some .p340) verletzt)
-  else z4Nichtigkeit345 (some .p340) verletzt
+def nichtigkeitWegenVerlesung (verletzt : Wertung) (r : Richtung) (unzweifelhaftKeinNachteiligerEinfluss : Wertung)
+    (fallDes282Abs2 : Bool) (einflussErkennbar widersetzt entscheidungBegehrt vorbehaltSofort : Wertung) : Ausgang :=
+  geltendmachungMoeglich
+    (match r with
+      | .zumVorteil => zumVorteilGesperrt345 .z4 unzweifelhaftKeinNachteiligerEinfluss
+      | .zumNachteil => zumNachteilGesperrt345 .z4 fallDes282Abs2 einflussErkennbar widersetzt entscheidungBegehrt vorbehaltSofort)
+    (z4Nichtigkeit345 (some .p340) verletzt)
+
+/-- Brücke zu § 345 Abs 4: Zum Nachteil des Angeklagten stimmt `nichtigkeitWegenVerlesung` für alle Eingaben mit der Verbindung der Sperre des Abs 4 (`zumNachteilGesperrt345` für die Z 4) und der Verletzung überein, und
+    fehlt außerhalb des Falls des § 282 Abs 2 eine der notwendigen Bedingungen des Abs 4 (der Einfluss ist nicht erkennbar, der Ankläger hat sich nicht widersetzt, die Entscheidung nicht begehrt oder den Vorbehalt
+    nicht sofort erklärt), ist die Geltendmachung `ausgeschlossen`, auch bei vorliegender Verletzung. -/
+theorem verlesung_zum_nachteil_wie_abs4 (v u : Wertung) (f : Bool) (a b c d : Wertung) :
+    nichtigkeitWegenVerlesung v .zumNachteil u f a b c d =
+      geltendmachungMoeglich (zumNachteilGesperrt345 .z4 f a b c d) (z4Nichtigkeit345 (some .p340) v) ∧
+    (f = false → (a = .nein ∨ b = .nein ∨ c = .nein ∨ d = .nein) → nichtigkeitWegenVerlesung v .zumNachteil u f a b c d = .ausgeschlossen) := by
+  refine ⟨rfl, ?_⟩
+  intro hf
+  subst hf
+  cases u <;> cases v <;> cases a <;> cases b <;> cases c <;> cases d <;> decide
 
 /-- Rechtsprechung (RS0101305) zu § 340: Die bloße Bemängelung einer ungenauen Protokollierung vermag eine positive Beschwerdebehauptung, der Obmann habe entgegen § 340 Abs 2 lediglich den Wahrspruch, nicht aber auch
     die Fragen verlesen, nicht zu ersetzen: Ohne positive Behauptung ist die Rüge nicht ausgeführt (notwendige Bedingung, `ausgeschlossen`); mit ihr sagt der Rechtssatz nichts weiter (`nichtGeregelt`).
@@ -233,8 +251,9 @@ inductive Geschworenenart where
   deriving DecidableEq, Repr
 
 /-- § 342 Satz 2: In der Ausfertigung sind auch die Namen der Geschworenen anzuführen, die der Ersatzgeschworenen jedoch nur dann, wenn diese vor Schluss der Verhandlung an die Stelle eines verhinderten
-    Geschworenen getreten sind: Die Namen der Geschworenen sind anzuführen (`besteht`); die der Ersatzgeschworenen nur dann, wenn sie eingetreten sind (notwendige Bedingung: sonst `ausgeschlossen`, wenn eingetreten
-    sind sie anzuführen, `besteht`).
+    Geschworenen getreten sind: Die Namen der Geschworenen sind anzuführen (`besteht`); die der Ersatzgeschworenen „nur dann“, wenn sie eingetreten sind (notwendige Bedingung: sonst `ausgeschlossen`). Dass die Namen
+    der eingetretenen Ersatzgeschworenen anzuführen sind (`besteht`), folgt nicht aus dem „nur dann“ (das ist nur notwendig), sondern aus dem ersten Teil des Satzes: Ein vor Schluss der Verhandlung eingetretener
+    Ersatzgeschworener ist an die Stelle eines Geschworenen getreten und damit ein Geschworener, dessen Name anzuführen ist (Annahme zur Gleichstellung).
     * @key p342/t1/satz2 -/
 def nameInDerAusfertigung (a : Geschworenenart) (vorSchlussDerVerhandlungEingetreten : Bool) : Ausgang :=
   match a with
@@ -276,13 +295,13 @@ inductive Erhebungsgegenstand where
 
 /-- Rechtsprechung (RS0125533, RS0101323, RS0101321) zu § 342: Das Rechtsmittelgericht hat stets nur aufgrund der Urteilsausfertigung zu entscheiden; weicht sie vom verkündeten Urteil ab, darf es amtswegig darauf
     keine Rücksicht nehmen (RS0125533). Der Oberste Gerichtshof ist an den dem Urteil zugrunde liegenden Wahrspruch gebunden, so wie er sich aus der bei den Akten befindlichen Aufzeichnung ergibt, nicht aber an dessen
-    fehlerhafte Wiedergabe in der Urteilsausfertigung (RS0101323); allein maßgebend ist der tatsächliche Wahrspruch (RS0101321). Für das Urteil ist die Ausfertigung maßgebend (`besteht`), das verkündete Urteil nicht
-    (`ausgeschlossen`); für den Wahrspruch die Aufzeichnung (`besteht`), die Wiedergabe in der Ausfertigung nicht (`ausgeschlossen`); die anderen Paarungen sagt kein Rechtssatz (`nichtGeregelt`).
+    fehlerhafte Wiedergabe in der Urteilsausfertigung (RS0101323); allein maßgebend ist der tatsächliche Wahrspruch (RS0101321). Für das Urteil ist die Ausfertigung maßgebend (`besteht`); auf eine Abweichung des verkündeten Urteils darf das Rechtsmittelgericht nur „amtswegig“ keine Rücksicht nehmen
+    (`ausgeschlossen`, wenn es um die amtswegige Prüfung geht, sonst sagt der Rechtssatz nichts, `nichtGeregelt`: ein Vorbringen des Beschwerdeführers rechnet er nicht); für den Wahrspruch die Aufzeichnung (`besteht`), die Wiedergabe in der Ausfertigung nicht (`ausgeschlossen`); die anderen Paarungen sagt kein Rechtssatz (`nichtGeregelt`).
     * Rechtsprechung zu § 342. -/
-def massgebendeQuelle (g : Erhebungsgegenstand) (q : Quelle342) : Ausgang :=
+def massgebendeQuelle (g : Erhebungsgegenstand) (q : Quelle342) (amtswegigePruefung : Bool) : Ausgang :=
   match g, q with
   | .urteil, .urteilsausfertigung => .besteht
-  | .urteil, .verkuendetesUrteil => .ausgeschlossen
+  | .urteil, .verkuendetesUrteil => if amtswegigePruefung then .ausgeschlossen else .nichtGeregelt
   | .wahrspruch, .aufzeichnungDerFragenUndAntworten => .besteht
   | .wahrspruch, .wiedergabeInDerAusfertigung => .ausgeschlossen
   | _, _ => .nichtGeregelt
@@ -326,16 +345,26 @@ def eintrittDesErsatzgeschworenenBeurkunden (ersatzgeschworenerAnStelleEinesVerh
 def protokollAlsAnfechtungsgegenstand (istProtokollUeberBeratungUndAbstimmung : Bool) : Ausgang :=
   if istProtokollUeberBeratungUndAbstimmung then .ausgeschlossen else .nichtGeregelt
 
-/-- Beispiele zu § 340: Aufforderung, Eingangsformel, Verlesung, Nichtigkeit (zum Nachteil immer, zum Vorteil nur ohne die Erkennbarkeit fehlenden Nachteils), Rüge und beantwortete Fragen. -/
+/-- Beispiele zu § 340: Aufforderung, Eingangsformel, Verlesung, Nichtigkeit (zum Nachteil nur bei allen vier Bedingungen des Abs 4, zum Vorteil nur ohne die Erkennbarkeit fehlenden Nachteils), Rüge und beantwortete Fragen. -/
 theorem verlesung_340_beispiele :
     aufforderungZurMitteilung true true true = .besteht ∧ aufforderungZurMitteilung true false true = .ausgeschlossen ∧
     aufforderungZurMitteilung false true true = .ausgeschlossen ∧ aufforderungZurMitteilung true true false = .ausgeschlossen ∧
     eingangsformel true true = .besteht ∧ eingangsformel true false = .ausgeschlossen ∧ eingangsformel false true = .ausgeschlossen ∧
     verlesungDerFragenUndDesWahrspruchs true true true = .besteht ∧ verlesungDerFragenUndDesWahrspruchs false true true = .ausgeschlossen ∧
     verlesungDerFragenUndDesWahrspruchs true false true = .ausgeschlossen ∧ verlesungDerFragenUndDesWahrspruchs true true false = .ausgeschlossen ∧
-    nichtigkeitWegenVerlesung .ja .nein true = .besteht ∧ nichtigkeitWegenVerlesung .ja .ja true = .ausgeschlossen ∧
-    nichtigkeitWegenVerlesung .ja .ja false = .besteht ∧ nichtigkeitWegenVerlesung .nein .nein true = .nichtGeregelt ∧
-    nichtigkeitWegenVerlesung .ja .offen true = .offen ∧ nichtigkeitWegenVerlesung .offen .nein false = .offen ∧
+    nichtigkeitWegenVerlesung .ja .zumVorteil .nein false .nein .nein .nein .nein = .besteht ∧
+    nichtigkeitWegenVerlesung .ja .zumVorteil .ja false .nein .nein .nein .nein = .ausgeschlossen ∧
+    nichtigkeitWegenVerlesung .nein .zumVorteil .nein false .nein .nein .nein .nein = .nichtGeregelt ∧
+    nichtigkeitWegenVerlesung .ja .zumVorteil .offen false .nein .nein .nein .nein = .offen ∧
+    nichtigkeitWegenVerlesung .ja .zumNachteil .ja false .ja .ja .ja .ja = .besteht ∧
+    nichtigkeitWegenVerlesung .ja .zumNachteil .ja false .nein .ja .ja .ja = .ausgeschlossen ∧
+    nichtigkeitWegenVerlesung .ja .zumNachteil .nein false .ja .nein .ja .ja = .ausgeschlossen ∧
+    nichtigkeitWegenVerlesung .ja .zumNachteil .nein false .ja .ja .nein .ja = .ausgeschlossen ∧
+    nichtigkeitWegenVerlesung .ja .zumNachteil .nein false .ja .ja .ja .nein = .ausgeschlossen ∧
+    nichtigkeitWegenVerlesung .ja .zumNachteil .nein false .ja .ja .ja .offen = .offen ∧
+    nichtigkeitWegenVerlesung .ja .zumNachteil .nein true .nein .nein .nein .nein = .besteht ∧
+    nichtigkeitWegenVerlesung .nein .zumNachteil .nein false .ja .ja .ja .ja = .nichtGeregelt ∧
+    nichtigkeitWegenVerlesung .offen .zumNachteil .nein false .ja .ja .ja .ja = .offen ∧
     beschwerdebehauptungZurVerlesung true = .nichtGeregelt ∧ beschwerdebehauptungZurVerlesung false = .ausgeschlossen ∧
     frageIstZuVerlesen true = .besteht ∧ frageIstZuVerlesen false = .ausgeschlossen := by
   decide
@@ -353,9 +382,9 @@ theorem verkuendung_ausfertigung_341_343_beispiele :
     nameInDerAusfertigung .ersatzgeschworener true = .besteht ∧
     bezugAufDieNiederschrift true = .ausgeschlossen ∧ bezugAufDieNiederschrift false = .nichtGeregelt ∧
     sachverhaltsschilderung .schuldspruch = .ausgeschlossen ∧ sachverhaltsschilderung .freispruch = .nichtGeregelt ∧
-    massgebendeQuelle .urteil .urteilsausfertigung = .besteht ∧ massgebendeQuelle .urteil .verkuendetesUrteil = .ausgeschlossen ∧
-    massgebendeQuelle .wahrspruch .aufzeichnungDerFragenUndAntworten = .besteht ∧ massgebendeQuelle .wahrspruch .wiedergabeInDerAusfertigung = .ausgeschlossen ∧
-    massgebendeQuelle .urteil .wiedergabeInDerAusfertigung = .nichtGeregelt ∧
+    massgebendeQuelle .urteil .urteilsausfertigung true = .besteht ∧ massgebendeQuelle .urteil .verkuendetesUrteil true = .ausgeschlossen ∧ massgebendeQuelle .urteil .verkuendetesUrteil false = .nichtGeregelt ∧
+    massgebendeQuelle .wahrspruch .aufzeichnungDerFragenUndAntworten true = .besteht ∧ massgebendeQuelle .wahrspruch .wiedergabeInDerAusfertigung true = .ausgeschlossen ∧
+    massgebendeQuelle .urteil .wiedergabeInDerAusfertigung true = .nichtGeregelt ∧
     nichtigkeitWegenFehlerhafterWiedergabe true = .ausgeschlossen ∧ nichtigkeitWegenFehlerhafterWiedergabe false = .nichtGeregelt ∧
     schriftfuehrerBeigezogen true = .besteht ∧ schriftfuehrerBeigezogen false = .ausgeschlossen ∧
     protokollvermerkZulaessig .nachParagraph271Abs1a = .ausgeschlossen ∧ protokollvermerkZulaessig .nachParagraph271aAbs3 = .nichtGeregelt ∧

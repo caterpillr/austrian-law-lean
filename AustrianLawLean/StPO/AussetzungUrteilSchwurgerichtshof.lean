@@ -95,7 +95,7 @@ Gelesen und nicht übernommen:
 
 **Rechtsprechung:** OGH RS0125692 (`ECLI:AT:OGH0002:2010:RS0125692`), 2010-02-17: »nicht nur berechtigt, sondern auch verpflichtet, die Entscheidung - zugunsten oder zum Nachteil des Angeklagten - auszusetzen«
 
-**Modell:** Der Wortlaut sagt „beschließt er“; der Rechtssatz stellt klar, dass das eine Pflicht ist und die Richtung (zugunsten oder zum Nachteil) keine Rolle spielt. Das Modell rechnet `aussetzungGeboten` mit der Zahl der Richter, die der Ansicht sind (alle drei: besteht); die Richtung geht nicht in die Rechnung ein.
+**Modell:** Der Wortlaut sagt „beschließt er“; der Rechtssatz stellt klar, dass das eine Pflicht ist und die Richtung (zugunsten oder zum Nachteil) keine Rolle spielt. Das Modell rechnet `aussetzungGeboten` mit der Zahl der Richter, die der Ansicht sind (alle drei: besteht); dass die Richtung keine Rolle spielt, ist als Satz über alle Eingaben bewiesen (`aussetzung_gebot_richtungsunabhaengig`).
 
 ### § 334 Abs 1 Satz 2: Beschränkung der Aussetzung und Bedenken gegen die gesonderte Verhandlung (RS0101247)
 **Art:** Einschränkung
@@ -104,7 +104,7 @@ Gelesen und nicht übernommen:
 
 **Rechtsprechung:** OGH RS0101247 (`ECLI:AT:OGH0002:1985:RS0101247`), zuletzt 2018-09-12: »Ob Bedenken gegen die durch eine Teilaussetzung bedingte gesonderte Verhandlung und Entscheidung der unrichtig entschiedenen (Taten) Tat bestehen, ist ausschließlich vom Schwurgerichtshof zu prüfen.«
 
-**Modell:** Der Wortlaut nennt die Bedenken ohne zu sagen, wer sie prüft, und die Beschränkung auf einen Anklagepunkt ohne Ausnahme; der Rechtssatz nimmt Idealkonkurrenz und Qualifikation aus und weist die Prüfung dem Schwurgerichtshof zu. Das Modell rechnet `aussetzungBeschraenkt` mit der Wertung der Bedenken als Eingabe und den beiden Ausnahmen als ausgeschlossen; den Aussetzungsbeschluss selbst rechnet `aussetzungsbeschlussAnfechtbar` als nicht anfechtbar.
+**Modell:** Der Wortlaut nennt die Bedenken ohne zu sagen, wer sie prüft, und die Beschränkung auf einen Anklagepunkt ohne Ausnahme; der Rechtssatz nimmt Idealkonkurrenz und Qualifikation aus und weist die Prüfung dem Schwurgerichtshof zu. Das Modell rechnet `aussetzungBeschraenkt` mit der Wertung der Bedenken als Eingabe; die beiden Ausnahmen nehmen den Fall aus der Pflicht zur Beschränkung (nichtGeregelt), sie verbieten die Beschränkung nicht; den Aussetzungsbeschluss selbst rechnet `aussetzungsbeschlussAnfechtbar` als nicht anfechtbar.
 
 ### § 336: kein Freispruch bei bloßer Verneinung eines weiteren, idealkonkurrierenden Delikts (RS0101273)
 **Art:** Einschränkung
@@ -122,7 +122,7 @@ Gelesen und nicht übernommen:
 
 **Rechtsprechung:** OGH RS0120024 (`ECLI:AT:OGH0002:2005:RS0120024`), 2005-06-02: »Ob die Voraussetzungen für die Änderung des anzuwendenden Strafsatzes durch § 5 Z 2 bis 5 JGG oder § 36 StGB wegen Tatbegehung als Jugendlicher (§ 1 Z2 JGG) oder als junger Erwachsener (§ 46a JGG) vorliegen, ist vielmehr vom Schwurgerichtshof gemeinsam mit den Geschworenen zu entscheiden (§ 338 StPO).«
 
-**Modell:** Der Wortlaut zählt vier Gegenstände auf; der Rechtssatz fügt die Änderung des Strafsatzes wegen Tatbegehung als Jugendlicher oder junger Erwachsener hinzu. Das Modell rechnet über den Aufzählungstyp `Gegenstand338` auch diesen fünften Gegenstand als gemeinsam entschieden (`gemeinsameEntscheidung`); für keinen der fünf ist die Beratung der Geschworenen allein zulässig (Brücke `gemeinsame_entscheidung_nicht_geschworenenallein_bruecke`).
+**Modell:** Der Wortlaut zählt vier Gegenstände auf; der Rechtssatz fügt die Änderung des Strafsatzes wegen Tatbegehung als Jugendlicher oder junger Erwachsener hinzu. Das Modell zählt über den Aufzählungstyp `Gegenstand338` auch diesen fünften Gegenstand auf; `gemeinsameEntscheidung` rechnet für alle fünf dasselbe (gemeinsam entschieden, ohne Eingabe für den Gegenstand); für keinen der fünf ist die Beratung der Geschworenen allein zulässig (Brücke `gemeinsame_entscheidung_nicht_geschworenenallein_bruecke`).
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
@@ -141,7 +141,7 @@ Gelesen und nicht übernommen:
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026): 49 Mutanten, 47 gültig, 44 getötet, 3 überlebt, 2 ungültig. Alle drei Überlebenden sind gleichwertig: einer vertauscht in `vollstreckungBeiTeilaussetzung` die beiden Bool-Eingaben von `vorbehaltHindertVollstreckung` (symmetrisches ‚und‘); einer vertauscht in `freispruchNachParagraph336` Operanden von `Wertung.oder`; einer ändert in `urteilsspruchEnthaeltTatUndUnterstellung` die Eingabe ‚Ansprüche geltend gemacht‘, die nur für die Entscheidung über geltend gemachte Ansprüche zählt und bei Tat und strafbarer Handlung nie ausgewertet wird. Sätze ohne brechenden Mutanten: `gemeinsame_entscheidung_nicht_geschworenenallein_bruecke` (Satz über eine Funktion eines anderen Moduls und die Zuordnung `alsBeratungsgegenstand`, die keinen gültigen Mutanten hat). Definitionen ohne Killer: `urteilsspruchEnthaeltTatUndUnterstellung` (der einzige gültige Mutant ist gleichwertig; die Verdrahtung ist durch `gemeinsame_beratung_338_beispiele` belegt). Definitionen ohne gültigen Mutanten: `bindungAnTatsachenfeststellungen`, `urteilUeberDieSchuldfrageDurch`, `bindungAnDenWahrspruch`, `abweichendeRechtsansichtAusdruecken`, `alsBeratungsgegenstand`.
+Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026, nach dem Fix des Reviews): 47 Mutanten, 45 gültig, 43 getötet, 2 überlebt, 2 ungültig. Beide Überlebenden sind gleichwertig: einer vertauscht in `freispruchNachParagraph336` Operanden von `Wertung.oder`; einer ändert in `urteilsspruchEnthaeltTatUndUnterstellung` die Eingabe ‚Ansprüche geltend gemacht‘, die nur für die Entscheidung über geltend gemachte Ansprüche zählt und bei Tat und strafbarer Handlung nie ausgewertet wird. Sätze ohne brechenden Mutanten: `aussetzung_gebot_richtungsunabhaengig` (∀-Satz über die absichtlich nicht gelesene Eingabe der Richtung; es gibt keinen Mutanten, der sie liest) und `gemeinsame_entscheidung_nicht_geschworenenallein_bruecke` (Satz über eine Funktion eines anderen Moduls und die Zuordnung `alsBeratungsgegenstand`, die keinen gültigen Mutanten hat). Definitionen ohne Killer: `urteilsspruchEnthaeltTatUndUnterstellung` (der einzige gültige Mutant ist gleichwertig; die Verdrahtung ist durch `gemeinsame_beratung_338_beispiele` belegt). Definitionen ohne gültigen Mutanten: `bindungAnTatsachenfeststellungen`, `urteilUeberDieSchuldfrageDurch`, `bindungAnDenWahrspruch`, `abweichendeRechtsansichtAusdruecken`, `alsBeratungsgegenstand`.
 
 ## Nicht modelliert
 
@@ -150,7 +150,7 @@ Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026): 49 Mutanten, 47 gülti
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 334, 335, 336, 337, 338, 339 StPO, OGH RS0097056, RS0112718, RS0125691, RS0125692, RS0132217, RS0101253, RS0101273, RS0101275, RS0100552, RS0101289, RS0100932, RS0101266, RS0115054, RS0120024, RS0098359, RS0101247 | `gemeinsame_entscheidung_nicht_geschworenenallein_bruecke`, `einweisungsmangel_bruecke`, `aussetzung_334_beispiele`, `verweisung_334_335_beispiele`, `freispruch_urteil_336_338_beispiele`, `freispruch_337_beispiele`, `gemeinsame_beratung_338_beispiele`
+-- Modultabelle: §§ 334, 335, 336, 337, 338, 339 StPO, OGH RS0097056, RS0112718, RS0125691, RS0125692, RS0132217, RS0101253, RS0101273, RS0101275, RS0100552, RS0101289, RS0100932, RS0101266, RS0115054, RS0120024, RS0098359, RS0101247 | `gemeinsame_entscheidung_nicht_geschworenenallein_bruecke`, `einweisungsmangel_bruecke`, `aussetzung_gebot_richtungsunabhaengig`, `aussetzung_334_beispiele`, `verweisung_334_335_beispiele`, `freispruch_urteil_336_338_beispiele`, `freispruch_337_beispiele`, `gemeinsame_beratung_338_beispiele`
 
 namespace AustrianLawLean.StPO.AussetzungUrteilSchwurgerichtshof
 
@@ -173,34 +173,32 @@ open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 
 /-- § 334 Abs 1 Satz 1 mit RS0125692: Ist der Schwurgerichtshof einstimmig der Ansicht, dass sich die Geschworenen bei ihrem Ausspruch in der Hauptsache geirrt haben, so beschließt er – ohne einen darauf abzielenden
     Antrag zuzulassen –, dass die Entscheidung ausgesetzt und die Sache dem Obersten Gerichtshof vorgelegt werde. Einstimmig sind alle Richter des Schwurgerichtshofs (so viele, wie die Besetzung hat). Der Schwurgerichtshof ist
-    dann in jedem Fall nicht nur berechtigt, sondern verpflichtet, die Entscheidung auszusetzen, zugunsten oder zum Nachteil des Angeklagten (RS0125692): Die Richtung geht in die Rechnung nicht ein. Sind alle Richter dieser
+    dann in jedem Fall nicht nur berechtigt, sondern verpflichtet, die Entscheidung auszusetzen, zugunsten oder zum Nachteil des Angeklagten (RS0125692): Die Richtung ist unerheblich; die Eingabe ist deshalb nur der Beleg dafür, `aussetzung_gebot_richtungsunabhaengig` zeigt es für alle Eingaben. Sind alle Richter dieser
     Ansicht, besteht die Pflicht (`besteht`); sonst sagt der Satz nichts (`nichtGeregelt`; mehr Richter, als die Besetzung hat, sind unmöglich und ebenfalls `nichtGeregelt`).
     * @key p334/abs1/satz1
     * Rechtsprechung zu § 334. -/
 def aussetzungGeboten (_richtung : Richtung) (richterDerAnsicht : Nat) : Ausgang :=
   if richterDerAnsicht = Gerichtsbesetzung.schwurgericht.richter then .besteht else .nichtGeregelt
 
+/-- RS0125692: Die Pflicht zur Aussetzung hängt nicht davon ab, ob die Entscheidung zugunsten oder zum Nachteil des Angeklagten auszusetzen ist: Für alle Richtungen und jede Zahl der Richter ist das Ergebnis dasselbe. -/
+theorem aussetzung_gebot_richtungsunabhaengig (r s : Richtung) (n : Nat) :
+    aussetzungGeboten r n = aussetzungGeboten s n := rfl
+
 /-- § 334 Abs 1 Satz 2 mit RS0101247: Betrifft der Irrtum der Geschworenen nur den Ausspruch über einen von mehreren Angeklagten oder den Ausspruch über einzelne von mehreren Anklagepunkten und bestehen gegen die
     gesonderte Verhandlung und Entscheidung keine Bedenken, so hat sich die Aussetzung auf diesen Angeklagten oder diesen Anklagepunkt zu beschränken und bleibt ohne Einfluss auf die übrigen. Ob Bedenken bestehen, prüft
-    ausschließlich der Schwurgerichtshof (RS0101247, daher als Wertung eingegeben). Handelt es sich um mehrere ideal konkurrierende Delikte oder um eine bestimmte Qualifikation einer Tat, beschränkt sich die Aussetzung
-    nicht auf eine Tat (RS0101247, `ausgeschlossen`). Betrifft der Irrtum nur einen Teil und bestehen keine Bedenken, ist die Beschränkung geboten (`besteht`); bestehen Bedenken, sagt der Satz nichts (`nichtGeregelt`); offene
-    Bedenken bleiben `offen`.
+    ausschließlich der Schwurgerichtshof (RS0101247, daher als Wertung eingegeben). Handelt es sich um mehrere ideal konkurrierende Delikte oder um eine bestimmte Qualifikation einer Tat, gilt die Pflicht zur Beschränkung nicht
+    (RS0101247: Ausnahme von der Pflicht, nicht ein Verbot; der Satz sagt dann nichts, `nichtGeregelt`). Betrifft der Irrtum nur einen Teil und bestehen keine Bedenken, ist die Beschränkung geboten (`besteht`); bestehen
+    Bedenken, sagt der Satz nichts (`nichtGeregelt`); offene Bedenken bleiben `offen`.
     * @key p334/abs1/satz2
     * Rechtsprechung zu § 334. -/
 def aussetzungBeschraenkt (irrtumBetrifftNurEinenTeil idealkonkurrenzOderQualifikation : Bool) (bedenkenGegenGesonderteVerhandlung : Wertung) : Ausgang :=
-  if !irrtumBetrifftNurEinenTeil then .nichtGeregelt
-  else if idealkonkurrenzOderQualifikation then .ausgeschlossen
+  if !irrtumBetrifftNurEinenTeil || idealkonkurrenzOderQualifikation then .nichtGeregelt
   else vonWertungHinreichend (Wertung.nicht bedenkenGegenGesonderteVerhandlung)
-
-/-- § 334 Abs 1 Satz 3, erster Teil (Brücke zu § 264 Abs 1, `UnzustaendigkeitAusdehnung.vorbehaltHindertVollstreckung`): Ist die Entscheidung über einen oder mehrere denselben Angeklagten betreffende Anklagepunkte
-    ausgesetzt worden, so sind die Bestimmungen des § 264 dem Sinne nach anzuwenden: Der Aussetzung entspricht der Vorbehalt der Verfolgung; sie hindert die Vollstreckung des über die übrigen Anklagepunkte gefällten Strafurteils
-    nicht (`ausgeschlossen`), sofern der Angeklagte derselbe ist.
-    * @key p334/abs1/satz3 -/
-def vollstreckungBeiTeilaussetzung (strafurteilUeberDieUebrigenAnklagepunkteGefaellt teilausgesetztBeiDemselbenAngeklagten : Bool) : Ausgang :=
-  vorbehaltHindertVollstreckung strafurteilUeberDieUebrigenAnklagepunkteGefaellt teilausgesetztBeiDemselbenAngeklagten
 
 /-- § 334 Abs 1 Satz 3, zweiter Teil (Brücke zu § 264 Abs 2 Satz 2, `UnzustaendigkeitAusdehnung.urteileAlsGleichzeitigBehandelt`): Ordnet das Gericht den Aufschub der Vollstreckung an, sind beide Urteile hinsichtlich
     der Rechtsmittel so zu behandeln, als wären sie gleichzeitig gefällt worden (dem Sinne nach, bei Aussetzung bei demselben Angeklagten).
+    Der erste Teil des Satzes 3 (die Aussetzung hindert die Vollstreckung des Urteils über die übrigen Anklagepunkte nicht, sofern der Angeklagte derselbe ist) ist § 264 Abs 1 dem Sinne nach und wird unmittelbar von
+    `UnzustaendigkeitAusdehnung.vorbehaltHindertVollstreckung` gerechnet; das Modul hat dafür keine eigene Rechnung (Beispiele in `aussetzung_334_beispiele`).
     * @key p334/abs1/satz3 -/
 def urteileBeiTeilaussetzungAlsGleichzeitig (teilausgesetztBeiDemselbenAngeklagten aufschubAngeordnet : Bool) : Ausgang :=
   if teilausgesetztBeiDemselbenAngeklagten then urteileAlsGleichzeitigBehandelt aufschubAngeordnet false else .nichtGeregelt
@@ -314,7 +312,7 @@ def urteilUeberDieSchuldfrageDurch (o : FragenOrgan) : Ausgang :=
 
 /-- § 336: Haben die Geschworenen die Schuldfragen verneint oder Zusatzfragen (§ 313) bejaht, so fällt der Schwurgerichtshof sofort ein freisprechendes Urteil. Jeder der beiden Anlässe genügt (`besteht`, offen bleibt
     `offen`, sonst `nichtGeregelt`). Mit RS0101273 ist bei bloßer Verneinung eines weiteren, ideal konkurrierenden Delikts bei bejahtem Hauptdelikt kein Freispruch zu fällen: Die Schuldfragen sind dann nicht
-    verneint (`schuldfragenVerneint` ist `nein`; der Fall ist mit dem Wert der Eingabe zu fassen).
+    verneint (die Wertung der Eingabe ist dann `nein`; der Fall ist mit dem Wert der Eingabe zu fassen).
     * @key p336/t1
     * Rechtsprechung zu § 336. -/
 def freispruchNachParagraph336 (schuldfragenVerneint zusatzfragenBejaht : Wertung) : Ausgang :=
@@ -406,10 +404,10 @@ inductive Gegenstand338 where
 
 /-- § 338 mit RS0120024: Ist der Angeklagte schuldig befunden worden und ist er nicht nach § 336 oder § 337 freizusprechen, so entscheidet der Schwurgerichtshof gemeinsam mit den Geschworenen (§ 303) über die zu
     verhängende Strafe und die etwa anzuwendenden Maßnahmen der Besserung und Sicherung sowie über die privatrechtlichen Ansprüche und die Kosten; nach RS0120024 auch über die Änderung des Strafsatzes wegen
-    Tatbegehung als Jugendlicher oder junger Erwachsener. Bei Schuldspruch ohne Freispruch nach § 336 oder § 337 entscheiden alle gemeinsam über die Gegenstände (`besteht`); sonst sagt § 338 nichts (`nichtGeregelt`).
+    Tatbegehung als Jugendlicher oder junger Erwachsener. Bei Schuldspruch ohne Freispruch nach § 336 oder § 337 entscheiden alle gemeinsam über die Gegenstände (`besteht`); sonst sagt § 338 nichts (`nichtGeregelt`). Die Rechnung ist für alle fünf Gegenstände (`Gegenstand338`) dieselbe, auch für die nach RS0120024 hinzugefügte Änderung des Strafsatzes; deshalb hat sie keine Eingabe für den Gegenstand (die Brücke `gemeinsame_entscheidung_nicht_geschworenenallein_bruecke` rechnet über alle fünf).
     * @key p338/t1
     * Rechtsprechung zu § 338. -/
-def gemeinsameEntscheidung (_g : Gegenstand338) (schuldigBefunden freispruchNach336Oder337 : Bool) : Ausgang :=
+def gemeinsameEntscheidung (schuldigBefunden freispruchNach336Oder337 : Bool) : Ausgang :=
   if schuldigBefunden && !freispruchNach336Oder337 then .besteht else .nichtGeregelt
 
 /-- Die Entsprechung der Gegenstände des § 338 zu den Gegenständen der Beratung der Geschworenen allein (Brücke zu § 325, `BeratungGeschworene.beratungDerGeschworenenAllein`). -/
@@ -458,9 +456,10 @@ def urteilsspruchEnthaeltTatUndUnterstellung (b : Spruchbestandteil) : Ausgang :
 theorem aussetzung_334_beispiele :
     aussetzungGeboten .zumVorteil 3 = .besteht ∧ aussetzungGeboten .zumNachteil 3 = .besteht ∧ aussetzungGeboten .zumVorteil 2 = .nichtGeregelt ∧
     aussetzungGeboten .zumNachteil 4 = .nichtGeregelt ∧
-    aussetzungBeschraenkt true false .nein = .besteht ∧ aussetzungBeschraenkt true false .ja = .nichtGeregelt ∧ aussetzungBeschraenkt true true .nein = .ausgeschlossen ∧
+    aussetzungBeschraenkt true false .nein = .besteht ∧ aussetzungBeschraenkt true false .ja = .nichtGeregelt ∧ aussetzungBeschraenkt true true .nein = .nichtGeregelt ∧
     aussetzungBeschraenkt false false .nein = .nichtGeregelt ∧ aussetzungBeschraenkt true false .offen = .offen ∧
-    vollstreckungBeiTeilaussetzung true true = .ausgeschlossen ∧ vollstreckungBeiTeilaussetzung true false = .nichtGeregelt ∧
+    vorbehaltHindertVollstreckung true true = .ausgeschlossen ∧
+    vorbehaltHindertVollstreckung true false = .nichtGeregelt ∧
     urteileBeiTeilaussetzungAlsGleichzeitig true true = .besteht ∧ urteileBeiTeilaussetzungAlsGleichzeitig true false = .nichtGeregelt ∧
     urteileBeiTeilaussetzungAlsGleichzeitig false true = .nichtGeregelt ∧
     aussetzungsbeschlussAnfechtbar true = .ausgeschlossen ∧ aussetzungsbeschlussAnfechtbar false = .nichtGeregelt ∧
@@ -492,8 +491,8 @@ theorem freispruch_urteil_336_338_beispiele :
     bindungAnDenWahrspruch .wortlaut .rechtlicheBeurteilung = .besteht ∧ bindungAnDenWahrspruch .rechtsprechung .rechtlicheBeurteilung = .ausgeschlossen ∧
     abweichendeRechtsansichtAusdruecken .eventualfrage = .besteht ∧ abweichendeRechtsansichtAusdruecken .rechtsbelehrung = .besteht ∧
     abweichendeRechtsansichtAusdruecken .urteilNach337 = .besteht ∧ abweichendeRechtsansichtAusdruecken .hauptfrage = .nichtGeregelt ∧
-    gemeinsameEntscheidung .strafe true false = .besteht ∧ gemeinsameEntscheidung .kosten true true = .nichtGeregelt ∧
-    gemeinsameEntscheidung .strafsatzaenderungWegenAlter false false = .nichtGeregelt ∧
+    gemeinsameEntscheidung true false = .besteht ∧ gemeinsameEntscheidung true true = .nichtGeregelt ∧
+    gemeinsameEntscheidung false false = .nichtGeregelt ∧
     urteilsspruchEnthaeltTatUndUnterstellung .tat = .besteht ∧ urteilsspruchEnthaeltTatUndUnterstellung .strafbareHandlung = .besteht ∧
     urteilsspruchEnthaeltTatUndUnterstellung .strafe = .nichtGeregelt := by
   decide
@@ -515,9 +514,9 @@ theorem gemeinsame_beratung_338_beispiele :
     entscheidungGemeinsam true .schwurgericht [2, 2, 2, 2, 2, 1, 1, 1, 1, 1] = none ∧
     entscheidungGemeinsam true .schwurgericht [2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1] = none ∧
     entscheidungGemeinsam false .schwurgericht [2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1] = none ∧
-    gemeinsameEntscheidung .strafe true false = .besteht ∧ gemeinsameEntscheidung .kosten true false = .besteht ∧
-    gemeinsameEntscheidung .strafsatzaenderungWegenAlter true false = .besteht ∧
-    gemeinsameEntscheidung .strafe true true = .nichtGeregelt ∧ gemeinsameEntscheidung .strafe false false = .nichtGeregelt ∧
+    gemeinsameEntscheidung true false = .besteht ∧ gemeinsameEntscheidung true false = .besteht ∧
+    gemeinsameEntscheidung true false = .besteht ∧
+    gemeinsameEntscheidung true true = .nichtGeregelt ∧ gemeinsameEntscheidung false false = .nichtGeregelt ∧
     belehrungUeberAusserordentlicheMilderung true = .besteht ∧ belehrungUeberAusserordentlicheMilderung false = .ausgeschlossen ∧
     urteilsspruchEnthaeltTatUndUnterstellung .tat = .besteht ∧ urteilsspruchEnthaeltTatUndUnterstellung .strafbareHandlung = .besteht ∧
     urteilsspruchEnthaeltTatUndUnterstellung .strafe = .nichtGeregelt := by

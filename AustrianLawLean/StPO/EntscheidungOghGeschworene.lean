@@ -48,7 +48,7 @@ Gelesen und nicht übernommen:
 * RS0100194 (OGH, zu § 349): Die Mitaufhebung der auf den Schuldspruch gegründeten Widerrufsbeschlüsse ist in `StPO.EntscheidungOgh.mitaufzuheben` gerechnet (zu § 289), nicht doppelt.
 * RS0101096 (OGH, zu § 349): Einzelfall-Anwendung des Abs 2 (nur die Rechtsbelehrung zu einer Eventualfrage unrichtig: Wahrspruch zu Raub bleibt bestehen); die Regel rechnet `unberuehrteTeileBleiben`.
 * RS0101119 (OGH, zu § 349): Einzelfall-Anwendung des Abs 2 (Aufhebung eines Schuldspruchs nach der Verneinung einer Zusatzfrage, unberührtes Verdikt zur Zusatzfrage bleibt); die Regel rechnet `unberuehrteTeileBleiben`.
-* RS0101479 (OGH, zu § 351): Einzelfall (rechtsirrig als fahrlässige Körperverletzung beurteilte fahrlässige Tötung bei offen gebliebenen Feststellungen); die Regel rechnet `erkenntnis` mit der Wertung, ob die Tatsachen festgestellt sind.
+* RS0101479 (OGH, zu § 351): Einzelfall-Anwendung der Regel (rechtsirrig als fahrlässige Körperverletzung beurteilte fahrlässige Tötung bei offen gebliebenen Feststellungen); die Regel rechnet `erkenntnis` mit der Wertung, ob die Tatsachen festgestellt sind.
 
 ## Spannungen
 
@@ -88,14 +88,14 @@ Gelesen und nicht übernommen:
 
 ## Befunde
 
-* **Erkenntnisse (`erkenntnis_349_351_beispiele`, `erkenntnis_351_wie_288_bruecke`, `entsprechungen_der_bruecke`, `sachlich_zustaendiges_gericht_nur_bei_z11_bis_13`):** Verwerfung der unbegründeten Beschwerde, offene Begründetheit ohne Ergebnis; Nichtigkeit nach § 260; Z 1 bis 9 und 10a mit Aufhebung und Verweisung, bei Z 7 Freispruch; Z 10 in beiden Fällen; Z 11 bis 13 mit Sachentscheidung oder Verweisung; die Verweisung an das sachlich zuständige Gericht nur nach der Rechtsprechung oder bei Z 11 bis 13; die Entsprechung zu § 288 Abs 2 Z 3.
+* **Erkenntnisse (`erkenntnis_349_351_beispiele`, `erkenntnis_351_wie_288_bruecke`, `sachlich_zustaendiges_gericht_nur_bei_z11_bis_13`):** unbegründete oder offen begründete Beschwerde ohne Ergebnis (die Verwerfung steht in § 285d und § 290, nicht in §§ 349 bis 351); Nichtigkeit nach § 260 und ein nicht modellierter Grund ohne Ergebnis; Z 1 bis 9 und 10a mit Aufhebung und Verweisung, bei Z 7 Freispruch; Z 10 in beiden Fällen; Z 11 bis 13 mit Sachentscheidung oder Verweisung; die Verweisung an das sachlich zuständige Gericht nur nach der Rechtsprechung oder bei Z 11 bis 13; die Entsprechung zu § 288 Abs 2 Z 3.
 * **Rechtssätze (`rechtssaetze_349_351_beispiele`):** Zuständigkeit des Geschworenengerichts nach endgültigem Abspruch, unberührte Teile des Wahrspruchs, Erstreckung auf den Mitangeklagten, keine Belehrung zur rechtskräftig bejahten Frage, Bindung an die verneinte und nicht angefochtene Hauptfrage, Beschwerde auf die Entscheidung verwiesen, Ausführung der Z 12, Tatsachenfeststellung im Wahrspruch, Neuerungsverbot, Gnadenbegutachtung.
 
-**Annahmen:** Alle Wertungen und Tatsachen sind Eingaben (Voreinstellung nur ‚offen‘). Welche Gründe vorliegen, ist die Eingabe des Nichtigkeitsgrundes; ob die Nichtigkeitsbeschwerde begründet ist, ist die Wertung `begruendet`. Zu § 349 sind nur die ersten zehn von 16 Treffern gelesen; zu § 350 gibt es keinen Treffer.
+**Annahmen:** Alle Wertungen und Tatsachen sind Eingaben (Voreinstellung nur ‚offen‘). Welche Gründe vorliegen, ist die Eingabe des Nichtigkeitsgrundes; ob die Nichtigkeitsbeschwerde begründet ist, ist eine Wertung (Eingabe des Erkenntnisses). Zu § 349 sind nur die ersten zehn von 16 Treffern gelesen; zu § 350 gibt es keinen Treffer.
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026): 67 Mutanten, 53 gültig, 50 getötet, 3 überlebt, 14 ungültig. Alle drei Überlebenden sind gleichwertig: einer ändert in `erkenntnis` die Lesart-Eingabe des Bereichs Z 1 bis Z 9 von ‚nein‘ zu ‚offen‘ (im Bereich liegt kein eingeschobener Grund, die Eingabe wird nie ausgewertet; Z 10a ist vorher eigens behandelt); zwei vertauschen Operanden von `Wertung.und` in `unberuehrteTeileBleiben` und `wahrspruchEnthaeltAlleTatsachen` (kommutativ). Sätze ohne brechenden Mutanten: `entsprechungen_der_bruecke` (Satz über die Zuordnung eines anderen Moduls, keine Definition dieses Moduls). Definitionen ohne Killer: keine.
+Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026, nach dem Fix des Reviews): 67 Mutanten, 51 gültig, 48 getötet, 3 überlebt, 16 ungültig. Alle drei Überlebenden sind gleichwertig: einer ändert in `erkenntnis` die Lesart-Eingabe des Bereichs Z 1 bis Z 9 von ‚nein‘ zu ‚offen‘ (im Bereich liegt kein eingeschobener Grund, die Eingabe wird nie ausgewertet; Z 10a ist vorher eigens behandelt); zwei vertauschen Operanden von `Wertung.und` in `unberuehrteTeileBleiben` und `wahrspruchEnthaeltAlleTatsachen` (kommutativ). Zuerst überlebten zwei weitere Mutanten der Verweisung an das sachlich zuständige Gericht bei Z 11 bis 13; sie sind durch zwei neue Beispiele getötet. Sätze ohne brechenden Mutanten: keine. Definitionen ohne Killer: keine.
 
 ## Nicht modelliert
 
@@ -104,7 +104,7 @@ Keine Stelle dieses Moduls ist ausgenommen; alle Sätze sind einer Funktion zuge
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 349, 350, 351 StPO, OGH RS0100832, RS0101029, RS0101059, RS0101063, RS0101078, RS0100336, RS0100337, RS0100847, RS0101070, RS0101099, RS0101125, RS0101476, RS0101561 | `erkenntnis_351_wie_288_bruecke`, `entsprechungen_der_bruecke`, `sachlich_zustaendiges_gericht_nur_bei_z11_bis_13`, `erkenntnis_349_351_beispiele`, `rechtssaetze_349_351_beispiele`
+-- Modultabelle: §§ 349, 350, 351 StPO, OGH RS0100832, RS0101029, RS0101059, RS0101063, RS0101078, RS0100336, RS0100337, RS0100847, RS0101070, RS0101099, RS0101125, RS0101476, RS0101561 | `erkenntnis_351_wie_288_bruecke`, `sachlich_zustaendiges_gericht_nur_bei_z11_bis_13`, `erkenntnis_349_351_beispiele`, `rechtssaetze_349_351_beispiele`
 
 namespace AustrianLawLean.StPO.EntscheidungOghGeschworene
 
@@ -121,8 +121,6 @@ open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 
 /-- Was der Oberste Gerichtshof über die Nichtigkeitsbeschwerde gegen ein Urteil des Geschworenengerichts erkennt (§§ 349 bis 351). -/
 inductive Erkenntnis349 where
-  /-- Die Nichtigkeitsbeschwerde ist unbegründet und wird verworfen (§ 285d, hier nur als Gegenstück genannt). -/
-  | verwerfung
   /-- § 349 Abs 1: Aufhebung des Wahrspruchs und des darauf beruhenden Urteils und Verweisung an das Geschworenengericht des zu bezeichnenden Landesgerichts zur nochmaligen Verhandlung und Entscheidung. -/
   | aufhebungUndVerweisung
   /-- § 349 Abs 1 (Z 7): Freispruch durch den Obersten Gerichtshof. -/
@@ -150,15 +148,27 @@ inductive Lesart349 where
   | rechtsprechung
   deriving DecidableEq, Repr
 
-/-- §§ 349 bis 351 im Ganzen mit RS0101029, RS0101099, RS0101561: Ist die Nichtigkeitsbeschwerde unbegründet, wird sie verworfen; offene Begründetheit gibt kein Ergebnis (`none`). Ist sie begründet:
-    * Nichtigkeit nach § 260 (der Grund ist hier `none`): Rückverweisung für ein neues Urteil auf Grund des früheren Ausspruchs (§ 350 Abs 1);
+/-- Der Nichtigkeitsgrund, auf den sich das Erkenntnis nach §§ 349 bis 351 bezieht: die Nichtigkeit nach § 260 (§ 350 Abs 1), ein Grund des § 345 Abs 1 oder ein anderer, hier nicht modellierter Grund (kein
+    Ergebnis). -/
+inductive Grund349 where
+  /-- Nichtigkeit nach § 260 (§ 350 Abs 1). -/
+  | nichtigkeitNach260
+  /-- Ein Grund des § 345 Abs 1. -/
+  | grund345 (z : Nichtigkeitsgrund345)
+  /-- Ein anderer, nicht modellierter oder unbekannter Grund: Die §§ 349 bis 351 geben dafür kein Ergebnis. -/
+  | andererGrund
+  deriving DecidableEq, Repr
+
+/-- §§ 349 bis 351 im Ganzen mit RS0101029, RS0101099, RS0101561: Ist die Nichtigkeitsbeschwerde unbegründet oder ihre Begründetheit offen, gibt es kein Ergebnis nach §§ 349 bis 351 (`none`; die Verwerfung steht in § 285d und § 290 und wird hier nicht gerechnet). Ist sie begründet:
+    * Nichtigkeit nach § 260 (`Grund349.nichtigkeitNach260`): Rückverweisung für ein neues Urteil auf Grund des früheren Ausspruchs (§ 350 Abs 1);
     * Z 1 bis 9 und Z 10a: Aufhebung des Wahrspruchs und des Urteils und Verweisung an das Geschworenengericht (§ 349 Abs 1), bei Z 7 Freispruch, wenn der Oberste Gerichtshof so erkennt (Wertung; offen ergibt kein Ergebnis);
       ist die Zuständigkeit des Geschworenengerichts entfallen, nach der Rechtsprechung (RS0101029, RS0101099) Verweisung an das sachlich zuständige Gericht;
     * Z 10: die Verbesserung wurde mit Unrecht aufgetragen: Entscheidung auf Grund des ursprünglichen Wahrspruchs in der Sache selbst (§ 350 Abs 2 Satz 2); wegen eines behaupteten Missverständnisses mit Unrecht nicht
       aufgetragen: Zurückverweisung zur neuen Verhandlung (Satz 3);
     * Z 11 bis 13 (die eingeschobene Z 12a nach der Lesart der Eingabe): Entscheidung in der Sache selbst, wenn der Wahrspruch die Tatsachen festgestellt hat (RS0101561), sonst Verweisung an das Geschworenengericht oder,
       wenn die strafbare Handlung bei richtiger Anwendung des Gesetzes nicht mehr vor das Geschworenengericht gehört, an das sachlich zuständige Gericht (§ 351). Ist die Lesart der Z 12a verneint, sagt kein Paragraph etwas
-      zur Z 12a (`none`).
+      zur Z 12a (`none`);
+    * ein anderer, nicht modellierter Grund (`Grund349.andererGrund`): kein Ergebnis (`none`), nicht die Rückverweisung nach § 260.
     * @key p349/abs1
     * @key p350/abs1
     * @key p350/abs2/satz1
@@ -167,16 +177,24 @@ inductive Lesart349 where
     * @key p351/t1/satz1
     * @key p351/t1/satz2
     * Rechtsprechung zu § 349. -/
-def erkenntnis (l : Lesart349) (begruendet : Wertung) (g : Option Nichtigkeitsgrund345) (eingeschobeneGruendeGehoeren : Wertung)
+def erkenntnis (l : Lesart349) (begruendet : Wertung) (g : Grund349) (eingeschobeneGruendeGehoeren : Wertung)
     (z7FreispruchGeboten : Wertung) (z10VerbesserungMitUnrechtAufgetragen : Bool)
     (tatsachenImWahrspruchFestgestellt zustaendigkeitDesGeschworenengerichtsEntfallen : Wertung) : Option Erkenntnis349 :=
   match begruendet with
-  | .nein => some .verwerfung
-  | .offen => none
+  | .nein | .offen => none
   | .ja =>
+    -- Z 1 bis 9 und Z 10a sowie Z 7 ohne Freispruch: Aufhebung und Verweisung, nach der Lesart der Rechtsprechung bei entfallener Zuständigkeit an das sachlich zuständige Gericht
+    let aufhebungUndVerweisungNachLesart : Option Erkenntnis349 :=
+      if l = .rechtsprechung then
+        match zustaendigkeitDesGeschworenengerichtsEntfallen with
+        | .ja => some .verweisungAnSachlichZustaendigesGericht
+        | .nein => some .aufhebungUndVerweisung
+        | .offen => none
+      else some .aufhebungUndVerweisung
     match g with
-    | none => some .rueckverweisungFuerNeuesUrteil
-    | some z =>
+    | .andererGrund => none
+    | .nichtigkeitNach260 => some .rueckverweisungFuerNeuesUrteil
+    | .grund345 z =>
       if z = .z10 then
         if z10VerbesserungMitUnrechtAufgetragen then some .entscheidungAufGrundDesUrspruenglichenWahrspruchs else some .verweisungZurNeuenVerhandlung
       else if z = .z10a ∨ z.imBereichLesart .z1 .z9 .nein = .ja then
@@ -184,14 +202,8 @@ def erkenntnis (l : Lesart349) (begruendet : Wertung) (g : Option Nichtigkeitsgr
           match z7FreispruchGeboten with
           | .ja => some .freispruchWegenZ7
           | .offen => none
-          | .nein => some .aufhebungUndVerweisung
-        else
-          if l = .rechtsprechung then
-            match zustaendigkeitDesGeschworenengerichtsEntfallen with
-            | .ja => some .verweisungAnSachlichZustaendigesGericht
-            | .nein => some .aufhebungUndVerweisung
-            | .offen => none
-          else some .aufhebungUndVerweisung
+          | .nein => aufhebungUndVerweisungNachLesart
+        else aufhebungUndVerweisungNachLesart
       else
         match z.imBereichLesart .z11a .z13 eingeschobeneGruendeGehoeren with
         | .nein => none
@@ -206,35 +218,28 @@ def erkenntnis (l : Lesart349) (begruendet : Wertung) (g : Option Nichtigkeitsgr
             | .nein => some .verweisungAnGeschworenengericht
             | .offen => none
 
-/-- Brücke zu § 288 Abs 2 Z 3 (`EntscheidungOgh.erkenntnisNach288`): Für die Gründe des § 345, die den Z 9a, 9b, 10 und 11 des § 281 entsprechen (Z 11 lit a und lit b, Z 12 und Z 13 des § 345), stimmt die Sachentscheidung
-    des § 351 Satz 1 mit der des § 288 Abs 2 Z 3 überein, wenn die Tatsachen festgestellt sind; fehlen sie, verweisen beide die Sache (`verweisungWegenFehlenderTatsachen` nach § 288, wenn neue Feststellungen zu erwarten
-    sind, nach § 351 Satz 2 an das Geschworenengericht oder das sachlich zuständige Gericht). -/
+/-- Brücke zu § 288 Abs 2 Z 3 (`EntscheidungOgh.erkenntnisNach288`): Für jeden Grund des § 345, der den Z 9a, 9b, 10 und 11 des § 281 entspricht (Z 11 lit a und lit b, Z 12 und Z 13 des § 345; die Entsprechung
+    gibt `RechtsmittelGeschworenengericht.entsprechungParagraph281`), und für alle Eingaben stimmt die Sachentscheidung des § 351 Satz 1 mit der des § 288 Abs 2 Z 3 überein, wenn die Tatsachen festgestellt sind (beide
+    `entscheidungInDerSache`); fehlen sie und ist die Zuständigkeit des Geschworenengerichts nicht entfallen, verweisen beide die Sache (`verweisungWegenFehlenderTatsachen` nach § 288, nach § 351 Satz 2 an das
+    Geschworenengericht). -/
 theorem erkenntnis_351_wie_288_bruecke :
-    erkenntnis .wortlaut .ja (some .z11a) .nein .nein true .ja .nein = some .entscheidungInDerSache ∧
-      erkenntnisNach288 .ja .z9a .nein .ja .ja = some .entscheidungInDerSache ∧
-    erkenntnis .wortlaut .ja (some .z11b) .nein .nein true .ja .nein = some .entscheidungInDerSache ∧
-      erkenntnisNach288 .ja .z9b .nein .ja .ja = some .entscheidungInDerSache ∧
-    erkenntnis .wortlaut .ja (some .z12) .nein .nein true .ja .nein = some .entscheidungInDerSache ∧
-      erkenntnisNach288 .ja .z10 .nein .ja .ja = some .entscheidungInDerSache ∧
-    erkenntnis .wortlaut .ja (some .z13) .nein .nein true .ja .nein = some .entscheidungInDerSache ∧
-      erkenntnisNach288 .ja .z11 .nein .ja .ja = some .entscheidungInDerSache ∧
-    erkenntnis .wortlaut .ja (some .z13) .nein .nein true .nein .nein = some .verweisungAnGeschworenengericht ∧
-      erkenntnisNach288 .ja .z11 .nein .nein .ja = some .verweisungWegenFehlenderTatsachen ∧
-    erkenntnis .wortlaut .ja (some .z13) .nein .nein true .nein .ja = some .verweisungAnSachlichZustaendigesGericht := by
-  decide
-
-/-- Die Entsprechungen, auf denen die Brücke beruht: Z 11 lit a, lit b, Z 12 und Z 13 des § 345 entsprechen den Z 9a, 9b, 10 und 11 des § 281 (`RechtsmittelGeschworenengericht.entsprechungParagraph281`). -/
-theorem entsprechungen_der_bruecke :
-    entsprechungParagraph281 .z11a = some .z9a ∧ entsprechungParagraph281 .z11b = some .z9b ∧ entsprechungParagraph281 .z12 = some .z10 ∧
-    entsprechungParagraph281 .z13 = some .z11 := by
-  decide
+    ∀ z ∈ [Nichtigkeitsgrund345.z11a, .z11b, .z12, .z13], ∀ e : Nichtigkeitsgrund, entsprechungParagraph281 z = some e →
+      ∀ (eg fr zg : Wertung) (b : Bool),
+        erkenntnis .wortlaut .ja (.grund345 z) eg fr b .ja zg = some .entscheidungInDerSache ∧
+        erkenntnisNach288 .ja e .nein .ja .ja = some .entscheidungInDerSache ∧
+        erkenntnis .wortlaut .ja (.grund345 z) eg fr b .nein .nein = some .verweisungAnGeschworenengericht ∧
+        erkenntnisNach288 .ja e .nein .nein .ja = some .verweisungWegenFehlenderTatsachen := by
+  intro z hz e he eg fr zg b
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
+  rcases hz with rfl | rfl | rfl | rfl <;>
+    (simp only [entsprechungParagraph281, Option.some.injEq] at he; subst he; cases eg <;> cases fr <;> cases zg <;> cases b <;> decide)
 
 /-- Eine Verweisung an das sachlich zuständige Gericht (statt an das Geschworenengericht) kommt nur bei den Gründen Z 11 bis 13 (§ 351 Satz 2) und nach der Rechtsprechung bei entfallener Zuständigkeit des
     Geschworenengerichts (RS0101029, RS0101099) in Betracht; nach dem Wortlaut des § 349 Abs 1 und bei Z 1 bis 9 und 10a gibt es sie nach dem Wortlaut nie (RS0101078: § 351 ‚nur beim Vorliegen einer Nichtigkeit nach Z 11
     bis 13‘). Gerechnet für alle Gründe und alle Wertungen der Eingaben nach dem Wortlaut. -/
 theorem sachlich_zustaendiges_gericht_nur_bei_z11_bis_13 :
     ∀ z : Nichtigkeitsgrund345, ∀ e t : Wertung, ∀ f : Wertung, ∀ b : Bool,
-      erkenntnis .wortlaut .ja (some z) e f b t .ja = some .verweisungAnSachlichZustaendigesGericht →
+      erkenntnis .wortlaut .ja (.grund345 z) e f b t .ja = some .verweisungAnSachlichZustaendigesGericht →
         z.imBereichLesart .z11a .z13 e = .ja := by
   intro z e t f b
   cases z <;> cases e <;> cases t <;> cases f <;> cases b <;> decide
@@ -242,7 +247,7 @@ theorem sachlich_zustaendiges_gericht_nur_bei_z11_bis_13 :
 /-- Rechtsprechung (RS0101029, RS0101099) zu § 349: Ist im ersten Rechtsgang über den die Kompetenz des Geschworenengerichts begründenden Anklagevorwurf durch Verneinung der Hauptfrage im insoweit unangefochtenen
     Wahrspruch endgültig abgesprochen worden, kommt für das weitere Verfahren die Kompetenz des Geschworenengerichts nicht mehr in Betracht und die Sache ist an das nunmehr sachlich zuständige Gericht zu verweisen
     (RS0101029; RS0101099: entsprechende Anwendung des letzten Halbsatzes des § 351): Unter diesen Voraussetzungen ist die Zuständigkeit des Geschworenengerichts `ausgeschlossen`; sonst sagt der Rechtssatz nichts
-    (`nichtGeregelt`). Das Ergebnis ist die Eingabe `zustaendigkeitDesGeschworenengerichtsEntfallen` der Funktion `erkenntnis` (Lesart `rechtsprechung`).
+    (`nichtGeregelt`). Das Ergebnis ist die Eingabe ‚Zuständigkeit des Geschworenengerichts entfallen‘ der Funktion `erkenntnis` (Lesart `rechtsprechung`).
     * Rechtsprechung zu § 349. -/
 def zustaendigkeitDesGeschworenengerichtsBleibt (kompetenzbegruendendeHauptfrageUnangefochtenVerneint : Bool) : Ausgang :=
   if kompetenzbegruendendeHauptfrageUnangefochtenVerneint then .ausgeschlossen else .nichtGeregelt
@@ -269,10 +274,11 @@ def belehrungImZweitenRechtsgang (frageBereitsRechtskraeftigBejahtUndZugrundezul
   if frageBereitsRechtskraeftigBejahtUndZugrundezulegen then .ausgeschlossen else .nichtGeregelt
 
 /-- Rechtsprechung (RS0101059) zu § 349: Ist im ersten Rechtsgang eine Hauptfrage von den Geschworenen verneint worden und ist diesbezüglich eine Anfechtung durch den öffentlichen Ankläger nicht erfolgt, so ist dies im
-    erneuerten Verfahren zu beachten: Nicht angefochten durch den öffentlichen Ankläger ist die Verneinung für das erneuerte Verfahren bindend (`besteht`); sonst sagt der Rechtssatz nichts (`nichtGeregelt`).
+    erneuerten Verfahren zu beachten: Voraussetzung ist die Verneinung einer Hauptfrage im ersten Rechtsgang (Eingabe ‚Hauptfrage im ersten Rechtsgang verneint‘); ohne sie sagt der Rechtssatz nichts (`nichtGeregelt`). Ist die Hauptfrage verneint und die Verneinung vom öffentlichen Ankläger nicht
+    angefochten, ist die Verneinung für das erneuerte Verfahren bindend (`besteht`); angefochten sagt der Rechtssatz nichts (`nichtGeregelt`).
     * Rechtsprechung zu § 349. -/
-def verneinungBindetImErneuertenVerfahren (verneinungVomOeffentlichenAnklaegerAngefochten : Bool) : Ausgang :=
-  if verneinungVomOeffentlichenAnklaegerAngefochten then .nichtGeregelt else .besteht
+def verneinungBindetImErneuertenVerfahren (hauptfrageImErstenRechtsgangVerneint verneinungVomOeffentlichenAnklaegerAngefochten : Bool) : Ausgang :=
+  if hauptfrageImErstenRechtsgangVerneint && !verneinungVomOeffentlichenAnklaegerAngefochten then .besteht else .nichtGeregelt
 
 /-- Rechtsprechung (RS0101070) zu § 349: Im Hinblick auf die Kassierung auch des Strafausspruchs (infolge teilweiser Aufhebung des Wahrspruchs) wird der Angeklagte mit seiner Nichtigkeitsbeschwerde, soweit sie auf
     Z 13 gestützt ist, auf diese Entscheidung verwiesen (nicht gesondert entschieden): Bei kassiertem Strafausspruch und einer auf Z 13 gestützten Beschwerde gilt das (`besteht`); sonst sagt der Rechtssatz nichts
@@ -289,7 +295,7 @@ def z12GesetzmaessigAusgefuehrt (vergleichDerFeststellungenMitDemStrafgesetz : B
 
 /-- Rechtsprechung (RS0101561, RS0100847) zu § 351: Der Oberste Gerichtshof entscheidet in der Sache selbst, wenn der Wahrspruch alle zur richtigen rechtlichen Beurteilung nötigen Tatsachenfeststellungen enthält,
     und nicht, wenn zur richtigen rechtlichen Beurteilung auf die Anklage, insbesondere ihre Begründung, zurückgegriffen werden müsste: Enthält der Wahrspruch alle nötigen Feststellungen und ist kein Rückgriff auf die Anklage
-    nötig, sind die Tatsachen festgestellt (`ja`); sonst nicht (`nein`); offene Eingaben bleiben `offen`. Das Ergebnis ist die Eingabe `tatsachenImWahrspruchFestgestellt` der Funktion `erkenntnis`.
+    nötig, sind die Tatsachen festgestellt (`ja`); sonst nicht (`nein`); offene Eingaben bleiben `offen`. Das Ergebnis ist die Eingabe ‚Tatsachen im Wahrspruch festgestellt‘ der Funktion `erkenntnis`.
     * Rechtsprechung zu § 351. -/
 def wahrspruchEnthaeltAlleTatsachen (alleNoetigenFeststellungenImWahrspruch rueckgriffAufDieAnklageNoetig : Wertung) : Wertung :=
   Wertung.und alleNoetigenFeststellungenImWahrspruch (Wertung.nicht rueckgriffAufDieAnklageNoetig)
@@ -315,26 +321,33 @@ def neuerungsverbotGilt (r : Rechtsmittelform) (berufungPunktoNichtigkeit : Bool
 def gnadenbegutachtungDurchOgh (entscheidungInDerSacheNach288Oder351 strafeVomOghNeuBemessen : Bool) : Ausgang :=
   vonWertungNotwendig (Wertung.ofBool (entscheidungInDerSacheNach288Oder351 && strafeVomOghNeuBemessen))
 
-/-- Beispiele zu §§ 349 bis 351: Verwerfung, Offenheit, § 260, Z 1 bis 9 und 10a, Z 7 (Freispruch), Z 10 (beide Fälle), Z 11 bis 13 samt der Lesart der eingeschobenen Z 12a und der Verweisung bei entfallener Zuständigkeit. -/
+/-- Beispiele zu §§ 349 bis 351: unbegründete und offene Beschwerde (kein Ergebnis), § 260 und ein nicht modellierter Grund, Z 1 bis 9 und 10a, Z 7 (Freispruch), Z 10 (beide Fälle), Z 11 bis 13 samt der Lesart der eingeschobenen Z 12a und der Verweisung bei entfallener Zuständigkeit. -/
 theorem erkenntnis_349_351_beispiele :
-    erkenntnis .wortlaut .nein (some .z3) .nein .nein true .ja .nein = some .verwerfung ∧ erkenntnis .wortlaut .offen (some .z3) .nein .nein true .ja .nein = none ∧
-    erkenntnis .wortlaut .ja none .nein .nein true .ja .nein = some .rueckverweisungFuerNeuesUrteil ∧
-    erkenntnis .wortlaut .ja (some .z1) .nein .nein true .ja .nein = some .aufhebungUndVerweisung ∧
-    erkenntnis .wortlaut .ja (some .z9) .nein .nein true .ja .nein = some .aufhebungUndVerweisung ∧
-    erkenntnis .wortlaut .ja (some .z10a) .nein .nein true .ja .nein = some .aufhebungUndVerweisung ∧
-    erkenntnis .wortlaut .ja (some .z7) .nein .ja true .ja .nein = some .freispruchWegenZ7 ∧
-    erkenntnis .wortlaut .ja (some .z7) .nein .nein true .ja .nein = some .aufhebungUndVerweisung ∧
-    erkenntnis .wortlaut .ja (some .z7) .nein .offen true .ja .nein = none ∧
-    erkenntnis .wortlaut .ja (some .z10) .nein .nein true .ja .nein = some .entscheidungAufGrundDesUrspruenglichenWahrspruchs ∧
-    erkenntnis .wortlaut .ja (some .z10) .nein .nein false .ja .nein = some .verweisungZurNeuenVerhandlung ∧
-    erkenntnis .wortlaut .ja (some .z12a) .ja .nein true .ja .nein = some .entscheidungInDerSache ∧
-    erkenntnis .wortlaut .ja (some .z12a) .nein .nein true .ja .nein = none ∧ erkenntnis .wortlaut .ja (some .z12a) .offen .nein true .ja .nein = none ∧
-    erkenntnis .wortlaut .ja (some .z11a) .nein .nein true .offen .nein = none ∧
-    erkenntnis .wortlaut .ja (some .z12) .nein .nein true .nein .offen = none ∧
-    erkenntnis .wortlaut .ja (some .z3) .nein .nein true .ja .ja = some .aufhebungUndVerweisung ∧
-    erkenntnis .rechtsprechung .ja (some .z3) .nein .nein true .ja .ja = some .verweisungAnSachlichZustaendigesGericht ∧
-    erkenntnis .rechtsprechung .ja (some .z3) .nein .nein true .ja .nein = some .aufhebungUndVerweisung ∧
-    erkenntnis .rechtsprechung .ja (some .z3) .nein .nein true .ja .offen = none := by
+    erkenntnis .wortlaut .nein (.grund345 .z3) .nein .nein true .ja .nein = none ∧ erkenntnis .wortlaut .offen (.grund345 .z3) .nein .nein true .ja .nein = none ∧
+    erkenntnis .wortlaut .ja .nichtigkeitNach260 .nein .nein true .ja .nein = some .rueckverweisungFuerNeuesUrteil ∧
+    erkenntnis .wortlaut .ja .andererGrund .nein .nein true .ja .nein = none ∧ erkenntnis .rechtsprechung .ja .andererGrund .nein .nein true .ja .ja = none ∧
+    erkenntnis .wortlaut .ja (.grund345 .z1) .nein .nein true .ja .nein = some .aufhebungUndVerweisung ∧
+    erkenntnis .wortlaut .ja (.grund345 .z9) .nein .nein true .ja .nein = some .aufhebungUndVerweisung ∧
+    erkenntnis .wortlaut .ja (.grund345 .z10a) .nein .nein true .ja .nein = some .aufhebungUndVerweisung ∧
+    erkenntnis .wortlaut .ja (.grund345 .z7) .nein .ja true .ja .nein = some .freispruchWegenZ7 ∧
+    erkenntnis .wortlaut .ja (.grund345 .z7) .nein .nein true .ja .nein = some .aufhebungUndVerweisung ∧
+    erkenntnis .wortlaut .ja (.grund345 .z7) .nein .offen true .ja .nein = none ∧
+    erkenntnis .rechtsprechung .ja (.grund345 .z7) .nein .nein true .ja .ja = some .verweisungAnSachlichZustaendigesGericht ∧
+    erkenntnis .rechtsprechung .ja (.grund345 .z7) .nein .nein true .ja .nein = some .aufhebungUndVerweisung ∧
+    erkenntnis .rechtsprechung .ja (.grund345 .z7) .nein .nein true .ja .offen = none ∧
+    erkenntnis .rechtsprechung .ja (.grund345 .z7) .nein .ja true .ja .ja = some .freispruchWegenZ7 ∧
+    erkenntnis .wortlaut .ja (.grund345 .z10) .nein .nein true .ja .nein = some .entscheidungAufGrundDesUrspruenglichenWahrspruchs ∧
+    erkenntnis .wortlaut .ja (.grund345 .z10) .nein .nein false .ja .nein = some .verweisungZurNeuenVerhandlung ∧
+    erkenntnis .wortlaut .ja (.grund345 .z12a) .ja .nein true .ja .nein = some .entscheidungInDerSache ∧
+    erkenntnis .wortlaut .ja (.grund345 .z12a) .nein .nein true .ja .nein = none ∧ erkenntnis .wortlaut .ja (.grund345 .z12a) .offen .nein true .ja .nein = none ∧
+    erkenntnis .wortlaut .ja (.grund345 .z11a) .nein .nein true .offen .nein = none ∧
+    erkenntnis .wortlaut .ja (.grund345 .z13) .nein .nein true .nein .ja = some .verweisungAnSachlichZustaendigesGericht ∧
+    erkenntnis .wortlaut .ja (.grund345 .z13) .nein .nein true .nein .nein = some .verweisungAnGeschworenengericht ∧
+    erkenntnis .wortlaut .ja (.grund345 .z12) .nein .nein true .nein .offen = none ∧
+    erkenntnis .wortlaut .ja (.grund345 .z3) .nein .nein true .ja .ja = some .aufhebungUndVerweisung ∧
+    erkenntnis .rechtsprechung .ja (.grund345 .z3) .nein .nein true .ja .ja = some .verweisungAnSachlichZustaendigesGericht ∧
+    erkenntnis .rechtsprechung .ja (.grund345 .z3) .nein .nein true .ja .nein = some .aufhebungUndVerweisung ∧
+    erkenntnis .rechtsprechung .ja (.grund345 .z3) .nein .nein true .ja .offen = none := by
   decide
 
 /-- Beispiele zu den Rechtssätzen: Zuständigkeit, Sonderung, Erstreckung, Belehrung, Bindung, Beschwerde, Z 12, Tatsachenfeststellung, Neuerungsverbot, Gnadenbegutachtung. -/
@@ -345,7 +358,8 @@ theorem rechtssaetze_349_351_beispiele :
     aufhebungAuchBeiMitangeklagtem false .ja = .besteht ∧ aufhebungAuchBeiMitangeklagtem true .ja = .nichtGeregelt ∧
     aufhebungAuchBeiMitangeklagtem false .nein = .nichtGeregelt ∧ aufhebungAuchBeiMitangeklagtem false .offen = .offen ∧
     belehrungImZweitenRechtsgang true = .ausgeschlossen ∧ belehrungImZweitenRechtsgang false = .nichtGeregelt ∧
-    verneinungBindetImErneuertenVerfahren false = .besteht ∧ verneinungBindetImErneuertenVerfahren true = .nichtGeregelt ∧
+    verneinungBindetImErneuertenVerfahren true false = .besteht ∧ verneinungBindetImErneuertenVerfahren true true = .nichtGeregelt ∧
+    verneinungBindetImErneuertenVerfahren false false = .nichtGeregelt ∧ verneinungBindetImErneuertenVerfahren false true = .nichtGeregelt ∧
     beschwerdeAufEntscheidungVerwiesen true .z13 = .besteht ∧ beschwerdeAufEntscheidungVerwiesen true .z12 = .nichtGeregelt ∧
     beschwerdeAufEntscheidungVerwiesen false .z13 = .nichtGeregelt ∧
     z12GesetzmaessigAusgefuehrt true = .nichtGeregelt ∧ z12GesetzmaessigAusgefuehrt false = .ausgeschlossen ∧

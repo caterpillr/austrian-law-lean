@@ -106,7 +106,7 @@ Gelesen und nicht übernommen:
 
 **Rechtsprechung:** OGH RS0100738 (`ECLI:AT:OGH0002:1990:RS0100738`), zuletzt 1991-11-19: »Eine den Geschwornen erteilte ergänzende Belehrung ist nur dann (im Sinne § 327 Abs 2 StPO) zu protokollieren, wenn sie den Sinn der ihnen gestellten Fragen, das von ihnen bei der Abstimmung zu beobachtende Verfahren oder die Fassung einer Antwort betrifft (§ 327 Abs 1 StPO).«
 
-**Modell:** Der Wortlaut verlangt die Protokollierung „der Belehrung“; die Rechtsprechung beschränkt das auf die Belehrungen nach Abs 1. Das Modell rechnet `protokollierungVorgeschrieben` über einen Aufzählungstyp (`Beratungsvorgang`): Die drei Belehrungen nach Abs 1 sind zu protokollieren, die Erläuterungen nach § 323 Abs 2 und die übrige Beratung nicht. Die Nichtprotokollierung allein ist kein Nichtigkeitsgrund (RS0100736, `nichtigkeitWegenNichtprotokollierung`); dass sie mittelbar Nichtigkeit nach Z 8 begründen kann, ist nicht gerechnet.
+**Modell:** Der Wortlaut verlangt die Protokollierung „der Belehrung“; die Rechtsprechung beschränkt das auf die Belehrungen nach Abs 1. Das Modell rechnet `protokollierungVorgeschrieben` über einen Aufzählungstyp (`Beratungsvorgang`): Die drei Belehrungen nach Abs 1 sind zu protokollieren, die Erläuterungen nach § 323 Abs 2 und die übrige Beratung nicht. Ob die Nichtprotokollierung allein ein Nichtigkeitsgrund ist, sagen die beiden Rechtssätze verschieden (RS0100736 verneint ohne Einschränkung, RS0100738 lässt mittelbar die Z 8 zu); `nichtigkeitWegenNichtprotokollierung` nimmt das als Lesart-Eingabe (‚mittelbar nach Z 8 möglich‘) und liefert bei abweichender Lesart `offen`, nicht eine feste Antwort.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
@@ -126,7 +126,7 @@ Gelesen und nicht übernommen:
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026): 72 Mutanten, 64 gültig, 60 getötet, 4 überlebt, 8 ungültig. Alle vier Überlebenden sind gleichwertig: einer vertauscht in `teilnahmebeschlussMoeglich` die beiden Bool-Eingaben von `obmannVorBeschlussGehoert` (die Bedingung ist ein symmetrisches ‚und‘); drei ersetzen in `nichtigkeitWegenTeilnahmeAnDerBeratung`, `nichtigkeitWegenNichtprotokollierung` und `nichtigkeitWegenAnwesenheit` die Eingabe der Verletzung von ‚ja‘ zu ‚nein‘ bei `z4Nichtigkeit345 none`, was für eine in der Klammerliste nicht genannte Vorschrift immer `ausgeschlossen` ergibt. Sätze ohne brechenden Mutanten: keine. Definitionen ohne gültigen Mutanten: `beratungDerGeschworenenAllein`, `beweggrundDesAusspruchs`, `aushangImBeratungszimmer`, `stimmenverhaeltnisInDerBelehrung`, `Ruegeart.grund`, `protokollierungVorgeschrieben`, `verhandlungWiederZuEroeffnen`, `stattgabeEinesWunschesNachFragenaenderung`, `aenderungDerFragenWegenWidersprechenderAntwort`.
+Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026, nach dem Fix des Reviews): 62 Mutanten, 59 gültig, 58 getötet, 1 überlebt, 3 ungültig. Der eine Überlebende vertauscht in `teilnahmebeschlussMoeglich` die beiden Bool-Eingaben von `obmannVorBeschlussGehoert` (die Bedingung ist ein symmetrisches ‚und‘; gleichwertig). Die früheren drei Überlebenden bei `z4Nichtigkeit345 none` gibt es nicht mehr, weil die Wrapper die Konstante nicht mehr aufrufen. Sätze ohne brechenden Mutanten: keine. Definitionen ohne Killer: keine. Definitionen ohne gültigen Mutanten: `beratungDerGeschworenenAllein`, `beweggrundDesAusspruchs`, `aushangImBeratungszimmer`, `stimmenverhaeltnisInDerBelehrung`, `Ruegeart.grund`, `protokollierungVorgeschrieben`, `verhandlungWiederZuEroeffnen`, `stattgabeEinesWunschesNachFragenaenderung`, `aenderungDerFragenWegenWidersprechenderAntwort`.
 
 ## Nicht modelliert
 
@@ -135,7 +135,7 @@ Keine Stelle dieses Moduls ist ausgenommen; alle Sätze sind einer Funktion zuge
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 324, 325, 326, 327, 328, 329 StPO, OGH RS0100727, RS0100734, RS0100887, RS0113617, RS0100736, RS0100738, RS0100747, RS0100752, RS0100754, RS0100755, RS0100757, RS0100759, RS0100989, RS0127264 | `teilnahme_324_beispiele`, `belehrung_325_beispiele`, `beratungszimmer_326_beispiele`, `zweifel_wuensche_327_328_beispiele`, `abstimmung_329_beispiele`
+-- Modultabelle: §§ 324, 325, 326, 327, 328, 329 StPO, OGH RS0100727, RS0100734, RS0100887, RS0113617, RS0100736, RS0100738, RS0100747, RS0100752, RS0100754, RS0100755, RS0100757, RS0100759, RS0100989, RS0127264 | `teilnahme_324_beispiele`, `teilnahme_wie_z4_nicht_genannt`, `belehrung_325_beispiele`, `beratungszimmer_326_beispiele`, `zweifel_wuensche_327_328_beispiele`, `abstimmung_329_beispiele`
 
 namespace AustrianLawLean.StPO.BeratungGeschworene
 
@@ -195,10 +195,15 @@ def ausfertigungErfuellt (unterfertigendeMitglieder : Nat) (mitGruenden demProto
 def rechtsmittelGegenTeilnahmebeschluss (beschlussNachAbs1 : Bool) : Ausgang :=
   if beschlussNachAbs1 then .ausgeschlossen else .nichtGeregelt
 
-/-- Rechtsprechung (RS0100727, RS0100734) zu § 324 (Brücke zu § 345 Abs 1 Z 4, `RechtsmittelGeschworenengericht.z4Nichtigkeit345`): Die Teilnahme des Vorsitzenden oder des Schwurgerichtshofs an der Beratung der Geschworenen stellt keinen Nichtigkeitsgrund dar; ein Verstoß gegen § 324 und eine sachlich nicht gebotene Anwesenheit des Schwurgerichtshofs während der Beratung verwirklichen weder die Z 1 noch einen anderen Nichtigkeitsgrund. Das stimmt mit der abschließenden Klammerliste der Z 4 überein, in der § 324 nicht genannt ist: Nahm der Schwurgerichtshof oder sein Vorsitzender an der Beratung teil, ist die Nichtigkeit `ausgeschlossen`; sonst sagt der Rechtssatz nichts (`nichtGeregelt`).
+/-- Rechtsprechung (RS0100727, RS0100734) zu § 324 (Brücke zu § 345 Abs 1 Z 4, `RechtsmittelGeschworenengericht.z4Nichtigkeit345`): Die Teilnahme des Vorsitzenden oder des Schwurgerichtshofs an der Beratung der Geschworenen stellt keinen Nichtigkeitsgrund dar; ein Verstoß gegen § 324 und eine sachlich nicht gebotene Anwesenheit des Schwurgerichtshofs während der Beratung verwirklichen weder die Z 1 noch einen anderen Nichtigkeitsgrund. Das stimmt mit der abschließenden Klammerliste der Z 4 überein, in der § 324 nicht genannt ist: Nahm der Schwurgerichtshof oder sein Vorsitzender an der Beratung teil, ist die Nichtigkeit `ausgeschlossen` (der Rechtssatz sagt „weder … noch einen anderen Nichtigkeitsgrund“); sonst sagt der Rechtssatz nichts (`nichtGeregelt`). Altersvermerk: Entscheidungen von 1970 bis 1986; die Fassung des § 324 vom 1. Jänner 1990 (älteste im RIS abrufbare) stimmt mit der geltenden bis auf die Schreibweise „Geschwornen“ überein, die Klammerliste der Z 4 nannte § 324 auch 1990 und 1996 nicht; für die Zeit vor 1990 ist das Annahme.
     * Rechtsprechung zu § 324. -/
 def nichtigkeitWegenTeilnahmeAnDerBeratung (schwurgerichtshofOderVorsitzenderTeilgenommen : Bool) : Ausgang :=
-  if schwurgerichtshofOderVorsitzenderTeilgenommen then z4Nichtigkeit345 none .ja else .nichtGeregelt
+  if schwurgerichtshofOderVorsitzenderTeilgenommen then .ausgeschlossen else .nichtGeregelt
+
+/-- Brücke zu § 345 Abs 1 Z 4: Nahm der Schwurgerichtshof oder sein Vorsitzender an der Beratung teil, stimmt `nichtigkeitWegenTeilnahmeAnDerBeratung` für jede Wertung mit der Rechnung der Z 4 für eine nicht genannte Vorschrift überein (`ausgeschlossen`). -/
+theorem teilnahme_wie_z4_nicht_genannt (w : Wertung) :
+    nichtigkeitWegenTeilnahmeAnDerBeratung true = z4Nichtigkeit345 none w := by
+  cases w <;> decide
 
 /-! ## § 325: Belehrung und Gegenstand der Beratung -/
 
@@ -398,10 +403,10 @@ def protokollierungVorgeschrieben (v : Beratungsvorgang) : Ausgang :=
   | .belehrungUeberSinnDerFragen | .belehrungUeberAbstimmungsverfahren | .belehrungUeberFassungEinerAntwort => .besteht
   | .erlaeuterungNachParagraph323Abs2 | .uebrigeBeratung => .ausgeschlossen
 
-/-- Rechtsprechung (RS0100736) zu § 327 (Brücke zu § 345 Abs 1 Z 4): Die Nichtprotokollierung einer nachträglichen Belehrung gemäß Abs 2 stellt keinen Nichtigkeitsgrund dar. Das entspricht der abschließenden Klammerliste der Z 4, in der § 327 nicht steht: Wurde die Belehrung nicht protokolliert, ist die Nichtigkeit als eigener Grund `ausgeschlossen`; sonst sagt der Rechtssatz nichts (`nichtGeregelt`). Dass das Unterbleiben unter Umständen mittelbar die Z 8 begründen kann (RS0100738), ist nicht gerechnet.
+/-- Rechtsprechung (RS0100736) zu § 327 (Brücke zu § 345 Abs 1 Z 4): Die Nichtprotokollierung einer nachträglichen Belehrung gemäß Abs 2 stellt keinen Nichtigkeitsgrund dar. Das entspricht der abschließenden Klammerliste der Z 4, in der § 327 nicht steht: Die beiden Rechtssätze sind in einer Lesart verschieden: RS0100736 (zuletzt 2005) sagt ohne Einschränkung, die Nichtprotokollierung stelle keinen Nichtigkeitsgrund dar; RS0100738 (1991) lässt zu, dass das Unterbleiben der Protokollierung einer Ergänzung der Rechtsbelehrung „unter Umständen (mittelbar)“ Nichtigkeit nach Z 8 bewirkt. Ob eine mittelbare Nichtigkeit nach Z 8 möglich ist, ist die Lesart ‚mittelbar nach Z 8 möglich‘ (Eingabe): Wurde die Belehrung nicht protokolliert, ist die Nichtigkeit bei `nein` `ausgeschlossen` (Lesart RS0100736), bei `ja` sagt die Rechnung nichts (`nichtGeregelt`; die Voraussetzungen der Z 8 rechnet `RechtsmittelGeschworenengericht.z8Nichtigkeit345`), bei `offen` bleibt sie `offen`; wurde protokolliert, sagen die Rechtssätze nichts (`nichtGeregelt`). Die Eingabe ist eine notwendige Bedingung: Ohne Möglichkeit mittelbarer Nichtigkeit gibt es keine.
     * Rechtsprechung zu § 327. -/
-def nichtigkeitWegenNichtprotokollierung (belehrungNichtProtokolliert : Bool) : Ausgang :=
-  if belehrungNichtProtokolliert then z4Nichtigkeit345 none .ja else .nichtGeregelt
+def nichtigkeitWegenNichtprotokollierung (belehrungNichtProtokolliert : Bool) (mittelbarNachZ8Moeglich : Wertung) : Ausgang :=
+  if belehrungNichtProtokolliert then vonWertungNotwendig mittelbarNachZ8Moeglich else .nichtGeregelt
 
 /-- § 328 Satz 1, erster Teil: Äußern die Geschworenen bei der Beratung den Wunsch nach einer Ergänzung des Beweisverfahrens zur Aufklärung erheblicher Tatsachen (§ 309) oder nach Änderung oder Ergänzung der Fragen, so ist die Verhandlung wieder zu eröffnen: Bei diesen beiden Anlässen `besteht` die Pflicht; bei bloßen Zweifeln sagt der Satz nichts (`nichtGeregelt`; dann gilt § 327).
     * @key p328/t1 -/
@@ -449,12 +454,16 @@ inductive Geschworenenvorgang where
   | niederschriftDerErwaegungen
   deriving DecidableEq, Repr
 
-/-- § 329 mit RS0100755, RS0100759, RS0100989 (Brücke zu § 345 Abs 1 Z 4, `RechtsmittelGeschworenengericht.z4Nichtigkeit345`): Der Abstimmung der Geschworenen darf bei sonstiger Nichtigkeit niemand beiwohnen. Abstimmung ist nur die mündliche Stimmabgabe über die gestellten Fragen; die der Stimmenzählung folgenden Vorgänge (Aufzeichnung des Wahrspruchs, Niederschrift der Erwägungen) gehören nicht dazu. Bei der Stimmabgabe führt die Anwesenheit einer Person zur Nichtigkeit nach Z 4 (`besteht`; ‚nein‘ sagt nichts, `nichtGeregelt`; ‚offen‘ bleibt `offen`); bei den anderen Vorgängen ist § 329 nicht anzuwenden, und weil die Klammerliste der Z 4 abschließend ist, die Nichtigkeit `ausgeschlossen` (RS0100989 zur Beratung: Anwesenheit von Ersatzgeschworenen allein bewirkt keine Nichtigkeit).
+/-- § 329 mit RS0100755, RS0100759, RS0100989 (Brücke zu § 345 Abs 1 Z 4, `RechtsmittelGeschworenengericht.z4Nichtigkeit345`): Der Abstimmung der Geschworenen darf bei sonstiger Nichtigkeit niemand beiwohnen. Abstimmung ist nur die mündliche Stimmabgabe über die gestellten Fragen; die der Stimmenzählung folgenden Vorgänge (Aufzeichnung des Wahrspruchs, Niederschrift der Erwägungen) gehören nicht dazu. Bei der Stimmabgabe führt die Anwesenheit einer Person zur Nichtigkeit nach Z 4 (`besteht`; ‚nein‘ sagt nichts, `nichtGeregelt`; ‚offen‘ bleibt `offen`); bei den anderen Vorgängen ist § 329 nicht anzuwenden, und weil die Klammerliste der Z 4 abschließend ist, die Nichtigkeit `ausgeschlossen` bei Anwesenheit (‚ja‘; RS0100989 zur Beratung: Anwesenheit von Ersatzgeschworenen allein bewirkt keine Nichtigkeit), ‚nein‘ sagt nichts (`nichtGeregelt`), und bei offener Eingabe bleibt `offen`, weil beide Ausgänge möglich sind. Altersvermerk: Entscheidungen von 1983 bis 1990 (RS0100759, RS0100989, RS0100755); der Wortlaut des § 329 ist seit der RIS-Fassung vom 1. Jänner 1990 unverändert (nur die Schreibweise „Geschwornen“), die Klammerliste der Z 4 nannte § 329 schon 1990; für die Entscheidungen vor 1990 ist das Annahme.
     * @key p329/t1 -/
 def nichtigkeitWegenAnwesenheit (v : Geschworenenvorgang) (jemandBeigewohnt : Wertung) : Ausgang :=
   match v with
   | .stimmabgabeUeberDieFragen => z4Nichtigkeit345 (some .p329) jemandBeigewohnt
-  | _ => if jemandBeigewohnt = .ja then z4Nichtigkeit345 none .ja else .nichtGeregelt
+  | _ =>
+    match jemandBeigewohnt with
+    | .ja => .ausgeschlossen
+    | .nein => .nichtGeregelt
+    | .offen => .offen
 
 /-- Rechtsprechung (RS0100757) zu § 329: Mit dem Hinweis, dass im Hauptverhandlungsprotokoll die Entlassung der Ersatzgeschworenen nach Schluss der Verhandlung nicht ausdrücklich festgehalten ist, wird eine Nichtigkeit im Sinn des § 329 nicht dargetan: Stützt sich die Rüge nur darauf, ist sie `ausgeschlossen`; sonst sagt der Rechtssatz nichts (`nichtGeregelt`).
     * Rechtsprechung zu § 329. -/
@@ -522,7 +531,9 @@ theorem zweifel_wuensche_327_328_beispiele :
     protokollierungVorgeschrieben .belehrungUeberSinnDerFragen = .besteht ∧ protokollierungVorgeschrieben .belehrungUeberAbstimmungsverfahren = .besteht ∧
     protokollierungVorgeschrieben .belehrungUeberFassungEinerAntwort = .besteht ∧
     protokollierungVorgeschrieben .erlaeuterungNachParagraph323Abs2 = .ausgeschlossen ∧ protokollierungVorgeschrieben .uebrigeBeratung = .ausgeschlossen ∧
-    nichtigkeitWegenNichtprotokollierung true = .ausgeschlossen ∧ nichtigkeitWegenNichtprotokollierung false = .nichtGeregelt ∧
+    nichtigkeitWegenNichtprotokollierung true .nein = .ausgeschlossen ∧ nichtigkeitWegenNichtprotokollierung true .ja = .nichtGeregelt ∧
+    nichtigkeitWegenNichtprotokollierung true .offen = .offen ∧ nichtigkeitWegenNichtprotokollierung false .nein = .nichtGeregelt ∧
+    nichtigkeitWegenNichtprotokollierung false .offen = .nichtGeregelt ∧
     verhandlungWiederZuEroeffnen .wunschNachBeweisergaenzung = .besteht ∧ verhandlungWiederZuEroeffnen .wunschNachAenderungDerFragen = .besteht ∧
     verhandlungWiederZuEroeffnen .zweifelUeberSinnDerFragen = .nichtGeregelt ∧
     neufassungDerFragenNach328 .wunschNachAenderungDerFragen true = .besteht ∧ neufassungDerFragenNach328 .wunschNachAenderungDerFragen false = .nichtGeregelt ∧
@@ -541,6 +552,7 @@ theorem abstimmung_329_beispiele :
     nichtigkeitWegenAnwesenheit .stimmabgabeUeberDieFragen .ja = .besteht ∧ nichtigkeitWegenAnwesenheit .stimmabgabeUeberDieFragen .nein = .nichtGeregelt ∧
     nichtigkeitWegenAnwesenheit .stimmabgabeUeberDieFragen .offen = .offen ∧
     nichtigkeitWegenAnwesenheit .beratung .ja = .ausgeschlossen ∧ nichtigkeitWegenAnwesenheit .beratung .nein = .nichtGeregelt ∧
+    nichtigkeitWegenAnwesenheit .beratung .offen = .offen ∧ nichtigkeitWegenAnwesenheit .niederschriftDerErwaegungen .offen = .offen ∧
     nichtigkeitWegenAnwesenheit .stimmenzaehlungUndAufzeichnung .ja = .ausgeschlossen ∧ nichtigkeitWegenAnwesenheit .niederschriftDerErwaegungen .ja = .ausgeschlossen ∧
     anwesenheitBeiAbstimmungDargetan true = .ausgeschlossen ∧ anwesenheitBeiAbstimmungDargetan false = .nichtGeregelt ∧
     AustrianLawLean.StPO.VortraegeObmannWahl.nichtigkeitWegenAnwesenheitDerErsatzleute false = nichtigkeitWegenAnwesenheit .beratung .ja ∧
