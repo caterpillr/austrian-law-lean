@@ -55,8 +55,8 @@ namespace AustrianLawLean.TirGO.Gemeinderat
 open AustrianLawLean.GemeindeOrdnung.Beschluss
 
 /-- § 34 Abs 2 Satz 3: die Einladung ist rechtzeitig, wenn sie spätestens fünf Werktage vor der Sitzung eingelangt ist.
-Lesart: „wenn“ als hinreichende Bedingung; `true` heißt „steht als rechtzeitig fest“, `false` heißt nur „nicht festgestellt“,
-nicht „unrechtzeitig“ (Befund). Die Zahl der Werktage ist eine Eingabe; die Zählweise ist offen (Dateikopf). -/
+Lesart: ‚wenn‘ als hinreichende Bedingung; `true` heißt ‚steht als rechtzeitig fest‘, `false` heißt nur ‚nicht festgestellt‘,
+nicht ‚unrechtzeitig‘ (Befund). Die Zahl der Werktage ist eine Eingabe; die Zählweise ist offen (Dateikopf). -/
 def rechtzeitigFestgestellt (werktage : Nat) : Bool := 5 ≤ werktage
 
 /-- § 44: beschlussfähig, wenn mehr als die Hälfte der Mitglieder anwesend ist. -/
