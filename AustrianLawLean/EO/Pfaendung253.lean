@@ -179,6 +179,7 @@ Das Modul `Pfaendung253` bildet §§ 253 bis 257 EO in Definitionen und Sätzen 
 * **Fristende auf einem Feiertag (`erloeschen256_feiertag`):** Pfändung am 8. 12. 2024: Ende am Feiertag 8. 12. 2026 oder am 9. 12.; am 9. 12. `offen`, am 10. 12. erloschen.
 * **§ 253 Abs 1 Satz 3 (`kennzeichnung253_nie_beide`):** Marken und Anzeigen sind nie beide geboten.
 * **§ 257 Abs 1 Satz 2 (`anmerkung257_umfang`):** Umfang des Klammerverweises auf § 253 Abs 2, ausgewiesen.
+* **§ 256 Abs 2 mit § 282a Abs 2 (`endeNach256Mit_beispiel`), nachgezogen mit EO Paket 15:** `endeNach256Mit` nimmt die Verlängerung um die Dauer einer Aufschiebung des Verkaufsverfahrens als Eingabe; `endeNach256` ist sie mit null Tagen und rechnet wie bisher. 61 Tage Aufschiebung nach einer Pfändung am 8. 10. 2024 ergeben dasselbe Ende wie eine Pfändung am 8. 12. 2024.
 
 **Annahmen:**
 
@@ -195,9 +196,11 @@ Werkzeug `tools/mutiere.py` mit `-j 1`, Verzeichnis `~/scratch/mut/eo/Pfaendung2
 * `frage253a`, `auskunft255` und `erloeschen256` mit vertauschten Sichten: `beide5b` ist symmetrisch.
 * `kennzeichnung253`, `aufnahmeNach253a` und `auskunftNach255` mit vertauschten Argumenten von `Wertung.und`: die Konjunktion ist symmetrisch.
 * `pfandrecht256` mit verneinter Gewahrsame in der Sicht der Rechtsprechung, `aufnahme253a` mit verneintem Doppelantrag und `erloeschen256` mit verneintem Sicherungspfandrecht in der Sicht des Wortlauts: diese Sichten lesen die Tatsache nicht.
-* `endeNach256` mit `≤` statt `<` beim Vergleich von Vollstreckbarkeit und Pfändung: am selben Tag ergeben beide Zweige denselben Beginn.
+* `endeNach256` mit `≤` statt `<` beim Vergleich von Vollstreckbarkeit und Pfändung: am selben Tag ergeben beide Zweige denselben Beginn (seit EO Paket 15 steht der Vergleich in `endeNach256Mit`).
 
 Nachlauf nach dem Review (§ 253b Satz 2 als notwendige Bedingung: `beruecksichtigung253b` statt `massgeblich253b`), `--def beruecksichtigung253b --def beteiligung253b --def ersatz253b`: 21 Mutanten, 16 gültig, 16 getötet, 0 überlebt, 5 ungültig.
+
+Nachlauf mit EO Paket 15 (Verlängerung nach § 282a Abs 2 in `endeNach256Mit`), `--def endeNach256Mit --def endeNach256`: 21 Mutanten, 17 gültig, 16 getötet, 1 überlebt, 4 ungültig; der Überlebende ist der oben genannte gleichwertige Vergleich `≤` statt `<`. Die drei Mutanten der Weiterleitung `endeNach256` (ein Tag Verlängerung, verneintes Sicherungspfandrecht, vertauschte Tage) sind getötet.
 
 Ohne gültigen Mutanten blieben `pflicht253`, `summe253`, `versuch253a` und `anmerkung257` (Muster ohne Vergleich oder reine Weiterleitung); ihre Werte prüfen `protokoll253_beispiele`, `versuch253a_grenzen` und `nachpfaendung257_beispiele`.
 
@@ -208,7 +211,7 @@ Ohne gültigen Mutanten blieben `pflicht253`, `summe253`, `versuch253a` und `anm
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 253, 253a, 253b, 254, 255, 256, 257 EO, OGH RS0003544, RS0010324, RS0107714, RS0113235, RS0003554, RS0003557, LG für ZRS Wien RWZ0000091 | `pfandrecht256_verzeichnet`, `anmerkung253_wie_37`, `haft253a_wie_48`, `frage253a_wie_47`, `aufnahme253a_scheck`, `ersatz253b_wie_74`, `erloeschen256_gehoerig`, `erloeschen256_feiertag`, `erloeschen256_sichten`, `anmerkung257_umfang`
+-- Modultabelle: §§ 253, 253a, 253b, 254, 255, 256, 257 EO, OGH RS0003544, RS0010324, RS0107714, RS0113235, RS0003554, RS0003557, LG für ZRS Wien RWZ0000091 | `pfandrecht256_verzeichnet`, `anmerkung253_wie_37`, `haft253a_wie_48`, `frage253a_wie_47`, `aufnahme253a_scheck`, `ersatz253b_wie_74`, `erloeschen256_gehoerig`, `erloeschen256_feiertag`, `erloeschen256_sichten`, `endeNach256Mit_beispiel`, `anmerkung257_umfang`
 
 namespace AustrianLawLean.EO.Pfaendung253
 
@@ -482,20 +485,26 @@ inductive Lesart256 where
   | hemmtNicht
   deriving DecidableEq, Repr
 
-/-- **§ 256 Abs 2 (Ende der zwei Jahre, je Sicht und Lesart):** Wann enden die zwei Jahre? Nach dem **Wortlaut** zwei Jahre ab der Pfändung (`Grundlagen.Datum.plusJahre`; Annahme: ab dem Erwerb des Pfandrechts, wie in der früheren Fassung ‚seit dem Tage der Pfändungsvornahme‘). Nach der **Rechtsprechung** beginnt die Frist beim Sicherungspfandrecht (Tatsache) erst mit dem Eintritt der Vollstreckbarkeit (OGH RS0003557; Tag; noch nicht eingetreten: kein Ende, `none`; vor der Pfändung eingetreten: ab der Pfändung), und sie ist um die Tage gehemmt, deren Ursache außerhalb des Willensbereichs des Gläubigers liegt (OGH RS0003557, Zahl der Tage), in der Lesart `Lesart256.hemmt` auch um die Tage einer Aufschiebung nach § 45a. Ob ein Ende an einem freien Tag sich verschiebt, sagt der Text nicht: Rahmen zwischen keiner Verschiebung und § 126 Abs 2 ZPO (`Bewilligung7.rahmen7`).
+/-- **§ 256 Abs 2 mit § 282a Abs 2 (Ende der zwei Jahre, je Sicht und Lesart, mit Verlängerung):** Wie `endeNach256`, dazu verlängert um die Tage einer Aufschiebung des Verkaufsverfahrens nach § 282a Abs 2 (‚Die Frist des § 256 Abs. 2 verlängert sich um die Dauer der Aufschiebung‘, Zahl der Tage, in beiden Sichten, weil das Gesetz sie anordnet; welche Aufschiebung zählt, bestimmt `Verwertungsversuch280`; eine Aufschiebung nach § 45a, die hier verlängert, gehört nicht zugleich in die Tage der Lesart `Lesart256.hemmt`). Nachgezogen mit EO Paket 15.
     * @key p256/abs2 -/
-def endeNach256 (s : Sicht5b) (l : Lesart256) (k : Fristkalender) (sicherung : Bool) (pfaendung : KalenderTag)
-    (vollstreckbar : Option KalenderTag) (hemmungTage aufschiebungTage : Nat) : Option Ende :=
+def endeNach256Mit (s : Sicht5b) (l : Lesart256) (k : Fristkalender) (sicherung : Bool) (pfaendung : KalenderTag)
+    (vollstreckbar : Option KalenderTag) (hemmungTage aufschiebungTage verlaengerungTage : Nat) : Option Ende :=
   match s with
-  | .wortlaut => some (Bewilligung7.rahmen7 .keine .zpo126 k (Datum.plusJahre pfaendung.val 2).toTag)
+  | .wortlaut => some (Bewilligung7.rahmen7 .keine .zpo126 k ((Datum.plusJahre pfaendung.val 2).toTag + verlaengerungTage))
   | .rechtsprechung =>
     let beginn : Option KalenderTag :=
       if !sicherung then some pfaendung
       else match vollstreckbar with
         | none => none
         | some v => some (if v.val.toTag < pfaendung.val.toTag then pfaendung else v)
-    let gehemmt := hemmungTage + (if l = .hemmt then aufschiebungTage else 0)
+    let gehemmt := hemmungTage + (if l = .hemmt then aufschiebungTage else 0) + verlaengerungTage
     beginn.map fun b => Bewilligung7.rahmen7 .keine .zpo126 k ((Datum.plusJahre b.val 2).toTag + gehemmt)
+
+/-- **§ 256 Abs 2 (Ende der zwei Jahre, je Sicht und Lesart):** Wann enden die zwei Jahre? Nach dem **Wortlaut** zwei Jahre ab der Pfändung (`Grundlagen.Datum.plusJahre`; Annahme: ab dem Erwerb des Pfandrechts, wie in der früheren Fassung ‚seit dem Tage der Pfändungsvornahme‘). Nach der **Rechtsprechung** beginnt die Frist beim Sicherungspfandrecht (Tatsache) erst mit dem Eintritt der Vollstreckbarkeit (OGH RS0003557; Tag; noch nicht eingetreten: kein Ende, `none`; vor der Pfändung eingetreten: ab der Pfändung), und sie ist um die Tage gehemmt, deren Ursache außerhalb des Willensbereichs des Gläubigers liegt (OGH RS0003557, Zahl der Tage), in der Lesart `Lesart256.hemmt` auch um die Tage einer Aufschiebung nach § 45a. Ob ein Ende an einem freien Tag sich verschiebt, sagt der Text nicht: Rahmen zwischen keiner Verschiebung und § 126 Abs 2 ZPO (`Bewilligung7.rahmen7`). Ohne Verlängerung nach § 282a Abs 2: `endeNach256Mit` mit null Tagen.
+    * @key p256/abs2 -/
+def endeNach256 (s : Sicht5b) (l : Lesart256) (k : Fristkalender) (sicherung : Bool) (pfaendung : KalenderTag)
+    (vollstreckbar : Option KalenderTag) (hemmungTage aufschiebungTage : Nat) : Option Ende :=
+  endeNach256Mit s l k sicherung pfaendung vollstreckbar hemmungTage aufschiebungTage 0
 
 /-- **§ 256 Abs 2 (je Sicht und Lesart):** Ist das Pfandrecht am Tag erloschen? ‚nach zwei Jahren‘ (`endeNach256`, Ende vorbei: `Bewilligung7.fristAbgelaufen7`), ‚wenn das Verkaufsverfahren nicht gehörig fortgesetzt wurde‘ (Wertung; nach OGH RS0003582 nur, wenn der Gläubiger die Ausnützung des Pfandrechts zwecklos verzögert): `besteht`; offen `offen`; sonst sagt Abs 2 nichts. Läuft die Frist noch nicht (Sicherungspfandrecht vor der Vollstreckbarkeit): ‚nicht geregelt‘. Ein Tag vor der Pfändung ist unmöglich: `none`. Nur für das Pfandrecht an körperlichen Sachen (OGH RS0003586: nicht auf das Anspruchspfandrecht auszudehnen).
     * @key p256/abs2 -/
@@ -728,6 +737,18 @@ theorem erloeschen256_sichten :
     erloeschenNach256 .rechtsprechung .hemmt (argKalender .offen) true (kt 2026 3 2) none 0 0 .ja (kt 2030 1 2) = some .nichtGeregelt ∧
     endeNach256 .rechtsprechung .hemmt (argKalender .offen) true (kt 2026 3 2) (some (kt 2027 3 2)) 0 0 =
       some (.am (kt 2029 3 2).val.toTag) := by
+  decide +kernel
+
+/-- **§ 256 Abs 2 mit § 282a Abs 2 (Verlängerung, Beispiel):** Pfändung am 8. 10. 2024, 61 Tage Aufschiebung: in beiden Sichten dasselbe Ende wie ohne Verlängerung bei einer Pfändung am 8. 12. 2024 (offen zwischen dem Feiertag 8. 12. 2026 und dem 9. 12.); in der Rechtsprechung kommen gehemmte Tage dazu. -/
+theorem endeNach256Mit_beispiel :
+    endeNach256Mit .wortlaut .hemmt (argKalender .offen) false (kt 2024 10 8) none 0 0 61 =
+      endeNach256 .wortlaut .hemmt (argKalender .offen) false (kt 2024 12 8) none 0 0 ∧
+    endeNach256Mit .rechtsprechung .hemmtNicht (argKalender .offen) false (kt 2024 10 8) none 0 30 61 =
+      endeNach256 .rechtsprechung .hemmtNicht (argKalender .offen) false (kt 2024 12 8) none 0 0 ∧
+    endeNach256Mit .rechtsprechung .hemmt (argKalender .offen) false (kt 2024 10 8) none 1 0 60 =
+      endeNach256 .wortlaut .hemmt (argKalender .offen) false (kt 2024 12 8) none 0 0 ∧
+    endeNach256Mit .wortlaut .hemmt (argKalender .offen) false (kt 2024 10 8) none 0 0 61 =
+      some (.offen (kt 2026 12 8).val.toTag (kt 2026 12 9).val.toTag) := by
   decide +kernel
 
 /-- **§ 256 Abs 2 (für alle Sichten, Lesarten, Kalender, Tage):** Ist das Verkaufsverfahren gehörig fortgesetzt worden (Wertung `nein`), erlischt das Pfandrecht nach Abs 2 nie. -/
