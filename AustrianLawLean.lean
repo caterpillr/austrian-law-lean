@@ -766,6 +766,7 @@ import AustrianLawLean.EO.Bewilligung7
 import AustrianLawLean.EO.Bewilligungsverfahren54b
 import AustrianLawLean.EO.Dienstbarkeit224
 import AustrianLawLean.EO.Drittschuldner292f
+import AustrianLawLean.EO.Drittschuldnererklaerung300a
 import AustrianLawLean.EO.Durchfuehrung276
 import AustrianLawLean.EO.Edikt167
 import AustrianLawLean.EO.Ediktsdatei71
@@ -787,6 +788,7 @@ import AustrianLawLean.EO.Kontenschutz292i
 import AustrianLawLean.EO.Kosten74
 import AustrianLawLean.EO.Lasten200
 import AustrianLawLean.EO.Mitwirkung27a
+import AustrianLawLean.EO.Papiere320
 import AustrianLawLean.EO.Pfaendung253
 import AustrianLawLean.EO.Pfaendung294
 import AustrianLawLean.EO.Pfandrecht88
@@ -799,6 +801,7 @@ import AustrianLawLean.EO.Schaetzung140
 import AustrianLawLean.EO.Taetigkeit81
 import AustrianLawLean.EO.Termin177
 import AustrianLawLean.EO.Ueberbot195
+import AustrianLawLean.EO.Ueberweisung303
 import AustrianLawLean.EO.Umfang299
 import AustrianLawLean.EO.Unpfaendbar250
 import AustrianLawLean.EO.Unterhaltsexekution
@@ -814,9 +817,11 @@ import AustrianLawLean.EO.Verteilung122
 import AustrianLawLean.EO.Verteilung209
 import AustrianLawLean.EO.Verteilungsbeschluss229
 import AustrianLawLean.EO.Verwahrung258
+import AustrianLawLean.EO.Verwalter308
 import AustrianLawLean.EO.Verwalter79
 import AustrianLawLean.EO.Verwaltung188
 import AustrianLawLean.EO.Verwertung269
+import AustrianLawLean.EO.Verwertung317
 import AustrianLawLean.EO.Verwertungsversuch280
 import AustrianLawLean.EO.Vollstreckungsorgan24
 import AustrianLawLean.EO.Vollzug16
@@ -825,6 +830,7 @@ import AustrianLawLean.EO.Vollzugsort25b
 import AustrianLawLean.EO.Weiterer94
 import AustrianLawLean.EO.Wiederversteigerung205
 import AustrianLawLean.EO.Wirkung102
+import AustrianLawLean.EO.Zahlung309
 import AustrianLawLean.EO.Zahlungsunfaehigkeit49a
 import AustrianLawLean.EO.Zahlungsvereinbarung45a
 import AustrianLawLean.EO.Zusammenrechnung292
@@ -1290,6 +1296,7 @@ import AustrianLawLean.Fragen.Gelegenheitsverkehr
 import AustrianLawLean.Fragen.Gemeindeabgaben1
 import AustrianLawLean.Fragen.Gemeindeabgaben2
 import AustrianLawLean.Fragen.Gemeindegrundabgabe
+import AustrianLawLean.Fragen.GemeindeVertragsbedienstete
 import AustrianLawLean.Fragen.GemischterZweck
 import AustrianLawLean.Fragen.Genossenschaftswohnung
 import AustrianLawLean.Fragen.Genussmittelsteuern
@@ -1551,6 +1558,8 @@ import AustrianLawLean.GemeindeAbg.Vergnuegungssteuer
 import AustrianLawLean.GemeindeAbg.VergnuegungssteuerAllaussagen
 import AustrianLawLean.GemeindeAbg.Verkehrsflaechenbeitrag
 import AustrianLawLean.GemeindeAbg.Wasser
+import AustrianLawLean.GemVBG.Frist
+import AustrianLawLean.GemVBG.Vergleich
 import AustrianLawLean.GenG.Genossenschaft
 import AustrianLawLean.GewO.Gewerbe
 import AustrianLawLean.GGG.Eintragungsgebuehr
@@ -2173,6 +2182,7 @@ import AustrianLawLean.SbgBauPolG.Querschnitt
 import AustrianLawLean.SbgCampG.Begriff
 import AustrianLawLean.SbgCampG.Stellplatz
 import AustrianLawLean.SbgFischG.Fischkarte
+import AustrianLawLean.SbgGVBG.Dienstverhaeltnis
 import AustrianLawLean.SbgLBG.Fristen
 import AustrianLawLean.SbgSHG.Ersatz
 import AustrianLawLean.SbgWFG.Foerderungswerber
@@ -2358,6 +2368,7 @@ import AustrianLawLean.StLSG.Strafrahmen
 import AustrianLawLean.StmkBauG.Querschnitt
 import AustrianLawLean.StmkBuG.Ausschank
 import AustrianLawLean.StmkFwG.Dienstpflicht
+import AustrianLawLean.StmkGVBG.Dienstverhaeltnis
 import AustrianLawLean.StmkJagdG.Jagdkarte
 import AustrianLawLean.StmkLBG.Angehoerige
 import AustrianLawLean.StmkLBG.Fristen
@@ -2572,6 +2583,7 @@ import AustrianLawLean.TilgG.Anschluss
 import AustrianLawLean.TilgG.Auskunft
 import AustrianLawLean.TilgG.Tilgungsfrist
 import AustrianLawLean.TirFischG.Fischkarte
+import AustrianLawLean.TirGVBG.Dienstverhaeltnis
 import AustrianLawLean.TirJagdG.Jagdkarte
 import AustrianLawLean.TirStrG.Bauabstand
 import AustrianLawLean.TirWFG.Foerderungswerber
