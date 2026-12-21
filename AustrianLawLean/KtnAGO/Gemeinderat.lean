@@ -31,7 +31,7 @@ in dieser Sitzung abgefragt worden.
 
 * **Eine Woche Vorlauf ist die Regel; 24 Stunden nur in dringenden Fällen (`vorlauf_woche`).** Zwischen 24 Stunden und
   einer Woche entscheidet die Dringlichkeit, und die ist eine Wertung, also `offen`.
-* **Zwei Drittel anwesend mit dem Bürgermeister, sonst keine Sitzung (`beschlussfaehig_zweidrittel`).** Fehlt der
+* **Zwei Drittel anwesend mit dem Bürgermeister, sonst keine Sitzung (`beschlussfaehig_ohne_vorsitz`).** Fehlt der
   Bürgermeister oder sein Stellvertreter, ist der Gemeinderat nicht beschlussfähig, auch wenn zwei Drittel da sind.
 * **Die zweite Sitzung braucht nur die Hälfte (`zweite_sitzung_leichter`).** Sie ist ausdrücklich in der Einberufung
   anzukündigen. Das Modell prüft die Ankündigung nicht.
@@ -91,7 +91,11 @@ example : vorlauf 168 = .ja ∧ vorlauf 167 = .offen := by decide
 /-- Grenzen der Dringlichkeit: 24 Stunden sind noch offen (mit Dringlichkeit), 23 Stunden nicht mehr. -/
 theorem vorlauf_grenze_dringlich : vorlauf 24 = .offen ∧ vorlauf 23 = .nein := by decide
 
-/-- Die Regel „eine Woche“ wird nie durch Dringlichkeit geschwächt: ab 168 Stunden ist der Vorlauf ausreichend. -/
+/-- Ab 168 Stunden (einer Woche) ist der Vorlauf für jede Stundenzahl ausreichend: die Dringlichkeit spielt dort keine Rolle. -/
+theorem vorlauf_ab_woche (stunden : Nat) (h : 168 ≤ stunden) : vorlauf stunden = .ja := by
+  simp [vorlauf, h]
+
+/-- Grenze der Woche: 168 Stunden sind `ja`, 167 nicht mehr (Zahlenbeispiel; Allsatz: `vorlauf_ab_woche`). -/
 theorem vorlauf_woche : vorlauf 168 = .ja ∧ vorlauf 167 ≠ .ja := by decide
 
 /-! ## Beschlussfähigkeit -/
@@ -105,6 +109,10 @@ example : beschlussfaehig 10 10 false = false ∧ beschlussfaehig 10 10 true = t
 /-- Zweite Sitzung: die Hälfte reicht; bei fünf von zehn ist sie erreicht, bei vier nicht. -/
 example : beschlussfaehigZweiteSitzung 5 10 true = true ∧ beschlussfaehigZweiteSitzung 4 10 true = false := by
   decide
+
+/-- Ohne den Bürgermeister oder seinen Stellvertreter ist der Gemeinderat in der ersten Sitzung nicht beschlussfähig, für jede Anwesenheit. -/
+theorem beschlussfaehig_ohne_vorsitz (a m : Nat) : beschlussfaehig a m false = false := by
+  simp [beschlussfaehig]
 
 /-- Die zweite Sitzung ist keine Ausnahme vom Vorsitz: ohne Bürgermeister ist sie auch nicht beschlussfähig. -/
 theorem zweite_sitzung_ohne_vorsitz (a m : Nat) : beschlussfaehigZweiteSitzung a m false = false := by

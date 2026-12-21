@@ -32,7 +32,7 @@ Abfrage nicht durchgeführt: Das Modul stützt sich auf den Wortlaut.
   Text nicht näher; das Modell führt die Dringlichkeit als Wertung, also `offen`.
 * **Die Hälfte der Mitglieder reicht zur Beschlussfähigkeit (`beschlussfaehig_genau_haelfte`).** Zusammen mit Salzburg hat
   Oberösterreich die niedrigste Regelschwelle der sieben Gesetze; Tirol verlangt mehr als die Hälfte.
-* **Enthaltung wirkt wie Nein (`beschluss_gleichstand_abgelehnt`).**
+* **Gleichstand ist abgelehnt (`beschluss_gleichstand_abgelehnt`).** Enthaltung wirkt wie Nein: im Modell zählt nur `ja` für den Antrag.
 
 ## Nicht modelliert
 

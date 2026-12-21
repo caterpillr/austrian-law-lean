@@ -40,10 +40,10 @@ Abfrage nicht durchgeführt: Das Modul stützt sich auf den Wortlaut.
   oder Feiertag nach dem Kalender des ARG fällt, auf den vorhergehenden Werktag zurück (`Grundlagen.Fristende.rueckVerschiebeP`).
   Lesart (nicht ausgewiesen im Text, Kopf): „Werktag“ ist hier ein Tag, der nicht Samstag, Sonntag oder Feiertag ist, denn der Satz
   nennt den Samstag ausdrücklich neben Sonn- und Feiertag; „verlängert sich diese Frist auf den vorhergehenden Werktag“ ist so
-  gelesen, dass die Einberufung dann spätestens am vorhergehenden Werktag zugestellt sein muss (die Frist des Vorlaufs wird länger, nie kürzer).
-* **Zwei Drittel zur Zeit der Beschlussfassung, in der zweiten Sitzung mehr als die Hälfte (`beschlussfaehig_zweidrittel`).**
-* **Enthaltung ist unzulässig (`beschluss_gleichstand_abgelehnt`).** Wer nicht zustimmt, stimmt gegen den Antrag; ein Gleichstand
-  ist abgelehnt.
+  gelesen, dass die Einberufung dann spätestens am vorhergehenden Werktag zugestellt sein muss (die Frist des Vorlaufs wird nie kürzer: `stichtag_nicht_nach_fuenftem_tag`).
+* **Zwei Drittel zur Zeit der Beschlussfassung, in der zweiten Sitzung mehr als die Hälfte (`beschlussfaehig_zweidrittel`).** Der Satz zeigt nur, dass die zweite Sitzung nicht strenger ist als die erste.
+* **Gleichstand ist abgelehnt (`beschluss_gleichstand_abgelehnt`).** § 51 Abs 2 („Eine Stimmenthaltung ist nicht zulässig“) ist im Modell
+  keine Eingabe: `ja` zählt die Zustimmungen, alles andere zählt nicht für den Antrag.
 
 ## Nicht modelliert
 
@@ -136,6 +136,11 @@ example : vorlaufDatum ⟨2026, 10, 22⟩ ⟨2026, 10, 16⟩ false = .ja ∧ vor
 Feiertag), die Frist rückt auf Montag, 7. Dezember 2026: Zustellung am 7. Dezember ist rechtzeitig, am 8. Dezember nicht. -/
 example : vorlaufDatum ⟨2026, 12, 13⟩ ⟨2026, 12, 7⟩ false = .ja ∧ vorlaufDatum ⟨2026, 12, 13⟩ ⟨2026, 12, 8⟩ false = .nein := by
   decide +kernel
+
+/-- Der Stichtag liegt nie nach dem fünften Tag vor der Sitzung: die Verschiebung verkürzt den Vorlauf nie. -/
+theorem stichtag_nicht_nach_fuenftem_tag (sitzung : AustrianLawLean.Grundlagen.Datum) :
+    stichtag sitzung ≤ sitzung.toTag - 5 :=
+  AustrianLawLean.Grundlagen.Fristende.rueckVerschiebeP_le _ _ _
 
 /-! ## Beschlussfähigkeit -/
 

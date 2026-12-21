@@ -49,7 +49,7 @@ Abfrage nicht durchgeführt: Das Modul stützt sich auf den Wortlaut.
   Hat der Vorsitz kein Stimmrecht, gibt es kein „wofür der Vorsitzende gestimmt hat“ in dieser Person; wer dann den Ausschlag
   gibt, ist nicht modelliert, `vorsitzJa` ist eine Eingabe, die dort nicht ohne Weiteres vorliegt. § 42 Abs 2 (Stimmzettel) und
   Abs 3 (persönliche Stimmabgabe) und Satz 3 bis 5 des Abs 1 (Form der Abstimmung): nicht modelliert.
-* Unmögliche Eingaben (mehr Zustimmungen als Anwesende) entscheidet `beschluss` nicht: das Ergebnis ist dort `offen`.
+* Unmögliche Eingaben (mehr Zustimmungen als Anwesende, oder Vorsitz dafür ohne jede Zustimmung) entscheidet `beschluss` nicht: das Ergebnis ist dort `offen`; `ja` zählt die Zustimmungen einschließlich der des Vorsitzes.
 
 -/
 
@@ -82,7 +82,7 @@ def verlangenReicht (verlangende mitglieder : Nat) : Bool := mindestensEinTeil 4
 abgelehnt, außer bei Bescheiden: dort gilt als beschlossen, wofür der Vorsitz gestimmt hat (`vorsitzJa`). Ob die Sache
 eine Bescheid-Angelegenheit ist, ist die Wertung `bescheid`; bei `offen` bleibt auch das Ergebnis offen. -/
 def beschluss (ja anwesend : Nat) (bescheid : Wertung) (vorsitzJa : Bool) : Ergebnis :=
-  if anwesend < ja then .offen
+  if anwesend < ja || (vorsitzJa && ja == 0) then .offen
   else if mehrAlsHaelfte ja anwesend then .angenommen
   else if 2 * ja < anwesend then .abgelehnt
   else match bescheid with
@@ -119,22 +119,24 @@ example : beschlussfaehigZweiteSitzung 5 10 = true ∧ beschlussfaehigZweiteSitz
 /-- Beispiel: sechs von zehn Anwesenden stimmen zu: angenommen, auch ohne Bescheid. -/
 example : beschluss 6 10 .nein false = .angenommen := by decide
 
-/-- Gleichstand ohne Bescheid ist abgelehnt, egal, wie der Vorsitz gestimmt hat. -/
-theorem beschluss_gleichstand_ohne_bescheid (n : Nat) (v : Bool) :
+/-- Gleichstand ohne Bescheid ist abgelehnt, egal, wie der Vorsitz gestimmt hat (für jedes `n ≥ 1`; `ja` zählt die Stimme des Vorsitzes mit). -/
+theorem beschluss_gleichstand_ohne_bescheid (n : Nat) (hn : 1 ≤ n) (v : Bool) :
     beschluss (n) (2 * n) .nein v = .abgelehnt := by
   unfold beschluss
   have h0 : ¬ (2 * n < n) := by omega
   have : ¬ (2 * n < 2 * n) := by omega
-  simp [mehrAlsHaelfte_gleichstand_abgelehnt, h0, this]
+  have h2 : ¬ (n = 0) := by omega
+  simp [mehrAlsHaelfte_gleichstand_abgelehnt, h0, this, h2]
 
 /-- Gleichstand bei einem Bescheid entscheidet der Vorsitz, für alle Gleichstände `2 * n` von `2 * n`: Vorsitz dafür ist
-angenommen, Vorsitz dagegen abgelehnt (Voraussetzung `ja ≤ anwesend` ist hier erfüllt, es ist genau die Hälfte). -/
-theorem beschluss_gleichstand_bescheid (n : Nat) :
+angenommen, Vorsitz dagegen abgelehnt (`ja` zählt die Stimme des Vorsitzes mit, daher `1 ≤ n`). -/
+theorem beschluss_gleichstand_bescheid (n : Nat) (hn : 1 ≤ n) :
     beschluss n (2 * n) .ja true = .angenommen ∧ beschluss n (2 * n) .ja false = .abgelehnt := by
   unfold beschluss
   have h0 : ¬ (2 * n < n) := by omega
   have h1 : ¬ (2 * n < 2 * n) := by omega
-  simp [mehrAlsHaelfte_gleichstand_abgelehnt, h0, h1]
+  have h2 : ¬ (n = 0) := by omega
+  simp [mehrAlsHaelfte_gleichstand_abgelehnt, h0, h1, h2]
 
 /-- Ist die Bescheid-Frage offen, bleibt auch ein Gleichstand offen. -/
 example : beschluss 5 10 .offen true = .offen := by decide

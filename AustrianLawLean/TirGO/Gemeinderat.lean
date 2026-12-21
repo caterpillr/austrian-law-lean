@@ -84,8 +84,12 @@ theorem rechtzeitig_fuenf_werktage : rechtzeitigFestgestellt 5 = true ∧ rechtz
 /-- Beispiel: zehn Mitglieder, sechs Anwesende sind beschlussfähig (mehr als die Hälfte); fünf nicht. -/
 example : beschlussfaehig 6 10 = true ∧ beschlussfaehig 5 10 = false := by decide
 
+/-- Beschlussfähig genau dann, wenn mehr als die Hälfte der Mitglieder anwesend ist (`mitglieder < 2 * anwesend`), für alle Zahlen. -/
+theorem beschlussfaehig_mehr_als_haelfte (a m : Nat) : beschlussfaehig a m = true ↔ m < 2 * a := by
+  simp [beschlussfaehig, mehrAlsHaelfteDerMitglieder]
+
 /-- Mehr als die Hälfte heißt bei geradem Mitgliederstand `2 * n`: genau die Hälfte (`n` Anwesende) reicht nicht. -/
-theorem beschlussfaehig_mehr_als_haelfte (n : Nat) : beschlussfaehig n (2 * n) = false := by
+theorem beschlussfaehig_haelfte_reicht_nicht (n : Nat) : beschlussfaehig n (2 * n) = false := by
   unfold beschlussfaehig mehrAlsHaelfteDerMitglieder
   simp only [decide_eq_false_iff_not]
   omega

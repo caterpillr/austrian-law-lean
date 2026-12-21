@@ -117,10 +117,10 @@ theorem sonderfall_schwerer (a m : Nat) (h : beschlussfaehigSonderfall a m true 
 dagegen nicht. -/
 example : beschluss 6 10 false = .angenommen ∧ beschluss 5 10 false = .abgelehnt := by decide
 
-/-- Stichentscheid bei offener Abstimmung, für jede Zahl `n ≥ 1` (ohne Vorsitz `n - 1` Zustimmungen, `2 * n` Anwesende):
-stimmt der Vorsitz zu, gilt der Antrag als angenommen; stimmt er nicht zu, ist er abgelehnt. -/
+/-- Stichentscheid bei offener Abstimmung, für jede Zahl `n ≥ 1` und `2 * n` Anwesende, jeweils mit Gleichstand `n` zu `n`:
+stimmt der Vorsitz zu (ohne ihn `n - 1` Zustimmungen), gilt der Antrag als angenommen; stimmt er nicht zu (`n` Zustimmungen), ist er abgelehnt. -/
 theorem beschluss_stichentscheid (n : Nat) (hn : 1 ≤ n) :
-    beschluss (n - 1) (2 * n) true = .angenommen ∧ beschluss (n - 1) (2 * n) false = .abgelehnt := by
+    beschluss (n - 1) (2 * n) true = .angenommen ∧ beschluss n (2 * n) false = .abgelehnt := by
   unfold beschluss mehrAlsHaelfte
   have h1 : n - 1 + 1 = n := by omega
   constructor
@@ -128,8 +128,8 @@ theorem beschluss_stichentscheid (n : Nat) (hn : 1 ≤ n) :
     have a : ¬ (2 * n < n) := by omega
     have b : ¬ (2 * n > 2 * n) := by omega
     simp [a, b]
-  · have a : ¬ (2 * n < n - 1) := by omega
-    have b : ¬ (2 * (n - 1) > 2 * n) := by omega
+  · have a : ¬ (2 * n < n) := by omega
+    have b : ¬ (2 * n > 2 * n) := by omega
     simp [a, b]
 
 /-- Beispiel: vier Zustimmungen ohne Vorsitz, zehn Anwesende. -/
