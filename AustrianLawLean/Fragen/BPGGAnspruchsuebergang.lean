@@ -16,15 +16,15 @@ open AustrianLawLean.BPGG.Pflegegeld (betrag betraege2026 Stufe)
 /-- **Frage:** Der Pflegegeld-Entscheidungsträger macht den Übergang einer anrechenbaren Leistung geltend. Kann er mehr an sich ziehen, als die Leistung das Pflegegeld
 gemindert hat?
 **Antwort:** Nein. Der Übergang ist nie größer als die Minderung des Pflegegeldes und nie größer als der nachzuzahlende Betrag (§ 14a Abs 1 BPGG); der Rest der Nachzahlung
-bleibt dem Bezieher. Annahme: Der Übergang wurde rechtzeitig geltend gemacht (sonst geht nichts über). -/
+bleibt im Modell dem Bezieher (Folgerung, § 14a sagt dazu nichts). Annahme: Der Übergang wurde rechtzeitig geltend gemacht (sonst geht nichts über). -/
 theorem frage_uebergang_nie_mehr :
     (∀ g m n, uebergang14a g m n ≤ m ∧ uebergang14a g m n ≤ n) ∧ uebergang14a true 9000 8000 = 8000 := by
   refine ⟨fun g m n => ⟨uebergang14a_le_minderung g m n, uebergang14a_le_nachzuzahlen g m n⟩, ?_⟩
   decide
 
-/-- **Frage:** Mein Vater hat schon Pflegegeld der Stufe 4 und wird von mir in der Familienhospizkarenz gepflegt. Bekomme ich einen Vorschuss nach § 18a BPGG, auch wenn er
-daneben keine anrechenbare Leistung bezieht?
-**Antwort:** Nein, im Modell. Der Mindestvorschuss ist bei zuerkannter Stufe 3 bis 7 der Betrag der Stufe 4 abzüglich des Zuerkannten und der anrechenbaren Leistungen; bei Stufe 4
+/-- **Frage:** Mein Vater hat schon Pflegegeld der Stufe 4 und wird von mir in der Familienhospizkarenz gepflegt; er beantragt in einem laufenden Verfahren einen Vorschuss nach § 18a BPGG.
+Bekommt er einen Vorschuss, auch wenn er daneben keine anrechenbare Leistung bezieht?
+**Antwort:** Im Modell nein (Abzug des Zuerkannten); nach einer Lesart ohne Abzug stünde ihm die Stufe 4 zu, das Gesetz sagt es nicht. Der Mindestvorschuss ist bei zuerkannter Stufe 3 bis 7 der Betrag der Stufe 4 abzüglich des Zuerkannten und der anrechenbaren Leistungen; bei Stufe 4
 und höher ist das zuerkannte Pflegegeld schon so hoch, dass nichts bleibt (2026, jede anrechenbare Leistung). Annahme: Die Lesart des Modells, dass das Zuerkannte abgezogen
 wird; das Gesetz sagt nur, es sei zu „berücksichtigen“. Bei Stufe 3 bleiben 295,90 Euro (abzüglich der anrechenbaren Leistung). -/
 theorem frage_vorschuss_stufe_4 :
