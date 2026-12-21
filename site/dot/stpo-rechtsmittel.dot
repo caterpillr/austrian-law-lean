@@ -21,10 +21,10 @@ digraph "Rechtsmittel gegen Urteile" {
   "usg" -> "knb" [label="Nichtigkeitsbeschwerde: Anmeldung\nbinnen 3 Tagen", style=dashed];
   "ugg" -> "kber" [label="Berufung: Anmeldung\nbinnen 3 Tagen", style=dashed];
   "ugg" -> "knb" [label="Nichtigkeitsbeschwerde: Anmeldung\nbinnen 3 Tagen", style=dashed];
-  "bber" -> "lg" [label="Ausführung binnen 28 Tagen", style=dashed];
-  "eber" -> "olg" [label="Ausführung binnen 28 Tagen", style=dashed];
-  "kber" -> "olg" [label="Ausführung binnen 28 Tagen", style=dashed];
-  "knb" -> "ogh" [label="Ausführung binnen 4 Wochen", style=dashed];
+  "bber" -> "lg" [label="Ausführung binnen vier Wochen", style=dashed];
+  "eber" -> "olg" [label="Ausführung binnen vier Wochen", style=dashed];
+  "kber" -> "olg" [label="Ausführung binnen vier Wochen", style=dashed];
+  "knb" -> "ogh" [label="Ausführung binnen vier Wochen", style=dashed];
   "ubg" -> "kein" [label=""];
   "uer" -> "kein" [label=""];
   "kber" -> "ogh" [label="auch über Nichtigkeits-\nbeschwerde zu entscheiden\n(§ 296 Abs 1)", style=dashed];

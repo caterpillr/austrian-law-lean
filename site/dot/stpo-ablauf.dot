@@ -48,5 +48,5 @@ digraph "Gang eines Strafverfahrens" {
   "strafantrag" -> "hauptverhandlung" [label=""];
   "hauptverhandlung" -> "urteil" [label=""];
   "urteil" -> "anmeldung" [label="binnen 3 Tagen", style=dashed];
-  "anmeldung" -> "rechtsmittel" [label="binnen 28 Tagen\nab Anmeldung oder Zustellung", style=dashed];
+  "anmeldung" -> "rechtsmittel" [label="binnen vier Wochen\nab Anmeldung oder Zustellung", style=dashed];
 }

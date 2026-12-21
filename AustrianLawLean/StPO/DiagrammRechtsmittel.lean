@@ -19,7 +19,7 @@ Dieses Modul **ändert kein Modul der StPO**. Es zeichnet für jeden Spruchkörp
 ## Nicht modelliert
 
 * Die Beschwerde gegen Beschlüsse, der Einspruch gegen Abwesenheitsurteile, Wiederaufnahme und Erneuerung; die Ausnahmen der Fristläufe (Abwesenheit: Verständigung; Verlängerung) stehen in den Modulen, nicht im Bild.
-  Die Nichtigkeitsbeschwerde hat eine Frist von vier Wochen, die auf den nächsten Werktag verschoben wird (§ 84 Abs 1 Z 3 und 5); die Berufungsfrist zählt das Modul `Beendigung` als 28 Tage ohne Verschiebung.
+  Die Ausführungsfristen beider Rechtsmittel sind vier Wochen und rücken auf den nächsten Werktag (§ 84 Abs 1 Z 3 und 5).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -100,8 +100,8 @@ def anmeldeKanten (g : Hauptverfahrensgericht) (r : Rechtsmittelart) : List Kant
 def ausfuehrungsKante (g : Hauptverfahrensgericht) (r : Rechtsmittelart) : Kante :=
   { von := angemeldetKnoten g r, nach := instanzKnoten (rechtsmittelgericht g r),
     beschriftung := match r with
-      | .berufung => s!"Ausführung binnen {Beendigung.ausfuehrungsfristEnde 0 none} Tagen"
-      | .nichtigkeitsbeschwerde => s!"Ausführung binnen {nbWochen} Wochen",
+      | .berufung => "Ausführung binnen vier Wochen"
+      | .nichtigkeitsbeschwerde => "Ausführung binnen vier Wochen",
     frist := true }
 
 /-- Das Diagramm: vier Urteile, die angemeldeten Rechtsmittel und die Instanzen. -/

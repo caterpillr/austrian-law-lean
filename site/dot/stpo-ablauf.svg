@@ -400,7 +400,7 @@
 <title>anmeldung&#45;&gt;rechtsmittel</title>
 <path fill="none" stroke="black" stroke-dasharray="5,2" d="M386.5,-105.17C386.5,-91.55 386.5,-72.19 386.5,-55.68"/>
 <polygon fill="black" stroke="black" points="390,-55.8 386.5,-45.8 383,-55.8 390,-55.8"/>
-<text xml:space="preserve" text-anchor="middle" x="461.5" y="-78" font-family="Helvetica,sans-Serif" font-size="10.00">binnen 28 Tagen</text>
+<text xml:space="preserve" text-anchor="middle" x="461.5" y="-78" font-family="Helvetica,sans-Serif" font-size="10.00">binnen vier Wochen</text>
 <text xml:space="preserve" text-anchor="middle" x="461.5" y="-65.25" font-family="Helvetica,sans-Serif" font-size="10.00">ab Anmeldung oder Zustellung</text>
 </g>
 </g>

@@ -16,7 +16,7 @@ verlinkten Modulen (`Beendigung`, `AntragFortfuehrung`, `AnklageErhebung`, `Eins
 ## Das Diagramm
 
 **Gestrichelte Kanten** sind Fristen; die Zahl der Tage kommt aus der Funktion, die die Frist rechnet (`fortfuehrungsfristTage` aus `AntragFortfuehrung.opferFristEnde`, `einspruchsfristTage` aus
-`EinspruchAnklageschrift.einspruchFristEnde`, die Anmeldefrist aus `Beendigung.anmeldefristTage`, die Ausführungsfrist aus `Beendigung.ausfuehrungsfristEnde`).
+`EinspruchAnklageschrift.einspruchFristEnde`, die Anmeldefrist aus `Beendigung.anmeldefristTage`, die Ausführungsfrist aus `Beendigung.ausfuehrungsfristEnde`, „vier Wochen“).
 
 ## Befunde
 
@@ -53,8 +53,12 @@ def einspruchsfristTage : Nat := 14
 /-- Tage für die Anmeldung eines Rechtsmittels gegen das Urteil, aus `Beendigung.anmeldefristTage` (Berufung; sie ist an jedem Gericht gleich). -/
 def anmeldefrist : Nat := (Beendigung.anmeldefristTage .landesgerichtKollegial .berufung).getD 0
 
-/-- Tage für die Ausführung der Berufung ab der Anmeldung, aus `Beendigung.ausfuehrungsfristEnde` (ohne spätere Zustellung). -/
-def ausfuehrungsfrist : Nat := Beendigung.ausfuehrungsfristEnde 0 none
+/-- Wochen für die Ausführung der Berufung (§ 294 Abs 2, § 467 Abs 1: „binnen vier Wochen“). -/
+def ausfuehrungsfristWochen : Nat := 4
+
+/-- **Satz (die Ausführungsfrist ist die der Funktion):** ohne spätere Zustellung läuft sie ab der Anmeldung `ausfuehrungsfristWochen` Wochen. -/
+theorem ausfuehrungsfrist_diagramm (k : Grundlagen.Fristende.Fristkalender) (a : AVG.Fristen.Tag) :
+    Beendigung.ausfuehrungsfristEnde k a none = Fristberechnung84.wochenfristEnde k a ausfuehrungsfristWochen := rfl
 
 /-- **Satz (die Fortführungsfrist ist die der Funktion):** Nach der Verständigung endet die Frist des Opfers nach der Tagesfrist mit `fortfuehrungsfristTage` Tagen. -/
 theorem fortfuehrungsfrist_diagramm (k : Grundlagen.Fristende.Fristkalender) (t : { d : AVG.Fristen.Datum // d.gueltig = true })
@@ -67,8 +71,8 @@ theorem einspruchsfrist_diagramm (k : Grundlagen.Fristende.Fristkalender) (a : A
     EinspruchAnklageschrift.einspruchFristEnde k false (some a) none =
       some (.am (Fristberechnung84.fristende k a einspruchsfristTage)) := rfl
 
-/-- **Satz (Anmelde- und Ausführungsfrist):** drei und 28 Tage, so wie die Kanten sie nennen. -/
-theorem rechtsmittelfristen_diagramm : anmeldefrist = 3 ∧ ausfuehrungsfrist = 28 := by decide
+/-- **Satz (Anmelde- und Ausführungsfrist):** drei Tage und vier Wochen, so wie die Kanten sie nennen. -/
+theorem rechtsmittelfristen_diagramm : anmeldefrist = 3 ∧ ausfuehrungsfristWochen = 4 := by decide
 
 /-- Der Endknoten bzw. Knoten zum Ausgang des Ermittlungsverfahrens. -/
 def ausgangKnoten : Beendigung.Ausgang → String
@@ -127,7 +131,7 @@ def ablaufDiagramm : Diagramm where
       k "strafantrag" "hauptverhandlung" "",
       k "hauptverhandlung" "urteil" "",
       { von := "urteil", nach := "anmeldung", beschriftung := s!"binnen {anmeldefrist} Tagen", frist := true },
-      { von := "anmeldung", nach := "rechtsmittel", beschriftung := s!"binnen {ausfuehrungsfrist} Tagen\nab Anmeldung oder Zustellung", frist := true } ]
+      { von := "anmeldung", nach := "rechtsmittel", beschriftung := "binnen vier Wochen\nab Anmeldung oder Zustellung", frist := true } ]
 
 /-- Der Weg durch die erste Phase: `Beendigung.ausgang` bestimmt den Fallunterschied. -/
 def ablaufWeg (g : Beendigung.Einstellungsgruende) (stoerwertGering geboten : Bool) (d : Diversion.Fall) : List String :=
