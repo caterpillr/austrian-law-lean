@@ -1361,6 +1361,7 @@ import AustrianLawLean.Fragen.Naturabgaben
 import AustrianLawLean.Fragen.Notargebuehren
 import AustrianLawLean.Fragen.Oeffnungszeiten
 import AustrianLawLean.Fragen.OehBeitrag
+import AustrianLawLean.Fragen.OGGesellschafterpflichtenAllaussagen
 import AustrianLawLean.Fragen.OoeJugendschutzAllaussagen
 import AustrianLawLean.Fragen.ORFBeitrag
 import AustrianLawLean.Fragen.Organspende
@@ -2614,6 +2615,7 @@ import AustrianLawLean.UGB.OGAufloesung
 import AustrianLawLean.UGB.OGBeschlussfassung
 import AustrianLawLean.UGB.OGGeschaeftsfuehrung
 import AustrianLawLean.UGB.OGGesellschafterpflichten
+import AustrianLawLean.UGB.OGGesellschafterpflichtenAllaussagen
 import AustrianLawLean.UGB.OGGewinnVertretung
 import AustrianLawLean.UGB.OGHaftungEinwendungen
 import AustrianLawLean.UGB.PassivpostenWertansaetze
