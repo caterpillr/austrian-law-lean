@@ -8,17 +8,17 @@ Ausgangsmodul einzelne Werte prüft. Es ändert keine Definition und fügt dem G
 § 27 (`NOR40280223`) und § 28 (`NOR40270646`) AlVG stehen im Kopf von `AlVG.Altersteilzeitgeld` (geltende Fassung vom 16. Dezember 2026).
 
 Alle Sätze gelten für das **Modell**. Wo das Modell eine Lesart wählt (halbe Cent beim Mindest-Lohnausgleich zugunsten des Arbeitnehmers, Durchrechnung unter
-sechs Monaten `offen`, Abgeltung als Bruch ohne Rundung), steht das beim Satz. Sätze, die nur eine Definition ausrollen, sind als „ausgewiesen“ gekennzeichnet
-und kein Befund.
+sechs Monaten `offen`, Abgeltung als Bruch ohne Rundung), steht das beim Satz. Sätze, die nur eine Definition ausrollen, sind meist als „ausgewiesen“ gekennzeichnet
+(`arbeitszeitVerringert_ja_gdw`, `durchrechnung_ja_gdw` und `entgeltUndAbfertigungErfuellt_gdw` entfalten im Wesentlichen ihre Definition und sind kein eigener Befund).
 
 ## Befunde
 
-* **Die Arbeitszeit-Wertung von Z 2 hängt nicht an der Lesart zur Überschreitung der Normalarbeitszeit (`arbeitszeitVerringert_nein_ausserhalb_band`, `arbeitszeitVerringert_offen_gdw`, `arbeitszeitVerringert_ja_gdw`):**
+* **Außerhalb des Bandes ist Z 2 nach der gewählten Lesart `nein`, nie `offen` (`arbeitszeitVerringert_nein_ausserhalb_band`, `arbeitszeitVerringert_offen_gdw`, `arbeitszeitVerringert_ja_gdw`; `ja_gdw` entfaltet im Wesentlichen die Definition):**
   Annahme (Lesart des Ausgangsmoduls): Das Band von 40 bis 60 vH bezieht sich auf die bisherige Arbeitszeit; der Text sagt nicht, ob bei einer bisherigen Arbeitszeit über der gesetzlichen Normalarbeitszeit stattdessen diese Bezugsgröße gilt (bisher 400, gesetzlich 385, neu 154: 38,5 vH der bisherigen, 40 vH der gesetzlichen). Bei dieser Lesart und ohne Durchrechnung nach Abs 3 (nicht in `anspruchDemGrunde` verdrahtet) ist das Ergebnis außerhalb des Bandes für jede gesetzliche oder kollektivvertragliche Normalarbeitszeit `nein`, nie `offen`.
   `offen` ist es genau dann, wenn das Band eingehalten ist und die bisherige Arbeitszeit über der gesetzlichen oder kollektivvertraglichen lag (der Text sagt dazu nichts);
   `ja` genau dann, wenn Band und beide Grenzen des letzten Jahres (nicht darüber, höchstens um 40 vH darunter) erfüllt sind.
 * **Mindest-Lohnausgleich: scharfe Schwelle (`lohnausgleichMindestens_gdw`, `entgeltUndAbfertigungErfuellt_gdw`):** Ein Lohnausgleich `L` genügt genau dann, wenn `Oberwert ≤ Unterwert + 2 · L`
-  (halbe Cent zugunsten des Arbeitnehmers aufgerundet, Lesart des Moduls); jeder höhere Lohnausgleich genügt auch (`entgeltUndAbfertigungErfuellt_mono`). Die Aufrundung halber Cent ist Lesart: bei ungeradem Unterschied (4001) liegt die Schwelle bei 2001 Cent, also knapp über 50 vH.
+  (halbe Cent zugunsten des Arbeitnehmers aufgerundet, Lesart des Moduls); jeder höhere Lohnausgleich genügt auch (`entgeltUndAbfertigungErfuellt_mono`). Das Aufrunden halber Cent folgt daraus, dass Beträge ganze Cent sind: bei ungeradem Unterschied (Oberwert 4001, Unterwert 2000, Unterschied 2001) liegt die Schwelle bei 1001 Cent, also knapp über 50 vH.
 * **Deckel des Aufwands (`lohnausgleichAufwand_gedeckelt`, `lohnausgleichAufwand_hoeher_ohne_wirkung`, `abgeltung_gedeckelt`):** Ein Lohnausgleich über dem Mindest-Lohnausgleich (50 vH, halbe Cent aufgerundet, Lesart) erhöht den
   Lohnausgleichs-Aufwand nach Abs 5 Satz 1 und 2 nicht (Dienstgeberbeiträge und Sozialversicherungs-Mehraufwand sind Eingaben und werden nicht berührt; Abs 5 Satz 3 knüpft Letzteren an das Entgelt einschließlich Lohnausgleich); die Abgeltung ist (Abs 5 Satz 4, monatliche Teilbeträge, nicht modelliert; die Eingaben gelten für denselben Zeitraum) für jeden Lohnausgleich höchstens 80 vH von (halber Unterschiedsbetrag + Dienstgeberbeiträge + Sozialversicherungs-Mehraufwand).
 * **Ein Ausschluss oder ein fehlendes Merkmal schlägt die offene Wertung (`anspruch_nein_wenn_ausgeschlossen`, `anspruch_nein_wenn_wochen_fehlen`, `anspruch_nein_wenn_nicht_pensionsnah`, `anspruch_offen_nur_wenn_alles_andere_erfuellt`):**
@@ -27,18 +27,18 @@ und kein Befund.
 * **Wiedereingliederungsgeld und Kurzarbeit (ausgewiesen: entfaltet `massgeblicherWert`, kein Befund; `anspruch_im_bezugszeitraum_unabhaengig_vom_tatsaechlichen`):** Im Zeitraum nach Abs 3 Satz 2 hängt das Ergebnis weder von der tatsächlichen bisherigen Arbeitszeit noch
   vom tatsächlichen Oberwert ab (der Text ordnet an, sie so zu behandeln, als ob „keine Herabsetzung der Arbeitszeit und keine Verminderung des Entgelts vorgelegen wären“).
 * **Durchrechnung (`durchrechnung_ja_gdw`, `durchrechnung_nein_ueber_sechs_monate`):** Lesart des Ausgangsmoduls: `ja` nur bei genau sechs Monaten, Band 20 bis 80 vH und ausgeglichenen Schwankungen; unter sechs Monaten `offen`, über sechs Monate `nein`. Das `nein` heißt nur, dass Abs 3 Satz 1 („auch“ zulässig) nicht greift; ein flaches Band nach Abs 2 Z 2 bleibt unberührt.
-* **Anpassung der Teilbeträge (`anpassungErforderlich_gdw`, `anpassungErforderlich_symmetrisch`):** genau bei mehr als 2 000 Cent Unterschied, in beide Richtungen gleich.
+* **Anpassung der Teilbeträge (`anpassungErforderlich_gdw`):** genau bei mehr als 2 000 Cent Unterschied, in beide Richtungen gleich.
 
 ## Nicht modelliert
 
 Dieses Modul fügt dem Ausgangsmodul nichts hinzu; was dort unter „Nicht modelliert“ steht, gilt weiter.
 
-* @nicht-modelliert art2p27/abs5/satz4: monatliche Teilbeträge; die Eingaben gelten für denselben Zeitraum.
+* Nicht modelliert (Abs 5 Satz 4, wie im Ausgangsmodul): monatliche Teilbeträge; die Eingaben gelten für denselben Zeitraum.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 27, 28 AlVG (Allaussagen) | `arbeitszeitVerringert_ja_gdw`, `lohnausgleichMindestens_gdw`, `abgeltung_gedeckelt`, `anspruch_nein_wenn_ausgeschlossen`
+-- Modultabelle: §§ 27, 28 AlVG (Allaussagen) | `arbeitszeitVerringert_nein_ausserhalb_band`, `lohnausgleichMindestens_gdw`, `abgeltung_gedeckelt`, `anspruch_nein_wenn_ausgeschlossen`
 
 namespace AustrianLawLean.AlVG.AltersteilzeitgeldAllaussagen
 
@@ -85,11 +85,11 @@ theorem arbeitszeitVerringert_ja_gdw (bisher gesetzlichOderKV neu : Nat) :
     simp [h1, h2, h3, h4, Wertung.und, Wertung.ofBool] <;> omega
 
 /-- Beispiel zu den drei Sätzen: bisher 385 (gleich der Normalarbeitszeit 385) auf 154 (40 vH) ist `ja`, auf 153 `nein`; bisher 400 über 385 bei Verringerung auf 160 ist `offen`,
-    bei Verringerung auf 100 (unter dem Band) `nein`; auf der Untergrenze der Normalarbeitszeit (bisher 231 = 60 vH von 385) ist `ja`, bei 230 `nein`. -/
+    bei Verringerung auf 100 (unter dem Band) `nein`; bisher 400 über 385 bei Verringerung auf 154 (38,5 vH der bisherigen, 40 vH der gesetzlichen) ist `nein` nach der Lesart des Ausgangsmoduls (Bezug: bisherige Arbeitszeit), die gesetzliche Normalarbeitszeit als Bezug könnte es anders einordnen; auf der Untergrenze der Normalarbeitszeit (bisher 231 = 60 vH von 385) ist `ja`, bei 230 `nein`. -/
 example :
     arbeitszeitVerringert 385 385 154 = .ja ∧ arbeitszeitVerringert 385 385 153 = .nein ∧
     arbeitszeitVerringert 400 385 160 = .offen ∧ arbeitszeitVerringert 400 385 100 = .nein ∧
-    arbeitszeitVerringert 231 385 93 = .ja ∧ arbeitszeitVerringert 230 385 92 = .nein := by decide
+    arbeitszeitVerringert 400 385 154 = .nein ∧ arbeitszeitVerringert 231 385 93 = .ja ∧ arbeitszeitVerringert 230 385 92 = .nein := by decide
 
 /-! ## Abs 2 Z 3 lit a und Abs 5: Lohnausgleich und Aufwand -/
 
@@ -99,7 +99,7 @@ theorem lohnausgleichMindestens_gdw (oberwert unterwert lohnausgleich : Nat) :
     lohnausgleichMindestens oberwert unterwert ≤ lohnausgleich ↔ oberwert ≤ unterwert + 2 * lohnausgleich := by
   unfold lohnausgleichMindestens; omega
 
-/-- Der Mindest-Lohnausgleich wächst mit dem Oberwert und fällt mit dem Unterwert nie. -/
+/-- Der Mindest-Lohnausgleich wächst mit dem Oberwert und sinkt, wenn der Unterwert steigt (schwach monoton in beiden Argumenten). -/
 theorem lohnausgleichMindestens_mono (o o' u u' : Nat) (ho : o ≤ o') (hu : u' ≤ u) :
     lohnausgleichMindestens o u ≤ lohnausgleichMindestens o' u' := by
   unfold lohnausgleichMindestens; omega
@@ -125,7 +125,7 @@ theorem entgeltUndAbfertigungErfuellt_mono (l l' o u : Nat) (b1 b2 : Bool) (h : 
   obtain ⟨h1, h2, h3⟩ := he
   exact ⟨by omega, h2, h3⟩
 
-/-- Beispiel: Oberwert 4000, Unterwert 2000: 1000 genügt, 999 nicht; bei ungerader Differenz (Unterschied 4001) genügen 2001, nicht 2000 (halber Cent aufgerundet);
+/-- Beispiel: Oberwert 4000, Unterwert 2000: 1000 genügt, 999 nicht; bei Oberwert 4001 und Unterwert 2000 (Unterschied 2001) genügen 1001, nicht 1000 (halber Cent aufgerundet);
     ohne Beiträge auf die frühere Grundlage genügt auch ein hoher Lohnausgleich nicht. -/
 example :
     entgeltUndAbfertigungErfuellt 1000 4000 2000 true true = true ∧
@@ -161,7 +161,7 @@ theorem abgeltung_gedeckelt (zusaetzlich dgb o u sv : Nat) :
   simp only
   omega
 
-/-- Die Abgeltung wächst mit dem Aufwand nie weniger (ausgewiesen: entfaltet die Definition). -/
+/-- Die Abgeltung ist schwach monoton im Aufwand (ausgewiesen: entfaltet die Definition). -/
 theorem abgeltung_mono (a a' s s' : Nat) (ha : a ≤ a') (hs : s ≤ s') :
     (abgeltung a s).1 ≤ (abgeltung a' s').1 := by
   unfold abgeltung; simp only; omega
@@ -282,7 +282,7 @@ theorem mehrarbeitSchliesstAus_gdw (uebliches grenze : Nat) :
     mehrarbeitSchliesstAus uebliches grenze = true ↔ grenze < uebliches := by
   unfold mehrarbeitSchliesstAus; simp
 
-/-- Die Ausschlusswirkung der Mehrarbeit wächst mit dem üblichen Einkommen und fällt mit einer höheren Grenze nie. -/
+/-- Die Ausschlusswirkung der Mehrarbeit wächst mit dem üblichen Einkommen und mit einer niedrigeren Grenze; eine höhere Grenze nimmt ihr die Wirkung. -/
 theorem mehrarbeitSchliesstAus_mono (u u' g g' : Nat) (hu : u ≤ u') (hg : g' ≤ g)
     (h : mehrarbeitSchliesstAus u g = true) : mehrarbeitSchliesstAus u' g' = true := by
   rw [mehrarbeitSchliesstAus_gdw] at h ⊢

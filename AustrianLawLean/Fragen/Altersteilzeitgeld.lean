@@ -14,14 +14,14 @@ open AustrianLawLean.AlVG.AltersteilzeitgeldAllaussagen
 
 /-- **Frage:** Mein Arbeitgeber zahlt mir als Lohnausgleich mehr als die Hälfte des Unterschiedsbetrags zwischen meinem früheren und meinem jetzigen Entgelt. Bekommt er dafür mehr
     Altersteilzeitgeld?
-    **Antwort:** Nein, nicht mehr Altersteilzeitgeld für den Lohnausgleich: Sobald das zusätzliche Entgelt den Mindest-Lohnausgleich (halber Unterschiedsbetrag, halbe Cent aufgerundet: Lesart) erreicht, ändert jedes weitere nichts am Lohnausgleichs-Aufwand (für alle Beträge, im Modell; Dienstgeberbeiträge und Sozialversicherungs-Mehraufwand sind Eingaben und hier nicht berührt;
+    **Antwort:** Im Modell steigt der Aufwand für das zusätzliche Entgelt nicht (ob höhere Beiträge auf den Überschuss mehr Aufwand ergeben, entscheidet das Modell nicht): Sobald das zusätzliche Entgelt den Mindest-Lohnausgleich (halber Unterschiedsbetrag, halbe Cent aufgerundet: Lesart) erreicht, ändert jedes weitere nichts am Lohnausgleichs-Aufwand (für alle Beträge, im Modell; Dienstgeberbeiträge und Sozialversicherungs-Mehraufwand sind Eingaben und hier nicht berührt;
     der Text: Abgegolten wird ein Lohnausgleich „in der Höhe von 50 vH des Unterschiedsbetrages“). -/
 theorem frage_hoeherer_lohnausgleich (z z' dgb o u : Nat) (hz : lohnausgleichMindestens o u ≤ z) (hz' : lohnausgleichMindestens o u ≤ z') :
     lohnausgleichAufwand z dgb o u = lohnausgleichAufwand z' dgb o u :=
   lohnausgleichAufwand_hoeher_ohne_wirkung z z' dgb o u hz hz'
 
-/-- **Frage:** Ich war bisher 385 Minuten je Woche beschäftigt (gleich der Normalarbeitszeit) und gehe auf 134 Minuten, das sind weniger als 40 vH. Kann die Voraussetzung der Arbeitszeit (Z 2) trotzdem noch ‚offen‘ sein?
-    **Antwort:** Nein: Unter 40 vH der bisherigen Arbeitszeit ist Z 2 für jede Normalarbeitszeit `nein`, nicht offen (im Modell, Band bezogen auf die bisherige Arbeitszeit; eine Durchrechnungsvereinbarung nach Abs 3 ist hier nicht berücksichtigt); bei 154 Minuten (40 vH) ist es `ja`. -/
+/-- **Frage:** Ich war bisher 385 Zehntelstunden je Woche (38,5 Stunden) beschäftigt (gleich der Normalarbeitszeit) und gehe auf 134 (13,4 Stunden), das sind weniger als 40 vH. Kann die Voraussetzung der Arbeitszeit (Z 2) trotzdem noch ‚offen‘ sein?
+    **Antwort:** Nein: Unter 40 vH der bisherigen Arbeitszeit ist Z 2 `nein`, nicht offen, auch wenn die gesetzliche oder kollektivvertragliche Normalarbeitszeit anders ist (Folge der gewählten Lesart: Band bezogen auf die bisherige Arbeitszeit, keine Textaussage; Band bezogen auf die bisherige Arbeitszeit; eine Durchrechnungsvereinbarung nach Abs 3 ist hier nicht berücksichtigt); bei 154 (40 vH) ist es `ja`. -/
 theorem frage_unter_vierzig_vh :
     arbeitszeitVerringert 385 385 134 = .nein ∧ arbeitszeitVerringert 385 385 154 = .ja ∧
     (∀ kv : Nat, arbeitszeitVerringert 385 kv 134 = .nein) :=
