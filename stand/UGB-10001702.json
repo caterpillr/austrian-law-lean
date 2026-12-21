@@ -2245,7 +2245,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/UGB/AnteilmaessigeKonsolidierungAssoziierte.lean"
+        "AustrianLawLean/UGB/AnteilmaessigeKonsolidierungAssoziierte.lean",
+        "AustrianLawLean/UGB/AnteilmaessigeKonsolidierungAssoziierteAllaussagen.lean"
       ]
     },
     {
@@ -2258,7 +2259,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/UGB/AnteilmaessigeKonsolidierungAssoziierte.lean"
+        "AustrianLawLean/UGB/AnteilmaessigeKonsolidierungAssoziierte.lean",
+        "AustrianLawLean/UGB/AnteilmaessigeKonsolidierungAssoziierteAllaussagen.lean"
       ]
     },
     {
@@ -2271,7 +2273,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/UGB/AnteilmaessigeKonsolidierungAssoziierte.lean"
+        "AustrianLawLean/Fragen/AssoziierteAllaussagen.lean",
+        "AustrianLawLean/UGB/AnteilmaessigeKonsolidierungAssoziierte.lean",
+        "AustrianLawLean/UGB/AnteilmaessigeKonsolidierungAssoziierteAllaussagen.lean"
       ]
     },
     {

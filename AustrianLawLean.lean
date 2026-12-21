@@ -1189,6 +1189,7 @@ import AustrianLawLean.Fragen.Arbeitnehmerschutz
 import AustrianLawLean.Fragen.Arbeitslosenversicherung
 import AustrianLawLean.Fragen.Arbeitsvertragscheck
 import AustrianLawLean.Fragen.Arzneimittel
+import AustrianLawLean.Fragen.AssoziierteAllaussagen
 import AustrianLawLean.Fragen.Asyl
 import AustrianLawLean.Fragen.Aufenthalt
 import AustrianLawLean.Fragen.AuslBGPunkte
@@ -2581,6 +2582,7 @@ import AustrianLawLean.UGB.AnmeldungAufloesungAusscheiden
 import AustrianLawLean.UGB.AnmeldungErloeschensEinsichtsrecht
 import AustrianLawLean.UGB.AnnahmeZahlungsStattFrachtVerlust
 import AustrianLawLean.UGB.AnteilmaessigeKonsolidierungAssoziierte
+import AustrianLawLean.UGB.AnteilmaessigeKonsolidierungAssoziierteAllaussagen
 import AustrianLawLean.UGB.AnwendungsbereichBuecher
 import AustrianLawLean.UGB.AuseinandersetzungAusscheidendenGesellschafter
 import AustrianLawLean.UGB.BesatzungSegelfertigkeitHaefen
