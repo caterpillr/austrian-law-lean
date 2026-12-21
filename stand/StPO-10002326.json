@@ -7091,6 +7091,71 @@
       "dateien": [
         "AustrianLawLean/StPO/ZustellungUndVernehmungSoldaten.lean"
       ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "Art.",
+      "nummer": "20",
+      "dokumentnummer": "NOR12160234",
+      "hash": "sha256:fc19eed27106f203c5528135703a590230ef706486aecc22fe63e73022965c2a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/UebergangStrafrechtsaenderung1987.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "Art.",
+      "nummer": "10",
+      "dokumentnummer": "NOR40033870",
+      "hash": "sha256:b84cbc6bc9d8807921e7ec39e5213b4f47bcdf2394b97d53ce84986d775532e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/UebergangStrafbestimmungen2001Bis2009.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "Art.",
+      "nummer": "12",
+      "dokumentnummer": "NOR40023828",
+      "hash": "sha256:e81c556cf3c42f093f7c35fb34a81daa46a1711312624c4ec87ca8e3ef7a1ea4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/UebergangStrafbestimmungen2001Bis2009.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "Art.",
+      "nummer": "79",
+      "dokumentnummer": "NOR40114306",
+      "hash": "sha256:c301b74e11250a9b7db80c114e66889cc051b2ae609a523495c2f51d7280861d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/UebergangStrafbestimmungen2001Bis2009.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "Art.",
+      "nummer": "33",
+      "dokumentnummer": "NOR40007714",
+      "hash": "sha256:32db0638eef942cebb1b17c2ea62153982ca90707d07fdf752b8f69c619b44b4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/UebergangGerichtsgebuehren2000.lean"
+      ]
     }
   ],
   "judikatur": [
