@@ -172,6 +172,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text. Unter der geltenden Nummer: §
 * **Fristen ohne Verschiebungsregel:** Ob ein Fristende an einem freien Tag rückt, sagt die EO für § 201 Abs 1 und Abs 3 nicht: offener Rahmen (`fristEnde201`, `Saeumnis55a.fristEnde56`; `rechtzeitig201_feiertag`).
 * **Verspätete Erklärung (§ 200 Abs 1a):** § 144 Abs 2 sagt nicht, was eine Erklärung nach 14 Tagen bewirkt; `erklaert200` gibt `offen` (wie `Schaetzung140.erklaerung144`: `nichtGeregelt`, kein ‚nur‘), die nachfolgende Energie-Dienstbarkeit ist dann offen.
 * **‚halbjährig‘ und ‚vier von Hundert‘ (§ 203 Abs 1):** Kündigungsfrist von sechs Monaten (Annahme); die Leistungen im Jahr bezogen auf das Kapital der Forderung (Annahme), ‚übersteigen‘ heißt mehr als 4 % (`kuendigung203_grenze`).
+* **Teildeckung eines Bestandrechts (§ 200 Abs 1 Satz 2 mit Abs 3):** Ein eingetragenes Bestandrecht ist unteilbar; ob es bei einer Deckung über null, aber unter seinem Wert (‚nur insoweit … als sie … Deckung finden‘) zu übernehmen ist, entscheidet der Text nicht: `Teildeckung200`, beide gerechnet (`bestand200`, `gedeckt200_lesarten`). Nach Wert null fragt das Modell nicht (dann gilt das Recht nur nach `Teildeckung200.volleDeckung` als gedeckt).
 * **‚Liegenschaft‘ und § 238:** Abs 2 (Löschung im Buch) und Abs 1a (über § 144 Abs 2) rechnen beim Anteil, beim Superädifikat und beim Baurecht über `Versteigerung133.liegenschaft238`.
 
 ## Befunde
@@ -183,6 +184,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text. Unter der geltenden Nummer: §
 * **Lesart und Rechtsprechung zum Vorrang (`ohneAnrechnung200_vorAllen`):** Mit Vorrang vor allen Pfandrechten ist eine private Last nach allen Lesarten und Sichten ohne Anrechnung zu übernehmen.
 * **Säumnis aus der gesetzlichen Frist (`saeumnis201_wie_190_191`, `saeumnis201_feiertag`):** `nichtSaeumig201` rechnet die Säumnis des Erstehers aus der Frist des § 201 Abs 1; `antrag190Nach201` und `einfluss191Nach201` geben für alle Eingaben bei feststehender Säumnis dieselbe Antwort wie `Verwaltung188.antragNach190` und `Verwaltung188.einfluss191` mit der Säumnis als Tatsache, im offenen Rahmen `offen`, wo beide auseinandergehen. Verwaltung188 kann dieses Modul nicht importieren (Zuschlag182 importiert Verwaltung188); dort bleibt die Säumnis Tatsache.
 * **Erklärung wie § 144 (`erklaert200_wie_144`):** Für alle Eingaben ist eine abgegebene Erklärung genau dann wirksam (`ja`), wenn `Schaetzung140.erklaerung144` `besteht` gibt, und nie `nein`; verspätet (dort `nichtGeregelt`) ist sie `offen`.
+* **Bestandrecht bei Teildeckung, nachgezogen mit EO Paket 12 (`gedeckt200_lesarten`, `bestand200_beispiele`):** Bisher ließ `bestand200` den Ersteher ein eingetragenes Bestandrecht schon bei einer Deckung über null übernehmen; `Dienstbarkeit224.bestand227` (§ 227 Abs 2) verlangte volle Deckung. Beide nehmen jetzt die Lesart `Teildeckung200` (bisheriges Verhalten: `Teildeckung200.jedeDeckung`); für alle Eingaben und beide Lesarten passen sie zusammen (`Dienstbarkeit224.bestand200_und_227`).
 * **Zuschlag unter Vorbehalt (`beginn201_wie_183`):** Die Erlagsfrist beginnt für alle Eingaben genau dann mit der Wirksamerklärung, wenn `Zuschlag182.art183` den Zuschlag unter Vorbehalt gibt.
 
 **Annahmen:**
@@ -198,6 +200,8 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text. Unter der geltenden Nummer: §
 Nachlauf für die Säumnis (`--def nichtSaeumig201 --def antrag190Nach201 --def einfluss191Nach201`, `-j 1`): 25 Mutanten, 16 gültig, 13 getötet, 3 überlebt, 9 ungültig. Die drei Überlebenden sind gleichwertig: vertauschte Argumente von `beide5b` in `antrag190Nach201` und `einfluss191Nach201` (symmetrisch) und ‚<‘ statt ‚≤‘ beim Erlag in `nichtSaeumig201` (am selben Tag sind Erlag und Tag derselbe Tag).
 
 Nachlauf nach dem Review (verspätete Erklärung `offen`; `--def erklaert200 --def nachfolgend200`, `-j 1`): 9 Mutanten, 7 gültig, 7 getötet, 0 überlebt, 2 ungültig. Ein Zweig `ausgeschlossen → nein` in `erklaert200` überlebte zuerst gleichwertig (`erklaerung144` gibt nie `ausgeschlossen`) und ist entfernt.
+
+Nachlauf mit EO Paket 12 (Lesart `Teildeckung200`; `--def bestand200 --def gedeckt200`, `-j 1`): 15 Mutanten, 13 gültig, 12 getötet, 1 überlebt, 2 ungültig. Der Überlebende ist gleichwertig: vertauschte Argumente von `inAnrechnung200` in `gedeckt200` bei `Teildeckung200.jedeDeckung` (das Minimum ist symmetrisch).
 
 ## Nicht modelliert
 
@@ -340,13 +344,28 @@ def ohneAnrechnung200 (g : Gegenstand97) (k : Fristkalender) (a : Art200) (rang 
 def inAnrechnung200 (wert deckung : Nat) : Nat :=
   min wert deckung
 
-/-- **§ 200 Abs 3 mit § 1121 ABGB:** Wie steht der Bestandnehmer eines bücherlich eingetragenen Bestandrechts? ‚bleiben die Vorschriften des § 1121 … maßgebend‘: `ABGB.BestandAufhebung.lage1121` mit der Eintragung (immer) und der Frage, ob der Ersteher das Recht übernehmen muss: ohne Anrechnung (`ohneAnrechnung200` `besteht`) oder in Anrechnung mit einer Deckung über null Cent (`inAnrechnung200`). Muss er nicht übernehmen: Weichen nach gehöriger Aufkündigung (§ 1121 Satz 2). Ist offen, ob ohne Anrechnung zu übernehmen ist, und ist nichts gedeckt: `none` (die Stellung hängt an der offenen Frage).
+/-- Wann ein unteilbares eingetragenes Bestandrecht nach § 200 Abs 1 Satz 2 (‚nur insoweit …, als sie … Deckung finden‘) als gedeckt gilt, wenn die Deckung über null, aber unter seinem Wert liegt (Lesart, keine Voreinstellung; der Text entscheidet es nicht). -/
+inductive Teildeckung200 where
+  /-- Nur volle Deckung: Der Betrag in Anrechnung (`inAnrechnung200`) erreicht den Wert. -/
+  | volleDeckung
+  /-- Jede Deckung genügt: Der Betrag in Anrechnung liegt über null Cent (bis EO Paket 11 das einzige Verhalten von `bestand200`). -/
+  | jedeDeckung
+  deriving DecidableEq, Repr
+
+/-- **§ 200 Abs 1 Satz 2 mit Abs 3 (je Lesart):** Ist ein eingetragenes Bestandrecht (Wert und Deckung nach seinem Rang in Cent) gedeckt, so dass der Ersteher es in Anrechnung übernehmen muss? Nach `Teildeckung200.volleDeckung`, wenn `inAnrechnung200` den Wert erreicht; nach `Teildeckung200.jedeDeckung`, wenn es über null liegt.
     * @key p200/abs3 -/
-def bestand200 (ohneAnrechnung : Ausgang) (wert deckung : Nat) : Option Lage1121 :=
+def gedeckt200 (t : Teildeckung200) (wert deckung : Nat) : Bool :=
+  match t with
+  | .volleDeckung => decide (inAnrechnung200 wert deckung = wert)
+  | .jedeDeckung => decide (0 < inAnrechnung200 wert deckung)
+
+/-- **§ 200 Abs 3 mit § 1121 ABGB (je Lesart):** Wie steht der Bestandnehmer eines bücherlich eingetragenen Bestandrechts? ‚bleiben die Vorschriften des § 1121 … maßgebend‘: `ABGB.BestandAufhebung.lage1121` mit der Eintragung (immer) und der Frage, ob der Ersteher das Recht übernehmen muss: ohne Anrechnung (`ohneAnrechnung200` `besteht`) oder in Anrechnung, wenn es nach der Lesart `Teildeckung200` gedeckt ist (`gedeckt200`). Muss er nicht übernehmen: Weichen nach gehöriger Aufkündigung (§ 1121 Satz 2). Ist offen, ob ohne Anrechnung zu übernehmen ist, und ist das Recht nicht gedeckt: `none` (die Stellung hängt an der offenen Frage).
+    * @key p200/abs3 -/
+def bestand200 (t : Teildeckung200) (ohneAnrechnung : Ausgang) (wert deckung : Nat) : Option Lage1121 :=
   match ohneAnrechnung with
   | .besteht => some (lage1121 true true)
-  | .offen => if 0 < inAnrechnung200 wert deckung then some (lage1121 true true) else none
-  | _ => some (lage1121 true (decide (0 < inAnrechnung200 wert deckung)))
+  | .offen => if gedeckt200 t wert deckung then some (lage1121 true true) else none
+  | _ => some (lage1121 true (gedeckt200 t wert deckung))
 
 /-- **§ 200 Abs 2 (Löschung):** Ist das Wiederkaufsrecht zu löschen? ‚Nicht rechtzeitig ausgeübte Wiederkaufsrechte sind nach Durchführung des Versteigerungsverfahrens … zu löschen‘ (Tatsachen: ausgeübt, durchgeführt): `besteht`; die Löschung im Buch beim Anteil, beim Superädifikat und beim Baurecht über § 238 (`Versteigerung133.liegenschaft238`). Rechtzeitig ausgeübt oder vor der Durchführung sagt Abs 2 nichts.
     * @key p200/abs2 -/
@@ -661,13 +680,29 @@ theorem inAnrechnung200_grenzen (wert deckung : Nat) :
   unfold inAnrechnung200
   refine ⟨Nat.min_le_left _ _, Nat.min_le_right _ _, fun h => Nat.min_eq_left h⟩
 
-/-- **§ 200 Abs 3 mit § 1121 ABGB, Beispiele:** Ohne Anrechnung zu übernehmen: wie eine Dienstbarkeit. Nachfolgend und mit 1 Cent gedeckt: ebenso; ohne Deckung: Weichen nach Aufkündigung. Offen und ohne Deckung: `none`; offen mit Deckung: wie eine Dienstbarkeit. -/
+/-- **§ 200 Abs 3 mit § 1121 ABGB, Beispiele (beide Lesarten):** Ohne Anrechnung zu übernehmen: wie eine Dienstbarkeit. Nachfolgend und mit 1 Cent gedeckt: nach `Teildeckung200.jedeDeckung` ebenso, nach `Teildeckung200.volleDeckung` Weichen nach Aufkündigung; voll gedeckt: in beiden wie eine Dienstbarkeit; ohne Deckung: in beiden Weichen. Offen und nicht gedeckt: `none`; offen und gedeckt: wie eine Dienstbarkeit. -/
 theorem bestand200_beispiele :
-    bestand200 .besteht 100000 0 = some .wieDienstbarkeit ∧
-    bestand200 .ausgeschlossen 100000 1 = some .wieDienstbarkeit ∧
-    bestand200 .ausgeschlossen 100000 0 = some .weichtNachAufkuendigung ∧
-    bestand200 .offen 100000 0 = none ∧
-    bestand200 .offen 100000 1 = some .wieDienstbarkeit := by decide
+    bestand200 .jedeDeckung .besteht 100000 0 = some .wieDienstbarkeit ∧
+    bestand200 .volleDeckung .besteht 100000 0 = some .wieDienstbarkeit ∧
+    bestand200 .jedeDeckung .ausgeschlossen 100000 1 = some .wieDienstbarkeit ∧
+    bestand200 .volleDeckung .ausgeschlossen 100000 1 = some .weichtNachAufkuendigung ∧
+    bestand200 .volleDeckung .ausgeschlossen 100000 99999 = some .weichtNachAufkuendigung ∧
+    bestand200 .volleDeckung .nichtGeregelt 100000 100000 = some .wieDienstbarkeit ∧
+    bestand200 .jedeDeckung .ausgeschlossen 100000 0 = some .weichtNachAufkuendigung ∧
+    bestand200 .volleDeckung .ausgeschlossen 100000 0 = some .weichtNachAufkuendigung ∧
+    bestand200 .jedeDeckung .offen 100000 0 = none ∧
+    bestand200 .volleDeckung .offen 100000 1 = none ∧
+    bestand200 .jedeDeckung .offen 100000 1 = some .wieDienstbarkeit ∧
+    bestand200 .volleDeckung .offen 100000 100000 = some .wieDienstbarkeit := by decide
+
+/-- **§ 200 Abs 3 (für alle Eingaben):** Wer nach `Teildeckung200.volleDeckung` übernehmen muss, muss es auch nach `Teildeckung200.jedeDeckung`, solange das Recht einen Wert über null hat; die Lesarten weichen genau bei einer Teildeckung (0 < Deckung < Wert) ab. -/
+theorem gedeckt200_lesarten (w d : Nat) :
+    (0 < w → gedeckt200 .volleDeckung w d = true → gedeckt200 .jedeDeckung w d = true) ∧
+    (gedeckt200 .volleDeckung w d ≠ gedeckt200 .jedeDeckung w d ↔ (0 < d ∧ d < w) ∨ w = 0) := by
+  unfold gedeckt200 inAnrechnung200
+  by_cases h : w ≤ d
+  · rw [Nat.min_eq_left h]; simp; omega
+  · rw [Nat.min_eq_right (by omega)]; simp; omega
 
 /-- **§ 200 Abs 2, Beispiele:** Nicht rechtzeitig ausgeübt und das Verfahren durchgeführt: zu löschen (beim Baurecht `offen` über § 238), ohne Entschädigung aus dem Meistbot; vor der Durchführung oder rechtzeitig ausgeübt sagt Abs 2 nichts zur Löschung. -/
 theorem wiederkauf200_beispiele :
