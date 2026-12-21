@@ -1287,6 +1287,7 @@ import AustrianLawLean.Fragen.HaltenParkenAllgemein
 import AustrianLawLean.Fragen.Hausbesorger
 import AustrianLawLean.Fragen.Heeresgebuehren
 import AustrianLawLean.Fragen.Heimarbeit
+import AustrianLawLean.Fragen.Heime
 import AustrianLawLean.Fragen.Heimopfer
 import AustrianLawLean.Fragen.Heizkosten
 import AustrianLawLean.Fragen.Hinterbliebenenrenten
@@ -1838,6 +1839,9 @@ import AustrianLawLean.KtnBuG.Ausschank
 import AustrianLawLean.KtnCPG.Bewilligung
 import AustrianLawLean.KtnFischG.Fischkarte
 import AustrianLawLean.KtnFwG.Dienstpflicht
+import AustrianLawLean.KtnHG.Aenderungen
+import AustrianLawLean.KtnHG.Anwendungsbereich
+import AustrianLawLean.KtnHG.Bewilligung
 import AustrianLawLean.KtnProstG.Querschnitt
 import AustrianLawLean.KtnSHG.Anspruch
 import AustrianLawLean.KtnSHG.Lebensunterhalt
@@ -2501,6 +2505,8 @@ import AustrianLawLean.TilgG.Anschluss
 import AustrianLawLean.TilgG.Auskunft
 import AustrianLawLean.TilgG.Tilgungsfrist
 import AustrianLawLean.TirFischG.Fischkarte
+import AustrianLawLean.TirHPG.Anwendungsbereich
+import AustrianLawLean.TirHPG.Anzeige
 import AustrianLawLean.TirJagdG.Jagdkarte
 import AustrianLawLean.TirStrG.Bauabstand
 import AustrianLawLean.TirWFG.Foerderungswerber
@@ -2931,6 +2937,8 @@ import AustrianLawLean.WrTHG.Leinenpflicht
 import AustrianLawLean.WrTHG.Strafen
 import AustrianLawLean.WrWettG.Bewilligung
 import AustrianLawLean.WrWettG.Spielerschutz
+import AustrianLawLean.WrWWPG.Anwendungsbereich
+import AustrianLawLean.WrWWPG.Anzeige
 import AustrianLawLean.WTBG.Berufsberechtigung
 import AustrianLawLean.WTBG.Disziplinar
 import AustrianLawLean.WWBG.Wohnbeihilfe

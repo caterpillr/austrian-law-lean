@@ -1,0 +1,40 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000206",
+  "normen": [
+    {
+      "kurz": "KtnHG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000206",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40019528",
+      "dateien": [
+        "AustrianLawLean/KtnHG/Anwendungsbereich.lean"
+      ]
+    },
+    {
+      "kurz": "KtnHG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000206",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LKT40019531",
+      "dateien": [
+        "AustrianLawLean/KtnHG/Bewilligung.lean",
+        "AustrianLawLean/KtnHG/Anwendungsbereich.lean"
+      ]
+    },
+    {
+      "kurz": "KtnHG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000206",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LKT40017110",
+      "dateien": [
+        "AustrianLawLean/KtnHG/Aenderungen.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000318",
+  "normen": [
+    {
+      "kurz": "THPG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000318",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LTI40051083",
+      "dateien": [
+        "AustrianLawLean/TirHPG/Anwendungsbereich.lean"
+      ]
+    },
+    {
+      "kurz": "THPG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000318",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LTI40051085",
+      "dateien": [
+        "AustrianLawLean/TirHPG/Anzeige.lean"
+      ]
+    },
+    {
+      "kurz": "THPG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000318",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LTI40051090",
+      "dateien": [
+        "AustrianLawLean/TirHPG/Anzeige.lean"
+      ]
+    },
+    {
+      "kurz": "THPG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000318",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "LTI40051106",
+      "dateien": [
+        "AustrianLawLean/TirHPG/Anzeige.lean"
+      ]
+    }
+  ]
+}

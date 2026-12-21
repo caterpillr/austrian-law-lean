@@ -1,0 +1,61 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000277",
+  "normen": [
+    {
+      "kurz": "WrWWPG",
+      "land": "Wien",
+      "gesetzesnummer": "20000277",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40005154",
+      "dateien": [
+        "AustrianLawLean/WrWWPG/Anwendungsbereich.lean"
+      ]
+    },
+    {
+      "kurz": "WrWWPG",
+      "land": "Wien",
+      "gesetzesnummer": "20000277",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LWI40013964",
+      "dateien": [
+        "AustrianLawLean/WrWWPG/Anwendungsbereich.lean"
+      ]
+    },
+    {
+      "kurz": "WrWWPG",
+      "land": "Wien",
+      "gesetzesnummer": "20000277",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LWI40005175",
+      "dateien": [
+        "AustrianLawLean/WrWWPG/Anzeige.lean"
+      ]
+    },
+    {
+      "kurz": "WrWWPG",
+      "land": "Wien",
+      "gesetzesnummer": "20000277",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LWI40005176",
+      "dateien": [
+        "AustrianLawLean/WrWWPG/Anzeige.lean"
+      ]
+    },
+    {
+      "kurz": "WrWWPG",
+      "land": "Wien",
+      "gesetzesnummer": "20000277",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LWI40005184",
+      "dateien": [
+        "AustrianLawLean/WrWWPG/Anzeige.lean"
+      ]
+    }
+  ]
+}
