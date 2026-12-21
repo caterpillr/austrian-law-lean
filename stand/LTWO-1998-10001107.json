@@ -1,0 +1,54 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "10001107",
+  "indizes": [
+    "1 Landesverfassung und Landesverwaltung"
+  ],
+  "normen": [
+    {
+      "kurz": "LTWO 1998",
+      "gesetzesnummer": "10001107",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LSB40026587",
+      "dateien": [
+        "AustrianLawLean/SbgLTWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "LTWO 1998",
+      "gesetzesnummer": "10001107",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LSB40027533",
+      "dateien": [
+        "AustrianLawLean/SbgLTWO/Wahlrecht.lean",
+        "AustrianLawLean/LTWO/Ausschluss.lean"
+      ]
+    },
+    {
+      "kurz": "LTWO 1998",
+      "gesetzesnummer": "10001107",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "87",
+      "dokumentnummer": "LSB40026651",
+      "dateien": [
+        "AustrianLawLean/LTWO/Mandate.lean"
+      ]
+    },
+    {
+      "kurz": "LTWO 1998",
+      "gesetzesnummer": "10001107",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "92",
+      "dokumentnummer": "LSB40026656",
+      "dateien": [
+        "AustrianLawLean/LTWO/Mandate.lean"
+      ]
+    }
+  ]
+}

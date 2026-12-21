@@ -1,0 +1,65 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000686",
+  "indizes": [
+    "0300 Landtagswahl, Wählerevidenz"
+  ],
+  "normen": [
+    {
+      "kurz": "TLWO 2017",
+      "gesetzesnummer": "20000686",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LTI40039983",
+      "dateien": [
+        "AustrianLawLean/TirLTWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "TLWO 2017",
+      "gesetzesnummer": "20000686",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LTI40039984",
+      "dateien": [
+        "AustrianLawLean/TirLTWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "TLWO 2017",
+      "gesetzesnummer": "20000686",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LTI40055492",
+      "dateien": [
+        "AustrianLawLean/TirLTWO/Wahlrecht.lean",
+        "AustrianLawLean/LTWO/Ausschluss.lean"
+      ]
+    },
+    {
+      "kurz": "TLWO 2017",
+      "gesetzesnummer": "20000686",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "LTI40040046",
+      "dateien": [
+        "AustrianLawLean/LTWO/Mandate.lean"
+      ]
+    },
+    {
+      "kurz": "TLWO 2017",
+      "gesetzesnummer": "20000686",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "LTI40055524",
+      "dateien": [
+        "AustrianLawLean/LTWO/Mandate.lean"
+      ]
+    }
+  ]
+}
