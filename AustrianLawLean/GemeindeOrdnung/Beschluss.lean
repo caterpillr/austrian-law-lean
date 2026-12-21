@@ -18,7 +18,7 @@ Ergebnis einer Abstimmung: `angenommen`, `abgelehnt` oder `offen`. `offen` kommt
 (mehr Zustimmungen als Anwesende), die das Modell nicht entscheidet, und im Burgenland bei einem Gleichstand, dessen Bescheid-Eigenschaft
 eine offene Wertung ist. Dringlichkeit und Einvernehmen sind `Wertung`en in den Vorlauf-Funktionen der Module, nicht hier.
 
-Die Lesart „einfache Mehrheit“ ist hier „mehr als die Hälfte der anwesenden Mitglieder stimmt zu“. Das ist die Lesart,
+Die Lesart ‚einfache Mehrheit‘ ist hier ‚mehr als die Hälfte der anwesenden Mitglieder stimmt zu‘. Das ist die Lesart,
 die die Texte selbst bestätigen, wo sie den Gleichstand regeln: Stimmenthaltung oder Nein zählen gegen den Antrag, und
 bei Gleichstand gilt der Antrag als abgelehnt (etwa StmkGO § 57 Abs 5 und 6, TirGO § 45 Abs 2; KtnAGO § 39 Abs 2 regelt nur die Enthaltung, der Gleichstand folgt dort
 aus der einfachen Mehrheit, Lesart).

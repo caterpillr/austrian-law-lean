@@ -24,8 +24,8 @@ Quelle: RIS, Kärntner Allgemeine Gemeindeordnung - K-AGO, LGBl. Nr. 66/1998, Ge
 
 ## Rechtsprechung
 
-Abgefragt am 21. Dezember 2026 über die RIS-Webseite: Norm „AGO Krnt 1998 §37“ (VwGH): 0 Treffer; Suchworte „Allgemeine Gemeindeordnung beschlußfähig zwei Drittel“: drei Treffer zu Jagd- und Anliegerbeitragsrecht, nicht einschlägig; Index „Gemeindeordnung Kärnten“ mit „Gemeinderat Sitzung Einberufung“: ein Treffer (VwGH 19. 9. 2023, Wahlanfechtung, Art 141 B-VG), nicht einschlägig. Länderübergreifend (VfGH) fand sich nichts zu Einberufung oder Beschlussfähigkeit, das diese Bestimmung betrifft (Treffer: Wahlanfechtungen und Halteverbotsverordnung Innsbruck).
-Mit der RIS-Schreibweise „GdO Allg Krnt 1998 §35“ (VwGH, abgefragt am 21. Dezember 2026) finden sich zwei Rechtssätze, beide gelesen. VwGH 6. 2. 2024, Ra 2022/06/0218 (ECLI:AT:VWGH:2024:RA2022060218.L01): ein unter dem Vorsitz eines befangenen (Vize)Bürgermeisters gefasster Beschluss hat »zufolge der in § 35 Abs. 4 Krnt Allg GdO 1998 enthaltenen Anordnung keine rechtliche Wirkung« (Wortlaut des Rechtssatzes; Befangenheit nach § 40 und Vorsitzführung sind hier nicht modelliert). VwGH 8. 11. 2023, Ro 2022/03/0054 (ECLI:AT:VWGH:2023:RO2022030054.J05; §§ 35, 37, 39 genannt): zur Anwendbarkeit der K-AGO auf Beschlüsse nach dem Jagdgesetz, ohne Aussage zu Fristen oder Beschlussfähigkeit. Zu den modellierten Lesarten (Gleichstand, Zählung der Fristen) keine Entscheidung gefunden; das ist kein Beleg, dass es keine gibt.
+Abgefragt am 21. Dezember 2026 über die RIS-Webseite: Norm ‚AGO Krnt 1998 §37‘ (VwGH): 0 Treffer; Suchworte ‚Allgemeine Gemeindeordnung beschlußfähig zwei Drittel‘: drei Treffer zu Jagd- und Anliegerbeitragsrecht, nicht einschlägig; Index ‚Gemeindeordnung Kärnten‘ mit ‚Gemeinderat Sitzung Einberufung‘: ein Treffer (VwGH 19. 9. 2023, Wahlanfechtung, Art 141 B-VG), nicht einschlägig. Länderübergreifend (VfGH) fand sich nichts zu Einberufung oder Beschlussfähigkeit, das diese Bestimmung betrifft (Treffer: Wahlanfechtungen und Halteverbotsverordnung Innsbruck).
+Mit der RIS-Schreibweise ‚GdO Allg Krnt 1998 §35‘ (VwGH, abgefragt am 21. Dezember 2026) finden sich zwei Rechtssätze, beide gelesen. VwGH 6. 2. 2024, Ra 2022/06/0218 (ECLI:AT:VWGH:2024:RA2022060218.L01): ein unter dem Vorsitz eines befangenen (Vize)Bürgermeisters gefasster Beschluss hat »zufolge der in § 35 Abs. 4 Krnt Allg GdO 1998 enthaltenen Anordnung keine rechtliche Wirkung« (Wortlaut des Rechtssatzes; Befangenheit nach § 40 und Vorsitzführung sind hier nicht modelliert). VwGH 8. 11. 2023, Ro 2022/03/0054 (ECLI:AT:VWGH:2023:RO2022030054.J05; §§ 35, 37, 39 genannt): zur Anwendbarkeit der K-AGO auf Beschlüsse nach dem Jagdgesetz, ohne Aussage zu Fristen oder Beschlussfähigkeit. Zu den modellierten Lesarten (Gleichstand, Zählung der Fristen) keine Entscheidung gefunden; das ist kein Beleg, dass es keine gibt.
 
 ## Befunde
 
@@ -57,7 +57,7 @@ Mit der RIS-Schreibweise „GdO Allg Krnt 1998 §35“ (VwGH, abgefragt am 21. D
   Modell nie `ja`, sondern `offen` (ab 24 Stunden) oder `nein` (unter 24 Stunden, in jeder Zählweise).
 * Fällt der Tag, an dem die Einberufung spätestens zugestellt sein muss, auf einen Samstag, Sonntag oder Feiertag, ordnet der Text keine
   Verschiebung an. Das Modell verschiebt nicht; ob eine Verschiebung gilt, ist nicht entschieden (offene Frage, keine Rechtsprechung
-  abgefragt).
+  dazu gefunden).
 
 -/
 

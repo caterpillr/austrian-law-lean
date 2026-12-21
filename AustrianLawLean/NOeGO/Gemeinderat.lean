@@ -28,8 +28,14 @@ Die Bestimmungen (Dokumentnummern `LNO…`):
 
 ## Rechtsprechung
 
-Abgefragt am 21. Dezember 2026 über die RIS-Webseite: Index „Gemeindeordnung Niederösterreich“ (VwGH) mit „Gemeinderat Sitzung“: 0 Treffer; mit „Gemeinderatssitzung“: drei Treffer. VwGH 17. 12. 1996, 94/01/0797, VwGH 30. 5. 2000, 96/05/0188 und VwGH 3. 7. 2002, 2002/08/0063 betreffen Pflichtverletzung, Vorsitz und Referat bzw. Erwerbstätigkeit, keine der in §§ 45, 48, 51 modellierten Fragen (Einberufungsfrist, Beschlussfähigkeit, Mehrheit). Länderübergreifend (VfGH) fand sich nichts zu Einberufung oder Beschlussfähigkeit, das diese Bestimmung betrifft (Treffer: Wahlanfechtungen und Halteverbotsverordnung Innsbruck).
-Keine Entscheidung zur Verschiebung der Fünf-Tage-Frist oder zur Heilung (§ 45 Abs 3) gefunden.
+Abgefragt am 21. Dezember 2026 über die RIS-Webseite: Index ‚Gemeindeordnung Niederösterreich‘ (VwGH) mit ‚Gemeinderat Sitzung‘: 0 Treffer; mit ‚Gemeinderatssitzung‘: drei Treffer. VwGH 17. 12. 1996, 94/01/0797, VwGH 30. 5. 2000, 96/05/0188 und VwGH 3. 7. 2002, 2002/08/0063 betreffen Pflichtverletzung, Vorsitz und Referat bzw. Erwerbstätigkeit, keine der in §§ 45, 48, 51 modellierten Fragen (Einberufungsfrist, Beschlussfähigkeit, Mehrheit). Länderübergreifend (VfGH) fand sich nichts zu Einberufung oder Beschlussfähigkeit, das diese Bestimmung betrifft (Treffer: Wahlanfechtungen und Halteverbotsverordnung Innsbruck).
+Norm-Abfragen in der RIS-Schreibweise ‚GdO NÖ 1973‘ (VwGH, 21. Dezember 2026): ‚§45‘ zwei Treffer, VwGH 3. 7. 2002, 2002/08/0020 und 2002/08/0063
+(Arbeitslosenversicherung eines geschäftsführenden Gemeinderates, § 45 Abs 2 nur unter den Normen), nicht einschlägig; ‚§48‘ 0 Treffer; ‚§51‘ zwei
+Treffer, VwGH 31. 1. 1995, 94/05/0226 (ECLI:AT:VWGH:1995:1994050226.X01) und VwGH 24. 3. 1998, 98/05/0001 (ECLI:AT:VWGH:1998:1998050001.X02, verweist
+auf den ersten): die Mitwirkung eines befangenen Gemeindeorgans ist ein wesentlicher Verfahrensmangel, »wenn der Gemeinderat bei Abwesenheit des
+befangenen Organs nicht beschlußfähig wäre und wenn ohne dessen Stimme die für die Beschlußfassung nach der Gemeindeordnung erforderliche
+Stimmenmehrheit nicht zustandegekommen wäre« (94/05/0226). Befangenheit (§ 50) ist hier nicht modelliert; der Rechtssatz ändert `beschlussfaehig`
+und `beschluss` nicht. Keine Entscheidung zur Verschiebung der Fünf-Tage-Frist oder zur Heilung (§ 45 Abs 3) gefunden.
 
 ## Befunde
 

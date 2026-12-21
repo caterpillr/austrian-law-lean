@@ -28,8 +28,13 @@ Die Bestimmungen (Dokumentnummern `LSB…`):
 
 ## Rechtsprechung
 
-Abgefragt am 21. Dezember 2026 über die RIS-Webseite: Index „Gemeindeordnung Salzburg“ (VwGH) mit „Gemeinderatssitzung“: 0 Treffer; mit „Gemeindevertretung Sitzung“: ein Treffer, VwGH 16. 6. 2003, 2000/02/0206 (Arbeitslosenversicherung, Vizebürgermeister), nicht einschlägig. Länderübergreifend (VfGH) fand sich nichts zu Einberufung oder Beschlussfähigkeit, das diese Bestimmung betrifft (Treffer: Wahlanfechtungen und Halteverbotsverordnung Innsbruck).
-Keine Entscheidung zu §§ 30, 31, 35 Sbg. GdO 2019 gefunden; Normabfragen für „GdO Slbg 2019“ und die Vorgängerin 1994 sind nicht gelaufen.
+Abgefragt am 21. Dezember 2026 über die RIS-Webseite: Index ‚Gemeindeordnung Salzburg‘ (VwGH) mit ‚Gemeinderatssitzung‘: 0 Treffer; mit ‚Gemeindevertretung Sitzung‘: ein Treffer, VwGH 16. 6. 2003, 2000/02/0206 (Arbeitslosenversicherung, Vizebürgermeister), nicht einschlägig. Länderübergreifend (VfGH) fand sich nichts zu Einberufung oder Beschlussfähigkeit, das diese Bestimmung betrifft (Treffer: Wahlanfechtungen und Halteverbotsverordnung Innsbruck).
+Norm-Abfragen in der RIS-Schreibweise ‚GdO Slbg 2019‘ (VwGH, 21. Dezember 2026): ‚§30‘, ‚§31‘ und ‚§35‘ je 0 Treffer (zum ganzen Gesetz ein
+Treffer zu § 44, nicht einschlägig). Zur Vorgängerin ‚GdO Slbg 1994‘: ‚§26‘ ein Treffer, VwGH 17. 11. 2009, 2009/06/0145
+(ECLI:AT:VWGH:2009:2009060145.X01) zur Einberufung von Ersatzmitgliedern bei Befangenheit; er nennt als Schwelle »eine Anwesenheit von zwei Drittel
+der Mitglieder (§ 26 Abs. 1 Slbg GdO 1994)«. Das ist die Schwelle der alten Fassung; nach § 31 Abs 1 der geltenden Fassung genügt außer in den
+Sonderfällen des Abs 2 die Hälfte, der Rechtssatz trägt daher für die geltende Fassung nichts. ‚§27‘ (Befangenheit nach der alten Gliederung):
+sechs Treffer, nicht modelliert. Keine Entscheidung zu §§ 30, 31, 35 Sbg. GdO 2019 gefunden.
 
 ## Befunde
 
@@ -62,7 +67,7 @@ Keine Entscheidung zu §§ 30, 31, 35 Sbg. GdO 2019 gefunden; Normabfragen für 
   das Ergebnis `nein` (`vorlauf_drei_tage_grenze`), dazwischen `offen`.
 * Fällt der Tag, an dem die Einberufung spätestens übermittelt sein muss, auf einen Samstag, Sonntag oder Feiertag, ordnet der Text keine
   Verschiebung an. Das Modell verschiebt nicht; ob eine Verschiebung gilt, ist nicht entschieden (offene Frage, keine Rechtsprechung
-  abgefragt).
+  dazu gefunden).
 
 -/
 

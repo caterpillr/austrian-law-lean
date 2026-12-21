@@ -24,8 +24,17 @@ Die Bestimmungen (Dokumentnummern `LOO…`):
 
 ## Rechtsprechung
 
-Abgefragt am 21. Dezember 2026 über die RIS-Webseite: Index „Gemeindeordnung Oberösterreich“ (VwGH) mit „Gemeinderatssitzung“: ein Treffer, VwGH 15. 7. 2003, 2002/05/0460 (Bescheidentwurf als Grundlage der Beratung); er betrifft weder Einladungsfrist noch Beschlussfähigkeit noch Mehrheit. Länderübergreifend (VfGH) fand sich nichts zu Einberufung oder Beschlussfähigkeit, das diese Bestimmung betrifft (Treffer: Wahlanfechtungen und Halteverbotsverordnung Innsbruck).
-Keine Entscheidung zu §§ 45, 50, 51 Oö. GO gefunden; die Norm-Abfrage ist nicht gelaufen.
+Abgefragt am 21. Dezember 2026 über die RIS-Webseite: Index ‚Gemeindeordnung Oberösterreich‘ (VwGH) mit ‚Gemeinderatssitzung‘: ein Treffer, VwGH 15. 7. 2003, 2002/05/0460 (Bescheidentwurf als Grundlage der Beratung); er betrifft weder Einladungsfrist noch Beschlussfähigkeit noch Mehrheit. Länderübergreifend (VfGH) fand sich nichts zu Einberufung oder Beschlussfähigkeit, das diese Bestimmung betrifft (Treffer: Wahlanfechtungen und Halteverbotsverordnung Innsbruck).
+Norm-Abfragen in der RIS-Schreibweise ‚GdO OÖ 1990‘ (VwGH, 21. Dezember 2026): ‚§45‘ 0 Treffer. ‚§50‘ ein Treffer, VwGH 14. 12. 2004,
+2004/05/0016 (ECLI:AT:VWGH:2004:2004050016.X03, Befangenheit des Bürgermeisters): ein wesentlicher Verfahrensmangel nur, wenn der Gemeinderat ohne
+das befangene Organ nicht beschlussfähig gewesen wäre »oder wenn ohne dessen Stimme die für die Beschlußfassung erforderliche Stimmenmehrheit nicht
+zustande gekommen wäre«; Befangenheit ist hier nicht modelliert. ‚§51‘ drei Treffer, darunter VwGH 13. 12. 2016, Ra 2016/05/0076
+(ECLI:AT:VWGH:2016:RA2016050076.L04): »Nach dem klaren Wortlaut des § 51 Abs. 1 OÖ GdO 1990 ist ein an den Gemeinderat zur Beschlussfassung
+gestellter Antrag dann abgelehnt, wenn bei der Abstimmung über diesen im Gemeinderat die erforderliche Mehrheit der in beschlussfähiger Anzahl
+anwesenden Stimmberechtigten nicht zustande kommt.« Das bestätigt den Wortlaut, den `beschluss` abbildet (Quelle, kein eigener
+Rechtsprechungssatz). Derselbe Rechtssatz sagt, dass mit der Ablehnung nicht das Gegenteil beschlossen ist und eine neuerliche Beschlussfassung
+zulässig bleibt; das ist hier nicht modelliert. VwGH 29. 6. 2016, Ra 2016/05/0052 (geheime Abstimmung, § 51 Abs 3) und 2002/05/0460 (oben)
+betreffen nicht modellierte Fragen. Zur Einladungsfrist (§ 45 Abs 3) keine Entscheidung gefunden.
 
 ## Befunde
 
@@ -55,7 +64,7 @@ Keine Entscheidung zu §§ 45, 50, 51 Oö. GO gefunden; die Norm-Abfrage ist nic
   Dringlichkeit nie `ja`, sondern `offen` (ab 24 Stunden) oder `nein` (unter 24 Stunden, in jeder Zählweise).
 * Fällt der Tag, an dem die Verständigung spätestens zugehen muss, auf einen Samstag, Sonntag oder Feiertag, ordnet der Text keine
   Verschiebung an. Das Modell verschiebt nicht; ob eine Verschiebung gilt, ist nicht entschieden (offene Frage, keine Rechtsprechung
-  abgefragt).
+  dazu gefunden).
 
 -/
 
