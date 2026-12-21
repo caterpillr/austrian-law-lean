@@ -837,6 +837,7 @@ import AustrianLawLean.EStG.BetrieblicheMeldung
 import AustrianLawLean.EStG.Dienstverhaeltnis
 import AustrianLawLean.EStG.EinkuenfteUndVermietung
 import AustrianLawLean.EStG.Einkunftsarten
+import AustrianLawLean.EStG.ErstattungGesamt
 import AustrianLawLean.EStG.Fahrzeugabgrenzung
 import AustrianLawLean.EStG.Forschungspraemie
 import AustrianLawLean.EStG.Freibetragsbescheid
@@ -1235,6 +1236,7 @@ import AustrianLawLean.Fragen.Energieausweis
 import AustrianLawLean.Fragen.Energiegemeinschaften
 import AustrianLawLean.Fragen.ErbeUndStiften
 import AustrianLawLean.Fragen.Erdgasabgabe
+import AustrianLawLean.Fragen.ErstattungGesamt
 import AustrianLawLean.Fragen.Erwachsenenschutz
 import AustrianLawLean.Fragen.Europawahl
 import AustrianLawLean.Fragen.Fachhochschule
