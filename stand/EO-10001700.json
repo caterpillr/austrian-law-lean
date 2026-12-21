@@ -347,7 +347,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/EO/Bewilligung7.lean"
+        "AustrianLawLean/EO/Bewilligung7.lean",
+        "AustrianLawLean/EO/Verkauf264.lean",
+        "AustrianLawLean/EO/Verwertung269.lean"
       ]
     },
     {
@@ -438,7 +440,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/EO/Bewilligung7.lean"
+        "AustrianLawLean/EO/Bewilligung7.lean",
+        "AustrianLawLean/EO/Verkauf264.lean"
       ]
     },
     {
@@ -594,6 +597,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
+        "AustrianLawLean/EO/Verkauf264.lean",
         "AustrianLawLean/EO/Vollzugsort25b.lean"
       ]
     },
@@ -868,7 +872,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/EO/Einstellung39.lean"
+        "AustrianLawLean/EO/Einstellung39.lean",
+        "AustrianLawLean/EO/Verkauf264.lean"
       ]
     },
     {
@@ -1106,7 +1111,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/EO/Saeumnis55a.lean"
+        "AustrianLawLean/EO/Durchfuehrung276.lean",
+        "AustrianLawLean/EO/Saeumnis55a.lean",
+        "AustrianLawLean/EO/Verkaufsverwahrung274f.lean",
+        "AustrianLawLean/EO/Verwertung269.lean"
       ]
     },
     {
@@ -1382,7 +1390,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/EO/Rekurs65.lean"
+        "AustrianLawLean/EO/Rekurs65.lean",
+        "AustrianLawLean/EO/Verkaufsverwahrung274f.lean",
+        "AustrianLawLean/EO/Versteigerungsort274.lean"
       ]
     },
     {
@@ -1424,7 +1434,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/EO/Ediktsdatei71.lean"
+        "AustrianLawLean/EO/Ediktsdatei71.lean",
+        "AustrianLawLean/EO/Verwertung269.lean"
       ]
     },
     {
@@ -2707,7 +2718,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/EO/Schaetzung140.lean"
+        "AustrianLawLean/EO/Schaetzung140.lean",
+        "AustrianLawLean/EO/Verkaufsverwahrung274f.lean"
       ]
     },
     {
@@ -2889,6 +2901,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
+        "AustrianLawLean/EO/Verkauf264.lean",
         "AustrianLawLean/EO/Versteigerung133.lean"
       ]
     },
@@ -3173,7 +3186,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/EO/Edikt167.lean"
+        "AustrianLawLean/EO/Edikt167.lean",
+        "AustrianLawLean/EO/Verwertung269.lean"
       ]
     },
     {
@@ -3225,6 +3239,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
+        "AustrianLawLean/EO/Durchfuehrung276.lean",
         "AustrianLawLean/EO/Termin177.lean"
       ]
     },
@@ -4191,7 +4206,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/EO/Fahrnis249.lean"
+        "AustrianLawLean/EO/Fahrnis249.lean",
+        "AustrianLawLean/EO/Verkauf264.lean"
       ]
     },
     {
@@ -4204,7 +4220,12 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/EO/Fahrnis249.lean"
+        "AustrianLawLean/EO/Durchfuehrung276.lean",
+        "AustrianLawLean/EO/Fahrnis249.lean",
+        "AustrianLawLean/EO/Verkauf264.lean",
+        "AustrianLawLean/EO/Verkaufsverwahrung274f.lean",
+        "AustrianLawLean/EO/Versteigerungsort274.lean",
+        "AustrianLawLean/EO/Verwertung269.lean"
       ]
     },
     {
@@ -4217,7 +4238,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/EO/Unpfaendbar250.lean"
+        "AustrianLawLean/EO/Unpfaendbar250.lean",
+        "AustrianLawLean/EO/Versteigerungsort274.lean"
       ],
       "historisch": [
         "NOR12021173",
@@ -4302,6 +4324,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
+        "AustrianLawLean/EO/Verkauf264.lean",
         "AustrianLawLean/EO/Vollzug252a.lean"
       ]
     },
@@ -4347,7 +4370,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/EO/Pfaendung253.lean"
+        "AustrianLawLean/EO/Pfaendung253.lean",
+        "AustrianLawLean/EO/Verwertung269.lean"
       ],
       "historisch": [
         "NOR12021176",
@@ -4477,6 +4501,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
+        "AustrianLawLean/EO/Verkaufsverwahrung274f.lean",
+        "AustrianLawLean/EO/Versteigerungsort274.lean",
         "AustrianLawLean/EO/Verwahrung258.lean"
       ],
       "historisch": [
@@ -4514,6 +4540,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
+        "AustrianLawLean/EO/Verkauf264.lean",
         "AustrianLawLean/EO/Verwahrung258.lean"
       ],
       "historisch": [
@@ -4564,7 +4591,495 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/EO/Verwahrung258.lean"
+        "AustrianLawLean/EO/Durchfuehrung276.lean",
+        "AustrianLawLean/EO/Verkaufsverwahrung274f.lean",
+        "AustrianLawLean/EO/Versteigerungsort274.lean",
+        "AustrianLawLean/EO/Verwahrung258.lean",
+        "AustrianLawLean/EO/Verwertung269.lean"
+      ],
+      "historisch": [
+        "NOR12021199",
+        "NOR12038152",
+        "NOR40096468",
+        "NOR40187904"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "264",
+      "dokumentnummer": "NOR40233767",
+      "hash": "sha256:97d067ace8fd7ac6601203315ae1ec1dd57b5ba6689659c243c5717ba3c54bfd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Verkauf264.lean"
+      ],
+      "historisch": [
+        "NOR12021188",
+        "NOR12038140"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "264a",
+      "dokumentnummer": "NOR40233768",
+      "hash": "sha256:e4de538ed5d4566bf2bb1bc0eeccf643d1195a2f5a11e7d538e6d54415a5f4d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Verkauf264.lean"
+      ],
+      "historisch": [
+        "NOR12021189",
+        "NOR12038141"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "265",
+      "dokumentnummer": "NOR40237119",
+      "hash": "sha256:e43f16ada1d753451f66c2c8483086fe74556b21f3394d14248a4eca620c479d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Verkauf264.lean"
+      ],
+      "historisch": [
+        "NOR12021190",
+        "NOR12038143"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "266",
+      "dokumentnummer": "NOR40237120",
+      "hash": "sha256:a29e64ac70a60b977e2f2930f47ca702cdeb21c8336662f14ca307f982a4c648",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Verkauf264.lean",
+        "AustrianLawLean/EO/Verwertung269.lean"
+      ],
+      "historisch": [
+        "NOR12021191",
+        "NOR12038144"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "267",
+      "dokumentnummer": "NOR40234129",
+      "hash": "sha256:f76ea5758e7265f75208088dc1c639eb09526534334a4fd50a38209fe88ea2de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Verkauf264.lean"
+      ],
+      "historisch": [
+        "NOR12021192",
+        "NOR12038145"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "268",
+      "dokumentnummer": "NOR40233769",
+      "hash": "sha256:a83167edd941f127e7b210214a362df92d150b0bc275396c1d9112695c7443f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Verkauf264.lean",
+        "AustrianLawLean/EO/Verkaufsverwahrung274f.lean",
+        "AustrianLawLean/EO/Verwertung269.lean"
+      ],
+      "historisch": [
+        "NOR12021193",
+        "NOR12038146"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "269",
+      "dokumentnummer": "NOR40233770",
+      "hash": "sha256:780e60ec611f58fd028c3f08e5ffcc514b27d124a4e7c7e848ff7f8cfe478ebd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Verwertung269.lean"
+      ],
+      "historisch": [
+        "NOR12021194",
+        "NOR12038147"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "270",
+      "dokumentnummer": "NOR40233771",
+      "hash": "sha256:77b07a93a152e1be99d4d1474f1f24d2544c9eb575bc3958173b66688573cc61",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Verkauf264.lean",
+        "AustrianLawLean/EO/Verkaufsverwahrung274f.lean",
+        "AustrianLawLean/EO/Verwertung269.lean"
+      ],
+      "historisch": [
+        "NOR12021195",
+        "NOR12038148"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "271",
+      "dokumentnummer": "NOR40233772",
+      "hash": "sha256:a5a4b85011079b5d4f749599da31ef3ad12f015f0b65193a00a807129a85616d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Durchfuehrung276.lean",
+        "AustrianLawLean/EO/Verwertung269.lean"
+      ],
+      "historisch": [
+        "NOR12021196",
+        "NOR12038149",
+        "NOR40009609"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "272",
+      "dokumentnummer": "NOR40096465",
+      "hash": "sha256:5f0f88d32ea1875b31857ad12328f07d6ce658ae042caaa34e945e74541f272a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Verwertung269.lean"
+      ],
+      "historisch": [
+        "NOR12021197",
+        "NOR12038150"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "272a",
+      "dokumentnummer": "NOR40096466",
+      "hash": "sha256:211c0b6ae8380cbced3aae7d92fa0a0a924868ab6b80d4be5c0163be3011c5c6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Verwertung269.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "273",
+      "dokumentnummer": "NOR40234132",
+      "hash": "sha256:55f5f81e19aaa4aa3bddc62232cf1c73d17a0b3aee1a648cf98c18814353e99e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Verkauf264.lean",
+        "AustrianLawLean/EO/Verwertung269.lean"
+      ],
+      "historisch": [
+        "NOR12021198",
+        "NOR12038151",
+        "NOR40096467"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "274a",
+      "dokumentnummer": "NOR40096469",
+      "hash": "sha256:d40924f50f95f1564c56d6af48ead739e60b66a6121389907c13ad3a74217495",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Versteigerungsort274.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "274b",
+      "dokumentnummer": "NOR40237121",
+      "hash": "sha256:a6e449272634c50e354ae40e3efcbcd50d5fa0c31ad773b6a7557383881592d4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Versteigerungsort274.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "274c",
+      "dokumentnummer": "NOR40096470",
+      "hash": "sha256:27eb418c9cb78d5c9de24fbe6d447f0b3d6b7c8999b7c409e84d6e63d98bb7a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Versteigerungsort274.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "274d",
+      "dokumentnummer": "NOR40234136",
+      "hash": "sha256:d6cf09cd78cfbb19e409a221b35923c6d5133bfadf6c9c99eb5a7a13eecff5f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Versteigerungsort274.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "274e",
+      "dokumentnummer": "NOR12038157",
+      "hash": "sha256:10a3ea45e95ed85405eba4e073e9faa3158d4a2ef7d87ab8685cb7defe775440",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Verkaufsverwahrung274f.lean",
+        "AustrianLawLean/EO/Versteigerungsort274.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "274f",
+      "dokumentnummer": "NOR12038158",
+      "hash": "sha256:170adc06ae36633eb7e59bc9bdd0794bc0c2aa93cfeceb9e99b45f926e96b5c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Verkaufsverwahrung274f.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "274g",
+      "dokumentnummer": "NOR40233810",
+      "hash": "sha256:7f1a6a90c241e770a61ab714412d99e50d618215b1cd72fa313b0f1cf4b145ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Verkaufsverwahrung274f.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "275",
+      "dokumentnummer": "NOR40237122",
+      "hash": "sha256:790c76cfa4bda4f2665b1fcc0037154b1fb9fe97b2301a80dd27755ae5789d49",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Verkaufsverwahrung274f.lean"
+      ],
+      "historisch": [
+        "NOR12021200",
+        "NOR12038159",
+        "NOR40096472",
+        "NOR40202618",
+        "NOR40233774"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "275a",
+      "dokumentnummer": "NOR12038160",
+      "hash": "sha256:d806e7261f9c588d946e8aab65f174468d868dc6779a402ec26be7940bcf51b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Verkaufsverwahrung274f.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "276",
+      "dokumentnummer": "NOR40233775",
+      "hash": "sha256:797c1d5b28ba9c53c3664eeaa74cfe192670733014d148a403e793cf712319bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Durchfuehrung276.lean"
+      ],
+      "historisch": [
+        "NOR12021201",
+        "NOR12038161",
+        "NOR40096473"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "277",
+      "dokumentnummer": "NOR40233777",
+      "hash": "sha256:2e2c7fc3508da8b9aa52db6ea223639d5c25cc4d1f459369e7bc2bb441fff639",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Durchfuehrung276.lean"
+      ],
+      "historisch": [
+        "NOR12021202",
+        "NOR12038162"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "277a",
+      "dokumentnummer": "NOR40233778",
+      "hash": "sha256:c4345cd741561a87345d8ae5dfdaf3d5fc3b3f90d7a063abb676c4d3d0446ddc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Durchfuehrung276.lean",
+        "AustrianLawLean/EO/Verwertung269.lean"
+      ],
+      "historisch": [
+        "NOR40096474",
+        "NOR40187905"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "317",
+      "dokumentnummer": "NOR40233837",
+      "hash": "sha256:12081213c0b70d2caaffeeae6225336cf94ea613deabe50bfac95bddd9c72a32",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Verkauf264.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "318",
+      "dokumentnummer": "NOR40233838",
+      "hash": "sha256:75bf875c5e3db6671f98e63abd262cef087de893540e516a23c5d119c153c195",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Verkauf264.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "319",
+      "dokumentnummer": "NOR40233839",
+      "hash": "sha256:95cbaaeaa547c7766fbd8cd5a6dd6acd72094bdba52b5b3b14fe88f3fb3e5613",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Verkauf264.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "321",
+      "dokumentnummer": "NOR40233841",
+      "hash": "sha256:b6eb74c09eefb41ab675f6610a5daf4f5542110129fe83c0d81b0f3bf0a71787",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Verkauf264.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "280",
+      "dokumentnummer": "NOR40233782",
+      "hash": "sha256:45c3fb06261d7848871c335e4c6b02bbea34d404468b0440661cc010c9bbeaed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Verkaufsverwahrung274f.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "286a",
+      "dokumentnummer": "NOR40237127",
+      "hash": "sha256:5ef614b5e829ccfd2a4cd4c476cd9940297e0f3126ac1aae4b04f460037caaeb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Verkaufsverwahrung274f.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "279",
+      "dokumentnummer": "NOR40237123",
+      "hash": "sha256:b66f7d1988cdfac4d67c935bab636ad9762a9089ff497e23cee62ef038d18f20",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Durchfuehrung276.lean"
       ]
     }
   ],
