@@ -172,6 +172,7 @@
       "hash_stand": "2026-12-14",
       "dateien": [
         "AustrianLawLean/Befunde/Register.lean",
+        "AustrianLawLean/EO/Bergwerk241.lean",
         "AustrianLawLean/ZustG/Empfaenger.lean",
         "AustrianLawLean/ZustG/Ersatzzustellung.lean"
       ]
