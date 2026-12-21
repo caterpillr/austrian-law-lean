@@ -46,7 +46,7 @@ Gelesen und nicht übernommen:
 
 **Rechtsprechung:** OGH RS0134321 (`ECLI:AT:OGH0002:2023:RS0134321`): »Die Möglichkeit einer Übertragung von (anderen) Vermögenswerten (als in behördlicher Verwahrung befindlichen körperlichen Gegenständen) an Opfer oder Privatbeteiligte schon im Ermittlungsverfahren oder vor einer die Anklage erledigenden Gerichtsentscheidung ist weder aus § 114 Abs 2 StPO noch aus § 69 Abs 3 oder § 367 Abs 2 StPO abzuleiten.«
 
-**Modell:** Der Wortlaut nennt Gegenstand und Vermögenswert; der Rechtssatz verneint die Befugnis für andere Vermögenswerte als in behördlicher Verwahrung befindliche körperliche Gegenstände vor einer die Anklage erledigenden Entscheidung. Das Modell folgt dem Rechtssatz (Eingabe koerperlicherGegenstandInVerwahrung): Für andere Vermögenswerte ist die Befugnis vor der Entscheidung ausgeschlossen.
+**Modell:** Der Wortlaut nennt Gegenstand und Vermögenswert; der Rechtssatz verneint die Befugnis für andere Vermögenswerte als in behördlicher Verwahrung befindliche körperliche Gegenstände vor einer die Anklage erledigenden Entscheidung. Das Modell folgt dem Rechtssatz (Eingaben, ob es sich um einen körperlichen Gegenstand in Verwahrung handelt und ob noch keine die Anklage erledigende Entscheidung ergangen ist): Für andere Vermögenswerte ist die Befugnis nur vor dieser Entscheidung ausgeschlossen; danach sagt der Rechtssatz nichts.
 
 ### § 367 Abs 2 Z 2: Fürsorgepflicht nur bei deliktsspezifischem Schädigungsbezug
 **Art:** Einschränkung
@@ -64,15 +64,15 @@ Gelesen und nicht übernommen:
 
 ## Befunde
 
-* **Rückstellung (`rueckstellung_367_beispiele`):** Nach Rechtskraft ist an das Opfer zurückzustellen; vor Rechtskraft besteht die Befugnis, außer bei Beweismittel oder Umständen nach § 368; für andere Vermögenswerte als körperliche Gegenstände besteht sie nicht; die Entscheidung trifft die Staatsanwaltschaft im Ermittlungsverfahren, das erkennende Gericht in der Hauptverhandlung, sonst der Vorsitzende.
+* **Rückstellung (`rueckstellung_367_beispiele`):** Nach Rechtskraft ist an das Opfer zurückzustellen; vor Rechtskraft besteht die Befugnis, außer bei Beweismittel oder Umständen nach § 368; für andere Vermögenswerte als körperliche Gegenstände besteht sie vor einer die Anklage erledigenden Entscheidung nicht; die Entscheidung trifft die Staatsanwaltschaft im Ermittlungsverfahren, das erkennende Gericht in der Hauptverhandlung, sonst der Vorsitzende.
 * **Hinterlegung und Verweisung (`bedenklichkeit_beispiele`):** Jeder der drei Anlässe löst die Pflichten des § 368 aus; die Hinterlegung beim Bezirksgericht am Sitz des Gerichts.
-* **Nach Freispruch (`freispruch_beispiele`):** Der Freigesprochene mit schlüssigem Anspruch erhält die Sache, bei Bedenklichkeitsverfahren nicht; sonst Verweisung und Hinterlegung bei konkurrierenden oder bestrittenen Ansprüchen, Ausfolgung an den einen überzeugenden Privatbeteiligten.
+* **Nach Freispruch (`freispruch_beispiele`):** Der Freigesprochene mit schlüssigem Anspruch erhält die Sache, bei Bedenklichkeitsverfahren nicht; sonst Verweisung und Hinterlegung bei konkurrierenden oder bestrittenen Ansprüchen, Ausfolgung an den einen überzeugenden Privatbeteiligten; ist eine entscheidende Wertung offen, ist das Ergebnis ‚offen‘.
 
 **Annahmen:** Alle Wertungen und Tatsachen sind Eingaben (Voreinstellung nur ‚offen‘).
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026, zweiter Lauf nach einem neuen Beispiel): 31 Mutanten, 31 gültig, 29 getötet, 2 überlebt, 0 ungültig. Die 2 Überlebenden sind gleichwertig: In `befugnisVorEntscheidung` sind die Argumente von `Nichtigkeitsgruende.sperrenVerbinden`, in `pflichtenNachBedenklichkeit` die von `Nichtigkeitsgruende.anlaesseVerbinden` vertauscht (beide symmetrisch, für alle Belegungen geprüft). Im ersten Lauf überlebte zusätzlich ‚0 ≤‘ statt ‚1 ≤‘ in `behandlungNachFreispruch` (kein Privatbeteiligter, Anspruch bestritten); es ist durch das Beispiel mit der Zahl 0 und bestrittenem Anspruch getötet. Sätze ohne brechenden Mutanten: `beweismittel_sperrt_rueckstellung` (∀-Satz; die Sperre durch die Wertung des Beweismittels hat keinen Mutanten, der Überlebende ist gleichwertig) und `bedenklichkeit_beispiele` (bindet `pflichtenNachBedenklichkeit`, deren einziger gültiger Mutant gleichwertig ist, und `hinterlegungsstelle`, die keinen gültigen Mutanten hat). Definitionen ohne Killer: `pflichtenNachBedenklichkeit` (der einzige gültige Mutant ist gleichwertig). Definitionen ohne gültigen Mutanten: `entscheidendeStelle`, `hinterlegungDurch`, `hinterlegungsstelle`.
+Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026, Lauf nach dem Review): 33 Mutanten, 30 gültig, 27 getötet, 3 überlebt, 3 ungültig. Die 3 Überlebenden sind gleichwertig: In `befugnisVorEntscheidung` sind die Argumente von `Nichtigkeitsgruende.sperrenVerbinden`, in `pflichtenNachBedenklichkeit` die von `Nichtigkeitsgruende.anlaesseVerbinden` und in `behandlungNachFreispruch` Operanden von `Wertung.und` vertauscht (alle symmetrisch, für alle Belegungen geprüft). Sätze ohne brechenden Mutanten: `beweismittel_sperrt_rueckstellung` (∀-Satz; die Sperre durch die Wertung des Beweismittels hat keinen Mutanten, der Überlebende ist gleichwertig) und `bedenklichkeit_beispiele` (bindet `pflichtenNachBedenklichkeit`, deren einziger gültiger Mutant gleichwertig ist, und `RueckstellungOpfer.hinterlegungsstelle`, die keinen gültigen Mutanten hat). Definitionen ohne Killer: `pflichtenNachBedenklichkeit` (der einzige gültige Mutant ist gleichwertig). Definitionen ohne gültigen Mutanten: `RueckstellungOpfer.entscheidendeStelle`, `hinterlegungDurch`, `RueckstellungOpfer.hinterlegungsstelle`.
 
 ## Nicht modelliert
 
@@ -101,13 +101,13 @@ def rueckstellungNachRechtskraft (gegenstandDesOpfersSichergestelltOderBeschlagn
 
 /-- § 367 Abs 2 Satz 1, Z 1 und Z 2 (mit RS0134321, RS0101201): Vor Rechtskraft des Urteils kann ein sichergestellter oder beschlagnahmter Gegenstand oder Vermögenswert an das Opfer von Amts wegen oder auf Antrag, soweit möglich nach Anhörung, zurückgestellt werden, es sei denn, der Gegenstand ist im weiteren Verfahren als
     Beweismittel erforderlich (Z 1), oder es liegen sonstige Umstände (§ 368) vor, die der Ausfolgung entgegenstehen (Z 2). Sperren schlagen die Befugnis: Ist der Gegenstand als Beweismittel erforderlich (Wertung `ja`) oder liegen Umstände nach § 368 vor (Wertung `ja`; nach RS0101201 nur bei deliktsspezifischem Schädigungsbezug), ist die Rückstellung `ausgeschlossen`. Nach RS0134321 ist die Rückstellung anderer
-    Vermögenswerte als in behördlicher Verwahrung befindlicher körperlicher Gegenstände vor einer die Anklage erledigenden Entscheidung `ausgeschlossen`. Sonst `besteht` die Befugnis für einen sichergestellten oder beschlagnahmten Gegenstand; `offen` bleibt `offen`.
+    Vermögenswerte als in behördlicher Verwahrung befindlicher körperlicher Gegenstände im Ermittlungsverfahren oder vor einer die Anklage erledigenden Gerichtsentscheidung `ausgeschlossen` (nur dann: ist eine solche Entscheidung ergangen, sagt der Rechtssatz nichts, `nichtGeregelt`). Sonst `besteht` die Befugnis für einen sichergestellten oder beschlagnahmten Gegenstand oder Vermögenswert; `offen` bleibt `offen`.
     * @key p367/abs2/satz1
     * @key p367/abs2/z1
     * @key p367/abs2/z2 -/
-def befugnisVorEntscheidung (sichergestelltOderBeschlagnahmt koerperlicherGegenstandInVerwahrung : Bool) (alsBeweismittelErforderlich umstaendeNach368 deliktsspezifischerSchaedigungsbezug : Wertung) : Ausgang :=
+def befugnisVorEntscheidung (sichergestelltOderBeschlagnahmt koerperlicherGegenstandInVerwahrung vorEinerDieAnklageErledigendenEntscheidung : Bool) (alsBeweismittelErforderlich umstaendeNach368 deliktsspezifischerSchaedigungsbezug : Wertung) : Ausgang :=
   geltendmachungMoeglich
-    (sperrenVerbinden (if koerperlicherGegenstandInVerwahrung then .nichtGeregelt else .ausgeschlossen)
+    (sperrenVerbinden (if !koerperlicherGegenstandInVerwahrung && vorEinerDieAnklageErledigendenEntscheidung then .ausgeschlossen else .nichtGeregelt)
       (sperrenVerbinden (vonWertungVerbot alsBeweismittelErforderlich) (vonWertungVerbot (Wertung.und umstaendeNach368 deliktsspezifischerSchaedigungsbezug))))
     (hinreichend sichergestelltOderBeschlagnahmt)
 
@@ -155,17 +155,34 @@ inductive Behandlung367 where
   | aufZivilrechtswegVerweisenUndHinterlegen
   | ausfolgenAnPrivatbeteiligten
   | keineRegelAnwendbar
+  /-- Eine offene Wertung entscheidet, welcher Fall gilt. -/
+  | offen
   deriving DecidableEq, Repr
 
 /-- Rechtsprechung (RS0118018, RS0118019) zu §§ 367 und 368: Ist der Angeklagte freigesprochen, sind bei ihm sichergestellte Sachen, wenn sie nicht als verfallen erklärt oder eingezogen wurden und wenn er schlüssig behauptete Ansprüche erhebt, an ihn auszufolgen (auch wenn andere Personen ebenso schlüssig Ansprüche stellen); das Begehren eines Privatbeteiligten ist in diesem Fall auf den Zivilrechtsweg zu verweisen. Ist die
     Ausfolgung an den Freigesprochenen wegen eines Bedenklichkeitsbeschlusses oder mangels eines schlüssigen Anspruchs nicht möglich, gilt: (1) Erheben zwei oder mehr Privatbeteiligte schlüssig konkurrierende Ansprüche, wird der Anspruch eines Privatbeteiligten von einem Dritten schlüssig bestritten oder ist der Anspruch eines einzigen Privatbeteiligten zweifelhaft, sind die Begehren auf den Zivilrechtsweg zu verweisen und die Sachen nach § 1425 ABGB zu hinterlegen; (2)
     stellt nur ein Privatbeteiligter schlüssig Ansprüche und überzeugt sich das Gericht, dass sie ihm gehören, sind ihm die Sachen auszufolgen, wenn Rechte Dritter nicht entgegenstehen. Die Kriterien 3 und 4 zählen die damalige Fassung und sind nicht übernommen (siehe Gelesen und nicht übernommen). Sonst sagt keiner der Rechtssätze etwas (`keineRegelAnwendbar`).
+    Ob der Freigesprochene schlüssig Ansprüche erhebt, ob ein Anspruch bestritten oder zweifelhaft ist, ob sich das Gericht überzeugt und ob Rechte Dritter entgegenstehen, sind Wertungen des Gerichts (Eingaben); ist eine davon offen und entscheidet sie, welcher Fall gilt, ist das Ergebnis `offen`.
     * Rechtsprechung zu §§ 367 und 368. -/
-def behandlungNachFreispruch (freigesprochenerAusfolgungsberechtigt : Bool) (anzahlPrivatbeteiligteMitSchluessigemAnspruch : Nat) (anspruchBestrittenOderZweifelhaft gerichtUeberzeugtDassSachenGehoeren rechteDritterStehenEntgegen : Bool) : Behandlung367 :=
-  if freigesprochenerAusfolgungsberechtigt then .ausfolgenAnFreigesprochenen
-  else if decide (2 ≤ anzahlPrivatbeteiligteMitSchluessigemAnspruch) || (decide (1 ≤ anzahlPrivatbeteiligteMitSchluessigemAnspruch) && anspruchBestrittenOderZweifelhaft) then .aufZivilrechtswegVerweisenUndHinterlegen
-  else if anzahlPrivatbeteiligteMitSchluessigemAnspruch = 1 && gerichtUeberzeugtDassSachenGehoeren && !rechteDritterStehenEntgegen then .ausfolgenAnPrivatbeteiligten
-  else .keineRegelAnwendbar
+def behandlungNachFreispruch (freigesprochenerAusfolgungsberechtigt : Wertung) (anzahlPrivatbeteiligteMitSchluessigemAnspruch : Nat) (anspruchBestrittenOderZweifelhaft gerichtUeberzeugtDassSachenGehoeren rechteDritterStehenEntgegen : Wertung) : Behandlung367 :=
+  let verweisen : Wertung :=
+    if 2 ≤ anzahlPrivatbeteiligteMitSchluessigemAnspruch then .ja
+    else if anzahlPrivatbeteiligteMitSchluessigemAnspruch = 1 then anspruchBestrittenOderZweifelhaft
+    else .nein
+  let ausfolgen : Wertung :=
+    Wertung.und (Wertung.ofBool (anzahlPrivatbeteiligteMitSchluessigemAnspruch == 1)) (Wertung.und gerichtUeberzeugtDassSachenGehoeren (Wertung.nicht rechteDritterStehenEntgegen))
+  match freigesprochenerAusfolgungsberechtigt with
+  | .ja => .ausfolgenAnFreigesprochenen
+  | .offen => .offen
+  | .nein =>
+    match verweisen with
+    | .ja => .aufZivilrechtswegVerweisenUndHinterlegen
+    | .offen => .offen
+    | .nein =>
+      match ausfolgen with
+      | .ja => .ausfolgenAnPrivatbeteiligten
+      | .offen => .offen
+      | .nein => .keineRegelAnwendbar
 
 /-! ## § 368: Bedenklichkeit -/
 
@@ -197,22 +214,28 @@ theorem keine_rueckstellungspflicht_vor_rechtskraft (g : Bool) : rueckstellungNa
   cases g <;> decide
 
 /-- Ist der Gegenstand als Beweismittel erforderlich, besteht die Befugnis zur Rückstellung vor Rechtskraft nie, für jede Eingabe (Sperre der Z 1). -/
-theorem beweismittel_sperrt_rueckstellung (a b : Bool) (u d : Wertung) : befugnisVorEntscheidung a b .ja u d = .ausgeschlossen := by
-  cases a <;> cases b <;> cases u <;> cases d <;> decide
+theorem beweismittel_sperrt_rueckstellung (a b c : Bool) (u d : Wertung) : befugnisVorEntscheidung a b c .ja u d = .ausgeschlossen := by
+  cases a <;> cases b <;> cases c <;> cases u <;> cases d <;> decide
+
+/-- Der Rechtssatz RS0134321 sperrt nur vor einer die Anklage erledigenden Entscheidung: Danach gibt es für einen anderen Vermögenswert keine Sperre aus dem Rechtssatz (für jede Eingabe: ohne Sperre der Z 1 und Z 2 `besteht` die Befugnis). -/
+theorem anderer_vermoegenswert_nach_entscheidung_nicht_gesperrt (b : Bool) :
+    befugnisVorEntscheidung true b false .nein .nein .ja = .besteht := by
+  cases b <;> decide
 
 /-- Die zwei Fälle der Hinterlegung und der Ausfolgung an den Privatbeteiligten schließen einander aus: Bei zwei oder mehr schlüssigen Privatbeteiligten wird nie an einen von ihnen ausgefolgt, wenn der Freigesprochene nicht berechtigt ist. -/
-theorem mehrere_privatbeteiligte_nie_ausfolgung (n : Nat) (h : 2 ≤ n) (b g d : Bool) :
-    behandlungNachFreispruch false n b g d = .aufZivilrechtswegVerweisenUndHinterlegen := by
+theorem mehrere_privatbeteiligte_nie_ausfolgung (n : Nat) (h : 2 ≤ n) (b g d : Wertung) :
+    behandlungNachFreispruch .nein n b g d = .aufZivilrechtswegVerweisenUndHinterlegen := by
   simp [behandlungNachFreispruch, h]
 
 /-- Beispiele zu § 367: Rückstellung nach Rechtskraft; die Befugnis vor Rechtskraft mit den Sperren der Z 1 und Z 2 (nur bei deliktsspezifischem Schädigungsbezug), für andere Vermögenswerte nicht; offen bleibt offen; die entscheidende Stelle je Abschnitt; die Hinterlegung im Ermittlungsverfahren;
     die Rückgabe bei Freispruch oder Einstellung. -/
 theorem rueckstellung_367_beispiele :
     rueckstellungNachRechtskraft true true = .besteht ∧ rueckstellungNachRechtskraft true false = .nichtGeregelt ∧ rueckstellungNachRechtskraft false true = .nichtGeregelt ∧
-    befugnisVorEntscheidung true true .nein .nein .ja = .besteht ∧ befugnisVorEntscheidung true true .ja .nein .ja = .ausgeschlossen ∧
-    befugnisVorEntscheidung true true .nein .ja .ja = .ausgeschlossen ∧ befugnisVorEntscheidung true true .nein .ja .nein = .besteht ∧
-    befugnisVorEntscheidung true false .nein .nein .ja = .ausgeschlossen ∧ befugnisVorEntscheidung false true .nein .nein .ja = .nichtGeregelt ∧
-    befugnisVorEntscheidung true true .offen .nein .ja = .offen ∧ befugnisVorEntscheidung true true .nein .offen .ja = .offen ∧
+    befugnisVorEntscheidung true true true .nein .nein .ja = .besteht ∧ befugnisVorEntscheidung true true true .ja .nein .ja = .ausgeschlossen ∧
+    befugnisVorEntscheidung true true true .nein .ja .ja = .ausgeschlossen ∧ befugnisVorEntscheidung true true true .nein .ja .nein = .besteht ∧
+    befugnisVorEntscheidung true false true .nein .nein .ja = .ausgeschlossen ∧ befugnisVorEntscheidung true false false .nein .nein .ja = .besteht ∧
+    befugnisVorEntscheidung false true true .nein .nein .ja = .nichtGeregelt ∧
+    befugnisVorEntscheidung true true true .offen .nein .ja = .offen ∧ befugnisVorEntscheidung true true true .nein .offen .ja = .offen ∧
     entscheidendeStelle .ermittlungsverfahren .staatsanwaltschaft = .besteht ∧ entscheidendeStelle .hauptverhandlung .erkennendesGericht = .besteht ∧
     entscheidendeStelle .sonst .vorsitzender = .besteht ∧ entscheidendeStelle .ermittlungsverfahren .vorsitzender = .nichtGeregelt ∧
     hinterlegungDurch .ermittlungsverfahren .staatsanwaltschaft = .besteht ∧ hinterlegungDurch .ermittlungsverfahren .erkennendesGericht = .ausgeschlossen ∧
@@ -229,14 +252,17 @@ theorem bedenklichkeit_beispiele :
 
 /-- Beispiele nach Freispruch: Der Freigesprochene mit schlüssigem Anspruch erhält die Sache; sonst zwei Privatbeteiligte, ein bestrittener oder zweifelhafter Anspruch: Verweisung und Hinterlegung; ein einziger überzeugender Privatbeteiligter ohne Rechte Dritter: Ausfolgung an ihn; mit Rechten Dritter oder ohne Überzeugung oder ohne Privatbeteiligten: keine Regel. -/
 theorem freispruch_beispiele :
-    behandlungNachFreispruch true 2 false false false = .ausfolgenAnFreigesprochenen ∧
-    behandlungNachFreispruch false 2 false false false = .aufZivilrechtswegVerweisenUndHinterlegen ∧
-    behandlungNachFreispruch false 1 true false false = .aufZivilrechtswegVerweisenUndHinterlegen ∧
-    behandlungNachFreispruch false 1 false true false = .ausfolgenAnPrivatbeteiligten ∧
-    behandlungNachFreispruch false 1 false true true = .keineRegelAnwendbar ∧
-    behandlungNachFreispruch false 1 false false false = .keineRegelAnwendbar ∧
-    behandlungNachFreispruch false 0 false false false = .keineRegelAnwendbar ∧
-    behandlungNachFreispruch false 0 true false false = .keineRegelAnwendbar := by
+    behandlungNachFreispruch .ja 2 .nein .nein .nein = .ausfolgenAnFreigesprochenen ∧
+    behandlungNachFreispruch .nein 2 .nein .nein .nein = .aufZivilrechtswegVerweisenUndHinterlegen ∧
+    behandlungNachFreispruch .nein 1 .ja .nein .nein = .aufZivilrechtswegVerweisenUndHinterlegen ∧
+    behandlungNachFreispruch .nein 1 .nein .ja .nein = .ausfolgenAnPrivatbeteiligten ∧
+    behandlungNachFreispruch .nein 1 .nein .ja .ja = .keineRegelAnwendbar ∧
+    behandlungNachFreispruch .nein 1 .nein .nein .nein = .keineRegelAnwendbar ∧
+    behandlungNachFreispruch .nein 0 .nein .nein .nein = .keineRegelAnwendbar ∧
+    behandlungNachFreispruch .nein 0 .ja .nein .nein = .keineRegelAnwendbar ∧
+    behandlungNachFreispruch .offen 1 .nein .ja .nein = .offen ∧ behandlungNachFreispruch .nein 1 .offen .ja .nein = .offen ∧
+    behandlungNachFreispruch .nein 1 .nein .offen .nein = .offen ∧ behandlungNachFreispruch .nein 1 .nein .ja .offen = .offen ∧
+    behandlungNachFreispruch .nein 2 .offen .offen .offen = .aufZivilrechtswegVerweisenUndHinterlegen ∧ behandlungNachFreispruch .nein 1 .nein .nein .offen = .keineRegelAnwendbar := by
   decide
 
 end AustrianLawLean.StPO.RueckstellungOpfer

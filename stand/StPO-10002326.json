@@ -5439,6 +5439,7 @@
       "nummer": "365",
       "dokumentnummer": "NOR40093420",
       "ohne_normtext": "2026-12-21",
+      "notiz": "aufgehoben durch BGBl. I Nr. 93/2007; im RIS nur die Anmerkung, kein Normtext; im Modell @nicht-modelliert",
       "dateien": [
         "AustrianLawLean/StPO/ZuspruchPrivatrechtlicheAnsprueche.lean"
       ]

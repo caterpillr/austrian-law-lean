@@ -72,7 +72,7 @@ Abgefragt am 21. Dezember 2026 (RIS, Justiz, mit Text, erste 10 Treffer): § 357
 * **OGH RS0117416** (`ECLI:AT:OGH0002:2003:RS0117416`, 14Os159/02; 13Os35/03 (13Os36/03); 13Os63/03; 14Os100/05w; 11Os17/07w; 15Os76/07a (15Os77/07y); 2026-09-23; zu § 362): »Stellt sich heraus, dass die Entscheidung des Oberlandesgerichtes auf einer in tatsächlicher Hinsicht objektiv falschen Verfahrensgrundlage ergangen ist, ohne dass dem Gerichtshof zweiter Instanz solcherart ein Rechtsfehler unterlaufen wäre, kommt auf Antrag des Generalprokurators analoge Anwendung des § 362 Abs 1 Z 2 StPO durch den Obersten Gerichtshof in Betracht.« Gerechnet in `analogeAnwendung362Z2`.
 * **OGH RS0123504** (`ECLI:AT:OGH0002:2008:RS0123504`, 11Os124/07f (11Os125/07b); 15Os172/08w (15Os173/08t); 15Os81/11t; 15Os21/16a (15Os62/16f); 15Os114/24i (15Os158/24k); 15Os13/26i (15Os14/26m); 2026-07-15; zu § 362): »Die im Bereich der Mediengerichtsbarkeit aus einer an der MRK orientierten Interpretation innerstaatlicher Verfahrensbestimmungen abzuleitende Einschränkung des Beweiswürdigungsermessens hat zur Folge, dass eine aus Sicht des Obersten Gerichtshofs nicht sachgerechte Lösung der Tatfrage durch die Tatrichter viel eher als erheblich bedenklich zu qualifizieren ist, sodass die Erheblichkeitsschwelle iSd § 362 Abs 1 StPO daher bei der Kontrolle medienrechtlicher Entscheidungen in tatsächlicher Hinsicht niedriger anzusetzen ist als in anderen Fällen.« Gerechnet in `erheblichkeitsschwelleNiedriger`.
 * **OGH RS0116735** (`ECLI:AT:OGH0002:2002:RS0116735`, 13Os91/02; 13Os174/03; 14Os9/04; 13Os16/04; 11Os38/04; 14Os129/04; 2026-02-25; zu § 362): »Feststellungsmängel können nur durch die Bezeichnung von Indizien geltend gemacht werden, welche in der Hauptverhandlung vorgekommen sind, während nicht in der Hauptverhandlung vorgekommene aktenkundige Hinweise einer außerordentlichen Wiederaufnahme nach § 362 StPO vorbehalten sind. (WK-StPO § 281 Rz 600)« Gerechnet in `feststellungsmangelGeltendmachbar`.
-* **OGH RS0125705** (`ECLI:AT:OGH0002:2010:RS0125705`, 13Os1/10m; 13Os130/10g (13Os136/10i); 15Os118/11h; 13Os156/11g (13Ns2/12s); 14Os128/12y; 12Os158/12w (12Os161/12m); 2025-09-17; zu § 362): »Mit Blick auf die Kompetenznorm des § 362 Abs 5 StPO, wonach dann, wenn es dem Obersten Gerichtshof zukommt, ein Urteil aufzuheben, diesem die Hemmung des Strafvollzugs zusteht, kann zwar seine Befugnis zu einer solchen Entscheidung auch im Fall eines auf § 363a StPO gestützten Antrags aus dem Gesetz abgeleitet werden, nicht aber ein darauf gerichtetes Antragsrecht (vgl § 357 Abs 3 StPO).« Gerechnet in `hemmungDurchOgh`.
+* **OGH RS0125705** (`ECLI:AT:OGH0002:2010:RS0125705`, 13Os1/10m; 13Os130/10g (13Os136/10i); 15Os118/11h; 13Os156/11g (13Ns2/12s); 14Os128/12y; 12Os158/12w (12Os161/12m); 2025-09-17; zu § 362): »Mit Blick auf die Kompetenznorm des § 362 Abs 5 StPO, wonach dann, wenn es dem Obersten Gerichtshof zukommt, ein Urteil aufzuheben, diesem die Hemmung des Strafvollzugs zusteht, kann zwar seine Befugnis zu einer solchen Entscheidung auch im Fall eines auf § 363a StPO gestützten Antrags aus dem Gesetz abgeleitet werden, nicht aber ein darauf gerichtetes Antragsrecht (vgl § 357 Abs 3 StPO).« Gerechnet in `hemmungsbefugnisOgh` (erster Teil) und `hemmungsantragsrechtOgh` (zweiter Teil); ob der Anlass ein auf § 363a gestützter Antrag ist, ist die Eingabe.
 
 Gelesen und nicht übernommen:
 * **§ 357:** RS0125149 (OGH; Ausschließung des Richters nach § 43 Abs 4, gerechnet in `StPO.WiederaufnahmeGruende.richterVonWiederaufnahmeAusgeschlossen`), RS0101243 (OGH; Eignung ohne vorgreifende Beweiswürdigung, gerechnet in `StPO.WiederaufnahmeGruende.eignungBeurteilbar`), RS0117043 (OGH; Rechtssatz zum Untersuchungsrichter, also zur früheren Fassung des § 357 Abs 2; Altersvermerk: Wortlaut der damaligen Fassung nicht verglichen, nicht übernommen), RS0129509 (OGH; § 35 DSt und mündliche Verhandlungen im Disziplinarverfahren, anderes Verfahren), RS0101187 (OGH; Rechtssatz ohne Satzaussage: ‚Über die Vorgangsweise des Gerichtes‘).
@@ -113,11 +113,11 @@ Gelesen und nicht übernommen:
 * **Wirkung der Bewilligung (`wirkung_358_beispiele`):** Das frühere Urteil ist insoweit aufgehoben; der Strafausspruch fällt nur bei Wiederaufnahme im Schuldspruch; das Verschlechterungsverbot gilt nur bei Bewilligung allein zugunsten des Verurteilten.
 * **Sofortiges Urteil und Oberster Gerichtshof (`oberster_gerichtshof_beispiele`):** Das sofortige Urteil nur bei Zulässigkeit zugunsten und nicht bei Wiederaufnahme nach § 221 FinStrG; § 362 mit zwei Anlässen, Einstimmigkeit für das neue Urteil, Anträge Privater abzuweisen.
 
-**Annahmen:** Alle Wertungen, Lesarten und Tatsachen sind Eingaben (Voreinstellung nur ‚offen‘). Der Kalender ist `argKalender`.
+**Annahmen:** Alle Wertungen, Lesarten und Tatsachen sind Eingaben (Voreinstellung nur ‚offen‘). Der Kalender ist `Grundlagen.Fristende.argKalender`.
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026): 73 Mutanten, 67 gültig, 65 getötet, 2 überlebt, 6 ungültig. Die zwei Überlebenden sind gleichwertig: In `aeusserungsfristEnde357` sind die Argumente von `Fristberechnung84.fristende` vertauscht (Ereignis und Tage werden addiert); in `wiederaufnahmeDurchOgh` sind Operanden von `Wertung.und` vertauscht (kommutativ). Sätze ohne brechenden Mutanten: `verschlechterungsverbot_nur_bei_zugunsten` (∀-Satz über die Brücke `verschlechterungsverbot`; die Definition hat keinen gültigen Mutanten). Definitionen ohne Killer: keine. Definitionen ohne gültigen Mutanten: `landesgerichtFuerAntrag`, `ermittlungenAnordnen`, `entscheidungsformZulaessig`, `muendlicheVerhandlungAnberaumen`, `unterbleibenVerfahrensfehler`, `gehoersverstossSaniert`, `strafausspruchAufgehoben`, `verschlechterungsverbot`, `analogeWirkungNach358`, `veroeffentlichungVerlangen`.
+Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026, Lauf nach dem Review): 75 Mutanten, 69 gültig, 67 getötet, 2 überlebt, 6 ungültig. Die zwei Überlebenden sind gleichwertig: In `aeusserungsfristEnde357` sind die Argumente von `Fristberechnung84.fristende` vertauscht (Ereignis und Tage werden addiert); in `wiederaufnahmeDurchOgh` sind Operanden von `Wertung.und` vertauscht (kommutativ). Sätze ohne brechenden Mutanten: `verschlechterungsverbot_nur_bei_zugunsten` (∀-Satz über die Brücke `verschlechterungsverbot`; die Definition hat keinen gültigen Mutanten). Definitionen ohne Killer: keine. Definitionen ohne gültigen Mutanten: `landesgerichtFuerAntrag`, `ermittlungenAnordnen`, `entscheidungsformZulaessig`, `WiederaufnahmeVerfahren.muendlicheVerhandlungAnberaumen`, `unterbleibenVerfahrensfehler`, `gehoersverstossSaniert`, `strafausspruchAufgehoben`, `verschlechterungsverbot`, `analogeWirkungNach358`, `veroeffentlichungVerlangen`.
 
 ## Nicht modelliert
 
@@ -173,7 +173,7 @@ def landesgerichtFuerAntrag (lage : Lage357) (g : Landesgericht357) : Ausgang :=
     * @key p357/abs2/satz3 -/
 def aeusserungsfristEnde357 (k : Fristkalender) (zustellung : Tag) : Tag := fristende k zustellung 14
 
-/-- Eine Äußerung am Tag `tag` ist rechtzeitig, wenn sie spätestens am Fristende eingeht (§ 357 Abs 2 Satz 1 und 3, § 84 Abs 1 Z 5). -/
+/-- Eine Äußerung ist am angegebenen Tag rechtzeitig, wenn sie spätestens am Fristende eingeht (§ 357 Abs 2 Satz 1 und 3, § 84 Abs 1 Z 5). -/
 def aeusserungRechtzeitig (k : Fristkalender) (zustellung tag : Tag) : Bool := decide (tag ≤ aeusserungsfristEnde357 k zustellung)
 
 /-- § 357 Abs 2 Satz 1: Das Landesgericht hat den Antrag dem Gegner des Antragstellers mit der Belehrung zuzustellen, dass er seine Gegenäußerung binnen 14 Tagen überreichen könne. Ist der Antrag eingebracht,
@@ -249,10 +249,17 @@ def rechtmaessigkeitPruefbar (imWiederaufgenommenenVerfahrenDasErkennendeGericht
 def vollzugGehemmt (angehoert : Bool) (angemessen : Wertung) (beschlussGefasst : Bool) : Ausgang :=
   vonWertungAusloesend (Wertung.und (Wertung.ofBool (angehoert && beschlussGefasst)) angemessen)
 
-/-- Rechtsprechung (RS0125705) zu §§ 357 Abs 3 und 362 Abs 5: Die Befugnis des Obersten Gerichtshofs, den Strafvollzug zu hemmen, kann auch im Fall eines auf § 363a gestützten Antrags aus dem Gesetz abgeleitet
-    werden (`besteht`), nicht aber ein darauf gerichtetes Antragsrecht des Betroffenen (`ausgeschlossen`).
+/-- Rechtsprechung (RS0125705, erster Teil) zu §§ 357 Abs 3 und 362 Abs 5: Die Befugnis des Obersten Gerichtshofs, den Strafvollzug zu hemmen, kann auch im Fall eines auf § 363a gestützten Antrags aus
+    dem Gesetz abgeleitet werden. Ist der Anlass ein auf § 363a gestützter Antrag, `besteht` die Befugnis; sonst sagt der Rechtssatz nichts (`nichtGeregelt`).
     * Rechtsprechung zu § 362. -/
-def hemmungDurchOgh (antragsrechtDesBetroffenen : Bool) : Ausgang := if antragsrechtDesBetroffenen then .ausgeschlossen else .besteht
+def hemmungsbefugnisOgh (anlassIstAufParagraf363aGestuetzterAntrag : Bool) : Ausgang :=
+  if anlassIstAufParagraf363aGestuetzterAntrag then .besteht else .nichtGeregelt
+
+/-- Rechtsprechung (RS0125705, zweiter Teil) zu §§ 357 Abs 3 und 362 Abs 5: Aus dem Gesetz kann nicht ein darauf gerichtetes Antragsrecht des Betroffenen abgeleitet werden. Ist der Anlass ein auf § 363a
+    gestützter Antrag, ist das Antragsrecht des Betroffenen auf Hemmung durch den Obersten Gerichtshof `ausgeschlossen`; sonst sagt der Rechtssatz nichts (`nichtGeregelt`).
+    * Rechtsprechung zu § 362. -/
+def hemmungsantragsrechtOgh (anlassIstAufParagraf363aGestuetzterAntrag : Bool) : Ausgang :=
+  if anlassIstAufParagraf363aGestuetzterAntrag then .ausgeschlossen else .nichtGeregelt
 
 /-- Rechtsprechung (RS0112938) zu § 355: Die Bewilligung der Wiederaufnahme leitet in ein neues, vom früheren völlig unabhängiges Verfahren über, in dem der prozessuale Rechtsbestand aus dem Primärverfahren nicht
     fortwirkt. Die dort erlittene Untersuchungshaft wird daher in die Fristen des § 194 Abs 2 nicht eingerechnet (`ausgeschlossen`), anders als bei einer Maßnahme im selben Verfahren (§ 276); bei der
@@ -518,7 +525,8 @@ theorem verfahren_357_beispiele :
     rechtmaessigkeitPruefbar true = .ausgeschlossen ∧ rechtmaessigkeitPruefbar false = .nichtGeregelt ∧
     vollzugGehemmt true .ja true = .besteht ∧ vollzugGehemmt false .ja true = .ausgeschlossen ∧ vollzugGehemmt true .nein true = .ausgeschlossen ∧
     vollzugGehemmt true .offen true = .offen ∧ vollzugGehemmt true .ja false = .ausgeschlossen ∧
-    hemmungDurchOgh false = .besteht ∧ hemmungDurchOgh true = .ausgeschlossen ∧
+    hemmungsbefugnisOgh true = .besteht ∧ hemmungsbefugnisOgh false = .nichtGeregelt ∧
+    hemmungsantragsrechtOgh true = .ausgeschlossen ∧ hemmungsantragsrechtOgh false = .nichtGeregelt ∧
     untersuchungshaftEingerechnet true = .ausgeschlossen ∧ untersuchungshaftEingerechnet false = .besteht := by
   decide +kernel
 

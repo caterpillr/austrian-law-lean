@@ -13,7 +13,7 @@ import AustrianLawLean.Grundlagen.Datum
 
 Fassung: RIS, geltende Fassung vom 21. Dezember 2026, CC BY 4.0, StPO (Gesetzesnummer `10002326`): § 363a (`NOR12039115`), § 363b (`NOR40093415`), § 363c (`NOR40093416`).
 
-Das Modul rechnet, **wann und wie das Strafverfahren nach einer festgestellten Konventionsverletzung zu erneuern ist**: § 363a (Erneuerung auf Antrag, soweit ein nachteiliger Einfluss nicht auszuschließen ist; Zuständigkeit des Obersten Gerichtshofs; Antragsberechtigte; Anhörung), § 363b (nichtöffentliche Beratung nur bei einem beantragten Beschluss; Zurückweisung nach den drei Gründen des Abs 2; Stattgabe bei Feststehen; Verschlechterungsverbot im erneuerten Verfahren) und § 363c (Gerichtstag mit der Maßgabe zur Ladung und Vorführung; Stattgabe sonst). Dazu die Rechtsprechung zur analogen Anwendung auf Anträge ohne vorangegangenes Urteil des Gerichtshofs: Subsidiarität (Rechtswegausschöpfung), Frist, erheblicher Nachteil, Darlegung. **Lesarten zur Analogie:** Ob der Erneuerungsantrag ohne Urteil des EGMR zulässig ist, folgt nicht aus dem Wortlaut des § 363a Abs 1, sondern aus der Rechtsprechung; das Modell rechnet die Voraussetzungen von Abs 1 genau (ein Urteil des Gerichtshofs) und die der Rechtsprechung als Eingaben der Funktion für den Antrag ohne Urteil (`zulaessigkeitOhneEgmrUrteil`). Die Brücken: Das Verschlechterungsverbot des § 363b Abs 3 Satz 2 geht über `Rechtsmittelschranken.strafeSchlechter`, die Vorführung des Verhafteten über `GerichtstagOgh.vorfuehrungNach286Abs2`, die Form der Entscheidung über `Rechtsmittelgerichte.entscheidetMit` (§ 35 Abs 2). Alle Wertungen, Lesarten und Tatsachen sind Eingaben.
+Das Modul rechnet, **wann und wie das Strafverfahren nach einer festgestellten Konventionsverletzung zu erneuern ist**: § 363a (Erneuerung auf Antrag, soweit ein nachteiliger Einfluss nicht auszuschließen ist; Zuständigkeit des Obersten Gerichtshofs; Antragsberechtigte; Anhörung), § 363b (nichtöffentliche Beratung nur bei einem beantragten Beschluss; Zurückweisung nach den drei Gründen des Abs 2; Stattgabe bei Feststehen; Verschlechterungsverbot im erneuerten Verfahren) und § 363c (Gerichtstag mit der Maßgabe zur Ladung und Vorführung; Stattgabe sonst). Dazu die Rechtsprechung zur analogen Anwendung auf Anträge ohne vorangegangenes Urteil des Gerichtshofs: Subsidiarität (Rechtswegausschöpfung), Frist, erheblicher Nachteil, Darlegung. **Lesarten zur Analogie:** Ob der Erneuerungsantrag ohne Urteil des EGMR zulässig ist, folgt nicht aus dem Wortlaut des § 363a Abs 1, sondern aus der Rechtsprechung; das Modell rechnet die Voraussetzungen von Abs 1 genau (ein Urteil des Gerichtshofs) und die der Rechtsprechung als Eingaben der Funktion für den Antrag ohne Urteil (`zulaessigkeitOhneEgmrUrteil`). Die Brücken: Das Verschlechterungsverbot des § 363b Abs 3 Satz 2 geht über `Rechtsmittelschranken.strafeSchlechter`, die Vorführung des Verhafteten über `GerichtstagOgh.vorfuehrungNach286Abs2`, die Form der Anhörung über `Rechtsmittelgerichte.entscheidetMit` (§ 35 Abs 2 sinngemäß; `zuHoeren`, Satz `anhoerung_form_bruecke`). Alle Wertungen, Lesarten und Tatsachen sind Eingaben.
 
 Zitate:
 * **§ 363a StPO:**
@@ -48,10 +48,10 @@ Abgefragt am 21. Dezember 2026 (RIS, Justiz, mit Text, erste 10 Treffer): § 363
 * **OGH RS0128394** (`ECLI:AT:OGH0002:2012:RS0128394`, 17Os11/12i; 13Os5/13d; 14Os77/13z; 15Os100/14s; 12Os123/14a; 15os149/14x; 2026-07-15; zu § 363a): »Nach § 363a StPO anstelle des EGMR (also nicht aufgrund eines seiner Erkenntnisse) angerufen, wendet der Oberste Gerichtshof ‑ neben denjenigen des II. Abschnitts des 16. Hauptstücks der StPO ‑ die für jenen geltenden Zulässigkeitsvoraussetzungen des Art 35 MRK an, zielt doch der Antrag darauf ab, unter Vorwegnahme der (von der konditionalen Einleitung in § 363a Abs 1 StPO angesprochenen) meritorischen (eine Grundrechtsverletzung bejahenden) Entscheidung dieses Gerichtshofs gleich deren Umsetzung zu verlangen (vgl Art 46 Abs 1 MRK).« Gerechnet in `zulaessigkeitOhneEgmrUrteil` (Auszug; Zulässigkeitsvoraussetzungen des Art 35 MRK).
 * **OGH RS0129606** (`ECLI:AT:OGH0002:2014:RS0129606`, 17Os13/14m (17Os14/14h; 17Os32/14f; 17Os33/14b); 15Os110/15p; 12Os160/15v; 13Os24/16b; 2026-07-15; zu § 363a): »Erneuerungsanträge ohne Befassung des EGMR haben die Verletzung des Antragstellers in einem Grund- oder Menschenrecht zum Gegenstand, sodass sich die Entscheidung des Obersten Gerichtshofs allein darauf bezieht. Andere Rechtsverletzungen bleiben bei Behandlung dieses Rechtsbehelfs außer Betracht.« Gerechnet in `zulaessigkeitOhneEgmrUrteil` (Gegenstand ist das Grund- oder Menschenrecht des Antragstellers).
 * **OGH RS0127077** (`ECLI:AT:OGH0002:2011:RS0127077`, 11Os87/11w; 15Os115/11t; 15Ns59/11m; 12Os186/11m; 11Os76/12d; 12Ns85/12i (12Ns86/12m); 2026-09-07; zu § 362): »Verfahrenshilfe ist nur für formell beachtliche Erneuerungsanträge zu gewähren, nicht aber für von vornherein (somit offenkundig) aussichtslose und daher ohne meritorische Prüfungsmöglichkeit zurückzuweisende Rechtsbehelfe dieser Art.« Gerechnet in `verfahrenshilfeZuBewilligen`.
-* **OGH RS0126176** (`ECLI:AT:OGH0002:2010:RS0126176`, 11Os121/09t; 13Os130/10g (13Os136/10i); 15Os177/13p; 11Os41/15m; 15Os128/14h (15Os30/15y); 15Os99/15w; 2025-11-11; zu § 363b): »Anzeiger oder Opfer einer Straftat sind zu einem Antrag auf Erneuerung des Strafverfahrens nach § 363a StPO nicht legitimiert.« Gerechnet in `antragsberechtigt`.
-* **OGH RS0126446** (`ECLI:AT:OGH0002:2010:RS0126446`, 13Os130/10g (13Os136/10i); 13Os109/10v; 14Os37/12s (14Os50/12b); 14Os89/13i (14Os93/13i); 11Os124/13i; 11Os155/14z (11Os156/14x); 2025-11-11; zu § 363b): »Die von § 363b Abs 2 Z 1 StPO genannte, in der Unterschrift eines Verteidigers bestehende Zulässigkeitsvoraussetzung hat den Obersten Gerichtshof - mit Blick auf das bloß zwischen Anklägern und Beschuldigten (§ 38 Abs 3 StPO idF vor BGBl I 2004/19) differenzierende Verständnis des (von der Anpassungsgesetzgebung an das StPRefG unberührt gebliebenen) Erneuerungsverfahrens - dazu veranlasst, Grundrechtsschutz nach § 363a StPO unter dem Aspekt als verletzt reklamierter Anklägerinteressen zu verneinen.« Gerechnet in `antragsberechtigt` (Auszug).
-* **OGH RS0123644** (`ECLI:AT:OGH0002:2008:RS0123644`, 15Os41/08f (15Os42/08b); 15Os25/08b (15Os26/08z); 13Os162/07h; 15Os30/08p; 15Os17/08a; 15Os51/08a; 2020-07-01; zu § 363b): »Privatankläger und Antragsteller im selbstständigen Entschädigungsverfahren nach § 8a MedienG sind zu einem Antrag auf Erneuerung des Strafverfahrens nach § 363a StPO - auch im Bereich der per analogiam erweiterten Anwendung - nicht legitimiert.« Gerechnet in `antragsberechtigt`.
-* **OGH RS0122736** (`ECLI:AT:OGH0002:2007:RS0122736`, 11Os132/06f; 11Os131/06h; 14Os140/06d; 12Os135/06d; 14Os138/07m; 13Ns14/08z; 2025-09-24; zu § 363b): »Auch bei einem nicht auf ein Urteil des EGMR gestützten Erneuerungsantrag sind die zeitlichen Schranken des Art 35 Abs 1 MRK zu beachten, der die Einhaltung einer sechsmonatigen Frist nach der endgültigen innerstaatlichen Entscheidung verlangt. Liegt die Voraussetzung rechtzeitiger Geltendmachung nicht vor, ist der Antrag als unzulässig zurückzuweisen.« Gerechnet in `zulaessigkeitOhneEgmrUrteil` und `innerhalbDerFrist`.
+* **OGH RS0126176** (`ECLI:AT:OGH0002:2010:RS0126176`, 11Os121/09t; 13Os130/10g (13Os136/10i); 15Os177/13p; 11Os41/15m; 15Os128/14h (15Os30/15y); 15Os99/15w; 2025-11-11; zu § 363b): »Anzeiger oder Opfer einer Straftat sind zu einem Antrag auf Erneuerung des Strafverfahrens nach § 363a StPO nicht legitimiert.« Gerechnet in `ErneuerungStrafverfahren.antragsberechtigt`.
+* **OGH RS0126446** (`ECLI:AT:OGH0002:2010:RS0126446`, 13Os130/10g (13Os136/10i); 13Os109/10v; 14Os37/12s (14Os50/12b); 14Os89/13i (14Os93/13i); 11Os124/13i; 11Os155/14z (11Os156/14x); 2025-11-11; zu § 363b): »Die von § 363b Abs 2 Z 1 StPO genannte, in der Unterschrift eines Verteidigers bestehende Zulässigkeitsvoraussetzung hat den Obersten Gerichtshof - mit Blick auf das bloß zwischen Anklägern und Beschuldigten (§ 38 Abs 3 StPO idF vor BGBl I 2004/19) differenzierende Verständnis des (von der Anpassungsgesetzgebung an das StPRefG unberührt gebliebenen) Erneuerungsverfahrens - dazu veranlasst, Grundrechtsschutz nach § 363a StPO unter dem Aspekt als verletzt reklamierter Anklägerinteressen zu verneinen.« Gerechnet in `ErneuerungStrafverfahren.antragsberechtigt` (Auszug).
+* **OGH RS0123644** (`ECLI:AT:OGH0002:2008:RS0123644`, 15Os41/08f (15Os42/08b); 15Os25/08b (15Os26/08z); 13Os162/07h; 15Os30/08p; 15Os17/08a; 15Os51/08a; 2020-07-01; zu § 363b): »Privatankläger und Antragsteller im selbstständigen Entschädigungsverfahren nach § 8a MedienG sind zu einem Antrag auf Erneuerung des Strafverfahrens nach § 363a StPO - auch im Bereich der per analogiam erweiterten Anwendung - nicht legitimiert.« Gerechnet in `ErneuerungStrafverfahren.antragsberechtigt`.
+* **OGH RS0122736** (`ECLI:AT:OGH0002:2007:RS0122736`, 11Os132/06f; 11Os131/06h; 14Os140/06d; 12Os135/06d; 14Os138/07m; 13Ns14/08z; 2025-09-24; zu § 363b): »Auch bei einem nicht auf ein Urteil des EGMR gestützten Erneuerungsantrag sind die zeitlichen Schranken des Art 35 Abs 1 MRK zu beachten, der die Einhaltung einer sechsmonatigen Frist nach der endgültigen innerstaatlichen Entscheidung verlangt. Liegt die Voraussetzung rechtzeitiger Geltendmachung nicht vor, ist der Antrag als unzulässig zurückzuweisen.« Gerechnet in `zulaessigkeitOhneEgmrUrteil` und `ErneuerungStrafverfahren.innerhalbDerFrist`.
 * **OGH RS0133342** (`ECLI:AT:OGH0002:2020:RS0133342`, 11Os85/20i (11Os86/20m); 11Os98/20a; Bsw58812/15; 2020-11-02; zu § 363b): »Den Beginn der Frist des Art 35 Abs 1 MRK verzögern nur jene Rechtsbehelfe, die der Angeklagte ergreifen muss, um dem Erfordernis der Erschöpfung des Rechtswegs Genüge zu tun. Dies trifft nur auf effektive (wirksame, aussichtsreiche) Rechtsbehelfe zu; also solche, die nach innerstaatlichem Recht verfügbar sowie geeignet und ausreichend sind, um das (übergeordnete) Gericht in die Lage zu versetzen, die behauptete Konventionsverletzung (wenigstens im Kern) zu prüfen und gerade im Hinblick darauf Abhilfe zu schaffen. Andernfalls könnte die Frist des Art 35 Abs 1 MRK durch unzulässige Prozesshandlungen beliebig hinausgezögert werden.« Gerechnet in `massgeblicheEntscheidung`.
 * **OGH RS0130263** (`ECLI:AT:OGH0002:2015:RS0130263`, 15Os154/14g (15Os81/15y; 15Os82/15w); 15Os115/14x; 12Os83/17y (12Os84/17w); 12Os104/17m (12Os105/17h); 11Os66/20w; 2020-09-22; zu § 363b): »Ein Erneuerungsantrag ist im erweiterten Anwendungsbereich unzulässig wenn dem Beschwerdeführer kein erheblicher Nachteil entstanden ist, es sei denn, die Achtung der Menschenrechte, wie sie in dieser Konvention und den Protokollen dazu anerkannt sind, erfordert eine Prüfung der Begründetheit der Beschwerde, und vorausgesetzt, es wird aus diesem Grund nicht eine Rechtssache zurückgewiesen, die noch von keinem Gericht gebührend geprüft worden ist.« Gerechnet in `zulaessigkeitOhneEgmrUrteil` (erheblicher Nachteil).
 * **OGH RS0100444** (`ECLI:AT:OGH0002:1984:RS0100444`, 13Os8/84; 13Os59/84; 13Os158/84; 13Os174/84; 13Os180/85; 13Os117/86; 2026-04-28; zu § 363b): »Die förmliche Aufhebung der auf dem kassierten Urteilsausspruch beruhenden Anordnungen, Beschlüsse und Verfügungen, insbesonders der Endverfügung, erübrigt sich: Die sich aus einer gänzlichen oder teilweisen Urteilsaufhebung ergebenden rechtslogischen Folgen bedürfen eines, sei es konstitutiven, sei es deklaratorischen Formalakts der Rechtsmittelinstanz nicht.« Gerechnet in `formaktFuerFolgeanordnungen`.
@@ -102,7 +102,7 @@ Gelesen und nicht übernommen:
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026): 46 Mutanten, 42 gültig, 36 getötet, 6 überlebt, 4 ungültig. Alle 6 Überlebenden sind gleichwertig: In `verfahrenshilfeZuBewilligen`, `zulaessigkeitOhneEgmrUrteil`, `vorfuehrungDesVerhaftetenAngeklagten` (zweimal) und `stattgabeNachGerichtstag` sind Operanden von `Wertung.und`, `Wertung.oder`, `Nichtigkeitsgruende.sperrenVerbinden` oder `Nichtigkeitsgruende.anlaesseVerbinden` vertauscht (kommutativ, für alle Belegungen geprüft); in `massgeblicheEntscheidung` ersetzt der Mutant `Datum.le` durch `Datum.lt` (bei gleichen Tagen liefern beide denselben Tag). Sätze ohne brechenden Mutanten: `erneuerung_nur_ohne_ausschluss` (∀-Satz über `erneuerungNachUrteil`; die Sperre durch die Wertung des Einflusses hat keinen Mutanten, die übrigen sind durch `erneuerung_beispiele` gebunden), `anklaeger_nicht_antragsberechtigt` und `form_363a_beispiele` (über Definitionen ohne gültigen Mutanten), `antrag_ohne_urteil_nie_besteht` (∀-Satz über `zulaessigkeitOhneEgmrUrteil`; die Definition besteht aus notwendigen Bedingungen und gibt nie ‚besteht‘, die Beispiele in `ohne_urteil_beispiele` binden die Zweige). Definitionen ohne Killer: `verfahrenshilfeZuBewilligen` (der einzige gültige Mutant ist gleichwertig). Definitionen ohne gültigen Mutanten: `zustaendigFuerAntrag`, `antragsberechtigt`, `einzubringenBei363a`, `zuHoeren`, `erneuerungWaehrendOffenemHauptverfahren`, `fristEnde`, `stattgabeInNichtoeffentlicherBeratung`.
+Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026, Lauf nach dem Review): 52 Mutanten, 45 gültig, 39 getötet, 6 überlebt, 7 ungültig. Alle 6 Überlebenden sind gleichwertig: In `verfahrenshilfeZuBewilligen`, `zulaessigkeitOhneEgmrUrteil`, `vorfuehrungDesVerhaftetenAngeklagten` (zweimal) und `stattgabeNachGerichtstag` sind Operanden von `Wertung.und`, `Wertung.oder`, `Nichtigkeitsgruende.sperrenVerbinden` oder `Nichtigkeitsgruende.anlaesseVerbinden` vertauscht (kommutativ, für alle Belegungen geprüft); in `massgeblicheEntscheidung` ersetzt der Mutant `Datum.le` durch `Datum.lt` (bei gleichen Tagen liefern beide denselben Tag). Sätze ohne brechenden Mutanten: `erneuerung_nur_ohne_ausschluss` (∀-Satz über `erneuerungNachUrteil`; die Sperre durch die Wertung des Einflusses hat keinen Mutanten, die übrigen sind durch `erneuerung_beispiele` gebunden), `anklaeger_nicht_antragsberechtigt` (über eine Definition ohne gültigen Mutanten), `antrag_ohne_urteil_nie_besteht` (∀-Satz über `zulaessigkeitOhneEgmrUrteil`; die Definition besteht aus notwendigen Bedingungen und gibt nie ‚besteht‘, die Beispiele in `ohne_urteil_beispiele` binden die Zweige) und `massgebliche_entscheidung_nur_notwendig` (∀-Satz über `massgeblicheEntscheidung`; der einzige gültige Mutant ist gleichwertig). Definitionen ohne Killer: `verfahrenshilfeZuBewilligen` (der einzige gültige Mutant ist gleichwertig). Definitionen ohne gültigen Mutanten: `ErneuerungStrafverfahren.zustaendigFuerAntrag`, `ErneuerungStrafverfahren.antragsberechtigt`, `einzubringenBei363a`, `anhoerungsPflicht`, `erneuerungWaehrendOffenemHauptverfahren`, `ErneuerungStrafverfahren.fristEnde`, `stattgabeInNichtoeffentlicherBeratung`.
 
 ## Nicht modelliert
 
@@ -155,7 +155,7 @@ inductive Person363a where
   deriving DecidableEq, Repr
 
 /-- § 363a Abs 2 Satz 2 und RS0126176, RS0126446, RS0123644: Den Antrag können der von der festgestellten Verletzung Betroffene und der Generalprokurator stellen (`besteht`); § 282 Abs 1 ist sinngemäß anzuwenden
-    (Eingabe `sinngemaess282Abs1Gilt`: Ob der gesetzliche Vertreter des Betroffenen wie nach § 282 Abs 1 antragsberechtigt ist: `ja` `besteht`, `nein` sagt der Satz nichts (`nichtGeregelt`), `offen` bleibt `offen`).
+    (Eingabe, ob die sinngemäße Geltung des § 282 Abs 1 den gesetzlichen Vertreter des Betroffenen erfasst, Wertung: `ja` `besteht` sein Antragsrecht, `nein` sagt der Satz nichts (`nichtGeregelt`), `offen` bleibt `offen`).
     Anzeiger oder Opfer einer Straftat sind zu einem Antrag nicht legitimiert (RS0126176), ebenso nicht Ankläger wie Privatankläger, Subsidiarankläger, Privatbeteiligte und Antragsteller nach dem Mediengesetz
     (RS0126446, RS0123644, auch im Bereich der erweiterten Anwendung): `ausgeschlossen`. Für andere Personen sagt der Satz nichts (`nichtGeregelt`).
     * @key p363a/abs2/satz2 -/
@@ -173,14 +173,22 @@ def einzubringenBei363a (g : Gericht362) : Ausgang :=
   | .oberstesGericht => .besteht
   | .anderesGericht => .nichtGeregelt
 
-/-- § 363a Abs 2 Satz 4: Zu einem Antrag des Generalprokurators ist der Betroffene, zu einem Antrag des Betroffenen ist der Generalprokurator zu hören (`besteht` für den jeweils anderen); alle anderen Fälle nennt der Satz
-    nicht (`nichtGeregelt`). Die Form der Anhörung richtet sich nach § 35 Abs 2 sinngemäß (`Rechtsmittelgerichte.entscheidetMit`, siehe `form_363a_beispiele`).
+/-- § 363a Abs 2 Satz 4, erster Teil: Zu einem Antrag des Generalprokurators ist der Betroffene, zu einem Antrag des Betroffenen ist der Generalprokurator zu hören (`besteht` für den jeweils anderen); alle anderen Fälle nennt der Satz
+    nicht (`nichtGeregelt`).
     * @key p363a/abs2/satz4 -/
-def zuHoeren (antragsteller zuHoerender : Person363a) : Ausgang :=
+def anhoerungsPflicht (antragsteller zuHoerender : Person363a) : Ausgang :=
   match antragsteller, zuHoerender with
   | .generalprokurator, .betroffener => .besteht
   | .betroffener, .generalprokurator => .besteht
   | _, _ => .nichtGeregelt
+
+/-- § 363a Abs 2 Satz 4, zweiter Teil (Brücke zu `Rechtsmittelgerichte.entscheidetMit`): § 35 Abs 2 ist sinngemäß anzuwenden, also die Form, in der das Rechtsmittelgericht die Anhörung anordnet (Zustellung zur Äußerung: eine Bekanntmachung im Rechtsmittelverfahren). Besteht die Anhörungspflicht, ist die Anhörung in der Form `besteht`, die § 35 Abs 2 für diesen Gegenstand vorsieht (`entscheidetMit`
+    für die Bekanntmachung im Rechtsmittelverfahren: die Verfügung), und in jeder anderen Form `ausgeschlossen`; besteht keine Pflicht, sagt der Satz nichts (`nichtGeregelt`).
+    * @key p363a/abs2/satz4 -/
+def zuHoeren (antragsteller zuHoerender : Person363a) (form : AustrianLawLean.StPO.Rechtsmittelgerichte.Entscheidungsform) : Ausgang :=
+  match anhoerungsPflicht antragsteller zuHoerender with
+  | .besteht => AustrianLawLean.StPO.Rechtsmittelgerichte.entscheidetMit form .rechtsmittelverfahren .bekanntmachung
+  | _ => .nichtGeregelt
 
 /-- Rechtsprechung (RS0123350) zu § 363a: Nach § 1 Abs 2 GRBG unzulässige Grundrechtsbeschwerden können nicht als Erneuerungsantrag nach § 363a verstanden werden: Das Verständnis als Erneuerungsantrag ist
     `ausgeschlossen`; sonst sagt der Rechtssatz nichts (`nichtGeregelt`).
@@ -241,11 +249,26 @@ def fristEnde (endgueltigeEntscheidung : Datum) (monate : Nat) : Datum := Datum.
 /-- Der Antrag ist rechtzeitig, wenn er spätestens am Fristende eingeht (RS0122736). -/
 def innerhalbDerFrist (endgueltigeEntscheidung eingang : Datum) (monate : Nat) : Bool := Datum.le eingang (fristEnde endgueltigeEntscheidung monate)
 
+/-- Der Beginn der Frist des Art 35 Abs 1 MRK nach RS0133342: ein bestimmter Tag oder `zwischen` zwei Tagen (der früheren und der späteren Entscheidung), wenn die Rechtssatzaussage den Beginn nicht festlegt. -/
+inductive Beginn363a where
+  | fest (entscheidung : Datum)
+  | zwischen (frueher spaeter : Datum)
+  deriving DecidableEq, Repr
+
 /-- Rechtsprechung (RS0133342) zu § 363b: Den Beginn der Frist des Art 35 Abs 1 MRK verzögern nur jene Rechtsbehelfe, die der Angeklagte ergreifen muss, um dem Erfordernis der Erschöpfung des Rechtswegs Genüge zu tun,
-    also effektive (wirksame, aussichtsreiche) Rechtsbehelfe. Die Frist läuft ab der späteren Entscheidung, wenn der Rechtsbehelf effektiv und erforderlich war; sonst ab der früheren.
+    also effektive (wirksame, aussichtsreiche) Rechtsbehelfe (»nur«: notwendige Bedingung). War der Rechtsbehelf nicht effektiv oder nicht erforderlich (Wertung `nein`), beginnt die Frist ab der früheren Entscheidung (`fest`); war er es (`ja`), sagt der Rechtssatz nur, dass der Beginn verzögert sein kann, nicht dass er es ist: Der Beginn liegt `zwischen` der früheren
+    und der späteren Entscheidung; ebenso bei `offen`. Die Wertung (effektiv und erforderlich) ist Eingabe.
     * Rechtsprechung zu § 363b. -/
-def massgeblicheEntscheidung (erste zweite : Datum) (rechtsbehelfEffektivUndErforderlich : Bool) : Datum :=
-  if rechtsbehelfEffektivUndErforderlich then (if Datum.le erste zweite then zweite else erste) else erste
+def massgeblicheEntscheidung (erste zweite : Datum) (rechtsbehelfEffektivUndErforderlich : Wertung) : Beginn363a :=
+  match rechtsbehelfEffektivUndErforderlich with
+  | .nein => .fest erste
+  | _ => .zwischen erste (if Datum.le erste zweite then zweite else erste)
+
+/-- Ist der Antrag rechtzeitig, wenn die Frist ab dem Beginn nach RS0133342 läuft (RS0122736)? Bei festem Beginn entscheidet die Frist ab diesem Tag; liegt der Beginn zwischen zwei Tagen, ist die Antwort `ja` oder `nein`, wenn beide Tage dasselbe ergeben, sonst `offen`. Die Länge in Monaten ist Eingabe (Annahme des Moduls). -/
+def innerhalbDerFristAb (beginn : Beginn363a) (eingang : Datum) (monate : Nat) : Wertung :=
+  match beginn with
+  | .fest d => Wertung.ofBool (innerhalbDerFrist d eingang monate)
+  | .zwischen f s => if innerhalbDerFrist f eingang monate = innerhalbDerFrist s eingang monate then Wertung.ofBool (innerhalbDerFrist f eingang monate) else .offen
 
 /-! ## § 363b: Entscheidung in nichtöffentlicher Beratung -/
 
@@ -298,7 +321,7 @@ def ladungDesNichtVerhaftetenAngeklagten (verhaftet : Bool) : Ausgang := hinreic
 
 /-- § 363c Abs 1 Satz 2, zweiter Teil (Brücke zu `GerichtstagOgh.vorfuehrungNach286Abs2`): Die Vorführung des verhafteten Angeklagten ist zu veranlassen, wenn er dies beantragt hat oder die Vorführung sonst im Interesse der
     Rechtspflege geboten erscheint (Wertung). Ob die Maßgabe die Vorführung nach § 286 Abs 2 Satz 1 ersetzt (Lesart `ja`: Nur die Maßgabe gilt) oder ergänzt (`nein`: Es gilt auch § 286 Abs 2 Satz 1 mit dem Verzicht des
-    Verteidigers), ist die Eingabe `massgabeErsetzt286Abs2`; bei `offen` ist das Ergebnis offen, soweit die Sichten verschieden ausgehen. Für den nicht verhafteten Angeklagten sagt der Satz nichts (`nichtGeregelt`).
+    Verteidigers), ist eine Eingabe (Wertung); bei `offen` ist das Ergebnis offen, soweit die Sichten verschieden ausgehen. Für den nicht verhafteten Angeklagten sagt der Satz nichts (`nichtGeregelt`).
     * @key p363c/abs1/satz2 -/
 def vorfuehrungDesVerhaftetenAngeklagten (verhaftet beantragt verzichtDurchVerteidigerAusdruecklich : Bool) (imInteresseDerRechtspflegeGeboten massgabeErsetzt286Abs2 : Wertung) : Ausgang :=
   let massgabe := if verhaftet then vonWertungHinreichend (Wertung.oder (Wertung.ofBool beantragt) imInteresseDerRechtspflegeGeboten) else .nichtGeregelt
@@ -335,13 +358,26 @@ theorem anklaeger_nicht_antragsberechtigt (w : Wertung) :
 theorem antrag_ohne_urteil_nie_besteht (a b c d e f g : Wertung) : zulaessigkeitOhneEgmrUrteil a b c d e f g ≠ .besteht := by
   cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> cases f <;> cases g <;> decide
 
+/-- RS0133342 sagt »nur«: Ist der Rechtsbehelf effektiv und erforderlich (`ja`), liegt der Beginn nie fest, für jede Entscheidungsfolge; ist er es nicht, beginnt die Frist ab der früheren Entscheidung. -/
+theorem massgebliche_entscheidung_nur_notwendig (e z : Datum) :
+    (∀ d, massgeblicheEntscheidung e z .ja ≠ .fest d) ∧ massgeblicheEntscheidung e z .nein = .fest e := by
+  refine ⟨?_, rfl⟩
+  intro d h
+  simp [massgeblicheEntscheidung] at h
+
+/-- Brücke zu `Rechtsmittelgerichte.entscheidetMit` (§ 363a Abs 2 Satz 4, § 35 Abs 2 sinngemäß): Die Anhörung `besteht` genau dann, wenn die Pflicht besteht und das Rechtsmittelgericht in der Form entscheidet, die § 35 Abs 2 für die Bekanntmachung im Rechtsmittelverfahren vorsieht, für jede Person und jede Form. -/
+theorem anhoerung_form_bruecke (a z : Person363a) (f : AustrianLawLean.StPO.Rechtsmittelgerichte.Entscheidungsform) :
+    zuHoeren a z f = .besteht ↔ (anhoerungsPflicht a z = .besteht ∧ AustrianLawLean.StPO.Rechtsmittelgerichte.entscheidetMit f .rechtsmittelverfahren .bekanntmachung = .besteht) := by
+  unfold zuHoeren
+  cases h : anhoerungsPflicht a z <;> simp
+
 /-- Ohne Strafverschlechterung wird das Verbot nicht ausgelöst: Eine nicht höhere Strafe nach beiden Größen ist nie `ausgeschlossen` (Brücke zu `strafeSchlechter`). -/
 theorem keine_verschlechterung_nicht_ausgeschlossen (neu alt : Strafe) (h1 : neu.freiheitstage ≤ alt.freiheitstage) (h2 : neu.geldCent ≤ alt.geldCent) :
     strengereStrafeVerhaengbar neu alt = .nichtGeregelt := by
   simp [strengereStrafeVerhaengbar, strafeSchlechter, h1, h2, vonWertungVerbot]
 
 /-- Beispiele zu § 363a: die Erneuerung bei Urteil, Verletzung durch ein Strafgericht und Antrag; ist der Einfluss auszuschließen, nicht; fehlt eine Voraussetzung, nichts; offen bleibt offen; die Zuständigkeit und die
-    Einbringungsstelle; die Antragsberechtigten je Person und Lesart; die Anhörung; die Form der Anhörung nach § 35 Abs 2 (Beschluss, Fortgang als Verfügung); die Rechtssätze zur Grundrechtsbeschwerde, zum offenen
+    Einbringungsstelle; die Antragsberechtigten je Person und Lesart; die Anhörung und ihre Form nach § 35 Abs 2 (Verfügung, nicht Beschluss oder Urteil); die Rechtssätze zur Grundrechtsbeschwerde, zum offenen
     Hauptverfahren, zur Verfahrensverzögerung, zur Aufhebung und zur Verfahrenshilfe. -/
 theorem erneuerung_beispiele :
     erneuerungNachUrteil true true true .nein = .besteht ∧ erneuerungNachUrteil true true true .ja = .ausgeschlossen ∧ erneuerungNachUrteil true true true .offen = .offen ∧
@@ -350,7 +386,10 @@ theorem erneuerung_beispiele :
     antragsberechtigt .betroffener .offen = .besteht ∧ antragsberechtigt .generalprokurator .nein = .besteht ∧
     antragsberechtigt .gesetzlicherVertreterDesBetroffenen .ja = .besteht ∧ antragsberechtigt .gesetzlicherVertreterDesBetroffenen .nein = .nichtGeregelt ∧
     antragsberechtigt .gesetzlicherVertreterDesBetroffenen .offen = .offen ∧ antragsberechtigt .andere .ja = .nichtGeregelt ∧
-    zuHoeren .generalprokurator .betroffener = .besteht ∧ zuHoeren .betroffener .generalprokurator = .besteht ∧ zuHoeren .betroffener .betroffener = .nichtGeregelt ∧
+    anhoerungsPflicht .generalprokurator .betroffener = .besteht ∧ anhoerungsPflicht .betroffener .generalprokurator = .besteht ∧ anhoerungsPflicht .betroffener .betroffener = .nichtGeregelt ∧
+    zuHoeren .generalprokurator .betroffener .verfuegung = .besteht ∧ zuHoeren .betroffener .generalprokurator .verfuegung = .besteht ∧
+    zuHoeren .generalprokurator .betroffener .beschluss = .ausgeschlossen ∧ zuHoeren .betroffener .generalprokurator .urteil = .ausgeschlossen ∧
+    zuHoeren .betroffener .betroffener .verfuegung = .nichtGeregelt ∧
     grundrechtsbeschwerdeAlsErneuerungsantrag true = .ausgeschlossen ∧ grundrechtsbeschwerdeAlsErneuerungsantrag false = .nichtGeregelt ∧
     erneuerungWaehrendOffenemHauptverfahren .ja = .ausgeschlossen ∧ erneuerungWaehrendOffenemHauptverfahren .nein = .nichtGeregelt ∧ erneuerungWaehrendOffenemHauptverfahren .offen = .offen ∧
     erneuerungBeiVerfahrensverzoegerung true = .ausgeschlossen ∧ erneuerungBeiVerfahrensverzoegerung false = .nichtGeregelt ∧
@@ -362,17 +401,9 @@ theorem erneuerung_beispiele :
     verfahrenshilfeZuBewilligen .offen .nein = .offen ∧ verfahrenshilfeZuBewilligen .nein .offen = .ausgeschlossen := by
   decide
 
-/-- Form der Anhörung nach § 35 Abs 2 (Brücke zu `Rechtsmittelgerichte.entscheidetMit`): Über den Erneuerungsantrag selbst (sonstiger Gegenstand im Rechtsmittelverfahren) wird mit Beschluss entschieden, die Zustellung
-    zur Anhörung ist eine Verfügung (Bekanntmachung); ein Urteil ist nicht vorgesehen. -/
-theorem form_363a_beispiele :
-    AustrianLawLean.StPO.Rechtsmittelgerichte.entscheidetMit .beschluss .rechtsmittelverfahren .sonstiges = .besteht ∧
-    AustrianLawLean.StPO.Rechtsmittelgerichte.entscheidetMit .verfuegung .rechtsmittelverfahren .bekanntmachung = .besteht ∧
-    AustrianLawLean.StPO.Rechtsmittelgerichte.entscheidetMit .urteil .rechtsmittelverfahren .sonstiges = .ausgeschlossen := by
-  decide
-
 /-- Beispiele zum Antrag ohne Urteil: Alle Bedingungen erfüllt: nichts (`nichtGeregelt`); fehlt eine (Rechtsweg, Frist, Darlegung, Gegenstand, Nachteil): ausgeschlossen; der Nachteil durch die Ausnahme (die Achtung der
     Menschenrechte erfordert die Prüfung und die Sache wurde schon gebührend geprüft); offen bleibt offen; die Frist von sechs Monaten (Entscheidung am 15. Jänner 2026: Ende am 15. Juli 2026) und von vier (Ende am 15. Mai 2026);
-    die maßgebliche Entscheidung (der wirksame Rechtsbehelf verschiebt den Beginn, der unwirksame nicht). -/
+    der Beginn der Frist (ein nicht effektiver oder nicht erforderlicher Rechtsbehelf verschiebt ihn nicht; ein effektiver und erforderlicher lässt den Beginn zwischen den zwei Entscheidungen liegen, die Rechtzeitigkeit ist dann `offen`, wo die Tage verschieden entscheiden). -/
 theorem ohne_urteil_beispiele :
     zulaessigkeitOhneEgmrUrteil .ja .ja .ja .ja .ja .nein .nein = .nichtGeregelt ∧ zulaessigkeitOhneEgmrUrteil .nein .ja .ja .ja .ja .nein .nein = .ausgeschlossen ∧
     zulaessigkeitOhneEgmrUrteil .ja .nein .ja .ja .ja .nein .nein = .ausgeschlossen ∧ zulaessigkeitOhneEgmrUrteil .ja .ja .nein .ja .ja .nein .nein = .ausgeschlossen ∧
@@ -381,7 +412,13 @@ theorem ohne_urteil_beispiele :
     zulaessigkeitOhneEgmrUrteil .offen .ja .ja .ja .ja .nein .nein = .offen ∧ zulaessigkeitOhneEgmrUrteil .nein .offen .ja .ja .ja .nein .nein = .ausgeschlossen ∧
     fristEnde ⟨2026, 1, 15⟩ 6 = ⟨2026, 7, 15⟩ ∧ fristEnde ⟨2026, 1, 15⟩ 4 = ⟨2026, 5, 15⟩ ∧
     innerhalbDerFrist ⟨2026, 1, 15⟩ ⟨2026, 7, 15⟩ 6 = true ∧ innerhalbDerFrist ⟨2026, 1, 15⟩ ⟨2026, 7, 16⟩ 6 = false ∧ innerhalbDerFrist ⟨2026, 1, 15⟩ ⟨2026, 7, 15⟩ 4 = false ∧
-    massgeblicheEntscheidung ⟨2026, 1, 15⟩ ⟨2026, 3, 1⟩ true = ⟨2026, 3, 1⟩ ∧ massgeblicheEntscheidung ⟨2026, 1, 15⟩ ⟨2026, 3, 1⟩ false = ⟨2026, 1, 15⟩ := by
+    massgeblicheEntscheidung ⟨2026, 1, 15⟩ ⟨2026, 3, 1⟩ .ja = .zwischen ⟨2026, 1, 15⟩ ⟨2026, 3, 1⟩ ∧ massgeblicheEntscheidung ⟨2026, 1, 15⟩ ⟨2026, 3, 1⟩ .nein = .fest ⟨2026, 1, 15⟩ ∧
+    massgeblicheEntscheidung ⟨2026, 1, 15⟩ ⟨2026, 3, 1⟩ .offen = .zwischen ⟨2026, 1, 15⟩ ⟨2026, 3, 1⟩ ∧ massgeblicheEntscheidung ⟨2026, 3, 1⟩ ⟨2026, 1, 15⟩ .ja = .zwischen ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ∧
+    innerhalbDerFristAb (.fest ⟨2026, 1, 15⟩) ⟨2026, 7, 15⟩ 6 = .ja ∧ innerhalbDerFristAb (.fest ⟨2026, 1, 15⟩) ⟨2026, 7, 16⟩ 6 = .nein ∧
+    innerhalbDerFristAb (massgeblicheEntscheidung ⟨2026, 1, 15⟩ ⟨2026, 3, 1⟩ .ja) ⟨2026, 7, 15⟩ 6 = .ja ∧
+    innerhalbDerFristAb (massgeblicheEntscheidung ⟨2026, 1, 15⟩ ⟨2026, 3, 1⟩ .ja) ⟨2026, 8, 1⟩ 6 = .offen ∧
+    innerhalbDerFristAb (massgeblicheEntscheidung ⟨2026, 1, 15⟩ ⟨2026, 3, 1⟩ .offen) ⟨2026, 9, 2⟩ 6 = .nein ∧
+    innerhalbDerFristAb (massgeblicheEntscheidung ⟨2026, 1, 15⟩ ⟨2026, 3, 1⟩ .nein) ⟨2026, 8, 1⟩ 6 = .nein := by
   decide +kernel
 
 /-- Beispiele zu §§ 363b und 363c: die nichtöffentliche Beratung nur bei beantragtem Beschluss; die Zurückweisung nach jedem der drei Gründe (Z 1 nur beim Antrag des Betroffenen), offen, keiner; die Stattgabe bei Feststehen;

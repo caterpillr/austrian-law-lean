@@ -57,7 +57,7 @@ Abgefragt am 21. Dezember 2026 (RIS, Justiz, mit Text, erste 10 Treffer): § 365
 * **OGH RS0096819** (`ECLI:AT:OGH0002:1957:RS0096819`, 5Os257/57; Os418/27; 13Os129/89; 14Os30/09g; 11Os2/15a (11Os3/15y; 11Os76/15h); 2023-11-23; zu § 369): »Hat der Privatbeteiligte und spätere Subsidiärankläger bereits bei Einleitung des Strafverfahrens gegen den Beschuldigten gegen diesen einen Exekutionstitel für einen Betrag, der an Höhe die im Strafverfahren erfasste Schadenssumme übersteigt, dann war er als Privatbeteiligter nicht zuzulassen. Die spätere Subsidiaranklage wurde daher von einer nicht zur Erhebung der Anklage berechtigten Person erhoben.« Gerechnet in `privatbeteiligungMoeglich`.
 * **OGH RS0095973** (`ECLI:AT:OGH0002:1996:RS0095973`, 14Os45/96; 13Os107/01 (13Os108/01); 13Os113/03; 15Os91/13s (15Os92/13p, 15Os93/13k); 15Os73/15x (15Os74/15v); 11Os2/15a (11Os3/15y, 11Os76/15h); 2018-04-20; zu § 369): »Der durch eine strafbare Handlung der in § 47 StPO angeführten Art Verletzte kann dann Privatbeteiligter werden, wenn er in der Lage ist, gegen den Täter irgendeinen aus der strafbaren Tat hervorgegangenen privatrechtlichen Anspruch zu stellen. Es ist daher verfehlt, als Voraussetzung für den Anschlußprozeß nur einen solchen Eingriff in Privatrechte des Verletzten anzuerkennen, der das durch die in Betracht kommende Norm geschützte Rechtsgut selbst verletzt, mit anderen Worten: nur auf den tatbestandsrelevanten Schaden abzustellen.« Gerechnet in `privatbeteiligungMoeglich` (Auszug).
 * **OGH RS0101240** (`ECLI:AT:OGH0002:1985:RS0101240`, 12Os126/85; 15Os92/17v; 2017-12-13; zu § 369): »Amtswegige Korrektur durch Richtigstellen der Parteibezeichnung im Fall eines Privatbeteiligtenzuspruchs an eine bereits eingeantwortete Verlassenschaft.« Gerechnet in `parteibezeichnungRichtigzustellen`.
-* **OGH RS0099989** (`ECLI:AT:OGH0002:1977:RS0099989`, 12Os74/77; 9Os96/79; 14Os20/17y (14Os67/17k); 2017-07-04; zu § 369): »Keine amtswegige Berücksichtigung von Berufungsgründen gemäß § 295 Abs 1 zweiter Satz StPO, welche die Privatbeteiligtenansprüche betreffen.« Gerechnet in `amtswegigeBeruecksichtigung`.
+* **OGH RS0099989** (`ECLI:AT:OGH0002:1977:RS0099989`, 12Os74/77; 9Os96/79; 14Os20/17y (14Os67/17k); 2017-07-04; zu § 369): »Keine amtswegige Berücksichtigung von Berufungsgründen gemäß § 295 Abs 1 zweiter Satz StPO, welche die Privatbeteiligtenansprüche betreffen.« Gerechnet in `ZuspruchPrivatrechtlicheAnsprueche.amtswegigeBeruecksichtigung`.
 * **OGH RS0130256** (`ECLI:AT:OGH0002:2015:RS0130256`, 11Os2/15a (11Os3/15y, 11Os76/15h); 15Os82/17y (15Os83/17w, 15Os84/17t); 15Os123/19f; 2019-12-04; zu § 371): »Privatbeteiligter (§ 65 Z 2 StPO) kann nur sein, wer Opfer (§ 65 Z 1 StPO) ist. §§ 69 Abs 1, 371 Abs 1 StPO regeln zwar, welche Arten von (aus der Tat abgeleiteten) zivilrechtlichen Ansprüchen ein Privatbeteiligter im Strafverfahren geltend machen kann. Voraussetzung für die Privatbeteiligung selbst bleibt aber stets, dass die betreffende Person durch „eine“ (§ 65 Z 1 lit c StPO), nämlich „die“ (§ 67 Abs 1 erster Satz StPO) den Gegenstand des Verfahrens bildende Straftat einen Schaden oder eine Beeinträchtigung in ihren strafrechtlich geschützten Rechtsgütern erlitten haben könnte (§ 65 Z 1 lit c StPO), dessen Ersatz oder für die Entschädigung begehrt wird (§§ 65 Z 2, 67 Abs 1 erster Satz StPO).« Gerechnet in `privatbeteiligungMoeglich` (Auszug).
 * **OGH RS0031015** (`ECLI:AT:OGH0002:1951:RS0031015`, 1Ob678/51; 1Ob533/52; 2Ob611/53; 3Ob488/55; 8Ob68/65; 2Ob348/66; 2015-02-18; zu § 372): »Der Entscheidung im Adhäsionsprozess kommt nur insoweit Rechtskraftwirkung zu, als dem geltend gemachten Anspruch stattgegeben wird (SZ 19/33). Für einen über das im Adhäsionsverfahren geltend gemachte Ausmaß hinausgehenden Anspruch besteht keine Rechtskraftwirkung. Die Einklagung eines Geldbetrages als Schmerzengeld hindert nicht die neuerliche Einklagung eines weiteren Betrages aus demselben Titel mit der alleinigen Begründung, dass ursprünglich nur ein Teilbetrag eingeklagt worden sei.« Gerechnet in `zivilklageNachAdhaesionserkenntnis`.
 * **OGH RS0000162** (`ECLI:AT:OGH0002:1965:RS0000162`, 3Ob148/64; 1965-01-13; zu § 373): »Die Aufhebung einer Beschlagnahme durch das Strafgericht schafft als Maßnahme des öffentlichen Rechtes keinen Titel über privatrechtliche Ansprüche und stellt daher kein Erkenntnis im Sinne des § 1 Z 8 EO dar.« Gerechnet in `titelAusAufhebungDerBeschlagnahme`.
@@ -104,11 +104,11 @@ Gelesen und nicht übernommen:
 * **Rechtsmittel und Verfahren (`verweisung_366_beispiele`):** Gegen die Verweisung bei Freispruch keine Berufung; gegen die Verweisung trotz Verurteilung die Berufung des Privatbeteiligten und der Erben; die Verweisung bleibt bei der Aufhebung des Schuldspruchs durch eine nur zugunsten ergriffene Nichtigkeitsbeschwerde, wenn sie nicht mehr behebbar ist.
 * **Rechtskraft und Zivilrechtsweg (`rechtskraft_371_beispiele`):** Das Prozesshindernis der rechtskräftigen Sache gilt für den zuerkannten Teil, der darüber hinausgehende Teil bleibt einklagbar; die Frist des § 374 (28 Tage ab dem Beginn nach Z 4) auf den nächsten Werktag verschoben.
 
-**Annahmen:** Alle Wertungen, Lesarten und Tatsachen sind Eingaben (Voreinstellung nur ‚offen‘). Beträge sind Cent. Der Kalender ist `argKalender`.
+**Annahmen:** Alle Wertungen, Lesarten und Tatsachen sind Eingaben (Voreinstellung nur ‚offen‘). Beträge sind Cent. Der Kalender ist `Grundlagen.Fristende.argKalender`.
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026): 47 Mutanten, 45 gültig, 42 getötet, 3 überlebt, 2 ungültig. Die 3 Überlebenden sind gleichwertig: In `zuerkennungPflicht` und `voraussetzungenAbs3` sind Operanden von `Wertung.und` vertauscht (kommutativ, assoziativ), in `privatbeteiligungMoeglich` die Argumente von `Nichtigkeitsgruende.sperrenVerbinden` (symmetrisch). Sätze ohne brechenden Mutanten: `keine_berufung_bei_freispruch` (∀-Satz über den Zweig bei Freispruch von `berufungGegenVerweisungNach366`, eine Konstante ohne Mutanten; der andere Zweig ist durch `verweisung_366_beispiele` gebunden). Definitionen ohne Killer: keine. Definitionen ohne gültigen Mutanten: `ermaessigungBefugt`, `verschlechterungsverbotGiltFuer`, `ungueltigkeitImStrafurteil`, `ehenichtigkeit`, `klagefristNach374`.
+Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026, Lauf nach dem Review): 56 Mutanten, 54 gültig, 51 getötet, 3 überlebt, 2 ungültig. Die 3 Überlebenden sind gleichwertig: In `zuerkennungPflicht` und `ZuspruchPrivatrechtlicheAnsprueche.voraussetzungenAbs3` sind Operanden von `Wertung.und` vertauscht (kommutativ, assoziativ), in `privatbeteiligungMoeglich` die Argumente von `Nichtigkeitsgruende.sperrenVerbinden` (symmetrisch). Der Mutant des Reviews (`aenderungAnsuchenVor` ignoriert für das Strafgericht, ob der Antragsteller Verurteilter oder Rechtsnachfolger ist) ist durch die neuen Beispiele getötet. Sätze ohne brechenden Mutanten: `keine_berufung_bei_freispruch` (∀-Satz über den Zweig bei Freispruch von `berufungGegenVerweisungNach366`, eine Konstante ohne Mutanten; der andere Zweig ist durch `verweisung_366_beispiele` gebunden). Definitionen ohne Killer: keine. Definitionen ohne gültigen Mutanten: `ermaessigungBefugt`, `verschlechterungsverbotGiltFuer`, `ungueltigkeitImStrafurteil`, `ehenichtigkeit`, `klagefristNach374`.
 
 ## Nicht modelliert
 
@@ -135,24 +135,30 @@ open AustrianLawLean.ZPO.Wiederaufnahmsklage532 (Lesart534 Anfang534 klagefristE
 
 /-! ## § 366: Zuspruch und Verweisung -/
 
-/-- Das Ergebnis der Entscheidung über einen Anspruch in Cent: der zuerkannte Teil und der auf den Zivilrechtsweg verwiesene Rest. -/
+/-- Das Ergebnis der Entscheidung über einen Anspruch in Cent: der zuerkannte Teil, der auf den Zivilrechtsweg verwiesene Rest und der Teil, über den das Modell nichts entscheidet, solange die Wertung der Beweisaufnahme (§ 366 Abs 2 Satz 2) offen ist (`offen`: dann ist unentschieden, ob dieser Teil
+    zuerkannt oder verwiesen wird; sonst 0). -/
 structure Zuspruch where
   zuerkannt : Nat
   verwiesen : Nat
+  offen : Nat
   deriving DecidableEq, Repr
 
 /-- § 366 Abs 1, Abs 2 Satz 1 und Satz 2 (mit RS0101311) und § 369 Abs 1: Wird der Angeklagte freigesprochen, ist der Privatbeteiligte mit seinen Ansprüchen auf den Zivilrechtsweg zu verweisen (Abs 1: alles wird verwiesen). Wird er
     verurteilt, ist im Urteil über die privatrechtlichen Ansprüche zu entscheiden (Abs 2 Satz 1); das Strafgericht darf nur dann über privatrechtliche Ansprüche absprechen, wenn es den Angeklagten gleichzeitig wegen der Straftat verurteilt, aus der die
     Ansprüche abgeleitet werden (RS0101311). Bieten die Ergebnisse keine ausreichende Grundlage für eine auch nur teilweise Beurteilung, ist der Privatbeteiligte auf den Zivilrechtsweg zu verweisen, es sei denn, dass die erforderlichen Entscheidungsgrundlagen durch eine die Entscheidung in
-    der Schuld- und Straffrage nicht erheblich verzögernde Beweisaufnahme ermittelt werden können (Abs 2 Satz 2). Ist nur ein Teil beurteilbar (`grundlage`, der zuverlässig bestimmbare Betrag nach § 369 Abs 1; mit der Beweisaufnahme `grundlageNachBeweisaufnahme`, wenn sie die Entscheidung nicht erheblich verzögert), wird dieser Teil zuerkannt und der Rest verwiesen. Der Zuspruch
-    übersteigt nie den begehrten Betrag (`begehrt`).
+    der Schuld- und Straffrage nicht erheblich verzögernde Beweisaufnahme ermittelt werden können (Abs 2 Satz 2). Ist nur ein Teil beurteilbar (die Grundlage ist der zuverlässig bestimmbare Betrag nach § 369 Abs 1, die Grundlage nach der Beweisaufnahme der Betrag, der mit ihr zuverlässig bestimmbar wird), wird dieser Teil zuerkannt und der Rest verwiesen. Ob die Beweisaufnahme die Entscheidung
+    in der Schuld- und Straffrage nicht erheblich verzögert, ist eine Wertung des Gerichts (Eingabe): `ja` zählt die Grundlage nach der Beweisaufnahme mit; `nein` nur die Grundlage ohne sie; bei `offen` wird nur der sicher beurteilbare Teil (Grundlage ohne Beweisaufnahme) zuerkannt, der Unterschied zur Grundlage nach der Beweisaufnahme bleibt als `offen`
+    (Feld `Zuspruch.offen`), der Rest wird verwiesen. Der Zuspruch übersteigt nie den begehrten Betrag, und zuerkannt, verwiesen und offen ergeben zusammen den begehrten Betrag.
     * @key p366/abs1
     * @key p366/abs2/satz1
     * @key p366/abs2/satz2 -/
-def zuspruch (verurteilt : Bool) (begehrt grundlage grundlageNachBeweisaufnahme : Nat) (beweisaufnahmeOhneErheblicheVerzoegerung : Bool) : Zuspruch :=
-  let verfuegbar := if beweisaufnahmeOhneErheblicheVerzoegerung then max grundlage grundlageNachBeweisaufnahme else grundlage
-  let z := if verurteilt then min begehrt verfuegbar else 0
-  ⟨z, begehrt - z⟩
+def zuspruch (verurteilt : Bool) (begehrt grundlage grundlageNachBeweisaufnahme : Nat) (beweisaufnahmeOhneErheblicheVerzoegerung : Wertung) : Zuspruch :=
+  let sicher := if verurteilt then min begehrt grundlage else 0
+  let moeglich := if verurteilt then min begehrt (max grundlage grundlageNachBeweisaufnahme) else 0
+  match beweisaufnahmeOhneErheblicheVerzoegerung with
+  | .ja => ⟨moeglich, begehrt - moeglich, 0⟩
+  | .nein => ⟨sicher, begehrt - sicher, 0⟩
+  | .offen => ⟨sicher, begehrt - moeglich, moeglich - sicher⟩
 
 /-- § 369 Abs 1: Wenn der dem Opfer entzogene Gegenstand oder Vermögenswert nicht mehr zurückgestellt werden kann, sowie in allen Fällen, in denen es sich um den Ersatz eines erlittenen Schadens oder entgangenen Gewinnes oder um Tilgung einer
     verursachten Beleidigung handelt (§ 1323 ABGB), ist im Strafurteil die Schadloshaltung oder Genugtuung zuzuerkennen, wenn sowohl ihr Betrag als auch die Person, der sie gebührt, mit Zuverlässigkeit bestimmt werden kann. Ist der Anspruch ein Ersatz- oder
@@ -313,12 +319,13 @@ def exekutionUnmittelbar (rechtskraftAngemerkt : Bool) : Ausgang := hinreichend 
 def titelAusAufhebungDerBeschlagnahme (aufhebungDerBeschlagnahme : Bool) : Ausgang := if aufhebungDerBeschlagnahme then .ausgeschlossen else .nichtGeregelt
 
 /-- § 374: Um Änderung des rechtskräftigen strafgerichtlichen Ausspruchs über privatrechtliche Ansprüche wegen neu aufgefundener Beweismittel sowie um Aufhebung seiner Vollstreckung wegen eines nachgefolgten Tatumstands kann außer dem Fall einer aus anderen Gründen stattfindenden Wiederaufnahme des Strafverfahrens vom Verurteilten und
-    dessen Rechtsnachfolgern nur vor dem Zivilrichter angesucht werden. Vor dem Zivilrichter `besteht` die Möglichkeit für den Verurteilten und seine Rechtsnachfolger; vor dem Strafgericht ist sie `ausgeschlossen`, außer bei einer aus anderen Gründen stattfindenden Wiederaufnahme (dann `nichtGeregelt`).
+    dessen Rechtsnachfolgern nur vor dem Zivilrichter angesucht werden. Vor dem Zivilrichter `besteht` die Möglichkeit für den Verurteilten und seine Rechtsnachfolger; vor dem Strafgericht ist sie für den Verurteilten und seine Rechtsnachfolger `ausgeschlossen`, außer bei einer aus anderen Gründen stattfindenden Wiederaufnahme (dann `nichtGeregelt`). Für andere Antragsteller beschränkt der Text nichts
+    (`nichtGeregelt`, kein Umkehrschluss).
     * @key p374/t1 -/
 def aenderungAnsuchenVor (g : Gericht371) (verurteilterOderRechtsnachfolger wiederaufnahmeAusAnderenGruenden : Bool) : Ausgang :=
   match g with
   | .zivilgericht => hinreichend verurteilterOderRechtsnachfolger
-  | .strafgericht => if wiederaufnahmeAusAnderenGruenden then .nichtGeregelt else .ausgeschlossen
+  | .strafgericht => if verurteilterOderRechtsnachfolger && !wiederaufnahmeAusAnderenGruenden then .ausgeschlossen else .nichtGeregelt
 
 /-- Rechtsprechung (RS0001896, RS0101271) zu § 374: Dem Verurteilten stehen die Wiederaufnahmsklage nach den §§ 530 ff ZPO und die Oppositionsklage nach § 35 EO zu; die Frist des § 534 Abs 2 Z 4 ZPO ist zu beachten (Beginn und Ende nach `Wiederaufnahmsklage532.klagefristEnde534` mit dem Anfang der Z 4: der Tag, an dem die Partei imstande war, und die Zustellung der Entscheidung des Vorprozesses).
     * Rechtsprechung zu § 374. -/
@@ -328,20 +335,36 @@ def klagefristNach374 (k : Fristkalender) (l : Lesart534) (imstande zustellungDe
 /-! ## Sätze -/
 
 /-- Der Zuspruch geht nie über den begehrten Betrag, für jede Grundlage und jede Beweisaufnahme. -/
-theorem zuspruch_nie_ueber_begehrt (v : Bool) (b g g' : Nat) (e : Bool) : (zuspruch v b g g' e).zuerkannt ≤ b := by
+theorem zuspruch_nie_ueber_begehrt (v : Bool) (b g g' : Nat) (e : Wertung) : (zuspruch v b g g' e).zuerkannt ≤ b := by
   cases v <;> cases e <;> simp [zuspruch] <;> omega
 
-/-- Zuerkanntes und Verwiesenes ergeben genau den begehrten Betrag (nichts geht verloren). -/
-theorem zuspruch_vollstaendig (v : Bool) (b g g' : Nat) (e : Bool) : (zuspruch v b g g' e).zuerkannt + (zuspruch v b g g' e).verwiesen = b := by
+/-- Zuerkanntes, Verwiesenes und Offenes ergeben genau den begehrten Betrag (nichts geht verloren). -/
+theorem zuspruch_vollstaendig (v : Bool) (b g g' : Nat) (e : Wertung) : (zuspruch v b g g' e).zuerkannt + (zuspruch v b g g' e).verwiesen + (zuspruch v b g g' e).offen = b := by
   cases v <;> cases e <;> simp [zuspruch] <;> omega
+
+/-- Ist die Wertung der Beweisaufnahme entschieden (`ja` oder `nein`), bleibt nichts offen. -/
+theorem zuspruch_entschieden_nichts_offen (v : Bool) (b g g' : Nat) (e : Wertung) (h : e ≠ .offen) : (zuspruch v b g g' e).offen = 0 := by
+  cases v <;> cases e <;> simp_all [zuspruch]
+
+/-- Bei offener Wertung wird nie mehr zuerkannt als bei `nein` und nie weniger als bei `ja` (der sicher beurteilbare Teil liegt zwischen beiden Entscheidungen). -/
+theorem zuspruch_offen_zwischen (v : Bool) (b g g' : Nat) :
+    (zuspruch v b g g' .offen).zuerkannt = (zuspruch v b g g' .nein).zuerkannt ∧
+    (zuspruch v b g g' .offen).zuerkannt + (zuspruch v b g g' .offen).offen = (zuspruch v b g g' .ja).zuerkannt := by
+  cases v <;> simp [zuspruch] <;> omega
 
 /-- Bei Freispruch wird nichts zuerkannt: Alles wird auf den Zivilrechtsweg verwiesen. -/
-theorem freispruch_alles_verwiesen (b g g' : Nat) (e : Bool) : zuspruch false b g g' e = ⟨0, b⟩ := by
-  simp [zuspruch]
+theorem freispruch_alles_verwiesen (b g g' : Nat) (e : Wertung) : zuspruch false b g g' e = ⟨0, b, 0⟩ := by
+  cases e <;> simp [zuspruch]
 
 /-- Der ermäßigte Betrag ist nie höher als der angegebene. -/
 theorem ermaessigung_nie_hoeher (a f : Nat) : ermaessigterBetrag a f ≤ a := by
   unfold ermaessigterBetrag; omega
+
+/-- § 374: Vor dem Strafgericht ist das Ansuchen nur für den Verurteilten und seine Rechtsnachfolger ausgeschlossen: Für jeden anderen Antragsteller (und jede Eingabe zur Wiederaufnahme) sagt der Text nichts (`nichtGeregelt`), und `ausgeschlossen` folgt nur bei einem Verurteilten oder Rechtsnachfolger. -/
+theorem aenderung_374_strafgericht_nur_verurteilter (w : Bool) :
+    aenderungAnsuchenVor .strafgericht false w = .nichtGeregelt ∧
+    (aenderungAnsuchenVor .strafgericht true w = .ausgeschlossen → w = false) := by
+  cases w <;> simp [aenderungAnsuchenVor]
 
 /-- Brücke zu `RechtsmittelBerechtigte.berufungGegenVerweisung`: Der Privatbeteiligte und seine Erben haben die Berufung genau dann, wenn die Voraussetzungen des § 366 Abs 3 erfüllt sind (für jede Wertung entscheidet `vonWertungAusloesend`). -/
 theorem berufung_gegen_verweisung_bruecke (w : Wertung) :
@@ -354,11 +377,12 @@ theorem keine_berufung_bei_freispruch (b : Rechtsmittelwerber) (w : Wertung) : b
   rfl
 
 /-- Beispiele zum Zuspruch (Beträge in Cent): Verurteilung, begehrt 100 000, Grundlage 60 000: Zuspruch 60 000, Rest 40 000 verwiesen; Grundlage höher als begehrt: Zuspruch nur der begehrte Betrag; ohne Grundlage alles verwiesen; mit Beweisaufnahme
-    ohne erhebliche Verzögerung erhöht sich die Grundlage, sonst nicht; bei Freispruch alles verwiesen; die Pflicht zur Zuerkennung nach § 369 Abs 1; die Ermäßigung. -/
+    ohne erhebliche Verzögerung erhöht sich die Grundlage, sonst nicht, und bei offener Wertung bleibt der Unterschied offen; bei Freispruch alles verwiesen; die Pflicht zur Zuerkennung nach § 369 Abs 1; die Ermäßigung. -/
 theorem zuspruch_beispiele :
-    zuspruch true 100000 60000 0 false = ⟨60000, 40000⟩ ∧ zuspruch true 100000 150000 0 false = ⟨100000, 0⟩ ∧ zuspruch true 100000 0 0 false = ⟨0, 100000⟩ ∧
-    zuspruch true 100000 0 80000 true = ⟨80000, 20000⟩ ∧ zuspruch true 100000 0 80000 false = ⟨0, 100000⟩ ∧ zuspruch true 100000 60000 80000 true = ⟨80000, 20000⟩ ∧
-    zuspruch false 100000 60000 0 false = ⟨0, 100000⟩ ∧
+    zuspruch true 100000 60000 0 .nein = ⟨60000, 40000, 0⟩ ∧ zuspruch true 100000 150000 0 .nein = ⟨100000, 0, 0⟩ ∧ zuspruch true 100000 0 0 .nein = ⟨0, 100000, 0⟩ ∧
+    zuspruch true 100000 0 80000 .ja = ⟨80000, 20000, 0⟩ ∧ zuspruch true 100000 0 80000 .nein = ⟨0, 100000, 0⟩ ∧ zuspruch true 100000 60000 80000 .ja = ⟨80000, 20000, 0⟩ ∧
+    zuspruch true 100000 60000 80000 .offen = ⟨60000, 20000, 20000⟩ ∧ zuspruch true 100000 0 80000 .offen = ⟨0, 20000, 80000⟩ ∧ zuspruch true 100000 60000 0 .offen = ⟨60000, 40000, 0⟩ ∧
+    zuspruch false 100000 60000 80000 .offen = ⟨0, 100000, 0⟩ ∧ zuspruch false 100000 60000 0 .nein = ⟨0, 100000, 0⟩ ∧
     zuerkennungPflicht true .ja .ja = .besteht ∧ zuerkennungPflicht true .nein .ja = .nichtGeregelt ∧ zuerkennungPflicht true .ja .nein = .nichtGeregelt ∧
     zuerkennungPflicht false .ja .ja = .nichtGeregelt ∧ zuerkennungPflicht true .offen .ja = .offen ∧
     ermaessigungBefugt .ja = .besteht ∧ ermaessigungBefugt .nein = .nichtGeregelt ∧ ermaessigungBefugt .offen = .offen ∧
@@ -399,6 +423,7 @@ theorem rechtskraft_371_beispiele :
     titelAusAufhebungDerBeschlagnahme true = .ausgeschlossen ∧ titelAusAufhebungDerBeschlagnahme false = .nichtGeregelt ∧
     aenderungAnsuchenVor .zivilgericht true false = .besteht ∧ aenderungAnsuchenVor .zivilgericht false false = .nichtGeregelt ∧
     aenderungAnsuchenVor .strafgericht true false = .ausgeschlossen ∧ aenderungAnsuchenVor .strafgericht true true = .nichtGeregelt ∧
+    aenderungAnsuchenVor .strafgericht false false = .nichtGeregelt ∧ aenderungAnsuchenVor .strafgericht false true = .nichtGeregelt ∧
     klagefristNach374 (argKalender .offen) .wortlaut (tagNr 2026 12 10) (tagNr 2026 12 14) = tagNr 2027 1 7 ∧
     klagefristNach374 (argKalender .offen) .rechtsprechung (tagNr 2026 12 10) (tagNr 2026 12 14) = tagNr 2027 1 11 := by
   decide +kernel

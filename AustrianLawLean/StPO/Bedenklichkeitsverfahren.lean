@@ -69,7 +69,7 @@ Gelesen und nicht übernommen:
 
 **Rechtsprechung:** OGH RS0101209 (`ECLI:AT:OGH0002:1926:RS0101209`): »so genügt für die Klage des Beschuldigten gegen den Bundesschatz auf Herausgabe dieser Gegenstände der Beweis der Glaubwürdigkeit der Rechtmäßigkeit seines Besitzes.« Dagegen OGH RS0049837 (`ECLI:AT:OGH0002:1965:RS0049837`): »Er hat aber im Zuge des Prozesses den Beweis der Rechtmäßigkeit seines Besitzes zu erbringen.«
 
-**Modell:** Beide Rechtssätze stammen aus derselben Zeit (Altersvermerk, Wortlaut der damaligen Fassung nicht verglichen; der Volltext der Entscheidungen ist nicht gelesen). RS0101209 nennt den Fall, dass das Strafgericht den Beschluss nach § 378 gefasst hat, und lässt dann den Beweis der Glaubwürdigkeit genügen; RS0049837 nennt die Ablehnung des Antrags auf Ausfolgung ganz allgemein und verlangt den Beweis der Rechtmäßigkeit. Das Modell liest RS0101209 als Sonderregel für den Fall des Beschlusses und RS0049837 als Regel für die übrigen Ablehnungen (Lesart, ungeprüft ohne Volltext); ob RS0049837 auch den Fall des Beschlusses erfasst, sagt der Rechtssatz nicht.
+**Modell:** Beide Rechtssätze stammen aus derselben Zeit (Altersvermerk, Wortlaut der damaligen Fassung nicht verglichen; der Volltext der Entscheidungen ist nicht gelesen). RS0101209 nennt den Fall, dass das Strafgericht den Beschluss nach § 378 gefasst hat, und lässt dann den Beweis der Glaubwürdigkeit genügen; RS0049837 nennt die Ablehnung des Antrags auf Ausfolgung ganz allgemein und verlangt den Beweis der Rechtmäßigkeit. Ob RS0049837 auch den Fall des Beschlusses erfasst, sagt der Rechtssatz nicht, der Volltext ist nicht gelesen: Das Modell führt es als Lesart-Eingabe (herausgabeklageBeweisGenuegt); erfasst er ihn, widersprechen sich die Rechtssätze bei bewiesener Glaubwürdigkeit und nicht bewiesener Rechtmäßigkeit (Ergebnis offen), sonst gilt im Fall des Beschlusses allein RS0101209; bleibt die Lesart offen und gehen die Lesarten verschieden aus, ist das Ergebnis offen.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
@@ -92,7 +92,7 @@ Gelesen und nicht übernommen:
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026): 59 Mutanten, 53 gültig, 49 getötet, 4 überlebt, 6 ungültig. Die 4 Überlebenden sind gleichwertig: In `beschlagnahmeFremderWerte`, `ediktUndBeschreibung` und `beschreibungEntspricht` sind Operanden von `Wertung.und` vertauscht (kommutativ), in `verwertungVorEdiktablauf` die Argumente von `Nichtigkeitsgruende.anlaesseVerbinden` (symmetrisch und assoziativ, für alle Belegungen geprüft). Sätze ohne brechenden Mutanten: keine. Definitionen ohne Killer: `verwertungVorEdiktablauf` (der einzige gültige Mutant ist gleichwertig). Definitionen ohne gültigen Mutanten: `gemeinsamesEdiktMoeglich`, `verwertungsweiseZulaessig`, `anspruchAufKaufpreis`.
+Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026, Lauf nach dem Review): 63 Mutanten, 56 gültig, 52 getötet, 4 überlebt, 7 ungültig. Die 4 Überlebenden sind gleichwertig: In `beschlagnahmeFremderWerte`, `ediktUndBeschreibung` und `beschreibungEntspricht` sind Operanden von `Wertung.und` vertauscht (kommutativ), in `verwertungVorEdiktablauf` die Argumente von `Nichtigkeitsgruende.anlaesseVerbinden` (symmetrisch und assoziativ, für alle Belegungen geprüft). Sätze ohne brechenden Mutanten: keine. Definitionen ohne Killer: `verwertungVorEdiktablauf` (der einzige gültige Mutant ist gleichwertig). Definitionen ohne gültigen Mutanten: `gemeinsamesEdiktMoeglich`, `verwertungsweiseZulaessig`, `anspruchAufKaufpreis`.
 
 ## Nicht modelliert
 
@@ -162,7 +162,7 @@ def aufforderungImEdikt (fordertZurMeldungAuf fordertZumNachweisAuf : Bool) (fri
 def meldefristEnde (k : Fristkalender) (bekanntmachung : { d : Datum // d.gueltig = true }) : Tag :=
   fristende k (bekanntmachung.val.plusJahre 1).toTag 0
 
-/-- Die Meldung am Tag `tag` ist rechtzeitig, wenn sie spätestens am Ende der Ediktalfrist erfolgt (§ 376 Abs 1 Satz 2, § 84 Abs 1 Z 5). -/
+/-- Eine Meldung an einem Tag ist rechtzeitig, wenn sie spätestens am Ende der Ediktalfrist erfolgt (§ 376 Abs 1 Satz 2, § 84 Abs 1 Z 5). -/
 def meldungRechtzeitig (k : Fristkalender) (bekanntmachung : { d : Datum // d.gueltig = true }) (tag : Tag) : Bool :=
   decide (tag ≤ meldefristEnde k bekanntmachung)
 
@@ -212,28 +212,42 @@ def staatlichesVerwertungsrecht (verfallenOderEingezogen : Bool) : Ausgang := hi
 
 /-! ## § 378: Ausfolgung an den Beschuldigten -/
 
-/-- Die Ediktalfrist ist am Tag `heute` abgelaufen, wenn ihr Ende vor diesem Tag liegt (§ 376 Abs 1 Satz 2). -/
+/-- Die Ediktalfrist ist an einem Stichtag abgelaufen, wenn ihr Ende vor diesem Tag liegt (§ 376 Abs 1 Satz 2). -/
 def ediktalfristAbgelaufen (k : Fristkalender) (bekanntmachung : { d : Datum // d.gueltig = true }) (heute : Tag) : Bool :=
   decide (meldefristEnde k bekanntmachung < heute)
 
-/-- Niemand hat binnen der Ediktalfrist ein Recht dargetan: Keine der Meldungen (Tage) liegt innerhalb der Frist (§ 378). -/
-def niemandTutRechtDar (k : Fristkalender) (bekanntmachung : { d : Datum // d.gueltig = true }) (meldungen : List Tag) : Bool :=
-  meldungen.all (fun t => !meldungRechtzeitig k bekanntmachung t)
+/-- Eine Meldung auf das Edikt (§ 376 Abs 1 Satz 2): der Tag der Meldung und die Wertung des Gerichts, ob damit ein Recht dargetan ist, also ob der Eigentümer sich gemeldet und sein Recht nachgewiesen hat (Eingabe: eine Meldung allein tut ein Recht nicht dar). -/
+structure Meldung378 where
+  tag : Tag
+  rechtDargetan : Wertung
 
-/-- § 378: Wenn binnen der Ediktalfrist niemand ein Recht auf die beschriebenen Gegenstände dartut, sind sie, wenn sie aber der Dringlichkeit wegen verkauft wurden, ihr Erlös, dem Beschuldigten auf sein Verlangen auszufolgen, sofern nicht durch einen Beschluss des Gerichts erster Instanz ausgesprochen ist, dass die Rechtmäßigkeit des Besitzes nicht glaubwürdig sei. Ist die Ediktalfrist abgelaufen, hat niemand binnen ihrer ein Recht dargetan und verlangt der Beschuldigte die Ausfolgung, besteht die Pflicht; ein solcher Beschluss schließt sie aus (Ausnahme); sonst sagt der Satz nichts.
+/-- Niemand hat binnen der Ediktalfrist ein Recht dargetan (§ 378; Wertung): Eine Meldung zählt nur, wenn sie innerhalb der Frist liegt und mit ihr ein Recht dargetan ist (Meldung und Nachweis nach § 376 Abs 1 Satz 2); eine verspätete Meldung oder eine ohne Nachweis hindert nicht (`ja`), eine rechtzeitige mit dargetanem Recht ist `nein`, ein offenes Darlegen macht das Ergebnis `offen`, soweit nichts anderes feststeht. -/
+def niemandTutRechtDar (k : Fristkalender) (bekanntmachung : { d : Datum // d.gueltig = true }) (meldungen : List Meldung378) : Wertung :=
+  meldungen.foldr (fun m acc => Wertung.und (if meldungRechtzeitig k bekanntmachung m.tag then Wertung.nicht m.rechtDargetan else Wertung.ja) acc) Wertung.ja
+
+/-- § 378: Wenn binnen der Ediktalfrist niemand ein Recht auf die beschriebenen Gegenstände dartut, sind sie, wenn sie aber der Dringlichkeit wegen verkauft wurden, ihr Erlös, dem Beschuldigten auf sein Verlangen auszufolgen, sofern nicht durch einen Beschluss des Gerichts erster Instanz ausgesprochen ist, dass die Rechtmäßigkeit des Besitzes nicht glaubwürdig sei. Ist die Ediktalfrist abgelaufen, hat niemand binnen ihrer ein Recht dargetan (eine rechtzeitige Meldung ohne Nachweis tut es nicht dar; Wertung je Meldung) und verlangt der Beschuldigte die Ausfolgung, besteht die Pflicht; ein solcher Beschluss schließt sie aus (Ausnahme); sonst sagt der Satz nichts; ein offenes Darlegen macht das Ergebnis `offen`.
     * @key p378/t1 -/
-def ausfolgungAnBeschuldigten (k : Fristkalender) (bekanntmachung : { d : Datum // d.gueltig = true }) (heute : Tag) (meldungen : List Tag) (beschuldigterVerlangt beschlussNichtGlaubwuerdigErgangen : Bool) : Ausgang :=
+def ausfolgungAnBeschuldigten (k : Fristkalender) (bekanntmachung : { d : Datum // d.gueltig = true }) (heute : Tag) (meldungen : List Meldung378) (beschuldigterVerlangt beschlussNichtGlaubwuerdigErgangen : Bool) : Ausgang :=
   geltendmachungMoeglich (if beschlussNichtGlaubwuerdigErgangen then .ausgeschlossen else .nichtGeregelt)
-    (hinreichend (ediktalfristAbgelaufen k bekanntmachung heute && niemandTutRechtDar k bekanntmachung meldungen && beschuldigterVerlangt))
+    (vonWertungHinreichend (Wertung.und (Wertung.ofBool (ediktalfristAbgelaufen k bekanntmachung heute && beschuldigterVerlangt)) (niemandTutRechtDar k bekanntmachung meldungen)))
 
 /-- Rechtsprechung (RS0049837, zweiter Teil) zu § 375: Auch dann, wenn der Antrag des Verurteilten auf Ausfolgung der von ihm in Anspruch genommenen Gegenstände abgelehnt wird, bleibt diesem die Klage auf Herausgabe gegen die Republik Österreich: Wird der Antrag abgelehnt, besteht die Klage; sonst sagt der Rechtssatz nichts.
     * Rechtsprechung zu § 375. -/
 def herausgabeklageGegenBund (antragAufAusfolgungAbgelehnt : Bool) : Ausgang := hinreichend antragAufAusfolgungAbgelehnt
 
-/-- Rechtsprechung (RS0101209, RS0049837) zu § 378: Hat das Strafgericht den Beschluss gefasst, dass die Rechtmäßigkeit des Besitzes nicht glaubwürdig ist, genügt für die Klage des Beschuldigten gegen den Bund auf Herausgabe der Beweis der Glaubwürdigkeit der Rechtmäßigkeit seines Besitzes (hinreichend: Wertung `ja` ergibt besteht, `nein` nichts, `offen` bleibt offen). Wird der Antrag sonst abgelehnt, hat er den Beweis der Rechtmäßigkeit zu erbringen (notwendig: Wertung `nein` schließt aus, `ja` entscheidet allein nichts). Die Trennung beider Fälle ist Lesart (siehe Spannungen).
+/-- Rechtsprechung (RS0101209, RS0049837) zu § 378: Hat das Strafgericht den Beschluss gefasst, dass die Rechtmäßigkeit des Besitzes nicht glaubwürdig ist, genügt für die Klage des Beschuldigten gegen den Bund auf Herausgabe der Beweis der Glaubwürdigkeit der Rechtmäßigkeit seines Besitzes (RS0101209, hinreichend: Wertung `ja` ergibt besteht, `nein` nichts, `offen` bleibt offen). Wird der Antrag auf Ausfolgung abgelehnt, hat er im Prozess den Beweis der Rechtmäßigkeit zu erbringen (RS0049837, notwendig: Wertung `nein` schließt aus, `ja` entscheidet allein nichts); ohne den Beschluss gilt allein dieser Rechtssatz.
+    Ob RS0049837 auch den Fall des Beschlusses erfasst, sagt der Rechtssatz nicht (die Volltexte sind nicht gelesen): Das ist eine Lesart (Eingabe, Wertung). Erfasst er ihn (`ja`), gelten im Fall des Beschlusses beide Rechtssätze; sie widersprechen einander, wenn die Glaubwürdigkeit bewiesen ist, die Rechtmäßigkeit aber nicht (hinreichend gegen notwendig: `offen`). Erfasst er ihn nicht (`nein`), gilt im Fall des Beschlusses allein RS0101209. Ist die Lesart `offen`, bleibt es `offen`, wenn beide Lesarten verschieden ausgehen.
     * Rechtsprechung zu §§ 375 und 378. -/
-def herausgabeklageBeweisGenuegt (beschlussNichtGlaubwuerdigErgangen : Bool) (glaubwuerdigkeitBewiesen rechtmaessigkeitBewiesen : Wertung) : Ausgang :=
-  if beschlussNichtGlaubwuerdigErgangen then vonWertungHinreichend glaubwuerdigkeitBewiesen else vonWertungNotwendig rechtmaessigkeitBewiesen
+def herausgabeklageBeweisGenuegt (beschlussNichtGlaubwuerdigErgangen : Bool) (rs0049837ErfasstAuchDenFallDesBeschlusses glaubwuerdigkeitBewiesen rechtmaessigkeitBewiesen : Wertung) : Ausgang :=
+  let hinreichendNachRs0101209 := vonWertungHinreichend glaubwuerdigkeitBewiesen
+  let notwendigNachRs0049837 := vonWertungNotwendig rechtmaessigkeitBewiesen
+  if beschlussNichtGlaubwuerdigErgangen then
+    let beideRechtssaetze := if hinreichendNachRs0101209 = .nichtGeregelt then notwendigNachRs0049837 else if notwendigNachRs0049837 = .nichtGeregelt then hinreichendNachRs0101209 else .offen
+    match rs0049837ErfasstAuchDenFallDesBeschlusses with
+    | .ja => beideRechtssaetze
+    | .nein => hinreichendNachRs0101209
+    | .offen => if beideRechtssaetze = hinreichendNachRs0101209 then hinreichendNachRs0101209 else .offen
+  else notwendigNachRs0049837
 
 /-- Rechtsprechung (RS0046048) zu § 378: Für die Klage auf Feststellung des Eigentums an Gegenständen, hinsichtlich derer das Strafgericht das Ediktalverfahren eingeleitet und ausgesprochen hat, dass die Rechtmäßigkeit des Besitzes des Beschuldigten nicht glaubwürdig sei, ist der Rechtsweg zulässig: Sind beide Voraussetzungen erfüllt, besteht die Zulässigkeit; sonst sagt der Rechtssatz nichts.
     * Rechtsprechung zu § 378. -/
@@ -247,7 +261,7 @@ def rechtswegFeststellungsklage (ediktalverfahrenEingeleitet beschlussNichtGlaub
     * @key p379/t1/satz2 -/
 def veraeusserungUndKaufpreis (anBeschuldigtenAusgefolgt : Bool) : Ausgang := hinreichend (!anBeschuldigtenAusgefolgt)
 
-/-- § 379 Satz 3: Das Ende der dreißig Jahre vom Tage der dritten Einschaltung des Ediktes: `Datum.plusJahre` (bei fehlendem Tag der letzte Tag des Monats), verschoben nach dem Rahmen `r` (Eingabe; Annahme: die Voreinstellung des Zivilrechts, `Regel.zivilrecht`). Der Tag der dritten Einschaltung ist ein Kalendertag (`Datum.gueltig`).
+/-- § 379 Satz 3: Das Ende der dreißig Jahre vom Tage der dritten Einschaltung des Ediktes: `Datum.plusJahre` (bei fehlendem Tag der letzte Tag des Monats), verschoben nach dem Rahmen, den der Aufrufer angibt (Eingabe; Annahme: die Voreinstellung des Zivilrechts, `Regel.zivilrecht`). Der Tag der dritten Einschaltung ist ein Kalendertag (`Datum.gueltig`).
     * @key p379/t1/satz3 -/
 def klagefrist379 (r : Regel) (k : Fristkalender) (dritteEinschaltung : { d : Datum // d.gueltig = true }) : Ende :=
   r.ende k (dritteEinschaltung.val.plusJahre 30).toTag
@@ -268,24 +282,32 @@ theorem angemeldeter_anspruch_sperrt_edikt (a : Wertung) (b e : Bool) : ediktUnd
   cases a <;> cases b <;> cases e <;> decide
 
 /-- Die Ausfolgung an den Beschuldigten ist bei einem Beschluss, dass die Rechtmäßigkeit des Besitzes nicht glaubwürdig ist, nie gegeben, für jede Eingabe (§ 378). -/
-theorem beschluss_sperrt_ausfolgung (k : Fristkalender) (b : { d : Datum // d.gueltig = true }) (h : Tag) (m : List Tag) (v : Bool) :
+theorem beschluss_sperrt_ausfolgung (k : Fristkalender) (b : { d : Datum // d.gueltig = true }) (h : Tag) (m : List Meldung378) (v : Bool) :
     ausfolgungAnBeschuldigten k b h m v true = .ausgeschlossen := by
-  cases ediktalfristAbgelaufen k b h && niemandTutRechtDar k b m && v <;> simp [ausfolgungAnBeschuldigten, geltendmachungMoeglich, hinreichend]
+  unfold ausfolgungAnBeschuldigten
+  cases hw : Wertung.und (Wertung.ofBool (ediktalfristAbgelaufen k b h && v)) (niemandTutRechtDar k b m) <;> simp [vonWertungHinreichend, geltendmachungMoeglich]
 
 /-- Vor Ablauf der Ediktalfrist besteht die Ausfolgung nie, für jede Eingabe (§ 378: ‚binnen der Ediktalfrist‘). -/
-theorem keine_ausfolgung_vor_ablauf (k : Fristkalender) (b : { d : Datum // d.gueltig = true }) (h : Tag) (hh : h ≤ meldefristEnde k b) (m : List Tag) (v e : Bool) :
+theorem keine_ausfolgung_vor_ablauf (k : Fristkalender) (b : { d : Datum // d.gueltig = true }) (h : Tag) (hh : h ≤ meldefristEnde k b) (m : List Meldung378) (v e : Bool) :
     ausfolgungAnBeschuldigten k b h m v e ≠ .besteht := by
   have : ediktalfristAbgelaufen k b h = false := by
     simp [ediktalfristAbgelaufen]
     exact hh
-  cases e <;> simp [ausfolgungAnBeschuldigten, geltendmachungMoeglich, this, hinreichend]
+  cases e <;> simp [ausfolgungAnBeschuldigten, geltendmachungMoeglich, this, Wertung.ofBool, Wertung.und, vonWertungHinreichend]
 
-/-- Eine Meldung innerhalb der Ediktalfrist verhindert die Ausfolgung an den Beschuldigten, für jede Eingabe: Hat jemand rechtzeitig ein Recht dargetan, besteht die Pflicht nicht. -/
-theorem rechtzeitige_meldung_verhindert_ausfolgung (k : Fristkalender) (b : { d : Datum // d.gueltig = true }) (h t : Tag) (ht : meldungRechtzeitig k b t = true) (m : List Tag) (v e : Bool) :
-    ausfolgungAnBeschuldigten k b h (t :: m) v e ≠ .besteht := by
-  have : niemandTutRechtDar k b (t :: m) = false := by
-    simp [niemandTutRechtDar, ht]
-  cases e <;> simp [ausfolgungAnBeschuldigten, geltendmachungMoeglich, this, hinreichend]
+/-- Eine Meldung innerhalb der Ediktalfrist, mit der ein Recht dargetan ist, verhindert die Ausfolgung an den Beschuldigten, für jede Eingabe: Hat jemand rechtzeitig ein Recht dargetan, besteht die Pflicht nicht. Eine Meldung ohne Nachweis hindert dagegen nicht (siehe `ausfolgung_378_beispiele`). -/
+theorem rechtzeitige_meldung_verhindert_ausfolgung (k : Fristkalender) (b : { d : Datum // d.gueltig = true }) (h t : Tag) (ht : meldungRechtzeitig k b t = true) (m : List Meldung378) (v e : Bool) :
+    ausfolgungAnBeschuldigten k b h (⟨t, .ja⟩ :: m) v e ≠ .besteht := by
+  have : niemandTutRechtDar k b (⟨t, .ja⟩ :: m) = .nein := by
+    simp [niemandTutRechtDar, ht, Wertung.nicht, Wertung.und]
+  unfold ausfolgungAnBeschuldigten
+  rw [this]
+  cases e <;> cases Wertung.ofBool (ediktalfristAbgelaufen k b h && v) <;> simp [geltendmachungMoeglich, Wertung.und, vonWertungHinreichend]
+
+/-- Die Lesart der Beweismaße ändert nichts, wenn kein Beschluss ergangen ist: Dann gilt allein RS0049837 (notwendig), für jede Lesart. -/
+theorem beweismass_ohne_beschluss_unabhaengig_von_lesart (l g r : Wertung) :
+    herausgabeklageBeweisGenuegt false l g r = vonWertungNotwendig r := by
+  cases l <;> simp [herausgabeklageBeweisGenuegt]
 
 /-- Beispiele zu § 375: Beschlagnahme und Edikt bei fremden Werten, deren Eigentümer nicht genannt wird; Eigengeld ausgeschlossen; ein angemeldeter Eigentumsanspruch ohne andere Ansprüche sperrt das Edikt (und verweist auf den Zivilrechtsweg, wenn der Nachweis nicht sofort genügt); offen bleibt offen; die Beschreibung muss beide Anforderungen erfüllen; die Verweisung auf die §§ 367 bis 369. -/
 theorem beschlagnahme_beispiele :
@@ -331,19 +353,26 @@ theorem verwertung_377_beispiele :
     staatlichesVerwertungsrecht true = .besteht ∧ staatlichesVerwertungsrecht false = .nichtGeregelt := by
   decide
 
-/-- Beispiele zu § 378: Bekanntmachung am 17. Oktober 2026, Ende der Ediktalfrist am 18. Oktober 2027. Am 19. Oktober 2027 ohne Meldung und auf Verlangen: Ausfolgung; am 18. Oktober 2027 (Fristende) noch nicht; eine Meldung am 18. Oktober 2027 verhindert sie, eine Meldung am 19. Oktober 2027 nicht; ohne Verlangen nicht; bei einem Beschluss, dass die Rechtmäßigkeit nicht glaubwürdig ist, ausgeschlossen. Die Klage nach Ablehnung des Antrags; das Beweismaß: mit Beschluss genügt die Glaubwürdigkeit, sonst ist der Beweis der Rechtmäßigkeit notwendig; der Rechtsweg für die Feststellungsklage. -/
+/-- Beispiele zu § 378: Bekanntmachung am 17. Oktober 2026, Ende der Ediktalfrist am 18. Oktober 2027. Am 19. Oktober 2027 ohne Meldung und auf Verlangen: Ausfolgung; am 18. Oktober 2027 (Fristende) noch nicht; eine Meldung am 18. Oktober 2027, mit der ein Recht dargetan ist, verhindert sie; eine Meldung am 18. Oktober 2027 ohne Nachweis (Wertung `nein`) verhindert sie nicht, bei offener Wertung ist das Ergebnis offen; eine Meldung am 19. Oktober 2027 verhindert sie nicht; ohne Verlangen nicht; bei einem Beschluss, dass die Rechtmäßigkeit nicht glaubwürdig ist, ausgeschlossen. Die Klage nach Ablehnung des Antrags; das Beweismaß: mit Beschluss genügt die Glaubwürdigkeit, wenn RS0049837 den Fall des Beschlusses nicht erfasst; erfasst er ihn, widersprechen die Rechtssätze einander bei bewiesener Glaubwürdigkeit ohne bewiesene Rechtmäßigkeit (offen); ohne Beschluss ist der Beweis der Rechtmäßigkeit notwendig; der Rechtsweg für die Feststellungsklage. -/
 theorem ausfolgung_378_beispiele :
     ausfolgungAnBeschuldigten (argKalender .offen) ⟨⟨2026, 10, 17⟩, by decide⟩ (tagNr 2027 10 19) [] true false = .besteht ∧
     ausfolgungAnBeschuldigten (argKalender .offen) ⟨⟨2026, 10, 17⟩, by decide⟩ (tagNr 2027 10 18) [] true false = .nichtGeregelt ∧
-    ausfolgungAnBeschuldigten (argKalender .offen) ⟨⟨2026, 10, 17⟩, by decide⟩ (tagNr 2027 10 19) [tagNr 2027 10 18] true false = .nichtGeregelt ∧
-    ausfolgungAnBeschuldigten (argKalender .offen) ⟨⟨2026, 10, 17⟩, by decide⟩ (tagNr 2027 10 20) [tagNr 2027 10 19] true false = .besteht ∧
+    ausfolgungAnBeschuldigten (argKalender .offen) ⟨⟨2026, 10, 17⟩, by decide⟩ (tagNr 2027 10 19) [⟨tagNr 2027 10 18, .ja⟩] true false = .nichtGeregelt ∧
+    ausfolgungAnBeschuldigten (argKalender .offen) ⟨⟨2026, 10, 17⟩, by decide⟩ (tagNr 2027 10 19) [⟨tagNr 2027 10 18, .nein⟩] true false = .besteht ∧
+    ausfolgungAnBeschuldigten (argKalender .offen) ⟨⟨2026, 10, 17⟩, by decide⟩ (tagNr 2027 10 19) [⟨tagNr 2027 10 18, .offen⟩] true false = .offen ∧
+    ausfolgungAnBeschuldigten (argKalender .offen) ⟨⟨2026, 10, 17⟩, by decide⟩ (tagNr 2027 10 19) [⟨tagNr 2027 10 18, .ja⟩, ⟨tagNr 2027 10 10, .offen⟩] true false = .nichtGeregelt ∧
+    ausfolgungAnBeschuldigten (argKalender .offen) ⟨⟨2026, 10, 17⟩, by decide⟩ (tagNr 2027 10 20) [⟨tagNr 2027 10 19, .ja⟩] true false = .besteht ∧
     ausfolgungAnBeschuldigten (argKalender .offen) ⟨⟨2026, 10, 17⟩, by decide⟩ (tagNr 2027 10 19) [] false false = .nichtGeregelt ∧
     ausfolgungAnBeschuldigten (argKalender .offen) ⟨⟨2026, 10, 17⟩, by decide⟩ (tagNr 2027 10 19) [] true true = .ausgeschlossen ∧
     herausgabeklageGegenBund true = .besteht ∧ herausgabeklageGegenBund false = .nichtGeregelt ∧
-    herausgabeklageBeweisGenuegt true .ja .nein = .besteht ∧ herausgabeklageBeweisGenuegt true .nein .ja = .nichtGeregelt ∧
-    herausgabeklageBeweisGenuegt true .offen .nein = .offen ∧
-    herausgabeklageBeweisGenuegt false .ja .nein = .ausgeschlossen ∧ herausgabeklageBeweisGenuegt false .nein .ja = .nichtGeregelt ∧
-    herausgabeklageBeweisGenuegt false .nein .offen = .offen ∧
+    herausgabeklageBeweisGenuegt true .nein .ja .nein = .besteht ∧ herausgabeklageBeweisGenuegt true .nein .nein .ja = .nichtGeregelt ∧
+    herausgabeklageBeweisGenuegt true .nein .offen .nein = .offen ∧
+    herausgabeklageBeweisGenuegt true .ja .ja .nein = .offen ∧ herausgabeklageBeweisGenuegt true .ja .ja .ja = .besteht ∧
+    herausgabeklageBeweisGenuegt true .ja .nein .nein = .ausgeschlossen ∧ herausgabeklageBeweisGenuegt true .ja .nein .ja = .nichtGeregelt ∧
+    herausgabeklageBeweisGenuegt true .offen .ja .nein = .offen ∧ herausgabeklageBeweisGenuegt true .offen .ja .ja = .besteht ∧
+    herausgabeklageBeweisGenuegt true .offen .nein .nein = .offen ∧ herausgabeklageBeweisGenuegt true .offen .nein .ja = .nichtGeregelt ∧
+    herausgabeklageBeweisGenuegt false .nein .ja .nein = .ausgeschlossen ∧ herausgabeklageBeweisGenuegt false .nein .nein .ja = .nichtGeregelt ∧
+    herausgabeklageBeweisGenuegt false .nein .nein .offen = .offen ∧
     rechtswegFeststellungsklage true true = .besteht ∧ rechtswegFeststellungsklage true false = .nichtGeregelt ∧
     rechtswegFeststellungsklage false true = .nichtGeregelt := by
   decide +kernel

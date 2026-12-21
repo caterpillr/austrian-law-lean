@@ -37,7 +37,7 @@ Abgefragt am 21. Dezember 2026 (RIS, Justiz, mit Text, erste 10 Treffer): § 364
 * **OGH RS0103976** (`ECLI:AT:OGH0002:1996:RS0103976`, 11Os123/96; 12Os80/06s (12Os81/06p); 14Os31/20w (14Os32/20t; 14Os41/20s); 12Os86/20v (12Os87/20s; 12Os88/20p); 2025-10-15; zu § 364): »Die Strafprozeßordnung macht keinen Unterschied, ob ein zur Fristversäumung führendes Versehen nicht bloß minderen Grades, das eine Wiedereinsetzung ausschließt, dem Angeklagten oder seinem Verteidiger unterlaufen ist.« Gerechnet in `versehenZugerechnet`.
 * **OGH RS0101272** (`ECLI:AT:OGH0002:1977:RS0101272`, 9Os57/77 (9Os58/77); 10Os132/79; 12Os152/79 (12Os153/79); 11Os152/80; 10Os71/81 (10Os72/81); 13Os90/84; 2025-10-15; zu § 364): »Ein Verschulden des Verteidigers ist dem Angeklagten zuzurechnen.« Gerechnet in `versehenZugerechnet`.
 * **OGH RS0099993** (`ECLI:AT:OGH0002:1995:RS0099993`, 13Os157/95; 13Os2/08f; 14Os153/21p; 14Os5/22z; 15Os129/22t; 13Os42/25p; 2025-09-09; zu § 364): »Selbst eine nach Urteilsverkündung und Rechtsmittelbelehrung abgegebene allgemeine Erklärung "Rechtsmittel erheben zu wollen" (wie sie der Verteidiger behauptet) stellt eine nicht näher spezifizierte Absichtserklärung dar, die die Frist zur Rechtsmittelanmeldung offen lässt, wie etwa ebenso die Erklärung, auf Rechtsmittel nicht zu verzichten oder sich Bedenkzeit vorzubehalten. Tatsächlich wurde daher keine Frist versäumt sondern vom Angeklagten bewusst nicht genützt.« Gerechnet in `fristVersaeumt`.
-* **OGH RS0101250** (`ECLI:AT:OGH0002:1991:RS0101250`, 14Os106/91 (14Os107/91); 13Os165/08a (13Os188/08h); 12Os119/08d; 15Os48/09m (15Os49/09h; 15Os82/09m); 12Os6/09p; 2025-06-04; zu § 364): »Gemäß § 364 Abs 2 StPO hat über die Wiedereinsetzung jenes Gericht zu entscheiden, das zur Entscheidung über das versäumte Rechtsmittel selbst berufen ist. Über eine Berufung gegen das Urteil eines Schöffengerichtes hat aber der Oberste Gerichtshof nur dann abzusprechen, wenn er auch über eine Nichtigkeitsbeschwerde zu befinden hat und nicht nach § 285i StPO vorzugehen ist (§ 296 Abs 1 StPO). Sonst entscheidet über ein solches Rechtsmittel der Gerichtshof zweiter Instanz (§§ 15, 280, 294 f StPO).« Gerechnet in `rechtsmittelgerichtBeiBerufungGegenSchoeffengerichtsurteil` (Auszug).
+* **OGH RS0101250** (`ECLI:AT:OGH0002:1991:RS0101250`, 14Os106/91 (14Os107/91); 13Os165/08a (13Os188/08h); 12Os119/08d; 15Os48/09m (15Os49/09h; 15Os82/09m); 12Os6/09p; 2025-06-04; zu § 364): »Gemäß § 364 Abs 2 StPO hat über die Wiedereinsetzung jenes Gericht zu entscheiden, das zur Entscheidung über das versäumte Rechtsmittel selbst berufen ist. Über eine Berufung gegen das Urteil eines Schöffengerichtes hat aber der Oberste Gerichtshof nur dann abzusprechen, wenn er auch über eine Nichtigkeitsbeschwerde zu befinden hat und nicht nach § 285i StPO vorzugehen ist (§ 296 Abs 1 StPO). Sonst entscheidet über ein solches Rechtsmittel der Gerichtshof zweiter Instanz (§§ 15, 280, 294 f StPO).« Gerechnet in `zustaendigBeiBerufungGegenSchoeffengerichtsurteil` (Auszug).
 * **OGH RS0101310** (`ECLI:AT:OGH0002:1990:RS0101310`, 12Os19/90; 11Os66/03; 13Os120/07g; 11Os14/08f (11Os15/08b); 12Os83/08k (12Os107/08i); 12Os8/09g (12Os9/09d); 2025-03-26; zu § 364): »Als ein unabwendbarer, weder dem Wiedereinsetzungswerber noch dessen Verteidiger als Verschulden zurechenbarer Umstand wird nach ständiger Rechtsprechung das einmalige Versehen einer sonst verlässlichen Kanzleiangestellten angesehen, soferne der Anwalt der Pflicht zur Überprüfung seines Personals nicht nachkommen konnte oder sich nach den Umständen darauf verlassen durfte, dass seine Hilfskräfte den ihnen zur Vermeidung von Fristversäumnissen erteilten allgemeinen und besonderen Anweisungen nachkommen würden.« Gerechnet in `kanzleiversehenUnabwendbar`.
 * **OGH RS0122717** (`ECLI:AT:OGH0002:2007:RS0122717`, 13Os120/07g; 12Os49/14v; 13Os37/15p; 13Os87/17v (113Os98/17m); 14Os93/18 (14Os94/18g); 11Os28/21h (11Os36/21k); 2025-03-26; zu § 364): »Der Rechtsanwalt darf grundsätzlich darauf vertrauen, dass der einem Kanzleiangestellten (oder einem bereits geprüften Rechtsanwaltsanwärter) für einen bestimmten Tag angeordnete, bloß manipulative Vorgang der Postaufgabe eines Schriftstückes tatsächlich erfolgt. Einer weiteren Kontrolle bedarf es nicht.« Gerechnet in `kanzleiversehenUnabwendbar`.
 
@@ -67,11 +67,11 @@ Gelesen und nicht übernommen:
 * **Frist und Zuständigkeit (`frist_und_zustaendigkeit_beispiele`):** Das Aufhören des Hindernisses am Freitag, dem 11. Dezember 2026, ergibt das Fristende am Montag, dem 28. Dezember 2026 (Christtag, Stefanitag und Sonntag zählen als freie Tage); die Äußerungsfrist von 14 Tagen ab Zustellung am Montag, dem 7. Dezember 2026, endet am Montag, dem 21. Dezember 2026; keine Wiedereinsetzung gegen die Versäumung dieser Frist; die Zuständigkeit je Versäumung.
 * **Wirkung (`wirkung_364_beispiele`):** Keine aufschiebende Wirkung, Hemmung nach Ermessen, Beseitigung der Folgen bei Bewilligung; Aktenvorlage nach Ablauf der Äußerungsfrist.
 
-**Annahmen:** Alle Wertungen und Tatsachen sind Eingaben (Voreinstellung nur ‚offen‘). Der Kalender ist `argKalender`. Das Gericht, dem die Entscheidung über das Rechtsmittel zusteht, ist Eingabe (`Gericht364`), seine Bestimmung rechnen die Module zu den Rechtsmittelgerichten.
+**Annahmen:** Alle Wertungen und Tatsachen sind Eingaben (Voreinstellung nur ‚offen‘). Der Kalender ist `Grundlagen.Fristende.argKalender`. Das Gericht, dem die Entscheidung über das Rechtsmittel zusteht, ist Eingabe (`Gericht364`), seine Bestimmung rechnen die Module zu den Rechtsmittelgerichten (für die Berufung gegen ein Schöffengerichtsurteil `zustaendigBeiBerufungGegenSchoeffengerichtsurteil`). Das Versehen eines Kanzleiangestellten wirkt nur über das Ergebnis von `kanzleiversehenUnabwendbar`, sonst bleibt die Zurechnung offen.
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026, zweiter Lauf nach einem neuen Beispiel): 47 Mutanten, 45 gültig, 41 getötet, 4 überlebt, 2 ungültig. Die 4 Überlebenden sind gleichwertig: In `kanzleiversehenUnabwendbar` und `wirkungDesAntrags` sind Operanden von `Wertung.und` vertauscht (kommutativ, assoziativ); in `wiedereinsetzungsfristEnde` und `aeusserungsfristEnde364` sind die Argumente von `Fristberechnung84.fristende` vertauscht (Ereignis und Tage werden addiert). Im ersten Lauf überlebte zusätzlich die Fristlänge 15 statt 14 in `aeusserungsfristEnde364` (Zustellung am 11. Dezember 2026: 25. und 26. Dezember beide frei, Ende am 28. Dezember); sie ist durch das Beispiel mit Zustellung am 7. Dezember 2026 getötet. Sätze ohne brechenden Mutanten: `versehen_des_verteidigers_wie_des_angeklagten` (beide Fälle liegen in derselben Alternative von `versehenZugerechnet`; jeder Mutant dort ändert beide Seiten gleich, der Wert ist durch `wiedereinsetzung_364_beispiele` gebunden). Definitionen ohne Killer: keine. Definitionen ohne gültigen Mutanten: `wiedereinsetzungsgrund`.
+Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026, Lauf nach dem Review): 49 Mutanten, 46 gültig, 39 getötet, 7 überlebt, 3 ungültig. Die 7 Überlebenden sind gleichwertig: In `kanzleiversehenUnabwendbar`, `WiedereinsetzungVorigerStand.z1Erfuellt`, `zustaendigBeiBerufungGegenSchoeffengerichtsurteil` und `wirkungDesAntrags` sind Operanden von `Wertung.und` vertauscht (kommutativ, assoziativ); in `WiedereinsetzungVorigerStand.wiedereinsetzungsfristEnde` und `aeusserungsfristEnde364` sind die Argumente von `Fristberechnung84.fristende` vertauscht (Ereignis und Tage werden addiert); in `WiedereinsetzungVorigerStand.aktenvorlage` ersetzt der Mutant `aeusserungsfristEnde364` durch `WiedereinsetzungVorigerStand.wiedereinsetzungsfristEnde` (beide rechnen 14 Tage nach § 84, gleichwertig). Sätze ohne brechenden Mutanten: `versehen_des_verteidigers_wie_des_angeklagten` (beide Fälle liegen in derselben Alternative von `versehenZugerechnet`; jeder Mutant dort ändert beide Seiten gleich, der Wert ist durch `wiedereinsetzung_364_beispiele` gebunden) und `ogh_und_olg_nicht_beide` (∀-Satz über `zustaendigBeiBerufungGegenSchoeffengerichtsurteil`; der einzige gültige Mutant ist die gleichwertige Vertauschung). Definitionen ohne Killer: keine. Definitionen ohne gültigen Mutanten: `wiedereinsetzungsgrund`.
 
 ## Nicht modelliert
 
@@ -104,13 +104,14 @@ inductive Handelnder364 where
   deriving DecidableEq, Repr
 
 /-- Rechtsprechung (RS0103976, RS0101272) zu § 364 Abs 1 Z 1: Die StPO macht keinen Unterschied, ob ein zur Fristversäumung führendes Versehen nicht bloß minderen Grades dem Angeklagten oder seinem Verteidiger unterlaufen
-    ist, und ein Verschulden des Verteidigers ist dem Angeklagten zuzurechnen. Das Versehen des Beteiligten und das des Verteidigers oder Vertreters wird zugerechnet (`true`); das Versehen eines Kanzleiangestellten
-    nicht als eigenes Versehen (siehe `kanzleiversehenUnabwendbar`); ohne Versehen wird nichts zugerechnet.
+    ist, und ein Verschulden des Verteidigers ist dem Angeklagten zuzurechnen. Das Versehen des Beteiligten und das des Verteidigers oder Vertreters wird zugerechnet (`ja`); ohne Versehen wird nichts zugerechnet (`nein`). Das Versehen eines Kanzleiangestellten
+    wird nur dann nicht zugerechnet (`nein`), wenn es nach den Bedingungen von RS0101310 und RS0122717 als unabwendbar gilt (Ergebnis von `kanzleiversehenUnabwendbar` ist `besteht`); sonst sagt der Wortlaut nichts über Kanzleiangestellte, und die Zurechnung bleibt `offen`.
     * Rechtsprechung zu § 364. -/
-def versehenZugerechnet (wer : Handelnder364) : Bool :=
+def versehenZugerechnet (wer : Handelnder364) (kanzleiversehenUnabwendbar : Ausgang) : Wertung :=
   match wer with
-  | .beteiligter | .verteidigerOderVertreter => true
-  | .kanzleiangestellter | .niemand => false
+  | .beteiligter | .verteidigerOderVertreter => .ja
+  | .kanzleiangestellter => if kanzleiversehenUnabwendbar = .besteht then .nein else .offen
+  | .niemand => .nein
 
 /-- Rechtsprechung (RS0101310, RS0122717) zu § 364 Abs 1 Z 1: Als unabwendbarer, weder dem Wiedereinsetzungswerber noch dessen Verteidiger als Verschulden zurechenbarer Umstand wird das einmalige Versehen einer sonst
     verlässlichen Kanzleiangestellten angesehen, sofern der Anwalt der Pflicht zur Überprüfung seines Personals nicht nachkommen konnte oder sich nach den Umständen darauf verlassen durfte, dass seine Hilfskräfte den
@@ -145,26 +146,26 @@ def fristVersaeumt (nurAllgemeineAbsichtserklaerung : Bool) : Ausgang := if nurA
 
 /-- § 364 Abs 1 Satz 1, Z 1: Die Voraussetzung der Z 1 ist, dass die Beteiligten nachweisen, dass es ihnen durch unvorhersehbare oder unabwendbare Ereignisse unmöglich war, die Frist einzuhalten oder die Verfahrenshandlung vorzunehmen,
     es sei denn, dass ihnen oder ihren Vertretern ein Versehen nicht bloß minderen Grades zur Last liegt. Das Ergebnis ist eine Wertung: Das Ereignis (Eingabe, `ja`) und kein zugerechnetes Versehen nicht bloß minderen Grades (zugerechnet nach
-    `versehenZugerechnet`).
+    `versehenZugerechnet`, bei einem Kanzleiangestellten abhängig vom Ergebnis von `kanzleiversehenUnabwendbar`).
     * @key p364/abs1/z1 -/
-def z1Erfuellt (ereignisUnabwendbarDargetan : Wertung) (wer : Handelnder364) (versehenNichtBlossMinderenGrades : Wertung) : Wertung :=
-  Wertung.und ereignisUnabwendbarDargetan (Wertung.nicht (Wertung.und (Wertung.ofBool (versehenZugerechnet wer)) versehenNichtBlossMinderenGrades))
+def z1Erfuellt (ereignisUnabwendbarDargetan : Wertung) (wer : Handelnder364) (kanzleiversehenUnabwendbar : Ausgang) (versehenNichtBlossMinderenGrades : Wertung) : Wertung :=
+  Wertung.und ereignisUnabwendbarDargetan (Wertung.nicht (Wertung.und (versehenZugerechnet wer kanzleiversehenUnabwendbar) versehenNichtBlossMinderenGrades))
 
 /-- Das Ende der Frist von vierzehn Tagen nach dem Aufhören des Hindernisses (§ 364 Abs 1 Z 2): Tagesfrist nach § 84 Abs 1 Z 3 und Z 5 (der Tag des Aufhörens zählt nicht).
     * @key p364/abs1/z2 -/
 def wiedereinsetzungsfristEnde (k : Fristkalender) (hindernisAufgehoertAm : Tag) : Tag := fristende k hindernisAufgehoertAm 14
 
-/-- Der Antrag am Tag `tag` ist rechtzeitig, wenn er spätestens am Fristende eingeht (§ 364 Abs 1 Z 2, § 84 Abs 1 Z 5). -/
+/-- Der Antrag an einem Tag ist rechtzeitig, wenn er spätestens am Fristende eingeht (§ 364 Abs 1 Z 2, § 84 Abs 1 Z 5). -/
 def antragRechtzeitig (k : Fristkalender) (hindernisAufgehoertAm tag : Tag) : Bool := decide (tag ≤ wiedereinsetzungsfristEnde k hindernisAufgehoertAm)
 
 /-- § 364 Abs 1 Satz 1, Z 1 bis Z 3: Gegen die Versäumung der Frist zur Anmeldung, Ausführung oder Erhebung eines Rechtsmittels oder Rechtsbehelfs ist den Beteiligten des Verfahrens die Wiedereinsetzung zu bewilligen, sofern
     sie nachweisen, dass es ihnen durch unvorhersehbare oder unabwendbare Ereignisse unmöglich war, die Frist einzuhalten (Z 1, `z1Erfuellt`), die Wiedereinsetzung innerhalb von vierzehn Tagen nach dem Aufhören des Hindernisses beantragen
     (Z 2) und die versäumte schriftliche Verfahrenshandlung zugleich mit dem Antrag nachholen (Z 3). Sind die Frist versäumt und alle drei Voraussetzungen erfüllt, `besteht` die Pflicht; sonst sagt der Satz nichts (`nichtGeregelt`; ‚sofern‘ als
-    hinreichende Voraussetzung); `offen` bleibt `offen`. Die Sperre des Abs 6 (keine Wiedereinsetzung gegen die Versäumung der Antragsfrist) rechnet `wiedereinsetzungGegenWiedereinsetzungsfrist`.
+    hinreichende Voraussetzung); `offen` bleibt `offen`. Ob der Antrag innerhalb der Frist der Z 2 gestellt ist, rechnet `antragRechtzeitig` aus dem Tag des Aufhörens des Hindernisses und dem Tag des Antrags (Kalender als Eingabe). Die Sperre des Abs 6 (keine Wiedereinsetzung gegen die Versäumung der Antragsfrist) rechnet `wiedereinsetzungGegenWiedereinsetzungsfrist`.
     * @key p364/abs1/satz1
     * @key p364/abs1/z3 -/
-def wiedereinsetzungZuBewilligen (fristVersaeumtTatsaechlich antragInnerhalbDerFrist handlungNachgeholt : Bool) (z1 : Wertung) : Ausgang :=
-  vonWertungHinreichend (Wertung.und (Wertung.ofBool (fristVersaeumtTatsaechlich && antragInnerhalbDerFrist && handlungNachgeholt)) z1)
+def wiedereinsetzungZuBewilligen (k : Fristkalender) (hindernisAufgehoertAm antragstag : Tag) (fristVersaeumtTatsaechlich handlungNachgeholt : Bool) (z1 : Wertung) : Ausgang :=
+  vonWertungHinreichend (Wertung.und (Wertung.ofBool (fristVersaeumtTatsaechlich && antragRechtzeitig k hindernisAufgehoertAm antragstag && handlungNachgeholt)) z1)
 
 /-! ## Abs 2 bis 4 und 6: Zuständigkeit und Verfahren -/
 
@@ -183,7 +184,7 @@ inductive Versaeumung364 where
   deriving DecidableEq, Repr
 
 /-- § 364 Abs 2 Satz 1, Z 2 und Z 3: Über die Wiedereinsetzung entscheidet im Fall des Einspruchs gegen das Abwesenheitsurteil eines Bezirksgerichts das Bezirksgericht (Z 2), in allen anderen Fällen das Gericht, dem die Entscheidung
-    über das Rechtsmittel oder den Rechtsbehelf zusteht (Z 3; Eingabe `gerichtDasUeberDasRechtsmittelEntscheidet`). Das genannte Gericht ist zuständig (`besteht`); jedes andere Gericht nennt der Absatz nicht (`nichtGeregelt`). Die Z 1 ist durch
+    über das Rechtsmittel oder den Rechtsbehelf zusteht (Z 3; das Gericht, dem die Entscheidung über das Rechtsmittel zusteht, ist Eingabe). Das genannte Gericht ist zuständig (`besteht`); jedes andere Gericht nennt der Absatz nicht (`nichtGeregelt`). Die Z 1 ist durch
     BGBl. I Nr. 93/2007 aufgehoben (Anmerkung im Text).
     * @key p364/abs2/satz1
     * @key p364/abs2/z2
@@ -193,12 +194,16 @@ def zustaendigFuerWiedereinsetzung (v : Versaeumung364) (g gerichtDasUeberDasRec
   | .einspruchGegenAbwesenheitsurteilEinesBezirksgerichts => if g = .bezirksgericht then .besteht else .nichtGeregelt
   | .anderesRechtsmittelOderRechtsbehelf => if g = gerichtDasUeberDasRechtsmittelEntscheidet then .besteht else .nichtGeregelt
 
-/-- Rechtsprechung (RS0101250) zu § 364 Abs 2 Z 3: Über eine Berufung gegen das Urteil eines Schöffengerichts hat der Oberste Gerichtshof nur dann abzusprechen, wenn er auch über eine Nichtigkeitsbeschwerde zu befinden hat und nicht nach
-    § 285i vorzugehen ist (§ 296 Abs 1); sonst entscheidet der Gerichtshof zweiter Instanz (hier das Oberlandesgericht). Wurde die Nichtigkeitsbeschwerde vor der Vorlage der Akten zurückgezogen, fehlt der Anknüpfungspunkt für die
-    Zuständigkeit des Obersten Gerichtshofs. Das Rechtsmittelgericht ist der Oberste Gerichtshof, wenn eine Nichtigkeitsbeschwerde zu entscheiden ist und nicht nach § 285i vorzugehen ist; sonst das Oberlandesgericht.
+/-- Rechtsprechung (RS0101250) zu § 364 Abs 2 Z 3 mit § 296 Abs 1 Satz 2: Über eine Berufung gegen das Urteil eines Schöffengerichts hat der Oberste Gerichtshof nur dann abzusprechen, wenn er auch über eine Nichtigkeitsbeschwerde zu befinden hat und nicht nach
+    § 285i vorzugehen ist (RS0101250: notwendige Bedingung); in diesem Fall entscheidet er auch über die Berufung (§ 296 Abs 1 Satz 2: hinreichende Bedingung); sonst entscheidet der Gerichtshof zweiter Instanz (hier das Oberlandesgericht). Ob eine Nichtigkeitsbeschwerde zu entscheiden ist und ob nach § 285i vorzugehen ist, sind Eingaben (Wertungen; Wurde die Nichtigkeitsbeschwerde vor der Vorlage der Akten zurückgezogen, fehlt der Anknüpfungspunkt für die
+    Zuständigkeit des Obersten Gerichtshofs). Für den Obersten Gerichtshof `besteht` die Zuständigkeit, wenn beide Bedingungen erfüllt sind; sonst ist sie `ausgeschlossen` und für das Oberlandesgericht `besteht` sie; ist eine Bedingung offen, ist es `offen`; für andere Gerichte sagt der Rechtssatz nichts (`nichtGeregelt`).
     * Rechtsprechung zu § 364. -/
-def rechtsmittelgerichtBeiBerufungGegenSchoeffengerichtsurteil (nichtigkeitsbeschwerdeVorOghZuEntscheiden vorgehenNach285i : Bool) : Gericht364 :=
-  if nichtigkeitsbeschwerdeVorOghZuEntscheiden && !vorgehenNach285i then .oberstesGericht else .oberlandesgericht
+def zustaendigBeiBerufungGegenSchoeffengerichtsurteil (g : Gericht364) (nichtigkeitsbeschwerdeVorOghZuEntscheiden vorgehenNach285i : Wertung) : Ausgang :=
+  let oghEntscheidet := Wertung.und nichtigkeitsbeschwerdeVorOghZuEntscheiden (Wertung.nicht vorgehenNach285i)
+  match g with
+  | .oberstesGericht => vonWertungAusloesend oghEntscheidet
+  | .oberlandesgericht => vonWertungAusloesend (Wertung.nicht oghEntscheidet)
+  | _ => .nichtGeregelt
 
 /-- § 364 Abs 3 Satz 1: Der Antrag ist bei dem Gericht einzubringen, bei dem die Verfahrenshandlung versäumt wurde (`besteht` für dieses Gericht); für jedes andere sagt der Satz nichts (`nichtGeregelt`).
     * @key p364/abs3/satz1 -/
@@ -212,10 +217,11 @@ def zustellungAnGegner364 (antragEingebracht : Bool) : Ausgang := hinreichend an
 /-- Das Ende der Äußerungsfrist von vierzehn Tagen ab der Zustellung (§ 364 Abs 3 Satz 2). -/
 def aeusserungsfristEnde364 (k : Fristkalender) (zustellung : Tag) : Tag := fristende k zustellung 14
 
-/-- § 364 Abs 3 Satz 2, zweiter Teil: Das Gericht legt die Akten, sofern es nicht selbst zur Entscheidung berufen ist, nach Ablauf der Frist dem zuständigen Gericht vor: `besteht` die Pflicht, wenn es nicht selbst zuständig ist und die Frist
-    abgelaufen ist; sonst sagt der Satz nichts (`nichtGeregelt`).
+/-- § 364 Abs 3 Satz 2, zweiter Teil: Das Gericht legt die Akten, sofern es nicht selbst zur Entscheidung berufen ist, nach Ablauf der Frist dem zuständigen Gericht vor: `besteht` die Pflicht, wenn es nicht selbst zuständig ist und die Äußerungsfrist (Ende nach `aeusserungsfristEnde364` aus dem Tag der Zustellung) an einem Stichtag abgelaufen ist, also ihr Ende vor dem Stichtag liegt;
+    sonst sagt der Satz nichts (`nichtGeregelt`).
     * @key p364/abs3/satz2 -/
-def aktenvorlage (selbstZurEntscheidungBerufen aeusserungsfristAbgelaufen : Bool) : Ausgang := hinreichend (!selbstZurEntscheidungBerufen && aeusserungsfristAbgelaufen)
+def aktenvorlage (k : Fristkalender) (zustellungAnGegner stichtag : Tag) (selbstZurEntscheidungBerufen : Bool) : Ausgang :=
+  hinreichend (!selbstZurEntscheidungBerufen && decide (aeusserungsfristEnde364 k zustellungAnGegner < stichtag))
 
 /-- Rechtsprechung (RS0124618) zu § 364: Ein vom Beschwerde- oder Berufungsgericht gefasster Beschluss über die Wiedereinsetzung (mit dem im Fall der Abweisung das zugleich eingebrachte Rechtsmittel gegenstandslos wird) ist nicht weiter
     anfechtbar; ebenso bei den Rechtsbehelfen eines Antrags auf Fortführung nach § 195 Abs 1 und des Anklageeinspruchs nach § 212, weil dort das Oberlandesgericht in der Sache selbst entscheidet und die Rechtsmittelausschlüsse der §§ 196 Abs 1
@@ -250,23 +256,48 @@ def wiedereinsetzungGegenWiedereinsetzungsfrist (versaeumtIstDieFristNachAbs1Z2 
 /-! ## Sätze -/
 
 /-- Das Versehen des Verteidigers wird dem Angeklagten zugerechnet: Für jede Eingabe ist die Voraussetzung der Z 1 nicht erfüllt (`nein`), wenn das Versehen nicht bloß minderen Grades ist, gleich, wer von beiden es beging. -/
-theorem versehen_des_verteidigers_wie_des_angeklagten (e : Wertung) :
-    z1Erfuellt e .verteidigerOderVertreter .ja = z1Erfuellt e .beteiligter .ja := by
+theorem versehen_des_verteidigers_wie_des_angeklagten (e : Wertung) (a b : Ausgang) :
+    z1Erfuellt e .verteidigerOderVertreter a .ja = z1Erfuellt e .beteiligter b .ja := by
   rfl
 
+/-- Das Versehen einer Kanzleiangestellten wird nur dann nicht zugerechnet, wenn es nach RS0101310 und RS0122717 unabwendbar ist: Sonst bleibt die Zurechnung offen, und die Z 1 ist bei einem Versehen nicht bloß minderen Grades (nicht `nein`) nie erfüllt (für jede Beurteilung des Ereignisses). -/
+theorem kanzleiversehen_ohne_bedingungen_nie_erfuellt (e v : Wertung) (a : Ausgang) (h : a ≠ .besteht) (hv : v ≠ .nein) :
+    z1Erfuellt e .kanzleiangestellter a v ≠ .ja := by
+  cases e <;> cases v <;> cases a <;> simp_all [z1Erfuellt, versehenZugerechnet, Wertung.und, Wertung.nicht]
+
 /-- Ohne die Nachholung der Handlung `besteht` die Pflicht zur Wiedereinsetzung nie, für jede Beurteilung der Z 1. -/
-theorem ohne_nachholung_nie_besteht (a b : Bool) (z1 : Wertung) : wiedereinsetzungZuBewilligen a b false z1 ≠ .besteht := by
-  cases a <;> cases b <;> cases z1 <;> decide
+theorem ohne_nachholung_nie_besteht (k : Fristkalender) (h t : Tag) (a : Bool) (z1 : Wertung) : wiedereinsetzungZuBewilligen k h t a false z1 ≠ .besteht := by
+  cases a <;> cases z1 <;> simp [wiedereinsetzungZuBewilligen, vonWertungHinreichend, Wertung.ofBool, Wertung.und]
+
+/-- Nach Ablauf der Frist der Z 2 `besteht` die Pflicht zur Wiedereinsetzung nie, für jeden Antragstag nach dem Fristende und jede Beurteilung der Z 1. -/
+theorem verspaeteter_antrag_nie_besteht (k : Fristkalender) (h t : Tag) (ht : wiedereinsetzungsfristEnde k h < t) (a b : Bool) (z1 : Wertung) :
+    wiedereinsetzungZuBewilligen k h t a b z1 ≠ .besteht := by
+  have : antragRechtzeitig k h t = false := by
+    simp [antragRechtzeitig]
+    exact ht
+  cases a <;> cases b <;> cases z1 <;> simp [wiedereinsetzungZuBewilligen, this, vonWertungHinreichend, Wertung.ofBool, Wertung.und]
+
+/-- Beim Gericht, das über die Berufung gegen ein Schöffengerichtsurteil entscheidet, können Oberster Gerichtshof und Oberlandesgericht nicht beide zuständig sein, für jede Eingabe (RS0101250 mit § 296 Abs 1 Satz 2). -/
+theorem ogh_und_olg_nicht_beide (n v : Wertung) :
+    ¬ (zustaendigBeiBerufungGegenSchoeffengerichtsurteil .oberstesGericht n v = .besteht ∧ zustaendigBeiBerufungGegenSchoeffengerichtsurteil .oberlandesgericht n v = .besteht) := by
+  cases n <;> cases v <;> decide
 
 /-- Beispiele zu Abs 1: Alle Voraussetzungen erfüllt (Ereignis unabwendbar, kein Versehen): `besteht`; ein zugerechnetes Versehen nicht bloß minderen Grades macht die Z 1 unerfüllt, ein bloß geringes nicht; das Versehen einer Kanzleiangestellten
     wird nicht zugerechnet; die Frist der Z 2 versäumt oder die Handlung nicht nachgeholt: nichts; offen bleibt offen. Der unrichtige Hinweis ist ein Grund, die Gesetzesunkenntnis des Verteidigers nicht; das Kanzleiversehen mit den Bedingungen von RS0101310;
     die allgemeine Absichtserklärung versäumt keine Frist. -/
 theorem wiedereinsetzung_364_beispiele :
-    z1Erfuellt .ja .beteiligter .nein = .ja ∧ z1Erfuellt .ja .verteidigerOderVertreter .ja = .nein ∧ z1Erfuellt .ja .kanzleiangestellter .ja = .ja ∧ z1Erfuellt .nein .niemand .nein = .nein ∧
-    z1Erfuellt .offen .niemand .nein = .offen ∧ z1Erfuellt .ja .verteidigerOderVertreter .offen = .offen ∧
-    wiedereinsetzungZuBewilligen true true true .ja = .besteht ∧ wiedereinsetzungZuBewilligen true false true .ja = .nichtGeregelt ∧ wiedereinsetzungZuBewilligen true true false .ja = .nichtGeregelt ∧
-    wiedereinsetzungZuBewilligen false true true .ja = .nichtGeregelt ∧ wiedereinsetzungZuBewilligen true true true .nein = .nichtGeregelt ∧ wiedereinsetzungZuBewilligen true true true .offen = .offen ∧
-    versehenZugerechnet .beteiligter = true ∧ versehenZugerechnet .verteidigerOderVertreter = true ∧ versehenZugerechnet .kanzleiangestellter = false ∧
+    z1Erfuellt .ja .beteiligter .nichtGeregelt .nein = .ja ∧ z1Erfuellt .ja .verteidigerOderVertreter .nichtGeregelt .ja = .nein ∧ z1Erfuellt .ja .kanzleiangestellter .besteht .ja = .ja ∧
+    z1Erfuellt .ja .kanzleiangestellter .nichtGeregelt .ja = .offen ∧ z1Erfuellt .ja .kanzleiangestellter .offen .ja = .offen ∧ z1Erfuellt .ja .kanzleiangestellter .nichtGeregelt .nein = .ja ∧
+    z1Erfuellt .nein .niemand .nichtGeregelt .nein = .nein ∧
+    z1Erfuellt .offen .niemand .nichtGeregelt .nein = .offen ∧ z1Erfuellt .ja .verteidigerOderVertreter .nichtGeregelt .offen = .offen ∧
+    wiedereinsetzungZuBewilligen (argKalender .offen) (tagNr 2026 12 11) (tagNr 2026 12 28) true true .ja = .besteht ∧
+    wiedereinsetzungZuBewilligen (argKalender .offen) (tagNr 2026 12 11) (tagNr 2026 12 29) true true .ja = .nichtGeregelt ∧
+    wiedereinsetzungZuBewilligen (argKalender .offen) (tagNr 2026 12 11) (tagNr 2026 12 28) true false .ja = .nichtGeregelt ∧
+    wiedereinsetzungZuBewilligen (argKalender .offen) (tagNr 2026 12 11) (tagNr 2026 12 28) false true .ja = .nichtGeregelt ∧
+    wiedereinsetzungZuBewilligen (argKalender .offen) (tagNr 2026 12 11) (tagNr 2026 12 28) true true .nein = .nichtGeregelt ∧
+    wiedereinsetzungZuBewilligen (argKalender .offen) (tagNr 2026 12 11) (tagNr 2026 12 28) true true .offen = .offen ∧
+    versehenZugerechnet .beteiligter .nichtGeregelt = .ja ∧ versehenZugerechnet .verteidigerOderVertreter .nichtGeregelt = .ja ∧ versehenZugerechnet .kanzleiangestellter .besteht = .nein ∧
+    versehenZugerechnet .kanzleiangestellter .nichtGeregelt = .offen ∧ versehenZugerechnet .kanzleiangestellter .offen = .offen ∧ versehenZugerechnet .niemand .besteht = .nein ∧
     wiedereinsetzungsgrund .unrichtigerHinweisAufDieRechtsmittelfristImUrteil = .besteht ∧ wiedereinsetzungsgrund .gesetzesunkenntnisDesVerteidigers = .ausgeschlossen ∧ wiedereinsetzungsgrund .sonstigerGrund = .nichtGeregelt ∧
     kanzleiversehenUnabwendbar .ja .ja .ja .nein = .besteht ∧ kanzleiversehenUnabwendbar .ja .ja .nein .ja = .besteht ∧ kanzleiversehenUnabwendbar .ja .ja .nein .nein = .nichtGeregelt ∧
     kanzleiversehenUnabwendbar .nein .ja .ja .ja = .nichtGeregelt ∧ kanzleiversehenUnabwendbar .ja .offen .ja .ja = .offen ∧
@@ -275,7 +306,7 @@ theorem wiedereinsetzung_364_beispiele :
 
 /-- Beispiele zur Frist und Zuständigkeit: Das Hindernis hört am Freitag, dem 11. Dezember 2026, auf: 14 Tage später ist Freitag, der 25. Dezember (Christtag), dann Samstag (Stefanitag), Sonntag, also Montag, der 28. Dezember 2026; der Antrag am
     28. Dezember ist rechtzeitig, am 29. Dezember nicht; Aufhören am Donnerstag, dem 10. Dezember: Fristende Donnerstag, der 24. Dezember. Die Zuständigkeit: Bezirksgericht beim Einspruch gegen das Abwesenheitsurteil, sonst das Rechtsmittelgericht; die Berufung
-    gegen ein Schöffengerichtsurteil beim Obersten Gerichtshof nur bei zugleich zu entscheidender Nichtigkeitsbeschwerde ohne § 285i; die Einbringung; die Aktenvorlage; die Anfechtbarkeit des Beschlusses; die Wirkung; Abs 6. -/
+    gegen ein Schöffengerichtsurteil beim Obersten Gerichtshof nur bei zugleich zu entscheidender Nichtigkeitsbeschwerde ohne § 285i, sonst beim Oberlandesgericht, bei offener Bedingung offen; die Einbringung; die Aktenvorlage (die Äußerungsfrist nach Zustellung am Montag, dem 7. Dezember 2026, endet am Montag, dem 21. Dezember 2026: am 21. Dezember ist sie nicht abgelaufen, am 22. Dezember schon); die Anfechtbarkeit des Beschlusses; die Wirkung; Abs 6. -/
 theorem frist_und_zustaendigkeit_beispiele :
     wiedereinsetzungsfristEnde (argKalender .offen) (tagNr 2026 12 11) = tagNr 2026 12 28 ∧ wiedereinsetzungsfristEnde (argKalender .offen) (tagNr 2026 12 10) = tagNr 2026 12 24 ∧
     antragRechtzeitig (argKalender .offen) (tagNr 2026 12 11) (tagNr 2026 12 28) = true ∧ antragRechtzeitig (argKalender .offen) (tagNr 2026 12 11) (tagNr 2026 12 29) = false ∧
@@ -284,11 +315,15 @@ theorem frist_und_zustaendigkeit_beispiele :
     zustaendigFuerWiedereinsetzung .einspruchGegenAbwesenheitsurteilEinesBezirksgerichts .oberlandesgericht .oberlandesgericht = .nichtGeregelt ∧
     zustaendigFuerWiedereinsetzung .anderesRechtsmittelOderRechtsbehelf .oberlandesgericht .oberlandesgericht = .besteht ∧
     zustaendigFuerWiedereinsetzung .anderesRechtsmittelOderRechtsbehelf .landesgericht .oberlandesgericht = .nichtGeregelt ∧
-    rechtsmittelgerichtBeiBerufungGegenSchoeffengerichtsurteil true false = .oberstesGericht ∧ rechtsmittelgerichtBeiBerufungGegenSchoeffengerichtsurteil true true = .oberlandesgericht ∧
-    rechtsmittelgerichtBeiBerufungGegenSchoeffengerichtsurteil false false = .oberlandesgericht ∧
+    zustaendigBeiBerufungGegenSchoeffengerichtsurteil .oberstesGericht .ja .nein = .besteht ∧ zustaendigBeiBerufungGegenSchoeffengerichtsurteil .oberlandesgericht .ja .nein = .ausgeschlossen ∧
+    zustaendigBeiBerufungGegenSchoeffengerichtsurteil .oberstesGericht .ja .ja = .ausgeschlossen ∧ zustaendigBeiBerufungGegenSchoeffengerichtsurteil .oberlandesgericht .ja .ja = .besteht ∧
+    zustaendigBeiBerufungGegenSchoeffengerichtsurteil .oberstesGericht .nein .nein = .ausgeschlossen ∧ zustaendigBeiBerufungGegenSchoeffengerichtsurteil .oberlandesgericht .nein .nein = .besteht ∧
+    zustaendigBeiBerufungGegenSchoeffengerichtsurteil .oberstesGericht .ja .offen = .offen ∧ zustaendigBeiBerufungGegenSchoeffengerichtsurteil .oberlandesgericht .offen .nein = .offen ∧
+    zustaendigBeiBerufungGegenSchoeffengerichtsurteil .landesgericht .ja .nein = .nichtGeregelt ∧
     einzubringenBei364 .landesgericht .landesgericht = .besteht ∧ einzubringenBei364 .oberlandesgericht .landesgericht = .nichtGeregelt ∧
     zustellungAnGegner364 true = .besteht ∧ zustellungAnGegner364 false = .nichtGeregelt ∧
-    aktenvorlage false true = .besteht ∧ aktenvorlage true true = .nichtGeregelt ∧ aktenvorlage false false = .nichtGeregelt ∧
+    aktenvorlage (argKalender .offen) (tagNr 2026 12 7) (tagNr 2026 12 22) false = .besteht ∧ aktenvorlage (argKalender .offen) (tagNr 2026 12 7) (tagNr 2026 12 22) true = .nichtGeregelt ∧
+    aktenvorlage (argKalender .offen) (tagNr 2026 12 7) (tagNr 2026 12 21) false = .nichtGeregelt ∧
     beschlussAnfechtbar true = .ausgeschlossen ∧ beschlussAnfechtbar false = .nichtGeregelt ∧
     wiedereinsetzungGegenWiedereinsetzungsfrist true = .ausgeschlossen ∧ wiedereinsetzungGegenWiedereinsetzungsfrist false = .nichtGeregelt := by
   decide +kernel

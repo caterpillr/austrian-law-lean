@@ -102,7 +102,7 @@ Gelesen und nicht übernommen:
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026, zweiter Lauf nach neuen Beispielen): 102 Mutanten, 96 gültig, 86 getötet, 10 überlebt, 6 ungültig. Alle 10 Überlebenden vertauschen nur Operanden von `Wertung.und` oder `Wertung.oder` (in `z2Erfuellt` zweimal, `wiederaufnahmeAntragZumNachteil`, `wiederaufnahmeVerlangen` zweimal, `pflichtDerStaatsanwaltschaftNach354`, `antragNachFreispruch` zweimal, `strengeresStrafgesetz` zweimal; dabei auch Verschachtelungen); beide Verknüpfungen sind kommutativ und assoziativ (für alle Belegungen geprüft, kein Satz im Repository), die Mutanten sind gleichwertig. Im ersten Lauf überlebten drei weitere Mutanten: die Negation des Opferschutzdelikts in `strafbarkeitNichtVerjaehrt`, ‚und‘ statt ‚oder‘ für die Z 3 in `wiederaufnahmeVerlangen` und die Grenze der Untergrenze in `tatDrohungErreicht` (‚<‘ statt ‚≤‘); sie sind durch neue Beispiele in `verjaehrung_352_beispiele`, `verurteilter_353_beispiele` und `freispruch_356_beispiele` getötet. Sätze ohne brechenden Mutanten: `freispruch_ohne_grund_ausgeschlossen` (∀-Satz über `antragNachFreispruch`; die Definition ist durch `freispruch_356_beispiele` gebunden, ihre Überlebenden sind gleichwertig) und `bedingte_entlassung_ohne_grenzen` (∀-Satz über `strengeresStrafgesetz` für den Beschluss; die Definition ist durch `freispruch_356_beispiele` gebunden). Definitionen ohne Killer: keine. Definitionen ohne gültigen Mutanten: `analogeAnwendung`.
+Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026, Lauf nach dem Review; nur die Docstrings und Namen der Köpfe geändert, der Code ist gleich geblieben): 102 Mutanten, 96 gültig, 86 getötet, 10 überlebt, 6 ungültig. Alle 10 Überlebenden vertauschen nur Operanden von `Wertung.und` oder `Wertung.oder` (in `WiederaufnahmeGruende.z2Erfuellt` zweimal, `wiederaufnahmeAntragZumNachteil`, `wiederaufnahmeVerlangen` zweimal, `pflichtDerStaatsanwaltschaftNach354`, `antragNachFreispruch` zweimal, `strengeresStrafgesetz` zweimal; dabei auch Verschachtelungen); beide Verknüpfungen sind kommutativ und assoziativ (für alle Belegungen geprüft, kein Satz im Repository), die Mutanten sind gleichwertig. Sätze ohne brechenden Mutanten: `freispruch_ohne_grund_ausgeschlossen` (∀-Satz über `antragNachFreispruch`; die Definition ist durch `freispruch_356_beispiele` gebunden, ihre Überlebenden sind gleichwertig) und `bedingte_entlassung_ohne_grenzen` (∀-Satz über `strengeresStrafgesetz` für den Beschluss; die Definition ist durch `freispruch_356_beispiele` gebunden). Definitionen ohne Killer: keine. Definitionen ohne gültigen Mutanten: `analogeAnwendung`.
 
 ## Nicht modelliert
 
@@ -324,7 +324,7 @@ inductive Gegenstand356 where
   | beschlussBedingteEntlassung
   deriving DecidableEq, Repr
 
-/-- Ob die Strafdrohung der wirklich verübten Tat die Grenze von `grenze` Monaten erreicht oder überschreitet: mit `gleichGenuegt` „mindestens“, sonst „mehr als“. Nach der Obergrenze (Lesart `ja`)
+/-- Ob die Strafdrohung der wirklich verübten Tat die angegebene Grenze in Monaten erreicht oder überschreitet: mit dem Wahrheitswert für Gleichheit genügt „mindestens“, sonst „mehr als“. Nach der Obergrenze (Lesart `ja`)
     entscheidet das Höchstmaß (lebenslang überschreitet jede Grenze), nach der Untergrenze (Lesart `nein`) das Mindestmaß; bei offener Lesart ist das Ergebnis offen, soweit die Lesarten verschieden
     ausgehen. -/
 def tatDrohungErreicht (d : Strafdrohung) (grenze : Nat) (gleichGenuegt : Bool) (obergrenzeMassgebend : Wertung) : Wertung :=
@@ -337,7 +337,7 @@ def tatDrohungErreicht (d : Strafdrohung) (grenze : Nat) (gleichGenuegt : Bool) 
   | .nein => Wertung.ofBool untere
   | .offen => if obere == untere then Wertung.ofBool obere else .offen
 
-/-- Ob die Strafdrohung der verurteilten Handlung „nicht mehr als“ `grenze` Monate beträgt (nach dem Höchstmaß; lebenslang überschreitet jede Grenze). -/
+/-- Ob die Strafdrohung der verurteilten Handlung „nicht mehr als“ die angegebene Grenze in Monaten beträgt (nach dem Höchstmaß; lebenslang überschreitet jede Grenze). -/
 def verurteiltDrohungHoechstens (d : Strafdrohung) (grenze : Nat) : Bool :=
   match d.hoechstMonate with
   | none => false

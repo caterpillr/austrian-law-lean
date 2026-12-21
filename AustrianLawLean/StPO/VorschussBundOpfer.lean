@@ -64,21 +64,21 @@ Abgefragt am 21. Dezember 2026 (RIS, Justiz, mit Text): § 373a: 0 Treffer (das 
 
 * **‚Offenbar‘ (§ 373a Abs 2, Abs 5):** Wertung (Eingabe).
 * **‚Dem Sinne nach‘ (§ 373a Abs 4 Satz 2, Abs 9 Satz 2):** Ob und mit welchem Ergebnis die verwiesene Vorschrift (§ 8 Abs 1 VOG, § 1395 letzter Satz und § 1396 erster Satz ABGB) gilt, ist Eingabe (`verweisDemSinneNach`).
-* **‚Soweit‘ (§ 373a Abs 5 Satz 2, Abs 6):** Das Modell zieht den Anspruch gegen Dritte und den Anspruch nach dem Verbrechensopfergesetz vom Höchstbetrag ab (Annahme).
-* **‚Innerhalb eines Jahres‘ (§ 373a Abs 5 Satz 3, Abs 8 Satz 2):** Das Modell rechnet in Monaten (zwölf) und in der Jahresleistung in Cent (Eingabe).
+* **‚Soweit‘ (§ 373a Abs 5 Satz 2, Abs 6):** Das Modell zieht den Anspruch gegen Dritte, den vom Verbrechensopfergesetz gedeckten Teil (Z 1) und den Teil außerhalb dessen, was dieses leistet (Z 2), getrennt vom Höchstbetrag ab (Annahme; die Teile überschneiden sich nicht).
+* **‚Innerhalb eines Jahres‘ (§ 373a Abs 5 Satz 3, Abs 8 Satz 2):** Das Modell rechnet in Monaten (zwölf) und in der Jahresleistung in Cent (Eingabe); für eine Verteilung auf mehr als zwölf Monate sagt der Satz nichts (kein Umkehrschluss).
 
 ## Befunde
 
-* **Voraussetzungen (`vorschuss_373a_beispiele`):** Der Vorschuss nur auf Antrag, nur bei zuerkannter Entschädigung oder gleichgestelltem Titel und bei offenbarer Vereitelung durch den Strafvollzug; nie an Einzelrechtsnachfolger; nicht bei Zumutbarkeit; ohne Zumutbarkeit und mit den übrigen Voraussetzungen folgt daraus allein nichts (Ermächtigung).
+* **Voraussetzungen (`vorschuss_373a_beispiele`):** Der Vorschuss nur auf Antrag, nur bei zuerkannter Entschädigung oder gleichgestelltem Titel und bei offenbarer Vereitelung durch den Strafvollzug (Abs 3 ist hinreichend, nicht notwendig: fehlt er, entscheidet die eigene Wertung nach Abs 2); nie an Einzelrechtsnachfolger; nicht bei Zumutbarkeit; ohne Zumutbarkeit und mit den übrigen Voraussetzungen folgt daraus allein nichts (Ermächtigung).
 * **Höhe (`hoehe_373a_beispiele`):** Höchstens die Entschädigung, höchstens der Jahresbetrag, bei Vermögensschädigung höchstens die eigentliche Schadloshaltung, abzüglich Ansprüchen gegen Dritte und nach dem Verbrechensopfergesetz.
 * **Verfahren (`verfahren_373a_beispiele`):** Entscheidung des Vorsitzenden, Beschwerde der Staatsanwaltschaft und des Antragstellers binnen 14 Tagen (Bekanntmachung am Freitag, dem 11. Dezember 2026: Fristende Montag, der 28. Dezember 2026; am Montag, dem 7. Dezember 2026: Montag, der 21. Dezember 2026), Forderungsübergang und Hereinbringung.
-* **Befriedigung (`befriedigung_373b_beispiele`):** § 373b nach Verfall, vollstreckbarem Titel (auch Vergleich), nicht geleisteter Entschädigung und derselben Tat; verhältnismäßige Befriedigung bei Unterdeckung; Zivilrechtsweg gegen den Bund.
+* **Befriedigung (`befriedigung_373b_beispiele`):** § 373b nach Verfall, vollstreckbarem Titel (auch Vergleich), nicht geleisteter Entschädigung; ohne vereinnahmten Vermögenswert oder ohne dieselbe Tat ausgeschlossen (RS0101263, RS0119495); ein offener Titel ergibt ‚offen‘; verhältnismäßige Befriedigung bei Unterdeckung; Zivilrechtsweg gegen den Bund.
 
-**Annahmen:** Alle Wertungen und Tatsachen sind Eingaben (Voreinstellung nur ‚offen‘). Beträge sind Cent. Der Kalender ist `argKalender`.
+**Annahmen:** Alle Wertungen und Tatsachen sind Eingaben (Voreinstellung nur ‚offen‘). Beträge sind Cent. Der Kalender ist `Grundlagen.Fristende.argKalender`.
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026, zweiter Lauf nach einem neuen Beispiel): 52 Mutanten, 50 gültig, 47 getötet, 3 überlebt, 2 ungültig. Die 3 Überlebenden sind gleichwertig: In `vereitelungOhneWeiteres` sind Operanden von `Wertung.und` vertauscht (kommutativ, assoziativ), in `vorschussGewaehrbar` die Argumente von `Nichtigkeitsgruende.sperrenVerbinden` (symmetrisch), in `beschwerdefristEnde` die von `Fristberechnung84.fristende` (Ereignis und Tage werden addiert). Im ersten Lauf überlebte zusätzlich die Fristlänge 15 statt 14 (Bekanntmachung am 11. Dezember 2026: 25. und 26. Dezember beide frei, Ende am 28. Dezember); sie ist durch das Beispiel mit der Bekanntmachung am 7. Dezember 2026 getötet. Sätze ohne brechenden Mutanten: keine. Definitionen ohne Killer: keine. Definitionen ohne gültigen Mutanten: `titelIstVollstreckbar`, `zustaendigFuerEntscheidung373b`.
+Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026, Lauf nach dem Review): 60 Mutanten, 57 gültig, 53 getötet, 4 überlebt, 3 ungültig. Die 4 Überlebenden sind gleichwertig: In `vereitelungOhneWeiteres` und `befriedigungsrecht` sind Operanden von `Wertung.und` vertauscht (kommutativ, assoziativ), in `vorschussGewaehrbar` die Argumente von `Nichtigkeitsgruende.sperrenVerbinden` (symmetrisch), in `VorschussBundOpfer.beschwerdefristEnde` die von `Fristberechnung84.fristende` (Ereignis und Tage werden addiert). Der Mutant des Reviews ist getötet (in `befriedigungsrecht` zählt ein nicht geregelter Titel als erfüllt; Beispiele in `befriedigung_373b_beispiele`). Sätze ohne brechenden Mutanten: keine. Definitionen ohne Killer: keine. Definitionen ohne gültigen Mutanten: `titelIstVollstreckbar`, `zustaendigFuerEntscheidung373b`.
 
 ## Nicht modelliert
 
@@ -119,21 +119,29 @@ def grundlageDesVorschusses (rechtskraeftigZuerkannt gleichgestellterExekutionst
   hinreichend ((rechtskraeftigZuerkannt || gleichgestellterExekutionstitel) && decide (g ≠ .andererGrund))
 
 /-- § 373a Abs 3: Eine Vereitelung der alsbaldigen Zahlung einer Entschädigung im Sinn des Abs 2 ist ohne weiteres anzunehmen, wenn der Verurteilte zwar die über ihn verhängte Geldstrafe, sei es auch in Teilbeträgen, zahlt oder diese Geldstrafe sonst von ihm eingebracht wird, Zahlungen an das Opfer oder seine Erben aber nicht erfolgen und auch im Wege einer Zwangsvollstreckung nicht erwartet werden können:
-    Sind alle drei Umstände gegeben, ist die Vereitelung anzunehmen (`ja`); sonst entscheidet dieser Absatz nichts (`nein` als Eingabe der übrigen Prüfung des Abs 2 gilt: `nichtGeregelt`); `offen` bleibt `offen`. Der Rückgabewert ist die Wertung der Vereitelung für Abs 2.
+    Sind alle drei Umstände gegeben, ist die Vereitelung anzunehmen (`besteht`); ist einer verneint, sagt dieser Absatz nichts (`nichtGeregelt`: die Vereitelung kann sich aus Abs 2 allein ergeben, ‚ohne weiteres‘ ist nur hinreichend, kein Umkehrschluss); ist einer offen und keiner verneint, ist das Ergebnis `offen`.
     * @key p373a/abs3 -/
-def vereitelungOhneWeiteres (geldstrafeGezahltOderEingebracht zahlungenAnOpferErfolgenNicht zwangsvollstreckungNichtZuErwarten : Wertung) : Wertung :=
-  Wertung.und geldstrafeGezahltOderEingebracht (Wertung.und zahlungenAnOpferErfolgenNicht zwangsvollstreckungNichtZuErwarten)
+def vereitelungOhneWeiteres (geldstrafeGezahltOderEingebracht zahlungenAnOpferErfolgenNicht zwangsvollstreckungNichtZuErwarten : Wertung) : Ausgang :=
+  vonWertungHinreichend (Wertung.und geldstrafeGezahltOderEingebracht (Wertung.und zahlungenAnOpferErfolgenNicht zwangsvollstreckungNichtZuErwarten))
+
+/-- Die Wertung, ob die Vereitelung im Sinn des Abs 2 offenbar ist, unter Abs 3: Ist die Vereitelung nach Abs 3 ohne weiteres anzunehmen (`besteht`), ist sie `ja`; sonst entscheidet allein die eigene Wertung des Gerichts nach Abs 2 (Eingabe `eigeneWertung`); ist Abs 3 `offen`, bleibt es bei `ja` nur, wenn die eigene Wertung `ja` ist, sonst `offen`.
+    * @key p373a/abs3 -/
+def vereitelungOffenbar (eigeneWertung : Wertung) (nachAbs3 : Ausgang) : Wertung :=
+  match nachAbs3 with
+  | .besteht => .ja
+  | .offen => Wertung.oder eigeneWertung .offen
+  | _ => eigeneWertung
 
 /-- § 373a Abs 2 Satz 1 (mit Abs 3), Abs 4 Satz 1 und Abs 5 Satz 1: Ein Vorschuss kann nur auf Antrag des Anspruchsberechtigten und nur insoweit gewährt werden, als es offenbar ist, dass die alsbaldige Zahlung ausschließlich oder überwiegend dadurch vereitelt wird, dass an dem Verurteilten die Freiheits- oder Geldstrafe vollzogen wird (notwendige Bedingungen: Antrag, offenbare Vereitelung; ohne eine ist die Gewährung `ausgeschlossen`).
-    Einzelrechtsnachfolgern, auf die der Anspruch kraft Gesetzes übergegangen ist, kann ein Vorschuss nicht gewährt werden (`ausgeschlossen`). Die Gewährung ist ausgeschlossen, wenn dem Antragsteller mit Rücksicht auf seine Einkommens- und Vermögensverhältnisse, Unterhaltsverpflichtungen und persönlichen Verhältnisse offenbar zugemutet werden kann, die Vereitelung hinzunehmen (Wertung `ja`: `ausgeschlossen`). Sind alle
+    Die Vereitelung ist offenbar, wenn Abs 3 sie ohne weiteres anzunehmen erlaubt oder das Gericht sie nach Abs 2 so wertet (`vereitelungOffenbar`). Einzelrechtsnachfolgern, auf die der Anspruch kraft Gesetzes übergegangen ist, kann ein Vorschuss nicht gewährt werden (`ausgeschlossen`). Die Gewährung ist ausgeschlossen, wenn dem Antragsteller mit Rücksicht auf seine Einkommens- und Vermögensverhältnisse, Unterhaltsverpflichtungen und persönlichen Verhältnisse offenbar zugemutet werden kann, die Vereitelung hinzunehmen (Wertung `ja`: `ausgeschlossen`). Sind alle
     Sperren frei, folgt aus ihnen allein nichts; zusammen mit der Grundlage nach Abs 1 `besteht` die Befugnis (Ermächtigung: ‚kann‘), `offen` bleibt `offen`. Die Sperren schlagen die Grundlage.
     * @key p373a/abs2
     * @key p373a/abs4/satz1
     * @key p373a/abs5/satz1 -/
-def vorschussGewaehrbar (grundlage : Ausgang) (antragGestellt einzelrechtsnachfolger : Bool) (vereitelungOffenbar zumutbarHinzunehmen : Wertung) : Ausgang :=
+def vorschussGewaehrbar (grundlage : Ausgang) (antragGestellt einzelrechtsnachfolger : Bool) (eigeneWertungDerVereitelung : Wertung) (vereitelungNachAbs3 : Ausgang) (zumutbarHinzunehmen : Wertung) : Ausgang :=
   geltendmachungMoeglich
     (sperrenVerbinden (vonWertungNotwendig (Wertung.ofBool antragGestellt))
-      (sperrenVerbinden (vonWertungNotwendig vereitelungOffenbar)
+      (sperrenVerbinden (vonWertungNotwendig (vereitelungOffenbar eigeneWertungDerVereitelung vereitelungNachAbs3))
         (sperrenVerbinden (if einzelrechtsnachfolger then .ausgeschlossen else .nichtGeregelt) (vonWertungVerbot zumutbarHinzunehmen))))
     grundlage
 
@@ -144,20 +152,20 @@ inductive Schaedigungsart373a where
   deriving DecidableEq, Repr
 
 /-- § 373a Abs 5 Satz 2 und 3, Abs 6 und Abs 7: Ein Vorschuss kann nicht gewährt werden, soweit der Antragsteller gegen einen Dritten Anspruch auf entsprechende Leistungen hat und die Verfolgung zumutbar und nicht offenbar aussichtslos ist (Satz 2), und er darf jenen Entschädigungsbetrag nicht übersteigen, der vom Verurteilten ohne den Strafvollzug innerhalb eines Jahres hätte geleistet werden können (Satz 3). Die Gewährung ist ausgeschlossen, soweit
-    ein Anspruch nach dem Verbrechensopfergesetz gegeben ist (Abs 6 Z 1) oder soweit der Anspruch sich auf Leistungen erstreckt, die bei Ansprüchen nach diesem Gesetz nicht zu erbringen wären (Z 2). Vorschüsse auf Ansprüche wegen Schädigung am Vermögen sind nur bis zum Ausmaß der eigentlichen Schadloshaltung zu gewähren (Abs 7). Der Höchstbetrag ist das kleinste von Entschädigung, Jahresbetrag und (bei Vermögensschädigung) eigentlicher Schadloshaltung, vermindert um den
-    zumutbar verfolgbaren Anspruch gegen Dritte und den Anspruch nach dem Verbrechensopfergesetz (die ausgeschlossenen Teile; Annahme: Abzug vom Höchstbetrag). Der Vorschuss übersteigt nie die zuerkannte Entschädigung.
+    ein Anspruch nach dem Verbrechensopfergesetz gegeben ist (Abs 6 Z 1: der Teil des Anspruchs, den dieser Anspruch deckt) oder soweit der Anspruch sich auf Leistungen erstreckt, die bei Ansprüchen nach diesem Gesetz nicht zu erbringen wären (Z 2: ein eigener Teil, der Teil des Anspruchs außerhalb dessen, was das Verbrechensopfergesetz leisten würde). Vorschüsse auf Ansprüche wegen Schädigung am Vermögen sind nur bis zum Ausmaß der eigentlichen Schadloshaltung zu gewähren (Abs 7). Der Höchstbetrag ist das kleinste von Entschädigung, Jahresbetrag und (bei Vermögensschädigung) eigentlicher Schadloshaltung, vermindert um den
+    zumutbar verfolgbaren Anspruch gegen Dritte, den Teil nach Z 1 und den Teil nach Z 2 (die ausgeschlossenen Teile; Annahmen: Abzug vom Höchstbetrag, die Teile überschneiden sich nicht; der Aufrufer gibt sie getrennt an). Der Vorschuss übersteigt nie die zuerkannte Entschädigung.
     * @key p373a/abs5/satz2
     * @key p373a/abs5/satz3
     * @key p373a/abs6/satz1
     * @key p373a/abs6/z1
     * @key p373a/abs6/z2
     * @key p373a/abs7 -/
-def vorschussHoechstbetrag (entschaedigung jahresbetrag : Nat) (art : Schaedigungsart373a) (eigentlicheSchadloshaltung anspruchGegenDritten anspruchNachVog : Nat) : Nat :=
+def vorschussHoechstbetrag (entschaedigung jahresbetrag : Nat) (art : Schaedigungsart373a) (eigentlicheSchadloshaltung anspruchGegenDritten teilDesAnspruchsGedecktDurchVog teilDesAnspruchsAusserhalbVog : Nat) : Nat :=
   let basis := min entschaedigung jahresbetrag
   let grenze := match art with
     | .person => basis
     | .vermoegen => min basis eigentlicheSchadloshaltung
-  grenze - anspruchGegenDritten - anspruchNachVog
+  grenze - anspruchGegenDritten - teilDesAnspruchsGedecktDurchVog - teilDesAnspruchsAusserhalbVog
 
 /-- § 373a Abs 4 Satz 2 und Abs 9 Satz 2: Die verwiesene Vorschrift (§ 8 Abs 1 des Verbrechensopfergesetzes; § 1395 letzter Satz und § 1396 erster Satz ABGB) gilt dem Sinne nach: Das Ergebnis ist das der verwiesenen Vorschrift (Eingabe), wenn die sinngemäße Geltung `ja` ist; bei `nein` sagt der Satz nichts (`nichtGeregelt`); bei `offen` bleibt es offen, soweit das Ergebnis der Vorschrift etwas sagt.
     * @key p373a/abs4/satz2
@@ -183,24 +191,25 @@ inductive Person373a where
     * @key p373a/abs8/satz1 -/
 def entscheidetUeberAntrag (p : Person373a) : Ausgang := if p = .vorsitzender then .besteht else .nichtGeregelt
 
-/-- § 373a Abs 8 Satz 2: Der Beschluss kann anordnen, dass der Vorschuss innerhalb eines Jahres in Teilbeträgen auszuzahlen ist: Die Anordnung von Teilbeträgen innerhalb von höchstens zwölf Monaten ist zulässig (`besteht`), eine längere Verteilung ist `ausgeschlossen`.
+/-- § 373a Abs 8 Satz 2: Der Beschluss kann anordnen, dass der Vorschuss innerhalb eines Jahres in Teilbeträgen auszuzahlen ist: Die Anordnung von Teilbeträgen innerhalb von höchstens zwölf Monaten ist eine Befugnis (`besteht`); für eine längere Verteilung sagt der Satz nichts (`nichtGeregelt`: ein Verbot ist ihm nicht zu entnehmen, kein Umkehrschluss).
     * @key p373a/abs8/satz2 -/
-def teilbetraegeAnordnen (monate : Nat) : Ausgang := if monate ≤ 12 then .besteht else .ausgeschlossen
+def teilbetraegeAnordnen (monate : Nat) : Ausgang := if monate ≤ 12 then .besteht else .nichtGeregelt
 
 /-- § 373a Abs 8 Satz 3: Der Beschluss ist dem Antragsteller und dem Verurteilten zuzustellen (`besteht` für beide; für jede andere Person sagt der Satz nichts: `nichtGeregelt`).
     * @key p373a/abs8/satz3 -/
 def zuzustellenAn (p : Person373a) : Ausgang := if p = .antragsteller || p = .verurteilter then .besteht else .nichtGeregelt
 
-/-- § 373a Abs 8 Satz 4, erster Teil: Dem Staatsanwalt und dem Antragsteller steht die Beschwerde an das übergeordnete Gericht zu (`besteht` für beide; für den Verurteilten und andere sagt der Satz nichts: `nichtGeregelt`, kein ‚nur‘ im Text).
-    * @key p373a/abs8/satz4 -/
-def beschwerdeBerechtigt (p : Person373a) : Ausgang := if p = .staatsanwalt || p = .antragsteller then .besteht else .nichtGeregelt
-
 /-- Das Ende der Beschwerdefrist von vierzehn Tagen nach Bekanntmachung (§ 373a Abs 8 Satz 4, zweiter Teil): Tagesfrist nach § 84 Abs 1 Z 3 und Z 5.
     * @key p373a/abs8/satz4 -/
 def beschwerdefristEnde (k : Fristkalender) (bekanntmachung : Tag) : Tag := fristende k bekanntmachung 14
 
-/-- Die Beschwerde am Tag `tag` ist rechtzeitig, wenn sie spätestens am Fristende eingebracht wird (§ 373a Abs 8 Satz 4, § 84 Abs 1 Z 5). -/
+/-- Die Beschwerde an einem Tag ist rechtzeitig, wenn sie spätestens am Fristende eingebracht wird (§ 373a Abs 8 Satz 4, § 84 Abs 1 Z 5). -/
 def beschwerdeRechtzeitig (k : Fristkalender) (bekanntmachung tag : Tag) : Bool := decide (tag ≤ beschwerdefristEnde k bekanntmachung)
+
+/-- § 373a Abs 8 Satz 4, erster und zweiter Teil: Dem Staatsanwalt und dem Antragsteller steht die binnen vierzehn Tagen nach Bekanntmachung einzubringende Beschwerde an das übergeordnete Gericht zu: Für beide `besteht` sie, wenn sie innerhalb der Frist (`beschwerdeRechtzeitig`, Bekanntmachung und Tag der Beschwerde als Eingaben, Kalender als Eingabe) eingebracht wird; für eine spätere Beschwerde ist sie `ausgeschlossen` (die Frist gehört zum Satz); für den Verurteilten und andere sagt der Satz nichts (`nichtGeregelt`, kein ‚nur‘ im Text).
+    * @key p373a/abs8/satz4 -/
+def beschwerdeBerechtigt (p : Person373a) (k : Fristkalender) (bekanntmachung tag : Tag) : Ausgang :=
+  if p = .staatsanwalt || p = .antragsteller then (if beschwerdeRechtzeitig k bekanntmachung tag then .besteht else .ausgeschlossen) else .nichtGeregelt
 
 /-- § 373a Abs 8 Satz 5: Sobald der Beschluss über die Gewährung eines Vorschusses rechtskräftig ist, hat der Vorsitzende die Einbringungsstelle beim Oberlandesgericht Wien um die Auszahlung zu ersuchen (`besteht` die Pflicht bei Rechtskraft; sonst `nichtGeregelt`).
     * @key p373a/abs8/satz5 -/
@@ -239,10 +248,16 @@ def titelIstVollstreckbar (t : Titelart) : Ausgang :=
   | .andererTitel => .nichtGeregelt
 
 /-- § 373b und RS0101263, RS0119495: Hat das Opfer im Fall eines Verfalls nach § 20 StGB oder eines erweiterten Verfalls nach § 20b StGB einen vollstreckbaren Exekutionstitel für seine Entschädigung erwirkt und wurde diese noch nicht geleistet, so hat das Opfer unbeschadet des § 373a das Recht zu verlangen, dass seine Ansprüche aus dem vom Bund vereinnahmten Vermögenswert befriedigt werden. Der Anspruch setzt voraus, dass der Bund den Geldbetrag
-    vereinnahmt hat (RS0101263) und der Anspruch des Geschädigten aus derselben Tat resultiert, die dem Verfall zugrunde liegt (RS0119495). Sind alle Voraussetzungen erfüllt (Verfall oder erweiterter Verfall, Titel nach `titelIstVollstreckbar`, Entschädigung nicht geleistet, Vermögenswert vereinnahmt, dieselbe Tat), `besteht` das Recht; sonst sagt der Text nichts (`nichtGeregelt`).
+    vereinnahmt hat (RS0101263), und Voraussetzung ist, dass der Anspruch des Geschädigten aus derselben Tat resultiert, die dem Verfall zugrunde liegt (RS0119495): Beides sind notwendige Bedingungen (Rechtssätze zur früheren Fassung, Altersvermerk); fehlt eine, ist das Recht `ausgeschlossen`. Sonst gilt der Text: Sind Verfall oder erweiterter Verfall, ein vollstreckbarer Titel (Ergebnis von `titelIstVollstreckbar`; `offen`, wenn dieses offen ist) und die noch nicht geleistete Entschädigung gegeben, `besteht` das Recht (Wortlaut: hinreichend); fehlt eine dieser Voraussetzungen, sagt der Text nichts (`nichtGeregelt`); ein offener Titel macht das Ergebnis `offen`, soweit keine Sperre fest steht.
     * @key p373b/t1 -/
 def befriedigungsrecht (verfallNach20Oder20b : Bool) (titel : Ausgang) (entschaedigungNochNichtGeleistet bundHatVermoegenswertVereinnahmt ansprucheAusDerselbenTat : Bool) : Ausgang :=
-  hinreichend (verfallNach20Oder20b && decide (titel = .besteht) && entschaedigungNochNichtGeleistet && bundHatVermoegenswertVereinnahmt && ansprucheAusDerselbenTat)
+  let titelWertung := match titel with
+    | .besteht => Wertung.ja
+    | .offen => Wertung.offen
+    | _ => Wertung.nein
+  geltendmachungMoeglich
+    (if bundHatVermoegenswertVereinnahmt && ansprucheAusDerselbenTat then .nichtGeregelt else .ausgeschlossen)
+    (vonWertungHinreichend (Wertung.und (Wertung.ofBool verfallNach20Oder20b) (Wertung.und titelWertung (Wertung.ofBool entschaedigungNochNichtGeleistet))))
 
 /-- Wer über Ansprüche nach § 373b entscheidet (RS0119496). -/
 inductive Weg373b where
@@ -265,20 +280,30 @@ def befriedigungsanteil (anspruch summeAllerAnsprueche vereinnahmt : Nat) : Nat 
 /-! ## Sätze -/
 
 /-- Der Vorschuss übersteigt nie die zuerkannte Entschädigung und nie den Jahresbetrag (für jede Art, jeden Anspruch gegen Dritte und jeden Anspruch nach dem Verbrechensopfergesetz). -/
-theorem vorschuss_nie_ueber_entschaedigung (e j : Nat) (a : Schaedigungsart373a) (s d v : Nat) :
-    vorschussHoechstbetrag e j a s d v ≤ e ∧ vorschussHoechstbetrag e j a s d v ≤ j := by
+theorem vorschuss_nie_ueber_entschaedigung (e j : Nat) (a : Schaedigungsart373a) (s d v w : Nat) :
+    vorschussHoechstbetrag e j a s d v w ≤ e ∧ vorschussHoechstbetrag e j a s d v w ≤ j := by
   unfold vorschussHoechstbetrag
   cases a <;> simp <;> omega
 
 /-- Bei Vermögensschädigung geht der Vorschuss nie über die eigentliche Schadloshaltung (Abs 7). -/
-theorem vermoegen_nie_ueber_schadloshaltung (e j s d v : Nat) : vorschussHoechstbetrag e j .vermoegen s d v ≤ s := by
+theorem vermoegen_nie_ueber_schadloshaltung (e j s d v w : Nat) : vorschussHoechstbetrag e j .vermoegen s d v w ≤ s := by
   unfold vorschussHoechstbetrag
   simp
   omega
 
 /-- Ohne Antrag wird der Vorschuss nie gewährt, für jede Grundlage und jede Eingabe der Wertungen (Abs 2). -/
-theorem ohne_antrag_kein_vorschuss (g : Ausgang) (e : Bool) (v z : Wertung) : vorschussGewaehrbar g false e v z = .ausgeschlossen := by
-  cases g <;> cases e <;> cases v <;> cases z <;> decide
+theorem ohne_antrag_kein_vorschuss (g : Ausgang) (e : Bool) (v : Wertung) (a : Ausgang) (z : Wertung) : vorschussGewaehrbar g false e v a z = .ausgeschlossen := by
+  cases g <;> cases e <;> cases v <;> cases a <;> cases z <;> decide
+
+/-- Abs 3 ist hinreichend, nicht notwendig: Sind die drei Umstände gegeben (`ja`), ist die Vereitelung für Abs 2 anzunehmen, was die eigene Wertung des Gerichts auch sei; fehlt einer, entscheidet Abs 3 nichts (`nichtGeregelt`, nie `ausgeschlossen`), und die eigene Wertung gilt unverändert. -/
+theorem vereitelung_abs3_hinreichend (w : Wertung) (a b c : Wertung) :
+    vereitelungOffenbar w (vereitelungOhneWeiteres .ja .ja .ja) = .ja ∧
+    (vereitelungOhneWeiteres .nein b c = .nichtGeregelt ∧ vereitelungOffenbar w (vereitelungOhneWeiteres .nein b c) = w) ∧
+    (vereitelungOhneWeiteres a b c ≠ .ausgeschlossen) := by
+  refine ⟨?_, ?_, ?_⟩
+  · cases w <;> decide
+  · cases w <;> cases b <;> cases c <;> decide
+  · cases a <;> cases b <;> cases c <;> decide
 
 /-- Der Übergang der Forderung geht nie über den Anspruch hinaus. -/
 theorem uebergang_nie_ueber_anspruch (a v : Nat) : forderungsuebergang a v ≤ a := by
@@ -302,29 +327,36 @@ theorem anteil_nie_ueber_anspruch (a s v : Nat) (h : a ≤ s) : befriedigungsant
 theorem vorschuss_373a_beispiele :
     grundlageDesVorschusses true false .toetungKoerperverletzungOderGesundheitsschaedigung = .besteht ∧ grundlageDesVorschusses false true .schaedigungAmVermoegen = .besteht ∧
     grundlageDesVorschusses false false .schaedigungAmVermoegen = .nichtGeregelt ∧ grundlageDesVorschusses true false .andererGrund = .nichtGeregelt ∧
-    vereitelungOhneWeiteres .ja .ja .ja = .ja ∧ vereitelungOhneWeiteres .ja .ja .nein = .nein ∧ vereitelungOhneWeiteres .ja .offen .ja = .offen ∧
-    vorschussGewaehrbar .besteht true false .ja .nein = .besteht ∧ vorschussGewaehrbar .besteht false false .ja .nein = .ausgeschlossen ∧
-    vorschussGewaehrbar .besteht true false .nein .nein = .ausgeschlossen ∧ vorschussGewaehrbar .besteht true true .ja .nein = .ausgeschlossen ∧
-    vorschussGewaehrbar .besteht true false .ja .ja = .ausgeschlossen ∧ vorschussGewaehrbar .nichtGeregelt true false .ja .nein = .nichtGeregelt ∧
-    vorschussGewaehrbar .besteht true false .offen .nein = .offen ∧ vorschussGewaehrbar .besteht true false .ja .offen = .offen ∧
+    vereitelungOhneWeiteres .ja .ja .ja = .besteht ∧ vereitelungOhneWeiteres .ja .ja .nein = .nichtGeregelt ∧ vereitelungOhneWeiteres .ja .offen .ja = .offen ∧
+    vereitelungOhneWeiteres .nein .offen .ja = .nichtGeregelt ∧
+    vereitelungOffenbar .nein .besteht = .ja ∧ vereitelungOffenbar .nein .nichtGeregelt = .nein ∧ vereitelungOffenbar .ja .nichtGeregelt = .ja ∧
+    vereitelungOffenbar .nein .offen = .offen ∧ vereitelungOffenbar .ja .offen = .ja ∧
+    vorschussGewaehrbar .besteht true false .ja .nichtGeregelt .nein = .besteht ∧ vorschussGewaehrbar .besteht false false .ja .nichtGeregelt .nein = .ausgeschlossen ∧
+    vorschussGewaehrbar .besteht true false .nein .nichtGeregelt .nein = .ausgeschlossen ∧ vorschussGewaehrbar .besteht true true .ja .nichtGeregelt .nein = .ausgeschlossen ∧
+    vorschussGewaehrbar .besteht true false .ja .nichtGeregelt .ja = .ausgeschlossen ∧ vorschussGewaehrbar .nichtGeregelt true false .ja .nichtGeregelt .nein = .nichtGeregelt ∧
+    vorschussGewaehrbar .besteht true false .offen .nichtGeregelt .nein = .offen ∧ vorschussGewaehrbar .besteht true false .ja .nichtGeregelt .offen = .offen ∧
+    vorschussGewaehrbar .besteht true false .nein .besteht .nein = .besteht ∧ vorschussGewaehrbar .besteht true false .nein .offen .nein = .offen ∧
     verweisDemSinneNach .ja .ausgeschlossen = .ausgeschlossen ∧ verweisDemSinneNach .nein .ausgeschlossen = .nichtGeregelt ∧ verweisDemSinneNach .offen .ausgeschlossen = .offen ∧
     verweisDemSinneNach .offen .nichtGeregelt = .nichtGeregelt := by
   decide
 
 /-- Beispiele zur Höhe (Cent): Entschädigung 500 000, Jahresbetrag 300 000: höchstens 300 000; bei Vermögensschädigung mit eigentlicher Schadloshaltung 200 000: höchstens 200 000; Abzug eines zumutbar verfolgbaren Anspruchs gegen Dritte von 50 000 und eines Anspruchs nach dem Verbrechensopfergesetz von 30 000; der Abzug nie unter null. -/
 theorem hoehe_373a_beispiele :
-    vorschussHoechstbetrag 500000 300000 .person 0 0 0 = 300000 ∧ vorschussHoechstbetrag 500000 300000 .vermoegen 200000 0 0 = 200000 ∧
-    vorschussHoechstbetrag 500000 300000 .person 0 50000 30000 = 220000 ∧ vorschussHoechstbetrag 500000 300000 .person 0 400000 0 = 0 ∧
-    vorschussHoechstbetrag 100000 300000 .person 0 0 0 = 100000 := by
+    vorschussHoechstbetrag 500000 300000 .person 0 0 0 0 = 300000 ∧ vorschussHoechstbetrag 500000 300000 .vermoegen 200000 0 0 0 = 200000 ∧
+    vorschussHoechstbetrag 500000 300000 .person 0 50000 30000 0 = 220000 ∧ vorschussHoechstbetrag 500000 300000 .person 0 400000 0 0 = 0 ∧
+    vorschussHoechstbetrag 500000 300000 .person 0 0 0 40000 = 260000 ∧ vorschussHoechstbetrag 500000 300000 .person 0 50000 30000 40000 = 180000 ∧
+    vorschussHoechstbetrag 100000 300000 .person 0 0 0 0 = 100000 := by
   decide
 
 /-- Beispiele zum Verfahren: Der Vorsitzende entscheidet; Teilbeträge bis zwölf Monate; Zustellung an Antragsteller und Verurteilten; Beschwerde der Staatsanwaltschaft und des Antragstellers; die Frist (Bekanntmachung am Freitag, dem 11. Dezember 2026: 14 Tage später ist Freitag, der 25. Dezember (Christtag), Samstag (Stefanitag), Sonntag, also Montag, der 28. Dezember 2026); das Ersuchen um Auszahlung; der Forderungsübergang;
     Zahlung und Hereinbringung. -/
 theorem verfahren_373a_beispiele :
     entscheidetUeberAntrag .vorsitzender = .besteht ∧ entscheidetUeberAntrag .staatsanwalt = .nichtGeregelt ∧
-    teilbetraegeAnordnen 12 = .besteht ∧ teilbetraegeAnordnen 13 = .ausgeschlossen ∧
+    teilbetraegeAnordnen 12 = .besteht ∧ teilbetraegeAnordnen 13 = .nichtGeregelt ∧
     zuzustellenAn .antragsteller = .besteht ∧ zuzustellenAn .verurteilter = .besteht ∧ zuzustellenAn .staatsanwalt = .nichtGeregelt ∧
-    beschwerdeBerechtigt .staatsanwalt = .besteht ∧ beschwerdeBerechtigt .antragsteller = .besteht ∧ beschwerdeBerechtigt .verurteilter = .nichtGeregelt ∧
+    beschwerdeBerechtigt .staatsanwalt (argKalender .offen) (tagNr 2026 12 11) (tagNr 2026 12 28) = .besteht ∧ beschwerdeBerechtigt .antragsteller (argKalender .offen) (tagNr 2026 12 11) (tagNr 2026 12 28) = .besteht ∧
+    beschwerdeBerechtigt .antragsteller (argKalender .offen) (tagNr 2026 12 11) (tagNr 2026 12 29) = .ausgeschlossen ∧
+    beschwerdeBerechtigt .verurteilter (argKalender .offen) (tagNr 2026 12 11) (tagNr 2026 12 28) = .nichtGeregelt ∧
     beschwerdefristEnde (argKalender .offen) (tagNr 2026 12 11) = tagNr 2026 12 28 ∧ beschwerdefristEnde (argKalender .offen) (tagNr 2026 12 7) = tagNr 2026 12 21 ∧
     beschwerdeRechtzeitig (argKalender .offen) (tagNr 2026 12 11) (tagNr 2026 12 28) = true ∧ beschwerdeRechtzeitig (argKalender .offen) (tagNr 2026 12 11) (tagNr 2026 12 29) = false ∧
     ersuchenUmAuszahlung true = .besteht ∧ ersuchenUmAuszahlung false = .nichtGeregelt ∧
@@ -337,7 +369,9 @@ theorem verfahren_373a_beispiele :
 theorem befriedigung_373b_beispiele :
     titelIstVollstreckbar .rechtskraeftigesUrteil = .besteht ∧ titelIstVollstreckbar .gerichtlicherVergleich = .besteht ∧ titelIstVollstreckbar .andererTitel = .nichtGeregelt ∧
     befriedigungsrecht true .besteht true true true = .besteht ∧ befriedigungsrecht false .besteht true true true = .nichtGeregelt ∧ befriedigungsrecht true .nichtGeregelt true true true = .nichtGeregelt ∧
-    befriedigungsrecht true .besteht false true true = .nichtGeregelt ∧ befriedigungsrecht true .besteht true false true = .nichtGeregelt ∧ befriedigungsrecht true .besteht true true false = .nichtGeregelt ∧
+    befriedigungsrecht true .besteht false true true = .nichtGeregelt ∧ befriedigungsrecht true .besteht true false true = .ausgeschlossen ∧ befriedigungsrecht true .besteht true true false = .ausgeschlossen ∧
+    befriedigungsrecht true .offen true true true = .offen ∧ befriedigungsrecht true .offen true false true = .ausgeschlossen ∧ befriedigungsrecht false .offen true true true = .nichtGeregelt ∧
+    befriedigungsrecht true .besteht false false false = .ausgeschlossen ∧
     zustaendigFuerEntscheidung373b .strafgericht = .ausgeschlossen ∧ zustaendigFuerEntscheidung373b .zivilrechtswegGegenDenBund = .besteht ∧
     befriedigungsanteil 600000 1000000 500000 = 300000 ∧ befriedigungsanteil 400000 1000000 500000 = 200000 ∧ befriedigungsanteil 400000 1000000 1000000 = 400000 := by
   decide
