@@ -33,6 +33,48 @@
         "LRNI_2013060",
         "LRNI_2014039"
       ]
+    },
+    {
+      "kurz": "NÖ GO 1973",
+      "gesetzesnummer": "20000105",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "LNO40074404",
+      "hash": "sha256:5112e1ad0068b5babbc55552b79d35d2ecc1e4221e797d5ce59da5be350bbdae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/NOeGO/Gemeinderat.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GO 1973",
+      "gesetzesnummer": "20000105",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "LNO40001718",
+      "hash": "sha256:2cc676c522f408408dc459bce196bb5be43d7568bc4915ac0f84d5d6bac1e402",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/NOeGO/Gemeinderat.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GO 1973",
+      "gesetzesnummer": "20000105",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "LNO40085223",
+      "hash": "sha256:3f1f573587c88129374fcc15bf68ddda72c7102d72a45924ab2a57e3050818cd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/NOeGO/Gemeinderat.lean"
+      ]
     }
   ]
 }
