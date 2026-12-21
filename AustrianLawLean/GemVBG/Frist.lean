@@ -8,8 +8,8 @@ Steiermark (GVBG 1962). Jedes Gesetz hat seine eigene Staffel und seine eigene B
 jeweiligen Wortlaut. Das Modul `AustrianLawLean.GemVBG.Vergleich` prüft die Modelle gegeneinander.
 
 Der Ordnungsschlüssel `schluessel` dient nur dazu, die Monotonie der Staffel zu formulieren. Er ist keine Dauer:
-Wochenfristen bekommen die Schlüssel 1 und 2 (je nach Wochenzahl), Monatsfristen die Schlüssel ab 1001. Damit ist jede
-Wochenfrist kürzer als jede Monatsfrist, und innerhalb einer Art steigt der Schlüssel mit der Zahl.
+Wochenfristen bekommen die Wochenzahl als Schlüssel (hier 1 und 2), Monatsfristen 1000 plus die Monatszahl. Innerhalb einer Art
+steigt der Schlüssel mit der Zahl; Wochenfristen unter 1000 Wochen liegen unter jeder Monatsfrist.
 -/
 
 namespace AustrianLawLean.GemVBG
@@ -23,7 +23,7 @@ inductive Frist where
 
 namespace Frist
 
-/-- Ordnungsschlüssel für Monotonie: Wochenfristen 1 bis 2 (nach der Zahl), Monatsfristen ab 1001 (nach der Zahl). -/
+/-- Ordnungsschlüssel für Monotonie: Wochenfristen nach der Wochenzahl, Monatsfristen 1000 plus Monatszahl. -/
 def schluessel : Frist → Nat
   | .wochen n => n
   | .monate n => 1000 + n
@@ -35,7 +35,8 @@ end Frist
 inductive BefristungAusgang where
   /-- Die Verlängerung ist im Rahmen der Grundregel zulässig. -/
   | zulaessig
-  /-- Die Verlängerung überschreitet die Grundregel: das Dienstverhältnis gilt als unbefristet. -/
+  /-- Die Verlängerung hält die Grundregel nicht ein (Zahl oder Gesamtdauer). Die Rechtsfolge ‚gilt als unbefristet‘ knüpft der Text
+  an die Fortsetzung über die Zeiträume hinaus; das Modell sagt hier nur, dass die Grundregel nicht eingehalten ist. -/
   | unzulaessig
   /-- Ein Ausnahmefall des Textes liegt vor; das Modell rechnet nicht weiter. -/
   | ausnahmeNichtModelliert

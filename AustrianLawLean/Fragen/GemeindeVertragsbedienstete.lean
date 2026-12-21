@@ -25,15 +25,16 @@ open AustrianLawLean.Grundlagen in
 open AustrianLawLean.TirGVBG.Dienstverhaeltnis in
 /-- **Frage:** Eine Gemeinde in Tirol nimmt am 1. Jänner 2027 jemanden auf Probe auf. Darf die Probezeit bis einschließlich
 1. Februar 2027 dauern?
-    **Antwort:** Nein. Nach dem Wortlaut kann für den ersten Monat eine Probezeit vereinbart werden; dass eine längere Probezeit
-    unzulässig ist, folgt nur als Lesart aus dem Umkehrschluss. -/
-theorem frage_tirol_probezeit_bis_februar : probezeitEingehalten ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ = false := by decide
+    **Antwort:** Offen (nicht geregelt). § 6 Abs 6 sagt: „Für den ersten Monat des Dienstverhältnisses kann eine Probezeit
+    vereinbart werden.“ Bis 31. Jänner ist die Probezeit vom Wortlaut gedeckt; dass eine längere unzulässig ist, wäre ein
+    Umkehrschluss, den das Modell nicht zieht. -/
+theorem frage_tirol_probezeit_bis_februar : probezeitAusgang ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ = .nichtGeregelt := by decide
 
 open AustrianLawLean.TirGVBG.Dienstverhaeltnis in
 /-- **Frage:** Eine Tiroler Gemeinde kündigt einer Vertragsbediensteten nach elf Monaten Dienstzeit mündlich und ohne Angabe von
 Gründen. Ist das zulässig?
-    **Antwort:** Ja, unter einem ununterbrochenen Jahr darf der Dienstgeber auch mündlich und ohne Angabe des Grundes kündigen
-    (§ 94 Abs 1 G-VBG). -/
+    **Antwort:** Ja, nach § 94 Abs 1 G-VBG darf der Dienstgeber unter einem ununterbrochenen Jahr auch mündlich und ohne Angabe
+    des Grundes kündigen. Kündigungsbeschränkungen außerhalb des § 94 Abs 1 sind nicht modelliert. -/
 theorem frage_tirol_muendlich_elf_monate : kuendigungsform 11 = .muendlichOhneGrund := by decide
 
 open AustrianLawLean.StmkGVBG.Dienstverhaeltnis in
@@ -45,7 +46,8 @@ theorem frage_stmk_elf_monate : begruendungStmk 11 false = .nichtGeregelt := by 
 
 open AustrianLawLean.SbgGVBG.Dienstverhaeltnis in
 /-- **Frage:** Eine Gemeinde in Salzburg hat einen befristeten Vertrag zweimal um je zwölf Monate verlängert. Ist das zulässig?
-    **Antwort:** Ja, zwei Verlängerungen mit zusammen 24 Monaten sind zulässig; danach gilt das Dienstverhältnis als unbefristet. -/
+    **Antwort:** Ja, zwei Verlängerungen mit zusammen 24 Monaten bleiben im Rahmen des § 11 Abs 1 Gem-VBG. Wird das
+    Dienstverhältnis darüber hinaus fortgesetzt, gilt es nach Abs 2 als unbefristet. -/
 theorem frage_sbg_befristung_zwei_jahre : befristungVerlaengerung false 2 24 = .zulaessig := by decide
 
 open AustrianLawLean.SbgGVBG.Dienstverhaeltnis in

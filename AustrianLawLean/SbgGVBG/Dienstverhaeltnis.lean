@@ -8,7 +8,7 @@ import AustrianLawLean.GemVBG.Frist
 Keine Rechtsauskunft. Siehe README.
 
 Quelle: RIS, Salzburger Gemeinde-Vertragsbedienstetengesetz 2001 (Gesetzesnummer 20000153), Gesamtfassung vom
-21. Dezember 2026 (Landesrecht konsolidiert, abgerufen über die Webseite des RIS durch den Leser der Flotte).
+21. Dezember 2026 (Landesrecht konsolidiert, abgerufen über die Webseite des RIS).
 Wortlaut der Bestimmungen mit Dokumentnummer (`LSB…`) und Inkrafttreten der geltenden Fassung:
 
 **§ 10a Gem-VBG (LSB40027299, in Kraft seit 8. Juli 2023):** „Ein Dienstverhältnis auf Probe kann nur für die
@@ -39,10 +39,12 @@ Kalendermonats zu enden. Bei der Berechnung der Kündigungsfrist ist § 113 Abs.
 
 * **Dauer in vollen Monaten (Lesart):** Die Gesetze nennen Dauern in Monaten und Jahren. Das Modell rechnet mit vollen
   Monaten (`dauerMonate : Nat`). Ob ein angefangener Monat zählt, sagt der Text nicht; die Grenzen der Befristung rechnen
-  deshalb auch mit vollen Monaten. Die Berechnung nach § 113 Abs 10 (sinngemäß) ist nicht modelliert.
+  deshalb auch mit vollen Monaten. Die Zurechnung früherer Dienstzeiten nach § 113 Abs 10 (sinngemäß) ist nicht modelliert; die Dauer ist Eingabe.
 * **Probezeit bis zum letzten Tag (Lesart):** Die Probezeit gilt bis einschließlich des Tages `ende`; die Höchstdauer ist
   eingehalten, wenn `ende` vor dem Datum drei Monate nach dem Beginn liegt (`Datum.plusMonate`, Klemmregel bei Monatsenden).
-  Beginnt die Probezeit am 1. Jänner, ist der letzte zulässige Tag der 31. März.
+  Beginnt die Probezeit am 1. Jänner, ist der letzte zulässige Tag der 31. März. Bei Monatsenden klemmt der Kalender: Beginn am
+  30. November 2026 ergibt als Datum drei Monate danach den 28. Februar 2027; der letzte zulässige Tag ist dann der
+  27. Februar (`sbg_probezeit_klemmregel`). Ob der Text das so meint, sagt er nicht.
 * **Dauer seit Beginn (Lesart):** § 116 Abs 1 Satz 4 („nach Ablauf eines Jahres“) wird als Dauer des befristeten
   Dienstverhältnisses seit seinem Beginn gelesen.
 * **Keine Begründung vor zwei Jahren (Ausgang ‚nicht geregelt‘):** Der Text ordnet die Angabe der Gründe erst nach zwei
@@ -82,7 +84,12 @@ Probezeit keine Treffer; VwGH und LVwG zur Kündigung: keine Treffer. Dieses Mod
 * § 116 Abs 2 (Gründe, die die Kündigung rechtfertigen): nur die Begründungspflicht, nicht der Grund selbst.
 * § 116 Abs 1 Satz 4: der Ausgang `BefristetKuendigung` gibt die Dauer seit Beginn wieder (Lesart oben); die Frist befristeter
   Verhältnisse ist nicht eigens gerechnet.
-* § 113 Abs 10 (Berechnung der Kündigungsfrist): nicht modelliert.
+* § 113 Abs 10 (Zurechnung früherer Dienstzeiten bei Gebietskörperschaften zur Dauer des Dienstverhältnisses, auf die § 117
+  verweist): nicht modelliert; `dauerMonate` ist eine Eingabe.
+* § 114 Abs 2 (während der Probezeit von jedem Vertragsteil jederzeit lösbar) und Abs 3 (Kündigung entgegen § 116
+  rechtsunwirksam): nicht modelliert.
+* § 11 Abs 1 Satz 1 und § 10a Satz 3 (keine neue Probezeit): Satz 3 ist nur als eigene Funktion `keineNeueProbezeit`
+  abgebildet und nicht in `probezeitWirksam` verknüpft.
 * Entlassung, Auflösung, Dienstfreistellung, Karenz: nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
@@ -150,9 +157,10 @@ die Probezeit die Höchstdauer, ist das Ergebnis `.nein`, auch wenn die Wertung 
 def probezeitWirksam (beginn ende : Datum) (verhaeltnis : Wertung) : Wertung :=
   if probezeitHoechstdauerEingehalten beginn ende then verhaeltnis else .nein
 
-/-- § 10a Satz 3 Gem-VBG: Bei Verlängerung für dieselbe Funktion und dieselben Aufgaben gibt es keine neue Probezeit. -/
-def neueProbezeitMoeglich (verlaengerung dieselbeFunktion : Bool) : Bool :=
-  !(verlaengerung && dieselbeFunktion)
+/-- § 10a Satz 3 Gem-VBG: Bei Verlängerung für dieselbe Funktion und dieselben Aufgaben gilt keine neue Probezeit. `true` heißt:
+Satz 3 greift, es gibt keine neue Probezeit; `false` heißt nur, dass Satz 3 nicht greift (der Text regelt dann hier nichts). -/
+def keineNeueProbezeit (verlaengerung dieselbeFunktion : Bool) : Bool :=
+  verlaengerung && dieselbeFunktion
 
 /-- § 11 Abs 1 Satz 2 und Abs 2 Gem-VBG: höchstens zwei Verlängerungen, die Verlängerungen zusammen höchstens zwei Jahre
 (24 Monate); darüber hinaus gilt das Dienstverhältnis als unbefristet. Dauer in vollen Monaten (Lesart). Die Ausnahmen des
@@ -215,8 +223,15 @@ example : probezeitWirksam ⟨2027, 1, 1⟩ ⟨2027, 3, 31⟩ .ja = .ja := by de
 /-- Beispiel (Nicht-Leerheit): eine offene Angemessenheit lässt eine eingehaltene Probezeit offen. -/
 example : probezeitWirksam ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ .offen = .offen := by decide
 
-/-- Beispiel: die Probezeit bei Verlängerung für dieselbe Funktion entfällt, bei anderer Funktion nicht. -/
-example : neueProbezeitMoeglich true true = false ∧ neueProbezeitMoeglich true false = true := by decide
+/-- Beispiel: bei Verlängerung für dieselbe Funktion greift Satz 3 (keine neue Probezeit), bei anderer Funktion greift er nicht. -/
+example : keineNeueProbezeit true true = true ∧ keineNeueProbezeit true false = false := by decide
+
+/-- Klemmregel des Kalenders (Lesart): Beginn am 30. November 2026, drei Monate danach ist der 28. Februar 2027; der letzte
+zulässige Tag der Probezeit ist der 27. Februar, am 28. Februar nicht mehr. -/
+theorem sbg_probezeit_klemmregel :
+    probezeitHoechstdauerEingehalten ⟨2026, 11, 30⟩ ⟨2027, 2, 27⟩ = true ∧
+    probezeitHoechstdauerEingehalten ⟨2026, 11, 30⟩ ⟨2027, 2, 28⟩ = false := by
+  decide
 
 /-- Beispiel: Kündigung nach 30 Monaten, Frist 2 Monate, mit Begründungspflicht. -/
 example : kuendigungsfrist 30 = .monate 2 ∧ begruendungUnbefristet 30 = .pflicht := by decide

@@ -34,12 +34,12 @@ enden. Für die Berechnung der Kündigungsfrist gilt § 70 Abs. 9 sinngemäß.�
 ## Lesarten
 
 * **Dauer in vollen Monaten (Lesart):** wie im Modul zu Salzburg: Dauern werden in vollen Monaten gerechnet; die
-  Berechnung nach § 70 Abs 9 (sinngemäß) ist nicht modelliert.
+  Zurechnung früherer Dienstzeiten nach § 70 Abs 9 ist nicht modelliert (die Dauer ist Eingabe).
 * **Probezeit als Datum (Anwendung):** ‚ersten Monat des Dienstverhältnisses‘ wird als Datum gerechnet: die Probezeit gilt
   bis einschließlich des Tages `ende`, der vor dem Datum einen Monat nach dem Beginn liegen muss (Lesart wie in SbgGVBG).
-* **Nur der erste Monat (Lesart, Umkehrschluss):** Abs 6 nennt als Probezeit ausdrücklich nur den ersten Monat. Dass eine
-  längere Probezeit ausgeschlossen ist, folgt hier aus dem Wortlaut nur als Umkehrschluss; das Modell gibt deshalb
-  ‚unzulässig‘ als Lesart aus und nicht als Wortlaut.
+* **Nur der erste Monat (offen, Umkehrschluss):** Abs 6 nennt als Probezeit ausdrücklich nur den ersten Monat („kann“, kein
+  „nur“). Dass eine längere Probezeit ausgeschlossen ist, folgt aus dem Wortlaut nur als Umkehrschluss; das Modell
+  entscheidet das nicht, sondern gibt für eine Probezeit über den ersten Monat hinaus ‚nicht geregelt‘ aus (`ProbezeitAusgang`).
 * **Dauer in vollen Monaten (Lesart):** Ob ein angefangener Monat zählt, sagt der Text nicht; die Grenzen rechnen mit vollen
   Monaten.
 * **Ausnahmen des Abs 5 (Parameter):** Ob ein Fall der Litera a bis c vorliegt, ist eine Tatsache und geht als Eingabe
@@ -56,8 +56,9 @@ Kündigung‘ liefert nur die allgemeinen Sätze (siehe Modul SbgGVBG). Lvwg Tir
 
 ## Befunde
 
-* **Probezeit nur ein Monat (`tir_probezeit_grenze`):** Während in Salzburg und in der Steiermark drei Monate gelten, sind es
-  in Tirol für die Probezeit nur der erste Monat (`AustrianLawLean.GemVBG.Vergleich`).
+* **Probezeit: Wortlaut nennt nur den ersten Monat (`tir_probezeit_grenze`):** Während in Salzburg und in der Steiermark die
+  Höchstdauer drei Monate beträgt, nennt Tirol nur den ersten Monat; was darüber liegt, ist nicht geregelt
+  (`AustrianLawLean.GemVBG.Vergleich`).
 * **Befristung einmal (`tir_befristung_grenze`):** Eine Verlängerung ist nur einmal und höchstens drei Monate lang zulässig,
   außer in den Fällen des Abs 5.
 * **Mündliche Kündigung unter einem Jahr (`tir_form_grenze`):** Im 11. Monat darf der Dienstgeber mündlich ohne Grund
@@ -68,7 +69,10 @@ Kündigung‘ liefert nur die allgemeinen Sätze (siehe Modul SbgGVBG). Lvwg Tir
 
 * § 94 Abs 1 Satz 3 (schriftliche Darlegung der Gründe auf Verlangen bei Rechten nach §§ 142f und 142h): nicht modelliert.
 * § 94 Abs 2 (Gründe, die zur Kündigung berechtigen): nicht modelliert.
-* § 95 Abs 2 (Berechnung der Frist): nicht modelliert.
+* § 95 Abs 2 (Ablauf der Frist) und der Verweis auf § 70 Abs 9 (Zurechnung früherer Dienstzeiten bei inländischen
+  Gebietskörperschaften zur Dauer des Dienstverhältnisses; das Modell nimmt die Dauer als Eingabe): nicht modelliert.
+* § 93 Abs 2 (während der Probezeit jederzeit auflösbar) und Abs 3 (Kündigung entgegen § 94 rechtsunwirksam): nicht modelliert;
+  `kuendigungsform` sagt nur, was § 94 Abs 1 für die Form vorsieht, nicht die Wirksamkeit.
 * § 6 Abs 3 (Begriff der Befristung) und Abs 5 Satz 4 (Fünf-Jahres-Grenze bei Vertretungen, Anrechnung früherer Zeiten
   in Satz 3): nicht modelliert; der Ausnahmefall gibt `ausnahmeNichtModelliert`.
 * Entlassung, vorzeitige Auflösung (§ 96), Ausbildungskostenersatz (§ 97): nicht modelliert.
@@ -113,10 +117,19 @@ def befristungVerlaengerung (ausnahme : Bool) (anzahlVerlaengerungen dauerMonate
   else if anzahlVerlaengerungen ≤ 1 ∧ dauerMonate ≤ 3 then .zulaessig
   else .unzulaessig
 
-/-- § 6 Abs 6 G-VBG: Probezeit für den ersten Monat des Dienstverhältnisses. Eingehalten ist sie, wenn der letzte Tag `ende` vor dem
-Datum einen Monat nach dem Beginn liegt (Kalender, `Datum.plusMonate`, Lesart). -/
-def probezeitEingehalten (beginn ende : Datum) : Bool :=
-  Datum.lt ende (Datum.plusMonate beginn 1)
+/-- Ausgang der Probezeit nach § 6 Abs 6 G-VBG. Über den ersten Monat hinaus sagt der Wortlaut nichts („kann für den ersten Monat“,
+kein „nur“); ‚unzulässig‘ wäre ein Umkehrschluss und ist nicht der Ausgang. -/
+inductive ProbezeitAusgang where
+  /-- Die Probezeit endet im ersten Monat: vom Wortlaut gedeckt. -/
+  | imErstenMonat
+  /-- Die Probezeit reicht über den ersten Monat hinaus: der Text regelt das nicht ausdrücklich. -/
+  | nichtGeregelt
+  deriving DecidableEq, Repr
+
+/-- § 6 Abs 6 G-VBG: Probezeit für den ersten Monat des Dienstverhältnisses. Im ersten Monat, wenn der letzte Tag `ende` vor dem
+Datum einen Monat nach dem Beginn liegt (Kalender, `Datum.plusMonate`, Lesart: letzter Tag eingeschlossen). -/
+def probezeitAusgang (beginn ende : Datum) : ProbezeitAusgang :=
+  if Datum.lt ende (Datum.plusMonate beginn 1) then .imErstenMonat else .nichtGeregelt
 
 /-- Die Staffel wird mit der Dauer nie kürzer (Ordnungsschlüssel `Frist.schluessel`). -/
 theorem tir_frist_monoton (a b : Nat) (h : a ≤ b) :
@@ -145,11 +158,11 @@ theorem tir_befristung_grenze :
     befristungVerlaengerung false 2 1 = .unzulaessig := by
   decide
 
-/-- Grenze beidseitig (§ 6 Abs 6): Beginn am 1. Jänner 2027: letzter zulässiger Tag der Probezeit ist der 31. Jänner 2027, am
-1. Februar nicht mehr. -/
+/-- Grenze beidseitig (§ 6 Abs 6): Beginn am 1. Jänner 2027: letzter vom Wortlaut gedeckter Tag der Probezeit ist der 31. Jänner 2027, am
+1. Februar ist es nicht geregelt. -/
 theorem tir_probezeit_grenze :
-    probezeitEingehalten ⟨2027, 1, 1⟩ ⟨2027, 1, 31⟩ = true ∧
-    probezeitEingehalten ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ = false := by
+    probezeitAusgang ⟨2027, 1, 1⟩ ⟨2027, 1, 31⟩ = .imErstenMonat ∧
+    probezeitAusgang ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ = .nichtGeregelt := by
   decide
 
 /-- Beispiel (Nicht-Leerheit): der Ausnahmefall ist nicht geprüft, sondern als Ausgang sichtbar. -/
