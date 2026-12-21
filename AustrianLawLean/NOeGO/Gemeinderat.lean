@@ -34,48 +34,50 @@ Norm-Abfragen in der RIS-Schreibweise ‚GdO NÖ 1973‘ (VwGH, 21. Dezember 202
 Treffer, VwGH 31. 1. 1995, 94/05/0226 (ECLI:AT:VWGH:1995:1994050226.X01) und VwGH 24. 3. 1998, 98/05/0001 (ECLI:AT:VWGH:1998:1998050001.X02, verweist
 auf den ersten): die Mitwirkung eines befangenen Gemeindeorgans ist ein wesentlicher Verfahrensmangel, »wenn der Gemeinderat bei Abwesenheit des
 befangenen Organs nicht beschlußfähig wäre und wenn ohne dessen Stimme die für die Beschlußfassung nach der Gemeindeordnung erforderliche
-Stimmenmehrheit nicht zustandegekommen wäre« (94/05/0226). Befangenheit (§ 50) ist hier nicht modelliert; der Rechtssatz ändert `beschlussfaehig`
-und `beschluss` nicht. Keine Entscheidung zur Verschiebung der Fünf-Tage-Frist oder zur Heilung (§ 45 Abs 3) gefunden.
+Stimmenmehrheit nicht zustandegekommen wäre« (94/05/0226). Befangenheit (§ 50) ist hier nicht modelliert; der Rechtssatz ändert `NOeGO.Gemeinderat.beschlussfaehig`
+und `NOeGO.Gemeinderat.beschluss` nicht. Keine Entscheidung zur Verschiebung der Fünf-Tage-Frist oder zur Heilung (§ 45 Abs 3) gefunden.
 
 ## Befunde
 
-* **Fünf Tage, mit einer Verschiebung am Wochenende und an Feiertagen (`vorlauf`, `vorlaufDatum`).** Weniger als fünf Tage ist nicht
+* **Fünf Tage, mit einer Verschiebung am Wochenende und an Feiertagen (`NOeGO.Gemeinderat.vorlauf`, `vorlaufDatum`).** Weniger als fünf Tage ist nicht
   rechtzeitig, außer das Mitglied erscheint oder gibt Kenntnis bekannt. Fünf oder mehr Tage sind nicht immer genug: fällt
-  der Stichtag auf einen Samstag, Sonntag oder Feiertag, verschiebt der Text die Frist auf den Werktag davor. `vorlauf` zählt nur
-  Tage und kann diese Verschiebung nicht rechnen; deshalb ist dort der Vorlauf ab fünf Tagen `offen` und nicht `ja`. `vorlaufDatum`
+  der Stichtag auf einen Samstag, Sonntag oder Feiertag, verschiebt der Text die Frist auf den Werktag davor. `NOeGO.Gemeinderat.vorlauf` zählt nur
+  Tage und kann diese Verschiebung nicht rechnen; deshalb ist dort der Vorlauf ab fünf Tagen offen und nicht ja. `vorlaufDatum`
   rechnet mit den Daten von Zustellung und Sitzung: der Stichtag (fünf Tage vor der Sitzung) rückt, wenn er auf einen Samstag, Sonntag
   oder Feiertag nach dem Kalender des ARG fällt, auf den vorhergehenden Werktag zurück (`Grundlagen.Fristende.rueckVerschiebeP`).
   Lesart (nicht ausgewiesen im Text, Kopf): „Werktag“ ist hier ein Tag, der nicht Samstag, Sonntag oder Feiertag ist, denn der Satz
   nennt den Samstag ausdrücklich neben Sonn- und Feiertag; „verlängert sich diese Frist auf den vorhergehenden Werktag“ ist so
   gelesen, dass die Einberufung dann spätestens am vorhergehenden Werktag zugestellt sein muss (die Frist des Vorlaufs wird nie kürzer: `stichtag_nicht_nach_fuenftem_tag`).
 * **Zwei Drittel zur Zeit der Beschlussfassung, in der zweiten Sitzung mehr als die Hälfte (`beschlussfaehig_zweidrittel`).** Der Satz zeigt nur, dass die zweite Sitzung nicht strenger ist als die erste.
-* **Gleichstand ist abgelehnt (`beschluss_gleichstand_abgelehnt`).** § 51 Abs 2 („Eine Stimmenthaltung ist nicht zulässig“) ist im Modell
-  keine Eingabe: `ja` zählt die Zustimmungen, alles andere zählt nicht für den Antrag.
+* **Gleichstand ist abgelehnt (`noe_beschluss_gleichstand_abgelehnt`).** § 51 Abs 2 („Eine Stimmenthaltung ist nicht zulässig“) ist im Modell
+  keine Eingabe: ja zählt die Zustimmungen, alles andere zählt nicht für den Antrag.
 
 ## Nicht modelliert
 
 * § 45 Abs 2 (Frist „acht Tage“ zur Einberufung und „drei Wochen“ zur Abhaltung nach dem Verlangen): nicht gerechnet, nur das
-  Drittel (`verlangenReicht`).
-* Die Fünf-Tage-Grenze und die Verschiebung nach § 45 Abs 3 Satz 1 und 2 sind nur in `vorlaufDatum` (Daten) gerechnet; `vorlauf` (Kalendertage) rechnet die Verschiebung nicht.
+  Drittel (`NOeGO.Gemeinderat.verlangenReicht`).
+* Die Fünf-Tage-Grenze und die Verschiebung nach § 45 Abs 3 Satz 1 und 2 sind nur in `vorlaufDatum` (Daten) gerechnet; `NOeGO.Gemeinderat.vorlauf` (Kalendertage) rechnet die Verschiebung nicht.
 * § 48 Abs 2 Satz 1 und § 48 Abs 3 (die zweite Sitzung setzt die zweite Einberufung und das Nichterscheinen voraus, ausdrücklicher
-  Hinweis in der zweiten Einberufung): `beschlussfaehigZweiteSitzung` prüft nur die Anwesenheit, die Voraussetzungen sind Annahme des Aufrufers.
-* Unmögliche Eingaben (mehr Zustimmungen als Anwesende) entscheidet `beschluss` nicht: das Ergebnis ist dort `offen`.
-* § 45 Abs 3 Satz 1 (Schriftform, Tagesordnung, nachweisliche Zustellung) und Satz 3 bis 5 (elektronische Übermittlung, Zustellgesetz). Satz 7 („Eine telefonische Bekanntgabe ist nicht geeignet, eine mangelhafte Ladung zu sanieren“) schränkt die Heilung ein: `geheilt` ist die Heilung nach Satz 6, nicht durch bloß telefonische Bekanntgabe.
+  Hinweis in der zweiten Einberufung): `NOeGO.Gemeinderat.beschlussfaehigZweiteSitzung` prüft nur die Anwesenheit, die Voraussetzungen sind Annahme des Aufrufers.
+* Unmögliche Eingaben (mehr Zustimmungen als Anwesende) entscheidet `NOeGO.Gemeinderat.beschluss` nicht: das Ergebnis ist dort offen.
+* „soweit gesetzlich nichts anderes bestimmt ist“ (§ 51 Abs 1): abweichende Mehrheiten sind nicht gerechnet; `NOeGO.Gemeinderat.beschluss` ist nur
+  der Regelfall.
+* § 45 Abs 3 Satz 1 (Schriftform, Tagesordnung, nachweisliche Zustellung) und Satz 3 bis 5 (elektronische Übermittlung, Zustellgesetz). Satz 7 („Eine telefonische Bekanntgabe ist nicht geeignet, eine mangelhafte Ladung zu sanieren“) schränkt die Heilung ein: geheilt ist die Heilung nach Satz 6, nicht durch bloß telefonische Bekanntgabe.
 * § 45 Abs 4 (Abwesenheit von der Abgabestelle) und § 47 (Befreiung von der Anwesenheitspflicht).
 * § 50 (Befangenheit) und § 51 Abs 3 (Form der Abstimmung).
 
 -/
 
--- Modultabelle: §§ 45 Abs 2 und 3, 48 Abs 1 und 2, 51 Abs 1, 2 und 4 NÖ GO (Niederösterreich) | `vorlauf_fuenf_tage`, `beschlussfaehig_zweidrittel`, `NOeGO.Gemeinderat.beschluss_gleichstand_abgelehnt`
+-- Modultabelle: §§ 45 Abs 2 und 3, 48 Abs 1 und 2, 51 Abs 1, 2 und 4 NÖ GO (Niederösterreich) | `vorlauf_fuenf_tage`, `beschlussfaehig_zweidrittel`, `noe_beschluss_gleichstand_abgelehnt`
 
 namespace AustrianLawLean.NOeGO.Gemeinderat
 
 open AustrianLawLean.GemeindeOrdnung.Beschluss
 open AustrianLawLean.Grundlagen.Wertung
 
-/-- § 45 Abs 3: spätestens am fünften Tag vor der Sitzung (`tage` sind Kalendertage). Ohne Erscheinen oder Kenntnisbekanntgabe
-(§ 45 Abs 3 Satz 6) ist der Vorlauf unter fünf Tagen `nein`; ab fünf Tagen `offen`, weil die Verschiebung bei
-Samstag, Sonntag und Feiertag nicht gerechnet ist. `geheilt` ist die Tatsache, dass das Mitglied erschienen ist oder
+/-- § 45 Abs 3: spätestens am fünften Tag vor der Sitzung (tage sind Kalendertage). Ohne Erscheinen oder Kenntnisbekanntgabe
+(§ 45 Abs 3 Satz 6) ist der Vorlauf unter fünf Tagen nein; ab fünf Tagen offen, weil die Verschiebung bei
+Samstag, Sonntag und Feiertag nicht gerechnet ist. geheilt ist die Tatsache, dass das Mitglied erschienen ist oder
 Kenntnis bekannt gegeben hat. -/
 def vorlauf (tage : Nat) (geheilt : Bool) : Wertung :=
   if geheilt then .ja else if 5 ≤ tage then .offen else .nein
@@ -92,22 +94,27 @@ def stichtag (sitzung : AustrianLawLean.Grundlagen.Datum) : AustrianLawLean.AVG.
   AustrianLawLean.Grundlagen.Fristende.rueckVerschiebeP stichtagFrei AustrianLawLean.AVG.Fristen.maxVerschiebung (sitzung.toTag - 5)
 
 /-- § 45 Abs 3: wie `vorlauf`, aber aus den Daten von Zustellung und Sitzung, mit der Verschiebung des Stichtags auf den
-vorhergehenden Werktag (Lesart im Befund). Ohne Heilung ist die Zustellung am Stichtag oder früher `ja`, später `nein`; `geheilt`
-(Erscheinen oder Kenntnisbekanntgabe) ist immer `ja`. -/
+vorhergehenden Werktag (Lesart im Befund). Ohne Heilung ist die Zustellung am Stichtag oder früher ja, später nein; geheilt
+(Erscheinen oder Kenntnisbekanntgabe) ist immer ja. -/
 def vorlaufDatum (sitzung zustellung : AustrianLawLean.Grundlagen.Datum) (geheilt : Bool) : Wertung :=
   if geheilt then .ja else if zustellung.toTag ≤ stichtag sitzung then .ja else .nein
 
 /-- § 48 Abs 1: beschlussfähig, wenn mindestens zwei Drittel der Mitglieder zur Zeit der Beschlussfassung anwesend sind. -/
-def beschlussfaehig (anwesend mitglieder : Nat) : Bool := mindestensZweiDrittel anwesend mitglieder
+def beschlussfaehig (anwesend mitglieder : Nat) : Wertung :=
+  pruefeZahl anwesend mitglieder (mindestensZweiDrittel anwesend mitglieder)
 
-/-- § 48 Abs 2: zweite Sitzung, beschlussfähig mit mehr als der Hälfte der Mitglieder. -/
-def beschlussfaehigZweiteSitzung (anwesend mitglieder : Nat) : Bool := mehrAlsHaelfteDerMitglieder anwesend mitglieder
+/-- § 48 Abs 2: zweite Sitzung, beschlussfähig mit mehr als der Hälfte der Mitglieder. Annahme, nicht geprüft: Die
+Mitglieder sind zum zweiten Mal zur Beratung über denselben Gegenstand berufen, beim ersten Mal waren nicht genug erschienen, und
+die zweite Einberufung weist ausdrücklich darauf hin (Abs 3). -/
+def beschlussfaehigZweiteSitzung (anwesend mitglieder : Nat) : Wertung :=
+  pruefeZahl anwesend mitglieder (mehrAlsHaelfteDerMitglieder anwesend mitglieder)
 
 /-- § 45 Abs 2: ein Drittel der Mitglieder verlangt die Einberufung. -/
-def verlangenReicht (verlangende mitglieder : Nat) : Bool := mindestensEinTeil 3 verlangende mitglieder
+def verlangenReicht (verlangende mitglieder : Nat) : Wertung :=
+  pruefeZahl verlangende mitglieder (mindestensEinTeil 3 verlangende mitglieder)
 
-/-- § 51 Abs 1, 2 und 4: mehr als die Hälfte der anwesenden Mitglieder stimmt zu. Enthaltung gibt es nicht; `ja` und
-`anwesend` zählen alle Stimmen, `anwesend - ja` sind die Gegenstimmen. Bei Gleichstand ist der Antrag abgelehnt. -/
+/-- § 51 Abs 1, 2 und 4: mehr als die Hälfte der anwesenden Mitglieder stimmt zu. Enthaltung gibt es nicht; ja und
+anwesend zählen alle Stimmen, `anwesend - ja` sind die Gegenstimmen. Bei Gleichstand ist der Antrag abgelehnt. -/
 def beschluss (ja anwesend : Nat) : Ergebnis := einfacheMehrheit ja anwesend
 
 /-! ## Einberufung -/
@@ -144,6 +151,9 @@ Feiertag), die Frist rückt auf Montag, 7. Dezember 2026: Zustellung am 7. Dezem
 example : vorlaufDatum ⟨2026, 12, 13⟩ ⟨2026, 12, 7⟩ false = .ja ∧ vorlaufDatum ⟨2026, 12, 13⟩ ⟨2026, 12, 8⟩ false = .nein := by
   decide +kernel
 
+/-- Die Heilung gilt auch bei der Rechnung mit Daten: zu spät zugestellt, aber geheilt. -/
+example : vorlaufDatum ⟨2026, 10, 14⟩ ⟨2026, 10, 13⟩ true = .ja := by decide +kernel
+
 /-- Der Stichtag liegt nie nach dem fünften Tag vor der Sitzung: die Verschiebung verkürzt den Vorlauf nie. -/
 theorem stichtag_nicht_nach_fuenftem_tag (sitzung : AustrianLawLean.Grundlagen.Datum) :
     stichtag sitzung ≤ sitzung.toTag - 5 :=
@@ -152,19 +162,25 @@ theorem stichtag_nicht_nach_fuenftem_tag (sitzung : AustrianLawLean.Grundlagen.D
 /-! ## Beschlussfähigkeit -/
 
 /-- Beispiel: zehn Mitglieder, sieben anwesend, beschlussfähig; sechs nicht. -/
-example : beschlussfaehig 7 10 = true ∧ beschlussfaehig 6 10 = false := by decide
+example : beschlussfaehig 7 10 = .ja ∧ beschlussfaehig 6 10 = .nein := by decide
+
+/-- Unmögliche Zahlen bleiben offen: null Mitglieder, mehr Anwesende als Mitglieder. -/
+example : beschlussfaehig 0 0 = .offen ∧ beschlussfaehig 15 10 = .offen ∧ beschlussfaehigZweiteSitzung 0 0 = .offen ∧
+    verlangenReicht 0 0 = .offen ∧ verlangenReicht 11 10 = .offen := by decide
 
 /-- Zweite Sitzung: sechs von zehn reichen (mehr als die Hälfte), fünf nicht. -/
-example : beschlussfaehigZweiteSitzung 6 10 = true ∧ beschlussfaehigZweiteSitzung 5 10 = false := by decide
+example : beschlussfaehigZweiteSitzung 6 10 = .ja ∧ beschlussfaehigZweiteSitzung 5 10 = .nein := by decide
 
 /-- Wer in der ersten Sitzung mit zwei Dritteln beschlussfähig ist, ist in der zweiten Sitzung mit mehr als der Hälfte
-beschlussfähig, sofern es Mitglieder gibt (bei null Mitgliedern hilft „mehr als die Hälfte“ nicht; der Satz verlangt
-daher `0 < mitglieder`). -/
-theorem beschlussfaehig_zweidrittel (a m : Nat) (hm : 0 < m) (h : beschlussfaehig a m = true) :
-    beschlussfaehigZweiteSitzung a m = true := by
+beschlussfähig. -/
+theorem beschlussfaehig_zweidrittel (a m : Nat) (h : beschlussfaehig a m = .ja) :
+    beschlussfaehigZweiteSitzung a m = .ja := by
   unfold beschlussfaehig at h
   unfold beschlussfaehigZweiteSitzung
-  simp only [mindestensZweiDrittel, mehrAlsHaelfteDerMitglieder, decide_eq_true_eq] at h ⊢
+  rw [pruefeZahl_ja] at h ⊢
+  obtain ⟨hm, ha, hb⟩ := h
+  refine ⟨hm, ha, ?_⟩
+  simp only [mindestensZweiDrittel, mehrAlsHaelfteDerMitglieder, decide_eq_true_eq] at hb ⊢
   omega
 
 /-! ## Beschluss -/
@@ -173,11 +189,11 @@ theorem beschlussfaehig_zweidrittel (a m : Nat) (hm : 0 < m) (h : beschlussfaehi
 example : beschluss 6 10 = .angenommen ∧ beschluss 5 10 = .abgelehnt := by decide
 
 /-- Gleichstand ist nie angenommen (§ 51 Abs 4). -/
-theorem beschluss_gleichstand_abgelehnt (n : Nat) : beschluss n (2 * n) = .abgelehnt := by
+theorem noe_beschluss_gleichstand_abgelehnt (n : Nat) : beschluss n (2 * n) = .abgelehnt := by
   unfold beschluss
   exact einfacheMehrheit_gleichstand n
 
 /-- Grenze des Verlangens (1/3 der Mitglieder): bei 9 Mitgliedern reichen 3, 2 nicht. -/
-example : verlangenReicht 3 9 = true ∧ verlangenReicht 2 9 = false := by decide
+example : verlangenReicht 3 9 = .ja ∧ verlangenReicht 2 9 = .nein ∧ verlangenReicht 3 10 = .nein := by decide
 
 end AustrianLawLean.NOeGO.Gemeinderat

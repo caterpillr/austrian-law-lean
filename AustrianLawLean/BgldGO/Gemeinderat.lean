@@ -35,7 +35,7 @@ Abgefragt am 21. Dezember 2026 über die RIS-Webseite: Norm ‚GdO Bgld 2003 §4
   rechtzeitig gilt, ist eine Tatfrage; das Modell nimmt sie als Eingabe.
 * **Gleichstand bei Bescheiden entscheidet der Vorsitz (`beschluss_gleichstand_bescheid`).** Ob ein Gegenstand eine
   Bescheid-Angelegenheit ist, ist eine Rechtsfrage: das Modell führt sie als Wertung, und ohne Entscheidung bleibt das
-  Ergebnis `offen`.
+  Ergebnis offen.
 * **Gleichstand ohne Bescheid ist abgelehnt.**
 
 ## Nicht modelliert
@@ -47,16 +47,20 @@ Abgefragt am 21. Dezember 2026 über die RIS-Webseite: Norm ‚GdO Bgld 2003 §4
   Mandate, das Modell rechnet sie nicht selbst aus.
 * § 42 Abs 1 Satz 9 und 10 (ein Bürgermeister nach § 17 Abs 4a hat kein Stimmrecht und lässt sich bei Bescheiden nach § 30 vertreten):
   Hat der Vorsitz kein Stimmrecht, gibt es kein „wofür der Vorsitzende gestimmt hat“ in dieser Person; wer dann den Ausschlag
-  gibt, ist nicht modelliert, `vorsitzJa` ist eine Eingabe, die dort nicht ohne Weiteres vorliegt. § 42 Abs 2 (Stimmzettel) und
+  gibt, ist nicht modelliert, vorsitzJa ist eine Eingabe, die dort nicht ohne Weiteres vorliegt. § 42 Abs 2 (Stimmzettel) und
   Abs 3 (persönliche Stimmabgabe) und Satz 3 bis 5 des Abs 1 (Form der Abstimmung): nicht modelliert.
-* Unmögliche Eingaben (mehr Zustimmungen als Anwesende, oder Vorsitz dafür ohne jede Zustimmung) entscheidet `beschluss` nicht: das Ergebnis ist dort `offen`; `ja` zählt die Zustimmungen einschließlich der des Vorsitzes.
+* Unmögliche Eingaben (mehr Zustimmungen als Anwesende, Vorsitz dafür ohne jede Zustimmung, alle dafür ohne den Vorsitz)
+  entscheidet `BgldGO.Gemeinderat.beschluss` nicht: das Ergebnis ist dort offen; ja zählt die Zustimmungen einschließlich der des Vorsitzes.
+* „soweit dieses Verfassungsgesetz nicht anderes bestimmt“ (§ 42 Abs 1): abweichende Mehrheiten sind nicht gerechnet;
+  `BgldGO.Gemeinderat.beschluss` ist nur der Regelfall.
 
 ## Lesarten
 
-* „spätestens am achten Tag vor der Sitzung“ (§ 36 Abs 3) ist in Kalendertagen gezählt: `tage` ist der Abstand zwischen dem Tag der
+* „spätestens am achten Tag vor der Sitzung“ (§ 36 Abs 3) ist in Kalendertagen gezählt: tage ist der Abstand zwischen dem Tag der
   Zustellung und dem Tag der Sitzung.
-* Fällt der achte Tag vor der Sitzung auf einen Samstag, Sonntag oder Feiertag, ordnet der Text keine Verschiebung an. Das Modell
-  verschiebt nicht; ob eine Verschiebung gilt, ist nicht entschieden (offene Frage, keine Rechtsprechung dazu gefunden).
+* Fällt der achte Tag vor der Sitzung auf einen Samstag, Sonntag oder Feiertag, ordnet der Text keine Verschiebung an. Annahme des
+  Modells: ohne Verschiebung gerechnet, weil der Text keine anordnet (§ 45 Abs 3 NÖ GO ordnet sie dagegen ausdrücklich an).
+  Geklärt ist die Frage damit nicht; Rechtsprechung dazu wurde nicht gefunden.
 
 -/
 
@@ -67,29 +71,36 @@ namespace AustrianLawLean.BgldGO.Gemeinderat
 open AustrianLawLean.GemeindeOrdnung.Beschluss
 open AustrianLawLean.Grundlagen.Wertung
 
-/-- § 36 Abs 3: die Einberufung kommt spätestens am achten Tag vor der Sitzung zu. `tage` ist die Zahl der Kalendertage
+/-- § 36 Abs 3: die Einberufung kommt spätestens am achten Tag vor der Sitzung zu. tage ist die Zahl der Kalendertage
 zwischen Zustellung und Sitzungstag (Kalendertage, nicht Stunden: der Text nennt Tage). Ein Mangel
-gilt bei rechtzeitigem Erscheinen als behoben (§ 41 Abs 1 Satz 2); das Erscheinen ist eine Eingabe. -/
+gilt bei rechtzeitigem Erscheinen als behoben (§ 41 Abs 1 Satz 2); das Erscheinen ist eine Eingabe. Annahme: ohne Verschiebung
+bei Samstag, Sonntag oder Feiertag gerechnet, weil der Text keine anordnet (anders § 45 Abs 3 NÖ GO, der sie ausdrücklich
+anordnet). -/
 def vorlauf (tage : Nat) (erschienenRechtzeitig : Bool) : Wertung :=
   if 8 ≤ tage then .ja else if erschienenRechtzeitig then .ja else .nein
 
 /-- § 41 Abs 1: beschlussfähig, wenn alle ordnungsgemäß eingeladen sind und mindestens zwei Drittel anwesend sind. -/
-def beschlussfaehig (anwesend mitglieder : Nat) (alleEingeladen : Bool) : Bool :=
-  alleEingeladen && mindestensZweiDrittel anwesend mitglieder
+def beschlussfaehig (anwesend mitglieder : Nat) (alleEingeladen : Bool) : Wertung :=
+  pruefeZahl anwesend mitglieder (alleEingeladen && mindestensZweiDrittel anwesend mitglieder)
 
 /-- § 41 Abs 2: zweite Sitzung nach Beschlussunfähigkeit (Abs 2 knüpft mit „in diesem Falle“ daran an), beschlussfähig mit
-mindestens der Hälfte der Mitglieder. Dass die erste Sitzung ordnungsgemäß einberufen und beschlussunfähig war, ist Eingabe
-des Aufrufers, nicht geprüft. -/
-def beschlussfaehigZweiteSitzung (anwesend mitglieder : Nat) : Bool := mindestensHaelfte anwesend mitglieder
+mindestens der Hälfte der Mitglieder. Annahme, nicht geprüft: Die erste Sitzung war ordnungsgemäß einberufen und beschlussunfähig, und die neuerliche ist
+für die gleichen Verhandlungsgegenstände einberufen. -/
+def beschlussfaehigZweiteSitzung (anwesend mitglieder : Nat) : Wertung :=
+  pruefeZahl anwesend mitglieder (mindestensHaelfte anwesend mitglieder)
 
 /-- § 36 Abs 2: ein Viertel der Mitglieder verlangt die Einberufung. -/
-def verlangenReicht (verlangende mitglieder : Nat) : Bool := mindestensEinTeil 4 verlangende mitglieder
+def verlangenReicht (verlangende mitglieder : Nat) : Wertung :=
+  pruefeZahl verlangende mitglieder (mindestensEinTeil 4 verlangende mitglieder)
 
 /-- § 42 Abs 1: einfache Mehrheit der anwesenden Stimmberechtigten. Enthaltung gilt als Nein. Bei Gleichstand ist der Antrag
-abgelehnt, außer bei Bescheiden: dort gilt als beschlossen, wofür der Vorsitz gestimmt hat (`vorsitzJa`). Ob die Sache
-eine Bescheid-Angelegenheit ist, ist die Wertung `bescheid`; bei `offen` bleibt auch das Ergebnis offen. -/
+abgelehnt, außer bei Bescheiden: dort gilt als beschlossen, wofür der Vorsitz gestimmt hat (vorsitzJa). Ob die Sache
+eine Bescheid-Angelegenheit ist, ist die Wertung bescheid; bei offen bleibt auch das Ergebnis offen. ja und anwesend
+zählen den Vorsitz mit (Annahme: er ist stimmberechtigt). Unmöglich und daher offen sind: mehr Zustimmungen als Anwesende, der
+Vorsitz dafür ohne eine Zustimmung, und alle Anwesenden dafür ohne den Vorsitz. -/
 def beschluss (ja anwesend : Nat) (bescheid : Wertung) (vorsitzJa : Bool) : Ergebnis :=
   if anwesend < ja || (vorsitzJa && ja == 0) then .offen
+  else if !vorsitzJa && (ja == anwesend && 0 < anwesend) then .offen
   else if mehrAlsHaelfte ja anwesend then .angenommen
   else if 2 * ja < anwesend then .abgelehnt
   else match bescheid with
@@ -113,39 +124,50 @@ theorem vorlauf_erschienen_heilt (tage : Nat) : vorlauf tage true = .ja := by
 /-! ## Beschlussfähigkeit -/
 
 /-- Beispiel: zehn Mitglieder, sieben anwesend und alle eingeladen: beschlussfähig; sechs nicht. -/
-example : beschlussfaehig 7 10 true = true ∧ beschlussfaehig 6 10 true = false := by decide
+example : beschlussfaehig 7 10 true = .ja ∧ beschlussfaehig 6 10 true = .nein := by decide
 
 /-- Fehlt eine ordnungsgemäße Einladung, ist der Gemeinderat nicht beschlussfähig, auch mit allen Anwesenden. -/
-example : beschlussfaehig 10 10 false = false := by decide
+example : beschlussfaehig 10 10 false = .nein := by decide
+
+/-- Unmögliche Zahlen bleiben offen: null Mitglieder, mehr Anwesende als Mitglieder. -/
+example : beschlussfaehig 0 0 true = .offen ∧ beschlussfaehig 11 10 true = .offen ∧ beschlussfaehigZweiteSitzung 0 0 = .offen ∧
+    verlangenReicht 0 0 = .offen ∧ verlangenReicht 11 10 = .offen := by decide
 
 /-- Zweite Sitzung: die Hälfte reicht, bei zehn also fünf. -/
-example : beschlussfaehigZweiteSitzung 5 10 = true ∧ beschlussfaehigZweiteSitzung 4 10 = false := by decide
+example : beschlussfaehigZweiteSitzung 5 10 = .ja ∧ beschlussfaehigZweiteSitzung 4 10 = .nein := by decide
 
 /-! ## Beschluss -/
 
 /-- Beispiel: sechs von zehn Anwesenden stimmen zu: angenommen, auch ohne Bescheid. -/
 example : beschluss 6 10 .nein false = .angenommen := by decide
 
-/-- Gleichstand ohne Bescheid ist abgelehnt, egal, wie der Vorsitz gestimmt hat (für jedes `n ≥ 1`; `ja` zählt die Stimme des Vorsitzes mit). -/
+/-- Unmögliche Eingaben bleiben offen: mehr Zustimmungen als Anwesende, Vorsitz dafür ohne Zustimmung, alle dafür ohne den
+Vorsitz. -/
+example : beschluss 11 10 .nein false = .offen ∧ beschluss 0 10 .nein true = .offen ∧ beschluss 10 10 .nein false = .offen ∧
+    beschluss 10 10 .nein true = .angenommen ∧ beschluss 0 0 .nein false = .abgelehnt ∧ beschluss 1 1 .nein false = .offen := by decide
+
+/-- Gleichstand ohne Bescheid ist abgelehnt, egal, wie der Vorsitz gestimmt hat (für jedes `n ≥ 1`; ja zählt die Stimme des Vorsitzes mit). -/
 theorem beschluss_gleichstand_ohne_bescheid (n : Nat) (hn : 1 ≤ n) (v : Bool) :
     beschluss (n) (2 * n) .nein v = .abgelehnt := by
   unfold beschluss
   have h0 : ¬ (2 * n < n) := by omega
   have : ¬ (2 * n < 2 * n) := by omega
   have h2 : ¬ (n = 0) := by omega
-  simp [mehrAlsHaelfte_gleichstand_abgelehnt, h0, this, h2]
+  have h3 : ¬ (n = 2 * n) := by omega
+  simp [mehrAlsHaelfte_gleichstand_abgelehnt, h0, this, h2, h3]
 
 /-- Gleichstand bei einem Bescheid entscheidet der Vorsitz, für alle Gleichstände `2 * n` von `2 * n`: Vorsitz dafür ist
-angenommen, Vorsitz dagegen abgelehnt (`ja` zählt die Stimme des Vorsitzes mit, daher `1 ≤ n`). -/
+angenommen, Vorsitz dagegen abgelehnt (ja zählt die Stimme des Vorsitzes mit, daher `1 ≤ n`). -/
 theorem beschluss_gleichstand_bescheid (n : Nat) (hn : 1 ≤ n) :
     beschluss n (2 * n) .ja true = .angenommen ∧ beschluss n (2 * n) .ja false = .abgelehnt := by
   unfold beschluss
   have h0 : ¬ (2 * n < n) := by omega
   have h1 : ¬ (2 * n < 2 * n) := by omega
   have h2 : ¬ (n = 0) := by omega
-  simp [mehrAlsHaelfte_gleichstand_abgelehnt, h0, h1, h2]
+  have h3 : ¬ (n = 2 * n) := by omega
+  simp [mehrAlsHaelfte_gleichstand_abgelehnt, h0, h1, h2, h3]
 
-/-- Monotonie von `beschluss` in der Wertung `bescheid` (Schnittstelle `Grundlagen.WertungSchnittstelle`): wer die Bescheid-Frage
+/-- Monotonie von `beschluss` in der Wertung bescheid (Schnittstelle `Grundlagen.WertungSchnittstelle`): wer die Bescheid-Frage
 entscheidet, verfeinert das Ergebnis. -/
 theorem beschluss_monoton (ja anwesend : Nat) (v : Bool) :
     AustrianLawLean.Grundlagen.WertungSchnittstelle.Monoton (fun w : Wertung => beschluss ja anwesend w v) := by
@@ -154,13 +176,13 @@ theorem beschluss_monoton (ja anwesend : Nat) (v : Bool) :
     Wertung.Verfeinert] at *
   unfold beschluss
   by_cases c1 : anwesend < ja <;> by_cases c2 : ja = 0 <;> by_cases c3 : mehrAlsHaelfte ja anwesend = true <;>
-    by_cases c4 : 2 * ja < anwesend <;>
+    by_cases c4 : 2 * ja < anwesend <;> by_cases c5 : ja = anwesend ∧ 0 < anwesend <;>
     cases w <;> cases w' <;> cases v <;> simp_all
 
 /-- Ist die Bescheid-Frage offen, bleibt auch ein Gleichstand offen. -/
 example : beschluss 5 10 .offen true = .offen := by decide
 
 /-- Grenze des Verlangens (1/4 der Mitglieder): bei 8 Mitgliedern reichen 2, 1 nicht. -/
-example : verlangenReicht 2 8 = true ∧ verlangenReicht 1 8 = false := by decide
+example : verlangenReicht 2 8 = .ja ∧ verlangenReicht 1 8 = .nein ∧ verlangenReicht 2 9 = .nein := by decide
 
 end AustrianLawLean.BgldGO.Gemeinderat

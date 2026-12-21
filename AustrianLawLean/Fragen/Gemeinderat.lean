@@ -25,18 +25,21 @@ theorem frage_ktn_einladung_montag :
     AustrianLawLean.KtnAGO.Gemeinderat.vorlauf 12 = .nein := by
   decide
 
-/-- **Frage:** Sind in Kärnten bei einem Gemeinderat mit 14 Mitgliedern neun Mitglieder mit dem Bürgermeister da?
-**Antwort:** Nein, zwei Drittel von 14 sind 9,33, also mindestens zehn Mitglieder (§ 37 Abs 1 K-AGO). -/
+/-- **Frage:** In Kärnten hat der Gemeinderat 14 Mitglieder; in der ersten Sitzung sind neun Mitglieder mit dem Bürgermeister
+da. Ist er beschlussfähig?
+**Antwort:** Nein, in der ersten Sitzung braucht es zwei Drittel von 14, also mindestens zehn Mitglieder (§ 37 Abs 1 K-AGO). In
+einer zweiten Sitzung würde die Hälfte reichen (§ 37 Abs 2). -/
 theorem frage_ktn_neun_von_vierzehn :
-    AustrianLawLean.KtnAGO.Gemeinderat.beschlussfaehig 9 14 true = false := by
+    AustrianLawLean.KtnAGO.Gemeinderat.beschlussfaehig 9 14 true = .nein := by
   decide
 
 /-! ## Steiermark: Aufrundung und Gleichstand -/
 
-/-- **Frage:** Der Steiermärkische Gemeinderat hat zehn Mitglieder, sechs sind anwesend. Kann er beschließen?
-**Antwort:** Nein, zwei Drittel von zehn sind 6,67 und werden aufgerundet auf sieben (§ 56 Abs 3 StmkGO). -/
+/-- **Frage:** Ein steirischer Gemeinderat hat zehn Mitglieder, in der ersten Sitzung sind sechs anwesend. Kann er beschließen?
+**Antwort:** Nein, in der ersten Sitzung braucht es zwei Drittel von zehn, das sind 6,67, aufgerundet sieben (§ 56 Abs 1 und 3
+StmkGO). In einer neuerlichen Sitzung würde die Hälfte reichen (§ 56 Abs 2). -/
 theorem frage_stmk_sechs_von_zehn :
-    AustrianLawLean.StmkGO.Gemeinderat.beschlussfaehig 6 10 true = false := by
+    AustrianLawLean.StmkGO.Gemeinderat.beschlussfaehig 6 10 true = .nein := by
   decide
 
 /-- **Frage:** In der Steiermark stimmen bei zehn Anwesenden fünf für einen Antrag, fünf dagegen. Ist er beschlossen?
@@ -51,13 +54,13 @@ theorem frage_stmk_gleichstand :
 **Antwort:** Ja, fünf Werktage genügen (§ 34 Abs 2 TirGO). Ob Samstage als Werktage zählen, sagt das Gesetz nicht; hier
 wird die Zahl der Werktage als gegeben angenommen. -/
 theorem frage_tir_fuenf_werktage :
-    AustrianLawLean.TirGO.Gemeinderat.rechtzeitigFestgestellt 5 = true := by
+    AustrianLawLean.TirGO.Gemeinderat.rechtzeitig 5 .offen = .ja := by
   decide
 
 /-- **Frage:** In Tirol sind bei einem Gemeinderat mit 14 Mitgliedern acht anwesend. Ist er beschlussfähig?
 **Antwort:** Ja, mehr als die Hälfte der Mitglieder ist anwesend (§ 44 TirGO). -/
 theorem frage_tir_acht_von_vierzehn :
-    AustrianLawLean.TirGO.Gemeinderat.beschlussfaehig 8 14 = true := by
+    AustrianLawLean.TirGO.Gemeinderat.beschlussfaehig 8 14 = .ja := by
   decide
 
 /-! ## Burgenland: acht Tage und der Vorsitz bei Bescheiden -/
@@ -79,7 +82,8 @@ theorem frage_bgld_bescheid_vorsitz :
 
 /-! ## Niederösterreich: fünf Tage, die Verschiebung auf den Werktag -/
 
-/-- **Frage:** In Niederösterreich wird der Gemeinderat vier Tage vor der Sitzung eingeladen. Ist das rechtzeitig?
+/-- **Frage:** In Niederösterreich wird der Gemeinderat vier Tage vor der Sitzung eingeladen; ein Mitglied
+erscheint nicht und gibt keine Kenntnis von der Einberufung bekannt. Ist das ihm gegenüber rechtzeitig?
 **Antwort:** Nein, die Einberufung muss spätestens am fünften Tag vor der Sitzung zugestellt sein (§ 45 Abs 3 NÖ GO). -/
 theorem frage_noe_vier_tage :
     AustrianLawLean.NOeGO.Gemeinderat.vorlauf 4 false = .nein := by
@@ -105,7 +109,7 @@ theorem frage_ooe_dreiundzwanzig_stunden :
 /-- **Frage:** In Oberösterreich sind bei einem Gemeinderat mit 100 Mitgliedern genau 50 da. Ist er beschlussfähig?
 **Antwort:** Ja, wenigstens die Hälfte der Mitglieder genügt (§ 50 Abs 1 OÖ GO). -/
 theorem frage_ooe_fuenfzig_von_hundert :
-    AustrianLawLean.OoeGO.Gemeinderat.beschlussfaehig 50 100 true = true := by
+    AustrianLawLean.OoeGO.Gemeinderat.beschlussfaehig 50 100 true = .ja := by
   decide
 
 /-! ## Salzburg: der Vorsitz gibt den Stichentscheid -/

@@ -29,13 +29,13 @@ Mit der RIS-Schreibweise ‚GdO Allg Krnt 1998 §35‘ (VwGH, abgefragt am 21. D
 
 ## Befunde
 
-* **Eine Woche Vorlauf ist die Regel; 24 Stunden nur in dringenden Fällen (`vorlauf_woche`).** Zwischen 24 Stunden und
-  einer Woche entscheidet die Dringlichkeit, und die ist eine Wertung, also `offen`.
+* **Eine Woche Vorlauf ist die Regel; 24 Stunden nur in dringenden Fällen (`ktn_vorlauf_woche`).** Zwischen 24 Stunden und
+  einer Woche entscheidet die Dringlichkeit, und die ist eine Wertung, also offen.
 * **Zwei Drittel anwesend mit dem Bürgermeister, sonst nicht beschlussfähig (`beschlussfaehig_ohne_vorsitz`).** Fehlt der
   Bürgermeister oder sein Stellvertreter, ist der Gemeinderat nicht beschlussfähig, auch wenn zwei Drittel da sind.
-* **Die zweite Sitzung braucht nur die Hälfte (`zweite_sitzung_leichter`).** Sie ist ausdrücklich in der Einberufung
+* **Die zweite Sitzung braucht nur die Hälfte (`ktn_zweite_sitzung_leichter`).** Sie ist ausdrücklich in der Einberufung
   anzukündigen. Das Modell prüft die Ankündigung nicht.
-* **Gleichstand ist nie angenommen (`beschluss_gleichstand_abgelehnt`).** Stimmenthaltung wirkt wie Nein. Der Text regelt den
+* **Gleichstand ist nie angenommen (`ktn_beschluss_gleichstand_abgelehnt`).** Stimmenthaltung wirkt wie Nein. Der Text regelt den
   Gleichstand in Kärnten nicht ausdrücklich; das Ergebnis folgt aus der einfachen Mehrheit (mehr als die Hälfte), Lesart.
 
 ## Nicht modelliert
@@ -47,21 +47,23 @@ Mit der RIS-Schreibweise ‚GdO Allg Krnt 1998 §35‘ (VwGH, abgefragt am 21. D
 * § 37 Abs 3 und 5 (Befangenheit, Beschlussunfähigkeit wegen Befangenheit; § 40): die Zahl der nicht befangenen Mitglieder
   ist als Eingabe nicht modelliert.
 * § 39 Abs 3 (Verstoß gegen Abs 1 und 2 führt zur Anwendung des § 35 Abs 4).
-* Die Frist „innerhalb von drei Wochen“ bei Verlangen wird nicht gerechnet, nicht als
-  Fristende; das Modell rechnet kein Fristende aus.
+* § 35 Abs 1: die Pflicht, nach einem Verlangen „eine Sitzung innerhalb einer Woche einzuberufen“, und die Frist
+  „innerhalb von drei Wochen“ zur Anberaumung; das Modell rechnet kein Fristende aus.
+* „sofern die Gesetze nicht anderes bestimmen“ (§ 37 Abs 1, § 39 Abs 1): Sonderregeln, etwa die zwei Drittel der Stimmen
+  für Änderungen der Tagesordnung (§ 35 Abs 5). Gerechnet ist nur der Regelfall.
 
 ## Lesarten
 
 * „mindestens eine Woche, in dringenden Fällen mindestens 24 Stunden vor der Sitzung“ (§ 35 Abs 2) ist in Stunden gezählt (eine
-  Woche sind 168 Stunden). Wer nach Kalendertagen zählt, kommt bei 168 Stunden und mehr zum selben Ergebnis `ja`; darunter sagt das
-  Modell nie `ja`, sondern `offen` (ab 24 Stunden) oder `nein` (unter 24 Stunden, in jeder Zählweise).
+  Woche sind 168 Stunden). Wer nach Kalendertagen zählt, kommt bei 168 Stunden und mehr zum selben Ergebnis ja; darunter sagt das
+  Modell nie ja, sondern offen (ab 24 Stunden) oder nein (unter 24 Stunden, in jeder Zählweise).
 * Fällt der Tag, an dem die Einberufung spätestens zugestellt sein muss, auf einen Samstag, Sonntag oder Feiertag, ordnet der Text keine
-  Verschiebung an. Das Modell verschiebt nicht; ob eine Verschiebung gilt, ist nicht entschieden (offene Frage, keine Rechtsprechung
-  dazu gefunden).
+  Verschiebung an. Annahme des Modells: ohne Verschiebung gerechnet, weil der Text keine anordnet (§ 45 Abs 3 NÖ GO ordnet sie
+  dagegen ausdrücklich an). Geklärt ist die Frage damit nicht; Rechtsprechung dazu wurde nicht gefunden.
 
 -/
 
--- Modultabelle: §§ 35 Abs 2, 37 Abs 1 und 2, 39 Abs 1 und 2 K-AGO (Kärnten) | `vorlauf_woche`, `zweite_sitzung_leichter`, `KtnAGO.Gemeinderat.beschluss_gleichstand_abgelehnt`
+-- Modultabelle: §§ 35 Abs 2, 37 Abs 1 und 2, 39 Abs 1 und 2 K-AGO (Kärnten) | `ktn_vorlauf_woche`, `ktn_zweite_sitzung_leichter`, `ktn_beschluss_gleichstand_abgelehnt`
 
 namespace AustrianLawLean.KtnAGO.Gemeinderat
 
@@ -69,26 +71,30 @@ open AustrianLawLean.GemeindeOrdnung.Beschluss
 open AustrianLawLean.Grundlagen.Wertung
 
 /-- § 35 Abs 2: Zustellung mindestens eine Woche (168 Stunden) vor der Sitzung; in dringenden Fällen mindestens
-24 Stunden. Der Vorlauf ist in Stunden gezählt. `ja`: eine Woche, `offen`: nur mit Dringlichkeit, die als
-Wertung nicht feststeht, `nein`: unter 24 Stunden. -/
+24 Stunden. Der Vorlauf ist in Stunden gezählt. Annahme: ohne Verschiebung bei Samstag, Sonntag oder Feiertag
+gerechnet, weil der Text keine anordnet (anders § 45 Abs 3 NÖ GO, der sie ausdrücklich anordnet). ja: eine Woche, offen: nur mit Dringlichkeit, die als
+Wertung nicht feststeht, nein: unter 24 Stunden. -/
 def vorlauf (stunden : Nat) : Wertung :=
   if 168 ≤ stunden then .ja else if 24 ≤ stunden then .offen else .nein
 
 /-- § 37 Abs 1: beschlussfähig mit dem Bürgermeister oder seinem Stellvertreter und mindestens zwei Dritteln
 der Mitglieder. Die Anwesenheit des Vorsitzes ist eine Tatsache (Eingabe). -/
-def beschlussfaehig (anwesend mitglieder : Nat) (vorsitzAnwesend : Bool) : Bool :=
-  vorsitzAnwesend && mindestensZweiDrittel anwesend mitglieder
+def beschlussfaehig (anwesend mitglieder : Nat) (vorsitzAnwesend : Bool) : Wertung :=
+  pruefeZahl anwesend mitglieder (vorsitzAnwesend && mindestensZweiDrittel anwesend mitglieder)
 
-/-- § 37 Abs 2 zweiter Satz: zweite Sitzung, beschlussfähig mit mindestens der Hälfte einschließlich des Vorsitzes. -/
-def beschlussfaehigZweiteSitzung (anwesend mitglieder : Nat) (vorsitzAnwesend : Bool) : Bool :=
-  vorsitzAnwesend && mindestensHaelfte anwesend mitglieder
+/-- § 37 Abs 2 zweiter Satz: zweite Sitzung, beschlussfähig mit mindestens der Hälfte einschließlich des Vorsitzes. Annahme,
+nicht geprüft: Die erste Sitzung war ordnungsgemäß einberufen und beschlussunfähig, die zweite ist mit den noch unerledigten
+Tagesordnungspunkten einberufen, und die Einberufung weist darauf hin. -/
+def beschlussfaehigZweiteSitzung (anwesend mitglieder : Nat) (vorsitzAnwesend : Bool) : Wertung :=
+  pruefeZahl anwesend mitglieder (vorsitzAnwesend && mindestensHaelfte anwesend mitglieder)
 
 /-- § 35 Abs 1: das Verlangen eines Viertels der Mitglieder des Gemeinderates (Schwelle; das Verlangen durch ein
 Mitglied des Gemeindevorstandes ist nicht modelliert). -/
-def viertelErreicht (verlangende mitglieder : Nat) : Bool := mindestensEinTeil 4 verlangende mitglieder
+def viertelErreicht (verlangende mitglieder : Nat) : Wertung :=
+  pruefeZahl verlangende mitglieder (mindestensEinTeil 4 verlangende mitglieder)
 
-/-- § 39 Abs 1 und 2: einfache Mehrheit der anwesenden Mitglieder, Stimmenthaltung zählt als Nein. `ja` sind die
-Zustimmungen, `anwesend` alle anwesenden Mitglieder. Ein Beschluss braucht „die einfache Mehrheit“; die Lesart
+/-- § 39 Abs 1 und 2: einfache Mehrheit der anwesenden Mitglieder, Stimmenthaltung zählt als Nein. ja sind die
+Zustimmungen, anwesend alle anwesenden Mitglieder. Ein Beschluss braucht „die einfache Mehrheit“; die Lesart
 ‚mehr als die Hälfte‘ ist im Dateikopf begründet. -/
 def beschluss (ja anwesend : Nat) : Ergebnis := einfacheMehrheit ja anwesend
 
@@ -104,40 +110,48 @@ theorem vorlauf_grenze_dringlich : vorlauf 24 = .offen ∧ vorlauf 23 = .nein :=
 theorem vorlauf_ab_woche (stunden : Nat) (h : 168 ≤ stunden) : vorlauf stunden = .ja := by
   simp [vorlauf, h]
 
-/-- Lesart: „eine Woche“ ist als 168 Stunden gezählt; ob Wochenende oder Feiertag am Stichtag etwas verschieben, regelt der Text nicht (nicht gerechnet). Grenze der Woche: 168 Stunden sind `ja`, 167 nicht mehr (Zahlenbeispiel; Allsatz: `vorlauf_ab_woche`). -/
-theorem vorlauf_woche : vorlauf 168 = .ja ∧ vorlauf 167 ≠ .ja := by decide
+/-- Lesart: „eine Woche“ ist als 168 Stunden gezählt; ob Wochenende oder Feiertag am Stichtag etwas verschieben, regelt der Text nicht (nicht gerechnet). Grenze der Woche: 168 Stunden sind ja, 167 nicht mehr (Zahlenbeispiel; Allsatz: `vorlauf_ab_woche`). -/
+theorem ktn_vorlauf_woche : vorlauf 168 = .ja ∧ vorlauf 167 ≠ .ja := by decide
 
 /-! ## Beschlussfähigkeit -/
 
 /-- Beispiel: zehn Mitglieder, Bürgermeister dabei, sieben Anwesende sind beschlussfähig; sechs nicht. -/
-example : beschlussfaehig 7 10 true = true ∧ beschlussfaehig 6 10 true = false := by decide
+example : beschlussfaehig 7 10 true = .ja ∧ beschlussfaehig 6 10 true = .nein := by decide
 
 /-- Der Vorsitz muss anwesend sein, auch wenn genug Mitglieder da sind. -/
-example : beschlussfaehig 10 10 false = false ∧ beschlussfaehig 10 10 true = true := by decide
+example : beschlussfaehig 10 10 false = .nein ∧ beschlussfaehig 10 10 true = .ja := by decide
+
+/-- Unmögliche Zahlen bleiben offen: null Mitglieder, mehr Anwesende als Mitglieder. -/
+example : beschlussfaehig 0 0 true = .offen ∧ beschlussfaehig 15 10 true = .offen ∧
+    beschlussfaehigZweiteSitzung 0 0 true = .offen ∧ viertelErreicht 0 0 = .offen ∧ viertelErreicht 11 10 = .offen := by decide
 
 /-- Zweite Sitzung: die Hälfte reicht; bei fünf von zehn ist sie erreicht, bei vier nicht. -/
-example : beschlussfaehigZweiteSitzung 5 10 true = true ∧ beschlussfaehigZweiteSitzung 4 10 true = false := by
+example : beschlussfaehigZweiteSitzung 5 10 true = .ja ∧ beschlussfaehigZweiteSitzung 4 10 true = .nein := by
   decide
 
-/-- Ohne den Bürgermeister oder seinen Stellvertreter ist der Gemeinderat in der ersten Sitzung nicht beschlussfähig, für jede Anwesenheit. -/
-theorem beschlussfaehig_ohne_vorsitz (a m : Nat) : beschlussfaehig a m false = false := by
-  simp [beschlussfaehig]
+/-- Ohne den Bürgermeister oder seinen Stellvertreter ist der Gemeinderat in der ersten Sitzung nicht beschlussfähig, für jede
+mögliche Anwesenheit. -/
+theorem beschlussfaehig_ohne_vorsitz (a m : Nat) (hm : 0 < m) (ha : a ≤ m) : beschlussfaehig a m false = .nein := by
+  have h : ¬ (m = 0 ∨ m < a) := by omega
+  simp [beschlussfaehig, pruefeZahl, h, Wertung.ofBool]
 
 /-- Die zweite Sitzung ist keine Ausnahme vom Vorsitz: ohne Bürgermeister ist sie auch nicht beschlussfähig. -/
-theorem zweite_sitzung_ohne_vorsitz (a m : Nat) : beschlussfaehigZweiteSitzung a m false = false := by
-  simp [beschlussfaehigZweiteSitzung]
+theorem zweite_sitzung_ohne_vorsitz (a m : Nat) (hm : 0 < m) (ha : a ≤ m) :
+    beschlussfaehigZweiteSitzung a m false = .nein := by
+  have h : ¬ (m = 0 ∨ m < a) := by omega
+  simp [beschlussfaehigZweiteSitzung, pruefeZahl, h, Wertung.ofBool]
 
 /-- Zweite Sitzung leichter als die erste: wer in der ersten Sitzung beschlussfähig war, ist es in der zweiten
-ebenfalls (`zweite_sitzung_leichter`). -/
-theorem zweite_sitzung_leichter (a m : Nat) (v : Bool) :
-    beschlussfaehig a m v = true → beschlussfaehigZweiteSitzung a m v = true := by
+ebenfalls. -/
+theorem ktn_zweite_sitzung_leichter (a m : Nat) (v : Bool) :
+    beschlussfaehig a m v = .ja → beschlussfaehigZweiteSitzung a m v = .ja := by
   unfold beschlussfaehig beschlussfaehigZweiteSitzung
   intro h
-  cases v with
-  | false => simp at h
-  | true =>
-    simp only [Bool.true_and] at h ⊢
-    exact zweiDrittel_stark_genug a m h
+  rw [pruefeZahl_ja] at h ⊢
+  obtain ⟨hm, ha, hb⟩ := h
+  refine ⟨hm, ha, ?_⟩
+  rw [Bool.and_eq_true] at hb ⊢
+  exact ⟨hb.1, zweiDrittel_stark_genug a m hb.2⟩
 
 /-! ## Beschluss -/
 
@@ -148,8 +162,8 @@ example : beschluss 6 10 = .angenommen ∧ beschluss 5 10 = .abgelehnt := by dec
 example : beschluss 3 6 = .abgelehnt := by decide
 
 /-- Gleichstand ist nie angenommen: bei jeder geraden Zahl Anwesender und genau halber Zustimmung wird der
-Antrag abgelehnt (`beschluss_gleichstand_abgelehnt`). -/
-theorem beschluss_gleichstand_abgelehnt (n : Nat) : beschluss n (2 * n) = .abgelehnt := by
+Antrag abgelehnt. -/
+theorem ktn_beschluss_gleichstand_abgelehnt (n : Nat) : beschluss n (2 * n) = .abgelehnt := by
   unfold beschluss
   exact einfacheMehrheit_gleichstand n
 
@@ -162,6 +176,6 @@ theorem beschluss_ohne_mehrheit (ja anwesend : Nat) (h : 2 * ja ≤ anwesend) :
   simp [this, hm]
 
 /-- Grenze des Verlangens (1/4 der Mitglieder): bei 8 Mitgliedern reichen 2, 1 nicht. -/
-example : viertelErreicht 2 8 = true ∧ viertelErreicht 1 8 = false := by decide
+example : viertelErreicht 2 8 = .ja ∧ viertelErreicht 1 8 = .nein ∧ viertelErreicht 2 9 = .nein := by decide
 
 end AustrianLawLean.KtnAGO.Gemeinderat

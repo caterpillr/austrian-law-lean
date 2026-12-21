@@ -30,45 +30,26 @@ voraus (notwendige Bedingung, nicht hinreichend: Kärnten, Steiermark, Burgenlan
 Salzburg hat für Sonderfälle zwei Drittel, die Regel ist dort die Hälfte. Die Aussage gilt für jede Anwesenheit `a` und jede
 Mitgliederzahl `m`; sie sagt nichts über die zweite Sitzung oder über Gesetze außerhalb des Modells. -/
 theorem jede_regel_mindestens_haelfte (a m : Nat) :
-    (AustrianLawLean.KtnAGO.Gemeinderat.beschlussfaehig a m true = true → mindestensHaelfte a m = true) ∧
-    (AustrianLawLean.StmkGO.Gemeinderat.beschlussfaehig a m true = true → mindestensHaelfte a m = true) ∧
-    (AustrianLawLean.TirGO.Gemeinderat.beschlussfaehig a m = true → mindestensHaelfte a m = true) ∧
-    (AustrianLawLean.BgldGO.Gemeinderat.beschlussfaehig a m true = true → mindestensHaelfte a m = true) ∧
-    (AustrianLawLean.NOeGO.Gemeinderat.beschlussfaehig a m = true → mindestensHaelfte a m = true) ∧
-    (AustrianLawLean.OoeGO.Gemeinderat.beschlussfaehig a m true = true → mindestensHaelfte a m = true) ∧
-    (AustrianLawLean.SbgGO.Gemeinderat.beschlussfaehigRegel a m true = true → mindestensHaelfte a m = true) := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · intro h
-    unfold AustrianLawLean.KtnAGO.Gemeinderat.beschlussfaehig at h
-    simp only [Bool.true_and] at h
-    exact zweiDrittel_stark_genug a m h
-  · intro h
-    unfold AustrianLawLean.StmkGO.Gemeinderat.beschlussfaehig at h
-    simp only [Bool.true_and] at h
-    exact zweiDrittel_stark_genug a m h
-  · intro h
-    unfold AustrianLawLean.TirGO.Gemeinderat.beschlussfaehig mehrAlsHaelfteDerMitglieder at h
-    unfold mindestensHaelfte
-    simp only [decide_eq_true_eq] at h ⊢
+    (AustrianLawLean.KtnAGO.Gemeinderat.beschlussfaehig a m true = .ja → mindestensHaelfte a m = true) ∧
+    (AustrianLawLean.StmkGO.Gemeinderat.beschlussfaehig a m true = .ja → mindestensHaelfte a m = true) ∧
+    (AustrianLawLean.TirGO.Gemeinderat.beschlussfaehig a m = .ja → mindestensHaelfte a m = true) ∧
+    (AustrianLawLean.BgldGO.Gemeinderat.beschlussfaehig a m true = .ja → mindestensHaelfte a m = true) ∧
+    (AustrianLawLean.NOeGO.Gemeinderat.beschlussfaehig a m = .ja → mindestensHaelfte a m = true) ∧
+    (AustrianLawLean.OoeGO.Gemeinderat.beschlussfaehig a m true = .ja → mindestensHaelfte a m = true) ∧
+    (AustrianLawLean.SbgGO.Gemeinderat.beschlussfaehigRegel a m true = .ja → mindestensHaelfte a m = true) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> intro h
+  all_goals
+    simp only [AustrianLawLean.KtnAGO.Gemeinderat.beschlussfaehig, AustrianLawLean.StmkGO.Gemeinderat.beschlussfaehig,
+      AustrianLawLean.TirGO.Gemeinderat.beschlussfaehig, AustrianLawLean.BgldGO.Gemeinderat.beschlussfaehig,
+      AustrianLawLean.NOeGO.Gemeinderat.beschlussfaehig, AustrianLawLean.OoeGO.Gemeinderat.beschlussfaehig,
+      AustrianLawLean.SbgGO.Gemeinderat.beschlussfaehigRegel, pruefeZahl_ja, Bool.true_and] at h
+    obtain ⟨-, -, h⟩ := h
+    simp only [mindestensHaelfte, mindestensZweiDrittel, mehrAlsHaelfteDerMitglieder, decide_eq_true_eq] at h ⊢
     omega
-  · intro h
-    unfold AustrianLawLean.BgldGO.Gemeinderat.beschlussfaehig at h
-    simp only [Bool.true_and] at h
-    exact zweiDrittel_stark_genug a m h
-  · intro h
-    exact zweiDrittel_stark_genug a m h
-  · intro h
-    unfold AustrianLawLean.OoeGO.Gemeinderat.beschlussfaehig at h
-    simp only [Bool.true_and] at h
-    exact h
-  · intro h
-    unfold AustrianLawLean.SbgGO.Gemeinderat.beschlussfaehigRegel at h
-    simp only [Bool.true_and] at h
-    exact h
 
-/-- Gleichstand (`ja` genau die Hälfte der Anwesenden) ist im Modell in sechs der sieben Gesetze abgelehnt. Das siebte, das
+/-- Gleichstand (ja genau die Hälfte der Anwesenden) ist im Modell in sechs der sieben Gesetze abgelehnt. Das siebte, das
 Burgenland, entscheidet bei Bescheiden den Gleichstand durch den Vorsitz (`BgldGO.Gemeinderat.beschluss`); der Satz nimmt es aus.
-In Salzburg gilt das nur, wenn der Vorsitz nicht zugestimmt hat (Eingabe `vorsitzJa = false`): dann gilt die Gegenmeinung; die
+In Salzburg gilt das nur, wenn der Vorsitz nicht zugestimmt hat (Eingabe vorsitzJa: nein): dann gilt die Gegenmeinung; die
 Stimmzettel-Abstimmung ist nicht modelliert. In Kärnten ist das Ergebnis eine Lesart (der Text regelt den Gleichstand nicht
 ausdrücklich, Kopf des Moduls). Der Satz gilt für jedes `n` und stellt die sechs Einzelsätze zusammen. -/
 theorem gleichstand_ohne_stimme_abgelehnt (n : Nat) :
@@ -79,11 +60,11 @@ theorem gleichstand_ohne_stimme_abgelehnt (n : Nat) :
     AustrianLawLean.OoeGO.Gemeinderat.beschluss n (2 * n) = .abgelehnt ∧
     AustrianLawLean.SbgGO.Gemeinderat.beschluss n (2 * n) false = .abgelehnt := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
-  · exact AustrianLawLean.KtnAGO.Gemeinderat.beschluss_gleichstand_abgelehnt n
-  · exact AustrianLawLean.StmkGO.Gemeinderat.beschluss_gleichstand_abgelehnt n
-  · exact AustrianLawLean.TirGO.Gemeinderat.beschluss_gleichstand_abgelehnt n
-  · exact AustrianLawLean.NOeGO.Gemeinderat.beschluss_gleichstand_abgelehnt n
-  · exact AustrianLawLean.OoeGO.Gemeinderat.beschluss_gleichstand_abgelehnt n
+  · exact AustrianLawLean.KtnAGO.Gemeinderat.ktn_beschluss_gleichstand_abgelehnt n
+  · exact AustrianLawLean.StmkGO.Gemeinderat.stmk_beschluss_gleichstand_abgelehnt n
+  · exact AustrianLawLean.TirGO.Gemeinderat.tir_beschluss_gleichstand_abgelehnt n
+  · exact AustrianLawLean.NOeGO.Gemeinderat.noe_beschluss_gleichstand_abgelehnt n
+  · exact AustrianLawLean.OoeGO.Gemeinderat.ooe_beschluss_gleichstand_abgelehnt n
   · exact AustrianLawLean.SbgGO.Gemeinderat.gleichstand_ohne_vorsitz_abgelehnt n (2 * n) rfl
 
 end AustrianLawLean.GemeindeOrdnung.Vergleich

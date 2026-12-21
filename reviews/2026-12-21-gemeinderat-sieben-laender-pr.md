@@ -46,3 +46,28 @@ Eine weitere Durchsicht (Normtexte gegen Code, Satzaussagen gegen Docstrings) ha
 * Oberösterreich `beschlussfaehig_genau_haelfte` und Tirol `beschlussfaehig_mehr_als_haelfte` entfalten nur die Definition: als solche ausgewiesen
   und aus Modultabelle und Befund genommen (Tirol nennt dort `beschlussfaehig_haelfte_reicht_nicht`).
 * Kleinere Fassungen: Befundtitel Tirol und Kärnten, Befund Steiermark (Vorstandsbeschluss ist keine Eingabe), Docstring des Vergleichs.
+
+## Review der Maintainer (21. 12. 2026)
+
+Kurzfassung: Ein weiteres Review fand 15 Befunde (4 der Klasse 2, 4 der Klasse 3, 7 der Klasse 4); Schwellen, Mehrheiten und Fristzahlen
+stimmten. Die Befunde wurden am Normtext geprüft und in diesem Review-Commit erledigt. Wo oben anderes steht (etwa unter „Offen“ zu
+unmöglichen Eingaben und gleichnamigen Sätzen), gilt dieser Abschnitt.
+
+| Befund | Erledigung |
+|---|---|
+| 1 Unmögliche Eingabe ergab angenommen (Salzburg, Burgenland) | alle Anwesenden dafür ohne den Vorsitz ist offen; je ein Beispiel |
+| 2 Tirol: „nicht festgestellt“ als Bool | `rechtzeitig` ist eine Wertung mit der Lesart, ob § 34 Abs 2 Satz 3 ein Erfordernis ist (Abs 3 nennt ihn so) |
+| 3 Verschiebung „nicht entschieden“, Modell antwortet ja | Ktn, Stmk, Oö, Sbg, Bgld führen ausdrücklich die Annahme ohne Verschiebung (keine angeordnet, anders § 45 Abs 3 NÖ GO); die Frage bleibt ungeklärt |
+| 4 Fragen ohne erste Sitzung bzw. ohne Heilung | Fragen und Antworten zu Ktn, Stmk und NÖ ergänzt |
+| 5 Nenner der Verlangensschwellen nicht gebunden | je Land ein Grenzbeispiel, das den Nenner plus eins ausschließt |
+| 6 Überlebende Mutanten | Beispiele für Oö 24 Stunden, Bgld unmögliche Eingaben, NÖ Heilung mit Daten, dazu Grenzen der Hilfsfunktionen |
+| 7 Null Mitglieder, mehr Anwesende als Mitglieder | Beschlussfähigkeit und Verlangensschwellen sind Wertungen mit offen (`pruefeZahl`), in allen sieben Modulen; der Vergleich ist nachgezogen |
+| 8 Ausnahmen nicht gerechnet | Sbg § 31 Abs 3 (`beschlussfaehigNeuerlich`, fehlender Hinweis offen) und Stmk-Heilung (§ 51 Abs 3) modelliert; die Vorbehalte für andere Gesetze stehen je Modul unter „Nicht modelliert“ |
+| 9, 10 Zitat und Anwendungsbereich Stmk | Zitat in der Wortstellung der Norm, Anwendungsfälle vollständig |
+| 11 Burgenland „Eingabe“ ohne Parameter | als Annahme bezeichnet, ebenso bei Ktn, Stmk und NÖ |
+| 12 Salzburg „nicht rechtzeitig“ | Satz an die Lesarten angeglichen |
+| 13 `vorlaufReicht` ungenutzt | gestrichen |
+| 14 Satznamen mehrfach | Länderkürzel vorangestellt |
+| 15 Kärnten Wochenfrist | unter „Nicht modelliert“ ergänzt |
+
+Nicht gelaufen: Gate, Vollbau, Negativkontrollen, Webseitenbau mit Linkprüfung.
