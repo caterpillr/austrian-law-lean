@@ -177,12 +177,13 @@ def _judikatur_ziele(normen: list[dict]) -> dict[str, tuple | None]:
     return {k: (next(iter(g)) if len(g) == 1 else None) for k, g in ziele.items()}
 
 
-def judikatur_gesetz(norm: str, ziele: dict[str, tuple | None], kurznamen: list[str] | None = None) -> tuple | None:
+def judikatur_gesetz(norm: str, ziele: dict[str, tuple | None]) -> tuple | None:
     """Gesetz eines judikatur-Eintrags über den längsten Kurznamen am Anfang von `norm`; None, wenn keiner oder mehrdeutig.
-    `kurznamen`: die Schlüssel von `ziele`, längste zuerst (`sorted(ziele, key=len, reverse=True)`), wenn der Aufrufer sie schon
-    hat; bei vielen Einträgen spart das das Sortieren je Eintrag."""
-    for k in (kurznamen if kurznamen is not None else sorted(ziele, key=len, reverse=True)):
-        if norm.startswith(k) and (len(norm) == len(k) or not norm[len(k)].isalnum()):
+    Statt alle Kurznamen zu prüfen, werden die Anfänge von `norm` von lang nach kurz nachgeschlagen (je Eintrag höchstens
+    `len(norm) + 1` Zugriffe auf das Wörterbuch)."""
+    for n in range(len(norm), -1, -1):
+        k = norm[:n]
+        if k in ziele and (n == len(norm) or not norm[n].isalnum()):
             return ziele[k]
     return None
 
@@ -220,12 +221,11 @@ def verteilen(daten: dict, vorhandene_namen: dict[tuple, str] | None = None,
     if ziele is None:
         ziele = _judikatur_ziele(daten.get("normen", []))
     allgemein = []
-    kurznamen = sorted(ziele, key=len, reverse=True)
     gesetz_je_norm: dict[str, tuple | None] = {}   # viele Einträge haben dieselbe Norm
     for j in daten.get("judikatur", []):
         norm = j.get("norm", "")
         if norm not in gesetz_je_norm:
-            gesetz_je_norm[norm] = judikatur_gesetz(norm, ziele, kurznamen)
+            gesetz_je_norm[norm] = judikatur_gesetz(norm, ziele)
         g = gesetz_je_norm[norm]
         if g is None or g not in gesetze:
             allgemein.append(j)
@@ -346,13 +346,21 @@ def speichern(daten: dict, pfad: Path | str | None = None,
 def _namen_rev(rev: str, w: Path) -> dict[tuple, str]:
     """Gesetz → Dateiname in stand/ einer Revision (aus dem Kopf jeder Datei)."""
     r = subprocess.run(["git", "ls-tree", "--name-only", f"{rev}:{VERZEICHNIS}"], cwd=w, capture_output=True, text=True)
-    namen = {}
-    for n in r.stdout.split() if r.returncode == 0 else []:
-        if n.endswith(".json") and n not in (KOPF, ALLGEMEIN):
-            d = json.loads(subprocess.run(["git", "show", f"{rev}:{VERZEICHNIS}/{n}"], cwd=w, capture_output=True,
-                                          text=True, check=True).stdout)
-            if isinstance(d, dict) and d.get("gesetzesnummer"):
-                namen[_gesetz(d)] = n
+    kandidaten = [n for n in (r.stdout.split() if r.returncode == 0 else []) if n.endswith(".json") and n not in (KOPF, ALLGEMEIN)]
+    namen: dict[tuple, str] = {}
+    if not kandidaten:
+        return namen
+    # alle Dateien in einem Aufruf (git cat-file --batch statt ein `git show` je Datei); Inhalte als Bytes, weil die Größenangabe Bytes zählt
+    roh = subprocess.run(["git", "cat-file", "--batch"], cwd=w, capture_output=True, check=True,
+                         input="".join(f"{rev}:{VERZEICHNIS}/{n}\n" for n in kandidaten).encode()).stdout
+    pos = 0
+    for n in kandidaten:
+        kopf_ende = roh.index(b"\n", pos)
+        groesse = int(roh[pos:kopf_ende].split()[2])
+        d = json.loads(roh[kopf_ende + 1:kopf_ende + 1 + groesse].decode("utf-8"))
+        pos = kopf_ende + 1 + groesse + 1
+        if isinstance(d, dict) and d.get("gesetzesnummer"):
+            namen[_gesetz(d)] = n
     return namen
 
 
