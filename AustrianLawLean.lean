@@ -323,6 +323,11 @@ import AustrianLawLean.AerzteG.Berufspflichten
 import AustrianLawLean.AerzteG.Dokumentation
 import AustrianLawLean.AerzteG.Heilbehandlung
 import AustrianLawLean.AerzteG.Verschwiegenheit
+import AustrianLawLean.AGesVG.Gesetzeskopf
+import AustrianLawLean.AGesVG.Strafe
+import AustrianLawLean.AGesVG.Verhuellungsverbot
+import AustrianLawLean.AGesVG.Versammlung
+import AustrianLawLean.AGesVG.Vollziehung
 import AustrianLawLean.AHG.Haftung
 import AustrianLawLean.AKG.Umlage
 import AustrianLawLean.AktG.Grundzuege

@@ -1,0 +1,86 @@
+{
+  "gesetzesnummer": "20009892",
+  "indizes": [
+    "41/02 Staatsbürgerschaft, Pass- und Melderecht, Fremdenrecht, Asylrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "AGesVG",
+      "gesetzesnummer": "20009892",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR40193543",
+      "ohne_normtext": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/AGesVG/Gesetzeskopf.lean"
+      ]
+    },
+    {
+      "kurz": "AGesVG",
+      "gesetzesnummer": "20009892",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40193538",
+      "hash": "sha256:1855aab7012178ed74d8375522129571ca325bf6f654a10655fdab1628c1900d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/AGesVG/Verhuellungsverbot.lean"
+      ]
+    },
+    {
+      "kurz": "AGesVG",
+      "gesetzesnummer": "20009892",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40193539",
+      "hash": "sha256:42a206fa431d597a399e42fecc5c15189599ac9134f3934d0c622ddaa34f6aef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/AGesVG/Verhuellungsverbot.lean",
+        "AustrianLawLean/AGesVG/Strafe.lean",
+        "AustrianLawLean/AGesVG/Versammlung.lean"
+      ]
+    },
+    {
+      "kurz": "AGesVG",
+      "gesetzesnummer": "20009892",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40193540",
+      "hash": "sha256:cbfb189f29d671bb816c7f72d8d7c059162c36c3f552c51f3fb820316baa7bce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/AGesVG/Vollziehung.lean"
+      ]
+    },
+    {
+      "kurz": "AGesVG",
+      "gesetzesnummer": "20009892",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40193541",
+      "hash": "sha256:5ac47f0e9221ec68fc6efc5dcff7531fc6426c1bf16c8e46448a6dcb21a5565b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/AGesVG/Vollziehung.lean"
+      ]
+    },
+    {
+      "kurz": "AGesVG",
+      "gesetzesnummer": "20009892",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40193542",
+      "hash": "sha256:063808fedce120bc8a1d53e0e5fca97ecd62a11034094f0100df1128df087d6c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/AGesVG/Vollziehung.lean"
+      ]
+    }
+  ]
+}
