@@ -95,8 +95,10 @@ def importe_der_bibliothek() -> set[str]:
     return {m.replace(".", "/") + ".lean" for m in re.findall(r"^import AustrianLawLean\.(\S+)$", t, re.M)}
 
 
+@functools.cache
 def importgraph() -> dict[str, set[str]]:
-    """Datei → Dateien, die sie direkt importiert (nur Module der Bibliothek)."""
+    """Datei → Dateien, die sie direkt importiert (nur Module der Bibliothek). Je Lauf einmal gelesen (die Seiten rufen es mehrfach);
+    wer das Ergebnis erhält, ändert es nicht."""
     graph: dict[str, set[str]] = {}
     for p in sorted(LEAN.rglob("*.lean")):
         rel = p.relative_to(LEAN).as_posix()
@@ -168,6 +170,7 @@ def _vorfilter_trifft(vorfilter: str, datei: str, mit_luecken: bool) -> bool:
     return re.search(vorfilter, t) is not None
 
 
+@functools.cache
 def sammlung_dateien() -> dict[str, list[str]]:
     return {s: sorted(f"{s}/{p.name}" for p in (LEAN / s).glob("*.lean")) for s in SAMMLUNGEN}
 

@@ -707,12 +707,24 @@ def norm_name(n: dict) -> str:
     return f"{n['kurz']} {art} {n['nummer']}"
 
 
+@functools.cache
+def _normen_je_datei() -> dict[str, list[int]]:
+    """Datei → Stellen der Normen in `stand_normen()`, die sie zitieren (aufsteigend; `befund_normen` wird je Befund gerufen)."""
+    je_datei: dict[str, list[int]] = {}
+    for i, n in enumerate(stand_normen()):
+        for d in set(n.get("dateien", [])):
+            je_datei.setdefault(d, []).append(i)
+    return je_datei
+
+
 def befund_normen(dateien: list[str], text: str) -> tuple[list[dict], bool]:
     """Die Normen aus `stand.json`, die eine der Dateien zitiert und die der Text nennt (Paragraph oder Artikel; nennt der Text
     ein Gesetzeskürzel, nur die Normen dieses Gesetzes). Nennt der Text keine davon, alle Normen der Dateien; der zweite Wert
     sagt, ob die Auswahl aus dem Text stammt."""
     stellen = zitierte_stellen(text)
-    alle = [n for n in stand_normen() if any(d in n.get("dateien", []) for d in dateien) and n.get("dokumentnummer")]
+    je_datei = _normen_je_datei()
+    stellen_der_normen = sorted({i for d in dateien for i in je_datei.get(d, [])})   # Reihenfolge wie in stand_normen()
+    alle = [n for n in (stand_normen()[i] for i in stellen_der_normen) if n.get("dokumentnummer")]
     genannt = [n for n in alle if ("Art" if n.get("art", "§").startswith("Art") else "§", n["nummer"]) in stellen]
     mit_kuerzel = [n for n in genannt if re.search(rf"(?<![\w-]){re.escape(n['kurz'].split()[0])}(?![\w-])", text)]
     if mit_kuerzel:
@@ -1876,15 +1888,22 @@ def einstieg(hat_docs: bool, hat_leanviz: bool) -> str:
 SATZ_RE = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected)\s+)*(?:theorem|lemma)\s", re.M)
 
 
+@functools.cache
+def _lean_module_und_saetze() -> tuple[int, int]:
+    """(Zahl der Lean-Module, Zahl der bewiesenen Sätze): `kennzahlen` wird für jede Seite mit der Kennzahl gerufen (je Lauf 24-mal),
+    die rund 3 000 Dateien müssen dafür nur einmal gelesen werden."""
+    lean_dateien = list((ROOT / "AustrianLawLean").rglob("*.lean"))
+    return len(lean_dateien), sum(len(SATZ_RE.findall(f.read_text(encoding="utf-8"))) for f in lean_dateien)
+
+
 def kennzahlen() -> str:
     stand = stand_gesamt()
     normen = stand.get("normen", [])
     gesetze = {(n.get("land"), n["kurz"]) for n in normen}
-    lean_dateien = list((ROOT / "AustrianLawLean").rglob("*.lean"))
-    saetze = sum(len(SATZ_RE.findall(f.read_text(encoding="utf-8"))) for f in lean_dateien)
+    module_zahl, saetze = _lean_module_und_saetze()
     praxisfaelle = len(list((ROOT / "AustrianLawLean" / "Praxisfaelle").glob("*.lean")))
     return (
-        f"{len(lean_dateien)} Lean-Module, {len(normen)} Bestimmungen aus "
+        f"{module_zahl} Lean-Module, {len(normen)} Bestimmungen aus "
         f"{len(gesetze)} Gesetzen und Verordnungen sowie {saetze} bewiesene Sätze, "
         f"darunter {praxisfaelle} Praxisfälle (entschiedene Fälle, im Modell nachgerechnet); in der Übersicht "
         f"[Steuern und Abgaben](steuern.html) stehen {steuern_kennzahl_text(steuern_laden())}"

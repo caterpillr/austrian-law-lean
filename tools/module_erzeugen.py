@@ -83,8 +83,10 @@ def wurzel_text(wurzel: Path) -> str:
 
 def zeile_aus_kopf(pfad: str, text: str) -> str | None:
     """Die Tabellenzeile eines Moduls aus seiner Datei, None ohne Zeile. Fehler bei zwei Zeilen oder falscher Form."""
-    if "Modultabelle" not in text:   # Vorfilter: ohne das Wort kann keine der drei Suchen treffen (die meisten Module)
+    if "Modultabelle" not in text:   # Vorfilter: ohne das Wort kann keine der drei Suchen treffen
         return None
+    # Alle drei Ausdrücke treffen nur innerhalb einer Zeile, die „Modultabelle“ enthält: nur diese Zeilen durchsuchen
+    text = "\n".join(z for z in text.split("\n") if "Modultabelle" in z)
     kurz, roh = KURZ.findall(text), ROH.findall(text)
     if len(JEDE.findall(text)) != len(kurz) + len(roh):
         raise Fehler(f"{pfad}: Zeile „-- Modultabelle“ eingerückt oder nicht in der Form `-- Modultabelle: … | …` bzw. "
