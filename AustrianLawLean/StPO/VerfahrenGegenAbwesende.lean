@@ -292,28 +292,28 @@ theorem einspruch_beispiele :
 
 /-- § 427 Abs 3 Satz 2: Die Nichtigkeitsbeschwerde und die Berufung gegen ein Abwesenheitsurteil können auch nach Ablauf der Anmeldungsfrist zusammen mit dem Einspruch angemeldet werden (`besteht`, wenn die Anmeldefrist nach `Beendigung.anmeldungRechtzeitig` abgelaufen ist und die Anmeldung zusammen mit dem Einspruch erfolgt); sonst sagt der Satz nichts (`nichtGeregelt`: Frist gewahrt oder Rechtsmittel gegen Urteile dieses Gerichts nicht zulässig).
     * @key p427/abs3/satz2 -/
-def anmeldungNachAblauf (g : AustrianLawLean.StPO.Beendigung.Gericht) (r : AustrianLawLean.StPO.Beendigung.Rechtsmittel) (anwesend : Bool)
-    (verkuendungTag verstaendigungTag anmeldungTag : Nat) (zusammenMitEinspruch : Bool) : Ausgang :=
-  match AustrianLawLean.StPO.Beendigung.anmeldungRechtzeitig g r anwesend verkuendungTag verstaendigungTag anmeldungTag with
+def anmeldungNachAblauf (k : Fristkalender) (g : AustrianLawLean.StPO.Beendigung.Gericht) (r : AustrianLawLean.StPO.Beendigung.Rechtsmittel) (anwesend : Bool)
+    (verkuendungTag verstaendigungTag anmeldungTag : Tag) (zusammenMitEinspruch : Bool) : Ausgang :=
+  match AustrianLawLean.StPO.Beendigung.anmeldungRechtzeitig k g r anwesend verkuendungTag verstaendigungTag anmeldungTag with
   | some false => if zusammenMitEinspruch then .besteht else .nichtGeregelt
   | _ => .nichtGeregelt
 
 /-- Brücke (Allsatz): Die Ausnahme des Satzes 2 wirkt nur, wenn die Anmeldefrist abgelaufen ist und zusammen mit dem Einspruch angemeldet wird. -/
-theorem anmeldung_nach_ablauf_nur_mit_einspruch (g : AustrianLawLean.StPO.Beendigung.Gericht) (r : AustrianLawLean.StPO.Beendigung.Rechtsmittel) (a : Bool) (v s t : Nat) (z : Bool)
-    (h : anmeldungNachAblauf g r a v s t z = .besteht) :
-    AustrianLawLean.StPO.Beendigung.anmeldungRechtzeitig g r a v s t = some false ∧ z = true := by
+theorem anmeldung_nach_ablauf_nur_mit_einspruch (k : Fristkalender) (g : AustrianLawLean.StPO.Beendigung.Gericht) (r : AustrianLawLean.StPO.Beendigung.Rechtsmittel) (a : Bool) (v s t : Nat) (z : Bool)
+    (h : anmeldungNachAblauf k g r a v s t z = .besteht) :
+    AustrianLawLean.StPO.Beendigung.anmeldungRechtzeitig k g r a v s t = some false ∧ z = true := by
   unfold anmeldungNachAblauf at h
-  cases h1 : AustrianLawLean.StPO.Beendigung.anmeldungRechtzeitig g r a v s t with
+  cases h1 : AustrianLawLean.StPO.Beendigung.anmeldungRechtzeitig k g r a v s t with
   | none => simp [h1] at h
   | some b => cases b <;> cases z <;> simp [h1] at h ⊢
 
-/-- Beispiele zur Anmeldung (Berufung gegen das Urteil des Landesgerichts als Kollegialgericht, Anmeldefrist drei Tage ab Verständigung am Tag 10): am Tag 13 noch rechtzeitig, am Tag 14 verspätet; verspätet nur mit Einspruch. -/
+/-- Beispiele zur Anmeldung (Berufung gegen das Urteil des Landesgerichts als Kollegialgericht, Verständigung am Donnerstag, dem 10. Dezember 2026): Der dritte Tag ist ein Sonntag, am Montag, dem 14. Dezember, ist die Anmeldung noch rechtzeitig (§ 84 Abs 1 Z 5), am 15. verspätet; verspätet hilft nur die Anmeldung mit dem Einspruch. -/
 theorem anmeldung_beispiele :
-    anmeldungNachAblauf .landesgerichtKollegial .berufung false 0 10 13 true = .nichtGeregelt ∧
-    anmeldungNachAblauf .landesgerichtKollegial .berufung false 0 10 14 true = .besteht ∧
-    anmeldungNachAblauf .landesgerichtKollegial .berufung false 0 10 14 false = .nichtGeregelt ∧
-    anmeldungNachAblauf .landesgerichtEinzelrichter .nichtigkeitsbeschwerde false 0 10 14 true = .nichtGeregelt := by
-  decide
+    anmeldungNachAblauf (argKalender .offen) .landesgerichtKollegial .berufung false (tagNr 2026 12 1) (tagNr 2026 12 10) (tagNr 2026 12 14) true = .nichtGeregelt ∧
+    anmeldungNachAblauf (argKalender .offen) .landesgerichtKollegial .berufung false (tagNr 2026 12 1) (tagNr 2026 12 10) (tagNr 2026 12 15) true = .besteht ∧
+    anmeldungNachAblauf (argKalender .offen) .landesgerichtKollegial .berufung false (tagNr 2026 12 1) (tagNr 2026 12 10) (tagNr 2026 12 15) false = .nichtGeregelt ∧
+    anmeldungNachAblauf (argKalender .offen) .landesgerichtEinzelrichter .nichtigkeitsbeschwerde false (tagNr 2026 12 1) (tagNr 2026 12 10) (tagNr 2026 12 15) true = .nichtGeregelt := by
+  decide +kernel
 
 /-- § 427 Abs 3 Satz 3 und 4 und RS0101596: Dem Einspruch ist stattzugeben, wenn nachgewiesen wird, dass der Angeklagte durch ein unabweisbares Hindernis abgehalten wurde, in der Hauptverhandlung zu erscheinen; in diesem Fall ist eine neue Hauptverhandlung anzuordnen. Das Hindernis muss nicht nur behauptet, sondern nachgewiesen werden (RS0101596): ohne Nachweis ausgeschlossen; mit Nachweis hinreichend (`besteht` bei Wertung ja, sonst nicht geregelt, offen bleibt offen).
     * @key p427/abs3/satz3

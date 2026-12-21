@@ -1,0 +1,29 @@
+digraph "Welches Gericht entscheidet im Hauptverfahren? (§§ 30, 31 StPO)" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Welches Gericht entscheidet im Hauptverfahren? (§§ 30, 31 StPO)"; labelloc=t; fontname="Helvetica";
+  "tat" [label="Anklagetat", URL="docs/AustrianLawLean/StPO/SachlicheZustaendigkeit.html#AustrianLawLean.StPO.SachlicheZustaendigkeit.zustaendigkeit", tooltip="Anklagetat", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279849/NOR40279849.html", fillcolor="#dbe9f7"];
+  "qstraf" [label="gerichtlich strafbar?", URL="docs/AustrianLawLean/StPO/SachlicheZustaendigkeit.html#AustrianLawLean.StPO.SachlicheZustaendigkeit.zustaendigkeit", tooltip="gerichtlich strafbar?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279849/NOR40279849.html", fillcolor="#f2f2f2"];
+  "qgeschworene" [label="Geschworenengericht?\n(Strafdrohung oder Katalog,\n§ 31 Abs 2)", URL="docs/AustrianLawLean/StPO/SachlicheZustaendigkeit.html#AustrianLawLean.StPO.SachlicheZustaendigkeit.geschworenenKriterium", tooltip="Geschworenengericht? (Strafdrohung oder Katalog, § 31 Abs 2)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279849/NOR40279849.html", fillcolor="#f2f2f2"];
+  "qschoeffen" [label="Schöffengericht?\n(über 5 Jahre oder Katalog,\n§ 31 Abs 3)", URL="docs/AustrianLawLean/StPO/SachlicheZustaendigkeit.html#AustrianLawLean.StPO.SachlicheZustaendigkeit.schoeffenKriterium", tooltip="Schöffengericht? (über 5 Jahre oder Katalog, § 31 Abs 3)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279849/NOR40279849.html", fillcolor="#f2f2f2"];
+  "qeinzel" [label="Einzelrichter?\n(über 1 Jahr oder Ausnahme,\n§ 31 Abs 4, § 30 Abs 1)", URL="docs/AustrianLawLean/StPO/SachlicheZustaendigkeit.html#AustrianLawLean.StPO.SachlicheZustaendigkeit.einzelrichterKriterium", tooltip="Einzelrichter? (über 1 Jahr oder Ausnahme, § 31 Abs 4, § 30 Abs 1)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40256408/NOR40256408.html", fillcolor="#f2f2f2"];
+  "geschworene" [label="Landesgericht als\nGeschworenengericht", URL="docs/AustrianLawLean/StPO/SachlicheZustaendigkeit.html#AustrianLawLean.StPO.SachlicheZustaendigkeit.geschworenenKriterium", tooltip="Landesgericht als Geschworenengericht", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279849/NOR40279849.html", fillcolor="#c7e9c0", peripheries=2];
+  "schoeffen" [label="Landesgericht als\nSchöffengericht", URL="docs/AustrianLawLean/StPO/SachlicheZustaendigkeit.html#AustrianLawLean.StPO.SachlicheZustaendigkeit.schoeffenKriterium", tooltip="Landesgericht als Schöffengericht", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279849/NOR40279849.html", fillcolor="#c7e9c0", peripheries=2];
+  "einzelrichter" [label="Einzelrichter des\nLandesgerichts", URL="docs/AustrianLawLean/StPO/SachlicheZustaendigkeit.html#AustrianLawLean.StPO.SachlicheZustaendigkeit.einzelrichterKriterium", tooltip="Einzelrichter des Landesgerichts", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279849/NOR40279849.html", fillcolor="#c7e9c0", peripheries=2];
+  "bezirk" [label="Bezirksgericht\n(§ 30 Abs 1)", URL="docs/AustrianLawLean/StPO/SachlicheZustaendigkeit.html#AustrianLawLean.StPO.SachlicheZustaendigkeit.zustaendigkeit", tooltip="Bezirksgericht (§ 30 Abs 1)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40256408/NOR40256408.html", fillcolor="#c7e9c0", peripheries=2];
+  "offen" [label="offen:\nhängt von den Wertungen ab", URL="docs/AustrianLawLean/StPO/SachlicheZustaendigkeit.html#AustrianLawLean.StPO.SachlicheZustaendigkeit.zustaendigkeit", tooltip="offen: hängt von den Wertungen ab", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279849/NOR40279849.html", fillcolor="#ffe9a8", peripheries=2];
+  "nichtGeregelt" [label="nicht geregelt:\nkeine gerichtliche Strafdrohung", URL="docs/AustrianLawLean/StPO/SachlicheZustaendigkeit.html#AustrianLawLean.StPO.SachlicheZustaendigkeit.zustaendigkeit", tooltip="nicht geregelt: keine gerichtliche Strafdrohung", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279849/NOR40279849.html", fillcolor="#d0d0d0", peripheries=2];
+  "tat" -> "qstraf" [label=""];
+  "qstraf" -> "nichtGeregelt" [label="nein"];
+  "qstraf" -> "qgeschworene" [label="ja"];
+  "qgeschworene" -> "geschworene" [label="ja"];
+  "qgeschworene" -> "qschoeffen" [label="nein"];
+  "qgeschworene" -> "offen" [label="offen"];
+  "qschoeffen" -> "schoeffen" [label="ja"];
+  "qschoeffen" -> "qeinzel" [label="nein"];
+  "qschoeffen" -> "offen" [label="offen"];
+  "qeinzel" -> "einzelrichter" [label="ja"];
+  "qeinzel" -> "bezirk" [label="nein"];
+  "qeinzel" -> "offen" [label="offen"];
+}

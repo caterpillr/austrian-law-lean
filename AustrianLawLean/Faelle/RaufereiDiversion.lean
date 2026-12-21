@@ -96,6 +96,8 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.Faelle.RaufereiDiversion
 
 open StGB.AllgemeinerTeil StGB.Delikte StPO
+open AustrianLawLean.AVG.Fristen (tagNr)
+open AustrianLawLean.Grundlagen.Fristende (argKalender)
 
 /-- Jonas’ Tat: Körperverletzung mit Misshandlungsvorsatz, 30 Tage Heilungsdauer. -/
 def jonasTat : Koerperverletzung :=
@@ -218,27 +220,33 @@ theorem jonas_nichtzahlung :
 /-- Teil 4: Für Jonas' Tat (Höchstmaß 36 Monate) entscheidet am Landesgericht der Einzelrichter
     (§ 31 Abs 4 Z 1); erst über fünf Jahre Höchstmaß das Schöffengericht. Gegen das Urteil des
     Einzelrichters gibt es keine Nichtigkeitsbeschwerde, nur die Berufung (§ 489 Abs 1). Variante mit
-    Urteil am Tag 0 in Anwesenheit von Jonas: Anmeldung der Berufung am dritten Tag ist rechtzeitig, am
-    vierten nicht (§ 489 Abs 1 mit § 466 Abs 1); die Anmeldung hat aufschiebende Wirkung (§ 466 Abs 4).
-    Die Ausführung ist vier Wochen nach der Anmeldung fällig (§ 467 Abs 1), bei späterer Zustellung der
-    Urteilsabschrift (Tag 10) vier Wochen danach. Haftfristen gibt es nach der Anklage nicht mehr
+    Urteil am Dienstag, dem 1. Dezember 2026, in Anwesenheit von Jonas: Anmeldung der Berufung am dritten
+    Tag (Freitag, 4. Dezember) ist rechtzeitig, am vierten nicht (§ 489 Abs 1 mit § 466 Abs 1). Bei Urteil
+    am Donnerstag, dem 10. Dezember, ist der dritte Tag ein Sonntag, und noch die Anmeldung am Montag, dem
+    14., ist rechtzeitig (§ 84 Abs 1 Z 5). Die Anmeldung hat aufschiebende Wirkung (§ 466 Abs 4). Die
+    Ausführung ist vier Wochen nach der Anmeldung am 4. Dezember fällig (§ 467 Abs 1): am 1. Jänner 2027 (Feiertag),
+    also am 4. Jänner; bei Zustellung der Urteilsabschrift am 14. Dezember am 11. Jänner. Haftfristen gibt es nach der Anklage nicht mehr
     (§ 175 Abs 5). Am Schöffengericht (Vergleich) ist auch die Nichtigkeitsbeschwerde zulässig und die
     Berufung nach § 294 Abs 1 aufschiebend, außer Jonas erklärt, die Strafe antreten zu wollen. -/
 theorem jonas_rechtsmittel :
     Beendigung.spruchkoerperLandesgericht (strafrahmenKv jonasTat) =
       some .landesgerichtEinzelrichter ∧
-    Beendigung.anmeldungRechtzeitig .landesgerichtEinzelrichter .nichtigkeitsbeschwerde true 0 0 3
-      = none ∧
-    Beendigung.anmeldungRechtzeitig .landesgerichtEinzelrichter .berufung true 0 0 3 = some true ∧
-    Beendigung.anmeldungRechtzeitig .landesgerichtEinzelrichter .berufung true 0 0 4 = some false ∧
+    Beendigung.anmeldungRechtzeitig (argKalender .offen) .landesgerichtEinzelrichter .nichtigkeitsbeschwerde true
+      (tagNr 2026 12 1) (tagNr 2026 12 1) (tagNr 2026 12 4) = none ∧
+    Beendigung.anmeldungRechtzeitig (argKalender .offen) .landesgerichtEinzelrichter .berufung true
+      (tagNr 2026 12 1) (tagNr 2026 12 1) (tagNr 2026 12 4) = some true ∧
+    Beendigung.anmeldungRechtzeitig (argKalender .offen) .landesgerichtEinzelrichter .berufung true
+      (tagNr 2026 12 1) (tagNr 2026 12 1) (tagNr 2026 12 5) = some false ∧
+    Beendigung.anmeldungRechtzeitig (argKalender .offen) .landesgerichtEinzelrichter .berufung true
+      (tagNr 2026 12 10) (tagNr 2026 12 10) (tagNr 2026 12 14) = some true ∧
     Beendigung.aufschiebend .landesgerichtEinzelrichter .berufung false = some true ∧
-    Beendigung.ausfuehrungsfristEnde 3 none = 31 ∧
-    Beendigung.ausfuehrungsfristEnde 3 (some 10) = 38 ∧
-    Beendigung.anmeldungRechtzeitig .landesgerichtKollegial .nichtigkeitsbeschwerde true 0 0 3
-      = some true ∧
+    Beendigung.ausfuehrungsfristEnde (argKalender .offen) (tagNr 2026 12 4) none = tagNr 2027 1 4 ∧
+    Beendigung.ausfuehrungsfristEnde (argKalender .offen) (tagNr 2026 12 4) (some (tagNr 2026 12 14)) = tagNr 2027 1 11 ∧
+    Beendigung.anmeldungRechtzeitig (argKalender .offen) .landesgerichtKollegial .nichtigkeitsbeschwerde true
+      (tagNr 2026 12 1) (tagNr 2026 12 1) (tagNr 2026 12 4) = some true ∧
     Beendigung.aufschiebend .landesgerichtKollegial .berufung true = some false ∧
     Haft.wirksamkeit true 1 = .unbegrenztNachAnklage ∧
     Haft.wirksamkeit false 0 = .begrenzt (.tage 14) := by
-  decide
+  decide +kernel
 
 end AustrianLawLean.Faelle.RaufereiDiversion
