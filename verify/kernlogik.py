@@ -67,57 +67,68 @@ OPTION_ALLE_HILFE = (
 # --- Kommentare und Zeichenketten entfernen (Zeilenzahl und Spalten bleiben erhalten) -------------------------------
 
 
+_TOKEN = re.compile(r"/-|--|\"|'")
+_BLOCK_TOKEN = re.compile(r"/-|-/")
+_ZEICHENKETTE = re.compile(r'(?:\\.|[^"\\]|\\\Z)*("?)', re.S)   # Rest einer Zeichenkette nach dem ersten `"`; Gruppe 1: das schließende `"`
+_ZEICHENLITERAL = re.compile(r"'(?:\\.|[^\\'\n])'")
+
+
+def _leer(text: str) -> str:
+    """Jedes Zeichen außer dem Zeilenumbruch wird zu einem Leerzeichen."""
+    return " " * len(text) if "\n" not in text else "\n".join([" " * len(z) for z in text.split("\n")])
+
+
 def ohne_kommentare(src: str) -> str:
     """Ersetzt Kommentare (`--`, `/- -/` verschachtelt) und Inhalte von Zeichenketten durch Leerzeichen.
 
-    Zeilenumbrüche bleiben, damit Zeilennummern stimmen."""
+    Zeilenumbrüche bleiben, damit Zeilennummern stimmen. Arbeitet von Zeichen zu Zeichen wie ein Lexer, springt aber mit
+    regulären Ausdrücken von Anfang zu Anfang (die Datei wird nicht Zeichen für Zeichen durchlaufen)."""
     out: list[str] = []
     i, n = 0, len(src)
-    tiefe = 0  # Tiefe verschachtelter Blockkommentare
     while i < n:
-        c = src[i]
-        zwei = src[i:i + 2]
-        if tiefe > 0:
-            if zwei == "/-":
-                tiefe += 1
-                out.append("  ")
-                i += 2
-            elif zwei == "-/":
-                tiefe -= 1
-                out.append("  ")
-                i += 2
-            else:
-                out.append("\n" if c == "\n" else " ")
-                i += 1
-        elif zwei == "/-":
-            tiefe = 1
+        m = _TOKEN.search(src, i)
+        if m is None:
+            out.append(src[i:])
+            break
+        j = m.start()
+        out.append(src[i:j])
+        tok = m.group(0)
+        if tok == "/-":
             out.append("  ")
-            i += 2
-        elif zwei == "--":
-            while i < n and src[i] != "\n":
-                out.append(" ")
-                i += 1
-        elif c == '"':
+            tiefe = 1  # Tiefe verschachtelter Blockkommentare
+            i = j + 2
+            while tiefe > 0 and i < n:
+                mb = _BLOCK_TOKEN.search(src, i)
+                if mb is None:
+                    out.append(_leer(src[i:]))
+                    i = n
+                    break
+                out.append(_leer(src[i:mb.start()]))
+                out.append("  ")
+                tiefe += 1 if mb.group(0) == "/-" else -1
+                i = mb.end()
+        elif tok == "--":
+            k = src.find("\n", j)
+            if k < 0:
+                k = n
+            out.append(" " * (k - j))
+            i = k
+        elif tok == '"':
             out.append('"')
-            i += 1
-            while i < n and src[i] != '"':
-                if src[i] == "\\" and i + 1 < n:
-                    out.append(" ")
-                    i += 1
-                out.append("\n" if src[i] == "\n" else " ")
-                i += 1
-            if i < n:
+            ms = _ZEICHENKETTE.match(src, j + 1)
+            ende = ms.end()
+            geschlossen = ms.group(1) == '"'
+            out.append(_leer(src[j + 1:ende - 1 if geschlossen else ende]))
+            if geschlossen:
                 out.append('"')
-                i += 1
-        elif c == "'" and (i == 0 or not (src[i - 1].isalnum() or src[i - 1] in "_'")) \
-                and re.match(r"'(?:\\.|[^\\'\n])'", src[i:i + 4]):
+            i = ende
+        elif (j == 0 or not (src[j - 1].isalnum() or src[j - 1] in "_'")) and (ml := _ZEICHENLITERAL.match(src[j:j + 4])):
             # Zeichenliteral wie '"' oder '\n' (nicht der Apostroph in x')
-            m = re.match(r"'(?:\\.|[^\\'\n])'", src[i:i + 4])
-            out.append(" " * len(m.group(0)))
-            i += len(m.group(0))
+            out.append(" " * len(ml.group(0)))
+            i = j + len(ml.group(0))
         else:
-            out.append(c)
-            i += 1
+            out.append("'")
+            i = j + 1
     return "".join(out)
 
 
@@ -135,7 +146,7 @@ def structure_bereiche(code: str) -> list[tuple[int, int]]:
     bereiche = []
     i = 0
     while i < len(zeilen):
-        m = KOPF.match(zeilen[i])
+        m = KOPF.match(zeilen[i]) if ("structure" in zeilen[i] or "class" in zeilen[i]) else None   # schneller Vorfilter
         if not m:
             i += 1
             continue
@@ -160,6 +171,28 @@ BOOL_DEFAULT = re.compile(r":\s*Bool\s*:=\s*(?:true|false)\b")
 # Umbrüche und Leerraum vor/nach `:=` sowie `.none` und `Option.none` zählen mit (kein Umgehen per Schreibweise)
 NONE_WERT = r"(?:Option\s*\.\s*|\.\s*)?none\b"
 OPTION_NONE = re.compile(r"(?P<feld>\w+)\s*:\s*Option\b[^:=]*:=\s*" + NONE_WERT)
+_OPTION_ANKER = re.compile(r":\s*Option\b")
+
+
+def option_none_treffer(code: str):
+    """Dieselben Treffer wie `OPTION_NONE.finditer(code)`, ohne den Ausdruck an jedem Wort anzusetzen (das kostete die Hälfte
+    der Laufzeit): Jeder Treffer enthält `: Option`; von dort geht es zurück zum Feldnamen und der ganze Ausdruck wird dort angelegt."""
+    ende = 0
+    for anker in _OPTION_ANKER.finditer(code):
+        q = anker.start()
+        while q > 0 and code[q - 1].isspace():
+            q -= 1
+        r = q
+        while r > 0 and (code[r - 1].isalnum() or code[r - 1] == "_"):
+            r -= 1
+        if r == q or r < ende:
+            continue
+        m = OPTION_NONE.match(code, r)
+        if m:
+            ende = m.end()
+            yield m
+
+
 OPTION_BOOL_NONE = re.compile(r":\s*Option\s+\(?\s*Bool\s*\)?\s*:=\s*" + NONE_WERT)
 # Namen riskanter Pflicht-Tatsachenfelder als ganze Wörter des camelCase-Namens (kein Teilstring: `geburtsort`,
 # `geburtsjahr`, `zielgruppe` sind keine Treffer); `beginnGegen…` als Wortfolge `beginn`, `gegen`.
@@ -234,7 +267,7 @@ def pruefe_datei(pfad: Path):
 
     option_alle: list[int] = []
     option_risiko: list[int] = []
-    for m in OPTION_NONE.finditer(code):
+    for m in option_none_treffer(code):
         z = zeile_pos(m.start())
         if not in_structure[z]:
             continue
@@ -258,7 +291,7 @@ def pruefe_datei(pfad: Path):
     proj: list[tuple[int, str]] = []
     k = 0
     while k < len(zeilen):
-        dm = DEF_KOPF.match(zeilen[k])
+        dm = DEF_KOPF.match(zeilen[k]) if "def" in zeilen[k] else None   # schneller Vorfilter
         if not dm:
             k += 1
             continue
