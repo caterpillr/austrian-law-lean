@@ -88,7 +88,7 @@ Gelesen und nicht übernommen:
 
 * **Zählung der teilweisen Bejahung (§ 331 Abs 1 Satz 1):** Wie eine nur teilweise Bejahung als Stimme zählt (für die Frage mit der Beschränkung oder nicht), sagt der Wortlaut nicht; `frageBejaht` rechnet mit den Zahlen der Ja- und Nein-Stimmen, die Zuordnung der teilweisen Bejahung ist Eingabe.
 * **Günstigere Meinung bei Gleichstand (§ 331 Abs 1 Satz 1):** Welche Antwort die dem Angeklagten günstigere Meinung ist (‚ja‘ oder ‚nein‘), hängt von der Frage ab (bei der Schuldfrage ‚nein‘, bei einer Frage nach einem Rechtfertigungsgrund ‚ja‘); das Modell nimmt es als Eingabe (`frageBejaht`).
-* **Zusatzfragen bei Enthaltung (§ 331 Abs 1 Satz 2):** Ob die Zusatzfrage zu Gunsten oder zu Ungunsten des Angeklagten formuliert ist, bestimmt, welche Stimmen die „günstigsten“ sind; das Modell rechnet beide Zuordnungen (`zusatzfrageBejaht`, Brücke `enthaltung_wie_senat_bruecke`); Enthaltungen zählen dabei nur, wenn die Voraussetzungen des Satzes 2 vorliegen (`enthaltungErlaubt`), sonst rechnet `zusatzfrageBejaht` nichts (`nichtGeregelt`).
+* **Zusatzfragen bei Enthaltung (§ 331 Abs 1 Satz 2):** Ob die Zusatzfrage zu Gunsten oder zu Ungunsten des Angeklagten formuliert ist, bestimmt, welche Stimmen die „günstigsten“ sind; das Modell rechnet beide Zuordnungen (`zusatzfrageBejaht`, Brücke `enthaltung_wie_senat_bruecke`); Enthaltungen zählen dabei nur, wenn die Voraussetzungen des Satzes 2 vorliegen (`enthaltungErlaubt`), sonst rechnet `zusatzfrageBejaht` nichts (‚nicht geregelt‘).
 
 ## Befunde
 
