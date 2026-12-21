@@ -5,7 +5,7 @@ import AustrianLawLean.UGB.AnhangAngaben
 
 Dieses Modul beweist Aussagen über `UGB.AnhangAngaben` für **alle** Größenklassen, Rechtsformen, Angaben, Wertungen und Listen, wo das
 Ausgangsmodul einzelne Werte prüft. Es ändert keine Definition und fügt dem Gesetzestext nichts hinzu; Wortlaut, Fassung (geltende Fassung
-vom 16. Dezember 2026) und Dokumentnummern (`NOR40167663` bis `NOR40216777`) stehen im Kopf von `UGB.AnhangAngaben`.
+vom 16. Dezember 2026) und Dokumentnummern (`NOR40167663`, `NOR40167664`, `NOR40258760`, `NOR40167666`, `NOR40167667`, `NOR40167668`, `NOR40216777`) stehen im Kopf von `UGB.AnhangAngaben`.
 
 Alle Sätze gelten für das **Modell** (Größenklasse und Wertungen liefert der Aufrufer), nicht unmittelbar für den Gesetzestext. Was ein Satz über
 das Gesetz sagt, steht in seinem Docstring.
@@ -16,21 +16,21 @@ das Gesetz sagt, steht in seinem Docstring.
   besteht sie bei jeder größeren (Rang aus `Klasse.rang`). Im Modell ist die Größe also nie ein Grund, eine Angabe zu verlieren.
 * **`pflicht` kennt nur zwei Ausgänge (`pflicht_nur_besteht_oder_nicht_geregelt`):** Für alle Eingaben ist das Ergebnis `besteht` oder `nichtGeregelt`, nie
   `ausgeschlossen` oder `offen`; die Gruppen des Gesetzes hängen an Klasse und Rechtsform, nicht an Wertungen. Die Angaben des § 237 Abs 1 treffen jede Gesellschaft
-  (`pflicht_alle_gruppe`), die Umsatzaufgliederung des § 240 genau die großen (`pflicht_umsatz_gdw_gross`), die Angaben des § 241 genau die mittelgroßen und großen Aktiengesellschaften
-  (`pflicht_aktien_gdw`).
+  (`pflicht_alle_gruppe`), die Umsatzaufgliederung des § 240 dem Grunde nach genau die großen (`pflicht_umsatz_gdw_gross`; die weiteren Voraussetzungen des § 240 prüft `umsatzAufgliederungErforderlich`), die Angabe über Aktiengattungen (§ 241 Z 1, als Beispiel der Gruppe) genau die mittelgroßen und großen Aktiengesellschaften
+  (`pflicht_aktien_gdw`). Alle Sätze lassen die Entlastungen des § 242 außer Betracht (etwa für Kleinstkapitalgesellschaften nach Abs 1; `UGB.AnhangAngaben.anhangEntbehrlich`).
 * **Kleine Aktiengesellschaften (§ 237 Abs 2, `pflicht_klein_ag_gdw`):** Für kleine und Kleinstgesellschaften besteht die Pflicht zur Angabe der Ereignisse nach dem
   Abschlussstichtag (§ 238 Abs 1 Z 11) genau bei der Rechtsform Aktiengesellschaft (die Klasse `kleinst` gilt im Modell wie klein).
-* **Hundertprozentige Töchter (`nahestehende_tochter_*`):** Bei hundertprozentigem Anteilsbesitz der Töchter ist die Angabe über nahe stehende Geschäfte für mittelgroße und große Gesellschaften
+* **Hundertprozentige Töchter (`nahestehende_tochter_ausgeschlossen`, `nahestehende_klein_nicht_geregelt`):** Nach § 238 Abs 1 Z 12 Satz 3 sind Geschäfte zwischen verbundenen Unternehmen ausgenommen, wenn die beteiligten Tochterunternehmen in hundertprozentigem Anteilsbesitz stehen; im Modell (Eingabe `hundertProzentTochter`, die den Fall der Ausnahme meint) die Angabe über nahe stehende Geschäfte für mittelgroße und große Gesellschaften
   **ausgeschlossen**, wie auch immer Wesentlichkeit und Marktunüblichkeit entschieden werden; für kleine nicht geregelt.
 * **Feststehend schlägt offen (`umsatz_nein_entscheidet`, `nahestehende_nein_entscheidet`):** Steht fest, dass die Umsätze sich nicht erheblich unterscheiden oder dass ein erheblicher Nachteil droht
-  (§ 240) bzw. dass die Geschäfte nicht wesentlich oder nicht marktunüblich sind (§ 238 Abs 1 Z 12), ist das Ergebnis `nichtGeregelt`, auch wenn die andere Wertung offen ist.
+  (§ 240) bzw. dass die Geschäfte nicht wesentlich oder nicht marktunüblich sind (§ 238 Abs 1 Z 12), ist das Ergebnis für § 240 `nichtGeregelt`, auch wenn die andere Wertung offen ist; für § 238 Abs 1 Z 12 `nichtGeregelt` oder `ausgeschlossen` (je nach Eingabe `hundertProzentTochter`), nie `offen` (`nahestehende_nein_entscheidet`). Der Name `umsatz_nein_entscheidet` meint die Bedingung „Unterschied nein oder Nachteil ja“.
 * **Zwei Lesarten der „folgenden fünf Jahre“ (`fuenfJahresSummen_unterschied`):** Bei sechs oder mehr Jahresbeträgen unterscheiden sich die beiden Lesarten genau um den Unterschied
-  zwischen dem sechsten und dem ersten Jahr (`erste + sechstes = zweite + erstes`); Beträge ab dem siebten Jahr gehen in keine Lesart ein. Bei höchstens fünf Jahren ist die erste Lesart der Gesamtbetrag
+  zwischen dem sechsten und dem ersten Jahr (`erste + sechstes = zweite + erstes`); Bewiesen ist nur diese Gleichung (eine gemeinsame Restsumme kürzt sich); dass Beträge ab dem siebten Jahr in keine Lesart eingehen, folgt aus der Definition (`take`) und ist nicht eigens bewiesen. Bei genau fünf Jahresbeträgen ist die erste Lesart der Gesamtbetrag
   (`fuenfJahresSummen_kurz`).
-* **Gesamtbezüge (`gesamtbezuege_ohne_verbundene`):** Die Bezüge von verbundenen Unternehmen sind für die Gesamtbezüge unerheblich und die gesonderte Angabe hängt nur an ihnen (`gesondertAnzugeben_nur_verbundene`).
+* **Gesamtbezüge (`gesamtbezuege_ohne_verbundene`):** Im Modell (Lesart des Ausgangsmoduls; der Text von Satz 3 lässt offen, ob die Bezüge von verbundenen Unternehmen in die Gesamtbezüge einzurechnen sind) fließen sie nicht in die Gesamtbezüge ein, und die gesonderte Angabe hängt nur an ihnen (`gesondertAnzugeben_nur_verbundene`). Beide Sätze sind Entfaltungen der Definitionen (ausgewiesen, `rfl`).
 * **Ausgeschiedene Mitglieder (`anzugebendeMitglieder_mem`):** Eine Person steht in der Angabe genau dann, wenn sie im Geschäftsjahr tätig war; ob sie ausgeschieden ist, ändert nichts (`anzugebendeMitglieder_ausgeschieden_egal`).
-* **Aufschlüsselung bei weniger als drei Personen (`aufschluesselung_gdw`):** Sie darf genau dann unterbleiben, wenn weniger als drei Personen betroffen sind und kein Corporate-Governance-Bericht
-  aufzustellen ist; bei weniger Personen bleibt das Ergebnis (`aufschluesselung_mono`).
+* **Aufschlüsselung bei weniger als drei Personen (`aufschluesselung_gdw`):** Das Modell liefert `besteht` genau dann, wenn weniger als drei Personen betroffen sind und kein Corporate-Governance-Bericht
+  aufzustellen ist; sonst sagt § 242 Abs 4 nichts (`nichtGeregelt`, kein Umkehrschluss auf „darf nicht unterbleiben“). Bei weniger Personen bleibt `besteht` (`aufschluesselung_mono`).
 
 **Annahmen:** Die Klasse, die Rechtsform und die Wertungen sind Eingaben des Aufrufers (`UGB.AnhangAngaben`). Die Sätze über die Lesarten der fünf Jahre sind Sätze über das Modell, kein Beleg für eine der Lesarten.
 
@@ -70,13 +70,13 @@ theorem pflicht_alle_gruppe (k : Klasse) (r : Rechtsform) (a : Angabe) (h : grup
     pflicht k r a = .besteht := by
   unfold pflicht; rw [h]
 
-/-- **Satz (§ 240):** Die Umsatzaufgliederung besteht genau für große Gesellschaften. -/
+/-- **Satz (§ 240):** Die Umsatzaufgliederung besteht dem Grunde nach genau für große Gesellschaften (ohne die weiteren Voraussetzungen und Entlastungen des § 240). -/
 theorem pflicht_umsatz_gdw_gross (k : Klasse) (r : Rechtsform) :
     pflicht k r .umsatzAufgliederung = .besteht ↔ k = .gross := by
   unfold pflicht gruppe
   cases k <;> simp
 
-/-- **Satz (§ 241):** Die Angabe über Aktiengattungen besteht genau für mittelgroße und große Gesellschaften in der Rechtsform Aktiengesellschaft. -/
+/-- **Satz (§ 241 Z 1, Beispiel der Gruppe):** Die Angabe über Aktiengattungen besteht genau für mittelgroße und große Gesellschaften in der Rechtsform Aktiengesellschaft. -/
 theorem pflicht_aktien_gdw (k : Klasse) (r : Rechtsform) :
     pflicht k r .aktienGattungen = .besteht ↔ (2 ≤ k.rang ∧ r = .ag) := by
   unfold pflicht gruppe
@@ -98,21 +98,21 @@ theorem nahestehende_klein_nicht_geregelt (k : Klasse) (h : k.rang ≤ 1) (w m :
     nahestehendeAngabe k w m t = .nichtGeregelt := by
   cases k <;> simp_all [nahestehendeAngabe, nichtKlein, Klasse.rang]
 
-/-- **Satz (Feststehend schlägt offen, § 238 Abs 1 Z 12):** Steht fest, dass die Geschäfte nicht wesentlich oder nicht marktunüblich sind, ist die Angabe nicht geregelt, auch wenn die andere Wertung offen ist. -/
+/-- **Satz (Feststehend schlägt offen, § 238 Abs 1 Z 12):** Steht fest, dass die Geschäfte nicht wesentlich oder nicht marktunüblich sind, ist das Ergebnis `nichtGeregelt` oder (bei hundertprozentigen Töchtern) `ausgeschlossen`, nie `offen`, auch wenn die andere Wertung offen ist. -/
 theorem nahestehende_nein_entscheidet (k : Klasse) (w m : Wertung) (t : Bool) (h : w = .nein ∨ m = .nein) :
     nahestehendeAngabe k w m t = .nichtGeregelt ∨ nahestehendeAngabe k w m t = .ausgeschlossen := by
   cases k <;> cases t <;> cases w <;> cases m <;>
     simp_all [nahestehendeAngabe, nichtKlein, Klasse.rang, AustrianLawLean.UGB.JahresabschlussGliederung.pflichtNichtKlein, wennDann, Wertung.und]
 
-/-- **Satz (Feststehend schlägt offen, § 240):** Unterscheiden sich die Umsätze nicht erheblich oder droht ein erheblicher Nachteil, ist die Aufgliederung nicht geregelt, ob die andere Wertung offen ist oder nicht. -/
+/-- **Satz (Feststehend schlägt offen, § 240):** Unterscheiden sich die Umsätze nicht erheblich oder droht ein erheblicher Nachteil, ist die Aufgliederung nicht geregelt, auch wenn die andere Wertung offen ist. -/
 theorem umsatz_nein_entscheidet (k : Klasse) (v n : Wertung) (h : v = .nein ∨ n = .ja) :
     umsatzAufgliederungErforderlich k v n = .nichtGeregelt := by
   cases k <;> cases v <;> cases n <;> simp_all [umsatzAufgliederungErforderlich, wennDann, Wertung.und, Wertung.nicht]
 
-/-- **Satz (Bezüge):** Die Bezüge von verbundenen Unternehmen ändern die Gesamtbezüge nicht. -/
+/-- **Satz (Bezüge, ausgewiesen als Entfaltung von `gesamtbezuege`, Lesart):** Die Bezüge von verbundenen Unternehmen ändern die Gesamtbezüge nicht. -/
 theorem gesamtbezuege_ohne_verbundene (b : Bezuege) (v : Nat) : gesamtbezuege { b with vonVerbundenen := v } = gesamtbezuege b := rfl
 
-/-- **Satz (gesonderte Angabe):** Die gesondert anzugebenden Bezüge hängen nur an den Bezügen von verbundenen Unternehmen. -/
+/-- **Satz (gesonderte Angabe, ausgewiesen als Entfaltung von `gesondertAnzugeben`):** Die gesondert anzugebenden Bezüge hängen nur an den Bezügen von verbundenen Unternehmen. -/
 theorem gesondertAnzugeben_nur_verbundene (b : Bezuege) (g u : Nat) :
     gesondertAnzugeben { b with gehaelterUndEntgelte := g, umgewandelt := u } = gesondertAnzugeben b := rfl
 
@@ -134,7 +134,7 @@ theorem anzugebendeMitglieder_ausgeschieden_egal (l : List (Nat × Bool × Bool)
   | nil => rfl
   | cons m rest ih => by_cases h : m.2.1 = true <;> simp_all
 
-/-- **Satz (fünf Jahre, kurze Listen):** Bei höchstens fünf Jahresbeträgen ist die erste Lesart die Summe aller. -/
+/-- **Satz (fünf Jahre, genau fünf Beträge):** Bei genau fünf Jahresbeträgen ist die erste Lesart die Summe aller (die zweite lässt das erste Jahr weg). -/
 theorem fuenfJahresSummen_kurz (a b c d e : Nat) :
     (fuenfJahresSummen [a, b, c, d, e]).1 = a + b + c + d + e ∧ (fuenfJahresSummen [a, b, c, d, e]).2 = b + c + d + e := by
   simp [fuenfJahresSummen, List.foldl]
@@ -146,26 +146,32 @@ theorem fuenfJahresSummen_unterschied (a b c d e f : Nat) (rest : List Nat) :
   simp [fuenfJahresSummen, List.foldl]
   omega
 
-/-- **Satz (Aufschlüsselung):** Sie darf genau dann unterbleiben, wenn weniger als drei Personen betroffen sind und kein Corporate-Governance-Bericht aufzustellen ist. -/
+/-- **Satz (Aufschlüsselung):** Das Modell liefert `besteht` genau dann, wenn weniger als drei Personen betroffen sind und kein Corporate-Governance-Bericht aufzustellen ist. -/
 theorem aufschluesselung_gdw (n : Nat) (cg : Bool) :
     aufschluesselungUnterbleibt n cg = .besteht ↔ (n < 3 ∧ cg = false) := by
   cases cg <;> simp [aufschluesselungUnterbleibt]
 
-/-- **Satz (weniger Personen):** Darf sie bei `n` Personen unterbleiben, dann auch bei jeder kleineren Zahl. -/
+/-- **Satz (weniger Personen):** Liefert das Modell bei `n` Personen `besteht`, dann auch bei jeder kleineren Zahl. -/
 theorem aufschluesselung_mono (n m : Nat) (cg : Bool) (h : m ≤ n) (hb : aufschluesselungUnterbleibt n cg = .besteht) :
     aufschluesselungUnterbleibt m cg = .besteht := by
   rw [aufschluesselung_gdw] at hb ⊢
   exact ⟨by omega, hb.2⟩
 
-/-- **Satz (Fiktion des Abs 2):** Die Ware gilt kraft Abs 2 genau dann als Derivat, wenn beide zur Barabgeltung berechtigt sind und nicht zugleich der Eigenbedarf besteht und der Vertrag mit Lieferung erfüllt gilt. -/
+/-- **Satz (Fiktion des Abs 2):** Der Vertrag über Waren gilt kraft Abs 2 genau dann als Derivat, wenn beide zur Barabgeltung berechtigt sind und nicht zugleich der Eigenbedarf besteht und der Vertrag mit Lieferung erfüllt gilt. -/
 theorem giltAlsDerivat_gdw (a b c : Bool) :
     giltAlsDerivatKraftAbs2 a b c = true ↔ (a = true ∧ ¬ (b = true ∧ c = true)) := by
   cases a <;> cases b <;> cases c <;> simp [giltAlsDerivatKraftAbs2]
+
+/-- **Satz (nie erreichter Konstruktor):** `gruppe` liefert nie `Gruppe.kleineAktiengesellschaften`; die Angabe der kleinen Aktiengesellschaften steckt in `pflicht` (Sonderfall der Gruppe `mittelUndGross`). -/
+theorem gruppe_nie_kleine_ag (a : Angabe) : gruppe a ≠ .kleineAktiengesellschaften := by
+  cases a <;> simp [gruppe]
 
 /-! ## Beispiele zu den allgemeinen Sätzen -/
 
 example : pflicht .klein .ag .ereignisseNachStichtag = .besteht ∧ pflicht .mittel .ag .ereignisseNachStichtag = .besteht ∧
     pflicht .kleinst .ag .ereignisseNachStichtag = .besteht ∧ pflicht .klein .gmbh .ereignisseNachStichtag = .nichtGeregelt := by decide
+example : pflicht .mittel .ag .aktienGattungen = .besteht ∧ pflicht .klein .ag .aktienGattungen = .nichtGeregelt ∧ pflicht .gross .gmbh .umsatzAufgliederung = .besteht ∧ pflicht .mittel .gmbh .umsatzAufgliederung = .nichtGeregelt := by decide
+example : nahestehendeAngabe .klein .ja .ja true = .nichtGeregelt := by decide
 example : pflicht .klein .gmbh .derivate = .nichtGeregelt ∧ pflicht .mittel .gmbh .derivate = .besteht := by decide
 example : nahestehendeAngabe .mittel .offen .nein true = .ausgeschlossen ∧ nahestehendeAngabe .gross .nein .offen false = .nichtGeregelt := by decide
 example : umsatzAufgliederungErforderlich .gross .nein .offen = .nichtGeregelt ∧ umsatzAufgliederungErforderlich .gross .offen .ja = .nichtGeregelt := by decide
