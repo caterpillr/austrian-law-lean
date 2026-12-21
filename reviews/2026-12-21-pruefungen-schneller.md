@@ -123,3 +123,15 @@ cd ~/p/austrian-law-lean-ps; source ~/scratch/lean/env.sh
 /usr/bin/time -f "%e s wall, %U user, %S sys" nice -n 10 ionice -c3 python3 verify/kernlogik.py
 PRUEFUNG_PROZESSE=1 python3 verify/zitate_gate.py   # ohne Prozesse, gleiche Ausgabe
 ```
+
+## 6. Review und Gate
+
+Das Review (`reviews/2026-12-21-pruefungen-schneller-review.md`) fand keine Stelle, an der eine Prüfung etwas übersieht.
+Es bemängelte fehlende Regressionstests für Caches und Vorfilter; sie sind mit a49d9f9f ergänzt.
+
+Volles Gate auf 19769025 (main d6e9ca5b eingemergt): alle 19 Prüfungen grün, einschließlich der 31 Negativkontrollen
+(alle abgelehnt, 1866 s). Dauer der umgebauten Prüfungen im Gate, in Klammern das Gate davor:
+`src` 151 s (404), `werkzeuge` 112 s (225), `links` 125 s (274), `zitate` 12 s (72), `stellen` 11 s (53), `kern` 3 s (34),
+`hinweise` 15 s (29), `karte` 2 s (24). Danach kam main 33e2c5e3 (StPO Pakete 19 und 20, dort eigenes grünes Gate) hinzu;
+auf dem gemeinsamen Stand sind kernlogik, zitate, stellen, hinweise, module_erzeugen, hash_gate, test_ris und test_parallel
+wiederholt und grün.
