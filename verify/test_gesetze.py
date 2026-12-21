@@ -25,11 +25,12 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import gesetze_gliederung as gg  # noqa: E402
 import gesetze_seite as gs  # noqa: E402
+import saetze  # noqa: E402
 import stellen  # noqa: E402
 
 # Die Gesetzesseiten bleiben unter 60 KB (Grenze nach AGENTS.md 3b: 100 KB); das HTML-Gerüst um den Text braucht rund 2 KB.
 MD_MAX = 58000
-NOR_LINK = re.compile(r'href="https://www\.ris\.bka\.gv\.at/Dokumente/Bundesnormen/(NOR\d{8})/')
+NOR_LINK = re.compile(r'href="https://www\.ris\.bka\.gv\.at/Dokumente/(?:Bundes|Landes)normen/((?:NOR|L[A-Z]{2})\d{8})/')
 
 
 def stand_laden() -> dict:
@@ -254,10 +255,13 @@ class TestSeiten(unittest.TestCase):
         cls.tabelle, cls.seiten, cls.zahlen = gs.baue(ROOT)
         cls.stand = stand_laden()
 
-    def seiten_von(self, kurz: str) -> list[dict]:
+    def bund(self) -> list[dict]:
+        return [z for z in self.zahlen["detail"] if not z["land"]]
+
+    def seiten_von(self, kurz: str, land: str | None = None) -> list[dict]:
         """Die Seiten mit den Tabellen eines Gesetzes: die Unterseiten, bei einem kleinen Gesetz (`## Bestimmungen`) dessen eigene Seite
         bis zur Tabelle „Im Modell, aber nicht in der geltenden Fassung“."""
-        slg = gs.gesetz_seitenname(kurz)
+        slg = gs.gesetz_seitenname(kurz, land)
         aus = [s for s in self.seiten if s["rel_url"].startswith(f"gesetze/{slg}/")]
         haupt = next(s for s in self.seiten if s["rel_url"] == f"gesetze/{slg}.html")
         if "\n## Bestimmungen\n" in haupt["md"]:
@@ -270,9 +274,9 @@ class TestSeiten(unittest.TestCase):
         Jedes größere Gesetz hat Gliederung und Unterseiten. (Die Zahl 60 steht hier bewusst noch einmal, nicht aus dem Code.)"""
         kleine = 0
         for z in self.zahlen["detail"]:
-            slg = gs.gesetz_seitenname(z["kurz"])
+            slg = gs.gesetz_seitenname(z["kurz"], z["land"])
             haupt = next(s["md"] for s in self.seiten if s["rel_url"] == f"gesetze/{slg}.html")
-            eintraege = gg.laden(z["kurz"])["eintraege"]
+            eintraege = gg.laden(z["kurz"], land=z["land"])["eintraege"]
             n = len(eintraege)
             zeilen_byte = sum(gs.kosten(d, z["stand_map"]) for d in eintraege)
             subs = [s for s in self.seiten if s["rel_url"].startswith(f"gesetze/{slg}/")]
@@ -291,7 +295,7 @@ class TestSeiten(unittest.TestCase):
                 self.assertTrue(subs and z["daten"]["einheiten"], z["kurz"])
         self.assertTrue(kleine, "kein kleines Gesetz in der Liste")
         for kurz, bestimmungen in (("UStG 1994", 44), ("PStG-DV 2013", None)):   # Fälle der Durchsicht: UStG ist klein, PStG-DV (81) nicht
-            z = next(z for z in self.zahlen["detail"] if z["kurz"] == kurz)
+            z = next(z for z in self.bund() if z["kurz"] == kurz)
             if bestimmungen is not None:
                 self.assertEqual(z["gesamt"], bestimmungen)
                 self.assertEqual(z["seiten"], 1, kurz)
@@ -327,10 +331,10 @@ class TestSeiten(unittest.TestCase):
         `ohne_normtext`, deren Dokumentnummer in der Liste steht."""
         leer = "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         for z in self.zahlen["detail"]:
-            daten = gg.laden(z["kurz"])
+            daten = gg.laden(z["kurz"], land=z["land"])
             nors = {e["nor"] for e in daten["eintraege"]}
             erfasst = {n["dokumentnummer"] for n in self.stand["normen"]
-                       if n["gesetzesnummer"] == z["gesetzesnummer"] and not n.get("land")
+                       if n["gesetzesnummer"] == z["gesetzesnummer"] and n.get("land") == z["land"]
                        and n.get("dateien") and ((n.get("hash") and n["hash"] != leer) or n.get("ohne_normtext"))
                        and n["dokumentnummer"] in nors}
             self.assertEqual(z["erfasst"], len(erfasst), z["kurz"])
@@ -340,17 +344,17 @@ class TestSeiten(unittest.TestCase):
     def test_jede_norm_auf_einer_seite(self) -> None:
         """Jeder Paragraph der Datei steht auf genau einer Seite des Gesetzes, jede Norm aus stand.json auf mindestens einer."""
         for z in self.zahlen["detail"]:
-            daten = gg.laden(z["kurz"])
+            daten = gg.laden(z["kurz"], land=z["land"])
             auf_seiten: list[str] = []
-            for s in self.seiten_von(z["kurz"]):
+            for s in self.seiten_von(z["kurz"], z["land"]):
                 auf_seiten += NOR_LINK.findall(s["md"])
             self.assertEqual(sorted(auf_seiten), sorted(e["nor"] for e in daten["eintraege"]),
                              f"{z['kurz']}: Tabellen und Datei stimmen nicht überein")
-            haupt = next(s for s in self.seiten if s["rel_url"] == f"gesetze/{gs.gesetz_seitenname(z['kurz'])}.html")
+            haupt = next(s for s in self.seiten if s["rel_url"] == z["rel_url"])
             gezeigt = set(auf_seiten) | set(NOR_LINK.findall(haupt["md"]))
             nors = {e["nor"] for e in daten["eintraege"]}
             for n in self.stand["normen"]:
-                if n["gesetzesnummer"] == z["gesetzesnummer"] and not n.get("land"):
+                if n["gesetzesnummer"] == z["gesetzesnummer"] and n.get("land") == z["land"]:
                     self.assertIn(n["dokumentnummer"], gezeigt, f"{z['kurz']} {n['nummer']} fehlt auf den Seiten")
                     if n["dokumentnummer"] not in nors:  # nur aufgehobene Normen und angekündigte künftige Fassungen (`kuenftig`) dürfen in der geltenden Fassung fehlen
                         self.assertTrue(n.get("ausser_kraft") or kuenftig(n, nors, daten["stand"]), f"{z['kurz']} {n['nummer']}: Dokumentnummer {n['dokumentnummer']} "
@@ -377,12 +381,12 @@ class TestSeiten(unittest.TestCase):
         """Grüne und grün umrandete Punkte zusammen sind so viele wie „erfasst“ (plus die Zeilen, die außer Kraft sind, keinen Hash tragen und
         deshalb trotz umrandetem Punkt nicht zählen), alle Zeilen (mit „nicht erfasst“ ohne Punkt) so viele wie im RIS."""
         for z in self.zahlen["detail"]:
-            md = "".join(s["md"] for s in self.seiten_von(z["kurz"]))
+            md = "".join(s["md"] for s in self.seiten_von(z["kurz"], z["land"]))
             ja, nf = md.count('<td class="st ja"'), md.count('<td class="st nf"')
             unklar = md.count('<td class="st unklar"')
             nein = md.count('<td class="st"><span class="sr">nicht erfasst</span></td>')
             nicht_gezaehlt = 0
-            for d in gg.laden(z["kurz"])["eintraege"]:
+            for d in gg.laden(z["kurz"], land=z["land"])["eintraege"]:
                 n = z["stand_map"].get(d["nor"], {})
                 if n.get("status") == "nf" and not n.get("ohne_normtext") and not gs.hat_hash(n):
                     self.assertTrue(n.get("ausser_kraft"), f'{z["kurz"]} {d["nr"]}: umrandet ohne Hash, aber nicht aufgehoben')
@@ -390,7 +394,7 @@ class TestSeiten(unittest.TestCase):
             self.assertEqual(ja + nf - nicht_gezaehlt, z["erfasst"], z["kurz"])
             self.assertEqual(ja + nf + unklar + nein, z["gesamt"], z["kurz"])
             self.assertNotIn('<td class="ja">', md)
-            for seite in self.seiten_von(z["kurz"]):   # Legende über jeder Tabelle, alle Zustände benannt, mit Link auf „Wie gezählt wird“
+            for seite in self.seiten_von(z["kurz"], z["land"]):   # Legende über jeder Tabelle, alle Zustände benannt, mit Link auf „Wie gezählt wird“
                 self.assertEqual(seite["md"].count('<p class="legende">'), 1, seite["rel_url"])
                 for text in ("</span> erfasst · ", "erfasst, nicht formalisiert", "</span> unklar", "kein Punkt: nicht erfasst",
                              'href="gesetze.html#wie-gezahlt-wird"'):
@@ -445,7 +449,7 @@ class TestSeiten(unittest.TestCase):
         irgendwo = mit_key | mit_nm
         gesehen = 0
         nf_gesehen = 0
-        for z in self.zahlen["detail"]:
+        for z in self.bund():   # Landesrecht: `test_land_tags_nur_aus_zitierenden_modulen`
             daten = gg.laden(z["kurz"])
             for d in daten["eintraege"]:
                 norm = z["stand_map"].get(d["nor"])
@@ -621,7 +625,7 @@ class TestSeiten(unittest.TestCase):
         liste = {z["nr"] for z in self.zahlen["alle"] if z["kreis"] == "Bund"}
         self.assertTrue(liste <= im_modell)
         for z in self.zahlen["detail"]:  # Gesetze mit Detailseite stehen mit denselben Zahlen und verlinkt in der Tabelle
-            zeile = next(a for a in self.zahlen["alle"] if a["nr"] == z["gesetzesnummer"] and a["kreis"] == "Bund")
+            zeile = next(a for a in self.zahlen["alle"] if a["nr"] == z["gesetzesnummer"] and a["kreis"] == (z["land"] or "Bund"))
             self.assertEqual((zeile["x"], zeile["gesamt"], zeile["detail"]), (z["erfasst"], z["gesamt"], z["rel_url"]))
         self.assertFalse([s for s in self.seiten if s["rel_url"] == "gesetze/alle.html"], "die Übersicht steht auf gesetze.html")
         alle_seite = self.tabelle   # Einstieg auf gesetze.html: Sachgebiete und Gruppen
@@ -688,7 +692,7 @@ class TestSeiten(unittest.TestCase):
             paare = [(int(x.replace("\u00a0", "").replace(" ", "")), int(y.replace("\u00a0", "").replace(" ", ""))) for x, y in zeile.findall(haupt)]
             self.assertTrue(paare, z["kurz"])
             self.assertEqual((sum(x for x, _ in paare), sum(y for _, y in paare)), (z["erfasst"], z["gesamt"]), z["kurz"])
-            for tabelle in self.seiten_von(z["kurz"]):   # und die Zahl der Einheit steht auf ihrer Seite wieder
+            for tabelle in self.seiten_von(z["kurz"], z["land"]):   # und die Zahl der Einheit steht auf ihrer Seite wieder
                 self.assertRegex(tabelle["md"], r"\d+ von \d+ Paragraphen erfasst", tabelle["rel_url"])
 
     def test_prozent_nie_100_bei_fehlenden(self) -> None:
@@ -789,6 +793,104 @@ class TestSeiten(unittest.TestCase):
                 self.assertTrue(gname == gs.GRUPPEN_NAMEN.get(gcode) or gname == f"Gruppe {gcode}", (i, gname))
                 self.assertFalse(gname.isupper(), (i, gname))
         self.assertGreater(gesehen, 100)
+
+
+class TestLand(unittest.TestCase):
+    """Landesgesetze: Schlüssel (Land, Gesetzesnummer), Seitennamen `<land>-<kürzel>`, Dateien unter `site/gesetze/land/<land>/`."""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.liste = gg.land_liste()
+        _, cls.seiten, cls.zahlen = gs.baue(ROOT)
+
+    def test_namen_und_schluessel(self) -> None:
+        self.assertEqual(gg.land_liste_fehler(self.liste, gg.gesetze_liste()), [])
+        namen = [gg.land_seitenname(g["land"], g["kurz"]) for g in self.liste]
+        self.assertEqual(len(set(namen)), len(namen))
+        self.assertEqual(len({(g["land"], g["gesetzesnummer"]) for g in self.liste}), len(self.liste))
+        for g in self.liste:
+            self.assertRegex(gg.land_seitenname(g["land"], g["kurz"]), r"^[a-z0-9]+(-[a-z0-9]+)*$")
+            self.assertEqual(gg.pruefe(g["kurz"], land=g["land"]), [], (g["land"], g["kurz"]))
+        self.assertEqual(gg.land_seitenname("Niederösterreich", "NÖ LandschaftsabgabeG 2007"), "niederoesterreich-noe-landschaftsabgabeg-2007")
+        self.assertEqual(gg.datei_pfad("K-CPG", ROOT, "Kärnten"), ROOT / "land" / "kaernten" / "k-cpg.json")
+
+    def test_fehler_bei_doppelten_namen_und_schluesseln(self) -> None:
+        a = {"land": "Wien", "kurz": "X-G", "gesetzesnummer": "20000001", "titel": "A"}
+        self.assertEqual(gg.land_liste_fehler([a, {**a, "land": "Tirol"}], []), [])            # gleiche Nummer, zwei Länder: in Ordnung
+        self.assertTrue(gg.land_liste_fehler([a, {**a, "kurz": "Y"}], []))                      # Schlüssel (Land, Nummer) doppelt
+        self.assertTrue(gg.land_liste_fehler([a, {**a, "kurz": "x g", "gesetzesnummer": "20000002"}], []))   # gleicher Seitenname
+        self.assertTrue(gg.land_liste_fehler([{**a, "land": "Bayern"}], []))
+        self.assertTrue(gg.land_liste_fehler([a], [{"kurz": "Wien X-G"}]))                      # Name eines Bundesgesetzes
+        w = Path(tempfile.mkdtemp(prefix="gesetze-land-"))
+        try:
+            (w / "land").mkdir()
+            (w / "land" / "liste.json").write_text(json.dumps({"gesetze": [a, a]}), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                gg.land_liste(w)
+        finally:
+            shutil.rmtree(w)
+
+    def test_gleiche_nummer_in_zwei_laendern(self) -> None:
+        """20000563 ist in Niederösterreich die Landschaftsabgabe, in Wien der Wohnbauförderungsbeitragstarif: zwei Dateien, zwei Seiten."""
+        noe = gg.laden("NÖ LandschaftsabgabeG 2007", land="Niederösterreich")
+        wien = gg.laden("Wiener Wohnbauförderungsbeitragstarif 2018", land="Wien")
+        self.assertEqual(noe["gesetzesnummer"], wien["gesetzesnummer"])
+        self.assertFalse({e["nor"] for e in noe["eintraege"]} & {e["nor"] for e in wien["eintraege"]})
+        urls = {z["rel_url"] for z in self.zahlen["detail"] if z["gesetzesnummer"] == noe["gesetzesnummer"] and z["land"]}
+        self.assertEqual(urls, {"gesetze/niederoesterreich-noe-landschaftsabgabeg-2007.html",
+                                "gesetze/wien-wiener-wohnbaufoerderungsbeitragstarif-2018.html"})
+
+    def test_links_und_tabellen(self) -> None:
+        """Jedes Landesgesetz der Liste hat seine Seite, die Sachgebietstabelle seines Landes führt darauf; die Seiten verlinken
+        den Text im RIS unter `Landesnormen`."""
+        je = {(z["land"], z["gesetzesnummer"]): z for z in self.zahlen["detail"] if z["land"]}
+        self.assertEqual(set(je), {(g["land"], g["gesetzesnummer"]) for g in self.liste})
+        sg_md = {s["rel_url"]: s["md"] for s in self.seiten if s["rel_url"].startswith("gesetze/sachgebiet/landesrecht-")}
+        for (land, nr), z in je.items():
+            md = sg_md[f"gesetze/sachgebiet/{gs.landesrecht_id(land)}.html"]
+            self.assertIn(f'<td><a href="{z["rel_url"]}">', md, (land, z["kurz"]))
+            haupt = next(s["md"] for s in self.seiten if s["rel_url"] == z["rel_url"])
+            self.assertIn(f"Abfrage={gs.LAND_KREIS[land]}&Gesetzesnummer={nr}", haupt)
+        self.assertNotIn("Dokumente/Bundesnormen/L", "".join(s["md"] for s in self.seiten))
+
+    def test_land_tags_nur_aus_zitierenden_modulen(self) -> None:
+        """Ein Tag eines anderen Landes mit derselben Gesetzesnummer zählt nicht: nur die Module aus `dateien` der Norm."""
+        w = Path(tempfile.mkdtemp(prefix="gesetze-tags-"))
+        try:
+            (w / "a.lean").write_text("/-- @key 20000001/p1 -/\n", encoding="utf-8")
+            self.assertEqual(gs.stellen_index_von({"a.lean"}, w), {("20000001", "p1", None): [1, 0]})
+            self.assertEqual(gs.stellen_index_von(set(), w), {})
+        finally:
+            shutil.rmtree(w)
+
+    def test_saetze_holt_landesrecht(self) -> None:
+        """`saetze.holen` (ohne Netz): Landesdokumente unter `Dokumente/Landesnormen/`, Bundesdokumente unter `Bundesnormen`."""
+        import ris
+        import zwischenspeicher
+        aufrufe: list[str] = []
+        w = Path(tempfile.mkdtemp(prefix="saetze-"))
+        alt = (ris.get, zwischenspeicher.schreibziel, saetze.time.sleep)
+        ris.get = lambda url: aufrufe.append(url) or b"<h1>x</h1><h1>Text</h1>"
+        zwischenspeicher.schreibziel = lambda *a: w
+        saetze.time.sleep = lambda s: None
+        try:
+            for nor in ("LWI40005025", "NOR40000001"):
+                saetze.holen(nor)
+        finally:
+            ris.get, zwischenspeicher.schreibziel, saetze.time.sleep = alt
+            shutil.rmtree(w)
+        self.assertEqual(aufrufe, ["https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40005025/LWI40005025.html",
+                                   "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40000001/NOR40000001.html"])
+
+    def test_ueberschrift_mit_zeilenumbruch(self) -> None:
+        xml = (b'<risdok xmlns="http://www.bka.gv.at"><ueberschrift typ="titel">Text</ueberschrift>'
+               b'<ueberschrift typ="g1">1. Abschnitt<br />Allgemeines</ueberschrift><ueberschrift typ="para">\xc2\xa7 1<br />Errichtung</ueberschrift></risdok>')
+        u, g = gg.text_aus_xml(xml)
+        self.assertEqual((u, g), ("§ 1 Errichtung", [["g1", "1. Abschnitt"], ["g1", "Allgemeines"]]))
+        self.assertEqual(gg.ohne_bezeichnung(u, "§ 1"), "Errichtung")
+        self.assertEqual(gg.ohne_bezeichnung("§ 1 | Widmung", "§ 1"), "Widmung")
+        self.assertEqual(gg.ohne_bezeichnung("§ 1a Widmung", "§ 1"), "§ 1a Widmung")
+        self.assertEqual(gg.doc_url("LKT40015697"), "https://ogd.ris.bka.gv.at/Dokumente/Landesnormen/LKT40015697/LKT40015697.xml")
 
 
 class TestMutation(unittest.TestCase):
