@@ -890,6 +890,8 @@ class TestLand(unittest.TestCase):
         self.assertEqual(gg.ohne_bezeichnung(u, "§ 1"), "Errichtung")
         self.assertEqual(gg.ohne_bezeichnung("§ 1 | Widmung", "§ 1"), "Widmung")
         self.assertEqual(gg.ohne_bezeichnung("§ 1a Widmung", "§ 1"), "§ 1a Widmung")
+        self.assertEqual(gg.ohne_bezeichnung("Artikel 14 | Landtagsklubs", "Art. 14"), "Landtagsklubs")
+        self.assertEqual(gg.ohne_bezeichnung("Artikel 14", "Art. 14"), "")   # als Gliederung eines Landesgesetzes entfällt sie
         self.assertEqual(gg.doc_url("LKT40015697"), "https://ogd.ris.bka.gv.at/Dokumente/Landesnormen/LKT40015697/LKT40015697.xml")
 
 

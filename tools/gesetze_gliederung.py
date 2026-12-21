@@ -200,7 +200,10 @@ def _ist_einheit(text: str) -> bool:
 
 def ohne_bezeichnung(ueberschrift: str, nr: str) -> str:
     """Landesrecht wiederholt die Bezeichnung in der Überschrift („§ 1 Errichtung“); die Tabelle führt sie in eigener Spalte."""
-    m = re.match(re.escape(nr) + r"(?![\w(])\.?", ueberschrift) if nr else None
+    muster = re.escape(nr)
+    if nr.startswith("Art. "):
+        muster = r"(?:Art\.?|Artikel) " + re.escape(nr[5:])
+    m = re.match(muster + r"(?![\w(])\.?", ueberschrift) if nr else None
     return ueberschrift[m.end():].lstrip(" .:|–-") if m else ueberschrift
 
 
@@ -271,7 +274,8 @@ def abholen_gesetz(kurz: str, datum: str, cache: Path, aus: Path, land: str | No
     zwischen = von_hand_gesetzt(ziel)
     for d in liste:
         x = dokument_holen(d["nor"], cache)
-        g = [["g1min" if t == "g1" and (d["nor"], text) in zwischen else t, text] for t, text in x["g"]]
+        g = [["g1min" if t == "g1" and (d["nor"], text) in zwischen else t, text] for t, text in x["g"]
+             if land is None or ohne_bezeichnung(text, d["nr"])]   # Landesrecht: die eigene Bezeichnung ist keine Gliederung
         u = x["u"] if land is None else ohne_bezeichnung(x["u"], d["nr"])
         zeilen.append(json.dumps([d["nr"], d["nor"], d["typ"], u, g], ensure_ascii=False,
                                  separators=(",", ":")))
