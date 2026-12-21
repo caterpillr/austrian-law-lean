@@ -10,7 +10,7 @@ Wann die Zahlung des Drittschuldners schuldbefreiend wirkt, auch beim Jahreswech
 
 Fassung: RIS, geltende Fassung vom 21. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 292f (`NOR40233797`), § 292g (`NOR40233798`), § 292h (`NOR40021419`).
 
-Zitierte Normen außerhalb der Fassung: EO § 75 (`NOR40233591`, in `Kosten74`, über `Kosten74.aberkennung75`), § 290a (`NOR40234147`, in `Forderungen289`, über `Forderungen289.beschraenkt290a`), § 291a (`NOR40233792`, in `Freibetrag291a`, über `Freibetrag291a.freibetragNach291a`), §§ 292 bis 292c (in `Zusammenrechnung292`, nur über `Zusammenrechnung292.Gegenstand292`); ZPO § 273 (`NOR40030242`, in `ZPO.Beweisregeln266`, über `ZPO.Beweisregeln266.betragFreiFestsetzbar`); frühere Fassungen § 292j (`NOR40021420`, heute § 292f) und § 292k (`NOR12021237`, heute § 292g), je am 1. Juni 2021 abgefragt.
+Zitierte Normen außerhalb der Fassung: EO § 75 (`NOR40233591`, in `Kosten74`, über `Kosten74.aberkennung75`), § 290a (`NOR40234147`, in `Forderungen289`, über `Forderungen289.beschraenkt290a`), § 291a (`NOR40233792`, in `Freibetrag291a`, über `Freibetrag291a.freibetragNach291a`), §§ 292 bis 292c (in `Zusammenrechnung292`, über `Zusammenrechnung292.Gegenstand292` und `Zusammenrechnung292.aufAntrag292`); ZPO § 273 (`NOR40030242`, in `ZPO.Beweisregeln266`, über `ZPO.Beweisregeln266.betragFreiFestsetzbar`); frühere Fassungen § 292j (`NOR40021420`, heute § 292f) und § 292k (`NOR12021237`, heute § 292g), je am 1. Juni 2021 abgefragt.
 
 Frühere Fassungen (Geltung nach RIS, abgefragt mit Stichtag 1. 6. 2021, Gliederung vor BGBl. I Nr. 86/2021): Der heutige § 292f stand als § 292j (`NOR40021420`); Abs 1, 1a, 2 und 5 lauteten wie heute, Abs 3 nannte zusätzlich Werte ‚im Sozialversicherungsrecht‘, Abs 4 verwies auf ‚einen der in Abs. 3 genannten Werte‘. Der heutige § 292g stand als § 292k (`NOR12021237`); Abs 1 Z 3 nannte nur ‚die Gehaltsforderung oder eine andere in fortlaufenden Bezügen bestehende Forderung‘, Abs 4 lautete anders. § 292h hat dieselbe Dokumentnummer wie damals (`NOR40021419`).
 
@@ -92,7 +92,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 292f (1 T
 
 **Rechtsprechung:** OGH RS0112384, 8ObA86/07s, 2008-01-16: »Eine Schuldtilgung soll nur dann nicht eintreten, wenn den Drittschuldner "etwa" bei der Ermittlung der Berechnungsgrundlage und Berechnung des unpfändbaren Freibetrags ein grobes Verschulden trifft.«
 
-**Modell:** `befreiendNach292f` gibt bei Vorsatz oder grober Fahrlässigkeit nach dem Wortlaut ‚nicht geregelt‘ (‚wenn‘ ohne ‚nur‘), nach der Rechtsprechung gegenüber dem Gläubiger keine Befreiung (`ausgeschlossen`); `befreiend292f` gibt offen (`befreiend292f_beispiele`).
+**Modell:** `befreiendNach292f` gibt bei Vorsatz oder grober Fahrlässigkeit nach dem Wortlaut ‚nicht geregelt‘ (‚wenn‘ ohne ‚nur‘), nach der Rechtsprechung gegenüber dem Gläubiger keine Befreiung (‚ausgeschlossen‘); `befreiend292f` gibt offen (`befreiend292f_beispiele`).
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
@@ -109,10 +109,14 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 292f (1 T
 * **§ 292h Abs 1 (`betrag292h_hoechstens`):** Für alle Zahlungen ist der Betrag des Drittschuldners nie über 8 Euro (erste Zahlung) bzw. 4 Euro (weitere), untere Grenze nie über der oberen.
 * **§ 292h Abs 1 Satz 2 (`einbehalt292h_schutz`):** Für alle Eingaben und beide Lesarten bleibt dem Verpflichteten mindestens der unpfändbare Betrag (wenn er ihn erhält), und die Teile ergeben zusammen den Betrag.
 * **§ 292g Abs 3 (`antrag292g_beispiele`):** Der Drittschuldner darf Anträge nach Abs 1 und § 292c stellen, nicht nach § 292a; der Unterhaltsberechtigte nach Abs 1 Z 1, § 292a und § 292c.
+* **§ 292g Abs 3 mit ‚auf Antrag‘ (`aufAntragBerechtigt292g_bruecke`):** Für alle Gegenstände, Anträge und Voraussetzungen rechnet `aufAntragBerechtigt292g` wie `Zusammenrechnung292.aufAntrag292`, wenn alle Antragsteller berechtigt sind, und gibt ‚ausgeschlossen‘, wenn keiner berechtigt ist (`aufAntragBerechtigt292g_beispiele`: Antrag nur eines anderen).
+* **§ 292g Abs 5 (`kosten292g_spiegel`):** Für jede Zustimmung hat der Drittschuldner weder Anspruch auf Kostenersatz noch eine Pflicht dazu; die Pflicht des Verpflichteten entspricht dem Anspruch des Gläubigers und umgekehrt.
 
 **Annahmen:**
 
-* Kodierung: Rechtsfolge, Pflicht oder Befugnis = `besteht`; ‚nur‘ (§ 292g Abs 5 Satz 1) = notwendige Bedingung; ‚keinen Anspruch‘, ‚nicht … verpflichtet‘, ‚darf … höchstens‘ = `ausgeschlossen`; ‚wenn‘ ohne ‚nur‘ und Schweigen = ‚nicht geregelt‘. Bei `pfaendungsfrei292f`, `zurueckbehaltung292g`, `antrag292g`, `ueberzeugung292g` heißt `besteht` Befugnis, bei `kostenersatz292g` und `kosten292g` heißt `ausgeschlossen` ‚kein Anspruch auf Kostenersatz‘.
+* Kodierung: Rechtsfolge, Pflicht oder Befugnis = ‚besteht‘; ‚nur‘ (§ 292g Abs 5 Satz 1) = notwendige Bedingung; ‚keinen Anspruch‘, ‚nicht … verpflichtet‘, ‚darf … höchstens‘ = ‚ausgeschlossen‘; ‚wenn‘ ohne ‚nur‘ und Schweigen = ‚nicht geregelt‘. Bei `pfaendungsfrei292f`, `zurueckbehaltung292g`, `antrag292g`, `ueberzeugung292g` heißt ‚besteht‘ Befugnis, bei `kostenersatz292g` und `kostenanspruch292g` heißt ‚ausgeschlossen‘ ‚kein Anspruch auf Kostenersatz‘, bei `kostenpflicht292g` ‚keine Pflicht zum Kostenersatz‘.
+* Antragsberechtigung (§ 292g Abs 3): Neben den Parteien sind nur die in Z 1 bis 3 Genannten antragsberechtigt (abschließende Aufzählung, Annahme); ‚auf Antrag‘ in § 292 Abs 2, Abs 5 Z 1 und §§ 292a bis 292c heißt daher ‚auf Antrag eines Berechtigten‘. `aufAntragBerechtigt292g` zählt nur Anträge, für die `antrag292g` die Befugnis gibt; ‚nicht geregelt‘ dort gilt als nicht berechtigt. Für § 292 Abs 2 stützt das der in `Zusammenrechnung292` gelesene Rechtssatz zur Entscheidung nur auf Antrag eines Berechtigten, für die anderen Anträge ist es Folgerung. `Zusammenrechnung292.aufAntrag292` selbst liest den Antragsteller nicht; die Brücke ist `aufAntragBerechtigt292g_bruecke`.
+* Rundung: Den unpfändbaren Betrag (`pfaendungsfrei292f`, Eingabe) rechnen `Existenzminimum.freibetrag` und die Funktionen darüber mit der dort fest gewählten Rundung (Abschnitt ‚Annahmen (Rundung …)‘ im Kopf von `Existenzminimum`); `Freibetrag291a` führt die Rundungen als Lesarten und zeigt ihren Unterschied (`Freibetrag291a.grundbetrag291a_rundung`). An Cent-Grenzen des Abs 5 kann die Lesart das Ergebnis entscheiden.
 * Beträge in Cent, Tage als `KalenderTag`. Verschulden (Vorsatz oder grobe Fahrlässigkeit), Zumutbarkeit des Beweises sind Wertungen; Zahlung nach Beschluss, Kenntnis, Werte, Antrag, Rechtskraft, Zustimmung und Zahlungen sind Tatsachen.
 * Unmögliche Eingaben ergeben `none`: eine berücksichtigte Entschädigung über der tatsächlichen, ein Tag der Rechtskraft vor dem Antrag.
 
@@ -120,17 +124,18 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 292f (1 T
 
 `tools/mutiere.py` mit `-j 1`. Erster Lauf: 114 Mutanten, 98 gültig, 89 getötet, 9 überlebt, 16 ungültig. Gegen die Überlebenden kamen Beispiele dazu (Entschädigung genau in tatsächlicher Höhe, Rechtskraft am Tag des Antrags und Zurückbehaltung am Tag des Antrags, Antrag des betreibenden Gläubigers nach Abs 1 Z 2, Rundung bei 1,01 Euro, Einbehalt genau im Raum über dem unpfändbaren Betrag, § 75 nach der Rechtsprechung zu § 35). Zweiter voller Lauf: 114 Mutanten, 98 gültig, 96 getötet, 2 überlebt, 16 ungültig; keine Definition ohne Killer, jeder Satz bricht unter einem Mutanten. Die zwei Überlebenden sind gleichwertig: vertauschte Argumente von `Zustaendigkeit5b.beide5b` in `befreiend292f` (symmetrisch) und die Negation der Feststellung des Grundes im Aufruf von `ueberzeugungNach292g` mit `Lesart292g.nurUeberzeugung` (diese Lesart liest sie nicht).
 
-Ohne gültigen Werkzeug-Mutanten sind `antrag292g`, `einvernehmung292g` und `anspruch292h`. Handmutanten (Kopie unter `~/scratch/eo/tmp-B16/hm`), alle getötet: der Antrag des Drittschuldners nach § 292c ‚nicht geregelt‘ (`antrag292g_beispiele`), die Einvernehmung der Gläubiger auf den Bezug ‚nicht geregelt‘ (`verfahren292g_beispiele`), der Anspruch ohne Forderung des § 290a `besteht` (`kosten292h_beispiele`).
+Ohne gültigen Werkzeug-Mutanten sind `antrag292g`, `einvernehmung292g` und `anspruch292h`. Handmutanten (Kopie unter `~/scratch/eo/tmp-B16/hm`), alle getötet: der Antrag des Drittschuldners nach § 292c ‚nicht geregelt‘ (`antrag292g_beispiele`), die Einvernehmung der Gläubiger auf den Bezug ‚nicht geregelt‘ (`verfahren292g_beispiele`), der Anspruch ohne Forderung des § 290a ‚besteht‘ (`kosten292h_beispiele`).
+
+Review-Fix (Befunde 2 und 9): gezielter Lauf auf `aufAntragBerechtigt292g`, `kostenanspruch292g` und `kostenpflicht292g` (`-j 1`, Verzeichnis `~/scratch/mut/eo/fix16/Drittschuldner292f`): 6 Mutanten, 3 gültig, 3 getötet, 0 überlebt, 3 ungültig; jede der drei Definitionen hat einen Killer (gebrochen werden `aufAntragBerechtigt292g_bruecke`, `aufAntragBerechtigt292g_beispiele`, `verfahren292g_beispiele` und `kosten292g_spiegel`).
 
 ## Nicht modelliert
 
-* @nicht-modelliert p292g/abs5/satz2: ‚sinngemäß‘ für den Verpflichteten ist in `kosten292g` mitgerechnet (der Gegner ist der Gläubiger); eine eigene Rechtsfolge nennt Satz 2 nicht.
-* ‚nach den Bestimmungen der ZPO‘ (§ 292g Abs 5 Satz 1): die Kostenersatzregeln der ZPO (§§ 41 ff ZPO) sind nicht modelliert; `kosten292g` rechnet nur die Grenze ‚nur insoweit‘.
+* ‚nach den Bestimmungen der ZPO‘ (§ 292g Abs 5 Satz 1): die Kostenersatzregeln der ZPO (§§ 41 ff ZPO) sind nicht modelliert; `kostenanspruch292g` und `kostenpflicht292g` rechnen nur die Grenze ‚nur insoweit‘.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 292f, 292g, 292h EO, OGH RS0112384, RS0115869 | `befreiend292f_beispiele`, `befreiend292f_beschluss`, `betrag292h_hoechstens`, `einbehalt292h_schutz`, `antrag292g_beispiele`
+-- Modultabelle: §§ 292f, 292g, 292h EO, OGH RS0112384, RS0115869 | `befreiend292f_beispiele`, `befreiend292f_beschluss`, `betrag292h_hoechstens`, `einbehalt292h_schutz`, `antrag292g_beispiele`, `aufAntragBerechtigt292g_bruecke`
 
 namespace AustrianLawLean.EO.Drittschuldner292f
 
@@ -207,7 +212,7 @@ def sachwert292f (gerichtlichFestgelegt : Bool) (steuerwert angesetzt : Nat) : A
   if gerichtlichFestgelegt then .nichtGeregelt
   else if angesetzt = steuerwert then .besteht else .ausgeschlossen
 
-/-- **§ 292f Abs 5:** Darf der Drittschuldner den Gesamtbetrag als pfändungsfrei behandeln (Befugnis)? Übersteigt die nicht gerundete Berechnungsgrundlage den unpfändbaren Betrag (Cent, etwa `Freibetrag291a.freibetragNach291a`) um nicht mehr als 10 Euro monatlich, 2,5 Euro wöchentlich oder 0,5 Euro täglich: `besteht`; übersteigt sie ihn gar nicht oder um mehr, sagt Abs 5 nichts.
+/-- **§ 292f Abs 5:** Darf der Drittschuldner den Gesamtbetrag als pfändungsfrei behandeln (Befugnis)? Übersteigt die nicht gerundete Berechnungsgrundlage den unpfändbaren Betrag (Cent, etwa `Freibetrag291a.freibetragNach291a`) um nicht mehr als 10 Euro monatlich, 2,5 Euro wöchentlich oder 0,5 Euro täglich: `besteht`; übersteigt sie ihn gar nicht oder um mehr, sagt Abs 5 nichts. Der unpfändbare Betrag ist Eingabe; seine Rundung legt die rechnende Funktion fest (feste Lesart in `Existenzminimum`, Annahme im Kopf).
     * @key p292f/abs5/satz1
     * @key p292f/abs5/z1
     * @key p292f/abs5/z2
@@ -302,6 +307,12 @@ def antrag292g (a : Antragsteller292) (x : Antrag292g) : Ausgang :=
     | .nachfolgenderGlaeubiger, .nach292 .aenderung => .besteht
     | _, _ => .nichtGeregelt
 
+/-- **§ 292g Abs 3 mit § 292 Abs 2, Abs 5 Z 1, §§ 292a bis 292c (‚auf Antrag‘ eines Berechtigten):** Hat das Gericht über den Gegenstand (`Zusammenrechnung292.Gegenstand292`) zu entscheiden? Wie `Zusammenrechnung292.aufAntrag292`, aber es zählen nur die Anträge, deren Antragsteller für diesen Gegenstand nach `antrag292g` berechtigt ist (dort Befugnis); ein Antrag nur von Personen, die Abs 3 nicht nennt, löst die Pflicht nicht aus (`ausgeschlossen`, Annahme im Kopf). Jeder Gegenstand der §§ 292 bis 292c ist ein Antrag, für den Abs 3 die Berechtigung regelt (Parteien stets, Dritte nur nach Z 1 bis 3).
+    * @key p292g/abs3/satz1 -/
+def aufAntragBerechtigt292g (g : Gegenstand292) (antraege : List Zusammenrechnung292.Antrag292) (voraussetzung : Wertung) : Ausgang :=
+  Zusammenrechnung292.aufAntrag292 g
+    (antraege.filter fun a => antrag292g a.antragsteller (.nach292 a.gegenstand) == .besteht) voraussetzung
+
 /-- **§ 292g Abs 3 Schlussteil:** Hat eine Partei Anspruch auf Ersatz ihrer Kosten? ‚In diesen Fällen‘ (Antrag einer Person, die nicht Partei ist, nach Abs 3, `antrag292g`): `ausgeschlossen` (jede trägt ihre Kosten); sonst sagt der Satz nichts.
     * @key p292g/abs3/s1 -/
 def kostenersatz292g (a : Antragsteller292) (x : Antrag292g) : Ausgang :=
@@ -344,23 +355,33 @@ def wirkung292g (beschluss tag : KalenderTag) : Ausgang :=
 def zustellung292g (beschluss bewilligung : KalenderTag) : Ausgang :=
   wirkung292g beschluss bewilligung
 
-/-- Wer in den Verfahren nach § 292g Abs 4 Kostenersatz verlangt (§ 292g Abs 5). -/
+/-- Wer in den Verfahren nach § 292g Abs 4 am Kostenersatz beteiligt ist, als Berechtigter oder als Verpflichteter (§ 292g Abs 5). -/
 inductive Kosten292g where
-  /-- Der betreibende Gläubiger vom Verpflichteten (Satz 1). -/
+  /-- Der betreibende Gläubiger (Satz 1; als Verpflichteter des Ersatzes sinngemäß nach Satz 2). -/
   | glaeubiger
-  /-- Der Verpflichtete (Satz 2, sinngemäß). -/
+  /-- Der Verpflichtete (Satz 2, sinngemäß; als Verpflichteter des Ersatzes nach Satz 1). -/
   | verpflichteter
-  /-- Der Drittschuldner, als Berechtigter oder Verpflichteter (Satz 3). -/
+  /-- Der Drittschuldner (Satz 3). -/
   | drittschuldner
   deriving DecidableEq, Repr
 
-/-- **§ 292g Abs 5:** Hat die Person in den Verfahren nach Abs 4 Anspruch auf Kostenersatz? Gläubiger und (sinngemäß) Verpflichteter ‚nur insoweit, als‘ der Gegner dem Antrag nicht zustimmt (Tatsache): notwendige Bedingung (stimmt er zu, `ausgeschlossen`; sonst ‚nicht geregelt‘, die Regeln der ZPO entscheiden). Der Drittschuldner: `ausgeschlossen`.
+/-- **§ 292g Abs 5 Satz 1 bis 3 (Anspruch):** Hat die Person in den Verfahren nach Abs 4 Anspruch auf Kostenersatz? Der Gläubiger vom Verpflichteten und (sinngemäß, Satz 2) der Verpflichtete vom Gläubiger ‚nur insoweit, als‘ der Gegner dem Antrag nicht zustimmt (Tatsache): notwendige Bedingung (stimmt er zu, `ausgeschlossen`; sonst ‚nicht geregelt‘, die Regeln der ZPO entscheiden). Der Drittschuldner ‚hat keinen Anspruch auf Kostenersatz‘: `ausgeschlossen`. Ob die Person selbst Kosten zu ersetzen hat, beantwortet `kostenpflicht292g`.
     * @key p292g/abs5/satz1
+    * @key p292g/abs5/satz2
     * @key p292g/abs5/satz3 -/
-def kosten292g (k : Kosten292g) (gegnerStimmtZu : Bool) : Ausgang :=
+def kostenanspruch292g (k : Kosten292g) (gegnerStimmtZu : Bool) : Ausgang :=
   match k with
   | .drittschuldner => .ausgeschlossen
   | _ => notwendigeBedingung (Wertung.ofBool !gegnerStimmtZu)
+
+/-- **§ 292g Abs 5 Satz 1 bis 3 (Pflicht):** Ist die Person in den Verfahren nach Abs 4 zum Kostenersatz verpflichtet? Der Verpflichtete gegenüber dem Gläubiger (Satz 1) und (sinngemäß, Satz 2) der Gläubiger gegenüber dem Verpflichteten ‚nur insoweit, als‘ die Person selbst dem Antrag nicht zustimmt (Tatsache): notwendige Bedingung (stimmt sie zu, `ausgeschlossen`; sonst ‚nicht geregelt‘, die Regeln der ZPO entscheiden). Der Drittschuldner ‚ist nicht zum Kostenersatz verpflichtet‘: `ausgeschlossen`. Den Anspruch beantwortet `kostenanspruch292g`.
+    * @key p292g/abs5/satz1
+    * @key p292g/abs5/satz2
+    * @key p292g/abs5/satz3 -/
+def kostenpflicht292g (k : Kosten292g) (stimmtZu : Bool) : Ausgang :=
+  match k with
+  | .drittschuldner => .ausgeschlossen
+  | _ => notwendigeBedingung (Wertung.ofBool !stimmtZu)
 
 /-! ## Kosten der Berechnung (§ 292h) -/
 
@@ -495,7 +516,36 @@ theorem antrag292g_beispiele :
     kostenersatz292g .betreibenderGlaeubiger (.abs1 .z1) = .nichtGeregelt := by
   decide
 
-/-- **§ 292g Abs 4 bis 6 (Beispiele):** Einzuvernehmen sind Parteien und Gläubiger auf den Bezug, nicht der Drittschuldner. Der Beschluss vom 8. 12. 2026 wirkt für spätere Bezugsteile, am 8. 12. offen; einem später bewilligten Gläubiger zuzustellen. Kosten: Drittschuldner keine; Gläubiger nicht, wenn der Verpflichtete zustimmt. -/
+/-- **§ 292g Abs 3 mit ‚auf Antrag‘ (für alle Eingaben):** Sind alle Antragsteller für ihren Gegenstand nach `antrag292g` berechtigt, rechnet `aufAntragBerechtigt292g` wie `Zusammenrechnung292.aufAntrag292`; ist es keiner, ist die Entscheidung ausgeschlossen. -/
+theorem aufAntragBerechtigt292g_bruecke (g : Gegenstand292) (as : List Zusammenrechnung292.Antrag292) (v : Wertung) :
+    ((∀ a ∈ as, antrag292g a.antragsteller (.nach292 a.gegenstand) = .besteht) →
+      aufAntragBerechtigt292g g as v = Zusammenrechnung292.aufAntrag292 g as v) ∧
+    ((∀ a ∈ as, antrag292g a.antragsteller (.nach292 a.gegenstand) ≠ .besteht) →
+      aufAntragBerechtigt292g g as v = .ausgeschlossen) := by
+  constructor
+  · intro h
+    unfold aufAntragBerechtigt292g
+    rw [List.filter_eq_self.2 (fun a ha => by simp [h a ha])]
+  · intro h
+    unfold aufAntragBerechtigt292g
+    rw [List.filter_eq_nil_iff.2 (fun a ha => by simp [h a ha])]
+    simp [Zusammenrechnung292.aufAntrag292]
+
+/-- **§ 292g Abs 3 mit ‚auf Antrag‘ (Beispiele):** Ein Antrag auf Erhöhung nur von einem anderen löst nach `Zusammenrechnung292.aufAntrag292` die Pflicht aus, mit der Berechtigung nicht (ausgeschlossen); ebenso ein Antrag des Drittschuldners auf Erhöhung oder Zusammenrechnung. Der Unterhaltsberechtigte auf Erhöhung, der Verpflichtete auf Zusammenrechnung und der nachfolgende Gläubiger auf Änderung lösen sie aus; ein berechtigter Antrag neben einem unberechtigten genügt. -/
+theorem aufAntragBerechtigt292g_beispiele :
+    Zusammenrechnung292.aufAntrag292 .erhoehung [⟨.erhoehung, .andere⟩] .ja = .besteht ∧
+    aufAntragBerechtigt292g .erhoehung [⟨.erhoehung, .andere⟩] .ja = .ausgeschlossen ∧
+    aufAntragBerechtigt292g .erhoehung [⟨.erhoehung, .drittschuldner⟩] .ja = .ausgeschlossen ∧
+    aufAntragBerechtigt292g .zusammenrechnung [⟨.zusammenrechnung, .drittschuldner⟩] .ja = .ausgeschlossen ∧
+    aufAntragBerechtigt292g .erhoehung [⟨.erhoehung, .unterhaltsberechtigter⟩] .ja = .besteht ∧
+    aufAntragBerechtigt292g .zusammenrechnung [⟨.zusammenrechnung, .verpflichteter⟩] .ja = .besteht ∧
+    aufAntragBerechtigt292g .aenderung [⟨.aenderung, .nachfolgenderGlaeubiger⟩] .offen = .offen ∧
+    aufAntragBerechtigt292g .zusammenrechnung
+      [⟨.zusammenrechnung, .drittschuldner⟩, ⟨.zusammenrechnung, .betreibenderGlaeubiger⟩] .ja = .besteht ∧
+    aufAntragBerechtigt292g .herabsetzung [⟨.aenderung, .verpflichteter⟩] .ja = .ausgeschlossen := by
+  decide
+
+/-- **§ 292g Abs 4 bis 6 (Beispiele):** Einzuvernehmen sind Parteien und Gläubiger auf den Bezug, nicht der Drittschuldner. Der Beschluss vom 8. 12. 2026 wirkt für spätere Bezugsteile, am 8. 12. offen; einem später bewilligten Gläubiger zuzustellen. Kosten: Drittschuldner weder Anspruch noch Pflicht; Gläubiger kein Anspruch und Verpflichteter keine Pflicht, wenn der Verpflichtete zustimmt; sinngemäß umgekehrt. -/
 theorem verfahren292g_beispiele :
     einvernehmung292g .partei = .besteht ∧ einvernehmung292g .glaeubigerAufBezug = .besteht ∧
     einvernehmung292g .drittschuldner = .nichtGeregelt ∧
@@ -503,10 +553,20 @@ theorem verfahren292g_beispiele :
     wirkung292g (kt 2026 12 8) (kt 2026 12 8) = .offen ∧
     wirkung292g (kt 2026 12 8) (kt 2026 12 7) = .nichtGeregelt ∧
     zustellung292g (kt 2026 12 8) (kt 2027 1 4) = .besteht ∧
-    kosten292g .drittschuldner false = .ausgeschlossen ∧
-    kosten292g .glaeubiger true = .ausgeschlossen ∧ kosten292g .glaeubiger false = .nichtGeregelt ∧
-    kosten292g .verpflichteter true = .ausgeschlossen := by
+    kostenanspruch292g .drittschuldner false = .ausgeschlossen ∧
+    kostenanspruch292g .glaeubiger true = .ausgeschlossen ∧ kostenanspruch292g .glaeubiger false = .nichtGeregelt ∧
+    kostenanspruch292g .verpflichteter true = .ausgeschlossen ∧ kostenanspruch292g .verpflichteter false = .nichtGeregelt ∧
+    kostenpflicht292g .drittschuldner false = .ausgeschlossen ∧
+    kostenpflicht292g .verpflichteter true = .ausgeschlossen ∧ kostenpflicht292g .verpflichteter false = .nichtGeregelt ∧
+    kostenpflicht292g .glaeubiger true = .ausgeschlossen ∧ kostenpflicht292g .glaeubiger false = .nichtGeregelt := by
   decide
+
+/-- **§ 292g Abs 5 (für alle Eingaben):** Der Drittschuldner hat weder Anspruch auf Kostenersatz noch ist er dazu verpflichtet, bei jeder Zustimmung. Die Pflicht des Verpflichteten entspricht dem Anspruch des Gläubigers und umgekehrt, wenn dieselbe Person (der Ersatzpflichtige) dem Antrag zustimmt oder nicht. -/
+theorem kosten292g_spiegel (z : Bool) :
+    kostenanspruch292g .drittschuldner z = .ausgeschlossen ∧ kostenpflicht292g .drittschuldner z = .ausgeschlossen ∧
+    kostenpflicht292g .verpflichteter z = kostenanspruch292g .glaeubiger z ∧
+    kostenpflicht292g .glaeubiger z = kostenanspruch292g .verpflichteter z := by
+  cases z <;> decide
 
 /-- **§ 292h Abs 1 Z 1 und 2 (für alle Zahlungen):** Der Rahmen liegt unten nie über oben, und der Betrag übersteigt nie 8 Euro (erste Zahlung) bzw. 4 Euro (weitere). -/
 theorem betrag292h_hoechstens (e : Bool) (z : Nat) :

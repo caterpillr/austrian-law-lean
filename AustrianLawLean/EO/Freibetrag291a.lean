@@ -104,7 +104,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 291a (14 
 * **‚der 30. Teil des Ausgleichszulagenrichtsatzes‘ (§ 291a Abs 4):** zuerst auf Cent gerundet oder genau gerechnet: Lesart `Tagesteil291a`; bei wöchentlicher Leistung können die Grundbeträge um einen Euro auseinanderliegen (`freibetrag291a_beispiele`).
 * **‚75% des unpfändbaren Freibetrags‘ (§ 291b Abs 2):** ein halber Cent ab- oder aufgerundet: Lesart `Forderungen289.Cent290c` (`freibetrag291b_bruecke`).
 * **Bezugszeitpunkt des fälligen Anspruchs (§ 291c Abs 1 Schlussteil):** Antrag oder Beschlussfassung; zwei Rechtssätze widersprechen einander (OGH RS0066467, RS0118767): Lesart `Zeitpunkt291c`.
-* **‚entweder auch schon gezahlt oder … erlegt‘ (§ 291c Abs 2 Z 2):** ob ein gezahlter und ein erlegter Monat zusammen genügen, sagt der Text nicht: `offen` (`einstellung291c_beispiele`).
+* **‚entweder auch schon gezahlt oder … erlegt‘ (§ 291c Abs 2 Z 2):** ob ein gezahlter und ein erlegter Monat zusammen genügen, sagt der Text nicht: ‚offen‘ (`einstellung291c_beispiele`).
 
 ## Befunde
 
@@ -119,8 +119,8 @@ Das Modul `Freibetrag291a` bildet §§ 291a bis 291c EO in Definitionen und Sät
 
 **Annahmen:**
 
-* Kodierung: Pflicht oder Rechtsfolge = `besteht`; ‚nur‘ und ‚erst‘ = notwendige Bedingung; ‚auf Antrag‘ = notwendige Bedingung (wie in `Zusammenrechnung292`); Schweigen = ‚nicht geregelt‘.
-* Beträge in Cent; der Richtsatz ist Eingabe (wie in `Existenzminimum`). Die Art des Anspruchs, Zahlungen, Erlag, Anträge, die Exekutionsart und die neuerliche Bewilligung sind Tatsachen; die sonstige Bescheinigung ist Wertung.
+* Kodierung: Pflicht oder Rechtsfolge = ‚besteht‘; ‚nur‘ und ‚erst‘ = notwendige Bedingung; ‚auf Antrag‘ = notwendige Bedingung (wie in `Zusammenrechnung292`); Schweigen = ‚nicht geregelt‘.
+* Beträge in Cent; der Richtsatz ist Eingabe (wie in `Existenzminimum`). Die Rundungen nach § 291a Abs 4 und 5 sind hier Lesarten (`Rundung291a`, `Tagesteil291a`; Unterschied bis 4 Euro im Monat, `grundbetrag291a_rundung`). § 291b (`freibetragNach291b`, `verteilung291b`) und die Folgemodule rechnen dagegen über `Existenzminimum.freibetrag` mit der dort fest gewählten Rundung (Abschnitt ‚Annahmen (Rundung …)‘ in `Existenzminimum`: je Person, 30. Teil auf Cent, also die Lesarten `jePerson` und `aufCent`); an Cent-Grenzen kann das Ergebnis von dieser Wahl abhängen. Die Art des Anspruchs, Zahlungen, Erlag, Anträge, die Exekutionsart und die neuerliche Bewilligung sind Tatsachen; die sonstige Bescheinigung ist Wertung.
 * Unmögliche Eingaben ergeben `none`: mehr führende als Unterhaltsberechtigte (`freibetragNach291b`, `verteilung291b`), ein gedeckter Teil über der Forderung (`zahlung291b`).
 
 ## Mutationstest
@@ -252,7 +252,7 @@ def gilt291b : Anspruch291b → Bool
 def exekution291b (a : Anspruch291b) (fuehrende : Nat) : Exekution290a :=
   if gilt291b a then .unterhalt fuehrende else .gewoehnlich
 
-/-- **§ 291b Abs 2:** Der Freibetrag (Cent) bei einer Exekution nach Abs 1: 75 Prozent des Freibetrags nach § 291a (über `Existenzminimum.freibetrag`), ohne Unterhaltsgrund- und Unterhaltssteigerungsbetrag für die Personen, die selbst Exekution führen; ein halber Cent je Lesart `Forderungen289.Cent290c` ab- oder aufgerundet. Mehr führende als Berechtigte: `none`.
+/-- **§ 291b Abs 2:** Der Freibetrag (Cent) bei einer Exekution nach Abs 1: 75 Prozent des Freibetrags nach § 291a (über `Existenzminimum.freibetrag`), ohne Unterhaltsgrund- und Unterhaltssteigerungsbetrag für die Personen, die selbst Exekution führen; ein halber Cent je Lesart `Forderungen289.Cent290c` ab- oder aufgerundet. Mehr führende als Berechtigte: `none`. Die Grundbeträge rundet `Existenzminimum.freibetrag` fest (Lesarten `jePerson` und `aufCent`; den Unterschied zeigt `grundbetrag291a_rundung`).
     * @key p291b/abs2 -/
 def freibetragNach291b (lc : Cent290c) (z : Zeitraum) (r : Nat) (s : Bool) (n k bg : Nat) : Option Nat :=
   if k ≤ n then

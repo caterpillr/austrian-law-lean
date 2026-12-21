@@ -1,14 +1,15 @@
 import AustrianLawLean.EO.Freibetrag291a
 import AustrianLawLean.EO.Zusammenrechnung292
+import AustrianLawLean.EO.Edikt167
 
 /-!
 # Einmalige Leistungen, nicht wiederkehrende Vergütungen und sonstige Vergütungen (§§ 291d bis 291f EO)
 
-Welcher Freibetrag von einmaligen Leistungen bei Beendigung des Arbeitsverhältnisses, von einmaligen Leistungen an Stelle wiederkehrender und vom Entlassungsgeld bleibt (§ 291d), was das Gericht von nicht wiederkehrenden Vergütungen zu belassen hat (§ 291e) und was von sonstigen Vergütungen und vom Abgabenguthaben aus der Arbeitnehmerveranlagung verbleibt (§ 291f). Freibeträge rechnet das Modul über `Existenzminimum.freibetrag`, `Existenzminimum.grundbetrag`, `Existenzminimum.hoechstgrundlage` und `Existenzminimum.steigerungssatz`, die Einordnung nach § 290a über `Forderungen289.katalog290a` und `Forderungen289.umfang290a`, die Rundung über `Forderungen289.Cent290c`, die Voraussetzungen der Zusammenrechnung über `Zusammenrechnung292.voraussetzung292`.
+Welcher Freibetrag von einmaligen Leistungen bei Beendigung des Arbeitsverhältnisses, von einmaligen Leistungen an Stelle wiederkehrender und vom Entlassungsgeld bleibt (§ 291d), was das Gericht von nicht wiederkehrenden Vergütungen zu belassen hat (§ 291e) und was von sonstigen Vergütungen und vom Abgabenguthaben aus der Arbeitnehmerveranlagung verbleibt (§ 291f). Freibeträge rechnet das Modul über `Existenzminimum.freibetrag`, `Existenzminimum.grundbetrag`, `Existenzminimum.hoechstgrundlage` und `Existenzminimum.steigerungssatz`, die Einordnung nach § 290a über `Forderungen289.katalog290a` und `Forderungen289.umfang290a`, die Rundung über `Forderungen289.Cent290c`, die Voraussetzungen der Zusammenrechnung über `Zusammenrechnung292.voraussetzung292`, die Sperre der Auszahlung über `Grundlagen.Fristende.Fristfunktion.zeitablauf` mit `Edikt167.Zaehlung175`.
 
 Fassung: RIS, geltende Fassung vom 21. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 291d (`NOR40234153`), § 291e (`NOR40234154`), § 291f (`NOR40233812`).
 
-Zitierte Normen außerhalb der Fassung: EO § 290a (`NOR40234147`, in `Forderungen289`, über `katalog290a` und `umfang290a`), § 290b (`NOR40041590`, über das Merkmal Sonderzahlungen), § 291 Abs 2 (`NOR40041591`, in `Existenzminimum`, über `berechnungsgrundlage`), § 291a (`NOR40233792`, in `Existenzminimum` und `Freibetrag291a`), § 292 (`NOR40187912`, in `Zusammenrechnung292`, über `voraussetzung292`); ZPO § 273 (`NOR40030242`, nur im Zitat des § 291e Abs 1 Satz 3); StVG § 54 Abs 5 (`NOR40243571`), § 150 Abs 3 (`NOR40124611`) und § 156 Abs 3 (`NOR40269745`), nur im Zitat des § 291d Abs 4 (Tatsache); das BMSVG nur im Zitat (Tatsache).
+Zitierte Normen außerhalb der Fassung: EO § 290a (`NOR40234147`, in `Forderungen289`, über `katalog290a` und `umfang290a`), § 290b (`NOR40041590`, über das Merkmal Sonderzahlungen), § 291 Abs 2 (`NOR40041591`, in `Existenzminimum`, über `berechnungsgrundlage`), § 291a (`NOR40233792`, in `Existenzminimum` und `Freibetrag291a`), § 292 (`NOR40187912`, in `Zusammenrechnung292`, über `voraussetzung292`); § 175 (`NOR40234073`, in `Edikt167`, nur über `Edikt167.Zaehlung175`); ZPO § 273 (`NOR40030242`, nur im Zitat des § 291e Abs 1 Satz 3); StVG § 54 Abs 5 (`NOR40243571`), § 150 Abs 3 (`NOR40124611`) und § 156 Abs 3 (`NOR40269745`), nur im Zitat des § 291d Abs 4 (Tatsache); das BMSVG nur im Zitat (Tatsache).
 
 Frühere Fassungen (Geltung nach RIS): §§ 291d und 291f gelten in der geltenden Fassung seit 1. 7. 2021. Am 19. 4. 2017 gab es § 291f nicht (Abfrage ohne Treffer), § 291e galt (`NOR12021225`).
 
@@ -44,8 +45,6 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-## Rechtsprechung
-
 Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 291d (1 Treffer), § 291e (0 Treffer), § 291f (0 Treffer). Nicht abgefragt: VwGH und VfGH. Rechtssätze im Wortlaut:
 * § 291d, OGH **RS0129304** (`ECLI:AT:OGH0002:2014:RS0129304`, 9ObA14/14w; 2014-01-29): »Jubiläumsgelder, die aufgrund eines Arbeitsverhältnisses zu erbringen sind, gehören zu den beschränkt pfändbaren Forderungen gemäß § 290a Abs 1 Z 1 und Abs 2 EO. Sie sind keine einmaligen Leistungen mit Ersatzcharakter iSd § 291d EO.« Einordnung: Quelle: Jubiläumsgeld ist keine einmalige Leistung mit Ersatzcharakter (Wertung in `Ersatz291d.andere`); es ist nach § 290a Abs 1 Z 1 und Abs 2 erfasst, daher auch nicht nach Abs 3 (`sonstige291d`).
 
@@ -55,9 +54,9 @@ Keine: Der einzige Rechtssatz (OGH RS0129304) ist Quelle.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **‚pro Jahr um ein Drittel‘ (§ 291d Abs 1 Satz 3):** auf Cent oder wie die Höchstberechnungsgrundlage auf 20 Euro gerundet: Lesart `Drittel291d` (`freibetrag291d_beispiele`).
+* **‚ab dem vierten Jahr pro Jahr um ein Drittel‘ (§ 291d Abs 1 Satz 3):** drei Fragen lässt der Text offen, alle als Lesart gerechnet: ob nur volle oder auch angefangene Jahre der Beitragszeit zählen (`Jahre291d`), ob ‚um ein Drittel‘ die monatliche Höchstberechnungsgrundlage meint (linear) oder den schon erhöhten Betrag (aufgezinst, `Steigerung291d`), und ob auf Cent oder wie die Höchstberechnungsgrundlage auf 20 Euro gerundet wird (`Drittel291d`). Den Rahmen über die ersten beiden gibt `hoechstRahmen291d`; bei vollen vier Jahren fallen sie zusammen, nach 37 oder 49 Monaten und ab dem sechsten Jahr nicht (`freibetrag291d_beispiele`). Satz 2 (Monate) und Satz 3 (Jahre) gelten nebeneinander nicht: eine BMSVG-Abfertigung wird nur nach Satz 3 gerechnet (Annahme).
 * **‚jenes Vielfache des unpfändbaren Freibetrags‘ (§ 291d Abs 1 Satz 4, Abs 2):** Freibetrag der auf die Monate verteilten Leistung mal die Monate, oder Freibetrag der ganzen Leistung mal die Monate: Lesart `Vielfaches291d` (`vielfaches291d_beispiele`, `vielfaches291d_hoechstens`).
-* **‚erst nach vier Wochen‘ (§ 291d Abs 1 Satz 5, § 291f Abs 1 Satz 2):** Ab wann die vier Wochen laufen, sagt der Text nicht: der Beginn ist Eingabe; gezählt wird bis zum 28. Tag nach dem Beginn (Annahme, `auszahlung291d`).
+* **‚erst nach vier Wochen‘ (§ 291d Abs 1 Satz 5, § 291f Abs 1 Satz 2):** Ab wann die vier Wochen laufen, sagt der Text nicht: der Beginn ist Eingabe. Ob am 28. Tag nach dem Beginn schon ausgezahlt werden darf (28 Tage Abstand) oder erst am 29. (vier volle Wochen), ist Lesart (`Edikt167.Zaehlung175`, `sperreEnde291d`); am 28. Tag gibt `auszahlung291d` ‚offen‘. Ein freier Tag verschiebt das Ende nicht, weil die Sperre durch bloßen Zeitablauf wirkt (`Grundlagen.Fristende.Fristfunktion.zeitablauf`; `vielfaches291d_beispiele` mit Randtag am Sonntag und am 8. Dezember).
 * **Bruchteile eines Cent bei 30 und 10 Prozent (§ 291f Abs 1):** ab- oder aufgerundet: Lesart `Forderungen289.Cent290c` (`verbleib291f_grenzen`).
 
 ## Befunde
@@ -65,6 +64,7 @@ Keine: Der einzige Rechtssatz (OGH RS0129304) ist Quelle.
 Das Modul `Einmalig291d` bildet §§ 291d bis 291f EO in Definitionen und Sätzen ab; alle Sätze sind vollständig bewiesen.
 
 * **§ 291d Abs 1 mit `Existenzminimum` (`freibetrag291d_bruecke`):** Für alle Eingaben ist der Freibetrag für eine Leistung für einen Monat der von `Existenzminimum.freibetrag` mit dem erhöhten allgemeinen Grundbetrag.
+* **§ 291d Abs 1 Satz 2 und 3 (`hoechstRahmen291d_monate`):** Für alle Eingaben hängt die Höchstberechnungsgrundlage einer Leistung für Monate von keiner Lesart des Satzes 3 ab.
 * **§ 291d Abs 1 Satz 2 (`freibetrag291d_monoton`):** Für alle Eingaben geben mehr Monate nie einen kleineren Freibetrag, und der Freibetrag übersteigt nie die Berechnungsgrundlage.
 * **§ 291d Abs 1 Satz 4 und Abs 2 (`vielfaches291d_hoechstens`):** Für alle Eingaben übersteigt das Vielfache in keiner Lesart die Leistung.
 * **§ 291e (`belassen291e_grenzen`):** Für alle Eingaben übersteigt der belassene Betrag nie den Bedarf und nie den Freibetrag, der bei Einkünften in Höhe der Vergütung verbliebe; bei Gefahr ist der Antrag abzuweisen.
@@ -74,15 +74,17 @@ Das Modul `Einmalig291d` bildet §§ 291d bis 291f EO in Definitionen und Sätze
 
 **Annahmen:**
 
-* Kodierung: Pflicht oder Rechtsfolge = `besteht`; ‚erst‘ = notwendige Bedingung; ‚auf Antrag‘ = notwendige Bedingung (wie in `Zusammenrechnung292`); ‚ist abzuweisen‘ = `ausgeschlossen`; Schweigen = ‚nicht geregelt‘.
-* Beträge in Cent, Richtsatz monatlich als Eingabe. Die Berechnungsgrundlage der einmaligen Leistungen ist Eingabe. Eine Leistung für null Monate zählt wie für einen Monat. Beim Vielfachen nach § 291d Abs 1 Satz 4 gilt der erhöhte allgemeine Grundbetrag aus Satz 1 (Merkmal Sonderzahlungen auf nein setzen); bei Abs 2 und 4 ist das Merkmal Eingabe.
-* Art der Leistung, Monate, Jahre, Antrag, Beginn der vier Wochen und erhaltene Grundbeträge sind Tatsachen; Ersatzcharakter, wesentliche Inanspruchnahme, Arbeitsanteil und Gefahr sind Wertungen; der Bedarf nach § 291e ist Eingabe (Würdigung nach Satz 1 und 2).
+* Kodierung: Pflicht oder Rechtsfolge = ‚besteht‘; ‚erst‘ = notwendige Bedingung; ‚auf Antrag‘ = notwendige Bedingung (wie in `Zusammenrechnung292`); ‚ist abzuweisen‘ = ‚ausgeschlossen‘; Schweigen = ‚nicht geregelt‘.
+* Beträge in Cent, Richtsatz monatlich als Eingabe. Die Rundung der Grundbeträge (Unterhaltsgrundbetrag je Person, 30. Teil auf Cent) ist wie in `Existenzminimum` (Abschnitt ‚Annahmen (Rundung …)‘) fest gewählt; `Freibetrag291a` führt sie als Lesarten und zeigt, dass sie bis 4 Euro (Monat) auseinanderliegen können (`Freibetrag291a.grundbetrag291a_rundung`); an Cent-Grenzen (`freibetrag291d`, `vielfaches291d`, `belassen291e`, `erhoehung291f`) kann das Ergebnis davon abhängen. Die Berechnungsgrundlage der einmaligen Leistungen ist Eingabe. Eine Leistung für null Monate zählt wie für einen Monat. Beim Vielfachen nach § 291d Abs 1 Satz 4 gilt der erhöhte allgemeine Grundbetrag aus Satz 1 (Merkmal Sonderzahlungen auf nein setzen); bei Abs 2 und 4 ist das Merkmal Eingabe.
+* Art der Leistung, Monate, Beitragsmonate nach dem BMSVG, Antrag, Beginn der vier Wochen und erhaltene Grundbeträge sind Tatsachen; Ersatzcharakter, wesentliche Inanspruchnahme, Arbeitsanteil und Gefahr sind Wertungen; der Bedarf nach § 291e ist Eingabe (Würdigung nach Satz 1 und 2).
 
 ## Mutationstest
 
 Werkzeug `tools/mutiere.py` mit `-j 1`, Verzeichnis `~/scratch/mut/eo/Einmalig291d`. Erster Lauf: 84 Mutanten, 82 gültig, 78 getötet, 4 überlebt, 2 ungültig (Fehler in einer Definition). Zwei Überlebende waren echt: ein Cent Abzug in `vielfaches291d` (Lesart `ganz`, sichtbar erst unter der Höchstberechnungsgrundlage) und die Grenze in `erhoehung291f` (es fehlt ein Cent); seither prüfen `vielfaches291d_beispiele` eine Leistung von 2 000 Euro und `verbleib291f_beispiele` den fehlenden Cent. Zweiter Lauf: 84 Mutanten, 83 gültig, 81 getötet, 2 überlebt, 1 ungültig. Die zwei Überlebenden sind gleichwertig: vertauschte Argumente von `Wertung.und` in `belassen291e` (symmetrisch) und Aufrunden mit 98 statt 99 in `verbleib291f` (der Steigerungssatz ist ein Vielfaches von 10, der Rest nach Division durch 100 nie 1).
 
 Den Satz `anwendbar291f_ergaenzt` bricht kein Mutant des Werkzeugs. Handmutant (Kopie unter `~/scratch/eo/tmp-A16/`): `anwendbar291f` ohne die Verneinung von § 290a Abs 1 Z 2; bricht `anwendbar291f_ergaenzt` und `verbleib291f_beispiele`. Sonst ohne brechenden Mutanten ist nur der private Hilfssatz `kern291d`.
+
+Review-Fix (Lesarten `Jahre291d` und `Steigerung291d` in `hoechst291d`, Rahmen `hoechstRahmen291d`, `freibetrag291d`; Sperre nach Zählweise `sperreEnde291d` und `auszahlung291d`), Werkzeug mit `-j 1` nur auf diese Definitionen, Verzeichnis `~/scratch/mut/eo/fix16/Einmalig291d`. Erster Lauf: 71 Mutanten, 66 gültig, 55 getötet, 11 überlebt, 5 ungültig. Vier Überlebende waren echt: Monate durch 11 statt 12 bei ganzen Jahren (47 Monate), und in `hoechstRahmen291d` die kleinste Lesart ersetzt oder die Minima vertauscht (61 Monate, ganze und angefangene Jahre verschieden); seither prüft sie `freibetrag291d_beispiele`. Zweiter Lauf: 71 Mutanten, 66 gültig, 59 getötet, 7 überlebt, 5 ungültig. Die sieben Überlebenden sind gleichwertig: In `hoechstRahmen291d` ist die Lesart ganze Jahre, linear stets die kleinste und angefangene Jahre, aufgezinst stets die größte (mehr Jahre geben nie weniger, aufgezinst nie weniger als linear; das ist nicht als Satz bewiesen, nur so begründet); Mutanten, die die beiden mittleren Werte ersetzen oder ein Minimum mit dem Maximum vertauschen, ändern den Rahmen darum nicht (sechs). In `sperreEnde291d` die Wertung des Kalenders: bei bloßem Zeitablauf liest `Grundlagen.Fristende.Fristfunktion.zeitablauf` den Kalender nicht (eins).
 
 ## Nicht modelliert
 
@@ -91,11 +93,12 @@ Den Satz `anwendbar291f_ergaenzt` bricht kein Mutant des Werkzeugs. Handmutant (
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 291d, 291e, 291f EO, OGH RS0129304 | `freibetrag291d_bruecke`, `freibetrag291d_monoton`, `vielfaches291d_hoechstens`, `belassen291e_grenzen`, `anwendbar291f_ergaenzt`, `verbleib291f_grenzen`
+-- Modultabelle: §§ 291d, 291e, 291f EO, OGH RS0129304 | `freibetrag291d_bruecke`, `hoechstRahmen291d_monate`, `freibetrag291d_monoton`, `vielfaches291d_hoechstens`, `belassen291e_grenzen`, `anwendbar291f_ergaenzt`, `verbleib291f_grenzen`
 
 namespace AustrianLawLean.EO.Einmalig291d
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (Ende Fristfunktion argKalender)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn notwendigeBedingung)
 open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
@@ -126,8 +129,8 @@ def erfasst291d : Beendigung291d → Bool
 inductive Grundlage291d where
   /-- Die Anzahl der Monate, für die die Leistung zusteht (Satz 2; null zählt wie ein Monat, Annahme). -/
   | monate (m : Nat)
-  /-- Eine Abfertigung nach dem BMSVG mit der Zahl der Jahre (Satz 3). -/
-  | bmsvg (jahre : Nat)
+  /-- Eine Abfertigung nach dem BMSVG mit der Beitragszeit in Monaten (Satz 3; Tatsache). Wie daraus Jahre werden, ist Lesart (`Jahre291d`). -/
+  | bmsvg (beitragsmonate : Nat)
   deriving DecidableEq, Repr
 
 /-- Wie die Erhöhung um ein Drittel je Jahr (§ 291d Abs 1 Satz 3) gerundet wird (Lesart, keine Voreinstellung). -/
@@ -138,26 +141,57 @@ inductive Drittel291d where
   | schritt
   deriving DecidableEq, Repr
 
-/-- **§ 291d Abs 1 Satz 2 und 3:** Die Höchstberechnungsgrundlage (Cent) für die einmaligen Leistungen: die monatliche nach § 291a Abs 3 (`Existenzminimum.hoechstgrundlage`), vervielfacht mit der Anzahl der Monate; bei einer Abfertigung nach dem BMSVG ab dem vierten Jahr je Jahr um ein Drittel erhöht, gerundet je Lesart `Drittel291d`.
+/-- Wie ‚ab dem vierten Jahr pro Jahr‘ (§ 291d Abs 1 Satz 3) die Jahre der Beitragszeit zählt (Wortlautfrage, keine Voreinstellung). -/
+inductive Jahre291d where
+  /-- Nur volle Jahre zählen (Beitragsmonate durch 12, abgerundet): das vierte Jahr erst nach 48 Monaten. -/
+  | ganze
+  /-- Jedes angefangene Jahr zählt: das vierte Jahr ab dem 37. Monat. -/
+  | angefangene
+  deriving DecidableEq, Repr
+
+/-- Worauf sich ‚um ein Drittel‘ (§ 291d Abs 1 Satz 3) bezieht (Wortlautfrage, keine Voreinstellung). -/
+inductive Steigerung291d where
+  /-- Je Jahr um ein Drittel der monatlichen Höchstberechnungsgrundlage (linear). -/
+  | linear
+  /-- Je Jahr um ein Drittel des schon erhöhten Betrags (aufgezinst). -/
+  | aufgezinst
+  deriving DecidableEq, Repr
+
+/-- **§ 291d Abs 1 Satz 2 und 3 (je Lesart):** Die Höchstberechnungsgrundlage (Cent) für die einmaligen Leistungen: die monatliche nach § 291a Abs 3 (`Existenzminimum.hoechstgrundlage`), vervielfacht mit der Anzahl der Monate; bei einer Abfertigung nach dem BMSVG ab dem vierten Jahr je Jahr um ein Drittel erhöht. Wie die Jahre zählen (`Jahre291d`), ob linear oder aufgezinst (`Steigerung291d`) und wie gerundet wird (`Drittel291d`), sind Lesarten; den Rahmen über die ersten beiden gibt `hoechstRahmen291d`.
     * @key p291d/abs1/satz2
     * @key p291d/abs1/satz3 -/
-def hoechst291d (ld : Drittel291d) (r : Nat) (a : Grundlage291d) : Nat :=
+def hoechst291d (lj : Jahre291d) (ls : Steigerung291d) (ld : Drittel291d) (r : Nat) (a : Grundlage291d) : Nat :=
   let h := hoechstgrundlage Zeitraum.monat.schritt r
   match a with
   | .monate m => max m 1 * h
-  | .bmsvg j =>
-    let x := h + h * (j - 3) / 3
+  | .bmsvg bm =>
+    let j := match lj with
+      | .ganze => bm / 12
+      | .angefangene => (bm + 11) / 12
+    let x := match ls with
+      | .linear => h + h * (j - 3) / 3
+      | .aufgezinst => h * 4 ^ (j - 3) / 3 ^ (j - 3)
     match ld with
     | .cent => x
     | .schritt => abrunden Zeitraum.monat.schritt x
 
-/-- **§ 291d Abs 1 Satz 1 bis 3:** Der unpfändbare Freibetrag (Cent) von allen einmaligen Leistungen zusammen (Berechnungsgrundlage in Cent): wie § 291a (`Existenzminimum.grundbetrag`, `Existenzminimum.steigerungssatz`) mit dem erhöhten allgemeinen Grundbetrag (wie ohne Sonderzahlungen) und der Höchstberechnungsgrundlage nach `hoechst291d`.
+/-- **§ 291d Abs 1 Satz 2 und 3 (Rahmen):** Kleinste und größte Höchstberechnungsgrundlage (Cent) über die Lesarten `Jahre291d` und `Steigerung291d`, bei gewählter Rundung (`Drittel291d`). Sind beide gleich, steht der Betrag fest; sonst lässt der Text ihn innerhalb des Rahmens offen.
+    * @key p291d/abs1/satz3 -/
+def hoechstRahmen291d (ld : Drittel291d) (r : Nat) (a : Grundlage291d) : Nat × Nat :=
+  let w1 := hoechst291d .ganze .linear ld r a
+  let w2 := hoechst291d .ganze .aufgezinst ld r a
+  let w3 := hoechst291d .angefangene .linear ld r a
+  let w4 := hoechst291d .angefangene .aufgezinst ld r a
+  (min (min w1 w2) (min w3 w4), max (max w1 w2) (max w3 w4))
+
+/-- **§ 291d Abs 1 Satz 1 bis 3:** Der unpfändbare Freibetrag (Cent) von allen einmaligen Leistungen zusammen (Berechnungsgrundlage in Cent): wie § 291a (`Existenzminimum.grundbetrag`, `Existenzminimum.steigerungssatz`) mit dem erhöhten allgemeinen Grundbetrag (wie ohne Sonderzahlungen) und der Höchstberechnungsgrundlage nach `hoechst291d` je Lesart. Rundung der Grundbeträge fest wie in `Existenzminimum` (Annahmen im Kopf).
     * @key p291d/abs1/satz1
     * @key p291d/abs1/satz2
     * @key p291d/abs1/satz3 -/
-def freibetrag291d (ld : Drittel291d) (r n : Nat) (a : Grundlage291d) (bg : Nat) : Nat :=
+def freibetrag291d (lj : Jahre291d) (ls : Steigerung291d) (ld : Drittel291d) (r n : Nat) (a : Grundlage291d) (bg : Nat) :
+    Nat :=
   let g := grundbetrag r false n
-  let e := min bg (hoechst291d ld r a)
+  let e := min bg (hoechst291d lj ls ld r a)
   if e ≤ g then e else g + (e - g) * steigerungssatz n / 100
 
 /-- Wie ‚jenes Vielfache des unpfändbaren Freibetrags, das der Anzahl der Monate entspricht‘ (§ 291d Abs 1 Satz 4, Abs 2) zu lesen ist (Wortlautfrage, keine Voreinstellung). -/
@@ -168,7 +202,7 @@ inductive Vielfaches291d where
   | ganz
   deriving DecidableEq, Repr
 
-/-- **§ 291d Abs 1 Satz 4 und Abs 2 Schlussteil (Betrag):** Das Vielfache (Cent) des monatlichen Freibetrags (`Existenzminimum.freibetrag`, Monat, mit dem Merkmal Sonderzahlungen) für die Leistung (Cent) und die Monate (mindestens einer), je Lesart `Vielfaches291d`; nie mehr als die Leistung.
+/-- **§ 291d Abs 1 Satz 4 und Abs 2 Schlussteil (Betrag):** Das Vielfache (Cent) des monatlichen Freibetrags (`Existenzminimum.freibetrag`, Monat, mit dem Merkmal Sonderzahlungen) für die Leistung (Cent) und die Monate (mindestens einer), je Lesart `Vielfaches291d`; nie mehr als die Leistung. Rundung der Grundbeträge fest wie in `Existenzminimum` (Annahmen im Kopf).
     * @key p291d/abs1/satz4
     * @key p291d/abs2/s1 -/
 def vielfaches291d (lv : Vielfaches291d) (r : Nat) (s : Bool) (n leistung m : Nat) : Nat :=
@@ -182,11 +216,22 @@ def vielfaches291d (lv : Vielfaches291d) (r : Nat) (s : Bool) (n leistung m : Na
 def vielfachesPflicht291d (antragVerpflichteter : Bool) (bs : List Bezug292) : Ausgang :=
   if antragVerpflichteter then folgeWenn (Wertung.nicht (voraussetzung292 bs)) else .ausgeschlossen
 
-/-- **§ 291d Abs 1 Satz 5 und § 291f Abs 1 Satz 2:** Darf der pfändbare Betrag an einem Tag an den betreibenden Gläubiger ausgezahlt werden? ‚erst nach vier Wochen‘ ab dem Beginn (Kalendertag, Tatsache): bis zum 28. Tag danach `ausgeschlossen` (notwendige Bedingung), dann ‚nicht geregelt‘.
+/-- **§ 291d Abs 1 Satz 5 und § 291f Abs 1 Satz 2 (eine Zählweise):** Der letzte Tag, an dem nach dem Beginn der vier Wochen (Kalendertag, Tatsache) noch nicht ausgezahlt werden darf. ‚erst nach vier Wochen‘: nach der Zählweise `Edikt167.Zaehlung175.abstand` genügen 28 Tage Abstand (gesperrt bis zum 27. Tag nach dem Beginn), nach `Edikt167.Zaehlung175.volleTage` müssen vier volle Wochen nach dem Tag des Beginns vergangen sein (gesperrt bis zum 28. Tag). Die Sperre wirkt durch bloßen Zeitablauf (`Grundlagen.Fristende.Fristfunktion.zeitablauf`): bis zum Ende ist keine Handlung vorzunehmen, daher verschiebt ein Samstag, Sonntag oder Feiertag das Ende nicht (Art 5 EuFrÜb gilt bei bloßem Zeitablauf nicht, siehe `Grundlagen.Fristende`).
+    * @key p291d/abs1/satz5
+    * @key p291f/abs1/satz2 -/
+def sperreEnde291d (z : Edikt167.Zaehlung175) (beginn : KalenderTag) : Ende :=
+  let tage := match z with
+    | .abstand => 27
+    | .volleTage => 28
+  Fristfunktion.zeitablauf.ende (argKalender .offen) (beginn.val.toTag + tage)
+
+/-- **§ 291d Abs 1 Satz 5 und § 291f Abs 1 Satz 2 (beide Zählweisen):** Darf der pfändbare Betrag an einem Tag an den betreibenden Gläubiger ausgezahlt werden? ‚erst‘ ist notwendige Bedingung: solange der Tag nach beiden Zählweisen gesperrt ist (`sperreEnde291d`), ausgeschlossen; danach ‚nicht geregelt‘; am Randtag, an dem nur eine Zählweise sperrt, `offen`.
     * @key p291d/abs1/satz5
     * @key p291f/abs1/satz2 -/
 def auszahlung291d (beginn tag : KalenderTag) : Ausgang :=
-  notwendigeBedingung (Wertung.ofBool (beginn.val.toTag + 28 < tag.val.toTag))
+  let a := (sperreEnde291d .abstand beginn).rechtzeitig tag.val.toTag
+  let b := (sperreEnde291d .volleTage beginn).rechtzeitig tag.val.toTag
+  notwendigeBedingung (Wertung.nicht (if a = b then a else .offen))
 
 /-! ## Einmalige Leistungen an Stelle wiederkehrender (§ 291d Abs 2 bis 4) -/
 
@@ -247,7 +292,7 @@ def anwendbar291e : Verguetung291e → Wertung
   | .arbeit w | .sache w => w
   | .andere => .nein
 
-/-- **§ 291e Abs 1 Satz 1 bis 4:** Pflicht und Betrag (Cent). Pflicht: auf Antrag des Verpflichteten (ohne ihn `ausgeschlossen`), wenn § 291e anzuwenden ist; besteht die Gefahr einer schweren Schädigung des Gläubigers, ist der Antrag abzuweisen (`ausgeschlossen`, Satz 4; offen bleibt offen). Betrag: der Bedarf für einen angemessenen Zeitraum (Cent; Würdigung nach Satz 1 und 2 ist Eingabe), höchstens was als Freibetrag verbliebe, wenn die Vergütung Einkünfte nach § 290a im Zeitraum wären (Satz 3, `Existenzminimum.freibetrag`).
+/-- **§ 291e Abs 1 Satz 1 bis 4:** Pflicht und Betrag (Cent). Pflicht: auf Antrag des Verpflichteten (ohne ihn `ausgeschlossen`), wenn § 291e anzuwenden ist; besteht die Gefahr einer schweren Schädigung des Gläubigers, ist der Antrag abzuweisen (`ausgeschlossen`, Satz 4; offen bleibt offen). Betrag: der Bedarf für einen angemessenen Zeitraum (Cent; Würdigung nach Satz 1 und 2 ist Eingabe), höchstens was als Freibetrag verbliebe, wenn die Vergütung Einkünfte nach § 290a im Zeitraum wären (Satz 3, `Existenzminimum.freibetrag`; Rundung fest wie dort).
     * @key p291e/abs1/satz1
     * @key p291e/abs1/satz2
     * @key p291e/abs1/satz3
@@ -309,16 +354,17 @@ private theorem kern291d (g k e1 e2 : Nat) (hk : k ≤ 100) (h : e1 ≤ e2) :
   have h3 : (e2 - g) * 100 / 100 = e2 - g := Nat.mul_div_cancel _ (by decide)
   constructor <;> split <;> (try split) <;> omega
 
-/-- **§ 291d Abs 1 mit `Existenzminimum` (für alle Eingaben):** Für eine Leistung für einen Monat (oder ohne Monate) ist der Freibetrag der von `Existenzminimum.freibetrag` mit dem erhöhten allgemeinen Grundbetrag (monatlich, ohne Sonderzahlungen), in beiden Lesarten. -/
-theorem freibetrag291d_bruecke (ld : Drittel291d) (r n bg : Nat) :
-    freibetrag291d ld r n (.monate 1) bg = freibetrag .monat r false n bg ∧
-    freibetrag291d ld r n (.monate 0) bg = freibetrag .monat r false n bg := by
+/-- **§ 291d Abs 1 mit `Existenzminimum` (für alle Eingaben):** Für eine Leistung für einen Monat (oder ohne Monate) ist der Freibetrag der von `Existenzminimum.freibetrag` mit dem erhöhten allgemeinen Grundbetrag (monatlich, ohne Sonderzahlungen), in allen Lesarten. -/
+theorem freibetrag291d_bruecke (lj : Jahre291d) (ls : Steigerung291d) (ld : Drittel291d) (r n bg : Nat) :
+    freibetrag291d lj ls ld r n (.monate 1) bg = freibetrag .monat r false n bg ∧
+    freibetrag291d lj ls ld r n (.monate 0) bg = freibetrag .monat r false n bg := by
   constructor <;> simp [freibetrag291d, hoechst291d, freibetrag, Existenzminimum.freibetragAus, Zeitraum.basis] <;> rfl
 
 /-- **§ 291d Abs 1 Satz 2 (für alle Eingaben):** Mehr Monate geben nie einen kleineren Freibetrag; der Freibetrag übersteigt nie die Berechnungsgrundlage. -/
-theorem freibetrag291d_monoton (ld : Drittel291d) (r n bg m m' : Nat) (h : m ≤ m') :
-    freibetrag291d ld r n (.monate m) bg ≤ freibetrag291d ld r n (.monate m') bg ∧
-    freibetrag291d ld r n (.monate m) bg ≤ bg := by
+theorem freibetrag291d_monoton (lj : Jahre291d) (ls : Steigerung291d) (ld : Drittel291d) (r n bg m m' : Nat)
+    (h : m ≤ m') :
+    freibetrag291d lj ls ld r n (.monate m) bg ≤ freibetrag291d lj ls ld r n (.monate m') bg ∧
+    freibetrag291d lj ls ld r n (.monate m) bg ≤ bg := by
   have hk : steigerungssatz n ≤ 100 := by
     unfold steigerungssatz Existenzminimum.personen; omega
   have hm : max m 1 * hoechstgrundlage Zeitraum.monat.schritt r ≤ max m' 1 * hoechstgrundlage Zeitraum.monat.schritt r :=
@@ -329,17 +375,35 @@ theorem freibetrag291d_monoton (ld : Drittel291d) (r n bg m m' : Nat) (h : m ≤
   exact ⟨(kern291d _ _ _ _ hk he).1, Nat.le_trans (kern291d (grundbetrag r false n) _ _ _ hk (Nat.le_refl _)).2
     (Nat.min_le_left _ _)⟩
 
-/-- **§ 291d Abs 1 Satz 1 bis 3 (Beispiele, Richtsatz 2026, ohne Unterhaltspflichten):** Abfertigung von 9 000 Euro für drei Monate: Freibetrag 3 768,20 Euro statt 2 634,20 Euro für einen Monat (erhöhter allgemeiner Grundbetrag 1 526 Euro). Kündigungsentschädigung ausgenommen. BMSVG bei einem Richtsatz von 1 300 Euro (Höchstberechnungsgrundlage 5 200 Euro): bis zum dritten Jahr unverändert, im vierten Jahr 6 933,33 Euro auf Cent, 6 920 Euro auf 20 Euro gerundet; im sechsten Jahr das Doppelte. -/
+/-- **§ 291d Abs 1 Satz 2 und 3 (für alle Eingaben):** Bei einer Leistung für Monate (Satz 2) hängt die Höchstberechnungsgrundlage von keiner Lesart des Satzes 3 ab: der Rahmen ist bestimmt, die monatliche Höchstberechnungsgrundlage mal die Monate (mindestens einer). -/
+theorem hoechstRahmen291d_monate (ld : Drittel291d) (r m : Nat) :
+    hoechstRahmen291d ld r (.monate m) =
+      (max m 1 * hoechstgrundlage Zeitraum.monat.schritt r, max m 1 * hoechstgrundlage Zeitraum.monat.schritt r) := by
+  simp [hoechstRahmen291d, hoechst291d]
+
+/-- **§ 291d Abs 1 Satz 1 bis 3 (Beispiele, Richtsatz 2026, ohne Unterhaltspflichten):** Abfertigung von 9 000 Euro für drei Monate: Freibetrag 3 768,20 Euro statt 2 634,20 Euro für einen Monat (erhöhter allgemeiner Grundbetrag 1 526 Euro). Kündigungsentschädigung ausgenommen. BMSVG bei einem Richtsatz von 1 300 Euro (Höchstberechnungsgrundlage 5 200 Euro): nach 36 Beitragsmonaten in jeder Lesart unverändert. Nach 37 Monaten zählt das vierte Jahr nur, wenn angefangene Jahre zählen: Rahmen 5 200 bis 6 933,33 Euro (auf Cent). Nach 48 Monaten in allen Lesarten 6 933,33 Euro auf Cent, 6 920 Euro auf 20 Euro gerundet: das Ergebnis 6 933,33 Euro gilt also nur für die Lesart auf Cent, ist aber bei vollen vier Jahren von der Zählweise der Jahre und von linear oder aufgezinst unabhängig. Nach 49 Monaten zählen ganze Jahre vier, angefangene fünf: Rahmen 6 933,33 bis 9 244,44 Euro. Nach 47 Monaten zählen ganze Jahre erst drei. Nach 61 Monaten (ganze fünf, angefangene sechs Jahre) reicht der Rahmen von 8 666,66 Euro (ganze Jahre, linear) bis 12 325,92 Euro (angefangene Jahre, aufgezinst). Nach 72 Monaten (sechstes Jahr) linear das Doppelte (10 400 Euro), aufgezinst 12 325,92 Euro. -/
 theorem freibetrag291d_beispiele :
-    freibetrag291d .schritt Existenzminimum.richtsatz2026 0 (.monate 3) 900000 = 376820 ∧
-    freibetrag291d .schritt Existenzminimum.richtsatz2026 0 (.monate 1) 900000 = 263420 ∧
+    freibetrag291d .ganze .linear .schritt Existenzminimum.richtsatz2026 0 (.monate 3) 900000 = 376820 ∧
+    freibetrag291d .ganze .linear .schritt Existenzminimum.richtsatz2026 0 (.monate 1) 900000 = 263420 ∧
     erfasst291d .abfertigung = true ∧ erfasst291d .kuendigungsentschaedigung = false ∧
     erfasst291d .andere = true ∧
-    hoechst291d .cent 130000 (.bmsvg 3) = 520000 ∧
-    hoechst291d .cent 130000 (.bmsvg 4) = 693333 ∧
-    hoechst291d .schritt 130000 (.bmsvg 4) = 692000 ∧
-    hoechst291d .schritt 130000 (.bmsvg 6) = 1040000 ∧
-    hoechst291d .cent 130000 (.monate 2) = 1040000 := by
+    hoechstRahmen291d .cent 130000 (.bmsvg 36) = (520000, 520000) ∧
+    hoechst291d .ganze .linear .cent 130000 (.bmsvg 37) = 520000 ∧
+    hoechst291d .angefangene .linear .cent 130000 (.bmsvg 37) = 693333 ∧
+    hoechstRahmen291d .cent 130000 (.bmsvg 37) = (520000, 693333) ∧
+    hoechstRahmen291d .cent 130000 (.bmsvg 48) = (693333, 693333) ∧
+    hoechst291d .ganze .linear .schritt 130000 (.bmsvg 48) = 692000 ∧
+    hoechst291d .ganze .linear .cent 130000 (.bmsvg 49) = 693333 ∧
+    hoechst291d .angefangene .linear .cent 130000 (.bmsvg 49) = 866666 ∧
+    hoechstRahmen291d .cent 130000 (.bmsvg 49) = (693333, 924444) ∧
+    hoechst291d .ganze .linear .cent 130000 (.bmsvg 47) = 520000 ∧
+    hoechstRahmen291d .cent 130000 (.bmsvg 61) = (866666, 1232592) ∧
+    hoechst291d .ganze .linear .cent 130000 (.bmsvg 72) = 1040000 ∧
+    hoechst291d .ganze .aufgezinst .cent 130000 (.bmsvg 72) = 1232592 ∧
+    hoechstRahmen291d .schritt 130000 (.bmsvg 72) = (1040000, 1232000) ∧
+    freibetrag291d .ganze .linear .cent 130000 0 (.bmsvg 72) 2000000 <
+      freibetrag291d .ganze .aufgezinst .cent 130000 0 (.bmsvg 72) 2000000 ∧
+    hoechst291d .ganze .linear .cent 130000 (.monate 2) = 1040000 := by
   decide
 
 /-- **§ 291d Abs 1 Satz 4 und Abs 2 (für alle Eingaben):** Das Vielfache übersteigt in keiner Lesart die Leistung. -/
@@ -359,7 +423,7 @@ theorem vielfaches291d_hoechstens (lv : Vielfaches291d) (r : Nat) (s : Bool) (n 
     have h4 := Nat.mul_le_mul_left k (Nat.le_trans h1 h2)
     omega
 
-/-- **§ 291d Abs 1 Satz 4 und 5, Abs 2 (Beispiele, Richtsatz 2026, ohne Unterhaltspflichten, mit Sonderzahlungen):** Leistung 9 000 Euro für drei Monate: je Monat 3 000 Euro, Freibetrag dreimal 1 815,60 Euro = 5 446,80 Euro; oder dreimal der Freibetrag der ganzen Leistung (2 481,60 Euro) = 7 444,80 Euro; eine Leistung von 2 000 Euro für einen Monat: 1 515,60 Euro. Pflicht auf Antrag ohne mögliche Zusammenrechnung; mit möglicher Zusammenrechnung nichts; ohne Antrag ausgeschlossen. Auszahlung erst nach vier Wochen: Beginn 1. März 2026, am 29. März ausgeschlossen, am 30. März nicht mehr. Abs 2: Abfindung einer Hinterbliebenenpension für 0 Monate: mindestens ein Monat. -/
+/-- **§ 291d Abs 1 Satz 4 und 5, Abs 2 (Beispiele, Richtsatz 2026, ohne Unterhaltspflichten, mit Sonderzahlungen):** Leistung 9 000 Euro für drei Monate: je Monat 3 000 Euro, Freibetrag dreimal 1 815,60 Euro = 5 446,80 Euro; oder dreimal der Freibetrag der ganzen Leistung (2 481,60 Euro) = 7 444,80 Euro; eine Leistung von 2 000 Euro für einen Monat: 1 515,60 Euro. Pflicht auf Antrag ohne mögliche Zusammenrechnung; mit möglicher Zusammenrechnung nichts; ohne Antrag ausgeschlossen. Auszahlung erst nach vier Wochen: Beginn 1. März 2026, am 28. März (und vor dem Beginn) ausgeschlossen; am 29. März, einem Sonntag, sperrt nur die Zählweise der vollen Wochen: offen; am 30. März nicht mehr gesperrt. Das Ende der Sperre wird nicht verschoben: Beginn 10. November 2026, Randtag 8. Dezember (Feiertag) offen, am 9. Dezember frei; Beginn 29. November 2026, volle Wochen enden am Sonntag, 27. Dezember, und bleiben dort. Abs 2: Abfindung einer Hinterbliebenenpension für 0 Monate: mindestens ein Monat. -/
 theorem vielfaches291d_beispiele :
     vielfaches291d .jeMonat Existenzminimum.richtsatz2026 true 0 900000 3 = 544680 ∧
     vielfaches291d .ganz Existenzminimum.richtsatz2026 true 0 900000 3 = 744480 ∧
@@ -368,8 +432,14 @@ theorem vielfaches291d_beispiele :
     vielfachesPflicht291d true [⟨1, .geld, .ja, false, 900000⟩, ⟨2, .geld, .ja, false, 90000⟩] = .nichtGeregelt ∧
     vielfachesPflicht291d true [⟨1, .geld, .ja, false, 900000⟩, ⟨2, .geld, .ja, true, 90000⟩] = .offen ∧
     vielfachesPflicht291d false [⟨1, .geld, .ja, false, 900000⟩] = .ausgeschlossen ∧
-    auszahlung291d (kt 2026 3 1) (kt 2026 3 29) = .ausgeschlossen ∧
+    auszahlung291d (kt 2026 3 1) (kt 2026 3 28) = .ausgeschlossen ∧
+    auszahlung291d (kt 2026 3 1) (kt 2026 2 20) = .ausgeschlossen ∧
+    auszahlung291d (kt 2026 3 1) (kt 2026 3 29) = .offen ∧
     auszahlung291d (kt 2026 3 1) (kt 2026 3 30) = .nichtGeregelt ∧
+    auszahlung291d (kt 2026 11 10) (kt 2026 12 8) = .offen ∧
+    auszahlung291d (kt 2026 11 10) (kt 2026 12 9) = .nichtGeregelt ∧
+    sperreEnde291d .volleTage (kt 2026 11 29) = .am (kt 2026 12 27).val.toTag ∧
+    sperreEnde291d .abstand (kt 2026 11 29) = .am (kt 2026 12 26).val.toTag ∧
     ersatzleistung291d .jeMonat .z1 Existenzminimum.richtsatz2026 true 0 200000 0 = (.besteht, 151560) ∧
     ersatzleistung291d .jeMonat (.andere .nein) Existenzminimum.richtsatz2026 true 0 200000 0 =
       (.nichtGeregelt, 151560) := by

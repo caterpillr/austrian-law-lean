@@ -70,8 +70,6 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-## Rechtsprechung
-
 Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 292 (20 Treffer), § 292a (3 Treffer), § 292b (13 Treffer), § 292c (0 Treffer), § 292d (0 Treffer), § 292e (7 Treffer). Nicht abgefragt: VwGH und VfGH. Rechtssätze im Wortlaut:
 * § 292, OGH **RS0004201** (`ECLI:AT:OGH0002:1954:RS0004201`, 3Ob125/54; 8Ob260/64; 3Ob44/65; 3Ob120/67; 1Ob81/67; 3Ob84/70; 3Ob148/78; 3Ob91/80; 3Ob111/81; 3Ob58/82; 3Ob17/84; 3Ob23/84; 4Ob502/85; 7Ob679/85; 3Ob36/88; 3Ob6/88; 8Ob515/89; 10Ob1587/95; 3Ob2362/96s; 4Ob366/97w; 3Ob235/02h; 3Ob318/02i; 3Ob22/06s; 3Ob136/13s; 3Ob196/18x; 2018-10-24): »Dem Drittschuldner steht Rekurslegitimation gegen die Exekutionsbewilligung zu, wenn ihn diese gesetzwidrig belastet, oder ihm ungerechtfertigte Aufträge erteilt werden oder die Bewilligung dem Gesetz nicht entspricht.« Einordnung: Rekurslegitimation des Drittschuldners (allgemeines Verfahrensrecht); nicht modelliert.
 * § 292, OGH **RS0125791** (`ECLI:AT:OGH0002:2010:RS0125791`, 3Ob199/09z; 10ObS48/17g; 2017-07-18): »Eine Zusammenrechnung mehrerer beschränkt pfändbarer Geldforderungen gegen verschiedene Drittschuldner ist auch dann anzuordnen, wenn die Bezüge insgesamt den pfändungsfreien Betrag derzeit nicht übersteigen, sich aber annähernd in diesem Bereich bewegen.« Einordnung: Quelle: Die Zusammenrechnung setzt keinen Betrag voraus; `voraussetzungNach292` kennt keine Schwelle (`zusammenrechnung292_beispiele`).
@@ -113,7 +111,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 292 (20 T
 
 **Rechtsprechung:** OGH RS0118249, 3Ob3/03t; 3Ob79/15m, 2015-08-19: »Auf in Ausland bestehende Pfändungsbeschränkungen ist allerdings Bedacht zu nehmen; so darf eine nach fremdem Recht unpfändbare Forderung in eine Zusammenrechnung nicht einbezogen werden.«
 
-**Modell:** `einbezogenNach292` bezieht eine beschränkt pfändbare Geldforderung nach dem Wortlaut ein, nach der Rechtsprechung nur, wenn sie nicht nach fremdem Recht unpfändbar ist; `zusammenrechnung292` gibt dann offen (`zusammenrechnung292_beispiele`); die Rechtsprechung bezieht nie mehr ein als der Wortlaut (`einbezogen292_enger`).
+**Modell:** `einbezogenNach292` bezieht eine beschränkt pfändbare Geldforderung nach dem Wortlaut ein, nach der Rechtsprechung nur, wenn sie nicht nach fremdem Recht unpfändbar ist; `anordnung292` und `zusammenrechnungAbs1_292` geben dann offen (`zusammenrechnung292_beispiele`); die Rechtsprechung bezieht nie mehr ein als der Wortlaut (`einbezogen292_enger`).
 
 ### Besonders umfangreiche Unterhaltspflichten für bis zu fünf Personen
 **Art:** Einschränkung
@@ -137,13 +135,14 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 292 (20 T
 
 * **‚nach freier Überzeugung im Sinn des § 273 ZPO‘ (§ 292 Abs 5 Schlussteil):** nur die Art der Festsetzung oder auch die Voraussetzungen des § 273 Abs 1 ZPO: Lesart `Lesart292` (`sachwert292_beispiele`). Derselbe Ausdruck steht in § 292g Abs 1 Satz 1 (Teil B).
 * **‚der hiefür gewährten unpfändbaren Grund- und Steigerungsbetrag‘ (§ 292b Z 2):** gerechnet als Unterhaltsgrundbetrag einer Person und 10 Prozent des Mehrbetrags (`beitrag292b`); liegt die Berechnungsgrundlage nicht über dem Grundbetrag, nur der Teil über den übrigen Grundbeträgen (Annahme). Bei mehr als fünf Personen ist offen, welcher Person nichts gewährt wird: Rahmen (`nichtBeruecksichtigt292b_rahmen`).
-* **Bezüge bei einem und bei verschiedenen Drittschuldnern zugleich (§ 292 Abs 1 und 2):** gilt Abs 2 für alle (Annahme, `fall292`).
+* **Bezüge bei einem und bei verschiedenen Drittschuldnern zugleich (§ 292 Abs 1 und 2):** Abs 1 gilt je Drittschuldner für dessen Bezüge, ohne Antrag (`zusammenrechnungAbs1_292`); Abs 2 betrifft nur die Zusammenrechnung über Drittschuldner hinweg und verlangt einen Antrag (`anordnung292`). Hat der Verpflichtete zwei Forderungen gegen einen Drittschuldner und eine gegen einen anderen, rechnet der erste seine beiden Forderungen auch ohne Antrag zusammen (`zusammenrechnung292_beispiele`, `zusammenrechnungAbs1_292_amtswegig`).
 
 ## Befunde
 
 Das Modul `Zusammenrechnung292` bildet §§ 292 bis 292e EO in Definitionen und Sätzen ab; alle Sätze sind vollständig bewiesen.
 
-* **§ 292 Abs 2 (`zusammenrechnung292_ohne_antrag`):** Für alle Bezüge gegen verschiedene Drittschuldner ist die Zusammenrechnung ohne Antrag ausgeschlossen (OGH RS0128694).
+* **§ 292 Abs 1 (`zusammenrechnungAbs1_292_amtswegig`):** Für alle Bezüge und Drittschuldner ist die Zusammenrechnung durch den Drittschuldner nie ausgeschlossen, auch ohne Antrag und neben Bezügen gegen andere Drittschuldner; zwei sicher einbezogene Geldforderungen gegen ihn sind stets zusammenzurechnen.
+* **§ 292 Abs 2 (`anordnung292_ohne_antrag`):** Für alle Bezüge ist die Anordnung der Zusammenrechnung über Drittschuldner hinweg ohne Antrag ausgeschlossen (OGH RS0128694).
 * **§ 292 Abs 1 und 2, Sichten (`einbezogen292_enger`):** Für alle Bezüge bezieht die Rechtsprechung nie mehr ein als der Wortlaut.
 * **§ 292 Abs 3 mit § 291a (`nebenFreibetrag292_wie_gesamt`):** Für alle Eingaben ergeben der Freibetrag der Forderung mit den Grundbeträgen und der Steigerungsbetrag der anderen Forderung (OGH RS0117508) zusammen den Freibetrag der zusammengerechneten Berechnungsgrundlage, bis auf höchstens einen Cent zu Lasten des Verpflichteten.
 * **§ 292 Abs 4 (`sachleistung292_grenzen`, `sachleistung292_ohne_sachwert`):** Für alle Eingaben bleibt von den Geldforderungen höchstens alles und mindestens das Kleinere aus Geld und Mindestbetrag nach § 290c; ohne Sachleistung ist es der Freibetrag von `Existenzminimum.freibetrag`, sobald dieser den Mindestbetrag erreicht.
@@ -155,15 +154,17 @@ Das Modul `Zusammenrechnung292` bildet §§ 292 bis 292e EO in Definitionen und 
 
 **Annahmen:**
 
-* Kodierung: Pflicht oder Rechtsfolge = `besteht`; ‚auf Antrag‘ = notwendige Bedingung (ohne Antrag `ausgeschlossen`), weil § 292 Abs 5 ‚auf Antrag‘ und ‚von Amts wegen‘ gegenüberstellt und OGH RS0128694 ‚nur auf Antrag‘ sagt; ‚ist abzuweisen‘, ‚darf nicht‘ = `ausgeschlossen`; Schweigen = ‚nicht geregelt‘. Pflicht und Höhe getrennt (`Ergebnis292`).
-* Beträge in Cent; Richtsatz, Zeitraum, Sonderzahlungen und Unterhaltsberechtigte wie in `Existenzminimum`. Wesentliche Grundlage der Lebenshaltung, Unterschreiten, Dringlichkeit, Gefahr, Angemessenheit, Gründe nach § 292a, Vollständigkeit der Kenntnis, Üblichkeit und Unverhältnismäßigkeit sind Wertungen; Antrag, Antragsteller, Drittschuldner, Art, Werte, Leistungen Dritter, Betriebsübergang und Bewilligung sind Tatsachen.
+* Kodierung: Pflicht oder Rechtsfolge = ‚besteht‘; ‚auf Antrag‘ = notwendige Bedingung (ohne Antrag ‚ausgeschlossen‘), weil § 292 Abs 5 ‚auf Antrag‘ und ‚von Amts wegen‘ gegenüberstellt und OGH RS0128694 ‚nur auf Antrag‘ sagt; ‚ist abzuweisen‘, ‚darf nicht‘ = ‚ausgeschlossen‘; Schweigen = ‚nicht geregelt‘. Pflicht und Höhe getrennt (`Ergebnis292`).
+* Beträge in Cent; Richtsatz, Zeitraum, Sonderzahlungen und Unterhaltsberechtigte wie in `Existenzminimum`. Die Rundung der Grundbeträge (Unterhaltsgrundbetrag je Person, 30. Teil auf Cent) ist wie in `Existenzminimum` (Abschnitt ‚Annahmen (Rundung …)‘) fest gewählt; `Freibetrag291a` führt sie als Lesarten und zeigt, dass sie bis 4 Euro (Monat) auseinanderliegen können (`Freibetrag291a.grundbetrag291a_rundung`). An Cent-Grenzen (etwa in `sachleistung292`, `nebenFreibetrag292`, `beitrag292b`, `herabsetzungPflicht292b`) kann das Ergebnis von dieser Wahl abhängen. Wesentliche Grundlage der Lebenshaltung, Unterschreiten, Dringlichkeit, Gefahr, Angemessenheit, Gründe nach § 292a, Vollständigkeit der Kenntnis, Üblichkeit und Unverhältnismäßigkeit sind Wertungen; Antrag, Antragsteller, Drittschuldner, Art, Werte, Leistungen Dritter, Betriebsübergang und Bewilligung sind Tatsachen.
 * Unmögliche Eingaben ergeben `none`: mehr führende als Unterhaltsberechtigte (`grundbetraegeHoehe292`, `sachleistung292`, `herabsetzung292b`, `erfasst292d`), keine Unterhaltsberechtigten bei § 292b Z 2.
 
 ## Mutationstest
 
-Werkzeug `tools/mutiere.py` mit `-j 1`, Verzeichnis `~/scratch/mut/eo/Zusammenrechnung292`. Erster Lauf: 239 Mutanten, 207 gültig, 171 getötet, 36 überlebt, 32 ungültig (Fehler in einer Definition). 19 Überlebende waren echt: die Sachleistung in `einbezogenNach292` und in `voraussetzungNach292` (eine Sachleistung allein), `voraussetzung292` (ohne eigenes Beispiel), die Grenzen in `aufteilungPflicht292` (Forderung genau in Höhe der Grundbeträge; offene Zusammenrechnung), in `grundNach292a` (fünf Berechtigte), in `herabsetzungPflicht292b` (alle Berechtigten führen), in `hoeheNach292b` (genau der notwendige Unterhalt) und in `nichtBeruecksichtigt292b` (Lücke von einem Cent und null bei sechs Berechtigten), verneinte Sonderzahlungen in `sachleistung292` (Unterhaltsexekution) und `herabsetzung292b` sowie dort vertauschte Berechnungsgrundlage und Unterhalt, und ein offener Grund in `keinGrund292a`. Seither prüfen die Beispielsätze diese Fälle. Zweiter Lauf: 239 Mutanten, 207 gültig, 190 getötet, 17 überlebt, 32 ungültig. Die 17 Überlebenden sind gleichwertig: vertauschte Argumente von `beide5b` in `zusammenrechnung292`, von `Wertung.und` in `grundNach292a` und `entgelt292e` und umgestellte `Wertung.oder` in `grundNach292a` (alle symmetrisch); geänderte Beispieldaten (Beträge von Lohn, Pension, fremder Rente und Wohnung um einen Cent, Drittschuldner der fremden Rente, Beschränkung und fremdes Recht bei der Sachleistung, die stets einbezogen ist) und der Antragsteller in `antragZ292` und `antragE292` (`aufAntrag292` prüft die Antragsberechtigung nicht, § 292g Abs 3, Teil B).
+Werkzeug `tools/mutiere.py` mit `-j 1`, Verzeichnis `~/scratch/mut/eo/Zusammenrechnung292`. Erster Lauf: 239 Mutanten, 207 gültig, 171 getötet, 36 überlebt, 32 ungültig (Fehler in einer Definition). 19 Überlebende waren echt: die Sachleistung in `einbezogenNach292` und in `voraussetzungNach292` (eine Sachleistung allein), `voraussetzung292` (ohne eigenes Beispiel), die Grenzen in `aufteilungPflicht292` (Forderung genau in Höhe der Grundbeträge; offene Zusammenrechnung), in `grundNach292a` (fünf Berechtigte), in `herabsetzungPflicht292b` (alle Berechtigten führen), in `hoeheNach292b` (genau der notwendige Unterhalt) und in `nichtBeruecksichtigt292b` (Lücke von einem Cent und null bei sechs Berechtigten), verneinte Sonderzahlungen in `sachleistung292` (Unterhaltsexekution) und `herabsetzung292b` sowie dort vertauschte Berechnungsgrundlage und Unterhalt, und ein offener Grund in `keinGrund292a`. Seither prüfen die Beispielsätze diese Fälle. Zweiter Lauf: 239 Mutanten, 207 gültig, 190 getötet, 17 überlebt, 32 ungültig. Die 17 Überlebenden sind gleichwertig: vertauschte Argumente von `beide5b` in der damaligen Gesamtfunktion für § 292 Abs 1 und 2, von `Wertung.und` in `grundNach292a` und `entgelt292e` und umgestellte `Wertung.oder` in `grundNach292a` (alle symmetrisch); geänderte Beispieldaten (Beträge von Lohn, Pension, fremder Rente und Wohnung um einen Cent, Drittschuldner der fremden Rente, Beschränkung und fremdes Recht bei der Sachleistung, die stets einbezogen ist) und der Antragsteller in `antragZ292` und `antragE292`. Diese beiden sind nicht gleichwertig im eigentlichen Sinn, sondern zeigen, dass `aufAntrag292` den Antragsteller nicht liest und die Antragsberechtigung nicht prüft (Review, Befund 2); die Berechtigung nach § 292g Abs 3 prüft das Modul Drittschuldner292f, das die Pflicht nach `aufAntrag292` mit ihr verbindet.
 
-`zusammenrechnung292` hat keinen Killer unter den Mutanten des Werkzeugs. Handmutant (Kopie unter `~/scratch/eo/tmp-A16/`): nur die Sicht des Wortlauts; bricht `zusammenrechnung292_beispiele`, `grundbetraege292_beispiele` und `aufteilung292_beispiele`. Ohne brechenden Mutanten ist nur der private Hilfssatz `beitrag_le292`.
+Ohne brechenden Mutanten ist nur der private Hilfssatz `beitrag_le292`.
+
+Review-Fix (§ 292 Abs 1 und 2 getrennt: `zusammenrechnungAbs1Nach292`, `zusammenrechnungAbs1_292`, `voraussetzungAbs2Nach292`, `anordnungNach292`, `anordnung292`; Abs 3, 3a und 5 darauf umgestellt: `grundbetraege292`, `aufteilungPflicht292`, `sachwertZ1_292`, `sachwertZ2_292`), Werkzeug mit `-j 1` nur auf diese Definitionen, `aufAntrag292` und die Beispieldaten, Verzeichnis `~/scratch/mut/eo/fix16/Zusammenrechnung292`. Erster Lauf: 83 Mutanten, 63 gültig, 46 getötet, 17 überlebt, 20 ungültig. Zwei Überlebende waren echt: in `sachwertZ1_292` ‚oder‘ statt ‚und‘ und Geld statt Sachleistung (ein Drittschuldner ohne Sachleistung, ohne Antrag); seither prüft sie `sachwert292_beispiele`. Zweiter Lauf: 83 Mutanten, 63 gültig, 48 getötet, 15 überlebt, 20 ungültig. Die 15 Überlebenden sind gleichwertig: vertauschte Argumente von `beide5b` in `zusammenrechnungAbs1_292` und `anordnung292` (symmetrisch), Beträge der Beispielbezüge um einen Cent und Beschränkung und fremdes Recht bei der Sachleistung (stets einbezogen), sowie der Antragsteller in `antragZ292` (siehe oben, Befund 2). `zusammenrechnungAbs1_292` und `anordnung292` haben darum keinen Killer des Werkzeugs, `zusammenrechnungAbs1Nach292` keinen gültigen Mutanten. Handmutanten (Kopien unter `~/scratch/eo/tmp-A16fix/`): `zusammenrechnungAbs1Nach292` mit allen Bezügen statt denen des Drittschuldners bricht `zusammenrechnung292_beispiele`, `zusammenrechnungAbs1_292_amtswegig` und `sachwert292_beispiele`; mit notwendiger Bedingung statt Folge dieselben; `zusammenrechnungAbs1_292` nur in der Sicht des Wortlauts bricht `zusammenrechnung292_beispiele` und `zusammenrechnungAbs1_292_amtswegig`; `anordnung292` nur in der Sicht des Wortlauts bricht `zusammenrechnung292_beispiele`, `grundbetraege292_beispiele` und `aufteilung292_beispiele`.
 
 ## Nicht modelliert
 
@@ -177,7 +178,7 @@ Werkzeug `tools/mutiere.py` mit `-j 1`, Verzeichnis `~/scratch/mut/eo/Zusammenre
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 292, 292a, 292b, 292c, 292d, 292e EO, OGH RS0118249, RS0102757, RS0008667, RS0128694, RS0117508 | `zusammenrechnung292_ohne_antrag`, `nebenFreibetrag292_wie_gesamt`, `sachleistung292_grenzen`, `erhoehung292a_grenzen`, `herabsetzung292b_gedeckt`, `aenderung292c_freibetrag`, `erfasst292d_wie_eigener`
+-- Modultabelle: §§ 292, 292a, 292b, 292c, 292d, 292e EO, OGH RS0118249, RS0102757, RS0008667, RS0128694, RS0117508 | `zusammenrechnungAbs1_292_amtswegig`, `anordnung292_ohne_antrag`, `nebenFreibetrag292_wie_gesamt`, `sachleistung292_grenzen`, `erhoehung292a_grenzen`, `herabsetzung292b_gedeckt`, `aenderung292c_freibetrag`, `erfasst292d_wie_eigener`
 
 namespace AustrianLawLean.EO.Zusammenrechnung292
 
@@ -237,7 +238,7 @@ structure Ergebnis292 where
   hoehe : Ausgang
   deriving DecidableEq, Repr
 
-/-- ‚hat auf Antrag‘ (§ 292 Abs 2, Abs 5 Z 1, §§ 292a bis 292c): Liegt ein Antrag auf den Gegenstand vor, besteht die Pflicht, wenn die Voraussetzung vorliegt (`folgeWenn`); ohne Antrag ist die Entscheidung `ausgeschlossen`. Begründung: § 292 Abs 5 stellt ‚auf Antrag‘ (Z 1) und ‚von Amts wegen‘ (Z 2) einander gegenüber; OGH RS0128694 (‚nur auf Antrag‘).
+/-- ‚hat auf Antrag‘ (§ 292 Abs 2, Abs 5 Z 1, §§ 292a bis 292c): Liegt ein Antrag auf den Gegenstand vor, besteht die Pflicht, wenn die Voraussetzung vorliegt (`folgeWenn`); ohne Antrag ist die Entscheidung `ausgeschlossen`. Begründung: § 292 Abs 5 stellt ‚auf Antrag‘ (Z 1) und ‚von Amts wegen‘ (Z 2) einander gegenüber; OGH RS0128694 (‚nur auf Antrag‘). Geprüft wird nur, ob ein Antrag auf den Gegenstand vorliegt, nicht wer ihn gestellt hat: Den Antragsteller liest diese Funktion nicht, sie prüft die Antragsberechtigung also nicht. Ob der Antragsteller nach § 292g Abs 3 berechtigt ist, wird im Modul Drittschuldner292f (Teil B) geprüft; dort verbindet eine Brücke die Pflicht nach dieser Funktion mit der Berechtigung.
     * Keine eigene Stelle; Baustein für die Stellen mit ‚auf Antrag‘. -/
 def aufAntrag292 (g : Gegenstand292) (antraege : List Antrag292) (voraussetzung : Wertung) : Ausgang :=
   if antraege.any (fun a => decide (a.gegenstand = g)) then folgeWenn voraussetzung else .ausgeschlossen
@@ -279,7 +280,7 @@ def voraussetzungNach292 (s : Sicht5b) (bs : List Bezug292) : Wertung :=
   let erfuellt (k : Nat) : Bool := 2 ≤ k || (1 ≤ k && 1 ≤ sach)
   if erfuellt sicher then .ja else if erfuellt moeglich then .offen else .nein
 
-/-- **§ 292 Abs 1 und 2 (Voraussetzung, beide Sichten):** gleich, dann dieser Wert; sonst `offen`. Gebraucht für § 291d Abs 1 Satz 4 (‚wenn die Voraussetzungen für eine Zusammenrechnung nicht vorliegen‘).
+/-- **§ 292 Abs 1 und 2 (Voraussetzung, beide Sichten):** gleich, dann dieser Wert; sonst `offen`. Gebraucht für § 291d Abs 1 Satz 4 (‚wenn die Voraussetzungen für eine Zusammenrechnung nicht vorliegen‘): erfasst die Voraussetzung nach Abs 1 wie nach Abs 2, gleich ob die Bezüge gegen einen oder verschiedene Drittschuldner bestehen.
     * @key p292/abs1
     * @key p292/abs2 -/
 def voraussetzung292 (bs : List Bezug292) : Wertung :=
@@ -287,33 +288,35 @@ def voraussetzung292 (bs : List Bezug292) : Wertung :=
   let b := voraussetzungNach292 .rechtsprechung bs
   if a = b then a else .offen
 
-/-- Ob die Bezüge gegen einen Drittschuldner (§ 292 Abs 1) oder gegen verschiedene (§ 292 Abs 2) bestehen. -/
-inductive Fall292 where
-  | einDrittschuldner
-  | verschiedene
-  deriving DecidableEq, Repr
+/-- **§ 292 Abs 1 (je Sicht, je Drittschuldner):** Hat der Drittschuldner (Nummer) die Bezüge des Verpflichteten gegen ihn zusammenzurechnen? Ja, wenn die Voraussetzung (`voraussetzungNach292`) schon mit den Bezügen gegen ihn allein erfüllt ist (`folgeWenn`). Abs 1 verpflichtet den Drittschuldner ohne Antrag; das gilt auch, wenn der Verpflichtete daneben Bezüge gegen andere Drittschuldner hat (die Zusammenrechnung über Drittschuldner hinweg regelt Abs 2, `anordnungNach292`). Ohne die Voraussetzung sagt Abs 1 nichts.
+    * @key p292/abs1 -/
+def zusammenrechnungAbs1Nach292 (s : Sicht5b) (d : Nat) (bs : List Bezug292) : Ausgang :=
+  folgeWenn (voraussetzungNach292 s (bs.filter (fun b => b.drittschuldner = d)))
 
-/-- **§ 292 Abs 1 und 2 (Fall):** Haben alle Bezüge denselben Drittschuldner, gilt Abs 1, sonst Abs 2 (bei gemischten Bezügen gilt die Anordnung nach Abs 2 für alle, Annahme).
-    * @key p292/abs1
-    * @key p292/abs2 -/
-def fall292 (bs : List Bezug292) : Fall292 :=
-  match bs with
-  | [] => .einDrittschuldner
-  | b :: rest => if rest.all (fun c => c.drittschuldner = b.drittschuldner) then .einDrittschuldner else .verschiedene
+/-- **§ 292 Abs 1 (beide Sichten, je Drittschuldner):** gleich, dann dieser Ausgang; sonst `offen`. Nie ausgeschlossen, gleich welche Anträge vorliegen (`zusammenrechnungAbs1_292_amtswegig`).
+    * @key p292/abs1 -/
+def zusammenrechnungAbs1_292 (d : Nat) (bs : List Bezug292) : Ausgang :=
+  beide5b (zusammenrechnungAbs1Nach292 .wortlaut d bs) (zusammenrechnungAbs1Nach292 .rechtsprechung d bs)
 
-/-- **§ 292 Abs 1 und 2 (Pflicht, je Sicht):** Ist zusammenzurechnen? Bei einem Drittschuldner hat er es zu tun (Abs 1, `folgeWenn` der Voraussetzung); bei verschiedenen hat das Gericht die Zusammenrechnung auf Antrag anzuordnen (Abs 2, `aufAntrag292`). Ohne die Voraussetzung sagt § 292 nichts.
-    * @key p292/abs1
+/-- **§ 292 Abs 2 (Voraussetzung, je Sicht):** Hat der Verpflichtete gegen verschiedene Drittschuldner Bezüge, mit denen die Voraussetzung (`voraussetzungNach292`) erfüllt ist? Die einbezogenen Bezüge müssen die Voraussetzung erfüllen und gegen mindestens zwei verschiedene Drittschuldner bestehen. `ja`, wenn das mit den sicher einbezogenen Bezügen gilt; `offen`, wenn erst mit den möglicherweise einbezogenen; sonst `nein` (etwa wenn alle einbezogenen Bezüge gegen einen Drittschuldner bestehen: dann gilt nur Abs 1).
     * @key p292/abs2 -/
-def zusammenrechnungNach292 (s : Sicht5b) (bs : List Bezug292) (antraege : List Antrag292) : Ausgang :=
-  match fall292 bs with
-  | .einDrittschuldner => folgeWenn (voraussetzungNach292 s bs)
-  | .verschiedene => aufAntrag292 .zusammenrechnung antraege (voraussetzungNach292 s bs)
+def voraussetzungAbs2Nach292 (s : Sicht5b) (bs : List Bezug292) : Wertung :=
+  let sicher := bs.filter (fun b => einbezogenNach292 s b = .ja)
+  let moeglich := bs.filter (fun b => einbezogenNach292 s b ≠ .nein)
+  let verschieden (xs : List Bezug292) : Bool := xs.any (fun b => xs.any (fun c => b.drittschuldner ≠ c.drittschuldner))
+  if voraussetzungNach292 s sicher = .ja && verschieden sicher then .ja
+  else if voraussetzungNach292 s moeglich ≠ .nein && verschieden moeglich then .offen
+  else .nein
 
-/-- **§ 292 Abs 1 und 2 (beide Sichten):** gleich, dann dieser Ausgang; sonst `offen`.
-    * @key p292/abs1
+/-- **§ 292 Abs 2 (Pflicht, je Sicht):** Hat das Gericht die Zusammenrechnung über Drittschuldner hinweg anzuordnen? Auf Antrag (`aufAntrag292`), wenn die Voraussetzung des Abs 2 vorliegt (`voraussetzungAbs2Nach292`); ohne Antrag ausgeschlossen. Die Pflicht jedes Drittschuldners nach Abs 1 berührt das nicht (`zusammenrechnungAbs1Nach292`).
     * @key p292/abs2 -/
-def zusammenrechnung292 (bs : List Bezug292) (antraege : List Antrag292) : Ausgang :=
-  beide5b (zusammenrechnungNach292 .wortlaut bs antraege) (zusammenrechnungNach292 .rechtsprechung bs antraege)
+def anordnungNach292 (s : Sicht5b) (bs : List Bezug292) (antraege : List Antrag292) : Ausgang :=
+  aufAntrag292 .zusammenrechnung antraege (voraussetzungAbs2Nach292 s bs)
+
+/-- **§ 292 Abs 2 (beide Sichten):** gleich, dann dieser Ausgang; sonst `offen`.
+    * @key p292/abs2 -/
+def anordnung292 (bs : List Bezug292) (antraege : List Antrag292) : Ausgang :=
+  beide5b (anordnungNach292 .wortlaut bs antraege) (anordnungNach292 .rechtsprechung bs antraege)
 
 /-! ## Grundbeträge bei verschiedenen Drittschuldnern (§ 292 Abs 3 und 3a) -/
 
@@ -323,16 +326,16 @@ structure Grundbetraege292 where
   fuerForderung : Ausgang
   deriving DecidableEq, Repr
 
-/-- **§ 292 Abs 3:** Bei einer Zusammenrechnung gegen verschiedene Drittschuldner hat das Gericht den Drittschuldner zu bezeichnen, der die Grundbeträge zu gewähren hat; ‚in erster Linie‘ für die Forderung, die die wesentliche Grundlage der Lebenshaltung bildet (Wertung, `folgeWenn`: sonst nicht ausgeschlossen). Ist die Zusammenrechnung offen, ist beides offen (bei einer Forderung, die nicht die wesentliche Grundlage ist, sagt Satz 1 nichts); bei einem Drittschuldner oder ohne Zusammenrechnung sagt Abs 3 nichts.
+/-- **§ 292 Abs 3:** Bei einer Zusammenrechnung gegen verschiedene Drittschuldner hat das Gericht den Drittschuldner zu bezeichnen, der die Grundbeträge zu gewähren hat; ‚in erster Linie‘ für die Forderung, die die wesentliche Grundlage der Lebenshaltung bildet (Wertung, `folgeWenn`: sonst nicht ausgeschlossen). Ist die Anordnung nach Abs 2 (`anordnung292`) offen, ist beides offen (bei einer Forderung, die nicht die wesentliche Grundlage ist, sagt Satz 1 nichts); ohne Anordnung nach Abs 2 (etwa nur Bezüge gegen einen Drittschuldner) sagt Abs 3 nichts.
     * @key p292/abs3/satz1
     * @key p292/abs3/satz2 -/
 def grundbetraege292 (bs : List Bezug292) (antraege : List Antrag292) (wesentlich : Wertung) : Grundbetraege292 :=
-  match fall292 bs, zusammenrechnung292 bs antraege with
-  | .verschiedene, .besteht => ⟨.besteht, folgeWenn wesentlich⟩
-  | .verschiedene, .offen => ⟨.offen, if wesentlich = .nein then .nichtGeregelt else .offen⟩
-  | _, _ => ⟨.nichtGeregelt, .nichtGeregelt⟩
+  match anordnung292 bs antraege with
+  | .besteht => ⟨.besteht, folgeWenn wesentlich⟩
+  | .offen => ⟨.offen, if wesentlich = .nein then .nichtGeregelt else .offen⟩
+  | _ => ⟨.nichtGeregelt, .nichtGeregelt⟩
 
-/-- **§ 292 Abs 3 mit § 291a Abs 3 (OGH RS0117508):** Der Freibetrag (Cent), den ein Drittschuldner, der nicht die Grundbeträge zu gewähren hat, von seiner Forderung zu belassen hat: der Steigerungsbetrag nach § 291a Abs 3 für den Teil der gesamten Berechnungsgrundlage, der auf seine Forderung entfällt, bis zur Höchstberechnungsgrundlage. Die Berechnungsgrundlagen der Forderung mit den Grundbeträgen und der anderen Forderung sind Eingaben (Cent).
+/-- **§ 292 Abs 3 mit § 291a Abs 3 (OGH RS0117508):** Der Freibetrag (Cent), den ein Drittschuldner, der nicht die Grundbeträge zu gewähren hat, von seiner Forderung zu belassen hat: der Steigerungsbetrag nach § 291a Abs 3 für den Teil der gesamten Berechnungsgrundlage, der auf seine Forderung entfällt, bis zur Höchstberechnungsgrundlage. Die Berechnungsgrundlagen der Forderung mit den Grundbeträgen und der anderen Forderung sind Eingaben (Cent). Rundung fest wie in `Existenzminimum` (Annahmen im Kopf).
     * @key p292/abs3/satz1 -/
 def nebenFreibetrag292 (z : Zeitraum) (r n hauptBg nebenBg : Nat) : Nat :=
   let h := hoechstgrundlage z.schritt (z.basis r)
@@ -345,7 +348,7 @@ def grundbetraegeHoehe292 (e : Exekution290a) (z : Zeitraum) (r : Nat) (s : Bool
   | .gewoehnlich => some (grundbetrag (z.basis r) s n)
   | .unterhalt k => if k ≤ n then some (grundbetrag (z.basis r) s (n - k) * 75 / 100) else none
 
-/-- **§ 292 Abs 3a Satz 1 (Pflicht):** Hat das Gericht die Grundbeträge aufzuteilen und die Teile festzulegen? Ja, wenn gegen verschiedene Drittschuldner zusammenzurechnen ist und keine der Geldforderungen (Beträge der Bezüge der Art Geld) die Grundbeträge übersteigt; ist die Zusammenrechnung offen, offen; sonst sagt Satz 1 nichts. `none` wie `grundbetraegeHoehe292`.
+/-- **§ 292 Abs 3a Satz 1 (Pflicht):** Hat das Gericht die Grundbeträge aufzuteilen und die Teile festzulegen? Ja, wenn das Gericht die Zusammenrechnung gegen verschiedene Drittschuldner anzuordnen hat (`anordnung292`) und keine der Geldforderungen (Beträge der Bezüge der Art Geld) die Grundbeträge übersteigt; ist die Zusammenrechnung offen, offen; sonst sagt Satz 1 nichts. `none` wie `grundbetraegeHoehe292`.
     * @key p292/abs3a/satz1 -/
 def aufteilungPflicht292 (bs : List Bezug292) (antraege : List Antrag292) (e : Exekution290a) (z : Zeitraum) (r : Nat)
     (s : Bool) (n : Nat) : Option Ausgang :=
@@ -353,10 +356,10 @@ def aufteilungPflicht292 (bs : List Bezug292) (antraege : List Antrag292) (e : E
   | none => none
   | some g =>
     let keine := (bs.filter (fun b => b.art = .geld)).all (fun b => b.betrag ≤ g)
-    some (match fall292 bs, zusammenrechnung292 bs antraege with
-      | .verschiedene, .besteht => if keine then .besteht else .nichtGeregelt
-      | .verschiedene, .offen => if keine then .offen else .nichtGeregelt
-      | _, _ => .nichtGeregelt)
+    some (match anordnung292 bs antraege with
+      | .besteht => if keine then .besteht else .nichtGeregelt
+      | .offen => if keine then .offen else .nichtGeregelt
+      | _ => .nichtGeregelt)
 
 /-- **§ 292 Abs 3a Satz 1 (Zulässigkeit):** Ist eine Aufteilung (Teile in Cent je Drittschuldner) zulässig? Nur wenn die Teile zusammen die Grundbeträge ergeben (notwendige Bedingung: ‚aufzuteilen‘); welche Teile das Gericht wählt, sagt das Gesetz nicht. `none` wie `grundbetraegeHoehe292`.
     * @key p292/abs3a/satz1 -/
@@ -383,7 +386,7 @@ def zugleich292 (antraege : List Antrag292) (beiEinvernahme : Bool) (wegenSteuer
 
 /-! ## Sachleistungen (§ 292 Abs 4 und 5) -/
 
-/-- **§ 292 Abs 4:** Der unpfändbare Betrag (Cent), der dem Verpflichteten von den Geldforderungen bleibt, wenn sie mit Sachleistungen zusammengerechnet werden. Der Freibetrag der Gesamtforderung (Berechnungsgrundlage aus Geld und Wert der Sachleistungen abzüglich der Abzüge, über `Existenzminimum.freibetrag` oder `Unterhaltsexekution.freibetrag291b`) vermindert sich um den Wert der Sachleistungen (Satz 1); mindestens bleibt der halbe allgemeine Grundbetrag nach `Forderungen289.mindestbetrag290c` (Satz 2, mit dessen Lesarten); nie mehr als die Geldforderungen. Mehr führende als Berechtigte: `none`.
+/-- **§ 292 Abs 4:** Der unpfändbare Betrag (Cent), der dem Verpflichteten von den Geldforderungen bleibt, wenn sie mit Sachleistungen zusammengerechnet werden. Der Freibetrag der Gesamtforderung (Berechnungsgrundlage aus Geld und Wert der Sachleistungen abzüglich der Abzüge, über `Existenzminimum.freibetrag` oder `Unterhaltsexekution.freibetrag291b`) vermindert sich um den Wert der Sachleistungen (Satz 1); mindestens bleibt der halbe allgemeine Grundbetrag nach `Forderungen289.mindestbetrag290c` (Satz 2, mit dessen Lesarten); nie mehr als die Geldforderungen. Mehr führende als Berechtigte: `none`. Rundung fest wie in `Existenzminimum` (Annahmen im Kopf).
     * @key p292/abs4/satz1
     * @key p292/abs4/satz2 -/
 def sachleistung292 (lg : Grundbetrag290c) (lc : Cent290c) (e : Exekution290a) (z : Zeitraum) (r : Nat) (s : Bool)
@@ -395,17 +398,19 @@ def sachleistung292 (lg : Grundbetrag290c) (lc : Cent290c) (e : Exekution290a) (
   | .gewoehnlich => some (fertig (freibetrag z r s n bg) false)
   | .unterhalt k => if k ≤ n then some (fertig (freibetrag291b z r s n k bg) true) else none
 
-/-- **§ 292 Abs 5 Satz 1, Z 1 und Z 2 (Pflicht):** Hat das Exekutionsgericht den Wert der Sachleistungen festzulegen? Nur wenn eine Sachleistung zusammengerechnet wird. Bei einem Drittschuldner (Z 1) auf Antrag (`aufAntrag292`), soweit zusammenzurechnen ist; bei verschiedenen Drittschuldnern (Z 2) von Amts wegen zugleich mit der Anordnung: so weit wie die Pflicht zur Anordnung (`zusammenrechnung292`). Ohne Sachleistung sagt Abs 5 nichts.
+/-- **§ 292 Abs 5 Satz 1 und Z 1 (Pflicht, je Drittschuldner):** Hat das Exekutionsgericht den Wert der Sachleistungen bei einer Zusammenrechnung nach Abs 1 durch den Drittschuldner (Nummer) festzulegen? Nur wenn gegen ihn eine Sachleistung besteht. ‚auf Antrag‘ (Antrag auf Festlegung des Werts): mit Antrag so weit, wie er nach Abs 1 zusammenzurechnen hat (`zusammenrechnungAbs1_292`); ohne Antrag ausgeschlossen. Ohne Sachleistung gegen ihn sagt Z 1 nichts.
     * @key p292/abs5/satz1
-    * @key p292/abs5/z1
-    * @key p292/abs5/z2 -/
-def sachwertPflicht292 (bs : List Bezug292) (antraege : List Antrag292) : Ausgang :=
-  if bs.any (fun b => b.art = .sach) then
-    match fall292 bs with
-    | .einDrittschuldner =>
-      if antraege.any (fun a => decide (a.gegenstand = .sachwert)) then zusammenrechnung292 bs antraege else .ausgeschlossen
-    | .verschiedene => zusammenrechnung292 bs antraege
+    * @key p292/abs5/z1 -/
+def sachwertZ1_292 (d : Nat) (bs : List Bezug292) (antraege : List Antrag292) : Ausgang :=
+  if bs.any (fun b => b.drittschuldner = d && b.art = .sach) then
+    if antraege.any (fun a => decide (a.gegenstand = .sachwert)) then zusammenrechnungAbs1_292 d bs else .ausgeschlossen
   else .nichtGeregelt
+
+/-- **§ 292 Abs 5 Satz 1 und Z 2 (Pflicht):** Hat das Exekutionsgericht den Wert der Sachleistungen bei einer Zusammenrechnung nach Abs 2 festzulegen? Nur wenn eine Sachleistung besteht; dann von Amts wegen zugleich mit der Anordnung, also so weit, wie die Zusammenrechnung nach Abs 2 anzuordnen ist (`anordnung292`). Ohne Sachleistung sagt Z 2 nichts.
+    * @key p292/abs5/satz1
+    * @key p292/abs5/z2 -/
+def sachwertZ2_292 (bs : List Bezug292) (antraege : List Antrag292) : Ausgang :=
+  if bs.any (fun b => b.art = .sach) then anordnung292 bs antraege else .nichtGeregelt
 
 /-- Wie ‚nach freier Überzeugung im Sinn des § 273 ZPO‘ (§ 292 Abs 5 Schlussteil) zu lesen ist (Wortlautfrage, keine Voreinstellung). -/
 inductive Lesart292 where
@@ -473,7 +478,7 @@ def vollzugSofort292 (g : Gegenstand292) (stattgebend : Bool) : Ausgang :=
 
 /-! ## Herabsetzung (§ 292b) -/
 
-/-- **§ 292b Satz 1 und Z 1 (Pflicht):** Hat das Gericht den Freibetrag für Unterhaltsforderungen herabzusetzen? Auf Antrag, wenn die laufenden gesetzlichen Unterhaltsforderungen (Summe je Zeitraum, Cent) durch die Exekution nicht zur Gänze hereingebracht werden können: der pfändbare Betrag nach `Unterhaltsexekution.pfaendbar291b` liegt darunter. Mehr führende als Berechtigte: `none`.
+/-- **§ 292b Satz 1 und Z 1 (Pflicht):** Hat das Gericht den Freibetrag für Unterhaltsforderungen herabzusetzen? Auf Antrag, wenn die laufenden gesetzlichen Unterhaltsforderungen (Summe je Zeitraum, Cent) durch die Exekution nicht zur Gänze hereingebracht werden können: der pfändbare Betrag nach `Unterhaltsexekution.pfaendbar291b` liegt darunter. Mehr führende als Berechtigte: `none`. Rundung fest wie in `Existenzminimum` (Annahmen im Kopf).
     * @key p292b/t1/satz1
     * @key p292b/z1 -/
 def herabsetzungPflicht292b (antraege : List Antrag292) (z : Zeitraum) (r : Nat) (s : Bool) (n k bg laufend : Nat) :
@@ -500,7 +505,7 @@ def herabsetzung292b (antraege : List Antrag292) (z : Zeitraum) (r : Nat) (s : B
     ⟨p, beide5b (hoeheNach292b .wortlaut bisher neu notwendig angemessen)
       (hoeheNach292b .rechtsprechung bisher neu notwendig angemessen)⟩
 
-/-- **§ 292b Z 2 (Betrag):** Der für eine Unterhaltspflicht gewährte unpfändbare Grund- und Steigerungsbetrag (Cent) bei der Zahl der Unterhaltsberechtigten und der Berechnungsgrundlage (Cent): der Unterhaltsgrundbetrag einer Person (20 Prozent des Richtsatzes des Zeitraums, auf volle Euro abgerundet wie in `Existenzminimum.unterhaltsgrundbetrag`) und 10 Prozent des Mehrbetrags über dem Grundbetrag (§ 291a Abs 3), bis zur Höchstberechnungsgrundlage. Liegt die Berechnungsgrundlage nicht über dem Grundbetrag, ist der Person nur gewährt, was über den übrigen Grundbeträgen liegt (Annahme).
+/-- **§ 292b Z 2 (Betrag):** Der für eine Unterhaltspflicht gewährte unpfändbare Grund- und Steigerungsbetrag (Cent) bei der Zahl der Unterhaltsberechtigten und der Berechnungsgrundlage (Cent): der Unterhaltsgrundbetrag einer Person (20 Prozent des Richtsatzes des Zeitraums, auf volle Euro abgerundet wie in `Existenzminimum.unterhaltsgrundbetrag`) und 10 Prozent des Mehrbetrags über dem Grundbetrag (§ 291a Abs 3), bis zur Höchstberechnungsgrundlage. Liegt die Berechnungsgrundlage nicht über dem Grundbetrag, ist der Person nur gewährt, was über den übrigen Grundbeträgen liegt (Annahme). Rundung fest wie in `Existenzminimum` (Annahmen im Kopf).
     * @key p292b/z2 -/
 def beitrag292b (z : Zeitraum) (r : Nat) (s : Bool) (n bg : Nat) : Nat :=
   let b := z.basis r
@@ -547,7 +552,7 @@ structure Verhaeltnisse292 where
   unterhaltspflichten : Nat
   deriving DecidableEq, Repr
 
-/-- **§ 292c (Freibetrag):** Der Freibetrag (Cent) bei diesen Verhältnissen und der Berechnungsgrundlage (Cent), über `Existenzminimum.freibetrag`. -/
+/-- **§ 292c (Freibetrag):** Der Freibetrag (Cent) bei diesen Verhältnissen und der Berechnungsgrundlage (Cent), über `Existenzminimum.freibetrag`. Rundung fest wie in `Existenzminimum` (Annahmen im Kopf). -/
 def freibetrag292c (v : Verhaeltnisse292) (bg : Nat) : Nat :=
   freibetrag v.zeitraum v.richtsatz v.sonderzahlungen v.unterhaltspflichten bg
 
@@ -604,36 +609,48 @@ def vereinbart292e (uebergang tag : KalenderTag) : Ausgang :=
 
 /-! ## Sätze -/
 
-/-- Zwei Bezüge gegen verschiedene Drittschuldner und einer gegen einen; ein Antrag auf Zusammenrechnung des Verpflichteten. -/
+/-- Bezüge für die Beispiele: Lohn und Dienstwohnung beim Drittschuldner 1, ein zweiter Lohn beim Drittschuldner 1, eine Pension und eine nach fremdem Recht unpfändbare Rente beim Drittschuldner 2; ein Antrag auf Zusammenrechnung eines betreibenden Gläubigers. -/
 private def lohn292 : Bezug292 := ⟨1, .geld, .ja, false, 150000⟩
+private def zweitlohn292 : Bezug292 := ⟨1, .geld, .ja, false, 40000⟩
 private def pension292 : Bezug292 := ⟨2, .geld, .ja, false, 90000⟩
 private def auslandsrente292 : Bezug292 := ⟨2, .geld, .ja, true, 90000⟩
 private def wohnung292 : Bezug292 := ⟨1, .sach, .ja, false, 30000⟩
 private def antragZ292 : List Antrag292 := [⟨.zusammenrechnung, .betreibenderGlaeubiger⟩]
 
-/-- **§ 292 Abs 1 und 2 (Beispiele):** Lohn und Dienstwohnung beim selben Drittschuldner: zusammenzurechnen, ohne Antrag. Lohn und Pension bei verschiedenen Drittschuldnern: mit Antrag anzuordnen, ohne Antrag ausgeschlossen (OGH RS0128694). Eine nach fremdem Recht unpfändbare Rente: nach dem Wortlaut einbezogen, nach der Rechtsprechung nicht (OGH RS0118249), zusammen offen. Eine Geldforderung oder eine Sachleistung allein: § 292 sagt nichts; eine offene Beschränkung: offen. Eine Sachleistung ist stets einbezogen. Die Voraussetzung über beide Sichten (`voraussetzung292`): bei Lohn und Pension ja, mit der fremden Rente offen, beim Lohn allein nein. -/
+/-- **§ 292 Abs 1 und 2 (Beispiele):** Lohn und Dienstwohnung beim selben Drittschuldner: er hat zusammenzurechnen, ohne Antrag (Abs 1); eine Anordnung nach Abs 2 gibt es dafür nicht. Lohn und Pension bei verschiedenen Drittschuldnern: mit Antrag anzuordnen, ohne Antrag ausgeschlossen (OGH RS0128694); keiner der beiden hat nach Abs 1 etwas zusammenzurechnen. Gemischte Bezüge (zwei Löhne beim Drittschuldner 1, eine Pension beim Drittschuldner 2): Drittschuldner 1 hat seine beiden Löhne nach Abs 1 auch ohne Antrag zusammenzurechnen; die Anordnung über beide Drittschuldner hinweg ist ohne Antrag ausgeschlossen, mit Antrag anzuordnen; Drittschuldner 2 allein: nichts. Eine Geldforderung beim einen und eine Sachleistung beim anderen Drittschuldner: auf Antrag anzuordnen. Eine nach fremdem Recht unpfändbare Rente: nach dem Wortlaut einbezogen, nach der Rechtsprechung nicht (OGH RS0118249), zusammen offen. Eine Geldforderung oder eine Sachleistung allein: § 292 sagt nichts; eine offene Beschränkung: offen, bei Abs 1 wie bei Abs 2 (auch wenn erst sie einen zweiten Drittschuldner bringt). Eine Sachleistung ist stets einbezogen. Die Voraussetzung über beide Sichten (`voraussetzung292`): bei Lohn und Pension ja, mit der fremden Rente offen, beim Lohn allein nein. -/
 theorem zusammenrechnung292_beispiele :
-    zusammenrechnung292 [lohn292, wohnung292] [] = .besteht ∧
-    zusammenrechnung292 [lohn292, pension292] antragZ292 = .besteht ∧
-    zusammenrechnung292 [lohn292, pension292] [] = .ausgeschlossen ∧
-    zusammenrechnung292 [lohn292, auslandsrente292] antragZ292 = .offen ∧
-    zusammenrechnungNach292 .wortlaut [lohn292, auslandsrente292] antragZ292 = .besteht ∧
-    zusammenrechnungNach292 .rechtsprechung [lohn292, auslandsrente292] antragZ292 = .nichtGeregelt ∧
-    zusammenrechnung292 [lohn292] antragZ292 = .nichtGeregelt ∧
-    zusammenrechnung292 [lohn292, { pension292 with beschraenkt := .offen }] antragZ292 = .offen ∧
-    zusammenrechnung292 [lohn292, { pension292 with beschraenkt := .nein }] antragZ292 = .nichtGeregelt ∧
-    fall292 [lohn292, wohnung292, pension292] = .verschiedene ∧ fall292 [] = .einDrittschuldner ∧
-    zusammenrechnung292 [wohnung292] [] = .nichtGeregelt ∧
+    zusammenrechnungAbs1_292 1 [lohn292, wohnung292] = .besteht ∧
+    anordnung292 [lohn292, wohnung292] antragZ292 = .nichtGeregelt ∧
+    anordnung292 [lohn292, pension292] antragZ292 = .besteht ∧
+    anordnung292 [lohn292, pension292] [] = .ausgeschlossen ∧
+    zusammenrechnungAbs1_292 1 [lohn292, pension292] = .nichtGeregelt ∧
+    zusammenrechnungAbs1_292 1 [lohn292, zweitlohn292, pension292] = .besteht ∧
+    anordnung292 [lohn292, zweitlohn292, pension292] [] = .ausgeschlossen ∧
+    anordnung292 [lohn292, zweitlohn292, pension292] antragZ292 = .besteht ∧
+    zusammenrechnungAbs1_292 2 [lohn292, zweitlohn292, pension292] = .nichtGeregelt ∧
+    anordnung292 [lohn292, { wohnung292 with drittschuldner := 2 }] antragZ292 = .besteht ∧
+    anordnung292 [lohn292, auslandsrente292] antragZ292 = .offen ∧
+    anordnungNach292 .wortlaut [lohn292, auslandsrente292] antragZ292 = .besteht ∧
+    anordnungNach292 .rechtsprechung [lohn292, auslandsrente292] antragZ292 = .nichtGeregelt ∧
+    zusammenrechnungAbs1_292 2 [auslandsrente292, { auslandsrente292 with betrag := 1 }] = .offen ∧
+    anordnung292 [lohn292] antragZ292 = .nichtGeregelt ∧
+    zusammenrechnungAbs1_292 1 [lohn292] = .nichtGeregelt ∧
+    anordnung292 [lohn292, { pension292 with beschraenkt := .offen }] antragZ292 = .offen ∧
+    anordnung292 [lohn292, zweitlohn292, { pension292 with beschraenkt := .offen }] antragZ292 = .offen ∧
+    zusammenrechnungAbs1_292 1 [lohn292, { zweitlohn292 with beschraenkt := .offen }] = .offen ∧
+    anordnung292 [lohn292, { pension292 with beschraenkt := .nein }] antragZ292 = .nichtGeregelt ∧
+    zusammenrechnungAbs1_292 1 [wohnung292] = .nichtGeregelt ∧
+    anordnung292 [wohnung292, { wohnung292 with drittschuldner := 2 }] antragZ292 = .nichtGeregelt ∧
     einbezogenNach292 .wortlaut wohnung292 = .ja ∧
     einbezogenNach292 .rechtsprechung { wohnung292 with beschraenkt := .nein, fremdUnpfaendbar := true } = .ja ∧
     voraussetzung292 [lohn292, pension292] = .ja ∧ voraussetzung292 [lohn292, auslandsrente292] = .offen ∧
     voraussetzung292 [lohn292] = .nein := by
   decide
 
-/-- **§ 292 Abs 2 (für alle Bezüge):** Bei verschiedenen Drittschuldnern ist die Zusammenrechnung ohne Antrag auf sie stets ausgeschlossen. -/
-theorem zusammenrechnung292_ohne_antrag (bs : List Bezug292) (antraege : List Antrag292)
-    (hf : fall292 bs = .verschiedene) (ha : antraege.all (fun a => decide (a.gegenstand ≠ .zusammenrechnung)) = true) :
-    zusammenrechnung292 bs antraege = .ausgeschlossen := by
+/-- **§ 292 Abs 2 (für alle Bezüge):** Ohne Antrag auf Zusammenrechnung ist die Anordnung über Drittschuldner hinweg stets ausgeschlossen. -/
+theorem anordnung292_ohne_antrag (bs : List Bezug292) (antraege : List Antrag292)
+    (ha : antraege.all (fun a => decide (a.gegenstand ≠ .zusammenrechnung)) = true) :
+    anordnung292 bs antraege = .ausgeschlossen := by
   have h : antraege.any (fun a => decide (a.gegenstand = .zusammenrechnung)) = false := by
     rw [List.all_eq_true] at ha
     rw [Bool.eq_false_iff]
@@ -642,7 +659,7 @@ theorem zusammenrechnung292_ohne_antrag (bs : List Bezug292) (antraege : List An
     obtain ⟨a, ha1, ha2⟩ := hc
     have := ha a ha1
     simp_all
-  simp [zusammenrechnung292, zusammenrechnungNach292, hf, aufAntrag292, h, beide5b]
+  simp [anordnung292, anordnungNach292, aufAntrag292, h, beide5b]
 
 /-- **§ 292 Abs 1 und 2 (Sichten, für alle Bezüge):** Die Rechtsprechung bezieht nie mehr ein als der Wortlaut: Ist ein Bezug nach dem Wortlaut nicht einbezogen, dann auch nach der Rechtsprechung nicht; ist er nach der Rechtsprechung einbezogen, dann auch nach dem Wortlaut. -/
 theorem einbezogen292_enger (b : Bezug292) :
@@ -650,6 +667,53 @@ theorem einbezogen292_enger (b : Bezug292) :
     (einbezogenNach292 .rechtsprechung b = .ja → einbezogenNach292 .wortlaut b = .ja) := by
   rcases b with ⟨d, a, w, f, x⟩
   cases a <;> cases w <;> cases f <;> simp [einbezogenNach292, Wertung.und, Wertung.ofBool]
+
+/-- **§ 292 Abs 1 (für alle Bezüge und Drittschuldner):** Die Zusammenrechnung durch den Drittschuldner ist nie ausgeschlossen; die Funktion fragt nach keinem Antrag, gleich ob der Verpflichtete daneben Bezüge gegen andere Drittschuldner hat. Hat der Verpflichtete gegen den Drittschuldner zwei Geldforderungen, die schon nach der Rechtsprechung sicher einbezogen sind, hat der Drittschuldner sie zusammenzurechnen. -/
+theorem zusammenrechnungAbs1_292_amtswegig (d : Nat) (bs : List Bezug292) :
+    zusammenrechnungAbs1_292 d bs ≠ .ausgeschlossen ∧
+    (2 ≤ (bs.filter (fun b => b.drittschuldner = d && b.art = .geld &&
+        einbezogenNach292 .rechtsprechung b = .ja)).length →
+      zusammenrechnungAbs1_292 d bs = .besteht) := by
+  constructor
+  · simp only [zusammenrechnungAbs1_292, zusammenrechnungAbs1Nach292]
+    generalize voraussetzungNach292 .wortlaut _ = a
+    generalize voraussetzungNach292 .rechtsprechung _ = b
+    cases a <;> cases b <;> decide
+  · intro h
+    have hs : ∀ s : Sicht5b, voraussetzungNach292 s (bs.filter (fun b => b.drittschuldner = d)) = .ja := by
+      intro s
+      have hsub : (bs.filter (fun b => b.drittschuldner = d && b.art = .geld &&
+          einbezogenNach292 .rechtsprechung b = .ja)).Sublist
+          (((bs.filter (fun b => b.drittschuldner = d)).filter (fun b => b.art = .geld)).filter
+            (fun b => einbezogenNach292 s b = .ja)) := by
+        rw [List.filter_filter, List.filter_filter]
+        have e : bs.filter (fun b => b.drittschuldner = d && b.art = .geld &&
+            einbezogenNach292 .rechtsprechung b = .ja) =
+            (bs.filter (fun b => einbezogenNach292 s b = .ja && b.art = .geld && b.drittschuldner = d)).filter
+              (fun b => b.drittschuldner = d && b.art = .geld && einbezogenNach292 .rechtsprechung b = .ja) := by
+          rw [List.filter_filter]
+          apply List.filter_congr
+          intro b _
+          have key : einbezogenNach292 .rechtsprechung b = .ja → einbezogenNach292 s b = .ja := by
+            cases s
+            · exact (einbezogen292_enger b).2
+            · exact id
+          by_cases h1 : b.drittschuldner = d <;> by_cases h2 : b.art = .geld <;>
+            by_cases h3 : einbezogenNach292 .rechtsprechung b = .ja <;> by_cases h4 : einbezogenNach292 s b = .ja <;>
+            simp_all
+        rw [e]
+        exact List.filter_sublist
+      have hl := hsub.length_le
+      have h2 : (2 ≤ (((bs.filter (fun b => b.drittschuldner = d)).filter (fun b => b.art = .geld)).filter
+          (fun b => einbezogenNach292 s b = .ja)).length) := by omega
+      simp only [voraussetzungNach292]
+      split
+      · rfl
+      · rename_i hc
+        exfalso; apply hc
+        simp only [Bool.or_eq_true, decide_eq_true_eq]
+        exact Or.inl h2
+    simp [zusammenrechnungAbs1_292, zusammenrechnungAbs1Nach292, hs, folgeWenn, beide5b]
 
 /-- **§ 292 Abs 3 (Beispiele):** Lohn und Pension, angeordnet: der Drittschuldner ist zu bezeichnen, die Grundbeträge sind für die wesentliche Grundlage der Lebenshaltung zu gewähren; für eine andere Forderung sagt Satz 1 nichts. Ohne Antrag oder bei einem Drittschuldner sagt Abs 3 nichts; ist die Zusammenrechnung offen, ist beides offen. -/
 theorem grundbetraege292_beispiele :
@@ -770,13 +834,20 @@ theorem sachleistung292_beispiele :
       some 79170 := by
   decide
 
-/-- **§ 292 Abs 5 (Beispiele):** Lohn und Dienstwohnung beim selben Drittschuldner: auf Antrag festzulegen, ohne Antrag ausgeschlossen. Lohn und Sachleistung bei verschiedenen Drittschuldnern: mit dem Antrag auf Zusammenrechnung von Amts wegen. Ohne Sachleistung sagt Abs 5 nichts. Freie Überzeugung je Lesart. -/
+/-- **§ 292 Abs 5 (Beispiele):** Lohn und Dienstwohnung beim selben Drittschuldner: auf Antrag festzulegen (Z 1), ohne Antrag ausgeschlossen; für einen Drittschuldner ohne Sachleistung sagt Z 1 nichts, auch ohne Antrag. Lohn und Sachleistung bei verschiedenen Drittschuldnern: mit dem Antrag auf Zusammenrechnung von Amts wegen (Z 2), ohne ihn ausgeschlossen. Ohne Sachleistung sagt Z 2 nichts. Freie Überzeugung je Lesart. -/
 theorem sachwert292_beispiele :
-    sachwertPflicht292 [lohn292, wohnung292] [⟨.sachwert, .drittschuldner⟩] = .besteht ∧
-    sachwertPflicht292 [lohn292, wohnung292] [] = .ausgeschlossen ∧
-    sachwertPflicht292 [lohn292, { wohnung292 with drittschuldner := 2 }] antragZ292 = .besteht ∧
-    sachwertPflicht292 [lohn292, { wohnung292 with drittschuldner := 2 }] [] = .ausgeschlossen ∧
-    sachwertPflicht292 [lohn292, pension292] antragZ292 = .nichtGeregelt ∧
+    sachwertZ1_292 1 [lohn292, wohnung292] [⟨.sachwert, .drittschuldner⟩] = .besteht ∧
+    sachwertZ1_292 1 [lohn292, wohnung292] [] = .ausgeschlossen ∧
+    sachwertZ1_292 2 [lohn292, wohnung292] [⟨.sachwert, .drittschuldner⟩] = .nichtGeregelt ∧
+    sachwertZ1_292 1 [lohn292, { wohnung292 with drittschuldner := 2 }] [] = .nichtGeregelt ∧
+    sachwertZ1_292 1 [lohn292, { wohnung292 with drittschuldner := 2 }] [⟨.sachwert, .drittschuldner⟩] =
+      .nichtGeregelt ∧
+    sachwertZ1_292 2 [lohn292, { wohnung292 with drittschuldner := 2 }] [⟨.sachwert, .drittschuldner⟩] =
+      .nichtGeregelt ∧
+    sachwertZ2_292 [lohn292, { wohnung292 with drittschuldner := 2 }] antragZ292 = .besteht ∧
+    sachwertZ2_292 [lohn292, { wohnung292 with drittschuldner := 2 }] [] = .ausgeschlossen ∧
+    sachwertZ2_292 [lohn292, wohnung292] antragZ292 = .nichtGeregelt ∧
+    sachwertZ2_292 [lohn292, pension292] antragZ292 = .nichtGeregelt ∧
     festlegungFrei292 .nurArt .nein = .besteht ∧
     festlegungFrei292 .mitVoraussetzungen .nein = .ausgeschlossen ∧
     festlegungFrei292 .mitVoraussetzungen .ja = .besteht ∧

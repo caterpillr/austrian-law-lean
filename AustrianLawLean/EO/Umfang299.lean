@@ -99,7 +99,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 299 (23 T
 
 **Annahmen:**
 
-* Kodierung: Rechtsfolge, Pflicht oder Befugnis = `besteht`; ‚nur durch‘ (§ 299a Abs 2) = notwendige Bedingung; ‚gelten nicht‘ (§ 299a Abs 4) = `ausgeschlossen` (keine Erstreckung, keine Pflicht nach § 299a); ‚wenn‘ ohne ‚nur‘ und Schweigen = ‚nicht geregelt‘. Bei `weiterleitung299` und `schuldbefreiend299a` heißt `besteht` Befugnis bzw. Befreiung.
+* Kodierung: Rechtsfolge, Pflicht oder Befugnis = ‚besteht‘; ‚nur durch‘ (§ 299a Abs 2) = notwendige Bedingung; ‚gelten nicht‘ (§ 299a Abs 4) = ‚ausgeschlossen‘ (keine Erstreckung, keine Pflicht nach § 299a); ‚wenn‘ ohne ‚nur‘ und Schweigen = ‚nicht geregelt‘. Bei `weiterleitung299` und `schuldbefreiend299a` heißt ‚besteht‘ Befugnis bzw. Befreiung.
 * Beträge in Cent, Tage als `KalenderTag`; der Zeitpunkt der Papiere (§ 300 Abs 1) und der Tag des Zugangs (Abs 2) sind als Zahl Eingabe des Rangs (gleiche Zahl: gleicher Rang). Art der Forderung, Verlauf, Drittschuldner, Wechsel, Entgeltteil, Verständigung und Direktzahlung sind Tatsachen; der Wesenskern und die fortlaufende Zufließung sind Wertungen.
 * Unmögliche Eingaben ergeben `none`: ein Neubeginn vor dem Ende des Rechtsverhältnisses.
 

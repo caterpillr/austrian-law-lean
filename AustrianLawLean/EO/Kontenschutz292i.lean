@@ -82,7 +82,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 292i (2 T
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **‚für die Zeit von der Pfändung bis zum nächsten Zahlungstermin‘ (§ 292i Abs 1):** anteilig nach Tagen, mit oder ohne den Pfändungstag, auf ganze Cent ab- oder aufgerundet; der Rahmen umfasst alle vier Rechnungen (`rahmen292i`, `rahmen292i_grenzen`). Der Zahlungstermin selbst zählt nicht mehr zur Zeit (an ihm fließen neue Einkünfte).
-* **‚erst 14 Tage nach der Zustellung‘ (§ 292i Abs 2):** ob am 14. Tag schon geleistet werden darf (Abstand) oder erst danach (volle Tage): `abgelaufen292i` gibt am 14. Tag offen; ein freier Tag verschiebt nichts (Zeitablauf, `Grundlagen.Fristende.Fristfunktion.zeitablauf`; Annahme).
+* **‚erst 14 Tage nach der Zustellung‘ (§ 292i Abs 2):** ob am 14. Tag schon geleistet werden darf (Abstand) oder erst am 15. (vierzehn volle Tage dazwischen): Zählweise als Eingabe (`Edikt167.Zaehlung175`, `freiAb292i`, `leistungNach292i`), beide gerechnet, am 14. Tag offen (`leistung292i`).
 * **‚mindestens vier Wochen vorher‘ (§ 292j Abs 1 Satz 2):** 28 oder 29 Tage vor dem Gebrauch (`Edikt167.Zaehlung175`) und ob ein freier Tag das Ende vorverlegt (`Grundlagen.Fristende.Fristfunktion.rueckwaerts`), gerechnet in `ankuendigung292j`. Eine verspätete Ankündigung nennt keine Rechtsfolge; das Recht nach Satz 1 hängt nicht an ihr (Ordnungsvorschrift).
 * **‚erst nach Ablauf eines Jahres‘ (§ 292j Abs 2 Satz 3):** ab der letzten Abrechnung (Annahme), Jahrestag offen (`abgelaufen292i`), keine Verschiebung.
 
@@ -90,14 +90,17 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 292i (2 T
 
 * **§ 292i Abs 1 (`rahmen292i_grenzen`):** Für alle Eingaben liegt der Rahmen des dem Verpflichteten zu belassenden Teils zwischen null und dem unpfändbaren Teil der Einkünfte des Zeitraums, unten nie über oben; ab dem vorigen Zahlungstermin gepfändet, bleibt der ganze Teil (`rahmen292i_voll`).
 * **§ 292i Abs 3 Satz 2 (`vorweg292i_deckel`):** Für alle Eingaben ist eine vorweg freigegebene Summe über dem voraussichtlich nach Abs 1 zu belassenden Betrag ausgeschlossen, auch wenn der Verpflichtete sie dringend braucht und alles glaubhaft macht.
-* **§ 292i Abs 2 (`leistung292i_grenzen`):** Bei Zustellung am 24. 11. 2026 darf aus dem Guthaben am 7. 12. nicht geleistet werden, am 8. 12. (Feiertag, 14. Tag) ist es nach der Zählweise offen, ab 9. 12. sagt Abs 2 nichts mehr dagegen.
+* **§ 292i Abs 1 (`aufhebung292i_ohne_antrag`):** Für alle Eingaben und beide Sichten ist ohne Antrag des Verpflichteten keine Aufhebung zu verfügen (‚ausgeschlossen‘, wo Abs 1 greift, sonst ‚nicht geregelt‘).
+* **§ 292i Abs 2 (`leistung292i_grenzen`):** Bei Zustellung am 24. 11. 2026 darf aus dem Guthaben am 7. 12. nicht geleistet werden, am 8. 12. (Feiertag, 14. Tag) ist es nach der Zählweise offen (Abstand: frei, volle Tage: gesperrt), ab 9. 12. sagt Abs 2 nichts mehr dagegen; ein Samstag oder Sonntag am Ende verschiebt nichts.
 * **§ 292j Abs 4 (`einstellung292j_unterhalt`):** Für alle Eingaben gibt es keine Einstellung wegen fehlender Quittung oder Aufstellung, wenn die Exekution nur wegen laufenden Unterhalts oder anderer wiederkehrender Leistungen geführt wird.
 * **§ 293 Abs 3 (`aufrechnung293_beispiele`):** Gegen den unpfändbaren Teil darf ohne Sondervorschrift nur mit Vorschuss, zusammenhängender Gegenforderung oder vorsätzlichem Schadenersatz aufgerechnet werden; der Zusammenhang verlangt nach OGH RS0121046 ein einheitliches Rechtsverhältnis und einen engen Bezug.
 
 **Annahmen:**
 
-* Kodierung: Pflicht, Befugnis oder Rechtsfolge = `besteht`; ‚nur‘, ‚erst‘ (§ 292i Abs 2, § 292j Abs 2 Satz 3, § 293 Abs 3) = notwendige Bedingung; ‚darf … nicht übersteigen‘, ‚ist nicht einzuvernehmen‘, ‚besteht nicht‘, ‚ohne rechtliche Wirkung‘, ‚weder … noch‘ = `ausgeschlossen`; Schweigen des Textes, ‚insoweit‘ außerhalb = ‚nicht geregelt‘. Bei § 292i Abs 3 Satz 4 heißt `ausgeschlossen` ‚keine Einvernehmung‘, bei § 293 ‚keine rechtliche Wirkung‘ bzw. ‚unzulässig‘.
+* Kodierung: Pflicht, Befugnis oder Rechtsfolge = ‚besteht‘; ‚nur‘, ‚erst‘, ‚auf Antrag‘ (§ 292i Abs 1 und 2, § 292j Abs 2 Satz 3, § 293 Abs 3) = notwendige Bedingung; ‚insoweit … als‘ (§ 292i Abs 1) = Grenze, darüber ‚ausgeschlossen‘; ‚darf … nicht übersteigen‘, ‚ist nicht einzuvernehmen‘, ‚besteht nicht‘, ‚ohne rechtliche Wirkung‘, ‚weder … noch‘ = ‚ausgeschlossen‘; Schweigen des Textes = ‚nicht geregelt‘. Bei § 292i Abs 3 Satz 4 heißt ‚ausgeschlossen‘ ‚keine Einvernehmung‘, bei § 293 ‚keine rechtliche Wirkung‘ bzw. ‚unzulässig‘.
 * Beträge in Cent, Tage als `KalenderTag`. Die Art der Einkünfte, der Eingriff, Antrag, natürliche Person, Zahlungstermine, feste Beträge, Erhalt und Zugang der Aufstellung, Aufforderung, Übersendung und Art der Exekution sind Tatsachen; dringender Bedarf (Betrag in Cent) ist Eingabe; Glaubhaftmachung, Zumutbarkeit des Aufschubs, enger Bezug, Widerspruch zu den Pfändungsbeschränkungen und der Zweck des Entziehens sind Wertungen.
+* Keine Verschiebung in § 292i Abs 2: Abs 2 setzt keine Frist für eine Handlung, sondern eine Wartezeit, vor deren Ablauf nicht geleistet werden darf; die Regeln über das Ende einer Frist an einem Samstag, Sonntag oder Feiertag betreffen Fristen für Handlungen. Gerechnet als Zeitablauf (`Grundlagen.Fristende.Fristfunktion.zeitablauf`); `leistung292i_grenzen` zeigt es am 14. Tag auf dem 8. 12. (Feiertag) und am 15. Tag auf einem Sonntag.
+* Rundung: Den unpfändbaren Teil der Einkünfte (`teil292i`) rechnen `Existenzminimum.freibetrag` und `Unterhaltsexekution.freibetrag291b` mit der in `Existenzminimum` fest gewählten Rundung (Abschnitt ‚Annahmen (Rundung …)‘ dort); `Freibetrag291a` führt die Rundungen als Lesarten und zeigt ihren Unterschied (`Freibetrag291a.grundbetrag291a_rundung`). An Cent-Grenzen des Rahmens nach Abs 1 kann die Lesart das Ergebnis entscheiden.
 * Unmögliche Eingaben ergeben `none`: Pfändung vor dem vorigen oder ab dem nächsten Zahlungstermin, eine Aufhebung über das Guthaben, eine Exekution wegen Unterhalts mit mehr Exekution führenden als Unterhaltsberechtigten (`teil292i`), ein Gebrauch vor der Ankündigung, eine neuerliche Abrechnung vor der letzten.
 
 ## Mutationstest
@@ -108,6 +111,8 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 292i (2 T
 * `zusammenhang293`, Reihenfolge in `Wertung.und`: die Verknüpfung ist symmetrisch.
 
 `einvernehmung292i` hat keinen gültigen Werkzeug-Mutanten; zwei Handmutanten (`folgeWenn` und `notwendigeBedingung` statt `ausschlussWenn`, Kopie unter `~/scratch/eo/tmp-B16/hm`) bricht `vorweg292i_beispiele`.
+
+Review-Fix (Befunde 3 und 4): gezielter Lauf auf `aufhebungNach292i`, `aufhebung292i`, `freiAb292i`, `leistungNach292i` und `leistung292i` (`-j 1`, Verzeichnis `~/scratch/mut/eo/fix16/Kontenschutz292i`): 42 Mutanten, 30 gültig, 28 getötet, 2 überlebt, 12 ungültig; keine dieser Definitionen ohne Killer. Die zwei Überlebenden sind die oben begründeten (`rahmen292i 0` statt `rahmen292i 1` im Zweig ohne Teil; vertauschte Argumente von `Zustaendigkeit5b.beide5b` in `aufhebung292i`).
 
 ## Nicht modelliert
 
@@ -144,7 +149,7 @@ def abgelaufen292i (ende : Nat) (tag : KalenderTag) : Wertung :=
 
 /-! ## Kontenschutz (§ 292i) -/
 
-/-- **§ 292i Abs 1 (unpfändbarer Teil der Einkünfte je Zahlungszeitraum):** Der der Pfändung nicht unterworfene Teil beschränkt pfändbarer Einkünfte (Cent) im Zahlungszeitraum: bei gewöhnlicher Exekution der Freibetrag nach § 291a (`Existenzminimum.freibetrag`), bei Exekution wegen Unterhalts nach § 291b (`Unterhaltsexekution.freibetrag291b`). Mehr Exekution führende als Unterhaltsberechtigte: `none` (wie `Forderungen289.grenze290a`).
+/-- **§ 292i Abs 1 (unpfändbarer Teil der Einkünfte je Zahlungszeitraum):** Der der Pfändung nicht unterworfene Teil beschränkt pfändbarer Einkünfte (Cent) im Zahlungszeitraum: bei gewöhnlicher Exekution der Freibetrag nach § 291a (`Existenzminimum.freibetrag`), bei Exekution wegen Unterhalts nach § 291b (`Unterhaltsexekution.freibetrag291b`). Mehr Exekution führende als Unterhaltsberechtigte: `none` (wie `Forderungen289.grenze290a`). Rundung wie in `Existenzminimum` fest gewählt (je Person, Tagesteil auf Cent); die anderen Lesarten zeigt `Freibetrag291a` (Annahme im Kopf).
     * @key p292i/abs1 -/
 def teil292i (e : Exekution290a) (z : Zeitraum) (r : Nat) (sonderzahlungen : Bool) (n bg : Nat) : Option Nat :=
   match e with
@@ -182,7 +187,7 @@ inductive Eingriff292i where
   | aufrechnungKreditgeber
   deriving DecidableEq, Repr
 
-/-- **§ 292i Abs 1 (je Sicht):** Ist der Eingriff in das Guthaben auf Antrag des Verpflichteten im Umfang eines Betrags (Cent) aufzuheben? Nach dem **Wortlaut** nur bei beschränkt pfändbaren Einkünften und einer Pfändung; nach der **Rechtsprechung** auch bei einer unpfändbaren Leistung (LG für ZRS Wien RWZ0000219, ihr ganzer Betrag ist der nicht unterworfene Teil) und bei der Aufrechnung des kreditgebenden Kreditinstituts (OGH RS0132235, Analogie). Ohne Antrag oder in anderen Fällen sagt Abs 1 nichts. Sonst ‚insoweit‘: bis zum Kleineren aus Guthaben und unterer Grenze des Rahmens (`rahmen292i`) `besteht`, über dem Kleineren aus Guthaben und oberer Grenze ‚nicht geregelt‘, dazwischen `offen`. Unmögliche Tage wie `rahmen292i` und eine Aufhebung über das Guthaben: `none`.
+/-- **§ 292i Abs 1 (je Sicht):** Ist der Eingriff in das Guthaben auf Antrag des Verpflichteten im Umfang eines Betrags (Cent) aufzuheben? Nach dem **Wortlaut** nur bei beschränkt pfändbaren Einkünften und einer Pfändung; nach der **Rechtsprechung** auch bei einer unpfändbaren Leistung (LG für ZRS Wien RWZ0000219, ihr ganzer Betrag ist der nicht unterworfene Teil) und bei der Aufrechnung des kreditgebenden Kreditinstituts (OGH RS0132235, Analogie). In anderen Fällen sagt Abs 1 nichts (‚Werden … überwiesen, so‘ ohne ‚nur‘). Sonst ‚auf Antrag‘ als notwendige Bedingung (ohne Antrag `ausgeschlossen`, wie ‚auf Antrag‘ in §§ 292 bis 292c) und ‚insoweit … als‘ als Grenze: bis zum Kleineren aus Guthaben und unterer Grenze des Rahmens (`rahmen292i`) `besteht`, über dem Kleineren aus Guthaben und oberer Grenze `ausgeschlossen`, dazwischen `offen`. Unmögliche Tage wie `rahmen292i` und eine Aufhebung über das Guthaben: `none`. Der unpfändbare Teil ist Eingabe; seine Rundung legt die rechnende Funktion fest (`teil292i`, feste Lesart in `Existenzminimum`).
     * @key p292i/abs1 -/
 def aufhebungNach292i (s : Sicht5b) (ek : Einkuenfte292i) (g : Eingriff292i) (antrag : Bool) (guthaben : Nat)
     (voriger pfaendung naechster : KalenderTag) (betrag : Nat) : Option Ausgang :=
@@ -195,9 +200,10 @@ def aufhebungNach292i (s : Sicht5b) (ek : Einkuenfte292i) (g : Eingriff292i) (an
   else match teil with
     | none => (rahmen292i 0 voriger pfaendung naechster).map fun _ => .nichtGeregelt
     | some t => (rahmen292i t voriger pfaendung naechster).map fun r =>
-      if !(antrag && eingriffErfasst) then .nichtGeregelt
+      if !eingriffErfasst then .nichtGeregelt
+      else if !antrag then .ausgeschlossen
       else if betrag ≤ min guthaben r.1 then .besteht
-      else if min guthaben r.2 < betrag then .nichtGeregelt
+      else if min guthaben r.2 < betrag then .ausgeschlossen
       else .offen
 
 /-- **§ 292i Abs 1 (beide Sichten):** gleich, dann dieser Ausgang; sonst `offen`. `none` wie `aufhebungNach292i`.
@@ -209,11 +215,26 @@ def aufhebung292i (ek : Einkuenfte292i) (g : Eingriff292i) (antrag : Bool) (guth
   | some a, some b => some (beide5b a b)
   | _, _ => none
 
-/-- **§ 292i Abs 2:** Darf am Tag aus einem dem betreibenden Gläubiger überwiesenen, bei einem Kreditinstitut gepfändeten Guthaben geleistet oder der Betrag hinterlegt werden? Ist der Verpflichtete eine natürliche Person (Tatsache), ‚erst 14 Tage nach der Zustellung des Überweisungsbeschlusses an den Drittschuldner‘ (notwendige Bedingung über `abgelaufen292i`: vorher `ausgeschlossen`, am 14. Tag `offen`, danach ‚nicht geregelt‘). Sonst sagt Abs 2 nichts.
+/-- **§ 292i Abs 2 (erster freier Tag, eine Zählweise):** Ab welchem Tag ist die Wartezeit ‚erst 14 Tage nach der Zustellung des Überweisungsbeschlusses an den Drittschuldner‘ vorbei? Nach `Edikt167.Zaehlung175.abstand` am 14. Tag nach der Zustellung, nach `Edikt167.Zaehlung175.volleTage` (vierzehn volle Tage dazwischen) am 15. Tag. Zeitablauf ohne Verschiebung (`Grundlagen.Fristende.Fristfunktion.zeitablauf`): fällt der Tag auf einen Samstag, Sonntag oder Feiertag, rückt er nicht (Annahme im Kopf).
+    * @key p292i/abs2 -/
+def freiAb292i (z : Edikt167.Zaehlung175) (zustellung : KalenderTag) : Ende :=
+  let tage := match z with
+    | .abstand => 14
+    | .volleTage => 15
+  Fristfunktion.zeitablauf.ende argKalender (zustellung.val.toTag + tage)
+
+/-- **§ 292i Abs 2 (eine Zählweise):** Darf am Tag aus einem dem betreibenden Gläubiger überwiesenen, bei einem Kreditinstitut gepfändeten Guthaben geleistet oder der Betrag hinterlegt werden? Ist der Verpflichtete eine natürliche Person (Tatsache), ‚erst‘ ab dem Tag nach `freiAb292i`: notwendige Bedingung (vorher `ausgeschlossen`, ab dann ‚nicht geregelt‘). Sonst sagt Abs 2 nichts.
+    * @key p292i/abs2 -/
+def leistungNach292i (z : Edikt167.Zaehlung175) (natuerlichePerson : Bool) (zustellung tag : KalenderTag) : Ausgang :=
+  if natuerlichePerson then notwendigeBedingung (Wertung.ofBool (decide ((freiAb292i z zustellung).frueh ≤ tag.val.toTag)))
+  else .nichtGeregelt
+
+/-- **§ 292i Abs 2 (beide Zählweisen):** Nach beiden Zählweisen gleich, dann dieser Ausgang; sonst `offen` (am 14. Tag nach der Zustellung).
     * @key p292i/abs2 -/
 def leistung292i (natuerlichePerson : Bool) (zustellung tag : KalenderTag) : Ausgang :=
-  if natuerlichePerson then notwendigeBedingung (abgelaufen292i (zustellung.val.toTag + 14) tag)
-  else .nichtGeregelt
+  let a := leistungNach292i .abstand natuerlichePerson zustellung tag
+  let b := leistungNach292i .volleTage natuerlichePerson zustellung tag
+  if a = b then a else .offen
 
 /-- **§ 292i Abs 3 Satz 1 bis 3:** Ist die Pfändung des Guthabens im Umfang eines Betrags (Cent) vorweg aufzuheben? Satz 2: über dem Betrag, der voraussichtlich nach Abs 1 zu belassen ist (obere Grenze des Rahmens nach `rahmen292i`, höchstens das Guthaben), ‚darf … nicht‘: `ausgeschlossen`, in jedem Fall. Über dem dringenden Bedarf bis zum nächsten Zahlungstermin (Betrag, Eingabe) sagt Satz 1 nichts. Sonst die Pflicht des Satzes 1, sofern glaubhaft gemacht ist (Satz 3, Wertung: dass beschränkt pfändbare Forderungen überwiesen wurden und der Bedarf besteht); über der unteren Grenze des Rahmens höchstens `offen`.
     * @key p292i/abs3/satz1
@@ -406,13 +427,13 @@ theorem rahmen292i_voll :
     rahmen292i 124000 (kt 2026 12 1) (kt 2026 11 30) (kt 2027 1 1) = none := by
   decide
 
-/-- **§ 292i Abs 1 (Beispiele, Sichten):** Guthaben 1 000 Euro, Rahmen 600 bis 640 Euro. Beschränkt pfändbare Einkünfte, Pfändung, Antrag: 600 Euro aufzuheben, 620 und 640 offen, 650 nicht geregelt; ohne Antrag nicht geregelt; über das Guthaben unmöglich. Unpfändbare Leistung und Aufrechnung des Kreditgebers: nach dem Wortlaut nicht geregelt, nach der Rechtsprechung aufzuheben, zusammen offen. -/
+/-- **§ 292i Abs 1 (Beispiele, Sichten):** Guthaben 1 000 Euro, Rahmen 600 bis 640 Euro. Beschränkt pfändbare Einkünfte, Pfändung, Antrag: 600 Euro aufzuheben, 620 und 640 offen, 650 ausgeschlossen (‚insoweit‘); ohne Antrag ausgeschlossen; über das Guthaben unmöglich. Unpfändbare Leistung und Aufrechnung des Kreditgebers: nach dem Wortlaut nicht geregelt, nach der Rechtsprechung aufzuheben, zusammen offen; ohne Antrag oder über dem Teil nach der Rechtsprechung ausgeschlossen, zusammen offen. -/
 theorem aufhebung292i_beispiele :
     aufhebung292i (.beschraenkt 124000) .pfaendung true 100000 (kt 2026 12 1) (kt 2026 12 16) (kt 2027 1 1) 60000 = some .besteht ∧
     aufhebung292i (.beschraenkt 124000) .pfaendung true 100000 (kt 2026 12 1) (kt 2026 12 16) (kt 2027 1 1) 62000 = some .offen ∧
     aufhebung292i (.beschraenkt 124000) .pfaendung true 100000 (kt 2026 12 1) (kt 2026 12 16) (kt 2027 1 1) 64000 = some .offen ∧
-    aufhebung292i (.beschraenkt 124000) .pfaendung true 100000 (kt 2026 12 1) (kt 2026 12 16) (kt 2027 1 1) 65000 = some .nichtGeregelt ∧
-    aufhebung292i (.beschraenkt 124000) .pfaendung false 100000 (kt 2026 12 1) (kt 2026 12 16) (kt 2027 1 1) 60000 = some .nichtGeregelt ∧
+    aufhebung292i (.beschraenkt 124000) .pfaendung true 100000 (kt 2026 12 1) (kt 2026 12 16) (kt 2027 1 1) 65000 = some .ausgeschlossen ∧
+    aufhebung292i (.beschraenkt 124000) .pfaendung false 100000 (kt 2026 12 1) (kt 2026 12 16) (kt 2027 1 1) 60000 = some .ausgeschlossen ∧
     aufhebung292i (.beschraenkt 124000) .pfaendung true 50000 (kt 2026 12 1) (kt 2026 12 16) (kt 2027 1 1) 60000 = none ∧
     aufhebung292i (.beschraenkt 124000) .pfaendung true 50000 (kt 2026 12 1) (kt 2026 12 16) (kt 2027 1 1) 50000 = some .besteht ∧
     aufhebungNach292i .wortlaut (.unpfaendbar 124000) .pfaendung true 100000 (kt 2026 12 1) (kt 2026 12 16) (kt 2027 1 1) 60000 = some .nichtGeregelt ∧
@@ -420,9 +441,32 @@ theorem aufhebung292i_beispiele :
     aufhebung292i (.unpfaendbar 124000) .pfaendung true 100000 (kt 2026 12 1) (kt 2026 12 16) (kt 2027 1 1) 60000 = some .offen ∧
     aufhebungNach292i .wortlaut (.beschraenkt 124000) .aufrechnungKreditgeber true 100000 (kt 2026 12 1) (kt 2026 12 16) (kt 2027 1 1) 60000 = some .nichtGeregelt ∧
     aufhebungNach292i .rechtsprechung (.beschraenkt 124000) .aufrechnungKreditgeber true 100000 (kt 2026 12 1) (kt 2026 12 16) (kt 2027 1 1) 60000 = some .besteht ∧
+    aufhebungNach292i .rechtsprechung (.unpfaendbar 124000) .pfaendung false 100000 (kt 2026 12 1) (kt 2026 12 16) (kt 2027 1 1) 60000 = some .ausgeschlossen ∧
+    aufhebung292i (.unpfaendbar 124000) .pfaendung false 100000 (kt 2026 12 1) (kt 2026 12 16) (kt 2027 1 1) 60000 = some .offen ∧
+    aufhebungNach292i .rechtsprechung (.unpfaendbar 124000) .pfaendung true 100000 (kt 2026 12 1) (kt 2026 12 16) (kt 2027 1 1) 64001 = some .ausgeschlossen ∧
+    aufhebungNach292i .wortlaut (.beschraenkt 124000) .aufrechnungKreditgeber false 100000 (kt 2026 12 1) (kt 2026 12 16) (kt 2027 1 1) 60000 = some .nichtGeregelt ∧
+    aufhebungNach292i .rechtsprechung (.beschraenkt 124000) .aufrechnungKreditgeber false 100000 (kt 2026 12 1) (kt 2026 12 16) (kt 2027 1 1) 60000 = some .ausgeschlossen ∧
     aufhebung292i .andere .pfaendung true 100000 (kt 2026 12 1) (kt 2026 12 16) (kt 2027 1 1) 60000 = some .nichtGeregelt ∧
+    aufhebung292i .andere .pfaendung false 100000 (kt 2026 12 1) (kt 2026 12 16) (kt 2027 1 1) 60000 = some .nichtGeregelt ∧
     aufhebung292i .andere .pfaendung true 100000 (kt 2026 12 1) (kt 2027 1 1) (kt 2027 1 1) 60000 = none := by
   decide
+
+/-- **§ 292i Abs 1 ‚auf Antrag‘ (für alle Eingaben):** Ohne Antrag des Verpflichteten ist die Aufhebung nach jeder Sicht ausgeschlossen oder nicht geregelt, nie zu verfügen. -/
+theorem aufhebung292i_ohne_antrag (s : Sicht5b) (ek : Einkuenfte292i) (g : Eingriff292i) (gh : Nat) (v p n : KalenderTag) (b : Nat)
+    (x : Ausgang) (h : aufhebungNach292i s ek g false gh v p n b = some x) :
+    x = .ausgeschlossen ∨ x = .nichtGeregelt := by
+  unfold aufhebungNach292i at h
+  simp only at h
+  split at h
+  · cases h
+  · split at h
+    · simp only [Option.map_eq_some_iff] at h
+      obtain ⟨_, _, hx⟩ := h
+      exact Or.inr hx.symm
+    · simp only [Option.map_eq_some_iff] at h
+      obtain ⟨_, _, hx⟩ := h
+      subst hx
+      split <;> simp
 
 /-- **§ 292i Abs 1 mit § 291a (Beispiel):** Berechnungsgrundlage 1 500 Euro im Monat, Richtsatz 2026, Sonderzahlungen, keine Unterhaltspflichten: der unpfändbare Teil nach `Existenzminimum.freibetrag`; mehr Exekution führende als Unterhaltsberechtigte: unmöglich. -/
 theorem teil292i_beispiele :
@@ -431,11 +475,18 @@ theorem teil292i_beispiele :
     teil292i (.unterhalt 1) .monat Existenzminimum.richtsatz2026 true 1 150000 = some (freibetrag291b .monat Existenzminimum.richtsatz2026 true 1 1 150000) := by
   decide
 
-/-- **§ 292i Abs 2 (Grenzen):** Zustellung am 24. 11. 2026; der 14. Tag ist der 8. 12. (Feiertag, keine Verschiebung). Am 7. 12. ausgeschlossen, am 8. 12. offen, am 9. 12. nicht geregelt; bei einer juristischen Person sagt Abs 2 nichts. -/
+/-- **§ 292i Abs 2 (Grenzen):** Zustellung am Dienstag, 24. 11. 2026; der 14. Tag ist der 8. 12. (Feiertag, keine Verschiebung auf den 9. 12.). Am 7. 12. ausgeschlossen, am 8. 12. nach der Abstandszählung nicht geregelt, nach den vollen Tagen ausgeschlossen, zusammen offen; am 9. 12. nicht geregelt. Zustellung am Samstag, 28. 11. 2026: der 14. Tag ist Samstag, 12. 12. (offen), der 15. Sonntag, 13. 12.: an ihm sagt Abs 2 nichts mehr dagegen (der Sonntag verschiebt nichts). Bei einer juristischen Person sagt Abs 2 nichts. -/
 theorem leistung292i_grenzen :
+    (freiAb292i .abstand (kt 2026 11 24)).frueh = (kt 2026 12 8).val.toTag ∧
+    (freiAb292i .volleTage (kt 2026 11 24)).spaet = (kt 2026 12 9).val.toTag ∧
     leistung292i true (kt 2026 11 24) (kt 2026 12 7) = .ausgeschlossen ∧
+    leistungNach292i .abstand true (kt 2026 11 24) (kt 2026 12 8) = .nichtGeregelt ∧
+    leistungNach292i .volleTage true (kt 2026 11 24) (kt 2026 12 8) = .ausgeschlossen ∧
     leistung292i true (kt 2026 11 24) (kt 2026 12 8) = .offen ∧
     leistung292i true (kt 2026 11 24) (kt 2026 12 9) = .nichtGeregelt ∧
+    leistung292i true (kt 2026 11 28) (kt 2026 12 11) = .ausgeschlossen ∧
+    leistung292i true (kt 2026 11 28) (kt 2026 12 12) = .offen ∧
+    leistung292i true (kt 2026 11 28) (kt 2026 12 13) = .nichtGeregelt ∧
     leistung292i false (kt 2026 11 24) (kt 2026 12 7) = .nichtGeregelt := by
   decide
 

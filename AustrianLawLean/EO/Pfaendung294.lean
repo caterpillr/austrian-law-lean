@@ -141,12 +141,12 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 294 (194 
 * **§ 294 Abs 4 (`behelf294_einstellung39`):** Für jede Sicht ist die Anzeige des Drittschuldners ein Antrag nach § 39 Abs 2 (`Einstellung39.antrag39`).
 * **§ 295 Abs 4 (`verzeichnis295_ohne47`):** Für alle Eingaben ist ohne die Voraussetzungen des § 47 Abs 1 Z 2 kein Vermögensverzeichnis nach Abs 4 aufzunehmen (‚nicht geregelt‘).
 * **§ 296 (`bewilligung296_grenzen`):** Fahrnisexekution bewilligt am 8. 12. 2025: am 7. 12. 2026 ohne Glaubhaftmachung ausgeschlossen, am Jahrestag offen, ab 9. 12. 2026 nicht geregelt.
-* **§ 298 (`verwahrung298_259`):** Für alle Eingaben rechnet die Verwahrung des Handpfands auf Antrag wie § 259 (`Verwahrung258.verwahrung259`) auf Antrag, bei jeder Eignung zum Erlag.
+* **§ 298 (`verwahrung298_259`):** Für alle Eingaben rechnet die Verwahrung des Handpfands auf Antrag wie § 259 (`Verwahrung258.verwahrung259`) auf Antrag mit derselben Eignung zum Erlag; die Eignung ist Eingabe und wird durchgereicht (keine feste Wertung).
 
 **Annahmen:**
 
-* Kodierung: Pflicht, Befugnis oder Rechtsfolge = `besteht`; ‚nur dann … wenn‘ (§ 296) = notwendige Bedingung; ‚nicht einlassen‘ in der Rechtsprechung zu § 294 = `ausgeschlossen` (keine Abweisung); Schweigen des Textes, ‚wenn‘ ohne ‚nur‘ außerhalb = ‚nicht geregelt‘. Bei `behelf294`, `weiterleitung294`, `aufforderung294` und `antrag298` heißt `besteht` Befugnis, sonst Pflicht.
-* Tage als `KalenderTag`. Bewilligung, Verwalter, Ermittlung, Zugang des Zahlungsverbots (Empfänger, Art, Tag), Konzern, Antrag, Geburtsdatum, natürliche Person, Bekanntgabe, Verzicht, Lauf des Verfahrens, Ladung, Vollzugsversuch, Handpfand und Transport sind Tatsachen; Glaubhaftmachung und Regelmäßigkeit des Bezugs sind Wertungen.
+* Kodierung: Pflicht, Befugnis oder Rechtsfolge = ‚besteht‘; ‚nur dann … wenn‘ (§ 296) = notwendige Bedingung; ‚nicht einlassen‘ in der Rechtsprechung zu § 294 = ‚ausgeschlossen‘ (keine Abweisung); Schweigen des Textes, ‚wenn‘ ohne ‚nur‘ außerhalb = ‚nicht geregelt‘. Bei `behelf294`, `weiterleitung294`, `aufforderung294` und `antrag298` heißt ‚besteht‘ Befugnis, sonst Pflicht.
+* Tage als `KalenderTag`. Bewilligung, Verwalter, Ermittlung, Zugang des Zahlungsverbots (Empfänger, Art, Tag), Konzern, Antrag, Geburtsdatum, natürliche Person, Bekanntgabe, Verzicht, Lauf des Verfahrens, Ladung, Vollzugsversuch, Handpfand und Transport sind Tatsachen; Glaubhaftmachung, Regelmäßigkeit des Bezugs und die Eignung des Handpfands zum gerichtlichen Erlag sind Wertungen.
 * Unmögliche Eingaben ergeben `none`: eine neuerliche Anfrage vor der letzten Abfrage, eine Exekution nach § 295 vor der Bewilligung der Fahrnisexekution, eine Forderung von 0 Cent in § 47 Abs 1 Z 2 (wie `Vermoegensverzeichnis47.z2_47`).
 
 ## Mutationstest
@@ -156,9 +156,11 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 294 (194 
 * `abweisung294`, `neuerlich295`, `bewilligung296`, `fehlendeAngabe297`, vertauschte Argumente von `Zustaendigkeit5b.beide5b`: symmetrisch.
 * `neuerlichNach295`, Reihenfolge in `Wertung.und`: symmetrisch.
 * `bewilligung296` und `fehlendeAngabe297`, Negation einer Eingabe im Aufruf der Wortlaut-Sicht: diese Sicht liest die Eingabe nicht (Spannung, siehe dort).
-* `verwahrung298`, andere Eignung zum Erlag: `Verwahrung258.verwahrung259` liest sie auf Antrag nicht (`verwahrung298_259` gilt für jede Eignung).
+* `verwahrung298` (vor dem Review-Fix): die fest übergebene Eignung zum Erlag geändert; `Verwahrung258.verwahrung259` liest sie auf Antrag nicht. Seit dem Review-Fix ist die Eignung Eingabe und wird durchgereicht (siehe Review-Fix unten).
 
 `abweisung294_beispiele` bricht kein Werkzeug-Mutant, weil `abweisungNach294` keinen gültigen hat; ebenso `bewirktAm294`. Handmutanten (Kopie unter `~/scratch/eo/tmp-B16/hm`): `bewirktAm294` ohne Filter (bricht `gepfaendet294_grenzen`), `abweisungNach294` mit ‚keine Abweisung‘ bei ersichtlichem Nichtbestehen und mit Pflicht nach dem Wortlaut (brechen `abweisung294_beispiele`).
+
+Review-Fix (Befund 7): gezielter Lauf auf `verwahrung298` (`-j 1`, Verzeichnis `~/scratch/mut/eo/fix16/Pfaendung294`): 7 Mutanten, 7 gültig, 7 getötet, 0 überlebt, 0 ungültig.
 
 ## Nicht modelliert
 
@@ -506,10 +508,10 @@ def weiterleitung297 (ersichtlichNichtAnweisend kenntStelle dieselbePerson : Boo
 
 /-! ## Handpfand (§ 298) -/
 
-/-- **§ 298 Satz 1 mit § 259:** Ist das für die gepfändete Forderung bestellte Handpfand in Verwahrung zu nehmen? Ist ein Handpfand bestellt und beantragt der Gläubiger die Verwahrung (Tatsachen), rechnet `Verwahrung258.verwahrung259` auf Antrag (der Transport muss möglich sein); sonst sagt Satz 1 nichts.
+/-- **§ 298 Satz 1 mit § 259:** Ist das für die gepfändete Forderung bestellte Handpfand in Verwahrung zu nehmen? Ist ein Handpfand bestellt und beantragt der Gläubiger die Verwahrung (Tatsachen), rechnet `Verwahrung258.verwahrung259` auf Antrag (der Transport muss möglich sein), mit der Eignung zum gerichtlichen Erlag (Wertung) als Eingabe; auf Antrag liest § 259 sie nicht, sie wird nur durchgereicht, damit keine feste Wertung das Ergebnis bestimmt. Sonst sagt Satz 1 nichts.
     * @key p298/t1/satz1 -/
-def verwahrung298 (handpfand antrag transportNoetig transportBereit : Bool) : Ausgang :=
-  if handpfand && antrag then Verwahrung258.verwahrung259 true .nein transportNoetig transportBereit
+def verwahrung298 (handpfand antrag : Bool) (erlagGeeignet : Wertung) (transportNoetig transportBereit : Bool) : Ausgang :=
+  if handpfand && antrag then Verwahrung258.verwahrung259 true erlagGeeignet transportNoetig transportBereit
   else .nichtGeregelt
 
 /-- Wann der Antrag auf Verwahrung des Handpfands gestellt wird (§ 298 Satz 2). -/
@@ -711,14 +713,16 @@ theorem fehlendeAngabe297_beispiele :
 
 /-- **§ 298 Satz 1 mit § 259 (für alle Eingaben):** Auf Antrag rechnet die Verwahrung des Handpfands wie `Verwahrung258.verwahrung259` auf Antrag, bei jeder Eignung zum Erlag; ohne Antrag oder Handpfand sagt Satz 1 nichts. -/
 theorem verwahrung298_259 (e : Wertung) (h tn tb : Bool) :
-    verwahrung298 true true tn tb = Verwahrung258.verwahrung259 true e tn tb ∧
-    verwahrung298 h false tn tb = .nichtGeregelt ∧ verwahrung298 false h tn tb = .nichtGeregelt := by
-  cases h <;> simp [verwahrung298, Verwahrung258.verwahrung259]
+    verwahrung298 true true e tn tb = Verwahrung258.verwahrung259 true e tn tb ∧
+    verwahrung298 h false e tn tb = .nichtGeregelt ∧ verwahrung298 false h e tn tb = .nichtGeregelt := by
+  cases h <;> simp [verwahrung298]
 
-/-- **§ 298 (Beispiele):** Auf Antrag in Verwahrung, nicht wenn ein nötiger Transport nicht bereitsteht. Antrag verbunden oder nach Bewilligung beim Exekutionsgericht zulässig; vor Bewilligung abgesondert oder bei einem anderen Gericht nicht geregelt. -/
+/-- **§ 298 (Beispiele):** Auf Antrag in Verwahrung, bei jeder Eignung zum Erlag, nicht wenn ein nötiger Transport nicht bereitsteht; ohne Antrag sagt Satz 1 nichts, auch bei Eignung. Antrag verbunden oder nach Bewilligung beim Exekutionsgericht zulässig; vor Bewilligung abgesondert oder bei einem anderen Gericht nicht geregelt. -/
 theorem antrag298_beispiele :
-    verwahrung298 true true false false = .besteht ∧
-    verwahrung298 true true true false = .ausgeschlossen ∧
+    verwahrung298 true true .nein false false = .besteht ∧
+    verwahrung298 true true .offen true true = .besteht ∧
+    verwahrung298 true true .ja true false = .ausgeschlossen ∧
+    verwahrung298 true false .ja false false = .nichtGeregelt ∧
     antrag298 .verbunden = .besteht ∧ antrag298 (.nachBewilligung true) = .besteht ∧
     antrag298 (.nachBewilligung false) = .nichtGeregelt ∧ antrag298 .vorBewilligung = .nichtGeregelt := by
   decide
