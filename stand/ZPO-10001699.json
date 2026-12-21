@@ -126,6 +126,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/EO/Drittschuldnererklaerung300a.lean",
+        "AustrianLawLean/EO/Verwalter308.lean",
         "AustrianLawLean/ZPO/Kosten.lean",
         "AustrianLawLean/ZPO/Kostenersatz41.lean"
       ],
@@ -141,6 +143,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/EO/Drittschuldnererklaerung300a.lean",
+        "AustrianLawLean/EO/Verwalter308.lean",
         "AustrianLawLean/Faelle/Werklohnklage.lean",
         "AustrianLawLean/ZPO/Kosten.lean",
         "AustrianLawLean/ZPO/Kostenersatz41.lean"
@@ -185,6 +189,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/EO/Drittschuldnererklaerung300a.lean",
         "AustrianLawLean/Faelle/Werklohnklage.lean",
         "AustrianLawLean/VfGG/Eingabengebuehr.lean",
         "AustrianLawLean/VwGG/Eingabengebuehr.lean",
@@ -309,7 +314,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/EO/Drittschuldnererklaerung300a.lean",
         "AustrianLawLean/EO/Gewaltschutz.lean",
+        "AustrianLawLean/EO/Ueberweisung303.lean",
+        "AustrianLawLean/EO/Verwalter308.lean",
         "AustrianLawLean/EO/Verwertung269.lean",
         "AustrianLawLean/Faelle/Werklohnklage.lean",
         "AustrianLawLean/UbG/Fristen.lean",
@@ -330,9 +338,13 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/EO/Abbruch277b.lean",
+        "AustrianLawLean/EO/Drittschuldnererklaerung300a.lean",
         "AustrianLawLean/EO/Gewaltschutz.lean",
+        "AustrianLawLean/EO/Ueberweisung303.lean",
         "AustrianLawLean/EO/Verkauf264.lean",
+        "AustrianLawLean/EO/Verwalter308.lean",
         "AustrianLawLean/EO/Verwertung269.lean",
+        "AustrianLawLean/EO/Verwertung317.lean",
         "AustrianLawLean/EO/Verwertungsversuch280.lean",
         "AustrianLawLean/Faelle/Werklohnklage.lean",
         "AustrianLawLean/GlBG/Fristen.lean",
@@ -1174,6 +1186,7 @@
       "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/EO/Pfaendung294.lean",
+        "AustrianLawLean/EO/Verwalter308.lean",
         "AustrianLawLean/ZPO/Zustellungsbevollmaechtigter.lean"
       ]
     },
@@ -2994,6 +3007,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
+        "AustrianLawLean/EO/Verwalter308.lean",
         "AustrianLawLean/ZPO/Streitanhaengigkeit232.lean"
       ]
     },
@@ -3033,6 +3047,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
+        "AustrianLawLean/EO/Verwalter308.lean",
         "AustrianLawLean/ZPO/Klagsaenderung235.lean"
       ]
     },

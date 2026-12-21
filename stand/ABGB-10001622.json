@@ -194,6 +194,7 @@
         "AustrianLawLean/BTVG/Ruecktritt.lean",
         "AustrianLawLean/EAVG/Rechtsfolge.lean",
         "AustrianLawLean/EAVG/Vorlage.lean",
+        "AustrianLawLean/EO/Verwertung317.lean",
         "AustrianLawLean/EisbBFG/Entschaedigung.lean",
         "AustrianLawLean/Faelle/Bahnverspaetung.lean",
         "AustrianLawLean/Faelle/BewerbungBetriebBeendigung.lean",
