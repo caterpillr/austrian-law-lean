@@ -166,7 +166,7 @@ Das Modul `Erloes282b` bildet §§ 282b bis 288 EO in Definitionen und Sätzen a
 
 ## Mutationstest
 
-Werkzeug `tools/mutiere.py` mit `-j 1`, Verzeichnis `~/scratch/mut/eo/Erloes282b`. Erster Lauf: 213 Mutanten, 182 gültig, 174 getötet, 8 überlebt, 31 ungültig (Fehler in einer Definition). Echt waren die zwei Überlebenden in `verwendung286a` (14 Tage durch 13 oder 15 ersetzt); seither prüft `ausfolgung286a_feiertag` auch die Verwendung nach Abs 5 am 8., 9. und 10. 12. 2026, nach einer rechtzeitigen Antwort und bei einer Antwort vor der Anfrage. Zweiter voller Lauf: 213 Mutanten, 186 gültig, 180 getötet, 6 überlebt, 27 ungültig. Die sechs Überlebenden sind gleichwertig:
+Werkzeug `tools/mutiere.py` mit `-j 1`, Verzeichnis `~/scratch/mut/eo/Erloes282b`. Erster Lauf: 213 Mutanten, 182 gültig, 174 getötet, 8 überlebt, 31 ungültig (Fehler in einer Definition). Echt waren die zwei Überlebenden in `verwendung286a` (14 Tage durch 13 oder 15 ersetzt); seither prüft `ausfolgung286a_feiertag` auch die Verwendung nach Abs 5 am 8., 9. und 10. 12. 2026, nach einer rechtzeitigen Antwort und bei einer Antwort vor der Anfrage. Zweiter voller Lauf: 213 Mutanten, 186 gültig, 180 getötet, 6 überlebt, 27 ungültig. Nach dem Review (Verlängerung nach § 282a Abs 2 in `ladungGlaeubiger285`) Nachlauf `--def ladungGlaeubiger285`: 6 Mutanten, 4 gültig, 4 getötet, 0 überlebt, 2 ungültig. Die sechs Überlebenden sind gleichwertig:
 
 * `betrag282b`, `uebergabe283` und `rest284` mit `<` statt `≤` beim Abzug: bei Gleichheit gibt auch der Zweig der Subtraktion null.
 * `rest284` mit ‚zuerkannt minus bestimmt‘ in der Bedingung: liegt die erlegte Summe nicht über der Summe beider Kosten, gibt auch der andere Zweig null; liegt sie darüber, liegt sie auch über dem Unterschied.
@@ -390,13 +390,13 @@ def ladung285 (w : Weg285) : Person285 → Ausgang
     if w = .verteilung285 && geladen then .besteht else .nichtGeregelt
   | .andere => .nichtGeregelt
 
-/-- **§ 285 Abs 3 Satz 2 mit § 256 Abs 2:** Die Ladung eines ersichtlichen, nicht vollständig befriedigten Gläubigers, mit dem Erlöschen seines Pfandrechts am Tag der Ladung über `Pfaendung253.erloeschen256` (je Lesart des § 256). `none` wie dort.
+/-- **§ 285 Abs 3 Satz 2 mit § 256 Abs 2:** Die Ladung eines ersichtlichen, nicht vollständig befriedigten Gläubigers, mit dem Erlöschen seines Pfandrechts am Tag der Ladung über `Pfaendung253.erloeschen256` (je Lesart des § 256, mit der Verlängerung nach § 282a Abs 2 in Tagen, etwa aus `Verwertungsversuch280.fristEndeNach282a`; ohne Aufschiebung null). `none` wie dort.
     * @key p285/abs3/satz2 -/
 def ladungGlaeubiger285 (w : Weg285) (l : Pfaendung253.Lesart256) (k : Fristkalender) (sicherung : Bool)
-    (pfaendung : KalenderTag) (vollstreckbar : Option KalenderTag) (hemmungTage aufschiebungTage : Nat)
+    (pfaendung : KalenderTag) (vollstreckbar : Option KalenderTag) (hemmungTage aufschiebungTage verlaengerungTage : Nat)
     (nichtGehoerigFortgesetzt : Wertung) (befriedigt : Bool) (tag : KalenderTag) : Option Ausgang :=
-  (Pfaendung253.erloeschen256 l k sicherung pfaendung vollstreckbar hemmungTage aufschiebungTage nichtGehoerigFortgesetzt
-    tag).map fun e => ladung285 w (.glaeubiger true befriedigt e)
+  (Pfaendung253.erloeschen256 l k sicherung pfaendung vollstreckbar hemmungTage aufschiebungTage verlaengerungTage
+    nichtGehoerigFortgesetzt tag).map fun e => ladung285 w (.glaeubiger true befriedigt e)
 
 /-- Was die Berücksichtigung auf Grund einer bewilligten Versteigerung hindert (§ 285 Abs 3 Satz 6). -/
 inductive Hindernis285 where
@@ -696,11 +696,15 @@ theorem ladung285_beispiele :
 theorem ladung285_uebergabe (p : Person285) : ladung285 .uebergabe283 p = .nichtGeregelt := by
   cases p <;> simp [ladung285]
 
-/-- **§ 285 Abs 3 Satz 2 mit § 256 Abs 2 (Beispiele):** Pfändung am 10. 1. 2024, nicht gehörig fortgesetzt: am 1. 12. 2026 ist das Pfandrecht erloschen, der Gläubiger nicht nach Satz 2 zu laden; am 1. 12. 2025 noch zu laden. -/
+/-- **§ 285 Abs 3 Satz 2 mit § 256 Abs 2 (Beispiele):** Pfändung am 10. 1. 2024, nicht gehörig fortgesetzt: am 1. 12. 2026 ist das Pfandrecht erloschen, der Gläubiger nicht nach Satz 2 zu laden; am 1. 12. 2025 noch zu laden. Pfändung am 8. 10. 2024, Ladung am 20. 11. 2026: ohne Aufschiebung erloschen, nicht zu laden; mit 61 Tagen Aufschiebung nach § 282a Abs 2 läuft die Frist noch, zu laden. -/
 theorem ladungGlaeubiger285_beispiele :
-    ladungGlaeubiger285 .verteilung285 .hemmt kalender2026 false (kt 2024 1 10) none 0 0 .ja false (kt 2026 12 1) =
+    ladungGlaeubiger285 .verteilung285 .hemmt kalender2026 false (kt 2024 1 10) none 0 0 0 .ja false (kt 2026 12 1) =
       some .nichtGeregelt ∧
-    ladungGlaeubiger285 .verteilung285 .hemmt kalender2026 false (kt 2024 1 10) none 0 0 .ja false (kt 2025 12 1) =
+    ladungGlaeubiger285 .verteilung285 .hemmt kalender2026 false (kt 2024 1 10) none 0 0 0 .ja false (kt 2025 12 1) =
+      some .besteht ∧
+    ladungGlaeubiger285 .verteilung285 .hemmt kalender2026 false (kt 2024 10 8) none 0 0 0 .ja false (kt 2026 11 20) =
+      some .nichtGeregelt ∧
+    ladungGlaeubiger285 .verteilung285 .hemmt kalender2026 false (kt 2024 10 8) none 0 0 61 .ja false (kt 2026 11 20) =
       some .besteht := by
   decide
 
