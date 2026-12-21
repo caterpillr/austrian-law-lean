@@ -1535,6 +1535,7 @@ FRAGEN_GRUPPE = {
     "Verbraucherkauf, Fernabsatz und Gewährleistung": 4, "Erbrecht und Pflichtteil": 1, "Arbeitsrecht": 2,
     "Straßenverkehr": 6, "Zuständigkeit von Bund und Ländern": 7,
     "Monatsfrist": 6,  # AustrianLawLean/Fragen/Monatsfrist.lean
+    "JahresfristObergrenze": 6,  # AustrianLawLean/Fragen/JahresfristObergrenze.lean
     "Bautraeger": 3,  # AustrianLawLean/Fragen/Bautraeger.lean
     "Teilzeitnutzung": 4,  # AustrianLawLean/Fragen/Teilzeitnutzung.lean
     "StartUpBeteiligung": 2,  # AustrianLawLean/Fragen/StartUpBeteiligung.lean (Arbeitnehmerbesteuerung)
