@@ -31,7 +31,7 @@ Je Bild außerdem: jeder Knoten ist ein Link, das Diagramm ist wohlgeformt.
 * `zitate.py`, `zitate_gate.py`, `hinweise.py`, `verify/kernlogik.py`, `module_erzeugen.py --pruefen`, `stpo_verweise.py --pruefen`, `test_stpo_verweise`, `test_zpo_verweise`, `test_module_erzeugen`: OK.
 * Die Blockzitate der Seite stehen wörtlich in den Modulköpfen.
 * Seite gebaut (`site/build.py --daten`, Astro) ohne API-Index und ohne API-Dokumentation: relative Links und Anker der Seite (ohne `docs/`) lösen auf; die 38 Deklarationen hinter den
-  `docs/`-Links und die 15 Namen in Code-Schrift per Lean geprüft (vorhanden, im genannten Modul). **Nicht gelaufen:** `verify/check_links.sh`, Gate, Vollbau.
+  `docs/`-Links und die 15 Namen in Code-Schrift per Lean geprüft (vorhanden, im genannten Modul). Vollbau und `verify/check_links.sh` siehe „Gate“.
 * Seite 200 KB (Hinweisgrenze 100 KB, Fehler ab 1 MB).
 * **Nicht geprüft:** Ansicht im Browser (auch Dunkelmodus); die Bilder wurden als PNG angesehen. Dunkelmodus beruht auf dem vorhandenen CSS-Filter wie bei der ZPO.
 
@@ -66,4 +66,10 @@ Review: `reviews/2026-12-21-stpo-diagramme-review.md`. Alle 18 Befunde am Text g
 | 18 | Nur teilweise: `stpo_verweise.py` nimmt `KOPF` und `ohne_fassung` aus `zpo_verweise.py`. `main`/`erzeugen`, die Kantensammlung und die beiden `…_ohne_verweis` in `site/build.py` bleiben offen. |
 
 Proben zu 11 bis 13 (abgeänderte Diagramme, nicht im Repo): je eine fehlende, falsch gehängte und zusätzliche Kante; alle Prüfungen ergaben `false`.
-Mutation der geänderten Funktionen in `Beendigung`: 6 Mutanten, 5 gültig, 5 getötet, 1 ungültig. Nicht gelaufen: Gate, Vollbau, `check_links.sh`, Ansicht im Browser.
+Mutation der geänderten Funktionen in `Beendigung`: 6 Mutanten, 5 gültig, 5 getötet, 1 ungültig.
+
+## Gate
+
+Volles Gate auf 722bd093 (main 059b64de eingemergt), alle 18 Prüfungen grün, einschließlich Vollbau, `check_links.sh` und der
+31 Negativkontrollen (alle abgelehnt, 1944 s). Die Bilder Ablauf und Rechtsmittel wurden nach der Behebung neu gerendert und angesehen,
+die Seite selbst nicht im Browser.
