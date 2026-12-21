@@ -5,13 +5,13 @@ import AustrianLawLean.StGB.UnterlassungVerhinderung
 
 Fassung: wie `StGB.UnterlassungVerhinderung` (RIS, geltende Fassung am 13. Dezember 2026; § 286 `NOR12029835`, § 287 `NOR40173728`, Gesetzesnummer `10002296`).
 Dort stehen Beispiele und Einzelwerte; dieses Modul beweist für **alle** Eingaben, was dort nur an einzelnen Werten gezeigt ist: Welche Freiheitsstrafen der Rahmen mit Deckel zulässt (Satz 2 beider Paragraphen),
-wo genau die Schwelle „ein Jahr übersteigend“ liegt, dass ein feststehendes Fehlen eines Merkmals ein offenes anderes schlägt (AGENTS.md: feststehend schlägt offen), dass ein feststehender
+wo genau die Schwelle ‚ein Jahr übersteigend‘ liegt, dass ein feststehendes Fehlen eines Merkmals ein offenes anderes schlägt (AGENTS.md: feststehend schlägt offen), dass ein feststehender
 Ausschluss des Abs 2 die Strafbarkeit aufhebt, und wie die Indizstufen der Blutalkoholkonzentration verlaufen.
 
 Der Wortlaut der Paragraphen steht im Kopf von `StGB.UnterlassungVerhinderung` (hier kein neues Zitat).
 
 Keine neue Auslegung: Alles hier folgt aus den Definitionen und Annahmen des Moduls `StGB.UnterlassungVerhinderung` (Obergrenze des Strafrahmens der nicht verhinderten Tat als Schwelle: Annahme dort).
-Sätze, die nur eine Definition entfalten, sind als „ausgewiesen“ gekennzeichnet.
+Sätze, die nur eine Definition entfalten, sind als ‚ausgewiesen‘ gekennzeichnet.
 
 ## Rechtsprechung
 
@@ -29,7 +29,7 @@ Keine belegte Spannung (keine Rechtsprechung gelesen).
   Merkmalen (`unterlassen_ab_dreizehn_muster`).
 * **Feststehend schlägt offen (`unterlassen_nein_schlaegt_offen`, `rausch_nein_schlaegt_offen`):** Verneint der Aufrufer ein Merkmal, ist der Tatbestand nicht erfüllt, gleich wie die übrigen Merkmale belegt sind.
 * **Ausschluss des Abs 2 (`unterlassen_ausschluss_hebt_auf`):** Steht ein Ausschlussgrund fest, ist der Täter nicht zu bestrafen, außer ein Tatbestandsmerkmal steht als fehlend fest.
-* **Ergebnis des § 287 ist nie „nicht zu bestrafen“ (`rausch_nie_nichtZuBestrafen`)**, weil § 287 keinen Ausschlussgrund kennt; das Modell setzt dort `.nein` (Annahme des Moduls).
+* **Ergebnis des § 287 ist nie ‚nicht zu bestrafen‘ (`rausch_nie_nichtZuBestrafen`)**, weil § 287 keinen Ausschlussgrund kennt; das Modell setzt dort `.nein` (Annahme des Moduls).
 * **Indiz (`indiz_gdw`, `indiz_monoton`):** Die Stufen der Blutalkoholkonzentration sind monoton und die Grenzen liegen genau bei 25 und 30 Zehntelpromille.
 
 **Annahmen:** wie in `StGB.UnterlassungVerhinderung`; die Blutalkoholkonzentration in Zehntelpromille.
@@ -107,7 +107,7 @@ theorem rahmen286Gedeckelt_bis (t : Nat) :
   simp [rahmen286Gedeckelt]
   omega
 
-/-! ### Die Schwelle „ein Jahr übersteigend“ -/
+/-! ### Die Schwelle ‚ein Jahr übersteigend‘ -/
 
 /-- **Satz (Schwelle, für alle Obergrenzen):** `uebersteigtEinJahr h` gilt genau dann, wenn `h` mindestens 13 Monate beträgt. Ausgewiesen als Entfaltung von
     `decide`; der Nutzen liegt im Folgenden (`unterlassen_bis_zwoelf_kein_tatbestand`). -/
@@ -172,7 +172,7 @@ theorem unterlassen_nein_schlaegt_offen (u : Unterlassen)
   rw [ht]
   rfl
 
-/-- Beispiel zu `unterlassen_nein_schlaegt_offen`: Der Vorsatz ist verneint, alles andere offen (Voreinstellung): kein Tatbestand, nicht „offen“. -/
+/-- Beispiel zu `unterlassen_nein_schlaegt_offen`: Der Vorsatz ist verneint, alles andere offen (Voreinstellung): kein Tatbestand, nicht ‚offen‘. -/
 theorem unterlassen_nein_beispiel :
     ({ tatHoechststrafeMonate := 13, vorsatzVorsatztat := .nein } : Unterlassen).beurteile = .keinTatbestand := by
   decide
@@ -277,7 +277,7 @@ theorem indiz_monoton (a b : Nat) (h : a ≤ b) : (indiz a).rang ≤ (indiz b).r
   by_cases ha1 : 30 ≤ a <;> by_cases ha2 : 25 ≤ a <;> by_cases hb1 : 30 ≤ b <;> by_cases hb2 : 25 ≤ b <;>
     simp [ha1, ha2, hb1, hb2, Indiz.rang] <;> omega
 
-/-- Beispiel zu `indiz_monoton`: 2,4, 2,5, 3,0 Promille steigen von keinem Indiz über „nur in besonderen Fällen“ zu „indiziert“. -/
+/-- Beispiel zu `indiz_monoton`: 2,4, 2,5, 3,0 Promille steigen von keinem Indiz über ‚nur in besonderen Fällen‘ zu ‚indiziert‘. -/
 theorem indiz_monoton_beispiel :
     (indiz 24).rang = 0 ∧ (indiz 25).rang = 1 ∧ (indiz 30).rang = 2 := by
   decide

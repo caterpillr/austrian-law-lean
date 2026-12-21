@@ -3,7 +3,7 @@ import AustrianLawLean.StGB.UnterlassungVerhinderungAllaussagen
 /-!
 # Fragen: Unterlassung der Verhinderung und Volltrunkenheit (§§ 286, 287 StGB)
 
-Beispielfragen an `StGB.UnterlassungVerhinderungAllaussagen`. Die Antworten gelten im Modell (siehe Dateikopf von `StGB.UnterlassungVerhinderung`: die Schwelle „ein Jahr übersteigend“
+Beispielfragen an `StGB.UnterlassungVerhinderungAllaussagen`. Die Antworten gelten im Modell (siehe Dateikopf von `StGB.UnterlassungVerhinderung`: die Schwelle ‚ein Jahr übersteigend‘
 nimmt die Obergrenze des Strafrahmens der nicht verhinderten Tat). Keine Rechtsauskunft. Siehe README.
 -/
 
