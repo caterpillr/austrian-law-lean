@@ -13,21 +13,21 @@ Zahlen oder einer Personenliste.
 
 * **§ 14a und § 16, Übergang nie über die Grenzen des Gesetzes:** Der Übergang auf Bund oder Träger ist nie größer als die Minderung und nie größer als der
   nachzuzahlende Betrag (`uebergang14a_le_minderung`, `uebergang14a_le_nachzuzahlen`), ohne Geltendmachung null und mit ihr genau dann null, wenn Minderung oder Nachzahlung
-  null sind (`uebergang14a_gdw_null`, die Umkehrung steht in `uebergang14a_ohne_geltendmachung`); beide Beträge wirken nie gegen den Übergang
+  null sind (`uebergang14a_gdw_null`; der Sonderfall ohne Geltendmachung steht in `uebergang14a_ohne_geltendmachung`); beide Beträge wirken nie gegen den Übergang
   (`uebergang14a_mono`). Beim Schadenersatz gilt dasselbe für Ersatzanspruch und Pflegegeld (`uebergangSchadenersatz_le_ersatz`, `…_le_pflegegeld`, `…_mono`).
 * **§ 16 Abs 2, Anrechnung und Rest:** Die Anrechnung übersteigt weder die Zahlung in Unkenntnis noch den übergegangenen Betrag (`angerechneterErsatz_le`); der Rest ist
-  genau dann null, wenn die Zahlung den übergegangenen Betrag deckt (`rest_gdw_null`), und sinkt nie, wenn mehr gezahlt wurde (`rest_anti`). Auch zusammen mit dem
+  genau dann null, wenn die Zahlung den übergegangenen Betrag deckt (`rest_gdw_null`), und steigt nie, wenn mehr gezahlt wurde (`rest_anti`). Auch zusammen mit dem
   Pflegegeld-Deckel bleibt der Rest höchstens beim Pflegegeld aus dem Anlass (`rest_le_pflegegeld`).
-* **Fristen der §§ 14a, 18a und 19 im AVG-Zweig:** Das Ende der Vierwochenfrist liegt nie vor dem gleichen Wochentag vier Wochen später (`geltendmachungEnde_ge`); wer
+* **Fristen der §§ 14a und 19 im AVG-Zweig** (§ 24 BPGG macht den ASVG-Zweig zum Regelfall, die Sätze gelten für den AVG-Zweig; die Fristen der §§ 16 Abs 4 und 18a Abs 4 haben hier keinen Satz): Das Ende der Vierwochenfrist liegt nie vor dem gleichen Wochentag vier Wochen später (`geltendmachungEnde_ge`); wer
   binnen 28 Tagen geltend macht, ist bei jedem Kalender rechtzeitig (`rechtzeitig_binnen_28_tagen`); ein früheres Datum ist nie schlechter (`rechtzeitig_anti`). Im
   ASVG-Zweig bleibt die Rechtzeitigkeit für jeden Kalender und jedes Datum offen (`rechtzeitig_asvg_offen`). Das Ende der Sechsmonatsfrist des § 19 liegt nie vor dem rechnerischen
   Tag (`antragEnde_ge`).
 * **§ 18a, Monate:** Auszahlung beginnt nie vor dem Monat nach dem Antrag und nie vor dem Beginn der Karenz (`auszahlungAbMonat_ge_antrag`, `auszahlungAbMonat_ge_beginn`); der Vorschuss
   beginnt nie später als die Auszahlung und höchstens einen Monat früher (`vorschuss_le_auszahlung`, `auszahlung_le_vorschuss_plus_eins`), und zwar genau dann einen Monat früher,
   wenn der Antrag nicht vor dem Beginn der Karenz gestellt wurde (`auszahlung_gdw_vorschuss_plus_eins`).
-* **§ 18a, Vorschuss:** Zusammen mit Zuerkanntem und anrechenbaren Leistungen deckt der Mindestvorschuss immer den Betrag, den das Gesetz nennt (Stufe 4 bei zuerkannter Stufe 3 bis 7,
-  sonst Stufe 3; `mindestvorschuss_deckt`), ist null genau dann, wenn schon das Zuerkannte und Anrechenbare ihn deckt (`mindestvorschuss_gdw_null`), und sinkt nie, wenn mehr zuerkannt oder angerechnet
-  wird (`mindestvorschuss_anti_zuerkannt`, `mindestvorschuss_anti_anrechenbar`). Mit den Beträgen 2026 gibt es bei zuerkannter Stufe 4 bis 7 nie einen Vorschuss, gleich welche
+* **§ 18a, Vorschuss:** Zusammen mit Zuerkanntem und anrechenbaren Leistungen deckt der Mindestvorschuss im Modell (Lesart Abzug) immer den Betrag, den das Gesetz nennt (Stufe 4 bei zuerkannter Stufe 3 bis 7,
+  sonst Stufe 3; `mindestvorschuss_deckt`), ist null genau dann, wenn schon das Zuerkannte und Anrechenbare ihn deckt (`mindestvorschuss_gdw_null`), und steigt nie, wenn mehr zuerkannt oder angerechnet
+  wird (`mindestvorschuss_anti_zuerkannt`, `mindestvorschuss_anti_anrechenbar`). Mit den Beträgen 2026 und der Lesart des Ausgangsmoduls (Abzug des Zuerkannten) gibt es bei zuerkannter Stufe 4 bis 7 nie einen Vorschuss, gleich welche
   anrechenbare Leistung (`mindestvorschuss_2026_ab_stufe_4`), und bei Stufe 3 höchstens den Unterschied zur Stufe 4 (`mindestvorschuss_2026_stufe_3`). Der Rest nach dem Vorschuss
   (`restNachVorschuss`): Rest und Vorschuss ergeben mindestens das Gebührende, bei nicht überzahltem Vorschuss genau (`rest_nach_vorschuss_gdw`).
 * **§ 19, Rangordnung beim Tod, für jede Personenliste:** Wer allein überwiegend ohne Entgelt gepflegt hat (natürliche Person, Z 1) und rechtzeitig beantragt, ist allein berechtigt, gleich welche
@@ -49,14 +49,14 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung festgestellt.
 
 ## Befunde
 
-* **Der Übergang kann nie mehr nehmen, als nachzuzahlen ist** (`uebergang14a_le_nachzuzahlen`, mit `uebergang14a_laesst_dem_bezieher`: Übergang und der dem Bezieher verbleibende Rest ergeben genau die Nachzahlung). Annahme: Die Geltendmachung ist eine Tatsache
+* **Der Übergang kann nie mehr nehmen, als nachzuzahlen ist** (`uebergang14a_le_nachzuzahlen`, `uebergang14a_laesst_dem_bezieher` ist ausgewiesen: Folgerung im Modell, § 14a sagt nichts über den Rest der Nachzahlung). Annahme: Die Geltendmachung ist eine Tatsache
   (Parameter), der Entscheidungsträger macht den Übergang geltend; die Rechtzeitigkeit prüft `geltendmachungRechtzeitig`.
-* **Ein Vorschuss nach § 18a kann bei Stufe 4 und höher nicht vorkommen** (`mindestvorschuss_2026_ab_stufe_4`): Unter der Lesart des Ausgangsmoduls (das zuerkannte Pflegegeld wird vom Mindestbetrag abgezogen) ist der Mindestvorschuss dann null, weil das
-  zuerkannte Pflegegeld den Betrag der Stufe 4 schon erreicht. Das gilt für die Beträge 2026; für andere Jahre verlangt der Satz `mindestvorschuss_gdw_null` die Prüfung `Betrag ≤ Zuerkanntes + Anrechenbares`.
-* **Die Lücke zwischen Vorschuss und Auszahlung ist höchstens ein Monat** (`vorschuss_le_auszahlung`, `auszahlung_le_vorschuss_plus_eins`): Der Antragsmonat selbst bekommt nur den Vorschuss, nicht die geänderte Auszahlung.
+* **Im Modell (Lesart Abzug des Zuerkannten) kommt bei Stufe 4 und höher kein Vorschuss nach § 18a vor** (`mindestvorschuss_2026_ab_stufe_4`): Unter der Lesart des Ausgangsmoduls (das zuerkannte Pflegegeld wird vom Mindestbetrag abgezogen) ist der Mindestvorschuss dann null, weil das
+  zuerkannte Pflegegeld den Betrag der Stufe 4 schon erreicht. Damit läuft der Halbsatz „Vorschüsse mindestens in Höhe des Pflegegeldes der Stufe 4“ (§ 18a Abs 3) für Stufe 4 bis 7 leer; das ist ein Hinweis, dass die Lesart fraglich ist (Vorschuss als Erhöhung statt Aufstockung bis zum Mindestbetrag). Die Gegenlesart ist hier nicht modelliert; das Gesetz entscheidet nicht. Das gilt für die Beträge 2026; für andere Jahre verlangt der Satz `mindestvorschuss_gdw_null` die Prüfung `Betrag ≤ Zuerkanntes + Anrechenbares`.
+* **Die Lücke zwischen Vorschuss und Auszahlung ist höchstens ein Monat** (`vorschuss_le_auszahlung`, `auszahlung_le_vorschuss_plus_eins`): Beginnt die Karenz nicht nach dem Antragsmonat (`auszahlung_gdw_vorschuss_plus_eins`), bekommt der Antragsmonat nur den Vorschuss, nicht die geänderte Auszahlung; beginnt sie später, beide erst ab Karenzbeginn.
 * **Ein Antrag in der Rangordnung schließt `offen` und Nachlass aus** (`berechtigte_antrag_im_rang`). `offen` heißt im Modell, dass nur nachrangige Personen beantragt haben; dort schweigt § 19 (Ausgangsmodul, Annahmen), und der Satz zeigt, dass diese Lücke nie entsteht, sobald ein
   Rangberechtigter beantragt.
-* **Überzahlung durch Vorschuss ist nicht geregelt** (`restNachVorschuss` rechnet nie unter null): Ist der Vorschuss höher als das gebührende Pflegegeld, sagt § 18a Abs 3 Satz 4 und 5 nichts über die Rückforderung des Überschusses; der Satz `rest_nach_vorschuss_gdw` gilt deshalb nur für nicht überzahlte Vorschüsse (Voraussetzung `vorschuss ≤ gebuehrend`).
+* **§ 18a Abs 3 Satz 4 und 5 regeln die Überzahlung durch Vorschuss nicht** (`restNachVorschuss` rechnet nie unter null; ob § 11 BPGG, Rückforderung, einen überzahlten Vorschuss erfasst, ist nicht geprüft): Ist der Vorschuss höher als das gebührende Pflegegeld, sagt § 18a Abs 3 Satz 4 und 5 nichts über die Rückforderung des Überschusses; der Satz `rest_nach_vorschuss_gdw` gilt deshalb nur für nicht überzahlte Vorschüsse (Voraussetzung `vorschuss ≤ gebuehrend`).
 
 **Annahmen:** wie im Ausgangsmodul (Beträge und Jahr Parameter, Fristen im AVG-Zweig mit § 33 Abs 2 AVG als Parameter `Kalender`, ASVG-Fristen offen).
 
@@ -104,7 +104,7 @@ theorem uebergang14a_mono (g : Bool) {m m' n n' : Nat} (hm : m ≤ m') (hn : n �
   unfold uebergang14a
   split <;> omega
 
-/-- Übergang und der dem Bezieher verbleibende Rest der Nachzahlung ergeben genau die Nachzahlung: Es geht nichts verloren und nichts über. -/
+/-- Ausgewiesen (Folgerung aus `uebergang14a_le_nachzuzahlen`; § 14a sagt nichts über den Rest): Übergang und die um ihn gekürzte Nachzahlung ergeben genau die Nachzahlung. -/
 theorem uebergang14a_laesst_dem_bezieher (g : Bool) (m n : Nat) : (n - uebergang14a g m n) + uebergang14a g m n = n := by
   have := uebergang14a_le_nachzuzahlen g m n
   omega
@@ -130,8 +130,8 @@ theorem uebergangSchadenersatz_mono {e e' p p' : Nat} (he : e ≤ e') (hp : p �
     uebergangSchadenersatz e p ≤ uebergangSchadenersatz e' p' := by
   unfold uebergangSchadenersatz; omega
 
-/-- Anwendung von RS0133405 (OGH 2Ob67/20x): Bei einer Erhöhung eines schon bezogenen Pflegegeldes `p₀` auf `p₁` (der Aufrufer setzt als `pflegegeldAusAnlass` den
-Unterschied ein: Anwendung) geht höchstens der Erhöhungsbetrag über und nie mehr, als bei Zugrundelegung des ganzen Pflegegeldes `p₁` überginge. -/
+/-- Ausgewiesen (Instanz von `uebergangSchadenersatz_le_pflegegeld` und `uebergangSchadenersatz_mono`; der Rechtssatz steckt allein in der Wahl der Eingabe). Zu RS0133405 (OGH 2Ob67/20x, Anwendung): Bei einer unfallbedingten Erhöhung eines schon bezogenen Pflegegeldes `p₀` auf `p₁` (der Aufrufer setzt als `pflegegeldAusAnlass` den
+Unterschied ein: Anwendung; Annahme: die ganze Erhöhung ist unfallbedingt) geht höchstens der Erhöhungsbetrag über und nie mehr, als bei Zugrundelegung des ganzen Pflegegeldes `p₁` überginge. -/
 theorem uebergangSchadenersatz_bei_erhoehung (e p0 p1 : Nat) :
     uebergangSchadenersatz e (p1 - p0) ≤ p1 - p0 ∧ uebergangSchadenersatz e (p1 - p0) ≤ uebergangSchadenersatz e p1 := by
   unfold uebergangSchadenersatz; omega
@@ -169,7 +169,7 @@ theorem geltendmachungEnde_ge (k : Kalender) (t e : Tag) (h : geltendmachungEnde
   have := verschiebe_nie_frueher k maxVerschiebung (t + 7 * 4)
   unfold fristEndeWochen; omega
 
-/-- Wer binnen 28 Tagen nach Einlangen der Verständigung geltend macht, ist im AVG-Zweig bei jedem Kalender rechtzeitig. -/
+/-- Wer spätestens 28 Tage nach Einlangen der Verständigung geltend macht, ist im AVG-Zweig bei jedem Kalender rechtzeitig. -/
 theorem rechtzeitig_binnen_28_tagen (k : Kalender) (t a : Tag) (h : a ≤ t + 28) :
     geltendmachungRechtzeitig .avg k t a = some true := by
   have hg := geltendmachungEnde_ge k t (fristEndeWochen k t 4) rfl
@@ -183,7 +183,7 @@ theorem rechtzeitig_anti (k : Kalender) (t : Tag) {a a' : Tag} (h : a ≤ a') (h
   simp only [geltendmachungRechtzeitig, geltendmachungEnde, nachVerfahren, Option.map_some, Option.some.injEq, decide_eq_true_eq] at hr ⊢
   exact Nat.le_trans h hr
 
-/-- Im ASVG-Zweig bleibt die Rechtzeitigkeit für jeden Kalender und jedes Datum offen (`none`), nie „ja“ oder „nein“. -/
+/-- Ausgewiesen (folgt aus `nachVerfahren`): Im ASVG-Zweig bleibt die Rechtzeitigkeit für jeden Kalender und jedes Datum offen (`none`), nie „ja“ oder „nein“. -/
 theorem rechtzeitig_asvg_offen (k : Kalender) (t a : Tag) : geltendmachungRechtzeitig .asvg k t a = none := by
   simp [geltendmachungRechtzeitig, geltendmachungEnde, nachVerfahren]
 
@@ -202,6 +202,15 @@ example :
     geltendmachungRechtzeitig .avg kalender2026 (tagNr 2026 12 2) (tagNr 2026 12 2 + 28) = some true ∧
     geltendmachungRechtzeitig .avg kalender2026 (tagNr 2026 12 2) (tagNr 2026 12 2 + 29) = some false ∧
     geltendmachungRechtzeitig .asvg kalender2026 (tagNr 2026 12 2) (tagNr 2026 12 2) = none := by
+  decide +kernel
+
+/-- Mit Feiertag: Einlangen Freitag, 4. 12. 2026; die vier Wochen enden rechnerisch am Freitag, 1. 1. 2027 (Neujahr), das Ende verschiebt sich auf Montag, 4. 1. 2027; die
+Geltendmachung am 4. 1. ist rechtzeitig, am 5. 1. nicht. Die Sechsmonatsfrist nach dem Tod am 14. 11. 2025 endet am 15. 5. 2026 (Christi Himmelfahrt verschoben). -/
+example :
+    geltendmachungEnde .avg kalender2026 (tagNr 2026 12 4) = some (tagNr 2027 1 4) ∧
+    geltendmachungRechtzeitig .avg kalender2026 (tagNr 2026 12 4) (tagNr 2027 1 4) = some true ∧
+    geltendmachungRechtzeitig .avg kalender2026 (tagNr 2026 12 4) (tagNr 2027 1 5) = some false ∧
+    antragEnde .avg kalender2026 ⟨2025, 11, 14⟩ = some (tagNr 2026 5 15) := by
   decide +kernel
 
 /-! ## § 18a: Monate und Vorschuss -/
@@ -252,12 +261,12 @@ theorem mindestvorschuss_gdw_null (b : Betraege) (s : Stufe) (z a : Nat) :
     mindestvorschuss b s z a = 0 ↔ (if 3 ≤ s.nr then b.s4 else b.s3) ≤ z + a := by
   rw [mindestvorschuss_eq]; omega
 
-/-- Mehr Zuerkanntes verkleinert den Vorschuss nie (Lesart des Ausgangsmoduls: Abzug). -/
+/-- Mehr Zuerkanntes vergrößert den Vorschuss nie (Lesart des Ausgangsmoduls: Abzug). -/
 theorem mindestvorschuss_anti_zuerkannt (b : Betraege) (s : Stufe) {z z' : Nat} (a : Nat) (h : z ≤ z') :
     mindestvorschuss b s z' a ≤ mindestvorschuss b s z a := by
   rw [mindestvorschuss_eq, mindestvorschuss_eq]; omega
 
-/-- Mehr anrechenbare Leistungen verkleinern den Vorschuss nie. -/
+/-- Mehr anrechenbare Leistungen vergrößern den Vorschuss nie. -/
 theorem mindestvorschuss_anti_anrechenbar (b : Betraege) (s : Stufe) (z : Nat) {a a' : Nat} (h : a ≤ a') :
     mindestvorschuss b s z a' ≤ mindestvorschuss b s z a := by
   rw [mindestvorschuss_eq, mindestvorschuss_eq]; omega
@@ -290,14 +299,12 @@ example : mindestvorschuss betraege2026 .s5 (betrag betraege2026 .s5) 5000 = 0 �
 
 /-! ## § 17 und § 18a Abs 1 (ausgewiesen: Umschreibungen der Definitionen) -/
 
-/-- Ausgewiesen (Umschreibung von `auszahlungNachParagraph18a`): Auszahlung nach § 18a Abs 1 genau bei Karenz und Antrag ohne stationäre Pflege nach § 13 Abs 1 Z 1 bis 5.
-@key p18a/abs1 -/
+/-- Ausgewiesen (Umschreibung von `auszahlungNachParagraph18a`): Auszahlung nach § 18a Abs 1 genau bei Karenz und Antrag ohne stationäre Pflege nach § 13 Abs 1 Z 1 bis 5. -/
 theorem auszahlungNachParagraph18a_gdw (h : Hospizkarenz) :
     auszahlungNachParagraph18a h = true ↔ (h.familienhospizkarenz = true ∧ h.antrag = true ∧ h.stationaerNachParagraph13 = false) := by
   unfold auszahlungNachParagraph18a; simp [and_assoc]
 
-/-- Ausgewiesen (Umschreibung von `auszahlungsart`): Nur der übrige Personenkreis zahlt nach den Regeln des Entscheidungsträgers; jede andere Gruppe hat eine feste Auszahlungsart (§ 17 Abs 2 und 3).
-@key p17/abs1 -/
+/-- Ausgewiesen (Umschreibung von `auszahlungsart`): Nur der übrige Personenkreis zahlt nach den Regeln des Entscheidungsträgers; jede andere Gruppe hat eine feste Auszahlungsart (§ 17 Abs 2 und 3). -/
 theorem auszahlungsart_gdw_uebrige (g : Gruppe) : auszahlungsart g = .nachRegelnDesTraegers ↔ g = .uebrige := by
   cases g <;> simp [auszahlungsart]
 
