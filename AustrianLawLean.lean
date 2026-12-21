@@ -1164,6 +1164,7 @@ import AustrianLawLean.Fragen.Abschluss2
 import AustrianLawLean.Fragen.Absetzbetraege
 import AustrianLawLean.Fragen.Adoption
 import AustrianLawLean.Fragen.Amtshaftung
+import AustrianLawLean.Fragen.AnhangAngabenAllaussagen
 import AustrianLawLean.Fragen.Arbeitnehmerschutz
 import AustrianLawLean.Fragen.Arbeitslosenversicherung
 import AustrianLawLean.Fragen.Arbeitsvertragscheck
@@ -2509,6 +2510,7 @@ import AustrianLawLean.UGB.AbschlusspruefungPflichtBestellung
 import AustrianLawLean.UGB.AbschlusspruefungUnabhaengigkeit
 import AustrianLawLean.UGB.AllgemeineVorschriften
 import AustrianLawLean.UGB.AnhangAngaben
+import AustrianLawLean.UGB.AnhangAngabenAllaussagen
 import AustrianLawLean.UGB.AnlagevermoegenWertansaetze
 import AustrianLawLean.UGB.AnmeldungAufloesungAusscheiden
 import AustrianLawLean.UGB.AnmeldungErloeschensEinsichtsrecht
