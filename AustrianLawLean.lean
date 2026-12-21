@@ -1310,6 +1310,7 @@ import AustrianLawLean.Fragen.Koerperverletzung
 import AustrianLawLean.Fragen.Kohleabgabe
 import AustrianLawLean.Fragen.KommunalsteuerAllaussagen
 import AustrianLawLean.Fragen.Konsumentenschutz
+import AustrianLawLean.Fragen.Konzernabschluss
 import AustrianLawLean.Fragen.Kopftuchverbot
 import AustrianLawLean.Fragen.Kraftstoff
 import AustrianLawLean.Fragen.Krankenstand
@@ -2556,6 +2557,7 @@ import AustrianLawLean.UGB.KonsolidierteNachhaltigkeitsberichterstattung
 import AustrianLawLean.UGB.KonsolidierungZusammenfassung
 import AustrianLawLean.UGB.KonzernabschlussInhalt
 import AustrianLawLean.UGB.KonzernabschlussPflicht
+import AustrianLawLean.UGB.KonzernabschlussPflichtAllaussagen
 import AustrianLawLean.UGB.KonzernanhangAngaben
 import AustrianLawLean.UGB.Konzernlagebericht
 import AustrianLawLean.UGB.Ladeschein
