@@ -13,8 +13,8 @@ open UGB.OGAnmeldungBeteiligung
 
 /-- **Frage:** Unsere offene Gesellschaft hat drei Gesellschafter. Reicht es für die Anmeldung zum Firmenbuch, wenn zwei von ihnen anmelden und ein Steuerberater
 mitunterschreibt?
-**Antwort:** Nein (§ 107 Abs 1: Die Anmeldungen sind von sämtlichen Gesellschaftern zu bewirken). Im Modell ersetzt kein Fremder einen fehlenden Gesellschafter, gleich wie viele
-Fremde mitwirken; umgekehrt schaden weitere Anmelder nie, wenn alle Gesellschafter dabei sind (Annahme: die Liste der Gesellschafter steht fest). -/
+**Antwort:** Nein (§ 107 Abs 1: ‚von sämtlichen Gesellschaftern zu bewirken‘). Im Modell ersetzt kein Fremder einen fehlenden Gesellschafter, gleich wie viele
+Fremde mitwirken; umgekehrt schaden weitere Anmelder nie, wenn alle Gesellschafter dabei sind (Annahmen: die Liste der Gesellschafter steht fest, und der Steuerberater handelt nicht als Bevollmächtigter des dritten Gesellschafters; Vertretung ist nicht modelliert). -/
 theorem frage_anmeldung_alle_gesellschafter :
     (∀ (gesellschafter anmelder : List Nat) (g : Nat), g ∈ gesellschafter → g ∉ anmelder →
       alleHabenAngemeldet gesellschafter anmelder = false) ∧
@@ -27,17 +27,25 @@ bekommen. Wie sind wir beteiligt?
 Beitrag keinen bestimmten Wert hat. Haben dagegen alle Beiträge einen bestimmten Wert, ist die Beteiligung nie offen. -/
 theorem frage_beteiligung_arbeitsgesellschafter :
     beteiligung [.einlage 30000, .dienste none] = .offen ∧
-    (∀ ws : List Nat, beteiligung (ws.map Beitrag.einlage) ≠ .offen) :=
-  ⟨by decide, fun ws => beteiligung_nie_offen_nur_einlagen ws⟩
+    (∀ bs : List Beitrag, (∀ b ∈ bs, b.kapitalanteil ≠ none) → beteiligung bs ≠ .offen) :=
+  ⟨by decide, fun bs h hoff => by
+    obtain ⟨b, hb, hn⟩ := (beteiligung_offen_gdw bs).1 hoff
+    exact h b hb hn⟩
 
 /-- **Frage:** Der Gesellschaftsvertrag schweigt zu Nachschüssen. Die Mehrheit hat sie beschlossen, ob die Fortführung sonst unmöglich wäre, ist aber streitig. Besteht die Pflicht, einen
 Nachschuss zu leisten?
-**Antwort:** Offen, solange beides unentschieden ist. Steht dagegen fest, dass die Fortführung auch ohne Nachschuss möglich ist (oder fehlt die Mehrheit), gibt es sicher keine Pflicht (§ 109 Abs 3
-und Abs 4 Satz 1), selbst wenn das andere Merkmal offen bleibt. Im Modell verteilt ein beschlossener Betrag auf die Kapitalanteile nie mehr als den Betrag: 1001 Cent bei 60 : 40 ergeben 600 und 400 Cent. -/
+**Antwort:** Offen, solange beides unentschieden ist. Steht dagegen fest, dass die Fortführung auch ohne Nachschuss möglich ist, gibt es sicher keine Pflicht (§ 109 Abs 3 und Abs 4 Satz 1),
+selbst wenn die Mehrheit offen bleibt; ebenso, wenn feststeht, dass die Mehrheit fehlt. -/
 theorem frage_nachschuss_offen_oder_keine :
     nachschusspflicht false .ja .offen = .offen ∧ nachschusspflicht false .ja .nein = .keine ∧
-    nachschusspflicht false .offen .nein = .keine ∧
-    (∀ (betrag : Nat) (kap : List Nat), (nachschussVerteilung betrag kap).sum ≤ betrag) :=
-  ⟨by decide, by decide, by decide, fun b k => nachschuss_verteilung_summe_le b k⟩
+    nachschusspflicht false .offen .nein = .keine ∧ nachschusspflicht false .nein .offen = .keine :=
+  ⟨by decide, by decide, by decide, by decide⟩
+
+/-- **Frage:** Die Gesellschafter haben 1001 Euro Nachschuss im Verhältnis 60 : 40 beschlossen. Wird mehr als der Betrag verlangt?
+**Antwort:** Nein. Im Modell (Abrunden je Anteil, Lesart; das Gesetz nennt keine Rundung) verteilt die Verteilung nie mehr als den beschlossenen Betrag; bei 1001 Cent sind es 600 und 400 Cent, ein Cent bleibt unverteilt. -/
+theorem frage_nachschuss_verteilung :
+    (∀ (betrag : Nat) (kap : List Nat), (nachschussVerteilung betrag kap).sum ≤ betrag) ∧
+    nachschussVerteilung 1001 [60, 40] = [600, 400] :=
+  ⟨fun b k => nachschuss_verteilung_summe_le b k, by decide⟩
 
 end AustrianLawLean.Fragen.OGAnmeldungBeteiligung

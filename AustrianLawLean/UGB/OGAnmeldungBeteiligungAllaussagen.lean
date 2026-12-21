@@ -24,11 +24,11 @@ sind als ‚ausgewiesen‘ gekennzeichnet und keine Schlüsselsätze.
 * **Vorrang des Gesellschaftsvertrags § 108 (`quelle_gdw_bereich`, `quelle_zwingend_gesetz`, `quelle_ohne_abrede_gesetz`, `massgeblich_vertrag_vor_gesetz`):** Die Regel des § 108
   gibt es im Modell genau für die §§ 109 bis 122 (sonst `none`: § 108 sagt nichts); dort gilt das Gesetz, wenn der Vertrag nichts regelt oder die Vorschrift Abweichungen selbst
   ausschließt, sonst der Vertrag.
-* **Beteiligung § 109 Abs 1 (`beteiligung_offen_gdw`, `beteiligung_nie_offen_nur_einlagen`, `beteiligung_kapital_summe`, `beteiligung_gleiche_teile_nur_null`):** Die Beteiligung ist genau
+* **Beteiligung § 109 Abs 1 (`beteiligung_offen_gdw`, `beteiligung_nie_offen_nur_einlagen`, `beteiligung_kapital_summe`, `beteiligung_gleiche_teile_summe_null`):** Die Beteiligung ist genau
   dann `offen`, wenn ein Beitrag keinen bestimmten Wert hat. Bei lauter Einlagen ist sie nie offen. Nach Kapitalanteilen geteilt wird nur bei positiver Summe, mit dem Nenner als Summe der Zähler
-  und je Beitrag einem Zähler; gleiche Teile gibt es nur, wenn alle Werte null sind (Lesart des Ausgangsmoduls zu ‚im Zweifel‘).
+  und je Beitrag einem Zähler; gleiche Teile gibt es nur, wenn die Summe der bestimmten Werte null ist (alle Werte null) (Lesart des Ausgangsmoduls zu ‚im Zweifel‘).
 * **Nachschüsse § 109 Abs 3, 4 (`nachschuss_vertrag_besteht`, `nachschuss_keine_gdw`, `nachschuss_besteht_gdw`, `nachschuss_verteilung_summe_le`, `nachschuss_verteilung_laenge`,
-  `austritt_nur_ohne_zustimmung`):** Ist die Pflicht im Vertrag vereinbart, besteht sie. Sonst steht ‚keine Pflicht‘ schon fest, sobald eine der beiden Voraussetzungen feststehend fehlt
+  `austritt_gdw_ohne_zustimmung`):** Ist die Pflicht im Vertrag vereinbart, besteht sie. Sonst steht ‚keine Pflicht‘ schon fest, sobald eine der beiden Voraussetzungen feststehend fehlt
   (Feststehend schlägt offen), und die Pflicht besteht nur, wenn beide feststehen. Die Verteilung nach Kapitalanteilen verteilt nie mehr als den beschlossenen Betrag (Abrunden je Anteil: Lesart des
   Ausgangsmoduls). Ein Austrittsrecht nach Satz 2 gibt es nur für einen, der weder zugestimmt noch geleistet hat.
 
@@ -39,7 +39,7 @@ sind als ‚ausgewiesen‘ gekennzeichnet und keine Schlüsselsätze.
 
 ## Mutationstest
 
-Nicht gelaufen (`tools/mutiere.py` mutiert Definitionen; dieses Modul ändert keine). Jeder Satz hängt an den Definitionen des Ausgangsmoduls, dessen Mutationstest dort steht.
+Für dieses Modul nicht gelaufen: `tools/mutiere.py` mutiert Definitionen, und dieses Modul hat keine eigenen. Die Sätze wurden nicht gegen Mutanten des Ausgangsmoduls geprüft; dessen Mutationstest steht dort.
 
 ## Nicht modelliert
 
@@ -48,7 +48,7 @@ Nicht gelaufen (`tools/mutiere.py` mutiert Definitionen; dieses Modul ändert ke
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 106 bis 109 UGB (Allaussagen), Fragen zur offenen Gesellschaft | `anmeldung_vollstaendig_gdw`, `alle_angemeldet_gdw`, `beteiligung_offen_gdw`, `nachschuss_keine_gdw`, `nachschuss_verteilung_summe_le`
+-- Modultabelle: §§ 106 bis 109 UGB (Allaussagen), Fragen zur offenen Gesellschaft | `vollstaendig_mono_anmeldung`, `alle_angemeldet_fremde_unerheblich`, `beteiligung_offen_gdw`, `nachschuss_keine_gdw`, `nachschuss_verteilung_summe_le`
 
 namespace AustrianLawLean.UGB.OGAnmeldungBeteiligung
 
@@ -96,7 +96,7 @@ theorem vollstaendig_mono_vorliegend (a : Anmeldung) (v v' : Vorliegend)
   · simp only [erforderlich, List.mem_filter] at hn ⊢
     exact ⟨hn.1, by simpa using h4 n (by simpa using hn.2)⟩
 
-/-- Die sieben Pflichtziffern des § 3 FBG (2, 3, 4, 5, 7, 8, 16) sind für jeden Fall erforderlich, gleich welche bedingten Tatsachen vorliegen. -/
+/-- Ausgewiesen als Entfaltung der Definition: Die sieben Pflichtziffern des § 3 FBG (2, 3, 4, 5, 7, 8, 16) sind für jeden Fall erforderlich, gleich welche bedingten Tatsachen vorliegen. -/
 theorem pflichtziffern_immer_erforderlich (v : Vorliegend) :
     ∀ n ∈ [2, 3, 4, 5, 7, 8, 16], n ∈ (erforderlich v).1 := by
   intro n hn
@@ -138,7 +138,7 @@ theorem alle_angemeldet_fremde_unerheblich (gesellschafter anmelder : List Nat) 
 /-- Beispiel zu `alle_angemeldet_fremde_unerheblich`: Gesellschafter 3 fehlt, auch mit zwei Fremden (7, 8) bleibt die Anmeldung unvollständig. -/
 example : alleHabenAngemeldet [1, 2, 3] [1, 2, 7, 8] = false := by decide
 
-/-- **Satz (§ 107 Abs 2, Modell):** Zeichnen müssen nur Gesellschafter aus der Liste, und zwar genau die mit dem Merkmal ‚soll vertreten‘; es sind nie mehr als Gesellschafter. -/
+/-- **Satz (§ 107 Abs 2, Modell):** Zeichnungspflichtig sind im Modell genau die Gesellschafter mit dem Merkmal ‚soll vertreten‘ (§ 107 Abs 2 sagt nichts über andere); ihre Zahl ist (trivial) nicht größer als die der Gesellschafter. -/
 theorem zeichnungspflichtige_teilmenge (gesellschafter : List (Nat × Bool)) :
     (∀ n, n ∈ zeichnungspflichtige gesellschafter ↔ (n, true) ∈ gesellschafter) ∧
     (zeichnungspflichtige gesellschafter).length ≤ gesellschafter.length := by
@@ -162,17 +162,17 @@ theorem quelle_gdw_bereich (p : Nat) (a b : Bool) :
   unfold quelleP108
   by_cases h1 : 109 ≤ p <;> by_cases h2 : p ≤ 122 <;> simp [h1, h2]
 
-/-- Im Bereich der §§ 109 bis 122 geht eine Vorschrift, die Abweichungen selbst ausschließt, dem Vertrag vor. -/
+/-- Ausgewiesen als Entfaltung der Definition: Im Bereich der §§ 109 bis 122 geht eine Vorschrift, die Abweichungen selbst ausschließt, dem Vertrag vor. -/
 theorem quelle_zwingend_gesetz (p : Nat) (a : Bool) (h1 : 109 ≤ p) (h2 : p ≤ 122) :
     quelleP108 p a true = some .gesetz := by
   simp [quelleP108, h1, h2]
 
-/-- Im Bereich der §§ 109 bis 122 gilt ohne abweichende Regelung im Vertrag das Gesetz, auch bei einer zwingenden Vorschrift. -/
+/-- Ausgewiesen als Entfaltung der Definition: Im Bereich der §§ 109 bis 122 gilt ohne abweichende Regelung im Vertrag das Gesetz, auch bei einer zwingenden Vorschrift. -/
 theorem quelle_ohne_abrede_gesetz (p : Nat) (z : Bool) (h1 : 109 ≤ p) (h2 : p ≤ 122) :
     quelleP108 p false z = some .gesetz := by
   simp [quelleP108, h1, h2]
 
-/-- Der Baustein `massgeblich`: Eine vertragliche Regel geht der gesetzlichen immer vor, gleich welchen Inhalts; fehlt sie, gilt die gesetzliche. -/
+/-- Ausgewiesen als Entfaltung der Definition: Der Baustein `massgeblich`: Das Hilfsmittel `massgeblich` nimmt die vertragliche Regel, wenn es sie gibt (ob der Vertrag zulässig abweicht, regelt `quelleP108`); fehlt sie, die gesetzliche. -/
 theorem massgeblich_vertrag_vor_gesetz {α : Type} (v g : α) :
     massgeblich (some v) g = v ∧ massgeblich (none : Option α) g = g := ⟨rfl, rfl⟩
 
@@ -245,10 +245,10 @@ theorem beteiligung_kapital_summe (beitraege : List Beitrag) (z : List Nat) (n :
       simpa using this
   next hs => cases h
 
-/-- Gleiche Teile gibt es nur, wenn alle Werte null sind; die Zahl der Teile ist die Zahl der Beiträge. -/
-theorem beteiligung_gleiche_teile_nur_null (beitraege : List Beitrag) (k : Nat)
+/-- Gleiche Teile gibt es nur, wenn die Summe der bestimmten Werte null ist (bei natürlichen Zahlen: alle Werte null); die Zahl der Teile ist die Zahl der Beiträge. -/
+theorem beteiligung_gleiche_teile_summe_null (beitraege : List Beitrag) (k : Nat)
     (h : beteiligung beitraege = .gleicheTeile k) :
-    k = beitraege.length := by
+    k = beitraege.length ∧ ((beitraege.map Beitrag.kapitalanteil).filterMap id).sum = 0 := by
   unfold beteiligung at h
   dsimp only at h
   split at h
@@ -256,7 +256,7 @@ theorem beteiligung_gleiche_teile_nur_null (beitraege : List Beitrag) (k : Nat)
     split at h
     next h0 =>
       injection h with hk
-      exact hk.symm
+      exact ⟨hk.symm, by simpa using h0⟩
     next h0 => cases h
   next hs => cases h
 
@@ -277,7 +277,7 @@ theorem einbringung_ohne_abrede_verschieden :
 
 /-! ## § 109 Abs 3 und 4: Nachschüsse -/
 
-/-- Ist die Nachschusspflicht im Vertrag vereinbart, besteht sie, gleich wie die beiden Wertungen ausgehen (Annahme des Ausgangsmoduls). -/
+/-- Ausgewiesen als Entfaltung der Definition: Ist die Nachschusspflicht im Vertrag vereinbart, besteht sie, gleich wie die beiden Wertungen ausgehen (Annahme des Ausgangsmoduls). -/
 theorem nachschuss_vertrag_besteht (a b : Wertung) : nachschusspflicht true a b = .besteht := by
   simp [nachschusspflicht]
 
@@ -293,7 +293,7 @@ theorem nachschuss_besteht_gdw (a b : Wertung) :
   cases a <;> cases b <;> simp [nachschusspflicht, Wertung.und]
 
 /-- Hilfssatz: Die abgerundeten Anteile `betrag * k / c` einer Liste ergeben zusammen höchstens `betrag * Summe / c`. -/
-theorem summe_anteile_le (betrag c : Nat) (l : List Nat) :
+theorem nachschuss_anteile_summe_le (betrag c : Nat) (l : List Nat) :
     (l.map (fun k => betrag * k / c)).sum ≤ betrag * l.sum / c := by
   induction l with
   | nil => simp
@@ -311,27 +311,27 @@ theorem summe_anteile_le (betrag c : Nat) (l : List Nat) :
     rw [h2]
     omega
 
-/-- **Satz (§ 109 Abs 4 Satz 1, Modell, Lesart Abrunden):** Die Verteilung der Nachschüsse nach Kapitalanteilen verteilt nie mehr als den beschlossenen Betrag und gibt jedem Anteil einen Betrag. -/
+/-- **Satz (§ 109 Abs 4 Satz 1, Modell, Lesart Abrunden):** Die Verteilung der Nachschüsse nach Kapitalanteilen verteilt nie mehr als den beschlossenen Betrag (Lesart Abrunden). -/
 theorem nachschuss_verteilung_summe_le (betrag : Nat) (kap : List Nat) :
     (nachschussVerteilung betrag kap).sum ≤ betrag := by
   unfold nachschussVerteilung
-  refine Nat.le_trans (summe_anteile_le betrag kap.sum kap) ?_
+  refine Nat.le_trans (nachschuss_anteile_summe_le betrag kap.sum kap) ?_
   by_cases hc : kap.sum = 0
   · simp [hc]
   · exact Nat.le_of_eq (Nat.mul_div_cancel betrag (Nat.pos_of_ne_zero hc))
 
-/-- Die Verteilung hat je Kapitalanteil genau einen Betrag. -/
+/-- Ausgewiesen als Entfaltung der Definition: Die Verteilung hat je Kapitalanteil genau einen Betrag. -/
 theorem nachschuss_verteilung_laenge (betrag : Nat) (kap : List Nat) :
     (nachschussVerteilung betrag kap).length = kap.length := by
   simp [nachschussVerteilung]
 
-/-- **Satz (§ 109 Abs 4 Satz 2, Modell):** Ein Austrittsrecht nach Satz 2 gibt es nur für einen Gesellschafter, der weder zugestimmt noch geleistet hat; sonst gibt der Satz nichts
-    (`none`, nicht ‚nein‘). -/
-theorem austritt_nur_ohne_zustimmung (z g : Bool) (w : Wertung) :
+/-- **Satz (§ 109 Abs 4 Satz 2, Modell):** Der Satz liefert genau dann ein Ergebnis (`some`), wenn der Gesellschafter weder zugestimmt noch geleistet hat; sonst gibt er nichts
+    (`none`, nicht ‚nein‘). Ob die Frist angemessen ist, bleibt die Wertung im Ergebnis. -/
+theorem austritt_gdw_ohne_zustimmung (z g : Bool) (w : Wertung) :
     (austrittNachSatz2 z g w).isSome = true ↔ (z = false ∧ g = false) := by
   cases z <;> cases g <;> simp [austrittNachSatz2]
 
-/-- Ausgewiesen als Entfaltung von `verzichtAufAustrittWirksam`: Der Verzicht ist nie als wirksam festgestellt (`ja`); im Vorhinein ist er unwirksam. -/
+/-- Ausgewiesen als Entfaltung von `verzichtAufAustrittWirksam`: Der Verzicht ist nie als wirksam festgestellt (`ja`). -/
 theorem verzicht_nie_wirksam_festgestellt (b : Bool) : verzichtAufAustrittWirksam b ≠ .ja := by
   cases b <;> simp [verzichtAufAustrittWirksam]
 
