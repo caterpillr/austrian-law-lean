@@ -2353,6 +2353,7 @@ import AustrianLawLean.StPO.AusfuehrungNichtigkeitsbeschwerde
 import AustrianLawLean.StPO.AusschliessungBefangenheit
 import AustrianLawLean.StPO.AussetzungUrteilSchwurgerichtshof
 import AustrianLawLean.StPO.Bankauskunft
+import AustrianLawLean.StPO.Bedenklichkeitsverfahren
 import AustrianLawLean.StPO.Beendigung
 import AustrianLawLean.StPO.BeginnBeweisverfahrenGeschworene
 import AustrianLawLean.StPO.BeginnHauptverhandlung
@@ -2378,6 +2379,7 @@ import AustrianLawLean.StPO.ErgebnisseEinsichtVerwendung
 import AustrianLawLean.StPO.ErkundigungenVernehmungen
 import AustrianLawLean.StPO.ErmittlungsmassnahmenDefinitionen
 import AustrianLawLean.StPO.ErmittlungsverfahrenErmaechtigung
+import AustrianLawLean.StPO.ErneuerungStrafverfahren
 import AustrianLawLean.StPO.FahndungAnordnung
 import AustrianLawLean.StPO.FahndungDefinitionen
 import AustrianLawLean.StPO.FestnahmeAnordnungDurchfuehrung
@@ -2418,6 +2420,7 @@ import AustrianLawLean.StPO.Rechtsmittelgerichte
 import AustrianLawLean.StPO.RechtsmittelGeschworenengericht
 import AustrianLawLean.StPO.Rechtsmittelschranken
 import AustrianLawLean.StPO.Rechtsschutzbeauftragter
+import AustrianLawLean.StPO.RueckstellungOpfer
 import AustrianLawLean.StPO.SachlicheZustaendigkeit
 import AustrianLawLean.StPO.SachverstaendigeDolmetscherLeichenbeschau
 import AustrianLawLean.StPO.SchlussvortraegeBeratung
@@ -2451,12 +2454,17 @@ import AustrianLawLean.StPO.VerwertungVermoegenswerte
 import AustrianLawLean.StPO.VollstreckungGeldFreiheitsstrafen
 import AustrianLawLean.StPO.VollzugUntersuchungshaft
 import AustrianLawLean.StPO.VorbereitungHauptverhandlung
+import AustrianLawLean.StPO.VorschussBundOpfer
 import AustrianLawLean.StPO.VortraegeObmannWahl
 import AustrianLawLean.StPO.Wahrung
+import AustrianLawLean.StPO.WiederaufnahmeGruende
+import AustrianLawLean.StPO.WiederaufnahmeVerfahren
+import AustrianLawLean.StPO.WiedereinsetzungVorigerStand
 import AustrianLawLean.StPO.Wirtschaftsstaatsanwaltschaft
 import AustrianLawLean.StPO.ZeugenAussagepflichtBefreiung
 import AustrianLawLean.StPO.ZeugenvernehmungDurchfuehrung
 import AustrianLawLean.StPO.ZeugenvernehmungHauptverhandlung
+import AustrianLawLean.StPO.ZuspruchPrivatrechtlicheAnsprueche
 import AustrianLawLean.StPO.ZustaendigkeitStaatsanwaltschaft
 import AustrianLawLean.StPO.ZwangsgewaltBeugemittelOrdnungsstrafen
 import AustrianLawLean.StPO.ZwischenfaelleHauptverhandlung
