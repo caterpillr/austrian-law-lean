@@ -28,22 +28,34 @@ Grundes kündigen.“ (Satz 3 zur Darlegung auf Verlangen bei Rechten nach §§ 
 **§ 95 Abs 1 und 2 G-VBG (LTI40032282, in Kraft seit 1. Jänner 2012):** „Die Kündigungsfrist beträgt für beide
 Vertragsteile nach einer Dauer des Dienstverhältnisses von weniger als sechs Monaten eine Woche, sechs Monaten zwei
 Wochen, einem Jahr einen Monat, zwei Jahren zwei Monate, fünf Jahren drei Monate, zehn Jahren vier Monate, fünfzehn
-Jahren fünf Monate.“ Abs 2 (Auszug): „… wenn sie nach Monaten bemessen ist, mit dem Ablauf eines Kalendermonats zu
-enden. Für die Berechnung der Kündigungsfrist gilt § 70 Abs. 9 sinngemäß.“
+Jahren fünf Monate.“ Abs 2: „Die Kündigungsfrist hat, wenn sie nach Wochen bemessen ist, mit dem Ablauf einer Woche, wenn
+sie nach Monaten bemessen ist, mit dem Ablauf eines Kalendermonats zu enden. Für die Berechnung der Kündigungsfrist gilt § 70
+Abs. 9 sinngemäß.“
 
 ## Lesarten
 
-* **Dauer in vollen Monaten (Lesart):** wie im Modul zu Salzburg: Dauern werden in vollen Monaten gerechnet; die
-  Zurechnung früherer Dienstzeiten nach § 70 Abs 9 ist nicht modelliert (die Dauer ist Eingabe).
+* **Dauer in vollen Monaten (Lesart):** wie im Modul zu Salzburg. Für die Staffel und die Begründungsschwelle ist das exakt (ein
+  angefangener Monat ändert dort nichts). Für die Höchstgrenze der Verlängerung („darf drei Monate nicht überschreiten“) genügt
+  das Abrunden nicht: Dort geht als Eingabe ein, ob über die vollen Monate hinaus Resttage laufen; genau drei Monate sind zulässig,
+  drei Monate und Resttage unzulässig (`hoechstdauerEingehalten`). Das ist der Wortlaut der Höchstgrenze und keine offene Lesart.
+* **Zwei verschiedene Dauern (Lesart):** Die Staffel (§ 95 Abs 1) rechnet mit der Dauer inklusive der Zurechnung früherer
+  Dienstzeiten nach § 70 Abs 9 (sinngemäß, Abs 2); die Begründungs- und Formschwelle (§ 94 Abs 1) spricht von „ununterbrochen“
+  und rechnet ohne Zurechnung. Das Modell führt zwei Eingaben: die zugerechnete Dauer für die Staffel, die ununterbrochene Dauer
+  für die Schwelle. Die Zurechnung selbst ist nicht modelliert.
 * **Probezeit als Datum (Anwendung):** ‚ersten Monat des Dienstverhältnisses‘ wird als Datum gerechnet: die Probezeit gilt
-  bis einschließlich des Tages `ende`, der vor dem Datum einen Monat nach dem Beginn liegen muss (Lesart wie in SbgGVBG). Am
-  geklemmten Tag (Beginn am 31. Jänner, ein Monat danach geklemmt der 28. Februar) gibt das Modell ‚nicht geregelt‘ aus, nie
-  ‚unzulässig‘; die offene Zählweise ändert den Ausgang also nicht.
+  bis einschließlich ihres letzten Tages, der vor dem Datum einen Monat nach dem Beginn liegen muss (Lesart wie in SbgGVBG).
+  Vorbedingung ist, dass der Beginn nicht nach dem letzten Tag liegt.
+* **Klemmregel (offene Zählweise):** Fehlt der Tag des Beginns im Folgemonat (Beginn am 31. Jänner 2027, ein Monat danach
+  geklemmt der 28. Februar), gehen zwei Zählweisen auseinander: Zählt man vom Beginn, endet der erste Monat mit dem 27. Februar;
+  zählt man vom Vortag des Beginns (30. Jänner), endet er mit dem 28. Februar. Der Text nennt keine Zählweise; das Modell gibt
+  für den geklemmten Tag einen eigenen Ausgang ‚Zählweise offen‘ aus (`tir_probezeit_klemmregel`), wie in Salzburg und der
+  Steiermark, nicht ‚nicht geregelt‘ und nicht ‚unzulässig‘.
 * **Nur der erste Monat (offen, Umkehrschluss):** Abs 6 nennt als Probezeit ausdrücklich nur den ersten Monat („kann“, kein
-  „nur“). Dass eine längere Probezeit ausgeschlossen ist, folgt aus dem Wortlaut nur als Umkehrschluss; das Modell
+  „nur“). Dass eine längere Probezeit ausgeschlossen ist, folgt aus dem Wortlaut nur als Umkehrschluss; § 93 Abs 2 legt ihn
+  nahe (die jederzeitige Auflösung gilt nur für die Probezeit „im Sinn des § 6 Abs. 6“), erzwingt ihn aber nicht. Das Modell
   entscheidet das nicht, sondern gibt für eine Probezeit über den ersten Monat hinaus ‚nicht geregelt‘ aus (`ProbezeitAusgang`).
 * **Ausnahmen des Abs 5 (Parameter):** Ob ein Fall der Litera a bis c vorliegt, ist eine Tatsache und geht als Eingabe
-  `ausnahme` ein; das Modell rechnet dann nicht weiter (`ausnahmeNichtModelliert`).
+  ein; das Modell rechnet dann nicht weiter (Ausgang Ausnahme nicht modelliert).
 * **Mündlich unter einem Jahr (Wortlaut):** Der Text erlaubt die mündliche Kündigung ausdrücklich als Zusatzmöglichkeit;
   das Modell gibt daher ‚darf auch mündlich ohne Grund‘ aus und keine Wertung.
 
@@ -69,12 +81,12 @@ Kündigung‘ liefert nur die allgemeinen Sätze (siehe Modul SbgGVBG). Lvwg Tir
 
 * § 94 Abs 1 Satz 3 (schriftliche Darlegung der Gründe auf Verlangen bei Rechten nach §§ 142f und 142h): nicht modelliert.
 * § 94 Abs 2 (Gründe, die zur Kündigung berechtigen): nicht modelliert.
-* § 95 Abs 2 (Ablauf der Frist) und der Verweis auf § 70 Abs 9 (Zurechnung früherer Dienstzeiten bei inländischen
+* § 95 Abs 2 (Endtermin der Frist: Ablauf einer Woche bzw. eines Kalendermonats) und der Verweis auf § 70 Abs 9 (Zurechnung früherer Dienstzeiten bei inländischen
   Gebietskörperschaften zur Dauer des Dienstverhältnisses; das Modell nimmt die Dauer als Eingabe): nicht modelliert.
 * § 93 Abs 2 (während der Probezeit jederzeit auflösbar) und Abs 3 (Kündigung entgegen § 94 rechtsunwirksam): nicht modelliert;
   `kuendigungsform` sagt nur, was § 94 Abs 1 für die Form vorsieht, nicht die Wirksamkeit.
 * § 6 Abs 3 (Begriff der Befristung) und Abs 5 Satz 4 (Fünf-Jahres-Grenze bei Vertretungen, Anrechnung früherer Zeiten
-  in Satz 3): nicht modelliert; der Ausnahmefall gibt `ausnahmeNichtModelliert`.
+  in Satz 3): nicht modelliert; der Ausnahmefall gibt den Ausgang Ausnahme nicht modelliert.
 * Entlassung, vorzeitige Auflösung (§ 96), Ausbildungskostenersatz (§ 97): nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
@@ -87,15 +99,17 @@ namespace AustrianLawLean.TirGVBG.Dienstverhaeltnis
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.GemVBG
 
-/-- § 95 Abs 1 G-VBG: Kündigungsfrist nach der Dauer des Dienstverhältnisses in vollen Monaten. Staffel: weniger als 6 Monate
-1 Woche; 6 Monate 2 Wochen; 1 Jahr 1 Monat; 2 Jahre 2 Monate; 5 Jahre 3 Monate; 10 Jahre 4 Monate; 15 Jahre 5 Monate. -/
-def kuendigungsfrist (dauerMonate : Nat) : Frist :=
-  if dauerMonate < 6 then .wochen 1
-  else if dauerMonate < 12 then .wochen 2
-  else if dauerMonate < 24 then .monate 1
-  else if dauerMonate < 60 then .monate 2
-  else if dauerMonate < 120 then .monate 3
-  else if dauerMonate < 180 then .monate 4
+/-- § 95 Abs 1 G-VBG: Kündigungsfrist nach der zugerechneten Dauer des Dienstverhältnisses in vollen Monaten (inklusive der
+Zurechnung nach § 70 Abs 9, die nicht modelliert ist). Staffel: weniger als 6 Monate 1 Woche; 6 Monate 2 Wochen; 1 Jahr 1 Monat;
+2 Jahre 2 Monate; 5 Jahre 3 Monate; 10 Jahre 4 Monate; 15 Jahre 5 Monate. Der Endtermin der Frist (Abs 2: Ablauf einer Woche,
+anders als die Kalenderwoche in Salzburg und der Steiermark) ist nicht modelliert. -/
+def kuendigungsfrist (zugerechneteMonate : Nat) : Frist :=
+  if zugerechneteMonate < 6 then .wochen 1
+  else if zugerechneteMonate < 12 then .wochen 2
+  else if zugerechneteMonate < 24 then .monate 1
+  else if zugerechneteMonate < 60 then .monate 2
+  else if zugerechneteMonate < 120 then .monate 3
+  else if zugerechneteMonate < 180 then .monate 4
   else .monate 5
 
 /-- Ausgang der Kündigungsform nach § 94 Abs 1 G-VBG. -/
@@ -106,15 +120,18 @@ inductive Kuendigungsform where
   | schriftlichMitGrund
   deriving DecidableEq, Repr
 
-/-- § 94 Abs 1 G-VBG: Form und Begründung der Kündigung durch den Dienstgeber, Dauer in vollen Monaten. -/
-def kuendigungsform (dauerMonate : Nat) : Kuendigungsform :=
-  if dauerMonate < 12 then .muendlichOhneGrund else .schriftlichMitGrund
+/-- § 94 Abs 1 G-VBG: Form und Begründung der Kündigung durch den Dienstgeber, ununterbrochene Dauer in vollen Monaten (ohne
+Zurechnung früherer Dienstzeiten). -/
+def kuendigungsform (ununterbrocheneMonate : Nat) : Kuendigungsform :=
+  if ununterbrocheneMonate < 12 then .muendlichOhneGrund else .schriftlichMitGrund
 
 /-- § 6 Abs 4 und 5 G-VBG: Eine Verlängerung ist einmal zulässig, höchstens drei Monate lang (Dauer der Verlängerung in vollen
-Monaten). Die Ausnahmen des Abs 5 sind Tatsachen (`ausnahme`), die das Modell nicht prüft. -/
-def befristungVerlaengerung (ausnahme : Bool) (anzahlVerlaengerungen dauerMonate : Nat) : BefristungAusgang :=
+Monaten, dazu die Eingabe, ob darüber hinaus Resttage laufen: ‚darf drei Monate nicht überschreiten‘ heißt, dass drei Monate und
+Resttage unzulässig sind, `hoechstdauerEingehalten`). Die Ausnahmen des Abs 5 sind Tatsachen, die das Modell nicht prüft. -/
+def befristungVerlaengerung (ausnahme : Bool) (anzahlVerlaengerungen dauerMonate : Nat) (resttage : Bool) :
+    BefristungAusgang :=
   if ausnahme then .ausnahmeNichtModelliert
-  else if anzahlVerlaengerungen ≤ 1 ∧ dauerMonate ≤ 3 then .zulaessig
+  else if anzahlVerlaengerungen ≤ 1 ∧ hoechstdauerEingehalten 3 dauerMonate resttage = true then .zulaessig
   else .unzulaessig
 
 /-- Ausgang der Probezeit nach § 6 Abs 6 G-VBG. Über den ersten Monat hinaus sagt der Wortlaut nichts („kann für den ersten Monat“,
@@ -122,14 +139,22 @@ kein „nur“); ‚unzulässig‘ wäre ein Umkehrschluss und ist nicht der Aus
 inductive ProbezeitAusgang where
   /-- Die Probezeit endet im ersten Monat: vom Wortlaut gedeckt. -/
   | imErstenMonat
+  /-- Der letzte Tag ist der geklemmte Tag (der Beginn hat im Folgemonat keinen gleichen Tag): ob er noch zum ersten Monat gehört,
+  hängt an der Zählweise, die der Text nicht nennt. -/
+  | zaehlweiseOffen
   /-- Die Probezeit reicht über den ersten Monat hinaus: der Text regelt das nicht ausdrücklich. -/
   | nichtGeregelt
   deriving DecidableEq, Repr
 
-/-- § 6 Abs 6 G-VBG: Probezeit für den ersten Monat des Dienstverhältnisses. Im ersten Monat, wenn der letzte Tag `ende` vor dem
-Datum einen Monat nach dem Beginn liegt (Kalender, `Datum.plusMonate`, Lesart: letzter Tag eingeschlossen). -/
+/-- § 6 Abs 6 G-VBG: Probezeit für den ersten Monat des Dienstverhältnisses. Vorbedingung: der Beginn liegt nicht nach dem letzten
+Tag; ein Ende vor dem Beginn ist nicht gemeint (das Modell gibt dafür im ersten Monat aus). Im ersten Monat, wenn der letzte Tag vor
+dem Datum einen Monat nach dem Beginn liegt (Kalender, `Datum.plusMonate`, Lesart: letzter Tag eingeschlossen). Ist der letzte
+Tag der geklemmte Tag (der Beginn hat im Folgemonat keinen gleichen Tag), ist die Zählweise offen; danach nicht geregelt. -/
 def probezeitAusgang (beginn ende : Datum) : ProbezeitAusgang :=
-  if Datum.lt ende (Datum.plusMonate beginn 1) then .imErstenMonat else .nichtGeregelt
+  let grenze := Datum.plusMonate beginn 1
+  if Datum.lt ende grenze then .imErstenMonat
+  else if ende = grenze ∧ grenze.tag < beginn.tag then .zaehlweiseOffen
+  else .nichtGeregelt
 
 /-- Die Staffel wird mit der Dauer nie kürzer (Ordnungsschlüssel `Frist.schluessel`). -/
 theorem tir_frist_monoton (a b : Nat) (h : a ≤ b) :
@@ -151,11 +176,12 @@ theorem tir_form_grenze :
     kuendigungsform 11 = .muendlichOhneGrund ∧ kuendigungsform 12 = .schriftlichMitGrund := by
   decide
 
-/-- Grenze beidseitig (§ 6 Abs 4): eine Verlängerung von drei Monaten zulässig, von vier Monaten nicht; eine zweite
-Verlängerung nicht. -/
+/-- Grenze beidseitig (§ 6 Abs 4): eine Verlängerung von genau drei Monaten zulässig, drei Monate und Resttage nicht, zwei Monate
+und Resttage noch, vier Monate nicht; eine zweite Verlängerung nicht. -/
 theorem tir_befristung_grenze :
-    befristungVerlaengerung false 1 3 = .zulaessig ∧ befristungVerlaengerung false 1 4 = .unzulaessig ∧
-    befristungVerlaengerung false 2 1 = .unzulaessig := by
+    befristungVerlaengerung false 1 3 false = .zulaessig ∧ befristungVerlaengerung false 1 3 true = .unzulaessig ∧
+    befristungVerlaengerung false 1 2 true = .zulaessig ∧ befristungVerlaengerung false 1 4 false = .unzulaessig ∧
+    befristungVerlaengerung false 2 1 false = .unzulaessig := by
   decide
 
 /-- Grenze beidseitig (§ 6 Abs 6): Beginn am 1. Jänner 2027: letzter vom Wortlaut gedeckter Tag der Probezeit ist der 31. Jänner 2027, am
@@ -165,8 +191,18 @@ theorem tir_probezeit_grenze :
     probezeitAusgang ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ = .nichtGeregelt := by
   decide
 
+/-- Klemmregel des Kalenders (offene Zählweise): Beginn am 31. Jänner 2027, ein Monat danach ist (geklemmt) der 28. Februar 2027. Der
+27. Februar als letzter Tag liegt im ersten Monat; der 28. Februar ist offen (zählt man vom Vortag des Beginns, 30. Jänner, endet der
+erste Monat am 28. Februar, sonst am 27.); der 1. März ist nicht geregelt. Ohne Klemmregel (Beginn am 1. Jänner) gibt es keinen
+offenen Tag (`tir_probezeit_grenze`). -/
+theorem tir_probezeit_klemmregel :
+    probezeitAusgang ⟨2027, 1, 31⟩ ⟨2027, 2, 27⟩ = .imErstenMonat ∧
+    probezeitAusgang ⟨2027, 1, 31⟩ ⟨2027, 2, 28⟩ = .zaehlweiseOffen ∧
+    probezeitAusgang ⟨2027, 1, 31⟩ ⟨2027, 3, 1⟩ = .nichtGeregelt := by
+  decide
+
 /-- Beispiel (Nicht-Leerheit): der Ausnahmefall ist nicht geprüft, sondern als Ausgang sichtbar. -/
-example : befristungVerlaengerung true 5 12 = .ausnahmeNichtModelliert := by decide
+example : befristungVerlaengerung true 5 12 false = .ausnahmeNichtModelliert := by decide
 
 /-- Beispiel (Nicht-Leerheit): Kündigung nach 30 Monaten, Frist 2 Monate, schriftlich mit Grund. -/
 example : kuendigungsfrist 30 = .monate 2 ∧ kuendigungsform 30 = .schriftlichMitGrund := by decide
