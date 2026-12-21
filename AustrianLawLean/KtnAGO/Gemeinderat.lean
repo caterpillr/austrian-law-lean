@@ -52,7 +52,7 @@ in dieser Sitzung abgefragt worden.
 
 -/
 
--- Modultabelle: §§ 35 Abs 2, 37 Abs 1 und 2, 39 Abs 1 und 2 K-AGO (Kärnten) | `vorlauf_woche`, `beschlussfaehig_zweidrittel`, `zweite_sitzung_leichter`, `beschluss_gleichstand_abgelehnt`
+-- Modultabelle: §§ 35 Abs 2, 37 Abs 1 und 2, 39 Abs 1 und 2 K-AGO (Kärnten) | `vorlauf_woche`, `zweite_sitzung_leichter`, `KtnAGO.Gemeinderat.beschluss_gleichstand_abgelehnt`
 
 namespace AustrianLawLean.KtnAGO.Gemeinderat
 

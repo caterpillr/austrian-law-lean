@@ -48,7 +48,7 @@ Abfrage nicht durchgeführt: Das Modul stützt sich auf den Wortlaut.
 
 -/
 
--- Modultabelle: §§ 45 Abs 2 und 3, 48 Abs 1 und 2, 51 Abs 1, 2 und 4 NÖ GO (Niederösterreich) | `vorlauf_fuenf_tage`, `beschlussfaehig_zweidrittel`, `beschluss_gleichstand_abgelehnt`
+-- Modultabelle: §§ 45 Abs 2 und 3, 48 Abs 1 und 2, 51 Abs 1, 2 und 4 NÖ GO (Niederösterreich) | `vorlauf_fuenf_tage`, `beschlussfaehig_zweidrittel`, `NOeGO.Gemeinderat.beschluss_gleichstand_abgelehnt`
 
 namespace AustrianLawLean.NOeGO.Gemeinderat
 

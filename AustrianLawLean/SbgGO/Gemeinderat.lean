@@ -35,7 +35,7 @@ Abfrage nicht durchgeführt: Das Modul stützt sich auf den Wortlaut.
 * **Der Vorsitz entscheidet die Stimmengleichheit bei offener Abstimmung (`beschluss_stichentscheid`).** Ein Gleichstand ist hier nicht immer abgelehnt:
   hat die Vorsitzende oder der Vorsitzende dafür gestimmt, ist der Antrag angenommen. Das gilt in Salzburg bei offener Abstimmung; im
   Burgenland nur bei Bescheiden (`BgldGO.Gemeinderat`).
-* **Mehr Anwesende bei Sonderfällen (`beschlussfaehig_sonderfall`).** Bei Ehrungen, Geschäftsordnung, Misstrauen und dringlicher
+* **Mehr Anwesende bei Sonderfällen (`beschlussfaehigSonderfall`).** Bei Ehrungen, Geschäftsordnung, Misstrauen und dringlicher
   Behandlung braucht es zwei Drittel, sonst die Hälfte. Ob ein Gegenstand ein solcher Sonderfall ist, ist eine Tatfrage des
   Gegenstands; das Modell nimmt sie als Eingabe.
 * **Eine Woche Vorlauf, drei Tage nur im Einvernehmen (`vorlauf`).** Das Einvernehmen mit der Gemeindevorstehung ist eine Tatsache,
@@ -51,7 +51,7 @@ Abfrage nicht durchgeführt: Das Modul stützt sich auf den Wortlaut.
 
 -/
 
--- Modultabelle: §§ 30 Abs 1, 3 und 4, 31 Abs 1 und 2, 35 Abs 1 SbgGO (Salzburg) | `vorlauf_woche`, `beschlussfaehig_sonderfall`, `beschluss_stichentscheid`, `gleichstand_ohne_vorsitz_abgelehnt`
+-- Modultabelle: §§ 30 Abs 1, 3 und 4, 31 Abs 1 und 2, 35 Abs 1 SbgGO (Salzburg) | `vorlauf_woche`, `beschlussfaehigSonderfall`, `beschluss_stichentscheid`, `gleichstand_ohne_vorsitz_abgelehnt`
 
 namespace AustrianLawLean.SbgGO.Gemeinderat
 

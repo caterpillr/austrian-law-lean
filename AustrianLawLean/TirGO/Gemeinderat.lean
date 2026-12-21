@@ -42,7 +42,7 @@ Abfrage nicht durchgeführt: Das Modul stützt sich auf den Wortlaut.
 
 -/
 
--- Modultabelle: §§ 34 Abs 1 und 2, 44, 45 Abs 2 TirGO (Tirol) | `rechtzeitig_fuenf_werktage`, `beschlussfaehig_mehr_als_haelfte`, `beschluss_gleichstand_abgelehnt`
+-- Modultabelle: §§ 34 Abs 1 und 2, 44, 45 Abs 2 TirGO (Tirol) | `rechtzeitig_fuenf_werktage`, `beschlussfaehig_mehr_als_haelfte`, `TirGO.Gemeinderat.beschluss_gleichstand_abgelehnt`
 
 namespace AustrianLawLean.TirGO.Gemeinderat
 
