@@ -7,7 +7,7 @@ Wo die Haft vollzogen wird, welchen Haftbefehl die Verhaftung verlangt und wer v
 
 Fassung: RIS, geltende Fassung vom 21. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 360 (`NOR40234173`), § 361 (`NOR40233877`), § 362 (`NOR40233878`), § 365 (`NOR40233880`), § 366 (`NOR40233881`).
 
-Zitierte Normen außerhalb der Fassung: EO § 7 (`NOR40233494`, in `Bewilligung7`, über `Bewilligung7.rahmen7` als Fristbaustein), § 24 (`NOR12038076`, in `Vollstreckungsorgan24`), § 27a Abs 2 (`NOR40233564`, in `Mitwirkung27a`), § 48 Abs 2 (`NOR40233560`, in `Vermoegensverzeichnis47`, über `Vermoegensverzeichnis47.verhaftung48`, `Vermoegensverzeichnis47.hoechstTage48` und `Vermoegensverzeichnis47.haftAmNach48`), § 55 Abs 2 (`NOR40237075`, in `Bewilligungsverfahren54b`), § 279a (`NOR40066146`, in `Abbruch277b`), § 354 Abs 1 (`NOR40233873`, in `Handlung353`, über `Handlung353.gesamt354`) und § 355 Abs 1 (`NOR40234171`, in `Unterlassung355`, über `Unterlassung355.gesamt355`); ZPO (Gesetzesnummer 10001699) § 126 Abs 2 (`NOR40138482`).
+Zitierte Normen außerhalb der Fassung: EO § 24 (`NOR12038076`, in `Vollstreckungsorgan24`), § 27a Abs 2 (`NOR40233564`, in `Mitwirkung27a`), § 48 Abs 2 (`NOR40233560`, in `Vermoegensverzeichnis47`, über `Vermoegensverzeichnis47.verhaftung48`, `Vermoegensverzeichnis47.hoechstTage48` und `Vermoegensverzeichnis47.haftAmNach48`), § 55 Abs 2 (`NOR40237075`, in `Bewilligungsverfahren54b`), § 279a (`NOR40066146`, in `Abbruch277b`), § 354 Abs 1 (`NOR40233873`, in `Handlung353`, über `Handlung353.gesamt354`) und § 355 Abs 1 (`NOR40234171`, in `Unterlassung355`, über `Unterlassung355.gesamt355`); ZPO (Gesetzesnummer 10001699) § 126 Abs 2 (`NOR40138482`, nur zur Abgrenzung).
 
 Zitate:
 * **§ 360 EO:**
@@ -63,7 +63,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 360 (3 Tr
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **‚(öffentlichen)‘ (§ 360 Abs 1 Satz 1):** Ob das Haftlokal öffentlich sein muss oder die Klammer nur erläutert, sagt der Text nicht: `haftlokal360` gibt offen (`haftlokal360_beispiele`).
-* **‚Nach Ablauf der … Haftzeit‘ (§ 361 Satz 2):** Ob der Tag, an dem die Haftzeit rechnerisch endet, noch dazugehört und ob ein Ende an einem freien Tag verschoben wird, sagt der Text nicht; `entlassung361` gibt bis dahin offen (`entlassung361_monatsende`), wie § 48 Abs 2 Satz 3 (`entlassung361_gdw_48`).
+* **‚Nach Ablauf der … Haftzeit‘ (§ 361 Satz 2):** Ob der Tag, an dem die Haftzeit rechnerisch endet, noch dazugehört, sagt der Text nicht; `entlassung361` gibt an diesem Tag offen (`entlassung361_monatsende`), wie § 48 Abs 2 Satz 3 (`entlassung361_gdw_48`). Ein Ende an einem freien Tag verschiebt sich nicht: § 126 Abs 2 ZPO betrifft das Ende einer Frist, nicht die Dauer einer Haft.
 * **‚in jeder einzelnen Strafverfügung‘ (§ 361 Satz 1):** Die zwei Monate gelten für Strafen nach §§ 354 und 355. Ob sie auch für die Haft nach § 48 gelten, ist dort eine Lesart (`Vermoegensverzeichnis47.Lesart48`); für § 27a Abs 2 (`Mitwirkung27a.haft27a`) und § 279a Satz 3 (`Abbruch277b.haft279a`) sagt der Text es ebenso wenig, sie sind hier nicht gerechnet.
 * **‚wenn sich nach ihrem Beginne solche Gefahren einstellen‘ (§ 365 Satz 2):** Bestand die Gefahr schon vor dem Beginn, sagt Satz 2 nichts über die Aufhebung: `aufhebung365` gibt offen (`aufhebung365_beispiele`).
 * **‚gleichzeitig mit der Verhaftung‘ (§ 362 Abs 1) und ‚bei der Verhaftung‘ (§ 360 Abs 2 Satz 2):** gerechnet als am selben Tag (Annahme).
@@ -74,7 +74,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 360 (3 Tr
 * **§ 361 gegen § 48 Abs 2 Satz 3 (`hoechstTage361_wie_48`, `entlassung361_gdw_48`):** Die Obergrenze je Strafverfügung nach § 354 rechnet für alle Tage wie die Haft nach § 48 in der Lesart, die § 361 übernimmt; bei zwei Monaten Haft ist genau dann zu entlassen, wenn die Haft nach § 48 nicht mehr andauern darf.
 * **§ 361 Satz 1 (`verhaengung361_ohne_beweis`):** Ohne Beweis des Sachverhalts, der die Strafe trägt, gibt es in keiner Sicht und auf keiner Grundlage eine Haft.
 * **§ 365 Satz 1 (`verhaftung360_gefahr`):** Bei naher und erheblicher Gefahr für die Gesundheit ist jede Verhaftung ausgeschlossen, gleich welcher Haftbefehl vorliegt.
-* **§ 361 Satz 1 (`hoechstTage361_grenzen`):** Eine Haft von 61 Tagen ist je nach Beginn zulässig (ab 1. 7.) oder zu lang (ab 31. 12.), eine Haft von zwei Monaten nie zu lang.
+* **§ 361 Satz 1 (`hoechstTage361_grenzen`, `verhaengung361_zwei_monate`):** Ohne frühere Haft ist eine Haft von 61 Tagen je nach Beginn zulässig (ab 1. 7.) oder zu lang (ab 31. 12.), eine Haft von zwei Monaten nie zu lang.
 
 **Annahmen:**
 
@@ -85,9 +85,11 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 360 (3 Tr
 
 ## Mutationstest
 
-`tools/mutiere.py` mit `-j 2`, voller Lauf: 48 Mutanten, 36 gültig, 33 getötet, 3 überlebt, 12 ungültig. Die drei Überlebenden sind gleichwertig: vertauschte Argumente von `Wertung.und` (`verhaftung360`, `verhaengungNach361`) und die vertauschten Wertungen zum besonderen Fall und zur Eignung in `verhaftung360`, die § 24 nur mit ‚und‘ verknüpft.
+`tools/mutiere.py` mit `-j 2`, voller Lauf: 47 Mutanten, 35 gültig, 32 getötet, 3 überlebt, 12 ungültig. Die drei Überlebenden sind gleichwertig: vertauschte Argumente von `Wertung.und` (`verhaftung360`, `verhaengungNach361`) und die vertauschten Wertungen zum besonderen Fall und zur Eignung in `verhaftung360`, die § 24 nur mit ‚und‘ verknüpft.
 
 7 Handmutanten (Kopien unter `~/scratch/eo/tmp-B19/`) für `person360` und `bedingung366` (kein gültiger Werkzeug-Mutant) und `verhaftung360`, alle getötet; sie brechen auch `person360_sichten` und `verhaftung360_gefahr`, die kein Werkzeug-Mutant bricht.
+
+Fünf weitere Handmutanten (Kopien unter `~/scratch/eo/tmp-fix19/`) für `entlassung361` (ohne den offenen Tag, mit einem offenen Tag mehr), `hoechstTage361` (ein Tag weniger) und `verhaengungNach361` (Grenztag, Sicht der Rechtsprechung), alle getötet.
 
 ## Nicht modelliert
 
@@ -103,7 +105,6 @@ namespace AustrianLawLean.EO.Haft360
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Fristende (Fristkalender kalender2026)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
 open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
@@ -231,14 +232,14 @@ def verhaengungNach361 (s : Sicht5b) (grundlage : Grundlage361) (tragend : Ausga
       else ausschlussUeber44 (Wertung.nicht bewiesen) tragend
   else none
 
-/-- **§ 361 Satz 2:** Ist der Verpflichtete an diesem Tag von Amts wegen aus der Haft zu entlassen? ‚Nach Ablauf der in der Strafverfügung angegebenen Haftzeit‘ (ab dem Beginn, Monate nach dem Kalender): davor sagt Satz 2 nichts; am Tag, an dem die Haftzeit rechnerisch endet, und bis zu einem nach § 126 Abs 2 ZPO verschobenen Ende ‚offen‘ (ob dieser Tag noch zur Haftzeit gehört und ob ein Ende an einem freien Tag verschoben wird, sagt der Text nicht, wie bei `Vermoegensverzeichnis47.haftAmNach48`); danach ‚besteht‘. Ein Antrag ist nicht nötig. Tag vor dem Beginn oder Haft ohne Dauer: none.
+/-- **§ 361 Satz 2:** Ist der Verpflichtete an diesem Tag von Amts wegen aus der Haft zu entlassen? ‚Nach Ablauf der in der Strafverfügung angegebenen Haftzeit‘ (ab dem Beginn, Monate nach dem Kalender): davor sagt Satz 2 nichts; am Tag, an dem die Haftzeit rechnerisch endet, ‚offen‘ (ob dieser Tag noch zur Haftzeit gehört, sagt der Text nicht, wie bei `Vermoegensverzeichnis47.haftAmNach48`); danach ‚besteht‘, auch wenn die Haftzeit an einem freien Tag endet. Ein Antrag ist nicht nötig. Tag vor dem Beginn oder Haft ohne Dauer: none.
     * @key p361/t1/satz2 -/
-def entlassung361 (k : Fristkalender) (beginn : KalenderTag) (d : Dauer354) (tag : KalenderTag) : Option Ausgang :=
+def entlassung361 (beginn : KalenderTag) (d : Dauer354) (tag : KalenderTag) : Option Ausgang :=
   if tag.val.toTag < beginn.val.toTag || !(Strafe354.haft d).moeglich then none
   else
     let ende := beginn.val.toTag + d.tageAb beginn
     if tag.val.toTag < ende then some .nichtGeregelt
-    else if tag.val.toTag ≤ (Bewilligung7.rahmen7 .keine .zpo126 k ende).spaet then some .offen
+    else if tag.val.toTag = ende then some .offen
     else some .besteht
 
 /-! ## Öffentlicher Dienst (§ 362) -/
@@ -352,16 +353,24 @@ theorem hoechstTage361_erste_verfuegung (g : Grundlage361) (b : KalenderTag) (h 
   · simp [hoechstTage361, gesamt354, hoechstTage48, Handlung353.verfuegungTage361]; omega
   · simp [hoechstTage361, gesamt355, Handlung353.verfuegungTage361, Datum.plusJahre]; omega
 
-/-- **§ 361 Satz 1 gegen § 355 (für alle Dauern und Tage):** `Unterlassung355.strafe355` schließt eine Haft genau dann aus, wenn sie länger dauert als die Obergrenze dieser Strafverfügung. -/
-theorem strafe355_wie_361 (a : Unterlassung355.Anlass355) (h : Nat) (d : Dauer354) (b : KalenderTag) (f : Nat)
+/-- **§ 361 Satz 1 (für jeden Beginn ab 2000, jede Grundlage und jeden Ausgang der Grundlage):** Ohne frühere Haft ist eine Haft von zwei Monaten nie zu lang: Ist der Sachverhalt bewiesen, bleibt es in beiden Sichten beim Ergebnis der Grundlage. -/
+theorem verhaengung361_zwei_monate (s : Sicht5b) (g : Grundlage361) (x : Ausgang) (b : KalenderTag) (h : 2000 ≤ b.val.jahr) :
+    verhaengungNach361 s g x ⟨.ja, .ja⟩ ⟨2, 0⟩ b 0 = some x := by
+  have m : (Strafe354.haft ⟨2, 0⟩).moeglich = true := by decide
+  have e : (Dauer354.mk 2 0).tageAb b = (Datum.plusMonate b.val 2).toTag - b.val.toTag := rfl
+  simp only [verhaengungNach361, m, hoechstTage361_erste_verfuegung g b h, e]
+  cases s <;> cases x <;> simp [Wertung.und, Wertung.nicht, ausschlussUeber44]
+
+/-- **§ 361 Satz 1 gegen § 355 (für alle Dauern und Tage):** Bei einem weiteren Zuwiderhandeln schließt `Unterlassung355.strafe355` eine Haft genau dann aus, wenn sie länger dauert als die Obergrenze dieser Strafverfügung. -/
+theorem strafe355_wie_361 (h : Nat) (d : Dauer354) (b : KalenderTag) (f : Nat)
     (hd : (Strafe354.haft d).moeglich = true) :
-    strafe355 a h (.haft d) b f = some .ausgeschlossen ↔ ∃ n, hoechstTage361 .p355 b f = some n ∧ n < d.tageAb b := by
+    strafe355 .weiteres h (.haft d) b f = some .ausgeschlossen ↔ ∃ n, hoechstTage361 .p355 b f = some n ∧ n < d.tageAb b := by
   simp only [strafe355, hoechstTage361, hd, ite_true]
   cases gesamt355 b f with
   | none => simp
-  | some r => cases a <;> simp <;> split <;> simp_all <;> omega
+  | some r => simp
 
-/-- **§ 361 Satz 1 (Grenzen, Monatsende):** Zwei Monate ab 31. 12. 2026 enden nach der Klemmregel am 28. 2. 2027 (59 Tage), ab 1. 7. 2026 sind es 62 Tage. Haft von zwei Monaten ist immer möglich, 61 Tage nur, wenn die zwei Monate so lang sind. Nach 180 Tagen früherer Haft nach § 354 bleiben ab 8. 6. 2026 drei Tage, nach § 355 weiter zwei Monate. -/
+/-- **§ 361 Satz 1 (Grenzen, Monatsende):** Zwei Monate ab 31. 12. 2026 enden nach der Klemmregel am 28. 2. 2027 (59 Tage), ab 1. 7. 2026 sind es 62 Tage. Ohne frühere Haft ist eine Haft von zwei Monaten immer möglich (allgemein `verhaengung361_zwei_monate`), 61 Tage nur, wenn die zwei Monate so lang sind. Nach 180 Tagen früherer Haft nach § 354 bleiben ab 8. 6. 2026 drei Tage, nach § 355 weiter zwei Monate. -/
 theorem hoechstTage361_grenzen :
     hoechstTage361 .p354 (kt 2026 12 31) 0 = some 59 ∧ hoechstTage361 .p355 (kt 2026 7 1) 0 = some 62 ∧
     hoechstTage361 .p354 (kt 2026 6 8) 180 = some 3 ∧ hoechstTage361 .p355 (kt 2026 6 8) 180 = some 61 ∧
@@ -383,32 +392,31 @@ theorem verhaengung361_ohne_beweis (s : Sicht5b) (g : Grundlage361) (x : Ausgang
     | some h => right; cases s <;> cases w <;> simp [Wertung.und, Wertung.nicht, ausschlussUeber44]
   · simp
 
-/-- **§ 361 Satz 1 mit §§ 354 und 355 (Sichten):** Sind die Strafzumessungsgründe nicht bewiesen, schließt nur die Rechtsprechung die Haft aus. Trägt die Grundlage nicht (Haft anlässlich der Bewilligung nach § 355; kein Antrag nach § 354), trägt auch § 361 die Haft nicht. -/
+/-- **§ 361 Satz 1 mit §§ 354 und 355 (Sichten):** Sind die Strafzumessungsgründe nicht bewiesen, schließt nur die Rechtsprechung die Haft aus. Ist die Haft nach der Grundlage ausgeschlossen (anlässlich der Bewilligung nach § 355; ohne Antrag nach § 354), bleibt sie es. -/
 theorem verhaengung361_sichten :
     verhaengungNach361 .wortlaut .p354 (anhaltung354 .unvertretbar ⟨1, 1⟩ 1 true .nein) ⟨.ja, .nein⟩ ⟨0, 7⟩ (kt 2026 7 1) 0 = some .besteht ∧
     verhaengungNach361 .rechtsprechung .p354 (anhaltung354 .unvertretbar ⟨1, 1⟩ 1 true .nein) ⟨.ja, .nein⟩ ⟨0, 7⟩ (kt 2026 7 1) 0 = some .ausgeschlossen ∧
     verhaengungNach361 .rechtsprechung .p354 (anhaltung354 .unvertretbar ⟨1, 1⟩ 1 true .nein) ⟨.ja, .ja⟩ ⟨0, 7⟩ (kt 2026 7 1) 0 = some .besteht ∧
     verhaengungNach361 .rechtsprechung .p354 (anhaltung354 .unvertretbar ⟨1, 1⟩ 1 false .nein) ⟨.ja, .ja⟩ ⟨0, 7⟩ (kt 2026 7 1) 0 = some .ausgeschlossen ∧
     (strafe355 .bewilligung 10000000 (.haft ⟨0, 7⟩) (kt 2026 7 1) 0).bind
-      (fun x => verhaengungNach361 .wortlaut .p355 x ⟨.ja, .ja⟩ ⟨0, 7⟩ (kt 2026 7 1) 0) = some .nichtGeregelt ∧
+      (fun x => verhaengungNach361 .wortlaut .p355 x ⟨.ja, .ja⟩ ⟨0, 7⟩ (kt 2026 7 1) 0) = some .ausgeschlossen ∧
     verhaengungNach361 .wortlaut .p355 .besteht ⟨.offen, .ja⟩ ⟨0, 7⟩ (kt 2026 7 1) 0 = some .offen := by decide +kernel
 
-/-- **§ 361 Satz 2 (Monatsende und Feiertag):** Zwei Monate Haft ab 31. 12. 2026 enden am 28. 2. 2027, einem Sonntag: bis 27. 2. keine Entlassung nach Satz 2, am 28. 2. und 1. 3. offen, ab 2. 3. ist zu entlassen. Sieben Tage ab 1. 12. 2026 enden am Feiertag 8. 12.: am 9. 12. offen, am 10. 12. ist zu entlassen. -/
+/-- **§ 361 Satz 2 (Monatsende und Feiertag):** Zwei Monate Haft ab 31. 12. 2026 enden am 28. 2. 2027, einem Sonntag: bis 27. 2. keine Entlassung nach Satz 2, am 28. 2. offen (Zählweise), ab 1. 3. ist zu entlassen. Sieben Tage ab 1. 12. 2026 enden am Feiertag 8. 12.: an diesem Tag offen, am 9. 12. ist zu entlassen. -/
 theorem entlassung361_monatsende :
-    entlassung361 kalender2026 (kt 2026 12 31) ⟨2, 0⟩ (kt 2027 2 27) = some .nichtGeregelt ∧
-    entlassung361 kalender2026 (kt 2026 12 31) ⟨2, 0⟩ (kt 2027 2 28) = some .offen ∧
-    entlassung361 kalender2026 (kt 2026 12 31) ⟨2, 0⟩ (kt 2027 3 1) = some .offen ∧
-    entlassung361 kalender2026 (kt 2026 12 31) ⟨2, 0⟩ (kt 2027 3 2) = some .besteht ∧
-    entlassung361 kalender2026 (kt 2026 12 1) ⟨0, 7⟩ (kt 2026 12 7) = some .nichtGeregelt ∧
-    entlassung361 kalender2026 (kt 2026 12 1) ⟨0, 7⟩ (kt 2026 12 9) = some .offen ∧
-    entlassung361 kalender2026 (kt 2026 12 1) ⟨0, 7⟩ (kt 2026 12 10) = some .besteht ∧
-    entlassung361 kalender2026 (kt 2026 12 1) ⟨0, 7⟩ (kt 2026 11 30) = none ∧
-    entlassung361 kalender2026 (kt 2026 12 1) ⟨0, 0⟩ (kt 2026 12 1) = none ∧
-    entlassung361 kalender2026 (kt 2026 12 1) ⟨0, 7⟩ (kt 2026 12 1) = some .nichtGeregelt := by decide +kernel
+    entlassung361 (kt 2026 12 31) ⟨2, 0⟩ (kt 2027 2 27) = some .nichtGeregelt ∧
+    entlassung361 (kt 2026 12 31) ⟨2, 0⟩ (kt 2027 2 28) = some .offen ∧
+    entlassung361 (kt 2026 12 31) ⟨2, 0⟩ (kt 2027 3 1) = some .besteht ∧
+    entlassung361 (kt 2026 12 1) ⟨0, 7⟩ (kt 2026 12 7) = some .nichtGeregelt ∧
+    entlassung361 (kt 2026 12 1) ⟨0, 7⟩ (kt 2026 12 8) = some .offen ∧
+    entlassung361 (kt 2026 12 1) ⟨0, 7⟩ (kt 2026 12 9) = some .besteht ∧
+    entlassung361 (kt 2026 12 1) ⟨0, 7⟩ (kt 2026 11 30) = none ∧
+    entlassung361 (kt 2026 12 1) ⟨0, 0⟩ (kt 2026 12 1) = none ∧
+    entlassung361 (kt 2026 12 1) ⟨0, 7⟩ (kt 2026 12 1) = some .nichtGeregelt := by decide +kernel
 
-/-- **§ 361 Satz 2 gegen § 48 Abs 2 Satz 3 (für jeden Kalender und Beginn ab 2000):** Bei einer Haft von zwei Monaten ohne frühere Haft ist genau an den Tagen zu entlassen, an denen die Haft nach § 48 in der Lesart mit § 361 nicht mehr andauern darf. -/
-theorem entlassung361_gdw_48 (k : Fristkalender) (b t : KalenderTag) (h : 2000 ≤ b.val.jahr) :
-    entlassung361 k b ⟨2, 0⟩ t = some .besteht ↔ haftAmNach48 .mit361 k b t 0 none = some .ausgeschlossen := by
+/-- **§ 361 Satz 2 gegen § 48 Abs 2 Satz 3 (für jeden Beginn ab 2000 und jeden Tag):** Bei einer Haft von zwei Monaten ohne frühere Haft ist genau an den Tagen zu entlassen, an denen die Haft nach § 48 in der Lesart mit § 361 nicht mehr andauern darf. -/
+theorem entlassung361_gdw_48 (b t : KalenderTag) (h : 2000 ≤ b.val.jahr) :
+    entlassung361 b ⟨2, 0⟩ t = some .besteht ↔ haftAmNach48 .mit361 b t 0 none = some .ausgeschlossen := by
   have e : hoechstTage48 .mit361 b 0 = some ((Dauer354.mk 2 0).tageAb b) := by
     rw [← hoechstTage361_wie_48, hoechstTage361_erste_verfuegung .p354 b h]; rfl
   have m : (Strafe354.haft ⟨2, 0⟩).moeglich = true := by decide
@@ -418,8 +426,8 @@ theorem entlassung361_gdw_48 (k : Fristkalender) (b t : KalenderTag) (h : 2000 �
   · simp [h1]
   · by_cases h2 : t.val.toTag < b.val.toTag + z
     · simp [h1, h2]
-    · by_cases h3 : t.val.toTag ≤ (Bewilligung7.rahmen7 .keine .zpo126 k (b.val.toTag + z)).spaet
-      · simp [h1, h2, h3]
+    · by_cases h3 : t.val.toTag = b.val.toTag + z
+      · simp [h3]
       · simp [h1, h2, h3]
 
 /-- **§ 362 (Beispiele):** Anzeige am Tag der Verhaftung an den Vorgesetzten oder die Dienstbehörde genügt; an einen anderen, an einem anderen Tag oder gar nicht, nicht. Bei anderen Personen ist keine nötig. Der Vorgesetzte hat ab der Verständigung vorzukehren, wenn eine Stellvertretung nötig ist. -/

@@ -148,7 +148,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 355 (286 
 
 **Rechtsprechung:** OGH RS0004628, 3Ob100/78, 1978-07-20: »Der Umstand, daß eine Exekution auf Handlungen, deren Vornahme auch durch einen Dritten erfolgen kann (§ 353 EO) gegen den Willen des Verpflichteten vollzogen werden muß, rechtfertigt keine Exekution nach § 354 EO, weil ein allfälliger Widerstand des Verpflichteten auch im Falle einer Exekutionsführung gem § 353 EO entsprechend der Bestimmung des § 357 EO durch Beigabe eines Vollstreckers gebrochen werden kann.«
 
-**Modell:** Der Wortlaut nennt nur § 356 Abs 1. `beigabeNach357` wendet nach der Rechtsprechung § 357 auch bei § 353 an (ebenso RS0000994, RS0004734 und RS0004781; anders die älteren RS0004509 und RS0004518, die nicht gerechnet werden), siehe `beigabe357_beispiele`.
+**Modell:** Der Wortlaut nennt nur § 356 Abs 1. `beigabeNach357` wendet nach der Rechtsprechung § 357 auch bei § 353 an (ebenso RS0000994, RS0004734 und RS0004781; gerechnet ist aus RS0004509 nur, dass es ohne Ermächtigung nicht geht; die Beschränkung auf § 356 in RS0004509 und RS0004518 nicht), siehe `beigabe357_beispiele`.
 
 ### Widerspruch bei notorischer Äußerung
 **Art:** Einschränkung
@@ -159,9 +159,10 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 355 (286 
 
 **Modell:** Ob eine frühere Äußerung zu einem gleichen Antrag ein ‚einvernommen‘ ist, sagt der Wortlaut nicht (offen); nach der Rechtsprechung ist der Widerspruch nur mit wesentlichen neuen Tatsachen zulässig (`widerspruchNach358`, `widerspruch358_beispiele`).
 
+**Aus dem Wortlaut entschieden:** Anlässlich der Bewilligung ist nur eine Geldstrafe möglich, keine Haft (`strafe355`, `strafe355_bewilligung_nie_haft`): Nach § 355 Abs 1 Satz 1 ‚geschieht‘ die Exekution ‚dadurch, dass‘ eine Geldstrafe verhängt wird, die Haft nennt erst Satz 2 beim weiteren Zuwiderhandeln. Dass § 354 Abs 2 ‚nur‘ sagt und § 355 nicht, ändert daran nichts, weil Satz 1 das Mittel selbst festlegt.
+
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **‚eine Geldstrafe‘ (§ 355 Abs 1 Satz 1):** Dass anlässlich der Bewilligung keine Haft verhängt werden darf, sagt der Satz nicht ausdrücklich (kein ‚nur‘): `strafe355` gibt ‚nicht geregelt‘ (`strafe355_grenzen`).
 * **‚Diese sind … auszumessen‘ (§ 355 Abs 1 Satz 3):** Ob auch die erste Geldstrafe nach Satz 1 gemeint ist, sagt der Text nicht: `ausmessung355` gibt offen (`ausmessung355_beispiele`).
 * **‚nach Eintritt der Vollstreckbarkeit‘ (§ 355 Abs 1 Satz 1) und ‚vor Rechtskraft‘ (§ 359 Abs 2 Satz 1):** Am selben Tag offen, weil die Stunde keine Eingabe ist (`strafpflicht355_beispiele`, `rueckzahlung359_beispiele`).
 * **‚einvernommen‘ (§ 358 Abs 2 Satz 2):** Satz 1 verlangt nur Gelegenheit zu einer Äußerung, Satz 2 stellt auf die Einvernahme ab, die nach § 55 Abs 1 Satz 3 auch durch Abfordern schriftlicher Äußerungen geschehen kann. Ob eine ungenützte Gelegenheit genügt, bleibt offen (`widerspruch358_beispiele`).
@@ -173,7 +174,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 355 (286 
 * **§ 355 gegen § 354 (`gesamt355_mindestens_gesamt354`):** Für jeden Beginn ab dem Jahr 2000 ist die Gesamtdauer der Haft nach § 355 nicht kürzer als die nach § 354.
 * **§ 358 Abs 1 Satz 2 gegen § 63b (`mutwillensstrafe358_wie_63b`):** Ab 100 Euro rechnen beide Mutwillensstrafen für alle Lesarten gleich; darunter lässt § 358 eine Strafe zu, § 63b nicht (`mutwillensstrafe358_grenzen`).
 * **§ 359 Abs 1 mit § 32a KSchG (`hoechstbetrag359_mindestens`):** Für alle Umsätze liegt der Höchstbetrag nie unter 100 000 Euro.
-* **§ 358 Abs 2 mit § 397 (`erhoben358_feiertag`):** Der Widerspruch hemmt die Vollziehung nie, auch wenn er zusteht und rechtzeitig ist.
+* **§ 358 Abs 2 mit § 397 (`folge358_hemmt_nie`):** Der Widerspruch hemmt die Vollziehung nie, auch wenn er zusteht und rechtzeitig ist.
 
 **Annahmen:**
 
@@ -186,9 +187,11 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 355 (286 
 
 ## Mutationstest
 
-`tools/mutiere.py` mit `-j 2`, voller Lauf: 108 Mutanten, 85 gültig, 75 getötet, 10 überlebt, 23 ungültig. Die zehn Überlebenden sind vertauschte Argumente von `Zustaendigkeit5b.beide5b` (`strafpflicht355`, `wiederherstellung356`, `beigabe357`), `Wertung.und` (`strafpflichtNach355`, `wiederherstellungNach356` zweimal, `aeusserung358`, `folge358`) und `Wertung.oder` (`strafpflichtNach355`, `rueckzahlung359`): symmetrisch.
+`tools/mutiere.py` mit `-j 2`, voller Lauf: 109 Mutanten, 86 gültig, 76 getötet, 10 überlebt, 23 ungültig. Die zehn Überlebenden sind vertauschte Argumente von `Zustaendigkeit5b.beide5b` (`strafpflicht355`, `wiederherstellung356`, `beigabe357`), `Wertung.und` (`strafpflichtNach355`, `wiederherstellungNach356` zweimal, `aeusserung358`, `folge358`) und `Wertung.oder` (`strafpflichtNach355`, `rueckzahlung359`): symmetrisch.
 
 10 Handmutanten (Kopien unter `~/scratch/eo/tmp-B19/`) für `widerspruchNach358` und `regel363` (kein gültiger Werkzeug-Mutant), alle getötet; sie brechen auch `widerspruch358_beispiele`, das kein Werkzeug-Mutant bricht.
+
+`strafe355_bewilligung_nie_haft` und `folge358_hemmt_nie`, die kein Werkzeug-Mutant bricht, brechen zwei Handmutanten (Kopien unter `~/scratch/eo/tmp-fix19/`): `strafe355` mit ‚nicht geregelt‘ bei Haft anlässlich der Bewilligung, `folge358` mit Hemmung, wenn der Widerspruch zusteht.
 
 ## Nicht modelliert
 
@@ -199,7 +202,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 355 (286 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 355, 356, 357, 358, 359, 363 EO, OGH RS0085147, RS0013516, RS0131659 | `strafpflicht355_sichten`, `gesamt355_mindestens_gesamt354`, `mutwillensstrafe358_wie_63b`, `hoechstbetrag359_mindestens`, `erhoben358_feiertag`
+-- Modultabelle: §§ 355, 356, 357, 358, 359, 363 EO, OGH RS0085147, RS0013516, RS0131659 | `strafpflicht355_sichten`, `gesamt355_mindestens_gesamt354`, `mutwillensstrafe358_wie_63b`, `hoechstbetrag359_mindestens`, `strafe355_bewilligung_nie_haft`, `folge358_hemmt_nie`
 
 namespace AustrianLawLean.EO.Unterlassung355
 
@@ -262,7 +265,7 @@ def gesamt355 (beginn : KalenderTag) (fruehereTage : Nat) : Option Nat :=
   let jahr := (Datum.plusJahre beginn.val 1).toTag - beginn.val.toTag
   if jahr < fruehereTage then none else some (jahr - fruehereTage)
 
-/-- **§ 355 Abs 1 Satz 1 und 2 mit § 359 Abs 1 und § 361 Satz 1:** Kann auf Grund eines Antrags diese Strafe verhängt werden (Befugnis nach Art und Obergrenze; das Ausmaß im Einzelfall ist Ermessen)? Eine Geldstrafe bei jedem Anlass bis zum Höchstbetrag (Eingabe, `hoechstbetrag359`), darüber ‚ausgeschlossen‘. Eine Haft über zwei Monate in einer Strafverfügung (`Handlung353.verfuegungTage361`) oder über den Rest der Gesamtdauer eines Jahres (`gesamt355`) ist bei jedem Anlass ‚ausgeschlossen‘. Innerhalb dieser Grenzen: wegen eines weiteren Zuwiderhandelns ‚besteht‘; anlässlich der Bewilligung nennt Satz 1 keine Haft (‚eine Geldstrafe‘, aber kein ‚nur‘): ‚nicht geregelt‘. Ob der Sachverhalt bewiesen ist, prüft `Haft360.verhaengungNach361`. Eine Strafe ohne Ausmaß oder mehr frühere Hafttage als ein Jahr: none.
+/-- **§ 355 Abs 1 Satz 1 und 2 mit § 359 Abs 1 und § 361 Satz 1:** Kann auf Grund eines Antrags diese Strafe verhängt werden (Befugnis nach Art und Obergrenze; das Ausmaß im Einzelfall ist Ermessen)? Eine Geldstrafe bei jedem Anlass bis zum Höchstbetrag (Eingabe, `hoechstbetrag359`), darüber ‚ausgeschlossen‘. Eine Haft über zwei Monate in einer Strafverfügung (`Handlung353.verfuegungTage361`) oder über den Rest der Gesamtdauer eines Jahres (`gesamt355`) ist ‚ausgeschlossen‘, innerhalb dieser Grenzen ‚besteht‘ sie wegen eines weiteren Zuwiderhandelns. Anlässlich der Bewilligung ist jede Haft ‚ausgeschlossen‘: Die Exekution ‚geschieht dadurch, dass‘ eine Geldstrafe verhängt wird (Satz 1), Haft nennt erst Satz 2. Ob der Sachverhalt bewiesen ist, prüft `Haft360.verhaengungNach361`. Eine Strafe ohne Ausmaß oder mehr frühere Hafttage als ein Jahr: none.
     * @key p355/abs1/satz1
     * @key p355/abs1/satz2
     * @key p359/abs1 -/
@@ -273,10 +276,9 @@ def strafe355 (a : Anlass355) (hoechstCent : Nat) (s : Strafe354) (beginn : Kale
   | .haft d =>
     if s.moeglich then
       (gesamt355 beginn fruehereTage).map fun rest =>
-        if min rest (verfuegungTage361 beginn) < d.tageAb beginn then .ausgeschlossen
-        else match a with
-        | .bewilligung => .nichtGeregelt
-        | .weiteres => .besteht
+        match a with
+        | .bewilligung => .ausgeschlossen
+        | .weiteres => if min rest (verfuegungTage361 beginn) < d.tageAb beginn then .ausgeschlossen else .besteht
     else none
 
 /-- Umstände, die für das Ausmaß der Strafe in Betracht kommen (§ 355 Abs 1 Satz 3). -/
@@ -584,19 +586,27 @@ theorem gesamt355_grenzen :
     gesamt355 (kt 2026 3 1) 0 = some 365 ∧ gesamt355 (kt 2027 3 1) 0 = some 366 ∧ gesamt355 (kt 2028 2 29) 0 = some 365 ∧
     gesamt355 (kt 2026 3 1) 360 = some 5 ∧ gesamt355 (kt 2026 3 1) 365 = some 0 ∧ gesamt355 (kt 2026 3 1) 366 = none := by decide +kernel
 
-/-- **§ 355 Abs 1 mit § 359 Abs 1 (Grenzen):** Geldstrafe bis genau 100 000 Euro bei jedem Anlass, ein Cent mehr nicht. Haft anlässlich der Bewilligung nennt das Gesetz nicht; wegen eines weiteren Zuwiderhandelns bis genau zum Rest der Gesamtdauer und in einer Verfügung höchstens zwei Monate (§ 361). Strafen ohne Ausmaß und mehr frühere Tage als ein Jahr: none. -/
+/-- **§ 355 Abs 1 mit § 359 Abs 1 (Grenzen):** Geldstrafe bis genau 100 000 Euro bei jedem Anlass, ein Cent mehr nicht. Haft anlässlich der Bewilligung ist ausgeschlossen; wegen eines weiteren Zuwiderhandelns bis genau zum Rest der Gesamtdauer und in einer Verfügung höchstens zwei Monate (§ 361). Strafen ohne Ausmaß und mehr frühere Tage als ein Jahr: none. -/
 theorem strafe355_grenzen :
     strafe355 .bewilligung 10000000 (.geldstrafe 10000000) (kt 2026 3 1) 0 = some .besteht ∧
     strafe355 .bewilligung 10000000 (.geldstrafe 10000001) (kt 2026 3 1) 0 = some .ausgeschlossen ∧
     strafe355 .weiteres 10000000 (.geldstrafe 0) (kt 2026 3 1) 0 = none ∧
-    strafe355 .bewilligung 10000000 (.haft ⟨0, 5⟩) (kt 2026 3 1) 0 = some .nichtGeregelt ∧
+    strafe355 .bewilligung 10000000 (.haft ⟨0, 5⟩) (kt 2026 3 1) 0 = some .ausgeschlossen ∧
     strafe355 .weiteres 10000000 (.haft ⟨0, 5⟩) (kt 2026 3 1) 360 = some .besteht ∧
     strafe355 .weiteres 10000000 (.haft ⟨0, 6⟩) (kt 2026 3 1) 360 = some .ausgeschlossen ∧
     strafe355 .weiteres 10000000 (.haft ⟨2, 0⟩) (kt 2026 3 1) 0 = some .besteht ∧
     strafe355 .weiteres 10000000 (.haft ⟨2, 1⟩) (kt 2026 3 1) 0 = some .ausgeschlossen ∧
-    strafe355 .bewilligung 10000000 (.haft ⟨2, 1⟩) (kt 2026 3 1) 0 = some .ausgeschlossen ∧
+    strafe355 .bewilligung 10000000 (.haft ⟨0, 0⟩) (kt 2026 3 1) 0 = none ∧
     strafe355 .weiteres 10000000 (.haft ⟨0, 0⟩) (kt 2026 3 1) 0 = none ∧
     strafe355 .weiteres 10000000 (.haft ⟨0, 1⟩) (kt 2026 3 1) 366 = none := by decide +kernel
+
+/-- **§ 355 Abs 1 Satz 1 (für alle Dauern, Tage und Höchstbeträge):** Anlässlich der Bewilligung wird nie eine Haft verhängt; bei unmöglicher Eingabe none. -/
+theorem strafe355_bewilligung_nie_haft (h : Nat) (d : Dauer354) (b : KalenderTag) (f : Nat) :
+    strafe355 .bewilligung h (.haft d) b f = none ∨ strafe355 .bewilligung h (.haft d) b f = some .ausgeschlossen := by
+  simp only [strafe355]
+  split
+  · cases gesamt355 b f <;> simp
+  · simp
 
 /-- **§ 355 Abs 1 gegen § 354 (Höchstdauer, für jeden Beginn ab 2000):** Die Gesamtdauer nach § 355 (ein Jahr) ist nie kürzer als die nach § 354 (sechs Monate). -/
 theorem gesamt355_mindestens_gesamt354 (b : KalenderTag) (h : 2000 ≤ b.val.jahr) (x y : Nat)
@@ -701,6 +711,9 @@ theorem widerspruch358_beispiele :
     widerspruchNach358 .wortlaut .hoehe (.notorisch .ja) = .offen ∧
     widerspruchNach358 .rechtsprechung .hoehe (.notorisch .ja) = .besteht ∧
     widerspruchNach358 .rechtsprechung .hoehe (.notorisch .nein) = .ausgeschlossen := by decide
+
+/-- **§ 358 Abs 2 Satz 3 mit § 397 Abs 3 (für jeden Widerspruch):** Der Widerspruch hemmt die Vollziehung nie, gleich ob er zusteht und ob er ordnungsgemäß erhoben ist. -/
+theorem folge358_hemmt_nie (w : Ausgang) (e : Wertung) : folge358 .hemmung w e = .ausgeschlossen := rfl
 
 /-- **§ 358 Abs 2 Satz 3 mit §§ 397 und 398 (Feiertag):** Strafbeschluss zugestellt am 24. 11. 2026: Die 14 Tage enden am Feiertag 8. 12. 2026. Widerspruch am 8. 12. rechtzeitig, am 9. 12. offen, am 10. 12. verspätet; beim falschen Gericht nicht ordnungsgemäß. Dann ist mündlich zu verhandeln; die Vollziehung wird nie gehemmt. -/
 theorem erhoben358_feiertag :

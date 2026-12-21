@@ -573,7 +573,7 @@ theorem schritt354_sichten :
     stattdessen354 .rechtsprechung (.geldstrafe 100000) (.haft ⟨0, 7⟩) .ja = .nichtGeregelt ∧
     stattdessen354 .wortlaut (.haft ⟨0, 7⟩) (.geldstrafe 100000) .ja = .nichtGeregelt := by decide +kernel
 
-/-- **§ 354 Abs 2 Satz 2 (‚stets schärfer‘, für alle Strafen):** Ist die zweite Strafe schärfer als die erste, dann ist die erste nicht schärfer als die zweite; insbesondere ist keine Strafe schärfer als sie selbst. Eine Folge von Androhungen kann also nie im Kreis laufen. -/
+/-- **§ 354 Abs 2 Satz 2 (‚stets schärfer‘, für alle Strafen):** Ist die zweite Strafe schärfer als die erste, dann ist die erste nicht schärfer als die zweite; insbesondere ist keine Strafe schärfer als sie selbst. -/
 theorem schaerfer354_asymmetrisch (a b : Strafe354) (h : schaerfer354 a b = .ja) : schaerfer354 b a = .nein := by
   cases a with
   | geldstrafe a =>

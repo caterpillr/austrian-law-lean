@@ -99,7 +99,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 346 (33 T
 
 * Kodierung: Pflicht, Befugnis oder Zuständigkeit = ‚besteht‘; ‚nur dann …, wenn‘ und ‚auf Grund der Ermächtigung‘ als notwendige Bedingung (fehlt sie, ‚ausgeschlossen‘); ‚wenn‘ ohne ‚nur‘ und Schweigen = ‚nicht geregelt‘. In `beitragNach346` heißt ‚ausgeschlossen‘ bei der Lieferung: keine Pflicht, nicht: verboten.
 * Leistung, Auftrag, Gewahrsame, Auffinden, Angaben, Unterschrift, Überweisung und Ermächtigung sind Tatsachen; besonderer Fall und Eignung (§ 24), Glaubhaftmachung, Möglichkeit körperlicher Übergabe, Erkennbarkeit des Merkmals und Erforderlichkeit der Erklärung sind Wertungen ohne Voreinstellung.
-* Haft (§ 346a Abs 3 mit § 48): Grenzen, Zählweise und offener Rahmen am Ende der sechs Monate wie `Vermoegensverzeichnis47.haftAm48`; dort steht auch die Lesart zu § 361. An die Stelle des Vermögensverzeichnisses tritt die Vermögensangabe nach Abs 1.
+* Haft (§ 346a Abs 3 mit § 48): Grenzen und Zählweise am Ende der sechs Monate wie `Vermoegensverzeichnis47.haftAm48`; dort steht auch die Lesart zu § 361. An die Stelle des Vermögensverzeichnisses tritt die Vermögensangabe nach Abs 1.
 * § 308 Abs 1 entsprechend (§ 347 Abs 2 Satz 2): Statt der Zahlung geht es um die Herausgabe der Sachen; Regeln über Beträge, Fälligkeit und Pfandrecht sind nicht übertragen (`Einziehung347`).
 
 ## Mutationstest
@@ -112,6 +112,10 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 346 (33 T
 * `uebergeben348` (zweimal): Wertung des Merkmals; ohne Merkmal nicht gelesen. `vermerk348`: Urkunde statt Werkzeug; beide führen zum selben Ergebnis.
 
 Ohne gültigen Mutanten des Werkzeugs: `beitragNach346`, `verweis347`, `eventualantragNach347`, `durchZeichen348`, `wegnahme348`, `erklaerung348`; zehn Handmutanten, alle getötet.
+
+Nachlauf ohne den Kalender (`-j 2 --def haftAm346a`): 9 Mutanten, 3 gültig, 2 getötet, 1 überlebt (symmetrisch, wie oben), 6 ungültig.
+
+Sätze, die kein Werkzeug-Mutant bricht, brechen Handmutanten (Kopien unter `~/scratch/eo/tmp-fix19/`): `weg346_genau_einer` (`wegNach346` mit ‚nicht geregelt‘ statt ‚ausgeschlossen‘), `wegnahme347_wie_verpflichteter` (`wegnahme346` ohne den herausgabebereiten Dritten), `vermerk348_nur_bei_wegnahme` (`vermerk348` mit ‚besteht‘ beim Werkzeug).
 
 ## Nicht modelliert
 
@@ -128,7 +132,6 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.EO.Herausgabe346
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn notwendigeBedingung)
 open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
@@ -295,12 +298,12 @@ def haft346a (exekutionGefuehrt vorgefunden vorGericht verweigert : Bool) (unger
 
 /-- **§ 346a Abs 3 mit § 48 Abs 2 Satz 3:** Darf die Haft am Tag andauern? Sie endet mit der Abgabe der Angabe und dauert insgesamt höchstens sechs Monate: `Vermoegensverzeichnis47.haftAm48` mit dem Tag der Abgabe (none: noch keine). Die Abgabe ist eine unterschriebene Angabe nach Abs 1 (`abgegeben346a`); ist sie nicht unterschrieben, ist offen, ob die Haft endet. Unmögliche Eingaben wie dort none.
     * @key p346a/abs3 -/
-def haftAm346a (k : Fristkalender) (beginn tag : KalenderTag) (fruehereTage : Nat) (angabe : Option (KalenderTag × Erklaerung346a × Bool)) : Option Ausgang :=
-  let ohne := Vermoegensverzeichnis47.haftAm48 k beginn tag fruehereTage none
+def haftAm346a (beginn tag : KalenderTag) (fruehereTage : Nat) (angabe : Option (KalenderTag × Erklaerung346a × Bool)) : Option Ausgang :=
+  let ohne := Vermoegensverzeichnis47.haftAm48 beginn tag fruehereTage none
   match angabe with
   | none => ohne
   | some (t, e, u) =>
-    let mit := Vermoegensverzeichnis47.haftAm48 k beginn tag fruehereTage (some t)
+    let mit := Vermoegensverzeichnis47.haftAm48 beginn tag fruehereTage (some t)
     match abgegeben346a e u, ohne, mit with
     | .ja, _, m => m
     | .nein, o, _ => o
@@ -525,21 +528,21 @@ theorem verweis346a_beispiele :
     haft346a true false false true .ja = .nichtGeregelt ∧
     haft346a false false true true .ja = .nichtGeregelt := by decide
 
-/-- **§ 346a Abs 3 mit § 48 Abs 2 Satz 3 (Haft ab 8. 6. 2026):** Am 20. 6. ohne Angabe innerhalb der Grenze (nicht geregelt); nach unterschriebener Angabe des Orts am 15. 6. ausgeschlossen, am 14. 6. noch nicht; ohne Unterschrift offen; wer nur den Besitz verneint, beendet die Haft nicht. Die sechs Monate enden am Feiertag 8. 12. 2026: am 10. 12. ausgeschlossen, am 8. 12. offen. Tag vor dem Beginn: none. -/
+/-- **§ 346a Abs 3 mit § 48 Abs 2 Satz 3 (Haft ab 8. 6. 2026):** Am 20. 6. ohne Angabe innerhalb der Grenze (nicht geregelt); nach unterschriebener Angabe des Orts am 15. 6. ausgeschlossen, am 14. 6. noch nicht; ohne Unterschrift offen; wer nur den Besitz verneint, beendet die Haft nicht. Die sechs Monate enden am 8. 12. 2026: an diesem Tag offen (Zählweise), ab dem 9. 12. ausgeschlossen, auch wenn der 8. 12. ein Feiertag ist. Tag vor dem Beginn: none. -/
 theorem haftAm346a_beispiele :
-    haftAm346a argKalender (kt 2026 6 8) (kt 2026 6 20) 0 none = some .nichtGeregelt ∧
-    haftAm346a argKalender (kt 2026 6 8) (kt 2026 6 20) 0 (some (kt 2026 6 15, .ort, true)) = some .ausgeschlossen ∧
-    haftAm346a argKalender (kt 2026 6 8) (kt 2026 6 14) 0 (some (kt 2026 6 15, .ort, true)) = some .nichtGeregelt ∧
-    haftAm346a argKalender (kt 2026 6 8) (kt 2026 6 20) 0 (some (kt 2026 6 15, .ort, false)) = some .offen ∧
-    haftAm346a argKalender (kt 2026 6 8) (kt 2026 6 14) 0 (some (kt 2026 6 15, .ort, false)) = some .nichtGeregelt ∧
-    haftAm346a argKalender (kt 2026 6 8) (kt 2026 6 20) 0 (some (kt 2026 6 15, .nurNichtBesitz, true)) = some .nichtGeregelt ∧
-    haftAm346a argKalender (kt 2026 6 8) (kt 2026 12 8) 0 none = some .offen ∧
-    haftAm346a argKalender (kt 2026 6 8) (kt 2026 12 10) 0 none = some .ausgeschlossen ∧
-    haftAm346a argKalender (kt 2026 6 8) (kt 2026 6 20) 100 none = Vermoegensverzeichnis47.haftAm48 argKalender (kt 2026 6 8) (kt 2026 6 20) 100 none ∧
-    haftAm346a argKalender (kt 2026 6 8) (kt 2026 9 20) 100 none = some .ausgeschlossen ∧
-    haftAm346a argKalender (kt 2026 6 8) (kt 2026 9 20) 100 (some (kt 2026 12 1, .ort, true)) = some .ausgeschlossen ∧
-    haftAm346a argKalender (kt 2026 6 8) (kt 2026 6 7) 0 (some (kt 2026 6 15, .ort, false)) = none ∧
-    haftAm346a argKalender (kt 2026 6 8) (kt 2026 6 7) 0 none = none := by decide +kernel
+    haftAm346a (kt 2026 6 8) (kt 2026 6 20) 0 none = some .nichtGeregelt ∧
+    haftAm346a (kt 2026 6 8) (kt 2026 6 20) 0 (some (kt 2026 6 15, .ort, true)) = some .ausgeschlossen ∧
+    haftAm346a (kt 2026 6 8) (kt 2026 6 14) 0 (some (kt 2026 6 15, .ort, true)) = some .nichtGeregelt ∧
+    haftAm346a (kt 2026 6 8) (kt 2026 6 20) 0 (some (kt 2026 6 15, .ort, false)) = some .offen ∧
+    haftAm346a (kt 2026 6 8) (kt 2026 6 14) 0 (some (kt 2026 6 15, .ort, false)) = some .nichtGeregelt ∧
+    haftAm346a (kt 2026 6 8) (kt 2026 6 20) 0 (some (kt 2026 6 15, .nurNichtBesitz, true)) = some .nichtGeregelt ∧
+    haftAm346a (kt 2026 6 8) (kt 2026 12 8) 0 none = some .offen ∧
+    haftAm346a (kt 2026 6 8) (kt 2026 12 9) 0 none = some .ausgeschlossen ∧
+    haftAm346a (kt 2026 6 8) (kt 2026 6 20) 100 none = Vermoegensverzeichnis47.haftAm48 (kt 2026 6 8) (kt 2026 6 20) 100 none ∧
+    haftAm346a (kt 2026 6 8) (kt 2026 9 20) 100 none = some .ausgeschlossen ∧
+    haftAm346a (kt 2026 6 8) (kt 2026 9 20) 100 (some (kt 2026 12 1, .ort, true)) = some .ausgeschlossen ∧
+    haftAm346a (kt 2026 6 8) (kt 2026 6 7) 0 (some (kt 2026 6 15, .ort, false)) = none ∧
+    haftAm346a (kt 2026 6 8) (kt 2026 6 7) 0 none = none := by decide +kernel
 
 /-- **§ 347 Abs 2 mit § 308 Abs 1 (Beispiele):** Verweigert der Dritte, kann die Überweisung beantragt werden. Nach der Überweisung zur Einziehung darf der Gläubiger empfangen und klagen, nicht erlassen oder Schiedsrichtern übertragen; ein Vergleich ohne Zustimmung ist ausgeschlossen. Ohne Überweisung oder an Zahlungs statt sagt Abs 2 nichts. -/
 theorem befugnis347_beispiele :
