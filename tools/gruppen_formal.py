@@ -2358,6 +2358,19 @@ def vf_wortmuster(w: str) -> str:
     return re.escape(w) + "(?:es|s)?"
 
 
+_VF_TITELMUSTER: dict[str, re.Pattern[str]] = {}
+
+
+def vf_titelmuster(t: str) -> re.Pattern[str]:
+    """Das Suchmuster zu einem Kurztitel („des Waffengesetzes 1996“, „des Allgemeinen Sozialversicherungsgesetzes“), je Titel einmal übersetzt
+    (rund 1 700 Titel mal 127 Aussprüche überfordern den Zwischenspeicher von `re`)."""
+    m = _VF_TITELMUSTER.get(t)
+    if m is None:
+        muster = " ".join(vf_wortmuster(w) for w in t.split(" "))
+        m = _VF_TITELMUSTER[t] = re.compile(r"(?<![\wÄÖÜäöüß-])" + muster + r"(?![\wäöüß-])")
+    return m
+
+
 def vf_genanntes_gesetz(spruch: str, gesetze: dict[str, list[str]]) -> str | None:
     """Die Gesetzesnummer des einen Bundesgesetzes, das der Wortlaut des Spruchs (ab dem ersten „, bis zu „in der Fassung“) mit seinem Kurztitel nennt (auch im Genitiv);
     `None` bei keinem oder mehreren Treffern."""
@@ -2366,8 +2379,7 @@ def vf_genanntes_gesetz(spruch: str, gesetze: dict[str, list[str]]) -> str | Non
     sp = re.split(r"\b(?:in der Fassung|idF|i\. ?d\. ?F\.)", sp, maxsplit=1)[0]          # was danach steht, nennt die Fassung (andere Gesetze), nicht die Norm
     treffer: set[str] = set()
     for t, gns in gesetze.items():
-        muster = " ".join(vf_wortmuster(w) for w in t.split(" "))      # „des Waffengesetzes 1996“, „des Allgemeinen Sozialversicherungsgesetzes“
-        if re.search(r"(?<![\wÄÖÜäöüß-])" + muster + r"(?![\wäöüß-])", sp):
+        if vf_titelmuster(t).search(sp):
             treffer |= set(gns)
     return next(iter(treffer)) if len(treffer) == 1 else None
 
