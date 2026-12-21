@@ -117,7 +117,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 209 (24 T
 
 **Rechtsprechung:** OGH RS0003043, 3Ob93/85, zuletzt 8Ob20/03d, 2003-10-16: »Ein Beteiligter der jedenfalls nur rein obligatorische Ansprüche anmeldete, mag er auch ein Vorzugsrecht beanspruchen, gehört nicht zu den zu ladenden Personen.« Dagegen OGH RS0118209, 8Ob20/03d, 2003-10-16: »Selbst derjenige, der bloß obligatorische Rechte angemeldet hat, erlangt Beteiligtenstellung und gehört damit zu dem zur Verteilungstagsatzung individuell zu ladenden Personenkreis.« Beide Rechtssätze nennen dieselbe Entscheidung 8Ob20/03d.
 
-**Modell:** `ladungNach209` gibt für Personen mit bloß obligatorischer Anmeldung nach dem Wortlaut ‚nicht geregelt‘, nach der uneinheitlichen Rechtsprechung `offen` (`ladung209_beispiele`).
+**Modell:** Welcher Rechtssatz gilt, ist Eingabe (`Rechtssatz209`; der Entscheidungstext 8Ob20/03d ist nicht gelesen). `ladungNach209` gibt für Personen mit bloß obligatorischer Anmeldung nach dem Wortlaut ‚nicht geregelt‘, nach der Rechtsprechung mit RS0003043 `ausgeschlossen`, mit RS0118209 `besteht`; beide Sichten zusammen unter beiden Rechtssätzen `offen`, alle anderen Personen hängen vom Rechtssatz nicht ab (`ladung209_rechtssaetze`).
 
 ### Keine Zuweisung über die Anmeldung hinaus
 **Art:** Ergänzung
@@ -135,7 +135,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 209 (24 T
 
 **Rechtsprechung:** OGH RS0003208, 1Ob979/36, zuletzt 8Ob65/26f, 2026-06-24: »Der Verpflichtete kann bei der Meistbotsverteilung gegen die Berücksichtigung von Ansprüchen, für die ein Exekutionstitel vorliegt, keinen Widerspruch erheben, wohl aber gegen den Bestand des Pfandrechtes und die begehrte Rangordnung, soweit darüber im Exekutionstitel nicht erkannt worden ist.«
 
-**Modell:** `widerspruchNach213` gibt dem erschienenen Verpflichteten gegen Höhe und Rang nach dem Wortlaut `ausgeschlossen` (‚nur‘), den Bestand des Pfandrechts behandelt der Wortlaut als Teil der Berücksichtigung; nach der Rechtsprechung gegen Pfandrecht und Rang die Befugnis (`besteht`), außer der Titel hat darüber erkannt (`widerspruch213_beispiele`).
+**Modell:** Was zur ‚Berücksichtigung‘ gehört, ist Lesart (`Lesart213`, `zugehoerig213`: eng, mit Pfandrecht, weit). `widerspruchNach213` gibt dem erschienenen Verpflichteten nach dem Wortlaut gegen Dazugehöriges die Rechnung des § 128 Abs 3 Satz 2, gegen anderes `ausgeschlossen` (‚nur‘); nach der Rechtsprechung gegen Pfandrecht und Rang die Befugnis (`besteht`), außer der Titel hat darüber erkannt; die Höhe folgt auch dort der Lesart (`widerspruch213_beispiele`, `widerspruch213_lesarten`).
 
 ### Keine anderen Akten als Grundlage des Beschlusses
 **Art:** Ergänzung
@@ -161,7 +161,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 209 (24 T
 * **Ohne Anmeldung (§ 210 Abs 1):** § 210 berücksichtigt den Anspruch nach dem Grundbuch, § 127 Abs 1 Satz 1 schließt ihn aus (‚nur nach Anmeldung‘); mit Anmeldung rechnen beide gleich (`beruecksichtigung210_wie_127`).
 * **‚spätestens aber bei der Tagsatzung‘ (§ 210 Abs 2 Satz 1):** Eine Anmeldung am Tag der Tagsatzung ist rechtzeitig; die Stunde ist nicht modelliert.
 * **‚nach freier Überzeugung‘ (§ 210 Abs 2 Satz 2):** Das Modul entscheidet nur, ob der Säumige die Kosten trägt (`kosten210`), nicht ihre Höhe.
-* **‚nur gegen die Berücksichtigung‘ (§ 213 Abs 1 Satz 2):** Wegen ‚nur‘ schließt das Modul den Widerspruch des Verpflichteten gegen Höhe und Rang nach dem Wortlaut aus; den Bestand des Pfandrechts zählt es zur Berücksichtigung.
+* **‚nur gegen die Berücksichtigung‘ (§ 213 Abs 1 Satz 2):** Ob der Bestand des Pfandrechts, die Höhe und der Rang zur Berücksichtigung gehören, sagt der Satz nicht; Lesart als Eingabe (`Lesart213`). Mit Titel ist der Widerspruch nach dem Wortlaut in jeder Lesart ausgeschlossen; ohne Titel weichen die Lesarten ab (`widerspruch213_lesarten`).
 * **Vereinbarte Verteilung (§ 214 Abs 2):** Eine Vereinbarung, die mit dem Rest nicht genau die Masse verteilt, ist als Verteilung unmöglich (`none`, `verteilung214_beispiel`).
 
 ## Befunde
@@ -170,6 +170,7 @@ Das Modul `Verteilung209` bildet §§ 209 bis 214 EO in Definitionen und Sätzen
 
 * **Verteilung höchstens die Masse (`verteilung214_hoechstens`):** Für alle Eingaben weisen Zuweisungen und Rest zusammen nie mehr zu als die Verteilungsmasse; nach Einverständnis genau sie. Ohne Einverständnis gilt die Grenze je Anspruch aus `Rang215.verteilung216_hoechstens`.
 * **§ 210 mit § 127 (`beruecksichtigung210_wie_127`):** Für alle Eingaben mit Anmeldung dieselbe Rechnung wie `Verteilung122.beruecksichtigungNach127` nach dem Wortlaut; ohne Anmeldung weichen die Sätze ab.
+* **Lesarten und Rechtssätze (`widerspruch213_lesarten`, `ladung209_rechtssaetze`):** Für alle Eingaben rechnet jede Lesart des § 213 Abs 1 Satz 2 gegen die Berücksichtigung selbst wie § 128 Abs 3 Satz 2; mit Titel schließt der Wortlaut in jeder Lesart aus. Der Rechtssatz zur Ladung wirkt nur auf bloß obligatorische Anmeldungen.
 * **§ 213 mit § 128 Abs 3 (`widerspruch213_wie_128`):** Für alle erschienenen Personen außer dem Verpflichteten derselbe Ausgang wie `Einstellung128.widerspruch128`, in beiden Sichten.
 * **§ 209 Abs 4 mit § 123 Abs 2 (`bekanntmachung209_wie_123`):** Für alle Wege derselbe Ausgang wie `Verteilung122.bekanntmachung123`.
 * **Fristende auf einem Feiertag (`abstand209_feiertag`, `anmeldung210_feiertag`):** Tagsatzung am 5. 1. 2027 und am 22. 12. 2026: das rechnerische Ende fällt auf den 8. 12. 2026; ebenso am 20. 1. 2028 mit dem 6. 1. 2028.
@@ -190,6 +191,8 @@ Werkzeug `tools/mutiere.py` mit `-j 1`, Verzeichnis `~/scratch/mut/eo/Verteilung
 * `bekanntmachung209` mit einem der beiden Schalter des § 71 auf `true`: Bekanntmachung außerhalb der Ediktsdatei verlangt beide; daher hat auch `bekanntmachung209_wie_123` keinen brechenden Mutanten.
 * `widerspruchNach213` mit verneinter Ladung im Zweig des Verpflichteten: der Zweig gilt nur für Erschienene, `Saeumnis55a.praeklusion57` schließt dort nicht aus.
 * `einverstaendnis214` mit `frueherNach209` statt `einverstaendnisNach214` in der Sicht des Wortlauts: beide geben bei `true` `besteht` und sonst ‚nicht geregelt‘.
+
+Nachlauf nach dem Review (Lesarten bei § 209 Abs 2 und § 213 Abs 1 Satz 2), nur `--def` für `ladungNach209`, `ladung209`, `zugehoerig213`, `widerspruchNach213`, `widerspruch213`: 34 Mutanten, 30 gültig, 27 getötet, 3 überlebt, 4 ungültig. Danach Fall `zugehoerig213 l .anderes = false` in `widerspruch213_lesarten`; `--def zugehoerig213` erneut: 6 Mutanten, 6 gültig, 6 getötet. Die zwei verbleibenden Überlebenden sind gleichwertig: `ladung209` mit vertauschten Sichten (`beide5b` symmetrisch), `widerspruch213` mit verneinter Erkenntnis im Titel in der Sicht des Wortlauts (der Wortlaut liest sie nicht).
 
 ## Nicht modelliert
 
@@ -247,18 +250,28 @@ inductive Person209 where
   | sonstiger
   deriving DecidableEq, Repr
 
-/-- **§ 209 Abs 2 (je Sicht):** Ist die Person zur Tagsatzung zu laden? ‚außer dem Verpflichteten der betreibende Gläubiger und alle Personen, für die nach den dem Gericht darüber vorliegenden Urkunden … dingliche Rechte und Lasten bestehen‘: `besteht`; ein nicht aus den Urkunden ersichtliches Recht nennt Abs 2 nicht. Wer nur obligatorische Ansprüche angemeldet hat: nach dem **Wortlaut** ‚nicht geregelt‘; die **Rechtsprechung** ist uneinheitlich (OGH RS0118209: zu laden; OGH RS0003043: nicht zu laden): `offen`. Den Ersteher regelt Abs 3 (`mitteilung209`).
+/-- Welcher der einander widersprechenden Rechtssätze zur Ladung bei bloß obligatorischen Anmeldungen gilt (beide nennen 8Ob20/03d; Lesart). -/
+inductive Rechtssatz209 where
+  /-- OGH RS0003043: wer nur rein obligatorische Ansprüche anmeldete, gehört nicht zu den zu ladenden Personen. -/
+  | nichtZuLaden
+  /-- OGH RS0118209: auch wer bloß obligatorische Rechte angemeldet hat, ist individuell zu laden. -/
+  | zuLaden
+  deriving DecidableEq, Repr
+
+/-- **§ 209 Abs 2 (je Sicht und Rechtssatz):** Ist die Person zur Tagsatzung zu laden? ‚außer dem Verpflichteten der betreibende Gläubiger und alle Personen, für die nach den dem Gericht darüber vorliegenden Urkunden … dingliche Rechte und Lasten bestehen‘: `besteht`; ein nicht aus den Urkunden ersichtliches Recht nennt Abs 2 nicht. Wer nur obligatorische Ansprüche angemeldet hat: nach dem **Wortlaut** ‚nicht geregelt‘; nach der **Rechtsprechung** je nach dem geltenden Rechtssatz (Eingabe): OGH RS0003043 `ausgeschlossen`, OGH RS0118209 `besteht`. Den Ersteher regelt Abs 3 (`mitteilung209`).
     * @key p209/abs2 -/
-def ladungNach209 (s : Sicht5b) : Person209 → Ausgang
+def ladungNach209 (s : Sicht5b) (r : Rechtssatz209) : Person209 → Ausgang
   | .verpflichteter | .betreibenderGlaeubiger => .besteht
   | .dinglich u => if u then .besteht else .nichtGeregelt
-  | .obligatorisch => if s = .rechtsprechung then .offen else .nichtGeregelt
+  | .obligatorisch =>
+    if s = .rechtsprechung then (match r with | .nichtZuLaden => .ausgeschlossen | .zuLaden => .besteht)
+    else .nichtGeregelt
   | _ => .nichtGeregelt
 
-/-- **§ 209 Abs 2 (beide Sichten):** gleich, dann dieser Ausgang; sonst `offen`.
+/-- **§ 209 Abs 2 (beide Sichten, je Rechtssatz):** gleich, dann dieser Ausgang; sonst `offen`.
     * @key p209/abs2 -/
-def ladung209 (p : Person209) : Ausgang :=
-  beide5b (ladungNach209 .wortlaut p) (ladungNach209 .rechtsprechung p)
+def ladung209 (r : Rechtssatz209) (p : Person209) : Ausgang :=
+  beide5b (ladungNach209 .wortlaut r p) (ladungNach209 .rechtsprechung r p)
 
 /-- **§ 209 Abs 3:** Ist der Person die Anberaumung ‚mit dem Beifügen mitzuteilen, dass es ihm freistehe, an derselben teilzunehmen‘? Dem Ersteher: `besteht`; anderen sagt Abs 3 nichts.
     * @key p209/abs3 -/
@@ -395,28 +408,47 @@ inductive Gegenstand213 where
   | anderes
   deriving DecidableEq, Repr
 
-/-- **§ 213 Abs 1 (je Sicht):** Kann die Person den Widerspruch erheben? Wer gehörig geladen war und nicht erschienen ist, kann ihn nicht nachträglich erheben (§ 57 Abs 1 Satz 2, `Saeumnis55a.praeklusion57`); sonst nennt Satz 1 nur die ‚zur Tagsatzung erschienenen Berechtigten‘ (für andere ‚nicht geregelt‘). Erschienene Gläubiger und Afterpfandgläubiger wie § 128 Abs 3 (gleich lautend, `Einstellung128.widerspruch128`: Befugnis, wenn sie beim Ausfallen des bestrittenen Rechts aus der Verteilungsmasse zum Zug kommen könnten). Der Verpflichtete ‚kann nur gegen die Berücksichtigung solcher Ansprüche Widerspruch erheben, für welche ein Exekutionstitel nicht vorliegt‘ (Satz 2, wie § 128 Abs 3 Satz 2); gegen Höhe und Rang nach dem **Wortlaut** `ausgeschlossen`. Nach der **Rechtsprechung** kann er auch gegen einen Anspruch mit Titel den Bestand des Pfandrechts und die Rangordnung bestreiten, soweit darüber im Titel nicht erkannt ist (OGH RS0003208: Befugnis `besteht`, sonst `ausgeschlossen`). Andere Gegenstände nennt Satz 1 nicht.
+/-- Was ‚nur gegen die Berücksichtigung‘ (§ 213 Abs 1 Satz 2) für den Verpflichteten umfasst (Lesart). -/
+inductive Lesart213 where
+  /-- Nur die Berücksichtigung selbst; Bestand des Pfandrechts, Höhe und Rang nicht. -/
+  | eng
+  /-- Die Berücksichtigung samt dem Bestand des Pfandrechts; Höhe und Rang nicht. -/
+  | mitPfandrecht
+  /-- Berücksichtigung, Bestand des Pfandrechts, Höhe und Rang; beschränkt ist nur, wofür ein Exekutionstitel vorliegt. -/
+  | weit
+  deriving DecidableEq, Repr
+
+/-- **§ 213 Abs 1 Satz 2 (je Lesart):** Gehört der Gegenstand zur ‚Berücksichtigung‘, gegen die der Verpflichtete widersprechen kann? Die Berücksichtigung selbst in jeder Lesart; der Bestand des Pfandrechts nach `mitPfandrecht` und `weit`, Höhe und Rang nur nach `weit`; anderes nie.
+    * @key p213/abs1/satz2 -/
+def zugehoerig213 (l : Lesart213) : Gegenstand213 → Bool
+  | .beruecksichtigung => true
+  | .pfandrecht => l != .eng
+  | .hoehe | .rang => l == .weit
+  | .anderes => false
+
+/-- **§ 213 Abs 1 (je Sicht und Lesart):** Kann die Person den Widerspruch erheben? Wer gehörig geladen war und nicht erschienen ist, kann ihn nicht nachträglich erheben (§ 57 Abs 1 Satz 2, `Saeumnis55a.praeklusion57`); sonst nennt Satz 1 nur die ‚zur Tagsatzung erschienenen Berechtigten‘ (für andere ‚nicht geregelt‘). Erschienene Gläubiger und Afterpfandgläubiger wie § 128 Abs 3 (gleich lautend, `Einstellung128.widerspruch128`: Befugnis, wenn sie beim Ausfallen des bestrittenen Rechts aus der Verteilungsmasse zum Zug kommen könnten). Der Verpflichtete ‚kann nur gegen die Berücksichtigung solcher Ansprüche Widerspruch erheben, für welche ein Exekutionstitel nicht vorliegt‘ (Satz 2, wie § 128 Abs 3 Satz 2); was zur Berücksichtigung gehört, ist Lesart (`zugehoerig213`): Dazugehöriges wie § 128 Abs 3 Satz 2, anderes wegen ‚nur‘ `ausgeschlossen`. Nach der **Rechtsprechung** kann er auch gegen einen Anspruch mit Titel den Bestand des Pfandrechts und die Rangordnung bestreiten, soweit darüber im Titel nicht erkannt ist (OGH RS0003208: Befugnis `besteht`, sonst `ausgeschlossen`); zur Höhe sagt der Rechtssatz nichts, sie folgt der Lesart. Andere Gegenstände nennt Satz 1 nicht.
     * @key p213/abs1/satz1
     * @key p213/abs1/satz2 -/
-def widerspruchNach213 (s : Sicht5b) (g : Gegenstand213) (p : Person128) (masse vorgehendOhneBestrittenes : Nat)
+def widerspruchNach213 (s : Sicht5b) (l : Lesart213) (g : Gegenstand213) (p : Person128) (masse vorgehendOhneBestrittenes : Nat)
     (titel imTitelErkannt gehoerigGeladen erschienen : Bool) : Ausgang :=
   if g = .anderes then .nichtGeregelt
   else if !erschienen then Saeumnis55a.praeklusion57 .widerspruch gehoerigGeladen erschienen
   else match p with
     | .verpflichteter =>
       match g, s with
-      | .beruecksichtigung, _ | .pfandrecht, .wortlaut =>
-        Einstellung128.widerspruch128 .verpflichteter masse vorgehendOhneBestrittenes titel gehoerigGeladen erschienen
       | .pfandrecht, .rechtsprechung | .rang, .rechtsprechung => if titel && imTitelErkannt then .ausgeschlossen else .besteht
-      | _, _ => .ausgeschlossen
+      | _, _ =>
+        if zugehoerig213 l g then
+          Einstellung128.widerspruch128 .verpflichteter masse vorgehendOhneBestrittenes titel gehoerigGeladen erschienen
+        else .ausgeschlossen
     | _ => Einstellung128.widerspruch128 p masse vorgehendOhneBestrittenes titel gehoerigGeladen erschienen
 
-/-- **§ 213 Abs 1 (beide Sichten):** gleich, dann dieser Ausgang; sonst `offen`.
+/-- **§ 213 Abs 1 (beide Sichten, je Lesart):** gleich, dann dieser Ausgang; sonst `offen`.
     * @key p213/abs1/satz1 -/
-def widerspruch213 (g : Gegenstand213) (p : Person128) (masse vorgehendOhneBestrittenes : Nat)
+def widerspruch213 (l : Lesart213) (g : Gegenstand213) (p : Person128) (masse vorgehendOhneBestrittenes : Nat)
     (titel imTitelErkannt gehoerigGeladen erschienen : Bool) : Ausgang :=
-  beide5b (widerspruchNach213 .wortlaut g p masse vorgehendOhneBestrittenes titel imTitelErkannt gehoerigGeladen erschienen)
-    (widerspruchNach213 .rechtsprechung g p masse vorgehendOhneBestrittenes titel imTitelErkannt gehoerigGeladen erschienen)
+  beide5b (widerspruchNach213 .wortlaut l g p masse vorgehendOhneBestrittenes titel imTitelErkannt gehoerigGeladen erschienen)
+    (widerspruchNach213 .rechtsprechung l g p masse vorgehendOhneBestrittenes titel imTitelErkannt gehoerigGeladen erschienen)
 
 /-- Was der Richter nach § 213 Abs 2 und 3 zu tun hat. -/
 inductive Schritt213 where
@@ -492,13 +524,22 @@ theorem frueher209_wortlaut_und_rechtsprechung :
     frueherNach209 .wortlaut false true = .nichtGeregelt ∧ frueherNach209 .rechtsprechung false true = .besteht ∧
     frueher209 false true = .offen ∧ frueher209 false false = .nichtGeregelt := by decide
 
-/-- **§ 209 Abs 2 und 3 (Beispiele), Spannung (OGH RS0118209, RS0003043):** Zu laden sind der Verpflichtete, die betreibende Gläubigerin und die aus den Urkunden ersichtlichen dinglich Berechtigten; wer nur obligatorische Ansprüche angemeldet hat: nach dem Wortlaut nichts, nach der uneinheitlichen Rechtsprechung `offen`. Dem Ersteher ist die Anberaumung mitzuteilen, er ist nicht zu laden. -/
+/-- **§ 209 Abs 2 und 3 (Beispiele):** Zu laden sind der Verpflichtete, die betreibende Gläubigerin und die aus den Urkunden ersichtlichen dinglich Berechtigten. Dem Ersteher ist die Anberaumung mitzuteilen, er ist nicht zu laden. -/
 theorem ladung209_beispiele :
-    ladung209 .verpflichteter = .besteht ∧ ladung209 .betreibenderGlaeubiger = .besteht ∧
-    ladung209 (.dinglich true) = .besteht ∧ ladung209 (.dinglich false) = .nichtGeregelt ∧
-    ladungNach209 .wortlaut .obligatorisch = .nichtGeregelt ∧ ladung209 .obligatorisch = .offen ∧
-    ladung209 .ersteher = .nichtGeregelt ∧ mitteilung209 .ersteher = .besteht ∧
-    mitteilung209 .verpflichteter = .nichtGeregelt ∧ ladung209 .sonstiger = .nichtGeregelt := by decide
+    ladung209 .zuLaden .verpflichteter = .besteht ∧ ladung209 .zuLaden .betreibenderGlaeubiger = .besteht ∧
+    ladung209 .zuLaden (.dinglich true) = .besteht ∧ ladung209 .zuLaden (.dinglich false) = .nichtGeregelt ∧
+    ladung209 .zuLaden .ersteher = .nichtGeregelt ∧ mitteilung209 .ersteher = .besteht ∧
+    mitteilung209 .verpflichteter = .nichtGeregelt ∧ ladung209 .zuLaden .sonstiger = .nichtGeregelt := by decide
+
+/-- **§ 209 Abs 2 (beide Rechtssätze, für alle Eingaben), Spannung (OGH RS0003043, RS0118209):** Der Rechtssatz wirkt nur auf Personen mit bloß obligatorischer Anmeldung; für alle anderen ist die Ladung in jeder Sicht gleich. Für sie sagt der Wortlaut nichts; nach RS0003043 ist sie nicht zu laden, nach RS0118209 zu laden. Weil der Wortlaut schweigt, ist das Ergebnis beider Sichten zusammen unter beiden Rechtssätzen `offen`. -/
+theorem ladung209_rechtssaetze (s : Sicht5b) (r r' : Rechtssatz209) (p : Person209) :
+    (p ≠ .obligatorisch → ladungNach209 s r p = ladungNach209 s r' p) ∧
+    ladungNach209 .wortlaut r .obligatorisch = .nichtGeregelt ∧
+    ladungNach209 .rechtsprechung .nichtZuLaden .obligatorisch = .ausgeschlossen ∧
+    ladungNach209 .rechtsprechung .zuLaden .obligatorisch = .besteht ∧
+    ladung209 r .obligatorisch = .offen := by
+  refine ⟨fun h => ?_, by cases r <;> rfl, rfl, rfl, by cases r <;> rfl⟩
+  cases p <;> simp_all [ladungNach209]
 
 /-- **§ 209 Abs 4 mit § 71 und § 123 Abs 2 (für alle Wege):** Die Bekanntmachung der Meistbotsverteilungstagsatzung folgt denselben Wegen wie die der Verteilungstagsatzung in der Zwangsverwaltung. -/
 theorem bekanntmachung209_wie_123 (w : Weg71) : bekanntmachung209 w = Verteilung122.bekanntmachung123 w := by
@@ -568,26 +609,43 @@ theorem verhandlung212_beispiele :
     fortsetzung212 true .neueLadung = .ausgeschlossen ∧ fortsetzung212 false .anordnen = .nichtGeregelt := by decide
 
 /-- **§ 213 Abs 1 und § 128 Abs 3 (für alle Eingaben):** Für erschienene Personen außer dem Verpflichteten und gegen Berücksichtigung, Höhe oder Rang rechnet § 213 wie § 128 Abs 3 (`Einstellung128.widerspruch128`), in beiden Sichten. -/
-theorem widerspruch213_wie_128 (s : Sicht5b) (g : Gegenstand213) (p : Person128) (m v : Nat) (t e gl : Bool)
+theorem widerspruch213_wie_128 (s : Sicht5b) (l : Lesart213) (g : Gegenstand213) (p : Person128) (m v : Nat) (t e gl : Bool)
     (hg : g ≠ .anderes) (hp : p ≠ .verpflichteter) :
-    widerspruchNach213 s g p m v t e gl true = Einstellung128.widerspruch128 p m v t gl true := by
+    widerspruchNach213 s l g p m v t e gl true = Einstellung128.widerspruch128 p m v t gl true := by
   cases p <;> simp_all [widerspruchNach213]
 
-/-- **§ 213 Abs 1 (Beispiele), Spannung (OGH RS0003208):** Masse 100 000 Euro, vorausgehend ohne das bestrittene Recht 80 000 Euro. Ein erschienener Gläubiger: befugt; gehörig geladen und nicht erschienen: ausgeschlossen. Der Verpflichtete gegen die Berücksichtigung eines Anspruchs ohne Titel: nicht ausgeschlossen (‚nicht geregelt‘); mit Titel: ausgeschlossen. Gegen den Rang eines Anspruchs mit Titel, über den der Titel nicht erkannt hat: nach dem Wortlaut ausgeschlossen, nach der Rechtsprechung befugt (zusammen `offen`); hat der Titel darüber erkannt, in beiden Sichten ausgeschlossen. -/
+/-- **§ 213 Abs 1 (Beispiele), Spannung (OGH RS0003208):** Masse 100 000 Euro, vorausgehend ohne das bestrittene Recht 80 000 Euro. Ein erschienener Gläubiger: befugt; gehörig geladen und nicht erschienen: ausgeschlossen. Der Verpflichtete gegen die Berücksichtigung eines Anspruchs ohne Titel: nicht ausgeschlossen (‚nicht geregelt‘); mit Titel: ausgeschlossen. In der Lesart ‚mit Pfandrecht‘: Gegen den Rang eines Anspruchs mit Titel, über den der Titel nicht erkannt hat: nach dem Wortlaut ausgeschlossen, nach der Rechtsprechung befugt (zusammen `offen`); hat der Titel darüber erkannt, in beiden Sichten ausgeschlossen. -/
 theorem widerspruch213_beispiele :
-    widerspruch213 .hoehe .glaeubiger 10000000 8000000 false false true true = .besteht ∧
-    widerspruch213 .hoehe .glaeubiger 10000000 10000000 false false true true = .nichtGeregelt ∧
-    widerspruch213 .hoehe .glaeubiger 10000000 8000000 false false true false = .ausgeschlossen ∧
-    widerspruch213 .hoehe .glaeubiger 10000000 8000000 false false false false = .nichtGeregelt ∧
-    widerspruch213 .beruecksichtigung .verpflichteter 10000000 8000000 false false true true = .nichtGeregelt ∧
-    widerspruch213 .beruecksichtigung .verpflichteter 10000000 8000000 true false true true = .ausgeschlossen ∧
-    widerspruchNach213 .wortlaut .rang .verpflichteter 10000000 8000000 true false true true = .ausgeschlossen ∧
-    widerspruchNach213 .rechtsprechung .rang .verpflichteter 10000000 8000000 true false true true = .besteht ∧
-    widerspruch213 .rang .verpflichteter 10000000 8000000 true false true true = .offen ∧
-    widerspruch213 .rang .verpflichteter 10000000 8000000 true true true true = .ausgeschlossen ∧
-    widerspruch213 .pfandrecht .verpflichteter 10000000 8000000 false false true true = .offen ∧
-    widerspruch213 .hoehe .verpflichteter 10000000 8000000 false false true true = .ausgeschlossen ∧
-    widerspruch213 .anderes .glaeubiger 10000000 8000000 false false true true = .nichtGeregelt := by decide
+    widerspruch213 .mitPfandrecht .hoehe .glaeubiger 10000000 8000000 false false true true = .besteht ∧
+    widerspruch213 .mitPfandrecht .hoehe .glaeubiger 10000000 10000000 false false true true = .nichtGeregelt ∧
+    widerspruch213 .mitPfandrecht .hoehe .glaeubiger 10000000 8000000 false false true false = .ausgeschlossen ∧
+    widerspruch213 .mitPfandrecht .hoehe .glaeubiger 10000000 8000000 false false false false = .nichtGeregelt ∧
+    widerspruch213 .mitPfandrecht .beruecksichtigung .verpflichteter 10000000 8000000 false false true true = .nichtGeregelt ∧
+    widerspruch213 .mitPfandrecht .beruecksichtigung .verpflichteter 10000000 8000000 true false true true = .ausgeschlossen ∧
+    widerspruchNach213 .wortlaut .mitPfandrecht .rang .verpflichteter 10000000 8000000 true false true true = .ausgeschlossen ∧
+    widerspruchNach213 .rechtsprechung .mitPfandrecht .rang .verpflichteter 10000000 8000000 true false true true = .besteht ∧
+    widerspruch213 .mitPfandrecht .rang .verpflichteter 10000000 8000000 true false true true = .offen ∧
+    widerspruch213 .mitPfandrecht .rang .verpflichteter 10000000 8000000 true true true true = .ausgeschlossen ∧
+    widerspruch213 .mitPfandrecht .pfandrecht .verpflichteter 10000000 8000000 false false true true = .offen ∧
+    widerspruch213 .mitPfandrecht .hoehe .verpflichteter 10000000 8000000 false false true true = .ausgeschlossen ∧
+    widerspruch213 .mitPfandrecht .anderes .glaeubiger 10000000 8000000 false false true true = .nichtGeregelt := by decide
+
+/-- **§ 213 Abs 1 Satz 2 (alle Lesarten, für alle Eingaben):** Gegen die Berücksichtigung selbst rechnet jede Lesart in beiden Sichten wie § 128 Abs 3 Satz 2. Liegt ein Exekutionstitel vor, kann der erschienene Verpflichtete nach dem Wortlaut in keiner Lesart widersprechen. Ohne Titel weichen die Lesarten bei Höhe, Rang und Pfandrecht ab: eng `ausgeschlossen`, weit dieselbe Rechnung wie gegen die Berücksichtigung. Andere Gegenstände gehören in keiner Lesart zur Berücksichtigung. -/
+theorem widerspruch213_lesarten (s : Sicht5b) (l : Lesart213) (g : Gegenstand213) (m v : Nat) (e gl : Bool) (hg : g ≠ .anderes) :
+    widerspruchNach213 s l .beruecksichtigung .verpflichteter m v false e gl true =
+      Einstellung128.widerspruch128 .verpflichteter m v false gl true ∧
+    widerspruchNach213 s l .beruecksichtigung .verpflichteter m v true e gl true =
+      Einstellung128.widerspruch128 .verpflichteter m v true gl true ∧
+    widerspruchNach213 .wortlaut l g .verpflichteter m v true e gl true = .ausgeschlossen ∧
+    widerspruchNach213 .wortlaut .eng .hoehe .verpflichteter 10000000 8000000 false false true true = .ausgeschlossen ∧
+    widerspruchNach213 .wortlaut .weit .hoehe .verpflichteter 10000000 8000000 false false true true = .nichtGeregelt ∧
+    widerspruchNach213 .wortlaut .eng .pfandrecht .verpflichteter 10000000 8000000 false false true true = .ausgeschlossen ∧
+    widerspruch213 .weit .rang .verpflichteter 10000000 8000000 false false true true = .offen ∧
+    zugehoerig213 l .anderes = false := by
+  refine ⟨by cases s <;> simp [widerspruchNach213, zugehoerig213], by cases s <;> simp [widerspruchNach213, zugehoerig213], ?_,
+    by decide, by decide, by decide, by decide, by cases l <;> rfl⟩
+  cases g <;> cases l <;> simp_all [widerspruchNach213, zugehoerig213, Einstellung128.widerspruch128, Saeumnis55a.praeklusion57,
+    notwendigeBedingung, Wertung.ofBool]
 
 /-- **§ 213 Abs 2 und 3 (Beispiele):** Mit Widerspruch: Einverständnis fördern; ohne Einverständnis vernehmen. Ohne Widerspruch: nichts. Erhebliche Erklärungen ins Protokoll. -/
 theorem schritt213_beispiele :

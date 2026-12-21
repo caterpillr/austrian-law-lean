@@ -170,7 +170,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text. Unter der geltenden Nummer: §
 * **Rundung und Zinsjahr (§ 201 Abs 3 Satz 1, § 202 Abs 2 Satz 2):** Die EO sagt nicht, wie auf Cent gerundet wird: `Rundung201` (beide liegen höchstens einen Cent auseinander, `zinsen201_rundung`); das Jahr zu 365 Tagen ist Annahme.
 * **Grundverkehr beim Übernahmebetrag (§ 202 Abs 1 Satz 1):** § 202 übernimmt den Beginn mit der Wirksamerklärung nach § 201 Abs 1 Satz 2 nicht. Das Modell folgt dem Wortlaut (`rechtzeitig202_grundverkehr` zeigt die Abweichung, `rechtzeitig202_wie_201` die Gleichheit ohne Grundverkehrsrecht).
 * **Fristen ohne Verschiebungsregel:** Ob ein Fristende an einem freien Tag rückt, sagt die EO für § 201 Abs 1 und Abs 3 nicht: offener Rahmen (`fristEnde201`, `Saeumnis55a.fristEnde56`; `rechtzeitig201_feiertag`).
-* **Verspätete Erklärung (§ 200 Abs 1a):** § 144 Abs 2 sagt nicht, was eine Erklärung nach 14 Tagen bewirkt; `erklaert200` zählt sie nicht.
+* **Verspätete Erklärung (§ 200 Abs 1a):** § 144 Abs 2 sagt nicht, was eine Erklärung nach 14 Tagen bewirkt; `erklaert200` gibt `offen` (wie `Schaetzung140.erklaerung144`: `nichtGeregelt`, kein ‚nur‘), die nachfolgende Energie-Dienstbarkeit ist dann offen.
 * **‚halbjährig‘ und ‚vier von Hundert‘ (§ 203 Abs 1):** Kündigungsfrist von sechs Monaten (Annahme); die Leistungen im Jahr bezogen auf das Kapital der Forderung (Annahme), ‚übersteigen‘ heißt mehr als 4 % (`kuendigung203_grenze`).
 * **‚Liegenschaft‘ und § 238:** Abs 2 (Löschung im Buch) und Abs 1a (über § 144 Abs 2) rechnen beim Anteil, beim Superädifikat und beim Baurecht über `Versteigerung133.liegenschaft238`.
 
@@ -182,6 +182,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text. Unter der geltenden Nummer: §
 * **Fristen (`rechtzeitig201_feiertag`, `zinspflicht201_grenze`):** Rechtskraft am 8. 10. 2026: Ende am Feiertag 8. 12., offen bis 9. 12.; Zinsen ab dem 15. Tag nach dem Zuschlag.
 * **Lesart und Rechtsprechung zum Vorrang (`ohneAnrechnung200_vorAllen`):** Mit Vorrang vor allen Pfandrechten ist eine private Last nach allen Lesarten und Sichten ohne Anrechnung zu übernehmen.
 * **Säumnis aus der gesetzlichen Frist (`saeumnis201_wie_190_191`, `saeumnis201_feiertag`):** `nichtSaeumig201` rechnet die Säumnis des Erstehers aus der Frist des § 201 Abs 1; `antrag190Nach201` und `einfluss191Nach201` geben für alle Eingaben bei feststehender Säumnis dieselbe Antwort wie `Verwaltung188.antragNach190` und `Verwaltung188.einfluss191` mit der Säumnis als Tatsache, im offenen Rahmen `offen`, wo beide auseinandergehen. Verwaltung188 kann dieses Modul nicht importieren (Zuschlag182 importiert Verwaltung188); dort bleibt die Säumnis Tatsache.
+* **Erklärung wie § 144 (`erklaert200_wie_144`):** Für alle Eingaben ist eine abgegebene Erklärung genau dann wirksam (`ja`), wenn `Schaetzung140.erklaerung144` `besteht` gibt, und nie `nein`; verspätet (dort `nichtGeregelt`) ist sie `offen`.
 * **Zuschlag unter Vorbehalt (`beginn201_wie_183`):** Die Erlagsfrist beginnt für alle Eingaben genau dann mit der Wirksamerklärung, wenn `Zuschlag182.art183` den Zuschlag unter Vorbehalt gibt.
 
 **Annahmen:**
@@ -196,6 +197,8 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text. Unter der geltenden Nummer: §
 
 Nachlauf für die Säumnis (`--def nichtSaeumig201 --def antrag190Nach201 --def einfluss191Nach201`, `-j 1`): 25 Mutanten, 16 gültig, 13 getötet, 3 überlebt, 9 ungültig. Die drei Überlebenden sind gleichwertig: vertauschte Argumente von `beide5b` in `antrag190Nach201` und `einfluss191Nach201` (symmetrisch) und ‚<‘ statt ‚≤‘ beim Erlag in `nichtSaeumig201` (am selben Tag sind Erlag und Tag derselbe Tag).
 
+Nachlauf nach dem Review (verspätete Erklärung `offen`; `--def erklaert200 --def nachfolgend200`, `-j 1`): 9 Mutanten, 7 gültig, 7 getötet, 0 überlebt, 2 ungültig. Ein Zweig `ausgeschlossen → nein` in `erklaert200` überlebte zuerst gleichwertig (`erklaerung144` gibt nie `ausgeschlossen`) und ist entfernt.
+
 ## Nicht modelliert
 
 Nicht abgebildet sind unverbücherte, offenkundige Dienstbarkeiten (RS0108175, RS0003056, RS0003064, RS0002949; ihr Rang ist nur Eingabe), die Wirkung der Löschung im Grundbuch, die Entschädigung für ein Wiederkaufsrecht aus anderen Mitteln, die Exekution nach § 202 Abs 2 Satz 3 im Einzelnen und der wichtige Grund nach § 204 Satz 2 (Wertung).
@@ -205,7 +208,7 @@ Nicht abgebildet sind unverbücherte, offenkundige Dienstbarkeiten (RS0108175, R
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 200, 201, 202, 203, 204 EO, OGH RS0116368, RS0002872, RS0002973, RS0118254 | `ohneAnrechnung200_vorAllen`, `zuErlegen201_grenzen`, `zuErlegen201_ohne_rueckstand_und_gebuehr`, `erlegt201_wie_180`, `rechtzeitig201_feiertag`, `zinspflicht201_grenze`
+-- Modultabelle: §§ 200, 201, 202, 203, 204 EO, OGH RS0116368, RS0002872, RS0002973, RS0118254 | `ohneAnrechnung200_vorAllen`, `erklaert200_wie_144`, `zuErlegen201_grenzen`, `zuErlegen201_ohne_rueckstand_und_gebuehr`, `erlegt201_wie_180`, `rechtzeitig201_feiertag`, `zinspflicht201_grenze`
 
 namespace AustrianLawLean.EO.Lasten200
 
@@ -261,7 +264,7 @@ structure Erklaerung200 where
   erklaert : Option KalenderTag
   deriving DecidableEq, Repr
 
-/-- **§ 200 Abs 1a mit § 144 Abs 2:** Hat der Berechtigte unwiderruflich erklärt, den Wert der Dienstbarkeit zu zahlen? Rechnet über `Schaetzung140.erklaerung144` (binnen 14 Tagen ab Zustellung des Schätzgutachtens, Gegenstand über § 238): wirksam `ja`, am offenen Fristende `offen`; eine verspätete Erklärung (§ 144 Abs 2 sagt nichts) und keine Erklärung: `nein`. Erklärung vor der Zustellung: `none`.
+/-- **§ 200 Abs 1a mit § 144 Abs 2:** Hat der Berechtigte unwiderruflich erklärt, den Wert der Dienstbarkeit zu zahlen? Rechnet über `Schaetzung140.erklaerung144` (binnen 14 Tagen ab Zustellung des Schätzgutachtens, Gegenstand über § 238): wirksam `ja`, am offenen Fristende `offen`. Eine verspätete Erklärung (nach den 14 Tagen) gibt `erklaerung144` nur `nichtGeregelt`: Was sie bewirkt, sagt § 144 Abs 2 nicht, und Abs 1a verlangt nur, dass der Berechtigte ‚erklärt hat‘; daher `offen`. Keine Erklärung: `nein`. Erklärung vor der Zustellung: `none`.
     * @key p200/abs1a -/
 def erklaert200 (g : Gegenstand97) (k : Fristkalender) (e : Erklaerung200) : Option Wertung :=
   match e.erklaert with
@@ -269,10 +272,9 @@ def erklaert200 (g : Gegenstand97) (k : Fristkalender) (e : Erklaerung200) : Opt
   | some t => (Schaetzung140.erklaerung144 g true k e.zustellung t).map fun a =>
       match a with
       | .besteht => .ja
-      | .offen => .offen
-      | _ => .nein
+      | _ => .offen
 
-/-- **§ 200 Abs 1 Satz 2 und Abs 1a:** Ist eine Last ohne Vorrang trotzdem ohne Anrechnung auf das Meistbot zu übernehmen? Eine nachfolgende Last ist ‚nur insoweit zu übernehmen, als sie … in der Verteilungsmasse Deckung‘ findet (Satz 2), also aus dem Meistbot und in Anrechnung darauf (§ 201 Abs 1 Satz 3): ohne Anrechnung `ausgeschlossen`. Ausnahme Abs 1a: Die nachfolgende Energie-Dienstbarkeit ist ohne Anrechnung zu übernehmen, wenn der Berechtigte erklärt hat (`erklaert200`): `besteht`, offen `offen`, sonst bleibt es bei Satz 2. `none` wie `erklaert200`.
+/-- **§ 200 Abs 1 Satz 2 und Abs 1a:** Ist eine Last ohne Vorrang trotzdem ohne Anrechnung auf das Meistbot zu übernehmen? Eine nachfolgende Last ist ‚nur insoweit zu übernehmen, als sie … in der Verteilungsmasse Deckung‘ findet (Satz 2), also aus dem Meistbot und in Anrechnung darauf (§ 201 Abs 1 Satz 3): ohne Anrechnung `ausgeschlossen`. Ausnahme Abs 1a: Die nachfolgende Energie-Dienstbarkeit ist ohne Anrechnung zu übernehmen, wenn der Berechtigte erklärt hat (`erklaert200`): `besteht`, offen (auch nach verspäteter Erklärung) `offen`; ohne Erklärung bleibt es bei Satz 2. `none` wie `erklaert200`.
     * @key p200/abs1/satz2
     * @key p200/abs1a -/
 def nachfolgend200 (g : Gegenstand97) (k : Fristkalender) (a : Art200) (e : Erklaerung200) : Option Ausgang :=
@@ -598,7 +600,7 @@ theorem vorrang200_lesarten (rang : Nat) (b p : List Nat) (h : vorrang200 .vorAl
 /-- Musterfall der Energie-Dienstbarkeit: Schätzgutachten am 1. 10. 2026 zugestellt, Erklärung am Tag t (`none`: keine). -/
 def erklaerungBsp200 (t : Option KalenderTag) : Erklaerung200 := { zustellung := kt 2026 10 1, erklaert := t }
 
-/-- **§ 200 Abs 1 und 1a, Beispiele:** Betreibender Gläubiger mit Rang 5, weiteres Pfandrecht mit Rang 2. Eine Dienstbarkeit mit Rang 1 ist ohne Anrechnung zu übernehmen; mit Rang 7 nicht (`ausgeschlossen`, nur in Anrechnung, soweit gedeckt). Mit Rang 3 steht sie vor dem betreibenden Gläubiger, aber hinter dem Pfandrecht: die Lesarten gehen auseinander (`offen`), nach der Rechtsprechung entscheidet, ob die vorangehenden Gläubiger benachteiligt werden (`nein`: nicht ohne Anrechnung; `ja`: nach dem Wortlaut offen, also `offen`). Die nachfolgende Energie-Dienstbarkeit mit Erklärung am 15. 10. 2026 (binnen 14 Tagen): ohne Anrechnung; mit Erklärung am 16. 10. (verspätet) oder ohne: nicht. Das Ausgedinge mit Rang 7 trotz Erklärung nicht. Die öffentlich-rechtliche Last: nach dem Wortlaut nicht geregelt, nach der Rechtsprechung ohne Anrechnung (`offen`). Erklärung vor der Zustellung bei der nachfolgenden Energie-Dienstbarkeit und kein betreibender Gläubiger: `none`. -/
+/-- **§ 200 Abs 1 und 1a, Beispiele:** Betreibender Gläubiger mit Rang 5, weiteres Pfandrecht mit Rang 2. Eine Dienstbarkeit mit Rang 1 ist ohne Anrechnung zu übernehmen; mit Rang 7 nicht (`ausgeschlossen`, nur in Anrechnung, soweit gedeckt). Mit Rang 3 steht sie vor dem betreibenden Gläubiger, aber hinter dem Pfandrecht: die Lesarten gehen auseinander (`offen`), nach der Rechtsprechung entscheidet, ob die vorangehenden Gläubiger benachteiligt werden (`nein`: nicht ohne Anrechnung; `ja`: nach dem Wortlaut offen, also `offen`). Die nachfolgende Energie-Dienstbarkeit mit Erklärung am 15. 10. 2026 (binnen 14 Tagen): ohne Anrechnung; mit Erklärung am 16. 10. (verspätet, Wirkung nicht geregelt): `offen`; ohne Erklärung: nicht. Das Ausgedinge mit Rang 7 trotz Erklärung nicht. Die öffentlich-rechtliche Last: nach dem Wortlaut nicht geregelt, nach der Rechtsprechung ohne Anrechnung (`offen`). Erklärung vor der Zustellung bei der nachfolgenden Energie-Dienstbarkeit und kein betreibender Gläubiger: `none`. -/
 theorem ohneAnrechnung200_beispiele :
     ohneAnrechnung200 .liegenschaft kalender2026 (.dienstbarkeit false) 1 [5] [2] (erklaerungBsp200 none) .nein = some .besteht ∧
     ohneAnrechnung200 .liegenschaft kalender2026 (.dienstbarkeit false) 7 [5] [2] (erklaerungBsp200 none) .ja = some .ausgeschlossen ∧
@@ -611,7 +613,7 @@ theorem ohneAnrechnung200_beispiele :
     ohneAnrechnung200 .liegenschaft kalender2026 .reallast 3 [5] [2] (erklaerungBsp200 none) .nein = some .offen ∧
     ohneAnrechnung200 .liegenschaft kalender2026 .reallast 3 [5] [2] (erklaerungBsp200 none) .ja = some .offen ∧
     ohneAnrechnung200 .liegenschaft kalender2026 (.dienstbarkeit true) 7 [5] [2] (erklaerungBsp200 (some (kt 2026 10 15))) .nein = some .besteht ∧
-    ohneAnrechnung200 .liegenschaft kalender2026 (.dienstbarkeit true) 7 [5] [2] (erklaerungBsp200 (some (kt 2026 10 16))) .nein = some .ausgeschlossen ∧
+    ohneAnrechnung200 .liegenschaft kalender2026 (.dienstbarkeit true) 7 [5] [2] (erklaerungBsp200 (some (kt 2026 10 16))) .nein = some .offen ∧
     ohneAnrechnung200 .liegenschaft kalender2026 (.dienstbarkeit true) 7 [5] [2] (erklaerungBsp200 none) .nein = some .ausgeschlossen ∧
     ohneAnrechnung200 .liegenschaft kalender2026 .ausgedinge 7 [5] [2] (erklaerungBsp200 (some (kt 2026 10 15))) .nein = some .ausgeschlossen ∧
     ohneAnrechnung200 .liegenschaft kalender2026 .bestandrecht 1 [5] [2] (erklaerungBsp200 none) .nein = some .besteht ∧
@@ -631,13 +633,26 @@ theorem ohneAnrechnung200_vorAllen (g : Gegenstand97) (k : Fristkalender) (a : A
     | exact absurd rfl ha
     | simp [ohneAnrechnung200, ohneAnrechnungNach200, ohneAnrechnungLesart200, h, h2, beide5b]
 
-/-- **§ 200 Abs 1a, Grenze und § 238:** Erklärung am 14. Tag nach der Zustellung (15. 10. 2026) wirksam, am 15. Tag nicht; beim Superädifikat offen (über § 238 und § 144 Abs 2). -/
+/-- **§ 200 Abs 1a, Grenze und § 238:** Wann wirkt die Erklärung? Am 14. Tag nach der Zustellung (15. 10. 2026) wirksam, am 15. Tag verspätet und damit offen (§ 144 Abs 2 regelt die Wirkung nicht); beim Superädifikat offen (über § 238 und § 144 Abs 2). -/
 theorem erklaert200_grenze :
     erklaert200 .liegenschaft kalender2026 (erklaerungBsp200 (some (kt 2026 10 15))) = some .ja ∧
-    erklaert200 .liegenschaft kalender2026 (erklaerungBsp200 (some (kt 2026 10 16))) = some .nein ∧
+    erklaert200 .liegenschaft kalender2026 (erklaerungBsp200 (some (kt 2026 10 16))) = some .offen ∧
+    erklaert200 .liegenschaft kalender2026 (erklaerungBsp200 none) = some .nein ∧
     erklaert200 .superaedifikat kalender2026 (erklaerungBsp200 (some (kt 2026 10 15))) = some .offen ∧
     erklaert200 .liegenschaft kalender2026 (erklaerungBsp200 (some (kt 2026 10 1))) = some .ja := by
   decide +kernel
+
+/-- **§ 200 Abs 1a mit § 144 Abs 2, Brücke (für alle Eingaben):** Stimmt `erklaert200` mit `Schaetzung140.erklaerung144` überein? Für jede abgegebene Erklärung: `ja` genau dann, wenn § 144 Abs 2 `besteht` gibt; `none` genau dann, wenn dort `none`; was § 144 Abs 2 nicht regelt (`nichtGeregelt`) oder offen lässt, ist hier `offen`; `nein` nie. -/
+theorem erklaert200_wie_144 (g : Gegenstand97) (k : Fristkalender) (z t : KalenderTag) :
+    (erklaert200 g k ⟨z, some t⟩ = some .ja ↔ Schaetzung140.erklaerung144 g true k z t = some .besteht) ∧
+    (erklaert200 g k ⟨z, some t⟩ = none ↔ Schaetzung140.erklaerung144 g true k z t = none) ∧
+    (Schaetzung140.erklaerung144 g true k z t = some .nichtGeregelt → erklaert200 g k ⟨z, some t⟩ = some .offen) ∧
+    (Schaetzung140.erklaerung144 g true k z t = some .offen → erklaert200 g k ⟨z, some t⟩ = some .offen) ∧
+    erklaert200 g k ⟨z, some t⟩ ≠ some .nein := by
+  unfold erklaert200
+  cases h : Schaetzung140.erklaerung144 g true k z t with
+  | none => simp [h]
+  | some a => cases a <;> simp_all
 
 /-- **§ 200 Abs 1 Satz 2 (für alle Beträge):** Der in Anrechnung übernommene Betrag übersteigt weder den Wert der Last noch ihre Deckung, und er erreicht den Wert, wenn sie voll gedeckt ist. -/
 theorem inAnrechnung200_grenzen (wert deckung : Nat) :

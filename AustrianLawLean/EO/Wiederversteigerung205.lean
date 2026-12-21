@@ -128,11 +128,11 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 205 (1 Tr
 
 **Rechtsprechung:** OGH RS0003140, 3Ob144/82, 1983-06-15 (zum früheren § 154 ohne diese Regel, `NOR12021077`): »Der säumige Ersteher ist bei einer Wiederversteigerung grundsätzlich vom Bieten in sinngemäßer Anwendung des § 180 Abs 1 EO ausgeschlossen.«
 
-**Modell:** Der Rechtssatz ist durch den späteren Abs 3 Satz 2 überholt (schon im früheren § 154 in der Fassung vom 30. 6. 2021, `NOR40009526`); keine eigene Sicht. `bieten205` rechnet nur den Wortlaut (`bieten205_grenze`).
+**Modell:** Der Rechtssatz ist durch den späteren Abs 3 Satz 2 überholt (schon im früheren § 154 in der Fassung vom 30. 6. 2021, `NOR40009526`); keine eigene Sicht. `bieten205` rechnet nur den Wortlaut, mit der Lesart des ‚jedoch‘ als Eingabe (`bieten205_grenze`, `bieten205_lesarten`).
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **‚jedoch‘ (§ 205 Abs 3 Satz 2):** Ob ein säumiger Ersteher ohne die Sicherheitsleistung mitbieten darf, sagt der Satz nicht ausdrücklich; das Modell liest den Erlag als Bedingung der Zulassung (`bieten205`). Die Art der Sicherheit folgt § 179 Abs 1 über die entsprechende Anwendung (Wertung, ob eine Abweichung geboten ist).
+* **‚jedoch‘ (§ 205 Abs 3 Satz 2):** Ob ein säumiger Ersteher ohne die Sicherheitsleistung mitbieten darf, sagt der Satz nicht ausdrücklich; `bieten205` nimmt die Lesart als Eingabe (`Lesart205`: Erlag als Bedingung der Zulassung oder nur als Pflicht), `bieten205_lesarten` zeigt, wo sie abweichen. Die Art der Sicherheit folgt § 179 Abs 1 über die entsprechende Anwendung (Wertung, ob eine Abweichung geboten ist).
 * **Säumnis ohne Erlag (§ 205 Abs 1):** Ohne Erlag ist der Ersteher mit dem Ablauf der Frist säumig, im offenen Rahmen der Verschiebung `offen` (`saeumig205`). ‚ordnungsgemäß‘ ist eine Wertung.
 * **Rekursfrist (§ 205 Abs 2 Satz 1):** 14 Tage nach § 65 mit § 521 Abs 1 ZPO, Verschiebung nach § 126 Abs 2 ZPO wie `Rekurs65.rekursfristEnde65`; ein Antrag auf Beigebung eines Rechtsanwalts ist nicht berücksichtigt.
 * **Vorbehaltener Zuschlag (§ 207 Abs 1 Satz 2 bis 4):** Satz 2 nennt nur die Gefahr; das Modell lässt auch Früchte, Lasten, Abgaben und Verzinsung mit dem vorbehaltenen Zuschlag übergehen (‚Von diesem Tage an‘ verweist auf den Tag des Satzes 1; `uebergang207_vorbehalten_wie_erteilt`).
@@ -151,7 +151,8 @@ Das Modul `Wiederversteigerung205` bildet §§ 205 bis 208 EO in Definitionen un
 * **§ 205 Abs 1, Erfolgshaftung (`wiederversteigerung205_nicht_nach_erlag`):** Für alle Fristen: rechtzeitiger und ordnungsgemäßer Erlag schließt die Wiederversteigerung aus; ein Verschulden wird nicht gelesen.
 * **§ 205 Abs 2 Satz 1, Feiertag (`unterbleiben205_feiertag`):** Zustellung am 24. 11. 2026, Rekursfrist bis 9. 12. (8. 12. Feiertag).
 * **§ 205 Abs 2 Satz 2 mit §§ 191, 192 und 208 (`wegfall205_folgen`, `wegfall205_vor_rechtskraft`):** Für alle Tage: ab Rechtskraft Fortdauer der Verwaltung, Erträgnisse in die Verteilungsmasse, Rückerstattung der ganzen Früchte.
-* **§ 205 Abs 3 Satz 2 mit §§ 85 und 179 (`bieten205_deckt_vadium`):** Für alle Beträge deckt die zulässige Sicherheitsleistung des säumigen Erstehers auch das Vadium nach § 179.
+* **§ 205 Abs 3 Satz 2 mit §§ 85 und 179 (`bieten205_deckt_vadium`):** Für alle Beträge deckt die zulässige Sicherheitsleistung des säumigen Erstehers (Lesart Bedingung) auch das Vadium nach § 179.
+* **§ 205 Abs 3 Satz 2, Lesarten (`bieten205_lesarten`):** Für alle Eingaben: als Pflicht gelesen darf er immer mitbieten; als Bedingung gelesen gleich, sobald er vor dem Beginn eine Sparurkunde über mindestens das geringste Gebot erlegt; ohne Erlag weichen die Lesarten ab.
 * **§ 206 (`ausfall206_nie_mit_mehrbetrag`, `deckung206_summe`, `exekution206_ohne_rest`):** Für alle Beträge schließen Ausfall und Mehrbetrag einander aus; Berichtigtes und Rest ergeben den Betrag; ohne Rest keine Exekution. Die Exekution rechnet `Lasten200.exekution202` (gleicher Wortlaut wie § 202 Abs 2 Satz 3 und 4), die Zinsen `Lasten200.zinsen201`.
 * **§ 207 (`uebergang207_vorbehalten_wie_erteilt`, `fruechte207_mit_191`):** Für alle Tage wirkt der vorbehaltene Zuschlag wie der erteilte; die Früchte bei einstweiliger Verwaltung über `Verwaltung188.verwendung191`.
 * **§ 208 (`betrag208_hoechstens`, `rueckerstattung208_und_187a`):** Für alle Eingaben nie mehr als die Früchte; die Rückerstattung nach Aufhebung setzt die Rechtskraft voraus, vor der § 187a Abs 5 die Rückabwicklung ausschließt.
@@ -174,6 +175,8 @@ Werkzeug `tools/mutiere.py` mit `-j 1`, Verzeichnis `~/scratch/mut/eo/Wiedervers
 * `vollzug207` mit verneinter Rechtskraft in der Wortlaut-Sicht: der Wortlaut liest sie nicht.
 
 Ohne gültigen Werkzeug-Mutanten waren `wiederversteigerung205`, `rekursfristEnde205` und `haftung206`; Handmutanten (je eigene Datei unter `~/scratch/eo/tmp-B/`): verneinte Säumnis, Endbeschluss statt ‚anderer‘ Beschluss, fester Zustelltag, sonstiger Schaden stets `besteht`, übrige Posten ‚nicht geregelt‘: alle fünf getötet.
+
+Nachlauf nach dem Review (Lesart des ‚jedoch‘ in § 205 Abs 3 Satz 2 als Eingabe), nur `--def bieten205`: 11 Mutanten, 7 gültig, 7 getötet, 0 überlebt, 4 ungültig.
 
 ## Nicht modelliert
 
@@ -232,14 +235,23 @@ def wegfall205 (rechtskraft : Option KalenderTag) (tag : KalenderTag) : Option W
   | some r => if r.val.toTag ≤ tag.val.toTag then some .wiederversteigerung else none
   | none => none
 
-/-- **§ 205 Abs 3 Satz 2 mit Satz 1:** Darf der säumige Ersteher bei der Wiederversteigerung mitbieten? ‚Der säumige Ersteher ist vom Bieten nicht ausgeschlossen; er hat jedoch eine Sicherheitsleistung in der Höhe des geringsten Gebots vor dem Beginn des Bietens zu erlegen‘. Das Modell liest ‚jedoch‘ als Bedingung der Zulassung (Kopf, Wortlautfragen): Erlegt er nicht vor dem Beginn des Bietens (Tatsache) mindestens das geringste Gebot (Cent), `ausgeschlossen`. Sonst entscheidet die Art der Sicherheit: § 179 Abs 1 (nur Sparurkunden, `Termin177.geeignet179`) gilt nach Satz 1 ‚unter entsprechender Anwendung‘ (`Verwaltung188.entsprechend188` mit der Wertung, ob eine Abweichung geboten ist): geeignet oder Abweichung geboten `besteht` (nicht ausgeschlossen), ungeeignet `ausgeschlossen`, offen `offen`. Ein geringstes Gebot null ist unmöglich: `none`.
+/-- Wie ‚er hat jedoch eine Sicherheitsleistung … zu erlegen‘ (§ 205 Abs 3 Satz 2) zu lesen ist; der Satz sagt nicht, was ohne Erlag folgt. -/
+inductive Lesart205 where
+  /-- Der Erlag ist Voraussetzung des Bietens: ohne ihn ist der säumige Ersteher ausgeschlossen. -/
+  | bedingung
+  /-- Der Erlag ist nur eine Pflicht: ‚nicht ausgeschlossen‘ gilt auch ohne ihn. -/
+  | pflicht
+  deriving DecidableEq, Repr
+
+/-- **§ 205 Abs 3 Satz 2 mit Satz 1 (je Lesart):** Darf der säumige Ersteher bei der Wiederversteigerung mitbieten? ‚Der säumige Ersteher ist vom Bieten nicht ausgeschlossen; er hat jedoch eine Sicherheitsleistung in der Höhe des geringsten Gebots vor dem Beginn des Bietens zu erlegen‘. Ob der Erlag Voraussetzung ist, sagt der Satz nicht (Lesart, Kopf, Wortlautfragen). Liest man ihn als **Pflicht**, `besteht` (‚nicht ausgeschlossen‘). Liest man ihn als **Bedingung**: Erlegt er nicht vor dem Beginn des Bietens (Tatsache) mindestens das geringste Gebot (Cent), `ausgeschlossen`. Sonst entscheidet die Art der Sicherheit: § 179 Abs 1 (nur Sparurkunden, `Termin177.geeignet179`) gilt nach Satz 1 ‚unter entsprechender Anwendung‘ (`Verwaltung188.entsprechend188` mit der Wertung, ob eine Abweichung geboten ist): geeignet oder Abweichung geboten `besteht` (nicht ausgeschlossen), ungeeignet `ausgeschlossen`, offen `offen`. Ein geringstes Gebot null ist unmöglich: `none`.
     * @key p205/abs3/satz1
     * @key p205/abs3/satz2 -/
-def bieten205 (geringstesGebot : Nat) (vorBeginn : Bool) (abweichungGeboten : Wertung) (s : Sicherheit179) : Option Ausgang :=
+def bieten205 (l : Lesart205) (geringstesGebot : Nat) (vorBeginn : Bool) (abweichungGeboten : Wertung) (s : Sicherheit179) : Option Ausgang :=
   let betrag := match s with
     | .sparurkunde _ b => b
     | .andere b => b
   if geringstesGebot = 0 then none
+  else if l = .pflicht then some .besteht
   else if !vorBeginn || betrag < geringstesGebot then some .ausgeschlossen
   else some (match Verwaltung188.entsprechend188 abweichungGeboten (Termin177.geeignet179 s) with
     | .ausgeschlossen => .ausgeschlossen
@@ -502,20 +514,32 @@ theorem wegfall205_vor_rechtskraft (r t : KalenderTag) (h : t.val.toTag < r.val.
   have : ¬ r.val.toTag ≤ t.val.toTag := Nat.not_le.mpr h
   simp [wegfall205, this, rueckerstattung208]
 
-/-- **§ 205 Abs 3 Satz 2, Grenze:** Geringstes Gebot 100 000 Euro. Sparurkunde über 100 000 Euro vor dem Beginn des Bietens: darf mitbieten; ein Cent weniger oder erst nach dem Beginn: ausgeschlossen. Bargeld: nach § 179 Abs 1 entsprechend ungeeignet (ohne gebotene Abweichung `ausgeschlossen`, mit Abweichung zugelassen, offen `offen`). Geringstes Gebot null: `none`. Gegen OGH RS0003140 (zur früheren Fassung) ist er nicht schon als säumiger Ersteher ausgeschlossen. -/
+/-- **§ 205 Abs 3 Satz 2, Grenze (Lesart Bedingung):** Geringstes Gebot 100 000 Euro. Sparurkunde über 100 000 Euro vor dem Beginn des Bietens: darf mitbieten; ein Cent weniger oder erst nach dem Beginn: ausgeschlossen. Bargeld: nach § 179 Abs 1 entsprechend ungeeignet (ohne gebotene Abweichung `ausgeschlossen`, mit Abweichung zugelassen, offen `offen`). Geringstes Gebot null: `none`. Gegen OGH RS0003140 (zur früheren Fassung) ist er nicht schon als säumiger Ersteher ausgeschlossen. -/
 theorem bieten205_grenze :
-    bieten205 10000000 true .nein (.sparurkunde .einfach 10000000) = some .besteht ∧
-    bieten205 10000000 true .nein (.sparurkunde .einfach 9999999) = some .ausgeschlossen ∧
-    bieten205 10000000 false .nein (.sparurkunde .einfach 10000000) = some .ausgeschlossen ∧
-    bieten205 10000000 true .nein (.andere 10000000) = some .ausgeschlossen ∧
-    bieten205 10000000 true .ja (.andere 10000000) = some .besteht ∧
-    bieten205 10000000 true .offen (.andere 10000000) = some .offen ∧
-    bieten205 0 true .nein (.sparurkunde .einfach 10000000) = none := by
+    bieten205 .bedingung 10000000 true .nein (.sparurkunde .einfach 10000000) = some .besteht ∧
+    bieten205 .bedingung 10000000 true .nein (.sparurkunde .einfach 9999999) = some .ausgeschlossen ∧
+    bieten205 .bedingung 10000000 false .nein (.sparurkunde .einfach 10000000) = some .ausgeschlossen ∧
+    bieten205 .bedingung 10000000 true .nein (.andere 10000000) = some .ausgeschlossen ∧
+    bieten205 .bedingung 10000000 true .ja (.andere 10000000) = some .besteht ∧
+    bieten205 .bedingung 10000000 true .offen (.andere 10000000) = some .offen ∧
+    bieten205 .bedingung 0 true .nein (.sparurkunde .einfach 10000000) = none := by
   decide
+
+/-- **§ 205 Abs 3 Satz 2 (beide Lesarten, für alle Eingaben):** Als Pflicht gelesen darf der säumige Ersteher immer mitbieten; als Bedingung gelesen ebenso, wenn er vor dem Beginn des Bietens eine Sparurkunde über mindestens das geringste Gebot erlegt. Die Lesarten weichen also nur ab, wenn der Erlag fehlt, zu spät kommt, zu gering ist oder die Art der Sicherheit nicht passt. -/
+theorem bieten205_lesarten (g b : Nat) (v : Bool) (w : Wertung) (a : Termin177.Sparurkunde179) (s : Sicherheit179) (hg : g ≠ 0) :
+    bieten205 .pflicht g v w s = some .besteht ∧
+    (g ≤ b → bieten205 .bedingung g true .nein (.sparurkunde a b) = bieten205 .pflicht g v w s) ∧
+    bieten205 .pflicht 10000000 false .nein (.andere 0) = some .besteht ∧
+    bieten205 .bedingung 10000000 false .nein (.andere 0) = some .ausgeschlossen := by
+  have hp : bieten205 .pflicht g v w s = some .besteht := by simp [bieten205, hg]
+  refine ⟨hp, fun hb => ?_, by decide, by decide⟩
+  have : ¬ b < g := Nat.not_lt.mpr hb
+  rw [hp]
+  simp [bieten205, hg, this, Verwaltung188.entsprechend188, Termin177.geeignet179]
 
 /-- **§ 205 Abs 3 Satz 2 mit § 179 Abs 1 und § 85 Abs 2 (für alle Beträge):** Ist das geringste Gebot der halbe Schätzwert oder mehr (`Versteigerung84a.geringstesHoechstens85`) und der Schätzwert mindestens 2 000 Euro, deckt die Sicherheitsleistung, mit der der säumige Ersteher mitbieten darf, stets auch das Vadium eines anderen Bieters (`Termin177.reicht179`). -/
 theorem bieten205_deckt_vadium (w g b : Nat) (a : Termin177.Sparurkunde179) (hg : Versteigerung84a.geringstesHoechstens85 .sonstige w g = true)
-    (hw : 200000 ≤ w) (hb : bieten205 g true .nein (.sparurkunde a b) = some .besteht) : Termin177.reicht179 w b = true := by
+    (hw : 200000 ≤ w) (hb : bieten205 .bedingung g true .nein (.sparurkunde a b) = some .besteht) : Termin177.reicht179 w b = true := by
   simp [Versteigerung84a.geringstesHoechstens85] at hg
   have hgb : g ≤ b := by
     unfold bieten205 at hb

@@ -60,7 +60,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text: § 195 (11 Treffer, alle geles
 * §§ 195, 198 und 199, OGH **RS0002916** (`ECLI:AT:OGH0002:1973:RS0002916`, 3Ob44/73; 1973-03-06): »Zulässigkeit eines Überbotes eines Bieters, dem der Zuschlag nach der Versteigerung gemäß § 8 Abs 6 BgldGVG versagt wurde.« Einordnung: Betrifft ein Überbot nach Burgenländischem Grundverkehrsrecht; über `grundverkehr195` nur als Wertung, nicht modelliert.
 * § 195, OGH **RS0002911** (`ECLI:AT:OGH0002:1972:RS0002911`, 3Ob26/72; 1972-02-24): »Überbot nur unter den Voraussetzungen des § 195 Abs 1 EO zulässig.« Einordnung: Überbot nur unter den Voraussetzungen des Abs 1. Spannung (siehe dort), gerechnet in `zulaessigNach195 .rechtsprechung`. § 195 Abs 1 lautet seit der Stammfassung gleich (Fassung vom 30. 6. 2021 gelesen, `NOR40009564`).
 * § 195, OGH **RS0002993** (`ECLI:AT:OGH0002:1968:RS0002993`, 3Ob139/68; 1968-11-20): »Ein Überbieter, der nicht unter die im § 187 EO genannten Personen fällt, kann den Zuschlag nicht wegen Verletzung des § 171 Abs 6 EO anfechten.« Einordnung: Betrifft die Anfechtung des Zuschlags durch einen Überbieter (§§ 171, 187); nicht modelliert.
-* § 196, OGH **RS0107697** (`ECLI:AT:OGH0002:1997:RS0107697`, 3Ob4/97b; 5Ob81/98t; 7Ob164/01w; 4Ob172/03b; 3Ob156/06x; 8Ob95/25s; 3Ob51/26k; 2026-04-29): »Auch eine befristete Bankgarantie ist als Sicherheitsleistung geeignet, wenn sie weder zusätzliche Bedingungen noch Effektivklauseln enthält.« Einordnung: Betrifft die Bankgarantie als Sicherheit (zum Vadium); `tauglich196` nennt nur Bargeld und Sparurkunden, die Bankgarantie (`Sicherheit196.andere`) ist nicht modelliert.
+* § 196, OGH **RS0107697** (`ECLI:AT:OGH0002:1997:RS0107697`, 3Ob4/97b; 5Ob81/98t; 7Ob164/01w; 4Ob172/03b; 3Ob156/06x; 8Ob95/25s; 3Ob51/26k; 2026-04-29): »Auch eine befristete Bankgarantie ist als Sicherheitsleistung geeignet, wenn sie weder zusätzliche Bedingungen noch Effektivklauseln enthält.« Einordnung: Ergänzt § 196 Abs 1 Satz 2 (§ 196 steht in den Normen des Rechtssatzes): Die Bankgarantie ohne zusätzliche Bedingungen und Effektivklauseln ist eine geeignete Sicherheit, auch befristet. Spannung (siehe dort), gerechnet in `tauglich196` (`Sicherheit196.bankgarantie` mit der Wertung ‚ohne Bedingungen‘ als Eingabe).
 * § 196, OGH **RS0108248** (`ECLI:AT:OGH0002:1997:RS0108248`, 3Ob2194/96k (3Ob2195/96g); 1997-07-09): »Ein wirksames Überbot kann auch vor Anschlag der Zuschlagserteilung an der Gerichtstafel abgegeben werden.« Einordnung: Ein wirksames Überbot kann schon vor dem Anschlag der Zuschlagserteilung abgegeben werden. Zur Fassung vor der EO-Novelle 2008 (Fassung vom 1. 1. 2008 gelesen, `NOR40009565`: § 196 Abs 1 bestand nur aus den heutigen Sätzen 1 und 2, gleich lautend); der Anschlag an der Gerichtstafel ist heute die öffentliche Bekanntmachung. Spannung (siehe dort), gerechnet in `anbringungNach196 .rechtsprechung`.
 * § 196, OGH **RS0002935** (`ECLI:AT:OGH0002:1988:RS0002935`, 3Ob111/88 (3Ob112/88 - 3Ob116/88); 1988-10-19): »Auch ein Auswechseln der Person des Überbieters ist unzulässig.« Einordnung: Auswechseln des Überbieters unzulässig. Spannung (siehe dort), gerechnet in `aenderungNach196 .rechtsprechung`.
 * § 196, OGH **RS0002928** (`ECLI:AT:OGH0002:1988:RS0002928`, 3Ob78/88; 1988-10-19): »Fehlt der Nachweis der gemäß § 10 Abs 7 TirGVG erforderlichen Zustimmungserklärung des Landesgrundverkehrsreferenten zu einem Überbot, so ist dieser Mangel innerhalb einer zu setzenden 14-tägigen Verbesserungsfrist im Sinne des §§ 84 f ZPO behebbar.« Einordnung: Betrifft die Zustimmung nach Tiroler Grundverkehrsrecht und ihre Verbesserung; nicht modelliert.
@@ -125,6 +125,15 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text: § 195 (11 Treffer, alle geles
 
 **Modell:** `entkraeftungNach197` rechnet beide Sichten: ohne ausdrückliche Mitteilung als letztes läuft die Frist nach der Rechtsprechung nicht (die Erhöhung ist rechtzeitig), nach dem Wortlaut ab der Mitteilung. `entkraeftung197_feiertag` zeigt den Unterschied.
 
+### Bankgarantie als Sicherheit für das Überbot
+**Art:** Ergänzung
+
+**Wortlaut:** § 196 Abs 1 Satz 2 EO: „Gleichzeitig ist dem Gericht anzubieten, dass ein Viertel des angebotenen Kaufpreises durch gerichtlichen oder notariellen Erlag von Bargeld oder Sparurkunden binnen sieben Tagen nach gerichtlicher Aufforderung sichergestellt werden wird.“ (`NOR40234083`)
+
+**Rechtsprechung:** OGH RS0107697, 3 Ob 4/97b, zuletzt 3 Ob 51/26k, 29. 4. 2026: »Auch eine befristete Bankgarantie ist als Sicherheitsleistung geeignet, wenn sie weder zusätzliche Bedingungen noch Effektivklauseln enthält.«
+
+**Modell:** `tauglich196` rechnet die Bankgarantie (`Sicherheit196.bankgarantie`) mit der Wertung ‚weder zusätzliche Bedingungen noch Effektivklauseln‘ als Eingabe: reicht das Viertel nicht, `nein`; sonst `ja` bei `ja`, sonst `offen` (kein Umkehrschluss aus dem Rechtssatz). Andere Sicherheiten nennt Satz 2 nicht, ohne sie auszuschließen: `offen`. `tauglich196_grenze`, `wirksam196_feiertag`.
+
 ### Aufforderung zum Erlag erst nach Ablauf der Anbringungsfrist
 **Art:** Ergänzung
 
@@ -132,7 +141,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text: § 195 (11 Treffer, alle geles
 
 **Rechtsprechung:** OGH RS0125881, 3 Ob 22/10x, 24. 3. 2010: »Die Antinomie zwischen § 197 Satz 1 EO idF der EO-Novelle 2008 und § 198 Abs 1 Satz 1 EO ist im Hinblick auf den Gesetzeszweck, Missbräuche zu vermeiden, dahin aufzulösen, dass § 198 Abs 1 Satz 1 EO berichtigend dahin auszulegen ist, dass nach Einlangen eines Überbots die Aufforderung zum Erlag der Sicherheit bereits nach Ablauf der für die Anbringung des Überbots offenstehenden Frist zu erlassen ist.«
 
-**Modell:** `aufforderungNach198` rechnet beide Sichten: Der Wortlaut nennt keinen Zeitpunkt (‚nicht geregelt‘), nach der Rechtsprechung nach dem Fristende `besteht`, vorher `ausgeschlossen` (Folgerung aus ‚nach Ablauf‘); `aufforderung198_beispiele`.
+**Modell:** `aufforderungNach198` rechnet beide Sichten: Der Wortlaut nennt keinen Zeitpunkt (‚nicht geregelt‘), nach der Rechtsprechung nach dem Fristende `besteht`, im offenen Rahmen `offen`; vorher sagt auch der Rechtssatz nichts (‚nicht geregelt‘, kein Umkehrschluss aus ‚nach Ablauf‘); `aufforderung198_beispiele`.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
@@ -162,6 +171,8 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text: § 195 (11 Treffer, alle geles
 
 `tools/mutiere.py`, 21. Dezember 2026, `-j 1`: 134 Mutanten, 111 gültig, 102 getötet, 9 überlebt, 23 ungültig (Fehler in einer Definition). Danach getötet mit neuen Gliedern: der Faktor 5 statt 4 bei Sparurkunden in `tauglich196` (`tauglich196_grenze`) und ‚≤‘ statt ‚<‘ in `ersteherNach199` (`ersteher199_lesarten`, beide Zuschläge am selben Tag). Nachlauf mit `--def tauglich196 --def ersteherNach199`: 14 Mutanten, 12 gültig, 12 getötet, 0 überlebt, 2 ungültig. Die sieben übrigen Überlebenden sind gleichwertig: vertauschte Argumente von `beide5b` in `zulaessig195`, `anbringung196`, `aenderung196`, `aufforderung198` und `ersteher199` (`beide5b` ist symmetrisch), vertauschte Glieder des Kleene-‚oder‘ in `strafe196` (kommutativ) und die Negation des wirksamen letzten Überbots im Aufruf `verstaendigungNach197 .wortlaut` (die Wortlautsicht liest es nicht).
 
+Nachlauf nach dem Review (Bankgarantie nach OGH RS0107697, andere Sicherheit `offen`, Aufforderung vor dem Fristende ‚nicht geregelt‘; `--def tauglich196 --def aufforderungNach198`, `-j 1`): 19 Mutanten, 17 gültig, 17 getötet, 0 überlebt, 2 ungültig.
+
 ## Nicht modelliert
 
 Nicht abgebildet sind die Pflicht, die Sicherheit gleichzeitig mit dem Überbot anzubieten (§ 196 Abs 1 Satz 2, als Tatsache vorausgesetzt), die Verbesserung einer fehlenden Erklärung zu den Versteigerungsbedingungen (RS0002914), die Landesgrundverkehrsgesetze (nur als Wertung), die Wirkung der Anmerkung nach § 72 GBG (§ 199 Abs 1 Satz 4), die Rekursfrist nach § 198 Abs 2 (allgemein `Rekurs65`) und die Nutzungen des Überbieters im Einzelnen (§ 199 Abs 2).
@@ -169,7 +180,7 @@ Nicht abgebildet sind die Pflicht, die Sicherheit gleichzeitig mit dem Überbot 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 195, 196, 197, 198, 199 EO, OGH RS0002911, RS0108248, RS0002921, RS0002935, RS0122975, RS0122976, RS0125881 | `zulaessig195_wie_183`, `reichtPreis195_gdw`, `strafe196_wie_180`, `vorrang198_asymm`, `schritt199_wie_183`, `anordnung199_wie_190`
+-- Modultabelle: §§ 195, 196, 197, 198, 199 EO, OGH RS0002911, RS0108248, RS0002921, RS0002935, RS0122975, RS0122976, RS0125881, RS0107697 | `zulaessig195_wie_183`, `reichtPreis195_gdw`, `strafe196_wie_180`, `vorrang198_asymm`, `schritt199_wie_183`, `anordnung199_wie_190`
 
 namespace AustrianLawLean.EO.Ueberbot195
 
@@ -261,16 +272,23 @@ inductive Sicherheit196 where
   | bargeld (betrag : Nat)
   /-- Gerichtlicher oder notarieller Erlag von Sparurkunden. -/
   | sparurkunde (betrag : Nat)
-  /-- Eine andere Sicherheit (etwa eine Bankgarantie). -/
+  /-- Eine Bankgarantie über den Betrag; die Wertung sagt, ob sie weder zusätzliche Bedingungen noch Effektivklauseln enthält (OGH RS0107697; Befristung schadet nicht). -/
+  | bankgarantie (betrag : Nat) (ohneBedingungen : Wertung)
+  /-- Eine andere Sicherheit. -/
   | andere (betrag : Nat)
   deriving DecidableEq, Repr
 
-/-- **§ 196 Abs 1 Satz 2:** Taugt die Sicherheit für den angebotenen Kaufpreis (Cent)? ‚ein Viertel des angebotenen Kaufpreises durch gerichtlichen oder notariellen Erlag von Bargeld oder Sparurkunden‘: Bargeld oder Sparurkunden, deren vierfacher Betrag mindestens den Preis erreicht (`ja`); eine andere Sicherheit nennt Satz 2 nicht (`nein`; zur Bankgarantie OGH RS0107697, nicht modelliert).
+/-- **§ 196 Abs 1 Satz 2:** Taugt die Sicherheit für den angebotenen Kaufpreis (Cent)? ‚ein Viertel des angebotenen Kaufpreises durch gerichtlichen oder notariellen Erlag von Bargeld oder Sparurkunden‘: Bargeld oder Sparurkunden, deren vierfacher Betrag mindestens den Preis erreicht (`ja`), sonst `nein`. Andere Sicherheiten nennt Satz 2 nicht, schließt sie aber nicht aus (kein ‚nur‘): `offen`. Die Bankgarantie ist nach OGH RS0107697 ‚als Sicherheitsleistung geeignet, wenn sie weder zusätzliche Bedingungen noch Effektivklauseln enthält‘ (auch befristet): reicht der Betrag nicht, `nein`; sonst bei Wertung `ja` `ja`, andernfalls `offen` (der Rechtssatz sagt nicht, dass eine Garantie mit Bedingungen untauglich ist).
     * @key p196/abs1/satz2 -/
 def tauglich196 (preis : Nat) : Sicherheit196 → Wertung
   | .bargeld b => Wertung.ofBool (decide (preis ≤ 4 * b))
   | .sparurkunde b => Wertung.ofBool (decide (preis ≤ 4 * b))
-  | .andere _ => .nein
+  | .bankgarantie b ohneBedingungen =>
+      Wertung.und (Wertung.ofBool (decide (preis ≤ 4 * b)))
+        (match ohneBedingungen with
+         | .ja => .ja
+         | _ => .offen)
+  | .andere _ => .offen
 
 /-- **§ 196 Abs 1 Satz 2 (Fristende):** ‚binnen sieben Tagen nach gerichtlicher Aufforderung‘: der Tag der Aufforderung zählt nicht; offener Rahmen wie `fristEnde196`.
     * @key p196/abs1/satz2 -/
@@ -442,14 +460,14 @@ def zulassung198 (erhoeht : Bool) (u : Ueberbot198) (andere : List Ueberbot198) 
     else if wirksame.all (fun b => vorrang198 u b) then .besteht
     else .offen
 
-/-- **§ 198 Abs 1 Satz 1 mit § 196 Abs 1 Satz 2 (je Sicht):** Darf das Gericht den Überbieter am Tag zum Erlag der Sicherheit auffordern? Der **Wortlaut** nennt keinen Zeitpunkt (‚nicht geregelt‘). Nach der **Rechtsprechung** ist § 198 Abs 1 Satz 1 berichtigend so auszulegen, dass die Aufforderung ‚bereits nach Ablauf der für die Anbringung des Überbots offenstehenden Frist‘ zu erlassen ist (OGH RS0125881): nach dem Fristende `besteht`, im offenen Rahmen `offen`, vorher `ausgeschlossen` (Folgerung aus ‚nach Ablauf‘).
+/-- **§ 198 Abs 1 Satz 1 mit § 196 Abs 1 Satz 2 (je Sicht):** Darf das Gericht den Überbieter am Tag zum Erlag der Sicherheit auffordern? Der **Wortlaut** nennt keinen Zeitpunkt (‚nicht geregelt‘). Nach der **Rechtsprechung** ist § 198 Abs 1 Satz 1 berichtigend so auszulegen, dass die Aufforderung ‚bereits nach Ablauf der für die Anbringung des Überbots offenstehenden Frist‘ zu erlassen ist (OGH RS0125881): nach dem Fristende `besteht`, im offenen Rahmen `offen`. Vor dem Fristende sagt der Rechtssatz nichts (er verbietet die frühere Aufforderung nicht, kein Umkehrschluss): `nichtGeregelt`.
     * @key p198/abs1/satz1 -/
 def aufforderungNach198 (s : Sicht5b) (k : Fristkalender) (bekanntmachung tag : KalenderTag) : Ausgang :=
   match s with
   | .wortlaut => .nichtGeregelt
   | .rechtsprechung =>
     match (fristEnde196 k bekanntmachung).rechtzeitig tag.val.toTag with
-    | .ja => .ausgeschlossen
+    | .ja => .nichtGeregelt
     | .offen => .offen
     | .nein => .besteht
 
@@ -645,19 +663,27 @@ theorem anbringung196_feiertag :
     anbringung196 kalender2026 none (kt 2026 11 23) = .offen := by
   decide +kernel
 
-/-- **§ 196 Abs 1 Satz 2, Grenze:** Preis 125 000 Euro: Bargeld oder Sparurkunden über 31 250 Euro reichen, über 31 249,99 Euro nicht; eine andere Sicherheit nennt Satz 2 nicht. -/
+/-- **§ 196 Abs 1 Satz 2, Grenze:** Welche Sicherheit reicht? Preis 125 000 Euro: Bargeld oder Sparurkunden über 31 250 Euro reichen, über 31 249,99 Euro nicht. Eine Bankgarantie über 31 250 Euro ohne Bedingungen reicht (OGH RS0107697), mit Bedingungen oder wenn das offen ist: `offen`; unter dem Viertel nicht. Eine andere Sicherheit nennt Satz 2 nicht, ohne sie auszuschließen: `offen`. -/
 theorem tauglich196_grenze :
     tauglich196 12500000 (.bargeld 3125000) = .ja ∧ tauglich196 12500000 (.sparurkunde 3125000) = .ja ∧
     tauglich196 12500000 (.bargeld 3124999) = .nein ∧ tauglich196 12500000 (.sparurkunde 3124999) = .nein ∧
-    tauglich196 12500000 (.andere 12500000) = .nein := by decide
+    tauglich196 12500000 (.andere 12500000) = .offen ∧
+    tauglich196 12500000 (.bankgarantie 3125000 .ja) = .ja ∧
+    tauglich196 12500000 (.bankgarantie 3124999 .ja) = .nein ∧
+    tauglich196 12500000 (.bankgarantie 3125000 .nein) = .offen ∧
+    tauglich196 12500000 (.bankgarantie 3125000 .offen) = .offen ∧
+    tauglich196 12500000 (.bankgarantie 3124999 .offen) = .nein := by decide
 
-/-- **§ 196 Abs 1 Satz 2 und 3, Fristende auf einem Feiertag:** Aufforderung am 1. 12. 2026: der 7. Tag ist der Feiertag 8. 12., offen bis 9. 12. Erlag reichenden Bargelds am 8. 12.: wirksam; am 9. 12. `offen`; am 10. 12. oder zu wenig oder kein Erlag: nicht geregelt. -/
+/-- **§ 196 Abs 1 Satz 2 und 3, Fristende auf einem Feiertag:** Aufforderung am 1. 12. 2026: der 7. Tag ist der Feiertag 8. 12., offen bis 9. 12. Wird das Überbot wirksam? Erlag reichenden Bargelds am 8. 12.: wirksam; am 9. 12. `offen`; am 10. 12. oder zu wenig oder kein Erlag: nicht geregelt. Eine reichende Bankgarantie ohne Bedingungen (OGH RS0107697) am 8. 12.: wirksam; ist offen, ob sie Bedingungen enthält, oder eine andere Sicherheit: `offen`. -/
 theorem wirksam196_feiertag :
     wirksam196 kalender2026 12500000 (kt 2026 12 1) (some ⟨kt 2026 12 8, .bargeld 3125000⟩) = .besteht ∧
     wirksam196 kalender2026 12500000 (kt 2026 12 1) (some ⟨kt 2026 12 9, .bargeld 3125000⟩) = .offen ∧
     wirksam196 kalender2026 12500000 (kt 2026 12 1) (some ⟨kt 2026 12 10, .bargeld 3125000⟩) = .nichtGeregelt ∧
     wirksam196 kalender2026 12500000 (kt 2026 12 1) (some ⟨kt 2026 12 8, .bargeld 3124999⟩) = .nichtGeregelt ∧
     wirksam196 kalender2026 12500000 (kt 2026 12 1) none = .nichtGeregelt ∧
+    wirksam196 kalender2026 12500000 (kt 2026 12 1) (some ⟨kt 2026 12 8, .bankgarantie 3125000 .ja⟩) = .besteht ∧
+    wirksam196 kalender2026 12500000 (kt 2026 12 1) (some ⟨kt 2026 12 8, .bankgarantie 3125000 .offen⟩) = .offen ∧
+    wirksam196 kalender2026 12500000 (kt 2026 12 1) (some ⟨kt 2026 12 8, .andere 12500000⟩) = .offen ∧
     nachweis196 true = .besteht ∧ nachweis196 false = .nichtGeregelt := by
   decide +kernel
 
@@ -726,9 +752,10 @@ theorem zulassung198_beispiele :
     zulassung198 false ⟨13000000, 2, false⟩ [] = .nichtGeregelt ∧
     zulassung198 true ⟨13000000, 2, true⟩ [] = .ausgeschlossen := by decide
 
-/-- **§ 198 Abs 1 Satz 1 mit § 196 Abs 1 Satz 2, Beispiele:** Bekanntmachung am 24. 11. 2026, Anbringungsfrist offen bis 9. 12.: Nach der Rechtsprechung darf das Gericht am 8. 12. noch nicht zum Erlag auffordern, am 9. 12. ist es offen, ab 10. 12. hat es aufzufordern; der Wortlaut nennt keinen Zeitpunkt. -/
+/-- **§ 198 Abs 1 Satz 1 mit § 196 Abs 1 Satz 2, Beispiele:** Bekanntmachung am 24. 11. 2026, Anbringungsfrist offen bis 9. 12.: Wann hat das Gericht zum Erlag aufzufordern? Nach der Rechtsprechung ab 10. 12., am 9. 12. ist es offen; zum 8. 12. sagt auch der Rechtssatz nichts (nicht geregelt, in beiden Sichten); der Wortlaut nennt keinen Zeitpunkt. -/
 theorem aufforderung198_beispiele :
-    aufforderungNach198 .rechtsprechung kalender2026 (kt 2026 11 24) (kt 2026 12 8) = .ausgeschlossen ∧
+    aufforderungNach198 .rechtsprechung kalender2026 (kt 2026 11 24) (kt 2026 12 8) = .nichtGeregelt ∧
+    aufforderung198 kalender2026 (kt 2026 11 24) (kt 2026 12 8) = .nichtGeregelt ∧
     aufforderungNach198 .rechtsprechung kalender2026 (kt 2026 11 24) (kt 2026 12 9) = .offen ∧
     aufforderungNach198 .rechtsprechung kalender2026 (kt 2026 11 24) (kt 2026 12 10) = .besteht ∧
     aufforderungNach198 .wortlaut kalender2026 (kt 2026 11 24) (kt 2026 12 10) = .nichtGeregelt ∧

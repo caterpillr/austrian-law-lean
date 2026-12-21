@@ -85,7 +85,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 215 (16 T
 
 **Rechtsprechung:** OGH RS0102902, 4Ob518/96, 1996-02-26: »Die Meistbotszinsen fallen - ebenso wie die Fruktifikatszinsen - nicht in die allgemeine Verteilungsmasse, sondern bilden einen allen Berechtigten, deren Forderungen auf das Meistbot gewiesen und nicht vom Ersteher übernommen werden, gemeinsamen Befriedigungsfonds« Ebenso OGH RS0003279.
 
-**Modell:** `bestandteilNach215` gibt für die Zinsen nach dem Wortlaut `besteht` (fallen sie dem Ersteher zu: ‚nicht geregelt‘), nach der Rechtsprechung `ausgeschlossen`; beide zusammen `offen`, `masse215` rechnet sie daher nur in die Obergrenze (`masse215_beispiel`). Ob die Rechtsprechung auch die Zinsen nach § 201 Abs 3 erfasst, sagen die Rechtssätze nicht; sie folgen `Lasten200.masse201`.
+**Modell:** `bestandteilNach215` gibt für die Zinsen nach dem Wortlaut `besteht` (fallen sie dem Ersteher zu: ‚nicht geregelt‘), nach der Rechtsprechung `ausgeschlossen`; beide zusammen `offen`, `masse215` rechnet sie daher nur in die Obergrenze (`masse215_beispiel`). Zinsen, die dem Ersteher zufallen, gehören in keiner Sicht dazu (‚nicht geregelt‘, `ausgeschlossen`); `moeglich215` lässt sie auch aus der Obergrenze (`masse215_obergrenze`). Ob die Rechtsprechung auch die Zinsen nach § 201 Abs 3 erfasst, sagen die Rechtssätze nicht; sie folgen `Lasten200.masse201`.
 
 ### Höchstbetragshypothek: ältere Zinsen im Rang des Kapitals
 **Art:** Ergänzung
@@ -132,6 +132,7 @@ Das Modul `Rang215` bildet §§ 215 bis 218 EO in Definitionen und Sätzen ab; a
 * **§ 218 Abs 1 gleich lautend mit § 125 Abs 2 Satz 1, § 217 Abs 2 mit § 126 Satz 2:** Die Rechnung läuft über `Verteilung122.stufen124`, `Verteilung122.tilgungNach125` und `Verteilung122.rest126`; die Grenze je Anspruch liefert `Verteilung122.stufen124_je` (mit EO Paket 11 dorthin verschoben).
 * **§ 215 Z 1 mit §§ 197 und 198 (`erhoehung215_wie_197`, `erhoehung215_feiertag`):** Für alle Eingaben gehört ein Erhöhungsbetrag genau mit dem Ausgang von `Ueberbot195.entkraeftung197` zur Masse, unter dem höchsten Überbot nicht nach Z 1; gehört er dazu, weist `Ueberbot195.zulassung198` sämtliche Überbote zurück. Mitteilung am 5. 12. 2026, Erhöhung am Feiertag 8. 12.: Teil der Masse, am 9. 12. `offen`.
 * **Kein gemeinsamer Betrag mit `Protokoll193`:** § 193 Abs 2 verteilt die Erträgnisse der Zwangsverwaltung vor dem Zuschlag nach §§ 122 bis 128, nicht aus der Verteilungsmasse; § 215 Z 2 nennt nur die einstweilige Verwaltung (§ 191 Z 4, `Verwaltung188.verwendung191`).
+* **Obergrenze nur aus möglichen Beträgen (`masse215_obergrenze`, `masse215_rahmen`):** Für alle Eingaben ändert ein Betrag, der in keiner Sicht zur Masse gehört oder dort `offen` ist, weder Unter- noch Obergrenze; die Untergrenze ist nie größer als die Obergrenze.
 * **§ 215 Z 3 mit § 206 (`vadium215_grenzen`):** Für alle Beträge fällt nie mehr als die Haftung in die Masse; der Rest ist nach § 206 Abs 2 Satz 3 hereinzubringen.
 * **§ 216 Abs 1 Z 1 mit § 120 (`auslage216_wie_120`):** Für alle Auslagen und Tage berichtigt der Zwangsverwalter, was in die erste Stufe gehört, nach § 120 unmittelbar.
 * **§ 216 Abs 1 Z 2, § 217 Abs 1 Z 1 (`abgabe216_grenze`, `abgabe216_getrennt`):** Zuschlag am Feiertag 8. 12. 2026, Jahrestag 8. 12. 2023 `offen`; für alle Eingaben gehört keine Abgabe sicher an zwei Stellen. Ebenso für Zinsen (`prioritaet216_nie_217`).
@@ -153,6 +154,8 @@ Werkzeug `tools/mutiere.py` mit `-j 1`, Verzeichnis `~/scratch/mut/eo/Rang215`. 
 * `bestandteil215`, `prioritaet216` und `aufteilung218` mit vertauschten Sichten: `beide5b` ist symmetrisch.
 * `abgabe216` (dreimal) und `zinsenNach217` mit vertauschten Argumenten von `Wertung.und`: symmetrisch.
 * `zinsen217` mit verneinter Höchstbetragshypothek und `aufteilung218` mit verneintem Berechtigten, je in der Wortlaut-Sicht: der Wortlaut liest sie nicht.
+
+Nachlauf nach dem Review (Obergrenze über `moeglich215`), nur `--def moeglich215 --def masse215`: 5 Mutanten, 3 gültig, 1 getötet, 2 überlebt, 2 ungültig. Die zwei Überlebenden (`&&` statt `||` in `moeglich215`) sind gleichwertig: die Sichten weichen nur bei den Zinsen ab, wo die Rechtsprechung nie `besteht` oder `offen` gibt. Für `masse215` ohne gültigen Werkzeug-Mutanten drei Handmutanten (alte Obergrenze über `bestandteil215`, Untergrenze über `moeglich215`, Obergrenze nur nach dem Wortlaut): alle getötet.
 
 Nachlauf mit EO Paket 11 (Anbindung an § 197), nur `--def bestandteilNach215`: 1 Mutant, 1 gültig, 1 getötet; drei Handmutanten des neuen Zweigs (Erhöhung immer Teil der Masse, `offen` als `besteht`, ‚nicht geregelt‘ als `ausgeschlossen`) getötet.
 
@@ -226,11 +229,17 @@ def bestandteilNach215 (s : Sicht5b) : Quelle215 → Ausgang
 def bestandteil215 (q : Quelle215) : Ausgang :=
   beide5b (bestandteilNach215 .wortlaut q) (bestandteilNach215 .rechtsprechung q)
 
-/-- **§ 215 (Rahmen):** Wie groß ist die Verteilungsmasse (Cent) aus den Beträgen? Untergrenze: die Summe der Beträge, die nach `bestandteil215` zur Masse gehören; Obergrenze: dazu die Beträge, bei denen es `offen` ist.
+/-- **§ 215 (Rahmen):** Kann der Betrag zur Verteilungsmasse gehören? Ja, wenn er nach mindestens einer Sicht (`bestandteilNach215`) dazugehört oder es dort `offen` ist. Gehört er in keiner Sicht dazu (etwa Zinsen, die dem Ersteher zufallen: nach dem Wortlaut ‚nicht geregelt‘, nach der Rechtsprechung `ausgeschlossen`), nein, auch wenn die Sichten verschieden lauten.
+    * @key p215/t1/satz1 -/
+def moeglich215 (q : Quelle215) : Bool :=
+  bestandteilNach215 .wortlaut q = .besteht || bestandteilNach215 .wortlaut q = .offen ||
+    bestandteilNach215 .rechtsprechung q = .besteht || bestandteilNach215 .rechtsprechung q = .offen
+
+/-- **§ 215 (Rahmen):** Wie groß ist die Verteilungsmasse (Cent) aus den Beträgen? Untergrenze: die Summe der Beträge, die nach `bestandteil215` (beide Sichten) zur Masse gehören; Obergrenze: die Summe der Beträge, die nach `moeglich215` dazugehören können.
     * @key p215/t1/satz1 -/
 def masse215 (posten : List (Quelle215 × Nat)) : Nat × Nat :=
   ((posten.filter fun p => bestandteil215 p.1 = .besteht).map Prod.snd |>.sum,
-   (posten.filter fun p => bestandteil215 p.1 = .besteht || bestandteil215 p.1 = .offen).map Prod.snd |>.sum)
+   (posten.filter fun p => moeglich215 p.1).map Prod.snd |>.sum)
 
 /-- **§ 215 Z 3 mit § 206 Abs 1:** Welcher Teil (Cent) des Vadiums und der erlegten Meistbotsraten des säumigen Erstehers fällt in die Verteilungsmasse? ‚soweit sie nach den Vorschriften dieses Gesetzes in die Verteilungsmasse fallen‘: soweit sie nach § 206 Abs 1 für Ausfall, Kosten und entgangene Zinsen haften (`Wiederversteigerung205.deckung206`, erster Teil).
     * @key p215/z3 -/
@@ -429,23 +438,44 @@ def aufteilung218 (desselbenBerechtigten : Bool) : Ausgang :=
 
 /-- **§ 215 (für alle Beträge):** Die Untergrenze der Verteilungsmasse ist höchstens die Obergrenze. -/
 theorem masse215_rahmen (l : List (Quelle215 × Nat)) : (masse215 l).1 ≤ (masse215 l).2 := by
+  have hm : ∀ q, bestandteil215 q = .besteht → moeglich215 q = true := by
+    intro q h
+    unfold bestandteil215 beide5b at h
+    split at h
+    · simp [moeglich215, h]
+    · cases h
   induction l with
   | nil => simp [masse215]
   | cons p l ih =>
     simp only [masse215, List.filter_cons] at ih ⊢
     by_cases h1 : bestandteil215 p.1 = .besteht
-    · simp [h1]; omega
-    · by_cases h2 : bestandteil215 p.1 = .offen
-      · simp [h2]; omega
+    · simp [h1, hm _ h1]; omega
+    · by_cases h2 : moeglich215 p.1 = true
+      · simp [h1, h2]; omega
       · simp [h1, h2]; exact ih
 
-/-- **§ 215, Beispiel:** Meistbot 300 000 Euro, Meistbotszinsen 1 500 Euro, Erträgnisse der einstweiligen Verwaltung 4 000 Euro (Zuschlag nach Wiederversteigerung am 1. 2. 2027 weggefallen, Meistbot nie ganz erlegt), Zinsen nach § 201 Abs 3 von 600 Euro, Vadium des säumigen Erstehers 30 000 Euro bei einem Ausfall von 20 000 Euro (`vadium215`: 20 000 Euro), Rückerstattung nach § 208 von 3 300 Euro. Die Meistbotszinsen gehören nach dem Wortlaut zur Masse (fallen sie dem Ersteher zu, sagt Z 1 nichts), nach der Rechtsprechung nicht (`offen`): Masse zwischen 327 900 und 329 400 Euro. -/
+/-- **§ 215 (Rahmen, für alle Eingaben):** Ein Betrag, der in keiner Sicht zur Masse gehört oder dort `offen` ist, ändert weder die Untergrenze noch die Obergrenze. -/
+theorem masse215_obergrenze (l : List (Quelle215 × Nat)) (q : Quelle215) (n : Nat)
+    (h : ∀ s, bestandteilNach215 s q ≠ .besteht ∧ bestandteilNach215 s q ≠ .offen) :
+    masse215 ((q, n) :: l) = masse215 l := by
+  have hw := h .wortlaut
+  have hr := h .rechtsprechung
+  have h1 : bestandteil215 q ≠ .besteht := by
+    unfold bestandteil215 beide5b
+    split
+    · exact hw.1
+    · intro h'; cases h'
+  have h2 : moeglich215 q = false := by simp [moeglich215, hw.1, hw.2, hr.1, hr.2]
+  simp [masse215, h1, h2]
+
+/-- **§ 215, Beispiel:** Meistbot 300 000 Euro, Meistbotszinsen 1 500 Euro, Erträgnisse der einstweiligen Verwaltung 4 000 Euro (Zuschlag nach Wiederversteigerung am 1. 2. 2027 weggefallen, Meistbot nie ganz erlegt), Zinsen nach § 201 Abs 3 von 600 Euro, Vadium des säumigen Erstehers 30 000 Euro bei einem Ausfall von 20 000 Euro (`vadium215`: 20 000 Euro), Rückerstattung nach § 208 von 3 300 Euro. Die Meistbotszinsen gehören nach dem Wortlaut zur Masse, nach der Rechtsprechung nicht (`offen`): Masse zwischen 327 900 und 329 400 Euro. Fallen sie dem Ersteher zu, gehören sie in keiner Sicht dazu (Wortlaut ‚nicht geregelt‘, Rechtsprechung ausgeschlossen) und zählen auch nicht in die Obergrenze. -/
 theorem masse215_beispiel :
     vadium215 2000000 3000000 0 = 2000000 ∧
     bestandteil215 (.zinsen false) = .offen ∧
     bestandteilNach215 .wortlaut (.zinsen false) = .besteht ∧
     bestandteilNach215 .wortlaut (.zinsen true) = .nichtGeregelt ∧
-    bestandteil215 (.zinsen true) = .offen ∧
+    bestandteil215 (.zinsen true) = .offen ∧ moeglich215 (.zinsen true) = false ∧
+    masse215 [(.meistbot, 30000000), (.zinsen true, 150000)] = (30000000, 30000000) ∧
     bestandteil215 (.ertraegnisse none (some (.wiederversteigerung, kt 2027 2 1))) = .besteht ∧
     bestandteil215 (.ertraegnisse none none) = .nichtGeregelt ∧
     bestandteil215 (.nach201 .anderer) = .nichtGeregelt ∧
