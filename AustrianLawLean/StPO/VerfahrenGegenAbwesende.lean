@@ -74,7 +74,7 @@ Gelesen und nicht übernommen:
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026): 75 Mutanten, 69 gültig, 68 getötet, 1 überlebt, 6 ungültig. Der Überlebende vertauscht die Operanden von `Wertung.und` in `abwesenheitsverfahrenZulaessig` (gleichwertig, `und` ist kommutativ). Sätze ohne brechenden Mutanten des Werkzeugs: `nichtigkeit_nur_bei_fehlender_voraussetzung`, `einspruch_bezeichnung_unerheblich` (gewollt wirkungsloser Parameter, Satz dazu), `einspruch_beispiele`, `rechtsmittelpruefung_nur_nach_zurueckweisung`; für `einspruchLiegtVor` hat das Werkzeug keinen gültigen Mutanten, ein gezielter Mutant (Auslösend statt Hinreichend), für `rechtsmittelpruefung` (ausgeschlossen zu nicht geregelt) und `nichtigkeitWegenAbwesenheit` (nicht geregelt zu besteht) werden von den Beispielen getötet. Siehe den Bericht zum Paket (`reviews/2026-12-21-stpo-paket-16.md`).
+Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026): 75 Mutanten, 69 gültig, 68 getötet, 1 überlebt, 6 ungültig. Der Überlebende vertauscht die Operanden von `Wertung.und` in `abwesenheitsverfahrenZulaessig` (gleichwertig, `und` ist kommutativ). Sätze ohne brechenden Mutanten des Werkzeugs: `nichtigkeit_nur_bei_fehlender_voraussetzung`, `einspruch_bezeichnung_unerheblich` (gewollt wirkungsloser Parameter, Satz dazu), `einspruch_beispiele`, `rechtsmittelpruefung_nur_nach_zurueckweisung`; für `einspruchLiegtVor` hat das Werkzeug keinen gültigen Mutanten, ein gezielter Mutant (Auslösend statt Hinreichend), für `rechtsmittelpruefung` (ausgeschlossen zu nicht geregelt) und `nichtigkeitWegenAbwesenheit` (nicht geregelt zu besteht) werden von den Beispielen getötet. Ein gezielter Mutant an `abbrechungImAbwesenheitsverfahren` (unbekannter Täter als Abbrechung) wird vom Allsatz `abbrechung_wie_197` getötet. Siehe den Bericht zum Paket (`reviews/2026-12-21-stpo-paket-16.md`).
 
 ## Nicht modelliert
 
@@ -238,13 +238,12 @@ def abbrechungImAbwesenheitsverfahren (g : AustrianLawLean.StPO.AbbrechungErmitt
     AustrianLawLean.StPO.AbbrechungErmittlungsverfahren.abzubrechen g grundLiegtVor sicherungUndAusschreibungErfolgt
   | .taeterUnbekannt | .verfolgungshindernis => .nichtGeregelt
 
-/-- Brücke zu § 197 (Allsatz): Für die Flucht und die schwere Erkrankung ist der Ausgang der des § 197 (Abbrechung); für die beiden anderen Gründe verweist § 427 nicht. -/
-theorem abbrechung_wie_197 (g : AustrianLawLean.StPO.AbbrechungErmittlungsverfahren.Grund) (w : Wertung) (b : Bool) :
-    abbrechungImAbwesenheitsverfahren g w b =
-      (match g with
-        | .beschuldigterFluechtigOderAufenthaltUnbekannt | .schwereErkrankung => AustrianLawLean.StPO.AbbrechungErmittlungsverfahren.abzubrechen g w b
-        | .taeterUnbekannt | .verfolgungshindernis => .nichtGeregelt) := by
-  cases g <;> rfl
+/-- Brücke zu `AbbrechungErmittlungsverfahren.abzubrechen` (Allsatz): Besteht die Abbrechung im Abwesenheitsverfahren, besteht sie auch nach § 197 und der Grund ist die Flucht oder unbekannter Aufenthalt oder die schwere Erkrankung; für den unbekannten Täter und das Verfolgungshindernis verweist § 427 nicht. -/
+theorem abbrechung_wie_197 (g : AustrianLawLean.StPO.AbbrechungErmittlungsverfahren.Grund) (w : Wertung) (b : Bool)
+    (h : abbrechungImAbwesenheitsverfahren g w b = .besteht) :
+    AustrianLawLean.StPO.AbbrechungErmittlungsverfahren.abzubrechen g w b = .besteht ∧
+      (g = .beschuldigterFluechtigOderAufenthaltUnbekannt ∨ g = .schwereErkrankung) := by
+  cases g <;> simp_all [abbrechungImAbwesenheitsverfahren]
 
 /-- Beispiele zur Brücke: Flucht mit Sicherung: Abbrechung; ohne Sicherung nicht; schwere Erkrankung sofort; unbekannter Täter nicht geregelt. -/
 theorem abbrechung_beispiele :

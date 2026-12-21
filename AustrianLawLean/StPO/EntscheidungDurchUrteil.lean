@@ -8,7 +8,7 @@ import AustrianLawLean.StPO.RechtsmittelBerechtigte
 
 Fassung: RIS, geltende Fassung vom 21. Dezember 2026, CC BY 4.0, StPO (Gesetzesnummer `10002326`): § 434a (`NOR40250173`), § 434b (`NOR40250174`), § 434c (`NOR40250175`), § 434d (`NOR40250176`), § 434e (`NOR40250177`), § 434f (`NOR40250178`).
 
-Das Modul rechnet **die Form der Entscheidung** (§ 434a: öffentliche mündliche Hauptverhandlung und Urteil), **die Änderung des Verfahrensgegenstands** (§ 434b: Unterbringung ohne Antrag, Strafurteil aufgrund des Antrags auf Unterbringung mit der Brücke zu `StGB.VorbeugendeMassnahmen.unterbringung21`, Unzuständigkeit des Einzelrichters, Anhörung, Zulässigkeit des Ausspruchs nur bei durchgehend erfüllter Besetzung nach `UnterbringungVerfahren.entscheidungsgericht` und durchgehender Anwesenheit), **den gesetzlichen Vertreter** (§ 434c: Bekanntmachung, Ladung, Rechte auch gegen den Willen, Fristbeginn, Rechte des Verteidigers, Verständigung und Besuch), **die Hauptverhandlung** (§ 434d: Verteidiger und Sachverständiger bei sonstiger Nichtigkeit, Vertagung, Ausspruch der Anlasstaten), **das Geschworenengericht** (§ 434e: Zusatzfrage, gemeinsame Entscheidung) und **die Anfechtung** (§ 434f: Nichtigkeitsbeschwerde und Berufung, aufschiebende Wirkung; welche Rüge für welchen Gegenstand in Betracht kommt).
+Das Modul rechnet **die Form der Entscheidung** (§ 434a: öffentliche mündliche Hauptverhandlung und Urteil), **die Änderung des Verfahrensgegenstands** (§ 434b: Unterbringung ohne Antrag, Strafurteil aufgrund des Antrags auf Unterbringung mit der Brücke zu `StGB.VorbeugendeMassnahmen.unterbringung21`, Unzuständigkeit des Einzelrichters, Anhörung, Geltung des § 434e vor dem Geschworenengericht, Zulässigkeit des Ausspruchs nur bei durchgehend erfüllter Besetzung nach `UnterbringungVerfahren.verlangteBesetzung` und durchgehender Anwesenheit), **den gesetzlichen Vertreter** (§ 434c: Bekanntmachung, Ladung, Rechte auch gegen den Willen, Fristbeginn, Rechte des Verteidigers, Verständigung und Besuch), **die Hauptverhandlung** (§ 434d: Verteidiger und Sachverständiger bei sonstiger Nichtigkeit, mit RS0101664 als Lesart zur Dauer der Anwesenheit des Sachverständigen, Vertagung, Ausspruch der Anlasstaten), **das Geschworenengericht** (§ 434e: Zusatzfrage, gemeinsame Entscheidung) und **die Anfechtung** (§ 434f: Nichtigkeitsbeschwerde und Berufung, aufschiebende Wirkung; welche Rüge für welchen Gegenstand in Betracht kommt).
 
 Zitate:
 * **§ 434a StPO:**
@@ -49,8 +49,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 21. Dezember 2026 (RIS, Justiz, mit Text, erste 10 Treffer je Paragraph). Treffer: § 434a: 0; § 434b: 0; § 434c: 0; § 434d: 2 (gelesen: 2); § 434e: 0; § 434f: 1 (gelesen: 1). Dass das RIS zu den anderen Paragraphen nichts unter dieser Norm verzeichnet, heißt nicht, dass es dazu keine Rechtsprechung gibt, die sie anders zitiert (nicht geprüft). Zusätzlich gelesen sind die Rechtssätze zu §§ 431, 432 und 433 in der früheren Zählung (vor dem Maßnahmenvollzugsanpassungsgesetz 2022), die heute zu diesen Paragraphen gehören; sie sind gekennzeichnet. Nicht abgefragt: VwGH und VfGH.
+Abgefragt am 21. Dezember 2026 (RIS, Justiz, mit Text, erste 10 Treffer je Paragraph). Treffer: § 434a: 0; § 434b: 0; § 434c: 0; § 434d: 2 (gelesen: 2; dazu RS0101664, bei §§ 430 und 439 abgefragt); § 434e: 0; § 434f: 1 (gelesen: 1). Dass das RIS zu den anderen Paragraphen nichts unter dieser Norm verzeichnet, heißt nicht, dass es dazu keine Rechtsprechung gibt, die sie anders zitiert (nicht geprüft). Zusätzlich gelesen sind die Rechtssätze zu §§ 431, 432 und 433 in der früheren Zählung (vor dem Maßnahmenvollzugsanpassungsgesetz 2022), die heute zu diesen Paragraphen gehören; sie sind gekennzeichnet. Nicht abgefragt: VwGH und VfGH.
 * § 434d, OGH **RS0134600** (`ECLI:AT:OGH0002:2023:RS0134600`, 12Os80/23s; 15Os114/23p; 12Os31/24m; 11Os110/24x; 12Os90/25i; 2025-09-17): »§ 434d Abs 2 StPO schreibt die Anwesenheit des Sachverständigen (§ 430 Abs 1 Z 2 StPO) nach Schluss der Verhandlung (§§ 257, 319 StPO) nicht vor. Der Begriff "Hauptverhandlung" umfasst hier also nicht auch die Urteilsverkündung und die Rechtsmittelbelehrung.« Gerechnet in `sachverstaendigerBeizuziehen` (nach Schluss der Verhandlung, bei der Urteilsverkündung und bei der Rechtsmittelbelehrung schreibt § 434d Abs 2 die Anwesenheit nicht vor: nicht geregelt, kein Umkehrschluss auf ein Verbot).
+* § 434d, OGH **RS0101664** (`ECLI:AT:OGH0002:1982:RS0101664`, 9Os185/81; 9Os40/83; 9Os76/85; 12Os140/93; 14Os20/94; 12Os48/95; 13Os199/97; 12Os22/02; 11Os8/02; 15Os130/04; 13Os137/06f; 12Os101/08g; 12Os54/09x; 15Os142/19z; 14Os25/21i; 13Os42/22h; 15Os30/22h; 2022-06-22): »§ 241 StPO gilt auch im Verfahren nach §§ 429 ff und §§ 435 ff StPO (abgesehen davon, dass der Ausdruck "Beiziehung" nicht notwendig bedeutet, dass der Sachverständige in der Hauptverhandlung sein Gutachten erstatten müsse, eine Verlesung eines Gutachtens gemäß § 252 Abs 1 Z 4 StPO könnte genügen). Es begründet daher keine Nichtigkeit nach § 281 Abs 1 Z 3 StPO, wenn der beigezogene Sachverständige aus dem Gebiet der Psychiatrie nicht während der gesamten Dauer der Hauptverhandlung anwesend ist.« Gerechnet in `nichtigkeitWegenFehlens` (zu früherer Fassung, Entscheidungen bis 2022, zu den früheren §§ 429 ff: keine Nichtigkeit nach § 281 Abs 1 Z 3, wenn der beigezogene Sachverständige nicht während der gesamten Dauer der Hauptverhandlung anwesend ist; gegen § 434d Abs 2 ‚für die gesamte Dauer‘ als Lesart, Eingabe, offen bei Divergenz).
 * § 434f, OGH **RS0135227** (`ECLI:AT:OGH0002:2024:RS0135227`, 13Os85/24k; 11Os26/25w; 15Os64/25p; 2025-09-10): »Im Verfahren zur Unterbringung nach § 21 Abs 1 StGB ist Bezugspunkt der Mängelrüge (§ 281 Abs 1 Z 5 StPO) die Gesamtheit der Feststellungen zu den für die Entscheidung über die Begehung und die Subsumtion der (Anlass-)Tat einschließlich der Zurechnungsunfähigkeit bedeutsamen Tatsachen.« Gerechnet in `ruegeZulaessig` (Bezugspunkt der Mängelrüge im Verfahren nach § 21 Abs 1 StGB: Begehung und Subsumtion der Anlasstat und Zurechnungsunfähigkeit).
 * § 433, OGH **RS0113980** (`ECLI:AT:OGH0002:2000:RS0113980`, 14Os77/00; 15Os138/00; 13Os139/00; 13Os90/01; 11Os44/02; 11Os154/02; 11Os11/03; 15Os43/03; 11Os117/03; 15Os144/03; 13Os179/03; 15Os20/04; 13Os5/04; 11Os97/04; 13Os14/05s; 11Os9/06t; 13Os49/06i; 13Os73/06v; 13Os136/06h; 13Os62/07b; 13Os108/07t; 13Os130/07b; 13Os134/07s; 13Os129/07f; 15Os159/07g; 13Os5/08x; 13Os41/08s; 13Os77/08k; 12Os175/08i; 15Os22/09p; 13Os11/09f; 15Os124/09p; 13Os152/09s; 12Os47/10v; 1Os75/10d (11Os109/10d); 15Os159/10m; 13Os9/11i; 12Os54/11z; 15Os34/11f; 11Os47/11p; 12Os79/11a; 13Os165/11f; 15Os30/12v; 11Os33/12f; 11Os29/12t; 11Os48/12m; 15Os60/12f; 12Os6/12t; 15Os74/12i; 15Os159/12i; 15Os2/13b; 15Os103/13f; 12Os84/13i; 15Os55/14y; 14Os88/14v; 15Os161/14m; 12Os10/15k; 15Os12/15; 12Os134/14v; 12Os47/15a; 11Os111/15f; 11Os50/16m; 11Os67/16m; 14Os59/16g; 13Os107/16h; 14Os16/17k; 11Os14/17v; 15Os60/17p; 14Os29/17x; 13Os80/17i; 13Os105/17s; 13Os82/17h; 15Os31/18z; 13Os92/19g; 14Os9/20k; 13Os126/20h; 12Os50/22b; 13Os8/23k; 12Os144/23b; 12Os50/24f; 13Os116/24v; 15Os39/25m; 15Os64/25p; 11Os116/25f; 14Os139/25k; 14Os3/26m; 15Os156/25t; 13Os3/26d; 15Os56/26p; 2026-06-11): »Die tatsächliche Annahme von Kriterien für die Anordnung einer Maßnahme nach §§ 21 bis 23 StGB ist aus § 281 Abs 1 Z 11 erster Fall in Verbindung mit Z 5 StPO mit Nichtigkeitsbeschwerde anfechtbar. Werden die gesetzlichen Kriterien für die Gefährlichkeitsprognose verkannt, ist dies Gegenstand der Sanktionsrüge nach Z 11 zweiter Fall. Der Inhalt der Gefährlichkeitsprognose aber kann nur mit Berufung geltend gemacht werden.« Gerechnet in `ruegeZulaessig` (tatsächliche Annahme der Kriterien: Z 11 erster Fall in Verbindung mit Z 5; Verkennen der gesetzlichen Kriterien: Z 11 zweiter Fall; der Inhalt der Gefährlichkeitsprognose nur mit Berufung; zur früheren Zählung § 433, Anfechtung des Ausspruchs; die Aussage knüpft an § 21 StGB an, nicht an die Zählung der StPO).
 * § 433, OGH **RS0116498** (`ECLI:AT:OGH0002:2002:RS0116498`, 12Os30/02; 15Os43/03; 11Os97/04; 11Os10/05p; 13Os78/05b; 12Os126/05d; 11Os134/06z; 15Os11/07t; 15Os9/22w; 15Os81/22h; 14Os8/23t; 15Os28/23s; 15Os33/23a; 12Os11/23v; 15Os67/23a; 2023-08-30): »Ermessensentscheidungen im Rahmen der Gefährlichkeitsprognose des § 21 StGB können nur mit Berufung bekämpft werden.« Gerechnet in `ruegeZulaessig` (Ermessensentscheidungen im Rahmen der Gefährlichkeitsprognose nur mit Berufung: wie RS0113980; ebenso RS0101709 für die tatsächlichen Einwände gegen die Annahme der Prognose und RS0090341).
@@ -77,11 +78,14 @@ Gelesen und nicht übernommen:
 
 **Rechtssätze zu früherer Fassung:** Die Rechtssätze zum gesetzlichen Vertreter (RS0127577, RS0101698, RS0101695, RS0101701, RS0101703), zur gemeinsamen Entscheidung (RS0089955) und zur Anfechtung (RS0090390, RS0120576, RS0113980, RS0116498, RS0113981) sind zu den Fassungen vor dem Maßnahmenvollzugsanpassungsgesetz 2022 ergangen. Ob der heutige Wortlaut dasselbe sagt, wurde nicht Wort für Wort verglichen. Das Modell nimmt sie deshalb mit Lesart (Wertung als Eingabe) auf; sagt die Lesart ‚ja‘, gilt der Rechtssatz, ‚nein‘ lässt den Wortlaut allein sprechen, ‚offen‘ lässt die Entscheidung offen.
 
-**Divergierende Rechtsprechung:** RS0132762 nennt selbst gegenteilige Entscheidungen (13 Os 135/11v, 14 Os 158/13m, 13 Os 26/17y), die den Einwand der fehlenden Anlasstat als Z 10 einordneten; das Modell führt die Zuordnung als Lesart (offen bei Divergenz).
+**Rechtssatz zu früherer Fassung gegen den geltenden Wortlaut (§ 434d Abs 2):** § 434d Abs 2 verlangt, dass der Hauptverhandlung ‚für die gesamte Dauer‘ ein Sachverständiger beigezogen wird, bei sonstiger Nichtigkeit. RS0101664 (zu den früheren §§ 429 ff, Entscheidungen bis 2022) begründet dagegen keine Nichtigkeit nach § 281 Abs 1 Z 3, wenn der beigezogene Sachverständige nicht während der gesamten Dauer der Hauptverhandlung anwesend ist. Ob der Rechtssatz für die geltende Fassung weitergilt, ist nicht geklärt; das Modell führt ihn als Lesart (Eingabe) in der Nichtigkeit wegen Fehlens: gilt er, ist die Nichtigkeit ausgeschlossen, gilt er nicht, gilt der Wortlaut (Nichtigkeit), und bei offener Lesart bleibt das Ergebnis offen.
+
+**Divergierende Rechtsprechung:** RS0132762 nennt selbst gegenteilige Entscheidungen (13 Os 135/11v, 14 Os 158/13m, 13 Os 26/17y), die den Einwand der fehlenden Anlasstat als Z 10 einordneten; das Modell führt die Zuordnung als Lesart (Eingabe, offen bei Divergenz; sie ändert an der zulässigen Rüge nichts, weil Z 9 und Z 10 dort gemeinsam als Rechts- oder Subsumtionsrüge stehen).
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **‚nach öffentlicher mündlicher Hauptverhandlung, die in sinngemäßer Anwendung … durchzuführen ist‘ (§ 434a Satz 1 und 2):** Der Satz ist im RIS mitten im Satz getrennt; das Modell rechnet beide Stellen gemeinsam.
+* **§ 434b Abs 3 Satz 1 gegen Satz 2:** Satz 1 verlangt in den Fällen des Abs 1 die Anhörung zum geänderten rechtlichen Gesichtspunkt; Satz 2 sagt, für das Verfahren vor dem Geschworenengericht gelte § 434e. Ob Satz 2 den Satz 1 dort verdrängt, sagt der Text nicht; das Modell führt das als Lesart (Eingabe: ja verdrängt, nein gilt daneben, offen offen). Die Rechtsfolge des Satzes 2 (Zusatzfrage und gemeinsame Entscheidung des § 434e im Fall des Abs 1) ist gerechnet.
 * **‚kann … anordnen‘ (§ 434b Abs 1 Satz 1):** Ermächtigung (hinreichend); ob sie bei Anklage ohne Antrag auch ohne Anhörung wirkt, regelt Abs 3 Satz 1 (Anhörungspflicht).
 * **‚bei sonstiger Nichtigkeit‘ (§ 434d Abs 1 und 2):** Das Modell rechnet die Nichtigkeit bei Fehlen der Anwesenheit; die Rüge selbst richtet sich nach § 281.
 * **‚alle Rechtsmittel, die dem Betroffenen zustehen‘ (§ 434c Abs 2 Satz 1):** Das Modell rechnet nur die Befugnis, nicht den Umfang der einzelnen Rechtsmittel.
@@ -90,19 +94,19 @@ Gelesen und nicht übernommen:
 
 * **Form (`form_beispiele`):** Urteil nach öffentlicher mündlicher Hauptverhandlung.
 * **Änderung (`aenderung_beispiele`, `strafurteil_beispiele`):** Unterbringung ohne Antrag nur bei Anklage und Voraussetzungen (hinreichend); Strafurteil aufgrund des Antrags je nach Ausgang von `unterbringung21`.
-* **Zulässigkeit (`ausspruch_beispiele`, `ausspruch_nur_bei_durchgehender_besetzung`):** Der Ausspruch nur bei durchgehender Besetzung, Verteidigung und Sachverständigem; sonst vertagen und wiederholen.
-* **Vertreter (`vertreter_beispiele`):** Bekanntmachung, Befugnisse, Fristbeginn unabhängig vom Betroffenen (`fristende_unabhaengig_vom_betroffenen`), Rechte des Verteidigers (hinreichend).
-* **Anfechtung (`ruege_beispiele`, `prognose_nie_nichtigkeit`, `jeder_gegenstand_mit_berufung`):** Der Inhalt der Prognose nur mit Berufung.
+* **Zulässigkeit (`ausspruch_beispiele`, `ausspruch_nur_bei_durchgehender_besetzung`):** Der Ausspruch nur bei der verlangten Besetzung (Gericht und Besetzung gemeinsam), durchgehender Verteidigung und durchgehendem Sachverständigen; sonst vertagen und wiederholen.
+* **Geschworenengericht (`paragraph434e_bruecke`):** Im Fall des § 434b Abs 1 vor dem Geschworenengericht gelten die Zusatzfrage und die gemeinsame Entscheidung des § 434e.
+* **Vertreter (`vertreter_beispiele`):** Bekanntmachung, Befugnisse, Fristende nur vom Tag der Bekanntmachung an den Vertreter (`fristende_vertreter_nie_frueher`), Rechte des Verteidigers (hinreichend).
+* **Anfechtung (`ruege_beispiele`, `prognose_nie_nichtigkeit`, `prognose_nur_mit_berufung`):** Der Inhalt der Prognose nur mit Berufung; Berufung gegen den Ausspruch ohne Rücksicht auf den Gegenstand.
 
 **Annahmen:** Alle Wertungen sind Eingaben (Voreinstellung nur offen).
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026): 123 Mutanten, 110 gültig, 107 getötet, 3 überlebt, 13 ungültig. Die 3 Überlebenden: `vertreterBefugt` und `verteidigerHatRechteDesVertreters` (Operanden von `und` und `oder` vertauscht, gleichwertig), `fristendeFuerVertreter` (Ereignis und Dauer vertauscht: `fristende` addiert beide, gleichwertig). Für `berufungZulaessig` (fester Ausgang je Gegenstand, gewollt, Satz `jeder_gegenstand_mit_berufung`) und `z9aStattZ10` hat das Werkzeug keinen gültigen Mutanten; ein gezielter Mutant wurde getötet. Siehe den Bericht zum Paket (`reviews/2026-12-21-stpo-paket-16.md`).
+Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026): 138 Mutanten, 115 gültig, 113 getötet, 2 überlebt, 23 ungültig. Die 2 Überlebenden: `vertreterBefugt` (zwei Bool-Argumente vertauscht, gleichwertig) und `verteidigerHatRechteDesVertreters` (`oder` umgeklammert, gleichwertig). Sätze ohne brechenden Mutanten des Werkzeugs: `prognose_nie_nichtigkeit`, `prognose_nur_mit_berufung` (Allsätze über feste Zweige); für `anfechtungswegZulaessig` hat das Werkzeug keinen gültigen Mutanten. Fünfzehn gezielte Mutanten an den geänderten Definitionen (`anhoerungBeiAenderung`, `ausspruchZulaessig`, `paragraph434eGiltBeiAenderung`, `nichtigkeitWegenFehlens`, `anfechtungswegZulaessig`, `z9aStattZ10`, `fristendeFuerVertreter`) wurden getötet. Siehe den Bericht zum Paket (`reviews/2026-12-21-stpo-paket-16.md`).
 
 ## Nicht modelliert
 
-* @nicht-modelliert p434b/abs3/satz2: Verweis auf § 434e, der in diesem Modul gerechnet ist.
 * @nicht-modelliert p434e/abs1/satz2: Verweis auf § 313 (Fragestellung bei anderen Zusatzfragen) und den Antrag nach § 21 Abs 2 StGB; im Paket nicht berührt.
 * @nicht-modelliert p434f/abs2: Verweis auf das 16. Hauptstück (Wiederaufnahme, Erneuerung, Wiedereinsetzung).
 
@@ -111,7 +115,7 @@ Alle übrigen Stellen sind einer Definition oder einem Satz zugeordnet (`@key`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 434a bis 434f StPO, §§ 21 StGB, § 260 StPO, OGH RS0134600, RS0116498, RS0132762 | `form_beispiele`, `aenderung_beispiele`, `strafurteil_beispiele`, `ausspruch_beispiele`, `ausspruch_nur_bei_durchgehender_besetzung`, `vertreter_beispiele`, `fristende_unabhaengig_vom_betroffenen`, `ruege_beispiele`, `prognose_nie_nichtigkeit`, `jeder_gegenstand_mit_berufung`, `hauptverhandlung_beispiele`, `geschworene_beispiele`
+-- Modultabelle: §§ 434a bis 434f StPO, §§ 21 StGB, § 260 StPO, OGH RS0134600, RS0101664, RS0116498, RS0132762 | `form_beispiele`, `aenderung_beispiele`, `strafurteil_beispiele`, `ausspruch_beispiele`, `ausspruch_nur_bei_durchgehender_besetzung`, `vertreter_beispiele`, `fristende_vertreter_nie_frueher`, `ruege_beispiele`, `prognose_nie_nichtigkeit`, `prognose_nur_mit_berufung`, `paragraph434e_bruecke`, `hauptverhandlung_beispiele`, `geschworene_beispiele`
 
 namespace AustrianLawLean.StPO.EntscheidungDurchUrteil
 
@@ -175,25 +179,35 @@ def unzustaendigkeitUrteil (g : Hauptverfahrensgericht) (ansichtVoraussetzungenV
   else if !beteiligteGehoert then .ausgeschlossen
   else vonWertungHinreichend ansichtVoraussetzungenVorliegen
 
-/-- § 434b Abs 3 Satz 1: Das Gericht hat den Angeklagten oder Betroffenen in den Fällen des Abs 1 über den geänderten rechtlichen Gesichtspunkt zu hören und über einen allfälligen Vertagungsantrag zu entscheiden (Pflichten, `besteht` in den Fällen des Abs 1; sonst nicht geregelt).
+/-- § 434b Abs 3 Satz 1: Das Gericht hat den Angeklagten oder Betroffenen in den Fällen des Abs 1 über den geänderten rechtlichen Gesichtspunkt zu hören und über einen allfälligen Vertagungsantrag zu entscheiden (Pflichten, `besteht` in den Fällen des Abs 1; sonst nicht geregelt). Vor dem Geschworenengericht gilt nach Satz 2 zusätzlich § 434e; ob Satz 2 den Satz 1 dort verdrängt, sagt der Text nicht (Lesart als Eingabe: ja verdrängt, dann nicht geregelt; nein gilt daneben, `besteht`; offen: offen).
     * @key p434b/abs3/satz1 -/
-def anhoerungBeiAenderung (fallDesAbs1 : Bool) : Ausgang := if fallDesAbs1 then .besteht else .nichtGeregelt
+def anhoerungBeiAenderung (g : Hauptverfahrensgericht) (fallDesAbs1 : Bool) (satz2VerdraengtSatz1 : Wertung) : Ausgang :=
+  if !fallDesAbs1 then .nichtGeregelt
+  else if g = .geschworenengericht then
+    (match satz2VerdraengtSatz1 with | .nein => .besteht | .ja => .nichtGeregelt | .offen => .offen)
+  else .besteht
 
-/-- § 434b Abs 4: Eine Unterbringung darf nur dann ausgesprochen werden, wenn während der gesamten Hauptverhandlung die Besetzung nach § 434 Abs 2 zweiter Satz und die Anwesenheit des Verteidigers und des Sachverständigen nach § 434d Abs 1 und 2 erfüllt waren (notwendig: sonst ausgeschlossen; sind alle erfüllt, folgt daraus allein nichts: nicht geregelt). Brücke zu `UnterbringungVerfahren.entscheidungsgericht`: Für den Einzelrichter ist das Schöffengericht mit zwei Richtern verlangt.
+/-- § 434b Abs 4: Eine Unterbringung darf nur dann ausgesprochen werden, wenn während der gesamten Hauptverhandlung die Besetzung nach § 434 Abs 2 zweiter Satz und die Anwesenheit des Verteidigers und des Sachverständigen nach § 434d Abs 1 und 2 erfüllt waren (notwendig: sonst ausgeschlossen; sind alle erfüllt, folgt daraus allein nichts: nicht geregelt). Brücke zu `UnterbringungVerfahren.verlangteBesetzung` über `UnterbringungVerfahren.entscheidungsgericht`: Für den Einzelrichter ist das Schöffengericht mit zwei Richtern verlangt, sonst ist keine Besetzung vorgegeben.
     * @key p434b/abs4 -/
 def ausspruchZulaessig (ausgangsgericht : Hauptverfahrensgericht) (besetzung : Gerichtsbesetzung)
     (verteidigerWaehrendGanzer sachverstaendigerWaehrendGanzer : Bool) : Ausgang :=
   let besetzungErfuellt : Bool :=
-    match AustrianLawLean.StPO.UnterbringungVerfahren.entscheidungsgericht ausgangsgericht with
-    | .schoeffengerichtZweiRichter => decide (besetzung = .schoeffenZweiRichter)
-    | _ => true
+    match AustrianLawLean.StPO.UnterbringungVerfahren.verlangteBesetzung
+        (AustrianLawLean.StPO.UnterbringungVerfahren.entscheidungsgericht ausgangsgericht) with
+    | some b => decide (besetzung = b)
+    | none => true
   vonWertungNotwendig (Wertung.ofBool (besetzungErfuellt && verteidigerWaehrendGanzer && sachverstaendigerWaehrendGanzer))
 
-/-- Brücke (Allsatz): Ist der Ausspruch nicht ausgeschlossen, war der Verteidiger durchgehend anwesend und war der Sachverständige durchgehend beigezogen. -/
+/-- Brücke (Allsatz): Ist der Ausspruch nicht ausgeschlossen, war der Verteidiger durchgehend anwesend, war der Sachverständige durchgehend beigezogen, und die tatsächliche Besetzung ist die, die `UnterbringungVerfahren.verlangteBesetzung` für das Gericht verlangt (Gericht und Besetzung gemeinsam). -/
 theorem ausspruch_nur_bei_durchgehender_besetzung (g : Hauptverfahrensgericht) (b : Gerichtsbesetzung) (v s : Bool)
-    (h : ausspruchZulaessig g b v s ≠ .ausgeschlossen) : v = true ∧ s = true := by
+    (h : ausspruchZulaessig g b v s ≠ .ausgeschlossen) :
+    v = true ∧ s = true ∧
+      ∀ b', AustrianLawLean.StPO.UnterbringungVerfahren.verlangteBesetzung (AustrianLawLean.StPO.UnterbringungVerfahren.entscheidungsgericht g) = some b' → b = b' := by
   unfold ausspruchZulaessig at h
-  cases v <;> cases s <;> simp [vonWertungNotwendig, Wertung.ofBool] at h ⊢
+  cases hv : AustrianLawLean.StPO.UnterbringungVerfahren.verlangteBesetzung (AustrianLawLean.StPO.UnterbringungVerfahren.entscheidungsgericht g) with
+  | none => cases v <;> cases s <;> simp_all [vonWertungNotwendig, Wertung.ofBool]
+  | some val =>
+    by_cases hb : b = val <;> cases v <;> cases s <;> simp_all [vonWertungNotwendig, Wertung.ofBool]
 
 /-- Beispiele zu den Änderungen und zum Ausspruch (beidseitig). -/
 theorem aenderung_beispiele :
@@ -204,7 +218,10 @@ theorem aenderung_beispiele :
     unzustaendigkeitUrteil .landesgerichtEinzelrichter .ja true = .besteht ∧ unzustaendigkeitUrteil .landesgerichtEinzelrichter .ja false = .ausgeschlossen ∧
     unzustaendigkeitUrteil .landesgerichtEinzelrichter .nein true = .nichtGeregelt ∧ unzustaendigkeitUrteil .landesgerichtEinzelrichter .offen true = .offen ∧
     unzustaendigkeitUrteil .schoeffengericht .ja true = .nichtGeregelt ∧
-    anhoerungBeiAenderung true = .besteht ∧ anhoerungBeiAenderung false = .nichtGeregelt := by
+    anhoerungBeiAenderung .landesgerichtEinzelrichter true .nein = .besteht ∧ anhoerungBeiAenderung .landesgerichtEinzelrichter false .nein = .nichtGeregelt ∧
+    anhoerungBeiAenderung .schoeffengericht true .ja = .besteht ∧
+    anhoerungBeiAenderung .geschworenengericht true .nein = .besteht ∧ anhoerungBeiAenderung .geschworenengericht true .ja = .nichtGeregelt ∧
+    anhoerungBeiAenderung .geschworenengericht true .offen = .offen ∧ anhoerungBeiAenderung .geschworenengericht false .offen = .nichtGeregelt := by
   decide
 
 /-- Beispiele zum Strafurteil aufgrund des Antrags. -/
@@ -253,14 +270,14 @@ def rechtsmittelzuruecknahmeDurchVertreter (gegenWillenDesBetroffenen : Bool) (r
     | .nein => .nichtGeregelt
     | .offen => .offen
 
-/-- § 434c Abs 2 Satz 2: Die Frist zur Erhebung von Rechtsmitteln läuft für den gesetzlichen Vertreter ab dem Tag, an dem ihm die Entscheidung bekanntgemacht wird: Das Ende der Frist hängt nur vom Tag der Bekanntmachung an den Vertreter ab (über `Fristberechnung84.fristende`); der Tag der Bekanntmachung an den Betroffenen ist ohne Einfluss (gewollt wirkungsloser Parameter, bewiesen in `fristende_unabhaengig_vom_betroffenen`).
+/-- § 434c Abs 2 Satz 2: Die Frist zur Erhebung von Rechtsmitteln läuft für den gesetzlichen Vertreter ab dem Tag, an dem ihm die Entscheidung bekanntgemacht wird: Das Ende der Frist hängt nur vom Tag der Bekanntmachung an den Vertreter ab (über `Fristberechnung84.fristende`); der Tag der Bekanntmachung an den Betroffenen ist ohne Einfluss und deshalb kein Parameter.
     * @key p434c/abs2/satz2 -/
-def fristendeFuerVertreter (k : Fristkalender) (_bekanntmachungAnBetroffenen bekanntmachungAnVertreter : Tag) (fristTage : Nat) : Tag :=
+def fristendeFuerVertreter (k : Fristkalender) (bekanntmachungAnVertreter : Tag) (fristTage : Nat) : Tag :=
   fristende k bekanntmachungAnVertreter fristTage
 
-/-- Der Tag der Bekanntmachung an den Betroffenen ändert das Ende der Frist für den Vertreter nicht (Allsatz). -/
-theorem fristende_unabhaengig_vom_betroffenen (k : Fristkalender) (b1 b2 v : Tag) (n : Nat) :
-    fristendeFuerVertreter k b1 v n = fristendeFuerVertreter k b2 v n := rfl
+/-- Das Ende der Frist für den Vertreter liegt nie vor dem Ablauf der Frist ab dem Tag der Bekanntmachung an ihn (Allsatz; es wird nur verschoben, nie verkürzt). -/
+theorem fristende_vertreter_nie_frueher (k : Fristkalender) (v : Tag) (n : Nat) : v + n ≤ fristendeFuerVertreter k v n :=
+  AustrianLawLean.StPO.Fristberechnung84.fristende_nie_frueher k v n
 
 /-- Die Gründe, aus denen der Verteidiger die Rechte des gesetzlichen Vertreters hat, mit dem Ausschluss. -/
 inductive Ausschlussgrund where
@@ -320,7 +337,8 @@ theorem vertreter_beispiele :
     ausschlussNurDieseHauptverhandlung .nichtZurHauptverhandlungErschienen .ja = .besteht ∧ ausschlussNurDieseHauptverhandlung .kannNichtBeistehen .ja = .nichtGeregelt ∧
     vertreterVerstaendigen true true = .besteht ∧ vertreterVerstaendigen true false = .nichtGeregelt ∧
     besuchsrechtDesVertreters true true = .besteht ∧ besuchsrechtDesVertreters false true = .nichtGeregelt ∧
-    fristendeFuerVertreter (argKalender .offen) (tagNr 2026 12 1) (tagNr 2026 12 10) 14 = tagNr 2026 12 24 := by
+    fristendeFuerVertreter (argKalender .offen) (tagNr 2026 12 10) 14 = tagNr 2026 12 24 ∧
+    fristendeFuerVertreter (argKalender .offen) (tagNr 2026 12 11) 14 = tagNr 2026 12 28 := by
   decide +kernel
 
 /-! ## § 434d: Hauptverhandlung -/
@@ -339,11 +357,18 @@ def sachverstaendigerBeizuziehen (a : Abschnitt) : Ausgang :=
   | .verhandlungBisSchluss => .besteht
   | .urteilsverkuendung | .rechtsmittelbelehrung => .nichtGeregelt
 
-/-- § 434d Abs 1 und 2: Fehlt der Verteidiger oder der Sachverständige in der Hauptverhandlung, tritt Nichtigkeit ein (`besteht`; je ein Fehlen genügt); fehlt keiner, folgt nichts (`nichtGeregelt`).
+/-- § 434d Abs 1 und 2 und RS0101664: Fehlt der Verteidiger in der Hauptverhandlung, tritt Nichtigkeit ein (`besteht`). War der Sachverständige nicht für die gesamte Dauer beigezogen, tritt sie nach dem Wortlaut ein (‚für die gesamte Dauer bei sonstiger Nichtigkeit‘); nach RS0101664 (zu früherer Fassung, Lesart als Eingabe) begründet es keine Nichtigkeit, wenn der beigezogene Sachverständige nicht während der gesamten Dauer anwesend ist: Gilt die Lesart (ja), ist die Nichtigkeit ausgeschlossen; gilt sie nicht (nein), gilt der Wortlaut (`besteht`); offene Lesart: offen. Fehlt keiner, folgt nichts (nicht geregelt).
     * @key p434d/abs1
     * @key p434d/abs2 -/
-def nichtigkeitWegenFehlens (verteidigerWaehrendGanzer sachverstaendigerWaehrendGanzer : Bool) : Ausgang :=
-  if !verteidigerWaehrendGanzer || !sachverstaendigerWaehrendGanzer then .besteht else .nichtGeregelt
+def nichtigkeitWegenFehlens (verteidigerWaehrendGanzer sachverstaendigerWaehrendGanzer : Bool) (rs0101664Gilt : Wertung) : Ausgang :=
+  if !verteidigerWaehrendGanzer then .besteht
+  else if !sachverstaendigerWaehrendGanzer then
+    (match rs0101664Gilt with | .nein => .besteht | .ja => .ausgeschlossen | .offen => .offen)
+  else .nichtGeregelt
+
+/-- Das Fehlen des Verteidigers begründet die Nichtigkeit, welche Lesart zu RS0101664 auch gilt (Allsatz): die Lesart betrifft nur den Sachverständigen. -/
+theorem nichtigkeit_ohne_verteidiger_unabhaengig_von_lesart (s : Bool) (w : Wertung) : nichtigkeitWegenFehlens false s w = .besteht := by
+  simp [nichtigkeitWegenFehlens]
 
 /-- § 434d Abs 3: Ist in der Hauptverhandlung, in der über die Unterbringung entschieden werden soll, kein Verteidiger anwesend oder kein Sachverständiger beigezogen, ist sie zu vertagen und zu wiederholen (Pflicht, `besteht`, bei Fehlen eines von beiden; sonst nicht geregelt).
     * @key p434d/abs3 -/
@@ -378,7 +403,8 @@ def einweisungsausspruchAufzuheben (teilAufgehoben : Bool) (rs0120576Gilt : Wert
 theorem hauptverhandlung_beispiele :
     sachverstaendigerBeizuziehen .verhandlungBisSchluss = .besteht ∧ sachverstaendigerBeizuziehen .urteilsverkuendung = .nichtGeregelt ∧
     sachverstaendigerBeizuziehen .rechtsmittelbelehrung = .nichtGeregelt ∧
-    nichtigkeitWegenFehlens true true = .nichtGeregelt ∧ nichtigkeitWegenFehlens false true = .besteht ∧ nichtigkeitWegenFehlens true false = .besteht ∧
+    nichtigkeitWegenFehlens true true .ja = .nichtGeregelt ∧ nichtigkeitWegenFehlens false true .ja = .besteht ∧ nichtigkeitWegenFehlens false false .ja = .besteht ∧
+    nichtigkeitWegenFehlens true false .nein = .besteht ∧ nichtigkeitWegenFehlens true false .ja = .ausgeschlossen ∧ nichtigkeitWegenFehlens true false .offen = .offen ∧
     vertagenUndWiederholen true true = .nichtGeregelt ∧ vertagenUndWiederholen false true = .besteht ∧ vertagenUndWiederholen true false = .besteht ∧
     anlasstatImSpruchPflicht true true = .besteht ∧ anlasstatImSpruchPflicht true false = .nichtGeregelt ∧ anlasstatImSpruchPflicht false true = .nichtGeregelt ∧
     anzufuehren true = .besteht ∧ anzufuehren false = .nichtGeregelt ∧
@@ -407,13 +433,26 @@ def fragestellungErforderlich (gemeinsam : Ausgang) (rs0089955Gilt : Wertung) : 
   | .besteht => (match rs0089955Gilt with | .ja => .ausgeschlossen | .nein => .nichtGeregelt | .offen => .offen)
   | _ => .nichtGeregelt
 
+/-- § 434b Abs 3 Satz 2: Für das Verfahren vor dem Landesgericht als Geschworenengericht gilt § 434e: In den Fällen des § 434b Abs 1 vor dem Geschworenengericht gelten die Zusatzfrage nach der Zurechnungsunfähigkeit (§ 434e Abs 1 Satz 1) und die gemeinsame Entscheidung (§ 434e Abs 2) (`besteht`; Annahme: Der Fall des Abs 1 ist ein Verfahren zur Unterbringung nach § 21 Abs 1 StGB im Sinn des § 434e); sonst nicht geregelt.
+    * @key p434b/abs3/satz2 -/
+def paragraph434eGiltBeiAenderung (g : Hauptverfahrensgericht) (fallDesAbs1 : Bool) : Ausgang :=
+  if g = .geschworenengericht && fallDesAbs1 then .besteht else .nichtGeregelt
+
+/-- Brücke zu § 434e (Allsatz): Gilt § 434e nach § 434b Abs 3 Satz 2, besteht die Zusatzfrage nach `zusatzfrageZurechnungsunfaehigkeit` und die gemeinsame Entscheidung nach `entscheidetGemeinsam`, und es liegt der Fall des Abs 1 vor dem Geschworenengericht vor. -/
+theorem paragraph434e_bruecke (g : Hauptverfahrensgericht) (f : Bool) (h : paragraph434eGiltBeiAenderung g f = .besteht) :
+    zusatzfrageZurechnungsunfaehigkeit g true = .besteht ∧ entscheidetGemeinsam g = .besteht ∧ g = .geschworenengericht ∧ f = true := by
+  unfold paragraph434eGiltBeiAenderung at h
+  cases g <;> cases f <;> simp_all [zusatzfrageZurechnungsunfaehigkeit, entscheidetGemeinsam]
+
 /-- Beispiele zum Geschworenengericht (beidseitig). -/
 theorem geschworene_beispiele :
     zusatzfrageZurechnungsunfaehigkeit .geschworenengericht true = .besteht ∧ zusatzfrageZurechnungsunfaehigkeit .geschworenengericht false = .nichtGeregelt ∧
     zusatzfrageZurechnungsunfaehigkeit .schoeffengericht true = .nichtGeregelt ∧
     entscheidetGemeinsam .geschworenengericht = .besteht ∧ entscheidetGemeinsam .schoeffengericht = .nichtGeregelt ∧
     fragestellungErforderlich .besteht .ja = .ausgeschlossen ∧ fragestellungErforderlich .besteht .nein = .nichtGeregelt ∧
-    fragestellungErforderlich .besteht .offen = .offen ∧ fragestellungErforderlich .nichtGeregelt .ja = .nichtGeregelt := by
+    fragestellungErforderlich .besteht .offen = .offen ∧ fragestellungErforderlich .nichtGeregelt .ja = .nichtGeregelt ∧
+    paragraph434eGiltBeiAenderung .geschworenengericht true = .besteht ∧ paragraph434eGiltBeiAenderung .geschworenengericht false = .nichtGeregelt ∧
+    paragraph434eGiltBeiAenderung .schoeffengericht true = .nichtGeregelt := by
   decide
 
 /-! ## § 434f: Anfechtung -/
@@ -456,20 +495,36 @@ def ruegeZulaessig (g : Gegenstand) (r : Ruege) : Ausgang :=
   | .gesetzlicheKriterienVerkannt, _ => .nichtGeregelt
   | .prognoseInhalt, _ => .ausgeschlossen
 
-/-- Die Berufung gegen den Ausspruch über die Unterbringung ist zugunsten und zum Nachteil des Betroffenen zulässig (§ 434f Abs 1 Satz 1): für jeden Gegenstand `besteht` sie.
+/-- Der Weg der Anfechtung des Ausspruchs über die Unterbringung: Nichtigkeitsbeschwerde mit einer bestimmten Rüge oder Berufung. -/
+inductive Anfechtungsweg where
+  | nichtigkeitsbeschwerde (r : Ruege)
+  | berufung
+  deriving DecidableEq, Repr
+
+/-- § 434f Abs 1 Satz 1: Das Urteil kann hinsichtlich des Ausspruchs über die Unterbringung zugunsten und zum Nachteil des Betroffenen mit Nichtigkeitsbeschwerde und Berufung angefochten werden: die Nichtigkeitsbeschwerde nur mit der Rüge, die für den Gegenstand in Betracht kommt (`ruegeZulaessig`); die Berufung steht gegen den Ausspruch ohne Rücksicht auf den Gegenstand offen (`besteht`, der Text nennt keine Einschränkung).
     * @key p434f/abs1/satz1 -/
-def berufungZulaessig (_g : Gegenstand) : Ausgang := .besteht
+def anfechtungswegZulaessig (w : Anfechtungsweg) (g : Gegenstand) : Ausgang :=
+  match w with
+  | .nichtigkeitsbeschwerde r => ruegeZulaessig g r
+  | .berufung => .besteht
 
 /-- Der Inhalt der Gefährlichkeitsprognose ist nie mit Nichtigkeitsbeschwerde angreifbar (Allsatz). -/
 theorem prognose_nie_nichtigkeit (r : Ruege) : ruegeZulaessig .prognoseInhalt r = .ausgeschlossen := by
   cases r <;> rfl
 
-/-- Für jeden Gegenstand steht die Berufung offen (Allsatz): Der Inhalt der Prognose ist damit nur mit Berufung zu bekämpfen. -/
-theorem jeder_gegenstand_mit_berufung (g : Gegenstand) : berufungZulaessig g = .besteht := rfl
+/-- Der Inhalt der Prognose ist nur mit Berufung zu bekämpfen (Allsatz): Ein zulässiger Weg gegen ihn ist stets die Berufung. -/
+theorem prognose_nur_mit_berufung (w : Anfechtungsweg) (h : anfechtungswegZulaessig w .prognoseInhalt = .besteht) : w = .berufung := by
+  cases w with
+  | nichtigkeitsbeschwerde r => cases r <;> simp [anfechtungswegZulaessig, ruegeZulaessig] at h
+  | berufung => rfl
 
-/-- Rechtsprechung (RS0132762) zu § 434f: Der Einwand, die Tat sei nur eine mit Strafe bedrohte Handlung, die als Anlasstat nicht in Betracht kommt, macht den Nichtigkeitsgrund der Z 9 lit a geltend, wenn die Abweisung des Antrags die Konsequenz wäre: hinreichend (ja: `besteht`; nein: nicht geregelt; offen: offen, auch wegen der gegenteiligen früheren Entscheidungen).
+/-- Rechtsprechung (RS0132762) zu § 434f: Der Einwand, die Tat sei nur eine mit Strafe bedrohte Handlung, die als Anlasstat nicht in Betracht kommt, macht den Nichtigkeitsgrund der Z 9 lit a geltend (und nicht den der Z 10), wenn die Abweisung des Antrags die Konsequenz wäre. Lesart als Eingabe, weil der Rechtssatz selbst gegenteilige Entscheidungen nennt, die Z 10 annahmen: gilt der Rechtssatz (ja), folgt Z 9 lit a hinreichend aus der Konsequenz (ja: `besteht`; nein: nicht geregelt; offen: offen); gilt er nicht (nein), trägt die gegenteilige Rechtsprechung die Zuordnung zu Z 9 lit a nicht (nicht geregelt); bei offener Lesart offen, wenn die Zuordnung sonst bestünde. Eine Einzelaussage: `ruegeZulaessig` unterscheidet Z 9 und Z 10 nicht (beide sind die Rechts- oder Subsumtionsrüge), die Zuordnung ändert dort nichts.
     * Rechtsprechung zu § 434f. -/
-def z9aStattZ10 (konsequenzAbweisungDesAntrags : Wertung) : Ausgang := vonWertungHinreichend konsequenzAbweisungDesAntrags
+def z9aStattZ10 (konsequenzAbweisungDesAntrags rs0132762Gilt : Wertung) : Ausgang :=
+  match rs0132762Gilt with
+  | .ja => vonWertungHinreichend konsequenzAbweisungDesAntrags
+  | .nein => .nichtGeregelt
+  | .offen => (match vonWertungHinreichend konsequenzAbweisungDesAntrags with | .nichtGeregelt => .nichtGeregelt | _ => .offen)
 
 /-- § 434f Abs 1 Satz 2: Die Anmeldung der Nichtigkeitsbeschwerde oder der Berufung hat aufschiebende Wirkung (`besteht`, wenn angemeldet; sonst nicht geregelt).
     * @key p434f/abs1/satz2 -/
@@ -482,8 +537,11 @@ theorem ruege_beispiele :
     ruegeZulaessig .zurechnungsunfaehigkeit .mangel = .besteht ∧ ruegeZulaessig .zurechnungsunfaehigkeit .sanktion = .nichtGeregelt ∧
     ruegeZulaessig .tatsaechlicheKriterien .sanktion = .besteht ∧ ruegeZulaessig .tatsaechlicheKriterien .mangel = .nichtGeregelt ∧
     ruegeZulaessig .gesetzlicheKriterienVerkannt .sanktion = .besteht ∧ ruegeZulaessig .gesetzlicheKriterienVerkannt .rechtOderSubsumtion = .nichtGeregelt ∧
-    ruegeZulaessig .prognoseInhalt .sanktion = .ausgeschlossen ∧ berufungZulaessig .prognoseInhalt = .besteht ∧
-    z9aStattZ10 .ja = .besteht ∧ z9aStattZ10 .nein = .nichtGeregelt ∧ z9aStattZ10 .offen = .offen ∧
+    ruegeZulaessig .prognoseInhalt .sanktion = .ausgeschlossen ∧ anfechtungswegZulaessig .berufung .prognoseInhalt = .besteht ∧
+    anfechtungswegZulaessig (.nichtigkeitsbeschwerde .sanktion) .prognoseInhalt = .ausgeschlossen ∧
+    anfechtungswegZulaessig (.nichtigkeitsbeschwerde .sanktion) .tatsaechlicheKriterien = .besteht ∧ anfechtungswegZulaessig .berufung .zurechnungsunfaehigkeit = .besteht ∧
+    z9aStattZ10 .ja .ja = .besteht ∧ z9aStattZ10 .nein .ja = .nichtGeregelt ∧ z9aStattZ10 .offen .ja = .offen ∧
+    z9aStattZ10 .ja .nein = .nichtGeregelt ∧ z9aStattZ10 .ja .offen = .offen ∧ z9aStattZ10 .nein .offen = .nichtGeregelt ∧ z9aStattZ10 .offen .offen = .offen ∧
     aufschiebendeWirkung true = .besteht ∧ aufschiebendeWirkung false = .nichtGeregelt := by
   decide
 

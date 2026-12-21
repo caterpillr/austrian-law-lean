@@ -38,7 +38,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 21. Dezember 2026 (RIS, Justiz, mit Text, erste 10 Treffer je Paragraph). Treffer: § 429: 26 (gelesen: 10); § 430: 19 (gelesen: 10); § 434: 6 (gelesen: 6). **Bei § 429 sind 16, bei § 430 sind 9 weitere Treffer nicht gelesen.** Nicht abgefragt: VwGH und VfGH. Viele Rechtssätze zu §§ 429 und 430 sind zur Fassung vor dem Maßnahmenvollzugsanpassungsgesetz 2022 ergangen; ihre Absatznummern sind nicht die heutigen (siehe unten).
-* § 430, OGH **RS0134359** (`ECLI:AT:OGH0002:2023:RS0134359`, 13Os30/23w; 2023-05-10): »"Bestimmte Anhaltspunkte" iSd § 430 Abs 1 StPO sind (erst) dann gegeben, wenn das Vorliegen der Unterbringungsvoraussetzungen bei einer Gesamtbetrachtung aller relevanten (kriminalistischen und medizinischen) Faktoren fallbezogen als konkret möglich erscheint. Dies abzuklären erfordert in aller Regel die Einholung von Befund und Gutachten eines (allenfalls mehrerer [s EBRV 1789 BlgNR 27. GP 14 f]) medizinischen Sachverständigen zu den iSd § 21 StGB zu klärenden Fragen.« Gerechnet in `besonderheitenGelten` (erst bei konkreter Möglichkeit nach Gesamtbetrachtung; der Rechtssatz ist von 2023 und zur geltenden Fassung des § 430 Abs 1 ergangen).
+* § 430, OGH **RS0134359** (`ECLI:AT:OGH0002:2023:RS0134359`, 13Os30/23w; 2023-05-10): »"Bestimmte Anhaltspunkte" iSd § 430 Abs 1 StPO sind (erst) dann gegeben, wenn das Vorliegen der Unterbringungsvoraussetzungen bei einer Gesamtbetrachtung aller relevanten (kriminalistischen und medizinischen) Faktoren fallbezogen als konkret möglich erscheint. Dies abzuklären erfordert in aller Regel die Einholung von Befund und Gutachten eines (allenfalls mehrerer [s EBRV 1789 BlgNR 27. GP 14 f]) medizinischen Sachverständigen zu den iSd § 21 StGB zu klärenden Fragen.« Gerechnet in `besonderheitenGelten` (bestimmte Anhaltspunkte erst bei konkreter Möglichkeit nach Gesamtbetrachtung: notwendige Bedingung; der Rechtssatz ist von 2023 und zur geltenden Fassung des § 430 Abs 1 ergangen).
 * § 429, OGH **RS0097557** (`ECLI:AT:OGH0002:1985:RS0097557`, 9Os121/85; 11Os172/85; 12Os143/89 (12Os144/89); 14Os45/91; 13Os32/92; 14Os49/93; 14Os111/93; 12Os64/94; 12Os181/94; 12Os69/95; 14Os164/96; 11Os26/16g; 2016-06-14): »Auch wenn das Gesetz in § 439 Abs 2 StPO (ebenso wie in § 429 Abs 2 Z 2 StPO) die Untersuchung durch mindestens einen Sachverständigen vorsieht, so gelten doch die Regeln der §§ 118 Abs 2 und 134 Abs 1 StPO auch im Einweisungsverfahren uneingeschränkt, wonach zwei Sachverständige nur ausnahmsweise zuzuziehen sind.« Gerechnet in `mehrereSachverstaendigeZulaessig` (zwei Sachverständige nur ausnahmsweise; der Rechtssatz ist von 1985 und nennt § 429 Abs 2 Z 2 und § 439 Abs 2 in der früheren Zählung; seit der Neufassung steht in Z 3 ‚ein oder mehrere Sachverständige‘: Lesart als Eingabe, bei verschiedenem Ergebnis offen).
 * § 429, OGH **RS0101647** (`ECLI:AT:OGH0002:1984:RS0101647`, 11Os169/84; 16Os59/91; 12Os127/16t; 13Os19/20y; 12Os124/20g; 2020-12-07): »Ist ein Sachverständiger in die Liste als Sachverständiger auf dem Gebiet der Nervenkrankheiten und Geisteskrankheiten eingetragen, erfüllt er die Voraussetzungen des § 429 Abs 2 Z 2 StPO, ohne daß es darauf ankäme, ob er auch Facharzt für Psychiatrie ist.« Gerechnet in `sachverstaendigerNachZ2` (Eintragung auf dem Gebiet der Nervenkrankheiten und Geisteskrankheiten genügt; zur früheren Zählung § 429 Abs 2 Z 2; der Rechtssatz wird bis 2020 bestätigt, der Wortlaut der früheren Fassung wurde nicht abgerufen: Lesart als Eingabe).
 * § 430, OGH **RS0129383** (`ECLI:AT:OGH0002:2014:RS0129383`, 15Os38/14y; 2014-04-23): »Ein gemäß § 430 Abs 6 StPO unzulässiger Anschluss wegen privatrechtlicher Ansprüche an das Verfahren zur Unterbringung in einer Anstalt für geistig abnorme Rechtsbrecher nach § 21 Abs 1 StGB ist vom Erstgericht gemäß § 67 Abs 4 Z 1 StPO zurückzuweisen.« Gerechnet in `anschlussZurueckzuweisen` (Zurückweisung nach § 67 Abs 4 Z 1; zur früheren Zählung § 430 Abs 6, heute Abs 1 Z 5: Lesart als Eingabe; ob § 67 Abs 4 Z 1 in der heutigen Fassung noch so lautet, wurde nicht geprüft).
@@ -47,7 +47,7 @@ Abgefragt am 21. Dezember 2026 (RIS, Justiz, mit Text, erste 10 Treffer je Parag
 
 Gelesen und nicht übernommen:
 * **§ 429 (alte Fassung):** RS0135212, RS0128660, RS0119508, RS0109715, RS0122213 (alle zur Anhaltung nach der früheren Fassung des § 429 Abs 4, die heute als vorläufige Unterbringung in § 431 geregelt ist: die Zählung und der Gegenstand haben gewechselt; in `VorlaeufigeUnterbringung` mitgelesen, soweit § 431 betroffen), RS0119507 (Haftfristen bei Rückleitung: Untersuchungshaft, siehe `HaftHoechstdauer`), RS0119235 (Vernehmung als Voraussetzung der Untersuchungshaft: Lückenfüllung zu § 180 und § 179a, siehe `Haft`), RFE0100004 (Zuständigkeit nach dem Unterbringungsgesetz: kein Bezug zu einer Rechenregel).
-* **§ 430:** RS0131928, RS0098515, RS0090391 (Spruch des Einweisungserkenntnisses: gerechnet in `EntscheidungDurchUrteil`), RS0101664 (§ 241 gilt auch im Unterbringungsverfahren: Nichtigkeit nach § 281 Abs 1 Z 3, keine Rechenregel zu § 430), RS0117395 und RS0098974 (Beteiligungsunfähigkeit und Verhandlungsfähigkeit nach dem früheren § 430 Abs 5: der Absatz steht in der heutigen Fassung nicht mehr), RS0121149 (frühere Abs 3 und 4), RS0087733 (Entschädigung nach dem Strafrechtlichen Entschädigungsgesetz: außerhalb der StPO).
+* **§ 430:** RS0131928, RS0098515, RS0090391 (Spruch des Einweisungserkenntnisses: gerechnet in `EntscheidungDurchUrteil`), RS0101664 (zu früherer Fassung, Entscheidungen bis 2022: § 241 gilt auch im Verfahren nach den früheren §§ 429 ff und §§ 435 ff; ‚Beiziehung‘ heißt nicht notwendig, dass der Sachverständige in der Hauptverhandlung sein Gutachten erstatten muss, eine Verlesung könnte genügen; keine Nichtigkeit nach § 281 Abs 1 Z 3, wenn der beigezogene Sachverständige nicht während der gesamten Dauer der Hauptverhandlung anwesend ist: keine Rechenregel zu § 430; als Lesart gegen § 434d Abs 2 in `EntscheidungDurchUrteil.nichtigkeitWegenFehlens` gerechnet), RS0117395 und RS0098974 (Beteiligungsunfähigkeit und Verhandlungsfähigkeit nach dem früheren § 430 Abs 5: der Absatz steht in der heutigen Fassung nicht mehr), RS0121149 (frühere Abs 3 und 4), RS0087733 (Entschädigung nach dem Strafrechtlichen Entschädigungsgesetz: außerhalb der StPO).
 * **§ 434:** RS0098515 (siehe oben), RS0101721, RS0101723 (Urteil bei Vorgehen nach § 434 Abs 3 in der früheren Fassung, Abs 3 steht heute nicht mehr; Schuld- und Strafausspruch ohne Austausch des Antrags, kein Freispruch: zur früheren Fassung, nicht übernommen), RS0089979 (Berufungsgericht darf die Unterbringung nach Abs 1 nicht selbst anordnen: Verfahren vor dem Gerichtshof zweiter Instanz, siehe `Rechtsmittelgerichte`).
 
 ## Spannungen
@@ -55,6 +55,7 @@ Gelesen und nicht übernommen:
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **‚soweit im Folgenden nichts anderes bestimmt wird‘ (§ 429):** ‚soweit‘ ist keine harte Grenze; das Modell führt ‚anderes bestimmt‘ als Wertung und rechnet die sinngemäße Geltung als hinreichend (kein Schluss auf den Ausschluss).
+* **‚Sobald aufgrund bestimmter Anhaltspunkte … angenommen werden kann‘ gegen RS0134359 (§ 430 Abs 1 Satz 1):** ‚Bestimmte Anhaltspunkte‘ sind nach dem Rechtssatz erst dann gegeben, wenn das Vorliegen der Voraussetzungen bei einer Gesamtbetrachtung als konkret möglich erscheint (notwendig). Dass die Besonderheiten dann gelten, sagt Satz 1 mit ‚sobald … angenommen werden kann‘ (hinreichend, eigene Wertung ‚Annahme möglich‘): Fehlen die Anhaltspunkte, sagt Satz 1 nichts (nicht geregelt).
 * **‚vorzugsweise‘ (§ 430 Abs 1 Z 2 Satz 1):** Wertung ohne Rechenfolge; das Modell rechnet nur die Pflicht zur Untersuchung durch einen Sachverständigen der Psychiatrie.
 * **‚nicht oder nicht rechtzeitig zur Verfügung‘ (Z 2 Satz 2):** Wertung als Eingabe; ein Sachverständiger der klinischen Psychologie ‚kann‘ dann bestellt werden (Ermächtigung, hinreichend).
 * **‚hinreichende Gründe‘ (§ 434 Abs 1 Satz 1):** Das Modell nimmt sie als Wertung der Aufrufer und die Art der Unterbringung aus `unterbringung21` (Annahme: die Lage nach dem Stand der Ermittlungen).
@@ -62,7 +63,7 @@ Gelesen und nicht übernommen:
 
 ## Befunde
 
-* **Besonderheiten (`besonderheiten_beispiele`):** Nur mit konkreter Möglichkeit nach Gesamtbetrachtung; ohne Gesamtbetrachtung ausgeschlossen, offene Möglichkeit offen.
+* **Besonderheiten (`besonderheiten_beispiele`):** Bestimmte Anhaltspunkte erst bei konkreter Möglichkeit nach Gesamtbetrachtung (notwendig); gelten die Besonderheiten erst, wenn zudem die Annahme möglich ist (hinreichend); sonst nicht geregelt, offene Möglichkeit offen.
 * **Untersuchungshaft (`uhaft_beispiele`, `uhaft_ohne_besonderheiten_wie_173`):** Bei geltenden Besonderheiten nie zulässig; sonst wie § 173 (Brücke zu `Haft.pruefeUhaft`).
 * **Sachverständige (`sachverstaendiger_beispiele`, `mehrere_sachverstaendige_beispiele`):** Psychiatrie Pflicht; klinische Psychologie nur bei Nichtverfügbarkeit hinreichend; mehr als einer nur ausnahmsweise nach Lesart.
 * **Antragsweg (`antragsweg_beispiele`, `antrag_und_anklage_nie_zugleich`):** Unterbringung ohne Strafe: Antrag; mit Strafe: Anklageschrift; nie beides zugleich.
@@ -72,11 +73,11 @@ Gelesen und nicht übernommen:
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026): 53 Mutanten, 27 gültig, 26 getötet, 1 überlebt, 26 ungültig. Der Überlebende vertauscht die Operanden von `Wertung.und` in `besonderheitenGelten` (gleichwertig). Für `sachverstaendigerNachZ2`, `uhaftZulaessigNach430`, `anschlussZurueckzuweisen`, `antragsweg`, `antragInAnklageschrift`, `antragPflichtbestandteil` und `besetzungSatz2` hat das Werkzeug keinen gültigen Mutanten; gezielte Mutanten (Fallwechsel, Hinreichend gegen Auslösend, Besetzung mit einem Richter) wurden von Sätzen dieses Moduls getötet. Siehe den Bericht zum Paket (`reviews/2026-12-21-stpo-paket-16.md`).
+Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026): 61 Mutanten, 30 gültig, 29 getötet, 1 überlebt, 31 ungültig. Der Überlebende vertauscht die Operanden von `Wertung.und` in `besonderheitenGelten` (gleichwertig). Für `sachverstaendigerNachZ2`, `uhaftZulaessigNach430`, `anschlussZurueckzuweisen`, `antragsweg`, `antragInAnklageschrift` und `antragPflichtbestandteil` hat das Werkzeug keinen gültigen Mutanten (das Werkzeug warnt, dass mehr Mutanten ungültig als gültig sind); gezielte Mutanten (Fallwechsel, Hinreichend gegen Auslösend, Besetzung mit einem Richter in `verlangteBesetzung`, drei Mutanten an `besonderheitenGelten`) wurden von Sätzen dieses Moduls getötet. Siehe den Bericht zum Paket (`reviews/2026-12-21-stpo-paket-16.md`).
 
 ## Nicht modelliert
 
-Alle Stellen sind einer Definition oder einem Satz zugeordnet (`@key`). Nicht gerechnet: Sozialnetzkonferenz und Zuständigkeit nach § 109 JN, der Inhalt der Verständigung und der Anregung auf Bestellung eines Erwachsenenvertreters, die Rechtsfolgen im Übrigen.
+Alle Stellen sind einer Definition oder einem Satz zugeordnet (`@key`). Nicht gerechnet: die Zuständigkeit nach § 109 JN, der Inhalt der Verständigung und die Anregung, einen Erwachsenenvertreter zu bestellen (gerechnet ist nur die Verständigung vom Verfahren und von dessen Beendigung), die Rechtsfolgen im Übrigen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -113,10 +114,13 @@ theorem unterbringung_notwendige_verteidigung (l : AustrianLawLean.StPO.Verteidi
 
 /-! ## § 430 Abs 1: Besonderheiten -/
 
-/-- § 430 Abs 1 Satz 1 und RS0134359: Die Besonderheiten gelten, sobald aufgrund bestimmter Anhaltspunkte angenommen werden kann, dass die Voraussetzungen der Unterbringung vorliegen. ‚Bestimmte Anhaltspunkte‘ sind nach dem Rechtssatz erst dann gegeben, wenn das Vorliegen bei einer Gesamtbetrachtung aller relevanten Faktoren konkret möglich erscheint: Ohne Gesamtbetrachtung ausgeschlossen, mit ihr entscheidet die Wertung der konkreten Möglichkeit (ja: `besteht`, nein: `ausgeschlossen`, offen: `offen`).
+/-- § 430 Abs 1 Satz 1 und RS0134359: Die Besonderheiten gelten, sobald aufgrund bestimmter Anhaltspunkte angenommen werden kann, dass die Voraussetzungen der Unterbringung vorliegen (hinreichend: ja `besteht`). ‚Bestimmte Anhaltspunkte‘ sind nach dem Rechtssatz erst dann gegeben, wenn das Vorliegen bei einer Gesamtbetrachtung aller relevanten Faktoren konkret möglich erscheint (notwendig): Fehlt die Gesamtbetrachtung oder die konkrete Möglichkeit, liegen keine bestimmten Anhaltspunkte vor und Satz 1 sagt nichts (nicht geregelt, kein Umkehrschluss); ist die Möglichkeit offen, bleibt das Ergebnis offen, außer die Annahme ist ohnehin verneint.
     * @key p430/abs1/satz1 -/
-def besonderheitenGelten (gesamtbetrachtungAllerFaktoren : Bool) (konkretMoeglich : Wertung) : Ausgang :=
-  vonWertungAusloesend (Wertung.und (Wertung.ofBool gesamtbetrachtungAllerFaktoren) konkretMoeglich)
+def besonderheitenGelten (gesamtbetrachtungAllerFaktoren : Bool) (konkretMoeglich annahmeAufAnhaltspunktenMoeglich : Wertung) : Ausgang :=
+  match vonWertungNotwendig (Wertung.und (Wertung.ofBool gesamtbetrachtungAllerFaktoren) konkretMoeglich) with
+  | .ausgeschlossen => .nichtGeregelt
+  | .offen => if annahmeAufAnhaltspunktenMoeglich = .nein then .nichtGeregelt else .offen
+  | _ => vonWertungHinreichend annahmeAufAnhaltspunktenMoeglich
 
 /-- Wirkt eine Folge nur, wenn die Besonderheiten gelten: Gelten sie, gilt die Folge; gelten sie nicht, sagt der Absatz nichts (`nichtGeregelt`); sind sie offen, ist die Folge offen, soweit sie nicht ohnehin nichts sagt. -/
 def unterBesonderheiten (b folge : Ausgang) : Ausgang :=
@@ -125,10 +129,11 @@ def unterBesonderheiten (b folge : Ausgang) : Ausgang :=
   | .offen => if folge = .nichtGeregelt then .nichtGeregelt else .offen
   | .ausgeschlossen | .nichtGeregelt => .nichtGeregelt
 
-/-- Beispiele (beidseitig): konkrete Möglichkeit, keine Möglichkeit, offen, ohne Gesamtbetrachtung. -/
+/-- Beispiele (beidseitig): konkrete Möglichkeit mit und ohne mögliche Annahme, keine Möglichkeit, offen, ohne Gesamtbetrachtung (dann nicht geregelt). -/
 theorem besonderheiten_beispiele :
-    besonderheitenGelten true .ja = .besteht ∧ besonderheitenGelten true .nein = .ausgeschlossen ∧ besonderheitenGelten true .offen = .offen ∧
-    besonderheitenGelten false .ja = .ausgeschlossen ∧ besonderheitenGelten false .offen = .ausgeschlossen ∧
+    besonderheitenGelten true .ja .ja = .besteht ∧ besonderheitenGelten true .ja .nein = .nichtGeregelt ∧ besonderheitenGelten true .ja .offen = .offen ∧
+    besonderheitenGelten true .nein .ja = .nichtGeregelt ∧ besonderheitenGelten true .offen .ja = .offen ∧ besonderheitenGelten true .offen .nein = .nichtGeregelt ∧
+    besonderheitenGelten false .ja .ja = .nichtGeregelt ∧ besonderheitenGelten false .offen .ja = .nichtGeregelt ∧
     unterBesonderheiten .besteht .besteht = .besteht ∧ unterBesonderheiten .offen .besteht = .offen ∧
     unterBesonderheiten .ausgeschlossen .besteht = .nichtGeregelt ∧ unterBesonderheiten .offen .nichtGeregelt = .nichtGeregelt := by
   decide
@@ -260,7 +265,7 @@ theorem folgen_beispiele :
 
 /-! ## § 430 Abs 2: Verständigungen -/
 
-/-- § 430 Abs 2 Satz 1: Das nach § 109 JN zuständige Gericht ist unverzüglich vom Verfahren und von dessen Beendigung zu verständigen (Pflicht, `besteht`, wenn das Verfahren geführt wird oder beendet wurde).
+/-- § 430 Abs 2 Satz 1: Das nach § 109 JN zuständige Gericht ist unverzüglich vom Verfahren und von dessen Beendigung zu verständigen (Pflicht, `besteht`, wenn das Verfahren geführt wird oder beendet wurde); die Anregung, einen Erwachsenenvertreter zu bestellen, ist nicht gerechnet.
     * @key p430/abs2/satz1 -/
 def pflegschaftsgerichtVerstaendigen (verfahrenGefuehrtOderBeendet : Bool) : Ausgang :=
   if verfahrenGefuehrtOderBeendet then .besteht else .nichtGeregelt
@@ -356,18 +361,26 @@ def entscheidungsgericht (g : Hauptverfahrensgericht) : Entscheidungsgericht :=
   | .schoeffengericht | .geschworenengericht => .wieImStrafverfahren g
   | .bezirksgericht => .nichtGeregelt
 
-/-- Besetzung (Brücke zu `SachlicheZustaendigkeit.Gerichtsbesetzung`): Das Schöffengericht des Satzes 2 hat zwei Richter und zwei Schöffen. -/
-def besetzungSatz2 : Gerichtsbesetzung := .schoeffenZweiRichter
+/-- Die Besetzung, die für die Entscheidung über den Antrag verlangt ist (Brücke zu `SachlicheZustaendigkeit.Gerichtsbesetzung`): An der Stelle des Einzelrichters des Landesgerichts das Schöffengericht mit zwei Berufsrichtern und zwei Schöffen (Satz 2); sonst gibt der Satz keine Besetzung vor (`none`). -/
+def verlangteBesetzung (e : Entscheidungsgericht) : Option Gerichtsbesetzung :=
+  match e with
+  | .schoeffengerichtZweiRichter => some .schoeffenZweiRichter
+  | .wieImStrafverfahren _ | .nichtGeregelt => none
 
-/-- Das Schöffengericht des Satzes 2 hat zwei Richter und zwei Laien (Allsatz über die Besetzung nach § 32 Abs 1a). -/
-theorem satz2_zwei_richter_zwei_schoeffen : besetzungSatz2.richter = 2 ∧ besetzungSatz2.laien = 2 := by decide
+/-- Brücke (Allsatz): Verlangt der Satz 2 für das Ausgangsgericht eine Besetzung, ist es der Einzelrichter des Landesgerichts, und die Besetzung hat zwei Richter und zwei Laien (Gericht und Besetzung gemeinsam). -/
+theorem satz2_zwei_richter_zwei_schoeffen (g : Hauptverfahrensgericht) (b : Gerichtsbesetzung)
+    (h : verlangteBesetzung (entscheidungsgericht g) = some b) :
+    g = .landesgerichtEinzelrichter ∧ b.richter = 2 ∧ b.laien = 2 := by
+  cases g <;> simp [entscheidungsgericht, verlangteBesetzung] at h <;> (subst h; decide)
 
 /-- Beispiele zum Gericht. -/
 theorem gericht_beispiele :
     entscheidungsgericht .landesgerichtEinzelrichter = .schoeffengerichtZweiRichter ∧
     entscheidungsgericht .schoeffengericht = .wieImStrafverfahren .schoeffengericht ∧
     entscheidungsgericht .geschworenengericht = .wieImStrafverfahren .geschworenengericht ∧
-    entscheidungsgericht .bezirksgericht = .nichtGeregelt := by
+    entscheidungsgericht .bezirksgericht = .nichtGeregelt ∧
+    verlangteBesetzung (entscheidungsgericht .landesgerichtEinzelrichter) = some .schoeffenZweiRichter ∧
+    verlangteBesetzung (entscheidungsgericht .schoeffengericht) = none ∧ verlangteBesetzung (entscheidungsgericht .bezirksgericht) = none := by
   decide
 
 end AustrianLawLean.StPO.UnterbringungVerfahren

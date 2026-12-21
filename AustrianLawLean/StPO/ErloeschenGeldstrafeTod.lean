@@ -6,7 +6,7 @@ import AustrianLawLean.StPO.VollstreckungVermoegensanordnung
 
 Fassung: RIS, geltende Fassung vom 21. Dezember 2026, CC BY 4.0, StPO (Gesetzesnummer `10002326`): § 411 (`NOR12039128`).
 
-Das Modul rechnet, **wie viel von einer Geldstrafe mit dem Tod des Verurteilten erlischt** (`erloschenerBetrag`): der noch nicht vollzogene Teil; der vollzogene Teil bleibt. Für den Verfalls- und Wertersatz gilt das nach dem Text ‚dem Sinne nach‘; ob und wie weit, ist Wertung und Eingabe. Die Brücke `aufforderungNachTod` ruft die Zahlungsaufforderung nach § 409 (`VollstreckungVermoegensanordnung.zahlungsaufforderung`) auf und schließt sie aus, wo die Verbindlichkeit erloschen ist (Allsätze `aufforderung_nach_tod_nie_bei_erloschener_verbindlichkeit` und `aufforderung_ohne_tod_wie_409`).
+Das Modul rechnet, **wie viel von einer Geldstrafe mit dem Tod des Verurteilten erlischt** (`erloschenerBetrag`): der noch nicht vollzogene Teil; der vollzogene Teil bleibt. Für den Verfalls- und Wertersatz gilt das nach dem Text ‚dem Sinne nach‘; ob und wie weit, ist Wertung und Eingabe. Die Brücke `aufforderungNachTod` ruft die Zahlungsaufforderung nach § 409 (`VollstreckungVermoegensanordnung.zahlungsaufforderung`) auf und schließt sie aus, wo die Verbindlichkeit erloschen ist (Allsätze `aufforderung_nach_tod_nie_bei_erloschener_verbindlichkeit` und `aufforderung_ohne_tod_wie_409`); ist offen, ob die Verbindlichkeit erlischt (die Wertung ‚dem Sinne nach‘ beim Verfall), bleibt auch die Aufforderung offen (Satz `aufforderung_offen_bei_offener_wertung`), und bei einer unmöglichen Eingabe (mehr vollzogen als verhängt) gibt die Brücke keine Aussage (nicht geregelt).
 
 Zitate:
 * **§ 411 StPO:**
@@ -35,13 +35,13 @@ Gelesen und nicht übernommen: Alle zehn gelesenen Rechtssätze (RS0037316, RS01
 * **Erlöschen (`erloschener_betrag_beispiele`):** Mit dem Tod erlischt der noch nicht vollzogene Teil der Geldstrafe; nie mehr als der Betrag (`erloschenes_nie_mehr_als_betrag`) und zusammen mit dem vollzogenen Teil genau der Betrag (`erloschenes_plus_vollzogenes_ist_betrag`).
 * **Nur mit dem Tod:** Ohne den Tod sagt § 411 nichts (nicht geregelt).
 * **Verfall (`verfallsbetrag_nach_wertung_beispiele`):** Für den Verfallsbetrag hängt das Erlöschen an der Wertung ‚dem Sinne nach‘; offen bleibt offen.
-* **Brücke (`aufforderung_nach_tod_nie_bei_erloschener_verbindlichkeit`):** Wo die Verbindlichkeit erloschen ist, ergeht keine Zahlungsaufforderung nach § 409.
+* **Brücke (`aufforderung_nach_tod_nie_bei_erloschener_verbindlichkeit`, `aufforderung_offen_bei_offener_wertung`):** Wo die Verbindlichkeit erloschen ist, ergeht keine Zahlungsaufforderung nach § 409; wo offen ist, ob sie erloschen ist, bleibt die Aufforderung offen (erloschen: ausgeschlossen, sonst § 409: zwei verschiedene Ausgänge).
 
 **Annahmen:** Beträge sind Cent. Der Tod ist Eingabe. Die Zuordnung des Verfalls- und Wertersatzes zum Zahlungsanspruch ‚Verfall nach § 20 Abs 3 StGB‘ ist Annahme; die Konfiskation ist nicht genannt.
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026): 14 Mutanten, 11 gültig, 11 getötet, 0 überlebt, 3 ungültig. Alle 7 Sätze brechen mindestens einen Mutanten; keine Definition ohne Killer. Siehe den Bericht zum Paket (`reviews/2026-12-21-stpo-paket-16.md`).
+Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026): 16 Mutanten, 12 gültig, 12 getötet, 0 überlebt, 4 ungültig. Alle 8 Sätze brechen mindestens einen Mutanten; keine Definition ohne Killer. Dazu 3 gezielte Mutanten an `aufforderungNachTod` (offen zu nach § 409, Betrag zu nicht geregelt, § 409 ignoriert), alle getötet. Siehe den Bericht zum Paket (`reviews/2026-12-21-stpo-paket-16.md`).
 
 ## Nicht modelliert
 
@@ -117,13 +117,16 @@ theorem erloschenes_plus_vollzogenes_ist_betrag (a : Zahlungsanspruch) (t : Bool
   · omega
   · cases w <;> simp at h <;> omega
 
-/-- Brücke zu § 409: Die Zahlungsaufforderung nach § 409 Abs 1 (`VollstreckungVermoegensanordnung.zahlungsaufforderung`) ergeht nicht, soweit die Verbindlichkeit zur Zahlung mit dem Tod erloschen ist (`ausgeschlossen`, Folgerung aus ‚erlischt die Verbindlichkeit‘, Annahme im Kopf); sonst gilt § 409.
+/-- Brücke zu § 409: Die Zahlungsaufforderung nach § 409 Abs 1 (`VollstreckungVermoegensanordnung.zahlungsaufforderung`) ergeht nicht, soweit die Verbindlichkeit zur Zahlung mit dem Tod erloschen ist (`ausgeschlossen`, Folgerung aus ‚erlischt die Verbindlichkeit‘, Annahme im Kopf); erlischt sie nicht (kein Tod, Konfiskation, Verfall nach der Wertung nicht), gilt § 409. Ist offen, ob sie erlischt (Wertung ‚dem Sinne nach‘ offen), ist die Aufforderung offen (§ 409 kennt keinen Ausschluss: Erlischt die Verbindlichkeit, ist sie ausgeschlossen, sonst gilt § 409, zwei verschiedene Ausgänge). Bei einer unmöglichen Eingabe (mehr vollzogen als verhängt) gibt die Brücke keine Aussage (nicht geregelt).
     * @key p411/t1/satz1 -/
 def aufforderungNachTod (a : Zahlungsanspruch) (rechtskraeftig : Bool) (betragCent : Nat) (n : BedingteNachsicht) (nichtUnverzueglichErlegt : Bool)
     (verurteilterGestorben : Bool) (vollzogenCent : Nat) (demSinneNach : Wertung) : Ausgang :=
+  let nach409 := zahlungsaufforderung a rechtskraeftig betragCent n nichtUnverzueglichErlegt
   match erloschenerBetrag a verurteilterGestorben betragCent vollzogenCent demSinneNach with
   | .betrag _ => .ausgeschlossen
-  | _ => zahlungsaufforderung a rechtskraeftig betragCent n nichtUnverzueglichErlegt
+  | .offen => .offen
+  | .unmoeglicheEingabe => .nichtGeregelt
+  | .nichtGeregelt => nach409
 
 /-- Allsatz: Ist die Verbindlichkeit erloschen, ergeht keine Zahlungsaufforderung, welche Geldstrafe, Rechtskraft, Nachsicht und Erlegung auch vorliegen. -/
 theorem aufforderung_nach_tod_nie_bei_erloschener_verbindlichkeit (a : Zahlungsanspruch) (rk : Bool) (b : Nat) (n : BedingteNachsicht) (e t : Bool) (v : Nat) (w : Wertung) (x : Nat)
@@ -135,12 +138,21 @@ theorem aufforderung_ohne_tod_wie_409 (a : Zahlungsanspruch) (rk : Bool) (b : Na
     aufforderungNachTod a rk b n e false v w = zahlungsaufforderung a rk b n e := by
   simp [aufforderungNachTod, erloschenerBetrag]
 
-/-- Beispiele zur Brücke: Nach dem Tod keine Aufforderung für die Geldstrafe; ohne Tod besteht sie; bei offener Wertung beim Verfall gilt § 409. -/
+/-- Ist offen, ob die Verbindlichkeit erlischt, bleibt die Aufforderung offen (Allsatz über Anspruch, Betrag, Nachsicht, Erlegung und Vollzug): § 409 allein (besteht oder nicht geregelt) und das Erlöschen (ausgeschlossen) sind zwei verschiedene Ausgänge. -/
+theorem aufforderung_offen_bei_offener_wertung (a : Zahlungsanspruch) (rk : Bool) (b : Nat) (n : BedingteNachsicht) (e : Bool) (v : Nat)
+    (h : erloschenerBetrag a true b v .offen = .offen) :
+    aufforderungNachTod a rk b n e true v .offen = .offen := by
+  simp [aufforderungNachTod, h]
+
+/-- Beispiele zur Brücke: Nach dem Tod keine Aufforderung für die Geldstrafe; ohne Tod besteht sie; beim Verfall mit offener Wertung bleibt die Aufforderung offen; eine unmögliche Eingabe gibt keine Aussage. -/
 theorem aufforderung_nach_tod_beispiele :
     aufforderungNachTod .geldstrafe true 1000 .keine true true 0 .nein = .ausgeschlossen ∧
     aufforderungNachTod .geldstrafe true 1000 .keine true false 0 .nein = .besteht ∧
     aufforderungNachTod .verfallNach20Abs3 true 1000 .keine true true 0 .ja = .ausgeschlossen ∧
-    aufforderungNachTod .verfallNach20Abs3 true 1000 .keine true true 0 .offen = .besteht := by
+    aufforderungNachTod .verfallNach20Abs3 true 1000 .keine true true 0 .offen = .offen ∧
+    aufforderungNachTod .verfallNach20Abs3 false 1000 .keine true true 0 .offen = .offen ∧
+    aufforderungNachTod .verfallNach20Abs3 true 1000 .keine true true 0 .nein = .besteht ∧
+    aufforderungNachTod .geldstrafe true 1000 .keine true true 1001 .nein = .nichtGeregelt := by
   decide
 
 end AustrianLawLean.StPO.ErloeschenGeldstrafeTod

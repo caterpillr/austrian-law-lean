@@ -1,17 +1,18 @@
 import AustrianLawLean.StPO.Verfahrensstellen
 import AustrianLawLean.StPO.Fristberechnung84
 import AustrianLawLean.StPO.Haft
+import AustrianLawLean.StPO.HaftHoechstdauer
 
 /-!
 # Vorläufige Unterbringung (§§ 431, 432, 433 StPO)
 
 Fassung: RIS, geltende Fassung vom 21. Dezember 2026, CC BY 4.0, StPO (Gesetzesnummer `10002326`): § 431 (`NOR40250168`), § 432 (`NOR40250169`), § 433 (`NOR40250170`).
 
-Das Modul rechnet, **wann die vorläufige Unterbringung anzuordnen ist** (§ 431 Abs 1 und 2: dringender Verdacht, hinreichende Gründe für § 21 Abs 1 oder 2 StGB und ein Haftgrund; die Zulässigkeit nach § 173 über die Brücke zu `Haft.pruefeUhaft`; die Sperre, wenn der Zweck anders erreichbar ist, auch durch den gleichzeitigen Vollzug einer Strafhaft nach Abs 3 Satz 1), **die Folgen der Strafhaft** (Abs 3: Abweichungen, Unterbrechung), **den Ort** (§ 432: forensisch-therapeutisches Zentrum, Krankenanstalt, Änderung durch die Bundesministerin für Justiz mit der Entscheidungsfrist von vier Wochen, Überstellung aus der Untersuchungshaft, Anhörungen und Verständigungen) und **den Vollzug** (§ 433: Behandlungsplan, Pflichten der Leiter, vorläufige Bewährungshilfe, Anrechnung auf Freiheits- und Geldstrafen).
+Das Modul rechnet, **wann die vorläufige Unterbringung anzuordnen ist** (§ 431 Abs 1 und 2: dringender Verdacht, hinreichende Gründe für § 21 Abs 1 oder 2 StGB und ein Haftgrund; die Zulässigkeit nach § 173 Abs 1, 3 und 5 über die Brücke zu `Haft.pruefeUhaft` und die Höchstdauer nach § 178 Abs 1 über die Brücke zu `HaftHoechstdauer.hoechstdauerMonate`; die Sperre, wenn der Zweck anders erreichbar ist, auch durch den gleichzeitigen Vollzug einer Strafhaft nach Abs 3 Satz 1), **die Folgen der Strafhaft** (Abs 3: Abweichungen, Unterbrechung), **den Ort** (§ 432: forensisch-therapeutisches Zentrum, Krankenanstalt, Änderung durch die Bundesministerin für Justiz mit der Entscheidungsfrist von vier Wochen, Überstellung aus der Untersuchungshaft, Anhörungen und Verständigungen) und **den Vollzug** (§ 433: Behandlungsplan, Pflichten der Leiter, vorläufige Bewährungshilfe, Anrechnung auf Freiheits- und Geldstrafen).
 
 Zitate:
 * **§ 431 StPO:**
-  * § 431 Abs 1 Satz 1: „Ist der Betroffene einer strafbaren Handlung dringend verdächtig und liegen hinreichende Gründe für die Annahme, dass die Voraussetzungen des § 21 Abs. 1 oder 2 StGB gegeben seien, sowie einer der in § 173 Abs. 2 und 6 angeführten Haftgründe vor, so ist der Betroffene vorläufig in einem forensisch-therapeutischen Zentrum unterzubringen.“
+  * § 431 Abs 1 Satz 1: „Ist der Betroffene einer strafbaren Handlung dringend verdächtig und liegen hinreichende Gründe für die Annahme, dass die Voraussetzungen des § 21 Abs. 1 oder 2 StGB gegeben seien, sowie einer der in § 173 Abs. 2 und 6 angeführten Haftgründe vor, so ist der Betroffene vorläufig in einem forensisch-therapeutischen Zentrum unterzubringen.“ (Der Verweis auf § 173 Abs 6 geht ins Leere: Abs 6 ist laut RIS durch den VfGH aufgehoben, BGBl. I Nr. 1/2023; es bleiben die Haftgründe des Abs 2.)
   * § 431 Abs 1 Satz 2: „Über die Zulässigkeit der vorläufigen Unterbringung ist in sinngemäßer Anwendung des § 173 Abs. 1, 3 und 5 sowie der §§ 174 bis 178 zu entscheiden.“
   * § 431 Abs 2 Satz 1: „Die vorläufige Unterbringung darf nicht angeordnet, aufrechterhalten oder fortgesetzt werden, wenn ihr Zweck durch den gleichzeitigen Vollzug einer Unterbringung in einem forensisch-therapeutischen Zentrum oder auch dadurch erreicht werden kann, dass der Betroffene ohne eine solche behandelt und betreut wird.“
   * § 431 Abs 2 Satz 2: „Das Gericht kann den Leiter einer Geschäftsstelle der Bewährungshilfe vor der Entscheidung über das Absehen von der vorläufigen Unterbringung mit der Durchführung einer Sozialnetzkonferenz (§ 29e BewHG) und der Vorlage eines Plans für die Anwendung alternativer Maßnahmen und nach Entscheidung über das Absehen von der vorläufigen Unterbringung mit der Überwachung der festgelegten Bedingungen sowie der Berichterstattung an das Gericht beauftragen.“
@@ -59,12 +60,15 @@ Gelesen und nicht übernommen:
 * **‚so ist der Betroffene vorläufig … unterzubringen‘ (§ 431 Abs 1 Satz 1):** Die Voraussetzungen sind hinreichend (keine Einschränkung durch ‚nur‘); Abs 2 Satz 1 sperrt. Das Modell rechnet die Sperre als Wertung ‚Zweck anderweitig erreichbar‘ und lässt sie vorgehen.
 * **‚soll‘ (§ 432 Abs 1 Satz 1):** Die Trennung von rechtskräftig Untergebrachten ist eine Sollvorschrift (Wertung ohne Rechenfolge): nicht gerechnet.
 * **‚nach Einbringung des Antrags … dem Gericht‘ (§ 433 Abs 3 Satz 2):** Ob die Staatsanwaltschaft den Plan weiter erhält, sagt der Text nicht; das Modell lässt es offen (nicht geregelt).
-* **‚binnen vier Wochen‘ (§ 432 Abs 2 Satz 5):** Das Modell rechnet vier Wochen als 28 Tage über `Fristberechnung84.fristende` (Annahme: die Fristregeln des § 84 gelten auch für die Bundesministerin).
+* **‚binnen vier Wochen‘ (§ 432 Abs 2 Satz 5):** Das Modell rechnet vier Wochen über `Fristberechnung84.wochenfristEnde` (vier mal sieben Tage; Annahme: die Fristregeln des § 84 gelten auch für die Bundesministerin).
+* **‚in sinngemäßer Anwendung des § 173 Abs. 1, 3 und 5 sowie der §§ 174 bis 178‘ (§ 431 Abs 1 Satz 2):** Gerechnet sind die Zulässigkeit nach § 173 Abs 1, 3 und 5 (Brücke zu `Haft.pruefeUhaft`) und die Höchstdauer nach § 178 Abs 1 (Brücke zu `HaftHoechstdauer.hoechstdauerMonate`, gerechnet ab dem Beginn der vorläufigen Unterbringung: Annahme). Nicht gerechnet sind die Haftverhandlung (§ 174), die Haftfristen (§ 175), die Haftprüfung (§§ 176, 177) und § 178 Abs 2 und 3: Ob und wie sie bei der vorläufigen Unterbringung ‚sinngemäß‘ gelten, sagt der Text nicht; der Schlüssel des Satzes steht an den beiden gerechneten Teilen. § 173 Abs 4 (Haft anderer Art) nennt Satz 2 nicht; die Sperre durch den gleichzeitigen Vollzug regelt Abs 2 Satz 1 eigens, daher ist dieses Feld der Haftlage in der Brücke neutralisiert (`ohneAndereHaft`).
+* **‚§ 173 Abs. 2 und 6‘ (§ 431 Abs 1 Satz 1):** § 173 Abs 6 ist laut RIS durch den VfGH aufgehoben (BGBl. I Nr. 1/2023); das Modell rechnet die Haftgründe über die Haftlage nach § 173 Abs 2.
+* **‚wird angeordnet‘ (§ 431 Abs 3 Satz 3, § 432 Abs 3):** Die Unterbrechung des Vollzugs und die Überstellung knüpfen an die tatsächliche Anordnung der vorläufigen Unterbringung (ein Ereignis), nicht an die Pflicht ‚ist anzuordnen‘ des Abs 1; das Modell führt sie daher als Tatsache (wahr oder falsch).
 
 ## Befunde
 
-* **Anordnung (`anordnung_beispiele`, `anordnung_nie_bei_sperre`, `anordnung_nur_bei_zulaessiger_haft`):** Eine feststehende Sperre schlägt jedes offene Merkmal; die Anordnung folgt nur, wenn § 173 sie zulässt.
-* **Strafhaft (`vollzug_beispiele`):** Die Strafhaft gilt nur im Verfahren nach § 21 Abs 2 als gleichzeitiger Vollzug.
+* **Anordnung (`anordnung_beispiele`, `anordnung_nie_bei_sperre`, `anordnung_nur_bei_zulaessiger_haft`, `hoechstdauer_beispiele`, `ueberschreitung_nur_vor_hauptverhandlung_mit_haftgrund`):** Eine feststehende Sperre schlägt jedes offene Merkmal; die Anordnung folgt nur, wenn § 173 Abs 1, 3 und 5 sie zulässt (ohne Abs 4); die Höchstdauer nach § 178 Abs 1 schließt eine längere Unterbringung bis zum Beginn der Hauptverhandlung aus.
+* **Strafhaft (`vollzug_beispiele`, `unterbrechung_beispiele`):** Die Strafhaft gilt nur im Verfahren nach § 21 Abs 2 als gleichzeitiger Vollzug; die Abweichungen sind nur für die unentbehrlichen angeordnet (die übrigen sind nicht geregelt).
 * **Änderung des Orts (`aenderung_beispiele`, `entscheidungsfrist_beispiele`):** Interesse des Betroffenen oder Unterbringungszweck; Frist von vier Wochen.
 * **Anhörungen (`anhoerung_beispiele`):** Je Person getrennt, der gesetzliche Vertreter nur, wenn es einen gibt.
 
@@ -72,7 +76,7 @@ Gelesen und nicht übernommen:
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026): 43 Mutanten, 38 gültig, 36 getötet, 2 überlebt, 5 ungültig. Die 2 Überlebenden vertauschen Operanden von `Wertung.und` beziehungsweise ordnen `Wertung.oder` um (gleichwertig). Für `vorlaeufigeUnterbringungAnzuordnen` und `vorlaeufigeBewaehrungshilfe` hat das Werkzeug keinen gültigen Mutanten; gezielte Mutanten (Sperre ja zu offen, Hinreichend gegen Auslösend) wurden getötet. Siehe den Bericht zum Paket (`reviews/2026-12-21-stpo-paket-16.md`).
+Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026): 53 Mutanten, 48 gültig, 46 getötet, 2 überlebt, 5 ungültig. Die 2 Überlebenden vertauschen Operanden von `Wertung.und` in `ortZulaessig` beziehungsweise ordnen `Wertung.oder` in `aenderungDesOrtsMoeglich` um (gleichwertig). Sätze ohne brechenden Mutanten des Werkzeugs: `anordnung_nie_bei_sperre`, `anordnung_nur_bei_zulaessiger_haft`; für `vorlaeufigeUnterbringungAnzuordnen` und `vorlaeufigeBewaehrungshilfe` hat das Werkzeug keinen gültigen Mutanten. Sieben gezielte Mutanten (Sperre ja zu nicht geregelt, andere Haft nicht abgezogen, Höchstdauer nein zu nicht geregelt, Fristen gelten, Hinreichend gegen Auslösend bei `abweichungenAnordnen`, `&&` zu `||` bei `unterbrechungDesVollzugs` und `ueberstellung`) wurden getötet. Siehe den Bericht zum Paket (`reviews/2026-12-21-stpo-paket-16.md`).
 
 ## Nicht modelliert
 
@@ -91,17 +95,19 @@ Alle übrigen Stellen sind einer Definition oder einem Satz zugeordnet (`@key`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 431, 432, 433 StPO, § 173 StPO | `anordnung_beispiele`, `anordnung_nie_bei_sperre`, `anordnung_nur_bei_zulaessiger_haft`, `vollzug_beispiele`, `aenderung_beispiele`, `entscheidungsfrist_beispiele`, `anhoerung_beispiele`
+-- Modultabelle: §§ 431, 432, 433 StPO, §§ 173, 178 StPO | `anordnung_beispiele`, `anordnung_nie_bei_sperre`, `anordnung_nur_bei_zulaessiger_haft`, `hoechstdauer_beispiele`, `ueberschreitung_nur_vor_hauptverhandlung_mit_haftgrund`, `vollzug_beispiele`, `unterbrechung_beispiele`, `aenderung_beispiele`, `entscheidungsfrist_beispiele`, `anhoerung_beispiele`
 
 namespace AustrianLawLean.StPO.VorlaeufigeUnterbringung
 
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
+open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Fristende (argKalender Fristkalender)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.StPO.Verfahrensstellen
-open AustrianLawLean.StPO.Fristberechnung84 (fristende)
+open AustrianLawLean.StPO.Fristberechnung84 (wochenfristEnde)
+open AustrianLawLean.StPO.HaftHoechstdauer (hoechstdauerMonate hoechstdauerEingehalten fristenGelten hoechstdauer_setzt_haftgrund_voraus)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
-open AustrianLawLean.StPO.Haft (Haftlage pruefeUhaft)
+open AustrianLawLean.StPO.Haft (Haftlage pruefeUhaft haftgrund)
 
 /-! ## § 431 Abs 3 Satz 1: Strafhaft als gleichzeitiger Vollzug -/
 
@@ -114,7 +120,7 @@ inductive Vollzug where
 
 /-- § 431 Abs 3 Satz 1: Dem Vollzug einer Unterbringung im forensisch-therapeutischen Zentrum ist in Verfahren zur Unterbringung nach § 21 Abs 2 StGB der Vollzug einer Strafhaft gleichzusetzen: Die Unterbringung gilt immer, die Strafhaft nur im Verfahren nach § 21 Abs 2, kein Vollzug nie.
     * @key p431/abs3/satz1 -/
-def gilltAlsGleichzeitigerVollzug (v : Vollzug) (verfahrenNach21Abs2 : Bool) : Bool :=
+def giltAlsGleichzeitigerVollzug (v : Vollzug) (verfahrenNach21Abs2 : Bool) : Bool :=
   match v with
   | .unterbringung => true
   | .strafhaft => verfahrenNach21Abs2
@@ -122,8 +128,8 @@ def gilltAlsGleichzeitigerVollzug (v : Vollzug) (verfahrenNach21Abs2 : Bool) : B
 
 /-- Beispiele zur Gleichsetzung (beidseitig). -/
 theorem vollzug_beispiele :
-    gilltAlsGleichzeitigerVollzug .unterbringung false = true ∧ gilltAlsGleichzeitigerVollzug .strafhaft true = true ∧
-    gilltAlsGleichzeitigerVollzug .strafhaft false = false ∧ gilltAlsGleichzeitigerVollzug .keiner true = false := by
+    giltAlsGleichzeitigerVollzug .unterbringung false = true ∧ giltAlsGleichzeitigerVollzug .strafhaft true = true ∧
+    giltAlsGleichzeitigerVollzug .strafhaft false = false ∧ giltAlsGleichzeitigerVollzug .keiner true = false := by
   decide
 
 /-! ## § 431 Abs 1 und 2: Anordnung -/
@@ -131,18 +137,21 @@ theorem vollzug_beispiele :
 /-- § 431 Abs 2 Satz 1: Die vorläufige Unterbringung darf nicht angeordnet, aufrechterhalten oder fortgesetzt werden, wenn ihr Zweck durch den gleichzeitigen Vollzug einer Unterbringung (oder nach Abs 3 Satz 1 einer Strafhaft) oder dadurch erreicht werden kann, dass der Betroffene ohne eine solche behandelt und betreut wird: Die Sperre ist die Wertung, dass einer der beiden Wege den Zweck erreicht.
     * @key p431/abs2/satz1 -/
 def zweckAnderweitigErreichbar (v : Vollzug) (verfahrenNach21Abs2 : Bool) (zweckDurchVollzug zweckDurchBehandlungOhneUnterbringung : Wertung) : Wertung :=
-  Wertung.oder (Wertung.und (Wertung.ofBool (gilltAlsGleichzeitigerVollzug v verfahrenNach21Abs2)) zweckDurchVollzug) zweckDurchBehandlungOhneUnterbringung
+  Wertung.oder (Wertung.und (Wertung.ofBool (giltAlsGleichzeitigerVollzug v verfahrenNach21Abs2)) zweckDurchVollzug) zweckDurchBehandlungOhneUnterbringung
 
-/-- § 431 Abs 1 Satz 1 und 2, Abs 2 Satz 1: Der Betroffene ist vorläufig unterzubringen, wenn er dringend verdächtig ist, hinreichende Gründe für § 21 Abs 1 oder 2 StGB vorliegen und ein Haftgrund besteht, und die Zulässigkeit nach § 173 gegeben ist (Brücke zu `Haft.pruefeUhaft`: Hindernisse des § 173 schließen aus; die Merkmale Tatverdacht und Haftgrund stecken in der Haftlage). Hinreichend, aber gesperrt, wenn der Zweck anderweitig erreichbar ist: Eine feststehende Sperre schlägt offene Merkmale; eine offene Sperre macht das Ergebnis offen.
+/-- Die Haftlage für die Brücke zu § 173: Satz 2 nennt § 173 Abs 1, 3 und 5, nicht Abs 4 (Haft anderer Art genügt); den gleichzeitigen Vollzug regelt Abs 2 Satz 1 eigens (Sperre `zweckAnderweitigErreichbar`). Das Feld der Haftlage zu Abs 4 ist daher neutralisiert. -/
+def ohneAndereHaft (l : Haftlage) : Haftlage := { l with andereHaftGenuegt := false }
+
+/-- § 431 Abs 1 Satz 1 und Satz 2 (erster Teil), Abs 2 Satz 1: Der Betroffene ist vorläufig unterzubringen, wenn er dringend verdächtig ist, hinreichende Gründe für § 21 Abs 1 oder 2 StGB vorliegen und ein Haftgrund besteht, und die Zulässigkeit nach § 173 Abs 1, 3 und 5 gegeben ist (Brücke zu `Haft.pruefeUhaft` ohne Abs 4, siehe `ohneAndereHaft`: Hindernisse des § 173 schließen aus; die Merkmale Tatverdacht und Haftgrund stecken in der Haftlage). Hinreichend, aber gesperrt, wenn der Zweck anderweitig erreichbar ist: Eine feststehende Sperre schlägt offene Merkmale; eine offene Sperre macht das Ergebnis offen. Die Höchstdauer nach § 178 (Satz 2, zweiter Teil) rechnet `hoechstdauerNichtUeberschritten`; die übrigen sinngemäß geltenden Bestimmungen (§§ 174 bis 177, § 178 Abs 2 und 3) sind nicht gerechnet.
     * @key p431/abs1/satz1
     * @key p431/abs1/satz2
     * @key p431/abs2/satz1 -/
 def vorlaeufigeUnterbringungAnzuordnen (l : Haftlage) (hinreichendeGruendeNach21 sperre : Wertung) : Ausgang :=
   match sperre with
   | .ja => .ausgeschlossen
-  | .offen => (match pruefeUhaft l with | .unzulaessig _ => .ausgeschlossen | _ => .offen)
+  | .offen => (match pruefeUhaft (ohneAndereHaft l) with | .unzulaessig _ => .ausgeschlossen | _ => .offen)
   | .nein =>
-    (match pruefeUhaft l with
+    (match pruefeUhaft (ohneAndereHaft l) with
       | .unzulaessig _ => .ausgeschlossen
       | .zulaessig => vonWertungHinreichend hinreichendeGruendeNach21
       | _ => .offen)
@@ -151,13 +160,13 @@ def vorlaeufigeUnterbringungAnzuordnen (l : Haftlage) (hinreichendeGruendeNach21
 theorem anordnung_nie_bei_sperre (l : Haftlage) (g : Wertung) :
     vorlaeufigeUnterbringungAnzuordnen l g .ja = .ausgeschlossen := rfl
 
-/-- Brücke zu § 173 (Allsatz): Angeordnet wird nur bei zulässiger Untersuchungshaft nach `Haft.pruefeUhaft`, ohne Sperre und mit hinreichenden Gründen. -/
+/-- Brücke zu § 173 (Allsatz): Angeordnet wird nur bei zulässiger Untersuchungshaft nach `Haft.pruefeUhaft` (ohne Abs 4), ohne Sperre und mit hinreichenden Gründen. -/
 theorem anordnung_nur_bei_zulaessiger_haft (l : Haftlage) (g s : Wertung) (h : vorlaeufigeUnterbringungAnzuordnen l g s = .besteht) :
-    pruefeUhaft l = .zulaessig ∧ s = .nein ∧ g = .ja := by
+    pruefeUhaft (ohneAndereHaft l) = .zulaessig ∧ s = .nein ∧ g = .ja := by
   unfold vorlaeufigeUnterbringungAnzuordnen at h
-  cases s <;> cases g <;> cases hu : pruefeUhaft l <;> simp [hu, vonWertungHinreichend] at h ⊢
+  cases s <;> cases g <;> cases hu : pruefeUhaft (ohneAndereHaft l) <;> simp [hu, vonWertungHinreichend] at h ⊢
 
-/-- Beispiele (beidseitig): zulässige Haft, hinreichende Gründe, keine Sperre: Anordnung; Sperre; ohne Gründe; offene Sperre; unzulässige Haft. -/
+/-- Beispiele (beidseitig): zulässige Haft, hinreichende Gründe, keine Sperre: Anordnung; Sperre; ohne Gründe; offene Sperre; unzulässige Haft; ‚Haft anderer Art genügt‘ (§ 173 Abs 4) ändert nichts, weil Satz 2 Abs 4 nicht nennt. -/
 theorem anordnung_beispiele :
     let basis : Haftlage :=
       { drohung := .freiheitsstrafeMonate 12 120, antrag := .ja, dringenderTatverdacht := .ja,
@@ -169,30 +178,61 @@ theorem anordnung_beispiele :
     vorlaeufigeUnterbringungAnzuordnen { basis with dringenderTatverdacht := .nein } .ja .nein = .ausgeschlossen ∧
     vorlaeufigeUnterbringungAnzuordnen { basis with dringenderTatverdacht := .nein } .ja .offen = .ausgeschlossen ∧
     vorlaeufigeUnterbringungAnzuordnen { basis with dringenderTatverdacht := .offen } .ja .nein = .offen ∧
+    vorlaeufigeUnterbringungAnzuordnen { basis with andereHaftGenuegt := true } .ja .nein = .besteht ∧
+    vorlaeufigeUnterbringungAnzuordnen { basis with gelindereMittelGenuegen := true } .ja .nein = .ausgeschlossen ∧
     zweckAnderweitigErreichbar .strafhaft true .ja .nein = .ja ∧ zweckAnderweitigErreichbar .strafhaft false .ja .nein = .nein ∧
     zweckAnderweitigErreichbar .keiner true .ja .ja = .ja ∧ zweckAnderweitigErreichbar .unterbringung false .offen .nein = .offen := by
   decide
 
-/-- § 431 Abs 3 Satz 2: Die Staatsanwaltschaft hat in diesem Fall die Abweichungen vom Vollzug anzuordnen, die für die Zwecke der vorläufigen Unterbringung unentbehrlich sind: Pflicht für die unentbehrlichen (`besteht`), die übrigen sind nicht anzuordnen (`ausgeschlossen`); ohne Strafhaft nicht geregelt.
+/-- § 431 Abs 1 Satz 2 (§ 178 Abs 1 sinngemäß): Bis zum Beginn der Hauptverhandlung darf die vorläufige Unterbringung die Höchstdauer der Untersuchungshaft nicht übersteigen (Brücke zu `HaftHoechstdauer.hoechstdauerMonate` und `HaftHoechstdauer.hoechstdauerEingehalten`, gerechnet ab dem Beginn der vorläufigen Unterbringung: Annahme): Nach dem Ende der Höchstdauer `ausgeschlossen`; zwischen dem rechnerischen und dem nach § 84 Abs 1 Z 5 verschobenen Ende offen; bis dahin folgt daraus allein nichts (nicht geregelt). Nach Beginn der Hauptverhandlung gelten die Fristen nicht (`HaftHoechstdauer.fristenGelten`: nicht geregelt), ohne Haftgrund gibt es keine Höchstdauer (nicht geregelt). Nicht gerechnet sind die übrigen sinngemäß geltenden Bestimmungen (§§ 174 bis 177, § 178 Abs 2 und 3).
+    * @key p431/abs1/satz2 -/
+def hoechstdauerNichtUeberschritten (l : Haftlage) (vorsaetzlich hauptverhandlungBegonnen : Bool) (k : Fristkalender)
+    (beginn : { d : Datum // d.gueltig = true }) (heute : Tag) : Ausgang :=
+  if fristenGelten hauptverhandlungBegonnen = .ausgeschlossen then .nichtGeregelt
+  else match hoechstdauerMonate l vorsaetzlich with
+    | none => .nichtGeregelt
+    | some m =>
+      (match hoechstdauerEingehalten k beginn m heute with
+        | .ja => .nichtGeregelt
+        | .nein => .ausgeschlossen
+        | .offen => .offen)
+
+/-- Brücke zu § 178 (Allsatz): Ausgeschlossen wegen der Höchstdauer ist die Unterbringung nur vor Beginn der Hauptverhandlung und bei einem Haftgrund nach `Haft.haftgrund`. -/
+theorem ueberschreitung_nur_vor_hauptverhandlung_mit_haftgrund (l : Haftlage) (v h : Bool) (k : Fristkalender)
+    (b : { d : Datum // d.gueltig = true }) (t : Tag)
+    (hh : hoechstdauerNichtUeberschritten l v h k b t = .ausgeschlossen) : h = false ∧ haftgrund l = true := by
+  unfold hoechstdauerNichtUeberschritten at hh
+  cases h <;> simp [fristenGelten] at hh ⊢
+  cases hm : hoechstdauerMonate l v with
+  | none => simp [hm] at hh
+  | some m => exact hoechstdauer_setzt_haftgrund_voraus l v m hm
+
+/-- Beispiele zur Höchstdauer (Vergehen mit Fluchtgefahr: sechs Monate; Beginn am 10. Dezember 2026, Ende am 10. Juni 2027): am Ende nichts, einen Tag später ausgeschlossen; nach Beginn der Hauptverhandlung und ohne Haftgrund keine Aussage. -/
+theorem hoechstdauer_beispiele :
+    let vergehen : Haftlage := { drohung := .freiheitsstrafeMonate 0 36, fluchtgefahr := true }
+    hoechstdauerNichtUeberschritten vergehen true false (argKalender .offen) ⟨⟨2026, 12, 10⟩, by decide⟩ (tagNr 2027 6 10) = .nichtGeregelt ∧
+    hoechstdauerNichtUeberschritten vergehen true false (argKalender .offen) ⟨⟨2026, 12, 10⟩, by decide⟩ (tagNr 2027 6 11) = .ausgeschlossen ∧
+    hoechstdauerNichtUeberschritten vergehen true true (argKalender .offen) ⟨⟨2026, 12, 10⟩, by decide⟩ (tagNr 2027 6 11) = .nichtGeregelt ∧
+    hoechstdauerNichtUeberschritten { vergehen with fluchtgefahr := false } true false (argKalender .offen) ⟨⟨2026, 12, 10⟩, by decide⟩ (tagNr 2027 6 11) = .nichtGeregelt ∧
+    hoechstdauerNichtUeberschritten vergehen true false (argKalender .offen) ⟨⟨2026, 12, 13⟩, by decide⟩ (tagNr 2027 6 14) = .offen := by
+  decide +kernel
+
+/-- § 431 Abs 3 Satz 2: Die Staatsanwaltschaft hat in diesem Fall die Abweichungen vom Vollzug anzuordnen, die für die Zwecke der vorläufigen Unterbringung unentbehrlich sind: Pflicht für die unentbehrlichen (`besteht`); der Text sagt ohne ‚nur‘ nichts über die übrigen Abweichungen (nicht geregelt); ohne Strafhaft nicht geregelt.
     * @key p431/abs3/satz2 -/
 def abweichungenAnordnen (strafhaftGleichgesetzt : Bool) (unentbehrlich : Wertung) : Ausgang :=
-  if strafhaftGleichgesetzt then vonWertungAusloesend unentbehrlich else .nichtGeregelt
+  if strafhaftGleichgesetzt then vonWertungHinreichend unentbehrlich else .nichtGeregelt
 
-/-- § 431 Abs 3 Satz 3: Wird die vorläufige Unterbringung dennoch angeordnet, tritt eine Unterbrechung des Vollzugs der Unterbringung oder der Strafhaft ein (`besteht`, wenn angeordnet und ein Vollzug läuft; offen, wenn die Anordnung offen ist und ein Vollzug läuft).
+/-- § 431 Abs 3 Satz 3: Wird die vorläufige Unterbringung dennoch angeordnet, tritt eine Unterbrechung des Vollzugs der Unterbringung oder der Strafhaft ein (`besteht`, wenn sie tatsächlich angeordnet wurde und ein Vollzug läuft; sonst nicht geregelt). Der Parameter ist das Ereignis ‚wird angeordnet‘, nicht die Pflicht ‚ist anzuordnen‘ nach Abs 1.
     * @key p431/abs3/satz3 -/
-def unterbrechungDesVollzugs (angeordnet : Ausgang) (vollzugLaeuft : Bool) : Ausgang :=
-  if !vollzugLaeuft then .nichtGeregelt
-  else match angeordnet with
-    | .besteht => .besteht
-    | .offen => .offen
-    | .ausgeschlossen | .nichtGeregelt => .nichtGeregelt
+def unterbrechungDesVollzugs (tatsaechlichAngeordnet vollzugLaeuft : Bool) : Ausgang :=
+  if tatsaechlichAngeordnet && vollzugLaeuft then .besteht else .nichtGeregelt
 
 /-- Beispiele zu Abweichungen und Unterbrechung. -/
 theorem unterbrechung_beispiele :
-    abweichungenAnordnen true .ja = .besteht ∧ abweichungenAnordnen true .nein = .ausgeschlossen ∧ abweichungenAnordnen true .offen = .offen ∧
+    abweichungenAnordnen true .ja = .besteht ∧ abweichungenAnordnen true .nein = .nichtGeregelt ∧ abweichungenAnordnen true .offen = .offen ∧
     abweichungenAnordnen false .ja = .nichtGeregelt ∧
-    unterbrechungDesVollzugs .besteht true = .besteht ∧ unterbrechungDesVollzugs .besteht false = .nichtGeregelt ∧
-    unterbrechungDesVollzugs .offen true = .offen ∧ unterbrechungDesVollzugs .ausgeschlossen true = .nichtGeregelt := by
+    unterbrechungDesVollzugs true true = .besteht ∧ unterbrechungDesVollzugs true false = .nichtGeregelt ∧
+    unterbrechungDesVollzugs false true = .nichtGeregelt ∧ unterbrechungDesVollzugs false false = .nichtGeregelt := by
   decide
 
 /-! ## § 432: Ort -/
@@ -222,9 +262,9 @@ def krankenanstaltAufnahmepflicht (o : Ort) (unterbringungDortAngeordnet : Bool)
 def aenderungDesOrtsMoeglich (imInteresseOderZweckGeboten ueberbelagVermeiden zustimmungBetroffener : Wertung) : Ausgang :=
   vonWertungHinreichend (Wertung.oder imInteresseOderZweckGeboten (Wertung.und ueberbelagVermeiden zustimmungBetroffener))
 
-/-- § 432 Abs 2 Satz 5: Beantragt der Betroffene eine Änderung des Unterbringungsortes, hat die Bundesministerin binnen vier Wochen zu entscheiden: Das Ende der Frist, vier Wochen als 28 Tage über `Fristberechnung84.fristende`.
+/-- § 432 Abs 2 Satz 5: Beantragt der Betroffene eine Änderung des Unterbringungsortes, hat die Bundesministerin binnen vier Wochen zu entscheiden: Das Ende der Frist, vier Wochen über `Fristberechnung84.wochenfristEnde`.
     * @key p432/abs2/satz5 -/
-def entscheidungsfristEnde (k : Fristkalender) (antrag : Tag) : Tag := fristende k antrag 28
+def entscheidungsfristEnde (k : Fristkalender) (antrag : Tag) : Tag := wochenfristEnde k antrag 4
 
 /-- Beispiele zum Ort, zur Änderung und zur Frist (Antrag am 1. Dezember 2026: Ende am 29. Dezember 2026). -/
 theorem aenderung_beispiele :
@@ -246,14 +286,10 @@ theorem entscheidungsfrist_beispiele :
 theorem entscheidungsfrist_nie_kuerzer (k : Fristkalender) (t : Tag) : t + 28 ≤ entscheidungsfristEnde k t :=
   AustrianLawLean.StPO.Fristberechnung84.fristende_nie_frueher k t 28
 
-/-- § 432 Abs 3: Befindet sich der Betroffene in Untersuchungshaft, ist er nach der Entscheidung über die vorläufige Unterbringung in das Zentrum zu überstellen, in dem sie zu vollziehen ist (Pflicht, `besteht`, wenn sie angeordnet ist; offen, wenn die Anordnung offen ist).
+/-- § 432 Abs 3: Befindet sich der Betroffene in Untersuchungshaft, ist er nach der Entscheidung über die vorläufige Unterbringung in das Zentrum zu überstellen, in dem sie zu vollziehen ist (Pflicht, `besteht`, wenn die vorläufige Unterbringung tatsächlich angeordnet wurde; sonst nicht geregelt). Der Parameter ist das Ereignis der Anordnung, nicht die Pflicht nach § 431 Abs 1.
     * @key p432/abs3 -/
-def ueberstellung (inUntersuchungshaft : Bool) (angeordnet : Ausgang) : Ausgang :=
-  if !inUntersuchungshaft then .nichtGeregelt
-  else match angeordnet with
-    | .besteht => .besteht
-    | .offen => .offen
-    | .ausgeschlossen | .nichtGeregelt => .nichtGeregelt
+def ueberstellung (inUntersuchungshaft tatsaechlichAngeordnet : Bool) : Ausgang :=
+  if inUntersuchungshaft && tatsaechlichAngeordnet then .besteht else .nichtGeregelt
 
 /-- Die Personen und Stellen des Abs 4. -/
 inductive Beteiligter where
@@ -282,7 +318,7 @@ def nachUeberstellungZuVerstaendigen (p : Beteiligter) (hatGesetzlichenVertreter
 
 /-- Beispiele zu Überstellung und Anhörungen (beidseitig, je Person). -/
 theorem anhoerung_beispiele :
-    ueberstellung true .besteht = .besteht ∧ ueberstellung false .besteht = .nichtGeregelt ∧ ueberstellung true .offen = .offen ∧
+    ueberstellung true true = .besteht ∧ ueberstellung false true = .nichtGeregelt ∧ ueberstellung true false = .nichtGeregelt ∧
     vorAenderungAnzuhoeren .betroffener false = .besteht ∧ vorAenderungAnzuhoeren .gesetzlicherVertreter true = .besteht ∧
     vorAenderungAnzuhoeren .gesetzlicherVertreter false = .nichtGeregelt ∧ vorAenderungAnzuhoeren .verteidiger true = .nichtGeregelt ∧
     nachUeberstellungZuVerstaendigen .verteidiger false = .besteht ∧ nachUeberstellungZuVerstaendigen .betroffener true = .nichtGeregelt ∧
