@@ -2374,6 +2374,7 @@ import AustrianLawLean.StPO.AusfuehrungNichtigkeitsbeschwerde
 import AustrianLawLean.StPO.AusschliessungBefangenheit
 import AustrianLawLean.StPO.AusschliessungWahlrecht
 import AustrianLawLean.StPO.AussetzungUrteilSchwurgerichtshof
+import AustrianLawLean.StPO.AusuebungStrafgerichtsbarkeitSoldaten
 import AustrianLawLean.StPO.Bankauskunft
 import AustrianLawLean.StPO.Bedenklichkeitsverfahren
 import AustrianLawLean.StPO.Beendigung
@@ -2425,6 +2426,8 @@ import AustrianLawLean.StPO.HauptverfahrenBezirksgericht
 import AustrianLawLean.StPO.HausarrestBewaehrungshilfe
 import AustrianLawLean.StPO.Hinterbliebene
 import AustrianLawLean.StPO.IdentitaetKoerperlicheUntersuchung
+import AustrianLawLean.StPO.IIIWiderrufBedingten
+import AustrianLawLean.StPO.IVEndgueltigeNachsicht
 import AustrianLawLean.StPO.KautionSicherheitsleistung
 import AustrianLawLean.StPO.KontradiktorischeVernehmung
 import AustrianLawLean.StPO.Kostenersatzpflicht
@@ -2433,6 +2436,7 @@ import AustrianLawLean.StPO.KostenVertretung
 import AustrianLawLean.StPO.Kriminalpolizei
 import AustrianLawLean.StPO.KriminalpolizeiErmittlungsverfahren
 import AustrianLawLean.StPO.KronzeugenRuecktritt
+import AustrianLawLean.StPO.Mandatsverfahren
 import AustrianLawLean.StPO.MolekulargenetischeUntersuchung
 import AustrianLawLean.StPO.NachsichtHausarrest
 import AustrianLawLean.StPO.NachtraeglicheStrafmilderung
@@ -2472,11 +2476,13 @@ import AustrianLawLean.StPO.UnterbringungVerfahren
 import AustrianLawLean.StPO.UnzustaendigkeitAusdehnung
 import AustrianLawLean.StPO.UrteilVerkuendungAusfertigung
 import AustrianLawLean.StPO.VerbesserungWahrspruch
+import AustrianLawLean.StPO.VerfahrenBedingterStrafnachsicht
 import AustrianLawLean.StPO.VerfahrenBeimVerfall
 import AustrianLawLean.StPO.VerfahrenGegenAbwesende
 import AustrianLawLean.StPO.Verfahrensgrundsaetze
 import AustrianLawLean.StPO.Verfahrensstellen
 import AustrianLawLean.StPO.VerfahrenUnterbringungAnstalt
+import AustrianLawLean.StPO.VerfahrenVorLandesgericht
 import AustrianLawLean.StPO.Verhandlungsgrundsaetze
 import AustrianLawLean.StPO.VerhandlungsleitungOrdnung
 import AustrianLawLean.StPO.VerkehrAussenwelt
@@ -2509,6 +2515,7 @@ import AustrianLawLean.StPO.ZeugenvernehmungDurchfuehrung
 import AustrianLawLean.StPO.ZeugenvernehmungHauptverhandlung
 import AustrianLawLean.StPO.ZuspruchPrivatrechtlicheAnsprueche
 import AustrianLawLean.StPO.ZustaendigkeitStaatsanwaltschaft
+import AustrianLawLean.StPO.ZustellungUndVernehmungSoldaten
 import AustrianLawLean.StPO.ZwangsgewaltBeugemittelOrdnungsstrafen
 import AustrianLawLean.StPO.ZwischenfaelleHauptverhandlung
 import AustrianLawLean.StudFG.Beihilfe
