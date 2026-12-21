@@ -81,7 +81,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text: § 250 (5 Treffer), § 251 (96
 * § 252, OGH **RS0003685** (`ECLI:AT:OGH0002:1957:RS0003685`, 3Ob189/57; 3Ob106/56; 3Ob185/58; 3Ob244/61; 3Ob235/61; 3Ob15/62; 3Ob156/62; 3Ob105/91; 9Ob2048/96h; 8Ob43/19k; 2019-05-24): »Die Zubehöreigenschaft hört nicht nur auf, wenn die Hauptsache und die Nebensache untergehen, sondern auch dann, wenn die wirtschaftliche Dienstbestimmung aufhört, sei es, daß die Hauptsache ihren wirtschaftlichen Zweck ändert und ihr nun die Nebensache nicht mehr dient, sei es, daß das Zubehör für einen anderen Zweck als zum Zwecke der Hauptsache bestimmt wird. Eine vorübergehende Stillegung des Betriebes hebt jedoch die Zubehöreigenschaft ebensowenig auf wie eine vorübergehende Betriebseinschränkung.« Einordnung: Gerechnet in `fortdauerNach252`.
 * § 252, OGH **RS0001577** (`ECLI:AT:OGH0002:1963:RS0001577`, 3Ob31/63; 3Ob136/71; 3Ob123/76 (3Ob124/76, 3Ob125/76); 3Ob134/78; 3Ob33/08m; 1Ob207/17y; 2017-12-15): »Die Zubehöreigenschaft ist von Amts wegen zu prüfen.« Einordnung: Von Amts wegen: `zubehoer252` und `abgesondert252` kennen keinen Antrag.
 * § 252, OGH **RS0003750** (`ECLI:AT:OGH0002:1963:RS0003750`, 1Ob84/63; 6Ob127/17w; 2017-08-29): »Die vertragsmäßige Bestellung dinglicher Rechte an Zubehör ist dann möglich, wenn durch einen Willensakt des Verfügungsberechtigten die Zubehöreigenschaft aufgehoben wird, wenn das Zubehör von der Hauptsache getrennt wird und die wirtschaftliche Dienstbestimmung beendet ist. (Hier: Verpfändung von Liegenschaftszubehör).« Einordnung: Vertragliche Verpfändung von Zubehör; betrifft nicht die Exekution; nicht modelliert.
-* § 252, OGH **RS0003780** (`ECLI:AT:OGH0002:1966:RS0003780`, 3Ob124/66; 3Ob12/80; 7Ob508/82; 6Ob127/17w; 2017-08-29): »Als Zubehör einer Liegenschaft widmen kann der Eigentümer der Fahrnisse, auch wenn er nicht Alleineigentümer der Liegenschaft ist; es bedarf hiebei keiner Übergabe der Fahrnisse an den Liegenschaftsmiteigentümer.« Einordnung: Gerechnet in `zubehoer252` (Miteigentümer der Liegenschaft).
+* § 252, OGH **RS0003780** (`ECLI:AT:OGH0002:1966:RS0003780`, 3Ob124/66; 3Ob12/80; 7Ob508/82; 6Ob127/17w; 2017-08-29): »Als Zubehör einer Liegenschaft widmen kann der Eigentümer der Fahrnisse, auch wenn er nicht Alleineigentümer der Liegenschaft ist; es bedarf hiebei keiner Übergabe der Fahrnisse an den Liegenschaftsmiteigentümer.« Einordnung: Gerechnet in `zubehoer252` über `ABGB.SachenBeweglichkeit.istZugehoerMit294` (Miteigentümer der Liegenschaft).
 * § 252, OGH **RS0002860** (`ECLI:AT:OGH0002:1936:RS0002860`, 3Ob4/36; 3Ob217/16g; 2017-03-29): »Die von einem Handelsgärtner in Töpfen und anderen Behältnissen gezogenen Pflanzen sind kein Zubehör der Liegenschaft. Die in Grund und Boden verwurzelten Pflanzen sind als Zuwachs ein Bestandteil der Liegenschaft.« Einordnung: Pflanzen; Beispiel schon in `ABGB.SachenBeweglichkeit.baum_beispiel294`, hier nicht wiederholt.
 
 ## Spannungen
@@ -123,18 +123,18 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text: § 250 (5 Treffer), § 251 (96
 * **§ 250 Abs 2 wie § 20 Abs 4 und § 39 Abs 1 Z 8 (`nichtZuPfaenden250_wie_20_und_39`):** Für alle Erträge und Kosten gilt bei geringem Wert dieselbe Grenze wie für die Überlassung und die Einstellung; Grenze bei 150,00 und 150,01 Euro in `nichtZuPfaenden250_grenze`.
 * **Einstellung (`entzogen251_wortlaut_enger`):** Für alle Wertungen ist, was nach dem Wortlaut entzogen ist, es auch nach der Rechtsprechung.
 * **Austauschpfändung (`vorlaeufig251a_beispiele`, `erloschen251a_feiertag`, `erloschen251a_anwesend`, `erklaerungsfrist251a_neu_nicht_frueher`):** Zustellung der Verständigung am 24. 11. 2026: am Feiertag 8. 12. nicht erloschen, am 9. 12. `offen`, ab 10. 12. erloschen. Für alle Kalender, Zustellungen und Beschwerden endet die neu beginnende Frist nie früher als die Restfrist.
-* **Zubehör wie § 140 Abs 3 (`zubehoer252_wie_140`):** Für alle Verbindungen und Anmerkungen rechnet `zubehoer252` wie `Schaetzung140.zubehoer140`, außer beim Miteigentümer der Liegenschaft, dem die Sache gehört, die Liegenschaft aber nicht allein: dort `ja` (RS0003780) statt `offen`. Die Ursache liegt in `ABGB.SachenBeweglichkeit.istZugehoer294`: dessen Lesart der Rechtsprechung verlangt stets denselben Eigentümer; RS0003780 lässt den Miteigentümer genügen. Das ABGB-Modul und `Schaetzung140` bleiben unverändert; Vorschlag: Miteigentum als eigene Eingabe in `istZugehoer294`.
-* **Zubehör (`zubehoer252_beispiele`, `fortdauer252_beispiele`, `abgesondert252_beispiele`, `abgesondert252_wie_131`):** Die Sache eines Miteigentümers der Liegenschaft ist nach RS0003780 Zubehör; ohne diese Regel bliebe sie nach `ABGB.SachenBeweglichkeit.istZugehoer294` `offen`. Für alle Gegenstände und Wertungen rechnet § 252 Abs 1 auf der Liegenschaft wie `Zwangsverwaltung97.liegenschaft131` mit offener abweichender Bestimmung.
+* **Zubehör wie § 140 Abs 3 (`zubehoer252_wie_140`):** Für alle Verbindungen, Miteigentum und Anmerkungen rechnet `zubehoer252` wie `Schaetzung140.zubehoer140`. Beide rufen `ABGB.SachenBeweglichkeit.istZugehoerMit294` mit dem Miteigentümer als Eingabe (RS0003780, nachgezogen mit EO Paket 13 auch im ABGB-Modul und in `Schaetzung140`); die frühere Abweichung (`ja` gegen `offen` beim Miteigentümer) ist behoben.
+* **Zubehör (`zubehoer252_beispiele`, `fortdauer252_beispiele`, `abgesondert252_beispiele`, `abgesondert252_wie_131`):** Die Sache eines Miteigentümers der Liegenschaft ist nach RS0003780 Zubehör; ohne diese Eingabe bliebe sie nach `ABGB.SachenBeweglichkeit.istZugehoer294` `offen`. Für alle Gegenstände und Wertungen rechnet § 252 Abs 1 auf der Liegenschaft wie `Zwangsverwaltung97.liegenschaft131` mit offener abweichender Bestimmung.
 
 **Annahmen:**
 
 * Kodierung: unpfändbar, Pflicht oder Befugnis = `besteht`; ‚darf nur … wenn‘ und ‚darf nicht‘ = `ausgeschlossen`, wo die Bedingung fehlt; das Schweigen des Textes = ‚nicht geregelt‘; ‚erlischt‘ = `besteht`.
 * Tage als `KalenderTag`, Beträge in Cent. Wahl, Zustellung, Erhebung und Rechtskraft der Beschwerde, Termin, Überlassung, Anwesenheit, Anerkennung der Kirche, Entfernung und Miteigentum sind Tatsachen; Bescheidenheit, Erforderlichkeit, Bindung, Angemessenheit, Zubehör, Umwidmung und geringer Wert sind Wertungen.
-* Unmögliche Eingaben ergeben `none`: Zahlungstermine in falscher Reihenfolge (`bargeld250`), Beschwerde vor der Zustellung oder Rechtskraft vor der Beschwerde (`erklaerungsfrist251a`, `erloschenNach251a`).
+* Unmögliche Eingaben ergeben `none`: Zahlungstermine in falscher Reihenfolge (`bargeld250`; dort auch, wenn Z 5 mangels beschränkt pfändbaren Bezugs keinen Betrag festlegt, nicht die Ersatzzahl 0), Beschwerde vor der Zustellung oder Rechtskraft vor der Beschwerde (`erklaerungsfrist251a`, `erloschenNach251a`).
 
 ## Mutationstest
 
-Werkzeug `tools/mutiere.py` mit `-j 1`, Verzeichnis `~/scratch/mut/eo/Unpfaendbar250`, ein voller Lauf: 137 Mutanten, 114 gültig, 104 getötet, 10 überlebt, 23 ungültig. Alle Überlebenden sind gleichwertig: vertauschte Glieder des Kleene-‚und‘ und ‚oder‘ (`unpfaendbarNach250` zweimal, `entzogenNach251`, `angemessen251a`, `erloschenNach251a` zweimal), vertauschte Lesarten oder Sichten in `Zustaendigkeit5b.beide5b` (`unpfaendbar250`, `einstellung251`, `erloschen251a`) und ‚<‘ statt ‚≤‘ beim Tag der Erklärung in `erloschenNach251a` (am selben Tag rechnen beide Zweige mit demselben Tag). Nachlauf für die Brücke zu § 140 (Option `--def` für `zubehoer252`, Verzeichnis `~/scratch/mut/eo/Unpfaendbar250n`): 9 Mutanten, 9 gültig, 9 getötet. Der Satz ohne brechenden Mutanten (`pfaendbar250_unpfaendbar`) gilt für alle Umfänge; `pfaendbar250` wird von `pfaendbar250_beispiele` getötet.
+Werkzeug `tools/mutiere.py` mit `-j 1`, Verzeichnis `~/scratch/mut/eo/Unpfaendbar250`, ein voller Lauf: 137 Mutanten, 114 gültig, 104 getötet, 10 überlebt, 23 ungültig. Alle Überlebenden sind gleichwertig: vertauschte Glieder des Kleene-‚und‘ und ‚oder‘ (`unpfaendbarNach250` zweimal, `entzogenNach251`, `angemessen251a`, `erloschenNach251a` zweimal), vertauschte Lesarten oder Sichten in `Zustaendigkeit5b.beide5b` (`unpfaendbar250`, `einstellung251`, `erloschen251a`) und ‚<‘ statt ‚≤‘ beim Tag der Erklärung in `erloschenNach251a` (am selben Tag rechnen beide Zweige mit demselben Tag). Nachlauf für die Brücke zu § 140 (Option `--def` für `zubehoer252`, Verzeichnis `~/scratch/mut/eo/Unpfaendbar250n`): 9 Mutanten, 9 gültig, 9 getötet. Der Satz ohne brechenden Mutanten (`pfaendbar250_unpfaendbar`) gilt für alle Umfänge; `pfaendbar250` wird von `pfaendbar250_beispiele` getötet. Nachlauf nach dem Review zu PR #1223 (Option `--def` für `zubehoer252` und `bargeld250`, Verzeichnis `~/scratch/mut/eo/Unpfaendbar250r`): 23 Mutanten, 19 gültig, 18 getötet, 1 überlebt, 4 ungültig; der Überlebende ist gleichwertig (negiertes Miteigentum in der Lesart des Wortlauts, die es nicht liest).
 
 ## Nicht modelliert
 
@@ -296,14 +296,14 @@ def authentika251 (exekutionAufFassung : Bool) : Ausgang :=
 
 /-! ## Bargeld (§ 250 Abs 1 Z 5) -/
 
-/-- **§ 250 Abs 1 Z 5:** Wie viel vom vorgefundenen Bargeld (Cent) ist unpfändbar? Nur bei Personen, deren Geldbezug durch Gesetz unpfändbar oder beschränkt pfändbar ist (Tatsache; sonst null). Der unpfändbare Teil des Bezugs für einen Zahlungszeitraum (Cent, etwa `Existenzminimum.freibetrag`) wird auf die Tage von der Pfändung bis zum nächsten Zahlungstermin aufgeteilt (Anteil an den Tagen vom letzten bis zum nächsten Termin, abgerundet); unpfändbar ist höchstens das vorgefundene Bargeld. Unmögliche Tage (nächster Termin nicht nach dem letzten, Pfändung außerhalb dieses Zeitraums): `none`.
+/-- **§ 250 Abs 1 Z 5:** Wie viel vom vorgefundenen Bargeld (Cent) ist unpfändbar? Nur bei Personen, deren Geldbezug durch Gesetz unpfändbar oder beschränkt pfändbar ist (Tatsache); sonst legt Z 5 keinen Betrag fest: `none` (nicht null, #940; ob anderes Bargeld nach anderen Ziffern unpfändbar ist, sagt Z 5 nicht). Der unpfändbare Teil des Bezugs für einen Zahlungszeitraum (Cent, etwa `Existenzminimum.freibetrag`) wird auf die Tage von der Pfändung bis zum nächsten Zahlungstermin aufgeteilt (Anteil an den Tagen vom letzten bis zum nächsten Termin, abgerundet); unpfändbar ist höchstens das vorgefundene Bargeld. Unmögliche Tage (nächster Termin nicht nach dem letzten, Pfändung außerhalb dieses Zeitraums): ebenfalls `none`.
     * @key p250/abs1/z5 -/
 def bargeld250 (beschraenktPfaendbar : Bool) (bargeld unpfaendbarImZeitraum : Nat) (letzter pfaendung naechster : KalenderTag) : Option Nat :=
   let l := letzter.val.toTag
   let p := pfaendung.val.toTag
   let n := naechster.val.toTag
   if n ≤ l || p < l || n < p then none
-  else if !beschraenktPfaendbar then some 0
+  else if !beschraenktPfaendbar then none
   else some (min bargeld (unpfaendbarImZeitraum * (n - p) / (n - l)))
 
 /-! ## Gegenstände geringen Werts (§ 250 Abs 2) -/
@@ -435,13 +435,13 @@ inductive Hauptsache252 where
   | keine
   deriving DecidableEq, Repr
 
-/-- **§ 252 mit §§ 294 bis 297a ABGB:** Ist die Sache Zubehör der Hauptsache? Eine Maschine mit wirksamer Anmerkung nach § 297a ABGB nicht (`ABGB.SachenBeweglichkeit.keinZugehoer297a`). Sonst nach § 294 ABGB in beiden Lesarten (`ABGB.SachenBeweglichkeit.istZugehoer294`): gleich, deren Ergebnis, sonst `offen`. Ist der Eigentümer der Sache Miteigentümer der Liegenschaft (Tatsache), gilt das Merkmal des gleichen Eigentümers als erfüllt (OGH RS0003780: ‚Als Zubehör einer Liegenschaft widmen kann der Eigentümer der Fahrnisse, auch wenn er nicht Alleineigentümer der Liegenschaft ist‘). Ob die Eigenschaft fortdauert, rechnet `fortdauer252`.
+/-- **§ 252 mit §§ 294 bis 297a ABGB:** Ist die Sache Zubehör der Hauptsache? Eine Maschine mit wirksamer Anmerkung nach § 297a ABGB nicht (`ABGB.SachenBeweglichkeit.keinZugehoer297a`). Sonst nach § 294 ABGB in beiden Lesarten (`ABGB.SachenBeweglichkeit.istZugehoerMit294`): gleich, deren Ergebnis, sonst `offen`. Ist der Eigentümer der Sache Miteigentümer der Liegenschaft (Tatsache), genügt das nach der Rechtsprechung statt des gleichen Eigentümers (OGH RS0003780: ‚Als Zubehör einer Liegenschaft widmen kann der Eigentümer der Fahrnisse, auch wenn er nicht Alleineigentümer der Liegenschaft ist‘). Ob die Eigenschaft fortdauert, rechnet `fortdauer252`.
     * @key p252/abs1 -/
 def zubehoer252 (v : ABGB.SachenBeweglichkeit.Verbindung294) (miteigentuemer maschineAngemerkt : Bool) : Wertung :=
-  let v' : ABGB.SachenBeweglichkeit.Verbindung294 := if miteigentuemer then { v with gleicherEigentuemer := true } else v
   if ABGB.SachenBeweglichkeit.keinZugehoer297a maschineAngemerkt = .ja then .nein
   else
-    match ABGB.SachenBeweglichkeit.istZugehoer294 .wortlaut v', ABGB.SachenBeweglichkeit.istZugehoer294 .zubehoerNachRechtsprechung v' with
+    match ABGB.SachenBeweglichkeit.istZugehoerMit294 .wortlaut v miteigentuemer,
+      ABGB.SachenBeweglichkeit.istZugehoerMit294 .zubehoerNachRechtsprechung v miteigentuemer with
     | true, true => .ja
     | false, false => .nein
     | _, _ => .offen
@@ -558,11 +558,11 @@ theorem pfaendbar250_beispiele :
     pfaendbar250 .nichtGeregelt .offen = .nichtGeregelt ∧ pfaendbar250 .ausgeschlossen .nichtGeregelt = .ausgeschlossen ∧
     pfaendbar250 .offen .offen = .offen := by decide
 
-/-- **§ 250 Abs 1 Z 5 (Bargeld):** Bezug am Monatsersten, Freibetrag 1 000 Euro im Monat, Pfändung am 21. Dezember 2026: auf die elf Tage bis 1. Jänner 2027 entfallen 354,83 Euro (11/31, abgerundet); vorgefunden 200 Euro: alles unpfändbar. Ohne beschränkt pfändbaren Bezug nichts. Pfändung am Zahlungstermin: nichts; am letzten Termin: der ganze Freibetrag. Unmögliche Tage: `none`. -/
+/-- **§ 250 Abs 1 Z 5 (Bargeld):** Bezug am Monatsersten, Freibetrag 1 000 Euro im Monat, Pfändung am 21. Dezember 2026: auf die elf Tage bis 1. Jänner 2027 entfallen 354,83 Euro (11/31, abgerundet); vorgefunden 200 Euro: alles unpfändbar. Ohne beschränkt pfändbaren Bezug legt Z 5 keinen Betrag fest (`none`). Pfändung am Zahlungstermin: nichts; am letzten Termin: der ganze Freibetrag. Unmögliche Tage: `none`. -/
 theorem bargeld250_beispiele :
     bargeld250 true 100000 100000 (kt 2026 12 1) (kt 2026 12 21) (kt 2027 1 1) = some 35483 ∧
     bargeld250 true 20000 100000 (kt 2026 12 1) (kt 2026 12 21) (kt 2027 1 1) = some 20000 ∧
-    bargeld250 false 20000 100000 (kt 2026 12 1) (kt 2026 12 21) (kt 2027 1 1) = some 0 ∧
+    bargeld250 false 20000 100000 (kt 2026 12 1) (kt 2026 12 21) (kt 2027 1 1) = none ∧
     bargeld250 true 200000 100000 (kt 2026 12 1) (kt 2027 1 1) (kt 2027 1 1) = some 0 ∧
     bargeld250 true 200000 100000 (kt 2026 12 1) (kt 2026 12 1) (kt 2027 1 1) = some 100000 ∧
     bargeld250 true 200000 100000 (kt 2026 12 1) (kt 2027 1 2) (kt 2027 1 1) = none ∧
@@ -581,7 +581,7 @@ theorem bargeld250_hoechstens (b : Bool) (bargeld f : Nat) (l p n : KalenderTag)
   split at h
   · cases h
   · split at h
-    · cases h; exact Nat.zero_le _
+    · cases h
     · cases h; exact Nat.min_le_left _ _
 
 /-- **§ 250 Abs 2 wie § 20 Abs 4 und § 39 Abs 1 Z 8 (für alle Erträge und Kosten):** Bei geringem Wert ist von der Pfändung genau dann abzusehen, wenn das Gericht auf Antrag des Gläubigers den Gegenstand nach § 20 Abs 4 überlassen kann (`Exekutionspaket19.ueberlassung20`) und der Tatbestand der Einstellung nach § 39 Abs 1 Z 8 erfüllt ist (`Einstellung39.tatbestand39`). -/
@@ -704,18 +704,9 @@ theorem zubehoer252_beispiele :
     zubehoer252 ⟨true, false, true, true, true⟩ false false = .offen ∧
     zubehoer252 ⟨false, false, false, true, true⟩ false false = .nein := by decide
 
-/-- **§ 252 wie § 140 Abs 3 (für alle Verbindungen und Anmerkungen):** Ohne Miteigentum an der Liegenschaft, oder wenn Haupt- und Nebensache ohnehin demselben Eigentümer gehören, rechnet `zubehoer252` genau wie `Schaetzung140.zubehoer140`. Nur beim Miteigentümer mit fremdem Eigentum an der Liegenschaft weicht es ab (RS0003780): `ja` statt `offen`. -/
-theorem zubehoer252_wie_140 (v : ABGB.SachenBeweglichkeit.Verbindung294) (m : Bool) :
-    zubehoer252 v false m = Schaetzung140.zubehoer140 v m ∧
-    (v.gleicherEigentuemer = true → zubehoer252 v true m = Schaetzung140.zubehoer140 v m) ∧
-    (zubehoer252 ⟨false, true, false, true, false⟩ true false = .ja ∧
-      Schaetzung140.zubehoer140 ⟨false, true, false, true, false⟩ false = .offen) := by
-  refine ⟨rfl, ?_, by decide⟩
-  intro h
-  obtain ⟨a, b, c, d, e⟩ := v
-  simp only at h
-  subst h
-  rfl
+/-- **§ 252 wie § 140 Abs 3 (für alle Verbindungen, Miteigentum und Anmerkungen):** Ist die Sache nach § 252 EO genau dann Zubehör, wenn sie es nach § 140 Abs 3 EO ist? Ja: beide rechnen über `ABGB.SachenBeweglichkeit.istZugehoerMit294`, auch beim Miteigentümer der Liegenschaft (RS0003780). -/
+theorem zubehoer252_wie_140 (v : ABGB.SachenBeweglichkeit.Verbindung294) (mit m : Bool) :
+    zubehoer252 v mit m = Schaetzung140.zubehoer140 v mit m := rfl
 
 /-- **Rechtssätze zu § 252 (Fortdauer):** Laufender und vorübergehend stillgelegter Betrieb: Zubehör dauert fort, bis es umgewidmet oder entfernt ist. Dauernd stillgelegt ohne neue Widmung und ohne Entfernung: nach RS0003689 nicht mehr, nach RS0003718 noch (zusammen `offen`). -/
 theorem fortdauer252_beispiele :

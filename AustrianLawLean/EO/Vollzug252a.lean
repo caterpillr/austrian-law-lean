@@ -70,6 +70,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt (zu §§ 252a b
 * **Welcher Tag ‚vor Ablauf von sechs Monaten‘ (§ 252e Abs 1):** Die Fassung bis 30. 6. 2021 stellte auf das Stellen des Antrags ab, die geltende sagt ‚ist … nur zu bewilligen‘. Lesart als Eingabe (`Lesart252e`, `bewilligung252e_beispiele`).
 * **Ende der sechs Monate am freien Tag (§ 252e Abs 1 und Abs 2 Satz 2):** ob verschoben wird, sagt der Text nicht: offener Rahmen (`sechsMonate252e`).
 * **Wartezeit und Verwalter (§ 252e Abs 2 Satz 2, § 249b Abs 3):** Ob ‚erst sechs Monate nach‘ eine Sperrfrist ist, die der Verwalter nicht einzuhalten hat, sagt der Text nicht (`Fahrnis249.Sperre249`, `vollzug252e_beispiele`).
+* **Fall des Satzes 3 (§ 252e Abs 2 Satz 3):** Der Satz nennt nur die laufende Sperrfrist des § 49, nicht den Fall des Abs 2 (Versuch in einem anderen Verfahren); seine Stellung im Abs 2 kann ihn darauf beschränken. Lesart als Eingabe (`Bezug252e`, `uebersendung252e_lesarten`).
 * **‚zu bewilligen‘ (§ 252e Abs 2 Satz 1):** heißt nur, dass § 252e nicht entgegensteht; die übrigen Voraussetzungen der Bewilligung bleiben.
 
 ## Befunde
@@ -79,7 +80,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt (zu §§ 252a b
 * **§ 252e Abs 3 mit § 20 Abs 2 (`ergebnislos252e_mit_20`):** Für alle Kapitale bis 10 000 Euro öffnet der ergebnislose Fahrnisvollzug das erweiterte Paket; ein Vollzug, der pfändbare Gegenstände fand, schließt es aus.
 * **Berichte (`bericht252d_neben_25d`, `berichtsfrist252d_wie_25d`, `berichtsfrist252d_feiertag`, `ueberschreiten252d_beispiele`):** § 252d Abs 1 nennt den Verpflichteten als Empfänger, die Fassung bis 30. 6. 2021 und § 25d für Hindernisse nicht. Für alle Kalender und Tage ist der erste Bericht über den Stand ohne Mitteilung und Vorlage so fällig wie nach § 25d. Auftrag am 8. 8. 2026: Ende am Feiertag 8. 12. oder am 9. 12.; mit Mitteilung und Vorlage am 8. 2. 2027. Der Verwalter darf die Fristen überschreiten.
 * **Sperre von sechs Monaten (`bewilligung252e_beispiele`, `vollzug252e_beispiele`):** Versuch am 8. 6. 2026: sechs Monate enden am Feiertag 8. 12. oder am 9. 12. Antrag am 7. 12., entschieden am 10. 12.: die Lesarten weichen ab. Im anderen Verfahren ist zu bewilligen, aber erst nach den sechs Monaten zu vollziehen, außer ein früherer Versuch ist erfolgversprechend.
-* **Übersendung (`uebersendung252e_neben_49`):** § 252e Abs 2 Satz 3 verlangt nur die laufende Sperrfrist des § 49 (bis zum Jahrestag der Abgabe), § 49 Abs 2 (`Vermoegensverzeichnis47.uebersendung49`) zusätzlich die Voraussetzungen des § 47.
+* **Übersendung (`uebersendung252e_neben_49`, `uebersendung252e_lesarten`):** Ob Satz 3 nur im Fall des Abs 2 gilt, ist Wortlautfrage (`Bezug252e`); die Lesarten weichen für alle Eingaben genau dann ab, wenn der Versuch nicht in einem anderen Verfahren stattfand und die Sperrfrist läuft (`offen`). § 252e Abs 2 Satz 3 verlangt nur die laufende Sperrfrist des § 49 (bis zum Jahrestag der Abgabe), § 49 Abs 2 (`Vermoegensverzeichnis47.uebersendung49`) zusätzlich die Voraussetzungen des § 47.
 
 **Annahmen:**
 
@@ -91,7 +92,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt (zu §§ 252a b
 
 Werkzeug `tools/mutiere.py` mit `-j 1`, Verzeichnis `~/scratch/mut/eo/Vollzug252a`. Erster Lauf: 111 Mutanten, 82 gültig, 71 getötet, 11 überlebt, 29 ungültig. Vier Überlebende betrafen den Tag selbst (‚≤‘ statt ‚<‘ in `berichtsfrist252d`, `bewilligungNach252e`, `vollzugNach252e`, `uebersendung252e`); getötet mit Fällen am Tag des Erhalts, des Versuchs und der Abgabe. Zweiter, voller Lauf: 111 Mutanten, 82 gültig, 75 getötet, 7 überlebt, 29 ungültig. Die sieben Überlebenden sind gleichwertig: vertauschte Glieder des Kleene-‚und‘ und ‚oder‘ (`erfolgversprechend252c`, `ergebnislos252e`, `erfolgversprechend252e`, `anlass252d`, `berichtsfrist252d`) und vertauschte Lesarten in `Zustaendigkeit5b.beide5b` (`bewilligung252e`, `vollzug252e`).
 
-Handmutanten (Kopien unter `~/scratch/eo/tmp-A13/hm/`) für die Definitionen ohne gültigen Werkzeug-Mutanten (`bedacht252a`, `vollzuege252c`, `bericht252d`, `verstaendigung252e`): 5 Mutanten, alle getötet; eine unveränderte Kopie übersetzt fehlerfrei. Der Satz ohne brechenden Werkzeug-Mutanten (`bedacht252a_neben_30`) betrifft `bedacht252a` (von Hand getötet) und `Mitwirkung27a.vollzugszeit30`.
+Handmutanten (Kopien unter `~/scratch/eo/tmp-A13/hm/`) für die Definitionen ohne gültigen Werkzeug-Mutanten (`bedacht252a`, `vollzuege252c`, `bericht252d`, `verstaendigung252e`): 5 Mutanten, alle getötet; eine unveränderte Kopie übersetzt fehlerfrei. Der Satz ohne brechenden Werkzeug-Mutanten (`bedacht252a_neben_30`) betrifft `bedacht252a` (von Hand getötet) und `Mitwirkung27a.vollzugszeit30`. Nachlauf nach dem Review zu PR #1223 (Option `--def` für `uebersendungNach252e` und `uebersendung252e`, Verzeichnis `~/scratch/mut/eo/Vollzug252ar`): zwei Überlebende des ersten Nachlaufs (vertauschte Lesarten) getötet mit den Lesarten einzeln in `uebersendung252e_neben_49`; zweiter Nachlauf 21 Mutanten, 16 gültig, 15 getötet, 1 überlebt, 5 ungültig. Der Überlebende ist gleichwertig (negiertes ‚anderes Verfahren‘ in der Lesart des Wortlauts, die es nicht liest).
 
 ## Nicht modelliert
 
@@ -285,15 +286,30 @@ def vollzug252e (v : Vollzieher249b) (k : Fristkalender) (unternehmen : Bool) (v
   | some a, some b => some (beide5b a b)
   | _, _ => none
 
-/-- **§ 252e Abs 2 Satz 3:** Ist dem betreibenden Gläubiger eine Ausfertigung des zuletzt abgegebenen Vermögensverzeichnisses zu übersenden? Im Fall des Abs 2 (Versuch in einem anderen Verfahren, Tatsache), wenn ein Verzeichnis abgegeben wurde (Tag) und die Sperrfrist des § 49 am Tag noch nicht abgelaufen ist (nicht mehr als ein Jahr seit der Abgabe, `Exekutionspaket19.mehrAlsEinJahr49`): `besteht`; sonst sagt Satz 3 nichts. Tag vor der Abgabe: `none`.
+/-- Für welche Fälle Satz 3 des § 252e Abs 2 gilt (Wortlautfrage, keine Voreinstellung). -/
+inductive Bezug252e where
+  /-- Nach dem Wortlaut des Satzes 3: immer, wenn die Sperrfrist des § 49 läuft; einen Fall nennt der Satz nicht. -/
+  | wortlaut
+  /-- Nach der Stellung im Abs 2: nur im Fall des Abs 2 (ergebnisloser Versuch in einem anderen Verfahren). -/
+  | stellungAbs2
+  deriving DecidableEq, Repr
+
+/-- **§ 252e Abs 2 Satz 3 (je Lesart):** Ist dem betreibenden Gläubiger eine Ausfertigung des zuletzt abgegebenen Vermögensverzeichnisses zu übersenden? Wenn ein Verzeichnis abgegeben wurde (Tag) und die Sperrfrist des § 49 am Tag noch nicht abgelaufen ist (nicht mehr als ein Jahr seit der Abgabe, `Exekutionspaket19.mehrAlsEinJahr49`): `besteht`; in der Lesart `Bezug252e.stellungAbs2` nur, wenn der Versuch in einem anderen Verfahren stattfand (Tatsache). Sonst sagt Satz 3 nichts. Tag vor der Abgabe: `none`.
     * @key p252e/abs2/satz3 -/
-def uebersendung252e (anderesVerfahren : Bool) (abgabe : Option KalenderTag) (tag : KalenderTag) : Option Ausgang :=
+def uebersendungNach252e (l : Bezug252e) (anderesVerfahren : Bool) (abgabe : Option KalenderTag) (tag : KalenderTag) : Option Ausgang :=
   match abgabe with
   | none => some .nichtGeregelt
   | some a =>
     if tag.val.toTag < a.val.toTag then none
-    else if anderesVerfahren && !Exekutionspaket19.mehrAlsEinJahr49 a tag then some .besteht
+    else if (l == .wortlaut || anderesVerfahren) && !Exekutionspaket19.mehrAlsEinJahr49 a tag then some .besteht
     else some .nichtGeregelt
+
+/-- **§ 252e Abs 2 Satz 3 (beide Lesarten):** Ist das Verzeichnis zu übersenden? Stimmen die Lesarten des `Bezug252e` überein, deren Ergebnis; sonst `offen`.
+    * @key p252e/abs2/satz3 -/
+def uebersendung252e (anderesVerfahren : Bool) (abgabe : Option KalenderTag) (tag : KalenderTag) : Option Ausgang :=
+  match uebersendungNach252e .wortlaut anderesVerfahren abgabe tag, uebersendungNach252e .stellungAbs2 anderesVerfahren abgabe tag with
+  | some x, some y => some (if x = y then x else .offen)
+  | _, _ => none
 
 /-- **§ 252e Abs 2 Satz 4:** Ist der betreibende Gläubiger von der Nichtdurchführung des Vollzugsversuchs zu verständigen? Wenn der Vollzug nach Satz 2 ausgeschlossen ist (`vollzug252e`): `besteht`; ist das offen, `offen`; sonst sagt Satz 4 nichts.
     * @key p252e/abs2/satz4 -/
@@ -431,14 +447,31 @@ theorem vollzug252e_beispiele :
     vollzug252e (.organ .gerichtsvollzieher .nein .nein) (argKalender .offen) false (some ⟨kt 2026 6 8, true⟩) (kt 2026 6 7) .nein =
       none := by decide +kernel
 
-/-- **§ 252e Abs 2 Satz 3 neben § 49 Abs 2:** Verzeichnis abgegeben am 10. Dezember 2025: bis 10. Dezember 2026 ist es dem Gläubiger zu übersenden, ab 11. Dezember nicht mehr; am Tag der Abgabe selbst schon. § 49 Abs 2 verlangt zusätzlich die Voraussetzungen des § 47 (`Vermoegensverzeichnis47.uebersendung49`): ohne sie keine Übersendung, nach § 252e schon. -/
+/-- **§ 252e Abs 2 Satz 3 neben § 49 Abs 2:** Verzeichnis abgegeben am 10. Dezember 2025: bis 10. Dezember 2026 ist es dem Gläubiger zu übersenden, ab 11. Dezember nicht mehr; am Tag der Abgabe selbst schon; war der Versuch nicht in einem anderen Verfahren, nach dem Wortlaut zu übersenden, nach der Stellung im Abs 2 nicht geregelt, zusammen `offen` (`Bezug252e`). § 49 Abs 2 verlangt zusätzlich die Voraussetzungen des § 47 (`Vermoegensverzeichnis47.uebersendung49`): ohne sie keine Übersendung, nach § 252e schon. -/
 theorem uebersendung252e_neben_49 :
     uebersendung252e true (some (kt 2025 12 10)) (kt 2026 12 10) = some .besteht ∧
     uebersendung252e true (some (kt 2025 12 10)) (kt 2026 12 11) = some .nichtGeregelt ∧
-    uebersendung252e false (some (kt 2025 12 10)) (kt 2026 12 10) = some .nichtGeregelt ∧
+    uebersendung252e false (some (kt 2025 12 10)) (kt 2026 12 10) = some .offen ∧
+    uebersendungNach252e .wortlaut false (some (kt 2025 12 10)) (kt 2026 12 10) = some .besteht ∧
+    uebersendungNach252e .stellungAbs2 false (some (kt 2025 12 10)) (kt 2026 12 10) = some .nichtGeregelt ∧
     uebersendung252e true none (kt 2026 12 10) = some .nichtGeregelt ∧
     uebersendung252e true (some (kt 2025 12 10)) (kt 2025 12 10) = some .besteht ∧
     uebersendung252e true (some (kt 2025 12 10)) (kt 2025 12 9) = none ∧
     Vermoegensverzeichnis47.uebersendung49 .nichtGeregelt .ausgeschlossen = .nichtGeregelt := by decide +kernel
+
+/-- **§ 252e Abs 2 Satz 3 (für alle Eingaben):** Die Lesarten des `Bezug252e` weichen genau dann ab, wenn der Versuch nicht in einem anderen Verfahren stattfand und die Sperrfrist des § 49 läuft; im Fall des Abs 2 rechnen beide gleich, und `uebersendung252e` gibt dann deren Ergebnis. -/
+theorem uebersendung252e_lesarten (av : Bool) (abgabe : Option KalenderTag) (tag : KalenderTag) :
+    uebersendungNach252e .wortlaut true abgabe tag = uebersendungNach252e .stellungAbs2 true abgabe tag ∧
+    uebersendung252e true abgabe tag = uebersendungNach252e .wortlaut true abgabe tag ∧
+    (uebersendungNach252e .wortlaut av abgabe tag ≠ uebersendungNach252e .stellungAbs2 av abgabe tag ↔
+      av = false ∧ ∃ a, abgabe = some a ∧ a.val.toTag ≤ tag.val.toTag ∧ Exekutionspaket19.mehrAlsEinJahr49 a tag = false) := by
+  cases abgabe with
+  | none => simp [uebersendungNach252e, uebersendung252e]
+  | some a =>
+    by_cases h : tag.val.toTag < a.val.toTag
+    · simp [uebersendungNach252e, uebersendung252e, h]
+      intro _ h2; omega
+    · cases hm : Exekutionspaket19.mehrAlsEinJahr49 a tag <;> cases av <;>
+        simp [uebersendungNach252e, uebersendung252e, h, hm] <;> omega
 
 end AustrianLawLean.EO.Vollzug252a

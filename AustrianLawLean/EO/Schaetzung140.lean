@@ -83,6 +83,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 140 (28 Treffer; nur die er
 * § 140, OGH **RS0002844** (`ECLI:AT:OGH0002:1934:RS0002844`, 1Ob225/34; 2Ob419/54; 3Ob114/85; 3Ob135/88; 3Ob167/26v; 2026-10-28): »Das Exekutionsgericht kann den betreibenden Gläubiger zum Erlage eines Vorschusses auf die Kosten der Liegenschaftsschätzung mit der Androhung auffordern, es werde im Falle des Nichterlages angenommen werden, daß der betreibende Gläubiger mit der Einstellung der Exekution gemäß § 200 Z 3 EO einverstanden sei.« Einordnung: Der Vorschuss auf die Kosten der Schätzung und die Folge seines Nichterlags (§ 200 Z 3) sind nicht modelliert; die Frist des Vorschusses rechnet `rechtzeitig146` mit.
 * § 140, OGH **RS0002863** (`ECLI:AT:OGH0002:1979:RS0002863`, 1Ob757/78; 1Ob771/82; 5Ob683/83; 1Ob679/86; 3Ob131/87 (3Ob132/87, 3Ob133/87); 8Ob2114/96g; 3Ob30/00h; 2Ob72/00b; 8Ob271/00m; 8Ob248/01f; 5Ob303/02y; 3Ob178/03b; 8ObS6/05y; 5Ob230/06v; 3Ob183/07v; 3Ob14/08t; 2Ob142/07g; 3Ob25/09m; 5Ob95/09w; 3Ob50/09p; 3Ob177/11t; 1Ob253/11d; 3Ob188/12m; 1Ob244/14k; 1Ob261/15m; 3Ob89/20i; 4Ob69/21g; 2021-07-27): »Durch den rechtsbegründenden gerichtlichen Akt des Zuschlages wird im Zwangsversteigerungsverfahren das Eigentum der in Exekution gezogenen Liegenschaft an den Ersteher übertragen. Als ursprüngliche Erwerbsart überträgt der Zuschlag Eigentum selbst dann, wenn der Verpflichtete nicht Eigentümer war, sofern der Ersteher nur gutgläubig war.« Einordnung: Betrifft den Zuschlag (§ 237), nicht die Schätzung; nicht modelliert.
 * § 140, OGH **RS0002860** (`ECLI:AT:OGH0002:1936:RS0002860`, 3Ob4/36; 3Ob217/16g; 2017-03-29): »Die von einem Handelsgärtner in Töpfen und anderen Behältnissen gezogenen Pflanzen sind kein Zubehör der Liegenschaft. Die in Grund und Boden verwurzelten Pflanzen sind als Zuwachs ein Bestandteil der Liegenschaft.« Einordnung: Einzelfall zu § 294 ABGB (Pflanzen in Töpfen kein Zubehör, verwurzelte Pflanzen Bestandteil); im Modell Eingabe der Verbindung in `zubehoer140`.
+* § 140, OGH **RS0003780** (`ECLI:AT:OGH0002:1966:RS0003780`, 3Ob124/66; 3Ob12/80; 7Ob508/82; 6Ob127/17w; 2017-08-29): »Als Zubehör einer Liegenschaft widmen kann der Eigentümer der Fahrnisse, auch wenn er nicht Alleineigentümer der Liegenschaft ist; es bedarf hiebei keiner Übergabe der Fahrnisse an den Liegenschaftsmiteigentümer.« Einordnung: Gerechnet in `zubehoer140` über `ABGB.SachenBeweglichkeit.istZugehoerMit294` (Miteigentümer der Liegenschaft, nachgezogen mit EO Paket 13).
 * §§ 140, 141 und 143, OGH **RS0002841** (`ECLI:AT:OGH0002:1984:RS0002841`, 6Ob601/82; 8Ob25/97b; 1Ob79/00z; 9Ob56/11t; 2012-05-29): »Den im Liegenschaftszwangsversteigerungsverfahren gerichtlich bestellten Schätzungsgutachter trifft gegenüber dem späteren Ersteher in Ansehung der gutächtlichen Äußerung zur Schätzwertermittlung keine besondere Sorgfaltspflicht. Selbst auf Fahrlässigkeit beruhende Abweichungen des vom Sachverständigen im Liegenschaftszwangsversteigerungsverfahren ermittelten Schätzwertes von dem unter Beachtung der Schätzungsgrundsätze und dem Wissen und den Erfahrungen der Branchenkundigen zu erwartenden Näherungswert einschließlich einer Toleranzgrenze begründeten mangels Rechtswidrigkeitszusammenhanges keinen Schadenersatzanspruch des späteren Erstehers für Nachteile, die diesem im Vertrauen auf eine weitgehende Annäherung des Schätzwertes an den Verkehrswert der versteigerten Liegenschaft erwachsen sein mögen.« Einordnung: Grenzt den Umfang der Haftung gegenüber dem Ersteher ein (siehe Spannungen); im Modell gehört eine Abweichung innerhalb der Toleranz zur Wertung der Pflichtwidrigkeit in `haftung141`.
 * §§ 140 und 146, OGH **RS0002856** (`ECLI:AT:OGH0002:1951:RS0002856`, 2Ob302/51; 1Ob74/64; 6Ob79/70; 4Ob527/73; 3Ob612/78; 5Ob626/78; 3Ob41/83; 6Ob886/82 (6Ob887/82); 3Ob85/83; 7Ob667/84; 5Ob599/84; 6Ob556/86; 1Ob643/87; 3Ob131/87 (3Ob132/87, 3Ob133/87); 7Ob529/89; 8Ob8/93; 1Ob187/98a; 9Ob288/99i; 7Ob37/08d; 3Ob25/09m; 3Ob102/09k; 2009-06-23): »Der gutgläubige Ersteher erwirbt bei der Zwangsversteigerung alles, was im Schätzungsprotokoll, in den Versteigerungsbedingungen und im Versteigerungsedikt als Zubehör angeführt ist, mögen auch einzelne Sachen einem Dritten gehören.« Einordnung: Betrifft den Erwerb des Erstehers (Zuschlag), nicht die Schätzung; nicht modelliert.
 * § 140, OGH **RS0002816** (`ECLI:AT:OGH0002:1960:RS0002816`, 3Ob467/60; 6Ob79/70; 8Ob8/93; 3Ob33/08m; 2008-04-10): »Festhalten an der Rechtsprechung, dass nach der Beschreibung und Schätzung des Zubehörs im Zwangsversteigerungsverfahren eine Veräußerung von Zubehörstücken grundsätzlich unzulässig ist; ebenso auch Exekution nach § 346 EO.« Einordnung: Folge der Beschreibung des Zubehörs (Veräußerungsverbot), zu § 138 Abs 2; nicht eigens modelliert.
@@ -186,14 +187,14 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 140 (28 Treffer; nur die er
 ## Befunde
 
 * **Anordnung und Sollfrist (`anordnung140_beispiele`, `vorAblauf140_grenzen`, `unterlagen140_beispiele`):** Bewilligung am 1. 12. 2026: eine Schätzung bis zum 22. 12. läge vor dem Ablauf der drei Wochen.
-* **Zubehör (`zubehoer140_beispiele`, `beschreibung140_beispiele`, `zubehoer147_beispiele`):** Zubehör nach § 294 ABGB in beiden Lesarten; eine Nebensache eines anderen Eigentümers ist nach dem Wortlaut des § 294 Zugehör, nach der Rechtsprechung kein Zubehör (`offen`); eine nach § 297a ABGB angemerkte Maschine ist kein Zubehör. Dieselbe Wertung entscheidet, ob das Pfandrecht nach § 147 Abs 1 Satz 2 erlischt.
+* **Zubehör (`zubehoer140_beispiele`, `beschreibung140_beispiele`, `zubehoer147_beispiele`):** Zubehör nach § 294 ABGB in beiden Lesarten; eine Nebensache eines anderen Eigentümers ist nach dem Wortlaut des § 294 Zugehör, nach der Rechtsprechung kein Zubehör (`offen`); eine nach § 297a ABGB angemerkte Maschine ist kein Zubehör. Dieselbe Wertung entscheidet, ob das Pfandrecht nach § 147 Abs 1 Satz 2 erlischt. Nachgezogen mit EO Paket 13: Ist der Eigentümer der Nebensache Miteigentümer der Liegenschaft (Eingabe), ist sie nach RS0003780 auch nach der Rechtsprechung Zubehör (`ABGB.SachenBeweglichkeit.istZugehoerMit294`); `zubehoer140` rechnet damit für alle Eingaben wie `Unpfaendbar250.zubehoer252` (§ 252 EO, Satz dort).
 * **Beteiligte (`beteiligt141_beispiele`, `beteiligt141_wie_146`, `beteiligt141_superaedifikat`, `einvernahme146_beispiele`):** Außer beim Superädifikat sind zur Befundaufnahme, zur Bekanntgabe und zur Aufforderung dieselben Personen beteiligt wie bei der Einvernahme nach § 146 (für alle Personen).
 * **Gutachten und Haftung (`sachverstaendige141_beispiele`, `oeffnen141_beispiele`, `gutachten141_beispiele`, `haftung141_beispiele`):** Ohne Gebäude ist das Bild nach den beiden Lesarten `offen`.
 * **Öffnen mit § 26 und § 26a (`zeugen141_beispiele`):** Beim erlaubten Öffnen ohne Anwesende sind zwei Zeugen beizuziehen und ist der Gläubiger zum Kostenvorschuss aufzufordern; gerechnet sind von dem sinngemäßen Verweis § 26 Abs 1 Satz 3 und § 26a Abs 2 Satz 1, bei der Besichtigung nach § 176 Abs 3 Satz 2 rechnet `EO.Edikt167` mit denselben Funktionen (`Edikt167.zeugen176`, `Edikt167.vorschuss176`).
 * **Zwei Jahre (`unterbleiben142_grenzen`, `zubehoer142_beispiele`, `folge142_beispiele`):** Stichtag 15. 12. 2024: Entscheidung am 15. 12. 2026 innerhalb, am 16. 12. nicht; Stichtag 29. 2. 2024: bis 28. 2. 2026.
 * **Umfang (`ermitteln143_beispiele`):** Geht eine Last von Rechts wegen über, ist nur der Wert mit der Last zu ermitteln.
 * **Fristen (`erklaerung144_feiertag`, `ergaenzung145_grenzen`, `rechtzeitig146_feiertag`):** Fristende am Feiertag 8. 12. 2026: am 9. 12. `offen` (§ 126 Abs 2 ZPO), ab 10. 12. abgelaufen.
-* **Beschreibung des Zubehörs, nachgezogen mit EO Paket 13 (`schritt140_beispiele`, `schritt140_wie_253`):** § 140 Abs 3 Satz 2 rechnet über `Pfaendung253` (§ 253 `NOR40237113`, § 254 `NOR12038132`, § 257 `NOR40237115`): Ist das Zubehör sicher zu beschreiben, macht der Sachverständige für alle Angaben dieselben Angaben wie im Pfändungsprotokoll und legt es vor; das Gericht merkt nur bereits gepfändetes Zubehör an. Ist die Zubehöreigenschaft offen, werden die Pflichten `offen`. Nicht gerechnet sind § 253 Abs 1 Satz 3 (Pfändungsmarken), Abs 3 (Rechte Dritter) und Abs 4 (Verständigung, Ablichtung): ob sie bei der Beschreibung durch den Sachverständigen ‚sinngemäß‘ passen, lässt der Text offen.
+* **Beschreibung des Zubehörs, nachgezogen mit EO Paket 13 (`schritt140_beispiele`, `schritt140_wie_253`, `schritt140_wie_254_257`):** § 140 Abs 3 Satz 2 rechnet über `Pfaendung253` (§ 253 `NOR40237113`, § 254 `NOR12038132`, § 257 `NOR40237115`): Ist das Zubehör sicher zu beschreiben, macht der Sachverständige für alle Angaben dieselben Angaben wie im Pfändungsprotokoll und legt es vor; das Gericht merkt nur bereits gepfändetes Zubehör an. Ist die Zubehöreigenschaft offen, werden die Pflichten `offen`. Nicht gerechnet sind § 253 Abs 1 Satz 3 (Pfändungsmarken), Abs 3 (Rechte Dritter) und Abs 4 (Verständigung, Ablichtung): ob sie bei der Beschreibung durch den Sachverständigen ‚sinngemäß‘ passen, lässt der Text offen.
 * **Versteigerungsbedingungen (`festlegung146_taxativ`, `festlegung146_beispiele`):** Bei offenkundigem höherem Erlös in den Fällen der Z 1 bis 3a auch ohne Antrag; Z 4 und 5 nie von Amts wegen und nie ohne Zustimmung.
 
 **Annahmen:**
@@ -203,7 +204,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 140 (28 Treffer; nur die er
 
 ## Mutationstest
 
-`tools/mutiere.py` (20. Dezember 2026, `-j 1`): 114 Mutanten, 96 gültig, 91 getötet, 5 überlebt, 18 ungültig (Fehler in einer Definition). Ein Überlebender war echt (`zweiJahre142`: ‚≤‘ statt ‚<‘ bei der Entscheidung am Stichtag); seither prüft `unterbleiben142_grenzen` diesen Tag, Nachlauf `--def zweiJahre142`: 7 Mutanten, 6 gültig, 6 getötet. Die übrigen 4 sind gleichwertig: sie vertauschen symmetrische Argumente (`beide5b` in `gutachten141`, `Wertung.und` in `ergaenzung145` und `festlegungNach146`, `Wertung.oder` in `festlegungNach146`). Nachlauf 21. Dezember 2026 für § 141 Abs 3a Satz 2 (`--def zeugen141 --def vorschuss141`): 12 Mutanten, 10 gültig, 9 getötet, 1 überlebt, 2 ungültig; der Überlebende vertauscht die Argumente von `Vollzugsort25b.zeugenPflicht26` (‚oder‘, gleichwertig). Der Satz ist `zeugen141_beispiele`; `EO.Edikt167` ruft die beiden Funktionen für § 176 Abs 3 Satz 2 auf. Nachlauf mit EO Paket 13 für § 140 Abs 3 Satz 2 (`--def schritt140`, Verzeichnis `~/scratch/mut/eo/Schaetzung140-p13`): 8 Mutanten, 5 gültig, 5 getötet, 0 überlebt, 3 ungültig.
+`tools/mutiere.py` (20. Dezember 2026, `-j 1`): 114 Mutanten, 96 gültig, 91 getötet, 5 überlebt, 18 ungültig (Fehler in einer Definition). Ein Überlebender war echt (`zweiJahre142`: ‚≤‘ statt ‚<‘ bei der Entscheidung am Stichtag); seither prüft `unterbleiben142_grenzen` diesen Tag, Nachlauf `--def zweiJahre142`: 7 Mutanten, 6 gültig, 6 getötet. Die übrigen 4 sind gleichwertig: sie vertauschen symmetrische Argumente (`beide5b` in `gutachten141`, `Wertung.und` in `ergaenzung145` und `festlegungNach146`, `Wertung.oder` in `festlegungNach146`). Nachlauf 21. Dezember 2026 für § 141 Abs 3a Satz 2 (`--def zeugen141 --def vorschuss141`): 12 Mutanten, 10 gültig, 9 getötet, 1 überlebt, 2 ungültig; der Überlebende vertauscht die Argumente von `Vollzugsort25b.zeugenPflicht26` (‚oder‘, gleichwertig). Der Satz ist `zeugen141_beispiele`; `EO.Edikt167` ruft die beiden Funktionen für § 176 Abs 3 Satz 2 auf. Nachlauf mit EO Paket 13 für § 140 Abs 3 Satz 2 (`--def schritt140`, Verzeichnis `~/scratch/mut/eo/Schaetzung140-p13`): 8 Mutanten, 5 gültig, 5 getötet, 0 überlebt, 3 ungültig; nach dem Review mit den allquantifizierten Sätzen `schritt140_wie_253` und `schritt140_wie_254_257` erneut 8, 5, 5, 0, 3. Nachlauf mit EO Paket 13 für `zubehoer140` (Option `--def`, Verzeichnis `~/scratch/mut/eo/Schaetzung140z`): 8 Mutanten, 8 gültig, 7 getötet, 1 überlebt; der Überlebende ist gleichwertig (negiertes Miteigentum in der Lesart des Wortlauts, die es nicht liest).
 
 ## Nicht modelliert
 
@@ -265,12 +266,13 @@ def unterlagen140 (g : Gegenstand97) : Pflichtiger140 → Ausgang
   | .sonstiger => .nichtGeregelt
   | _ => liegenschaft238 g .besteht
 
-/-- **§ 140 Abs 3 Satz 1 mit §§ 294 bis 297a ABGB:** Ist die Sache Zubehör der Liegenschaft? Eine Maschine mit wirksamer Anmerkung nach § 297a ABGB gilt nicht als Zugehör (`ABGB.SachenBeweglichkeit.keinZugehoer297a`): `nein`. Sonst nach § 294 ABGB (`ABGB.SachenBeweglichkeit.istZugehoer294`) in beiden Lesarten (Wortlaut: Zuwachs oder bestimmte Nebensache; Rechtsprechung: Nebensache, kein Bestandteil, räumlich zugeordnet, gleicher Eigentümer): stimmen sie überein, deren Ergebnis, sonst `offen`.
+/-- **§ 140 Abs 3 Satz 1 mit §§ 294 bis 297a ABGB:** Ist die Sache Zubehör der Liegenschaft? Eine Maschine mit wirksamer Anmerkung nach § 297a ABGB gilt nicht als Zugehör (`ABGB.SachenBeweglichkeit.keinZugehoer297a`): `nein`. Sonst nach § 294 ABGB (`ABGB.SachenBeweglichkeit.istZugehoerMit294`) in beiden Lesarten (Wortlaut: Zuwachs oder bestimmte Nebensache; Rechtsprechung: Nebensache, kein Bestandteil, räumlich zugeordnet, gleicher Eigentümer oder Eigentümer, der Miteigentümer der Liegenschaft ist, Tatsache, RS0003780): stimmen sie überein, deren Ergebnis, sonst `offen`.
     * @key p140/abs3/satz1 -/
-def zubehoer140 (v : ABGB.SachenBeweglichkeit.Verbindung294) (maschineAngemerkt : Bool) : Wertung :=
+def zubehoer140 (v : ABGB.SachenBeweglichkeit.Verbindung294) (miteigentuemer maschineAngemerkt : Bool) : Wertung :=
   if ABGB.SachenBeweglichkeit.keinZugehoer297a maschineAngemerkt = .ja then .nein
   else
-    match ABGB.SachenBeweglichkeit.istZugehoer294 .wortlaut v, ABGB.SachenBeweglichkeit.istZugehoer294 .zubehoerNachRechtsprechung v with
+    match ABGB.SachenBeweglichkeit.istZugehoerMit294 .wortlaut v miteigentuemer,
+      ABGB.SachenBeweglichkeit.istZugehoerMit294 .zubehoerNachRechtsprechung v miteigentuemer with
     | true, true => .ja
     | false, false => .nein
     | _, _ => .offen
@@ -665,18 +667,19 @@ theorem unterlagen140_beispiele :
     unterlagen140 .liegenschaft .behoerde = .besteht ∧ unterlagen140 .liegenschaft .sonstiger = .nichtGeregelt ∧
     unterlagen140 .superaedifikat .behoerde = .offen := by decide
 
-/-- **§ 140 Abs 3 mit §§ 294 und 297a ABGB:** Eine zum fortdauernden Gebrauch bestimmte, räumlich zugeordnete Nebensache desselben Eigentümers ist Zubehör; gehört sie einem anderen, nach dem Wortlaut des § 294 Zugehör, nach der Rechtsprechung nicht (`offen`); ein Zuwachs, der Bestandteil ist, ebenso `offen`; keine Beziehung: `nein`; eine angemerkte Maschine: `nein`. -/
+/-- **§ 140 Abs 3 mit §§ 294 und 297a ABGB:** Eine zum fortdauernden Gebrauch bestimmte, räumlich zugeordnete Nebensache desselben Eigentümers ist Zubehör; gehört sie einem anderen, nach dem Wortlaut des § 294 Zugehör, nach der Rechtsprechung nicht (`offen`), außer ihr Eigentümer ist Miteigentümer der Liegenschaft (RS0003780: `ja`); ein Zuwachs, der Bestandteil ist, ebenso `offen`; keine Beziehung: `nein`; eine angemerkte Maschine: `nein`. -/
 theorem zubehoer140_beispiele :
-    zubehoer140 ⟨false, true, false, true, true⟩ false = .ja ∧ zubehoer140 ⟨false, true, false, true, false⟩ false = .offen ∧
-    zubehoer140 ⟨true, false, true, true, true⟩ false = .offen ∧ zubehoer140 ⟨false, false, false, false, false⟩ false = .nein ∧
-    zubehoer140 ⟨false, true, false, true, true⟩ true = .nein := by decide
+    zubehoer140 ⟨false, true, false, true, true⟩ false false = .ja ∧ zubehoer140 ⟨false, true, false, true, false⟩ false false = .offen ∧
+    zubehoer140 ⟨true, false, true, true, true⟩ false false = .offen ∧ zubehoer140 ⟨false, false, false, false, false⟩ false false = .nein ∧
+    zubehoer140 ⟨false, true, false, true, true⟩ false true = .nein ∧
+    zubehoer140 ⟨false, true, false, true, false⟩ true false = .ja := by decide
 
 /-- **§ 140 Abs 3 Satz 1:** Zubehör auf der Liegenschaft ist zu beschreiben und zu schätzen, offenes Zubehör `offen`, kein Zubehör und Sachen außerhalb nicht geregelt; beim Baurecht `offen` (§ 238). -/
 theorem beschreibung140_beispiele :
     beschreibung140 .liegenschaft true .ja = .besteht ∧ beschreibung140 .liegenschaft true .offen = .offen ∧
     beschreibung140 .liegenschaft true .nein = .nichtGeregelt ∧ beschreibung140 .liegenschaft false .ja = .nichtGeregelt ∧
     beschreibung140 .baurecht true .ja = .offen ∧
-    beschreibung140 .liegenschaft true (zubehoer140 ⟨false, true, false, true, true⟩ false) = .besteht := by decide
+    beschreibung140 .liegenschaft true (zubehoer140 ⟨false, true, false, true, true⟩ false false) = .besteht := by decide
 
 /-- **§ 140 Abs 3 Satz 2 (Beispiele):** Zubehör auf der Liegenschaft: der Sachverständige gibt Erlös und Forderung an, die ziffermäßigen Nebengebühren nicht, und legt das Protokoll vor; das Gericht merkt nur bereits gepfändetes Zubehör an, mit Name und Forderung. Zubehöreigenschaft offen: die Pflichten `offen`. Nicht auf der Liegenschaft: nichts. -/
 theorem schritt140_beispiele :
@@ -694,10 +697,32 @@ theorem schritt140_beispiele :
     schritt140 .liegenschaft true .nein true .vorlage = .nichtGeregelt ∧
     schritt140 .baurecht true .ja false .vorlage = .offen := by decide
 
-/-- **§ 140 Abs 3 Satz 2 mit § 253 (für alle Angaben):** Ist das Zubehör sicher zu beschreiben, rechnet jede Angabe des Sachverständigen wie das Pfändungsprotokoll nach § 253 (`Pfaendung253.pflicht253`). -/
-theorem schritt140_wie_253 (a : Pfaendung253.Angabe253) :
-    schritt140 .liegenschaft true .ja false (.angabe a) = Pfaendung253.pflicht253 a := by
-  cases a <;> rfl
+/-- **§ 140 Abs 3 Satz 2 mit § 253 (für alle Eingaben):** Für jeden Gegenstand, jede Lage, jede Wertung des Zubehörs, jede Vorpfändung und jede Angabe: Ist das Zubehör nach Satz 1 zu beschreiben (`beschreibung140` `besteht`), rechnet die Angabe des Sachverständigen wie das Pfändungsprotokoll nach § 253 (`Pfaendung253.pflicht253`); ist die Beschreibung `offen`, wird eine Pflicht `offen`, der Ausschluss bleibt; sonst sagt Satz 2 nichts. -/
+theorem schritt140_wie_253 (g : Gegenstand97) (aufLiegenschaft : Bool) (zubehoer : Wertung) (bereitsGepfaendet : Bool)
+    (a : Pfaendung253.Angabe253) :
+    (beschreibung140 g aufLiegenschaft zubehoer = .besteht →
+      schritt140 g aufLiegenschaft zubehoer bereitsGepfaendet (.angabe a) = Pfaendung253.pflicht253 a) ∧
+    (beschreibung140 g aufLiegenschaft zubehoer = .offen →
+      schritt140 g aufLiegenschaft zubehoer bereitsGepfaendet (.angabe a) =
+        (if Pfaendung253.pflicht253 a = .besteht then .offen else Pfaendung253.pflicht253 a)) ∧
+    (beschreibung140 g aufLiegenschaft zubehoer ≠ .besteht → beschreibung140 g aufLiegenschaft zubehoer ≠ .offen →
+      schritt140 g aufLiegenschaft zubehoer bereitsGepfaendet (.angabe a) = .nichtGeregelt) := by
+  refine ⟨fun h => ?_, fun h => ?_, fun h1 h2 => ?_⟩
+  · simp only [schritt140, h]
+  · simp only [schritt140, h]; cases a <;> rfl
+  · simp only [schritt140]
+    cases hb : beschreibung140 g aufLiegenschaft zubehoer <;> simp_all <;> cases a <;> rfl
+
+/-- **§ 140 Abs 3 Satz 2 mit §§ 254 und 257 (für alle Eingaben):** Ist das Zubehör nach Satz 1 zu beschreiben, legt der Sachverständige das Protokoll vor (`Pfaendung253.vorlage254`) und merkt das Gericht genau das bereits gepfändete Zubehör an (`Pfaendung253.weg257`); sagt Satz 1 nichts, sagt auch Satz 2 nichts. -/
+theorem schritt140_wie_254_257 (g : Gegenstand97) (aufLiegenschaft : Bool) (zubehoer : Wertung) (bereitsGepfaendet : Bool) :
+    (beschreibung140 g aufLiegenschaft zubehoer = .besteht →
+      schritt140 g aufLiegenschaft zubehoer bereitsGepfaendet .vorlage = Pfaendung253.vorlage254 true ∧
+      schritt140 g aufLiegenschaft zubehoer bereitsGepfaendet .anmerkung = Pfaendung253.weg257 bereitsGepfaendet .anmerkung) ∧
+    (beschreibung140 g aufLiegenschaft zubehoer = .nichtGeregelt →
+      ∀ s, schritt140 g aufLiegenschaft zubehoer bereitsGepfaendet s = .nichtGeregelt) := by
+  refine ⟨fun h => ?_, fun h s => ?_⟩
+  · refine ⟨?_, ?_⟩ <;> simp [schritt140, h]
+  · simp only [schritt140, h]
 
 /-- **§ 141 Abs 2:** Verschiedene Arten von Grundstücken und Beiziehung unerlässlich: besondere Sachverständige; offen `offen`; nicht unerlässlich oder nur eine Art: nicht geregelt. -/
 theorem sachverstaendige141_beispiele :
@@ -864,7 +889,7 @@ theorem zubehoer147_beispiele :
     feststellung147 true = .besteht ∧ feststellung147 false = .nichtGeregelt ∧
     erloeschen147 true .ja = .besteht ∧ erloeschen147 true .offen = .offen ∧ erloeschen147 true .nein = .nichtGeregelt ∧
     erloeschen147 false .ja = .nichtGeregelt ∧
-    erloeschen147 true (zubehoer140 ⟨false, true, false, true, false⟩ false) = .offen ∧
+    erloeschen147 true (zubehoer140 ⟨false, true, false, true, false⟩ false false) = .offen ∧
     schritt147 true .gericht false .einvernahmeFahrnisglaeubiger = .besteht ∧
     schritt147 true .gericht false .einvernahmeVersteigerungsglaeubiger = .besteht ∧
     schritt147 true .gericht false .stellungnahme = .nichtGeregelt ∧

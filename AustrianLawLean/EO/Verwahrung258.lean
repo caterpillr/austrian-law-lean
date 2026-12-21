@@ -61,7 +61,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 258 (15 Treffer; nur die ersten zehn gespeichert und gelesen), § 259 (19 Treffer; nur die ersten zehn gespeichert und gelesen), § 260 (2 Treffer), § 261 (7 Treffer), § 262 (23 Treffer; nur die ersten zehn gespeichert und gelesen), § 263 (2 Treffer). Nicht abgefragt: VwGH und VfGH. Gerichte zweiter Instanz unter den gespeicherten Treffern: OLG Wien (RW0000507).
 
-Frühere Fassungen (Geltung nach RIS): § 258 lautete von 1. 8. 1989 bis 30. 6. 2021 (`NOR12021182`) in Abs 1 Satz 3 ‚Zur Entscheidung über diese Klage ist vom Beginne des Executionsvollzuges an das Executionsgericht zuständig.‘, sonst wie heute; ältere Fassungen sind im RIS nicht abrufbar. § 259 lautete von 1. 7. 1914 bis 30. 6. 1996 (`NOR12021183`) in Abs 1 ‚Die Pfandstücke, mit Ausnahme des beim Verpflichteten vorgefundenen Geldes, sind auf Antrag des betreibenden Gläubigers in Verwahrung zu nehmen. Mangels eines solchen Antrages ist die geschehene Pfändung in einer für jedermann leicht erkennbaren Weise ersichtlich zu machen.‘, der Gläubiger konnte nur ‚mit Zustimmung des Verpflichteten‘ Verwahrer werden; von 1. 7. 1996 bis 31. 12. 2003 (`NOR12038136`) kamen Abs 1 wie heute, die Transportmittel und die Auktionshalle hinzu; ab 1. 1. 2004 (`NOR40041578`) die Zustimmung nur bei höherem Erlös. Den Rekursausschluss des heutigen Abs 2 Satz 2 enthielt keine dieser Fassungen. § 260 lautete von 1. 7. 1914 bis 30. 6. 1996 (`NOR12021184`) ohne den heutigen Satz 1, von 1. 7. 1996 bis 30. 6. 2021 (`NOR12038137`) wie heute. § 261 Abs 1 lautete von 31. 7. 1929 bis 30. 6. 1996 (`NOR12021185`) und von 1. 7. 1996 bis 30. 6. 2021 (`NOR12038138`) wie heute. § 262 lautete von 1. 1. 1898 bis 30. 6. 1996 (`NOR12021186`) und bis 30. 6. 2021 (`NOR12038139`) wie heute, § 263 von 1. 1. 1898 bis 30. 6. 2021 (`NOR12021187`).
+Frühere Fassungen (Geltung nach RIS): § 258 lautete von 1. 8. 1989 bis 30. 6. 2021 (`NOR12021182`) in Abs 1 Satz 3 ‚Zur Entscheidung über diese Klage ist vom Beginne des Executionsvollzuges an das Executionsgericht zuständig.‘, sonst wie heute; ältere Fassungen sind im RIS nicht abrufbar. § 259 lautete von 1. 7. 1914 bis 30. 6. 1996 (`NOR12021183`) in Abs 1 ‚Die Pfandstücke, mit Ausnahme des beim Verpflichteten vorgefundenen Geldes, sind auf Antrag des betreibenden Gläubigers in Verwahrung zu nehmen. Mangels eines solchen Antrages ist die geschehene Pfändung in einer für jedermann leicht erkennbaren Weise ersichtlich zu machen.‘, der Gläubiger konnte nur ‚mit Zustimmung des Verpflichteten‘ Verwahrer werden; von 1. 7. 1996 bis 31. 12. 2003 (`NOR12038136`) kamen Abs 1 wie heute, die Transportmittel und die Auktionshalle hinzu; von 1. 1. 2004 bis 1. 1. 2017 (`NOR40041578`) die Zustimmung nur bei höherem Erlös; von 2. 1. 2017 bis 30. 6. 2021 (`NOR40187903`) Abs 1a. Den Rekursausschluss des heutigen Abs 2 Satz 2 enthielt keine dieser Fassungen; er steht erst seit 1. 7. 2021 im Text (`NOR40233765`, bis 26. 7. 2021, dann `NOR40237117` wie heute). § 260 lautete von 1. 7. 1914 bis 30. 6. 1996 (`NOR12021184`) ohne den heutigen Satz 1, von 1. 7. 1996 bis 30. 6. 2021 (`NOR12038137`) wie heute. § 261 Abs 1 lautete von 31. 7. 1929 bis 30. 6. 1996 (`NOR12021185`) und von 1. 7. 1996 bis 30. 6. 2021 (`NOR12038138`) wie heute. § 262 lautete von 1. 1. 1898 bis 30. 6. 1996 (`NOR12021186`) und bis 30. 6. 2021 (`NOR12038139`) wie heute, § 263 von 1. 1. 1898 bis 30. 6. 2021 (`NOR12021187`).
 
 Rechtssätze im Wortlaut:
 * § 258, OGH **RS0132166** (`ECLI:AT:OGH0002:2018:RS0132166`, 3Ob36/18t; 6Ob138/25z; 2026-10-20): »Im Verfahren über die Zwangsversteigerung eines Superädifikats, das nach allgemeinen Regeln ein unselbstständiger Bestandteil wäre (Einfamilienhaus), ist § 258 EO (Pfandvorrechtsklage) nicht anwendbar; die Exekution auf solche Superädifikate ist seit der EO-Novelle 2000 ausdrücklich den Bestimmungen über die Exekution auf unbewegliches Vermögen unterstellt.« Einordnung: Umfang: § 258 gilt nicht in der Zwangsversteigerung eines Superädifikats (Exekution auf das unbewegliche Vermögen); `widerspruchNach258` und `klage258` rechnen nur die Fahrnisexekution; nicht eigens gerechnet.
@@ -137,7 +137,7 @@ Rechtssätze im Wortlaut:
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **‚kleine Gegenstände, insbesondere …‘ (§ 259 Abs 1a):** Ob ein genannter Gegenstand auch klein sein muss, bleibt offen: Lesart `Lesart259` (`erlag259_lesarten`); ausgeschlossen ist die Eignung nach Abs 1a nie (`erlag259_nie_ausgeschlossen`).
+* **‚kleine Gegenstände, insbesondere …‘ (§ 259 Abs 1a):** Ein kleiner Gegenstand eignet sich stets, auch ein nicht wertvoller Bild- oder Tonträger: ‚wertvoll‘ beschreibt nur ein Beispiel nach ‚insbesondere‘ (`erlag259_klein`). Ob ein genannter Gegenstand auch klein sein muss, bleibt offen: Lesart `Lesart259` (`erlag259_lesarten`); ausgeschlossen ist die Eignung nach Abs 1a nie (`erlag259_nie_ausgeschlossen`).
 * **‚sofern sich … eignen, … sonst‘ (§ 259 Abs 3 Satz 1):** Anstalt und Verwahrer nur, wenn sich die Sachen nicht zum Erlag eignen (`sonst259`); die Auktionshalle ‚auch‘, unabhängig davon (`art259_beispiele`).
 * **‚Anstalt‘ (§ 259 Abs 5):** Abs 5 nennt die Anstalt ohne ‚unter staatlicher Aufsicht‘; das Modell zählt die Auktionshalle über Abs 3 Satz 6 dazu (Annahme, `ohneBeschluss259`).
 * **‚ohne Zustimmung des Verpflichteten und der betreibenden Gläubiger‘ (§ 260 Satz 2):** Wer zu verständigen ist, wenn nur einer nicht zugestimmt hat: Lesart `Lesart260` (`verwahrer260_lesarten`).
@@ -151,7 +151,7 @@ Das Modul `Verwahrung258` bildet §§ 258 bis 263 EO in Definitionen und Sätzen
 
 * **§ 258 mit § 37 (`widerspruch258_wie_37`):** Für alle Wertungen rechnet der Widerspruch des Hypothekargläubigers gegen die Pfändung von Zubehör nach der Rechtsprechung wie die Widerspruchsklage nach § 37 beim Zubehör.
 * **§ 259 Abs 2 Satz 2 mit § 65 (`rekurs259_ausgeschlossen`):** Für alle Sichten und Wertungen ist der Rekurs gegen die Bewilligung der Verwahrung ausgeschlossen.
-* **§ 259 Abs 1a (`erlag259_nie_ausgeschlossen`):** Für alle Lesarten, Wertungen und Gegenstände schließt Abs 1a die Eignung zum Erlag nie aus.
+* **§ 259 Abs 1a (`erlag259_klein`, `erlag259_nie_ausgeschlossen`):** Für alle Lesarten und Gegenstände eignet sich ein kleiner Gegenstand; für alle Wertungen schließt Abs 1a die Eignung zum Erlag nie aus.
 * **§ 259 Abs 3 Satz 2 und 3 (`glaeubigerVerwahrer259_grenzen`):** Erlös gleich der Forderung: keine Zustimmung nötig; ein Cent mehr: nur mit Zustimmung.
 * **§ 261 Abs 3 (`wert261_pfaendungstag`):** Für alle Mengen und Kursreihen hängt der Wert nur vom Kurs des Pfändungstages ab.
 * **Fristende auf einem Feiertag (`ausfolgung261_feiertag`, `ausfolgung261_grenze`):** Pfändung am 30. 11. 2026: Ausfolgung bis zum Feiertag 8. 12. gesperrt, am 9. 12. `offen`, ab 10. 12. frei; ohne Feiertag (2. 3. 2026) gesperrt bis 10. 3., frei am 11. 3.
@@ -163,15 +163,17 @@ Das Modul `Verwahrung258` bildet §§ 258 bis 263 EO in Definitionen und Sätzen
 * Kodierung: Pflicht oder Rechtsfolge = `besteht`; ‚kann‘ = Befugnis (`besteht`); ‚nur‘, ‚erforderlich‘ = notwendige Bedingung (fehlt sie, `ausgeschlossen`); ‚nicht widersprechen‘, ‚kein Rekurs zulässig‘, ‚darf … nicht‘ = `ausgeschlossen`; Schweigen des Textes = ‚nicht geregelt‘.
 * Beträge in Cent, Kurse in Cent je Einheit. Besitz, Recht, Antrag, Transport, Zeitpunkt des Antrags, Zustimmungen, Entscheidung des Leiters, Zahl der Gläubiger, Behauptung, Weisung, Ablieferung, Gewahrsame und Bestellung sind Tatsachen; Eignung, Größe, Wert eines Bild- oder Tonträgers, Ausschluss nach § 274 Abs 3, Bescheinigung, unzulässig machendes Recht, Zweifel, geeignete Gründe und Beschaffenheit des Falles sind Wertungen.
 * Tage als `KalenderTag`; die Sperre des § 261 Abs 5 über `Saeumnis55a.fristEnde56` ab der Pfändung.
-* Unmögliche Eingaben ergeben `none`: kein Gläubiger (`weg261`, `zahlungNach261`, `verteilung261`), eine Forderung von null Cent (`glaeubigerVerwahrer259`, `umfang263`, `stattgabe263`), ein Tag vor der Pfändung (`ausfolgung261`).
+* Unmögliche Eingaben ergeben `none`: kein Gläubiger (`weg261`, `zahlungNach261`, `verteilung261`), eine Forderung von null Cent (`glaeubigerVerwahrer259`, `stattgabe263`); `umfang263` gibt `none` auch, wenn Satz 1 keinen Betrag festlegt (Voraussetzung fehlt, Wert null), ein Tag vor der Pfändung (`ausfolgung261`).
 
 ## Mutationstest
 
 Werkzeug `tools/mutiere.py` mit `-j 1`, Verzeichnis `~/scratch/mut/eo/Verwahrung258`. Erster Lauf: 175 Mutanten, 144 gültig, 132 getötet, 12 überlebt, 31 ungültig (Fehler in einer Definition). Fünf Überlebende waren echt: `rekurs259` mit `offen` statt `nein` für die Abweisung (zwei Stellen), `wert261` mit Division statt Multiplikation und `verteilung261` mit falscher Behandlung eines einzigen Gläubigers bei der Verteilung zugleich (zwei Mutanten); seither prüfen `rekurs259_beispiele`, `wert261_beispiel` und `verteilung261_beispiele` diese Fälle. Nachlauf `--def rekurs259 --def wert261 --def verteilung261`: 18 Mutanten, 14 gültig, 14 getötet, 0 überlebt, 4 ungültig. Die übrigen sieben Überlebenden sind gleichwertig:
 
 * `zahlung261`, `vorschriften262` und `pfandrecht262` mit vertauschten Sichten: `beide5b` ist symmetrisch.
-* `streitgenossen258` mit vertauschten Argumenten von `Einwendungen35.streitgenossen37` und `erlag259` mit vertauschten Argumenten von `Wertung.und`: beide Verknüpfungen sind symmetrisch.
+* `streitgenossen258` mit vertauschten Argumenten von `Einwendungen35.streitgenossen37` und `erlag259` mit vertauschten Argumenten von `Wertung.oder`: beide Verknüpfungen sind symmetrisch.
 * `widerspruch258` mit verneintem Zubehör und `zahlung261` mit verneinter Ablieferung in der Sicht des Wortlauts: diese Sicht liest die Tatsache nicht.
+
+Nachlauf nach dem Review (`erlag259` ohne ‚wertvoll‘ als Voraussetzung, `umfang263` mit `none`), `--def erlag259 --def umfang263`: 11 Mutanten, 9 gültig, 8 getötet, 1 überlebt, 2 ungültig; der Überlebende vertauscht die Argumente von `Wertung.oder` (gleichwertig).
 
 Ohne gültigen Mutanten blieben `verbindung259`, `sonst259`, `alsAnstalt259` und `bestellung260` (reine Muster); ihre Werte prüfen `art259_beispiele` und `verwahrer260_lesarten`.
 
@@ -289,13 +291,13 @@ inductive Lesart259 where
   | kleinErforderlich
   deriving DecidableEq, Repr
 
-/-- **§ 259 Abs 1a (je Lesart):** Eignet sich der Gegenstand nach Abs 1a zum gerichtlichen Erlag? Kleine Gegenstände (Wertung): `besteht`; in der Lesart `Lesart259.beispieleGenuegen` auch jeder genannte Gegenstand (Bild- und Tonträger nur, wenn wertvoll). Für andere Gegenstände sagt Abs 1a nichts (die Eignung bleibt eine Wertung des Abs 3 Satz 1).
+/-- **§ 259 Abs 1a (je Lesart):** Eignet sich der Gegenstand nach Abs 1a zum gerichtlichen Erlag? Kleine Gegenstände (Wertung): `besteht`; in der Lesart `Lesart259.beispieleGenuegen` auch jeder genannte Gegenstand ohne Rücksicht auf die Größe (beim Bild- und Tonträger der wertvolle; ein kleiner, nicht wertvoller ist als kleiner Gegenstand geeignet, denn ‚wertvoll‘ beschreibt nur das Beispiel nach ‚insbesondere‘). Für andere Gegenstände sagt Abs 1a nichts (die Eignung bleibt eine Wertung des Abs 3 Satz 1).
     * @key p259/abs1a -/
 def erlag259 (l : Lesart259) (klein : Wertung) : Gegenstand259 → Ausgang
   | .anderer => folgeWenn klein
   | .bildTontraeger w => match l with
-    | .beispieleGenuegen => folgeWenn w
-    | .kleinErforderlich => folgeWenn (Wertung.und klein w)
+    | .beispieleGenuegen => folgeWenn (Wertung.oder klein w)
+    | .kleinErforderlich => folgeWenn klein
   | _ => match l with
     | .beispieleGenuegen => .besteht
     | .kleinErforderlich => folgeWenn klein
@@ -539,11 +541,18 @@ def pfandrecht262 (g : Gewahrsame262) (verzeichnet : Bool) (b : Beschreibung253)
 
 /-! ## Einschränkung der Pfändung (§ 263) -/
 
-/-- **§ 263 Satz 1:** Kann der Verpflichtete beim Exekutionsgericht die Einschränkung der Pfändung auf die Sache beantragen, und für welchen Teil der Forderung (Cent)? Hat der betreibende Gläubiger die Sache in seiner Gewahrsame und steht ihm daran ein Pfand- oder Zurückbehaltungsrecht für die zu vollstreckende Forderung zu (Tatsachen): Befugnis ‚soweit diese Forderung durch die Sache gedeckt ist‘, also bis zum kleineren Betrag aus Wert und Forderung; ist nichts gedeckt (Wert null) oder fehlt die Voraussetzung, sagt Satz 1 nichts (`some 0`). Forderung null: `none`.
+/-- **§ 263 Satz 1:** Kann der Verpflichtete beim Exekutionsgericht die Einschränkung der Pfändung auf die Sache beantragen, und für welchen Teil der Forderung (Cent)? Hat der betreibende Gläubiger die Sache in seiner Gewahrsame und steht ihm daran ein Pfand- oder Zurückbehaltungsrecht für die zu vollstreckende Forderung zu (Tatsachen): Befugnis ‚soweit diese Forderung durch die Sache gedeckt ist‘, also bis zum kleineren Betrag aus Wert und Forderung; `none`, wenn Satz 1 keinen Betrag festlegt: die Voraussetzung fehlt, nichts ist gedeckt (Wert null) oder es gibt keine Forderung (null Cent, unmöglich) (`umfang263_none`).
     * @key p263/t1/satz1 -/
 def umfang263 (gewahrsamePfand : Bool) (wert forderung : Nat) : Option Nat :=
-  if forderung = 0 then none
-  else if gewahrsamePfand then some (min wert forderung) else some 0
+  if forderung = 0 || wert = 0 || !gewahrsamePfand then none
+  else some (min wert forderung)
+
+/-- **§ 263 Satz 1 (für alle Eingaben):** Satz 1 legt genau dann keinen Betrag fest, wenn Gewahrsame und Pfand- oder Zurückbehaltungsrecht fehlen, die Sache wertlos ist oder keine Forderung besteht; sonst ist der Betrag nie größer als Wert und Forderung. -/
+theorem umfang263_none (g : Bool) (w f : Nat) :
+    (umfang263 g w f = none ↔ (g = false ∨ w = 0 ∨ f = 0)) ∧
+    ∀ b, umfang263 g w f = some b → b ≤ w ∧ b ≤ f ∧ 0 < b := by
+  unfold umfang263
+  cases g <;> by_cases hw : w = 0 <;> by_cases hf : f = 0 <;> simp [hw, hf] <;> omega
 
 /-- Wie ‚auch diese Forderung durch die Sache gedeckt‘ zu lesen ist (§ 263 Satz 2; Wortlautfrage, keine Voreinstellung). -/
 inductive Lesart263 where
@@ -601,15 +610,25 @@ theorem verwahrung259_beispiele :
     vorbereitung259 (verwahrung259 false .offen false false) false = .offen ∧
     vorbereitung259 (verwahrung259 true .ja true false) false = .nichtGeregelt := by decide
 
-/-- **§ 259 Abs 1a (Lesarten):** Ein großes Musikinstrument eignet sich in der Lesart der Beispiele, in der Lesart ‚klein erforderlich‘ sagt Abs 1a nichts; ein kleines Buch in beiden; ein nicht wertvoller Bild- oder Tonträger in keiner; ein anderer kleiner Gegenstand in beiden. -/
+/-- **§ 259 Abs 1a (Lesarten):** Ein großes Musikinstrument eignet sich in der Lesart der Beispiele, in der Lesart ‚klein erforderlich‘ sagt Abs 1a nichts; ein kleines Buch in beiden; ein kleiner, nicht wertvoller Bild- oder Tonträger in beiden; ein großer, wertvoller nur in der Lesart der Beispiele; ein großer, nicht wertvoller in keiner; ein anderer kleiner Gegenstand in beiden. -/
 theorem erlag259_lesarten :
     erlag259 .beispieleGenuegen .nein .musikinstrument = .besteht ∧
     erlag259 .kleinErforderlich .nein .musikinstrument = .nichtGeregelt ∧
     erlag259 .beispieleGenuegen .ja .buch = .besteht ∧ erlag259 .kleinErforderlich .ja .buch = .besteht ∧
-    erlag259 .beispieleGenuegen .ja (.bildTontraeger .nein) = .nichtGeregelt ∧
-    erlag259 .kleinErforderlich .ja (.bildTontraeger .nein) = .nichtGeregelt ∧
-    erlag259 .kleinErforderlich .ja (.bildTontraeger .ja) = .besteht ∧
+    erlag259 .beispieleGenuegen .ja (.bildTontraeger .nein) = .besteht ∧
+    erlag259 .kleinErforderlich .ja (.bildTontraeger .nein) = .besteht ∧
+    erlag259 .beispieleGenuegen .nein (.bildTontraeger .ja) = .besteht ∧
+    erlag259 .kleinErforderlich .nein (.bildTontraeger .ja) = .nichtGeregelt ∧
+    erlag259 .beispieleGenuegen .nein (.bildTontraeger .nein) = .nichtGeregelt ∧
+    erlag259 .beispieleGenuegen .offen (.bildTontraeger .nein) = .offen ∧
     erlag259 .beispieleGenuegen .ja .anderer = .besteht ∧ erlag259 .kleinErforderlich .offen .anderer = .offen := by decide
+
+/-- **§ 259 Abs 1a (für alle Lesarten und Gegenstände):** Ein kleiner Gegenstand eignet sich in jeder Lesart, auch ein nicht wertvoller Bild- oder Tonträger (‚wertvoll‘ beschreibt nur das Beispiel). -/
+theorem erlag259_klein (l : Lesart259) (g : Gegenstand259) :
+    erlag259 l .ja g = .besteht := by
+  cases l <;> cases g
+  all_goals (try (rename_i w; cases w))
+  all_goals decide
 
 /-- **§ 259 Abs 1a (für alle Lesarten, Wertungen und Gegenstände):** Abs 1a schließt die Eignung nie aus (kein Umkehrschluss aus ‚kleine Gegenstände‘). -/
 theorem erlag259_nie_ausgeschlossen (l : Lesart259) (k : Wertung) (g : Gegenstand259) :
@@ -732,10 +751,10 @@ theorem pfandrecht262_wie_253 (s : Sicht5b) (v : Bool) (b : Beschreibung253) :
     pfandrechtNach262 s .dritterBereit v b = Pfaendung253.pfandrechtNach256 s true v b := by
   exact ⟨rfl, rfl⟩
 
-/-- **§ 263 (Grenzen und Lesarten):** Forderung 1 000 Euro, Sache 800 Euro: Einschränkung für 800 Euro; ohne Gewahrsame und Pfandrecht nichts. Andere Forderung 200 Euro: Sache 1 200 Euro deckt beide zusammen (stattgeben nicht ausgeschlossen), 1 199,99 Euro nicht (zusammen ausgeschlossen, je einzeln nicht); 199,99 Euro decken die andere auch einzeln nicht. Ohne andere Forderung sagt Satz 2 nichts; Forderung null unmöglich. -/
+/-- **§ 263 (Grenzen und Lesarten):** Forderung 1 000 Euro, Sache 800 Euro: Einschränkung für 800 Euro; ohne Gewahrsame und Pfandrecht oder bei wertloser Sache legt Satz 1 keinen Betrag fest. Andere Forderung 200 Euro: Sache 1 200 Euro deckt beide zusammen (stattgeben nicht ausgeschlossen), 1 199,99 Euro nicht (zusammen ausgeschlossen, je einzeln nicht); 199,99 Euro decken die andere auch einzeln nicht. Ohne andere Forderung sagt Satz 2 nichts; Forderung null unmöglich. -/
 theorem einschraenkung263_grenzen :
     umfang263 true 80000 100000 = some 80000 ∧ umfang263 true 150000 100000 = some 100000 ∧
-    umfang263 false 150000 100000 = some 0 ∧ umfang263 true 1 0 = none ∧
+    umfang263 false 150000 100000 = none ∧ umfang263 true 0 100000 = none ∧ umfang263 true 1 0 = none ∧
     stattgabe263 .zusammen 120000 100000 (some 20000) = some .nichtGeregelt ∧
     stattgabe263 .zusammen 119999 100000 (some 20000) = some .ausgeschlossen ∧
     stattgabe263 .jeEinzeln 119999 100000 (some 20000) = some .nichtGeregelt ∧

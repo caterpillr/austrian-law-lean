@@ -88,8 +88,8 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text: § 249 (23 Treffer, nur die er
 * **Umfang und Antrag (`umfang249_wie_19`):** Für alle Anträge erfasst die Exekution ohne abweichende Bestimmung eine Sache in der Gewahrsame genau dann, wenn der Antrag die Fahrnis erfasst (`Exekutionspaket19.erfasst19`).
 * **Wartezeit (`vollzugshandlung249_zustelltag`, `vollzugshandlung249_wie_54c`, `vollzugshandlung249_feiertag`, `vollzugshandlung249_grenze`):** Für alle Kalender und Zustellungen ist eine Vollzugshandlung am Zustelltag ausgeschlossen, obwohl der Vollzugsauftrag nach § 25 Abs 2 Satz 3 sofort zu erteilen ist. Nach der Lesart der Einspruchsfrist ist sie genau so lange ausgeschlossen, wie ein Einspruch rechtzeitig wäre. Zustellung am 24. 11. 2026: am 7. 12. ausgeschlossen, am Feiertag 8. 12. und am 9. 12. `offen`, ab 10. 12. erlaubt.
 * **Verwalter und Wartezeit (`durch249_beispiele`):** Der Gerichtsvollzieher muss die Wartezeit einhalten; beim Verwalter hängt es davon ab, ob sie eine Sperrfrist ist.
-* **§ 249a Abs 1 Z 3 wie § 47 Abs 1 Z 2 (`z3_249a_wie_47`):** Für alle Erlöse und Forderungen ist Z 3 genau dann erfüllt, wenn bei positiver Anfrage der Jahreserlös die Forderung nach § 47 nicht tilgt. Grenzen in `z249a_grenzen` und `jahreserloes249a_beispiel`.
-* **Verwahrer (`verwahrer249b_verwalter`):** Über § 249b Abs 4 Satz 3 bestellt der Verwalter den Verwahrer nach § 260 Satz 1 (`Verwahrung258.bestellung260`) für alle Wertungen, auch wo der Vorbehalt des Abs 1 sonst greift.
+* **§ 249a Abs 1 Z 3 neben § 47 Abs 1 Z 2 (`z3_249a_wie_47`):** Für alle Erlöse, Forderungen und Wertungen ist Z 3 die Rechnung des § 47 Abs 1 Z 2 bei positiver Anfrage, verbunden mit der Wertung ‚offenkundig‘; die Rechnung allein ergibt nur `nein` (Erlös tilgt) oder die Wertung. Grenzen in `z249a_grenzen` und `jahreserloes249a_beispiel`.
+* **Verwahrer (`verwahrer249b_verwalter`, `verwahrer249b_beispiele`):** Über § 249b Abs 4 Satz 3 rechnen für den Verwalter alle drei Sätze des § 260 (`Verwahrung258.bestellung260`, `verstaendigung260`, `andererVerwahrer260`) wie beim Vollstreckungsorgan, für alle Wertungen ‚anders bestimmt‘, auch wo der Vorbehalt des Abs 1 sonst ‚nicht geregelt‘ ergäbe. Der Verwalter steht dabei an der Stelle des Vollstreckungsorgans; einen eigenen Fall für ihn in `Verwahrung258.Organ260` gibt es nicht.
 * **Verwalter des erweiterten Pakets (`vollzugDurch249a_verwalter`):** Für alle Ausgänge nach Abs 1 darf er vollziehen.
 
 **Annahmen:**
@@ -102,7 +102,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text: § 249 (23 Treffer, nur die er
 
 Werkzeug `tools/mutiere.py` mit `-j 1`, Verzeichnis `~/scratch/mut/eo/Fahrnis249`. Erster Lauf: 78 Mutanten, 64 gültig, 53 getötet, 11 überlebt, 14 ungültig. Acht Überlebende betrafen die Rechnung in `jahreserloes249a` (Zahl der Monate und Sonderzahlungen, Flag der Sonderzahlungen, vertauschte Argumente); getötet mit einem genauen Betrag in `jahreserloes249a_beispiel` (eine Unterhaltspflicht, Sonderzahlung verschieden vom Monatsbezug). Zweiter, voller Lauf: 78 Mutanten, 64 gültig, 61 getötet, 3 überlebt, 14 ungültig. Die drei Überlebenden sind gleichwertig: vertauschte Sichten oder Lesarten in `Zustaendigkeit5b.beide5b` (`umfang249`, `durch249`) und vertauschte Glieder des Kleene-‚oder‘ (`vollzug249a`).
 
-Handmutanten (Kopien unter `~/scratch/eo/tmp-A13/hm/`) für die Definitionen ohne gültigen Werkzeug-Mutanten (`abhaengig249b`, `schritt249`, `z4_249a`) und für Zweige von `vollzugDurch249a` und `fristen249b`: 7 Mutanten, alle getötet; eine unveränderte Kopie übersetzt fehlerfrei. Nachlauf für die Brücke zu § 260 (Option `--def` für `verwahrer249b`, Verzeichnis `~/scratch/mut/eo/Fahrnis249n`): ein Mutant, ungültig; vier Handmutanten (Verwalter über `regel249b` oder mit anderem Organ, Organ ohne `regel249b` oder mit anderem Organ), alle von `verwahrer249b_verwalter` getötet. Die Sätze ohne brechenden Werkzeug-Mutanten (`regel249b_organ`, `erfasst19_zwei249`, `einspruchsfrist249_bis_vierzehn`) gelten für alle Eingaben und hängen an Definitionen anderer Module.
+Handmutanten (Kopien unter `~/scratch/eo/tmp-A13/hm/`) für die Definitionen ohne gültigen Werkzeug-Mutanten (`abhaengig249b`, `schritt249`, `z4_249a`) und für Zweige von `vollzugDurch249a` und `fristen249b`: 7 Mutanten, alle getötet; eine unveränderte Kopie übersetzt fehlerfrei. Nachlauf für die Brücke zu § 260 (Option `--def` für `verwahrer249b`, Verzeichnis `~/scratch/mut/eo/Fahrnis249n`): ein Mutant, ungültig; vier Handmutanten (Verwalter über `regel249b` oder mit anderem Organ, Organ ohne `regel249b` oder mit anderem Organ), alle von `verwahrer249b_verwalter` getötet. Die Sätze ohne brechenden Werkzeug-Mutanten (`regel249b_organ`, `erfasst19_zwei249`, `einspruchsfrist249_bis_vierzehn`) gelten für alle Eingaben und hängen an Definitionen anderer Module. Nachlauf nach dem Review zu PR #1223 (Option `--def` für `verwahrer249b`, `regel260` und `z3_249a`, Verzeichnis `~/scratch/mut/eo/Fahrnis249r`): 10 Mutanten, 6 gültig, 6 getötet, 4 ungültig; ein Überlebender des ersten Nachlaufs (vertauschte Argumente von `Verwahrung258.verstaendigung260`) getötet mit einem Beispiel der Lesart ‚alle‘ in `verwahrer249b_beispiele`. Für `verwahrer249b` ohne gültigen Werkzeug-Mutanten drei Handmutanten (Verwalter über `regel249b`, Organ ohne `regel249b`, feste Frage), alle getötet.
 
 ## Nicht modelliert
 
@@ -201,12 +201,28 @@ def abhaengig249b : Massnahme249b → Ausgang
   | .ueberstellung => .besteht
   | .andere => .nichtGeregelt
 
-/-- **§ 249b Abs 4 Satz 3 mit § 260 Satz 1:** Bestellt der, der vollzieht, den Verwahrer? ‚§ 260 ist anzuwenden‘: für den Verwalter unmittelbar, ohne den Vorbehalt des Abs 1 (`Verwahrung258.bestellung260` mit dem Vollstreckungsorgan: `besteht`); für eine Person nach § 24 Abs 1 über `regel249b`.
+/-- Eine Frage des § 260 über den Verwahrer (je Satz, mit den Eingaben des Moduls der §§ 258 bis 263). -/
+inductive Frage260 where
+  /-- Satz 1: Bestellt der, der vollzieht, den Verwahrer? -/
+  | bestellung
+  /-- Satz 2: Ist die Partei von der Ernennung zu verständigen (Lesart, ob alle zugestimmt haben, ob die Partei zugestimmt hat)? -/
+  | verstaendigung (l : Verwahrung258.Lesart260) (alleZugestimmt parteiZugestimmt : Bool)
+  /-- Satz 3: Kann die Partei einen anderen Verwahrer beantragen (Partei, geeignete Gründe)? -/
+  | andererVerwahrer (partei : Bool) (geeigneteGruende : Wertung)
+  deriving DecidableEq, Repr
+
+/-- **§ 260 beim Vollstreckungsorgan:** Was ergibt § 260 auf die Frage, wenn das Vollstreckungsorgan vollzieht? Über `Verwahrung258.bestellung260` (mit dem Vollstreckungsorgan), `Verwahrung258.verstaendigung260` und `Verwahrung258.andererVerwahrer260`. -/
+def regel260 : Frage260 → Ausgang
+  | .bestellung => Verwahrung258.bestellung260 .vollstreckungsorgan
+  | .verstaendigung l alle partei => Verwahrung258.verstaendigung260 l alle partei
+  | .andererVerwahrer partei gruende => Verwahrung258.andererVerwahrer260 partei gruende
+
+/-- **§ 249b Abs 4 Satz 3 mit § 260:** Was ergibt § 260 für den, der vollzieht, auf die Frage? ‚§ 260 ist anzuwenden‘: Für den Verwalter gelten die Sätze des § 260 unmittelbar, der Verwalter an der Stelle des Vollstreckungsorgans (`regel260`), ohne den Vorbehalt des Abs 1: die Wertung ‚anders bestimmt‘ wirkt hier nicht, weil Satz 3 selbst die Bestimmung ist. Für eine Person nach § 24 Abs 1 gilt § 260 nur über `regel249b`.
     * @key p249b/abs4/satz3 -/
-def verwahrer249b (v : Vollzieher249b) : Ausgang :=
+def verwahrer249b (v : Vollzieher249b) (f : Frage260) : Ausgang :=
   match v with
-  | .organ .. => regel249b v (Verwahrung258.bestellung260 .vollstreckungsorgan)
-  | .verwalter _ => Verwahrung258.bestellung260 .vollstreckungsorgan
+  | .verwalter _ => regel260 f
+  | .organ .. => regel249b v (regel260 f)
 
 /-! ## Mittel und Umfang (§ 249 Abs 1) -/
 
@@ -378,10 +394,12 @@ def z2_249a : Erklaerung249a → Wertung
   | .nichtAnerkannt => .ja
   | .keine trotzAuftrag => Wertung.ofBool trotzAuftrag
 
-/-- **§ 249a Abs 1 Z 3:** Ist offenkundig, dass die hereinzubringende Forderung (Cent) nicht innerhalb eines Jahres durch die Einziehung der gepfändeten Forderung getilgt werden kann? Eingabe ist der voraussichtliche Erlös eines Jahres (Cent; die Prognose ist Tatfrage, etwa aus `jahreserloes249a`): `ja`, wenn er die Forderung nicht erreicht. Forderung null: `none`.
+/-- **§ 249a Abs 1 Z 3:** Ist offenkundig, dass die hereinzubringende Forderung (Cent) nicht innerhalb eines Jahres durch die Einziehung der gepfändeten Forderung getilgt werden kann? Eingaben sind der voraussichtliche Erlös eines Jahres (Cent; die Prognose ist Tatfrage, etwa aus `jahreserloes249a`) und die Wertung, ob die fehlende Tilgung offenkundig ist. Erreicht der Erlös die Forderung, `nein`; sonst entscheidet die Wertung ‚offenkundig‘ (die Rechnung allein macht es nicht offenkundig). Forderung null: `none`.
     * @key p249a/abs1/z3 -/
-def z3_249a (erloesImJahr forderung : Nat) : Option Wertung :=
-  if forderung = 0 then none else some (Wertung.ofBool (decide (erloesImJahr < forderung)))
+def z3_249a (erloesImJahr forderung : Nat) (offenkundig : Wertung) : Option Wertung :=
+  if forderung = 0 then none
+  else if forderung ≤ erloesImJahr then some .nein
+  else some offenkundig
 
 /-- **§ 249a Abs 1 Z 3 mit § 291a (`Existenzminimum`):** Wie viel Cent bringt die Gehaltsexekution in einem Jahr, wenn die Exekution den Bezug erfasst? Zwölf Monate des pfändbaren Teils (`Exekutionspaket19.pfaendbarImPaket19` mit Sonderzahlungen) und zwei Sonderzahlungen (`Existenzminimum.pfaendbarSonderzahlung`); Richtsatz, Zahl der Unterhaltspflichten, monatliche Berechnungsgrundlage und Sonderzahlung sind Eingaben. Erfasst die Exekution den Bezug nicht: `none`. Keine Stelle verlangt diese Rechnung; sie ist eine Annahme für die Prognose der Z 3. -/
 def jahreserloes249a (a : Antrag19) (art : Exekutionsart19) (richtsatz unterhaltspflichten grundlage sonderzahlung : Nat) : Option Nat :=
@@ -431,13 +449,24 @@ theorem verwalter249b_beispiele :
     abhaengig249b .verwahrungBeiGericht = .besteht ∧ abhaengig249b .ueberstellung = .besteht ∧
     abhaengig249b .andere = .nichtGeregelt := by decide
 
-/-- **§ 249b Abs 4 Satz 3 (für alle Wertungen):** Der Verwalter bestellt den Verwahrer nach § 260 Satz 1 immer, auch wenn das Gesetz für ihn sonst anderes bestimmt; über den Vorbehalt des Abs 1 allein (`regel249b`) wäre das dann ‚nicht geregelt‘. Der Gerichtsvollzieher bestellt ihn, wer kein Gerichtsbediensteter ist, nicht nach § 260. -/
-theorem verwahrer249b_verwalter (w : Wertung) :
-    verwahrer249b (.verwalter w) = .besteht ∧
-    regel249b (.verwalter .ja) (Verwahrung258.bestellung260 .vollstreckungsorgan) = .nichtGeregelt ∧
-    verwahrer249b (.organ .gerichtsvollzieher w w) = .besteht ∧
-    verwahrer249b (.organ .keinGerichtsbediensteter w w) = .nichtGeregelt := by
-  cases w <;> decide
+/-- **§ 249b Abs 4 Satz 3 (für alle Wertungen und Fragen):** Gilt § 260 für den Verwalter, auch wenn das Gesetz für ihn sonst anderes bestimmt? Ja: jede Frage des § 260 rechnet für ihn wie beim Vollstreckungsorgan (`regel260`); über den Vorbehalt des Abs 1 allein (`regel249b`) wäre das bei ‚anders bestimmt‘ `ja` ‚nicht geregelt‘, bei `nein` gleich. Für eine Person nach § 24 Abs 1 gilt § 260 nur über `regel249b`. -/
+theorem verwahrer249b_verwalter (w : Wertung) (f : Frage260) (b : Bediensteter24) (bf g : Wertung) :
+    verwahrer249b (.verwalter w) f = regel260 f ∧
+    verwahrer249b (.verwalter .nein) f = regel249b (.verwalter .nein) (regel260 f) ∧
+    regel249b (.verwalter .ja) (regel260 f) = .nichtGeregelt ∧
+    verwahrer249b (.organ b bf g) f = regel249b (.organ b bf g) (regel260 f) := by
+  refine ⟨rfl, rfl, rfl, rfl⟩
+
+/-- **§ 249b Abs 4 Satz 3 mit § 260 (Beispiele):** Der Verwalter bestellt den Verwahrer; ohne Zustimmung aller ist die Partei, die nicht zugestimmt hat, zu verständigen, die zustimmende nur in der Lesart ‚alle‘; einen anderen Verwahrer kann die Partei mit geeigneten Gründen beantragen, ohne nicht. Der Gerichtsvollzieher bestellt den Verwahrer, wer kein Gerichtsbediensteter ist, nicht nach § 260. -/
+theorem verwahrer249b_beispiele :
+    verwahrer249b (.verwalter .ja) .bestellung = .besteht ∧
+    verwahrer249b (.verwalter .offen) (.verstaendigung .nurFehlende false false) = .besteht ∧
+    verwahrer249b (.verwalter .nein) (.verstaendigung .nurFehlende false true) = .nichtGeregelt ∧
+    verwahrer249b (.verwalter .nein) (.verstaendigung .alle false true) = .besteht ∧
+    verwahrer249b (.verwalter .nein) (.andererVerwahrer true .ja) = .besteht ∧
+    verwahrer249b (.verwalter .nein) (.andererVerwahrer true .nein) = .nichtGeregelt ∧
+    verwahrer249b (.organ .gerichtsvollzieher .nein .nein) .bestellung = .besteht ∧
+    verwahrer249b (.organ .keinGerichtsbediensteter .nein .nein) .bestellung = .nichtGeregelt := by decide
 
 /-- Erfasst die Exekution die Exekutionsart, dann `besteht`, sonst ‚nicht geregelt‘: `Exekutionspaket19.erfasst19` hat nur diese zwei Ausgänge. -/
 theorem erfasst19_zwei249 (a : Antrag19) (art : Exekutionsart19) :
@@ -542,18 +571,26 @@ theorem zustellung249_beispiele :
     zustellung249 false .vorPfaendung = .ausgeschlossen ∧ zustellung249 false .beiPfaendung = .besteht ∧
     zustellung249 false .nachPfaendung = .nichtGeregelt ∧ zustellung249 true .vorPfaendung = .nichtGeregelt := by decide
 
-/-- **§ 249a Abs 1 Z 3 wie § 47 Abs 1 Z 2 (für alle Erlöse und Forderungen):** Z 3 ist genau dann erfüllt, wenn bei einer Forderungsexekution nach § 295 mit positiver Anfrage der Jahreserlös die Forderung nicht tilgt (`Vermoegensverzeichnis47.z2_47`). -/
-theorem z3_249a_wie_47 (erloes forderung : Nat) :
-    z3_249a erloes forderung = Vermoegensverzeichnis47.z2_47 true false erloes forderung := by
-  simp [z3_249a, Vermoegensverzeichnis47.z2_47]
+/-- **§ 249a Abs 1 Z 3 neben § 47 Abs 1 Z 2 (für alle Erlöse, Forderungen und Wertungen):** Ist Z 3 erfüllt, wenn bei einer Forderungsexekution nach § 295 mit positiver Anfrage der Jahreserlös die Forderung nicht tilgt (`Vermoegensverzeichnis47.z2_47`)? Nur zusammen mit der Wertung ‚offenkundig‘: Z 3 ist die Rechnung des § 47 und (Kleene-‚und‘) diese Wertung; ist sie `ja`, rechnen beide gleich. -/
+theorem z3_249a_wie_47 (erloes forderung : Nat) (w : Wertung) :
+    z3_249a erloes forderung w = (Vermoegensverzeichnis47.z2_47 true false erloes forderung).map (fun x => Wertung.und x w) ∧
+    z3_249a erloes forderung .ja = Vermoegensverzeichnis47.z2_47 true false erloes forderung := by
+  by_cases h0 : forderung = 0
+  · simp [z3_249a, Vermoegensverzeichnis47.z2_47, h0]
+  · by_cases h1 : forderung ≤ erloes
+    · have : ¬ erloes < forderung := by omega
+      cases w <;> simp [z3_249a, Vermoegensverzeichnis47.z2_47, h0, h1, this, Wertung.und, Wertung.ofBool]
+    · have : erloes < forderung := by omega
+      cases w <;> simp [z3_249a, Vermoegensverzeichnis47.z2_47, h0, h1, this, Wertung.und, Wertung.ofBool]
 
-/-- **§ 249a Abs 1:** Grenzen der Z 1 bis 4: Verzicht ohne Ausrichtung auf alle Objekte `offen`; Jahreserlös gleich der Forderung tilgt sie, ein Cent weniger nicht; Antrag am Tag nach dem Erhalt der Erklärung `ja`, am selben Tag `offen`. -/
+/-- **§ 249a Abs 1:** Grenzen der Z 1 bis 4: Verzicht ohne Ausrichtung auf alle Objekte `offen`; Jahreserlös gleich der Forderung tilgt sie, ein Cent weniger nicht, dann entscheidet die Wertung ‚offenkundig‘; Antrag am Tag nach dem Erhalt der Erklärung `ja`, am selben Tag `offen`. -/
 theorem z249a_grenzen :
     z1_249a none = .nein ∧ z1_249a (some .nichtPositiv) = .ja ∧
     z1_249a (some (.drittschuldner true true)) = .ja ∧ z1_249a (some (.drittschuldner true false)) = .offen ∧
     z1_249a (some (.drittschuldner false true)) = .nein ∧
     z2_249a .anerkannt = .nein ∧ z2_249a .nichtAnerkannt = .ja ∧ z2_249a (.keine true) = .ja ∧ z2_249a (.keine false) = .nein ∧
-    z3_249a 100000 100000 = some .nein ∧ z3_249a 99999 100000 = some .ja ∧ z3_249a 5 0 = none ∧
+    z3_249a 100000 100000 .ja = some .nein ∧ z3_249a 99999 100000 .ja = some .ja ∧
+    z3_249a 99999 100000 .offen = some .offen ∧ z3_249a 99999 100000 .nein = some .nein ∧ z3_249a 5 0 .ja = none ∧
     z4_249a (some (kt 2026 12 1)) (kt 2026 12 2) = .ja ∧ z4_249a (some (kt 2026 12 2)) (kt 2026 12 2) = .offen ∧
     z4_249a none (kt 2026 12 2) = .nein := by decide +kernel
 
@@ -575,9 +612,9 @@ theorem vollzugDurch249a_verwalter (w : Wertung) (b : Bool) (x : Ausgang) :
 /-- **§ 249a Abs 1 Z 3 (Jahreserlös):** Bezug von 2 500 Euro im Monat und Sonderzahlungen von je 2 500 Euro, keine Unterhaltspflichten, Richtsatz 2026, genannter Bezug: Der Jahreserlös tilgt eine Forderung von 5 000 Euro, nicht aber eine von 20 000 Euro. Mit einer Unterhaltspflicht und Sonderzahlungen von je 3 000 Euro: zwölfmal 558,60 und zweimal 858,60 Euro, zusammen 8 420,40 Euro. Ohne erfassten Bezug gibt es keinen Erlös. -/
 theorem jahreserloes249a_beispiel :
     (jahreserloes249a (.mittel [.bezugGenannt]) .bezugGenannt Existenzminimum.richtsatz2026 0 250000 250000).bind
-        (fun e => z3_249a e 500000) = some .nein ∧
+        (fun e => z3_249a e 500000 .ja) = some .nein ∧
     (jahreserloes249a (.mittel [.bezugGenannt]) .bezugGenannt Existenzminimum.richtsatz2026 0 250000 250000).bind
-        (fun e => z3_249a e 2000000) = some .ja ∧
+        (fun e => z3_249a e 2000000 .ja) = some .ja ∧
     jahreserloes249a (.mittel [.bezugGenannt]) .bezugGenannt Existenzminimum.richtsatz2026 1 250000 300000 = some 842040 ∧
     jahreserloes249a (.mittel [.fahrnis]) .bezugGenannt Existenzminimum.richtsatz2026 0 250000 250000 = none := by decide +kernel
 

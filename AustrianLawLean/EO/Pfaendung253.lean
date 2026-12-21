@@ -160,6 +160,7 @@ Rechtssätze im Wortlaut:
 
 * **‚Liegen die Voraussetzungen des § 47 Abs. 1 Z 1 vor‘ (§ 253a Abs 1 Satz 1):** Ob der Einleitungssatz des § 47 Abs 1 (‚Wenn der betreibende Gläubiger nichts anderes beantragt‘) mitgemeint ist, bleibt offen: Lesart `Lesart253a` (`aufnahme253a_beispiele`).
 * **‚nach zwei Jahren‘ (§ 256 Abs 2):** Den Beginn nennt der Satz nicht; nach dem Wortlaut zählt das Modell ab der Pfändung (Annahme, wie ‚seit dem Tage der Pfändungsvornahme‘ in `NOR12021180`). Ob sich ein Ende an einem freien Tag verschiebt, bleibt als Rahmen offen (`erloeschen256_feiertag`).
+* **‚nur dann …, wenn sie allein Gegenstand … sind‘ (§ 253b Satz 2):** Notwendige, nicht hinreichende Bedingung (`beruecksichtigung253b`); sind Kosten oder Nebengebühren allein Gegenstand und übersteigen sie 2 700 Euro, bleibt der Ersatz `offen` (`ersatz253b_grenzen`).
 * **‚es sei denn‘ (§ 253 Abs 4 Satz 1):** Die Ausnahme hebt die Pflicht auf (`ausgeschlossen` heißt: keine Pflicht), sie verbietet die Verständigung nicht (`verstaendigung253_beispiele`).
 * **‚(§ 253 Abs. 2)‘ (§ 257 Abs 1 Satz 2):** Der Klammerverweis erfasst die Angaben zur Forderung, nicht Erlös und Erklärung (`anmerkung257_umfang`).
 * **‚kann … auch die Haft verhängen‘ (§ 253a Abs 2 Satz 3):** Befugnis, anders als die Pflicht des § 48 Abs 2 bei Verweigerung vor Gericht (`haft253a_wie_48`).
@@ -182,9 +183,10 @@ Das Modul `Pfaendung253` bildet §§ 253 bis 257 EO in Definitionen und Sätzen 
 **Annahmen:**
 
 * Kodierung: Pflicht oder Rechtsfolge = `besteht`; ‚kann‘ = Befugnis (`besteht`); ‚nur‘, ‚erst‘ = notwendige Bedingung (fehlt sie, `ausgeschlossen`; liegt sie vor, ‚nicht geregelt‘, wenn der Satz die Folge nicht selbst gibt); ‚keinen Anspruch‘, ‚nicht notwendig‘ = `ausgeschlossen`; Schweigen des Textes = ‚nicht geregelt‘.
+* **Bedeutung von `ausgeschlossen` bei Pflichten:** In `pflicht253` (ziffermäßige Nebengebühren, ‚nicht notwendig‘) und `verstaendigung253` (Ausnahme ‚es sei denn‘) heißt `ausgeschlossen`: die Pflicht besteht nicht, weil der Text sie ausdrücklich verneint. Ein Verbot, die Angabe zu machen oder die Partei zu verständigen, folgt daraus nicht. Sonst bedeutet `ausgeschlossen` im Modul ‚unzulässig‘ (etwa `summe253`, `frageNach253a`).
 * Beträge in Cent. Verzeichnen, Gewahrsame, Verwahrung, Behauptung, Antrag, Kostenersatz, Anwesenheit, Zustellung des Edikts, Scheck, Verweigerung, Aufnahme, Verlangen, gleichzeitige Pfändung und bereits erfolgte Pfändung sind Tatsachen; Identität, unzulässig machendes Recht, Möglichkeit und Genügen der Marken, Voraussetzungen des § 47, Ungerechtfertigtheit, Glaubhaftmachung, wichtiger Grund, Notwendigkeit und gehörige Fortsetzung sind Wertungen.
 * Tage als `KalenderTag`; Hemmung und Aufschiebung als Zahl von Tagen; das Ende der zwei Jahre über `Grundlagen.Datum.plusJahre` und `Bewilligung7.rahmen7`.
-* Unmögliche Eingaben ergeben `none`: keine ziffermäßige Summe von null Cent (`summe253`), keine hereinzubringende Forderung (`massgeblich253b`), ein Tag vor der Pfändung (`erloeschenNach256`).
+* Unmögliche Eingaben ergeben `none`: keine ziffermäßige Summe von null Cent (`summe253`), keine hereinzubringende Forderung (`beruecksichtigung253b`), ein Tag vor der Pfändung (`erloeschenNach256`).
 
 ## Mutationstest
 
@@ -194,6 +196,8 @@ Werkzeug `tools/mutiere.py` mit `-j 1`, Verzeichnis `~/scratch/mut/eo/Pfaendung2
 * `kennzeichnung253`, `aufnahmeNach253a` und `auskunftNach255` mit vertauschten Argumenten von `Wertung.und`: die Konjunktion ist symmetrisch.
 * `pfandrecht256` mit verneinter Gewahrsame in der Sicht der Rechtsprechung, `aufnahme253a` mit verneintem Doppelantrag und `erloeschen256` mit verneintem Sicherungspfandrecht in der Sicht des Wortlauts: diese Sichten lesen die Tatsache nicht.
 * `endeNach256` mit `≤` statt `<` beim Vergleich von Vollstreckbarkeit und Pfändung: am selben Tag ergeben beide Zweige denselben Beginn.
+
+Nachlauf nach dem Review (§ 253b Satz 2 als notwendige Bedingung: `beruecksichtigung253b` statt `massgeblich253b`), `--def beruecksichtigung253b --def beteiligung253b --def ersatz253b`: 21 Mutanten, 16 gültig, 16 getötet, 0 überlebt, 5 ungültig.
 
 Ohne gültigen Mutanten blieben `pflicht253`, `summe253`, `versuch253a` und `anmerkung257` (Muster ohne Vergleich oder reine Weiterleitung); ihre Werte prüfen `protokoll253_beispiele`, `versuch253a_grenzen` und `nachpfaendung257_beispiele`.
 
@@ -261,7 +265,7 @@ inductive Angabe253 where
   | wohnort
   deriving DecidableEq, Repr
 
-/-- **§ 253 Abs 1 Satz 2 und Abs 2:** Ist die Angabe in das Pfändungsprotokoll aufzunehmen? Erlös, Erklärung, Kapital und Nebengebühren, Wohnort: Pflicht (`besteht`). Die ziffermäßige Angabe der Nebengebühren ‚ist nicht notwendig‘: das Erfordernis ist `ausgeschlossen`. Eine Folge einer fehlenden Angabe nennt der Text nicht (Ordnungsvorschrift; das Pfandrecht rechnet `pfandrechtNach256` ohne sie).
+/-- **§ 253 Abs 1 Satz 2 und Abs 2:** Ist die Angabe in das Pfändungsprotokoll aufzunehmen? Erlös, Erklärung, Kapital und Nebengebühren, Wohnort: Pflicht (`besteht`). Die ziffermäßige Angabe der Nebengebühren ‚ist nicht notwendig‘: das Erfordernis ist `ausgeschlossen` (keine Pflicht; ein Verbot folgt daraus nicht). Eine Folge einer fehlenden Angabe nennt der Text nicht (Ordnungsvorschrift; das Pfandrecht rechnet `pfandrechtNach256` ohne sie).
     * @key p253/abs1/satz2
     * @key p253/abs2/satz1
     * @key p253/abs2/satz2
@@ -411,15 +415,19 @@ def antrag253a (aufgenommen : Bool) (sperre49 : Ausgang) (mitNeuerlichemVollzug 
 
 /-! ## Kosten der Beteiligung (§ 253b) -/
 
-/-- **§ 253b Satz 2:** Welcher Betrag (Cent) ist für die Grenze maßgeblich? Das Kapital; Prozesskosten oder Nebengebühren ‚nur dann …, wenn sie allein Gegenstand des durchzusetzenden Anspruchs sind‘ (Kapital null). Ist auch nichts davon da, gibt es keine hereinzubringende Forderung: `none`.
+/-- **§ 253b Satz 2:** Sind Prozesskosten oder Nebengebühren für die Grenze zu berücksichtigen? ‚nur dann …, wenn sie allein Gegenstand des durchzusetzenden Anspruchs sind‘: notwendige Bedingung. Neben Kapital (Cent) `ausgeschlossen`; sind sie allein Gegenstand (Kapital null), sagt Satz 2 nicht, dass sie zu berücksichtigen sind (‚nicht geregelt‘). Ist weder Kapital noch Kosten oder Nebengebühren da, gibt es keine hereinzubringende Forderung: `none`.
     * @key p253b/t1/satz2 -/
-def massgeblich253b (kapital kostenOderNebengebuehren : Nat) : Option Nat :=
-  if kapital = 0 then (if kostenOderNebengebuehren = 0 then none else some kostenOderNebengebuehren) else some kapital
+def beruecksichtigung253b (kapital kostenOderNebengebuehren : Nat) : Option Ausgang :=
+  if kapital = 0 then (if kostenOderNebengebuehren = 0 then none else some .nichtGeregelt)
+  else some .ausgeschlossen
 
-/-- **§ 253b Satz 1:** Hat der betreibende Gläubiger Anspruch auf Ersatz der Kosten für die Beteiligung am Exekutionsvollzug? Übersteigt der maßgebliche Betrag (`massgeblich253b`) 2 700 Euro nicht: ‚keinen Anspruch‘ (`ausgeschlossen`); darüber sagt § 253b nichts.
+/-- **§ 253b Satz 1 mit Satz 2:** Hat der betreibende Gläubiger Anspruch auf Ersatz der Kosten für die Beteiligung am Exekutionsvollzug? Übersteigt das Kapital 2 700 Euro nicht: ‚keinen Anspruch‘ (`ausgeschlossen`); übersteigt es sie, sagt § 253b nichts. Sind Kosten oder Nebengebühren allein Gegenstand (Kapital null): bis 2 700 Euro `ausgeschlossen`, ob sie gezählt werden oder nicht; darüber `offen`, denn gezählt sagt § 253b nichts, ungezählt übersteigt das Kapital null die Grenze nicht (`beruecksichtigung253b`: Satz 2 ist nur notwendige Bedingung). Keine Forderung: `none`.
     * @key p253b/t1/satz1 -/
 def beteiligung253b (kapital kostenOderNebengebuehren : Nat) : Option Ausgang :=
-  (massgeblich253b kapital kostenOderNebengebuehren).map fun b => if b ≤ 270000 then .ausgeschlossen else .nichtGeregelt
+  (beruecksichtigung253b kapital kostenOderNebengebuehren).map fun r =>
+    match r with
+    | .ausgeschlossen => if kapital ≤ 270000 then .ausgeschlossen else .nichtGeregelt
+    | _ => if kostenOderNebengebuehren ≤ 270000 then .ausgeschlossen else .offen
 
 /-- **§ 253b mit § 74 Abs 1 (`Kosten74.ersatz74`):** Hat der Verpflichtete dem Gläubiger die Kosten der Beteiligung (Kostenposten) zu ersetzen? § 253b ist eine Anordnung ‚für einzelne Fälle‘ im Sinn des § 74 Abs 1 Satz 1 und geht als Sonderregel vor; darüber rechnet § 74 auf Verlangen mit der Notwendigkeit des Postens (Wertung; LG Feldkirch RFE0000140, LG für ZRS Graz RGZ0000011).
     * @key p253b/t1/satz1 -/
@@ -660,13 +668,14 @@ theorem antrag253a_beispiele :
     antrag253a false .offen false = .offen ∧ antrag253a false .besteht false = .nichtGeregelt ∧
     antrag253a true .ausgeschlossen false = .nichtGeregelt := by decide
 
-/-- **§ 253b (Grenzen):** Kapital 2 700 Euro: kein Ersatz; 2 700,01 Euro: § 74 entscheidet (auf Verlangen, notwendig: Ersatz; ohne Verlangen nichts). Nur Kosten von 2 700,01 Euro, Kapital null: § 74; Kosten neben Kapital zählen nicht. Nichts hereinzubringen: unmöglich. -/
+/-- **§ 253b (Grenzen):** Kapital 2 700 Euro: kein Ersatz; 2 700,01 Euro: § 74 entscheidet (auf Verlangen, notwendig: Ersatz; ohne Verlangen nichts). Nur Kosten von 2 700,01 Euro, Kapital null: `offen` (Satz 2 ist nur notwendige Bedingung); nur Kosten von 2 700 Euro: kein Ersatz; Kosten neben Kapital zählen nicht. Nichts hereinzubringen: unmöglich. -/
 theorem ersatz253b_grenzen :
     ersatz253b 270000 0 true ⟨5000, .ja, .ja⟩ = some .ausgeschlossen ∧
     ersatz253b 270001 0 true ⟨5000, .ja, .ja⟩ = some .besteht ∧
     ersatz253b 270001 0 false ⟨5000, .ja, .ja⟩ = some .nichtGeregelt ∧
     ersatz253b 270001 0 true ⟨5000, .ja, .nein⟩ = some .nichtGeregelt ∧
-    ersatz253b 0 270001 true ⟨5000, .ja, .ja⟩ = some .besteht ∧
+    ersatz253b 0 270001 true ⟨5000, .ja, .ja⟩ = some .offen ∧
+    beruecksichtigung253b 0 5 = some .nichtGeregelt ∧ beruecksichtigung253b 1 5 = some .ausgeschlossen ∧
     ersatz253b 0 270000 true ⟨5000, .ja, .ja⟩ = some .ausgeschlossen ∧
     ersatz253b 100000 900000 true ⟨5000, .ja, .ja⟩ = some .ausgeschlossen ∧
     ersatz253b 0 0 true ⟨5000, .ja, .ja⟩ = none := by decide
@@ -678,10 +687,10 @@ theorem ersatz253b_wie_74 (k n : Nat) (v : Bool) (p : Posten) (h : 0 < k) :
   have hk : k ≠ 0 := by omega
   constructor
   · intro hle
-    simp [ersatz253b, beteiligung253b, massgeblich253b, hk, hle, Kosten74.ersatz74]
+    simp [ersatz253b, beteiligung253b, beruecksichtigung253b, hk, hle, Kosten74.ersatz74]
   · intro hlt
     have : ¬ k ≤ 270000 := by omega
-    simp [ersatz253b, beteiligung253b, massgeblich253b, hk, this]
+    simp [ersatz253b, beteiligung253b, beruecksichtigung253b, hk, this]
 
 /-- **§§ 254, 255 (Beispiele), Spannung (OGH RS0003554):** Register und Vorlage bei jeder Pfändung. Auskunft bei glaubhaftem Zweck; zu einem anderen wichtigen Grund nur mit dessen Wertung. Generelle Auskunft an eine Auskunftei: nach dem Wortlaut bei wichtigem Grund ja, nach der Rechtsprechung nicht gedeckt (zusammen `offen`). -/
 theorem register254_auskunft255_beispiele :
