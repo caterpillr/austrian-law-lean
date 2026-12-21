@@ -690,7 +690,7 @@ inductive Versagungsgrund187 where
   | anderer
   deriving DecidableEq, Repr
 
-/-- **§ 187 Abs 3:** Kann der Rekurs gegen die Versagung des Zuschlags darauf gestützt werden? ‚nur‘ Aktenwidrigkeit oder kein gesetzlicher Versagungsgrund: `besteht`, ein anderer Grund `ausgeschlossen`. Satz 2: Wer im Termin gegen die Erteilung Widerspruch erhoben hat (Tatsache), ist ‚nicht berechtigt‘: `ausgeschlossen`.
+/-- **§ 187 Abs 3:** Kann der Rekurs gegen die Versagung des Zuschlags darauf gestützt werden? ‚nur‘ Aktenwidrigkeit oder kein gesetzlicher Versagungsgrund: `besteht`, ein anderer Grund `ausgeschlossen`. Satz 2: Wer im Termin gegen die Erteilung Widerspruch erhoben hat (Tatsache), ist ‚nicht berechtigt‘: `ausgeschlossen`. `besteht` heißt nur, dass der Rekursgrund trägt; wer zum Rekurs berechtigt ist, regelt Satz 1 nicht, ohne Widerspruch ist die Befugnis zum Rekurs damit nicht festgestellt.
     * @key p187/abs3/satz1
     * @key p187/abs3/satz2 -/
 def versagungsrekurs187 (widersprochen : Bool) : Versagungsgrund187 → Ausgang

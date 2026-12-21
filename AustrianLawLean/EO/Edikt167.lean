@@ -9,7 +9,7 @@ import AustrianLawLean.EO.Saeumnis55a
 
 Das Modul erfasst die Vorbereitung des Versteigerungstermins: die Anberaumung nach Ablauf der Einwendungsfrist, den Rahmen von ein bis zwei Monaten, den Mindestzeitraum von drei Monaten seit der Bewilligung, die Sperre bis zur Rechtskraft und die Rücksicht auf die Anfechtung geänderter Versteigerungsbedingungen (§ 167); den Inhalt des Versteigerungsedikts (§ 168) und die Aufforderungen mit ihren Säumnisfolgen (§ 169); die öffentliche Bekanntmachung, die Abberaumung und die Beilagen in der Ediktsdatei (§ 170); die Zustellung an Verpflichteten, Gläubiger und Berechtigte, an Miteigentümer und an den Grundeigentümer beim Superädifikat (§§ 171 bis 173); den Kurator (§ 174); die Prüfung der Zustellungen vierzehn Tage vor dem Termin (§ 175); die Besichtigung der Liegenschaft (§ 176).
 
-Den Termin liest das Modul als `Termin177.Termin177` (Bewilligung und Tag des Termins). Was nur die Liegenschaft nennt, gilt für Anteil, Superädifikat und Baurecht über `Versteigerung133.liegenschaft238`. Gleich lautende Bestimmungen anderer Module vergleicht es mit Sätzen: die Einwendungsfrist mit § 145 (`anberaumung167_wie_145`), die Verzichtsfrist mit § 146 Abs 2 (`verzicht168_wie_146`), die Beilagen mit § 141 Abs 4 (`beilage170_wie_141`), die Löschung der Kuratorbestellung mit § 71a Abs 2 (`loeschung174_wie_71a`), das Öffnen der Türen mit § 141 Abs 3a (`oeffnen176_wie_141`, `zeugen176_wie_141`). Fristen rechnet es mit `Saeumnis55a.fristEnde56`, `Rekurs65.rekursfristEnde65` und `Grundlagen.Fristende.Fristfunktion.rueckwaerts`.
+Den Termin liest das Modul als `Termin177.Termin177` (Bewilligung und Tag des Termins). Was nur die Liegenschaft nennt, gilt für Anteil, Superädifikat und Baurecht über `Versteigerung133.liegenschaft238`. Gleich lautende Bestimmungen anderer Module vergleicht es mit Sätzen: die Einwendungsfrist mit § 145 (`anberaumung167_wie_145`), die Verzichtsfrist mit § 146 Abs 2 (`verzicht168_wie_146`), die Beilagen mit § 141 Abs 4 (`beilage170_wie_141`), die Löschung der Kuratorbestellung mit § 71a Abs 2 (`loeschung174_wie_71a`), das Öffnen der Türen mit § 141 Abs 3a Satz 1 (`oeffnen176_wie_141`); Zeugen und Kostenvorschuss nach § 176 Abs 3 Satz 2 rechnet es mit den Funktionen zu § 141 Abs 3a Satz 2 (`Schaetzung140.zeugen141`, `Schaetzung140.vorschuss141`), weil beide Sätze gleich lauten. Fristen rechnet es mit `Saeumnis55a.fristEnde56`, `Rekurs65.rekursfristEnde65` und `Grundlagen.Fristende.Fristfunktion.rueckwaerts`.
 
 Fassung: RIS, geltende Fassung vom 20. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 167 (`NOR40233719`), § 168 (`NOR40233720`), § 169 (`NOR40233721`), § 170 (`NOR40233722`), § 171 (`NOR40009539`), § 172 (`NOR40009540`), § 173 (`NOR40233723`), § 174 (`NOR40009544`), § 175 (`NOR40234073`), § 176 (`NOR40237088`).
 
@@ -178,7 +178,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 167 (1 Treffer, gelesen), �
 * **‚zwischen der Bekanntmachung und der Vornahme‘ (§ 176 Abs 1):** ob die Grenztage dazugehören: `offen` an beiden (`besichtigung176`).
 * **Bild in der Ediktsdatei (§ 170 Abs 3):** ‚bei Gebäuden‘ wie in § 141 Abs 4 Satz 1 auf Grundriss allein oder auch auf das Bild bezogen: `Schaetzung140.Lesart141`, beide gerechnet (`beilage170`).
 * **‚Liegenschaft‘ und § 238:** § 168 Z 1, 3 und 4, § 169 Z 1 bis 3 und § 171 Satz 1 nennen die Liegenschaft; für Anteil, Superädifikat und Baurecht über `Versteigerung133.liegenschaft238` (`offen`, wo bei der Liegenschaft eine Folge bestünde). § 168 Z 4, § 169 Z 4, § 171 Satz 2 und § 173 nennen Anteil und Superädifikat selbst.
-* **Sinngemäße Anwendung von § 26 und § 26a (§ 176 Abs 3 Satz 2):** gerechnet sind die Zeugen (§ 26 Abs 1 Satz 3, `zeugen176`) und der Kostenvorschuss (§ 26a Abs 2 Satz 1, `vorschuss176`), gleich wie § 141 Abs 3a Satz 2 in `EO.Schaetzung140` (`zeugen176_wie_141`); was sonst ‚sinngemäß‘ passt, lässt der Text offen.
+* **Sinngemäße Anwendung von § 26 und § 26a (§ 176 Abs 3 Satz 2):** gerechnet sind die Zeugen (§ 26 Abs 1 Satz 3, `zeugen176`) und der Kostenvorschuss (§ 26a Abs 2 Satz 1, `vorschuss176`), über die Funktionen zu § 141 Abs 3a Satz 2 in `EO.Schaetzung140` (`Schaetzung140.zeugen141`, `Schaetzung140.vorschuss141`), weil beide Sätze gleich lauten; was sonst ‚sinngemäß‘ passt, lässt der Text offen.
 
 ## Befunde
 
@@ -199,7 +199,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 167 (1 Treffer, gelesen), �
 
 ## Mutationstest
 
-`tools/mutiere.py`, 21. Dezember 2026, `-j 1`: 210 Mutanten, 184 gültig, 176 getötet, 8 überlebt, 26 ungültig (Fehler in einer Definition); Lauf nach der Lesart `Lesart169z3` und dem Brückensatz `zeugen176_wie_141`. Die Grenzfälle zu `rahmen167`, `pflicht168`, `alle168`, `praeklusionNach169`, `pruefungEnde175`, `pruefung175` und `besichtigung176` binden `edikt167_grenzen`, die Liste des Wohnungseigentums `angaben168z4_beispiele`. Die acht Überlebenden sind gleichwertig: vertauschte Argumente von `beide5b` in `beilage170` und `zustellung171` (`beide5b` ist symmetrisch) und von `Vollzugsort25b.zeugenPflicht26` in `zeugen176` (‚oder‘); Negationen im Aufruf einer Sicht, die das Argument nicht liest (`praeklusion169`: Kundmachung im Wortlaut, `nachrang169`: Beitritt im Wortlaut, `zustellung172`: Kenntnis in der Rechtsprechung); die beiden Schalter von `Ediktsdatei71.bekanntmachung71` in `bekanntmachung174` (sie wirken nur gemeinsam, je einer allein ändert nichts).
+`tools/mutiere.py`, 21. Dezember 2026, `-j 1`: 210 Mutanten, 184 gültig, 176 getötet, 8 überlebt, 26 ungültig (Fehler in einer Definition); Lauf nach der Lesart `Lesart169z3`. Die Grenzfälle zu `rahmen167`, `pflicht168`, `alle168`, `praeklusionNach169`, `pruefungEnde175`, `pruefung175` und `besichtigung176` binden `edikt167_grenzen`, die Liste des Wohnungseigentums `angaben168z4_beispiele`. Die acht Überlebenden sind gleichwertig: vertauschte Argumente von `beide5b` in `beilage170` und `zustellung171` (`beide5b` ist symmetrisch) und von `Vollzugsort25b.zeugenPflicht26` in der damaligen Fassung von `zeugen176` (‚oder‘); Negationen im Aufruf einer Sicht, die das Argument nicht liest (`praeklusion169`: Kundmachung im Wortlaut, `nachrang169`: Beitritt im Wortlaut, `zustellung172`: Kenntnis in der Rechtsprechung); die beiden Schalter von `Ediktsdatei71.bekanntmachung71` in `bekanntmachung174` (sie wirken nur gemeinsam, je einer allein ändert nichts). Nachlauf 21. Dezember 2026, nachdem `zeugen176` und `vorschuss176` auf `Schaetzung140.zeugen141` und `Schaetzung140.vorschuss141` umgestellt sind (`--def zeugen176 --def vorschuss176`): 6 Mutanten, 6 gültig, 5 getötet, 1 überlebt, 0 ungültig; der Überlebende vertauscht die beiden Anwesenheiten im Aufruf von `Schaetzung140.zeugen141`, die dort nur über ‚oder‘ wirken (gleichwertig).
 
 ## Nicht modelliert
 
@@ -724,18 +724,15 @@ def anschlag176 (vermieteteWohnungen : Nat) : Ausgang :=
 def oeffnen176 (drittBewohnt bekanntgegeben verschlossen : Bool) : Ausgang :=
   if drittBewohnt && bekanntgegeben && verschlossen then .besteht else .nichtGeregelt
 
-/-- **§ 176 Abs 3 Satz 2 mit § 26 Abs 1 Satz 3 (sinngemäß):** Sind beim Öffnen zwei Zeugen beizuziehen? Ist das Öffnen erlaubt (Ausgang, etwa `oeffnen176`), wie `Vollzugsort25b.zeugenPflicht26`; ist es `offen`, dann `offen`, außer jemand der Genannten ist anwesend; sonst ‚nicht geregelt‘.
+/-- **§ 176 Abs 3 Satz 2 mit § 26 Abs 1 Satz 3 (sinngemäß):** Sind beim Öffnen zwei Zeugen beizuziehen? § 176 Abs 3 Satz 2 lautet gleich wie § 141 Abs 3a Satz 2; gerechnet wird daher mit `Schaetzung140.zeugen141`: Ist das Öffnen erlaubt (Ausgang, etwa `oeffnen176`), wie `Vollzugsort25b.zeugenPflicht26`; ist es `offen`, dann `offen`, außer jemand der Genannten ist anwesend; sonst ‚nicht geregelt‘.
     * @key p176/abs3/satz2 -/
 def zeugen176 (oeffnung : Ausgang) (verpflichteterAnwesend angehoerigerAnwesend : Bool) : Ausgang :=
-  match oeffnung with
-  | .besteht => Vollzugsort25b.zeugenPflicht26 verpflichteterAnwesend angehoerigerAnwesend
-  | .offen => if verpflichteterAnwesend || angehoerigerAnwesend then .nichtGeregelt else .offen
-  | _ => .nichtGeregelt
+  Schaetzung140.zeugen141 oeffnung verpflichteterAnwesend angehoerigerAnwesend
 
-/-- **§ 176 Abs 3 Satz 2 mit § 26a Abs 2 Satz 1 (sinngemäß):** Ist der betreibende Gläubiger zum Erlag eines Kostenvorschusses für das Öffnen aufzufordern? Wie `Vollzugsort25b.vorschuss26a` mit dem Öffnen nach `oeffnen176`.
+/-- **§ 176 Abs 3 Satz 2 mit § 26a Abs 2 Satz 1 (sinngemäß):** Ist der betreibende Gläubiger zum Erlag eines Kostenvorschusses für das Öffnen aufzufordern? Gerechnet mit `Schaetzung140.vorschuss141` (gleicher Wortlaut wie § 141 Abs 3a Satz 2), also wie `Vollzugsort25b.vorschuss26a` mit dem Öffnen nach § 141 Abs 3a Satz 1; das Öffnen nach `oeffnen176` rechnet für alle Eingaben gleich (`oeffnen176_wie_141`).
     * @key p176/abs3/satz2 -/
 def vorschuss176 (drittBewohnt bekanntgegeben verschlossen : Bool) : Ausgang :=
-  Vollzugsort25b.vorschuss26a (oeffnen176 drittBewohnt bekanntgegeben verschlossen)
+  Schaetzung140.vorschuss141 drittBewohnt bekanntgegeben verschlossen
 
 /-! ## Sätze -/
 
@@ -1036,10 +1033,5 @@ theorem edikt167_grenzen :
     (pruefung175 (argKalender .offen) (kt 2000 1 16) (kt 2000 1 1)).isSome = true ∧
     besichtigung176 (kt 2026 12 22) (musterTermin167 (kt 2026 12 22)) (kt 2026 12 22) = .offen := by
   decide +kernel
-
-/-- **§ 176 Abs 3 Satz 2 wie § 141 Abs 3a Satz 2:** Für alle Eingaben rechnen Zeugen und Kostenvorschuss bei der Besichtigung wie bei der Schätzung (gleich lautender Verweis auf § 26 und § 26a). -/
-theorem zeugen176_wie_141 (o : Ausgang) (a b c d e : Bool) :
-    zeugen176 o a b = Schaetzung140.zeugen141 o a b ∧ vorschuss176 c d e = Schaetzung140.vorschuss141 c d e := by
-  cases o <;> cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> decide
 
 end AustrianLawLean.EO.Edikt167
