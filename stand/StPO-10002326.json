@@ -5651,6 +5651,471 @@
       "dateien": [
         "AustrianLawLean/StPO/Bedenklichkeitsverfahren.lean"
       ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "380",
+      "dokumentnummer": "NOR40093445",
+      "hash": "sha256:30428a26d3ebb884309fc9bd5e1683d757e080bb262307143e75b7ee069b49bd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/KostenStrafverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "381",
+      "dokumentnummer": "NOR40229382",
+      "hash": "sha256:6250caf5202351cc1cab19f0996ff675a6903e2672c67916b1b6e74ec4813ec2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/KostenStrafverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "382",
+      "dokumentnummer": "NOR40093448",
+      "hash": "sha256:77fedcc7ab6dda6d2f63ff9d51afaf9198d58bae5fc12c30bbb71b0843365846",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/KostenStrafverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "383",
+      "dokumentnummer": "NOR12030707",
+      "hash": "sha256:26c67cf22236a7424dea67802b776a1656b59610a5bea68feb33f3d124410dce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "notiz": "aufgehoben; im RIS nur der Vermerk „(Aufgehoben)“, ohne Rechtsinhalt; im Modell @nicht-modelliert",
+      "dateien": [
+        "AustrianLawLean/StPO/KostenStrafverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "384",
+      "dokumentnummer": "NOR12030708",
+      "hash": "sha256:26c67cf22236a7424dea67802b776a1656b59610a5bea68feb33f3d124410dce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "notiz": "aufgehoben; im RIS nur der Vermerk „(Aufgehoben)“, ohne Rechtsinhalt; im Modell @nicht-modelliert",
+      "dateien": [
+        "AustrianLawLean/StPO/KostenStrafverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "385",
+      "dokumentnummer": "NOR12030709",
+      "hash": "sha256:26c67cf22236a7424dea67802b776a1656b59610a5bea68feb33f3d124410dce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "notiz": "aufgehoben; im RIS nur der Vermerk „(Aufgehoben)“, ohne Rechtsinhalt; im Modell @nicht-modelliert",
+      "dateien": [
+        "AustrianLawLean/StPO/KostenStrafverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "386",
+      "dokumentnummer": "NOR12030710",
+      "hash": "sha256:26c67cf22236a7424dea67802b776a1656b59610a5bea68feb33f3d124410dce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "notiz": "aufgehoben; im RIS nur der Vermerk „(Aufgehoben)“, ohne Rechtsinhalt; im Modell @nicht-modelliert",
+      "dateien": [
+        "AustrianLawLean/StPO/KostenStrafverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "387",
+      "dokumentnummer": "NOR12030711",
+      "hash": "sha256:20cd8e8f5ab4fe178f3571db2b36cc2d97409419502f441edc268ecf863881dc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "notiz": "aufgehoben; im RIS nur der Vermerk „(Aufgehoben; BGBl. Nr. 145/1969, Art. II Z. 3)“, ohne Rechtsinhalt; im Modell @nicht-modelliert",
+      "dateien": [
+        "AustrianLawLean/StPO/KostenStrafverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "388",
+      "dokumentnummer": "NOR40093486",
+      "hash": "sha256:e7f149e46e4af774608dd12cf725222891c5aaf489f2494a3ce6497fdb52087b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/KostenStrafverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "389",
+      "dokumentnummer": "NOR40093488",
+      "hash": "sha256:cca6f9ec63f9d938a910179945405dcb6e076d408ede2cb00bf310dd74fcd97a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/Kostenersatzpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "390",
+      "dokumentnummer": "NOR40229383",
+      "hash": "sha256:5ea40758bacc7cf9bde4850da81c68c18c23e9f432aab30edf596982e749914f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/Kostenersatzpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "390a",
+      "dokumentnummer": "NOR12030715",
+      "hash": "sha256:703f960d33a8e4998c38dd0d685f2ac6bff61da57e23fff38f96c5c59c3cd343",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/Kostenersatzpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "391",
+      "dokumentnummer": "NOR12030716",
+      "hash": "sha256:b1650441cd5ad3928cd2e6306ad9ed59cede4e5bf8df189c11377c9531d3f952",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/Kostenersatzpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "393",
+      "dokumentnummer": "NOR40229384",
+      "hash": "sha256:c414dfc92ac78f3f931decce6c0bce40b807196e8450bddb08e464bd0472a779",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/KostenVertretung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "394",
+      "dokumentnummer": "NOR40093496",
+      "hash": "sha256:6a8b4d71aecb6d2aa1a8c75487194e1a714bbde071783590fe0912b2b33784f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/KostenVertretung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "395",
+      "dokumentnummer": "NOR40229385",
+      "hash": "sha256:02fe4d7e1620dbb0b8a7057da15a9c1f40efaa226f5403f627d53b989c3b9f81",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/KostenVertretung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "393a",
+      "dokumentnummer": "NOR40263195",
+      "hash": "sha256:d6a5b4c2b8fe59369f0e5f71e7571f959d9c8b018b5c2d99fc391510afcb8666",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/BeitragKostenAngeklagter.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "396",
+      "dokumentnummer": "NOR40093498",
+      "hash": "sha256:80bb0d2d7fa3c51585d021eed70cc41e580d085dac1188edf6d8d3cc01e38a2c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/VollstreckungStrafurteil.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "397",
+      "dokumentnummer": "NOR12030724",
+      "hash": "sha256:7f4fffe6e7e294aa3e11af93a127318ade779bbbf65357083d79d14727d36d0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/VollstreckungStrafurteil.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "398",
+      "dokumentnummer": "NOR12030725",
+      "hash": "sha256:f887e286c11fac6db538da00a42000074d09580fd03a62fedbda0795e93db337",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/VollstreckungStrafurteil.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "399",
+      "dokumentnummer": "NOR40093499",
+      "hash": "sha256:a9b7286028855dfe5e3a583226aa574f4e97d47b839ea6ed0aab15dd615d6ab4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/VollstreckungStrafurteil.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "400",
+      "dokumentnummer": "NOR40093500",
+      "hash": "sha256:c7828114c7cde35eef119161c710f2cc57ac6c51d6e15066a2d6949b33b0758f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/VollstreckungStrafurteil.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "401",
+      "dokumentnummer": "NOR12030728",
+      "hash": "sha256:2d068b68f266cb510b362999db25c6c3df9bfa02b9a23e74b86c9568f5517c3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "notiz": "aufgehoben; im RIS nur der Vermerk „(Aufgehoben; BGBl. Nr. 145/1969, Art. II Z. 6)“, ohne Rechtsinhalt; im Modell @nicht-modelliert",
+      "dateien": [
+        "AustrianLawLean/StPO/VollstreckungStrafurteil.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "401a",
+      "dokumentnummer": "NOR12030729",
+      "hash": "sha256:2d068b68f266cb510b362999db25c6c3df9bfa02b9a23e74b86c9568f5517c3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "notiz": "aufgehoben; im RIS nur der Vermerk „(Aufgehoben; BGBl. Nr. 145/1969, Art. II Z. 6)“, ohne Rechtsinhalt; im Modell @nicht-modelliert",
+      "dateien": [
+        "AustrianLawLean/StPO/VollstreckungStrafurteil.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "402",
+      "dokumentnummer": "NOR12030730",
+      "hash": "sha256:c72b6b9696c8e87744a529a5191611dde0b8933f31c9edd632a8306e36270c19",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/VollstreckungStrafurteil.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "403",
+      "dokumentnummer": "NOR12030731",
+      "hash": "sha256:7c6b3e04565464c322f1d22e39ff2dc0c5c58e7f9dfb4131061c5dd50e1a1dff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "notiz": "aufgehoben; im RIS nur der Vermerk „(Aufgehoben; BGBl. Nr. 75/1968, Art. IV Z. 2)“, ohne Rechtsinhalt; im Modell @nicht-modelliert",
+      "dateien": [
+        "AustrianLawLean/StPO/VollstreckungStrafurteil.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "404",
+      "dokumentnummer": "NOR12030732",
+      "hash": "sha256:7c6b3e04565464c322f1d22e39ff2dc0c5c58e7f9dfb4131061c5dd50e1a1dff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "notiz": "aufgehoben; im RIS nur der Vermerk „(Aufgehoben; BGBl. Nr. 75/1968, Art. IV Z. 2)“, ohne Rechtsinhalt; im Modell @nicht-modelliert",
+      "dateien": [
+        "AustrianLawLean/StPO/VollstreckungStrafurteil.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "405",
+      "dokumentnummer": "NOR12030733",
+      "hash": "sha256:b9be072bf24d80231184ea89fc2cf5ffadcaae95bb7ef5c51dde3f578f1af8ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/VollstreckungStrafurteil.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "406",
+      "dokumentnummer": "NOR12030734",
+      "hash": "sha256:595a907a1927c4883cb831b24e9c72900f695ed39d681585276af146365b38e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "notiz": "aufgehoben; im RIS nur der Vermerk „(Aufgehoben; BGBl. Nr. 145/1969, Art. II Z. 9)“, ohne Rechtsinhalt; im Modell @nicht-modelliert",
+      "dateien": [
+        "AustrianLawLean/StPO/VollstreckungStrafurteil.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "407",
+      "dokumentnummer": "NOR12030735",
+      "hash": "sha256:6e1559f777bae69646913aed79962dd132e05df6514e5e672ad82893b477c5c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/VollstreckungStrafurteil.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "408",
+      "dokumentnummer": "NOR40267203",
+      "hash": "sha256:a40a7260dabfd4a562d83a75ccb1d05ff0319dd2985613a830bffa656d7adf86",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/VollstreckungVermoegensanordnung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "409",
+      "dokumentnummer": "NOR40181065",
+      "hash": "sha256:6f965a8a3242bec9ae534feba64968b6706e7a1363a66da449297e00830206b3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/VollstreckungVermoegensanordnung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "409b",
+      "dokumentnummer": "NOR40137606",
+      "hash": "sha256:482302ac7fae66517fa45eeb0b5108bd6b9eef9f1207bc78ba82fe1bfc373cbc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/VollstreckungVermoegensanordnung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "409a",
+      "dokumentnummer": "NOR40173775",
+      "hash": "sha256:1244f4f22e80e6d1b25fc06712b89ec3986b14ec057ddc93feb4d62f3c010e25",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/ZahlungsaufschubGeldstrafe.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "410",
+      "dokumentnummer": "NOR40217884",
+      "hash": "sha256:94564aa0a031afed518621584db87cc87add38571fb5712266e73e34da6d2f70",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/NachtraeglicheStrafmilderung.lean"
+      ]
     }
   ],
   "judikatur": [
