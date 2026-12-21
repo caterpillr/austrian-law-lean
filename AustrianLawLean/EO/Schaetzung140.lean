@@ -4,6 +4,7 @@ import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.ABGB.SachenBeweglichkeit
 import AustrianLawLean.EO.Saeumnis55a
 import AustrianLawLean.EO.Versteigerung133
+import AustrianLawLean.EO.Vollzugsort25b
 
 /-!
 # Zwangsversteigerung: Schätzung, Bekanntgabe des Schätzwerts, Versteigerungsbedingungen und Zubehör (§§ 140 bis 147 EO)
@@ -14,7 +15,7 @@ Der Grundtyp der Zwangsversteigerung und der Verweis des § 238 kommen aus `EO.V
 
 Fassung: RIS, geltende Fassung vom 20. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 140 (`NOR40233695`), § 141 (`NOR40234065`), § 142 (`NOR40234066`), § 143 (`NOR40233696`), § 144 (`NOR40096451`), § 145 (`NOR40009515`), § 146 (`NOR40163859`), § 147 (`NOR40233697`).
 
-Zitierte Normen außerhalb dieser Paragraphen (nur zitiert, nicht vollständig abgebildet): § 136 EO (gleiche Gesetzesnummer, `NOR40009505`, abgebildet in `EO.Versteigerung133`), § 26 EO (gleiche Gesetzesnummer, `NOR40233541`, abgebildet in `EO.Vollzugsort25b`), § 56 EO (gleiche Gesetzesnummer, `NOR40237076`, abgebildet in `EO.Saeumnis55a`), § 238 EO (gleiche Gesetzesnummer, `NOR40233749`); §§ 294 und 297a ABGB (Gesetzesnummer 10001622, `NOR12018019`, `NOR40120163`, abgebildet in `ABGB.SachenBeweglichkeit`), § 1299 ABGB (Gesetzesnummer 10001622, `NOR12019041`), das Liegenschaftsbewertungsgesetz (nicht abgebildet).
+Zitierte Normen außerhalb dieser Paragraphen (nur zitiert, nicht vollständig abgebildet): § 136 EO (gleiche Gesetzesnummer, `NOR40009505`, abgebildet in `EO.Versteigerung133`), § 26 EO (gleiche Gesetzesnummer, `NOR40233541`, abgebildet in `EO.Vollzugsort25b`), § 26a EO (gleiche Gesetzesnummer, `NOR40096247`, abgebildet in `EO.Vollzugsort25b`), § 56 EO (gleiche Gesetzesnummer, `NOR40237076`, abgebildet in `EO.Saeumnis55a`), § 238 EO (gleiche Gesetzesnummer, `NOR40233749`); §§ 294 und 297a ABGB (Gesetzesnummer 10001622, `NOR12018019`, `NOR40120163`, abgebildet in `ABGB.SachenBeweglichkeit`), § 1299 ABGB (Gesetzesnummer 10001622, `NOR12019041`), das Liegenschaftsbewertungsgesetz (nicht abgebildet).
 
 Zitate:
 * **§ 140 EO:**
@@ -69,6 +70,9 @@ Zitate:
   * § 147 Abs 1 Satz 3: „Vor der Entscheidung sind der betreibende Gläubiger des Exekutionsverfahrens auf bewegliche körperliche Sachen und der betreibende Gläubiger des Zwangsversteigerungsverfahrens einzuvernehmen.“
   * § 147 Abs 2: „Wurden die Sachen von einer Abgabenbehörde, vom Amt für Betrugsbekämpfung oder von der Verwaltungsbehörde gepfändet, so ist vor der Entscheidung die Behörde um Stellungnahme zu ersuchen.“
   * § 147 Abs 3: „Das Gericht oder die Behörde, welche die Exekution auf bewegliche Sachen geführt hat, ist auch vom Eintritt der Rechtskraft des Beschlusses nach Abs. 1 zu verständigen.“
+* **Zitierte Normen:**
+  * § 26 Abs 1 Satz 3 EO (`NOR40233541`): „Wenn jedoch weder der Verpflichtete noch eine zu seiner Familie gehörende oder von ihm zur Obsorge bestellte volljährige Person anwesend ist, sind den vorerwähnten Exekutionshandlungen zwei vertrauenswürdige, volljährige Personen als Zeugen beizuziehen.“
+  * § 26a Abs 2 Satz 1 EO (`NOR40096247`): „Das Vollstreckungsorgan hat den betreibenden Gläubiger zum Erlag eines Kostenvorschusses aufzufordern.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -184,6 +188,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 140 (28 Treffer; nur die er
 * **Zubehör (`zubehoer140_beispiele`, `beschreibung140_beispiele`, `zubehoer147_beispiele`):** Zubehör nach § 294 ABGB in beiden Lesarten; eine Nebensache eines anderen Eigentümers ist nach dem Wortlaut des § 294 Zugehör, nach der Rechtsprechung kein Zubehör (`offen`); eine nach § 297a ABGB angemerkte Maschine ist kein Zubehör. Dieselbe Wertung entscheidet, ob das Pfandrecht nach § 147 Abs 1 Satz 2 erlischt.
 * **Beteiligte (`beteiligt141_beispiele`, `beteiligt141_wie_146`, `beteiligt141_superaedifikat`, `einvernahme146_beispiele`):** Außer beim Superädifikat sind zur Befundaufnahme, zur Bekanntgabe und zur Aufforderung dieselben Personen beteiligt wie bei der Einvernahme nach § 146 (für alle Personen).
 * **Gutachten und Haftung (`sachverstaendige141_beispiele`, `oeffnen141_beispiele`, `gutachten141_beispiele`, `haftung141_beispiele`):** Ohne Gebäude ist das Bild nach den beiden Lesarten `offen`.
+* **Öffnen mit § 26 und § 26a (`zeugen141_beispiele`):** Beim erlaubten Öffnen ohne Anwesende sind zwei Zeugen beizuziehen und ist der Gläubiger zum Kostenvorschuss aufzufordern; gerechnet sind von dem sinngemäßen Verweis § 26 Abs 1 Satz 3 und § 26a Abs 2 Satz 1, gleich wie bei der Besichtigung nach § 176 Abs 3 Satz 2 (`EO.Edikt167`, `Edikt167.zeugen176_wie_141`).
 * **Zwei Jahre (`unterbleiben142_grenzen`, `zubehoer142_beispiele`, `folge142_beispiele`):** Stichtag 15. 12. 2024: Entscheidung am 15. 12. 2026 innerhalb, am 16. 12. nicht; Stichtag 29. 2. 2024: bis 28. 2. 2026.
 * **Umfang (`ermitteln143_beispiele`):** Geht eine Last von Rechts wegen über, ist nur der Wert mit der Last zu ermitteln.
 * **Fristen (`erklaerung144_feiertag`, `ergaenzung145_grenzen`, `rechtzeitig146_feiertag`):** Fristende am Feiertag 8. 12. 2026: am 9. 12. `offen` (§ 126 Abs 2 ZPO), ab 10. 12. abgelaufen.
@@ -196,20 +201,19 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 140 (28 Treffer; nur die er
 
 ## Mutationstest
 
-`tools/mutiere.py` (20. Dezember 2026, `-j 1`): 114 Mutanten, 96 gültig, 91 getötet, 5 überlebt, 18 ungültig (Fehler in einer Definition). Ein Überlebender war echt (`zweiJahre142`: ‚≤‘ statt ‚<‘ bei der Entscheidung am Stichtag); seither prüft `unterbleiben142_grenzen` diesen Tag, Nachlauf `--def zweiJahre142`: 7 Mutanten, 6 gültig, 6 getötet. Die übrigen 4 sind gleichwertig: sie vertauschen symmetrische Argumente (`beide5b` in `gutachten141`, `Wertung.und` in `ergaenzung145` und `festlegungNach146`, `Wertung.oder` in `festlegungNach146`).
+`tools/mutiere.py` (20. Dezember 2026, `-j 1`): 114 Mutanten, 96 gültig, 91 getötet, 5 überlebt, 18 ungültig (Fehler in einer Definition). Ein Überlebender war echt (`zweiJahre142`: ‚≤‘ statt ‚<‘ bei der Entscheidung am Stichtag); seither prüft `unterbleiben142_grenzen` diesen Tag, Nachlauf `--def zweiJahre142`: 7 Mutanten, 6 gültig, 6 getötet. Die übrigen 4 sind gleichwertig: sie vertauschen symmetrische Argumente (`beide5b` in `gutachten141`, `Wertung.und` in `ergaenzung145` und `festlegungNach146`, `Wertung.oder` in `festlegungNach146`). Nachlauf 21. Dezember 2026 für § 141 Abs 3a Satz 2 (`--def zeugen141 --def vorschuss141`): 12 Mutanten, 10 gültig, 9 getötet, 1 überlebt, 2 ungültig; der Überlebende vertauscht die Argumente von `Vollzugsort25b.zeugenPflicht26` (‚oder‘, gleichwertig). Die Sätze sind `zeugen141_beispiele` und in `EO.Edikt167` `zeugen176_wie_141`.
 
 ## Nicht modelliert
 
-Nicht abgebildet sind die Bewertung selbst (Verfahren, Werte und Beträge), die Rechtsmittel gegen den Schätzwert und die Neuschätzung (RS0116953, RS0002300, RS0002826, RS0002836), die Folge eines nicht erlegten Kostenvorschusses (RS0002844), der Umfang der Haftung des Sachverständigen (RS0127857), der Inhalt der Versteigerungsbedingungen und des Edikts (RS0002793, RS0002851) und die Wirkung der Beschreibung des Zubehörs gegen Dritte (RS0002802, RS0002816).
+Nicht abgebildet sind die Bewertung selbst (Verfahren, Werte und Beträge), die Rechtsmittel gegen den Schätzwert und die Neuschätzung (RS0116953, RS0002300, RS0002826, RS0002836), die Folge eines nicht erlegten Kostenvorschusses (RS0002844), der Umfang der Haftung des Sachverständigen (RS0127857), der Inhalt der Versteigerungsbedingungen und des Edikts (RS0002793, RS0002851) und die Wirkung der Beschreibung des Zubehörs gegen Dritte (RS0002802, RS0002816) und vom sinngemäßen Verweis in § 141 Abs 3a Satz 2 alles außer den Zeugen (§ 26 Abs 1 Satz 3) und dem Kostenvorschuss (§ 26a Abs 2 Satz 1), etwa die Arbeitskräfte und Kosten (§ 26a Abs 2 Satz 2 und Abs 3); welche weiteren Teile ‚sinngemäß‘ passen, lässt der Text offen.
 
 * @nicht-modelliert p140/abs3/satz2: Verweis auf die Beschreibung bei der Fahrnisexekution (§§ 253, 254 Abs 2 und 257), die das Projekt noch nicht abbildet.
 * @nicht-modelliert p141/abs1/satz1: Die Schätzung nach dem Liegenschaftsbewertungsgesetz ist eine Bewertung, keine Rechtsfolge; das Gesetz ist nicht abgebildet.
-* @nicht-modelliert p141/abs3a/satz2: Sinngemäßer Verweis auf § 26 und § 26a Abs 2 und 3 (`EO.Vollzugsort25b`); welche Teile ‚sinngemäß‘ passen, lässt der Text offen, darum nicht verknüpft.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 140, 141, 142, 143, 144, 145, 146, 147 EO, OGH RS0117235, RS0002709, RS0127857 | `festlegung146_taxativ`, `unterbleiben142_grenzen`, `rechtzeitig146_feiertag`, `erklaerung144_feiertag`, `beteiligt141_wie_146`, `zubehoer140_beispiele`
+-- Modultabelle: §§ 140, 141, 142, 143, 144, 145, 146, 147 EO, OGH RS0117235, RS0002709, RS0127857 | `festlegung146_taxativ`, `unterbleiben142_grenzen`, `rechtzeitig146_feiertag`, `erklaerung144_feiertag`, `beteiligt141_wie_146`, `zubehoer140_beispiele`, `zeugen141_beispiele`
 
 namespace AustrianLawLean.EO.Schaetzung140
 
@@ -319,6 +323,19 @@ def beteiligt141 (g : Gegenstand97) (h : Handlung141) : Person141 → Ausgang
     * @key p141/abs3a/satz1 -/
 def oeffnen141 (drittBewohnt bekanntgegeben verschlossen : Bool) : Ausgang :=
   if drittBewohnt && bekanntgegeben && verschlossen then .besteht else .nichtGeregelt
+
+/-- **§ 141 Abs 3a Satz 2 mit § 26 Abs 1 Satz 3 (sinngemäß):** Sind beim Öffnen zwei Zeugen beizuziehen? Ist das Öffnen erlaubt (Ausgang, etwa `oeffnen141`), wie `Vollzugsort25b.zeugenPflicht26`; ist es `offen`, dann `offen`, außer jemand der Genannten ist anwesend; sonst ‚nicht geregelt‘.
+    * @key p141/abs3a/satz2 -/
+def zeugen141 (oeffnung : Ausgang) (verpflichteterAnwesend angehoerigerAnwesend : Bool) : Ausgang :=
+  match oeffnung with
+  | .besteht => Vollzugsort25b.zeugenPflicht26 verpflichteterAnwesend angehoerigerAnwesend
+  | .offen => if verpflichteterAnwesend || angehoerigerAnwesend then .nichtGeregelt else .offen
+  | _ => .nichtGeregelt
+
+/-- **§ 141 Abs 3a Satz 2 mit § 26a Abs 2 Satz 1 (sinngemäß):** Ist der betreibende Gläubiger zum Erlag eines Kostenvorschusses für das Öffnen aufzufordern? Wie `Vollzugsort25b.vorschuss26a` mit dem Öffnen nach `oeffnen141`.
+    * @key p141/abs3a/satz2 -/
+def vorschuss141 (drittBewohnt bekanntgegeben verschlossen : Bool) : Ausgang :=
+  Vollzugsort25b.vorschuss26a (oeffnen141 drittBewohnt bekanntgegeben verschlossen)
 
 /-- Was das Gutachten enthalten und wie es übermittelt werden muss (§ 141 Abs 4). -/
 inductive Teil141 where
@@ -665,6 +682,17 @@ theorem beteiligt141_superaedifikat :
 theorem oeffnen141_beispiele :
     oeffnen141 true true true = .besteht ∧ oeffnen141 true false true = .nichtGeregelt ∧
     oeffnen141 false true true = .nichtGeregelt ∧ oeffnen141 true true false = .nichtGeregelt := by decide
+
+/-- **§ 141 Abs 3a Satz 2:** Öffnen erlaubt, niemand anwesend: Zeugen `besteht`; Verpflichteter oder Angehöriger anwesend: ‚nicht geregelt‘; Öffnen offen: `offen`; Vorschuss bei erlaubtem Öffnen `besteht`, sonst ‚nicht geregelt‘. -/
+theorem zeugen141_beispiele :
+    zeugen141 (oeffnen141 true true true) false false = .besteht ∧
+    zeugen141 (oeffnen141 true true true) true false = .nichtGeregelt ∧
+    zeugen141 (oeffnen141 true true true) false true = .nichtGeregelt ∧
+    zeugen141 .offen false false = .offen ∧
+    zeugen141 .offen false true = .nichtGeregelt ∧
+    zeugen141 (oeffnen141 true false true) false false = .nichtGeregelt ∧
+    vorschuss141 true true true = .besteht ∧
+    vorschuss141 false true true = .nichtGeregelt := by decide
 
 /-- **§ 141 Abs 4 (Lesarten):** Lageplan, elektronisches Gutachten und Kurzfassung immer; bei Gebäuden Grundriss und Bild; ohne Gebäude kein Grundriss und das Bild nach einer Lesart immer, nach der anderen nicht (`offen`). -/
 theorem gutachten141_beispiele :
