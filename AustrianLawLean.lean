@@ -333,6 +333,7 @@ import AustrianLawLean.ALSAG.Beitrag
 import AustrianLawLean.Altersgrenzen
 import AustrianLawLean.AlVG.Altersteilzeit82
 import AustrianLawLean.AlVG.Altersteilzeitgeld
+import AustrianLawLean.AlVG.AltersteilzeitgeldAllaussagen
 import AustrianLawLean.AlVG.Anspruchsvoraussetzungen
 import AustrianLawLean.AlVG.Arbeitslosengeld
 import AustrianLawLean.AlVG.Arbeitslosigkeit
@@ -1184,6 +1185,7 @@ import AustrianLawLean.Fragen.Abschluss1
 import AustrianLawLean.Fragen.Abschluss2
 import AustrianLawLean.Fragen.Absetzbetraege
 import AustrianLawLean.Fragen.Adoption
+import AustrianLawLean.Fragen.Altersteilzeitgeld
 import AustrianLawLean.Fragen.Amtshaftung
 import AustrianLawLean.Fragen.Arbeitnehmerschutz
 import AustrianLawLean.Fragen.Arbeitslosenversicherung

@@ -459,7 +459,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/AlVG/Altersteilzeitgeld.lean"
+        "AustrianLawLean/AlVG/Altersteilzeitgeld.lean",
+        "AustrianLawLean/AlVG/AltersteilzeitgeldAllaussagen.lean"
       ]
     },
     {
@@ -472,7 +473,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/AlVG/Altersteilzeitgeld.lean"
+        "AustrianLawLean/AlVG/Altersteilzeitgeld.lean",
+        "AustrianLawLean/AlVG/AltersteilzeitgeldAllaussagen.lean"
       ]
     },
     {
