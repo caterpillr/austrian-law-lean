@@ -19,18 +19,20 @@ Was bewiesen ist (alle Sätze mit Allquantor, Beispiele mit konkreten Zahlen ste
   verliert höchstens elf Einheiten), `ausgleich_nach_zwoelf_monaten` (bei gleicher Grundlage im Zweitvorjahr und im Vorjahr ist der Ausgleich nie negativ und
   höchstens elf; er ist genau der Rest der Division).
 * **Beitragssatz** (§ 42 Abs 1 und Abs 5 Satz 1): `beitragssatz_grenzen`, `beitragssatz_2005_2007_niedriger` (der Satz ist über die Jahre nicht monoton),
-  `beitrag_mono_leistung`, `beitrag_anti_zusatzbetrag`, `beitrag_ab_2008_linear`.
-* **Krankengeld** (§ 41 Abs 1 Satz 1): `krankengeld_hoechstens_bezug`, `krankengeld_gdw_basis`, `krankengeld_z3_unerheblich` (die Beantragung nach § 23 Abs 1 Z 2
+  `beitragssatz_vor_2005`, `beitragssatz_ab_2008`, `beitrag_mono_leistung`, `beitrag_anti_zusatzbetrag`, `beitrag_null_nur_zusatzbetrag`, `beitrag_ab_2008_linear`.
+* **Krankengeld** (§ 41 Abs 1 Satz 1): `krankengeld_hoechstens_bezug`, `krankengeld_gdw_basis`, `krankengeld_basis_gleich`, `krankengeld_pensionsvorschuss`, `krankengeld_z3_unerheblich` (die Beantragung nach § 23 Abs 1 Z 2
   wirkt nur beim Pensionsvorschuss).
-* **Wochengeld** (§ 41 Abs 1 Satz 2 und 3): `wochengeld_allgemein` und `wochengeld_asvg_nur_bei_weiterbildung`,
-  `wochengeld_nh_gdw` (die Vergleichsrechnung bringt genau dann nichts, wenn der Arbeitsverdienst hundertfach höchstens das 1,8-fache der Notstandshilfe
-  hundertfach ist), `wochengeld_nh_mono`, `arbeitsverdienst_kbg_hoechstens`, `arbeitsverdienst_ohne_zusatzbetrag`.
-* **Einmalzahlungen** (§ 41 Abs 5 und 6): `tageImFenster_hoechstens`, `tageImFenster_mono_bis`, `einmalzahlung_jaenner_mono_bis`,
-  `einmalzahlung_jaenner_staffel_gdw`, `einmalzahlung_dezember_gdw`.
-* **Abgeltung der Schutzfrist** (§ 43a Abs 1): `abgeltung_additiv`, `faelligkeit_letzter_februartag`, `rechtzeitig_nach_februar_nie`.
+* **Wochengeld** (§ 41 Abs 1 Satz 2 und 3): `wochengeld_allgemein` und `wochengeld_asvg_sonst_unerheblich`,
+  `wochengeld_nh_untere_schranken`, `wochengeld_nh_gdw` (die Vergleichsrechnung bringt genau dann nichts, wenn der Arbeitsverdienst hundertfach höchstens das 1,8-fache der Notstandshilfe
+  hundertfach ist), `wochengeld_nh_mono`, `wochengeld_nh_mono_notstandshilfe`, `arbeitsverdienst_kbg_hoechstens`, `arbeitsverdienst_ohne_zusatzbetrag`.
+* **Einmalzahlungen** (§ 41 Abs 5 und 6): `tageImFenster_hoechstens`, `tageImFenster_mono_bis`, `tageImFenster_mono_von`, `einmalzahlung_jaenner_mono_bis`,
+  `einmalzahlung_jaenner_staffel_gdw`, `einmalzahlung_jaenner_ohne_anschluss`, `einmalzahlung_dezember_gdw`, `einmalzahlung_dezember_mono_bis`.
+* **Abgeltung der Schutzfrist** (§ 43a Abs 1): `abgeltung_additiv`, `faelligkeit_letzter_februartag`, `rechtzeitig_nach_februar_nie`, `rechtzeitig_bis_februar` (beide in der Lesart des Grundmoduls: kein Verschieben der Frist auf einen Werktag, denn es ist ein Zahlungstermin zwischen Rechtsträgern).
+
+**Welche Sätze nur die Definition entfalten (ausgewiesen):** `abgeltungstage_null_gdw`, `einmalzahlung_jaenner_staffel_gdw`, `einmalzahlung_dezember_gdw`, `krankengeld_basis_gleich`, `wochengeld_allgemein`, `beitrag_ab_2008_linear` und `abgeltung_additiv` sagen für alle Eingaben, was die Definition ohnehin festlegt; sie halten die Rechenregel gegen Verschiebungen fest. Aussagekräftig im Sinn einer Eigenschaft sind die Monotonie-, Schranken- und Nicht-Monotonie-Sätze.
 
 **Lesarten und Annahmen des Grundmoduls bleiben:** Die Zählung der Bezugstage in den Fenstern (Bezugstage, nicht Kalendertage) und die Abrundung der
-Monatsabgeltung sind Lesarten des Grundmoduls (Dateikopf dort), keine Aussage des Gesetzestextes. Die Sätze über das Wochengeld gelten für die dort
+Monatsabgeltung (bei Aufrundung wäre der Ausgleich negativ) und das Nicht-Verschieben der Fälligkeit sind Lesarten des Grundmoduls (Dateikopf dort), keine Aussage des Gesetzestextes. Die Sätze über das Wochengeld gelten für die dort
 gewählte Rechnung: der Arbeitsverdienst wird als Tagesbetrag hundertfach genommen (Annahme des Grundmoduls, Docstring von `wochengeldNotstandshilfe`).
 Die Sätze zu den Einmalzahlungen vergleichen Tageszahlen über `Grundlagen.Datum.toTag` und setzen nichts über die Gültigkeit der Daten voraus; sie sagen daher
 auch für ungültige Daten dasselbe.
@@ -42,14 +44,14 @@ Wochengeld ohne Arbeitsverdienst, dort). Dieses Modul stützt keinen Satz auf Re
 
 ## Befunde
 
-* **Die Karenz von drei Tagen ist scharf (`abgeltungstage_null_gdw`, `abgeltungstage_succ`):** Bis zum dritten Tag der Erkrankung null Abgeltungstage, ab dem
-  vierten Tag zählt jeder Tag.
+* **Karenz von drei Tagen im Modell (`abgeltungstage_succ`, ausgewiesen auch `abgeltungstage_null_gdw`):** Bis zum dritten Tag der Erkrankung null Abgeltungstage, ab dem
+  vierten Tag zählt jeder Tag. Abgeltung ist die Zahlung der Arbeitslosenversicherung an den Krankenversicherungsträger, keine Leistung an die Person.
 * **Der Ausgleich nach § 42 Abs 2 Satz 3 ist bei gleicher Grundlage nie negativ und höchstens elf Einheiten (`ausgleich_nach_zwoelf_monaten`)** (Annahme: Tage und
-  Höhe des Zweitvorjahrs und des Vorjahrs sind gleich; sonst kann er jeden Wert haben).
+  Höhe des Zweitvorjahrs und des Vorjahrs sind gleich; sonst ist über sein Vorzeichen nichts bewiesen); die Abrundung ist eine Lesart des Grundmoduls.
 * **Der Beitragssatz ist über die Jahre nicht monoton (`beitragssatz_2005_2007_niedriger`):** 2005 bis 2007 liegt er unter den Sätzen davor und danach.
 * **Die Vergleichsrechnung beim Wochengeld der Notstandshilfebezieherin ändert genau dann etwas, wenn der Arbeitsverdienst über dem 1,8-fachen der
-  Notstandshilfe liegt (`wochengeld_nh_gdw`)** (im Modell, mit der Rechnung aus dem Grundmodul).
-* **Die Einmalzahlung nach Abs 5 wächst mit jedem weiteren Bezugstag nie nach unten (`einmalzahlung_jaenner_mono_bis`).**
+  Notstandshilfe liegt (`wochengeld_nh_gdw`)** (im Modell, mit den Annahmen des Grundmoduls: „günstiger“ heißt das Maximum der beiden Beträge, der Arbeitsverdienst wird als Tagesbetrag hundertfach genommen).
+* **Die Einmalzahlung nach Abs 5 sinkt nie, wenn der Bezug (bei gleichem Beginn) später endet (`einmalzahlung_jaenner_mono_bis`)** (Lesart des Grundmoduls: Bezugstage im Fenster, ein zusammenhängender Bezug).
 
 ## Nicht modelliert
 
@@ -58,7 +60,7 @@ Wochengeld ohne Arbeitsverdienst, dort). Dieses Modul stützt keinen Satz auf Re
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 41, 42, 43a AlVG (Allaussagen) | `abgeltungstage_null_gdw`, `ausgleich_nach_zwoelf_monaten`, `einmalzahlung_jaenner_staffel_gdw`
+-- Modultabelle: §§ 41, 42, 43a AlVG (Allaussagen) | `ausgleich_nach_zwoelf_monaten`, `beitragssatz_2005_2007_niedriger`, `einmalzahlung_jaenner_mono_bis`
 
 namespace AustrianLawLean.AlVG.KrankenversicherungLeistungsbezugAllaussagen
 
@@ -67,7 +69,7 @@ open AustrianLawLean.AlVG.KrankenversicherungLeistungsbezug
 
 /-! ## § 42 Abs 2 Satz 1: Abgeltung ab dem vierten Tag -/
 
-/-- **Satz (Karenz scharf):** Die Zahl der Abgeltungstage ist genau dann null, wenn der Krankenstand höchstens drei Tage dauert. -/
+/-- **Satz (Karenz, ausgewiesen: entfaltet die Definition):** Die Zahl der Abgeltungstage ist genau dann null, wenn der Krankenstand höchstens drei Tage dauert. -/
 theorem abgeltungstage_null_gdw (n : Nat) : abgeltungstage n = 0 ↔ n ≤ 3 := by
   unfold abgeltungstage; omega
 
@@ -83,7 +85,7 @@ example : abgeltungstage 3 = 0 ∧ abgeltungstage 4 = 1 ∧ abgeltungstage 5 = a
 
 /-! ## § 42 Abs 2 Satz 2 und 3: Zwölftel und Ausgleich -/
 
-/-- **Satz (Abrunden nach unten):** Zwölf Monatsabgeltungen übersteigen nie den Jahresaufwand. -/
+/-- **Satz (Abrunden nach unten; Lesart des Grundmoduls: die Monatsabgeltung ist abgerundet):** Zwölf Monatsabgeltungen übersteigen nie den Jahresaufwand. -/
 theorem zwoelf_monate_unter_jahresaufwand (tage hoehe : Nat) :
     12 * monatsabgeltung tage hoehe ≤ jahresaufwand tage hoehe := by
   unfold monatsabgeltung jahresaufwand
@@ -118,18 +120,19 @@ example : ausgleich (12 * monatsabgeltung 1201 100) 1201 100 = 4 ∧ ausgleich (
 
 /-! ## § 42 Abs 1 und Abs 5 Satz 1: Beitrag -/
 
-/-- **Satz (Grenzen des Satzes):** Der Beitragssatz liegt in jedem Jahr zwischen 7,5 und 7,65 vH (750 bis 765 Hundertstel Prozent). -/
+/-- **Satz (Grenzen des Satzes):** Der Beitragssatz liegt in jedem Jahr (jedes `Nat`; für Jahre vor Geltung des Gesetzes gibt das Modell keinen eigenen Ausgang) zwischen 7,5 und 7,65 vH (750 bis 765 Hundertstel Prozent). -/
 theorem beitragssatz_grenzen (jahr : Nat) : 750 ≤ beitragssatz jahr ∧ beitragssatz jahr ≤ 765 := by
   unfold beitragssatz
   repeat' split
   all_goals omega
 
-/-- **Satz (vor 2005 und ab 2008):** Vor 2005 gilt 7,55 vH, ab 2008 7,65 vH. -/
+/-- **Satz (vor 2005):** Für jedes Jahr vor 2005 gilt 7,55 vH. -/
 theorem beitragssatz_vor_2005 (jahr : Nat) (h : jahr < 2005) : beitragssatz jahr = 755 := by
   unfold beitragssatz
   repeat' split
   all_goals omega
 
+/-- **Satz (ab 2008):** Für jedes Jahr ab 2008 gilt 7,65 vH (765 Hundertstel Prozent). -/
 theorem beitragssatz_ab_2008 (jahr : Nat) (h : 2008 ≤ jahr) : beitragssatz jahr = 765 := by
   unfold beitragssatz
   repeat' split
@@ -176,6 +179,11 @@ theorem krankengeld_hoechstens_bezug (z : Leistung) (f : Bool) (bezogen zusatz k
   · simp at h; omega
   · simp at h
 
+/-- **Satz (Höhe, ausgewiesen: entfaltet die Definition):** Für die Basisleistungen ist das Krankengeld genau die zuletzt bezogene Leistung ohne den Zusatzbetrag. -/
+theorem krankengeld_basis_gleich (z : Leistung) (f : Bool) (bezogen zusatz : Nat) (h : krankengeldBasis z f = true) :
+    krankengeld z f bezogen zusatz = some (bezogen - zusatz) := by
+  simp [krankengeld, h]
+
 /-- **Satz (Aussage genau für die Basisleistungen):** Das Modell sagt über das Krankengeld genau dann etwas, wenn die zuletzt bezogene Leistung zu den Leistungen
     des Satzes 1 zählt. -/
 theorem krankengeld_gdw_basis (z : Leistung) (f : Bool) (bezogen zusatz : Nat) :
@@ -204,13 +212,12 @@ theorem wochengeld_allgemein (z : Leistung) (h1 : z ≠ .weiterbildungsgeld) (h2
     wochengeld z l a = l * 180 := by
   cases z <;> simp_all [wochengeld]
 
-/-- **Satz (ASVG-Betrag nur bei Weiterbildung):** Der Betrag aus dem Arbeitsverdienst wirkt nur bei Weiterbildungsgeld und Bildungsteilzeitgeld; sonst ist er
-    unerheblich. -/
-theorem wochengeld_asvg_nur_bei_weiterbildung (z : Leistung) (h1 : z ≠ .weiterbildungsgeld) (h2 : z ≠ .bildungsteilzeitgeld) (l : Nat) (a b : Option Nat) :
+/-- **Satz (ASVG-Betrag sonst unerheblich):** Außer bei Weiterbildungsgeld und Bildungsteilzeitgeld ist der Betrag aus dem Arbeitsverdienst unerheblich (dass er dort wirkt, zeigt das Beispiel am Ende des Abschnitts). -/
+theorem wochengeld_asvg_sonst_unerheblich (z : Leistung) (h1 : z ≠ .weiterbildungsgeld) (h2 : z ≠ .bildungsteilzeitgeld) (l : Nat) (a b : Option Nat) :
     wochengeld z l a = wochengeld z l b := by
   rw [wochengeld_allgemein z h1 h2, wochengeld_allgemein z h1 h2]
 
-/-- **Satz (Wochengeld und Notstandshilfe, nie unter der erhöhten Notstandshilfe):** Mit der Vergleichsrechnung ist das Wochengeld nie niedriger als die um 80 vH
+/-- **Satz (Wochengeld und Notstandshilfe, nie unter der erhöhten Notstandshilfe; Annahmen des Grundmoduls: „günstiger“ ist das Maximum, der Arbeitsverdienst gilt hundertfach):** Mit der Vergleichsrechnung ist das Wochengeld nie niedriger als die um 80 vH
     erhöhte Notstandshilfe und nie niedriger als der hundertfache Arbeitsverdienst. -/
 theorem wochengeld_nh_untere_schranken (nh : Nat) (z : Bezugszeit) :
     nh * 180 ≤ wochengeldNotstandshilfe nh z ∧ arbeitsverdienst z * 100 ≤ wochengeldNotstandshilfe nh z := by
@@ -281,7 +288,7 @@ theorem tageImFenster_mono_von (von von' bis fv fb : Datum) (h : Datum.toTag von
   repeat' split
   all_goals omega
 
-/-- **Satz (Staffel nach Abs 5, scharf):** Im Anschluss an Arbeitslosengeld oder Notstandshilfe gibt es nach Abs 5 genau dann nichts, wenn weniger als 47 Bezugstage
+/-- **Satz (Staffel nach Abs 5, ausgewiesen: entfaltet die Definition):** Im Anschluss an Arbeitslosengeld oder Notstandshilfe gibt es nach Abs 5 genau dann nichts, wenn weniger als 47 Bezugstage
     im Fenster September bis November 2020 liegen; 150 Euro, wenn es 47 bis 61 sind, 300 Euro bei 62 bis 76, 450 Euro ab 77 Tagen. -/
 theorem einmalzahlung_jaenner_staffel_gdw (von bis : Datum) :
     (einmalzahlungJaenner2021 true von bis = none ↔ tageImFenster von bis ⟨2020, 9, 1⟩ ⟨2020, 11, 30⟩ < 47) ∧
@@ -308,7 +315,7 @@ theorem einmalzahlung_jaenner_mono_bis (a : Bool) (von bis bis' : Datum) (h : Da
   · by_cases a : 77 ≤ t <;> by_cases b : 62 ≤ t <;> by_cases c : 47 ≤ t <;>
     by_cases a' : 77 ≤ t' <;> by_cases b' : 62 ≤ t' <;> by_cases c' : 47 ≤ t' <;> simp [a, b, c, a', b', c'] <;> omega
 
-/-- **Satz (Abs 6, scharf):** Die Einmalzahlung von 150 Euro nach Abs 6 gebührt im Anschluss genau dann, wenn mindestens 32 Bezugstage im Fenster
+/-- **Satz (Abs 6, ausgewiesen: entfaltet die Definition):** Die Einmalzahlung von 150 Euro nach Abs 6 gebührt im Anschluss genau dann, wenn mindestens 32 Bezugstage im Fenster
     November bis Dezember 2021 liegen; ohne Anschluss nie. -/
 theorem einmalzahlung_dezember_gdw (a : Bool) (von bis : Datum) :
     einmalzahlungDezember2021 a von bis = some 15000 ↔ a = true ∧ 32 ≤ tageImFenster von bis ⟨2021, 11, 1⟩ ⟨2021, 12, 31⟩ := by
@@ -345,7 +352,7 @@ theorem faelligkeit_letzter_februartag (jahr : Nat) :
   simp only []
   by_cases h : Datum.schaltjahr (jahr + 1) = true <;> simp [h]
 
-/-- **Satz (nach Februar nie rechtzeitig):** Eine Zahlung im März des Folgejahres oder später (oder in einem späteren Jahr) ist nie rechtzeitig. -/
+/-- **Satz (nach Februar nie rechtzeitig; Lesart: keine Fristverschiebung):** Eine Zahlung im März des Folgejahres oder später (oder in einem späteren Jahr) ist nie rechtzeitig. -/
 theorem rechtzeitig_nach_februar_nie (jahr : Nat) (z : Datum) (h : jahr + 1 < z.jahr ∨ (z.jahr = jahr + 1 ∧ 3 ≤ z.monat)) :
     rechtzeitigEntrichtet jahr z = false := by
   unfold rechtzeitigEntrichtet Datum.le faelligkeit
@@ -354,7 +361,7 @@ theorem rechtzeitig_nach_februar_nie (jahr : Nat) (z : Datum) (h : jahr + 1 < z.
   · simp; omega
   · simp [h1]; omega
 
-/-- **Satz (bis Ende Februar immer rechtzeitig):** Eine Zahlung im Folgejahr im Jänner oder Februar (am letzten Februartag eingeschlossen) oder früher ist rechtzeitig. -/
+/-- **Satz (bis Ende Februar immer rechtzeitig; Lesart: keine Fristverschiebung):** Eine Zahlung im Jänner des Folgejahres oder im Februar des Folgejahres bis zum letzten Februartag ist rechtzeitig. -/
 theorem rechtzeitig_bis_februar (jahr : Nat) (z : Datum) (h1 : z.jahr = jahr + 1) (h2 : z.monat = 1 ∨ (z.monat = 2 ∧ z.tag ≤ Datum.tageImMonat (jahr + 1) 2)) :
     rechtzeitigEntrichtet jahr z = true := by
   unfold rechtzeitigEntrichtet Datum.le faelligkeit
@@ -363,7 +370,7 @@ theorem rechtzeitig_bis_februar (jahr : Nat) (z : Datum) (h1 : z.jahr = jahr + 1
   · simp [h]
   · simp [h, h']
 
-example : rechtzeitigEntrichtet 2026 ⟨2027, 2, 28⟩ = true ∧ rechtzeitigEntrichtet 2026 ⟨2027, 3, 1⟩ = false ∧
+example : rechtzeitigEntrichtet 2026 ⟨2027, 2, 28⟩ = true ∧ rechtzeitigEntrichtet 2027 ⟨2028, 3, 1⟩ = false ∧
     rechtzeitigEntrichtet 2027 ⟨2028, 2, 29⟩ = true ∧ abgeltungBetrag (abgeltungsTage 100 20) 3000 765 = abgeltungBetrag 100 3000 765 + abgeltungBetrag 20 3000 765 := by
   decide +kernel
 

@@ -13,15 +13,15 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.AlVG.KrankenversicherungLeistungsbezug
 open AustrianLawLean.AlVG.KrankenversicherungLeistungsbezugAllaussagen
 
-/-- **Frage:** Ich bin als Bezieher von Arbeitslosengeld drei Tage krank. Wird für diesen Krankenstand etwas abgegolten?
-    **Antwort:** Nein. Im Modell zählt die Abgeltung des Krankengeldes erst ab dem vierten Tag der Erkrankung (§ 42 Abs 2 Satz 1 AlVG); bei höchstens drei Tagen sind es null
+/-- **Frage:** Ich bin als Bezieher von Arbeitslosengeld drei Tage krank. Zählt dieser Krankenstand schon für die Abgeltung des Krankengeldes, die die Arbeitslosenversicherung an den Krankenversicherungsträger leistet?
+    **Antwort:** Nein, im Modell nicht. Die Abgeltung (eine Zahlung an den Träger, keine Leistung an Sie; Ihre Leistung nach § 41 Abs 3 AlVG ist eine eigene Frage, nicht modelliert) zählt erst ab dem vierten Tag der Erkrankung (§ 42 Abs 2 Satz 1 AlVG); bei höchstens drei Tagen sind es null
     Abgeltungstage, bei vier Tagen einer (für jede Dauer `abgeltungstage_null_gdw`). -/
 theorem frage_drei_krankheitstage :
     abgeltungstage 3 = 0 ∧ abgeltungstage 4 = 1 ∧ ∀ n, abgeltungstage n = 0 ↔ n ≤ 3 :=
   ⟨by decide, by decide, abgeltungstage_null_gdw⟩
 
-/-- **Frage:** Bekomme ich ab 2008 weniger Krankenversicherungsbeitrag vom Arbeitslosengeld abgezogen als 2006?
-    **Antwort:** Im Modell Nein, sondern mehr: Der Satz beträgt ab 2008 7,65 vH, 2005 bis 2007 7,5 vH (§ 42 Abs 1 und Abs 5 Satz 1 AlVG). Für jedes Jahr ab 2008 gilt derselbe Satz
+/-- **Frage:** Ist der Beitragssatz zur Krankenversicherung der Leistungsbezieher ab 2008 niedriger als 2006?
+    **Antwort:** Nein, höher (hier nur der Satz bei gleicher Leistung; wer den Beitrag trägt, ist nicht modelliert). Der Satz beträgt ab 2008 7,65 vH, 2005 bis 2007 7,5 vH (§ 42 Abs 1 und Abs 5 Satz 1 AlVG). Für jedes Jahr ab 2008 gilt derselbe Satz
     (`beitragssatz_ab_2008`); der Satz der Jahre 2005 bis 2007 liegt unter dem davor und dem danach (`beitragssatz_2005_2007_niedriger`). -/
 theorem frage_beitrag_2008_gegen_2006 :
     beitragssatz 2006 < beitragssatz 2008 ∧ (∀ j, 2008 ≤ j → beitragssatz j = 765) := by
