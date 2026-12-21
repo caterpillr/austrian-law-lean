@@ -2451,6 +2451,7 @@ import AustrianLawLean.StPO.FragenFestsetzung
 import AustrianLawLean.StPO.Fristberechnung84
 import AustrianLawLean.StPO.GerichtErmittlungsverfahren
 import AustrianLawLean.StPO.GerichtstagOgh
+import AustrianLawLean.StPO.Gnadenverfahren
 import AustrianLawLean.StPO.Grundbegriffe
 import AustrianLawLean.StPO.Haft
 import AustrianLawLean.StPO.HaftHoechstdauer
@@ -2465,6 +2466,8 @@ import AustrianLawLean.StPO.KontradiktorischeVernehmung
 import AustrianLawLean.StPO.Kostenersatzpflicht
 import AustrianLawLean.StPO.KostenStrafverfahren
 import AustrianLawLean.StPO.KostenVertretung
+import AustrianLawLean.StPO.KraftTreten
+import AustrianLawLean.StPO.KraftTretenDaten
 import AustrianLawLean.StPO.Kriminalpolizei
 import AustrianLawLean.StPO.KriminalpolizeiErmittlungsverfahren
 import AustrianLawLean.StPO.KronzeugenRuecktritt
@@ -2501,9 +2504,15 @@ import AustrianLawLean.StPO.SenatAbstimmung
 import AustrianLawLean.StPO.Sicherstellung
 import AustrianLawLean.StPO.Staatsanwaltschaft
 import AustrianLawLean.StPO.StaatsanwaltschaftErmittlungsverfahren
+import AustrianLawLean.StPO.UebergangArtikel
+import AustrianLawLean.StPO.UebergangGerichtsgebuehren2000
+import AustrianLawLean.StPO.UebergangNovellen
+import AustrianLawLean.StPO.UebergangStrafbestimmungen2001Bis2009
+import AustrianLawLean.StPO.UebergangStrafrechtsaenderung1987
 import AustrianLawLean.StPO.Uebersetzungshilfe
 import AustrianLawLean.StPO.Ueberwachung
 import AustrianLawLean.StPO.UeberwachungDurchfuehrungSchadenersatz
+import AustrianLawLean.StPO.UmsetzungRichtlinien
 import AustrianLawLean.StPO.UnterbringungVerfahren
 import AustrianLawLean.StPO.UnzustaendigkeitAusdehnung
 import AustrianLawLean.StPO.UrteilVerkuendungAusfertigung
