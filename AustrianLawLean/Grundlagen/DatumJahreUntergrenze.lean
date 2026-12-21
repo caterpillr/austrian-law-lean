@@ -4,8 +4,8 @@ import AustrianLawLean.Grundlagen.DatumJahre
 # Datum: die scharfe untere Schranke einer Frist von `k` Jahren, für jedes `k`
 
 Dieses Modul enthält keine Gesetzeszitate. Es ergänzt `Grundlagen/DatumJahre.lean` (ohne dessen Definitionen oder Sätze zu
-ändern). Dort gilt die untere Schranke `jahreUntergrenze k = 365 · k + (k − 4) / 4` nur bis `k = 103`; ab 104 Jahren ist
-sie falsch (`jahre_untergrenze_104`), und die Kopfzeile von `DatumJahre.lean` nennt als nicht bewiesen, dass sich die
+ändern). Dort gilt die untere Schranke `jahreUntergrenze k = 365 · k + (k − 4) / 4` nur bis `k = 103`; für `k` von 104 bis 999 ist
+sie falsch (`jahre_untergrenze_ab_104`, dort bewiesen), und die Kopfzeile von `DatumJahre.lean` nennt als nicht bewiesen, dass sich die
 Verhältnisse alle 400 Jahre wiederholen. Hier steht die Antwort für jedes `k`.
 
 ## Befunde
@@ -16,7 +16,7 @@ Verhältnisse alle 400 Jahre wiederholen. Hier steht die Antwort für jedes `k`.
   Zahl `(k − 4) / 4` aus `DatumJahre.lean` (`schalttageMin_eq_bis_103`) und für 400 Jahre 97 (`schalttageMin_periode`).
 * **Frist von `k` Jahren, scharfe untere Schranke für jedes `k` (`jahre_laenge_alle`, `jahre_untergrenze_scharf`):** Für jedes
   gültige Datum `d` ab 2000 liegt `plusJahre d k` mindestens `jahreUntergrenzeAlle k = 365 · k + schalttageMin k` Tage nach `d`;
-  und für jedes `k` gibt es einen Beginn (am 1. Jänner eines Jahres 2000 bis 2399), bei dem genau diese Länge herauskommt. Die Schranke
+  und für jedes `k` gibt es einen Beginn (am 1. Jänner eines Jahres 2000 bis 2399, `y < 400` in `schalttageMin_erreicht`), bei dem genau diese Länge herauskommt. Die Schranke
   ist also scharf, für jedes `k`, auch dort, wo die einfache Formel nicht mehr gilt (104 Jahre 37 984, 400 Jahre 146 097 Tage).
 * **Die obere Schranke bleibt wie in `DatumJahre.lean`** (`jahre_obergrenze`, für jedes `k`). Die Länge einer Frist von `k` Jahren
   liegt damit für jedes `k` zwischen `jahreUntergrenzeAlle k` und `jahreObergrenze k`.
@@ -37,8 +37,8 @@ namespace AustrianLawLean.Grundlagen
 namespace Datum
 
 /-- Wenigste Schalttage unter `k` aufeinanderfolgenden Jahren: `k / 4 − (k + 96) / 100 + (k + 96) / 400` (ganzzahlig). Das ist
-    die Zählung der durch 4 teilbaren Jahre, abzüglich der Jahrhundertjahre, plus der durch 400 teilbaren, jeweils im ungünstigsten
-    Beginn (ein Beginn kurz nach einem Schaltjahr). Scharf für jedes `k` (`schalttageMin_erreicht`). -/
+    die Zählung der durch 4 teilbaren Jahre, abzüglich der Jahrhundertjahre, plus der durch 400 teilbaren, für den ungünstigsten
+    Beginn (welcher das ist, hängt von `k` ab). Scharf für jedes `k` (`schalttageMin_erreicht`). -/
 def schalttageMin (k : Nat) : Nat := k / 4 - (k + 96) / 100 + (k + 96) / 400
 
 /-- Ausgewiesen (Rechenregel): nach 400 Jahren kommen 97 Schalttage dazu. -/
@@ -103,16 +103,17 @@ theorem schalttageMin_erreicht_klein :
       decide (schaltjahreBis (y + r) = schalttageMin r + schaltjahreBis y)) = true := by
   decide +kernel
 
-/-- **Die untere Schranke `schalttageMin k` wird für jedes `k` erreicht:** Es gibt einen Beginn `y` mit genau so vielen
+/-- **Die untere Schranke `schalttageMin k` wird für jedes `k` erreicht:** Es gibt einen Beginn `y < 400` mit genau so vielen
     Schaltjahren unter den `k` Jahren ab `2000 + y`. Die Verhältnisse wiederholen sich alle 400 Jahre
     (`schaltjahreBis_periodisch`, `schalttageMin_periode`). -/
 theorem schalttageMin_erreicht (k : Nat) :
-    ∃ y, schaltjahreBis (y + k) = schalttageMin k + schaltjahreBis y := by
+    ∃ y < 400, schaltjahreBis (y + k) = schalttageMin k + schaltjahreBis y := by
   have h := schalttageMin_erreicht_klein (k % 400) (Nat.mod_lt _ (by omega))
   rw [List.any_eq_true] at h
-  obtain ⟨y, _, hy⟩ := h
+  obtain ⟨y, hy400, hy⟩ := h
+  have hy400 := List.mem_range.1 hy400
   simp only [decide_eq_true_eq] at hy
-  refine ⟨y, ?_⟩
+  refine ⟨y, hy400, ?_⟩
   have p1 := schaltjahreBis_periodisch (k / 400) (y + k % 400)
   have p2 := schalttageMin_periode (k / 400) (k % 400)
   rw [show 400 * (k / 400) + (y + k % 400) = y + k by omega] at p1
@@ -157,8 +158,8 @@ theorem jahreUntergrenzeAlle_eq (k : Nat) (h : k ≤ 103) : jahreUntergrenzeAlle
   simp only [jahreUntergrenzeAlle, jahreUntergrenze, schalttageMin_eq_bis_103 k h]
 
 /-- **Eine Frist von `k` vollen Jahren ist für jedes `k` mindestens `jahreUntergrenzeAlle k` Tage lang** (Beginn ein gültiges
-    Datum ab 2000; derselbe Tag im Jahr `k` später, 29. Februar im Nichtschaltjahr als 28. Februar). Ersetzt für `k` ab 104
-    die dort falsche Formel von `jahre_laenge`; 104 Jahre: 37 984 Tage, 400 Jahre: 146 097. -/
+    Datum ab 2000; derselbe Tag im Jahr `k` später, 29. Februar im Nichtschaltjahr als 28. Februar). Ersetzt für `k` von 104 bis 999
+    die dort falsche Formel von `jahre_laenge` (`jahre_untergrenze_ab_104`); 104 Jahre: 37 984 Tage, 400 Jahre: 146 097. -/
 theorem jahre_laenge_alle (d : Datum) (k : Nat) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
     toTag d + jahreUntergrenzeAlle k ≤ toTag (plusJahre d k) := by
   obtain ⟨j, m, t⟩ := d
@@ -187,13 +188,13 @@ theorem jahre_laenge_jaenner (y k : Nat) :
   simp [toTag, tageVorMonat, tageVorJahr_eq, show 2000 + y + k = 2000 + (y + k) by omega]
   omega
 
-/-- **Die untere Schranke ist für jedes `k` scharf:** Es gibt einen Beginn am 1. Jänner eines Jahres ab 2000, bei dem die Frist von
+/-- **Die untere Schranke ist für jedes `k` scharf:** Es gibt einen Beginn am 1. Jänner eines Jahres 2000 bis 2399, bei dem die Frist von
     `k` Jahren genau `jahreUntergrenzeAlle k` Tage lang ist. Zusammen mit `jahre_laenge_alle` ist `jahreUntergrenzeAlle k` die
     kleinste mögliche Länge einer Frist von `k` Jahren. -/
 theorem jahre_untergrenze_scharf (k : Nat) :
-    ∃ y, toTag (plusJahre ⟨2000 + y, 1, 1⟩ k) = toTag ⟨2000 + y, 1, 1⟩ + jahreUntergrenzeAlle k := by
-  obtain ⟨y, hy⟩ := schalttageMin_erreicht k
-  refine ⟨y, ?_⟩
+    ∃ y < 400, toTag (plusJahre ⟨2000 + y, 1, 1⟩ k) = toTag ⟨2000 + y, 1, 1⟩ + jahreUntergrenzeAlle k := by
+  obtain ⟨y, hy400, hy⟩ := schalttageMin_erreicht k
+  refine ⟨y, hy400, ?_⟩
   rw [jahre_laenge_jaenner]
   simp only [jahreUntergrenzeAlle]
   omega
@@ -209,6 +210,15 @@ theorem jahre_alle_beispiel_104_400 :
     jahreUntergrenzeAlle 400 = 146097 ∧
     toTag (plusJahre ⟨2000, 1, 1⟩ 400) = toTag ⟨2000, 1, 1⟩ + jahreUntergrenzeAlle 400 ∧
     jahreUntergrenzeAlle 800 = 292194 ∧ jahreUntergrenzeAlle 1000 = 365242 := by
+  decide
+
+/-- Beispiel zu `jahre_laenge_alle` mit Beginn am 29. Februar (Klemmung): 29. 2. 2096 plus 4 Jahre ist der 28. 2. 2100 (1 460 Tage, das
+    Minimum für vier Jahre, `jahreUntergrenzeAlle 4`); 29. 2. 2096 plus 104 Jahre ist der 28. 2. 2200, 37 984 Tage, ebenfalls
+    genau die Untergrenze. -/
+theorem jahre_alle_beispiel_schalttag :
+    jahreUntergrenzeAlle 4 = 1460 ∧
+    toTag (plusJahre ⟨2096, 2, 29⟩ 4) = toTag ⟨2096, 2, 29⟩ + jahreUntergrenzeAlle 4 ∧
+    toTag (plusJahre ⟨2096, 2, 29⟩ 104) = toTag ⟨2096, 2, 29⟩ + jahreUntergrenzeAlle 104 := by
   decide
 
 /-- Beispiel zu `schalttageMin_erreicht`: 100 Jahre ab 2101 haben 24 Schaltjahre (2104 bis 2196, 2100 und 2200 fehlen), 104 Jahre
