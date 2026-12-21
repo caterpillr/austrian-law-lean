@@ -1175,12 +1175,14 @@ def modul_aus_datei(datei: str) -> str:
     return datei.removesuffix(".lean").replace("/", ".") if datei.endswith(".lean") else ""
 
 
-def importe_aus_datei(datei: str) -> set[str]:
-    """Die Module der Bibliothek, die eine Lean-Datei importiert (für Fälle, Praxisfälle, Prüfungen, Fragen)."""
+@functools.cache
+def importe_aus_datei(datei: str) -> frozenset[str]:
+    """Die Module der Bibliothek, die eine Lean-Datei importiert (für Fälle, Praxisfälle, Prüfungen, Fragen). Je Datei einmal gelesen
+    (die Aufrufer fragen für jeden Absatz einer Seite)."""
     pfad = ROOT / datei
     if not datei.endswith(".lean") or not pfad.exists():
-        return set()
-    return set(re.findall(r"^import (AustrianLawLean\.\S+)", pfad.read_text(encoding="utf-8"), flags=re.M))
+        return frozenset()
+    return frozenset(re.findall(r"^import (AustrianLawLean\.\S+)", pfad.read_text(encoding="utf-8"), flags=re.M))
 
 
 PRE_NAME = re.compile(r'<span class="(?:n|nf|nn|nc|na|nv)">([^<]+)</span>'
@@ -1896,22 +1898,30 @@ def _lean_module_und_saetze() -> tuple[int, int]:
     return len(lean_dateien), sum(len(SATZ_RE.findall(f.read_text(encoding="utf-8"))) for f in lean_dateien)
 
 
+@functools.cache
+def _gesetze_zahl() -> int:
+    return len({(n.get("land"), n["kurz"]) for n in stand_normen()})
+
+
 def kennzahlen() -> str:
-    stand = stand_gesamt()
-    normen = stand.get("normen", [])
-    gesetze = {(n.get("land"), n["kurz"]) for n in normen}
+    normen = stand_normen()   # gleiche Daten wie `stand_gesamt()["normen"]`, nur nicht für jede Seite neu geladen
     module_zahl, saetze = _lean_module_und_saetze()
     praxisfaelle = len(list((ROOT / "AustrianLawLean" / "Praxisfaelle").glob("*.lean")))
     return (
         f"{module_zahl} Lean-Module, {len(normen)} Bestimmungen aus "
-        f"{len(gesetze)} Gesetzen und Verordnungen sowie {saetze} bewiesene Sätze, "
+        f"{_gesetze_zahl()} Gesetzen und Verordnungen sowie {saetze} bewiesene Sätze, "
         f"darunter {praxisfaelle} Praxisfälle (entschiedene Fälle, im Modell nachgerechnet); in der Übersicht "
         f"[Steuern und Abgaben](steuern.html) stehen {steuern_kennzahl_text(steuern_laden())}"
     )
 
 
+@functools.cache
+def _stand_datum() -> str:
+    return stand_gesamt()["stand"]
+
+
 def rechtsstand() -> str:
-    stand = datetime.date.fromisoformat(stand_gesamt()["stand"])
+    stand = datetime.date.fromisoformat(_stand_datum())
     monate = ["Jänner", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September",
               "Oktober", "November", "Dezember"]
     return f"{stand.day}. {monate[stand.month - 1]} {stand.year}"
