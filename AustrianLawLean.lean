@@ -1348,6 +1348,7 @@ import AustrianLawLean.Fragen.Maut
 import AustrianLawLean.Fragen.Mediation
 import AustrianLawLean.Fragen.Meinung
 import AustrianLawLean.Fragen.Meldepflicht
+import AustrianLawLean.Fragen.MietAltvertraege
 import AustrianLawLean.Fragen.Miete
 import AustrianLawLean.Fragen.Mietvertragscheck
 import AustrianLawLean.Fragen.Minderheitenrechte
@@ -1928,6 +1929,7 @@ import AustrianLawLean.MRG.AenderungAndererGesetze
 import AustrianLawLean.MRG.Anwendungsbereich
 import AustrianLawLean.MRG.Ausserkrafttreten
 import AustrianLawLean.MRG.BestimmungenBestehendeMietvertraege
+import AustrianLawLean.MRG.BestimmungenBestehendeMietvertraegeAllaussagen
 import AustrianLawLean.MRG.BetriebskostenUmstellungVerteilungsschluessel
 import AustrianLawLean.MRG.Eintritt
 import AustrianLawLean.MRG.ExekutionPfandrecht
