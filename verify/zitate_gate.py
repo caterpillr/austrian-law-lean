@@ -22,6 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
+import parallel  # noqa: E402
 import zitate  # noqa: E402
 
 BESTAND = ROOT / "verify" / "zitate_bestand.json"
@@ -32,27 +33,38 @@ def _normen(nummern: set[str]) -> set[str]:
     return {n for n in nummern if n.startswith(("NOR", "L"))}
 
 
-def zaehlen() -> tuple[dict[str, int], dict[str, str], int]:
+def _gruppe(namen: list[str]) -> list[tuple[str, tuple[int, str, frozenset[str]]]]:
+    """Eine Gruppe von Dateien (relative Pfade, im Prozess des Pools): je Datei Zahl der Fehlzitate, Meldungen und die NOR-/L??-Nummern,
+    deren Text offline fehlt. Die Menge `NICHT_PRUEFBAR` wird je Datei geleert: Ob eine Datei eine fehlende Nummer als erste meldet,
+    entscheidet erst `zaehlen` in der Reihenfolge der Dateinamen."""
     zitate.OFFLINE = True
-    zitate.merken()
-    zahlen: dict[str, int] = {}
-    meldungen: dict[str, str] = {}
-    uebersprungen = 0
-    nicht_pruefbar = 0   # Zahl der NOR-/L??-Nummern in NICHT_PRUEFBAR (die Menge wächst nur; neu zählen nur, wenn sie gewachsen ist)
-    for f in sorted((ROOT / "AustrianLawLean").rglob("*.lean")):
-        rel = f.relative_to(ROOT).as_posix()
-        groesse = len(zitate.NICHT_PRUEFBAR)
+    if not getattr(zitate, "_gemerkt", False):
+        zitate.merken()
+        zitate._gemerkt = True
+    aus = []
+    for rel in namen:
+        zitate.NICHT_PRUEFBAR.clear()
         puffer = io.StringIO()
         with contextlib.redirect_stdout(puffer):
             n = zitate.pruefen(Path(rel))
-        if len(zitate.NICHT_PRUEFBAR) != groesse:
-            nachher = len(_normen(zitate.NICHT_PRUEFBAR))
-            if nachher > nicht_pruefbar:
-                uebersprungen += 1
-            nicht_pruefbar = nachher
+        aus.append((rel, (n, puffer.getvalue(), frozenset(_normen(zitate.NICHT_PRUEFBAR)))))
+    return aus
+
+
+def zaehlen() -> tuple[dict[str, int], dict[str, str], int]:
+    namen = [f.relative_to(ROOT).as_posix() for f in (ROOT / "AustrianLawLean").rglob("*.lean")]
+    je_datei = parallel.verteilen(_gruppe, namen)   # nach Dateiname sortiert
+    zahlen: dict[str, int] = {}
+    meldungen: dict[str, str] = {}
+    uebersprungen = 0
+    bekannt: set[str] = set()   # bisher gemeldete fehlende NOR-/L??-Nummern
+    for rel, (n, meldung, fehlende) in sorted(je_datei.items(), key=lambda kv: Path(kv[0]).parts):   # Reihenfolge von `sorted(rglob(…))`
+        if fehlende - bekannt:   # diese Datei meldet als erste eine fehlende Nummer
+            uebersprungen += 1
+            bekannt |= fehlende
         if n:
             zahlen[rel] = n
-            meldungen[rel] = puffer.getvalue()
+            meldungen[rel] = meldung
     return zahlen, meldungen, uebersprungen
 
 
