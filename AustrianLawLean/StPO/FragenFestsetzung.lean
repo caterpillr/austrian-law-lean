@@ -76,7 +76,8 @@ Gelesen und nicht übernommen:
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **‚Nichtigkeitswerber‘ (RS0100406) und der Staatsanwalt (RS0100417):** RS0100406 sagt allgemein, die Fragestellung könne auch gerügt werden, wenn der Nichtigkeitswerber keine Änderung oder Ergänzung beantragt hat. RS0100417 verneint das für den Staatsanwalt, der den Antrag und den Vorbehalt der Nichtigkeitsbeschwerde (§ 345 Abs 4) versäumt hat. Das Modell trennt nach dem Anfechtenden; ob RS0100406 auch für den Staatsanwalt gilt, ist nicht geprüft (das Rechtsmittelverfahren steht nicht in diesem Paket).
+* **‚Nichtigkeitswerber‘ (RS0100406) und der Staatsanwalt (RS0100417):** RS0100406 sagt allgemein, die Fragestellung könne auch gerügt werden, wenn der Nichtigkeitswerber keine Änderung oder Ergänzung beantragt hat. RS0100417 verneint das für den Staatsanwalt, der den Antrag und den Vorbehalt der Nichtigkeitsbeschwerde (§ 345 Abs 4) versäumt hat. Das Modell entscheidet das nicht im Code: Für den Staatsanwalt, der beides versäumt hat, ist die Lesart (RS0100417 als besondere Regel) eine Eingabe, bei ‚offen‘ ist das Ergebnis ‚offen‘ (`anfechtungDerFragestellung`). Die Rüge setzt eine Verletzung der Vorschriften über die Fragestellung voraus (Z 6 verlangt einen Verstoß gegen §§ 312 bis 317), auch das ist Eingabe; für den Angeklagten ist die Versäumnis ohne Wirkung (`angeklagter_ruege_unabhaengig_von_antrag`).
+* **‚Entfällt … vorerst abzuwarten‘ (§ 311 Abs 1 und 2):** Steht fest, dass die Entscheidung dem Wahrspruch vorgreifen würde, entfällt die Fragestellung vorerst nicht (‚ausgeschlossen‘), auch wenn der Grund des Freispruchs oder die Anhörung offen oder unerfüllt ist (`vorgriff_schlaegt_alles`; feststehend schlägt offen). Die Rechtssätze zur Zuständigkeit für Verfolgungshindernisse und zur Unterbringung (RS0100442, RS0100437, RS0100459, RS0089955) setzen ein prozessrechtliches Verfolgungshindernis bzw. die gemeinsame Entscheidung nach § 432 voraus; beides sind Eingaben, keine Aufzählungen von Gegenständen.
 * **‚Parteien‘ (§ 310 Abs 3 Satz 1):** Wer Partei im Sinn des Satzes ist, nennt der Text nicht; das Modell rechnet die Staatsanwaltschaft und den Angeklagten (RS0100417 für den Staatsanwalt); für andere Beteiligte ist die Parteieigenschaft eine Eingabe.
 * **‚mindestens zwei Ausfertigungen‘ (§ 310 Abs 4):** Weniger als zwei Ausfertigungen verletzen die Vorschrift; das Modell gibt dann an, dass die Pflicht nicht erfüllt ist. Eine Rechtsfolge der Verletzung nennt der Text nicht.
 
@@ -84,13 +85,13 @@ Gelesen und nicht übernommen:
 
 * **Feststellung der Fragen (`fragen_310_beispiele`):** Je nach Lesart stellt der Vorsitzende (Wortlaut) oder der Schwurgerichtshof durch Beschluss (RS0133673) die Fragen fest; ohne Verlesung und ohne Übergabe der Niederschrift tritt Nichtigkeit ein; die nochmalige Verlesung bleibt unbeachtlich, wenn der Inhalt bekannt war.
 * **Rücktritt, Anträge, Ausfertigungen (`antraege_310_beispiele`):** Nach der Verlesung ist der Rücktritt des Anklägers ausgeschlossen; der Schwurgerichtshof entscheidet über Anträge; mindestens zwei Ausfertigungen.
-* **Entfall der Fragestellung (`entfall_311_beispiele`):** Der Freispruch aus einem Grund des § 259 Z 1 oder 2 oder aus anderen prozessrechtlichen Gründen lässt die Fragestellung nach Anhörung der Parteien entfallen, außer die Entscheidung würde dem Wahrspruch vorgreifen; über das Verfolgungshindernis entscheidet nie die Geschworenenbank.
+* **Entfall der Fragestellung (`entfall_311_beispiele`):** Der Freispruch aus einem Grund des § 259 Z 1 oder 2 oder aus anderen prozessrechtlichen Gründen lässt die Fragestellung nach Anhörung der Parteien entfallen; würde die Entscheidung dem Wahrspruch vorgreifen, ist der Entfall ausgeschlossen, in jeder Kombination mit den übrigen Eingaben (`vorgriff_schlaegt_alles`). Über das Verfolgungshindernis entscheidet nie die Geschworenenbank. Die Rüge der Fragestellung steht dem Angeklagten bei Verletzung der Fragenvorschriften unabhängig von einem Antrag oder Vorbehalt zu (`angeklagter_ruege_unabhaengig_von_antrag`); beim Staatsanwalt entscheidet für den Fall des versäumten Antrags die Lesart zu RS0100417.
 
 **Annahmen:** Alle Wertungen und Tatsachen sind Eingaben (Voreinstellung nur ‚offen‘). Der Rücktrittszeitpunkt des § 259 Z 2 wird unverändert aus dem Modul zu § 259 übernommen; ob der Zeitpunkt ‚ehe das Schöffengericht sich zur Schöpfung des Urteiles zurückzieht‘ im Geschworenenverfahren dem Rückzug des Schwurgerichtshofs entspricht, ist nicht geprüft.
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026): 38 Mutanten, 34 gültig, 33 getötet, 1 überlebt, 4 ungültig. Der Überlebende vertauscht in `freispruchGrundOhneFragen` die ersten beiden Argumente von `StPO.BeweiswuerdigungFreispruch.freispruchDurchUrteil`, das in den drei Gründen symmetrisch ist (gleichwertig); `freispruchGrundOhneFragen` hat damit keinen Killer des Werkzeugs, die Verdrahtung von Z 1, Z 2 und dem anderen Grund ist durch die Beispiele in `entfall_311_beispiele` belegt (jeder Grund einzeln, Z 2 mit zwei Zeitpunkten). Definitionen ohne gültigen Mutanten: `niederschriftZuUebergeben`, `antragsrecht`, `besondereFragestellungErforderlich`, `wahrspruchAbzuwarten`, `zustaendigFuerVerfolgungshindernis`, `feststellungZurInlaendischenGerichtsbarkeit`.
+Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026, nach dem Fix): 40 Mutanten, 33 gültig, 32 getötet, 1 überlebt, 7 ungültig. Der Überlebende vertauscht in `freispruchGrundOhneFragen` die ersten beiden Argumente von `StPO.BeweiswuerdigungFreispruch.freispruchDurchUrteil`, das in den drei Gründen symmetrisch ist (gleichwertig); `freispruchGrundOhneFragen` hat damit keinen Killer des Werkzeugs, die Verdrahtung von Z 1, Z 2 und dem anderen Grund ist durch die Beispiele in `entfall_311_beispiele` belegt (jeder Grund einzeln, Z 2 mit zwei Zeitpunkten). Die Sätze `vorgriff_schlaegt_alles` und `angeklagter_ruege_unabhaengig_von_antrag` haben keinen brechenden Mutanten des Werkzeugs; die Funktionen `fragestellungEntfaellt` und `anfechtungDerFragestellung` sind durch `entfall_311_beispiele` und `fragen_310_beispiele` gebunden (deren Mutanten sind getötet). Definitionen ohne gültigen Mutanten: `niederschriftZuUebergeben`, `antragsrecht`, `besondereFragestellungErforderlich`, `wahrspruchAbzuwarten`, `zustaendigFuerVerfolgungshindernis`, `feststellungZurInlaendischenGerichtsbarkeit`.
 
 ## Nicht modelliert
 
@@ -201,25 +202,26 @@ inductive FragenAnfechtender where
   | angeklagter
   deriving DecidableEq, Repr
 
-/-- Rechtsprechung (RS0100406, RS0100417) zu § 310: Die Fragestellung kann im Rahmen des Nichtigkeitsgrundes der Z 6 des § 345 auch dann gerügt werden, wenn der Nichtigkeitswerber eine Änderung oder Ergänzung der Fragen zu beantragen unterlassen hat (RS0100406, hier für den Angeklagten); der Staatsanwalt, der die Änderung zu beantragen und sich im Ablehnungsfall die Nichtigkeitsbeschwerde vorzubehalten (§ 345 Abs 4) versäumt hat, kann die Fragestellung weder mit der Z 6 noch mit der Z 9 anfechten (RS0100417). Der Angeklagte kann rügen (`besteht`); der Staatsanwalt, der Antrag oder Vorbehalt versäumt hat, kann nicht anfechten (`ausgeschlossen`); hat er beides getan, sagt der Rechtssatz nichts (`nichtGeregelt`).
+/-- Rechtsprechung (RS0100406, RS0100417) zu § 310: Die Fragestellung kann im Rahmen des Nichtigkeitsgrundes der Z 6 des § 345 (Verstoß gegen die §§ 312 bis 317) auch dann gerügt werden, wenn der Nichtigkeitswerber eine Änderung oder Ergänzung der Fragen zu beantragen unterlassen hat (RS0100406); der Staatsanwalt, der die Änderung zu beantragen und sich im Ablehnungsfall die Nichtigkeitsbeschwerde vorzubehalten (§ 345 Abs 4) versäumt hat, kann die Fragestellung weder mit der Z 6 noch mit der Z 9 anfechten (RS0100417). Voraussetzung der Rüge ist die Verletzung der Vorschriften über die Fragestellung (Eingabe: Wertung; fehlt sie, sagen die Rechtssätze nichts, `nichtGeregelt`). Für den Angeklagten ist es ohne Wirkung, ob er Antrag oder Vorbehalt versäumt hat (RS0100406, ‚auch dann‘): Liegt die Verletzung vor, kann er rügen (`besteht`). Für den Staatsanwalt, der Antrag oder Vorbehalt nicht versäumt hat, gilt ebenso nur die Verletzung. Hat der Staatsanwalt Antrag oder Vorbehalt versäumt, widersprechen sich RS0100406 (allgemein ‚Nichtigkeitswerber‘) und RS0100417 (nur für den Staatsanwalt) dem Wortlaut nach; ob RS0100417 als besondere Regel vorgeht, ist die Lesart-Wertung (`ja`: ausgeschlossen, `nein`: es bleibt bei RS0100406, also die Rüge bei Verletzung, `offen`: `offen`).
     * Rechtsprechung zu § 310. -/
-def anfechtungDerFragestellung (a : FragenAnfechtender) (antragOderVorbehaltVersaeumt : Bool) : Ausgang :=
+def anfechtungDerFragestellung (a : FragenAnfechtender) (verletzungDerFragenvorschriften : Wertung) (antragOderVorbehaltVersaeumt : Bool) (rs100417GehtFuerStaatsanwaltVor : Wertung) : Ausgang :=
   match a with
-  | .angeklagter => .besteht
-  | .staatsanwalt => if antragOderVorbehaltVersaeumt then .ausgeschlossen else .nichtGeregelt
+  | .angeklagter => vonWertungHinreichend verletzungDerFragenvorschriften
+  | .staatsanwalt =>
+    if antragOderVorbehaltVersaeumt then
+      (match rs100417GehtFuerStaatsanwaltVor with
+        | .ja => .ausgeschlossen
+        | .nein => vonWertungHinreichend verletzungDerFragenvorschriften
+        | .offen => .offen)
+    else vonWertungHinreichend verletzungDerFragenvorschriften
 
-/-- Wofür die Geschworenen eine Maßnahme betrifft (RS0089955). -/
-inductive MassnahmeGegenstand where
-  | unterbringungParagraph21Abs1
-  | vorbeugendeMassnahmeParagraph21Abs2
-  | sonstiges
-  deriving DecidableEq, Repr
-
-/-- Rechtsprechung (RS0089955) zu § 310: Über die Unterbringung in einer Anstalt für geistig abnorme Rechtsbrecher nach § 21 Abs 1 StGB entscheidet im geschworenengerichtlichen Verfahren der Schwurgerichtshof gemeinsam mit den Geschworenen (§ 432), sodass eine Fragestellung nach §§ 310 ff nicht in Betracht kommt; die vorbeugende Maßnahme nach § 21 Abs 2 StGB ist Teil des Ausspruchs über die Strafe und unterliegt der gemeinsamen Entscheidung ohne besondere Fragestellung. Für beide ist eine besondere Fragestellung nicht erforderlich (`ausgeschlossen`); für anderes sagt der Rechtssatz nichts (`nichtGeregelt`).
+/-- Rechtsprechung (RS0089955) zu § 310: Über die Unterbringung in einer Anstalt für geistig abnorme Rechtsbrecher nach § 21 Abs 1 StGB entscheidet im geschworenengerichtlichen Verfahren der Schwurgerichtshof gemeinsam mit den Geschworenen (§ 432), sodass eine Fragestellung nach §§ 310 ff nicht in Betracht kommt; die vorbeugende Maßnahme nach § 21 Abs 2 StGB ist Teil des Ausspruchs über die Strafe und unterliegt der gemeinsamen Entscheidung ohne besondere Fragestellung. Die Voraussetzung ist die gemeinsame Entscheidung von Schwurgerichtshof und Geschworenen nach § 432 über diesen Gegenstand (Eingabe: Wertung, bei der Unterbringung nach Abs 1 und der vorbeugenden Maßnahme nach Abs 2 als Teil des Strafausspruchs `ja`; sie ist keine Aufzählung der Gegenstände, denn § 432 steht nicht in diesem Paket): Entscheidet der Schwurgerichtshof gemeinsam mit den Geschworenen, ist eine besondere Fragestellung nicht erforderlich (`ausgeschlossen`); sonst sagt der Rechtssatz nichts (`nichtGeregelt`), bei offener Wertung `offen`.
     * Rechtsprechung zu § 310. -/
-def besondereFragestellungErforderlich : MassnahmeGegenstand → Ausgang
-  | .unterbringungParagraph21Abs1 | .vorbeugendeMassnahmeParagraph21Abs2 => .ausgeschlossen
-  | .sonstiges => .nichtGeregelt
+def besondereFragestellungErforderlich (gemeinsameEntscheidungNachParagraph432 : Wertung) : Ausgang :=
+  match gemeinsameEntscheidungNachParagraph432 with
+  | .ja => .ausgeschlossen
+  | .nein => .nichtGeregelt
+  | .offen => .offen
 
 /-- Rechtsprechung (RS0133817) zu § 310: Werden bildliche Äußerungen in Fragestellung, Wahrspruch und Urteil nicht verschriftlicht, wird insoweit keine Feststellungsgrundlage geschaffen; die Wiedergabe ausschließlich in Bildform scheidet als Subsumtionsbasis aus. Bei Wiedergabe nur in Bildform ist keine Feststellungsgrundlage geschaffen (`ausgeschlossen`); sonst sagt der Rechtssatz nichts (`nichtGeregelt`).
     * Rechtsprechung zu § 310. -/
@@ -247,11 +249,13 @@ theorem fragen_310_beispiele :
     niederschriftZuUebergeben .privatanklaeger = .besteht ∧ niederschriftZuUebergeben .subsidiaranklaeger = .besteht ∧
     niederschriftZuUebergeben .zeuge = .nichtGeregelt ∧
     nichtigkeitWegenUnterbliebenerUebergabe false = .besteht ∧ nichtigkeitWegenUnterbliebenerUebergabe true = .nichtGeregelt ∧
-    anfechtungDerFragestellung .angeklagter true = .besteht ∧ anfechtungDerFragestellung .angeklagter false = .besteht ∧
-    anfechtungDerFragestellung .staatsanwalt true = .ausgeschlossen ∧ anfechtungDerFragestellung .staatsanwalt false = .nichtGeregelt ∧
-    besondereFragestellungErforderlich .unterbringungParagraph21Abs1 = .ausgeschlossen ∧
-    besondereFragestellungErforderlich .vorbeugendeMassnahmeParagraph21Abs2 = .ausgeschlossen ∧
-    besondereFragestellungErforderlich .sonstiges = .nichtGeregelt ∧
+    anfechtungDerFragestellung .angeklagter .ja true .offen = .besteht ∧ anfechtungDerFragestellung .angeklagter .ja false .offen = .besteht ∧
+    anfechtungDerFragestellung .angeklagter .nein true .offen = .nichtGeregelt ∧ anfechtungDerFragestellung .angeklagter .offen true .offen = .offen ∧
+    anfechtungDerFragestellung .staatsanwalt .ja true .ja = .ausgeschlossen ∧ anfechtungDerFragestellung .staatsanwalt .ja true .nein = .besteht ∧
+    anfechtungDerFragestellung .staatsanwalt .ja true .offen = .offen ∧ anfechtungDerFragestellung .staatsanwalt .ja false .ja = .besteht ∧
+    anfechtungDerFragestellung .staatsanwalt .nein false .offen = .nichtGeregelt ∧
+    besondereFragestellungErforderlich .ja = .ausgeschlossen ∧ besondereFragestellungErforderlich .nein = .nichtGeregelt ∧
+    besondereFragestellungErforderlich .offen = .offen ∧
     feststellungsgrundlageDurchBild true = .ausgeschlossen ∧ feststellungsgrundlageDurchBild false = .nichtGeregelt ∧
     nachteiligerEinflussDurchUnterlasseneVerlesung false = .ausgeschlossen ∧ nachteiligerEinflussDurchUnterlasseneVerlesung true = .nichtGeregelt := by
   decide
@@ -288,30 +292,47 @@ def freispruchGrundOhneFragen (ohneAntragEingeleitet gegenDenWillenFortgesetzt :
 def wahrspruchAbzuwarten (entscheidungGriffeVor : Wertung) : Ausgang :=
   vonWertungHinreichend entscheidungGriffeVor
 
-/-- § 311 Abs 1 mit Abs 2: Die Fragestellung entfällt, wenn der Schwurgerichtshof nach Anhörung der Parteien erkennt, dass der Angeklagte aus einem dieser Gründe freizusprechen ist (hinreichende Bedingung: `besteht`); das gilt nicht, wenn die Entscheidung dem Wahrspruch vorgreifen würde (Abs 2: vorerst ist der Wahrspruch abzuwarten, `ausgeschlossen`), bei offenem Vorgriff `offen`. Ohne Anhörung der Parteien oder ohne solchen Grund sagt der Text nichts (`nichtGeregelt`).
+/-- § 311 Abs 1 mit Abs 2: Die Fragestellung entfällt, wenn der Schwurgerichtshof nach Anhörung der Parteien erkennt, dass der Angeklagte aus einem dieser Gründe freizusprechen ist (hinreichende Bedingung: `besteht`). Steht fest, dass die Entscheidung dem Wahrspruch vorgreifen würde (Abs 2: vorerst ist der Wahrspruch abzuwarten), entfällt die Fragestellung vorerst nicht (`ausgeschlossen`), und zwar für jede Belegung der anderen Eingaben (auch wenn der Grund oder die Anhörung offen oder unerfüllt ist; Satz `vorgriff_schlaegt_alles`). Greift die Entscheidung nicht vor (Wertung `nein`), gilt Abs 1: bei Anhörung und Grund `besteht`, bei offenem Grund `offen`, ohne Anhörung oder ohne solchen Grund `nichtGeregelt`. Bei offenem Vorgriff ist das Ergebnis `offen`, wenn Abs 1 allein `besteht` ergäbe, sonst entscheidet Abs 1 (kein Vorgriff kann `nichtGeregelt` ändern).
     * @key p311/abs1
     * @key p311/abs2 -/
 def fragestellungEntfaellt (parteienAngehoert : Bool) (grund : Ausgang) (entscheidungGriffeVor : Wertung) : Ausgang :=
-  if parteienAngehoert then
-    match grund, wahrspruchAbzuwarten entscheidungGriffeVor with
-    | .besteht, .besteht => .ausgeschlossen
-    | .besteht, .offen => .offen
-    | .besteht, _ => .besteht
-    | .offen, _ => .offen
-    | _, _ => .nichtGeregelt
-  else .nichtGeregelt
+  match wahrspruchAbzuwarten entscheidungGriffeVor with
+  | .besteht => .ausgeschlossen
+  | vorgriff =>
+    if parteienAngehoert then
+      match grund, vorgriff with
+      | .besteht, .offen => .offen
+      | .besteht, _ => .besteht
+      | .offen, _ => .offen
+      | _, _ => .nichtGeregelt
+    else .nichtGeregelt
 
-/-- Rechtsprechung (RS0100442, RS0100437, RS0100459) zu § 311: Ob ein prozessrechtliches Verfolgungshindernis (Verzicht auf Strafverfolgung) vorliegt, hat im geschworenengerichtlichen Verfahren der Schwurgerichtshof mit begründetem Erkenntnis zu entscheiden; ob das Tatopfer eine erforderliche Ermächtigung zur Strafverfolgung erteilt hat, ist keine von den Geschworenen zu lösende Tatfrage, sondern ein anderer Grund des Prozessrechts im Sinn des § 311 Abs 1; über die Anwendbarkeit von Amnestien hat immer nur der Schwurgerichtshof, niemals die Geschworenenbank zu entscheiden. Der Schwurgerichtshof entscheidet (`besteht`), die Geschworenenbank nicht (`ausgeschlossen`); der Vorsitzende allein sagt der Rechtssatz nichts (`nichtGeregelt`).
+/-- Rechtsprechung (RS0100442, RS0100437, RS0100459) zu § 311: Ob ein prozessrechtliches Verfolgungshindernis (Verzicht auf Strafverfolgung) vorliegt, hat im geschworenengerichtlichen Verfahren der Schwurgerichtshof mit begründetem Erkenntnis zu entscheiden; ob das Tatopfer eine erforderliche Ermächtigung zur Strafverfolgung erteilt hat, ist keine von den Geschworenen zu lösende Tatfrage, sondern ein anderer Grund des Prozessrechts im Sinn des § 311 Abs 1; über die Anwendbarkeit von Amnestien hat immer nur der Schwurgerichtshof, niemals die Geschworenenbank zu entscheiden. Voraussetzung ist, dass die Frage ein prozessrechtliches Verfolgungshindernis betrifft (Eingabe: Wertung; Verzicht, Ermächtigung und Amnestie sind Beispiele der Rechtssätze, keine abschließende Aufzählung): Dann entscheidet der Schwurgerichtshof (`besteht`), die Geschworenenbank nicht (`ausgeschlossen`), über den Vorsitzenden allein sagen die Rechtssätze nichts (`nichtGeregelt`); betrifft die Frage kein Verfolgungshindernis, sagen sie nichts (`nichtGeregelt`), bei offener Wertung `offen`.
     * Rechtsprechung zu § 311. -/
-def zustaendigFuerVerfolgungshindernis : FragenOrgan → Ausgang
-  | .schwurgerichtshof => .besteht
-  | .geschworenenbank => .ausgeschlossen
-  | .vorsitzender => .nichtGeregelt
+def zustaendigFuerVerfolgungshindernis (o : FragenOrgan) (prozessrechtlichesVerfolgungshindernis : Wertung) : Ausgang :=
+  match prozessrechtlichesVerfolgungshindernis with
+  | .nein => .nichtGeregelt
+  | .offen => .offen
+  | .ja =>
+    match o with
+    | .schwurgerichtshof => .besteht
+    | .geschworenenbank => .ausgeschlossen
+    | .vorsitzender => .nichtGeregelt
 
 /-- Rechtsprechung (RS0132763) zu § 311: Feststellungen zur inländischen Gerichtsbarkeit (objektive Bedingung der Strafbarkeit) sind nur dann im (Schöffen-)Urteil zu treffen oder im Verfahren vor den Geschworenen nach § 313 zu erfragen, wenn sich in der Hauptverhandlung Indizien für deren Fehlen ergeben haben (notwendige Bedingung, ‚nur dann‘): Ohne Indizien sind sie nicht zu erfragen (`ausgeschlossen`); mit Indizien folgt daraus allein nichts (`nichtGeregelt`).
     * Rechtsprechung zu § 311. -/
 def feststellungZurInlaendischenGerichtsbarkeit (indizienFuerFehlenDerGerichtsbarkeit : Wertung) : Ausgang :=
   vonWertungNotwendig indizienFuerFehlenDerGerichtsbarkeit
+
+/-- Steht der Vorgriff auf den Wahrspruch fest (§ 311 Abs 2), entfällt die Fragestellung vorerst nicht, für jede Belegung der übrigen Eingaben: auch bei offenem oder fehlendem Grund und ohne Anhörung der Parteien. -/
+theorem vorgriff_schlaegt_alles (parteienAngehoert : Bool) (grund : Ausgang) :
+    fragestellungEntfaellt parteienAngehoert grund .ja = .ausgeschlossen := by
+  cases parteienAngehoert <;> cases grund <;> rfl
+
+/-- Für den Angeklagten ist es für die Rüge ohne Wirkung, ob er Antrag oder Vorbehalt versäumt hat (RS0100406, ‚auch dann‘). -/
+theorem angeklagter_ruege_unabhaengig_von_antrag (v : Wertung) (l : Wertung) :
+    anfechtungDerFragestellung .angeklagter v true l = anfechtungDerFragestellung .angeklagter v false l := by
+  rfl
 
 /-- Beispiele zu § 311: Die Fragestellung entfällt bei einem Freispruchsgrund nach Anhörung, nicht bei Vorgriff auf den Wahrspruch; die Grenzfälle der Verknüpfung; die Zuständigkeit für Verfolgungshindernisse; die Gerichtsbarkeit. -/
 theorem entfall_311_beispiele :
@@ -323,10 +344,14 @@ theorem entfall_311_beispiele :
     wahrspruchAbzuwarten .ja = .besteht ∧ wahrspruchAbzuwarten .nein = .nichtGeregelt ∧ wahrspruchAbzuwarten .offen = .offen ∧
     fragestellungEntfaellt true .besteht .nein = .besteht ∧ fragestellungEntfaellt true .besteht .ja = .ausgeschlossen ∧
     fragestellungEntfaellt true .besteht .offen = .offen ∧ fragestellungEntfaellt true .offen .nein = .offen ∧
+    fragestellungEntfaellt true .offen .ja = .ausgeschlossen ∧ fragestellungEntfaellt false .offen .ja = .ausgeschlossen ∧
+    fragestellungEntfaellt true .nichtGeregelt .ja = .ausgeschlossen ∧ fragestellungEntfaellt false .besteht .ja = .ausgeschlossen ∧
     fragestellungEntfaellt true .nichtGeregelt .nein = .nichtGeregelt ∧ fragestellungEntfaellt false .besteht .nein = .nichtGeregelt ∧
-    zustaendigFuerVerfolgungshindernis .schwurgerichtshof = .besteht ∧
-    zustaendigFuerVerfolgungshindernis .geschworenenbank = .ausgeschlossen ∧
-    zustaendigFuerVerfolgungshindernis .vorsitzender = .nichtGeregelt ∧
+    fragestellungEntfaellt true .offen .offen = .offen ∧ fragestellungEntfaellt true .nichtGeregelt .offen = .nichtGeregelt ∧
+    zustaendigFuerVerfolgungshindernis .schwurgerichtshof .ja = .besteht ∧
+    zustaendigFuerVerfolgungshindernis .geschworenenbank .ja = .ausgeschlossen ∧
+    zustaendigFuerVerfolgungshindernis .vorsitzender .ja = .nichtGeregelt ∧
+    zustaendigFuerVerfolgungshindernis .schwurgerichtshof .nein = .nichtGeregelt ∧ zustaendigFuerVerfolgungshindernis .geschworenenbank .offen = .offen ∧
     feststellungZurInlaendischenGerichtsbarkeit .nein = .ausgeschlossen ∧ feststellungZurInlaendischenGerichtsbarkeit .ja = .nichtGeregelt ∧
     feststellungZurInlaendischenGerichtsbarkeit .offen = .offen := by
   decide

@@ -46,7 +46,7 @@ Gelesen und nicht übernommen:
 * RS0100621 (OGH, zu § 305): ‚Zur Frage der Formverletzung beziehungsweise Nichtigkeit, wenn … der Handschlag unterlassen wurde‘; der Rechtssatz stellt nur die Frage, er beantwortet sie nicht.
 * RS0113617 (OGH, zu § 305): Die StPO kennt keinen Auftrag an die Geschworenen, ein ordnungsgemäß vorgekommenes Beweismittel nicht zu verwerten; der Rechtssatz sagt, was das Gesetz nicht kennt, und stützt sich auf § 305 Abs 1 Satz 3 (Eidesformel, nicht modelliert) und § 325 Abs 1 (nicht in diesem Paket).
 * RS0110500 (OGH, zu § 305): Die substratlose Behauptung der ‚Stimmungsmache‘ widerspricht dem Eid; das ist eine Beweisregel für die Beschwerde ohne Rechenregel.
-* RS0098508 (OGH, zu § 305 und § 321): Die Rechtsbelehrung hat keine Beweisgrundsätze zu enthalten; gerechnet in `StPO.RechtsbelehrungGeschworene` (`beweisgrundsatzInBelehrung`).
+* RS0098508 (OGH, zu § 305 und § 321): Die Rechtsbelehrung hat keine Beweisgrundsätze zu enthalten; gerechnet in `StPO.RechtsbelehrungGeschworene` (`beweisgrundsatzInDerBelehrung`).
 * RS0098345 (OGH, zu § 305 und § 302): Gerechnet in `StPO.SchwurgerichtshofBesetzung` (`beschraenkungDerBeweiswuerdigung`).
 * RS0100359 (OGH, zu § 308 und § 309): ‚Zur Frage der Unterlassung einer Beweisaufnahme durch das Geschwornengericht‘; der Rechtssatz enthält keine Aussage.
 
@@ -65,20 +65,20 @@ Gelesen und nicht übernommen:
 
 * **‚Sobald … beginnt die Hauptverhandlung mit dem Aufrufe‘ (§ 304 Satz 1):** Der Satz bindet den Beginn an den Aufruf der Sache wie § 239 Satz 1. Das Modell rechnet den Beginn nur, wenn die Geschworenen ihre Sitze in der Reihenfolge eingenommen haben (`beginnNachSitzordnung`); vorher sagt der Satz nichts (‚nicht geregelt‘).
 * **‚Ersatzgeschworene nach den übrigen Geschworenen‘ (§ 304 Satz 1):** Das Modell liest: erst alle Hauptgeschworenen alphabetisch, dann die Ersatzgeschworenen alphabetisch (RS0100331).
-* **‚Nur Geschworene, die keinem Religionsbekenntnis angehören oder deren Bekenntnis die Eidesleistung untersagt, werden durch Handschlag verpflichtet‘ (§ 305 Abs 2 Satz 2):** ‚Nur‘ nennt die Gruppe, die durch Handschlag verpflichtet wird; das Modell liest das wie `StPO.BeginnHauptverhandlung.handschlagStattEid` (§ 240a Abs 2 Satz 2): Gehört der Geschworene zur Gruppe, wird er durch Handschlag verpflichtet, sonst nicht (`handschlagStattEid_wie_240a`). Dass die Gruppe zum Handschlag verpflichtet ist und nicht nur ihn wählen darf, steht nicht ausdrücklich im Text (Lesart des § 240a-Moduls).
+* **‚Nur Geschworene, die keinem Religionsbekenntnis angehören oder deren Bekenntnis die Eidesleistung untersagt, werden durch Handschlag verpflichtet‘ (§ 305 Abs 2 Satz 2):** ‚Nur‘ nennt eine notwendige Bedingung: Wer zu keiner der beiden Gruppen gehört, wird nicht durch Handschlag verpflichtet (‚ausgeschlossen‘). Dass die Zugehörigkeit den Handschlag auslöst (und nicht nur erlaubt), sagt der Text nicht; das Modell führt es als Lesart-Eingabe (`verpflichtungDurchHandschlag`, ‚offen‘ gibt ‚offen‘, ‚nein‘ ‚nicht geregelt‘), nicht als feste Regel. § 305 enthält für die Geschworenen dieselben Sätze wie § 240a für die Schöffen (Abs 1 Satz 1, Abs 2 Satz 2, Abs 3 Satz 1); das Modell ruft die Funktionen zu § 240a auf (`StPO.BeginnHauptverhandlung`) und rechnet nicht ein zweites Mal. Der Vorbehalt in § 302 Abs 1 Satz 1 (‚soweit nichts anderes bestimmt‘) wird für diese drei Sätze nicht gebraucht, weil § 305 sie selbst enthält.
 * **‚Parteien‘ und ‚Ankläger‘ (§ 309):** § 309 nennt nur die Geschworenen als Antragsteller; wer sonst Beweisaufnahmen verlangen kann, steht in § 55 und den §§ 238 ff und ist hier nicht gerechnet.
 
 ## Befunde
 
 * **Sitzordnung und Beginn (`sitzordnung_beispiele`):** Die Hauptgeschworenen sitzen alphabetisch, die Ersatzgeschworenen dahinter, ebenfalls alphabetisch; erst dann beginnt die Hauptverhandlung mit dem Aufruf der Sache.
-* **Beeidigung (`beeidigung_geschworene_beispiele`):** Je Kalenderjahr einmal; die Beeidigung gilt bis zum Jahresende; wie bei den Schöffen (`beeidigungGilt_wie_schoeffen`, `beeidigungErforderlich_wie_schoeffen`); ohne Beeidigung Nichtigkeit; Eid oder, bei fehlendem Bekenntnis oder Eidesverbot, Handschlag.
+* **Beeidigung (`beeidigung_geschworene_beispiele`):** Je Kalenderjahr einmal; die Beeidigung gilt bis zum Jahresende; mit den Funktionen der Schöffen gerechnet (`StPO.BeginnHauptverhandlung`); ohne Beeidigung Nichtigkeit; Eid, und Handschlag nur bei fehlendem Bekenntnis oder Eidesverbot (die Zugehörigkeit allein löst ihn nach dem Text nicht aus: Lesart-Eingabe).
 * **Beweisverfahren (`beweisbegehren_beispiele`):** Geschworene und Ersatzgeschworene können Beweisaufnahmen, Gegenüberstellungen und nochmalige Vernehmungen begehren; darüber entscheidet der Schwurgerichtshof.
 
 **Annahmen:** Alle Wertungen und Tatsachen sind Eingaben (Voreinstellung nur ‚offen‘). Die alphabetische Folge der Namen ist durch einen Rang gegeben (kleiner heißt früher), wie in `StPO.SenatAbstimmung`. Die Jahreszahlen der Beeidigung werden verglichen, das Kalenderjahr ist keine Frist nach § 84.
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026): 39 Mutanten, 33 gültig, 30 getötet, 3 überlebt, 6 ungültig. Alle drei Überlebenden sind gleichwertig: `einfuegenRang` mit `<` statt `≤` vertauscht bei gleichem Rang nur gleiche Werte; `beeidigungGilt` mit `≤` statt `<` im Zweig nach der Gleichheit ändert nichts, weil der Fall dort schon ausgeschieden ist; `fragerecht308` ändert die Eingabe, die `StPO.ZeugenvernehmungHauptverhandlung.fragerecht` für ein übriges Mitglied nicht auswertet. Der Satz `handschlagStattEid_wie_240a` hat keinen brechenden Mutanten des Werkzeugs, weil `verpflichtungDurchHandschlag` (ein `match`) für das Werkzeug keinen gültigen Mutanten hat; von Hand geprüft (drei Zweigwechsel): Jeder bricht sowohl `beeidigung_geschworene_beispiele` als auch `handschlagStattEid_wie_240a`. Weitere Definitionen ohne gültigen Mutanten: `sortiereRang`, `sitzordnung`, `fragenDesParagraph240`, `verfahrenGegenUngehorsame`, `beweisaufnahmeGeboten`.
+Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026, nach dem Fix): 38 Mutanten, 32 gültig, 30 getötet, 2 überlebt, 6 ungültig. Beide Überlebenden sind gleichwertig: `einfuegenRang` mit `<` statt `≤` vertauscht bei gleichem Rang nur gleiche Werte; `fragerecht308` ändert die Eingabe, die `StPO.ZeugenvernehmungHauptverhandlung.fragerecht` für ein übriges Mitglied nicht auswertet. Die Funktionen `beeidigungGilt`, `beeidigungErforderlich` und `verpflichtungDurchHandschlag` rufen die Funktionen des Moduls `StPO.BeginnHauptverhandlung` unmittelbar auf (keine Kopie, keine Gleichheitssätze); sie haben hier keine Mutanten, ihre Mutation läuft im Modul der Funktionen. Definitionen ohne gültigen Mutanten: `sortiereRang`, `sitzordnung`, `fragenDesParagraph240`, `beeidigungErforderlich`, `verfahrenGegenUngehorsame`, `beweisaufnahmeGeboten`.
 
 ## Nicht modelliert
 
@@ -87,7 +87,7 @@ Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026): 39 Mutanten, 33 gülti
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 304, 305, 306, 308, 309 StPO, OGH RS0100331, RS0075397, RS0100349 | `sitzordnung_beispiele`, `beeidigung_geschworene_beispiele`, `beeidigungGilt_wie_schoeffen`, `beeidigungErforderlich_wie_schoeffen`, `handschlagStattEid_wie_240a`, `aufruf_306_beispiele`, `beweisbegehren_beispiele`
+-- Modultabelle: §§ 304, 305, 306, 308, 309 StPO, OGH RS0100331, RS0075397, RS0100349 | `sitzordnung_beispiele`, `beeidigung_geschworene_beispiele`, `aufruf_306_beispiele`, `beweisbegehren_beispiele`
 
 namespace AustrianLawLean.StPO.BeginnBeweisverfahrenGeschworene
 
@@ -146,22 +146,15 @@ theorem sitzordnung_beispiele :
 
 /-! ## § 305: Beeidigung der Geschworenen -/
 
-/-- § 305 Abs 3 Satz 1: Die Beeidigung gilt für die Dauer des Kalenderjahres (das Kalenderjahr ist keine Frist nach § 84, verglichen werden die Jahreszahlen): Im Jahr der Beeidigung gilt sie (`besteht`), in einem späteren Jahr nicht mehr (`ausgeschlossen`); eine Verhandlung vor dem Jahr der Beeidigung ist unmöglich (`nichtGeregelt`).
+/-- § 305 Abs 3 Satz 1: Die Beeidigung gilt für die Dauer des Kalenderjahres. Der Satz hat für die Geschworenen denselben Wortlaut wie § 240a Abs 3 für die Schöffen; gerechnet wird mit der Funktion zu § 240a (kein eigener Code): Im Jahr der Beeidigung gilt sie (`besteht`), in einem späteren Jahr nicht mehr (`ausgeschlossen`); eine Verhandlung vor dem Jahr der Beeidigung ist unmöglich (`nichtGeregelt`).
     * @key p305/abs3/satz1 -/
 def beeidigungGilt (jahrDerBeeidigung jahrDerVerhandlung : Nat) : Ausgang :=
-  if jahrDerVerhandlung = jahrDerBeeidigung then .besteht
-  else if jahrDerBeeidigung < jahrDerVerhandlung then .ausgeschlossen else .nichtGeregelt
+  AustrianLawLean.StPO.BeginnHauptverhandlung.beeidigungGilt jahrDerBeeidigung jahrDerVerhandlung
 
-/-- § 305 Abs 1 Satz 1 mit Abs 3 Satz 1: Hierauf beeidigt der Vorsitzende bei sonstiger Nichtigkeit die Geschworenen, die in demselben Jahre noch nicht beeidigt worden sind: Die Beeidigung ist erforderlich (`besteht`), wenn der Geschworene noch nie oder in einem früheren Kalenderjahr beeidigt wurde; in demselben Kalenderjahr ist sie nicht erforderlich (`ausgeschlossen`); bei einer Beeidigung in einem späteren Jahr ist die Lage unmöglich (`nichtGeregelt`).
+/-- § 305 Abs 1 Satz 1 mit Abs 3 Satz 1: Hierauf beeidigt der Vorsitzende bei sonstiger Nichtigkeit die Geschworenen, die in demselben Jahre noch nicht beeidigt worden sind. Der Satz hat für die Geschworenen denselben Gehalt wie § 240a Abs 1 Satz 1 für die Schöffen; gerechnet wird mit der Funktion zu § 240a (kein eigener Code): Die Beeidigung ist erforderlich (`besteht`), wenn der Geschworene noch nie oder in einem früheren Kalenderjahr beeidigt wurde; in demselben Kalenderjahr ist sie nicht erforderlich (`ausgeschlossen`); bei einer Beeidigung in einem späteren Jahr ist die Lage unmöglich (`nichtGeregelt`).
     * @key p305/abs1/satz1 -/
 def beeidigungErforderlich (jahrDerLetztenBeeidigung : Option Nat) (jahrDerVerhandlung : Nat) : Ausgang :=
-  match jahrDerLetztenBeeidigung with
-  | none => .besteht
-  | some j =>
-    match beeidigungGilt j jahrDerVerhandlung with
-    | .besteht => .ausgeschlossen
-    | .ausgeschlossen => .besteht
-    | a => a
+  AustrianLawLean.StPO.BeginnHauptverhandlung.beeidigungErforderlich jahrDerLetztenBeeidigung jahrDerVerhandlung
 
 /-- § 305 Abs 1 Satz 1, ‚bei sonstiger Nichtigkeit‘: Unterbleibt die Beeidigung eines Geschworenen, der in diesem Jahr noch nicht beeidigt war, tritt die angedrohte Nichtigkeit ein (`besteht`); war er im Kalenderjahr beeidigt, sagt der Text nichts (`nichtGeregelt`, kein Umkehrschluss).
     * @key p305/abs1/satz1 -/
@@ -183,13 +176,10 @@ def eidesleistung (nochNichtBeeidigt : Bool) (gehoertZurGruppeDesHandschlags : W
     | .offen => .offen
   else .nichtGeregelt
 
-/-- § 305 Abs 2 Satz 2 (Brücke zu § 240a Abs 2 Satz 2): Nur Geschworene, die keinem Religionsbekenntnis angehören oder deren Bekenntnis die Eidesleistung untersagt, werden durch Handschlag verpflichtet: Gehört der Geschworene zu einer der beiden Gruppen, wird er durch Handschlag verpflichtet (`besteht`), sonst nicht (`ausgeschlossen`), bei offener Zugehörigkeit `offen` (Lesart wie im Modul zu § 240a, siehe Spannungen).
+/-- § 305 Abs 2 Satz 2: Nur Geschworene, die keinem Religionsbekenntnis angehören oder deren Bekenntnis die Eidesleistung untersagt, werden durch Handschlag verpflichtet. Der Satz hat für die Geschworenen denselben Wortlaut wie § 240a Abs 2 Satz 2 für die Schöffen; gerechnet wird mit der Funktion zu § 240a (`StPO.BeginnHauptverhandlung.handschlagStattEid`, kein eigener Code). ‚Nur‘ nennt eine notwendige Bedingung: Gehört der Geschworene zu keiner der beiden Gruppen, wird er nicht durch Handschlag verpflichtet (`ausgeschlossen`). Dass die Zugehörigkeit zur Gruppe den Handschlag auslöst, sagt der Text nicht; die dritte Eingabe ist diese Lesart (`ja` gibt `besteht`, `nein` `nichtGeregelt`, `offen` `offen`).
     * @key p305/abs2/satz2 -/
-def verpflichtungDurchHandschlag (keinReligionsbekenntnis bekenntnisUntersagtEid : Wertung) : Ausgang :=
-  match keinReligionsbekenntnis, bekenntnisUntersagtEid with
-  | .ja, _ | _, .ja => .besteht
-  | .nein, .nein => .ausgeschlossen
-  | _, _ => .offen
+def verpflichtungDurchHandschlag (keinReligionsbekenntnis bekenntnisUntersagtEid zugehoerigkeitLoestHandschlagAus : Wertung) : Ausgang :=
+  handschlagStattEid keinReligionsbekenntnis bekenntnisUntersagtEid zugehoerigkeitLoestHandschlagAus
 
 /-- § 305 Abs 3 Satz 2: Die Beeidigung ist im Verhandlungsprotokoll und fortlaufend in einem besonderen Abschnitt des Buches über die Beeidigung der Schöffen (§ 240a Abs 3) zu beurkunden (Ordnungsvorschrift ohne genannte Rechtsfolge): Ist beides geschehen, ist die Vorschrift erfüllt (`besteht`), sonst sagt der Text nichts (`nichtGeregelt`).
     * @key p305/abs3/satz2 -/
@@ -201,7 +191,7 @@ def beurkundungErfuellt (imVerhandlungsprotokoll imBesonderenAbschnittDesBuches 
 def nichtigkeitWegenUnterlassenerBefragung (befragungNachHindernissenUnterlassen : Bool) : Ausgang :=
   if befragungNachHindernissenUnterlassen then .ausgeschlossen else .nichtGeregelt
 
-/-- Beispiele zu § 305: Beeidigung einmal je Kalenderjahr (Grenzfälle beidseitig), Nichtigkeit nur ohne Beeidigung im Jahr, Eid oder Handschlag, Erinnerung und Beurkundung. -/
+/-- Beispiele zu § 305: Beeidigung einmal je Kalenderjahr (Grenzfälle beidseitig), Nichtigkeit bei unterbliebener Beeidigung, Eid oder Handschlag (ohne Gruppenzugehörigkeit nie Handschlag, mit Zugehörigkeit je nach Lesart), Erinnerung und Beurkundung. -/
 theorem beeidigung_geschworene_beispiele :
     beeidigungGilt 2026 2026 = .besteht ∧ beeidigungGilt 2025 2026 = .ausgeschlossen ∧ beeidigungGilt 2026 2025 = .nichtGeregelt ∧
     beeidigungErforderlich none 2026 = .besteht ∧ beeidigungErforderlich (some 2026) 2026 = .ausgeschlossen ∧
@@ -210,35 +200,13 @@ theorem beeidigung_geschworene_beispiele :
     erinnerungAnDenEid true = .besteht ∧ erinnerungAnDenEid false = .nichtGeregelt ∧
     eidesleistung true .nein = .besteht ∧ eidesleistung true .ja = .nichtGeregelt ∧ eidesleistung true .offen = .offen ∧
     eidesleistung false .nein = .nichtGeregelt ∧
-    verpflichtungDurchHandschlag .ja .nein = .besteht ∧ verpflichtungDurchHandschlag .nein .ja = .besteht ∧
-    verpflichtungDurchHandschlag .nein .nein = .ausgeschlossen ∧ verpflichtungDurchHandschlag .nein .offen = .offen ∧
+    verpflichtungDurchHandschlag .ja .nein .ja = .besteht ∧ verpflichtungDurchHandschlag .nein .ja .ja = .besteht ∧
+    verpflichtungDurchHandschlag .ja .nein .nein = .nichtGeregelt ∧ verpflichtungDurchHandschlag .ja .nein .offen = .offen ∧
+    verpflichtungDurchHandschlag .nein .nein .ja = .ausgeschlossen ∧ verpflichtungDurchHandschlag .nein .nein .nein = .ausgeschlossen ∧
+    verpflichtungDurchHandschlag .nein .offen .ja = .offen ∧
     beurkundungErfuellt true true = .besteht ∧ beurkundungErfuellt true false = .nichtGeregelt ∧ beurkundungErfuellt false true = .nichtGeregelt ∧
     nichtigkeitWegenUnterlassenerBefragung true = .ausgeschlossen ∧ nichtigkeitWegenUnterlassenerBefragung false = .nichtGeregelt := by
   decide
-
-/-- **Brücke zu § 240a:** Für die Geschworenen gilt dieselbe Jahresregel wie für die Schöffen: Die Geltung der Beeidigung stimmt mit `StPO.BeginnHauptverhandlung.beeidigungGilt` für alle Jahre überein. -/
-theorem beeidigungGilt_wie_schoeffen (j v : Nat) :
-    beeidigungGilt j v = AustrianLawLean.StPO.BeginnHauptverhandlung.beeidigungGilt j v := by
-  unfold beeidigungGilt AustrianLawLean.StPO.BeginnHauptverhandlung.beeidigungGilt
-  by_cases h1 : v = j
-  · simp [h1]
-  · by_cases h2 : j < v
-    · have h3 : ¬ v < j := by omega
-      simp [h1, h2, h3]
-    · have h3 : v < j := by omega
-      simp [h1, h2, h3]
-
-/-- **Brücke zu § 240a:** Auch das Erfordernis der Beeidigung stimmt mit `StPO.BeginnHauptverhandlung.beeidigungErforderlich` für alle Jahre überein. -/
-theorem beeidigungErforderlich_wie_schoeffen (l : Option Nat) (v : Nat) :
-    beeidigungErforderlich l v = AustrianLawLean.StPO.BeginnHauptverhandlung.beeidigungErforderlich l v := by
-  unfold beeidigungErforderlich AustrianLawLean.StPO.BeginnHauptverhandlung.beeidigungErforderlich
-  cases l with
-  | none => rfl
-  | some j => simp only [beeidigungGilt_wie_schoeffen j v]; rfl
-
-/-- **Brücke zu § 240a Abs 2 Satz 2:** Die Verpflichtung durch Handschlag der Geschworenen ist dieselbe Rechenregel wie die der Schöffen. -/
-theorem handschlagStattEid_wie_240a (a b : Wertung) : verpflichtungDurchHandschlag a b = handschlagStattEid a b := by
-  cases a <;> cases b <;> rfl
 
 /-! ## § 306: Aufruf der Zeugen und Sachverständigen -/
 

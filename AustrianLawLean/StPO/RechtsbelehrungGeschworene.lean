@@ -8,7 +8,7 @@ import AustrianLawLean.StPO.Verfahrensstellen
 
 Fassung: RIS, geltende Fassung vom 21. Dezember 2026, CC BY 4.0, StPO (Gesetzesnummer `10002326`): § 321 (`NOR12036958`), § 322 (`NOR40093297`), § 323 (`NOR40093299`).
 
-Das Modul rechnet, **wer die Rechtsbelehrung verfasst und was sie enthalten muss** (§ 321: der Vorsitzende nach Beratung mit den übrigen Mitgliedern des Schwurgerichtshofs, unterfertigt und dem Protokoll angeschlossen; für jede Frage gesondert die gesetzlichen Merkmale, die Auslegung der Ausdrücke, das Verhältnis der Fragen und die Folgen von Bejahung und Verneinung), **welche Mängel der Rechtsbelehrung nichtig machen** (RS0125362, RS0100819, RS0123256, RS0100900), **welche Akten in das Beratungszimmer der Geschworenen geschafft werden** (§ 322: alle außer den in der Hauptverhandlung nicht vorgelesenen Vernehmungsprotokollen; die Folgen, wenn sie doch dorthin kommen, sind zwischen RS0108844 und RS0118038 verschieden und werden als Lesart eingegeben), **wo und durch wen die Rechtsbelehrung erteilt wird und wer dabei nicht anwesend sein darf** (§ 323 Abs 1), **was die Besprechung der Fragen umfasst** (Abs 2) und **was am Ende der Belehrung geschieht** (Abs 3: Verständnis, Ergänzung, Übergabe der Niederschrift an den Obmann). Brücken: `StPO.VerlesungProtokolle` (§ 252: die Umgehung des Verlesungsverbots durch Akten im Beratungszimmer über `nichtigkeitWegenUmgehung`) und `StPO.FragenFestsetzung` (das Organ des Schwurgerichtshofs).
+Das Modul rechnet, **wer die Rechtsbelehrung verfasst und was sie enthalten muss** (§ 321: der Vorsitzende nach Beratung mit den übrigen Mitgliedern des Schwurgerichtshofs, unterfertigt und dem Protokoll angeschlossen; für jede Frage gesondert die gesetzlichen Merkmale, die Auslegung der Ausdrücke, das Verhältnis der Fragen und die Folgen von Bejahung und Verneinung), **welche Mängel der Rechtsbelehrung nichtig machen** (RS0125362, RS0100819, RS0123256, RS0100900), **welche Akten in das Beratungszimmer der Geschworenen geschafft werden** (§ 322: alle außer den in der Hauptverhandlung nicht vorgelesenen Vernehmungsprotokollen; kommen sie doch dorthin, ist der Verstoß als solcher nicht nichtig, die Umgehung des § 252 Abs 4 aber rügbar), **wo und durch wen die Rechtsbelehrung erteilt wird und wer dabei nicht anwesend sein darf** (§ 323 Abs 1), **was die Besprechung der Fragen umfasst** (Abs 2) und **was am Ende der Belehrung geschieht** (Abs 3: Verständnis, Ergänzung, Übergabe der Niederschrift an den Obmann). Brücken: `StPO.VerlesungProtokolle` (§ 252: die Umgehung des Verlesungsverbots durch Akten im Beratungszimmer über `nichtigkeitWegenUmgehung`) und `StPO.FragenFestsetzung` (das Organ des Schwurgerichtshofs).
 
 * **§ 321 StPO:**
   * § 321 Abs 1 Satz 1: „Der Vorsitzende verfaßt nach Beratung mit den übrigen Mitgliedern des Schwurgerichtshofes die den Geschworenen zu erteilende Rechtsbelehrung.“
@@ -39,10 +39,10 @@ Abgefragt am 21. Dezember 2026 (RIS, Justiz, mit Text, erste 10 Treffer je Parag
 * **OGH RS0125362** (`ECLI:AT:OGH0002:2009:RS0125362`, 13Os71/09d; 13Os16/11v; 14Os85/20m; 15Os105/21m; 11Os67/25z; 11Os132/25h; 2025-12-16; zu § 321): »Gegenüber dem gesetzlichen Programm unrichtig ist die Rechtsbelehrung jedenfalls, insoweit sie fehlt, aus Sicht maßgerechter Laienrichter undeutlich oder in sich widersprechend ist (WK-StPO § 345 Rz 65).« Gerechnet in `nichtigkeitWegenMangel`.
 * **OGH RS0100819** (`ECLI:AT:OGH0002:1952:RS0100819`, 5Os1030/51; 7Os217/60; 13Os6/72; 10Os152/76; 10Os12/80; 11Os96/81; 9Os112/81; 9Os96/84; 10Os39/85; 10Os17/87; 15Os46/09t; 13Os22/23v; 12Os50/25g (12Os75/25h); 11Os132/25h; 2025-12-16; zu § 321): »Zum Wesen der Rechtsbelehrung. Nur die unrichtige, nicht auch die bloß unvollständige Rechtsbelehrung begründet Nichtigkeit gemäß § 345 Z 8 StPO.« Gerechnet in `nichtigkeitWegenMangel`.
 * **OGH RS0100859** (`ECLI:AT:OGH0002:1991:RS0100859`, 13Os102/91; 11Os91/93; 13Os35/97; 13Os67/91; 15Os130/03; 14Os89/08g; 13Os16/11v; 11Os79/14y; 12Os91/17z; 12Os70/18p; 13Os82/20p; 14Os90/25d; 2025-10-07; zu § 321): »Die Rechtsbelehrung hat eindeutig zu sein und den Geschwornen eine richtige Vorstellung von der auf Grund der Fragestellung in Betracht kommenden Rechtslage zu vermitteln. Sie darf keine Aussage enthalten, welche bei Berücksichtigung ihrer den Laienrichtern zugänglichen sprachlichen Bedeutung und unter der Voraussetzung ihrer denkgesetzmäßigen Handhabung eine falsche Rechtsansicht nahezulegen vermag. Es ist auch grundsätzlich unzulässig, die Geschwornen mit Ausführungen über strittige oder unterschiedliche Lehrmeinungen oder eine im Laufe der Zeit schwankend gewesene Rechtsprechung zu bestimmten Problemen zu belasten, weil dies die Geschwornen allenfalls verwirren und unter Umständen geeignet sein kann, nicht den mit der Rechtsbelehrung angestrebten Zweck, sondern einen gegenteiligen Effekt zu erzielen. Den Geschwornen darf nur eine einzige Rechtsansicht mitgeteilt werden, wobei es in den Verantwortungsbereich des Vorsitzenden fällt, die rechtsrichtige Auffassung zu finden. Zitierungshinweise auf Literatur, Judikatur und Gesetzesstellen sind für die Erreichung des Belehrungszweckes nicht geboten. Den Geschwornen soll nämlich die Rechtslage verständlich gemacht werden, ohne dass es dabei zusätzlich darum geht, ihnen einen rechtlichen Text zu unterbreiten, welchen sie durch eigenständige Gesetzesauslegung zu überprüfen haben.« Gerechnet in `strittigeLehrmeinungenInDerBelehrung` (die Aussagen, die Belehrung müsse eindeutig sein und Zitierungshinweise seien nicht geboten, sind nicht übernommen).
-* **OGH RS0118038** (`ECLI:AT:OGH0002:2003:RS0118038`, 11Os79/03; 15Os4/05k; 12Os138/08y; 14Os73/11h; 12Os43/12h; 15Os7/16t; 11Os82/17v; 14Os21/18x; 11Os88/20f; 2020-12-28; zu § 322): »Wurden den Geschworenen in der Hauptverhandlung nicht vorgekommene Aussageprotokolle überlassen, kann eine darin gelegene Umgehung im Sinn des § 252 Abs 4 StPO aus § 345 Abs 1 Z 4 StPO gerügt werden, soweit die Protokolle den Geschworenen auch bekannt geworden sind.« Gerechnet in `nichtigkeitWegenAktenImBeratungszimmer` (Lesart: Umgehung des § 252 Abs 4).
+* **OGH RS0118038** (`ECLI:AT:OGH0002:2003:RS0118038`, 11Os79/03; 15Os4/05k; 12Os138/08y; 14Os73/11h; 12Os43/12h; 15Os7/16t; 11Os82/17v; 14Os21/18x; 11Os88/20f; 2020-12-28; zu § 322): »Wurden den Geschworenen in der Hauptverhandlung nicht vorgekommene Aussageprotokolle überlassen, kann eine darin gelegene Umgehung im Sinn des § 252 Abs 4 StPO aus § 345 Abs 1 Z 4 StPO gerügt werden, soweit die Protokolle den Geschworenen auch bekannt geworden sind.« Gerechnet in `ruegeWegenAktenImBeratungszimmer` (die Umgehung des § 252 Abs 4 ist rügbar, soweit die Protokolle bekannt geworden sind).
 * **OGH RS0133492** (`ECLI:AT:OGH0002:2020:RS0133492`, 11Os88/20f; 2020-12-28; zu § 322): »Selbst wenn der Vorsitzende des Schwurgerichtshofs ein Privatgutachten des Angeklagten nicht aussondert, sondern mit den übrigen Akten in das Beratungszimmer schaffen (§ 322 zweiter Satz StPO) lässt, könnte darin keine (gemäß § 252 Abs 4 StPO ausdrücklich mit Nichtigkeit bedrohte) Umgehung der Bestimmungen des § 252 Abs 1 StPO gelegen sein. Denn Privatgutachten fallen von vornherein nicht unter (das bedingte Verlesungsverbot des) § 252 Abs 1 StPO.« Gerechnet in `nichtigkeitWegenPrivatgutachtenImBeratungszimmer`.
-* **OGH RS0100697** (`ECLI:AT:OGH0002:1981:RS0100697`, 9Os188/80; 13Os39/89; 14Os8/92; 14Os146/93; 14Os72/01; 14Os140/02; 15Os4/05k; 14Os111/07s; 12Os138/08y; 14Os73/11h; 12Os43/12h; 15Os7/16t; 14Os21/18x; 11Os88/20f; 2020-12-28; zu § 322): »Ein Verstoß gegen § 322 StPO ist nicht mit Nichtigkeit bedroht.« Gerechnet in `nichtigkeitWegenAktenImBeratungszimmer` (Lesart: bloße Ordnungsvorschrift).
-* **OGH RS0108844** (`ECLI:AT:OGH0002:1997:RS0108844`, 15Os140/97 (15Os141/97); 14Os72/01; 14Os140/02; 2003-02-11; zu § 322): »Wurden in der Hauptverhandlung nicht verlesene, nichtige Zeugenvernehmungsprotokolle des Vorverfahrens und ersten Rechtsganges entgegen der Ordnungsvorschrift des § 322 StPO in das Beratungszimmer der Geschworenen verschafft, wurde dadurch keine Nichtigkeit nach § 345 Abs 1 StPO, also weder nach Z 3 noch nach Z 4, bewirkt.« Gerechnet in `nichtigkeitWegenAktenImBeratungszimmer` (Lesart: bloße Ordnungsvorschrift).
+* **OGH RS0100697** (`ECLI:AT:OGH0002:1981:RS0100697`, 9Os188/80; 13Os39/89; 14Os8/92; 14Os146/93; 14Os72/01; 14Os140/02; 15Os4/05k; 14Os111/07s; 12Os138/08y; 14Os73/11h; 12Os43/12h; 15Os7/16t; 14Os21/18x; 11Os88/20f; 2020-12-28; zu § 322): »Ein Verstoß gegen § 322 StPO ist nicht mit Nichtigkeit bedroht.« Gerechnet in `ruegeWegenAktenImBeratungszimmer` (der Verstoß gegen § 322 als solcher ist nicht nichtig; bestätigt zuletzt 2020 zusammen mit RS0118038).
+* **OGH RS0108844** (`ECLI:AT:OGH0002:1997:RS0108844`, 15Os140/97 (15Os141/97); 14Os72/01; 14Os140/02; 2003-02-11; zu § 322): »Wurden in der Hauptverhandlung nicht verlesene, nichtige Zeugenvernehmungsprotokolle des Vorverfahrens und ersten Rechtsganges entgegen der Ordnungsvorschrift des § 322 StPO in das Beratungszimmer der Geschworenen verschafft, wurde dadurch keine Nichtigkeit nach § 345 Abs 1 StPO, also weder nach Z 3 noch nach Z 4, bewirkt.« Gerechnet in `ruegeWegenAktenImBeratungszimmer` (der Verstoß gegen § 322 als solcher begründet weder Z 3 noch Z 4; zuletzt 2003-02, die Entscheidungsreihe von RS0118038 beginnt mit 11Os79/03; der Rechtssatz nennt nichtige Zeugenvernehmungsprotokolle des Vorverfahrens und ersten Rechtsgangs; das Modell schließt die Rüge der Umgehung des § 252 Abs 4 nach RS0118038 nicht aus).
 * **OGH RS0100698** (`ECLI:AT:OGH0002:1990:RS0100698`, 15Os88/90 (15Os89/90); 1990-09-18; zu § 322): »Eine Anwesenheit des Verteidigers bei der den Geschwornen zu erteilenden Rechtsbelehrung liefe der Bestimmung des § 322 StPO zuwider.« Gerechnet in `teilnahmeAnDerRechtsbelehrung`.
 * **OGH RS0100716** (`ECLI:AT:OGH0002:1991:RS0100716`, 14Os34/91; 12Os90/06m; 15Os90/10i; 12Os47/20h; 12Os41/21b; 15Os106/22k; 11Os48/26g; 2026-06-30; zu § 323): »Gegenstand des Nichtigkeitsgrundes des § 345 Abs 1 Z 8 StPO ist nur die den Geschwornen zu erteilende Rechtsbelehrung, nicht aber der Inhalt der gemäß § 323 Abs 2 StPO in Anschluß an die Rechtsbelehrung abzuhaltenden Besprechung, noch sonstige Äußerungen des Vorsitzenden (Anmerkung: Die Rechtsbelehrung war puncto Folgen der Fragenbeantwortung unrichtig).« Gerechnet in `anfechtbarNachZ8`.
 * **OGH RS0116640** (`ECLI:AT:OGH0002:2002:RS0116640`, 14Os17/02; 15Os46/03; 14Os89/08g; 14Os105/09m; 12Os114/12z; 12Os67/20z (12Os68/20x); 15Os138/23t; 14Os33/25x (14Os34/25v); 2025-05-13; zu § 323): »Eine Einflussnahme auf die Beweiswürdigung der Geschworenen im Rahmen der Rechtsbelehrung ist unter dem Aspekt der Nichtigkeitsdrohung des § 345 Abs 1 Z 8 StPO unbeachtlich.« Gerechnet in `einflussAufBeweiswuerdigungImRahmenDerBelehrung`.
@@ -52,24 +52,24 @@ Abgefragt am 21. Dezember 2026 (RIS, Justiz, mit Text, erste 10 Treffer je Parag
 * **OGH RS0079810** (`ECLI:AT:OGH0002:1994:RS0079810`, 15Os103/94; 12Os90/06m; 15Os163/11a; 15Os105/21m; 2021-10-20; zu § 323): »Die Zugehörigkeit der Waffen-SS zu den nationalsozialistischen Organisationen betrifft weder ein gesetzliches Merkmal des Verbrechens nach § 3 g VerbotsG, welches Gegenstand der bezughabenden Hauptfrage ist, noch einen in dieser oder in einer der anderen Fragen vorkommenden Ausdruck des Gesetzes. Sie bedurfte schon aus diesem Grund keiner Erläuterung im Rahmen der schriftlichen Rechtsbelehrung. Ihr (faktischer) Zusammenhang mit der Anklagetat (und Urteilstat) Tat konnte nur Gegenstand der im Anschluß an die Rechtsbelehrung vom Vorsitzenden vorzunehmenden Besprechung (§ 323 Abs 2 StPO) sein, deren inhaltliche Bekämpfung unter der Z 8 des § 345 Abs 1 StPO nicht zulässig ist.« Gerechnet in `inSchriftlicherRechtsbelehrungZuBehandeln`.
 * **OGH RS0100699** (`ECLI:AT:OGH0002:1986:RS0100699`, 9Os76/85; 12Os64/04; 14Os89/07f; 12Os56/20g; 13Os85/20d; 2021-02-17; zu § 323): »Eine Teilnahme der Parteien an der nach § 323 StPO vorzunehmenden Rechtsbelehrung und anschließenden Besprechung der einzelnen Fragen ist nach den Intentionen des Gesetzes nicht zulässig.« Gerechnet in `teilnahmeAnDerRechtsbelehrung`.
 * **OGH RS0117997** (`ECLI:AT:OGH0002:2003:RS0117997`, 11Os79/03; 12Os91/17z; 14Os98/19x; 2020-01-14; zu § 323): »Die Beschwerdebehauptung, der Vorsitzende sei im Rahmen der Rechtsbelehrung von deren Niederschrift (§ 323 Abs 1 StPO) abgewichen, ohne dass die Abweichung in einem Anhang beigefügt worden wäre, bringt nur eine allfällige Verletzung der nicht unter Nichtigkeitssanktion stehenden Vorschrift des § 323 Abs 1 zweiter Satz StPO, aber noch keine Unrichtigkeit der Rechtsbelehrung zum Ausdruck.« Gerechnet in `nichtigkeitWegenFehlendemAnhang`.
-* **OGH RS0100711** (`ECLI:AT:OGH0002:1979:RS0100711`, 12Os97/79; 12Os52/84; 9Os76/85; 14Os171/87; 12Os64/04; 11Os73/08g; 12Os23/09p; 2009-03-26; zu § 323): »Soweit der Vorsitzende bei der mündlichen Rechtsbelehrung (§ 323 StPO) von der schriftlichen (§ 321 StPO) abweicht und dies auch ordnungsgemäß protokolliert, dies somit Bestandteil der schriftlichen Rechtsbelehrung wurde, unterliegt die mündliche Rechtsbelehrung der Anfechtung nach § 381 Abs 1 Z 8 StPO.« Rechtssatz zu früherer Fassung (er nennt § 381 Abs 1 Z 8 der früheren Zählung). Gerechnet in `anfechtbarNachZ8`.
+* **OGH RS0100711** (`ECLI:AT:OGH0002:1979:RS0100711`, 12Os97/79; 12Os52/84; 9Os76/85; 14Os171/87; 12Os64/04; 11Os73/08g; 12Os23/09p; 2009-03-26; zu § 323): »Soweit der Vorsitzende bei der mündlichen Rechtsbelehrung (§ 323 StPO) von der schriftlichen (§ 321 StPO) abweicht und dies auch ordnungsgemäß protokolliert, dies somit Bestandteil der schriftlichen Rechtsbelehrung wurde, unterliegt die mündliche Rechtsbelehrung der Anfechtung nach § 381 Abs 1 Z 8 StPO.« Rechtssatz zu früherer Fassung (er nennt § 381 Abs 1 Z 8 der früheren Zählung). Gerechnet in `anfechtbarNachZ8` (als Lesart-Eingabe, nicht als harte Bedingung).
 
 Gelesen und nicht übernommen:
-* RS0113270 (OGH, zu § 321): Gerechnet in `StPO.FragenArtenGeschworene` (`vorsatzAusdruecklichZuNennen`).
+* RS0113270 (OGH, zu § 321): Gerechnet in `StPO.FragenArtenGeschworene` (`fragefassungErfuellt`).
 * RS0119549 (OGH, zu § 321): Eine ordnungsgemäße Ausführung der Instruktionsrüge verlangt den Vergleich der erteilten Belehrung mit dem nach § 321 Abs 2 erforderlichen Inhalt; das betrifft die Darstellung der Nichtigkeitsbeschwerde (§ 345, nicht in diesem Paket).
 * RS0100695 (OGH, zu § 321): Die Rechtsbelehrung ist stets nach ihrem gesamten Inhalt zu prüfen; ein Prüfungsmaßstab für das Rechtsmittel ohne Eingabe und Rechenregel.
 * RS0105685 (OGH, zu § 323): Entscheidung der Europäischen Kommission für Menschenrechte zu den Ausnahmen von der Öffentlichkeit; betrifft Art 6 EMRK, nicht die Rechtsbelehrung.
 
 ## Spannungen
 
-### Nicht verlesene Vernehmungsprotokolle im Beratungszimmer: Ordnungsvorschrift oder Umgehung des § 252
+### Nicht verlesene Vernehmungsprotokolle im Beratungszimmer: Verstoß gegen § 322 als solcher und Umgehung des § 252 Abs 4
 **Art:** Einschränkung
 
 **Wortlaut:** § 322 Satz 2: „Der Vorsitzende läßt die Anklageschrift, den gemäß § 244 Abs. 1 vorgelesenen Beschluss des Oberlandesgerichts, die Beweisgegenstände, Augenscheinsprotokolle und die übrigen Akten mit Ausnahme der in der Hauptverhandlung nicht vorgelesenen Vernehmungsprotokolle in das Beratungszimmer schaffen.“ (NOR40093297)
 
-**Rechtsprechung:** OGH RS0108844 (`ECLI:AT:OGH0002:1997:RS0108844`), zuletzt 2003-02-11: »Wurden in der Hauptverhandlung nicht verlesene, nichtige Zeugenvernehmungsprotokolle des Vorverfahrens und ersten Rechtsganges entgegen der Ordnungsvorschrift des § 322 StPO in das Beratungszimmer der Geschworenen verschafft, wurde dadurch keine Nichtigkeit nach § 345 Abs 1 StPO, also weder nach Z 3 noch nach Z 4, bewirkt.« Dagegen OGH RS0118038 (`ECLI:AT:OGH0002:2003:RS0118038`), zuletzt 2020-12-28: »Wurden den Geschworenen in der Hauptverhandlung nicht vorgekommene Aussageprotokolle überlassen, kann eine darin gelegene Umgehung im Sinn des § 252 Abs 4 StPO aus § 345 Abs 1 Z 4 StPO gerügt werden, soweit die Protokolle den Geschworenen auch bekannt geworden sind.«
+**Rechtsprechung:** OGH RS0100697 (`ECLI:AT:OGH0002:1981:RS0100697`), zuletzt 2020-12-28: »Ein Verstoß gegen § 322 StPO ist nicht mit Nichtigkeit bedroht.« Daneben OGH RS0118038 (`ECLI:AT:OGH0002:2003:RS0118038`), zuletzt 2020-12-28 (dieselbe Entscheidung 11Os88/20f): »Wurden den Geschworenen in der Hauptverhandlung nicht vorgekommene Aussageprotokolle überlassen, kann eine darin gelegene Umgehung im Sinn des § 252 Abs 4 StPO aus § 345 Abs 1 Z 4 StPO gerügt werden, soweit die Protokolle den Geschworenen auch bekannt geworden sind.« Der Rechtssatz RS0108844 (`ECLI:AT:OGH0002:1997:RS0108844`, zuletzt 2003-02-11) verneint Nichtigkeit des Verstoßes gegen § 322 nach Z 3 und Z 4 für nichtige Zeugenvernehmungsprotokolle des Vorverfahrens und ersten Rechtsgangs; seine Reihe endet 2003-02, die Reihe von RS0118038 beginnt mit 11Os79/03.
 
-**Modell:** Die beiden Rechtssätze stehen in Spannung: Nach dem älteren (RS0108844, zusammen mit RS0100697: ‚Ein Verstoß gegen § 322 StPO ist nicht mit Nichtigkeit bedroht‘) bewirkt das Verschaffen der nicht verlesenen Protokolle keine Nichtigkeit; nach dem jüngeren (RS0118038) kann die Umgehung des § 252 Abs 4 gerügt werden, soweit die Protokolle den Geschworenen bekannt geworden sind. Das Modell nimmt die Lesart als Eingabe (`Lesart322`); bei der ersten ist die Nichtigkeit ausgeschlossen, bei der zweiten richtet sie sich nach der Rechnung des § 252 Abs 4 (`StPO.VerlesungProtokolle.nichtigkeitWegenUmgehung`), und zwar mit der Eingabe, ob die Protokolle bekannt wurden. Ein Beispiel: `nichtigkeitWegenAktenImBeratungszimmer .ordnungsvorschrift true .ja` ist ausgeschlossen, `nichtigkeitWegenAktenImBeratungszimmer .umgehungVon252 true .ja` besteht.
+**Modell:** RS0100697 und RS0118038 bestehen nebeneinander und sind vereinbar: Der Verstoß gegen § 322 als solcher macht nicht nichtig; die Umgehung des § 252 Abs 4 kann gerügt werden, soweit die Protokolle bekannt geworden sind. Das Modell rechnet beides in `ruegeWegenAktenImBeratungszimmer` mit zwei eigenen Eingaben (Umgehung des § 252 Abs 1, bekannt geworden); es gibt keine Lesart, die den Umgehungsfall ausschließt. ‚Bekannt geworden‘ ist nicht dasselbe wie ‚Umgehung‘ (`akten_322_beispiele`). RS0108844 ist keine eigene Lesart: Er sagt, der Verstoß gegen § 322 begründe weder Z 3 noch Z 4; das ist mit der Aussage von RS0100697 (der Verstoß als solcher ist nicht nichtig) vereinbar, und eine Umgehung des § 252 Abs 4 im Sinn von RS0118038 schließt das Modell nicht aus. Ob die Rechtsprechung RS0108844 daneben für die Umgehung noch anwendet, ist nicht geprüft; das Modell folgt für die Umgehung der jüngeren und bis 2020 bestätigten Reihe von RS0118038.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
@@ -80,14 +80,14 @@ Gelesen und nicht übernommen:
 ## Befunde
 
 * **Inhalt und Mängel (`belehrung_321_beispiele`):** Der Vorsitzende verfasst nach Beratung mit den übrigen Mitgliedern; alle vier Inhalte je Frage sind nötig; unrichtig ist die Belehrung, wenn Inhalt fehlt, undeutlich oder widersprüchlich ist, bloße Unvollständigkeit macht nicht nichtig.
-* **Akten (`akten_322_beispiele`):** Alle genannten Akten werden geschafft, nicht vorgelesene Vernehmungsprotokolle nicht; die Folgen hängen von der Lesart ab.
-* **Erteilung und Besprechung (`besprechung_323_beispiele`):** Die Belehrung wird im Beratungszimmer erteilt; Abweichung führt zum Anhang; die Besprechung führt die Merkmale auf den Sachverhalt zurück, würdigt aber keine Beweismittel; die Besprechung ist nicht nach Z 8 anfechtbar; die Niederschrift geht an den Obmann.
+* **Akten (`akten_322_beispiele`):** Alle genannten Akten werden geschafft, nicht vorgelesene Vernehmungsprotokolle nicht; der Verstoß gegen § 322 als solcher macht nicht nichtig, die Umgehung des § 252 Abs 4 ist rügbar, wenn die Protokolle bekannt geworden sind; ‚bekannt geworden‘ ohne Umgehung und Umgehung ohne Bekanntwerden geben keine Rüge.
+* **Erteilung und Besprechung (`besprechung_323_beispiele`):** Die Belehrung wird im Beratungszimmer erteilt; Abweichung führt zum Anhang; die Besprechung führt die Merkmale auf den Sachverhalt zurück, würdigt aber keine Beweismittel; die Besprechung ist nicht nach Z 8 anfechtbar; die mündliche Belehrung ohne ordnungsgemäß protokollierte Abweichung hängt von der Lesart zu RS0100711 (frühere Fassung) ab; die Niederschrift geht an den Obmann.
 
 **Annahmen:** Alle Wertungen und Tatsachen sind Eingaben (Voreinstellung nur ‚offen‘).
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026): 53 Mutanten, 53 gültig, 53 getötet, 0 überlebt, 0 ungültig. Definitionen ohne gültigen Mutanten: `nichtigkeitWegenMangel`, `insBeratungszimmerZuSchaffen`, `teilnahmeAnDerRechtsbelehrung`, `besprechungsinhalt`, `inSchriftlicherRechtsbelehrungZuBehandeln`, `ergaenzungDerBelehrung` (Aufzählungen, `match` und Eingaben über `vonWertungHinreichend`).
+Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026, nach dem Fix): 57 Mutanten, 54 gültig, 54 getötet, 0 überlebt, 3 ungültig. Definitionen ohne gültigen Mutanten: `nichtigkeitWegenMangel`, `insBeratungszimmerZuSchaffen`, `teilnahmeAnDerRechtsbelehrung`, `besprechungsinhalt`, `inSchriftlicherRechtsbelehrungZuBehandeln`, `ergaenzungDerBelehrung` (Aufzählungen, `match` und Eingaben über `vonWertungHinreichend`).
 
 ## Nicht modelliert
 
@@ -205,19 +205,17 @@ def insBeratungszimmerZuSchaffen : Aktenstueck322 → Ausgang
   | .nichtVorgelesenesVernehmungsprotokoll => .ausgeschlossen
   | _ => .besteht
 
-/-- Die Lesarten zu den Folgen, wenn nicht verlesene Protokolle in das Beratungszimmer gelangen: als bloße Ordnungsvorschrift ohne Nichtigkeit (RS0100697, RS0108844) oder als Umgehung des § 252 Abs 4 (RS0118038). -/
-inductive Lesart322 where
-  | ordnungsvorschrift
-  | umgehungVon252
-  deriving DecidableEq, Repr
-
-/-- Rechtsprechung (RS0118038, RS0108844, RS0100697) zu § 322 (Brücke zu § 252 Abs 4, `StPO.VerlesungProtokolle.nichtigkeitWegenUmgehung`): Nach RS0108844 und RS0100697 ist die Verletzung des § 322 nicht mit Nichtigkeit bedroht (`ausgeschlossen`); nach RS0118038 kann die Umgehung des § 252 Abs 4 gerügt werden, soweit die Protokolle den Geschworenen auch bekannt geworden sind (Rechnung des § 252 Abs 4 mit der Eingabe, ob sie bekannt wurden; ‚nein‘ sagt nichts, `nichtGeregelt`). Ohne nicht vorgelesene Protokolle im Beratungszimmer sagt der Rechtssatz nichts (`nichtGeregelt`).
+/-- Rechtsprechung (RS0100697, RS0118038, RS0108844) zu § 322 (Brücke zu § 252 Abs 4, `StPO.VerlesungProtokolle.nichtigkeitWegenUmgehung`): Die Rechtssätze stehen nebeneinander. Ein Verstoß gegen § 322 als solcher ist nicht mit Nichtigkeit bedroht (RS0100697, zuletzt 2020 bestätigt; ebenso RS0108844). Wurden den Geschworenen in der Hauptverhandlung nicht vorgekommene Aussageprotokolle überlassen, kann eine darin gelegene Umgehung des § 252 Abs 4 aus § 345 Abs 1 Z 4 gerügt werden, soweit die Protokolle den Geschworenen auch bekannt geworden sind (RS0118038, zuletzt 2020 bestätigt). Gerechnet wird, ob die Rüge möglich ist: Die Umgehung des § 252 Abs 1 ist eine eigene Eingabe (Wertung), ‚bekannt geworden‘ eine zweite; sie sind nicht dasselbe, denn ob in dem Überlassen eine Umgehung liegt, ist eine Wertung, und bekannt geworden sein müssen die Protokolle zusätzlich (‚soweit‘, notwendige Grenze). Liegt eine Umgehung vor (Rechnung des § 252 Abs 4 über `nichtigkeitWegenUmgehung`) und sind die Protokolle bekannt geworden, ist die Rüge möglich (`besteht`; nicht schon die Nichtigkeit selbst, der Rechtssatz sagt ‚gerügt werden kann‘). Sind sie nicht bekannt geworden, ist die Rüge nicht möglich (`ausgeschlossen`). Liegt keine Umgehung vor, bleibt es beim Verstoß gegen § 322 als solchem, der nicht nichtig macht (`ausgeschlossen`). Offene Wertungen geben `offen`, soweit der Ausgang davon abhängt. Ohne nicht vorgelesene Protokolle im Beratungszimmer sagen die Rechtssätze nichts (`nichtGeregelt`).
     * Rechtsprechung zu § 322. -/
-def nichtigkeitWegenAktenImBeratungszimmer (l : Lesart322) (nichtVorgeleseneProtokolleImBeratungszimmer : Bool) (denGeschworenenBekanntGeworden : Wertung) : Ausgang :=
+def ruegeWegenAktenImBeratungszimmer (nichtVorgeleseneProtokolleImBeratungszimmer : Bool) (umgehungDesParagraph252Abs1 denGeschworenenBekanntGeworden : Wertung) : Ausgang :=
   if nichtVorgeleseneProtokolleImBeratungszimmer then
-    match l with
-    | .ordnungsvorschrift => .ausgeschlossen
-    | .umgehungVon252 => nichtigkeitWegenUmgehung denGeschworenenBekanntGeworden
+    match denGeschworenenBekanntGeworden with
+    | .nein => .ausgeschlossen
+    | bekannt =>
+      match nichtigkeitWegenUmgehung umgehungDesParagraph252Abs1 with
+      | .besteht => if bekannt = .ja then .besteht else .offen
+      | .offen => .offen
+      | _ => .ausgeschlossen
   else .nichtGeregelt
 
 /-- Rechtsprechung (RS0133492) zu § 322: Auch wenn der Vorsitzende ein Privatgutachten des Angeklagten nicht aussondert, sondern mit den übrigen Akten in das Beratungszimmer schaffen lässt, liegt darin keine nach § 252 Abs 4 mit Nichtigkeit bedrohte Umgehung des § 252 Abs 1, denn Privatgutachten fallen von vornherein nicht unter § 252 Abs 1: Bei einem Privatgutachten ist die Nichtigkeit ausgeschlossen (`ausgeschlossen`); sonst sagt der Rechtssatz nichts (`nichtGeregelt`).
@@ -225,18 +223,19 @@ def nichtigkeitWegenAktenImBeratungszimmer (l : Lesart322) (nichtVorgeleseneProt
 def nichtigkeitWegenPrivatgutachtenImBeratungszimmer (istPrivatgutachtenDesAngeklagten : Bool) : Ausgang :=
   if istPrivatgutachtenDesAngeklagten then .ausgeschlossen else .nichtGeregelt
 
-/-- Beispiele zu § 322, einschließlich der Brücke zu § 252 Abs 4 in der Lesart von RS0118038. -/
+/-- Beispiele zu § 322, einschließlich der Brücke zu § 252 Abs 4: Der Verstoß ohne Umgehung macht nicht nichtig, die Umgehung ist rügbar, wenn die Protokolle bekannt wurden; ‚bekannt geworden‘ ist nicht dasselbe wie ‚Umgehung‘ (bekannt geworden ohne Umgehung gibt keine Rüge, Umgehung ohne Bekanntwerden ebenso). -/
 theorem akten_322_beispiele :
     begibtSichInBeratungszimmerDerGeschworenen true = .besteht ∧ begibtSichInBeratungszimmerDerGeschworenen false = .nichtGeregelt ∧
     insBeratungszimmerZuSchaffen .anklageschrift = .besteht ∧ insBeratungszimmerZuSchaffen .vorgelesenerBeschlussDesOberlandesgerichts = .besteht ∧
     insBeratungszimmerZuSchaffen .beweisgegenstand = .besteht ∧ insBeratungszimmerZuSchaffen .augenscheinsprotokoll = .besteht ∧
     insBeratungszimmerZuSchaffen .uebrigerAkt = .besteht ∧
     insBeratungszimmerZuSchaffen .nichtVorgelesenesVernehmungsprotokoll = .ausgeschlossen ∧
-    nichtigkeitWegenAktenImBeratungszimmer .ordnungsvorschrift true .ja = .ausgeschlossen ∧
-    nichtigkeitWegenAktenImBeratungszimmer .umgehungVon252 true .ja = .besteht ∧
-    nichtigkeitWegenAktenImBeratungszimmer .umgehungVon252 true .nein = .nichtGeregelt ∧
-    nichtigkeitWegenAktenImBeratungszimmer .umgehungVon252 true .offen = .offen ∧
-    nichtigkeitWegenAktenImBeratungszimmer .umgehungVon252 false .ja = .nichtGeregelt ∧
+    ruegeWegenAktenImBeratungszimmer true .ja .ja = .besteht ∧
+    ruegeWegenAktenImBeratungszimmer true .ja .nein = .ausgeschlossen ∧
+    ruegeWegenAktenImBeratungszimmer true .ja .offen = .offen ∧
+    ruegeWegenAktenImBeratungszimmer true .nein .ja = .ausgeschlossen ∧ ruegeWegenAktenImBeratungszimmer true .nein .offen = .ausgeschlossen ∧
+    ruegeWegenAktenImBeratungszimmer true .offen .ja = .offen ∧ ruegeWegenAktenImBeratungszimmer true .offen .nein = .ausgeschlossen ∧
+    ruegeWegenAktenImBeratungszimmer false .ja .ja = .nichtGeregelt ∧
     nichtigkeitWegenPrivatgutachtenImBeratungszimmer true = .ausgeschlossen ∧ nichtigkeitWegenPrivatgutachtenImBeratungszimmer false = .nichtGeregelt := by
   decide
 
@@ -332,12 +331,18 @@ inductive Belehrungsteil where
   | sonstigeAeusserungen
   deriving DecidableEq, Repr
 
-/-- Rechtsprechung (RS0100716, RS0100843, RS0125434, RS0100711) zu § 323: Gegenstand des Nichtigkeitsgrundes des § 345 Abs 1 Z 8 ist nur die den Geschworenen zu erteilende Rechtsbelehrung, nicht der Inhalt der Besprechung nach § 323 Abs 2 und nicht sonstige Äußerungen des Vorsitzenden (deren Inhalt keinen aktenmäßigen Niederschlag findet); weicht der Vorsitzende bei der mündlichen Rechtsbelehrung von der schriftlichen ab und wird dies ordnungsgemäß protokolliert, wird das Bestandteil der schriftlichen Rechtsbelehrung und unterliegt der Anfechtung. Die schriftliche Rechtsbelehrung ist anfechtbar (`besteht`), die mündliche, wenn die Abweichung ordnungsgemäß protokolliert ist (`besteht`; sonst `nichtGeregelt`), die Besprechung und sonstige Äußerungen nicht (`ausgeschlossen`).
+/-- Rechtsprechung (RS0100716, RS0100843, RS0125434, RS0100711) zu § 323: Gegenstand des Nichtigkeitsgrundes des § 345 Abs 1 Z 8 ist nur die den Geschworenen zu erteilende Rechtsbelehrung, nicht der Inhalt der Besprechung nach § 323 Abs 2 und nicht sonstige Äußerungen des Vorsitzenden (RS0100716 ‚nur‘ als notwendige Bedingung, RS0100843: deren Inhalt keinen aktenmäßigen Niederschlag findet). Gegenstand der Rüge ist der Inhalt der nach §§ 321, 323 Abs 1 und 327 Abs 1 erteilten Belehrungen (RS0125434, 2024): Die schriftliche Rechtsbelehrung (§ 321) und die mündliche (§ 323 Abs 1) sind anfechtbar (`besteht`; die Aussage stützt sich auf RS0125434 und den Wortlaut des § 323 Abs 1, nicht auf das ‚nur‘ des RS0100716), die Besprechung und sonstige Äußerungen nicht (`ausgeschlossen`). RS0100711 (2009) ist zur früheren Fassung ergangen (er nennt § 381 Abs 1 Z 8 der früheren Zählung) und macht die mündliche Rechtsbelehrung nur anfechtbar, soweit die Abweichung von der schriftlichen ordnungsgemäß protokolliert ist; als Lesart ist das eine eigene Wertung (‚der Rechtssatz zur früheren Fassung ist maßgeblich‘): `ja`: ohne ordnungsgemäß protokollierte Abweichung sagt der Rechtssatz zur mündlichen Belehrung nichts (`nichtGeregelt`); `nein`: es bleibt bei `besteht`; `offen`: dann `offen`. Ist die Abweichung ordnungsgemäß protokolliert, ist die mündliche Belehrung in jeder Lesart anfechtbar (`besteht`).
     * Rechtsprechung zu § 323. -/
-def anfechtbarNachZ8 (t : Belehrungsteil) (abweichungOrdnungsgemaessProtokolliert : Bool) : Ausgang :=
+def anfechtbarNachZ8 (t : Belehrungsteil) (abweichungOrdnungsgemaessProtokolliert : Bool) (fruehereFassungRs100711Massgeblich : Wertung) : Ausgang :=
   match t with
   | .schriftlicheRechtsbelehrung => .besteht
-  | .muendlicheRechtsbelehrung => if abweichungOrdnungsgemaessProtokolliert then .besteht else .nichtGeregelt
+  | .muendlicheRechtsbelehrung =>
+    if abweichungOrdnungsgemaessProtokolliert then .besteht
+    else
+      (match fruehereFassungRs100711Massgeblich with
+        | .nein => .besteht
+        | .ja => .nichtGeregelt
+        | .offen => .offen)
   | .besprechung | .sonstigeAeusserungen => .ausgeschlossen
 
 /-- Rechtsprechung (RS0125434) zu § 323: Die Rechtsbelehrung kann nach ständiger Judikatur nur insofern angefochten werden, als sie Fragen betrifft, die den Geschworenen tatsächlich gestellt worden sind (notwendige Bedingung): Betrifft sie keine gestellte Frage, ist die Anfechtung ausgeschlossen (`ausgeschlossen`); sonst sagt der Rechtssatz nichts (`nichtGeregelt`).
@@ -350,7 +355,7 @@ def anfechtungNurFuerGestellteFragen (betrifftTatsaechlichGestellteFrage : Bool)
 def einflussAufBeweiswuerdigungImRahmenDerBelehrung (einflussnahmeAufBeweiswuerdigung : Bool) : Ausgang :=
   if einflussnahmeAufBeweiswuerdigung then .ausgeschlossen else .nichtGeregelt
 
-/-- Beispiele zu § 323. -/
+/-- Beispiele zu § 323: unter anderem die mündliche Rechtsbelehrung ohne ordnungsgemäß protokollierte Abweichung nach der Lesart des Rechtssatzes zur früheren Fassung (`ja`: nicht geregelt, `nein`: anfechtbar, `offen`: offen). -/
 theorem besprechung_323_beispiele :
     rechtsbelehrungErteilt true true = .besteht ∧ rechtsbelehrungErteilt false true = .ausgeschlossen ∧
     rechtsbelehrungErteilt true false = .ausgeschlossen ∧
@@ -370,9 +375,10 @@ theorem besprechung_323_beispiele :
     belehrungUeberAufgaben .obmann = .besteht ∧ belehrungUeberAufgaben .anderesMitglied = .nichtGeregelt ∧
     ergaenzungDerBelehrung .ja = .besteht ∧ ergaenzungDerBelehrung .nein = .nichtGeregelt ∧ ergaenzungDerBelehrung .offen = .offen ∧
     niederschriftAnDenObmann .obmann = .besteht ∧ niederschriftAnDenObmann .anderesMitglied = .nichtGeregelt ∧
-    anfechtbarNachZ8 .schriftlicheRechtsbelehrung false = .besteht ∧ anfechtbarNachZ8 .muendlicheRechtsbelehrung true = .besteht ∧
-    anfechtbarNachZ8 .muendlicheRechtsbelehrung false = .nichtGeregelt ∧ anfechtbarNachZ8 .besprechung true = .ausgeschlossen ∧
-    anfechtbarNachZ8 .sonstigeAeusserungen true = .ausgeschlossen ∧
+    anfechtbarNachZ8 .schriftlicheRechtsbelehrung false .offen = .besteht ∧ anfechtbarNachZ8 .muendlicheRechtsbelehrung true .ja = .besteht ∧
+    anfechtbarNachZ8 .muendlicheRechtsbelehrung false .nein = .besteht ∧ anfechtbarNachZ8 .muendlicheRechtsbelehrung false .ja = .nichtGeregelt ∧
+    anfechtbarNachZ8 .muendlicheRechtsbelehrung false .offen = .offen ∧
+    anfechtbarNachZ8 .besprechung true .nein = .ausgeschlossen ∧ anfechtbarNachZ8 .sonstigeAeusserungen true .ja = .ausgeschlossen ∧
     anfechtungNurFuerGestellteFragen false = .ausgeschlossen ∧ anfechtungNurFuerGestellteFragen true = .nichtGeregelt ∧
     einflussAufBeweiswuerdigungImRahmenDerBelehrung true = .ausgeschlossen ∧ einflussAufBeweiswuerdigungImRahmenDerBelehrung false = .nichtGeregelt := by
   decide

@@ -53,21 +53,22 @@ Der Text zählt zwei Tätigkeiten auf (Richter bei einem Landesgericht in Strafs
 
 * **‚Sollen nur … bestimmt werden‘ (§ 301 Abs 1 Satz 2):** ‚Nur‘ nennt eine notwendige Bedingung; eine Sollvorschrift ohne Rechtsfolge. Das Modell rechnet bei weniger als fünf Jahren ‚ausgeschlossen‘ im Sinn von ‚nach der Sollvorschrift nicht vorgesehen‘; die Rechtsprechung (RS0100334) nimmt dem Verstoß die Nichtigkeit. Sind die fünf Jahre erreicht, sagt der Satz nichts mehr (‚nicht geregelt‘).
 * **‚Sinngemäß‘ (§ 301 Abs 3):** Für das Geschworenengericht treten Ersatzgeschworene an die Stelle der Ersatzschöffen (`ersatzpersonZuLaden`); für Ersatzschöffen sagt der Text im Geschworenenverfahren nichts. Die Geschlechterregel des § 32 Abs 2 wirkt über § 221 Abs 4 Satz 2 mit (Beispiel `bruecke_301_abs3`).
-* **‚Soweit … gemeinsam mit den Geschworenen zu entscheiden hat‘ (§ 303):** Das Modell rechnet die Stimmenzahl (Richter und Geschworene, `entscheidungGemeinsam`) und die Mehrheit nach § 41 Abs 1 und Abs 2 Satz 2. Ob das Vetorecht des Vorsitzenden nach § 41 Abs 1 Satz 3 (nur des nach § 32 Abs 1 zuständigen Schöffengerichts) über den Verweis auch für den Schwurgerichtshof gilt, sagt der Text nicht; das Modell führt es als Wertung (`schuldfrageBejahtGemeinsam`), bei offener Wertung nur dann ein Ergebnis, wenn beide Lesarten übereinstimmen. Welche Fragen die Geschworenen allein beantworten, steht nicht in diesem Paket (§§ 330 ff).
-* **‚Was dort für das Schöffengericht und den Vorsitzenden bestimmt ist‘ (§ 302 Abs 1 Satz 2):** Das Modell übernimmt die Vorschriften des 14. Hauptstücks für die beiden genannten Adressaten (`geltungFuerSchwurgerichtshof`); für andere Adressaten sagt der Text nichts (‚nicht geregelt‘).
+* **‚Soweit … gemeinsam mit den Geschworenen zu entscheiden hat‘ (§ 303):** Das Modell rechnet die Stimmenzahl (Richter und Geschworene, `entscheidungGemeinsam`) und die Mehrheit nach § 41 Abs 1 und Abs 2 Satz 2. Ob das Vetorecht des Vorsitzenden nach § 41 Abs 1 Satz 3 (nur des nach § 32 Abs 1 zuständigen Schöffengerichts) über den Verweis auch für den Schwurgerichtshof gilt, sagt der Text nicht; das Modell führt es als Wertung (`schuldfrageBejahtGemeinsam`, Eingabe ‚das Vetorecht des Vorsitzenden gilt nach dem Verweis‘), bei offener Wertung nur dann ein Ergebnis, wenn beide Lesarten übereinstimmen. Die Stimmen sind selbst Eingabe (eine Liste von elf Ja/Nein-Stimmen, der Vorsitzende zuerst): Das Modell zählt sie und ruft die Mehrheitsregel des Schöffengerichts (`StPO.SenatAbstimmung.schuldfrageBejaht`) auf, es setzt kein Ergebnis voraus; bei anderer Stimmenzahl als elf oder ohne Mehrheit für die Schuld sagt es nichts (‚nicht geregelt‘). Welche Fragen die Geschworenen allein beantworten, steht nicht in diesem Paket (§§ 330 ff).
+* **‚Soweit in diesem Hauptstücke nichts anderes bestimmt ist‘ (§ 302 Abs 1 Satz 1):** Das ‚soweit‘ gilt je Teil der Hauptverhandlung; ob für den gerechneten Teil etwas anderes bestimmt ist, ist Eingabe (`hauptverhandlungNach14Hauptstueck`); ist es bestimmt, gilt Satz 1 für diesen Teil nicht (‚ausgeschlossen‘), sonst gilt das 14. Hauptstück.
+* **‚Was dort für das Schöffengericht und den Vorsitzenden bestimmt ist‘ (§ 302 Abs 1 Satz 2):** Das Modell übernimmt die Vorschriften des 14. Hauptstücks für die beiden genannten Adressaten (`geltungFuerSchwurgerichtshof`); für andere Adressaten sagt der Text nichts (‚nicht geregelt‘). Ob der Vorbehalt „soweit in diesem Hauptstücke nichts anderes bestimmt ist“ aus Satz 1 auch für Satz 2 gilt, sagt der Text nicht (Satz 2 trägt ihn nicht ausdrücklich); das Modell führt es als Wertung (‚der Vorbehalt gilt auch für Satz 2‘): Ist für den Teil anderes bestimmt, entscheidet die Lesart (ja: ausgeschlossen, nein: besteht, offen: offen).
 
 ## Befunde
 
 * **Bestimmung des Eintretenden (`eintretender_beispiele`):** Der Ersatzrichter, der als Nächster in der Reihenfolge der Geschäftsverteilung steht und noch nicht eingetreten ist, tritt ein.
 * **Vorsitz (`vorsitzeignung_beispiele`):** Fünf Jahre sind 60 Monate; 59 Monate genügen nicht, 60 schon; bei der Lesart ‚zusammengerechnet‘ zählen beide Tätigkeiten zusammen, bei ‚je Tätigkeit‘ genügt eine allein.
-* **Hauptstück 14 (`geltung_302_beispiele`):** Die Vorschriften für das Schöffengericht und dessen Vorsitzenden gelten für den Schwurgerichtshof und dessen Vorsitzenden, soweit das 15. Hauptstück nichts anderes bestimmt.
-* **Abstimmung (`abstimmung_303_beispiele`):** Elf Stimmen, keine Stimmengleichheit; sechs gegen fünf entscheiden.
+* **Hauptstück 14 (`geltung_302_beispiele`):** Die Vorschriften für das Schöffengericht und dessen Vorsitzenden gelten für den Schwurgerichtshof und dessen Vorsitzenden, soweit das 15. Hauptstück nichts anderes bestimmt; bei anderer Bestimmung entscheidet die Lesart zum Vorbehalt in Satz 2.
+* **Abstimmung (`abstimmung_303_beispiele`):** Elf Stimmen, keine Stimmengleichheit; sechs gegen fünf entscheiden. Acht Stimmen für die Schuld bei Gegenstimme des Vorsitzenden: mit Veto ‚ausgeschlossen‘, ohne Veto ‚besteht‘, bei offener Wertung ‚offen‘; zehn Stimmen oder keine gemeinsame Entscheidung: ‚nicht geregelt‘.
 
-**Annahmen:** Alle Wertungen und Tatsachen sind Eingaben (Voreinstellung nur ‚offen‘). Dienstzeiten stehen in Monaten (fünf Jahre sind 60 Monate). Die Meinungen bei der Abstimmung sind Zahlen, kleiner heißt günstiger für den Angeklagten (wie in `StPO.SenatAbstimmung`).
+**Annahmen:** Alle Wertungen und Tatsachen sind Eingaben (Voreinstellung nur ‚offen‘). Dienstzeiten stehen in Monaten (fünf Jahre sind 60 Monate). Die Meinungen bei der Abstimmung in `entscheidungGemeinsam` sind Zahlen, kleiner heißt günstiger für den Angeklagten (wie in `StPO.SenatAbstimmung`); in `schuldfrageBejahtGemeinsam` sind es Ja/Nein-Stimmen für die Schuld.
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026): 42 Mutanten, 39 gültig, 38 getötet, 1 überlebt, 3 ungültig. Der Überlebende negiert in `schuldfrageBejahtGemeinsam` die Stimme des Vorsitzenden im Zweig ohne Veto; `StPO.SenatAbstimmung.schuldfrageBejaht` wertet sie für die Besetzung des Schwurgerichts nicht aus (gleichwertig). Die Sätze `bruecke_301_abs2` und `bruecke_301_abs3` haben keinen brechenden Mutanten des Werkzeugs: Sie sind Sätze über Funktionen anderer Module (`GSchG.Listen.laienrichter`, `StPO.SachlicheZustaendigkeit.Gerichtsbesetzung`, `StPO.VorbereitungHauptverhandlung.ersatzbesetzungBedachtErforderlich`) und keine Definition dieses Moduls. Definitionen ohne gültigen Mutanten: `ersatzpersonZuLaden`, `erinnerungAnPflichten`, `ergaenzendeAngabenVerlangbar` (Aufzählungen und `match`).
+Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026, nach dem Fix): 49 Mutanten, 45 gültig, 44 getötet, 1 überlebt, 4 ungültig. Der Überlebende ersetzt in `schuldfrageBejahtGemeinsam` ‚<‘ durch ‚≤‘ im Mehrheitsvergleich ‚Stimmenzahl < 2 · Stimmen für die Schuld‘; da die Stimmenzahl auf elf festgelegt ist (ungerade), sind Gleichheit und Unterschied dort nie verschieden (gleichwertig). Die Sätze `bruecke_301_abs2` und `bruecke_301_abs3` haben keinen brechenden Mutanten des Werkzeugs: Sie sind Sätze über Funktionen anderer Module (`GSchG.Listen.laienrichter`, `StPO.SachlicheZustaendigkeit.Gerichtsbesetzung`, `StPO.VorbereitungHauptverhandlung.ersatzbesetzungBedachtErforderlich`) und keine Definition dieses Moduls. Definitionen ohne gültigen Mutanten: `ersatzpersonZuLaden`, `erinnerungAnPflichten`, `ergaenzendeAngabenVerlangbar` (Aufzählungen und `match`).
 
 ## Nicht modelliert
 
@@ -204,20 +205,32 @@ inductive Adressat14 where
   | andere
   deriving DecidableEq, Repr
 
-/-- § 302 Abs 1 Satz 1 und 2: Die Hauptverhandlung richtet sich, soweit in diesem Hauptstück nichts anderes bestimmt ist, nach den Vorschriften des 14. Hauptstücks; was dort für das Schöffengericht und den Vorsitzenden bestimmt ist, gilt für den Schwurgerichtshof und dessen Vorsitzenden. Die Vorschrift gilt (`besteht`), wenn sie das Schöffengericht oder dessen Vorsitzenden betrifft und das 15. Hauptstück nichts anderes bestimmt; bestimmt es anderes, gilt sie nicht (`ausgeschlossen`, Verdrängung durch die besondere Regel); für andere Adressaten sagt der Satz nichts (`nichtGeregelt`).
-    * @key p302/abs1/satz1
+/-- § 302 Abs 1 Satz 1: Die Hauptverhandlung richtet sich, soweit in diesem Hauptstück nichts anderes bestimmt ist, nach den Vorschriften des 14. Hauptstücks. ‚Soweit‘ ist keine harte Grenze: Der Vorbehalt gilt je Vorschrift und je Teil einer Vorschrift, nicht für die Verweisung insgesamt; die Eingabe sagt, ob für den gefragten Teil der Vorschrift im 15. Hauptstück etwas anderes bestimmt ist. Ist nichts anderes bestimmt, gilt die Vorschrift (`besteht`); für den verdrängten Teil gilt sie nicht (`ausgeschlossen`), für die übrigen Teile derselben Vorschrift bleibt es bei `besteht`.
+    * @key p302/abs1/satz1 -/
+def hauptverhandlungNach14Hauptstueck (anderesFuerDiesenTeilBestimmt : Bool) : Ausgang :=
+  if anderesFuerDiesenTeilBestimmt then .ausgeschlossen else .besteht
+
+/-- § 302 Abs 1 Satz 2: Was im 14. Hauptstück für das Schöffengericht und den Vorsitzenden bestimmt ist, gilt für den Schwurgerichtshof und dessen Vorsitzenden. Der Vorbehalt ‚soweit in diesem Hauptstücke nichts anderes bestimmt ist‘ steht nur in Satz 1, nicht in Satz 2 (Wortlautfrage): Ob er auch für Satz 2 gilt (Satz 2 als Erläuterung des Satzes 1), ist die Lesart-Wertung ‚Vorbehalt gilt auch für Satz 2‘ (`nein`: Satz 2 gilt ohne Vorbehalt und übernimmt die Vorschrift auch dort, wo das 15. Hauptstück anderes bestimmt; `ja`: auch Satz 2 weicht der besonderen Regel; `offen`: dann ist die Frage `offen`, wo anderes bestimmt ist). Ist nichts anderes bestimmt, gilt die Vorschrift für das Schöffengericht und dessen Vorsitzenden (`besteht`) in jeder Lesart; für andere Adressaten sagt der Satz nichts (`nichtGeregelt`).
     * @key p302/abs1/satz2 -/
-def geltungFuerSchwurgerichtshof (a : Adressat14) (anderesImFuenfzehntenHauptstueckBestimmt : Bool) : Ausgang :=
+def geltungFuerSchwurgerichtshof (a : Adressat14) (anderesFuerDiesenTeilBestimmt : Bool) (vorbehaltGiltAuchFuerSatz2 : Wertung) : Ausgang :=
   match a with
   | .schoeffengericht | .vorsitzenderDesSchoeffengerichts =>
-    if anderesImFuenfzehntenHauptstueckBestimmt then .ausgeschlossen else .besteht
+    if anderesFuerDiesenTeilBestimmt then
+      (match vorbehaltGiltAuchFuerSatz2 with
+        | .nein => .besteht
+        | .ja => .ausgeschlossen
+        | .offen => .offen)
+    else .besteht
   | .andere => .nichtGeregelt
 
-/-- Beispiele zu § 302 Abs 1: Die Schöffenvorschrift gilt, außer eine besondere Regel (zum Beispiel § 305 statt § 240a) geht vor; für andere Adressaten nichts. -/
+/-- Beispiele zu § 302 Abs 1: Ist nichts anderes bestimmt, gilt die Vorschrift des 14. Hauptstücks (Satz 1 und Satz 2 in jeder Lesart); wo eine besondere Regel vorgeht (zum Beispiel § 305 statt § 240a), gilt Satz 1 nicht für diesen Teil, Satz 2 hängt an der Lesart des Vorbehalts (`nein`: gilt dennoch, `ja`: gilt nicht, `offen`: offen); für andere Adressaten nichts. -/
 theorem geltung_302_beispiele :
-    geltungFuerSchwurgerichtshof .schoeffengericht false = .besteht ∧ geltungFuerSchwurgerichtshof .vorsitzenderDesSchoeffengerichts false = .besteht ∧
-    geltungFuerSchwurgerichtshof .schoeffengericht true = .ausgeschlossen ∧ geltungFuerSchwurgerichtshof .vorsitzenderDesSchoeffengerichts true = .ausgeschlossen ∧
-    geltungFuerSchwurgerichtshof .andere false = .nichtGeregelt ∧ geltungFuerSchwurgerichtshof .andere true = .nichtGeregelt := by
+    hauptverhandlungNach14Hauptstueck false = .besteht ∧ hauptverhandlungNach14Hauptstueck true = .ausgeschlossen ∧
+    geltungFuerSchwurgerichtshof .schoeffengericht false .ja = .besteht ∧ geltungFuerSchwurgerichtshof .vorsitzenderDesSchoeffengerichts false .nein = .besteht ∧
+    geltungFuerSchwurgerichtshof .schoeffengericht false .offen = .besteht ∧
+    geltungFuerSchwurgerichtshof .schoeffengericht true .ja = .ausgeschlossen ∧ geltungFuerSchwurgerichtshof .vorsitzenderDesSchoeffengerichts true .ja = .ausgeschlossen ∧
+    geltungFuerSchwurgerichtshof .schoeffengericht true .nein = .besteht ∧ geltungFuerSchwurgerichtshof .schoeffengericht true .offen = .offen ∧
+    geltungFuerSchwurgerichtshof .andere false .ja = .nichtGeregelt ∧ geltungFuerSchwurgerichtshof .andere true .nein = .nichtGeregelt := by
   decide
 
 /-- § 302 Abs 2, erster Teil: Der Vorsitzende des Schwurgerichtshofs ist insbesondere verpflichtet, den Geschworenen auch außer den Fällen, für die es im Gesetz ausdrücklich vorgeschrieben ist, die zur Ausübung ihres Amtes erforderlichen Anleitungen zu geben. In den ausdrücklich vorgeschriebenen Fällen besteht die Pflicht aus der besonderen Vorschrift (`besteht`); außerhalb davon besteht sie, wenn die Anleitung zur Ausübung des Amtes erforderlich ist (hinreichende Bedingung; sonst `nichtGeregelt`).
@@ -276,17 +289,21 @@ def stimmberechtigte (b : Gerichtsbesetzung) : Nat := b.richter + b.laien
 def entscheidungGemeinsam (gemeinsamMitGeschworenenZuEntscheiden : Bool) (b : Gerichtsbesetzung) (stimmen : List Nat) : Option Nat :=
   if gemeinsamMitGeschworenenZuEntscheiden && decide (stimmen.length = stimmberechtigte b) then entscheidung stimmen else none
 
-/-- § 303 mit § 41 Abs 1 Satz 3 (Wortlautfrage): Bejahung der Schuldfrage bei gemeinsamer Entscheidung. Gilt das Vetorecht des Vorsitzenden des Schöffengerichts nach § 32 Abs 1 über den Verweis auch für den Schwurgerichtshof (`ja`), rechnet die Funktion mit der Besetzung ‚ein Richter und zwei Schöffen‘ (`StPO.SenatAbstimmung.schuldfrageBejaht`); gilt es nicht (`nein`), genügt die Mehrheit wie im Geschworenengericht; bei offener Wertung nur dann ein Ergebnis, wenn beide Lesarten übereinstimmen, sonst `offen`.
+/-- § 303 mit § 41 Abs 1 Satz 3 (Wortlautfrage): Bejahung der Schuldfrage bei gemeinsamer Entscheidung, gerechnet an den Stimmen der Besetzung des Schwurgerichtshofs (drei Richter und acht Geschworene, Brücke zu `stimmberechtigte`). Die Stimmen stehen als Liste, der Vorsitzende zuerst, `true` heißt Stimme für die Bejahung der Schuld; die Mehrheit (mehr als die Hälfte) und die Stimme des Vorsitzenden folgen daraus. Stimmt die Zahl der Stimmen nicht mit der Besetzung überein (`stimmberechtigte`) oder entscheidet der Schwurgerichtshof nicht gemeinsam mit den Geschworenen (welche Fragen das sind, steht in §§ 330 ff und nicht in diesem Paket), sagt § 303 nichts (`nichtGeregelt`). Gilt das Vetorecht des Vorsitzenden des Schöffengerichts nach § 32 Abs 1 über den Verweis auch für den Schwurgerichtshof (Lesart `ja`), rechnet die Funktion mit der Besetzung ‚ein Richter und zwei Schöffen‘ (`StPO.SenatAbstimmung.schuldfrageBejaht`: gegen die Stimme des Vorsitzenden nicht bejaht); gilt es nicht (`nein`), genügt die Mehrheit wie im Geschworenengericht; bei offener Wertung nur dann ein Ergebnis, wenn beide Lesarten übereinstimmen, sonst `offen`.
     * @key p303/t1 -/
-def schuldfrageBejahtGemeinsam (vetoDesVorsitzendenGiltNachVerweis : Wertung) (mehrheitFuerSchuld vorsitzenderStimmtFuerSchuld : Bool) : Ausgang :=
-  let mitVeto := schuldfrageBejaht .schoeffenEinRichter mehrheitFuerSchuld vorsitzenderStimmtFuerSchuld
-  let ohneVeto := schuldfrageBejaht .schwurgericht mehrheitFuerSchuld vorsitzenderStimmtFuerSchuld
-  match vetoDesVorsitzendenGiltNachVerweis with
-  | .ja => mitVeto
-  | .nein => ohneVeto
-  | .offen => if mitVeto = ohneVeto then mitVeto else .offen
+def schuldfrageBejahtGemeinsam (gemeinsamMitGeschworenenZuEntscheiden : Bool) (vetoDesVorsitzendenGiltNachVerweis : Wertung) (stimmenFuerSchuldVorsitzenderZuerst : List Bool) : Ausgang :=
+  if !gemeinsamMitGeschworenenZuEntscheiden || stimmenFuerSchuldVorsitzenderZuerst.length ≠ stimmberechtigte .schwurgericht then .nichtGeregelt
+  else
+    let mehrheit := decide (stimmenFuerSchuldVorsitzenderZuerst.length < 2 * (stimmenFuerSchuldVorsitzenderZuerst.filter id).length)
+    let vorsitzender := stimmenFuerSchuldVorsitzenderZuerst.head? == some true
+    let mitVeto := schuldfrageBejaht .schoeffenEinRichter mehrheit vorsitzender
+    let ohneVeto := schuldfrageBejaht .schwurgericht mehrheit vorsitzender
+    match vetoDesVorsitzendenGiltNachVerweis with
+    | .ja => mitVeto
+    | .nein => ohneVeto
+    | .offen => if mitVeto = ohneVeto then mitVeto else .offen
 
-/-- Beispiele zu § 303: Elf Stimmen, sechs gegen fünf entscheiden für die nachteiligere Meinung, fünf gegen sechs für die günstigere; eine falsche Stimmenzahl oder keine gemeinsame Entscheidung gibt keine Entscheidung; das Veto: Mehrheit für die Schuld, aber der Vorsitzende dagegen. -/
+/-- Beispiele zu § 303: Elf Stimmen, sechs gegen fünf entscheiden für die nachteiligere Meinung, fünf gegen sechs für die günstigere; eine falsche Stimmenzahl oder keine gemeinsame Entscheidung gibt keine Entscheidung. Schuldfrage an den elf Stimmen: Mit Mehrheit und Vorsitzendem dafür besteht die Bejahung in jeder Lesart; stimmt der Vorsitzende gegen die Mehrheit (acht für die Schuld, er dagegen), unterscheiden sich die Lesarten (mit Veto ausgeschlossen, ohne Veto besteht); bei offener Lesart `offen`; ohne Mehrheit sagt der Satz nichts; zehn statt elf Stimmen oder keine gemeinsame Entscheidung geben `nichtGeregelt`. -/
 theorem abstimmung_303_beispiele :
     stimmberechtigte .schwurgericht = 11 ∧
     entscheidungGemeinsam true .schwurgericht (List.replicate 6 2 ++ List.replicate 5 1) = some 2 ∧
@@ -294,9 +311,15 @@ theorem abstimmung_303_beispiele :
     entscheidungGemeinsam true .schwurgericht (List.replicate 5 2 ++ List.replicate 5 1) = none ∧
     entscheidungGemeinsam false .schwurgericht (List.replicate 6 2 ++ List.replicate 5 1) = none ∧
     entscheidungGemeinsam true .schwurgericht (List.replicate 4 3 ++ List.replicate 4 2 ++ List.replicate 3 1) = some 2 ∧
-    schuldfrageBejahtGemeinsam .ja true false = .ausgeschlossen ∧ schuldfrageBejahtGemeinsam .nein true false = .besteht ∧
-    schuldfrageBejahtGemeinsam .offen true false = .offen ∧ schuldfrageBejahtGemeinsam .offen true true = .besteht ∧
-    schuldfrageBejahtGemeinsam .offen false true = .nichtGeregelt := by
+    schuldfrageBejahtGemeinsam true .ja (true :: List.replicate 7 true ++ List.replicate 3 false) = .besteht ∧
+    schuldfrageBejahtGemeinsam true .nein (true :: List.replicate 7 true ++ List.replicate 3 false) = .besteht ∧
+    schuldfrageBejahtGemeinsam true .ja (false :: List.replicate 8 true ++ List.replicate 2 false) = .ausgeschlossen ∧
+    schuldfrageBejahtGemeinsam true .nein (false :: List.replicate 8 true ++ List.replicate 2 false) = .besteht ∧
+    schuldfrageBejahtGemeinsam true .offen (false :: List.replicate 8 true ++ List.replicate 2 false) = .offen ∧
+    schuldfrageBejahtGemeinsam true .offen (true :: List.replicate 7 true ++ List.replicate 3 false) = .besteht ∧
+    schuldfrageBejahtGemeinsam true .offen (true :: List.replicate 4 true ++ List.replicate 6 false) = .nichtGeregelt ∧
+    schuldfrageBejahtGemeinsam true .nein (List.replicate 10 true) = .nichtGeregelt ∧
+    schuldfrageBejahtGemeinsam false .nein (List.replicate 11 true) = .nichtGeregelt := by
   decide
 
 /-- Bei elf Stimmen ist keine Stimmengleichheit zwischen zwei Meinungen möglich: Für jede Verteilung von elf Stimmen auf zwei Meinungen entscheidet die Meinung mit mindestens sechs Stimmen (gerechnet für alle Verteilungen). -/

@@ -25,10 +25,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 21. Dezember 2026 (RIS, Justiz, mit Text, erste 10 Treffer): § 318: 2 Treffer, § 319: 0 Treffer (nur: unter der Norm ‚StPO §319‘ ist im RIS nichts verzeichnet; ob es Rechtsprechung gibt, die die Bestimmung anders zitiert, ist nicht geprüft), § 320: 3 Treffer; alle gelesen. Nicht abgefragt: VwGH und VfGH.
 * **OGH RS0119221** (`ECLI:AT:OGH0002:2004:RS0119221`, 11Os47/04; 15Os27/16h; 13Os145/18z; 13Os126/21k; 13Os18/22d; 13Os1/23f; 14Os43/23i; 13Os100/23i; 15Os45/24t; 14Os21/25g; 14Os66/25z (14Os67/25x); 13Os51/26p; 12Os56/26s (12Os57/26p); 2026-09-15; zu § 318): »Der Schlussvortrag des Verteidigers bedarf keiner Erörterung im Urteil und kann nicht Gegenstand der Rüge aus § 281 Abs 1 Z 5 StPO sein. Der Inhalt des Schlussvortrags des Verteidigers ist weder Teil der Vernehmung des Angeklagten noch kommt ihm sonst Beweismittelcharakter zu.« Gerechnet in `erOerterungImUrteil`.
-* **OGH RS0098220** (`ECLI:AT:OGH0002:1924:RS0098220`, 4Os349/24; 1924-10-24; zu § 318): »Keine Begrenzung der Parteienvorträge nach §§ 255, 324 und 473 StPO.« Gerechnet in `begrenzungDerParteienvortraege`.
 * **OGH RS0100990** (`ECLI:AT:OGH0002:1981:RS0100990`, 9Os188/80; 15Os49/24f; 2024-06-26; zu § 320): »Wenn nach Schluß der Verhandlung ein Geschworner ersetzt werden muß, ist die Verhandlung zu diesem Zweck wieder zu eröffnen. Das Unterbleiben einer solchen förmlichen Wiedereröffnung begründet jedoch keine Nichtigkeit.« Gerechnet in `wiedereroeffnungBeiErsetzung` und `nichtigkeitWegenUnterbliebenerWiedereroeffnung`.
 * **OGH RS0100988** (`ECLI:AT:OGH0002:1991:RS0100988`, 14Os58/91; 1991-10-01; zu § 320): »Eine Verletzung des § 320 StPO ist - wie sich schon aus dem Vergleich der in § 345 Abs 1 Z 4 StPO erschöpfend aufgezählten gesetzlichen Vorschriften ergibt - nicht mit Nichtigkeit bedroht; ein bekämpfbares Zwischenerkenntnis (Z 5) hinwieder, durch welches Grundsätze des Verfahrens hintangesetzt worden wäre, ist nicht ergangen.« Gerechnet in `nichtigkeitWegenVerletzungVonParagraph320`.
 * **OGH RS0100989** (`ECLI:AT:OGH0002:1986:RS0100989`, 13Os64/86; 1986-07-17; zu § 320): »Eine gegen § 320 Abs 2 StPO verstoßende bloße Anwesenheit von Ersatzgeschwornen im Beratungszimmer während der Beratung (nicht während der Abstimmung: §§ 329, 345 Abs 1 Z 4 StPO) bewirkt keine Nichtigkeit.« Gerechnet in `nichtigkeitWegenAnwesenheitDerErsatzleute`.
+
+Gelesen und nicht übernommen:
+* RS0098220 (OGH, `ECLI:AT:OGH0002:1924:RS0098220`, 4Os349/24; 1924-10-24; zu § 318): »Keine Begrenzung der Parteienvorträge nach §§ 255, 324 und 473 StPO.« Ein Stichwort aus einer Entscheidung von 1924 ohne Ausführung: Ob eine Begrenzung durch das Gesetz oder durch das Gericht gemeint ist, sagt der Rechtssatz nicht, und die Zählung der genannten §§ 324 und 473 ist nicht auf die geltende Fassung geprüft. Das Modell macht daraus keine Rechenregel (eine Funktion ‚Begrenzung ist unzulässig‘ würde mehr behaupten als der Rechtssatz).
 
 ## Spannungen
 
@@ -41,14 +43,14 @@ Abgefragt am 21. Dezember 2026 (RIS, Justiz, mit Text, erste 10 Treffer): § 318
 
 ## Befunde
 
-* **Vorträge und Schluss (`vortraege_beispiele_318_319`):** Die Parteien werden nach Verlesung der Fragen in der Reihenfolge des § 255 gehört; die Verhandlung wird erst danach geschlossen; der verhaftete Angeklagte wird abgeführt.
+* **Vorträge und Schluss (`vortraege_beispiele_318_319`):** Die Parteien werden nach Verlesung der Fragen in der Reihenfolge des § 255 gehört (RS0098220, ein Stichwort von 1924, ist nicht übernommen); die Verhandlung wird erst danach geschlossen; der verhaftete Angeklagte wird abgeführt.
 * **Obmann und Beratungszimmer (`obmann_beispiele`):** Bei 8 Geschworenen gewinnt ein Kandidat mit 5 Stimmen nach beiden Lesarten, einer mit 4 gegen 3 nur nach der relativen; kein Verstoß gegen § 320 führt zur Nichtigkeit; die Anwesenheit der Ersatzleute nach dem Schluss der Verhandlung ist nur nach Eintritt für ein verhindertes Mitglied zulässig.
 
-**Annahmen:** Alle Wertungen und Tatsachen sind Eingaben (Voreinstellung nur ‚offen‘). Die Zahl der Geschworenen ist die der Gerichtsbesetzung des Schwurgerichts (`StPO.SachlicheZustaendigkeit`).
+**Annahmen:** Alle Wertungen und Tatsachen sind Eingaben (Voreinstellung nur ‚offen‘). Die Zahl der Geschworenen ist die der Gerichtsbesetzung des Schwurgerichts (`StPO.SachlicheZustaendigkeit`) und begrenzt die Stimmen der Obmannwahl; unmögliche Stimmenzahlen geben ‚nicht geregelt‘.
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026): 36 Mutanten, 36 gültig, 36 getötet, 0 überlebt, 0 ungültig.
+Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026, nach dem Fix): 38 Mutanten, 38 gültig, 38 getötet, 0 überlebt, 0 ungültig.
 
 ## Nicht modelliert
 
@@ -57,7 +59,7 @@ Keine Stelle dieses Moduls ist ausgenommen; alle Sätze sind einer Funktion zuge
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 318, 319, 320 StPO, OGH RS0119221, RS0098220, RS0100990, RS0100988, RS0100989 | `vortraege_beispiele_318_319`, `obmann_beispiele`
+-- Modultabelle: §§ 318, 319, 320 StPO, OGH RS0119221, RS0100990, RS0100988, RS0100989 | `vortraege_beispiele_318_319`, `obmann_beispiele`
 
 namespace AustrianLawLean.StPO.VortraegeObmannWahl
 
@@ -85,11 +87,6 @@ def alleUrteilspunkteBehandelt (allePunkteBehandelt : Bool) : Ausgang :=
 def erOerterungImUrteil (r : Rolle) : Ausgang :=
   if r = .verteidiger then .ausgeschlossen else .nichtGeregelt
 
-/-- Rechtsprechung (RS0098220) zu § 318: Eine Begrenzung der Parteienvorträge nach §§ 255, 324 und 473 gibt es nicht: Eine verfügte Begrenzung ist unzulässig (`ausgeschlossen`); ohne Begrenzung sagt der Rechtssatz nichts (`nichtGeregelt`).
-    * Rechtsprechung zu § 318. -/
-def begrenzungDerParteienvortraege (begrenzungVerfuegt : Bool) : Ausgang :=
-  if begrenzungVerfuegt then .ausgeschlossen else .nichtGeregelt
-
 /-! ## § 319: Schluss der Verhandlung -/
 
 /-- § 319, erster Teil: Hierauf erklärt der Vorsitzende die Verhandlung für geschlossen: Nach den Vorträgen besteht die Erklärung (`besteht`); vorher sagt der Satz nichts (`nichtGeregelt`).
@@ -112,7 +109,6 @@ theorem vortraege_beispiele_318_319 :
     reihenfolgeDerVortraege false .staatsanwaltschaft .angeklagter = .nichtGeregelt ∧
     alleUrteilspunkteBehandelt true = .besteht ∧ alleUrteilspunkteBehandelt false = .ausgeschlossen ∧
     erOerterungImUrteil .verteidiger = .ausgeschlossen ∧ erOerterungImUrteil .staatsanwaltschaft = .nichtGeregelt ∧
-    begrenzungDerParteienvortraege true = .ausgeschlossen ∧ begrenzungDerParteienvortraege false = .nichtGeregelt ∧
     verhandlungFuerGeschlossenZuErklaeren true = .besteht ∧ verhandlungFuerGeschlossenZuErklaeren false = .nichtGeregelt ∧
     abfuehrungNachSchluss true true = .besteht ∧ abfuehrungNachSchluss true false = .nichtGeregelt ∧
     abfuehrungNachSchluss false true = .nichtGeregelt := by
@@ -126,12 +122,14 @@ inductive Mehrheitsbegriff where
   | relativ
   deriving DecidableEq, Repr
 
-/-- § 320 Abs 1 Satz 1, zweiter Teil: Die Geschworenen wählen einen Obmann aus ihrer Mitte mit einfacher Stimmenmehrheit. Eingaben: die Lesart, die Stimmen für den Kandidaten, die meisten Stimmen für einen anderen Kandidaten und die Zahl der abgegebenen Stimmen. Nach der absoluten Lesart ist gewählt, wer mehr als die Hälfte der abgegebenen Stimmen hat, nach der relativen, wer mehr Stimmen hat als jeder andere (`besteht`); sonst ist er nicht gewählt (`ausgeschlossen`).
+/-- § 320 Abs 1 Satz 1, zweiter Teil: Die Geschworenen wählen einen Obmann aus ihrer Mitte mit einfacher Stimmenmehrheit. Eingaben: die Lesart, die Stimmen für den Kandidaten, die meisten Stimmen für einen anderen Kandidaten und die Zahl der abgegebenen Stimmen. Nach der absoluten Lesart ist gewählt, wer mehr als die Hälfte der abgegebenen Stimmen hat, nach der relativen, wer mehr Stimmen hat als jeder andere (`besteht`); sonst ist er nicht gewählt (`ausgeschlossen`). Die Zahl der Geschworenen ist die der Besetzung des Schwurgerichts (`StPO.SachlicheZustaendigkeit.Gerichtsbesetzung.laien`, acht) und begrenzt die Eingaben: Mehr abgegebene Stimmen als Geschworene oder mehr Stimmen für zwei Kandidaten zusammen als abgegeben sind keine mögliche Wahl; dazu sagt der Satz nichts (`nichtGeregelt`).
     * @key p320/abs1/satz1 -/
 def obmannGewaehlt (l : Mehrheitsbegriff) (stimmenFuerKandidat hoechsteStimmenzahlEinesAnderen abgegebeneStimmen : Nat) : Ausgang :=
-  match l with
-  | .absolut => if abgegebeneStimmen < 2 * stimmenFuerKandidat then .besteht else .ausgeschlossen
-  | .relativ => if hoechsteStimmenzahlEinesAnderen < stimmenFuerKandidat then .besteht else .ausgeschlossen
+  if abgegebeneStimmen ≤ Gerichtsbesetzung.laien .schwurgericht && stimmenFuerKandidat + hoechsteStimmenzahlEinesAnderen ≤ abgegebeneStimmen then
+    match l with
+    | .absolut => if abgegebeneStimmen < 2 * stimmenFuerKandidat then .besteht else .ausgeschlossen
+    | .relativ => if hoechsteStimmenzahlEinesAnderen < stimmenFuerKandidat then .besteht else .ausgeschlossen
+  else .nichtGeregelt
 
 /-- § 320 Abs 1 Satz 1, erster Teil: Die Geschworenen begeben sich hierauf in das für sie bestimmte Beratungszimmer: Nach dem Schluss der Verhandlung besteht die Pflicht (`besteht`); vorher sagt der Satz nichts (`nichtGeregelt`).
     * @key p320/abs1/satz1 -/
@@ -168,12 +166,15 @@ def nichtigkeitWegenVerletzungVonParagraph320 (paragraph320Verletzt : Bool) : Au
 def nichtigkeitWegenAnwesenheitDerErsatzleute (auchWaehrendDerAbstimmung : Bool) : Ausgang :=
   if auchWaehrendDerAbstimmung then .nichtGeregelt else .ausgeschlossen
 
-/-- Beispiele zu § 320, mit der Zahl der Geschworenen des Schwurgerichts (8). Der Kandidat mit 4 von 8 Stimmen gegen 3 hat nur nach der relativen Lesart die Mehrheit; bei 4 gegen 4 hat er sie nach keiner. -/
+/-- Beispiele zu § 320, mit der Zahl der Geschworenen des Schwurgerichts (8). Der Kandidat mit 4 von 8 Stimmen gegen 3 hat nur nach der relativen Lesart die Mehrheit; bei 4 gegen 4 hat er sie nach keiner. Unmögliche Eingaben (9 Stimmen für den Kandidaten bei 8 Geschworenen, 9 abgegebene Stimmen, 5 und 5 Stimmen bei 8 abgegebenen) geben ‚nicht geregelt‘. -/
 theorem obmann_beispiele :
     Gerichtsbesetzung.laien .schwurgericht = 8 ∧
     obmannGewaehlt .absolut 5 3 Gerichtsbesetzung.schwurgericht.laien = .besteht ∧ obmannGewaehlt .relativ 5 3 8 = .besteht ∧
     obmannGewaehlt .absolut 4 3 Gerichtsbesetzung.schwurgericht.laien = .ausgeschlossen ∧ obmannGewaehlt .relativ 4 3 8 = .besteht ∧
     obmannGewaehlt .absolut 4 4 8 = .ausgeschlossen ∧ obmannGewaehlt .relativ 4 4 8 = .ausgeschlossen ∧
+    obmannGewaehlt .absolut 9 0 8 = .nichtGeregelt ∧ obmannGewaehlt .relativ 9 0 9 = .nichtGeregelt ∧
+    obmannGewaehlt .absolut 5 5 8 = .nichtGeregelt ∧ obmannGewaehlt .relativ 5 4 8 = .nichtGeregelt ∧
+    obmannGewaehlt .relativ 5 3 9 = .nichtGeregelt ∧ obmannGewaehlt .absolut 8 0 8 = .besteht ∧ obmannGewaehlt .relativ 4 4 8 = .ausgeschlossen ∧
     begebenSichInBeratungszimmer true = .besteht ∧ begebenSichInBeratungszimmer false = .nichtGeregelt ∧
     schwurgerichtshofZiehtSichZurueck true = .besteht ∧ schwurgerichtshofZiehtSichZurueck false = .nichtGeregelt ∧
     anwesenheitImBeratungszimmer true = .nichtGeregelt ∧ anwesenheitImBeratungszimmer false = .ausgeschlossen ∧
