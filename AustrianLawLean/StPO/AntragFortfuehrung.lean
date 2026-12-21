@@ -108,7 +108,7 @@ Keine Spannung zwischen Rechtssätzen.
 
 ## Mutationstest
 
-Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-07.md`). Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 99 Mutanten, 91 gültig, 78 getötet, 13 überlebt, 8 ungültig. Die 13 Überlebenden vertauschen nur die Operanden von `Wertung.und` oder `Wertung.oder` (gleichwertig) und die beiden Zahlenargumente von `fristende` (die Addition ist vertauschbar). Sätze ohne brechenden Mutanten (die geprüften Definitionen haben keinen gültigen Mutanten, oder ihre einzigen gültigen Mutanten sind gleichwertig): `rechtsmittel_antrag_beispiele`.
+Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-07.md`). Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 99 Mutanten, 91 gültig, 78 getötet, 13 überlebt, 8 ungültig; nach der Änderung von `einzutreiben` (Teilbetrag statt Bool, Paket 15, 21. Dezember 2026) neu gelaufen: 102 Mutanten, 94 gültig, 81 getötet, 13 überlebt, 8 ungültig, dieselben Überlebenden. Die 13 Überlebenden vertauschen nur die Operanden von `Wertung.und` oder `Wertung.oder` (gleichwertig) und die beiden Zahlenargumente von `fristende` (die Addition ist vertauschbar). Sätze ohne brechenden Mutanten (die geprüften Definitionen haben keinen gültigen Mutanten, oder ihre einzigen gültigen Mutanten sind gleichwertig): `rechtsmittel_antrag_beispiele`.
 
 ## Nicht modelliert
 
@@ -403,10 +403,10 @@ inductive Haftung where
 def haftungDerOpfer (opferMitErfolglosemAntragWegenDerselbenHandlung : Nat) : Haftung :=
   if 2 ≤ opferMitErfolglosemAntragWegenDerselbenHandlung then .ungeteilteHand else .einzeln
 
-/-- § 196 Abs 2 Satz 5 mit § 391 Abs 1: Der Pauschalkostenbeitrag ist nur einzutreiben, soweit dadurch der zu einer einfachen Lebensführung notwendige Unterhalt des Ersatzpflichtigen und seiner Familie nicht gefährdet wird (notwendige Bedingung).
+/-- § 196 Abs 2 Satz 5 mit § 391 Abs 1: Der Pauschalkostenbeitrag ist vom Ersatzpflichtigen nur insoweit einzutreiben, als dadurch der zu einer einfachen Lebensführung notwendige Unterhalt des Ersatzpflichtigen und seiner Familie nicht gefährdet wird: Soll ein Betrag (`betrag`, Cent) von den Kosten (`kosten`, Cent) eingetrieben werden, der den nicht gefährdeten Teil übersteigt (`unterhaltGefaehrdeterTeil`, Cent: der Teil, dessen Eintreibung den Unterhalt gefährden würde, Eingabe aus der Wertung des Gerichts), ist die Eintreibung ausgeschlossen; sonst sagt der Satz nichts (`nichtGeregelt`, notwendige Bedingung). „Insoweit“ betrifft den Teilbetrag, nicht die ganze Eintreibung.
     * @key p196/abs2/satz5 -/
-def einzutreiben (notwendigerUnterhaltGefaehrdet : Wertung) : Ausgang :=
-  vonWertungNotwendig (Wertung.nicht notwendigerUnterhaltGefaehrdet)
+def einzutreiben (kosten betrag unterhaltGefaehrdeterTeil : Nat) : Ausgang :=
+  if kosten - unterhaltGefaehrdeterTeil < betrag then .ausgeschlossen else .nichtGeregelt
 
 /-- § 196 Abs 2 Satz 5 mit § 391 Abs 2 Satz 1: Ist mit Grund anzunehmen, dass der Beitrag wegen Mittellosigkeit auch nicht zum Teil hereingebracht werden kann, hat das Gericht, soweit tunlich, gleich im Beschluss den Beitrag für uneinbringlich zu erklären (Pflicht); andernfalls entfällt eine Entscheidung über die Einbringlichkeit (RS0130103).
     * @key p196/abs2/satz5 -/
@@ -543,9 +543,11 @@ theorem kosten_antrag_beispiele :
     pauschalkostenbeitragCent .zurueckweisung .opfer true = 0 ∧
     haftungDerOpfer 1 = .einzeln ∧
     haftungDerOpfer 2 = .ungeteilteHand ∧
-    einzutreiben .nein = .nichtGeregelt ∧
-    einzutreiben .ja = .ausgeschlossen ∧
-    einzutreiben .offen = .offen ∧
+    einzutreiben 9000 9000 0 = .nichtGeregelt ∧
+    einzutreiben 9000 9000 1 = .ausgeschlossen ∧
+    einzutreiben 9000 8000 1000 = .nichtGeregelt ∧
+    einzutreiben 9000 8001 1000 = .ausgeschlossen ∧
+    einzutreiben 9000 1 9000 = .ausgeschlossen ∧
     uneinbringlichZuErklaeren .ja true = .besteht ∧
     uneinbringlichZuErklaeren .ja false = .nichtGeregelt ∧
     uneinbringlichZuErklaeren .nein true = .nichtGeregelt := by
