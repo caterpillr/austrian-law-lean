@@ -5778,6 +5778,7 @@
       "dateien": [
         "AustrianLawLean/ABGB/Zinsen.lean",
         "AustrianLawLean/EO/Ansprueche219.lean",
+        "AustrianLawLean/EO/Ausfolgung235.lean",
         "AustrianLawLean/KSchG/Ruecktrittsfolgen.lean"
       ],
       "notiz": "im KSchG-Modul nur als Verweis wörtlich zitiert, nicht modelliert; Abs 2 und 3 modelliert in ABGB/Zinsen.lean"

@@ -75,7 +75,7 @@ Rechtssätze im Wortlaut:
 * § 231, OGH **RS0003315** (`ECLI:AT:OGH0002:1926:RS0003315`, 1Ob583/26; 1Ob144/73; 3Ob82/74; 3Ob145/99s; 3Ob14/17f; 2017-03-29): »Ausübung des Anfechtungsrechtes durch Erhebung des Widerspruches bei der Meistbotsverteilung. Frist zur Einbringung der Anfechtungsklage.« Einordnung: Anfechtungsklage; nicht modelliert.
 * § 231, OGH **RS0003198** (`ECLI:AT:OGH0002:1988:RS0003198`, 3Ob122/88; 3Ob1090/90 (3Ob1091/90); 3Ob14/17f; 2017-03-29): »Die Frage der Legitimation zum Widerspruch ist vom Exekutionsrichter abschließend zu prüfen und kann im nach § 231 EO eingeleiteten Prozess nicht neuerlich aufgerollt werden.« Einordnung: Legitimation zum Widerspruch prüft abschließend der Exekutionsrichter; nicht modelliert.
 * § 231, OGH **RS0131337** (`ECLI:AT:OGH0002:2017:RS0131337`, 3Ob14/17f; 2017-03-29): »Der sogenannte Anfechtungswiderspruch ist eine selbständige Form der Ausübung des Anfechtungsrechts auch nach der IO. Dessen Geltendmachung durch Erhebung eines solchen Widerspruchs iSd § 213 Abs 1 EO steht dem Insolvenzverwalter sowohl in der Meistbotsverteilungstagsatzung als auch in der Tagsatzung zur Verteilung nach der freihändigen Verwertung nach § 120 IO offen. Es handelt sich dabei um eine angriffsweise Rechtswahrung, weshalb der Widerspruch innerhalb der Präklusivfrist des § 43 Abs 2 IO erhoben werden muss. Im Fall der Verweisung auf den streitigen Rechtsweg nach § 231 Abs 1 EO hat die Fristwahrung nur dann Bestand, wenn die Widerspruchsklage innerhalb der Monatsfrist des § 231 Abs 2 EO anhängig gemacht wurde. Bei Versäumung der Monatsfrist ist der Anfechtungsanspruch nicht erloschen, solange die Frist des § 43 Abs 2 IO noch offen ist.« Einordnung: Anfechtungswiderspruch nach der IO; die Monatsfrist des § 231 Abs 2 in `ausweisfristEnde231`, das Weitere nicht modelliert.
-* § 232, OGH **RS0131159** (`ECLI:AT:OGH0002:2016:RS0131159`, 3Ob167/16d; 3Ob14/17f; 2017-03-29): »Nach der ausdrücklichen Anordnung in § 232 Abs 2 EO wirkt das Urteil im Verfahren über die Widerspruchsklage für und gegen sämtliche beteiligte Gläubiger und Berechtigte. Es handelt sich um eine einheitliche Streitpartei „kraft gesetzlicher Vorschrift“.« Einordnung: Deckt sich mit § 232 Abs 2; gerechnet in `einheitlich232` (`klage232_beispiele`).
+* § 232, OGH **RS0131159** (`ECLI:AT:OGH0002:2016:RS0131159`, 3Ob167/16d; 3Ob14/17f; 2017-03-29): »Nach der ausdrücklichen Anordnung in § 232 Abs 2 EO wirkt das Urteil im Verfahren über die Widerspruchsklage für und gegen sämtliche beteiligte Gläubiger und Berechtigte. Es handelt sich um eine einheitliche Streitpartei „kraft gesetzlicher Vorschrift“.« Einordnung: Ergänzt § 232 Abs 2 (siehe Spannungen); gerechnet in `einheitlichNach232` (`einheitlich232_sichten`).
 * § 232, OGH **RS0003372** (`ECLI:AT:OGH0002:1968:RS0003372`, 3Ob6/68; 3Ob69/06b; 3Ob14/17f; 2017-03-29): »Gemäß § 232 Abs 2 EO ist das Urteil, das über eine Widerspruchsklage ergeht, für und gegen sämtliche beteiligte Gläubiger und Berechtigte sowie den Verpflichteten wirksam. Der durch die Stattgebung der Klage frei gewordene Betrag aus der Verteilungsmasse ist den nachfolgenden Berechtigten nach ihrer Priorität zuzuweisen, ohne Rücksicht darauf, ob sie geklagt haben oder nicht.« Einordnung: Deckt sich mit § 232 Abs 2 und § 233 Abs 1; gerechnet in `zuweisung233` und `teilhabeNach233`.
 * § 232, OGH **RS0003421** (`ECLI:AT:OGH0002:1986:RS0003421`, 3Ob108/86 (3Ob109/86); 1986-12-10): »Der an die Stelle des Vorerben tretende Masseverwalter ist zur Widerspruchsklage nach § 232 EO aktiv legitimiert, wenn ein Teil des Meistbots zugunsten des Nacherben frei werden kann, da ihm das Recht auf die Erträgnisse dieses Teiles des Meistbotes zusteht.« Einordnung: Aktivlegitimation des Masseverwalters; nicht modelliert.
 * § 232, OGH **RS0003419** (`ECLI:AT:OGH0002:1986:RS0003419`, 3Ob108/86 (3Ob109/86); 1986-12-10): »Der Rechtsgrund, der Gegenstand einer Löschungsklage nach § 61 Abs 1 GBG sein kann, kann auch mit Widerspruchsklage nach § 232 EO geltend gemacht werden.« Einordnung: Löschungsgrund als Widerspruchsgrund; nicht modelliert.
@@ -114,6 +114,15 @@ Rechtssätze im Wortlaut:
 **Rechtsprechung:** OGH RS0003312, 3Ob610/56, 1956-12-19: »Es sind die den Widerspruch erhebenden Interessenten, niemals aber derjenige, gegen dessen Anmeldung der Widerspruch erhoben wird, auf den Rechtsweg zu verweisen.«
 
 **Modell:** `verwiesenNach231` gibt nach dem Wortlaut für beide Seiten ‚nicht geregelt‘, nach der Rechtsprechung für den Widersprechenden `besteht`, für den Anmelder `ausgeschlossen`; zusammen je `offen` (`verweisung231_beispiele`).
+
+### Einheitliche Streitpartei kraft gesetzlicher Vorschrift
+**Art:** Ergänzung
+
+**Wortlaut:** § 232 Abs 2 EO (`NOR40234106`): „Das Urteil, welches in dem Prozess über einen bei der Verteilungstagsatzung erhobenen Widerspruch erfließt, ist für und gegen sämtliche beteiligte Gläubiger und Berechtigte, sowie für und gegen den Verpflichteten (§ 14 der ZPO) wirksam.“
+
+**Rechtsprechung:** OGH RS0131159, 3Ob167/16d, zuletzt 3Ob14/17f, 2017-03-29: »Nach der ausdrücklichen Anordnung in § 232 Abs 2 EO wirkt das Urteil im Verfahren über die Widerspruchsklage für und gegen sämtliche beteiligte Gläubiger und Berechtigte. Es handelt sich um eine einheitliche Streitpartei „kraft gesetzlicher Vorschrift“.«
+
+**Modell:** `einheitlichNach232` gibt nach dem Wortlaut `offen` (der Klammerverweis auf § 14 ZPO sagt nicht, ob die Streitpartei kraft Gesetzes einheitlich ist), nach der Rechtsprechung `ja`; `wirkungAufAndererNach232` daher nach dem Wortlaut `offen`, nach der Rechtsprechung für den säumigen Streitgenossen `besteht`; zusammen `offen` (`einheitlich232_sichten`).
 
 ### Erfolg des Rekurses nur für den Anfechtenden
 **Art:** Ergänzung
@@ -169,14 +178,15 @@ Das Modul `Verteilungsbeschluss229` bildet §§ 229 bis 234 EO in Definitionen u
 
 ## Mutationstest
 
-Werkzeug `tools/mutiere.py` mit `-j 1`, Verzeichnis `~/scratch/mut/eo/Verteilungsbeschluss229`. Erster Lauf: 97 Mutanten, 80 gültig, 71 getötet, 9 überlebt, 17 ungültig (Fehler in einer Definition). Danach Fälle in `kurator230_verfahren` (Enthebung bei Namhaftmachung eines anderen Vertreters) und `rekurs234_beispiele` (Lesart `Lesart234.erhoben` mit und ohne Widerspruch). Zweiter, voller Lauf: 97 Mutanten, 80 gültig, 74 getötet, 6 überlebt, 17 ungültig. Die sechs Überlebenden sind gleichwertig:
+Werkzeug `tools/mutiere.py` mit `-j 1`, Verzeichnis `~/scratch/mut/eo/Verteilungsbeschluss229`. Erster Lauf: 97 Mutanten, 80 gültig, 71 getötet, 9 überlebt, 17 ungültig (Fehler in einer Definition). Danach Fälle in `kurator230_verfahren` (Enthebung bei Namhaftmachung eines anderen Vertreters) und `rekurs234_beispiele` (Lesart `Lesart234.erhoben` mit und ohne Widerspruch). Zweiter, voller Lauf: 97 Mutanten, 80 gültig, 74 getötet, 6 überlebt, 17 ungültig. Von den sechs Überlebenden sind fünf gleichwertig (der sechste, `einheitlich232` mit fester Beschaffenheit, ist nach dem Review durch die Sichten in `einheitlichNach232` ersetzt, siehe Nachlauf):
 
 * `angabe229`, `verwiesen231` und `teilhabe233` mit vertauschten Sichten: `beide5b` ist symmetrisch.
 * `nachtrag230` mit ‚<‘ statt ‚≤‘ beim Tag der Bekanntgabe: ist die Bekanntgabe am Tag selbst, rechnen beide Zweige mit demselben Tag.
-* `einheitlich232` mit der Beschaffenheit `ja` statt `offen`: die gesetzliche Anordnung genügt allein (Kleene-‚oder‘), das ist die Aussage von OGH RS0131159.
 * `rekurs234` mit verneinter Gesetzwidrigkeit in der Sicht des Wortlauts: diese Sicht liest die Tatsache nicht.
 
 Nachlauf nach dem Review (neue Definition `rechtswegNach128` für § 128 Abs 4 Satz 1 mit § 231 Abs 1), nur `--def rechtswegNach128`: 3 Mutanten, 1 gültig, 1 getötet, 0 überlebt, 2 ungültig. Dazu drei Handmutanten (Kopien außerhalb des Repos): Zweig ‚ausgeschlossen‘ auf `verweisung231`, streitige Tatsachen auf ‚nicht geregelt‘, `.anderes` auf `besteht`; alle drei getötet von `verweisung231_wie_128`.
+
+Nachlauf nach dem Review zu § 232 Abs 2 (Sichten statt fester Wertung), `--def einheitlichNach232 --def wirkungAufAndererNach232 --def wirkungAufAnderen232`: 9 Mutanten, 8 gültig, 5 getötet, 3 überlebt, 1 ungültig. Die drei Überlebenden in `wirkungAufAnderen232` (Säumnis je Sicht verneint, Sichten vertauscht) sind gleichwertig: der Wortlaut gibt für jede Säumnis `offen`, `beide5b` daher für alle Eingaben `offen` (`einheitlich232_sichten`).
 
 ## Nicht modelliert
 
@@ -185,7 +195,7 @@ Nachlauf nach dem Review (neue Definition `rechtswegNach128` für § 128 Abs 4 S
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 229, 230, 231, 232, 233, 234 EO, OGH RS0002930, RS0003312, RS0003834, RS0003095, RS0003203 | `beschluss229_hoechstens`, `verweisung231_wie_128`, `zuweisung233_hoechstens`, `rekurs234_wie_213`, `rekurs234_lesarten`, `kurator230_lesarten`, `nachtrag230_feiertag`, `ausfuehrung231_feiertag`, `rekursfrist234_feiertag`
+-- Modultabelle: §§ 229, 230, 231, 232, 233, 234 EO, OGH RS0002930, RS0003312, RS0131159, RS0003834, RS0003095, RS0003203 | `beschluss229_hoechstens`, `einheitlich232_sichten`, `verweisung231_wie_128`, `zuweisung233_hoechstens`, `rekurs234_wie_213`, `rekurs234_lesarten`, `kurator230_lesarten`, `nachtrag230_feiertag`, `ausfuehrung231_feiertag`, `rekursfrist234_feiertag`
 
 namespace AustrianLawLean.EO.Verteilungsbeschluss229
 
@@ -447,10 +457,10 @@ def zustaendig232 : Gericht105 → Ausgang
 def gemeinschaftlich232 (widersprechende : Nat) (derselbeAnspruch : Bool) : Ausgang :=
   if derselbeAnspruch && 2 ≤ widersprechende then .besteht else .nichtGeregelt
 
-/-- **§ 232 Abs 2 mit § 14 ZPO:** Bilden die Beteiligten des Widerspruchsprozesses eine einheitliche Streitpartei? ‚für und gegen sämtliche beteiligte Gläubiger und Berechtigte, sowie für und gegen den Verpflichteten (§ 14 der ZPO) wirksam‘: die Wirkung erstreckt sich kraft gesetzlicher Vorschrift auf alle (`ZPO.Streitgenossenschaft.einheitlicheStreitpartei`; OGH RS0131159). Ob schon die Beschaffenheit des Rechtsverhältnisses es verlangt, bleibt offen.
+/-- **§ 232 Abs 2 mit § 14 ZPO (je Sicht):** Bilden die Beteiligten des Widerspruchsprozesses eine einheitliche Streitpartei? Gerechnet über `ZPO.Streitgenossenschaft.einheitlicheStreitpartei` (die Wirkung erstreckt sich nach Abs 2 auf alle). Ob das kraft gesetzlicher Vorschrift so ist, sagt der **Wortlaut** nicht ausdrücklich (‚für und gegen sämtliche … wirksam (§ 14 der ZPO)‘: `offen`); nach der **Rechtsprechung** ist es eine einheitliche Streitpartei ‚kraft gesetzlicher Vorschrift‘ (OGH RS0131159: `ja`). Ob schon die Beschaffenheit des Rechtsverhältnisses es verlangt, ist nicht beurteilt (`offen`, Annahme).
     * @key p232/abs2 -/
-def einheitlich232 : Wertung :=
-  ZPO.Streitgenossenschaft.einheitlicheStreitpartei .offen .ja true
+def einheitlichNach232 (s : Sicht5b) : Wertung :=
+  ZPO.Streitgenossenschaft.einheitlicheStreitpartei .offen (if s = .rechtsprechung then .ja else .offen) true
 
 /-- **§ 232 Abs 2:** Wirkt das Urteil über den Widerspruch für und gegen die Person? Gläubiger, Afterpfandgläubiger (Berechtigte) und der Verpflichtete: `besteht`; für andere sagt Abs 2 nichts.
     * @key p232/abs2 -/
@@ -458,10 +468,15 @@ def wirkung232 : Person128 → Ausgang
   | .sonstiger => .nichtGeregelt
   | _ => .besteht
 
-/-- **§ 232 Abs 2 mit § 14 ZPO:** Wirkt die Prozesshandlung eines Streitgenossen auf den anderen? Über `ZPO.Streitgenossenschaft.wirkungAufAnderen` mit `einheitlich232`: ist der andere säumig (Tatsache), `besteht`.
+/-- **§ 232 Abs 2 mit § 14 ZPO (je Sicht):** Wirkt die Prozesshandlung eines Streitgenossen auf den anderen? Über `ZPO.Streitgenossenschaft.wirkungAufAnderen` mit `einheitlichNach232`: nach der **Rechtsprechung** `besteht`, wenn der andere säumig ist (Tatsache), sonst ‚nicht geregelt‘; nach dem **Wortlaut** `offen`.
+    * @key p232/abs2 -/
+def wirkungAufAndererNach232 (s : Sicht5b) (andererSaeumig : Bool) : Ausgang :=
+  ZPO.Streitgenossenschaft.wirkungAufAnderen (einheitlichNach232 s) andererSaeumig
+
+/-- **§ 232 Abs 2 mit § 14 ZPO (beide Sichten):** gleich, dann dieser Ausgang; sonst `offen`.
     * @key p232/abs2 -/
 def wirkungAufAnderen232 (andererSaeumig : Bool) : Ausgang :=
-  ZPO.Streitgenossenschaft.wirkungAufAnderen einheitlich232 andererSaeumig
+  beide5b (wirkungAufAndererNach232 .wortlaut andererSaeumig) (wirkungAufAndererNach232 .rechtsprechung andererSaeumig)
 
 /-! ## Inhalt des Urteils (§ 233) -/
 
@@ -675,14 +690,20 @@ theorem ausfuehrung231_feiertag :
     ausfuehrung231 (argKalender .offen) (kt 2026 11 26) none false (kt 2026 12 29) = .nichtGeregelt := by
   decide +kernel
 
-/-- **§ 232 (Beispiele), OGH RS0131159:** Zuständig ist das Exekutionsgericht. Zwei Widersprechende gegen denselben Anspruch können gemeinsam klagen, einer allein oder zwei gegen verschiedene Ansprüche nicht nach Satz 2. Die Beteiligten bilden kraft Gesetzes eine einheitliche Streitpartei; das Urteil wirkt für und gegen Gläubiger und Verpflichteten, die Handlung eines tätigen Streitgenossen auch für den säumigen. -/
+/-- **§ 232 (Beispiele), OGH RS0131159:** Zuständig ist das Exekutionsgericht. Zwei Widersprechende gegen denselben Anspruch können gemeinsam klagen, einer allein oder zwei gegen verschiedene Ansprüche nicht nach Satz 2. Das Urteil wirkt für und gegen Gläubiger und Verpflichteten. -/
 theorem klage232_beispiele :
     zustaendig232 .exekutionsgericht = .besteht ∧ zustaendig232 .konkursgericht = .nichtGeregelt ∧
     gemeinschaftlich232 2 true = .besteht ∧ gemeinschaftlich232 1 true = .nichtGeregelt ∧
     gemeinschaftlich232 2 false = .nichtGeregelt ∧
-    einheitlich232 = .ja ∧ wirkung232 .glaeubiger = .besteht ∧ wirkung232 .verpflichteter = .besteht ∧
-    wirkung232 .sonstiger = .nichtGeregelt ∧
-    wirkungAufAnderen232 true = .besteht ∧ wirkungAufAnderen232 false = .nichtGeregelt := by decide
+    wirkung232 .glaeubiger = .besteht ∧ wirkung232 .verpflichteter = .besteht ∧
+    wirkung232 .sonstiger = .nichtGeregelt := by decide
+
+/-- **§ 232 Abs 2 (beide Sichten, für alle Tatsachen), OGH RS0131159:** Nach der Rechtsprechung bilden die Beteiligten kraft Gesetzes eine einheitliche Streitpartei; die Handlung des tätigen Streitgenossen wirkt für den säumigen, sonst sagt § 14 nichts. Nach dem Wortlaut ist beides offen; zusammen `offen`. -/
+theorem einheitlich232_sichten (b : Bool) :
+    einheitlichNach232 .rechtsprechung = .ja ∧ einheitlichNach232 .wortlaut = .offen ∧
+    wirkungAufAndererNach232 .rechtsprechung true = .besteht ∧ wirkungAufAndererNach232 .rechtsprechung false = .nichtGeregelt ∧
+    wirkungAufAndererNach232 .wortlaut b = .offen ∧ wirkungAufAnderen232 b = .offen := by
+  cases b <;> decide
 
 /-- **§ 233 und § 234 Abs 2 (Beispiele), Spannung (OGH RS0003834, RS0003444):** Stattgebendes Urteil ohne Schwierigkeiten: Zuweisung; mit Schwierigkeiten: neue Verteilung, nach Rechtskraft von Amts wegen einzuleiten; Befriedigte sind nicht beizuziehen. Beim Rekurs ebenso. Dem nicht klagenden Berechtigten kommt das Urteil zugute; dem nicht anfechtenden der Rekurs nach dem Wortlaut nicht geregelt, nach der Rechtsprechung nicht (zusammen `offen`). -/
 theorem bestimmung233_beispiele :

@@ -138,6 +138,7 @@ Das Modul `Dienstbarkeit224` bildet §§ 224 bis 228 EO in Definitionen und Sät
 * **§ 225 mit § 200 Abs 1 Satz 2 (`last225_wie_200`):** Für alle Dauern, Beträge und Deckungen wird genau der Betrag in Anrechnung (`Lasten200.inAnrechnung200`) ausgefolgt oder angelegt, nie mehr als Last oder Deckung.
 * **Frei werdendes Deckungskapital (`frei225_hoechstens`):** Für alle Eingaben nie mehr als das Kapital nach den Entnahmen; kein Berechtigter über seinen Ausfall (aus `Ansprueche219.frei219_hoechstens`).
 * **Ergänzungsbeträge (`ergaenzung226_grenzen`):** nie über dem Kapital, Zinsen und Ergänzung nie über der Leistung.
+* **Ausgedinge nie aufgehoben (`aufhebung227_ausgedinge`):** Für alle Sichten, Ausgänge der Übernahme ohne Anrechnung (auch `offen`), Werte, Deckungen und Wertungen ist ein Ausgedinge nach § 227 Abs 1 Satz 1 nicht aufzuheben (nachgezogen nach dem Review zu EO Paket 12; vorher gab eine offene Übernahme ohne Anrechnung `offen`).
 * **§ 227 mit § 200 (`aufhebung227_wie_200`):** Für alle Eingaben ist eine aufzuhebende Last nie ohne Anrechnung zu übernehmen, und ihr Betrag in Anrechnung liegt unter ihrem Wert.
 * **Fristende am Feiertag (`beruecksichtigung228_feiertag`):** Rechnerisches Ende am 8. 12. 2026, Tagsatzung am 8., 9. und 10. 12.
 * **Gleiche Lesart wie `Lasten200.bestand200` (`bestand200_und_227`):** Für alle Lesarten von `Lasten200.Teildeckung200`, Ausgänge, Werte und Deckungen übernimmt der Ersteher das Bestandrecht nach § 200 Abs 3 genau dann wie eine Dienstbarkeit, wenn § 227 Abs 2 keinen Entschädigungsanspruch regelt; der Bestandnehmer weicht genau dann, wenn der Anspruch besteht; offen ist beides zugleich. Bis EO Paket 11 rechnete `Lasten200.bestand200` nur mit jeder Deckung über null; die Uneinheitlichkeit ist mit der Lesart aufgelöst.
@@ -160,6 +161,8 @@ Werkzeug `tools/mutiere.py` mit `-j 1`, Verzeichnis `~/scratch/mut/eo/Dienstbark
 Ohne gültigen Werkzeug-Mutanten waren `berichtigung224`, `aufhebung227` und `fristEnde228`; sechs Handmutanten (je eigene Datei unter `~/scratch/eo/tmp-A12/`): immer Barzahlung und Höchstbetrag plus ein Cent (`berichtigung224`), zweimal dieselbe Sicht (`aufhebung227`, je Sicht), Rahmen ohne Verschiebung und nur mit Verschiebung (`fristEnde228`): alle getötet.
 
 Nachlauf mit EO Paket 12 (Lesart `Lasten200.Teildeckung200` in `bestand227`; `--def bestand227`, `-j 1`): 2 Mutanten, 1 gültig, 1 getötet, 1 ungültig. Von Hand dazu getötet: `offen` statt `besteht` vertauscht, `nichtGeregelt` im letzten Zweig, Lesart fest auf `Lasten200.Teildeckung200.volleDeckung` (`bestand200_und_227`, `entschaedigung227_beispiele`).
+
+Nachlauf nach dem Review zu EO Paket 12 (Ausgedinge nie aufgehoben; `--def aufhebungNach227 --def aufhebung227`, `-j 1`): 6 Mutanten, 2 gültig, 2 getötet, 0 überlebt, 4 ungültig. Von Hand dazu getötet: `offen` statt `ausgeschlossen` beim Ausgedinge, Ausgedinge erst nach der Übernahme ohne Anrechnung geprüft, Reallast ‚nicht geregelt‘, beide Sichten nach dem Wortlaut (`aufhebung227_ausgedinge`, `aufhebung227_beispiele`).
 
 ## Nicht modelliert
 
@@ -294,14 +297,13 @@ def kasse226 (kasseBesteht zustimmungBerechtigter zustimmungGewiesene : Bool) : 
 
 /-! ## Entschädigungsansprüche (§ 227) -/
 
-/-- **§ 227 Abs 1 Satz 1 (je Sicht):** Ist die Last aufzuheben, so dass an ihre Stelle der Entschädigungsanspruch tritt? Eingaben: die Art (`Lasten200.Art200`), ob sie ohne Anrechnung auf das Meistbot zu übernehmen ist (Ausgang, etwa aus `Lasten200.ohneAnrechnung200`), ihr Wert und ihre Deckung nach dem Rang (Cent), und ob ein Wohnungsrecht mit einem Ausgedinge eine Einheit bildet (Wertung). Nach dem **Wortlaut**: Dienstbarkeiten und Reallasten, ‚für welche aus der Verteilungsmasse nicht mehr die volle Deckung erübrigt‘ (Deckung unter dem Wert), `besteht`; ‚mit Ausnahme der Ausgedinge‘, die nach § 226 Abs 2 aufrecht bleiben: `ausgeschlossen`. Mit voller Deckung, für Bestandrechte (Abs 2 regelt nur die Entschädigung, `bestand227`) und öffentlich-rechtliche Lasten sagt Satz 1 nichts. Eine ohne Anrechnung zu übernehmende Last ist nicht aus der Verteilungsmasse zu decken (‚nicht geregelt‘; offen: `offen`, wenn die Last sonst aufzuheben wäre). Nach der **Rechtsprechung** ist ein Wohnungsrecht, das mit dem Ausgedinge eine Einheit bildet, wie das Ausgedinge nicht aufzuheben (OGH RS0003798).
+/-- **§ 227 Abs 1 Satz 1 (je Sicht):** Ist die Last aufzuheben, so dass an ihre Stelle der Entschädigungsanspruch tritt? Eingaben: die Art (`Lasten200.Art200`), ob sie ohne Anrechnung auf das Meistbot zu übernehmen ist (Ausgang, etwa aus `Lasten200.ohneAnrechnung200`), ihr Wert und ihre Deckung nach dem Rang (Cent), und ob ein Wohnungsrecht mit einem Ausgedinge eine Einheit bildet (Wertung). Nach dem **Wortlaut**: Dienstbarkeiten und Reallasten, ‚für welche aus der Verteilungsmasse nicht mehr die volle Deckung erübrigt‘ (Deckung unter dem Wert), `besteht`; ‚mit Ausnahme der Ausgedinge‘, die nach § 226 Abs 2 aufrecht bleiben: `ausgeschlossen`, bei jeder Deckung und jedem Ausgang der Übernahme ohne Anrechnung (die Ausnahme steht fest, auch wenn diese Frage offen ist). Mit voller Deckung, für Bestandrechte (Abs 2 regelt nur die Entschädigung, `bestand227`) und öffentlich-rechtliche Lasten sagt Satz 1 nichts. Eine andere ohne Anrechnung zu übernehmende Last ist nicht aus der Verteilungsmasse zu decken (‚nicht geregelt‘; offen: `offen`, wenn die Last sonst aufzuheben wäre). Nach der **Rechtsprechung** ist ein Wohnungsrecht, das mit dem Ausgedinge eine Einheit bildet, wie das Ausgedinge nicht aufzuheben (OGH RS0003798).
     * @key p227/abs1/satz1 -/
 def aufhebungNach227 (s : Sicht5b) (a : Art200) (ohneAnrechnung : Ausgang) (wert deckung : Nat)
     (einheitMitAusgedinge : Wertung) : Ausgang :=
   let grund : Ausgang :=
     if wert ≤ deckung then .nichtGeregelt
     else match a with
-      | .ausgedinge => .ausgeschlossen
       | .dienstbarkeit _ =>
         match s with
         | .wortlaut => .besteht
@@ -311,11 +313,12 @@ def aufhebungNach227 (s : Sicht5b) (a : Art200) (ohneAnrechnung : Ausgang) (wert
           | .offen => .offen
           | .nein => .besteht
       | .reallast => .besteht
-      | .bestandrecht | .oeffentlich => .nichtGeregelt
-  match ohneAnrechnung with
-  | .besteht => .nichtGeregelt
-  | .offen => if grund = .nichtGeregelt then .nichtGeregelt else .offen
-  | _ => grund
+      | .ausgedinge | .bestandrecht | .oeffentlich => .nichtGeregelt
+  match a, ohneAnrechnung with
+  | .ausgedinge, _ => .ausgeschlossen
+  | _, .besteht => .nichtGeregelt
+  | _, .offen => if grund = .nichtGeregelt then .nichtGeregelt else .offen
+  | _, _ => grund
 
 /-- **§ 227 Abs 1 Satz 1 (beide Sichten):** gleich, dann dieser Ausgang; sonst `offen`.
     * @key p227/abs1/satz1 -/
@@ -478,11 +481,14 @@ theorem loeschung226_grenze :
     loeschungNach226 .rechtsprechung 1 = .ausgeschlossen ∧
     loeschung226 0 = .offen ∧ loeschung226 1 = .offen := by decide
 
-/-- **§ 227 Abs 1 Satz 1 (Grenze, Beispiele und Spannung OGH RS0003798):** Wegedienstbarkeit im Wert von 8 000 Euro, Deckung 8 000 Euro: nichts; 7 999,99 Euro: aufzuheben. Ausgedinge ohne volle Deckung: nicht aufzuheben. Reallast: aufzuheben. Ohne Anrechnung zu übernehmen: nichts; offen: `offen`. Wohnungsrecht als Einheit mit dem Ausgedinge: nach dem Wortlaut aufzuheben, nach der Rechtsprechung nicht (zusammen `offen`); Einheit offen: `offen`. Bestandrecht und öffentlich-rechtliche Last: nichts. -/
+/-- **§ 227 Abs 1 Satz 1 (Grenze, Beispiele und Spannung OGH RS0003798):** Wegedienstbarkeit im Wert von 8 000 Euro, Deckung 8 000 Euro: nichts; 7 999,99 Euro: aufzuheben. Ausgedinge ohne volle Deckung: nicht aufzuheben, auch wenn offen ist, ob es ohne Anrechnung zu übernehmen ist, und auch bei voller Deckung. Reallast: aufzuheben. Ohne Anrechnung zu übernehmen: nichts; offen: `offen`. Wohnungsrecht als Einheit mit dem Ausgedinge: nach dem Wortlaut aufzuheben, nach der Rechtsprechung nicht (zusammen `offen`); Einheit offen: `offen`. Bestandrecht und öffentlich-rechtliche Last: nichts. -/
 theorem aufhebung227_beispiele :
     aufhebung227 (.dienstbarkeit false) .ausgeschlossen 800000 800000 .nein = .nichtGeregelt ∧
     aufhebung227 (.dienstbarkeit false) .ausgeschlossen 800000 799999 .nein = .besteht ∧
     aufhebung227 .ausgedinge .ausgeschlossen 800000 0 .nein = .ausgeschlossen ∧
+    aufhebung227 .ausgedinge .offen 800000 0 .nein = .ausgeschlossen ∧
+    aufhebung227 .ausgedinge .besteht 800000 0 .nein = .ausgeschlossen ∧
+    aufhebung227 .ausgedinge .ausgeschlossen 800000 800000 .nein = .ausgeschlossen ∧
     aufhebung227 .reallast .ausgeschlossen 800000 0 .nein = .besteht ∧
     aufhebung227 (.dienstbarkeit true) .besteht 800000 0 .nein = .nichtGeregelt ∧
     aufhebung227 (.dienstbarkeit false) .offen 800000 0 .nein = .offen ∧
@@ -494,14 +500,19 @@ theorem aufhebung227_beispiele :
     aufhebung227 .bestandrecht .ausgeschlossen 800000 0 .nein = .nichtGeregelt ∧
     aufhebung227 .oeffentlich .nichtGeregelt 800000 0 .nein = .nichtGeregelt := by decide
 
+/-- **§ 227 Abs 1 Satz 1, Ausnahme der Ausgedinge (für alle Sichten, Ausgänge, Werte, Deckungen und Wertungen):** Wird ein Ausgedinge je aufgehoben? Nie: in jeder Sicht und zusammen `ausgeschlossen`. -/
+theorem aufhebung227_ausgedinge (s : Sicht5b) (o : Ausgang) (w d : Nat) (e : Wertung) :
+    aufhebungNach227 s .ausgedinge o w d e = .ausgeschlossen ∧ aufhebung227 .ausgedinge o w d e = .ausgeschlossen := by
+  simp [aufhebungNach227, aufhebung227, beide5b]
+
 /-- **§ 227 mit § 200 Abs 1 Satz 2 (für alle Arten, Werte, Deckungen und Wertungen):** Ist eine Last nach Satz 1 aufzuheben (in einer der Sichten `besteht`), dann ist sie nicht ohne Anrechnung zu übernehmen, und der Betrag in Anrechnung nach `Lasten200.inAnrechnung200` liegt unter ihrem Wert. -/
 theorem aufhebung227_wie_200 (s : Sicht5b) (a : Art200) (o : Ausgang) (w d : Nat) (e : Wertung)
     (h : aufhebungNach227 s a o w d e = .besteht) : o ≠ .besteht ∧ inAnrechnung200 w d < w := by
   unfold aufhebungNach227 at h
   by_cases hw : w ≤ d
-  · cases o <;> simp [hw] at h
+  · cases a <;> cases o <;> simp [hw] at h
   · refine ⟨?_, by simp only [inAnrechnung200]; omega⟩
-    intro ho; subst ho; simp at h
+    intro ho; subst ho; cases a <;> simp at h
 
 /-- **§ 227 Abs 1 Satz 2 und Abs 2 (Beispiele):** Entschädigung 8 000 Euro, Zuweisung 5 000 Euro: 5 000 Euro bar (teilweise, sofort); Zuweisung über der Entschädigung: unmöglich. Bestandrecht mit Deckung unter dem Wert: Entschädigungsanspruch nach `Lasten200.Teildeckung200.volleDeckung`, nach `Lasten200.Teildeckung200.jedeDeckung` nicht; ohne Deckung in beiden; voll gedeckt oder ohne Anrechnung zu übernehmen: nichts; offen: `offen`. -/
 theorem entschaedigung227_beispiele :

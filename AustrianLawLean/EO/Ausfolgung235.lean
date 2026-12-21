@@ -141,7 +141,7 @@ Rechtssätze im Wortlaut:
 * **‚gesetzlichen Zinsen‘ (§ 235 Abs 1):** 4 % nach § 1000 Abs 1 ABGB wie die Meistbotszinsen des § 201 (`zinsen235_wie_1000`); Zinsen nach § 456 UGB sind nicht erwogen.
 * **‚Diese Verfügungen können auch gesondert getroffen werden‘ (§ 236 Abs 1 Satz 3):** Trifft das Gericht sie gesondert, sagt Satz 1 für den Verteilungsbeschluss nichts (`angabe236`).
 * **‚Soweit das Gesetz nichts anderes bestimmt‘ (§ 238):** Ob ‚Liegenschaft‘ in § 237 anderes bestimmt, bleibt wie in `Versteigerung133.liegenschaft238` offen (`einverleibung237_wie_207`).
-* **‚nach § 233 Abs. 2, zu verfahren‘ (§ 235 Abs 3):** Das Komma vor ‚zu verfahren‘ hat keine Bedeutung für die Rechnung; die Einzahlung tritt an die Stelle von Anordnung und Rechtskraft des Urteils (`einleitung235`).
+* **‚nach § 233 Abs. 2, zu verfahren‘ (§ 235 Abs 3):** Das Komma vor ‚zu verfahren‘ hat keine Bedeutung für die Rechnung; die Anordnung trifft Abs 3 selbst, die Einzahlung tritt an die Stelle der Rechtskraft des Urteils (`einleitung235_wie_233`).
 
 ## Befunde
 
@@ -151,6 +151,7 @@ Das Modul `Ausfolgung235` bildet §§ 235 bis 239 EO in Definitionen und Sätzen
 * **§ 237 Abs 1 mit § 207 Abs 2 und § 238 (`einverleibung237_wie_207`):** Für alle Sichten: ohne Erfüllung der Bedingungen ist das Ansuchen bei der Liegenschaft ausgeschlossen wie die Eintragung nach § 207; bei Anteil, Superädifikat und Baurecht `offen`.
 * **§ 239 mit § 65 (`rekursMit239_ausgeschlossen`):** Für alle Sichten und Wertungen ist der Rekurs gegen Beschlüsse der Z 1, 2 und 4 bis 8 und gegen im Termin verkündete Beschlüsse ausgeschlossen.
 * **§ 239 Z 1 und § 132 Z 1 (`rekurs239_wie_132`):** Für alle Sichten und Wertungen rechnet der Rekurs gegen die Anordnung der Anmerkung wie in der Zwangsverwaltung.
+* **§ 235 Abs 3 mit § 233 Abs 2 (`einleitung235_wie_233`):** Für alle Tatsachen rechnet die Einleitung nach Einzahlung wie nach einem Urteil, das die neue Verteilung angeordnet hat, mit der Einzahlung an Stelle der Rechtskraft.
 * **Fristende auf einem Feiertag (`exekution235_feiertag`):** Auftrag zugestellt am 24. 11. 2026: Erlag bis zum Feiertag 8. 12. oder bis 9. 12.; Exekution am 10. 12.
 
 **Annahmen:**
@@ -168,6 +169,8 @@ Werkzeug `tools/mutiere.py` mit `-j 1`, Verzeichnis `~/scratch/mut/eo/Ausfolgung
 * `einverleibung237` mit verneinter Rechtskraft des Zuschlags in der Sicht des Wortlauts: diese Sicht liest die Tatsache nicht (`Wiederversteigerung205.vollzugNach207`).
 * `einverleibung237` mit vertauschter Erfüllung und Rechtskraft in der Sicht der Rechtsprechung: dort schließt das Fehlen jeder der beiden Tatsachen aus, beide wirken gleich.
 
+Nachlauf nach dem Review (`einleitung235` ohne Scheinparameter, `verweis238` als eigene Verweisfunktion, `loeschung237` mit Antrag als notwendiger Bedingung), `--def einleitung235 --def verweis238 --def loeschung237 --def einverleibungNach237`: 9 Mutanten, 8 gültig, 8 getötet, 0 überlebt, 1 ungültig. Drei Handmutanten (Kopien außerhalb des Repos): `verweis238` ohne Gegenstand (gibt stets den Ausgang der Liegenschaft), `loeschung237` mit ‚oder‘ statt ‚und‘ und ohne den Antrag; alle getötet (`einverleibung237_wie_207`, `buecherlich237_beispiele`).
+
 ## Nicht modelliert
 
 * @nicht-modelliert p239/abs2/satz2: Die Anmerkung ‚Abs. 3 aufgehoben durch BGBl. I Nr. 59/2000‘ hat keinen Regelungsinhalt.
@@ -175,7 +178,7 @@ Werkzeug `tools/mutiere.py` mit `-j 1`, Verzeichnis `~/scratch/mut/eo/Ausfolgung
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 235, 236, 237, 238, 239 EO, OGH RS0003433, RS0013499, RS0008292, RS0116626, RS0002693 | `zinsen235_wie_1000`, `einverleibung237_wie_207`, `rekursMit239_ausgeschlossen`, `rekurs239_wie_132`, `exekution235_feiertag`, `ausfolgung236_beispiele`, `rekurs239_beispiele`
+-- Modultabelle: §§ 235, 236, 237, 238, 239 EO, OGH RS0003433, RS0013499, RS0008292, RS0116626, RS0002693 | `zinsen235_wie_1000`, `einleitung235_wie_233`, `einverleibung237_wie_207`, `rekursMit239_ausgeschlossen`, `rekurs239_wie_132`, `exekution235_feiertag`, `ausfolgung236_beispiele`, `rekurs239_beispiele`
 
 namespace AustrianLawLean.EO.Ausfolgung235
 
@@ -226,10 +229,10 @@ def antragsgericht235 : Gericht105 → Ausgang
   | .exekutionsgericht => .besteht
   | .konkursgericht => .nichtGeregelt
 
-/-- **§ 235 Abs 3 mit § 233 Abs 2 Satz 1:** Ist mit dem eingezahlten Meistbotsrest ein neuerliches Verteilungsverfahren von Amts wegen einzuleiten? Nach Einzahlung (Tatsache) ‚nach § 233 Abs. 2 zu verfahren‘: wie `Verteilungsbeschluss229.einleitung233` mit der Einzahlung an Stelle der Anordnung und Rechtskraft des Urteils.
+/-- **§ 235 Abs 3 mit § 233 Abs 2 Satz 1:** Ist mit dem eingezahlten Meistbotsrest ein neuerliches Verteilungsverfahren von Amts wegen einzuleiten? ‚Mit dem eingezahlten Meistbotrest ist nach § 233 Abs. 2, zu verfahren‘: Die Anordnung trifft § 235 Abs 3 selbst, an die Stelle der Rechtskraft des Urteils tritt die Einzahlung (Tatsache): `besteht`; vorher sagt Abs 3 nichts.
     * @key p235/abs3 -/
 def einleitung235 (eingezahlt : Bool) : Ausgang :=
-  Verteilungsbeschluss229.einleitung233 eingezahlt eingezahlt
+  if eingezahlt then .besteht else .nichtGeregelt
 
 /-- **§ 235 Abs 3 mit § 233 Abs 2 Satz 2:** Wie wird der eingezahlte Meistbotsrest (Cent) verteilt? Nur er, an die nachfolgenden Ansprüche nach ihrem Rang (`Verteilungsbeschluss229.zuweisung233`); bereits Befriedigte sind nicht beizuziehen (`Verteilungsbeschluss229.beiziehung233`).
     * @key p235/abs3 -/
@@ -283,11 +286,15 @@ def verwahrung236 (st : Streit236) (hindert rechtskraeftigEntschieden : Bool) : 
 
 /-! ## Bücherliche Eintragungen (§§ 237, 238) -/
 
-/-- **§ 237 Abs 1 mit § 207 Abs 2 und § 238 (je Sicht):** Kann der Ersteher die Einverleibung seines Eigentumsrechts, die Übertragung der mit dem Eigentum verbundenen bücherlichen Rechte und die Löschung der Anmerkungen des Versteigerungsverfahrens schon vor Erledigung der Meistbotsverteilung beim Exekutionsgericht ansuchen? ‚unter Nachweis der rechtzeitigen und ordnungsmäßigen Erfüllung aller Versteigerungsbedingungen‘ (Tatsache): Befugnis (`besteht`); ohne Erfüllung schließt § 207 Abs 2 die Eintragung aus (`Wiederversteigerung205.vollzugNach207`, je Sicht: nach der **Rechtsprechung** auch ohne Rechtskraft des Zuschlags, OGH RS0008292). Für Liegenschaftsanteile, Superädifikate und Baurechte gilt das ‚Soweit das Gesetz nichts anderes bestimmt‘ des § 238 (`Versteigerung133.liegenschaft238`).
-    * @key p237/abs1
+/-- **§ 238 (Verweis):** Gilt eine Bestimmung über die Zwangsversteigerung von Liegenschaften für den Gegenstand? ‚Soweit das Gesetz nichts anderes bestimmt, sind die Bestimmungen über die Zwangsversteigerung von Liegenschaften auch auf einzelne Liegenschaftsanteile, Superädifikate und Baurechte anzuwenden‘: gerechnet über `Versteigerung133.liegenschaft238` (bei der Liegenschaft der Ausgang selbst, sonst `offen`, außer die Bestimmung sagt nichts).
     * @key p238/t1 -/
+def verweis238 (g : Gegenstand97) (fuerLiegenschaft : Ausgang) : Ausgang :=
+  Versteigerung133.liegenschaft238 g fuerLiegenschaft
+
+/-- **§ 237 Abs 1 mit § 207 Abs 2 und § 238 (je Sicht):** Kann der Ersteher die Einverleibung seines Eigentumsrechts, die Übertragung der mit dem Eigentum verbundenen bücherlichen Rechte und die Löschung der Anmerkungen des Versteigerungsverfahrens schon vor Erledigung der Meistbotsverteilung beim Exekutionsgericht ansuchen? ‚unter Nachweis der rechtzeitigen und ordnungsmäßigen Erfüllung aller Versteigerungsbedingungen‘ (Tatsache): Befugnis (`besteht`); ohne Erfüllung schließt § 207 Abs 2 die Eintragung aus (`Wiederversteigerung205.vollzugNach207`, je Sicht: nach der **Rechtsprechung** auch ohne Rechtskraft des Zuschlags, OGH RS0008292). Für Liegenschaftsanteile, Superädifikate und Baurechte gilt das ‚Soweit das Gesetz nichts anderes bestimmt‘ des § 238 (`Versteigerung133.liegenschaft238`).
+    * @key p237/abs1 -/
 def einverleibungNach237 (s : Sicht5b) (g : Gegenstand97) (erfuellt rechtskraftZuschlag : Bool) : Ausgang :=
-  Versteigerung133.liegenschaft238 g
+  verweis238 g
     (if Wiederversteigerung205.vollzugNach207 s .eintragung erfuellt rechtskraftZuschlag = .ausgeschlossen then .ausgeschlossen
      else .besteht)
 
@@ -321,14 +328,12 @@ def schritt237 (bewilligt : Bool) (notwendig zweckmaessiger : Wertung) : Schritt
 def kostenEinvernahme237 (ersteher : Bool) : Ausgang :=
   if ersteher then .besteht else .nichtGeregelt
 
-/-- **§ 237 Abs 3 mit § 238:** Kann das Exekutionsgericht die Löschung der eingetragenen, vom Ersteher nicht übernommenen Lasten und Rechte bewilligen? ‚erst nach Rechtskraft des Verteilungsbeschlusses‘ (Tatsache): notwendige Bedingung, ohne sie `ausgeschlossen`; mit ihr ‚auf Antrag des Erstehers‘ (Tatsache) Befugnis (`besteht`), ohne Antrag ‚nicht geregelt‘. Für übernommene Lasten sagt Abs 3 nichts. Anteile, Superädifikate und Baurechte über `Versteigerung133.liegenschaft238`.
-    * @key p237/abs3
-    * @key p238/t1 -/
+/-- **§ 237 Abs 3 mit § 238:** Kann das Exekutionsgericht die Löschung der eingetragenen, vom Ersteher nicht übernommenen Lasten und Rechte bewilligen? ‚kann erst nach Rechtskraft des Verteilungsbeschlusses … auf Antrag des Erstehers bewilligt werden‘: Rechtskraft und Antrag (Tatsachen) sind notwendige Bedingungen derselben Befugnis; fehlt eine, `ausgeschlossen`; liegen beide vor, `besteht`. Für übernommene Lasten sagt Abs 3 nichts. Anteile, Superädifikate und Baurechte über `verweis238`.
+    * @key p237/abs3 -/
 def loeschung237 (g : Gegenstand97) (uebernommen rechtskraftVerteilung antragErsteher : Bool) : Ausgang :=
-  Versteigerung133.liegenschaft238 g
+  verweis238 g
     (if uebernommen then .nichtGeregelt
-     else if !rechtskraftVerteilung then .ausgeschlossen
-     else if antragErsteher then .besteht else .nichtGeregelt)
+     else if rechtskraftVerteilung && antragErsteher then .besteht else .ausgeschlossen)
 
 /-- **§ 237 Abs 3 (zweiter Halbsatz):** Kann mit dem Löschungsantrag das Ansuchen nach Abs 1 verbunden werden? Bei einem Antrag nach Abs 3 (Tatsache): Befugnis (`besteht`); sonst sagt der Halbsatz nichts.
     * @key p237/abs3 -/
@@ -428,6 +433,12 @@ theorem verteilung235_beispiel :
     verteilung235 .abwaerts 2000000 [[1500000], [1000000]] = ([[1500000], [500000]], 0) ∧
     einleitung235 true = .besteht ∧ einleitung235 false = .nichtGeregelt := by decide
 
+/-- **§ 235 Abs 3 und § 233 Abs 2 Satz 1 (für alle Tatsachen):** Die Einleitung nach Einzahlung rechnet wie die Einleitung nach einem Urteil, das die neue Verteilung angeordnet hat, mit der Einzahlung an Stelle der Rechtskraft; ohne Anordnung leitet § 233 Abs 2 nichts ein, § 235 Abs 3 schon. -/
+theorem einleitung235_wie_233 (e : Bool) :
+    einleitung235 e = Verteilungsbeschluss229.einleitung233 true e ∧
+    Verteilungsbeschluss229.einleitung233 false true = .nichtGeregelt ∧ einleitung235 true = .besteht := by
+  cases e <;> decide
+
 /-- **§ 236 (Beispiele), Spannungen (OGH RS0003433, RS0013499):** Ausfolgung nach Rechtskraft; vorher nach dem Wortlaut nichts, nach der Rechtsprechung nicht (zusammen `offen`). Angaben im Verteilungsbeschluss, außer bei gesonderter Verfügung. Anlage ohne Einigung, wenn sie sich empfiehlt. Verwahrung während einer Widerspruchsklage; bei einem anderen Rechtsstreit nach dem Wortlaut ja, nach der Rechtsprechung nicht (zusammen `offen`); nach der rechtskräftigen Entscheidung nichts. -/
 theorem ausfolgung236_beispiele :
     ausfolgung236 true = .besteht ∧ ausfolgungNach236 .wortlaut false = .nichtGeregelt ∧
@@ -448,10 +459,10 @@ theorem einverleibung237_wie_207 (s : Sicht5b) (g : Gegenstand97) (rk : Bool) :
     einverleibungNach237 s .liegenschaft true true = .besteht ∧
     (g ≠ .liegenschaft → einverleibungNach237 s g true true = .offen ∧ einverleibungNach237 s g false rk = .offen) := by
   refine ⟨by cases s <;> cases rk <;> rfl, by cases s <;> cases rk <;> rfl, by cases s <;> rfl, fun h => ?_⟩
-  cases g <;> cases s <;> cases rk <;> simp_all [einverleibungNach237, Versteigerung133.liegenschaft238,
+  cases g <;> cases s <;> cases rk <;> simp_all [einverleibungNach237, verweis238, Versteigerung133.liegenschaft238,
     Zwangsverwaltung97.liegenschaft131, Wiederversteigerung205.vollzugNach207]
 
-/-- **§ 237 (Beispiele), Spannung (OGH RS0008292):** Bedingungen erfüllt, Zuschlag nicht rechtskräftig: nach dem Wortlaut ansuchen, nach der Rechtsprechung nicht (zusammen `offen`). Erfüllt und rechtskräftig: ansuchen; nichts davon: ausgeschlossen. Einvernahme, wenn notwendig; Verständigung, wenn zweckmäßiger; Vollzug bei Bewilligung; Kosten der Einvernahme trägt der Ersteher. Löschung nicht übernommener Lasten erst nach Rechtskraft des Verteilungsbeschlusses, auf Antrag; mit ihm kann das Ansuchen nach Abs 1 verbunden werden. -/
+/-- **§ 237 (Beispiele), Spannung (OGH RS0008292):** Bedingungen erfüllt, Zuschlag nicht rechtskräftig: nach dem Wortlaut ansuchen, nach der Rechtsprechung nicht (zusammen `offen`). Erfüllt und rechtskräftig: ansuchen; nichts davon: ausgeschlossen. Einvernahme, wenn notwendig; Verständigung, wenn zweckmäßiger; Vollzug bei Bewilligung; Kosten der Einvernahme trägt der Ersteher. Löschung nicht übernommener Lasten erst nach Rechtskraft des Verteilungsbeschlusses und nur auf Antrag; mit ihm kann das Ansuchen nach Abs 1 verbunden werden. -/
 theorem buecherlich237_beispiele :
     einverleibungNach237 .wortlaut .liegenschaft true false = .besteht ∧
     einverleibungNach237 .rechtsprechung .liegenschaft true false = .ausgeschlossen ∧
@@ -463,7 +474,7 @@ theorem buecherlich237_beispiele :
     kostenEinvernahme237 true = .besteht ∧ kostenEinvernahme237 false = .nichtGeregelt ∧
     loeschung237 .liegenschaft false false true = .ausgeschlossen ∧
     loeschung237 .liegenschaft false true true = .besteht ∧
-    loeschung237 .liegenschaft false true false = .nichtGeregelt ∧
+    loeschung237 .liegenschaft false true false = .ausgeschlossen ∧ loeschung237 .liegenschaft false false false = .ausgeschlossen ∧
     loeschung237 .liegenschaft true true true = .nichtGeregelt ∧
     loeschung237 .baurecht false false true = .offen ∧
     verbindung237 true = .besteht ∧ verbindung237 false = .nichtGeregelt := by decide
