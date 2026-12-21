@@ -1435,6 +1435,7 @@ import AustrianLawLean.Fragen.Unfallversicherung
 import AustrianLawLean.Fragen.Unionsrecht
 import AustrianLawLean.Fragen.Unterbringung
 import AustrianLawLean.Fragen.Unterhaltsvorschuss
+import AustrianLawLean.Fragen.UnterlassungVerhinderungAllaussagen
 import AustrianLawLean.Fragen.Unternehmensabgaben
 import AustrianLawLean.Fragen.Unternehmenssteuern
 import AustrianLawLean.Fragen.Urheberrecht
@@ -2297,6 +2298,7 @@ import AustrianLawLean.StGB.UebertragbareKrankheiten
 import AustrianLawLean.StGB.Umwelt
 import AustrianLawLean.StGB.UnbareZahlungsmittel
 import AustrianLawLean.StGB.UnterlassungVerhinderung
+import AustrianLawLean.StGB.UnterlassungVerhinderungAllaussagen
 import AustrianLawLean.StGB.Untreue
 import AustrianLawLean.StGB.Urkundenfaelschung
 import AustrianLawLean.StGB.Urkundennebendelikte
