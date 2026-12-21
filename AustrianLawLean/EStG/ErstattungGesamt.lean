@@ -6,26 +6,24 @@ import AustrianLawLean.EStG.AbsetzbetraegeAllaussagen
 Dieses Modul ändert keine Definition von `EStG.Absetzbetraege`. Es beweist, was die dortige Einzelbegrenzung
 (`avab_erstattung_schranken`, `svRueckerstattung_schranken`) **nicht** sichert, und stellt die Gesamtbegrenzung als zweite Lesart daneben.
 
-Fassung: § 33 EStG 1988, geltend ab 30. Juli 2026 (`NOR40279893`, abgerufen aus dem Zwischenspeicher). Wortlaut:
+Fassung: § 33 EStG 1988, geltend ab 30. Juli 2026 (`NOR40279893`, Wortlaut aus dem Zwischenspeicher `.ris-cache/`, dort am 3. 9. 2026 als geändert vermerkt; Abrufdatum nicht festgehalten). Wortlaut:
 
 * Abs 8 Z 1: „Ergibt sich nach Abs. 1 und 2 eine Einkommensteuer unter null, ist insoweit der Alleinverdienerabsetzbetrag oder der Alleinerzieherabsetzbetrag zu erstatten.“
-* Abs 8 Z 2 (Arbeitnehmer) und Z 3 (Pensionisten): bei Einkommensteuer unter null SV-Rückerstattung (55 % bzw. 80 % der Werbungskosten, mit Höchstbetrag).
+* Abs 8 Z 2 (bei Anspruch auf den Verkehrsabsetzbetrag) und Z 3 (bei Anspruch auf den Pensionistenabsetzbetrag): bei Einkommensteuer unter null SV-Rückerstattung (55 % bzw. 80 % der Werbungskosten, mit Höchstbetrag); beide Fälle schließen einander aus (Abs 5 gegen Abs 6), also höchstens ein AVAB plus eine SV-Rückerstattung. Das Modell führt dafür keine eigene Eingabe, der Prozentsatz und der Deckel sind Parameter.
 * Abs 8 Z 5: „Die Erstattung erfolgt im Wege der Veranlagung gemäß § 41 und ist mit der nach Abs. 1 und 2 berechneten Einkommensteuer unter null begrenzt.“
 
 ## Lesarten
 
 Z 5 spricht von „der Erstattung“ in der Einzahl. Ob damit **jede** Erstattung für sich (Lesart A, `erstattungEinzeln`: AVAB-Erstattung und SV-Rückerstattung je bis zur
 negativen Steuer, wie `EStG.Absetzbetraege` sie rechnet) oder **alle Erstattungen zusammen** (Lesart B, `erstattungGesamt`) gemeint sind, sagt der Wortlaut nicht;
-eine Rechtsprechung dazu ist nicht gelesen (keine Suche im RIS für dieses Modul). Das Modell entscheidet nicht, sondern zeigt den Unterschied
-(`einzeln_gegen_gesamt`) und beweist für beide Lesarten die Schranken. Bei Lesart B ist die Reihenfolge der Zuteilung (zuerst AVAB, dann SV) ebenfalls Annahme: Der Gesamtbetrag
+eine Rechtsprechung dazu ist nicht gelesen (keine Suche im RIS für dieses Modul). Auslegungsargument, kein Beleg: Z 1 begrenzt den AVAB schon durch „insoweit“, Z 5 wäre für ihn überflüssig, wenn es nur die Einzelbegrenzung meinte; für Z 2 und Z 3 steht die Begrenzung nur in Z 5. Das Modell entscheidet nicht, sondern zeigt den Unterschied
+(`einzeln_gegen_gesamt`); für Lesart B beweist es die Schranken, für Lesart A die Obergrenze `erstattungEinzeln_le_doppelt` (die Einzelschranken kommen aus `avab_erstattung_schranken` und `svRueckerstattung_schranken`). Eine dritte Frage: ob der Kindermehrbetrag (Abs 7: „als Kindermehrbetrag zu erstatten“) in „die Erstattung“ der Z 5 einzurechnen ist, sagt der Wortlaut nicht; das Modell rechnet ihn nicht ein (Lesart, offen), alle Sätze gelten ohne Kindermehrbetrag. Bei Lesart B ist die Reihenfolge der Zuteilung (zuerst AVAB, dann SV) ebenfalls Annahme: Der Gesamtbetrag
 hängt davon nicht ab, nur seine Verteilung.
 
 ## Befunde
 
-* **Einzelbegrenzung reicht für den Gesamtdeckel nicht (`einzeln_gegen_gesamt`):** Bei 1 000 Euro negativer Steuer, 612 Euro AVAB und 1 300 Euro SV-Deckel ergeben die Einzelbegrenzungen
-  zusammen 1 612 Euro, die Gesamtbegrenzung 1 000 Euro.
-* **Obergrenze der Einzelsumme (`erstattungEinzeln_le_doppelt`):** Die Summe der einzeln begrenzten Erstattungen ist höchstens das Doppelte der negativen Steuer; scharf (`einzeln_gegen_gesamt`
-  mit AVAB und SV-Betrag je mindestens der negativen Steuer).
+* **Einzelbegrenzung reicht für den Gesamtdeckel nicht (`einzeln_gegen_gesamt`):** Bei 1 000 Euro negativer Steuer, 612 Euro AVAB, 2 400 Euro SV-Beiträgen (55 % ergeben 1 320 Euro) und 1 300 Euro Deckel erstattet Lesart A 612 Euro AVAB plus 1 000 Euro SV (begrenzt durch die negative Steuer), zusammen 1 612 Euro, Lesart B 1 000 Euro.
+* **Obergrenze der Einzelsumme (`erstattungEinzeln_le_doppelt`):** Die Summe der einzeln begrenzten Erstattungen ist höchstens das Doppelte der negativen Steuer; das Doppelte wird im Beispiel mit 500 Euro negativer Steuer erreicht (erstes `example` nach `einzeln_gegen_gesamt`: 500 plus 500 Euro); ein Satz über alle solchen Eingaben ist nicht bewiesen.
 * **Wann beide Lesarten gleich sind (`erstattungGesamt_eq_einzeln_gdw`):** genau dann, wenn die Einzelsumme die negative Steuer nicht übersteigt; im Beispiel des Ausgangsmoduls
   (`beispiel_negativsteuer_2026`, negative Steuer 1 912 Euro, Erstattungen 612 und 1 300 Euro) ist das der Fall, mit Gleichheit an der Grenze.
 * **Gesamtdeckel (`erstattungGesamt_le`):** In Lesart B übersteigt die Erstattung nie die negative Steuer, bei Steuer ab null ist sie null, und sie sinkt mit größerer
@@ -33,13 +31,12 @@ hängt davon nicht ab, nur seine Verteilung.
 
 ## Nicht modelliert
 
-Verteilung des Gesamtbetrags auf AVAB und SV-Rückerstattung bei Lesart B; Kürzung der Pensionisten-Rückerstattung um steuerfreie Zulagen (Abs 8 Z 3 Satz 2); Zusammenspiel mit dem
-Kindermehrbetrag (Abs 7), der nicht unter Z 5 fällt (Z 5 nennt „Erstattung“ in Abs 8).
+Verteilung des Gesamtbetrags auf AVAB und SV-Rückerstattung bei Lesart B; Kürzung der Pensionisten-Rückerstattung um steuerfreie Zulagen (Abs 8 Z 3 Satz 2); Einrechnung des Kindermehrbetrags (Abs 7) in den Gesamtdeckel (offene Lesart, siehe oben); Rechtsprechung (die Abfrage im RIS ist nicht gelaufen, das RIS war nicht erreichbar: außerhalb der Zeiten für Abfragen).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 33 Abs 8 Z 1, 2, 5 EStG (Gesamtdeckel der Erstattung) | `einzeln_gegen_gesamt`, `erstattungGesamt_le`, `erstattungGesamt_eq_einzeln_gdw`
+-- Modultabelle: § 33 Abs 8 Z 1, 2, 3, 5 EStG (Gesamtdeckel der Erstattung) | `einzeln_gegen_gesamt`, `erstattungGesamt_le`, `erstattungGesamt_eq_einzeln_gdw`
 
 namespace AustrianLawLean.EStG.Absetzbetraege
 
@@ -92,12 +89,15 @@ theorem erstattungGesamt_eq_einzeln_gdw (steuerCent : Int) (a p sv d : Nat) :
     omega
 
 /-- **Satz (Monotonie, für alle Eingaben):** Bei gleichen Beträgen erstattet Lesart B bei größerer negativer Steuer nie weniger. -/
-theorem erstattungGesamt_mono (s s' : Int) (a p sv d : Nat) (h : s' ≤ s) (hn : s < 0) :
+theorem erstattungGesamt_mono (s s' : Int) (a p sv d : Nat) (h : s' ≤ s) :
     erstattungGesamt s a p sv d ≤ erstattungGesamt s' a p sv d := by
-  unfold erstattungGesamt erstattungEinzeln avabErstattungCent svRueckerstattungCent
-  have hn' : s' < 0 := by omega
-  simp only [hn, hn', ite_true]
-  omega
+  by_cases hn : s < 0
+  · unfold erstattungGesamt erstattungEinzeln avabErstattungCent svRueckerstattungCent
+    have hn' : s' < 0 := by omega
+    simp only [hn, hn', ite_true]
+    omega
+  · have : erstattungGesamt s a p sv d = 0 := (erstattungGesamt_le s a p sv d).2.2 (by omega)
+    omega
 
 /-- **Satz und Gegenbeispiel (Einzelbegrenzung gegen Gesamtdeckel):** Bei 1 000 Euro negativer Steuer, 612 Euro AVAB, 55 % von 2 400 Euro SV-Beiträgen und 1 300 Euro Deckel
 erstattet Lesart A 1 612 Euro, Lesart B 1 000 Euro; die Lesarten gehen also auseinander. -/
@@ -128,6 +128,6 @@ example :
 /-- Beispiel zu `erstattungGesamt_mono`: Bei 500 Euro negativer Steuer 500 Euro, bei 1 000 Euro 1 000 Euro (Beträge wie oben). -/
 example :
     erstattungGesamt (-50000) 61200 55 240000 130000 ≤ erstattungGesamt (-100000) 61200 55 240000 130000 :=
-  erstattungGesamt_mono (-50000) (-100000) _ _ _ _ (by decide) (by decide)
+  erstattungGesamt_mono (-50000) (-100000) _ _ _ _ (by decide)
 
 end AustrianLawLean.EStG.Absetzbetraege
