@@ -75,3 +75,11 @@ Beide Sätze stehen nicht in `## Befunde`, der Schaden bleibt auf den Docstring 
 * Klasse 2: Zahlenbeispiel im Befund und im Beispiel-Docstring auf Oberwert 4001, Unterwert 2000, Schwelle 1001 berichtigt; Frage mit Zehntelstunden statt Minuten.
 * Klasse 3: Überschrift des ersten Befunds nennt die Lesart; Beispiel 400/385/154 (`nein` nach der Lesart) ergänzt; Frage zu Z 2 nennt die Lesart statt „für jede Normalarbeitszeit“; Antwort zum Lohnausgleich auf den Aufwand für das zusätzliche Entgelt verengt (Beiträge sind Eingabe); Kopf und Befund zu „ausgewiesen“ berichtigt, Modultabelle zeigt `arbeitszeitVerringert_nein_ausserhalb_band`, `anpassungErforderlich_symmetrisch` nicht mehr im Befund.
 * Klasse 4: Der Tag `@nicht-modelliert` ohne Gesetzesnummer (Fehler von `tools/stellen.py`) ist durch Prosa ersetzt, die Zuordnung trägt das Ausgangsmodul; „Lesart“ beim Aufrunden halber Cent gestrichen; „schwach monoton“ statt „nie weniger“. Nicht geändert: die feste Lesart `nein` bei Durchrechnung über sechs Monate (im Modul als Lesart des Ausgangsmoduls genannt, Frage bleibt offen für den Maintainer); die Lesart zum Bezugszeitraum (nur bisherige Arbeitszeit und Oberwert) ist im Docstring des Satzes ausgewiesen als Modellsatz.
+
+## Schlussprüfung (21. 12. 2026)
+
+Nachgetragen, was die Erledigung oben ankündigt, aber im Text noch fehlte: Das Aufrunden halber Cent beim Mindest-Lohnausgleich heißt nicht mehr „Lesart“
+(es folgt aus „mindestens 50 vH“ in ganzen Cent); Lesart bleibt nur, dass der Deckel des Aufwands nach Abs 5 beim aufgerundeten Betrag liegt. Die doppelte
+Klammer in `frage_unter_vierzig_vh` ist bereinigt, `mehrarbeitSchliesstAus_mono` verspricht nicht mehr, dass eine höhere Grenze die Wirkung „nimmt“
+(bewiesen ist nur die schwache Monotonie), `abgeltung_gedeckelt` spricht vom Zeitraum der Eingaben statt von einem Monat (Abs 5 Satz 4 ist nicht modelliert).
+Neu ist der Abschnitt `## Rechtsprechung` im Kopf: keine eigene Abfrage, VwGH und VfGH auch im Ausgangsmodul nicht abgefragt.

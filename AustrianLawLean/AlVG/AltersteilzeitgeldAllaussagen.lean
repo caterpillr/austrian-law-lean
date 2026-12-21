@@ -7,9 +7,9 @@ Dieses Modul beweist Aussagen über `AlVG.Altersteilzeitgeld` für **alle** Eing
 Ausgangsmodul einzelne Werte prüft. Es ändert keine Definition und fügt dem Gesetzestext nichts hinzu; Wortlaut und Dokumentnummern von
 § 27 (`NOR40280223`) und § 28 (`NOR40270646`) AlVG stehen im Kopf von `AlVG.Altersteilzeitgeld` (geltende Fassung vom 16. Dezember 2026).
 
-Alle Sätze gelten für das **Modell**. Wo das Modell eine Lesart wählt (halbe Cent beim Mindest-Lohnausgleich zugunsten des Arbeitnehmers, Durchrechnung unter
-sechs Monaten `offen`, Abgeltung als Bruch ohne Rundung), steht das beim Satz. Sätze, die nur eine Definition ausrollen, sind meist als „ausgewiesen“ gekennzeichnet
-(`arbeitszeitVerringert_ja_gdw`, `durchrechnung_ja_gdw` und `entgeltUndAbfertigungErfuellt_gdw` entfalten im Wesentlichen ihre Definition und sind kein eigener Befund).
+Alle Sätze gelten für das **Modell**. Wo das Modell eine Lesart wählt (Bezugsgröße des Bandes nach Abs 2 Z 2, Deckel des Aufwands beim aufgerundeten Mindest-Lohnausgleich, Durchrechnung unter
+sechs Monaten `offen`, Abgeltung als Bruch ohne Rundung), steht das beim Satz. Sätze, die nur eine Definition ausrollen, sind als „ausgewiesen“ gekennzeichnet;
+`arbeitszeitVerringert_ja_gdw`, `durchrechnung_ja_gdw` und `entgeltUndAbfertigungErfuellt_gdw` entfalten im Wesentlichen ihre Definition und stehen in den Befunden nur als Beleg der Grenzen.
 
 ## Befunde
 
@@ -18,8 +18,8 @@ sechs Monaten `offen`, Abgeltung als Bruch ohne Rundung), steht das beim Satz. S
   `offen` ist es genau dann, wenn das Band eingehalten ist und die bisherige Arbeitszeit über der gesetzlichen oder kollektivvertraglichen lag (der Text sagt dazu nichts);
   `ja` genau dann, wenn Band und beide Grenzen des letzten Jahres (nicht darüber, höchstens um 40 vH darunter) erfüllt sind.
 * **Mindest-Lohnausgleich: scharfe Schwelle (`lohnausgleichMindestens_gdw`, `entgeltUndAbfertigungErfuellt_gdw`):** Ein Lohnausgleich `L` genügt genau dann, wenn `Oberwert ≤ Unterwert + 2 · L`
-  (halbe Cent zugunsten des Arbeitnehmers aufgerundet, Lesart des Moduls); jeder höhere Lohnausgleich genügt auch (`entgeltUndAbfertigungErfuellt_mono`). Das Aufrunden halber Cent folgt daraus, dass Beträge ganze Cent sind: bei ungeradem Unterschied (Oberwert 4001, Unterwert 2000, Unterschied 2001) liegt die Schwelle bei 1001 Cent, also knapp über 50 vH.
-* **Deckel des Aufwands (`lohnausgleichAufwand_gedeckelt`, `lohnausgleichAufwand_hoeher_ohne_wirkung`, `abgeltung_gedeckelt`):** Ein Lohnausgleich über dem Mindest-Lohnausgleich (50 vH, halbe Cent aufgerundet, Lesart) erhöht den
+  (in ganzen Cent: „mindestens 50 vH“ verlangt bei ungeradem Unterschied den aufgerundeten halben Cent); jeder höhere Lohnausgleich genügt auch (`entgeltUndAbfertigungErfuellt_mono`). Das Aufrunden folgt aus „mindestens“, weil Beträge ganze Cent sind: bei ungeradem Unterschied (Oberwert 4001, Unterwert 2000, Unterschied 2001) liegt die Schwelle bei 1001 Cent, also knapp über 50 vH.
+* **Deckel des Aufwands (`lohnausgleichAufwand_gedeckelt`, `lohnausgleichAufwand_hoeher_ohne_wirkung`, `abgeltung_gedeckelt`):** Ein Lohnausgleich über dem Mindest-Lohnausgleich (50 vH; dass der Deckel beim aufgerundeten Betrag liegt und nicht beim halben Cent, ist eine Lesart des Ausgangsmoduls) erhöht den
   Lohnausgleichs-Aufwand nach Abs 5 Satz 1 und 2 nicht (Dienstgeberbeiträge und Sozialversicherungs-Mehraufwand sind Eingaben und werden nicht berührt; Abs 5 Satz 3 knüpft Letzteren an das Entgelt einschließlich Lohnausgleich); die Abgeltung ist (Abs 5 Satz 4, monatliche Teilbeträge, nicht modelliert; die Eingaben gelten für denselben Zeitraum) für jeden Lohnausgleich höchstens 80 vH von (halber Unterschiedsbetrag + Dienstgeberbeiträge + Sozialversicherungs-Mehraufwand).
 * **Ein Ausschluss oder ein fehlendes Merkmal schlägt die offene Wertung (`anspruch_nein_wenn_ausgeschlossen`, `anspruch_nein_wenn_wochen_fehlen`, `anspruch_nein_wenn_nicht_pensionsnah`, `anspruch_offen_nur_wenn_alles_andere_erfuellt`):**
   Für jede Eingabe, auch bei offener Arbeitszeit-Wertung, ist der Anspruch dem Grunde nach `nein`, wenn ein Ausschluss nach Abs 4 vorliegt, weniger als 884 Wochen vorliegen oder die Pensionsnähe fehlt;
@@ -28,6 +28,11 @@ sechs Monaten `offen`, Abgeltung als Bruch ohne Rundung), steht das beim Satz. S
   vom tatsächlichen Oberwert ab (der Text ordnet an, sie so zu behandeln, als ob „keine Herabsetzung der Arbeitszeit und keine Verminderung des Entgelts vorgelegen wären“).
 * **Durchrechnung (`durchrechnung_ja_gdw`, `durchrechnung_nein_ueber_sechs_monate`):** Lesart des Ausgangsmoduls: `ja` nur bei genau sechs Monaten, Band 20 bis 80 vH und ausgeglichenen Schwankungen; unter sechs Monaten `offen`, über sechs Monate `nein`. Das `nein` heißt nur, dass Abs 3 Satz 1 („auch“ zulässig) nicht greift; ein flaches Band nach Abs 2 Z 2 bleibt unberührt.
 * **Anpassung der Teilbeträge (`anpassungErforderlich_gdw`):** genau bei mehr als 2 000 Cent Unterschied, in beide Richtungen gleich.
+
+## Rechtsprechung
+
+Keine eigene Abfrage; die Abfragen (Justiz zu §§ 27 und 28) stehen im Kopf von `AlVG.Altersteilzeitgeld`, VwGH und VfGH sind dort nicht abgefragt.
+Die Sätze dieses Moduls sind Aussagen über das Modell und stützen sich auf keine Entscheidung.
 
 ## Nicht modelliert
 
@@ -94,7 +99,7 @@ example :
 /-! ## Abs 2 Z 3 lit a und Abs 5: Lohnausgleich und Aufwand -/
 
 /-- Scharfe Schwelle des Mindest-Lohnausgleichs: `lohnausgleichMindestens` ist höchstens `L` genau dann, wenn Oberwert höchstens Unterwert plus `2 · L`
-    (Lesart des Moduls: halbe Cent zugunsten des Arbeitnehmers aufgerundet). -/
+    (in ganzen Cent verlangt „mindestens 50 vH“ bei ungeradem Unterschied den aufgerundeten Betrag). -/
 theorem lohnausgleichMindestens_gdw (oberwert unterwert lohnausgleich : Nat) :
     lohnausgleichMindestens oberwert unterwert ≤ lohnausgleich ↔ oberwert ≤ unterwert + 2 * lohnausgleich := by
   unfold lohnausgleichMindestens; omega
@@ -151,7 +156,7 @@ theorem lohnausgleichAufwand_unter_deckel (z dgb o u : Nat) (hz : z ≤ lohnausg
     lohnausgleichAufwand z dgb o u = z + dgb := by
   unfold lohnausgleichAufwand; omega
 
-/-- Die Abgeltung eines Monats (Zähler; Nenner stets 100) ist für jeden Lohnausgleich höchstens 80 vH von (Mindest-Lohnausgleich + Dienstgeberbeiträge + Sozialversicherungs-Mehraufwand). -/
+/-- Die Abgeltung für den Zeitraum der Eingaben (Zähler; Nenner stets 100) ist für jeden Lohnausgleich höchstens 80 vH von (Mindest-Lohnausgleich + Dienstgeberbeiträge + Sozialversicherungs-Mehraufwand). -/
 theorem abgeltung_gedeckelt (zusaetzlich dgb o u sv : Nat) :
     (abgeltung (lohnausgleichAufwand zusaetzlich dgb o u) sv).1 ≤
       80 * (lohnausgleichMindestens o u + dgb + sv) ∧
@@ -282,7 +287,7 @@ theorem mehrarbeitSchliesstAus_gdw (uebliches grenze : Nat) :
     mehrarbeitSchliesstAus uebliches grenze = true ↔ grenze < uebliches := by
   unfold mehrarbeitSchliesstAus; simp
 
-/-- Die Ausschlusswirkung der Mehrarbeit wächst mit dem üblichen Einkommen und mit einer niedrigeren Grenze; eine höhere Grenze nimmt ihr die Wirkung. -/
+/-- Die Ausschlusswirkung der Mehrarbeit bleibt bei höherem üblichem Einkommen und bei niedrigerer Grenze bestehen (schwach monoton); eine höhere Grenze kann sie nur nehmen, nie begründen. -/
 theorem mehrarbeitSchliesstAus_mono (u u' g g' : Nat) (hu : u ≤ u') (hg : g' ≤ g)
     (h : mehrarbeitSchliesstAus u g = true) : mehrarbeitSchliesstAus u' g' = true := by
   rw [mehrarbeitSchliesstAus_gdw] at h ⊢
