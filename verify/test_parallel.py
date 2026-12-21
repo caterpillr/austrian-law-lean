@@ -10,6 +10,7 @@ from __future__ import annotations
 import os
 import sys
 import unittest
+import unittest.mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -88,6 +89,69 @@ class Parallel(unittest.TestCase):
     def test_name_doppelt_geliefert(self) -> None:
         with self.assertRaises(ValueError):
             parallel.verteilen(doppelt, ["a", "b", "c", "d"], gruppen=2)
+
+
+class FalscherPool:
+    """Ersatz für `ProcessPoolExecutor`: merkt sich `max_workers` und arbeitet im eigenen Prozess."""
+    angelegt: list[int] = []
+
+    def __init__(self, max_workers=None, **kwargs) -> None:
+        FalscherPool.angelegt.append(max_workers)
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a) -> bool:
+        return False
+
+    def map(self, f, *iterables):
+        return map(f, *iterables)
+
+
+class PoolBegrenzung(unittest.TestCase):
+    """Der Pool selbst wird begrenzt (nicht nur `prozesse()`): höchstens 4 Arbeiter, kein Pool bei `PRUEFUNG_PROZESSE=1`."""
+
+    def setUp(self) -> None:
+        FalscherPool.angelegt = []
+        self._env = os.environ.get("PRUEFUNG_PROZESSE")
+        os.environ.pop("PRUEFUNG_PROZESSE", None)
+
+    def tearDown(self) -> None:
+        if self._env is None:
+            os.environ.pop("PRUEFUNG_PROZESSE", None)
+        else:
+            os.environ["PRUEFUNG_PROZESSE"] = self._env
+
+    def _verteilen(self, **kw) -> dict:
+        with unittest.mock.patch.object(parallel.concurrent.futures, "ProcessPoolExecutor", FalscherPool), \
+                unittest.mock.patch.object(parallel.os, "cpu_count", return_value=64):
+            return parallel.verteilen(quadrat, [str(i) for i in range(50)], **kw)
+
+    def test_hoechstens_vier_arbeiter_auch_bei_vielen_kernen_und_hohem_wunsch(self) -> None:
+        erg = self._verteilen()
+        self.assertEqual(len(erg), 50)
+        self.assertEqual(len(FalscherPool.angelegt), 1)
+        self.assertTrue(1 < FalscherPool.angelegt[0] <= 4, FalscherPool.angelegt)
+        FalscherPool.angelegt.clear()
+        self._verteilen(wunsch=100)
+        self.assertTrue(1 < FalscherPool.angelegt[0] <= 4, FalscherPool.angelegt)
+
+    def test_umgebungsvariable_senkt_die_zahl(self) -> None:
+        os.environ["PRUEFUNG_PROZESSE"] = "2"
+        self._verteilen()
+        self.assertEqual(FalscherPool.angelegt, [2])
+
+    def test_ein_prozess_legt_keinen_pool_an(self) -> None:
+        os.environ["PRUEFUNG_PROZESSE"] = "1"
+        erg = self._verteilen()
+        self.assertEqual(FalscherPool.angelegt, [])
+        self.assertEqual(len(erg), 50)
+
+    def test_ein_kern_legt_keinen_pool_an(self) -> None:
+        with unittest.mock.patch.object(parallel.concurrent.futures, "ProcessPoolExecutor", FalscherPool), \
+                unittest.mock.patch.object(parallel.os, "cpu_count", return_value=1):
+            parallel.verteilen(quadrat, ["1", "2", "3"])
+        self.assertEqual(FalscherPool.angelegt, [])
 
 
 if __name__ == "__main__":

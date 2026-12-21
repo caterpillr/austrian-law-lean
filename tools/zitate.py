@@ -142,7 +142,12 @@ def _register(basis: Path) -> list[tuple[str, frozenset[str], list[str]]]:
 
 def merken() -> None:
     """Für Läufe über viele Dateien (`verify/zitate_gate.py`): Texte aus dem Zwischenspeicher und die Richtlinienregister nur
-    einmal je Prozess lesen. Nicht für Tests, die Dateien zwischen zwei Aufrufen ändern."""
+    einmal je Prozess lesen. Nicht für Tests, die Dateien zwischen zwei Aufrufen ändern.
+
+    Achtung: Der Aufruf ersetzt `_offline_text` und `_register` im aufrufenden Prozess dauerhaft durch zwischengespeicherte
+    Fassungen (auch ein gespeichertes „kein Text“). Er gehört in den Worker eines Prozess-Pools; läuft die Arbeit im eigenen
+    Prozess (`PRUEFUNG_PROZESSE=1`), sieht jeder spätere Aufruf in diesem Prozess den Stand von jetzt (Tests: Originale sichern
+    und zurücksetzen, siehe verify/test_zitate_gate.py)."""
     global _offline_text, _register
     _offline_text = functools.cache(_offline_text)
     _register = functools.cache(_register)

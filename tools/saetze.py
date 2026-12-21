@@ -81,7 +81,7 @@ def stand() -> dict:
     return _STAND
 
 
-_NOR_INDEX: tuple[int, int, dict[str, dict], dict[str, dict]] | None = None
+_NOR_INDEX: tuple[dict, int, dict[str, dict], dict[str, dict]] | None = None
 
 
 def _nor_index() -> tuple[dict[str, dict], dict[str, dict]]:
@@ -89,7 +89,8 @@ def _nor_index() -> tuple[dict[str, dict], dict[str, dict]]:
     gebaut; `norm_zu_nor` wird je Tag und Paragraph tausendfach gerufen)."""
     global _NOR_INDEX
     s = stand()
-    if _NOR_INDEX is None or _NOR_INDEX[:2] != (id(s), len(s["normen"])):
+    # Der Stand selbst steht im Schlüssel (Vergleich mit `is`), nicht `id(s)`: Eine `id` kann nach dem Freigeben neu vergeben werden.
+    if _NOR_INDEX is None or _NOR_INDEX[0] is not s or _NOR_INDEX[1] != len(s["normen"]):
         aktuell: dict[str, dict] = {}
         hist: dict[str, dict] = {}
         for n in s["normen"]:
@@ -97,7 +98,7 @@ def _nor_index() -> tuple[dict[str, dict], dict[str, dict]]:
                 aktuell.setdefault(dn, n)
             for h in n.get("historisch", []):
                 hist.setdefault(h, n)
-        _NOR_INDEX = (id(s), len(s["normen"]), aktuell, hist)
+        _NOR_INDEX = (s, len(s["normen"]), aktuell, hist)
     return _NOR_INDEX[2], _NOR_INDEX[3]
 
 
@@ -647,11 +648,14 @@ def _suche(name: str) -> Path | None:
 
 _GF_PFAD: dict[str, Path] = {}
 _GF_LISTEN: dict[str, tuple[int, list[str]]] = {}
+_GF_MTIME_SCHONFRIST_NS = 2_000_000_000
 
 
 def _gf_dateien(d: Path) -> list[str]:
     """Namen aller Gesamtfassungen `GF_*.html` in `d`, sortiert. Ein Durchlauf des Verzeichnisses (rund 17 000 Dateien) je Lauf;
-    ändert sich der Änderungszeitpunkt des Verzeichnisses (eine Fassung wurde geholt), wird neu gelesen."""
+    ändert sich der Änderungszeitpunkt des Verzeichnisses (eine Fassung wurde geholt), wird neu gelesen. Die Zeitstempel der
+    Dateisysteme sind grob: Ist der Änderungszeitpunkt jünger als `_GF_MTIME_SCHONFRIST_NS`, kann im selben Zeitschritt noch eine
+    Datei hinzukommen, ohne dass er sich ändert; dann wird die Liste nicht gemerkt (nächster Aufruf liest neu)."""
     try:
         mtime = os.stat(d).st_mtime_ns
     except OSError:
@@ -660,6 +664,9 @@ def _gf_dateien(d: Path) -> list[str]:
     if alt is None or alt[0] != mtime:
         with os.scandir(d) as it:
             namen = sorted(e.name for e in it if e.name.startswith("GF_") and e.name.endswith(".html"))
+        if time.time_ns() - mtime < _GF_MTIME_SCHONFRIST_NS:
+            _GF_LISTEN.pop(str(d), None)
+            return namen
         alt = _GF_LISTEN[str(d)] = (mtime, namen)
     return alt[1]
 

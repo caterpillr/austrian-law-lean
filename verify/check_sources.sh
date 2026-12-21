@@ -210,6 +210,9 @@ python3 verify/test_zwischenspeicher.py || fail=1
 python3 verify/test_zitate.py || fail=1
 #    Verteilen einer Schleife über viele Dateien auf höchstens vier Prozesse (tools/parallel.py, genutzt von verify/zitate_gate.py).
 python3 verify/test_parallel.py || fail=1
+python3 verify/test_zitate_gate.py || fail=1
+python3 verify/test_saetze_cache.py || fail=1
+python3 verify/test_grundrechte_karte.py || fail=1
 python3 verify/test_cellar.py || fail=1
 # 13. Merge-Treiber für stand/*.json (offline, Wegwerf-Repo in /tmp): Dreiwegemerge je Eintrag und Datei, Konflikte, Byte-Gleichheit
 #    (tools/merge_stand.py, eingerichtet mit tools/git_einrichten.sh).

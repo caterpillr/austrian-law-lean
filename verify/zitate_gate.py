@@ -15,6 +15,7 @@ des Haupt-Checkouts, und Gesamtfassungen); übersprungene Dateien werden gezähl
 from __future__ import annotations
 
 import contextlib
+import functools
 import io
 import json
 import sys
@@ -33,10 +34,11 @@ def _normen(nummern: set[str]) -> set[str]:
     return {n for n in nummern if n.startswith(("NOR", "L"))}
 
 
-def _gruppe(namen: list[str]) -> list[tuple[str, tuple[int, str, frozenset[str]]]]:
+def _gruppe(namen: list[str], wurzel: Path | None = None) -> list[tuple[str, tuple[int, str, frozenset[str]]]]:
     """Eine Gruppe von Dateien (relative Pfade, im Prozess des Pools): je Datei Zahl der Fehlzitate, Meldungen und die NOR-/L??-Nummern,
     deren Text offline fehlt. Die Menge `NICHT_PRUEFBAR` wird je Datei geleert: Ob eine Datei eine fehlende Nummer als erste meldet,
-    entscheidet erst `zaehlen` in der Reihenfolge der Dateinamen."""
+    entscheidet erst `zaehlen` in der Reihenfolge der Dateinamen. `wurzel`: Verzeichnis, zu dem die Pfade gehören (`None`: das
+    aktuelle Verzeichnis, wie im Gate). Im eigenen Prozess (`PRUEFUNG_PROZESSE=1`) bleibt `zitate.merken()` danach wirksam (siehe dort)."""
     zitate.OFFLINE = True
     if not getattr(zitate, "_gemerkt", False):
         zitate.merken()
@@ -46,14 +48,17 @@ def _gruppe(namen: list[str]) -> list[tuple[str, tuple[int, str, frozenset[str]]
         zitate.NICHT_PRUEFBAR.clear()
         puffer = io.StringIO()
         with contextlib.redirect_stdout(puffer):
-            n = zitate.pruefen(Path(rel))
+            n = zitate.pruefen(Path(rel) if wurzel is None else wurzel / rel)
         aus.append((rel, (n, puffer.getvalue(), frozenset(_normen(zitate.NICHT_PRUEFBAR)))))
     return aus
 
 
-def zaehlen() -> tuple[dict[str, int], dict[str, str], int]:
-    namen = [f.relative_to(ROOT).as_posix() for f in (ROOT / "AustrianLawLean").rglob("*.lean")]
-    je_datei = parallel.verteilen(_gruppe, namen)   # nach Dateiname sortiert
+def zaehlen(wurzel: Path | None = None) -> tuple[dict[str, int], dict[str, str], int]:
+    """Fehlzitate je Datei, ihre Meldungen und die Zahl der übersprungenen Dateien. `wurzel`: Repo-Wurzel (Standard: `ROOT`; die
+    Tests geben einen Wegwerf-Baum an, die Pfade der Meldungen beginnen dann mit dieser Wurzel)."""
+    basis = ROOT if wurzel is None else wurzel
+    namen = [f.relative_to(basis).as_posix() for f in (basis / "AustrianLawLean").rglob("*.lean")]
+    je_datei = parallel.verteilen(_gruppe if wurzel is None else functools.partial(_gruppe, wurzel=wurzel), namen)   # nach Dateiname sortiert
     zahlen: dict[str, int] = {}
     meldungen: dict[str, str] = {}
     uebersprungen = 0

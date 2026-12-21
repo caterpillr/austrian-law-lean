@@ -146,8 +146,12 @@ def laden_rev(rev: str, wurzel: Path | str | None = None) -> dict:
                        input="".join(f"{rev}:{VERZEICHNIS}/{n}\n" for n in namen).encode())
     roh, pos, teile = r.stdout, 0, []
     for n in namen:
-        kopf_ende = roh.index(b"\n", pos)
-        groesse = int(roh[pos:kopf_ende].split()[2])
+        kopf_ende = roh.find(b"\n", pos)
+        zeile = roh[pos:kopf_ende].decode("utf-8", "replace") if kopf_ende >= 0 else "(Ausgabe zu Ende)"
+        felder = zeile.split()
+        if kopf_ende < 0 or len(felder) != 3 or felder[1] != "blob":     # z. B. „<rev>:<Pfad> missing“ (git endet dann mit 0)
+            raise RuntimeError(f"git cat-file --batch: {rev}:{VERZEICHNIS}/{n} ist keine Datei der Revision: {zeile}")
+        groesse = int(felder[2])
         teile.append((n, json.loads(roh[kopf_ende + 1:kopf_ende + 1 + groesse].decode("utf-8"))))
         pos = kopf_ende + 1 + groesse + 1
     return _zusammensetzen(teile)
@@ -355,8 +359,12 @@ def _namen_rev(rev: str, w: Path) -> dict[tuple, str]:
                          input="".join(f"{rev}:{VERZEICHNIS}/{n}\n" for n in kandidaten).encode()).stdout
     pos = 0
     for n in kandidaten:
-        kopf_ende = roh.index(b"\n", pos)
-        groesse = int(roh[pos:kopf_ende].split()[2])
+        kopf_ende = roh.find(b"\n", pos)
+        zeile = roh[pos:kopf_ende].decode("utf-8", "replace") if kopf_ende >= 0 else "(Ausgabe zu Ende)"
+        felder = zeile.split()
+        if kopf_ende < 0 or len(felder) != 3 or felder[1] != "blob":     # z. B. „<rev>:<Pfad> missing“ (git endet dann mit 0)
+            raise RuntimeError(f"git cat-file --batch: {rev}:{VERZEICHNIS}/{n} ist keine Datei der Revision: {zeile}")
+        groesse = int(felder[2])
         d = json.loads(roh[kopf_ende + 1:kopf_ende + 1 + groesse].decode("utf-8"))
         pos = kopf_ende + 1 + groesse + 1
         if isinstance(d, dict) and d.get("gesetzesnummer"):
