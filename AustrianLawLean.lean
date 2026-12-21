@@ -2341,6 +2341,7 @@ import AustrianLawLean.StPO.AusfuehrungNichtigkeitsbeschwerde
 import AustrianLawLean.StPO.AusschliessungBefangenheit
 import AustrianLawLean.StPO.Bankauskunft
 import AustrianLawLean.StPO.Beendigung
+import AustrianLawLean.StPO.BeginnBeweisverfahrenGeschworene
 import AustrianLawLean.StPO.BeginnHauptverhandlung
 import AustrianLawLean.StPO.BeitragKostenVerteidigung
 import AustrianLawLean.StPO.BerufungOberlandesgericht
@@ -2365,6 +2366,8 @@ import AustrianLawLean.StPO.ErmittlungsverfahrenErmaechtigung
 import AustrianLawLean.StPO.FahndungAnordnung
 import AustrianLawLean.StPO.FahndungDefinitionen
 import AustrianLawLean.StPO.FestnahmeAnordnungDurchfuehrung
+import AustrianLawLean.StPO.FragenArtenGeschworene
+import AustrianLawLean.StPO.FragenFestsetzung
 import AustrianLawLean.StPO.Fristberechnung84
 import AustrianLawLean.StPO.GerichtErmittlungsverfahren
 import AustrianLawLean.StPO.GerichtstagOgh
@@ -2394,6 +2397,7 @@ import AustrianLawLean.StPO.Privatanklaeger
 import AustrianLawLean.StPO.ProtokollHauptverhandlungUrteil
 import AustrianLawLean.StPO.Protokollierung
 import AustrianLawLean.StPO.Rechte
+import AustrianLawLean.StPO.RechtsbelehrungGeschworene
 import AustrianLawLean.StPO.RechtsmittelBerechtigte
 import AustrianLawLean.StPO.Rechtsmittelgerichte
 import AustrianLawLean.StPO.Rechtsmittelschranken
@@ -2403,6 +2407,7 @@ import AustrianLawLean.StPO.SachverstaendigeDolmetscherLeichenbeschau
 import AustrianLawLean.StPO.SchlussvortraegeBeratung
 import AustrianLawLean.StPO.Schuldspruch
 import AustrianLawLean.StPO.SchutzBerufsgeheimnisse
+import AustrianLawLean.StPO.SchwurgerichtshofBesetzung
 import AustrianLawLean.StPO.SenatAbstimmung
 import AustrianLawLean.StPO.Sicherstellung
 import AustrianLawLean.StPO.Staatsanwaltschaft
@@ -2420,6 +2425,7 @@ import AustrianLawLean.StPO.VerkehrAussenwelt
 import AustrianLawLean.StPO.VerlesungProtokolle
 import AustrianLawLean.StPO.VernehmungAngeklagterHauptverhandlung
 import AustrianLawLean.StPO.VernehmungBeschuldigter
+import AustrianLawLean.StPO.VerstaendigungVorsitzenderHaft
 import AustrianLawLean.StPO.VertagungHauptverhandlung
 import AustrianLawLean.StPO.Verteidiger
 import AustrianLawLean.StPO.VerwahrungRechtsschutzDaten
@@ -2427,6 +2433,7 @@ import AustrianLawLean.StPO.VerwertungVermoegenswerte
 import AustrianLawLean.StPO.VollstreckungGeldFreiheitsstrafen
 import AustrianLawLean.StPO.VollzugUntersuchungshaft
 import AustrianLawLean.StPO.VorbereitungHauptverhandlung
+import AustrianLawLean.StPO.VortraegeObmannWahl
 import AustrianLawLean.StPO.Wahrung
 import AustrianLawLean.StPO.Wirtschaftsstaatsanwaltschaft
 import AustrianLawLean.StPO.ZeugenAussagepflichtBefreiung

@@ -4560,6 +4560,344 @@
       "dateien": [
         "AustrianLawLean/StPO/BerufungOberlandesgericht.lean"
       ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "296a",
+      "dokumentnummer": "NOR40093290",
+      "hash": "sha256:cc033fa08e6f5c8eda6e44337bb9d9053cecab1cecd4b5e341c0f1fbe528eeae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/VerstaendigungVorsitzenderHaft.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "297",
+      "dokumentnummer": "NOR40093291",
+      "hash": "sha256:09ecef8f285f185082288ce011bffa1c0c6cf4d757f9f40416a199a508afe6f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/SchwurgerichtshofBesetzung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "298",
+      "dokumentnummer": "NOR12030621",
+      "hash": "sha256:09ecef8f285f185082288ce011bffa1c0c6cf4d757f9f40416a199a508afe6f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/SchwurgerichtshofBesetzung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "299",
+      "dokumentnummer": "NOR12030622",
+      "hash": "sha256:09ecef8f285f185082288ce011bffa1c0c6cf4d757f9f40416a199a508afe6f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/SchwurgerichtshofBesetzung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "301",
+      "dokumentnummer": "NOR40093292",
+      "hash": "sha256:7c7ff004ba55499eb379ea37e90eb490e112496b76286bfcf39c73d7ccf9d2ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/SchwurgerichtshofBesetzung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "302",
+      "dokumentnummer": "NOR40093293",
+      "hash": "sha256:80609d34a3385a9fe12091cdd9a2ca61abf47df966f4b6f798d1e6fd50aa8cfc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/SchwurgerichtshofBesetzung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "303",
+      "dokumentnummer": "NOR12036946",
+      "hash": "sha256:10b5d1b3b93c94d3479ebeb16ae6ed20432ec4b9cc01a3933c4925f8ba295ff8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/SchwurgerichtshofBesetzung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "304",
+      "dokumentnummer": "NOR12036947",
+      "hash": "sha256:2fb8ff5637abf5a444147c8d0b9e86c6009402e4a1e998eb8c0e2c7870f90fe0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/BeginnBeweisverfahrenGeschworene.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "305",
+      "dokumentnummer": "NOR40093294",
+      "hash": "sha256:87e42a8b9255fdd0a9e12c023c3a41a2b44ad4ef712e1323be63ed92ef0041a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/BeginnBeweisverfahrenGeschworene.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "306",
+      "dokumentnummer": "NOR12036949",
+      "hash": "sha256:398d832072e1e3d32be6613dac4e848dbd9d3dd990f0886ad8b141acc1d97ee7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/BeginnBeweisverfahrenGeschworene.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "308",
+      "dokumentnummer": "NOR12036950",
+      "hash": "sha256:3564d912702145fc587ef4bce47563cd53d47a7682d990c7597c238c148606d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/BeginnBeweisverfahrenGeschworene.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "309",
+      "dokumentnummer": "NOR40093296",
+      "hash": "sha256:8bdd6005fe4d2308ae2937db2829d347cc725cc136f94b617354c2703ee0a316",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/BeginnBeweisverfahrenGeschworene.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "310",
+      "dokumentnummer": "NOR12036952",
+      "hash": "sha256:877fea8ba036d127e1070b0decbea25a0a0918ad5f5af8d0b4eb930b67f8db79",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/FragenFestsetzung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "311",
+      "dokumentnummer": "NOR12036953",
+      "hash": "sha256:a4af3ec43b83f2803cda955113259d9d78b549b34ffa14f31943dc9fc597be39",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/FragenFestsetzung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "312",
+      "dokumentnummer": "NOR12030635",
+      "hash": "sha256:20fdaed7c7e833f8bd449f1d0a9e405cb557a82e5240be60974c7379e0a83d29",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/FragenArtenGeschworene.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "313",
+      "dokumentnummer": "NOR12030636",
+      "hash": "sha256:fde990359233054234f43d3eee5ff1827041ab90ff04920ef2c32aba99e9e9d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/FragenArtenGeschworene.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "314",
+      "dokumentnummer": "NOR12036954",
+      "hash": "sha256:2895c43790b51d6bbab8efd9a174ce15567f67366d96a49ec87971b0f1fae5ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/FragenArtenGeschworene.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "315",
+      "dokumentnummer": "NOR12030637",
+      "hash": "sha256:15e72eb86805a223d9761b14bd8a2533d54f0ed9034cbd26fdfb74139be9462d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/FragenArtenGeschworene.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "316",
+      "dokumentnummer": "NOR12036955",
+      "hash": "sha256:11f292497a84e5bcef4b6414a796a919dba1ba3da42f07efe35f7b0aed5676d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/FragenArtenGeschworene.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "317",
+      "dokumentnummer": "NOR12036956",
+      "hash": "sha256:e252ab84d264a87e8ecce859f1fe9c1eefa30ecf957bb89c300f7b3b5e752f3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/FragenArtenGeschworene.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "318",
+      "dokumentnummer": "NOR12030640",
+      "hash": "sha256:491fec17a36d8282ff48f0f2ff5106d7e6dbd1e08dc5b1ddaba33280c4c285e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/VortraegeObmannWahl.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "319",
+      "dokumentnummer": "NOR12030641",
+      "hash": "sha256:45ad7dc234bdf3d76a4474f1f077505524139938da234dd2cbdf4042ada23dc0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/VortraegeObmannWahl.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "320",
+      "dokumentnummer": "NOR12036957",
+      "hash": "sha256:c9d763ce2e525d1990a1b1110405fd2f8197f4b8c11cd39b1f98664f78ec2183",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/VortraegeObmannWahl.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "321",
+      "dokumentnummer": "NOR12036958",
+      "hash": "sha256:784a551b6b8e0712f3ba281e67d91c5b445b0e83949169f8d5dcad958b78314b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/RechtsbelehrungGeschworene.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "322",
+      "dokumentnummer": "NOR40093297",
+      "hash": "sha256:f7474bb7918220fca286d9fd9cd2cea5cac1103c033699d1c5a41e6d67d2194a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/RechtsbelehrungGeschworene.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "323",
+      "dokumentnummer": "NOR40093299",
+      "hash": "sha256:058a36e2e54543a10d95b9ec6822ad7d3ba6b710c7895843ad2090523d096f7e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/RechtsbelehrungGeschworene.lean"
+      ]
     }
   ],
   "judikatur": [
