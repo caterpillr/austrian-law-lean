@@ -216,6 +216,11 @@ def rechtssatz_zitate(src: str) -> tuple[list[tuple[int, str]], int, int]:
         e = (idx.get(k)
              or (idx.get(rs.group(0)) if rs else None)
              or (idx.get("RS" + k) if re.fullmatch(r"0\d{6}", k) else None))
+        if e and k.startswith("ECLI:") and e.get("ecli") and e["ecli"] != k:
+            # Die Endung einer ECLI ist nicht immer die Rechtssatznummer (LG Krems: ECLI …:2005:RKR0000015 gehört zum
+            # Rechtssatz RKR0000210, die Nummer RKR0000015 zu einem anderen von 1999). Ein Treffer über die Endung mit
+            # anderer ECLI ist ein anderes Dokument: nicht prüfbar statt Fehlalarm.
+            e = None
         if not e:
             nicht += 1
             continue

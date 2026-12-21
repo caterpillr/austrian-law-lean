@@ -159,5 +159,19 @@ probe_sic = (
 r_s, g_s, n_s = hinweise.rechtssatz_zitate(probe_sic)
 pruefe(g_s == 3 and len(r_s) == 1 and r_s[0][0] == 3, f"sic/Einfügung: geprueft={g_s}, Fehler={r_s}")
 
+# Endung einer ECLI ≠ Rechtssatznummer (LG Krems: ECLI …:2005:RKR0000015 gehört zu RKR0000210; RKR0000015 ist ein
+# anderer Rechtssatz von 1999): Ein Treffer über die Endung mit anderer ECLI ist nicht prüfbar, kein Fehler.
+rechtsprechung._INDEX["RKR0000015"] = {
+    "rs": ["RKR0000015"], "ecli": "ECLI:AT:LG00129:1999:RKR0000015", "dokumenttyp": "Rechtssatz",
+    "text": {"Rechtssatz": "Ein ganz anderer Rechtssatz zur Umsatzsteuer."},
+}
+probe_ecli = (
+    "* **LG Krems ECLI:AT:LG00129:2005:RKR0000015**: »Bei offenkundigen hohen vorrangigen Pfandrechten hat die betreibende Partei«\n"
+    "* **LG Krems ECLI:AT:LG00129:1999:RKR0000015**: »Ein ganz anderer Rechtssatz zur Umsatzsteuer.«\n"
+    "* **LG Krems ECLI:AT:LG00129:1999:RKR0000015**: »Dieser Satz steht nicht im Rechtssatz von 1999.«\n"
+)
+r_e, g_e, n_e = hinweise.rechtssatz_zitate(probe_ecli)
+pruefe(g_e == 2 and n_e == 1 and len(r_e) == 1 and r_e[0][0] == 3, f"ECLI-Endung: geprueft={g_e}, nicht={n_e}, Fehler={r_e}")
+
 print("OK: hinweise" if fehler == 0 else f"{fehler} Fehler")
 sys.exit(1 if fehler else 0)
