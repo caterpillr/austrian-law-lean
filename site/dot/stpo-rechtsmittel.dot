@@ -1,0 +1,28 @@
+digraph "Rechtsmittel gegen Urteile" {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Rechtsmittel gegen Urteile"; labelloc=t; fontname="Helvetica";
+  "ubg" [label="Urteil des\nBezirksgerichts", URL="docs/AustrianLawLean/StPO/Beendigung.html#AustrianLawLean.StPO.Beendigung.anmeldefristTage", tooltip="Urteil des Bezirksgerichts", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40093569/NOR40093569.html", fillcolor="#dbe9f7"];
+  "uer" [label="Urteil des\nEinzelrichters (LG)", URL="docs/AustrianLawLean/StPO/Beendigung.html#AustrianLawLean.StPO.Beendigung.anmeldefristTage", tooltip="Urteil des Einzelrichters (LG)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40181059/NOR40181059.html", fillcolor="#dbe9f7"];
+  "usg" [label="Urteil des\nSchöffengerichts", URL="docs/AustrianLawLean/StPO/Beendigung.html#AustrianLawLean.StPO.Beendigung.anmeldefristTage", tooltip="Urteil des Schöffengerichts", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40267192/NOR40267192.html", fillcolor="#dbe9f7"];
+  "ugg" [label="Urteil des\nGeschworenengerichts", URL="docs/AustrianLawLean/StPO/Beendigung.html#AustrianLawLean.StPO.Beendigung.anmeldefristTage", tooltip="Urteil des Geschworenengerichts", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12036902/NOR12036902.html", fillcolor="#dbe9f7"];
+  "bber" [label="Berufung angemeldet\n(§§ 466, 467)", URL="docs/AustrianLawLean/StPO/Beendigung.html#AustrianLawLean.StPO.Beendigung.ausfuehrungsfristEnde", tooltip="Berufung angemeldet (§§ 466, 467)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40267205/NOR40267205.html", fillcolor="#f2f2f2"];
+  "eber" [label="Berufung angemeldet\n(§ 489)", URL="docs/AustrianLawLean/StPO/Beendigung.html#AustrianLawLean.StPO.Beendigung.ausfuehrungsfristEnde", tooltip="Berufung angemeldet (§ 489)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40181059/NOR40181059.html", fillcolor="#f2f2f2"];
+  "kber" [label="Berufung angemeldet\n(§ 294)", URL="docs/AustrianLawLean/StPO/Beendigung.html#AustrianLawLean.StPO.Beendigung.ausfuehrungsfristEnde", tooltip="Berufung angemeldet (§ 294)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40267194/NOR40267194.html", fillcolor="#f2f2f2"];
+  "knb" [label="Nichtigkeitsbeschwerde\nangemeldet (§ 285)", URL="docs/AustrianLawLean/StPO/AusfuehrungNichtigkeitsbeschwerde.html#AustrianLawLean.StPO.AusfuehrungNichtigkeitsbeschwerde.nichtigkeitsbeschwerdeAusfuehrungEnde", tooltip="Nichtigkeitsbeschwerde angemeldet (§ 285)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40124606/NOR40124606.html", fillcolor="#f2f2f2"];
+  "lg" [label="Landesgericht\n(Senat)", URL="docs/AustrianLawLean/StPO/Rechtsmittelgerichte.html#AustrianLawLean.StPO.Rechtsmittelgerichte.rechtsmittelgericht", tooltip="Landesgericht (Senat)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279849/NOR40279849.html", fillcolor="#d0d0d0", peripheries=2];
+  "olg" [label="Oberlandesgericht", URL="docs/AustrianLawLean/StPO/Rechtsmittelgerichte.html#AustrianLawLean.StPO.Rechtsmittelgerichte.rechtsmittelgericht", tooltip="Oberlandesgericht", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40263194/NOR40263194.html", fillcolor="#d0d0d0", peripheries=2];
+  "ogh" [label="Oberster Gerichtshof", URL="docs/AustrianLawLean/StPO/Rechtsmittelgerichte.html#AustrianLawLean.StPO.Rechtsmittelgerichte.rechtsmittelgericht", tooltip="Oberster Gerichtshof", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40050493/NOR40050493.html", fillcolor="#d0d0d0", peripheries=2];
+  "ubg" -> "bber" [label="Berufung (auch wegen Nichtigkeit):\nanmelden binnen drei Tagen ab\nVerkündung oder Verständigung", style=dashed];
+  "uer" -> "eber" [label="Berufung (auch wegen Nichtigkeit):\nanmelden binnen drei Tagen ab\nVerkündung oder Verständigung", style=dashed];
+  "usg" -> "kber" [label="Berufung (nur Strafe und Ansprüche):\nanmelden binnen drei Tagen ab\nVerkündung oder Verständigung", style=dashed];
+  "usg" -> "knb" [label="Nichtigkeitsbeschwerde:\nanmelden binnen drei Tagen ab\nVerkündung oder Verständigung", style=dashed];
+  "ugg" -> "kber" [label="Berufung (nur Strafe und Ansprüche):\nanmelden binnen drei Tagen ab\nVerkündung oder Verständigung", style=dashed];
+  "ugg" -> "knb" [label="Nichtigkeitsbeschwerde:\nanmelden binnen drei Tagen ab\nVerkündung oder Verständigung", style=dashed];
+  "bber" -> "lg" [label="Ausführung binnen vier Wochen ab\nAnmeldung oder späterer Zustellung\nder Urteilsabschrift", style=dashed];
+  "eber" -> "olg" [label="Ausführung binnen vier Wochen ab\nAnmeldung oder späterer Zustellung\nder Urteilsabschrift", style=dashed];
+  "kber" -> "olg" [label="Berufung allein (oder § 285i):\nAusführung binnen vier Wochen ab\nAnmeldung oder späterer Zustellung\nder Urteilsabschrift", style=dashed];
+  "knb" -> "ogh" [label="Ausführung binnen vier Wochen ab\nAnmeldung oder späterer Zustellung\nder Urteilsabschrift", style=dashed];
+  "kber" -> "ogh" [label="neben Nichtigkeitsbeschwerde,\naußer § 285i (§ 296 Abs 1)", style=dashed];
+}

@@ -1,14 +1,22 @@
 import AustrianLawLean.StPO.Diversion
+import AustrianLawLean.StPO.Fristberechnung84
 
 /-!
 # Einstellung und Rechtsmittelfristen (§§ 190, 191, 284, 294, 466 StPO)
 
 Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Strafprozeßordnung 1975
-(Gesetzesnummer 10002326): § 31 (`NOR40279849`), § 190 (`NOR40267188`), § 191 (`NOR40092941`),
+(Gesetzesnummer 10002326): § 31 (`NOR40279849`), § 84 (`NOR40124598`), § 190 (`NOR40267188`), § 191 (`NOR40092941`),
 § 284 (`NOR40267192`), § 294 (`NOR40267194`), § 463 (`NOR40093569`), § 466 (`NOR40267205`),
 § 467 (`NOR40166309`), § 489 (`NOR40181059`).
 
 Zitate:
+* **§ 84 Abs 1 Z 3 und 5 StPO:** „der Tag, von dem ab die Frist zu laufen hat, zählt nicht,“ und
+  „Samstage, Sonntage, gesetzliche Feiertage und der Karfreitag sind ohne Einfluss auf Beginn und Lauf
+  einer Frist; endet eine Frist an einem solchen Tag, so gilt der nächste Werktag als letzter Tag der Frist.“
+* **§ 285 Abs 1 Satz 1 StPO:** „Der Beschwerdeführer hat das Recht, binnen vier Wochen nach der Anmeldung
+  der Nichtigkeitsbeschwerde, wenn ihm eine Urteilsabschrift aber erst nach der Anmeldung des Rechtsmittels
+  zugestellt wurde, binnen vier Wochen nach der Zustellung eine Ausführung seiner Beschwerdegründe beim
+  Gericht in zweifacher Ausfertigung zu überreichen.“ (`NOR40124606`)
 * **§ 190 StPO:** „Die Staatsanwaltschaft hat von der weiteren Verfolgung einer Straftat abzusehen
   und das Ermittlungsverfahren einzustellen, soweit und sobald sich ergibt, dass die dem
   Ermittlungsverfahren zu Grunde liegende Tat nicht mit gerichtlicher Strafe bedroht ist, die
@@ -93,39 +101,56 @@ Abfragen: `ris.py judikatur "StPO §191"` und `"StPO §284"`, je `--gericht Just
   Spruchkörper am Landesgericht entscheidet, folgt aus der Strafdrohung (`spruchkoerperLandesgericht`,
   § 31 Abs 3, 4).
 * **Die Ausführungsfrist wartet auf die Urteilsabschrift (`ausfuehrungsfrist_mindestens_28_tage`):**
-  Vier Wochen ab Anmeldung, bei späterer Zustellung der Urteilsabschrift ab dieser.
+  Vier Wochen ab Anmeldung, bei späterer Zustellung der Urteilsabschrift ab dieser; fällt das Ende auf
+  einen Samstag, Sonntag, Feiertag oder Karfreitag, endet die Frist am nächsten Werktag (§ 84 Abs 1 Z 5).
+* **Anmelde- und Ausführungsfrist rechnet der Baustein der StPO (`beispiele_rechtsmittel`):** Beide
+  laufen über `Fristberechnung84` (§ 84 Abs 1 Z 3 und 5), mit dem Kalender als Eingabe. Ein Urteil am
+  Donnerstag, dem 10. Dezember 2026, kann noch am Montag, dem 14. Dezember, angefochten werden.
 
-**Annahmen:** (1) Fristen werden in ganzen Tagen gezählt; der Tag der Verkündung zählt nicht, die
-Anmeldung am dritten Tag danach ist rechtzeitig. Wochenenden, Feiertage und die Regeln der
-Fristberechnung der StPO sind nicht modelliert. (2) Vier Wochen sind 28 Tage. (3) Wann kein
+**Annahmen:** (1) Tage sind Kalendertage; der Kalender (Feiertage) ist Eingabe. `anmeldungTag` ist der
+maßgebliche Tag (bei der Post die Aufgabe, § 84 Abs 1 Z 2, `Fristberechnung84.massgeblicherTag`).
+(2) Vier Wochen sind sieben Tage je Woche ab dem Tag nach dem Beginn (Lesart von
+`Fristberechnung84.wochenfristEnde`). (3) Wann kein
 tatsächlicher Grund zur Verfolgung besteht, ob der Störwert gering ist und ob eine Bestrafung
 geboten ist, sind Parameter. (4) Der Spruchkörper am Landesgericht folgt allein aus dem Höchstmaß der
 Strafdrohung (§ 31 Abs 3 Z 1, Abs 4 Z 1); die Zuständigkeiten nach Deliktskatalog (§ 31 Abs 2, Abs 3
-Z 2 bis 7, Abs 4 Z 2, 3) und die Zuständigkeit des Bezirksgerichts (§ 30) sind nicht modelliert.
+Z 2 bis 7, Abs 4 Z 2, 3) und die Zuständigkeit des Bezirksgerichts (§ 30) rechnet
+`SachlicheZustaendigkeit.zustaendigkeit`, nicht dieses Modul.
 
-## Nicht modelliert
+## Nicht in diesem Modul
 
-* Der Ablauf des Ermittlungsverfahrens (Einstellungsverfügung, Verständigung, Fortführungsantrag,
-  §§ 193 bis 195), Einstellung durch das Gericht (§ 191 Abs 2), Absehen von der Verfolgung nach
-  §§ 192, 35c StAG.
-* Die Nichtigkeitsbeschwerde im Einzelnen (Gründe, Ausführung nach § 285), die Entlassung eines
-  Freigesprochenen aus der Haft (§ 284 Abs 3 Satz 2, § 466 Abs 5), der vorzeitige Strafantritt
-  (§ 466 Abs 6) und der Verzicht auf Rechtsmittel.
-* Die Berufung gegen Urteile des Bezirksgerichts im Übrigen (§§ 467, 468), Rechtsmittel gegen
-  Beschlüsse und Strafverfügung (siehe Fall 6.4), Urteile gegen einen abwesenden Angeklagten vor dem
-  Bezirksgericht (§ 463 gilt nur bei Anwesenheit), Einspruch nach § 427 Abs 3, Jugendstrafsachen.
+* Die Verständigung von der Einstellung und die Fortführung (§§ 193 bis 195; siehe
+  `EinstellungFortfuehrung` und `AntragFortfuehrung`), die Einstellung durch das Gericht (§ 191 Abs 2),
+  die Voraussetzungen des § 192 und das Absehen nach § 35c StAG.
+* Die Nichtigkeitsbeschwerde im Einzelnen (Gründe, Ausführung nach § 285 samt Verlängerung; siehe
+  `AusfuehrungNichtigkeitsbeschwerde` und `Nichtigkeitsgruende`), die Entlassung eines Freigesprochenen
+  aus der Haft (§ 284 Abs 3 Satz 2, § 466 Abs 5), der vorzeitige Strafantritt (§ 466 Abs 6) und der
+  Verzicht auf Rechtsmittel.
+* Die Berufung im Einzelnen (siehe `BerufungBezirksgericht` und `BerufungOberlandesgericht`),
+  Rechtsmittel gegen Beschlüsse (`Beschluesse`) und gegen Strafverfügungen (`Mandatsverfahren`), Urteile
+  gegen einen abwesenden Angeklagten vor dem Bezirksgericht (§ 463 gilt nur bei Anwesenheit),
+  Einspruch nach § 427 Abs 3 (`VerfahrenGegenAbwesende`), Jugendstrafsachen.
 * Der vorzeitige Strafantritt (§ 466 Abs 6) dürfte beim Einzelrichter nach § 489 Abs 1 sinngemäß
   gelten; für ihn ist wie beim Bezirksgericht nur die aufschiebende Wirkung nach § 466 Abs 4
   modelliert.
 
+## Mutationstest
+
+Nach der Umstellung auf § 84 (21. Dezember 2026, `tools/mutiere.py`, `-j 2`, nur die geänderten
+Definitionen `anmeldungRechtzeitig` und `ausfuehrungsfristEnde`): 6 Mutanten, 5 gültig, 5 getötet, 0
+überlebt, 1 ungültig.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 31, 190, 191, 284, 294, 463, 466, 467, 489 StPO, OGH RS0124922, RS0099992 | `diversion_nur_ohne_einstellung`, `einstellung192_vor_diversion`, `geringfuegig_nie_ueber_3_jahren`, `berufung_frist_gleich`, `nichtigkeitsbeschwerde_nur_kollegialgericht`, `ausfuehrungsfrist_mindestens_28_tage`
+-- Modultabelle: §§ 31, 84, 190, 191, 284, 294, 463, 466, 467, 489 StPO, OGH RS0124922, RS0099992 | `diversion_nur_ohne_einstellung`, `einstellung192_vor_diversion`, `geringfuegig_nie_ueber_3_jahren`, `berufung_frist_gleich`, `nichtigkeitsbeschwerde_nur_kollegialgericht`, `ausfuehrungsfrist_mindestens_28_tage`
 
 namespace AustrianLawLean.StPO.Beendigung
 
 open StGB.AllgemeinerTeil Diversion
+open AustrianLawLean.AVG.Fristen (Tag tagNr)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
+open AustrianLawLean.StPO.Fristberechnung84 (tagesfristRechtzeitig wochenfristEnde fristende_nie_frueher)
 
 /-! ## §§ 190, 191: Einstellung -/
 
@@ -161,7 +186,7 @@ inductive Ausgang where
   | einstellung192
   /-- Rücktritt von der Verfolgung (Diversion) nach §§ 198 ff. -/
   | diversion
-  /-- Keine Einstellung und keine Diversion: Das Verfahren geht weiter (Anklage nicht modelliert). -/
+  /-- Keine Einstellung und keine Diversion: Das Verfahren geht weiter (die Anklage rechnet `AnklageErhebung`). -/
   | weiterVerfolgung
   deriving DecidableEq, Repr
 
@@ -277,20 +302,24 @@ def anmeldefristTage : Gericht → Rechtsmittel → Option Nat
 def fristbeginn (anwesend : Bool) (verkuendungTag verstaendigungTag : Nat) : Nat :=
   if anwesend then verkuendungTag else verstaendigungTag
 
-/-- Wurde das Rechtsmittel am Tag `anmeldungTag` angemeldet, ist das rechtzeitig? `none`: Das
-    Rechtsmittel ist gegen Urteile dieses Gerichts unzulässig (siehe `anmeldefristTage`). -/
-def anmeldungRechtzeitig (g : Gericht) (r : Rechtsmittel) (anwesend : Bool)
-    (verkuendungTag verstaendigungTag anmeldungTag : Nat) : Option Bool :=
+/-- Wurde das Rechtsmittel am maßgeblichen Tag `anmeldungTag` angemeldet, ist das rechtzeitig? Die
+    Frist läuft nach § 84 Abs 1 Z 3 und 5 (`Fristberechnung84.tagesfristRechtzeitig`): Der Beginn zählt
+    nicht, ein Ende am Samstag, Sonntag, Feiertag oder Karfreitag rückt auf den nächsten Werktag. `none`:
+    Das Rechtsmittel ist gegen Urteile dieses Gerichts unzulässig (siehe `anmeldefristTage`). -/
+def anmeldungRechtzeitig (k : Fristkalender) (g : Gericht) (r : Rechtsmittel) (anwesend : Bool)
+    (verkuendungTag verstaendigungTag anmeldungTag : Tag) : Option Bool :=
   (anmeldefristTage g r).map fun f =>
-    decide (anmeldungTag ≤ fristbeginn anwesend verkuendungTag verstaendigungTag + f)
+    tagesfristRechtzeitig k (fristbeginn anwesend verkuendungTag verstaendigungTag) f anmeldungTag
 
 /-- § 294 Abs 2 Satz 2 (Kollegialgericht), § 467 Abs 1 (Bezirksgericht und, nach § 489 Abs 1
-    sinngemäß, Einzelrichter): Ende der Frist zur Ausführung der Berufung: vier Wochen (28 Tage) nach
-    der Anmeldung, bei späterer Zustellung der Urteilsabschrift nach dieser. -/
-def ausfuehrungsfristEnde (anmeldungTag : Nat) (zustellungAbschriftTag : Option Nat) : Nat :=
-  match zustellungAbschriftTag with
-  | some z => if anmeldungTag < z then z + 28 else anmeldungTag + 28
-  | none => anmeldungTag + 28
+    sinngemäß, Einzelrichter): Ende der Frist zur Ausführung der Berufung: „binnen vier Wochen“ nach der
+    Anmeldung, bei späterer Zustellung der Urteilsabschrift nach dieser; gerechnet nach § 84 Abs 1 Z 3
+    und 5 (`Fristberechnung84.wochenfristEnde`). -/
+def ausfuehrungsfristEnde (k : Fristkalender) (anmeldungTag : Tag) (zustellungAbschriftTag : Option Tag) : Tag :=
+  wochenfristEnde k
+    (match zustellungAbschriftTag with
+      | some z => if anmeldungTag < z then z else anmeldungTag
+      | none => anmeldungTag) 4
 
 /-- Aufschiebende Wirkung der Anmeldung: § 284 Abs 3 (Nichtigkeitsbeschwerde, immer), § 294 Abs 1
     (Berufung am Kollegialgericht, außer der Angeklagte erklärt, die Freiheitsstrafe einstweilen
@@ -317,27 +346,41 @@ theorem berufung_frist_gleich :
 /-- Befund (§ 463, § 489 Abs 1): Gegen Urteile des Einzelrichters und des Bezirksgerichts gibt es
     keine Nichtigkeitsbeschwerde; das Modell sagt weder „rechtzeitig“ noch „verspätet“, sondern
     „Rechtsmittel unzulässig“ (`none`). -/
-theorem nichtigkeitsbeschwerde_nur_kollegialgericht (g : Gericht) (a v n : Nat) (b : Bool)
+theorem nichtigkeitsbeschwerde_nur_kollegialgericht (k : Fristkalender) (g : Gericht) (a v n : Nat) (b : Bool)
     (h : g ≠ .landesgerichtKollegial) :
-    anmeldungRechtzeitig g .nichtigkeitsbeschwerde b a v n = none ∧
+    anmeldungRechtzeitig k g .nichtigkeitsbeschwerde b a v n = none ∧
     aufschiebend g .nichtigkeitsbeschwerde b = none := by
   cases g <;> simp_all [anmeldungRechtzeitig, anmeldefristTage, aufschiebend]
 
-/-- Befund (§ 294 Abs 2): Zwischen Anmeldung und Ende der Ausführungsfrist liegen nie weniger als 28
-    Tage. -/
-theorem ausfuehrungsfrist_mindestens_28_tage (a : Nat) (z : Option Nat) :
-    a + 28 ≤ ausfuehrungsfristEnde a z := by
-  unfold ausfuehrungsfristEnde
+/-- Befund (§ 294 Abs 2, § 84 Abs 1 Z 5): Zwischen Anmeldung und Ende der Ausführungsfrist liegen nie
+    weniger als 28 Tage. -/
+theorem ausfuehrungsfrist_mindestens_28_tage (k : Fristkalender) (a : Tag) (z : Option Tag) :
+    a + 28 ≤ ausfuehrungsfristEnde k a z := by
+  unfold ausfuehrungsfristEnde wochenfristEnde
+  refine Nat.le_trans ?_ (fristende_nie_frueher k _ _)
   cases z with
-  | none => simp
-  | some z => simp only []; split <;> omega
+  | none => exact Nat.le_refl _
+  | some z =>
+    have h : a ≤ (if a < z then z else a) := by
+      split
+      next hz => exact Nat.le_of_lt hz
+      next => exact Nat.le_refl _
+    exact Nat.add_le_add_right h 28
 
-/-- Befund (§ 284 Abs 1 Satz 2): War der Angeklagte bei der Verkündung abwesend, läuft die Frist ab
-    der Verständigung; die Anmeldung am dritten Tag danach ist rechtzeitig, am vierten nicht. -/
+/-- Befund (§ 284 Abs 1 Satz 2, § 84 Abs 1 Z 5): War der Angeklagte bei der Verkündung abwesend, läuft
+    die Frist ab der Verständigung. Verständigung am Donnerstag, dem 10. Dezember 2026: der dritte Tag ist
+    Sonntag, die Frist endet am Montag, dem 14. Dezember; am Dienstag ist sie abgelaufen. Verständigung am
+    Montag, dem 14. Dezember: Ende am Donnerstag, dem 17. Dezember (ohne Verschiebung). -/
 theorem abwesend_frist_ab_verstaendigung :
-    anmeldungRechtzeitig .landesgerichtKollegial .berufung false 0 10 13 = some true ∧
-    anmeldungRechtzeitig .landesgerichtKollegial .berufung false 0 10 14 = some false := by
-  decide
+    anmeldungRechtzeitig (argKalender .offen) .landesgerichtKollegial .berufung false
+      (tagNr 2026 12 1) (tagNr 2026 12 10) (tagNr 2026 12 14) = some true ∧
+    anmeldungRechtzeitig (argKalender .offen) .landesgerichtKollegial .berufung false
+      (tagNr 2026 12 1) (tagNr 2026 12 10) (tagNr 2026 12 15) = some false ∧
+    anmeldungRechtzeitig (argKalender .offen) .landesgerichtKollegial .berufung false
+      (tagNr 2026 12 1) (tagNr 2026 12 14) (tagNr 2026 12 17) = some true ∧
+    anmeldungRechtzeitig (argKalender .offen) .landesgerichtKollegial .berufung false
+      (tagNr 2026 12 1) (tagNr 2026 12 14) (tagNr 2026 12 18) = some false := by
+  decide +kernel
 
 /-- Nicht-Leerheit zum Spruchkörper (§ 31 Abs 3 Z 1, Abs 4 Z 1): Ein Jahr Höchstmaß ist nicht mehr
     bestimmbar, 13 Monate Einzelrichter, fünf Jahre Einzelrichter, 61 Monate Schöffengericht,
@@ -351,24 +394,31 @@ theorem beispiele_spruchkoerper :
     spruchkoerperLandesgericht .nurGeldstrafe = none := by
   decide
 
-/-- Nicht-Leerheit: Beispiele für jede Entscheidung. Urteil am Tag 0 verkündet, anwesender
-    Angeklagter. -/
+/-- Nicht-Leerheit: Beispiele für jede Entscheidung, anwesender Angeklagter. Urteil am Dienstag, dem
+    1. Dezember 2026: bis Freitag, den 4. Dezember, rechtzeitig. Urteil am Donnerstag, dem 10. Dezember: der
+    dritte Tag ist Sonntag, noch Montag, der 14., ist rechtzeitig. Ausführung: ab Anmeldung 1. Dezember bis
+    29. Dezember; bei Zustellung der Abschrift am 3. Dezember bis 31. Dezember; ab Anmeldung 4. Dezember 2026
+    fällt das Ende auf den Feiertag 1. Jänner 2027 und rückt auf Montag, den 4. Jänner. -/
 theorem beispiele_rechtsmittel :
-    anmeldungRechtzeitig .landesgerichtKollegial .nichtigkeitsbeschwerde true 0 0 3 = some true ∧
-    anmeldungRechtzeitig .landesgerichtKollegial .nichtigkeitsbeschwerde true 0 0 4 = some false ∧
-    anmeldungRechtzeitig .bezirksgericht .berufung true 0 0 3 = some true ∧
-    anmeldungRechtzeitig .bezirksgericht .berufung true 0 0 4 = some false ∧
-    ausfuehrungsfristEnde 3 none = 31 ∧ ausfuehrungsfristEnde 3 (some 10) = 38 ∧
-    ausfuehrungsfristEnde 3 (some 2) = 31 ∧
+    anmeldungRechtzeitig (argKalender .offen) .landesgerichtKollegial .nichtigkeitsbeschwerde true (tagNr 2026 12 1) (tagNr 2026 12 1) (tagNr 2026 12 4) = some true ∧
+    anmeldungRechtzeitig (argKalender .offen) .landesgerichtKollegial .nichtigkeitsbeschwerde true (tagNr 2026 12 1) (tagNr 2026 12 1) (tagNr 2026 12 5) = some false ∧
+    anmeldungRechtzeitig (argKalender .offen) .bezirksgericht .berufung true (tagNr 2026 12 1) (tagNr 2026 12 1) (tagNr 2026 12 4) = some true ∧
+    anmeldungRechtzeitig (argKalender .offen) .bezirksgericht .berufung true (tagNr 2026 12 1) (tagNr 2026 12 1) (tagNr 2026 12 5) = some false ∧
+    anmeldungRechtzeitig (argKalender .offen) .bezirksgericht .berufung true (tagNr 2026 12 10) (tagNr 2026 12 10) (tagNr 2026 12 14) = some true ∧
+    anmeldungRechtzeitig (argKalender .offen) .bezirksgericht .berufung true (tagNr 2026 12 10) (tagNr 2026 12 10) (tagNr 2026 12 15) = some false ∧
+    ausfuehrungsfristEnde (argKalender .offen) (tagNr 2026 12 1) none = tagNr 2026 12 29 ∧
+    ausfuehrungsfristEnde (argKalender .offen) (tagNr 2026 12 1) (some (tagNr 2026 12 3)) = tagNr 2026 12 31 ∧
+    ausfuehrungsfristEnde (argKalender .offen) (tagNr 2026 12 3) (some (tagNr 2026 12 1)) = tagNr 2026 12 31 ∧
+    ausfuehrungsfristEnde (argKalender .offen) (tagNr 2026 12 4) none = tagNr 2027 1 4 ∧
     aufschiebend .landesgerichtKollegial .nichtigkeitsbeschwerde false = some true ∧
     aufschiebend .landesgerichtKollegial .berufung false = some true ∧
     aufschiebend .landesgerichtKollegial .berufung true = some false ∧
     aufschiebend .bezirksgericht .berufung true = some true ∧
-    anmeldungRechtzeitig .landesgerichtEinzelrichter .berufung true 0 0 3 = some true ∧
-    anmeldungRechtzeitig .landesgerichtEinzelrichter .berufung true 0 0 4 = some false ∧
-    anmeldungRechtzeitig .landesgerichtEinzelrichter .nichtigkeitsbeschwerde true 0 0 3 = none ∧
-    anmeldungRechtzeitig .bezirksgericht .nichtigkeitsbeschwerde true 0 0 3 = none ∧
+    anmeldungRechtzeitig (argKalender .offen) .landesgerichtEinzelrichter .berufung true (tagNr 2026 12 1) (tagNr 2026 12 1) (tagNr 2026 12 4) = some true ∧
+    anmeldungRechtzeitig (argKalender .offen) .landesgerichtEinzelrichter .berufung true (tagNr 2026 12 1) (tagNr 2026 12 1) (tagNr 2026 12 5) = some false ∧
+    anmeldungRechtzeitig (argKalender .offen) .landesgerichtEinzelrichter .nichtigkeitsbeschwerde true (tagNr 2026 12 1) (tagNr 2026 12 1) (tagNr 2026 12 4) = none ∧
+    anmeldungRechtzeitig (argKalender .offen) .bezirksgericht .nichtigkeitsbeschwerde true (tagNr 2026 12 1) (tagNr 2026 12 1) (tagNr 2026 12 4) = none ∧
     aufschiebend .landesgerichtEinzelrichter .berufung true = some true := by
-  decide
+  decide +kernel
 
 end AustrianLawLean.StPO.Beendigung
