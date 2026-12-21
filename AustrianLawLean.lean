@@ -766,6 +766,7 @@ import AustrianLawLean.EO.Bewilligung7
 import AustrianLawLean.EO.Bewilligungsverfahren54b
 import AustrianLawLean.EO.Dienstbarkeit224
 import AustrianLawLean.EO.Drittschuldner292f
+import AustrianLawLean.EO.Drittschuldnererklaerung300a
 import AustrianLawLean.EO.Durchfuehrung276
 import AustrianLawLean.EO.Edikt167
 import AustrianLawLean.EO.Ediktsdatei71
@@ -787,6 +788,7 @@ import AustrianLawLean.EO.Kontenschutz292i
 import AustrianLawLean.EO.Kosten74
 import AustrianLawLean.EO.Lasten200
 import AustrianLawLean.EO.Mitwirkung27a
+import AustrianLawLean.EO.Papiere320
 import AustrianLawLean.EO.Pfaendung253
 import AustrianLawLean.EO.Pfaendung294
 import AustrianLawLean.EO.Pfandrecht88
@@ -799,6 +801,7 @@ import AustrianLawLean.EO.Schaetzung140
 import AustrianLawLean.EO.Taetigkeit81
 import AustrianLawLean.EO.Termin177
 import AustrianLawLean.EO.Ueberbot195
+import AustrianLawLean.EO.Ueberweisung303
 import AustrianLawLean.EO.Umfang299
 import AustrianLawLean.EO.Unpfaendbar250
 import AustrianLawLean.EO.Unterhaltsexekution
@@ -814,9 +817,11 @@ import AustrianLawLean.EO.Verteilung122
 import AustrianLawLean.EO.Verteilung209
 import AustrianLawLean.EO.Verteilungsbeschluss229
 import AustrianLawLean.EO.Verwahrung258
+import AustrianLawLean.EO.Verwalter308
 import AustrianLawLean.EO.Verwalter79
 import AustrianLawLean.EO.Verwaltung188
 import AustrianLawLean.EO.Verwertung269
+import AustrianLawLean.EO.Verwertung317
 import AustrianLawLean.EO.Verwertungsversuch280
 import AustrianLawLean.EO.Vollstreckungsorgan24
 import AustrianLawLean.EO.Vollzug16
@@ -825,6 +830,7 @@ import AustrianLawLean.EO.Vollzugsort25b
 import AustrianLawLean.EO.Weiterer94
 import AustrianLawLean.EO.Wiederversteigerung205
 import AustrianLawLean.EO.Wirkung102
+import AustrianLawLean.EO.Zahlung309
 import AustrianLawLean.EO.Zahlungsunfaehigkeit49a
 import AustrianLawLean.EO.Zahlungsvereinbarung45a
 import AustrianLawLean.EO.Zusammenrechnung292
