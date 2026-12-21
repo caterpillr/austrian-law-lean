@@ -1,24 +1,25 @@
 #!/usr/bin/env python3
-"""Holt Gliederung und Überschriften der großen Gesetze aus dem RIS für die Webseite „Gesetze“.
+"""Holt Gliederung und Überschriften der Bundesgesetze aus dem RIS für die Webseite „Gesetze“ (alle Gesetze der Tabellen haben eine Seite).
 
-    python3 tools/gesetze_gliederung.py abholen [--gesetz ABGB] [--datum JJJJ-MM-TT] [--cache VERZ]
+    python3 tools/gesetze_gliederung.py abholen [--gesetz ABGB | --fehlende] [--datum JJJJ-MM-TT] [--cache VERZ]
     python3 tools/gesetze_gliederung.py pruefen [--gesetz ABGB]
 
-`abholen` holt je Gesetz aus `site/gesetze/liste.json` (Standard: alle; `--gesetz` wählt eines) die Liste aller an `--datum` geltenden Dokumente
+`abholen` holt je Gesetz aus `site/gesetze/liste.json` (Standard: alle; `--gesetz` wählt eines, `--fehlende` nur die ohne Datei, die kleinsten zuerst) die Liste aller an `--datum` geltenden Dokumente
 (OGD-API v2.6, `tools/ris.py geltende_bestimmungen`) und danach je Dokument einmal das Xml (`NOR….xml`): Die
 Metadaten der Suche enthalten weder die Überschrift eines Paragraphen noch die Gliederung, beide stehen nur im Text
 (`<ueberschrift typ="para">` für die Überschrift, `typ="g1"`, `"g2"`, … für Teil, Hauptstück, Abschnitt; sie stehen
 im Dokument des ersten Paragraphen der Einheit). Jede Abfrage geht über die höfliche HTTP-Schicht (`tools/hoeflich.py`,
 1 s Pause, nie parallel). Der Lauf ist wiederaufnehmbar: Je Dokument liegt eine kleine Datei im Zwischenspeicher
 (Standard `.ris-cache/gesetze/`, nicht im Repo); nur fehlende Dokumente werden geholt. Das Ergebnis ist
-`site/gesetze/<kurz>.json` (eine Zeile je Dokument). Nie im Gate und nie in der CI: rund eine Abfrage je Dokument (ABGB, StGB, AVG,
-ZustG, KSchG zusammen rund 2 100), also einmal und mit Zwischenspeicher.
+`site/gesetze/<dateiname>.json` (eine Zeile je Dokument; `dateiname` ist das Kürzel, wenn es nur Buchstaben ohne Umlaut, Ziffern, Leerzeichen,
+Punkt und Bindestrich enthält, sonst der Seitenname). Nie im Gate und nie in der CI: rund eine Abfrage je Dokument (alle Bundesgesetze der
+Tabellen zusammen rund 40 000), also einmal und mit Zwischenspeicher.
 
 `pruefen` ist die Offline-Prüfung dieser Dateien (Aufbau, eindeutige Dokumentnummern, Zahl gleich dem Kopf, Zahl
 gleich `site/umfang.json`); sie läuft im Gate über `verify/test_gesetze.py`. Dazu meldet sie als Warnung (kein Fehler) Überschriften ohne
 Gliederungswort, die mitten in einer Einheit auf der obersten Ebene landen (`warnungen`).
 
-Ein weiteres Gesetz aufnehmen: Eintrag in `site/gesetze/liste.json` (kurz, gesetzesnummer, titel), danach
+Ein weiteres Gesetz aufnehmen: Eintrag in `site/gesetze/liste.json` (kurz, gesetzesnummer, titel; das Kürzel ist eindeutig), danach
 `python3 tools/gesetze_gliederung.py abholen --gesetz <kurz>`; Seiten und Tabelle entstehen beim Bau (`tools/gesetze_seite.py`).
 Nur Bundesrecht.
 
@@ -44,11 +45,31 @@ CACHE = zwischenspeicher.schreibziel() / "gesetze"  # im Worktree der des Haupt-
 QUELLE = "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation BrKons, Fassung.FassungVom"
 NS = "{http://www.bka.gv.at}"
 LISTE = AUSGABE / "liste.json"
+UMFANG = ROOT / "site" / "umfang.json"
 
 
 def gesetze_liste(datei: Path = LISTE) -> list[dict]:
     """Die Gesetze mit Detailseite aus `site/gesetze/liste.json` (Reihenfolge = Reihenfolge der Seite)."""
     return json.loads(datei.read_text(encoding="utf-8"))["gesetze"]
+
+
+_UMLAUTE = str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue", "ß": "ss", "Ä": "Ae", "Ö": "Oe", "Ü": "Ue"})
+
+
+def seitenname(kurz: str) -> str:
+    """Name der Seite (und, bei Namen mit Sonderzeichen, der Datei) eines Gesetzes: nur a–z, 0–9 und Bindestrich, Umlaute
+    umschrieben, höchstens 80 Zeichen („EStG 1988“ → „estg-1988“, „AÜG“ → „aueg“). Muss je Gesetz eindeutig sein
+    (`verify/test_gesetze.py`)."""
+    t = re.sub(r"[^a-z0-9]+", "-", kurz.translate(_UMLAUTE).lower()).strip("-")
+    return t[:80].rstrip("-")
+
+
+def dateiname(kurz: str) -> str:
+    """Dateiname (ohne `.json`) in `site/gesetze/` und im Zwischenspeicher: das Kürzel selbst, wenn es nur Buchstaben ohne Umlaut,
+    Ziffern, Leerzeichen, Punkt und Bindestrich enthält („BDG 1979“), sonst der Seitenname."""
+    if re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 .\-]{0,59}", kurz):
+        return kurz
+    return seitenname(kurz)
 
 
 def gesetze_dict(datei: Path = LISTE) -> dict[str, tuple[str, str]]:
@@ -118,7 +139,9 @@ def dokument_holen(nor: str, cache: Path) -> dict:
 
 def von_hand_gesetzt(datei: Path) -> set[tuple[str, str]]:
     """(Dokumentnummer, Text) der Überschriften, die in der bisherigen Datei von Hand auf `g1min` gesetzt sind (siehe `warnungen`).
-    Eine neue Abholung überschreibt die Datei und übernimmt diese Markierungen, solange die Überschrift gleich bleibt."""
+    Eine neue Abholung überschreibt die Datei und übernimmt diese Markierungen, solange die Überschrift gleich bleibt.
+    Die Marken stehen nur in der Datei unter `site/gesetze/` (der Zwischenspeicher hält das RIS-Original); ändert das RIS den Text oder wird
+    die Datei gelöscht, ist die Marke weg und `pruefen` warnt wieder."""
     if not datei.exists():
         return set()
     try:
@@ -131,7 +154,7 @@ def von_hand_gesetzt(datei: Path) -> set[tuple[str, str]]:
 def abholen_gesetz(kurz: str, datum: str, cache: Path, aus: Path) -> None:
     nummer, titel = gesetze_dict()[kurz]
     cache.mkdir(parents=True, exist_ok=True)
-    lf = cache / f"{kurz}-liste-{datum}.json"
+    lf = cache / f"{dateiname(kurz)}-liste-{datum}.json"
     if lf.exists():
         liste = json.loads(lf.read_text(encoding="utf-8"))
     else:
@@ -145,7 +168,7 @@ def abholen_gesetz(kurz: str, datum: str, cache: Path, aus: Path) -> None:
         if (i + 1) % 100 == 0:
             print(f"  {kurz}: {i + 1}/{len(liste)}", flush=True)
     zeilen = []
-    zwischen = von_hand_gesetzt(aus / f"{kurz}.json")
+    zwischen = von_hand_gesetzt(aus / f"{dateiname(kurz)}.json")
     for d in liste:
         x = dokument_holen(d["nor"], cache)
         g = [["g1min" if t == "g1" and (d["nor"], text) in zwischen else t, text] for t, text in x["g"]]
@@ -155,8 +178,8 @@ def abholen_gesetz(kurz: str, datum: str, cache: Path, aus: Path) -> None:
             "anzahl": len(liste)}
     text = json.dumps(kopf, ensure_ascii=False)[:-1] + ',"eintraege":[\n' + ",\n".join(zeilen) + "\n]}\n"
     aus.mkdir(parents=True, exist_ok=True)
-    (aus / f"{kurz}.json").write_text(text, encoding="utf-8")
-    print(f"{kurz}: site/gesetze/{kurz}.json geschrieben ({len(text)} Byte)", flush=True)
+    (aus / f"{dateiname(kurz)}.json").write_text(text, encoding="utf-8")
+    print(f"{kurz}: site/gesetze/{dateiname(kurz)}.json geschrieben ({len(text)} Byte)", flush=True)
 
 
 # --- Lesen und Prüfen (offline, auch von site/build.py genutzt) ---------------------------------------
@@ -164,7 +187,7 @@ def abholen_gesetz(kurz: str, datum: str, cache: Path, aus: Path) -> None:
 
 def laden(kurz: str, verzeichnis: Path = AUSGABE) -> dict:
     """Liest `site/gesetze/<kurz>.json`; jeder Eintrag wird ein Wörterbuch (`nr`, `nor`, `typ`, `u`, `g`)."""
-    d = json.loads((verzeichnis / f"{kurz}.json").read_text(encoding="utf-8"))
+    d = json.loads((verzeichnis / f"{dateiname(kurz)}.json").read_text(encoding="utf-8"))
     d["eintraege"] = [dict(zip(("nr", "nor", "typ", "u", "g"), e)) for e in d["eintraege"]]
     return d
 
@@ -172,7 +195,7 @@ def laden(kurz: str, verzeichnis: Path = AUSGABE) -> dict:
 def pruefe(kurz: str, verzeichnis: Path = AUSGABE, umfang: Path | None = ROOT / "site" / "umfang.json") -> list[str]:
     """Fehlerliste der Datei eines Gesetzes (leer = in Ordnung)."""
     fehler: list[str] = []
-    datei = verzeichnis / f"{kurz}.json"
+    datei = verzeichnis / f"{dateiname(kurz)}.json"
     if not datei.exists():
         return [f"{datei.name}: fehlt"]
     try:
@@ -227,6 +250,9 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("befehl", choices=["abholen", "pruefen"])
     ap.add_argument("--gesetz", help="nur dieses Gesetz (Kürzel aus site/gesetze/liste.json; Standard: alle)")
+    ap.add_argument("--fehlende", action="store_true",
+                    help="nur Gesetze ohne Datei in site/gesetze/, die kleinsten zuerst (Größe nach site/umfang.json); so wird ein "
+                         "abgebrochener Lauf über alle Gesetze wieder aufgenommen")
     ap.add_argument("--datum", default=date.today().isoformat(), help="Fassung vom (Standard: heute)")
     ap.add_argument("--cache", default=str(CACHE))
     ap.add_argument("--aus", default=str(AUSGABE))
@@ -235,6 +261,12 @@ def main() -> int:
     if a.gesetz and a.gesetz not in bekannt:
         ap.error(f"{a.gesetz} steht nicht in {Path(a.aus) / 'liste.json'} ({', '.join(bekannt)})")
     welche = [a.gesetz] if a.gesetz else bekannt
+    if a.fehlende:
+        groesse = {g["gesetzesnummer"]: g["dokumente"] for g in json.loads(UMFANG.read_text(encoding="utf-8"))["gesetze"]
+                   if g["kreis"] == "Bund"}
+        nummern = {k: n for k, (n, _) in gesetze_dict(Path(a.aus) / "liste.json").items()}
+        welche = sorted((k for k in welche if not (Path(a.aus) / f"{dateiname(k)}.json").exists()),
+                        key=lambda k: (groesse.get(nummern[k], 0), k))
     if a.befehl == "abholen":
         for kurz in welche:
             abholen_gesetz(kurz, a.datum, Path(a.cache), Path(a.aus))
