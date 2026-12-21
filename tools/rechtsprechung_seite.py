@@ -855,21 +855,58 @@ def slug(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
 
 
+def gesetz_seitenname(kurz: str) -> str:
+    """Seitenname eines Gesetzes unter `gesetze/` (wie `tools/gesetze_seite.gesetz_seitenname`)."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import gesetze_gliederung
+    return gesetze_gliederung.seitenname(kurz)
+
+
 def schluessel_kurz(text: str) -> str:
     """Kürzel zum Vergleich: ohne Bindestrich, Leerzeichen und Jahreszahl am Ende, klein (`B-VG` = `BVG`, `EStG 1988` = `EStG`)."""
     return re.sub(r"[^a-z0-9]", "", re.sub(r"\s+\d{4}$", "", text.strip()).lower())
 
 
+def ordner_gesetze(wurzel: Path = ROOT) -> dict[str, set[str]]:
+    """Verzeichnisname unter `AustrianLawLean/` → Gesetzesnummern (Bund) der Normen, die Dateien darin zitieren (nach `stand/`)."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import stand_daten
+    aus: dict[str, set[str]] = defaultdict(set)
+    for n in stand_daten.laden(wurzel)["normen"]:
+        if n.get("land"):
+            continue
+        for datei in n.get("dateien", []):
+            teile = datei.split("/")
+            if len(teile) >= 3 and teile[0] == "AustrianLawLean":
+                aus[teile[1]].add(n["gesetzesnummer"])
+    return aus
+
+
 def gesetze_kennen(wurzel: Path = ROOT) -> dict[str, dict]:
     """Verzeichnisname unter `AustrianLawLean/` → {kurz, titel, seite}: aus `site/gesetze/liste.json` (Kürzel, Titel; `seite` ist die
-    Seite `gesetze/<kürzel>.html`, wenn es sie gibt)."""
+    Seite `gesetze/<kürzel>.html`, wenn es sie gibt). Passen mehrere Gesetze der Liste auf den Namen („SMG“ und „SMG 1988“, „MSchG 1970“ und
+    „MSchG 1979“), gilt das Gesetz, dessen Kürzel genau der Ordnername ist, sonst das einzige Gesetz, dessen Gesetzesnummer die Normen in
+    den Dateien des Ordners tragen (`ordner_gesetze`); bleibt es mehrdeutig, bricht die Funktion mit `ValueError` ab (keine stille Auslassung)."""
     liste = json.loads((wurzel / "site" / "gesetze" / "liste.json").read_text(encoding="utf-8"))["gesetze"]
-    nach = {schluessel_kurz(g["kurz"]): g for g in liste}
+    nach: dict[str, list[dict]] = defaultdict(list)
+    for g in liste:
+        nach[schluessel_kurz(g["kurz"])].append(g)
+    nummern: dict[str, set[str]] | None = None
     out = {}
     for d in sorted(p.name for p in (wurzel / "AustrianLawLean").iterdir() if p.is_dir()):
-        g = nach.get(schluessel_kurz(d))
-        if g:
-            out[d] = {"kurz": g["kurz"], "titel": g["titel"], "seite": "gesetze/" + "-".join(g["kurz"].lower().split()) + ".html"}
+        treffer = nach.get(schluessel_kurz(d), [])
+        if len(treffer) > 1:
+            treffer_genau = [g for g in treffer if g["kurz"].lower() == d.lower()]
+            if len(treffer_genau) != 1:
+                nummern = ordner_gesetze(wurzel) if nummern is None else nummern
+                treffer_genau = [g for g in treffer if g["gesetzesnummer"] in nummern.get(d, set())]
+            if len(treffer_genau) != 1:
+                raise ValueError(f"Ordner AustrianLawLean/{d}: Kürzel mehrdeutig ({', '.join(g['kurz'] for g in treffer)}), "
+                                 "die Normen in stand/ nennen keine eindeutige Gesetzesnummer")
+            treffer = treffer_genau
+        if len(treffer) == 1:
+            g = treffer[0]
+            out[d] = {"kurz": g["kurz"], "titel": g["titel"], "seite": "gesetze/" + gesetz_seitenname(g["kurz"]) + ".html"}
     return out
 
 

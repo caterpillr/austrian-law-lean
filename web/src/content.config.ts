@@ -52,6 +52,12 @@ const status = z.enum(['formal', 'ja', 'nf', 'unklar', 'kuenftig', 'nein']);
 // Hinweis zu einer aufgehobenen oder überholten Bestimmung: Text aus `stand/` (RIS-Vermerk, Ende der Fassung) und, wo `stand/` es sicher sagt,
 // der Link auf die Zeile des Nachfolgers in der geltenden Fassung
 const hinweis = z.object({ text: z.string().nullable(), ersetzt: z.object({ href: z.string(), bez: z.string() }).nullable() });
+// Zeilen der Tabelle aller Bestimmungen (einer Einheit oder, bei einem kleinen Gesetz, des ganzen Gesetzes): vor jeder Untereinheit eine Zeile mit Namen und Anteil
+const reihen = z.array(z.discriminatedUnion('art', [
+  z.object({ art: z.literal('gruppe'), id: z.string(), tiefe: z.number().int(), name: z.string(), ...anteil }),
+  z.object({ art: z.literal('zeile'), nr: z.string(), ris: z.url(), ueberschrift: z.string(), status, id: z.string().nullable(), hinweis: hinweis.nullable(),
+             module: module.nullable() }),
+]));
 const gesetze = defineCollection({
   loader: glob({ pattern: '*.json', base: '.daten/gesetze' }),
   schema: z.object({
@@ -63,13 +69,10 @@ const gesetze = defineCollection({
     ])),
     ausserhalb: z.array(z.object({ ris: z.url(), bez: z.string(), status, hinweis: z.string(), zusatz: hinweis.nullable(), module })),
     einheiten: z.array(z.object({
-      pfad, titel: z.string(), ...anteil,
-      reihen: z.array(z.discriminatedUnion('art', [
-        z.object({ art: z.literal('gruppe'), id: z.string(), tiefe: z.number().int(), name: z.string(), ...anteil }),
-        z.object({ art: z.literal('zeile'), nr: z.string(), ris: z.url(), ueberschrift: z.string(), status, id: z.string().nullable(), hinweis: hinweis.nullable(),
-                   module: module.nullable() }),
-      ])),
+      pfad, titel: z.string(), ...anteil, reihen,
     })),
+    // nur bei einem kleinen Gesetz ohne Unterseiten: die Tabelle aller Bestimmungen statt der Gliederung
+    tabelle: reihen.optional(),
   }),
 });
 
