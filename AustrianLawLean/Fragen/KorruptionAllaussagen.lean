@@ -12,7 +12,7 @@ namespace AustrianLawLean.Fragen.KorruptionAllaussagen
 open AustrianLawLean.StGB.Korruption AustrianLawLean.StGB.KorruptionAllaussagen
 
 /-- **Frage:** Ein Amtsträger lässt sich für ein pflichtwidriges Amtsgeschäft genau 3 000 Euro versprechen. Gilt schon der höhere Strafrahmen „über 3 000 Euro“?
-**Antwort:** Nein. Der höhere Rahmen setzt voraus, dass der Wert des Vorteils 3 000 Euro „übersteigt“ (§ 304 Abs 2 StGB); bei genau 3 000 Euro bleibt es im Modell bei Freiheitsstrafe bis zu drei Jahren,
+**Antwort:** Nein. Der höhere Rahmen setzt voraus, dass der Wert des Vorteils 3 000 Euro übersteigt (§ 304 Abs 2: „3.000 Euro übersteigenden Wert des Vorteils“); bei genau 3 000 Euro bleibt es im Modell bei Freiheitsstrafe bis zu drei Jahren,
 bei einem Cent mehr sind es sechs Monate bis fünf Jahre. Für jeden anderen Wert wechselt der Rahmen nicht: Er ändert sich im Modell beim Schritt auf den nächsten Cent nur bei 3 000, 50 000 und 300 000 Euro
 (`rahmen_wechsel_pflichtwidrig`). -/
 theorem frage_genau_3000_euro :
@@ -33,9 +33,9 @@ theorem frage_hoeherer_wert_nie_milder :
   ⟨rahmen_monoton_pflichtwidrig, rahmen_monoton_pflichtgemaess, rahmen_monoton_intervention, by decide, by decide⟩
 
 /-- **Frage:** Ein Unternehmer schenkt einem Amtsträger für ein pflichtwidriges Amtsgeschäft nacheinander drei Vorteile, die jeder für sich unter 3 000 Euro bleiben. Zählt jedes für sich?
-**Antwort:** Im Modell nicht, wenn sie aus einem einheitlichen Anlass stammen: Dann ist der Gesamtwert die Summe (OGH RS0096174, so gelesen in `StGB.Korruption`; `gesamtwert_cons`), und ein weiterer
+**Antwort:** Im Modell nicht, wenn sie aus einem einheitlichen Anlass stammen: Dann ist der Gesamtwert die Summe (Lesart nach OGH RS0096174, die für §§ 304, 305 und 307 den Zusammenrechnungsgrundsatz des § 29 ablehnt, aber bei einheitlichem Vorsatz, demselben Anlass und demselben Geschenkgeber zusammenzählt; `gesamtwert_cons`), und ein weiterer
 Vorteil macht den Rahmen nie milder (`rahmen_mit_weiterem_vorteil`). Beispiel: 3 × 1 500 Euro ergeben 4 500 Euro, also sechs Monate bis fünf Jahre statt höchstens drei Jahre.
-Stammen sie aus verschiedenen Anlässen, rechnet das Modell nicht zusammen (nicht modelliert). -/
+Das setzt voraus, dass die drei Vorteile aus einem einheitlichen Vorsatz vom selben Geber stammen. Stammen sie aus verschiedenen Anlässen, rechnet das Modell nicht zusammen (nicht modelliert). -/
 theorem frage_mehrere_geschenke :
     gesamtwert [150000, 150000, 150000] = 450000 ∧
     rahmenNachWert staffelPflichtwidrig (gesamtwert [150000, 150000, 150000]) = ⟨6, 60⟩ ∧
