@@ -25,6 +25,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abfragen am 15. 12. 2026, jeweils Justiz, mit Text: § 294 (129 Treffer), § 295 (13), § 297 (73), § 297a (33), § 298 (13), § 300 (38): je die ersten zehn gelesen; § 292 (3 Treffer), § 293 (8), § 296 (8), § 299 (2): alle gelesen; § 291: 0 Treffer. Nicht abgefragt: die übrigen Treffer, VwGH und VfGH. Zu § 300 betrifft ein Teil der gelesenen Treffer (lex rei sitae: RS0010019, RS0009267, RS0010008, RS0045093) das Kollisionsrecht und nicht das Kellereigentum; als Beleg nicht verwendet (der Zusammenhang mit der Nummer ist nicht geprüft).
 * **§ 294, OGH RS0003689** (`ECLI:AT:OGH0002:1959:RS0003689`): »Zubehör im Sinne der §§ 294 - 297 ABGB sind körperliche Sachen, die, ohne Bestandteil des unbeweglichen Gutes zu sein, nach dem Gesetz oder dem Willen des Eigentümers zum anhaltenden Gebrauch der Hauptsache bestimmt sind und zu ihr in räumliche Beziehung gebracht wurden.« **RS0003765** (`ECLI:AT:OGH0002:1961:RS0003765`): Zubehör einer Liegenschaft seien körperliche Sachen, die, ohne Bestandteil zu sein, nach dem Gesetz oder dem Willen des Eigentümers zum anhaltenden Gebrauch der Hauptsache bestimmt sind. **RS0127633** (`ECLI:AT:OGH0002:2012:RS0127633`): »Die räumliche Nähe bildet neben der Widmung eine selbständige Voraussetzung für die Zubehöreigenschaft. Maßgeblich ist hier jedoch stets die Verkehrsauffassung.« **RS0009833** (`ECLI:AT:OGH0002:1971:RS0009833`): »Für die Zubehörseigenschaft ist grundsätzlich Identität des Eigentums von Hauptsache und Nebensache Voraussetzung«. **RS0009825** (`ECLI:AT:OGH0002:1986:RS0009825`): »Zubehör teilt nur im Zweifel das rechtliche Schicksal der Hauptsache«. **RS0009877**: »Selbständiger Bestandteil und Zubehör stehen einander rechtlich gleich.« **RS0009891**, **RS0009914**, **RS0009909**: Bestandteile, selbständige und unselbständige; für die Unterscheidung sei »die wirtschaftliche Möglichkeit der Absonderung und Wiederherstellung einer selbständigen Sache entscheidend. Eine erdfeste, mauerfeste, nietfeste und nagelfeste Verbindung hat noch nicht die Schaffung eines unselbständigen Bestandteiles zur Folge.« (`ECLI:AT:OGH0002:1958:RS0009909`).
+* **§ 294, OGH RS0003780** (`ECLI:AT:OGH0002:1966:RS0003780`, nachgezogen mit EO Paket 13): »Als Zubehör einer Liegenschaft widmen kann der Eigentümer der Fahrnisse, auch wenn er nicht Alleineigentümer der Liegenschaft ist; es bedarf hiebei keiner Übergabe der Fahrnisse an den Liegenschaftsmiteigentümer.« Gerechnet in `istZugehoerMit294` (Eingabe: Eigentümer der Nebensache ist Miteigentümer der Hauptsache).
 * **§ 295, OGH RS0002860** (`ECLI:AT:OGH0002:1936:RS0002860`): »Die in Grund und Boden verwurzelten Pflanzen sind als Zuwachs ein Bestandteil der Liegenschaft.« **RS0000744** (`ECLI:AT:OGH0002:1980:RS0000744`): »Erst mit der Absonderung vom Grunde werden derartige Bodenbestandteile selbständige Sachen, wobei es gleichgültig ist, durch wen und auf welche Weise die Trennung vorgenommen worden ist.« **RS0009832** (`ECLI:AT:OGH0002:1982:RS0009832`): »Vor der Absonderung sind Früchte nicht sonderrechtsfähig.« **RS0000743**: Bäume seien, solange nicht abgesondert, keine selbständigen Sachen und könnten nicht Gegenstand einer Eigentumsübertragung an Dritte sein.
 * **§ 296, OGH RS0002876** (`ECLI:AT:OGH0002:1934:RS0002876`): »Der am Zuschlagstage auf der zwangsweise versteigerten Liegenschaft vorhandene Vorrat an abgesonderten Früchten und Vorräten ist insoweit als ein vom Ersteher mit dem Zuschlag erworbenes Zubehör anzusehen, als der Vorrat zur ordentlichen Bewirtschaftung der Liegenschaft erforderlich ist.« **RS0009842** (`ECLI:AT:OGH0002:1952:RS0009842`): »Möbel sind nicht Zubehör eines landwirtschaftlichen Gutes anzusehen.« **RS0009823**: Zubehör, das mit einer Liegenschaft veräußert wird, gehe als unbewegliche Sache mit der Verbücherung ins Eigentum des Erwerbers über (zu § 293 und § 296). Weitere (RS0002767, RS0003666, RS0003807, RS0003783, RS0009839): nicht modelliert.
 * **§ 297, OGH RS0009865** (`ECLI:AT:OGH0002:1980:RS0009865`): Entscheidend dafür, ob ein Gebäude kraft Gesetzes zum unselbstständigen Bestandteil des Grundes und damit Eigentum des Liegenschaftseigentümers wird, sei »nicht, ob es ohne wesentliche Zerstörung der Substanz wieder demontiert werden kann, sondern die Belassungsabsicht des Erbauers. Es kommt dabei nicht auf die (unkontrollierbare) innere Absicht der Erbauers, sondern deren äußeren Erscheinungsbild an«. **RS0011252** (`ECLI:AT:OGH0002:1983:RS0011252`): »Das Fehlen der Belassungsabsicht muss äußerlich erkennbar sein.« **RS0009939** (`ECLI:AT:OGH0002:1956:RS0009939`): »Der Grundsatz des § 297 ABGB, dass das Eigentum an dem auf fremden Grund errichteten Gebäude dem Grundeigentümer zufalle, schlägt dann nicht durch, wenn das Gebäude nicht in der Absicht aufgeführt wurde, auf dem Grund zu bleiben (Superädifikat).« **RS0009950** (`ECLI:AT:OGH0002:1972:RS0009950`): »Bauwerke auf fremdem Grund gelten, auch wenn einzelne Bestimmungen über unbewegliche Sachen Anwendung finden, grundsätzlich als bewegliche Sachen«. **RS0009887**: Ob eine Ausnahme vom Grundsatz »superficies solo cedit« vorliege, habe die Partei zu behaupten und zu beweisen, die sich darauf beruft; Kelleranlagen (Luftschutzstollen) würden nur durch Eröffnung einer besonderen Grundbuchseinlage zu unbeweglichen Sachen. **RS0009946**: Bauwerke, die stets und dauernd mit den verbauten Grundstücken verbunden bleiben sollen, seien keine Superädifikate, sondern Liegenschaftszugehör im Sinne des § 297. **RS0009821**: »Ein Kachelofen ist eine unbewegliche Sache.«
@@ -75,6 +76,7 @@ Abfragen am 15. 12. 2026, jeweils Justiz, mit Text: § 294 (129 Treffer), § 295
 
 * **§ 293: Eine Sache ist unbeweglich, wenn sie nicht ohne Verletzung der Substanz versetzt werden kann oder Zugehör einer unbeweglichen Sache ist; beweglich nur, wenn beides nicht zutrifft (`unbeweglich293_gdw`, `zugehoer_unbeweglich293`).**
 * **§ 294: Nach dem Wortlaut ist Zugehör der Zuwachs oder die bestimmte Nebensache, nach der Rechtsprechung nur die Nebensache, die nicht Bestandteil, räumlich zugeordnet und regelmäßig im gleichen Eigentum ist (`istZugehoer294`, `zubehoer_engeres294`, `lesarten294_weichen_ab_gdw`).**
+* **§ 294 mit RS0003780, nachgezogen mit EO Paket 13: Nach der Rechtsprechung genügt statt des gleichen Eigentums, dass der Eigentümer der Nebensache Miteigentümer der Hauptsache ist (`istZugehoerMit294`, `miteigentum294`, `miteigentum_beispiel294`). `istZugehoer294` ist die Variante ohne Miteigentum und rechnet wie bisher; § 140 Abs 3 EO (`Schaetzung140.zubehoer140`) und § 252 EO (`Unpfaendbar250.zubehoer252`) rufen die Variante mit der Eingabe auf.** Mutationstest (Option `--def` für `istZugehoerMit294` und `istZugehoer294`, `-j 1`): 8 Mutanten, 8 gültig, 8 getötet.
 * **§ 295: Erzeugnisse, Fische und Wild sind bis zur Absonderung unbeweglich und nicht sonderrechtsfähig; gleichgültig ist, wer sie abgesondert hat (`unbeweglich295_gdw`, `selbstaendig295_gdw`, `gleichgueltig_durch_wen295`).**
 * **§ 296: Vorräte, Vieh und Geräte gelten als unbeweglich, soweit sie für den ordentlichen Wirtschaftsbetrieb erforderlich sind; der Überschuss bleibt beweglich, und Sachen anderer Art (etwa Möbel) fallen nicht darunter (`anteil296_hoechstens_erforderlich`, `anteil296_hoechstens_vorhanden`, `anteil_und_rest296`, `moebel_nicht_unbeweglich296`).**
 * **§ 297: Ein Bauwerk ist unbeweglich, wenn es in der Absicht aufgeführt ist, dauernd auf dem Grund zu bleiben, sonst ist es ein Superädifikat (`zuordnung297_gdw`, `zuordnung297_ohne_absicht`); die Lesarten der Absicht und der Festigkeit weichen genau bei Auseinanderfallen der Merkmale ab (`lesarten297_absicht_weichen_ab_gdw`, `lesarten297_fest_weichen_ab_gdw`).**
@@ -97,7 +99,7 @@ Abfragen am 15. 12. 2026, jeweils Justiz, mit Text: § 294 (129 Treffer), § 295
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 291–300 ABGB, OGH RS0000744, RS0002860, RS0002876, RS0003689, RS0003765, RS0009825, RS0009832, RS0009833, RS0009842, RS0009865, RS0009909, RS0009939, RS0009950, RS0009958, RS0009966, RS0009970, RS0009972, RS0009981, RS0009982, RS0011252, RS0127633, RS0130570, RS0135429 | `lesarten294_weichen_ab_gdw`, `anteil296_hoechstens_erforderlich`, `lesarten297_absicht_weichen_ab_gdw`, `lesarten297_fest_weichen_ab_gdw`, `anmerkung297a_hemmung`, `voraussetzungen300_gdw`
+-- Modultabelle: §§ 291–300 ABGB, OGH RS0000744, RS0002860, RS0002876, RS0003689, RS0003765, RS0003780, RS0009825, RS0009832, RS0009833, RS0009842, RS0009865, RS0009909, RS0009939, RS0009950, RS0009958, RS0009966, RS0009970, RS0009972, RS0009981, RS0009982, RS0011252, RS0127633, RS0130570, RS0135429 | `lesarten294_weichen_ab_gdw`, `miteigentum294`, `anteil296_hoechstens_erforderlich`, `lesarten297_absicht_weichen_ab_gdw`, `lesarten297_fest_weichen_ab_gdw`, `anmerkung297a_hemmung`, `voraussetzungen300_gdw`
 
 namespace AustrianLawLean.ABGB.SachenBeweglichkeit
 
@@ -148,20 +150,44 @@ structure Verbindung294 where
   gleicherEigentuemer : Bool
   deriving DecidableEq, Repr
 
-/-- § 294 Satz 2 und RS0003689, RS0009833, RS0127633: Ist die Sache Zugehör? Nach dem Wortlaut genügt Zuwachs oder bestimmte
-    Nebensache; nach der Rechtsprechung muss die Nebensache bestimmt, kein Bestandteil, räumlich zugeordnet und im gleichen Eigentum
-    sein. -/
-def istZugehoer294 (l : LesartZugehoer294) (v : Verbindung294) : Bool :=
+/-- § 294 Satz 2 und RS0003689, RS0009833, RS0127633, RS0003780: Ist die Sache Zugehör, wenn bekannt ist, ob ihr Eigentümer
+    Miteigentümer der Hauptsache ist (Tatsache)? Nach dem Wortlaut genügt Zuwachs oder bestimmte Nebensache; nach der Rechtsprechung
+    muss die Nebensache bestimmt, kein Bestandteil und räumlich zugeordnet sein und demselben Eigentümer gehören oder ihrem Eigentümer,
+    der Miteigentümer der Hauptsache ist (RS0003780: widmen kann der Eigentümer der Fahrnisse, ‚auch wenn er nicht Alleineigentümer der
+    Liegenschaft ist‘). -/
+def istZugehoerMit294 (l : LesartZugehoer294) (v : Verbindung294) (miteigentuemer : Bool) : Bool :=
   match l with
   | .wortlaut => v.istZuwachs || v.nebensacheBestimmt
   | .zubehoerNachRechtsprechung =>
-      v.nebensacheBestimmt && !v.istBestandteil && v.raeumlicheBeziehung && v.gleicherEigentuemer
+      v.nebensacheBestimmt && !v.istBestandteil && v.raeumlicheBeziehung && (v.gleicherEigentuemer || miteigentuemer)
+
+/-- § 294 Satz 2 und RS0003689, RS0009833, RS0127633: Ist die Sache Zugehör, wenn ihr Eigentümer nicht Miteigentümer der Hauptsache
+    ist? Nach dem Wortlaut genügt Zuwachs oder bestimmte Nebensache; nach der Rechtsprechung muss die Nebensache bestimmt, kein
+    Bestandteil, räumlich zugeordnet und im gleichen Eigentum sein (`istZugehoerMit294` ohne Miteigentum). -/
+def istZugehoer294 (l : LesartZugehoer294) (v : Verbindung294) : Bool :=
+  istZugehoerMit294 l v false
+
+/-- RS0003780 (für alle Lesarten und Verbindungen): Ohne Miteigentum rechnet `istZugehoerMit294` wie `istZugehoer294`; mit
+    Miteigentum ändert sich nur die Lesart der Rechtsprechung, und zwar genau so, als gehörten Haupt- und Nebensache demselben
+    Eigentümer. Der Wortlaut hängt vom Miteigentum nicht ab. -/
+theorem miteigentum294 (l : LesartZugehoer294) (v : Verbindung294) :
+    istZugehoerMit294 l v false = istZugehoer294 l v ∧
+    istZugehoerMit294 l v true = istZugehoer294 l { v with gleicherEigentuemer := true } ∧
+    istZugehoerMit294 .wortlaut v true = istZugehoer294 .wortlaut v := by
+  obtain ⟨z, n, b, r, g⟩ := v
+  cases l <;> cases z <;> cases n <;> cases b <;> cases r <;> cases g <;> decide
+
+/-- RS0003780: Eine bestimmte, räumlich zugeordnete Nebensache, die nicht dem Alleineigentümer der Liegenschaft gehört, sondern einem
+    ihrer Miteigentümer, ist Zubehör nach der Rechtsprechung; ohne Miteigentum nicht. -/
+theorem miteigentum_beispiel294 :
+    istZugehoerMit294 .zubehoerNachRechtsprechung ⟨false, true, false, true, false⟩ true = true ∧
+    istZugehoerMit294 .zubehoerNachRechtsprechung ⟨false, true, false, true, false⟩ false = false := by decide
 
 /-- Zubehör im Sinne der Rechtsprechung ist immer auch Zugehör im Sinne des Wortlauts. -/
 theorem zubehoer_engeres294 (v : Verbindung294) (h : istZugehoer294 .zubehoerNachRechtsprechung v = true) :
     istZugehoer294 .wortlaut v = true := by
   obtain ⟨z, n, b, r, g⟩ := v
-  cases z <;> cases n <;> cases b <;> cases r <;> cases g <;> simp_all [istZugehoer294]
+  cases z <;> cases n <;> cases b <;> cases r <;> cases g <;> simp_all [istZugehoer294, istZugehoerMit294]
 
 /-- Die Lesarten weichen genau dann ab, wenn die Sache nach dem Wortlaut Zugehör ist, aber die Voraussetzungen der Rechtsprechung
     nicht erfüllt: Zuwachs ohne Nebensachenbestimmung, oder Bestandteil, ohne räumliche Beziehung oder mit fremdem Eigentum. -/
@@ -170,7 +196,7 @@ theorem lesarten294_weichen_ab_gdw (v : Verbindung294) :
       (v.istZuwachs = true ∨ v.nebensacheBestimmt = true) ∧
       (v.nebensacheBestimmt = false ∨ v.istBestandteil = true ∨ v.raeumlicheBeziehung = false ∨ v.gleicherEigentuemer = false) := by
   obtain ⟨z, n, b, r, g⟩ := v
-  cases z <;> cases n <;> cases b <;> cases r <;> cases g <;> simp [istZugehoer294]
+  cases z <;> cases n <;> cases b <;> cases r <;> cases g <;> simp [istZugehoer294, istZugehoerMit294]
 
 /-- RS0002860: Eine verwurzelte Pflanze ist Zuwachs und Bestandteil: nach dem Wortlaut Zugehör, nach der Rechtsprechung kein Zubehör. -/
 theorem baum_beispiel294 :
