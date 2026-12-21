@@ -203,6 +203,8 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text, unter der geltenden Nummer, er
 
 Das Modul `Zuschlag182` bildet §§ 182 bis 187a EO in Definitionen und Sätzen ab; alle Sätze sind vollständig bewiesen.
 
+* **§ 183 Abs 3 Satz 3 mit § 195 Abs 1 (`zuschlag183_beispiele`, `Ueberbot195.zulaessig195_wie_183`):** ‚Ist ein Überbot zulässig‘ rechnet `schritt183` aus Meistbot und Schätzwert mit der Schwelle `unterDreiViertel195` (nachgezogen mit EO Paket 12; vorher war die Zulässigkeit eine Tatsache, und `EO.Ueberbot195` rechnete dieselbe Schwelle getrennt).
+
 * **§ 182 Abs 1 Satz 2 (`bedacht182_nur_im_termin`):** Für alle Erklärungen außer den sonstigen: was nicht im Termin vorgebracht wird, ist nicht zu berücksichtigen.
 * **§ 183 Abs 1 Satz 4 und § 190 Abs 2 (`art183_wie_190`):** Für alle Eingaben erlaubt der unter Vorbehalt erteilte Zuschlag die einstweilige Verwaltung wie der erteilte.
 * **§ 183 Abs 3 Satz 4 mit §§ 168 und 170 Abs 3 (`verweis183_wie_168_170`):** Für alle gemeinsamen Eingaben rechnet die Bekanntmachung der Zuschlagserteilung jede Angabe wie `Edikt167.pflicht168` und jede Beilage wie `Edikt167.beilage170`; ohne Erteilung nichts.
@@ -224,6 +226,8 @@ Das Modul `Zuschlag182` bildet §§ 182 bis 187a EO in Definitionen und Sätzen 
 ## Mutationstest
 
 Werkzeug `tools/mutiere.py` mit `-j 1`, Verzeichnis `~/scratch/mut/eo/Zuschlag182`, in zwei Läufen über alle Definitionen außer den Beispieldaten (`mangel186`, `rekurrent187`, `abwesend187`, `aufhebungBsp187a`). Erster Lauf (§§ 182 bis 185): 72 Mutanten, 62 gültig, 55 getötet, 7 überlebt, 10 ungültig. Zweiter Lauf (§§ 186 bis 187a, nach ersten neuen Fällen in `rekurs187_beispiele`, `frist187a_feiertag` und `aufhebung187a_beispiele`): 81 Mutanten, 62 gültig, 53 getötet, 9 überlebt, 19 ungültig. Ungültig heißt jeweils Typfehler im Mutanten (kein paralleler Build). Danach neue Fälle in `z1Mangel184_grenze` (Termin am Tag der Aufnahme), `erteilung183_beispiele` (am Tag des Termins), `zuschlag183_beispiele` (Meistbot), `versagung186_wortlaut_und_rechtsprechung` (Beeinträchtigung offen) und `rekurs187_beispiele` (anderer Anwesender rügt die Erteilung); Nachlauf `--def versagungNach186 --def rekursNach187 --def z1Mangel184 --def achtTage183 --def schritt183`: 59 Mutanten, 48 gültig, 48 getötet, 0 überlebt, 11 ungültig. Die verbleibenden zehn Überlebenden sind gleichwertig:
+
+Nachlauf 21. Dezember 2026 nach der Umstellung von `schritt183` auf Meistbot und Schätzwert (`--def schritt183 --def unterDreiViertel195`, `-j 1`): 17 Mutanten, 17 gültig, 17 getötet, 0 überlebt, 0 ungültig.
 
 * `befragung182`, `beschluss185`, `versagung186` und `rekurs187` mit vertauschten Sichten: `beide5b` ist symmetrisch.
 * `beschluss185` mit verneintem Widerspruch in der Rechtsprechungs-Sicht: diese Sicht gibt in beiden Fällen ‚nicht geregelt‘.
@@ -450,16 +454,20 @@ inductive Schritt183 where
   | ueberbot
   deriving DecidableEq, Repr
 
-/-- **§ 183 Abs 3 Satz 1 bis 3 und Abs 5:** Ist der Schritt nach der Erteilung des Zuschlags (Tatsache) zu setzen? Bekanntmachung und Angabe des Meistbots: Pflicht (`besteht`); die Anmerkung ‚im Grundbuch‘: beim Anteil, beim Superädifikat und beim Baurecht über § 238 (`Versteigerung133.liegenschaft238`); Frist und Mindestbetrag des Überbots, ‚Ist ein Überbot zulässig‘ (Tatsache): `besteht`, sonst nicht genannt. Ohne Erteilung sagt Abs 3 nichts. Abs 5: gleich, ob der Zuschlag unter Abweisung eines Widerspruchs erteilt wurde (der Widerspruch ist keine Eingabe).
+/-- **Schwelle des § 195 Abs 1:** Erreicht das Meistbot (Cent), für das der Zuschlag erteilt wurde, drei Viertel des Schätzungswertes der Liegenschaft und des Zubehörs (Cent) nicht? Genau dann, wenn das Vierfache des Meistbots kleiner ist als das Dreifache des Schätzwerts (ohne Rundung). Steht hier, damit § 183 Abs 3 Satz 3 (‚Ist ein Überbot zulässig‘) die Schwelle rechnet; die Zulässigkeit des Überbots selbst bildet `Ueberbot195.zulaessigNach195` ab. -/
+def unterDreiViertel195 (meistbot schaetzwert : Nat) : Bool :=
+  decide (4 * meistbot < 3 * schaetzwert)
+
+/-- **§ 183 Abs 3 Satz 1 bis 3 und Abs 5:** Ist der Schritt nach der Erteilung des Zuschlags (Tatsache) zu setzen? Bekanntmachung und Angabe des Meistbots: Pflicht (`besteht`); die Anmerkung ‚im Grundbuch‘: beim Anteil, beim Superädifikat und beim Baurecht über § 238 (`Versteigerung133.liegenschaft238`); Frist und Mindestbetrag des Überbots, ‚Ist ein Überbot zulässig‘: gerechnet mit der Schwelle des § 195 Abs 1 aus Meistbot und Schätzwert (`unterDreiViertel195`); darunter `besteht`, sonst nicht genannt. Ohne Erteilung sagt Abs 3 nichts. Abs 5: gleich, ob der Zuschlag unter Abweisung eines Widerspruchs erteilt wurde (der Widerspruch ist keine Eingabe).
     * @key p183/abs3/satz1
     * @key p183/abs3/satz2
     * @key p183/abs3/satz3
     * @key p183/abs5 -/
-def schritt183 (g : Gegenstand97) (erteilt ueberbotZulaessig : Bool) : Schritt183 → Ausgang
+def schritt183 (g : Gegenstand97) (erteilt : Bool) (meistbot schaetzwert : Nat) : Schritt183 → Ausgang
   | .bekanntmachung => if erteilt then .besteht else .nichtGeregelt
   | .anmerkung => if erteilt then liegenschaft238 g .besteht else .nichtGeregelt
   | .meistbot => if erteilt then .besteht else .nichtGeregelt
-  | .ueberbot => if erteilt && ueberbotZulaessig then .besteht else .nichtGeregelt
+  | .ueberbot => if erteilt && unterDreiViertel195 meistbot schaetzwert then .besteht else .nichtGeregelt
 
 /-- Worauf § 183 Abs 3 Satz 4 für die Bekanntmachung der Zuschlagserteilung verweist. -/
 inductive Verweis183 where
@@ -851,10 +859,10 @@ theorem zuschlag183_beispiele :
     wirksamerklaerung183 .vorbehalten .ja = .besteht ∧ wirksamerklaerung183 .vorbehalten .offen = .offen ∧
     wirksamerklaerung183 .erteilt .ja = .nichtGeregelt ∧
     bezeichnung183 .ersteher = .besteht ∧ bezugnahme183 .zubehoer = .besteht ∧ bezugnahme183 .bedingungen = .besteht ∧ bezugnahme183 .ersteher = .nichtGeregelt ∧
-    schritt183 .liegenschaft true false .anmerkung = .besteht ∧ schritt183 (.anteil false) true false .anmerkung = .offen ∧
-    schritt183 .liegenschaft true false .ueberbot = .nichtGeregelt ∧ schritt183 .liegenschaft true true .ueberbot = .besteht ∧
-    schritt183 .liegenschaft false true .bekanntmachung = .nichtGeregelt ∧
-    schritt183 .liegenschaft true false .meistbot = .besteht ∧ schritt183 .liegenschaft false false .meistbot = .nichtGeregelt ∧
+    schritt183 .liegenschaft true 0 0 .anmerkung = .besteht ∧ schritt183 (.anteil false) true 0 0 .anmerkung = .offen ∧
+    schritt183 .liegenschaft true 30000000 40000000 .ueberbot = .nichtGeregelt ∧ schritt183 .liegenschaft true 29999999 40000000 .ueberbot = .besteht ∧
+    schritt183 .liegenschaft false 29999999 40000000 .bekanntmachung = .nichtGeregelt ∧ schritt183 .liegenschaft false 29999999 40000000 .ueberbot = .nichtGeregelt ∧
+    schritt183 .liegenschaft true 0 0 .meistbot = .besteht ∧ schritt183 .liegenschaft false 0 0 .meistbot = .nichtGeregelt ∧
     zeitung183 true = .besteht ∧ zeitung183 false = .nichtGeregelt := by decide
 
 /-- **§ 183 Abs 3 Satz 4 (Umfang des Verweises, für alle gemeinsamen Eingaben):** Nach der Erteilung rechnet die Bekanntmachung des Zuschlags jede Angabe wie § 168 für das Edikt und jede Beilage wie § 170 Abs 3; ohne Erteilung sagt Satz 4 nichts. -/

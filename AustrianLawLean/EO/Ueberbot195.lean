@@ -148,14 +148,14 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text: § 195 (11 Treffer, alle geles
 * **‚von dem Tag der Erteilung des Zuschlags an‘ (§ 199 Abs 2):** der Zuschlag im Termin oder der an den Überbieter: `Lesart199`, beide gerechnet (`ersteher199_lesarten`).
 * **Wirksamkeit ohne Sicherheit (§ 196 Abs 1 Satz 3):** ‚wird wirksam, wenn‘ ohne ‚nur‘: ohne Leistung ‚nicht geregelt‘ (`wirksam196`); zugelassen wird nach § 198 Abs 1 Satz 2 nur ein wirksames Überbot (`zulassung198`).
 * **Bargeld (§ 196 Abs 1 Satz 2):** Anders als das Vadium nach § 179 Abs 1 (nur Sparurkunden, `Termin177.geeignet179`) genügt für das Überbot auch Bargeld (`tauglich196`).
-* **Viertel und drei Viertel:** ohne Rundung über Vielfache gerechnet (`unterDreiViertel195`, `reichtPreis195`, `tauglich196`); der bekannt zu machende Mindestbetrag ist auf Cent aufgerundet (`mindestpreis195`, `reichtPreis195_gdw`).
+* **Viertel und drei Viertel:** ohne Rundung über Vielfache gerechnet (`Zuschlag182.unterDreiViertel195`, `reichtPreis195`, `tauglich196`); der bekannt zu machende Mindestbetrag ist auf Cent aufgerundet (`mindestpreis195`, `reichtPreis195_gdw`).
 * **Fristen ohne Verschiebungsregel:** Ob ein Fristende an einem freien Tag rückt, sagt die EO für §§ 196, 197 und 199 nicht: offener Rahmen (`Saeumnis55a.fristEnde56`, `Zuschlag182.achtTage183`).
 * **Gleichstand (§ 198 Abs 1 Satz 2):** Gleicher Preis und gleicher Zeitpunkt des Einlangens: das Zuvorkommen entscheidet nicht, `offen` (`zulassung198`).
 * **‚Liegenschaft‘ und § 238:** Anmerkung im Grundbuch und Übergabe der Liegenschaft (§ 199 Abs 1 Satz 4, Abs 4 Satz 2) beim Anteil, beim Superädifikat und beim Baurecht über `Versteigerung133.liegenschaft238`.
 
 ## Befunde
 
-* **Schwelle und Bekanntmachung (`zulaessig195_wie_183`):** Für alle Eingaben ist das Überbot genau dann zulässig, wenn nach § 183 Abs 3 Satz 3 Frist und Mindestbetrag bekannt zu machen sind; der Mindestbetrag ist der kleinste reichende Preis (`reichtPreis195_gdw`).
+* **Schwelle und Bekanntmachung (`zulaessig195_wie_183`):** Die Schwelle des § 195 Abs 1 steht in `Zuschlag182.unterDreiViertel195` (nachgezogen mit EO Paket 12, damit § 183 Abs 3 Satz 3 sie ohne Import-Zyklus rechnet). Für alle Eingaben ist das Überbot genau dann zulässig, wenn nach § 183 Abs 3 Satz 3 Frist und Mindestbetrag bekannt zu machen sind; der Mindestbetrag ist der kleinste reichende Preis (`reichtPreis195_gdw`).
 * **Ordnungsstrafe wie § 180 (`strafe196_wie_180`):** Für jeden Betrag ist der Rahmen der Ordnungsstrafe nach § 196 Abs 1 Satz 5 derselbe wie nach § 180 Abs 1 Satz 2.
 * **Höchstens ein Überbieter (`vorrang198_asymm`):** Der Vorrang nach Preis und Zuvorkommen ist für alle Überbote asymmetrisch.
 * **Bekanntmachung und Anmerkung wie § 183 (`schritt199_wie_183`):** für alle Gegenstände.
@@ -197,15 +197,10 @@ open AustrianLawLean.EO.Verwaltung188 (Massnahme188 Wegfall192 Zuschlag190 Antra
 
 /-! ## Voraussetzungen des Überbots (§ 195) -/
 
-/-- **§ 195 Abs 1 (Schwelle):** Erreicht das Meistbot (Cent), für das der Zuschlag erteilt wurde, drei Viertel des Schätzungswertes der Liegenschaft und des Zubehörs (Cent) nicht? Genau dann, wenn das Vierfache des Meistbots kleiner ist als das Dreifache des Schätzwerts (ohne Rundung).
-    * @key p195/abs1 -/
-def unterDreiViertel195 (meistbot schaetzwert : Nat) : Bool :=
-  decide (4 * meistbot < 3 * schaetzwert)
-
-/-- **§ 195 Abs 1 (je Sicht):** Kann die Versteigerung durch ein Überbot unwirksam gemacht werden? Erreicht das Meistbot drei Viertel des Schätzwerts nicht (`unterDreiViertel195`): `besteht` (‚kann … wenn‘). Sonst nach dem **Wortlaut** ‚nicht geregelt‘ (kein ‚nur‘), nach der **Rechtsprechung** `ausgeschlossen` (OGH RS0002911: ‚nur unter den Voraussetzungen des § 195 Abs 1 EO zulässig‘).
+/-- **§ 195 Abs 1 (je Sicht):** Kann die Versteigerung durch ein Überbot unwirksam gemacht werden? Erreicht das Meistbot drei Viertel des Schätzwerts nicht (`Zuschlag182.unterDreiViertel195`): `besteht` (‚kann … wenn‘). Sonst nach dem **Wortlaut** ‚nicht geregelt‘ (kein ‚nur‘), nach der **Rechtsprechung** `ausgeschlossen` (OGH RS0002911: ‚nur unter den Voraussetzungen des § 195 Abs 1 EO zulässig‘).
     * @key p195/abs1 -/
 def zulaessigNach195 (s : Sicht5b) (meistbot schaetzwert : Nat) : Ausgang :=
-  if unterDreiViertel195 meistbot schaetzwert then .besteht
+  if Zuschlag182.unterDreiViertel195 meistbot schaetzwert then .besteht
   else match s with
     | .wortlaut => .nichtGeregelt
     | .rechtsprechung => .ausgeschlossen
@@ -623,11 +618,11 @@ theorem zulaessig195_grenze :
     zulaessigNach195 .rechtsprechung 30000000 40000000 = .ausgeschlossen ∧
     zulaessig195 30000000 40000000 = .offen := by decide
 
-/-- **§ 195 Abs 1 und § 183 Abs 3 Satz 3 (für alle Eingaben):** Das Überbot ist nach `zulaessig195` genau dann zulässig, wenn mit der Schwelle `unterDreiViertel195` als ‚Ist ein Überbot zulässig‘ die Frist und der Mindestbetrag nach `Zuschlag182.schritt183` bekannt zu machen sind. -/
+/-- **§ 195 Abs 1 und § 183 Abs 3 Satz 3 (für alle Eingaben):** Das Überbot ist nach `zulaessig195` genau dann zulässig, wenn nach `Zuschlag182.schritt183` (mit derselben Schwelle `Zuschlag182.unterDreiViertel195` aus Meistbot und Schätzwert) die Frist und der Mindestbetrag bekannt zu machen sind. -/
 theorem zulaessig195_wie_183 (g : Gegenstand97) (m sw : Nat) :
-    zulaessig195 m sw = .besteht ↔ Zuschlag182.schritt183 g true (unterDreiViertel195 m sw) .ueberbot = .besteht := by
+    zulaessig195 m sw = .besteht ↔ Zuschlag182.schritt183 g true m sw .ueberbot = .besteht := by
   unfold zulaessig195 zulaessigNach195 Zuschlag182.schritt183
-  cases unterDreiViertel195 m sw <;> simp [beide5b]
+  cases Zuschlag182.unterDreiViertel195 m sw <;> simp [beide5b]
 
 /-- **§ 195 Abs 2 Satz 1 (für alle Eingaben):** Der Preis reicht genau dann, wenn er mindestens den Mindestbetrag `mindestpreis195` erreicht. -/
 theorem reichtPreis195_gdw (m p : Nat) : reichtPreis195 m p = true ↔ mindestpreis195 m ≤ p := by
@@ -770,9 +765,9 @@ theorem verstaendigung198_beispiele :
     zuruecknahme198 false false = .nichtGeregelt := by decide
 
 /-- **§ 199 Abs 1 Satz 4 und § 183 Abs 3 Satz 1 (für alle Gegenstände):** Bekanntmachung und Anmerkung nach der rechtskräftigen Überbotsannahme sind beim Gegenstand genau so geboten wie nach der Erteilung des Zuschlags im Versteigerungstermin (`Zuschlag182.schritt183`). -/
-theorem schritt199_wie_183 (g : Gegenstand97) (b : Bool) :
-    schritt199 g true .anmerkung = Zuschlag182.schritt183 g true b .anmerkung ∧
-    schritt199 g true .bekanntmachung = Zuschlag182.schritt183 g true b .bekanntmachung := by
+theorem schritt199_wie_183 (g : Gegenstand97) (m sw : Nat) :
+    schritt199 g true .anmerkung = Zuschlag182.schritt183 g true m sw .anmerkung ∧
+    schritt199 g true .bekanntmachung = Zuschlag182.schritt183 g true m sw .bekanntmachung := by
   simp [schritt199, Zuschlag182.schritt183]
 
 /-- **§ 199 Abs 1, Beispiele:** Nach der Rechtskraft Aufhebung, Zuschlag und Anmerkung (beim Anteil über § 238 `offen`); vorher nichts. Zustellung an den früheren Ersteher. Kein weiteres Überbot gegen den Zuschlag an den Überbieter. -/
