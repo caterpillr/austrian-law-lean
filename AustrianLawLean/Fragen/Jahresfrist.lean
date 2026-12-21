@@ -26,7 +26,7 @@ theorem frage_104_jahre (d : Grundlagen.Datum) (hd : d.gueltig = true) (h2000 : 
 
 open Grundlagen.Datum in
 /-- **Frage:** Sind 400 Jahre rechnerisch immer mindestens 146 097 Tage lang (97 Schaltjahre)?
-    **Antwort:** Ja, für jedes gültige Datum ab 2000 (`jahre_laenge_alle`, `jahreUntergrenzeAlle 400`), und weniger kommt
+    **Antwort:** Ja, für jedes gültige Datum ab 2000 (`jahre_laenge_alle`, `jahreUntergrenzeAlle 400`), und diese Länge kommt
     vor: Vom 1. Jänner 2000 bis zum 1. Jänner 2400 sind es genau 146 097 Tage. Ob es auch eine Obergrenze von genau
     146 097 gibt, sagt dieser Satz nicht (`jahre_obergrenze` gibt nur 146 100). -/
 theorem frage_400_jahre (d : Grundlagen.Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
