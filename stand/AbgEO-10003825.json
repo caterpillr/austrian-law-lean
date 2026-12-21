@@ -399,6 +399,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/AbgEO/Forderungen.lean",
+        "AustrianLawLean/EO/Pfaendung294.lean",
         "AustrianLawLean/Faelle/Abgabenexekution.lean"
       ]
     },
@@ -412,7 +413,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/AbgEO/Forderungen.lean"
+        "AustrianLawLean/AbgEO/Forderungen.lean",
+        "AustrianLawLean/EO/Umfang299.lean"
       ]
     },
     {
@@ -426,6 +428,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/AbgEO/Forderungen.lean",
+        "AustrianLawLean/EO/Umfang299.lean",
         "AustrianLawLean/Faelle/Abgabenexekution.lean"
       ]
     },
