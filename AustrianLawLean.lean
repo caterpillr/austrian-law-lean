@@ -635,6 +635,7 @@ import AustrianLawLean.BVG.Nationalrat
 import AustrianLawLean.BVG.ParlamentOrganisation
 import AustrianLawLean.BVG.Rechnungshof
 import AustrianLawLean.BVG.RechnungshofPruefung
+import AustrianLawLean.BVG.RechnungshofPruefungAllaussagen
 import AustrianLawLean.BVG.Regierungsbildung
 import AustrianLawLean.BVG.Schlussbestimmungen
 import AustrianLawLean.BVG.SchuleNeutralitaet
@@ -1390,6 +1391,7 @@ import AustrianLawLean.Fragen.Pickerl
 import AustrianLawLean.Fragen.PraemienAllaussagen
 import AustrianLawLean.Fragen.Produkthaftung
 import AustrianLawLean.Fragen.Raumordnung
+import AustrianLawLean.Fragen.RechnungshofPruefung
 import AustrianLawLean.Fragen.Rechtsanwaltstarif
 import AustrianLawLean.Fragen.Rechtsberufe
 import AustrianLawLean.Fragen.Reisepass
