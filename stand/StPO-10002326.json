@@ -5249,6 +5249,407 @@
       "dateien": [
         "AustrianLawLean/StPO/EntscheidungOghGeschworene.lean"
       ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "352",
+      "dokumentnummer": "NOR40093401",
+      "hash": "sha256:3b33043cec520ffc15889decd57a463d8bc010cc316547da86cf12a1db042187",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/WiederaufnahmeGruende.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "353",
+      "dokumentnummer": "NOR40093403",
+      "hash": "sha256:742cb61bfdd614ab5f934007640b6d8fa6593abafb240a146951267fed8d91e2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/WiederaufnahmeGruende.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "354",
+      "dokumentnummer": "NOR40093404",
+      "hash": "sha256:c677fc24e8b79f35d7dd6f84a24cb63777e11aa9a21f265b849e3f64b7cdb0ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/WiederaufnahmeGruende.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "355",
+      "dokumentnummer": "NOR40173774",
+      "hash": "sha256:1014e2b613b3f9b5de2d4011ce73a685972c66aabb251076723feb689e5a66b8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/WiederaufnahmeGruende.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "356",
+      "dokumentnummer": "NOR40093408",
+      "hash": "sha256:9ad910eb31b75c5638e5b5de503dbe18eb7dd85cfbb1b6088e29a59bebee9315",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/WiederaufnahmeGruende.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "357",
+      "dokumentnummer": "NOR40138171",
+      "hash": "sha256:333d2017e6ef8827b88ac02bea03b0a19f996f54b916c094bc66a0a7e338443c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/WiederaufnahmeVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "358",
+      "dokumentnummer": "NOR40093412",
+      "hash": "sha256:6a2f3cc50e7021c575aee3e62d45e500326d90cc813a06f351c98a85a17a21a5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/WiederaufnahmeVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "360",
+      "dokumentnummer": "NOR12030682",
+      "hash": "sha256:d87331633ebfb1e91ab4e57bbb388fd2b1f681fd7a76a53d31ae17e5142ea8d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/WiederaufnahmeVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "362",
+      "dokumentnummer": "NOR40093413",
+      "hash": "sha256:6252b84263c6746699d3064a22c66a92d8b550762147290c9aa9dc38fe7e0e2f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/WiederaufnahmeVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "363",
+      "dokumentnummer": "NOR40093414",
+      "hash": "sha256:a1a1e02e17b48fa97451958096ddf803ee04b11498b1898ea1d236b026176809",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/WiederaufnahmeVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "363a",
+      "dokumentnummer": "NOR12039115",
+      "hash": "sha256:b06d32c20ff7f6e0aca6b9522affadc9d7857dc0f3a310843ceae41c5484bc9f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/ErneuerungStrafverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "363b",
+      "dokumentnummer": "NOR40093415",
+      "hash": "sha256:3334f638df0b5473e6059bee83861af0907ff129cc64b18477877f1a86bfb917",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/ErneuerungStrafverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "363c",
+      "dokumentnummer": "NOR40093416",
+      "hash": "sha256:3a4b2bd5a9e6046f977cd9eb7280b41b3f8d0e972a648246d08f517867d20925",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/ErneuerungStrafverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "364",
+      "dokumentnummer": "NOR40093419",
+      "hash": "sha256:148fce3c43da7609c7cf4bc5eec690734210eb8fe8db8a594a35eac03d1a58d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/WiedereinsetzungVorigerStand.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "365",
+      "dokumentnummer": "NOR40093420",
+      "ohne_normtext": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/ZuspruchPrivatrechtlicheAnsprueche.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "366",
+      "dokumentnummer": "NOR40093422",
+      "hash": "sha256:ba3dcb05ad0ef7c85c1d993b186fb785ca178a328915d342df3957546ac286d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/ZuspruchPrivatrechtlicheAnsprueche.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "369",
+      "dokumentnummer": "NOR40267199",
+      "hash": "sha256:af3367532cf33ce1eb90e72e48596d926ed47f8780613a4c8e80ed94ecc70488",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/ZuspruchPrivatrechtlicheAnsprueche.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "370",
+      "dokumentnummer": "NOR12030692",
+      "hash": "sha256:53085899af3b944856ecdb7323e032b704341b229438b8135ba4db569b156b39",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/ZuspruchPrivatrechtlicheAnsprueche.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "371",
+      "dokumentnummer": "NOR40093430",
+      "hash": "sha256:2d572de62e9696e601f0624a691e81bb7ba26be17589e87e9375f0eb02ca98ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/ZuspruchPrivatrechtlicheAnsprueche.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "372",
+      "dokumentnummer": "NOR12030694",
+      "hash": "sha256:20a493ea952ba0b0de9efd0a93237c9f7461fec70ad5f27dd727639a747df9f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/ZuspruchPrivatrechtlicheAnsprueche.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "373",
+      "dokumentnummer": "NOR12030695",
+      "hash": "sha256:5121e71099bcd5e9f84f1067018e995bb6ad4bd847fb952f2cff453ffa7a94f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/ZuspruchPrivatrechtlicheAnsprueche.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "374",
+      "dokumentnummer": "NOR12030698",
+      "hash": "sha256:9959355d99e5f5b0074aa8a0910007333856c4b542288dbd71f405de1e72f40f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/ZuspruchPrivatrechtlicheAnsprueche.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "367",
+      "dokumentnummer": "NOR40267197",
+      "hash": "sha256:229239e088b37e70b572ba288e2d51db6ab61525009fd7a26e1a25ebddb5b338",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/RueckstellungOpfer.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "368",
+      "dokumentnummer": "NOR40267198",
+      "hash": "sha256:cb7ab20105f3370a87d31874fffd7bce8c4c366ce3fb630e1fee633d7c6d1a6e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/RueckstellungOpfer.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "373a",
+      "dokumentnummer": "NOR40093435",
+      "hash": "sha256:d4293f648b5fb49149b1c7b4e24890ac80f540a5657da4de1f485ac8cf348ae0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/VorschussBundOpfer.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "373b",
+      "dokumentnummer": "NOR40267200",
+      "hash": "sha256:1c0faa36f9023e8aff64cfa4619da977d0b5d5a4ba0440255b941c53325e0282",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/VorschussBundOpfer.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "375",
+      "dokumentnummer": "NOR40093438",
+      "hash": "sha256:b310b65ceddc5c91780265323803980acbc9d626752c2a16d1c10974af5c87d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/Bedenklichkeitsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "376",
+      "dokumentnummer": "NOR40059299",
+      "hash": "sha256:04e025ecd6384856855fb542346b7a0d85940c2c36c8e9ada958e400fab1b163",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/Bedenklichkeitsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "377",
+      "dokumentnummer": "NOR40267201",
+      "hash": "sha256:6002a7e37fd7758a65937827b7a3c2578f8cddff026531899c351eb7b8980c07",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/Bedenklichkeitsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "378",
+      "dokumentnummer": "NOR40093444",
+      "hash": "sha256:777af93884476699f2a46fc85f9b6938602fccbd603c0d1ca993248a06aaeed1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/Bedenklichkeitsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "379",
+      "dokumentnummer": "NOR40267202",
+      "hash": "sha256:2c7a145813d63ba887bec38dd037a0dee6027711378b9029115fb4d938cd63f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StPO/Bedenklichkeitsverfahren.lean"
+      ]
     }
   ],
   "judikatur": [
