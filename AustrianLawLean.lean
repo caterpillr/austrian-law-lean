@@ -754,6 +754,7 @@ import AustrianLawLean.EO.Bestellung99
 import AustrianLawLean.EO.Bewilligung63
 import AustrianLawLean.EO.Bewilligung7
 import AustrianLawLean.EO.Bewilligungsverfahren54b
+import AustrianLawLean.EO.Edikt167
 import AustrianLawLean.EO.Ediktsdatei71
 import AustrianLawLean.EO.Einstellung128
 import AustrianLawLean.EO.Einstellung148
@@ -772,6 +773,7 @@ import AustrianLawLean.EO.Rekurs65
 import AustrianLawLean.EO.Saeumnis55a
 import AustrianLawLean.EO.Schaetzung140
 import AustrianLawLean.EO.Taetigkeit81
+import AustrianLawLean.EO.Termin177
 import AustrianLawLean.EO.Unterhaltsexekution
 import AustrianLawLean.EO.Verbindung23
 import AustrianLawLean.EO.Verbindung33
@@ -780,6 +782,7 @@ import AustrianLawLean.EO.Versteigerung133
 import AustrianLawLean.EO.Versteigerung84a
 import AustrianLawLean.EO.Verteilung122
 import AustrianLawLean.EO.Verwalter79
+import AustrianLawLean.EO.Verwaltung188
 import AustrianLawLean.EO.Vollstreckungsorgan24
 import AustrianLawLean.EO.Vollzug16
 import AustrianLawLean.EO.Vollzugsort25b
@@ -787,6 +790,7 @@ import AustrianLawLean.EO.Weiterer94
 import AustrianLawLean.EO.Wirkung102
 import AustrianLawLean.EO.Zahlungsunfaehigkeit49a
 import AustrianLawLean.EO.Zahlungsvereinbarung45a
+import AustrianLawLean.EO.Zuschlag182
 import AustrianLawLean.EO.Zustaendigkeit3
 import AustrianLawLean.EO.Zustaendigkeit5b
 import AustrianLawLean.EO.Zwangsverwalter106

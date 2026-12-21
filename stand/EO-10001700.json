@@ -2568,7 +2568,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/EO/Aufschiebung153.lean"
+        "AustrianLawLean/EO/Aufschiebung153.lean",
+        "AustrianLawLean/EO/Verwaltung188.lean"
+      ],
+      "historisch": [
+        "NOR40009530"
       ]
     },
     {
@@ -2977,6 +2981,412 @@
         "AustrianLawLean/EO/Aufschiebung153.lean"
       ],
       "notiz": "EO § 200a idF BGBl. I Nr. 31/2003, Fassung 1. 1. 2004 bis 30. 6. 2021 (aufgehoben durch BGBl. I Nr. 86/2021, heute § 157); nur für die Einordnung der Rechtsprechung zitiert",
+      "ausser_kraft": "2021-06-30"
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "167",
+      "dokumentnummer": "NOR40233719",
+      "hash": "sha256:8c5b787062648ae6c0a653da0b8b11b163ea7deeaa519d1300c08871ecfcb511",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Edikt167.lean"
+      ],
+      "historisch": [
+        "NOR12021090"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "168",
+      "dokumentnummer": "NOR40233720",
+      "hash": "sha256:369c7b70bccbf09369a0da51c2754e040e7903a453796b6488ed512dfee0bb9d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Edikt167.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "169",
+      "dokumentnummer": "NOR40233721",
+      "hash": "sha256:d7283186adac30203fbe05e84b9476acfe4b41f3079aeb537728d45f2a1ccd42",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Edikt167.lean"
+      ],
+      "historisch": [
+        "NOR12021092"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "170",
+      "dokumentnummer": "NOR40233722",
+      "hash": "sha256:f29632e9040dfb3045879ff97284f99536cff7caf8c3c0b6fc06be3efb75bd4e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Edikt167.lean"
+      ],
+      "historisch": [
+        "NOR12021093"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "171",
+      "dokumentnummer": "NOR40009539",
+      "hash": "sha256:962b366ab9c39098cbe31d4abdfca066362cd42ab78b84490368b14aeca438e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Edikt167.lean"
+      ],
+      "historisch": [
+        "NOR12021094"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "172",
+      "dokumentnummer": "NOR40009540",
+      "hash": "sha256:ce2458fc1bdfeb1e1e49261c0a73e6bac1ae80cadd44b695066fc0bcae3a4410",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Edikt167.lean"
+      ],
+      "historisch": [
+        "NOR12021095"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "173",
+      "dokumentnummer": "NOR40233723",
+      "hash": "sha256:ee26335e3c54f26ff03b4f2c59668536620bf1fe26c5b40326c91a0665b4961d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Edikt167.lean"
+      ],
+      "historisch": [
+        "NOR12021096"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "174",
+      "dokumentnummer": "NOR40009544",
+      "hash": "sha256:7a5365f20f5bd6297cecef9320e862ead191da35a4229b5348fb543989233432",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Edikt167.lean"
+      ],
+      "historisch": [
+        "NOR12021097"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "175",
+      "dokumentnummer": "NOR40234073",
+      "hash": "sha256:8586385d53675195b599af1e7a33b305f2d065b4c70d222328e47f9a28f03e88",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Edikt167.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "176",
+      "dokumentnummer": "NOR40237088",
+      "hash": "sha256:b7f8b726f621bddd4591430ead48869eb02f7c0f244423c991f4113e9d5559d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Edikt167.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "177",
+      "dokumentnummer": "NOR40233725",
+      "hash": "sha256:804adaebec33635d56abf37000f105bed029912db1122a79da1311bc08964c44",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Termin177.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "178",
+      "dokumentnummer": "NOR40233726",
+      "hash": "sha256:7402f8709318b4fa1526a0e10cd4d5ee2bcdcf2f51bacf79e37a49673f210748",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Termin177.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "179",
+      "dokumentnummer": "NOR40233698",
+      "hash": "sha256:2c54133ac13f7b8957c254a75038c13be707206c42399902c4aabe3d1b8e2357",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Termin177.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "180",
+      "dokumentnummer": "NOR40233699",
+      "hash": "sha256:4306dcb7c9912bb9bc073594dad43c8dae9d7f51c1b8cca940345b09a83bc794",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Termin177.lean",
+        "AustrianLawLean/EO/Zuschlag182.lean"
+      ],
+      "historisch": [
+        "NOR40009551"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "181",
+      "dokumentnummer": "NOR40233700",
+      "hash": "sha256:b8f72c26dd59ee3dbcb7d21c7e4ed3d8c7824fa0ec99f77e125e6118cc63873f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Termin177.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "188",
+      "dokumentnummer": "NOR40233728",
+      "hash": "sha256:ab341c9b284504ffec3de8e890a16fa97ce332e8c02dc5f9bb5fdff675f3a2cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Verwaltung188.lean"
+      ],
+      "historisch": [
+        "NOR40009561"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "189",
+      "dokumentnummer": "NOR40234080",
+      "hash": "sha256:b075bc0adbf62567949fac50c3151b3e728e8f11d1dc715111b14dacd79a3a33",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Verwaltung188.lean"
+      ],
+      "historisch": [
+        "NOR40009562"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "190",
+      "dokumentnummer": "NOR40233715",
+      "hash": "sha256:8ed6105d977a9cf2abddf7252c7da1d9cf54edd9a7b2801d4cb2f5cccc86da90",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Verwaltung188.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "191",
+      "dokumentnummer": "NOR40233716",
+      "hash": "sha256:825db1d77f3619bb59479abfb88c88249964867a427666a4146701d85f9e33ba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Verwaltung188.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "192",
+      "dokumentnummer": "NOR40233717",
+      "hash": "sha256:1815f50273107a57f85ae7aa19b1915b3cf8f5217e89660be17e29528db0e7f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Verwaltung188.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "182",
+      "dokumentnummer": "NOR40237089",
+      "hash": "sha256:81ccfafbda922b5eb1adfb2ad16de86526cbffa9810aae9db0bfba40b9ec064f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Zuschlag182.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "183",
+      "dokumentnummer": "NOR40237090",
+      "hash": "sha256:451ce4ec159f91c23f2c7ff5c6744c614fa47ccb1cf74c4e71b10eaf8f9e7bd0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Zuschlag182.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "184",
+      "dokumentnummer": "NOR40234075",
+      "hash": "sha256:c4984652628a0438c5b438011fac4602b3d6a7583f1b800cf0540e650091ef63",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Zuschlag182.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "185",
+      "dokumentnummer": "NOR40237091",
+      "hash": "sha256:b0e4735aacb26370a16f637f47496a8b0cceabc13c6e9fd128c14dafef22af59",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Zuschlag182.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "186",
+      "dokumentnummer": "NOR40237092",
+      "hash": "sha256:53f5c11db9f3ed0a4aa314dc02414ec253c24cf1d135786dff9e8252e0948f74",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Zuschlag182.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "187",
+      "dokumentnummer": "NOR40237093",
+      "hash": "sha256:7f6a47c24714c3b4c25ab80f11bfa48916b7af2f9d7aab0ebca0a634f93b318c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Zuschlag182.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "187a",
+      "dokumentnummer": "NOR40163864",
+      "hash": "sha256:ebb72e7381a96ae94663dccf59ed451e2b4bad42e7e6ba3b7550a42329579559",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Zuschlag182.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "159",
+      "dokumentnummer": "NOR40009531",
+      "dateien": [
+        "AustrianLawLean/EO/Verwaltung188.lean"
+      ],
+      "notiz": "EO § 159 idF bis 30. 6. 2021 (Neugliederung durch BGBl. I Nr. 86/2021, heute § 191); nur für die Einordnung der Rechtsprechung zitiert",
+      "ausser_kraft": "2021-06-30"
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "160",
+      "dokumentnummer": "NOR40009532",
+      "dateien": [
+        "AustrianLawLean/EO/Verwaltung188.lean"
+      ],
+      "notiz": "EO § 160 idF bis 30. 6. 2021 (Neugliederung durch BGBl. I Nr. 86/2021, heute § 192); nur für die Einordnung der Rechtsprechung zitiert",
       "ausser_kraft": "2021-06-30"
     }
   ],
