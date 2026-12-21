@@ -201,7 +201,7 @@ def rechtssatz_zitate(src: str) -> tuple[list[tuple[int, str]], int, int]:
     aus = []
     geprueft = nicht = 0
     for m in re.finditer(r"»(.+?)«", src, re.S):
-        zitat = re.sub(r"\s*(--|///|/--|-/)\s*", " ", m.group(1))
+        zitat = re.sub(r"(?:^|\s+)(?:--|///|/--|-/)(?=\s|$)\s*", " ", m.group(1))  # Kommentarzeichen nur frei stehend, nicht „2.000,--“
         zitat = re.sub(r"\s*\[sic\]", "", zitat)  # Hinweis auf einen Fehler im Original, kein Wortlaut
         if len(zitat) < 20:
             continue
