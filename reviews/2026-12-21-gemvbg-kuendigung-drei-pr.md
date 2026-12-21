@@ -2,7 +2,7 @@
 
 Keine Rechtsauskunft. Siehe README.
 
-Unabhängige Gegenprüfung nach `.agents/skills/semantische-pruefung/SKILL.md`. Gegenstand: `git diff upstream/main...HEAD -- AustrianLawLean`
+Unabhängige Gegenprüfung nach `.agents/skills/semantische-pruefung/SKILL.md`. Gegenstand: die neuen Dateien des Beitrags in `AustrianLawLean/`
 (`SbgGVBG/Dienstverhaeltnis.lean`, `TirGVBG/Dienstverhaeltnis.lean`, `StmkGVBG/Dienstverhaeltnis.lean`, `GemVBG/Frist.lean`,
 `GemVBG/Vergleich.lean`, `Fragen/GemeindeVertragsbedienstete.lean`). Quelle: RIS-Gesamtfassungen vom 21. 12. 2026 und Einzelparagraphen
 in den gespeicherten Seiten des RIS. Kein Netzzugriff; der Build wurde nicht gestartet (kein `lake` im Pfad),
