@@ -198,6 +198,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 289 (9 Tr
 * **‚der halbe allgemeine Grundbetrag nach § 291a Abs. 1‘ (§ 292 Abs 4 Satz 2 über § 290c Abs 1 Satz 1):** Mit oder ohne die Erhöhung um ein Sechstel nach § 291a Abs 2 Z 1: Lesart `Grundbetrag290c`; ein halber Cent bei Unterhalt: Lesart `Cent290c` (`mindestbetrag290c_grenzen`).
 * **‚entsprechend deren Höhe‘ (§ 290b Satz 2):** Rundung der Anteile über `Verteilung122.Rundung125` (Lesart, `aufteilung290b_rundung`).
 * **‚durch den Verwalter‘ (§ 289 Abs 1 Satz 1):** Die Einziehung durch den Verwalter setzt einen Verwalter voraus; ist von der Bestellung abzusehen (Abs 2), gibt es sie nicht (`weg289`, `weg289_beispiele`).
+* **‚oder … Überweisung‘ (§ 289 Abs 1 Satz 1, Review-Fix Paket 17):** Ist ein Verwalter zu bestellen, geht die Überweisung an den Gläubiger nur auf Antrag (§ 308 Abs 4); `weg289` gibt dann ‚nicht geregelt‘ und überlässt die Antwort `Verwalter308.ueberweisung308`. Ohne Verwalter steht die Überweisung offen wie nach § 303 Abs 1 (`Ueberweisung303.berechtigt303_weg289_glaeubiger`, für alle Anträge gleich).
 * **Sonderzahlung als Monatsbezug (§ 290b Satz 1):** Der Freibetrag der Sonderzahlung wird wie für einen Monat gerechnet, wie in `Existenzminimum.pfaendbarSonderzahlung` (Annahme).
 
 ## Befunde
@@ -225,6 +226,8 @@ Das Modul `Forderungen289` bildet §§ 289 bis 291 EO in Definitionen und Sätze
 Werkzeug `tools/mutiere.py` mit `-j 1`, Verzeichnis `~/scratch/mut/eo/Forderungen289`. Erster Lauf: 154 Mutanten, 130 gültig, 118 getötet, 12 überlebt, 24 ungültig (Fehler in einer Definition). Fünf Überlebende waren echt: `katalogNach290` mit ja statt offen (Wortlaut) und offen statt nein (Rechtsprechung) bei der nicht als solche bezahlten Aufwandsentschädigung und `unpfaendbarNach290` mit verkehrter Sicht bei der Zulage nach dem KOVG (die Rechnung über beide Sichten bleibt dabei offen), `mindestbetrag290c` mit einem Schritt mehr bei der Rundung aufwärts (nur bei geradem Betrag sichtbar) und `vorschussUnterhalt290c` mit verneinten Sonderzahlungen (sichtbar erst mit Abzug vom pfändbaren Betrag und in der Lesart mit Erhöhung); seither prüfen `unpfaendbar290_beispiele` beide Sichten einzeln, `abzug290c_beispiele` einen geraden Betrag und `vorschuss290c_beispiele` einen Vorschuss von 1 500 Euro bei Unterhaltsexekution mit und ohne Sonderzahlungen. Nachlauf `--def katalogNach290 --def unpfaendbarNach290 --def mindestbetrag290c --def vorschussUnterhalt290c`: 46 Mutanten, 41 gültig, 41 getötet, 0 überlebt, 5 ungültig. Die übrigen sieben Überlebenden sind gleichwertig: vertauschte Argumente von `beide5b` in `unpfaendbar290`, `eigenerFreibetrag290b` und `abzug290c`, von `Wertung.und` in `bezug289` und `abzuziehen291` und von `Wertung.oder` in `katalogNach290a` (alle symmetrisch).
 
 Ohne gültigen Mutanten des Werkzeugs blieben `weg289`, `beschraenkt290a` und `abzugNach290c`. Vier Handmutanten (Kopien unter `~/scratch/eo/tmp-B15/`): Einziehung stets zulässig (bricht `weg289_beispiele`), freiwilliger Vorschuss wie ein gesetzlicher (bricht `umfang290a_beispiele`), Darlehen des Drittschuldners ohne Abzug und Akonto nach der Rechtsprechung mit Abzug (brechen `abzug290c_beispiele`). Ohne brechenden Mutanten sind nur die privaten Hilfssätze über das Abrunden und `aufteilung290b_rundung` (die Rundung liegt in `Verteilung122`).
+
+**Review-Fix (Paket 17, Befund 1):** `weg289` gibt für die Überweisung bei zu bestellendem Verwalter ‚nicht geregelt‘ (§ 308 Abs 4 auf Antrag); neues Beispiel in `weg289_beispiele`. Nachlauf `--def weg289` mit `-j 2`: 4 Mutanten, 2 gültig, 2 getötet, 0 überlebt, 2 ungültig.
 
 ## Nicht modelliert
 
@@ -284,13 +287,13 @@ def bestellung289 (a : Antrag289) : Option Ausgang :=
   else if a.einzelne || a.unbekannt295 then some .ausgeschlossen
   else none
 
-/-- **§ 289 Abs 1 Satz 1:** Steht der Weg nach dem Antrag offen? Pfändung und Überweisung an den betreibenden Gläubiger: `besteht`. Pfändung und Einziehung ‚durch den Verwalter‘ setzt einen Verwalter voraus: ist nach `bestellung289` einer zu bestellen, `besteht`; ist von der Bestellung abzusehen, gibt es keinen Verwalter, der einzieht (`ausgeschlossen`). Leerer Antrag: `none` wie `bestellung289`.
+/-- **§ 289 Abs 1 Satz 1 mit Abs 2:** Steht der Weg nach dem Antrag offen? Pfändung und Einziehung ‚durch den Verwalter‘ setzt einen Verwalter voraus: ist nach `bestellung289` einer zu bestellen, `besteht`; ist von der Bestellung abzusehen, gibt es keinen Verwalter, der einzieht (`ausgeschlossen`). Pfändung und Überweisung an den betreibenden Gläubiger: ohne Verwalter `besteht`. Ist ein Verwalter zu bestellen (Abs 2 setzt ihn als Regel), trägt das ‚oder‘ des Satzes 1 die Überweisung nicht allein: sie hängt dann vom Antrag nach § 308 Abs 4 ab, den § 289 nicht regelt (‚nicht geregelt‘; die Antwort gibt `Verwalter308.ueberweisung308`). Leerer Antrag: `none` wie `bestellung289`.
     * @key p289/abs1/satz1 -/
 def weg289 (a : Antrag289) (w : Weg289) : Option Ausgang :=
   match bestellung289 a with
   | none => none
   | some v => some (match w with
-    | .ueberweisung => .besteht
+    | .ueberweisung => if v == .besteht then .nichtGeregelt else .besteht
     | .einziehung => v)
 
 /-- **§ 289 Abs 2 Satz 1 (Aufgabe):** Die Pflichten des Verwalters nach dem Antrag: Ist einer zu bestellen (`bestellung289`), hat er unverzüglich pfändbare Forderungen zu ermitteln (erstes Glied, `besteht`), und zwar unter Zuziehung des Verpflichteten, ‚wenn es rechtzeitig möglich ist‘ (Wertung; zweites Glied, nicht möglich: ‚nicht geregelt‘). Ohne Verwalter sagt Satz 1 nichts. Leerer Antrag: `none`.
@@ -733,10 +736,11 @@ private theorem abrunden_gt289 (k x : Nat) (hk : 0 < k) : x < Existenzminimum.ab
 private theorem schritt_pos289 (z : Zeitraum) : 0 < z.schritt := by
   cases z <;> decide
 
-/-- **§ 289 Abs 1 (Beispiele):** Überweisung steht offen; Einziehung durch den Verwalter, wenn einer zu bestellen ist, nicht bei Exekution nur auf eine genannte Forderung. Satz 2: ohne abweichende Bestimmung erfasst die Exekution jede Forderung außer nach § 321; mit abweichender Bestimmung sagt Satz 2 nichts. -/
+/-- **§ 289 Abs 1 (Beispiele):** Überweisung steht ohne Verwalter offen, mit zu bestellendem Verwalter regelt § 289 sie nicht (§ 308 Abs 4); Einziehung durch den Verwalter, wenn einer zu bestellen ist, nicht bei Exekution nur auf eine genannte Forderung. Satz 2: ohne abweichende Bestimmung erfasst die Exekution jede Forderung außer nach § 321; mit abweichender Bestimmung sagt Satz 2 nichts. -/
 theorem weg289_beispiele :
     weg289 ⟨true, false, false⟩ .ueberweisung = some .besteht ∧ weg289 ⟨false, false, true⟩ .einziehung = some .besteht ∧
     weg289 ⟨true, false, false⟩ .einziehung = some .ausgeschlossen ∧ weg289 ⟨false, false, false⟩ .ueberweisung = none ∧
+    weg289 ⟨true, false, true⟩ .ueberweisung = some .nichtGeregelt ∧
     erfasst289 false false = .besteht ∧ erfasst289 false true = .ausgeschlossen ∧
     erfasst289 true false = .nichtGeregelt ∧ erfasst289 true true = .nichtGeregelt := by
   decide

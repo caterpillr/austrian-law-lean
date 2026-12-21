@@ -84,8 +84,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/GBG/Rangordnung.lean",
-        "AustrianLawLean/Faelle/ErsteWohnung.lean"
+        "AustrianLawLean/EO/Papiere320.lean",
+        "AustrianLawLean/Faelle/ErsteWohnung.lean",
+        "AustrianLawLean/GBG/Rangordnung.lean"
       ]
     },
     {

@@ -1,0 +1,54 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20001642",
+  "indizes": [
+    "2400 Gemeindebedienstete"
+  ],
+  "normen": [
+    {
+      "kurz": "GVBG",
+      "gesetzesnummer": "20001642",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LST40030905",
+      "hash": "sha256:fffd2e2b84e65fae088db7181973186cbbff9da7585d83ef8d77eb2986e168db",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StmkGVBG/Dienstverhaeltnis.lean"
+      ],
+      "notiz": "Abs 4 zitiert; Abs 6 verweist auf Abs 2 (Verweisfrage, nicht als Fehler gemeldet)"
+    },
+    {
+      "kurz": "GVBG",
+      "gesetzesnummer": "20001642",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LST40027538",
+      "hash": "sha256:f0285c1729a5adda60e6780d405a143455b85b458ffecb8cc14fa1554f1f3cda",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StmkGVBG/Dienstverhaeltnis.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "GVBG",
+      "gesetzesnummer": "20001642",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LST40027539",
+      "hash": "sha256:7b6d48490ad8ee0f7381e82d4f2779d13eed690822b3087bcde199bc8fc18aca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/StmkGVBG/Dienstverhaeltnis.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert; Ersterlassung 1962, in der geltenden Fassung unverändert"
+    }
+  ]
+}
