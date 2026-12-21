@@ -265,29 +265,62 @@ class TestSeiten(unittest.TestCase):
         return aus
 
     def test_kleine_gesetze_ohne_unterseiten(self) -> None:
-        """Ein Gesetz, dessen Tabellenzeilen zusammen höchstens `GANZ_AUF_EINER_SEITE` Byte brauchen, hat keine Unterseiten und keine Gliederung:
-        die Tabelle aller Bestimmungen steht auf seiner Seite (`tabelle` in den Daten für Astro); jedes andere Gesetz hat die Gliederung."""
+        """Haralds Vorgabe: Ein Gesetz mit höchstens 60 Bestimmungen hat keine Unterseiten und keine Gliederung, die Tabelle aller
+        Bestimmungen steht auf seiner Seite (`tabelle` in den Daten für Astro), es sei denn, die Tabelle überschritte die Seitengrenze.
+        Jedes größere Gesetz hat Gliederung und Unterseiten. (Die Zahl 60 steht hier bewusst noch einmal, nicht aus dem Code.)"""
         kleine = 0
         for z in self.zahlen["detail"]:
             slg = gs.gesetz_seitenname(z["kurz"])
             haupt = next(s["md"] for s in self.seiten if s["rel_url"] == f"gesetze/{slg}.html")
             eintraege = gg.laden(z["kurz"])["eintraege"]
-            gross = sum(gs.kosten(d, z["stand_map"]) for d in eintraege) > gs.GANZ_AUF_EINER_SEITE
+            n = len(eintraege)
+            zeilen_byte = sum(gs.kosten(d, z["stand_map"]) for d in eintraege)
             subs = [s for s in self.seiten if s["rel_url"].startswith(f"gesetze/{slg}/")]
-            if gross:
-                self.assertIn("\n## Gliederung\n", haupt, z["kurz"])
-                self.assertNotIn("tabelle", z["daten"], z["kurz"])
-                self.assertTrue(subs and z["daten"]["einheiten"], z["kurz"])
-            else:
+            if n <= 60 and zeilen_byte <= gs.SEITEN_GRENZE:
                 kleine += 1
                 self.assertNotIn("\n## Gliederung\n", haupt, z["kurz"])
                 self.assertIn("\n## Bestimmungen\n", haupt, z["kurz"])
                 self.assertEqual(subs, [], z["kurz"])
                 self.assertEqual(z["daten"]["einheiten"], [], z["kurz"])
                 zeilen = [r for r in z["daten"]["tabelle"] if r["art"] == "zeile"]
-                self.assertEqual(len(zeilen), len(eintraege), z["kurz"])
+                self.assertEqual(len(zeilen), n, z["kurz"])
                 self.assertEqual(z["seiten"], 1, z["kurz"])
+            else:   # mehr als 60 Bestimmungen (oder eine Tabelle über der Seitengrenze): Gliederung und Unterseiten
+                self.assertIn("\n## Gliederung\n", haupt, z["kurz"])
+                self.assertNotIn("tabelle", z["daten"], z["kurz"])
+                self.assertTrue(subs and z["daten"]["einheiten"], z["kurz"])
         self.assertTrue(kleine, "kein kleines Gesetz in der Liste")
+        for kurz, bestimmungen in (("UStG 1994", 44), ("PStG-DV 2013", None)):   # Fälle der Durchsicht: UStG ist klein, PStG-DV (81) nicht
+            z = next(z for z in self.zahlen["detail"] if z["kurz"] == kurz)
+            if bestimmungen is not None:
+                self.assertEqual(z["gesamt"], bestimmungen)
+                self.assertEqual(z["seiten"], 1, kurz)
+            else:
+                self.assertGreater(z["gesamt"], 60)
+                self.assertGreater(z["seiten"], 1, kurz)
+
+    def test_gesetze_kennen(self) -> None:
+        """Der Ordner `AustrianLawLean/MSchG` (Mutterschutz) und `SMG` finden ihr Gesetz, obwohl MSchG 1970/1979 und SMG/SMG 1988 gleich
+        schließen; ein mehrdeutiger Ordner ohne Hinweis in `stand/` ist ein Fehler."""
+        import rechtsprechung_seite as rs
+        k = rs.gesetze_kennen(ROOT)
+        self.assertEqual(k["MSchG"]["kurz"], "MSchG 1979")
+        self.assertEqual(k["MSchG"]["seite"], "gesetze/mschg-1979.html")
+        self.assertEqual(k["SMG"]["kurz"], "SMG")
+        self.assertEqual(k["UStG"]["kurz"], "UStG 1994")
+        self.assertEqual(k["EStG"]["kurz"], "EStG 1988")
+        w = Path(tempfile.mkdtemp(prefix="gesetze-kennen-"))
+        try:
+            (w / "site" / "gesetze").mkdir(parents=True)
+            (w / "AustrianLawLean" / "XYG").mkdir(parents=True)
+            (w / "site" / "gesetze" / "liste.json").write_text(json.dumps({"gesetze": [
+                {"kurz": "XYG 1970", "gesetzesnummer": "10000001", "titel": "A"},
+                {"kurz": "XYG 1979", "gesetzesnummer": "10000002", "titel": "B"}]}), encoding="utf-8")
+            (w / "stand.json").write_text(json.dumps({"normen": [], "gesetze": []}), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                rs.gesetze_kennen(w)
+        finally:
+            shutil.rmtree(w, ignore_errors=True)
 
     def test_zahlen_wie_stand_json(self) -> None:
         """Unabhängig nachgezählt: erfasst = Norm in stand.json mit Modulen und mit Hash (nicht dem des leeren Textes) oder mit dem Vermerk

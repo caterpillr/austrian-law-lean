@@ -53,7 +53,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SEITEN_GRENZE = 46000   # Byte je Seite für Tabellenzeilen (die Seite selbst bleibt so unter 60 KB, Grenze nach AGENTS.md 3b: 100 KB)
 TEILEN_AB = 22000       # eine Einheit mit Untereinheiten wird schon darüber geteilt (je Hauptstück oder Abschnitt eine Seite)
 KOPF_MAX = 8            # so viele Zeilen vor der ersten Untereinheit hängen an der ersten Seite
-GANZ_AUF_EINER_SEITE = 22000   # Byte der Tabellenzeilen: ein Gesetz bis dahin hat keine Unterseiten, die Tabelle steht auf seiner Seite
+GANZ_MAX = 60           # Ein Gesetz mit höchstens so vielen Bestimmungen (und Tabellenzeilen unter SEITEN_GRENZE) hat keine Unterseiten: die Tabelle steht auf seiner Seite
 RIS_GESETZ = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage={kreis}&Gesetzesnummer={nr}"
 LAND_KREIS = {"Burgenland": "LrBgld", "Kärnten": "LrK", "Niederösterreich": "LrNO", "Oberösterreich": "LrOO",
               "Salzburg": "LrSbg", "Steiermark": "LrStmk", "Tirol": "LrT", "Vorarlberg": "LrVbg", "Wien": "LrW"}
@@ -665,9 +665,9 @@ def gesetz_seiten(g: dict, stand: dict, daten: dict, index: dict | None = None,
     nachfolger = nachfolger_zuordnen(normen, zeilen_nor)
     stand_map = ergaenzen(roh, eintraege, g["gesetzesnummer"], index, ziele, set(nachfolger.values()))
     wurzel = gliederung_bauen(eintraege)
-    # Ein kleines Gesetz (wenige Paragraphen) braucht keine Gliederung und keine Unterseiten: Die Tabelle aller Bestimmungen, mit
-    # einer Zeile je Abschnitt, steht gleich auf seiner Seite
-    ganz = sum(kosten(d, stand_map) for d in eintraege) <= GANZ_AUF_EINER_SEITE
+    # Ein kleines Gesetz (höchstens GANZ_MAX Bestimmungen) braucht keine Gliederung und keine Unterseiten: Die Tabelle aller Bestimmungen, mit
+    # einer Zeile je Abschnitt, steht gleich auf seiner Seite, solange sie unter der Seitengrenze bleibt (Zeilen mit vielen Modulen sind lang)
+    ganz = len(eintraege) <= GANZ_MAX and sum(kosten(d, stand_map) for d in eintraege) <= SEITEN_GRENZE
     seiten = [Seite(wurzel, wurzel.alle())] if ganz else seiten_planen(wurzel, stand_map)
     belegt: set[str] = set()
     for s in seiten:

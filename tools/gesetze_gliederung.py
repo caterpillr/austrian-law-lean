@@ -139,7 +139,9 @@ def dokument_holen(nor: str, cache: Path) -> dict:
 
 def von_hand_gesetzt(datei: Path) -> set[tuple[str, str]]:
     """(Dokumentnummer, Text) der Überschriften, die in der bisherigen Datei von Hand auf `g1min` gesetzt sind (siehe `warnungen`).
-    Eine neue Abholung überschreibt die Datei und übernimmt diese Markierungen, solange die Überschrift gleich bleibt."""
+    Eine neue Abholung überschreibt die Datei und übernimmt diese Markierungen, solange die Überschrift gleich bleibt.
+    Die Marken stehen nur in der Datei unter `site/gesetze/` (der Zwischenspeicher hält das RIS-Original); ändert das RIS den Text oder wird
+    die Datei gelöscht, ist die Marke weg und `pruefen` warnt wieder."""
     if not datei.exists():
         return set()
     try:
