@@ -1149,7 +1149,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/AlVG/Altersteilzeit82.lean"
+        "AustrianLawLean/AlVG/Altersteilzeit82.lean",
+        "AustrianLawLean/AlVG/Altersteilzeit82Allaussagen.lean"
       ]
     },
     {
