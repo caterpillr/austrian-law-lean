@@ -51,6 +51,13 @@ Abfrage nicht durchgeführt: Das Modul stützt sich auf den Wortlaut.
   Abs 3 (persönliche Stimmabgabe) und Satz 3 bis 5 des Abs 1 (Form der Abstimmung): nicht modelliert.
 * Unmögliche Eingaben (mehr Zustimmungen als Anwesende, oder Vorsitz dafür ohne jede Zustimmung) entscheidet `beschluss` nicht: das Ergebnis ist dort `offen`; `ja` zählt die Zustimmungen einschließlich der des Vorsitzes.
 
+## Lesarten
+
+* „spätestens am achten Tag vor der Sitzung“ (§ 36 Abs 3) ist in Kalendertagen gezählt: `tage` ist der Abstand zwischen dem Tag der
+  Zustellung und dem Tag der Sitzung.
+* Fällt der achte Tag vor der Sitzung auf einen Samstag, Sonntag oder Feiertag, ordnet der Text keine Verschiebung an. Das Modell
+  verschiebt nicht; ob eine Verschiebung gilt, ist nicht entschieden (offene Frage, keine Rechtsprechung abgefragt).
+
 -/
 
 -- Modultabelle: §§ 36 Abs 2 und 3, 41 Abs 1 und 2, 42 Abs 1 BgldGO (Burgenland) | `vorlauf_acht_tage`, `vorlauf_erschienen_heilt`, `beschluss_gleichstand_bescheid`, `beschluss_gleichstand_ohne_bescheid`

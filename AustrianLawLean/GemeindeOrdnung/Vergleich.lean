@@ -66,12 +66,11 @@ theorem jede_regel_mindestens_haelfte (a m : Nat) :
     simp only [Bool.true_and] at h
     exact h
 
-/-- Gleichstand (`ja` genau die Hälfte der Anwesenden) ist in sechs der sieben Gesetze abgelehnt; nur in Salzburg gibt es die Eingabe `vorsitzJa` (hier `false`).
-In Kärnten ist das eine Lesart (der Text regelt den Gleichstand nicht ausdrücklich, Kopf des Moduls). Der Satz stellt die sechs bewiesenen Einzelsätze zusammen.
-Gleichstand ist in sechs der sieben Gesetze abgelehnt. Das siebte,
-das Burgenland, entscheidet bei Bescheiden den Gleichstand durch den Vorsitz (`BgldGO.Gemeinderat.beschluss`); der Satz nimmt
-es daher aus. In Salzburg ist „Vorsitz hat nicht zugestimmt“ der Fall, in dem die Gegenmeinung gilt, also ebenfalls abgelehnt;
-die Stimmzettel-Abstimmung ist nicht modelliert. Der Satz gilt für jede Zahl `n` Anwesender mit genau halber Zustimmung. -/
+/-- Gleichstand (`ja` genau die Hälfte der Anwesenden) ist im Modell in sechs der sieben Gesetze abgelehnt. Das siebte, das
+Burgenland, entscheidet bei Bescheiden den Gleichstand durch den Vorsitz (`BgldGO.Gemeinderat.beschluss`); der Satz nimmt es aus.
+In Salzburg gilt das nur, wenn der Vorsitz nicht zugestimmt hat (Eingabe `vorsitzJa = false`): dann gilt die Gegenmeinung; die
+Stimmzettel-Abstimmung ist nicht modelliert. In Kärnten ist das Ergebnis eine Lesart (der Text regelt den Gleichstand nicht
+ausdrücklich, Kopf des Moduls). Der Satz gilt für jedes `n` und stellt die sechs Einzelsätze zusammen. -/
 theorem gleichstand_ohne_stimme_abgelehnt (n : Nat) :
     AustrianLawLean.KtnAGO.Gemeinderat.beschluss n (2 * n) = .abgelehnt ∧
     AustrianLawLean.StmkGO.Gemeinderat.beschluss n (2 * n) = .abgelehnt ∧

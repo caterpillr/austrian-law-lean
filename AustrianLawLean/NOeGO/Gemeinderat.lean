@@ -67,7 +67,7 @@ open AustrianLawLean.GemeindeOrdnung.Beschluss
 open AustrianLawLean.Grundlagen.Wertung
 
 /-- § 45 Abs 3: spätestens am fünften Tag vor der Sitzung (`tage` sind Kalendertage). Ohne Erscheinen oder Kenntnisbekanntgabe
-(§ 45 Abs 3 Heilung) ist der Vorlauf unter 120 Stunden `nein`; ab 120 Stunden `offen`, weil die Verschiebung bei
+(§ 45 Abs 3 Satz 6) ist der Vorlauf unter fünf Tagen `nein`; ab fünf Tagen `offen`, weil die Verschiebung bei
 Samstag, Sonntag und Feiertag nicht gerechnet ist. `geheilt` ist die Tatsache, dass das Mitglied erschienen ist oder
 Kenntnis bekannt gegeben hat. -/
 def vorlauf (tage : Nat) (geheilt : Bool) : Wertung :=

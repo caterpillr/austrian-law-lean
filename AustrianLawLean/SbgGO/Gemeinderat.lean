@@ -38,7 +38,7 @@ Abfrage nicht durchgeführt: Das Modul stützt sich auf den Wortlaut.
 * **Mehr Anwesende bei Sonderfällen (`beschlussfaehigSonderfall`).** Bei Ehrungen, Geschäftsordnung, Misstrauen und dringlicher
   Behandlung braucht es zwei Drittel, sonst die Hälfte. Ob ein Gegenstand ein solcher Sonderfall ist, ist eine Tatfrage des
   Gegenstands; das Modell nimmt sie als Eingabe.
-* **Eine Woche Vorlauf, drei Tage nur im Einvernehmen (`vorlauf`).** Zwischen 72 und 167 Stunden ist das Ergebnis `offen`: das
+* **Eine Woche Vorlauf, drei Tage nur im Einvernehmen (`vorlauf`).** Zwischen 48 und 167 Stunden ist das Ergebnis `offen`: das
   Einvernehmen mit der Gemeindevorstehung (Tatsache) und die besondere Dringlichkeit (Wertung) sind keine Eingaben des Modells.
   Ohne Einvernehmen reicht die Woche, darunter wäre die Einberufung nicht rechtzeitig; das Modell sagt das nicht, es bleibt `offen`.
 
@@ -53,6 +53,16 @@ Abfrage nicht durchgeführt: Das Modul stützt sich auf den Wortlaut.
 * § 31 Abs 1 Satz 2 (unbesetzte Mandate und Mandate von Mitgliedern, die mehr als drei Monate ferngeblieben sind, bleiben bei der erforderlichen Zahl außer Betracht): `mitglieder` ist als bereinigte Zahl Eingabe des Aufrufers.
 * § 30 Abs 5 bis 8 (Tagesordnung, Aufnahme von Gegenständen, Dringlichkeitsanträge, Änderung der Tagesordnung): nicht modelliert; Abs 7 betrifft die Anträge zur dringlichen Behandlung des Sonderfalls in § 31 Abs 2.
 
+## Lesarten
+
+* „spätestens eine Woche vor dem Sitzungstermin“ (§ 30 Abs 3 Z 1) und die Herabsetzung „auf drei Tage“ (§ 30 Abs 4) sind in Stunden
+  gezählt. Ab 168 Stunden ist der Vorlauf in jeder Zählweise ausreichend (`ja`). Nach Kalendertagen kann eine Zustellung am dritten Tag
+  vor dem Sitzungstag weniger als 72 Stunden vor der Sitzung liegen, aber nie 48 Stunden oder weniger; daher ist erst unter 48 Stunden
+  das Ergebnis `nein` (`vorlauf_drei_tage_grenze`), dazwischen `offen`.
+* Fällt der Tag, an dem die Einberufung spätestens übermittelt sein muss, auf einen Samstag, Sonntag oder Feiertag, ordnet der Text keine
+  Verschiebung an. Das Modell verschiebt nicht; ob eine Verschiebung gilt, ist nicht entschieden (offene Frage, keine Rechtsprechung
+  abgefragt).
+
 -/
 
 -- Modultabelle: §§ 30 Abs 1, 3 und 4, 31 Abs 1 und 2, 35 Abs 1 SbgGO (Salzburg) | `vorlauf_woche`, `beschlussfaehigSonderfall`, `beschluss_stichentscheid`, `gleichstand_ohne_vorsitz_abgelehnt`
@@ -62,10 +72,11 @@ namespace AustrianLawLean.SbgGO.Gemeinderat
 open AustrianLawLean.GemeindeOrdnung.Beschluss
 open AustrianLawLean.Grundlagen.Wertung
 
-/-- § 30 Abs 3 Z 1: eine Woche (168 Stunden) vor dem Sitzungstermin. § 30 Abs 4: drei Tage (72 Stunden) nur im Einvernehmen
-mit der Gemeindevorstehung, daher `offen`. Darunter `nein`. -/
+/-- § 30 Abs 3 Z 1: eine Woche (168 Stunden) vor dem Sitzungstermin. § 30 Abs 4: drei Tage nur im Einvernehmen
+mit der Gemeindevorstehung, daher `offen`. `nein` erst unter 48 Stunden: nach Kalendertagen gezählt kann eine Zustellung am
+dritten Tag vor dem Sitzungstag weniger als 72, aber mehr als 48 Stunden vorher liegen (Lesarten im Dateikopf). -/
 def vorlauf (stunden : Nat) : Wertung :=
-  if 168 ≤ stunden then .ja else if 72 ≤ stunden then .offen else .nein
+  if 168 ≤ stunden then .ja else if 48 ≤ stunden then .offen else .nein
 
 /-- § 31 Abs 1: beschlussfähig mit mindestens der Hälfte der Mitglieder zur Zeit der Beschlussfassung. -/
 def beschlussfaehigRegel (anwesend mitglieder : Nat) (ordnungsgemaess : Bool) : Bool :=
@@ -92,8 +103,12 @@ def beschluss (ja anwesend : Nat) (vorsitzJa : Bool) : Ergebnis :=
 
 /-! ## Einberufung -/
 
-/-- Beispiel: eine Woche reicht; drei Tage sind nur im Einvernehmen offen; zwei Tage nicht. -/
-example : vorlauf 168 = .ja ∧ vorlauf 72 = .offen ∧ vorlauf 71 = .nein := by decide
+/-- Beispiel: eine Woche reicht; drei Tage sind nur im Einvernehmen offen; einen Tag vorher nicht. -/
+example : vorlauf 168 = .ja ∧ vorlauf 72 = .offen ∧ vorlauf 24 = .nein := by decide
+
+/-- Untere Grenze: 48 Stunden sind noch `offen` (nach Kalendertagen kann das der dritte Tag vor dem Sitzungstag sein), 47 Stunden
+sind in keiner Zählweise drei Tage. -/
+theorem vorlauf_drei_tage_grenze : vorlauf 48 = .offen ∧ vorlauf 47 = .nein := by decide
 
 /-- Grenze der Woche: 167 Stunden sind nicht mehr die Regel. -/
 theorem vorlauf_woche : vorlauf 168 = .ja ∧ vorlauf 167 = .offen := by decide

@@ -36,8 +36,8 @@ Abfrage nicht durchgeführt: Das Modul stützt sich auf den Wortlaut.
   Die Aufrundung ist dieselbe Schwelle wie die Kreuzmultiplikation; das beweist `mindestensZweiDrittel_iff_aufgerundet`.
 * **Die Mitgliederzahl ist der Ist-Stand (`beschlussfaehig_istStand_beispiel`).** Im Modell ist der Ist-Stand eine Eingabe; das Beispiel zeigt nur die Zahlen. Nicht die volle Zahl des § 15 Abs 1, sondern
   die am Tag der Sitzung tatsächlich angehörenden Mitglieder zählen.
-* **Dringlichkeit in 48 Stunden braucht einen Beschluss des Vorstandes (`vorlauf`).** Ohne ihn gilt eine Woche; zwischen
-  48 Stunden und einer Woche ist die Frage offen.
+* **Dringlichkeit in 48 Stunden braucht einen Beschluss des Vorstandes (`vorlauf`).** Ohne ihn gilt nach dem Text eine Woche. Das
+  Modell hat den Beschluss nicht als Eingabe; zwischen 48 Stunden und einer Woche sagt es daher `offen`.
 * **Stimmengleichheit ist abgelehnt (`beschluss_gleichstand_abgelehnt`).** Enthaltung zählt als Nein.
 
 ## Nicht modelliert
@@ -54,8 +54,10 @@ Abfrage nicht durchgeführt: Das Modul stützt sich auf den Wortlaut.
 ## Lesarten
 
 * Die Anwesenheit zum Zeitpunkt der Beschlussfassung (§ 56 Abs 1) ist hier die Anwesenheit bei der Abstimmung.
-* Die Grenze „eine Woche“ ist als 168 Stunden gezählt (Kalendertage, ohne Werktag-Regel). Die Wochenend- und
-  Feiertagsfrage ist im Gesetz nicht geregelt und hier nicht entschieden.
+* Die Grenze „eine Woche vor dem Tag des Sitzungstermins“ ist als 168 Stunden gezählt. Wer nach Kalendertagen zählt, kommt bei
+  168 Stunden und mehr zum selben Ergebnis `ja`; darunter sagt das Modell nie `ja`. Fällt der Tag, an dem die Verständigung spätestens
+  zukommen muss, auf einen Samstag, Sonntag oder Feiertag, ordnet der Text keine Verschiebung an; das Modell verschiebt nicht, und ob
+  eine Verschiebung gilt, ist nicht entschieden.
 
 -/
 

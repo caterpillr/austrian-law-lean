@@ -31,7 +31,7 @@ in dieser Sitzung abgefragt worden.
 
 * **Eine Woche Vorlauf ist die Regel; 24 Stunden nur in dringenden Fällen (`vorlauf_woche`).** Zwischen 24 Stunden und
   einer Woche entscheidet die Dringlichkeit, und die ist eine Wertung, also `offen`.
-* **Zwei Drittel anwesend mit dem Bürgermeister, sonst keine Sitzung (`beschlussfaehig_ohne_vorsitz`).** Fehlt der
+* **Zwei Drittel anwesend mit dem Bürgermeister, sonst nicht beschlussfähig (`beschlussfaehig_ohne_vorsitz`).** Fehlt der
   Bürgermeister oder sein Stellvertreter, ist der Gemeinderat nicht beschlussfähig, auch wenn zwei Drittel da sind.
 * **Die zweite Sitzung braucht nur die Hälfte (`zweite_sitzung_leichter`).** Sie ist ausdrücklich in der Einberufung
   anzukündigen. Das Modell prüft die Ankündigung nicht.
@@ -49,6 +49,15 @@ in dieser Sitzung abgefragt worden.
 * § 39 Abs 3 (Verstoß gegen Abs 1 und 2 führt zur Anwendung des § 35 Abs 4).
 * Die Frist „innerhalb von drei Wochen“ bei Verlangen wird nicht gerechnet, nicht als
   Fristende; das Modell rechnet kein Fristende aus.
+
+## Lesarten
+
+* „mindestens eine Woche, in dringenden Fällen mindestens 24 Stunden vor der Sitzung“ (§ 35 Abs 2) ist in Stunden gezählt (eine
+  Woche sind 168 Stunden). Wer nach Kalendertagen zählt, kommt bei 168 Stunden und mehr zum selben Ergebnis `ja`; darunter sagt das
+  Modell nie `ja`, sondern `offen` (ab 24 Stunden) oder `nein` (unter 24 Stunden, in jeder Zählweise).
+* Fällt der Tag, an dem die Einberufung spätestens zugestellt sein muss, auf einen Samstag, Sonntag oder Feiertag, ordnet der Text keine
+  Verschiebung an. Das Modell verschiebt nicht; ob eine Verschiebung gilt, ist nicht entschieden (offene Frage, keine Rechtsprechung
+  abgefragt).
 
 -/
 
@@ -80,7 +89,7 @@ def viertelErreicht (verlangende mitglieder : Nat) : Bool := mindestensEinTeil 4
 
 /-- § 39 Abs 1 und 2: einfache Mehrheit der anwesenden Mitglieder, Stimmenthaltung zählt als Nein. `ja` sind die
 Zustimmungen, `anwesend` alle anwesenden Mitglieder. Ein Beschluss braucht „die einfache Mehrheit“; die Lesart
-„mehr als die Hälfte“ ist im Dateikopf begründet. -/
+‚mehr als die Hälfte‘ ist im Dateikopf begründet. -/
 def beschluss (ja anwesend : Nat) : Ergebnis := einfacheMehrheit ja anwesend
 
 /-! ## Vorlauf -/

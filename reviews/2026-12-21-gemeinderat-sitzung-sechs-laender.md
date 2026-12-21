@@ -297,9 +297,9 @@ dasselbe, die Quellenzuordnung im Kopf und im Befund „Gleichstand ist nie ange
 | 10 Tirol „wenn“ | nicht geändert: Lesart (hinreichend oder notwendig) ist im Text nicht ausdrücklich; offen, in PR.md. |
 | 11 Ktn `verlangenReicht` | umbenannt in `viertelErreicht`; Vorstandsmitglied nicht modelliert (Kopf). |
 | 12 Dringlichkeit/Einvernehmen | nicht getrennt (keine Tatsacheneingabe); Befund Sbg korrigiert auf die tatsächliche Wertung `offen`. offen. |
-| 13 NÖ `vorlauf` ohne Heilung nie `.ja` | nicht behoben: Wochentags-/Feiertagsfrage braucht Kalenderbaustein (`Grundlagen/Fristende`); offen, in PR.md. |
-| 14 Burgenland Stimmrecht/Vertretung | Verweis in „Nicht modelliert“ nicht korrigiert (offen); Vertretung nach § 30 als Lücke im Kopf benannt. offen. |
-| 15 Marken unter „Nicht modelliert“ | nicht ergänzt; unmögliche Eingaben (`ja > anwesend`) offen. |
+| 13 NÖ `vorlauf` ohne Heilung nie `.ja` | `vorlauf` (Tage) bleibt ohne Kalender; dazu `vorlaufDatum` mit `Fristende.rueckVerschiebeP` und dem Feiertagskalender des ARG (Bericht `reviews/2026-12-21-gemeinderat-sieben-laender-pr.md`). |
+| 14 Burgenland Stimmrecht/Vertretung | Verweis in „Nicht modelliert“ berichtigt (§ 42 Abs 1 Satz 9 und 10, Abs 2, Abs 3); wer bei fehlendem Stimmrecht des Vorsitzes den Ausschlag gibt, bleibt nicht modelliert. |
+| 15 Marken unter „Nicht modelliert“ | ergänzt (Stmk § 57 Abs 7, Sbg § 30 Abs 1 Satz 2, Tirol § 34 Abs 1 Satz 2 und 3, NÖ § 48 Abs 2 Satz 1 und Abs 3); `beschluss` gibt bei mehr Zustimmungen als Anwesenden `offen`, `beschlussfaehig*` und `verlangenReicht` prüfen das nicht (offen). |
 | 16 Frage OÖ 24 Stunden | Frage auf 23 Stunden ohne Dringlichkeit umgestellt (Antwort „Nein“ passt). |
 | 17 Ktn § 39 Gleichstand | Kopf korrigiert: § 39 Abs 2 regelt nur die Enthaltung; Gleichstand als Lesart benannt. |
-| 18 Wortlaut | „BglGO“ auf „BgldGO“ korrigiert; übrige Kleinigkeiten (Kopfzitate, Oö „Satz 2 bis 4“) offen. |
+| 18 Wortlaut | „BglGO“ auf „BgldGO“ korrigiert; Kopfzitat Kärnten (Satz 3), Oö (Abs 3 Satz 2, § 51 Abs 2 Satz 3) und Beispiel zur zweiten Sitzung berichtigt; `vorlaufReicht` bleibt als Baustein mit Beispiel. |

@@ -31,4 +31,18 @@ die ordnungsgemäße Einladung wird unterstellt (Oberösterreich), der Samstag i
 * Salzburg: Abstimmungsart (Stimmzettel) ist keine Eingabe; `mitglieder` ist die bereinigte Zahl (§ 31 Abs 1 Satz 2).
 * Steiermark, Kärnten, Oberösterreich, Salzburg, Burgenland: Rückwärtsfristen nicht mit Kalender gerechnet.
 * Mehrere gleichnamige Sätze in verschiedenen Namensräumen (`vorlauf_woche`, `zweite_sitzung_leichter`).
-* Einige Schlüsselsätze der Modultabelle sind Zahlenbeispiele oder entfalten Definitionen (im Docstring teils ausgewiesen).
+* Einige Schlüsselsätze der Modultabelle sind Zahlenbeispiele an der Grenze (beidseits); Sätze, die nur eine Definition entfalten, sind ausgewiesen (Abschlussprüfung unten).
+
+## Abschlussprüfung
+
+Eine weitere Durchsicht (Normtexte gegen Code, Satzaussagen gegen Docstrings) hat Folgendes geändert:
+
+* Salzburg `vorlauf`: Die Herabsetzung „auf drei Tage“ (§ 30 Abs 4) kann nach Kalendertagen weniger als 72 Stunden bedeuten; `nein` erst unter
+  48 Stunden, dazwischen `offen` (Satz `vorlauf_drei_tage_grenze`), Frage auf 24 Stunden umgestellt (`frage_sbg_ein_tag`).
+* Kärnten, Oberösterreich, Salzburg, Burgenland: Abschnitt „Lesarten“ zur Zählung in Stunden bzw. Kalendertagen und zur nicht angeordneten
+  Verschiebung bei Samstag, Sonntag und Feiertag (Steiermark ergänzt).
+* Niederösterreich `vorlauf`: Docstring sprach noch von Stunden, die Eingabe sind Tage.
+* Oberösterreich: Kopfzitat § 51 Abs 2 Satz 3 und „Nicht modelliert“ (§ 51 Abs 2 Satz 1, 2 und 4) stimmen jetzt überein.
+* Oberösterreich `beschlussfaehig_genau_haelfte` und Tirol `beschlussfaehig_mehr_als_haelfte` entfalten nur die Definition: als solche ausgewiesen
+  und aus Modultabelle und Befund genommen (Tirol nennt dort `beschlussfaehig_haelfte_reicht_nicht`).
+* Kleinere Fassungen: Befundtitel Tirol und Kärnten, Befund Steiermark (Vorstandsbeschluss ist keine Eingabe), Docstring des Vergleichs.

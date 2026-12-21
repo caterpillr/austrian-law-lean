@@ -24,13 +24,13 @@ Abfrage nicht durchgeführt: Das Modul stützt sich auf den Wortlaut.
 
 ## Befunde
 
-* **Fünf Werktage, nicht Kalendertage (`rechtzeitig_fuenf_werktage`).** Nach § 34 Abs 2 Satz 3 ist die Einladung rechtzeitig, „wenn“
+* **Fünf Werktage reichen (`rechtzeitig_fuenf_werktage`, Zahlenbeispiel).** Nach § 34 Abs 2 Satz 3 ist die Einladung rechtzeitig, „wenn“
   sie spätestens fünf Werktage vor dem Beginn der Sitzung eingelangt ist. Lesart: Das Modell liest das als hinreichende Bedingung
   (fünf Werktage reichen sicher). Ob eine Einladung mit vier Werktagen unrechtzeitig ist, sagt der Text nicht ausdrücklich;
   `rechtzeitigFestgestellt` ist dort `false` und heißt nur „nicht festgestellt“, nicht „unrechtzeitig“. Die Zahl der Werktage
   ist eine Eingabe; wie man Werktage zählt, sagt die Gemeindeordnung nicht.
-* **Mehr als die Hälfte reicht zur Beschlussfähigkeit (`beschlussfaehig_mehr_als_haelfte`).** Anders als in Kärnten, der
-  Steiermark, dem Burgenland und Niederösterreich verlangt Tirol nicht zwei Drittel.
+* **Mehr als die Hälfte reicht zur Beschlussfähigkeit, genau die Hälfte nicht (`beschlussfaehig_haelfte_reicht_nicht`).** Anders
+  als in Kärnten, der Steiermark, dem Burgenland und Niederösterreich verlangt Tirol nicht zwei Drittel.
 * **Stimmengleichheit ist abgelehnt (`beschluss_gleichstand_abgelehnt`).** Enthaltung zählt als Nein.
 
 ## Nicht modelliert
@@ -48,7 +48,7 @@ Abfrage nicht durchgeführt: Das Modul stützt sich auf den Wortlaut.
 
 -/
 
--- Modultabelle: §§ 34 Abs 1 und 2, 44, 45 Abs 2 TirGO (Tirol) | `rechtzeitig_fuenf_werktage`, `beschlussfaehig_mehr_als_haelfte`, `TirGO.Gemeinderat.beschluss_gleichstand_abgelehnt`
+-- Modultabelle: §§ 34 Abs 1 und 2, 44, 45 Abs 2 TirGO (Tirol) | `rechtzeitig_fuenf_werktage`, `beschlussfaehig_haelfte_reicht_nicht`, `TirGO.Gemeinderat.beschluss_gleichstand_abgelehnt`
 
 namespace AustrianLawLean.TirGO.Gemeinderat
 
@@ -84,7 +84,8 @@ theorem rechtzeitig_fuenf_werktage : rechtzeitigFestgestellt 5 = true ∧ rechtz
 /-- Beispiel: zehn Mitglieder, sechs Anwesende sind beschlussfähig (mehr als die Hälfte); fünf nicht. -/
 example : beschlussfaehig 6 10 = true ∧ beschlussfaehig 5 10 = false := by decide
 
-/-- Beschlussfähig genau dann, wenn mehr als die Hälfte der Mitglieder anwesend ist (`mitglieder < 2 * anwesend`), für alle Zahlen. -/
+/-- Beschlussfähig genau dann, wenn mehr als die Hälfte der Mitglieder anwesend ist (`mitglieder < 2 * anwesend`), für alle Zahlen.
+Ausgewiesen: Der Satz entfaltet nur die Definition `beschlussfaehig`. -/
 theorem beschlussfaehig_mehr_als_haelfte (a m : Nat) : beschlussfaehig a m = true ↔ m < 2 * a := by
   simp [beschlussfaehig, mehrAlsHaelfteDerMitglieder]
 

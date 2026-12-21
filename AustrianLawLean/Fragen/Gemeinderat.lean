@@ -117,11 +117,11 @@ theorem frage_sbg_vorsitz_stichentscheid :
     AustrianLawLean.SbgGO.Gemeinderat.beschluss 4 10 true = .angenommen := by
   decide
 
-/-- **Frage:** In Salzburg wird die Gemeindevertretung zwei Tage vor der Sitzung eingeladen. Reicht das?
+/-- **Frage:** In Salzburg wird die Einberufung der Gemeindevertretung 24 Stunden vor der Sitzung übermittelt. Reicht das?
 **Antwort:** Nein, die Einberufung muss spätestens eine Woche vor dem Sitzungstermin übermittelt sein (§ 30 Abs 3 SbgGO);
-drei Tage sind nur im Einvernehmen mit der Gemeindevorstehung möglich. -/
-theorem frage_sbg_zwei_tage :
-    AustrianLawLean.SbgGO.Gemeinderat.vorlauf 48 = .nein := by
+auch im Einvernehmen mit der Gemeindevorstehung kann die Frist nur auf drei Tage herabgesetzt werden (§ 30 Abs 4). -/
+theorem frage_sbg_ein_tag :
+    AustrianLawLean.SbgGO.Gemeinderat.vorlauf 24 = .nein := by
   decide
 
 end AustrianLawLean.Fragen.Gemeinderat
