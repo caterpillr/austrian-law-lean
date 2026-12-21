@@ -5,7 +5,7 @@ import AustrianLawLean.StPO.KraftTreten
 
 Fassung: RIS, geltende Fassung vom 21. Dezember 2026, CC BY 4.0, StPO (Gesetzesnummer `10002326`): § 514 (`NOR40281256`).
 
-§ 514 zählt in 60 Absätzen auf, wann welche Novelle (BGBl. I) in Kraft tritt oder außer Kraft tritt. Das Modul erfasst jeden Absatz als Liste von Einträgen des Schemas aus `StPO.KraftTreten` (`abs1` bis `abs60`, `abs18a`; 87 Einträge). Die Absätze mit **Übergangsregeln** (etwa Absatz 3, 5 Satz 3 bis 7, 6 Satz 3 und 4, 7, 7a, 14 Satz 3 und 4, 33 Satz 2, 35 Satz 2 bis 4, 50 Satz 2) rechnet `StPO.UebergangNovellen`; hier stehen deren Beginndaten (Absatz 3 und 7 als Liste ohne Schlüssel). Gerechnet wird: der erste Tag der Wirkung (`Zeit.wirksamAb`), ob die Wirkung an einem Tag eingetreten ist (`Eintrag.eingetreten`), die **befristeten Fassungen** als Fenster (`fenster12`, `fenster35`, `fenster37Z3`, `fenster37Z5`, `fenster46`, `fenster50`) und die **Rückwirkung** nach RS0126611 (`anwendbarAb`). Die einzelnen Bestimmungen, die jeder Absatz nennt (Paragraphen, Absätze, Ziffern), sind Text der Absätze und stehen hier nicht als eigene Daten.
+§ 514 zählt in 60 Absätzen auf, wann welche Novelle (BGBl. I) in Kraft tritt oder außer Kraft tritt. Das Modul erfasst jeden Absatz als Liste von Einträgen des Schemas aus `StPO.KraftTreten` (`abs1` bis `abs60`, `abs18a`; 87 Einträge). Die Absätze mit **Übergangsregeln** (etwa Absatz 3, 5 Satz 3 bis 7, 6 Satz 3 und 4, 7, 7a, 14 Satz 3 und 4, 33 Satz 2, 35 Satz 2 bis 4, 50 Satz 2) rechnet `StPO.UebergangNovellen`; hier stehen deren Beginndaten (Absatz 3 und 7 als Liste ohne Schlüssel). Gerechnet wird: der erste Tag der Wirkung (`Zeit.wirksamAb`), ob die Wirkung an einem Tag eingetreten ist (`Eintrag.eingetreten`), die **befristeten Fassungen** als Fenster (`fenster12`, `fenster35`, `fenster37Z3`, `fenster37Z4`, `fenster37Z5`, `fenster46`, `fenster50`) und die **Rückwirkung** nach RS0126611 (`anwendbarAb`). Die einzelnen Bestimmungen, die jeder Absatz nennt (Paragraphen, Absätze, Ziffern), sind Text der Absätze und stehen hier nicht als eigene Daten.
 
 Zitate:
 * **§ 514 StPO (Inkrafttreten und Außerkrafttreten):**
@@ -114,7 +114,7 @@ Abgefragt am 21. Dezember 2026, RIS Justiz, mit Text, erste 10 Treffer: § 514 (
 ## Befunde
 
 * **Absätze als Daten (`zahlen`, `alle_tage_gueltig`, `beginn_nicht_vor_jahr_der_novelle`, `bezeichnungen_eindeutig`):** 87 Einträge in 61 Listen, davon 15 Außerkrafttreten und 8, deren Beginn der Kundmachungstag bestimmt (Tag danach oder Monatserster danach); alle angeordneten Tage sind wirkliche Kalendertage, kein Eintrag beginnt vor dem Jahr der genannten Novelle, die Bezeichnungen sind eindeutig.
-* **Befristete Fassungen (`fenster_beispiele`, `fenster46_beispiele`):** ‚Mit Ablauf des 31. Dezember …‘ lässt die Bestimmung am letzten Tag noch gelten (Fenster 12, 35, 37 Z 3 und Z 5, 50). § 390 Abs 1a und § 393 Abs 4a (Absatz 46 Satz 2) stehen am Stichtag dieses Moduls (21. Dezember 2026) noch in Kraft; ‚mit 31. Dezember 2026‘ nimmt das Modell als Beginn des Außerkrafttretens an diesem Tag, die Gegenlesart ‚mit Ablauf‘ lässt den 31. Dezember 2026 noch in Kraft (`abs46_lesarten`).
+* **Befristete Fassungen (`fenster_beispiele`, `fenster46_beispiele`):** ‚Mit Ablauf des 31. Dezember …‘ lässt die Bestimmung am letzten Tag noch gelten (Fenster 12, 35, 37 Z 3 bis Z 5, 50). § 390 Abs 1a und § 393 Abs 4a (Absatz 46 Satz 2) stehen am Stichtag dieses Moduls (21. Dezember 2026) noch in Kraft; ‚mit 31. Dezember 2026‘ lässt zwei Lesarten zu (ab dem Beginn des Tages oder mit seinem Ablauf); am 31. Dezember 2026 ist das Ergebnis ohne Lesart offen (`fenster46_beispiele`), ebenso für Absatz 25 Satz 2 am 31. Oktober 2014 (`paragraph75Abs5_beispiele`).
 * **Rückwirkung (`rueckwirkung_beispiele`, `anwendbar_erst_nach_kundmachung`):** Nach der Lesart `nichtVorKundmachung` ist die Neufassung nie an oder vor dem Tag der Kundmachung anwendbar.
 * **Anmerkungen des RIS im Text:** Absatz 41 nennt ‚§ 20 Abs. 1 Z 1 und 6‘ mit der Anmerkung ‚richtig: § 20a Abs. 1 Z 1 und 6‘; Absatz 51 Satz 1 nennt ‚§ 281 Abs. 1 Z 3 und 5‘ mit der Anmerkung ‚offensichtlich gemeint Z 3 und Z 8‘. Beide Anmerkungen stehen im RIS-Text; das Modell rechnet nur die Tage.
 * **Absätze ohne Bundesgesetz:** Absatz 40, 42 und 43 nennen kein Bundesgesetz (`novellen` leer); § 516a Abs 10 nennt eine Novelle (BGBl. I Nr. 70/2018), die in § 514 nicht vorkommt (siehe `StPO.UmsetzungRichtlinien`).
@@ -122,12 +122,12 @@ Abgefragt am 21. Dezember 2026, RIS Justiz, mit Text, erste 10 Treffer: § 514 (
 **Annahmen:**
 
 * ‚Mit 1. Jänner 2008 in Kraft‘ heißt: ab dem Beginn dieses Tages; ‚mit Ablauf des 31. Dezember 2016 außer Kraft‘ heißt: ab dem 1. Jänner 2017.
-* ‚Mit 31. Oktober 2014 außer Kraft‘ (Absatz 25 Satz 2) und ‚mit 31. Dezember 2026 wieder außer Kraft‘ (Absatz 46 Satz 2): Beginn des Außerkrafttretens an dem genannten Tag (Lesart; die Gegenlesart steht für Absatz 46 in `abs46_lesarten`).
+* ‚Mit 31. Oktober 2014 außer Kraft‘ (Absatz 25 Satz 2) und ‚mit 31. Dezember 2026 wieder außer Kraft‘ (Absatz 46 Satz 2): Die Daten (`abs25`, `abs46`) führen den genannten Tag; ob das Außerkrafttreten mit seinem Beginn oder Ablauf gemeint ist, ist Eingabe (`Randlesart`).
 * Der Tag der Kundmachung ist Eingabe (die Bundesgesetzblätter kennt das Modul nicht). Die Novellenzahlen stehen im Jahr und in der Nummer der Reihe I.
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2` (ohne die Datenlisten `abs…`, die Konstanten `beginn…` und `alle`), Endstand 21. 12. 2026: 54 Mutanten, 48 gültig, 48 getötet, 0 überlebt, 6 ungültig. Die vier Sätze `zahlen`, `alle_tage_gueltig`, `beginn_nicht_vor_jahr_der_novelle` und `bezeichnungen_eindeutig` prüfen die Datenzeilen und brechen keinen Funktionsmutanten; sie sind mit 5 Handmutanten an den Daten (ungültiges Datum, zusätzlicher Eintrag, doppelte Bezeichnung, Novelle aus späterem Jahr, vertauschte Wirkung in Abs 46) geprüft, alle getötet. Die Datenzeilen selbst sind extern gegen den RIS-Text geprüft (0 Abweichungen), nicht mutiert. Einzelheiten im Paketbericht `reviews/2026-12-21-stpo-paket-19.md`.
+`tools/mutiere.py`, `-j 2` (ohne die Datenlisten `abs…`, die Konstanten `beginn…` und `alle`), Endstand 21. 12. 2026 (nach dem Review): 84 Mutanten, 73 gültig, 72 getötet, 1 überlebt, 11 ungültig. Der Überlebende ist gleichwertig: in `eingetretenNachLesart` ohne Lesart `Datum.lt` statt `Datum.le` in einem Zweig, in dem beide dasselbe sagen. Die vier Sätze `zahlen`, `alle_tage_gueltig`, `beginn_nicht_vor_jahr_der_novelle` und `bezeichnungen_eindeutig` prüfen die Datenzeilen und brechen keinen Funktionsmutanten; sie sind mit 5 Handmutanten an den Daten aus dem ersten Paketlauf geprüft (alle getötet). Die Datenzeilen selbst sind extern gegen den RIS-Text geprüft (0 Abweichungen), nicht mutiert. Einzelheiten im Paketbericht `reviews/2026-12-21-stpo-paket-19.md`.
 
 ## Nicht modelliert
 
@@ -539,11 +539,14 @@ def abs49 : List Eintrag :=
     ⟨"49", [⟨2021, 190⟩], .inKraft, .ersterNachKundmachung⟩
   ]
 
+/-- Beginn aus § 514 Abs 50 (50/1): 1. 1. 2022, benannt, weil `StPO.UebergangNovellen` damit rechnet. -/
+def beginnNovelle243_2021 : Datum := ⟨2022, 1, 1⟩
+
 /-- § 514 Abs 50: § 209a Abs 1 und § 209b in der Fassung 243/2021: 1. Jänner 2022. § 209a und § 209b in der Fassung 243/2021: mit Ablauf des 31. Dezember 2028 außer Kraft (Fenster `fenster50`).
     @key p514/abs50/satz1, p514/abs50/satz3 -/
 def abs50 : List Eintrag :=
   [
-    ⟨"50/1", [⟨2021, 243⟩], .inKraft, .ab ⟨2022, 1, 1⟩⟩,
+    ⟨"50/1", [⟨2021, 243⟩], .inKraft, .ab beginnNovelle243_2021⟩,
     ⟨"50/3", [⟨2021, 243⟩], .ausserKraft, .mitAblauf ⟨2028, 12, 31⟩⟩
   ]
 
@@ -765,13 +768,61 @@ def fenster37Z3 : Datum → Wertung := fensterAus abs37 3 4
 /-- Absatz 37 Z 5 (§ 209b Abs 1): von 1. Juni 2018 bis mit Ablauf des 31. Dezember 2021. -/
 def fenster37Z5 : Datum → Wertung := fensterAus abs37 7 8
 
-/-- § 390 Abs 1a und § 393 Abs 4a in der Fassung 148/2020 (Absatz 46): von 1. Jänner 2021 bis ‚mit 31. Dezember 2026‘ (Lesart: das Außerkrafttreten beginnt am 31. Dezember 2026). -/
-def fenster46 : Datum → Wertung := fensterAus abs46 0 2
+/-- Der Inhalt des Halbsatzes ‚§ 135a und weitere Bestimmungen‘ (Absatz 37 Z 4): von 1. April 2020 bis mit Ablauf des 31. März 2025. -/
+def fenster37Z4 : Datum → Wertung := fensterAus abs37 5 6
+
+/-- Wie ‚mit dem Tag X außer Kraft‘ zu lesen ist: ab dem Beginn dieses Tages oder erst mit Ablauf dieses Tages. -/
+inductive Randlesart where
+  | mitBeginn
+  | mitAblauf
+  deriving DecidableEq, Repr
+
+/-- Ob ein Außerkrafttreten ‚mit dem‘ genannten Tag am gegebenen Tag eingetreten ist: je nach Lesart; ohne Lesart nur, wenn beide dasselbe sagen, sonst offen. Für Einträge ohne angeordneten Tag offen. -/
+def eingetretenNachLesart (l : Option Randlesart) (e : Eintrag) (tag : Datum) : Wertung :=
+  match e.zeit with
+  | .ab d =>
+    match l with
+    | some .mitBeginn => Wertung.ofBool (Datum.le d tag)
+    | some .mitAblauf => Wertung.ofBool (Datum.lt d tag)
+    | none => if Datum.le d tag = Datum.lt d tag then Wertung.ofBool (Datum.le d tag) else Wertung.offen
+  | _ => Wertung.offen
+
+/-- Ob der Eintrag an der genannten Stelle eines Absatzes, der außer Kraft setzt, mit der gegebenen Lesart eingetreten ist; fehlt er oder setzt er nicht außer Kraft, offen. -/
+def ausgetretenAus (absatz : List Eintrag) (j : Nat) (l : Option Randlesart) (tag : Datum) : Wertung :=
+  match absatz[j]? with
+  | some e => if e.wirkung == Wirkung.ausserKraft then eingetretenNachLesart l e tag else Wertung.offen
+  | none => Wertung.offen
+
+/-- Wie `fensterAus`, aber das Außerkrafttreten ‚mit dem Tag‘ wird nach der Lesart gerechnet. -/
+def fensterLesartAus (absatz : List Eintrag) (i j : Nat) (l : Option Randlesart) (tag : Datum) : Wertung :=
+  match absatz[i]?, absatz[j]? with
+  | some b, some e =>
+    if b.wirkung == Wirkung.inKraft && e.wirkung == Wirkung.ausserKraft then
+      Wertung.und (b.eingetreten none tag) (Wertung.nicht (eingetretenNachLesart l e tag))
+    else Wertung.offen
+  | _, _ => Wertung.offen
+
+/-- § 75 Abs 5 (Absatz 25 Satz 2) ist ‚mit 31. Oktober 2014‘ außer Kraft getreten: ob das am gegebenen Tag schon gilt. -/
+def paragraph75Abs5Ausgetreten : Option Randlesart → Datum → Wertung := ausgetretenAus abs25 2
+
+/-- § 390 Abs 1a und § 393 Abs 4a in der Fassung 148/2020 (Absatz 46): in Kraft ab 1. Jänner 2021, bis sie ‚mit 31. Dezember 2026‘ außer Kraft treten; die Lesart dieses Halbsatzes ist Eingabe, ohne sie ist der 31. Dezember 2026 offen. -/
+def fenster46 : Option Randlesart → Datum → Wertung := fensterLesartAus abs46 0 2
+
+/-- Beispiele zu `ausgetretenAus` und `fensterLesartAus`: Fehlt ein Eintrag, hat er nicht die verlangte Wirkung oder nennt er keinen angeordneten Tag, ist das Ergebnis offen. -/
+theorem lesart_aus_beispiele :
+    ausgetretenAus abs25 5 none ⟨2020, 1, 1⟩ = .offen ∧
+    ausgetretenAus abs25 0 none ⟨2020, 1, 1⟩ = .offen ∧
+    ausgetretenAus [⟨"x", [], .ausserKraft, .folgetagKundmachung⟩] 0 (some .mitBeginn) ⟨2020, 1, 1⟩ = .offen ∧
+    fensterLesartAus abs46 0 5 none ⟨2022, 1, 1⟩ = .offen ∧
+    fensterLesartAus abs46 5 2 none ⟨2022, 1, 1⟩ = .offen ∧
+    fensterLesartAus abs46 1 2 none ⟨2022, 1, 1⟩ = .offen ∧
+    fensterLesartAus abs46 0 0 none ⟨2022, 1, 1⟩ = .offen := by
+  decide
 
 /-- § 209a und § 209b in der Fassung 243/2021 (Absatz 50): von 1. Jänner 2022 bis mit Ablauf des 31. Dezember 2028. -/
 def fenster50 : Datum → Wertung := fensterAus abs50 0 1
 
-/-- Beispiele zu den Fenstern: Randtage vor dem Beginn, am Beginn, am letzten Tag und danach (jeweils mit der Lesart ‚mit Ablauf‘, die den letzten Tag noch einschließt). -/
+/-- Beispiele zu den Fenstern mit ‚mit Ablauf des …‘: Randtage vor dem Beginn, am Beginn, am letzten Tag (noch in Kraft) und danach. -/
 theorem fenster_beispiele :
     fenster12 ⟨2010, 12, 31⟩ = .nein ∧ fenster12 ⟨2011, 1, 1⟩ = .ja ∧
     fenster12 ⟨2016, 12, 31⟩ = .ja ∧ fenster12 ⟨2017, 1, 1⟩ = .nein ∧
@@ -779,32 +830,30 @@ theorem fenster_beispiele :
     fenster35 ⟨2028, 12, 31⟩ = .ja ∧ fenster35 ⟨2029, 1, 1⟩ = .nein ∧
     fenster37Z3 ⟨2020, 3, 31⟩ = .nein ∧ fenster37Z3 ⟨2020, 4, 1⟩ = .ja ∧
     fenster37Z3 ⟨2025, 3, 31⟩ = .ja ∧ fenster37Z3 ⟨2025, 4, 1⟩ = .nein ∧
+    fenster37Z4 ⟨2020, 3, 31⟩ = .nein ∧ fenster37Z4 ⟨2020, 4, 1⟩ = .ja ∧
+    fenster37Z4 ⟨2025, 3, 31⟩ = .ja ∧ fenster37Z4 ⟨2025, 4, 1⟩ = .nein ∧
     fenster37Z5 ⟨2018, 5, 31⟩ = .nein ∧ fenster37Z5 ⟨2018, 6, 1⟩ = .ja ∧
     fenster37Z5 ⟨2021, 12, 31⟩ = .ja ∧ fenster37Z5 ⟨2022, 1, 1⟩ = .nein ∧
     fenster50 ⟨2021, 12, 31⟩ = .nein ∧ fenster50 ⟨2022, 1, 1⟩ = .ja ∧
     fenster50 ⟨2028, 12, 31⟩ = .ja ∧ fenster50 ⟨2029, 1, 1⟩ = .nein := by
   decide
 
-/-- Beispiele zu Absatz 46 (heute ist der 21. Dezember 2026): § 390 Abs 1a und § 393 Abs 4a sind vor 2021 nicht, bis zum 30. Dezember 2026 (so auch am 21. Dezember 2026) in Kraft, am 31. Dezember 2026 nach dieser Lesart nicht mehr. -/
+/-- Beispiele zu Absatz 46 (heute ist der 21. Dezember 2026): § 390 Abs 1a und § 393 Abs 4a sind vor 2021 nicht und bis zum 30. Dezember 2026 (so auch am 21. Dezember 2026) in Kraft, ab 2027 nicht mehr; am 31. Dezember 2026 je nach Lesart nicht (mit Beginn) oder noch (mit Ablauf), ohne Lesart offen. -/
 theorem fenster46_beispiele :
-    fenster46 ⟨2020, 12, 31⟩ = .nein ∧ fenster46 ⟨2021, 1, 1⟩ = .ja ∧
-    fenster46 ⟨2026, 12, 21⟩ = .ja ∧ fenster46 ⟨2026, 12, 30⟩ = .ja ∧
-    fenster46 ⟨2026, 12, 31⟩ = .nein ∧ fenster46 ⟨2027, 1, 1⟩ = .nein := by
+    fenster46 none ⟨2020, 12, 31⟩ = .nein ∧ fenster46 none ⟨2021, 1, 1⟩ = .ja ∧
+    fenster46 none ⟨2026, 12, 21⟩ = .ja ∧ fenster46 none ⟨2026, 12, 30⟩ = .ja ∧
+    fenster46 none ⟨2026, 12, 31⟩ = .offen ∧ fenster46 (some .mitBeginn) ⟨2026, 12, 31⟩ = .nein ∧
+    fenster46 (some .mitAblauf) ⟨2026, 12, 31⟩ = .ja ∧ fenster46 none ⟨2027, 1, 1⟩ = .nein ∧
+    fenster46 (some .mitAblauf) ⟨2027, 1, 1⟩ = .nein ∧ fenster46 (some .mitBeginn) ⟨2026, 12, 30⟩ = .ja := by
   decide
 
-/-- Gegenlesart zu Absatz 46 Satz 2: ‚mit 31. Dezember 2026‘ wie ‚mit Ablauf des 31. Dezember 2026‘ gelesen. -/
-def abs46MitAblauf : Eintrag :=
-  ⟨"46/2 (Gegenlesart)", [⟨2020, 148⟩], .ausserKraft, .mitAblauf ⟨2026, 12, 31⟩⟩
-
-/-- Absatz 46 mit der Gegenlesart: das Fenster vom Beginn (erster Eintrag) bis zum Außerkrafttreten ‚mit Ablauf‘. -/
-def fenster46MitAblauf : Datum → Wertung := fensterAus (abs46.take 1 ++ [abs46MitAblauf]) 0 1
-
-/-- Die beiden Lesarten von Absatz 46 Satz 2 unterscheiden sich nur am 31. Dezember 2026: bis zum 30. Dezember 2026 und ab dem 1. Jänner 2027 gleich, am 31. Dezember 2026 in Kraft nach der Gegenlesart, nicht in Kraft nach der Lesart des Moduls. -/
-theorem abs46_lesarten :
-    fenster46MitAblauf ⟨2026, 12, 30⟩ = fenster46 ⟨2026, 12, 30⟩ ∧
-    fenster46MitAblauf ⟨2027, 1, 1⟩ = fenster46 ⟨2027, 1, 1⟩ ∧
-    fenster46MitAblauf ⟨2026, 12, 31⟩ = .ja ∧ fenster46 ⟨2026, 12, 31⟩ = .nein ∧
-    fenster46MitAblauf ⟨2020, 12, 31⟩ = .nein ∧ fenster46MitAblauf ⟨2021, 6, 1⟩ = .ja := by
+/-- Beispiele zu Absatz 25 Satz 2: § 75 Abs 5 ist am 30. Oktober 2014 noch nicht und am 1. November 2014 jedenfalls außer Kraft; am 31. Oktober 2014 hängt es an der Lesart, ohne sie offen. -/
+theorem paragraph75Abs5_beispiele :
+    paragraph75Abs5Ausgetreten none ⟨2014, 10, 30⟩ = .nein ∧
+    paragraph75Abs5Ausgetreten none ⟨2014, 10, 31⟩ = .offen ∧
+    paragraph75Abs5Ausgetreten (some .mitBeginn) ⟨2014, 10, 31⟩ = .ja ∧
+    paragraph75Abs5Ausgetreten (some .mitAblauf) ⟨2014, 10, 31⟩ = .nein ∧
+    paragraph75Abs5Ausgetreten none ⟨2014, 11, 1⟩ = .ja := by
   decide
 
 /-! ## Prüfsätze über alle Einträge -/

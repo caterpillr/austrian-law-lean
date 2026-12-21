@@ -42,16 +42,16 @@ Abgefragt am 21. Dezember 2026, RIS Justiz, mit Text, erste 10 Treffer: § 514 (
 
 * **‚nach dem 1. September 2009 begangen‘ gegen ‚vor diesem Zeitpunkt begangen‘ (Abs 7a Satz 1 und 2):** Eine Tat genau am 1. September 2009 fällt unter keinen der beiden Sätze; das Modell sagt ‚offen‘ (`ksta_beispiele`).
 * **‚Sein Inkrafttreten‘ (Abs 5 Satz 3 und 4):** Gemeint sein kann das Inkrafttreten des Bundesgesetzes 52/2009 (1. Juni 2009) oder das der einzelnen Bestimmung (§§ 83 Abs 5 und 115a bis 115d: 1. Jänner 2010). Das Modell rechnet beide Lesarten und sagt ‚offen‘, wo sie auseinandergehen (`urteil_abs5_beispiele`).
-* **§ 209b: Abs 35 Satz 4 gegen Abs 50 Satz 2:** Für Offenbarungen bis 31. Dezember 2016 gilt weiterhin die Fassung 108/2010 (Abs 35 Satz 4); für andere Verfahren als die mit Verständigung nach dem 31. Dezember 2021 gilt weiterhin die Fassung 27/2018 (Abs 50 Satz 2). Für ein Verfahren mit Offenbarung bis 2016 und Verständigung bis 2021 nennen beide Sätze eine andere Fassung; das Modell sagt ‚offen‘ (`fassung209b_beispiele`).
+* **§ 209b: Abs 35 Satz 4 gegen Abs 50 Satz 2:** Für Offenbarungen bis 31. Dezember 2016 gilt weiterhin die Fassung 108/2010 (Abs 35 Satz 4); für andere Verfahren als die mit Verständigung nach dem 31. Dezember 2021 gilt weiterhin die Fassung 27/2018 (Abs 50 Satz 2). Für ein Verfahren mit Offenbarung bis 2016 und Verständigung bis 2021 nennen beide Sätze ab 2022 eine andere Fassung; das Modell sagt ‚offen‘ (`fassung209b_beispiele`). Vor 2022 gilt nur Abs 35 Satz 4 (108/2010). Lesart: Die Fassung 27/2018 setzt ab dem 1. Juni 2018 die Fassung 121/2016 fort.
 * **‚Bestehende Geschäftsverbindung‘ (Abs 33 Satz 2):** Das Modell liest: Die Verbindung bestand schon vor dem 1. März 2015 (ihr Beginn liegt davor); ob auch eine am 1. März 2015 bestehende, später begonnene Verbindung gemeint sein kann, sagt der Text nicht.
 * **‚Nach Inkrafttreten‘ (Abs 14 Satz 3 und 4, Abs 35 Satz 2 und 3):** Das Modell liest: ab dem Tag des Inkrafttretens.
 
 ## Befunde
 
 * **KStA (`ksta_beispiele`, `abtretung_beispiele`, `ksta_bleibt_beispiele`):** Für Taten nach dem 1. Jänner 2009 besteht die Zuständigkeit nach Abs 3, für Taten nach dem 1. September 2009 nach Abs 7a Satz 1; Taten dazwischen bleiben bei Abs 3, davor sind sie nach Satz 2 ausgeschlossen; eine Tat am 1. September 2009 ist `offen`. Die Abtretung nach Satz 3 braucht beides: Tat vor dem 1. Jänner 2009 und Abtretung nach dem 1. September 2009. Die Zuständigkeit bleibt nach Abs 6 Satz 3 nur, wenn die KStA nicht nach § 28a Abs 2 vorgeht und das Verfahren am Tag des Inkrafttretens noch nicht beendet war; nach Aufhebung der beendenden Entscheidung gilt die neue Fassung.
-* **Urteil (`urteil_abs5_beispiele`, `abgebrochen_beispiele`, `urteil_abs7_beispiele`):** Ein Urteil vor dem Inkrafttreten führt zur bisherigen Fassung, nach Aufhebung zur neuen. Die §§ 115a bis 115d gelten nach Satz 5 auch für früher abgebrochene Verfahren; trifft das mit einem früheren Urteil zusammen, stoßen Satz 3 und Satz 5 zusammen (`offen`).
+* **Urteil (`urteil_abs5_beispiele`, `abgebrochen_beispiele`, `urteil_abs7_beispiele`):** Ein Urteil vor dem Inkrafttreten führt zur bisherigen Fassung, nach Aufhebung zur neuen. Die §§ 115a bis 115d gelten nach Satz 5 auch für früher abgebrochene Verfahren; führt Satz 3 nicht sicher zur neuen Fassung (früheres Urteil oder Auseinandergehen der Lesarten), stoßen Satz 3 und Satz 5 zusammen (offen).
 * **Anträge, Vorlagen, Anklagen (`fortfuehrungsantrag_beispiele`, `abs14_beispiele`, `abs35_anklage_beispiele`):** Die neue Fassung gilt für Vorgänge ab dem Tag des Inkrafttretens; für frühere sagt der Text nichts (`nichtGeregelt`), außer für früher eingebrachte, noch nicht vorgelegte Fortführungsanträge (Abs 5 Satz 6, neue Fassung) und die Oberstaatsanwaltschaft (Satz 7, sinngemäß § 195 Abs 3).
-* **Fortgeltende Fassungen (`bankauskunft_beispiele`, `fassung199_beispiele`, `fassung209b_beispiele`):** Bankauskunft: bisherige Fassung für Verbindungen vor dem 1. März 2015 und für Auskünfte vor dem 1. Oktober 2016; §§ 199 und 209a: Offenbarung ab 1. Jänner 2017 neu; § 209b: Verständigung nach 2021 die Fassung 243/2021.
+* **Fortgeltende Fassungen (`bankauskunft_beispiele`, `fassung199_beispiele`, `fassung209b_beispiele`):** Bankauskunft: bisherige Fassung für Verbindungen vor dem 1. März 2015 und für Auskünfte vor dem 1. Oktober 2016; §§ 199 und 209a: Offenbarung ab 1. Jänner 2017 neu; § 209b: je nach Anwendungstag 108/2010, 121/2016, 27/2018 (ab 1. Juni 2018) oder 243/2021 (ab 2022 bei Verständigung nach 2021), vor dem 1. Juni 2018 wie bei §§ 199 und 209a (`fassung209b_wie_fassung199`).
 
 **Annahmen:**
 
@@ -61,7 +61,7 @@ Abgefragt am 21. Dezember 2026, RIS Justiz, mit Text, erste 10 Treffer: § 514 (
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, Endstand 21. 12. 2026: 124 Mutanten, 105 gültig, 105 getötet, 0 überlebt, 19 ungültig; kein Satz ohne brechenden Mutanten. `stichtagKsta2009` bekommt keinen gültigen Mutanten (Konstante); ein Handmutant (anderer Stichtag) ist getötet. Einzelheiten im Paketbericht `reviews/2026-12-21-stpo-paket-19.md`.
+`tools/mutiere.py`, `-j 2`, Endstand 21. 12. 2026 (nach dem Review): 138 Mutanten, 119 gültig, 119 getötet, 0 überlebt, 19 ungültig; kein Satz ohne brechenden Mutanten. `stichtagKsta2009` bekommt keinen gültigen Mutanten (Konstante); ein Handmutant (anderer Stichtag) ist getötet. Einzelheiten im Paketbericht `reviews/2026-12-21-stpo-paket-19.md`.
 
 ## Nicht modelliert
 
@@ -127,10 +127,10 @@ theorem abtretung_beispiele :
     abtretungDurchKsta ⟨2008, 6, 1⟩ ⟨2009, 9, 1⟩ = .nichtGeregelt := by
   decide
 
-/-- § 514 Abs 6 Satz 3 und 4: Die KStA bleibt für Verfahren zuständig, in denen eine Zuständigkeit nach §§ 20a, 28a in der Fassung 109/2007 begründet war, wenn sie nicht nach § 28a Abs 2 vorgeht und das Verfahren mit dem Inkrafttreten (1. September 2009) noch nicht beendet war (`besteht`). Nach Aufhebung der verfahrensbeendenden Entscheidung gilt Neues: die Fassung 98/2009 (`neu`).
+/-- § 514 Abs 6 Satz 3 und 4: Die KStA bleibt für Verfahren zuständig, in denen eine Zuständigkeit nach §§ 20a, 28a in der Fassung 109/2007 begründet war, wenn sie nicht nach § 28a Abs 2 vorgeht und das Verfahren mit dem Inkrafttreten (1. September 2009) noch nicht beendet war (die bisherige Zuständigkeit bleibt: Ergebnis bisherig). Nach Aufhebung der verfahrensbeendenden Entscheidung gilt Neues: die Fassung 98/2009 (neu).
     @key p514/abs6/satz3, p514/abs6/satz4 -/
-def kstaBleibtZustaendig (begruendetNach2007 : Bool) (vorgehenNachAbs2 : Bool) (beendetAm : Option Datum) (entscheidungAufgehoben : Bool) : Anwendung :=
-  if !begruendetNach2007 then .nichtGeregelt
+def kstaBleibtZustaendig (begruendetNachFassung109_2007 : Bool) (vorgehenNachAbs2 : Bool) (beendetAm : Option Datum) (entscheidungAufgehoben : Bool) : Anwendung :=
+  if !begruendetNachFassung109_2007 then .nichtGeregelt
   else if entscheidungAufgehoben then .neu
   else
     match beendetAm with
@@ -173,22 +173,22 @@ theorem urteil_abs5_beispiele :
     urteilNachAbs5 beginn115aBis115d (some ⟨2010, 1, 1⟩) false = .neu := by
   decide
 
-/-- § 514 Abs 5 Satz 5: Die §§ 115a bis 115d in der Fassung 52/2009 sind auch auf Verfahren anzuwenden, die vor ihrem Inkrafttreten (1. Jänner 2010) abgebrochen wurden (`neu`). Trifft das mit einem Urteil vor dem Inkrafttreten zusammen, das Satz 3 zur bisherigen Fassung führen würde, widersprechen sich Satz 3 und Satz 5 (`offen`).
+/-- § 514 Abs 5 Satz 5: Die §§ 115a bis 115d in der Fassung 52/2009 sind auch auf Verfahren anzuwenden, die vor ihrem Inkrafttreten (1. Jänner 2010) abgebrochen wurden (neu). Führt Satz 3 dabei nicht sicher zur neuen Fassung (bisherige Fassung oder Lesarten gehen auseinander), stoßen Satz 3 und Satz 5 zusammen (offen).
     @key p514/abs5/satz5 -/
 def fassung115aBis115d (urteilAm : Option Datum) (aufgehoben : Bool) (abgebrochenAm : Option Datum) : Anwendung :=
   let nachSatz3 := urteilNachAbs5 beginn115aBis115d urteilAm aufgehoben
   match abgebrochenAm with
-  | some a => if Datum.lt a beginn115aBis115d then (if nachSatz3 = .bisherig then .offen else .neu) else nachSatz3
+  | some a => if Datum.lt a beginn115aBis115d then (if nachSatz3 = .neu then .neu else .offen) else nachSatz3
   | none => nachSatz3
 
-/-- Beispiele zu Satz 5: Ein vor 2010 abgebrochenes Verfahren ohne Urteil: neu; abgebrochen und früheres Urteil: Satz 3 und 5 stoßen zusammen (offen); ein nicht abgebrochenes Verfahren mit früherem Urteil: bisherig; Abbruch am 1. 1. 2010 liegt nicht vor dem Inkrafttreten; bei einem Urteil zwischen den Daten (Lesarten gehen auseinander) wirkt ohne Abbruch das Auseinandergehen (offen), mit Abbruch gilt die neue Fassung. -/
+/-- Beispiele zu Satz 5: Ein vor 2010 abgebrochenes Verfahren ohne Urteil: neu; abgebrochen und früheres Urteil: Satz 3 und 5 stoßen zusammen (offen); ein nicht abgebrochenes Verfahren mit früherem Urteil: bisherig; Abbruch am 1. 1. 2010 liegt nicht vor dem Inkrafttreten; bei einem Urteil zwischen den Daten (Lesarten gehen auseinander) bleibt es mit und ohne Abbruch offen, denn unter der Lesart ‚Inkrafttreten der Bestimmung‘ steht Satz 3 gegen Satz 5. -/
 theorem abgebrochen_beispiele :
     fassung115aBis115d none false (some ⟨2009, 12, 31⟩) = .neu ∧
     fassung115aBis115d (some ⟨2009, 5, 31⟩) false (some ⟨2009, 12, 31⟩) = .offen ∧
     fassung115aBis115d (some ⟨2009, 5, 31⟩) false none = .bisherig ∧
     fassung115aBis115d (some ⟨2009, 5, 31⟩) true (some ⟨2009, 12, 31⟩) = .neu ∧
     fassung115aBis115d (some ⟨2009, 5, 31⟩) false (some ⟨2010, 1, 1⟩) = .bisherig ∧
-    fassung115aBis115d (some ⟨2009, 12, 15⟩) false (some ⟨2009, 12, 31⟩) = .neu ∧
+    fassung115aBis115d (some ⟨2009, 12, 15⟩) false (some ⟨2009, 12, 31⟩) = .offen ∧
     fassung115aBis115d (some ⟨2009, 12, 15⟩) false none = .offen := by
   decide
 
@@ -303,26 +303,57 @@ theorem fassung199_beispiele :
 inductive Fassung209b where
   /-- Fassung 243/2021 (Abs 50 Satz 2, erster Halbsatz). -/
   | idF243_2021
-  /-- Fassung 27/2018 (Abs 50 Satz 2, zweiter Halbsatz). -/
+  /-- Fassung 27/2018 (Abs 37 Z 5 und Abs 50 Satz 2, zweiter Halbsatz). -/
   | idF27_2018
+  /-- Fassung 121/2016 (Abs 35 Satz 4). -/
+  | idF121_2016
+  /-- Fassung 108/2010 (Abs 35 Satz 4 zweiter Halbsatz). -/
+  | idF108_2010
   /-- Abs 35 Satz 4 und Abs 50 Satz 2 führen zu verschiedenen Fassungen. -/
   | offen
   deriving DecidableEq, Repr
 
-/-- § 514 Abs 50 Satz 2 mit Abs 35 Satz 4: § 209b in der Fassung 243/2021 gilt in Verfahren, in denen die Verständigung des Bundeskartellanwalts nach dem 31. Dezember 2021 bei der Staatsanwaltschaft eingelangt ist; ‚für andere Verfahren‘ gilt weiterhin die Fassung 27/2018. Abs 35 Satz 4 ordnet für Offenbarungen vor dem 1. Jänner 2017 weiterhin die Fassung 108/2010 an: Für ein Verfahren mit Offenbarung bis zum 31. Dezember 2016 und Verständigung bis zum 31. Dezember 2021 sagen beide Sätze Verschiedenes (`offen`). Für Offenbarung nach dem 31. Dezember 2016 nimmt das Modell an, dass die Fassung 27/2018 die Fassung 121/2016 fortsetzt.
-    @key p514/abs50/satz2 -/
-def fassung209b (offenbarungAm verstaendigungEingelangtAm : Datum) : Fassung209b :=
-  if Datum.lt stichtag2021 verstaendigungEingelangtAm then .idF243_2021
-  else if Datum.lt stichtag2016 offenbarungAm then .idF27_2018
-  else .offen
+/-- Beginn der Fassung 27/2018 für § 209b Abs 1 (Abs 37 Z 5: 1. Juni 2018). -/
+def beginn209b27_2018 : Datum := ⟨2018, 6, 1⟩
 
-/-- Beispiele zu Abs 50 Satz 2: Verständigung nach 2021: 243/2021 (unabhängig von der Offenbarung); sonst nach Offenbarung ab 2017: 27/2018; Offenbarung bis 2016 und Verständigung bis 2021: offen. -/
+/-- § 514 Abs 35 Satz 4, Abs 37 Z 5 und Abs 50 Satz 2: Welche Fassung von § 209b am Anwendungstag gilt. Grundlage ist `fassung199Und209a` (Offenbarung). Ab dem 1. Juni 2018 ersetzt die Fassung 27/2018 die neue Fassung 121/2016 (Lesart: sie setzt sie fort). Ab dem 1. Jänner 2022 (Inkrafttreten der Fassung 243/2021) entscheidet Abs 50 Satz 2: Verständigung nach dem 31. Dezember 2021: 243/2021; sonst 27/2018 nach Offenbarung nach 2016. Für Offenbarung bis 2016 und Verständigung bis 2021 sagt Abs 35 Satz 4 ‚108/2010‘ und Abs 50 Satz 2 ‚27/2018‘: offen.
+    @key p514/abs50/satz2 -/
+def fassung209b (offenbarungAm verstaendigungEingelangtAm anwendungAm : Datum) : Fassung209b :=
+  if Datum.le beginnNovelle243_2021 anwendungAm && Datum.lt stichtag2021 verstaendigungEingelangtAm then .idF243_2021
+  else match fassung199Und209a offenbarungAm with
+    | .neu => if Datum.lt anwendungAm beginn209b27_2018 then .idF121_2016 else .idF27_2018
+    | _ => if Datum.lt anwendungAm beginnNovelle243_2021 then .idF108_2010 else .offen
+
+/-- Beispiele: ab 2022 Verständigung nach 2021: 243/2021; sonst nach Offenbarung ab 2017: 27/2018; Offenbarung bis 2016 und Verständigung bis 2021: offen. Vor dem 1. Juni 2018 die Fassung 121/2016, zwischen 1. Juni 2018 und 2021 die Fassung 27/2018; alte Offenbarung vor 2022: 108/2010. -/
 theorem fassung209b_beispiele :
-    fassung209b ⟨2018, 1, 1⟩ ⟨2022, 1, 1⟩ = .idF243_2021 ∧
-    fassung209b ⟨2015, 1, 1⟩ ⟨2022, 1, 1⟩ = .idF243_2021 ∧
-    fassung209b ⟨2018, 1, 1⟩ ⟨2021, 12, 31⟩ = .idF27_2018 ∧
-    fassung209b ⟨2017, 1, 1⟩ ⟨2021, 12, 31⟩ = .idF27_2018 ∧
-    fassung209b ⟨2016, 12, 31⟩ ⟨2021, 12, 31⟩ = .offen := by
+    fassung209b ⟨2018, 1, 1⟩ ⟨2022, 1, 1⟩ ⟨2022, 1, 1⟩ = .idF243_2021 ∧
+    fassung209b ⟨2015, 1, 1⟩ ⟨2022, 1, 1⟩ ⟨2023, 1, 1⟩ = .idF243_2021 ∧
+    fassung209b ⟨2018, 1, 1⟩ ⟨2021, 12, 31⟩ ⟨2022, 6, 1⟩ = .idF27_2018 ∧
+    fassung209b ⟨2017, 1, 1⟩ ⟨2021, 12, 31⟩ ⟨2022, 1, 1⟩ = .idF27_2018 ∧
+    fassung209b ⟨2016, 12, 31⟩ ⟨2021, 12, 31⟩ ⟨2022, 1, 1⟩ = .offen ∧
+    fassung209b ⟨2017, 1, 1⟩ ⟨2017, 2, 1⟩ ⟨2018, 5, 31⟩ = .idF121_2016 ∧
+    fassung209b ⟨2017, 1, 1⟩ ⟨2017, 2, 1⟩ ⟨2018, 6, 1⟩ = .idF27_2018 ∧
+    fassung209b ⟨2016, 12, 31⟩ ⟨2017, 2, 1⟩ ⟨2018, 5, 31⟩ = .idF108_2010 ∧
+    fassung209b ⟨2016, 12, 31⟩ ⟨2021, 12, 31⟩ ⟨2021, 12, 31⟩ = .idF108_2010 := by
   decide
+
+/-- Allsatz: Vor dem 1. Juni 2018 antworten `fassung209b` und `fassung199Und209a` gleich: neue Fassung heißt 121/2016, bisherige 108/2010. -/
+theorem fassung209b_wie_fassung199 (o v t : Datum) (ht : Datum.lt t beginn209b27_2018 = true) :
+    fassung209b o v t = (if fassung199Und209a o = .neu then .idF121_2016 else .idF108_2010) := by
+  have h2 : Datum.le beginnNovelle243_2021 t = false :=
+    Datum.le_eq_false_of_lt _ _ (by
+      simp [Datum.lt, beginn209b27_2018, beginnNovelle243_2021] at ht ⊢
+      rcases ht with h | ⟨h, _⟩
+      · have := of_decide_eq_true h
+        exact Or.inl (decide_eq_true (by omega))
+      · exact Or.inl (decide_eq_true (by omega)))
+  have h3 : Datum.lt t beginnNovelle243_2021 = true := by
+    simp [Datum.lt, beginn209b27_2018, beginnNovelle243_2021] at ht ⊢
+    rcases ht with h | ⟨h, _⟩
+    · have := of_decide_eq_true h
+      exact Or.inl (decide_eq_true (by omega))
+    · exact Or.inl (decide_eq_true (by omega))
+  unfold fassung209b fassung199Und209a
+  by_cases ho : Datum.lt stichtag2016 o = true <;> simp [ho, h2, h3, ht]
 
 end AustrianLawLean.StPO.UebergangNovellen

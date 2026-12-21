@@ -75,10 +75,10 @@ Nicht abgefragt: Übergangsartikel (das RIS führt Rechtsprechung dazu nicht unt
 
 ## Befunde
 
-* **Art. 4 (1993) (`art4_1993_beispiele`, `art4_abs8_abs9_beispiele`):** Die Rechnungen verwenden nur die Ordnung der Tage (`Datum.lt`, `Datum.le`), nicht die Kalenderarithmetik, die erst ab dem Jahr 2000 gilt. Die Haftfrist ist die Zahl der Monate (zwei); das Fristende steht im Artikel (28. Februar 1994) und wird nicht gerechnet (`haftfristNachAbs3`).
+* **Art. 4 (1993) (`art4_1993_beispiele`, `art4_abs8_abs9_beispiele`):** Die Rechnungen verwenden nur die Ordnung der Tage (`Datum.lt`, `Datum.le`), nicht die Kalenderarithmetik, die erst ab dem Jahr 2000 gilt. Die Haftfrist von zwei Monaten rechnet `Datum.plusMonate` (reine Monatsrechnung, auch vor 2000 richtig); für Abs 3 endet sie am 28. Februar 1994, dem Tag, den der Artikel selbst nennt (`haftfristNachAbs3`). Grenze: Die Verschiebung eines Fristendes wegen eines freien Tages (§ 84 Abs 1 Z 5) rechnet das Modul nicht, denn die Bausteine dafür zählen erst ab dem Jahr 2000; die Daten sind das rechnerische Ende.
 * **Art. 6 (1985) (`verteidigerliste_beispiele`):** Von zehn Absätzen enthält nur Abs 5 eine Regel; die anderen führt das RIS als gegenstandslos.
 * **Art. 7 (1997) (`art7_1997_beispiele`):** Die Teile haben je einen Beginn; Maßnahmen und Verordnungen vor dem Inkrafttreten stehen unter der Bedingung, dass das Inkrafttreten abgewartet wird.
-* **Art. 7 (1999) (`art7_1999_beispiele`):** Das IXa. Hauptstück gilt nicht in Sachen, in denen vor dem 1. Jänner 2000 Anklage rechtskräftig oder Antrag auf Bestrafung eingebracht ist; § 393 Abs 1a gilt ‚nur‘ bei Bestellung ab dem Inkrafttreten des § 41 Abs 2 neu (`ausgeschlossen` davor).
+* **Art. 7 (1999) (`art7_1999_beispiele`):** Das IXa. Hauptstück gilt nicht in Sachen, in denen vor dem 1. Jänner 2000 Anklage rechtskräftig oder Antrag auf Bestrafung eingebracht ist; § 393 Abs 1a ist ‚nur dann‘ anzuwenden, wenn der Verteidiger nach dem Inkrafttreten des § 41 Abs 2 bestellt wurde: eine notwendige Bedingung; dessen Beginn ist Lesart-Eingabe (`paragraph393Abs1a`).
 * **Fünf Artikel (`urteil_erster_instanz_beispiele`):** Urteil in erster Instanz vor dem Inkrafttreten: Gesetz nicht anzuwenden; nach Aufhebung aus einem der genannten Gründe: im Sinne der §§ 1, 61 StGB; die Berufung gegen die Strafe hebt das Urteil nicht auf.
 * **RIS-Anmerkungen:** In Art. 6 (1985) Abs 5 steht ‚Verteidigerleiste‘ mit der Anmerkung ‚richtig: Verteidigerliste‘.
 
@@ -90,14 +90,14 @@ Nicht abgefragt: Übergangsartikel (das RIS führt Rechtsprechung dazu nicht unt
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, Endstand 21. 12. 2026: 148 Mutanten, 131 gültig, 131 getötet, 0 überlebt, 17 ungültig; kein Satz ohne brechenden Mutanten. Die Definitionen `verweisung1993`, `umlenkung1993`, `verweisung1999`, `umlenkung1999` und `urteilErsterInstanz` (reine Weiterleitungen) bekommen keinen gültigen Mutanten; dafür 7 Handmutanten (auch `urteilErsterInstanz98_2009`), alle getötet. Einzelheiten im Paketbericht `reviews/2026-12-21-stpo-paket-19.md`.
+`tools/mutiere.py`, `-j 2`, Endstand 21. 12. 2026 (nach dem Review): 150 Mutanten, 130 gültig, 130 getötet, 0 überlebt, 20 ungültig; kein Satz ohne brechenden Mutanten. Die Definitionen `verweisung1993`, `umlenkung1993`, `verweisung1999`, `umlenkung1999` und `urteilErsterInstanz` (reine Weiterleitungen) bekommen keinen gültigen Mutanten; dafür 7 Handmutanten aus dem ersten Paketlauf (auch `urteilErsterInstanz98_2009`), alle getötet. Einzelheiten im Paketbericht `reviews/2026-12-21-stpo-paket-19.md`.
 
 ## Nicht modelliert
 
 Alle übrigen Stellen sind einer Definition oder einem Satz zugeordnet (`@key`). Nicht modelliert:
 
 * @nicht-modelliert art6@NOR12160233/abs1, art6@NOR12160233/abs2, art6@NOR12160233/abs3, art6@NOR12160233/abs4, art6@NOR12160233/abs6, art6@NOR12160233/abs7, art6@NOR12160233/abs8, art6@NOR12160233/abs9, art6@NOR12160233/abs10: Das RIS führt diese Absätze mit der Anmerkung ‚Gegenstandslos‘; es gibt keinen Regelungsgehalt.
-* @nicht-modelliert art7@NOR40023215/abs3: Berichtspflicht der Bundesminister an den Nationalrat ‚spätestens sechs Monate vor dem Außerkrafttreten nach Abs. 1‘; ein Außerkrafttreten nach Abs 1 nennt der Text nicht, die Pflicht ist gegenstandslos und richtet sich an Organe.
+* @nicht-modelliert art7@NOR40023215/abs3: Berichtspflicht der Bundesminister an den Nationalrat ‚spätestens sechs Monate vor dem Außerkrafttreten nach Abs. 1‘; ein Außerkrafttreten nennt Abs 1 nicht (Bezugspunkt im RIS-Text nicht vorhanden), und die Pflicht richtet sich an Organe.
 * @nicht-modelliert art7@NOR40023215/abs4: Vollziehungsklausel (Art. I bis IV: Bundesminister für Justiz, Art. VI: Bundesminister für Inneres); Organisationsnorm ohne Zahl, Frist, Voraussetzung oder Ausnahme.
 * @nicht-modelliert art7@NOR12161816/abs5: Vollziehungsklausel (Art. VI: Bundesminister für Justiz); Organisationsnorm.
 * @nicht-modelliert art4@NOR40110153/abs1: RIS-Anmerkung ‚Inkrafttretensbestimmung zu Art. 1‘ statt eines Normtextes; das Inkrafttreten der Strafbestimmungen rechnet `StGB.AnmerkungsartikelUebergang.inkraft98_2009`.
@@ -134,15 +134,18 @@ def beginn1994 : Datum := ⟨1994, 1, 1⟩
     @key art4@NOR12160287/abs2/satz1 -/
 def rechtsmittelrechtNachEntscheidung (entscheidungAm : Datum) : Anwendung := vorStichtagBisherig beginn1994 entscheidungAm
 
-/-- Art 4 Abs 2 Satz 2: Entscheidungen der Ratskammer und des Gerichtshofs zweiter Instanz auf Fortsetzung der Untersuchungshaft, die nach dem 31. Dezember 1993 auf Grund der früheren Rechtslage ergehen, lösen eine Haftfrist von zwei Monaten aus (Anzahl der Monate); sonst nichts Geregeltes (`none`).
-    @key art4@NOR12160287/abs2/satz2 -/
-def haftfristMonateNachFortsetzung (entscheidungAm : Datum) (aufGrundFrueherenRechts : Bool) : Option Nat :=
-  if Datum.lt ⟨1993, 12, 31⟩ entscheidungAm && aufGrundFrueherenRechts then some 2 else none
+/-- Die Haftfrist, die Art 4 Abs 2 Satz 2 und Abs 3 Z 1 auslösen: zwei Monate. -/
+def haftfristMonate1993 : Nat := 2
 
-/-- Art 4 Abs 3 Satz 1 und Z 1: § 181 neu gilt für Beschlüsse, mit denen vor dem 1. Jänner 1994 die Untersuchungshaft verhängt oder aufrechterhalten wurde, wenn sich der Beschuldigte an diesem Tag noch in Haft befindet; das Inkrafttreten löst eine Haftfrist von zwei Monaten aus (Zahl der Monate), die nach dem Artikel am 28. Februar 1994 endet (das Ende nennt der Artikel selbst, es wird nicht gerechnet). Sonst nichts Geregeltes (`none`).
+/-- Art 4 Abs 2 Satz 2: Entscheidungen der Ratskammer und des Gerichtshofs zweiter Instanz auf Fortsetzung der Untersuchungshaft, die nach dem 31. Dezember 1993 auf Grund der früheren Rechtslage ergehen, lösen eine Haftfrist von zwei Monaten aus: Das Ergebnis ist das rechnerische Ende (`Datum.plusMonate`); eine Verschiebung wegen eines freien Tages rechnet das Modul nicht (siehe ‚Befunde‘). Sonst nichts Geregeltes (none).
+    @key art4@NOR12160287/abs2/satz2 -/
+def haftfristEndeNachFortsetzung (entscheidungAm : Datum) (aufGrundFrueherenRechts : Bool) : Option Datum :=
+  if Datum.lt ⟨1993, 12, 31⟩ entscheidungAm && aufGrundFrueherenRechts then some (entscheidungAm.plusMonate haftfristMonate1993) else none
+
+/-- Art 4 Abs 3 Satz 1 und Z 1: § 181 neu gilt für Beschlüsse, mit denen vor dem 1. Jänner 1994 die Untersuchungshaft verhängt oder aufrechterhalten wurde, wenn sich der Beschuldigte an diesem Tag noch in Haft befindet; das Inkrafttreten löst eine Haftfrist von zwei Monaten aus. Das Ergebnis ist deren letzter Tag, der Vortag des Tages, der zwei Monate nach dem 1. Jänner 1994 liegt (28. Februar 1994, wie der Artikel selbst sagt). Sonst nichts Geregeltes (none).
     @key art4@NOR12160287/abs3/satz1, art4@NOR12160287/abs3/z1 -/
-def haftfristNachAbs3 (beschlussAm : Datum) (nochInHaftAm1Jaenner1994 : Bool) : Option (Nat × Datum) :=
-  if Datum.lt beschlussAm beginn1994 && nochInHaftAm1Jaenner1994 then some (2, ⟨1994, 2, 28⟩) else none
+def haftfristNachAbs3 (beschlussAm : Datum) (nochInHaftAm1Jaenner1994 : Bool) : Option Datum :=
+  if Datum.lt beschlussAm beginn1994 && nochInHaftAm1Jaenner1994 then some (beginn1994.plusMonate haftfristMonate1993).vortag else none
 
 /-- Art 4 Abs 3 Z 2: In diesen Fällen ist der Verzicht des Beschuldigten auf eine bevorstehende Haftverhandlung jedenfalls zulässig (`besteht`); der Beschluss kann dann schriftlich ergehen. Für andere Fälle sagt Z 2 nichts (`nichtGeregelt`).
     @key art4@NOR12160287/abs3/z2 -/
@@ -215,10 +218,11 @@ def umlenkung1993 {α : Type} (ersatz : α → Option α) (alt : α) : α :=
 theorem art4_1993_beispiele :
     rechtsmittelrechtNachEntscheidung ⟨1993, 12, 31⟩ = .bisherig ∧
     rechtsmittelrechtNachEntscheidung ⟨1994, 1, 1⟩ = .neu ∧
-    haftfristMonateNachFortsetzung ⟨1994, 1, 1⟩ true = some 2 ∧
-    haftfristMonateNachFortsetzung ⟨1993, 12, 31⟩ true = none ∧
-    haftfristMonateNachFortsetzung ⟨1994, 1, 1⟩ false = none ∧
-    haftfristNachAbs3 ⟨1993, 12, 31⟩ true = some (2, ⟨1994, 2, 28⟩) ∧
+    haftfristEndeNachFortsetzung ⟨1994, 1, 1⟩ true = some ⟨1994, 3, 1⟩ ∧
+    haftfristEndeNachFortsetzung ⟨1994, 12, 31⟩ true = some ⟨1995, 2, 28⟩ ∧
+    haftfristEndeNachFortsetzung ⟨1993, 12, 31⟩ true = none ∧
+    haftfristEndeNachFortsetzung ⟨1994, 1, 1⟩ false = none ∧
+    haftfristNachAbs3 ⟨1993, 12, 31⟩ true = some ⟨1994, 2, 28⟩ ∧
     haftfristNachAbs3 ⟨1993, 12, 31⟩ false = none ∧
     haftfristNachAbs3 ⟨1994, 1, 1⟩ true = none ∧
     verzichtAufHaftverhandlung ⟨1993, 12, 31⟩ true = .besteht ∧
@@ -243,6 +247,8 @@ theorem art4_abs8_abs9_beispiele :
     zustaendigNachAufhebung ⟨1993, 9, 30⟩ .nichtigkeitsbeschwerde = .nichtGeregelt ∧
     zustaendigNachAufhebung ⟨1993, 10, 1⟩ .berufungWegenStrafe = .nichtGeregelt ∧
     zustaendigNachAufhebung ⟨1993, 10, 1⟩ .einspruch = .besteht ∧
+    zustaendigNachAufhebung ⟨1993, 10, 1⟩ .wiederaufnahme = .besteht ∧
+    zustaendigNachAufhebung ⟨1993, 10, 1⟩ .berufungWegenSchuld = .besteht ∧
     verweisung1993 .bundesrecht = .besteht ∧ verweisung1993 .unmittelbarAnwendbarerRechtsakt = .nichtGeregelt ∧
     umlenkung1993 (fun n => if n = 1 then some 10 else none) 1 = 10 ∧
     umlenkung1993 (fun n => if n = 1 then some 10 else none) 2 = 2 := by
@@ -294,14 +300,14 @@ inductive Massnahme where
   | verordnungInWirksamkeit
   deriving DecidableEq, Repr
 
-/-- Art 7 Abs 2: Im Zusammenhang mit Art. I, V und VI können schon vom der Kundmachung folgenden Tag an organisatorische und personelle Maßnahmen getroffen und Durchführungsverordnungen erlassen werden (`besteht` ab diesem Tag, davor `nichtGeregelt`); die Verordnungen dürfen aber erst mit dem Inkrafttreten in Wirksamkeit gesetzt werden (`besteht` ab dem Inkrafttreten, davor `ausgeschlossen`). Kundmachung und Inkrafttreten sind Eingabe.
+/-- Art 7 Abs 2: Im Zusammenhang mit Art. I, V und VI können schon vom der Kundmachung folgenden Tag an organisatorische und personelle Maßnahmen getroffen und Durchführungsverordnungen erlassen werden (besteht ab diesem Tag, davor nicht geregelt); die Verordnungen dürfen aber erst mit dem Inkrafttreten in Wirksamkeit gesetzt werden: eine notwendige Bedingung (davor ausgeschlossen, ab dem Inkrafttreten folgt aus dem Satz allein nichts). Kundmachung und Inkrafttreten sind Eingabe.
     @key art7@NOR40023215/abs2 -/
 def massnahmeZulaessig (m : Massnahme) (kundmachung inkraft tag : Datum) : Ausgang :=
   match m with
   | .organisatorisch | .verordnungErlassen => if Datum.le kundmachung.folgetag tag then .besteht else .nichtGeregelt
-  | .verordnungInWirksamkeit => if Datum.le inkraft tag then .besteht else .ausgeschlossen
+  | .verordnungInWirksamkeit => if Datum.le inkraft tag then .nichtGeregelt else .ausgeschlossen
 
-/-- Beispiele zu Art. 7 (1997): Die Beginne je Teil, die Befugnis ab dem Tag nach der Kundmachung, die Wirksamkeit erst ab dem Inkrafttreten. -/
+/-- Beispiele zu Art. 7 (1997): Die Beginne je Teil, die Befugnis ab dem Tag nach der Kundmachung, die Wirksamkeit nicht vor dem Inkrafttreten. -/
 theorem art7_1997_beispiele :
     beginn1997 .artIBisIV = ⟨1998, 1, 1⟩ ∧ beginn1997 .abschnittVIIUndArtVI = ⟨1997, 10, 1⟩ ∧
     beginn1997 .paragraph149dAbs1Z3 = ⟨1998, 7, 1⟩ ∧ beginn1997 .artIFassung130_2001 = ⟨2002, 1, 1⟩ ∧
@@ -310,7 +316,7 @@ theorem art7_1997_beispiele :
     massnahmeZulaessig .verordnungErlassen ⟨1997, 8, 5⟩ ⟨1998, 1, 1⟩ ⟨1997, 8, 5⟩ = .nichtGeregelt ∧
     massnahmeZulaessig .verordnungErlassen ⟨1997, 8, 5⟩ ⟨1998, 1, 1⟩ ⟨1997, 9, 1⟩ = .besteht ∧
     massnahmeZulaessig .verordnungInWirksamkeit ⟨1997, 8, 5⟩ ⟨1998, 1, 1⟩ ⟨1997, 12, 31⟩ = .ausgeschlossen ∧
-    massnahmeZulaessig .verordnungInWirksamkeit ⟨1997, 8, 5⟩ ⟨1998, 1, 1⟩ ⟨1998, 1, 1⟩ = .besteht := by
+    massnahmeZulaessig .verordnungInWirksamkeit ⟨1997, 8, 5⟩ ⟨1998, 1, 1⟩ ⟨1998, 1, 1⟩ = .nichtGeregelt := by
   decide
 
 /-! ## Art. 7 (BGBl. I Nr. 55/1999): IXa. Hauptstück, Strafverfügungen, Verfahrenshilfe -/
@@ -341,10 +347,19 @@ def hauptstueckIXa (anklageRechtskraeftigAm antragAufBestrafungAm : Option Datum
     @key art7@NOR12161816/abs3/satz1 -/
 def strafverfuegung (erlassenAm : Datum) : Anwendung := vorStichtagBisherig beginn2000 erlassenAm
 
-/-- Art 7 Abs 3 Satz 2: § 393 Abs 1a ist nur dann anzuwenden, wenn ein Verfahrenshilfeverteidiger nach Inkrafttreten des § 41 Abs 2 in der Fassung des Art. I (1. Jänner 2000) bestellt wurde (`besteht`); sonst nicht (`ausgeschlossen`).
+/-- Art 7 Abs 3 Satz 2 bei bekanntem Beginn: ‚nur dann … wenn‘ ist eine notwendige Bedingung: Wurde der Verfahrenshilfeverteidiger vor dem Inkrafttreten des § 41 Abs 2 bestellt, ist § 393 Abs 1a nicht anzuwenden (ausgeschlossen); wurde er ab diesem Tag bestellt, folgt aus dem Satz allein nichts (nicht geregelt). -/
+def paragraph393Abs1aAb (beginn41Abs2 verteidigerBestelltAm : Datum) : Ausgang :=
+  if Datum.le beginn41Abs2 verteidigerBestelltAm then .nichtGeregelt else .ausgeschlossen
+
+/-- Art 7 Abs 3 Satz 2: Wann § 41 Abs 2 in der Fassung des Art. I in Kraft getreten ist, sagt Abs 1 nur nach Ziffern (Art. I Z 4a bis 4d am Tag nach der Kundmachung, die übrigen am 1. Jänner 2000); welche Ziffer § 41 Abs 2 ändert, steht nicht im Text. Die Lesart ist Eingabe (Teil1999); ohne sie ist das Ergebnis nur dann sicher, wenn beide Teile dasselbe ergeben, sonst offen.
     @key art7@NOR12161816/abs3/satz2 -/
-def paragraph393Abs1a (verteidigerBestelltAm : Datum) : Ausgang :=
-  if Datum.le beginn2000 verteidigerBestelltAm then .besteht else .ausgeschlossen
+def paragraph393Abs1a (teil41Abs2 : Option Teil1999) (kundmachung verteidigerBestelltAm : Datum) : Ausgang :=
+  match teil41Abs2 with
+  | some t => paragraph393Abs1aAb (beginn1999 t kundmachung) verteidigerBestelltAm
+  | none =>
+    let frueh := paragraph393Abs1aAb (beginn1999 .folgetagKundmachung kundmachung) verteidigerBestelltAm
+    let spaet := paragraph393Abs1aAb (beginn1999 .uebrige kundmachung) verteidigerBestelltAm
+    if frueh = spaet then frueh else .offen
 
 /-- Art 7 Abs 4 Satz 1: Verweisungen in diesem Bundesgesetz auf andere Rechtsvorschriften des Bundes sind Verweisungen auf die jeweils geltende Fassung (wie `verweisung1993`).
     @key art7@NOR12161816/abs4/satz1 -/
@@ -363,7 +378,13 @@ theorem art7_1999_beispiele :
     hauptstueckIXa (some ⟨2000, 1, 1⟩) (some ⟨2000, 1, 2⟩) = .neu ∧
     hauptstueckIXa none none = .neu ∧
     strafverfuegung ⟨1999, 12, 31⟩ = .bisherig ∧ strafverfuegung ⟨2000, 1, 1⟩ = .neu ∧
-    paragraph393Abs1a ⟨1999, 12, 31⟩ = .ausgeschlossen ∧ paragraph393Abs1a ⟨2000, 1, 1⟩ = .besteht ∧
+    paragraph393Abs1a (some .uebrige) ⟨1999, 5, 31⟩ ⟨1999, 12, 31⟩ = .ausgeschlossen ∧
+    paragraph393Abs1a (some .uebrige) ⟨1999, 5, 31⟩ ⟨2000, 1, 1⟩ = .nichtGeregelt ∧
+    paragraph393Abs1a (some .folgetagKundmachung) ⟨1999, 5, 31⟩ ⟨1999, 5, 31⟩ = .ausgeschlossen ∧
+    paragraph393Abs1a (some .folgetagKundmachung) ⟨1999, 5, 31⟩ ⟨1999, 6, 1⟩ = .nichtGeregelt ∧
+    paragraph393Abs1a none ⟨1999, 5, 31⟩ ⟨1999, 5, 31⟩ = .ausgeschlossen ∧
+    paragraph393Abs1a none ⟨1999, 5, 31⟩ ⟨1999, 6, 1⟩ = .offen ∧
+    paragraph393Abs1a none ⟨1999, 5, 31⟩ ⟨2000, 1, 1⟩ = .nichtGeregelt ∧
     verweisung1999 .bundesrecht = .besteht ∧ verweisung1999 .sonstiges = .nichtGeregelt ∧
     umlenkung1999 (fun n => if n = 1 then some 10 else none) 1 = 10 := by
   decide

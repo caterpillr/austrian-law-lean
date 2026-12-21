@@ -47,7 +47,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt am 21. Dezember 2026, RIS Justiz, mit Text, erste 10 Treffer: § 507 (1 Treffer), § 508 (0), § 509 (0), § 510 (0), § 511 (0), § 512 (2), § 513 (1). 0 Treffer heißt nur, dass unter der Norm im RIS nichts verzeichnet ist. Nicht abgefragt: VwGH und VfGH.
 
 * § 507, OGH **RS0119620** (`ECLI:AT:OGH0002:2005:RS0119620`, 12Os128/04; 13Os132/05v; 11Ns22/17z; 13Os117/23i (13Os118/23m); 2024-01-24): »Auch bereits vollstreckte Strafen, also primär Vermögensstrafen, können von einer Begnadigung durch den Bundespräsidenten erfasst werden, jedoch müsste ebenso wie bei einer rückwirkenden Nachsicht etwa des Verfalls oder von Rechtsfolgen der Verurteilung die Entschließung dies - über Antrag des Bundesministers - ausdrücklich anordnen. Andernfalls vermag die Entschließung des Bundespräsidenten auf im Zeitpunkt des Gnadenerweises bereits vollzogene Strafen keine Wirkung zu entfalten.« Gerechnet in `begnadigungWirktAufVollzogene`.
-* § 512 Abs 1, OGH **RS0125116** (`ECLI:AT:OGH0002:2009:RS0125116`, 15Os89/09s; 12Os16/13i (12Os17/13m, 12Os18/13h, 12Os19/13f, 12Os20/13b); 2013-07-04): »Gemäß § 512 Abs 1 StPO stehen nämlich gnadenweise gemilderte oder umgewandelte Strafen den von den Gerichten ausgesprochenen Strafen gleich, sodass die vom Bundespräsidenten ohne Bindung an materiallrechtliche Vorgaben letztlich festgesetzte Strafe so zu behandeln ist, als ob sie bereits das die ursprüngliche Strafe festsetzende Gericht so ausgesprochen hätte (Jerabek, WK-StPO § 512 Rz 1).« Gerechnet in `gnadenstrafeGleichgestellt` (die Bindung an das Strafrecht ist unerheblich: `gnadenstrafe_ohne_bindung_unerheblich`).
+* § 512 Abs 1, OGH **RS0125116** (`ECLI:AT:OGH0002:2009:RS0125116`, 15Os89/09s; 12Os16/13i (12Os17/13m, 12Os18/13h, 12Os19/13f, 12Os20/13b); 2013-07-04): »Gemäß § 512 Abs 1 StPO stehen nämlich gnadenweise gemilderte oder umgewandelte Strafen den von den Gerichten ausgesprochenen Strafen gleich, sodass die vom Bundespräsidenten ohne Bindung an materiallrechtliche Vorgaben letztlich festgesetzte Strafe so zu behandeln ist, als ob sie bereits das die ursprüngliche Strafe festsetzende Gericht so ausgesprochen hätte (Jerabek, WK-StPO § 512 Rz 1).« Gerechnet in `gnadenstrafeGleichgestellt` (die Bindung an das Strafrecht ist unerheblich, daher hat die Funktion dafür keine Eingabe).
 * § 512 Abs 2, OGH **RS0091984** (`ECLI:AT:OGH0002:1995:RS0091984`, 11Os62/95 (11Os63/95); 1995-05-30): »Zwar ist gemäß § 512 Abs 2 StPO das Gericht, das in erster Instanz erkannt hat, durch den Vorsitzenden/Einzelrichter zu Überwachung der Probezeit der gnadenweise gewährten bedingten Strafnachsicht und zur Beschlußfassung über die endgültige Strafnachsicht zuständig. Voraussetzung für letztere Entscheidung ist allerdings das Unterbleiben des Widerrufs (§ 48 Abs 3 StGB). Ist es hingegen zum Widerrufsbeschluß gekommen, dann verletzt eine später dennoch erfolgte endgültige Strafnachsicht im (hier gegebenen) Fall der Entscheidung nach Rechtskraft des Widerrufsbeschlusses jedenfalls den aus dem XX.Hauptstück der StPO hervorgehenden Grundsatz der Rechtskraftwirkung gerichtlicher Entscheidungen.« Gerechnet in `endgueltigeNachsichtNachGnade` (Entscheidung) und `verfuegungZustaendig` (Zuständigkeit). Das XX. Hauptstück der StPO ist das der damaligen Fassung; der Rechtssatz zitiert damit die Rechtskraftregeln, ohne eine geltende Norm zu nennen.
 * § 513, OGH **RS0125118** (`ECLI:AT:OGH0002:2009:RS0125118`, 12Os56/09s; 2009-07-16): »§ 513 erster Satz StPO normiert, dass bei den Erhebungen im Gnadenverfahren die Bestimmungen des Allgemeinen Verwaltungsverfahrensgesetzes 1991 sinngemäß anzuwenden sind. Gemäß § 513 zweiter Satz leg cit ist dem Verurteilten auf Verlangen Einsicht in die Ergebnisse der Erhebungen zu gewähren. Dass dem Verurteilten im Gnadenverfahren darüber hinaus keine Akteneinsicht zukommt und ihm daher hinsichtlich weitergehender Aktenteile (wie etwa behördeninterne Überlegungen zur Entscheidungsfindung) - vergleichbar dem Ausschluss der Akteneinsicht in gerichtliche Beratungsprotokolle (vgl § 272 StPO) oder in Tagebücher der Staatsanwaltschaft (§ 35 StAG) - keine Einsicht zustehen soll, ergibt sich unmissverständlich aus der Gesetzesgenese, zumal in der Regierungsvorlage noch auf Akteneinsicht nach § 17 AVG abgestellt wurde, während der Justizausschuss sodann die restriktivere Fassung des § 513 StPO beschloss.« Gerechnet in `einsichtImGnadenverfahren`.
 
@@ -62,13 +62,13 @@ Gelesen und nicht übernommen: Zehn Rechtssätze, die das RIS unter der Norm § 
 
 **Rechtsprechung:** OGH RS0125118, 2009-07-16: »Dass dem Verurteilten im Gnadenverfahren darüber hinaus keine Akteneinsicht zukommt und ihm daher hinsichtlich weitergehender Aktenteile (wie etwa behördeninterne Überlegungen zur Entscheidungsfindung) … keine Einsicht zustehen soll, ergibt sich unmissverständlich aus der Gesetzesgenese, zumal in der Regierungsvorlage noch auf Akteneinsicht nach § 17 AVG abgestellt wurde, während der Justizausschuss sodann die restriktivere Fassung des § 513 StPO beschloss.«
 
-**Modell:** Das Modell folgt dem Rechtssatz: Einsicht gibt es in die Ergebnisse der Erhebungen auf Verlangen (Satz 2), in weitergehende Aktenteile nicht (`einsichtImGnadenverfahren`, Beispiel `einsicht_beispiele`). Die sinngemäße Anwendung des AVG im Übrigen (`avgAnwendbar`) hängt an einer Wertung (‚sinngemäß‘), nicht an einem festen Katalog der anwendbaren Bestimmungen.
+**Modell:** Das Modell folgt dem Rechtssatz: Einsicht gibt es in die Ergebnisse der Erhebungen auf Verlangen (Satz 2), in weitergehende Aktenteile nicht (`einsichtImGnadenverfahren`, Beispiel `einsicht_beispiele`). § 17 AVG ist im Modell nicht anzuwenden (`avgAnwendbar`, Satz `paragraph17_und_einsicht_stimmen_ueberein`); die sinngemäße Anwendung der anderen AVG-Bestimmungen hängt an einer Wertung (‚sinngemäß‘), nicht an einem festen Katalog.
 
 ## Befunde
 
 * **Begnadigung (`begnadigung_beispiele`, `begnadigung_nur_bundespraesident`, `begnadigung_ohne_vorschlag_ausgeschlossen`):** Nur der Bundespräsident auf Vorschlag der Bundesregierung oder des von ihr ermächtigten Bundesministers für Justiz begnadigt; jeder andere Vorschlagende (auch der nicht ermächtigte Justizminister) und jedes andere Organ schließt die Befugnis aus. Das ‚nur‘ gilt für beide Bedingungen; dass es genügt, sagt der Text als Befugnis (‚steht zu‘).
 * **Vorschlagsanlass (`vorschlagsanlass_beispiele`):** Von Amts wegen oder aus Anlass eines Gesuchs: beides erlaubt; ein sonstiger Anlass ist nicht geregelt (kein ‚nur‘).
-* **Rückwirkung auf vollzogene Strafen (`vollzogene_beispiele`):** Ohne ausdrückliche Anordnung über Antrag des Bundesministers hat die Entschließung auf eine schon vollzogene Strafe keine Wirkung; mit ihr kann sie erfasst werden (RS0119620).
+* **Rückwirkung auf vollzogene Strafen (`vollzogene_beispiele`):** Ohne ausdrückliche Anordnung über Antrag des Bundesministers hat die Entschließung auf eine schon vollzogene Strafe keine Wirkung; die Anordnung ist notwendig, aber der Rechtssatz sagt nicht, dass sie genügt (RS0119620).
 * **Gesuch und Hemmung (`hemmt_vollzug_gesuch`, `hemmt_vollzug_anordnung`):** Das Gesuch hemmt den Vollzug nicht; erst die Anordnung des Bundespräsidenten (Abs 2) hemmt.
 * **Hemmung in der Zeit (`hemmung_beispiele`, `hemmung_endet_mit_verstaendigung`, `hemmung_hoechstens_sechs_monate`, `neuerliche_hemmung_verlaengert`):** Die Hemmung beginnt mit der Anordnung, endet mit dem Einlangen der Verständigung bei Gericht und spätestens sechs Monate nach dem Einlangen der Mitteilung bei Gericht; ob § 84 Abs 1 Z 5 das Ende verschiebt, sagt der Text nicht (beide Enden, dazwischen offen); eine neuerlich angeordnete Hemmung führt weiter.
 * **Nach der Hemmung (`aufforderung_beispiele`, `vorzeitiger_antritt_beispiele`):** Ist die Hemmung beendet und eine Strafe zu vollziehen, ist der Verurteilte aufzufordern; für die Geldstrafe rechnet die Brücke den zu vollziehenden Betrag nach § 409 (`aufforderung_geldstrafe_beispiele`). Vor dem Ende der Hemmung besteht die Befugnis zum vorzeitigen Antritt oder Zahlen.
@@ -86,7 +86,7 @@ Gelesen und nicht übernommen: Zehn Rechtssätze, die das RIS unter der Norm § 
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, Endstand 21. 12. 2026: 38 Mutanten, 34 gültig, 32 getötet, 2 überlebt, 4 ungültig. Die zwei Überlebenden sind gleichwertig: das Vertauschen der Operanden von `Wertung.oder` in `hemmungenWirken` (kommutativ) und `0 ≤` statt `0 <` in `aufforderungGeldstrafeNachHemmung` (`zahlungsaufforderung` prüft denselben Betrag noch einmal mit `0 <`). Neun Beispielsätze brechen im Lauf keinen Mutanten, weil ihre Definitionen (`begnadigungBefugnis`, `vorschlagsanlass`, `weiterleitungspflicht`, `hemmtVollzug`, `vorzeitigerAntritt`, `gnadenstrafeGleichgestellt`, `verfuegungZustaendig`) vom Werkzeug keinen gültigen Mutanten bekommen (reine Aufzählungen). Dafür 20 Handmutanten (je ein Zweig geändert): alle 20 getötet. Einzelheiten im Paketbericht `reviews/2026-12-21-stpo-paket-19.md`.
+`tools/mutiere.py`, `-j 2`, Endstand 21. 12. 2026 (nach dem Review): 38 Mutanten, 34 gültig, 32 getötet, 2 überlebt, 4 ungültig. Die zwei Überlebenden sind gleichwertig: das Vertauschen der Operanden von `Wertung.oder` in `hemmungenWirken` (kommutativ) und `0 ≤` statt `0 <` in `aufforderungGeldstrafeNachHemmung` (`zahlungsaufforderung` prüft denselben Betrag noch einmal mit `0 <`). Neun Beispielsätze brechen keinen Mutanten, weil ihre Definitionen (`begnadigungBefugnis`, `vorschlagsanlass`, `weiterleitungspflicht`, `hemmtVollzug`, `vorzeitigerAntritt`, `gnadenstrafeGleichgestellt`, `verfuegungZustaendig`) vom Werkzeug keinen gültigen Mutanten bekommen (reine Aufzählungen). Dafür 20 Handmutanten aus dem ersten Paketlauf (je ein Zweig geändert, alle getötet). Einzelheiten im Paketbericht `reviews/2026-12-21-stpo-paket-19.md`.
 
 ## Nicht modelliert
 
@@ -171,17 +171,17 @@ theorem vorschlagsanlass_beispiele :
     vorschlagsanlass .vonAmtsWegen = .besteht ∧ vorschlagsanlass .gesuch = .besteht ∧ vorschlagsanlass .sonstiger = .nichtGeregelt := by
   decide
 
-/-- Rechtsprechung (RS0119620) zu § 507: Eine Begnadigung kann auch eine bereits vollstreckte Strafe erfassen, aber nur, wenn die Entschließung dies über Antrag des Bundesministers ausdrücklich anordnet; sonst hat sie auf eine im Zeitpunkt des Gnadenerweises bereits vollzogene Strafe keine Wirkung (`ausgeschlossen`). Mit der ausdrücklichen Anordnung ‚können‘ vollzogene Strafen erfasst werden (`besteht`; Lesart: die Anordnung genügt, der Rechtssatz nennt keine weitere Voraussetzung). Ist die Strafe noch nicht vollzogen oder keine Begnadigung ausgesprochen, sagt der Rechtssatz nichts (`nichtGeregelt`).
+/-- Rechtsprechung (RS0119620) zu § 507: Eine Begnadigung kann auch eine bereits vollstreckte Strafe erfassen, aber nur, wenn die Entschließung dies über Antrag des Bundesministers ausdrücklich anordnet; sonst hat sie auf eine im Zeitpunkt des Gnadenerweises bereits vollzogene Strafe keine Wirkung (ausgeschlossen). Die ausdrückliche Anordnung ist nur notwendig (‚müsste … anordnen‘): Liegt sie vor, sagt der Rechtssatz nicht, dass die Begnadigung die Strafe auch erfasst (nicht geregelt). Ist die Strafe noch nicht vollzogen oder keine Begnadigung ausgesprochen, sagt der Rechtssatz nichts (nicht geregelt).
     * Rechtsprechung zu § 507. -/
 def begnadigungWirktAufVollzogene (begnadigungAusgesprochen strafeBereitsVollzogen ausdruecklichAufAntragAngeordnet : Bool) : Ausgang :=
   if !begnadigungAusgesprochen || !strafeBereitsVollzogen then .nichtGeregelt
-  else if ausdruecklichAufAntragAngeordnet then .besteht
+  else if ausdruecklichAufAntragAngeordnet then .nichtGeregelt
   else .ausgeschlossen
 
-/-- Beispiele zu RS0119620: Vollzogene Strafe ohne ausdrückliche Anordnung: keine Wirkung; mit ihr: Wirkung möglich; nicht vollzogene Strafe oder keine Begnadigung: der Rechtssatz sagt nichts. -/
+/-- Beispiele zu RS0119620: Vollzogene Strafe ohne ausdrückliche Anordnung: keine Wirkung; mit ihr: notwendige Bedingung erfüllt, mehr sagt der Rechtssatz nicht; nicht vollzogene Strafe oder keine Begnadigung: der Rechtssatz sagt nichts. -/
 theorem vollzogene_beispiele :
     begnadigungWirktAufVollzogene true true false = .ausgeschlossen ∧
-    begnadigungWirktAufVollzogene true true true = .besteht ∧
+    begnadigungWirktAufVollzogene true true true = .nichtGeregelt ∧
     begnadigungWirktAufVollzogene true false false = .nichtGeregelt ∧
     begnadigungWirktAufVollzogene true false true = .nichtGeregelt ∧
     begnadigungWirktAufVollzogene false true true = .nichtGeregelt := by
@@ -420,17 +420,21 @@ def verstaendigungspflicht (anlass : Mitteilungsanlass) (e : Empfaenger) (verurt
   | .gesuchErfolglos, .gerichtErsterInstanz => .besteht
   | _, _ => .nichtGeregelt
 
-/-- Beispiele zu den Verständigungen, beidseitig: Bei der Hemmung die drei Empfänger des Abs 3, nicht die Landespolizeidirektion; bei der Begnadigung zusätzlich diese und der Anstaltsleiter nur bei Anhaltung in einer Justizanstalt; beim erfolglosen Gesuch die drei Empfänger, nicht der Anstaltsleiter. -/
+/-- Beispiele zu den Verständigungen, beidseitig, je Anlass und Empfänger: Bei der Hemmung die drei Empfänger des Abs 3, nicht die Landespolizeidirektion; bei der Begnadigung Verurteilter, Gesuchsteller, Gericht, Landespolizeidirektion und der Anstaltsleiter nur bei Anhaltung in einer Justizanstalt; beim erfolglosen Gesuch Verurteilter, Gesuchsteller und Gericht, nicht der Anstaltsleiter. -/
 theorem hemmung_verstaendigung_beispiele :
     verstaendigungspflicht .hemmungAngeordnet .verurteilter false = .besteht ∧
     verstaendigungspflicht .hemmungAngeordnet .gesuchsteller false = .besteht ∧
     verstaendigungspflicht .hemmungAngeordnet .gerichtErsterInstanz false = .besteht ∧
     verstaendigungspflicht .hemmungAngeordnet .landespolizeidirektionWien false = .nichtGeregelt ∧
     verstaendigungspflicht .begnadigungAusgesprochen .verurteilter false = .besteht ∧
+    verstaendigungspflicht .begnadigungAusgesprochen .gesuchsteller false = .besteht ∧
+    verstaendigungspflicht .begnadigungAusgesprochen .gerichtErsterInstanz false = .besteht ∧
     verstaendigungspflicht .begnadigungAusgesprochen .landespolizeidirektionWien false = .besteht ∧
     verstaendigungspflicht .begnadigungAusgesprochen .anstaltsleiter true = .besteht ∧
     verstaendigungspflicht .begnadigungAusgesprochen .anstaltsleiter false = .nichtGeregelt ∧
+    verstaendigungspflicht .gesuchErfolglos .verurteilter false = .besteht ∧
     verstaendigungspflicht .gesuchErfolglos .gesuchsteller false = .besteht ∧
+    verstaendigungspflicht .gesuchErfolglos .gerichtErsterInstanz false = .besteht ∧
     verstaendigungspflicht .gesuchErfolglos .landespolizeidirektionWien false = .nichtGeregelt ∧
     verstaendigungspflicht .gesuchErfolglos .anstaltsleiter true = .nichtGeregelt ∧
     verstaendigungspflicht .begnadigungAusgesprochen .andere true = .nichtGeregelt := by
@@ -569,20 +573,35 @@ theorem einsicht_beispiele :
     einsichtImGnadenverfahren .weitergehend false = .ausgeschlossen := by
   decide
 
-/-- § 513 Satz 1: Bei den Erhebungen im Gnadenverfahren sind die Bestimmungen des AVG ‚sinngemäß‘ anzuwenden: Eine AVG-Bestimmung gilt, wenn es sich um eine Erhebung im Gnadenverfahren handelt und die Bestimmung sinngemäß passt (Wertung, `ja` ist `besteht`); sonst sagt der Text nichts (`nichtGeregelt`). Ausgenommen ist nach RS0125118 die Akteneinsicht über die Ergebnisse hinaus (`einsichtImGnadenverfahren`).
+/-- Welche Bestimmung des AVG angewendet werden soll: die Akteneinsicht nach § 17 AVG oder eine andere. -/
+inductive AvgBestimmung where
+  | paragraph17
+  | andere
+  deriving DecidableEq, Repr
+
+/-- § 513 Satz 1 mit RS0125118: Bei den Erhebungen im Gnadenverfahren sind die Bestimmungen des AVG ‚sinngemäß‘ anzuwenden. Die Akteneinsicht nach § 17 AVG ist davon ausgenommen (RS0125118: Einsicht gibt es nur in die Ergebnisse der Erhebungen nach Satz 2, `einsichtImGnadenverfahren`): § 17 ist im Gnadenverfahren nicht anzuwenden (ausgeschlossen). Eine andere AVG-Bestimmung gilt, wenn es sich um eine Erhebung im Gnadenverfahren handelt und sie sinngemäß passt (Wertung); sonst sagt der Text nichts (nicht geregelt).
     @key p513/t1/satz1 -/
-def avgAnwendbar (erhebungImGnadenverfahren : Bool) (sinngemaessPasst : Wertung) : Ausgang :=
+def avgAnwendbar (erhebungImGnadenverfahren : Bool) (bestimmung : AvgBestimmung) (sinngemaessPasst : Wertung) : Ausgang :=
   if erhebungImGnadenverfahren then
-    (match sinngemaessPasst with
-      | .ja => .besteht
-      | .nein => .nichtGeregelt
-      | .offen => .offen)
+    (match bestimmung with
+      | .paragraph17 => .ausgeschlossen
+      | .andere =>
+        (match sinngemaessPasst with
+          | .ja => .besteht
+          | .nein => .nichtGeregelt
+          | .offen => .offen))
   else .nichtGeregelt
 
-/-- Beispiele zu Satz 1: Eine Erhebung im Gnadenverfahren mit passender AVG-Bestimmung: anwendbar; unpassend: nicht geregelt; offen bleibt offen; außerhalb von Erhebungen im Gnadenverfahren sagt § 513 nichts. -/
+/-- Beispiele zu Satz 1: Eine Erhebung im Gnadenverfahren mit passender AVG-Bestimmung: anwendbar; unpassend: nicht geregelt; offen bleibt offen; § 17 AVG ist nicht anzuwenden; außerhalb von Erhebungen im Gnadenverfahren sagt § 513 nichts. -/
 theorem avg_beispiele :
-    avgAnwendbar true .ja = .besteht ∧ avgAnwendbar true .nein = .nichtGeregelt ∧ avgAnwendbar true .offen = .offen ∧
-    avgAnwendbar false .ja = .nichtGeregelt := by
+    avgAnwendbar true .andere .ja = .besteht ∧ avgAnwendbar true .andere .nein = .nichtGeregelt ∧
+    avgAnwendbar true .andere .offen = .offen ∧ avgAnwendbar true .paragraph17 .ja = .ausgeschlossen ∧
+    avgAnwendbar false .andere .ja = .nichtGeregelt ∧ avgAnwendbar false .paragraph17 .ja = .nichtGeregelt := by
   decide
+
+/-- Beide Funktionen zur AVG-Akteneinsicht sagen dasselbe (RS0125118): Im Gnadenverfahren ist § 17 AVG nie anzuwenden, wie immer er passt, und in weitergehende Aktenteile gibt es nie Einsicht, mit oder ohne Verlangen. -/
+theorem paragraph17_und_einsicht_stimmen_ueberein (passt : Wertung) (verlangt : Bool) :
+    avgAnwendbar true .paragraph17 passt = .ausgeschlossen ∧ einsichtImGnadenverfahren .weitergehend verlangt = .ausgeschlossen :=
+  ⟨rfl, rfl⟩
 
 end AustrianLawLean.StPO.Gnadenverfahren
