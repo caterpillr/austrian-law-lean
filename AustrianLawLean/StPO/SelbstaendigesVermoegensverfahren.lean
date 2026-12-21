@@ -8,7 +8,7 @@ import AustrianLawLean.StPO.AbbrechungErmittlungsverfahren
 
 Fassung: RIS, geltende Fassung vom 21. Dezember 2026, CC BY 4.0, StPO (Gesetzesnummer `10002326`): § 444 (`NOR40267204`), § 445 (`NOR40181058`), § 445a (`NOR40106020`), § 446 (`NOR40093551`).
 
-Das Modul rechnet, **wann in Abwesenheit des Haftungsbeteiligten verhandelt werden kann und welche Folgen die Verletzung hat** (§ 444 Abs 1), **den Anspruch des Haftungsbeteiligten gegen den Bund binnen dreißig Jahren** (§ 444 Abs 2), **die Pflicht des Anklägers zum selbständigen Antrag, das zuständige Gericht und Organ, die Konfiskation, den Ort bei der Einziehung und die Berufung** (§ 445), **die Entscheidung durch Beschluss und die Anordnung durch die Staatsanwaltschaft** (§ 445a) und **die Entscheidung im Urteil** (§ 446). Brücken: Die Ladung rechnet über `VorbereitungHauptverhandlung.vorbereitungsfristGewahrt` (§ 221 Abs 2, `ordnungsgemaessGeladen`); der Beschluss bei Verfall und Konfiskation ist wie in § 443 ausgeschlossen (`urteil_nicht_beschluss`, `VerfahrenBeimVerfall.beschlussZulaessig`); das Organ beim Schöffengericht stimmt mit RS0117920 überein (`vorsitzender_wie_rs0117920`, `VerfahrenBeimVerfall.neuesVerfahrenFuehrt`); die Berufung rechnet über `RechtsmittelBerechtigte.personBerechtigtZumVorteil` und `RechtsmittelBerechtigte.personBerechtigtZumNachteil` (§ 282, `berufungGegenDasUrteil`); die dreißigjährige Höchstfrist über `Fristende.rechtzeitigMitOderOhneVerschiebung`.
+Das Modul rechnet, **wann in Abwesenheit des Haftungsbeteiligten verhandelt werden kann und welche Folgen die Verletzung hat** (§ 444 Abs 1), **den Anspruch des Haftungsbeteiligten gegen den Bund binnen dreißig Jahren** (§ 444 Abs 2), **die Pflicht des Anklägers zum selbständigen Antrag, das zuständige Gericht und Organ, die Konfiskation, den Ort bei der Einziehung und die Berufung** (§ 445), **die Entscheidung durch Beschluss und die Anordnung durch die Staatsanwaltschaft** (§ 445a) und **die Entscheidung im Urteil** (§ 446). Brücken: Die Ladung rechnet über `VorbereitungHauptverhandlung.vorbereitungsfristGewahrt` (§ 221 Abs 2, `ordnungsgemaessGeladen`); der Beschluss bei Verfall und Konfiskation ist wie in § 443 ausgeschlossen (`urteil_nicht_beschluss`, `VerfahrenBeimVerfall.beschlussZulaessig`); das Organ beim Schöffengericht stimmt mit RS0117920 überein (`vorsitzender_wie_rs0117920`, `VerfahrenBeimVerfall.neuesVerfahrenFuehrt`); die Berufung rechnet über `RechtsmittelBerechtigte.personBerechtigtZumVorteil` und `RechtsmittelBerechtigte.personBerechtigtZumNachteil` (§ 282, `berufungGegenDasUrteil`); die dreißigjährige Höchstfrist über `Fristende.Regel.ende` und `Fristende.Ende.rechtzeitig`.
 
 Zitate:
 * **§ 444 StPO:**
@@ -49,9 +49,9 @@ Abgefragt am 21. Dezember 2026 (RIS, Justiz, mit Text, erste 10 Treffer je Parag
 * § 445, OGH **RS0090501** (`ECLI:AT:OGH0002:1976:RS0090501`, 13Os65/76; 13Os171/76; 11Os107/79; 11Os134/80; 10Os6/81; 13Os108/82; 15Os166/93; 17Os23/13f; 15Os155/18k; 15Os159/18y; 11Os60/23t; 12Os92/24g; 2024-11-19): »Auch bei der gemäß § 26 Abs 3 StGB im selbständigen (objektiven) Verfahren durchzuführenden Einziehung müssen die Voraussetzungen des § 26 Abs 1 StGB, somit eine konkrete mit Strafe bedrohte, - nicht allerdings auch eine in concreto strafbare Handlung - vorliegen.« Gerechnet in `antragspflicht` (bei der selbständigen Einziehung muss eine konkrete mit Strafe bedrohte Handlung vorliegen, notwendige Bedingung, nicht auch eine in concreto strafbare).
 * § 445, OGH **RS0117920** (`ECLI:AT:OGH0002:2003:RS0117920`, 15Os72/03; 15Os55/15z; 15Os155/15f; 15Os146/17k; 14Os54/18z; 13Os96/18v; 14Os117/18i; 11Os22/19y; 11Os65/19x; 12Os142/20d; 14Os1/21k; 12Os103/21w; 15Os117/22b; 15Os5/23h; 12Os39/24p; 13Os7/25s; 15Os102/25a; 15Os105/25t; 13Os118/25i (13Os119/25m); 11Os11/26s; 15Os31/26m; 11Os52/26w; 15Os33/26f; 14Os69/26t; 13Os46/26b; 2026-09-23): »Wird das Urteil im Ausspruch über das Unterbleiben der Abschöpfung der Bereicherung aufgehoben und die Sache lediglich insoweit zu neuer Verhandlung und Entscheidung an das Erstgericht verwiesen, so ist dieses Verfahren in sinngemäßer Anwendung der §§ 443 Abs 2, 445 Abs 2 StPO unter Beachtung des § 68 Abs 2 StPO von dem als Einzelrichter zuständigen Vorsitzenden des Schöffengerichtes zu führen.« Gerechnet in `entscheidendesOrgan` (das Verfahren nach Aufhebung im Ausspruch über die Abschöpfung führt der Vorsitzende des Schöffengerichts als Einzelrichter, Brücke `vorsitzender_wie_rs0117920`).
 * § 445, OGH **RS0126294** (`ECLI:AT:OGH0002:2010:RS0126294`, 11Os99/10h; 2010-10-19): »Die Ergreifung von Zwangsmaßnahmen durch Privatankläger ist nach § 71 Abs 1 zweiter Satz StPO auf bekannte Angeklagte oder Betroffene beschränkt. Eine teleologische Reduktion des § 71 StPO in Richtung der Ermöglichung eines selbständigen Antrags des Privatanklägers auf Erlassung vermögensrechtlicher Anordnungen nach § 445 StPO auch bei vorerst unbekannten Betroffenen scheidet mangels erkennbar planwidrig überschießenden Regelungsgehalts aus.« Gerechnet in `selbstaendigerAntragDesPrivatanklaegers` (der Privatankläger kann bei unbekannten Betroffenen keinen selbständigen Antrag stellen).
-* § 445, OGH **RS0131448** (`ECLI:AT:OGH0002:2017:RS0131448`, 15Os43/17p; 13Os134/21m; 15Os9/26a (15Os12/26t); 2026-03-25): »Über Konfiskation und Verfall ist im Urteil (§ 260 Abs 1 Z 3 StPO), nicht aber in Beschlussform zu entscheiden.« Gerechnet in `urteil_nicht_beschluss` (über Konfiskation und Verfall ist im Urteil, nicht im Beschluss zu entscheiden, Brücke zu `VerfahrenBeimVerfall.beschlussZulaessig`).
+* § 445, OGH **RS0131448** (`ECLI:AT:OGH0002:2017:RS0131448`, 15Os43/17p; 13Os134/21m; 15Os9/26a (15Os12/26t); 2026-03-25): »Über Konfiskation und Verfall ist im Urteil (§ 260 Abs 1 Z 3 StPO), nicht aber in Beschlussform zu entscheiden.« Gerechnet in `entscheidungDurchUrteil` und `urteil_nicht_beschluss` (über Konfiskation und Verfall ist im Urteil, nicht im Beschluss zu entscheiden, Brücke zu `VerfahrenBeimVerfall.beschlussZulaessig`).
 * § 445a, OGH **RS0143806** (`ECLI:AT:OGH0002:2026:RS0143806`, 12Os58/26k (12Os59/26g); 2026-07-01): »Die gerichtliche Befugnis zum Ausspruch der Einziehung eines bestimmten Gegenstands nach § 3n VerbotsG im Verfahren gemäß § 445a Abs 1 StPO setzt in formeller Hinsicht einen in diese Richtung zielenden Antrag des Anklägers voraus. Dieser hat insbesondere den Prozessgegenstand zu determinieren, maW jene Gegenstände zu bezeichnen, die von der Maßnahme nach § 3n Abs 1 VerbotsG betroffen sein sollen.« Gerechnet in `beschlussStattUrteil` (die Einziehung nach § 3n VerbotsG im Verfahren nach § 445a setzt einen Antrag des Anklägers voraus, der die Gegenstände bezeichnet).
-* § 446, OGH **RS0066627** (`ECLI:AT:OGH0002:1977:RS0066627`, 9Os74/77 (9Os75/77); 9Os11/81; 12Os93/86; 13Os18/87; 14Os91/87; 14Os84/88; 1988-06-08): »Das gemäß § 446 StPO im freisprechenden Urteil ergangene selbständige Einziehungserkenntnis hat (in sinngemäßer Anwendung des § 260 Abs 1 Z 5 StPO) eine Entscheidung über die Kosten des Einziehungsverfahrens zu enthalten, die analog zu der im § 389 StPO für Kosten des Strafverfahrens aufgestellten Regeln dem Einziehungsbetroffenen aufzuerlegen sind; dies gilt auch für die Einziehung gemäß § 46 WeinG.« Gerechnet in `kostenDesEinziehungsverfahrens` (das Einziehungserkenntnis im freisprechenden Urteil enthält eine Kostenentscheidung zu Lasten des Einziehungsbetroffenen).
+* § 446, OGH **RS0066627** (`ECLI:AT:OGH0002:1977:RS0066627`, 9Os74/77 (9Os75/77); 9Os11/81; 12Os93/86; 13Os18/87; 14Os91/87; 14Os84/88; 1988-06-08): »Das gemäß § 446 StPO im freisprechenden Urteil ergangene selbständige Einziehungserkenntnis hat (in sinngemäßer Anwendung des § 260 Abs 1 Z 5 StPO) eine Entscheidung über die Kosten des Einziehungsverfahrens zu enthalten, die analog zu der im § 389 StPO für Kosten des Strafverfahrens aufgestellten Regeln dem Einziehungsbetroffenen aufzuerlegen sind; dies gilt auch für die Einziehung gemäß § 46 WeinG.« Gerechnet in `kostenentscheidungImEinziehungserkenntnis` und `kostenDemEinziehungsbetroffenenAuferlegen` (das Einziehungserkenntnis im freisprechenden Urteil enthält eine Kostenentscheidung zu Lasten des Einziehungsbetroffenen).
 
 Gelesen und nicht übernommen:
 * **§ 444:** RS0128305 (zum Eigentumserwerb des Bundes mit der Rechtskraft des Verfallserkenntnisses: gerechnet in `VollstreckungVermoegensanordnung.eigentumserwerbDesBundes`); RS0130964 (zum Verfallsersatz gegen Haftungsbeteiligte: gerechnet in `HaftungsbeteiligteVertreter.verfallsersatzBedroht`).
@@ -63,7 +63,7 @@ Gelesen und nicht übernommen:
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **‚nach der Entscheidung‘ (§ 444 Abs 2):** Die Frist von dreißig Jahren beginnt mit dem Tag der Entscheidung (Lesart); das Ende ist eine Höchstfrist: ob es an einem freien Tag auf den nächsten Werktag rückt, ist offen (`anspruchGegenDenBund`).
+* **‚nach der Entscheidung‘ (§ 444 Abs 2):** Die Frist von dreißig Jahren beginnt mit dem Tag der Entscheidung (Lesart); das Ende ist eine Höchstfrist: ob es an einem freien Tag auf den nächsten Werktag rückt, hängt von der Regel ab, die der Aufrufer wählt (Eingabe, `anspruchGegenDenBund`): der Text nennt keine, und der Zivilrechtsweg folgt nicht dem AVG.
 * **‚ordnungsgemäß geladen (§ 221 Abs 2)‘:** Das Modell rechnet die Zustellung der Ladung und die Vorbereitungsfrist (Lesart).
 * **‚das Landesgericht entscheidet durch Einzelrichter‘ (§ 445 Abs 2 Satz 2):** gemeint ist das Landesgericht, das nach Satz 1 mangels Zuständigkeit des Tatgerichts zuständig ist (Lesart); Satz 3 bestimmt den Vorsitzenden des Schöffen- oder Geschworenengerichts als Einzelrichter, wenn dieses über die Tat geurteilt oder die Entscheidung vorbehalten hat.
 * **‚in der Regel (§ 445a)‘ (Abs 3 Satz 1):** Die Regel ist das Urteil; der Beschluss ist die Ausnahme nach § 445a Abs 1.
@@ -73,7 +73,7 @@ Gelesen und nicht übernommen:
 ## Befunde
 
 * **Abwesenheit des Haftungsbeteiligten (`haftungsbeteiligter_444_beispiele`):** Verhandlung in Abwesenheit bei ordnungsgemäßer Ladung; Nichtigkeit bei nicht ordnungsgemäßer Ladung; § 427 gilt nicht für Haftungsbeteiligte.
-* **Anspruch gegen den Bund (`haftungsbeteiligter_444_beispiele`:** binnen dreißig Jahren, offen, ob das Ende verschoben wird; bei Anordnung durch die Staatsanwaltschaft gilt dasselbe sinngemäß (ohne eigenen Parameter).
+* **Anspruch gegen den Bund (`haftungsbeteiligter_444_beispiele`:** binnen dreißig Jahren, die Regel der Verschiebung ist Eingabe (Beispiele mit Ende auf einem Samstag); bei Anordnung durch die Staatsanwaltschaft gilt dasselbe sinngemäß (ohne eigenen Parameter).
 * **Selbständiges Verfahren (`selbstaendiges_445_beispiele`, `vorsitzender_wie_rs0117920`, `urteil_nicht_beschluss`):** Antragspflicht; Gericht der Tat oder Landesgericht des Gegenstands; Einzelrichter oder Vorsitzender; Konfiskation bei Abbruch wegen Krankheit oder Flucht; Berufung des Betroffenen.
 * **Beschluss und Anordnung (`beschluss_445a_beispiele`):** Beschluss nur nach Anhörung und bis 1 000 Euro oder bei allgemein verbotenem Besitz; Anordnung der Staatsanwaltschaft nach Durchführung des Verfahrens.
 
@@ -82,6 +82,8 @@ Gelesen und nicht übernommen:
 ## Mutationstest
 
 Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026): 113 Mutanten, 108 gültig, 104 getötet, 4 überlebt, 5 ungültig. Alle vier Überlebenden sind gleichwertig: die Operanden von `Wertung.und` vertauscht in `ordnungsgemaessGeladen`, `nichtigkeitWegenAbwesenheit` und `antragspflicht`, und die beiden Eingaben von `vonAnhoerungAbsehen` in `beschlussStattUrteil` vertauscht (die Funktion ist in beiden symmetrisch). Ein Satz ohne brechenden Mutanten: `urteil_nicht_beschluss` (Brücke auf `VerfahrenBeimVerfall.beschlussZulaessig`; die Definition steht im anderen Modul, ein Mutant in diesem Modul ist nicht möglich; dort nicht von Hand gebrochen). Für vier Definitionen hat das Werkzeug keinen gültigen Mutanten (`abwesenheitsverhandlung`, `paragraph427Gilt`, `istAnspruchAufDenGegenstand`, `bekaempfungWegenFremdeigentums`); je ein Mutant von Hand wurde getötet. Siehe den Bericht zum Paket (`reviews/2026-12-21-stpo-paket-17.md`).
+
+Nach dem Fix der Review-Befunde (21. Dezember 2026, gezielter Lauf von `anspruchGegenDenBund`, `entscheidungDurchUrteil`, `kostenentscheidungImEinziehungserkenntnis` und `kostenDemEinziehungsbetroffenenAuferlegen`, `-j 2`): 11 Mutanten, 11 gültig, 11 getötet, 0 überlebt. Für `entscheidungDurchUrteil` bildet das Werkzeug keinen gültigen Mutanten; zwei Mutanten von Hand (Konfiskation nicht geregelt, die Einziehung mit Ergebnis) wurden getötet.
 
 ## Nicht modelliert
 
@@ -96,7 +98,7 @@ namespace AustrianLawLean.StPO.SelbstaendigesVermoegensverfahren
 
 open AustrianLawLean.AVG.Fristen (Tag)
 open AustrianLawLean.Grundlagen (Datum)
-open AustrianLawLean.Grundlagen.Fristende (Fristkalender rechtzeitigMitOderOhneVerschiebung)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender Regel)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.StPO.AbbrechungErmittlungsverfahren (Grund)
 open AustrianLawLean.StPO.RechtsmittelBerechtigte (Rechtsmittelwerber personBerechtigtZumVorteil personBerechtigtZumNachteil)
@@ -170,12 +172,12 @@ def istAnspruchAufDenGegenstand (a : Anspruchsart) : Ausgang :=
   | .anspruchAufDenGegenstand | .rueckforderungDesOpfersGegenKontoinhaber => .besteht
   | .anderer => .nichtGeregelt
 
-/-- § 444 Abs 2 und § 445a Abs 2 Satz 3: Hat ein Haftungsbeteiligter sein Recht nicht vor Rechtskraft der Entscheidung über den Verfall, den erweiterten Verfall oder die Einziehung geltend gemacht, kann er seine Ansprüche auf den Gegenstand oder Vermögenswert oder dessen Verkaufs- oder Verwertungserlös (§ 408) binnen dreißig Jahren nach der Entscheidung gegen den Bund im Zivilrechtsweg geltend machen. Mit RS0049890 kommt Abs 2 auch zum Tragen, wenn das Strafgericht die Beteiligung des Eigentümers am Einziehungsverfahren auch nur im Rechtsmittelverfahren abgelehnt hat. Der Anspruch besteht (`besteht`), wenn das Recht nicht (oder nicht rechtzeitig) geltend gemacht wurde oder die Beteiligung abgelehnt wurde, und die Klage innerhalb der dreißig Jahre eingebracht wird. Die Frist ist eine Höchstfrist: Ob ihr Ende an einem freien Tag auf den nächsten Werktag rückt, ist offen (`Fristende.rechtzeitigMitOderOhneVerschiebung`: bis zum rechnerischen Ende `ja`, nach dem verschobenen `nein`, dazwischen `offen`); die Frist beginnt mit dem Tag der Entscheidung (Lesart). Auf der Staatsanwaltschaft beruhende Anordnungen (§ 445a Abs 2 Satz 3) gelten sinngemäß gleich.
+/-- § 444 Abs 2 und § 445a Abs 2 Satz 3: Hat ein Haftungsbeteiligter sein Recht nicht vor Rechtskraft der Entscheidung über den Verfall, den erweiterten Verfall oder die Einziehung geltend gemacht, kann er seine Ansprüche auf den Gegenstand oder Vermögenswert oder dessen Verkaufs- oder Verwertungserlös (§ 408) binnen dreißig Jahren nach der Entscheidung gegen den Bund im Zivilrechtsweg geltend machen. Mit RS0049890 kommt Abs 2 auch zum Tragen, wenn das Strafgericht die Beteiligung des Eigentümers am Einziehungsverfahren auch nur im Rechtsmittelverfahren abgelehnt hat. Der Anspruch besteht (`besteht`), wenn das Recht nicht (oder nicht rechtzeitig) geltend gemacht wurde oder die Beteiligung abgelehnt wurde, und die Klage innerhalb der dreißig Jahre eingebracht wird. Die Frist beginnt mit dem Tag der Entscheidung (Lesart). Der Rahmen der Verschiebung des Endes ist Eingabe: Der Text nennt für diese Höchstfrist keine Regel, und der Zivilrechtsweg folgt nicht dem Verwaltungsverfahren; der Aufrufer wählt die Regel (etwa die zivilrechtliche Regel oder keine Verschiebung). Das Ende rechnet `Fristende.Regel.ende` im Fristkalender (ein Ende, das von der Notifikation des Karfreitags abhängt, ist offen). Auf der Staatsanwaltschaft beruhende Anordnungen (§ 445a Abs 2 Satz 3) gelten sinngemäß gleich.
     * @key p444/abs2
     * @key p445a/abs2/satz3 -/
-def anspruchGegenDenBund (rechtNichtVorRechtskraftGeltendGemacht beteiligungAbgelehnt : Bool) (entscheidung klagstag : Datum) : Ausgang :=
+def anspruchGegenDenBund (r : Regel) (k : Fristkalender) (rechtNichtVorRechtskraftGeltendGemacht beteiligungAbgelehnt : Bool) (entscheidung klagstag : Datum) : Ausgang :=
   let voraussetzung := rechtNichtVorRechtskraftGeltendGemacht || beteiligungAbgelehnt
-  let rechtzeitig := rechtzeitigMitOderOhneVerschiebung (entscheidung.plusJahre 30) klagstag
+  let rechtzeitig := (r.ende k (entscheidung.plusJahre 30).toTag).rechtzeitig klagstag.toTag
   if !voraussetzung then .nichtGeregelt else vonWertungHinreichend rechtzeitig
 
 /-- Rechtsprechung (RS0088216) zu § 444: Der Angeklagte ist zur Bekämpfung eines Verfallsausspruchs mit dem Vorbringen, das Fahrzeug stehe nicht in seinem Eigentum, sondern gehöre einem unbeteiligten Dritten, nicht legitimiert, sondern ausschließlich der Verfallsbeteiligte (§ 444 Abs 1 und 2): Der Verfallsbeteiligte ist legitimiert (`besteht`), der Angeklagte nicht (ausgeschlossen).
@@ -196,7 +198,7 @@ def wiedereinsetzungDesHaftungsbeteiligten (haftungsbeteiligter gestuetztAufBlos
 def einziehungBleibtUnberuehrt (betrifftSuchtgift schuldspruchAufgehoben : Bool) : Ausgang :=
   if betrifftSuchtgift && schuldspruchAufgehoben then .besteht else .nichtGeregelt
 
-/-- Beispiele zu § 444: Die Abwesenheitsverhandlung, die Nichtigkeit, die Sanktion, § 427, die Ansprüche, die Rechtssätze; der Anspruch gegen den Bund binnen 30 Jahren (Entscheidung am 1. Juni 2026: bei Klage am 1. Juni 2056, dem rechnerischen Ende, besteht der Anspruch; zwei Tage später nicht mehr). -/
+/-- Beispiele zu § 444: Die Abwesenheitsverhandlung, die Nichtigkeit, die Sanktion, § 427, die Ansprüche, die Rechtssätze; der Anspruch gegen den Bund binnen 30 Jahren (Entscheidung am 1. Juni 2026: bei Klage am 1. Juni 2056, dem rechnerischen Ende, besteht der Anspruch; zwei Tage später nicht mehr); fällt das Ende auf Samstag, den 3. Juni 2056 (Entscheidung am 3. Juni 2026), hängt die Verschiebung von der gewählten Regel ab: Nach der zivilrechtlichen Regel (Samstag frei) ist der Montag, 5. Juni noch rechtzeitig, ohne Verschiebung schon der 4. Juni nicht mehr. -/
 theorem haftungsbeteiligter_444_beispiele :
     abwesenheitsverhandlung .ja = .besteht ∧ abwesenheitsverhandlung .nein = .nichtGeregelt ∧ abwesenheitsverhandlung .offen = .offen ∧
     nichtigkeitWegenAbwesenheit true .nein = .besteht ∧ nichtigkeitWegenAbwesenheit true .ja = .nichtGeregelt ∧
@@ -205,10 +207,14 @@ theorem haftungsbeteiligter_444_beispiele :
     paragraph427Gilt .haftungsbeteiligter = .ausgeschlossen ∧ paragraph427Gilt .angeklagter = .nichtGeregelt ∧
     istAnspruchAufDenGegenstand .anspruchAufDenGegenstand = .besteht ∧ istAnspruchAufDenGegenstand .rueckforderungDesOpfersGegenKontoinhaber = .besteht ∧
     istAnspruchAufDenGegenstand .anderer = .nichtGeregelt ∧
-    anspruchGegenDenBund true false ⟨2026, 6, 1⟩ ⟨2056, 6, 1⟩ = .besteht ∧
-    anspruchGegenDenBund false true ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ = .besteht ∧
-    anspruchGegenDenBund true false ⟨2026, 6, 1⟩ ⟨2056, 6, 3⟩ = .nichtGeregelt ∧
-    anspruchGegenDenBund false false ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ = .nichtGeregelt ∧
+    anspruchGegenDenBund .art5 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) true false ⟨2026, 6, 1⟩ ⟨2056, 6, 1⟩ = .besteht ∧
+    anspruchGegenDenBund .art5 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) false true ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ = .besteht ∧
+    anspruchGegenDenBund .art5 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) true false ⟨2026, 6, 1⟩ ⟨2056, 6, 3⟩ = .nichtGeregelt ∧
+    anspruchGegenDenBund .art5 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) false false ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ = .nichtGeregelt ∧
+    anspruchGegenDenBund .art5 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) true false ⟨2026, 6, 3⟩ ⟨2056, 6, 5⟩ = .besteht ∧
+    anspruchGegenDenBund .art5 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) true false ⟨2026, 6, 3⟩ ⟨2056, 6, 6⟩ = .nichtGeregelt ∧
+    anspruchGegenDenBund .keine (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) true false ⟨2026, 6, 3⟩ ⟨2056, 6, 3⟩ = .besteht ∧
+    anspruchGegenDenBund .keine (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) true false ⟨2026, 6, 3⟩ ⟨2056, 6, 4⟩ = .nichtGeregelt ∧
     bekaempfungWegenFremdeigentums .haftungsbeteiligter = .besteht ∧ bekaempfungWegenFremdeigentums .verurteilter = .ausgeschlossen ∧
     bekaempfungWegenFremdeigentums .andere = .nichtGeregelt ∧
     wiedereinsetzungDesHaftungsbeteiligten true false = .besteht ∧ wiedereinsetzungDesHaftungsbeteiligten true true = .ausgeschlossen ∧
@@ -272,10 +278,17 @@ def konfiskationImSelbstaendigenVerfahren (bereicherungsvorsatz verfahrenAbgebro
   let grundPasst := g == .schwereErkrankung || g == .beschuldigterFluechtigOderAufenthaltUnbekannt
   if bereicherungsvorsatz && verfahrenAbgebrochen && grundPasst && sachverhaltAusreichendGeklaert && naheLiegtKonfiskation && vernommenNach164Oder165 then .besteht else .nichtGeregelt
 
-/-- Rechtsprechung (RS0131448) mit § 443 Abs 1 zu § 445 Abs 2: Über Verfall und Konfiskation ist im Urteil, nicht in Beschlussform zu entscheiden. Im selbständigen Verfahren heißt das: Die Entscheidung über Verfall, erweiterten Verfall und Konfiskation ergeht durch Urteil; der Beschluss ist ausgeschlossen, soweit nicht § 445a anderes bestimmt (Brücke zu `VerfahrenBeimVerfall.beschlussZulaessig`). -/
+/-- Rechtsprechung (RS0131448) mit § 443 Abs 1 und § 445 Abs 2 Satz 1, Abs 2a: Über Verfall, erweiterten Verfall und Konfiskation ist im selbständigen Verfahren im Urteil zu entscheiden (`besteht`; der erweiterte Verfall nach dem Text des Abs 2 Satz 1, der Verfall und die Konfiskation nach dem Rechtssatz). Für die Einziehung sagt Abs 3 Satz 1 „in der Regel (§ 445a)“ durch Urteil: Ob eine Ausnahme vorliegt, rechnet `beschlussStattUrteil`, hier ist sie nicht geregelt, ebenso für andere Anordnungen.
+    * @key p445/abs2/satz1 -/
+def entscheidungDurchUrteil (a : Anordnung) : Ausgang :=
+  match a with
+  | .verfall | .erweiterterVerfall | .konfiskation => .besteht
+  | .einziehung | .haftungFuerGeldstrafe | .wertersatz => .nichtGeregelt
+
+/-- Brücke zu `VerfahrenBeimVerfall.beschlussZulaessig` (RS0131448): Wo dieses Modul die Entscheidung im Urteil vorschreibt (Verfall und Konfiskation), ist der Beschluss ausgeschlossen, solange nichts anderes bestimmt ist. -/
 theorem urteil_nicht_beschluss (a : Anordnung) (h : a = .verfall ∨ a = .konfiskation) :
-    AustrianLawLean.StPO.VerfahrenBeimVerfall.beschlussZulaessig a .nein = .ausgeschlossen := by
-  rcases h with h | h <;> subst h <;> rfl
+    entscheidungDurchUrteil a = .besteht ∧ AustrianLawLean.StPO.VerfahrenBeimVerfall.beschlussZulaessig a .nein = .ausgeschlossen := by
+  rcases h with h | h <;> subst h <;> decide
 
 /-- Der Ort des Bezirksgerichts im selbständigen Einziehungsverfahren (§ 445 Abs 3 Satz 1). -/
 inductive Ort where
@@ -340,6 +353,8 @@ theorem selbstaendiges_445_beispiele :
     selbstaendigerAntragDesPrivatanklaegers true false = .ausgeschlossen ∧ selbstaendigerAntragDesPrivatanklaegers true true = .nichtGeregelt ∧
     selbstaendigerAntragDesPrivatanklaegers false false = .nichtGeregelt ∧
     zustaendigesGericht true = .tatgericht ∧ zustaendigesGericht false = .landesgerichtDesGegenstands ∧
+    entscheidungDurchUrteil .verfall = .besteht ∧ entscheidungDurchUrteil .erweiterterVerfall = .besteht ∧ entscheidungDurchUrteil .konfiskation = .besteht ∧
+    entscheidungDurchUrteil .einziehung = .nichtGeregelt ∧ entscheidungDurchUrteil .wertersatz = .nichtGeregelt ∧ entscheidungDurchUrteil .haftungFuerGeldstrafe = .nichtGeregelt ∧
     entscheidendesOrgan .schoeffengericht true = .vorsitzenderAlsEinzelrichter ∧ entscheidendesOrgan .geschworenengericht true = .vorsitzenderAlsEinzelrichter ∧
     entscheidendesOrgan .schoeffengericht false = .einzelrichter ∧ entscheidendesOrgan .landesgerichtEinzelrichter true = .einzelrichter ∧
     entscheidendesOrgan .bezirksgericht true = .einzelrichter ∧
@@ -390,10 +405,15 @@ def staatsanwaltschaftOrdnetEinziehungAn (verfahrenDurchStaatsanwaltschaftBeende
 def entscheidungImUrteil (voraussetzungenErstInDerHauptverhandlung freispruch unterbringungsantragAbgewiesen : Bool) : Ausgang :=
   if voraussetzungenErstInDerHauptverhandlung && (freispruch || unterbringungsantragAbgewiesen) then .besteht else .nichtGeregelt
 
-/-- Rechtsprechung (RS0066627) zu § 446: Das im freisprechenden Urteil ergangene selbständige Einziehungserkenntnis hat in sinngemäßer Anwendung des § 260 Abs 1 Z 5 eine Entscheidung über die Kosten des Einziehungsverfahrens zu enthalten (`besteht`), die analog § 389 dem Einziehungsbetroffenen aufzuerlegen sind (beides `besteht`, als Paar: Entscheidung über die Kosten, Auferlegung an den Betroffenen). Die Pflichten gelten nur, wenn ein Einziehungserkenntnis im freisprechenden Urteil ergangen ist; sonst sagt der Rechtssatz nichts.
+/-- Rechtsprechung (RS0066627) zu § 446, erste Frage: Das im freisprechenden Urteil ergangene selbständige Einziehungserkenntnis hat in sinngemäßer Anwendung des § 260 Abs 1 Z 5 eine Entscheidung über die Kosten des Einziehungsverfahrens zu enthalten (`besteht`); sonst sagt der Rechtssatz nichts.
     * Rechtsprechung zu § 446. -/
-def kostenDesEinziehungsverfahrens (einziehungserkenntnisImFreisprechendenUrteil : Bool) : Ausgang × Ausgang :=
-  if einziehungserkenntnisImFreisprechendenUrteil then (.besteht, .besteht) else (.nichtGeregelt, .nichtGeregelt)
+def kostenentscheidungImEinziehungserkenntnis (einziehungserkenntnisImFreisprechendenUrteil : Bool) : Ausgang :=
+  if einziehungserkenntnisImFreisprechendenUrteil then .besteht else .nichtGeregelt
+
+/-- Rechtsprechung (RS0066627) zu § 446, zweite Frage: Die Kosten des Einziehungsverfahrens sind analog § 389 dem Einziehungsbetroffenen aufzuerlegen (`besteht`), wenn das Einziehungserkenntnis im freisprechenden Urteil ergangen ist (Analogie, vom Rechtssatz so gesagt); sonst sagt der Rechtssatz nichts.
+    * Rechtsprechung zu § 446. -/
+def kostenDemEinziehungsbetroffenenAuferlegen (einziehungserkenntnisImFreisprechendenUrteil : Bool) : Ausgang :=
+  if einziehungserkenntnisImFreisprechendenUrteil then .besteht else .nichtGeregelt
 
 /-- Beispiele zu §§ 445a und 446: Die Anhörung und der Beschluss (Wertgrenze 1 000 Euro, genau 100 000 Cent, einen Cent darüber nicht mehr), die Anordnung der Staatsanwaltschaft und die Entscheidung im Urteil. -/
 theorem beschluss_445a_beispiele :
@@ -411,6 +431,7 @@ theorem beschluss_445a_beispiele :
     staatsanwaltschaftOrdnetEinziehungAn true false .nein = .nichtGeregelt ∧
     entscheidungImUrteil true true false = .besteht ∧ entscheidungImUrteil true false true = .besteht ∧ entscheidungImUrteil true false false = .nichtGeregelt ∧
     entscheidungImUrteil false true false = .nichtGeregelt ∧
-    kostenDesEinziehungsverfahrens true = (.besteht, .besteht) ∧ kostenDesEinziehungsverfahrens false = (.nichtGeregelt, .nichtGeregelt) := by decide
+    kostenentscheidungImEinziehungserkenntnis true = .besteht ∧ kostenentscheidungImEinziehungserkenntnis false = .nichtGeregelt ∧
+    kostenDemEinziehungsbetroffenenAuferlegen true = .besteht ∧ kostenDemEinziehungsbetroffenenAuferlegen false = .nichtGeregelt := by decide
 
 end AustrianLawLean.StPO.SelbstaendigesVermoegensverfahren

@@ -416,7 +416,7 @@ def ausschlussDerOeffentlichkeit (privatanklagesache antragDesAngeklagten : Bool
 def rechteDesVerteidigersSelbstWahrnehmen (angeklagterHatVerteidiger : Bool) : Ausgang :=
   if angeklagterHatVerteidiger then .nichtGeregelt else .besteht
 
-/-- § 458 Satz 1: Der Richter ist berechtigt, nach Schluss der Verhandlung die Fällung des Urteils bis auf den folgenden Tag auszusetzen: Ist der Tag der Urteilsfällung der Tag des Verhandlungsschlusses oder der folgende Tag, besteht die Befugnis (`besteht`); für einen späteren Tag sagt der Satz nichts (`nichtGeregelt`).
+/-- § 458 Satz 1: Der Richter ist berechtigt, nach Schluss der Verhandlung die Fällung des Urteils bis auf den folgenden Tag auszusetzen: Ist der Tag der Urteilsfällung der Tag des Verhandlungsschlusses oder der folgende Tag, besteht die Befugnis (`besteht`); für einen späteren Tag sagt der Satz nichts (`nichtGeregelt`). Der folgende Tag ist der Kalendertag nach dem Verhandlungsschluss, von Hand als Summe mit eins gerechnet: Es ist keine Frist, deren Ende der Fristkalender verschiebt, sondern eine Befugnis, die Urteilsfällung „auf den folgenden Tag“ auszusetzen; ob ein freier Tag an die Stelle tritt, sagt der Satz nicht.
     * @key p458/t1/satz1 -/
 def urteilsaussetzung (verhandlungsschluss urteilstag : Tag) : Ausgang :=
   if verhandlungsschluss ≤ urteilstag && urteilstag ≤ verhandlungsschluss + 1 then .besteht else .nichtGeregelt

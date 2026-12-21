@@ -1,13 +1,12 @@
 import AustrianLawLean.StPO.VerfahrenGegenAbwesende
 import AustrianLawLean.StPO.HauptverfahrenBezirksgericht
-import AustrianLawLean.StPO.BerufungsverfahrenLandesgericht
 
 /-!
 # Einspruch gegen das Abwesenheitsurteil des Bezirksgerichts, Rechtsmittel und Wiederaufnahme (§§ 478 bis 480 StPO)
 
 Fassung: RIS, geltende Fassung vom 21. Dezember 2026, CC BY 4.0, StPO (Gesetzesnummer `10002326`): § 478 (`NOR40093580`), § 479 (`NOR40093581`), § 480 (`NOR40138172`).
 
-Das Modul rechnet, **wer gegen ein in Abwesenheit verkündetes Urteil des Bezirksgerichts binnen welcher Frist Einspruch erheben kann** (§ 478 Abs 1: Frist von 14 Tagen, nicht gehörig zugestellte Vorladung oder unabwendbares Hindernis), **wie darüber entschieden wird** (Abs 2: nach vorläufiger Vernehmung des Anklägers; Beschwerde an das Landesgericht binnen 14 Tagen, verbunden mit der Berufung), **was nach dem begründeten Einspruch folgt** (Abs 3: neue Verhandlung wie nach § 457), **dass gegen die Berufungsurteile der Landesgerichte kein weiteres Rechtsmittel zulässig ist** (§ 479) und **welche Vorschriften für Wiederaufnahme, Erneuerung und Wiedereinsetzung gelten** (§ 480). Brücken: Die Frist rechnet wie § 427 Abs 3 über `VerfahrenGegenAbwesende.einspruchRechtzeitig` und `Fristberechnung84.fristende` (`fristen_478_beispiele`, `beschwerdefrist_nie_kuerzer_als_vierzehn_tage`); die neue Verhandlung rechnet über `HauptverfahrenBezirksgericht.rechteDesVerteidigersSelbstWahrnehmen` (§ 457); das Verfahren über die verbundene Berufung über §§ 469 bis 474 (`BerufungsverfahrenLandesgericht`).
+Das Modul rechnet, **wer gegen ein in Abwesenheit verkündetes Urteil des Bezirksgerichts binnen welcher Frist Einspruch erheben kann** (§ 478 Abs 1: Frist von 14 Tagen, nicht gehörig zugestellte Vorladung oder unabwendbares Hindernis), **wie darüber entschieden wird** (Abs 2: nach vorläufiger Vernehmung des Anklägers; Beschwerde an das Landesgericht binnen 14 Tagen, verbunden mit der Berufung), **was nach dem begründeten Einspruch folgt** (Abs 3: neue Verhandlung wie nach § 457), **dass gegen die Berufungsurteile der Landesgerichte kein weiteres Rechtsmittel zulässig ist** (§ 479) und **welche Vorschriften für Wiederaufnahme, Erneuerung und Wiedereinsetzung gelten** (§ 480). Brücken: Die Frist rechnet wie § 427 Abs 3 über `VerfahrenGegenAbwesende.einspruchRechtzeitig` und `Fristberechnung84.fristende` (`fristen_478_beispiele`, `beschwerdefrist_nie_kuerzer_als_vierzehn_tage`); die neue Verhandlung rechnet über `HauptverfahrenBezirksgericht.rechteDesVerteidigersSelbstWahrnehmen` (§ 457); die Fristen der Berufungsfunktionen (`berufungsfristEnde`, `berufungsanmeldungRechtzeitig`) rechnen über dieselben Bausteine und haben Beispiele mit Verschiebung. Das Verfahren über die verbundene Berufung nach §§ 469 bis 474 ist hier nicht gerechnet (Modul zum Berufungsverfahren vor dem Landesgericht).
 
 Zitate:
 * **§ 478 StPO:**
@@ -61,6 +60,8 @@ Gelesen und nicht übernommen:
 ## Mutationstest
 
 Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026): 69 Mutanten, 66 gültig, 64 getötet, 2 überlebt, 3 ungültig. Beide Überlebenden sind gleichwertig: die Operanden von `Wertung.oder` in `einspruchErhebbar` vertauscht, und Ereignis und Tage in `berufungsfristEnde` vertauscht (`Fristberechnung84.fristende` bildet zuerst die Summe). Keine Sätze ohne brechenden Mutanten (0 von 4). Für `neueVerhandlungAnzuordnen` und `sechzehntesHauptstueckGilt` hat das Werkzeug keinen gültigen Mutanten; je ein Mutant von Hand wurde getötet. Siehe den Bericht zum Paket (`reviews/2026-12-21-stpo-paket-17.md`).
+
+Nach dem Fix der Review-Befunde (21. Dezember 2026, gezielter Lauf von `berufungsfristEnde`, `berufungsanmeldungRechtzeitig` und `sechzehntesHauptstueckGilt`, `-j 2`): 9 Mutanten, 9 gültig, 8 getötet, 1 überlebt, gleichwertig (Ereignis und Tage in `berufungsfristEnde` vertauscht). Die beiden Mutanten des Reviews (die Summe mit 14 statt `Fristberechnung84.fristende` in `berufungsfristEnde`, der Vergleich mit dem Beginn plus 14 statt `VerfahrenGegenAbwesende.einspruchRechtzeitig` in `berufungsanmeldungRechtzeitig`) wurden von Hand geprüft und sind jetzt getötet (Beispiele mit Beginn am 11. Dezember). Für `sechzehntesHauptstueckGilt` bildet das Werkzeug keinen gültigen Mutanten; zwei Mutanten von Hand (Ergebnis für ein anderes Verfahren, Ergebnis für die drei Verfahren) wurden getötet.
 
 ## Nicht modelliert
 
@@ -138,15 +139,10 @@ def beschwerdefristEnde (k : Fristkalender) (beginn : Tag) : Tag := fristende k 
 theorem beschwerdefrist_nie_kuerzer_als_vierzehn_tage (k : Fristkalender) (b : Tag) : b + 14 ≤ beschwerdefristEnde k b :=
   AustrianLawLean.StPO.VerfahrenGegenAbwesende.einspruchsfrist_nie_kuerzer_als_vierzehn_tage k b
 
-/-- § 478 Abs 2 Satz 3: Der Angeklagte ist in diesem Fall berechtigt, mit der Beschwerde für den Fall der Verwerfung die Berufung zu verbinden (`besteht`, wenn der Einspruch verworfen wird; sonst sagt der Satz nichts); mit der Berufung ist nach den §§ 469 bis 474 zu verfahren.
+/-- § 478 Abs 2 Satz 3: Der Angeklagte ist in diesem Fall berechtigt, mit der Beschwerde für den Fall der Verwerfung die Berufung zu verbinden (`besteht`, wenn der Einspruch verworfen wird; sonst sagt der Satz nichts). Dass mit der Berufung nach den §§ 469 bis 474 zu verfahren ist, wird hier nicht gerechnet.
     * @key p478/abs2/satz3 -/
 def berufungMitBeschwerdeVerbinden (einspruchVerworfen : Bool) : Ausgang :=
   if einspruchVerworfen then .besteht else .nichtGeregelt
-
-/-- § 478 Abs 2 Satz 3: Für das Verfahren über die verbundene Berufung gelten die §§ 469 bis 474 (`besteht`); der Verweis nennt keine anderen Paragraphen (`nichtGeregelt`). Die Rechnung dieser Paragraphen steht in `BerufungsverfahrenLandesgericht`.
-    * @key p478/abs2/satz3 -/
-def berufungsverfahrenNachParagraph (paragraph : Nat) : Ausgang :=
-  if 469 ≤ paragraph && paragraph ≤ 474 then .besteht else .nichtGeregelt
 
 /-- Rechtsprechung (RS0101870) zu § 478: Wird mit dem Einspruch die Berufung verbunden, ist die Frist für die Anmeldung der Berufung die gleiche wie für die Erhebung des Einspruchs: Bei der verbundenen Berufung rechnet die Rechtzeitigkeit der Einspruchsfrist (`VerfahrenGegenAbwesende.einspruchRechtzeitig`), sonst die Frist, die der Aufrufer als Ende meldet.
     * Rechtsprechung zu § 478. -/
@@ -191,7 +187,6 @@ theorem einspruch_478_beispiele :
     beschwerdeGegenVerwerfung true .landesgericht = .besteht ∧ beschwerdeGegenVerwerfung false .landesgericht = .nichtGeregelt ∧
     beschwerdeGegenVerwerfung true .oberlandesgericht = .nichtGeregelt ∧
     berufungMitBeschwerdeVerbinden true = .besteht ∧ berufungMitBeschwerdeVerbinden false = .nichtGeregelt ∧
-    berufungsverfahrenNachParagraph 469 = .besteht ∧ berufungsverfahrenNachParagraph 474 = .besteht ∧ berufungsverfahrenNachParagraph 475 = .nichtGeregelt ∧ berufungsverfahrenNachParagraph 468 = .nichtGeregelt ∧
     ausfuehrungBeachtlich true true false = .ausgeschlossen ∧ ausfuehrungBeachtlich true true true = .nichtGeregelt ∧ ausfuehrungBeachtlich false true false = .nichtGeregelt ∧
     schriftlicheRechtsmittelbelehrung true = .besteht ∧ schriftlicheRechtsmittelbelehrung false = .nichtGeregelt ∧
     neueVerhandlungAnzuordnen .ja = .besteht ∧ neueVerhandlungAnzuordnen .nein = .nichtGeregelt ∧ neueVerhandlungAnzuordnen .offen = .offen ∧
@@ -199,7 +194,7 @@ theorem einspruch_478_beispiele :
     neueVerhandlungWieParagraph457 false false = .nichtGeregelt ∧
     rechtskraftBeiNichterscheinen false = .ausgeschlossen ∧ rechtskraftBeiNichterscheinen true = .nichtGeregelt := by decide
 
-/-- Beispiele zu den Fristen des § 478 (Beginn Donnerstag, 10. Dezember 2026: Ende Donnerstag, 24. Dezember; Beginn Freitag, 11. Dezember: Ende Montag, 28. Dezember 2026 wegen des Feiertags und des Wochenendes): der Einspruch, die Beschwerdefrist, die verbundene Berufung und die Berufungsfrist nach dem Einspruch. -/
+/-- Beispiele zu den Fristen des § 478 (Beginn Donnerstag, 10. Dezember 2026: Ende Donnerstag, 24. Dezember; Beginn Freitag, 11. Dezember: Ende Montag, 28. Dezember 2026 wegen des Feiertags und des Wochenendes): der Einspruch, die Beschwerdefrist, die verbundene Berufung und die Berufungsfrist nach dem Einspruch, je mit einem Beispiel, in dem die Verschiebung wirkt (Beginn am 11. Dezember: der 28. Dezember ist noch rechtzeitig, der 29. nicht, das Ende der Berufungsfrist ist der 28. Dezember und nicht der 25.). -/
 theorem fristen_478_beispiele :
     einspruchErhebbar (argKalender .offen) .angeklagter .besteht (tagNr 2026 12 10) (tagNr 2026 12 24) .ja .nein = .besteht ∧
     einspruchErhebbar (argKalender .offen) .angeklagter .besteht (tagNr 2026 12 10) (tagNr 2026 12 25) .ja .nein = .ausgeschlossen ∧
@@ -219,7 +214,10 @@ theorem fristen_478_beispiele :
     einspruchErhebbar (argKalender .offen) .angeklagter .offen (tagNr 2026 12 10) (tagNr 2026 12 24) .ja .nein = .offen ∧
     einspruchErhebbar (argKalender .offen) .angeklagter .nichtGeregelt (tagNr 2026 12 10) (tagNr 2026 12 25) .ja .nein = .ausgeschlossen ∧
     einspruchErhebbar (argKalender .offen) .angeklagter .nichtGeregelt (tagNr 2026 12 10) (tagNr 2026 12 24) .ja .nein = .nichtGeregelt ∧
+    berufungsanmeldungRechtzeitig (argKalender .offen) true (tagNr 2026 12 11) (tagNr 2026 12 28) (tagNr 2026 12 20) = true ∧
+    berufungsanmeldungRechtzeitig (argKalender .offen) true (tagNr 2026 12 11) (tagNr 2026 12 29) (tagNr 2026 12 20) = false ∧
     berufungsfristEnde (argKalender .offen) true (tagNr 2026 12 10) (tagNr 2026 12 15) = tagNr 2026 12 24 ∧
+    berufungsfristEnde (argKalender .offen) true (tagNr 2026 12 11) (tagNr 2026 12 15) = tagNr 2026 12 28 ∧
     berufungsfristEnde (argKalender .offen) false (tagNr 2026 12 10) (tagNr 2026 12 15) = tagNr 2026 12 15 := by
   decide +kernel
 
@@ -245,12 +243,12 @@ inductive Verfahrensart480 where
   | andere
   deriving DecidableEq, Repr
 
-/-- § 480 Satz 1: Für die Wiederaufnahme und die Erneuerung des Strafverfahrens sowie für die Wiedereinsetzung in den vorigen Stand gelten die im 16. Hauptstück enthaltenen Bestimmungen: Die Vorschrift des 16. Hauptstücks gilt mit ihrem Ergebnis (das Ergebnis ist Eingabe); für andere Verfahren sagt § 480 nichts.
+/-- § 480 Satz 1: Für die Wiederaufnahme und die Erneuerung des Strafverfahrens sowie für die Wiedereinsetzung in den vorigen Stand gelten die im 16. Hauptstück enthaltenen Bestimmungen: Für diese drei Verfahren gelten sie (`besteht`; ihr Inhalt ist hier nicht gerechnet); für andere Verfahren sagt § 480 nichts.
     * @key p480/t1/satz1 -/
-def sechzehntesHauptstueckGilt (v : Verfahrensart480) (ergebnisDerVorschrift : Ausgang) : Ausgang :=
+def sechzehntesHauptstueckGilt (v : Verfahrensart480) : Ausgang :=
   match v with
   | .andere => .nichtGeregelt
-  | _ => ergebnisDerVorschrift
+  | _ => .besteht
 
 /-- § 480 Satz 2: In den Fällen der §§ 352 bis 356 entscheidet das Bezirksgericht über die Bewilligung der Wiederaufnahme; für andere Paragraphen nennt der Satz kein Gericht.
     * @key p480/t1/satz2 -/
@@ -262,8 +260,8 @@ theorem sonstige_479_480_beispiele :
     weiteresRechtsmittel .landesgericht 463 = .ausgeschlossen ∧ weiteresRechtsmittel .landesgericht 464 = .ausgeschlossen ∧
     weiteresRechtsmittel .landesgericht 478 = .ausgeschlossen ∧ weiteresRechtsmittel .landesgericht 470 = .nichtGeregelt ∧
     weiteresRechtsmittel .oberlandesgericht 464 = .nichtGeregelt ∧
-    sechzehntesHauptstueckGilt .wiederaufnahme .besteht = .besteht ∧ sechzehntesHauptstueckGilt .wiedereinsetzung .ausgeschlossen = .ausgeschlossen ∧
-    sechzehntesHauptstueckGilt .erneuerung .offen = .offen ∧ sechzehntesHauptstueckGilt .andere .besteht = .nichtGeregelt ∧
+    sechzehntesHauptstueckGilt .wiederaufnahme = .besteht ∧ sechzehntesHauptstueckGilt .wiedereinsetzung = .besteht ∧
+    sechzehntesHauptstueckGilt .erneuerung = .besteht ∧ sechzehntesHauptstueckGilt .andere = .nichtGeregelt ∧
     gerichtFuerDieBewilligung 352 = some .bezirksgericht ∧ gerichtFuerDieBewilligung 356 = some .bezirksgericht ∧
     gerichtFuerDieBewilligung 357 = none ∧ gerichtFuerDieBewilligung 351 = none := by decide
 

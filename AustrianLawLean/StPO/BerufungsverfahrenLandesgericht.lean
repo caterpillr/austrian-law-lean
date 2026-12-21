@@ -1,5 +1,6 @@
 import AustrianLawLean.StPO.BerufungBezirksgericht
 import AustrianLawLean.StPO.GerichtstagOgh
+import AustrianLawLean.StPO.VorbereitungHauptverhandlung
 import AustrianLawLean.StPO.UnzustaendigkeitAusdehnung
 
 /-!
@@ -7,7 +8,7 @@ import AustrianLawLean.StPO.UnzustaendigkeitAusdehnung
 
 Fassung: RIS, geltende Fassung vom 21. Dezember 2026, CC BY 4.0, StPO (Gesetzesnummer `10002326`): § 469 (`NOR40093574`), § 470 (`NOR40166310`), § 471 (`NOR40221599`), § 473 (`NOR40093577`), § 474 (`NOR40093578`), § 475 (`NOR40093944`), § 476 (`NOR12030809`).
 
-Das Modul rechnet, **wann das Landesgericht in nichtöffentlicher Sitzung über die Berufung berät** (§ 469) und **welche Beschlüsse es dort fassen kann** (§ 470: Zurückweisung, Aufklärungen und Abtretung, Aufhebung und Zurückverweisung), **welche Vorschriften sinngemäß für den Gerichtstag gelten** (§ 471), **wie die Berufungsverhandlung abläuft** (§ 473: Vernehmung nach den Regeln des Schöffengerichts, nochmalige Vernehmung bei Bedenken, Reihenfolge der Vorträge, letzte Äußerung), **wann das Landesgericht in der Sache selbst erkennt** (§ 474) und **was bei der Aufhebung wegen Nichtigkeit folgt** (§ 475: Verweisung an das Bezirksgericht je Nichtigkeitsgrund, der Auftrag zur Verhandlung, die Diversion; § 476: das Erkenntnis in der Sache selbst statt der Verweisung). Brücken: Die Katalogstellen des § 468 und die Berufungspunkte stammen aus `BerufungBezirksgericht` (`undeutlichkeit_wahl`, `z3_nur_bei_beweisbedarf`, `zurueckweisung_ohne_berufungsrecht` mit `BerufungBezirksgericht.berufungErgreifbar`, `beweisaufnahme_ohne_neuerungsverbot` mit `BerufungBezirksgericht.neuerungsverbotGilt`); die Vorbereitungszeit des Gerichtstags rechnet wie `GerichtstagOgh.vorbereitungszeitAchtTage` (`acht_tage_wie_286`), die unzustellbare Ladung stützt sich auf `GerichtstagOgh.gerichtstagBeiEntziehungVonDerZustellung`, das weitere Verfahren nach der Aufhebung wegen Unzuständigkeit auf `UnzustaendigkeitAusdehnung.dreimonatsfristEnde` (§ 263 Abs 4, `frist_wie_263_abs4`).
+Das Modul rechnet, **wann das Landesgericht in nichtöffentlicher Sitzung über die Berufung berät** (§ 469) und **welche Beschlüsse es dort fassen kann** (§ 470: Zurückweisung, Aufklärungen und Abtretung, Aufhebung und Zurückverweisung), **welche Vorschriften sinngemäß für den Gerichtstag gelten** (§ 471), **wie die Berufungsverhandlung abläuft** (§ 473: Vernehmung nach den Regeln des Schöffengerichts, nochmalige Vernehmung bei Bedenken, Reihenfolge der Vorträge, letzte Äußerung), **wann das Landesgericht in der Sache selbst erkennt** (§ 474) und **was bei der Aufhebung wegen Nichtigkeit folgt** (§ 475: Verweisung an das Bezirksgericht je Nichtigkeitsgrund, der Auftrag zur Verhandlung, die Diversion; § 476: das Erkenntnis in der Sache selbst statt der Verweisung). Brücken: Die Katalogstellen des § 468 und die Berufungspunkte stammen aus `BerufungBezirksgericht` (`undeutlichkeit_wahl`, `z3_nur_bei_beweisbedarf`, `zurueckweisung_ohne_berufungsrecht` mit `BerufungBezirksgericht.berufungErgreifbar`, `beweisaufnahme_ohne_neuerungsverbot` mit `BerufungBezirksgericht.neuerungsverbotGilt`); die Vorbereitungszeit des Gerichtstags rechnet über die Fristbausteine `VorbereitungHauptverhandlung.mindestfristEnde` und `VorbereitungHauptverhandlung.mindestfristGewahrt` mit den Lesarten drei oder acht Tage (`vorbereitungszeitBleibt`, `lesarten_der_vorbereitungszeit_gehen_auseinander`), die unzustellbare Ladung stützt sich auf `GerichtstagOgh.gerichtstagBeiEntziehungVonDerZustellung`, das weitere Verfahren nach der Aufhebung wegen Unzuständigkeit auf `UnzustaendigkeitAusdehnung.dreimonatsfristEnde` (§ 263 Abs 4, `frist_wie_263_abs4`).
 
 Zitate:
 * **§ 469 StPO:**
@@ -46,20 +47,20 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 21. Dezember 2026 (RIS, Justiz, mit Text, erste 10 Treffer je Paragraph). Treffer: § 469: 4, § 470: 21 (gelesen: 10), § 471: 17 (gelesen: 10), § 473: 38 (gelesen: 10), § 474: 14 (gelesen: 10), § 475: 25 (gelesen: 10), § 476: 6. **Die weiteren Treffer sind nicht gelesen.** Nicht abgefragt: VwGH und VfGH.
 * § 469, OGH **RS0100576** (`ECLI:AT:OGH0002:1954:RS0100576`, 5Os495/54; 12Os295/63; 16Bkd1/00; 2000-05-08): »Eine seit der Fällung des Urteils erster Instanz eingetretene Änderung der Gesetzeslage ist nur dann für die Entscheidung der Rechtsmittelinstanz unbeachtlich, wenn diese über ein rein kassatorisches Rechtsmittel zu entscheiden hat.« Gerechnet in `gesetzesaenderungBeachtlich` (eine Gesetzesänderung seit dem Urteil erster Instanz ist nur bei einem rein kassatorischen Rechtsmittel unbeachtlich, sonst beachtlich).
-* § 469, OGH **RS0101724** (`ECLI:AT:OGH0002:1950:RS0101724`, 3Os312/50; 1950-12-04): »Wurde gegen ein Urteil im vereinfachten Verfahren Berufung wegen Schuld und Strafe angemeldet, beziehen sich aber die Berufungsausführungen ausschließlich auf die Strafe, so darf sich das Berufungsgericht nicht auf die Entscheidung über die Strafberufung beschränken, sondern muss einen Gerichtstag zur öffentlichen Verhandlung über die Berufung, und zwar auch, soweit sie gegen den Ausspruch über die Strafe gerichtet war, anordnen.« Gerechnet in `gerichtstagAuchFuerDieStrafe` (bei angemeldeter Berufung wegen Schuld und Strafe im vereinfachten Verfahren und Ausführungen nur zur Strafe ist ein Gerichtstag auch über die Strafberufung anzuordnen).
+* § 469, OGH **RS0101724** (`ECLI:AT:OGH0002:1950:RS0101724`, 3Os312/50; 1950-12-04): »Wurde gegen ein Urteil im vereinfachten Verfahren Berufung wegen Schuld und Strafe angemeldet, beziehen sich aber die Berufungsausführungen ausschließlich auf die Strafe, so darf sich das Berufungsgericht nicht auf die Entscheidung über die Strafberufung beschränken, sondern muss einen Gerichtstag zur öffentlichen Verhandlung über die Berufung, und zwar auch, soweit sie gegen den Ausspruch über die Strafe gerichtet war, anordnen.« Rechtssatz zu einer früheren Fassung (1950, „vereinfachtes Verfahren“, das der geltende Text der §§ 469 bis 476 nicht nennt). Gerechnet in `gerichtstagAuchFuerDieStrafe` als Lesart (Geltung als Eingabe, Voreinstellung offen: bei angemeldeter Berufung wegen Schuld und Strafe im vereinfachten Verfahren und Ausführungen nur zur Strafe ist ein Gerichtstag auch über die Strafberufung anzuordnen, siehe Spannungen).
 * § 470, OGH **RS0101730** (`ECLI:AT:OGH0002:1957:RS0101730`, 6Os267/57; 12Os19/23w; 2023-03-23): »Ausschließlich das Berufungsgericht hat zu entscheiden, ob der Angeklagte Rechtsmittelverzicht abgegeben hat.« Gerechnet in `entscheidungUeberRechtsmittelverzicht` (ausschließlich das Berufungsgericht entscheidet über den Rechtsmittelverzicht des Angeklagten).
-* §§ 470 und 475, OGH **RS0101736** (`ECLI:AT:OGH0002:1926:RS0101736`, Os747/25; 13Os117/86; 12Os55/02; 13Os166/03; 12Os30/08s; 11Os48/09g (11Os49/09d); 11Os41/11f; 2011-04-14): »Unanwendbarkeit dieser Bestimmungen in der Berufungsverhandlung. Die Bestimmungen des § 470 Z 3 StPO sind nur bei der nicht öffentlichen Vorberatung anwendbar. Bei der Berufungsverhandlung ist der Auftrag auf Wiederholung der Verhandlung vor dem Erstrichter nur im Falle des § 475 erster Absatz StPO, wenn einer der im § 468 Z 1 und 2 StPO angeführten Nichtigkeitsgründe vorliegt, zulässig. Ein solcher Auftrag ohne gleichzeitige Aufhebung des angefochtenen Urteiles ist rechtlich undenkbar. Die Aufhebung hat in Urteilsform zu geschehen.« Gerechnet in `auftragInDerBerufungsverhandlung` (in der Berufungsverhandlung ist der Auftrag auf Wiederholung der Verhandlung nur im Fall des § 475 Abs 1 zulässig, sonst ausgeschlossen; der Rechtssatz nennt noch die „Z 1 und 2“ des § 468, der geltende § 475 Abs 1 die Z 1 und 3: die Rechnung folgt dem geltenden Wortlaut).
+* §§ 470 und 475, OGH **RS0101736** (`ECLI:AT:OGH0002:1926:RS0101736`, Os747/25; 13Os117/86; 12Os55/02; 13Os166/03; 12Os30/08s; 11Os48/09g (11Os49/09d); 11Os41/11f; 2011-04-14): »Unanwendbarkeit dieser Bestimmungen in der Berufungsverhandlung. Die Bestimmungen des § 470 Z 3 StPO sind nur bei der nicht öffentlichen Vorberatung anwendbar. Bei der Berufungsverhandlung ist der Auftrag auf Wiederholung der Verhandlung vor dem Erstrichter nur im Falle des § 475 erster Absatz StPO, wenn einer der im § 468 Z 1 und 2 StPO angeführten Nichtigkeitsgründe vorliegt, zulässig. Ein solcher Auftrag ohne gleichzeitige Aufhebung des angefochtenen Urteiles ist rechtlich undenkbar. Die Aufhebung hat in Urteilsform zu geschehen.« Gerechnet in `auftragInDerBerufungsverhandlung` (in der Berufungsverhandlung ist der Auftrag auf Wiederholung der Verhandlung nur im Fall des § 475 Abs 1 zulässig, sonst ausgeschlossen; den Fall liefert die Katalogstelle über `verweisungAnBezirksgericht`; der Rechtssatz nennt noch die „Z 1 und 2“ des § 468, der geltende § 475 Abs 1 die Z 1 und 3: die Rechnung folgt dem geltenden Wortlaut).
 * §§ 470 und 474, OGH **RS0101741** (`ECLI:AT:OGH0002:1972:RS0101741`, 9Os62/72; 12Os30/08s; 11Os41/11f; 15Os40/13s; 15Os37/23i (15Os38/23m); 14Os95/24p (14Os96/24k); 2024-11-05): »Von der Bestimmung des § 470 Z 3 StPO darf nach den Grundsätzen verfahrensrechtlicher Zweckmäßigkeit jedenfalls nur dann Gebrauch gemacht werden, wenn sich die Notwendigkeit weiterer Beweisaufnahmen ergibt.« Gerechnet in `aufhebungInNichtoeffentlicherBeratung` (§ 470 Z 3 darf nur gehandhabt werden, wenn sich die Notwendigkeit weiterer Beweisaufnahmen ergibt, notwendige Bedingung, ohne sie ausgeschlossen).
 * § 470, OGH **RS0101914** (`ECLI:AT:OGH0002:1961:RS0101914`, 9Os276/61; 12Os42/82; 20Ds3/18y; 2018-05-22): »Ein dem Urteil anhaftender prozessualer Mangel kann vom Berufungsgericht nur dann beachtet werden, wenn die Mangelhaftigkeit von einer hiezu berechtigten Partei aufgegriffen wurde (vgl SSt XXII/86, EvBl 1959/417).« Gerechnet in `prozessualenMangelBeachten` (ein prozessualer Mangel kann nur beachtet werden, wenn eine berechtigte Partei ihn aufgegriffen hat, notwendige Bedingung).
 * §§ 470 und 474, OGH **RS0120535** (`ECLI:AT:OGH0002:2006:RS0120535`, 15Os129/05t; 12Os30/08s; 13Os140/09a; 11Os128/11z (11Os129/11x, 11Os130/11v, 11Os131/11s); 28Ds6/21b; 2021-11-10): »Das über eine Strafberufung im Gerichtstag erkennende Berufungsgericht hat stets in der Sache selbst und nicht bloß kassatorisch zu entscheiden.« Gerechnet in `strafberufungImGerichtstag` (das über eine Strafberufung im Gerichtstag erkennende Gericht entscheidet stets in der Sache selbst und nicht bloß kassatorisch).
 * § 470, OGH **RS0123355** (`ECLI:AT:OGH0002:2008:RS0123355`, 12Os30/08s; 13Os140/09a; 2010-04-08): »Die Ausnahmebestimmung des § 470 Z 3 StPO ist auf Berufungen wegen des Ausspruchs über die Strafe nicht anwendbar. Diese müssen in einem Gerichtstag zur öffentlichen Verhandlung erledigt werden.« Gerechnet in `aufhebungInNichtoeffentlicherBeratung` (die Ausnahme des § 470 Z 3 gilt nicht für Berufungen wegen des Ausspruchs über die Strafe, ausgeschlossen).
 * §§ 470 und 471, OGH **RS0125533** (`ECLI:AT:OGH0002:2009:RS0125533`, 13Os143/09t; 13Os128/18z; 14Os12/21b; 2021-06-01): »Das Rechtsmittelgericht hat stets nur aufgrund der Urteilsausfertigung (§§ 270, 342 StPO) zu entscheiden. Weicht diese vom verkündeten Urteil ab oder ist sie undeutlich (§ 281 Abs 1 Z 3 und 5 StPO), darf das Rechtsmittelgericht bei seiner Entscheidung amtswegig darauf keine Rücksicht nehmen (WK-StPO § 285f Rz 5).« Gerechnet in `abweichungDerAusfertigungBeruecksichtigen` (das Rechtsmittelgericht entscheidet nur auf Grund der Urteilsausfertigung und darf deren Abweichung vom verkündeten Urteil oder Undeutlichkeit nicht von Amts wegen berücksichtigen).
-* §§ 470 und 474 und 476, OGH **RS0128871** (`ECLI:AT:OGH0002:2013:RS0128871`, 15Os40/13s; 2013-05-22): »Wenn das Berufungsgericht aufgrund der erstinstanzlichen Feststellungen Verjährung der Strafbarkeit annimmt, hat es aufgrund materieller Nichtigkeit in der Sache selbst mit Freispruch vorzugehen, nicht aber die Sache an das Erstgericht zurückzuweisen.« Gerechnet in `freispruchBeiVerjaehrung` (bei Verjährung auf Grund der erstinstanzlichen Feststellungen Freispruch in der Sache selbst, keine Zurückverweisung).
+* §§ 470 und 474 und 476, OGH **RS0128871** (`ECLI:AT:OGH0002:2013:RS0128871`, 15Os40/13s; 2013-05-22): »Wenn das Berufungsgericht aufgrund der erstinstanzlichen Feststellungen Verjährung der Strafbarkeit annimmt, hat es aufgrund materieller Nichtigkeit in der Sache selbst mit Freispruch vorzugehen, nicht aber die Sache an das Erstgericht zurückzuweisen.« Gerechnet in `freispruchBeiVerjaehrung` und `zurueckweisungBeiVerjaehrung` (bei Verjährung auf Grund der erstinstanzlichen Feststellungen Freispruch in der Sache selbst, keine Zurückverweisung).
 * § 471, OGH **RS0074885** (`ECLI:AT:OGH0002:1970:RS0074885`, 9Os134/69 (9Os135/69 - 9Os139/69); 10Os236/71 (10Os237/71 - 10Os238/71); 12Os197/71; 10Os57/77; 13Os63/03; 2003-05-14): »1./ Die Vorladung zum Gerichtstag ist dem Angeklagten nicht zur eigenen Hand zuzustellen. 2./ Es ist Sache des Angeklagten, Vorsorge zu treffen, daß er von der zu erwartenden Anberaumung des Gerichtstages rechtzeitig verständigt werden kann; entzieht er sich der Zustellung der Vorladung, so ist dies ein schlüssiger Verzicht auf sein Recht der Beteiligung am Gerichtstag und hindert dessen Abführung trotz Unmöglichkeit der Ladungszustellung nicht.« Gerechnet in `berufungsverhandlungBeiUnzustellbarerLadung` (wer sich der Zustellung der Ladung zum Gerichtstag entzieht, verzichtet schlüssig auf die Beteiligung, und der Gerichtstag ist nicht gehindert, Brücke zu `GerichtstagOgh.gerichtstagBeiEntziehungVonDerZustellung`).
 * § 471, OGH **RS0097338** (`ECLI:AT:OGH0002:1971:RS0097338`, 10Os236/71 (10Os237/71, 10Os238/71); 12Os177/73 (12Os178/73, 12 Os179/73); 12Os107/78; 12Os44/88; 11Os136/89 (11Os137/89); 13Os128/90; 11Os169/93; 15Os103/00 (15Os104/00, 15Os105/00, 15Os106/00, 15Os107/00, 15Os108/00, 15Os109/00); 13Os63/03; 2003-05-14): »Keine Berufungsverhandlung, wenn der anwaltlich nicht vertretene Angeklagte ohne sein Zutun außerstande war, die an seine frühere Adresse gerichtete Ladung zur Kenntnis zu nehmen. Ist dieser von einem anderen Gericht zu einer neuen Strafsache in Untersuchungshaft genommen, so ist er nicht verpflichtet, dem ersten Gericht von diesem Umstand Mitteilung zu machen.« Gerechnet in `berufungsverhandlungBeiUnzustellbarerLadung` (keine Berufungsverhandlung, wenn der anwaltlich nicht vertretene Angeklagte ohne sein Zutun außerstande war, die Ladung zur Kenntnis zu nehmen).
-* § 471, OGH **RS0113427** (`ECLI:AT:OGH0002:2000:RS0113427`, 13Os36/00; 13Os63/03; 2003-05-14): »Die nicht gesetzmäßige Vorladung des auf freiem Fuß befindlichen Angeklagten zum Gerichtstag zur öffentlichen Verhandlung über die Berufung, nämlich so, dass ihm wenigstens drei Tage zur Vorbereitung seiner Verteidigung frei bleiben, verletzt den Grundsatz des rechtlichen Gehörs. Die in der Äußerung zur Nichtigkeitsbeschwerde von der Verteidigerin mehrmals herausgestrichene Machthabervollmacht des Verteidigers (§ 41 Abs 4 MedienG, § 455 Abs 2 StPO) ändert daran nichts, weil sie nur zur Vertretung in der Hauptverhandlung, nicht aber zur Entgegennahme einer Vorladung zur Berufungsverhandlung berechtigt.« Gerechnet in `vorbereitungszeitBleibt` (die Zahl der Vorbereitungstage ist Eingabe, nach dem Rechtssatz drei, nach § 286 Abs 1 Satz 2 acht, siehe Spannungen; die Machthabervollmacht zur Entgegennahme der Ladung ist in `HauptverfahrenBezirksgericht.machthaberBefugnis` gerechnet).
+* § 471, OGH **RS0113427** (`ECLI:AT:OGH0002:2000:RS0113427`, 13Os36/00; 13Os63/03; 2003-05-14): »Die nicht gesetzmäßige Vorladung des auf freiem Fuß befindlichen Angeklagten zum Gerichtstag zur öffentlichen Verhandlung über die Berufung, nämlich so, dass ihm wenigstens drei Tage zur Vorbereitung seiner Verteidigung frei bleiben, verletzt den Grundsatz des rechtlichen Gehörs. Die in der Äußerung zur Nichtigkeitsbeschwerde von der Verteidigerin mehrmals herausgestrichene Machthabervollmacht des Verteidigers (§ 41 Abs 4 MedienG, § 455 Abs 2 StPO) ändert daran nichts, weil sie nur zur Vertretung in der Hauptverhandlung, nicht aber zur Entgegennahme einer Vorladung zur Berufungsverhandlung berechtigt.« Rechtssatz zu einer früheren Fassung des § 286 Abs 1. Gerechnet in `vorbereitungszeitBleibt` (die Geltung des Rechtssatzes ist Eingabe: nach dem Rechtssatz drei Tage, nach § 286 Abs 1 Satz 2 acht, bei Divergenz offen, siehe Spannungen; die Machthabervollmacht zur Entgegennahme der Ladung ist in `HauptverfahrenBezirksgericht.machthaberBefugnis` gerechnet).
 * §§ 473 und 475 und 476, OGH **RS0096159** (`ECLI:AT:OGH0002:1992:RS0096159`, 11Os37/92; 13Os83/92; 12Os97/93; 14Os167/94; 13Os168/96; 13Os126/96; 11Os93/03; 15Os156/17f; 2018-01-17): »Das Berufungsgericht darf nach Aufhebung eines freisprechenden Urteils - aus welchen Gründen immer - nur dann in der Sache selbst entscheiden, wenn es im Urteil die Tatsachen, die bei richtiger Anwendung des Gesetzes dem Erkenntnis zugrunde zu legen wären, nach einem mängelfreien Verfahren mit unbedenklicher Begründung festgestellt findet. Andernfalls muß es - von dem im § 470 Z 3 StPO geregelten Fall abgesehen - in der Berufungsverhandlung, die den Charakter einer neuen, mit erhöhten Garantien für die Ermittlung der Wahrheit und des Rechts ausgestatteten Hauptverhandlung hat, den Grundsätzen der Mündlichkeit und Unmittelbarkeit gemäß, das vom Erstgericht durchgeführte Beweisverfahren wiederholen und ergänzen. Dies ergibt sich schon aus der Erwägung, daß eine Prozeßpartei, die durch die Entscheidung erster Instanz nicht beschwert wurde und daher kein Anfechtungsrecht hatte, nicht schlechter gestellt werden darf als jene Prozeßpartei, gegen die schon in erster Instanz ein (schuldigsprechendes) Urteil ergangen ist und die daher in der Lage war, eine Verfahrensrüge und Mängelrüge zu erheben. Nur so kommt das Gericht seiner im § 3 StPO niedergelegten Verpflichtung zur Erforschung der materiellen Wahrheit nach.« Gerechnet in `inDerSacheNachAufhebungDesFreispruchs` (nach Aufhebung eines Freispruchs darf das Berufungsgericht nur bei mängelfrei festgestellten Tatsachen in der Sache selbst entscheiden, notwendige Bedingung).
-* § 473, OGH **RS0098111** (`ECLI:AT:OGH0002:1981:RS0098111`, 10Os118/80; 11Os161/10a (11Os15/11g, 11Os16/11d, 11Os17/11a); 15Os96/11y; 11Os82/18w; 2018-10-16): »Die Bestimmungen des § 238 StPO gehören nicht zu den auch im Rechtsmittelverfahren gegen Urteile der Bezirksgerichte und Einzelrichter des Gerichtshofs zu beachtenden Vorschriften.« Gerechnet in `hauptverhandlungsvorschriftAnwendbar` (§ 238 gehört nicht zu den im Rechtsmittelverfahren gegen Urteile der Bezirksgerichte zu beachtenden Vorschriften, ausgeschlossen).
+* § 473, OGH **RS0098111** (`ECLI:AT:OGH0002:1981:RS0098111`, 10Os118/80; 11Os161/10a (11Os15/11g, 11Os16/11d, 11Os17/11a); 15Os96/11y; 11Os82/18w; 2018-10-16): »Die Bestimmungen des § 238 StPO gehören nicht zu den auch im Rechtsmittelverfahren gegen Urteile der Bezirksgerichte und Einzelrichter des Gerichtshofs zu beachtenden Vorschriften.« Gerechnet in `hauptverhandlungsvorschriftAnwendbar` (§ 238 gehört nicht zu den im Rechtsmittelverfahren gegen Urteile der Bezirksgerichte zu beachtenden Vorschriften, ausgeschlossen, auch bei offener Subsumtion der anderen Vorschrift).
 * § 473, OGH **RS0117418** (`ECLI:AT:OGH0002:2003:RS0117418`, 13Os7/03 (13Os8/03); 14Os64/03; 11Os131/06h; 11Os119/25x; 2025-12-16): »§ 473 Abs 1 und Abs 2 StPO beziehen sich ausschließlich auf Erkenntnisse über eine Berufung wegen des Ausspruches über die Schuld (§ 464 Z 2 erster Fall StPO) und solche, die aufgrund erfolgreicher Nichtigkeitsberufung oder amtswegiger Wahrnehmung einer Nichtigkeit nach § 477 Abs 1 zweiter Satz (§ 468 Abs 1 Z 4 iVm § 281 Abs 1 Z 9 und 10) StPO - mithin dem Erkenntnis über das Vorliegen von Nichtigkeitsgründen logisch nachgeordnet - in der Sache selbst getroffen werden. Wird aus § 468 Abs 1 Z 4 iVm § 281 Abs 1 Z 10a StPO mit Berufung (§ 464 Z 1 StPO) geltend gemacht, dass "nach dem IXa. Hauptstück vorzugehen gewesen wäre" oder dieser Nichtigkeitsgrund von Amts wegen wahrgenommen, gilt nichts anderes. Nur ist hier nach § 288 Abs 2 Z 2a StPO auch der Oberste Gerichtshof befugt, die notwendigen Feststellungen zu treffen, weil es sich dabei um sog prozessuale Tatsachen handelt. Auch Feststellungen des Rechtsmittelgerichtes über die aus § 281 Abs 1 Z 10a StPO entscheidenden Tatsachen setzen den Erfolg einer Diversionsrüge oder amtswegige Wahrnehmung dieses Nichtigkeitsgrundes logisch voraus.« Gerechnet in `anwendungsbereichAbs1Und2` (§ 473 Abs 1 und 2 beziehen sich ausschließlich auf Erkenntnisse über die Schuldberufung und die Nichtigkeitsberufung wegen Z 9 und 10; für Strafe und privatrechtliche Ansprüche sind sie ausgeschlossen).
 * § 473, OGH **RS0117419** (`ECLI:AT:OGH0002:2003:RS0117419`, 13Os7/03 (13Os8/03); 11Os96/10t; 11Os41/11f; 15Os156/17f; 2018-01-17): »Für die Berufung wegen des Ausspruches über die Schuld, die Strafe und die privatrechtlichen Ansprüche gilt kein Neuerungsverbot. Daher ist bei deren Behandlung eine Beweisaufnahme des Berufungsgerichtes zur Gewinnung der Entscheidungsgrundlagen zulässig und erforderlichenfalls geboten. In Erledigung einer Berufung wegen vorliegender Nichtigkeitsgründe oder in amtswegiger Wahrnehmung von Nichtigkeitsgründen (§ 477 Abs 1 zweiter Satz StPO) findet eine Beweisaufnahme demgegenüber nur unter der vorläufigen Annahme statt, dass sich die Berufung als begründet erweist oder Anlass zu amtswegigem Vorgehen besteht. Sie dient dann nur dem Ziel, statt einer Rückverweisung eine Entscheidung des Berufungsgerichtes in der Sache selbst zu ermöglichen.« Gerechnet in `beweisaufnahmeDesBerufungsgerichts` (für die Berufung wegen Schuld, Strafe und privatrechtlicher Ansprüche gilt kein Neuerungsverbot, die Beweisaufnahme ist zulässig; bei der Nichtigkeit nur unter der vorläufigen Annahme der Begründetheit).
 * § 473, OGH **RS0131763** (`ECLI:AT:OGH0002:2017:RS0131763`, 17Os18/17a; 14Os83/21v; 12Os117/21d; 15Os133/21d; 24Ds8/21t; 2022-07-06): »§ 473 Abs 2 StPO verpflichtet zu nochmaliger Vernehmung von Zeugen nur für den Fall, dass das Berufungsgericht gegen die Feststellungen im angefochtenen Urteil Bedenken hegt, nicht aber wenn es die Feststellungen samt den korrespondierenden beweiswürdigenden Erwägungen als zutreffend übernimmt. Aus der Rechtsprechung des EGMR (5. 7. 2016, 46182/08, Lazu/Moldau) ergibt sich nichts anderes. Eine Verletzung von Art 6 Abs 1 MRK erblickt der EGMR nur dann, wenn das Berufungsgericht (bei voller Kognitionsbefugnis in der Schuldfrage) von der Beweiswürdigung des Erstgerichts zum Nachteil des Angeklagten ohne unmittelbare Beweisaufnahme abweicht.« Gerechnet in `nochmaligeVernehmung` (die nochmalige Vernehmung ist nur bei Bedenken gegen die Feststellungen Pflicht, nicht bei deren Übernahme als zutreffend, kein Verbot).
@@ -89,11 +90,13 @@ Gelesen und nicht übernommen:
 
 ## Spannungen
 
-**RS0113427 gegen § 286 Abs 1 Satz 2 (über § 471):** § 471 verweist sinngemäß auf § 286 Abs 1, dessen Satz 2 acht Tage Vorbereitungszeit verlangt. RS0113427 nennt drei Tage („wenigstens drei Tage zur Vorbereitung“), der Rechtssatz stammt aus der Zeit vor der Änderung des § 286 Abs 1. Das Modell macht die Zahl der Tage zur Eingabe (`vorbereitungszeitBleibt`, acht nach dem geltenden Wortlaut: `acht_tage_wie_286`).
+**RS0113427 gegen § 286 Abs 1 Satz 2 (über § 471):** § 471 verweist sinngemäß auf § 286 Abs 1, dessen Satz 2 acht Tage Vorbereitungszeit verlangt. RS0113427 nennt drei Tage („wenigstens drei Tage zur Vorbereitung“, frei bleiben); der Rechtssatz stammt aus der Zeit vor der Änderung des § 286 Abs 1. Ob er noch gilt, sagt der Text nicht. Das Modell führt die Geltung des Rechtssatzes als Eingabe mit der Voreinstellung offen und rechnet die Frist über die Fristbausteine (Ende ohne und mit Verschiebung, Zählweise als Eingabe): Gehen die Lesarten für den Fall verschieden aus, ist das Ergebnis offen (`vorbereitungszeitBleibt`; Beispiel: Ladung sieben Tage vor dem Gerichtstag, `lesarten_der_vorbereitungszeit_gehen_auseinander`). Auch die Zählweise der acht Tage (ob der Tag der Ladung oder der Zustellung zählt, ob der Gerichtstag am Fristende liegen darf) ist offen und Eingabe; der Text nennt keinen Beginn.
 
-**RS0101736 gegen § 475 Abs 1:** Der Rechtssatz nennt die Nichtigkeitsgründe „im § 468 Z 1 und 2“; der geltende § 475 Abs 1 nennt die Z 1 und 3, Z 2 behandelt Abs 2 (keine Verweisung). Das Modell rechnet nach dem geltenden Wortlaut (`auftragInDerBerufungsverhandlung` fragt nach dem Fall des § 475 Abs 1).
+**RS0101736 gegen § 475 Abs 1:** Der Rechtssatz nennt die Nichtigkeitsgründe „im § 468 Z 1 und 2“; der geltende § 475 Abs 1 nennt die Z 1 und 3, Z 2 behandelt Abs 2 (keine Verweisung). Das Modell rechnet nach dem geltenden Wortlaut und leitet den Fall des § 475 Abs 1 aus der Katalogstelle ab (`auftragInDerBerufungsverhandlung` mit `verweisungAnBezirksgericht`): Für die Z 2 ist der Auftrag in der Berufungsverhandlung danach ausgeschlossen, nach dem Wortlaut des Rechtssatzes wäre er zulässig (Satz `auftrag_folgt_katalogstelle`).
 
-**§ 471 Satz 1 gegen BGBl I 157/2024:** Das Zitat „§ 286 Abs 1 und 1a“ nennt einen aufgehobenen Absatz; die Anmerkung (Art 1 Z 75 der Novelle) wollte „§ 286 Abs 1 und 2 zweiter Satz“ einsetzen, „die Anweisung konnte nicht durchgeführt werden“. Das Modell führt § 286 Abs 1 (`sinngemaessGeltendeVorschriften`), § 286 Abs 1a ist leer (`verweis_471_beispiele`), § 286 Abs 2 zweiter Satz ist nicht aufgenommen.
+**RS0101724 (Rechtssatz von 1950, „vereinfachtes Verfahren“):** Der Rechtssatz stammt aus einer früheren Fassung; der geltende Text der §§ 469 bis 476 kennt kein vereinfachtes Verfahren. Das Modell führt seine Geltung als Eingabe mit der Voreinstellung offen (`gerichtstagAuchFuerDieStrafe`); nicht am Gesetzestext der früheren Fassung geprüft.
+
+**§ 471 Satz 1 gegen BGBl I 157/2024:** Das Zitat „§ 286 Abs 1 und 1a“ nennt einen aufgehobenen Absatz; die Anmerkung (Art 1 Z 75 der Novelle) wollte „§ 286 Abs 1 und 2 zweiter Satz“ einsetzen, „die Anweisung konnte nicht durchgeführt werden“. Der Text von § 471 nennt Abs 1a ausdrücklich, und die Absicht des Gesetzgebers (§ 286 Abs 2 zweiter Satz) ist erkennbar: zwei Lesarten (der Verweis gilt, wie er gemeint war, oder er geht ins Leere). Das Modell führt § 286 Abs 1 (`sinngemaessGeltendeVorschriften`); für § 286 Abs 1a und Abs 2 zweiter Satz gibt es ‚offen‘ (`umstritteneVerweise`, `verweis_471_beispiele`), solange nicht feststeht, dass das Folgende anderes bestimmt.
 
 **RS0107446 gegen RS0125533:** siehe `BerufungBezirksgericht`: Die amtswegige Berücksichtigung der Abweichung der Ausfertigung ist ausgeschlossen (`abweichungDerAusfertigungBeruecksichtigen`), die geltend gemachte Nichtigkeit besteht.
 
@@ -109,22 +112,24 @@ Gelesen und nicht übernommen:
 ## Befunde
 
 * **Nichtöffentliche Beratung (`beratung_469_beispiele`, `beschluesse_470_beispiele`, `z3_nur_bei_beweisbedarf`, `zurueckweisung_ohne_berufungsrecht`):** nur auf Antrag eines Beschlusses nach § 470; Z 3 nie bei der Strafberufung und nur bei Beweisbedarf; ohne Berufungsrecht (Brücke) ist die Zurückweisung zulässig.
-* **Gerichtstag (`verweis_471_beispiele`, `gerichtstag_471_beispiele`, `acht_tage_wie_286`):** sinngemäße Verweise samt Vorbehalt; Vorbereitungszeit; unzustellbare Ladung.
+* **Gerichtstag (`verweis_471_beispiele`, `gerichtstag_471_beispiele`, `lesarten_der_vorbereitungszeit_gehen_auseinander`):** sinngemäße Verweise samt Vorbehalt (die umstrittenen Verweise offen); Vorbereitungszeit über die Fristbausteine, bei verschiedenem Ausgang der Lesarten offen; unzustellbare Ladung.
 * **Berufungsverhandlung (`berufungsverhandlung_473_beispiele`, `vernehmung_oder_protokolle`, `beweisaufnahme_ohne_neuerungsverbot`):** Vernehmung bei Bedenken, sonst Protokolle; Reihenfolge der Vorträge; letzte Äußerung.
-* **Entscheidung (`sache_474_beispiele`, `aufhebung_475_beispiele`, `frist_wie_263_abs4`, `keine_frist_ohne_z2`, `erkenntnis_476_beispiele`, `undeutlichkeit_wahl`):** Erkenntnis in der Sache selbst; Verweisung je Katalogstelle; Auftrag zur Verhandlung und zur Diversion; § 476.
+* **Entscheidung (`sache_474_beispiele`, `aufhebung_475_beispiele`, `auftrag_folgt_katalogstelle`, `frist_wie_263_abs4`, `keine_frist_ohne_z2`, `erkenntnis_476_beispiele`, `undeutlichkeit_wahl`):** Erkenntnis in der Sache selbst; Verweisung je Katalogstelle; der Auftrag in der Berufungsverhandlung folgt der Katalogstelle; Auftrag zur Verhandlung und zur Diversion; § 476.
 
-**Annahmen:** Alle Wertungen und Tatsachen sind Eingaben (Voreinstellung nur offen). Tage sind Nat-Tage. Die verwiesenen Paragraphen des § 471 sind in `sinngemaessGeltendeVorschriften` als Liste geführt, ihr Inhalt steht in den Modulen `VerhandlungsleitungOrdnung`, `GerichtstagOgh`, `EntscheidungOgh`, `BerufungOberlandesgericht` und `VerstaendigungVorsitzenderHaft`.
+**Annahmen:** Alle Wertungen und Tatsachen sind Eingaben (Voreinstellung nur offen). Tage sind Nat-Tage des Fristkalenders. Die verwiesenen Paragraphen des § 471 sind in `sinngemaessGeltendeVorschriften` als Liste geführt, ihr Inhalt steht in den Modulen `VerhandlungsleitungOrdnung`, `GerichtstagOgh`, `EntscheidungOgh`, `BerufungOberlandesgericht` und `VerstaendigungVorsitzenderHaft`.
 
 ## Mutationstest
 
 Endstand (`tools/mutiere.py`, `-j 2`, 21. Dezember 2026): 96 Mutanten, 93 gültig, 87 getötet, 6 überlebt, 3 ungültig. Alle sechs Überlebenden sind gleichwertig: die Operanden von `Wertung.oder` vertauscht in `nichtoeffentlicheBeratung`, `aufklaerungOderAbtretung`, `nochmaligeVernehmung`, `protokolleZugrundeLegen`, `auseinandersetzungMitBeweismittel` und `auftragZurVerhandlung`. Drei Sätze ohne brechenden Mutanten des Werkzeugs: `z3_nur_bei_beweisbedarf`, `beweisaufnahme_ohne_neuerungsverbot`, `undeutlichkeit_wahl` (Allsätze und Brücke); sechs Mutanten von Hand an den Definitionen, über die sie sprechen (`aufhebungInNichtoeffentlicherBeratung`, `beweisaufnahmeDesBerufungsgerichts`, `erkenntnisStattVerweisung`, `verweisungAnBezirksgericht`), wurden getötet. Für 16 Definitionen hat das Werkzeug keinen gültigen Mutanten (`gesetzesaenderungBeachtlich`, `zurueckweisungWegenUnbestimmterBezeichnung`, `prozessualenMangelBeachten`, `aufhebungInNichtoeffentlicherBeratung`, `verlesungZulaessig`, `beweisaufnahmeDesBerufungsgerichts`, `recht_letzteAeusserung`, `strafberufungImGerichtstag`, `wahrheitsbeweisAufnehmen`, `inDerSacheNachAufhebungDesFreispruchs`, `beweisergaenzungInDerBerufungsverhandlung`, `verweisungAnBezirksgericht`, `verweisungMitAuftragZurDiversion`, `konkreterAntragErforderlich`, `erkenntnisStattVerweisung`, `bindungAnDenFestgestelltenSachverhalt`); je ein Mutant von Hand (Ergebnis oder Art der Bedingung getauscht) wurde getötet. Die 14 Einträge von `sinngemaessGeltendeVorschriften` und alle Paare der Reihenfolge in `reihenfolgeEingehalten` sind einzeln durch Beispiele gebunden. Siehe den Bericht zum Paket (`reviews/2026-12-21-stpo-paket-17.md`).
 
+Nach dem Fix der Review-Befunde (21. Dezember 2026, gezielter Lauf der geänderten Funktionen, `-j 2`): 26 Mutanten, 25 gültig, 25 getötet, 0 überlebt, 1 ungültig. Für `vorbereitungszeitNachLesart` bildet das Werkzeug keinen gültigen Mutanten; drei Mutanten von Hand (feste Zahl acht statt der Tage der Lesart, die Zählweise am Fristende statt der gewählten, drei Tage durch vier ersetzt) wurden getötet.
+
 ## Nicht modelliert
 
 Alle Stellen sind einer Definition oder einem Satz zugeordnet (`@key`) oder unten als nicht modelliert genannt. Nicht gerechnet: der Inhalt der sinngemäß geltenden Vorschriften (in den genannten Modulen) und die Besetzung des Senats mit der Berichterstattung (§§ 13, 19).
 
-* @nicht-modelliert p471/t1/satz2: Anmerkung ohne Rechtsinhalt: der Text der Novelle BGBl I 157/2024 zum Zitat des § 286 (§ 471 Satz 2: „(___________ Anm. 1: Art. 1 Z 75 der Novelle BGBl. I Nr. …“)
-* @nicht-modelliert p471/t1/satz3: Anmerkung ohne Rechtsinhalt: die Anweisung konnte nicht durchgeführt werden (§ 471 Satz 3: „Die Anweisung konnte nicht durchgeführt werden.)“)
+* @nicht-modelliert p471/t1/satz2: Anmerkung des Gesetzgebers zur gescheiterten Zitatänderung der Novelle BGBl I 157/2024; ihr Inhalt (gemeint war § 286 Abs 2 zweiter Satz statt Abs 1a) wird in den Spannungen behandelt und als offener Verweis gerechnet (`umstritteneVerweise`), der Satz selbst ordnet nichts an (§ 471 Satz 2: „(___________ Anm. 1: Art. 1 Z 75 der Novelle BGBl. I Nr. …“)
+* @nicht-modelliert p471/t1/satz3: Vermerk, dass die Anweisung der Novelle nicht durchgeführt werden konnte; der Inhalt (der Verweis auf § 286 Abs 1a bleibt im Text stehen) wird in den Spannungen behandelt und als offener Verweis gerechnet (`umstritteneVerweise`), der Satz selbst ordnet nichts an (§ 471 Satz 3: „Die Anweisung konnte nicht durchgeführt werden.)“)
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -133,14 +138,15 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.StPO.BerufungsverfahrenLandesgericht
 
-open AustrianLawLean.AVG.Fristen (Tag)
+open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Fristende (Ende Fristkalender)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.StPO.BerufungBezirksgericht (Berufungspunkt Katalogstelle berufungErgreifbar)
+open AustrianLawLean.StPO.BerufungBezirksgericht (Berufungspunkt Katalogstelle berufungErgreifbar ausgangLesarten)
 open AustrianLawLean.StPO.Nichtigkeitsgruende (Nichtigkeitsgrund Richtung)
 open AustrianLawLean.StPO.RechtsmittelBerechtigte (Rechtsmittelwerber)
 open AustrianLawLean.StPO.Verfahrensstellen
+open AustrianLawLean.StPO.VorbereitungHauptverhandlung (Zaehlung mindestfristEnde mindestfristGewahrt)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 
 /-! ## § 469: Beratung in nichtöffentlicher Sitzung -/
@@ -150,22 +156,23 @@ open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 def nichtoeffentlicheBeratung (berichterstatterBeantragtBeschluss staatsanwaltschaftBeantragtBeschluss : Bool) : Ausgang :=
   vonWertungNotwendig (Wertung.oder (Wertung.ofBool berichterstatterBeantragtBeschluss) (Wertung.ofBool staatsanwaltschaftBeantragtBeschluss))
 
-/-- Rechtsprechung (RS0101724) zu § 469: Wurde gegen ein Urteil im vereinfachten Verfahren Berufung wegen Schuld und Strafe angemeldet und beziehen sich die Ausführungen ausschließlich auf die Strafe, muss das Berufungsgericht einen Gerichtstag zur öffentlichen Verhandlung auch über die Strafberufung anordnen (`besteht`); sonst sagt der Rechtssatz nichts.
+/-- Rechtsprechung (RS0101724) zu § 469, ein Rechtssatz zu einer früheren Fassung (1950): Wurde gegen ein Urteil im „vereinfachten Verfahren“ Berufung wegen Schuld und Strafe angemeldet und beziehen sich die Ausführungen ausschließlich auf die Strafe, muss das Berufungsgericht einen Gerichtstag zur öffentlichen Verhandlung auch über die Strafberufung anordnen. Der geltende Text der §§ 469 bis 476 nennt kein vereinfachtes Verfahren; ob der Rechtssatz heute noch gilt, ist eine Eingabe (Voreinstellung offen). Gilt er und liegen die drei Voraussetzungen vor, besteht die Pflicht (`besteht`); gilt er nicht oder fehlt eine Voraussetzung, sagt er nichts (`nichtGeregelt`); ist die Geltung offen, bleibt das Ergebnis offen.
     * Rechtsprechung zu § 469. -/
-def gerichtstagAuchFuerDieStrafe (imVereinfachtenVerfahren schuldUndStrafeAngemeldet nurStrafeAusgefuehrt : Bool) : Ausgang :=
-  if imVereinfachtenVerfahren && schuldUndStrafeAngemeldet && nurStrafeAusgefuehrt then .besteht else .nichtGeregelt
+def gerichtstagAuchFuerDieStrafe (rechtssatzGilt : Wertung) (imVereinfachtenVerfahren schuldUndStrafeAngemeldet nurStrafeAusgefuehrt : Bool) : Ausgang :=
+  if imVereinfachtenVerfahren && schuldUndStrafeAngemeldet && nurStrafeAusgefuehrt then vonWertungHinreichend rechtssatzGilt else .nichtGeregelt
 
 /-- Rechtsprechung (RS0100576) zu § 469: Eine seit der Fällung des Urteils erster Instanz eingetretene Änderung der Gesetzeslage ist „nur dann“ für die Entscheidung der Rechtsmittelinstanz unbeachtlich, wenn diese über ein rein kassatorisches Rechtsmittel zu entscheiden hat. Ist das Rechtsmittel nicht rein kassatorisch, ist die Änderung beachtlich (`besteht`); bei einem rein kassatorischen Rechtsmittel sagt der Rechtssatz nichts (`nichtGeregelt`).
     * Rechtsprechung zu § 469. -/
 def gesetzesaenderungBeachtlich (reinKassatorischesRechtsmittel : Wertung) : Ausgang :=
   vonWertungHinreichend (Wertung.nicht reinKassatorischesRechtsmittel)
 
-/-- Beispiele zu § 469: Die nichtöffentliche Beratung setzt den Antrag voraus (ohne ihn ausgeschlossen); die Strafberufung im vereinfachten Verfahren; die Gesetzesänderung. -/
+/-- Beispiele zu § 469: Die nichtöffentliche Beratung setzt den Antrag voraus (ohne ihn ausgeschlossen); die Strafberufung im vereinfachten Verfahren (Rechtssatz zu früherer Fassung: Geltung als Eingabe, ohne Geltung nicht geregelt, bei offener Geltung offen); die Gesetzesänderung. -/
 theorem beratung_469_beispiele :
     nichtoeffentlicheBeratung false false = .ausgeschlossen ∧ nichtoeffentlicheBeratung true false = .nichtGeregelt ∧
     nichtoeffentlicheBeratung false true = .nichtGeregelt ∧
-    gerichtstagAuchFuerDieStrafe true true true = .besteht ∧ gerichtstagAuchFuerDieStrafe false true true = .nichtGeregelt ∧
-    gerichtstagAuchFuerDieStrafe true true false = .nichtGeregelt ∧
+    gerichtstagAuchFuerDieStrafe .ja true true true = .besteht ∧ gerichtstagAuchFuerDieStrafe .ja false true true = .nichtGeregelt ∧
+    gerichtstagAuchFuerDieStrafe .ja true true false = .nichtGeregelt ∧ gerichtstagAuchFuerDieStrafe .nein true true true = .nichtGeregelt ∧
+    gerichtstagAuchFuerDieStrafe .offen true true true = .offen ∧
     gesetzesaenderungBeachtlich .nein = .besteht ∧ gesetzesaenderungBeachtlich .ja = .nichtGeregelt ∧
     gesetzesaenderungBeachtlich .offen = .offen := by decide
 
@@ -242,19 +249,12 @@ def aufhebungInNichtoeffentlicherBeratung (p : Berufungspunkt) (feststehtAufhebu
     | .offen => .offen
     | _ => vonWertungHinreichend feststehtAufhebungUndWiederholungOderDiversion
 
-/-- § 470 Z 3 in der Berufungsverhandlung (RS0101736): Der Auftrag auf Wiederholung der Verhandlung vor dem Erstrichter ist in der Berufungsverhandlung nur im Fall des § 475 Abs 1 zulässig; sonst ist er ausgeschlossen. Der Rechtssatz nennt die Nichtigkeitsgründe „Z 1 und 2“ des § 468, der geltende § 475 Abs 1 die Z 1 und 3; das Modell rechnet nach dem geltenden Wortlaut (Spannung im Modulkopf). In der nichtöffentlichen Beratung gilt `aufhebungInNichtoeffentlicherBeratung`.
-    * Rechtsprechung zu § 470. -/
-def auftragInDerBerufungsverhandlung (a : Abschnitt) (fallDesParagraph475Abs1 : Bool) : Ausgang :=
-  match a with
-  | .nichtoeffentlicheBeratung => .nichtGeregelt
-  | .berufungsverhandlung => if fallDesParagraph475Abs1 then .nichtGeregelt else .ausgeschlossen
-
 /-- Rechtsprechung (RS0125533) zu §§ 470 und 471: Das Rechtsmittelgericht hat stets nur auf Grund der Urteilsausfertigung zu entscheiden; weicht diese vom verkündeten Urteil ab oder ist sie undeutlich, darf es bei seiner Entscheidung amtswegig darauf keine Rücksicht nehmen (ausgeschlossen).
     * Rechtsprechung zu § 470. -/
 def abweichungDerAusfertigungBeruecksichtigen (ausfertigungWeichtAbOderUndeutlich : Bool) : Ausgang :=
   if ausfertigungWeichtAbOderUndeutlich then .ausgeschlossen else .nichtGeregelt
 
-/-- Beispiele zu § 470: Zurückweisung bei Verspätung, fehlendem Berufungsrecht (Brücke: `berufungsrechtFehlt` mit dem Ergebnis von `BerufungBezirksgericht.berufungErgreifbar`: der Privatbeteiligte ist wegen der Strafe nicht berufungsberechtigt), Unbestimmtheit; Z 3: Ziel der Zurückverweisung; die Strafberufung ist ausgeschlossen; in der Berufungsverhandlung nur im Fall des § 475 Abs 1. -/
+/-- Beispiele zu § 470: Zurückweisung bei Verspätung, fehlendem Berufungsrecht (Brücke: `berufungsrechtFehlt` mit dem Ergebnis von `BerufungBezirksgericht.berufungErgreifbar`: der Privatbeteiligte ist wegen der Strafe nicht berufungsberechtigt), Unbestimmtheit; Z 3: Ziel der Zurückverweisung; die Strafberufung ist ausgeschlossen (die Berufungsverhandlung: `aufhebung_475_beispiele`). -/
 theorem beschluesse_470_beispiele :
     zurueckweisungWegenMangelsDerBerufung .ja .nein = .besteht ∧ zurueckweisungWegenMangelsDerBerufung .nein .nein = .nichtGeregelt ∧
     zurueckweisungWegenMangelsDerBerufung .nein .offen = .offen ∧
@@ -269,8 +269,6 @@ theorem beschluesse_470_beispiele :
     aufhebungInNichtoeffentlicherBeratung .schuld .ja .ja = .besteht ∧ aufhebungInNichtoeffentlicherBeratung .strafe .ja .ja = .ausgeschlossen ∧
     aufhebungInNichtoeffentlicherBeratung .schuld .ja .nein = .ausgeschlossen ∧ aufhebungInNichtoeffentlicherBeratung .schuld .nein .ja = .nichtGeregelt ∧
     aufhebungInNichtoeffentlicherBeratung .schuld .ja .offen = .offen ∧
-    auftragInDerBerufungsverhandlung .berufungsverhandlung false = .ausgeschlossen ∧ auftragInDerBerufungsverhandlung .berufungsverhandlung true = .nichtGeregelt ∧
-    auftragInDerBerufungsverhandlung .nichtoeffentlicheBeratung false = .nichtGeregelt ∧
     abweichungDerAusfertigungBeruecksichtigen true = .ausgeschlossen ∧ abweichungDerAusfertigungBeruecksichtigen false = .nichtGeregelt := by decide
 
 /-- Die Brücke von § 470 Z 1 zu § 464 ff.: Fehlt das Berufungsrecht nach dem Ergebnis von `BerufungBezirksgericht.berufungErgreifbar`, ist die Zurückweisung zulässig. Der Privatbeteiligte hat wegen der Strafe kein Berufungsrecht, seine Berufung wegen der Strafe kann deshalb zurückgewiesen werden. -/
@@ -288,34 +286,72 @@ theorem z3_nur_bei_beweisbedarf (p : Berufungspunkt) (f : Wertung) (h : p ≠ .s
 
 /-! ## § 471: Gerichtstag zur öffentlichen Verhandlung -/
 
-/-- Die Vorschriften, die § 471 Satz 1 sinngemäß für die Anberaumung und Durchführung des Gerichtstags und die Entscheidung über die Berufung gelten lässt: §§ 233 bis 237, § 286 Abs 1, § 287, § 288 Abs 2 Z 3 erster Satz, § 289, § 290, § 293 Abs 4, § 294, § 295 und § 296a. Der Absatz steht als Text (leer: die ganze Vorschrift). Der im Text genannte § 286 Abs 1a ist durch BGBl I 157/2024 aufgehoben und steht nicht in der Liste (Spannung im Modulkopf). -/
-def sinngemaessGeltendeVorschriften : List (Nat × String) :=
-  [(233, ""), (234, ""), (235, ""), (236, ""), (237, ""), (286, "1"), (287, ""), (288, "2 Z 3 erster Satz"), (289, ""),
-   (290, ""), (293, "4"), (294, ""), (295, ""), (296, "a")]
+/-- Die Vorschriften, die § 471 Satz 1 sinngemäß für die Anberaumung und Durchführung des Gerichtstags und die Entscheidung über die Berufung gelten lässt: §§ 233 bis 237, § 286 Abs 1, § 287, § 288 Abs 2 Z 3 erster Satz, § 289, § 290, § 293 Abs 4, § 294, § 295 und § 296a. Jeder Eintrag ist ein Tripel aus Paragraph (Nummer), Buchstabenzusatz des Paragraphen („a“ bei § 296a) und Absatz (leer: die ganze Vorschrift). Der im Text genannte § 286 Abs 1a ist durch BGBl I 157/2024 aufgehoben und steht nicht in der Liste (`umstritteneVerweise`, Spannung im Modulkopf). -/
+def sinngemaessGeltendeVorschriften : List (Nat × String × String) :=
+  [(233, "", ""), (234, "", ""), (235, "", ""), (236, "", ""), (237, "", ""), (286, "", "1"), (287, "", ""), (288, "", "2 Z 3 erster Satz"), (289, "", ""),
+   (290, "", ""), (293, "", "4"), (294, "", ""), (295, "", ""), (296, "a", "")]
 
-/-- § 471 Satz 1: Für die Anberaumung und Durchführung des Gerichtstags und für die Entscheidung über die Berufung gelten die genannten Vorschriften sinngemäß, „soweit im Folgenden nicht anderes bestimmt wird“. Die Vorschrift gilt (`besteht`), wenn sie in der Liste steht und das Folgende nichts anderes bestimmt; bestimmt es anderes, bleibt sie nicht geregelt; steht sie nicht in der Liste, sagt § 471 nichts. Der Verweis auf § 286 Abs 1a geht ins Leere (aufgehoben).
+/-- Die Verweise des § 471 Satz 1, deren Geltung offen ist: § 286 Abs 1a (im Text genannt, aufgehoben) und § 286 Abs 2 zweiter Satz (von der Novelle BGBl I 157/2024 gemeint, „die Anweisung konnte nicht durchgeführt werden“). Zwei Lesarten: Der Verweis gilt, wie er gemeint war, oder er geht ins Leere. -/
+def umstritteneVerweise : List (Nat × String × String) :=
+  [(286, "", "1a"), (286, "", "2 zweiter Satz")]
+
+/-- § 471 Satz 1: Für die Anberaumung und Durchführung des Gerichtstags und für die Entscheidung über die Berufung gelten die genannten Vorschriften sinngemäß, „soweit im Folgenden nicht anderes bestimmt wird“. Die Vorschrift gilt (`besteht`), wenn sie in der Liste steht und das Folgende nichts anderes bestimmt; bestimmt es anderes, bleibt sie nicht geregelt; steht sie nicht in der Liste, sagt § 471 nichts. Bei den umstrittenen Verweisen (§ 286 Abs 1a und Abs 2 zweiter Satz) geht die Rechnung nach beiden Lesarten (gemeint oder ins Leere) und gibt bei verschiedenem Ergebnis ‚offen‘.
     * @key p471/t1/satz1 -/
-def sinngemaessAnwendbar (paragraph : Nat) (absatz : String) (folgendesBestimmtAnderes : Wertung) : Ausgang :=
-  if (paragraph, absatz) ∈ sinngemaessGeltendeVorschriften then vonWertungHinreichend (Wertung.nicht folgendesBestimmtAnderes) else .nichtGeregelt
+def sinngemaessAnwendbar (paragraph : Nat) (zusatz absatz : String) (folgendesBestimmtAnderes : Wertung) : Ausgang :=
+  let gilt := vonWertungHinreichend (Wertung.nicht folgendesBestimmtAnderes)
+  if (paragraph, zusatz, absatz) ∈ sinngemaessGeltendeVorschriften then gilt
+  else if (paragraph, zusatz, absatz) ∈ umstritteneVerweise then ausgangLesarten gilt .nichtGeregelt
+  else .nichtGeregelt
 
-/-- Beispiele zu § 471: Alle 14 Vorschriften der Liste gelten, soweit das Folgende nichts anderes bestimmt; § 286 Abs 1a und andere Vorschriften sind nicht erfasst. -/
+/-- Beispiele zu § 471: Alle 14 Vorschriften der Liste gelten, soweit das Folgende nichts anderes bestimmt; die umstrittenen Verweise (§ 286 Abs 1a und Abs 2 zweiter Satz) sind offen, solange nicht feststeht, dass das Folgende anderes bestimmt; andere Vorschriften sind nicht erfasst. -/
 theorem verweis_471_beispiele :
-    sinngemaessAnwendbar 233 "" .nein = .besteht ∧ sinngemaessAnwendbar 237 "" .nein = .besteht ∧ sinngemaessAnwendbar 238 "" .nein = .nichtGeregelt ∧
-    sinngemaessAnwendbar 286 "1" .nein = .besteht ∧ sinngemaessAnwendbar 286 "1a" .nein = .nichtGeregelt ∧
-    sinngemaessAnwendbar 234 "" .nein = .besteht ∧ sinngemaessAnwendbar 235 "" .nein = .besteht ∧ sinngemaessAnwendbar 236 "" .nein = .besteht ∧
-    sinngemaessAnwendbar 287 "" .nein = .besteht ∧ sinngemaessAnwendbar 288 "2 Z 3 erster Satz" .nein = .besteht ∧
-    sinngemaessAnwendbar 289 "" .nein = .besteht ∧ sinngemaessAnwendbar 290 "" .nein = .besteht ∧ sinngemaessAnwendbar 293 "4" .nein = .besteht ∧
-    sinngemaessAnwendbar 294 "" .nein = .besteht ∧ sinngemaessAnwendbar 295 "" .nein = .besteht ∧
-    sinngemaessAnwendbar 296 "a" .nein = .besteht ∧ sinngemaessAnwendbar 293 "4" .ja = .nichtGeregelt ∧
-    sinngemaessAnwendbar 293 "4" .offen = .offen ∧ sinngemaessAnwendbar 293 "3" .nein = .nichtGeregelt := by decide
+    sinngemaessAnwendbar 233 "" "" .nein = .besteht ∧ sinngemaessAnwendbar 237 "" "" .nein = .besteht ∧ sinngemaessAnwendbar 238 "" "" .nein = .nichtGeregelt ∧
+    sinngemaessAnwendbar 286 "" "1" .nein = .besteht ∧ sinngemaessAnwendbar 286 "" "1a" .nein = .offen ∧
+    sinngemaessAnwendbar 286 "" "1a" .ja = .nichtGeregelt ∧ sinngemaessAnwendbar 286 "" "1a" .offen = .offen ∧
+    sinngemaessAnwendbar 286 "" "2 zweiter Satz" .nein = .offen ∧ sinngemaessAnwendbar 286 "" "2 zweiter Satz" .ja = .nichtGeregelt ∧
+    sinngemaessAnwendbar 286 "" "2" .nein = .nichtGeregelt ∧
+    sinngemaessAnwendbar 234 "" "" .nein = .besteht ∧ sinngemaessAnwendbar 235 "" "" .nein = .besteht ∧ sinngemaessAnwendbar 236 "" "" .nein = .besteht ∧
+    sinngemaessAnwendbar 287 "" "" .nein = .besteht ∧ sinngemaessAnwendbar 288 "" "2 Z 3 erster Satz" .nein = .besteht ∧
+    sinngemaessAnwendbar 289 "" "" .nein = .besteht ∧ sinngemaessAnwendbar 290 "" "" .nein = .besteht ∧ sinngemaessAnwendbar 293 "" "4" .nein = .besteht ∧
+    sinngemaessAnwendbar 294 "" "" .nein = .besteht ∧ sinngemaessAnwendbar 295 "" "" .nein = .besteht ∧
+    sinngemaessAnwendbar 296 "a" "" .nein = .besteht ∧ sinngemaessAnwendbar 296 "" "" .nein = .nichtGeregelt ∧ sinngemaessAnwendbar 293 "" "4" .ja = .nichtGeregelt ∧
+    sinngemaessAnwendbar 293 "" "4" .offen = .offen ∧ sinngemaessAnwendbar 293 "" "3" .nein = .nichtGeregelt := by decide
 
-/-- § 471 Satz 1 mit § 286 Abs 1 Satz 2: Die Vorbereitungszeit vor dem Gerichtstag über die Berufung: Das Berufungsgericht lädt so rechtzeitig, dass dem Angeklagten die Vorbereitungszeit bleibt. Die Zahl der Tage ist Eingabe (acht nach § 286 Abs 1 Satz 2, drei nach dem Rechtssatz RS0113427 zu früherer Fassung, Spannung im Modulkopf); gerechnet wird wie in `GerichtstagOgh.vorbereitungszeitAchtTage`: Es bleiben die Tage, wenn der Gerichtstag mindestens so viele Tage nach dem Ladungstag liegt.
+/-- Die zwei Lesarten der Zahl der Vorbereitungstage vor dem Gerichtstag über die Berufung (§ 471 Satz 1 mit § 286 Abs 1 Satz 2). -/
+inductive LesartVorbereitung where
+  /-- § 286 Abs 1 Satz 2: acht Tage. -/
+  | achtTage
+  /-- RS0113427 (Rechtssatz zu früherer Fassung): wenigstens drei Tage bleiben frei. -/
+  | dreiTage
+  deriving DecidableEq, Repr
+
+/-- Die Zahl der Tage der Lesart. -/
+def LesartVorbereitung.tage : LesartVorbereitung → Nat
+  | .achtTage => 8
+  | .dreiTage => 3
+
+/-- § 471 Satz 1 mit § 286 Abs 1 Satz 2, eine Lesart: Ob dem Angeklagten von der Ladung bis zum Gerichtstag die Vorbereitungszeit bleibt. Die Frist rechnet `VorbereitungHauptverhandlung.mindestfristEnde` (Ende ohne und mit Verschiebung nach § 84 Abs 1 Z 5) und `VorbereitungHauptverhandlung.mindestfristGewahrt` mit der Zählweise als Eingabe (ob der Gerichtstag nach dem Fristende liegen muss oder am Fristende liegen darf). Der Beginn ist der Tag der Ladung (der Text nennt keinen; Annahme wie in § 221 Abs 2). -/
+def vorbereitungszeitNachLesart (l : LesartVorbereitung) (k : Fristkalender) (z : Zaehlung) (ladung gerichtstag : Tag) : Wertung :=
+  mindestfristGewahrt z (mindestfristEnde k ladung l.tage) gerichtstag
+
+/-- § 471 Satz 1 mit § 286 Abs 1 Satz 2 und RS0113427: Die Vorbereitungszeit vor dem Gerichtstag über die Berufung. Nach dem Wortlaut sind es acht Tage, nach dem Rechtssatz zu früherer Fassung wenigstens drei freie Tage (Spannung im Modulkopf). Ob der Rechtssatz gilt, ist eine Eingabe (Voreinstellung offen): `ja` rechnet mit drei Tagen, `nein` mit acht; bei `offen` gehen beide Lesarten in die Rechnung ein, und ein Unterschied bleibt offen. Das Ergebnis ist eine Wertung (`ja`: die Zeit bleibt).
     * @key p471/t1/satz1 -/
-def vorbereitungszeitBleibt (vorbereitungstage : Nat) (ladungstag gerichtstag : Tag) : Bool :=
-  decide (ladungstag + vorbereitungstage ≤ gerichtstag)
+def vorbereitungszeitBleibt (rechtssatzDreiTageGilt : Wertung) (k : Fristkalender) (z : Zaehlung) (ladung gerichtstag : Tag) : Wertung :=
+  match rechtssatzDreiTageGilt with
+  | .ja => vorbereitungszeitNachLesart .dreiTage k z ladung gerichtstag
+  | .nein => vorbereitungszeitNachLesart .achtTage k z ladung gerichtstag
+  | .offen =>
+    let a := vorbereitungszeitNachLesart .achtTage k z ladung gerichtstag
+    let d := vorbereitungszeitNachLesart .dreiTage k z ladung gerichtstag
+    if a = d then a else .offen
 
-/-- Die Berufungsverhandlung bei acht Tagen entspricht der Vorbereitungszeit des Gerichtstags beim Obersten Gerichtshof (§ 286 Abs 1 Satz 2, über § 471). -/
-theorem acht_tage_wie_286 (l g : Tag) : vorbereitungszeitBleibt 8 l g = AustrianLawLean.StPO.GerichtstagOgh.vorbereitungszeitAchtTage l g := rfl
+/-- Ladung am 7. Dezember 2026 (Montag), Gerichtstag am 14. Dezember (sieben Tage später): Nach acht Tagen bleibt die Zeit nicht (das Ende ist der 15. Dezember), nach drei Tagen bleibt sie (das Ende ist der 10. Dezember); die Lesarten gehen auseinander, das Ergebnis ist offen. Eine Ladung am Tag 1 und ein Gerichtstag am Tag 4 genügen auch bei drei freien Tagen nicht. -/
+theorem lesarten_der_vorbereitungszeit_gehen_auseinander :
+    vorbereitungszeitBleibt .nein (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) .verhandlungNachFristende (tagNr 2026 12 7) (tagNr 2026 12 14) = .nein ∧
+    vorbereitungszeitBleibt .ja (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) .verhandlungNachFristende (tagNr 2026 12 7) (tagNr 2026 12 14) = .ja ∧
+    vorbereitungszeitBleibt .offen (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) .verhandlungNachFristende (tagNr 2026 12 7) (tagNr 2026 12 14) = .offen ∧
+    vorbereitungszeitBleibt .ja (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) .verhandlungNachFristende 1 4 = .nein := by
+  decide +kernel
 
 /-- Warum die Ladung zum Gerichtstag unzustellbar war. -/
 inductive Unzustellbarkeit where
@@ -335,21 +371,28 @@ def berufungsverhandlungBeiUnzustellbarerLadung (anwaltlichVertreten : Bool) (u 
   | .entziehung => AustrianLawLean.StPO.GerichtstagOgh.gerichtstagBeiEntziehungVonDerZustellung true true
   | .andererGrund => .nichtGeregelt
 
-/-- Beispiele zu § 471: Vorbereitungszeit (die Ladung am 1. Tag trägt den Gerichtstag ab dem 9. Tag bei acht Tagen, bei drei Tagen ab dem 4.) und die unzustellbare Ladung. -/
+/-- Beispiele zu § 471: Vorbereitungszeit (Ladung Montag, 7. Dezember 2026; acht Tage enden Dienstag, 15. Dezember, drei Tage Donnerstag, 10. Dezember; der Gerichtstag muss nach dem Fristende liegen): acht Tage: ab dem 16. Dezember ja, am 15. Dezember nein; drei Tage: ab dem 11. Dezember ja, am 10. Dezember nein; beide Lesarten ja am 16. Dezember; die Zählweise am Fristende (Gerichtstag am 10. Dezember bei drei Tagen ja); fällt das Ende auf einen Sonntag (Ladung 24. Dezember, drei Tage enden am 27. Dezember, verschoben auf Montag, 28. Dezember), bleibt es für den 28. Dezember offen; und die unzustellbare Ladung. -/
 theorem gerichtstag_471_beispiele :
-    vorbereitungszeitBleibt 8 1 9 = true ∧ vorbereitungszeitBleibt 8 1 8 = false ∧
-    vorbereitungszeitBleibt 3 1 4 = true ∧ vorbereitungszeitBleibt 3 1 3 = false ∧
+    vorbereitungszeitBleibt .nein (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) .verhandlungNachFristende (tagNr 2026 12 7) (tagNr 2026 12 16) = .ja ∧
+    vorbereitungszeitBleibt .nein (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) .verhandlungNachFristende (tagNr 2026 12 7) (tagNr 2026 12 15) = .nein ∧
+    vorbereitungszeitBleibt .ja (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) .verhandlungNachFristende (tagNr 2026 12 7) (tagNr 2026 12 11) = .ja ∧
+    vorbereitungszeitBleibt .ja (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) .verhandlungNachFristende (tagNr 2026 12 7) (tagNr 2026 12 10) = .nein ∧
+    vorbereitungszeitBleibt .offen (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) .verhandlungNachFristende (tagNr 2026 12 7) (tagNr 2026 12 16) = .ja ∧
+    vorbereitungszeitBleibt .offen (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) .verhandlungNachFristende (tagNr 2026 12 7) (tagNr 2026 12 10) = .nein ∧
+    vorbereitungszeitBleibt .ja (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) .verhandlungAmFristendeZulaessig (tagNr 2026 12 7) (tagNr 2026 12 10) = .ja ∧
+    vorbereitungszeitBleibt .ja (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) .verhandlungNachFristende (tagNr 2026 12 24) (tagNr 2026 12 28) = .offen ∧
+    vorbereitungszeitBleibt .ja (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) .verhandlungNachFristende (tagNr 2026 12 24) (tagNr 2026 12 29) = .ja ∧
     berufungsverhandlungBeiUnzustellbarerLadung false .ohneZutunDesAngeklagten = .ausgeschlossen ∧
     berufungsverhandlungBeiUnzustellbarerLadung true .ohneZutunDesAngeklagten = .nichtGeregelt ∧
     berufungsverhandlungBeiUnzustellbarerLadung false .entziehung = .besteht ∧
-    berufungsverhandlungBeiUnzustellbarerLadung true .andererGrund = .nichtGeregelt := by decide
+    berufungsverhandlungBeiUnzustellbarerLadung true .andererGrund = .nichtGeregelt := by decide +kernel
 
 /-! ## § 473: Berufungsverhandlung -/
 
-/-- § 473 Abs 1 Satz 1 mit RS0098111: Für die Vernehmung des Angeklagten, von Zeugen und Sachverständigen sind die für die Hauptverhandlung vor dem Landesgericht als Schöffengericht geltenden Bestimmungen anzuwenden. Die Vorschrift gilt für die Vernehmung; das Ergebnis der verwiesenen Vorschrift ist Eingabe. § 238 gehört nicht zu den im Rechtsmittelverfahren zu beachtenden Vorschriften (RS0098111, ausgeschlossen).
+/-- § 473 Abs 1 Satz 1 mit RS0098111: Für die Vernehmung des Angeklagten, von Zeugen und Sachverständigen sind die für die Hauptverhandlung vor dem Landesgericht als Schöffengericht geltenden Bestimmungen anzuwenden. Eine Vorschrift ist anzuwenden (`besteht`), wenn sie die Vernehmung in der Hauptverhandlung vor dem Schöffengericht betrifft (Wertung: ob eine Vorschrift dazu gehört, ist Subsumtion); sonst sagt der Satz nichts. § 238 gehört nicht zu den im Rechtsmittelverfahren zu beachtenden Vorschriften (RS0098111, ausgeschlossen); das schlägt eine offene oder bejahte Subsumtion.
     * @key p473/abs1/satz1 -/
-def hauptverhandlungsvorschriftAnwendbar (paragraph : Nat) (betrifftVernehmung : Bool) (ergebnisDerVorschrift : Ausgang) : Ausgang :=
-  if paragraph = 238 then .ausgeschlossen else if betrifftVernehmung then ergebnisDerVorschrift else .nichtGeregelt
+def hauptverhandlungsvorschriftAnwendbar (paragraph : Nat) (betrifftVernehmungImSchoeffenverfahren : Wertung) : Ausgang :=
+  if paragraph = 238 then .ausgeschlossen else vonWertungHinreichend betrifftVernehmungImSchoeffenverfahren
 
 /-- Das, was im Berufungsverfahren verlesen werden kann. -/
 inductive Verlesbares where
@@ -442,8 +485,9 @@ def recht_letzteAeusserung (b : AustrianLawLean.StPO.GerichtstagOgh.Beteiligter)
 
 /-- Beispiele zu § 473: Die Verweisung auf die Hauptverhandlung (aber nicht auf § 238), die Verlesung, die Vernehmung, der Anwendungsbereich und die Beweisaufnahme (Brücke zum Neuerungsverbot der Berufung), die Reihenfolge und die letzte Äußerung. -/
 theorem berufungsverhandlung_473_beispiele :
-    hauptverhandlungsvorschriftAnwendbar 238 true .besteht = .ausgeschlossen ∧
-    hauptverhandlungsvorschriftAnwendbar 240 true .besteht = .besteht ∧ hauptverhandlungsvorschriftAnwendbar 240 false .besteht = .nichtGeregelt ∧
+    hauptverhandlungsvorschriftAnwendbar 238 .ja = .ausgeschlossen ∧ hauptverhandlungsvorschriftAnwendbar 238 .offen = .ausgeschlossen ∧
+    hauptverhandlungsvorschriftAnwendbar 240 .ja = .besteht ∧ hauptverhandlungsvorschriftAnwendbar 240 .nein = .nichtGeregelt ∧
+    hauptverhandlungsvorschriftAnwendbar 240 .offen = .offen ∧
     verlesungZulaessig .hauptverhandlungsprotokoll = .besteht ∧ verlesungZulaessig .urteilMitGruenden = .besteht ∧
     verlesungZulaessig .sonstigeUrkunde = .nichtGeregelt ∧
     beweisBeruecksichtigbar false = .ausgeschlossen ∧ beweisBeruecksichtigbar true = .nichtGeregelt ∧
@@ -479,10 +523,15 @@ def strafberufungImGerichtstag (p : Berufungspunkt) (a : Abschnitt) : Ausgang :=
   | .strafe, .berufungsverhandlung => .besteht
   | _, _ => .nichtGeregelt
 
-/-- Rechtsprechung (RS0128871) zu §§ 470 und 474: Nimmt das Berufungsgericht auf Grund der erstinstanzlichen Feststellungen Verjährung der Strafbarkeit an, hat es auf Grund materieller Nichtigkeit in der Sache selbst mit Freispruch vorzugehen (`besteht`), nicht aber die Sache an das Erstgericht zurückzuweisen (ausgeschlossen). Sonst sagt der Rechtssatz nichts.
+/-- Rechtsprechung (RS0128871) zu §§ 470 und 474, erste Frage: Nimmt das Berufungsgericht auf Grund der erstinstanzlichen Feststellungen Verjährung der Strafbarkeit an, hat es auf Grund materieller Nichtigkeit in der Sache selbst mit Freispruch vorzugehen (`besteht`). Sonst sagt der Rechtssatz nichts.
     * Rechtsprechung zu § 474. -/
-def freispruchBeiVerjaehrung (verjaehrungAufGrundDerErstinstanzlichenFeststellungen : Bool) : Ausgang × Ausgang :=
-  if verjaehrungAufGrundDerErstinstanzlichenFeststellungen then (.besteht, .ausgeschlossen) else (.nichtGeregelt, .nichtGeregelt)
+def freispruchBeiVerjaehrung (verjaehrungAufGrundDerErstinstanzlichenFeststellungen : Bool) : Ausgang :=
+  if verjaehrungAufGrundDerErstinstanzlichenFeststellungen then .besteht else .nichtGeregelt
+
+/-- Rechtsprechung (RS0128871) zu §§ 470 und 474, zweite Frage: Bei Verjährung auf Grund der erstinstanzlichen Feststellungen ist die Zurückweisung der Sache an das Erstgericht ausgeschlossen. Sonst sagt der Rechtssatz nichts.
+    * Rechtsprechung zu § 474. -/
+def zurueckweisungBeiVerjaehrung (verjaehrungAufGrundDerErstinstanzlichenFeststellungen : Bool) : Ausgang :=
+  if verjaehrungAufGrundDerErstinstanzlichenFeststellungen then .ausgeschlossen else .nichtGeregelt
 
 /-- Rechtsprechung (RS0124362) zu § 474: In erster Instanz unterlassene Feststellungen können vom Berufungsgericht nur nach Maßgabe der Bestimmungen über das Verfahren in der Sache selbst nachgeholt werden. Hat es seine Feststellungen ohne jedes Beweisverfahren getroffen, hat es § 474 verletzt (ausgeschlossen).
     * Rechtsprechung zu § 474. -/
@@ -516,7 +565,8 @@ theorem sache_474_beispiele :
     erkenntnisInDerSacheSelbst false false .offen = .offen ∧
     strafberufungImGerichtstag .strafe .berufungsverhandlung = .besteht ∧ strafberufungImGerichtstag .strafe .nichtoeffentlicheBeratung = .nichtGeregelt ∧
     strafberufungImGerichtstag .schuld .berufungsverhandlung = .nichtGeregelt ∧
-    freispruchBeiVerjaehrung true = (.besteht, .ausgeschlossen) ∧ freispruchBeiVerjaehrung false = (.nichtGeregelt, .nichtGeregelt) ∧
+    freispruchBeiVerjaehrung true = .besteht ∧ freispruchBeiVerjaehrung false = .nichtGeregelt ∧
+    zurueckweisungBeiVerjaehrung true = .ausgeschlossen ∧ zurueckweisungBeiVerjaehrung false = .nichtGeregelt ∧
     feststellungenNachholen false = .ausgeschlossen ∧ feststellungenNachholen true = .nichtGeregelt ∧
     wahrheitsbeweisAufnehmen .ja = .besteht ∧ wahrheitsbeweisAufnehmen .nein = .nichtGeregelt ∧
     bindungAnSubsumtionDesAnklaegers true = .ausgeschlossen ∧ bindungAnSubsumtionDesAnklaegers false = .nichtGeregelt ∧
@@ -533,6 +583,19 @@ def verweisungAnBezirksgericht (k : Katalogstelle) : Ausgang :=
   | .z1 | .z3 => .besteht
   | .z2 => .ausgeschlossen
   | .z2a | .z4 => .nichtGeregelt
+
+/-- § 470 Z 3 in der Berufungsverhandlung (RS0101736, ein Rechtssatz zu früherer Fassung der Zählung): Der Auftrag auf Wiederholung der Verhandlung vor dem Erstrichter ist in der Berufungsverhandlung „nur“ im Fall des § 475 Abs 1 zulässig, also notwendige Bedingung. Den Fall des § 475 Abs 1 liefert die Katalogstelle (`verweisungAnBezirksgericht` ist `besteht` für die Z 1 und 3 des § 468 Abs 1); liegt er nicht vor, ist der Auftrag ausgeschlossen, liegt er vor, sagt der Rechtssatz sonst nichts (`nichtGeregelt`). Der Rechtssatz nennt die Nichtigkeitsgründe „Z 1 und 2“ des § 468, der geltende § 475 Abs 1 die Z 1 und 3: Das Modell rechnet nach dem geltenden Wortlaut (Spannung im Modulkopf); für die Z 2 ist der Auftrag danach ausgeschlossen. In der nichtöffentlichen Beratung gilt `aufhebungInNichtoeffentlicherBeratung`.
+    * Rechtsprechung zu § 470. -/
+def auftragInDerBerufungsverhandlung (a : Abschnitt) (k : Katalogstelle) : Ausgang :=
+  match a with
+  | .nichtoeffentlicheBeratung => .nichtGeregelt
+  | .berufungsverhandlung => if verweisungAnBezirksgericht k = .besteht then .nichtGeregelt else .ausgeschlossen
+
+/-- Der Auftrag in der Berufungsverhandlung folgt der Katalogstelle: Wo § 475 Abs 1 nicht zur Verweisung führt (Z 2, Z 2a, Z 4), ist er ausgeschlossen; wo er dazu führt (Z 1, Z 3), sagt der Rechtssatz sonst nichts. -/
+theorem auftrag_folgt_katalogstelle (k : Katalogstelle) :
+    (verweisungAnBezirksgericht k ≠ .besteht → auftragInDerBerufungsverhandlung .berufungsverhandlung k = .ausgeschlossen) ∧
+    (verweisungAnBezirksgericht k = .besteht → auftragInDerBerufungsverhandlung .berufungsverhandlung k = .nichtGeregelt) := by
+  cases k <;> decide
 
 /-- § 475 Abs 2 Satz 2: Für das weitere Verfahren nach der Aufhebung wegen des Grundes der Z 2 gilt § 263 Abs 4 sinngemäß: Der Ankläger muss binnen dreier Monate von der Verfolgung zurücktreten, die Anklage einbringen oder das Ermittlungsverfahren fortführen. Das Ende der Frist ist das Ende der Dreimonatsfrist in `UnzustaendigkeitAusdehnung.dreimonatsfristEnde` ab dem Tag, den der Aufrufer als Beginn meldet (der Text nennt keinen Beginn, Lesart wie bei § 263 Abs 4); bei einer Aufhebung aus anderen Gründen gibt es sie nicht.
     * @key p475/abs2/satz2 -/
@@ -570,10 +633,13 @@ def konkreterAntragErforderlich (b : Rechtsmittelwerber) : Ausgang :=
 def bindungAnUnzustaendigkeitsausspruch (rechtskraeftig : Bool) : Ausgang :=
   if rechtskraeftig then .besteht else .nichtGeregelt
 
-/-- Beispiele zu § 475: Die Folgen je Stelle des Katalogs (Brücke: `BerufungBezirksgericht.katalogstelleVon281` ordnet die Z 4 und 5 des § 281 der Z 3 zu, die Z 6 bis 11 der Z 4: Undeutlichkeit führt zur Verweisung, die Rechtsrüge nicht), der Auftrag, die Diversion, der Antrag des Privatanklägers und die Bindung. -/
+/-- Beispiele zu § 475: Die Folgen je Stelle des Katalogs (der Auftrag in der Berufungsverhandlung nur im Fall des § 475 Abs 1, abgeleitet aus der Katalogstelle) (Brücke: `BerufungBezirksgericht.katalogstelleVon281` ordnet die Z 4 und 5 des § 281 der Z 3 zu, die Z 6 bis 11 der Z 4: Undeutlichkeit führt zur Verweisung, die Rechtsrüge nicht), der Auftrag, die Diversion, der Antrag des Privatanklägers und die Bindung. -/
 theorem aufhebung_475_beispiele :
     verweisungAnBezirksgericht .z1 = .besteht ∧ verweisungAnBezirksgericht .z3 = .besteht ∧ verweisungAnBezirksgericht .z2 = .ausgeschlossen ∧
     verweisungAnBezirksgericht .z2a = .nichtGeregelt ∧ verweisungAnBezirksgericht .z4 = .nichtGeregelt ∧
+    auftragInDerBerufungsverhandlung .berufungsverhandlung .z1 = .nichtGeregelt ∧ auftragInDerBerufungsverhandlung .berufungsverhandlung .z3 = .nichtGeregelt ∧
+    auftragInDerBerufungsverhandlung .berufungsverhandlung .z2 = .ausgeschlossen ∧ auftragInDerBerufungsverhandlung .berufungsverhandlung .z4 = .ausgeschlossen ∧
+    auftragInDerBerufungsverhandlung .nichtoeffentlicheBeratung .z2 = .nichtGeregelt ∧
     (match (AustrianLawLean.StPO.BerufungBezirksgericht.katalogstelleVon281 .z5).2 with
       | some k => verweisungAnBezirksgericht k | none => .offen) = .besteht ∧
     (match (AustrianLawLean.StPO.BerufungBezirksgericht.katalogstelleVon281 .z9a).2 with
