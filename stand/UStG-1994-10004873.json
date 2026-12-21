@@ -500,7 +500,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/UStG/Sonderregelungen.lean"
+        "AustrianLawLean/UStG/Sonderregelungen.lean",
+        "AustrianLawLean/UStG/SonderregelungenAllaussagen.lean"
       ]
     },
     {
@@ -513,7 +514,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/UStG/Sonderregelungen.lean"
+        "AustrianLawLean/UStG/Sonderregelungen.lean",
+        "AustrianLawLean/UStG/SonderregelungenAllaussagen.lean"
       ]
     },
     {
@@ -527,7 +529,8 @@
       "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/UStG/RechnungUndTarif.lean",
-        "AustrianLawLean/UStG/Sonderregelungen.lean"
+        "AustrianLawLean/UStG/Sonderregelungen.lean",
+        "AustrianLawLean/UStG/SonderregelungenAllaussagen.lean"
       ]
     },
     {

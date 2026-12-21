@@ -1419,6 +1419,7 @@ import AustrianLawLean.Fragen.Unternehmenssteuern
 import AustrianLawLean.Fragen.Urheberrecht
 import AustrianLawLean.Fragen.Urlaub
 import AustrianLawLean.Fragen.Urlaubskarenz
+import AustrianLawLean.Fragen.UStGSonderregelungenAllaussagen
 import AustrianLawLean.Fragen.Verband
 import AustrianLawLean.Fragen.Verbrechensopfer
 import AustrianLawLean.Fragen.Vergnuegungssteuer
@@ -2667,6 +2668,7 @@ import AustrianLawLean.UStG.RechnungUndTarif
 import AustrianLawLean.UStG.Reisebuero
 import AustrianLawLean.UStG.Schlussbestimmungen
 import AustrianLawLean.UStG.Sonderregelungen
+import AustrianLawLean.UStG.SonderregelungenAllaussagen
 import AustrianLawLean.UStG.Steuerlager
 import AustrianLawLean.UStG.Steuersatz
 import AustrianLawLean.UStG.Uebergang2001
