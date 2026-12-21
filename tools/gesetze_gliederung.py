@@ -137,6 +137,11 @@ def land_liste_fehler(liste: list[dict], bund: list[dict]) -> list[str]:
     return fehler
 
 
+# Gesetze, bei denen site/umfang.json (Zählung vom 9. 12. 2026) von der Liste des RIS abweicht und die Liste nachgeprüft ist:
+# (Kreis, Gesetzesnummer) → nachgeprüfte Zahl. NÖ Jagdverordnung: Die Suche nennt am 21./22. 12. 2026 auch für den 9. 12. 91 Dokumente.
+UMFANG_NACHGEPRUEFT = {("Niederösterreich", "20001057"): 91}
+
+
 GLIEDERUNG_TYP = re.compile(r"^(g\d+|art|ueber\d*)$")
 
 
@@ -337,6 +342,7 @@ def pruefe(kurz: str, verzeichnis: Path = AUSGABE, umfang: Path | None = ROOT / 
                      if g["kreis"] == (land or "Bund") and g["gesetzesnummer"] == nummer), None)
         # Die Zählung der Karte (site/umfang.json) und die Liste können an verschiedenen Tagen geholt sein;
         # eine kleine Abweichung ist erlaubt, eine große (mehr als 2 %) nicht.
+        soll = UMFANG_NACHGEPRUEFT.get((land or "Bund", nummer), soll)
         if soll is not None and abs(soll - len(es)) > max(3, soll // 50):
             fehler.append(f"{kurz}: {len(es)} Einträge, aber site/umfang.json zählt {soll}")
     return fehler
