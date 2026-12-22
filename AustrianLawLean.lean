@@ -3034,10 +3034,16 @@ import AustrianLawLean.WAG.Strafen
 import AustrianLawLean.WEG.Aenderung
 import AustrianLawLean.WEG.Ausschluss
 import AustrianLawLean.WEG.Begruendung
+import AustrianLawLean.WEG.Benuetzungsregelung
 import AustrianLawLean.WEG.Beschluss
+import AustrianLawLean.WEG.Eigentuemergemeinschaft
 import AustrianLawLean.WEG.Frist
+import AustrianLawLean.WEG.MietverhaeltnisEinverleibung
 import AustrianLawLean.WEG.Minderheit
+import AustrianLawLean.WEG.MindestanteilBindung
+import AustrianLawLean.WEG.NutzflaecheNutzwert
 import AustrianLawLean.WEG.Partnerschaft
+import AustrianLawLean.WEG.Verwaltervertrag
 import AustrianLawLean.WEG.Verwaltung
 import AustrianLawLean.WerbeAbgG.Abgabe
 import AustrianLawLean.WettbG.Anmeldegebuehr

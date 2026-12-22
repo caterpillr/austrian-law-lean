@@ -221,6 +221,175 @@
       "dateien": [
         "AustrianLawLean/WEG/Ausschluss.lean"
       ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40029885",
+      "hash": "sha256:351038094c84b56b7253cbf5c38f33964fd5229614e6fed3e87252ba1b0df284",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/MietverhaeltnisEinverleibung.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40029888",
+      "hash": "sha256:7924ff09cb672c6facf1e0ec47491844a774265a2372281d8f8350a9abb3e42d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/MietverhaeltnisEinverleibung.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40080360",
+      "hash": "sha256:9b28412c00b5ee80f5c0b10bd25679c0556de69bb64b4a0fd2a0c04b8edd9c3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/MietverhaeltnisEinverleibung.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40029891",
+      "hash": "sha256:378cdb47b404c5b549374065ca573ff340f3ea495507779348143fc7a60159a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/NutzflaecheNutzwert.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40080361",
+      "hash": "sha256:d41139098fb0a0ca3ce7f25911d5f5433ae546b79b5a2662ba0b4c168558abb4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/NutzflaecheNutzwert.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40138440",
+      "hash": "sha256:0d9d2173ac54a9a4141a9acc9b6c263a662780b30f960330a3e53c85ab8a5051",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/NutzflaecheNutzwert.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40029895",
+      "hash": "sha256:36bca3cf215bc40dd688cea48b22397cd9b1b008cb63978d17513b53685cedd9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/MindestanteilBindung.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40225243",
+      "hash": "sha256:ae7312d0f313f6d2ddaf7d3237bf2248c276079fefa547609796751a0115d6a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/MindestanteilBindung.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40080374",
+      "hash": "sha256:460086b4ddbff4178c17b556e14f48d6452718f71a11ee6491f91b035f23caae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/MindestanteilBindung.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40029901",
+      "hash": "sha256:291a0fa7cb6eefceb32baa5eabf069bea90d44e56f743c6f52c7a8996cdd5cff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/Benuetzungsregelung.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40080375",
+      "hash": "sha256:902aed6a00085f33d3991146d0ab9494abb269622ae45d9c4a25a5075a6ccc81",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/Eigentuemergemeinschaft.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40080379",
+      "hash": "sha256:20ed61bb70dddd59ea7356dc995d4ad1ab7cf4d5448d49a4f560de7d9740b821",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/Verwaltervertrag.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40080382",
+      "hash": "sha256:99cd95fda6707e95da64f99cda4e71fbb4126f375656918238ce01cb24b91bd7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/Verwaltervertrag.lean"
+      ]
     }
   ],
   "judikatur": [
