@@ -1,4 +1,5 @@
 import AustrianLawLean.HeizKG.Aufteilung
+import AustrianLawLean.HeizKG.Begriffe
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
 
@@ -6,7 +7,7 @@ import AustrianLawLean.Grundlagen.Datum
 # Heizkosten: Voraussetzungen, Ausstattung, Betrieb und Stammblatt (§§ 5 bis 8 HeizKG)
 
 Fassung: RIS, geltende Fassung vom 22. Dezember 2026, CC BY 4.0, HeizKG (Gesetzesnummer `10007277`): § 5 (`NOR40234264`),
-§ 6 (`NOR40234265`), § 7 (`NOR40234266`), § 8 (`NOR40234267`). Zum Vergleich die Vorfassungen, die am 1. Juni 2020
+§ 6 (`NOR40234265`), § 7 (`NOR40234266`), § 8 (`NOR40234267`); für § 7 auch § 4 Abs 2 (`NOR40234263`). Zum Vergleich die Vorfassungen, die am 1. Juni 2020
 galten: § 5 (`NOR12078877`), § 6 (`NOR12081734`), § 7 (`NOR12078879`), § 8 (`NOR12078880`).
 
 Zitate:
@@ -19,6 +20,8 @@ Zitate:
   * § 6 Abs 1: „Soweit sonst keine Verpflichtung zur Ausstattung des Gebäudes mit Vorrichtungen zur Erfassung (Messung) der Verbrauchsanteile besteht, kann jeder Abnehmer auch nachträglich eine solche Ausstattung verlangen, wenn“ „jeder Abnehmer den Energieverbrauch im Sinn des § 5 Abs. 1 beeinflussen kann und“ „sich die Wirtschaftlichkeit einer solchen Ausstattung aus einem Vergleich der dafür entstehenden Kosten mit dem daraus zu erzielenden Nutzen ergibt.“ „Die Wirtschaftlichkeit ist gegeben, wenn die aus der Ermittlung der Verbrauchsanteile innerhalb der üblichen Nutzungsdauer zu erwartende Einsparung an Energiekosten“ „mindestens 10 vH beträgt und“ „höher ist als die Summe aus den nach dem Stand der Technik erforderlichen Kosten der Ausstattung einerseits und aus den innerhalb der üblichen Nutzungsdauer laufend anfallenden Aufwendungen für die Ermittlung der Verbrauchsanteile andererseits.“
   * § 6 Abs 2: „Ein Antrag nach Abs. 1 ist nur zulässig, wenn zugleich ein von einem Ziviltechniker des hiefür in Betracht kommenden Fachgebiets (insbesondere Maschinenbau, Wirtschaftsingenieurwesen im Maschinenbau, Technische Chemie) oder von einem allgemein beeideten gerichtlichen Sachverständigen für Gas-, Heiz- und Feuerungstechnik oder von einem einschlägigen Technischen Büro im Sinne der Gewerbeordnung 1994 erstellter Kosten-Nutzen-Vergleich im Sinn des Abs. 1 Z 2 vorgelegt wird.“
   * § 6 Abs 3: „Bei Vorliegen der Voraussetzungen des Abs. 1 Z 1 und 2 hat jeder Abnehmer die nachträgliche Ausstattung seines Nutzungsobjekts mit Vorrichtungen im Sinn des Abs. 1 zu dulden.“
+* **§ 4 HeizKG:**
+  * § 4 Abs 2 Schlussteil (Versorgung von außen oder durch einen gewerbsmäßigen Versorger): „richten sich die Erhaltungspflichten betreffend die gemeinsame Versorgungsanlage nach den vertraglichen Vereinbarungen in den Wärme- oder Kältelieferungsverträgen.“ „Liegen solche Vereinbarungen nicht vor, ist § 7 anzuwenden.“
 * **§ 7 HeizKG:**
   * § 7 Abs 1 (die RIS-Anmerkung zum Wort „Versorgungsanlagen“ ausgelassen): „Gemeinsame Versorgungsanlagen“ „sind in allen Teilen der durch sie versorgten Liegenschaft in einem solchen Zustand zu erhalten, zu warten und zu betreiben, daß ein nach Art und Zweck der Anlage unnötiger Energieverbrauch vermieden wird.“ „Jedenfalls nach thermisch-energetischen Sanierungsmaßnahmen am Gebäude ist der Betrieb der gemeinsamen Versorgungsanlage an den geänderten Raumwärmebedarf anzupassen, um einerseits einen unnötigen Energieverbrauch der gemeinsamen Versorgungsanlage zu vermeiden und andererseits die überwiegende Beeinflussbarkeit gemäß § 5 Abs. 1 zu gewährleisten.“
   * § 7 Abs 2: „Im Interesse der Senkung des Energieverbrauchs gelegene und nach einem Kosten-Nutzen-Vergleich wirtschaftliche Arbeiten zur Veränderung bestehender Anlagen sind wie Erhaltungsarbeiten zu behandeln.“
@@ -42,6 +45,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, je erste zehn Treffer: § 5 (1
 
 ## Spannungen
 
+* **Betriebsanpassung bei Lieferung:** Nach § 4 Abs 2 richten sich die „Erhaltungspflichten“ nach dem Liefervertrag. Ob dazu auch die Pflicht zur Anpassung des Betriebs (§ 7 Abs 1 Satz 3) gehört, sagt der Wortlaut nicht; `betriebsanpassung` nimmt diesen Fall nicht als Eingabe und steht unter diesem Vorbehalt.
 * **Erfassung oder Aufteilung nach Fläche:** § 5 Abs 1 verlangt für die Aufteilung nach Verbrauch Erfassbarkeit und überwiegende Beeinflussbarkeit. Abs 2 gibt erst dem Gericht auf Antrag die Befugnis, die Aufteilung nach Fläche auszusprechen. Was ohne einen solchen Ausspruch gilt, wenn eine der Voraussetzungen des Abs 1 fehlt, sagt Abs 1 nicht.
 
 ## Befunde
@@ -54,11 +58,17 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, je erste zehn Treffer: § 5 (1
 **Annahmen:**
 1. Für den Ausspruch nach § 5 Abs 2 ist der Tag der Entscheidung maßgeblich; vor dem 5. Juni 2021 liefert das Modell ‚altes Recht‘. Die Vorfassung (`NOR12078877`) kannte als Grund nur die technische Untauglichkeit.
 2. Die laufenden Beträge des Vergleichs nach § 6 Abs 1 sind je Jahr gleich; die Summe über die Nutzungsdauer ist dann Jahreszahl mal Jahresbetrag.
+3. Lesart zu § 8 Abs 2: Weil das Unternehmen „anstelle des Abgebers“ prüft, prüft ohne Unternehmen der Abgeber selbst, mindestens für jede Abrechnungsperiode (eine Auftragsübernahme gibt es dann nicht).
+
+**Mutation** (`tools/mutiere.py`, 22. Dezember 2026, Stand nach dem Review): die geänderten Definitionen 58 gültige Mutanten, 56 getötet; die zwei Überlebenden vertauschen die Operanden von `Wertung.oder` bzw. `und` (gleichwertig).
 
 ## Nicht modelliert
 
 * @nicht-modelliert p7/abs2/satz2-3: RIS-Anmerkung zum ersetzten Wort „Wärmeversorgungsanlage“, keine Rechtsregel.
 * @nicht-modelliert p8/abs2/satz4: RIS-Anmerkung zum ersetzten Wort „Wärmeabgeber“, keine Rechtsregel.
+* @nicht-modelliert p4/abs1: Verhältnis zu anderen Regelungen; kein Gegenstand der §§ 5 bis 8.
+* @nicht-modelliert p4/abs2/satz1: Einleitung des Tatbestands der Versorgung nach Abs 2; ob er vorliegt, ist Teil der Eingabe `liefervertragRegeltErhaltung`.
+* @nicht-modelliert p4/abs2/z1-2: die beiden Fälle der Versorgung nach Abs 2, ebenfalls Teil dieser Eingabe.
 * Das Verfahren vor dem Gericht (§ 25) und der Nachweis der Wertungen.
 
 Keine Rechtsauskunft. Siehe README.
@@ -71,6 +81,7 @@ namespace AustrianLawLean.HeizKG.Ausstattung
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.HeizKG.Aufteilung
+open AustrianLawLean.HeizKG.Begriffe
 
 /-- Ergebnis einer Prüfung, die bejaht wird, offen bleibt oder vom Gesetz nicht beantwortet wird. -/
 inductive Folge where
@@ -132,7 +143,7 @@ def unwirtschaftlich (laufendeMesskosten energiekosten : Nat) (sonstUnwirtschaft
 
     @key p5/abs2 -/
 def ausspruch (entscheidung : Datum) (antrag : Bool) (unwirtschaft untauglichkeit : Wertung) : Ausspruch :=
-  if Datum.lt entscheidung ⟨2021, 6, 5⟩ then .altesRecht
+  if Datum.lt entscheidung inkrafttreten2021 then .altesRecht
   else if antrag = false then .ohneAntrag
   else match Wertung.oder unwirtschaft untauglichkeit with
     | .ja => .nachFlaeche
@@ -220,7 +231,8 @@ theorem ausstattungsanspruch_beispiele :
     ausstattungsanspruch false .nein ⟨10, 100, 1000, 0, 0⟩ = .keinerNachAbsatz1 ∧
     ausstattungsanspruch false .offen ⟨10, 100, 1000, 0, 0⟩ = .offen ∧
     ausstattungsanspruch false .offen ⟨10, 99, 1000, 0, 0⟩ = .keinerNachAbsatz1 ∧
-    ausstattungsanspruch true .ja ⟨10, 100, 1000, 0, 0⟩ = .nichtGeregelt := by decide
+    ausstattungsanspruch true .ja ⟨10, 100, 1000, 0, 0⟩ = .nichtGeregelt ∧
+    ausstattungsanspruch true .ja ⟨10, 99, 1000, 0, 0⟩ = .nichtGeregelt := by decide
 
 /-- Was verlangt wird. -/
 inductive Messbereich where
@@ -302,16 +314,26 @@ theorem duldung_beispiele :
 
 /-- § 7 Abs 1 Satz 1 und 2: Der Zustand ist in allen Teilen der versorgten Liegenschaft so zu halten, dass kein
     unnötiger Energieverbrauch entsteht. Je Teil eine Wertung ‚unnötiger Verbrauch‘; ein bejahter Teil genügt für
-    die Verletzung, verneint ist sie nur, wenn jeder Teil verneint ist.
+    die Verletzung, verneint ist sie nur, wenn jeder Teil verneint ist; ohne geprüften Teil bleibt es offen.
+    `liefervertragRegeltErhaltung`: Versorgung nach § 4 Abs 2, und der Liefervertrag regelt die
+    Erhaltungspflichten; dann richten sie sich nach ihm und die Funktion sagt nichts (`none`).
 
-    @key p7/abs1/satz1-2 -/
-def erhaltungspflichtVerletzt (unnoetigJeTeil : List Wertung) : Wertung :=
-  unnoetigJeTeil.foldr Wertung.oder .nein
+    @key p7/abs1/satz1-2, p4/abs2/s1/satz1-2 -/
+def erhaltungspflichtVerletzt (liefervertragRegeltErhaltung : Bool) (unnoetigJeTeil : List Wertung) :
+    Option Wertung :=
+  if liefervertragRegeltErhaltung then none
+  else some (match unnoetigJeTeil with
+    | [] => .offen
+    | teile => teile.foldr Wertung.oder .nein)
 
-/-- Ein Teil mit unnötigem Verbrauch genügt; ein offener Teil lässt es offen; alle verneint ergibt nein. -/
+/-- Ein Teil mit unnötigem Verbrauch genügt; ein offener Teil lässt es offen; alle verneint ergibt nein; ohne Teil
+    offen; mit Vereinbarung im Liefervertrag nichts. -/
 theorem erhaltungszustand_anlage_beispiele :
-    erhaltungspflichtVerletzt [.nein, .ja, .offen] = .ja ∧ erhaltungspflichtVerletzt [.nein, .offen] = .offen ∧
-    erhaltungspflichtVerletzt [.nein, .nein] = .nein := by decide
+    erhaltungspflichtVerletzt false [.nein, .ja, .offen] = some .ja ∧
+    erhaltungspflichtVerletzt false [.nein, .offen] = some .offen ∧
+    erhaltungspflichtVerletzt false [.nein, .nein] = some .nein ∧
+    erhaltungspflichtVerletzt false [] = some .offen ∧
+    erhaltungspflichtVerletzt true [.ja] = none := by decide
 
 /-- Ergebnis zur Anpassungspflicht nach § 7 Abs 1 Satz 3. -/
 inductive Anpassung where
@@ -328,11 +350,11 @@ inductive Anpassung where
 
     @key p7/abs1/satz3 -/
 def betriebsanpassung (stichtag : Datum) (sanierung : Option Datum) : Anpassung :=
-  if Datum.lt stichtag ⟨2021, 6, 5⟩ then .altesRecht
+  if Datum.lt stichtag inkrafttreten2021 then .altesRecht
   else match sanierung with
     | none => .nichtGeregelt
     | some t =>
-      if Datum.lt t ⟨2021, 6, 5⟩ then .offen
+      if Datum.lt t inkrafttreten2021 then .offen
       else if Datum.le t stichtag then .pflicht else .nichtGeregelt
 
 /-- Sanierung vor, am und nach dem Stichtag. -/
@@ -347,19 +369,24 @@ theorem betriebsanpassung_beispiele :
     betriebsanpassung ⟨2021, 6, 5⟩ none = .nichtGeregelt := by decide
 
 /-- § 7 Abs 2: Im Interesse der Senkung des Energieverbrauchs gelegene und wirtschaftliche Arbeiten zur
-    Veränderung bestehender Anlagen sind wie Erhaltungsarbeiten zu behandeln; sonst sagt der Satz nichts.
+    Veränderung bestehender Anlagen sind wie Erhaltungsarbeiten zu behandeln; sonst sagt der Satz nichts. Auch
+    nichts, wenn bei Versorgung nach § 4 Abs 2 der Liefervertrag die Erhaltungspflichten regelt.
 
-    @key p7/abs2/satz1 -/
-def wieErhaltungsarbeit (imInteresse wirtschaftlichNachVergleich : Wertung) : Folge :=
-  match Wertung.und imInteresse wirtschaftlichNachVergleich with
-  | .ja => .ja
-  | .nein => .nichtGeregelt
-  | .offen => .offen
+    @key p7/abs2/satz1, p4/abs2/s1/satz1-2 -/
+def wieErhaltungsarbeit (liefervertragRegeltErhaltung veraenderungBestehenderAnlage : Bool)
+    (imInteresse wirtschaftlichNachVergleich : Wertung) : Folge :=
+  if liefervertragRegeltErhaltung || !veraenderungBestehenderAnlage then .nichtGeregelt
+  else match Wertung.und imInteresse wirtschaftlichNachVergleich with
+    | .ja => .ja
+    | .nein => .nichtGeregelt
+    | .offen => .offen
 
-/-- Beides ist nötig. -/
+/-- Veränderungsarbeit und beide Wertungen sind nötig; mit Vereinbarung im Liefervertrag sagt § 7 nichts. -/
 theorem erhaltungsarbeit_beispiele :
-    wieErhaltungsarbeit .ja .ja = .ja ∧ wieErhaltungsarbeit .ja .nein = .nichtGeregelt ∧
-    wieErhaltungsarbeit .offen .ja = .offen := by decide
+    wieErhaltungsarbeit false true .ja .ja = .ja ∧ wieErhaltungsarbeit false true .ja .nein = .nichtGeregelt ∧
+    wieErhaltungsarbeit false true .offen .ja = .offen ∧
+    wieErhaltungsarbeit false false .ja .ja = .nichtGeregelt ∧
+    wieErhaltungsarbeit true true .ja .ja = .nichtGeregelt := by decide
 
 /-! ## Stammblatt und Prüfpflichten (§ 8) -/
 
@@ -375,7 +402,7 @@ inductive Angabe where
 
     @key p8/abs1/satz1-3 -/
 def mindestangaben (stichtag : Datum) (ausstattungMitZaehlern : Bool) : Option (List Angabe) :=
-  if Datum.lt stichtag ⟨2021, 6, 5⟩ then none
+  if Datum.lt stichtag inkrafttreten2021 then none
   else some (if ausstattungMitZaehlern then [.waermetechnischeAusgestaltung, .gestaltungDerAnlage]
     else [.waermetechnischeAusgestaltung, .gestaltungDerAnlage, .heizOderKuehlsysteme])
 
@@ -405,18 +432,26 @@ inductive Anlass where
   | abrechnungsperiode
   deriving DecidableEq, Repr
 
+/-- Wer nach § 8 Abs 2 die Voraussetzungen des § 5 zu prüfen hat. -/
+inductive Pruefer where
+  | abrechnungsunternehmen
+  | abgeber
+  deriving DecidableEq, Repr
+
 /-- § 8 Abs 2 Satz 1 und 2: Bedient sich der Abgeber eines Abrechnungsunternehmens, hat dieses anstelle des
     Abgebers bei den genannten Anlässen (Auftragsübernahme und jede Abrechnungsperiode) die Voraussetzungen des
-    § 5 zu prüfen. Ohne Unternehmen nennt der Absatz keinen Prüfer (`none`).
+    § 5 zu prüfen. Ohne Unternehmen prüft der Abgeber für jede Abrechnungsperiode (Lesart, Annahme 3: Schluss
+    aus „anstelle des Abgebers“).
 
     @key p8/abs2/satz1-2 -/
-def pruefanlaesseDesUnternehmens (unternehmenBeauftragt : Bool) : Option (List Anlass) :=
-  if unternehmenBeauftragt then some [.auftragsuebernahme, .abrechnungsperiode] else none
+def pruefpflicht (unternehmenBeauftragt : Bool) : Pruefer × List Anlass :=
+  if unternehmenBeauftragt then (.abrechnungsunternehmen, [.auftragsuebernahme, .abrechnungsperiode])
+  else (.abgeber, [.abrechnungsperiode])
 
-/-- Mit Unternehmen beide Anlässe, ohne keine Aussage. -/
-theorem unternehmen_prueft_beide_anlaesse :
-    pruefanlaesseDesUnternehmens true = some [.auftragsuebernahme, .abrechnungsperiode] ∧
-    pruefanlaesseDesUnternehmens false = none := by decide
+/-- Mit Unternehmen prüft dieses bei beiden Anlässen, ohne der Abgeber je Abrechnungsperiode. -/
+theorem pruefpflicht_beispiele :
+    pruefpflicht true = (.abrechnungsunternehmen, [.auftragsuebernahme, .abrechnungsperiode]) ∧
+    pruefpflicht false = (.abgeber, [.abrechnungsperiode]) := by decide
 
 /-- § 8 Abs 2 Satz 3: Der Abgeber hat dem Abrechnungsunternehmen das Stammblatt zur Verfügung zu stellen;
     ohne Unternehmen gibt es keine solche Pflicht aus diesem Satz.

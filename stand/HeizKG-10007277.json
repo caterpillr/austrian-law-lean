@@ -29,7 +29,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/HeizKG/Verhaeltnis.lean",
-        "AustrianLawLean/Faelle/Heizkostenabrechnung.lean"
+        "AustrianLawLean/Faelle/Heizkostenabrechnung.lean",
+        "AustrianLawLean/HeizKG/Ausstattung.lean"
       ]
     },
     {

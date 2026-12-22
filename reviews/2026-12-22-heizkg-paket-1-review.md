@@ -83,3 +83,23 @@ nicht gemacht.
 ## Nicht geprüft
 
 Gate, Vollbau, Negativkontrollen, Seitenbau; `mutiere.py` nicht neu gelaufen; Zitate, Hashes und `stand/` (Automatik); Rechtssatztexte über die Werkzeugprüfung hinaus; VwGH/VfGH; `Abrechnung` und `Verhaeltnis` nur auszugsweise; Vorfassungen der §§ 10, 14, 15 (nicht im Zwischenspeicher gelesen).
+
+## Behebung
+
+Alle 13 Befunde am Normtext geprüft; alle tragen.
+
+1. Behoben: `schluesselNachWechsel` (§ 14 Abs 1) ohne Betriebsaufnahme; `schluessel_bleibt` für jede Wechselart mit und ohne Aufnahme.
+2. Behoben: `periodenEnde` als Eingabe, `uebergangOffen`; `altesRecht` nur bei Ende vor dem 5. Juni 2021; Spannung und Grenze (Abs 2 bis 9) im Kopf.
+3. Behoben: Pandemiefläche nur bei Periodenende 6. Mai bis 31. Dezember 2020 (Kundmachung 5. Mai 2020), als Annahme 4 ausgewiesen.
+4. Behoben: Stichtag bei allen drei Funktionen zu Abs 2a; gemeinsame Konstante `inkrafttreten2021`.
+5. Behoben: `Kostenart.uebrigeBetriebskosten`, Ausschlüsse gehen vor.
+6. Behoben: `pruefpflicht`; ohne Unternehmen der Abgeber je Abrechnungsperiode, als Lesart gekennzeichnet.
+7. Behoben: Eingabe `veraenderungBestehenderAnlage`.
+8. Behoben: Eingabe `liefervertragRegeltErhaltung` bei `erhaltungspflichtVerletzt` und `wieErhaltungsarbeit`; für die Betriebsanpassung nur Vorbehalt unter ‚Spannungen‘.
+9. Behoben: `regelnBeiWechsel` nimmt `Wechsel`.
+10. Behoben: Eingabe `versorgungNach4Abs2`.
+11. Behoben: leere Liste ergibt `offen`.
+12. Behoben: Beispiel ergänzt; Mutant A wird gebrochen.
+13. Behoben: Wortlaut ohne „nur“; Annahme 1 nennt `none`.
+
+Die Liste für Paket 2 ist in den Paketbericht übernommen und nicht umgesetzt.

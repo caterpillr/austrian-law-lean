@@ -31,9 +31,9 @@ Zitate:
   * § 2 Z 11: „Verbrauchsanteile die auf die einzelnen Nutzungsobjekte entfallenden Anteile an der gesamten Heizungs-, Warmwasser- oder Kälteversorgung;“
   * § 2 Z 12: „Stand der Technik den auf den einschlägigen wissenschaftlichen Erkenntnissen beruhenden Entwicklungsstand fortschrittlicher technologischer Verfahren, Einrichtungen und Betriebsweisen, deren Funktionstüchtigkeit erprobt und erwiesen ist; bei der Bestimmung des Standes der Technik sind insbesondere vergleichbare Verfahren, Einrichtungen oder Betriebsweisen heranzuziehen.“
 * **Anwendungszeitpunkte (§ 29 HeizKG, hier nur umschrieben, Paket 2):** Abs 1c: Z 5 und 6 in der Fassung BGBl. I Nr. 71/2002
-  gelten erst für Abrechnungsperioden, die nach dem 30. Juni 2002 beginnen. Abs 10: Auf Kosten einer Periode, die vor dem
-  31. Dezember 2021 begonnen hat, gilt das Gesetz nur, soweit die letzten angewendeten Aufteilungsgrundsätze als vereinbart
-  gelten.
+  gelten erst für Abrechnungsperioden, die nach dem 30. Juni 2002 beginnen. Abs 10: Auf die Versorgungskosten einer Periode, die vor dem
+  31. Dezember 2021 begonnen hat, findet das Gesetz insoweit Anwendung, als die letzten angewendeten
+  Aufteilungsgrundsätze als vereinbart gelten.
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -62,8 +62,10 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, je erste zehn Treffer: § 1 (2
 * **Finanzierung ist keine Versorgungskost (`errichtung_nie_versorgungskost`).**
 
 **Annahmen:**
-1. Maßgeblich für die neue Rechtslage der Kostenbegriffe ist der Beginn der Abrechnungsperiode am oder nach dem 31. Dezember 2021 (§ 29 Abs 10). Für frühere Perioden liefert das Modell ‚nicht geregelt‘; die Vorfassungen und § 29 gehören zu Paket 2.
+1. Maßgeblich für die neue Rechtslage der Kostenbegriffe ist der Beginn der Abrechnungsperiode am oder nach dem 31. Dezember 2021 (§ 29 Abs 10). Für frühere Perioden sagen die Funktionen nichts (`none`); die Vorfassungen und § 29 gehören zu Paket 2.
 2. Die Begriffe Nutzungsobjekt und versorgbare Nutzfläche gelten nach § 29 Abs 1c erst für Perioden, die nach dem 30. Juni 2002 beginnen. Für Wärme ist der Inhalt seither gleich (Vorfassung `NOR40030018` spricht von der „beheizbaren“ Nutzfläche). Kälte kommt erst mit der geltenden Fassung dazu; für Kälte verlangt das Modell daher eine Periode ab dem 31. Dezember 2021.
+
+**Mutation** (`tools/mutiere.py`, 22. Dezember 2026, Stand nach dem Review): `kostenklasse` und `inkrafttreten2021` (geändert) 17 gültige Mutanten, alle getötet.
 
 ## Nicht modelliert
 
@@ -90,6 +92,10 @@ open AustrianLawLean.HeizKG.Aufteilung
 /-- § 29 Abs 10: Die Abrechnungsperiode, die am oder nach dem 31. Dezember 2021 begonnen hat, unterliegt der
     geltenden Fassung ohne Einschränkung. -/
 def neuePeriode (beginn : Datum) : Bool := Datum.le ⟨2021, 12, 31⟩ beginn
+
+/-- § 29 Abs 1e: Mit Ablauf des Kundmachungstages von BGBl. I Nr. 101/2021 (4. Juni 2021) tritt die geltende
+    Fassung in Kraft, also am 5. Juni 2021 (gemeinsame Konstante für die §§ 5, 7, 8, 10 und 11 dieses Pakets). -/
+def inkrafttreten2021 : Datum := ⟨2021, 6, 5⟩
 
 /-- § 29 Abs 1c: § 2 Z 5 und 6 gelten erst für Perioden, die nach dem 30. Juni 2002 beginnen. -/
 def periodeNachJuni2002 (beginn : Datum) : Bool := Datum.lt ⟨2002, 6, 30⟩ beginn
@@ -336,6 +342,9 @@ inductive Kostenart where
   | betriebsstrom
   | betreuungWartung
   | verschleissteil
+  /-- § 2 Z 10: „alle übrigen Kosten des Betriebes“, die unter keine andere Art fallen. Errichtung, Finanzierung,
+      Erhaltung und Verbesserung (und die Zählermiete) gehen vor und sind hier nicht gemeint. -/
+  | uebrigeBetriebskosten
   /-- § 2 Z 10: „die angemessenen Kosten der Abrechnung“. -/
   | abrechnung (angemessen : Wertung)
   | errichtung
@@ -367,6 +376,7 @@ def kostenklasse (periodenBeginn : Datum) (k : Kostenart) : Option Kostenklasse 
     | .betriebsstrom => .energiekosten
     | .betreuungWartung => .sonstigeKosten
     | .verschleissteil => .sonstigeKosten
+    | .uebrigeBetriebskosten => .sonstigeKosten
     | .abrechnung .ja => .sonstigeKosten
     | .abrechnung .nein => .nichtGeregelt
     | .abrechnung .offen => .offen
@@ -381,6 +391,7 @@ theorem kostenklasse_beispiele :
     kostenklasse ⟨2025, 1, 1⟩ .betriebsstrom = some .energiekosten ∧
     kostenklasse ⟨2025, 1, 1⟩ .betreuungWartung = some .sonstigeKosten ∧
     kostenklasse ⟨2025, 1, 1⟩ .verschleissteil = some .sonstigeKosten ∧
+    kostenklasse ⟨2025, 1, 1⟩ .uebrigeBetriebskosten = some .sonstigeKosten ∧
     kostenklasse ⟨2025, 1, 1⟩ (.abrechnung .ja) = some .sonstigeKosten ∧
     kostenklasse ⟨2025, 1, 1⟩ (.abrechnung .offen) = some .offen ∧
     kostenklasse ⟨2025, 1, 1⟩ .zaehlermiete = some .keineVersorgungskosten ∧

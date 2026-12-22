@@ -4,7 +4,7 @@ Branch `heizkg-1` im Worktree `~/p/austrian-law-lean-heizkg1`. Vier neue Module 
 
 ## Ergebnis
 
-12 Dokumente erfasst. `tools/stellen.py --streng` für die vier neuen Module: 41/41 Absätze, 99/99 Sätze zugeordnet, 0 Fehler, 0 Warnungen. `tools/hinweise.py`: 0 Fehler, 0 Hinweise. Rechtsstand: `tools/integrieren.py --eintraege`, `tools/ris.py stand --hash-nachtragen` (12 neu, § 0 ohne Normtext, Hash dafür von Hand); die Vorfassungen stehen als `historisch`; `notiz` bei §§ 5, 6, 9, 10 berichtigt; sechs Judikatur-Einträge ergänzt.
+12 Dokumente erfasst. `tools/stellen.py --streng` für die vier neuen Module: 43/43 Absätze, 105/105 Sätze zugeordnet (mit § 4), 0 Fehler, 0 Warnungen. `tools/hinweise.py`: in den Modulen des Pakets keine Meldung (der eine Fehler im Bestand liegt in `ABGB/Bestandvertrag`). Rechtsstand: `tools/integrieren.py --eintraege`, `tools/ris.py stand --hash-nachtragen` (12 neu, § 0 ohne Normtext, Hash dafür von Hand); die Vorfassungen stehen als `historisch`; `notiz` bei §§ 5, 6, 9, 10 berichtigt; sechs Judikatur-Einträge ergänzt.
 
 | Modul | §§ | gerechnet | nur zitiert (`@nicht-modelliert`) |
 |---|---|---|---|
@@ -21,18 +21,25 @@ Keine. Vorhandene Definitionen und Aufrufer (`Fragen/Heizkosten`, `Faelle/Heizko
 
 ## Übergangsrecht
 
-* § 29 Abs 10: Kostenbegriffe (§ 2 Z 9, 10), Versorgungsfläche für Kälte, § 9 Abs 1 und 2 und § 10 Abs 2 nur für Perioden ab 31. Dezember 2021; davor ‚altes Recht‘ oder nichts (Annahme).
+* § 29 Abs 10: Kostenbegriffe (§ 2 Z 9, 10), Versorgungsfläche für Kälte, § 9 Abs 1 und 2 und § 10 Abs 2 nach geltender Fassung nur für Perioden ab 31. Dezember 2021. Davor sagen die Kostenfunktionen nichts; §§ 9 und 10 liefern bei Periodenende vor dem 5. Juni 2021 ‚altes Recht‘, sonst ‚Übergang offen‘.
+* Grenze: ‚altes Recht‘ heißt nur, dass nicht die geltende Fassung gerechnet wird; § 29 Abs 2 bis 9 sind nicht modelliert.
 * § 29 Abs 1c: § 2 Z 5 und 6 erst für Perioden, die nach dem 30. Juni 2002 beginnen.
-* § 29 Abs 1e: § 5 Abs 2 bis 4 (Ausspruch), § 7 Abs 1 Satz 3 und § 8 Abs 1 Satz 3 erst ab 5. Juni 2021.
-* § 29 Abs 1d: § 11 Abs 4 (COVID) bis 31. Dezember 2020.
+* § 29 Abs 1e: § 5 Abs 2 bis 4 (Ausspruch), § 7 Abs 1 Satz 3, § 8 Abs 1 Satz 3 und § 11 Abs 2a erst ab 5. Juni 2021 (Konstante `Begriffe.inkrafttreten2021`).
+* § 29 Abs 1d: § 11 Abs 4 (COVID) vom 6. Mai bis 31. Dezember 2020 (BGBl. I Nr. 35/2020 kundgemacht am 5. Mai 2020); angewendet nur auf Perioden, deren Ende darin liegt (Annahme).
 * Art. 9, Art. 10 § 2 und Art. 32 betreffen nur Verfahren (§§ 24a, 25) und Verträge; für die Funktionen dieses Pakets ohne Folge.
 * § 11: Die Schwelle von 25 vH steht nur in den Vorfassungen (`NOR12078883`, `NOR40222982`, `NOR40223005`); die geltende Fassung hat keine. `flaechengrenzeAltesRecht` rechnet sie und lässt die Zwischenzeit offen.
 
-## Vorhandene Module, die etwas nicht beachten (für Paket 2)
+## Vorhandene Module, die etwas nicht beachten (für Paket 2, nicht umgesetzt)
 
-* `Aufteilung.verbrauchsprozent`, `trennungsprozent` und `aufteilung`: kein Periodenbeginn. Nach § 29 Abs 10 gelten für Perioden vor dem 31. Dezember 2021 die zuletzt angewendeten Aufteilungsgrundsätze als vereinbart; die Vorfassungen kannten 60 bis 80 vH (§ 9) und 55 bis 75 vH (§ 10).
-* `Aufteilung.Vereinbarung`: `einstimmig`, `schriftlich` und `nachfolgendePeriode` haben die Voreinstellung `true`.
-* `Aufteilung.jedenfallsUnwirtschaftlich`: kein Zeitpunkt (§ 5 Abs 4 gilt erst seit 5. Juni 2021).
+* `Aufteilung.verbrauchsprozent`/`aufteilung` und der Kopfbefund ‚Der Rahmen hält immer‘: Nach dem Ausspruch „zur Gänze“ (§ 5 Abs 2) ist nach Fläche aufzuteilen (0 vH Verbrauch); ohne Ausspruchseingabe liefert die Funktion 70 bzw. 90 (zweite Antwort auf dieselbe Frage).
+* `Aufteilung.verbrauchsprozent`, `trennungsprozent`: kein Periodenbeginn; nach § 29 Abs 10 gelten für ältere Perioden die letzten Grundsätze (die Vorfassungen kannten 60 bis 80 vH bei § 9 und 55 bis 75 vH bei § 10).
+* `Aufteilung.Vereinbarung`: `einstimmig`, `schriftlich`, `nachfolgendePeriode` mit Voreinstellung `true`.
+* `Aufteilung.jedenfallsUnwirtschaftlich`: kein Zeitpunkt (§ 5 Abs 4 erst seit 5. Juni 2021).
+* `Aufteilung` hat keine Eingabe für die Versorgung nach § 4 Abs 2.
+* `Faelle/Heizkostenabrechnung` (Kopf, ‚Nicht modelliert‘): „rechnet mit den Kosten für Heizung und Warmwasser zusammen, wie in § 10 Abs 1 vorgesehen“ ist falsch; § 10 Abs 1 setzt die nach § 9 ermittelten Kostenanteile voraus, § 9 Abs 1 verlangt die Trennung.
+* `Fragen/Heizkosten.frage_standard_aufteilung`: ‚Ja, 70 vH‘ ohne Vorbehalt zu § 29 Abs 10 und § 5 Abs 2.
+* `Fragen/Heizkosten.frage_neunzig_prozent`: „Alle Wohnungseigentümer und die Hausverwaltung“; § 13 Abs 1 verlangt Abnehmer und Abgeber, die Hausverwaltung ist nicht schon deshalb Abgeber.
+* `Aufteilung`, `Abrechnung`, `Verhaeltnis`: § 29 Abs 7 (Geltung nur bei schriftlicher Vereinbarung in Altfällen) nirgends.
 * `Abrechnung`: kein Zeitpunkt für die Fassungen (§ 29).
 
 ## Rechtsprechung
@@ -43,6 +50,8 @@ RIS Justiz, je § erste zehn Treffer mit Text (Paketvorbereitung 22. Dezember 20
 
 Keine formale Spannung. Wortlautfragen in den Modulköpfen:
 
+* § 29 Abs 1e gegen Abs 10: welche Trennungs- und Preisregel für Perioden gilt, die vor dem 31. Dezember 2021 beginnen und nicht vor dem 5. Juni 2021 enden (‚Übergang offen‘).
+* § 4 Abs 2: ob die vertraglich geregelten „Erhaltungspflichten“ auch die Betriebsanpassung (§ 7 Abs 1 Satz 3) umfassen.
 * § 2 Z 7 (Liegenschaften gleich) und RS0122298 (getrennte Einheiten bei technischer Möglichkeit).
 * § 5: Was ohne gerichtlichen Ausspruch gilt, wenn eine Voraussetzung des Abs 1 fehlt.
 * § 9: Messung unmöglich, Ermittlung möglich (‚nicht geregelt‘).
@@ -50,7 +59,9 @@ Keine formale Spannung. Wortlautfragen in den Modulköpfen:
 
 ## Annahmen, die eine Gegenprüfung verdienen
 
-* ‚altes Recht‘ für Perioden vor dem 31. Dezember 2021, obwohl § 29 Abs 10 nur die Aufteilungsgrundsätze nennt.
+* ‚altes Recht‘ bei Periodenende vor dem 5. Juni 2021.
+* § 8 Abs 2: ohne Unternehmen prüft der Abgeber (Schluss aus „anstelle des Abgebers“).
+* § 11 Abs 4: angewendet nur bei Periodenende zwischen 6. Mai und 31. Dezember 2020.
 * § 5 Abs 2: maßgeblich ist der Tag der Entscheidung.
 * § 11 Abs 2a: ‚höchstens eine Periode‘ meint unmittelbar aufeinander folgende Perioden.
 * § 14 Abs 3: Wechseltag ist der erste Nutzungstag des neuen Abnehmers; der erste Tag der Periode zählt nicht als ‚während‘.
@@ -72,6 +83,15 @@ Verzeichnis `~/scratch/mut/heizkg1/`. Erster Lauf über alle vier Module:
 * Sechs sind gleichwertig: vertauschte Operanden symmetrischer Wertungsverknüpfungen.
 * Sätze ohne brechenden Mutanten (`energieart_beispiele`, `versorgungskosten_beispiele`, `schluessel_bleibt`): je ein gezielter Mutant von Hand bricht sie; `energieart` und `versorgungskosten` hatten keinen gültigen Werkzeug-Mutanten.
 * Nach dem Lauf in `Erfassung` geändert (`trennverfahren`: feststehende Ermittlung schlägt die offene Messmöglichkeit; `flaechengrenzeAltesRecht`: nichts vor dem 1. Oktober 1992); Nachlauf beider: 46 gültig, 46 getötet.
+
+## Nach dem Review geändert (Signaturen)
+
+* `Begriffe`: neu `inkrafttreten2021`, `Kostenart.uebrigeBetriebskosten`.
+* `Ausstattung`: `erhaltungspflichtVerletzt (liefervertragRegeltErhaltung) (…) : Option Wertung`; `wieErhaltungsarbeit (liefervertragRegeltErhaltung veraenderungBestehenderAnlage) …`; `pruefpflicht : Pruefer × List Anlass` statt `pruefanlaesseDesUnternehmens`.
+* `Erfassung`: `trennverfahren` und `anteilPruefen` mit `periodenEnde` und Ausgang `uebergangOffen`; `anteilPruefen` mit `versorgungNach4Abs2`; `selbstablesungZulaessig`, `bekanntgabeFormErfuellt` (`Option Bool`) und `folgeSelbstablesung` (`altesRecht`) mit Stichtag.
+* `WechselGrundbuch`: neu `schluesselNachWechsel`; `regelnBeiWechsel` mit `Wechsel`.
+
+Mutation der geänderten Definitionen (`~/scratch/mut/heizkg1/behebung/`, `-j 1`): `Begriffe` 17/17 getötet; `Ausstattung` 56/58, zwei gleichwertig (vertauschte Operanden); `Erfassung` 86/86; `WechselGrundbuch` 14/14, `schluesselNachWechsel` und der Reviewer-Mutant A von Hand gebrochen.
 
 ## Nicht geprüft
 
