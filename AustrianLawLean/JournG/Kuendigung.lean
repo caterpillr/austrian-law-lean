@@ -78,15 +78,20 @@ Abgefragt bei der Justiz: `ris.py judikatur "JournG §1"` (11 Treffer, 10 gezeig
 
 Zu § 25 IO abgefragt am 22. Dezember 2026 (`ris.py judikatur "IO §25" --gericht Justiz`); zum JournG darunter keine Entscheidung gefunden.
 * **RS0120259** (OGH 8 ObS 16/04t u. a., `ECLI:AT:OGH0002:2005:RS0120259`): Auch der Austritt nach § 25 Abs 1 begründet einen Anspruch auf
-  Kündigungsentschädigung »unter Beachtung der vereinbarten längeren Kündigungsfrist«. Die längere Frist zählt also für den Anspruch des
-  Arbeitnehmers beim Austritt, den das Modell nicht rechnet; sie ist nicht die Frist, die der Verwalter nach `fristInsolvenzverwalter`
-  einhalten muss (**Anwendung** des Wortlauts).
+  Kündigungsentschädigung »unter Beachtung der vereinbarten längeren Kündigungsfrist im Sinn des § 3 Abs 3 zweiter Satz IESG und des
+  Kündigungstermins«. Das betrifft den Anspruch des Arbeitnehmers beim Austritt, den das Modell nicht rechnet; über die Frist, die der
+  Verwalter beim Kündigen einhalten muss, sagt dieser Satz nichts.
+* **RS0134935** (OGH 8 ObS 5/23b, `ECLI:AT:OGH0002:2024:RS0134935`): Ob eine längere Frist wegen längerer Dienstzeit erreicht ist, richtet
+  sich nach dem letztmöglichen Kündigungszeitpunkt: »Relevanter Stichtag ist also der Tag, an dem für den anvisierten Endtermin unter
+  Wahrung der kürzeren Frist letztmöglich die Kündigung ausgesprochen werden kann.« Entschieden zu § 25 IO und § 20 Abs 2 AngG; für die
+  Zählung des § 4 JournG ist es eine **Analogie**. Der Aufrufer zählt `jahre` zu diesem Stichtag; das Modell rechnet ihn nicht aus.
 
 ## Befunde
 
 * **Der Insolvenzverwalter ist an eine längere vereinbarte Frist nicht gebunden** (`laengere_vereinbarung_bindet_verwalter_nicht`,
   `insolvenzverwalter_beispiel`, nach der Lesart aus „vereinbarten kürzeren“ in § 25 Abs 1 IO): Bei drei Dienstjahren und sechs
-  vereinbarten Monaten sind es für ihn drei.
+  vereinbarten Monaten sind es für ihn drei, ohne Auflassung der Unternehmung; wird sie aufgelassen, sind es sechs (§ 10,
+  `insolvenzverwalter_beispiel`).
 * **Von der Zählung des § 4 hängt die Frist genau zwischen dem fünften und dem vierzehnten vollendeten Jahr ab**
   (`feststehend_none_gdw`).
 
@@ -282,7 +287,7 @@ theorem feststehend_none_gdw (j : Nat) : kuendigungsfristFeststehend j = none �
     simp [e, this]
 
 /-- An den Rändern: nach vier Jahren drei Monate, nach fünf und dreizehn Jahren nicht feststehend, nach vierzehn zwölf. -/
-theorem feststehend_beispiele :
+theorem kuendigungsfrist_feststehend_beispiele :
     kuendigungsfristFeststehend 4 = some 3 ∧ kuendigungsfristFeststehend 5 = none ∧ kuendigungsfristFeststehend 13 = none ∧
     kuendigungsfristFeststehend 14 = some 12 := by decide
 
@@ -334,7 +339,7 @@ inductive Anlass where
   | sonstiger
   deriving DecidableEq, Repr
 
-/-- Kündigungsfrist des Arbeitgebers in Monaten: bei `auflassung` § 10, sonst § 4 samt Vereinbarung (§ 14). Bei `konkurseroeffnung` rechnet das Modell nur, dass § 10 nicht gilt (RS0063083);
+/-- Kündigungsfrist des Arbeitgebers in Monaten außerhalb des § 25 Abs 1 IO: bei `auflassung` § 10, sonst § 4 samt Vereinbarung (§ 14). Bei `konkurseroeffnung` rechnet das Modell nur, dass § 10 nicht gilt (RS0063083);
     für die Lösung durch den Insolvenzverwalter nach § 25 Abs 1 IO siehe `fristInsolvenzverwalter`. -/
 def fristNachAnlass (a : Anlass) (vereinbart jahre : Nat) : Nat :=
   match a with
@@ -350,42 +355,69 @@ theorem konkurs_keine_auflassung :
 
 /-! ## Kündigung durch den Insolvenzverwalter (§ 25 Abs 1 IO) -/
 
+/-- Gesetzliche Frist in Monaten für die Kündigung durch den Verwalter: § 4 JournG; wird die Zeitungsunternehmung aufgelassen (etwa
+    durch Schließung), mindestens sechs Monate (§ 10 JournG). Die Eröffnung des Verfahrens allein ist keine Auflassung (RS0063083). -/
+def gesetzlicheFristVerwalter (aufgelassen : Bool) (jahre : Nat) : Nat :=
+  if aufgelassen then max 6 (kuendigungsfristMonate jahre) else kuendigungsfristMonate jahre
+
 /-- § 25 Abs 1 IO: Kündigungsfrist in Monaten, die der Insolvenzverwalter einzuhalten hat, wenn er ein angetretenes Arbeitsverhältnis
     in einem der Zeiträume der Z 1 bis 3 löst: „unter Einhaltung der gesetzlichen, kollektivvertraglichen oder der zulässigerweise
-    vereinbarten kürzeren Kündigungsfrist“. Gesetzlich ist die Frist des § 4 JournG (Zählung wie `kuendigungsfristMonate`), eine längere
-    kollektivvertragliche geht vor; eine vereinbarte Frist zählt nur, wenn sie kürzer ist, und nie unter der gesetzlichen (§ 14 JournG).
-    Eine **längere** vereinbarte Frist bindet den Verwalter nicht (**Lesart** aus „kürzeren“). Ob der Fall unter § 25 Abs 1 IO fällt
-    (angetreten, Zeitraum), stellt der Aufrufer fest. -/
-def fristInsolvenzverwalter (kollektiv vereinbart : Option Nat) (jahre : Nat) : Nat :=
-  let gesetzlich := kuendigungsfristMonate jahre
+    vereinbarten kürzeren Kündigungsfrist“. Gesetzlich ist `gesetzlicheFristVerwalter` (`aufgelassen`: die Zeitungsunternehmung wird
+    aufgelassen), eine längere kollektivvertragliche geht vor. Eine vereinbarte Frist zählt nur, wenn sie kürzer ist, und nie unter der
+    gesetzlichen (§ 14 JournG). Liegt sie unter einer längeren kollektivvertraglichen, gilt sie nur, wenn die Abweichung zulässig ist
+    (`abweichungZulaessig`, § 3 Abs 1 ArbVG: Der Kollektivvertrag schließt sie nicht aus und sie ist günstiger oder betrifft eine dort
+    nicht geregelte Angelegenheit); ist das offen, ist es die Frist auch (`none`). Eine **längere** vereinbarte Frist bindet den
+    Verwalter nicht (**Lesart** aus „kürzeren“). Ob der Fall unter § 25 Abs 1 IO fällt (angetreten, Zeitraum), stellt der Aufrufer
+    fest; `jahre` zählt er zum Stichtag nach RS0134935 (**Analogie**). -/
+def fristInsolvenzverwalter (aufgelassen : Bool) (kollektiv vereinbart : Option Nat) (abweichungZulaessig : Wertung) (jahre : Nat) :
+    Option Nat :=
+  let gesetzlich := gesetzlicheFristVerwalter aufgelassen jahre
   let basis := max gesetzlich (kollektiv.getD 0)
   match vereinbart with
-  | none => basis
-  | some v => if v < basis then max v gesetzlich else basis
+  | none => some basis
+  | some v =>
+    if basis ≤ max v gesetzlich then some basis
+    else match abweichungZulaessig with
+      | .ja => some (max v gesetzlich)
+      | .nein => some basis
+      | .offen => none
 
-/-- **Satz:** Die Frist des Verwalters liegt nie unter der gesetzlichen und nie über der längeren von gesetzlicher und
+/-- **Satz:** Eine Frist des Verwalters liegt nie unter der gesetzlichen und nie über der längeren von gesetzlicher und
     kollektivvertraglicher. -/
-theorem insolvenzverwalter_grenzen (k v : Option Nat) (j : Nat) :
-    kuendigungsfristMonate j ≤ fristInsolvenzverwalter k v j ∧
-    fristInsolvenzverwalter k v j ≤ max (kuendigungsfristMonate j) (k.getD 0) := by
-  unfold fristInsolvenzverwalter
+theorem insolvenzverwalter_grenzen (a : Bool) (k v : Option Nat) (w : Wertung) (j r : Nat)
+    (h : fristInsolvenzverwalter a k v w j = some r) :
+    gesetzlicheFristVerwalter a j ≤ r ∧ r ≤ max (gesetzlicheFristVerwalter a j) (k.getD 0) := by
+  unfold fristInsolvenzverwalter at h
   cases v with
-  | none => dsimp only; omega
-  | some v => dsimp only; split <;> omega
+  | none => simp only [Option.some.injEq] at h; omega
+  | some v =>
+    dsimp only at h
+    split at h
+    · simp only [Option.some.injEq] at h; omega
+    · cases w <;> simp at h <;> omega
 
 /-- **Satz (längere Vereinbarung wirkt nicht):** Ohne Kollektivvertrag hat der Verwalter bei jeder Vereinbarung, die nicht kürzer als die
     gesetzliche Frist ist, genau die gesetzliche Frist einzuhalten. -/
-theorem laengere_vereinbarung_bindet_verwalter_nicht (v j : Nat) (h : kuendigungsfristMonate j ≤ v) :
-    fristInsolvenzverwalter none (some v) j = kuendigungsfristMonate j := by
+theorem laengere_vereinbarung_bindet_verwalter_nicht (a : Bool) (v j : Nat) (w : Wertung)
+    (h : gesetzlicheFristVerwalter a j ≤ v) :
+    fristInsolvenzverwalter a none (some v) w j = some (gesetzlicheFristVerwalter a j) := by
   unfold fristInsolvenzverwalter
-  have : ¬ v < kuendigungsfristMonate j := by omega
-  simp [this]
+  have : max (gesetzlicheFristVerwalter a j) ((none : Option Nat).getD 0) ≤ max v (gesetzlicheFristVerwalter a j) := by
+    simp only [Option.getD_none]; omega
+  simp only [this, ite_true]
+  simp
 
-/-- Beispiel: drei Dienstjahre, sechs Monate vereinbart: außerhalb des § 25 Abs 1 IO sechs Monate, für den Verwalter drei; mit vier Monaten
-    im Kollektivvertrag vier. -/
+/-- Beispiele, jeweils drei Dienstjahre: sechs Monate vereinbart: außerhalb des § 25 Abs 1 IO sechs, für den Verwalter drei; mit vier
+    Monaten im Kollektivvertrag vier; bei Auflassung sechs (§ 10). Kollektivvertrag vier, vereinbart drei: drei, wenn die Abweichung
+    zulässig ist, sonst vier, sonst offen. Eine Vereinbarung unter § 4 wirkt nicht. -/
 theorem insolvenzverwalter_beispiel :
-    fristNachAnlass .sonstiger 6 3 = 6 ∧ fristInsolvenzverwalter none (some 6) 3 = 3 ∧
-    fristInsolvenzverwalter (some 4) (some 6) 3 = 4 := by decide
+    fristNachAnlass .sonstiger 6 3 = 6 ∧ fristInsolvenzverwalter false none (some 6) .offen 3 = some 3 ∧
+    fristInsolvenzverwalter false (some 4) (some 6) .offen 3 = some 4 ∧
+    fristInsolvenzverwalter true none none .offen 3 = some 6 ∧
+    fristInsolvenzverwalter false (some 4) (some 3) .ja 3 = some 3 ∧
+    fristInsolvenzverwalter false (some 4) (some 3) .nein 3 = some 4 ∧
+    fristInsolvenzverwalter false (some 4) (some 3) .offen 3 = none ∧
+    fristInsolvenzverwalter false none (some 1) .ja 3 = some 3 := by decide
 
 /-- Die Frist bei Konkurseröffnung ist nie länger als bei Auflassung (für alle Eingaben). -/
 theorem konkurs_hoechstens_auflassung (v j : Nat) :

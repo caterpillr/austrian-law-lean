@@ -41,7 +41,7 @@ Zitate:
   (Abs 3), Wirksamkeit am Tag nach der Kundmachung (§ 19 Abs 2), Anzeige des Erlöschens binnen drei Tagen nach Ablauf der
   Kündigungsfrist (§ 22 Abs 2). Das Modell rechnet die Tage mit `Datum.plusTage`; der Tag des Abschlusses bzw. der Vorlage
   selbst gilt als Tag 0, die Frist läuft bis zum 14. bzw. 7. Tag danach einschließlich (**Lesart** der Zählung). Fällt das Ende auf einen
-  Samstag, Sonntag oder Feiertag, sagt das JournG nichts: Zwischen dem rechnerischen und dem nach § 33 Abs 2 AVG verschobenen Ende ist
+  Samstag, Sonntag oder Feiertag (oder, bei der Verschiebung, auf den Karfreitag oder 24. Dezember), sagt das JournG nichts: Zwischen dem rechnerischen und dem nach § 33 Abs 2 AVG verschobenen Ende ist
   die Antwort `offen` (`Fristende.rechtzeitigMitOderOhneVerschiebung`). Eine Hinterlegung vor dem Abschluss oder eine Kundmachung vor
   der Vorlage gibt es nicht (`none`); eine Anzeige vor Ablauf der Kündigungsfrist regelt der Text nicht (`offen`).
 * **Kündigung des Gesamtvertrags (§ 22 Abs 1):** Möglich „nach Ablauf eines Jahres“; das Gesetz sagt nicht, ab wann das Jahr zählt
@@ -65,14 +65,18 @@ Abgefragt: `ris.py judikatur "JournG §16"` bei der Justiz (ein Treffer) und bei
   (`orf_nie`): Eine feststehende Ausnahme schlägt die offenen Wertungen.
 * **Ein feststehend fehlendes Merkmal entscheidet gegen offene Wertungen** (`nein_trotz_offen`); ohne Entscheidung bleibt das Ergebnis
   offen (`offen_ohne_entscheidung`).
-* **Die Hinterlegungsfrist hat eine scharfe Grenze** (`hinterlegung_grenze`): bis zum 14. Tag nach dem Abschluss rechtzeitig; fällt er auf
-  einen freien Tag, ist der nächste Werktag offen; danach nein. Ebenso die Kundmachung nach einer Woche (`kundmachung_grenze`) und die
+* **Grenzen der Hinterlegungsfrist** (`hinterlegung_grenze`): bis zum 14. Tag nach dem Abschluss rechtzeitig; fällt er auf
+  einen freien Tag, sind die Tage bis zum nächsten Werktag offen; danach nein. Ebenso die Kundmachung nach einer Woche (`kundmachung_grenze`) und die
   Anzeige (`anzeige_grenze`).
 * **Der Gesamtvertrag endet immer am Monatsletzten und nie vor dem Ende der Dreimonatsfrist** (`ende_ist_monatsletzter`,
   `ende_nicht_vor_fristende`, jeweils für alle Kündigungstage); Beispiele zeigen den Einfluss des Monatsendes (`ende_beispiele`).
 * **Gekündigt werden kann frühestens nach dem ersten Jahr** (`kuendigung_grenze`): am Jahrestag selbst noch nicht, am Tag danach ja.
 
 ## Nicht modelliert
+
+* Der Postlauf: `hinterlegung` und `anzeige` sind der für die Frist maßgebliche Tag. Ob die Tage der Beförderung nach § 33 Abs 3 AVG
+  nicht einzurechnen sind (dann zählt die Postaufgabe) oder das Einlangen beim Bundesministerium zählt, entscheidet das Modul nicht.
+  Wer nur das Einlangen kennt und eine frühere Postaufgabe nicht ausschließen kann, darf aus `nein` nicht auf Verspätung schließen.
 
 * Die Gesamtverträge selbst (§ 17: Inhalt, Kollektivvertragsfähigkeit, Günstigkeit), ihr Geltungsbereich (§ 18), ihre Nachwirkung
   (§ 23) und die Kosten der Kundmachung; ob eine Berufsvereinigung die Fähigkeit zum Abschluss hat.
@@ -187,7 +191,7 @@ example : staendigerFreierWortlaut { musterFreie with wirtschaftlicheAbhaengigke
 
 /-! ## Fristen der Gesamtverträge -/
 
-/-- § 20 Abs 1: Hinterlegung innerhalb von vierzehn Tagen nach dem Abschluss (Zählung **Lesart**: der Tag des Abschlusses ist Tag 0).
+/-- § 20 Abs 1 (`hinterlegung`: maßgeblicher Tag, zum Postlauf siehe „Nicht modelliert“): Hinterlegung innerhalb von vierzehn Tagen nach dem Abschluss (Zählung **Lesart**: der Tag des Abschlusses ist Tag 0).
     Fällt das rechnerische Ende auf einen Samstag, Sonntag oder Feiertag, ist offen, ob es auf den nächsten Werktag rückt
     (`Fristende.rechtzeitigMitOderOhneVerschiebung`; das JournG regelt es nicht). `none`: eine Hinterlegung vor dem Abschluss gibt es nicht. -/
 def hinterlegungRechtzeitig (abschluss hinterlegung : Datum) : Option Wertung :=
@@ -202,7 +206,7 @@ def kundmachungRechtzeitig (vorlage kundmachung : Datum) : Option Wertung :=
 /-- § 19 Abs 2: Beginn der Rechtswirkungen ohne eigene Vorschrift: der auf die Kundmachung folgende Tag. -/
 def wirkungsbeginn (kundmachung : Datum) : Datum := Datum.plusTage kundmachung 1
 
-/-- § 22 Abs 2: Anzeige des Erlöschens binnen drei Tagen nach Ablauf der Kündigungsfrist (**Lesart**: ab dem Tag nach dem Ende; Ende an
+/-- § 22 Abs 2 (`anzeige`: maßgeblicher Tag, zum Postlauf siehe „Nicht modelliert“): Anzeige des Erlöschens binnen drei Tagen nach Ablauf der Kündigungsfrist (**Lesart**: ab dem Tag nach dem Ende; Ende an
     freien Tagen wie oben). Zu einer Anzeige am letzten Tag der Kündigungsfrist oder davor sagt der Text nichts: `offen`. -/
 def anzeigeRechtzeitig (ende anzeige : Datum) : Wertung :=
   if Datum.lt ende anzeige then Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusTage ende 3) anzeige
@@ -211,6 +215,7 @@ def anzeigeRechtzeitig (ende anzeige : Datum) : Wertung :=
 /-- Grenzen der Hinterlegung: Abschluss am 1. 3. 2026: Der 14. Tag ist Sonntag, der 15. 3.; am 13. 3. rechtzeitig, am Sonntag noch, am
     Montag, 16. 3., offen (Verschiebung), am 17. 3. nicht mehr; vor dem Abschluss `none`. -/
 theorem hinterlegung_grenze :
+    hinterlegungRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 3, 13⟩ = some .ja ∧
     hinterlegungRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 3, 15⟩ = some .ja ∧ hinterlegungRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 3, 16⟩ = some .offen ∧
     hinterlegungRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 3, 17⟩ = some .nein ∧ hinterlegungRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 2, 28⟩ = none := by
   decide +kernel

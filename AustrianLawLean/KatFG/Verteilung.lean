@@ -303,7 +303,8 @@ inductive Anerkennung where
   deriving DecidableEq, Repr
 
 /-- Die Anerkennbarkeit dem Grunde nach, **§ 3 Z 3 lit a in Verbindung mit Z 1 KatFG**. `kultur` sagt, ob es ein Schaden an landwirtschaftlichen Kulturen ist; `versicherbar` ist die Stellungnahme des Landes zur
-    Versicherbarkeit (Wertung); `aussergewoehnlich` ist die Wertung „außergewöhnlicher Schaden“. Feststehende Ausschlüsse gehen offenen Wertungen vor. -/
+    Versicherbarkeit (Wertung; `ja` heißt: der ganze Schaden war versicherbar. War er nur zum Teil versicherbar, rechnet
+    `nachVersicherbarkeitCent` den Rest, und für diesen Rest ist `nein` einzugeben); `aussergewoehnlich` ist die Wertung „außergewöhnlicher Schaden“. Feststehende Ausschlüsse gehen offenen Wertungen vor. -/
 def anerkennung (u : Ursache) (kultur : Bool) (versicherbar aussergewoehnlich : Wertung) : Anerkennung :=
   if kultur && inVersicherbarkeitsSatz u && versicherbar == .ja then .nichtAnzuerkennen
   else if u == .sonstige then .ursacheNichtGenannt
@@ -353,11 +354,17 @@ theorem hagel_versicherbar_nein_anerkennbar :
 
 /-! ## Lesarten an Beispielen -/
 
+/-- Gegenlesart zu Lesart 1: kaufmännisch gerundeter Teilbetrag. -/
+def teilKaufmaennisch (jahr mittel : Nat) (z : Zweck) : Option Nat :=
+  match basis jahr mittel, anteil jahr z with
+  | some b, some a => some ((b * a + 5000) / 10000)
+  | _, _ => none
+
 /-- **Lesart 1, Unterschied am Beispiel:** Bei einer Basis von 150 Cent ist der Anteil des Bundes (1,23 vH) 1,845 Cent; das Modell
     rundet auf 1 Cent ab, kaufmännische Rundung gäbe 2 Cent. -/
 theorem lesart_rundung_unterscheidet :
-    150 * 123 / 10000 = 1 ∧ (150 * 123 + 5000) / 10000 = 2 ∧
-    teil 2024 (3000000000 + 150) .schaedenBund = some 1 := by decide
+    teil 2024 (3000000000 + 150) .schaedenBund = some 1 ∧
+    teilKaufmaennisch 2024 (3000000000 + 150) .schaedenBund = some 2 := by decide
 
 /-- Gegenlesart zu Lesart 4: Ein Orkan ist kein „Sturm“ des Versicherbarkeitssatzes. -/
 def inVersicherbarkeitsSatzOhneOrkan : Ursache → Bool
