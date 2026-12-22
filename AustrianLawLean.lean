@@ -3116,6 +3116,7 @@ import AustrianLawLean.WG.Wehrpflicht
 import AustrianLawLean.WGG.AbrechnungWohnungseigentum
 import AustrianLawLean.WGG.AnerkennungAufbau
 import AustrianLawLean.WGG.AnerkennungVerfahren
+import AustrianLawLean.WGG.AnwendungSchlussbestimmung
 import AustrianLawLean.WGG.AufloesungAufsichtsrat
 import AustrianLawLean.WGG.AufsichtRegierungskommissaer
 import AustrianLawLean.WGG.Bautaetigkeit
@@ -3133,12 +3134,14 @@ import AustrianLawLean.WGG.Finanzierungsbeitrag
 import AustrianLawLean.WGG.Geschaeftskreis
 import AustrianLawLean.WGG.Gewinnverteilung
 import AustrianLawLean.WGG.GrundsaetzeFixpreisband
+import AustrianLawLean.WGG.Inkrafttreten
 import AustrianLawLean.WGG.Jahresabrechnung
 import AustrianLawLean.WGG.Mietrecht
 import AustrianLawLean.WGG.MietzinsNachEigentumsuebertragung
 import AustrianLawLean.WGG.Nutzflaechenschluessel
 import AustrianLawLean.WGG.PflichtenPruefung
 import AustrianLawLean.WGG.Sanierungserwerb
+import AustrianLawLean.WGG.UebergangNovellen
 import AustrianLawLean.WGG.Umfinanzierung
 import AustrianLawLean.WGG.Vereinbarungsschranken
 import AustrianLawLean.WGG.VorkaufsrechtDifferenzbetrag
