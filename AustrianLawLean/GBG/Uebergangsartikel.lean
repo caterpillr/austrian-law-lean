@@ -45,7 +45,9 @@ Keine.
 ## Nicht modelliert
 
 Die Richtlinienumsetzung (Art 11 § 2) und die übrigen, nicht das GBG betreffenden Ziffern der Artikel 32 und 41. Der Übergang der Änderungen von 2005 ist in den
-Artikeln dieses Pakets nicht geregelt (für die verwiesenen Vorschriften des AußStrG siehe dessen § 203).
+Artikeln dieses Pakets nicht geregelt: BGBl. I Nr. 112/2003, Art. XXXII § 1 setzt die Änderungen am 1. Jänner 2005 ohne eigene Übergangsregel in Kraft (für die
+verwiesenen Vorschriften des AußStrG gilt dessen § 203); BGBl. I Nr. 52/2009, Art. 16 Abs 1 und 4 ebenso am 1. Juli 2009 (§§ 62, 63 AußStrG nach dem Tag der
+Entscheidung zweiter Instanz).
 
 
 Keine Rechtsauskunft. Siehe README.

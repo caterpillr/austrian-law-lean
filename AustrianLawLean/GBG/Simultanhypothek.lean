@@ -60,6 +60,10 @@ Keine.
 
 * Einlagen und Gerichte sind Nummern, Zeitpunkte sind fortlaufende Zahlen.
 
+## Mutationstest
+
+Nach den Review-Befunden mit `tools/mutiere.py -j 1`, nur die geänderten Definitionen: `verstaendigung107`, 4 Mutanten, 2 gültig, 2 getötet, 0 überlebt, 2 ungültig.
+
 ## Nicht modelliert
 
 Die Pflicht zur selbständigen Entscheidung jedes Gerichts als solche (§ 109 Abs 1) und die Mitteilungswege zwischen den Gerichten.
@@ -112,10 +116,12 @@ def kostenersatz107 (durchUnterbleibenVerursacht : Bool) (verschulden : Wertung)
   if !durchUnterbleibenVerursacht then .offen else match verschulden with | .ja => .ja | _ => .offen
 
 /-- § 107 Abs 2: Welche Gerichte verständigt das Grundbuchsgericht, das bei der Bewilligung wahrnimmt, dass das Pfandrecht für dieselbe Forderung schon eingetragen
-    ist? Die Gerichte, in deren Büchern es steht (ohne sich selbst); die erste dieser Einlagen gilt als Haupteinlage.
+    ist, und welche Einlage ist Haupteinlage? Verständigt werden die Gerichte, in deren Büchern es steht (ohne sich selbst). Haupteinlage ist die bereits bestehende
+    (§ 105), sonst die einzige Einlage, in der es steht; bei mehreren ohne bestehende Haupteinlage sagt Abs 2 nicht, welche (`none`).
     @key 10001941/p107/abs2 -/
-def verstaendigung107 (eigenesGericht : Nat) (eingetragenBei : List (Nat × Nat)) : Option Nat × List Nat :=
-  ((eingetragenBei.head?).map (fun e => e.2), (eingetragenBei.map (fun e => e.1)).filter (fun g => g != eigenesGericht))
+def verstaendigung107 (eigenesGericht : Nat) (bestehendeHaupteinlage : Option Nat) (eingetragenBei : List (Nat × Nat)) : Option Nat × List Nat :=
+  (bestehendeHaupteinlage <|> (match eingetragenBei with | [e] => some e.2 | _ => none),
+    (eingetragenBei.map (fun e => e.1)).filter (fun g => g != eigenesGericht))
 
 /-! ## § 108 -/
 
@@ -197,9 +203,12 @@ theorem anzeige106_und_anmerkung107 :
       anmerkungAnsuchbar107 true = .ja ∧ anmerkungAnsuchbar107 false = .offen ∧ kostenersatz107 true .ja = .ja ∧
       kostenersatz107 true .nein = .offen ∧ kostenersatz107 true .offen = .offen ∧ kostenersatz107 false .ja = .offen := by decide
 
-/-- § 107 Abs 2: Zwei andere Gerichte werden verständigt, das eigene nicht; die erste Einlage ist Haupteinlage. -/
+/-- § 107 Abs 2: Zwei andere Gerichte werden verständigt, das eigene nicht; bei mehreren Einlagen ohne bestehende Haupteinlage bleibt sie unbestimmt, sonst gilt
+    die bestehende oder die einzige. -/
 theorem verstaendigung107_beispiel :
-    verstaendigung107 1 [(2, 20), (3, 30), (1, 10)] = (some 20, [2, 3]) ∧ verstaendigung107 1 [] = (none, []) := by decide
+    verstaendigung107 1 none [(2, 20), (3, 30), (1, 10)] = (none, [2, 3]) ∧ verstaendigung107 1 (some 30) [(2, 20), (3, 30)] = (some 30, [2, 3]) ∧
+      verstaendigung107 1 none [(2, 20)] = (some 20, [2]) ∧ verstaendigung107 1 (some 10) [(2, 20)] = (some 10, [2]) ∧
+      verstaendigung107 1 none [] = (none, []) := by decide
 
 private def vollstaendig : Gesuch108 := ⟨true, true, true, true, true⟩
 

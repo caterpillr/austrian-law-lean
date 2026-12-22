@@ -72,7 +72,8 @@ Abgefragt am 22. Dezember 2026 (RIS Justiz): § 137 zwei Treffer, §§ 138 bis 1
 
 ## Annahmen
 
-* Der Tag, an dem sich die Rechtslage richtet, ist: bei Gesuchen der Tag des Einlangens, bei Urkunden der der (ersten) Unterfertigung, bei Erbfällen der Todestag.
+* Der Tag, an dem sich die Rechtslage richtet, ist: bei Gesuchen der Tag des Einlangens, bei Urkunden der der maßgeblichen Unterfertigung
+  (`massgeblicheUnterfertigung137`; `GBG.Eintragung.maengel` erhält diesen Tag), bei Erbfällen der Todestag.
 
 ## Nicht modelliert
 
@@ -171,7 +172,7 @@ def stichtag137 : Aenderung137 → Stichtag
   | .novelle2020 => .oktober2020
 
 /-- § 137 Abs 4 Satz 2 und 3, Abs 5 Satz 3 und 4: Muss die Urkunde bloß dem alten Recht entsprechen? Wenn sie vor dem Stichtag datiert ist (bei zweiseitigen Rechtsgeschäften
-    genügt die erste Unterfertigung, siehe `massgeblicheUnterfertigung137`); nur für die Änderungen von 2008 und 2012 geregelt.
+    ist die maßgebliche Unterschrift die von `massgeblicheUnterfertigung137`); nur für die Änderungen von 2008 und 2012 geregelt.
     @key 10001941/p137/abs4/satz2
     @key 10001941/p137/abs4/satz3
     @key 10001941/p137/abs5/satz3
@@ -258,6 +259,14 @@ theorem uebergangUrkunden_wie_maengel (u : Urkunde) (d : Datum) (h : urkundeNurA
     · rfl
     · simp [urkundeNurAltesRecht137, stichtag137, hn, Wertung.ofBool] at h
   simp [maengel, hp, h']
+
+/-- § 137 Abs 4 Satz 3 und RS0126075 mit §§ 27 Abs 2 und 32: Bei einer ersten Unterschrift 2008 und einer letzten 2009 fehlt der Urkunde die Registernummer nur dem
+    vor dem 1. August 2009 eingebrachten Gesuch (dort zählt die letzte Unterschrift). -/
+theorem maengel_nach_massgeblicher_unterfertigung :
+    maengel { GBG.Eintragung.musterUrkunde with registernummernAngegeben := false }
+        (massgeblicheUnterfertigung137 ⟨2008, 12, 1⟩ ⟨2009, 2, 1⟩ ⟨2009, 7, 31⟩) = [Mangel.personenNichtBezeichnet] ∧
+      maengel { GBG.Eintragung.musterUrkunde with registernummernAngegeben := false }
+        (massgeblicheUnterfertigung137 ⟨2008, 12, 1⟩ ⟨2009, 2, 1⟩ ⟨2009, 8, 1⟩) = [] := by decide
 
 /-- §§ 139 und 140. -/
 theorem vollziehung140_und_139 :

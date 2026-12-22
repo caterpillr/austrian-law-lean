@@ -20,9 +20,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Grundbuchsgericht zu überreichende Schrift auf der Post befindet, nicht abgerechnet werden. Auf diesen Wortlaut gehen die älteren Rechtssätze RS0060987, RS0036576 und
 RS0002624 zurück.
 
-**Übergangsrecht (§ 137 GBG und Art. 32, 41, am RIS gelesen):** Die Stichtage sind hier einmal für alle Module des GBG festgelegt (`neuesRecht`); welche Bestimmung an welchem hängt, steht in `GBG.Schlussbestimmungen.stichtag137` und `GBG.Uebergangsartikel.aenderungAnzuwenden125`.
+**Übergangsrecht (§ 137 GBG und Art. 32, 41, am RIS gelesen):** Die Stichtage der Novellen (§ 137, Art. 32 und 41 und die Inkrafttretensdaten der gelesenen Fassungen) sind hier festgelegt (`neuesRecht`); welche Bestimmung an welchem hängt, steht in `GBG.Schlussbestimmungen.stichtag137` und `GBG.Uebergangsartikel.aenderungAnzuwenden125`.
 Der Wortlaut des § 137 stellt für die Formerfordernisse auf das Datum der Urkunde ab; welches Ereignis für eine Verfahrensbestimmung (etwa § 82a oder § 83) zählt, sagt
-er nicht. Gelesen wird: der Tag des Einlangens des Gesuches (Lesart; für § 82a ausdrücklich OGH RS0125360). Weitere Stichtage stammen aus den Fassungsdaten der älteren
+er nicht. Die Novelle 2005 (BGBl. I Nr. 112/2003, Art. XXXII § 1: in Kraft am 1. Jänner 2005) und die Änderungen 2009 (BGBl. I Nr. 52/2009, Art. 16 Abs 1: in Kraft am 1. Juli 2009) enthalten für das GBG keine eigene Übergangsregel. Gelesen wird: der Tag des Einlangens des Gesuches (Lesart; für § 82a ausdrücklich OGH RS0125360). Weitere Stichtage stammen aus den Fassungsdaten der älteren
 Dokumente im RIS (§ 83, § 98, § 75, § 56) und, für das Rücken eines freien Endtages, aus dem Inkrafttreten des Europäischen Übereinkommens über die Berechnung von Fristen
 (BGBl. Nr. 254/1983, in Kraft seit 28. April 1983).
 
@@ -68,7 +68,7 @@ Nicht übernommen: RS0134240 (bei § 55/56), RS0118176 (Rekursfrist nach Streita
 ## Mutationstest
 
 Nach den Review-Befunden mit `tools/mutiere.py -j 1`, nur die geänderten Definitionen (`Stichtag.datum`, `fristGB`, `tageSpaeter`): 62 Mutanten, 60 gültig,
-60 getötet, 0 überlebt, 2 ungültig.
+60 getötet, 0 überlebt, 2 ungültig. Mit dem Stichtag 1. April 1976: `Stichtag.datum`, 76 Mutanten, 76 gültig, 76 getötet.
 
 ## Nicht modelliert
 
@@ -94,8 +94,8 @@ def tageSpaeter (d : Datum) (n : Nat) : Datum :=
 
 /-- Die Stichtage, an denen die hier gerechneten Fassungen in Kraft getreten sind. -/
 inductive Stichtag where
-  /-- `NOR12025646` (§ 131 Abs 2 lit c, 1000 S): ältester gelesener Stand. -/
-  | jaenner1985
+  /-- `NOR12025646` (§ 131 Abs 2 lit c, 1000 S): laut RIS ab 1. April 1976. -/
+  | april1976
   /-- BGBl. Nr. 343/1989 (Art. 41 Z 1): in Kraft. -/
   | august1989
   /-- BGBl. Nr. 343/1989 (Art. 41 Z 5): Entscheidung der zweiten Instanz nach dem 31. Dezember 1989. -/
@@ -122,9 +122,9 @@ inductive Stichtag where
   | mai2012
   /-- GB-Novelle 2012, § 83. -/
   | november2012
-  /-- ErbRÄG 2015 (§ 137 Abs 5 Satz 5). -/
+  /-- ErbRÄG 2015 (§ 137 Abs 6 Z 1). -/
   | august2015
-  /-- ErbRÄG 2015 (§§ 23, 24; § 137 Abs 5 Z 2). -/
+  /-- ErbRÄG 2015 (§§ 23, 24; § 137 Abs 6 Z 2). -/
   | jaenner2017
   /-- BGBl. I Nr. 58/2018 (§§ 20, 31; § 137 Abs 7 Satz 1). -/
   | august2018
@@ -137,7 +137,7 @@ inductive Stichtag where
 /-- Der Tag des Inkrafttretens.
     * Keine Stelle des Pakets (§ 137 gehört zu Paket 3). -/
 def Stichtag.datum : Stichtag → Datum
-  | .jaenner1985 => ⟨1985, 1, 1⟩
+  | .april1976 => ⟨1976, 4, 1⟩
   | .august1989 => ⟨1989, 8, 1⟩
   | .jaenner1990 => ⟨1990, 1, 1⟩
   | .jaenner1998 => ⟨1998, 1, 1⟩
@@ -228,7 +228,7 @@ theorem keine_wiedereinsetzung : wiedereinsetzung82 true = .nein ∧ wiedereinse
 
 /-- § 137: beide Grenztage der Stichtage, die erst Paket 3 (§ 137, Art. 32 und 41, § 131) braucht. -/
 theorem stichtage_grenzen_paket3 :
-    neuesRecht .jaenner1985 ⟨1984, 12, 31⟩ = false ∧ neuesRecht .jaenner1985 ⟨1985, 1, 1⟩ = true ∧
+    neuesRecht .april1976 ⟨1976, 3, 31⟩ = false ∧ neuesRecht .april1976 ⟨1976, 4, 1⟩ = true ∧
       neuesRecht .august1989 ⟨1989, 7, 31⟩ = false ∧ neuesRecht .august1989 ⟨1989, 8, 1⟩ = true ∧
       neuesRecht .jaenner1990 ⟨1989, 12, 31⟩ = false ∧ neuesRecht .jaenner1990 ⟨1990, 1, 1⟩ = true ∧
       neuesRecht .jaenner1998 ⟨1997, 12, 31⟩ = false ∧ neuesRecht .jaenner1998 ⟨1998, 1, 1⟩ = true ∧

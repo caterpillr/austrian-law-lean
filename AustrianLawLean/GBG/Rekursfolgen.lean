@@ -3,6 +3,7 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.GBG.Grundbuchsfristen
 import AustrianLawLean.GBG.Grundbuchsbeschluss
 import AustrianLawLean.GBG.Rekursverfahren
+import AustrianLawLean.GBG.Uebergangsartikel
 
 /-!
 # Wirkungen der Rekurse und Revisionsrekurse (GBG §§ 125 bis 129)
@@ -28,7 +29,10 @@ Zitate:
   * § 129 Abs 2 Satz 2: „Bestätigt die dritte Instanz den Beschluß der ersten Instanz, so ist die durch den Rekurs veranlaßte Anmerkung zu löschen.“
   * § 129 Abs 2 Satz 3: „Wird die abändernde Verfügung der zweiten Instanz von der dritten bestätigt oder in gehöriger Zeit kein Rekurs dagegen ergriffen, so ist das einverleibte oder vorgemerkte Recht zu löschen.“
 
-Frühere Fassungen (am RIS gelesen): §§ 125, 126 und 129 verwiesen bis 31. Dezember 2004 (`NOR12039845`, `NOR12039846`, `NOR12039847`) auf die §§ 14, 14a (und 13, 15) AußStrG.
+Frühere Fassungen (am RIS gelesen): §§ 125, 126 und 129 verwiesen von 1998 bis 31. Dezember 2004 (`NOR12039845`, `NOR12039846`, `NOR12039847`) auf die §§ 14, 14a (und 13, 15)
+AußStrG, von 1990 bis 1997 (`NOR12035044`, `NOR12035045`, `NOR12035048`) auf die §§ 14 und 15 AußStrG. Vor 1990 (`NOR12025640`, `NOR12025641`, `NOR12025644`) war die
+Rekursanmerkung nur bei abweislicher Erledigung zu löschen, gegen die Abweisung des Rekurses gab es keinen weiteren, und § 129 Abs 2 kannte den Ausschluss beim
+unzulässigen Revisionsrekurs nicht. §§ 128 und 129 Abs 1 lauten in den gelesenen Fassungen in der Sache gleich.
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -60,15 +64,26 @@ Nicht übernommen: RS0112921, RS0112769, RS0006677, RS0042767, RS0119202, RS0004
 
 ## Befunde
 
-* **Anmerkung nur bis zur Erledigung (`rekursanmerkung125_beispiele`):** Die Rekursanmerkung wird nach der Erledigung nur gelöscht, wenn ein Revisionsrekurs wegen
-  des Wertes unzulässig ist.
+* **Anmerkung nach der Erledigung (`rekursanmerkung125_beispiele`):** § 125 Abs 1 ordnet die Löschung der Rekursanmerkung nach der Erledigung an, wenn ein
+  Revisionsrekurs nach § 62 Abs 3 AußStrG unzulässig ist; für die übrigen Fälle sagt er nichts (`offen`). Nach Bestätigung durch die dritte Instanz ist die Anmerkung
+  nach § 129 Abs 2 Satz 2 zu löschen (`massnahme129`).
 * **Revisionsrekursfrist wie Rekursfrist:** §§ 122 bis 125 sind auch für den Revisionsrekurs zu beachten (§ 126 Abs 2); seine Frist ist die des § 123 (30, 60 oder 90
   Tage), nicht die vierzehn Tage des AußStrG.
 
 ## Annahmen
 
-* `tag` bei `revisionsrekursUnzulaessig62Abs3` ist der Tag der Entscheidung des Rekursgerichtes. Die Schwelle von 30 000 Euro gilt für Entscheidungen ab 1. Juli 2009,
-  20 000 Euro von 2005 bis 30. Juni 2009; welches Datum die Übergangsbestimmung von 2009 genau wählt, ist nicht geprüft. Vor 2005 ist es offen.
+* `revisionsrekursUnzulaessig62Abs3` nimmt beide Daten: Die §§ 62, 63 AußStrG gelten, wenn die Entscheidung erster Instanz nach dem 31. Dezember 2004 liegt
+  (§ 203 Abs 7 AußStrG; vorher offen). Die Schwelle von 30 000 Euro gilt, wenn die Entscheidung zweiter Instanz nach dem 30. Juni 2009 liegt, davor
+  20 000 Euro (BGBl. I Nr. 52/2009, Art. 16 Abs 4).
+* Übergang 2005 für die eigenen Änderungen des GBG: BGBl. I Nr. 112/2003, Art. XXXII § 1 (in Kraft am 1. Jänner 2005, keine eigene Regel für das GBG).
+* Für die §§ 125 bis 129 entscheidet der Tag der Entscheidung der zweiten Instanz (Art. 41 Z 5 und Art. 32 Z 14). Die Neufassung 1997 ändert die hier gerechneten
+  Ergebnisse gegenüber 1989 nicht, sondern nur die Verweise.
+
+## Mutationstest
+
+Nach den Review-Befunden mit `tools/mutiere.py -j 1`, nur die geänderten Definitionen: 56 Mutanten, 56 gültig, 52 getötet, 4 überlebt.
+Die vier Überlebenden vertauschen die Paragraphennummer im Aufruf von `aenderungAnzuwenden125` innerhalb der §§ 125 bis 129; Art 41 Z 5 gibt dort für alle dasselbe
+(gleichwertig).
 
 ## Nicht modelliert
 
@@ -87,17 +102,19 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.GBG.Grundbuchsfristen (neuesRecht)
 open AustrianLawLean.GBG.Grundbuchsbeschluss (Gesuchsart anmerkungspflichtig)
 open AustrianLawLean.GBG.Rekursverfahren (Fristlauf123 rekursRechtzeitig123)
+open AustrianLawLean.GBG.Uebergangsartikel (aenderungAnzuwenden125)
 
 /-! ## § 62 Abs 3 AußStrG, soweit die §§ 125 und 129 daran anknüpfen -/
 
 /-- Unzulässigkeit des Revisionsrekurses nach § 62 Abs 3 AußStrG auch unter Bedachtnahme auf § 63: rein vermögensrechtlich, Wert (Cent) nicht über der Schwelle,
-    ordentlicher Revisionsrekurs nicht zugelassen und keine Zulassungsvorstellung mehr offen.
+    ordentlicher Revisionsrekurs nicht zugelassen und keine Zulassungsvorstellung mehr offen. Die §§ 62, 63 gelten nach dem Tag der Entscheidung erster Instanz (ab
+    2005), die Schwelle richtet sich nach dem der zweiten (ab 1. Juli 2009: 30 000 Euro).
     @key 10001941/p125/abs1 -/
-def revisionsrekursUnzulaessig62Abs3 (tag : Datum) (reinVermoegensrechtlich : Bool) (wertCent : Nat) (ordentlichZugelassen zulassungsvorstellungNochOffen : Bool) :
-    Wertung :=
-  if !neuesRecht .jaenner2005 tag then .offen
+def revisionsrekursUnzulaessig62Abs3 (ersteInstanz zweiteInstanz : Datum) (reinVermoegensrechtlich : Bool) (wertCent : Nat)
+    (ordentlichZugelassen zulassungsvorstellungNochOffen : Bool) : Wertung :=
+  if !neuesRecht .jaenner2005 ersteInstanz then .offen
   else if !reinVermoegensrechtlich then .nein
-  else if wertCent > (if neuesRecht .juli2009 tag then 3000000 else 2000000) then .nein
+  else if wertCent > (if neuesRecht .juli2009 zweiteInstanz then 3000000 else 2000000) then .nein
   else if ordentlichZugelassen then .nein
   else if zulassungsvorstellungNochOffen then .offen
   else .ja
@@ -111,14 +128,26 @@ def revisionsrekursUnzulaessig62Abs3 (tag : Datum) (reinVermoegensrechtlich : Bo
 def rekursAnmerken125 (gegenBewilligungEinverleibungOderVormerkung : Bool) : Wertung :=
   if gegenBewilligungEinverleibungOderVormerkung then .ja else .offen
 
-/-- § 125 Abs 1 und 2: Ist die Rekursanmerkung (von Amts wegen) zu löschen? Vor der Erledigung des Rekurses nein; danach, wenn der Revisionsrekurs nach § 62 Abs 3
-    AußStrG unzulässig ist; ist er es nicht, sagt Abs 1 nichts.
+/-- Die Erledigung des Rekurses: noch nicht erfolgt, oder von der zweiten Instanz an einem Tag, abgewiesen oder nicht. -/
+inductive Erledigung125 where
+  | nichtErledigt
+  | erledigt (zweiteInstanz : Datum) (abgewiesen : Bool)
+  deriving DecidableEq, Repr
+
+/-- § 125 Abs 1 und 2: Ist die Rekursanmerkung (von Amts wegen) zu löschen? Vor der Erledigung des Rekurses nein. Bei Entscheidungen der zweiten Instanz bis 31. Dezember
+    1989 (Art. 41 Z 5) bei abweislicher Erledigung, sonst sagt die alte Fassung nichts; danach, wenn der Revisionsrekurs nach § 62 Abs 3 AußStrG unzulässig ist;
+    ist er es nicht, sagt Abs 1 nichts.
     @key 10001941/p125/abs1
     @key 10001941/p125/abs2 -/
-def rekursanmerkungLoeschen125 (rekursErledigt : Bool) (revisionsrekursUnzulaessig : Wertung) : Wertung :=
-  if !rekursErledigt then .nein else match revisionsrekursUnzulaessig with
-    | .ja => .ja
-    | _ => .offen
+def rekursanmerkungLoeschen125 (erledigung : Erledigung125) (revisionsrekursUnzulaessig : Wertung) : Wertung :=
+  match erledigung with
+  | .nichtErledigt => .nein
+  | .erledigt zweiteInstanz abgewiesen =>
+    if aenderungAnzuwenden125 .artikel41von1989 125 zweiteInstanz = .ja then
+      (match revisionsrekursUnzulaessig with
+      | .ja => .ja
+      | _ => .offen)
+    else if abgewiesen then .ja else .offen
 
 /-! ## § 126 -/
 
@@ -131,12 +160,16 @@ inductive Unzulaessigkeit126 where
   deriving DecidableEq, Repr
 
 /-- § 126 Abs 2 Satz 2: Weisen die Vorinstanzen den Revisionsrekurs (oder den Antrag nach § 63 Abs 1, mit dem ein ordentlicher verbunden ist) zurück? Bei einem anderen
-    Grund als dem Fehlen der Voraussetzungen des § 62 Abs 1; bei diesem nicht; sonst nicht.
+    Grund als dem Fehlen der Voraussetzungen des § 62 Abs 1; bei diesem nicht; sonst nicht. Für Entscheidungen der zweiten Instanz bis 31. Dezember 1989 (Art. 41 Z 5)
+    gab es diesen Satz nicht (`offen`).
     @key 10001941/p126/abs2/satz2 -/
-def zurueckweisungDurchVorinstanz126 : Unzulaessigkeit126 → Bool
-  | .andererGrund => true
-  | .fehlendeVoraussetzungen62Abs1 => false
-  | .keine => false
+def zurueckweisungDurchVorinstanz126 (unzulaessigkeit : Unzulaessigkeit126) (zweiteInstanz : Datum) : Wertung :=
+  if aenderungAnzuwenden125 .artikel41von1989 126 zweiteInstanz = .ja then
+    (match unzulaessigkeit with
+    | .andererGrund => .ja
+    | .fehlendeVoraussetzungen62Abs1 => .nein
+    | .keine => .nein)
+  else .offen
 
 /-- § 126 Abs 2 Satz 1 und 3: Ist eine Beantwortung des Revisionsrekurses zulässig? Nein; seine Form und Frist richten sich nach §§ 122 bis 125.
     @key 10001941/p126/abs2/satz1
@@ -190,44 +223,54 @@ structure Massnahme129 where
 
 /-- § 129 Abs 2: Die abändernde Verfügung wird angemerkt und das Recht vorerst nicht gelöscht; bestätigt die dritte Instanz die erste, ist die Anmerkung zu löschen;
     bestätigt sie die zweite oder wird nicht rechtzeitig rekurriert, ist das Recht zu löschen; ist der Revisionsrekurs nach § 62 Abs 3 AußStrG unzulässig, wird nicht
-    zugewartet (ob dann noch anzumerken ist, bleibt offen).
+    zugewartet (ob dann noch anzumerken ist, bleibt offen). Diesen Ausschluss gibt es erst für Entscheidungen der zweiten Instanz ab 1. Jänner 1990 (Art. 41 Z 5),
+    davor sagt die Bestimmung dazu nichts.
     @key 10001941/p129/abs2/satz1
     @key 10001941/p129/abs2/satz2
     @key 10001941/p129/abs2/satz3 -/
-def massnahme129 : Stand129 → Massnahme129
+def massnahme129 (stand : Stand129) (zweiteInstanz : Datum) : Massnahme129 :=
+  match stand with
   | .offenesRechtsmittel => ⟨.ja, .nein, .offen⟩
   | .dritteBestaetigtErste => ⟨.offen, .nein, .ja⟩
   | .dritteBestaetigtZweite => ⟨.offen, .ja, .offen⟩
   | .keinRekursInGehoerigerZeit => ⟨.offen, .ja, .offen⟩
-  | .revisionsrekursUnzulaessig => ⟨.offen, .ja, .offen⟩
+  | .revisionsrekursUnzulaessig =>
+    if aenderungAnzuwenden125 .artikel41von1989 129 zweiteInstanz = .ja then ⟨.offen, .ja, .offen⟩ else ⟨.offen, .offen, .offen⟩
 
 /-- § 129 Abs 2 Satz 1 mit § 126 Abs 2 und § 123: Ist die Frist für den Revisionsrekurs am `tag` ohne Rekurs verstrichen? Wenn ein an diesem Tag eingebrachter verspätet wäre.
+    Die Eingaben zu Verfahrenshilfe und Dritterwerb sind die von `rekursRechtzeitig123`.
     @key 10001941/p129/abs2/satz1 -/
-def revisionsfristVerstrichen129 (lauf : Fristlauf123) (tag : Datum) : Wertung := (rekursRechtzeitig123 lauf tag false false).nicht
+def revisionsfristVerstrichen129 (lauf : Fristlauf123) (tag : Datum) (verfahrenshilfeBeantragt gutglaeubigerDritterwerbGegenVorkaufsberechtigten : Bool) : Wertung :=
+  (rekursRechtzeitig123 lauf tag verfahrenshilfeBeantragt gutglaeubigerDritterwerbGegenVorkaufsberechtigten).nicht
 
 /-! ## Sätze -/
 
-/-- § 62 Abs 3 AußStrG: Die Schwelle, beide Seiten, alt und neu. -/
+/-- § 62 Abs 3 AußStrG: Die Schwelle, beide Seiten, alt und neu; § 203 Abs 7 AußStrG knüpft an die erste, BGBl. I Nr. 52/2009 Art. 16 Abs 4 an die zweite Instanz
+    (auch gemischt: Beschluss 15. Dezember 2004, Rekursentscheidung 1. März 2005). -/
 theorem revisionsrekurs62_beispiele :
-    revisionsrekursUnzulaessig62Abs3 ⟨2009, 7, 1⟩ true 3000000 false false = .ja ∧
-      revisionsrekursUnzulaessig62Abs3 ⟨2009, 7, 1⟩ true 3000001 false false = .nein ∧
-      revisionsrekursUnzulaessig62Abs3 ⟨2009, 6, 30⟩ true 2000000 false false = .ja ∧
-      revisionsrekursUnzulaessig62Abs3 ⟨2009, 6, 30⟩ true 2000001 false false = .nein ∧
-      revisionsrekursUnzulaessig62Abs3 ⟨2004, 12, 31⟩ true 1 false false = .offen ∧
-      revisionsrekursUnzulaessig62Abs3 ⟨2005, 1, 1⟩ true 1 false false = .ja ∧
-      revisionsrekursUnzulaessig62Abs3 ⟨2024, 1, 1⟩ false 1 false false = .nein ∧
-      revisionsrekursUnzulaessig62Abs3 ⟨2024, 1, 1⟩ true 1 true false = .nein ∧
-      revisionsrekursUnzulaessig62Abs3 ⟨2024, 1, 1⟩ true 1 false true = .offen := by decide
+    revisionsrekursUnzulaessig62Abs3 ⟨2009, 1, 1⟩ ⟨2009, 7, 1⟩ true 3000000 false false = .ja ∧
+      revisionsrekursUnzulaessig62Abs3 ⟨2009, 1, 1⟩ ⟨2009, 7, 1⟩ true 3000001 false false = .nein ∧
+      revisionsrekursUnzulaessig62Abs3 ⟨2009, 1, 1⟩ ⟨2009, 6, 30⟩ true 2000000 false false = .ja ∧
+      revisionsrekursUnzulaessig62Abs3 ⟨2009, 1, 1⟩ ⟨2009, 6, 30⟩ true 2000001 false false = .nein ∧
+      revisionsrekursUnzulaessig62Abs3 ⟨2004, 12, 31⟩ ⟨2005, 3, 1⟩ true 1 false false = .offen ∧
+      revisionsrekursUnzulaessig62Abs3 ⟨2004, 12, 15⟩ ⟨2005, 3, 1⟩ true 1 false false = .offen ∧
+      revisionsrekursUnzulaessig62Abs3 ⟨2005, 1, 1⟩ ⟨2005, 3, 1⟩ true 1 false false = .ja ∧
+      revisionsrekursUnzulaessig62Abs3 ⟨2024, 1, 1⟩ ⟨2024, 3, 1⟩ false 1 false false = .nein ∧
+      revisionsrekursUnzulaessig62Abs3 ⟨2024, 1, 1⟩ ⟨2024, 3, 1⟩ true 1 true false = .nein ∧
+      revisionsrekursUnzulaessig62Abs3 ⟨2024, 1, 1⟩ ⟨2024, 3, 1⟩ true 1 false true = .offen := by decide
 
-/-- § 125. -/
+/-- § 125: beide Seiten des Stichtags 1. Jänner 1990. -/
 theorem rekursanmerkung125_beispiele :
-    rekursAnmerken125 true = .ja ∧ rekursAnmerken125 false = .offen ∧ rekursanmerkungLoeschen125 false .ja = .nein ∧
-      rekursanmerkungLoeschen125 true .ja = .ja ∧ rekursanmerkungLoeschen125 true .nein = .offen ∧ rekursanmerkungLoeschen125 true .offen = .offen := by decide
+    rekursAnmerken125 true = .ja ∧ rekursAnmerken125 false = .offen ∧ rekursanmerkungLoeschen125 .nichtErledigt .ja = .nein ∧
+      rekursanmerkungLoeschen125 (.erledigt ⟨1990, 1, 1⟩ false) .ja = .ja ∧ rekursanmerkungLoeschen125 (.erledigt ⟨1990, 1, 1⟩ true) .nein = .offen ∧
+      rekursanmerkungLoeschen125 (.erledigt ⟨1990, 1, 1⟩ true) .offen = .offen ∧ rekursanmerkungLoeschen125 (.erledigt ⟨1989, 12, 31⟩ true) .nein = .ja ∧
+      rekursanmerkungLoeschen125 (.erledigt ⟨1989, 12, 31⟩ false) .ja = .offen := by decide
 
 /-- § 126 Abs 2 und 3. -/
 theorem revisionsrekurs126_beispiele :
-    zurueckweisungDurchVorinstanz126 .andererGrund = true ∧ zurueckweisungDurchVorinstanz126 .fehlendeVoraussetzungen62Abs1 = false ∧
-      zurueckweisungDurchVorinstanz126 .keine = false ∧ revisionsrekursbeantwortung126 ⟨2005, 1, 1⟩ = .nein ∧
+    zurueckweisungDurchVorinstanz126 .andererGrund ⟨1990, 1, 1⟩ = .ja ∧ zurueckweisungDurchVorinstanz126 .andererGrund ⟨1989, 12, 31⟩ = .offen ∧
+      zurueckweisungDurchVorinstanz126 .fehlendeVoraussetzungen62Abs1 ⟨2024, 1, 1⟩ = .nein ∧
+      zurueckweisungDurchVorinstanz126 .keine ⟨2024, 1, 1⟩ = .nein ∧ revisionsrekursbeantwortung126 ⟨2005, 1, 1⟩ = .nein ∧
       revisionsrekursbeantwortung126 ⟨2004, 12, 31⟩ = .offen ∧ gruendeBeizufuegen126 true .nein = .ja ∧ gruendeBeizufuegen126 false .ja = .ja ∧
       gruendeBeizufuegen126 false .nein = .offen ∧ gruendeBeizufuegen126 false .offen = .offen := by decide
 
@@ -237,17 +280,29 @@ theorem nachtraeglicheBewilligung128 :
       eintragungNachHoeherer128 .vormerkung false true = .offen ∧ eintragungNachHoeherer128 .vormerkung true false = .offen ∧
       vorrang128 3 7 = .lt ∧ vorrang128 7 3 = .gt ∧ vorrang128 4 4 = .eq := by decide
 
-/-- § 129: Jede Lage. -/
+/-- § 129: Jede Lage, dazu die Lage beim unzulässigen Revisionsrekurs vor 1990. -/
 theorem massnahme129_beispiele :
     wiederherstellen129 true true = .ja ∧ wiederherstellen129 true false = .offen ∧ wiederherstellen129 false true = .offen ∧
-      massnahme129 .offenesRechtsmittel = ⟨.ja, .nein, .offen⟩ ∧ massnahme129 .dritteBestaetigtErste = ⟨.offen, .nein, .ja⟩ ∧
-      massnahme129 .dritteBestaetigtZweite = ⟨.offen, .ja, .offen⟩ ∧ massnahme129 .keinRekursInGehoerigerZeit = ⟨.offen, .ja, .offen⟩ ∧
-      massnahme129 .revisionsrekursUnzulaessig = ⟨.offen, .ja, .offen⟩ := by decide
+      massnahme129 .offenesRechtsmittel ⟨2024, 1, 1⟩ = ⟨.ja, .nein, .offen⟩ ∧ massnahme129 .dritteBestaetigtErste ⟨2024, 1, 1⟩ = ⟨.offen, .nein, .ja⟩ ∧
+      massnahme129 .dritteBestaetigtZweite ⟨2024, 1, 1⟩ = ⟨.offen, .ja, .offen⟩ ∧
+      massnahme129 .keinRekursInGehoerigerZeit ⟨2024, 1, 1⟩ = ⟨.offen, .ja, .offen⟩ ∧
+      massnahme129 .revisionsrekursUnzulaessig ⟨1990, 1, 1⟩ = ⟨.offen, .ja, .offen⟩ ∧
+      massnahme129 .revisionsrekursUnzulaessig ⟨1989, 12, 31⟩ = ⟨.offen, .offen, .offen⟩ := by decide
 
 /-- § 129 Abs 2 mit § 123: Die Frist des Revisionsrekurses ist die Rekursfrist; ohne Zustellung verstreicht sie nicht. -/
 theorem revisionsfrist129_beispiele :
-    revisionsfristVerstrichen129 (.eigeneZustellung .inland (some ⟨2024, 2, 1⟩)) ⟨2024, 3, 4⟩ = .nein ∧
-      revisionsfristVerstrichen129 (.eigeneZustellung .inland (some ⟨2024, 2, 1⟩)) ⟨2024, 3, 5⟩ = .ja ∧
-      revisionsfristVerstrichen129 (.eigeneZustellung .inland none) ⟨2024, 3, 5⟩ = .nein := by decide
+    revisionsfristVerstrichen129 (.eigeneZustellung .inland (some ⟨2024, 2, 1⟩)) ⟨2024, 3, 4⟩ false false = .nein ∧
+      revisionsfristVerstrichen129 (.eigeneZustellung .inland (some ⟨2024, 2, 1⟩)) ⟨2024, 3, 5⟩ false false = .ja ∧
+      revisionsfristVerstrichen129 (.eigeneZustellung .inland (some ⟨2024, 2, 1⟩)) ⟨2024, 3, 5⟩ true false = .offen ∧
+      revisionsfristVerstrichen129 (.eigeneZustellung .inland none) ⟨2024, 3, 5⟩ false false = .nein ∧
+      revisionsfristVerstrichen129 (.eigeneZustellung .inland none) ⟨2024, 3, 5⟩ false true = .offen := by decide
+
+/-- § 129 Abs 2 Satz 1 und § 123: ‚Frist verstrichen‘ und ‚Rekurs rechtzeitig‘ widersprechen einander nie, für dieselben Eingaben: verstrichen genau bei verspätet,
+    offen genau bei offen. -/
+theorem revisionsfrist_und_rekursfrist_einig (lauf : Fristlauf123) (tag : Datum) (verfahrenshilfe dritterwerb : Bool) :
+    (revisionsfristVerstrichen129 lauf tag verfahrenshilfe dritterwerb = .ja ↔ rekursRechtzeitig123 lauf tag verfahrenshilfe dritterwerb = .nein) ∧
+      (revisionsfristVerstrichen129 lauf tag verfahrenshilfe dritterwerb = .nein ↔ rekursRechtzeitig123 lauf tag verfahrenshilfe dritterwerb = .ja) ∧
+      (revisionsfristVerstrichen129 lauf tag verfahrenshilfe dritterwerb = .offen ↔ rekursRechtzeitig123 lauf tag verfahrenshilfe dritterwerb = .offen) := by
+  cases h : rekursRechtzeitig123 lauf tag verfahrenshilfe dritterwerb <;> simp [revisionsfristVerstrichen129, h, Wertung.nicht]
 
 end AustrianLawLean.GBG.Rekursfolgen

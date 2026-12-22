@@ -23,8 +23,8 @@ Zitate:
   * § 132 Abs 1: „Das Grundbuchsgericht soll das Verfahren zur Löschung gegenstandsloser Eintragungen einleiten, wenn besondere äußere Umstände (zum Beispiel Umschreibung der Grundbuchseinlage wegen Unübersichtlichkeit, Teilveräußerung oder Neubelastung des Grundstückes, Anregung seitens eines Beteiligten) hinreichenden Anlaß dazu geben und Grund zu der Annahme besteht, daß die Eintragung gegenstandslos ist.“
   * § 132 Abs 2: „Das Grundbuchsgericht entscheidet nach freiem Ermessen, ob das Löschungsverfahren einzuleiten und durchzuführen ist; diese Entscheidung ist unanfechtbar.“
 
-Frühere Fassungen des § 131 Abs 2 lit c (am RIS gelesen): bis 31. Juli 1989 (`NOR12025646`) ein für den Berechtigten lediglich wirtschaftlicher Wert bis 1 000 S, bei
-wiederkehrenden Leistungen 300 S jährlich, bei Eintragung vor dem 1. Mai 1945; ab 1. August 1989 (`NOR12035049`, mit Euro-Gegenwert `NOR40021737`) 1 500 S und 500 S. Die
+Frühere Fassungen des § 131 Abs 2 lit c (am RIS gelesen): von 1. April 1976 bis 31. Juli 1989 (`NOR12025646`) ein für den Berechtigten lediglich wirtschaftlicher Wert
+bis 1 000 S, bei wiederkehrenden Leistungen 300 S jährlich, bei Eintragung vor dem 1. Mai 1945; ab 1. August 1989 (`NOR12035049`, mit Euro-Gegenwert `NOR40021737`) 1 500 S und 500 S. Die
 geltende Fassung erfasst seit 1. Mai 2012 nur noch Pfandrechte bis 1 000 Euro, die mehr als 40 Jahre eingetragen sind.
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
@@ -63,17 +63,22 @@ VwGH zu § 130: 91/15/0143 (`ECLI:AT:VWGH:1992:1991150143.X03`), nur zitiert.
 
 * **Teilweise Gegenstandslosigkeit (`gegenstandsloserBetrag131_beispiele`):** Gegenstandslos ist die Eintragung nur, „soweit“ es das Recht ist.
 * **Kleinbetragsgrenze mit zwei Stichtagen (`pfandrechtKlein131_beispiele`):** Seit 1. Mai 2012 reine Betrags- und Altersgrenze für Pfandrechte; davor jedes Recht mit
-  geringem wirtschaftlichem Wert, aber nur bei Eintragung vor dem 1. Mai 1945.
+  lediglich wirtschaftlichem und geringem Wert, aber nur bei Eintragung vor dem 1. Mai 1945.
 
 ## Annahmen
 
 * Beträge in alter Währung werden mit 13,7603 Schilling je Euro verglichen. Die Fassung richtet sich nach dem Tag der Prüfung.
-* Unter „wirtschaftlicher Wert“ wird bei Pfandrechten der angegebene Betrag verstanden; die Schätzung selbst ist Eingabe.
+* Unter ‚wirtschaftlicher Wert‘ wird bei Pfandrechten der angegebene Betrag verstanden; die Schätzung selbst ist Eingabe. Ob das Recht für den Berechtigten
+  ‚lediglich‘ einen wirtschaftlichen Wert darstellt (frühere Fassungen), ist eine Wertung.
+
+## Mutationstest
+
+Nach den Review-Befunden mit `tools/mutiere.py -j 1`, nur die geänderten Definitionen: 45 Mutanten, 44 gültig, 44 getötet, 0 überlebt, 1 ungültig.
 
 ## Nicht modelliert
 
 Der Nachweis der Gründe (§ 133 ist in `GBG.Loeschungsverfahren`), die Ausübung des Ermessens und die Verständigung nach § 130 Satz 2 (Verweisung auf das dritte und
-fünfte Hauptstück). Vor dem 1. Jänner 1985 sind die Grenzen nicht bestimmt (`offen`).
+fünfte Hauptstück). Vor dem 1. April 1976 sind die Grenzen nicht gerechnet (`offen`).
 
 
 Keine Rechtsauskunft. Siehe README.
@@ -95,9 +100,9 @@ open AustrianLawLean.GBG.Grundbuchsfristen (neuesRecht)
 def loeschungUnzulaessig130 (ergibtSichAusDerEintragung : Bool) (kannNichtGegenstandSein : Wertung) : Wertung :=
   if !ergibtSichAusDerEintragung then .nein else kannNichtGegenstandSein
 
-/-- RS0060931: Haben Beteiligte ein Antragsrecht auf die Bereinigung? Nein, nur die Anregung.
+/-- RS0060931: Haben Beteiligte ein Antragsrecht auf die Bereinigung? Nein, nur die Möglichkeit einer Anregung.
     @key 10001941/p130/t1/satz1 -/
-def antragsrecht130 (anregung : Bool) : Wertung := if anregung then .nein else .offen
+def antragsrecht130 : Wertung := .nein
 
 /-! ## § 131 -/
 
@@ -113,11 +118,12 @@ def gegenstandslos131 (bestehtNicht dauerndNichtAusuebbar verjaehrt kleinesPfand
     @key 10001941/p131/abs2/satz1 -/
 def gegenstandsloserBetrag131 (gesamt betroffen : Nat) : Nat := min betroffen gesamt
 
-/-- § 131 Abs 1: Kann das Grundbuchsgericht die Eintragung (nach §§ 132 bis 135) von Amts wegen löschen? Wenn sie gegenstandslos ist; nicht eine Vormerkung nach
-    Abweisung der Rechtfertigung (RS0102184).
+/-- § 131 Abs 1: Kann das Grundbuchsgericht die Eintragung (nach §§ 132 bis 135) von Amts wegen löschen? Wenn sie gegenstandslos ist. Bei einer Vormerkung nach
+    Abweisung der Rechtfertigung bieten die §§ 130 ff wegen der Abweisung allein keine Grundlage (RS0102184); ist sie aus einem anderen Grund gegenstandslos
+    (`gegenstandslos`), sagt der Rechtssatz nichts (`offen`).
     @key 10001941/p131/abs1 -/
 def loeschungGegenstandslos131 (gegenstandslos : Wertung) (vormerkungNachAbgewiesenerRechtfertigung : Bool) : Wertung :=
-  if vormerkungNachAbgewiesenerRechtfertigung then .nein else gegenstandslos
+  if vormerkungNachAbgewiesenerRechtfertigung then (if gegenstandslos = .nein then .nein else .offen) else gegenstandslos
 
 /-- Der Wert einer Forderung. -/
 inductive Wertangabe131 where
@@ -132,20 +138,21 @@ private def bisSchilling (w : Wertangabe131) (grenzeGroschen : Nat) : Bool :=
   | .schillingGroschen g => decide (g ≤ grenzeGroschen)
 
 /-- § 131 Abs 2 lit c (Abs 4: auch mit angemerktem Aufrechterhaltungsantrag): Ist das Recht wegen geringen Wertes gegenstandslos?
-    Seit 1. Mai 2012 ein Pfandrecht bis 1 000 Euro, das mehr als 40 Jahre vor der Prüfung eingetragen wurde; davor jedes Recht mit wirtschaftlichem Wert bis
-    1 500 S (ab 1. August 1989) oder 1 000 S (ab 1985), bei wiederkehrenden Leistungen 500 S oder 300 S jährlich, bei Eintragung vor dem 1. Mai 1945.
+    Seit 1. Mai 2012 ein Pfandrecht bis 1 000 Euro, das mehr als 40 Jahre vor der Prüfung eingetragen wurde; davor jedes Recht mit lediglich wirtschaftlichem Wert
+    (`lediglichWirtschaftlich`, Wertung) bis 1 500 S (ab 1. August 1989) oder 1 000 S (ab 1. April 1976), bei wiederkehrenden Leistungen 500 S oder 300 S jährlich,
+    bei Eintragung vor dem 1. Mai 1945.
     @key 10001941/p131/abs2/litc
     @key 10001941/p131/abs4 -/
-def pfandrechtKlein131 (istPfandrecht wiederkehrend : Bool) (wert : Wertangabe131) (eintragung pruefung : Datum) : Wertung :=
+def pfandrechtKlein131 (istPfandrecht wiederkehrend : Bool) (lediglichWirtschaftlich : Wertung) (wert : Wertangabe131) (eintragung pruefung : Datum) : Wertung :=
   if neuesRecht .mai2012 pruefung then
     if !istPfandrecht then .nein else
       .ofBool ((match wert with
         | .euroCent c => decide (c ≤ 100000)
         | .schillingGroschen g => decide (g * 10000 ≤ 100000 * 137603)) && Datum.lt (Datum.plusJahre eintragung 40) pruefung)
-  else if !neuesRecht .jaenner1985 pruefung then .offen
+  else if !neuesRecht .april1976 pruefung then .offen
   else
     let grenze := if neuesRecht .august1989 pruefung then (if wiederkehrend then 50000 else 150000) else (if wiederkehrend then 30000 else 100000)
-    .ofBool (bisSchilling wert grenze && Datum.lt eintragung ⟨1945, 5, 1⟩)
+    Wertung.und lediglichWirtschaftlich (.ofBool (bisSchilling wert grenze && Datum.lt eintragung ⟨1945, 5, 1⟩))
 
 /-- § 131 Abs 3: Braucht es zur Löschung eines Pfandrechtes nach lit c die Zustimmung des Eigentümers (§ 469 ABGB)? Nein; sonst sagt Abs 3 nichts.
     @key 10001941/p131/abs3 -/
@@ -171,14 +178,14 @@ def anfechtbar132 (entscheidungUeberEinleitungOderDurchfuehrung : Bool) : Wertun
 /-- § 130. -/
 theorem unzulaessig130_beispiele :
     loeschungUnzulaessig130 false .ja = .nein ∧ loeschungUnzulaessig130 true .ja = .ja ∧ loeschungUnzulaessig130 true .offen = .offen ∧
-      loeschungUnzulaessig130 true .nein = .nein ∧ antragsrecht130 true = .nein ∧ antragsrecht130 false = .offen := by decide
+      loeschungUnzulaessig130 true .nein = .nein ∧ antragsrecht130 = .nein := by decide
 
 /-- § 131 Abs 1 und 2. -/
 theorem gegenstandslos131_beispiele :
     gegenstandslos131 .nein .nein .ja .nein = .ja ∧ gegenstandslos131 .ja .nein .nein .nein = .ja ∧ gegenstandslos131 .nein .ja .nein .nein = .ja ∧
       gegenstandslos131 .nein .nein .nein .ja = .ja ∧ gegenstandslos131 .nein .nein .nein .nein = .nein ∧
-      gegenstandslos131 .offen .nein .nein .nein = .offen ∧ loeschungGegenstandslos131 .ja false = .ja ∧ loeschungGegenstandslos131 .ja true = .nein ∧
-      loeschungGegenstandslos131 .offen false = .offen := by decide
+      gegenstandslos131 .offen .nein .nein .nein = .offen ∧ loeschungGegenstandslos131 .ja false = .ja ∧ loeschungGegenstandslos131 .ja true = .offen ∧
+      loeschungGegenstandslos131 .offen false = .offen ∧ loeschungGegenstandslos131 .nein true = .nein ∧ loeschungGegenstandslos131 .offen true = .offen := by decide
 
 /-- § 131 Abs 2: „soweit“. -/
 theorem gegenstandsloserBetrag131_beispiele :
@@ -186,28 +193,32 @@ theorem gegenstandsloserBetrag131_beispiele :
 
 /-- § 131 Abs 2 lit c, geltende Fassung: beide Grenzen (1 000 Euro, mehr als 40 Jahre). -/
 theorem pfandrechtKlein131_beispiele :
-    pfandrechtKlein131 true false (.euroCent 100000) ⟨1980, 1, 1⟩ ⟨2024, 1, 1⟩ = .ja ∧
-      pfandrechtKlein131 true false (.euroCent 100001) ⟨1980, 1, 1⟩ ⟨2024, 1, 1⟩ = .nein ∧
-      pfandrechtKlein131 true false (.euroCent 1) ⟨1984, 1, 1⟩ ⟨2024, 1, 1⟩ = .nein ∧
-      pfandrechtKlein131 true false (.euroCent 1) ⟨1983, 12, 31⟩ ⟨2024, 1, 1⟩ = .ja ∧
-      pfandrechtKlein131 false false (.euroCent 1) ⟨1900, 1, 1⟩ ⟨2024, 1, 1⟩ = .nein ∧
-      pfandrechtKlein131 true false (.schillingGroschen 1376030) ⟨1960, 1, 1⟩ ⟨2024, 1, 1⟩ = .ja ∧
-      pfandrechtKlein131 true false (.schillingGroschen 1376031) ⟨1960, 1, 1⟩ ⟨2024, 1, 1⟩ = .nein := by decide
+    pfandrechtKlein131 true false .ja (.euroCent 100000) ⟨1980, 1, 1⟩ ⟨2024, 1, 1⟩ = .ja ∧
+      pfandrechtKlein131 true false .ja (.euroCent 100001) ⟨1980, 1, 1⟩ ⟨2024, 1, 1⟩ = .nein ∧
+      pfandrechtKlein131 true false .ja (.euroCent 1) ⟨1984, 1, 1⟩ ⟨2024, 1, 1⟩ = .nein ∧
+      pfandrechtKlein131 true false .ja (.euroCent 1) ⟨1983, 12, 31⟩ ⟨2024, 1, 1⟩ = .ja ∧
+      pfandrechtKlein131 false false .ja (.euroCent 1) ⟨1900, 1, 1⟩ ⟨2024, 1, 1⟩ = .nein ∧
+      pfandrechtKlein131 true false .ja (.schillingGroschen 1376030) ⟨1960, 1, 1⟩ ⟨2024, 1, 1⟩ = .ja ∧
+      pfandrechtKlein131 true false .ja (.schillingGroschen 1376031) ⟨1960, 1, 1⟩ ⟨2024, 1, 1⟩ = .nein := by decide
 
-/-- § 131 Abs 2 lit c, frühere Fassungen: Stichtage, Schillinggrenzen und der 1. Mai 1945. -/
+/-- § 131 Abs 2 lit c, frühere Fassungen: Stichtage, Schillinggrenzen, die Wertung ‚lediglich wirtschaftlich‘ und der 1. Mai 1945. -/
 theorem pfandrechtKlein131_alt :
-    pfandrechtKlein131 false false (.schillingGroschen 150000) ⟨1945, 4, 30⟩ ⟨2012, 4, 30⟩ = .ja ∧
-      pfandrechtKlein131 false false (.schillingGroschen 150001) ⟨1945, 4, 30⟩ ⟨2012, 4, 30⟩ = .nein ∧
-      pfandrechtKlein131 false false (.schillingGroschen 150000) ⟨1945, 5, 1⟩ ⟨2012, 4, 30⟩ = .nein ∧
-      pfandrechtKlein131 false true (.schillingGroschen 50000) ⟨1940, 1, 1⟩ ⟨1989, 8, 1⟩ = .ja ∧
-      pfandrechtKlein131 false true (.schillingGroschen 50001) ⟨1940, 1, 1⟩ ⟨1989, 8, 1⟩ = .nein ∧
-      pfandrechtKlein131 false false (.schillingGroschen 100000) ⟨1940, 1, 1⟩ ⟨1989, 7, 31⟩ = .ja ∧
-      pfandrechtKlein131 false false (.schillingGroschen 100001) ⟨1940, 1, 1⟩ ⟨1989, 7, 31⟩ = .nein ∧
-      pfandrechtKlein131 false true (.schillingGroschen 30000) ⟨1940, 1, 1⟩ ⟨1989, 7, 31⟩ = .ja ∧
-      pfandrechtKlein131 false true (.schillingGroschen 30001) ⟨1940, 1, 1⟩ ⟨1989, 7, 31⟩ = .nein ∧
-      pfandrechtKlein131 false false (.euroCent 10900) ⟨1940, 1, 1⟩ ⟨2008, 1, 1⟩ = .ja ∧
-      pfandrechtKlein131 false false (.euroCent 10901) ⟨1940, 1, 1⟩ ⟨2008, 1, 1⟩ = .nein ∧
-      pfandrechtKlein131 false false (.schillingGroschen 1) ⟨1940, 1, 1⟩ ⟨1984, 12, 31⟩ = .offen := by decide
+    pfandrechtKlein131 false false .ja (.schillingGroschen 150000) ⟨1945, 4, 30⟩ ⟨2012, 4, 30⟩ = .ja ∧
+      pfandrechtKlein131 false false .ja (.schillingGroschen 150001) ⟨1945, 4, 30⟩ ⟨2012, 4, 30⟩ = .nein ∧
+      pfandrechtKlein131 false false .ja (.schillingGroschen 150000) ⟨1945, 5, 1⟩ ⟨2012, 4, 30⟩ = .nein ∧
+      pfandrechtKlein131 false true .ja (.schillingGroschen 50000) ⟨1940, 1, 1⟩ ⟨1989, 8, 1⟩ = .ja ∧
+      pfandrechtKlein131 false true .ja (.schillingGroschen 50001) ⟨1940, 1, 1⟩ ⟨1989, 8, 1⟩ = .nein ∧
+      pfandrechtKlein131 false false .ja (.schillingGroschen 100000) ⟨1940, 1, 1⟩ ⟨1989, 7, 31⟩ = .ja ∧
+      pfandrechtKlein131 false false .ja (.schillingGroschen 100001) ⟨1940, 1, 1⟩ ⟨1989, 7, 31⟩ = .nein ∧
+      pfandrechtKlein131 false true .ja (.schillingGroschen 30000) ⟨1940, 1, 1⟩ ⟨1989, 7, 31⟩ = .ja ∧
+      pfandrechtKlein131 false true .ja (.schillingGroschen 30001) ⟨1940, 1, 1⟩ ⟨1989, 7, 31⟩ = .nein ∧
+      pfandrechtKlein131 false false .ja (.euroCent 10900) ⟨1940, 1, 1⟩ ⟨2008, 1, 1⟩ = .ja ∧
+      pfandrechtKlein131 false false .ja (.euroCent 10901) ⟨1940, 1, 1⟩ ⟨2008, 1, 1⟩ = .nein ∧
+      pfandrechtKlein131 false false .ja (.schillingGroschen 1) ⟨1940, 1, 1⟩ ⟨1976, 3, 31⟩ = .offen ∧
+      pfandrechtKlein131 false false .ja (.schillingGroschen 100000) ⟨1940, 1, 1⟩ ⟨1976, 4, 1⟩ = .ja ∧
+      pfandrechtKlein131 false false .nein (.schillingGroschen 1) ⟨1940, 1, 1⟩ ⟨2000, 1, 1⟩ = .nein ∧
+      pfandrechtKlein131 false false .offen (.schillingGroschen 1) ⟨1940, 1, 1⟩ ⟨2000, 1, 1⟩ = .offen ∧
+      pfandrechtKlein131 false false .offen (.schillingGroschen 150001) ⟨1940, 1, 1⟩ ⟨2000, 1, 1⟩ = .nein := by decide
 
 /-- § 131 Abs 3 und § 132. -/
 theorem zustimmung131_und_einleitung132 :

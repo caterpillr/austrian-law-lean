@@ -26,8 +26,8 @@ Zitate:
   * § 124 Satz 3: „Eine Verständigung des Rekurrenten ist nicht erforderlich.“
   * § 124 Satz 4: „Eine Rekursbeantwortung ist nicht zulässig.“
 
-Frühere Fassungen (am RIS gelesen): § 122 Abs 1 hatte bis 31. Dezember 2004 (`NOR12025637`) keinen Satz 2; er ließ den Rekurs „auch mündlich zu Protokoll“ zu
-(so bis 30. Juni 2009, `NOR40047037` ab 2005). § 124 hatte bis 31. Dezember 2004 (`NOR12025639`) keinen Satz 4.
+Frühere Fassungen (am RIS gelesen): § 122 Abs 1 hatte bis 31. Dezember 2004 (`NOR12025637`) keinen Satz 2. Abs 3 Satz 2 ließ den Rekurs „auch mündlich zu Protokoll“
+zu (so bis 30. Juni 2009, `NOR40047037` ab 2005). § 124 hatte bis 31. Dezember 2004 (`NOR12025639`) keinen Satz 4.
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -78,7 +78,13 @@ VwGH zu § 122:
 ## Annahmen
 
 * Die Zustellung ist der Tag, an dem die Zustellung bewirkt ist (oder als bewirkt gilt, § 119 Abs 2). Der Einlangenstag ist der beim Erstgericht (§ 81 Abs 2).
-* Der Zeitraum des § 123 Abs 1 wird unabhängig vom Zustellungsjahr angewendet; die ältesten gelesenen Fassungen (ab 1. Jänner 1994) lauten gleich, frühere sind nicht geprüft.
+* Der Zeitraum des § 123 Abs 1 wird unabhängig vom Zustellungsjahr angewendet; `NOR12025638` steht laut RIS seit 11. Juni 1955 unverändert.
+* Übergang 2005: BGBl. I Nr. 112/2003, Art. XXXII § 1 (in Kraft am 1. Jänner 2005, keine eigene Regel für das GBG); für die Abänderung nach §§ 72 bis 77 AußStrG
+  gilt § 203 Abs 8 AußStrG: Datum der Entscheidung erster Instanz. Übergang 2009: BGBl. I Nr. 52/2009, Art. 16 Abs 1 (in Kraft am 1. Juli 2009).
+
+## Mutationstest
+
+Nach den Review-Befunden mit `tools/mutiere.py -j 1`, nur die geänderten Definitionen: `anfechtungZulaessig122`, 5 Mutanten, 5 gültig, 5 getötet, 0 überlebt.
 
 ## Nicht modelliert
 
@@ -174,13 +180,14 @@ inductive Anfechtung122 where
   | anderesRechtsmittel
   deriving DecidableEq, Repr
 
-/-- § 122 Abs 1: Nur der Rekurs ist zulässig; die Abänderung (§§ 72 bis 77 AußStrG) kann seit 1. Jänner 2005 nicht beantragt werden (davor: nicht geregelt).
+/-- § 122 Abs 1: Nur der Rekurs ist zulässig; die Abänderung (§§ 72 bis 77 AußStrG) kann nicht beantragt werden, wenn die Entscheidung erster Instanz nach dem
+    31. Dezember 2004 liegt (§ 203 Abs 8 AußStrG; davor gab es die §§ 72 bis 77 nicht: nicht geregelt).
     @key 10001941/p122/abs1/satz1
     @key 10001941/p122/abs1/satz2 -/
-def anfechtungZulaessig122 (art : Anfechtung122) (tag : Datum) : Wertung :=
+def anfechtungZulaessig122 (art : Anfechtung122) (ersteInstanz : Datum) : Wertung :=
   match art with
   | .rekurs => .ja
-  | .abaenderungsantrag => if neuesRecht .jaenner2005 tag then .nein else .offen
+  | .abaenderungsantrag => if neuesRecht .jaenner2005 ersteInstanz then .nein else .offen
   | .anderesRechtsmittel => .nein
 
 /-- § 122 Abs 2: Darf das Vorbringen im Rekurs berücksichtigt werden? Neue Angaben und neue Urkunden nicht; für anderes sagt Abs 2 nichts.
@@ -213,8 +220,9 @@ def verzoegerungsbeschwerdeDirekt122 : Instanz122 → Wertung
   | .zweite => .ja
   | .dritte => .ja
 
-/-- § 122 alter Fassung: War der mündliche Rekurs zu Protokoll zulässig? Vor dem 1. Juli 2009 ja; danach sagt die Bestimmung nichts.
-    @key 10001941/p122/abs1/satz1 -/
+/-- § 122 Abs 3 Satz 2 alter Fassung (`NOR12025637`, `NOR40047037`): War der mündliche Rekurs zu Protokoll zulässig? Vor dem 1. Juli 2009 ja; danach sagt die
+    Bestimmung nichts.
+    * Keine Stelle der geltenden Fassung. -/
 def muendlichZuProtokoll122 (tag : Datum) : Wertung := if neuesRecht .juli2009 tag then .offen else .ja
 
 /-! ## § 124 -/

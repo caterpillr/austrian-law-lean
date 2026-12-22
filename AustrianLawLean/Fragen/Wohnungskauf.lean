@@ -172,16 +172,18 @@ theorem rekursfrist_grundbuch :
 
 open GBG.Bereinigung GBG.Loeschungsverfahren in
 /-- **Frage:** Im Grundbuch meines Hauses steht noch ein uraltes Pfandrecht über einen kleinen Betrag. Wie werde ich so ein gegenstandsloses Recht los?
-    **Antwort:** Sie können beim Grundbuchsgericht anregen, es von Amts wegen zu löschen; ein Recht darauf haben Sie nicht, und gegen die Ablehnung gibt es kein
-    Rechtsmittel (§§ 131 und 132 GBG). Gegenstandslos ist ein Recht zum Beispiel, wenn es nicht (mehr) besteht oder verjährt ist, ein Pfandrecht auch dann, wenn es
+    **Antwort:** Der gewöhnliche Weg: Ist die Schuld bezahlt, lassen Sie sich vom Gläubiger eine Löschungserklärung mit beglaubigter Unterschrift geben und beantragen
+    damit selbst beim Grundbuchsgericht die Löschung. Geht das nicht (etwa weil der Gläubiger nicht mehr zu finden ist), können Sie beim Grundbuchsgericht anregen, das
+    Recht von Amts wegen zu löschen; ein Recht darauf haben Sie nicht, und gegen die Ablehnung gibt es kein Rechtsmittel (§§ 131 und 132 GBG). Die folgenden Aussagen
+    gelten für ein Pfandrecht; als Wert zählt dabei der heutige Betrag der gesicherten Forderung. Gegenstandslos ist ein Recht zum Beispiel, wenn es nicht (mehr) besteht oder verjährt ist, ein Pfandrecht auch dann, wenn es
     höchstens 1 000 Euro wert ist und seit mehr als 40 Jahren eingetragen ist (§ 131 Abs 2). Ohne eindeutigen Nachweis kündigt das Gericht dem Berechtigten die
     Löschung an; widerspricht er rechtzeitig, braucht es einen rechtskräftigen Beschluss (§ 133). Ist das Grundbuch wegen einer späteren außerbücherlichen Änderung
     unrichtig, kommt außerdem ein Antrag auf Berichtigung nach § 136 in Betracht. Das Beispiel prüft ein Pfandrecht über 500 Euro, eingetragen 1975, im Jahr 2026.
     Stand: 22. Dezember 2026. -/
 theorem altes_pfandrecht_loswerden :
-    pfandrechtKlein131 true false (.euroCent 50000) ⟨1975, 5, 1⟩ ⟨2026, 3, 1⟩ = .ja ∧
-      pfandrechtKlein131 true false (.euroCent 150000) ⟨1975, 5, 1⟩ ⟨2026, 3, 1⟩ = .nein ∧
-      antragsrecht130 true = .nein ∧ anfechtbar132 true = .nein ∧
+    pfandrechtKlein131 true false .offen (.euroCent 50000) ⟨1975, 5, 1⟩ ⟨2026, 3, 1⟩ = .ja ∧
+      pfandrechtKlein131 true false .offen (.euroCent 150000) ⟨1975, 5, 1⟩ ⟨2026, 3, 1⟩ = .nein ∧
+      antragsrecht130 = .nein ∧ anfechtbar132 true = .nein ∧
       loeschung133 false false .nichtZugestellt = .beschlussNoetig ∧
       loeschung133 false false (.zugestellt ⟨2026, 3, 2⟩ (some ⟨2026, 3, 2⟩) ⟨2026, 4, 1⟩) = .beschlussNoetig ∧
       loeschung133 false false (.zugestellt ⟨2026, 3, 2⟩ none ⟨2026, 4, 1⟩) = .loeschen := by

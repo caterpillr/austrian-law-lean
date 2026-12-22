@@ -90,6 +90,10 @@ Keine dokumentierte Abweichung zwischen Wortlaut und Rechtsprechung in den gerec
 * Ob eine Urkunde einen ‚gerichtlich vollziehbaren Ausspruch‘ enthält, ist eine `Wertung`.
 * Die Vollmacht, die nach dem Ansuchen ausgestellt ist, wird nicht bewertet (offen).
 
+## Mutationstest
+
+Nach den Review-Befunden mit `tools/mutiere.py -j 1`, nur die geänderten Definitionen: `vollmachtGenuegt`, 29 Mutanten, 28 gültig, 28 getötet, 0 überlebt, 1 ungültig.
+
 ## Nicht modelliert
 
 Staatsverträge über die Beglaubigung (§ 31 Abs 3 Satz 1), die Erklärung des Justizministeriums über ausländische
@@ -158,10 +162,10 @@ def vollmachtGenuegt (gegenMachtgeber : Bool) (art : Vollmachtsart) (ausgestellt
     | .bestimmtesGeschaeft => .ja
     | .allgemein => nachAlter
     | .vorsorgevollmacht =>
-      if Datum.lt ansuchen ⟨2009, 1, 1⟩ then nachAlter
-      else if Datum.lt ausgestellt ⟨2009, 1, 1⟩ then (if nachAlter = .ja then .ja else .offen)
+      if !neuesRecht .jaenner2009 ansuchen then nachAlter
+      else if !neuesRecht .jaenner2009 ausgestellt then (if nachAlter = .ja then .ja else .offen)
       else .ja
-    | .gewaehlteErwachsenenvertretung => if Datum.lt ansuchen ⟨2018, 8, 1⟩ then nachAlter else .ja
+    | .gewaehlteErwachsenenvertretung => if !neuesRecht .august2018 ansuchen then nachAlter else .ja
 
 /-- Wo die Aufsandungserklärung steht (§ 32 Abs 2). -/
 inductive Erklaerungsort where

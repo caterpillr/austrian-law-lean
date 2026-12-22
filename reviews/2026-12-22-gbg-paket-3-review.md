@@ -172,3 +172,25 @@ Klasse 1: 3 · Klasse 2: 7 · Klasse 3: 1 · Klasse 4: 6
 * B15 (4): Übergangsvorschriften 2005/2009 nicht angeführt.
 * B16 (4): „einmal für alle Module“ und „Abs 5“ statt Abs 6.
 * B17 (4): Laienantwort ohne den gewöhnlichen Löschungsweg.
+
+## Behebung
+
+Alle Befunde am Normtext geprüft (RIS, BGBl. I Nr. 112/2003 Art XXXII § 1 und BGBl. I Nr. 52/2009 Art 16); alle tragen.
+
+* B1: behoben: `revisionsrekursUnzulaessig62Abs3` mit Daten beider Instanzen (2005 erste, 2009 zweite), Grenztage auch gemischt; `anfechtungZulaessig122` knüpft an die erste Instanz.
+* B2: behoben: ‚lediglich wirtschaftlich‘ als Wertung in `pfandrechtKlein131`.
+* B3: behoben: eigene Fälle `einleitungOderDurchfuehrung132` und `anmerkungsanordnung133` ohne Rechtsmittel; `rechtsmittel_wie_132_und_133`.
+* B4: behoben: Verfahrenshilfe und Dritterwerb durchgereicht; `revisionsfrist_und_rekursfrist_einig`.
+* B5: behoben: Datum der zweiten Instanz in `rekursanmerkungLoeschen125`, `zurueckweisungDurchVorinstanz126`, `massnahme129` über `aenderungAnzuwenden125`; alte Fassungen gerechnet; § 129 Abs 1 ist unverändert (kein Datum).
+* B6: behoben: `wiederherstellungsklage135` mit `klagerecht63`; der Tag an Stelle des Ansuchens (§ 64) ist Eingabe, ohne ihn offen.
+* B7: behoben: bestehende Haupteinlage ist Eingabe; bei mehreren ohne sie `none`.
+* B8: behoben: `maengel`, `einverleibbar`, `vormerkbar35` erhalten den Tag der maßgeblichen Unterfertigung (`massgeblicheUnterfertigung137`); Aufrufer rechnen unverändert; `maengel_nach_massgeblicher_unterfertigung`.
+* B9: behoben: Stichtag `april1976`.
+* B10: behoben: nach abgewiesener Rechtfertigung `offen`, wenn aus anderem Grund gegenstandslos (oder offen), `nein` nur, wenn nicht gegenstandslos.
+* B11: behoben: Parameter gestrichen.
+* B12: behoben: Zitat RS0061010 bis zum Ende der tragenden Aussage.
+* B13: behoben: Befund neu gefasst, ohne Umkehrschluss.
+* B14: behoben: `muendlichZuProtokoll122` ohne `@key`, als alte Fassung bezeichnet.
+* B15: behoben: Übergangsvorschriften 2005 und 2009 in Modulköpfen und Paketbericht angeführt.
+* B16: behoben: `Urkundennachweis` über `neuesRecht`; Docstrings nennen Abs 6 Z 1 und 2; Kopfsatz auf die Stichtage der Novellen eingeschränkt.
+* B17: behoben: gewöhnlicher Weg zuerst, Annahmen (Pfandrecht, heutiger Betrag) genannt.

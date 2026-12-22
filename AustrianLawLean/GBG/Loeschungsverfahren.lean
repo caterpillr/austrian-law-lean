@@ -2,6 +2,8 @@ import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.GBG.Grundbuchsfristen
 import AustrianLawLean.GBG.Streitanmerkung
+import AustrianLawLean.GBG.Loeschungsklage
+import AustrianLawLean.GBG.Bereinigung
 
 /-!
 # Löschungsverfahren bei gegenstandslosen Eintragungen und Wiederherstellung (GBG §§ 133 bis 135)
@@ -45,13 +47,16 @@ Abgefragt am 22. Dezember 2026 (RIS Justiz): § 133 zwei Treffer, § 134 sechs, 
 * § 133, OGH **RS0062313** (`ECLI:AT:OGH0002:1995:RS0062313`): Verbotsanmerkung nach Übereignung, nur zitiert. »Eine einstweilige Verfügung bleibt zwar aufrecht, solange sie nicht vom erlassenden Gericht aufgehoben wird (oder aus anderen Gründen außer Kraft tritt); richtet sich jedoch das einstweilige Veräußerungsverbot und Belastungsverbot zufolge einer unbedingt rechtswirksamen Übereignung der verbotsbetroffenen Liegenschaft nicht mehr gegen den Liegenschaftseigentümer (sondern ausschließlich gegen dessen Vormann), steht der den Grundbuchstand berichtigenden Löschung der Verbotsanmerkung gemäß § 57 Abs 1 GBG nichts im Wege. Die in 5 Ob 16/94 zum Ausdruck gebrachte Rechtsmeinung, eine derartige Anmerkung habe bis zur Aufhebung der einstweiligen Verfügung durch das sie erlassende Gericht im Grundbuch zu bleiben, kann nicht aufrechterhalten werden.«
 * § 133, OGH **RS0060947** (`ECLI:AT:OGH0002:1954:RS0060947`): Zur GBGNov 1942 (Verständigung), nur zitiert. »(Zur GBGNov 1942) Selbst wenn das Erstgericht sich im Sinne der §§ 2, 4 Abs 1 lit a GBGNov 1942 im Recht für befugt halten konnte, Belastungen nicht zu übertragen, so hätte es doch die infolge der Eintragung Berechtigten, allenfalls einen Kurator, von der lastenfreien Übertragung verständigen und ihnen damit Gelegenheit geben sollen, die lastenfreie Abschreibung zu bekämpfen.«
 
-Die Rechtssätze RS0060962 und RS0060928 (Unanfechtbarkeit der Ablehnung) stehen in `GBG.Bereinigung`.
+Die Rechtssätze RS0060962 und RS0060928 (Unanfechtbarkeit der Ablehnung) stehen in `GBG.Bereinigung`; `rechtsmittel134` führt die Entscheidungen nach § 132 Abs 2 und
+die Anmerkungsanordnungen nach § 133 Abs 2 deshalb als eigene Fälle ohne Rechtsmittel (`rechtsmittel_wie_132_und_133`).
 
 ## Spannungen
 
 **Wortlautfragen** (nicht als Spannung geführt):
 * § 135 verweist „sinngemäß“ auf die §§ 61 ff. Gelesen wird: Statt der Klage wegen Ungültigkeit steht die Klage auf Wiederherstellung; die übrigen Voraussetzungen der
-  Streitanmerkung gelten (`streitanmerkung135`).
+  Streitanmerkung gelten (`streitanmerkung135`). Die Fristen der §§ 63 und 64 gegen Dritte gelten ebenso (`wiederherstellungsklage135`); § 64 läuft ab dem Ansuchen
+  um die angefochtene Einverleibung, ein solches gibt es bei der amtswegigen Löschung nicht. Welcher Tag an seine Stelle tritt, sagt das Gesetz nicht (Eingabe
+  `tagStattAnsuchen64`, ohne sie offen).
 * § 133 Abs 1 lit b: Ob der Endtag der vom Gericht gesetzten Widerspruchsfrist auf den Werktag rückt, hängt davon ab, ob die Frist kalendermäßig festgesetzt ist;
   gerechnet wird wie bei anderen Fristen (`fristGB`).
 
@@ -64,9 +69,14 @@ Die Rechtssätze RS0060962 und RS0060928 (Unanfechtbarkeit der Ablehnung) stehen
 
 * Die gerichtlich bestimmte Widerspruchsfrist ist durch ihren letzten Tag angegeben.
 
+## Mutationstest
+
+Nach den Review-Befunden mit `tools/mutiere.py -j 1`, nur die geänderten Definitionen: `rechtsmittel134`, `wiederherstellungsklage135`, 14 Mutanten, 12 gültig, 12 getötet, 0 überlebt, 2 ungültig.
+
 ## Nicht modelliert
 
-Die Vorschriften des dritten Hauptstückes, auf die § 134 sinngemäß verweist, und die Einzelheiten der Wiederherstellungsklage nach §§ 61 ff.
+Die Vorschriften des dritten Hauptstückes, auf die § 134 sinngemäß verweist, und die übrigen Einzelheiten der Wiederherstellungsklage nach §§ 61 ff (die
+Verjährung gegen die unmittelbar begünstigte Person, § 62).
 
 
 Keine Rechtsauskunft. Siehe README.
@@ -80,6 +90,8 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.GBG.Grundbuchsfristen (fristGB)
 open AustrianLawLean.GBG.Streitanmerkung (streitanmerkung61)
+open AustrianLawLean.GBG.Loeschungsklage (Klagerecht klagerecht63)
+open AustrianLawLean.GBG.Bereinigung (anfechtbar132)
 
 /-! ## § 133 Abs 1 -/
 
@@ -156,6 +168,11 @@ inductive Entscheidung134 where
   | loeschungUnzulaessig130
   | loeschungsankuendigung
   | aufhebungEinesLoeschungsbeschlussesDurchRekursgericht
+  /-- Ob das Löschungsverfahren einzuleiten und durchzuführen ist (§ 132 Abs 2). -/
+  | einleitungOderDurchfuehrung132
+  /-- Anordnung der Anmerkung der Einleitung oder ihrer Löschung (§ 133 Abs 2). -/
+  | anmerkungsanordnung133
+  /-- Alle übrigen Entscheidungen im Verfahren. -/
   | sonstige
   deriving DecidableEq, Repr
 
@@ -167,7 +184,8 @@ inductive Rechtsmittel134 where
   deriving DecidableEq, Repr
 
 /-- § 134 lit d: Anordnungen der Löschung gegenstandsloser (und, RS0060911, unzulässiger) Eintragungen nach dem Grundbuchsrecht, die Ankündigung ohne Rechtsmittel,
-    die Aufhebung eines Löschungsbeschlusses durch das Rekursgericht unanfechtbar (RS0060986), alles andere nach dem Außerstreitrecht.
+    die Aufhebung eines Löschungsbeschlusses durch das Rekursgericht unanfechtbar (RS0060986), die Entscheidung über Einleitung und Durchführung (§ 132 Abs 2) und die
+    Anmerkungsanordnungen (§ 133 Abs 2 Satz 5) ohne Rechtsmittel, alle übrigen nach dem Außerstreitrecht (RS0060942).
     @key 10001941/p134/litd/satz1
     @key 10001941/p134/litd/satz2 -/
 def rechtsmittel134 : Entscheidung134 → Rechtsmittel134
@@ -175,14 +193,43 @@ def rechtsmittel134 : Entscheidung134 → Rechtsmittel134
   | .loeschungUnzulaessig130 => .grundbuchsrecht
   | .loeschungsankuendigung => .keines
   | .aufhebungEinesLoeschungsbeschlussesDurchRekursgericht => .keines
+  | .einleitungOderDurchfuehrung132 => .keines
+  | .anmerkungsanordnung133 => .keines
   | .sonstige => .ausserstreitrecht
 
 /-! ## § 135 -/
 
-/-- § 135 Satz 1: Kann die Wiederherstellung im Prozessweg begehrt werden? Wenn die nach §§ 131 ff bewilligte Löschung ein bücherliches Recht verletzt.
-    @key 10001941/p135/t1/satz1 -/
-def wiederherstellungsklage135 (imBuecherlichenRechtVerletztDurchLoeschung : Bool) : Wertung :=
-  if imBuecherlichenRechtVerletztDurchLoeschung then .ja else .offen
+/-- Die Lage gegen eine dritte Person, die nach der Löschung weitere bücherliche Rechte erworben hat (Eingaben wie bei `klagerecht63`, §§ 63 und 64 sinngemäß). -/
+structure Dritter135 where
+  /-- Vor der Streitanmerkung erworben. -/
+  erworbenVorStreitanmerkung : Bool
+  /-- Von der Löschung vorschriftsmäßig verständigt. -/
+  verstaendigt : Bool
+  /-- Ende der Rekursfrist gegen die Löschung (bei Verständigung). -/
+  rekursfristEnde : Datum
+  /-- Einlangen des Gesuches um Streitanmerkung; `none`: keines. -/
+  anmerkungsgesuch : Option Datum
+  /-- Der Tag, der bei § 64 an die Stelle des Ansuchens um die Eintragung tritt (ohne Verständigung); `none`: nicht bestimmt. -/
+  tagStattAnsuchen64 : Option Datum
+  /-- Tag der Klage. -/
+  klage : Datum
+  /-- Guter Glaube der dritten Person. -/
+  guterGlaube : Wertung
+  deriving DecidableEq, Repr
+
+/-- § 135 Satz 1 und 2: Steht die Klage auf Wiederherstellung noch offen? Sagt Satz 1 nichts (kein bücherliches Recht verletzt), offen. Ohne Dritte keine Frist der
+    §§ 63 und 64 (`nichtVerfristet`); gegen Dritte gelten sie sinngemäß. Fehlt bei unterbliebener Verständigung der Tag, ab dem die drei Jahre laufen, bleibt es offen
+    (gegen schlechtgläubige Dritte läuft keine Frist).
+    @key 10001941/p135/t1/satz1
+    @key 10001941/p135/t1/satz2 -/
+def wiederherstellungsklage135 (imBuecherlichenRechtVerletztDurchLoeschung : Bool) (gegenDritten : Option Dritter135) : Klagerecht :=
+  if !imBuecherlichenRechtVerletztDurchLoeschung then .offen
+  else match gegenDritten with
+    | none => .nichtVerfristet
+    | some d =>
+      if d.erworbenVorStreitanmerkung && !d.verstaendigt && d.tagStattAnsuchen64.isNone then
+        (if d.guterGlaube = .nein then .nichtVerfristetGegenSchlechtglaeubige else .offen)
+      else klagerecht63 d.erworbenVorStreitanmerkung d.verstaendigt d.rekursfristEnde d.anmerkungsgesuch (d.tagStattAnsuchen64.getD d.klage) d.klage d.guterGlaube
 
 /-- § 135 Satz 2: Die Streitanmerkung nach §§ 61 ff für diese Klage, wie bei § 61, aber mit der Wiederherstellung an Stelle der Ungültigkeit.
     @key 10001941/p135/t1/satz2 -/
@@ -215,12 +262,32 @@ theorem zustellung134_beispiele :
 theorem rechtsmittel134_beispiele :
     rechtsmittel134 .loeschungsanordnungGegenstandslos = .grundbuchsrecht ∧ rechtsmittel134 .loeschungUnzulaessig130 = .grundbuchsrecht ∧
       rechtsmittel134 .loeschungsankuendigung = .keines ∧ rechtsmittel134 .aufhebungEinesLoeschungsbeschlussesDurchRekursgericht = .keines ∧
+      rechtsmittel134 .einleitungOderDurchfuehrung132 = .keines ∧ rechtsmittel134 .anmerkungsanordnung133 = .keines ∧
       rechtsmittel134 .sonstige = .ausserstreitrecht := by decide
+
+/-- `rechtsmittel134`, `anfechtbar132` und `anmerkungsanordnung133` beantworten dieselbe Frage nicht verschieden: Gegen die Entscheidung über Einleitung und
+    Durchführung und gegen die Anordnung der Anmerkung oder ihrer Löschung gibt es kein Rechtsmittel. -/
+theorem rechtsmittel_wie_132_und_133 :
+    (rechtsmittel134 .einleitungOderDurchfuehrung132 = .keines ∧ anfechtbar132 true = .nein) ∧
+      (rechtsmittel134 .anmerkungsanordnung133 = .keines ∧ (anmerkungsanordnung133 true).2 = .nein) := by decide
 
 /-- § 135: beide Bedingungen der Streitanmerkung werden geprüft. -/
 theorem wiederherstellung135_beispiele :
-    wiederherstellungsklage135 true = .ja ∧ wiederherstellungsklage135 false = .offen ∧ streitanmerkung135 true true true true = .ja ∧
+    streitanmerkung135 true true true true = .ja ∧
       streitanmerkung135 false true true true = .nein ∧ streitanmerkung135 true false true true = .nein ∧
       streitanmerkung135 true true false true = .nein ∧ streitanmerkung135 true true true false = .nein := by decide
+
+/-- § 135 Satz 2 mit §§ 63 und 64: ohne Dritte keine Frist; gegen eine verständigte dritte Person nur mit rechtzeitiger Anmerkung; ohne Verständigung und ohne
+    bestimmten Tag offen, gegen Schlechtgläubige nicht verfristet; mit dem Tag drei Jahre. -/
+theorem wiederherstellungsklage135_beispiele :
+    wiederherstellungsklage135 false none = .offen ∧ wiederherstellungsklage135 true none = .nichtVerfristet ∧
+      wiederherstellungsklage135 true (some ⟨true, true, ⟨2026, 3, 31⟩, some ⟨2026, 3, 31⟩, none, ⟨2026, 4, 1⟩, .ja⟩) = .nichtVerfristet ∧
+      wiederherstellungsklage135 true (some ⟨true, true, ⟨2026, 3, 31⟩, none, none, ⟨2026, 4, 1⟩, .ja⟩) = .erloschen ∧
+      wiederherstellungsklage135 true (some ⟨false, true, ⟨2026, 3, 31⟩, none, none, ⟨2026, 4, 1⟩, .ja⟩) = .streitanmerkungWirkt ∧
+      wiederherstellungsklage135 true (some ⟨true, false, ⟨2026, 3, 31⟩, none, none, ⟨2026, 4, 1⟩, .ja⟩) = .offen ∧
+      wiederherstellungsklage135 true (some ⟨true, false, ⟨2026, 3, 31⟩, none, none, ⟨2026, 4, 1⟩, .nein⟩) = .nichtVerfristetGegenSchlechtglaeubige ∧
+      wiederherstellungsklage135 true (some ⟨false, false, ⟨2026, 3, 31⟩, none, none, ⟨2026, 4, 1⟩, .ja⟩) = .streitanmerkungWirkt ∧
+      wiederherstellungsklage135 true (some ⟨true, false, ⟨2026, 3, 31⟩, none, some ⟨2023, 3, 1⟩, ⟨2026, 3, 1⟩, .ja⟩) = .nichtVerfristet ∧
+      wiederherstellungsklage135 true (some ⟨true, false, ⟨2026, 3, 31⟩, none, some ⟨2023, 3, 1⟩, ⟨2026, 3, 3⟩, .ja⟩) = .erloschen := by decide
 
 end AustrianLawLean.GBG.Loeschungsverfahren
