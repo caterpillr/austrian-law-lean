@@ -1,3 +1,4 @@
+import AustrianLawLean.EO.Fristart78
 import AustrianLawLean.EO.Gewaltschutz382b
 import AustrianLawLean.SPG.Betretungsverbot
 import AustrianLawLean.ZustG.Sonderzustellung
@@ -73,8 +74,8 @@ Keine mit Rechtssatz: kein gelesener Rechtssatz betrifft die §§ 382f bis 382h 
 
 ## Befunde
 
-* **§ 382f Abs 4 Satz 1 (`kontaktfrist382f_wie_alt`, `kontaktfrist382f_beispiele`):** Die fünf Tage enden für jeden Kalender und Tag wie nach `EO.Gewaltschutz.kontaktfristNachZpo`. Der 24. Dezember ist kein Fall des § 126 Abs 2 ZPO: Bei Erlassung am 19. Dezember 2026 endet die Frist am Donnerstag, 24. Dezember.
-* **§ 382f Abs 4 Satz 2 gegen § 38a Abs 8 SPG (`erstberatung382f_ab_spg`):** Was nach dem SPG rechtzeitig ist (14 Tage ab Kontaktaufnahme), ist es auch nach der EO; die Verschiebung nach § 126 ZPO verlängert nur.
+* **§ 382f Abs 4 Satz 1 (`kontaktfrist382f_wie_alt`, `kontaktfrist382f_beispiele`):** Die fünf Tage enden für jeden Kalender und Tag wie nach `EO.Gewaltschutz.kontaktfristVerschoben`. Der 24. Dezember ist kein gesetzlicher Feiertag: Bei Erlassung am 19. Dezember 2026 endet die Frist am Donnerstag, 24. Dezember.
+* **§ 382f Abs 4 Satz 2 gegen § 38a Abs 8 SPG (`erstberatung382f_ab_spg`):** Was nach dem SPG rechtzeitig ist (14 Tage ab Kontaktaufnahme), ist es auch nach der EO; die Verschiebung an freien Tagen verlängert nur.
 * **§ 382f Abs 2 Satz 3 (`zustellungAntrag382f_beispiele`):** Die Pflicht zur unverzüglichen Zustellung des Antrags hängt am Betretungsverbot, das `SPG.Betretungsverbot.aufrecht` rechnet.
 * **§ 382g (`zustellung382g_ohne_versuch`):** Ist die Befugnis gegeben und die Hinterlegung angeordnet, gilt das Dokument mit dem ersten Tag als zugestellt (§ 23 Abs 4 ZustG).
 
@@ -82,7 +83,7 @@ Keine mit Rechtssatz: kein gelesener Rechtssatz betrifft die §§ 382f bis 382h 
 
 * **Übergangsrecht:** Der Antrag auf die einstweilige Verfügung ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 7 EO, `Uebergang502`). Für ältere Anträge gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht. Den Beratungsauftrag kann das Gericht auch in Verfahren erteilen, die vor dem 1. Juli 2022 eingeleitet wurden (§ 503 EO).
 * Kodierung: ‚können‘ und ‚kann‘ = Befugnis; ‚ist … abzusehen‘ und ‚hat … zu‘ = Pflicht; ‚insbesondere‘ = nicht abschließend (ohne die genannte Bedingung ‚nicht geregelt‘); ‚unverzüglich‘ = Wertung; kein Umkehrschluss, außer ein Text nennt das Ende (‚so lange … bis‘).
-* Tage sind Kalendertage. Die Fünf- und die Vierzehntagefrist des § 382f Abs 4 rechnet das Modul mit § 126 Abs 2 ZPO über § 78 Abs 1 EO (Samstag, Sonntag, Feiertag, Karfreitag). Das ist eine Lesart, dieselbe wie in `EO.Gewaltschutz`: Anwendung des Wortlauts, keine Entscheidung dazu gefunden, ob § 126 ZPO auch für diese vom Gericht aufgetragene Handlung gilt, die keine Prozesshandlung im engen Sinn ist.
+* Tage sind Kalendertage. Die Fünf- und die Vierzehntagefrist des § 382f Abs 4 gelten einer Handlung gegenüber der Beratungsstelle, nicht gegenüber dem Gericht. Das Modell rechnet sie als materielle Fristen (`Fristart78.Art78.materiell`), wie in `EO.Gewaltschutz`: Ein Ende an einem Samstag, Sonntag oder Feiertag rückt nach § 903 Satz 3 ABGB mit Art 5 EuFrÜb auf den nächsten Werktag, am Karfreitag bleibt das offen. Eine Entscheidung zu § 382f Abs 4 ist nicht gefunden. Gegenlesart: Das Gericht trägt die Handlung auf, die Frist ist eine richterliche nach § 126 ZPO über § 78 Abs 1 EO; dann rückte auch der Karfreitag fest.
 * Geeignetheit der Einrichtung, drohende Gefährdung, Minderjährigkeit, Unverzüglichkeit sind Wertungen oder Tatsachen.
 
 ## Mutationstest
@@ -108,7 +109,7 @@ open AustrianLawLean.Grundlagen.Fristende (Fristkalender Regel Ende argKalender)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
 open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
-open AustrianLawLean.EO.Gewaltschutz (Art beratungAuftragbar kontaktfristNachZpo)
+open AustrianLawLean.EO.Gewaltschutz (Art beratungAuftragbar kontaktfristVerschoben)
 open AustrianLawLean.EO.Gewaltschutz382b (le_ende_frueh382e)
 open AustrianLawLean.SPG.Betretungsverbot (Gericht aufrecht beratungRechtzeitig)
 open AustrianLawLean.ZustG.Zustellung (Zustellung)
@@ -190,16 +191,16 @@ def beratungsAuftrag382f (a : Art) (schonTeilgenommen : Bool) : Ausgang :=
   | .privatsphaere => .nichtGeregelt
   | _ => if beratungAuftragbar schonTeilgenommen then .besteht else .nichtGeregelt
 
-/-- **§ 382f Abs 4 Satz 1 mit § 126 Abs 2 ZPO:** Das Ende der fünf Tage zur Kontaktaufnahme ab Erlassung.
+/-- **§ 382f Abs 4 Satz 1 (Fristende):** Das Ende der fünf Tage zur Kontaktaufnahme ab Erlassung. Der Kontakt geht an die Beratungsstelle, nicht an das Gericht: materielle Frist (`Fristart78.Art78.materiell`): Ein Ende an einem Samstag, Sonntag oder Feiertag rückt auf den nächsten Werktag, am Karfreitag bleibt das offen.
     * @key p382f/abs4/satz1 -/
 def kontaktfrist382f (k : Fristkalender) (erlassung : KalenderTag) : Ende :=
-  Regel.zpo126.ende k (erlassung.val.toTag + 5)
+  Fristart78.ende78 .materiell k (erlassung.val.toTag + 5)
 
-/-- **§ 382f Abs 4 Satz 2 mit § 126 Abs 2 ZPO:** Findet die erste Beratung innerhalb von 14 Tagen ab Kontaktaufnahme statt? Eine Beratung vor der Kontaktaufnahme ist unmöglich: none.
+/-- **§ 382f Abs 4 Satz 2:** Findet die erste Beratung innerhalb von 14 Tagen ab Kontaktaufnahme statt? Materielle Frist wie bei Satz 1. Eine Beratung vor der Kontaktaufnahme ist unmöglich: none.
     * @key p382f/abs4/satz2 -/
 def erstberatung382f (k : Fristkalender) (kontakt beratung : KalenderTag) : Option Wertung :=
   if beratung.val.toTag < kontakt.val.toTag then none
-  else some ((Regel.zpo126.ende k (kontakt.val.toTag + 14)).rechtzeitig beratung.val.toTag)
+  else some ((Fristart78.ende78 .materiell k (kontakt.val.toTag + 14)).rechtzeitig beratung.val.toTag)
 
 /-- **§ 382f Abs 5 Satz 1:** Wer trägt die Kosten? Der Bund, für eine Beratung nach Abs 4.
     * @key p382f/abs5/satz1 -/
@@ -345,22 +346,27 @@ theorem beratung382f_beispiele :
     bestaetigungVorlegen382f true true = .besteht ∧ bestaetigungVorlegen382f true false = .nichtGeregelt ∧
     bestaetigungVorlegen382f false true = .nichtGeregelt := by decide
 
-/-- **§ 382f Abs 4 Satz 1 gegen `EO.Gewaltschutz.kontaktfristNachZpo` (für alle Kalender und Tage):** Beide Module geben dasselbe Ende der fünf Tage. -/
+/-- **§ 382f Abs 4 Satz 1 gegen `EO.Gewaltschutz.kontaktfristVerschoben` (für alle Kalender und Tage):** Beide Module geben dasselbe Ende der fünf Tage. -/
 theorem kontaktfrist382f_wie_alt (k : Fristkalender) (e : KalenderTag) :
-    kontaktfrist382f k e = kontaktfristNachZpo k e.val.toTag := rfl
+    kontaktfrist382f k e = kontaktfristVerschoben k e.val.toTag := rfl
 
-/-- **§ 382f Abs 4 Satz 1 mit § 126 Abs 2 ZPO (Beispiele):** Erlassung am Montag, 2. 3. 2026: fünf Tage sind Samstag, 7. 3., also Montag, 9. 3. Erlassung am 19. 12. 2026: Donnerstag, 24. 12. 2026, denn der 24. Dezember ist kein Fall des § 126 Abs 2 ZPO; ebenso 2027 (Freitag). -/
+/-- **§ 382f Abs 4 Satz 1 (Beispiele):** Erlassung am Montag, 2. 3. 2026: fünf Tage sind Samstag, 7. 3., also Montag, 9. 3. Erlassung am 19. 12. 2026: Donnerstag, 24. 12. 2026, denn der 24. Dezember ist kein gesetzlicher Feiertag; ebenso 2027 (Freitag). Erlassung am 29. 3. 2026: rechnerisches Ende am Karfreitag, 3. 4.; ob es auf Dienstag, 7. 4. rückt, ist offen. -/
 theorem kontaktfrist382f_beispiele :
     kontaktfrist382f argKalender (kt 2026 3 2) = .am (kt 2026 3 9).val.toTag ∧
     kontaktfrist382f argKalender (kt 2026 12 19) = .am (kt 2026 12 24).val.toTag ∧
-    kontaktfrist382f argKalender (kt 2027 12 19) = .am (kt 2027 12 24).val.toTag := by decide +kernel
+    kontaktfrist382f argKalender (kt 2027 12 19) = .am (kt 2027 12 24).val.toTag ∧
+    kontaktfrist382f argKalender (kt 2026 3 29) = .offen (kt 2026 4 3).val.toTag (kt 2026 4 7).val.toTag := by decide +kernel
 
-/-- **§ 382f Abs 4 Satz 2 (Beispiele):** Kontakt am 2. 3. 2026: 14 Tage enden am Montag, 16. 3.; der 17. ist verspätet; eine Beratung vor dem Kontakt ist unmöglich. -/
+/-- **§ 382f Abs 4 Satz 2 (Beispiele):** Kontakt am 2. 3. 2026: 14 Tage enden am Montag, 16. 3.; der 17. ist verspätet; eine Beratung vor dem Kontakt ist unmöglich. Kontakt am 24. 11. 2026: das Ende rückt vom Feiertag 8. 12. auf den 9. 12.; Kontakt am 20. 3. 2026: Ende am Karfreitag, 3. 4., eine Beratung am 7. 4. `offen`, am 8. 4. verspätet. -/
 theorem erstberatung382f_beispiele :
     erstberatung382f argKalender (kt 2026 3 2) (kt 2026 3 16) = some .ja ∧
     erstberatung382f argKalender (kt 2026 3 2) (kt 2026 3 17) = some .nein ∧
     erstberatung382f argKalender (kt 2026 3 2) (kt 2026 3 2) = some .ja ∧
-    erstberatung382f argKalender (kt 2026 3 2) (kt 2026 3 1) = none := by decide +kernel
+    erstberatung382f argKalender (kt 2026 3 2) (kt 2026 3 1) = none ∧
+    erstberatung382f argKalender (kt 2026 11 24) (kt 2026 12 9) = some .ja ∧
+    erstberatung382f argKalender (kt 2026 11 24) (kt 2026 12 10) = some .nein ∧
+    erstberatung382f argKalender (kt 2026 3 20) (kt 2026 4 7) = some .offen ∧
+    erstberatung382f argKalender (kt 2026 3 20) (kt 2026 4 8) = some .nein := by decide +kernel
 
 /-- **§ 382f Abs 4 Satz 2 gegen § 38a Abs 8 Satz 2 SPG (für alle Kalender und Tage):** Ist die erste Beratung nach dem SPG rechtzeitig und nicht vor dem Kontakt, ist sie es auch nach der EO. -/
 theorem erstberatung382f_ab_spg (k : Fristkalender) (kontakt beratung : KalenderTag)
@@ -368,12 +374,13 @@ theorem erstberatung382f_ab_spg (k : Fristkalender) (kontakt beratung : Kalender
     (h : beratungRechtzeitig kontakt.val.toTag beratung.val.toTag = true) :
     erstberatung382f k kontakt beratung = some .ja := by
   have hz : beratung.val.toTag ≤ kontakt.val.toTag + 14 := of_decide_eq_true h
-  have hf := le_ende_frueh382e .zpo126 k (kontakt.val.toTag + 14)
+  have hf := le_ende_frueh382e Regel.zivilrecht k (kontakt.val.toTag + 14)
   have hx := Nat.le_trans hz hf
   unfold erstberatung382f
+  simp only [Fristart78.ende78]
   rw [ite_eq_right (Nat.not_lt.2 hv)]
   congr 1
-  generalize Regel.zpo126.ende k (kontakt.val.toTag + 14) = e at hx
+  generalize Regel.zivilrecht.ende k (kontakt.val.toTag + 14) = e at hx
   cases e with
   | am t => simp [Ende.rechtzeitig, Wertung.ofBool, show beratung.val.toTag ≤ t from hx]
   | offen f s => simp [Ende.rechtzeitig, show beratung.val.toTag ≤ f from hx]

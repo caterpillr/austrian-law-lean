@@ -15,7 +15,7 @@ Das Modul legt den gemeinsamen Typ `Ergebnis278` für den Ausgang der Versteiger
 
 Fassung: RIS, geltende Fassung vom 21. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 277b (`NOR40233779`), § 278 (`NOR40233780`), § 278a (`NOR40233781`), § 279 (`NOR40237123`), § 279a (`NOR40066146`).
 
-Zitierte Normen außerhalb der Fassung: EO § 27a (`NOR40233564`, in `Mitwirkung27a`), § 37 und § 39 (`NOR40237068`, `NOR40237069`, als Gründe in `Einstellung148.Grund150`), § 47 und § 48 (`NOR40233559`, `NOR40233560`, in `Vermoegensverzeichnis47`), § 85 (`NOR40233627`, in `Versteigerung84a`), § 150 (`NOR40233738`, in `Einstellung148`), § 194 (`NOR40237095`, in `Protokoll193`), § 206 (`NOR40233712`, in `Wiederversteigerung205`), § 249b (`NOR40233809`, in `Fahrnis249`), § 274 (`NOR40233773`, in `Versteigerungsort274`), § 275 (`NOR40237122`, in `Verkaufsverwahrung274f`), § 276 und § 277 (`NOR40233775`, `NOR40233777`, in `Durchfuehrung276`), § 281a und § 281b (in `Verwertungsversuch280`); ZPO § 126 (`NOR40138482`, über `Bewilligung7.rahmen7`); nur zitiert: EO § 346a (`NOR40066155`, Abs 2, nach § 279a Satz 3 anzuwenden).
+Zitierte Normen außerhalb der Fassung: EO § 27a (`NOR40233564`, in `Mitwirkung27a`), § 37 und § 39 (`NOR40237068`, `NOR40237069`, als Gründe in `Einstellung148.Grund150`), § 47 und § 48 (`NOR40233559`, `NOR40233560`, in `Vermoegensverzeichnis47`), § 85 (`NOR40233627`, in `Versteigerung84a`), § 150 (`NOR40233738`, in `Einstellung148`), § 194 (`NOR40237095`, in `Protokoll193`), § 206 (`NOR40233712`, in `Wiederversteigerung205`), § 249b (`NOR40233809`, in `Fahrnis249`), § 274 (`NOR40233773`, in `Versteigerungsort274`), § 275 (`NOR40237122`, in `Verkaufsverwahrung274f`), § 276 und § 277 (`NOR40233775`, `NOR40233777`, in `Durchfuehrung276`), § 281a und § 281b (in `Verwertungsversuch280`); ABGB § 903 (`NOR12018627`, über `Fristart78.ende78`); nur zitiert: EO § 346a (`NOR40066155`, Abs 2, nach § 279a Satz 3 anzuwenden).
 
 Zitate:
 * **§ 277b EO:**
@@ -97,7 +97,7 @@ Frühere Fassungen des § 279a (Fassung zum Datum abgefragt, Geltungszeitraum ni
 
 * **‚danach nur bei einer Einstellung oder Aufschiebung aufgrund eines Widerspruchs Dritter‘ (§ 277b Satz 1):** Die Pflicht steht im selben Satz; nach dem ersten Gebot ist bei einem Widerspruch Dritter (§ 37) abzubrechen, bei jedem anderen Grund nicht (`abbruch277b_internet`).
 * **‚Gegenstände nach § 274 Abs. 2‘ (§ 278 Abs 1 Satz 1):** wie in § 275 Abs 5: nur die Gegenstände der Z 2 oder auch die der Z 1 (`Verkaufsverwahrung274f.Lesart275`, zusammen ‚offen‘).
-* **‚spätestens am folgenden Tag‘ (§ 278 Abs 2 Satz 2) und ‚binnen drei Monaten‘ (Satz 3):** Ob sich das Ende an einem freien Tag verschiebt, lässt der Text offen (offener Rahmen); die drei Monate laufen ab dem Zuschlag oder ab der Bezahlung (`LesartBeginn278`), und Satz 3 gilt nur für die Auktionshalle oder für jeden Ort (`LesartOrt278`).
+* **‚spätestens am folgenden Tag‘ (§ 278 Abs 2 Satz 2) und ‚binnen drei Monaten‘ (Satz 3):** Beides sind Fristen für das Wegbringen, materiell gerechnet (`Fristart78`): Ein Ende an einem Samstag, Sonntag oder Feiertag rückt auf den nächsten Werktag, am Karfreitag bleibt das offen. Die drei Monate laufen ab dem Zuschlag oder ab der Bezahlung (`LesartBeginn278`), und Satz 3 gilt nur für die Auktionshalle oder für jeden Ort (`LesartOrt278`).
 * **‚die Gerichtskosten und der Lagerzins zu decken‘ (§ 278 Abs 2 Satz 4):** Reicht der Erlös nicht für beide, nennt der Text keine Reihenfolge (`LesartDeckung278`); der Mehrerlös ist in beiden Lesarten gleich (`verwendung278_summe`).
 * **Versteigerung im Internet (§ 278):** Zahlung, Versendung und Säumnis regeln §§ 281a und 281b; § 278 gibt dort ‚nicht geregelt‘ (Annahme).
 * **‚das höchste Anbot‘ (§ 278a Satz 1):** Bei gleich hohen höchsten Anboten sagt der Text nicht, wem zuzuschlagen ist (‚offen‘); erreicht das höchste Anbot das geringste Gebot nicht, gilt § 85 Abs 2 Satz 4 vorrangig.
@@ -111,7 +111,7 @@ Das Modul `Abbruch277b` bildet §§ 277b, 278, 278a, 279 und 279a EO in Definiti
 * **§ 277b Satz 1 (`abbruch277b_internet`):** Für alle Plattformen und Gründe: vor dem ersten Gebot ist abzubrechen; danach ist die Frage stets entschieden.
 * **§ 277b Satz 2 mit Satz 1 (`ersuchen277b_nur_bei_abbruch`):** Hat der Versteigerer dem Ersuchen zu entsprechen, so ist nach Satz 1 abzubrechen.
 * **§ 278 Abs 1 Satz 2 (`zahlungsfrist278_bar`):** Am Ort der Gegenstände und an anderen Orten wird für alle Gegenstände nur gegen Barzahlung verkauft.
-* **§ 278 Abs 2 Satz 2 und 3 (`saeumig278_feiertag`, `verwertung278_feiertag`):** Bezahlung am 7. 12. 2026 in der Auktionshalle: der folgende Tag ist der 8. 12. (Feiertag), am 9. 12. ‚offen‘, ab 10. 12. säumig. Zuschlag am 8. 9., Bezahlung am 9. 9.: am 9. 12. ‚offen‘, ab 10. 12. zu verwerten.
+* **§ 278 Abs 2 Satz 2 und 3 (`saeumig278_feiertag`, `verwertung278_feiertag`):** Bezahlung am 7. 12. 2026 in der Auktionshalle: der folgende Tag ist der 8. 12. (Feiertag), das Ende rückt auf den 9. 12., ab 10. 12. säumig. Zuschlag am 8. 9., Bezahlung am 9. 9.: ab 10. 12. zu verwerten.
 * **§ 278 Abs 2 Satz 4 und 5 (`verwendung278_summe`):** In beiden Lesarten wird genau der Erlös verteilt, und der Mehrerlös ist gleich.
 * **§ 278 Abs 3 (`folge278_nie_beide`, `ausfall278_hoechstens`):** Weiterführen und neuer Termin bestehen nie zugleich; der Ausfall übersteigt nie das erste Meistbot.
 * **§ 278a mit § 85 Abs 2 (`ergebnis278a_geringstes`, `zuschlag278a_beispiele`):** Wird zugeschlagen, erreicht das Meistbot das geringste Gebot; bei 49,99 Euro statt 50 Euro unverkauft.
@@ -250,7 +250,7 @@ def uebergabe278 (meistbot gezahlt : Nat) : Option Ausgang :=
   if meistbot = 0 || meistbot < gezahlt then none
   else some (notwendigeBedingung (Wertung.ofBool (gezahlt = meistbot)))
 
-/-- **§ 278 Abs 2 Satz 2:** Ist der Meistbietende am Tag mit dem Übernehmen und Wegbringen säumig? Ausgang `besteht` heißt: säumig. Bei der Versteigerung in der Auktionshalle oder einem Versteigerungshaus ‚spätestens am folgenden Tag‘ nach der Bezahlung (die Gegenstände werden erst nach Bezahlung übergeben, Satz 1); ob sich dieser Tag an einem Samstag, Sonntag oder Feiertag verschiebt, sagt der Text nicht: Rahmen zwischen keiner Verschiebung und § 126 Abs 2 ZPO (`Bewilligung7.rahmen7`), im Rahmen `offen`. Sonst ‚sofort danach‘: am Tag der Bezahlung nach der Wertung, ob noch ‚sofort‘; danach säumig. Hat er sie weggebracht (Tatsache): ‚nicht geregelt‘. Im Internet gilt § 281a (‚nicht geregelt‘). Ein Tag vor der Bezahlung ist unmöglich (`none`).
+/-- **§ 278 Abs 2 Satz 2:** Ist der Meistbietende am Tag mit dem Übernehmen und Wegbringen säumig? Ausgang `besteht` heißt: säumig. Bei der Versteigerung in der Auktionshalle oder einem Versteigerungshaus ‚spätestens am folgenden Tag‘ nach der Bezahlung (die Gegenstände werden erst nach Bezahlung übergeben, Satz 1); materielle Frist (`Fristart78.Art78.materiell`): Ein Ende an einem Samstag, Sonntag oder Feiertag rückt auf den nächsten Werktag, am Karfreitag bleibt das offen. Sonst ‚sofort danach‘: am Tag der Bezahlung nach der Wertung, ob noch ‚sofort‘; danach säumig. Hat er sie weggebracht (Tatsache): ‚nicht geregelt‘. Im Internet gilt § 281a (‚nicht geregelt‘). Ein Tag vor der Bezahlung ist unmöglich (`none`).
     * @key p278/abs2/satz2 -/
 def saeumig278 (k : Fristkalender) (o : Ort274) (bezahlung tag : KalenderTag) (weggebracht : Bool) (sofort : Wertung) : Option Ausgang :=
   if tag.val.toTag < bezahlung.val.toTag then none
@@ -258,7 +258,7 @@ def saeumig278 (k : Fristkalender) (o : Ort274) (bezahlung tag : KalenderTag) (w
   else match o with
     | .internet _ => some .nichtGeregelt
     | .versteigerungshaus | .auktionshalle =>
-      some (folgeWenn (Bewilligung7.fristAbgelaufen7 (Bewilligung7.rahmen7 .keine .zpo126 k (bezahlung.val.toTag + 1)) tag.val.toTag))
+      some (folgeWenn (Bewilligung7.fristAbgelaufen7 (Fristart78.ende78 .materiell k (bezahlung.val.toTag + 1)) tag.val.toTag))
     | _ => some (if tag.val.toTag = bezahlung.val.toTag then folgeWenn (Wertung.nicht sofort) else .besteht)
 
 /-- Ab welchem Tag die drei Monate des § 278 Abs 2 Satz 3 laufen (Lesart, keine Voreinstellung): der Text nennt keinen Beginn. -/
@@ -277,7 +277,7 @@ inductive LesartOrt278 where
   | jederOrt
   deriving DecidableEq, Repr
 
-/-- **§ 278 Abs 2 Satz 3 (je Lesart):** Sind die Sachen am Tag auf Beschluss des Gerichts zu verwerten? Hat der Ersteher oder Käufer sie ‚nicht binnen drei Monaten weggebracht‘ (Tatsache): drei Monate (`Datum.plusMonate`, gleicher Monatstag, sonst Monatsende) ab dem Tag nach `LesartBeginn278`; ob sich das Ende an einem freien Tag verschiebt, sagt der Text nicht (Rahmen `Bewilligung7.rahmen7`). Danach Pflicht (`besteht`), im Rahmen `offen`, davor ‚nicht geregelt‘. Weggebracht: ‚nicht geregelt‘. Ort nach `LesartOrt278`; im Internet gilt § 281b (‚nicht geregelt‘). Unmöglich (`none`): Bezahlung oder Tag vor dem Zuschlag.
+/-- **§ 278 Abs 2 Satz 3 (je Lesart):** Sind die Sachen am Tag auf Beschluss des Gerichts zu verwerten? Hat der Ersteher oder Käufer sie ‚nicht binnen drei Monaten weggebracht‘ (Tatsache): drei Monate (`Datum.plusMonate`, gleicher Monatstag, sonst Monatsende) ab dem Tag nach `LesartBeginn278`; materielle Frist (`Fristart78.Art78.materiell`): Ein Ende an einem Samstag, Sonntag oder Feiertag rückt auf den nächsten Werktag, am Karfreitag bleibt das offen. Danach Pflicht (`besteht`), davor ‚nicht geregelt‘. Weggebracht: ‚nicht geregelt‘. Ort nach `LesartOrt278`; im Internet gilt § 281b (‚nicht geregelt‘). Unmöglich (`none`): Bezahlung oder Tag vor dem Zuschlag.
     * @key p278/abs2/satz3 -/
 def verwertungNach278 (lb : LesartBeginn278) (lo : LesartOrt278) (k : Fristkalender) (o : Ort274)
     (zuschlag bezahlung tag : KalenderTag) (weggebracht : Bool) : Option Ausgang :=
@@ -291,7 +291,7 @@ def verwertungNach278 (lb : LesartBeginn278) (lo : LesartOrt278) (k : Fristkalen
         let beginn := match lb with
           | .abZuschlag => zuschlag
           | .abBezahlung => bezahlung
-        let ende := Bewilligung7.rahmen7 .keine .zpo126 k (Datum.plusMonate beginn.val 3).toTag
+        let ende := Fristart78.ende78 .materiell k (Datum.plusMonate beginn.val 3).toTag
         some (folgeWenn (Bewilligung7.fristAbgelaufen7 ende tag.val.toTag))
 
 /-- **§ 278 Abs 2 Satz 3 (alle Lesarten):** gleich, dann dieser Ausgang; sonst `offen`; `none` wie dort.
@@ -597,11 +597,11 @@ theorem uebergabe278_grenze :
     uebergabe278 10000 10000 = some .nichtGeregelt ∧ uebergabe278 10000 9999 = some .ausgeschlossen ∧
     uebergabe278 10000 10001 = none ∧ uebergabe278 0 0 = none := by decide
 
-/-- **§ 278 Abs 2 Satz 2 (Feiertag):** Bezahlung in der Auktionshalle am Montag, 7. Dezember 2026: der folgende Tag ist der 8. Dezember (Feiertag); am 8. 12. nicht säumig, am 9. 12. `offen` (Verschiebung offen), ab 10. 12. säumig. Am Ort der Gegenstände am Tag der Bezahlung nach der Wertung ‚sofort‘, am Tag danach säumig. Weggebracht oder im Internet: ‚nicht geregelt‘; Tag vor der Bezahlung: unmöglich. -/
+/-- **§ 278 Abs 2 Satz 2 (Feiertag):** Bezahlung in der Auktionshalle am Montag, 7. Dezember 2026: der folgende Tag ist der 8. Dezember (Feiertag); das Ende rückt auf den 9. 12.: am 8. und 9. 12. nicht säumig, ab 10. 12. säumig. Am Ort der Gegenstände am Tag der Bezahlung nach der Wertung ‚sofort‘, am Tag danach säumig. Weggebracht oder im Internet: ‚nicht geregelt‘; Tag vor der Bezahlung: unmöglich. -/
 theorem saeumig278_feiertag :
     saeumig278 kalender2026 .auktionshalle (kt 2026 12 7) (kt 2026 12 7) false .nein = some .nichtGeregelt ∧
     saeumig278 kalender2026 .auktionshalle (kt 2026 12 7) (kt 2026 12 8) false .nein = some .nichtGeregelt ∧
-    saeumig278 kalender2026 .auktionshalle (kt 2026 12 7) (kt 2026 12 9) false .nein = some .offen ∧
+    saeumig278 kalender2026 .auktionshalle (kt 2026 12 7) (kt 2026 12 9) false .nein = some .nichtGeregelt ∧
     saeumig278 kalender2026 .versteigerungshaus (kt 2026 12 7) (kt 2026 12 10) false .nein = some .besteht ∧
     saeumig278 kalender2026 .ortDerGegenstaende (kt 2026 12 7) (kt 2026 12 7) false .ja = some .nichtGeregelt ∧
     saeumig278 kalender2026 .ortDerGegenstaende (kt 2026 12 7) (kt 2026 12 7) false .nein = some .besteht ∧
@@ -610,23 +610,38 @@ theorem saeumig278_feiertag :
     saeumig278 kalender2026 (.internet .andere) (kt 2026 12 7) (kt 2026 12 10) false .nein = some .nichtGeregelt ∧
     saeumig278 kalender2026 .auktionshalle (kt 2026 12 7) (kt 2026 12 6) false .nein = none := by decide
 
-/-- **§ 278 Abs 2 Satz 3 (Feiertag und Lesarten):** Zuschlag in der Auktionshalle am Dienstag, 8. September 2026, Bezahlung am 9. September. Ab dem Zuschlag enden die drei Monate am 8. Dezember (Feiertag), ab der Bezahlung am 9. Dezember. Am 8. 12. noch nicht zu verwerten; am 9. 12. `offen` (Lesart und Verschiebung); am 10. 12. zu verwerten. Im Versteigerungshaus am 9. und 10. 12. nur in der Lesart ‚jeder Ort‘ (zusammen `offen`). Bezahlung und Tag am Tag des Zuschlags: noch nichts. Weggebracht: ‚nicht geregelt‘; Bezahlung vor dem Zuschlag: unmöglich. -/
+/-- **§ 278 Abs 2 Satz 2 (Werktag, Samstag, Karfreitag):** Bezahlung am Montag, 14. 12. 2026: am 15. 12. nicht säumig, am 16. 12. säumig. Bezahlung am Freitag, 11. 12.: der folgende Tag ist ein Samstag, das Ende rückt auf Montag, 14. 12.; am 15. 12. säumig. Bezahlung am Donnerstag, 2. 4. 2026: der folgende Tag ist der Karfreitag; am Dienstag nach Ostern, 7. 4., `offen`, am 8. 4. säumig. -/
+theorem saeumig278_werktag_karfreitag :
+    saeumig278 kalender2026 .auktionshalle (kt 2026 12 14) (kt 2026 12 15) false .nein = some .nichtGeregelt ∧
+    saeumig278 kalender2026 .auktionshalle (kt 2026 12 14) (kt 2026 12 16) false .nein = some .besteht ∧
+    saeumig278 kalender2026 .auktionshalle (kt 2026 12 11) (kt 2026 12 14) false .nein = some .nichtGeregelt ∧
+    saeumig278 kalender2026 .auktionshalle (kt 2026 12 11) (kt 2026 12 15) false .nein = some .besteht ∧
+    saeumig278 kalender2026 .auktionshalle (kt 2026 4 2) (kt 2026 4 7) false .nein = some .offen ∧
+    saeumig278 kalender2026 .auktionshalle (kt 2026 4 2) (kt 2026 4 8) false .nein = some .besteht := by decide
+
+/-- **§ 278 Abs 2 Satz 3 (Feiertag und Lesarten):** Zuschlag in der Auktionshalle am Dienstag, 8. September 2026, Bezahlung am 9. September. Ab dem Zuschlag fallen die drei Monate auf den 8. Dezember (Feiertag) und enden am 9., ab der Bezahlung enden sie ebenfalls am 9. Dezember. Am 8. und 9. 12. noch nicht zu verwerten; am 10. 12. zu verwerten. Im Versteigerungshaus am 10. 12. nur in der Lesart ‚jeder Ort‘ (zusammen `offen`). Bezahlung und Tag am Tag des Zuschlags: noch nichts. Weggebracht: ‚nicht geregelt‘; Bezahlung vor dem Zuschlag: unmöglich. -/
 theorem verwertung278_feiertag :
     verwertung278 kalender2026 .auktionshalle (kt 2026 9 8) (kt 2026 9 9) (kt 2026 12 8) false = some .nichtGeregelt ∧
     verwertungNach278 .abZuschlag .nurAuktionshalle kalender2026 .auktionshalle (kt 2026 9 8) (kt 2026 9 9) (kt 2026 12 9) false =
-      some .offen ∧
+      some .nichtGeregelt ∧
     verwertungNach278 .abBezahlung .nurAuktionshalle kalender2026 .auktionshalle (kt 2026 9 8) (kt 2026 9 9) (kt 2026 12 9) false =
       some .nichtGeregelt ∧
-    verwertung278 kalender2026 .auktionshalle (kt 2026 9 8) (kt 2026 9 9) (kt 2026 12 9) false = some .offen ∧
+    verwertung278 kalender2026 .auktionshalle (kt 2026 9 8) (kt 2026 9 9) (kt 2026 12 9) false = some .nichtGeregelt ∧
     verwertung278 kalender2026 .auktionshalle (kt 2026 9 8) (kt 2026 9 9) (kt 2026 12 10) false = some .besteht ∧
     verwertungNach278 .abBezahlung .jederOrt kalender2026 .versteigerungshaus (kt 2026 9 8) (kt 2026 9 9) (kt 2026 12 10) false =
       some .besteht ∧
     verwertung278 kalender2026 .versteigerungshaus (kt 2026 9 8) (kt 2026 9 9) (kt 2026 12 10) false = some .offen ∧
-    verwertung278 kalender2026 .versteigerungshaus (kt 2026 9 8) (kt 2026 9 9) (kt 2026 12 9) false = some .offen ∧
+    verwertung278 kalender2026 .versteigerungshaus (kt 2026 9 8) (kt 2026 9 9) (kt 2026 12 9) false = some .nichtGeregelt ∧
     verwertung278 kalender2026 .auktionshalle (kt 2026 9 8) (kt 2026 9 8) (kt 2026 9 8) false = some .nichtGeregelt ∧
     verwertung278 kalender2026 .auktionshalle (kt 2026 9 8) (kt 2026 9 9) (kt 2026 12 10) true = some .nichtGeregelt ∧
     verwertung278 kalender2026 (.internet .andere) (kt 2026 9 8) (kt 2026 9 9) (kt 2026 12 10) false = some .nichtGeregelt ∧
     verwertung278 kalender2026 .auktionshalle (kt 2026 9 8) (kt 2026 9 7) (kt 2026 12 10) false = none := by decide
+
+/-- **§ 278 Abs 2 Satz 3 (Karfreitag):** Zuschlag und Bezahlung in der Auktionshalle am 3. Jänner 2026: die drei Monate enden am Karfreitag, 3. 4. 2026; am 3. 4. noch nicht zu verwerten, am 7. 4. `offen`, am 8. 4. zu verwerten. -/
+theorem verwertung278_karfreitag :
+    verwertung278 kalender2026 .auktionshalle (kt 2026 1 3) (kt 2026 1 3) (kt 2026 4 3) false = some .nichtGeregelt ∧
+    verwertung278 kalender2026 .auktionshalle (kt 2026 1 3) (kt 2026 1 3) (kt 2026 4 7) false = some .offen ∧
+    verwertung278 kalender2026 .auktionshalle (kt 2026 1 3) (kt 2026 1 3) (kt 2026 4 8) false = some .besteht := by decide
 
 /-- **§ 278 Abs 2 Satz 4 und 5:** Für alle Lesarten und Beträge: die Verwendung verteilt genau den Erlös, deckt Gerichtskosten und Lagerzins höchstens bis zu ihrer Höhe, und der Mehrerlös ist in beiden Lesarten gleich. -/
 theorem verwendung278_summe (l : LesartDeckung278) (erloes gk lz : Nat) :

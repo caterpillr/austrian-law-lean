@@ -6,12 +6,13 @@ import AustrianLawLean.Grundlagen.Uhrzeit
 import AustrianLawLean.AbgEO.Vollzug
 import AustrianLawLean.EO.Zustaendigkeit5b
 import AustrianLawLean.EO.Bewilligung7
+import AustrianLawLean.EO.Fristart78
 import AustrianLawLean.EO.Vollstreckungsorgan24
 
 /-!
 # Mitwirkungspflicht, Verkehrsanstalten, Bundesheer, Vollzugszeit, Immunität und Beteiligung am Vollzug (§§ 27a, 28, 29, 30, 31, 32 EO)
 
-Das Modul erfasst die Mitwirkungspflicht des Verpflichteten mit Erzwingung, Haft, Datenschutz und der Frist von 14 Tagen (§ 27a), die Schranke für Exekutionsakte gegen dem öffentlichen Verkehr dienende Anstalten (§ 28), den Beginn des Vollzugs gegen Personen des Bundesheeres oder der Bundespolizei im Dienst (§ 29), die Vollzugszeit mit Samstagen, Sonntagen, Feiertagen und der Nacht (§ 30), die Immunität und militärische Gebäude (§ 31) und die Beteiligung am Vollzug (§ 32). Die Sperrzeit des § 30 Abs 2 rechnet über den Kalender von `Grundlagen.Fristende` (`Grundlagen.Fristende.argKalender`, `Grundlagen.Fristende.kalender2026`) und wird mit `AbgEO.Vollzug` (§ 9 AbgEO, der § 30 Abs 2 EO nachgebildet ist) abgeglichen; die Frist des § 27a Abs 4 rechnet im offenen Rahmen `Bewilligung7.rahmen7` (§§ 125, 126 ZPO über § 78 Abs 1 EO; derselbe Rahmen wie `ZPO.Bevollmaechtigte34.tagesfristEndeOffen`). Wer als Vollstreckungsorgan einschreitet, rechnet `Vollstreckungsorgan24.vollstreckungsorgan24` (§ 24 Abs 1); `alsOrgan27a` schließt die Befugnisse des Vollstreckungsorgans daran an. Sichten über `Zustaendigkeit5b.Sicht5b` und `Zustaendigkeit5b.beide5b`, Organe nach `Vollzug16.Organ16`. `Vollzugsort25b` verwendet die Sperrzeit für § 26a Abs 1 Z 1 und `alsOrgan27a`, `Verbindung33` den Baustein `zuvor27a`.
+Das Modul erfasst die Mitwirkungspflicht des Verpflichteten mit Erzwingung, Haft, Datenschutz und der Frist von 14 Tagen (§ 27a), die Schranke für Exekutionsakte gegen dem öffentlichen Verkehr dienende Anstalten (§ 28), den Beginn des Vollzugs gegen Personen des Bundesheeres oder der Bundespolizei im Dienst (§ 29), die Vollzugszeit mit Samstagen, Sonntagen, Feiertagen und der Nacht (§ 30), die Immunität und militärische Gebäude (§ 31) und die Beteiligung am Vollzug (§ 32). Die Sperrzeit des § 30 Abs 2 rechnet über den Kalender von `Grundlagen.Fristende` (`Grundlagen.Fristende.argKalender`, `Grundlagen.Fristende.kalender2026`) und wird mit `AbgEO.Vollzug` (§ 9 AbgEO, der § 30 Abs 2 EO nachgebildet ist) abgeglichen; die Frist des § 27a Abs 4 rechnet als materielle Frist über `Fristart78.ende78` (Beginn nach § 125 ZPO über § 78 Abs 1 EO, Ende an einem freien Tag nach § 903 Satz 3 ABGB mit Art 5 EuFrÜb). Wer als Vollstreckungsorgan einschreitet, rechnet `Vollstreckungsorgan24.vollstreckungsorgan24` (§ 24 Abs 1); `alsOrgan27a` schließt die Befugnisse des Vollstreckungsorgans daran an. Sichten über `Zustaendigkeit5b.Sicht5b` und `Zustaendigkeit5b.beide5b`, Organe nach `Vollzug16.Organ16`. `Vollzugsort25b` verwendet die Sperrzeit für § 26a Abs 1 Z 1 und `alsOrgan27a`, `Verbindung33` den Baustein `zuvor27a`.
 
 Fassung: RIS, geltende Fassung vom 20. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 27a (`NOR40233564`), § 28 (`NOR40237065`), § 29 (`NOR40233544`), § 30 (`NOR40041557`), § 31 (`NOR40233545`), § 32 (`NOR40237066`).
 
@@ -90,7 +91,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 27a (2 Tr
 
 * **Samstag als Werktag (§ 30 Abs 2 Z 2):** Der Samstag gehört zur Sperrzeit des Abs 2 Satz 1; ob er ein ‚Werktag‘ der Z 2 ist, sagt der Text nicht. `Lesart30` führt beide Lesarten, `vollzugszeit30` gibt dort `offen` (`vollzugszeit30_lesarten`). `AbgEO.Vollzug` nimmt zur gleichlautenden Bestimmung der AbgEO den Samstag aus; in dieser Lesart rechnet das Modell wie dort (`vollzugszeit30_wie_abgeo9`).
 * **6:00 Uhr (§ 30 Abs 2 Satz 1):** ‚von 22 bis 6 Uhr‘ schließt 22:00 Uhr ein (der Anfang ist mit ‚von 22‘ genannt); ob ‚bis 6‘ die Grenze 6:00 Uhr einschließt, sagt der Text nicht. `Sechs30` führt beide Lesarten (`nachtsNach30`), `vollzugszeit30` gibt um 6:00 Uhr `offen` (`vollzugszeit30_sechs_uhr_lesarten`). § 9 AbgEO hat denselben Wortlaut; `AbgEO.Vollzug` rechnet 6:00 Uhr als Modellentscheidung zur Sperrzeit, in dieser Lesart rechnet das Modell wie dort (`vollzugszeit30_wie_abgeo9`). Das ist eine Uneinheitlichkeit der Modelle der Bibliothek, keine Abweichung im Recht.
-* **Verschiebung der 14 Tage (§ 27a Abs 4):** Ob § 126 Abs 2 ZPO über § 78 Abs 1 EO eine Frist für eine Vorkehrung des Verpflichteten verschiebt, sagt der Text nicht; beide Enden (`nachholfristEnde27a`).
+* **Verschiebung der 14 Tage (§ 27a Abs 4):** Die Frist gilt einer Vorkehrung des Verpflichteten, keiner Handlung gegenüber dem Gericht. Das Modell rechnet sie als materielle Frist (`Fristart78.Art78.materiell`): Ein Ende an einem Samstag, Sonntag oder Feiertag rückt auf den nächsten Werktag, am Karfreitag bleibt das offen (`nachholfristEnde27a`, `sachverstaendiger27a_karfreitag`).
 * **Verspätet nachgeholt (§ 27a Abs 4 Satz 2):** Holt der Verpflichtete die Vorkehrungen nach Ablauf der Frist, aber vor der Verwertung nach, ist offen, ob er der Aufforderung ‚nicht nachgekommen‘ ist (`sachverstaendiger27a`: `offen`).
 * **‚nicht möglich oder tunlich‘ (§ 27a Abs 4 Satz 1):** gelesen als ‚nicht möglich oder nicht tunlich‘ (`vermerk27a`).
 * **Gleicher Tag (§§ 29 und 31 Abs 2):** ‚erst … nachdem‘ und ‚erst nach vorgängiger Anzeige‘ verlangen eine Reihenfolge; liegen Verständigung oder Anzeige und Beginn am selben Tag, kennt das Modell die Uhrzeit nicht (`offen`).
@@ -104,8 +105,8 @@ Das Modul `Mitwirkung27a` bildet §§ 27a bis 32 in Definitionen und Sätzen ab;
 * **Uneinheitlichkeit mit `AbgEO.Vollzug` (`vollzugszeit30_wie_abgeo9`, `vollzugszeit30_sechs_uhr_lesarten`):** § 9 AbgEO und § 30 Abs 2 EO haben denselben Wortlaut. In den Lesarten, die `AbgEO.Vollzug` als Modellentscheidung trifft (6:00 Uhr eingeschlossen, Samstag kein Werktag), rechnet § 30 Abs 2 EO im Kalender 2026/27 und bei entschiedener Dringlichkeit für alle Zeitpunkte, mit und ohne früheren Versuch, wie § 9 AbgEO (zulässig `besteht`, unzulässig `ausgeschlossen`). In der anderen Lesart zu 6:00 Uhr ist der Vollzug um 6:00 Uhr ohne Grund zulässig; beide Lesarten zusammen `offen`. Die Abweichung liegt in den Modellen, nicht im Recht.
 * **8. Dezember (`vollzugszeit30_feiertag`):** Am Dienstag, 8. 12. 2026, 10:00 Uhr ohne Grund `ausgeschlossen`, nach einem erfolglosen Versuch am Montag, 7. 12., 10:00 Uhr `besteht`, nach einem Versuch am 7. 12. um 23:00 Uhr nicht. Der 24. Dezember und der Karfreitag sind keine Ruhetage, der 8. 12. 2028 (über `Grundlagen.Fristende.argKalender`) ist einer.
 * **Sperrzeit (`vollzugszeit30_ausserhalb`, `vollzugszeit30_ausschluss_nur_in_sperrzeit`, `vollzugszeit30_uhrzeit_grenze`):** Außerhalb der Sperrzeit darf immer vollzogen werden, ein `ausgeschlossen` gibt es nur in ihr (für alle Eingaben, je Lesart); 21:59 Uhr frei, 22:00 Uhr gesperrt, 6:00 Uhr je nach Lesart, 6:01 Uhr frei.
-* **Frist des § 27a Abs 4 (`sachverstaendiger27a_feiertag`, `sachverstaendiger27a_grenze`):** Aufforderung am 24. 11. 2026: rechnerisches Ende am Feiertag 8. 12., verschoben am 9. 12.; der Sachverständige ist erst ab 10. 12. zu beauftragen, am 9. 12. `offen`; ‚nachgeholt‘ vor der Aufforderung ist unmöglich (`none`).
-* **Ein Fristrahmen (`rahmen7_wie_tagesfrist27a`):** Für alle Tage ist der offene Rahmen `Bewilligung7.rahmen7` zwischen keiner Verschiebung und § 126 ZPO derselbe wie `ZPO.Bevollmaechtigte34.tagesfristEndeOffen`; das Modul (und `Vollzugsort25b`) rechnet nur noch mit `Bewilligung7.rahmen7`.
+* **Frist des § 27a Abs 4 (`sachverstaendiger27a_feiertag`, `sachverstaendiger27a_grenze`):** Aufforderung am 24. 11. 2026: rechnerisches Ende am Feiertag 8. 12., verschoben auf den 9. 12.; der Sachverständige ist erst ab 10. 12. zu beauftragen; ‚nachgeholt‘ vor der Aufforderung ist unmöglich (`none`).
+* **Ein Fristrahmen (`rahmen7_wie_tagesfrist27a`):** Für alle Tage ist der offene Rahmen `Bewilligung7.rahmen7` zwischen keiner Verschiebung und § 126 ZPO derselbe wie `ZPO.Bevollmaechtigte34.tagesfristEndeOffen`; damit rechnet `Vollzugsort25b`; die Frist des § 27a Abs 4 ist fest eingeordnet und braucht ihn nicht mehr.
 * **Erst nach der Verständigung (`beginn29_grenze`, `militaergebaeude31_grenze`):** Verständigung oder Anzeige am Vortag genügt, am selben Tag `offen`, später oder gar nicht `ausgeschlossen`.
 * **Beteiligung (`abwesenheit32_oder_termin`, `anwesenheit32_erst_entfernt`):** Für alle Eingaben nie zugleich Vollzug in Abwesenheit (Satz 2) und weiterer Termin (Satz 4), und kein Vollzug in Abwesenheit nach Satz 2, wenn der Gläubiger gekommen ist; solange niemand entfernt ist, nimmt die Befugnis zur Entfernung das Recht auf Anwesenheit nicht.
 * **Vollstreckungsorgan (`alsOrgan27a_nach24`, `vollzugszeitDurch30_beispiele`):** Für alle Eingaben besteht eine Befugnis des Vollstreckungsorgans nur für eine Person, die nach § 24 Abs 1 als Vollstreckungsorgan einschreitet (`Vollstreckungsorgan24.vollstreckungsorgan24`); für einen Gerichtsvollzieher gilt sie unverändert, für eine Person, die kein Gerichtsbediensteter ist, nie.
@@ -259,12 +260,12 @@ def daten27a (p : Pflichtiger27a) (zuPfaenden datenAufObjekt : Bool) (personenbe
 def vermerk27a (moeglich tunlich : Wertung) : Ausgang :=
   folgeWenn (Wertung.oder (Wertung.nicht moeglich) (Wertung.nicht tunlich))
 
-/-- **§ 27a Abs 4 Satz 1 (Frist):** ‚binnen 14 Tagen‘ ab der Aufforderung, der Tag der Aufforderung zählt nicht mit (§ 125 Abs 1 ZPO über § 78 Abs 1 EO). Ob ein Ende an einem Samstag, Sonntag, Feiertag oder Karfreitag nach § 126 Abs 2 ZPO verschoben wird, ist offen (Frist für eine Vorkehrung des Verpflichteten, keine Prozesshandlung): der offene Rahmen `Bewilligung7.rahmen7` zwischen keiner Verschiebung und `Regel.zpo126` (gleich `ZPO.Bevollmaechtigte34.tagesfristEndeOffen`, siehe `rahmen7_wie_tagesfrist27a`).
+/-- **§ 27a Abs 4 Satz 1 (Frist):** ‚binnen 14 Tagen‘ ab der Aufforderung, der Tag der Aufforderung zählt nicht mit (§ 125 Abs 1 ZPO über § 78 Abs 1 EO). Frist für eine Vorkehrung des Verpflichteten, keine Prozesshandlung: materielle Frist (`Fristart78.Art78.materiell`): Ein Ende an einem Samstag, Sonntag oder Feiertag rückt auf den nächsten Werktag, am Karfreitag bleibt das offen.
     * @key p27a/abs4/satz1 -/
 def nachholfristEnde27a (k : Fristkalender) (aufforderung : KalenderTag) : Ende :=
-  Bewilligung7.rahmen7 .keine .zpo126 k (aufforderung.val.toTag + 14)
+  Fristart78.ende78 .materiell k (aufforderung.val.toTag + 14)
 
-/-- **§ 27a Abs 4 Satz 2:** ‚Kommt der Verpflichtete dieser Aufforderung nicht nach, so ist vor der Verwertung ein Sachverständiger mit der Vornahme der Vorkehrungen zu beauftragen.‘ Am Tag `stichtag` (der Verwertung): Hat er die Vorkehrungen innerhalb der Frist nachgeholt (`nachgeholt`), ‚nicht geregelt‘; hat er sie bis zum Stichtag nicht nachgeholt und ist die Frist abgelaufen, `besteht` die Pflicht; ist die Frist noch nicht abgelaufen, ‚nicht geregelt‘ (er ist der Aufforderung noch nicht ‚nicht nachgekommen‘); nach Fristablauf, aber vor dem Stichtag nachgeholt: `offen` (Wortlautfrage). Im offenen Rahmen der Frist `offen`. Unmögliche Eingaben (`none`): Stichtag vor der Aufforderung; ‚nachgeholt‘ vor der Aufforderung (nachholen setzt die Aufforderung voraus; am Tag der Aufforderung ist es möglich).
+/-- **§ 27a Abs 4 Satz 2:** ‚Kommt der Verpflichtete dieser Aufforderung nicht nach, so ist vor der Verwertung ein Sachverständiger mit der Vornahme der Vorkehrungen zu beauftragen.‘ Am Tag `stichtag` (der Verwertung): Hat er die Vorkehrungen innerhalb der Frist nachgeholt (`nachgeholt`), ‚nicht geregelt‘; hat er sie bis zum Stichtag nicht nachgeholt und ist die Frist abgelaufen, `besteht` die Pflicht; ist die Frist noch nicht abgelaufen, ‚nicht geregelt‘ (er ist der Aufforderung noch nicht ‚nicht nachgekommen‘); nach Fristablauf, aber vor dem Stichtag nachgeholt: `offen` (Wortlautfrage). Bei einem Ende am Karfreitag bis zum nächsten Werktag `offen`. Unmögliche Eingaben (`none`): Stichtag vor der Aufforderung; ‚nachgeholt‘ vor der Aufforderung (nachholen setzt die Aufforderung voraus; am Tag der Aufforderung ist es möglich).
     * @key p27a/abs4/satz2 -/
 def sachverstaendiger27a (k : Fristkalender) (aufforderung : KalenderTag) (nachgeholt : Option KalenderTag) (stichtag : KalenderTag) : Option Ausgang :=
   if Datum.lt stichtag.val aufforderung.val then none
@@ -537,15 +538,15 @@ theorem daten27a_beispiele :
     vermerk27a .ja .offen = .offen := by
   decide
 
-/-- **§ 27a Abs 4, Fristende auf dem Feiertag:** Aufforderung am Dienstag, 24. 11. 2026: das rechnerische Ende ist der Feiertag 8. 12. 2026, mit Verschiebung nach § 126 Abs 2 ZPO der 9. 12. (`offen` dazwischen). Nicht nachgeholt: Sachverständiger am 8. und 9. 12. noch ‚nicht geregelt‘ bzw. `offen`, ab 10. 12. `besteht`; am Tag der Aufforderung ‚nicht geregelt‘; am 8. 12. nachgeholt ‚nicht geregelt‘, am 9. 12. `offen`; am Tag der Aufforderung nachgeholt ‚nicht geregelt‘. Unmöglich (`none`): Stichtag vor der Aufforderung, ‚nachgeholt‘ am Vortag der Aufforderung. -/
+/-- **§ 27a Abs 4, Fristende auf dem Feiertag:** Aufforderung am Dienstag, 24. 11. 2026: das rechnerische Ende ist der Feiertag 8. 12. 2026, die Frist endet am 9. 12. Nicht nachgeholt: Sachverständiger am 8. und 9. 12. noch ‚nicht geregelt‘, ab 10. 12. `besteht`; am Tag der Aufforderung ‚nicht geregelt‘; am 8. oder 9. 12. nachgeholt ‚nicht geregelt‘, am 15. 12. `offen`; am Tag der Aufforderung nachgeholt ‚nicht geregelt‘. Unmöglich (`none`): Stichtag vor der Aufforderung, ‚nachgeholt‘ am Vortag der Aufforderung. -/
 theorem sachverstaendiger27a_feiertag :
-    nachholfristEnde27a (argKalender .offen) (kt 2026 11 24) = .offen (tagNr 2026 12 8) (tagNr 2026 12 9) ∧
+    nachholfristEnde27a (argKalender .offen) (kt 2026 11 24) = .am (tagNr 2026 12 9) ∧
     sachverstaendiger27a (argKalender .offen) (kt 2026 11 24) none (kt 2026 11 24) = some .nichtGeregelt ∧
     sachverstaendiger27a (argKalender .offen) (kt 2026 11 24) none (kt 2026 12 8) = some .nichtGeregelt ∧
-    sachverstaendiger27a (argKalender .offen) (kt 2026 11 24) none (kt 2026 12 9) = some .offen ∧
+    sachverstaendiger27a (argKalender .offen) (kt 2026 11 24) none (kt 2026 12 9) = some .nichtGeregelt ∧
     sachverstaendiger27a (argKalender .offen) (kt 2026 11 24) none (kt 2026 12 10) = some .besteht ∧
     sachverstaendiger27a (argKalender .offen) (kt 2026 11 24) (some (kt 2026 12 8)) (kt 2026 12 20) = some .nichtGeregelt ∧
-    sachverstaendiger27a (argKalender .offen) (kt 2026 11 24) (some (kt 2026 12 9)) (kt 2026 12 20) = some .offen ∧
+    sachverstaendiger27a (argKalender .offen) (kt 2026 11 24) (some (kt 2026 12 9)) (kt 2026 12 20) = some .nichtGeregelt ∧
     sachverstaendiger27a (argKalender .offen) (kt 2026 11 24) (some (kt 2026 12 15)) (kt 2026 12 20) = some .offen ∧
     sachverstaendiger27a (argKalender .offen) (kt 2026 11 24) (some (kt 2026 12 15)) (kt 2026 12 14) = some .besteht ∧
     sachverstaendiger27a (argKalender .offen) (kt 2026 11 24) none (kt 2026 11 23) = none ∧
@@ -554,12 +555,20 @@ theorem sachverstaendiger27a_feiertag :
     sachverstaendiger27a (argKalender .offen) (kt 2026 11 24) (some (kt 2026 11 23)) (kt 2026 11 23) = none := by
   decide +kernel
 
-/-- **§ 27a Abs 4, Werktag:** Aufforderung am Montag, 30. 11. 2026: Ende am Montag, 14. 12. 2026 in beiden Lesarten; Sachverständiger am 14. 12. ‚nicht geregelt‘, am 15. 12. `besteht`. -/
+/-- **§ 27a Abs 4, Werktag:** Aufforderung am Montag, 30. 11. 2026: Ende am Montag, 14. 12. 2026; Sachverständiger am 14. 12. ‚nicht geregelt‘, am 15. 12. `besteht`. -/
 theorem sachverstaendiger27a_grenze :
     nachholfristEnde27a (argKalender .offen) (kt 2026 11 30) = .am (tagNr 2026 12 14) ∧
     sachverstaendiger27a (argKalender .offen) (kt 2026 11 30) none (kt 2026 12 14) = some .nichtGeregelt ∧
     sachverstaendiger27a (argKalender .offen) (kt 2026 11 30) none (kt 2026 12 15) = some .besteht ∧
     sachverstaendiger27a (argKalender .offen) (kt 2026 11 30) (some (kt 2026 12 20)) (kt 2026 12 20) = some .offen := by
+  decide +kernel
+
+/-- **§ 27a Abs 4, Fristende am Karfreitag:** Aufforderung am Freitag, 20. 3. 2026: die 14 Tage enden rechnerisch am Karfreitag, 3. 4. 2026; ob das Ende auf Dienstag, 7. 4. rückt, ist offen. Sachverständiger am 3. 4. ‚nicht geregelt‘, am 7. 4. `offen`, am 8. 4. `besteht`. -/
+theorem sachverstaendiger27a_karfreitag :
+    nachholfristEnde27a (argKalender .offen) (kt 2026 3 20) = .offen (tagNr 2026 4 3) (tagNr 2026 4 7) ∧
+    sachverstaendiger27a (argKalender .offen) (kt 2026 3 20) none (kt 2026 4 3) = some .nichtGeregelt ∧
+    sachverstaendiger27a (argKalender .offen) (kt 2026 3 20) none (kt 2026 4 7) = some .offen ∧
+    sachverstaendiger27a (argKalender .offen) (kt 2026 3 20) none (kt 2026 4 8) = some .besteht := by
   decide +kernel
 
 /-- **§ 28 und RS0000683:** Eine Exekution, die den Verkehr einer beaufsichtigten Verkehrsanstalt stören könnte: ohne Einvernehmen `ausgeschlossen`, mit Einvernehmen und Einschränkungen ‚nicht geregelt‘ (die Bedingung ist erfüllt), offene Eignung zur Störung ohne Einvernehmen `offen`; nicht geeignet zu stören ‚nicht geregelt‘. -/
@@ -725,7 +734,7 @@ theorem alsOrgan27a_nach24 (b : Bediensteter24) (f g : Wertung) (x : Ausgang) :
   · cases h
   · by_cases hx : x = .nichtGeregelt <;> simp [hx] at h
 
-/-- **Brücke (§ 27a Abs 4 und § 7 EO, für alle Tage):** Der offene Fristrahmen aus `Bewilligung7.rahmen7` zwischen keiner Verschiebung und `Regel.zpo126` ist derselbe wie `ZPO.Bevollmaechtigte34.tagesfristEndeOffen` (rechnerisches Ende bis zum nach § 126 Abs 2 ZPO verschobenen). -/
+/-- **Brücke (für alle Tage):** Der offene Fristrahmen aus `Bewilligung7.rahmen7` zwischen keiner Verschiebung und `Regel.zpo126` ist derselbe wie `ZPO.Bevollmaechtigte34.tagesfristEndeOffen` (rechnerisches Ende bis zum nach § 126 Abs 2 ZPO verschobenen). -/
 theorem rahmen7_wie_tagesfrist27a (k : Fristkalender) (e n : Tag) :
     Bewilligung7.rahmen7 .keine .zpo126 k (e + n) = ZPO.Bevollmaechtigte34.tagesfristEndeOffen k e n := by
   have hk : ∀ t, Regel.keine.ende k t = .am t := by

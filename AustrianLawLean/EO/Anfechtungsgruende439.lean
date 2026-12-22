@@ -86,7 +86,7 @@ Wortlautvergleich: § 2 AnfO stimmt mit § 439 überein bis auf die eingetragene
 * Unter einer Ausnahme bleibt der übersteigende Betrag anfechtbar; anfechtbarer und gedeckter Teil ergeben den Wert (`anfechtbarerBetrag440_teilt`).
 
 **Annahmen:**
-* Die Zählweise der Zeiträume, der freie Endtag und die Hemmung stammen aus `Anfechtungsfrist444`; die Lesart zum freien Endtag (`Lesart444`: Wortlaut oder Verschiebung) ist Eingabe, getrennt von der Sicht zur Rechtshandlung (§ 36 IO, RS0083044).
+* Die Zählweise der Zeiträume, der freie Endtag und die Hemmung stammen aus `Anfechtungsfrist444` (ein Ende an einem freien Tag rückt nach OGH 7 Ob 718/87).
 * Die Kenntnis ist die zur Zeit der Vornahme; ‚offen‘ in `Kenntnis439` heißt ‚nicht festgestellt‘ (bei Z 1 und 2 offen; bei der Ausnahme der Z 3 gilt die Ausnahme dann nicht).
 * `Ausnahme440` trägt nur eine Ausnahme je Verfügung; der gedeckte Betrag ist der bewiesene.
 * Die unentgeltliche Verfügung und der obrigkeitliche Erwerb werden je für sich geprüft; die Person des Erwerbers ist in § 440 Z 2 eine eigene Eingabe.
@@ -114,7 +114,7 @@ open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
 open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
 open AustrianLawLean.EO.Zustaendigkeit5b (Sicht5b)
 open AustrianLawLean.EO.Rechtshandlung438
-open AustrianLawLean.EO.Anfechtungsfrist444 (Zeitraum439 Lage444 Lesart444 innerhalb444)
+open AustrianLawLean.EO.Anfechtungsfrist444 (Zeitraum439 Lage444 innerhalb444)
 
 /-! ## Eingaben -/
 
@@ -309,22 +309,22 @@ theorem vertreterkenntnis439_beispiele :
 
 /-- Ist die Handlung ‚in den letzten … vor der Anfechtung‘ vorgenommen, mit der Hemmung des § 444? Eine Unterlassung, die noch nachgeholt werden kann, liegt jedenfalls darin (RS0050284).
     * Keine eigene Stelle; `Anfechtungsfrist444.innerhalb444`. -/
-def frist439 (l : Lesart444) (z : Zeitraum439) (g : Geschaeft439) (a : Anfechtung439) : Option Wertung :=
+def frist439 (z : Zeitraum439) (g : Geschaeft439) (a : Anfechtung439) : Option Wertung :=
   match massgeblicherTag438 g.zeit with
   | none => some .ja
-  | some t => innerhalb444 l a.kalender z t a.tag a.hemmung
+  | some t => innerhalb444 a.kalender z t a.tag a.hemmung
 
 /-! ## Die Tatbestände -/
 
 /-- **§ 439 Z 1:** Absicht des Schuldners, dem anderen Teil bekannt, in den letzten zehn Jahren.
     * @key 10001700/p439/z1 -/
-def absicht439z1 (l : Lesart444) (g : Geschaeft439) (a : Anfechtung439) : Option Wertung :=
-  (frist439 l .zehnJahre g a).map (Wertung.und (Wertung.und g.absicht g.kenntnis.bekanntW))
+def absicht439z1 (g : Geschaeft439) (a : Anfechtung439) : Option Wertung :=
+  (frist439 .zehnJahre g a).map (Wertung.und (Wertung.und g.absicht g.kenntnis.bekanntW))
 
 /-- **§ 439 Z 2:** Gläubigerbenachteiligung, in den letzten zwei Jahren, dem anderen Teil musste die Absicht bekannt sein (ohne Absicht des Schuldners gibt es nichts zu erkennen: Folgerung).
     * @key 10001700/p439/z2 -/
-def absicht439z2 (l : Lesart444) (g : Geschaeft439) (a : Anfechtung439) : Option Wertung :=
-  (frist439 l .zweiJahre g a).map
+def absicht439z2 (g : Geschaeft439) (a : Anfechtung439) : Option Wertung :=
+  (frist439 .zweiJahre g a).map
     (Wertung.und (Wertung.und g.benachteiligung (Wertung.und g.absicht g.kenntnis.mussteW)))
 
 /-- **§ 439 Z 3, Ausnahme:** Ist bewiesen, dass dem anderen Teil eine Benachteiligungsabsicht weder bekannt war noch bekannt sein musste? Ebenso, wenn feststeht, dass es keine Absicht gab (Folgerung).
@@ -334,12 +334,12 @@ def entlastetFeststehend439 (g : Geschaeft439) : Bool :=
 
 /-- **§ 439 Z 3:** Benachteiligung, in den letzten zwei Jahren, gegenüber nahen Angehörigen oder zugunsten solcher, außer der andere Teil ist entlastet (§ 439 Z 3 ‚es sei denn‘).
     * @key 10001700/p439/z3 -/
-def angehoerige439z3 (l : Lesart444) (g : Geschaeft439) (a : Anfechtung439) : Option Wertung := do
+def angehoerige439z3 (g : Geschaeft439) (a : Anfechtung439) : Option Wertung := do
   let gg ← nahe439 (massgeblicherTag438 g.zeit) g.gegenueber
   let zg ← match g.zugunsten with
     | none => some .nein
     | some z => nahe439 (massgeblicherTag438 g.zeit) z
-  let fr ← frist439 l .zweiJahre g a
+  let fr ← frist439 .zweiJahre g a
   pure (Wertung.und g.benachteiligung
     (Wertung.und (Wertung.oder gg zg)
       (Wertung.und fr (Wertung.ofBool (!entlastetFeststehend439 g)))))
@@ -353,8 +353,8 @@ def istVertrag439z4 : Vertragsart439 → Wertung
 
 /-- **§ 439 Z 4:** Kauf-, Tausch- und Lieferungsvertrag im letzten Jahr, der andere Teil erkannte die Vermögensverschleuderung oder musste sie erkennen.
     * @key 10001700/p439/z4 -/
-def verschleuderung439z4 (l : Lesart444) (g : Geschaeft439) (a : Anfechtung439) : Option Wertung :=
-  (frist439 l .einJahr g a).map
+def verschleuderung439z4 (g : Geschaeft439) (a : Anfechtung439) : Option Wertung :=
+  (frist439 .einJahr g a).map
     (Wertung.und (Wertung.und (istVertrag439z4 g.vertrag)
       (Wertung.und g.verschleuderung g.verschleuderungKenntnis.mussteW)))
 
@@ -381,8 +381,8 @@ def anfechtbarerBetrag440 (wert : Nat) (ausnahme : Ausnahme440) : Nat := wert - 
 /-- **§ 440 Z 1:** Unentgeltliche Verfügung in den letzten zwei Jahren, soweit keine Ausnahme sie deckt.
     * @key 10001700/p440/t1/satz1
     * @key 10001700/p440/z1 -/
-def unentgeltlich440z1 (l : Lesart444) (g : Geschaeft439) (a : Anfechtung439) : Option Wertung :=
-  (frist439 l .zweiJahre g a).map
+def unentgeltlich440z1 (g : Geschaeft439) (a : Anfechtung439) : Option Wertung :=
+  (frist439 .zweiJahre g a).map
     (Wertung.und (Wertung.und (unentgeltlich440 g.entgelt)
       (Wertung.ofBool (decide (0 < anfechtbarerBetrag440 g.wert g.ausnahme)))))
 
@@ -396,9 +396,9 @@ def mittel440 (nahe : Wertung) : Mittelnachweis440 → Wertung
 /-- **§ 440 Z 2:** Erwerb von Sachen des Schuldners zufolge obrigkeitlicher Verfügung mit dessen Mitteln, in den letzten zwei Jahren.
     * @key 10001700/p440/t1/satz1
     * @key 10001700/p440/z2/satz1 -/
-def obrigkeitlich440z2 (l : Lesart444) (g : Geschaeft439) (a : Anfechtung439) : Option Wertung := do
+def obrigkeitlich440z2 (g : Geschaeft439) (a : Anfechtung439) : Option Wertung := do
   let nahe ← naheErwerber440 (massgeblicherTag438 g.zeit) g.erwerber
-  let fr ← frist439 l .zweiJahre g a
+  let fr ← frist439 .zweiJahre g a
   pure (Wertung.und (Wertung.und g.obrigkeitlicherErwerb (mittel440 nahe g.mittel)) fr)
 
 /-! ## Einzelverkäufe (§ 441) -/
@@ -415,33 +415,33 @@ def einzelverkauf441 (art : Verkaufsart441) (gewerbemaessig : Wertung) : Wertung
 
 /-- **§ 439 Z 1 bis 3:** Die Anfechtung wegen Benachteiligungsabsicht.
     * @key 10001700/p439/t1/satz1 -/
-def benachteiligungsabsicht439 (l : Lesart444) (g : Geschaeft439) (a : Anfechtung439) : Option Wertung := do
-  let z1 ← absicht439z1 l g a
-  let z2 ← absicht439z2 l g a
-  let z3 ← angehoerige439z3 l g a
+def benachteiligungsabsicht439 (g : Geschaeft439) (a : Anfechtung439) : Option Wertung := do
+  let z1 ← absicht439z1 g a
+  let z2 ← absicht439z2 g a
+  let z3 ← angehoerige439z3 g a
   pure (Wertung.oder z1 (Wertung.oder z2 z3))
 
 /-- **§ 439 Z 4 und § 440:** Die Gründe, die bei Einzelverkäufen ausscheiden (§ 441 ‚nur‘). -/
-def uebrigeGruende439 (l : Lesart444) (g : Geschaeft439) (a : Anfechtung439) : Option Wertung := do
-  let z4 ← verschleuderung439z4 l g a
-  let u1 ← unentgeltlich440z1 l g a
-  let u2 ← obrigkeitlich440z2 l g a
+def uebrigeGruende439 (g : Geschaeft439) (a : Anfechtung439) : Option Wertung := do
+  let z4 ← verschleuderung439z4 g a
+  let u1 ← unentgeltlich440z1 g a
+  let u2 ← obrigkeitlich440z2 g a
   pure (Wertung.oder z4 (Wertung.oder u1 u2))
 
 /-- **§§ 439, 440, 441:** Greift wenigstens ein Grund? Die Gründe schließen einander nicht aus (RS0050619), der Gläubiger wählt; bei Einzelverkäufen nur die der Benachteiligungsabsicht. Ob die EO für die Handlung gilt (§ 502 Abs 8), prüft erst `anfechtbar439`.
     * @key 10001700/p439/t1/satz1 -/
-def grund439 (l : Lesart444) (g : Geschaeft439) (a : Anfechtung439) : Option Wertung := do
-  let abs ← benachteiligungsabsicht439 l g a
-  let rest ← uebrigeGruende439 l g a
+def grund439 (g : Geschaeft439) (a : Anfechtung439) : Option Wertung := do
+  let abs ← benachteiligungsabsicht439 g a
+  let rest ← uebrigeGruende439 g a
   pure (Wertung.oder abs
     (Wertung.und (Wertung.nicht (einzelverkauf441 g.verkauf g.gewerbemaessig)) rest))
 
 /-- **§§ 438 bis 441:** Kann die Rechtshandlung angefochten werden? Zuerst § 438 (Voraussetzungen, auch § 502 Abs 8: Handlung nach dem 30. Juni 2021), dann die Gründe. Greift kein Grund, ist es nur dann ausgeschlossen, wenn § 441 die übrigen Gründe sperrt; sonst regeln diese Bestimmungen nichts. `none`: unmögliche Eingaben. Die übrigen Voraussetzungen (Befugnis, § 443; Klage) sind nicht geprüft.
     * @key 10001700/p438/t1/satz1
     * @key 10001700/p441/t1 -/
-def anfechtbar439 (s : Sicht5b) (l : Lesart444) (g : Geschaeft439) (a : Anfechtung439) : Option Ausgang := do
-  let grund ← grund439 l g a
-  let abs ← benachteiligungsabsicht439 l g a
+def anfechtbar439 (s : Sicht5b) (g : Geschaeft439) (a : Anfechtung439) : Option Ausgang := do
+  let grund ← grund439 g a
+  let abs ← benachteiligungsabsicht439 g a
   let vor := voraussetzungen438 a.tag g.zeit g.stand s g.handlung g.tauglich
   pure (
     if vor = .ausgeschlossen then .ausgeschlossen
@@ -537,24 +537,24 @@ theorem einzelverkauf441_gdw (art : Verkaufsart441) (w : Wertung) :
   cases art <;> cases w <;> decide
 
 /-- **Befund (§ 441 ‚nur‘):** Bei Einzelverkäufen entscheiden allein § 439 Z 1 bis 3, gleich was zu Verschleuderung, Unentgeltlichkeit und obrigkeitlichem Erwerb feststeht. -/
-theorem einzelverkauf441_nur (l : Lesart444) (g : Geschaeft439) (a : Anfechtung439)
+theorem einzelverkauf441_nur (g : Geschaeft439) (a : Anfechtung439)
     (h : einzelverkauf441 g.verkauf g.gewerbemaessig = .ja) :
-    grund439 l g a = (benachteiligungsabsicht439 l g a).bind
-      (fun abs => (uebrigeGruende439 l g a).map (fun _ => abs)) := by
+    grund439 g a = (benachteiligungsabsicht439 g a).bind
+      (fun abs => (uebrigeGruende439 g a).map (fun _ => abs)) := by
   unfold grund439
-  cases benachteiligungsabsicht439 l g a with
+  cases benachteiligungsabsicht439 g a with
   | none => rfl
   | some abs =>
-    cases uebrigeGruende439 l g a with
+    cases uebrigeGruende439 g a with
     | none => rfl
     | some r => cases abs <;> cases r <;> simp [h, Wertung.nicht, Wertung.und, Wertung.oder]
 
 /-- **Befund (RS0050619):** Jeder Grund genügt für sich; die Gründe schließen einander nicht aus. -/
-theorem jeder_grund_genuegt439 (l : Lesart444) (g : Geschaeft439) (a : Anfechtung439) (w abs : Wertung)
-    (hw : grund439 l g a = some w) (hb : benachteiligungsabsicht439 l g a = some abs) (h : abs = .ja) : w = .ja := by
+theorem jeder_grund_genuegt439 (g : Geschaeft439) (a : Anfechtung439) (w abs : Wertung)
+    (hw : grund439 g a = some w) (hb : benachteiligungsabsicht439 g a = some abs) (h : abs = .ja) : w = .ja := by
   unfold grund439 at hw
   rw [hb] at hw
-  cases hu : uebrigeGruende439 l g a with
+  cases hu : uebrigeGruende439 g a with
   | none => simp [hu] at hw
   | some r =>
     simp [hu, h, Wertung.oder] at hw
@@ -597,16 +597,16 @@ def musterKennen439 : Geschaeft439 := { muster439 with absicht := .ja, kenntnis 
 
 /-- **Grenzen § 439 Z 1 und 2:** Zehn bzw. zwei Jahre, am letzten Tag noch, am nächsten nicht; die Absicht muss dem anderen Teil bei Z 1 bekannt sein, bei Z 2 genügt Kennenmüssen (ohne Absicht nichts). -/
 theorem z1_z2_grenzen439 :
-    absicht439z1 .wortlaut { musterAbsicht439 with zeit := .vorgenommen (kt 2021 7 1) } (muster439Lage 2031 7 1) = some .ja ∧
-    absicht439z1 .wortlaut { musterAbsicht439 with zeit := .vorgenommen (kt 2021 7 1) } (muster439Lage 2031 7 2) = some .nein ∧
-    absicht439z1 .wortlaut { musterKennen439 with zeit := .vorgenommen (kt 2025 3 2) } (muster439Lage 2026 3 2) = some .nein ∧
-    absicht439z1 .wortlaut { musterAbsicht439 with absicht := .offen } (muster439Lage 2026 6 1) = some .offen ∧
-    absicht439z2 .wortlaut { musterKennen439 with zeit := .vorgenommen (kt 2024 3 4) } (muster439Lage 2026 3 4) = some .ja ∧
-    absicht439z2 .wortlaut { musterKennen439 with zeit := .vorgenommen (kt 2024 3 4) } (muster439Lage 2026 3 5) = some .nein ∧
-    absicht439z2 .wortlaut { musterKennen439 with benachteiligung := .nein } (muster439Lage 2026 6 1) = some .nein ∧
-    absicht439z2 .wortlaut { musterKennen439 with absicht := .nein } (muster439Lage 2026 6 1) = some .nein ∧
-    absicht439z2 .wortlaut { musterKennen439 with kenntnis := .weder } (muster439Lage 2026 6 1) = some .nein ∧
-    absicht439z2 .wortlaut { musterKennen439 with kenntnis := .offen } (muster439Lage 2026 6 1) = some .offen := by
+    absicht439z1 { musterAbsicht439 with zeit := .vorgenommen (kt 2021 7 1) } (muster439Lage 2031 7 1) = some .ja ∧
+    absicht439z1 { musterAbsicht439 with zeit := .vorgenommen (kt 2021 7 1) } (muster439Lage 2031 7 2) = some .nein ∧
+    absicht439z1 { musterKennen439 with zeit := .vorgenommen (kt 2025 3 2) } (muster439Lage 2026 3 2) = some .nein ∧
+    absicht439z1 { musterAbsicht439 with absicht := .offen } (muster439Lage 2026 6 1) = some .offen ∧
+    absicht439z2 { musterKennen439 with zeit := .vorgenommen (kt 2024 3 4) } (muster439Lage 2026 3 4) = some .ja ∧
+    absicht439z2 { musterKennen439 with zeit := .vorgenommen (kt 2024 3 4) } (muster439Lage 2026 3 5) = some .nein ∧
+    absicht439z2 { musterKennen439 with benachteiligung := .nein } (muster439Lage 2026 6 1) = some .nein ∧
+    absicht439z2 { musterKennen439 with absicht := .nein } (muster439Lage 2026 6 1) = some .nein ∧
+    absicht439z2 { musterKennen439 with kenntnis := .weder } (muster439Lage 2026 6 1) = some .nein ∧
+    absicht439z2 { musterKennen439 with kenntnis := .offen } (muster439Lage 2026 6 1) = some .offen := by
   decide
 
 /-- Muster § 439 Z 3: Benachteiligung gegenüber einem Cousin (vierter Grad), Kenntnis nicht festgestellt. -/
@@ -615,17 +615,17 @@ def musterAngehoerige439 : Geschaeft439 :=
 
 /-- **Befund (§ 439 Z 3, Beweislast):** Nahen Angehörigen gegenüber ist der Tatbestand erfüllt, auch wenn Kenntnis und Absicht offen sind; nur die bewiesene Unkenntnis (oder das Fehlen jeder Absicht) entlastet. Grenze: zwei Jahre, vierter Grad. -/
 theorem z3_beispiele439 :
-    angehoerige439z3 .wortlaut { musterAngehoerige439 with zeit := .vorgenommen (kt 2024 3 4) } (muster439Lage 2026 3 4) = some .ja ∧
-    angehoerige439z3 .wortlaut { musterAngehoerige439 with zeit := .vorgenommen (kt 2024 3 4) } (muster439Lage 2026 3 5) = some .nein ∧
-    angehoerige439z3 .wortlaut { musterAngehoerige439 with kenntnis := .weder } (muster439Lage 2026 6 1) = some .nein ∧
-    angehoerige439z3 .wortlaut { musterAngehoerige439 with absicht := .nein } (muster439Lage 2026 6 1) = some .nein ∧
-    angehoerige439z3 .wortlaut { musterAngehoerige439 with benachteiligung := .offen } (muster439Lage 2026 6 1) = some .offen ∧
-    angehoerige439z3 .wortlaut { musterAngehoerige439 with gegenueber := .person (.verwandt .seitenlinie 5) } (muster439Lage 2026 6 1) = some .nein ∧
-    angehoerige439z3 .wortlaut
+    angehoerige439z3 { musterAngehoerige439 with zeit := .vorgenommen (kt 2024 3 4) } (muster439Lage 2026 3 4) = some .ja ∧
+    angehoerige439z3 { musterAngehoerige439 with zeit := .vorgenommen (kt 2024 3 4) } (muster439Lage 2026 3 5) = some .nein ∧
+    angehoerige439z3 { musterAngehoerige439 with kenntnis := .weder } (muster439Lage 2026 6 1) = some .nein ∧
+    angehoerige439z3 { musterAngehoerige439 with absicht := .nein } (muster439Lage 2026 6 1) = some .nein ∧
+    angehoerige439z3 { musterAngehoerige439 with benachteiligung := .offen } (muster439Lage 2026 6 1) = some .offen ∧
+    angehoerige439z3 { musterAngehoerige439 with gegenueber := .person (.verwandt .seitenlinie 5) } (muster439Lage 2026 6 1) = some .nein ∧
+    angehoerige439z3
       { musterAngehoerige439 with gegenueber := .person .keine, zugunsten := some (.ehegatteOderPartner .vorher) } (muster439Lage 2026 6 1) = some .ja ∧
-    angehoerige439z3 .wortlaut { musterAngehoerige439 with gegenueber := .ehegatteOderPartner .nachAufloesung } (muster439Lage 2026 6 1) = some .nein ∧
-    angehoerige439z3 .wortlaut { musterAngehoerige439 with gegenueber := .ehegatteOderPartner .waehrend } (muster439Lage 2026 6 1) = some .ja ∧
-    angehoerige439z3 .wortlaut { musterAngehoerige439 with gegenueber := .person (.verwandt .seitenlinie 1) } (muster439Lage 2026 6 1) = none := by
+    angehoerige439z3 { musterAngehoerige439 with gegenueber := .ehegatteOderPartner .nachAufloesung } (muster439Lage 2026 6 1) = some .nein ∧
+    angehoerige439z3 { musterAngehoerige439 with gegenueber := .ehegatteOderPartner .waehrend } (muster439Lage 2026 6 1) = some .ja ∧
+    angehoerige439z3 { musterAngehoerige439 with gegenueber := .person (.verwandt .seitenlinie 1) } (muster439Lage 2026 6 1) = none := by
   decide
 
 /-- **Befund (§ 439 Z 3, Gebilde):** Bei einem Organ zur Zeit der Handlung sind auch seine Angehörigen erfasst; bei einer andauernden Unterlassung zählt die Stellung zur Zeit; eine beendete oder spätere bleibt offen. -/
@@ -648,13 +648,13 @@ def musterSchleuder439 : Geschaeft439 :=
 
 /-- **Grenze § 439 Z 4:** Ein Jahr; nur Kauf, Tausch und Lieferung; erkennen musste genügt. -/
 theorem z4_beispiele439 :
-    verschleuderung439z4 .wortlaut { musterSchleuder439 with zeit := .vorgenommen (kt 2025 3 4) } (muster439Lage 2026 3 4) = some .ja ∧
-    verschleuderung439z4 .wortlaut { musterSchleuder439 with zeit := .vorgenommen (kt 2025 3 4) } (muster439Lage 2026 3 5) = some .nein ∧
-    verschleuderung439z4 .wortlaut { musterSchleuder439 with vertrag := .tausch } (muster439Lage 2026 6 1) = some .ja ∧
-    verschleuderung439z4 .wortlaut { musterSchleuder439 with vertrag := .lieferung } (muster439Lage 2026 6 1) = some .ja ∧
-    verschleuderung439z4 .wortlaut { musterSchleuder439 with vertrag := .anderes } (muster439Lage 2026 6 1) = some .nein ∧
-    verschleuderung439z4 .wortlaut { musterSchleuder439 with verschleuderung := .offen } (muster439Lage 2026 6 1) = some .offen ∧
-    verschleuderung439z4 .wortlaut { musterSchleuder439 with verschleuderungKenntnis := .weder } (muster439Lage 2026 6 1) = some .nein := by
+    verschleuderung439z4 { musterSchleuder439 with zeit := .vorgenommen (kt 2025 3 4) } (muster439Lage 2026 3 4) = some .ja ∧
+    verschleuderung439z4 { musterSchleuder439 with zeit := .vorgenommen (kt 2025 3 4) } (muster439Lage 2026 3 5) = some .nein ∧
+    verschleuderung439z4 { musterSchleuder439 with vertrag := .tausch } (muster439Lage 2026 6 1) = some .ja ∧
+    verschleuderung439z4 { musterSchleuder439 with vertrag := .lieferung } (muster439Lage 2026 6 1) = some .ja ∧
+    verschleuderung439z4 { musterSchleuder439 with vertrag := .anderes } (muster439Lage 2026 6 1) = some .nein ∧
+    verschleuderung439z4 { musterSchleuder439 with verschleuderung := .offen } (muster439Lage 2026 6 1) = some .offen ∧
+    verschleuderung439z4 { musterSchleuder439 with verschleuderungKenntnis := .weder } (muster439Lage 2026 6 1) = some .nein := by
   decide
 
 /-- Muster § 440 Z 1: unentgeltlich. -/
@@ -662,105 +662,104 @@ def musterSchenkung439 : Geschaeft439 := { muster439 with entgelt := .keines }
 
 /-- **Grenzen § 440:** Zwei Jahre; unentgeltlich ohne Kenntnis; die volle Ausnahme schließt Z 1 aus. -/
 theorem z440_beispiele439 :
-    unentgeltlich440z1 .wortlaut { musterSchenkung439 with zeit := .vorgenommen (kt 2024 3 4) } (muster439Lage 2026 3 4) = some .ja ∧
-    unentgeltlich440z1 .wortlaut { musterSchenkung439 with zeit := .vorgenommen (kt 2024 3 4) } (muster439Lage 2026 3 5) = some .nein ∧
-    unentgeltlich440z1 .wortlaut { musterSchenkung439 with ausnahme := .gelegenheitsgeschenk 100000 } (muster439Lage 2026 6 1) = some .nein ∧
-    unentgeltlich440z1 .wortlaut { musterSchenkung439 with ausnahme := .gelegenheitsgeschenk 99999 } (muster439Lage 2026 6 1) = some .ja ∧
-    unentgeltlich440z1 .wortlaut { musterSchenkung439 with wert := 0 } (muster439Lage 2026 6 1) = some .nein ∧
-    unentgeltlich440z1 .wortlaut { musterSchenkung439 with entgelt := .gemischt .offen } (muster439Lage 2026 6 1) = some .offen ∧
-    obrigkeitlich440z2 .wortlaut { muster439 with obrigkeitlicherErwerb := .ja, erwerber := .person .ehegatte, zeit := .vorgenommen (kt 2024 3 4) } (muster439Lage 2026 3 4) = some .ja ∧
-    obrigkeitlich440z2 .wortlaut { muster439 with obrigkeitlicherErwerb := .ja, erwerber := .person .ehegatte, zeit := .vorgenommen (kt 2024 3 4) } (muster439Lage 2026 3 5) = some .nein ∧
-    obrigkeitlich440z2 .wortlaut { muster439 with obrigkeitlicherErwerb := .ja } (muster439Lage 2026 6 1) = some .offen ∧
-    obrigkeitlich440z2 .wortlaut { muster439 with obrigkeitlicherErwerb := .ja, erwerber := .zumGebilde .ohneBezugstag .zurZeit none } (muster439Lage 2026 6 1) = some .ja ∧
-    obrigkeitlich440z2 .wortlaut { muster439 with obrigkeitlicherErwerb := .ja, erwerber := .zumGebilde .ohneBezugstag .nie none } (muster439Lage 2026 6 1) = some .offen ∧
-    obrigkeitlich440z2 .wortlaut { muster439 with obrigkeitlicherErwerb := .nein, erwerber := .person .ehegatte } (muster439Lage 2026 6 1) = some .nein ∧
-    obrigkeitlich440z2 .wortlaut { muster439 with obrigkeitlicherErwerb := .ja, erwerber := .person (.verwandt .seitenlinie 0) } (muster439Lage 2026 6 1) = none := by
+    unentgeltlich440z1 { musterSchenkung439 with zeit := .vorgenommen (kt 2024 3 4) } (muster439Lage 2026 3 4) = some .ja ∧
+    unentgeltlich440z1 { musterSchenkung439 with zeit := .vorgenommen (kt 2024 3 4) } (muster439Lage 2026 3 5) = some .nein ∧
+    unentgeltlich440z1 { musterSchenkung439 with ausnahme := .gelegenheitsgeschenk 100000 } (muster439Lage 2026 6 1) = some .nein ∧
+    unentgeltlich440z1 { musterSchenkung439 with ausnahme := .gelegenheitsgeschenk 99999 } (muster439Lage 2026 6 1) = some .ja ∧
+    unentgeltlich440z1 { musterSchenkung439 with wert := 0 } (muster439Lage 2026 6 1) = some .nein ∧
+    unentgeltlich440z1 { musterSchenkung439 with entgelt := .gemischt .offen } (muster439Lage 2026 6 1) = some .offen ∧
+    obrigkeitlich440z2 { muster439 with obrigkeitlicherErwerb := .ja, erwerber := .person .ehegatte, zeit := .vorgenommen (kt 2024 3 4) } (muster439Lage 2026 3 4) = some .ja ∧
+    obrigkeitlich440z2 { muster439 with obrigkeitlicherErwerb := .ja, erwerber := .person .ehegatte, zeit := .vorgenommen (kt 2024 3 4) } (muster439Lage 2026 3 5) = some .nein ∧
+    obrigkeitlich440z2 { muster439 with obrigkeitlicherErwerb := .ja } (muster439Lage 2026 6 1) = some .offen ∧
+    obrigkeitlich440z2 { muster439 with obrigkeitlicherErwerb := .ja, erwerber := .zumGebilde .ohneBezugstag .zurZeit none } (muster439Lage 2026 6 1) = some .ja ∧
+    obrigkeitlich440z2 { muster439 with obrigkeitlicherErwerb := .ja, erwerber := .zumGebilde .ohneBezugstag .nie none } (muster439Lage 2026 6 1) = some .offen ∧
+    obrigkeitlich440z2 { muster439 with obrigkeitlicherErwerb := .nein, erwerber := .person .ehegatte } (muster439Lage 2026 6 1) = some .nein ∧
+    obrigkeitlich440z2 { muster439 with obrigkeitlicherErwerb := .ja, erwerber := .person (.verwandt .seitenlinie 0) } (muster439Lage 2026 6 1) = none := by
   decide
 
 /-- **Befund (RS0050774, Verpflichtungs- und Verfügungsgeschäft):** Jedes Geschäft hat seine eigene Frist; ist sie für das Grundgeschäft verstrichen, kann die Verbücherung noch angefochten werden. Ebenso beim Stichtag: Liegt das Grundgeschäft vor dem 1. Juli 2021 und die Verbücherung danach, gilt die EO nur für diese. -/
 theorem verbuecherung439_beispiel :
-    anfechtbar439 .wortlaut .wortlaut { musterKennen439 with zeit := .vorgenommen (kt 2023 3 2) } (muster439Lage 2026 3 2) = some .nichtGeregelt ∧
-    anfechtbar439 .wortlaut .wortlaut { musterKennen439 with zeit := .vorgenommen (kt 2025 3 3) } (muster439Lage 2026 3 2) = some .besteht ∧
-    anfechtbar439 .wortlaut .wortlaut { musterAbsicht439 with zeit := .vorgenommen (kt 2021 3 2) } (muster439Lage 2026 3 2) = some .nichtGeregelt ∧
-    anfechtbar439 .wortlaut .wortlaut { musterAbsicht439 with zeit := .vorgenommen (kt 2021 8 2) } (muster439Lage 2026 3 2) = some .besteht := by
+    anfechtbar439 .wortlaut { musterKennen439 with zeit := .vorgenommen (kt 2023 3 2) } (muster439Lage 2026 3 2) = some .nichtGeregelt ∧
+    anfechtbar439 .wortlaut { musterKennen439 with zeit := .vorgenommen (kt 2025 3 3) } (muster439Lage 2026 3 2) = some .besteht ∧
+    anfechtbar439 .wortlaut { musterAbsicht439 with zeit := .vorgenommen (kt 2021 3 2) } (muster439Lage 2026 3 2) = some .nichtGeregelt ∧
+    anfechtbar439 .wortlaut { musterAbsicht439 with zeit := .vorgenommen (kt 2021 8 2) } (muster439Lage 2026 3 2) = some .besteht := by
   decide
 
 /-- **Grenze § 502 Abs 8:** Bekannte Absicht, Anfechtung am 2. März 2026, innerhalb der zehn Jahre: Handlung am 30. Juni 2021 nicht geregelt (AnfO), am 1. Juli 2021 anfechtbar; ebenso das Ende einer Unterlassung; der erfüllte Tatbestand allein genügt nicht. -/
 theorem stichtag439_beispiel :
-    anfechtbar439 .wortlaut .wortlaut { musterAbsicht439 with zeit := .vorgenommen (kt 2021 6 30) } (muster439Lage 2026 3 2) = some .nichtGeregelt ∧
-    anfechtbar439 .wortlaut .wortlaut { musterAbsicht439 with zeit := .vorgenommen (kt 2021 7 1) } (muster439Lage 2026 3 2) = some .besteht ∧
-    anfechtbar439 .wortlaut .wortlaut { musterAbsicht439 with zeit := .unterlassenBis (kt 2021 6 30) } (muster439Lage 2026 3 2) = some .nichtGeregelt ∧
-    anfechtbar439 .wortlaut .wortlaut { musterAbsicht439 with zeit := .unterlassenBis (kt 2021 7 1) } (muster439Lage 2026 3 2) = some .besteht ∧
-    anfechtbar439 .wortlaut .wortlaut { musterAbsicht439 with zeit := .nochNachholbar } (muster439Lage 2026 3 2) = some .besteht ∧
-    absicht439z1 .wortlaut { musterAbsicht439 with zeit := .vorgenommen (kt 2021 6 30) } (muster439Lage 2026 3 2) = some .ja := by
+    anfechtbar439 .wortlaut { musterAbsicht439 with zeit := .vorgenommen (kt 2021 6 30) } (muster439Lage 2026 3 2) = some .nichtGeregelt ∧
+    anfechtbar439 .wortlaut { musterAbsicht439 with zeit := .vorgenommen (kt 2021 7 1) } (muster439Lage 2026 3 2) = some .besteht ∧
+    anfechtbar439 .wortlaut { musterAbsicht439 with zeit := .unterlassenBis (kt 2021 6 30) } (muster439Lage 2026 3 2) = some .nichtGeregelt ∧
+    anfechtbar439 .wortlaut { musterAbsicht439 with zeit := .unterlassenBis (kt 2021 7 1) } (muster439Lage 2026 3 2) = some .besteht ∧
+    anfechtbar439 .wortlaut { musterAbsicht439 with zeit := .nochNachholbar } (muster439Lage 2026 3 2) = some .besteht ∧
+    absicht439z1 { musterAbsicht439 with zeit := .vorgenommen (kt 2021 6 30) } (muster439Lage 2026 3 2) = some .ja := by
   decide
 
 /-- **Befund (§ 502 Abs 8):** Für jede Rechtshandlung, deren maßgeblicher Tag nicht nach dem 30. Juni 2021 liegt, ist das Ergebnis ‚nicht geregelt‘, gleich welcher Grund erfüllt ist und wann angefochten wird. -/
-theorem altfall439_nicht_geregelt (s : Sicht5b) (l : Lesart444) (g : Geschaeft439) (a : Anfechtung439) (t : KalenderTag) (r : Ausgang)
+theorem altfall439_nicht_geregelt (s : Sicht5b) (g : Geschaeft439) (a : Anfechtung439) (t : KalenderTag) (r : Ausgang)
     (ht : massgeblicherTag438 g.zeit = some t) (hs : Uebergang502.nachStichtag502 t = false)
-    (hr : anfechtbar439 s l g a = some r) : r = .nichtGeregelt := by
+    (hr : anfechtbar439 s g a = some r) : r = .nichtGeregelt := by
   have hv := altfall438_nicht_geregelt a.tag t g.zeit g.stand s g.handlung g.tauglich ht hs
   unfold anfechtbar439 at hr
-  cases h1 : grund439 l g a with
+  cases h1 : grund439 g a with
   | none => simp [h1] at hr
   | some x =>
-    cases h2 : benachteiligungsabsicht439 l g a with
+    cases h2 : benachteiligungsabsicht439 g a with
     | none => simp [h1, h2] at hr
     | some y => simp [h1, h2, hv] at hr; exact hr.symm
 
 /-- **Befund (RS0050284):** Die Frist einer noch nachholbaren Unterlassung läuft noch; die einer nicht mehr nachholbaren rechnet vom letzten möglichen Tag. -/
 theorem unterlassung_frist439_beispiel :
-    frist439 .wortlaut .einJahr { muster439 with zeit := .nochNachholbar } (muster439Lage 2026 3 4) = some .ja ∧
-    frist439 .wortlaut .einJahr { muster439 with zeit := .unterlassenBis (kt 2025 3 4) } (muster439Lage 2026 3 4) = some .ja ∧
-    frist439 .wortlaut .einJahr { muster439 with zeit := .unterlassenBis (kt 2025 3 4) } (muster439Lage 2026 3 5) = some .nein := by
+    frist439 .einJahr { muster439 with zeit := .nochNachholbar } (muster439Lage 2026 3 4) = some .ja ∧
+    frist439 .einJahr { muster439 with zeit := .unterlassenBis (kt 2025 3 4) } (muster439Lage 2026 3 4) = some .ja ∧
+    frist439 .einJahr { muster439 with zeit := .unterlassenBis (kt 2025 3 4) } (muster439Lage 2026 3 5) = some .nein := by
   decide
 
-/-- **Fristende am 8. Dezember:** Nach dem Wortlaut ist am 9. Dezember die Jahresfrist vorbei, nach der Lesart Verschiebung (Folgerung aus RS0050744) nicht. -/
+/-- **Fristende am 8. Dezember:** Die Jahresfrist fällt auf den Feiertag 8. Dezember 2026 und endet am 9. (OGH 7 Ob 718/87): eine Anfechtung am 9. ist rechtzeitig, am 10. nicht. -/
 theorem freier_tag439_beispiel :
-    frist439 .wortlaut .einJahr { muster439 with zeit := .vorgenommen (kt 2025 12 8) } (muster439Lage 2026 12 9) = some .nein ∧
-    frist439 .verschiebung .einJahr { muster439 with zeit := .vorgenommen (kt 2025 12 8) } (muster439Lage 2026 12 9) = some .ja ∧
-    anfechtbar439 .wortlaut .verschiebung { musterSchleuder439 with zeit := .vorgenommen (kt 2025 12 8) } (muster439Lage 2026 12 9) = some .besteht ∧
-    anfechtbar439 .wortlaut .wortlaut { musterSchleuder439 with zeit := .vorgenommen (kt 2025 12 8) } (muster439Lage 2026 12 9) = some .nichtGeregelt := by
+    frist439 .einJahr { muster439 with zeit := .vorgenommen (kt 2025 12 8) } (muster439Lage 2026 12 9) = some .ja ∧
+    anfechtbar439 .wortlaut { musterSchleuder439 with zeit := .vorgenommen (kt 2025 12 8) } (muster439Lage 2026 12 9) = some .besteht ∧
+    anfechtbar439 .wortlaut { musterSchleuder439 with zeit := .vorgenommen (kt 2025 12 8) } (muster439Lage 2026 12 10) = some .nichtGeregelt := by
   decide
 
 /-- **§ 444 wirkt in jeder Ziffer:** Am 1. Jänner 2027 ist die Jahresfrist vom 10. März 2025 abgelaufen; die Hemmung (noch nicht vollstreckbar) hält sie offen. -/
 theorem hemmung439_beispiel :
-    verschleuderung439z4 .wortlaut { musterSchleuder439 with zeit := .vorgenommen (kt 2025 3 10) } (muster439Lage 2027 1 1) = some .nein ∧
-    verschleuderung439z4 .wortlaut { musterSchleuder439 with zeit := .vorgenommen (kt 2025 3 10) }
+    verschleuderung439z4 { musterSchleuder439 with zeit := .vorgenommen (kt 2025 3 10) } (muster439Lage 2027 1 1) = some .nein ∧
+    verschleuderung439z4 { musterSchleuder439 with zeit := .vorgenommen (kt 2025 3 10) }
       { muster439Lage 2027 1 1 with hemmung := some (Anfechtungsfrist444.beispielLage444 none (kt 2025 10 1) .handlungsgegner (.neu .ja .ja)) } = some .ja := by
   decide
 
 /-- **§§ 438 bis 441, alle Ausgänge:** Grund liegt vor; Einzelverkauf sperrt Verschleuderung und Schenkung, nicht die Absicht; ohne Grund nichts geregelt; § 438 geht vor. -/
 theorem anfechtbar439_beispiele :
-    anfechtbar439 .wortlaut .wortlaut musterSchleuder439 (muster439Lage 2026 6 1) = some .besteht ∧
-    anfechtbar439 .wortlaut .wortlaut muster439 (muster439Lage 2026 6 1) = some .nichtGeregelt ∧
-    anfechtbar439 .wortlaut .wortlaut { musterSchleuder439 with verkauf := .einzelverkauf, gewerbemaessig := .ja } (muster439Lage 2026 6 1) = some .ausgeschlossen ∧
-    anfechtbar439 .wortlaut .wortlaut { musterSchenkung439 with verkauf := .einzelverkauf, gewerbemaessig := .ja } (muster439Lage 2026 6 1) = some .ausgeschlossen ∧
-    anfechtbar439 .wortlaut .wortlaut { musterAbsicht439 with verkauf := .einzelverkauf, gewerbemaessig := .ja, vertrag := .kauf } (muster439Lage 2026 6 1) = some .besteht ∧
-    anfechtbar439 .wortlaut .wortlaut { musterSchleuder439 with verkauf := .einzelverkauf, gewerbemaessig := .nein } (muster439Lage 2026 6 1) = some .besteht ∧
-    anfechtbar439 .wortlaut .wortlaut { musterSchleuder439 with verkauf := .warenpaketOderEnGros, gewerbemaessig := .ja } (muster439Lage 2026 6 1) = some .besteht ∧
-    anfechtbar439 .wortlaut .wortlaut { musterSchleuder439 with verkauf := .einzelverkauf, gewerbemaessig := .offen } (muster439Lage 2026 6 1) = some .offen ∧
-    anfechtbar439 .wortlaut .wortlaut { musterSchleuder439 with tauglich := .nein } (muster439Lage 2026 6 1) = some .ausgeschlossen ∧
-    anfechtbar439 .wortlaut .wortlaut { musterSchleuder439 with stand := .insolvenzEroeffnet } (muster439Lage 2026 6 1) = some .nichtGeregelt ∧
-    anfechtbar439 .wortlaut .wortlaut { musterSchleuder439 with tauglich := .offen } (muster439Lage 2026 6 1) = some .offen ∧
-    anfechtbar439 .wortlaut .wortlaut { muster439 with tauglich := .offen } (muster439Lage 2026 6 1) = some .nichtGeregelt ∧
-    anfechtbar439 .wortlaut .wortlaut { musterSchleuder439 with verschleuderung := .offen } (muster439Lage 2026 6 1) = some .offen ∧
-    anfechtbar439 .wortlaut .wortlaut { muster439 with obrigkeitlicherErwerb := .ja, erwerber := .person (.verwandt .seitenlinie 0) } (muster439Lage 2026 6 1) = none ∧
-    anfechtbar439 .wortlaut .wortlaut musterAngehoerige439 (muster439Lage 2026 3 4) = some .besteht := by
+    anfechtbar439 .wortlaut musterSchleuder439 (muster439Lage 2026 6 1) = some .besteht ∧
+    anfechtbar439 .wortlaut muster439 (muster439Lage 2026 6 1) = some .nichtGeregelt ∧
+    anfechtbar439 .wortlaut { musterSchleuder439 with verkauf := .einzelverkauf, gewerbemaessig := .ja } (muster439Lage 2026 6 1) = some .ausgeschlossen ∧
+    anfechtbar439 .wortlaut { musterSchenkung439 with verkauf := .einzelverkauf, gewerbemaessig := .ja } (muster439Lage 2026 6 1) = some .ausgeschlossen ∧
+    anfechtbar439 .wortlaut { musterAbsicht439 with verkauf := .einzelverkauf, gewerbemaessig := .ja, vertrag := .kauf } (muster439Lage 2026 6 1) = some .besteht ∧
+    anfechtbar439 .wortlaut { musterSchleuder439 with verkauf := .einzelverkauf, gewerbemaessig := .nein } (muster439Lage 2026 6 1) = some .besteht ∧
+    anfechtbar439 .wortlaut { musterSchleuder439 with verkauf := .warenpaketOderEnGros, gewerbemaessig := .ja } (muster439Lage 2026 6 1) = some .besteht ∧
+    anfechtbar439 .wortlaut { musterSchleuder439 with verkauf := .einzelverkauf, gewerbemaessig := .offen } (muster439Lage 2026 6 1) = some .offen ∧
+    anfechtbar439 .wortlaut { musterSchleuder439 with tauglich := .nein } (muster439Lage 2026 6 1) = some .ausgeschlossen ∧
+    anfechtbar439 .wortlaut { musterSchleuder439 with stand := .insolvenzEroeffnet } (muster439Lage 2026 6 1) = some .nichtGeregelt ∧
+    anfechtbar439 .wortlaut { musterSchleuder439 with tauglich := .offen } (muster439Lage 2026 6 1) = some .offen ∧
+    anfechtbar439 .wortlaut { muster439 with tauglich := .offen } (muster439Lage 2026 6 1) = some .nichtGeregelt ∧
+    anfechtbar439 .wortlaut { musterSchleuder439 with verschleuderung := .offen } (muster439Lage 2026 6 1) = some .offen ∧
+    anfechtbar439 .wortlaut { muster439 with obrigkeitlicherErwerb := .ja, erwerber := .person (.verwandt .seitenlinie 0) } (muster439Lage 2026 6 1) = none ∧
+    anfechtbar439 .wortlaut musterAngehoerige439 (muster439Lage 2026 3 4) = some .besteht := by
   decide
 
 /-- **Jeder einzelne Grund trägt das Ergebnis:** nur Kennenmüssen (Z 2), nur die Schenkung (§ 440 Z 1), nur der obrigkeitliche Erwerb (§ 440 Z 2). -/
 theorem einzelne_gruende439_beispiele :
-    anfechtbar439 .wortlaut .wortlaut musterKennen439 (muster439Lage 2026 6 1) = some .besteht ∧
-    anfechtbar439 .wortlaut .wortlaut musterSchenkung439 (muster439Lage 2026 6 1) = some .besteht ∧
-    anfechtbar439 .wortlaut .wortlaut { muster439 with obrigkeitlicherErwerb := .ja, erwerber := .person .ehegatte } (muster439Lage 2026 6 1) = some .besteht := by
+    anfechtbar439 .wortlaut musterKennen439 (muster439Lage 2026 6 1) = some .besteht ∧
+    anfechtbar439 .wortlaut musterSchenkung439 (muster439Lage 2026 6 1) = some .besteht ∧
+    anfechtbar439 .wortlaut { muster439 with obrigkeitlicherErwerb := .ja, erwerber := .person .ehegatte } (muster439Lage 2026 6 1) = some .besteht := by
   decide
 
 /-- Vor, am und nach dem Tag der Rechtshandlung: Anfechtung davor nichts, am selben Tag offen (Reihenfolge), danach die Gründe. -/
 theorem selber_tag439_beispiel :
-    anfechtbar439 .wortlaut .wortlaut musterAbsicht439 (muster439Lage 2026 2 28) = some .nichtGeregelt ∧
-    anfechtbar439 .wortlaut .wortlaut musterAbsicht439 (muster439Lage 2026 3 1) = some .offen ∧
-    anfechtbar439 .wortlaut .wortlaut musterAbsicht439 (muster439Lage 2026 3 2) = some .besteht := by
+    anfechtbar439 .wortlaut musterAbsicht439 (muster439Lage 2026 2 28) = some .nichtGeregelt ∧
+    anfechtbar439 .wortlaut musterAbsicht439 (muster439Lage 2026 3 1) = some .offen ∧
+    anfechtbar439 .wortlaut musterAbsicht439 (muster439Lage 2026 3 2) = some .besteht := by
   decide
 
 end AustrianLawLean.EO.Anfechtungsgruende439

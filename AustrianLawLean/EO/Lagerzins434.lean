@@ -36,13 +36,13 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text: § 433 (0 Treffer), § 434 (1 
 
 * **Monatsbeginn (§ 434 Abs 1 Satz 2):** ‚für jeden angefangenen Monat der Verwahrung‘ sagt nicht, ob der neue Monat am Tag gleicher Zahl oder am Tag danach beginnt: Lesart `Monatslesart434`; die Lesarten weichen nur an diesem Tag ab (`monate434_lesarten`).
 * **Rundung (§ 434 Abs 1 Satz 2):** Eine Rundung nennt der Text nicht: der Lagerzins ist der Rahmen zwischen Ab- und Aufrunden auf ganze Cent (`lagerzinsRahmen434`).
-* **Frist in Z 3:** Ob innerhalb von 14 Tagen abgeholt wurde, rechnet das Modell wie die Abholfrist des § 281 (`Saeumnis55a.fristEnde56`): enden die 14 Tage an einem freien Tag, bleibt offen, ob sich das Ende verschiebt. Der Beginn mit dem ‚fünfzehnten Tag nach Zustellung‘ steht im Text und wird nicht verschoben: Ist die Frist jedenfalls versäumt, zählt schon dieser Tag (`fuenfzehnterTag434_und_281`).
+* **Frist in Z 3:** Ob innerhalb von 14 Tagen abgeholt wurde, rechnet das Modell wie die Abholfrist des § 281 (`Saeumnis55a.fristEnde56`): materielle Frist (`Fristart78`), ein Ende an einem Samstag, Sonntag oder Feiertag rückt auf den nächsten Werktag, am Karfreitag bleibt das offen. Der Beginn mit dem ‚fünfzehnten Tag nach Zustellung‘ steht im Text und wird nicht verschoben: Wer am verschobenen letzten Tag abholt, zahlt nichts; ist die Frist versäumt, zählt schon dieser Tag (`fuenfzehnterTag434_und_281`).
 
 ## Befunde
 
 Das Modul `Lagerzins434` bildet §§ 433 und 434 EO in Definitionen und Sätzen ab; alle Sätze sind vollständig bewiesen.
 
-* **Lagerzins und Abholfrist des § 281 (`fuenfzehnterTag434_und_281`):** Wird die Aufforderung am 28. November 2026 zugestellt, enden die 14 Tage am Samstag, 12. Dezember: am 13. ist nach beiden Bestimmungen offen, ob die Frist versäumt ist (`Verwertungsversuch280.versaeumt281`). Wird erst am 15. abgeholt, ist sie jedenfalls versäumt, und der Lagerzins läuft schon ab dem 13.
+* **Lagerzins und Abholfrist des § 281 (`fuenfzehnterTag434_und_281`):** Wird die Aufforderung am 28. November 2026 zugestellt, fallen die 14 Tage auf Samstag, 12. Dezember, und enden am Montag, dem 14.: Bis dahin ist die Abholfrist nach § 281 nicht versäumt (`Verwertungsversuch280.versaeumt281`), und wer am 14. abholt, zahlt keinen Lagerzins. Wird erst am 15. abgeholt, ist sie versäumt, und der Lagerzins läuft schon ab dem 13.
 
 **Annahmen:**
 
@@ -156,7 +156,7 @@ def ersteherZahlt434 (verkauf tag : KalenderTag) (weggebracht : Option KalenderT
   else if weggebracht.any (fun w => decide (w.val.toTag < tag.val.toTag)) then some .nichtGeregelt
   else some (folgeWenn (Wertung.nicht rechtzeitigWeggebracht))
 
-/-- **§ 434 Abs 2 Z 3:** Ist der Verpflichtete oder ein sonstiger Empfangsberechtigter für diesen Tag verpflichtet? Wenn er die Sache nicht innerhalb von 14 Tagen nach Zustellung der Aufforderung abgeholt hat (Abholtag, `none`: nicht abgeholt; Frist wie bei § 281, an freien Tagen offen), ‚beginnend mit dem fünfzehnten Tag nach Zustellung‘ bis zum Abholtag; sonst ‚nicht geregelt‘. Ein Tag oder Abholtag vor der Zustellung: `none`.
+/-- **§ 434 Abs 2 Z 3:** Ist der Verpflichtete oder ein sonstiger Empfangsberechtigter für diesen Tag verpflichtet? Wenn er die Sache nicht innerhalb von 14 Tagen nach Zustellung der Aufforderung abgeholt hat (Abholtag, `none`: nicht abgeholt; Frist wie bei § 281, materielle Frist (`Fristart78.Art78.materiell`): Ein Ende an einem Samstag, Sonntag oder Feiertag rückt auf den nächsten Werktag, am Karfreitag bleibt das offen), ‚beginnend mit dem fünfzehnten Tag nach Zustellung‘ bis zum Abholtag; sonst ‚nicht geregelt‘. Der Beginn mit dem fünfzehnten Tag rückt nicht: Solange die verschobene Frist läuft und nicht abgeholt ist, ist für einen Tag ab dem fünfzehnten `offen`, ob zu zahlen ist (es hängt davon ab, ob noch rechtzeitig abgeholt wird). Ein Tag oder Abholtag vor der Zustellung: `none`.
     * @key p434/abs2/satz1
     * @key p434/abs2/z3 -/
 def empfaengerZahlt434 (k : Fristkalender) (zustellung tag : KalenderTag) (abholtag : Option KalenderTag) : Option Ausgang :=
@@ -164,7 +164,11 @@ def empfaengerZahlt434 (k : Fristkalender) (zustellung tag : KalenderTag) (abhol
   else if abholtag.any (fun a => decide (a.val.toTag < zustellung.val.toTag)) then none
   else if tag.val.toTag < zustellung.val.toTag + 15 then some .nichtGeregelt
   else if abholtag.any (fun a => decide (a.val.toTag < tag.val.toTag)) then some .nichtGeregelt
-  else some (folgeWenn (Bewilligung7.fristAbgelaufen7 (Saeumnis55a.fristEnde56 .ungeklaert k zustellung 14) (abholtag.getD tag).val.toTag))
+  else
+    let ende := Saeumnis55a.fristEnde56 .materiell k zustellung 14
+    match abholtag with
+    | some a => some (folgeWenn (Bewilligung7.fristAbgelaufen7 ende a.val.toTag))
+    | none => some (if Bewilligung7.fristAbgelaufen7 ende tag.val.toTag = .ja then .besteht else .offen)
 
 /-! ## Vorschreibung und Einbringung (§ 434 Abs 3) -/
 
@@ -268,14 +272,20 @@ theorem berichtigung434_beispiele :
     berichtigung434 .restAusErloes true 100 (some 0) = none ∧
     berichtigung434 .restAusErloes false 100 (some 60) = some ⟨0, 0, 100⟩ := by decide
 
-/-- **§ 434 Abs 2 Z 3 und § 281:** Aufforderung am 28. November 2026, die 14 Tage enden am Samstag, 12. Dezember: am 13. und bei Abholung am Montag, dem 14., offen wie bei § 281; bei Abholung am 15. läuft der Lagerzins schon ab dem 13. -/
+/-- **§ 434 Abs 2 Z 3 und § 281:** Aufforderung am 28. November 2026, die 14 Tage fallen auf Samstag, 12. Dezember, und enden am Montag, dem 14. Bei Abholung am 14. ist für den 13. nichts zu zahlen; bei Abholung am 15. läuft der Lagerzins schon ab dem 13. Ist am 13. noch nicht abgeholt, ist es für diesen Tag `offen`, versäumt ist die Abholfrist des § 281 da noch nicht. -/
 theorem fuenfzehnterTag434_und_281 :
     empfaengerZahlt434 (argKalender .offen) (kt 2026 11 28) (kt 2026 12 13) none = some .offen ∧
-    empfaengerZahlt434 (argKalender .offen) (kt 2026 11 28) (kt 2026 12 13) (some (kt 2026 12 14)) = some .offen ∧
+    empfaengerZahlt434 (argKalender .offen) (kt 2026 11 28) (kt 2026 12 13) (some (kt 2026 12 14)) = some .nichtGeregelt ∧
     empfaengerZahlt434 (argKalender .offen) (kt 2026 11 28) (kt 2026 12 13) (some (kt 2026 12 15)) = some .besteht ∧
     empfaengerZahlt434 (argKalender .offen) (kt 2026 11 28) (kt 2026 12 12) (some (kt 2026 12 15)) = some .nichtGeregelt ∧
     empfaengerZahlt434 (argKalender .offen) (kt 2026 11 28) (kt 2026 12 15) none = some .besteht ∧
-    Verwertungsversuch280.versaeumt281 (argKalender .offen) (kt 2026 11 28) (kt 2026 12 13) false false = some .offen := by
+    Verwertungsversuch280.versaeumt281 (argKalender .offen) (kt 2026 11 28) (kt 2026 12 13) false false = some .nichtGeregelt := by
+  decide +kernel
+
+/-- **§ 434 Abs 2 Z 3 (Karfreitag):** Aufforderung am 20. März 2026, die 14 Tage enden rechnerisch am Karfreitag, 3. April. Bei Abholung am Dienstag, 7. April, ist für den 4. `offen`, ob zu zahlen ist (ob das Ende rückt); bei Abholung am 8. ist ab dem 4. zu zahlen. -/
+theorem empfaengerZahlt434_karfreitag :
+    empfaengerZahlt434 (argKalender .offen) (kt 2026 3 20) (kt 2026 4 4) (some (kt 2026 4 7)) = some .offen ∧
+    empfaengerZahlt434 (argKalender .offen) (kt 2026 3 20) (kt 2026 4 4) (some (kt 2026 4 8)) = some .besteht := by
   decide +kernel
 
 end AustrianLawLean.EO.Lagerzins434

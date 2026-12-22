@@ -95,3 +95,56 @@ Der erste Lauf zeigte eine Lücke: Seit das Ende vom Feiertag 8. 12. auf den 9. 
 ## Gate
 
 Volles Gate am 22. 12. 2026 auf 69511122 (main bis f04644fd eingemischt): 17 Prüfungen grün, Negativkontrollen übersprungen (kein Prüfcode geändert).
+
+# Teil (b): materielle Fristen
+
+Branch `eo-fristen-b`. Fristen für eine Handlung gegenüber dem Gegner oder einem Dritten, für eine Zahlung oder eine Abholung und einige Fristen mit streitiger Einordnung rechnen jetzt mit der Art `materiell`. Kein Mensch hat die rechtliche Richtigkeit geprüft.
+
+## Umgestellte Fristen
+
+| § | Modul | Handlung |
+|---|---|---|
+| 7 Abs 2 | `Bewilligung7` | Leistung nach dem Titel; Frist in Tagen, Wochen oder Monaten |
+| 27a Abs 4 | `Mitwirkung27a` | Nachholung der Mitwirkung |
+| 136 Abs 2 | `Versteigerung133` | Ausübung des Wiederkaufsrechts |
+| 151, 152 | `Einstellung148` | Antrag; Präklusivfrist, maßgebend ist das Einlangen (OGH RS0002985) |
+| 201 Abs 3 | `Lasten200` | Zahlung, Ende der Zinspflicht |
+| 228 | `Dienstbarkeit224` | Einleitung des Rechtfertigungsverfahrens; Frist des Grundbuchsrechts (OGH RS0060996) |
+| 235 | `Ausfolgung235` | Erlag des Meistbotsrests, wie § 201 |
+| 278 Abs 2 | `Abbruch277b` | Übernehmen und Wegbringen |
+| 281, 281a | `Verwertungsversuch280` | Abholung und Zahlung |
+| 282b | `Erloes282b` | Überweisung des Erlöses |
+| 292j Abs 2 | `Kontenschutz292i` | Quittung an den Verpflichteten |
+| 301 Abs 1 und 4 (damit §§ 328 Abs 5, 385 Abs 4) | `Drittschuldnererklaerung300a` | Erklärung und Verständigung des Drittschuldners |
+| 303 Abs 2, 304 | `Ueberweisung303` | Zahlung und Zuwarten des Drittschuldners |
+| 340 | `Gesellschaftsanteil339` | Übernahme des Anteils gegen Bezahlung |
+| 354 | `Handlung353` | Vornahme der geschuldeten Handlung |
+| 382f Abs 4 | `Gewaltschutz`, `Gewaltschutzverfahren382f` | Kontakt und erste Beratung bei der Beratungsstelle |
+| 434 Abs 2 Z 3 | `Lagerzins434` | Abholung |
+| 444 (damit §§ 439, 440) | `Anfechtungsfrist444` | Anfechtungsklage |
+
+## Rechtsprechung
+
+| Entscheidung | Aussage | Trägt |
+|---|---|---|
+| OGH 7 Ob 718/87 (26. 11. 1987), im Volltext gelesen | Zweijährige Anfechtungsfrist der AnfO, Ende am Sonntag, 17. 11. 1985: Ablauf erst am 18. 11. in analoger Anwendung des § 903 Satz 3 ABGB | § 444; Samstag und Feiertag sind eine Folgerung |
+| OGH 7 Ob 157/07z (26. 9. 2007) | materielle Fristen des Privatrechts rücken | die übrigen Fristen, als Folgerung |
+
+## Im Review ansehen
+
+* **§ 382f Abs 4, zwei Fristen:** Beauftragt war die Kontaktfrist (Satz 1). Die 14 Tage bis zur ersten Beratung (Satz 2) sind aus demselben Grund mitgeändert. Am Karfreitag wird hier ein festes Ergebnis zu `offen`.
+* **§ 444:** Die Auswahl zwischen zwei Lesarten (`Lesart444`) ist entfallen, `innerhalb444` und die Definitionen in `Anfechtungsgruende439` und `Anfechtungsfolgen447` haben einen Parameter weniger. Die Gegenlesart nach dem Wortlaut (Rückrechnung) steht als Spannung im Kopf.
+* **§ 434 Abs 2 Z 3:** Der fünfzehnte Tag steht im Gesetz und rückt nicht. Ist an einem Tag nach dem vierzehnten die verschobene Frist noch nicht abgelaufen und nicht abgeholt, ist der Lagerzins für diesen Tag `offen`, weil er vom späteren Abholtag abhängt.
+* **Drittschuldner (§§ 301, 328, 385):** materiell nach der Entscheidung zum Vorschlag; die Gegenlesart (Erklärung an das Gericht) steht als Annahme im Baustein.
+* **Offen geblieben:** § 286a Abs 5, § 280 Abs 1, § 281 Abs 3 und die Zeitabläufe (Teil c). § 409 ZPO in `Bewilligung7` folgt mit Teil (d).
+
+## Prüfungen
+
+Beim Schreiben kein Gate, kein Vollbau; `LEAN_NUM_THREADS=2`, Mutation `-j 1`.
+
+* `lake build` aller Module unter `EO/` und der Module außerhalb, die etwas aus `EO/` importieren, mit `--wfail`: OK (778 Jobs). Danach haben sich nur Kopftexte geändert; die betroffenen Module sind nachgebaut.
+* `stellen.py --streng` über alle geänderten Module, `hinweise.py`, `check_sources.sh --ohne-tests`, `module_erzeugen.py --pruefen`: OK. `zitate.py` findet zwei Zitate in `Gewaltschutz` nicht; beide stehen unverändert schon in `main`.
+* Handmutanten: 90, alle getötet. 54 tauschen die Art: jede der 27 Stellen einmal gegen die Verfahrensfrist und einmal gegen `ungeklaert` (wo das Modul die Regel direkt nennt: gegen keine Verschiebung). Den Tausch gegen die Verfahrensfrist bricht überall ein Beispiel mit Ende am Karfreitag. 36 ändern die Länge der Frist um einen Tag oder Monat.
+* `mutiere.py --def` für die umgestellten Definitionen und die geänderten in `Anfechtungsfrist444` (19 Module): 230 Mutanten, 173 gültig, 173 getötet, 57 ungültig. Für `fristEnde228` und `kontaktfristVerschoben` erzeugt das Werkzeug keinen gültigen Mutanten; dort zählen nur die Handmutanten. Dazu `frist439` in `Anfechtungsgruende439`: 3 Mutanten, 2 gültig, beide getötet.
+* Nicht eigens mutiert: die Längen in §§ 7 Abs 2, 228 und 354 (Eingaben) und in § 382f Abs 4 Satz 1 in `Gewaltschutz` (`kontaktfristEnde`, unverändert).
+* Link-Prüfung: nicht gelaufen, sie braucht den Vollbau.

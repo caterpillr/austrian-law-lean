@@ -134,7 +134,7 @@ Das Modul `Verwertungsversuch280` bildet §§ 280, 281, 281a, 281b, 282 und 282a
 
 * **§ 280 Abs 1 (`freihand280_feiertag`, `freihand280_nur_halle_haus`):** Termin am 8. 11. 2026: der Monat endet am 8. 12. (Feiertag); am 9. 12. ‚offen‘, danach sagt Satz 1 nichts. Am Ort der Gegenstände, an anderen Orten und im Internet gibt § 280 Abs 1 nie eine Befugnis zum Freihandverkauf.
 * **§ 281 Abs 2 mit § 280 Abs 1 Satz 2 (`preis281_unter_geringstem`):** Nach versäumter Abholung darf in der Auktionshalle zu jedem Preis verkauft werden, auch unter dem geringsten Gebot.
-* **§ 281 Abs 1, § 281a (`versaeumt281_feiertag`, `zahlung281a_feiertag`, `abholung281a_feiertag`):** 14 Tage ab dem 24. 11. 2026 enden am 8. 12. (Feiertag): am 9. 12. ‚offen‘, ab 10. 12. säumig.
+* **§ 281 Abs 1, § 281a (`versaeumt281_feiertag`, `zahlung281a_feiertag`, `abholung281a_feiertag`):** 14 Tage ab dem 24. 11. 2026 fallen auf den 8. 12. (Feiertag) und enden am 9. 12.: ab 10. 12. säumig. Endet die Frist am Karfreitag, ist es bis zum nächsten Werktag offen (`fristen281_werktag_karfreitag`). Bezahlung und Abholung sind keine Handlungen gegenüber dem Gericht, die Fristen sind materiell gerechnet (`Fristart78`).
 * **§ 281b (`neuausbieten281b_abholung`):** Für alle Plattformen: ist der Ersteher mit der Abholung säumig, ist neuerlich auszubieten.
 * **§ 282 Abs 1 (`einstellung282_internet`, `sperre282_andere_gegenstaende`):** Im Internet entscheidet die Abgabe von Geboten; nach der Rechtsprechung sperrt das halbe Jahr nie den Verkauf anderer Gegenstände.
 * **§ 282a Abs 2 (`fristEnde282a_wie_256`, `abgelaufen282a_feiertag`):** Die Frist rechnet über `Pfaendung253.endeNach256Mit`, ohne Dauer wie `Pfaendung253.endeNach256`; eine Aufschiebung von 61 Tagen schiebt das Ende vom 8. 10. auf den 8. 12. 2026 (Feiertag).
@@ -310,13 +310,13 @@ def hinweis281 : Anlass281 → Ausgang
   | .nichtVerkauft | .nichtVersteigert => .besteht
   | .eingestellt | .anderer => .nichtGeregelt
 
-/-- **§ 281 Abs 1 Satz 1 und Abs 2 Satz 1:** Hat der Verpflichtete am Tag die Abholung versäumt? ‚binnen 14 Tagen‘ ab der Zustellung der Aufforderung (Annahme; der Zustelltag zählt nicht, über `Saeumnis55a.fristEnde56`, offener Rahmen); hat er bis zum Ende nicht abgeholt (Tatsache) oder die Kosten nicht gezahlt (Tatsache): `besteht` (versäumt), im Rahmen `offen`, vorher ‚nicht geregelt‘. Unmöglich (`none`): ein Tag vor der Zustellung.
+/-- **§ 281 Abs 1 Satz 1 und Abs 2 Satz 1:** Hat der Verpflichtete am Tag die Abholung versäumt? ‚binnen 14 Tagen‘ ab der Zustellung der Aufforderung (Annahme; der Zustelltag zählt nicht, über `Saeumnis55a.fristEnde56`); materielle Frist (`Fristart78.Art78.materiell`): Ein Ende an einem Samstag, Sonntag oder Feiertag rückt auf den nächsten Werktag, am Karfreitag bleibt das offen; hat er bis zum Ende nicht abgeholt (Tatsache) oder die Kosten nicht gezahlt (Tatsache): `besteht` (versäumt), vorher ‚nicht geregelt‘. Unmöglich (`none`): ein Tag vor der Zustellung.
     * @key p281/abs1/satz1
     * @key p281/abs2/satz1 -/
 def versaeumt281 (k : Fristkalender) (zustellung tag : KalenderTag) (abgeholt kostenGezahlt : Bool) : Option Ausgang :=
   if tag.val.toTag < zustellung.val.toTag then none
   else if abgeholt && kostenGezahlt then some .nichtGeregelt
-  else some (folgeWenn (Bewilligung7.fristAbgelaufen7 (Saeumnis55a.fristEnde56 .ungeklaert k zustellung 14) tag.val.toTag))
+  else some (folgeWenn (Bewilligung7.fristAbgelaufen7 (Saeumnis55a.fristEnde56 .materiell k zustellung 14) tag.val.toTag))
 
 /-- **§ 281 Abs 1 Satz 2:** Sind die Gegenstände dem Verpflichteten auszufolgen? ‚wenn er der Auktionshalle oder dem Versteigerungshaus die entstandenen Kosten zahlt‘ (Kosten und Gezahltes in Cent): `besteht`; sonst sagt Satz 2 nichts (kein ‚nur‘). An anderen Orten ‚nicht geregelt‘. Unmöglich (`none`): mehr gezahlt als die Kosten.
     * @key p281/abs1/satz2 -/
@@ -384,7 +384,7 @@ inductive Lesart281a where
   | abVerstaendigung
   deriving DecidableEq, Repr
 
-/-- **§ 281a Abs 1 Satz 2 zweiter Halbsatz (je Lesart):** Ist der Ersteher am Tag mit der Bezahlung von Meistbot und Versandkosten säumig? ‚binnen 14 Tagen‘ (Beginn je `Lesart281a`, der Tag des Beginns zählt nicht, `Saeumnis55a.fristEnde56`, offener Rahmen): nicht bezahlt (Tatsache) und abgelaufen `besteht`, im Rahmen `offen`, vorher und wenn bezahlt ‚nicht geregelt‘. Nur im Internet bei Versendung. Unmöglich (`none`): Bekanntgabe der Versandkosten oder Tag vor der Verständigung vom Zuschlag.
+/-- **§ 281a Abs 1 Satz 2 zweiter Halbsatz (je Lesart):** Ist der Ersteher am Tag mit der Bezahlung von Meistbot und Versandkosten säumig? ‚binnen 14 Tagen‘ (Beginn je `Lesart281a`, der Tag des Beginns zählt nicht, `Saeumnis55a.fristEnde56`; materielle Frist wie bei § 281): nicht bezahlt (Tatsache) und abgelaufen `besteht`, vorher und wenn bezahlt ‚nicht geregelt‘. Nur im Internet bei Versendung. Unmöglich (`none`): Bekanntgabe der Versandkosten oder Tag vor der Verständigung vom Zuschlag.
     * @key p281a/abs1/satz2 -/
 def zahlungNach281a (l : Lesart281a) (k : Fristkalender) (o : Ort274) (versendung : Bool) (verstaendigung bekanntgabe tag : KalenderTag)
     (bezahlt : Bool) : Option Ausgang :=
@@ -396,7 +396,7 @@ def zahlungNach281a (l : Lesart281a) (k : Fristkalender) (o : Ort274) (versendun
         let beginn := match l with
           | .abBekanntgabe => bekanntgabe
           | .abVerstaendigung => verstaendigung
-        some (folgeWenn (Bewilligung7.fristAbgelaufen7 (Saeumnis55a.fristEnde56 .ungeklaert k beginn 14) tag.val.toTag))
+        some (folgeWenn (Bewilligung7.fristAbgelaufen7 (Saeumnis55a.fristEnde56 .materiell k beginn 14) tag.val.toTag))
     | _ => some .nichtGeregelt
 
 /-- **§ 281a Abs 1 Satz 2 zweiter Halbsatz (beide Lesarten):** gleich, dann dieser Ausgang; sonst `offen`; `none` wie dort.
@@ -441,7 +441,7 @@ def bekanntgabe281a (o : Ort274) (ausgeschlossen : Bool) (p : Partei253) : Ausga
   | .internet _ => if ausgeschlossen && p != .sonstiger then .besteht else .nichtGeregelt
   | _ => .nichtGeregelt
 
-/-- **§ 281a Abs 3:** Ist der Ersteher am Tag mit der Abholung säumig? Im Internet, wenn die Versendung ausgeschlossen ist oder er die Selbstabholung begehrt (Tatsachen): ‚binnen 14 Tagen ab Verständigung von der Zuschlagserteilung‘ (der Tag der Verständigung zählt nicht, `Saeumnis55a.fristEnde56`, offener Rahmen) gegen Bezahlung des Meistbots abzuholen; nicht abgeholt (Tatsache) und abgelaufen `besteht`, im Rahmen `offen`, vorher und wenn abgeholt ‚nicht geregelt‘. Sonst sagt Abs 3 nichts. Unmöglich (`none`): ein Tag vor der Verständigung.
+/-- **§ 281a Abs 3:** Ist der Ersteher am Tag mit der Abholung säumig? Im Internet, wenn die Versendung ausgeschlossen ist oder er die Selbstabholung begehrt (Tatsachen): ‚binnen 14 Tagen ab Verständigung von der Zuschlagserteilung‘ (der Tag der Verständigung zählt nicht, `Saeumnis55a.fristEnde56`; materielle Frist wie bei § 281) gegen Bezahlung des Meistbots abzuholen; nicht abgeholt (Tatsache) und abgelaufen `besteht`, vorher und wenn abgeholt ‚nicht geregelt‘. Sonst sagt Abs 3 nichts. Unmöglich (`none`): ein Tag vor der Verständigung.
     * @key p281a/abs3 -/
 def abholung281a (k : Fristkalender) (o : Ort274) (ausgeschlossen selbstabholung : Bool) (verstaendigung tag : KalenderTag)
     (abgeholt : Bool) : Option Ausgang :=
@@ -449,7 +449,7 @@ def abholung281a (k : Fristkalender) (o : Ort274) (ausgeschlossen selbstabholung
   else match o with
     | .internet _ =>
       if !(ausgeschlossen || selbstabholung) || abgeholt then some .nichtGeregelt
-      else some (folgeWenn (Bewilligung7.fristAbgelaufen7 (Saeumnis55a.fristEnde56 .ungeklaert k verstaendigung 14) tag.val.toTag))
+      else some (folgeWenn (Bewilligung7.fristAbgelaufen7 (Saeumnis55a.fristEnde56 .materiell k verstaendigung 14) tag.val.toTag))
     | _ => some .nichtGeregelt
 
 /-! ## Säumiger Ersteher im Internet (§ 281b) -/
@@ -677,10 +677,10 @@ theorem weitererTermin280_beispiele :
     neuausbieten280 .ortDerGegenstaende (.zugeschlagen 5000) true .ja = .nichtGeregelt ∧
     neuausbieten280 (.internet .justizAuktion) .unverkauft true .ja = .nichtGeregelt := by decide
 
-/-- **§ 281 Abs 1 und 2 (Feiertag):** Aufforderung zugestellt am Dienstag, 24. November 2026: die 14 Tage enden am 8. Dezember (Feiertag); am 8. 12. nicht versäumt, am 9. 12. `offen`, ab 10. 12. versäumt. Abgeholt und gezahlt: nichts; abgeholt, aber Kosten nicht gezahlt: versäumt. Tag vor der Zustellung: unmöglich. Die Aufforderung bei allen drei Anlässen, der Hinweis nur nach erfolglosem Verkauf oder Versuch, nicht bei Einstellung. -/
+/-- **§ 281 Abs 1 und 2 (Feiertag):** Aufforderung zugestellt am Dienstag, 24. November 2026: die 14 Tage fallen auf den 8. Dezember (Feiertag) und enden am 9.; am 8. und 9. 12. nicht versäumt, ab 10. 12. versäumt. Abgeholt und gezahlt: nichts; abgeholt, aber Kosten nicht gezahlt: versäumt. Tag vor der Zustellung: unmöglich. Die Aufforderung bei allen drei Anlässen, der Hinweis nur nach erfolglosem Verkauf oder Versuch, nicht bei Einstellung. -/
 theorem versaeumt281_feiertag :
     versaeumt281 kalender2026 (kt 2026 11 24) (kt 2026 12 8) false false = some .nichtGeregelt ∧
-    versaeumt281 kalender2026 (kt 2026 11 24) (kt 2026 12 9) false false = some .offen ∧
+    versaeumt281 kalender2026 (kt 2026 11 24) (kt 2026 12 9) false false = some .nichtGeregelt ∧
     versaeumt281 kalender2026 (kt 2026 11 24) (kt 2026 12 10) false false = some .besteht ∧
     versaeumt281 kalender2026 (kt 2026 11 24) (kt 2026 12 10) true true = some .nichtGeregelt ∧
     versaeumt281 kalender2026 (kt 2026 11 24) (kt 2026 12 10) true false = some .besteht ∧
@@ -721,10 +721,10 @@ theorem verwahrung281_lesarten :
     verwahrung281 kalender2026 (kt 2026 11 24) (kt 2027 1 6) false = some .besteht ∧
     verwahrung281 kalender2026 (kt 2026 11 24) (kt 2026 11 23) false = none := by decide
 
-/-- **§ 281a Abs 1 (Feiertag und Lesarten):** Verständigung vom Zuschlag am Dienstag, 24. November 2026, Versandkosten am selben Tag bekannt gegeben: die 14 Tage enden am 8. Dezember (Feiertag); am 8. 12. nicht säumig, am 9. 12. `offen`, ab 10. 12. säumig. Versandkosten erst am 26. 11. bekannt gegeben: am 10. 12. nur ab der Verständigung säumig (zusammen `offen`). Bezahlt, keine Versendung oder in der Auktionshalle: nichts. Am Tag der Verständigung: nicht säumig; Bekanntgabe vor der Verständigung: unmöglich. -/
+/-- **§ 281a Abs 1 (Feiertag und Lesarten):** Verständigung vom Zuschlag am Dienstag, 24. November 2026, Versandkosten am selben Tag bekannt gegeben: die 14 Tage fallen auf den 8. Dezember (Feiertag) und enden am 9.; am 8. und 9. 12. nicht säumig, ab 10. 12. säumig. Versandkosten erst am 26. 11. bekannt gegeben: am 10. 12. nur ab der Verständigung säumig (zusammen `offen`). Bezahlt, keine Versendung oder in der Auktionshalle: nichts. Am Tag der Verständigung: nicht säumig; Bekanntgabe vor der Verständigung: unmöglich. -/
 theorem zahlung281a_feiertag :
     zahlung281a kalender2026 (.internet .justizAuktion) true (kt 2026 11 24) (kt 2026 11 24) (kt 2026 12 8) false = some .nichtGeregelt ∧
-    zahlung281a kalender2026 (.internet .justizAuktion) true (kt 2026 11 24) (kt 2026 11 24) (kt 2026 12 9) false = some .offen ∧
+    zahlung281a kalender2026 (.internet .justizAuktion) true (kt 2026 11 24) (kt 2026 11 24) (kt 2026 12 9) false = some .nichtGeregelt ∧
     zahlung281a kalender2026 (.internet .justizAuktion) true (kt 2026 11 24) (kt 2026 11 24) (kt 2026 12 10) false = some .besteht ∧
     zahlungNach281a .abBekanntgabe kalender2026 (.internet .andere) true (kt 2026 11 24) (kt 2026 11 26) (kt 2026 12 10) false =
       some .nichtGeregelt ∧
@@ -757,10 +757,10 @@ theorem versendung281a_beispiele :
     bekanntgabe281a (.internet .andere) false .glaeubiger = .nichtGeregelt ∧
     bekanntgabe281a .auktionshalle true .glaeubiger = .nichtGeregelt := by decide
 
-/-- **§ 281a Abs 3 und § 281b (Feiertag):** Selbstabholung, Verständigung am 24. November 2026: am 8. 12. nicht säumig, am 9. 12. `offen`, ab 10. 12. säumig, dann ist neuerlich auszubieten; der säumige Ersteher wird nicht zugelassen, für einen Ausfall von 20 Euro ist nach Rechtskraft Exekution zu führen. Am Tag der Verständigung nicht säumig. Bei Versendung ohne Ausschluss sagt Abs 3 nichts; in der Auktionshalle gilt § 278 Abs 3. -/
+/-- **§ 281a Abs 3 und § 281b (Feiertag):** Selbstabholung, Verständigung am 24. November 2026: am 8. und 9. 12. nicht säumig, ab 10. 12. säumig, dann ist neuerlich auszubieten; der säumige Ersteher wird nicht zugelassen, für einen Ausfall von 20 Euro ist nach Rechtskraft Exekution zu führen. Am Tag der Verständigung nicht säumig. Bei Versendung ohne Ausschluss sagt Abs 3 nichts; in der Auktionshalle gilt § 278 Abs 3. -/
 theorem abholung281a_feiertag :
     abholung281a kalender2026 (.internet .andere) false true (kt 2026 11 24) (kt 2026 12 8) false = some .nichtGeregelt ∧
-    abholung281a kalender2026 (.internet .andere) true false (kt 2026 11 24) (kt 2026 12 9) false = some .offen ∧
+    abholung281a kalender2026 (.internet .andere) true false (kt 2026 11 24) (kt 2026 12 9) false = some .nichtGeregelt ∧
     abholung281a kalender2026 (.internet .andere) false true (kt 2026 11 24) (kt 2026 12 10) false = some .besteht ∧
     abholung281a kalender2026 (.internet .andere) false true (kt 2026 11 24) (kt 2026 12 10) true = some .nichtGeregelt ∧
     abholung281a kalender2026 (.internet .andere) false false (kt 2026 11 24) (kt 2026 12 10) false = some .nichtGeregelt ∧
@@ -775,6 +775,15 @@ theorem abholung281a_feiertag :
     Abbruch277b.ausfall278 10000 8000 = some 2000 ∧
     hereinbringung281b (.internet .andere) true 2000 0 .betreibenderGlaeubiger = .besteht ∧
     hereinbringung281b .auktionshalle true 2000 0 .betreibenderGlaeubiger = .nichtGeregelt := by decide
+
+/-- **§§ 281 und 281a, Fristende am Werktag und am Karfreitag:** Beginn am 1. 12. 2026: die 14 Tage enden am Dienstag, 15. 12., ab 16. 12. versäumt oder säumig. Beginn am 20. 3. 2026: rechnerisches Ende am Karfreitag, 3. 4.; am 7. 4. `offen`, ab 8. 4. versäumt oder säumig. -/
+theorem fristen281_werktag_karfreitag :
+    (∀ f ∈ [fun b t => versaeumt281 kalender2026 b t false false,
+        fun b t => zahlung281a kalender2026 (.internet .andere) true b b t false,
+        fun b t => abholung281a kalender2026 (.internet .andere) false true b t false],
+      f (kt 2026 12 1) (kt 2026 12 15) = some .nichtGeregelt ∧ f (kt 2026 12 1) (kt 2026 12 16) = some .besteht ∧
+      f (kt 2026 3 20) (kt 2026 4 3) = some .nichtGeregelt ∧ f (kt 2026 3 20) (kt 2026 4 7) = some .offen ∧
+      f (kt 2026 3 20) (kt 2026 4 8) = some .besteht) := by decide
 
 /-- **§ 281b Satz 1 mit § 281a:** Für alle Plattformen: ist der Ersteher mit der Abholung säumig, ist im Internet neuerlich auszubieten, wie immer es um die Bezahlung steht. -/
 theorem neuausbieten281b_abholung (p : Versteigerungsort274.Plattform274) (z : Ausgang) :

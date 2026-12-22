@@ -234,7 +234,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 7 (514 Treffer), § 8 (42 T
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **Am Fälligkeitstag selbst (§ 7 Abs 2 Satz 1):** Ob die Fälligkeit am Fälligkeitstag schon ‚eingetreten‘ ist oder erst mit seinem Ablauf, sagt der Text nicht: `offen` (`faelligkeitEingetreten7`). Am letzten Tag der Leistungsfrist ist sie nicht abgelaufen (`ausgeschlossen`).
-* **Freie Tage (§ 7 Abs 2 Satz 1):** Ob sich ein Fälligkeitstag oder das Ende einer Leistungsfrist an einem Samstag, Sonntag oder Feiertag verschiebt, sagt § 7 nicht: offener Rahmen (`rahmen7`; Fälligkeit bis § 903 ABGB, Frist bis § 126 ZPO). Für Urteile mit Frist nach § 409 ZPO gilt § 126 ZPO (`ZPO.Urteilsinhalt404.leistungsfristEndeOffen`).
+* **Freie Tage (§ 7 Abs 2 Satz 1):** Ob sich ein Fälligkeitstag oder das Ende einer Leistungsfrist an einem Samstag, Sonntag oder Feiertag verschiebt, sagt § 7 nicht. Die Leistungsfrist gilt als materielle Frist (OGH 7 Ob 157/07z nennt die Leistungsfrist des § 409 ZPO als Beispiel, Belege in `Fristart78`): Ihr Ende rückt nach § 903 Satz 3 ABGB mit Art 5 EuFrÜb, am Karfreitag bleibt das offen (`Regel.zivilrecht`). Der vereinbarte Fälligkeitstag bleibt im offenen Rahmen bis § 903 ABGB (`rahmen7`), weil die Vereinbarung anderes bestimmen kann. Für Urteile mit Frist nach § 409 ZPO gilt § 126 ZPO (`ZPO.Urteilsinhalt404.leistungsfristEndeOffen`).
 * **Genau 10 % (§ 8 Abs 3 Satz 3):** ‚nicht übersteigen‘: eine Änderung um genau 10 % bleibt unberücksichtigt (`anspruch8_schwelle`).
 * **Gewünschte Leistung nicht angegeben (§ 12 Abs 1 Satz 2):** Ordnungsvorschrift ohne Rechtsfolge im Text (‚nicht geregelt‘, `wahlschuld12`).
 * **‚solange‘ (§ 12 Abs 2) und ‚sobald‘ (§ 13):** als Grenze und frühester Zeitpunkt gelesen (siehe Annahmen).
@@ -243,7 +243,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 7 (514 Treffer), § 8 (42 T
 
 Das Modul `Bewilligung7` bildet §§ 7, 8, 8a, 9, 10, 12, 13, 14 und 15 in Definitionen und Sätzen ab; alle Sätze sind vollständig bewiesen.
 
-* **Fristende am Feiertag (`zeitpunkt7_feiertag`, `faelligkeit7_beispiele`):** Leistungsfrist bis Dienstag, 8. 12. 2026: Bewilligung am 8. 12. `ausgeschlossen`, am 9. 12. `offen`, ab 10. 12. ‚nicht geregelt‘; Ende am Freitag, 25. 12.: Rahmen bis Montag, 28. 12. Fällig am Sonntag, 6. 12.: am 6. und 7. 12. `offen`. Eine Bewilligung vor Beginn der Frist ist zu früh.
+* **Fristende am Feiertag (`zeitpunkt7_feiertag`, `faelligkeit7_beispiele`):** Leistungsfrist bis Dienstag, 8. 12. 2026: Bewilligung am 8. und 9. 12. `ausgeschlossen`, ab 10. 12. ‚nicht geregelt‘; Ende am Freitag, 25. 12.: Frist bis Montag, 28. 12. Fällig am Sonntag, 6. 12.: am 6. und 7. 12. `offen`. Eine Bewilligung vor Beginn der Frist ist zu früh.
 * **Abgleich mit `ZPO.Urteilsinhalt404` (`zeitpunkt7_409`):** Leistungsfrist von 14 Tagen ab Wirksamkeit am 24. 11. 2026: die beiden Lesarten des § 409 ergeben den 7. oder den 9. 12.; die Bewilligung ist am 7. 12. `ausgeschlossen`, am 9. 12. `offen`, ab 10. 12. ‚nicht geregelt‘.
 * **Abgleich mit `ZPO.Raeumungsfrist573` (`zeitpunkt7_wie_573`):** Für alle Fristenden und Tage schließt § 7 Abs 2 Satz 1 genau dort aus, wo § 573 Abs 3 ZPO ausschließt, und ist genau dort `offen`; wo § 573 die Bewilligung gibt, sagt § 7 nichts.
 * **Abgleich mit `UGB.Zahlungsverzug` (`zinsen8a_wie_456UGB`):** Ein Titel über Verzugszinsen von 9,2 Prozentpunkten über dem Basiszinssatz fällt für alle Basiszinssätze unter § 8a und ergibt denselben Zinssatz wie § 456 UGB.
@@ -380,18 +380,18 @@ def faelligkeitEingetreten7 (e : Ende) (tag : Tag) : Wertung :=
     * Keine Stelle des Gesetzes; Baustein zu § 7 Abs 2 Satz 1. -/
 def fristAbgelaufen7 (e : Ende) (tag : Tag) : Wertung := Wertung.nicht (e.rechtzeitig tag)
 
-/-- **§ 7 Abs 2 Satz 1 (Zeitpunkt):** Sind Fälligkeit und Ablauf der Leistungsfrist am Tag `tag` eingetreten? Ob sich ein Ende an einem Samstag, Sonntag oder Feiertag verschiebt, sagt § 7 nicht: Fälligkeitstag im offenen Rahmen zwischen keiner Verschiebung und § 903 ABGB, Ende der Leistungsfrist zwischen keiner Verschiebung und § 126 ZPO; die Frist nach § 409 ZPO rechnet `ZPO.Urteilsinhalt404.leistungsfristEndeOffen`. Rechtskraft vor der Wirksamkeit (unmöglich): `none`.
+/-- **§ 7 Abs 2 Satz 1 (Zeitpunkt):** Sind Fälligkeit und Ablauf der Leistungsfrist am Tag `tag` eingetreten? Ob sich ein Ende an einem Samstag, Sonntag oder Feiertag verschiebt, sagt § 7 nicht. Die Leistungsfrist ist eine materielle Frist (`Regel.zivilrecht`, § 903 Satz 3 ABGB mit Art 5 EuFrÜb): Ihr Ende rückt auf den nächsten Werktag, am Karfreitag bleibt das offen. Der Fälligkeitstag liegt im offenen Rahmen zwischen keiner Verschiebung und § 903 ABGB; die Frist nach § 409 ZPO rechnet `ZPO.Urteilsinhalt404.leistungsfristEndeOffen`. Rechtskraft vor der Wirksamkeit (unmöglich): `none`.
     * @key p7/abs2/satz1 -/
 def eingetreten7 (k : Fristkalender) (t : Termin7) (tag : KalenderTag) : Option Wertung :=
   match t with
   | .sofort => some .ja
   | .faelligAm f => some (faelligkeitEingetreten7 (rahmen7 .keine .abgb903 k f.val.toTag) tag.val.toTag)
-  | .fristEndetAm e => some (fristAbgelaufen7 (rahmen7 .keine .zpo126 k e.val.toTag) tag.val.toTag)
-  | .fristAb a n => some (fristAbgelaufen7 (rahmen7 .keine .zpo126 k (a.val.toTag + n)) tag.val.toTag)
+  | .fristEndetAm e => some (fristAbgelaufen7 (Regel.zivilrecht.ende k e.val.toTag) tag.val.toTag)
+  | .fristAb a n => some (fristAbgelaufen7 (Regel.zivilrecht.ende k (a.val.toTag + n)) tag.val.toTag)
   | .frist409 b w r n =>
     if r.val.toTag < w.val.toTag then none
     else some (fristAbgelaufen7 (ZPO.Urteilsinhalt404.leistungsfristEndeOffen k b w.val.toTag r.val.toTag n) tag.val.toTag)
-  | .nachTatsache e n => some (fristAbgelaufen7 (rahmen7 .keine .zpo126 k (e.val.toTag + n)) tag.val.toTag)
+  | .nachTatsache e n => some (fristAbgelaufen7 (Regel.zivilrecht.ende k (e.val.toTag + n)) tag.val.toTag)
 
 /-- **§ 7 Abs 2 Satz 1:** Vor Eintritt der Fälligkeit und vor Ablauf der Leistungsfrist kann die Exekution nicht bewilligt werden: vorher `ausgeschlossen`, danach ‚nicht geregelt‘, im Rahmen `offen`. Eine Bewilligung vor Beginn der Frist ist zu früh (kein `none`).
     * @key p7/abs2/satz1 -/
@@ -845,16 +845,30 @@ theorem bestimmt7_beispiele :
     bestimmt7 true ⟨.ja, .ja, .ja, .ja, .nein, .ja⟩ ⟨.nein, .nein, .nein, .nein, .nein, .nein⟩ = .ausgeschlossen ∧
     bestimmt7 false ⟨.ja, .ja, .ja, .ja, .ja, .offen⟩ ⟨.nein, .nein, .nein, .nein, .nein, .nein⟩ = .offen := by decide
 
-/-- **§ 7 Abs 2 Satz 1, Ende am Feiertag:** Leistungsfrist endet laut Titel am Dienstag, 8. 12. 2026 (Feiertag): Bewilligung am 8. 12. `ausgeschlossen`, am 9. 12. `offen` (Rahmen bis zum Ende nach § 126 ZPO), ab 10. 12. ‚nicht geregelt‘. Ende am Freitag, 25. 12. 2026: Rahmen bis Montag, 28. 12. -/
+/-- **§ 7 Abs 2 Satz 1, Ende am Feiertag:** Leistungsfrist endet laut Titel am Dienstag, 8. 12. 2026 (Feiertag): Bewilligung am 8. 12. `ausgeschlossen`, ebenso am 9. 12. (das Ende rückt auf diesen Tag), ab 10. 12. ‚nicht geregelt‘. Ende am Freitag, 25. 12. 2026: Die Frist läuft bis Montag, 28. 12.; ebenso bei einer Frist ab einem Tag oder einer Tatsache. -/
 theorem zeitpunkt7_feiertag :
     zeitpunkt7 kalender2026 (.fristEndetAm (kt 2026 12 8)) (kt 2026 12 8) = some .ausgeschlossen ∧
-    zeitpunkt7 kalender2026 (.fristEndetAm (kt 2026 12 8)) (kt 2026 12 9) = some .offen ∧
+    zeitpunkt7 kalender2026 (.fristEndetAm (kt 2026 12 8)) (kt 2026 12 9) = some .ausgeschlossen ∧
     zeitpunkt7 kalender2026 (.fristEndetAm (kt 2026 12 8)) (kt 2026 12 10) = some .nichtGeregelt ∧
-    zeitpunkt7 kalender2026 (.fristEndetAm (kt 2026 12 25)) (kt 2026 12 28) = some .offen ∧
+    zeitpunkt7 kalender2026 (.fristEndetAm (kt 2026 12 25)) (kt 2026 12 28) = some .ausgeschlossen ∧
     zeitpunkt7 kalender2026 (.fristEndetAm (kt 2026 12 25)) (kt 2026 12 29) = some .nichtGeregelt ∧
     zeitpunkt7 kalender2026 (.fristAb (kt 2026 11 24) 14) (kt 2026 12 8) = some .ausgeschlossen ∧
-    zeitpunkt7 kalender2026 (.fristAb (kt 2026 11 24) 14) (kt 2026 12 9) = some .offen ∧
+    zeitpunkt7 kalender2026 (.fristAb (kt 2026 11 24) 14) (kt 2026 12 9) = some .ausgeschlossen ∧
+    zeitpunkt7 kalender2026 (.nachTatsache (kt 2026 11 24) 14) (kt 2026 12 9) = some .ausgeschlossen ∧
     zeitpunkt7 kalender2026 (.fristAb (kt 2026 11 24) 14) (kt 2026 11 1) = some .ausgeschlossen := by decide
+
+/-- **§ 7 Abs 2 Satz 1, Ende am Werktag:** 14 Tage ab dem 1. 12. 2026 und eine Frist bis zum Dienstag, 15. 12. 2026: am 15. 12. `ausgeschlossen`, am 16. 12. ‚nicht geregelt‘. -/
+theorem zeitpunkt7_werktag :
+    ∀ t ∈ [Termin7.fristEndetAm (kt 2026 12 15), .fristAb (kt 2026 12 1) 14, .nachTatsache (kt 2026 12 1) 14],
+      zeitpunkt7 kalender2026 t (kt 2026 12 15) = some .ausgeschlossen ∧
+      zeitpunkt7 kalender2026 t (kt 2026 12 16) = some .nichtGeregelt := by decide
+
+/-- **§ 7 Abs 2 Satz 1, Ende am Karfreitag:** Die Leistungsfrist endet am 3. 4. 2026: am 3. 4. `ausgeschlossen`, am Dienstag nach Ostern, 7. 4., `offen` (ob der Karfreitag im Zivilrecht als freier Tag zählt), ab 8. 4. ‚nicht geregelt‘. -/
+theorem zeitpunkt7_karfreitag :
+    ∀ t ∈ [Termin7.fristEndetAm (kt 2026 4 3), .fristAb (kt 2026 3 20) 14, .nachTatsache (kt 2026 3 20) 14],
+      zeitpunkt7 kalender2026 t (kt 2026 4 3) = some .ausgeschlossen ∧
+      zeitpunkt7 kalender2026 t (kt 2026 4 7) = some .offen ∧
+      zeitpunkt7 kalender2026 t (kt 2026 4 8) = some .nichtGeregelt := by decide
 
 /-- **§ 7 Abs 2 Satz 1, Fälligkeitstag:** Fällig am Sonntag, 6. 12. 2026: am 5. 12. `ausgeschlossen`, vom 6. bis zum 7. 12. `offen` (der Fälligkeitstag selbst und die Verschiebung nach § 903 ABGB), ab 8. 12. ‚nicht geregelt‘. Ohne Termin sofort ‚nicht geregelt‘. -/
 theorem faelligkeit7_beispiele :
@@ -1001,12 +1015,12 @@ theorem urteil10_sichten :
     urteil10 .rechtsprechung .p7abs1 .nein .nein = .nichtGeregelt ∧
     urteil10 .rechtsprechung .p8abs2 .nein .nein = .offen := by decide
 
-/-- **§ 12 Abs 1:** Zwei wahlweise geschuldete Leistungen, Frist bis 8. 12. 2026: am 10. 12. ohne Leistung für eine gewünschte `besteht`, nach Leistung ‚nicht geregelt‘, am 8. 12. ‚nicht geregelt‘ (vor Ablauf; § 7 Abs 2 schließt aus). Zwei gewünschte: nach dem Wortlaut ‚nicht geregelt‘, nach der Rechtsprechung `ausgeschlossen`. Keine angegeben: ‚nicht geregelt‘. Unmöglich: `none`. -/
+/-- **§ 12 Abs 1:** Zwei wahlweise geschuldete Leistungen, Frist bis 8. 12. 2026: am 10. 12. ohne Leistung für eine gewünschte `besteht`, nach Leistung ‚nicht geregelt‘, am 8. und 9. 12. ‚nicht geregelt‘ (vor Ablauf, das Ende am Feiertag rückt; § 7 Abs 2 schließt aus). Zwei gewünschte: nach dem Wortlaut ‚nicht geregelt‘, nach der Rechtsprechung `ausgeschlossen`. Keine angegeben: ‚nicht geregelt‘. Unmöglich: `none`. -/
 theorem wahlschuld12_beispiele :
     wahlschuld12 .wortlaut kalender2026 (.fristEndetAm (kt 2026 12 8)) (kt 2026 12 10) .nein 2 1 = some .besteht ∧
     wahlschuld12 .wortlaut kalender2026 (.fristEndetAm (kt 2026 12 8)) (kt 2026 12 10) .ja 2 1 = some .nichtGeregelt ∧
     wahlschuld12 .wortlaut kalender2026 (.fristEndetAm (kt 2026 12 8)) (kt 2026 12 8) .nein 2 1 = some .nichtGeregelt ∧
-    wahlschuld12 .wortlaut kalender2026 (.fristEndetAm (kt 2026 12 8)) (kt 2026 12 9) .nein 2 1 = some .offen ∧
+    wahlschuld12 .wortlaut kalender2026 (.fristEndetAm (kt 2026 12 8)) (kt 2026 12 9) .nein 2 1 = some .nichtGeregelt ∧
     wahlschuld12 .wortlaut kalender2026 (.fristEndetAm (kt 2026 12 8)) (kt 2026 12 10) .nein 2 2 = some .nichtGeregelt ∧
     wahlschuld12 .rechtsprechung kalender2026 (.fristEndetAm (kt 2026 12 8)) (kt 2026 12 10) .nein 2 2 = some .ausgeschlossen ∧
     wahlschuld12 .rechtsprechung kalender2026 (.fristEndetAm (kt 2026 12 8)) (kt 2026 12 10) .nein 2 0 = some .nichtGeregelt ∧
