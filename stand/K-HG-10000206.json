@@ -1,9 +1,12 @@
 {
   "land": "Kärnten",
   "gesetzesnummer": "10000206",
+  "indizes": [
+    "45 Sozialrecht"
+  ],
   "normen": [
     {
-      "kurz": "KtnHG",
+      "kurz": "K-HG",
       "land": "Kärnten",
       "gesetzesnummer": "10000206",
       "art": "§",
@@ -17,7 +20,7 @@
       ]
     },
     {
-      "kurz": "KtnHG",
+      "kurz": "K-HG",
       "land": "Kärnten",
       "gesetzesnummer": "10000206",
       "art": "§",
@@ -32,7 +35,7 @@
       ]
     },
     {
-      "kurz": "KtnHG",
+      "kurz": "K-HG",
       "land": "Kärnten",
       "gesetzesnummer": "10000206",
       "art": "§",
@@ -43,6 +46,33 @@
       "hash_stand": "2026-12-22",
       "dateien": [
         "AustrianLawLean/KtnHG/Aenderungen.lean"
+      ]
+    },
+    {
+      "kurz": "K-HG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000206",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LKT12003949",
+      "hash": "sha256:cf15abbf8740b33d6b7ef3372213da7d3b4875e6f54d5a91553b00083121ceec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/KtnHG/Bewilligung.lean",
+        "AustrianLawLean/KtnHG/Anwendungsbereich.lean"
+      ]
+    },
+    {
+      "kurz": "K-HG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000206",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LKT40019530",
+      "dateien": [
+        "AustrianLawLean/KtnHG/Bewilligung.lean",
+        "AustrianLawLean/KtnHG/Anwendungsbereich.lean"
       ]
     }
   ]

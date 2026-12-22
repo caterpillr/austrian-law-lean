@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.DatumZurueck
 
 /-!
 # Zurückberechnete Anzeigefristen im Heimrecht („spätestens … vor“, „mindestens … vorher“)
@@ -14,6 +15,9 @@ Annahmen (Lesarten):
     keiner sie trägt, sonst `offen`. Der Samstag zählt rückwärts als Werktag (`Grundlagen/Fristende`, Annahme 8): Ein Ende am
     Samstag bleibt dort, anders als bei den vorwärts laufenden Fristen nach § 33 Abs 2 AVG.
 (2) Verlangt das Gesetz eine schriftliche Anzeige, ist `anzeige` der Tag der schriftlichen; eine mündliche wird nicht eingegeben.
+(3) `anzeige` ist der Tag, an dem die Anzeige bei der Behörde einlangt, nicht der Tag der Aufgabe zur Post. § 33 Abs 3 AVG
+    (Postlauf wird in die Frist nicht eingerechnet) rechnet das Modell nicht; ob er auf diese zurückberechneten Fristen wirkt,
+    sagen die drei Gesetze nicht.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -23,13 +27,6 @@ namespace AustrianLawLean.Heimrecht.Rueckfrist
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristfunktion argKalender)
-
-/-- Das Datum `n` Monate vor `d`; fehlt der Tag im Zielmonat, dessen letzter Tag (Annahme 1). -/
-def monateZurueck (d : Datum) (n : Nat) : Datum :=
-  let gm := d.jahr * 12 + (d.monat - 1) - n
-  let j := gm / 12
-  let m := gm % 12 + 1
-  ⟨j, m, min d.tag (Datum.tageImMonat j m)⟩
 
 /-- Ist die Anzeige am Tag `anzeige` rechtzeitig? `rechnerisch`: der rückwärts gerechnete letzte Tag (Tageszahl); `vorwaerts`:
     das Ergebnis der Vorwärtsrechnung (Annahme 1). -/
@@ -64,11 +61,5 @@ theorem rechtzeitig_nein_keiner (r a : Nat) (v : Bool) (h : rechtzeitig r a v = 
 example : rechtzeitig (⟨2026, 3, 2⟩ : Datum).toTag (⟨2026, 3, 2⟩ : Datum).toTag true = .ja ∧
     rechtzeitig (⟨2026, 3, 2⟩ : Datum).toTag (⟨2026, 3, 3⟩ : Datum).toTag false = .nein := by
   decide +kernel
-
-/-- **Am Monatsende zurück:** Drei Monate vor dem 28. Februar 2027 ist der 28. November 2026, drei Monate vor dem 31. Mai 2027
-    der 28. Februar 2027. -/
-theorem monateZurueck_beispiele :
-    monateZurueck ⟨2027, 2, 28⟩ 3 = ⟨2026, 11, 28⟩ ∧ monateZurueck ⟨2027, 5, 31⟩ 3 = ⟨2027, 2, 28⟩ := by
-  decide
 
 end AustrianLawLean.Heimrecht.Rueckfrist

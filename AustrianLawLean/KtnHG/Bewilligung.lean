@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Fristende
 # Kärntner Heimgesetz (K-HG): Bewilligung, Versagung, Auflagenfrist und Entziehung (§ 16 Abs 2, 6, 7, 7a, 8 und 10 K-HG)
 
 Fassung: RIS, Landesrecht Kärnten, Gesamte Rechtsvorschrift für Kärntner Heimgesetz – K-HG, Fassung vom 21. Dezember 2026
-(CC BY 4.0). Gesetzesnummer `10000206`, StF LGBl Nr 7/1996. Dokumentnummern: § 16 `LKT40019531`, § 18 `LKT40017110`.
+(CC BY 4.0). Gesetzesnummer `10000206`, StF LGBl Nr 7/1996. Dokumentnummern: § 16 `LKT40019531`, § 18 `LKT40017110`, § 22 `LKT12003949`, Anlage 1 `LKT40019530`.
 
 Zitate (wörtlich nach dem RIS-Text):
 * **§ 16 Abs 1 K-HG:** „Einrichtungen nach § 1 Abs. 1 bedürfen zum Betrieb einer Bewilligung der Landesregierung.“
@@ -31,6 +31,12 @@ Annahmen (Lesarten):
     Kleinheim nach Abs 2a ist (`KtnHG/Anwendungsbereich`), sind Eingaben. Für ein Kleinheim sagt `erteilung` nichts (`offen`).
 (5) „vor ihrem Ablauf“ (Abs 6 Satz 4) kann zum Antrag oder zur Verlängerung selbst gehören. Wird vor Ablauf beantragt und erst
     danach verlängert, ist die Antwort deshalb offen.
+(6) Das Übergangsrecht wird nicht gerechnet. Nach § 22 Abs 2 K-HG gelten Einrichtungen mit Bewilligung nach dem
+    Sozialhilfegesetz 1981 als bewilligt, wenn binnen einem Jahr die Verpflichtungserklärung abgegeben wird (sonst erlischt die
+    Bewilligung); nach Abs 3 ist ohne solche Bewilligung binnen sechs Monaten darum anzusuchen. Die Anlage 1 lässt frühere
+    Einrichtungen nach § 18a Abs 1 lit a als bewilligt nach § 16 Abs 2a gelten, solche nach lit b noch längstens fünf Jahre weiter,
+    und setzt Fristen für Sicherheitskonzept (1. Juli 2023) und Qualitätsmaßnahmen (31. Dezember 2024). Ob eine Einrichtung danach
+    bereits bewilligt ist, fragen die Funktionen nicht.
 
 ## Rechtsprechung
 
@@ -49,12 +55,12 @@ Abgefragt im RIS (Stichwort ‚Heimgesetz‘, Stand 21. Dezember 2026). Einschl�
 
 ## Nicht modelliert
 
-Die Merkmale des § 16 Abs 2 lit a bis g im Einzelnen (Eingaben, nicht ausgelegt), die Unterbrechungen des Ruhens nach Abs 8 lit a, der Antrag des Rechtsträgers (Abs 2, als gestellt vorausgesetzt), die Erteilung für Kleinheime nach Abs 2a, das Verbot der Wesensänderung durch Auflagen (Abs 6 Satz 2), die Antragsangaben nach Abs 3 und 4, die Information der Standortgemeinde (Abs 5), die Einschränkung auf eine Höchstzahl (Abs 9), die Verständigung der Strafbehörde (Abs 9a), das Absehen von Verpflichtungen (Abs 11) und das Verfahren nach der Verwaltungsvorschrift.
+Die Merkmale des § 16 Abs 2 lit a bis g im Einzelnen (Eingaben, nicht ausgelegt), die Unterbrechungen des Ruhens nach Abs 8 lit a, der Antrag des Rechtsträgers (Abs 2, als gestellt vorausgesetzt), die Erteilung für Kleinheime nach Abs 2a, das Verbot der Wesensänderung durch Auflagen (Abs 6 Satz 2), die Antragsangaben nach Abs 3 und 4, die Information der Standortgemeinde (Abs 5), das Übergangsrecht (§ 22 Abs 2 und 3, Anlage 1, Annahme 6), die Einschränkung auf eine Höchstzahl (Abs 9), die Verständigung der Strafbehörde (Abs 9a), das Absehen von Verpflichtungen (Abs 11) und das Verfahren nach der Verwaltungsvorschrift.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 16 Abs 2, 6, 7, 7a, 8 und 10 K-HG (Landesrecht Kärnten) | `verlaesslich_grenze`, `verlaesslichkeit_nie_ja`, `erteilung_verstoesse_nein`, `erteilung_personal_nein`, `erteilung_offen`, `erteilung_monoton`, `versagung_nur_ohne_behebung`, `auflagenfrist_grenzen`, `ktn_auflagen_verlaengerung_grenze`, `ruhe_drei_jahre`, `entzug_durch_gruende`
+-- Modultabelle: § 16 Abs 2, 6, 7, 7a, 8 und 10 K-HG (Landesrecht Kärnten) | `verlaesslich_grenze`, `verlaesslichkeit_nie_ja`, `abs10_auf_beide_merkmale`, `erteilung_verstoesse_nein`, `erteilung_personal_nein`, `erteilung_offen`, `erteilung_monoton`, `versagung_nur_ohne_behebung`, `auflagenfrist_grenzen`, `ktn_auflagen_verlaengerung_grenze`, `ruhe_drei_jahre`, `entzug_durch_gruende`
 
 namespace AustrianLawLean.KtnHG.Bewilligung
 
@@ -83,7 +89,7 @@ def verlaesslichkeit (v : Verstoesse) : Wertung :=
 theorem verlaesslich_grenze :
     verlaesslichkeit ⟨2, 0, .nein⟩ = .offen ∧ verlaesslichkeit ⟨3, 0, .nein⟩ = .nein ∧
       verlaesslichkeit ⟨0, 3, .offen⟩ = .nein ∧ verlaesslichkeit ⟨0, 0, .ja⟩ = .nein ∧
-      verlaesslichkeit ⟨0, 0, .offen⟩ = .offen := by
+      verlaesslichkeit ⟨0, 0, .offen⟩ = .offen ∧ verlaesslichkeit ⟨0, 2, .nein⟩ = .offen := by
   decide
 
 /-- **Schweigen ist nicht Ja:** Die Verlässlichkeit ist nie „erfüllt“ allein aus den genannten Tatsachen. -/
@@ -99,7 +105,8 @@ structure Merkmale where
   lageRaumAusstattung : Wertung
   /-- lit b: eine geeignete Beschäftigungs- und Arbeitstherapie und das Gemeinschaftsleben fördernde Einrichtungen sind vorgesorgt. -/
   beschaeftigung : Wertung
-  /-- lit c: das erforderliche und geeignete Personal einschließlich einer geeigneten, verlässlichen Leitung steht zur Verfügung (§ 7). -/
+  /-- lit c: das erforderliche und geeignete Personal einschließlich eines geeigneten, verlässlichen Leiters sowie einer verlässlichen,
+      für die Leitung des Pflegedienstes geeigneten Person steht zur Verfügung (§ 7). -/
   personal : Wertung
   /-- lit d: die Betriebsrichtlinien und die Maßnahmen zur Qualität entsprechen dem Gesetz und den Verordnungen. -/
   betriebsrichtlinien : Wertung
@@ -114,9 +121,19 @@ structure Merkmale where
 def keinGrundAbs10 (v : Verstoesse) : Wertung :=
   und (ofBool (decide (v.nichtEingehalten ≤ 2 ∧ v.verpflichtungVerletzt ≤ 2))) (nicht v.gewerbeAusschluss)
 
-/-- § 16 Abs 10 auf die Merkmale lit c (verlässliche Leitung) und lit e (verlässlicher Träger) angewandt (Annahme 3). -/
+/-- § 16 Abs 10 auf die Merkmale lit c (verlässlicher Leiter und verlässliche Person für die Leitung des Pflegedienstes) und lit e (verlässlicher Träger) angewandt (Annahme 3). -/
 def mitAbs10 (v : Verstoesse) (m : Merkmale) : Merkmale :=
   { m with personal := und m.personal (keinGrundAbs10 v), traegerVerlaesslich := und m.traegerVerlaesslich (keinGrundAbs10 v) }
+
+/-- **Abs 10 trifft lit c und lit e:** Ein Grund nimmt beiden Merkmalen das Ja, ein nicht erfülltes Merkmal bleibt nicht erfüllt, und
+    hängt es am Gewerbeausschluss, ist es offen. -/
+theorem abs10_auf_beide_merkmale :
+    (mitAbs10 ⟨3, 0, .nein⟩ ⟨.ja, .ja, .ja, .ja, .ja, .ja, .ja⟩).personal = .nein ∧
+      (mitAbs10 ⟨3, 0, .nein⟩ ⟨.ja, .ja, .ja, .ja, .ja, .ja, .ja⟩).traegerVerlaesslich = .nein ∧
+      (mitAbs10 ⟨0, 0, .nein⟩ ⟨.ja, .ja, .nein, .ja, .nein, .ja, .ja⟩).personal = .nein ∧
+      (mitAbs10 ⟨0, 0, .nein⟩ ⟨.ja, .ja, .nein, .ja, .nein, .ja, .ja⟩).traegerVerlaesslich = .nein ∧
+      (mitAbs10 ⟨0, 0, .offen⟩ ⟨.ja, .ja, .ja, .ja, .ja, .ja, .ja⟩).traegerVerlaesslich = .offen := by
+  decide
 
 /-- § 16 Abs 2 Hauptsatz: Die Bewilligung ist zu erteilen, wenn alle Merkmale erfüllt sind (`nein` heißt nur, dass aus Abs 2 allein,
     ohne Auflagen, keine Erteilungspflicht folgt. Ob mit Auflagen nach Abs 6 zu bewilligen ist, prüft das nicht, und eine Bewilligung
@@ -241,6 +258,7 @@ theorem ktn_auflagen_verlaengerung_grenze :
       verlaengerungZulaessig .ja ⟨2028, 3, 3⟩ ⟨2028, 3, 3⟩ ⟨2028, 3, 2⟩ ⟨2030, 3, 2⟩ = .nein ∧
       verlaengerungZulaessig .ja ⟨2028, 3, 2⟩ ⟨2028, 3, 2⟩ ⟨2028, 3, 2⟩ ⟨2030, 3, 3⟩ = .nein ∧
       verlaengerungZulaessig .ja ⟨2028, 3, 2⟩ ⟨2028, 3, 2⟩ ⟨2028, 3, 2⟩ ⟨2027, 3, 2⟩ = .nein ∧
+      verlaengerungZulaessig .ja ⟨2028, 3, 1⟩ ⟨2028, 3, 1⟩ ⟨2028, 3, 2⟩ ⟨2028, 3, 2⟩ = .nein ∧
       verlaengerungZulaessig .offen ⟨2028, 3, 2⟩ ⟨2028, 3, 2⟩ ⟨2028, 3, 2⟩ ⟨2030, 3, 2⟩ = .offen ∧
       verlaengerungZulaessig .ja ⟨2028, 3, 1⟩ ⟨2028, 6, 1⟩ ⟨2028, 3, 2⟩ ⟨2030, 3, 2⟩ = .offen ∧
       verlaengerungZulaessig .ja ⟨2028, 3, 6⟩ ⟨2028, 3, 6⟩ ⟨2028, 3, 4⟩ ⟨2030, 3, 4⟩ = .offen := by

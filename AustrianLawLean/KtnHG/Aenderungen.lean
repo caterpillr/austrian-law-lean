@@ -40,7 +40,7 @@ Abgefragt im RIS (Stichwort ‚Heimgesetz‘, Stand 21. Dezember 2026, Abfrage d
 
 * **Acht Wochen vor der Durchführung (`acht_wochen_grenze`):** Acht Wochen sind im Modell 56 Tage; endet die Rückrechnung an einem Sonntag,
   ist die Anzeige an diesem Sonntag im Beispiel offen (`acht_wochen_sonntag`).
-* **Nach Ablauf der Untersagungsfrist sagt der Text nichts ausdrücklich (`inbetriebnahme_nach_ablauf_nicht_geregelt`):** Der Ausgang ist `nichtGeregelt`, nie „erlaubt“ und nie „verboten“. Das ist ein Unterschied zum Wiener Gesetz, das die Erlaubnis ausdrücklich ausspricht (`WrWWPG/Anzeige`).
+* **Nach Ablauf der Untersagungsfrist sagt der Text nichts ausdrücklich (`inbetriebnahme_nach_ablauf_nicht_geregelt`):** Der Ausgang ist `nichtGeregelt`, nie „erlaubt“ und nie „verboten“. Das ist ein Unterschied zum Wiener Gesetz, das für die in § 22 Abs 7 WWPG genannten Maßnahmen die Erlaubnis ausdrücklich ausspricht (`WrWWPG/Anzeige`).
 * **Fällt das Ende der Frist auf einen Feiertag, hängt die Antwort am Rahmen (`untersagungsEnde_rahmen_offen`):** Der Text regelt den Rahmen nicht; das Ende bleibt offen.
 * **Zwei Rechenwege am Monatsende (`einstellung_monatsende`):** Für die Einstellung am 28. Februar 2027 ist eine Anzeige am 30. November
   2026 im Beispiel weder sicher rechtzeitig noch sicher verspätet.
@@ -61,7 +61,8 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender Ende Regel argKalender)
 open AustrianLawLean.Grundlagen.WertungSchnittstelle (Verfeinerbar)
-open AustrianLawLean.Heimrecht.Rueckfrist (rechtzeitig monateZurueck)
+open AustrianLawLean.Heimrecht.Rueckfrist (rechtzeitig)
+open AustrianLawLean.Grundlagen.DatumZurueck (monateZurueck)
 
 /-! ## Abs 2a: Untersagung binnen zwei Monaten nach der Anzeige -/
 

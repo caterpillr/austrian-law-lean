@@ -36,7 +36,7 @@ theorem frage_ktn_inbetriebnahme :
 
 open TirHPG.Anzeige in
 /-- **Frage:** Wir wollen in Tirol am 1. September 2027 mit dem Betrieb unseres Heims beginnen. Reicht eine Anzeige am 1. März 2027?
-    **Antwort:** Ja, das sind sechs Monate, die § 4 THPG verlangt. **Annahme:** Vorwärts vom Tag der Anzeige und rückwärts vom Beginn gerechnet ergibt sich derselbe Tag, ein Montag. -/
+    **Antwort:** Ja, was die Frist angeht: Das sind sechs Monate, die § 4 THPG verlangt. Beizulegen sind aber der Nachweis der Baubewilligung und das Betriebsleitbild (§ 4 Satz 2), das prüft das Modell nicht. **Annahme:** Vorwärts vom Tag der Anzeige und rückwärts vom Beginn gerechnet ergibt sich derselbe Tag, ein Montag. -/
 theorem frage_thpg_anzeige :
     betriebsaufnahmeAnzeigeRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 9, 1⟩ = .ja := by
   decide +kernel
@@ -54,8 +54,16 @@ open WrWWPG.Anzeige in
 /-- **Frage:** Wir haben in Wien die Aufnahme am 4. März 2026 angezeigt und die vollständigen Unterlagen gleich mitgeschickt. Dürfen wir am 5. Juni 2026 aufnehmen, wenn der Magistrat weder untersagt noch etwas erklärt hat?
     **Antwort:** Offen. Drei Monate nach dem 4. März ist der 4. Juni 2026, Fronleichnam. Ohne Verschiebung ist die Frist dann abgelaufen und der Betrieb darf aufgenommen werden (§ 22 Abs 7 WWPG); nach § 33 Abs 2 AVG liefe sie bis 5. Juni. Am 6. Juni ist die Antwort in beiden Rechnungen Ja. -/
 theorem frage_wien_aufnahme :
-    betriebDarf (untersagungsEndeOffen ⟨2026, 3, 4⟩ ⟨2026, 3, 4⟩) false none (⟨2026, 6, 5⟩ : Datum).toTag = .offen ∧
-      betriebDarf (untersagungsEndeOffen ⟨2026, 3, 4⟩ ⟨2026, 3, 4⟩) false none (⟨2026, 6, 6⟩ : Datum).toTag = .erlaubt := by
+    betriebDarf .aufnahme (untersagungsEndeOffen ⟨2026, 3, 4⟩ ⟨2026, 3, 4⟩) false none (⟨2026, 6, 5⟩ : Datum).toTag = .offen ∧
+      betriebDarf .aufnahme (untersagungsEndeOffen ⟨2026, 3, 4⟩ ⟨2026, 3, 4⟩) false none (⟨2026, 6, 6⟩ : Datum).toTag = .erlaubt := by
+  decide +kernel
+
+open WrWWPG.Anzeige in
+/-- **Frage:** Wir haben in Wien den Wechsel des Heimträgers angezeigt, und drei Monate später hat der Magistrat nichts getan. Ist der Wechsel damit erlaubt?
+    **Antwort:** Offen. § 22 Abs 7 WWPG spricht die Erlaubnis nur für die Aufnahme, die Erweiterung, die wesentliche Einschränkung und die sonstige wesentliche Änderung aus, nicht für den Trägerwechsel. Das Modell antwortet deshalb „nicht geregelt“. -/
+theorem frage_wien_traegerwechsel_ablauf :
+    betriebDarf .traegerwechsel (untersagungsEndeOffen ⟨2026, 3, 4⟩ ⟨2026, 3, 4⟩) false none (⟨2026, 6, 6⟩ : Datum).toTag =
+      .nichtGeregelt := by
   decide +kernel
 
 open WrWWPG.Anzeige in

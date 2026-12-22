@@ -1,6 +1,9 @@
 {
   "land": "Tirol",
   "gesetzesnummer": "20000318",
+  "indizes": [
+    "9200 Altenheime, Pflegeheime, Sozialhilfe"
+  ],
   "normen": [
     {
       "kurz": "THPG",
@@ -52,6 +55,20 @@
       "nummer": "49",
       "dokumentnummer": "LTI40051106",
       "hash": "sha256:feb3440fb69160a2a986a2abefaac598e8d21b2bc5d4e7dd6f9239bfc3626377",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/TirHPG/Anzeige.lean"
+      ]
+    },
+    {
+      "kurz": "THPG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000318",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "LTI40051110",
+      "hash": "sha256:bd06f762bf3ae2d9dfef37aae3f04656f4fdb911278039296d7128bebf73982b",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [

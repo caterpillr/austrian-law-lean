@@ -7,7 +7,8 @@ import AustrianLawLean.Heimrecht.Rueckfrist
 
 Fassung: RIS, Landesrecht Wien, Gesamte Rechtsvorschrift für Wiener Wohn- und Pflegeheimgesetz, Fassung vom 21. Dezember 2026
 (CC BY 4.0). Gesetzesnummer `20000277`, StF LGBl Nr 15/2005. Dokumentnummern: § 22 `LWI40005175`, § 23 `LWI40005176`,
-§ 31 `LWI40005184`. Die Übergangsbestimmung § 32 steht nur im Text, nicht modelliert.
+§ 31 `LWI40005184`. Die Übergangsbestimmungen (§ 32) und das Inkrafttreten (§ 33 Abs 1: drei Monate nach der Kundmachung) sind
+nicht gerechnet; keines der Ergebnisse dieses Moduls hängt an ihnen (Annahme 5).
 
 Zitate (wörtlich nach dem RIS-Text):
 * **§ 22 Abs 1 WWPG:** „Der Heimträger hat die Aufnahme, die Erweiterung, die wesentliche Einschränkung des Betriebes, sonstige wesentliche Änderungen wie insbesondere Änderung des Leistungsangebotes und die Einstellung des Betriebes spätestens drei Monate vor der beabsichtigten Maßnahme dem Magistrat unter Anschluss der erforderlichen Unterlagen schriftlich anzuzeigen.“
@@ -28,12 +29,17 @@ Annahmen (Lesarten):
     Die Anzeigefristen sind zurückberechnet (`Heimrecht/Rueckfrist`).
 (3) § 23 Abs 2 nennt zwei Gründe. Der RIS-Text zeigt die Verbindung der beiden Gründe nicht; das Modell rechnet beide Lesarten
     (‚oder‘ und ‚und‘) und stellt den Unterschied fest. Das ist eine Wortlautfrage ohne eigenen Rechtssatz, keine Entscheidung.
-(4) Das Ergebnis einer Anzeige ist nach § 22 Abs 7 ausdrücklich eine Erlaubnis („darf der Betrieb … weitergeführt werden“). Vor
-    Ablauf der Frist ohne Erklärung sagt der Text nichts; das ist `nichtGeregelt`, nie „verboten“ und nie „erlaubt“. Abs 7 nennt
-    die Aufnahme, die Erweiterung, die wesentliche Einschränkung und die sonstige wesentliche Änderung, nicht die Einstellung
-    und nicht den Trägerwechsel. Die Anzeigefrist des Abs 1 (spätestens drei Monate vor der Maßnahme, Strafe nach § 31 Abs 2 Z 4)
-    ist davon getrennt (`anzeigeRechtzeitig`). Liegen eine Erklärung vor Ablauf und eine Untersagung vor, sagt der Text nicht, was
-    vorgeht: Abs 7 nennt die Erklärung als eigenen Grund der Erlaubnis; ab ihrem Tag ist die Antwort offen (Lesart).
+(4) Das Ergebnis einer Anzeige der Aufnahme, Erweiterung, wesentlichen Einschränkung oder sonstigen wesentlichen Änderung ist
+    nach § 22 Abs 7 ausdrücklich eine Erlaubnis („darf der Betrieb aufgenommen oder weitergeführt werden“). Vor Ablauf der Frist
+    ohne Erklärung sagt der Text nichts; das ist `nichtGeregelt`, nie „verboten“ und nie „erlaubt“. Abs 7 nennt die Einstellung und
+    den Trägerwechsel nicht: Für beide gibt es keine Erlaubnis nach Fristablauf (`nichtGeregelt`). Untersagen kann der Magistrat den
+    Trägerwechsel nach § 23 Abs 2; für die Einstellung nennt weder § 22 Abs 5 noch Abs 6 noch § 23 Abs 2 eine Untersagung, das
+    Modell liest eine eingegebene Untersagung dort nicht (`nichtGeregelt`). Die Anzeigefrist des Abs 1 (spätestens drei Monate vor
+    der Maßnahme, Strafe nach § 31 Abs 2 Z 4) ist davon getrennt (`anzeigeRechtzeitig`). Liegen eine Erklärung vor Ablauf und eine
+    Untersagung vor, sagt der Text nicht, was vorgeht: Abs 7 nennt die Erklärung als eigenen Grund der Erlaubnis; ab ihrem Tag ist
+    die Antwort offen (Lesart).
+(5) Ein Heim, das beim Inkrafttreten bestand, kann nach § 32 Abs 9 jederzeit untersagt werden, wenn die Anzeige des
+    Weiterbetriebs unterblieben ist. Die Funktionen fragen nur nach der Untersagung der angezeigten Maßnahme.
 
 ## Rechtsprechung
 
@@ -41,7 +47,8 @@ Rechtsprechung zu § 22, § 23 und § 31 WWPG nicht abgefragt.
 
 ## Befunde
 
-* **Die Erlaubnis nach Ablauf der Frist ist ausdrücklich (`betrieb_nach_ablauf_erlaubt`):** § 22 Abs 7 WWPG spricht die Erlaubnis aus. Vor Ablauf ohne Erklärung sagt § 22 Abs 7 nichts (`betrieb_vor_ablauf_nicht_geregelt`; die Anzeigefrist des Abs 1 bleibt daneben); eine Erklärung erlaubt ab ihrem Tag (`erklaerung_frueh`). Endet die Frist an Fronleichnam,
+* **Die Erlaubnis nach Ablauf der Frist ist ausdrücklich (`betrieb_nach_ablauf_erlaubt`):** § 22 Abs 7 WWPG spricht die Erlaubnis für die Aufnahme, die Erweiterung, die wesentliche Einschränkung und die sonstige wesentliche Änderung aus.
+* **Für Einstellung und Trägerwechsel spricht § 22 Abs 7 nichts aus (`einstellung_traegerwechsel_nie_erlaubt`).** Vor Ablauf ohne Erklärung sagt § 22 Abs 7 nichts (`betrieb_vor_ablauf_nicht_geregelt`; die Anzeigefrist des Abs 1 bleibt daneben); eine Erklärung erlaubt ab ihrem Tag (`erklaerung_frueh`). Endet die Frist an Fronleichnam,
   ist der Werktag danach offen (`betrieb_fronleichnam_offen`).
 * **Die Frist beginnt mit dem späteren Tag (Annahme 1, `fristbeginn_spaeter`).**
 * **§ 23 Abs 2: zwei Lesarten, die zu verschiedenen Ergebnissen führen (`traegerwechsel_lesarten`).** Der RIS-Text verbindet die beiden Gründe nicht sichtbar. Das ist eine Wortlautfrage ohne eigenen Rechtssatz und steht als offen in den Fragen (`traegerwechselUntersagen`).
@@ -50,12 +57,12 @@ Rechtsprechung zu § 22, § 23 und § 31 WWPG nicht abgefragt.
 ## Nicht modelliert
 
 Die Ersatzfreiheitsstrafen nach § 31 Abs 1 und 2, die Subsidiarität nach § 31 Abs 3 (gerichtlich strafbare Tat), die übrigen Tatbestände des § 31 Abs 1 (Z 1, 2 und 6) und
-2 (Z 1 bis 3 und 5 bis 8), der Verfall nach § 31 Abs 4, die Unterlagen nach § 22 Abs 2 und 3 (Aufzählung; sie gehen in „vollständige Unterlagen“ ein), die Untersagung nach fruchtlosem Ablauf der Frist für Unterlagen (§ 22 Abs 5), die Aufträge nach § 22 Abs 8, die Modelle nach § 24, die Aufsicht nach § 28 (nur der Mangel nach Abs 4 als Tatbestand des § 31), und die Übergangsfristen des § 32 (Anzeige binnen einem Jahr, sechs Monate, fünf Jahre) als Text ohne Rechnung.
+2 (Z 1 bis 3 und 5 bis 8), der Verfall nach § 31 Abs 4, die Unterlagen nach § 22 Abs 2 und 3 (Aufzählung; sie gehen in „vollständige Unterlagen“ ein), die Untersagung nach fruchtlosem Ablauf der Frist für Unterlagen (§ 22 Abs 5), die Aufträge nach § 22 Abs 8, die Modelle nach § 24, die Aufsicht nach § 28 (nur der Mangel nach Abs 4 als Tatbestand des § 31), die Übergangsbestimmungen des § 32 (Weiterbetrieb bestehender Heime, Untersagung nach Abs 3, 6 und 9) und das Inkrafttreten (§ 33) als Text ohne Rechnung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 22 Abs 1, 4, 6, 7, § 23 Abs 1 und 2, § 31 Abs 1 und 2 WWPG (Landesrecht Wien) | `wwpg_anzeige_monatsende`, `betrieb_nach_ablauf_erlaubt`, `betrieb_fronleichnam_offen`, `erklaerung_frueh`, `betrieb_vor_ablauf_nicht_geregelt`, `fristbeginn_spaeter`, `traegerwechsel_lesarten`, `wwpg_strafrahmen_hoechstens`
+-- Modultabelle: § 22 Abs 1, 4, 6, 7, § 23 Abs 1 und 2, § 31 Abs 1 und 2 WWPG (Landesrecht Wien) | `wwpg_anzeige_monatsende`, `betrieb_nach_ablauf_erlaubt`, `einstellung_traegerwechsel_nie_erlaubt`, `betrieb_fronleichnam_offen`, `erklaerung_frueh`, `betrieb_vor_ablauf_nicht_geregelt`, `fristbeginn_spaeter`, `traegerwechsel_lesarten`, `wwpg_strafrahmen_hoechstens`
 
 namespace AustrianLawLean.WrWWPG.Anzeige
 
@@ -64,7 +71,8 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder nicht)
 open AustrianLawLean.Grundlagen.Fristende (Ende Regel argKalender)
 open AustrianLawLean.Grundlagen.WertungSchnittstelle (Verfeinerbar)
-open AustrianLawLean.Heimrecht.Rueckfrist (rechtzeitig monateZurueck)
+open AustrianLawLean.Heimrecht.Rueckfrist (rechtzeitig)
+open AustrianLawLean.Grundlagen.DatumZurueck (monateZurueck)
 
 /-! ## Anzeigefrist (§ 22 Abs 1 und 4, § 23 Abs 1) -/
 
@@ -110,13 +118,30 @@ def untersagungsEndeOffen (einlangen vollstaendig : Datum) : Ende :=
   let b := untersagungsEnde .avg33 einlangen vollstaendig
   Ende.aus (min a.frueh b.frueh) (max a.spaet b.spaet)
 
+/-- Die Arten der Maßnahmen, die § 22 Abs 1 und § 23 Abs 1 anzuzeigen verlangen. -/
+inductive Massnahme where
+  /-- § 22 Abs 1: Aufnahme des Betriebes. -/
+  | aufnahme
+  /-- § 22 Abs 1: Erweiterung. -/
+  | erweiterung
+  /-- § 22 Abs 1: wesentliche Einschränkung des Betriebes. -/
+  | wesentlicheEinschraenkung
+  /-- § 22 Abs 1: sonstige wesentliche Änderung. -/
+  | sonstigeAenderung
+  /-- § 22 Abs 1: Einstellung des Betriebes; § 22 Abs 7 nennt sie nicht. -/
+  | einstellung
+  /-- § 23 Abs 1: Änderung des Heimträgers; § 22 Abs 7 nennt sie nicht. -/
+  | traegerwechsel
+  deriving DecidableEq, Repr
+
 /-- Der Ausgang der Anzeige für eine Maßnahme am Tag `tag`, nach § 22 Abs 7. -/
 inductive Betrieb where
   /-- Der Betrieb darf aufgenommen oder weitergeführt werden (§ 22 Abs 7). -/
   | erlaubt
-  /-- Die Maßnahme ist untersagt (§ 22 Abs 6, § 23 Abs 2). -/
+  /-- Die Maßnahme ist untersagt (§ 22 Abs 6, beim Trägerwechsel § 23 Abs 2). -/
   | untersagt
-  /-- Vor Ablauf der Frist ohne Erklärung: § 22 Abs 7 sagt nichts (Annahme 4). -/
+  /-- Der Text sagt nichts: vor Ablauf der Frist ohne Erklärung, und immer bei Einstellung und Trägerwechsel ohne Untersagung
+      (Annahme 4). -/
   | nichtGeregelt
   /-- Das Ende der Frist ist offen (Annahme 2) und der Tag liegt dazwischen, oder Erklärung und Untersagung liegen beide vor
       (Annahme 4). -/
@@ -125,72 +150,99 @@ inductive Betrieb where
 
 instance : Verfeinerbar Betrieb := Verfeinerbar.flach .offen
 
-/-- § 22 Abs 7: Ist die Maßnahme untersagt (Tatsache innerhalb der Frist), gilt `untersagt`. Ist eine schriftliche Erklärung
-    „schon vor Ablauf der Frist“ ergangen (`erklaertAm`: ihr Tag), darf der Betrieb ab diesem Tag; gibt es daneben eine Untersagung,
-    ist das Ergebnis offen (Annahme 4). Nach Ablauf der Frist ohne Untersagung darf er ebenso. Vor dem Ablauf ohne Erklärung sagt
-    Abs 7 nichts. -/
-def betriebDarf (e : Ende) (untersagt : Bool) (erklaertAm : Option Nat) (tag : Nat) : Betrieb :=
+/-- § 22 Abs 7 (Aufnahme, Erweiterung, wesentliche Einschränkung, sonstige wesentliche Änderung): Ist die Maßnahme untersagt (Tatsache
+    innerhalb der Frist), gilt `untersagt`. Ist eine schriftliche Erklärung „schon vor Ablauf der Frist“ ergangen (`erklaertAm`: ihr
+    Tag), darf der Betrieb ab diesem Tag; gibt es daneben eine Untersagung, ist das Ergebnis offen (Annahme 4). Nach Ablauf der Frist
+    ohne Untersagung darf er ebenso. Vor dem Ablauf ohne Erklärung sagt Abs 7 nichts. -/
+def betriebDarfAbs7 (e : Ende) (untersagt : Bool) (erklaertAm : Option Nat) (tag : Nat) : Betrieb :=
   if untersagt then (if erklaertAm.any (fun d => decide (d ≤ tag)) then .offen else .untersagt)
   else if erklaertAm.any (fun d => decide (d ≤ tag)) then .erlaubt
   else if tag ≤ e.frueh then .nichtGeregelt
   else if e.spaet < tag then .erlaubt
   else .offen
 
+/-- Die Antwort nach Art der Maßnahme: die vier in § 22 Abs 7 genannten nach `betriebDarfAbs7`; beim Trägerwechsel gibt es nur die
+    Untersagung nach § 23 Abs 2 oder nichts, bei der Einstellung nichts (Annahme 4). -/
+def betriebDarf (m : Massnahme) (e : Ende) (untersagt : Bool) (erklaertAm : Option Nat) (tag : Nat) : Betrieb :=
+  match m with
+  | .einstellung => .nichtGeregelt
+  | .traegerwechsel => if untersagt then .untersagt else .nichtGeregelt
+  | .aufnahme | .erweiterung | .wesentlicheEinschraenkung | .sonstigeAenderung => betriebDarfAbs7 e untersagt erklaertAm tag
+
+/-- **Einstellung und Trägerwechsel:** Nie eine Erlaubnis, weder nach Ablauf noch nach einer Erklärung. Untersagt wird nur der
+    Trägerwechsel (§ 23 Abs 2). -/
+theorem einstellung_traegerwechsel_nie_erlaubt (e : Ende) (u : Bool) (erk : Option Nat) (tag : Nat) :
+    betriebDarf .einstellung e u erk tag = .nichtGeregelt ∧ betriebDarf .traegerwechsel e u erk tag ≠ .erlaubt ∧
+      betriebDarf .traegerwechsel e false erk tag = .nichtGeregelt ∧ betriebDarf .traegerwechsel e true erk tag = .untersagt := by
+  cases u <;> simp [betriebDarf]
+
+/-- **Die vier in § 22 Abs 7 genannten Maßnahmen:** Nach Ablauf der Frist ohne Untersagung ist jede erlaubt. -/
+theorem abs7_massnahmen_erlaubt :
+    betriebDarf .aufnahme (.am 10) false none 11 = .erlaubt ∧ betriebDarf .erweiterung (.am 10) false none 11 = .erlaubt ∧
+      betriebDarf .wesentlicheEinschraenkung (.am 10) false none 11 = .erlaubt ∧
+      betriebDarf .sonstigeAenderung (.am 10) false none 11 = .erlaubt := by
+  decide
+
 /-- **Nach Ablauf erlaubt:** Ist die Frist abgelaufen, ohne dass untersagt wurde, darf der Betrieb (Beispiel: Anzeige und
     vollständige Unterlagen am 4. März 2026; am 6. Juni 2026 darf er unter beiden Rahmen). -/
 theorem betrieb_nach_ablauf_erlaubt :
-    betriebDarf (untersagungsEndeOffen ⟨2026, 3, 4⟩ ⟨2026, 3, 4⟩) false none (⟨2026, 6, 6⟩ : Datum).toTag = .erlaubt := by
+    betriebDarf .aufnahme (untersagungsEndeOffen ⟨2026, 3, 4⟩ ⟨2026, 3, 4⟩) false none (⟨2026, 6, 6⟩ : Datum).toTag = .erlaubt := by
   decide +kernel
 
 /-- **Fronleichnam:** Drei Monate nach dem 4. März 2026 ist der 4. Juni 2026, ein Feiertag. Ohne Verschiebung endet die Frist dort,
     nach § 33 Abs 2 AVG am 5. Juni; ob der Betrieb am 5. Juni aufgenommen werden darf, ist offen. -/
 theorem betrieb_fronleichnam_offen :
     untersagungsEndeOffen ⟨2026, 3, 4⟩ ⟨2026, 3, 4⟩ = .offen (⟨2026, 6, 4⟩ : Datum).toTag (⟨2026, 6, 5⟩ : Datum).toTag ∧
-      betriebDarf (untersagungsEndeOffen ⟨2026, 3, 4⟩ ⟨2026, 3, 4⟩) false none (⟨2026, 6, 5⟩ : Datum).toTag = .offen := by
+      betriebDarf .aufnahme (untersagungsEndeOffen ⟨2026, 3, 4⟩ ⟨2026, 3, 4⟩) false none (⟨2026, 6, 5⟩ : Datum).toTag = .offen := by
   decide +kernel
 
 /-- **Erklärung vor Ablauf:** Eine schriftliche Erklärung vom 20. März 2026 erlaubt den Betrieb ab diesem Tag, nicht schon davor. -/
 theorem erklaerung_frueh :
-    betriebDarf (untersagungsEndeOffen ⟨2026, 3, 4⟩ ⟨2026, 3, 4⟩) false (some (⟨2026, 3, 20⟩ : Datum).toTag)
+    betriebDarf .aufnahme (untersagungsEndeOffen ⟨2026, 3, 4⟩ ⟨2026, 3, 4⟩) false (some (⟨2026, 3, 20⟩ : Datum).toTag)
         (⟨2026, 3, 20⟩ : Datum).toTag = .erlaubt ∧
-      betriebDarf (untersagungsEndeOffen ⟨2026, 3, 4⟩ ⟨2026, 3, 4⟩) false (some (⟨2026, 3, 20⟩ : Datum).toTag)
+      betriebDarf .aufnahme (untersagungsEndeOffen ⟨2026, 3, 4⟩ ⟨2026, 3, 4⟩) false (some (⟨2026, 3, 20⟩ : Datum).toTag)
         (⟨2026, 3, 19⟩ : Datum).toTag = .nichtGeregelt := by
   decide +kernel
 
 /-- **Monotonie (Schnittstelle für Offen-Ausgänge):** Steht das Ende der Frist fest (`d` zwischen den beiden offenen Tagen), ändert sich
     kein schon entschiedener Ausgang. -/
-theorem betrieb_verfeinert (f s d tag : Nat) (u : Bool) (erk : Option Nat) (h1 : f ≤ d) (h2 : d ≤ s) :
-    Verfeinerbar.Verfeinert (betriebDarf (.offen f s) u erk tag) (betriebDarf (.am d) u erk tag) := by
-  show betriebDarf (.offen f s) u erk tag = .offen ∨ betriebDarf (.offen f s) u erk tag = betriebDarf (.am d) u erk tag
-  cases u
-  · cases hx : erk.any (fun x => decide (x ≤ tag))
-    · by_cases a : tag ≤ f
-      · have b : tag ≤ d := Nat.le_trans a h1
-        right; simp [betriebDarf, hx, Ende.frueh, a, b]
-      · by_cases c : s < tag
-        · have e : d < tag := Nat.lt_of_le_of_lt h2 c
-          have e' : ¬ tag ≤ d := Nat.not_le_of_lt e
-          right; simp [betriebDarf, hx, Ende.frueh, Ende.spaet, a, c, e, e']
-        · left; simp [betriebDarf, hx, Ende.frueh, Ende.spaet, a, c]
-    · right; simp [betriebDarf, hx]
-  · right; simp [betriebDarf]
+theorem betrieb_verfeinert (m : Massnahme) (f s d tag : Nat) (u : Bool) (erk : Option Nat) (h1 : f ≤ d) (h2 : d ≤ s) :
+    Verfeinerbar.Verfeinert (betriebDarf m (.offen f s) u erk tag) (betriebDarf m (.am d) u erk tag) := by
+  have abs7 : Verfeinerbar.Verfeinert (betriebDarfAbs7 (.offen f s) u erk tag) (betriebDarfAbs7 (.am d) u erk tag) := by
+    show betriebDarfAbs7 (.offen f s) u erk tag = .offen ∨ betriebDarfAbs7 (.offen f s) u erk tag = betriebDarfAbs7 (.am d) u erk tag
+    cases u
+    · cases hx : erk.any (fun x => decide (x ≤ tag))
+      · by_cases a : tag ≤ f
+        · have b : tag ≤ d := Nat.le_trans a h1
+          right; simp [betriebDarfAbs7, hx, Ende.frueh, a, b]
+        · by_cases c : s < tag
+          · have e : d < tag := Nat.lt_of_le_of_lt h2 c
+            have e' : ¬ tag ≤ d := Nat.not_le_of_lt e
+            right; simp [betriebDarfAbs7, hx, Ende.frueh, Ende.spaet, a, c, e, e']
+          · left; simp [betriebDarfAbs7, hx, Ende.frueh, Ende.spaet, a, c]
+      · right; simp [betriebDarfAbs7, hx]
+    · right; simp [betriebDarfAbs7]
+  cases m
+  case einstellung => exact Or.inr rfl
+  case traegerwechsel => exact Or.inr rfl
+  all_goals exact abs7
 
-example : Verfeinerbar.Verfeinert (betriebDarf (.offen 10 12) false none 13) (betriebDarf (.am 11) false none 13) :=
-  betrieb_verfeinert 10 12 11 13 false none (by decide) (by decide)
+example : Verfeinerbar.Verfeinert (betriebDarf .aufnahme (.offen 10 12) false none 13) (betriebDarf .aufnahme (.am 11) false none 13) :=
+  betrieb_verfeinert .aufnahme 10 12 11 13 false none (by decide) (by decide)
 
 /-- **Vor Ablauf ohne Erklärung:** § 22 Abs 7 sagt nichts, ausdrücklich erlaubt ist der Betrieb dann nicht (anders als nach Ablauf). -/
 theorem betrieb_vor_ablauf_nicht_geregelt :
-    betriebDarf (untersagungsEndeOffen ⟨2026, 3, 4⟩ ⟨2026, 3, 4⟩) false none (⟨2026, 4, 1⟩ : Datum).toTag = .nichtGeregelt := by
+    betriebDarf .aufnahme (untersagungsEndeOffen ⟨2026, 3, 4⟩ ⟨2026, 3, 4⟩) false none (⟨2026, 4, 1⟩ : Datum).toTag = .nichtGeregelt := by
   decide +kernel
 
 /-- Ausgewiesen (entfaltet die Definition): Ohne Erklärung bleibt eine Untersagung bestehen, auch nach dem Ablauf. -/
-theorem untersagt_bleibt (e : Ende) (tag : Nat) : betriebDarf e true none tag = .untersagt := by
-  simp [betriebDarf]
+theorem untersagt_bleibt (e : Ende) (tag : Nat) : betriebDarf .aufnahme e true none tag = .untersagt := by
+  simp [betriebDarf, betriebDarfAbs7]
 
 /-- **Erklärung und Untersagung:** Ab dem Tag der Erklärung ist offen, was vorgeht (Annahme 4). -/
 theorem erklaerung_und_untersagung_offen (e : Ende) (d tag : Nat) (h : d ≤ tag) :
-    betriebDarf e true (some d) tag = .offen := by
-  simp [betriebDarf, h]
+    betriebDarf .aufnahme e true (some d) tag = .offen := by
+  simp [betriebDarf, betriebDarfAbs7, h]
 
 /-! ## Die beiden Lesarten des § 23 Abs 2 (Annahme 3) -/
 
@@ -245,6 +297,9 @@ theorem wwpg_strafrahmen_hoechstens :
       hoechstbetragEuro .anzeigepflicht < hoechstbetragEuro .trotzUntersagung := by
   exact ⟨fun u => by cases u <;> decide, by decide⟩
 
-example : hoechstbetragEuro .anzeigepflicht = 10000 ∧ hoechstbetragEuro .trotzUntersagung = 20000 := by decide
+/-- Ausgewiesen (entfaltet die Definition): die Höchstbeträge der erfassten Übertretungen. -/
+theorem wwpg_hoechstbetraege :
+    hoechstbetragEuro .anzeigepflicht = 10000 ∧ hoechstbetragEuro .trotzUntersagung = 20000 ∧
+      hoechstbetragEuro .heimTrotzUntersagung = 20000 ∧ hoechstbetragEuro .mangelNichtBehoben = 20000 := by decide
 
 end AustrianLawLean.WrWWPG.Anzeige

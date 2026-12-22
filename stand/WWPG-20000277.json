@@ -1,9 +1,13 @@
 {
   "land": "Wien",
   "gesetzesnummer": "20000277",
+  "indizes": [
+    "60 Gesundheits- und Sozialrecht (S)",
+    "60/40 Krankenbehandlung"
+  ],
   "normen": [
     {
-      "kurz": "WrWWPG",
+      "kurz": "WWPG",
       "land": "Wien",
       "gesetzesnummer": "20000277",
       "art": "§",
@@ -17,7 +21,7 @@
       ]
     },
     {
-      "kurz": "WrWWPG",
+      "kurz": "WWPG",
       "land": "Wien",
       "gesetzesnummer": "20000277",
       "art": "§",
@@ -31,7 +35,7 @@
       ]
     },
     {
-      "kurz": "WrWWPG",
+      "kurz": "WWPG",
       "land": "Wien",
       "gesetzesnummer": "20000277",
       "art": "§",
@@ -45,7 +49,7 @@
       ]
     },
     {
-      "kurz": "WrWWPG",
+      "kurz": "WWPG",
       "land": "Wien",
       "gesetzesnummer": "20000277",
       "art": "§",
@@ -59,7 +63,7 @@
       ]
     },
     {
-      "kurz": "WrWWPG",
+      "kurz": "WWPG",
       "land": "Wien",
       "gesetzesnummer": "20000277",
       "art": "§",

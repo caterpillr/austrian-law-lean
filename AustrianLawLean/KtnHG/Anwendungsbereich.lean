@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Wertung
 # Kärntner Heimgesetz (K-HG): Anwendungsbereich und Kleinheime (§ 1 Abs 1 und 2, § 16 Abs 2a K-HG)
 
 Fassung: RIS, Landesrecht Kärnten, Gesamte Rechtsvorschrift für Kärntner Heimgesetz – K-HG, Fassung vom 21. Dezember 2026
-(CC BY 4.0). Gesetzesnummer `10000206`, StF LGBl Nr 7/1996. Dokumentnummern: § 1 `LKT40019528`, § 16 `LKT40019531`.
+(CC BY 4.0). Gesetzesnummer `10000206`, StF LGBl Nr 7/1996. Dokumentnummern: § 1 `LKT40019528`, § 16 `LKT40019531`, § 22 `LKT12003949`, Anlage 1 `LKT40019530`.
 
 Zitate (wörtlich nach dem RIS-Text):
 * **§ 1 Abs 1 lit a K-HG:** „für Einrichtungen, die volljährigen Personen, die vorübergehend, dauernd oder während eines Teiles des Tages der Betreuung und Hilfe bedürfen, eine Wohnmöglichkeit sowie die entsprechenden Hilfs- und Betreuungsleistungen, während des gesamten Zeitraumes der Aufnahme anbieten (zB Heime), wie insbesondere Wohnheime für alte Menschen oder sonstige Wohnheime;“
@@ -28,6 +28,9 @@ Annahmen (Lesarten):
     auseinandergehen, ist die Antwort offen (`kleinheim_zaehlung_offen`).
 (5) Die Gruppen des § 1 Abs 1 lit a und b sind als abschließend gelesen: Fällt eine Einrichtung unter keine, gilt das Gesetz nicht.
 
+(6) Das Übergangsrecht (§ 22 Abs 2 und 3 K-HG; Anlage 1, insbesondere Einrichtungen nach dem früheren § 18a, die als bewilligt
+    gelten oder befristet weiterbetrieben werden durften) ändert den Anwendungsbereich im Modell nicht und wird nicht gerechnet.
+
 ## Rechtsprechung
 
 Abgefragt im RIS (Stichwort ‚Heimgesetz‘, Landesverwaltungsgerichte und VwGH, Stand 21. Dezember 2026). Einschlägig: LVwG Kärnten, KLVwG-2363/14/2018 vom 4. Februar 2019, ECLI:AT:LVWGKA:2019:KLVwG.2363.14.2018. Die Entscheidung zitiert § 16 Abs 2a K-HG in einer älteren Fassung (‚nicht mehr als sechs Personen‘); die geltende Fassung nennt neun Personen. Das Modell folgt der geltenden Fassung. Die Entscheidung ist Quelle, kein Rechtssatz. Der VwGH-Rechtssatz 2003/10/0258 aus 2004 wird nicht herangezogen: Er betrifft die Schließung einer Einrichtung nach dem damaligen § 19 Abs 4, die nicht modelliert ist.
@@ -40,7 +43,7 @@ Abgefragt im RIS (Stichwort ‚Heimgesetz‘, Landesverwaltungsgerichte und VwGH
 
 ## Nicht modelliert
 
-§ 1 Abs 3 (Bundesgesetze bleiben unberührt), die Inhalte der Pflichten nach §§ 2 bis 15 K-HG, die Verpflichtungserklärung nach § 6 und die Stellung der Angehörigen nach § 36a AVG (als Eingabe geführt, nicht ausgelegt). Die Ausnahme nach § 1 Abs 2 lit a ist nur als Eingabe modelliert, nicht die Krankenanstaltenordnung selbst.
+§ 1 Abs 3 (Bundesgesetze bleiben unberührt), die Inhalte der Pflichten nach §§ 2 bis 15 K-HG, die Verpflichtungserklärung nach § 6 und die Stellung der Angehörigen nach § 36a AVG (als Eingabe geführt, nicht ausgelegt). Die Ausnahme nach § 1 Abs 2 lit a ist nur als Eingabe modelliert, nicht die Krankenanstaltenordnung selbst. Das Übergangsrecht (§ 22 Abs 2 und 3, Anlage 1) ist nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
