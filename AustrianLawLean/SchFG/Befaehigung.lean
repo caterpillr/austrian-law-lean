@@ -24,7 +24,7 @@ Nicht abgefragt. Keine Rechtsprechungssätze in diesem Modul.
   Text nichts (`nichtGeregelt`).
 * **Ob nach Ablauf der fünf Jahre ein neuer Zeitraum beginnt, sagt der Text nicht (`aussetzung_neubeginn_unterschied`):**
   Liest man ja, zählen spätere Wiederholungen ab dem ersten Anlass des neuen Zeitraumes; liest man nein, ist jeder Anlass
-  nach den ersten fünf Jahren wieder einer mit sechs Monaten. Die Wertung `neubeginn` ist voreingestellt offen. Im ersten
+  nach den ersten fünf Jahren wieder einer mit sechs Monaten (`aussetzung_ohne_neubeginn_spaet`). Die Wertung `neubeginn` ist voreingestellt offen. Im ersten
   Zeitraum kommt es darauf nicht an (`aussetzung_erster_zeitraum`).
 
 **Annahmen:** (1) Zeitpunkte sind ganze Monate; fünf Jahre sind 60 Monate, ein Anlass genau 60 Monate nach dem ersten liegt
@@ -142,6 +142,9 @@ theorem aussetzung_monoton (fruehere : List Nat) (jetzt : Nat) : Monoton (fun w 
     · right; simp [hg]
   · subst h; exact Or.inr rfl
 
+/-- Beispiel zum Satz: offene und entschiedene Wertung. -/
+example := aussetzung_monoton [0, 70] 75 .offen .ja (Or.inl rfl)
+
 /-- Die geregelten Dauern sind 6, 12 und 24 Monate (Fallunterscheidung über `stufe`). -/
 theorem aussetzung_werte (fruehere : List Nat) (jetzt d : Nat) (w : Wertung)
     (h : aussetzungDauer fruehere jetzt w = .monate d) : d = 6 ∨ d = 12 ∨ d = 24 := by
@@ -161,9 +164,10 @@ theorem aussetzung_werte (fruehere : List Nat) (jetzt d : Nat) (w : Wertung)
       · simp at h
 
 /-- Beispiel zum Satz. -/
-example : (12 : Nat) = 6 ∨ (12 : Nat) = 12 ∨ (12 : Nat) = 24 :=
-  aussetzung_werte [0] 10 12 .offen (by decide)
+example : aussetzungDauer [0] 10 .offen = .monate 12 ∧ ((12 : Nat) = 6 ∨ (12 : Nat) = 12 ∨ (12 : Nat) = 24) :=
+  ⟨by decide, aussetzung_werte [0] 10 12 .offen (by decide)⟩
 
+/-- Hilfssatz: Liegen alle Anlässe im Zeitraum ab `e`, wird nur weitergezählt. -/
 theorem schritt_im_zeitraum (l : List Nat) (e n : Nat) (h : ∀ m ∈ l, m ≤ e + 60) :
     l.foldl schritt (e, n) = (e, n + l.length) := by
   induction l generalizing n with
@@ -174,6 +178,23 @@ theorem schritt_im_zeitraum (l : List Nat) (e n : Nat) (h : ∀ m ∈ l, m ≤ e
     rw [List.foldl_cons, hs, ih (n + 1) (fun m hm => h m (by simp [hm]))]
     simp only [List.length_cons, Prod.mk.injEq, true_and]
     omega
+
+/-- Beispiel zum Satz. -/
+example : [5, 10].foldl schritt (0, 1) = (0, 3) :=
+  schritt_im_zeitraum [5, 10] 0 1 (by decide)
+
+/-- Liest man keinen Neubeginn, sind es für jeden Anlass nach den ersten fünf Jahren sechs Monate. -/
+theorem aussetzung_ohne_neubeginn_spaet (erster : Nat) (rest : List Nat) (jetzt : Nat)
+    (hg : (erster :: rest ++ [jetzt]).Pairwise (· ≤ ·)) (h : erster + 60 < jetzt) :
+    aussetzungDauer (erster :: rest) jetzt .nein = .monate 6 := by
+  have h2 : nummerOhneNeubeginn (erster :: rest) jetzt = 1 := by
+    simp [nummerOhneNeubeginn, Nat.not_le.2 h]
+  unfold aussetzungDauer
+  simp only [hg, not_true_eq_false, h2, stufe, ↓reduceIte]
+
+/-- Beispiel zum Satz. -/
+example : aussetzungDauer [0, 70] 140 .nein = .monate 6 :=
+  aussetzung_ohne_neubeginn_spaet 0 [70] 140 (by decide) (by omega)
 
 /-- Liegt der Anlass noch im ersten Beobachtungszeitraum, kommt es auf den Neubeginn nicht an. -/
 theorem aussetzung_erster_zeitraum (erster : Nat) (rest : List Nat) (jetzt : Nat) (w : Wertung)

@@ -30,12 +30,12 @@ open AustrianLawLean.SeilbG.Konzession in
 theorem frage_seilbahn_einstellung : einstellungsFolge 10 13 .keine = .keineEntziehungNachZ2 := by decide
 
 open AustrianLawLean.SeilbG.Konzession in
-/-- **Frage:** Die Frist wurde einmal bis Monat 14 verlängert, die Einstellungsfrist endete im Monat 10. Ich nehme im Monat 15 wieder auf. Muss die Konzession entzogen werden?
-    **Antwort:** Offen: Es hängt davon ab, ob die Verlängerung die Dreimonatsfrist oder die Einstellungsfrist betraf (§ 27 Z 2 SeilbG). -/
+/-- **Frage:** Die Frist wurde einmal bis Monat 14 verlängert, die Einstellungsfrist lief ursprünglich bis Monat 10. Ich nehme im Monat 15 wieder auf. Muss die Konzession entzogen werden?
+    **Antwort:** Offen: Es hängt davon ab, ob ‚diese Frist‘ in § 27 Z 2 SeilbG, die verlängert werden darf, die Dreimonatsfrist oder die Einstellungsfrist meint. -/
 theorem frage_seilbahn_einstellung_verlaengert : einstellungsFolge 10 15 (.gewaehrt 14) = .offen := by decide
 
 open AustrianLawLean.SeilbG.Konzession in
-/-- **Frage:** Ist nach der Grundregel des § 49a Abs 2 SeilbG die erste Generalrevision 40 Jahre nach der erstmaligen Betriebsbewilligung die Grundfrist, wenn es kein Schlepplift ist?
+/-- **Frage:** Beträgt die Grundfrist des § 49a Abs 2 SeilbG für die erste Generalrevision 40 Jahre ab der erstmaligen Betriebsbewilligung, wenn die Seilbahn kein Schlepplift ist?
     **Antwort:** Ja, 480 Monate, wenn die Verordnung nach § 49a Abs 8 in Kraft ist. Ob das für eine bestimmte Seilbahn die Fälligkeit ist, sagt das nicht: § 4 SeilGV setzt für viele Fälle andere Fristen. -/
 theorem frage_seilbahn_generalrevision : generalrevisionGrundfrist true false 0 0 = some 480 := by decide
 

@@ -20,9 +20,10 @@ Kundmachung dieses Gesetzes in Kraft getreten.
 
 ## Rechtsprechung
 
-Nicht abgefragt in diesem Modul: Die Suche in der Justiz (Norm „GütbefG“ und Suchworte „Güterbeförderungsgesetz“)
-ergab im RIS keine Treffer, doch die Suchform war nicht eindeutig (Normenfeld nicht geklärt). Deshalb gilt: **nicht
-abgefragt**, nicht „keine“. Keine Rechtsprechungssätze in diesem Modul.
+Gesucht am 21. Dezember 2026, keine Entscheidung gelesen: Die Liste des VwGH zum Suchwort ‚Güterbeförderungsgesetz‘ ist groß
+(501 Treffer, nur die erste Seite angesehen); ob eine davon die hier modellierten Fristen betrifft, ist ungeprüft. Die Suche in
+der Justiz (Norm ‚GütbefG‘) ergab keine Treffer, doch die Suchform war nicht geklärt. Deshalb gilt: **nicht geprüft**, nicht
+‚keine‘. Keine Rechtsprechungssätze in diesem Modul.
 
 ## Befunde
 
@@ -30,10 +31,12 @@ abgefragt**, nicht „keine“. Keine Rechtsprechungssätze in diesem Modul.
   Lizenzen, die seit der Novelle BGBl. I Nr. 41/2025 ausgestellt wurden. Ältere behalten ihr Gültigkeitsdatum (§ 26 Abs 12);
   ohne Kenntnis dieses Datums ist das Ergebnis `datumUnbekannt`.
 * **Abgabepflicht vor Befristung (`abgabe_vor_befristung`):** Endet die Gewerbeberechtigung oder wird die Konzession wegen
-  fehlender Voraussetzungen entzogen, ist die Lizenz abzugeben (§ 7a Abs 5), auch innerhalb der zehn Jahre.
+  fehlender Voraussetzungen entzogen, ist die Lizenz abzugeben (§ 7a Abs 5), auch innerhalb der zehn Jahre. Ausgenommen ist
+  der Fall des § 3 Abs 2a (weniger Fahrzeuge als vom Konzessionsumfang umfasst).
 * **Grenze der Befristung:** Mit der Lesart ‚am Jahrestag abgelaufen‘ liegt der 119. Monat noch im Zeitraum, der 120. nicht
   mehr; bei der Fahrerbescheinigung der 59. und der 60.
-* **Nachweis alle zehn Jahre:** Ab Erteilung der Konzession nach 120, 240, … Monaten. Eine Überprüfung bei Erteilung einer
+* **Nachweis alle zehn Jahre (`nachweis_faellig_bis_gdw`):** Ab Erteilung der Konzession nach 120, 240, … Monaten; bis zum
+  Monat `t` sind so viele Nachweise fällig geworden, wie volle Zehnjahresspannen vergangen sind. Eine Überprüfung bei Erteilung einer
   Gemeinschaftslizenz gilt nach § 5 Abs 1a Satz 2 als Überprüfung; ob sie den fälligen Nachweis ersetzt, sagt der Text nicht
   (offen). Satz 2 nennt nur Abs 1 Z 1 bis 4: Die Abstellplätze, die Abs 1 für die Konzession nach § 1 Abs 1 Z 1 überdies
   verlangt, sind auch dann nachzuweisen.
@@ -48,11 +51,13 @@ Jahrestag (Lesart; das Gesetz sagt dazu nichts).
 * Die Rückerstattung der Fahrerbescheinigung, wenn ihre Voraussetzungen wegfallen (§ 7b Abs 3): `imBefristungszeitraum`
   sagt nur etwas über die Befristung, nicht, ob die Bescheinigung noch verwendet werden darf.
 * Die Gestaltung der Dokumente und die Seriennummern (§ 7a Abs 3).
+* Übergang und frühere Fassungen des § 5 Abs 1a (nicht geprüft): Bei alten Konzessionen kann ein so errechneter Termin vor
+  dem Inkrafttreten der Regel liegen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 5 Abs 1a, 7a Abs 2 und 5, 7b Abs 2, 26 Abs 12 GütbefG | `altlizenz_behaelt_datum`, `abgabe_vor_befristung`
+-- Modultabelle: §§ 5 Abs 1a, 7a Abs 2 und 5, 7b Abs 2, 26 Abs 12 GütbefG | `altlizenz_behaelt_datum`, `nachweis_faellig_bis_gdw`
 
 namespace AustrianLawLean.GuetbefG.Gueltigkeitsdauer
 
@@ -87,7 +92,8 @@ inductive LizenzStand where
   deriving DecidableEq, Repr
 
 /-- §§ 7a Abs 2 und 5, 26 Abs 12 GütbefG. `abgabegrund`: Die Gewerbeberechtigung hat nach § 85 GewO 1994 geendet oder die
-Konzession wurde wegen Nichterfüllung der Voraussetzungen des § 5 Abs 1 entzogen. Das steht vor der Befristung. -/
+Konzession wurde wegen Nichterfüllung der Voraussetzungen des § 5 Abs 1 entzogen. § 7a Abs 5 nimmt den Fall des § 3 Abs 2a
+(weniger Fahrzeuge als vom Konzessionsumfang umfasst) aus: Dort ist `abgabegrund` falsch. Das steht vor der Befristung. -/
 def lizenzStand (a : Ausstellung) (abgabegrund : Bool) (t : Nat) : LizenzStand :=
   if abgabegrund then .abzugeben
   else match a with
@@ -97,7 +103,7 @@ def lizenzStand (a : Ausstellung) (abgabegrund : Bool) (t : Nat) : LizenzStand :
       if m ≤ t ∧ t < bis then .innerhalbDerBefristung else .ausserhalbDerBefristung
     | .vorNovelle _ none => .datumUnbekannt
 
-/-- § 26 Abs 12: Bei einer alten Lizenz entscheidet ihr Datum, nicht die Dauer von zehn Jahren. -/
+/-- Folgt unmittelbar aus der Definition. § 26 Abs 12: Bei einer alten Lizenz entscheidet ihr Datum, nicht die Dauer von zehn Jahren. -/
 theorem altlizenz_behaelt_datum (m bis t : Nat) (h : m ≤ t) :
     lizenzStand (.vorNovelle m (some bis)) false t = .innerhalbDerBefristung ↔ t < bis := by
   simp [lizenzStand, h]
@@ -107,7 +113,7 @@ example : lizenzStand (.vorNovelle 0 (some 60)) false 70 ≠ .innerhalbDerBefris
     lizenzStand (.nachNovelle 0) false 70 = .innerhalbDerBefristung :=
   ⟨fun h => absurd ((altlizenz_behaelt_datum 0 60 70 (by omega)).1 h) (by omega), by decide⟩
 
-/-- § 7a Abs 5: Besteht ein Abgabegrund, kommt es auf Ausstellung und Monat nicht an. -/
+/-- Ausgewiesen (entfaltet nur die Definition). § 7a Abs 5: Besteht ein Abgabegrund, kommt es auf Ausstellung und Monat nicht an. -/
 theorem abgabe_vor_befristung (a : Ausstellung) (t : Nat) : lizenzStand a true t = .abzugeben := by
   simp [lizenzStand]
 
@@ -141,6 +147,16 @@ theorem nachweis_abstand (erteilt n : Nat) : nachweisFaellig erteilt (n + 1) = n
 /-- Beispiel zum Satz: Erteilung im Monat 12, erster Nachweis im Monat 132, zweiter im Monat 252. -/
 example : nachweisFaellig 12 0 = 132 ∧ nachweisFaellig 12 1 = nachweisFaellig 12 0 + 120 :=
   ⟨by decide, nachweis_abstand 12 0⟩
+
+/-- Bis zum Monat `t` sind genau so viele Nachweise fällig geworden, wie volle Zehnjahresspannen seit der Erteilung
+vergangen sind: Der (`n` + 1)-te ist genau dann fällig geworden, wenn es mindestens `n` + 1 Spannen sind. -/
+theorem nachweis_faellig_bis_gdw (erteilt n t : Nat) : nachweisFaellig erteilt n ≤ t ↔ n + 1 ≤ (t - erteilt) / 120 := by
+  unfold nachweisFaellig; omega
+
+/-- Beispiel zum Satz: Erteilung im Monat 12, im Monat 260 sind zwei Nachweise fällig geworden, der dritte nicht. -/
+example : nachweisFaellig 12 1 ≤ 260 ∧ ¬ nachweisFaellig 12 2 ≤ 260 :=
+  ⟨(nachweis_faellig_bis_gdw 12 1 260).2 (by omega), fun h => by
+    have := (nachweis_faellig_bis_gdw 12 2 260).1 h; omega⟩
 
 /-- Ist der fällige Nachweis noch zu erbringen? Ohne Überprüfung im Lizenzverfahren ja (§ 5 Abs 1a Satz 1), ebenso, wenn
 Abstellplätze nachzuweisen sind (Konzession nach § 1 Abs 1 Z 1; Satz 2 erfasst nur Abs 1 Z 1 bis 4). Sonst sagt der Text

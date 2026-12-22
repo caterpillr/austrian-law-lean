@@ -40,9 +40,10 @@ nennt u. a. Ra 2025/03/0060 (27. 6. 2025) und Ra 2019/03/0154 (25. 2. 2020); ob 
   § 26 Z 1 erlischt die Konzession mit Zeitablauf, und § 28 regelt diesen Antrag nicht ausdrücklich.
 * **Die gewährte Verlängerung nach § 27 Z 2 hat zwei Lesarten (`einstellung_lesarten_offen`):** ‚dieser Frist‘ kann die
   Dreimonatsfrist oder die Einstellungsfrist meinen. Wo beide Lesarten dasselbe ergeben, ist das Ergebnis entschieden, sonst offen.
-* **Verlängerung um ein Jahr (`entscheidung_spaet_verlaengert_grenze`):** Wird über einen rechtzeitigen Antrag nicht spätestens
+* **Verlängerung um ein Jahr (`entscheidung_spaet_verlaengert_gdw`):** Wird über einen rechtzeitigen Antrag nicht spätestens
   sechs Monate vor Ablauf entschieden, gilt die Konzession als um ein Jahr verlängert (§ 28 Abs 3 Satz 2), sofern die
-  Fristüberschreitung nicht auf das Verhalten des Antragstellers zurückzuführen ist (Wertung).
+  Fristüberschreitung nicht auf das Verhalten des Antragstellers zurückzuführen ist (Wertung). Ob das auch für einen zu
+  früh gestellten Antrag gilt, ist offen.
 * **Generalrevision (`generalrevisionGrundfrist`):** § 49a Abs 2 gibt nur die Grundfrist (40 Jahre, dann alle 30 Jahre). Die
   SeilGV setzt in § 4 für bestimmte Seilbahnen andere Fälligkeiten (verlängerte Konzession, grundlegende Erneuerung,
   Wiederaufstellung, Übergangsfristen für bestehende Anlagen, Fristerstreckung); diese sind nicht modelliert.
@@ -72,7 +73,7 @@ sind als Schwellen gelesen, die noch eingehalten werden, wenn sie genau erreicht
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 27 Z 2, 28 Abs 1, 3, 4, 49a Abs 2 SeilbG | `verlaengerungsAntrag_gdw`, `einstellung_lesarten_offen`, `entscheidung_spaet_verlaengert_grenze`
+-- Modultabelle: §§ 27 Z 2, 28 Abs 1, 3, 4, 49a Abs 2 SeilbG | `verlaengerungsAntrag_gdw`, `einstellung_lesarten_offen`, `entscheidung_spaet_verlaengert_gdw`
 
 namespace AustrianLawLean.SeilbG.Konzession
 
@@ -82,7 +83,7 @@ open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.WertungSchnit
 inductive VerlaengerungsAntrag where
   /-- § 28 Abs 4: kann noch nicht gestellt werden (mehr als 36 Monate vor Ablauf). -/
   | zuFrueh
-  /-- § 28 Abs 1 Satz 1: spätestens ein Jahr (12 Monate) vor Ablauf eingebracht. -/
+  /-- § 28 Abs 1 Satz 2: spätestens ein Jahr (12 Monate) vor Ablauf eingebracht (höchstens 36 Monate vorher, Abs 4). -/
   | rechtzeitig
   /-- § 28 Abs 1 Satz 2: zulässig, gilt aber als verspätet eingebracht. -/
   | verspaetet
@@ -179,14 +180,16 @@ instance : Verfeinerbar SpaetFolge := Verfeinerbar.flach SpaetFolge.offen
 /-- § 28 Abs 3 Satz 2 SeilbG: Wird über einen rechtzeitigen Antrag nicht spätestens sechs Monate vor Ablauf entschieden
 (`ablauf < entscheid + 6`), gilt die Konzession als um ein Jahr verlängert, sofern die Fristüberschreitung nicht auf das
 Verhalten des Antragstellers zurückzuführen ist (`verursacht`, Wertung). Ohne die Verordnung nach § 49a Abs 8
-(`inKraft = false`) gilt die frühere, nicht modellierte Fassung: offen. -/
+(`inKraft = false`) gilt die frühere, nicht modellierte Fassung: offen. Ob ein zu früh gestellter Antrag (§ 28 Abs 4) als
+‚rechtzeitig eingebracht‘ zählt, sagt der Text nicht: offen, außer wenn schon die Entscheidung in der Frist oder das
+Verhalten des Antragstellers Satz 2 ausschließt. -/
 def entscheidungSpaetVerlaengert (inKraft : Bool) (antrag : VerlaengerungsAntrag) (ablauf entscheid : Nat)
     (verursacht : Wertung := .offen) : SpaetFolge :=
   if inKraft = false then .offen
-  else if antrag ≠ .rechtzeitig ∨ entscheid + 6 ≤ ablauf then .nichtNachSatz2
+  else if antrag = .verspaetet ∨ antrag = .nachAblauf ∨ entscheid + 6 ≤ ablauf then .nichtNachSatz2
   else match verursacht with
     | .ja => .nichtNachSatz2
-    | .nein => .verlaengertUmEinJahr
+    | .nein => if antrag = .rechtzeitig then .verlaengertUmEinJahr else .offen
     | .offen => .offen
 
 /-- Entscheidet man die offene Wertung, ändert sich nichts Entschiedenes. -/
@@ -201,10 +204,29 @@ theorem entscheidungSpaet_monoton (inKraft : Bool) (antrag : VerlaengerungsAntra
     unfold entscheidungSpaetVerlaengert
     by_cases hk : inKraft = false
     · exact Or.inl (by simp [hk])
-    · by_cases hc : antrag ≠ .rechtzeitig ∨ entscheid + 6 ≤ ablauf
+    · by_cases hc : antrag = .verspaetet ∨ antrag = .nachAblauf ∨ entscheid + 6 ≤ ablauf
       · exact Or.inr (by simp [hk, hc])
       · exact Or.inl (by simp [hk, hc])
   · subst h; exact Or.inr rfl
+
+/-- Beispiel zum Satz: offene und entschiedene Wertung. -/
+example := entscheidungSpaet_monoton true .rechtzeitig 100 99 .offen .ja (Or.inl rfl)
+
+/-- Bei rechtzeitigem Antrag ohne Verursachung verlängert sich die Konzession genau dann um ein Jahr, wenn weniger als
+sechs Monate vor Ablauf noch nicht entschieden war. -/
+theorem entscheidung_spaet_verlaengert_gdw (ablauf entscheid : Nat) :
+    entscheidungSpaetVerlaengert true .rechtzeitig ablauf entscheid .nein = .verlaengertUmEinJahr ↔
+      ablauf < entscheid + 6 := by
+  by_cases h : entscheid + 6 ≤ ablauf <;> simp [entscheidungSpaetVerlaengert, h] <;> omega
+
+/-- Beispiel zum Satz: Ablauf im Monat 100, Entscheidung im Monat 97. -/
+example : entscheidungSpaetVerlaengert true .rechtzeitig 100 97 .nein = .verlaengertUmEinJahr :=
+  (entscheidung_spaet_verlaengert_gdw 100 97).2 (by omega)
+
+/-- Zu früh gestellter Antrag: offen, außer die Entscheidung kam rechtzeitig oder die Verspätung ist verursacht. -/
+example : entscheidungSpaetVerlaengert true .zuFrueh 100 99 .nein = .offen ∧
+    entscheidungSpaetVerlaengert true .zuFrueh 100 94 .nein = .nichtNachSatz2 ∧
+    entscheidungSpaetVerlaengert true .zuFrueh 100 99 .ja = .nichtNachSatz2 := by decide
 
 /-- Grenzfall: eine Entscheidung genau sechs Monate vor Ablauf verlängert nichts, einen Monat später schon. -/
 theorem entscheidung_spaet_verlaengert_grenze :
