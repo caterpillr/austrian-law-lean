@@ -360,6 +360,85 @@
         "AustrianLawLean/Faelle/Insolvenzantrag.lean",
         "AustrianLawLean/IO/Sanierung.lean"
       ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40236879",
+      "hash": "sha256:dfc83a46947745403844361aa517178b06cb768d7f5aa2fa75e829fe973b7c6f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Anfechtungsfolgen447.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40236904",
+      "hash": "sha256:c2ba1b7a4e9b9b37076ed021c9b69ec0d22a13c8a0e08acd6bf90750fbe7a460",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Anfechtungsgruende439.lean",
+        "AustrianLawLean/EO/Rechtshandlung438.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40236908",
+      "hash": "sha256:70ee2a48b1b29e37e2c34a6f25bb7dbdf22d9ff5442c8d9d744ee5197955b1c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Rechtshandlung438.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40236909",
+      "hash": "sha256:bad6d0becf4b6cf313399a0b196bf536fa41a583bd31c0695935b9007071c0ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Anfechtungsfolgen447.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40236910",
+      "hash": "sha256:9334002edf8d3cea49aef993b65bbc5a00cd079ea0417fb4bc2adb35b65c34e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Rechtshandlung438.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40236914",
+      "hash": "sha256:eab25ac152be05d1b9e0556dd6647dae5ab6da7dbe347cd63969fa1efbc40e6a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Rechtshandlung438.lean"
+      ]
     }
   ],
   "judikatur": [

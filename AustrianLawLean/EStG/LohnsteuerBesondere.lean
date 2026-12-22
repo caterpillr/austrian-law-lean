@@ -6,6 +6,7 @@ import AustrianLawLean.EStG.Lohnzettel
 # Lohnsteuerabzug in besonderen Fällen, beschränkt Steuerpflichtige, mehrere Arbeitgeber, Nichtvorlage der Lohnsteuerkarte (§§ 69, 70, 71, 75 EStG 1988)
 
 Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 69 (`NOR40254910`), § 70 (`NOR40263370`), § 71 (`NOR12049973`), § 75 (`NOR12049977`).
+**Bezugszeitraum:** Die RIS-Dokumente der §§ 71 und 75 tragen den Vermerk ‚Ende des Bezugszeitraums: bis 31.12.1993‘ (§ 127 Abs 1 idF BGBl. Nr. 818/1993; § 127 selbst nicht gelesen).
 Das Modul rechnet die Pauschbeträge und besonderen Einbehalte des § 69 (Höchstsätze, Lohngrenzen, 20 %-Einbehalte, 100-Euro-Grenzen, Siebentel, Lohnzettel-Stichtage), die Lohnsteuer der beschränkt Steuerpflichtigen (§ 70: 20 % und 25 %, 20 000 Euro), die Berechnungsart bei mehreren Arbeitgebern (§ 71) und die Hinzurechnung bei Nichtvorlage der Lohnsteuerkarte (§ 75, in Schilling). Die Stichtage des Lohnzettels stammen aus `Lohnzettel`. Die Berechnung nach dem Lohnsteuertarif (§ 66) und die Sonderzahlungen (§ 67) stehen nicht in diesem Modul (siehe `Sonderzahlungen`).
 
 Zitate:
@@ -24,10 +25,10 @@ Zitate:
   * § 69 Abs 3 Satz 1: „Bei Auszahlung von einkommensteuerpflichtigen Bezügen nach dem Heeresgebührengesetz 2001 sind 20% der Lohnsteuer einzubehalten, soweit diese Bezüge 20 Euro täglich übersteigen.“
   * § 69 Abs 3 Satz 2: „Zur Berücksichtigung dieser Bezüge im Veranlagungsverfahren hat die auszahlende Stelle bis zum 31. Jänner des Folgejahres einen Lohnzettel (§ 84) auszustellen und an ihr Finanzamt zu übermitteln.“
   * § 69 Abs 3 Satz 3: „In diesem Lohnzettel ist ein Siebentel der einkommensteuerpflichtigen Bezüge nach dem Heeresgebührengesetz 2001 gesondert als sonstiger Bezug gemäß § 67 Abs. 1 auszuweisen.“
-  * § 69 Abs 3 Satz 4: „Bei Auszahlung der Winterfeiertagsvergütung gemäß § 13j Bauarbeiter-Urlaubs- und Abfertigungsgesetz, BGBl. Nr. 414/1972, durch die Bauarbeiter-Urlaubs- und Abfertigungskasse sind 20% Lohnsteuer einzubehalten.“
-  * § 69 Abs 3 Z 2 Satz 1: „Bei Auszahlung von Urlaubsentgelt gemäß § 8 Abs. 8 BUAG oder Urlaubsersatzleistung gemäß § 9 BUAG durch die Bauarbeiter-Urlaubs- und Abfertigungskasse ist Lohnsteuer unter Berücksichtigung des § 67 Abs. 5 erster Teilstrich einzubehalten.“
-  * § 69 Abs 3 Z 2 Satz 2: „Die laufenden Bezüge sind nach dem Lohnsteuertarif unter Berücksichtigung des § 77 Abs. 1 zweiter Satz zu versteuern, die sonstigen Bezüge sind mit 6% zu versteuern.“
-  * § 69 Abs 3 Z 3: „Zur Berücksichtigung der Bezüge nach Z 1 und 2 im Veranlagungsverfahren hat die Bauarbeiter-Urlaubs- und Abfertigungskasse bis zum 31. Jänner des Folgejahres einen Lohnzettel (§ 84) auszustellen und an ihr Finanzamt zu übermitteln.“
+  * § 69 Abs 4 Z 1: „Bei Auszahlung der Winterfeiertagsvergütung gemäß § 13j Bauarbeiter-Urlaubs- und Abfertigungsgesetz, BGBl. Nr. 414/1972, durch die Bauarbeiter-Urlaubs- und Abfertigungskasse sind 20% Lohnsteuer einzubehalten.“
+  * § 69 Abs 4 Z 2 Satz 1: „Bei Auszahlung von Urlaubsentgelt gemäß § 8 Abs. 8 BUAG oder Urlaubsersatzleistung gemäß § 9 BUAG durch die Bauarbeiter-Urlaubs- und Abfertigungskasse ist Lohnsteuer unter Berücksichtigung des § 67 Abs. 5 erster Teilstrich einzubehalten.“
+  * § 69 Abs 4 Z 2 Satz 2: „Die laufenden Bezüge sind nach dem Lohnsteuertarif unter Berücksichtigung des § 77 Abs. 1 zweiter Satz zu versteuern, die sonstigen Bezüge sind mit 6% zu versteuern.“
+  * § 69 Abs 4 Z 3: „Zur Berücksichtigung der Bezüge nach Z 1 und 2 im Veranlagungsverfahren hat die Bauarbeiter-Urlaubs- und Abfertigungskasse bis zum 31. Jänner des Folgejahres einen Lohnzettel (§ 84) auszustellen und an ihr Finanzamt zu übermitteln.“
   * § 69 Abs 5 Satz 1: „Bei Auszahlung von Bezügen im Sinne des § 25 Abs. 1 Z 3 lit. d hat die auszahlende Stelle bis 31. Jänner des folgenden Kalenderjahres einen Lohnzettel (§ 84) zur Berücksichtigung dieser Bezüge im Veranlagungsverfahren auszustellen und an ihr Finanzamt zu übermitteln.“
   * § 69 Abs 5 Satz 2: „In diesem Lohnzettel sind ein Siebentel der ausgezahlten Bezüge als sonstiger Bezug gemäß § 67 Abs. 1 auszuweisen.“
   * § 69 Abs 5 Satz 3: „Ein vorläufiger Lohnsteuerabzug hat zu unterbleiben.“
@@ -72,10 +73,10 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 69 (0 Tre
 ## Spannungen
 
 **Wortlautfragen ohne Rechtsprechung** (nicht als Spannung geführt):
-* § 69 Abs 3 Satz 1 sagt „20 % der Lohnsteuer“, Abs 2 und Abs 3 Satz 4 dagegen „20 % Lohnsteuer“. Ob 20 % des Überschusses (Lesart A) oder 20 % der nach dem Tarif berechneten Lohnsteuer (Lesart B) gemeint sind, sagt der Wortlaut nicht; das Modell zeigt beide Lesarten (`heeres_lesarten`), ohne zu entscheiden.
+* § 69 Abs 3 Satz 1 sagt „20 % der Lohnsteuer“, Abs 2 und Abs 4 Z 1 dagegen „20 % Lohnsteuer“. Ob 20 % des Überschusses (Lesart A) oder 20 % der nach dem Tarif berechneten Lohnsteuer (Lesart B) gemeint sind, sagt der Wortlaut nicht; das Modell zeigt beide Lesarten (`heeres_lesarten`), ohne zu entscheiden.
 * § 69 Abs 1: Dass der Bundesminister für Finanzen den Pauschbetrag „gestatten“ kann, ist Ermessen; das Modell gibt bei erfüllten Voraussetzungen `offen`, nie `ja` (`pauschbetrag_voraussetzungen`). Offen ist auch, ob „ununterbrochen nicht länger als eine Woche“ sieben Kalendertage meint; das Modell nimmt sieben Tage an.
 * § 69 Abs 2 „soweit diese Bezüge 30 Euro täglich übersteigen“: Das Modell verteilt die Bezüge gleichmäßig auf die Tage (`ueberschussCent`).
-* § 69 Abs 6 Z 2 Satz 3 und Abs 3 Z 2 Satz 1 verweisen auf Einzelheiten des § 67; § 69 Abs 3 Z 2 Satz 2 verweist auf § 77 Abs 1 zweiter Satz.
+* § 69 Abs 6 Z 2 Satz 3 und Abs 4 Z 2 Satz 1 verweisen auf Einzelheiten des § 67; § 69 Abs 4 Z 2 Satz 2 verweist auf § 77 Abs 1 zweiter Satz.
 * § 75: Der Text nennt Schillingbeträge und die Lohnsteuerkarte; ob und wie sie heute angewendet werden, sagt der Text nicht; das Modell rechnet in ganzen Schilling ohne Umrechnung.
 
 ## Befunde
@@ -97,6 +98,8 @@ Beträge in Cent, die Beträge des § 75 in ganzen Schilling. Prozentsätze werd
 * `heeresBemessungCent` (`ueberschussCent bezuegeCent tage 2000` zu `ueberschussCent bezuegeCent 2000 tage`): gleichwertig, das Produkt aus Tagen und Tagesgrenze ist kommutativ.
 
 ## Nicht modelliert
+
+Hinweis zu den Schlüsseln: Die Stellenschlüssel `p69/abs3/satz4`, `p69/abs3/z2/…` und `p69/abs3/z3` folgen der Zählung von `tools/saetze.py`, die Abs 4 des RIS-Textes noch Abs 3 zurechnet; gemeint sind § 69 Abs 4 Z 1, Z 2 und Z 3.
 
 * @nicht-modelliert p69/abs3/z2/satz1: Verweis auf § 67 Abs 5 erster Teilstrich; die Berechnung der Lohnsteuer aus Urlaubsentgelt steht nicht in diesem Modul
 * @nicht-modelliert p69/abs6/z2/satz3: Weisung, in dem Lohnzettel die nach § 67 Abs 8 lit g berechnete Lohnsteuer als anrechenbare Lohnsteuer auszuweisen; die Berechnung nach § 67 Abs 8 steht nicht in diesem Modul
@@ -200,7 +203,7 @@ inductive Auszahlung where
   | krankenUnfall
   /-- Abs 3 Satz 1 bis 3: Bezüge nach dem Heeresgebührengesetz 2001. -/
   | heeresgebuehren
-  /-- Abs 3 Satz 4 und Z 2 und 3, Abs 8: Auszahlungen der Bauarbeiter-Urlaubs- und Abfertigungskasse. -/
+  /-- Abs 4 Z 1 bis 3, Abs 8: Auszahlungen der Bauarbeiter-Urlaubs- und Abfertigungskasse. -/
   | bauarbeiterKasse
   /-- Abs 5: Bezüge im Sinne des § 25 Abs 1 Z 3 lit d. -/
   | bezuegeNach25Z3d
@@ -249,10 +252,11 @@ def stichtagAuszahlung (a : Auszahlung) (zahlung : Datum) (betrifftAbgelaufenesJ
 
 /-- @key p69/abs6/z2/satz2
     Bei der quotalen Auszahlung durch den Insolvenzverwalter unterbleibt der Lohnzettel, wenn die Bezüge
-    100 Euro nicht übersteigen (genau 100 Euro unterbleibt). Bei einer anderen Auszahlung oder höheren Bezügen
-    sagt diese Bestimmung nichts (`offen`). -/
+    100 Euro nicht übersteigen (genau 100 Euro unterbleibt); bei höheren Bezügen unterbleibt er nicht (Satz 1
+    ordnet ihn an, Satz 2 nimmt nur Bezüge bis 100 Euro aus). Bei einer anderen Auszahlung sagt diese
+    Bestimmung nichts (`offen`). -/
 def lohnzettelUnterbleibt (quotalDurchInsolvenzverwalter : Bool) (bezuegeCent : Nat) : Wertung :=
-  if quotalDurchInsolvenzverwalter && bezuegeCent ≤ 10000 then .ja else .offen
+  if !quotalDurchInsolvenzverwalter then .offen else if bezuegeCent ≤ 10000 then .ja else .nein
 
 /-- @key p69/abs8/satz2
     Die Bauarbeiter-Urlaubs- und Abfertigungskasse hat die Lohnsteuer nur einzubehalten und abzuführen, wenn
@@ -449,7 +453,7 @@ theorem stichtage_beispiele :
 /-- Beträge unter den 100-Euro-Grenzen: genau 100 Euro: kein Lohnzettel (Insolvenzverwalter) und keine
     Einbehaltung; ein Cent mehr: Lohnzettel nicht mehr entbehrlich, Einbehaltung nötig. -/
 theorem hundert_euro_grenzen :
-    lohnzettelUnterbleibt true 10000 = .ja ∧ lohnzettelUnterbleibt true 10001 = .offen ∧
+    lohnzettelUnterbleibt true 10000 = .ja ∧ lohnzettelUnterbleibt true 10001 = .nein ∧
     lohnzettelUnterbleibt false 10000 = .offen ∧
     einbehaltenErforderlich 10000 = false ∧ einbehaltenErforderlich 10001 = true := by decide
 
