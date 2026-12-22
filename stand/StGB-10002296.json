@@ -4295,7 +4295,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/StGB/UnterlassungVerhinderung.lean"
+        "AustrianLawLean/StGB/UnterlassungVerhinderung.lean",
+        "AustrianLawLean/StGB/UnterlassungVerhinderungAllaussagen.lean"
       ]
     },
     {
@@ -4308,7 +4309,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/StGB/UnterlassungVerhinderung.lean"
+        "AustrianLawLean/StGB/UnterlassungVerhinderung.lean",
+        "AustrianLawLean/StGB/UnterlassungVerhinderungAllaussagen.lean"
       ]
     },
     {
