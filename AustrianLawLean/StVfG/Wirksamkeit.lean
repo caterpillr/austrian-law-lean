@@ -39,8 +39,11 @@ Zitate:
   Modell fest, dass die Neuregelung nach dem Ablauf keine neue Errichtung verlangt (ausgewiesen: folgt aus `pruefeErneuerung`).
   Eine Entscheidung zur Berechnung der Fristen wurde nicht gefunden.
 * **§ 903 ABGB an einem freien Tag:** OGH RS0017550 (`ECLI:AT:OGH0002:1965:RS0017550`): »Die Bestimmung des § 903 letzter Satz ABGB
-  ist ausdehnend auch auf Verjährungsfristen anzuwenden«. Der Rechtssatz betrifft Verjährungsfristen; seine Übertragung auf die
-  Fristen des StVfG ist eine Analogie und hier nur ein Grund, das Ende an einem freien Tag offen zu lassen.
+  ist ausdehnend auch auf Verjährungsfristen anzuwenden«. Für alle materiell-rechtlichen Fristen des Privatrechts wendet der OGH § 903
+  Satz 3 ABGB und Art 5 EuFrÜb an (1 Ob 55/13i, 7 Ob 157/07z, Wortlaut in `Grundlagen.Fristende`), und Art 5 erfasst auch gesetzliche
+  Fristen des Verwaltungsrechts. Das spricht dafür, dass auch die Fristen der §§ 8 und 8a StVfG auf den nächsten Werktag rücken; diese
+  Übertragung ist eine Folgerung, keine Entscheidung zum StVfG. Dagegen steht das Beispiel der Materialien, das den Feiertag 6. 1. 2031
+  schon als verspätet nennt. Darum bleibt das Ende an einem freien Tag hier `offen`.
 * Abfragen: siehe `StVfG.Errichtung`.
 
 ## Materialien
