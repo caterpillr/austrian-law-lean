@@ -34,3 +34,7 @@ einen Fehler in `BTVG/Ratenplan.lean` (RS0135237), den dieser Zweig nicht änder
 Mutation (`tools/mutiere.py`, `-j 1`): `BKJHG/Mitteilung` 33 von 33 getötet, `BKJHG/Verfahren` 22 von 22 (1 ungültig), `KKJHG` 17 von 17,
 `WKJHG` 41 von 43, `SchUG/Verstaendigung` 5 von 6. Überlebende gleichwertig: In `dreiJahreZurueck` wirkt das Jahr in `tageImMonat` nur
 beim 29. Februar, und die Vergleichsjahre sind alle keine Schaltjahre; in `pflichtSchUG` sind die Argumente von `Wertung.oder` vertauscht.
+
+## Gate
+
+Volles Gate am 22. 12. 2026 auf 2d075973 (main bis ddee7386, zusammen mit PR #1253 und der Prüfung Wohnungseigentumsvertrag): alle 18 Prüfungen grün, samt Negativkontrollen.
