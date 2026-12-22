@@ -13,7 +13,7 @@ Familie Berger wohnt seit Jänner 2010 in einer geförderten Genossenschaftswohn
 stammt aus demselben Monat; die Zusicherung der Wohnbauförderung war 2008. Die Wohnung war bis zum Einzug
 der Bergers unvermietet. Beim Einzug zahlten die
 Bergers neben dem Entgelt einen Finanzierungsbeitrag von 14 000 Euro (200 Euro je m²). Die Förderung war
-beim Vertragsabschluss aufrecht. Es ist der 5. Dezember 2026.
+beim Vertragsabschluss aufrecht und läuft noch. Es ist der 5. Dezember 2026.
 
 Die Bergers überlegen zwei Wege. Entweder sie ziehen aus: Wie viel bekommen sie vom Finanzierungsbeitrag
 zurück, und wann? Oder sie kaufen die Wohnung: Haben sie darauf einen Anspruch, in welchem Zeitfenster
@@ -22,7 +22,7 @@ Verbesserungsbeiträgen (3000 Euro)? Außerdem wundern sie sich über die Vorsch
 Erhaltungs- und Verbesserungsbeitrag, und die Summe aus Absetzung für Abnützung, Fremd- und
 Eigenmittelzinsen beträgt 150 Euro im Monat, obwohl das Darlehen laut Genossenschaft getilgt ist. Eine
 Nachbarin, Frau Gruber, hat eine 38-m²-Wohnung im selben Haus, ebenfalls mit Einmalbetrag; ihr Vertrag ist
-auf zwei Jahre befristet, ohne dass einer der besonderen Gründe vorliegt.
+auf zwei Jahre befristet, ohne dass einer der besonderen Gründe vorliegt; er wurde 2025 geschlossen.
 
 ## Was der Fall zeigt
 
@@ -34,14 +34,13 @@ Ein Alltagsfall berührt vier Module des WGG und das MRG:
   2009 erst 17 Jahre und 11 Monate vergangen, bei anteiliger Abschreibung von Teiljahren (Lesart) wäre
   die Rückzahlung etwas niedriger. Die Genossenschaft kann dem Nachmieter höchstens diesen Betrag
   abverlangen.
-* **Kauf:** Mit geförderter Wohnung über 40 m², aufrechter Förderung und einem Einmalbetrag von
-  200 Euro je m² (über 50 Euro, ab 1. April 2026 über 95,17 Euro; keine Rechtsnorm, siehe `WGG.Entgelt`) nach 2000 besteht ein Anspruch nach § 15c lit a WGG (Erstbezug vor
-  höchstens 30 Jahren). Der erste Antrag fällt in das Fenster vom 16. bis 20. Vertragsjahr; einen zweiten
-  im selben Fenster gibt es nicht, der letzte Antrag ist bis zum Ablauf des 20. Vertragsjahres möglich
-  (`berger_kauf`). Wer die 30 Jahre seit Erstbezug versäumt, hat den Anspruch nach lit a verloren; es
-  bleibt nur ein Anspruch auf Grund eines verbindlichen Angebots der Genossenschaft (lit b). 60 vH der nicht verbrauchten Erhaltungs- und Verbesserungsbeiträge, hier 1800 Euro,
-  mindern den Preis (§ 14d Abs 5 WGG). Nach dem Kauf gilt für eine Vermietung das MRG nach dessen § 1 und
-  nicht mehr der Entgeltrahmen des WGG (`berger_nach_kauf`).
+* **Kauf:** Der Vertrag stammt aus dem Jahr 2010, also vor dem 1. August 2019. Für ihn gilt beim Anspruch nach § 15c lit a die
+  Vorfassung (§ 39 Abs 37 WGG): geförderte Wohnung, Förderung heute aufrecht, Einmalbetrag über 50 Euro je m² nach 2000 (ab 1. April
+  2026 über 95,17 Euro; keine Rechtsnorm, siehe `WGG.Entgelt`), ohne Grenze von 30 Jahren und von 40 m². Das Antragsfenster der
+  Vorfassung (nach dem 10. bis 15. Jahr seit Erstbezug) ist vorbei; nach § 39 Abs 37 Satz 1 geht aber noch ein Antrag im 16. bis 20.
+  Vertragsjahr, weil die Förderung läuft, und nur einer (`berger_kauf`). 60 vH der nicht verbrauchten Erhaltungs- und
+  Verbesserungsbeiträge, hier 1800 Euro, mindern den Preis (§ 14d Abs 5 WGG). Nach dem Kauf gilt für eine Vermietung das MRG nach
+  dessen § 1 und nicht mehr der Entgeltrahmen des WGG (`berger_nach_kauf`).
 * **Vorschreibung:** Das Haus wurde im Jänner 2009 bezogen, im Dezember 2026 stehen die Bergers im
   18. Jahr nach Erstbezug (17 vollendete Jahre; § 14d Abs 2 WGG, ErläutRV 895 BlgNR XXV. GP). Mit den
   Beträgen, die der Revisionsverband für 1. April 2026 bis 31. März 2027 veröffentlicht hat (Ausgangsbetrag
@@ -54,14 +53,16 @@ Ein Alltagsfall berührt vier Module des WGG und das MRG:
   (`berger_vorschreibung`).
 * **Befristung:** Eine Befristung auf zwei Jahre ist ohne die Ausnahmen der lit c nicht zulässig; zur
   Mindestdauer fällt der Wortlaut des WGG (drei Jahre) und des MRG für Unternehmer (fünf Jahre)
-  auseinander, für drei bis unter fünf Jahre ist das Ergebnis im Modell offen (`gruber_befristung`). Frau Grubers Wohnung (38 m², nicht über 40 m²) gibt ihr keinen Anspruch
-  nach § 15c lit a (`gruber_kein_anspruch`).
+  auseinander, für drei bis unter fünf Jahre ist das Ergebnis im Modell offen (`gruber_befristung`). Frau Grubers Vertrag stammt aus
+  2025: Ihre Wohnung (38 m², nicht über 40 m²) gibt ihr keinen Anspruch nach § 15c lit a (`gruber_kein_anspruch`); bei einem Vertrag
+  vor dem 1. August 2019 gäbe es diese Flächengrenze nicht.
 
 ## Verwendete Normen
 
 RIS, geltende Fassung am 5. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importierten Modulen:
 WGG (Gesetzesnummer 10011509) § 13 (`NOR40268883`), § 14 (`NOR40268884`), § 14d (`NOR40268885`), § 15b
-(`NOR40216877`), § 15c (`NOR40216878`), § 15d (`NOR40026145`), § 15e (`NOR40216879`), § 17
+(`NOR40216877`), § 15c (`NOR40216878`; Vorfassung `NOR40026144`), § 15d (`NOR40026145`), § 15e (`NOR40216879`; Vorfassung
+`NOR40080557`), § 39 (`NOR40268886`), § 17
 (`NOR40177541`), § 17a (`NOR40216882`), § 20 (`NOR40244831`); MRG § 29 über `MRG.Mietvertrag`.
 
 ## Nicht modelliert
@@ -86,9 +87,13 @@ open WGG
 def objekt : Eigentum.Objekt where
   nutzflaecheM2 := 70
   oeffentlichGefoerdert := true
-  foerderungAufrecht := true
+  foerderungBeiAbschluss := true
+  foerderungAufrechtHeute := true
   einmalbetragCentJeM2 := 20000
   anlass := .erstueberlassungZusicherungNach2000
+
+/-- Der Nutzungsvertrag der Bergers: Jänner 2010. -/
+def vertragsabschluss : Grundlagen.Datum := ⟨2010, 1, 1⟩
 
 /-- Die Voraussetzungen des § 15b: Erstbezug Jänner 2009, also 215 Monate bis Dezember 2026. -/
 def uebertragung : Eigentum.Uebertragung where
@@ -108,19 +113,21 @@ theorem berger_auszug :
     Finanzierungsbeitrag.nachfolgerForderungOk 1162001 1400000 17 = false := by
   decide
 
-/-- Teil 2 (Kauf): Anspruch nach § 15c lit a ohne Angebot; Antrag im 17. Vertragsjahr (Fenster 16 bis 20)
-    zulässig, ein zweiter im selben Fenster nicht. Von 3000 Euro nicht verbrauchten Beiträgen mindern 60
-    vH, also 1800 Euro, den Preis. Wer die Frist von 30 Jahren (360 Monate) versäumt, hat ohne Angebot
-    keinen Anspruch mehr. -/
+/-- Teil 2 (Kauf): Vertrag von 2010, also Vorfassung: Anspruch nach § 15c lit a ohne Angebot, auch noch nach 30 Jahren seit Erstbezug
+    (361 Monate). Antrag im 17. Vertragsjahr nach § 39 Abs 37 Satz 1 zulässig, ein zweiter nicht; im 14. Jahr wäre keiner möglich
+    gewesen (Fenster der Vorfassung ab Erstbezug vorbei). Ohne aufrechte Förderung gäbe es weder Anspruch noch Antrag. Von 3000 Euro
+    nicht verbrauchten Beiträgen mindern 60 vH, also 1800 Euro, den Preis. -/
 theorem berger_kauf :
-    Eigentum.anspruch uebertragung objekt false = .litA ∧
-    Eigentum.fenster 17 = some 3 ∧
-    Eigentum.antragZulaessig 17 0 = true ∧ Eigentum.antragZulaessig 18 1 = false ∧
-    Eigentum.evbAnrechnung 300000 = 180000 ∧
-    Eigentum.anspruch { uebertragung with monateSeitErstbezug := 361 } objekt false
-      = .keinAnspruchNach15c ∧
-    Eigentum.anspruch { uebertragung with monateSeitErstbezug := 361 } objekt true = .litB := by
-  decide
+    Eigentum.anspruch vertragsabschluss uebertragung objekt false .offen = ⟨.ja, .nein⟩ ∧
+    Eigentum.anspruch vertragsabschluss { uebertragung with monateSeitErstbezug := 361 } objekt false .offen = ⟨.ja, .nein⟩ ∧
+    Eigentum.anspruch vertragsabschluss uebertragung { objekt with foerderungAufrechtHeute := false } false .offen = ⟨.nein, .nein⟩ ∧
+    Eigentum.fenster vertragsabschluss objekt.anlass true 17 215 = .uebergang ∧
+    Eigentum.antragZulaessig vertragsabschluss objekt.anlass true 17 215 0 = .ja ∧
+    Eigentum.antragZulaessig vertragsabschluss objekt.anlass true 18 227 1 = .nein ∧
+    Eigentum.antragZulaessig vertragsabschluss objekt.anlass false 17 215 0 = .nein ∧
+    Eigentum.fenster vertragsabschluss objekt.anlass true 14 181 = .keines ∧
+    Eigentum.evbAnrechnung 300000 = 180000 := by
+  decide +kernel
 
 /-- Nach dem Kauf (Z 2a) gelten die Entgeltregeln des WGG bei einer Vermietung durch die Bergers nicht;
     vor dem Kauf (Z 1) gilt kein Richtwertmietzins. -/
@@ -156,7 +163,8 @@ theorem gruber_befristung :
   decide
 
 theorem gruber_kein_anspruch :
-    Eigentum.anspruch uebertragung { objekt with nutzflaecheM2 := 38 } false = .keinAnspruchNach15c := by
-  decide
+    (Eigentum.anspruch ⟨2025, 1, 1⟩ uebertragung { objekt with nutzflaecheM2 := 38 } false .ja).litA = .nein ∧
+    (Eigentum.anspruch ⟨2018, 1, 1⟩ uebertragung { objekt with nutzflaecheM2 := 38 } false .ja).litA = .ja := by
+  decide +kernel
 
 end AustrianLawLean.Faelle.Genossenschaftswohnung
