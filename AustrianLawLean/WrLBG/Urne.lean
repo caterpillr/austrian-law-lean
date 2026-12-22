@@ -71,7 +71,7 @@ selbst wurde nicht gesucht). Die Rechtssätze derselben
 Entscheidung zum ‚äußeren Erscheinungsbild einer Bestattungsanlage‘ betreffen § 25 Abs 8 und § 25a Abs 3 in der älteren
 Fassung; diese Sätze stehen in der geltenden Fassung dort nicht mehr (§ 25 Abs 8 hat jetzt den Inhalt „Erlöschen der
 Bewilligung“); das Modell übernimmt sie nicht. Abgefragt (ris.py, mit RIS-Gate): `judikatur "LeichenbestattungsG Wr.
-2004"` bei Vwgh (18 Rechtssätze), Vfgh (0), Lvwg (3); Suchworte „Leichen- und Bestattungsgesetz“ bei Justiz (0). Zu § 25a und
+2004"` bei Vwgh (18 Rechtssätze), Vfgh (0), Lvwg (3); Suchworte ‚Leichen- und Bestattungsgesetz‘ bei Justiz (0). Zu § 25a und
 § 30 wurde bei der Abfrage nach der Norm keine Rechtsprechung gefunden.
 
 ## Lesarten
@@ -107,7 +107,8 @@ Bewilligung“); das Modell übernimmt sie nicht. Abgefragt (ris.py, mit RIS-Gat
 * **Die Urne darf nicht einfach mitgenommen werden:** Ausgefolgt wird nur an Betreiber, befugte Bestattungsunternehmen und
   Personen mit Bewilligung nach § 25 oder § 25a (`urne_privatperson_ohne_bewilligung`; für diese Empfänger heißt das nur, dass § 30 Abs 7 nicht entgegensteht); ein Bestattungsunternehmen darf sie einer Person mit Bewilligung nicht versenden (`urne_bestatter_versendung`).
 * **Rechtsprechungssatz:** Eine Privatbegräbnisstätte für Asche auf dem Areal einer Bestattungsanlage ist nie
-  bewilligungsfähig (`areal_anlage_nie_bewilligungsfaehig`, VwGH Ra 2021/11/0167).
+  bewilligungsfähig (`areal_anlage_nie_bewilligungsfaehig`, VwGH Ra 2021/11/0167; ergangen zur Fassung LGBl. Nr. 50/2018, die
+  Übertragung auf die geltende Fassung ist eine Anwendung).
 
 ## Nicht modelliert
 
@@ -503,5 +504,8 @@ theorem urne_bestatter_versendung :
 theorem urne_bestatter_andere :
     urneAbgabeStehtNichtEntgegen .bestattungsunternehmen .versenden .bestattungsunternehmen = true ∧
     urneAbgabeStehtNichtEntgegen .bestattungsunternehmen .ausfolgen .betreiberBestattungsanlage = true := by decide
+
+/-- **Beispiel (einen Monat vorher, Februar):** Vom 15. Februar 2027 ist es der 15. Januar 2027. -/
+example : einMonatVorher ⟨2027, 2, 15⟩ = ⟨2027, 1, 15⟩ := by decide
 
 end AustrianLawLean.WrLBG.Urne

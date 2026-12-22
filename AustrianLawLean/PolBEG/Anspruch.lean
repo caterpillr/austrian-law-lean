@@ -25,12 +25,12 @@ Annahmen (Lesarten):
 * **Beträge in Cent, Anteile in Prozent, Ersatz in Hundertstel-Cent.** Der Text nennt weder Rundung noch eine Einheit für
   „verhältnismäßig“. Das Modell rechnet exakt: Ersatz = (Schaden − gedeckter Teil) · (100 − Anteil des Geschädigten), in
   Hundertstel-Cent (Nenner 100). Gerundet wird nicht.
-* **Reihenfolge der Abzüge (Lesart).** Der Text sagt nicht, ob zuerst die Deckung vom Schaden abgezogen wird und dann die Quote gilt
-  (Modell, `ersatzAnteil`), oder ob die Quote auf den Schaden angewandt und danach die Deckung abgezogen wird (`ersatzQuoteZuerst`).
-  Beispiel: Schaden 1 000 Euro, gedeckt 600 Euro, Anteil 50 %: das Modell gibt 200 Euro, die andere Lesart 0 Euro
-  (`reihenfolge_beispiel`). Denkbar ist auch eine dritte Lesart (die Quote als Obergrenze des ungedeckten Schadens,
-  `min (Schaden − Deckung) (Quote · Schaden)`, im Beispiel 400 Euro); sie ist nicht modelliert und nicht an Rechtsprechung
-  geprüft.
+* **Reihenfolge der Abzüge (Eingabe `lesart`).** Der Text sagt nicht, ob zuerst die Deckung vom Schaden abgezogen wird und dann
+  die Quote gilt (`deckungZuerst`), ob die Quote auf den Schaden angewandt und danach die Deckung abgezogen wird (`quoteZuerst`)
+  oder ob die Quote nur die Obergrenze des ungedeckten Schadens ist, `min (Schaden − Deckung) (Quote · Schaden)` (`obergrenze`,
+  nach Art eines Quotenvorrechts). Beispiel: Schaden 1 000 Euro, gedeckt 600 Euro, Anteil 50 %: 200, 0 oder 400 Euro
+  (`reihenfolge_beispiel`). Keine Rechtsprechung zu § 2 Abs 2 gefunden. Ohne gewählte Lesart gibt das Modell nur dann einen Betrag,
+  wenn alle drei dasselbe ergeben, sonst `offen` (`ohne_lesart_offen`).
 * **‚Schaden‘ ohne Schmerzengeld.** Der Betrag ist der ersatzfähige Schaden ohne Schmerzengeld; das Schmerzengeld schließt § 2 Abs 1
   Satz 2 aus, und es ist nicht in die Zahl eingerechnet.
 * **Verschulden:** Ein bestimmbares Verhältnis ist eine Prozentzahl; ist es nicht bestimmbar, gilt die Hälfte. Eine Prozentzahl über
@@ -49,9 +49,9 @@ Annahmen (Lesarten):
 
 ## Befunde
 
-* **Der Ersatz ist nie größer als der ungedeckte Schaden (`ersatz_hoechstens_ungedeckt`):** Gilt für die Hilfsfunktion `ersatzAnteil`
-  in Hundertstel-Cent; die Deckung kann den Schaden ganz tragen, dann bleibt null.
-* **Ein höherer Anteil des Geschädigten erhöht den Ersatz nie (`ersatz_fallend`):** Ebenfalls für `ersatzAnteil`.
+* **Der Ersatz ist nie größer als der ungedeckte Schaden (`ersatz_hoechstens_ungedeckt`):** Gilt für die Hilfsfunktion `ersatzNach`
+  in jeder der drei Lesarten, in Hundertstel-Cent; die Deckung kann den Schaden ganz tragen, dann bleibt null.
+* **Ein höherer Anteil des Geschädigten erhöht den Ersatz nie (`ersatz_fallend`):** Ebenfalls für `ersatzNach` in jeder Lesart.
 * **Die Hälfte für nicht bestimmbares Verschulden ist die Prozentzahl 50 (`nichtBestimmbar_ist_halb`, ausgewiesen):** Der Text sagt
   „zur Hälfte“; das Modell setzt diesen Wert ein, der Satz zeigt nur die Definition.
 * **Überwiegendes Interesse trennt Sach- und Personenschaden (`sachschaden_ueberwiegend_ausgeschlossen`):** Bei Sachschaden entfällt der
@@ -95,7 +95,7 @@ Entscheidungen. Keine davon ist ein Rechtssatz oder betrifft § 2 Abs 2.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 2 PolBEG | `ersatz_hoechstens_ungedeckt`, `ersatz_fallend`, `reihenfolge_beispiel`, `sachschaden_ueberwiegend_ausgeschlossen`, `sache_interesse_schlaegt_offen`
+-- Modultabelle: §§ 1, 2 PolBEG | `ersatz_hoechstens_ungedeckt`, `ersatz_fallend`, `reihenfolge_beispiel`, `ohne_lesart_offen`, `sachschaden_ueberwiegend_ausgeschlossen`, `sache_interesse_schlaegt_offen`
 
 namespace AustrianLawLean.PolBEG.Anspruch
 
@@ -128,6 +128,16 @@ inductive Schadensart where
   | sonstig
   deriving DecidableEq, Repr
 
+/-- Lesart zur Reihenfolge von Deckungsabzug und Quote; § 2 Abs 1 und 2 sagen sie nicht. -/
+inductive Reihenfolge where
+  /-- Erst die Deckung vom Schaden, dann die Quote auf den Rest. -/
+  | deckungZuerst
+  /-- Erst die Quote auf den Schaden, dann die Deckung ab. -/
+  | quoteZuerst
+  /-- Die Quote nur als Obergrenze des ungedeckten Schadens (nach Art eines Quotenvorrechts). -/
+  | obergrenze
+  deriving DecidableEq, Repr
+
 /-- Tatsachen und Wertungen eines Schadensfalls. Beträge in Cent. Alle Felder sind Pflichtangaben ohne Voreinstellung. -/
 structure Schaden where
   /-- § 1: Der Schaden stammt von einem Organ des öffentlichen Sicherheitsdienstes (Tatsache). -/
@@ -152,6 +162,8 @@ structure Schaden where
   verschulden : Verschulden
   /-- § 2 Abs 2 Satz 2: Die Maßnahme lag im überwiegenden Interesse des Geschädigten (Wertung). -/
   ueberwiegendesInteresse : Wertung
+  /-- Gewählte Lesart zur Reihenfolge der Abzüge; `none`: keine gewählt. -/
+  lesart : Option Reihenfolge
 
 /-- Eine Prozentzahl über 100 ist keine mögliche Eingabe. -/
 def gueltig (s : Schaden) : Bool :=
@@ -159,17 +171,24 @@ def gueltig (s : Schaden) : Bool :=
   | .anteil p => decide (p ≤ 100)
   | _ => true
 
-/-- Ersatz in Hundertstel-Cent (Nenner 100, keine Rundung): (Schaden − gedeckter Teil) · (100 − Anteil des Geschädigten). -/
-def ersatzAnteil (betrag gedeckt anteil : Nat) : Nat :=
-  (betrag - gedeckt) * (100 - anteil)
+/-- Ersatz in Hundertstel-Cent (Nenner 100, keine Rundung) nach einer Lesart, bei Schaden `betrag`, gedecktem Teil `gedeckt` und
+Anteil `anteil` des Geschädigten. -/
+def ersatzNach : Reihenfolge → (betrag gedeckt anteil : Nat) → Nat
+  | .deckungZuerst, b, g, a => (b - g) * (100 - a)
+  | .quoteZuerst, b, g, a => b * (100 - a) - g * 100
+  | .obergrenze, b, g, a => min ((b - g) * 100) (b * (100 - a))
 
-/-- Andere Lesart der Reihenfolge (nur zum Vergleich): erst die Quote auf den Schaden, dann die Deckung abziehen, in Hundertstel-Cent. -/
-def ersatzQuoteZuerst (betrag gedeckt anteil : Nat) : Nat :=
-  betrag * (100 - anteil) - gedeckt * 100
-
-/-- Ersatz in Hundertstel-Cent für einen Schaden (Modell-Lesart: erst Deckung, dann Quote). -/
-def ersatzHundertstel (s : Schaden) : Nat :=
-  ersatzAnteil s.betragCent s.gedecktCent (tragAnteil s.verschulden)
+/-- Ersatz in Hundertstel-Cent für einen Schaden: nach der gewählten Lesart; ohne Lesart nur, wenn alle drei dasselbe ergeben
+(sonst `none`). -/
+def ersatzHundertstel (s : Schaden) : Option Nat :=
+  let a := tragAnteil s.verschulden
+  match s.lesart with
+  | some r => some (ersatzNach r s.betragCent s.gedecktCent a)
+  | none =>
+    let x := ersatzNach .deckungZuerst s.betragCent s.gedecktCent a
+    if x = ersatzNach .quoteZuerst s.betragCent s.gedecktCent a ∧ x = ersatzNach .obergrenze s.betragCent s.gedecktCent a then
+      some x
+    else none
 
 /-- Die Schadloshaltung nach § 2 PolBEG, geprüft in der Reihenfolge des Gesetzes. -/
 inductive Ergebnis where
@@ -202,7 +221,7 @@ def anspruchW (s : Schaden) : Wertung :=
 ganzen Schaden trägt, außer bei Körperverletzung, solange eine Billigkeitsentscheidung nach Satz 2 in Betracht kommt). -/
 def keinRest (s : Schaden) : Bool :=
   decide (s.betragCent ≤ s.gedecktCent) ||
-    (ersatzHundertstel s == 0 && (s.schadensart == .sache || s.ueberwiegendesInteresse == nein))
+    (ersatzHundertstel s == some 0 && (s.schadensart == .sache || s.ueberwiegendesInteresse == nein))
 
 /-- Die Prüfung: erst die Eingabe, dann ein feststehender Mangel nach § 1 oder § 2 Abs 3, dann die Schadensart, dann was
 feststeht (nichts Ungedecktes; Sache im überwiegenden Interesse), dann die offenen Voraussetzungen, dann Interesse und Höhe. -/
@@ -216,17 +235,28 @@ def ergebnis (s : Schaden) : Ergebnis :=
   else match s.ueberwiegendesInteresse with
     | ja => .nachBilligkeit
     | offen => .offen
-    | nein => .ersatz (ersatzHundertstel s)
+    | nein => match ersatzHundertstel s with
+      | some x => .ersatz x
+      | none => .offen
 
-/-- **Satz (Obergrenze):** Der Ersatz ist nie größer als der ungedeckte Schaden, in Hundertstel-Cent. -/
-theorem ersatz_hoechstens_ungedeckt (b g a : Nat) :
-    ersatzAnteil b g a ≤ (b - g) * 100 :=
-  Nat.mul_le_mul_left _ (by omega)
+/-- **Satz (Obergrenze):** In jeder Lesart ist der Ersatz nie größer als der ungedeckte Schaden, in Hundertstel-Cent. -/
+theorem ersatz_hoechstens_ungedeckt (r : Reihenfolge) (b g a : Nat) :
+    ersatzNach r b g a ≤ (b - g) * 100 := by
+  cases r
+  · exact Nat.mul_le_mul_left _ (by omega)
+  · simp only [ersatzNach]
+    have : b * (100 - a) ≤ b * 100 := Nat.mul_le_mul_left _ (by omega)
+    omega
+  · exact Nat.min_le_left _ _
 
-/-- **Satz (Anteil des Geschädigten erhöht den Ersatz nie):** Trägt er mehr, bekommt er nicht mehr. -/
-theorem ersatz_fallend (b g : Nat) {p q : Nat} (hpq : p ≤ q) :
-    ersatzAnteil b g q ≤ ersatzAnteil b g p :=
-  Nat.mul_le_mul_left _ (by omega)
+/-- **Satz (Anteil des Geschädigten erhöht den Ersatz nie):** In jeder Lesart gilt: Trägt er mehr, bekommt er nicht mehr. -/
+theorem ersatz_fallend (r : Reihenfolge) (b g : Nat) {p q : Nat} (hpq : p ≤ q) :
+    ersatzNach r b g q ≤ ersatzNach r b g p := by
+  have h : b * (100 - q) ≤ b * (100 - p) := Nat.mul_le_mul_left _ (by omega)
+  cases r
+  · exact Nat.mul_le_mul_left _ (by omega)
+  · simp only [ersatzNach]; omega
+  · simp only [ersatzNach]; omega
 
 /-- Die Hälfte für nicht bestimmbares Verschulden (ausgewiesen: die Definition selbst). -/
 theorem nichtBestimmbar_ist_halb : tragAnteil .nichtBestimmbar = 50 := rfl
@@ -272,7 +302,8 @@ theorem kein_bundeszwang_schlaegt_offen (s : Schaden) (hg : gueltig s = true)
 /-- Beispielschaden: 1 000 Euro, ohne Deckung, ohne Verschulden, Sachschaden, Zwang des Bundes, keine Wertung gegen den Anspruch. -/
 def beispielSachschaden : Schaden :=
   { organSicherheitsdienst := true, massnahmeWaffGG := ja, zwangImBundesVollzug := true, unmittelbar := ja, rechtswidrigAusgeloest := nein, fremderStaatAusgeschlossen := nein,
-    schadensart := .sache, betragCent := 100000, gedecktCent := 0, verschulden := .keines, ueberwiegendesInteresse := nein }
+    schadensart := .sache, betragCent := 100000, gedecktCent := 0, verschulden := .keines, ueberwiegendesInteresse := nein,
+    lesart := none }
 
 /-- **Beispiel (Sachschaden, 1 000 Euro, kein Verschulden):** 10 000 000 Hundertstel-Cent. -/
 example : ergebnis beispielSachschaden = .ersatz 10000000 := by
@@ -337,16 +368,50 @@ example : ergebnis { beispielSachschaden with ueberwiegendesInteresse := ja } = 
 example : ergebnis { beispielSachschaden with zwangImBundesVollzug := false } = .keinAnspruch := by
   decide
 
-/-- **Beispiel (Reihenfolge, Lesart):** Schaden 1 000 Euro, gedeckt 600 Euro, Anteil 50 %. Das Modell gibt 200 Euro = 2 000 000
-Hundertstel-Cent; die andere Lesart (Quote zuerst) gibt 0. -/
+/-- **Beispiel (Reihenfolge, drei Lesarten):** Schaden 1 000 Euro, gedeckt 600 Euro, Anteil 50 %: 200 Euro (= 2 000 000
+Hundertstel-Cent), 0 Euro oder 400 Euro. -/
 theorem reihenfolge_beispiel :
-    ersatzAnteil 100000 60000 50 = 2000000 ∧ ersatzQuoteZuerst 100000 60000 50 = 0 := by
+    ersatzNach .deckungZuerst 100000 60000 50 = 2000000 ∧ ersatzNach .quoteZuerst 100000 60000 50 = 0 ∧
+    ersatzNach .obergrenze 100000 60000 50 = 4000000 := by
+  decide
+
+/-- **Satz (ohne Lesart offen):** Weichen die Lesarten ab, gibt das Modell keinen Betrag: dort das Beispiel mit 1 000, 600 und
+50 %. -/
+theorem ohne_lesart_offen :
+    ergebnis { beispielSachschaden with gedecktCent := 60000, verschulden := .anteil 50 } = .offen := by
+  decide
+
+/-- **Beispiel (gewählte Lesarten):** Jede Lesart rechnet ihren Betrag; die Lesart mit null Euro ergibt ‚kein Rest‘. -/
+example : ergebnis { beispielSachschaden with gedecktCent := 60000, verschulden := .anteil 50, lesart := some .deckungZuerst } =
+      .ersatz 2000000 ∧
+    ergebnis { beispielSachschaden with gedecktCent := 60000, verschulden := .anteil 50, lesart := some .quoteZuerst } = .keinRest ∧
+    ergebnis { beispielSachschaden with gedecktCent := 60000, verschulden := .anteil 50, lesart := some .obergrenze } =
+      .ersatz 4000000 := by
+  decide +kernel
+
+/-- **Beispiel (ohne Lesart, alle gleich):** Ohne Verschulden ergeben alle Lesarten den ungedeckten Schaden. -/
+example : ergebnis { beispielSachschaden with gedecktCent := 60000 } = .ersatz 4000000 := by
+  decide
+
+/-- **Beispiel (101 Prozent):** Schon ein Prozentpunkt über 100 ist keine mögliche Eingabe. -/
+example : ergebnis { beispielSachschaden with verschulden := .anteil 101 } = .eingabeUnmoeglich := by
+  decide
+
+/-- **Beispiel (rechtswidrig ausgelöst):** Hat der Geschädigte den Zwang durch rechtswidriges Verhalten ausgelöst, besteht kein
+Anspruch (§ 1). -/
+example : ergebnis { beispielSachschaden with rechtswidrigAusgeloest := ja } = .keinAnspruch := by
+  decide
+
+/-- **Beispiel (genau gedeckt, Körperverletzung im überwiegenden Interesse):** Deckung gleich Schaden: nichts zu ersetzen, auch
+nicht nach Billigkeit. -/
+example : ergebnis { beispielSachschaden with schadensart := .koerper, gedecktCent := 100000, ueberwiegendesInteresse := ja } =
+    .keinRest := by
   decide
 
 /-! ## Die allgemeinen Sätze an Zahlen -/
 
-example : ersatzAnteil 100000 60000 30 ≤ (100000 - 60000) * 100 := ersatz_hoechstens_ungedeckt _ _ _
-example : ersatzAnteil 100000 0 50 ≤ ersatzAnteil 100000 0 30 := ersatz_fallend _ _ (by decide)
+example : ersatzNach .quoteZuerst 100000 60000 30 ≤ (100000 - 60000) * 100 := ersatz_hoechstens_ungedeckt _ _ _ _
+example : ersatzNach .obergrenze 100000 0 50 ≤ ersatzNach .obergrenze 100000 0 30 := ersatz_fallend _ _ _ (by decide)
 example : ergebnis { beispielSachschaden with ueberwiegendesInteresse := ja } = .sachschadenAusgeschlossen :=
   sachschaden_ueberwiegend_ausgeschlossen _ (by decide) (by decide) rfl (by decide) rfl
 example : ergebnis { beispielSachschaden with massnahmeWaffGG := offen, ueberwiegendesInteresse := ja } = .sachschadenAusgeschlossen :=

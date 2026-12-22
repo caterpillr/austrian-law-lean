@@ -28,6 +28,14 @@ Annahmen (Lesarten):
 * **Tatsachen und Wertungen sind Eingaben ohne Voreinstellung,** je Merkmal eine. Wertungen sind die Haftungsbefreiung nach § 6
   EKHG (Z 3), ‚vorsätzlich‘ und ‚rechtswidrig‘ (Z 4) und das Wissen (Abs 5). Die Versicherungspflicht ist `ja`, `nein` oder
   `unbekannt` (Abs 4).
+* **Strittige Deckung bei Vorsatz (§ 4 Abs 2 Satz 2, 2 Ob 185/12p):** Lehnt der Haftpflichtversicherer die Deckung mit der
+  Begründung ab, der Eintritt sei vorsätzlich herbeigeführt (`deckungBestritten`), so trifft Z 4 im Modell zu, auch wenn er in
+  Wahrheit zur Deckung verpflichtet ist. Die Wertungen ‚vorsätzlich‘ und ‚rechtswidrig‘ werden auf diesem Weg nicht geprüft. Für die
+  Deckungsablehnung mit anderer Begründung siehe `deckungStrittig`.
+* **Sonst strittige Deckung (`deckungStrittig`):** Ist aus anderem Grund strittig, ob ein Haftpflichtversicherer einzutreten hat
+  (etwa ob zum Unfallszeitpunkt Deckung bestand), gibt das Modell `offen`, außer ein anderer Weg trifft zu. RS0122849 (zum VerkOG)
+  sagt, dass dann zunächst der Fachverband zu leisten hat; unter welche Ziffer des Abs 1 das fällt, sagt weder der Text noch eine
+  hier gelesene Entscheidung zum VOEG.
 * **Nur § 4 Abs 1, 3 und 4.** `fallNachAbs1W` sagt nur, ob einer dieser Wege zutrifft. `nein` heißt nicht, dass es keine
   Entschädigung gibt: §§ 5, 6, 8, 8a und 9 regeln weitere Fälle, die hier nicht geprüft werden.
 * **Der Eingangssatz des Abs 1 gilt für Z 1 bis 5 (Lesart), mit zwei Erweiterungen:** Z 1 mit Risiko-Inland (Abs 3) und Z 2 bei
@@ -39,6 +47,8 @@ Annahmen (Lesarten):
 
 * **Der Inlandsbezug ist nicht die einzige Tür (`abs3_risiko_inland`, `abs4_unbekannt`):** Z 1 greift auch bei einem Schaden im Ausland,
   wenn das Risiko als im Inland belegen gilt; Z 2 greift auch, wenn die Versicherungspflicht nicht ermittelbar ist.
+* **Bestrittene Deckung wegen Vorsatzes genügt für Z 4 (`bestritten_genuegt`):** Im Inland, mit versicherungspflichtigem Fahrzeug,
+  ist der Fall gegeben, gleich ob der Versicherer in Wahrheit decken müsste.
 * **Ohne eine der Ziffern kein Fall nach § 4 Abs 1, 3, 4 (`kein_fall_nach_abs1_ohne_ziffer`):** Über die übrigen Fallgruppen sagt
   das nichts.
 * **Der Mitfahrer verliert den Anspruch nur bei Wissen über Z 1 oder Z 3 (`mitfahrer_nur_z1_z3`, ausgewiesen):** Die Ziffern 2, 4 und 5
@@ -49,27 +59,33 @@ Annahmen (Lesarten):
 
 ## Rechtsprechung
 
-OGH-Rechtssätze zu § 4 VOEG, abgefragt am 22. 12. 2026 (RIS-Web, Justiz, ‚VOEG §4‘: sieben Rechtssätze). Die Entscheidungstexte sind
-nicht gelesen. Alle sieben sind vor der geltenden Fassung des § 4 (seit 23. 12. 2023) ergangen, teils zum VerkOG.
+OGH-Rechtssätze zu § 4 VOEG, abgefragt am 22. 12. 2026 (RIS-Web, Justiz, ‚VOEG §4‘: sieben Rechtssätze). Gelesen ist der
+Entscheidungstext 2 Ob 185/12p (21. 2. 2013); die übrigen Entscheidungstexte sind nicht gelesen. Alle sieben Rechtssätze sind vor
+der geltenden Fassung des § 4 (seit 23. 12. 2023) ergangen, teils zum VerkOG.
 
+* RS0128776 (ECLI:AT:OGH0002:2013:RS0128776), 2 Ob 185/12p: »Der Umstand, dass in § 4 Abs 1 Z 4 VOEG ‑ als Voraussetzung für die Entschädigungspflicht des Fachverbands der Versicherungsunternehmungen ‑ davon die Rede ist, dass der Haftpflichtversicherer nicht zur Deckung verpflichtet ist, ändert nichts am Einwendungsausschluss des § 4 Abs 2 letzter Satz VOEG.«
+  Im Anlassfall hatte ein mitversicherter Lenker einen Fußgänger angefahren, die Versicherung lehnte wegen Vorsatzes ab, das
+  Erstgericht wies gegen den Fachverband ab, weil sie dem Geschädigten haften müsse; Berufungsgericht und OGH bejahten die Haftung
+  des Fachverbands dem Grunde nach.
+* RS0122848 (ECLI:AT:OGH0002:2007:RS0122848, zum VerkOG ergangen, in 2 Ob 185/12p auf das VOEG fortgeschrieben): »Für die Passivlegitimation des beklagten Fachverbandes reicht es hin, wenn der Haftpflichtversicherer die Versicherungsdeckung mit der Begründung abgelehnt hat, dass gemäß § 152 VersVG kein Versicherungsschutz besteht, weil ein Unfall vorsätzlich, zB in selbstmörderischer Absicht herbeigeführt worden sei.«
+* RS0122849 (ECLI:AT:OGH0002:2007:RS0122849, zum VerkOG, ebenso fortgeschrieben): »Die Befriedigung des Geschädigten darf nicht dadurch verzögert werden, dass strittig ist, ob ein Haftpflichtversicherer für den Schaden einzutreten hat (etwa weil unklar ist, ob zum Unfallszeitpunkt Versicherungsdeckung bestand).«
+* RS0080553 (ECLI:AT:OGH0002:1983:RS0080553, zu § 152 VersVG): Der Ausschluss wegen vorsätzlicher Herbeiführung durch den
+  mitversicherten Lenker erstreckt sich nicht auf den Halter. Der Versicherer kann also decken müssen und trotzdem ablehnen; darum
+  sind `keineDeckungspflicht` und `deckungBestritten` getrennte Eingaben.
 * RS0128775 (ECLI:AT:OGH0002:2013:RS0128775): Die §§ 4 und 5 VOEG umschreiben die früheren Entschädigungstatbestände des § 2 VerkOG;
   der Fachverband hat nach Verkehrsunfällen im Inland in den aufgezählten Fällen, darunter vorsätzliche Schädigung, Personen- und Sachschäden zu ersetzen.
 * RS0126190 (ECLI:AT:OGH0002:2010:RS0126190): »Es besteht kein Zweifel daran, dass der Fachverband nicht nur für Ansprüche aus einem vom Gegner verschuldeten Unfall, sondern auch für auf das EKHG gestützte Schadenersatzforderungen einzustehen hat.« Der Rechtssatz ist zu § 4 Abs 1 Z 2 eingeordnet; bei Z 2 verlangt das Modell kein Verschulden.
 * RS0126188 (ECLI:AT:OGH0002:2010:RS0126188): Auch für die Haftung nach § 4 Abs 1 Z 2 müssen adäquat verursachte Schäden vorliegen.
   Die Verursachung ist im Modell die Eingabe `durchFahrzeug`.
-* RS0080553 (ECLI:AT:OGH0002:1983:RS0080553, zu § 152 VersVG): Der Ausschluss wegen vorsätzlicher Herbeiführung durch den
-  mitversicherten Lenker erstreckt sich nicht auf den Halter. Ob der Versicherer zur Deckung nicht verpflichtet ist, bleibt daher eine
-  eigene Eingabe (`keineDeckungspflicht`) neben `vorsaetzlich` und `rechtswidrig`.
-* RS0122848, RS0122849 (ECLI:AT:OGH0002:2007:RS0122848, ECLI:AT:OGH0002:2007:RS0122849) und RS0128776
-  (ECLI:AT:OGH0002:2013:RS0128776) betreffen die Passivlegitimation, die Vorleistung bei strittiger Deckung und die Einwendungen nach
-  § 4 Abs 2; das ist nicht modelliert.
 
 ## Nicht modelliert
 
 * §§ 1 bis 3 (Zweck, Fachverband als Verpflichteter, Anspruchsberechtigte: nur wer in einem Entschädigungsfall einen Personen-
   oder Sachschaden erlitten hat); dass ein solcher Schaden vorliegt, ist vorausgesetzt. §§ 11 bis 18 (Pflichten des
   Fachverbands, Hinweispflichten, Forderungsübergang, Finanzierung und Erstattung, Schlussbestimmungen).
-* § 4 Abs 2 (Leistungen so zu erbringen, als ob ein Anspruch und eine Versicherung bestünden): Regel für die Zahlung, nicht für die Fallauswahl.
+* § 4 Abs 2 Satz 1 (Leistungen so zu erbringen, als ob ein Anspruch und eine Versicherung bestünden): Regel für die Zahlung. Satz 2
+  wirkt auf die Fallauswahl und ist nur für die bestrittene und die strittige Deckung gerechnet, nicht für den Einwand, ein
+  Haftpflichtiger habe zu leisten. Dass der Schadenersatzanspruch des Verkehrsopfers berechtigt ist, ist vorausgesetzt.
 * § 5 und § 8a (Insolvenz des Versicherers, Entschädigungsstellen anderer EWR-Staaten), § 6 (nicht versicherungspflichtige Fahrzeuge),
   § 8 (Auslandsunfälle), § 9: eigene Fallgruppen, hier nicht.
 * Die Fristen (drei Monate nach § 5 Abs 6, vier Wochen nach § 8 Abs 3) und das Verfahren nach § 5 Abs 6 bis 9.
@@ -82,7 +98,7 @@ nicht gelesen. Alle sieben sind vor der geltenden Fassung des § 4 (seit 23. 12.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 4 Abs 1, 3, 4 und 5 VOEG | `abs3_risiko_inland`, `abs4_unbekannt`, `kein_fall_nach_abs1_ohne_ziffer`
+-- Modultabelle: § 4 Abs 1 bis 5 VOEG | `bestritten_genuegt`, `abs3_risiko_inland`, `abs4_unbekannt`, `kein_fall_nach_abs1_ohne_ziffer`
 
 namespace AustrianLawLean.VOEG.Anspruch
 
@@ -117,6 +133,11 @@ structure Unfall where
   halterBefreit : Wertung
   /-- § 4 Abs 1 Z 4: Der Haftpflichtversicherer ist aus diesem Grund nicht zur Deckung verpflichtet. -/
   keineDeckungspflicht : Bool
+  /-- § 4 Abs 2 Satz 2, RS0122848: Der Haftpflichtversicherer lehnt die Deckung mit der Begründung ab, der Eintritt sei
+  vorsätzlich herbeigeführt worden. -/
+  deckungBestritten : Bool
+  /-- § 4 Abs 2 Satz 2, RS0122849: Aus anderem Grund ist strittig, ob ein Haftpflichtversicherer einzutreten hat. -/
+  deckungStrittig : Bool
   /-- § 4 Abs 1 Z 4: Der Eintritt wurde vorsätzlich herbeigeführt (Wertung). -/
   vorsaetzlich : Wertung
   /-- § 4 Abs 1 Z 4: Der Eintritt wurde rechtswidrig herbeigeführt (Wertung). -/
@@ -140,15 +161,20 @@ def z1W (u : Unfall) : Wertung :=
 def z3W (u : Unfall) : Wertung :=
   und (ofBool u.ohneWillenBenuetzt) u.halterBefreit
 
-/-- § 4 Abs 1 Z 4 als Wertung. -/
+/-- § 4 Abs 1 Z 4 mit Abs 2 Satz 2 als Wertung: Entweder besteht wegen vorsätzlicher und rechtswidriger Herbeiführung keine
+Deckungspflicht, oder der Versicherer lehnt die Deckung mit dieser Begründung ab (2 Ob 185/12p). -/
 def z4W (u : Unfall) : Wertung :=
-  und (ofBool u.keineDeckungspflicht) (und u.vorsaetzlich u.rechtswidrig)
+  oder (ofBool u.deckungBestritten) (und (ofBool u.keineDeckungspflicht) (und u.vorsaetzlich u.rechtswidrig))
+
+/-- Sonst strittige Deckung: `offen`, wenn strittig ist, ob ein Haftpflichtversicherer einzutreten hat (RS0122849). -/
+def strittigW (u : Unfall) : Wertung :=
+  und (ofBool u.deckungStrittig) offen
 
 /-- § 4 Abs 1, 3 und 4 VOEG: Trifft einer dieser Wege zu? Der Regelfall (Inland, Fahrzeug, Versicherungspflicht und eine der
-Z 1, 3, 4, 5), Z 2 (auch bei unbekannter Versicherungspflicht, Abs 4) und das Risiko-Inland für Z 1 im Ausland (Abs 3). -/
+Z 1, 3, 4, 5, oder `offen` bei sonst strittiger Deckung), Z 2 (auch bei unbekannter Versicherungspflicht, Abs 4) und das Risiko-Inland für Z 1 im Ausland (Abs 3). -/
 def fallNachAbs1W (u : Unfall) : Wertung :=
   oder (und (und (ofBool (u.imInland && u.durchFahrzeug)) (pflichtW u))
-      (oder (ofBool (u.keinVertrag || u.ruhend)) (oder (z3W u) (z4W u))))
+      (oder (ofBool (u.keinVertrag || u.ruhend)) (oder (z3W u) (oder (z4W u) (strittigW u)))))
     (oder (ofBool (u.imInland && u.durchFahrzeug && u.nichtErmittelt && (u.pflicht != .nein)))
       (und (ofBool (!u.imInland && u.durchFahrzeug && u.risikoImInland)) (z1W u)))
 
@@ -160,29 +186,40 @@ def mitfahrerAusschlussW (u : Unfall) (mitWillen : Bool) (wusste : Wertung) : We
 /-- **Satz (Abs 3, Risiko-Inland):** Z 1 mit Risiko-Inland trifft zu, auch wenn der Schaden im Ausland entstand. -/
 theorem abs3_risiko_inland (u : Unfall) (h0 : u.imInland = false) (hf : u.durchFahrzeug = true)
     (h1 : u.risikoImInland = true) (h2 : u.keinVertrag = true) (hp : u.pflicht = .ja) : fallNachAbs1W u = ja := by
-  unfold fallNachAbs1W z1W z3W z4W pflichtW
+  unfold fallNachAbs1W z1W z3W z4W strittigW pflichtW
   rw [h0, hf, h1, h2, hp]
-  cases u.ohneWillenBenuetzt <;> cases u.halterBefreit <;> cases u.keineDeckungspflicht <;> cases u.vorsaetzlich <;>
+  cases u.deckungBestritten <;> cases u.deckungStrittig <;> cases u.ohneWillenBenuetzt <;> cases u.halterBefreit <;> cases u.keineDeckungspflicht <;> cases u.vorsaetzlich <;>
     cases u.rechtswidrig <;> cases u.ruhend <;> cases u.nichtErmittelt <;> rfl
 
 /-- **Satz (Abs 4, unbekannte Versicherungspflicht):** Z 2 im Inland trifft zu, auch wenn nicht ermittelt werden kann, ob das
 Fahrzeug versicherungspflichtig war. -/
 theorem abs4_unbekannt (u : Unfall) (h1 : u.imInland = true) (hf : u.durchFahrzeug = true)
     (h2 : u.nichtErmittelt = true) (h3 : u.pflicht = .unbekannt) : fallNachAbs1W u = ja := by
-  unfold fallNachAbs1W z1W z3W z4W pflichtW
+  unfold fallNachAbs1W z1W z3W z4W strittigW pflichtW
   rw [h1, hf, h2, h3]
-  cases u.keinVertrag <;> cases u.ruhend <;> cases u.ohneWillenBenuetzt <;> cases u.halterBefreit <;> cases u.keineDeckungspflicht <;> cases u.vorsaetzlich <;>
+  cases u.deckungBestritten <;> cases u.deckungStrittig <;> cases u.keinVertrag <;> cases u.ruhend <;> cases u.ohneWillenBenuetzt <;> cases u.halterBefreit <;> cases u.keineDeckungspflicht <;> cases u.vorsaetzlich <;>
     cases u.rechtswidrig <;> rfl
 
 /-- **Satz (ohne Ziffer kein Fall nach diesen Absätzen):** Trifft keine Ziffer zu, ist kein Weg des § 4 Abs 1, 3, 4 gegeben.
 Über §§ 5, 6, 8, 8a und 9 sagt das nichts. -/
 theorem kein_fall_nach_abs1_ohne_ziffer (u : Unfall) (h1 : u.keinVertrag = false) (h2 : u.nichtErmittelt = false)
-    (h3 : u.ohneWillenBenuetzt = false) (h4 : u.keineDeckungspflicht = false) (h5 : u.ruhend = false) :
-    fallNachAbs1W u = nein := by
-  unfold fallNachAbs1W z1W z3W z4W pflichtW
-  rw [h1, h2, h3, h4, h5]
+    (h3 : u.ohneWillenBenuetzt = false) (h4 : u.keineDeckungspflicht = false) (h5 : u.ruhend = false)
+    (h6 : u.deckungBestritten = false) (h7 : u.deckungStrittig = false) : fallNachAbs1W u = nein := by
+  unfold fallNachAbs1W z1W z3W z4W strittigW pflichtW
+  rw [h1, h2, h3, h4, h5, h6, h7]
   cases u.halterBefreit <;> cases u.vorsaetzlich <;> cases u.rechtswidrig <;> cases u.imInland <;>
     cases u.durchFahrzeug <;> cases u.risikoImInland <;> cases u.pflicht <;> rfl
+
+/-- **Satz (bestrittene Deckung genügt für Z 4, § 4 Abs 2 Satz 2):** Im Inland mit versicherungspflichtigem Fahrzeug ist der Fall
+gegeben, wenn der Versicherer mit der Begründung Vorsatz ablehnt, auch wenn er in Wahrheit decken müsste
+(`keineDeckungspflicht = false`). -/
+theorem bestritten_genuegt (u : Unfall) (h1 : u.imInland = true) (hf : u.durchFahrzeug = true) (hp : u.pflicht = .ja)
+    (hb : u.deckungBestritten = true) : fallNachAbs1W u = ja := by
+  unfold fallNachAbs1W z1W z3W z4W strittigW pflichtW
+  rw [h1, hf, hp, hb]
+  cases u.keinVertrag <;> cases u.ruhend <;> cases u.ohneWillenBenuetzt <;> cases u.halterBefreit <;> cases u.keineDeckungspflicht <;>
+    cases u.vorsaetzlich <;> cases u.rechtswidrig <;> cases u.deckungStrittig <;> cases u.nichtErmittelt <;>
+    cases u.risikoImInland <;> rfl
 
 /-- **Satz (Mitfahrer nur bei Z 1 oder Z 3, ausgewiesen):** Liegen weder Z 1 noch Z 3 vor, schließt Abs 5 nicht aus. -/
 theorem mitfahrer_nur_z1_z3 (u : Unfall) (mitWillen : Bool) (w : Wertung)
@@ -203,7 +240,7 @@ theorem mitfahrer_ohne_willen (u : Unfall) (w : Wertung) : mitfahrerAusschlussW 
 def beispielOhneVertrag : Unfall :=
   { imInland := true, durchFahrzeug := true, pflicht := .ja, risikoImInland := false, keinVertrag := true,
     nichtErmittelt := false, ohneWillenBenuetzt := false, halterBefreit := nein, keineDeckungspflicht := false,
-    vorsaetzlich := nein, rechtswidrig := nein, ruhend := false }
+    deckungBestritten := false, deckungStrittig := false, vorsaetzlich := nein, rechtswidrig := nein, ruhend := false }
 
 /-- **Beispiel (Fall):** Ein Unfall ohne Versicherungsvertrag im Inland. -/
 example : fallNachAbs1W beispielOhneVertrag = ja := by
@@ -260,10 +297,23 @@ example : mitfahrerAusschlussW beispielOhneVertrag true ja = ja := by
 example : mitfahrerAusschlussW { beispielOhneVertrag with keinVertrag := false, nichtErmittelt := true } true ja = nein := by
   decide
 
+/-- **Fall (2 Ob 185/12p):** Ein mitversicherter Lenker fährt einen Fußgänger an, der Versicherer lehnt wegen Vorsatzes ab, muss
+dem Geschädigten über den Halter aber decken (`keineDeckungspflicht = false`). Die Haftung des Fachverbands ist dennoch gegeben; das
+Erstgericht hatte es anders gesehen. -/
+example : fallNachAbs1W
+    { beispielOhneVertrag with keinVertrag := false, deckungBestritten := true, vorsaetzlich := offen, rechtswidrig := offen } = ja :=
+  bestritten_genuegt _ rfl rfl rfl rfl
+
+/-- **Beispiel (sonst strittige Deckung):** Ob Deckung bestand, ist strittig: offen. Ohne Versicherungspflicht oder im Ausland nein. -/
+example : fallNachAbs1W { beispielOhneVertrag with keinVertrag := false, deckungStrittig := true } = offen ∧
+    fallNachAbs1W { beispielOhneVertrag with keinVertrag := false, deckungStrittig := true, pflicht := .nein } = nein ∧
+    fallNachAbs1W { beispielOhneVertrag with keinVertrag := false, deckungStrittig := true, imInland := false } = nein := by
+  decide
+
 /-! ## Die allgemeinen Sätze an einem Unfall -/
 
 example : fallNachAbs1W { beispielOhneVertrag with keinVertrag := false } = nein :=
-  kein_fall_nach_abs1_ohne_ziffer _ rfl rfl rfl rfl rfl
+  kein_fall_nach_abs1_ohne_ziffer _ rfl rfl rfl rfl rfl rfl rfl
 example : mitfahrerAusschlussW { beispielOhneVertrag with keinVertrag := false } true offen = nein :=
   mitfahrer_nur_z1_z3 _ _ _ rfl rfl
 example : mitfahrerAusschlussW beispielOhneVertrag true nein = nein := mitfahrer_wissen_fehlt _ _

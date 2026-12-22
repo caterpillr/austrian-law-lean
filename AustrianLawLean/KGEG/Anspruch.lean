@@ -79,7 +79,7 @@ structure Lebenslauf where
   /-- § 1 Z 1: Kriegsgefangenschaft im Verlauf des Ersten oder Zweiten Weltkrieges. -/
   kriegsgefangenschaft : Bool
   /-- § 1 Z 2: im Verlauf des Zweiten Weltkrieges oder während der Besetzung Österreichs von einer ausländischen Macht
-  festgenommen und angehalten. -/
+  festgenommen und angehalten. RS0119500: »Das Deutsche Reich stellt keine ausländische Macht im Sinn des § 1 Z 2 KGEG dar«. -/
   festgenommenZ2 : Bool
   /-- § 1 Z 2: Diese Festnahme erfolgte aus politischen oder militärischen Gründen (Wertung). -/
   gruende : Wertung

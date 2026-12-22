@@ -48,7 +48,7 @@ Euro, im Fall der Uneinbringlichkeit mit Ersatzfreiheitsstrafe bis zu vier Woche
 ## Rechtsprechung
 
 Abgefragt (ris.py, mit RIS-Gate): `judikatur "LeichenbestattungsG Wr. 2004"` bei Vwgh (18 Rechtssätze, keiner zu § 13), Vfgh
-(0), Lvwg (3, keine zu § 13); Suchworte „Leichen- und Bestattungsgesetz“ bei Justiz (0). Keine Rechtsprechung zu § 13.
+(0), Lvwg (3, keine zu § 13); Suchworte ‚Leichen- und Bestattungsgesetz‘ bei Justiz (0). Keine Rechtsprechung zu § 13.
 
 ## Befunde
 

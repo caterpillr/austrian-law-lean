@@ -70,7 +70,7 @@ Handlung vorliegt, wer: 1. den Vorschriften betreffend die Anzeigepflicht eines 
 ## Rechtsprechung
 
 Abgefragt (ris.py, mit RIS-Gate): `judikatur "LeichenbestattungsG Wr. 2004"` bei Vwgh (18 Rechtssätze), Vfgh (0), Lvwg (3);
-Suchworte „Leichen- und Bestattungsgesetz“ bei Justiz (0). Die Rechtssätze betreffen Privatbegräbnisstätten und die
+Suchworte ‚Leichen- und Bestattungsgesetz‘ bei Justiz (0). Die Rechtssätze betreffen Privatbegräbnisstätten und die
 Parteistellung von Nachbarn (§§ 24a, 25 in älteren Fassungen), siehe `WrLBG/Urne.lean`. Bei der Abfrage nach der Norm
 wurde zu §§ 1, 2 und 10 keine Rechtsprechung gefunden.
 
@@ -448,5 +448,9 @@ theorem unterbringung_datum_grenze :
     (§ 36 Abs 1 Z 12), sofern keine gerichtlich strafbare Handlung vorliegt. Die Ersatzfreiheitsstrafe ist höchstens
     vier Wochen. -/
 def strafeHoechstCent : Nat := 2_000_000
+
+/-- **Beispiel (§ 2 Abs 2 Z 3 und Z 4):** Ohne Familie und Mitbewohner trifft die Pflicht die Betreuung vor der Beherbergung. -/
+example : anzeigegruppe ⟨false, false, true, true, true⟩ = some .betreuung ∧
+    anzeigegruppe ⟨false, false, false, true, true⟩ = some .beherbergung := by decide
 
 end AustrianLawLean.WrLBG.Totenbeschau

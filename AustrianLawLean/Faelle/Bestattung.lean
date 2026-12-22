@@ -16,7 +16,9 @@ er die Urne in der Mietwohnung behalten darf. Die Eigentümer haben dem noch nic
 
 ## Was der Fall zeigt
 
-* **Anzeige:** Gelten die in Salzburg lebenden Kinder als „vorhanden“ (offene Frage, siehe unten), geht die Familie (im
+* **Anzeige:** Der Todesfall ist unverzüglich anzuzeigen (§ 2 Abs 1). Ob der Lebensgefährte ein ‚Familienangehöriger‘ im Sinn des
+  § 2 Abs 2 Z 1 ist, sagt das Gesetz nicht (§ 19 Abs 5 über die nahen Angehörigen regelt etwas anderes); der Fall behandelt ihn
+  als Mitbewohner (Annahme). Gelten die in Salzburg lebenden Kinder als „vorhanden“ (offene Frage, siehe unten), geht die Familie (im
   Modell eine Gruppe) dem Mitbewohner vor; weil das Bestattungsunternehmen ihr die Anzeige zugesagt hat, geht die Pflicht auf
   das Unternehmen über. Sind sie nicht „vorhanden“, trifft die Pflicht den Lebensgefährten als Mitbewohner
   (`anzeige`, § 2 Abs 2, 3 und 5).

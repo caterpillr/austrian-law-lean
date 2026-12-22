@@ -55,6 +55,32 @@
       "dateien": [
         "AustrianLawLean/KGEG/Hoehe.lean"
       ]
+    },
+    {
+      "kurz": "KGEG",
+      "gesetzesnummer": "20001054",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40013662",
+      "hash": "sha256:3e7940cfe89dfa9d90d22009e8e7f51209e9837fd74210e79fc4430dbd88108a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/KGEG/Hoehe.lean"
+      ]
+    },
+    {
+      "kurz": "KGEG",
+      "gesetzesnummer": "20001054",
+      "art": "§",
+      "nummer": "21a",
+      "dokumentnummer": "NOR40028682",
+      "hash": "sha256:09ce132a90323e52673b454eb7f0f59988c1b83c0075a406a1d75d2ed60990d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/KGEG/Hoehe.lean"
+      ]
     }
   ],
   "judikatur": [

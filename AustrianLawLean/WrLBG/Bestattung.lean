@@ -90,7 +90,7 @@ Anzeige gemäß § 18 Abs. 2 und 3 vornimmt“; Geldstrafe „bis zu 20 000 Euro
 ## Rechtsprechung
 
 Abgefragt (ris.py, mit RIS-Gate): `judikatur "LeichenbestattungsG Wr. 2004"` bei Vwgh (18 Rechtssätze), Vfgh (0), Lvwg
-(3); Suchworte „Leichen- und Bestattungsgesetz“ bei Justiz (0). Die Rechtssätze betreffen nur Privatbegräbnisstätten und
+(3); Suchworte ‚Leichen- und Bestattungsgesetz‘ bei Justiz (0). Die Rechtssätze betreffen nur Privatbegräbnisstätten und
 Bestattungsanlagen (siehe `WrLBG/Urne.lean`); bei der Abfrage nach der Norm wurde zu §§ 18, 19, 27, 28 und 30 keine
 Rechtsprechung gefunden.
 
@@ -569,5 +569,12 @@ theorem untersagung_bleibt (e u h : Datum) (hu : u.toTag ≤ (untersagungsfristR
     simp only [untersagungsfristEnde, Grundlagen.Fristende.Ende.aus]
     split <;> simp [Grundlagen.Fristende.Ende.rechtzeitig, hu, ofBool]
   simp [angezeigteEnterdigung, hh, hr]
+
+/-- **Beispiel (§ 19 Abs 6, Ende am Freitag):** Ausgestellt am Sonntag, 6. Dezember 2026: Die Frist endet am Freitag, 11. Dezember,
+ohne Verschiebung. -/
+example : fristEnde false ⟨2026, 12, 6⟩ = AVG.Fristen.Datum.toTag ⟨2026, 12, 11⟩ := by decide +kernel
+
+/-- **Beispiel (§ 18 Abs 1, Enterdigung am Todestag):** Bewilligung. -/
+example : enterdigungsweg false ⟨2026, 6, 13⟩ ⟨2026, 6, 13⟩ = some .bewilligung := by decide
 
 end AustrianLawLean.WrLBG.Bestattung
