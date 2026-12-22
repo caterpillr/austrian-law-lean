@@ -1540,6 +1540,7 @@ import AustrianLawLean.Fragen.OoeJugendschutzAllaussagen
 import AustrianLawLean.Fragen.OoeKinderbetreuung
 import AustrianLawLean.Fragen.ORFBeitrag
 import AustrianLawLean.Fragen.Organspende
+import AustrianLawLean.Fragen.Ortsbild
 import AustrianLawLean.Fragen.PaedagogischeHochschule
 import AustrianLawLean.Fragen.Paketsteuer
 import AustrianLawLean.Fragen.Parken
@@ -2077,6 +2078,8 @@ import AustrianLawLean.KtnHG.Aenderungen
 import AustrianLawLean.KtnHG.Anwendungsbereich
 import AustrianLawLean.KtnHG.Bewilligung
 import AustrianLawLean.KtnLWO.Wahlrecht
+import AustrianLawLean.KtnOBG.Bewilligung
+import AustrianLawLean.KtnOBG.Strafen
 import AustrianLawLean.KtnPFG.Foerderung
 import AustrianLawLean.KtnProstG.Querschnitt
 import AustrianLawLean.KtnSHG.Anspruch
@@ -2288,6 +2291,8 @@ import AustrianLawLean.OoeWBFG.Foerderungswerber
 import AustrianLawLean.ORFBeitrG.Befreiung
 import AustrianLawLean.ORFBeitrG.Beitragspflicht
 import AustrianLawLean.ORFBeitrG.Verfahren
+import AustrianLawLean.Ortsbild.Anzeige
+import AustrianLawLean.Ortsbild.Verjaehrung
 import AustrianLawLean.OTPG.Grundsaetze
 import AustrianLawLean.OTPG.Lebendspende
 import AustrianLawLean.OTPG.Strafbestimmungen
@@ -2411,6 +2416,8 @@ import AustrianLawLean.SbgGVBG.Dienstverhaeltnis
 import AustrianLawLean.SbgGVG.Genehmigung
 import AustrianLawLean.SbgLBG.Fristen
 import AustrianLawLean.SbgLTWO.Wahlrecht
+import AustrianLawLean.SbgOBG.Bewilligung
+import AustrianLawLean.SbgOBG.Strafen
 import AustrianLawLean.SbgPFG.Foerderung
 import AustrianLawLean.SbgSHG.Ersatz
 import AustrianLawLean.SbgWFG.Foerderungswerber
@@ -2609,6 +2616,8 @@ import AustrianLawLean.StmkGVG.Genehmigung
 import AustrianLawLean.StmkJagdG.Jagdkarte
 import AustrianLawLean.StmkLBG.Angehoerige
 import AustrianLawLean.StmkLBG.Fristen
+import AustrianLawLean.StmkOBG.Bewilligung
+import AustrianLawLean.StmkOBG.Strafen
 import AustrianLawLean.StmkProstG.Querschnitt
 import AustrianLawLean.StmkStrG.Bauabstand
 import AustrianLawLean.StmkTanzG.Bewilligung
@@ -2836,6 +2845,8 @@ import AustrianLawLean.TirHPG.Anwendungsbereich
 import AustrianLawLean.TirHPG.Anzeige
 import AustrianLawLean.TirJagdG.Jagdkarte
 import AustrianLawLean.TirLTWO.Wahlrecht
+import AustrianLawLean.TirOBG.Bewilligung
+import AustrianLawLean.TirOBG.Strafen
 import AustrianLawLean.TirStrG.Bauabstand
 import AustrianLawLean.TirWFG.Foerderungswerber
 import AustrianLawLean.TJG.Querschnitt

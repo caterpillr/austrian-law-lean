@@ -1,0 +1,132 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000128",
+  "indizes": [
+    "95 Bauwesen"
+  ],
+  "normen": [
+    {
+      "kurz": "K-OBG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000128",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40009798",
+      "hash": "sha256:c3fcf4532bef6272f6575e03a4cb269804a223eba3867e77ea99f3d8a0b9e516",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/KtnOBG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "K-OBG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000128",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40009799",
+      "hash": "sha256:86bc13246ce480b2102cd545b4eda3fa9e6d675a3ba05d26c816df2c534d2506",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/KtnOBG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "K-OBG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000128",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT40009800",
+      "hash": "sha256:d35423128b4ca57c9476740a4337a24418ca98ed4ee51433aa30994203b72965",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/KtnOBG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "K-OBG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000128",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40009801",
+      "hash": "sha256:a15b3814f488ba75a4267c012a4cd0c01172f6ed65a2b2bf45cf9e432a19fb4c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/KtnOBG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "K-OBG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000128",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LKT12001609",
+      "hash": "sha256:5b3357f119fc16c219bfcc779ef7b817cd2e0433ed159340248609d5e67ecba0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/KtnOBG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "K-OBG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000128",
+      "art": "§",
+      "nummer": "7a",
+      "dokumentnummer": "LKT40009802",
+      "hash": "sha256:67b6fb83b4b5cd2e96237177d25f6f89668c2fa521fb78e6e930d0de4dece08c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/KtnOBG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "K-OBG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000128",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LKT12001611",
+      "hash": "sha256:436574836db2b609f9972fb0896461db929ae3b81a17c93f23519037de6f0f2d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/KtnOBG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "K-OBG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000128",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LKT40009806",
+      "hash": "sha256:2bee4001144255797ff76aaf29f4a7b314f738569126c6a0d17aaa32401667ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/KtnOBG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "K-OBG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000128",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LKT12001618",
+      "dateien": [
+        "AustrianLawLean/KtnOBG/Strafen.lean"
+      ]
+    }
+  ]
+}
