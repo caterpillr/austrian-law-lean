@@ -105,7 +105,7 @@ Abgefragt (RIS, 13. 12. 2026): `NSchG ArtVII`, `NSchG ArtX`, `NSchG ArtXI` bei J
   ‚Nachtschwerarbeitsgesetz - Belastungen‘) sind nicht gelesen.
 * **Z 4 (Lärm):** Das Modell liest „überschritten wird“ als „mehr als 85 dB (A)“ (Lesart, siehe `laermAndauerndZ4`); eine
   Entscheidung zur Grenze wurde nicht gefunden. Der wirkungsäquivalente Pegel bei nicht andauerndem Lärm ist nicht modelliert.
-* **Zeitliche Geltung:** Art. XIV Abs. 7 (`NOR40151928`) setzt Abs 4 in der Fassung BGBl. I Nr. 3/2013 mit 1. Jänner 2013 in
+* **Zeitliche Geltung:** Art. XIV Abs. 7 (RIS, Fassung vom 13. Dezember 2026) setzt Abs 4 in der Fassung BGBl. I Nr. 3/2013 mit 1. Jänner 2013 in
   Kraft (das RIS führt das Dokument des Art. VII ab 11. Jänner 2013). Frühere Zeiten fallen nicht einfach heraus: VwGH Ra
   2019/11/0191 betraf in einem Verfahren über Sonderruhegeld den Zeitraum 1997 bis 2000, und Art. XIII Abs. 13 zählt für das
   Sonderruhegeld Feuerwehr-Monate vor dem 1. November 2012. Was für Meldung und Beitrag vor 2013 gilt und wie ältere Fassungen
