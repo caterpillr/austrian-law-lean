@@ -21,7 +21,7 @@ Zitate (wörtlich, RIS):
 
 ## Rechtsprechung
 
-Abgefragt im RIS: Judikatur `Grundverkehrsgesetz` und `Grundverkehr` bei Vwgh (0 Treffer, Stand 20. 12. 2026);
+Abgefragt im RIS: Judikatur ‚Grundverkehrsgesetz‘ und ‚Grundverkehr‘ bei Vwgh (0 Treffer, Stand 20. 12. 2026);
 Lvwg nicht abgefragt. Keine Entscheidung zu §§ 7 bis 9 S.GVG gefunden. Die Abfrage ist nicht erschöpfend: nur die
 Vwgh-Suche mit den genannten Suchbegriffen wurde gemacht.
 

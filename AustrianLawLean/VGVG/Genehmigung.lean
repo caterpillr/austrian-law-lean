@@ -40,7 +40,7 @@ Zitate (wörtlich, RIS):
 
 ## Rechtsprechung
 
-Abgefragt im RIS: Judikatur `Grundverkehr` bei Vwgh (0 Treffer, Stand 20. 12. 2026); Lvwg und Vfgh nicht abgefragt.
+Abgefragt im RIS: Judikatur ‚Grundverkehr‘ bei Vwgh (0 Treffer, Stand 20. 12. 2026); Lvwg und Vfgh nicht abgefragt.
 Keine Entscheidung zu §§ 4 bis 8 VGVG gefunden.
 
 ## Befunde

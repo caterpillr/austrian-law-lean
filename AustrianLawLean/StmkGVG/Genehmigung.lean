@@ -37,8 +37,8 @@ Zitate (wörtlich, RIS):
 
 ## Rechtsprechung
 
-Abgefragt im RIS: Judikatur `Grundverkehr` bei Vwgh (0 Treffer, Stand 20. 12. 2026). Bei Lvwg zwei Treffer zum Suchbegriff
-`Grundverkehr`; der gelesene erste betrifft § 17 Abs 5 GVG Stmk 1993 (Verwaltungsabgabe), der zweite ist nicht gelesen.
+Abgefragt im RIS: Judikatur ‚Grundverkehr‘ bei Vwgh (0 Treffer, Stand 20. 12. 2026). Bei Lvwg zwei Treffer zum Suchbegriff
+‚Grundverkehr‘; der gelesene erste betrifft § 17 Abs 5 GVG Stmk 1993 (Verwaltungsabgabe), der zweite ist nicht gelesen.
 Keine Entscheidung zu den modellierten Bestimmungen gefunden.
 
 ## Befunde
