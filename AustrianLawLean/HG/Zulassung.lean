@@ -211,7 +211,9 @@ structure Neuzulassung where
       Bildungseinrichtungen). -/
   dasselbeStudiumDieselbeHochschule : Bool
   /-- Satz 1: Die neuerliche Zulassung wird an derselben Pädagogischen Hochschule (bzw. an den beteiligten
-      Bildungseinrichtungen) begehrt. -/
+      Bildungseinrichtungen) begehrt. Nur für Z 3 gelesen; `dasselbeStudiumDieselbeHochschule` (Z 2a) schließt
+      `dieselbeHochschule = true` ein, die Gegenkombination ist keine mögliche Eingabe (sie wird nicht geprüft, weil jede
+      der beiden Folgen nur ihr eigenes Feld liest). -/
   dieselbeHochschule : Bool
   deriving DecidableEq, Repr
 

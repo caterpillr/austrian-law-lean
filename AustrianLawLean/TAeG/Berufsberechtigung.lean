@@ -135,14 +135,17 @@ def tatsachenErfuellt (b : Bewerber) : Bool :=
   b.handlungsfaehig && b.aufenthaltMitErwerb && b.studium && b.nachweisVertrauenswuerdigkeit
 
 /-- § 5 Abs 2, § 6: Liegen die Erfordernisse für die Eintragung vor? Fehlt eine Tatsache, `nein`; sonst entscheidet die
-    Sprachkenntnis `w` (§ 6 Abs 1 Z 3). -/
+    Sprachkenntnis `w` (§ 6 Abs 1 Z 3). Gilt nicht für die Dienstleistung nach § 7 (§ 5 Abs 2 verweist dort auf § 7). -/
 def eintragungErfordernisse (b : Bewerber) (w : Grundlagen.Wertung.Wertung) : Grundlagen.Wertung.Wertung :=
   if tatsachenErfuellt b then w else .nein
 
-/-- § 5 Abs 1, § 9 Abs 5, §§ 10 und 11: Befugnis zur Ausübung. Feststehende Hindernisse gehen vor. -/
+/-- § 5 Abs 1, § 9 Abs 5, §§ 10 und 11: Befugnis zur Ausübung. Erlöschen und Ruhen gehen vor. Die grenzüberschreitende
+    Dienstleistung nach § 7 wird vor Eintragung und Ausweis abgezweigt (§ 9 Abs 2 nimmt § 7 Abs 1 vom Ausweis aus) und ist
+    nicht modelliert. -/
 def ergebnis (b : Bewerber) (w : Grundlagen.Wertung.Wertung) : Ergebnis :=
-  if !b.eingetragen || !b.ausweisErhalten || b.erloschen || b.ruht then .nichtBefugt
-  else if !b.berufssitzInland then (if b.dienstleistung then .nichtModelliert else .nichtBefugt)
+  if b.erloschen || b.ruht then .nichtBefugt
+  else if !b.berufssitzInland && b.dienstleistung then .nichtModelliert
+  else if !b.eingetragen || !b.ausweisErhalten || !b.berufssitzInland then .nichtBefugt
   else match eintragungErfordernisse b w with
     | .ja => .befugt
     | .nein => .befugtErloeschenZuErklaeren
@@ -154,10 +157,10 @@ def befugtW : Ergebnis → Grundlagen.Wertung.Wertung
   | .nichtBefugt => .nein
   | .nichtModelliert => .offen
 
-/-- Befund (§ 5 Abs 1 Z 2): Ohne Eintragung ist die Befugnis nicht gegeben, egal wie die Sprachkenntnis zu werten ist. -/
+/-- Befund (§ 5 Abs 1 Z 2): Außerhalb der Dienstleistung ist ohne Eintragung die Befugnis nicht gegeben, egal wie die Sprachkenntnis zu werten ist. -/
 theorem ohne_eintragung_nicht_befugt (b : Bewerber) (h : b.eingetragen = false)
-    (w : Grundlagen.Wertung.Wertung) : ergebnis b w = .nichtBefugt := by
-  simp [ergebnis, h]
+    (hs : b.berufssitzInland = true ∨ b.dienstleistung = false) (w : Grundlagen.Wertung.Wertung) : ergebnis b w = .nichtBefugt := by
+  rcases hs with hs | hs <;> simp [ergebnis, h, hs]
 
 /-- Befund (§ 10 Abs 1 Z 1 und Abs 2): Wer eingetragen ist, Ausweis und inländischen Berufssitz hat und wessen Befugnis weder
     erloschen ist noch ruht, ist auch bei fehlendem Erfordernis befugt, bis der Bescheid ergeht. -/
@@ -177,14 +180,16 @@ theorem ergebnis_monoton (b : Bewerber) : Monoton (fun w => ergebnis b w) := by
   intro v v' h
   obtain hv | hv : v = .offen ∨ v = v' := h
   · subst hv
-    by_cases h1 : (!b.eingetragen || !b.ausweisErhalten || b.erloschen || b.ruht) = true
-    · exact Or.inr (by simp [ergebnis, h1])
-    · cases h2 : b.berufssitzInland
-      · exact Or.inr (by simp [ergebnis, h1, h2])
-      · cases h3 : tatsachenErfuellt b
-        · exact Or.inr (by simp [ergebnis, eintragungErfordernisse, h1, h2, h3])
-        · exact Or.inl (show ergebnis b .offen = .befugtErfordernisOffen by
-            simp [ergebnis, eintragungErfordernisse, h1, h2, h3])
+    by_cases h1 : (b.erloschen || b.ruht) = true
+    · exact Or.inr (by simp only [ergebnis, ite_eq_left h1])
+    by_cases h2 : (!b.berufssitzInland && b.dienstleistung) = true
+    · exact Or.inr (by simp only [ergebnis, ite_eq_right h1, ite_eq_left h2])
+    by_cases h3 : (!b.eingetragen || !b.ausweisErhalten || !b.berufssitzInland) = true
+    · exact Or.inr (by simp only [ergebnis, ite_eq_right h1, ite_eq_right h2, ite_eq_left h3])
+    cases h4 : tatsachenErfuellt b
+    · exact Or.inr (by simp [ergebnis, eintragungErfordernisse, h4])
+    · exact Or.inl (show ergebnis b .offen = .befugtErfordernisOffen by
+        simp only [ergebnis, ite_eq_right h1, ite_eq_right h2, ite_eq_right h3, eintragungErfordernisse, h4, ite_true])
   · subst hv
     exact Or.inr rfl
 
@@ -254,6 +259,9 @@ example :
     ergebnis { tierarztin with ruht := true } .ja = .nichtBefugt ∧
     ergebnis { tierarztin with berufssitzInland := false } .ja = .nichtBefugt ∧
     ergebnis { tierarztin with berufssitzInland := false, dienstleistung := true } .ja = .nichtModelliert ∧
+    ergebnis
+      { tierarztin with berufssitzInland := false, dienstleistung := true, eingetragen := false, ausweisErhalten := false }
+      .ja = .nichtModelliert ∧
     ergebnis { tierarztin with studium := false } .ja = .befugtErloeschenZuErklaeren := by
   decide
 

@@ -51,8 +51,8 @@ jeweils 0 Treffer. Das Modell setzt nur den Wortlaut um.
 * **Offen, wo das Gesetz offen lässt (`zulassungMoeglich`):** Nach der allgemeinen Zulassungsfrist und vor
   dem Ende der Nachfrist liegt nur dann ein benannter Ausnahmefall vor, wenn eine der drei Ziffern des Abs 3 erfüllt
   ist; sonst ist das Ergebnis „offen“, nicht „nein“, weil das Rektorat weitere Ausnahmefälle festlegen kann
-  (`zulassungMoeglich_ohne_ausnahme_offen`). Nach dem 31. Oktober bzw. 31. März ist es „nein“
-  (`nach_nachfrist_nein`).
+  (`zulassungMoeglich_ohne_ausnahme_offen`). Erst nach dem Ende der Nachfrist samt Verschiebung auf den
+  nächsten Werktag steht „nein“ (`nach_nachfrist_nein`); an einem freien Stichtag bleibt es bis dahin „offen“.
 
 ## Lesarten
 
@@ -235,7 +235,9 @@ def Ausnahmegrund.liegtVor (s : Semesterart) (j : Nat) : Ausnahmegrund → Wertu
     allgemeinen Zulassungsfrist `ja`; danach bis zum Ende der Nachfrist nur im benannten Ausnahmefall `ja`, sonst
     `offen` (das Rektorat kann weitere Ausnahmefälle festlegen); nach dem Ende der Nachfrist `nein`. Fällt ein Stichtag auf
     einen freien Tag, bleibt die Zeit bis zum nächsten Werktag `offen` (`bisStichtag`). Gemeint ist der Tag der Zulassung,
-    nicht der Antragstellung; eine eigene Antragsfrist nennt Abs 3 nicht. -/
+    nicht der Antragstellung; eine eigene Antragsfrist nennt Abs 3 nicht. Die erste Stufe rechnet mit der allgemeinen
+    Zulassungsfrist, die nach § 51 Abs 1 auch die Frist für Anträge und Beiträge ist; wer rechtzeitig beantragt und erst
+    danach zugelassen wird, erhält hier ohne Ausnahmefall nicht `ja`. -/
 def zulassungMoeglich (s : Semesterart) (j : Nat) (tag : Datum) (g : Ausnahmegrund) : Wertung :=
   Wertung.oder (bisStichtag (zulassungsfristEnde s j) tag)
     (Wertung.und (bisStichtag (nachfristEnde s j) tag) (g.liegtVor s j))

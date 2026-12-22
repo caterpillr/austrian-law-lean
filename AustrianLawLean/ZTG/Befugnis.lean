@@ -47,7 +47,7 @@ Abgefragt: `ris.py judikatur "Ziviltechnikergesetz" --gericht Vwgh --text` (0 Tr
 
 * **Drei Jahre Praxis (`praxis_drei_jahre_vollzeit`, `praxis_drei_jahre_halbe_zeit`):** Mit 36 Monaten Vollzeit erfüllt die
   Praxis das Erfordernis, mit 35 Monaten nicht. Bei halber Arbeitszeit braucht es 72 Monate.
-* **Unter der Hälfte nie ein Ja (`praxis_unter_halb_nie_ja`):** Praxis unter 50 Prozent der Normalarbeitszeit allein erfüllt
+* **Unter der Hälfte nie ein Ja (`praxis_unter_halb_nie_ja`):** Praxis unter 50 Prozent der Normalarbeitszeit allein (beliebig viele Blöcke) erfüllt
   das Erfordernis im Modell nie sicher. Der Wortlaut nennt nur die Anrechnung „bis maximal zur Hälfte“ Unterschreitung; zu
   weniger schweigt er, daher `offen`, wenn es mit dieser Zeit reichte.
 * **Deckel für die Praxis im Masterstudium (`studium_deckel`, `studiumAnrechnung_le`):** Mehr als 12 Monate während des Studiums
@@ -61,8 +61,12 @@ Abgefragt: `ris.py judikatur "Ziviltechnikergesetz" --gericht Vwgh --text` (0 Tr
 **Annahmen (Lesarten):** (1) Die Praxis wird in Hundertstel-Monaten gerechnet (Monate mal Prozent); drei Jahre sind 3 600.
 (2) Mehr als 100 Prozent zählt nicht mehr als volle Zeit. (3) Der Deckel des Abs 4 gilt für das gewichtete Ergebnis der
 Studienzeit. (4) Die Jahresfrist des § 4 Abs 3 Z 2 und 3 wird ab dem Tag der Entscheidung gerechnet; der Jahrestag selbst ist
-offen. (5) Die Prüfung nach § 5 Abs 1 Z 3 ist eine Tatsache. (6) Praxis außerhalb des Masterstudiums oder des letzten Abschnitts
-des Diplomstudiums zählt nicht (Umkehrschluss aus § 6 Abs 4); die Eingabe `imStudium` ist entsprechend zu setzen.
+offen. (5) Die Prüfung nach § 5 Abs 1 Z 3 ist eine Tatsache. (6) Praxis vor oder während des Studiums, die nicht im Masterstudium oder im letzten
+Abschnitt des Diplomstudiums liegt, zählt nicht (Schluss aus § 6 Abs 1 und 4); solche Zeiten werden nicht in `praxis`
+eingegeben. `imStudium = true` kennzeichnet die nach Abs 4 anrechenbaren Zeiten, `false` die Zeiten nach dem Studium.
+(7) Die Eignung der Praxis (§ 6 Abs 1, „geeignet“) wird nicht geprüft: In `praxis` stehen nur geeignete Zeiten.
+(8) `fachpraxisMonate` sind nach § 6 Abs 1 zählende, bereits verhältnismäßig angerechnete Monate aus `praxis`; diese
+Beziehung prüft das Modell nicht.
 (7) § 4 Abs 1 sagt, wem zu verleihen ist; für andere Personen gibt das Modell `offen`.
 
 ## Nicht modelliert
@@ -131,13 +135,22 @@ theorem praxis_drei_jahre_halbe_zeit :
     praxisErfuellt [⟨72, 50, false, true⟩] = .ja ∧ praxisErfuellt [⟨71, 50, false, true⟩] = .nein := by
   decide
 
-/-- Befund (§ 6 Abs 1, Allaussage): Ein Block unter der halben Normalarbeitszeit ergibt nie ein `ja`, wie lange er auch
-    dauert. -/
-theorem praxis_unter_halb_nie_ja (m a : Nat) (h : a < 50) (s : Bool) :
-    praxisErfuellt [⟨m, a, s, true⟩] ≠ .ja := by
-  have hw : praxisGewicht false [⟨m, a, s, true⟩] = 0 := by
-    have : ¬ 50 ≤ a := by omega
-    cases s <;> simp [praxisGewicht, studiumAnrechnung, nachStudium, Praxisblock.gewicht, this]
+/-- Befund (§ 6 Abs 1, Allaussage): Liegen alle Blöcke unter der halben Normalarbeitszeit, ergibt sich nie ein `ja`, wie
+    viele und wie lange sie auch sind. -/
+theorem praxis_unter_halb_nie_ja (ps : List Praxisblock) (h : ∀ p ∈ ps, p.anteil < 50) :
+    praxisErfuellt ps ≠ .ja := by
+  have null : ∀ l : List Praxisblock, (∀ p ∈ l, p.anteil < 50) → (l.map (Praxisblock.gewicht false)).sum = 0 := by
+    intro l
+    induction l with
+    | nil => intro _; rfl
+    | cons p l ih =>
+        intro hl
+        have hp : ¬ 50 ≤ p.anteil := Nat.not_le.mpr (hl p (List.mem_cons_self ..))
+        simp [Praxisblock.gewicht, hp, ih (fun q hq => hl q (List.mem_cons_of_mem _ hq))]
+  have hw : praxisGewicht false ps = 0 := by
+    unfold praxisGewicht studiumAnrechnung nachStudium
+    rw [null _ (fun p hp => h p (List.mem_filter.mp hp).1), null _ (fun p hp => h p (List.mem_filter.mp hp).1)]
+    rfl
   unfold praxisErfuellt
   rw [hw]
   split
@@ -198,7 +211,7 @@ structure Bewerber where
   praxis : List Praxisblock
   /-- § 6 Abs 2: Das Studium ist eines, für das ein Jahr Baustellen- oder Grenzvermessungspraxis verlangt ist. -/
   fachpraxisVorgeschrieben : Bool
-  /-- § 6 Abs 2: Monate solcher Praxis; `none`: nicht angegeben. -/
+  /-- § 6 Abs 2: verhältnismäßig angerechnete Monate solcher Praxis (Annahme 8); `none`: nicht angegeben. -/
   fachpraxisMonate : Option Nat
   /-- § 5 Abs 1 Z 3, § 7: Ziviltechnikerprüfung erfolgreich abgelegt. -/
   pruefungBestanden : Bool
