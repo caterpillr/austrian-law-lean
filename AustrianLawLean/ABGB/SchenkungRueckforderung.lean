@@ -50,7 +50,7 @@ Abfragen am 14. 12. 2026, jeweils Justiz, mit Text: § 947 (6 Treffer), § 950 (
 
 * § 947: Belastungsgrenze des Beschenkten (RS0121550), Beweislast für den Wegfall der Bereicherung (RS0018836), Umfang der Bereicherung (RS0018841), Zusammenspiel mit dem Kindesunterhalt (RS0121546), gemischte Schenkung (RS0024104).
 * § 950: Frist von drei Jahren (RS0033192), Verjährung (RS0033210), Einzelfälle (RS0120080, RS0025490).
-* § 953: die Beschränkung nach § 952 (nicht im RIS), das Verhältnis zur Anfechtungsordnung, Beweis des hinterlistigen Einverständnisses.
+* § 953: die Beschränkung nach § 952 (nicht im RIS), das Verhältnis zur Anfechtung nach §§ 438 ff EO (bis 30. Juni 2021 Anfechtungsordnung; unentgeltliche Verfügungen: `EO/Anfechtungsgruende439`), Beweis des hinterlistigen Einverständnisses.
 * §§ 954, 955: Voraussetzungen des Notfalls im Einzelnen, Auslegung der „gewissen Fristen“.
 * Widerruf wegen groben Undanks (§§ 948, 949): siehe `Erbunwuerdigkeit`.
 
