@@ -102,3 +102,12 @@ Zitat im Kopf lässt den Satz bei § 19 Abs 1 weg.
 
 Eine Blind-Nachrechnung der neun Fragen allein aus dem Gesetzestext kam zu denselben Ergebnissen; zur Unterschriftenzahl bei
 1 001 Einwohnern hält sie die Rundung für offen und die Aufrundung für näherliegend. Die Antwort nennt diese Lesart.
+
+## Nachtrag: letzte Durchsicht vor dem PR (22. Dezember 2026, KI-Agent)
+
+| Fund | Klasse | Was geschehen ist |
+|---|---|---|
+| Die Eingabe zu 2.1 hieß „Ende nach dem Stichtag“. Das trifft auf jeden Ausschluss zu, der am Stichtag noch besteht; der Fall „ausgeschlossen, Ergebnis nein“ hätte danach nicht vorkommen können. | 2 | Das Feld heißt jetzt `ausschlussEndetInEinsichtsfrist` (Ende nach dem Stichtag, aber bis zum Ende der Einsichtsfrist): offen. Endet der Ausschluss erst später, bleibt es bei nein (als Lesart genannt). |
+| Die Beispiele zum Alter nahmen als Wahltag den 15. Dezember 2026, einen Dienstag; die Wahl ist an einem Sonntag oder Feiertag. | 4 | Wahltag ist jetzt Sonntag, 14. März 2027. |
+| Der Befund auf der Webseite nannte das Wahlalter in Salzburg ohne die Lesart. | 3 | Lesart und Gegenlesart stehen im Befund. |
+| Rechtsprechung zum Geburtstag am Tag nach der Wahl war nicht eigens gesucht. | 3 | Suche beim VfGH und VwGH ohne Treffer; Suchworte in `GemeindeWahl/Gemeinsam.lean`. |

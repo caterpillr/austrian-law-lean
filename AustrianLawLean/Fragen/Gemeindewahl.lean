@@ -18,31 +18,31 @@ namespace AustrianLawLean.Fragen.Gemeindewahl
 /-! ## Wahlrecht: Wahlalter am Tag nach dem Wahltag -/
 
 open AustrianLawLean.SbgGWO.Wahlrecht in
-/-- **Frage:** In Salzburg (außer der Landeshauptstadt) wird unsere Tochter am 16. Dezember 2026 16 Jahre alt, die Wahl ist am
-    15. Dezember 2026. Erfüllt sie das Wahlalter?
+/-- **Frage:** In Salzburg (außer der Landeshauptstadt) wird unsere Tochter am 15. März 2027 16 Jahre alt, die Wahl ist am
+    14. März 2027. Erfüllt sie das Wahlalter?
     **Antwort:** Ja, nach der Lesart, dass das Lebensjahr mit Ablauf des Vortags des Geburtstags vollendet ist: § 19 Abs 1 Z 1 lässt
     das „bis zum Ende des Tages der Wahl“ genügen. Nach der Gegenlesart (Vollendung erst am Geburtstag) wäre es nein. -/
 theorem salzburg_tochter_am_tag_nach_wahl :
-    wahlalter ⟨2010, 12, 16⟩ ⟨2026, 12, 15⟩ = true := by
+    wahlalter ⟨2011, 3, 15⟩ ⟨2027, 3, 14⟩ = true := by
   decide
 
 open AustrianLawLean.BgldGWO.Wahlrecht AustrianLawLean.GemeindeWahl in
-/-- **Frage:** Im Burgenland wird unser österreichischer Sohn mit Hauptwohnsitz in der Gemeinde am 16. Dezember 2026 16 Jahre alt,
-    die Gemeinderatswahl ist am 15. Dezember 2026. Er ist gemeldet, sein Aufenthalt ist kein bloßer Erholungs-, Urlaubs- oder
+/-- **Frage:** Im Burgenland wird unser österreichischer Sohn mit Hauptwohnsitz in der Gemeinde am 15. März 2027 16 Jahre alt,
+    die Gemeinderatswahl ist am 14. März 2027. Er ist gemeldet, sein Aufenthalt ist kein bloßer Erholungs-, Urlaubs- oder
     vorübergehender Aufenthalt, und kein Gericht hat ihn ausgeschlossen. Ist er wahlberechtigt?
     **Antwort:** Offen. § 16 Abs 1 verlangt, dass das 16. Lebensjahr „am Wahltag“ vollendet ist; ob das mit Ablauf des Wahltags
     oder erst am Geburtstag der Fall ist, sagt der Text nicht. -/
 theorem burgenland_sohn_am_tag_nach_wahl :
-    wahlberechtigt ⟨⟨2010, 12, 16⟩, .oesterreich, false, false, ⟨true, true, .nein, 0, false, .nein, true⟩, false, false, none⟩
-      ⟨2026, 12, 15⟩ = .offen := by
+    wahlberechtigt ⟨⟨2011, 3, 15⟩, .oesterreich, false, false, ⟨true, true, .nein, 0, false, .nein, true⟩, false, false, none⟩
+      ⟨2027, 3, 14⟩ = .offen := by
   decide
 
 /-- **Satz (Die Länder am Tag nach dem Wahltag):** Salzburg bejaht das Wahlalter, die Steiermark und das Burgenland lassen es offen.
     Das beruht auf dem Zusatz „bis zum Ende des Tages der Wahl“ in Salzburg und auf den genannten Lesarten. -/
 theorem wahlalter_vergleich :
-    AustrianLawLean.SbgGWO.Wahlrecht.wahlalter ⟨2010, 12, 16⟩ ⟨2026, 12, 15⟩ = true ∧
-    AustrianLawLean.StmkGWO.Wahlrecht.wahlalter ⟨2010, 12, 16⟩ ⟨2026, 12, 15⟩ = .offen ∧
-    AustrianLawLean.GemeindeWahl.vollendetAmWahltag ⟨2010, 12, 16⟩ ⟨2026, 12, 15⟩ 16 = .offen := by
+    AustrianLawLean.SbgGWO.Wahlrecht.wahlalter ⟨2011, 3, 15⟩ ⟨2027, 3, 14⟩ = true ∧
+    AustrianLawLean.StmkGWO.Wahlrecht.wahlalter ⟨2011, 3, 15⟩ ⟨2027, 3, 14⟩ = .offen ∧
+    AustrianLawLean.GemeindeWahl.vollendetAmWahltag ⟨2011, 3, 15⟩ ⟨2027, 3, 14⟩ 16 = .offen := by
   decide
 
 /-! ## Wählbarkeit nach einer Verurteilung -/
@@ -53,7 +53,7 @@ open AustrianLawLean.SbgGWO.Wahlrecht AustrianLawLean.GemeindeWahl in
     der Ausschluss ist noch nicht abgelaufen und keine Rechtsfolge entfallen. Ist er wählbar?
     **Antwort:** Nein, die Strafe übersteigt sechs Monate (§ 36 Abs 1 Z 1). -/
 theorem salzburg_sechs_monate_und_ein_tag :
-    waehlbar ⟨⟨1996, 5, 3⟩, .oesterreich, true, false, false, some (musterVerurteilung 6 1 .keine false)⟩ ⟨2026, 12, 15⟩ = .nein := by
+    waehlbar ⟨⟨1996, 5, 3⟩, .oesterreich, true, false, false, some (musterVerurteilung 6 1 .keine false)⟩ ⟨2027, 3, 14⟩ = .nein := by
   decide
 
 /-! ## Unterschriften und Frist: Salzburg -/

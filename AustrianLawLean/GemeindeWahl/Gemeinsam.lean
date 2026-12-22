@@ -31,7 +31,10 @@ Dokumentnummern (NOR): § 19a GWO Bgld `LBG40027743`, § 36 SGWO `LSB40027475`, 
 
 (1) Die Dauer steht so im Urteil: volle Monate und Resttage (weniger als 30). (2) Ob der Ausschluss schon beendet ist (sechs
 Monate ab Vollstreckung oder Rechtskraft), ist eine festgestellte Tatsache; das Modell rechnet die Frist nicht. (3) Mehrere
-Verurteilungen werden nicht zusammengerechnet; der Aufrufer prüft jede.
+Verurteilungen werden nicht zusammengerechnet; der Aufrufer prüft jede. (4) Zum Geburtstag am Tag nach der Wahl
+stützen sich die Module auf Entscheidungen außerhalb des Wahlrechts. Am 22. Dezember 2026 beim VfGH und beim VwGH gesucht
+(Rechtssätze: ‚Wahlalter UND Geburtstag‘, ‚Lebensjahr UND vollendet UND Wahltag‘; Entscheidungstexte: ‚Wahlalter UND Geburtstag
+UND Wahltag‘): keine Treffer.
 
 ## Nicht modelliert
 
@@ -81,10 +84,11 @@ def Dauer.uebersteigt (d : Dauer) (m : Nat) : Bool :=
   decide (m < d.monate) || (decide (d.monate = m) && decide (0 < d.tage.val))
 
 /-- Ausschluss vom Wahlrecht am Stichtag (§ 18 Abs 2 GWO Bgld, § 21 Abs 2 SGWO, § 23 Abs 2 GWO Stmk, jeweils letzter Satz):
-    nicht ausgeschlossen: `ja`; ausgeschlossen: `nein`; ausgeschlossen, das Ende fällt aber in die Zeit nach dem Stichtag:
-    `offen`, weil bis zum Ende der Einsichtsfrist die Aufnahme in das Wählerverzeichnis begehrt werden kann. -/
-def nichtAusgeschlossen (ausgeschlossenAmStichtag endetNachStichtag : Bool) : Wertung :=
-  if !ausgeschlossenAmStichtag then .ja else if endetNachStichtag then .offen else .nein
+    nicht ausgeschlossen: `ja`; ausgeschlossen: `nein`; der Ausschluss endet nach dem Stichtag,
+    aber bis zum Ende der Einsichtsfrist: `offen`, weil so lange die Aufnahme in das Wählerverzeichnis begehrt werden kann und
+    nicht erfasst ist, ob das geschehen ist. Endet er erst später, bleibt es bei `nein` (Lesart). -/
+def nichtAusgeschlossen (ausgeschlossenAmStichtag endetInEinsichtsfrist : Bool) : Wertung :=
+  if !ausgeschlossenAmStichtag then .ja else if endetInEinsichtsfrist then .offen else .nein
 
 /-- Die bedingte Nachsicht der Freiheitsstrafe. -/
 inductive Nachsicht where
@@ -161,11 +165,11 @@ theorem kein_ausschluss (v : Verurteilung)
     v.schliesstAus = .nein := by
   rcases h with h | h | h | h <;> simp [Verurteilung.schliesstAus, h]
 
-/-- **Satz (Alter am Wahltag):** Die drei Ausgänge am Beispiel des 16. Geburtstags um den 15. Dezember 2026. -/
+/-- **Satz (Alter am Wahltag):** Die drei Ausgänge am Beispiel des 16. Geburtstags um den 14. März 2027. -/
 theorem wahltag_alter_grenze :
-    vollendetAmWahltag ⟨2010, 12, 15⟩ ⟨2026, 12, 15⟩ 16 = .ja ∧
-    vollendetAmWahltag ⟨2010, 12, 16⟩ ⟨2026, 12, 15⟩ 16 = .offen ∧
-    vollendetAmWahltag ⟨2010, 12, 17⟩ ⟨2026, 12, 15⟩ 16 = .nein := by decide
+    vollendetAmWahltag ⟨2011, 3, 14⟩ ⟨2027, 3, 14⟩ 16 = .ja ∧
+    vollendetAmWahltag ⟨2011, 3, 15⟩ ⟨2027, 3, 14⟩ 16 = .offen ∧
+    vollendetAmWahltag ⟨2011, 3, 16⟩ ⟨2027, 3, 14⟩ 16 = .nein := by decide
 
 /-! ## Beispiele (Nicht-Leerheit) -/
 

@@ -91,7 +91,7 @@ Wahlalter am Tag nach der Wahl und zum Zusammentreffen von § 17 Abs 1 und Abs 3
 Ausschluss durch das Gericht und Eintragung sind Tatsachen. (4) Bei einer teilbedingten Freiheitsstrafe ist offen, ob sie „nicht
 bedingt nachgesehen“ ist (§ 18 Abs 1). (5) § 16 Abs 2 Satz 2 wird auf Unionsbürger ohne Hauptwohnsitz angewandt, die den Antrag
 bis zum Stichtag eingebracht haben. (6) § 19 Abs 1 Satz 2 spricht von der ‚Wahlberechtigung‘; das Modell liest ihn als Bedingung auch der Wählbarkeit und lässt den
-Antrag nach § 19 Abs 2 Satz 2 genügen. (7) Fällt das Ende des Ausschlusses nach dem Stichtag, ist das Ergebnis offen (§ 18 Abs 2
+Antrag nach § 19 Abs 2 Satz 2 genügen. (7) Endet der Ausschluss nach dem Stichtag, aber bis zum Ende des Einsichtszeitraums, ist das Ergebnis offen (§ 18 Abs 2
 letzter Satz).
 
 ## Nicht modelliert
@@ -172,8 +172,8 @@ structure Person where
   wohnsitz : Wohnsitzangaben
   /-- Am Stichtag: Ein inländisches Gericht hat nach § 18 Abs 1 vom Wahlrecht ausgeschlossen. -/
   gerichtlichAusgeschlossen : Bool
-  /-- Das Ende dieses Ausschlusses fällt in die Zeit nach dem Stichtag (letzter Satz des Abs 2). -/
-  ausschlussEndetNachStichtag : Bool
+  /-- Dieser Ausschluss endet nach dem Stichtag, aber noch bis zum Ende der Einsichtsfrist (letzter Satz des Abs 2). -/
+  ausschlussEndetInEinsichtsfrist : Bool
   /-- Verurteilung für die Wählbarkeit (§ 19a). -/
   verurteilung : Option Verurteilung
 
@@ -184,7 +184,7 @@ def evidenzErfuellt (p : Person) : Bool :=
 /-- § 16 Abs 1 und § 19 Abs 1: was beide verlangen, abgesehen vom Alter. -/
 def grundvoraussetzungen (p : Person) : Wertung :=
   und (und (ofBool (staatsbuergerOderEu p.staatsangehoerigkeit && evidenzErfuellt p))
-      (nichtAusgeschlossen p.gerichtlichAusgeschlossen p.ausschlussEndetNachStichtag))
+      (nichtAusgeschlossen p.gerichtlichAusgeschlossen p.ausschlussEndetInEinsichtsfrist))
     (wohnsitzBegruendet p.wohnsitz)
 
 /-- § 16 Abs 1: wahlberechtigt am Wahltag. -/
@@ -204,9 +204,9 @@ def waehlbarAlsBuergermeister (p : Person) (wahltag : Datum) : Wertung :=
 
 /-- **Satz (Wahlalter, § 16 Abs 1):** Geburtstag am Wahltag: alt genug; am Tag danach: offen; zwei Tage danach: nein. -/
 theorem wahlalter_grenze :
-    vollendetAmWahltag ⟨2010, 12, 15⟩ ⟨2026, 12, 15⟩ 16 = .ja ∧
-    vollendetAmWahltag ⟨2010, 12, 16⟩ ⟨2026, 12, 15⟩ 16 = .offen ∧
-    vollendetAmWahltag ⟨2010, 12, 17⟩ ⟨2026, 12, 15⟩ 16 = .nein := wahltag_alter_grenze
+    vollendetAmWahltag ⟨2011, 3, 14⟩ ⟨2027, 3, 14⟩ 16 = .ja ∧
+    vollendetAmWahltag ⟨2011, 3, 15⟩ ⟨2027, 3, 14⟩ 16 = .offen ∧
+    vollendetAmWahltag ⟨2011, 3, 16⟩ ⟨2027, 3, 14⟩ 16 = .nein := wahltag_alter_grenze
 
 /-- **Satz (Wohnsitz ohne Hauptwohnsitz, § 17 Abs 2), an fünf Beispielen:** Wer sich niedergelassen hat, dem genügen zwei Lebensbereiche mit Absicht, einer nicht, und ohne Niederlassung nichts; eine offene
     Absicht bleibt offen, solange zwei Bereiche zutreffen, und schadet nicht, wenn nur einer zutrifft. -/
@@ -246,18 +246,18 @@ theorem ausschluss_grenzen :
 def beispielWaehlbar : Person :=
   ⟨⟨1996, 5, 3⟩, .oesterreich, false, false, ⟨true, true, .nein, 0, false, .nein, true⟩, false, false, none⟩
 
-example : wahlberechtigt beispielWaehlbar ⟨2026, 12, 15⟩ = .ja := by decide
-example : waehlbar beispielWaehlbar ⟨2026, 12, 15⟩ = .ja := by decide
-example : waehlbarAlsBuergermeister beispielWaehlbar ⟨2026, 12, 15⟩ = .ja := by decide
+example : wahlberechtigt beispielWaehlbar ⟨2027, 3, 14⟩ = .ja := by decide
+example : waehlbar beispielWaehlbar ⟨2027, 3, 14⟩ = .ja := by decide
+example : waehlbarAlsBuergermeister beispielWaehlbar ⟨2027, 3, 14⟩ = .ja := by decide
 /-- Unionsbürgerin mit Zweitwohnsitz: ohne Eintragung und Antrag nein, mit Antrag bis zum Stichtag ja. -/
 example : wahlberechtigt ⟨⟨1990, 1, 1⟩, .euMitgliedstaat, false, false, ⟨false, true, .ja, 2, false, .nein, true⟩, false, false, none⟩
-    ⟨2026, 12, 15⟩ = .nein := by decide
+    ⟨2027, 3, 14⟩ = .nein := by decide
 example : wahlberechtigt ⟨⟨1990, 1, 1⟩, .euMitgliedstaat, false, true, ⟨false, true, .ja, 2, false, .nein, true⟩, false, false, none⟩
-    ⟨2026, 12, 15⟩ = .ja := by decide
-example : wahlberechtigt { beispielWaehlbar with gerichtlichAusgeschlossen := true } ⟨2026, 12, 15⟩ = .nein := by decide
-example : wahlberechtigt { beispielWaehlbar with gerichtlichAusgeschlossen := true, ausschlussEndetNachStichtag := true }
-    ⟨2026, 12, 15⟩ = .offen := by decide
-example : waehlbar { beispielWaehlbar with verurteilung := some (musterVerurteilung 7 0 .keine false) } ⟨2026, 12, 15⟩ = .nein := by
+    ⟨2027, 3, 14⟩ = .ja := by decide
+example : wahlberechtigt { beispielWaehlbar with gerichtlichAusgeschlossen := true } ⟨2027, 3, 14⟩ = .nein := by decide
+example : wahlberechtigt { beispielWaehlbar with gerichtlichAusgeschlossen := true, ausschlussEndetInEinsichtsfrist := true }
+    ⟨2027, 3, 14⟩ = .offen := by decide
+example : waehlbar { beispielWaehlbar with verurteilung := some (musterVerurteilung 7 0 .keine false) } ⟨2027, 3, 14⟩ = .nein := by
   decide
 example : wohnsitzBegruendet ⟨false, true, .ja, 3, false, .nein, false⟩ = .nein := ohne_meldung_kein_wohnsitz _ rfl rfl
 

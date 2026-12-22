@@ -55,7 +55,7 @@ festgestellte Tatsachen.
 
 ## Nicht modelliert
 
-Beginn und Ende des Ausschlusses vom Wahlrecht (§ 21 Abs 2; ob es nach dem Stichtag liegt, ist eine Eingabe), Wählerverzeichnis und Einsichtsfrist (§§ 22 bis 25), die Wahlbehörden,
+Beginn und Ende des Ausschlusses vom Wahlrecht (§ 21 Abs 2; ob das Ende zwischen Stichtag und Ende der Einsichtsfrist liegt, ist eine Eingabe), Wählerverzeichnis und Einsichtsfrist (§§ 22 bis 25), die Wahlbehörden,
 der Stichtag (§ 3), Wahl- und Stichwahlregeln des Bürgermeisters. § 1: Das Hauptstück gilt nicht für die Landeshauptstadt
 Salzburg. Übergang und Inkrafttreten: Das Modell bildet die Fassung vom 18. Dezember 2026 ab; für frühere Wahlen gelten die
 damaligen Fassungen.
@@ -96,15 +96,15 @@ structure Person where
   hauptwohnsitzAmStichtag : Bool
   /-- Am Stichtag: Nach § 446a StPO vom Wahlrecht zum Nationalrat ausgeschlossen (§ 21 Abs 1). -/
   gerichtlichAusgeschlossen : Bool
-  /-- Das Ende dieses Ausschlusses fällt in die Zeit nach dem Stichtag (letzter Satz des Abs 2). -/
-  ausschlussEndetNachStichtag : Bool
+  /-- Dieser Ausschluss endet nach dem Stichtag, aber noch bis zum Ende der Einsichtsfrist (letzter Satz des Abs 2). -/
+  ausschlussEndetInEinsichtsfrist : Bool
   /-- Verurteilung für die Wählbarkeit (§ 36 Abs 1); `none`: keine. -/
   verurteilung : Option Verurteilung
 
 /-- § 19 Abs 1 und § 21 Abs 2: wahlberechtigt am Wahltag. -/
 def wahlberechtigt (p : Person) (wahltag : Datum) : Wertung :=
   und (ofBool (staatsbuergerOderEu p.staatsangehoerigkeit && wahlalter p.geburtstag wahltag && p.hauptwohnsitzAmStichtag))
-    (nichtAusgeschlossen p.gerichtlichAusgeschlossen p.ausschlussEndetNachStichtag)
+    (nichtAusgeschlossen p.gerichtlichAusgeschlossen p.ausschlussEndetInEinsichtsfrist)
 
 /-- § 36 Abs 1, 3 und 4: wählbar in die Gemeindevertretung. -/
 def waehlbar (p : Person) (wahltag : Datum) : Wertung :=
@@ -132,20 +132,20 @@ theorem mitgliederzahl_grenzen :
 
 /-- **Satz (Wahlalter, § 19 Abs 1 Z 1):** Geburtstag am Wahltag oder am Tag danach: ja; zwei Tage danach: nein. -/
 theorem wahlalter_grenze :
-    wahlalter ⟨2010, 12, 16⟩ ⟨2026, 12, 15⟩ = true ∧ wahlalter ⟨2010, 12, 15⟩ ⟨2026, 12, 15⟩ = true ∧
-    wahlalter ⟨2010, 12, 17⟩ ⟨2026, 12, 15⟩ = false := by
+    wahlalter ⟨2011, 3, 15⟩ ⟨2027, 3, 14⟩ = true ∧ wahlalter ⟨2011, 3, 14⟩ ⟨2027, 3, 14⟩ = true ∧
+    wahlalter ⟨2011, 3, 16⟩ ⟨2027, 3, 14⟩ = false := by
   decide
 
 /-- **Satz (Gegenlesart, § 19 Abs 1 Z 1):** Nach der Vollendung erst am Geburtstag (`Datum.vollendetAmAnfang`) fiele die Person,
     die am Tag nach der Wahl 16 wird, heraus. Ausgewiesen: folgt unmittelbar aus der Definition. -/
 theorem wahlalter_gegenlesart :
-    wahlalter ⟨2010, 12, 16⟩ ⟨2026, 12, 15⟩ = true ∧ Datum.vollendetAmAnfang ⟨2010, 12, 16⟩ ⟨2026, 12, 15⟩ 16 = false := by
+    wahlalter ⟨2011, 3, 15⟩ ⟨2027, 3, 14⟩ = true ∧ Datum.vollendetAmAnfang ⟨2011, 3, 15⟩ ⟨2027, 3, 14⟩ 16 = false := by
   decide
 
 /-- **Satz (Wählbarkeit mit 18, § 36 Abs 1):** Geburtstag am Wahltag: ja; am Tag danach: offen. -/
 theorem wahlbar_alter_grenze :
-    wahlbarAlter ⟨2008, 12, 15⟩ ⟨2026, 12, 15⟩ = .ja ∧ wahlbarAlter ⟨2008, 12, 16⟩ ⟨2026, 12, 15⟩ = .offen ∧
-    wahlbarAlter ⟨2008, 12, 17⟩ ⟨2026, 12, 15⟩ = .nein := by
+    wahlbarAlter ⟨2009, 3, 14⟩ ⟨2027, 3, 14⟩ = .ja ∧ wahlbarAlter ⟨2009, 3, 15⟩ ⟨2027, 3, 14⟩ = .offen ∧
+    wahlbarAlter ⟨2009, 3, 16⟩ ⟨2027, 3, 14⟩ = .nein := by
   decide
 
 /-! ## Beispiele (Nicht-Leerheit) -/
@@ -154,17 +154,17 @@ theorem wahlbar_alter_grenze :
 def beispielWaehlbar : Person :=
   ⟨⟨1996, 5, 3⟩, .oesterreich, true, false, false, none⟩
 
-example : waehlbar beispielWaehlbar ⟨2026, 12, 15⟩ = .ja := by decide
-example : waehlbarAlsBuergermeister beispielWaehlbar ⟨2026, 12, 15⟩ = .ja := by decide
-example : waehlbar { beispielWaehlbar with hauptwohnsitzAmStichtag := false } ⟨2026, 12, 15⟩ = .nein := by decide
-example : waehlbarAlsBuergermeister { beispielWaehlbar with staatsangehoerigkeit := .euMitgliedstaat } ⟨2026, 12, 15⟩ = .nein := by
+example : waehlbar beispielWaehlbar ⟨2027, 3, 14⟩ = .ja := by decide
+example : waehlbarAlsBuergermeister beispielWaehlbar ⟨2027, 3, 14⟩ = .ja := by decide
+example : waehlbar { beispielWaehlbar with hauptwohnsitzAmStichtag := false } ⟨2027, 3, 14⟩ = .nein := by decide
+example : waehlbarAlsBuergermeister { beispielWaehlbar with staatsangehoerigkeit := .euMitgliedstaat } ⟨2027, 3, 14⟩ = .nein := by
   decide
-example : wahlberechtigt { beispielWaehlbar with gerichtlichAusgeschlossen := true } ⟨2026, 12, 15⟩ = .nein := by decide
-example : wahlberechtigt { beispielWaehlbar with gerichtlichAusgeschlossen := true, ausschlussEndetNachStichtag := true }
-    ⟨2026, 12, 15⟩ = .offen := by decide
-example : waehlbar { beispielWaehlbar with verurteilung := some (musterVerurteilung 6 1 .keine false) } ⟨2026, 12, 15⟩ = .nein := by
+example : wahlberechtigt { beispielWaehlbar with gerichtlichAusgeschlossen := true } ⟨2027, 3, 14⟩ = .nein := by decide
+example : wahlberechtigt { beispielWaehlbar with gerichtlichAusgeschlossen := true, ausschlussEndetInEinsichtsfrist := true }
+    ⟨2027, 3, 14⟩ = .offen := by decide
+example : waehlbar { beispielWaehlbar with verurteilung := some (musterVerurteilung 6 1 .keine false) } ⟨2027, 3, 14⟩ = .nein := by
   decide
-example : waehlbar { beispielWaehlbar with verurteilung := some (musterVerurteilung 9 0 .teilweise false) } ⟨2026, 12, 15⟩
+example : waehlbar { beispielWaehlbar with verurteilung := some (musterVerurteilung 9 0 .teilweise false) } ⟨2027, 3, 14⟩
     = .offen := by decide
 
 end AustrianLawLean.SbgGWO.Wahlrecht
