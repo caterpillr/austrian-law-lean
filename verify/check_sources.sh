@@ -242,6 +242,8 @@ python3 verify/test_pruefungen_formular.py || fail=1
 python3 verify/test_gruppen_formal.py || fail=1
 # Zählung der Umfangskarte: Instanzen formal erfasster Gruppen zählen als im Modell (tools/gruppen_erfasst.py, tools/umfang_karte.py), nie doppelt.
 python3 verify/test_umfang_karte.py || fail=1
+# Kataloge und Vordrucke (site/katalog.json) und die beiden Anteile (tools/katalog.py).
+python3 verify/test_katalog.py || fail=1
 if [ -d .ris-cache ] || [ -d "$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null)/../.ris-cache" ]; then
   # Exit 2: dem Zwischenspeicher fehlen Texte der Gruppen (lokal oft unvollständig) – dann wie ohne Zwischenspeicher übersprungen
   rc=0; python3 tools/gruppen_formal.py --pruefen > /dev/null 2>&1 || rc=$?  # set -e: Exit-Code abfangen, nicht abbrechen
