@@ -52,7 +52,7 @@ Nicht übernommen:
 ## Spannungen
 
 **Wortlautfragen:**
-* § 39 Abs 30 verbindet lit a und lit b ohne ‚und‘ oder ‚oder‘; bei nur einem Merkmal ist die Anwendbarkeit offen.
+* § 39 Abs 30 verbindet lit a und lit b ohne ‚und‘ oder ‚oder‘. Außerhalb der Fälle des § 15c lit b (auf die lit b sich beschränkt) entscheidet lit a allein; in diesen Fällen ist bei nur einem Merkmal offen. Ohne erstmalige Überlassung ‚kann‘ nach lit a ohne Pauschalsatz gerechnet werden; ob Abs 4c dann gilt, ist offen.
 * Abs 4b nennt die Obergrenze mit Pauschalsatz, Abs 30 lit a für Fixpreise außerhalb der erstmaligen Überlassung ohne ihn.
 * Abs 4c Satz 1 und 2 (Berechnungsweise, Absetzung, Berücksichtigungsgebote) enthalten Wertungen ohne Rechenmaß.
 
@@ -65,7 +65,7 @@ Nicht übernommen:
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 60 Mutanten, 55 gültig, 54 getötet, 1 überlebt, 5 ungültig. Überlebt ist eine gleichwertige Vertauschung in einer Oder-Verknüpfung.
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026 (nach der Behebung der Review-Befunde): 68 Mutanten, 63 gültig, 62 getötet, 1 überlebt, 5 ungültig. Überlebt ist eine gleichwertige Vertauschung in einer Oder-Verknüpfung.
 
 ## Nicht modelliert
 
@@ -79,7 +79,7 @@ Nicht übernommen:
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 23 WGG, OGH RS0125920, RS0128168, RS0059055 | `skonti_grenzen`, `zins_und_rechnungslegung`, `band4b_grenzen`, `abs30_faelle`, `mindestpreis4c_posten`, `sanierung4d_faelle`, `anhoerung23_faelle`
+-- Modultabelle: § 23 WGG, OGH RS0125920, RS0128168, RS0059055 | `skonti_grenzen`, `zins_und_rechnungslegung`, `konditionen1a_faelle`, `band4b_grenzen`, `abs30_faelle`, `mindestpreis4c_posten`, `sanierung4d_faelle`, `anhoerung23_faelle`
 
 namespace AustrianLawLean.WGG.GrundsaetzeFixpreisband
 
@@ -97,10 +97,16 @@ inductive Zinsmassstab where
   | marktvergleich
   deriving DecidableEq, Repr
 
-/-- § 23 Abs 1a mit RS0125920: Jedenfalls wenn eine förderungsrechtliche Zinssatzbegrenzung nicht anwendbar ist, erfolgt die Prüfung durch
-    Vergleich mit den orts- und marktüblichen Konditionen; sonst sagt der Rechtssatz nichts (none).
+/-- § 23 Abs 1a: Die Bauvereinigung hat nachträglich, entsprechend der Entwicklung auf dem Kapitalmarkt, angemessene Darlehenskonditionen
+    (§ 14 Abs 1 Z 2) zu vereinbaren. Ja: sie hat für ein bestehendes Darlehen neue Konditionen zu vereinbaren, weil die vereinbarten der
+    Entwicklung nicht angemessen sind (Wertung); sonst sagt die Funktion nichts.
 
     @key p23/abs1a -/
+def nachverhandlungGeboten1a (bestehendesDarlehen : Bool) (konditionenAngemessen : Wertung) : Wertung :=
+  if bestehendesDarlehen then (match konditionenAngemessen with | .nein => .ja | _ => .offen) else .offen
+
+/-- § 23 Abs 1a mit RS0125920: Jedenfalls wenn eine förderungsrechtliche Zinssatzbegrenzung nicht anwendbar ist, erfolgt die Prüfung durch
+    Vergleich mit den orts- und marktüblichen Konditionen; sonst sagt der Rechtssatz nichts (none). -/
 def zinssatzMassstab (foerderrechtlicheBegrenzungAnwendbar : Bool) : Option Zinsmassstab :=
   if foerderrechtlicheBegrenzungAnwendbar then none else some .marktvergleich
 
@@ -153,10 +159,12 @@ def bandlage4b (g : Grenzbetraege4b) (erstmaligeUeberlassung : Bool) (preisCent 
   else if obergrenze4b g erstmaligeUeberlassung < preisCent then .darueber
   else .imBand
 
-/-- § 39 Abs 30: Ist § 23 Abs 4c auf eine Fixpreisermittlung ausgehend von § 15a anzuwenden? Sind beide Merkmale (lit a erstmalige
-    Überlassung, lit b Anbot vor Ablauf von 20 Jahren im Fall des § 15c lit b) erfüllt, ja; sonst sagt der Text nicht, ob eines genügt. -/
-def abs4cNachAbs30 (erstmaligeUeberlassung anbotVor20Jahren : Bool) : Wertung :=
-  if erstmaligeUeberlassung && anbotVor20Jahren then .ja else .offen
+/-- § 39 Abs 30: Ist § 23 Abs 4c auf eine Fixpreisermittlung ausgehend von § 15a anzuwenden? Außerhalb der Fälle des § 15c lit b entscheidet
+    lit a allein (erstmalige Überlassung: ja). In diesen Fällen verlangt lit b dazu ein verbindliches Anbot vor Ablauf von 20 Jahren; ob dort
+    eines der beiden Merkmale genügt, sagt der Text nicht (kein Bindewort). Ohne erstmalige Überlassung ‚kann‘ die Bauvereinigung nach lit a
+    ohne Pauschalsatz rechnen; das schließt Abs 4c nicht ausdrücklich aus (offen). -/
+def abs4cNachAbs30 (erstmaligeUeberlassung fall15cLitB anbotVor20Jahren : Bool) : Wertung :=
+  if erstmaligeUeberlassung && (!fall15cLitB || anbotVor20Jahren) then .ja else .offen
 
 /-! ## § 23 Abs 4c: Mindestpreis beim Fixpreis nach § 15d -/
 
@@ -249,10 +257,16 @@ theorem band4b_grenzen :
     bandlage4b musterGrenzen4b false 7670 = .darueber ∧ bandlage4b { musterGrenzen4b with grunderwerb := 10000 } true 7670 = .bandLeer ∧
     bandlage4b { musterGrenzen4b with grunderwerb := 3440 } true 7670 = .imBand := by decide
 
-/-- Abs 30: nur bei beiden Merkmalen entschieden. -/
+/-- Abs 30: außerhalb des § 15c lit b genügt lit a; im Fall des § 15c lit b nur mit beiden Merkmalen entschieden. -/
 theorem abs30_faelle :
-    abs4cNachAbs30 true true = .ja ∧ abs4cNachAbs30 true false = .offen ∧ abs4cNachAbs30 false true = .offen ∧
-    abs4cNachAbs30 false false = .offen := by decide
+    abs4cNachAbs30 true false false = .ja ∧ abs4cNachAbs30 true false true = .ja ∧ abs4cNachAbs30 true true true = .ja ∧
+    abs4cNachAbs30 true true false = .offen ∧ abs4cNachAbs30 false false false = .offen ∧ abs4cNachAbs30 false false true = .offen ∧
+    abs4cNachAbs30 false true true = .offen := by decide
+
+/-- Abs 1a: nur ein bestehendes Darlehen mit unangemessenen Konditionen löst die Pflicht aus. -/
+theorem konditionen1a_faelle :
+    nachverhandlungGeboten1a true .nein = .ja ∧ nachverhandlungGeboten1a true .ja = .offen ∧
+    nachverhandlungGeboten1a true .offen = .offen ∧ nachverhandlungGeboten1a false .nein = .offen := by decide
 
 /-- Beispiel: jeder Posten mit eigener Größe. -/
 def musterDeckung4c : Deckungskosten4c := ⟨10000, 2000, some 300, 40, some 5⟩

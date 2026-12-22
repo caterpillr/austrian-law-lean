@@ -66,11 +66,11 @@ Nicht übernommen:
 * **Feststellung ohne Prüfung (`unwirksam28_grenzen`):** rechtsunwirksam, für Genossenschaften erst ab Geschäftsjahren nach 1998.
 * **Fristen (`vorlage27_grenzen`, `berichte28_grenzen`):** vier Wochen bzw. drei Monate, Verschiebung bei freien Tagen.
 
-**Annahmen:** Zugangstage sind Eingaben; Fristenden nach Verfahrens- oder Zivilrechtsregel (offen bei Divergenz). Die Anerkennung der Gemeinnützigkeit ist Eingabe.
+**Annahmen:** Zugangstage sind Eingaben; Fristenden nach Verfahrens- oder Zivilrechtsregel (offen bei Divergenz). Die Anerkennung der Gemeinnützigkeit ist Eingabe, ebenso der Stichtag (vor Fristende ist ein fehlender Zugang offen) und ob die Verpflichtung nach § 39 Abs 18 Z 5 besteht.
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 139 Mutanten, 133 gültig, 127 getötet, 6 überlebt, 6 ungültig. Überlebt sind gleichwertige Vertauschungen in Und- und Oder-Verknüpfungen.
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026 (nach der Behebung der Review-Befunde): 152 Mutanten, 143 gültig, 137 getötet, 6 überlebt, 9 ungültig. Überlebt sind gleichwertige Vertauschungen in Und- und Oder-Verknüpfungen. Für die Vier-Wochen-Zahl des § 27 Z 1 ein eigener Mutant, getötet.
 
 ## Nicht modelliert
 
@@ -102,16 +102,16 @@ structure Zugang27 where
 /-- § 27 Z 1: letzter Tag der vier Wochen ab Erstellung; Verfahrens- oder Zivilrechtsregel bleibt offen. -/
 def vorlageEnde27 (k : Fristkalender) (erstellung : Datum) : Ende := endeZpoOderZivil k (Datum.plusTage erstellung 28)
 
-/-- § 27 Z 1: ja: Jahresabschluss mit Lagebericht ist allen drei Empfängern rechtzeitig zugegangen. Ein fehlender Zugang ist nein. Nicht
-    anerkannte Vereinigungen trifft die Pflicht nach § 27 nicht (offen).
+/-- § 27 Z 1: ja: Jahresabschluss mit Lagebericht ist allen drei Empfängern rechtzeitig zugegangen. Ein fehlender Zugang ist am Stichtag nach
+    dem Fristende nein, sonst offen. Nicht anerkannte Vereinigungen trifft die Pflicht nach § 27 nicht (offen).
 
     @key p27/t1/satz1 p27/z1 -/
-def jahresabschlussVorlage27 (anerkannt : Bool) (k : Fristkalender) (erstellung : Datum) (z : Zugang27) : Wertung :=
+def jahresabschlussVorlage27 (anerkannt : Bool) (k : Fristkalender) (erstellung : Datum) (z : Zugang27) (stichtag : Datum) : Wertung :=
   if !anerkannt then .offen
   else
     let r := fun (d : Option Datum) => match d with
       | some t => (vorlageEnde27 k erstellung).rechtzeitig (Datum.toTag t)
-      | none => .nein
+      | none => if (vorlageEnde27 k erstellung).rechtzeitig (Datum.toTag stichtag) = .nein then .nein else .offen
     Wertung.und (r z.landesregierung) (Wertung.und (r z.finanzbehoerde) (r z.revisionsverband))
 
 /-- § 27 Z 2: Die Bauvereinigung hat sich den Prüfungen des Revisionsverbandes und den von der Landesregierung angeordneten zu unterziehen.
@@ -231,13 +231,15 @@ def maengelMitteilen28 (abgestellt : Bool) (angemesseneFristAbgelaufen : Wertung
 /-- § 28 Abs 7 Satz 1: letzter Tag der drei Monate nach Beendigung der Prüfung; Verfahrens- oder Zivilrechtsregel bleibt offen. -/
 def berichtEnde28 (k : Fristkalender) (beendigung : Datum) : Ende := endeZpoOderZivil k (Datum.plusMonate beendigung 3)
 
-/-- § 28 Abs 7 Satz 1: ja: die Berichte sind Landesregierung und Finanzbehörde rechtzeitig vorgelegt; ein fehlender Zugang ist nein.
+/-- § 28 Abs 7 Satz 1: ja: die Berichte sind Landesregierung und Finanzbehörde rechtzeitig vorgelegt; ein fehlender Zugang ist am Stichtag
+    nach dem Fristende nein, sonst offen.
 
     @key p28/abs7/satz1 -/
-def berichteVorgelegt28 (k : Fristkalender) (beendigung : Datum) (landesregierung finanzbehoerde : Option Datum) : Wertung :=
+def berichteVorgelegt28 (k : Fristkalender) (beendigung : Datum) (landesregierung finanzbehoerde : Option Datum) (stichtag : Datum) :
+    Wertung :=
   let r := fun (d : Option Datum) => match d with
     | some t => (berichtEnde28 k beendigung).rechtzeitig (Datum.toTag t)
-    | none => .nein
+    | none => if (berichtEnde28 k beendigung).rechtzeitig (Datum.toTag stichtag) = .nein then .nein else .offen
   Wertung.und (r landesregierung) (r finanzbehoerde)
 
 /-- § 28 Abs 7 Satz 2: Bei dringend erforderlich erscheinenden behördlichen Maßnahmen (Wertung) ist das Ergebnis unverzüglich mitzuteilen.
@@ -258,16 +260,21 @@ structure Auszug28 where
   fertiggestelltVorjahr : Option Nat
   fertiggestelltVorvorjahr : Option Nat
   eigenkapitalanteil : Option Nat
+  /-- Für die Baulichkeiten besteht die Verpflichtung nach § 39 Abs 18 Z 5 erster Satz (Altbau nach Abs 18; nicht ausgenommen nach Z 5
+      Satz 2 oder Z 7). -/
+  verpflichtung39Abs18Z5 : Bool
+  /-- Die Feststellung zur Einhaltung dieser Verpflichtung ist im Auszug. -/
+  feststellung39Abs18Z8 : Bool
   deriving Repr
 
-/-- § 28 Abs 8 Z 1 bis 5 und 7: Vollständigkeit des Auszugs; Z 6 ist aufgehoben.
+/-- § 28 Abs 8 Z 1 bis 5 und 7 mit § 39 Abs 18 Z 8: Vollständigkeit des Auszugs; Z 6 ist aufgehoben.
 
     @key p28/abs8/satz1 p28/abs8/z1 p28/abs8/z2 p28/abs8/z3 p28/abs8/z4 p28/abs8/z5 p28/abs8/z7 -/
 def auszugVollstaendig28 (a : Auszug28) : Bool :=
   a.jahresabschlussMitVermerken && (!a.vermerkEingeschraenktOderVersagt || a.gruendeAngegeben)
     && a.namenVorstandOderGeschaeftsfuehrung && a.namenAufsichtsrat && a.zahlVerwalteterWohnungen.isSome
     && a.fertiggestelltLetztesJahr.isSome && a.fertiggestelltVorjahr.isSome && a.fertiggestelltVorvorjahr.isSome
-    && a.eigenkapitalanteil.isSome
+    && a.eigenkapitalanteil.isSome && (!a.verpflichtung39Abs18Z5 || a.feststellung39Abs18Z8)
 
 /-- Wer eine Prüfung durchgeführt hat. -/
 inductive Pruefungsart28 where
@@ -291,17 +298,22 @@ def musterZugang27 : Zugang27 := ⟨some ⟨2026, 4, 7⟩, some ⟨2026, 4, 7⟩
 
 /-- Vier Wochen: Ende am Ostersonntag (5. April 2026) rückt über den Ostermontag auf den 7.; je Empfänger nötig; nur Anerkannte. -/
 theorem vorlage27_grenzen :
-    jahresabschlussVorlage27 true (argKalender .offen) ⟨2026, 3, 8⟩ musterZugang27 = .ja ∧
-    jahresabschlussVorlage27 true (argKalender .offen) ⟨2026, 3, 8⟩ { musterZugang27 with landesregierung := some ⟨2026, 4, 8⟩ } = .nein ∧
-    jahresabschlussVorlage27 true (argKalender .offen) ⟨2026, 3, 8⟩ { musterZugang27 with finanzbehoerde := none } = .nein ∧
-    jahresabschlussVorlage27 true (argKalender .offen) ⟨2026, 3, 8⟩ { musterZugang27 with revisionsverband := some ⟨2026, 4, 8⟩ } = .nein ∧
-    jahresabschlussVorlage27 true (argKalender .offen) ⟨2026, 3, 8⟩ { musterZugang27 with finanzbehoerde := some ⟨2026, 3, 9⟩ } = .ja ∧
-    jahresabschlussVorlage27 false (argKalender .offen) ⟨2026, 3, 8⟩ musterZugang27 = .offen := by decide +kernel
+    jahresabschlussVorlage27 true (argKalender .offen) ⟨2026, 3, 8⟩ musterZugang27 ⟨2027, 1, 1⟩ = .ja ∧
+    jahresabschlussVorlage27 true (argKalender .offen) ⟨2026, 3, 8⟩ { musterZugang27 with landesregierung := some ⟨2026, 4, 8⟩ } ⟨2027, 1, 1⟩ = .nein ∧
+    jahresabschlussVorlage27 true (argKalender .offen) ⟨2026, 3, 8⟩ { musterZugang27 with finanzbehoerde := none } ⟨2027, 1, 1⟩ = .nein ∧
+    jahresabschlussVorlage27 true (argKalender .offen) ⟨2026, 3, 8⟩ { musterZugang27 with revisionsverband := some ⟨2026, 4, 8⟩ } ⟨2027, 1, 1⟩ = .nein ∧
+    jahresabschlussVorlage27 true (argKalender .offen) ⟨2026, 3, 8⟩ { musterZugang27 with finanzbehoerde := some ⟨2026, 3, 9⟩ } ⟨2027, 1, 1⟩ = .ja ∧
+    jahresabschlussVorlage27 false (argKalender .offen) ⟨2026, 3, 8⟩ musterZugang27 ⟨2027, 1, 1⟩ = .offen ∧
+    jahresabschlussVorlage27 true (argKalender .offen) ⟨2026, 3, 8⟩ { musterZugang27 with finanzbehoerde := none } ⟨2026, 4, 7⟩ = .offen ∧
+    jahresabschlussVorlage27 true (argKalender .offen) ⟨2026, 3, 8⟩ { musterZugang27 with landesregierung := none } ⟨2026, 4, 8⟩ = .nein ∧
+    jahresabschlussVorlage27 true (argKalender .offen) ⟨2026, 3, 8⟩ ⟨none, none, none⟩ ⟨2026, 4, 7⟩ = .offen := by decide +kernel
 
 /-- An einem Werktag (Mittwoch, 1. Juli 2026) enden die vier Wochen ab dem 3. Juni am rechnerischen Tag: nicht früher und nicht später. -/
 theorem vorlage27_werktag :
-    jahresabschlussVorlage27 true (argKalender .offen) ⟨2026, 6, 3⟩ ⟨some ⟨2026, 7, 1⟩, some ⟨2026, 7, 1⟩, some ⟨2026, 7, 1⟩⟩ = .ja ∧
-    jahresabschlussVorlage27 true (argKalender .offen) ⟨2026, 6, 3⟩ ⟨some ⟨2026, 7, 2⟩, some ⟨2026, 7, 1⟩, some ⟨2026, 7, 1⟩⟩ = .nein := by
+    jahresabschlussVorlage27 true (argKalender .offen) ⟨2026, 6, 3⟩ ⟨some ⟨2026, 7, 1⟩, some ⟨2026, 7, 1⟩, some ⟨2026, 7, 1⟩⟩
+      ⟨2027, 1, 1⟩ = .ja ∧
+    jahresabschlussVorlage27 true (argKalender .offen) ⟨2026, 6, 3⟩ ⟨some ⟨2026, 7, 2⟩, some ⟨2026, 7, 1⟩, some ⟨2026, 7, 1⟩⟩
+      ⟨2027, 1, 1⟩ = .nein := by
   decide +kernel
 
 /-- Pflichten der Z 2 bis 5 mit ihren Voraussetzungen. -/
@@ -364,13 +376,15 @@ theorem anlaesse28 :
 
 /-- Drei Monate: Ende am Feiertag (14. Mai 2026) rückt auf den 15.; beide Empfänger nötig. -/
 theorem berichte28_grenzen :
-    berichteVorgelegt28 (argKalender .offen) ⟨2026, 2, 14⟩ (some ⟨2026, 5, 15⟩) (some ⟨2026, 5, 15⟩) = .ja ∧
-    berichteVorgelegt28 (argKalender .offen) ⟨2026, 2, 14⟩ (some ⟨2026, 5, 16⟩) (some ⟨2026, 5, 15⟩) = .nein ∧
-    berichteVorgelegt28 (argKalender .offen) ⟨2026, 2, 14⟩ (some ⟨2026, 5, 15⟩) (some ⟨2026, 5, 16⟩) = .nein ∧
-    berichteVorgelegt28 (argKalender .offen) ⟨2026, 2, 14⟩ none (some ⟨2026, 5, 1⟩) = .nein := by decide +kernel
+    berichteVorgelegt28 (argKalender .offen) ⟨2026, 2, 14⟩ (some ⟨2026, 5, 15⟩) (some ⟨2026, 5, 15⟩) ⟨2027, 1, 1⟩ = .ja ∧
+    berichteVorgelegt28 (argKalender .offen) ⟨2026, 2, 14⟩ (some ⟨2026, 5, 16⟩) (some ⟨2026, 5, 15⟩) ⟨2027, 1, 1⟩ = .nein ∧
+    berichteVorgelegt28 (argKalender .offen) ⟨2026, 2, 14⟩ (some ⟨2026, 5, 15⟩) (some ⟨2026, 5, 16⟩) ⟨2027, 1, 1⟩ = .nein ∧
+    berichteVorgelegt28 (argKalender .offen) ⟨2026, 2, 14⟩ none (some ⟨2026, 5, 1⟩) ⟨2026, 5, 15⟩ = .offen ∧
+    berichteVorgelegt28 (argKalender .offen) ⟨2026, 2, 14⟩ none (some ⟨2026, 5, 1⟩) ⟨2026, 5, 16⟩ = .nein ∧
+    berichteVorgelegt28 (argKalender .offen) ⟨2026, 2, 14⟩ (some ⟨2026, 5, 1⟩) none ⟨2026, 5, 16⟩ = .nein := by decide +kernel
 
 /-- Beispiel: vollständiger Auszug. -/
-def musterAuszug28 : Auszug28 := ⟨true, true, true, true, true, some 100, some 1, some 2, some 3, some 4⟩
+def musterAuszug28 : Auszug28 := ⟨true, true, true, true, true, some 100, some 1, some 2, some 3, some 4, true, true⟩
 
 /-- Jede Angabe einzeln fehlend; Gründe nur bei eingeschränktem oder versagtem Vermerk. -/
 theorem auszug28_felder :
@@ -384,7 +398,9 @@ theorem auszug28_felder :
     auszugVollstaendig28 { musterAuszug28 with fertiggestelltLetztesJahr := none } = false ∧
     auszugVollstaendig28 { musterAuszug28 with fertiggestelltVorjahr := none } = false ∧
     auszugVollstaendig28 { musterAuszug28 with fertiggestelltVorvorjahr := none } = false ∧
-    auszugVollstaendig28 { musterAuszug28 with eigenkapitalanteil := none } = false := by decide
+    auszugVollstaendig28 { musterAuszug28 with eigenkapitalanteil := none } = false ∧
+    auszugVollstaendig28 { musterAuszug28 with feststellung39Abs18Z8 := false } = false ∧
+    auszugVollstaendig28 { musterAuszug28 with verpflichtung39Abs18Z5 := false, feststellung39Abs18Z8 := false } = true := by decide
 
 /-- Kosten der Prüfungen. -/
 theorem kosten28_faelle :

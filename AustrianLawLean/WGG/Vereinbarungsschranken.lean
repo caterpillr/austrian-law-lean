@@ -51,11 +51,11 @@ Nicht übernommen:
 * **Relative Nichtigkeit (`z1_nachteil`, `betrag_insoweit`):** nur soweit nachteilig bzw. über dem Zulässigen.
 * **Lücke in der Liste (`listeZ1_grenzen`):** § 15a fehlt in Z 1, in Abs 4 dagegen nicht.
 
-**Annahmen:** Beträge in Cent; Fristenden nach Verfahrens- oder Zivilrechtsregel (offen bei Divergenz). ‚Ohne Verzug‘ und die Säumnis sind Wertungen. Zustellungs- und Urkundendaten sind Eingaben.
+**Annahmen:** Beträge in Cent; Fristenden nach Verfahrens- oder Zivilrechtsregel (offen bei Divergenz). ‚Ohne Verzug‘ und die Säumnis sind Wertungen. Antrags- und Urkundendaten, die Übertragung des Eigentums an einem Siedlungshaus und der Stichtag sind Eingaben: Solange die Frist am Stichtag läuft, ist ein fehlender Antrag offen.
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 90 Mutanten, 88 gültig, 87 getötet, 1 überlebt, 2 ungültig. Überlebt ist die gleichwertige Mutation `lt`/`le` bei gleichem Tag in `fristbeginn21`.
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026 (nach der Behebung der Review-Befunde): 97 Mutanten, 95 gültig, 93 getötet, 2 überlebt, 2 ungültig. Überlebt sind gleichwertige Mutationen: `lt`/`le` bei gleichem Tag in `fristbeginn21` und die Vertauschung von Anträgen und Urkunden in `antragRechtzeitig21`.
 
 ## Nicht modelliert
 
@@ -150,17 +150,23 @@ def fristbeginn21 (bewilligung : Datum) (bezug : Option Datum) : Datum :=
 def antragsEnde21 (k : Fristkalender) (bewilligung : Datum) (bezug : Option Datum) : Ende :=
   endeZpoOderZivil k (Datum.plusJahre (fristbeginn21 bewilligung bezug) 1)
 
-/-- § 21 Abs 2: ja: die Anträge sind ohne Verzug und binnen eines Jahres gestellt; nein: nicht; offen: unklar, oder sonstige gesetzliche
-    Vorschriften stehen entgegen (dann trifft die Pflicht insoweit nicht). ‚Ohne Verzug‘ ist Wertung; die Frist ist Obergrenze. Ohne
-    gestellten Antrag ist die Pflicht nicht erfüllt.
+/-- § 21 Abs 2: Stand einer der beiden Handlungen: vorgenommen (rechtzeitig oder nicht), sonst bis zum Fristende offen, danach nein. -/
+def handlungRechtzeitig21 (ende : Ende) (vorgenommen : Option Datum) (stichtag : Datum) : Wertung :=
+  match vorgenommen with
+  | some t => ende.rechtzeitig (Datum.toTag t)
+  | none => if ende.rechtzeitig (Datum.toTag stichtag) = .nein then .nein else .offen
+
+/-- § 21 Abs 2: ja: die Anträge sind gestellt und die Urkunden errichtet, ohne Verzug und binnen eines Jahres; nein: nicht; offen: unklar, die
+    Frist läuft am Stichtag noch, es wurde kein Eigentum an einem Siedlungshaus übertragen, oder sonstige gesetzliche Vorschriften stehen
+    entgegen (dann trifft die Pflicht insoweit nicht). ‚Ohne Verzug‘ ist Wertung; die Frist ist Obergrenze.
 
     @key p21/abs2 -/
-def antragRechtzeitig21 (k : Fristkalender) (bewilligung : Datum) (bezug gestellt : Option Datum) (ohneVerzug : Wertung)
-    (gesetzSteht : Bool) : Wertung :=
-  if gesetzSteht then .offen
-  else match gestellt with
-    | some t => Wertung.und ohneVerzug ((antragsEnde21 k bewilligung bezug).rechtzeitig (Datum.toTag t))
-    | none => .nein
+def antragRechtzeitig21 (k : Fristkalender) (uebertragungSiedlungshaus : Bool) (bewilligung : Datum)
+    (bezug antraege urkunden : Option Datum) (ohneVerzug : Wertung) (gesetzSteht : Bool) (stichtag : Datum) : Wertung :=
+  if !uebertragungSiedlungshaus || gesetzSteht then .offen
+  else
+    let ende := antragsEnde21 k bewilligung bezug
+    Wertung.und ohneVerzug (Wertung.und (handlungRechtzeitig21 ende antraege stichtag) (handlungRechtzeitig21 ende urkunden stichtag))
 
 /-! ## § 21 Abs 3: Klage auf Einwilligung in die Einverleibung -/
 
@@ -248,16 +254,27 @@ theorem fristbeginn21_faelle :
     fristbeginn21 ⟨2025, 3, 1⟩ (some ⟨2025, 2, 27⟩) = ⟨2025, 2, 27⟩ ∧ fristbeginn21 ⟨2025, 3, 1⟩ (some ⟨2025, 3, 2⟩) = ⟨2025, 3, 1⟩ ∧
     fristbeginn21 ⟨2025, 3, 1⟩ none = ⟨2025, 3, 1⟩ := by decide +kernel
 
-/-- Jahresfrist: Ende am Sonntag, 1. März 2026, rückt auf Montag, den 2.; früher Bezug verkürzt; ‚ohne Verzug‘ und Hindernis wirken mit. -/
+/-- Jahresfrist: Ende am Sonntag, 1. März 2026, rückt auf Montag, den 2.; früher Bezug verkürzt; Anträge und Urkunden beide nötig; vor
+    Fristende offen, danach nein; ‚ohne Verzug‘, Hindernis und fehlende Übertragung wirken mit. -/
 theorem antrag21_grenzen :
-    antragRechtzeitig21 (argKalender .offen) ⟨2025, 3, 1⟩ none (some ⟨2026, 3, 2⟩) .ja false = .ja ∧
-    antragRechtzeitig21 (argKalender .offen) ⟨2025, 3, 1⟩ none (some ⟨2026, 3, 3⟩) .ja false = .nein ∧
-    antragRechtzeitig21 (argKalender .offen) ⟨2025, 3, 1⟩ (some ⟨2025, 2, 3⟩) (some ⟨2026, 2, 3⟩) .ja false = .ja ∧
-    antragRechtzeitig21 (argKalender .offen) ⟨2025, 3, 1⟩ (some ⟨2025, 2, 3⟩) (some ⟨2026, 2, 4⟩) .ja false = .nein ∧
-    antragRechtzeitig21 (argKalender .offen) ⟨2025, 3, 1⟩ none (some ⟨2025, 4, 1⟩) .offen false = .offen ∧
-    antragRechtzeitig21 (argKalender .offen) ⟨2025, 3, 1⟩ none (some ⟨2025, 4, 1⟩) .nein false = .nein ∧
-    antragRechtzeitig21 (argKalender .offen) ⟨2025, 3, 1⟩ none none .ja false = .nein ∧
-    antragRechtzeitig21 (argKalender .offen) ⟨2025, 3, 1⟩ none none .ja true = .offen := by decide +kernel
+    antragRechtzeitig21 (argKalender .offen) true ⟨2025, 3, 1⟩ none (some ⟨2026, 3, 2⟩) (some ⟨2026, 3, 2⟩) .ja false ⟨2027, 1, 1⟩ = .ja ∧
+    antragRechtzeitig21 (argKalender .offen) true ⟨2025, 3, 1⟩ none (some ⟨2026, 3, 3⟩) (some ⟨2026, 3, 2⟩) .ja false ⟨2027, 1, 1⟩ = .nein ∧
+    antragRechtzeitig21 (argKalender .offen) true ⟨2025, 3, 1⟩ none (some ⟨2026, 3, 2⟩) (some ⟨2026, 3, 3⟩) .ja false ⟨2027, 1, 1⟩ = .nein ∧
+    antragRechtzeitig21 (argKalender .offen) true ⟨2025, 3, 1⟩ (some ⟨2025, 2, 3⟩) (some ⟨2026, 2, 3⟩) (some ⟨2026, 2, 3⟩) .ja false ⟨2027, 1, 1⟩ = .ja ∧
+    antragRechtzeitig21 (argKalender .offen) true ⟨2025, 3, 1⟩ (some ⟨2025, 2, 3⟩) (some ⟨2026, 2, 4⟩) (some ⟨2026, 2, 3⟩) .ja false ⟨2027, 1, 1⟩ = .nein ∧
+    antragRechtzeitig21 (argKalender .offen) true ⟨2025, 3, 1⟩ none (some ⟨2025, 4, 1⟩) (some ⟨2025, 4, 1⟩) .offen false ⟨2027, 1, 1⟩ = .offen ∧
+    antragRechtzeitig21 (argKalender .offen) true ⟨2025, 3, 1⟩ none (some ⟨2025, 4, 1⟩) (some ⟨2025, 4, 1⟩) .nein false ⟨2027, 1, 1⟩ = .nein ∧
+    antragRechtzeitig21 (argKalender .offen) true ⟨2025, 3, 1⟩ none none none .ja false ⟨2026, 3, 2⟩ = .offen ∧
+    antragRechtzeitig21 (argKalender .offen) true ⟨2025, 3, 1⟩ none none none .ja false ⟨2026, 3, 3⟩ = .nein ∧
+    antragRechtzeitig21 (argKalender .offen) true ⟨2025, 3, 1⟩ none (some ⟨2025, 4, 1⟩) none .ja false ⟨2026, 3, 2⟩ = .offen ∧
+    antragRechtzeitig21 (argKalender .offen) true ⟨2025, 3, 1⟩ none (some ⟨2025, 4, 1⟩) none .ja false ⟨2026, 3, 3⟩ = .nein ∧
+    antragRechtzeitig21 (argKalender .offen) true ⟨2025, 3, 1⟩ none none (some ⟨2025, 4, 1⟩) .ja false ⟨2026, 3, 3⟩ = .nein ∧
+    antragRechtzeitig21 (argKalender .offen) true ⟨2025, 3, 1⟩ none none none .ja true ⟨2027, 1, 1⟩ = .offen ∧
+    antragRechtzeitig21 (argKalender .offen) false ⟨2025, 3, 1⟩ none none none .ja false ⟨2027, 1, 1⟩ = .offen := by decide +kernel
+
+/-- Ohne Übertragung des Eigentums an einem Siedlungshaus nie ja und nie nein. -/
+theorem antrag21_ohne_uebertragung (k : Fristkalender) (bw : Datum) (b a u : Option Datum) (w : Wertung) (g : Bool) (s : Datum) :
+    antragRechtzeitig21 k false bw b a u w g s = .offen := rfl
 
 /-- Die Klage braucht die Säumnis; im Verfahren gelten Vorbehalt und Wirkung nach § 43 WEG, sonst nichts. -/
 theorem klage21_und_weg43 :

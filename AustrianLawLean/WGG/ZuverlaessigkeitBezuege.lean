@@ -39,7 +39,7 @@ Nicht übernommen:
 ## Spannungen
 
 **Wortlautfragen:**
-* § 25 verlangt ein angemessenes Verhältnis zu den ‚Bezugsobergrenzen gemäß § 26‘; der geltende § 26 nennt keine Beträge oder Obergrenzen (`NOR40216891`).
+* § 25 verlangt ein angemessenes Verhältnis zu den ‚Bezugsobergrenzen gemäß § 26‘; der geltende § 26 nennt keine Beträge oder Obergrenzen (`NOR40216891`). Nach § 39 Abs 37 Satz 4 gilt § 26 idF BGBl I Nr 69/2018 samt den dort erhöhten Betragsgrenzen für die früher abgeschlossenen Vereinbarungen weiter; für später abgeschlossene nennt der geltende § 26 keine. Wie der Verweis für sie zu lesen ist, entscheidet das Modell nicht.
 * § 24 Abs 1 Satz 3 spricht von ‚Organwalterschaft‘, ohne Prokuristen und Handlungsbevollmächtigte einzuordnen.
 * § 39 Abs 4 nennt Angestelltenverträge ‚über Dienstbezüge, Gebühren und Ruhegenüsse‘ und Funktionärsverträge über Entschädigungen; das Modell unterscheidet sie nicht.
 
@@ -47,18 +47,18 @@ Nicht übernommen:
 
 * **Verweis ins Leere:** § 25 verweist auf Obergrenzen, die der geltende § 26 nicht enthält; im Modell ist die Einhaltung einer Obergrenze Eingabe (`angemessenNach25`).
 
-**Annahmen:** Zweifel, Gewähr und Angemessenheit sind Wertungen; die Zeitpunkte der Vertragsabschlüsse und die Lage zum Inkrafttreten des § 26 idF BGBl I Nr 85/2019 sind Eingaben.
+**Annahmen:** Zweifel, Gewähr und Angemessenheit sind Wertungen; der Tag des Vertragsabschlusses und die Umstellung sind Eingaben. § 39 Abs 4 wird für die Verträge gerechnet, nicht für die Anschaffung von Dienstkraftwagen (§ 25 Satz 2), die kein solcher Vertrag ist.
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 73 Mutanten, 71 gültig, 70 getötet, 1 überlebt, 2 ungültig. Überlebt ist eine gleichwertige Vertauschung in einer Und-Verknüpfung; für `geschaeftsbetrieb24` ein eigener Mutant, getötet.
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026 (nach der Behebung der Review-Befunde): 87 Mutanten, 85 gültig, 84 getötet, 1 überlebt, 2 ungültig. Überlebt ist eine gleichwertige Vertauschung in einer Und-Verknüpfung; für `geschaeftsbetrieb24` ein eigener Mutant, getötet.
 
 ## Nicht modelliert
 
 * @nicht-modelliert p24/abs2/satz1: Verordnungsermächtigung für Richtlinien zur persönlichen Eignung und Zuverlässigkeit.
 * @nicht-modelliert p24/abs2/satz2: Ermächtigung zu näheren Regelungen in der Verordnung.
 * @nicht-modelliert p24/abs2/satz3: Inhaltsvorgabe an die Richtlinien ohne eigene Rechtsfolge.
-* § 39 Abs 4a (Fassung BGBl Nr 800/1993) und die Maßgabe zu Mehrfachtätigkeiten in Abs 37 Satz 4 (Altfassung des § 26).
+* § 39 Abs 4a (Fassung BGBl Nr 800/1993) und die Maßgabe zu Mehrfachtätigkeiten in Abs 37 Satz 4 (Altfassung des § 26). § 39 Abs 4a betrifft § 26 idF BGBl Nr 800/1993, nicht die geltende Fassung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -142,6 +142,31 @@ def mitwirkungGeboten24a : Zuverlaessigkeitspruefung → Wertung
 def mitteilungErmaechtigt24a (beiVollziehungErmittelt : Bool) (begruendetBedenken : Wertung) (anAufsichtsbehoerde : Bool) : Wertung :=
   if beiVollziehungErmittelt && anAufsichtsbehoerde then (match begruendetBedenken with | .ja => .ja | _ => .offen) else .offen
 
+/-! ## § 26 mit § 39 Abs 4 und 37: welche Regel gilt -/
+
+/-- § 39 Abs 4: Verträge der in § 39 Abs 1 genannten Bauvereinigungen aus der Zeit vor dem 1. Jänner 1979 berühren die §§ 25 und 26 nicht. -/
+def unberuehrtNach39Abs4 (bauvereinigungNach39Abs1 : Bool) (abschluss : Datum) : Bool :=
+  bauvereinigungNach39Abs1 && Datum.lt abschluss ⟨1979, 1, 1⟩
+
+/-- Welche Regel für einen Anstellungsvertrag gilt. -/
+inductive Regime26 where
+  | nichtBeruehrt
+  | altfassung69Von2018
+  | geltendeFassung
+  deriving DecidableEq, Repr
+
+/-- Die eine Entscheidung über das zeitliche Regime, die §§ 25 und 26 lesen. § 26 Satz 2 mit § 39 Abs 4 und Abs 37 Satz 4: Ein umgestellter
+    Vertrag folgt den §§ 25 und 26 der geltenden Fassung; ein alter Vertrag nach § 39 Abs 4 bleibt unberührt; ein vor Inkrafttreten des § 26
+    idF BGBl I Nr 85/2019 (1. August 2019, RIS-Metadaten `NOR40216891`) geschlossener folgt weiter § 26 idF BGBl I Nr 69/2018 (nicht
+    gerechnet).
+
+    @key p26/t1/satz2 -/
+def regime26 (umgestellt bauvereinigungNach39Abs1 : Bool) (abschluss : Datum) : Regime26 :=
+  if umgestellt then .geltendeFassung
+  else if unberuehrtNach39Abs4 bauvereinigungNach39Abs1 abschluss then .nichtBeruehrt
+  else if Datum.lt abschluss ⟨2019, 8, 1⟩ then .altfassung69Von2018
+  else .geltendeFassung
+
 /-! ## § 25: Vergütungen -/
 
 /-- Die in § 25 genannten Personen. -/
@@ -160,53 +185,37 @@ inductive Unternehmen25 where
   | sonstiges
   deriving DecidableEq, Repr
 
-/-- § 25 Satz 1: Sind die Vergütungen, Aktiv- und Pensionsbezüge und Reisegebühren dieser Person erfasst? -/
-def erfasstNach25 (p : Person25) (u : Unternehmen25) : Wertung :=
-  if p != .sonstige && u != .sonstiges then .ja else .offen
+/-- § 25 Satz 1: Sind die Vergütungen, Aktiv- und Pensionsbezüge und Reisegebühren dieser Person erfasst? Nein: der Vertrag ist nach § 39
+    Abs 4 nicht berührt (`regime26`). -/
+def erfasstNach25 (r : Regime26) (p : Person25) (u : Unternehmen25) : Wertung :=
+  if r == .nichtBeruehrt then .nein
+  else if p != .sonstige && u != .sonstiges then .ja else .offen
 
 /-- § 25 Satz 1: angemessenes Verhältnis zur finanziellen Leistungskraft, zum Umfang der Bau- und Verwaltungstätigkeit und zu den
     Bezugsobergrenzen nach § 26 (alle drei nötig; die ersten beiden sind Wertungen, die Obergrenze ist Eingabe: der geltende § 26 nennt
-    keine).
+    keine). Für einen nach § 39 Abs 4 nicht berührten Vertrag sagt § 25 nichts (offen).
 
     @key p25/t1/satz1 -/
-def angemessenNach25 (leistungskraft umfang obergrenzeGewahrt : Wertung) : Wertung :=
-  Wertung.und leistungskraft (Wertung.und umfang obergrenzeGewahrt)
+def angemessenNach25 (r : Regime26) (leistungskraft umfang obergrenzeGewahrt : Wertung) : Wertung :=
+  if r == .nichtBeruehrt then .offen else Wertung.und leistungskraft (Wertung.und umfang obergrenzeGewahrt)
 
 /-- § 25 Satz 2: Bei Anschaffung von Dienstkraftwagen gelten die Vorschriften der PKW-Angemessenheitsverordnung.
 
     @key p25/t1/satz2 -/
 def pkwVerordnungAnzuwenden25 (dienstkraftwagenAnschaffung : Bool) : Wertung := if dienstkraftwagenAnschaffung then .ja else .offen
 
-/-! ## § 26 mit § 39 Abs 4 und 37: Anstellungsverträge -/
+/-! ## § 26: Anstellungsverträge -/
 
 /-- § 26 Satz 1: Für Anstellungsverträge bei Bestellung neuer Vorstandsmitglieder und neuer Geschäftsführer sind § 7 Abs 1 Z 2
-    Stellenbesetzungsgesetz und §§ 2, 3 Bundes-Vertragsschablonenverordnung sinngemäß anzuwenden.
+    Stellenbesetzungsgesetz und §§ 2, 3 Bundes-Vertragsschablonenverordnung sinngemäß anzuwenden. Nein: nach § 39 Abs 4 nicht berührt;
+    offen: es gilt die nicht gerechnete Altfassung (`regime26`).
 
     @key p26/t1/satz1 -/
-def schablonenAnzuwenden26 (neueBestellung : Bool) (p : Person25) : Wertung :=
-  if neueBestellung && (p == .vorstandsmitglied || p == .geschaeftsfuehrerin) then .ja else .offen
-
-/-- § 39 Abs 4: Verträge der in § 39 Abs 1 genannten Bauvereinigungen aus der Zeit vor dem 1. Jänner 1979 berühren die §§ 25 und 26 nicht. -/
-def unberuehrtNach39Abs4 (bauvereinigungNach39Abs1 : Bool) (abschluss : Datum) : Bool :=
-  bauvereinigungNach39Abs1 && Datum.lt abschluss ⟨1979, 1, 1⟩
-
-/-- Welche Regel für einen Anstellungsvertrag gilt. -/
-inductive Regime26 where
-  | nichtBeruehrt
-  | altfassung69Von2018
-  | geltendeFassung
-  deriving DecidableEq, Repr
-
-/-- § 26 Satz 2 mit § 39 Abs 4 und Abs 37 Satz 4: Ein umgestellter Vertrag folgt den §§ 25 und 26 der geltenden Fassung; ein alter Vertrag nach
-    § 39 Abs 4 bleibt unberührt; ein vor Inkrafttreten des § 26 idF BGBl I Nr 85/2019 geschlossener folgt weiter § 26 idF BGBl I Nr 69/2018
-    (nicht gerechnet). Der Zeitpunkt ist Eingabe.
-
-    @key p26/t1/satz2 -/
-def regime26 (umgestellt : Bool) (bauvereinigungNach39Abs1 : Bool) (abschluss : Datum) (vorInkrafttreten85Von2019 : Bool) : Regime26 :=
-  if umgestellt then .geltendeFassung
-  else if unberuehrtNach39Abs4 bauvereinigungNach39Abs1 abschluss then .nichtBeruehrt
-  else if vorInkrafttreten85Von2019 then .altfassung69Von2018
-  else .geltendeFassung
+def schablonenAnzuwenden26 (r : Regime26) (neueBestellung : Bool) (p : Person25) : Wertung :=
+  match r with
+  | .nichtBeruehrt => .nein
+  | .altfassung69Von2018 => .offen
+  | .geltendeFassung => if neueBestellung && (p == .vorstandsmitglied || p == .geschaeftsfuehrerin) then .ja else .offen
 
 /-! ## Sätze -/
 
@@ -231,23 +240,33 @@ theorem sicherheitsbehoerde24a_faelle :
 
 /-- § 25: Personen und Unternehmen; alle drei Verhältnisse nötig; Dienstkraftwagen. -/
 theorem verguetung25_faelle :
-    erfasstNach25 .vorstandsmitglied .bauvereinigung = .ja ∧ erfasstNach25 .angestellte .beteiligungsgesellschaft = .ja ∧
-    erfasstNach25 .aufsichtsratsmitglied .bauvereinigung = .ja ∧ erfasstNach25 .geschaeftsfuehrerin .bauvereinigung = .ja ∧
-    erfasstNach25 .sonstige .bauvereinigung = .offen ∧ erfasstNach25 .angestellte .sonstiges = .offen ∧
-    angemessenNach25 .ja .ja .ja = .ja ∧ angemessenNach25 .nein .ja .ja = .nein ∧ angemessenNach25 .ja .nein .ja = .nein ∧
-    angemessenNach25 .ja .ja .nein = .nein ∧ angemessenNach25 .ja .ja .offen = .offen ∧
+    erfasstNach25 .geltendeFassung .vorstandsmitglied .bauvereinigung = .ja ∧
+    erfasstNach25 .altfassung69Von2018 .angestellte .beteiligungsgesellschaft = .ja ∧
+    erfasstNach25 .geltendeFassung .aufsichtsratsmitglied .bauvereinigung = .ja ∧
+    erfasstNach25 .geltendeFassung .geschaeftsfuehrerin .bauvereinigung = .ja ∧
+    erfasstNach25 .geltendeFassung .sonstige .bauvereinigung = .offen ∧ erfasstNach25 .geltendeFassung .angestellte .sonstiges = .offen ∧
+    erfasstNach25 .nichtBeruehrt .vorstandsmitglied .bauvereinigung = .nein ∧
+    angemessenNach25 .geltendeFassung .ja .ja .ja = .ja ∧ angemessenNach25 .altfassung69Von2018 .nein .ja .ja = .nein ∧
+    angemessenNach25 .geltendeFassung .ja .nein .ja = .nein ∧ angemessenNach25 .geltendeFassung .ja .ja .nein = .nein ∧
+    angemessenNach25 .geltendeFassung .ja .ja .offen = .offen ∧ angemessenNach25 .nichtBeruehrt .ja .ja .ja = .offen ∧
+    angemessenNach25 .nichtBeruehrt .nein .nein .nein = .offen ∧
     pkwVerordnungAnzuwenden25 true = .ja ∧ pkwVerordnungAnzuwenden25 false = .offen := by decide
 
-/-- § 26 Satz 1 nur bei Neubestellung von Vorstand oder Geschäftsführung. -/
+/-- § 26 Satz 1 nur bei Neubestellung von Vorstand oder Geschäftsführung, und nur im Regime der geltenden Fassung. -/
 theorem schablonen26_faelle :
-    schablonenAnzuwenden26 true .vorstandsmitglied = .ja ∧ schablonenAnzuwenden26 true .geschaeftsfuehrerin = .ja ∧
-    schablonenAnzuwenden26 true .angestellte = .offen ∧ schablonenAnzuwenden26 true .aufsichtsratsmitglied = .offen ∧
-    schablonenAnzuwenden26 false .vorstandsmitglied = .offen := by decide
+    schablonenAnzuwenden26 .geltendeFassung true .vorstandsmitglied = .ja ∧
+    schablonenAnzuwenden26 .geltendeFassung true .geschaeftsfuehrerin = .ja ∧
+    schablonenAnzuwenden26 .geltendeFassung true .angestellte = .offen ∧
+    schablonenAnzuwenden26 .geltendeFassung true .aufsichtsratsmitglied = .offen ∧
+    schablonenAnzuwenden26 .geltendeFassung false .vorstandsmitglied = .offen ∧
+    schablonenAnzuwenden26 .altfassung69Von2018 true .vorstandsmitglied = .offen ∧
+    schablonenAnzuwenden26 .nichtBeruehrt true .vorstandsmitglied = .nein := by decide
 
-/-- Übergang: Stichtag 1. Jänner 1979 beidseitig, nur für Bauvereinigungen nach Abs 1; Umstellung führt immer zur geltenden Fassung. -/
+/-- Übergang: Grenztage 1. Jänner 1979 und 1. August 2019 beidseitig, der erste nur für Bauvereinigungen nach Abs 1; Umstellung führt immer
+    zur geltenden Fassung. -/
 theorem regime26_faelle :
-    regime26 false true ⟨1978, 12, 31⟩ true = .nichtBeruehrt ∧ regime26 false true ⟨1979, 1, 1⟩ true = .altfassung69Von2018 ∧
-    regime26 false false ⟨1978, 12, 31⟩ true = .altfassung69Von2018 ∧ regime26 false false ⟨2018, 1, 1⟩ false = .geltendeFassung ∧
-    regime26 true true ⟨1978, 12, 31⟩ true = .geltendeFassung := by decide
+    regime26 false true ⟨1978, 12, 31⟩ = .nichtBeruehrt ∧ regime26 false true ⟨1979, 1, 1⟩ = .altfassung69Von2018 ∧
+    regime26 false false ⟨1978, 12, 31⟩ = .altfassung69Von2018 ∧ regime26 false false ⟨2019, 7, 31⟩ = .altfassung69Von2018 ∧
+    regime26 false false ⟨2019, 8, 1⟩ = .geltendeFassung ∧ regime26 true true ⟨1978, 12, 31⟩ = .geltendeFassung := by decide
 
 end AustrianLawLean.WGG.ZuverlaessigkeitBezuege
