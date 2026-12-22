@@ -248,7 +248,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/EO/Pfandrecht88.lean"
+        "AustrianLawLean/EO/Pfandrecht88.lean",
+        "AustrianLawLean/GBG/Rekursverfahren.lean"
       ]
     },
     {
@@ -1492,6 +1493,549 @@
       "hash_stand": "2026-12-22",
       "dateien": [
         "AustrianLawLean/GBG/Zuschlagsanmerkung.lean"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "105",
+      "dokumentnummer": "NOR12025620",
+      "hash": "sha256:608e6f1e39a52b00a57910436dbeca49655cc70bc615219f059f671133e34ada",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/GBG/Simultanhypothek.lean"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "106",
+      "dokumentnummer": "NOR12025621",
+      "hash": "sha256:33a33e1554993349840ecb1591f304233b53c2b4266e3dd966fa5f738a135389",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/GBG/Simultanhypothek.lean"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "107",
+      "dokumentnummer": "NOR12025622",
+      "hash": "sha256:8240f2714ab6c70577eb4305b3dc2db718d04bc34ab5c122ddfa34633580fd7b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/GBG/Simultanhypothek.lean"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "108",
+      "dokumentnummer": "NOR12025623",
+      "hash": "sha256:3f70dd5ac7f1d578dcdc99382df733048f27f46f094259b16e9d431e70aa2ea4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/GBG/Simultanhypothek.lean"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "109",
+      "dokumentnummer": "NOR12025624",
+      "hash": "sha256:3f7677e7fb2b35a453501b929c3a6a02f881104dac07b526bd7ecfeda91739b8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/GBG/Simultanhypothek.lean"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "110",
+      "dokumentnummer": "NOR12025625",
+      "hash": "sha256:17acb7a39299ef7875915eed9181a26d58489ae73fb2838324fcb42c1f2feb42",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/GBG/Simultanhypothek.lean"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "111",
+      "dokumentnummer": "NOR12025626",
+      "hash": "sha256:e69b873ea9dd07a7e1b9a99d2d1a6e0ba60d512324cf943ca1b10c72712b36bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/GBG/SimultanAenderung.lean"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "112",
+      "dokumentnummer": "NOR12025627",
+      "hash": "sha256:967660f123ac259335260a7dfbf55d4f2895f2c7bced69a20b45e5885e032cb5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/GBG/SimultanAenderung.lean"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "113",
+      "dokumentnummer": "NOR12025628",
+      "hash": "sha256:ece9f64021e8e03d4a58abd51d76226e162afd68c29342583d43269606ab12ce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/GBG/SimultanAenderung.lean"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "114",
+      "dokumentnummer": "NOR12025629",
+      "hash": "sha256:4689181e9de84931287a06a42765a78c7e7c350df2db4dea7310425750664050",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/GBG/SimultanAenderung.lean"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "115",
+      "dokumentnummer": "NOR12025630",
+      "hash": "sha256:388e447f1b971c7752130cf48218ef1352ed1d87959a04a01598eba4af4f44be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/GBG/SimultanAenderung.lean"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "116",
+      "dokumentnummer": "NOR12025631",
+      "hash": "sha256:b007a4331d8818faaabd73e534fe20acaecb7f7c98a93f4baabd54b0014158f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/GBG/SimultanAenderung.lean"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "117",
+      "dokumentnummer": "NOR12025632",
+      "hash": "sha256:4caf3bc2907b9f3b888386b0aca9437665a808cd79f0bbc3dbc07161f72921ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/GBG/SimultanAenderung.lean"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "118",
+      "dokumentnummer": "NOR12025633",
+      "hash": "sha256:2ad76f4057f224b3f2f7ae10b3a0030c993889d49fd708179e1b74e4c4b83304",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/GBG/Beschlusszustellung.lean"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "119",
+      "dokumentnummer": "NOR40225238",
+      "hash": "sha256:74dd866c7934ac62b8371979a9a61a24315d075555c5365b0f90117a4bb37bf5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/GBG/Beschlusszustellung.lean"
+      ],
+      "historisch": [
+        "NOR40030069",
+        "NOR40138282"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "120",
+      "dokumentnummer": "NOR40105960",
+      "hash": "sha256:8f78cb1582e959330c1448cd673027a1fb1d3ece3ed59b03a91544b9e0785644",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/GBG/Beschlusszustellung.lean"
+      ],
+      "historisch": [
+        "NOR12025635"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "121",
+      "dokumentnummer": "NOR12025636",
+      "hash": "sha256:ff811e57b3e0029eaab8fca4e497f032b554cbc65b8f44a0e17d95ad23618b4b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/GBG/Beschlusszustellung.lean"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "122",
+      "dokumentnummer": "NOR40105962",
+      "hash": "sha256:bd8860e3b29fe3b96ef1853ecc72185831a4840a633491a873ee8cc807981451",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/GBG/Rekursverfahren.lean"
+      ],
+      "historisch": [
+        "NOR12025637",
+        "NOR40047037"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "124",
+      "dokumentnummer": "NOR40047038",
+      "hash": "sha256:89c528599049a31e07cbaae3e3608e46c965112e9b772c9839d746ef08145380",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/GBG/Rekursverfahren.lean"
+      ],
+      "historisch": [
+        "NOR12025639"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "125",
+      "dokumentnummer": "NOR40047452",
+      "hash": "sha256:72d30a46dcb1d3eb2bdd2f4c3d92c4dd7e8d93e04e0ff7e4450e96fbf58e9a8d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/GBG/Rekursfolgen.lean"
+      ],
+      "historisch": [
+        "NOR12039845"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "126",
+      "dokumentnummer": "NOR40047039",
+      "hash": "sha256:6974a17c3f930cd05896b1aa4d2d28fdd93289d8cbce44f640e86952a1150d5b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/GBG/Rekursfolgen.lean"
+      ],
+      "historisch": [
+        "NOR12039846"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "128",
+      "dokumentnummer": "NOR12035047",
+      "hash": "sha256:cf33fded456fe8f58458ee190732b38012d0b8c79869d618792bd070596c111e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/GBG/Rekursfolgen.lean"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "129",
+      "dokumentnummer": "NOR40047453",
+      "hash": "sha256:93c4d6432a88ed3648506604805e0624ef24ed3aab37ce9f574f79873f2720d7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/GBG/Rekursfolgen.lean"
+      ],
+      "historisch": [
+        "NOR12039847"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "130",
+      "dokumentnummer": "NOR12025645",
+      "hash": "sha256:45c128fb61bd871e294816a79870f5a8a0812ee69677a3ee1bac983cc68be3c9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/GBG/Bereinigung.lean"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "131",
+      "dokumentnummer": "NOR40138283",
+      "hash": "sha256:3e769a21eff6b8810e61811db27435edc9dd893ca1bff458d5fa23efcc5191c9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/GBG/Bereinigung.lean"
+      ],
+      "historisch": [
+        "NOR12025646",
+        "NOR12035049",
+        "NOR40021737"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "132",
+      "dokumentnummer": "NOR12025647",
+      "hash": "sha256:fed7b70869b4d1077e12eeb16aeabe61f98de2b9f92bc1f0abd6cd2f6257df54",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/GBG/Bereinigung.lean"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "133",
+      "dokumentnummer": "NOR12025648",
+      "hash": "sha256:e4f59a1dfdabb46e25fe096385d7eaaf2e29c7072546dde6e8490ed0ee2bc8f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/GBG/Loeschungsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "134",
+      "dokumentnummer": "NOR40047040",
+      "hash": "sha256:e2a4f8ff7e914cd3f8d0f56b6bebc7616c7ae3a604658f423f56cabe4e524055",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/GBG/Loeschungsverfahren.lean"
+      ],
+      "historisch": [
+        "NOR12025649"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "135",
+      "dokumentnummer": "NOR12025650",
+      "hash": "sha256:dbca4eb5f488231067e5dc608ea51f091fdb580985f9fb4ef0139ac7a102ea4b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/GBG/Loeschungsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "136",
+      "dokumentnummer": "NOR12025651",
+      "hash": "sha256:d08d1ab634a0908c3f1685e2ff13a888c15660c155dcb4cdc99e1d379e95ae94",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/GBG/Berichtigung.lean"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "137",
+      "dokumentnummer": "NOR40225239",
+      "hash": "sha256:21b92b4c1b1d592b95c9097d5d04d4156d1200bdde7e9f3d467b3af219e03272",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/GBG/Schlussbestimmungen.lean"
+      ],
+      "historisch": [
+        "NOR12025652",
+        "NOR40099859",
+        "NOR40108461"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "138",
+      "dokumentnummer": "NOR12025653",
+      "hash": "sha256:61db12da0bef63d6c988c258cc990ead55a8ca7220928ca468792b773fabc73b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/GBG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "139",
+      "dokumentnummer": "NOR12025654",
+      "hash": "sha256:01daafc7e884308e445f00fa29bf3e591c8c4422500af412e248d0fad5938023",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/GBG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "140",
+      "dokumentnummer": "NOR12025655",
+      "hash": "sha256:088726e617d768ceab0d11e05cd25ba5e428a21184870ac6b223f9c98a2154ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/GBG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "Art.",
+      "nummer": "10",
+      "dokumentnummer": "NOR40030070",
+      "hash": "sha256:0a456d9b4a54dfe037aee97ff7c34e9c2aabf8af6d1aedbe0fde447c91ceac06",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/GBG/Uebergangsartikel.lean"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "Art. 11 §",
+      "nummer": "2",
+      "dokumentnummer": "NOR40108486",
+      "hash": "sha256:8d54458442502ffb73f4d349d662270dfaf11d5869285c1e9585800bbb3ffc46",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/GBG/Uebergangsartikel.lean"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "Art.",
+      "nummer": "31",
+      "dokumentnummer": "NOR40047041",
+      "hash": "sha256:3bda366b2b7ba10d38acafc0198df511eabd2fa61b407e19ea2701da5d142ef2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/GBG/Uebergangsartikel.lean"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "Art.",
+      "nummer": "32",
+      "dokumentnummer": "NOR12160351",
+      "hash": "sha256:d61a315fce47ba71c0265cbfb776a111ad77c3499b9c2a31412db039f86dac66",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/GBG/Uebergangsartikel.lean"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "Art.",
+      "nummer": "41",
+      "dokumentnummer": "NOR12160258",
+      "hash": "sha256:b60022c92b862333d35c3ed6eb97d5f67d6219f99c765eb509dee9428b27c1d4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/GBG/Uebergangsartikel.lean"
       ]
     }
   ],

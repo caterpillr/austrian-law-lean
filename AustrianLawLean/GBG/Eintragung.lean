@@ -1,5 +1,6 @@
 import AustrianLawLean.ABGB.Kauf
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.GBG.Grundbuchsfristen
 
 /-!
 # Grundbuch: Eintragungsgrundsatz, Arten der Eintragung und Urkunden (GBG §§ 4, 8, 9, 26, 27, 31, 32, 33)
@@ -175,6 +176,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.GBG.Eintragung
 
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.GBG.Grundbuchsfristen (neuesRecht)
 
 /-- Arten der Eintragung (§ 8). -/
 inductive Eintragungsart where
@@ -310,8 +312,8 @@ def maengel (u : Urkunde) (ersteUnterfertigung : Datum) : List Mangel :=
   (if u.formGueltig then [] else [.form]) ++
   (if u.rechtsgrundGueltig then [] else [.rechtsgrund]) ++
   (if u.ohneSichtbareMaengel then [] else [.sichtbareMaengel]) ++
-  (if u.lesbar || Datum.lt ersteUnterfertigung ⟨2012, 5, 1⟩ then [] else [.nichtLesbar]) ++
-  (if u.personenBezeichnet && (u.registernummernAngegeben || Datum.lt ersteUnterfertigung ⟨2009, 1, 1⟩) then []
+  (if u.lesbar || !neuesRecht .mai2012 ersteUnterfertigung then [] else [.nichtLesbar]) ++
+  (if u.personenBezeichnet && (u.registernummernAngegeben || !neuesRecht .jaenner2009 ersteUnterfertigung) then []
     else [.personenNichtBezeichnet]) ++
   (if u.ortUndDatum then [] else [.ortUndDatumFehlt]) ++
   (if beglaubigungNoetig u && u.beglaubigung == .keine

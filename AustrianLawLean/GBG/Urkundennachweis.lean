@@ -1,4 +1,5 @@
 import AustrianLawLean.GBG.Eintragung
+import AustrianLawLean.GBG.Grundbuchsfristen
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.DatumZurueck
 
@@ -109,6 +110,7 @@ namespace AustrianLawLean.GBG.Urkundennachweis
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.DatumZurueck (monateZurueck)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.GBG.Grundbuchsfristen (neuesRecht)
 
 /-- Wer eine ausländische Urkunde beglaubigt hat (§ 31 Abs 3 Satz 2). -/
 inductive Auslandsbeglaubigung where
@@ -196,7 +198,7 @@ def oeffentlicheUrkundeGeeignet : OeffentlicheUrkunde → Wertung
   | .rechtsgeschaeftsurkunde e => Wertung.ofBool e
   | .vergleich => .ja
   | .zahlungsauftragOderRueckstandsausweis v => v
-  | .europaeischesNachlasszeugnis tod => if Datum.lt tod ⟨2015, 8, 17⟩ then .offen else .ja
+  | .europaeischesNachlasszeugnis tod => if !neuesRecht .august2015 tod then .offen else .ja
   | .andere v => v
 
 /-- Was für die Zeugenregel des § 34 bekannt ist. -/
