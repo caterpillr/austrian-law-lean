@@ -1,3 +1,5 @@
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
+
 /-!
 # Schifferausweis und Aussetzung des Befähigungszeugnisses (Schifffahrtsgesetz 1997, SchFG)
 
@@ -16,91 +18,196 @@ Nicht abgefragt. Keine Rechtsprechungssätze in diesem Modul.
 
 ## Befunde
 
-* **Der Schifferausweis ist höchstens bis zum Ende der Aufenthaltsberechtigung und höchstens fünf Jahre gültig
-  (`schifferausweis_hoechstens_fuenf_jahre`):** Nur die beiden Obergrenzen sind bewiesen; die Verlängerungen innerhalb
-  dieser Frist nach § 10 Abs 3 Satz 2 sind nicht modelliert.
-* **Die Aussetzung wächst mit jedem Wiederholungsfall (`aussetzung_werte`):** Ohne früheren Anlass gilt sechs Monate,
-  beim ersten Wiederholungsfall ein Jahr, beim zweiten zwei Jahre. Ab dem dritten Wiederholungsfall sagt der Text nichts;
-  das Modell gibt dann `none` (nicht geregelt) zurück und keine Dauer.
-* **Ein Anlass nach Ablauf des Beobachtungszeitraumes beginnt neu (`aussetzung_neues_fenster`):** Liegt der neue Anlass
-  nach dem Ende der fünf Jahre ab dem ersten Anlassfall, zählt er wie ein erster Anlass (sechs Monate). Das ist eine Lesart
-  des Wortes „Beobachtungszeitraum“.
+* **Der Schifferausweis eines Fremden ist höchstens auf fünf Jahre und höchstens auf die Dauer der Aufenthaltsberechtigung
+  befristet (`schifferausweisFremde`):** Die Verlängerungen nach § 10 Abs 3 Satz 2 sind nicht modelliert.
+* **Die Aussetzung dauert 6, 12 oder 24 Monate (`aussetzung_werte`).** Ab dem dritten Wiederholungsfall im Zeitraum sagt der
+  Text nichts (`nichtGeregelt`).
+* **Ob nach Ablauf der fünf Jahre ein neuer Zeitraum beginnt, sagt der Text nicht (`aussetzung_neubeginn_unterschied`):**
+  Liest man ja, zählen spätere Wiederholungen ab dem ersten Anlass des neuen Zeitraumes; liest man nein, ist jeder Anlass
+  nach den ersten fünf Jahren wieder einer mit sechs Monaten. Die Wertung `neubeginn` ist voreingestellt offen. Im ersten
+  Zeitraum kommt es darauf nicht an (`aussetzung_erster_zeitraum`).
 
-**Annahmen:** (1) Zeitpunkte sind ganze Monate; fünf Jahre sind 60 Monate. (2) Die früheren Anlässe sind der Größe nach
-sortiert übergeben; der erste ist der Beginn des Beobachtungszeitraumes. (3) Der Beobachtungszeitraum endet bei 60 Monaten
-nach dem ersten Anlass; ein Anlass genau dann ist noch im Zeitraum (Lesart: die Grenze zählt noch mit, am Grenzfall getestet).
-(4) Die Liste der früheren Anlässe ist vollständig übergeben; Anlässe nach dem Ende des ersten Zeitraumes gehen nicht
-in die Zählung ein (sie begründen einen neuen Zeitraum).
+**Annahmen:** (1) Zeitpunkte sind ganze Monate; fünf Jahre sind 60 Monate, ein Anlass genau 60 Monate nach dem ersten liegt
+noch im Zeitraum (Lesart). (2) Die Person verfügt über ein Befähigungszeugnis für Schiffsführer, und jeder übergebene Monat ist
+ein Anlass nach § 125 Abs 2. Die früheren Anlässe sind vollständig und zeitlich geordnet; sonst `ungueltig`.
 
 ## Nicht modelliert
 
-* Die Anlässe selbst (Blutalkohol, Atemalkohol, Suchtmittel, Verwaltungsübertretungen), die Unterscheidung nach gewerbsmäßiger
-  und nicht gewerbsmäßiger Schifffahrt und die Verfahrensschritte (Sicherstellung nach § 125 Abs 4 und 7).
-* Die vorübergehende Aussetzung aus Gründen der Sicherheit (§ 125 Abs 1), die Aussetzung für die Dauer einer Entziehung nach
-  eisenbahn-, luftfahrt- oder kraftfahrrechtlichem Recht (§ 125 Abs 3) und die Entziehung (§ 126).
-* Die Gültigkeit des Befähigungszeugnisses bei Schiffsführern (§ 5 Abs 2 und 2b) und das Mindestalter von 18 Jahren.
-* Die Verlängerungen des Schifferausweises innerhalb der Frist nach § 10 Abs 3 Satz 2 und die Befristung nach dem Reisepass
-  bei österreichischen Staatsbürgern (§ 10 Abs 2).
+* Die Anlässe selbst (Alkoholgehalt, Verwaltungsübertretungen), die Unterscheidung nach gewerbsmäßiger und nicht
+  gewerbsmäßiger Schifffahrt und die Verfahrensschritte (§ 125 Abs 4 bis 10).
+* Die Aussetzung aus Gründen der Sicherheit (§ 125 Abs 1), die Aussetzung während einer Entziehung nach Eisenbahn-,
+  Luftfahrt- oder Kraftfahrrecht (§ 125 Abs 3) und die Entziehung (§ 126).
+* Die sinngemäße Geltung für ausländische und alte Befähigungsausweise (§ 126 Abs 6, § 156 Abs 4).
+* Die zweimalige Verlängerung des Schifferausweises (§ 10 Abs 3 Satz 2) und die Befristung bei österreichischen
+  Staatsbürgern nach dem Reisepass (§ 10 Abs 2), die Ausstellung nach § 10 Abs 1, 4 und 5.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 10 Abs 3, 125 Abs 2 SchFG | `schifferausweis_hoechstens_fuenf_jahre`, `aussetzung_werte`, `aussetzung_neues_fenster`
+-- Modultabelle: §§ 10 Abs 3, 125 Abs 2 SchFG | `aussetzung_werte`, `aussetzung_erster_zeitraum`, `aussetzung_neubeginn_unterschied`
 
 namespace AustrianLawLean.SchFG.Befaehigung
 
-/-- § 10 Abs 3 Satz 1 SchFG: Gültigkeit eines Schifferausweises für einen Fremden, `aufenthalt` Monate
-Aufenthaltsberechtigung, höchstens 60 Monate (fünf Jahre). -/
-def schifferausweisFremde (aufenthalt : Nat) : Nat :=
-  min aufenthalt 60
+open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.WertungSchnittstelle
 
-/-- Satz: Die Befristung endet nie nach dem Aufenthalt und nie nach fünf Jahren. -/
-theorem schifferausweis_hoechstens_fuenf_jahre (a : Nat) :
-    schifferausweisFremde a ≤ a ∧ schifferausweisFremde a ≤ 60 := by
-  unfold schifferausweisFremde
-  constructor <;> omega
+/-- Dauer der Aufenthaltsberechtigung eines Fremden. -/
+inductive Aufenthalt where
+  | befristet (monate : Nat)
+  | unbefristet
+  deriving DecidableEq, Repr
 
-/-- Beispiel: Aufenthalt von 36 Monaten ergibt 36 Monate, von sieben Jahren 60 Monate. -/
-example : schifferausweisFremde 36 = 36 ∧ schifferausweisFremde 84 = 60 := by decide
+/-- § 10 Abs 3 Satz 1 SchFG: Befristung des Schifferausweises eines Fremden in Monaten: entsprechend der Dauer der
+Aufenthaltsberechtigung, längstens 60 (fünf Jahre). -/
+def schifferausweisFremde : Aufenthalt → Nat
+  | .befristet m => min m 60
+  | .unbefristet => 60
 
-/-- § 125 Abs 2 SchFG: Dauer der Aussetzung in Monaten, abhängig von den früheren Anlässen `fruehere`
-(Monate, sortiert, der erste ist der Beginn des Beobachtungszeitraumes von 60 Monaten) und dem Anlass `jetzt`.
-Lesart: jeder Anlass zählt gleich, gewerbliche und nicht gewerbliche Schifffahrt und die Verwaltungsübertretungen
-nicht unterschieden; ein Anlass nach dem Ende des Zeitraumes beginnt einen neuen Zeitraum; die Grenze bei 60 Monaten
-zählt noch mit. `none`, wenn der Text den Fall nicht regelt (dritter und jeder weitere Wiederholungsfall). -/
-def aussetzungDauer (fruehere : List Nat) (jetzt : Nat) : Option Nat :=
-  match fruehere.head? with
-  | none => some 6
-  | some erster =>
-    if erster + 60 < jetzt then some 6
-    else
-      match (fruehere.filter (fun m => decide (m ≤ erster + 60))).length with
-      | 1 => some 12
-      | 2 => some 24
-      | _ => none
+/-- Ausgewiesen (entfaltet nur das Minimum): nie über fünf Jahre. -/
+theorem schifferausweis_hoechstens_fuenf_jahre (a : Aufenthalt) : schifferausweisFremde a ≤ 60 := by
+  cases a <;> simp [schifferausweisFremde] <;> omega
 
-/-- Satz: Der Wert ist immer einer der geregelten Werte 6, 12 oder 24 Monate, wenn überhaupt einer gilt. -/
-theorem aussetzung_werte (fruehere : List Nat) (jetzt d : Nat)
-    (h : aussetzungDauer fruehere jetzt = some d) : d = 6 ∨ d = 12 ∨ d = 24 := by
+/-- Beispiele auf beiden Seiten der Grenze. -/
+example : schifferausweisFremde (.befristet 36) = 36 ∧ schifferausweisFremde (.befristet 60) = 60 ∧
+    schifferausweisFremde (.befristet 84) = 60 ∧ schifferausweisFremde .unbefristet = 60 ∧
+    schifferausweisFremde (.befristet 84) ≤ 60 := ⟨rfl, rfl, rfl, rfl, schifferausweis_hoechstens_fuenf_jahre _⟩
+
+/-- Ergebnis zur Dauer der Aussetzung nach § 125 Abs 2 SchFG. -/
+inductive Dauer where
+  | monate (n : Nat)
+  /-- Dritter oder späterer Wiederholungsfall im Zeitraum: nicht geregelt. -/
+  | nichtGeregelt
+  /-- Hängt daran, ob nach Ablauf des Zeitraumes ein neuer beginnt. -/
+  | offen
+  /-- Die Anlässe sind nicht zeitlich geordnet. -/
+  | ungueltig
+  deriving DecidableEq, Repr
+
+instance : Verfeinerbar Dauer := Verfeinerbar.flach Dauer.offen
+
+/-- Dauer zum wievielten Anlass im Zeitraum: sechs Monate, ein Jahr, zwei Jahre. -/
+def stufe : Nat → Dauer
+  | 1 => .monate 6
+  | 2 => .monate 12
+  | 3 => .monate 24
+  | _ => .nichtGeregelt
+
+/-- Ein Schritt der Zählung mit Neubeginn: `(erster Monat des Zeitraumes, Zahl der Anlässe darin)`. -/
+def schritt (s : Nat × Nat) (m : Nat) : Nat × Nat :=
+  if m ≤ s.1 + 60 then (s.1, s.2 + 1) else (m, 1)
+
+/-- Der wievielte Anlass im Zeitraum ist `jetzt`, wenn nach Ablauf von fünf Jahren ein neuer Zeitraum beginnt? -/
+def nummerMitNeubeginn : List Nat → Nat → Nat
+  | [], _ => 1
+  | erster :: rest, jetzt => ((rest ++ [jetzt]).foldl schritt (erster, 1)).2
+
+/-- Dasselbe ohne Neubeginn: Nur im Zeitraum ab dem allerersten Anlass gibt es Wiederholungsfälle. -/
+def nummerOhneNeubeginn : List Nat → Nat → Nat
+  | [], _ => 1
+  | erster :: rest, jetzt =>
+    if jetzt ≤ erster + 60 then ((erster :: rest).filter (fun m => decide (m ≤ erster + 60))).length + 1 else 1
+
+/-- § 125 Abs 2 SchFG: Dauer der Aussetzung für den Anlass im Monat `jetzt` nach den Anlässen `fruehere`. `neubeginn`: Beginnt
+nach Ablauf des Beobachtungszeitraumes mit dem nächsten Anlass ein neuer? Wo beide Lesarten dasselbe ergeben, steht es
+auch bei offener Wertung fest. -/
+def aussetzungDauer (fruehere : List Nat) (jetzt : Nat) (neubeginn : Wertung := .offen) : Dauer :=
+  if ¬ (fruehere ++ [jetzt]).Pairwise (· ≤ ·) then .ungueltig
+  else
+    let mit_ := stufe (nummerMitNeubeginn fruehere jetzt)
+    let ohne := stufe (nummerOhneNeubeginn fruehere jetzt)
+    match neubeginn with
+    | .ja => mit_
+    | .nein => ohne
+    | .offen => if mit_ = ohne then mit_ else .offen
+
+/-- Entscheidet man die offene Wertung, ändert sich nichts Entschiedenes. -/
+theorem aussetzung_monoton (fruehere : List Nat) (jetzt : Nat) : Monoton (fun w : Wertung => aussetzungDauer fruehere jetzt w) := by
+  intro w w' h
+  rcases h with h | h
+  · subst h
+    show aussetzungDauer fruehere jetzt .offen = .offen ∨
+      aussetzungDauer fruehere jetzt .offen = aussetzungDauer fruehere jetzt w'
+    unfold aussetzungDauer
+    by_cases hg : (fruehere ++ [jetzt]).Pairwise (· ≤ ·)
+    · by_cases he : stufe (nummerMitNeubeginn fruehere jetzt) = stufe (nummerOhneNeubeginn fruehere jetzt)
+      · right; cases w' <;> simp [he]
+      · left; simp [hg, he]
+    · right; simp [hg]
+  · subst h; exact Or.inr rfl
+
+/-- Die geregelten Dauern sind 6, 12 und 24 Monate (Fallunterscheidung über `stufe`). -/
+theorem aussetzung_werte (fruehere : List Nat) (jetzt d : Nat) (w : Wertung)
+    (h : aussetzungDauer fruehere jetzt w = .monate d) : d = 6 ∨ d = 12 ∨ d = 24 := by
+  have key : ∀ n, stufe n = .monate d → d = 6 ∨ d = 12 ∨ d = 24 := by
+    intro n hn
+    unfold stufe at hn
+    split at hn <;> simp at hn <;> omega
   unfold aussetzungDauer at h
   split at h
-  · simp at h; omega
-  · split at h
-    · simp at h; omega
-    · split at h
-      · simp at h; omega
-      · simp at h; omega
+  · simp at h
+  · cases w
+    · exact key _ h
+    · exact key _ h
+    · dsimp only at h
+      split at h
+      · exact key _ h
       · simp at h
 
-/-- Grenzen des Beobachtungszeitraumes: ein Anlass im 60. Monat nach dem ersten zählt noch als erster
-Wiederholungsfall (ein Jahr), im 61. Monat beginnt ein neuer Zeitraum (sechs Monate). -/
-theorem aussetzung_neues_fenster :
-    aussetzungDauer [0] 60 = some 12 ∧ aussetzungDauer [0] 61 = some 6 := by
+/-- Beispiel zum Satz. -/
+example : (12 : Nat) = 6 ∨ (12 : Nat) = 12 ∨ (12 : Nat) = 24 :=
+  aussetzung_werte [0] 10 12 .offen (by decide)
+
+theorem schritt_im_zeitraum (l : List Nat) (e n : Nat) (h : ∀ m ∈ l, m ≤ e + 60) :
+    l.foldl schritt (e, n) = (e, n + l.length) := by
+  induction l generalizing n with
+  | nil => simp
+  | cons a t ih =>
+    have ha : a ≤ e + 60 := h a (by simp)
+    have hs : schritt (e, n) a = (e, n + 1) := by simp [schritt, ha]
+    rw [List.foldl_cons, hs, ih (n + 1) (fun m hm => h m (by simp [hm]))]
+    simp only [List.length_cons, Prod.mk.injEq, true_and]
+    omega
+
+/-- Liegt der Anlass noch im ersten Beobachtungszeitraum, kommt es auf den Neubeginn nicht an. -/
+theorem aussetzung_erster_zeitraum (erster : Nat) (rest : List Nat) (jetzt : Nat) (w : Wertung)
+    (hg : (erster :: rest ++ [jetzt]).Pairwise (· ≤ ·)) (h : jetzt ≤ erster + 60) :
+    aussetzungDauer (erster :: rest) jetzt w = stufe (rest.length + 2) := by
+  have hr : ∀ m ∈ rest, m ≤ jetzt := by
+    intro m hm
+    rw [List.cons_append, List.pairwise_cons, List.pairwise_append] at hg
+    exact hg.2.2.2 m hm jetzt (by simp)
+  have h1 : nummerMitNeubeginn (erster :: rest) jetzt = rest.length + 2 := by
+    have := schritt_im_zeitraum (rest ++ [jetzt]) erster 1 (by
+      intro m hm
+      rcases List.mem_append.1 hm with hm | hm
+      · exact Nat.le_trans (hr m hm) h
+      · simp at hm; omega)
+    simp only [nummerMitNeubeginn, this, List.length_append, List.length_singleton]
+    omega
+  have h2 : nummerOhneNeubeginn (erster :: rest) jetzt = rest.length + 2 := by
+    have hf : (erster :: rest).filter (fun m => decide (m ≤ erster + 60)) = erster :: rest := by
+      apply List.filter_eq_self.2
+      intro m hm
+      rcases List.mem_cons.1 hm with hm | hm
+      · subst hm; simp
+      · simpa using Nat.le_trans (hr m hm) h
+    simp [nummerOhneNeubeginn, h, hf]
+  unfold aussetzungDauer
+  cases w <;> simp only [hg, not_true_eq_false, h1, h2, ↓reduceIte]
+
+/-- Beispiel zum Satz: dritter Anlass im Zeitraum, zwei Jahre. -/
+example : aussetzungDauer [0, 5] 10 .offen = .monate 24 :=
+  aussetzung_erster_zeitraum 0 [5] 10 .offen (by decide) (by omega)
+
+/-- Anlässe in den Monaten 0, 70 und 75: Mit Neubeginn ist 75 der erste Wiederholungsfall des neuen Zeitraumes (ein Jahr),
+ohne Neubeginn gelten sechs Monate; bei offener Wertung offen. -/
+theorem aussetzung_neubeginn_unterschied :
+    aussetzungDauer [0, 70] 75 .ja = .monate 12 ∧ aussetzungDauer [0, 70] 75 .nein = .monate 6 ∧
+    aussetzungDauer [0, 70] 75 = .offen := by
   decide
 
-/-- Beispiele: erster Anlass (sechs Monate), zweiter Anlass im Zeitraum (ein Jahr), dritter im Zeitraum (zwei Jahre),
-und ein vierter Wiederholungsfall, den der Text nicht regelt (`none`). -/
-example : aussetzungDauer [] 10 = some 6 ∧ aussetzungDauer [0] 10 = some 12 ∧
-    aussetzungDauer [0, 5] 10 = some 24 ∧ aussetzungDauer [0, 5, 8] 10 = none := by decide
+/-- Grenzen und alle Ausgänge: erster Anlass; 60. Monat noch im Zeitraum, 61. nicht; dritter Wiederholungsfall (vierter
+Anlass) nicht geregelt; ungeordnete Eingabe. -/
+example : aussetzungDauer [] 10 = .monate 6 ∧ aussetzungDauer [0] 60 = .monate 12 ∧ aussetzungDauer [0] 61 = .monate 6 ∧
+    aussetzungDauer [0, 5, 8] 10 = .nichtGeregelt ∧ aussetzungDauer [70, 0] 75 = .ungueltig := by decide
 
 end AustrianLawLean.SchFG.Befaehigung
