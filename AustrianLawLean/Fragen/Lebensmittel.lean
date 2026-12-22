@@ -3,6 +3,7 @@ import AustrianLawLean.LMSVG.Strafrahmen
 import AustrianLawLean.LMSVG.Verfolgung
 import AustrianLawLean.LMSVG.Probenahme
 import AustrianLawLean.LMSVG.ValorisierungAllaussagen
+import AustrianLawLean.VStG.Verjaehrung
 
 /-!
 # Fragen: Lebensmittelrecht (Verbote, Strafen, Verfolgung, Probenahme, Valorisierung)
@@ -33,21 +34,35 @@ theorem frage_ohne_konservierungsstoffe :
 open AustrianLawLean.LMSVG.Strafrahmen in
 /-- **Frage:** Ich habe am 15. Juni 2021 vorsätzlich ein für den Verzehr ungeeignetes Lebensmittel in Verkehr gebracht, in Kenntnis der Rechtswidrigkeit, mit nicht unbedeutenden Folgen; es ist mein erster Verstoß. Am 9. Dezember 2026
     entscheidet die Behörde. Muss sie mindestens 700 Euro Geldstrafe verhängen? **Antwort:** Nein. Zur Tatzeit galt noch eine Mindeststrafe von 700 Euro (§ 90 Abs 1 LMSVG bis 31. 12. 2021), und der Höchstbetrag war 50 000 Euro. Seit
-    1. 1. 2022 gibt es keine Mindeststrafe mehr, der Höchstbetrag ist 35 000 Euro; da das neue Recht in der Gesamtauswirkung günstiger ist, gilt es (§ 1 Abs 2 VStG), im Modell als Dominanz von Höchst- und Mindestbetrag gelesen. Die Geldstrafe
-    liegt also zwischen null und 35 000 Euro. -/
+    1. 1. 2022 gibt es keine Mindeststrafe mehr, der Höchstbetrag ist 35 000 Euro; da das neue Recht in der Gesamtauswirkung günstiger ist, gilt es (§ 1 Abs 2 VStG), im Modell als Dominanz von Höchst- und Mindestbetrag gelesen. Ob sie überhaupt noch strafen darf, ist eine zweite Frage: Die Strafbarkeit erlischt durch Verjährung nach drei Jahren ab dem Abschluss der Tat (§ 31 Abs 2 VStG),
+    hier rechnerisch mit Ablauf des 15. Juni 2024; das ist ein Samstag, mit der Verschiebung, die der VwGH auch hier anwendet (Ra 2021/17/0092), also mit Ablauf des 17. Juni 2024. Am 9. Dezember 2026 kommt eine Strafe (dann zwischen null und 35 000 Euro) nur in Betracht, wenn das Straferkenntnis innerhalb der Frist zugestellt oder verkündet wird (VwGH Ro 2022/02/0026), dafür mindestens 906 Tage nach § 31 Abs 2 Z 1 bis 4 VStG nicht in die Frist eingerechnet werden
+    (etwa ein Strafverfahren bei Gericht wegen der Tat oder ein Verfahren vor dem Verwaltungsgerichtshof) und rechtzeitig eine Verfolgungshandlung gesetzt wurde (im Beispiel am 1. September 2021). Ohne solche Zeiten ist die Tat verjährt.
+    (Bei 905 Tagen endete die Frist am Montag, 7. Dezember 2026; bei 906 Tagen rechnerisch am Feiertag 8. Dezember, verschoben auf den 9. Dezember.) -/
 theorem frage_mindeststrafe_alttat :
-    anwendbar ⟨2021, 6, 15⟩ ⟨2026, 12, 9⟩ .abs1Lebensmittel true true false = some (.rechtDerEntscheidung ⟨0, 3_500_000⟩) := by
+    anwendbar ⟨2021, 6, 15⟩ ⟨2026, 12, 9⟩ .abs1Lebensmittel true true false = some (.rechtDerEntscheidung ⟨0, 3_500_000⟩) ∧
+    AustrianLawLean.VStG.Verjaehrung.pruefe (some AustrianLawLean.AVG.Fristen.kalender2026) { abgeschlossen := ⟨2021, 6, 15⟩ } 0 [AustrianLawLean.AVG.Fristen.tagNr 2021 9 1]
+      (AustrianLawLean.AVG.Fristen.tagNr 2024 6 17) = .nichtVerjaehrt ∧
+    AustrianLawLean.VStG.Verjaehrung.pruefe (some AustrianLawLean.AVG.Fristen.kalender2026) { abgeschlossen := ⟨2021, 6, 15⟩ } 0 [AustrianLawLean.AVG.Fristen.tagNr 2021 9 1]
+      (AustrianLawLean.AVG.Fristen.tagNr 2024 6 18) = .strafbarkeitsverjaehrt ∧
+    AustrianLawLean.VStG.Verjaehrung.pruefe (some AustrianLawLean.AVG.Fristen.kalender2026) { abgeschlossen := ⟨2021, 6, 15⟩ } 905 [AustrianLawLean.AVG.Fristen.tagNr 2021 9 1]
+      (AustrianLawLean.AVG.Fristen.tagNr 2026 12 9) = .strafbarkeitsverjaehrt ∧
+    AustrianLawLean.VStG.Verjaehrung.pruefe (some AustrianLawLean.AVG.Fristen.kalender2026) { abgeschlossen := ⟨2021, 6, 15⟩ } 906 [AustrianLawLean.AVG.Fristen.tagNr 2021 9 1]
+      (AustrianLawLean.AVG.Fristen.tagNr 2026 12 9) = .nichtVerjaehrt ∧
+    AustrianLawLean.VStG.Verjaehrung.pruefe (some AustrianLawLean.AVG.Fristen.kalender2026) { abgeschlossen := ⟨2021, 6, 15⟩ } 906 []
+      (AustrianLawLean.AVG.Fristen.tagNr 2026 12 9) = .verfolgungsverjaehrt := by
   decide
 
 open AustrianLawLean.LMSVG.Verfolgung in
 open AustrianLawLean.VStG.Verjaehrung (pruefe Ausgang) in
 open AustrianLawLean.AVG.Fristen (tagNr) in
-/-- **Frage:** Mein Betrieb hat am Mittwoch, 9. Dezember 2026, Ware mit einer unzulässigen nährwertbezogenen Angabe auf der Verpackung ausgeliefert (§ 90 Abs 3 Z 1 LMSVG). Darf die Behörde mir am Freitag, 10. Dezember 2027, noch eine
+/-- **Frage:** Mein Betrieb hat am Mittwoch, 9. Dezember 2026, Ware mit einer unzulässigen nährwertbezogenen Angabe auf der Verpackung ausgeliefert (§ 90 Abs 3 Z 1 LMSVG). Seither hat die Behörde nichts gegen mich unternommen. Darf sie mir am Freitag, 10. Dezember 2027, noch eine
     Strafverfügung ausstellen? **Antwort:** Nein. Die Tat ist mit der Auslieferung abgeschlossen (VwGH Ra 2017/10/0147), die Jahresfrist des § 90 Abs 7 LMSVG endet, wenn sie wie die des § 31 Abs 1 VStG beginnt und berechnet wird (Lesart des Modells: Abs 7 nennt keinen Beginn), am Donnerstag, 9. Dezember 2027; am 10. Dezember 2027
-    ist die Verfolgung dann verjährt. Eine Strafverfügung am 9. Dezember 2027 wäre noch rechtzeitig. Weil der letzte Tag ein Werktag ist, kommt es auf die Verschiebung nach § 33 Abs 2 AVG nicht an. -/
+    ist die Verfolgung dann verjährt. Eine Strafverfügung am 9. Dezember 2027 wäre noch rechtzeitig. Weil der letzte Tag ein Werktag ist, kommt es auf die Verschiebung nach § 33 Abs 2 AVG nicht an.
+    Anders, wenn schon vorher eine Verfolgungshandlung wegen dieser Tat gegen die Person als Beschuldigte gesetzt wurde (§ 32 Abs 2 VStG; etwa am 1. März 2027): Dann steht die Jahresfrist einer Strafverfügung am 10. Dezember 2027 nicht entgegen. -/
 theorem frage_strafverfuegung_nach_einem_jahr :
     pruefe none (tatErzeugungsbetrieb ⟨2026, 12, 9⟩) 0 [tagNr 2027 12 10] (tagNr 2028 2 1) = Ausgang.verfolgungsverjaehrt ∧
-    pruefe none (tatErzeugungsbetrieb ⟨2026, 12, 9⟩) 0 [tagNr 2027 12 9] (tagNr 2028 2 1) = Ausgang.nichtVerjaehrt := by
+    pruefe none (tatErzeugungsbetrieb ⟨2026, 12, 9⟩) 0 [tagNr 2027 12 9] (tagNr 2028 2 1) = Ausgang.nichtVerjaehrt ∧
+    pruefe none (tatErzeugungsbetrieb ⟨2026, 12, 9⟩) 0 [tagNr 2027 3 1, tagNr 2027 12 10] (tagNr 2028 2 1) = Ausgang.nichtVerjaehrt := by
   decide
 
 /-! ## Probenahme -/

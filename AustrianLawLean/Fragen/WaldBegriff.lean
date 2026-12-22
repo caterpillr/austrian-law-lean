@@ -13,10 +13,12 @@ open AustrianLawLean.ForstG.Wald
 open AustrianLawLean.ForstG.WaldAllaussagen
 
 /-- **Frage:** Mein verwilderter Streifen mit Fichten ist 8 m breit und 300 m lang (2 400 m²), grenzt aber nicht an Wald. Ist er Wald im Sinn von § 1a Abs 1 ForstG, wenn keine Ausnahme vorliegt?
-    **Antwort:** Nein. Die durchschnittliche Breite von mindestens 10 m fehlt; die große Fläche gleicht das nicht aus (`mindestmass_gdw`). Bei 10 m Breite wäre er Wald. -/
+    **Antwort:** Nein. Die durchschnittliche Breite von mindestens 10 m fehlt; die große Fläche gleicht das nicht aus (`mindestmass_gdw`). Bei 10 m Breite wäre das Mindestmaß erreicht. War der Streifen aber bisher nicht Wald und ist der Bewuchs von selbst aufgekommen, unterliegt er dem Gesetz erst, wenn die Überschirmung fünf Zehntel mit einem Bewuchs von wenigstens 3 m Höhe erreicht (§ 4 Abs 1 Z 2; für bestimmte Baumarten kann nach Abs 1a eine andere Höhe festgelegt sein; der IV. Abschnitt gilt schon ab dem Bewuchs), etwa noch nicht bei 30 % und 1 m. -/
 theorem frage_schmaler_streifen :
     waldeigenschaft true 2400 0 8 none = .keinWaldMindestmassOderBewuchs ∧
-    waldeigenschaft true 2400 0 10 none = .wald := by
+    waldeigenschaft true 2400 0 10 none = .wald ∧
+    neubewaldungUnterliegt (.naturverjuengung 30 100) 300 ⟨2026, 12, 22⟩ = false ∧
+    neubewaldungUnterliegt (.naturverjuengung 50 300) 300 ⟨2026, 12, 22⟩ = true := by
   decide
 
 /-- **Frage:** Ich habe am 29. Februar 2020 eine Wiese aufgeforstet. Unterliegt die Fläche am 28. Februar 2030 den Bestimmungen nach § 4 Abs 1 Z 1 ForstG?
