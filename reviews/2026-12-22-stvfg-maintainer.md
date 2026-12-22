@@ -40,3 +40,7 @@ Grenzsätze und werden nach `errichtung_datums_grenzen` getötet (Nachlauf über
 `alternativenTage`, `reihenfolgeEingehalten`: 37 von 37). Drei sind äquivalent: in `fristRechtzeitig` ändert `.ja` statt `.offen`
 für den Karfreitag das späteste Fristende nicht; in `wertungen` und `pruefe` sind es Vertauschungen der Argumente von
 `Wertung.und`.
+
+## Gate
+
+Volles Gate am 22. 12. 2026 auf 3cce5544: alle 18 Prüfungen grün, samt Negativkontrollen.
