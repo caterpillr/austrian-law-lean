@@ -75,3 +75,7 @@ Ergebnis keine Rolle spielen.
 Gebaut mit `--wfail` (die drei Module und die Fragen). `check_sources.sh --ohne-tests`, `zitate_gate.py`, `hinweise.py`,
 `stellen.py --streng`, `kernlogik.py`, `hash_gate.py`, `richtlinien_gate.py`, `test_richtlinien.py`, `test_ris.py`,
 `test_gesetze.py` (ohne HINWEIS zu den drei Gesetzen). Kein Gate, kein Vollbau.
+
+## Gate
+
+Volles Gate am 22. 12. 2026 auf d2bf894b (main bis 2816b80f): alle 18 Prüfungen grün, samt Negativkontrollen.
