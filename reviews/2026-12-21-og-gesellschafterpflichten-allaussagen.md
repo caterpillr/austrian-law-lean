@@ -56,5 +56,5 @@ Die Rechnung (Zinsen, Teilung, Schranken 89 bis 92 und 1 825 bis 1 827, Verjähr
 | Klasse 3: „nicht verlangt“, „ausdrücklich“, `Bool` für „unmittelbar“ | Frage auf „nicht ausdrücklich bedungen“ geändert; Annahmen im Kopf ergänzt |
 | Klasse 3: fehlende `example`s, `Exakt`-Sätze, `wettbewerb_verboten_gdw` „sondern nichtErfasst“ | nicht erledigt, steht als offener Punkt im PR-Text |
 | Klasse 4: Name `wahlmoeglichkeiten_gdw` | umbenannt in `wahlmoeglichkeiten_bei_verletzung`; `verlustersatz_keine_voraussetzung` als „ausgewiesen“; Docstring zum Karfreitag berichtigt |
-| Klasse 4: Doppelungen `zinsen_mono`, `rechtzeitig_ja_wenn_le_frueh` | nicht erledigt (offener Punkt) |
+| Klasse 4: Doppelungen `zinsen_mono`, `rechtzeitig_ja_wenn_le_frueh` | Doppelter Hilfssatz entfernt (es gilt `Grundlagen.Fristende.rechtzeitig_ja_wenn_le_frueh`); umbenannt in `og_zinsen_mono` und `ende_rechtzeitig_mono` |
 | Klasse 4: Gate `AustrianLawLean.lean`, `site/module.md` | `tools/module_erzeugen.py` im Integrationscommit |

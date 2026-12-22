@@ -1,4 +1,4 @@
-# Review UGB §§ 244 bis 246, Allaussagen zur Konzernpflicht (Branch `fleet/ugb-konzernpflicht-allaussagen`)
+# Review UGB §§ 244 bis 246, Allaussagen zur Konzernpflicht
 
 Gelesen: `AustrianLawLean/UGB/KonzernabschlussPflichtAllaussagen.lean` und `AustrianLawLean/Fragen/Konzernabschluss.lean` vollständig, dazu das Basis-Modul `AustrianLawLean/UGB/KonzernabschlussPflicht.lean` (Kopf mit den Normzitaten, alle Definitionen, `befreitNachKennzahlen`, `wirksamBefreit`) und `wennDann` in `UGB/JahresabschlussGliederung.lean`. Die Normwortlaute sind die im Kopf des Basis-Moduls zitierten (§ 244 Abs 7 Satz 2, § 245 Abs 1 Z 1 lit c und Z 2, § 246 Abs 1, 2, 4); keine RIS-Abfrage. Einzelbau `lake build AustrianLawLean.UGB.KonzernabschlussPflichtAllaussagen`: grün, ohne Warnung. Satznamen sind projektweit eindeutig. Keine Dateien geändert.
 

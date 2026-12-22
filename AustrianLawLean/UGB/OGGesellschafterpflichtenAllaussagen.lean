@@ -13,7 +13,7 @@ Fassung: wie `OGGesellschafterpflichten` (RIS, geltende Fassung vom 16. Dezember
 * **Ersatzansprüche (§ 110):** Wer unmittelbar durch die Geschäftsführung Verluste erleidet, hat den Anspruch, gleich wie die Wertung zu den untrennbaren Gefahren ausgeht
   (`verlustersatz_unmittelbar`); der Anspruch besteht genau dann, wenn eine der beiden Voraussetzungen feststeht (`verlustersatz_besteht_gdw`); jede der drei Ersatzfunktionen ist in
   der offenen Wertung monoton (`aufwendungsersatz_monoton`, `verlustersatz_monoton`, `vorschuss_monoton`).
-* **Zinsen (§§ 110 Abs 2, 111 Abs 1):** Die Zinsen wachsen mit Kapital, Satz und Tagen (`zinsen_mono`); ein volles Jahr (365 Tage) ergibt `Kapital · Satz / 10 000`
+* **Zinsen (§§ 110 Abs 2, 111 Abs 1):** Die Zinsen wachsen mit Kapital, Satz und Tagen (`og_zinsen_mono`); ein volles Jahr (365 Tage) ergibt `Kapital · Satz / 10 000`
   (`zinsen_ein_jahr`), bei höchstens 100 % und höchstens 365 Tagen nie mehr als das Kapital (`zinsen_hoechstens_kapital`). **Teilt man den Zeitraum, rundet jeder Teil für sich ab:** die Summe
   der Teile ist nie größer als die Zinsen für den ganzen Zeitraum und um höchstens einen Cent kleiner (`zinsen_teilung`; Lesart: das Gesetz sagt zur Rundung nichts, siehe
   `OGGesellschafterpflichten`). Die Tage sind über Zwischentermine additiv (`zinstage_additiv`). Ein späterer Beginn gibt nie mehr Zinsen (`verzugszinsen_beginn_spaeter`).
@@ -115,7 +115,7 @@ example : aufwendungsersatz 5000 .offen = .offen ∧ aufwendungsersatz 5000 .ja 
 /-! ## §§ 110 Abs 2 und 111 Abs 1: Zinsen -/
 
 /-- **Monotonie der Zinsen:** Mehr Kapital, ein höherer Satz und mehr Tage geben nie weniger Zinsen. -/
-theorem zinsen_mono (k k' b b' t t' : Nat) (hk : k ≤ k') (hb : b ≤ b') (ht : t ≤ t') :
+theorem og_zinsen_mono (k k' b b' t t' : Nat) (hk : k ≤ k') (hb : b ≤ b') (ht : t ≤ t') :
     zinsen k b t ≤ zinsen k' b' t' := by
   unfold zinsen
   exact Nat.div_le_div_right (Nat.mul_le_mul (Nat.mul_le_mul hk hb) ht)
@@ -165,7 +165,7 @@ theorem verzugszinsen_beginn_spaeter (v w : Verzug) (betrag bp : Nat) (zahltag :
     (h : Datum.toTag v.zinsbeginn ≤ Datum.toTag w.zinsbeginn) :
     verzugszinsen w betrag bp zahltag ≤ verzugszinsen v betrag bp zahltag := by
   unfold verzugszinsen
-  apply zinsen_mono _ _ _ _ _ _ (Nat.le_refl _) (Nat.le_refl _)
+  apply og_zinsen_mono _ _ _ _ _ _ (Nat.le_refl _) (Nat.le_refl _)
   unfold zinstage
   omega
 
@@ -303,7 +303,7 @@ example : geltendmachungBeschlossen false [(1, ⟨true, 1, .dagegen⟩), (2, ⟨
     geltendmachungBeschlossen false [(1, ⟨true, 1, .dafuer⟩), (2, ⟨true, 1, .dafuer⟩)] 1 := by decide
 
 /-- Ausgewiesen (Hilfssatz): Ist eine Frist zu einem Tag `ja` rechtzeitig, dann auch zu jedem früheren Tag; `nein` bleibt bei einem späteren Tag `nein`. -/
-theorem rechtzeitig_mono (e : Ende) (t t' : Nat) (h : t ≤ t') :
+theorem ende_rechtzeitig_mono (e : Ende) (t t' : Nat) (h : t ≤ t') :
     (e.rechtzeitig t' = .ja → e.rechtzeitig t = .ja) ∧ (e.rechtzeitig t = .nein → e.rechtzeitig t' = .nein) := by
   cases e with
   | am s =>
@@ -334,19 +334,13 @@ theorem rechtzeitig_mono (e : Ende) (t t' : Nat) (h : t ≤ t') :
           simp [h4, h5]
         · simp [h1, h3] at hh
 
-/-- Ausgewiesen (Hilfssatz): Liegt der Tag nicht nach dem frühesten möglichen Ende, ist die Handlung `ja` rechtzeitig. -/
-theorem rechtzeitig_ja_wenn_le_frueh (e : Ende) (t : Nat) (h : t ≤ e.frueh) : e.rechtzeitig t = .ja := by
-  cases e with
-  | am s => simp_all [Ende.rechtzeitig, Ende.frueh, Wertung.ofBool]
-  | offen f s => simp_all [Ende.rechtzeitig, Ende.frueh]
-
 /-- **Die Verjährungsfrist läuft nie vor dem rechnerischen Ende ab:** Bis einschließlich zum rechnerischen Ende (vor jeder Verschiebung auf einen Werktag) ist die Frist nicht abgelaufen
     (`nein`), für jedes Datum (die Definition `verjaehrungsende` rechnet mit offener Notifikation des Karfreitags; am Karfreitag selbst bleibt das Ende dort `offen`). -/
 theorem fristAbgelaufen_nein_bis_rechnerisch (rechnerisch tag : Datum) (h : Datum.toTag tag ≤ Datum.toTag rechnerisch) :
     fristAbgelaufen rechnerisch tag = .nein := by
   have h1 : Datum.toTag rechnerisch ≤ (verjaehrungsende rechnerisch).frueh :=
     Fristende.ende_frueh_nie_frueher Fristende.Regel.zivilrecht (Fristende.argKalender .offen) (Datum.toTag rechnerisch)
-  have h2 := rechtzeitig_ja_wenn_le_frueh (verjaehrungsende rechnerisch) (Datum.toTag tag) (Nat.le_trans h h1)
+  have h2 := AustrianLawLean.Grundlagen.Fristende.rechtzeitig_ja_wenn_le_frueh (verjaehrungsende rechnerisch) (Datum.toTag tag) (Nat.le_trans h h1)
   unfold fristAbgelaufen
   rw [h2]
   rfl
@@ -355,7 +349,7 @@ theorem fristAbgelaufen_nein_bis_rechnerisch (rechnerisch tag : Datum) (h : Datu
 theorem fristAbgelaufen_mono (rechnerisch tag tag' : Datum) (h : Datum.toTag tag ≤ Datum.toTag tag')
     (hja : fristAbgelaufen rechnerisch tag = .ja) : fristAbgelaufen rechnerisch tag' = .ja := by
   unfold fristAbgelaufen at *
-  have := (rechtzeitig_mono (verjaehrungsende rechnerisch) _ _ h).2
+  have := (ende_rechtzeitig_mono (verjaehrungsende rechnerisch) _ _ h).2
   cases hr : (verjaehrungsende rechnerisch).rechtzeitig (Datum.toTag tag) <;> simp_all [Wertung.nicht]
 
 /-- Ausgewiesen (Hilfssatz): `oder` ist genau dann `ja`, wenn eine Seite `ja` ist. -/

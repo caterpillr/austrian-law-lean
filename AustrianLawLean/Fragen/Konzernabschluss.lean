@@ -10,7 +10,7 @@ Die Antworten gelten im Modell (siehe Dateikopf der Module); was dem Modell als 
 namespace AustrianLawLean.Fragen.Konzernabschluss
 
 open AustrianLawLean.UGB.KonzernabschlussPflicht AustrianLawLean.UGB.KonzernabschlussPflichtAllaussagen in
-/-- **Frage:** Die Tochtergesellschaft hat ein Nennkapital von 100 Millionen Euro. Eine Minderheit hält Anteile im Wert von 1,4 Millionen Euro (1,4 %). Erreicht sie bei Sitz der Mutter in der EU die Schwelle, ab der sie die Aufstellung eines
+/-- **Frage:** Die Tochtergesellschaft hat ein Nennkapital von 100 Millionen Euro. Eine Minderheit hält Anteile mit einem anteiligen Betrag am Nennkapital von 1,4 Millionen Euro (1,4 %). Erreicht sie bei Sitz der Mutter in der EU die Schwelle, ab der sie die Aufstellung eines
     Teilkonzernabschlusses verlangen kann (§ 245 Abs 1 Z 1 lit c UGB; die Rechtzeitigkeit bleibt außer Betracht)? Und wie viel braucht sie, wenn das Nennkapital nur 5 Millionen Euro beträgt?
     **Antwort:** Ja bei 100 Millionen Euro; bei 5 Millionen Euro braucht sie 500 000 Euro (10 %). Nach dem Wortlaut genügt „10% des Nennkapitals oder den anteiligen Betrag von 1 400 000 Euro“ (Lesart: „oder“ lässt jede der
     beiden Größen genügen). Ab einem Nennkapital von 14 Millionen Euro entscheidet allein der Betrag, bis dahin allein der Hundertsatz (`schwelle_eu_ab_14_mio`, `schwelle_eu_bis_14_mio`). -/

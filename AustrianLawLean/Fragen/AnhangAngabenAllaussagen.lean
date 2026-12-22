@@ -33,7 +33,7 @@ theorem frage_kleine_ag_ereignisse :
 Wie hängen die beiden Summen zusammen?
 **Antwort:** Im Modell gilt ab sechs Jahresbeträgen: erste Summe + sechster Betrag = zweite Summe + erster Betrag (`fuenfJahresSummen_unterschied`); die zweite Summe weicht von der ersten also genau um den Unterschied zwischen sechstem und erstem Betrag ab. Eine Höchstgrenze der Abweichung gibt es nicht.
 Beispiel 1, 2, 3, 4, 5, 6, 7: Die Summen sind 15 und 20, und 15 + 6 = 20 + 1. Welche Lesart das Gesetz meint, sagt der Wortlaut nicht. -/
-theorem frage_fuenf_jahre :
+theorem frage_anhang_fuenf_jahre :
     (fuenfJahresSummen [1, 2, 3, 4, 5, 6, 7]).1 = 15 ∧ (fuenfJahresSummen [1, 2, 3, 4, 5, 6, 7]).2 = 20 ∧
     (∀ (a b c d e f : Nat) (rest : List Nat), (fuenfJahresSummen (a :: b :: c :: d :: e :: f :: rest)).1 + f =
       (fuenfJahresSummen (a :: b :: c :: d :: e :: f :: rest)).2 + a) :=

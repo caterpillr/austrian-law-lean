@@ -71,3 +71,5 @@ Keine.
 | Klasse 3: unerreichter Konstruktor, fehlende Beispiele | `gruppe_nie_kleine_ag` und Beispiele ergänzt |
 | Klasse 3: Bezugsgröße Abs 4, „soweit“ § 240 | Bleibt als Lesart des Ausgangsmoduls; Hinweis in `PR.md` |
 | Klasse 4 | Zitatform ‚…‘, „Vertrag über Waren“, Liste der Dokumentnummern, Docstring umformuliert |
+
+Nachtrag: `frage_fuenf_jahre` heißt jetzt `frage_anhang_fuenf_jahre` (Satznamen sind im Projekt eindeutig).

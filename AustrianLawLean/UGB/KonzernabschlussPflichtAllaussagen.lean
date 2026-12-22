@@ -52,7 +52,7 @@ Die Sätze zu den Schwellen ab 2024 sagen nichts darüber, ab wann die Anmerkung
 * **Feststehend schlägt offen:** Fehlt eine der fünf Voraussetzungen des § 245 Abs 2 sicher, ist die Befreiung ausgeschlossen, auch wenn die übrigen offen sind und auch wenn Abs 1 offen ist
   (`voraussetzungenAbs2_nein_gdw`, `befreiung_ausgeschlossen_bei_abs2_nein`). Hat das Mutterunternehmen sicher die Stimmrechtsmehrheit, ist die Beherrschung `ja`, gleich was bei Z 2 bis 4 offen ist
   (`beherrschung_ja_bei_mehrheit`, *ausgewiesen*).
-* **Die Privatstiftung ist der einzige Fall, in dem Wortlaut und Rechtsprechung bei der Pflicht auseinandergehen (`pflicht_unterschied_nur_privatstiftung`).** Der Wortlaut schweigt dort
+* **Im Modell gehen Wortlaut- und Rechtsprechungsfassung der Pflicht nur bei der Privatstiftung auseinander (`pflicht_unterschied_nur_privatstiftung`).** Der Wortlaut schweigt dort
   (`nichtGeregelt`), die Rechtsprechung (RS0124997) bejaht die Pflicht oder lässt sie offen, sobald nicht beide, Leitung und Beherrschung, verneint sind (`pflicht_privatstiftung_gdw`). Der Satz hängt am Modell, das den Wortlaut
   für Kapitalgesellschaften unverändert lässt.
 
