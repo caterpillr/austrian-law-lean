@@ -18,11 +18,11 @@ Keine eigene. Zur Dreijahresfrist des Abs 1 und zu Abs 1a ist im Modul `Austrian
 
 Das Modul `AustrianLawLean.VOG.Antrag` prüft `beginn` an sieben Einzelfällen und beweist drei Aussagen. Hier kommen Aussagen für **alle** Eingaben dazu (Monate als ganze Zahlen ab einem gemeinsamen Bezugspunkt, wie dort; Annahme des Moduls: „binnen drei Jahren“ heißt höchstens 36 Monate nach dem Monat der Verletzung):
 
-* **Vollständige Fallunterscheidung (`beginn_fallunterscheidung`):** `beginn` hat für jeden Antrag genau vier Zweige: fristgerecht gleich Monat der Voraussetzungen; sonst Abs 1a gleich Monat der Voraussetzungen; sonst eine Leistung der Satz-2-Liste gleich Monat nach dem Antrag; sonst `nichtGeregelt`.
+* **Vollständige Fallunterscheidung (`beginn_fallunterscheidung`):** `beginn` hat für jeden Antrag genau vier Zweige: fristgerecht gleich Monat der Voraussetzungen; sonst Abs 1a gleich Monat der Voraussetzungen (Lesart des Basismoduls: Abs 1a nennt keinen Beginn, das Modell setzt den Monat wie in Satz 1); sonst eine Leistung der Satz-2-Liste gleich Monat nach dem Antrag; sonst `nichtGeregelt`.
 * **Der Antragsmonat innerhalb der Frist ist gleichgültig (`fristgerecht_antragsmonat_gleichgueltig`):** Zwei fristgerechte Anträge zur selben Leistung mit denselben Voraussetzungen beginnen im selben Monat.
 * **Verspätet beginnt im Monat nach dem Antrag, von zwei verspäteten Anträgen beginnt der spätere nie früher (`verspaetet_beginn_nach_antrag`, `verspaetet_beginn_monoton`):** Bei verspätetem Antrag einer Leistung der Satz-2-Liste ohne Abs 1a ist der Beginn der Monat nach dem Antrag. Das gilt nur unter dieser Einschränkung; verglichen mit einem fristgerechten Antrag siehe das Gegenbeispiel unten.
 * **Abs 1a betrifft nur die Pauschale (`abs1a_nur_pauschale`, `abs1a_konkurriert_nicht_mit_satz2`):** Ist Abs 1a erfüllt, ist die Leistung die Pauschalentschädigung, und sie steht nicht in der Satz-2-Liste; beide Wege überschneiden sich im Modell nie.
-* **Die Grenze von Abs 1a liegt scharf (`abs1a_grenze`):** 36 Monate nach dem Ende des Strafverfahrens ist der Antrag noch rechtzeitig, der Monat danach nicht (bei sonst erfüllten Voraussetzungen).
+* **Die Grenze von Abs 1a im Monatsraster (`abs1a_grenze`):** 36 Monate nach dem Ende des Strafverfahrens ist der Antrag im Modell noch rechtzeitig, der Monat danach nicht (bei sonst erfüllten Voraussetzungen). Das ist die Grenze des Modells, nicht die des Gesetzes: Die drei Jahre enden an einem Tag im 36. Monat; ein Antrag später in diesem Monat ist nach dem Wortlaut verspätet, und das Modell rechnet ihn (wie bei der Frist des Abs 1 Satz 1) als rechtzeitig, weil es nur Monate kennt.
 * **`nichtGeregelt` genau dann (`nichtGeregelt_gdw`):** Verspäteter Antrag, Abs 1a nicht erfüllt und Leistung außerhalb der Satz-2-Liste (im Modell Krisenintervention, Bestattungskosten, Pauschale). **Modellgrenze:** Abs 1 Satz 4 („Anträge auf Leistungen gemäß § 4 Abs. 5 unterliegen keiner Frist“) nimmt Anträge nach § 4 Abs 5 von der Frist aus; `AustrianLawLean.VOG.Leistungen` ordnet die Krisenintervention diesem Absatz zu. `Antrag.beginn` kennt die Ausnahme nicht und gibt dafür bei Antrag nach drei Jahren `nichtGeregelt` aus; das ist hier nicht korrigiert. Der Satz sagt daher für die Krisenintervention nur, was das Modell ausgibt, nicht das Ergebnis nach dem Gesetz.
 * **Grenze der Aussage „fristgerecht nie später“ (`spaeter_antrag_kann_frueher_beginnen`):** Das Modul beweist `verspaetung_kostet_rueckwirkung` unter der Annahme, dass die Voraussetzungen schon vor dem Antrag vorlagen. Ohne sie gilt es nicht: Liegt der Monat der Voraussetzungen nach dem verspäteten Antrag, beginnt der verspätete Antrag im Modell früher als der fristgerechte (Beispiel unten). Das ist eine **Lesart, die `beginn` fest verdrahtet**: Es setzt bei verspätetem Antrag stets den Monat nach dem Antrag, auch wenn die Voraussetzungen später vorliegen. Satz 1 („von dem Monat an …, in dem die Voraussetzungen hiefür erfüllt sind“) spricht eher für den späteren der beiden Monate; der Text von Satz 2 sagt dazu nichts. Das Beispiel zeigt daher möglicherweise einen Modellfehler in `beginn` (Vorschlag für später: `.offen` oder die Lesart als Eingabe); diese Definition wurde hier nicht geändert.
 
@@ -45,7 +45,7 @@ open Leistungen Antrag
 
 /-- **Satz (für jeden Antrag, vollständige Fallunterscheidung):** `beginn` ist genau eine der vier Möglichkeiten.
     Ausgewiesen (Entfaltung von `beginn`): folgt durch Auffalten von `beginn`, der Satz macht die Rangfolge der drei Zweige
-    (Abs 1 Satz 1, Abs 1a, Abs 1 Satz 2) für jeden Antrag sichtbar. -/
+    (Abs 1 Satz 1, Abs 1a, Abs 1 Satz 2) für jeden Antrag sichtbar. Der Monat im Zweig des Abs 1a ist eine Lesart (Abs 1a nennt keinen Beginn). -/
 theorem beginn_fallunterscheidung (a : Antrag) :
     (binnenDreiJahren a.monatEreignis a.monatAntrag = true ∧ beginn a = .abMonat a.monatVoraussetzungen) ∨
     (binnenDreiJahren a.monatEreignis a.monatAntrag = false ∧ abs1aErfuellt a = true ∧
@@ -152,7 +152,7 @@ example :
     beiVerspaetungZuErbringen .pauschalentschaedigung = false := by
   decide
 
-/-- **Satz (für jeden Monat `e` des Endes des Strafverfahrens, Grenze von Abs 1a; beweist `abs1aErfuellt`, nicht `beginn`; Entfaltung, ausgewiesen):** Bei sonst erfüllten Voraussetzungen (minderjährig bei der Tat, schwere Körperverletzung bestätigt, ausdrücklich gesetzt, nicht Voreinstellung) ist der Antrag 36 Monate nach Ende des
+/-- **Satz (für jeden Monat `e` des Endes des Strafverfahrens, Grenze von Abs 1a im Monatsraster des Modells; beweist `abs1aErfuellt`, nicht `beginn`; Entfaltung, ausgewiesen):** Bei sonst erfüllten Voraussetzungen (minderjährig bei der Tat, schwere Körperverletzung bestätigt, ausdrücklich gesetzt, nicht Voreinstellung) ist der Antrag 36 Monate nach Ende des
     Strafverfahrens noch rechtzeitig, 37 Monate danach nicht (Lesart des Moduls: „binnen drei Jahren“ heißt höchstens 36 Monate). -/
 theorem abs1a_grenze (e v : Nat) :
     abs1aErfuellt { leistung := .pauschalentschaedigung, monatEreignis := 0, monatAntrag := e + 36, monatVoraussetzungen := v,

@@ -29,7 +29,7 @@ Alle Befunde gelten für die Funktionen des Basismoduls unter deren Annahmen (Be
 * **Die Seiten sind getrennt (`revisionswerber_und_traeger_nie_beide`, `revisionswerber_und_mitbeteiligter_nie_beide`):** Für jeden Ausgang, jede Kombination der Gleichstellungen nach §§ 50, 51 und für beide Werte der Art-133-Eingabe hat im
   Modell der §§ 47 bis 51 nie zugleich der Revisionswerber und der Rechtsträger oder der Revisionswerber und ein Mitbeteiligter einen Anspruch; Rechtsträger und Mitbeteiligter haben ihn dagegen immer zusammen oder gar nicht, soweit nicht Abs 4 den Rechtsträger ausschließt
   (`traeger_gdw_mitbeteiligter_ohne_art133`, `traeger_anspruch_gdw`, `mitbeteiligter_anspruch_gdw`). Das folgt aus dem Wortlaut (Aufhebung oder Sachentscheidung einerseits, Abweisung andererseits) und ist hier für alle Eingaben bewiesen.
-* **Genau wann der Anspruch besteht (`revisionswerber_anspruch_gdw`, `mitbeteiligter_anspruch_gdw`, `traeger_anspruch_gdw`):** Äquivalenzen für alle Ausgänge einschließlich der Gleichstellungen nach §§ 50 und 51, im Modell der §§ 47 bis 51 (die §§ 52 bis 59 sind nicht modelliert und könnten weitere Ansprüche begründen).
+* **Genau wann der Anspruch besteht (`revisionswerber_anspruch_gdw`, `mitbeteiligter_anspruch_gdw`, `traeger_anspruch_gdw`):** Äquivalenzen für alle Ausgänge einschließlich der Gleichstellungen nach §§ 50 und 51, im Modell der §§ 47 bis 51 (die §§ 52 bis 59 stehen in eigenen Modulen unter `VwGG/` und sind hier nicht herangezogen; sie können weitere Ansprüche geben, etwa dem Revisionswerber bei Klaglosstellung nach § 55).
 * **Abs 4 trifft nur zwei Seiten (`anspruch_ausgeschlossen_gdw`):** `ausgeschlossen` kommt genau dann vor, wenn die Art-133-Eingabe gesetzt ist und die Partei nicht Mitbeteiligter ist.
 * **Die Gleichstellungen sind stabil (`massgeblicherAusgang_idempotent`):** Wendet man sie zweimal an, ändert sich nichts mehr.
 * **Teilen (`gleicheTeile_zerlegung`, `gleicheTeile_rest_scharf`):** `n · Anteil + Rest = Betrag` und `Rest < n`; der Rest kann jeden Wert bis `n − 1` erreichen. Wer den Rest bekommt, sagt der Text nicht (Wortlautfrage des Basismoduls, bleibt offen).
@@ -73,7 +73,7 @@ example : massgeblicherAusgang (massgeblicherAusgang .zurueckziehung true false 
   massgeblicherAusgang_idempotent .zurueckziehung true false false
 
 /-- **Satz (§ 47 Abs 2 Z 1, § 50):** Der Revisionswerber hat genau dann einen Anspruch, wenn Abs 4 nicht eingreift und das Erkenntnis ganz oder teilweise aufgehoben wurde oder der Verwaltungsgerichtshof in der Sache selbst entschieden hat.
-    Eine Zurückweisung oder Zurückziehung gibt ihm nie einen Anspruch, auch nicht nach der Vorlage (§ 51 stellt sie der Abweisung gleich). -/
+    Nach den §§ 47 bis 51 gibt ihm eine Zurückweisung oder Zurückziehung nie einen Anspruch, auch nicht nach der Vorlage (§ 51 stellt sie der Abweisung gleich); die §§ 52 bis 59 (etwa die Klaglosstellung, § 55) sind hier nicht herangezogen. -/
 theorem revisionswerber_anspruch_gdw (a : Ausgang) (nachVorlage aoRevision vorverfahren art133 : Bool) :
     anspruchNach47bis51 .revisionswerber a nachVorlage aoRevision vorverfahren art133 = .besteht ↔
       (art133 = false ∧ (a = .aufhebung ∨ a = .teilaufhebung ∨ a = .sachentscheidung)) := by

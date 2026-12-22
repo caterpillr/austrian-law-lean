@@ -8,7 +8,7 @@ Dieses Modul ändert keine Definition von `StGB.Korruption`. Dort prüfen die S�
 `staffel_grenzen_intervention` und `gesamtwert_hebt` einzelne Beträge; hier stehen die Aussagen über **jeden** Wert des Vorteils und über beliebig viele Vorteile.
 
 Die Wertgrenzen der Strafrahmen (‚über 3 000, über 50 000 und über 300 000 Euro‘ (in § 304 Abs 2 „3.000 Euro übersteigenden Wert des Vorteils“), § 304 Abs 2, § 305 Abs 3, § 306 Abs 2,
-§ 307 Abs 2, § 307a Abs 2, § 307b Abs 2, § 308 Abs 3, § 309 Abs 3) stehen im Wortlaut im Kopf von `StGB.Korruption` (dort mit der Fassung geprüft); die Sätze hier legen nichts Neues aus, sie zeigen, was die
+§ 307 Abs 2, § 307a Abs 2, § 307b Abs 2; in § 308 Abs 3 und § 309 Abs 3 nur die ersten beiden Grenzen) stehen im Wortlaut im Kopf von `StGB.Korruption` (dort mit der Fassung geprüft); die Sätze hier legen nichts Neues aus, sie zeigen, was die
 dort modellierte Staffel für jeden Wert tut:
 
 * der Rahmen wechselt **genau** an den Grenzen, an keiner anderen Stelle: bei den Staffeln mit drei Stufen an 3.000, 50.000 und 300.000 Euro, bei der Staffel der Verbotenen Intervention (keine Stufe über 300.000 Euro) nur an den ersten beiden (`StGB.KorruptionAllaussagen.rahmen_wechsel_pflichtwidrig`, `rahmen_wechsel_pflichtgemaess`,

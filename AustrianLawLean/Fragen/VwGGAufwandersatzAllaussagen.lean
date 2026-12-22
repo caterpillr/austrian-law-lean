@@ -18,8 +18,8 @@ theorem frage_teilaufhebung :
     anspruchNach47bis51 .revisionswerber .teilaufhebung false false false false = .besteht := by decide
 
 /-- **Frage:** Der Revisionswerber zieht seine ordentliche Revision nach der Vorlage an den Verwaltungsgerichtshof zurück. Kann er dann Aufwandersatz verlangen, und kann ihn die Gegenseite verlangen?
-    **Antwort:** Nein für den Revisionswerber, Ja für die Gegenseite (Rechtsträger, gelesen als Partei nach § 21 Abs 1 Z 2, und Mitbeteiligte; diese Gleichsetzung ist eine Lesart, siehe `VwGG.Aufwandersatz`): Nach § 51 VwGG wird beurteilt, als wäre die Revision abgewiesen worden. Im Modell hat nie zugleich der
-    Revisionswerber und die Gegenseite einen Anspruch (`revisionswerber_und_traeger_nie_beide`, `revisionswerber_und_mitbeteiligter_nie_beide`). Annahme: kein Fall des Art 133 B-VG. -/
+    **Antwort:** Nein für den Revisionswerber (nach den §§ 47 bis 51), Ja für die Gegenseite (Rechtsträger, gelesen als Partei nach § 21 Abs 1 Z 2, und Mitbeteiligte; diese Gleichsetzung ist eine Lesart, siehe `VwGG.Aufwandersatz`): Nach § 51 VwGG wird beurteilt, als wäre die Revision abgewiesen worden. Im Modell hat nie zugleich der
+    Revisionswerber und die Gegenseite einen Anspruch (`revisionswerber_und_traeger_nie_beide`, `revisionswerber_und_mitbeteiligter_nie_beide`). Annahme: kein Fall des Art 133 B-VG und keine Klaglosstellung (§ 55 VwGG, hier nicht herangezogen). -/
 theorem frage_zurueckziehung_nach_vorlage :
     anspruchNach47bis51 .revisionswerber .zurueckziehung true false false false ≠ .besteht ∧
     anspruchNach47bis51 .parteiNachParagraph21 .zurueckziehung true false false false = .besteht ∧

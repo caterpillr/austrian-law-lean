@@ -11,7 +11,7 @@ namespace AustrianLawLean.Fragen.UnterlassungVerhinderungAllaussagen
 
 open AustrianLawLean.StGB.UnterlassungVerhinderung
 
-/-- **Frage:** Ich habe einen Diebstahl eines Bekannten (Strafdrohung bis zu sechs Monaten, 6 Monate Obergrenze) kommen sehen und nichts getan. Kann § 286 StGB überhaupt zutreffen?
+/-- **Frage:** Ich habe einen Diebstahl eines Bekannten (Strafdrohung bis zu sechs Monaten) kommen sehen und nichts getan. Kann § 286 StGB überhaupt zutreffen?
 **Antwort:** Nein, im Modell nicht. Die nicht verhinderte Tat muss mit einer ein Jahr übersteigenden Freiheitsstrafe bedroht sein; bei höchstens zwölf Monaten Obergrenze ist der Tatbestand nicht erfüllt,
 gleich wie alle anderen Merkmale ausfallen (Annahme des Ausgangsmoduls: Die Schwelle misst die Obergrenze des Strafrahmens der Tat) (`unterlassen_bis_zwoelf_kein_tatbestand`, auch bei offenen oder bejahten Merkmalen). Ab dreizehn Monaten kommt es auf die übrigen Merkmale an. -/
 theorem frage_schwelle_ein_jahr :
@@ -35,7 +35,7 @@ theorem frage_mehrere_taten_im_rausch :
   ⟨fun n => (anzahlVergehen_hoechstens_eins n).1, by decide⟩
 
 /-- **Frage:** Reichen 2,7 Promille, damit § 287 StGB (Volltrunkenheit) erfüllt ist?
-**Antwort:** Nein, nicht allein, im Modell. Die Blutalkoholkonzentration ist dort kein Eingabefeld von `Volltrunkenheit`, sondern nur ein Indiz (`indiz`): erst ab 3,0 Promille (in besonderen Fällen ab 2,5) kann die Konzentration eine volle Berauschung indizieren; das Modell nennt die Stufe ab 3,0 ‚indiziert‘ (Lesart), darunter keines (`indiz_gdw`; Modell zu RS0089898 und RS0089826, die von ‚voller Berauschung‘ bzw. Zurechnungsunfähigkeit sprechen; ihre Gleichsetzung ist eine Lesart). Der Tatbestand braucht außerdem alle vier Merkmale der Wertung
+**Antwort:** Nein, nicht allein, im Modell. Die Blutalkoholkonzentration ist dort kein Eingabefeld von `Volltrunkenheit`, sondern nur ein Indiz (`indiz`): erst ab 3,0 Promille (in besonderen Fällen ab 2,5) kann die Konzentration eine volle Berauschung indizieren; das Modell nennt die Stufe ab 3,0 ‚indiziert‘ (Lesart), von 2,5 bis unter 3,0 ‚nur in besonderen Fällen‘ und darunter ‚kein Indiz‘ (`indiz_gdw`; Modell zu RS0089898 und RS0089826, die von ‚voller Berauschung‘ bzw. Zurechnungsunfähigkeit sprechen; ihre Gleichsetzung ist eine Lesart). Der Tatbestand braucht außerdem alle vier Merkmale der Wertung
 (Rausch, überwiegende Berauschung, Ausschluss der Zurechnungsfähigkeit, Rauschtat); ohne Angaben bleibt das Ergebnis offen. -/
 theorem frage_promille_indiz :
     indiz 27 = .nurInBesonderenFaellen ∧ (∀ n : Nat, indiz n = .indiziert ↔ 30 ≤ n) ∧
