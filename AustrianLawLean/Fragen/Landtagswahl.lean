@@ -15,17 +15,18 @@ namespace AustrianLawLean.Fragen.Landtagswahl
 /-! ## Landtagswahl: Wahlrecht und Wählbarkeit -/
 
 open AustrianLawLean.SbgLTWO in
-/-- **Frage:** Ein österreichischer Staatsbürger aus Salzburg, geboren am 15. März 2010, mit Hauptwohnsitz in Salzburg. Darf er
-am 15. März 2026 bei der Landtagswahl wählen?
-    **Antwort:** Ja, er hat am Wahltag das 16. Lebensjahr vollendet (§ 20 Abs 1 LTWO 1998). Das gilt nur im Modell mit
-    Vollendung am Geburtstag, nicht am Tag davor. -/
+/-- **Frage:** Ein österreichischer Staatsbürger aus Salzburg, geboren am 15. März 2010, mit Hauptwohnsitz in Salzburg, ist
+nicht vom Wahlrecht ausgeschlossen. Ist er am 15. März 2026 zum Landtag wahlberechtigt?
+    **Antwort:** Ja, er hat am Wahltag das 16. Lebensjahr vollendet (§ 20 Abs 1 LTWO 1998), nach der Lesart, dass das Jahr mit
+Beginn des Geburtstags vollendet ist. Zum Wählen braucht er außerdem die Eintragung im Wählerverzeichnis (§ 21 Abs 1). -/
 theorem frage_sbg_wahlalter_am_wahltag :
     wahlberechtigt { mustPerson with geburt := ⟨2010, 3, 15⟩ } ⟨2026, 3, 15⟩ = true := by decide
 
 open AustrianLawLean.SbgLTWO AustrianLawLean.LTWO in
 /-- **Frage:** Ein österreichischer Staatsbürger über 18 mit Hauptwohnsitz in Salzburg wurde von einem inländischen Gericht
 wegen einer vorsätzlichen, von Amts wegen zu verfolgenden Tat rechtskräftig zu sechs Monaten und einem Tag unbedingter
-Freiheitsstrafe verurteilt. Der Ausschluss läuft noch, die Rechtsfolgen sind weder erloschen noch nachgesehen. Ist er
+Freiheitsstrafe verurteilt. Der Ausschluss besteht am Stichtag und am Wahltag, der Eintritt der Rechtsfolgen ist nicht ausgeschlossen, sie sind weder
+erloschen noch nachgesehen. Ist er
 wählbar?
     **Antwort:** Nein. Die Strafe übersteigt sechs Monate (§ 37 Abs 1 und Abs 2 Z 1 LTWO 1998). Wann der Ausschluss endet,
 ist Tatsache im Modell. -/
@@ -41,9 +42,9 @@ theorem frage_sbg_teilbedingt_offen :
 
 open AustrianLawLean.TirLTWO in
 /-- **Frage:** Eine österreichische Staatsbürgerin über 18, nicht ausgeschlossen, lebt seit 24 Monaten in Deutschland; ihren
-Hauptwohnsitz hatte sie vor dem Wegzug in Tirol, in Tirol hat sie keinen mehr. Darf sie bei der Landtagswahl wählen, und
-darf sie sich aufstellen lassen?
-    **Antwort:** Ja, sie darf wählen (§ 2 Abs 1 lit b TLWO 2017, höchstens zehn Jahre); nein, sie ist nicht wählbar (§ 3
+Hauptwohnsitz hatte sie vor dem Wegzug in Tirol, in Tirol hat sie keinen mehr. Ist sie zum Landtag wahlberechtigt, und
+ist sie wählbar?
+    **Antwort:** Ja, sie ist wahlberechtigt (§ 2 Abs 1 lit b TLWO 2017, höchstens zehn Jahre); nein, sie ist nicht wählbar (§ 3
 verlangt den Hauptwohnsitz in Tirol). -/
 theorem frage_tir_auslaender_wahlrecht_ohne_wahlbarkeit :
     wahlberechtigt (auslandPerson 24) ⟨2026, 3, 15⟩ = true ∧ waehlbar (auslandPerson 24) ⟨2026, 3, 15⟩ = .nein := by
@@ -51,7 +52,7 @@ theorem frage_tir_auslaender_wahlrecht_ohne_wahlbarkeit :
 
 open AustrianLawLean.KtnLWO in
 /-- **Frage:** Ein österreichischer Staatsbürger über 16 ist nicht vom Wahlrecht ausgeschlossen; er zog vor dem Stichtag von
-Kärnten nach Wien. Darf er bei der Kärntner Landtagswahl wählen?
+Kärnten nach Wien. Ist er zum Kärntner Landtag wahlberechtigt?
     **Antwort:** Nein, § 17 Abs 1 K-LTWO verlangt den Hauptwohnsitz in Kärnten und nennt keinen Auslandsfall (Lesart: die
 Aufzählung ist abschließend). -/
 theorem frage_ktn_wegzug_kein_wahlrecht :

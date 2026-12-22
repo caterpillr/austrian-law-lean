@@ -37,11 +37,13 @@ dieser Ordnung auslegt. Die Modelle dieser Datei sind der Gesetzeswortlaut.
 Gegenlesart des Ablaufs zeigt `sbg_wahlalter_gegenlesart`. (2) Für das Wahlrecht sind die Voraussetzungen außer dem Alter zum
 Stichtag zu beurteilen (§ 20 Abs 2). Für die Wählbarkeit nennt § 37 Abs 1 den Stichtag bei der Staatsbürgerschaft; ob er auch
 für den Hauptwohnsitz gilt, ist offen (`wohnsitzWaehlbar`, `sbg_zuzug_offen`). (3) Die Auslandszeit zählt seit der Verlegung
-des Hauptwohnsitzes, in Monaten und Tagen. (4) „Ausschluss vom Wahlrecht“ (§ 20 Abs 1 Einleitung) ist Tatsache.
+des Hauptwohnsitzes, in Monaten und Tagen. (4) „Ausschluss vom Wahlrecht“ (§ 20 Abs 1 Einleitung) ist Tatsache. (5) Für den Ausschluss von der Wählbarkeit nennt
+§ 37 keinen Zeitpunkt; das Modell vergleicht Stichtag und Wahltag (`sbg_ausschluss_endet_vor_wahl_offen`). (6) Der Satz
+zum Ende nach sechs Monaten steht in Abs 1; dass er auch für Abs 2 Z 3 gilt, liegt in der Tatsache je Urteil (Lesart).
 
 ## Nicht modelliert
 
-Der Stichtag (§ 4) und die Wählerevidenz (§§ 19 bis 30), die Wahlkarte (§§ 34 bis 36), die Voraussetzungen des Ausschlusses
+Der Stichtag (§ 4) und die Wählerevidenz (§§ 22a bis 30), das Begehren auf Aufnahme ins Wählerverzeichnis, wenn der Ausschluss vom Wahlrecht nach dem Stichtag endet (§ 22 Abs 2), die Wahlkarte (§§ 34 bis 36), die Voraussetzungen des Ausschlusses
 vom Wahlrecht (§ 22), die Sechs-Monats-Frist des § 37 Abs 1 (Tatsache als Eingabe).
 
 -/
@@ -58,14 +60,21 @@ open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertu
 structure Urteil where
   /-- Die Verurteilung. -/
   verurteilung : Verurteilung
-  /-- Der Ausschluss für dieses Urteil läuft am Tag der Wahl noch (Vollzug oder Sechs-Monats-Frist). -/
-  laeuft : Bool
+  /-- Der Ausschluss für dieses Urteil besteht am Stichtag (Vollzug oder Sechs-Monats-Frist). -/
+  laeuftAmStichtag : Bool
+  /-- Der Ausschluss für dieses Urteil besteht am Tag der Wahl. -/
+  laeuftAmWahltag : Bool
   /-- Eintritt der Rechtsfolgen nach anderen Gesetzen ausgeschlossen, erloschen oder nachgesehen (§ 37 Abs 2 Satz 1). -/
   rechtsfolgenEntfallen : Bool
 
 /-- § 37 Abs 2 Satz 1: Entfallen die Rechtsfolgen, schließt das Urteil auch nicht von der Wählbarkeit aus. -/
-def urteilsListe (urteile : List Urteil) : List (Verurteilung × Bool) :=
-  urteile.map fun u => (u.verurteilung, u.laeuft && !u.rechtsfolgenEntfallen)
+def urteilsListe (laeuft : Urteil → Bool) (urteile : List Urteil) : List (Verurteilung × Bool) :=
+  urteile.map fun u => (u.verurteilung, laeuft u && !u.rechtsfolgenEntfallen)
+
+/-- § 37 nennt für den Ausschluss keinen Zeitpunkt: Stichtag und Wahltag sind zwei Lesarten. -/
+def ausschluss (urteile : List Urteil) : Wertung :=
+  lesarten (wahlbarkeitsAusschluss (urteilsListe (·.laeuftAmStichtag) urteile))
+    (wahlbarkeitsAusschluss (urteilsListe (·.laeuftAmWahltag) urteile))
 
 /-- Tatsachen über eine Person. Alle Felder sind Pflicht; es gibt keine stillen Voreinstellungen. -/
 structure Person where
@@ -85,8 +94,8 @@ structure Person where
   auslandDauer : Dauer
   /-- Ausschluss vom Wahlrecht (Tatsache, nicht modelliert im Einzelnen). -/
   wahlrechtAusgeschlossen : Bool
-  /-- Gerichtliche Verurteilungen (§ 37 Abs 1 Satz 2, Abs 2), je Urteil mit der Tatsache, dass sein Ausschluss am Tag der
-  Wahl noch läuft. Eingabe nur für Urteile mit Vorsatz, Offizialdelikt, inländischem Gericht und Rechtskraft. -/
+  /-- Gerichtliche Verurteilungen (§ 37), je Urteil mit den Tatsachen zu Stichtag und Wahltag. Eingabe nur für Urteile mit
+  Vorsatz, Offizialdelikt, inländischem Gericht und Rechtskraft, ohne Widerruf der Nachsicht. -/
   urteile : List Urteil
 
 /-- § 20 Abs 1 Z 2 Satz 2: Auslandsfall besteht für die Dauer des Aufenthaltes, längstens zehn Jahre (120 Monate, kein Tag mehr). -/
@@ -108,7 +117,7 @@ def wohnsitzWaehlbar (p : Person) : Wertung :=
 Wahl, und kein Ausschluss durch Verurteilung. Die Auslandsregel des § 20 gilt hier nicht. -/
 def waehlbar (p : Person) (wahltag : Datum) : Wertung :=
   if Datum.vollendetAmAnfang p.geburt wahltag 18 && p.staatsbuergerschaft then
-    und (wohnsitzWaehlbar p) (nicht (wahlbarkeitsAusschluss (urteilsListe p.urteile)))
+    und (wohnsitzWaehlbar p) (nicht (ausschluss p.urteile))
   else .nein
 
 /-- Beispielperson ohne Besonderheiten (Muster für Sätze und Fragen). -/
@@ -168,12 +177,12 @@ theorem sbg_ohne_wohnsitz_nicht_waehlbar (p : Person) (wahltag : Datum) (h1 : p.
   unfold waehlbar
   split
   · simp only [wohnsitzWaehlbar, h1, h2]
-    cases wahlbarkeitsAusschluss (urteilsListe p.urteile) <;> rfl
+    cases ausschluss p.urteile <;> rfl
   · rfl
 
 /-- Person mit einem Urteil, dessen Ausschluss noch läuft. -/
 def verurteiltPerson (u : Verurteilung) : Person :=
-  { mustPerson with urteile := [⟨u, true, false⟩] }
+  { mustPerson with urteile := [⟨u, true, true, false⟩] }
 
 /-- Sechs Monate und ein Tag unbedingt machen bei laufendem Ausschluss unwählbar, sechs Monate nicht; teilbedingt
 bleibt offen. -/
@@ -190,6 +199,13 @@ theorem sbg_zuzug_offen :
 
 /-- Entfallen die Rechtsfolgen (§ 37 Abs 2 Satz 1), ist die Person trotz der Strafe wählbar. -/
 theorem sbg_rechtsfolgen_entfallen :
-    waehlbar { mustPerson with urteile := [⟨strafe .unbedingt 8, true, true⟩] } ⟨2026, 3, 15⟩ = .ja := by decide
+    waehlbar { mustPerson with urteile := [⟨strafe .unbedingt 8, true, true, true⟩] } ⟨2026, 3, 15⟩ = .ja := by decide
+/-- Endet der Ausschluss zwischen Stichtag und Wahltag, hängt die Wählbarkeit an der Lesart: offen. -/
+theorem sbg_ausschluss_endet_vor_wahl_offen :
+    waehlbar { mustPerson with urteile := [⟨strafe .unbedingt 8, true, false, false⟩] } ⟨2026, 3, 15⟩ = .offen := by decide
+/-- Am Tag vor dem 16. Geburtstag nicht wahlberechtigt, am Geburtstag schon; am Tag vor dem 18. nicht wählbar. -/
+theorem sbg_wahlalter_entscheidung :
+    wahlberechtigt mustPerson ⟨2016, 5, 31⟩ = false ∧ wahlberechtigt mustPerson ⟨2016, 6, 1⟩ = true ∧
+      waehlbar mustPerson ⟨2018, 5, 31⟩ = .nein ∧ waehlbar mustPerson ⟨2018, 6, 1⟩ = .ja := by decide
 
 end AustrianLawLean.SbgLTWO

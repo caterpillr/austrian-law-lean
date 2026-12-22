@@ -40,8 +40,11 @@ Modell prüft sie nicht. Eine fahrlässige Tat, eine Privatanklage oder ein ausl
 Eingabe kommen. (2) Jede Verurteilung wird für sich an den Grenzen gemessen; mehrere Freiheitsstrafen werden nicht
 zusammengezählt. Der Wortlaut nennt „einer oder mehrerer“ Handlungen, die zu einer Freiheitsstrafe führen; die Lesart
 ist hier gewählt (`zwei_urteile_nicht_zusammen` zeigt den Unterschied). (3) Die Dauer wird so eingegeben, wie das Urteil
-sie ausspricht: volle Monate und zusätzliche Tage (`Dauer`, höchstens 30 Tage). (4) Ob der Ausschluss für ein Urteil am
-Tag der Wahl noch läuft, ist je Urteil eine Tatsache (Paar mit dem Wahrheitswert).
+sie ausspricht: volle Monate und zusätzliche Tage (`Dauer`, höchstens 30 Tage). (4) Ob der Ausschluss für ein Urteil im
+maßgeblichen Zeitpunkt besteht, ist je Urteil eine Tatsache (Paar mit dem Wahrheitswert). Tirol nennt den Stichtag (§ 3
+Satz 2); Salzburg und Kärnten nennen beim Ausschluss keinen Zeitpunkt, dort vergleicht das Modell Stichtag und Wahltag
+(`lesarten`). (5) Eine bedingte Nachsicht ist nicht widerrufen; nach einem Widerruf tritt der Ausschluss nach Tirol § 4
+Abs 4 und Kärnten § 39 Abs 2 ein, das bildet das Modell nicht ab.
 
 ## Nicht modelliert
 
@@ -96,8 +99,11 @@ def schliesstAus (v : Verurteilung) : Wertung :=
     | .bedingt => ofBool (v.dauer.uebersteigt 12)
     | .teilbedingt => if v.dauer.uebersteigt 6 then .offen else .nein
 
+/-- Zwei Lesarten eines Zeitpunkts: Stimmen sie überein, gilt ihr Ergebnis, sonst `offen`. -/
+def lesarten (a b : Wertung) : Wertung := if a = b then a else .offen
+
 /-- Ist die Wählbarkeit durch die Urteile ausgeschlossen? Jedes Urteil ist ein Paar aus der Verurteilung und der
-Tatsache, dass sein Ausschluss am Tag der Wahl noch läuft (Vollzug oder Sechs-Monats-Frist, für dieses Urteil). Die
+Tatsache, dass sein Ausschluss im maßgeblichen Zeitpunkt besteht (Vollzug oder Sechs-Monats-Frist, für dieses Urteil). Die
 laufenden Urteile werden nach Kleene mit „oder“ verbunden. -/
 def wahlbarkeitsAusschluss : List (Verurteilung × Bool) → Wertung
   | [] => .nein
@@ -135,7 +141,7 @@ theorem zwei_urteile_nicht_zusammen :
     wahlbarkeitsAusschluss [(strafe .unbedingt 4, true), (strafe .unbedingt 4, true)] = .nein ∧
       schliesstAus (strafe .unbedingt 8) = .ja := by decide
 
-/-- Länger schadet nie (unbedingte Strafe, volle Monate). -/
+/-- Länger hilft nie (unbedingte Strafe): Schließt eine Dauer aus, schließt auch eine mit mehr vollen Monaten aus. -/
 theorem unbedingt_mono (m m' : Nat) (t : Fin 31) (h : m ≤ m') (hm : schliesstAus (strafe .unbedingt m t) = .ja) :
     schliesstAus (strafe .unbedingt m' t) = .ja := by
   have key : ∀ k, schliesstAus (strafe .unbedingt k t) = .ja ↔ (6 < k ∨ (k = 6 ∧ 0 < t.val)) := by

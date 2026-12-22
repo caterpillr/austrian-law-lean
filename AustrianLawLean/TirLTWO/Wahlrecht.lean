@@ -8,7 +8,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht in der geltenden Fassung am 21. Dezember 2026 (Gesamtfassung), CC BY 4.0. Tiroler
 Landtagswahlordnung 2017 – TLWO 2017, LGBl. Nr. 74/2017 (Gesetzesnummer `20000686`). Dokumentnummern (NOR): § 2 `LTI40039983`,
-§ 3 `LTI40039984`, § 4 `LTI40055492`. Für § 2 Abs 2 und § 4 Abs 1 keine eigene Dokumentnummer geprüft.
+§ 3 `LTI40039984`, § 4 `LTI40055492`. § 2 Abs 2 steht in `LTI40039983`, § 4 Abs 1 in `LTI40055492`.
 
 Zitate (wörtlich):
 * **§ 2 Abs 1 lit a und b:** „a) österreichische Staatsbürger, die in Tirol ihren Hauptwohnsitz haben, spätestens am Tag der Wahl das 16. Lebensjahr vollendet haben und vom Wahlrecht nicht ausgeschlossen sind, und b) österreichische Staatsbürger, die vor der Verlegung ihres Hauptwohnsitzes in das Ausland diesen in Tirol hatten, spätestens am Tag der Wahl das 16. Lebensjahr vollendet haben und vom Wahlrecht nicht ausgeschlossen sind, für die Dauer ihres Aufenthaltes im Ausland, längstens aber für zehn Jahre.“
@@ -33,13 +33,14 @@ auslegt. Die Modelle dieser Datei sind der Gesetzeswortlaut.
 ## Annahmen (Lesarten)
 
 (1) Das Wahlalter am Tag der Wahl wird nach dem Beginn des Geburtstags beurteilt (`Datum.vollendetAmAnfang`, § 903 ABGB).
-(2) Die übrigen Voraussetzungen sind Tatsachen zum Stichtag. (3) Die Auslandszeit zählt seit der
+(2) Die übrigen Voraussetzungen, auch der Ausschluss von der
+Wählbarkeit, sind Tatsachen zum Stichtag (§ 2 Abs 2, § 3 Satz 2). (3) Die Auslandszeit zählt seit der
 Verlegung des Hauptwohnsitzes, in Monaten und Tagen. (4) Der Ausschluss vom Wahlrecht nach § 4 Abs 1 (über § 22 NRWO) ist Tatsache.
 
 ## Nicht modelliert
 
 Der Stichtag selbst (nicht gelesen), die
-Wählerevidenz für Wahlberechtigte im Ausland (§ 5 ff), die Wahlkarte, der Widerruf der bedingten Nachsicht (§ 4 Abs 4
+Wählerevidenz für Wahlberechtigte im Ausland (§ 17), das Begehren auf Aufnahme ins Wählerverzeichnis, wenn der Ausschluss vom Wahlrecht nach dem Stichtag endet (§ 4 Abs 2), die Wahlkarte, der Widerruf der bedingten Nachsicht (§ 4 Abs 4
 letzter Satz), die Vorhaft-Regel (Tatsache als Eingabe).
 
 -/
@@ -68,8 +69,9 @@ structure Person where
   auslandDauer : Dauer
   /-- Ausschluss vom Wahlrecht nach § 4 Abs 1 (Tatsache). -/
   wahlrechtAusgeschlossen : Bool
-  /-- Gerichtliche Verurteilungen (§ 4 Abs 3), je Urteil mit der Tatsache, dass sein Ausschluss am Tag der Wahl noch läuft
-  (§ 4 Abs 4). Eingabe nur für Urteile mit Vorsatz, Offizialdelikt, inländischem Gericht und Rechtskraft. -/
+  /-- Gerichtliche Verurteilungen (§ 4 Abs 3), je Urteil mit der Tatsache, dass sein Ausschluss am Stichtag
+  besteht (§ 3 Satz 2, § 4 Abs 4). Eingabe nur für Urteile mit Vorsatz, Offizialdelikt, inländischem Gericht und Rechtskraft,
+  ohne Widerruf der Nachsicht. -/
   urteile : List (Verurteilung × Bool)
 
 /-- § 2 Abs 1 lit b: Auslandsfall für die Dauer des Aufenthaltes, längstens zehn Jahre (120 Monate, kein Tag mehr). -/
@@ -153,5 +155,9 @@ theorem tir_ausschluss_beispiel :
       waehlbar (verurteiltPerson (strafe .unbedingt 6)) ⟨2026, 3, 15⟩ = .ja ∧
       waehlbar (verurteiltPerson (strafe .teilbedingt 8)) ⟨2026, 3, 15⟩ = .offen := by
   decide
+/-- Am Tag vor dem 16. Geburtstag nicht wahlberechtigt, am Geburtstag schon; am Tag vor dem 18. nicht wählbar. -/
+theorem tir_wahlalter_entscheidung :
+    wahlberechtigt mustPerson ⟨2016, 5, 31⟩ = false ∧ wahlberechtigt mustPerson ⟨2016, 6, 1⟩ = true ∧
+      waehlbar mustPerson ⟨2018, 5, 31⟩ = .nein ∧ waehlbar mustPerson ⟨2018, 6, 1⟩ = .ja := by decide
 
 end AustrianLawLean.TirLTWO
