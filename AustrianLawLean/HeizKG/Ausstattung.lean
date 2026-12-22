@@ -28,7 +28,7 @@ Zitate:
 * **§ 8 HeizKG:**
   * § 8 Abs 1: „Der Abgeber hat ein Stammblatt über die für die Ermittlung der Verbrauchsanteile notwendigen Daten zu führen.“ „Das Stammblatt hat insbesondere die wesentlichen Merkmale der wärmetechnischen Ausgestaltung des Gebäudes, der Gestaltung der gemeinsamen Versorgungsanlage und der Heiz- oder Kühlsysteme zu enthalten.“ „Die Angabe bezüglich der Heiz- oder Kühlsysteme entfällt bei der Ausstattung mit Zählern.“
   * § 8 Abs 2 (die RIS-Anmerkung zum Wort „Abgebers“ ausgelassen): „Bedient sich der Abgeber zur Abrechnung der Wärme oder Kälte eines besonders darauf ausgerichteten Unternehmens, so hat dieses anstelle des Abgebers“ „nicht nur aus Anlaß der Auftragsübernahme, sondern auch für jede Abrechnungsperiode zu prüfen, ob die Voraussetzungen für die Verbrauchsermittlung im Sinn des § 5 gegeben sind.“ „Der Abgeber hat dem Abrechnungsunternehmen das Stammblatt als Grundlage für dessen Tätigkeit zur Verfügung zu stellen.“
-* **Anwendungszeitpunkt (§ 29 Abs 1e HeizKG, hier nur umschrieben, Paket 2):** Die §§ 5, 6, 7 Abs 1 und 8 in der Fassung
+* **Anwendungszeitpunkt (§ 29 Abs 1e HeizKG, gerechnet in `HeizKG.Uebergang`):** Die §§ 5, 6, 7 Abs 1 und 8 in der Fassung
   BGBl. I Nr. 101/2021 gelten seit dem 5. Juni 2021 (mit Ablauf des Tages der Kundmachung).
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
@@ -131,11 +131,13 @@ def untauglich (ueberwiegendBeeinflussbar technischUntauglich : Wertung) : Wertu
   Wertung.oder (Wertung.nicht ueberwiegendBeeinflussbar) technischUntauglich
 
 /-- § 5 Abs 4: Unwirtschaftlichkeit liegt jedenfalls vor, wenn die laufenden Kosten die Energiekosten
-    übersteigen (`jedenfallsUnwirtschaftlich`); sonst zählt die Wertung.
+    übersteigen (`jedenfallsUnwirtschaftlich`, seit 5. Juni 2021); sonst zählt die Wertung.
 
     @key p5/abs4 -/
-def unwirtschaftlich (laufendeMesskosten energiekosten : Nat) (sonstUnwirtschaftlich : Wertung) : Wertung :=
-  if jedenfallsUnwirtschaftlich laufendeMesskosten energiekosten then .ja else sonstUnwirtschaftlich
+def unwirtschaftlich (entscheidung : Datum) (laufendeMesskosten energiekosten : Nat) (sonstUnwirtschaftlich : Wertung) :
+    Wertung :=
+  if jedenfallsUnwirtschaftlich entscheidung laufendeMesskosten energiekosten = some true then .ja
+  else sonstUnwirtschaftlich
 
 /-- § 5 Abs 2: Der Ausspruch auf Antrag, wenn die Erfassung unwirtschaftlich oder untauglich ist. Ein Grund
     genügt; ist keiner feststehend gegeben, wird nichts ausgesagt (`nichtGeregelt`), bei einem offenen Grund
@@ -158,9 +160,9 @@ theorem kein_ausspruch_ohne_antrag (u v : Wertung) : ausspruch ⟨2025, 1, 1⟩ 
     andere Wertung offen ist. Genau gleiche Kosten genügen nicht. Der Tag vor dem 5. Juni 2021 ist altes Recht. -/
 theorem ausspruch_jedenfalls :
     ausspruch ⟨2025, 1, 1⟩ true .offen (untauglich .nein .offen) = .nachFlaeche ∧
-    ausspruch ⟨2025, 1, 1⟩ true (unwirtschaftlich 101 100 .offen) .offen = .nachFlaeche ∧
-    ausspruch ⟨2025, 1, 1⟩ true (unwirtschaftlich 100 100 .offen) (untauglich .ja .nein) = .offen ∧
-    ausspruch ⟨2025, 1, 1⟩ true (unwirtschaftlich 100 100 .nein) (untauglich .ja .nein) = .nichtGeregelt ∧
+    ausspruch ⟨2025, 1, 1⟩ true (unwirtschaftlich ⟨2025, 1, 1⟩ 101 100 .offen) .offen = .nachFlaeche ∧
+    ausspruch ⟨2025, 1, 1⟩ true (unwirtschaftlich ⟨2025, 1, 1⟩ 100 100 .offen) (untauglich .ja .nein) = .offen ∧
+    ausspruch ⟨2025, 1, 1⟩ true (unwirtschaftlich ⟨2025, 1, 1⟩ 100 100 .nein) (untauglich .ja .nein) = .nichtGeregelt ∧
     ausspruch ⟨2021, 6, 4⟩ true .ja .ja = .altesRecht ∧ ausspruch ⟨2021, 6, 5⟩ true .ja .ja = .nachFlaeche := by
   decide
 
