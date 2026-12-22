@@ -49,7 +49,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 106 (1 Tr
 * § 107 Abs 2: Wer „die Gesellschaft vertreten soll“, ergibt sich aus dem Gesellschaftsvertrag und § 125; das Modell nimmt das Merkmal als Eingabe je Gesellschafter.
 * § 108: „nur insoweit“: Der Satz erfasst die §§ 109 bis 122. Für andere Vorschriften (etwa § 124 Abs 1 mit eigener Klausel zum Vorrang des Gesellschaftsvertrags) sagt § 108 nichts; `OGAnmeldungBeteiligung.quelleP108` gibt dort `none` (`Option.none`). Einzelne Vorschriften des Bereichs schließen Abweichungen selbst aus (etwa § 109 Abs 4 Satz 3, § 117 Abs 2 Satz 2, § 118 Abs 2): das ist eine feststehende Eingabe.
 * § 109 Abs 1 Satz 1 und 2: Ein Arbeitsgesellschafter, dem der Gesellschaftsvertrag keinen Kapitalanteil zubilligt, hat keinen bestimmten Wert der Einlage. Der Text sagt nicht, ob dann Satz 1 mit dem Wert null (kein Anteil) oder Satz 2 („im Zweifel“ gleiche Teile) gilt. Das Modell gibt `offen`, solange ein Beitrag keinen bestimmten Wert hat (`OGAnmeldungBeteiligung.og_anmeldung_beteiligung_beispiele`); sind alle Werte null, gilt Satz 2 (gleiche Teile).
-* § 109 Abs 4 Satz 1: „Im Verhältnis ihrer Kapitalanteile“ rechnet das Modell ganzzahlig und rundet je Anteil ab; ein Rest bleibt unverteilt (der Text nennt keine Rundungsregel).
+* § 109 Abs 4 Satz 1: „Im Verhältnis ihrer Kapitalanteile“ rechnet das Modell ganzzahlig und rundet je Anteil ab; ein Rest bleibt unverteilt (der Text nennt keine Rundungsregel). Ergeben die Kapitalanteile zusammen null und ist ein Betrag zu verteilen, ist die Verteilung `offen`.
 * § 109 Abs 4 Satz 2: „innerhalb angemessener Frist“ ist eine Wertung; „kann“ gibt das Recht zum Austritt oder die Möglichkeit der Klage, nicht ihr Gelingen. Das Modell gibt Voraussetzungen, keine Entscheidung des Gerichts.
 * § 109 Abs 3 und 4: „Auch ohne Vereinbarung im Gesellschaftsvertrag“ setzt voraus, dass der Gesellschaftsvertrag Nachschüsse vorsehen kann; das Modell nimmt an, dass eine vertragliche Nachschusspflicht besteht (und gilt), wenn sie vereinbart ist.
 
@@ -67,6 +67,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 106 (1 Tr
 ## Mutationstest
 
 Geprüft am 16. Dezember 2026 mit `tools/mutiere.py`: 98 Mutanten, 86 gültig, 85 getötet, 1 überlebt, 12 ungültig. Der Überlebende vertauscht die Argumente von `Wertung.und` in `nachschusspflicht` und ist gleichwertig (kommutativ). Für `alleHabenAngemeldet`, `zeichnungspflichtige`, `massgeblich`, `beteiligungMitAbrede` und `stichtagAuseinandersetzung` gab es keinen gültigen Werkzeug-Mutanten; Handmutanten (`all` zu `any`, Filter umgekehrt, Vorrang des Vertrags entfernt, Abrede ignoriert, Stichtag auf den Austrittstag) werden von den zugehörigen Beispielsätzen getötet. Der Satz `arbeitsgesellschafter_ohne_anteil_offen` bindet einen Sonderfall (die Rechenregel prüft `og_anmeldung_beteiligung_beispiele`). Ungültige Mutanten übersetzen nicht und zählen nicht.
+
+Nachtrag 22. Dezember 2026 (geändert: `nachschussVerteilung`): nur diese erneut mutiert, 8 Mutanten, 7 gültig, 7 getötet, 0 überlebt, 1 ungültig.
 
 ## Nicht modelliert
 
@@ -331,13 +333,25 @@ theorem og_anmeldung_nachschuss_beispiele :
     nachschusspflicht true .nein .nein = .besteht ∧ nachschusspflicht true .ja .nein = .besteht := by
   decide
 
-/-- Abs 4 Satz 1: Die beschlossenen Nachschüsse verteilen sich im Verhältnis der Kapitalanteile (ganzzahlig abgerundet; ein Rest bleibt unverteilt). -/
-def nachschussVerteilung (betrag : Nat) (kapitalanteile : List Nat) : List Nat :=
-  kapitalanteile.map (fun k => betrag * k / kapitalanteile.sum)
+/-- Das Ergebnis der Verteilung der Nachschüsse. -/
+inductive Nachschussverteilung where
+  /-- Die Beträge je Gesellschafter. -/
+  | zugewiesen (betraege : List Nat)
+  /-- Ein Betrag ist zu verteilen, aber die Kapitalanteile ergeben zusammen null: Es gibt kein Verhältnis. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- Abs 4 Satz 1: Die beschlossenen Nachschüsse verteilen sich im Verhältnis der Kapitalanteile (ganzzahlig abgerundet; ein Rest aus dem Abrunden bleibt unverteilt). Ist ein Betrag
+    zu verteilen und die Summe der Kapitalanteile null, gibt es kein Verhältnis (`offen`). -/
+def nachschussVerteilung (betrag : Nat) (kapitalanteile : List Nat) : Nachschussverteilung :=
+  if decide (0 < betrag) && kapitalanteile.sum == 0 then .offen
+  else .zugewiesen (kapitalanteile.map (fun k => betrag * k / kapitalanteile.sum))
 
 theorem nachschuss_verteilung_beispiele :
-    nachschussVerteilung 1000 [60, 40] = [600, 400] ∧ nachschussVerteilung 100 [1, 1, 1] = [33, 33, 33] ∧
-    nachschussVerteilung 100 [] = [] := by
+    nachschussVerteilung 1000 [60, 40] = .zugewiesen [600, 400] ∧ nachschussVerteilung 100 [1, 1, 1] = .zugewiesen [33, 33, 33] ∧
+    -- Gewichtssumme null: mit Betrag offen, ohne Betrag ist nichts zu verteilen
+    nachschussVerteilung 100 [] = .offen ∧ nachschussVerteilung 1 [0, 0] = .offen ∧
+    nachschussVerteilung 0 [0, 0] = .zugewiesen [0, 0] := by
   decide
 
 /-- Abs 4 Satz 2: Ein Gesellschafter, der dem Beschluss nicht zugestimmt und den Nachschuss nicht geleistet hat, kann innerhalb angemessener Frist (`innerhalbAngemessenerFrist`:
