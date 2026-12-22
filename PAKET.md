@@ -41,7 +41,9 @@ die Fragen.
      Weitergehende als **Analogie**, **Lehre** oder **Anwendung** kennzeichnen.
      Für die Kernbestimmung jeder Datei (die, an der die Befunde hängen) einmal `ris.py judikatur`
      beim zuständigen Gericht abfragen (Steuer, Sozialversicherung, Verwaltung: `Vwgh`; Zivilrecht:
-     `Justiz`). „Keine Rechtsprechung“ nur nach dieser Abfrage, mit Angabe, was abgefragt wurde.
+     `Justiz`). Passt kein Rechtssatz, dasselbe mit `--entscheidungstexte`: Ohne diese Option sucht das RIS bei
+     `Justiz`, `Vfgh` und `Vwgh` nur in den Rechtssätzen. „Keine Rechtsprechung“ nur nach beiden Abfragen,
+     mit Angabe, was abgefragt und worin gesucht wurde (Rechtssätze, Entscheidungstexte).
      Was nicht abgefragt ist (anderes Gericht, Treffer jenseits der ersten zehn), heißt „nicht abgefragt“, nie „keine“; null
      Treffer heißen nur, dass unter dieser Abfrage nichts verzeichnet ist.
    * `## Befunde`: was die Formalisierung zeigt (mit Satznamen in Backticks).
@@ -204,7 +206,8 @@ die Fragen.
   Fragen und Befunde verwenden die Begriffe des Gesetzes.
 * **Befund übertreibt.** Der `befund` für die Startseite darf nur sagen, was ein Satz beweist; die
   Bedingungen (etwa „nur mit Dreiviertelmehrheit im Vertrag“) gehören hinein.
-* **„Lesart“ ohne Rechtsprechung.** Wer etwas als Lesart markiert, fragt zuerst `ris.py judikatur` ab;
+* **„Lesart“ ohne Rechtsprechung.** Wer etwas als Lesart markiert, fragt zuerst `ris.py judikatur` ab
+  (ohne passenden Rechtssatz auch mit `--entscheidungstexte`) und gibt im Kopf an, worin gesucht wurde;
   oft hat der VwGH oder OGH die Frage schon entschieden.
 * **Lesart im Code entschieden.** Wo der Text oder die Rechtsprechung offen ist, gibt das Modell `.offen` oder
   „nicht geregelt“, oder die Lesart wird eine Eingabe (Voreinstellung `.offen`); nie still eine Seite wählen
