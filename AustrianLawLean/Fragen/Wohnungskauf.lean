@@ -126,12 +126,13 @@ open MaklerG.Beendigung in
 /-- **Frage:** Was kostet es mich, wenn ich einen Alleinvermittlungsauftrag vorzeitig und ohne wichtigen Grund
     löse?
     **Antwort:** Aus § 15 Abs 2 Z 1 MaklerG nur dann etwas, wenn es vereinbart ist (mit Verbrauchern
-    ausdrücklich und schriftlich, § 31 Abs 1 Z 3 KSchG). Die Vereinbarung wirkt höchstens bis zur
+    ausdrücklich und schriftlich, § 31 Abs 1 Z 3 KSchG; das Beispiel ist ein Verbrauchervertrag aus 2026). Die Vereinbarung wirkt höchstens bis zur
     vereinbarten, sonst ortsüblichen Provision, und das Gericht kann mäßigen (§ 15 Abs 3 MaklerG). Haben
     Sie einen wichtigen Grund, ist dieser Fall nicht erfüllt. -/
 theorem makler_alleinauftrag_vorzeitig :
-    zulaessigNach15 (some true) (.vorzeitigeAufloesung .ja .ja) = .ja ∧
-    zulaessigNach15 (some true) (.vorzeitigeAufloesung .ja .nein) = .nein ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some true) (some true) (some ⟨true, true, .ja⟩) (.vorzeitigeAufloesung .ja .ja) = .ja ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some true) (some true) (some ⟨true, true, .ja⟩) (.vorzeitigeAufloesung .ja .nein) = .nein ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some true) (some true) (some ⟨false, false, .ja⟩) (.vorzeitigeAufloesung .ja .ja) = .nein ∧
     obergrenze (some 1080000) none = some 1080000 ∧
     wirksamerBetrag 2000000 (obergrenze (some 1080000) none) = some 1080000 := by
   decide

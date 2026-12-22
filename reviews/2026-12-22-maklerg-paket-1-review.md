@@ -186,3 +186,33 @@ Klasse 1: 5 · Klasse 2: 6 · Klasse 3: 2 · Klasse 4: 4 (17 Befunde)
 15. K4: 1 Ob 384/97w fehlt; „weder alt noch neu“ zu weit.
 16. K4: Art II umfasst auch §§ 30b bis 31 KSchG.
 17. K4: § 14 Abs 2 ist keine Spannung; verunglückter Satz im KSchG-Kopf.
+
+## Behebung
+
+Alle 17 Befunde an Normtext oder Entscheidung geprüft und für berechtigt befunden.
+
+1. Behoben. `pflicht27`: Information und Beratung `ja` in allen Fassungen (§ 28 Satz 1 verlangt Aufklärung und Beratung schon in der Stammfassung); Dokumentation = `dokumentationspflicht`, ab 15. 1. 2005 `ja`, davor `offen` (§ 28 nennt sie dort nicht, das verneint sie nicht). Satz `dokumentation27_wie_28`.
+2. Behoben. `informationspflichtGewo136a` `ja` nur 11. 6. 2010 bis 19. 11. 2026; Grenztage in `informationspflicht_und_zwingend`.
+3. Behoben. Ausschluss je Frage (`frageDortGeregelt`).
+4. Behoben. Negative Basis gibt `none`; Test `zinsgrenze_grenzfaelle`.
+5. Behoben. Z 1 nur bei `vonKreditinstitut`; Test `unzulaessig38_kein_anspruch`.
+6. Behoben. Einstiege fragen den Vertragstag (`Uebergang.nurAbStamm`), Teilbausteine stehen im Modulkopf als „nur ab 1. 7. 1996“; Kopfsatz in `Uebergang` berichtigt; Sätze `vertragstag_*`.
+7. Behoben. `Abschluss` als Eingabe in den Fällen des § 15, unbekannt `offen`. § 15 Abs 2 Z 1 verlangt nach dem Wortlaut kein Zustandekommen.
+8. Behoben. `zulaessigNach15` nimmt Verbraucher und Form, über `KSchG.Immobiliengeschaefte.wirksamAbs1`; Satz `verbraucher_schriftform_15`.
+9. Behoben. `haelftigGeschuldet` und `gebunden` `offen` statt `nein` in den nicht geregelten Fällen.
+10. Behoben. `verweisZ2` gibt vor dem 11. 6. 2010 `.bwg33Abs2`.
+11. Behoben. `Mitteilung.am`/`.nie`, unbekannt `offen`; Test `mitteilung_grenze`.
+12. Behoben. `maessigungNebenHerausgabe` samt zwei Sätzen gestrichen, Schlüssel an `maessigung`.
+13. Behoben. Untere Grenze; Test `kreditvermittlung_befristung_grenze`.
+14. Behoben. Kopf nennt 1. 1. 2002.
+15. Behoben. 1 Ob 384/97w im Modulkopf; Befund in `Uebergang`, `Versicherungsmakler` und Paketbericht enger (ABGB bleibt, Materialien nicht gelesen).
+16. Behoben. Art II samt §§ 30b, 30c, 31 KSchG.
+17. Behoben. Als Wortlautfrage geführt; verunglückten Satz in `KSchG.Immobiliengeschaefte` berichtigt.
+
+* Zusatzfrage 3 (RS0127104, 8 Ob 68/11z gelesen): Der OGH versteht es als Auslegung des Wortlauts und hat entschieden; `rechtzeitig` folgt der Rechtsprechung, die Wortlautlesart steht als Gegenlesart im Kopf (Satz `verjaehrung_gegenlesart`).
+* Zusatzfrage 5: Docstring von `gesetzlichesLoesungsrecht` auf §§ 12, 13 beschränkt.
+* Zusatzfrage 7: Begründung zu `p24/abs1` ist „nur Form einer Buchführung“.
+* Zusatzfrage 8: `dienstwohnung` unbekannt steht in der Tabelle der geänderten Ergebnisse.
+* Zusatzfrage 9: weitere Rechtssätze zu §§ 6 und 7 in `Provision`; der Rest ist nur als Liste gesehen.
+* Zusatzfrage 10: die genannten drei Sätze (samt `maklergesetz_kopf_beispiel`) und die nur dafür vorhandenen Konstanten gestrichen.
+* `verify/bool_defaults.json` gesenkt (1454 auf 1442).

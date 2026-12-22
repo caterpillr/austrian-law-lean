@@ -33,15 +33,15 @@ Abfragen am 22. Dezember 2026 (RIS Justiz): § 8 (2), § 9 (0), § 10 (3), § 11
 
 * **OGH RS0127177** (`ECLI:AT:OGH0002:2011:RS0127177`): »Eine Abrechnung ist ‑ mangels abweichender Vereinbarung ‑ nicht Voraussetzung für die Fälligkeit des Provisionsanspruchs.« Das Modell kennt für die Fälligkeit nach § 10 keine Abrechnung.
 * **OGH RS0134334** (`ECLI:AT:OGH0002:2023:RS0134334`): »Die besondere Verjährungsregel des § 11 MaklerG erfasst jedenfalls sämtliche Ansprüche, die im MaklerG normiert sind.« Die Frist gilt für beide Seiten; die Hemmung nur für den Makler (Wortlaut Satz 2).
-* **OGH RS0127104** (`ECLI:AT:OGH0002:2011:RS0127104`): »Nach § 11 Satz 2 MaklerG ist die Verjährung so lange in ihrem Fortlauf gehemmt, bis der Makler vom Abschluss des vermittelten Geschäfts tatsächlich Kenntnis erlangt hat. Erkundigungs‑ oder Nachforschungspflichten treffen den Makler nicht.« Siehe Spannungen.
+* **OGH RS0127104** (`ECLI:AT:OGH0002:2011:RS0127104`): »Nach § 11 Satz 2 MaklerG ist die Verjährung so lange in ihrem Fortlauf gehemmt, bis der Makler vom Abschluss des vermittelten Geschäfts tatsächlich Kenntnis erlangt hat. Erkundigungs‑ oder Nachforschungspflichten treffen den Makler nicht.« In 8 Ob 68/11z (Entscheidungstext gelesen) versteht der OGH das als Auslegung des Wortlauts: Die Wendung ‚Kenntnis erlangen konnte‘ ist erfüllt, wenn es dem Makler tatsächlich gelungen ist, Kenntnis zu erlangen; er stützt das auf die Benachrichtigungsobliegenheit des Auftraggebers nach § 3 Abs 3 und auf die Erläuterungen (RV 2 BlgNR 20. GP). Die Frage ist damit entschieden, `rechtzeitig` folgt der Rechtsprechung. Siehe Spannungen.
 * **OGH RS0021878** (`ECLI:AT:OGH0002:1966:RS0021878`): »Für den Beginn der Verjährung des Anwaltshonorars ist die Beendigung des Auftragsverhältnisses in einer bestimmten Rechtssache maßgebend.« (zum Anwaltsvertrag; nicht einschlägig, nicht modelliert)
 * **Gelesen, nicht modelliert:** RS0062684 (konkludenter Vertragsabschluss), RS0062688 (Doppelvertretung; `MaklerG.Allgemein`).
 
 ## Spannungen
 
-### § 11 Satz 2: ‚Kenntnis erlangen konnte‘ oder ‚Kenntnis erlangt hat‘
+### § 11 Satz 2: ‚Kenntnis erlangen konnte‘ und ‚Kenntnis erlangt hat‘
 
-Art: Wortlaut gegen Rechtsprechung. Der Wortlaut hemmt, „solange der Makler vom Zustandekommen des vermittelten Geschäfts keine Kenntnis erlangen konnte“; nach RS0127104 ist gehemmt, bis der Makler tatsächlich Kenntnis erlangt hat, und Erkundigungspflichten treffen ihn nicht. Beides wird gerechnet (`Lesart`); das Ergebnis ‚rechtzeitig‘ wird nur angegeben, wenn beide Lesarten übereinstimmen.
+Art: enger Wortsinn gegen die Auslegung des OGH. Der Wortlaut hemmt, „solange der Makler vom Zustandekommen des vermittelten Geschäfts keine Kenntnis erlangen konnte“; nach RS0127104 (8 Ob 68/11z) ist gehemmt, bis der Makler tatsächlich Kenntnis erlangt hat, und Erkundigungspflichten treffen ihn nicht. Der OGH versteht das als Auslegung des Wortlauts; die Frage ist entschieden. `rechtzeitig` rechnet deshalb nach der Rechtsprechung. Die Lesart, die auf das Kennenkönnen abstellt (im Verfahren die des Berufungsgerichts), ist als Gegenlesart in `rechtzeitigBei .erlangenKonnte` gerechnet (`verjaehrung_gegenlesart`).
 
 **Wortlautfragen** (nicht als Spannung geführt):
 * § 8 Abs 2 sagt ‚nur dann … wenn‘: ohne Vereinbarung beim Abschluss vermindert ein Nachlass die Grundlage nicht; dass ein beim Abschluss vereinbarter Nachlass sie vermindert, sagt die Bestimmung nicht ausdrücklich, das Modell lässt es offen.
@@ -54,15 +54,21 @@ Art: Wortlaut gegen Rechtsprechung. Der Wortlaut hemmt, „solange der Makler vo
 
 **Annahmen:** (1) Die drei Jahre enden am gleichnamigen Tag (§ 902 Abs 2 ABGB, nicht gelesen); fällt er auf einen freien Tag, gilt der nächste Werktag (`Grundlagen.Fristende`, `Regel.zivilrecht`), für Tage vor 2000 über den Kalender `GmbHG.Uebergang1980`. (2) Die Hemmung wirkt als Verschiebung des Fristbeginns auf den Tag der Kenntnis. (3) Beträge in Cent.
 
+Die Funktionen mit einem Ergebnis für den konkreten Fall fragen den Tag des Maklervertrags ab (vor dem 1. 7. 1996 oder ohne Tag `offen`). Die Teilbausteine `grundlageOhneUnzulaessige`, `fristbeginn`, `bisEnde` und `rechtzeitigBei` prüfen ihn nicht und gelten nur für Verträge ab dem 1. 7. 1996.
+
 ## Nicht modelliert
 
 * Die Höchstbeträge der Immobilienmaklerverordnung 1996 (nicht gelesen) und die Ortsüblichkeit selbst (Tatsache).
 * Die Unterbrechung der Verjährung nach § 1497 ABGB und ihre Einrede (§ 1501 ABGB); `ABGB.VerjaehrungHemmung`.
 
 Keine Rechtsauskunft. Siehe README.
+
+## Mutation
+
+Stand 22. Dezember 2026, die bei der Review-Behebung geänderten Definitionen: 8 gültige Mutanten, 8 getötet; `faelligAm` mit einem Mutanten von Hand (getötet).
 -/
 
--- Modultabelle: §§ 8–11 MaklerG, OGH RS0127177, RS0134334, RS0127104 | `hoehe_grenzfaelle`, `maklervertrag_verjaehrung_grenzfaelle`, `auftraggeber_keine_hemmung`
+-- Modultabelle: §§ 8–11 MaklerG, OGH RS0127177, RS0134334, RS0127104 | `hoehe_grenzfaelle`, `maklervertrag_verjaehrung_grenzfaelle`, `verjaehrung_gegenlesart`, `auftraggeber_keine_hemmung`
 
 namespace AustrianLawLean.MaklerG.Hoehe
 
@@ -90,7 +96,8 @@ inductive Massstab where
 /-- @key p8/abs1/satz1, p8/abs1/satz2
 
     § 8 Abs 1: Vereinbarung, sonst ortsübliche Provision, sonst (nicht oder nur unverhältnismäßig schwer feststellbar) angemessene. -/
-def massstab (vereinbarung : Option Vereinbarung) (ortsueblicheUnschwerFeststellbar : Wertung) : Massstab :=
+def massstab (vertrag : Option Datum) (vereinbarung : Option Vereinbarung) (ortsueblicheUnschwerFeststellbar : Wertung) : Massstab :=
+  if Uebergang.stammgesetzAnwendbar vertrag ≠ .ja then .offen else
   match vereinbarung with
   | none => .offen
   | some (.provision b) => .vereinbart b
@@ -103,10 +110,10 @@ def massstab (vereinbarung : Option Vereinbarung) (ortsueblicheUnschwerFeststell
 /-- @key p8/abs2
 
     § 8 Abs 2: Vermindert ein Nachlass an den Dritten die Berechnungsgrundlage? Ohne Vereinbarung beim Abschluss des Geschäfts nicht, sonst offen (‚nur dann‘). -/
-def nachlassVermindert (beimAbschlussVereinbart : Option Bool) : Wertung :=
-  match beimAbschlussVereinbart with
-  | some false => .nein
-  | _ => .offen
+def nachlassVermindert (vertrag : Option Datum) (beimAbschlussVereinbart : Option Bool) : Wertung :=
+  Uebergang.nurAbStamm vertrag (match beimAbschlussVereinbart with
+    | some false => .nein
+    | _ => .offen)
 
 /-- @key p8/abs3
 
@@ -126,17 +133,17 @@ inductive Aufwand where
 /-- @key p9/t1/satz1, p9/t1/satz2, p9/t1/satz3
 
     § 9: Ersatz der Aufwendungen. Allgemeine Kosten: ohne Vereinbarung nein (abdingbar?, offen, falls vereinbart). Zusätzliche Aufträge: ohne ausdrückliche Vereinbarung nein, mit ihr aus der Vereinbarung (offen). `geschaeftZustande` ist nach Satz 3 unerheblich. -/
-def aufwandsersatz (art : Aufwand) (ausdruecklichVereinbart : Option Bool) (_geschaeftZustande : Option Bool) : Wertung :=
-  match art, ausdruecklichVereinbart with
-  | _, some false => .nein
-  | _, _ => .offen
+def aufwandsersatz (vertrag : Option Datum) (art : Aufwand) (ausdruecklichVereinbart : Option Bool) (_geschaeftZustande : Option Bool) : Wertung :=
+  Uebergang.nurAbStamm vertrag (match art, ausdruecklichVereinbart with
+    | _, some false => .nein
+    | _, _ => .offen)
 
 /-! ## Fälligkeit und Verjährung (§§ 10 und 11) -/
 
 /-- @key p10/t1
 
     § 10: Ist der Anspruch (Provision oder Ersatz zusätzlicher Aufwendungen) am Tag `tag` fällig? Er wird mit seiner Entstehung fällig, eine Abrechnung ist nicht nötig (RS0127177). -/
-def faelligAm (entstanden : Option Datum) (tag : Datum) : Wertung := Provision.entstandenAm entstanden tag
+def faelligAm (vertrag entstanden : Option Datum) (tag : Datum) : Wertung := Uebergang.nurAbStamm vertrag (Provision.entstandenAm entstanden tag)
 
 /-- Lesart zu § 11 Satz 2. -/
 inductive Lesart where
@@ -179,54 +186,61 @@ def rechtzeitigBei (l : Lesart) (v : Verjaehrung) (tag : Datum) : Wertung :=
   | none => .offen
   | some b => bisEnde (Datum.plusJahre b 3) tag
 
-/-- § 11: Ist der Anspruch am Tag `tag` noch innerhalb der Frist geltend gemacht? Nur wenn beide Lesarten zustimmen. Gilt nur, wenn das Maklergesetz auf den Vertrag anwendbar ist. -/
+/-- § 11: Ist der Anspruch am Tag `tag` noch innerhalb der Frist geltend gemacht? Nach der Auslegung des OGH (RS0127104): die Hemmung dauert bis zur tatsächlichen Kenntnis. Gilt nur, wenn das Maklergesetz auf den Vertrag anwendbar ist. -/
 def rechtzeitig (maklervertrag : Option Datum) (v : Verjaehrung) (tag : Datum) : Wertung :=
-  if Uebergang.stammgesetzAnwendbar maklervertrag ≠ .ja then .offen
-  else
-    let a := rechtzeitigBei .erlangenKonnte v tag
-    if a = rechtzeitigBei .erlangtHat v tag then a else .offen
+  Uebergang.nurAbStamm maklervertrag (rechtzeitigBei .erlangtHat v tag)
 
 /-! ## Sätze -/
 
 /-- § 8 Abs 1: alle Wege. -/
 theorem hoehe_grenzfaelle :
-    massstab (some (.provision 500)) .nein = .vereinbart 500 ∧ massstab (some .nichts) .ja = .ortsueblich ∧
-    massstab (some .nichts) .nein = .angemessen ∧ massstab (some .nichts) .offen = .offen ∧ massstab none .ja = .offen := by
+    massstab (some ⟨2026, 3, 2⟩) (some (.provision 500)) .nein = .vereinbart 500 ∧ massstab (some ⟨2026, 3, 2⟩) (some .nichts) .ja = .ortsueblich ∧
+    massstab (some ⟨2026, 3, 2⟩) (some .nichts) .nein = .angemessen ∧ massstab (some ⟨2026, 3, 2⟩) (some .nichts) .offen = .offen ∧ massstab (some ⟨2026, 3, 2⟩) none .ja = .offen ∧
+    massstab (some ⟨1996, 6, 30⟩) (some (.provision 500)) .nein = .offen ∧ massstab none (some (.provision 500)) .nein = .offen := by
   decide
 
 /-- § 8 Abs 2 und 3. -/
 theorem provisionsgrundlage_grenzfaelle :
-    nachlassVermindert (some false) = .nein ∧ nachlassVermindert (some true) = .offen ∧ nachlassVermindert none = .offen ∧
+    nachlassVermindert (some ⟨2026, 3, 2⟩) (some false) = .nein ∧ nachlassVermindert (some ⟨2026, 3, 2⟩) (some true) = .offen ∧ nachlassVermindert (some ⟨2026, 3, 2⟩) none = .offen ∧
+    nachlassVermindert (some ⟨1996, 6, 30⟩) (some false) = .offen ∧
     grundlageOhneUnzulaessige 1000 300 = 700 ∧ grundlageOhneUnzulaessige 100 300 = 0 := by
   decide
 
 /-- § 9: Ohne Vereinbarung kein Ersatz, ob das Geschäft zustande kommt oder nicht (Satz 3). -/
-theorem aufwand_unabhaengig_vom_geschaeft (art : Aufwand) (v : Option Bool) :
-    aufwandsersatz art v (some true) = aufwandsersatz art v (some false) := rfl
+theorem aufwand_unabhaengig_vom_geschaeft (vertrag : Option Datum) (art : Aufwand) (v : Option Bool) :
+    aufwandsersatz vertrag art v (some true) = aufwandsersatz vertrag art v (some false) := rfl
 
 /-- § 9 Satz 1 und 2. -/
 theorem aufwand_grenzfaelle :
-    aufwandsersatz .allgemein (some false) (some true) = .nein ∧ aufwandsersatz .zusaetzlicherAuftrag (some false) (some false) = .nein ∧
-    aufwandsersatz .zusaetzlicherAuftrag (some true) none = .offen ∧ aufwandsersatz .allgemein none none = .offen := by
+    aufwandsersatz (some ⟨2026, 3, 2⟩) .allgemein (some false) (some true) = .nein ∧ aufwandsersatz (some ⟨2026, 3, 2⟩) .zusaetzlicherAuftrag (some false) (some false) = .nein ∧
+    aufwandsersatz (some ⟨2026, 3, 2⟩) .zusaetzlicherAuftrag (some true) none = .offen ∧ aufwandsersatz (some ⟨2026, 3, 2⟩) .allgemein none none = .offen ∧
+    aufwandsersatz (some ⟨1996, 6, 30⟩) .allgemein (some false) none = .offen := by
   decide
 
 /-- § 10: fällig mit der Entstehung. -/
 theorem faelligkeit_grenze :
-    faelligAm (some ⟨2026, 5, 4⟩) ⟨2026, 5, 3⟩ = .nein ∧ faelligAm (some ⟨2026, 5, 4⟩) ⟨2026, 5, 4⟩ = .ja ∧ faelligAm none ⟨2026, 5, 4⟩ = .offen := by
+    faelligAm (some ⟨2026, 3, 2⟩) (some ⟨2026, 5, 4⟩) ⟨2026, 5, 3⟩ = .nein ∧ faelligAm (some ⟨2026, 3, 2⟩) (some ⟨2026, 5, 4⟩) ⟨2026, 5, 4⟩ = .ja ∧ faelligAm (some ⟨2026, 3, 2⟩) none ⟨2026, 5, 4⟩ = .offen ∧
+    faelligAm (some ⟨1996, 6, 30⟩) (some ⟨1996, 6, 30⟩) ⟨1996, 8, 1⟩ = .offen := by
   decide
 
 /-- Muster: Fälligkeit und Kenntnis am selben Tag. -/
 def musterVerjaehrung : Verjaehrung :=
   { faellig := ⟨2023, 3, 13⟩, anspruchDesMaklers := true, kenntnisMoeglichSeit := some ⟨2023, 3, 13⟩, kenntnisErlangtAm := some ⟨2023, 3, 13⟩ }
 
-/-- § 11: Fälligkeit 13. 3. 2023, drei Jahre enden am Freitag, 13. 3. 2026; bei Kenntnis erst 2025 zählt je nach Lesart. -/
+/-- § 11: Fälligkeit 13. 3. 2023, drei Jahre enden am Freitag, 13. 3. 2026; bei Kenntnis erst 2025 läuft die Frist ab dann (RS0127104). -/
 theorem maklervertrag_verjaehrung_grenzfaelle :
     rechtzeitig (some ⟨2023, 1, 9⟩) musterVerjaehrung ⟨2026, 3, 13⟩ = .ja ∧
     rechtzeitig (some ⟨2023, 1, 9⟩) musterVerjaehrung ⟨2026, 3, 14⟩ = .nein ∧
-    rechtzeitig (some ⟨2023, 1, 9⟩) { musterVerjaehrung with kenntnisErlangtAm := some ⟨2025, 3, 3⟩ } ⟨2026, 3, 14⟩ = .offen ∧
-    rechtzeitig (some ⟨2023, 1, 9⟩) { musterVerjaehrung with kenntnisMoeglichSeit := some ⟨2025, 3, 3⟩, kenntnisErlangtAm := some ⟨2025, 3, 3⟩ } ⟨2028, 3, 3⟩ = .ja ∧
+    rechtzeitig (some ⟨2023, 1, 9⟩) { musterVerjaehrung with kenntnisErlangtAm := some ⟨2025, 3, 3⟩ } ⟨2028, 3, 3⟩ = .ja ∧
+    rechtzeitig (some ⟨2023, 1, 9⟩) { musterVerjaehrung with kenntnisErlangtAm := some ⟨2025, 3, 3⟩ } ⟨2028, 3, 7⟩ = .nein ∧
     rechtzeitig (some ⟨2023, 1, 9⟩) { musterVerjaehrung with kenntnisErlangtAm := none } ⟨2026, 3, 13⟩ = .offen ∧
     rechtzeitig (some ⟨1995, 1, 9⟩) musterVerjaehrung ⟨2026, 3, 13⟩ = .offen ∧ rechtzeitig none musterVerjaehrung ⟨2026, 3, 13⟩ = .offen := by
+  decide +kernel
+
+/-- § 11 Satz 2, Gegenlesart: Stellte man auf das Kennenkönnen ab, liefe die Frist hier schon ab 2023 und wäre am 14. 3. 2026 abgelaufen; nach RS0127104 läuft sie erst ab der Kenntnis 2025. -/
+theorem verjaehrung_gegenlesart :
+    rechtzeitigBei .erlangenKonnte { musterVerjaehrung with kenntnisErlangtAm := some ⟨2025, 3, 3⟩ } ⟨2026, 3, 14⟩ = .nein ∧
+    rechtzeitig (some ⟨2023, 1, 9⟩) { musterVerjaehrung with kenntnisErlangtAm := some ⟨2025, 3, 3⟩ } ⟨2026, 3, 14⟩ = .ja := by
   decide +kernel
 
 /-- Ein Fristende am Samstag rückt auf den Montag; vor 2000 über den Kalender von 1980. -/

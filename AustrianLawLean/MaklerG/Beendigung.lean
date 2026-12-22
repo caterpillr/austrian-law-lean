@@ -34,7 +34,9 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
-Unabdingbar sind § 4 Abs 2, §§ 6, 7 und 13 zum Nachteil des Auftraggebers (§ 18 bei Immobilienmaklern, § 40 bei Kreditvermittlern, § 32 bei Versicherungsmaklern mit § 13). Die Höchstdauer für Verbraucher steht in `KSchG.Immobiliengeschaefte` (§ 30c KSchG), die Schriftform der Vereinbarungen für Verbraucher ebendort (§ 31 KSchG).
+Unabdingbar sind § 4 Abs 2, §§ 6, 7 und 13 zum Nachteil des Auftraggebers (§ 18 bei Immobilienmaklern, § 40 bei Kreditvermittlern, § 32 bei Versicherungsmaklern mit § 13). Die Höchstdauer für Verbraucher steht in `KSchG.Immobiliengeschaefte` (§ 30c KSchG), die Schriftform der Vereinbarungen für Verbraucher ebendort (§ 31 KSchG, `wirksamAbs1`).
+
+Die Funktionen mit einem Ergebnis für den konkreten Fall fragen den Tag des Maklervertrags ab (`Uebergang.nurAbStamm`; vor dem 1. 7. 1996 oder ohne Tag `offen`). Die Teilbausteine `fallErfuellt`, `ohneBeachtenswertenGrund`, `obergrenze`, `wirksamerBetrag` und `nachMaessigung` prüfen ihn nicht und gelten nur für Verträge ab dem 1. 7. 1996.
 
 ## Rechtsprechung
 
@@ -57,13 +59,13 @@ Abfragen am 22. Dezember 2026 (RIS Justiz): § 12 (5), § 13 (0), § 14 (5), § 
 
 ## Spannungen
 
-### § 14 Abs 2: ‚nur befristet auf angemessene Dauer‘
-
-Art: Wortlaut gegen Rechtsprechung. „Der Alleinvermittlungsauftrag kann nur befristet auf angemessene Dauer abgeschlossen werden.“ Nach RS0062788 ist ein unbefristet oder zu lang vereinbarter Auftrag nicht unwirksam, sondern gilt für die angemessene Zeit. Der Wortlaut sagt, was abgeschlossen werden kann, nicht, was eine längere Vereinbarung bewirkt; der Rechtssatz beginnt mit Entscheidungen zur alten Rechtslage. Das Modell führt die Zulässigkeit der vereinbarten Dauer (`dauerZulaessig`), nicht die Geltungsdauer.
+Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt.
 
 **Wortlautfragen** (nicht als Spannung geführt):
+* § 14 Abs 2: „Der Alleinvermittlungsauftrag kann nur befristet auf angemessene Dauer abgeschlossen werden.“ Was eine unbefristete oder zu lange Vereinbarung bewirkt, sagt der Wortlaut nicht; nach RS0062788 ist sie nicht unwirksam, sondern gilt für die angemessene Zeit. Das Modell führt die Zulässigkeit der vereinbarten Dauer (`dauerZulaessig`), nicht die Geltungsdauer.
 * § 15 Abs 1 begrenzt die Leistung auf die ‚vereinbarte oder ortsübliche‘ Provision. Das Modell nimmt die vereinbarte, ohne Vereinbarung die ortsübliche.
 * § 30c KSchG begrenzt die Dauer für Verbraucher; ob der Umstand, dass die Höchstdauer eingehalten ist, die Angemessenheit nach § 14 Abs 2 belegt, sagen die Texte nicht. Das Modell verlangt beides.
+* § 15 verlangt für die Fälle des Abs 1 und des Abs 2 Z 2 und 3 ein Zustandekommen (oder Nichtzustandekommen) mit einer bestimmten Person, für die vorzeitige Auflösung (Abs 2 Z 1) keines. Beim Abs 2 Z 2 und 3 sagt der Text nicht, ob ein Abschluss durch eine andere Person als den Auftraggeber ‚das Geschäft‘ ist: `offen`.
 
 ## Befunde
 
@@ -77,6 +79,10 @@ Art: Wortlaut gegen Rechtsprechung. „Der Alleinvermittlungsauftrag kann nur be
 * Vertragsstrafen und Schadenersatz außerhalb der §§ 15 und 3; Rücktrittsrechte nach KSchG und FAGG (`KSchG.Ruecktritt`, `FAGG.Verbraucherkauf`).
 
 Keine Rechtsauskunft. Siehe README.
+
+## Mutation
+
+Stand 22. Dezember 2026, die bei der Review-Behebung geänderten Definitionen: 55 gültige Mutanten, 55 getötet.
 -/
 
 -- Modultabelle: §§ 12–15 MaklerG, OGH RS0113230, RS0062788, RS0118179, RS0120254, RS0114547 | `aufloesungsrecht_grenzfaelle`, `alleinvermittlung_dauer_grenzfaelle`, `nur_alleinvermittlung_abs2`, `verguetung_hoechstens_provision`
@@ -91,56 +97,68 @@ open AustrianLawLean.MaklerG.Allgemein (ausTatsache)
 /-- @key p12/abs1
 
     § 12 Abs 1: Ist ein auf bestimmte Zeit geschlossener Vertrag am Tag `tag` noch in Kraft? -/
-def befristetLaeuft (ende : Option Datum) (tag : Datum) : Wertung :=
-  match ende with
-  | none => .offen
-  | some e => ofBool (Datum.le tag e)
+def befristetLaeuft (vertrag ende : Option Datum) (tag : Datum) : Wertung :=
+  Uebergang.nurAbStamm vertrag (match ende with
+    | none => .offen
+    | some e => ofBool (Datum.le tag e))
 
 /-- @key p12/abs2, p13/t1
 
-    §§ 12 Abs 2 und 13: Gibt das Gesetz das Recht, den Vertrag ohne Frist zu beenden? Unbefristet: jederzeit (§ 13). Befristet: nur aus wichtigem Grund (§ 12 Abs 2). -/
-def gesetzlichesLoesungsrecht (befristet : Option Bool) (wichtigerGrund : Wertung) : Wertung :=
-  match befristet with
-  | some false => .ja
-  | some true => wichtigerGrund
-  | none => if wichtigerGrund = .ja then .ja else .offen
+    §§ 12 Abs 2 und 13: Gibt eine dieser beiden Bestimmungen das Recht, den Vertrag ohne Frist zu beenden? Unbefristet: jederzeit (§ 13). Befristet: nur aus wichtigem Grund (§ 12 Abs 2). `nein` heißt nur ‚nicht nach §§ 12, 13‘; Rücktrittsrechte nach §§ 3 und 30a KSchG oder dem FAGG sind nicht Gegenstand. -/
+def gesetzlichesLoesungsrecht (vertrag : Option Datum) (befristet : Option Bool) (wichtigerGrund : Wertung) : Wertung :=
+  Uebergang.nurAbStamm vertrag (match befristet with
+    | some false => .ja
+    | some true => wichtigerGrund
+    | none => if wichtigerGrund = .ja then .ja else .offen)
 
 /-! ## Alleinvermittlungsauftrag (§ 14) -/
 
 /-- @key p14/abs1/satz1, p14/abs1/satz2
 
     § 14 Abs 1: Alleinvermittlung liegt vor, wenn sich der Auftraggeber verpflichtet, keinen anderen Makler in Anspruch zu nehmen (Eingabe). Beim Alleinvermittlungsauftrag muss sich der Makler nach Kräften bemühen (mit `Allgemein.bemuehenPflicht`). -/
-def bemuehenBeiAlleinvermittlung (verpflichtetKeinenAnderenMakler andereVereinbarung : Option Bool) : Wertung :=
-  Allgemein.bemuehenPflicht verpflichtetKeinenAnderenMakler (some false) andereVereinbarung
+def bemuehenBeiAlleinvermittlung (vertrag : Option Datum) (verpflichtetKeinenAnderenMakler andereVereinbarung : Option Bool) : Wertung :=
+  Uebergang.nurAbStamm vertrag (Allgemein.bemuehenPflicht verpflichtetKeinenAnderenMakler (some false) andereVereinbarung)
 
 /-- @key p14/abs2/satz1, p14/abs2/satz2
 
     § 14 Abs 2: Ist die vereinbarte Dauer (auch jeder Verlängerung) zulässig? Nur befristet und angemessen (Wertung). Für Verbraucher bei den in § 30c KSchG genannten Geschäften zusätzlich die Höchstdauer dort. -/
-def dauerZulaessig (befristet : Option Bool) (angemessen : Wertung) (verbraucher : Bool) (art : KSchG.Immobiliengeschaefte.Vermittlung)
+def dauerZulaessig (vertrag : Option Datum) (befristet : Option Bool) (angemessen : Wertung) (verbraucher : Bool) (art : KSchG.Immobiliengeschaefte.Vermittlung)
     (monate : Nat) (besondereUmstaende : Wertung) : Wertung :=
   let grund := und (ausTatsache befristet) angemessen
-  if verbraucher && KSchG.Immobiliengeschaefte.hoechstdauerMonate art ≠ none then
+  Uebergang.nurAbStamm vertrag (if verbraucher && KSchG.Immobiliengeschaefte.hoechstdauerMonate art ≠ none then
     und grund (KSchG.Immobiliengeschaefte.dauerZulaessig verbraucher art monate besondereUmstaende)
-  else grund
+  else grund)
 
 /-! ## Provision ohne Vermittlungserfolg (§ 15) -/
 
-/-- Die Fälle, für die eine Leistung ohne Vermittlungserfolg vereinbart werden kann. -/
+/-- Wie das Geschäft ausgegangen ist, für das der Maklervertrag geschlossen wurde. -/
+inductive Abschluss where
+  /-- Zwischen dem Auftraggeber und dem vermittelten Dritten (bei Abs 1 Z 2 das andere Geschäft). -/
+  | auftraggeberUndDritter
+  /-- Eine andere Person anstelle des Auftraggebers hat mit dem vermittelten Dritten geschlossen. -/
+  | andererStattAuftraggeber
+  /-- Der Auftraggeber hat mit einer anderen Person als dem vermittelten Dritten geschlossen. -/
+  | andererStattDrittem
+  /-- Kein Geschäft. -/
+  | keines
+  deriving DecidableEq, Repr
+
+/-- Die Fälle, für die eine Leistung ohne Vermittlungserfolg vereinbart werden kann. Außer bei der vorzeitigen Auflösung gehört zum Tatbestand, ob und mit wem das Geschäft zustande gekommen ist (`none`: unbekannt). -/
 inductive Fall15 where
-  /-- Abs 1 Z 1: Der Auftraggeber unterlässt wider Treu und Glauben einen Rechtsakt ohne beachtenswerten Grund. -/
-  | abschlussUnterlassen (widerTreuUndGlauben entgegenVerhandlungsverlauf ohneBeachtenswertenGrund : Wertung)
+  /-- Abs 1 Z 1: Das bezeichnete Geschäft kommt nicht zustande, weil der Auftraggeber wider Treu und Glauben einen Rechtsakt ohne beachtenswerten Grund unterlässt (RS0116249: nicht bei bloßer Nichtausführung eines wirksamen Geschäfts). -/
+  | abschlussUnterlassen (abschluss : Option Abschluss) (widerTreuUndGlauben entgegenVerhandlungsverlauf ohneBeachtenswertenGrund : Wertung)
   /-- Abs 1 Z 2: Mit dem vermittelten Dritten kommt ein nicht zweckgleichwertiges anderes Geschäft zustande, das in den Tätigkeitsbereich fällt. -/
-  | anderesGeschaeft (zweckgleichwertig : Wertung) (imTaetigkeitsbereich : Wertung)
-  /-- Abs 1 Z 3: Ein anderer schließt, weil der Auftraggeber oder der vermittelte Dritte die Möglichkeit weitergegeben hat. -/
-  | weitergabe (auftraggeberOderDritterHatMitgeteilt : Option Bool)
+  | anderesGeschaeft (abschluss : Option Abschluss) (zweckgleichwertig : Wertung) (imTaetigkeitsbereich : Wertung)
+  /-- Abs 1 Z 3: Ein anderer schließt, weil der Auftraggeber (anstelle seiner) oder der vermittelte Dritte (anstelle seiner) die Möglichkeit weitergegeben hat. -/
+  | weitergabe (abschluss : Option Abschluss) (vonDemErsetztenWeitergegeben : Option Bool)
   /-- Abs 1 Z 4: Vorkaufs-, Wiederkaufs- oder Eintrittsrecht. -/
-  | vorkaufsOderEintrittsrecht (ausgeuebt : Option Bool)
+  | vorkaufsOderEintrittsrecht (abschluss : Option Abschluss) (ausgeuebt : Option Bool)
   /-- Abs 2 Z 1: vertragswidrige vorzeitige Auflösung des Alleinvermittlungsauftrags ohne wichtigen Grund. -/
   | vorzeitigeAufloesung (vertragswidrig ohneWichtigenGrund : Wertung)
   /-- Abs 2 Z 2: vertragswidrige Vermittlung durch einen anderen Makler während der Dauer. -/
-  | andererMakler (vertragswidrig : Wertung) (waehrendDerDauer : Option Bool)
+  | andererMakler (abschluss : Option Abschluss) (vertragswidrig : Wertung) (waehrendDerDauer : Option Bool)
   /-- Abs 2 Z 3: Geschäft auf andere Art während der Dauer. -/
-  | aufAndereArt (waehrendDerDauer : Option Bool)
+  | aufAndereArt (abschluss : Option Abschluss) (waehrendDerDauer : Option Bool)
   /-- Kein Fall des § 15. -/
   | sonstiger
   deriving DecidableEq, Repr
@@ -156,22 +174,39 @@ def nurBeiAlleinvermittlung : Fall15 → Bool
   | .vorzeitigeAufloesung .. | .andererMakler .. | .aufAndereArt .. => true
   | _ => false
 
+/-- Ist das Geschäft ‚das Geschäft‘ des Abs 2 Z 2 und 3 zustande gekommen? Mit dem Auftraggeber als Partei ja, ohne Geschäft nein, durch eine andere Person anstelle des Auftraggebers sagt der Text es nicht. -/
+def zustandeNachAbs2 : Option Abschluss → Wertung
+  | some .auftraggeberUndDritter | some .andererStattDrittem => .ja
+  | some .keines => .nein
+  | some .andererStattAuftraggeber | none => .offen
+
 /-- Die Voraussetzungen des Falles. -/
 def fallErfuellt : Fall15 → Wertung
-  | .abschlussUnterlassen a b c => und a (und b c)
-  | .anderesGeschaeft g t => und (nicht g) t
-  | .weitergabe m => ausTatsache m
-  | .vorkaufsOderEintrittsrecht a => ausTatsache a
+  | .abschlussUnterlassen x a b c =>
+    und (match x with | some .keines => .ja | some _ => .nein | none => .offen) (und a (und b c))
+  | .anderesGeschaeft x g t =>
+    und (match x with | some .auftraggeberUndDritter => .ja | some .andererStattAuftraggeber => .offen | some _ => .nein | none => .offen) (und (nicht g) t)
+  | .weitergabe x m =>
+    und (match x with | some .andererStattAuftraggeber | some .andererStattDrittem => .ja | some _ => .nein | none => .offen) (ausTatsache m)
+  | .vorkaufsOderEintrittsrecht x a =>
+    und (match x with | some .andererStattDrittem | some .keines => .ja | some _ => .nein | none => .offen) (ausTatsache a)
   | .vorzeitigeAufloesung v g => und v g
-  | .andererMakler v d => und v (ausTatsache d)
-  | .aufAndereArt d => ausTatsache d
+  | .andererMakler x v d => und (zustandeNachAbs2 x) (und v (ausTatsache d))
+  | .aufAndereArt x d => und (zustandeNachAbs2 x) (ausTatsache d)
   | .sonstiger => .nein
 
 /-- @key p15/abs1/satz1, p15/abs1/z1, p15/abs1/z2, p15/abs1/z3, p15/abs1/z4, p15/abs2/satz1, p15/abs2/z1, p15/abs2/z2, p15/abs2/z3
 
-    § 15 Abs 1 und 2: Ist die Vereinbarung für diesen Fall zulässig? Abs 1 bei jedem Maklervertrag, Abs 2 nur beim Alleinvermittlungsauftrag. -/
-def zulaessigNach15 (alleinvermittlung : Option Bool) (fall : Fall15) : Wertung :=
-  if nurBeiAlleinvermittlung fall then und (ausTatsache alleinvermittlung) (fallErfuellt fall) else fallErfuellt fall
+    § 15 Abs 1 und 2: Ist die Vereinbarung für diesen Fall zulässig und wirksam? Abs 1 bei jedem Maklervertrag, Abs 2 nur beim Alleinvermittlungsauftrag (Eingabe). Mit Verbrauchern ist die Vereinbarung nach § 31 Abs 1 Z 3 KSchG nur ausdrücklich und schriftlich wirksam (`KSchG.Immobiliengeschaefte.wirksamAbs1`; `form = none`: unbekannt). -/
+def zulaessigNach15 (vertrag : Option Datum) (alleinvermittlung verbraucher : Option Bool) (form : Option KSchG.Immobiliengeschaefte.Form) (fall : Fall15) : Wertung :=
+  let tatbestand := if nurBeiAlleinvermittlung fall then und (ausTatsache alleinvermittlung) (fallErfuellt fall) else fallErfuellt fall
+  let formWirksam := match form with
+    | none => .offen
+    | some f => KSchG.Immobiliengeschaefte.wirksamAbs1 .fehlenderVermittlungserfolg f
+  Uebergang.nurAbStamm vertrag (match verbraucher with
+    | some true => und tatbestand formWirksam
+    | some false => tatbestand
+    | none => if formWirksam = .ja then tatbestand else und tatbestand .offen)
 
 /-- @key p15/abs1/satz1
 
@@ -194,52 +229,92 @@ def nachMaessigung (betrag tatsaechlicherSchaden gemaessigt : Nat) : Nat :=
 
 /-- §§ 12 Abs 2 und 13. -/
 theorem aufloesungsrecht_grenzfaelle :
-    gesetzlichesLoesungsrecht (some false) .nein = .ja ∧ gesetzlichesLoesungsrecht (some true) .nein = .nein ∧
-    gesetzlichesLoesungsrecht (some true) .ja = .ja ∧ gesetzlichesLoesungsrecht (some true) .offen = .offen ∧
-    gesetzlichesLoesungsrecht none .ja = .ja ∧ gesetzlichesLoesungsrecht none .nein = .offen := by
+    gesetzlichesLoesungsrecht (some ⟨2026, 3, 2⟩) (some false) .nein = .ja ∧ gesetzlichesLoesungsrecht (some ⟨2026, 3, 2⟩) (some true) .nein = .nein ∧
+    gesetzlichesLoesungsrecht (some ⟨2026, 3, 2⟩) (some true) .ja = .ja ∧ gesetzlichesLoesungsrecht (some ⟨2026, 3, 2⟩) (some true) .offen = .offen ∧
+    gesetzlichesLoesungsrecht (some ⟨2026, 3, 2⟩) none .ja = .ja ∧ gesetzlichesLoesungsrecht (some ⟨2026, 3, 2⟩) none .nein = .offen ∧
+    gesetzlichesLoesungsrecht (some ⟨1996, 6, 30⟩) (some false) .nein = .offen ∧ gesetzlichesLoesungsrecht none (some false) .nein = .offen := by
   decide
 
 /-- § 12 Abs 1 an der Grenze. -/
 theorem befristet_grenze :
-    befristetLaeuft (some ⟨2026, 9, 30⟩) ⟨2026, 9, 30⟩ = .ja ∧ befristetLaeuft (some ⟨2026, 9, 30⟩) ⟨2026, 10, 1⟩ = .nein ∧
-    befristetLaeuft none ⟨2026, 10, 1⟩ = .offen := by
+    befristetLaeuft (some ⟨2026, 3, 2⟩) (some ⟨2026, 9, 30⟩) ⟨2026, 9, 30⟩ = .ja ∧ befristetLaeuft (some ⟨2026, 3, 2⟩) (some ⟨2026, 9, 30⟩) ⟨2026, 10, 1⟩ = .nein ∧
+    befristetLaeuft (some ⟨2026, 3, 2⟩) none ⟨2026, 10, 1⟩ = .offen ∧ befristetLaeuft (some ⟨1996, 6, 30⟩) (some ⟨1996, 9, 30⟩) ⟨1996, 9, 1⟩ = .offen := by
   decide
 
 /-- § 14 Abs 1. -/
 theorem alleinvermittlung_grenzfaelle :
-    bemuehenBeiAlleinvermittlung (some true) (some false) = .ja ∧ bemuehenBeiAlleinvermittlung (some false) (some false) = .nein ∧
-    bemuehenBeiAlleinvermittlung (some false) (some true) = .offen := by
+    bemuehenBeiAlleinvermittlung (some ⟨2026, 3, 2⟩) (some true) (some false) = .ja ∧ bemuehenBeiAlleinvermittlung (some ⟨2026, 3, 2⟩) (some false) (some false) = .nein ∧
+    bemuehenBeiAlleinvermittlung (some ⟨2026, 3, 2⟩) (some false) (some true) = .offen ∧ bemuehenBeiAlleinvermittlung none (some true) (some false) = .offen := by
   decide
 
 /-- § 14 Abs 2 mit § 30c KSchG, beidseitig. -/
 theorem alleinvermittlung_dauer_grenzfaelle :
-    dauerZulaessig (some false) .ja true .bestandWohnung 3 .nein = .nein ∧
-    dauerZulaessig (some true) .ja true .bestandWohnung 3 .nein = .ja ∧ dauerZulaessig (some true) .ja true .bestandWohnung 4 .nein = .nein ∧
-    dauerZulaessig (some true) .ja true .bestandWohnung 4 .ja = .offen ∧ dauerZulaessig (some true) .nein true .bestandWohnung 3 .nein = .nein ∧
-    dauerZulaessig (some true) .offen false .bestandWohnung 40 .nein = .offen ∧ dauerZulaessig (some true) .ja false .bestandWohnung 40 .nein = .ja ∧
-    dauerZulaessig (some true) .ja true .sonstige 40 .nein = .ja ∧ dauerZulaessig none .ja true .sonstige 1 .nein = .offen := by
+    dauerZulaessig (some ⟨2026, 3, 2⟩) (some false) .ja true .bestandWohnung 3 .nein = .nein ∧
+    dauerZulaessig (some ⟨2026, 3, 2⟩) (some true) .ja true .bestandWohnung 3 .nein = .ja ∧ dauerZulaessig (some ⟨2026, 3, 2⟩) (some true) .ja true .bestandWohnung 4 .nein = .nein ∧
+    dauerZulaessig (some ⟨2026, 3, 2⟩) (some true) .ja true .bestandWohnung 4 .ja = .offen ∧ dauerZulaessig (some ⟨2026, 3, 2⟩) (some true) .nein true .bestandWohnung 3 .nein = .nein ∧
+    dauerZulaessig (some ⟨2026, 3, 2⟩) (some true) .offen false .bestandWohnung 40 .nein = .offen ∧ dauerZulaessig (some ⟨2026, 3, 2⟩) (some true) .ja false .bestandWohnung 40 .nein = .ja ∧
+    dauerZulaessig (some ⟨2026, 3, 2⟩) (some true) .ja true .sonstige 40 .nein = .ja ∧ dauerZulaessig (some ⟨2026, 3, 2⟩) none .ja true .sonstige 1 .nein = .offen ∧
+    dauerZulaessig (some ⟨1996, 6, 30⟩) (some true) .ja true .bestandWohnung 3 .nein = .offen := by
   decide
 
 /-- § 15 Abs 1: die vier Fälle samt Verneinungen. -/
 theorem abs1_grenzfaelle :
-    zulaessigNach15 (some false) (.abschlussUnterlassen .ja .ja .ja) = .ja ∧
-    zulaessigNach15 (some false) (.abschlussUnterlassen .nein .ja .ja) = .nein ∧
-    zulaessigNach15 (some false) (.abschlussUnterlassen .ja .nein .ja) = .nein ∧
-    zulaessigNach15 (some false) (.abschlussUnterlassen .ja .ja .nein) = .nein ∧
-    zulaessigNach15 (some false) (.anderesGeschaeft .nein .ja) = .ja ∧ zulaessigNach15 (some false) (.anderesGeschaeft .ja .ja) = .nein ∧
-    zulaessigNach15 (some false) (.anderesGeschaeft .nein .nein) = .nein ∧ zulaessigNach15 (some false) (.weitergabe (some true)) = .ja ∧
-    zulaessigNach15 (some false) (.weitergabe (some false)) = .nein ∧ zulaessigNach15 (some false) (.vorkaufsOderEintrittsrecht (some true)) = .ja ∧
-    zulaessigNach15 (some false) (.vorkaufsOderEintrittsrecht none) = .offen ∧ zulaessigNach15 (some true) .sonstiger = .nein ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some false) (some false) none (.abschlussUnterlassen (some .keines) .ja .ja .ja) = .ja ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some false) (some false) none (.abschlussUnterlassen (some .keines) .nein .ja .ja) = .nein ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some false) (some false) none (.abschlussUnterlassen (some .keines) .ja .nein .ja) = .nein ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some false) (some false) none (.abschlussUnterlassen (some .keines) .ja .ja .nein) = .nein ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some false) (some false) none (.abschlussUnterlassen (some .auftraggeberUndDritter) .ja .ja .ja) = .nein ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some false) (some false) none (.abschlussUnterlassen none .ja .ja .ja) = .offen ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some false) (some false) none (.anderesGeschaeft (some .auftraggeberUndDritter) .nein .ja) = .ja ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some false) (some false) none (.anderesGeschaeft (some .auftraggeberUndDritter) .ja .ja) = .nein ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some false) (some false) none (.anderesGeschaeft (some .auftraggeberUndDritter) .nein .nein) = .nein ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some false) (some false) none (.anderesGeschaeft (some .andererStattAuftraggeber) .nein .ja) = .offen ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some false) (some false) none (.anderesGeschaeft (some .andererStattDrittem) .nein .ja) = .nein ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some false) (some false) none (.anderesGeschaeft (some .keines) .nein .ja) = .nein ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some false) (some false) none (.anderesGeschaeft none .nein .ja) = .offen ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some false) (some false) none (.weitergabe (some .andererStattAuftraggeber) (some true)) = .ja ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some false) (some false) none (.weitergabe (some .andererStattDrittem) (some true)) = .ja ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some false) (some false) none (.weitergabe (some .auftraggeberUndDritter) (some true)) = .nein ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some false) (some false) none (.weitergabe (some .keines) (some true)) = .nein ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some false) (some false) none (.weitergabe (some .andererStattDrittem) (some false)) = .nein ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some false) (some false) none (.weitergabe none (some true)) = .offen ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some false) (some false) none (.vorkaufsOderEintrittsrecht (some .andererStattDrittem) (some true)) = .ja ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some false) (some false) none (.vorkaufsOderEintrittsrecht (some .keines) (some true)) = .ja ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some false) (some false) none (.vorkaufsOderEintrittsrecht (some .auftraggeberUndDritter) (some true)) = .nein ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some false) (some false) none (.vorkaufsOderEintrittsrecht (some .keines) none) = .offen ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some false) (some false) none (.vorkaufsOderEintrittsrecht none (some true)) = .offen ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some true) (some false) none .sonstiger = .nein ∧
     ohneBeachtenswertenGrund .ja .ja = .nein ∧ ohneBeachtenswertenGrund .nein .ja = .ja ∧ ohneBeachtenswertenGrund .offen .offen = .offen := by
   decide
 
-/-- § 15 Abs 2: Die drei Fälle gibt es nur beim Alleinvermittlungsauftrag. -/
+/-- § 15 Abs 2: Die drei Fälle gibt es nur beim Alleinvermittlungsauftrag; bei Z 2 und 3 muss das Geschäft zustande gekommen sein. -/
 theorem nur_alleinvermittlung_abs2 :
-    zulaessigNach15 (some false) (.vorzeitigeAufloesung .ja .ja) = .nein ∧ zulaessigNach15 (some true) (.vorzeitigeAufloesung .ja .ja) = .ja ∧
-    zulaessigNach15 (some true) (.vorzeitigeAufloesung .ja .nein) = .nein ∧ zulaessigNach15 (some true) (.vorzeitigeAufloesung .nein .ja) = .nein ∧
-    zulaessigNach15 (some false) (.andererMakler .ja (some true)) = .nein ∧ zulaessigNach15 (some true) (.andererMakler .ja (some true)) = .ja ∧
-    zulaessigNach15 (some true) (.andererMakler .ja (some false)) = .nein ∧ zulaessigNach15 (some false) (.aufAndereArt (some true)) = .nein ∧
-    zulaessigNach15 (some true) (.aufAndereArt (some true)) = .ja ∧ zulaessigNach15 none (.aufAndereArt (some true)) = .offen := by
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some false) (some false) none (.vorzeitigeAufloesung .ja .ja) = .nein ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some true) (some false) none (.vorzeitigeAufloesung .ja .ja) = .ja ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some true) (some false) none (.vorzeitigeAufloesung .ja .nein) = .nein ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some true) (some false) none (.vorzeitigeAufloesung .nein .ja) = .nein ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some false) (some false) none (.andererMakler (some .auftraggeberUndDritter) .ja (some true)) = .nein ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some true) (some false) none (.andererMakler (some .auftraggeberUndDritter) .ja (some true)) = .ja ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some true) (some false) none (.andererMakler (some .keines) .ja (some true)) = .nein ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some true) (some false) none (.andererMakler none .ja (some true)) = .offen ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some true) (some false) none (.andererMakler (some .auftraggeberUndDritter) .ja (some false)) = .nein ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some false) (some false) none (.aufAndereArt (some .auftraggeberUndDritter) (some true)) = .nein ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some true) (some false) none (.aufAndereArt (some .andererStattDrittem) (some true)) = .ja ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some true) (some false) none (.aufAndereArt (some .keines) (some true)) = .nein ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some true) (some false) none (.aufAndereArt (some .andererStattAuftraggeber) (some true)) = .offen ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) none (some false) none (.aufAndereArt (some .auftraggeberUndDritter) (some true)) = .offen := by
+  decide
+
+/-- § 31 Abs 1 Z 3 KSchG: Mit Verbrauchern nur ausdrücklich und schriftlich; ohne Vertragstag oder davor sagt das MaklerG nichts. -/
+theorem verbraucher_schriftform_15 :
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some true) (some true) (some ⟨true, true, .ja⟩) (.vorzeitigeAufloesung .ja .ja) = .ja ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some true) (some true) (some ⟨false, false, .ja⟩) (.vorzeitigeAufloesung .ja .ja) = .nein ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some true) (some true) none (.vorzeitigeAufloesung .ja .ja) = .offen ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some true) none none (.vorzeitigeAufloesung .ja .ja) = .offen ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some true) none (some ⟨true, true, .ja⟩) (.vorzeitigeAufloesung .ja .ja) = .ja ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some true) none (some ⟨false, false, .ja⟩) (.vorzeitigeAufloesung .ja .ja) = .offen ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some true) none (some ⟨true, true, .ja⟩) (.vorzeitigeAufloesung .nein .ja) = .nein ∧
+    zulaessigNach15 (some ⟨1996, 6, 30⟩) (some true) (some false) none (.vorzeitigeAufloesung .ja .ja) = .offen := by
   decide
 
 /-- § 15 Abs 1: Die Leistung ist höchstens die vereinbarte (sonst ortsübliche) Provision. -/
@@ -251,10 +326,5 @@ theorem verguetung_hoechstens_provision (vereinbart p : Nat) (o : Option Nat) :
 /-- § 15 Abs 3: Mäßigung nie unter den Schaden und nie über den Betrag. -/
 theorem maessigung_15_grenzen (b s g : Nat) (h : s ≤ b) : s ≤ nachMaessigung b s g ∧ nachMaessigung b s g ≤ b :=
   ⟨ABGB.Konventionalstrafe.betrag_mindestens_schaden b s g h, ABGB.Konventionalstrafe.betrag_nie_ueber_strafe _ b s g⟩
-
-/-- § 15 Abs 3, Zahlenbeispiel. -/
-theorem maessigung_15_beispiel :
-    nachMaessigung 900 200 500 = 500 ∧ nachMaessigung 900 200 100 = 200 ∧ nachMaessigung 900 200 1000 = 900 := by
-  decide
 
 end AustrianLawLean.MaklerG.Beendigung

@@ -51,17 +51,23 @@ Abfragen am 22. Dezember 2026 (RIS Justiz): § 19 (2), §§ 20 bis 25 (je 0). Vw
 
 **Annahmen:** (1) Beträge in Cent. (2) § 22 Abs 2 spricht von der ortsüblichen, sonst angemessenen Frist; beides ist eine Wertung. (3) ‚Unverzüglich‘ ist Wertung.
 
+Die Funktionen mit einem Ergebnis für den konkreten Fall fragen den Tag des Maklervertrags ab (vor dem 1. 7. 1996 oder ohne Tag `offen`). Der Begriff `istHandelsmakler` und die Teilbausteine `schlussnoteUndTagebuchAnwendbar`, `vollstaendig`, `haelftigGeschuldet` (bekommt den datierten Anspruch aus `Provision.anspruch`), `haelfte` und `auszugGenuegt` prüfen ihn nicht und gelten nur für Verträge ab dem 1. 7. 1996.
+
 ## Nicht modelliert
 
 * @nicht-modelliert p19/abs1/satz2: RIS-Anmerkung, dass Abs 2 aufgehoben ist (BGBl I 107/2017), kein Normtext.
-* @nicht-modelliert p24/abs1/satz1: Buchführungspflicht (Tagebuch) ohne Rechtsfolge im Text.
-* @nicht-modelliert p24/abs1/satz2: Form und Inhalt der Eintragungen, ohne Rechtsfolge im Text.
-* @nicht-modelliert p24/abs1/satz3: Tägliche Unterzeichnung, ohne Rechtsfolge im Text.
+* @nicht-modelliert p24/abs1/satz1: nur Form einer Buchführung (Tagebuch).
+* @nicht-modelliert p24/abs1/satz2: nur Form einer Buchführung (Reihenfolge und Inhalt der Eintragungen).
+* @nicht-modelliert p24/abs1/satz3: nur Form einer Buchführung (tägliche Unterzeichnung).
 * @nicht-modelliert p24/abs2: Verweisung auf Aufbewahrung und Vorlage nach dem HGB (nicht gelesen).
 * @nicht-modelliert p24/abs3/satz2: Wiedergabe bei automationsunterstützter Führung, ohne Rechtsfolge im Text.
 * Die Schlussnote bei Versteigerungen und Börsengeschäften.
 
 Keine Rechtsauskunft. Siehe README.
+
+## Mutation
+
+Stand 22. Dezember 2026, die bei der Review-Behebung geänderten Definitionen: 27 gültige Mutanten, 26 getötet; der Überlebende ist gleichwertig (vertauschte Argumente von `und`). `anzeigeAnAndereNoetig` mit einem Mutanten von Hand (getötet).
 -/
 
 -- Modultabelle: §§ 19–25 MaklerG, OGH RS0118255, RS0117677 | `schlussnote_grenzfaelle`, `bindung_grenzfaelle`, `haelften_grenzfaelle`
@@ -80,16 +86,16 @@ def istHandelsmakler (makler gewerbsmaessig : Wertung) (gegenstandDesHandelsverk
 /-- @key p20/abs1
 
     § 20 Abs 1: Darf der Handelsmakler für beide tätig sein? Grundsätzlich ja; wenn er auftragsgemäß nur für eine Partei tätig wird, offen. Die Mitteilung an den Dritten (Abs 2) steht in `Allgemein.einParteiMitteilungNoetig`. -/
-def darfFuerBeide (auftragsgemaessNurEinePartei : Option Bool) : Wertung :=
-  match auftragsgemaessNurEinePartei with
-  | some false => .ja
-  | _ => .offen
+def darfFuerBeide (vertrag : Option Datum) (auftragsgemaessNurEinePartei : Option Bool) : Wertung :=
+  Uebergang.nurAbStamm vertrag (match auftragsgemaessNurEinePartei with
+    | some false => .ja
+    | _ => .offen)
 
 /-- @key p20/abs1
 
     § 20 Abs 1: Wird der Handelsmakler für beide tätig, hat er die Interessen beider redlich und sorgfältig zu wahren: verletzt, wenn eine Partei benachteiligt wird. -/
-def interessenBeiderVerletzt (interessenErsterGewahrt interessenZweiterGewahrt : Wertung) : Wertung :=
-  oder (nicht interessenErsterGewahrt) (nicht interessenZweiterGewahrt)
+def interessenBeiderVerletzt (vertrag : Option Datum) (interessenErsterGewahrt interessenZweiterGewahrt : Wertung) : Wertung :=
+  Uebergang.nurAbStamm vertrag (oder (nicht interessenErsterGewahrt) (nicht interessenZweiterGewahrt))
 
 /-! ## Schlussnote (§§ 21 und 25) -/
 
@@ -102,9 +108,9 @@ def schlussnoteUndTagebuchAnwendbar (kleinverkehrWaren versicherungsmakler : Opt
 /-- @key p21/abs1
 
     § 21 Abs 1: Muss jeder Partei nach Abschluss unverzüglich eine unterzeichnete Schlussnote zugestellt werden? Außer die Parteien erlassen es oder der Ortsgebrauch entbindet. -/
-def schlussnotePflicht (kleinverkehrWaren versicherungsmakler parteienErlassen : Option Bool) (ortsgebrauchEntbindet : Wertung) : Wertung :=
-  und (schlussnoteUndTagebuchAnwendbar kleinverkehrWaren versicherungsmakler)
-    (und (nicht (ausTatsache parteienErlassen)) (nicht ortsgebrauchEntbindet))
+def schlussnotePflicht (vertrag : Option Datum) (kleinverkehrWaren versicherungsmakler parteienErlassen : Option Bool) (ortsgebrauchEntbindet : Wertung) : Wertung :=
+  Uebergang.nurAbStamm vertrag (und (schlussnoteUndTagebuchAnwendbar kleinverkehrWaren versicherungsmakler)
+    (und (nicht (ausTatsache parteienErlassen)) (nicht ortsgebrauchEntbindet)))
 
 /-- Die Angaben der Schlussnote nach § 21 Abs 1. -/
 structure Schlussnote where
@@ -128,38 +134,43 @@ def vollstaendig (verkaufWarenOderWertpapiere : Bool) (s : Schlussnote) : Bool :
 /-- @key p21/abs2
 
     § 21 Abs 2: Bei Geschäften, die nicht sofort erfüllt werden sollen, ist die Schlussnote zur Unterschrift zuzustellen und jeder Partei die von der anderen unterschriebene zu übersenden. -/
-def unterschriftenDerParteienNoetig (sollSofortErfuelltWerden : Option Bool) : Wertung := nicht (ausTatsache sollSofortErfuelltWerden)
+def unterschriftenDerParteienNoetig (vertrag : Option Datum) (sollSofortErfuelltWerden : Option Bool) : Wertung :=
+  Uebergang.nurAbStamm vertrag (nicht (ausTatsache sollSofortErfuelltWerden))
 
 /-- @key p21/abs3
 
     § 21 Abs 3: Verweigert eine Partei Annahme oder Unterschrift, ist der anderen unverzüglich Anzeige zu machen. -/
-def anzeigeAnAndereNoetig (verweigert : Option Bool) : Wertung := Allgemein.nurWennFeststeht (ausTatsache verweigert)
+def anzeigeAnAndereNoetig (vertrag : Option Datum) (verweigert : Option Bool) : Wertung :=
+  Uebergang.nurAbStamm vertrag (Allgemein.nurWennFeststeht (ausTatsache verweigert))
 
 /-! ## Vorbehalt des Vertragspartners (§ 22) -/
 
 /-- @key p22/abs1, p22/abs2
 
-    § 22 Abs 1 und 2: Ist der Auftraggeber an das Geschäft mit der nachträglich bezeichneten Partei gebunden? Schlussnote mit Vorbehalt angenommen, Bezeichnung in der (orts)üblichen oder angemessenen Frist, keine begründeten Einwendungen. -/
-def gebunden (schlussnoteMitVorbehaltAngenommen : Option Bool) (bezeichnetInFrist einwendungenBegruendet : Wertung) : Wertung :=
-  und (ausTatsache schlussnoteMitVorbehaltAngenommen) (und bezeichnetInFrist (nicht einwendungenBegruendet))
+    § 22 Abs 1 und 2: Ist der Auftraggeber an das Geschäft mit der nachträglich bezeichneten Partei gebunden? Schlussnote mit Vorbehalt angenommen, Bezeichnung in der (orts)üblichen oder angemessenen Frist, keine begründeten Einwendungen. Ohne angenommene Schlussnote mit Vorbehalt regelt Abs 1 nichts (`offen`). -/
+def gebunden (vertrag : Option Datum) (schlussnoteMitVorbehaltAngenommen : Option Bool) (bezeichnetInFrist einwendungenBegruendet : Wertung) : Wertung :=
+  Uebergang.nurAbStamm vertrag (match schlussnoteMitVorbehaltAngenommen with
+    | some true => und bezeichnetInFrist (nicht einwendungenBegruendet)
+    | _ => .offen)
 
 /-- @key p22/abs3/satz1, p22/abs3/satz2
 
     § 22 Abs 3: Kann der Auftraggeber den Handelsmakler auf Erfüllung in Anspruch nehmen? Bei unterbliebener Bezeichnung oder begründeten Einwendungen; ausgeschlossen, wenn er auf Aufforderung nicht unverzüglich erklärt, ob er Erfüllung verlangt. -/
-def erfuellungVomMakler (bezeichnetInFrist einwendungenBegruendet : Wertung) (aufgefordert : Option Bool) (unverzueglichErklaert : Wertung) : Wertung :=
-  und (oder (nicht bezeichnetInFrist) einwendungenBegruendet) (oder (nicht (ausTatsache aufgefordert)) unverzueglichErklaert)
+def erfuellungVomMakler (vertrag : Option Datum) (bezeichnetInFrist einwendungenBegruendet : Wertung) (aufgefordert : Option Bool) (unverzueglichErklaert : Wertung) : Wertung :=
+  Uebergang.nurAbStamm vertrag (und (oder (nicht bezeichnetInFrist) einwendungenBegruendet) (oder (nicht (ausTatsache aufgefordert)) unverzueglichErklaert))
 
 /-! ## Provision (§ 23) -/
 
 /-- @key p23/t1
 
-    § 23: Ist der Handelsmakler für beide tätig und fehlen besondere Vereinbarung und abweichender Ortsgebrauch, so gebührt ihm die Provision nach §§ 6 bis 8, die beide je zur Hälfte zu entrichten haben. Der Anspruch dem Grunde nach kommt aus `Provision.anspruch`. -/
+    § 23: Ist der Handelsmakler für beide tätig und fehlen besondere Vereinbarung und abweichender Ortsgebrauch, so gebührt ihm die Provision nach §§ 6 bis 8, die beide je zur Hälfte zu entrichten haben. Der Anspruch dem Grunde nach kommt aus `Provision.anspruch`. Liegt eine der Voraussetzungen nicht vor, sagt § 23 nichts (`offen`): Eine Vereinbarung kann gerade die Hälfte vorsehen. -/
 def haelftigGeschuldet (anspruch : Provision.Anspruch) (fuerBeideTaetig besondereVereinbarung : Option Bool) (abweichenderOrtsgebrauch : Wertung) : Wertung :=
-  und (match anspruch with
-      | .besteht => .ja
-      | .bestehtNicht _ => .nein
-      | _ => .offen)
-    (und (ausTatsache fuerBeideTaetig) (und (nicht (ausTatsache besondereVereinbarung)) (nicht abweichenderOrtsgebrauch)))
+  match und (ausTatsache fuerBeideTaetig) (und (nicht (ausTatsache besondereVereinbarung)) (nicht abweichenderOrtsgebrauch)) with
+  | .ja => match anspruch with
+    | .besteht => .ja
+    | .bestehtNicht _ => .nein
+    | _ => .offen
+  | _ => .offen
 
 /-- § 23: die Hälfte jedes Auftraggebers; `none`, wenn sie nicht aufgeht. -/
 def haelfte (provision : Nat) : Option Nat := if provision % 2 = 0 then some (provision / 2) else none
@@ -182,17 +193,17 @@ theorem handelsmakler_grenzfaelle :
 
 /-- § 20. -/
 theorem doppeltaetigkeit_handelsmakler_grenzfaelle :
-    darfFuerBeide (some false) = .ja ∧ darfFuerBeide (some true) = .offen ∧ darfFuerBeide none = .offen ∧
-    interessenBeiderVerletzt .ja .ja = .nein ∧ interessenBeiderVerletzt .nein .ja = .ja ∧ interessenBeiderVerletzt .ja .nein = .ja := by
+    darfFuerBeide (some ⟨2026, 3, 2⟩) (some false) = .ja ∧ darfFuerBeide (some ⟨2026, 3, 2⟩) (some true) = .offen ∧ darfFuerBeide (some ⟨2026, 3, 2⟩) none = .offen ∧
+    interessenBeiderVerletzt (some ⟨2026, 3, 2⟩) .ja .ja = .nein ∧ interessenBeiderVerletzt (some ⟨2026, 3, 2⟩) .nein .ja = .ja ∧ interessenBeiderVerletzt (some ⟨2026, 3, 2⟩) .ja .nein = .ja := by
   decide
 
 /-- §§ 21 und 25. -/
 theorem schlussnote_grenzfaelle :
-    schlussnotePflicht (some false) (some false) (some false) .nein = .ja ∧ schlussnotePflicht (some true) (some false) (some false) .nein = .nein ∧
-    schlussnotePflicht (some false) (some true) (some false) .nein = .nein ∧ schlussnotePflicht (some false) (some false) (some true) .nein = .nein ∧
-    schlussnotePflicht (some false) (some false) (some false) .ja = .nein ∧ schlussnotePflicht (some false) (some false) (some false) .offen = .offen ∧
-    unterschriftenDerParteienNoetig (some false) = .ja ∧ unterschriftenDerParteienNoetig (some true) = .nein ∧
-    anzeigeAnAndereNoetig (some true) = .ja ∧ anzeigeAnAndereNoetig (some false) = .offen := by
+    schlussnotePflicht (some ⟨2026, 3, 2⟩) (some false) (some false) (some false) .nein = .ja ∧ schlussnotePflicht (some ⟨2026, 3, 2⟩) (some true) (some false) (some false) .nein = .nein ∧
+    schlussnotePflicht (some ⟨2026, 3, 2⟩) (some false) (some true) (some false) .nein = .nein ∧ schlussnotePflicht (some ⟨2026, 3, 2⟩) (some false) (some false) (some true) .nein = .nein ∧
+    schlussnotePflicht (some ⟨2026, 3, 2⟩) (some false) (some false) (some false) .ja = .nein ∧ schlussnotePflicht (some ⟨2026, 3, 2⟩) (some false) (some false) (some false) .offen = .offen ∧
+    unterschriftenDerParteienNoetig (some ⟨2026, 3, 2⟩) (some false) = .ja ∧ unterschriftenDerParteienNoetig (some ⟨2026, 3, 2⟩) (some true) = .nein ∧
+    anzeigeAnAndereNoetig (some ⟨2026, 3, 2⟩) (some true) = .ja ∧ anzeigeAnAndereNoetig (some ⟨2026, 3, 2⟩) (some false) = .offen := by
   decide
 
 /-- § 21 Abs 1: Vollständigkeit. -/
@@ -206,16 +217,24 @@ theorem vollstaendig_grenzfaelle :
 
 /-- § 22. -/
 theorem bindung_grenzfaelle :
-    gebunden (some true) .ja .nein = .ja ∧ gebunden (some false) .ja .nein = .nein ∧ gebunden (some true) .nein .nein = .nein ∧
-    gebunden (some true) .ja .ja = .nein ∧ erfuellungVomMakler .nein .nein (some false) .nein = .ja ∧
-    erfuellungVomMakler .ja .ja (some false) .nein = .ja ∧ erfuellungVomMakler .ja .nein (some false) .nein = .nein ∧
-    erfuellungVomMakler .nein .nein (some true) .nein = .nein ∧ erfuellungVomMakler .nein .nein (some true) .ja = .ja := by
+    gebunden (some ⟨2026, 3, 2⟩) (some true) .ja .nein = .ja ∧ gebunden (some ⟨2026, 3, 2⟩) (some false) .ja .nein = .offen ∧ gebunden (some ⟨2026, 3, 2⟩) none .ja .nein = .offen ∧ gebunden (some ⟨2026, 3, 2⟩) (some true) .nein .nein = .nein ∧
+    gebunden (some ⟨2026, 3, 2⟩) (some true) .ja .ja = .nein ∧ erfuellungVomMakler (some ⟨2026, 3, 2⟩) .nein .nein (some false) .nein = .ja ∧
+    erfuellungVomMakler (some ⟨2026, 3, 2⟩) .ja .ja (some false) .nein = .ja ∧ erfuellungVomMakler (some ⟨2026, 3, 2⟩) .ja .nein (some false) .nein = .nein ∧
+    erfuellungVomMakler (some ⟨2026, 3, 2⟩) .nein .nein (some true) .nein = .nein ∧ erfuellungVomMakler (some ⟨2026, 3, 2⟩) .nein .nein (some true) .ja = .ja := by
+  decide
+
+/-- Art 3 Abs 2: Vor dem 1. 7. 1996 oder ohne Vertragstag sagt das MaklerG nichts. -/
+theorem vertragstag_handelsmakler :
+    darfFuerBeide (some ⟨1996, 6, 30⟩) (some false) = .offen ∧ interessenBeiderVerletzt (some ⟨1996, 6, 30⟩) .nein .ja = .offen ∧
+    schlussnotePflicht (some ⟨1996, 6, 30⟩) (some false) (some false) (some false) .nein = .offen ∧ unterschriftenDerParteienNoetig (some ⟨1996, 6, 30⟩) (some false) = .offen ∧
+    anzeigeAnAndereNoetig (some ⟨1996, 6, 30⟩) (some true) = .offen ∧ gebunden (some ⟨1996, 6, 30⟩) (some true) .ja .nein = .offen ∧
+    erfuellungVomMakler (some ⟨1996, 6, 30⟩) .nein .nein (some false) .nein = .offen ∧ gebunden none (some true) .ja .nein = .offen := by
   decide
 
 /-- § 23 und § 24 Abs 3. -/
 theorem haelften_grenzfaelle :
-    haelftigGeschuldet .besteht (some true) (some false) .nein = .ja ∧ haelftigGeschuldet .besteht (some false) (some false) .nein = .nein ∧
-    haelftigGeschuldet .besteht (some true) (some true) .nein = .nein ∧ haelftigGeschuldet .besteht (some true) (some false) .ja = .nein ∧
+    haelftigGeschuldet .besteht (some true) (some false) .nein = .ja ∧ haelftigGeschuldet .besteht (some false) (some false) .nein = .offen ∧
+    haelftigGeschuldet .besteht (some true) (some true) .nein = .offen ∧ haelftigGeschuldet .besteht (some true) (some false) .ja = .offen ∧
     haelftigGeschuldet (.bestehtNicht .keinGeschaeft) (some true) (some false) .nein = .nein ∧ haelftigGeschuldet .offen (some true) (some false) .nein = .offen ∧
     haelfte 1000 = some 500 ∧ haelfte 1001 = none ∧ auszugGenuegt (some true) (some true) (some true) = .ja ∧
     auszugGenuegt (some true) (some false) (some true) = .nein ∧ auszugGenuegt (some true) (some true) (some false) = .nein ∧

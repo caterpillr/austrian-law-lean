@@ -32,11 +32,17 @@ Abfragen am 22. Dezember 2026 (RIS Justiz): § 16 (2), § 17 (0), § 18 (0). VfG
 * **§ 16 Abs 2 zieht den ständig betrauten und den gelegentlichen Vermittler hinein (`auch_gelegenheit_und_betrauung`).**
 * **§ 18 vor und nach dem 1. 7. 2023: § 17a kommt dazu (`paragraph17a_erst_ab_2023`).**
 
+`vorschriftenAnwendbar` und `genannt` fragen den Tag des Maklervertrags ab. Die Begriffe `istUnbeweglichGeschaeft` und `istImmobilienmakler` prüfen ihn nicht und gelten nur für Verträge ab dem 1. 7. 1996.
+
 ## Nicht modelliert
 
 * Die Immobilienmaklerverordnung 1996 (Höchstbeträge, Informationspflichten), nicht gelesen.
 
 Keine Rechtsauskunft. Siehe README.
+
+## Mutation
+
+Stand 22. Dezember 2026, die bei der Review-Behebung geänderten Definitionen: 3 gültige Mutanten, 3 getötet.
 -/
 
 -- Modultabelle: §§ 16–18 MaklerG, OGH RS0121102, VfGH G168/2024 | `auch_gelegenheit_und_betrauung`, `paragraph17a_erst_ab_2023`, `zwingend_grenzfaelle`
@@ -59,8 +65,8 @@ def istImmobilienmakler (makler : Wertung) (gewerbsmaessig : Option Bool) (unbew
 /-- @key p16/abs2
 
     § 16 Abs 2: Gelten die Bestimmungen für Immobilienmakler? Für Immobilienmakler, und ebenso für den ständig betrauten oder bloß gelegentlich entgeltlich vermittelnden Vermittler unbeweglicher Sachen. -/
-def vorschriftenAnwendbar (immobilienmakler unbeweglich : Wertung) (staendigBetraut gelegentlichEntgeltlich : Option Bool) : Wertung :=
-  oder immobilienmakler (und unbeweglich (oder (ausTatsache staendigBetraut) (ausTatsache gelegentlichEntgeltlich)))
+def vorschriftenAnwendbar (vertrag : Option Datum) (immobilienmakler unbeweglich : Wertung) (staendigBetraut gelegentlichEntgeltlich : Option Bool) : Wertung :=
+  Uebergang.nurAbStamm vertrag (oder immobilienmakler (und unbeweglich (oder (ausTatsache staendigBetraut) (ausTatsache gelegentlichEntgeltlich))))
 
 /-- Die Bestimmungen, von denen nicht zum Nachteil abgegangen werden darf. -/
 inductive Vorschrift18 where
@@ -106,9 +112,10 @@ theorem immobilienmakler_grenzfaelle :
 
 /-- § 16 Abs 2: Betrauung oder Gelegenheit genügt, ohne beides nicht. -/
 theorem auch_gelegenheit_und_betrauung :
-    vorschriftenAnwendbar .nein .ja (some true) (some false) = .ja ∧ vorschriftenAnwendbar .nein .ja (some false) (some true) = .ja ∧
-    vorschriftenAnwendbar .nein .ja (some false) (some false) = .nein ∧ vorschriftenAnwendbar .nein .nein (some true) (some true) = .nein ∧
-    vorschriftenAnwendbar .ja .nein (some false) (some false) = .ja := by
+    vorschriftenAnwendbar (some ⟨2026, 3, 2⟩) .nein .ja (some true) (some false) = .ja ∧ vorschriftenAnwendbar (some ⟨2026, 3, 2⟩) .nein .ja (some false) (some true) = .ja ∧
+    vorschriftenAnwendbar (some ⟨2026, 3, 2⟩) .nein .ja (some false) (some false) = .nein ∧ vorschriftenAnwendbar (some ⟨2026, 3, 2⟩) .nein .nein (some true) (some true) = .nein ∧
+    vorschriftenAnwendbar (some ⟨2026, 3, 2⟩) .ja .nein (some false) (some false) = .ja ∧
+    vorschriftenAnwendbar (some ⟨1996, 6, 30⟩) .ja .ja (some true) (some true) = .offen := by
   decide
 
 /-- § 18 vor und nach dem 1. 7. 2023. -/

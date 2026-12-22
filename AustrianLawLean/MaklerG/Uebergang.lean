@@ -30,16 +30,17 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
-**Dieses Modul entscheidet das zeitliche Regime für das ganze Gesetz.** Die anderen Module unter `MaklerG` fragen hier, welche Fassung gilt; ohne Tag ist die Antwort `offen`, nie das heutige Recht.
+**Dieses Modul entscheidet das zeitliche Regime für das ganze Gesetz.** Wo ein Modul unter `MaklerG` ein Ergebnis für einen konkreten Fall liefert, fragt es hier zuerst nach dem Vertragstag (`nurAbStamm`, `stammgesetzAnwendbar`): vor dem 1. 7. 1996 und ohne Tag kommt nichts aus dem MaklerG (`offen`). Begriffe und Teilbausteine, die ihr Modulkopf nennt, prüfen den Tag nicht und gelten nur für Verträge ab dem 1. 7. 1996. Welche Fassung gilt, wenn sie sich unterscheiden, entscheidet ebenfalls dieses Modul; ohne Tag ist die Antwort `offen`, nie das heutige Recht.
 
 | Regel | Ereignis | Stichtag | Richtung | Grenztage |
 |---|---|---|---|---|
-| Art 3 Abs 1 und 2 | Abschluss des Maklervertrags | 1. 7. 1996 | vor dem Stichtag: Artikel I und II nicht anwendbar | 30. 6. 1996 nein, 1. 7. 1996 ja |
+| Art 3 Abs 1 und 2 | Abschluss des Maklervertrags | 1. 7. 1996 | vor dem Stichtag: Artikel I und II (ohne § 30a KSchG) nicht anwendbar | 30. 6. 1996 nein, 1. 7. 1996 ja |
 | Art 3 Abs 3 | Tag der Beurteilung, Versicherungsmakler-Verhältnis besteht am 1. 7. 1996 | 30. 6. 1997 | altes Recht noch anwendbar bis einschließlich | 30. 6. 1997 ja, 1. 7. 1997 nein |
 | Art 3 Abs 4 | Vertragserklärung des Verbrauchers (§ 30a KSchG) | 1. 7. 1996 | ab Stichtag | 30. 6. nein, 1. 7. ja |
 | § 41 Abs 1 | Handlung | 15. 1. 2005 | §§ 26 Abs 2, 27 Abs 2, 28 Z 1, 31a neu ab | 14. 1. alt, 15. 1. neu |
 | § 41 Abs 2 | Handlung | 1. 7. 2012 | § 28 Z 2 neu ab | 30. 6. alt, 1. 7. neu |
 | § 41 Abs 3 | Tag der Beurteilung | 2. 1. 2018 | § 19 Abs 2 gilt bis einschließlich | 2. 1. ja, 3. 1. nein |
+| BGBl I 28/2010 (Art 11 § 1) | Abschluss des Kreditvermittlungsvertrags | 11. 6. 2010 | §§ 34 Abs 2 Z 2 (Verweis auf das VKrG), 39 Abs 4 neu; ohne Übergangsregel für das MaklerG (Annahme 3) | 10. 6. alt, 11. 6. neu |
 | § 41 Abs 4 | Handlung | 29. 12. 2018 | §§ 27 Abs 2, 28 Z 1 neu ab | 28. 12. alt, 29. 12. neu |
 | § 41 Abs 5 | Vertragsschluss beziehungsweise Tathandlung | 1. 7. 2023 | §§ 17a, 18 neu ab | 30. 6. alt, 1. 7. neu |
 | § 41 Abs 6 | Abschluss des Kreditvermittlungsvertrags | 20. 11. 2026 | §§ 34 Abs 2 Z 2, 39 Abs 1 und 4 neu ab | 19. 11. alt, 20. 11. neu |
@@ -48,13 +49,14 @@ Der Tag der Kundmachung von BGBl. I Nr. 112/2018 ist nicht am BGBl gelesen; der 
 
 ## Rechtsprechung
 
-OGH: unter § 41 und Art. 3 je 0 Treffer (Abfrage 22. 12. 2026); die Textsuche „§ 41 MaklerG“ und „§ 17a MaklerG“ ergibt 0 Treffer. 0 Treffer heißt nicht, dass es keine Rechtsprechung gibt.
+OGH: unter § 41 und Art. 3 je 0 Rechtssätze (Abfrage 22. 12. 2026); 0 Treffer heißt nicht, dass es keine Rechtsprechung gibt.
+**OGH 1 Ob 384/97w** vom 28. 4. 1998 (Entscheidungstext gelesen): Auf vor dem 1. 7. 1996 geschlossene Maklerverträge ist das bisherige Recht (§ 29 HVG 1921 samt den dort genannten Vorschriften) anzuwenden, auch wenn das Vertragsverhältnis über den Stichtag hinaus andauert (Art 3 Abs 2); eine Rückwirkung ist, abgesehen vom Fall des Abs 4, nicht vorgesehen. Bestätigt `stammgesetzAnwendbar`.
 VwGH: nichts zum Übergangsrecht. VfGH: G168/2024 betrifft den § 17a in der Fassung BGBl I 24/2023 inhaltlich (`MaklerG.Provision`), nicht das Übergangsrecht.
 
 ## Spannungen
 
 **Wortlautfragen** (nicht als Spannung geführt):
-* Art 3 Abs 2 nimmt vor dem 1. 7. 1996 geschlossene Maklerverträge von den Artikeln I und II aus, Abs 3 lässt das alte Recht für bestehende Versicherungsmakler-Verhältnisse nur bis 30. 6. 1997 weitergelten. Was für ein solches Verhältnis danach gilt, sagt der Text nicht; das Modell liefert dort weder das alte noch das neue Recht (`versicherungsmakler_nach_1997_keins`).
+* Art 3 Abs 2 nimmt vor dem 1. 7. 1996 geschlossene Maklerverträge von den Artikeln I und II aus, Abs 3 lässt die in Abs 5 angeführten Vorschriften für am 1. 7. 1996 bestehende Versicherungsmakler-Verhältnisse nur bis 30. 6. 1997 weitergelten. Für ein solches Verhältnis fallen danach diese Vorschriften und, nach Abs 2, das MaklerG weg (`versicherungsmakler_nach_1997_keins`); das ABGB bleibt. Ob nach der Jahresfrist des Abs 3 doch das MaklerG greift, ist eine Auslegungsfrage, die das Modell nicht entscheidet; die Gesetzesmaterialien sind nicht gelesen.
 * § 41 Abs 1, 2 und 4 sagen nur, wann die neue Fassung in Kraft tritt, nicht, was für früher geschlossene Verträge gilt. Das Modell knüpft an den Tag der Handlung an und lässt das Ergebnis bei einem früheren Vertrag `offen`.
 * § 41 Abs 5 knüpft an ‚Verträge und Tathandlungen‘ an. Das Modell liest die zivilrechtliche Seite (§ 17a Abs 1 bis 5, § 18) über den Vertragstag und die Verwaltungsstrafe (§ 17a Abs 7) über den Tag der Tathandlung (Annahme).
 
@@ -63,7 +65,7 @@ VwGH: nichts zum Übergangsrecht. VfGH: G168/2024 betrifft den § 17a in der Fas
 * **Kein Vertragstag, kein Regime (`ohne_vertragstag_offen`).**
 * **§ 41 Abs 5 und Abs 6 wirken nicht zurück:** ein am 30. 6. 2023 geschlossener Vertrag bleibt beim alten § 18 (`regime17a_grenze`), ein am 19. 11. 2026 geschlossener Kreditvermittlungsvertrag bei den alten §§ 34 und 39 (`regimeKredit_grenze`).
 
-**Annahmen:** (1) Stichtage und Vertragstage sind Kalendertage, ‚ab‘ und ‚mit‘ schließen den Stichtag ein. (2) Art 3 Abs 4 (‚nach Inkrafttreten‘): der 1. 7. 1996 zählt als nach dem Inkrafttreten, weil das Gesetz an diesem Tag schon gilt.
+**Annahmen:** (1) Stichtage und Vertragstage sind Kalendertage, ‚ab‘ und ‚mit‘ schließen den Stichtag ein. (2) Art 3 Abs 4 (‚nach Inkrafttreten‘): der 1. 7. 1996 zählt als nach dem Inkrafttreten, weil das Gesetz an diesem Tag schon gilt. (3) Art 10 BGBl I 28/2010 (Änderung des MaklerG) hat keine Übergangsbestimmung (Art 11 § 2 betrifft nur das ABGB, am BGBl gelesen am 22. Dezember 2026); nach dem Vertragstag entscheidet § 5 ABGB (keine Rückwirkung, nicht gelesen).
 
 ## Nicht modelliert
 
@@ -81,6 +83,10 @@ VwGH: nichts zum Übergangsrecht. VfGH: G168/2024 betrifft den § 17a in der Fas
 * @nicht-modelliert art1/z3: Umsetzungshinweis (delegierte Verordnung (EU) 2017/567), ohne Rechtsregel.
 
 Keine Rechtsauskunft. Siehe README.
+
+## Mutation
+
+Stand 22. Dezember 2026, die bei der Review-Behebung geänderten Definitionen: 3 gültige Mutanten, 3 getötet.
 -/
 
 -- Modultabelle: § 41, Art 1, Art 3 MaklerG (Inkrafttreten und Übergangsrecht: das zeitliche Regime des Gesetzes) | `regime17a_grenze`, `regimeKredit_grenze`, `versicherungsmakler_nach_1997_keins`, `ohne_vertragstag_offen`
@@ -106,6 +112,8 @@ def inkraft34von2012 : Datum := ⟨2012, 7, 1⟩
 def letzterTag19Abs2 : Datum := ⟨2018, 1, 2⟩
 /-- § 41 Abs 4: Inkrafttretensdatum nach RIS. -/
 def inkraft112von2018 : Datum := ⟨2018, 12, 29⟩
+/-- Art 11 § 1 BGBl I 28/2010: Änderungen des MaklerG (§§ 34 und 39). -/
+def inkraft28von2010 : Datum := ⟨2010, 6, 11⟩
 /-- § 41 Abs 5. -/
 def inkraft24von2023 : Datum := ⟨2023, 7, 1⟩
 /-- § 41 Abs 6. -/
@@ -121,8 +129,12 @@ def ab (stichtag : Datum) (tag : Option Datum) : Wertung :=
 
 /-- @key art3/abs1, art3/abs2
 
-    Art 3 Abs 1 und 2: Sind die Artikel I und II (also das Maklergesetz außer § 30a KSchG) auf den Maklervertrag anzuwenden? Ab dem 1. 7. 1996 geschlossene: ja; früher geschlossene: nein; ohne Vertragstag: offen. -/
+    Art 3 Abs 1 und 2: Sind die Artikel I (Maklergesetz) und II (Änderungen des KSchG, also §§ 30b, 30c und 31 KSchG; § 30a ausgenommen) auf den Maklervertrag anzuwenden? Ab dem 1. 7. 1996 geschlossene: ja; früher geschlossene: nein; ohne Vertragstag: offen. -/
 def stammgesetzAnwendbar (maklervertrag : Option Datum) : Wertung := ab inkraftStamm maklervertrag
+
+/-- Ergebnis des Maklergesetzes nur für ab dem 1. 7. 1996 geschlossene Verträge (Art 3 Abs 2); sonst, auch ohne Vertragstag, `offen`: Das MaklerG sagt dann nichts. -/
+def nurAbStamm (maklervertrag : Option Datum) (ergebnis : Wertung) : Wertung :=
+  if stammgesetzAnwendbar maklervertrag = .ja then ergebnis else .offen
 
 /-- @key art3/abs3
 
@@ -203,9 +215,14 @@ theorem altrecht_versicherung_grenze :
     regimeTathandlung (some ⟨2023, 6, 30⟩) = .alt ∧ regimeTathandlung (some ⟨2023, 7, 1⟩) = .neu ∧ regimeTathandlung none = .offen := by
   decide
 
-/-- Ein vor dem 1. 7. 1996 geschlossenes Versicherungsmakler-Verhältnis hat nach dem 30. 6. 1997 nach dem Wortlaut weder die alten Vorschriften (Abs 3) noch das neue Gesetz (Abs 2). -/
+/-- Ein vor dem 1. 7. 1996 geschlossenes Versicherungsmakler-Verhältnis hat nach dem 30. 6. 1997 weder die in Abs 5 angeführten Vorschriften (Abs 3) noch nach Abs 2 das MaklerG; das ABGB ist davon unberührt. -/
 theorem versicherungsmakler_nach_1997_keins :
     stammgesetzAnwendbar (some ⟨1990, 5, 2⟩) = .nein ∧ altrechtVersicherungsmaklerWeiter (some true) ⟨1998, 1, 1⟩ = .nein := by
+  decide
+
+/-- Art 3 Abs 2: Ein Ergebnis gibt es nur für ab dem 1. 7. 1996 geschlossene Verträge. -/
+theorem nurAbStamm_grenzfaelle :
+    nurAbStamm (some ⟨1996, 7, 1⟩) .nein = .nein ∧ nurAbStamm (some ⟨1996, 6, 30⟩) .ja = .offen ∧ nurAbStamm none .ja = .offen := by
   decide
 
 /-- § 41 Abs 1, 2 und 4 an den Grenztagen. -/

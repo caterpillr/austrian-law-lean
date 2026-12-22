@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.MaklerG.Uebergang
 
 /-!
@@ -33,7 +34,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Das Modul rechnet die Maklereigenschaft, die Befugnisse des Maklers, die Pflichtverletzungen samt Schadenersatz und Mäßigung, die Bemühenspflicht und die Doppeltätigkeit. Unbestimmte Merkmale (Vermitteln, Redlichkeit, Sorgfalt, Erforderlichkeit, Wesentlichkeit, geringere Verdienstlichkeit) sind Wertungen. Dazu gehören zwei Bausteine, die mehrere Teile des Gesetzes brauchen: die Mitteilung des nur für eine Partei tätigen Maklers (§§ 17, 20 Abs 2) und das Verbot nachteiliger Abweichungen (§§ 18, 32, 40).
 
-Alle Fragen dieses Moduls setzen voraus, dass das Gesetz auf den Vertrag anzuwenden ist (`Uebergang.stammgesetzAnwendbar`); die Funktionen rechnen die Regel selbst und prüfen den Vertragstag nicht.
+Die Funktionen mit einem Ergebnis für den konkreten Fall fragen den Tag des Maklervertrags ab (`Uebergang.nurAbStamm`): vor dem 1. 7. 1996 oder ohne Tag `offen`. Der Begriff (`istMakler`) und die Teilbausteine `maessigung`, `provisionNachMaessigung`, `schadenersatzVerlangbar`, `bemuehenPflicht`, `ansprueche52` und `abweichungWirksam` prüfen den Tag nicht; sie gelten nur für Verträge ab dem 1. 7. 1996.
 
 ## Rechtsprechung
 
@@ -66,6 +67,10 @@ Abfragen am 22. Dezember 2026 (RIS Justiz, je erste zehn Treffer): § 1 (3), § 
 * Die einzelnen Inhalte der Aufklärungspflicht nach § 3 Abs 3 (Rechtsprechung oben).
 
 Keine Rechtsauskunft. Siehe README.
+
+## Mutation
+
+Stand 22. Dezember 2026, die bei der Review-Behebung geänderten Definitionen: 19 gültige Mutanten, 19 getötet; `einParteiMitteilungNoetig` mit einem Mutanten von Hand (getötet).
 -/
 
 -- Modultabelle: §§ 1–5 MaklerG, OGH RS0118755, RS0109995, RS0116638, RS0111058 | `ohne_vereinbarung_keine_befugnis`, `maessigung_braucht_alles`, `herausgabe_und_ersatz`, `doppeltaetigkeit_grenzen`
@@ -93,37 +98,37 @@ def istMakler (privatrechtlicheVereinbarung : Option Bool) (vermitteltFuerAuftra
 /-- @key p2/abs1
 
     § 2 Abs 1: Ist der Makler befugt, für den Auftraggeber das Geschäft zu schließen oder Zahlungen vom Dritten entgegenzunehmen? Ohne ausdrückliche Vereinbarung `nein`, mit ihr `offen` (die Befugnis folgt aus der Vereinbarung). -/
-def befugtZumAbschlussOderInkasso (ausdruecklicheVereinbarung : Option Bool) : Wertung :=
-  match ausdruecklicheVereinbarung with
-  | some false => .nein
-  | _ => .offen
+def befugtZumAbschlussOderInkasso (vertrag : Option Datum) (ausdruecklicheVereinbarung : Option Bool) : Wertung :=
+  Uebergang.nurAbStamm vertrag (match ausdruecklicheVereinbarung with
+    | some false => .nein
+    | _ => .offen)
 
 /-- @key p2/abs2
 
     § 2 Abs 2: Kann der Auftraggeber Erklärungen zur Wahrung seiner Rechte an den Makler richten? Solange der Dritte weder bekannt ist noch bekannt sein muss und der Makler befugt ist, abschlusserhebliche Erklärungen mit Wirkung für den Dritten entgegenzunehmen; sonst regelt die Bestimmung nichts. -/
-def erklaerungAnMaklerMoeglich (dritterBekannt dritterMussBekanntSein : Option Bool) (maklerEmpfangsbefugt : Option Bool) : Wertung :=
-  nurWennFeststeht (und (und (nicht (ausTatsache dritterBekannt)) (nicht (ausTatsache dritterMussBekanntSein))) (ausTatsache maklerEmpfangsbefugt))
+def erklaerungAnMaklerMoeglich (vertrag : Option Datum) (dritterBekannt dritterMussBekanntSein : Option Bool) (maklerEmpfangsbefugt : Option Bool) : Wertung :=
+  Uebergang.nurAbStamm vertrag (nurWennFeststeht (und (und (nicht (ausTatsache dritterBekannt)) (nicht (ausTatsache dritterMussBekanntSein))) (ausTatsache maklerEmpfangsbefugt)))
 
 /-- @key p3/abs1/satz1, p3/abs1/satz2, p3/abs2, p3/abs3
 
     Verletzt der Makler seine Pflichten aus § 3 Abs 1 (redliche und sorgfältige Interessenwahrung, auch als Doppelmakler) oder Abs 3 (erforderliche Nachrichten)? -/
-def maklerPflichtVerletzt (interessenRedlichUndSorgfaeltigGewahrt erforderlicheNachrichtenGegeben : Wertung) : Wertung :=
-  oder (nicht interessenRedlichUndSorgfaeltigGewahrt) (nicht erforderlicheNachrichtenGegeben)
+def maklerPflichtVerletzt (vertrag : Option Datum) (interessenRedlichUndSorgfaeltigGewahrt erforderlicheNachrichtenGegeben : Wertung) : Wertung :=
+  Uebergang.nurAbStamm vertrag (oder (nicht interessenRedlichUndSorgfaeltigGewahrt) (nicht erforderlicheNachrichtenGegeben))
 
 /-- @key p3/abs2, p3/abs3
 
     Verletzt der Auftraggeber seine Pflichten aus § 3 Abs 2 (redliche Unterstützung, keine Weitergabe mitgeteilter Geschäftsgelegenheiten) oder Abs 3 (Nachrichten)? -/
-def auftraggeberPflichtVerletzt (redlichUnterstuetzt : Wertung) (gelegenheitWeitergegeben : Option Bool) (erforderlicheNachrichtenGegeben : Wertung) : Wertung :=
-  oder (oder (nicht redlichUnterstuetzt) (ausTatsache gelegenheitWeitergegeben)) (nicht erforderlicheNachrichtenGegeben)
+def auftraggeberPflichtVerletzt (vertrag : Option Datum) (redlichUnterstuetzt : Wertung) (gelegenheitWeitergegeben : Option Bool) (erforderlicheNachrichtenGegeben : Wertung) : Wertung :=
+  Uebergang.nurAbStamm vertrag (oder (oder (nicht redlichUnterstuetzt) (ausTatsache gelegenheitWeitergegeben)) (nicht erforderlicheNachrichtenGegeben))
 
 /-- @key p3/abs4/satz1
 
     § 3 Abs 4 Satz 1 (RS0116638): Schadenersatz bei Verletzung der Pflichten nach Abs 1 bis 3, wenn auch die übrigen Voraussetzungen des Schadenersatzrechts vorliegen (Schaden, Verschulden, Ursächlichkeit; Wertung). -/
 def schadenersatzVerlangbar (verletzung uebrigeVoraussetzungen : Wertung) : Wertung := und verletzung uebrigeVoraussetzungen
 
-/-- @key p3/abs4/satz2
+/-- @key p3/abs4/satz2, p5/abs2/satz2
 
-    § 3 Abs 4 Satz 2: Kann der Auftraggeber die Provision wegen Verletzung wesentlicher Pflichten mäßigen lassen? Nur soweit dem Makler ein Provisionsanspruch zusteht und die Verdienstlichkeit durch den Verstoß geringer ist. Ein Schaden ist nicht nötig (RS0109995). -/
+    § 3 Abs 4 Satz 2 (nach § 5 Abs 2 Satz 2 von Herausgabe und Ersatz unberührt): Kann der Auftraggeber die Provision wegen Verletzung wesentlicher Pflichten mäßigen lassen? Nur soweit dem Makler ein Provisionsanspruch zusteht und die Verdienstlichkeit durch den Verstoß geringer ist. Ein Schaden ist nicht nötig (RS0109995). -/
 def maessigung (provisionSteht wesentlichePflichtVerletzt verdienstlichkeitGeringer : Wertung) : Wertung :=
   und provisionSteht (und wesentlichePflichtVerletzt verdienstlichkeitGeringer)
 
@@ -144,8 +149,8 @@ def bemuehenPflicht (alleinvermittlung versicherungsmakler andereVereinbarung : 
 /-- @key p5/abs1
 
     § 5 Abs 1: Ist es dem Makler verboten, auch für den Dritten tätig zu werden oder von ihm eine Belohnung anzunehmen? Verboten ohne ausdrückliche Einwilligung, wenn für den Geschäftszweig kein abweichender Gebrauch besteht. -/
-def doppeltaetigkeitVerboten (ausdruecklicheEinwilligung : Option Bool) (abweichenderGebrauch : Wertung) : Wertung :=
-  und (nicht (ausTatsache ausdruecklicheEinwilligung)) (nicht abweichenderGebrauch)
+def doppeltaetigkeitVerboten (vertrag : Option Datum) (ausdruecklicheEinwilligung : Option Bool) (abweichenderGebrauch : Wertung) : Wertung :=
+  Uebergang.nurAbStamm vertrag (und (nicht (ausTatsache ausdruecklicheEinwilligung)) (nicht abweichenderGebrauch))
 
 /-- Die Ansprüche des Auftraggebers bei Zuwiderhandeln (§ 5 Abs 2 Satz 1). -/
 structure HerausgabeUndErsatz where
@@ -161,25 +166,19 @@ def ansprueche52 (verboten : Wertung) (belohnung schaden : Nat) : Option Herausg
   | .ja => some ⟨belohnung, schaden - belohnung⟩
   | _ => none
 
-/-- @key p5/abs2/satz2
-
-    § 5 Abs 2 Satz 2: § 3 Abs 4 Satz 2 bleibt unberührt: die Mäßigung richtet sich nach `maessigung`; die Ansprüche auf Herausgabe und Ersatz nehmen ihr nichts. -/
-def maessigungNebenHerausgabe (_ansprueche : Option HerausgabeUndErsatz) (provisionSteht wesentlich geringer : Wertung) : Wertung :=
-  maessigung provisionSteht wesentlich geringer
-
 /-- @key p5/abs3/satz1, p5/abs3/satz2
 
     § 5 Abs 3: Muss der Makler beiden Auftraggebern mitteilen, dass er als Doppelmakler tätig ist? Ja, sobald er es ist, außer er darf nach den Umständen annehmen, dass die Doppeltätigkeit bekannt ist. Ohne Doppeltätigkeit regelt Abs 3 nichts. -/
-def doppelmaklerMitteilungNoetig (alsDoppelmaklerTaetig : Option Bool) (darfBekanntheitAnnehmen : Wertung) : Wertung :=
-  match alsDoppelmaklerTaetig with
-  | some false => .offen
-  | t => und (ausTatsache t) (nicht darfBekanntheitAnnehmen)
+def doppelmaklerMitteilungNoetig (vertrag : Option Datum) (alsDoppelmaklerTaetig : Option Bool) (darfBekanntheitAnnehmen : Wertung) : Wertung :=
+  Uebergang.nurAbStamm vertrag (match alsDoppelmaklerTaetig with
+    | some false => .offen
+    | t => und (ausTatsache t) (nicht darfBekanntheitAnnehmen))
 
 /-- @key p17/t1, p20/abs2
 
     §§ 17 und 20 Abs 2: Wird der Makler auftragsgemäß nur für eine Partei tätig, hat er das dem Dritten mitzuteilen; sonst regeln diese Bestimmungen nichts. -/
-def einParteiMitteilungNoetig (auftragsgemaessNurEinePartei : Option Bool) : Wertung :=
-  nurWennFeststeht (ausTatsache auftragsgemaessNurEinePartei)
+def einParteiMitteilungNoetig (vertrag : Option Datum) (auftragsgemaessNurEinePartei : Option Bool) : Wertung :=
+  Uebergang.nurAbStamm vertrag (nurWennFeststeht (ausTatsache auftragsgemaessNurEinePartei))
 
 /-- Ist eine Abweichung von einer zwingenden Bestimmung zum Nachteil des geschützten Teils wirksam? Bei genannten Bestimmungen: nachteilig `nein`; über andere Abweichungen sagt die Bestimmung nichts (`offen`). Baustein für §§ 18, 32 und 40. -/
 def abweichungWirksam (genannt : Bool) (nachteil : Wertung) : Wertung :=
@@ -187,8 +186,18 @@ def abweichungWirksam (genannt : Bool) (nachteil : Wertung) : Wertung :=
 
 /-- Ohne ausdrückliche Vereinbarung ist der Makler weder zum Abschluss noch zum Inkasso befugt (§ 2 Abs 1). -/
 theorem ohne_vereinbarung_keine_befugnis :
-    befugtZumAbschlussOderInkasso (some false) = .nein ∧ befugtZumAbschlussOderInkasso (some true) = .offen ∧
-    befugtZumAbschlussOderInkasso none = .offen := by
+    befugtZumAbschlussOderInkasso (some ⟨2026, 3, 2⟩) (some false) = .nein ∧ befugtZumAbschlussOderInkasso (some ⟨2026, 3, 2⟩) (some true) = .offen ∧
+    befugtZumAbschlussOderInkasso (some ⟨2026, 3, 2⟩) none = .offen := by
+  decide
+
+/-- Art 3 Abs 2: Vor dem 1. 7. 1996 oder ohne Vertragstag sagt das MaklerG zu diesen Fragen nichts. -/
+theorem vertragstag_allgemein :
+    befugtZumAbschlussOderInkasso (some ⟨1996, 6, 30⟩) (some false) = .offen ∧ befugtZumAbschlussOderInkasso none (some false) = .offen ∧
+    befugtZumAbschlussOderInkasso (some ⟨1996, 7, 1⟩) (some false) = .nein ∧
+    erklaerungAnMaklerMoeglich (some ⟨1996, 6, 30⟩) (some false) (some false) (some true) = .offen ∧
+    maklerPflichtVerletzt (some ⟨1996, 6, 30⟩) .nein .ja = .offen ∧ auftraggeberPflichtVerletzt (some ⟨1996, 6, 30⟩) .nein (some false) .ja = .offen ∧
+    doppeltaetigkeitVerboten (some ⟨1996, 6, 30⟩) (some false) .nein = .offen ∧ doppelmaklerMitteilungNoetig (some ⟨1996, 6, 30⟩) (some true) .nein = .offen ∧
+    einParteiMitteilungNoetig (some ⟨1996, 6, 30⟩) (some true) = .offen := by
   decide
 
 /-- § 1: alle Merkmale ja ergibt ja; ständige Betrauung, fehlende Vereinbarung oder fehlendes Vermitteln ergibt nein; ein unbekanntes Merkmal offen. -/
@@ -200,20 +209,20 @@ theorem makler_grenzfaelle :
 
 /-- § 2 Abs 2: nur wenn alle drei Voraussetzungen feststehen; sonst offen, nie nein. -/
 theorem erklaerung_an_makler_grenzfaelle :
-    erklaerungAnMaklerMoeglich (some false) (some false) (some true) = .ja ∧
-    erklaerungAnMaklerMoeglich (some true) (some false) (some true) = .offen ∧
-    erklaerungAnMaklerMoeglich (some false) (some true) (some true) = .offen ∧
-    erklaerungAnMaklerMoeglich (some false) (some false) (some false) = .offen ∧
-    erklaerungAnMaklerMoeglich none (some false) (some true) = .offen := by
+    erklaerungAnMaklerMoeglich (some ⟨2026, 3, 2⟩) (some false) (some false) (some true) = .ja ∧
+    erklaerungAnMaklerMoeglich (some ⟨2026, 3, 2⟩) (some true) (some false) (some true) = .offen ∧
+    erklaerungAnMaklerMoeglich (some ⟨2026, 3, 2⟩) (some false) (some true) (some true) = .offen ∧
+    erklaerungAnMaklerMoeglich (some ⟨2026, 3, 2⟩) (some false) (some false) (some false) = .offen ∧
+    erklaerungAnMaklerMoeglich (some ⟨2026, 3, 2⟩) none (some false) (some true) = .offen := by
   decide
 
 /-- § 3: eine verletzte Pflicht genügt, beide Parteien. -/
 theorem pflichtverletzung_grenzfaelle :
-    maklerPflichtVerletzt .ja .ja = .nein ∧ maklerPflichtVerletzt .nein .ja = .ja ∧ maklerPflichtVerletzt .ja .nein = .ja ∧
-    maklerPflichtVerletzt .ja .offen = .offen ∧
-    auftraggeberPflichtVerletzt .ja (some false) .ja = .nein ∧ auftraggeberPflichtVerletzt .nein (some false) .ja = .ja ∧
-    auftraggeberPflichtVerletzt .ja (some true) .ja = .ja ∧ auftraggeberPflichtVerletzt .ja (some false) .nein = .ja ∧
-    auftraggeberPflichtVerletzt .ja none .ja = .offen := by
+    maklerPflichtVerletzt (some ⟨2026, 3, 2⟩) .ja .ja = .nein ∧ maklerPflichtVerletzt (some ⟨2026, 3, 2⟩) .nein .ja = .ja ∧ maklerPflichtVerletzt (some ⟨2026, 3, 2⟩) .ja .nein = .ja ∧
+    maklerPflichtVerletzt (some ⟨2026, 3, 2⟩) .ja .offen = .offen ∧
+    auftraggeberPflichtVerletzt (some ⟨2026, 3, 2⟩) .ja (some false) .ja = .nein ∧ auftraggeberPflichtVerletzt (some ⟨2026, 3, 2⟩) .nein (some false) .ja = .ja ∧
+    auftraggeberPflichtVerletzt (some ⟨2026, 3, 2⟩) .ja (some true) .ja = .ja ∧ auftraggeberPflichtVerletzt (some ⟨2026, 3, 2⟩) .ja (some false) .nein = .ja ∧
+    auftraggeberPflichtVerletzt (some ⟨2026, 3, 2⟩) .ja none .ja = .offen := by
   decide
 
 /-- § 3 Abs 4 Satz 1: Ohne die übrigen Voraussetzungen kein Schadenersatz. -/
@@ -243,9 +252,9 @@ theorem bemuehen_grenzfaelle :
 
 /-- § 5 Abs 1: Verbot nur ohne Einwilligung und ohne Gebrauch. -/
 theorem doppeltaetigkeit_grenzen :
-    doppeltaetigkeitVerboten (some false) .nein = .ja ∧ doppeltaetigkeitVerboten (some true) .nein = .nein ∧
-    doppeltaetigkeitVerboten (some false) .ja = .nein ∧ doppeltaetigkeitVerboten none .nein = .offen ∧
-    doppeltaetigkeitVerboten (some false) .offen = .offen := by
+    doppeltaetigkeitVerboten (some ⟨2026, 3, 2⟩) (some false) .nein = .ja ∧ doppeltaetigkeitVerboten (some ⟨2026, 3, 2⟩) (some true) .nein = .nein ∧
+    doppeltaetigkeitVerboten (some ⟨2026, 3, 2⟩) (some false) .ja = .nein ∧ doppeltaetigkeitVerboten (some ⟨2026, 3, 2⟩) none .nein = .offen ∧
+    doppeltaetigkeitVerboten (some ⟨2026, 3, 2⟩) (some false) .offen = .offen := by
   decide
 
 /-- § 5 Abs 2: Herausgabe und übersteigender Schaden ergeben zusammen den höheren der beiden Beträge. -/
@@ -254,26 +263,16 @@ theorem herausgabe_und_ersatz (b s : Nat) :
   refine ⟨rfl, ?_, rfl, rfl⟩
   omega
 
-/-- § 5 Abs 2 Satz 2: Die Ansprüche auf Herausgabe und Ersatz ändern die Mäßigung nicht. -/
-theorem maessigung_bleibt_unberuehrt (a b : Option HerausgabeUndErsatz) (x y z : Wertung) :
-    maessigungNebenHerausgabe a x y z = maessigungNebenHerausgabe b x y z := rfl
-
-/-- § 5 Abs 2: Neben Herausgabe und Ersatz gilt die Mäßigung nach ihren eigenen Voraussetzungen. -/
-theorem maessigung_neben_herausgabe_grenzfaelle :
-    maessigungNebenHerausgabe none .ja .ja .ja = .ja ∧ maessigungNebenHerausgabe none .ja .ja .nein = .nein ∧
-    maessigungNebenHerausgabe none .ja .offen .ja = .offen := by
-  decide
-
 /-- § 5 Abs 3: Mitteilung, außer die Bekanntheit darf angenommen werden. -/
 theorem doppelmakler_mitteilung_grenzfaelle :
-    doppelmaklerMitteilungNoetig (some true) .nein = .ja ∧ doppelmaklerMitteilungNoetig (some true) .ja = .nein ∧
-    doppelmaklerMitteilungNoetig (some true) .offen = .offen ∧ doppelmaklerMitteilungNoetig (some false) .nein = .offen ∧
-    doppelmaklerMitteilungNoetig none .nein = .offen := by
+    doppelmaklerMitteilungNoetig (some ⟨2026, 3, 2⟩) (some true) .nein = .ja ∧ doppelmaklerMitteilungNoetig (some ⟨2026, 3, 2⟩) (some true) .ja = .nein ∧
+    doppelmaklerMitteilungNoetig (some ⟨2026, 3, 2⟩) (some true) .offen = .offen ∧ doppelmaklerMitteilungNoetig (some ⟨2026, 3, 2⟩) (some false) .nein = .offen ∧
+    doppelmaklerMitteilungNoetig (some ⟨2026, 3, 2⟩) none .nein = .offen := by
   decide
 
 /-- §§ 17 und 20 Abs 2: nur bei nur einer Partei. -/
 theorem eine_partei_grenzfaelle :
-    einParteiMitteilungNoetig (some true) = .ja ∧ einParteiMitteilungNoetig (some false) = .offen ∧ einParteiMitteilungNoetig none = .offen := by
+    einParteiMitteilungNoetig (some ⟨2026, 3, 2⟩) (some true) = .ja ∧ einParteiMitteilungNoetig (some ⟨2026, 3, 2⟩) (some false) = .offen ∧ einParteiMitteilungNoetig (some ⟨2026, 3, 2⟩) none = .offen := by
   decide
 
 /-- Nachteilige Abweichung von einer genannten Bestimmung ist unwirksam, sonst nichts geregelt. -/

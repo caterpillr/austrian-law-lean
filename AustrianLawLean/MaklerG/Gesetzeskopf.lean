@@ -23,7 +23,6 @@ Keine. Das Kopfdokument enthält nur Titel, Fundstellen und Vermerke.
 ## Befunde
 
 * **Das angezeigte Inkrafttreten stimmt mit dem Tag überein, den das Übergangsrecht verwendet (`inkrafttreten_wie_uebergang`).**
-* **Die jüngste genannte Novelle liegt nach der Stammfassung (`maklergesetz_novelle_nach_stammfassung`).**
 
 **Annahme:** Das Datum des Inkrafttretens ist aus dem im RIS angezeigten Kopf gelesen („01.07.1996“ im Kopfdokument).
 
@@ -34,27 +33,16 @@ Keine. Das Kopfdokument enthält nur Titel, Fundstellen und Vermerke.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 0 MaklerG (Kopf: Stammfassung, Inkrafttreten, jüngste Novelle) | `inkrafttreten_wie_uebergang`, `maklergesetz_novelle_nach_stammfassung`
+-- Modultabelle: § 0 MaklerG (Kopf: Stammfassung, Inkrafttreten, jüngste Novelle) | `inkrafttreten_wie_uebergang`
 
 namespace AustrianLawLean.MaklerG.Gesetzeskopf
 
 open AustrianLawLean.Grundlagen
 
-/-- Kundmachung der Stammfassung (§ 0, „StF: BGBl. Nr. 262/1996“): Nummer 262 des Jahres 1996. -/
-def stammfassungBgbl : Nat × Nat := (262, 1996)
-
 /-- Inkrafttreten laut Kopfdokument („01.07.1996“). -/
 def inkrafttreten : Datum := ⟨1996, 7, 1⟩
 
-/-- Jüngste im Kopf genannte Novelle („BGBl. I Nr. 36/2026“): Nummer 36 des Jahres 2026. -/
-def juengsteNovelleBgbl : Nat × Nat := (36, 2026)
-
 /-- § 0 und Art 3 Abs 1: dasselbe Inkrafttreten. -/
 theorem inkrafttreten_wie_uebergang : inkrafttreten = Uebergang.inkraftStamm := by decide
-
-/-- Befund (§ 0): Das Jahr der jüngsten genannten Novelle liegt nach dem Jahr der Stammfassung. -/
-theorem maklergesetz_novelle_nach_stammfassung : stammfassungBgbl.2 < juengsteNovelleBgbl.2 := by decide
-/-- Nicht-Leerheit: die im Kopf genannten Nummern der Stammfassung und der jüngsten Novelle. -/
-theorem maklergesetz_kopf_beispiel : stammfassungBgbl = (262, 1996) ∧ juengsteNovelleBgbl = (36, 2026) := by decide
 
 end AustrianLawLean.MaklerG.Gesetzeskopf

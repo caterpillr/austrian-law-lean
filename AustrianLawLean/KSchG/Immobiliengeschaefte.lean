@@ -122,7 +122,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt, die ein Ausein
 ## Nicht modelliert
 
 * @nicht-modelliert p30a/abs3/satz3: Rücktrittsrechte nach anderen Bestimmungen (§§ 11 ff FAGG) bleiben unberührt; das FAGG-Recht steht in `FAGG.Verbraucherkauf`, die Vorschrift enthält keine eigene Rechenregel.
-* Die Aufklärungspflicht des Maklers nach § 3 Abs 3 MaklerG selbst (Inhalt der „erforderlichen Nachrichten“) (die Mäßigung nach § 3 Abs 4 und die Alleinvermittlung nach § 14 MaklerG stehen in den Modulen unter `MaklerG`).
+* Die Aufklärungspflicht des Maklers nach § 3 Abs 3 MaklerG selbst (Inhalt der „erforderlichen Nachrichten“); die Mäßigung nach § 3 Abs 4 und die Alleinvermittlung nach § 14 MaklerG stehen in den Modulen unter `MaklerG`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

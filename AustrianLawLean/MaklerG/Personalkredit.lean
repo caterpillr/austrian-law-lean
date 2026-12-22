@@ -7,7 +7,7 @@ import AustrianLawLean.MaklerG.Uebergang
 # Personalkreditvermittler (§§ 33 bis 40 MaklerG)
 
 Fassung: RIS, geltende Fassung vom 22. Dezember 2026, CC BY 4.0, Maklergesetz (Gesetzesnummer `10003415`): § 33 (`NOR12038545`), § 34 (`NOR40278024`), § 35 (`NOR12038547`), § 36 (`NOR12038548`), § 37 (`NOR12038549`), § 38 (`NOR12038550`), § 39 (`NOR40278025`), § 40 (`NOR12038552`).
-Vorfassungen, am RIS gelesen am 22. Dezember 2026: § 34 bis 10. 6. 2010 (`NOR12038546`) und bis 19. 11. 2026 (`NOR40117824`), § 39 bis 19. 11. 2026 (`NOR40117825`), davor mit Basiszinssatz (`NOR40021883`, bis 10. 6. 2010) und mit Eskontzinsfuß (`NOR12038551`, bis 2002).
+Vorfassungen, am RIS gelesen am 22. Dezember 2026: § 34 bis 10. 6. 2010 (`NOR12038546`) und bis 19. 11. 2026 (`NOR40117824`), § 39 bis 19. 11. 2026 (`NOR40117825`), davor mit Basiszinssatz (`NOR40021883`, 1. 1. 2002 bis 10. 6. 2010) und mit Eskontzinsfuß (`NOR12038551`, bis 31. 12. 2001).
 
 Zitate:
 * **§ 33 MaklerG** (`NOR12038545`):
@@ -47,7 +47,9 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
-§ 41 Abs 6: Die §§ 34 Abs 2 Z 2 und 39 Abs 1 und 4 in der Fassung 2026 gelten für Verträge ab dem 20. 11. 2026 (`MaklerG.Uebergang.regimeKredit`).
+§ 41 Abs 6: Die §§ 34 Abs 2 Z 2 und 39 Abs 1 und 4 in der Fassung 2026 gelten für Verträge ab dem 20. 11. 2026 (`MaklerG.Uebergang.regimeKredit`). Die Änderungen der §§ 34 und 39 durch BGBl I 28/2010 gelten ab 11. 6. 2010, ohne Übergangsregel für das MaklerG (`Uebergang.inkraft28von2010`).
+
+Die Funktionen mit einem Ergebnis für den konkreten Fall fragen den Tag des Kreditvermittlungsvertrags ab (ein Maklervertrag): vor dem 1. 7. 1996 oder ohne Tag `offen`. Der Begriff `istPersonalkreditvermittler`, die Teilbausteine `mehrbetragVomVermittler` und `provisionNachVerletzung` (bekommt das datierte Ergebnis des § 39 Abs 1) prüfen ihn nicht und gelten nur für Verträge ab dem 1. 7. 1996.
 
 ## Rechtsprechung
 
@@ -66,10 +68,10 @@ Abfragen am 22. Dezember 2026 (RIS Justiz): § 33 (1), §§ 34 bis 40 (0). VwGH 
 
 ## Befunde
 
-* **Bei negativem Basiszinssatz wäre die Zinsgrenze des § 39 Abs 2 Z 2 negativ; das Modell rechnet 0 (`zinsgrenze_grenzfaelle`).**
+* **Bei negativem Basiszinssatz wäre die Zinsgrenze des § 39 Abs 2 Z 2 negativ; das Gesetz sagt dazu nichts, das Modell lässt die Zinshöhe offen (`zinsgrenze_grenzfaelle`).**
 * **Bei Vermittlungsverträgen vor dem 20. 11. 2026 genügt die Mitteilung des Kreditgebers noch bei der Zuzählung (`mitteilung_grenze`).**
 
-**Annahmen:** (1) Vier Wochen sind 28 Kalendertage; der bloße Zeitablauf wird nicht auf einen Werktag verschoben. (2) Zinssätze in Basispunkten; eine negative doppelte Basis begrenzt auf 0. (3) Welcher Zinssatz bei Verträgen vor dem 1. 8. 2002 (Umstellung vom Eskontzinsfuß) gilt, rechnet das Modell nicht: Die Basis ist Eingabe (`basisBp`).
+**Annahmen:** (1) Vier Wochen sind 28 Kalendertage; der bloße Zeitablauf wird nicht auf einen Werktag verschoben. (2) Zinssätze in Basispunkten. (3) Welcher Zinssatz bei vor dem 1. 1. 2002 geschlossenen Kreditverträgen gilt (Eskontzinsfuß statt Basiszinssatz), rechnet das Modell nicht: Die Basis ist Eingabe (`basisBp`). (4) Für die Fassungen des § 34 Abs 2 Z 2 und des § 39 Abs 4 vor und nach dem 11. 6. 2010 entscheidet der Tag des Kreditvermittlungsvertrags (§ 5 ABGB, nicht gelesen); bei früher geschlossenen Verträgen bleibt § 39 Abs 4 `offen`.
 
 ## Nicht modelliert
 
@@ -78,6 +80,10 @@ Abfragen am 22. Dezember 2026 (RIS Justiz): § 33 (1), §§ 34 bis 40 (0). VwGH 
 * BWG § 33 Abs 2 in den Fassungen vor 2010, VKrG und VKrG 2026 selbst (nur die Verweise sind erfasst); GewO § 136a.
 
 Keine Rechtsauskunft. Siehe README.
+
+## Mutation
+
+Stand 22. Dezember 2026, die bei der Review-Behebung geänderten Definitionen: 73 gültige Mutanten, 72 getötet; der Überlebende ist gleichwertig (der Zweig `.offen` des Regimes wird nie erreicht).
 -/
 
 -- Modultabelle: §§ 33–40 MaklerG, OGH RS0118241 | `vertrag_wirksam_grenzfaelle`, `kreditvermittlung_befristung_grenze`, `mitteilung_grenze`, `zinsgrenze_grenzfaelle`, `unzulaessig38_kein_anspruch`
@@ -126,45 +132,46 @@ inductive VerweisZ2 where
 
 /-- @key p34/abs2/z2
 
-    Auf welche Angaben verweist § 34 Abs 2 Z 2? Vor dem 11. 6. 2010 auf das BWG (Fassungsstand, Übergang 2010 nicht gelesen: `none`). -/
+    Auf welche Angaben verweist § 34 Abs 2 Z 2? Bei vor dem 11. 6. 2010 geschlossenen Verträgen auf § 33 Abs 2 Z 1, 2 und 5 BWG, bis zum 19. 11. 2026 auf § 9 Abs 2 VKrG, danach auf § 20 Abs 2 VKrG 2026; ohne Vertragstag oder vor dem 1. 7. 1996 `none`. -/
 def verweisZ2 (vertrag : Option Datum) : Option VerweisZ2 :=
   match vertrag with
   | none => none
   | some v =>
+    if Uebergang.stammgesetzAnwendbar (some v) ≠ .ja then none else
     match regimeKredit (some v) with
     | .neu => some .vkrg2026Par20Abs2
-    | _ => if Datum.lt v ⟨2010, 6, 11⟩ then none else some .vkrg9Abs2
+    | _ => if Datum.lt v Uebergang.inkraft28von2010 then some .bwg33Abs2 else some .vkrg9Abs2
 
 /-- @key p34/abs1/satz1, p34/abs2/satz1, p34/abs2/z1, p34/abs2/z3
 
     § 34 Abs 1 Satz 1 und Abs 2: Der Vertrag ist rechtswirksam, wenn er schriftlich in einer Sprache verfasst ist, ausdrücklich auf die Vermittlung eines Kredits oder Darlehens lautet und alle Angaben enthält; fehlt eines, ist er unwirksam, sonst nur insofern nicht berührt (`offen` für andere Gründe). -/
-def vertragNachParagraph34 (schriftlich eineSprache aufKreditvermittlungLautend : Option Bool) (angaben : List Angabe) : Wertung :=
+def vertragNachParagraph34 (vertrag : Option Datum) (schriftlich eineSprache aufKreditvermittlungLautend : Option Bool) (angaben : List Angabe) : Wertung :=
   let form := und (ausTatsache schriftlich) (und (ausTatsache eineSprache) (ausTatsache aufKreditvermittlungLautend))
-  match und form (ofBool (pflichtangaben.all angaben.contains)) with
-  | .nein => .nein
-  | _ => .offen
+  Uebergang.nurAbStamm vertrag (match und form (ofBool (pflichtangaben.all angaben.contains)) with
+    | .nein => .nein
+    | _ => .offen)
 
 /-- @key p35/t1/satz1
 
     § 35 Satz 1: Ist die vereinbarte Dauer zulässig? Befristet auf höchstens vier Wochen. `none` ist unbefristet. -/
-def befristungZulaessig (vereinbarteTage : Option Nat) : Wertung :=
-  match vereinbarteTage with
-  | none => .nein
-  | some n => ofBool (decide (n ≤ 28))
+def befristungZulaessig (vertrag : Option Datum) (vereinbarteTage : Option Nat) : Wertung :=
+  Uebergang.nurAbStamm vertrag (match vereinbarteTage with
+    | none => .nein
+    | some n => ofBool (decide (n ≤ 28)))
 
 /-- @key p35/t1/satz2
 
-    § 35 Satz 2: Läuft die Frist am Tag `tag` noch? Ab dem Vorliegen der nachzuweisenden Voraussetzungen beim Vermittler; bloßer Zeitablauf, daher ohne Verschiebung. -/
-def fristLaeuft (voraussetzungenVorliegen : Datum) (tage : Nat) (tag : Datum) : Bool :=
-  decide (tag.toTag ≤ voraussetzungenVorliegen.toTag + min tage 28)
+    § 35 Satz 2: Läuft die Frist am Tag `tag`? Vom Vorliegen der nachzuweisenden Voraussetzungen beim Vermittler an (davor noch nicht) bis zum Ende der vereinbarten, höchstens 28 Tage; bloßer Zeitablauf, daher ohne Verschiebung. -/
+def fristLaeuft (vertrag : Option Datum) (voraussetzungenVorliegen : Datum) (tage : Nat) (tag : Datum) : Wertung :=
+  Uebergang.nurAbStamm vertrag (ofBool (decide (voraussetzungenVorliegen.toTag ≤ tag.toTag ∧ tag.toTag ≤ voraussetzungenVorliegen.toTag + min tage 28)))
 
 /-- @key p36/t1
 
     § 36: Vereinbarung, dass der Vermittler für den Kreditgeber fällige Forderungen einzieht: unwirksam, außer der Einzug ist für den Kreditnehmer kostenlos. -/
-def inkassoVereinbarung (kostenlosFuerKreditnehmer : Option Bool) : Wertung :=
-  match kostenlosFuerKreditnehmer with
-  | some false => .nein
-  | _ => .offen
+def inkassoVereinbarung (vertrag : Option Datum) (kostenlosFuerKreditnehmer : Option Bool) : Wertung :=
+  Uebergang.nurAbStamm vertrag (match kostenlosFuerKreditnehmer with
+    | some false => .nein
+    | _ => .offen)
 
 /-- Die in § 37 genannten Vergütungen. -/
 inductive Verguetung where
@@ -179,9 +186,10 @@ inductive Verguetung where
 /-- @key p37/t1/satz1, p37/t1/satz2
 
     § 37: Kann die Vergütung wirksam vereinbart werden? Für die genannten nein; über andere sagt er nichts. -/
-def verguetungVereinbar : Verguetung → Wertung
-  | .einschreibgebuehr | .vormerkgebuehr | .bearbeitungsgebuehr | .uebersetzung | .ablichtungOderGleichschrift => .nein
-  | .andere => .offen
+def verguetungVereinbar (vertrag : Option Datum) (v : Verguetung) : Wertung :=
+  Uebergang.nurAbStamm vertrag (match v with
+    | .einschreibgebuehr | .vormerkgebuehr | .bearbeitungsgebuehr | .uebersetzung | .ablichtungOderGleichschrift => .nein
+    | .andere => .offen)
 
 /-- Sachverhalt zu § 38. -/
 structure Wechsel where
@@ -200,32 +208,40 @@ structure Wechsel where
 
 /-- @key p38/t1/satz1, p38/z1, p38/z2, p38/z3, p38/z4
 
-    § 38 Z 1 bis 4: Ist die Vermittlung unzulässig (und entsteht daher kein Provisionsanspruch)? -/
-def unzulaessig38 (w : Wechsel) : Wertung :=
+    § 38 Z 1 bis 4: Ist die Vermittlung unzulässig (und entsteht daher kein Provisionsanspruch)? Z 1 spricht vom ‚Kreditinstitut, das das Darlehen gewährt‘, und gilt daher nur, wenn ein Kreditinstitut das Darlehen gewährt; sonst gilt Z 2. -/
+def unzulaessig38 (vertrag : Option Datum) (w : Wechsel) : Wertung :=
   let blanko := ausTatsache w.blankowechsel
-  oder (und blanko (nicht (ausTatsache w.kreditinstitutAlsRemittent)))
-    (oder (und blanko (und (nicht (ausTatsache w.vonKreditinstitut)) (nicht (ausTatsache w.begebungZugUmZug))))
-      (oder (und blanko (ausTatsache w.begebungVorEinigung)) (ausTatsache w.orderwechselEntgegen11KSchG)))
+  Uebergang.nurAbStamm vertrag
+    (oder (und blanko (und (ausTatsache w.vonKreditinstitut) (nicht (ausTatsache w.kreditinstitutAlsRemittent))))
+      (oder (und blanko (und (nicht (ausTatsache w.vonKreditinstitut)) (nicht (ausTatsache w.begebungZugUmZug))))
+        (oder (und blanko (ausTatsache w.begebungVorEinigung)) (ausTatsache w.orderwechselEntgegen11KSchG))))
 
 /-- Entsteht nach § 38 kein Provisionsanspruch? `nein` heißt: kein Anspruch; sonst offen. -/
-def provisionsanspruchNach38 (w : Wechsel) : Wertung :=
-  match unzulaessig38 w with
+def provisionsanspruchNach38 (vertrag : Option Datum) (w : Wechsel) : Wertung :=
+  match unzulaessig38 vertrag w with
   | .ja => .nein
   | _ => .offen
 
+/-- Die Mitteilung von Name und Anschrift des Kreditgebers: an einem Tag oder bis zur Bindung beziehungsweise Zuzählung gar nicht. Unbekannt ist `none` in `mitteilungRechtzeitig`. -/
+inductive Mitteilung where
+  | am (tag : Datum)
+  | nie
+  deriving DecidableEq, Repr
+
 /-- @key p39/abs1
 
-    § 39 Abs 1: Ist die Mitteilungspflicht erfüllt? Neue Fassung: bevor der Kreditwerber gebunden ist; alte (Verträge vor dem 20. 11. 2026): spätestens bei der Zuzählung. -/
-def mitteilungRechtzeitig (vermittlungsvertrag : Option Datum) (mitgeteilt : Option Datum) (gebunden zugezaehlt : Datum) : Wertung :=
-  match mitgeteilt with
-  | none => .nein
-  | some m =>
-    let alt := ofBool (Datum.le m zugezaehlt)
-    let neu := if Datum.lt m gebunden then .ja else if m = gebunden then .offen else .nein
-    match regimeKredit vermittlungsvertrag with
-    | .alt => alt
-    | .neu => neu
-    | .offen => if alt = neu then alt else .offen
+    § 39 Abs 1: Ist die Mitteilungspflicht erfüllt? Neue Fassung: bevor der Kreditwerber gebunden ist; alte (Verträge vor dem 20. 11. 2026): spätestens bei der Zuzählung. `gebunden` und `zugezaehlt` sind die eingetretenen Tage; ob die Mitteilung unbekannt ist (`none`) oder unterblieben (`.nie`), sind verschiedene Fälle. -/
+def mitteilungRechtzeitig (vermittlungsvertrag : Option Datum) (mitgeteilt : Option Mitteilung) (gebunden zugezaehlt : Datum) : Wertung :=
+  Uebergang.nurAbStamm vermittlungsvertrag (match mitgeteilt with
+    | none => .offen
+    | some .nie => .nein
+    | some (.am m) =>
+      let alt := ofBool (Datum.le m zugezaehlt)
+      let neu := if Datum.lt m gebunden then .ja else if m = gebunden then .offen else .nein
+      match regimeKredit vermittlungsvertrag with
+      | .alt => alt
+      | .neu => neu
+      | .offen => if alt = neu then alt else .offen)
 
 /-- @key p39/abs2/satz1, p39/abs2/z1
 
@@ -237,12 +253,13 @@ def provisionNachVerletzung (mitteilungRechtzeitig : Wertung) : Wertung :=
 
 /-- @key p39/abs2/z2, p39/abs3/satz1
 
-    § 39 Abs 2 Z 2 und Abs 3 Satz 1: Zinssatz, den der Kreditnehmer dem Kreditgeber bei Verletzung zu zahlen hat (Basispunkte): höchstens das Doppelte des Basiszinssatzes; wurde der Vermittler nur auf Veranlassung des Kreditwerbers tätig, gilt die vereinbarte Höhe. -/
-def zinsAnKreditgeber (verletzt nurAufVeranlassungDesKreditwerbers : Option Bool) (vereinbartBp : Nat) (basisBp : Int) : Option Nat :=
+    § 39 Abs 2 Z 2 und Abs 3 Satz 1: Zinssatz, den der Kreditnehmer dem Kreditgeber bei Verletzung zu zahlen hat (Basispunkte): höchstens das Doppelte des Basiszinssatzes; wurde der Vermittler nur auf Veranlassung des Kreditwerbers tätig, gilt die vereinbarte Höhe. Bei negativem Basiszinssatz sagt das Gesetz nicht, was zu zahlen ist (`none`). -/
+def zinsAnKreditgeber (vertrag : Option Datum) (verletzt nurAufVeranlassungDesKreditwerbers : Option Bool) (vereinbartBp : Nat) (basisBp : Int) : Option Nat :=
+  if Uebergang.stammgesetzAnwendbar vertrag ≠ .ja then none else
   match verletzt, nurAufVeranlassungDesKreditwerbers with
   | some false, _ => some vereinbartBp
   | some true, some true => some vereinbartBp
-  | some true, some false => some (min vereinbartBp (2 * basisBp).toNat)
+  | some true, some false => if basisBp < 0 then none else some (min vereinbartBp (2 * basisBp).toNat)
   | _, _ => none
 
 /-- @key p39/abs3/satz2
@@ -252,11 +269,15 @@ def mehrbetragVomVermittler (zuZahlenCent beiGeltungCent : Nat) : Nat := zuZahle
 
 /-- @key p39/abs4
 
-    § 39 Abs 4: Welche weiteren Informationspflichten bleiben? Neue Fassung: weitergehende unberührt; alte: die des § 136a Abs 1a GewO. -/
+    § 39 Abs 4: Trifft den Vermittler die Informationspflicht des § 136a Abs 1a GewO? Bei vom 11. 6. 2010 bis 19. 11. 2026 geschlossenen Verträgen ja; davor verwies § 39 darauf nicht, ab 20. 11. 2026 bleiben nur weitergehende Pflichten unberührt (`offen`). -/
 def informationspflichtGewo136a (vermittlungsvertrag : Option Datum) : Wertung :=
-  match regimeKredit vermittlungsvertrag with
-  | .alt => .ja
-  | _ => .offen
+  match vermittlungsvertrag with
+  | none => .offen
+  | some v =>
+    if Datum.lt v Uebergang.inkraft28von2010 then .offen
+    else match regimeKredit (some v) with
+      | .alt => .ja
+      | _ => .offen
 
 /-- Bestimmungen, von denen beim Personalkredit nicht zum Nachteil des Auftraggebers abgegangen werden darf (§ 40). -/
 inductive Vorschrift40 where
@@ -270,10 +291,10 @@ inductive Vorschrift40 where
 /-- @key p40/t1
 
     § 40: nachteilige Abweichung von den genannten Bestimmungen ist unwirksam. -/
-def abweichung40 (v : Vorschrift40) (nachteil : Wertung) : Wertung :=
-  Allgemein.abweichungWirksam (match v with
+def abweichung40 (vertrag : Option Datum) (v : Vorschrift40) (nachteil : Wertung) : Wertung :=
+  Uebergang.nurAbStamm vertrag (Allgemein.abweichungWirksam (match v with
     | .paragraph4Abs2 | .paragraph6 | .paragraph7 | .paragraph13 => true
-    | .andere => false) nachteil
+    | .andere => false) nachteil)
 
 /-! ## Sätze -/
 
@@ -284,81 +305,97 @@ theorem vertrag_wirksam_grenzfaelle :
     istPersonalkreditvermittler .ja (some false) (some true) (some true) (some false) = .nein ∧
     istPersonalkreditvermittler .ja (some true) (some false) (some true) (some false) = .nein ∧
     istPersonalkreditvermittler .ja (some true) (some true) (some false) (some false) = .nein ∧
-    vertragNachParagraph34 (some true) (some true) (some true) pflichtangaben = .offen ∧
-    vertragNachParagraph34 (some false) (some true) (some true) pflichtangaben = .nein ∧
-    vertragNachParagraph34 (some true) (some false) (some true) pflichtangaben = .nein ∧
-    vertragNachParagraph34 (some true) (some true) (some false) pflichtangaben = .nein ∧
-    vertragNachParagraph34 (some true) (some true) (some true) (pflichtangaben.erase .hoechstprovision) = .nein ∧
-    vertragNachParagraph34 (some true) (some true) (some true) (pflichtangaben.erase .kredithoehe) = .nein ∧
-    vertragNachParagraph34 (some true) (some true) (some true) (pflichtangaben.erase .verwieseneHoechstbetraege) = .nein ∧
-    vertragNachParagraph34 (some true) (some true) (some true) (pflichtangaben.erase .gesamtbelastung) = .nein ∧
-    vertragNachParagraph34 (some true) (some true) (some true) (pflichtangaben.erase .zusagezeitpunkt) = .nein ∧
-    vertragNachParagraph34 (some true) (some true) (some true) (pflichtangaben.erase .laufzeit) = .nein ∧
-    vertragNachParagraph34 (some true) (some true) (some true) (pflichtangaben.erase .bedingungen) = .nein := by
+    vertragNachParagraph34 (some ⟨2026, 3, 2⟩) (some true) (some true) (some true) pflichtangaben = .offen ∧
+    vertragNachParagraph34 (some ⟨2026, 3, 2⟩) (some false) (some true) (some true) pflichtangaben = .nein ∧
+    vertragNachParagraph34 (some ⟨2026, 3, 2⟩) (some true) (some false) (some true) pflichtangaben = .nein ∧
+    vertragNachParagraph34 (some ⟨2026, 3, 2⟩) (some true) (some true) (some false) pflichtangaben = .nein ∧
+    vertragNachParagraph34 (some ⟨2026, 3, 2⟩) (some true) (some true) (some true) (pflichtangaben.erase .hoechstprovision) = .nein ∧
+    vertragNachParagraph34 (some ⟨2026, 3, 2⟩) (some true) (some true) (some true) (pflichtangaben.erase .kredithoehe) = .nein ∧
+    vertragNachParagraph34 (some ⟨2026, 3, 2⟩) (some true) (some true) (some true) (pflichtangaben.erase .verwieseneHoechstbetraege) = .nein ∧
+    vertragNachParagraph34 (some ⟨2026, 3, 2⟩) (some true) (some true) (some true) (pflichtangaben.erase .gesamtbelastung) = .nein ∧
+    vertragNachParagraph34 (some ⟨2026, 3, 2⟩) (some true) (some true) (some true) (pflichtangaben.erase .zusagezeitpunkt) = .nein ∧
+    vertragNachParagraph34 (some ⟨2026, 3, 2⟩) (some true) (some true) (some true) (pflichtangaben.erase .laufzeit) = .nein ∧
+    vertragNachParagraph34 (some ⟨2026, 3, 2⟩) (some true) (some true) (some true) (pflichtangaben.erase .bedingungen) = .nein := by
   decide
 
 /-- § 34 Abs 2 Z 2: Verweis nach dem Vertragstag. -/
 theorem hoechstbetraege_verweis_grenzen :
-    verweisZ2 (some ⟨2010, 6, 10⟩) = none ∧ verweisZ2 (some ⟨2010, 6, 11⟩) = some .vkrg9Abs2 ∧
+    verweisZ2 (some ⟨2010, 6, 10⟩) = some .bwg33Abs2 ∧ verweisZ2 (some ⟨2010, 6, 11⟩) = some .vkrg9Abs2 ∧
     verweisZ2 (some ⟨2026, 11, 19⟩) = some .vkrg9Abs2 ∧ verweisZ2 (some ⟨2026, 11, 20⟩) = some .vkrg2026Par20Abs2 ∧
-    verweisZ2 none = none := by
+    verweisZ2 none = none ∧ verweisZ2 (some ⟨1996, 7, 1⟩) = some .bwg33Abs2 ∧ verweisZ2 (some ⟨1996, 6, 30⟩) = none := by
   decide
 
 /-- § 35 an den Grenzwerten: 28 Tage zulässig, 29 nicht; die Frist ab 1. 3. 2026 läuft bis einschließlich 29. 3. -/
 theorem kreditvermittlung_befristung_grenze :
-    befristungZulaessig (some 28) = .ja ∧ befristungZulaessig (some 29) = .nein ∧ befristungZulaessig none = .nein ∧
-    fristLaeuft ⟨2026, 3, 1⟩ 28 ⟨2026, 3, 29⟩ = true ∧ fristLaeuft ⟨2026, 3, 1⟩ 28 ⟨2026, 3, 30⟩ = false ∧
-    fristLaeuft ⟨2026, 3, 1⟩ 60 ⟨2026, 3, 30⟩ = false ∧ fristLaeuft ⟨2026, 3, 1⟩ 7 ⟨2026, 3, 9⟩ = false := by
+    befristungZulaessig (some ⟨2026, 3, 2⟩) (some 28) = .ja ∧ befristungZulaessig (some ⟨2026, 3, 2⟩) (some 29) = .nein ∧ befristungZulaessig (some ⟨2026, 3, 2⟩) none = .nein ∧
+    fristLaeuft (some ⟨2026, 3, 2⟩) ⟨2026, 3, 1⟩ 28 ⟨2026, 3, 29⟩ = .ja ∧ fristLaeuft (some ⟨2026, 3, 2⟩) ⟨2026, 3, 1⟩ 28 ⟨2026, 3, 30⟩ = .nein ∧
+    fristLaeuft (some ⟨2026, 3, 2⟩) ⟨2026, 3, 1⟩ 60 ⟨2026, 3, 30⟩ = .nein ∧ fristLaeuft (some ⟨2026, 3, 2⟩) ⟨2026, 3, 1⟩ 7 ⟨2026, 3, 9⟩ = .nein ∧
+    fristLaeuft (some ⟨2026, 3, 2⟩) ⟨2026, 3, 1⟩ 7 ⟨2026, 3, 1⟩ = .ja ∧ fristLaeuft (some ⟨2026, 3, 2⟩) ⟨2026, 3, 1⟩ 7 ⟨2026, 2, 28⟩ = .nein ∧
+    fristLaeuft (some ⟨1996, 6, 30⟩) ⟨2026, 3, 1⟩ 7 ⟨2026, 3, 2⟩ = .offen := by
   decide +kernel
 
 /-- §§ 36 und 37. -/
 theorem nebenabreden_grenzfaelle :
-    inkassoVereinbarung (some false) = .nein ∧ inkassoVereinbarung (some true) = .offen ∧ inkassoVereinbarung none = .offen ∧
-    verguetungVereinbar .einschreibgebuehr = .nein ∧ verguetungVereinbar .vormerkgebuehr = .nein ∧
-    verguetungVereinbar .bearbeitungsgebuehr = .nein ∧ verguetungVereinbar .uebersetzung = .nein ∧
-    verguetungVereinbar .ablichtungOderGleichschrift = .nein ∧ verguetungVereinbar .andere = .offen := by
+    inkassoVereinbarung (some ⟨2026, 3, 2⟩) (some false) = .nein ∧ inkassoVereinbarung (some ⟨2026, 3, 2⟩) (some true) = .offen ∧ inkassoVereinbarung (some ⟨2026, 3, 2⟩) none = .offen ∧
+    verguetungVereinbar (some ⟨2026, 3, 2⟩) .einschreibgebuehr = .nein ∧ verguetungVereinbar (some ⟨2026, 3, 2⟩) .vormerkgebuehr = .nein ∧
+    verguetungVereinbar (some ⟨2026, 3, 2⟩) .bearbeitungsgebuehr = .nein ∧ verguetungVereinbar (some ⟨2026, 3, 2⟩) .uebersetzung = .nein ∧
+    verguetungVereinbar (some ⟨2026, 3, 2⟩) .ablichtungOderGleichschrift = .nein ∧ verguetungVereinbar (some ⟨2026, 3, 2⟩) .andere = .offen := by
   decide
 
-/-- § 38: ohne Wechselabreden offen; jede der vier Ziffern genügt für ‚kein Anspruch‘. -/
+/-- § 38: ohne Wechselabreden offen; jede der vier Ziffern genügt für ‚kein Anspruch‘; Z 1 nur bei einem Darlehen eines Kreditinstituts. -/
 theorem unzulaessig38_kein_anspruch :
-    provisionsanspruchNach38 ⟨some false, none, none, none, none, some false⟩ = .offen ∧
-    provisionsanspruchNach38 ⟨some true, some false, none, none, some false, some false⟩ = .nein ∧
-    provisionsanspruchNach38 ⟨some true, some true, some false, some false, some false, some false⟩ = .nein ∧
-    provisionsanspruchNach38 ⟨some true, some true, some true, some false, some true, some false⟩ = .nein ∧
-    provisionsanspruchNach38 ⟨some false, some true, some true, some true, some false, some true⟩ = .nein ∧
-    provisionsanspruchNach38 ⟨some true, some true, some false, some true, some false, some false⟩ = .offen ∧
-    provisionsanspruchNach38 ⟨some true, some true, some true, some false, some false, some false⟩ = .offen ∧
-    unzulaessig38 ⟨some false, none, none, none, none, some false⟩ = .nein := by
+    provisionsanspruchNach38 (some ⟨2026, 3, 2⟩) ⟨some false, none, none, none, none, some false⟩ = .offen ∧
+    provisionsanspruchNach38 (some ⟨2026, 3, 2⟩) ⟨some true, some false, some true, some true, some false, some false⟩ = .nein ∧
+    provisionsanspruchNach38 (some ⟨2026, 3, 2⟩) ⟨some true, some false, some false, some true, some false, some false⟩ = .offen ∧
+    provisionsanspruchNach38 (some ⟨2026, 3, 2⟩) ⟨some true, some true, some false, some false, some false, some false⟩ = .nein ∧
+    provisionsanspruchNach38 (some ⟨2026, 3, 2⟩) ⟨some true, some true, some true, some false, some true, some false⟩ = .nein ∧
+    provisionsanspruchNach38 (some ⟨2026, 3, 2⟩) ⟨some false, some true, some true, some true, some false, some true⟩ = .nein ∧
+    provisionsanspruchNach38 (some ⟨2026, 3, 2⟩) ⟨some true, some true, some false, some true, some false, some false⟩ = .offen ∧
+    provisionsanspruchNach38 (some ⟨2026, 3, 2⟩) ⟨some true, some true, some true, some false, some false, some false⟩ = .offen ∧
+    provisionsanspruchNach38 (some ⟨2026, 3, 2⟩) ⟨some true, some false, none, some true, some false, some false⟩ = .offen ∧
+    unzulaessig38 (some ⟨2026, 3, 2⟩) ⟨some false, none, none, none, none, some false⟩ = .nein ∧
+    unzulaessig38 (some ⟨1996, 6, 30⟩) ⟨some true, some true, some false, some false, some false, some true⟩ = .offen := by
   decide
 
-/-- § 39 Abs 1 an den Grenztagen beider Fassungen. -/
+/-- § 39 Abs 1 an den Grenztagen beider Fassungen; unbekannte Mitteilung ist offen, unterbliebene verletzt die Pflicht. -/
 theorem mitteilung_grenze :
-    mitteilungRechtzeitig (some ⟨2026, 11, 19⟩) (some ⟨2026, 12, 10⟩) ⟨2026, 12, 1⟩ ⟨2026, 12, 10⟩ = .ja ∧
-    mitteilungRechtzeitig (some ⟨2026, 11, 19⟩) (some ⟨2026, 12, 11⟩) ⟨2026, 12, 1⟩ ⟨2026, 12, 10⟩ = .nein ∧
-    mitteilungRechtzeitig (some ⟨2026, 11, 20⟩) (some ⟨2026, 12, 10⟩) ⟨2026, 12, 1⟩ ⟨2026, 12, 10⟩ = .nein ∧
-    mitteilungRechtzeitig (some ⟨2026, 11, 20⟩) (some ⟨2026, 11, 30⟩) ⟨2026, 12, 1⟩ ⟨2026, 12, 10⟩ = .ja ∧
-    mitteilungRechtzeitig (some ⟨2026, 11, 20⟩) (some ⟨2026, 12, 1⟩) ⟨2026, 12, 1⟩ ⟨2026, 12, 10⟩ = .offen ∧
-    mitteilungRechtzeitig none (some ⟨2026, 12, 5⟩) ⟨2026, 12, 1⟩ ⟨2026, 12, 10⟩ = .offen ∧
-    mitteilungRechtzeitig none (some ⟨2026, 11, 30⟩) ⟨2026, 12, 1⟩ ⟨2026, 12, 10⟩ = .ja ∧
-    mitteilungRechtzeitig none none ⟨2026, 12, 1⟩ ⟨2026, 12, 10⟩ = .nein := by
+    mitteilungRechtzeitig (some ⟨2026, 11, 19⟩) (some (.am ⟨2026, 12, 10⟩)) ⟨2026, 12, 1⟩ ⟨2026, 12, 10⟩ = .ja ∧
+    mitteilungRechtzeitig (some ⟨2026, 11, 19⟩) (some (.am ⟨2026, 12, 11⟩)) ⟨2026, 12, 1⟩ ⟨2026, 12, 10⟩ = .nein ∧
+    mitteilungRechtzeitig (some ⟨2026, 11, 20⟩) (some (.am ⟨2026, 12, 10⟩)) ⟨2026, 12, 1⟩ ⟨2026, 12, 10⟩ = .nein ∧
+    mitteilungRechtzeitig (some ⟨2026, 11, 20⟩) (some (.am ⟨2026, 11, 30⟩)) ⟨2026, 12, 1⟩ ⟨2026, 12, 10⟩ = .ja ∧
+    mitteilungRechtzeitig (some ⟨2026, 11, 20⟩) (some (.am ⟨2026, 12, 1⟩)) ⟨2026, 12, 1⟩ ⟨2026, 12, 10⟩ = .offen ∧
+    mitteilungRechtzeitig (some ⟨2026, 11, 20⟩) none ⟨2026, 12, 1⟩ ⟨2026, 12, 10⟩ = .offen ∧
+    mitteilungRechtzeitig (some ⟨2026, 11, 20⟩) (some .nie) ⟨2026, 12, 1⟩ ⟨2026, 12, 10⟩ = .nein ∧
+    mitteilungRechtzeitig none (some (.am ⟨2026, 11, 30⟩)) ⟨2026, 12, 1⟩ ⟨2026, 12, 10⟩ = .offen ∧
+    mitteilungRechtzeitig (some ⟨1996, 6, 30⟩) (some .nie) ⟨2026, 12, 1⟩ ⟨2026, 12, 10⟩ = .offen := by
   decide
 
 /-- § 39 Abs 2 und 3: Zinsgrenze, auch bei negativer Basis. -/
 theorem zinsgrenze_grenzfaelle :
-    zinsAnKreditgeber (some true) (some false) 900 150 = some 300 ∧ zinsAnKreditgeber (some true) (some false) 200 150 = some 200 ∧
-    zinsAnKreditgeber (some true) (some false) 900 (-25) = some 0 ∧ zinsAnKreditgeber (some true) (some true) 900 150 = some 900 ∧
-    zinsAnKreditgeber (some false) none 900 150 = some 900 ∧ zinsAnKreditgeber none (some false) 900 150 = none ∧
-    zinsAnKreditgeber (some true) none 900 150 = none ∧
+    zinsAnKreditgeber (some ⟨2026, 3, 2⟩) (some true) (some false) 900 150 = some 300 ∧ zinsAnKreditgeber (some ⟨2026, 3, 2⟩) (some true) (some false) 200 150 = some 200 ∧
+    zinsAnKreditgeber (some ⟨2026, 3, 2⟩) (some true) (some false) 900 (-25) = none ∧ zinsAnKreditgeber (some ⟨2026, 3, 2⟩) (some true) (some false) 900 0 = some 0 ∧
+    zinsAnKreditgeber (some ⟨2026, 3, 2⟩) (some false) none 900 (-25) = some 900 ∧ zinsAnKreditgeber (some ⟨1996, 6, 30⟩) (some false) none 900 150 = none ∧ zinsAnKreditgeber (some ⟨2026, 3, 2⟩) (some true) (some true) 900 150 = some 900 ∧
+    zinsAnKreditgeber (some ⟨2026, 3, 2⟩) (some false) none 900 150 = some 900 ∧ zinsAnKreditgeber (some ⟨2026, 3, 2⟩) none (some false) 900 150 = none ∧
+    zinsAnKreditgeber (some ⟨2026, 3, 2⟩) (some true) none 900 150 = none ∧
     mehrbetragVomVermittler 1500 900 = 600 ∧ mehrbetragVomVermittler 900 1500 = 0 ∧
     provisionNachVerletzung .nein = .nein ∧ provisionNachVerletzung .ja = .offen ∧ provisionNachVerletzung .offen = .offen := by
   decide
 
-/-- § 39 Abs 4 und § 40. -/
+/-- § 39 Abs 4 an den Grenztagen 10./11. 6. 2010 und 19./20. 11. 2026, und § 40. -/
 theorem informationspflicht_und_zwingend :
+    informationspflichtGewo136a (some ⟨2010, 6, 10⟩) = .offen ∧ informationspflichtGewo136a (some ⟨2010, 6, 11⟩) = .ja ∧
     informationspflichtGewo136a (some ⟨2026, 11, 19⟩) = .ja ∧ informationspflichtGewo136a (some ⟨2026, 11, 20⟩) = .offen ∧
-    informationspflichtGewo136a none = .offen ∧
-    abweichung40 .paragraph4Abs2 .ja = .nein ∧ abweichung40 .paragraph6 .ja = .nein ∧ abweichung40 .paragraph7 .ja = .nein ∧
-    abweichung40 .paragraph13 .ja = .nein ∧ abweichung40 .andere .ja = .offen ∧ abweichung40 .paragraph6 .nein = .offen := by
+    informationspflichtGewo136a none = .offen ∧ informationspflichtGewo136a (some ⟨1997, 3, 3⟩) = .offen ∧
+    abweichung40 (some ⟨2026, 3, 2⟩) .paragraph4Abs2 .ja = .nein ∧ abweichung40 (some ⟨2026, 3, 2⟩) .paragraph6 .ja = .nein ∧ abweichung40 (some ⟨2026, 3, 2⟩) .paragraph7 .ja = .nein ∧
+    abweichung40 (some ⟨2026, 3, 2⟩) .paragraph13 .ja = .nein ∧ abweichung40 (some ⟨2026, 3, 2⟩) .andere .ja = .offen ∧ abweichung40 (some ⟨2026, 3, 2⟩) .paragraph6 .nein = .offen ∧
+    abweichung40 (some ⟨1996, 6, 30⟩) .paragraph6 .ja = .offen := by
+  decide
+
+/-- Art 3 Abs 2: Vor dem 1. 7. 1996 sagt das MaklerG nichts. -/
+theorem vertragstag_personalkredit :
+    vertragNachParagraph34 (some ⟨1996, 6, 30⟩) (some false) (some true) (some true) pflichtangaben = .offen ∧ befristungZulaessig (some ⟨1996, 6, 30⟩) none = .offen ∧
+    inkassoVereinbarung (some ⟨1996, 6, 30⟩) (some false) = .offen ∧ verguetungVereinbar (some ⟨1996, 6, 30⟩) .vormerkgebuehr = .offen ∧
+    zinsAnKreditgeber none (some false) none 900 150 = none := by
   decide
 
 end AustrianLawLean.MaklerG.Personalkredit

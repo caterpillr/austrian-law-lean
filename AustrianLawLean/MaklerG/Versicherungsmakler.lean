@@ -55,6 +55,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Welche Fassung von §§ 26 Abs 2, 27 Abs 2, 28 und 31a gilt, entscheidet `MaklerG.Uebergang` nach dem Tag der Handlung; ohne Vertragstag oder bei einem früher geschlossenen Vertrag bleibt das Ergebnis `offen`, wenn die Fassungen verschieden antworten.
 
+Die Funktionen mit einem Ergebnis für den konkreten Fall fragen zuerst den Tag des Maklervertrags ab: vor dem 1. 7. 1996 oder ohne Tag `offen` (`bestimmungenAnwendbar`: davor `nein`). Der Begriff `istVersicherungsmakler` und die Teilbausteine `nachRegime`, `dokumentationspflicht` (nur über `pflicht27` und `geschuldet28`), `provisionAusPraemie` (bekommt den datierten Anspruch), `nachVersicherergruenden` und `ueberwiegenNach30` prüfen ihn nicht und gelten nur für Verträge ab dem 1. 7. 1996.
+
 ## Rechtsprechung
 
 Abfragen am 22. Dezember 2026 (RIS Justiz): § 26 (5), § 28 (3), § 30 (3), §§ 27, 29, 31, 31a, 32 (je 0). VwGH: Ro 2025/15/0017 (§§ 1 und 26 Abs 1, Einkommensteuer), Rechtssätze gelesen. VfGH: keine.
@@ -82,7 +84,7 @@ Abfragen am 22. Dezember 2026 (RIS Justiz): § 26 (5), § 28 (3), § 30 (3), §�
 
 * **Ohne ausdrückliche und schriftliche Vereinbarung schuldet der Kunde nichts (`kunde_schuldet_nichts`).**
 * **Die Solvenzprüfung ist vor dem 1. 7. 2012 unbedingt, seither nur soweit notwendig (`solvenz_grenze_2012`).**
-* **Die Dokumentationspflicht gibt es erst ab 15. 1. 2005, die in Standesregeln vorgesehene Information samt Beratung erst ab 29. 12. 2018 (`pflichten27_grenzen`).**
+* **Aufklärung und Beratung verlangt § 28 Satz 1 in allen Fassungen, die Dokumentation der Standesregeln (vorher der GewO) verlangt das Gesetz erst ab 15. 1. 2005 ausdrücklich; davor sagt der Wortlaut zur Dokumentation nichts (`offen`, `pflichten27_grenzen`).**
 
 **Annahmen:** (1) Eine Handlung vor dem Stichtag richtet sich nach der alten Fassung. (2) ‚Ein Monat‘ (§ 31) wird mit dem gleichnamigen Tag des Folgemonats gerechnet und bei freiem Tag auf den Werktag verschoben. (3) Beträge in Cent.
 
@@ -93,6 +95,10 @@ Abfragen am 22. Dezember 2026 (RIS Justiz): § 26 (5), § 28 (3), § 30 (3), §�
 * Standesregeln der Versicherungsmakler und die GewO-Informationspflichten (nicht gelesen).
 
 Keine Rechtsauskunft. Siehe README.
+
+## Mutation
+
+Stand 22. Dezember 2026, die bei der Review-Behebung geänderten Definitionen: 55 gültige Mutanten, 49 getötet; die 6 Überlebenden sind gleichwertig.
 -/
 
 -- Modultabelle: §§ 26–32 MaklerG, OGH RS0114041, RS0118256, RS0117197, VwGH Ro 2025/15/0017 | `rahmenvereinbarung_unerheblich`, `solvenz_grenze_2012`, `pflichten27_grenzen`, `kunde_schuldet_nichts`, `abrechnung_faellig_grenzfaelle`
@@ -118,17 +124,19 @@ def istVersicherungsmakler (handelsmakler : Wertung) (vermitteltVersicherungen :
 
 /-- @key p26/abs2/satz1, p26/abs2/satz2, p26/abs3
 
-    § 26 Abs 2 und 3: Gelten die Bestimmungen für Versicherungsmakler? Auch bei bloß gelegentlicher Vermittlung; ab 15. 1. 2005 auch, solange der Vermittler nicht informiert hat, dass er nicht als Versicherungsmakler tätig ist. Soweit §§ 43 ff VersVG anzuwenden sind, gilt das Maklergesetz auf die dort geregelten Fragen nicht. -/
+    § 26 Abs 2 und 3: Gelten die Bestimmungen für Versicherungsmakler auf eine Frage? Auch bei bloß gelegentlicher Vermittlung; ab 15. 1. 2005 auch, solange der Vermittler nicht informiert hat, dass er nicht als Versicherungsmakler tätig ist. Soweit §§ 43 ff VersVG anzuwenden sind, gilt das Maklergesetz auf die dort geregelten Fragen nicht; `frageDortGeregelt` sagt, ob die Frage dort geregelt ist (Abs 3 nimmt nur diese aus). Vor dem 1. 7. 1996 geschlossene Verträge: `nein` (Art 3 Abs 2). -/
 def bestimmungenAnwendbar (vertrag handlung : Option Datum) (versicherungsmakler : Wertung) (gelegentlichEntgeltlich : Option Bool)
-    (vermittler : Option Bool) (nichtInformiert : Option Bool) (versvg43Anwendbar : Wertung) : Wertung :=
+    (vermittler : Option Bool) (nichtInformiert : Option Bool) (versvg43Anwendbar frageDortGeregelt : Wertung) : Wertung :=
   let grund := oder versicherungsmakler (ausTatsache gelegentlichEntgeltlich)
   let neu := oder grund (und (ausTatsache vermittler) (ausTatsache nichtInformiert))
-  und (nachRegime (regime2005 vertrag handlung) grund neu) (nicht versvg43Anwendbar)
+  und (Uebergang.stammgesetzAnwendbar vertrag)
+    (und (nachRegime (regime2005 vertrag handlung) grund neu) (nicht (und versvg43Anwendbar frageDortGeregelt)))
 
 /-- @key p27/abs1
 
     § 27 Abs 1: Der Versicherungsmakler verletzt die Interessenwahrung, wenn er die Kundeninteressen nicht überwiegend wahrt. -/
-def interessenDesKundenVerletzt (kundeUeberwiegendGewahrt : Wertung) : Wertung := nicht kundeUeberwiegendGewahrt
+def interessenDesKundenVerletzt (vertrag : Option Datum) (kundeUeberwiegendGewahrt : Wertung) : Wertung :=
+  Uebergang.nurAbStamm vertrag (nicht kundeUeberwiegendGewahrt)
 
 /-- Die Pflichten des § 27 Abs 2. -/
 inductive Pflicht27 where
@@ -138,30 +146,33 @@ inductive Pflicht27 where
   | dokumentation
   deriving DecidableEq, Repr
 
+/-- Die Dokumentationspflicht (§ 27 Abs 2 und § 28 Z 1 kommen auf dieselbe Antwort): seit 15. 1. 2005 ausdrücklich geschuldet; davor sagt der Wortlaut dazu nichts (`offen`). -/
+def dokumentationspflicht (vertrag handlung : Option Datum) : Wertung :=
+  Uebergang.nurAbStamm vertrag (nachRegime (regime2005 vertrag handlung) .offen .ja)
+
 /-- @key p27/abs2
 
-    § 27 Abs 2: Schuldet der Versicherungsmakler diese Pflicht? Das Bemühen nach allen Fassungen; vor 2005 sonst nichts, 2005 bis 2018 Informationen nach der GewO (ohne Beratung und Dokumentation im Wortlaut), seit 29. 12. 2018 Information, Beratung und Dokumentation nach den Standesregeln. -/
+    § 27 Abs 2 mit § 28 Satz 1: Schuldet der Versicherungsmakler diese Pflicht? Das Bemühen nach allen Fassungen. Information und Beratung in allen Fassungen: § 28 Satz 1 verlangt seit der Stammfassung die ‚Aufklärung und Beratung‘ des Versicherungskunden über den Versicherungsschutz; die Fassungen des § 27 Abs 2 (2005: GewO, seit 29. 12. 2018: Standesregeln, § 41 Abs 4) ändern nur ihren Inhalt. Die Dokumentation wie in § 28 Z 1 (`dokumentationspflicht`). -/
 def pflicht27 (vertrag handlung : Option Datum) : Pflicht27 → Wertung
-  | .bemuehen => Allgemein.bemuehenPflicht (some false) (some true) (some false)
-  | .information => nachRegime (regime2005 vertrag handlung) .nein .ja
-  | .beratung => nachRegime (regime2018 vertrag handlung) .nein .ja
-  | .dokumentation => nachRegime (regime2018 vertrag handlung) .nein .ja
+  | .bemuehen => Uebergang.nurAbStamm vertrag (Allgemein.bemuehenPflicht (some false) (some true) (some false))
+  | .information | .beratung => Uebergang.nurAbStamm vertrag .ja
+  | .dokumentation => dokumentationspflicht vertrag handlung
 
 /-- @key p27/abs3/satz1, p27/abs3/satz2
 
     § 27 Abs 3: Darf der Versicherungsmakler Erklärungen und Zahlungen des Kunden für den Versicherer entgegennehmen? Ohne abweichende Vereinbarung mit dem Versicherer nein. § 2 Abs 2 bleibt unberührt (`Allgemein.erklaerungAnMaklerMoeglich`). -/
-def befugtFuerVersicherer (abweichendeVereinbarung : Option Bool) : Wertung :=
-  match abweichendeVereinbarung with
-  | some false => .nein
-  | _ => .offen
+def befugtFuerVersicherer (vertrag : Option Datum) (abweichendeVereinbarung : Option Bool) : Wertung :=
+  Uebergang.nurAbStamm vertrag (match abweichendeVereinbarung with
+    | some false => .nein
+    | _ => .offen)
 
 /-- @key p27/abs3/satz3
 
     § 27 Abs 3 Satz 3: Darf der Makler gegen Zahlungen für Kunden oder Versicherer aufrechnen oder sie zurückbehalten? Nein. -/
-def aufrechnenOderZurueckbehalten (zahlungFuerKundeOderVersicherer : Option Bool) : Wertung :=
-  match zahlungFuerKundeOderVersicherer with
-  | some true => .nein
-  | _ => .offen
+def aufrechnenOderZurueckbehalten (vertrag : Option Datum) (zahlungFuerKundeOderVersicherer : Option Bool) : Wertung :=
+  Uebergang.nurAbStamm vertrag (match zahlungFuerKundeOderVersicherer with
+    | some true => .nein
+    | _ => .offen)
 
 /-- Die Pflichten des § 28. -/
 inductive Pflicht28 where
@@ -190,32 +201,32 @@ inductive Pflicht28 where
     § 28: Ist die Pflicht geschuldet? `solvenzNotwendig` betrifft Z 2 seit dem 1. 7. 2012, `schriftlicheErklaerung` die Durchschrift. -/
 def geschuldet28 (vertrag handlung : Option Datum) (p : Pflicht28) (solvenzNotwendig : Wertung) (schriftlicheErklaerung : Option Bool) : Wertung :=
   match p with
-  | .dokumentation => nachRegime (regime2005 vertrag handlung) .nein .ja
-  | .solvenz => nachRegime (regime2012 vertrag handlung) .ja solvenzNotwendig
-  | .durchschrift => ausTatsache schriftlicheErklaerung
-  | .risikoanalyse | .bestmoeglicherSchutz | .aushaendigung | .polizzenpruefung | .unterstuetzung | .laufendeUeberpruefung => .ja
+  | .dokumentation => dokumentationspflicht vertrag handlung
+  | .solvenz => Uebergang.nurAbStamm vertrag (nachRegime (regime2012 vertrag handlung) .ja solvenzNotwendig)
+  | .durchschrift => Uebergang.nurAbStamm vertrag (ausTatsache schriftlicheErklaerung)
+  | .risikoanalyse | .bestmoeglicherSchutz | .aushaendigung | .polizzenpruefung | .unterstuetzung | .laufendeUeberpruefung => Uebergang.nurAbStamm vertrag .ja
 
 /-- @key p28/z3
 
     § 28 Z 3: Darf sich die Interessenwahrung auf bestimmte örtliche Märkte oder Produkte beschränken? Aus sachlich gerechtfertigten Gründen, wenn es dem Kunden ausdrücklich bekanntgegeben wurde. -/
-def beschraenkungZulaessig (sachlichGerechtfertigt : Wertung) (ausdruecklichBekanntgegeben : Option Bool) : Wertung :=
-  und sachlichGerechtfertigt (ausTatsache ausdruecklichBekanntgegeben)
+def beschraenkungZulaessig (vertrag : Option Datum) (sachlichGerechtfertigt : Wertung) (ausdruecklichBekanntgegeben : Option Bool) : Wertung :=
+  Uebergang.nurAbStamm vertrag (und sachlichGerechtfertigt (ausTatsache ausdruecklichBekanntgegeben))
 
 /-- @key p29/t1/satz2
 
     § 29 Satz 2: Muss der Versicherungsmakler den Versicherer über ein Risiko informieren? Wenn es ein besonderes ist und ihm bekannt oder erkennbar. -/
-def risikoAnzuzeigen (besonderes : Wertung) (bekannt : Option Bool) (erkennbar : Wertung) : Wertung :=
-  und besonderes (oder (ausTatsache bekannt) erkennbar)
+def risikoAnzuzeigen (vertrag : Option Datum) (besonderes : Wertung) (bekannt : Option Bool) (erkennbar : Wertung) : Wertung :=
+  Uebergang.nurAbStamm vertrag (und besonderes (oder (ausTatsache bekannt) erkennbar))
 
 /-! ## Provision (§§ 30, 31) -/
 
 /-- @key p30/abs1/satz1
 
     § 30 Abs 1 Satz 1: Steht dem Makler aus dem Vertrag mit dem Kunden eine Provision, Vergütung oder Aufwandsentschädigung zu? Nur bei ausdrücklicher und schriftlicher Vereinbarung; dann folgt sie aus der Vereinbarung (offen). -/
-def kundeSchuldet (ausdruecklichVereinbart : Wertung) (schriftlich : Option Bool) : Wertung :=
-  match und ausdruecklichVereinbart (ausTatsache schriftlich) with
-  | .nein => .nein
-  | _ => .offen
+def kundeSchuldet (vertrag : Option Datum) (ausdruecklichVereinbart : Wertung) (schriftlich : Option Bool) : Wertung :=
+  Uebergang.nurAbStamm vertrag (match und ausdruecklichVereinbart (ausTatsache schriftlich) with
+    | .nein => .nein
+    | _ => .offen)
 
 /-- @key p30/abs1/satz2, p30/abs2/satz1
 
@@ -251,24 +262,24 @@ def ueberwiegenNach30 (weitergeleitet : List Bool) : Provision.Ueberwiegen :=
 /-- @key p30/abs4
 
     § 30 Abs 4: Ist die Klausel unwirksam, nach der nach Beendigung keine weiteren Abschlussprovisionen mehr zustehen? Soweit der Versicherer einseitig aufgelöst hat, ohne wichtige, vom Makler verschuldete Gründe. -/
-def abschlussprovisionKlauselUnwirksam (einseitigVomVersichererAufgeloest : Option Bool) (wichtigeVerschuldeteGruende : Wertung) : Wertung :=
-  und (ausTatsache einseitigVomVersichererAufgeloest) (nicht wichtigeVerschuldeteGruende)
+def abschlussprovisionKlauselUnwirksam (vertrag : Option Datum) (einseitigVomVersichererAufgeloest : Option Bool) (wichtigeVerschuldeteGruende : Wertung) : Wertung :=
+  Uebergang.nurAbStamm vertrag (und (ausTatsache einseitigVomVersichererAufgeloest) (nicht wichtigeVerschuldeteGruende))
 
 /-- @key p31/t1/satz1
 
     § 31 Satz 1: Spätestes Datum der Abrechnung: ein Monat nach der Entstehung; freie Tage nach dem Zivilrecht. `ja`, wenn am Tag `abgerechnet` noch rechtzeitig. -/
-def abrechnungRechtzeitig (entstanden abgerechnet : Datum) : Wertung :=
-  (Fristende.Regel.zivilrecht.ende (Fristende.argKalender .offen) (Datum.plusMonate entstanden 1).toTag).rechtzeitig abgerechnet.toTag
+def abrechnungRechtzeitig (vertrag : Option Datum) (entstanden abgerechnet : Datum) : Wertung :=
+  Uebergang.nurAbStamm vertrag ((Fristende.Regel.zivilrecht.ende (Fristende.argKalender .offen) (Datum.plusMonate entstanden 1).toTag).rechtzeitig abgerechnet.toTag)
 
 /-- @key p31/t1/satz2
 
     § 31 Satz 2: Ist der Anspruch am Tag `tag` fällig? Am Tag der Abrechnung oder des spätesten Zeitpunkts, je nachdem, was früher ist (bei offenem Ende durch Karfreitag nur, wenn beide Grenzen dasselbe sagen). -/
-def faellig (entstanden : Datum) (abgerechnet : Option Datum) (tag : Datum) : Wertung :=
+def faellig (vertrag : Option Datum) (entstanden : Datum) (abgerechnet : Option Datum) (tag : Datum) : Wertung :=
   let spaetestens := Fristende.Regel.zivilrecht.ende (Fristende.argKalender .offen) (Datum.plusMonate entstanden 1).toTag
-  oder (match abgerechnet with
+  Uebergang.nurAbStamm vertrag (oder (match abgerechnet with
       | none => .nein
       | some a => ofBool (Datum.le a tag))
-    (if spaetestens.spaet ≤ tag.toTag then .ja else if tag.toTag < spaetestens.frueh then .nein else .offen)
+    (if spaetestens.spaet ≤ tag.toTag then .ja else if tag.toTag < spaetestens.frueh then .nein else .offen))
 
 /-! ## Kundengelder und zwingendes Recht (§§ 31a, 32) -/
 
@@ -276,7 +287,7 @@ def faellig (entstanden : Datum) (abgerechnet : Option Datum) (tag : Datum) : We
 
     § 31a: Stehen dem berechtigten Kunden Widerspruchsrecht (§ 37 EO) und Aussonderungsrecht (§ 44 IO) an den Geldern zu? Auf Kundenkonten (Treuhand, Anderkonten), ab 15. 1. 2005; sonst offen. -/
 def widerspruchUndAussonderung (vertrag handlung : Option Datum) (ueberGetrenntesKundenkonto : Option Bool) : Wertung :=
-  nachRegime (regime2005 vertrag handlung) .offen (Allgemein.nurWennFeststeht (ausTatsache ueberGetrenntesKundenkonto))
+  Uebergang.nurAbStamm vertrag (nachRegime (regime2005 vertrag handlung) .offen (Allgemein.nurWennFeststeht (ausTatsache ueberGetrenntesKundenkonto)))
 
 /-- Bestimmungen, von denen beim Versicherungsmakler nicht zum Nachteil des Kunden abgegangen werden darf. -/
 inductive Vorschrift32 where
@@ -293,10 +304,10 @@ inductive Vorschrift32 where
 /-- @key p32/t1
 
     § 32: nachteilige Abweichung von den genannten Bestimmungen ist unwirksam. -/
-def abweichung32 (v : Vorschrift32) (nachteil : Wertung) : Wertung :=
-  Allgemein.abweichungWirksam (match v with
+def abweichung32 (vertrag : Option Datum) (v : Vorschrift32) (nachteil : Wertung) : Wertung :=
+  Uebergang.nurAbStamm vertrag (Allgemein.abweichungWirksam (match v with
     | .paragraph4Abs2 | .paragraph13 | .paragraph27 | .paragraph28Satz1BisZ3 => true
-    | .paragraph28Z4BisZ7 | .andere => false) nachteil
+    | .paragraph28Z4BisZ7 | .andere => false) nachteil)
 
 /-! ## Sätze -/
 
@@ -307,24 +318,32 @@ theorem rahmenvereinbarung_unerheblich (h : Wertung) (v : Option Bool) :
 /-- § 26 Abs 1 bis 3. -/
 theorem anwendbar_grenzfaelle :
     istVersicherungsmakler .ja (some true) none = .ja ∧ istVersicherungsmakler .ja (some false) none = .nein ∧
-    bestimmungenAnwendbar (some ⟨2026, 3, 2⟩) (some ⟨2026, 4, 1⟩) .nein (some true) (some false) (some false) .nein = .ja ∧
-    bestimmungenAnwendbar (some ⟨2026, 3, 2⟩) (some ⟨2026, 4, 1⟩) .nein (some false) (some true) (some true) .nein = .ja ∧
-    bestimmungenAnwendbar (some ⟨2003, 3, 2⟩) (some ⟨2004, 4, 1⟩) .nein (some false) (some true) (some true) .nein = .nein ∧
-    bestimmungenAnwendbar (some ⟨2003, 3, 2⟩) (some ⟨2026, 4, 1⟩) .nein (some false) (some true) (some true) .nein = .offen ∧
-    bestimmungenAnwendbar (some ⟨2026, 3, 2⟩) (some ⟨2026, 4, 1⟩) .ja (some false) (some false) (some false) .ja = .nein ∧
-    bestimmungenAnwendbar (some ⟨2026, 3, 2⟩) (some ⟨2026, 4, 1⟩) .nein (some false) (some true) (some false) .nein = .nein := by
+    bestimmungenAnwendbar (some ⟨2026, 3, 2⟩) (some ⟨2026, 4, 1⟩) .nein (some true) (some false) (some false) .nein .nein = .ja ∧
+    bestimmungenAnwendbar (some ⟨2026, 3, 2⟩) (some ⟨2026, 4, 1⟩) .nein (some false) (some true) (some true) .nein .nein = .ja ∧
+    bestimmungenAnwendbar (some ⟨2003, 3, 2⟩) (some ⟨2004, 4, 1⟩) .nein (some false) (some true) (some true) .nein .nein = .nein ∧
+    bestimmungenAnwendbar (some ⟨2003, 3, 2⟩) (some ⟨2026, 4, 1⟩) .nein (some false) (some true) (some true) .nein .nein = .offen ∧
+    bestimmungenAnwendbar (some ⟨2026, 3, 2⟩) (some ⟨2026, 4, 1⟩) .ja (some false) (some false) (some false) .ja .ja = .nein ∧
+    bestimmungenAnwendbar (some ⟨2026, 3, 2⟩) (some ⟨2026, 4, 1⟩) .ja (some false) (some false) (some false) .ja .nein = .ja ∧
+    bestimmungenAnwendbar (some ⟨2026, 3, 2⟩) (some ⟨2026, 4, 1⟩) .ja (some false) (some false) (some false) .ja .offen = .offen ∧
+    bestimmungenAnwendbar (some ⟨2026, 3, 2⟩) (some ⟨2026, 4, 1⟩) .nein (some false) (some true) (some false) .nein .nein = .nein ∧
+    bestimmungenAnwendbar (some ⟨1996, 6, 30⟩) (some ⟨2026, 4, 1⟩) .ja (some false) (some false) (some false) .nein .nein = .nein ∧
+    bestimmungenAnwendbar none (some ⟨2026, 4, 1⟩) .ja (some false) (some false) (some false) .nein .nein = .offen := by
   decide
 
-/-- § 27 Abs 2 und § 28: Fassungen an den Grenztagen. -/
+/-- § 27 Abs 2 mit § 28 Satz 1: Information und Beratung in allen Fassungen, die Dokumentation erst ab 15. 1. 2005; ohne Vertragstag oder vor dem 1. 7. 1996 nichts. -/
 theorem pflichten27_grenzen :
-    pflicht27 (some ⟨2005, 1, 14⟩) (some ⟨2005, 1, 14⟩) .information = .nein ∧ pflicht27 (some ⟨2005, 1, 15⟩) (some ⟨2005, 1, 15⟩) .information = .ja ∧
-    pflicht27 (some ⟨2018, 12, 28⟩) (some ⟨2018, 12, 28⟩) .beratung = .nein ∧ pflicht27 (some ⟨2018, 12, 29⟩) (some ⟨2018, 12, 29⟩) .beratung = .ja ∧
-    pflicht27 (some ⟨2018, 12, 29⟩) (some ⟨2018, 12, 29⟩) .dokumentation = .ja ∧ pflicht27 (some ⟨2003, 1, 1⟩) (some ⟨2026, 1, 1⟩) .beratung = .offen ∧
-    pflicht27 none none .bemuehen = .ja ∧
-    pflicht27 (some ⟨2003, 1, 1⟩) (some ⟨2026, 1, 1⟩) .information = .offen ∧ pflicht27 (some ⟨2003, 1, 1⟩) (some ⟨2026, 1, 1⟩) .dokumentation = .offen ∧
-    pflicht27 (some ⟨2018, 12, 28⟩) (some ⟨2018, 12, 28⟩) .dokumentation = .nein ∧
-    geschuldet28 (some ⟨2003, 1, 1⟩) (some ⟨2026, 1, 1⟩) .dokumentation .offen none = .offen := by
+    pflicht27 (some ⟨1996, 7, 1⟩) (some ⟨1996, 7, 1⟩) .information = .ja ∧ pflicht27 (some ⟨1996, 7, 1⟩) (some ⟨1996, 7, 1⟩) .beratung = .ja ∧
+    pflicht27 (some ⟨1996, 6, 30⟩) (some ⟨2026, 1, 1⟩) .beratung = .offen ∧ pflicht27 (some ⟨1996, 6, 30⟩) (some ⟨2026, 1, 1⟩) .bemuehen = .offen ∧
+    pflicht27 none none .information = .offen ∧ pflicht27 (some ⟨2018, 12, 28⟩) (some ⟨2018, 12, 28⟩) .beratung = .ja ∧
+    pflicht27 (some ⟨2018, 12, 28⟩) (some ⟨2018, 12, 28⟩) .bemuehen = .ja ∧
+    pflicht27 (some ⟨2005, 1, 14⟩) (some ⟨2005, 1, 14⟩) .dokumentation = .offen ∧
+    pflicht27 (some ⟨2005, 1, 15⟩) (some ⟨2005, 1, 15⟩) .dokumentation = .ja ∧
+    pflicht27 (some ⟨2003, 1, 1⟩) (some ⟨2026, 1, 1⟩) .dokumentation = .offen := by
   decide
+
+/-- § 27 Abs 2 und § 28 Z 1 antworten zur Dokumentation immer gleich. -/
+theorem dokumentation27_wie_28 (vertrag handlung : Option Datum) (s : Wertung) (e : Option Bool) :
+    pflicht27 vertrag handlung .dokumentation = geschuldet28 vertrag handlung .dokumentation s e := rfl
 
 /-- § 28 Z 2: unbedingt bis 30. 6. 2012, seither soweit notwendig; bei offener Fassung nur, wenn beide übereinstimmen. -/
 theorem solvenz_grenze_2012 :
@@ -337,28 +356,30 @@ theorem solvenz_grenze_2012 :
 
 /-- § 28: die übrigen Pflichten, die Dokumentation ab 2005 und die Durchschrift nur bei schriftlicher Erklärung. -/
 theorem pflichten28_grenzfaelle :
-    geschuldet28 none none .risikoanalyse .offen none = .ja ∧ geschuldet28 none none .bestmoeglicherSchutz .offen none = .ja ∧
-    geschuldet28 none none .aushaendigung .offen none = .ja ∧ geschuldet28 none none .polizzenpruefung .offen none = .ja ∧
-    geschuldet28 none none .unterstuetzung .offen none = .ja ∧ geschuldet28 none none .laufendeUeberpruefung .offen none = .ja ∧
-    geschuldet28 none none .durchschrift .offen (some true) = .ja ∧ geschuldet28 none none .durchschrift .offen (some false) = .nein ∧
-    geschuldet28 (some ⟨2005, 1, 14⟩) (some ⟨2005, 1, 14⟩) .dokumentation .offen none = .nein ∧
-    geschuldet28 (some ⟨2005, 1, 15⟩) (some ⟨2005, 1, 15⟩) .dokumentation .offen none = .ja := by
+    geschuldet28 (some ⟨2026, 3, 2⟩) none .risikoanalyse .offen none = .ja ∧ geschuldet28 (some ⟨2026, 3, 2⟩) none .bestmoeglicherSchutz .offen none = .ja ∧
+    geschuldet28 (some ⟨2026, 3, 2⟩) none .aushaendigung .offen none = .ja ∧ geschuldet28 (some ⟨2026, 3, 2⟩) none .polizzenpruefung .offen none = .ja ∧
+    geschuldet28 (some ⟨2026, 3, 2⟩) none .unterstuetzung .offen none = .ja ∧ geschuldet28 (some ⟨2026, 3, 2⟩) none .laufendeUeberpruefung .offen none = .ja ∧
+    geschuldet28 (some ⟨2026, 3, 2⟩) none .durchschrift .offen (some true) = .ja ∧ geschuldet28 (some ⟨2026, 3, 2⟩) none .durchschrift .offen (some false) = .nein ∧
+    geschuldet28 (some ⟨2005, 1, 14⟩) (some ⟨2005, 1, 14⟩) .dokumentation .offen none = .offen ∧
+    geschuldet28 (some ⟨2005, 1, 15⟩) (some ⟨2005, 1, 15⟩) .dokumentation .offen none = .ja ∧
+    geschuldet28 (some ⟨1996, 6, 30⟩) none .risikoanalyse .offen none = .offen ∧ geschuldet28 none none .laufendeUeberpruefung .offen none = .offen ∧
+    geschuldet28 (some ⟨1996, 6, 30⟩) (some ⟨2026, 1, 1⟩) .solvenz .ja none = .offen ∧ geschuldet28 (some ⟨1996, 6, 30⟩) none .durchschrift .offen (some true) = .offen := by
   decide
 
 /-- § 27 Abs 1 und 3, § 29 Satz 2 und § 28 Z 3. -/
 theorem befugnis_grenzfaelle :
-    interessenDesKundenVerletzt .ja = .nein ∧ interessenDesKundenVerletzt .nein = .ja ∧
-    befugtFuerVersicherer (some false) = .nein ∧ befugtFuerVersicherer (some true) = .offen ∧
-    aufrechnenOderZurueckbehalten (some true) = .nein ∧ aufrechnenOderZurueckbehalten (some false) = .offen ∧
-    beschraenkungZulaessig .ja (some true) = .ja ∧ beschraenkungZulaessig .ja (some false) = .nein ∧ beschraenkungZulaessig .nein (some true) = .nein ∧
-    risikoAnzuzeigen .ja (some true) .nein = .ja ∧ risikoAnzuzeigen .ja (some false) .nein = .nein ∧ risikoAnzuzeigen .ja (some false) .ja = .ja ∧
-    risikoAnzuzeigen .nein (some true) .ja = .nein := by
+    interessenDesKundenVerletzt (some ⟨2026, 3, 2⟩) .ja = .nein ∧ interessenDesKundenVerletzt (some ⟨2026, 3, 2⟩) .nein = .ja ∧
+    befugtFuerVersicherer (some ⟨2026, 3, 2⟩) (some false) = .nein ∧ befugtFuerVersicherer (some ⟨2026, 3, 2⟩) (some true) = .offen ∧
+    aufrechnenOderZurueckbehalten (some ⟨2026, 3, 2⟩) (some true) = .nein ∧ aufrechnenOderZurueckbehalten (some ⟨2026, 3, 2⟩) (some false) = .offen ∧
+    beschraenkungZulaessig (some ⟨2026, 3, 2⟩) .ja (some true) = .ja ∧ beschraenkungZulaessig (some ⟨2026, 3, 2⟩) .ja (some false) = .nein ∧ beschraenkungZulaessig (some ⟨2026, 3, 2⟩) .nein (some true) = .nein ∧
+    risikoAnzuzeigen (some ⟨2026, 3, 2⟩) .ja (some true) .nein = .ja ∧ risikoAnzuzeigen (some ⟨2026, 3, 2⟩) .ja (some false) .nein = .nein ∧ risikoAnzuzeigen (some ⟨2026, 3, 2⟩) .ja (some false) .ja = .ja ∧
+    risikoAnzuzeigen (some ⟨2026, 3, 2⟩) .nein (some true) .ja = .nein := by
   decide
 
 /-- § 30 Abs 1 Satz 1: Ohne beides schuldet der Kunde nichts. -/
 theorem kunde_schuldet_nichts :
-    kundeSchuldet .nein (some true) = .nein ∧ kundeSchuldet .ja (some false) = .nein ∧ kundeSchuldet .ja (some true) = .offen ∧
-    kundeSchuldet .offen (some true) = .offen := by
+    kundeSchuldet (some ⟨2026, 3, 2⟩) .nein (some true) = .nein ∧ kundeSchuldet (some ⟨2026, 3, 2⟩) .ja (some false) = .nein ∧ kundeSchuldet (some ⟨2026, 3, 2⟩) .ja (some true) = .offen ∧
+    kundeSchuldet (some ⟨2026, 3, 2⟩) .offen (some true) = .offen := by
   decide
 
 /-- § 30 Abs 1 bis 4. -/
@@ -376,26 +397,36 @@ theorem versicherer_provision_grenzfaelle :
 theorem weiterleitung_und_klausel_grenzfaelle :
     ueberwiegenNach30 [false, true, false] = .eindeutig 1 ∧ ueberwiegenNach30 [true, true] = .nichtFeststellbar [] ∧
     ueberwiegenNach30 [false, false] = .nichtFeststellbar [] ∧ ueberwiegenNach30 [] = .nichtFeststellbar [] ∧
-    abschlussprovisionKlauselUnwirksam (some true) .nein = .ja ∧ abschlussprovisionKlauselUnwirksam (some true) .ja = .nein ∧
-    abschlussprovisionKlauselUnwirksam (some false) .nein = .nein ∧ abschlussprovisionKlauselUnwirksam (some true) .offen = .offen := by
+    abschlussprovisionKlauselUnwirksam (some ⟨2026, 3, 2⟩) (some true) .nein = .ja ∧ abschlussprovisionKlauselUnwirksam (some ⟨2026, 3, 2⟩) (some true) .ja = .nein ∧
+    abschlussprovisionKlauselUnwirksam (some ⟨2026, 3, 2⟩) (some false) .nein = .nein ∧ abschlussprovisionKlauselUnwirksam (some ⟨2026, 3, 2⟩) (some true) .offen = .offen := by
   decide
 
 /-- § 31: Entstehung 10. 9. 2026: Abrechnung bis Samstag, 10. 10., also bis Montag, 12. 10. Fälligkeit mit der Abrechnung oder spätestens dann. -/
 theorem abrechnung_faellig_grenzfaelle :
-    abrechnungRechtzeitig ⟨2026, 9, 10⟩ ⟨2026, 10, 12⟩ = .ja ∧ abrechnungRechtzeitig ⟨2026, 9, 10⟩ ⟨2026, 10, 13⟩ = .nein ∧
-    faellig ⟨2026, 9, 10⟩ (some ⟨2026, 9, 20⟩) ⟨2026, 9, 20⟩ = .ja ∧ faellig ⟨2026, 9, 10⟩ (some ⟨2026, 9, 20⟩) ⟨2026, 9, 19⟩ = .nein ∧
-    faellig ⟨2026, 9, 10⟩ none ⟨2026, 10, 11⟩ = .nein ∧ faellig ⟨2026, 9, 10⟩ none ⟨2026, 10, 12⟩ = .ja ∧
-    abrechnungRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 4, 7⟩ = .offen ∧ faellig ⟨2026, 3, 3⟩ none ⟨2026, 4, 3⟩ = .offen := by
+    abrechnungRechtzeitig (some ⟨2026, 3, 2⟩) ⟨2026, 9, 10⟩ ⟨2026, 10, 12⟩ = .ja ∧ abrechnungRechtzeitig (some ⟨2026, 3, 2⟩) ⟨2026, 9, 10⟩ ⟨2026, 10, 13⟩ = .nein ∧
+    faellig (some ⟨2026, 3, 2⟩) ⟨2026, 9, 10⟩ (some ⟨2026, 9, 20⟩) ⟨2026, 9, 20⟩ = .ja ∧ faellig (some ⟨2026, 3, 2⟩) ⟨2026, 9, 10⟩ (some ⟨2026, 9, 20⟩) ⟨2026, 9, 19⟩ = .nein ∧
+    faellig (some ⟨2026, 3, 2⟩) ⟨2026, 9, 10⟩ none ⟨2026, 10, 11⟩ = .nein ∧ faellig (some ⟨2026, 3, 2⟩) ⟨2026, 9, 10⟩ none ⟨2026, 10, 12⟩ = .ja ∧
+    abrechnungRechtzeitig (some ⟨2026, 3, 2⟩) ⟨2026, 3, 3⟩ ⟨2026, 4, 7⟩ = .offen ∧ faellig (some ⟨2026, 3, 2⟩) ⟨2026, 3, 3⟩ none ⟨2026, 4, 3⟩ = .offen := by
   decide +kernel
 
 /-- § 31a und § 32. -/
 theorem konto_und_zwingend_grenzfaelle :
     widerspruchUndAussonderung (some ⟨2026, 1, 1⟩) (some ⟨2026, 1, 2⟩) (some true) = .ja ∧
+    widerspruchUndAussonderung (some ⟨1996, 6, 30⟩) (some ⟨2026, 1, 2⟩) (some true) = .offen ∧
     widerspruchUndAussonderung (some ⟨2026, 1, 1⟩) (some ⟨2026, 1, 2⟩) (some false) = .offen ∧
     widerspruchUndAussonderung (some ⟨2003, 1, 1⟩) (some ⟨2004, 1, 2⟩) (some true) = .offen ∧
     widerspruchUndAussonderung (some ⟨2003, 1, 1⟩) (some ⟨2026, 1, 2⟩) (some true) = .offen ∧
-    abweichung32 .paragraph4Abs2 .ja = .nein ∧ abweichung32 .paragraph13 .ja = .nein ∧ abweichung32 .paragraph27 .ja = .nein ∧
-    abweichung32 .paragraph28Satz1BisZ3 .ja = .nein ∧ abweichung32 .paragraph28Z4BisZ7 .ja = .offen ∧ abweichung32 .andere .ja = .offen := by
+    abweichung32 (some ⟨2026, 3, 2⟩) .paragraph4Abs2 .ja = .nein ∧ abweichung32 (some ⟨2026, 3, 2⟩) .paragraph13 .ja = .nein ∧ abweichung32 (some ⟨2026, 3, 2⟩) .paragraph27 .ja = .nein ∧
+    abweichung32 (some ⟨2026, 3, 2⟩) .paragraph28Satz1BisZ3 .ja = .nein ∧ abweichung32 (some ⟨2026, 3, 2⟩) .paragraph28Z4BisZ7 .ja = .offen ∧ abweichung32 (some ⟨2026, 3, 2⟩) .andere .ja = .offen := by
   decide
+
+/-- Art 3 Abs 2: Vor dem 1. 7. 1996 sagt das MaklerG nichts. -/
+theorem vertragstag_versicherungsmakler :
+    interessenDesKundenVerletzt (some ⟨1996, 6, 30⟩) .nein = .offen ∧ befugtFuerVersicherer (some ⟨1996, 6, 30⟩) (some false) = .offen ∧
+    aufrechnenOderZurueckbehalten (some ⟨1996, 6, 30⟩) (some true) = .offen ∧ beschraenkungZulaessig (some ⟨1996, 6, 30⟩) .ja (some true) = .offen ∧
+    risikoAnzuzeigen (some ⟨1996, 6, 30⟩) .ja (some true) .ja = .offen ∧ kundeSchuldet (some ⟨1996, 6, 30⟩) .nein (some true) = .offen ∧
+    abschlussprovisionKlauselUnwirksam (some ⟨1996, 6, 30⟩) (some true) .nein = .offen ∧ abrechnungRechtzeitig (some ⟨1996, 6, 30⟩) ⟨2026, 9, 10⟩ ⟨2026, 9, 11⟩ = .offen ∧
+    faellig (some ⟨1996, 6, 30⟩) ⟨2026, 9, 10⟩ none ⟨2026, 10, 13⟩ = .offen ∧ abweichung32 (some ⟨1996, 6, 30⟩) .paragraph13 .ja = .offen := by
+  decide +kernel
 
 end AustrianLawLean.MaklerG.Versicherungsmakler
