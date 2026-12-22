@@ -7,7 +7,7 @@ import AustrianLawLean.TirFischG.Fischkarte
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, geltende Fassung, abgerufen am 22. Dezember 2026, § 16 (`LTI40050113`), § 18 (`LTI40045324`), § 62 (`LTI40045368`),
-§ 65 (`LTI40046291`), § 66 (`LTI40045372`); Gesetzesnummer 20000855.
+§ 65 (`LTI40046291`), § 66 (`LTI40045372`); Gesetzesnummer `20000855`.
 
 Zitate (Wortlaut aus dem RIS-Text):
 * **§ 18 Abs 1 lit a:** „die wegen einer schwerwiegenden Übertretung oder wiederholter Übertretungen fischereirechtlicher
@@ -25,7 +25,8 @@ Zitate (Wortlaut aus dem RIS-Text):
 
 ## Rechtsprechung
 
-Zu §§ 16 und 18 Tiroler Fischereigesetz 2020 ist keine Entscheidung gefunden (RIS-Abfragen am 22. Dezember 2026: VwGH und
+Zu § 18 Tiroler Fischereigesetz 2020 ist keine Entscheidung gefunden; zu § 16 (Nachweis der Eignung) gibt es LVwG Tirol
+LVwG-2026/50/0987-4, siehe `TirFischG/Fischkarte.lean` (RIS-Abfragen am 22. Dezember 2026: VwGH und
 LVwG zu ‚Tiroler Fischereigesetz § 18‘ und ‚FischereiG Tir 2020 §18‘; VwGH zu ‚FischereiG Tir 2002‘, 13 Rechtssätze, keiner
 zu einer Versagung der Fischerkarte; Volltext ‚Fischerkarte UND Versagung‘ bei VwGH und LVwG).
 
@@ -37,7 +38,9 @@ zu einer Versagung der Fischerkarte; Volltext ‚Fischerkarte UND Versagung‘ b
 * **Die Höchstdauer hängt am Grund:** drei Jahre bei lit a und e, sechs bei lit c und d. Vier Jahre nach der Rechtskraft ist
   eine Versagung nach lit a sicher vorbei, eine nach lit c vielleicht noch nicht (Beispiele unten).
 * **Nach der Einziehung beginnt die Frist neu (§ 18 Abs 2 Satz 2):** Wird die schon ausgestellte Karte eingezogen, zählt die
-  Dauer ab der Rechtskraft dieser Entscheidung, auch wenn die Bestrafung Jahre zurückliegt (`beispiel_einziehung`).
+  Dauer ab der Rechtskraft dieser Entscheidung, auch wenn die Bestrafung Jahre zurückliegt (`beispiel_einziehung`). Ob die
+  Einziehung dann noch zulässig ist (ob nach Ablauf der Höchstdauer noch ein Versagungsgrund besteht), sagt der Text nicht;
+  das Modell prüft es nicht und setzt die Einziehung als erfolgt voraus.
 * **Mehrere Gründe (`versagtACDE_ja_gdw`):** Jeder Grund wird für sich gerechnet; versagt wird, solange nach wenigstens
   einem zu versagen ist. Ein weiterer Grund hebt eine Versagung nie auf (`versagtACDE_weiterer`).
 
@@ -46,13 +49,16 @@ zu einer Versagung der Fischerkarte; Volltext ‚Fischerkarte UND Versagung‘ b
 * **Dauer in Monaten:** Die bemessene Dauer ist eine Zahl ganzer Monate zwischen 12 und der Höchstdauer (`Bemessung`);
   eine Bemessung in Tagen ist nicht abgebildet. Eine Bemessung außerhalb des Rahmens kann nicht eingegeben werden.
 * **Letzter Tag offen:** Gerechnet wird mit `Datum.plusMonate`. Ob der Tag, der durch seine Zahl dem Beginn entspricht, noch
-  zur Versagung gehört, sagt § 18 nicht; dort ist das Ergebnis offen.
+  zur Versagung gehört, sagt § 18 nicht; dort ist das Ergebnis offen. Gegenlesart: Die Frist endet erst mit dem Ablauf dieses
+  Tages (§ 902 Abs 2 ABGB, § 32 Abs 2 AVG), dann `ja`.
 * **Kein Verschieben auf den Werktag:** Das Ende ist ein bloßer Zeitablauf, an dem keine Handlung hängt; es bleibt am
   rechnerischen Tag (Lesart). Gegenlesart: Verschiebung eines Fristendes am Samstag, Sonntag oder Feiertag (§ 903 ABGB,
   § 33 Abs 2 AVG).
 * **Zwischen Rechtskraft und Einziehung** (§ 18 Abs 2) ist das Ergebnis offen: Die Dauer zählt erst ab der Einziehung.
 * **Zeitlicher Verlust (§ 62 Abs 5):** Beginn und letzter Tag stehen als Tatsachen aus dem Straferkenntnis. Ob lit b nach dem
   Ablauf noch versagt, weil er auf „aberkannt wurde“ abstellt, ist die Eingabe `nachAblauf` mit der Voreinstellung `.offen`.
+  Gegen ein Weiterwirken spricht, dass § 62 Abs 5 den zeitlichen vom dauernden Verlust unterscheidet.
+* **Einziehung vor der Rechtskraft** ist eine widersprüchliche Eingabe; dort ist das Ergebnis offen.
 * **Geburtstag:** Ob das 14. Lebensjahr am 14. Geburtstag schon vollendet ist, bleibt offen (`Fischerei.unterBisVollendet`).
 
 ## Nicht modelliert
@@ -115,7 +121,8 @@ def Versagungsfall.beginn (f : Versagungsfall) : Datum := f.einziehung.getD f.re
 ab dem Beginn nach der bemessenen Dauer (`ja` davor, `offen` am rechnerisch letzten Tag, `nein` danach), ohne Bemessung `ja`
 im ersten Jahr, `nein` nach der Höchstdauer und `offen` dazwischen. -/
 def laeuft (f : Versagungsfall) (stichtag : Datum) : Wertung :=
-  if Datum.toTag stichtag < Datum.toTag f.beginn then
+  if Datum.toTag f.beginn < Datum.toTag f.rechtskraft then offen
+  else if Datum.toTag stichtag < Datum.toTag f.beginn then
     if Datum.toTag stichtag < Datum.toTag f.rechtskraft then nein else offen
   else match f.bemessung with
     | some b =>
@@ -163,11 +170,12 @@ def tirolKarteAm (geb stichtag : Datum) (geeignet : Bool) (verlust : Option Verl
 
 /-- Im ersten Jahr ab dem Beginn läuft die Versagung, was immer bemessen ist („zumindest für ein Jahr“). -/
 theorem laeuft_erstes_jahr (f : Versagungsfall) (s : Datum) (hd : f.beginn.gueltig = true) (h2000 : 2000 ≤ f.beginn.jahr)
-    (h1 : Datum.toTag f.beginn ≤ Datum.toTag s) (h2 : Datum.toTag s < Datum.toTag (Datum.plusMonate f.beginn 12)) :
+    (hr : Datum.toTag f.rechtskraft ≤ Datum.toTag f.beginn) (h1 : Datum.toTag f.beginn ≤ Datum.toTag s) (h2 : Datum.toTag s < Datum.toTag (Datum.plusMonate f.beginn 12)) :
     laeuft f s = ja := by
   have h3 : ¬ Datum.toTag s < Datum.toTag f.beginn := by omega
+  have h4 : ¬ Datum.toTag f.beginn < Datum.toTag f.rechtskraft := by omega
   unfold laeuft
-  rw [ite_eq_right h3]
+  rw [ite_eq_right h4, ite_eq_right h3]
   split
   · rename_i b _
     have := Datum.plusMonate_mono_monate f.beginn 12 b.monate hd h2000 b.mindestens
@@ -176,11 +184,13 @@ theorem laeuft_erstes_jahr (f : Versagungsfall) (s : Datum) (hd : f.beginn.guelt
 
 /-- Nach der Höchstdauer des Grundes läuft keine Versagung mehr, was immer bemessen ist („längstens jedoch“). -/
 theorem laeuft_nach_hoechstdauer (f : Versagungsfall) (s : Datum) (hd : f.beginn.gueltig = true)
-    (h2000 : 2000 ≤ f.beginn.jahr) (h1 : Datum.toTag f.beginn ≤ Datum.toTag s)
+    (h2000 : 2000 ≤ f.beginn.jahr) (hr : Datum.toTag f.rechtskraft ≤ Datum.toTag f.beginn)
+    (h1 : Datum.toTag f.beginn ≤ Datum.toTag s)
     (h2 : Datum.toTag (Datum.plusMonate f.beginn f.grund.hoechstMonate) < Datum.toTag s) : laeuft f s = nein := by
   have h3 : ¬ Datum.toTag s < Datum.toTag f.beginn := by omega
+  have h4 : ¬ Datum.toTag f.beginn < Datum.toTag f.rechtskraft := by omega
   unfold laeuft
-  rw [ite_eq_right h3]
+  rw [ite_eq_right h4, ite_eq_right h3]
   split
   · rename_i b _
     have := Datum.plusMonate_mono_monate f.beginn b.monate _ hd h2000 b.hoechstens
@@ -199,6 +209,9 @@ theorem bemessung_verfeinert (f : Versagungsfall) (b : Bemessung f.grund) (s : D
   have hmax := Datum.plusMonate_mono_monate f.beginn b.monate _ hd h2000 b.hoechstens
   unfold laeuft Verfeinert
   simp only [hb, hn]
+  by_cases h0 : Datum.toTag f.beginn < Datum.toTag f.rechtskraft
+  · simp [h0]
+  simp only [ite_eq_right h0]
   by_cases h1 : Datum.toTag s < Datum.toTag f.beginn
   · simp [h1]
   · simp only [ite_eq_right h1]
@@ -236,6 +249,20 @@ theorem versagt_eq_versagungACDE (f : Versagungsfall) (s : Datum) :
   unfold versagt versagungACDE
   cases laeuft f s <;> cases f.ausserVerhaeltnis <;> rfl
 
+/-- § 18 Abs 1 lit b mit § 62 Abs 5: Ein dauernder Verlust versagt ab seiner Wirksamkeit an jedem Tag. -/
+theorem litB_dauernd (w s : Datum) (n : Wertung) (h : Datum.toTag w ≤ Datum.toTag s) :
+    litB (some ⟨w, none⟩) s n = ja := by
+  have h1 : ¬ Datum.toTag s < Datum.toTag w := by omega
+  simp [litB, h1]
+
+/-- Die Voraussetzungen liegen genau dann vor, wenn die Person geeignet ist, das 14. Lebensjahr sicher vollendet hat und weder
+lit b noch ein anderer Grund entgegensteht (ausgewiesen: entfaltet die Definition). -/
+theorem tirolKarteAm_ja_gdw (geb s : Datum) (g : Bool) (v : Option Verlust) (fs : List Versagungsfall) (n : Wertung) :
+    tirolKarteAm geb s g v fs n = ja ↔ g = true ∧ Fischerei.unterBisVollendet geb s 14 = nein ∧ litB v s n = nein ∧
+      versagtACDE fs s = nein := by
+  unfold tirolKarteAm
+  cases g <;> cases Fischerei.unterBisVollendet geb s 14 <;> cases litB v s n <;> cases versagtACDE fs s <;> decide
+
 /-- Muster für die Beispiele: Bestrafung, rechtskräftig am 1. März 2023, Bemessung offen gelassen. -/
 def musterFall : Versagungsfall :=
   { grund := .litA, rechtskraft := ⟨2023, 3, 1⟩, einziehung := none, bemessung := none, ausserVerhaeltnis := .nein }
@@ -269,15 +296,18 @@ example : laeuft { musterFall with einziehung := some ⟨2027, 6, 1⟩ } ⟨2023
 example : laeuft { musterFall with einziehung := some ⟨2027, 6, 1⟩ } ⟨2023, 3, 1⟩ = offen := by decide
 -- Der letzte Tag der sechs Jahre (lit c und d) ist noch offen.
 example : laeuft (musterMit .litC) ⟨2029, 3, 1⟩ = offen := by decide
+-- Widersprüchliche Eingabe: Einziehung vor der Rechtskraft.
+example : laeuft { musterFall with einziehung := some ⟨2022, 1, 1⟩ } ⟨2023, 6, 1⟩ = offen := by decide
+example : litB (some ⟨⟨2025, 1, 1⟩, none⟩) ⟨2040, 1, 1⟩ = ja := litB_dauernd _ _ _ (by decide)
 -- Vier Jahre nach der Rechtskraft: lit a und e vorbei, lit c und d offen.
 example : laeuft musterFall ⟨2027, 3, 1⟩ = nein := by decide
 example : laeuft (musterMit .litE) ⟨2027, 3, 1⟩ = nein := by decide
 example : laeuft (musterMit .litC) ⟨2027, 3, 1⟩ = offen := by decide
 example : laeuft (musterMit .litD) ⟨2029, 3, 2⟩ = nein := by decide
 example : laeuft musterFall ⟨2023, 6, 1⟩ = ja :=
-  laeuft_erstes_jahr _ _ (by decide) (by decide) (by decide) (by decide)
+  laeuft_erstes_jahr _ _ (by decide) (by decide) (by decide) (by decide) (by decide)
 example : laeuft musterBemessen ⟨2026, 4, 1⟩ = nein :=
-  laeuft_nach_hoechstdauer _ _ (by decide) (by decide) (by decide) (by decide)
+  laeuft_nach_hoechstdauer _ _ (by decide) (by decide) (by decide) (by decide) (by decide)
 example : Verfeinert (laeuft musterFall ⟨2023, 6, 1⟩) (laeuft musterBemessen ⟨2023, 6, 1⟩) :=
   bemessung_verfeinert musterFall ⟨18, by decide, by decide⟩ _ (by decide) (by decide)
 example : versagt { musterFall with ausserVerhaeltnis := .ja } ⟨2023, 6, 1⟩ = nein := by decide
