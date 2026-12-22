@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.MaterielleFrist
+import AustrianLawLean.MRG.Mietzins
 
 /-!
 # Veränderung, Ersatz, Untervermietung, Unternehmensübergang, Wohnungstausch, Mietzins (§§ 9, 10, 11, 12a, 13, 15 MRG)
@@ -185,8 +186,6 @@ Altfassungen, Zurechnung zu anderen Normen) betreffen, die das Modell nicht abbi
 ## Nicht modelliert
 
 * § 12a Abs 2 Satz 3: Ob das Verfahren nach einem rechtzeitigen Antrag gehörig fortgesetzt wurde (§ 1497 ABGB, analog); `ja` setzt es voraus.
-* § 12a Abs 2 Satz 3 bei einem befristeten Hauptmietverhältnis: das spätere Ende nach § 16 Abs 8 Satz 3 (frühestens sechs Monate nach Auflösung
-  oder Umwandlung). Nach den drei Jahren ist das Ergebnis dort `offen`.
 * @nicht-modelliert p10/abs8: Vorbehalt weitergehender Ansprüche nach §§ 1097, 1036, 1037 ABGB: Verweis auf das ABGB, keine eigene Voraussetzung
 * @nicht-modelliert p12a/abs1/satz2: Anzeigepflicht „unverzüglich“ für Veräußerer und Erwerber ohne Frist in Tagen und ohne Sanktion im Text
 * @nicht-modelliert p12a/abs3/satz2: Anzeigepflicht der vertretungsbefugten Organe „unverzüglich“ ohne Frist in Tagen und ohne Sanktion im Text
@@ -208,6 +207,7 @@ namespace AustrianLawLean.MRG.VeraenderungErsatz
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
+open AustrianLawLean.MRG.Mietzins (Mietende geltendmachungRechtzeitig)
 open AustrianLawLean.Grundlagen.MaterielleFrist (inFrist inFristMitHemmung inFristVerschiebungOffen neinWirdOffen)
 
 /-- Alle Wertungen einer Liste zugleich („und“ nach Kleene, leere Liste `ja`). -/
@@ -779,44 +779,44 @@ theorem anhebung_verpachtung_faelle :
     anhebungBeiVerpachtung 700 600 .nein = .nein := by decide
 
 /-- Abs 2 Satz 3: Eine sich aus der Anhebung ergebende Unwirksamkeit des Hauptmietzinses ist innerhalb der in § 16 Abs 8
-    genannten Fristen ab dem Anhebungsbegehren geltend zu machen. Gerechnet ist nur die Dreijahresfrist des § 16 Abs 8
-    Satz 2 (`MRG.Mietzins`), die hier ab dem Anhebungsbegehren läuft. `befristet`: Ist das Hauptmietverhältnis befristet (§ 29 Abs 1 Z 3;
-    `none`: nicht bekannt)? Dann endet die Frist nach § 16 Abs 8 Satz 3 frühestens sechs Monate nach Auflösung oder Umwandlung; dieses
-    Ende rechnet das Modell hier nicht, nach den drei Jahren ist es darum `offen`, ebenso, wenn die Befristung nicht bekannt ist. Fällt das Ende auf einen Samstag, Sonntag oder Feiertag, genügt der nächste Werktag, am Karfreitag ist das
-    `offen` (Folgerung; 5 Ob 147/98y wendet auf die drei Jahre des § 16 Abs 8 Art 3 und 4 EuFrÜb an, zu einem freien Endtag entscheidet
-    es nichts). `hemmungBehauptet`: wie bei
-    `anhebungsbegehrenRechtzeitig` (5 Ob 79/02g, auch zu § 16 Abs 8).
+    genannten Fristen ab dem Anhebungsbegehren geltend zu machen. Gerechnet wird mit `Mietzins.geltendmachungRechtzeitig`, die
+    Frist läuft ab dem Anhebungsbegehren: drei Jahre, bei Befristung (`befristet`; `none`: nicht bekannt) frühestens bis sechs
+    Monate nach Auflösung oder Umwandlung (`ende`). Ein freier Endtag rückt auf den nächsten Werktag (Folgerung, siehe dort).
+    `hemmungBehauptet`: wie bei `anhebungsbegehrenRechtzeitig` (5 Ob 79/02g, auch zu § 16 Abs 8).
     @key p12a/abs2/satz3 -/
-def unwirksamkeitRechtzeitig (k : Fristkalender) (befristet : Option Bool) (anhebungsbegehren geltendgemacht : Datum)
-    (hemmungBehauptet : Bool) : Wertung :=
-  neinWirdOffen (inFrist k (Datum.plusJahre anhebungsbegehren 3) geltendgemacht) (hemmungBehauptet || befristet != some false)
+def unwirksamkeitRechtzeitig (k : Fristkalender) (befristet : Option Bool) (anhebungsbegehren : Datum) (ende : Mietende)
+    (geltendgemacht : Datum) (hemmungBehauptet : Bool) : Wertung :=
+  geltendmachungRechtzeitig k befristet anhebungsbegehren ende geltendgemacht hemmungBehauptet
 
 /-- **Satz (Grenzfälle, unbefristet):** Begehren am 1. März 2026: am Donnerstag, 1. März 2029, rechtzeitig, am 2. nicht, mit behaupteter Hemmung
     offen. Begehren am 9. Mai 2024, Ende am Sonntag, 9. Mai 2027: am Montag rechtzeitig, am Dienstag nicht. Begehren am 26. März
     2024, Ende am Karfreitag, 26. März 2027: am Dienstag nach Ostern offen. -/
 theorem unwirksamkeit_grenzfall :
-    unwirksamkeitRechtzeitig (argKalender .offen) (some false) ⟨2026, 3, 1⟩ ⟨2029, 3, 1⟩ false = .ja ∧
-    unwirksamkeitRechtzeitig (argKalender .offen) (some false) ⟨2026, 3, 1⟩ ⟨2029, 3, 2⟩ false = .nein ∧
-    unwirksamkeitRechtzeitig (argKalender .offen) (some false) ⟨2026, 3, 1⟩ ⟨2029, 3, 2⟩ true = .offen ∧
-    unwirksamkeitRechtzeitig (argKalender .offen) (some false) ⟨2024, 5, 9⟩ ⟨2027, 5, 10⟩ false = .ja ∧
-    unwirksamkeitRechtzeitig (argKalender .offen) (some false) ⟨2024, 5, 9⟩ ⟨2027, 5, 11⟩ false = .nein ∧
-    unwirksamkeitRechtzeitig (argKalender .offen) (some false) ⟨2024, 3, 26⟩ ⟨2027, 3, 30⟩ false = .offen := by
+    unwirksamkeitRechtzeitig (argKalender .offen) (some false) ⟨2026, 3, 1⟩ .laeuft ⟨2029, 3, 1⟩ false = .ja ∧
+    unwirksamkeitRechtzeitig (argKalender .offen) (some false) ⟨2026, 3, 1⟩ .laeuft ⟨2029, 3, 2⟩ false = .nein ∧
+    unwirksamkeitRechtzeitig (argKalender .offen) (some false) ⟨2026, 3, 1⟩ .laeuft ⟨2029, 3, 2⟩ true = .offen ∧
+    unwirksamkeitRechtzeitig (argKalender .offen) (some false) ⟨2024, 5, 9⟩ .laeuft ⟨2027, 5, 10⟩ false = .ja ∧
+    unwirksamkeitRechtzeitig (argKalender .offen) (some false) ⟨2024, 5, 9⟩ .laeuft ⟨2027, 5, 11⟩ false = .nein ∧
+    unwirksamkeitRechtzeitig (argKalender .offen) (some false) ⟨2024, 3, 26⟩ .laeuft ⟨2027, 3, 30⟩ false = .offen := by
   decide +kernel
 
-/-- **Satz (Befristung):** Ist das Hauptmietverhältnis befristet oder die Befristung nicht bekannt, ist die Geltendmachung nach den drei
-    Jahren nie `nein`, für jeden Kalender und jeden Tag. -/
+/-- **Satz (Befristung):** Ist das Hauptmietverhältnis befristet oder die Befristung nicht bekannt und ist das Ende des Mietverhältnisses nicht
+    bekannt, ist die Geltendmachung nie `nein`, für jeden Kalender und jeden Tag. -/
 theorem unwirksamkeit_befristet_nie_nein (k : Fristkalender) (befristet : Option Bool) (h : befristet ≠ some false)
-    (a g : Datum) (m : Bool) : unwirksamkeitRechtzeitig k befristet a g m ≠ .nein := by
-  have hb : (befristet != some false) = true := by simp [h]
-  cases hw : inFrist k (Datum.plusJahre a 3) g <;> simp [unwirksamkeitRechtzeitig, neinWirdOffen, hb, hw]
+    (a g : Datum) (m : Bool) : unwirksamkeitRechtzeitig k befristet a .unbekannt g m ≠ .nein :=
+  Mietzins.ohne_bekanntes_ende_nie_abgelaufen k befristet a .unbekannt g m h (by intro d; simp)
 
-/-- **Satz (Befristung, Grenzfälle):** Begehren am 1. März 2026: am 1. März 2029 rechtzeitig, gleich ob befristet; am 2. März 2029 bei
-    Befristung und bei unbekannter Befristung offen. -/
+/-- **Satz (Befristung, Grenzfälle):** Begehren am 1. März 2026. Am 1. März 2029 ist die Geltendmachung rechtzeitig, gleich ob befristet. Am
+    2. März 2029 ist sie bei laufendem befristetem Mietverhältnis rechtzeitig, ohne bekanntes Ende oder ohne bekannte Befristung offen. Endet
+    das befristete Mietverhältnis am 31. Mai 2029, ist sie bis Freitag, 30. November 2029, rechtzeitig, am 1. Dezember nicht. -/
 theorem unwirksamkeit_befristet_grenzfall :
-    unwirksamkeitRechtzeitig (argKalender .offen) (some true) ⟨2026, 3, 1⟩ ⟨2029, 3, 1⟩ false = .ja ∧
-    unwirksamkeitRechtzeitig (argKalender .offen) none ⟨2026, 3, 1⟩ ⟨2029, 3, 1⟩ false = .ja ∧
-    unwirksamkeitRechtzeitig (argKalender .offen) (some true) ⟨2026, 3, 1⟩ ⟨2029, 3, 2⟩ false = .offen ∧
-    unwirksamkeitRechtzeitig (argKalender .offen) none ⟨2026, 3, 1⟩ ⟨2029, 3, 2⟩ false = .offen := by
+    unwirksamkeitRechtzeitig (argKalender .offen) (some true) ⟨2026, 3, 1⟩ .unbekannt ⟨2029, 3, 1⟩ false = .ja ∧
+    unwirksamkeitRechtzeitig (argKalender .offen) none ⟨2026, 3, 1⟩ .unbekannt ⟨2029, 3, 1⟩ false = .ja ∧
+    unwirksamkeitRechtzeitig (argKalender .offen) (some true) ⟨2026, 3, 1⟩ .laeuft ⟨2029, 3, 2⟩ false = .ja ∧
+    unwirksamkeitRechtzeitig (argKalender .offen) (some true) ⟨2026, 3, 1⟩ .unbekannt ⟨2029, 3, 2⟩ false = .offen ∧
+    unwirksamkeitRechtzeitig (argKalender .offen) none ⟨2026, 3, 1⟩ .unbekannt ⟨2029, 3, 2⟩ false = .offen ∧
+    unwirksamkeitRechtzeitig (argKalender .offen) (some true) ⟨2026, 3, 1⟩ (.am ⟨2029, 5, 31⟩) ⟨2029, 11, 30⟩ false = .ja ∧
+    unwirksamkeitRechtzeitig (argKalender .offen) (some true) ⟨2026, 3, 1⟩ (.am ⟨2029, 5, 31⟩) ⟨2029, 12, 1⟩ false = .nein := by
   decide +kernel
 
 /-- Abs 3 Satz 3: Besteht bei Überlegung aller Umstände kein vernünftiger Grund zu zweifeln, dass ein Rechtsgeschäft
