@@ -63,3 +63,19 @@ Nicht gemacht.
 ## Nicht geprüft
 
 Gate, Vollbau, eigener Mutationslauf, Webseite; RS0122765, RS0108767, RS0123011, RS0048303, RS0125506, RS0125507, RS0123742 nicht im Volltext; nicht übernommene Entscheidungen; Materialien; Inhalt des WEG 1975/1948; Inkrafttretensdatum des § 57 im RIS-Dokument; die Vereinszweck- und Parteistellungsregeln nicht gegen Rechtsprechung.
+
+## Behebung
+
+Alle elf Befunde am Normtext nachgeprüft und behoben.
+
+1. `innerhalbDreiJahre46`: ohne laufende Frist `ja`; `Beginn46.offen` trägt den Erwerbstag, `offen` nur nach dem Jahrestag.
+2. `verbindungGueltig56 .schuldrechtlich` ist `offen` (Satz 1 erfasst sie nicht).
+3. `verbuecherungNachNeuemRecht` nimmt Inkrafttreten des § 57 Abs 1 und den Fall des § 57; Satz `verbuecherung_passt_zu_einverleibung57`.
+4. `anrufung52` ist `MRG.Verfahren.anrufungRechtzeitig`; 16. 3. 2026 ist `ja`.
+5. Drei Jahre als Zeitablauf (Annahme im Kopf); `Begruendung.darfAbstellplatzErwerben` nimmt den Befund als Eingabe (‚höchstens drei Jahre‘, passt), `WEG.Frist` rechnet keine Dreijahresfrist.
+6. `einverleibung57` nimmt `inkraftAbs1`; `inkraft54`-Docstring auf die Stammfassung beschränkt.
+7. `zustellungGueltig52` nimmt `sonstGueltig` (Voreinstellung `offen`).
+8. `beschraenkungAnwendbar56` nimmt `teilbegruendungVorStichtag` (Auslegung im Kopf).
+9. 9a: `vertretungZulaessig` mit Interessenvertreter in allen Instanzen, `vertretung52` delegiert. 9b: `rechtsmittelfristEnde` (§ 126 Abs 2 ZPO), `anrufungRechtzeitig` und `zahlungsfristEnde` (§ 126 ZPO oder § 903 ABGB/Art 5, nur Karfreitag offen), `CORRECTIONS.md` ergänzt.
+10. `antragsfrist47`: unbekanntes Ereignis, bis zum Jahr ab Erwerb `ja` (auch bei offenem Naheverhältnis).
+11. Docstring `Frage13.andere` und `neuesRechtAufAltes13` eingeschränkt.

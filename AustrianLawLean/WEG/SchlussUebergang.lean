@@ -65,7 +65,10 @@ Nicht übernommen:
 * § 57 Abs 1: RS0118469 ist vor § 57 ergangen (2003); nach dem Wortlaut erlaubt § 57 Abs 1 bis Ende 2006 Verbücherungen auf Grund von Urkunden nach dem
   WEG 1975. Das Modell folgt dem Wortlaut.
 * § 56 Abs 13 und RS0118456: Für die Form einer alten Benützungsvereinbarung gilt das alte Recht, für die Unwirksamkeit nach § 38 das neue.
-* § 57 Abs 2 nennt den Tag des Inkrafttretens von Abs 1 nicht; er ist Eingabe.
+* § 57 Abs 2 nennt den Tag des Inkrafttretens von Abs 1 nicht; er ist Eingabe, auch für Abs 1 (`einverleibung57`) und die Verbücherung
+  (`verbuecherungNachNeuemRecht`). § 54 nennt nur das Inkrafttreten der Stammfassung.
+* § 56 Abs 12 Satz 2 zweiter Satz (Beschränkung des Verweigerungsrechts): Das Modell bindet ihn nach der Stellung im Absatz an die
+  Gemeinschaft aus teilweiser Begründung vor dem Stichtag (Auslegung).
 
 ## Befunde
 
@@ -78,7 +81,7 @@ Nicht übernommen:
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 140 Mutanten, 134 gültig, 134 getötet, 6 ungültig. Ein gezielter Mutant an `eingeleitet56` scheitert.
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 156 Mutanten, 150 gültig, 150 getötet, 6 ungültig. Ein gezielter Mutant an `eingeleitet56` scheitert.
 
 ## Nicht modelliert
 
@@ -99,7 +102,8 @@ open AustrianLawLean.WEG.VorlaeufigesWohnungseigentum (Beginn46 innerhalbDreiJah
 
 /-! ## §§ 54 und 55: Inkrafttreten und Außerkrafttreten -/
 
-/-- § 54: Wann die Bestimmung in Kraft tritt: § 20 Abs 6 am 1. 1. 2003, sonst alles am 1. 7. 2002.
+/-- § 54: Wann die Bestimmungen der Stammfassung in Kraft treten: § 20 Abs 6 am 1. 1. 2003, sonst am 1. 7. 2002. Für später eingefügte
+    Bestimmungen, wie § 57, sagt § 54 nichts (Tag des Inkrafttretens von § 57 Abs 1: Eingabe `inkraftAbs1`).
 
     @key p54/abs1
     @key p54/abs2 -/
@@ -146,18 +150,19 @@ inductive Verbindung56 where
   | schuldrechtlich
   deriving DecidableEq, Repr
 
-/-- § 56 Abs 1 Satz 1 mit RS0118466: Bleibt die Verbindung gültig? Nur die dingliche Verbindung, begründet vor dem 1. 7. 2002.
+/-- § 56 Abs 1 Satz 1 mit RS0118466: Bleibt die Verbindung gültig? Ja für die dingliche Verbindung, begründet vor dem 1. 7. 2002. Die
+    schuldrechtliche erfasst dieser Satz nicht (`offen`, keine Aussage über ihre Gültigkeit).
 
     @key p56/abs1/satz1 -/
 def verbindungGueltig56 (v : Verbindung56) (verbunden : Datum) : Wertung :=
   match v with
-  | .schuldrechtlich => .nein
+  | .schuldrechtlich => .offen
   | .dinglich => if neuesRecht verbunden then .offen else .ja
 
-/-- Die Grenze und die Art der Verbindung. -/
+/-- Die Grenze und die Art der Verbindung; die schuldrechtliche erfasst der Satz nicht. -/
 theorem verbindung56_beispiele :
     verbindungGueltig56 .dinglich ⟨2002, 6, 30⟩ = .ja ∧ verbindungGueltig56 .dinglich ⟨2002, 7, 1⟩ = .offen ∧
-    verbindungGueltig56 .schuldrechtlich ⟨1990, 1, 1⟩ = .nein := by decide
+    verbindungGueltig56 .schuldrechtlich ⟨1990, 1, 1⟩ = .offen := by decide
 
 /-- RS0143819: Bei der Teilung bleibt der Abstellplatz mit dem bisherigen Objekt verbunden, wenn er nicht auf das neu geschaffene übertragen werden soll;
     er muss dann nicht verselbständigt werden. `ja`: ohne Verselbständigung möglich. -/
@@ -242,14 +247,6 @@ def eingeleitet56 (schlichtungsstelle : Option Datum) (gericht : Datum) : Datum 
 theorem schlichtung56_beispiele :
     regime56 (eingeleitet56 (some ⟨2002, 6, 1⟩) ⟨2002, 9, 1⟩) = .alt ∧ regime56 (eingeleitet56 none ⟨2002, 9, 1⟩) = .neu := by decide
 
-/-- RS0118469: Verbücherungen nach dem 1. 7. 2002 müssen dem WEG 2002 entsprechen (maßgeblich ist das Einlangen des Gesuchs); vorbehaltlich § 57.
-    Der Rechtssatz sagt ‚nach dem 1.7.2002‘, also nicht am Stichtag selbst. -/
-def verbuecherungNachNeuemRecht (einlangen : Datum) : Wertung := if Datum.lt ⟨2002, 7, 1⟩ einlangen then .ja else .offen
-
-/-- Der 1. Juli selbst bleibt offen. -/
-theorem verbuecherung_beispiele :
-    verbuecherungNachNeuemRecht ⟨2002, 7, 2⟩ = .ja ∧ verbuecherungNachNeuemRecht ⟨2002, 7, 1⟩ = .offen := by decide
-
 /-! ## § 56 Abs 4, 6, 7, 8, 10, 12 und 13 -/
 
 /-- § 56 Abs 4: Wurde vor dem Stichtag Wohnungseigentum nur an einem Teil begründet, ist die weitere Begründung nur zulässig, wenn sie alle restlichen
@@ -273,7 +270,7 @@ def fristbeginn56 (vorStichtagBegruendet : Bool) (begruendung : Datum) : Beginn4
 theorem fristbeginn56_abs6 :
     fristbeginn56 true ⟨1990, 1, 1⟩ = .ab ⟨2002, 7, 1⟩ ∧ fristbeginn56 false ⟨2026, 3, 1⟩ = .ab ⟨2026, 3, 1⟩ ∧
     innerhalbDreiJahre46 kalender2026 (fristbeginn56 true ⟨1990, 1, 1⟩) ⟨2005, 7, 1⟩ = .ja ∧
-    innerhalbDreiJahre46 kalender2026 (fristbeginn56 true ⟨1990, 1, 1⟩) ⟨2005, 7, 2⟩ ≠ .ja := by decide +kernel
+    innerhalbDreiJahre46 kalender2026 (fristbeginn56 true ⟨1990, 1, 1⟩) ⟨2005, 7, 2⟩ = .nein := by decide +kernel
 
 /-- § 56 Abs 7: Bleibt die Nutzflächenberechnung nach dem Naturmaß weiter gültig? Ja, wenn die Baubewilligung vor dem 1. 1. 1985 erteilt wurde, das
     Verfahren vor dem 1. 7. 2002 eingeleitet wurde und nach § 6 Abs 2 WEG 1975 nach dem Naturmaß gerechnet wurde; sonst offen.
@@ -336,19 +333,20 @@ def verteilung56 (teilbegruendungVorStichtag schlichteDabei : Bool) : Verteilung
   if teilbegruendungVorStichtag ∧ schlichteDabei then .paragraph20Weg1975 else .paragraph33
 
 /-- § 56 Abs 12 Satz 2 zweiter Satz: Ist die Beschränkung des Verweigerungsrechts nach § 2 Abs 2 Z 1 zweiter Halbsatz WEG 1975 nach dem 30. 6. 2002
-    anzuwenden? Auf Wohnungseigentümer und auf schlichte Miteigentümer.
+    anzuwenden? Auf Wohnungseigentümer und auf schlichte Miteigentümer einer Gemeinschaft aus teilweiser Begründung vor dem Stichtag (Auslegung
+    nach der Stellung im Absatz); außerhalb offen.
 
     @key p56/abs12/satz2 -/
-def beschraenkungAnwendbar56 (wohnungseigentuemer schlichterMiteigentuemer : Bool) (d : Datum) : Wertung :=
-  if neuesRecht d ∧ (wohnungseigentuemer ∨ schlichterMiteigentuemer) then .ja else .offen
+def beschraenkungAnwendbar56 (teilbegruendungVorStichtag wohnungseigentuemer schlichterMiteigentuemer : Bool) (d : Datum) : Wertung :=
+  if teilbegruendungVorStichtag ∧ neuesRecht d ∧ (wohnungseigentuemer ∨ schlichterMiteigentuemer) then .ja else .offen
 
 /-- Beide Gruppen, ab dem Stichtag. -/
 theorem gemeinschaft56_beispiele :
     fuerSchlichte56 true true true = .ja ∧ fuerSchlichte56 true true false = .offen ∧ fuerSchlichte56 false true true = .offen ∧
     fuerSchlichte56 true false true = .offen ∧ verteilung56 true true = .paragraph20Weg1975 ∧ verteilung56 true false = .paragraph33 ∧
-    verteilung56 false true = .paragraph33 ∧ beschraenkungAnwendbar56 true false ⟨2002, 7, 1⟩ = .ja ∧
-    beschraenkungAnwendbar56 false true ⟨2002, 7, 1⟩ = .ja ∧ beschraenkungAnwendbar56 false false ⟨2002, 7, 1⟩ = .offen ∧
-    beschraenkungAnwendbar56 true true ⟨2002, 6, 30⟩ = .offen := by decide
+    verteilung56 false true = .paragraph33 ∧ beschraenkungAnwendbar56 true true false ⟨2002, 7, 1⟩ = .ja ∧
+    beschraenkungAnwendbar56 true false true ⟨2002, 7, 1⟩ = .ja ∧ beschraenkungAnwendbar56 true false false ⟨2002, 7, 1⟩ = .offen ∧
+    beschraenkungAnwendbar56 true true true ⟨2002, 6, 30⟩ = .offen ∧ beschraenkungAnwendbar56 false true true ⟨2002, 7, 1⟩ = .offen := by decide
 
 /-- Die Frage nach dem maßgeblichen Recht für ein altes Rechtsgeschäft. -/
 inductive Frage13 where
@@ -356,12 +354,12 @@ inductive Frage13 where
   | unwirksamkeitNachParagraph38
   /-- Form einer Benützungsvereinbarung. -/
   | formBenuetzungsvereinbarung
-  /-- Andere Rechte und Rechtsgeschäfte. -/
+  /-- Andere Rechte und Rechtsgeschäfte, die in Abs 1 bis 12 nicht geregelt sind. -/
   | andere
   deriving DecidableEq, Repr
 
 /-- § 56 Abs 13 mit RS0123742 und RS0118456: Ist das WEG 2002 auf ein vor dem 1. 7. 2002 begründetes Recht oder geschlossenes Geschäft anzuwenden?
-    Im Übrigen ja; für die Form einer früheren Benützungsvereinbarung gilt das Recht beim Abschluss.
+    Im Übrigen (soweit Abs 1 bis 12 nichts regeln) ja; für die Form einer früheren Benützungsvereinbarung gilt das Recht beim Abschluss.
 
     @key p56/abs13 -/
 def neuesRechtAufAltes13 : Frage13 → Wertung
@@ -387,21 +385,65 @@ inductive Ausgang57 where
   deriving DecidableEq, Repr
 
 /-- § 57 Abs 1: Bis zum Ablauf des 31. 12. 2006 kann die Einverleibung auf Grund von Urkunden nach dem WEG 1975 beantragt werden, wenn die Begründung
-    nach dem WEG 1975 gültig gewesen wäre.
+    nach dem WEG 1975 gültig gewesen wäre. Vor dem Inkrafttreten des Abs 1 (`inkraftAbs1`) nicht nach diesem Absatz.
 
     @key p57/abs1 -/
-def einverleibung57 (antrag : Datum) (nach1975Gueltig : Wertung) : Ausgang57 :=
-  if Datum.lt ⟨2006, 12, 31⟩ antrag then .nichtNachDiesemAbsatz
+def einverleibung57 (antrag inkraftAbs1 : Datum) (nach1975Gueltig : Wertung) : Ausgang57 :=
+  if Datum.lt antrag inkraftAbs1 ∨ Datum.lt ⟨2006, 12, 31⟩ antrag then .nichtNachDiesemAbsatz
   else
     match nach1975Gueltig with
     | .ja => .zulaessig
     | .nein => .nichtNachDiesemAbsatz
     | .offen => .offen
 
-/-- Der 31. Dezember 2006 noch, der 1. Jänner 2007 nicht mehr. -/
+/-- Vom Inkrafttreten (hier beispielhaft 1. 1. 2004) bis zum 31. Dezember 2006, der 1. Jänner 2007 nicht mehr. -/
 theorem einverleibung57_beispiele :
-    einverleibung57 ⟨2006, 12, 31⟩ .ja = .zulaessig ∧ einverleibung57 ⟨2007, 1, 1⟩ .ja = .nichtNachDiesemAbsatz ∧
-    einverleibung57 ⟨2005, 1, 1⟩ .nein = .nichtNachDiesemAbsatz ∧ einverleibung57 ⟨2005, 1, 1⟩ .offen = .offen := by decide
+    einverleibung57 ⟨2006, 12, 31⟩ ⟨2004, 1, 1⟩ .ja = .zulaessig ∧ einverleibung57 ⟨2007, 1, 1⟩ ⟨2004, 1, 1⟩ .ja = .nichtNachDiesemAbsatz ∧
+    einverleibung57 ⟨2004, 1, 1⟩ ⟨2004, 1, 1⟩ .ja = .zulaessig ∧ einverleibung57 ⟨2003, 12, 31⟩ ⟨2004, 1, 1⟩ .ja = .nichtNachDiesemAbsatz ∧
+    einverleibung57 ⟨2005, 1, 1⟩ ⟨2004, 1, 1⟩ .nein = .nichtNachDiesemAbsatz ∧
+    einverleibung57 ⟨2005, 1, 1⟩ ⟨2004, 1, 1⟩ .offen = .offen := by decide
+
+/-- RS0118469 mit § 57: Müssen Verbücherungen am `einlangen` des Gesuchs dem WEG 2002 entsprechen? Der Rechtssatz sagt ‚nach dem 1.7.2002‘ (am
+    Stichtag selbst offen). `fall57`: Urkunden nach der Rechtslage des WEG 1975 und eine danach gültige Begründung (§ 57). Im Zeitraum des Abs 1
+    (ab `inkraftAbs1` bis 31. 12. 2006) nein, wenn dieser Fall vorliegt, sonst ja; vor dem Inkrafttreten offen, soweit der Fall vorliegen kann
+    (§ 57 Abs 2 heilt Begründungen aus dieser Zeit, `gueltig57`); ab 2007 ja.
+
+    @key p57/abs1 -/
+def verbuecherungNachNeuemRecht (einlangen inkraftAbs1 : Datum) (fall57 : Wertung) : Wertung :=
+  if !Datum.lt ⟨2002, 7, 1⟩ einlangen then .offen
+  else if Datum.lt ⟨2006, 12, 31⟩ einlangen then .ja
+  else
+    match fall57 with
+    | .nein => .ja
+    | .ja => if Datum.lt einlangen inkraftAbs1 then .offen else .nein
+    | .offen => .offen
+
+/-- Der 1. Juli selbst bleibt offen; im Zeitraum des § 57 Abs 1 kein ja für den Fall des § 57. -/
+theorem verbuecherung_beispiele :
+    verbuecherungNachNeuemRecht ⟨2002, 7, 2⟩ ⟨2004, 1, 1⟩ .nein = .ja ∧ verbuecherungNachNeuemRecht ⟨2002, 7, 1⟩ ⟨2004, 1, 1⟩ .nein = .offen ∧
+    verbuecherungNachNeuemRecht ⟨2005, 1, 1⟩ ⟨2004, 1, 1⟩ .ja = .nein ∧ verbuecherungNachNeuemRecht ⟨2003, 12, 31⟩ ⟨2004, 1, 1⟩ .ja = .offen ∧
+    verbuecherungNachNeuemRecht ⟨2005, 1, 1⟩ ⟨2004, 1, 1⟩ .offen = .offen ∧ verbuecherungNachNeuemRecht ⟨2006, 12, 31⟩ ⟨2004, 1, 1⟩ .ja = .nein ∧
+    verbuecherungNachNeuemRecht ⟨2007, 1, 1⟩ ⟨2004, 1, 1⟩ .ja = .ja := by decide
+
+/-- Wo die Einverleibung nach § 57 Abs 1 beantragt werden kann, verlangt die Verbücherungsregel nie das WEG 2002. -/
+theorem verbuecherung_passt_zu_einverleibung57 (antrag inkraftAbs1 : Datum) (w : Wertung)
+    (h : einverleibung57 antrag inkraftAbs1 w = .zulaessig) : verbuecherungNachNeuemRecht antrag inkraftAbs1 w ≠ .ja := by
+  unfold einverleibung57 at h
+  split at h
+  · cases h
+  · rename_i hz
+    cases w with
+    | ja =>
+      unfold verbuecherungNachNeuemRecht
+      have h1 : Datum.lt antrag inkraftAbs1 = false := by
+        cases hx : Datum.lt antrag inkraftAbs1 <;> simp_all
+      have h2 : Datum.lt ⟨2006, 12, 31⟩ antrag = false := by
+        cases hx : Datum.lt ⟨2006, 12, 31⟩ antrag <;> simp_all
+      split
+      · decide
+      · simp [h1, h2]
+    | nein => cases h
+    | offen => cases h
 
 /-- § 57 Abs 2: Wurde nach dem 30. 6. 2002 und vor dem Inkrafttreten des Abs 1 auf Grund alter Urkunden begründet, ist die Begründung gültig, wenn sie
     nach dem WEG 1975 gültig gewesen wäre. Sonst sagt der Absatz nichts.
