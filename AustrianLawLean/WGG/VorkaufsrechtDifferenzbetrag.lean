@@ -120,7 +120,7 @@ def inkrafttreten88von2022 : Datum := ⟨2022, 7, 1⟩
     Vorkaufsrecht gibt; abschluss ist der Tag des Kaufvertrages. § 15g nur bei Antrag oder Angebot ab 1. Jänner 2016, § 15i nur bei
     Kaufvertrag ab 1. Juli 2022. Sonst geben die beiden Bestimmungen nichts an (none; kein Nein zu anderen Rechten).
 
-    @key p15g/abs1/satz1 p15i/abs1/satz1 -/
+    @key p15g/abs1/satz1 p15i/abs1/satz1 p39/abs38 -/
 def vorkaufsrechtNach : Erwerb → Datum → Option Bestimmung
   | .nachtraeglich15b _ antrag, _ => if Datum.le inkrafttreten157von2015 antrag then some .p15g else none
   | .sofort15oder15a, abschluss => if Datum.le inkrafttreten88von2022 abschluss then some .p15i else none
@@ -132,7 +132,9 @@ def pflichtenErfuellt (e : Erwerb) (abschluss : Datum) (einverleibt erlaeutert :
   (vorkaufsrechtNach e abschluss).map fun _ => einverleibt && erlaeutert
 
 /-- Die Dauer in Jahren: fünfzehn; bei § 15g mit Antrag oder Angebot vor dem 1. August 2019 zehn (Vorfassung BGBl. I Nr. 157/2015);
-    ohne Vorkaufsrecht keine Zahl. -/
+    ohne Vorkaufsrecht keine Zahl.
+
+    @key p39/abs36/satz4 -/
 def fristJahre (e : Erwerb) (abschluss : Datum) : Option Nat :=
   (vorkaufsrechtNach e abschluss).map fun _ => match e with
     | .nachtraeglich15b _ antrag => if Datum.le inkrafttreten85von2019 antrag then 15 else 10

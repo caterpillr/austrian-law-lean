@@ -3213,6 +3213,7 @@ import AustrianLawLean.WGG.ErhaltungVerbesserung
 import AustrianLawLean.WGG.EvbErhoehung
 import AustrianLawLean.WGG.EvbPflicht
 import AustrianLawLean.WGG.Finanzierungsbeitrag
+import AustrianLawLean.WGG.Fixpreisverfahren
 import AustrianLawLean.WGG.Geschaeftskreis
 import AustrianLawLean.WGG.Gewinnverteilung
 import AustrianLawLean.WGG.GrundsaetzeFixpreisband
@@ -3225,13 +3226,17 @@ import AustrianLawLean.WGG.MietzinsNachEigentumsuebertragung
 import AustrianLawLean.WGG.Nutzflaechenschluessel
 import AustrianLawLean.WGG.PflichtenPruefung
 import AustrianLawLean.WGG.Sanierungserwerb
+import AustrianLawLean.WGG.UebergangAltbau
+import AustrianLawLean.WGG.UebergangBestand
 import AustrianLawLean.WGG.UebergangNovellen
+import AustrianLawLean.WGG.UebergangStichtage
 import AustrianLawLean.WGG.Umfinanzierung
 import AustrianLawLean.WGG.Vereinbarungsschranken
 import AustrianLawLean.WGG.VorkaufsrechtDifferenzbetrag
 import AustrianLawLean.WGG.Wertsicherung
 import AustrianLawLean.WGG.Wiedervermietung
 import AustrianLawLean.WGG.WohnungseigentumPreis
+import AustrianLawLean.WGG.Wohnungsvergabe
 import AustrianLawLean.WGG.ZustimmungSitzverlegung
 import AustrianLawLean.WGG.ZuverlaessigkeitBezuege
 import AustrianLawLean.WiEReG.Eigentuemer

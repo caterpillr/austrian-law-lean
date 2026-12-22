@@ -13,7 +13,8 @@ Familie Berger wohnt seit Jänner 2010 in einer geförderten Genossenschaftswohn
 stammt aus demselben Monat; die Zusicherung der Wohnbauförderung war 2008. Die Wohnung war bis zum Einzug
 der Bergers unvermietet. Beim Einzug zahlten die
 Bergers neben dem Entgelt einen Finanzierungsbeitrag von 14 000 Euro (200 Euro je m²). Die Förderung war
-beim Vertragsabschluss aufrecht und läuft noch. Es ist der 5. Dezember 2026.
+beim Vertragsabschluss aufrecht und läuft noch. Die Genossenschaft hat die Grundkosten der Wohnungen nicht zum überwiegenden Teil in
+den ersten drei Jahren neben dem Entgelt eingehoben. Es ist der 5. Dezember 2026.
 
 Die Bergers überlegen zwei Wege. Entweder sie ziehen aus: Wie viel bekommen sie vom Finanzierungsbeitrag
 zurück, und wann? Oder sie kaufen die Wohnung: Haben sie darauf einen Anspruch, in welchem Zeitfenster
@@ -92,6 +93,16 @@ def objekt : Eigentum.Objekt where
   einmalbetragCentJeM2 := 20000
   anlass := .erstueberlassungZusicherungNach2000
 
+/-- Erstbezug des Hauses: Jänner 2009. -/
+def bezogen : Option Grundlagen.Datum := some ⟨2009, 1, 1⟩
+
+/-- Zusicherung der Förderung: Jänner 2008. -/
+def foerderungZugesagt : Option Grundlagen.Datum := some ⟨2008, 1, 1⟩
+
+/-- Grundkosten der Wohnung und davon in den ersten drei Jahren neben dem Entgelt eingehoben (§ 39 Abs 21a WGG), in Cent: erfunden, nicht
+    mehr als die Hälfte. -/
+def grundkosten : Option (Nat × Nat) := some (2000000, 1000000)
+
 /-- Der Nutzungsvertrag der Bergers: Jänner 2010. -/
 def vertragsabschluss : Grundlagen.Datum := ⟨2010, 1, 1⟩
 
@@ -106,11 +117,11 @@ def uebertragung : Eigentum.Uebertragung where
     (2380 Euro) werden abgeschrieben, 11 620 Euro sind zurückzuzahlen; fällig acht Wochen nach der
     Räumung (Tag 100 gleich Tag 156). Der Nachmieter darf höchstens 11 620 Euro zahlen müssen. -/
 theorem berger_auszug :
-    Finanzierungsbeitrag.anspruch 2009 1400000 17 = .betrag 1162000 ∧
+    Finanzierungsbeitrag.anspruch 2009 bezogen 1400000 17 = .betrag 1162000 ∧
     Finanzierungsbeitrag.abschreibung 1400000 17 = 238000 ∧
     Finanzierungsbeitrag.faelligBis 100 = 156 ∧
-    Finanzierungsbeitrag.nachfolgerForderungOk 1162000 1400000 17 = true ∧
-    Finanzierungsbeitrag.nachfolgerForderungOk 1162001 1400000 17 = false := by
+    Finanzierungsbeitrag.nachfolgerForderungOk 2009 bezogen 1162000 1400000 17 = .ja ∧
+    Finanzierungsbeitrag.nachfolgerForderungOk 2009 bezogen 1162001 1400000 17 = .nein := by
   decide
 
 /-- Teil 2 (Kauf): Vertrag von 2010, also Vorfassung: Anspruch nach § 15c lit a ohne Angebot, auch noch nach 30 Jahren seit Erstbezug
@@ -118,9 +129,9 @@ theorem berger_auszug :
     gewesen (Fenster der Vorfassung ab Erstbezug vorbei). Ohne aufrechte Förderung gäbe es weder Anspruch noch Antrag. Von 3000 Euro
     nicht verbrauchten Beiträgen mindern 60 vH, also 1800 Euro, den Preis (Antrag 2026, § 39 Abs 34). -/
 theorem berger_kauf :
-    Eigentum.anspruch vertragsabschluss uebertragung objekt false .offen = ⟨.ja, .nein⟩ ∧
-    Eigentum.anspruch vertragsabschluss { uebertragung with monateSeitErstbezug := 361 } objekt false .offen = ⟨.ja, .nein⟩ ∧
-    Eigentum.anspruch vertragsabschluss uebertragung { objekt with foerderungAufrechtHeute := false } false .offen = ⟨.nein, .nein⟩ ∧
+    Eigentum.anspruch vertragsabschluss uebertragung objekt false .offen foerderungZugesagt grundkosten = ⟨.ja, .nein⟩ ∧
+    Eigentum.anspruch vertragsabschluss { uebertragung with monateSeitErstbezug := 361 } objekt false .offen foerderungZugesagt grundkosten = ⟨.ja, .nein⟩ ∧
+    Eigentum.anspruch vertragsabschluss uebertragung { objekt with foerderungAufrechtHeute := false } false .offen foerderungZugesagt grundkosten = ⟨.nein, .nein⟩ ∧
     Eigentum.fenster vertragsabschluss objekt.anlass true 17 215 = .uebergang ∧
     Eigentum.antragZulaessig vertragsabschluss objekt.anlass true 17 215 0 = .ja ∧
     Eigentum.antragZulaessig vertragsabschluss objekt.anlass true 18 227 1 = .nein ∧
@@ -164,8 +175,8 @@ theorem gruber_befristung :
   decide
 
 theorem gruber_kein_anspruch :
-    (Eigentum.anspruch ⟨2025, 1, 1⟩ uebertragung { objekt with nutzflaecheM2 := 38 } false .ja).litA = .nein ∧
-    (Eigentum.anspruch ⟨2018, 1, 1⟩ uebertragung { objekt with nutzflaecheM2 := 38 } false .ja).litA = .ja := by
+    (Eigentum.anspruch ⟨2025, 1, 1⟩ uebertragung { objekt with nutzflaecheM2 := 38 } false .ja foerderungZugesagt grundkosten).litA = .nein ∧
+    (Eigentum.anspruch ⟨2018, 1, 1⟩ uebertragung { objekt with nutzflaecheM2 := 38 } false .ja foerderungZugesagt grundkosten).litA = .ja := by
   decide +kernel
 
 end AustrianLawLean.Faelle.Genossenschaftswohnung

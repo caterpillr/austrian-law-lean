@@ -96,6 +96,8 @@ Nicht übernommen:
 
 `tools/mutiere.py`, `-j 2`, 22. Dezember 2026 (nach der Behebung der Review-Befunde): 214 Mutanten, 198 gültig, 196 getötet, 2 überlebt, 16 ungültig. Überlebt sind gleichwertige Mutationen: vertauschte Argumente einer Und-Verknüpfung (`teilnahmeGewaehrt22`) und die Verneinung des unerheblichen Umstands (`zustellungTrotzBeschaedigung22`). Für `angabeRechtzeitig22` ohne gültigen Mutanten und für `beschaedigung22_ohne_einfluss` je ein eigener Mutant, getötet.
 
+Nach der Behebung der Review-Befunde (22. Dezember 2026, `tools/mutiere.py -j 1`, nur die geänderten Definitionen): 23 gültig, 23 getötet.
+
 **Übergangsrecht (Annahmen):**
 * § 22 Abs 3: Abrechnungsperiode nach dem 31. Dezember 1997 (Art 4 Abs 1b).
 * § 22 Abs 4 Z 2: Verfahren nach dem 28. Februar 1997 anhängig (Art 4 Abs 1c).
@@ -161,19 +163,25 @@ inductive Antragsgegenstand22 where
   | anderer
   deriving DecidableEq, Repr
 
-/-- § 39 Abs 8 Z 3: Bei einem Altbau (Baulichkeit im Sinn des § 39 Abs 8 Satz 1 oder Abs 11, Eingabe) gilt § 22 nicht für Anträge auf
+/-- § 39 Abs 8 Z 3: Bei einem Altbau (`altbau`: das Ergebnis von `WGG.UebergangAltbau.altbau`) gilt § 22 nicht für Anträge auf
     Überprüfung der Endabrechnung der gesamten Baukosten oder des Saldos zum 31. Dezember 1978; Einwendungen dagegen nur nach den früheren
-    Vorschriften oder Vereinbarungen (nicht gerechnet). -/
-def ausgeschlossen39Abs8Z3 (altbau : Bool) (g : Antragsgegenstand22) : Bool := altbau && g != .anderer
+    Vorschriften oder Vereinbarungen (nicht gerechnet).
+
+    @key p39/abs8/z3 -/
+def ausgeschlossen39Abs8Z3 (altbau : Wertung) (g : Antragsgegenstand22) : Wertung :=
+  Wertung.und altbau (Wertung.ofBool (g != .anderer))
 
 /-- § 22 Abs 1 Einleitungssatz: Über Anträge in den genannten Angelegenheiten entscheidet das für Zivilrechtssachen zuständige Bezirksgericht
     des Sprengels der Baulichkeit. ‚Ausschließlich‘ steht nicht im Text; für nicht genannte Sachen sagt er nichts (none). Nein: nach § 22
     nicht, weil er nach § 39 Abs 8 Z 3 nicht gilt; wer dann entscheidet, sagt das Modell nicht.
 
     @key p22/abs1/satz1 -/
-def bezirksgerichtEntscheidet22 (a : Option Angelegenheit22) (altbau : Bool) (g : Antragsgegenstand22) : Wertung :=
-  if ausgeschlossen39Abs8Z3 altbau g then .nein
-  else match a with
+def bezirksgerichtEntscheidet22 (a : Option Angelegenheit22) (altbau : Wertung) (g : Antragsgegenstand22) : Wertung :=
+  match ausgeschlossen39Abs8Z3 altbau g with
+  | .ja => .nein
+  | .offen => .offen
+  | .nein =>
+    match a with
     | some _ => .ja
     | none => .offen
 
@@ -220,9 +228,9 @@ def einwandAusVereinbarung22 (a : Angelegenheit22) (e : Einwand22) : Wertung :=
     nicht, gibt die Funktion wie `WGG.EndabrechnungEinwendungen.verfristet` dafür nichts an (offen).
 
     @key p22/abs2/satz1 -/
-def verfristet22 (a : Angelegenheit22) (gegenKostenOderFixpreis altbau : Bool) (g : Antragsgegenstand22) (k : Fristkalender)
+def verfristet22 (a : Angelegenheit22) (gegenKostenOderFixpreis : Bool) (altbau : Wertung) (g : Antragsgegenstand22) (k : Fristkalender)
     (legung tag : Datum) (pruefFaehig : Wertung) (l : Option Jahreslesart) : Wertung :=
-  if ausgeschlossen39Abs8Z3 altbau g then .offen
+  if ausgeschlossen39Abs8Z3 altbau g ≠ .nein then .offen
   else if (a == .z6 || a == .z6a) && gegenKostenOderFixpreis then verfristet k legung tag pruefFaehig l else .offen
 
 /-- Welche Behauptung die Überprüfung nach § 13 trägt. -/
@@ -238,9 +246,11 @@ inductive Behauptung22 where
     Leistungen enthalte (ohne diese Begründung: `none`, offen). Nein: § 22 gilt nach § 39 Abs 8 Z 3 nicht.
 
     @key p22/abs2/satz2 -/
-def verfahrenNach22Abs2 (a : Angelegenheit22) (behauptung : Option Behauptung22) (altbau : Bool) (g : Antragsgegenstand22) : Wertung :=
-  if ausgeschlossen39Abs8Z3 altbau g then .nein
-  else if a == .z6 && behauptung.isSome then .ja else .offen
+def verfahrenNach22Abs2 (a : Angelegenheit22) (behauptung : Option Behauptung22) (altbau : Wertung) (g : Antragsgegenstand22) : Wertung :=
+  match ausgeschlossen39Abs8Z3 altbau g with
+  | .ja => .nein
+  | .offen => .offen
+  | .nein => if a == .z6 && behauptung.isSome then .ja else .offen
 
 /-- § 22 Abs 2a Satz 1: Bei Verrechnung über einen Generalunternehmer kann die Überprüfung mit der Behauptung nicht erbrachter Leistungen
     begehrt werden; über die andere Behauptung sagt der Satz nichts.
@@ -451,7 +461,7 @@ theorem bestimmungen22_alle :
 /-- Gericht nur für die genannten Sachen; Z 13 mit seinen Ausnahmen; Abrechnung mit Belegen; Angemessenheit an der Grenze; Einwand aus
     Vereinbarung nur in Z 1 ausgeschlossen. -/
 theorem zustaendigkeit22_und_katalog :
-    bezirksgerichtEntscheidet22 (some .z6) false .endabrechnungBaukosten = .ja ∧ bezirksgerichtEntscheidet22 none false .anderer = .offen ∧
+    bezirksgerichtEntscheidet22 (some .z6) .nein .endabrechnungBaukosten = .ja ∧ bezirksgerichtEntscheidet22 none .nein .anderer = .offen ∧
     unterZiffer13 .sonstige true = .ja ∧ unterZiffer13 .sonstige false = .offen ∧ unterZiffer13 .nach14Abs1 true = .nein ∧
     unterZiffer13 .nach14Abs9Z2 true = .nein ∧ unterZiffer13 .nach17 true = .nein ∧
     abrechnungGelegt22 true true = true ∧ abrechnungGelegt22 true false = false ∧ abrechnungGelegt22 false true = false ∧
@@ -461,27 +471,32 @@ theorem zustaendigkeit22_und_katalog :
 
 /-- § 39 Abs 8 Z 3: nur beim Altbau und nur für die beiden Antragsgegenstände. -/
 theorem altbau22_abs8z3 :
-    ausgeschlossen39Abs8Z3 true .endabrechnungBaukosten = true ∧ ausgeschlossen39Abs8Z3 true .saldoZum31121978 = true ∧
-    ausgeschlossen39Abs8Z3 true .anderer = false ∧ ausgeschlossen39Abs8Z3 false .endabrechnungBaukosten = false ∧
-    bezirksgerichtEntscheidet22 (some .z6) true .endabrechnungBaukosten = .nein ∧
-    bezirksgerichtEntscheidet22 none true .saldoZum31121978 = .nein ∧ bezirksgerichtEntscheidet22 (some .z6) true .anderer = .ja ∧
-    verfahrenNach22Abs2 .z6 (some .unvollstaendigOderUnrichtig) true .endabrechnungBaukosten = .nein := by decide
+    ausgeschlossen39Abs8Z3 .ja .endabrechnungBaukosten = .ja ∧ ausgeschlossen39Abs8Z3 .ja .saldoZum31121978 = .ja ∧
+    ausgeschlossen39Abs8Z3 .ja .anderer = .nein ∧ ausgeschlossen39Abs8Z3 .nein .endabrechnungBaukosten = .nein ∧
+    ausgeschlossen39Abs8Z3 .offen .endabrechnungBaukosten = .offen ∧
+    bezirksgerichtEntscheidet22 (some .z6) .ja .endabrechnungBaukosten = .nein ∧
+    bezirksgerichtEntscheidet22 none .ja .saldoZum31121978 = .nein ∧ bezirksgerichtEntscheidet22 (some .z6) .ja .anderer = .ja ∧
+    bezirksgerichtEntscheidet22 (some .z6) .offen .endabrechnungBaukosten = .offen ∧
+    bezirksgerichtEntscheidet22 (some .z6) .offen .anderer = .ja ∧
+    verfahrenNach22Abs2 .z6 (some .unvollstaendigOderUnrichtig) .ja .endabrechnungBaukosten = .nein ∧
+    verfahrenNach22Abs2 .z6 (some .unvollstaendigOderUnrichtig) .offen .endabrechnungBaukosten = .offen := by decide
 
 /-- § 18 Abs 3 nur für Z 6 und 6a mit Einwendungen gegen die Kosten; dann wie `WGG.EndabrechnungEinwendungen.verfristet`. -/
 theorem verfristet22_wie_18 (k : Fristkalender) (legung tag : Datum) (w : Wertung) (l : Option Jahreslesart) :
-    verfristet22 .z6 true false .endabrechnungBaukosten k legung tag w l = verfristet k legung tag w l ∧
-    verfristet22 .z6a true true .anderer k legung tag w l = verfristet k legung tag w l ∧
-    verfristet22 .z6 false false .anderer k legung tag w l = .offen ∧
-    verfristet22 .z7 true false .anderer k legung tag w l = .offen ∧
-    verfristet22 .z6 true true .endabrechnungBaukosten k legung tag w l = .offen := by
-  refine ⟨rfl, rfl, rfl, rfl, rfl⟩
+    verfristet22 .z6 true .nein .endabrechnungBaukosten k legung tag w l = verfristet k legung tag w l ∧
+    verfristet22 .z6a true .ja .anderer k legung tag w l = verfristet k legung tag w l ∧
+    verfristet22 .z6 false .nein .anderer k legung tag w l = .offen ∧
+    verfristet22 .z7 true .nein .anderer k legung tag w l = .offen ∧
+    verfristet22 .z6 true .ja .endabrechnungBaukosten k legung tag w l = .offen ∧
+    verfristet22 .z6 true .offen .endabrechnungBaukosten k legung tag w l = .offen := by
+  refine ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- Voraussetzung der Kostenprüfung und die Behauptungen beim Generalunternehmer. -/
 theorem kostenpruefung22_voraussetzungen :
-    verfahrenNach22Abs2 .z6 (some .unvollstaendigOderUnrichtig) false .endabrechnungBaukosten = .ja ∧
-    verfahrenNach22Abs2 .z6 (some .nichtErbrachteLeistungen) false .anderer = .ja ∧
-    verfahrenNach22Abs2 .z6 none false .anderer = .offen ∧
-    verfahrenNach22Abs2 .z6a (some .nichtErbrachteLeistungen) false .anderer = .offen ∧
+    verfahrenNach22Abs2 .z6 (some .unvollstaendigOderUnrichtig) .nein .endabrechnungBaukosten = .ja ∧
+    verfahrenNach22Abs2 .z6 (some .nichtErbrachteLeistungen) .nein .anderer = .ja ∧
+    verfahrenNach22Abs2 .z6 none .nein .anderer = .offen ∧
+    verfahrenNach22Abs2 .z6a (some .nichtErbrachteLeistungen) .nein .anderer = .offen ∧
     behauptungGeneralunternehmer22a .nichtErbrachteLeistungen = .ja ∧
     behauptungGeneralunternehmer22a .unvollstaendigOderUnrichtig = .offen ∧
     unterlagen22 false = [.endabrechnung, .vertragspartnerVerzeichnis] ∧
