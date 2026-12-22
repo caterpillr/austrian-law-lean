@@ -57,11 +57,12 @@ theorem frage_nachtschwerarbeitsmonat :
 
 open NSchG.Monat in
 /-- **Frage:** Beträgt der Nachtschwerarbeits-Beitrag für einen Nachtschwerarbeitsmonat mit einer allgemeinen Beitragsgrundlage
-    von 3.000 Euro und einer Sonderzahlung von 1.000 Euro 80 Euro? **Antwort:** Offen. Nach dem Satz im Wortlaut des Gesetzes (2 vH, Art. XI
-    Abs. 3, auch von den Sonderzahlungen) wären es 80 Euro. Ob eine Verordnung nach Art. XI Abs. 5 den Satz geändert hat, ist
-    nicht ermittelt; der Satz unten rechnet nur mit dem Wortlaut. -/
+    von 3.000 Euro und einer Sonderzahlung von 1.000 Euro 80 Euro? **Antwort:** Nein, 152 Euro: Die Verordnung BGBl. II
+    Nr. 373/2019 setzt den Satz ab Jänner 2020 mit 3,8 vH fest; die 80 Euro ergäben sich aus den 2 vH im Wortlaut des
+    Art. XI Abs. 3. Stand: 22. 12. 2026, keine spätere Verordnung gefunden. -/
 theorem frage_nachtschwerarbeitsbeitrag :
-    beitragMonat true satzGesetz 300000 100000 = some (8000 * 100) := by
+    beitragMonat true satzVerordnung2020 300000 100000 = some (15200 * 1000) ∧
+    beitragMonat true satzGesetz 300000 100000 = some (8000 * 1000) := by
   decide
 
 /-! ## Sonderruhegeld -/

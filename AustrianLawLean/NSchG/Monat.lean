@@ -48,6 +48,10 @@ CC BY 4.0. Art. XI gilt in dieser Fassung seit 1. Jänner 2013 (`NOR40144608`), 
   Arbeitsantritt beim zuständigen Krankenversicherungsträger anzumelden und binnen sieben Tagen nach dem Ende der
   Pflichtversicherung abzumelden.“
 
+* **Verordnung BGBl. II Nr. 373/2019** (Gesetzesnummer 20010831, `NOR40219506`, gelesen am 22. 12. 2026), Art. 1:
+  „Der Nachtschwerarbeits-Beitrag wird ab Beginn des Beitragszeitraumes Jänner 2020 mit 3,8 % der im Art. XI Abs. 3 NSchG
+  genannten Beitragsgrundlagen festgesetzt.“
+
 ## Rechtsprechung
 
 Abgefragt (RIS, Justiz und Vwgh, 13. 12. 2026): `NSchG ArtXI`; Treffer nur bei Justiz.
@@ -74,13 +78,16 @@ Abgefragt (RIS, Justiz und Vwgh, 13. 12. 2026): `NSchG ArtXI`; Treffer nur bei J
   Wortlaut von Abs 6 Satz 1 zweiter Teil genügt für einen Monat mit weniger als sechs Tagen, auch mit null, dass „in diesem
   Kalendermonat und in dem unmittelbar vorangegangenen Kalendermonat“ zusammen wenigstens zwölf Tage Nachtschwerarbeit
   erbracht wurden. Das Modell folgt dem Wortlaut; eine Entscheidung dazu wurde nicht gefunden (Abfrage `NSchG ArtXI`).
-* **Beitrag nach dem gesetzlichen Satz von 2 vH (`beitrag_zwei_vh_beispiel`):** Das Modell gibt den Beitrag in Hundertstelcent an
-  (`beitragHundertstelCent`), um keine Rundung zu erfinden; die Rundung eines Beitrags auf Cent steht im Gesetz nicht. Art. XI
+* **Der geltende Satz ist 3,8 vH, nicht die 2 vH des Wortlauts (`beitrag_geltend_beispiel`):** Die Verordnung BGBl. II
+  Nr. 373/2019 setzt ihn ab dem Beitragszeitraum Jänner 2020 fest (`satzVerordnung2020`). Das Modell gibt den Beitrag in
+  Tausendstelcent an (`beitragTausendstelCent`), um keine Rundung zu erfinden; die Rundung eines Beitrags auf Cent steht im Gesetz nicht. Art. XI
   Abs. 3 begründet ihn „für jeden Nachtschwerarbeitsmonat“; zu anderen Monaten sagt Abs 3 nichts (`beitragMonat` liefert dort
   `none`, ausgewiesen).
 * **Jahre ohne Anpassung durch Verordnung (ausgewiesen, `abs5_gesperrt_jahre`):** Art. XIII Abs. 12 schließt Art. XI Abs. 5 in den Jahren 1997
-  bis 2011, 2017 und 2020 bis 2025 aus (Beispiele an den Grenzen). Ob eine Verordnung den Satz in einem anderen Jahr geändert
-  hat, wurde nicht gesucht; das Modell nimmt den Satz als Parameter mit dem Grundwert 2 (`satzGesetz`).
+  bis 2011, 2017 und 2020 bis 2025 aus (Beispiele an den Grenzen). Die Abfrage nach dem Titel der Verordnung am 22. 12. 2026 ergab
+  nur die Verordnung BGBl. II Nr. 373/2019; das Modell nimmt ihren Satz als geltend an (Lesart: keine spätere Verordnung gefunden).
+  Wie die Änderung von 2 vH auf 3,8 vH zu Abs. 5 Satz 2 (weniger als fünf Prozentpunkte bleiben außer Betracht) passt, ist nicht
+  geprüft; `aenderungBeachtlich` rechnet nur den Wortlaut dieses Satzes und entscheidet nichts über die Gültigkeit der Verordnung.
 * **Ersatz des Bundes (`ersatz_voll_gdw`, `ersatz_mindestens_sonderruhegeld`):** Alle Aufwendungen werden genau dann ersetzt, wenn
   sie 110 vH des Aufwands für Sonderruhegeld nicht übersteigen; soweit die Aufwendungen den Sonderruhegeldaufwand enthalten,
   wird dieser immer ganz ersetzt.
@@ -101,8 +108,8 @@ Abgefragt (RIS, Justiz und Vwgh, 13. 12. 2026): `NSchG ArtXI`; Treffer nur bei J
   Beitragsmonate (Art. XIII Abs. 6, 8, 13) sind nicht modelliert.
 * **Meldungen:** Die Frist der laufenden Meldung (Art. VIII Abs. 2 lit. b, siehe Befunde) und die Erstmeldungen nach Art. XIII
   Abs. 5 und 9 (bis 31. Oktober 1981 bzw. 30. April 1993, erledigt).
-* **Der geltende Beitragssatz:** Verordnungen nach Art. XI Abs. 5 sind nicht gelesen. Das Modell sagt nicht, welcher Satz heute
-  gilt; `satzGesetz` ist nur die Zahl im Wortlaut des Abs 3.
+* **Frühere Beitragssätze:** Sätze für Beitragszeiträume vor Jänner 2020 (frühere Verordnungen nach Art. XI Abs. 5) sind nicht
+  gelesen und nicht modelliert.
 * **Allgemeine Beitragsgrundlage und Höchstbeitragsgrundlage:** Der Beitrag wird von der Grundlage gerechnet, die der Aufrufer
   angibt; ob und wie das Gesetz die Grundlage nach oben begrenzt (ASVG), ist nicht gelesen. Die Verordnung nach Art. XI Abs. 5
   und deren Wirkung (Beginn mit dem ersten Beitragszeitraum des folgenden Geschäftsjahres) sind nicht modelliert.
@@ -246,42 +253,48 @@ example : nachtschwerarbeitsmonatJeModell true false false ⟨5, 8, 0, 0, 0, 0�
 
 /-! ## Art. XI Abs. 3: Nachtschwerarbeits-Beitrag -/
 
-/-- Art. XI Abs. 3: Der Beitragssatz im Wortlaut des Gesetzes, 2 vH. Er ist nicht notwendig der heute geltende: Abs 5 erlaubt
-    seine Änderung durch Verordnung, und ob eine erlassen wurde, ist nicht geprüft. -/
-def satzGesetz : Nat := 2
+/-- Art. XI Abs. 3: Der Beitragssatz im Wortlaut des Gesetzes, 2 vH, hier in Zehntel vH (20). Er ist nicht der geltende Satz
+    (`satzVerordnung2020`). -/
+def satzGesetz : Nat := 20
 
-/-- **Art. XI Abs. 3 (exakt, in Hundertstelcent):** Der Nachtschwerarbeits-Beitrag beträgt `satz` vH der allgemeinen
+/-- Verordnung BGBl. II Nr. 373/2019 (`NOR40219506`): 3,8 vH ab dem Beitragszeitraum Jänner 2020, in Zehntel vH (38). Für
+    frühere Beitragszeiträume sagt das Modell nichts. -/
+def satzVerordnung2020 : Nat := 38
+
+/-- **Art. XI Abs. 3 (exakt, in Tausendstelcent):** Der Nachtschwerarbeits-Beitrag beträgt `satz` Zehntel vH der allgemeinen
     Beitragsgrundlage in der Pensionsversicherung (`grundlageCent`, in Cent) und ist „auch von den Sonderzahlungen“ zu
-    entrichten (`sonderzahlungCent`). Das Ergebnis ist in Hundertstel eines Cent angegeben (Beitrag in Cent mal 100), damit
-    keine Rundung nötig ist, die das Gesetz nicht vorgibt. Annahme: Der Satz ist ganzzahlig in vH. -/
-def beitragHundertstelCent (satz grundlageCent sonderzahlungCent : Nat) : Nat := satz * (grundlageCent + sonderzahlungCent)
+    entrichten (`sonderzahlungCent`). Das Ergebnis ist in Tausendstel eines Cent angegeben (Beitrag in Cent mal 1000), damit
+    keine Rundung nötig ist, die das Gesetz nicht vorgibt. -/
+def beitragTausendstelCent (satz grundlageCent sonderzahlungCent : Nat) : Nat := satz * (grundlageCent + sonderzahlungCent)
 
 /-- **Art. XI Abs. 3:** Der Beitrag fällt „für jeden Nachtschwerarbeitsmonat“ an. Zu anderen Monaten sagt Abs 3 nichts
     (`none`, nicht null). -/
 def beitragMonat (nsm : Bool) (satz grundlageCent sonderzahlungCent : Nat) : Option Nat :=
-  if nsm then some (beitragHundertstelCent satz grundlageCent sonderzahlungCent) else none
+  if nsm then some (beitragTausendstelCent satz grundlageCent sonderzahlungCent) else none
 
 /-- **Satz (Linearität, `beitrag_linear`):** Der Beitrag von der Summe aus Grundlage und Sonderzahlung ist die Summe der
     Beiträge von beiden (ausgewiesen: folgt aus der Definition und zeigt, dass die Sonderzahlungen den gleichen Satz
     tragen). -/
 theorem beitrag_linear (satz g s : Nat) :
-    beitragHundertstelCent satz g s = beitragHundertstelCent satz g 0 + beitragHundertstelCent satz 0 s := by
-  unfold beitragHundertstelCent
+    beitragTausendstelCent satz g s = beitragTausendstelCent satz g 0 + beitragTausendstelCent satz 0 s := by
+  unfold beitragTausendstelCent
   rw [Nat.add_zero, Nat.zero_add, Nat.mul_add]
 
 /-- **Satz (monoton in der Grundlage, `beitrag_monoton`):** Eine höhere Beitragsgrundlage ergibt nie einen niedrigeren
-    Beitrag. -/
+    Beitrag (ausgewiesen). -/
 theorem beitrag_monoton (satz : Nat) {g g' s s' : Nat} (hg : g ≤ g') (hs : s ≤ s') :
-    beitragHundertstelCent satz g s ≤ beitragHundertstelCent satz g' s' := by
-  unfold beitragHundertstelCent
+    beitragTausendstelCent satz g s ≤ beitragTausendstelCent satz g' s' := by
+  unfold beitragTausendstelCent
   exact Nat.mul_le_mul_left _ (Nat.add_le_add hg hs)
 
-/-- **Beispiel (2 vH von 3.000 Euro und 1.000 Euro Sonderzahlung, `beitrag_zwei_vh_beispiel`):** Grundlage 300.000 Cent,
-    Sonderzahlung 100.000 Cent: 800.000 Hundertstelcent, das sind 8.000 Cent oder 80 Euro; für einen anderen Monat sagt Abs 3
-    nichts. -/
-theorem beitrag_zwei_vh_beispiel :
-    beitragMonat true satzGesetz 300000 100000 = some 800000 ∧ beitragHundertstelCent satzGesetz 300000 100000 / 100 = 8000 ∧
-    beitragMonat false satzGesetz 300000 100000 = none := by decide
+/-- **Beispiel (3,8 vH von 3.000 Euro und 1.000 Euro Sonderzahlung, `beitrag_geltend_beispiel`):** Grundlage 300.000 Cent,
+    Sonderzahlung 100.000 Cent: 15.200.000 Tausendstelcent, das sind 15.200 Cent oder 152 Euro (nach den 2 vH des Wortlauts wären
+    es 80 Euro); für einen anderen Monat sagt Abs 3 nichts. -/
+theorem beitrag_geltend_beispiel :
+    beitragMonat true satzVerordnung2020 300000 100000 = some 15200000 ∧
+    beitragTausendstelCent satzVerordnung2020 300000 100000 / 1000 = 15200 ∧
+    beitragTausendstelCent satzGesetz 300000 100000 / 1000 = 8000 ∧
+    beitragMonat false satzVerordnung2020 300000 100000 = none := by decide
 
 /-! ## Art. XI Abs. 5 und Art. XIII Abs. 12: Anpassung des Satzes -/
 
