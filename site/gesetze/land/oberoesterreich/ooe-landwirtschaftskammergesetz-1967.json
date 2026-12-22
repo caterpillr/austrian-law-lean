@@ -7,7 +7,7 @@
 ["§ 3a","LOO12000801","Paragraph","Mitgliedschaft durch Erklärung",[]],
 ["§ 4","LOO12000802","Paragraph","Feststellung der Mitgliedschaft",[]],
 ["§ 5","LOO12000803","Paragraph","Örtlicher Wirkungsbereich der Landwirtschaftskammer; Bezirksbauernkammern, Ortsbauernschaften",[]],
-["§ 6","LOO40010616","Paragraph","Tätigkeitsbereich der Landwirtschaftskammer",[["g1","B. Der Wirkungsbereich der Landwirtschaftskammer"]]],
+["§ 6","LOO40010616","Paragraph","Tätigkeitsbereich der Landwirtschaftskammer",[["g1min","B. Der Wirkungsbereich der Landwirtschaftskammer"]]],
 ["§ 7","LOO12000805","Paragraph","Zusammenarbeit mit land- und forstwirtschaftlichen Körperschaften",[]],
 ["§ 8","LOO12000806","Paragraph","Auszeichnung verdienter Personen",[]],
 ["§ 9","LOO12000807","Paragraph","Aufsichtsrecht der Landesregierung",[["g1","C. Verhältnis zu Behörden und Körperschaften"]]],
@@ -15,7 +15,7 @@
 ["§ 11","LOO12000809","Paragraph","Verhältnis zu den Behörden und Körperschaften",[]],
 ["§ 12","LOO12000810","Paragraph","Datenschutz",[]],
 ["§ 13","LOO40009016","Paragraph","Organe",[["g1","II. ABSCHNITT"],["g2","Organisation der Landwirtschaftskammer"],["g1min","A. Organe der Landwirtschaftskammer"]]],
-["§ 14","LOO12000812","Paragraph","Zusammensetzung der Vollversammlung",[["g1","B. Die Vollversammlung und deren Ausschüsse"]]],
+["§ 14","LOO12000812","Paragraph","Zusammensetzung der Vollversammlung",[["g1min","B. Die Vollversammlung und deren Ausschüsse"]]],
 ["§ 15","LOO12000813","Paragraph","Wahl des Präsidiums",[]],
 ["§ 16","LOO40009017","Paragraph","Tätigkeit der Vollversammlung",[]],
 ["§ 17","LOO12000815","Paragraph","Aufgaben der Vollversammlung",[]],
@@ -48,8 +48,8 @@
 ["§ 40","LOO40014317","Paragraph","Kammerumlage",[]],
 ["§ 41","LOO12000842","Paragraph","Zuschüsse des Landes",[]],
 ["§ 42","LOO40014318","Paragraph","Aufsichtsrecht der Landesregierung",[]],
-["§ 43","LOO12000844","Paragraph","Dienststellen",[["g1","B. Dienststellen; Dienstnehmer"]]],
+["§ 43","LOO12000844","Paragraph","Dienststellen",[["g1min","B. Dienststellen; Dienstnehmer"]]],
 ["§ 44","LOO12000845","Paragraph","Dienst- und Besoldungsvorschriften",[]],
 ["§ 45","LOO12000846","Paragraph","",[["g1","VII. ABSCHNITT"],["g2","Übergangsbestimmung"]]],
-["Art. 2","LOO12009897","Paragraph","",[["art","ArtikelII"],["art","(Anm: Übergangsrecht zur Nov. LGBl. Nr.4/1996)"]]]
+["Art. 2","LOO12009897","Paragraph","",[["art","(Anm: Übergangsrecht zur Nov. LGBl. Nr.4/1996)"]]]
 ]}

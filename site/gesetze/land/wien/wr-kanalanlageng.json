@@ -1,12 +1,12 @@
 {"land": "Wien", "kurz": "Wr. KanalanlagenG", "gesetzesnummer": "20000025", "titel": "Kanalanlagen und Einmündungsgebührengesetz", "stand": "2026-12-21", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation LrKons, Fassung.FassungVom", "anzahl": 20,"eintraege":[
 ["§ 0","LWI40000585","Norm","",[]],
-["§ 1","LWI40014978","Paragraph","Einteilung der Kanäle",[["art","I. ABSCHNITT"],["art","Baurechtliche Vorschriften"]]],
+["§ 1","LWI40014978","Paragraph","Einteilung der Kanäle",[["g1","I. ABSCHNITT"],["g2","Baurechtliche Vorschriften"]]],
 ["§ 2","LWI40014979","Paragraph","Verpflichtung zur Einleitung",[]],
 ["§ 3","LWI40014980","Paragraph","Verbot der Einleitung schädlicher Stoffe und eigenmächtiger Handlungen",[]],
 ["§ 4","LWI40000569","Paragraph","",[]],
 ["§ 5","LWI40014981","Paragraph","Herstellung und Instandhaltung der Kanäle",[]],
 ["§ 6","LWI40000571","Paragraph","Stärkere Beanspruchung des Straßenkanals",[]],
-["§ 7","LWI40000572","Paragraph","Gebührenpflicht; Arten der Gebühr",[["art","II. ABSCHNITT"],["art","Gebührenrechtliche Vorschriften"]]],
+["§ 7","LWI40000572","Paragraph","Gebührenpflicht; Arten der Gebühr",[["g1","II. ABSCHNITT"],["g2","Gebührenrechtliche Vorschriften"]]],
 ["§ 8","LWI40018005","Paragraph","Kanaleinmündungsgebühr",[]],
 ["§ 9","LWI40014982","Paragraph","Sonderbestimmungen",[]],
 ["§ 10","LWI40014983","Paragraph","Ergänzungsgebühr",[]],
@@ -15,7 +15,7 @@
 ["§ 13","LWI40000578","Paragraph","",[]],
 ["§ 14","LWI40000579","Paragraph","Abänderung der Gebührenbemessung",[]],
 ["§ 15","LWI40000580","Paragraph","Erstattungsanspruch",[]],
-["§ 16","LWI40000581","Paragraph","Zuständigkeit",[["art","III. ABSCHNITT"],["art","Gemeinsame Bestimmungen"]]],
+["§ 16","LWI40000581","Paragraph","Zuständigkeit",[["g1","III. ABSCHNITT"],["g2","Gemeinsame Bestimmungen"]]],
 ["§ 17","LWI40013188","Paragraph","Strafen",[]],
 ["§ 18","LWI40000583","Paragraph","Verordnungsrecht der Landesregierung",[]],
 ["§ 19","LWI40018007","Paragraph","Wirksamkeitsbeginn und Übergangsbestimmungen",[]]

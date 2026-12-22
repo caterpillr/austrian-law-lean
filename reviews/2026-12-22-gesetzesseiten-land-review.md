@@ -72,3 +72,26 @@ VbgFwG § 10 (LVB40003638), `ohne_bezeichnung`. Vorschlag: nicht schneiden, wenn
 - Gegen rohes RIS-XML: der Zwischenspeicher enthält nur `{u,g}` von `text_aus_xml`; Gegenprobe nur stichweise gegen `.ris-cache/L*.txt` (alle neun Länder).
 - Astro-Bau, `check_links.sh`, `check_seitengroesse.sh`, HTML-Größe, Barrierefreiheit am gebauten HTML (im Markdown/Astro-Code unverändert gegenüber dem Bund), Sichtprüfung im Browser.
 - NÖ JVO im RIS; Gate, Vollbau.
+
+## Behebung
+
+Stand 22. 12. 2026. Jeder Befund wurde nachgeprüft; alle tragen.
+
+1. **Sechs Gesetze ohne Seite:** behoben. Vbg. PFG, Sbg. PFG, K-PFG, K-AGO, StGO 1967, Oö. GO 1990 abgeholt (RIS seriell, 2 s Pause). Ein späteres Landesgesetz ohne Seite ist ein Hinweis mit Nachhol-Befehl (`pruefen`, Test), kein Fehler; ein Gesetz aus `liste.json` ohne Datei bleibt ein Fehler. Texte in `site/gesetze.md`, AGENTS.md angepasst.
+2. **`art` im Landesrecht:** behoben (`land_zeile`, `neu-schreiben` aus dem Zwischenspeicher; „A.“/„B.“ als eigener Gliederungspunkt `gpunkt`, nur Land). Landesbestimmungen ohne Überschrift 2758 → 2174, flache Gesetze 156 → 136 (Vergleich ohne die sechs neuen). `pruefen` warnt jetzt, wenn ein Titeltext des Zwischenspeichers in der Datei fehlt (derzeit keine solche Warnung).
+3. **„*)“:** behoben (734 → 0 Bestimmungen mit Zeichen; 50 Überschriften, die nur aus „*)“ bestanden, sind leer).
+4. **„(entfallen …)“:** behoben, die Zeile steht als Überschrift bei der Bestimmung.
+5. **Zwischentitel:** `g1min` von Hand in 21 Landesgesetzen (WStV, Wr. KAG, LWK Wien/Sbg/Stmk/OÖ, BO, Tirol LO, NÖ JVO u. a.). „A.“/„B.“ allgemein nicht: Der Bund hat solche Zeilen als `g1`, er wäre nicht byte-gleich geblieben.
+6. **`g1min` auf `g2`/`erlz`:** behoben, die Marke gilt für jeden Typ (Test).
+7. **Bundesland:** Titel, H1, Brotkrume (auf die Seite des Landesrechts) und damit die Suche nennen es (Python und Astro).
+8. **NÖ Jagdverordnung:** im RIS geprüft: Die Suche liefert zum 9. 12. 2026 90 Paragraphen und den Kopf, über alle Fassungen kein Dokument vom Typ Anlage; LGBl 62/2026 hebt „das Anlagenverzeichnis und alle Anlagen“ auf. `site/umfang.json` 129 → 91 (Landessumme 110 536 → 110 498), `site/umfang.svg` neu, Ausnahme `UMFANG_NACHGEPRUEFT` gestrichen. Warum die Zählung vom 9. 12. 129 ergab, ist nicht geklärt.
+9. **Liste gegen `stand/`:** Test `test_liste_wie_stand` (Kürzel gegen `stand/`, Titel gegen `umfang.json`).
+10. **„§ 10 - § 12“:** behoben; dazu „§ 3 a“ und „Artikel II“ bei „Art. 2“. „Paragraphen“ in der Kopfzeile (Nebenbemerkung) unverändert.
+
+**Bund:** Dateien unter `site/gesetze/` unverändert (git), die 2313 Seiten und 397 Gesetzesdaten von `gesetze_seite.baue()` vorher und nachher gleich.
+
+**Laufzeit `verify/test_gesetze.py`:** Branch vorher 119 s (50 Tests); nachher 20,6 s (57 Tests, vor dem Abholen der sechs Gesetze), unter Last (load 15) 35 s gegen 71 s für origin/main; origin/main ohne diese Last 46 s. Mittel: ein gemeinsamer Bau, Mutationstests bauen nur das betroffene Gesetz, Listen und `umfang.json` nach Inhalt zwischengespeichert, Normen je Gesetz vorgruppiert. Gegenproben auf einer Kopie (Hash-Prüfung, Nachfolger, „ausserhalb“, Vertauschung K-AAG/K-AWO samt Dateien, `g1min`, `land_zeile`, Titel) schlagen an.
+
+**Geprüft:** test_gesetze (58), test_gesetzesgruppen, test_umfang_karte, test_katalog, test_rechtsprechung, test_zwischenspeicher, test_ris, `pruefen` (758 Gesetze, OK), `site/build.py --check-only`, Astro-Bau (6623 Seiten). `check_links.sh web/dist` meldet Ziele in die API (der lokale `.lake`-Stand kennt neue Module nicht); angezeigt werden nur die ersten 200, diese betreffen alle die API, der Rest wurde nicht angesehen. Kein Gate, kein Vollbau.
+
+**Verbliebene Warnungen:** 40 Zeilen in `pruefen`, davon 8 Landesgesetze, die so gegliedert bleiben (Übergangsrecht in Anlagen: K-BStG, K-PStG, K-PFG; NÖ CPG, NÖ GAG, NÖ KAG, WLSG, Wr. GebrauchsabgabeG); der Rest ist Bundesrecht.

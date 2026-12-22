@@ -1,17 +1,17 @@
 {"land": "Oberösterreich", "kurz": "Oö. PolStG", "gesetzesnummer": "10000161", "titel": "Oö. Polizeistrafgesetz", "stand": "2026-12-21", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation LrKons, Fassung.FassungVom", "anzahl": 15,"eintraege":[
 ["§ 0","LOO11000162","Norm","",[]],
-["§ 1","LOO40017867","Paragraph","",[["art","§ 1 Wahrung des öffentlichen Anstandes"]]],
+["§ 1","LOO40017867","Paragraph","Wahrung des öffentlichen Anstandes",[]],
 ["§ 1a","LOO40015452","Paragraph","Bettelei",[]],
 ["§ 1b","LOO40026340","Paragraph","Kontrolle der Einhaltung",[]],
 ["§ 2","LOO40015454","Paragraph","Abwehr von Belästigungen und Sicherung des Gemeingebrauchs",[]],
-["§ 3","LOO40014521","Paragraph","Schutz vor störendem Lärm",[["art","III. ABSCHNITT"]]],
+["§ 3","LOO40014521","Paragraph","Schutz vor störendem Lärm",[["g1","III. ABSCHNITT"]]],
 ["§ 4","LOO12001929","Paragraph","Verordnungsermächtigung",[]],
-["§ 5","LOO40017864","Paragraph","",[["art","§ 5 Halten von Tieren"]]],
+["§ 5","LOO40017864","Paragraph","Halten von Tieren",[]],
 ["§ 6","LOO12001931","Paragraph","Halten gefährlicher Tiere",[]],
 ["§ 7","LOO12001932","Paragraph","Gemeinsame Bestimmungen",[]],
 ["§ 8","LOO40017865","Paragraph","Ausnahmen",[]],
-["§ 9","LOO40017868","Paragraph","",[["g1","§ 9 Mitwirkung der Organe des öffentlichen Sicherheitsdienstes"]]],
+["§ 9","LOO40017868","Paragraph","Mitwirkung der Organe des öffentlichen Sicherheitsdienstes",[]],
 ["§ 9a","LOO40018950","Paragraph","Verarbeitung personenbezogener Daten",[]],
-["§ 10","LOO40017866","Paragraph","",[["art","§ 10 Strafbestimmungen"]]],
+["§ 10","LOO40017866","Paragraph","Strafbestimmungen",[]],
 ["§ 11","LOO12001936","Paragraph","Schlußbestimmungen",[]]
 ]}

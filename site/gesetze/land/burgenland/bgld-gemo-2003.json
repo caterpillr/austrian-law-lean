@@ -1,6 +1,6 @@
 {"land": "Burgenland", "kurz": "Bgld. GemO 2003", "gesetzesnummer": "20000221", "titel": "Burgenländische Gemeindeordnung 2003", "stand": "2026-12-21", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation LrKons, Fassung.FassungVom", "anzahl": 118,"eintraege":[
 ["§ 0","LBG40028806","Norm","",[]],
-["Art. 1","LBG40004097","Paragraph","",[["art","Artikel I"]]],
+["Art. 1","LBG40004097","Paragraph","",[]],
 ["§ 1","LBG40018410","Paragraph","Begriff und rechtliche Stellung",[["g1","1. Hauptstück"],["g2","Die Gemeinde"],["g1min","1. Abschnitt"],["g2","Allgemeine Bestimmungen"]]],
 ["§ 2","LBG40018411","Paragraph","Namen",[]],
 ["§ 3","LBG40004107","Paragraph","Markt- und Stadtgemeinden",[]],
@@ -111,10 +111,10 @@
 ["§ 98","LBG40004202","Paragraph","Umsetzung von gemeinschaftsrechtlichen Bestimmungen",[]],
 ["§ 99","LBG40028820","Paragraph","Inkrafttreten und Außerkrafttreten von Bestimmungen",[]],
 ["Anl. 1","LBG40004104","Paragraph","",[["anlage","Anlage"]]],
-["Art. 2","LBG40004098","Paragraph","",[["art","Artikel II"]]],
-["Art. 3","LBG40004099","Paragraph","",[["art","Artikel III"]]],
-["Art. 4","LBG40004100","Paragraph","",[["art","Artikel IV"]]],
-["Art. 5","LBG40004101","Paragraph","",[["art","Artikel V"]]],
-["Art. 6","LBG40004102","Paragraph","",[["art","Artikel VI"]]],
-["Art. 7","LBG40004103","Paragraph","",[["art","Artikel VII"]]]
+["Art. 2","LBG40004098","Paragraph","",[]],
+["Art. 3","LBG40004099","Paragraph","",[]],
+["Art. 4","LBG40004100","Paragraph","",[]],
+["Art. 5","LBG40004101","Paragraph","",[]],
+["Art. 6","LBG40004102","Paragraph","",[]],
+["Art. 7","LBG40004103","Paragraph","",[]]
 ]}

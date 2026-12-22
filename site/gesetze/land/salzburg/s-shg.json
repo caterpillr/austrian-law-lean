@@ -1,7 +1,7 @@
 {"land": "Salzburg", "kurz": "S.SHG", "gesetzesnummer": "10000242", "titel": "Salzburger Sozialhilfegesetz", "stand": "2026-12-21", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation LrKons, Fassung.FassungVom", "anzahl": 78,"eintraege":[
 ["§ 0","LSB40017256","Norm","",[]],
-["Art. 2","LSB12012712","Paragraph","",[["art","Artikel II"],["art","(zu LGBl Nr 18/1998)"]]],
-["Art. 2","LSB40000862","Paragraph","Artikel II | (zu LGBl Nr 6/2000)",[]],
+["Art. 2","LSB12012712","Paragraph","(zu LGBl Nr 18/1998)",[]],
+["Art. 2","LSB40000862","Paragraph","(zu LGBl Nr 6/2000)",[]],
 ["§ 1","LSB40011857","Paragraph","Aufgaben und Leistungen der Sozialhilfe",[["g1","1. Abschnitt"],["g2","Allgemeine Bestimmungen"]]],
 ["§ 2","LSB12009903","Paragraph","Individuelle und familiengerechte Hilfe",[["g1","2. Abschnitt"],["g2","Grundsätze für die Gewährung von Sozialhilfe"]]],
 ["§ 3","LSB12002795","Paragraph","Einsetzen und Fortdauer der Hilfe",[]],
@@ -20,10 +20,10 @@
 ["§ 15","LSB40017319","Paragraph","Hilfe für werdende Mütter und Wöchnerinnen | (entfallen auf Grund LGBl Nr 64/2010)!!",[]],
 ["§ 16","LSB40017320","Paragraph","Erziehung und Erwerbsbefähigung | (entfallen auf Grund LGBl Nr 64/2010)!",[]],
 ["§ 17","LSB40028717","Paragraph","Unterbringung in Anstalten oder Heimen",[]],
-["§ 18","LSB40017321","Paragraph","Bestattungskosten",[["g2","(entfallen auf Grund LGBl Nr 64/2010)!"]]],
+["§ 18","LSB40017321","Paragraph","(entfallen auf Grund LGBl Nr 64/2010)! | Bestattungskosten",[]],
 ["§ 19","LSB40017322","Paragraph","Zweck und Inhalt | (entfallen auf Grund LGBl Nr 64/2010)!",[["g1","4. Abschnitt"],["g2","Hilfe in besonderen Lebenslagen"]]],
-["§ 20","LSB40017323","Paragraph","Formen",[["g2","(entfallen auf Grund LGBl Nr 64/2010)!"]]],
-["§ 21","LSB40017324","Paragraph","Träger der Hilfe in besonderen Lebenslagen",[["g2","(entfallen auf Grund LGBl Nr 64/2010)!"]]],
+["§ 20","LSB40017323","Paragraph","(entfallen auf Grund LGBl Nr 64/2010)! | Formen",[]],
+["§ 21","LSB40017324","Paragraph","(entfallen auf Grund LGBl Nr 64/2010)! | Träger der Hilfe in besonderen Lebenslagen",[]],
 ["§ 22","LSB40027687","Paragraph","",[["g1","5. Abschnitt"],["g2","Soziale Dienste"]]],
 ["§ 23","LSB12002815","Paragraph","Träger der sozialen Dienste",[]],
 ["§ 24","LSB40003488","Paragraph","Begriffsbestimmung",[["g1","6. Abschnitt"],["g2","Senioren- und Seniorenpflegeheime öffentlicher Rechtsträger"]]],
@@ -76,5 +76,5 @@
 ["§ 59","LSB40011163","Paragraph","",[]],
 ["§ 60","LSB40012696","Paragraph","",[]],
 ["§ 61","LSB40031126","Paragraph","",[]],
-["Art. 2","LSB40002491","Paragraph","",[["art","Artikel II"],["art","(zu LGBl. Nr. 28/1995)"]]]
+["Art. 2","LSB40002491","Paragraph","(zu LGBl. Nr. 28/1995)",[]]
 ]}
