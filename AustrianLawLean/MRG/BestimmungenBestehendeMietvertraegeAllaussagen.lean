@@ -39,7 +39,6 @@ Abbruch und offene Ersatzansprüche sind Eingaben. Die Ordnung der Tabelle (D �
 ## Nicht bewiesen
 
 * Die Monotonie von `BestimmungenBestehendeMietvertraege.begehrenRechtzeitig` im Zugangstag (ein früherer Zugang bleibt rechtzeitig): sie folgt aus `Datum.plusMonate_mono` nur über eine Brücke von `toTag` zu `Datum.le`, die hier nicht gebaut ist.
-* Die Verträglichkeit von `BestimmungenBestehendeMietvertraege.monateZwischen` mit `Datum.plusMonate` an Monatsenden.
 * Die Valorisierung des fehlenden Betrags in § 46a Abs 2 (im Hauptmodul nicht modelliert).
 
 ## Mutationstest

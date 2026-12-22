@@ -1,4 +1,5 @@
 import AustrianLawLean.ABGB.Schadenersatz
+import AustrianLawLean.ABGB.VerjaehrungSchadenersatz
 import AustrianLawLean.ABGB.HaftungDritte
 import AustrianLawLean.EKHG.Haftung
 
@@ -7,12 +8,12 @@ import AustrianLawLean.EKHG.Haftung
 
 ## Sachverhalt
 
-Berta hält den Hund Rex. An einem Sommerabend läuft Rex durchs offene Gartentor auf den Radweg. Leon
+Berta hält den Hund Rex. Am Abend des 14. Juli 2026 läuft Rex durchs offene Gartentor auf den Radweg. Leon
 fährt dort mit Kopfhörern und ziemlich schnell, weicht aus, stürzt und bricht sich den Arm: 8 000
 Euro Heilungskosten (4 200 Euro Spital und 3 800 Euro Reha), 1 800 Euro
 Verdienstentgang, 3 000 Euro Schmerzengeld, das er verlangt; erwerbsunfähig wird er nicht. Berta
 kann nicht beweisen, dass das Gartentor geschlossen war. Das Gericht sieht bei Leon ein Mitverschulden
-von einem Viertel. Der Unfall geschah im Monat 0; Leon kannte Schaden und Halterin sofort.
+von einem Viertel. Leon kannte Schaden, Ursache und Halterin sofort.
 
 Variante A: Rex läuft stattdessen auf die Fahrbahn. Karl verreißt seinen Pkw jäh zur Seite, um Rex
 auszuweichen, prallt gegen eine Mauer, und seine Beifahrerin Mia wird verletzt (9 000 Euro
@@ -32,8 +33,8 @@ einem Schlagloch?
 * **Schmerzengeld und Mitverschulden:** Heilungskosten, Verdienst und auf Verlangen Schmerzengeld
   ergeben 12 800 Euro (`leon_ersatz`); bei einem Viertel Mitverschulden zahlt Berta 9 600 Euro.
   Ohne Verlangen nach Schmerzengeld wären es 9 800 Euro Summe und 7 350 Euro Ersatz.
-* **Verjährung:** Leon kann bis zum Monat 36 klagen; im Monat 37 ist verjährt
-  (`leon_verjaehrung`).
+* **Verjährung:** Die drei Jahre enden am Samstag, 14. Juli 2029; Leon kann deshalb bis Montag, 16. Juli 2029, klagen, am
+  17. Juli ist verjährt (`leon_verjaehrung`; ohne Hemmung oder Unterbrechung).
 * **Gefährdungshaftung und Tierverhalten:** Variante A: Karl hat alle Sorgfalt beachtet und die
   Technik war in Ordnung, trotzdem haftet er Mia gegenüber als Halter nach dem EKHG
   (`variante_a_ekhg`, allgemein `EKHG.Haftung.verreissen_haftet_trotz_sorgfalt`): Das jähe Verreißen
@@ -120,11 +121,15 @@ theorem leon_ersatz :
     ersatzMitMitverschulden leon none = 640000 := by
   decide
 
-/-- Teil 3: Unfall und Kenntnis im Monat 0: Die Klage im Monat 36 ist rechtzeitig, im Monat 37 ist
-    der Anspruch verjährt (§ 1489 Satz 1). -/
+/-- Teil 3: Unfall und Kenntnis am 14. Juli 2026: Die drei Jahre des § 1489 Satz 1 enden am Samstag, 14. Juli 2029. Die Klage am
+    Montag, 16. Juli, ist rechtzeitig (§ 903 Satz 3 ABGB, Art 5 EuFrÜb), am 17. ist der Anspruch verjährt. Ist eine Hemmung oder
+    Unterbrechung behauptet, etwa durch Vergleichsgespräche, ist das am 17. `offen`. -/
 theorem leon_verjaehrung :
-    verjaehrt ⟨0, some 0, false⟩ 36 = false ∧ verjaehrt ⟨0, some 0, false⟩ 37 = true := by
-  decide
+    let k := Grundlagen.Fristende.argKalender .offen
+    ABGB.VerjaehrungSchadenersatz.klageRechtzeitig k ABGB.VerjaehrungSchadenersatz.unfallJuli ⟨2029, 7, 16⟩ false = .ja ∧
+    ABGB.VerjaehrungSchadenersatz.klageRechtzeitig k ABGB.VerjaehrungSchadenersatz.unfallJuli ⟨2029, 7, 17⟩ false = .nein ∧
+    ABGB.VerjaehrungSchadenersatz.klageRechtzeitig k ABGB.VerjaehrungSchadenersatz.unfallJuli ⟨2029, 7, 17⟩ true = .offen := by
+  decide +kernel
 
 /-- Variante A: Karl verreißt seinen Pkw jäh zur Seite, um Rex auszuweichen, und prallt gegen die
     Mauer. -/
