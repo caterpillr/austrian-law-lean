@@ -577,7 +577,7 @@ prüfbar und aussagekräftig** ist:
    Markdown ohne erzeugte Tabellen). Wird eine Textseite deutlich größer, wird sie besser eine Übersicht mit Unterseiten (Muster: Seite
    „Fehler“ mit `site/fehler/*.md`, Prüfungsseiten unter „Ausprobieren“, Grundrechte je Katalog). **Listen und Tabellen** werden nicht nach
    Länge zerlegt (eine lange Liste ist besser zu finden als Teile); getrennt wird nur nach einer logischen Einteilung mit Regel (Gesetz,
-   Thema), z. B. `gesetze/sachgebiet/<id>.html`, `spannungen.html`, die Modultabellen unter `inhalt/`. Inhalt wird **nie** weggelassen, nur damit eine
+   Thema), z. B. `gesetze/sachgebiet/<id>.html`, `spannungen/<thema>.html` (große Gesetze je Teil, `SPANNUNG_TEILE` in `site/build.py`), die Modultabellen unter `inhalt/`. Inhalt wird **nie** weggelassen, nur damit eine
    Seite klein bleibt. `verify/check_seitengroesse.sh` baut die Webseite mit Astro (wie `verify/check_links.sh`) und misst jede HTML-Datei
    in `web/dist` (ohne `docs/` und `leanviz/`; so auch in `lean.yml` und `docs.yml`): ab 100 KB ein **Hinweis**, ein **Fehler** erst ab 1 MB
    (Sicherheitsnetz gegen Ausreißer wie versehentlich eingebettete Daten; eigene Grenzen nur mit Grund in `EIGENE_GRENZE` von

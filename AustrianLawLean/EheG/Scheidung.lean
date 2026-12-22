@@ -1,3 +1,5 @@
+import AustrianLawLean.Grundlagen.MaterielleFrist
+
 /-!
 # Scheidung: Verschulden, Zerrüttung, Einvernehmen (§§ 49, 55, 55a, 57, 60 EheG)
 
@@ -53,6 +55,15 @@ Das betrifft die Auslegung der Unterhaltsvereinbarung nach der Scheidung, nicht 
 der Scheidung; es wird hier nicht modelliert. Eine Rechtsprechung, die die Voraussetzungen der
 §§ 49, 55, 55a über den Wortlaut hinaus verschärft, wurde nicht abgefragt (Breite vor Tiefe).
 
+Zu den Fristen des § 57 (Abfrage 22. 12. 2026, Justiz, Rechtssätze und Entscheidungstexte):
+* **OGH RS0057228**: »Die Fristen des § 57 EheG sind materiellrechtliche Ausschlussfristen, auf die § 1 des G vom 02.07.1947, BGBl 1947/193 Anwendung findet.«
+  Der Rechtssatz ordnet die Anwendung jenes Gesetzes von 1947 an; zum Endtag sagt er nichts. Hier trägt nur
+  die Einordnung als materiellrechtlich: Darum gelten für ihr Ende § 903 Satz 3 ABGB und Art 5 EuFrÜb, wie für alle materiellen Fristen des Privatrechts (1 Ob 55/13i,
+  7 Ob 157/07z, `Grundlagen.Fristende`). Eine Entscheidung zu einem freien Endtag gerade bei § 57 fand sich nicht; die
+  Verschiebung ist eine Folgerung.
+* **OGH 7 Ob 21/19t** (24. 4. 2019, `JJT_20190424_OGH0002_0070OB00021_19T0000_000`): »Nach ständiger Rechtsprechung handelt es sich bei der Frist des § 57 EheG nicht um eine Verjährungsfrist, sondern um eine materiell-rechtliche Ausschlussfrist. Die Anwendung des § 1497 ABGB kommt daher aufgrund der Fassung der §§ 57, 59 EheG, die nur auf die Klagserhebung abstellen, nicht in Betracht (1 Ob 301/00x mwN).«
+  Es ging um ein lange ruhendes Verfahren. Eine Hemmung führt das Modell darum nur nach § 57 Abs 4 (Eingabe `hemmungBehauptet`), nicht nach § 1497 ABGB.
+
 ## Befunde
 
 * **Einvernehmen braucht Zeit und Papier (`einvernehmlich_braucht_beides`):** Die einvernehmliche
@@ -71,12 +82,14 @@ der Scheidung; es wird hier nicht modelliert. Eine Rechtsprechung, die die Vorau
 * **Verschuldensklage mit Frist (`verschuldensklage_nach_zehn_jahren_nie`):** Die Sechsmonatsfrist des
   § 57 Abs 1 läuft nicht, solange die häusliche Gemeinschaft aufgehoben ist; die Zehnjahresgrenze des
   Abs 2 gilt aber immer.
+* **Freier Endtag (`sechsmonatsfrist_beispiele`, `zehn_jahre_und_vor_2000_beispiele`):** Endet eine der beiden Fristen an einem
+  Samstag, Sonntag oder Feiertag, genügt die Klage am nächsten Werktag; am Karfreitag ist das `offen`.
 
 **Annahmen:** Zeiten sind ganze Monate; „seit drei (sechs) Jahren“ heißt im Modell mindestens 36
-(72) Monate, „seit mindestens einem halben Jahr“ mindestens 6 Monate. Bei den Fristen des § 57 zählen die
-**verstrichenen Monate ohne den Tag gleicher Benennung** (Frist ab Kenntnis am 10. 1.: am 10. 7. sind es 5, am
-11. 7. sind es 6; Fristende nach § 902 Abs 2 ABGB); „binnen sechs Monaten“ heißt `< 6`, „zehn Jahre verstrichen“
-`< 120` (Review AP 162: mit `≤ 6` wären bei vollendeten Monaten bis zu 29 Tage zu viel zugelassen worden). Ob eine Eheverfehlung schwer, die
+(72) Monate, „seit mindestens einem halben Jahr“ mindestens 6 Monate. Die Fristen des § 57 rechnet das Modell mit
+Kalenderdaten: Sie enden am Tag gleicher Benennung (§ 902 Abs 2 ABGB, Klemmung am Monatsende), und dieser Tag gehört noch zur
+Frist. Die Tage der aufgehobenen häuslichen Gemeinschaft nach der Kenntnis schieben das Ende der Sechsmonatsfrist um ebenso
+viele Tage hinaus (Lesart); eine Aufforderung nach Abs 1 Satz 4 lässt die Frist vom Empfang an ohne Stillstand laufen (Lesart). Ob eine Eheverfehlung schwer, die
 Zerrüttung verschuldet, die Wiederherstellung zu erwarten oder die Scheidung für den Beklagten härter
 ist (Abwägung nach Abs 2 Satz 2), sind Wertungen und daher Parameter.
 
@@ -86,8 +99,8 @@ ist (Abwägung nach Abs 2 Satz 2), sind Wertungen und daher Parameter.
   Gemeinschaft; sie stehen nicht mehr in eigenen Paragraphen, § 48 EheG ist im RIS nicht mehr vorhanden, und
   § 47 EheG regelt heute nur die Entscheidungsfähigkeit beim Scheidungsbegehren),
   Zerrüttung nach § 49 Satz 2 (Beispiele), Widerklage und die Folgen des Schuldausspruchs (§§ 61 ff).
-* Die Fristberechnung im Einzelnen (§ 57 Abs 1 Satz 4, Abs 4 mit § 40 Abs 3 und 4); der Beginn des
-  Fristlaufs mit Kenntnis wird als Parameter `monateMitGemeinschaftSeitKenntnis` gegeben.
+* Bei den Fristen des § 57: die Dauer einer Hemmung nach Abs 4 mit § 40 Abs 3 und 4 (nur als Behauptung geführt), das
+  fortgesetzte ehewidrige Verhalten, das den Beginn hinausschiebt (RS0057240; der Beginn ist eine Eingabe).
 * Das Verfahren (Eheverfahren, Genehmigung der Vereinbarung durch das Gericht, § 55a Abs 3 Satz 2),
   Scheidung wegen Geisteskrankheit und andere Gründe (§§ 50 bis 54), Aufhebung und Nichtigerklärung.
 
@@ -97,6 +110,11 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: §§ 49, 55, 55a, 57, 60 EheG, OGH RS0105944 | `einvernehmlich_braucht_beides`, `zerruettung_sechs_jahre_immer`, `verschuldensklage_nach_zehn_jahren_nie`
 
 namespace AustrianLawLean.EheG.Scheidung
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender Regel argKalender)
+open AustrianLawLean.Grundlagen.MaterielleFrist (inFrist inFristMitHemmung nach_verschiebung_abgelaufen)
 
 /-! ## Einvernehmliche Scheidung (§ 55a) -/
 
@@ -230,29 +248,79 @@ example :
 def verschuldensgrund (schuldhafteZerruettung klaegerSittlichGerechtfertigt : Bool) : Bool :=
   schuldhafteZerruettung && klaegerSittlichGerechtfertigt
 
-/-- § 57 EheG: Ist die Verschuldensklage noch zulässig? `monateMitGemeinschaftSeitKenntnis`: verstrichene
-    Monate seit Kenntnis des Scheidungsgrundes, in denen die häusliche Gemeinschaft bestand (die Frist läuft
-    nach Abs 1 Satz 3 nicht, solange sie aufgehoben ist), **ohne den Tag gleicher Benennung** (Kenntnis am
-    10. 1.: am 10. 7. sind es 5, am 11. 7. sind es 6; die Grenze ist `< 6`); `monateSeitEintritt`: ebenso die seit
-    Eintritt des Scheidungsgrundes verstrichenen Monate (Abs 2: nach zehn Jahren nicht mehr zulässig, `< 120`). -/
-def verschuldensklageZulaessig (monateMitGemeinschaftSeitKenntnis monateSeitEintritt : Nat) : Bool :=
-  decide (monateMitGemeinschaftSeitKenntnis < 6) && decide (monateSeitEintritt < 120)
+/-- `n` Kalendertage nach `d`, Tag für Tag gezählt (darum auch vor 2000 richtig). -/
+def tageSpaeter (d : Datum) : Nat → Datum
+  | 0 => d
+  | n + 1 => (tageSpaeter d n).folgetag
 
-/-- Befund (§ 57 Abs 2): Nach zehn Jahren ist die Verschuldensklage nie zulässig. -/
-theorem verschuldensklage_nach_zehn_jahren_nie (m n : Nat) (h : 120 ≤ n) :
-    verschuldensklageZulaessig m n = false := by
-  simp [verschuldensklageZulaessig]
-  omega
+/-- § 57 Abs 1 EheG mit § 902 Abs 2 ABGB (Lesart, siehe Annahmen): Das rechnerische Ende der Sechsmonatsfrist. `kenntnis`: Tag
+    der Kenntnis des Scheidungsgrundes; `stillstandTage`: Tage seit der Kenntnis, in denen die häusliche Gemeinschaft
+    aufgehoben war (Satz 3: die Frist läuft in dieser Zeit nicht); `aufforderung`: Tag, an dem der Ehegatte die Aufforderung des
+    schuldigen Teils empfing, die Gemeinschaft herzustellen oder zu klagen (Satz 4: dann läuft die Frist von diesem Tag an). Dass
+    das Recht beim Empfang noch nicht erloschen war, setzt die Eingabe voraus. -/
+def sechsMonateEnde57 (kenntnis : Datum) (stillstandTage : Nat) (aufforderung : Option Datum) : Datum :=
+  match aufforderung with
+  | some d => d.plusMonate 6
+  | none => tageSpaeter (kenntnis.plusMonate 6) stillstandTage
 
-/-- Beispiel: Bei aufgehobener häuslicher Gemeinschaft zählen die Monate nicht; die Frist ist
-    erloschen, sobald sechs Monate mit Gemeinschaft verstrichen sind (fünf noch nicht), oder nach zehn Jahren. -/
-example :
-    verschuldensklageZulaessig 0 60 = true ∧
-    verschuldensklageZulaessig 5 60 = true ∧
-    verschuldensklageZulaessig 6 60 = false ∧
-    verschuldensklageZulaessig 7 60 = false ∧
-    verschuldensklageZulaessig 3 120 = false ∧
-    verschuldensgrund true true = true ∧ verschuldensgrund true false = false := by
+/-- § 57 Abs 2 EheG mit § 902 Abs 2 ABGB: Das rechnerische Ende der zehn Jahre seit dem Eintritt des Scheidungsgrundes. -/
+def zehnJahreEnde57 (eintritt : Datum) : Datum := eintritt.plusJahre 10
+
+/-- **§ 57 EheG mit §§ 902, 903 ABGB:** Ist die Verschuldensklage, am Tag `klage` bei Gericht eingelangt, noch zulässig? Sie muss
+    in der Sechsmonatsfrist (Abs 1) und in den zehn Jahren (Abs 2) liegen. Fällt ein Ende auf einen Samstag, Sonntag oder
+    Feiertag, genügt der nächste Werktag; am Karfreitag ist das `offen` (`Grundlagen.MaterielleFrist.inFrist`, dort auch zu
+    einem Ende vor 2000). `hemmungBehauptet`: Wird behauptet, dass die Sechsmonatsfrist durch einen unabwendbaren Zufall gehemmt war
+    oder mangels gesetzlichen Vertreters später endet (Abs 4 mit § 40 Abs 3 und 4)? Dann ist nach ihrem Ende `offen`, was sonst
+    `nein` wäre. Für die zehn Jahre gilt Abs 4 nicht. -/
+def verschuldensklageZulaessig (k : Fristkalender) (kenntnis : Datum) (stillstandTage : Nat) (aufforderung : Option Datum)
+    (eintritt klage : Datum) (hemmungBehauptet : Bool) : Wertung :=
+  Wertung.und (inFristMitHemmung k (sechsMonateEnde57 kenntnis stillstandTage aufforderung) klage hemmungBehauptet)
+    (inFrist k (zehnJahreEnde57 eintritt) klage)
+
+/-- Befund (§ 57 Abs 2): Nach zehn Jahren (und einer Verschiebung an einem freien Tag) ist die Verschuldensklage nie zulässig, wie
+    lange die häusliche Gemeinschaft auch aufgehoben war, ob aufgefordert wurde und ob eine Hemmung behauptet ist. -/
+theorem verschuldensklage_nach_zehn_jahren_nie (k : Fristkalender) (n : Datum) (s : Nat) (a : Option Datum) (e t : Datum) (b : Bool)
+    (h2000 : 2000 ≤ (zehnJahreEnde57 e).jahr) (hr : Datum.lt (zehnJahreEnde57 e) t = true)
+    (hs : (Regel.zivilrecht.ende k (zehnJahreEnde57 e).toTag).spaet < t.toTag) :
+    verschuldensklageZulaessig k n s a e t b = .nein := by
+  rw [verschuldensklageZulaessig, nach_verschiebung_abgelaufen k _ t h2000 hr hs]
+  cases inFristMitHemmung k (sechsMonateEnde57 n s a) t b <;> rfl
+
+/-- Beispiele zum rechnerischen Ende: Kenntnis am 10. Jänner 2027, Ende am 10. Juli; 40 Tage aufgehobene Gemeinschaft schieben es
+    auf den 19. August; nach einer Aufforderung am 1. Februar 2028 ist es der 1. August 2028. -/
+theorem sechsMonateEnde57_beispiele :
+    sechsMonateEnde57 ⟨2027, 1, 10⟩ 0 none = ⟨2027, 7, 10⟩ ∧
+    sechsMonateEnde57 ⟨2027, 1, 10⟩ 40 none = ⟨2027, 8, 19⟩ ∧
+    sechsMonateEnde57 ⟨2027, 1, 10⟩ 400 (some ⟨2028, 2, 1⟩) = ⟨2028, 8, 1⟩ := by
+  decide +kernel
+
+/-- Beispiele zur Sechsmonatsfrist. Kenntnis am 12. Jänner 2027, Ende am Montag, 12. Juli: an diesem Tag `ja`, am 13. `nein`.
+    Kenntnis am 10. Jänner, Ende am Samstag, 10. Juli: am Montag, 12. Juli, `ja`, am 13. `nein`, mit behaupteter Hemmung `offen`.
+    Kenntnis am 26. September 2026, Ende am Karfreitag, 26. März 2027: am Dienstag nach Ostern `offen`, am Mittwoch `nein`. -/
+theorem sechsmonatsfrist_beispiele :
+    verschuldensklageZulaessig (argKalender .offen) ⟨2027, 1, 12⟩ 0 none ⟨2027, 1, 1⟩ ⟨2027, 7, 12⟩ false = .ja ∧
+    verschuldensklageZulaessig (argKalender .offen) ⟨2027, 1, 12⟩ 0 none ⟨2027, 1, 1⟩ ⟨2027, 7, 13⟩ false = .nein ∧
+    verschuldensklageZulaessig (argKalender .offen) ⟨2027, 1, 10⟩ 0 none ⟨2027, 1, 1⟩ ⟨2027, 7, 12⟩ false = .ja ∧
+    verschuldensklageZulaessig (argKalender .offen) ⟨2027, 1, 10⟩ 0 none ⟨2027, 1, 1⟩ ⟨2027, 7, 13⟩ false = .nein ∧
+    verschuldensklageZulaessig (argKalender .offen) ⟨2027, 1, 10⟩ 0 none ⟨2027, 1, 1⟩ ⟨2027, 7, 13⟩ true = .offen ∧
+    verschuldensklageZulaessig (argKalender .offen) ⟨2026, 9, 26⟩ 0 none ⟨2026, 9, 1⟩ ⟨2027, 3, 30⟩ false = .offen ∧
+    verschuldensklageZulaessig (argKalender .offen) ⟨2026, 9, 26⟩ 0 none ⟨2026, 9, 1⟩ ⟨2027, 3, 31⟩ false = .nein := by
+  decide +kernel
+
+/-- Beispiele zu den zehn Jahren (die Sechsmonatsfrist ruht 400 Tage). Eintritt am 5. Mai 2017, Ende am Mittwoch, 5. Mai 2027: an
+    diesem Tag `ja`, am 7. Mai `nein`. Eintritt am 9. Mai 2017, Ende am Sonntag, 9. Mai 2027: am Montag `ja`, am Dienstag `nein`, auch
+    mit behaupteter Hemmung. Vor 2000: Kenntnis am 1. Juli 1998, Ende am 1. Jänner 1999, am 5. Jänner `offen`, am 6. `nein`. -/
+theorem zehn_jahre_und_vor_2000_beispiele :
+    verschuldensklageZulaessig (argKalender .offen) ⟨2027, 1, 10⟩ 400 none ⟨2017, 5, 5⟩ ⟨2027, 5, 5⟩ false = .ja ∧
+    verschuldensklageZulaessig (argKalender .offen) ⟨2027, 1, 10⟩ 400 none ⟨2017, 5, 5⟩ ⟨2027, 5, 7⟩ false = .nein ∧
+    verschuldensklageZulaessig (argKalender .offen) ⟨2027, 1, 10⟩ 400 none ⟨2017, 5, 9⟩ ⟨2027, 5, 10⟩ false = .ja ∧
+    verschuldensklageZulaessig (argKalender .offen) ⟨2027, 1, 10⟩ 400 none ⟨2017, 5, 9⟩ ⟨2027, 5, 11⟩ true = .nein ∧
+    verschuldensklageZulaessig (argKalender .offen) ⟨1998, 7, 1⟩ 0 none ⟨1998, 6, 1⟩ ⟨1999, 1, 5⟩ false = .offen ∧
+    verschuldensklageZulaessig (argKalender .offen) ⟨1998, 7, 1⟩ 0 none ⟨1998, 6, 1⟩ ⟨1999, 1, 6⟩ false = .nein := by
+  decide +kernel
+
+/-- Beispiel: Der Verschuldensgrund braucht beides, die schuldhafte Zerrüttung und die sittliche Rechtfertigung des Begehrens. -/
+example : verschuldensgrund true true = true ∧ verschuldensgrund true false = false := by
   decide
 
 /-- Schuldausspruch nach § 60 EheG (Auszug). -/

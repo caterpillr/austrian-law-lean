@@ -2139,7 +2139,16 @@ import AustrianLawLean.LTWO.Ausschluss
 import AustrianLawLean.LTWO.Mandate
 import AustrianLawLean.LWKammer.Landarbeiterkammer
 import AustrianLawLean.LWKammer.Umlage
+import AustrianLawLean.MaklerG.Allgemein
+import AustrianLawLean.MaklerG.Beendigung
+import AustrianLawLean.MaklerG.Gesetzeskopf
+import AustrianLawLean.MaklerG.Handelsmakler
+import AustrianLawLean.MaklerG.Hoehe
+import AustrianLawLean.MaklerG.Immobilienmakler
+import AustrianLawLean.MaklerG.Personalkredit
 import AustrianLawLean.MaklerG.Provision
+import AustrianLawLean.MaklerG.Uebergang
+import AustrianLawLean.MaklerG.Versicherungsmakler
 import AustrianLawLean.MarkSchG.Schutz
 import AustrianLawLean.MarkSchG.Verletzung
 import AustrianLawLean.MedienG.Entschaedigung

@@ -1,5 +1,4 @@
-import AustrianLawLean.Grundlagen.Datum
-import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.MaterielleFrist
 import AustrianLawLean.ABGB.UebergangAnknuepfung
 
 /-!
@@ -30,7 +29,7 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text: `ris.py judikatur "ABGB Art. 4 §�
 * § 5 Abs 1 verlangt, dass die Frist „am Tag des In-Kraft-Tretens dieses Bundesgesetzes noch nicht abgelaufen waren“ war. Das Modell nimmt den letzten Tag der Frist als Eingabe und rechnet eine Frist, die am Tag des Inkrafttretens selbst endet, als noch nicht abgelaufen.
 * § 3 Abs 1 Z 3 schließt die neue Fassung aus, wenn das Verlassenschaftsverfahren „schon früher eingeleitet hätte werden können“. Ob das zutrifft, ist eine Wertung (Eingabe von `neuAnzuwenden`), die das Modell nicht trifft.
 * § 11 Z 2 Satz 2 sagt: Die Frist beginne „für das Kind frühestens mit 1. Juli 2004, sonst mit der Erlangung der Eigenberechtigung“. Gemeint sein kann (Lesart `nurFruehestens`), dass „sonst“ nur den Fall beschreibt, der weder Ehemann noch Kind ist, oder (Lesart `auchEigenberechtigung`), dass der Beginn für das Kind zusätzlich die Erlangung der Eigenberechtigung abwartet. Beide Lesarten werden gerechnet (`lesarten_beginn_kind_weichen_ab_gdw`); das Modell entscheidet nicht.
-* § 11 Z 2 Satz 3 hemmt den Lauf der Frist, wenn jemand „innerhalb der letzten sechs Monate der Frist“ nicht eigenberechtigt war. Ob der Tag, der genau sechs Monate nach dem Beginn liegt, schon dazugehört, sagt der Wortlaut nicht; das Modell rechnet ihn dazu. Wie lange die Hemmung dauert, ergibt sich aus Tatsachen, die das Modell nicht kennt; ein Klagetag nach dem rechnerischen Fristende ist bei möglicher Hemmung `offen`, nicht „verspätet“.
+* § 11 Z 2 Satz 3 hemmt den Lauf der Frist, wenn jemand „innerhalb der letzten sechs Monate der Frist“ nicht eigenberechtigt war. Ob der Tag, der genau sechs Monate nach dem Beginn liegt, schon dazugehört, sagt der Wortlaut nicht; das Modell rechnet ihn dazu. Ebenso wenig sagt er, ob die Tage dazugehören, um die ein freier Endtag die Frist verlängert; ein Hindernis an diesen Tagen ist `offen` (`hemmung_freier_endtag`). Wie lange die Hemmung dauert, ergibt sich aus Tatsachen, die das Modell nicht kennt; ein Klagetag nach dem rechnerischen Fristende ist bei möglicher Hemmung `offen`, nicht „verspätet“.
 * § 11 Eingangssatz sagt, die Z 1 bis 9 gälten „vom 1. Juli 2004 bis 31. Dezember 2004“. Ob das die Geltungsdauer der Sonderregeln (Anknüpfung etwa an den Tag der Handlung) oder nur den Zeitraum meint, in dem ein Anerkenntnis nach Z 7 abgegeben werden kann, sagt der Wortlaut nicht. Das Modell liest es für Z 7 als Obergrenze: Ein Anerkenntnis nach dem 31. Dezember 2004 wird von Z 7 nicht erfasst (`ehelich_durch_anerkenntnis_zeitraum`, `zeitraum_grenzen`); für die übrigen Z (1, 2, 4, 5, 8, 9) wendet das Modell den Zeitraum nicht an, weil sie an Fristen und Verfahren anknüpfen, die über den 31. Dezember 2004 hinauslaufen.
 * § 11 Z 7 Satz 1 sagt „vor Ablauf von 300 Tagen nach Scheidung“; das Modell zählt den Tag nach der Scheidung als ersten Tag, die Geburt am 300. Tag danach ist noch rechtzeitig, die am Tag der Scheidung selbst ist nicht „nach“ ihr.
 
@@ -39,10 +38,10 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text: `ris.py judikatur "ABGB Art. 4 §�
 * **Erbrecht (§ 3, `erbrecht2005_grenzen`, `verlassenschaft_fruehere_einleitung`, `neuAnzuwenden_beispiele`):** Je nach Anknüpfung (Errichtung der Verfügung, Tod des Erblassers, erstmals anhängig gemachtes Verfahren, Anhängigwerden der Sache) gilt die neue Fassung ab dem 1. Jänner 2005, sonst das bisherige Recht; beim Verlassenschaftsverfahren nur, wenn es nicht schon früher hätte eingeleitet werden können.
 * **Bestehende Abstammungsverhältnisse und Fristen (§§ 4, 5; `abstammungsverhaeltnis_grenze`, `frist_neues_recht_grenze`, `fristbeginn_fruehestens_inkraft`):** Bestehende Verhältnisse bleiben unberührt; noch nicht abgelaufene Fristen laufen nach neuem Recht; Fristen für bisher nicht bestehende Ansprüche beginnen frühestens am 1. Jänner 2005.
 * **Widerspruch, Anerkenntnis, Verfahren (§§ 6, 7, Z 9; `widerspruch2005_grenzen`, `widerspruch2005_inkrafttretenstag_luecke`, `anerkenntnis2005_grenze`, `abstammungsverfahren2005_grenzen`, `verfahren2004_ausnahmen`):** Der Stichtag trennt bisheriges und neues Recht; am Tag des Inkrafttretens bleibt § 6 Abs 1 offen.
-* **Bestreitung der Ehelichkeit 2004 (§ 11 Z 1 bis 6; `fristbeginn_ehemann`, `fristbeginn_fruehestens_juli2004`, `lesarten_beginn_kind_weichen_ab_gdw`, `fristende_jahr`, `rechtzeitig_bis_ende`, `hemmung_nur_letzte_sechs_monate`, `bestreitung_zurueckgenommen_wirkt_nicht`, `bestreitung_abstammung_feststeht_wirkt_nicht`):** Eine Jahresfrist ab Kenntnis (Ehemann: nicht vor der Geburt; Kind: nicht vor dem 1. Juli 2004); eine Rücknahme der Klage oder eine feststehende Abstammung von einem anderen Mann schließen die Bestreitung aus; eine Hemmung gibt es nur in den letzten sechs Monaten.
+* **Bestreitung der Ehelichkeit 2004 (§ 11 Z 1 bis 6; `fristbeginn_ehemann`, `fristbeginn_fruehestens_juli2004`, `lesarten_beginn_kind_weichen_ab_gdw`, `fristende_jahr`, `rechtzeitig_bis_ende`, `rechtzeitig_freie_tage`, `hemmung_nur_letzte_sechs_monate`, `hemmung_freier_endtag`, `bestreitung_zurueckgenommen_wirkt_nicht`, `bestreitung_abstammung_feststeht_wirkt_nicht`):** Eine Jahresfrist ab Kenntnis (Ehemann: nicht vor der Geburt; Kind: nicht vor dem 1. Juli 2004); eine Rücknahme der Klage oder eine feststehende Abstammung von einem anderen Mann schließen die Bestreitung aus; eine Hemmung gibt es nur in den letzten sechs Monaten; rückt das Ende von einem freien Tag weiter, ist ein Hindernis an den hinzugekommenen Tagen `offen`.
 * **Ehelichkeit, Staatsanwalt, Stattgabe (§ 11 Z 7 bis 9; `ehelich_durch_anerkenntnis_grenzen`, `staatsanwalt_nach_juni2004`, `stattgabe_nur_ehemann_staatsanwalt`):** Ein innerhalb von 300 Tagen nach der Scheidung geborenes Kind wird durch das Anerkenntnis des früheren Ehemanns ab 1. Juli 2004 ehelich; neue Beteiligungen des Staatsanwalts sind ab diesem Tag nicht mehr zulässig; Klagen des Ehemanns und des Staatsanwalts ist stattzugeben, wenn feststeht, dass das Kind nicht vom Ehemann abstammt (vorbehaltlich § 156a ABGB).
 
-**Annahmen:** Alle Tage (Errichtung, Tod, Anhängigkeit, Einlangen, Kenntnis, Geburt, Scheidung, Anerkenntnis) und die Tatsachen (Hemmungsgrund, Abstammung feststeht, Klage zurückgenommen) sind Eingaben ohne Voreinstellung. Die Rechnung mit „Jahresfrist“ ist `plusJahre` (rechnerisches Ende, ohne Fristverschiebung auf einen Werktag und ohne die Regeln des § 902 ABGB). Wo ein Ergebnis `Wertung` ist, bedeutet `ja`, dass die genannte Rechtsfolge eintritt, und `nein`, dass die Bestimmung sie nicht anordnet (nicht: das Gegenteil).
+**Annahmen:** Alle Tage (Errichtung, Tod, Anhängigkeit, Einlangen, Kenntnis, Geburt, Scheidung, Anerkenntnis) und die Tatsachen (Hemmungsgrund, Abstammung feststeht, Klage zurückgenommen) sind Eingaben ohne Voreinstellung. Die Rechnung mit „Jahresfrist“ ist `plusJahre` (rechnerisches Ende am Tag gleicher Benennung, § 902 Abs 2 ABGB). Für die Klage nach § 11 Z 1 rückt dieses Ende an einem Samstag, Sonntag oder Feiertag nach § 903 Satz 3 ABGB und Art 5 EuFrÜb auf den nächsten Werktag, am Karfreitag ist das offen; eine Entscheidung gerade zu dieser Frist fand sich nicht (Suche 22. 12. 2026, Justiz, Volltext), es ist eine Folgerung aus der Regel für alle materiellen Fristen (`Grundlagen.Fristende`). Wo ein Ergebnis `Wertung` ist, bedeutet `ja`, dass die genannte Rechtsfolge eintritt, und `nein`, dass die Bestimmung sie nicht anordnet (nicht: das Gegenteil).
 
 ## Nicht modelliert
 
@@ -50,7 +49,7 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text: `ris.py judikatur "ABGB Art. 4 §�
 * @nicht-modelliert art4p10/t1: Begriffsbestimmung („Erbserklärung“ ist ab 1. Jänner 2005 die Erbantrittserklärung): ein Datum und eine Verweisung; nur zitiert.
 * @nicht-modelliert art4p11/z3: Die Klage kann auch von oder gegen Rechtsnachfolger erhoben werden: Parteirolle ohne Rechenregel; nur zitiert.
 * @nicht-modelliert art4p11/z7/satz2-3: Verweisungen auf §§ 161 Abs 2 und 3, 162a bis 162d, 166, 177 und 177a Abs 2 ABGB; nur zitiert, die Inhalte stehen in den Modulen zu diesen Paragraphen.
-* Das Fristende nach § 902 ABGB (Ablauf des Tages, Verschiebung auf einen Werktag) und die Dauer der Hemmung; die Inhalte der Fassungen (Abstammungsrecht, Erbrecht, Testamentsrecht).
+* Die Dauer der Hemmung; die Inhalte der Fassungen (Abstammungsrecht, Erbrecht, Testamentsrecht).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -60,6 +59,8 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.ABGB.UebergangAbstammung2005
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
+open AustrianLawLean.Grundlagen.MaterielleFrist (inFrist inFristVerschiebungOffen)
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.ABGB.UebergangAnknuepfung (Anwendung nach vor)
 
@@ -245,38 +246,39 @@ def fristbeginn (l : LesartKind) (b : Berechtigter) (kenntnis geburt eigenberech
 
 /-- BGBl. I Nr. 58/2004 Art. 4 § 11 Z 1:
     @key art4p11/z1
-    Rechnerisches Ende der Frist: ein Jahr nach dem Beginn (`plusJahre`, ohne § 902 ABGB, ohne Verschiebung auf einen Werktag, ohne Hemmung). -/
+    Rechnerisches Ende der Frist: ein Jahr nach dem Beginn (`plusJahre`, wie § 902 Abs 2 ABGB), noch ohne Verschiebung auf einen Werktag und ohne Hemmung (dazu `rechtzeitig`). -/
 def fristende (beginn : Datum) : Datum := Datum.plusJahre beginn 1
 
 /-- BGBl. I Nr. 58/2004 Art. 4 § 11 Z 2 Satz 3:
     @key art4p11/z2/satz3
-    Liegt der Tag in den letzten sechs Monaten der Frist (ab dem Tag sechs Monate nach dem Beginn bis zum rechnerischen Fristende)? -/
-def inLetztenSechsMonaten (beginn tag : Datum) : Bool :=
-  Datum.le (Datum.plusMonate beginn 6) tag && Datum.le tag (fristende beginn)
+    Liegt der Tag in den letzten sechs Monaten der Frist? `ja` ab dem Tag sechs Monate nach dem Beginn bis zum rechnerischen Fristende. Rückt das Ende von einem freien Tag auf den nächsten Werktag, sind die Tage dazwischen und dieser Werktag `offen`: Ob sie noch zu den letzten sechs Monaten der Frist gehören, sagt der Wortlaut nicht. Der Anfang der sechs Monate bleibt am rechnerischen Tag (Lesart). -/
+def inLetztenSechsMonaten (k : Fristkalender) (beginn tag : Datum) : Wertung :=
+  if Datum.lt tag (Datum.plusMonate beginn 6) then nein else inFristVerschiebungOffen k (fristende beginn) tag
 
 /-- BGBl. I Nr. 58/2004 Art. 4 § 11 Z 2 Satz 3:
     @key art4p11/z2/satz3
-    Der Lauf der Frist ist an diesem Tag gehemmt, wenn der Tag in den letzten sechs Monaten liegt und der Berechtigte nicht eigenberechtigt war oder durch ein unvorhergesehenes oder unabwendbares Ereignis an der Bestreitung gehindert ist (`gehindert` ist eine Wertung). -/
-def gehemmtAm (beginn tag : Datum) (nichtEigenberechtigt : Bool) (gehindert : Wertung) : Wertung :=
-  und (ofBool (inLetztenSechsMonaten beginn tag)) (oder (ofBool nichtEigenberechtigt) gehindert)
+    Der Lauf der Frist ist an diesem Tag gehemmt, wenn der Tag in den letzten sechs Monaten liegt und der Berechtigte nicht eigenberechtigt war oder durch ein unvorhergesehenes oder unabwendbares Ereignis an der Bestreitung gehindert ist (`gehindert` ist eine Wertung). An den Tagen, um die ein freier Endtag die Frist verschiebt, ist ein solches Hindernis `offen`. -/
+def gehemmtAm (k : Fristkalender) (beginn tag : Datum) (nichtEigenberechtigt : Bool) (gehindert : Wertung) : Wertung :=
+  und (inLetztenSechsMonaten k beginn tag) (oder (ofBool nichtEigenberechtigt) gehindert)
 
 /-- BGBl. I Nr. 58/2004 Art. 4 § 11 Z 1:
     @key art4p11/z1
-    Klage am `klage`: `ja` innerhalb der Jahresfrist (bis einschließlich des rechnerischen Fristendes); danach `nein`, wenn es keine Hemmung gab, sonst `offen`, weil die Hemmung die Frist verlängert und das Modell die Dauer nicht kennt (`hemmung`: gab es eine Hemmung?). -/
-def rechtzeitig (beginn klage : Datum) (hemmung : Wertung) : Wertung :=
-  if Datum.le klage (fristende beginn) then ja
-  else match hemmung with
-    | nein => nein
-    | _ => offen
+    Klage am `klage` (Tag, an dem sie bei Gericht einlangt): `ja` innerhalb der Jahresfrist; fällt das rechnerische Ende auf einen Samstag, Sonntag oder Feiertag, genügt der nächste Werktag, am Karfreitag ist das `offen` (Folgerung, `Grundlagen.MaterielleFrist`); danach `nein`, wenn es keine Hemmung gab, sonst `offen`, weil die Hemmung die Frist verlängert und das Modell die Dauer nicht kennt (`hemmung`: gab es eine Hemmung?). -/
+def rechtzeitig (k : Fristkalender) (beginn klage : Datum) (hemmung : Wertung) : Wertung :=
+  match inFrist k (fristende beginn) klage, hemmung with
+  | ja, _ => ja
+  | offen, _ => offen
+  | nein, nein => nein
+  | nein, _ => offen
 
 /-- BGBl. I Nr. 58/2004 Art. 4 § 11 Z 1, 4 und 5:
     @key art4p11/z4
     @key art4p11/z5
     Wirkt die Bestreitung nach den Sonderregeln? Nicht, wenn die Klage zurückgenommen wurde (Z 5: als nicht erfolgt anzusehen) und nicht, solange die Abstammung von einem anderen Mann feststeht (Z 4: nicht zulässig); sonst hängt es von der Rechtzeitigkeit der Klage ab. `nein` heißt hier: Die Bestimmung lässt die Bestreitung nicht wirken. -/
-def bestreitungWirkt (beginn klage : Datum) (hemmung : Wertung) (abstammungFeststeht klageZurueckgenommen : Bool) : Wertung :=
+def bestreitungWirkt (k : Fristkalender) (beginn klage : Datum) (hemmung : Wertung) (abstammungFeststeht klageZurueckgenommen : Bool) : Wertung :=
   if klageZurueckgenommen then nein
   else if abstammungFeststeht then nein
-  else rechtzeitig beginn klage hemmung
+  else rechtzeitig k beginn klage hemmung
 
 /-- **Befund (Z 2 Satz 1 und 2, Ehemann):** Der Beginn der Frist ist für den Ehemann nie vor der Geburt und nie vor der Kenntnis. -/
 theorem fristbeginn_ehemann :
@@ -314,36 +316,54 @@ theorem fristende_jahr :
 
 /-- **Befund (Z 1, Grenzen):** Die Klage am rechnerischen Fristende ist rechtzeitig, am Tag danach nur ohne Hemmung verspätet (`nein`); bei Hemmung oder offener Frage bleibt es offen. -/
 theorem rechtzeitig_bis_ende :
-    rechtzeitig ⟨2004, 9, 15⟩ ⟨2005, 9, 15⟩ nein = ja ∧
-    rechtzeitig ⟨2004, 9, 15⟩ ⟨2005, 9, 16⟩ nein = nein ∧
-    rechtzeitig ⟨2004, 9, 15⟩ ⟨2005, 9, 16⟩ ja = offen ∧
-    rechtzeitig ⟨2004, 9, 15⟩ ⟨2005, 9, 16⟩ offen = offen := by
-  decide
+    rechtzeitig (argKalender .offen) ⟨2004, 9, 15⟩ ⟨2005, 9, 15⟩ nein = ja ∧
+    rechtzeitig (argKalender .offen) ⟨2004, 9, 15⟩ ⟨2005, 9, 16⟩ nein = nein ∧
+    rechtzeitig (argKalender .offen) ⟨2004, 9, 15⟩ ⟨2005, 9, 16⟩ ja = offen ∧
+    rechtzeitig (argKalender .offen) ⟨2004, 9, 15⟩ ⟨2005, 9, 16⟩ offen = offen := by
+  decide +kernel
+
+/-- **Befund (Z 1, freier Endtag):** Beginn 18. September 2004, Ende am Sonntag, 18. September 2005: Die Klage am Montag ist rechtzeitig, am Dienstag nicht. Beginn 14. April 2005, Ende am Karfreitag, 14. April 2006: am Dienstag nach Ostern offen, am Mittwoch verspätet. -/
+theorem rechtzeitig_freie_tage :
+    rechtzeitig (argKalender .offen) ⟨2004, 9, 18⟩ ⟨2005, 9, 19⟩ nein = ja ∧
+    rechtzeitig (argKalender .offen) ⟨2004, 9, 18⟩ ⟨2005, 9, 20⟩ nein = nein ∧
+    rechtzeitig (argKalender .offen) ⟨2005, 4, 14⟩ ⟨2006, 4, 18⟩ nein = offen ∧
+    rechtzeitig (argKalender .offen) ⟨2005, 4, 14⟩ ⟨2006, 4, 19⟩ nein = nein := by
+  decide +kernel
 
 /-- **Befund (Z 2 Satz 3):** Eine Hemmung gibt es nur in den letzten sechs Monaten: am Tag davor (beginn 15. September 2004, Tag 14. März 2005) nie, am Tag sechs Monate nach dem Beginn (15. März 2005) bei fehlender Eigenberechtigung ja, am rechnerischen Fristende ebenso, am Tag danach nicht mehr. -/
 theorem hemmung_nur_letzte_sechs_monate (g : Wertung) :
-    gehemmtAm ⟨2004, 9, 15⟩ ⟨2005, 3, 14⟩ true g = nein ∧
-    gehemmtAm ⟨2004, 9, 15⟩ ⟨2005, 3, 15⟩ true g = ja ∧
-    gehemmtAm ⟨2004, 9, 15⟩ ⟨2005, 9, 15⟩ true g = ja ∧
-    gehemmtAm ⟨2004, 9, 15⟩ ⟨2005, 9, 16⟩ true g = nein := by
-  cases g <;> decide
+    gehemmtAm (argKalender .offen) ⟨2004, 9, 15⟩ ⟨2005, 3, 14⟩ true g = nein ∧
+    gehemmtAm (argKalender .offen) ⟨2004, 9, 15⟩ ⟨2005, 3, 15⟩ true g = ja ∧
+    gehemmtAm (argKalender .offen) ⟨2004, 9, 15⟩ ⟨2005, 9, 15⟩ true g = ja ∧
+    gehemmtAm (argKalender .offen) ⟨2004, 9, 15⟩ ⟨2005, 9, 16⟩ true g = nein := by
+  cases g <;> decide +kernel
+
+/-- **Befund (Z 2 Satz 3, freier Endtag):** Beginn 18. September 2004, rechnerisches Ende am Sonntag, 18. September 2005: Ein Hindernis am Sonntag hemmt; eines am Montag ist `offen`, die Klage am Dienstag darum ebenso; am Dienstag gibt es keine Hemmung mehr. Ohne Hindernis ist auch der Montag `nein`. -/
+theorem hemmung_freier_endtag :
+    gehemmtAm (argKalender .offen) ⟨2004, 9, 18⟩ ⟨2005, 9, 18⟩ false ja = ja ∧
+    gehemmtAm (argKalender .offen) ⟨2004, 9, 18⟩ ⟨2005, 9, 19⟩ false ja = offen ∧
+    gehemmtAm (argKalender .offen) ⟨2004, 9, 18⟩ ⟨2005, 9, 19⟩ false nein = nein ∧
+    gehemmtAm (argKalender .offen) ⟨2004, 9, 18⟩ ⟨2005, 9, 20⟩ false ja = nein ∧
+    rechtzeitig (argKalender .offen) ⟨2004, 9, 18⟩ ⟨2005, 9, 20⟩
+      (gehemmtAm (argKalender .offen) ⟨2004, 9, 18⟩ ⟨2005, 9, 19⟩ false ja) = offen := by
+  decide +kernel
 
 /-- **Befund (Z 5):** Eine zurückgenommene Klage lässt die Bestreitung nicht wirken, wie rechtzeitig sie auch war. -/
-theorem bestreitung_zurueckgenommen_wirkt_nicht (b k : Datum) (h : Wertung) (f : Bool) :
-    bestreitungWirkt b k h f true = nein := by
+theorem bestreitung_zurueckgenommen_wirkt_nicht (kal : Fristkalender) (b k : Datum) (h : Wertung) (f : Bool) :
+    bestreitungWirkt kal b k h f true = nein := by
   simp [bestreitungWirkt]
 
 /-- **Befund (Z 4):** Solange die Abstammung von einem anderen Mann feststeht, wirkt die Bestreitung nicht. -/
-theorem bestreitung_abstammung_feststeht_wirkt_nicht (b k : Datum) (h : Wertung) :
-    bestreitungWirkt b k h true false = nein := by
+theorem bestreitung_abstammung_feststeht_wirkt_nicht (kal : Fristkalender) (b k : Datum) (h : Wertung) :
+    bestreitungWirkt kal b k h true false = nein := by
   simp [bestreitungWirkt]
 
 /-- Nicht-Leerheit: rechtzeitig, wirksam (`ja`); verspätet ohne Hemmung (`nein`); verspätet bei Hemmung (`offen`). -/
 theorem bestreitung_beispiele :
-    bestreitungWirkt ⟨2004, 9, 15⟩ ⟨2005, 1, 10⟩ nein false false = ja ∧
-    bestreitungWirkt ⟨2004, 9, 15⟩ ⟨2006, 1, 10⟩ nein false false = nein ∧
-    bestreitungWirkt ⟨2004, 9, 15⟩ ⟨2006, 1, 10⟩ ja false false = offen := by
-  decide
+    bestreitungWirkt (argKalender .offen) ⟨2004, 9, 15⟩ ⟨2005, 1, 10⟩ nein false false = ja ∧
+    bestreitungWirkt (argKalender .offen) ⟨2004, 9, 15⟩ ⟨2006, 1, 10⟩ nein false false = nein ∧
+    bestreitungWirkt (argKalender .offen) ⟨2004, 9, 15⟩ ⟨2006, 1, 10⟩ ja false false = offen := by
+  decide +kernel
 
 /-! ## § 11 Z 6 bis 9: Genehmigung, Ehelichkeit, Staatsanwalt, anhängige Verfahren -/
 
@@ -412,10 +432,11 @@ theorem ehelich_durch_anerkenntnis_zeitraum :
     ehelichDurchAnerkenntnis ⟨2004, 7, 1⟩ ⟨2005, 4, 27⟩ ⟨2010, 7, 1⟩ = none := by
   decide
 
-/-- **Befund (Z 2 Satz 3 und Z 1, Verbindung):** Ist die Hemmung nach Z 2 Satz 3 festgestellt (`gehemmtAm … = ja`) und die Klage nach dem rechnerischen Fristende erhoben, ist sie nicht `nein`, sondern `offen` (die Hemmung verlängert die Frist, das Modell kennt die Dauer nicht). -/
-theorem gehemmt_macht_nicht_verspaetet (beginn tag klage : Datum) (n : Bool) (g : Wertung)
-    (h : gehemmtAm beginn tag n g = ja) : rechtzeitig beginn klage (gehemmtAm beginn tag n g) ≠ nein := by
-  rw [h]; unfold rechtzeitig; split <;> simp
+/-- **Befund (Z 2 Satz 3 und Z 1, Verbindung):** Ist die Hemmung nach Z 2 Satz 3 festgestellt oder offen (`gehemmtAm … ≠ nein`) und die Klage nach dem rechnerischen Fristende erhoben, ist sie nicht `nein`, sondern `offen` (die Hemmung verlängert die Frist, das Modell kennt die Dauer nicht). -/
+theorem gehemmt_macht_nicht_verspaetet (k : Fristkalender) (beginn tag klage : Datum) (n : Bool) (g : Wertung)
+    (h : gehemmtAm k beginn tag n g ≠ nein) : rechtzeitig k beginn klage (gehemmtAm k beginn tag n g) ≠ nein := by
+  revert h; generalize gehemmtAm k beginn tag n g = w
+  unfold rechtzeitig; cases inFrist k (fristende beginn) klage <;> cases w <;> simp
 
 /-- **Befund (Z 8, Grenze):** Eine neue Beteiligung des Staatsanwalts am 30. Juni 2004 ist von Z 8 nicht erfasst, am 1. Juli 2004 nicht mehr zulässig. -/
 theorem staatsanwalt_nach_juni2004 :

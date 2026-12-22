@@ -42,7 +42,600 @@
       "dateien": [
         "AustrianLawLean/MaklerG/Provision.lean"
       ],
-      "notiz": "Abs 1 bis 3 und 6 zitiert"
+      "notiz": "Abs 1 bis 7 zitiert"
+    },
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40278026",
+      "hash": "sha256:859b2ad4df9eac727f2c58651d11546d667a14add996eb4e972fb92051d19dde",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Uebergang.lean"
+      ],
+      "historisch": [
+        "NOR40251273"
+      ]
+    },
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40195286",
+      "hash": "sha256:0e21ad11d3319cd4b2516657c9da5b16a082d75be741dcb83d9e988c769b6b46",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "Art.",
+      "nummer": "3",
+      "dokumentnummer": "NOR12038554",
+      "hash": "sha256:31409e6b04a1ec63d1ed18dafe65bf89f4fc609644c5ddaf89a5bb7c60699f41",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12038513",
+      "hash": "sha256:4687f1b8231898af5eb5f6e1f7ab92fdcf0172485fb122eb44df34df636ff06c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Allgemein.lean"
+      ]
+    },
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12038514",
+      "hash": "sha256:d431646980ddaf0a3864fd914a0d54958d524cbc534b29c5f00614cde0b42f4a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Allgemein.lean"
+      ]
+    },
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12038515",
+      "hash": "sha256:8ca1a037254b7415d253c4e529ec78e3ea79c61d0eb84db2f3d10ca0435c5474",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Allgemein.lean"
+      ]
+    },
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12038516",
+      "hash": "sha256:cad06dcd62af2341292c56a9d6b7b87ccde788576b0c09479a2dda444e7a234a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Allgemein.lean"
+      ]
+    },
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12038517",
+      "hash": "sha256:2accbb117d5356cc42f21130f6e04f6fe646ea99e8605dc2ce74ac6d04191323",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Allgemein.lean"
+      ]
+    },
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR12038520",
+      "hash": "sha256:e261d237ad49b4d879d41944a6a24bb42719fdca5321e7888569d8d756724f2f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Hoehe.lean"
+      ]
+    },
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR12038521",
+      "hash": "sha256:828b7bb8c2bcca54c0571348b4255b85c99ec51c1ec6e0d701cd1197987b66a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Hoehe.lean"
+      ]
+    },
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR12038522",
+      "hash": "sha256:271363b717d55ec955f2330b41977db231c461725a920e25016c3deb274d9fef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Hoehe.lean"
+      ]
+    },
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR12038523",
+      "hash": "sha256:24c7c99897fd405a545d2b3a378af1706d240bd9d4017dd058b42fc5ee31a986",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Hoehe.lean"
+      ]
+    },
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR12038524",
+      "hash": "sha256:3e7a37e33c4dc437e14a7865b752d9ea8f111ed5b08becd95376279e794adb15",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Beendigung.lean"
+      ]
+    },
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR12038525",
+      "hash": "sha256:2f077cce9daed6f6c386cd59fd1d82ede782a0fdee26b4b8542d119d44b30ed7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Beendigung.lean"
+      ]
+    },
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR12038526",
+      "hash": "sha256:4b8ef7b9449f78268f70bd40b2f7e41492be95be3a6335e908092963b38f869e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Beendigung.lean"
+      ]
+    },
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR12038527",
+      "hash": "sha256:7aa8a19e6b4f31279d2a4f6ac7fe67a86e297dc795588d23fb7397875b25c2f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Beendigung.lean"
+      ]
+    },
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR12038528",
+      "hash": "sha256:095b738eac5cd411ce18af86880b059608e427762a826e813fa325f1016478e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Immobilienmakler.lean"
+      ]
+    },
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR12038529",
+      "hash": "sha256:38475e1438a2effdb58f885829f3a908bda87ca8c59789f837279b42f8756ab7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Immobilienmakler.lean"
+      ]
+    },
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40251272",
+      "hash": "sha256:df12fa2680f6a9802717b9212be2cf4307848c2961b336b14e6a0a02a2cbf51d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Immobilienmakler.lean"
+      ],
+      "historisch": [
+        "NOR12038530"
+      ]
+    },
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40195287",
+      "hash": "sha256:c627db5c13024bc746d3290cf6435bcaaf72503ab63b2f593add7b11efe2c033",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Handelsmakler.lean"
+      ],
+      "historisch": [
+        "NOR12038531"
+      ]
+    },
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR12038532",
+      "hash": "sha256:de3f090a6ac8f2afa78998c122395edcddfe3cb7a4e786be4b0c1d689981c469",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Handelsmakler.lean"
+      ]
+    },
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR12038533",
+      "hash": "sha256:ff91427fb7115da44c575645cabf853661ad9f368bb4fd22d3945ba7221c73d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Handelsmakler.lean"
+      ]
+    },
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR12038534",
+      "hash": "sha256:c7f37105107ca565fa95ab156cb5905542429dff11ca9cd7e87051dd2738706a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Handelsmakler.lean"
+      ]
+    },
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR12038535",
+      "hash": "sha256:f97ce1fa35c5e167db2f3df7e2f1f27f8e98819cc92d3c1c58d1324f17dbfd44",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Handelsmakler.lean"
+      ]
+    },
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR12038536",
+      "hash": "sha256:407cc090fdd9e255828400fe8f03896ed6b5220ad4c0beb2f27f961b6c022570",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Handelsmakler.lean"
+      ]
+    },
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR12038537",
+      "hash": "sha256:3333d7a3053e18224906603094631cbfad53891185acaa8539d3c1738ec58dbe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Handelsmakler.lean"
+      ]
+    },
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40058539",
+      "hash": "sha256:bac254772475bd6b99f2f6466f4425a594d20cf829ae33de0a5171008d33d41a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Versicherungsmakler.lean"
+      ],
+      "historisch": [
+        "NOR12038538"
+      ]
+    },
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40212703",
+      "hash": "sha256:38e380103428525f57874a7b8cd7b7047206088323bc27bb10db1cbd78be9ca7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Versicherungsmakler.lean"
+      ],
+      "historisch": [
+        "NOR12038539",
+        "NOR40058540"
+      ]
+    },
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40212704",
+      "hash": "sha256:fd53833150bbb1b08a89835852d0739363afe4a8466c6b0b521a0ed88ec4ff3a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Versicherungsmakler.lean"
+      ],
+      "historisch": [
+        "NOR12038540",
+        "NOR40058541",
+        "NOR40138362"
+      ]
+    },
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR12038541",
+      "hash": "sha256:b0956f0d24fb9d8b6fefe9a4789c7a4609f7f7f7733f1567b5f6d73f92e90f83",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Versicherungsmakler.lean"
+      ]
+    },
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR12038542",
+      "hash": "sha256:e1eccbaa640e487a3db6fe8eb6be7df742a5159d90ca859e9b4ee678771237c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Versicherungsmakler.lean"
+      ]
+    },
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR12038543",
+      "hash": "sha256:f165649168cc112807f946dc21f54dd3efc6048ff23daa5e95e60b321f6404f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Versicherungsmakler.lean"
+      ]
+    },
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "§",
+      "nummer": "31a",
+      "dokumentnummer": "NOR40120152",
+      "hash": "sha256:32a3224d15f52a79d805ce22abc22ea442b3e90693c7b505d2743250c3240cde",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Versicherungsmakler.lean"
+      ],
+      "historisch": [
+        "NOR40058542"
+      ]
+    },
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR12038544",
+      "hash": "sha256:2c95f8d06a8f2bdbe121e9922eaf8e1bc12debc03605b41795d401020f7e29d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Versicherungsmakler.lean"
+      ]
+    },
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR12038545",
+      "hash": "sha256:62ecfa98d5f451bbd18f4481d26d2f131903661c5931ae4ad0d534c5749bc4fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Personalkredit.lean"
+      ]
+    },
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40278024",
+      "hash": "sha256:a4956335965bec3aa8b66920f01baa46646fe95ed7fa04ea9492f0b71691312e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Personalkredit.lean"
+      ],
+      "historisch": [
+        "NOR12038546",
+        "NOR40117824"
+      ]
+    },
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR12038547",
+      "hash": "sha256:6cc70576d0bd716faf6df10d1469690cda116306a56e7fb9ab58523db6d07594",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Personalkredit.lean"
+      ]
+    },
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR12038548",
+      "hash": "sha256:276b2d521c4918b6ccc78b60eea5f35e422f547b335653027fd64c4f8906b786",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Personalkredit.lean"
+      ]
+    },
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR12038549",
+      "hash": "sha256:5e9f68cb4cdb9e88f6eaaa42c3aadd2058ba1be8715b4f07524ad070efda8ab7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Personalkredit.lean"
+      ]
+    },
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR12038550",
+      "hash": "sha256:8ab6da5323f425dad6035eb4091059265c8818e0a08bfdad9df86e85d3a56e88",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Personalkredit.lean"
+      ]
+    },
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40278025",
+      "hash": "sha256:de38db30d70517ad8c7318f517d4ab9d34a7379962bb96185d220559b8dbc7ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Personalkredit.lean"
+      ],
+      "historisch": [
+        "NOR12038551",
+        "NOR40021883",
+        "NOR40117825"
+      ]
+    },
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR12038552",
+      "hash": "sha256:46a5a1a848a45f9d88c8e08bfaef072e6dfb9db056bebb73b262f96fb236c8a5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Personalkredit.lean"
+      ]
+    },
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR11003442",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Gesetzeskopf.lean"
+      ],
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "notiz": "Kopf des Gesetzes (Titel, Fundstellen); Hash von Hand über den Text des Einzeldokuments NOR11003442 (norm-text-v1), weil `gesamtfassung.py` den Kopf nicht hasht; `--hash-pruefen` meldet ihn deshalb als nicht zu finden",
+      "hash": "sha256:6a7722f48b34c2377804c3a1666c183f197db97ffcc459db3c113e723fe605c6"
     }
   ]
 }
