@@ -7,7 +7,7 @@ der API auf und schreibt je Seite einen Datensatz (Titel, Menüpunkt, HTML-Fragm
 übernimmt: Stil, `modus.js`, Bilder, Schriften, Diagramme, auf Wunsch die lokalisierte API-Dokumentation (`docs/`) und die
 Deklarationskarte (`leanviz/`).
 
-Seiten:`site/start.md` (Startseite), `site/befunde.md` (Befunde nach Themen, je Befund eine Unterseite
+Seiten:`site/start.md` (Startseite), `site/befunde.md` (Befunde: je Thema eine Liste, je Befund eine Unterseite
 unter `befunde/`), `site/spannungen.md`
 (Wortlaut und Rechtsprechung), `site/fragen.md` (Fragen an
 das Gesetz), `site/faelle.md` (Fälle), `site/praxisfaelle.md` (Praxisfälle: entschiedene Fälle, im Modell
@@ -308,22 +308,29 @@ THEMEN_ZUSATZ = {8: "Querschnitt und Grundlagen", 9: "Kleine Vorschriften"}
 # Hauptthema eines Moduls nach seinem Verzeichnis (Gesetz); Ausnahmen je Datei in `THEMA_DATEI`.
 # Ein neues Gesetzesverzeichnis braucht hier einen Eintrag, sonst steht es unter „Weitere“.
 THEMA_GESETZ = {
-    1: "EheG EPG KBGG EKPG FamZeitbG FMedG IVFFondsG FLAG PatVG OTPG NAeG UVG VKG AussStrG GKTG ErbStG AerzteG KAKuG GuKG UbG HeimAufG AMG ApothekenG PStG RelKEG TEG WrLBG BKJHG WKJHG KKJHG",
+    1: "EheG EPG KBGG EKPG FamZeitbG FMedG IVFFondsG FLAG PatVG OTPG NAeG UVG VKG AussStrG GKTG ErbStG AerzteG KAKuG GuKG UbG HeimAufG AMG ApothekenG PStG RelKEG TEG WrLBG BKJHG WKJHG KKJHG "
+       "HebG MTDG PsychG PsychThG BgldLBG KtnBStG NOeBestG OoeLBG SbgLBG StmkLBG VbgBestG",
     2: "AMPFG AMSG APG APSG APflG ARG ASVG ASchG AUeG AVRAG AZG AlVG AngG ArbVG AuslBG BAG BBG BEinstG BMSVG BPGG BSVG "
-       "EFZG GSVG GlBG HBeG IESG KJBG MSchG SchPflG SchUG SchZG SchOG StudFG SchBG UG FHG HG HSG UrlG SHGG WMG SOHAG NOeKGG FreiwG DLSG "
-       "WrKGG WrJSchG BgldJSchG KOVG KGEG OFG HOG WFBG BDG GehG VBG PG1965 DHG BUAG BKUVG NVG LAG LDG PKG BezugeG RUG BRPG HbG HeimarbG BSchEG FSVG JournG KtnHG TirHPG WrWWPG Heimrecht",
+       "EFZG GSVG GlBG HBeG IESG KJBG MSchG SchPflG SchUG SchZG SchOG StudFG SchBG UG FHG HG HSG UrlG SHGG WMG SOHAG NOeKGG OoeKBBG FreiwG DLSG "
+       "WrKGG WrJSchG BgldJSchG KOVG KGEG OFG HOG WFBG BDG GehG VBG PG1965 DHG BUAG BKUVG NVG LAG LDG PKG BezugeG RUG BRPG HbG HeimarbG BSchEG FSVG JournG KtnHG TirHPG WrWWPG Heimrecht "
+       "Jugendschutz KJSG NOeJG OoeJSchG SJG StJG TJG VbgKJG KKBBG TKBG VbgKBBG GemVBG SbgGVBG StmkGVBG TirGVBG BgldSHG KtnSHG NOeSHAG OoeSHG SbgSHG TMSG",
     3: "MRG RichtWG WEG BTVG WGG WrBaumSchG WWFSG HeizKG BgldBauG KBO NOeBO OoeBauO SbgBauPolG StmkBauG TBO VbgBauG WrBO GBG BauRG "
-       "GrStG BWAG DMSG ElWG MaklerG GrEStG GGG WWBG Raumordnung EAVG EWG EAG LiegTeilG WKlG KlGG NOeCPG KtnCPG SbgCampG SbgGVG StmkGVG VGVG",
+       "GrStG BWAG DMSG ElWG MaklerG GrEStG GGG WWBG Raumordnung EAVG EWG EAG LiegTeilG WKlG KlGG NOeCPG KtnCPG SbgCampG SbgGVG StmkGVG VGVG "
+       "Bauordnung BglGVG KGVG NoeGVG OoeGVG BgldWFG KtnWBFG OoeWBFG SbgWFG StmkWFG TirWFG VbgWBFG KtnStrG OoeStrG StmkStrG TirStrG StudHG",
     4: "BSpG ABGB FAGG KSchG VGG PRG VKrG TNG AStG ZivMediatG EO PHG ZaDiG VZKG VersVG KHVG VOEG TKG ECG EKHG EisbBFG MarkSchG NOeFischG OoeFischG BWG ESAEG FMGwG "
-       "NOeJagdG OoeJagdG StmkFischG WRG ForstG Naturschutz AWG UVPG IGL LMSVG",
+       "NOeJagdG OoeJagdG StmkFischG WRG ForstG Naturschutz AWG UVPG IGL LMSVG "
+       "BgldJagdG StmkJagdG TirJagdG VbgJagdG KtnFischG SbgFischG TirFischG VbgFischG WrFischG",
     5: "AktG BAO EStG FinStrG FlexKapGG GenG GewO GmbHG IO InvFG KStG KommStG KryptowaehrungsVO UGB UStG UmgrStG UmwG WAG KMG BoerseG VAG "
        "VbVG VerG WiEReG UWG KartG WettbG PSG StiftEG OeZG BVergG GebG NoVAG MinStG NEHG ALSAG LFAbgabe LandesAbg Einfuhr PakStG FlugAbgG VersStG EKEG URG HAG BgldKFBG "
        "ElAbgG ErdgasAbgG KohleAbgG EnAbgVergG EKBSG EKBFG Energieabgaben TabStG AlkStG BierStG TabMG SchaumwStG KfzStG "
-       "WrTanzG OoeTanzG StmkTanzG WKG AKG LWKammer WerbeAbgG KatFG DigiStG StabAbgG MinBestG ZuwAbgG VfGG VwGG BVwAbgV KGG PunzG TAeG ZTG FSchStG TourismusAbg GemeindeAbg AbgEO",
+       "WrTanzG OoeTanzG StmkTanzG WKG AKG LWKammer WerbeAbgG KatFG DigiStG StabAbgG MinBestG ZuwAbgG VfGG VwGG BVwAbgV KGG PunzG TAeG ZTG FSchStG TourismusAbg GemeindeAbg AbgEO "
+       "BgldBuG KtnBuG NOeBuG StmkBuG WrBuG Tanzschulen TSchischG",
     6: "AGesVG AVG VStG VwGVG ZustG StGB StPO GSchG JGG SMG SPG StVO FSG KFG WaffG TSchG TilgG GSpG BStMG WrParkG "
-       "NOeVAG StmkVAG KtnVAG NOeHHG WrTHG TNRSG VOG LFG GelverkG KflG GuetbefG SeilbG SchFG StVG BewHG EisbG WLSG StLSG OoePolStG Landespolizeistrafrecht",
+       "NOeVAG StmkVAG KtnVAG NOeHHG WrTHG TNRSG VOG LFG GelverkG KflG GuetbefG SeilbG SchFG StVG BewHG EisbG WLSG StLSG OoePolStG Landespolizeistrafrecht "
+       "FSGGV LandesProstitution KtnProstG NOeProstG StmkProstG WrProstG WrWettG",
     7: "BVG EMRK StGG DSG DSGVO NRWO KtnLWO LTWO SbgLTWO TirLTWO WEviG BPraesWG EuWO PartG VAbstG VBefrG VoBG MeldeG StbG PassG AsylG IntG NAG FPG BFAVG IFG UIG ORFBeitrG ZDG WG HGG "
-       "AHG PolBEG JN ZPO UrhG MedienG VersG RAO NO WTBG NISG EGovG KDDG Landesverfassung GOGNR PersFrBVG GRBG StVStGermain StVWien VoGrG",
+       "AHG PolBEG JN ZPO UrhG MedienG VersG RAO NO WTBG NISG EGovG KDDG Landesverfassung GOGNR PersFrBVG GRBG StVStGermain StVWien VoGrG "
+       "RATG GemeindeOrdnung BgldGO KtnAGO NOeGO OoeGO SbgGO StmkGO TirGO KtnPFG SbgPFG VbgPFG KtnFwG NOeFwG OoeFwG StmkFwG VbgFwG",
     8: "Grundlagen Befunde Faelle Praxisfaelle Fragen Pruefungen Literatur Vermoegen Aenderungen Altersgrenzen Abgaben",
     9: "Gruppen",  # die Module der kleinen Vorschriften (AustrianLawLean/Gruppen/)
 }
@@ -955,7 +962,7 @@ def quelltext_url(datei: str, von: int | None = None, bis: int | None = None) ->
     return f"{REPO}/blob/main/{datei}{zeilen}"
 
 
-def befund_bausteine(titel: str, koerper: str, rel_url: str, thema: str, modul_seiten: dict[str, str],
+def befund_bausteine(titel: str, koerper: str, rel_url: str, modul_seiten: dict[str, str],
                      nor_seiten: dict[str, str]) -> dict:
     """Die Abschnitte einer Befund-Unterseite unter dem Text (Markdown mit HTML) und die Normen für die Karte. Ohne API-Index
     (`--api-index`) bleiben nur die Abschnitte, die ohne Auflösung der Namen auskommen."""
@@ -1091,12 +1098,10 @@ def befund_bausteine(titel: str, koerper: str, rel_url: str, thema: str, modul_s
                       "(ohne `sorry` und eigene Axiome)")
     elif funde:
         punkte.append("- **Stand:** Der Text nennt Definitionen, aber keinen eigenen Satz; das Ergebnis folgt aus der Rechnung des Modells")
-    if thema.startswith("Neu"):
-        punkte.append("- **Thema:** noch nicht eingeordnet")
     if punkte:
         teile.append("## Herkunft und Stand\n\n" + "\n".join(punkte))
     karte = ", ".join(dict.fromkeys(norm_name(n) for n in normen[:3])) if aus_text else ""
-    return {"md": "\n\n".join(teile), "karte": karte}
+    return {"md": "\n\n".join(teile), "karte": karte, "dateien": norm_dateien}
 
 
 def nor_seiten_aus(gesetze_liste: list[dict]) -> dict[str, str]:
@@ -1109,23 +1114,39 @@ def nor_seiten_aus(gesetze_liste: list[dict]) -> dict[str, str]:
     return aus
 
 
+def befund_ort(ueberschrift: str, dateien: list[str]) -> tuple[int, str]:
+    """(Hauptthema, Gesetz) eines Befunds. Unter einer Überschrift „N. Thema“ von `site/befunde.md` gilt dieses Thema, sonst
+    (Abschnitt „Neu, noch nicht eingeordnet“) das häufigste Thema der Module, die der Text belegt; bei Gleichstand das des
+    zuerst genannten. Das Gesetz ist das Verzeichnis des ersten Moduls, das zum Thema gehört; ohne Modul „Übergreifend“."""
+    eigene = [d for d in dateien if modul_thema(d) != 8]
+    m = re.match(r"(\d+)\. ", ueberschrift)
+    if m:
+        nr = int(m.group(1))
+        if themen().get(nr) != ueberschrift[m.end():].strip():
+            raise SystemExit(f"FEHLER: site/befunde.md: „{ueberschrift}“ ist kein Hauptthema (themen() in site/build.py)")
+    else:
+        gezaehlt = [modul_thema(d) for d in eigene]
+        nr = max(dict.fromkeys(gezaehlt), key=gezaehlt.count) if gezaehlt else 8
+    passend = [d for d in eigene if modul_thema(d) == nr] or eigene
+    return nr, Path(passend[0]).with_suffix("").parts[1] if passend else "Übergreifend"
+
+
 def befunde_seiten(text: str, modul_seiten: dict[str, str] | None = None,
-                   nor_seiten: dict[str, str] | None = None) -> tuple[str, list[dict]]:
+                   nor_seiten: dict[str, str] | None = None) -> tuple[str, list[dict], list[dict]]:
     """Zerlegt `site/befunde.md`: Jeder Listenpunkt „- **Titel.** Text“ unter einer Überschrift „## …“ wird
-    eine Unterseite `befunde/<slug>.html`; die Übersicht behält Einleitung und Überschriften und zeigt je
-    Abschnitt Karten. Leere Abschnitte (etwa „Neu, noch nicht eingeordnet“) entfallen. Unter dem Text jeder Unterseite stehen
-    Normen, Wortlaut, Lean-Code, Herkunft und Stand (`befund_bausteine`)."""
+    eine Unterseite `befunde/<slug>.html`. Ergebnis: (Übersicht: Einleitung und je Hauptthema eine Karte, Unterseiten, Listen je
+    Hauptthema mit einer Überschrift je Gesetz). Unter dem Text jeder Unterseite stehen Normen, Wortlaut, Lean-Code, Herkunft
+    und Stand (`befund_bausteine`)."""
+    def anzahl(n: int) -> str:
+        return f"{n} Befund" if n == 1 else f"{n} Befunde"
+
     m = re.search(r"^## ", text, re.M)
     einleitung, rest = (text[:m.start()], text[m.start():]) if m else (text, "")
-    uebersicht, seiten, vergeben = [einleitung.rstrip() + "\n"], [], set()
-    for nr, abschnitt in enumerate(re.split(r"^(?=## )", rest, flags=re.M)):
-        if not abschnitt.strip():
-            continue
+    seiten, vergeben = [], set()
+    for abschnitt in re.split(r"^(?=## )", rest, flags=re.M):
         kopf, _, inhalt = abschnitt.partition("\n")
-        thema = kopf.removeprefix("## ").strip()
-        punkte = [p for p in re.split(r"^(?=- )", inhalt, flags=re.M) if p.startswith("- ")]
-        karten = []
-        for punkt in punkte:
+        ueberschrift = kopf.removeprefix("## ").strip()
+        for punkt in (p for p in re.split(r"^(?=- )", inhalt, flags=re.M) if p.startswith("- ")):
             punkt = re.sub(r"^- ", "", punkt).strip()
             mt = re.match(r"\*\*(.+?)\*\*\s*", punkt, re.S)
             titel = re.sub(r"\s+", " ", mt.group(1)).strip().rstrip(".") if mt else punkt[:80]
@@ -1136,8 +1157,12 @@ def befunde_seiten(text: str, modul_seiten: dict[str, str] | None = None,
                 slug += "-2"
             vergeben.add(slug)
             rel_url = f"befunde/{slug}.html"
-            b = befund_bausteine(titel, koerper, rel_url, thema, modul_seiten or {}, nor_seiten or {})
-            zurueck = '<p class="quelle"><a href="../befunde.html">← Alle Befunde</a></p>\n\n'
+            b = befund_bausteine(titel, koerper, rel_url, modul_seiten or {}, nor_seiten or {})
+            nr, gesetz = befund_ort(ueberschrift, b["dateien"])
+            thema = themen().get(nr, "Weitere")
+            thema_url = f"befunde/{slugify('Thema ' + thema)}.html"
+            zurueck = (f'<p class="quelle"><a href="../{thema_url}">← {html.escape(thema)}</a> · '
+                       '<a href="../befunde.html">Alle Befunde</a></p>\n\n')
             md = (zurueck + f"# {titel}\n\n<div class=\"befund-was\" markdown=\"1\">\n{BEFUND_WAS}\n</div>\n\n*Thema: {thema}*\n\n"
                   f"{koerper}\n\n{b['md']}\n\n"
                   "Was „im Modell“ gilt, hängt an den Annahmen der jeweiligen Datei. Keine Rechtsauskunft.\n\n" + zurueck)
@@ -1147,13 +1172,33 @@ def befunde_seiten(text: str, modul_seiten: dict[str, str] | None = None,
             kurz = klar if len(klar) <= grenze else klar[:grenze].rsplit(" ", 1)[0] + " …"
             if b["karte"]:
                 kurz = f"{b['karte']} · {kurz}"
-            e = {"sort_key": (nr, len(karten), titel), "titel": titel, "kurz": kurz, "rel_url": rel_url, "md": md}
-            karten.append(e)
-            seiten.append(e)
-        if karten:
-            anzahl = f"{len(karten)} Befund" + ("e" if len(karten) != 1 else "")
-            uebersicht.append(f"{kopf}\n\n{anzahl}.\n\n{uebersicht_karten(karten)}\n")
-    return "\n".join(uebersicht), seiten
+            seiten.append({"sort_key": (nr, gesetz == "Übergreifend", gesetz.lower(), len(seiten)), "titel": titel, "kurz": kurz,
+                           "rel_url": rel_url, "md": md, "thema": nr, "gesetz": gesetz, "thema_url": thema_url})
+    seiten.sort(key=lambda e: e["sort_key"])
+
+    alle = '<p class="quelle"><a href="../befunde.html">← Alle Befunde</a></p>\n\n'
+    listen = []
+    for nr, name in list(themen().items()) + [(10**6, "Weitere")]:
+        gesetze: dict[str, list[dict]] = {}
+        for e in seiten:
+            if e["thema"] == nr:
+                gesetze.setdefault(e["gesetz"], []).append(e)
+        if not gesetze:
+            continue
+        zahl = sum(map(len, gesetze.values()))
+        md, einschuebe = alle + f"# Befunde: {name}\n\n{anzahl(zahl)}, geordnet nach Gesetz.\n\n", []
+        for gesetz, drin in gesetze.items():
+            md += f'## {gesetz}\n\n<div data-einschub="{len(einschuebe)}"></div>\n\n'
+            einschuebe.append({"karten": {"eintraege": [{"href": f"../{e['rel_url']}", "titel": e["titel"], "kurz": e["kurz"]}
+                                                        for e in drin]}})
+        namen = sorted((g for g in gesetze if g != "Übergreifend"), key=lambda g: -len(gesetze[g]))
+        kurz = anzahl(zahl) + (f": {', '.join(namen[:6])}{' …' if len(namen) > 6 else ''}" if namen else "")
+        listen.append({"titel": f"Befunde: {name}", "karte_titel": name if nr == 10**6 else f"{nr}. {name}", "kurz": kurz,
+                       "rel_url": f"befunde/{slugify('Thema ' + name)}.html", "md": md + alle, "einschuebe": einschuebe})
+    if {e["rel_url"] for e in seiten} & {e["rel_url"] for e in listen}:
+        raise SystemExit("FEHLER: Befunde: Liste und Einzelseite mit demselben Pfad")
+    uebersicht = f"{einleitung.rstrip()}\n\n{anzahl(len(seiten))}, geordnet nach Thema.\n\n{uebersicht_karten(listen)}\n"
+    return uebersicht, seiten, listen
 
 
 # --- Lean-Code mit Syntaxhervorhebung und Links ins RIS ----------------------------------------
@@ -1675,6 +1720,7 @@ def sortier_schluessel(titel: str) -> tuple:
 # deren Seite. Die Gruppen sind dieselben wie bei den Fällen.
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
+    "OoeKinderbetreuung": 2,  # AustrianLawLean/Fragen/OoeKinderbetreuung.lean
     "OGAnmeldungBeteiligung": 5, "OGGesellschafterpflichtenAllaussagen": 5, "OGGeschaeftsfuehrungAllaussagen": 5, "OGGewinn": 5, "UmlaufvermoegenAllaussagen": 5, "AnhangAngabenAllaussagen": 5, "Konzernabschluss": 5, "AssoziierteAllaussagen": 5,
     # Lohnsteuer (§§ 69 bis 82a, 96, 128, 129 EStG) und Umsatzsteuer: Allaussagen
     "AbfuhrHaftungAllaussagen": 2, "ArbeitgebererklaerungAllaussagen": 2, "JahresausgleichAllaussagen": 2,
@@ -2853,8 +2899,8 @@ def main() -> None:
     steuer_zeilen = steuern_laden()
     modul_seiten = {d: s["rel_url"] for s in inhalt_liste for d in s["dateien"]}
     nor_seiten = nor_seiten_aus(gesetze_liste)
-    befunde_liste = befunde_seiten((ROOT / "site" / "befunde.md").read_text(encoding="utf-8"),
-                                   modul_seiten, nor_seiten)[1]
+    _, befunde_liste, befunde_listen = befunde_seiten((ROOT / "site" / "befunde.md").read_text(encoding="utf-8"),
+                                                      modul_seiten, nor_seiten)
     DATEN_STEUERN.extend(steuern_daten(steuer_zeilen, modul_seiten))
 
     def seite_text(quelle: str) -> str:
@@ -2945,7 +2991,7 @@ def main() -> None:
                               (ris_abweichung_liste, "ris-abweichungen.html"),
                               (grundrechte_liste, "grundrechte.html"),
                               (ausprobieren_liste, "ausprobieren.html"),
-                              (befunde_liste, "befunde.html"),
+                              (befunde_listen + befunde_liste, "befunde.html"),
                               (inhalt_liste, "inhalt.html"),
                               ([{"titel": s["gruppe"], "rel_url": s["pfad"]} for s in DATEN_STEUERN], "steuern.html"),
                               (richtlinien_liste, "richtlinien.html")):

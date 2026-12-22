@@ -1,4 +1,13 @@
 import AustrianLawLean.ABGB.Kauf
+import AustrianLawLean.ABGB.Pfandrecht
+import AustrianLawLean.GBG.Eintragung
+import AustrianLawLean.GBG.Gesuchsverbesserung
+import AustrianLawLean.GBG.Loeschungsklage
+import AustrianLawLean.GBG.RangordnungWirkung
+import AustrianLawLean.GBG.Streitanmerkung
+import AustrianLawLean.GBG.Rechtfertigung
+import AustrianLawLean.GBG.Urkundennachweis
+import AustrianLawLean.GBG.Vormerkung
 import AustrianLawLean.GGG.Eintragungsgebuehr
 import AustrianLawLean.GrEStG.Steuer
 import AustrianLawLean.EStG.Immobilienertragsteuer
@@ -44,6 +53,104 @@ theorem nebenkosten_wohnung_300000 :
     steuer { gegenleistung := 30000000, grundstueckswert := 25000000, verhaeltnis := .sonstige }
       + eigentum (bemessung (wertKauf 30000000 0 0) 0 false)
       + pfandrecht (wertPfandrecht 24000000 6000000) = 1740000 := by
+  decide
+
+/-! ## Grundbuch: zweimal verkauft, Vormerkung, Vollmacht -/
+
+open ABGB.Pfandrecht in
+/-- **Frage:** Die Verkäuferin hat meine Wohnung auch an jemand anderen verkauft. Ich habe am 3. Tag unterschrieben, die andere
+    Person erst am 8. Tag, aber sie hat das Grundbuchsgesuch am 10. Tag eingebracht und ich erst am 30. Wer bekommt die Wohnung?
+    **Antwort:** In der Regel die andere Person, wenn beide Urkunden für die Einverleibung taugen und niemand vorher eine
+    Vormerkung oder eine Rangordnung eingetragen hat: Es zählt nicht der frühere Vertrag, sondern wer früher die
+    Einverleibung angesucht hat (§ 440 ABGB, § 29 GBG). Ausnahme nach der Rechtsprechung: Hat die andere Person die
+    Verkäuferin zum Vertragsbruch verleitet oder bewusst mit ihr zu Ihrem Nachteil zusammengespielt, können Sie die
+    Herausgabe der Wohnung verlangen (OGH RS0083005). -/
+theorem zweimal_verkauft_erstes_gesuch :
+    frueher 10 30 = some true ∧ frueher 30 10 = some false := by
+  decide
+
+open GBG.Eintragung GBG.Vormerkung GBG.Rechtfertigung in
+/-- **Frage:** Im Kaufvertrag fehlt die Aufsandungserklärung der Verkäuferin. Was kann ich dann mit dem Grundbuch noch tun, und
+    was bringt eine Vormerkung?
+    **Antwort:** Die Einverleibung scheitert, eine Vormerkung ist aber möglich, wenn die allgemeinen Erfordernisse erfüllt
+    sind und nötige Genehmigungen vorliegen, etwa nach dem Grundverkehrsrecht (§§ 35, 26, 27 GBG). Sie wirkt nur, wenn sie
+    gerechtfertigt wird (§ 40): etwa durch eine nachgereichte Erklärung der Verkäuferin (§ 41 lit a) oder durch eine Klage
+    binnen 14 Tagen nach Zustellung des Vormerkungsbeschlusses (§ 42). Bei Zustellung am 1. Dezember 2026 und ohne
+    Verlängerung der Frist (§ 43) ist der 15. Dezember noch rechtzeitig, der 16. nicht mehr; eine spätere Klage zählt nur,
+    solange die Verkäuferin noch keine Löschung beantragt hat (§ 45 Abs 3). -/
+theorem vormerkung_statt_einverleibung :
+    let u := { musterUrkunde with aufsandungserklaerung := false }
+    einverleibbar u musterDatum = false ∧ vormerkbar35 u musterDatum true = .ja ∧ vormerkbar35 u musterDatum false = .nein ∧
+      fristWahrt ⟨2026, 12, 1⟩ none ⟨2026, 12, 15⟩ = .ja ∧ fristWahrt ⟨2026, 12, 1⟩ none ⟨2026, 12, 16⟩ = .nein ∧
+      loeschungBewilligen true false ⟨2026, 12, 1⟩ none (some ⟨2027, 1, 11⟩) ⟨2027, 1, 11⟩ = .nein := by
+  decide
+
+open GBG.Urkundennachweis in
+/-- **Frage:** Der Bruder der Verkäuferin unterschreibt den Kaufvertrag mit einer allgemeinen Vollmacht, die sie vor vier Jahren
+    ausgestellt hat. Reicht das für meine Eintragung?
+    **Antwort:** Nein. Gegen die Vollmachtgeberin wird nur einverleibt, wenn die Vollmacht auf das bestimmte Geschäft lautet,
+    nicht früher als drei Jahre vor dem Ansuchen ausgestellt ist oder eine Vorsorgevollmacht oder gewählte
+    Erwachsenenvertretung ist (§ 31 Abs 6 GBG). Ein Ansuchen am 22. Dezember 2026 mit einer allgemeinen Vollmacht vom
+    22. Dezember 2022 genügt nicht. -/
+theorem vollmacht_vier_jahre_alt :
+    vollmachtGenuegt true .allgemein ⟨2022, 12, 22⟩ ⟨2026, 12, 22⟩ = .nein ∧
+      vollmachtGenuegt true .bestimmtesGeschaeft ⟨2022, 12, 22⟩ ⟨2026, 12, 22⟩ = .ja := by
+  decide
+
+open GBG.RangordnungWirkung GBG.RangordnungGesuch in
+/-- **Frage:** Ich habe am 10. März 2026 die Rangordnung für den Verkauf meiner Wohnung bewilligt bekommen. Wie lange
+    schützt sie?
+    **Antwort:** Ein Jahr ab der Bewilligung (§ 55 GBG); der Beschluss nennt den letzten Kalendertag. Bis dahin muss Ihr
+    Gesuch beim Grundbuchsgericht angekommen sein, die Aufgabe bei der Post genügt nicht (§ 81 Abs 2). Ein Gesuch, das am
+    10. März 2027 ankommt, ist noch in der Frist, am 11. März nicht mehr. Fällt der letzte Tag auf einen Samstag, Sonntag oder
+    Feiertag, reicht der nächste Werktag (nach der Rechtsprechung zu Grundbuchsfristen, für diese Frist nur nebenbei
+    ausgesprochen). Zum Gesuch gehört die Ausfertigung des Beschlusses (§ 56 Abs 1); ohne sie kommt der Eintragung die
+    angemerkte Rangordnung nicht zu. Ausnahme: Ist die Rangordnung zugunsten einer bestimmten Person angemerkt, braucht es
+    die Ausfertigung nicht (§ 57a Abs 1). Stand: 22. Dezember 2026. -/
+theorem rangordnung_ein_jahr :
+    gesuchInFrist55 ⟨2026, 3, 10⟩ none ⟨2027, 3, 10⟩ = .ja ∧ gesuchInFrist55 ⟨2026, 3, 10⟩ none ⟨2027, 3, 11⟩ = .nein ∧
+      gesuchInFrist55 ⟨2026, 3, 13⟩ none ⟨2027, 3, 15⟩ = .ja ∧ gesuchInFrist55 ⟨2026, 3, 13⟩ none ⟨2027, 3, 16⟩ = .nein ∧
+      rangZukommend56 true false .ja .ja = .nein ∧ vorlageErforderlich57a ⟨2027, 3, 1⟩ true = .nein ∧
+      rangZukommend56 true false (vorlageErforderlich57a ⟨2027, 3, 1⟩ true) .ja = .ja := by
+  decide
+
+open GBG.Gesuchsverbesserung in
+/-- **Frage:** Meinem Grundbuchsgesuch liegt eine Urkunde nicht bei. Ist jetzt alles verloren?
+    **Antwort:** Nicht unbedingt. Fehlt eine Urkunde, ist das ein verbesserbares Formgebrechen: Das Gericht setzt eine Frist
+    von höchstens einer Woche, und wenn die Urkunde in der Frist beim Gericht ankommt, gilt Ihr Gesuch als am Tag des ersten
+    Einlangens angebracht (§ 82a Abs 1 und 2 GBG). Die Urkunde muss aber damals schon in der nötigen Form bestanden haben,
+    das Gesuch darf nicht auch sonst abzuweisen sein, und bei einem Antrag auf Anmerkung der Rangordnung gibt es keine
+    Verbesserung. Kommt in der Frist weder die Urkunde noch die Erklärung, dass Sie eine Entscheidung in der Sache wollen,
+    gilt das Gesuch als zurückgenommen. Das Beispiel ist ein Gesuch aus 2026. Stand: 22. Dezember 2026. -/
+theorem urkunde_fehlt :
+    verbesserungsauftrag ⟨2026, 3, 2⟩ false false (.urkundeFehlt true) = .ja ∧
+      verbesserungsauftrag ⟨2026, 3, 2⟩ false false (.urkundeFehlt false) = .nein ∧
+      verbesserungsauftrag ⟨2026, 3, 2⟩ true false (.urkundeFehlt true) = .nein ∧
+      verbesserungsauftrag ⟨2026, 3, 2⟩ false true (.urkundeFehlt true) = .nein ∧
+      folge82a ⟨2026, 3, 13⟩ ⟨2026, 3, 2⟩ (.entscheidungBegehrt ⟨2026, 3, 13⟩) = .sachentscheidung ∧
+      folge82a ⟨2026, 3, 13⟩ ⟨2026, 3, 2⟩ (.verbessert ⟨2026, 3, 16⟩) = .zurueckgenommen ∧
+      folge82a ⟨2026, 3, 13⟩ ⟨2026, 3, 2⟩ (.verbessert ⟨2026, 3, 13⟩) = .giltAlsAmErstenEinlangen ∧
+      folgeMitHinweis ⟨2026, 3, 13⟩ ⟨2026, 3, 2⟩ true .nichts = .zurueckgenommen := by
+  decide
+
+open GBG.Loeschungsklage GBG.Streitanmerkung in
+/-- **Frage:** Jemand wurde mit einem gefälschten Kaufvertrag als Eigentümer meines Hauses eingetragen. Was kann ich tun?
+    **Antwort:** Auf Löschung klagen und gleichzeitig die Streitanmerkung beantragen (§ 61 GBG); was danach erworben wird,
+    fällt dann mit. Gegen die Person, die unmittelbar durch die gefälschte Eintragung erworben hat, gilt keine der kurzen
+    Fristen, sondern die Verjährung nach dem bürgerlichen Recht (§ 62). Kurze Fristen gibt es nur gegen Dritte, die von ihr
+    weiter gutgläubig erworben haben: bei ordnungsgemäßer Verständigung muss die Anmerkung innerhalb der Rekursfrist
+    beantragt und binnen weiterer 60 Tage geklagt werden (§ 63), ohne Verständigung erlischt das Klagerecht gegen sie drei
+    Jahre nach dem Gesuch um die angefochtene Eintragung (§ 64). Gesuch und Klage müssen rechtzeitig beim Gericht ankommen.
+    Mit einer Strafanzeige kommt die Anmerkung nach § 66 dazu. Wann die Rekursfrist endet, hängt von der Zustellung ab und wird
+    hier nicht berechnet. Stand: 22. Dezember 2026. Holen Sie rasch Rechtsberatung. -/
+theorem faelschung_loeschen :
+    streitanmerkung61 true true true true true = .ja ∧ urteilWirktGegen61 20 21 = .ja ∧
+      dauerNachVerjaehrung62 true false = .ja ∧
+      klagerecht63 true true ⟨2026, 3, 31⟩ (some ⟨2026, 4, 2⟩) ⟨2026, 3, 1⟩ ⟨2026, 4, 2⟩ .ja = .erloschen ∧
+      klagerecht63 true true ⟨2026, 3, 31⟩ (some ⟨2026, 4, 2⟩) ⟨2026, 3, 1⟩ ⟨2026, 4, 2⟩ .nein = .nichtVerfristetGegenSchlechtglaeubige ∧
+      klagerecht63 true false ⟨2026, 3, 31⟩ none ⟨2023, 3, 1⟩ ⟨2026, 3, 1⟩ .ja = .nichtVerfristet ∧
+      klagerecht63 true false ⟨2026, 3, 31⟩ none ⟨2023, 3, 1⟩ ⟨2026, 3, 3⟩ .ja = .erloschen ∧
+      anmerkung66 .ja .ja true true = .ja := by
   decide
 
 /-! ## Schenkung in der Familie -/
