@@ -103,10 +103,10 @@ Rechtsprechung gefunden.
   fällt sie auf einen Werktag, bleibt es dabei (`fristende_werktag`). Beispiel: Ausgestellt am Montag, 14. Dezember
   2026, endet die Frist am Montag, 21. Dezember 2026 (`fristende_beispiel_wochenende`).
 * **Bei der Bestattung nach § 19 Abs 6 zahlt die Stadt nur den Rest** (`stadt_kosten_null_gdw`): Reichen Nachlass und
-  Dritte aus, zahlt Wien nichts. Anders bei Seuchenleichen: Dort trägt Wien die Kosten ohne Abzug (`seuche_ohne_abzug`).
+  Dritte aus, zahlt Wien nichts. Anders bei Seuchenleichen: Dort trägt Wien die Kosten für Einäscherung und Bestattung der Asche ohne Abzug (`seuche_ohne_abzug`).
 * **Letzter Wille vor Auftraggeber, Seuche vor beiden** (`seuche_feuerpflicht`, `verfuegung_geht_vor`,
   `auftraggeber_ohne_verfuegung`).
-* **Aufgelassene Anlagen:** Ab dem halben Jahr und darüber hinaus genügt dort die Anzeige (`enterdigungsweg_aufgelassen`).
+* **Aufgelassene Anlagen:** Liegt der Tod mehr als ein halbes Jahr zurück, ist dort die Anzeige zu erstatten (`enterdigungsweg_aufgelassen`).
 
 ## Nicht modelliert
 
@@ -122,7 +122,7 @@ Rechtsprechung gefunden.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 18, 19, 27, 28, 30 Abs 2 und 3 Wiener Leichen- und Bestattungsgesetz (fünf Tage mit Wochenend- und Feiertagsregel, Kosten der Stadt, Bestattungsart, Enterdigung, nahe Angehörige) | `fristende_ge_roh`, `fristende_lesarten_weichen_ab`, `lesarten_nur_am_samstag`, `stadt_kosten_null_gdw`, `seuche_ohne_abzug`, `lebensgefaehrte_unterschied`
+-- Modultabelle: §§ 18, 19, 27, 28, 30 Abs 2 und 3 Wiener Leichen- und Bestattungsgesetz (fünf Tage mit Wochenend- und Feiertagsregel, Kosten der Stadt, Bestattungsart, Enterdigung, nahe Angehörige) | `fristende_ge_roh`, `seuche_magistrat_sofort`, `fristende_lesarten_weichen_ab`, `lesarten_nur_am_samstag`, `stadt_kosten_null_gdw`, `seuche_ohne_abzug`, `grossmutter_unterschied`
 
 namespace AustrianLawLean.WrLBG.Bestattung
 
@@ -222,10 +222,16 @@ def fristEnde (samstagWerktag : Bool) (ausstellung : Datum) : Tag :=
   let roh := ausstellung.toTag + 5
   if endetNicht roh then ersterWerktag samstagWerktag 14 (roh + 1) else roh
 
-/-- § 19 Abs 6 Satz 1: Muss der Magistrat die Bestattung veranlassen? Wenn „nach Ablauf“ der Frist (am Tag nach dem
-    Fristende oder später) niemand die Bestattung oder Urnenaufbewahrung veranlasst hat. -/
-def magistratMussVeranlassen (samstagWerktag : Bool) (ausstellung heute : Datum) (jemandHatVeranlasst : Bool) : Bool :=
-  !jemandHatVeranlasst && decide (fristEnde samstagWerktag ausstellung < heute.toTag)
+/-- § 19 Abs 6 Satz 1 und § 30 Abs 3 Satz 1: Muss der Magistrat die Bestattung veranlassen? Bei einer Leiche nach § 30 Abs 2
+    (`seuche`) stets die Feuerbestattung, ohne Frist; sonst, wenn „nach Ablauf“ der Frist (am Tag nach dem Fristende oder
+    später) niemand die Bestattung oder Urnenaufbewahrung veranlasst hat. -/
+def magistratMussVeranlassen (samstagWerktag seuche : Bool) (ausstellung heute : Datum) (jemandHatVeranlasst : Bool) : Bool :=
+  seuche || (!jemandHatVeranlasst && decide (fristEnde samstagWerktag ausstellung < heute.toTag))
+
+/-- § 30 Abs 3 Satz 1: Bei einer Seuchenleiche hängt die Pflicht des Magistrats weder an der Frist noch daran, ob jemand schon
+    etwas veranlasst hat. -/
+theorem seuche_magistrat_sofort (b v : Bool) (a h : Datum) : magistratMussVeranlassen b true a h v = true := by
+  simp [magistratMussVeranlassen]
 
 /-- Das Fristende liegt nie vor dem rechnerischen Ende (Ausstellung plus fünf Tage). -/
 theorem fristende_ge_roh (b : Bool) (a : Datum) : a.toTag + 5 ≤ fristEnde b a := by
@@ -278,9 +284,9 @@ theorem lesarten_nur_am_samstag (a : Datum) (h : wtNr (fristEnde true a) ≠ 5) 
 theorem fristende_beispiel_wochenende :
     fristEnde false ⟨2026, 12, 14⟩ = Datum.toTag ⟨2026, 12, 21⟩ ∧
     fristEnde true ⟨2026, 12, 14⟩ = Datum.toTag ⟨2026, 12, 21⟩ ∧
-    magistratMussVeranlassen false ⟨2026, 12, 14⟩ ⟨2026, 12, 21⟩ false = false ∧
-    magistratMussVeranlassen false ⟨2026, 12, 14⟩ ⟨2026, 12, 22⟩ false = true ∧
-    magistratMussVeranlassen false ⟨2026, 12, 14⟩ ⟨2026, 12, 22⟩ true = false := by decide +kernel
+    magistratMussVeranlassen false false ⟨2026, 12, 14⟩ ⟨2026, 12, 21⟩ false = false ∧
+    magistratMussVeranlassen false false ⟨2026, 12, 14⟩ ⟨2026, 12, 22⟩ false = true ∧
+    magistratMussVeranlassen false false ⟨2026, 12, 14⟩ ⟨2026, 12, 22⟩ true = false := by decide +kernel
 
 /-- Beispiel für ein Fristende an einem Werktag: Ausgestellt am Mittwoch, 2. Dezember 2026, endet die Frist am Montag,
     7. Dezember 2026 (kein Verschieben). -/
@@ -445,11 +451,13 @@ inductive Weg where
 /-- § 18 Abs 1 bis 3: Welcher Weg gilt für eine Enterdigung am Tag `heute`, wenn der Tod am Tag `tod` eingetreten ist?
     Weniger als sechs Monate seit dem Tod: Bewilligung; mehr: Anzeige; an dem Tag, an dem die sechs Monate erreicht sind:
     `none` (hängt an der Uhrzeit). In einer aufgelassenen Bestattungsanlage (Abs 3): Anzeige, unter sechs Monaten `none`
-    (Verhältnis zu Abs 1 nicht geregelt, siehe Lesarten). -/
+    (Verhältnis zu Abs 1 nicht geregelt, siehe Lesarten), auch an dem Tag, an dem die sechs Monate erreicht sind, weil er
+    noch „weniger als“ sein kann. Liegt `heute` vor dem Todestag (unmögliche Eingabe): `none`. -/
 def enterdigungsweg (aufgelasseneAnlage : Bool) (tod heute : Datum) : Option Weg :=
-  if Grundlagen.Datum.lt heute (plusMonate tod 6) then
+  if Grundlagen.Datum.lt heute tod then none
+  else if Grundlagen.Datum.lt heute (plusMonate tod 6) then
     if aufgelasseneAnlage then none else some .bewilligung
-  else if aufgelasseneAnlage || Grundlagen.Datum.lt (plusMonate tod 6) heute then some .anzeige
+  else if Grundlagen.Datum.lt (plusMonate tod 6) heute then some .anzeige
   else none
 
 /-- § 18 Abs 1: Am Tag vor Vollendung der sechs Monate: Bewilligung. -/
@@ -465,9 +473,11 @@ theorem enterdigungsweg_nachher :
 theorem enterdigungsweg_genau_halbes_jahr :
     enterdigungsweg false ⟨2026, 6, 13⟩ ⟨2026, 12, 13⟩ = none := by decide
 
-/-- § 18 Abs 3: In einer aufgelassenen Anlage gilt ab dem halben Jahr die Anzeige, auch an dem Tag selbst; darunter `none`. -/
+/-- § 18 Abs 3: In einer aufgelassenen Anlage gilt nach dem halben Jahr die Anzeige; bis zu dem Tag, an dem es erreicht ist,
+    `none`. Ebenso `none` für eine Enterdigung vor dem Todestag. -/
 theorem enterdigungsweg_aufgelassen :
-    enterdigungsweg true ⟨2026, 6, 13⟩ ⟨2026, 12, 13⟩ = some .anzeige ∧
+    enterdigungsweg true ⟨2026, 6, 13⟩ ⟨2026, 12, 13⟩ = none ∧
+    enterdigungsweg false ⟨2026, 6, 13⟩ ⟨2026, 6, 12⟩ = none ∧
     enterdigungsweg true ⟨2026, 6, 13⟩ ⟨2026, 12, 14⟩ = some .anzeige ∧
     enterdigungsweg true ⟨2026, 6, 13⟩ ⟨2026, 12, 12⟩ = none := by decide
 

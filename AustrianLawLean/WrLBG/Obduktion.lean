@@ -64,7 +64,8 @@ Abgefragt (ris.py, mit RIS-Gate): `judikatur "LeichenbestattungsG Wr. 2004"` bei
 ## Nicht modelliert
 
 * § 13 Abs 3 Satz 3 und 4 (Anzeige an den Magistrat, Überwachung durch ein amtsärztliches Organ); aus § 12 Abs 5 die
-  Ausführung (vernähen, reinigen), eine Pflicht ohne Rechenregel. `zulaessig` sagt mit `ja`, dass die Voraussetzungen des
+  Ausführung (vernähen, reinigen) und aus § 12 Abs 8 die Übergabe des Protokolls an den Magistrat, Pflichten ohne
+  Rechenregel. `zulaessig` sagt mit `ja`, dass die Voraussetzungen des
   § 13 Abs 1 bis 3 für die Vornahme erfüllt sind; § 12 Abs 3 bis 5 und 8 fügen keine Voraussetzung für den Beginn hinzu,
   sondern Pflichten während und nach der Obduktion.
 * § 13 Abs 4 (Entnahme von Leichenteilen nur, soweit es sich lediglich um Material zu diagnostischen Untersuchungen handelt):
@@ -76,7 +77,7 @@ Abgefragt (ris.py, mit RIS-Gate): `judikatur "LeichenbestattungsG Wr. 2004"` bei
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 13 Wiener Leichen- und Bestattungsgesetz (Privatobduktion: Zustimmung, Todesbescheinigung, Arzt, Räume) | `angehoerige_eine_verweigert`, `privatobduktion_hindernis_schlaegt_offen`, `keine_angehoerigen_offen`, `unterbrechen_gdw_mitteilung`
+-- Modultabelle: § 13 Wiener Leichen- und Bestattungsgesetz (Privatobduktion: Zustimmung, Todesbescheinigung, Arzt, Räume) | `angehoerige_eine_verweigert`, `privatobduktion_hindernis_schlaegt_offen`, `keine_angehoerigen_offen`
 
 namespace AustrianLawLean.WrLBG.Obduktion
 
@@ -136,8 +137,9 @@ def zustimmungVorhanden (p : Privatobduktion) : Wertung :=
 /-- § 13 Abs 1 bis 3: Ist die Privatobduktion zulässig? Alle vier Voraussetzungen müssen vorliegen (`und` nach Kleene):
     Zustimmung (Abs 1), Todesbescheinigung und keine frühere behördliche Obduktion (Abs 2), berechtigter Arzt und
     geeignete Räume (Abs 3). Ein feststehendes Hindernis ergibt `nein`, auch wenn eine Wertung offen ist. Annahme: `ja` heißt
-    nur, dass die Voraussetzungen des § 13 Abs 1 bis 3 erfüllt sind; die Pflichten während und nach der Obduktion, die § 13
-    Abs 5 aus § 12 sinngemäß übernimmt, stehen in `mitteilungen` und `protokollVollstaendig`. -/
+    nur, dass die Voraussetzungen des § 13 Abs 1 bis 3 erfüllt sind; von den Pflichten während und nach der Obduktion, die
+    § 13 Abs 5 aus § 12 sinngemäß übernimmt, rechnen `mitteilungen` die Mitteilungen und `protokollVollstaendig` den Inhalt
+    des Protokolls. -/
 def zulaessig (p : Privatobduktion) : Wertung :=
   und (zustimmungVorhanden p)
     (und (ofBool (p.todesbescheinigungAusgestellt && !p.bereitsBehoerdlichObduziert))
@@ -222,7 +224,7 @@ def mitteilungen (gerichtlicheGeboten andereBundesvorschriftGeboten : Bool) : Li
 def zuUnterbrechen (gerichtlicheGeboten andereBundesvorschriftGeboten : Bool) : Bool :=
   gerichtlicheGeboten || andereBundesvorschriftGeboten
 
-/-- Unterbrochen wird genau dann, wenn jemandem mitzuteilen ist. -/
+/-- Ausgewiesen (Entfaltung der Definitionen). Unterbrochen wird genau dann, wenn jemandem mitzuteilen ist. -/
 theorem unterbrechen_gdw_mitteilung (g a : Bool) : zuUnterbrechen g a = true ↔ mitteilungen g a ≠ [] := by
   cases g <;> cases a <;> simp [zuUnterbrechen, mitteilungen]
 
