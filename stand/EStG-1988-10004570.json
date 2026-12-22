@@ -619,7 +619,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/EStG/KapitalertragsteuerAbfuhr.lean"
+        "AustrianLawLean/EStG/KapitalertragsteuerAbfuhr.lean",
+        "AustrianLawLean/EStG/KapitalertragsteuerAbfuhrAllaussagen.lean",
+        "AustrianLawLean/Fragen/KapitalertragsteuerAbfuhr.lean"
       ]
     },
     {
@@ -1579,7 +1581,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/EStG/Jahresausgleich.lean"
+        "AustrianLawLean/EStG/Jahresausgleich.lean",
+        "AustrianLawLean/EStG/JahresausgleichAllaussagen.lean",
+        "AustrianLawLean/Fragen/JahresausgleichAllaussagen.lean"
       ]
     },
     {
@@ -1592,7 +1596,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/EStG/Jahresausgleich.lean"
+        "AustrianLawLean/EStG/Jahresausgleich.lean",
+        "AustrianLawLean/EStG/JahresausgleichAllaussagen.lean",
+        "AustrianLawLean/Fragen/JahresausgleichAllaussagen.lean"
       ]
     },
     {
@@ -1605,7 +1611,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/EStG/Jahresausgleich.lean"
+        "AustrianLawLean/EStG/Jahresausgleich.lean",
+        "AustrianLawLean/EStG/JahresausgleichAllaussagen.lean"
       ]
     },
     {
@@ -1618,7 +1625,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/EStG/LohnkontoEinbehaltung.lean"
+        "AustrianLawLean/EStG/LohnkontoEinbehaltung.lean",
+        "AustrianLawLean/EStG/LohnkontoEinbehaltungAllaussagen.lean"
       ]
     },
     {
@@ -1631,7 +1639,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/EStG/LohnkontoEinbehaltung.lean"
+        "AustrianLawLean/EStG/LohnkontoEinbehaltung.lean",
+        "AustrianLawLean/EStG/LohnkontoEinbehaltungAllaussagen.lean"
       ]
     },
     {
@@ -1644,7 +1653,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/EStG/LohnkontoEinbehaltung.lean"
+        "AustrianLawLean/EStG/LohnkontoEinbehaltung.lean",
+        "AustrianLawLean/EStG/LohnkontoEinbehaltungAllaussagen.lean"
       ]
     },
     {
@@ -1657,7 +1667,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/EStG/AbfuhrHaftung.lean"
+        "AustrianLawLean/EStG/AbfuhrHaftung.lean",
+        "AustrianLawLean/EStG/AbfuhrHaftungAllaussagen.lean"
       ]
     },
     {
@@ -1670,7 +1681,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/EStG/AbfuhrHaftung.lean"
+        "AustrianLawLean/EStG/AbfuhrHaftung.lean",
+        "AustrianLawLean/EStG/AbfuhrHaftungAllaussagen.lean"
       ]
     },
     {
@@ -1683,7 +1695,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/EStG/AbfuhrHaftung.lean"
+        "AustrianLawLean/EStG/AbfuhrHaftung.lean",
+        "AustrianLawLean/EStG/AbfuhrHaftungAllaussagen.lean"
       ]
     },
     {
@@ -1696,7 +1709,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/EStG/AbfuhrHaftung.lean"
+        "AustrianLawLean/EStG/AbfuhrHaftung.lean",
+        "AustrianLawLean/EStG/AbfuhrHaftungAllaussagen.lean"
       ]
     },
     {
@@ -1709,7 +1723,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/EStG/AbfuhrHaftung.lean"
+        "AustrianLawLean/EStG/AbfuhrHaftung.lean",
+        "AustrianLawLean/EStG/AbfuhrHaftungAllaussagen.lean"
       ]
     },
     {
@@ -2168,7 +2183,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/EStG/Arbeitgebererklaerung.lean"
+        "AustrianLawLean/EStG/Arbeitgebererklaerung.lean",
+        "AustrianLawLean/EStG/ArbeitgebererklaerungAllaussagen.lean"
       ]
     },
     {
@@ -2181,7 +2197,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/EStG/Arbeitgebererklaerung.lean"
+        "AustrianLawLean/EStG/Arbeitgebererklaerung.lean",
+        "AustrianLawLean/EStG/ArbeitgebererklaerungAllaussagen.lean"
       ]
     },
     {
