@@ -1,7 +1,7 @@
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Salzburger Sammlungsgesetz 1969: Bewilligung, Anzeige, Zuständigkeit, Sperren, Verbote und Strafen (§§ 1 bis 10 SbgSG)
+# Salzburger Sammlungsgesetz 1969: Bewilligung, Anzeige, Zuständigkeit, Sperren, Verbote und Strafen (§§ 1 bis 5, 7, 8, 10 SbgSG)
 
 Keine Rechtsauskunft. Siehe README.
 
