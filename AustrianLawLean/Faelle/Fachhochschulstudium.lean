@@ -75,7 +75,7 @@ theorem tarek_zugang :
 theorem tarek_frist :
     Zugang.innerhalbHoechstfrist true true 3 = true ∧ Zugang.innerhalbHoechstfrist true true 4 = false := by decide
 
-/-- Ida: Der Weg über ein anderes Studium. Annahme: Die Studiengangsleitung stellt „grundsätzlich gleichwertig, Ergänzungen fehlen“ fest. -/
+/-- Ida: Der Weg über ein anderes Studium. Annahme: Die Studiengangsleitung stellt ‚grundsätzlich gleichwertig, Ergänzungen fehlen‘ fest. -/
 theorem ida_zugang :
     Zugang.master .nein (Zugang.andereStudium (Zugang.postsekundaer 6 true true) .ergaenzungenFehlen) = .mitAuflage := by decide
 

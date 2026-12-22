@@ -18,8 +18,9 @@ Zitate (wörtlich):
   für geistig abnorme Rechtsbrecher gemäß § 21 des Strafgesetzbuches, für entwöhnungsbedürftige
   Rechtsbrecher gemäß § 22 StGB oder für gefährliche Rückfallstäter gemäß § 23 StGB.“
 
-Die Rechtsprechung zu § 2 und § 5 Abs 6 wurde nicht abgefragt (der Betrag ist eine Rechengröße des
-Gesetzes; die Abfrage zu § 1 steht in `HOG/Anspruch.lean`).
+Die Rechtsprechung zu § 2 wurde nicht abgefragt (der Betrag ist eine Rechengröße des Gesetzes; die Abfrage zu § 1 steht in
+`HOG/Anspruch.lean`). Zu § 5 Abs 6 hat der VfGH am 3. Oktober 2018, G 189/2018 (ECLI:AT:VFGH:2018:G189.2018), einen Antrag auf
+Aufhebung abgewiesen; nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -41,11 +42,12 @@ Keine Rechtsauskunft. Siehe README.
 ## Nicht modelliert
 
 * Anrechnung des VOG-Ersatzes und Neubemessung (§ 2 Abs 1 Satz 2), Steuer- und Sozialversicherungsfreiheit
-  (§ 2 Abs 1 Satz 3 bis 5), Übergenüsse (§ 2 Abs 1 Satz 3), Rückforderung (§ 9).
+  (§ 2 Abs 1 Satz 3 bis 5), Übergenüsse (§ 2 Abs 1 Satz 3). Rückforderung (§ 9) und die abweichenden Faktoren 2018 bis 2022 (§§ 19a, 19c bis 19f) stehen in `HOG/Verfahren.lean`.
 * § 2 Abs 2 Satz 3: Der gerundete Betrag ist die Basis der Anpassung für das Folgejahr; das Modell rechnet jede Anpassung
   vom Grundbetrag 2017 aus und bildet die jährliche Zwischenrundung nicht ab. `rentenCent z 0` ist 0 (Nenner 0 ist kein
-  gesetzlicher Fall).
-* Beginn nach § 5 Abs 1 (Antragsmonat; Inkrafttreten am 1. Juli 2017) ist nicht modelliert.
+  gesetzlicher Fall). Für die Jahre 2019 bis 2022 ist `rentenCent` mit dem Jahresfaktor daher **nicht** die Rente (2019:
+  307,80 € statt 314,60 €); die Beträge 2018 bis 2022 gibt `HOG.Verfahren.betragCent` mit der Kette.
+* Der Beginn nach § 5 Abs 1 steht in `HOG/Verfahren.lean`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -61,7 +63,9 @@ def grundbetragCent : Nat := 30000
 Die Eingabe ist ganze Cent (ein Bruchteil eines Cents ändert die Rundung nicht, weil die Grenze ganzzahlig ist). -/
 def rundeZehnCent (c : Nat) : Nat := (c + 5) / 10 * 10
 
-/-- § 2 Abs 2 HOG: Grundbetrag mal Anpassungsfaktor `z/n`, dann auf 10 Cent gerundet. -/
+/-- § 2 Abs 2 HOG, **eine einzelne** Anpassung: Grundbetrag 2017 mal Anpassungsfaktor `z/n`, dann auf 10 Cent gerundet. Ein
+Jahresbetrag ist das nur für 2018; für spätere Jahre baut die Anpassung auf dem gerundeten Vorjahresbetrag auf
+(`HOG.Verfahren.betragCent`). -/
 def rentenCent (z n : Nat) : Nat := rundeZehnCent (grundbetragCent * z / n)
 
 /-! ## Rundung -/

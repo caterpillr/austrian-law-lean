@@ -162,7 +162,7 @@ inductive Verstoss where
 
 /-- § 64 HeimarbG: Geldstrafenrahmen in Euro als (Untergrenze, Obergrenze), `none`, wenn § 64 den Verstoß nicht erfasst. Sonstige Verstöße: bis 2 180 €, im Wiederholungsfall von 145 € bis
     4 360 €; Verstöße gegen § 14 Abs 1: bis 7 260 € (der Wortlaut nennt für diese keinen eigenen Wiederholungsfall: Lesart, derselbe Rahmen auch bei Wiederholung). Die Untergrenze 0
-    heißt „keine Mindeststrafe genannt“. -/
+    heißt ‚keine Mindeststrafe genannt‘. -/
 def strafrahmenEuro (v : Verstoss) (wiederholung : Bool) : Option (Nat × Nat) :=
   match v with
   | .sonstiger => if wiederholung then some (145, 4360) else some (0, 2180)

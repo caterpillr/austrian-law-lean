@@ -70,21 +70,21 @@ siehe unten).
   Entfall führt, hängt an der Verordnung, nicht an einer Prüfung der Gleichwertigkeit im Einzelfall):
   `entfallBerechtigt`, `entfall_nur_nach_verordnung`. Dazu **BVwG W224 2143357-1** (16. 7. 2018,
   `ECLI:AT:BVWG:2018:W224.2143357.1.01`): Mangels Verordnung, die die Abschlussprüfung einer landwirtschaftlichen
-  Fachschule nennt, „existiert keine Rechtsgrundlage dafür, mit welcher der Entfall der Teilprüfung „Fachbereich“ […]
-  begründet werden könnte.“ (Anwendung durch ein Verwaltungsgericht, kein Höchstgericht.)
+  Fachschule nennt, »existiert keine Rechtsgrundlage dafür, mit welcher der Entfall der Teilprüfung „Fachbereich“ […]
+  begründet werden könnte.« (Anwendung durch ein Verwaltungsgericht, kein Höchstgericht.)
 * **VfGH V 68/2017** (1. 12. 2017, `ECLI:AT:VFGH:2017:V68.2017`): Antrag des Bundesverwaltungsgerichts wegen unrichtiger Abgrenzung des Anfechtungsumfangs zurückgewiesen; zur Begründung, was eine Aufhebung bewirkt hätte: »Weder wäre die geforderte Gleichwertigkeit der
   abgelegten Abschlussprüfungen Voraussetzung für den Entfall gemäß §3 Abs2 BRPG, noch wäre der Voraussetzung Genüge
   getan, dass jene Abschlussprüfungen, die zum Entfall führen, „festzulegen“ sind, dh „abschließend genannt“ werden
   sollen.« Quelle für die Verordnungslösung, keine zusätzliche Aussage.
 * **BVwG W111 2294156-2** (17. 7. 2024, `ECLI:AT:BVWG:2024:W111.2294156.2.00`, Verwaltungsgericht, keine
-  Höchstgerichtsentscheidung): Die Abschlussprüfung an einem anerkannten Lehrgang (§ 8a) „bereits begrifflich nicht
-  um eine vor der Prüfungskommission abzulegende Teilprüfung der Berufsreifeprüfung“; der Widerspruch nach § 10 BRPG ist
+  Höchstgerichtsentscheidung): Die Abschlussprüfung an einem anerkannten Lehrgang (§ 8a) »bereits begrifflich nicht
+  um eine vor der Prüfungskommission abzulegende Teilprüfung der Berufsreifeprüfung«; der Widerspruch nach § 10 BRPG ist
   dagegen nicht zulässig (Beschwerde abgewiesen). **Anwendung** (Verwaltungsgericht); im Modell nur als Hinweis (siehe
   „Nicht modelliert“).
 * **BVwG W203 2240626-1** (26. 1. 2022, `ECLI:AT:BVWG:2022:W203.2240626.1.00`, Verwaltungsgericht): Die Anerkennung
-  einer 2014 abgelegten mündlichen Englischprüfung scheiterte an der Gleichwertigkeit: „Dabei wird Gleichwertigkeit nach
+  einer 2014 abgelegten mündlichen Englischprüfung scheiterte an der Gleichwertigkeit: »Dabei wird Gleichwertigkeit nach
   der ständigen Rechtsprechung des Verwaltungsgerichtshofes angenommen, wenn Inhalt und Umfang der Anforderungen und
-  die Art und Weise, wie die Kenntniskontrolle vorgenommen wird, einander annähernd entsprechen“ (so das BVwG zum
+  die Art und Weise, wie die Kenntniskontrolle vorgenommen wird, einander annähernd entsprechen« (so das BVwG zum
   Universitätsgesetz, übertragen auf die Berufsreifeprüfung: **Analogie** des Gerichts). Im Modell ist die
   Gleichwertigkeit nach § 8b Abs 2 eine `Wertung` (Eingabe).
 

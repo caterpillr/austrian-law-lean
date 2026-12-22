@@ -31,7 +31,9 @@ Zitate (Auszüge, wörtlich):
 
 ## Rechtsprechung
 
-Abfrage `ris.py judikatur "HOG §1" --text` (Justiz; Vwgh und Vfgh: keine Treffer zum HOG). Drei Rechtssätze
+Abfrage `ris.py judikatur "HOG §1" --text` (Justiz; Vwgh: keine Treffer). Der VfGH hat zu § 1 den Parteienantrag G 96/2019
+(11. Juni 2019, ECLI:AT:VFGH:2019:G96.2019) mangels Präjudizialität zurückgewiesen; die Volltextsuche dort ergab außerdem
+G 189/2018 (§ 5 Abs 6) und G 209/2021 (§ 5 Abs 1, siehe `HOG/Verfahren.lean`). Drei Rechtssätze
 des OGH zu § 1 HOG, die über den Wortlaut hinausgehen:
 * **RS0143764** (OGH 19. 5. 2026, 10 ObS 41/26s, ECLI:AT:OGH0002:2026:RS0143764): »Der Anspruch auf eine
   Rentenleistung nach dem Heimopferrentengesetz hängt auch für die in § 1 Abs 4 HOG genannten Personen davon
@@ -62,10 +64,10 @@ Keine Rechtsauskunft. Siehe README.
 ## Nicht modelliert
 
 * Die Anrechnung eines VOG-Ersatzes und die Neubemessung (§ 2 Abs 1 Satz 2), die Steuer- und
-  Sozialversicherungsfreiheit (§ 2 Abs 1 Satz 4 und 5), Rückforderungen (§ 9) und Zuständigkeiten (§§ 3, 4).
-  Siehe `HOG/Rente.lean` für Betrag und Ruhen.
-* Die Mitwirkungspflicht und die Folgen ihrer Verweigerung (§ 5 Abs 4 und 5) sowie der Beginn der Leistung
-  nach § 5 Abs 1 Satz 2 und 3 (Antragsmonat; nicht modelliert, auch nicht in `HOG/Rente.lean`).
+  Sozialversicherungsfreiheit (§ 2 Abs 1 Satz 4 und 5), Zuständigkeiten (§§ 3, 4).
+  Siehe `HOG/Rente.lean` für Betrag und Ruhen, `HOG/Verfahren.lean` für Rückforderungen (§ 9).
+* Die Folgen verweigerter Mitwirkung (§ 5 Abs 4 und 5) und der Beginn der Leistung (§ 5 Abs 1) stehen in
+  `HOG/Verfahren.lean`, nicht in diesem Modul.
 * Welche Einrichtungen „vergleichbar“ oder „entsprechend“ sind (§ 1 Abs 1 und 4), prüft das Modell nicht: Der Aufrufer
   wählt `Ort.vergleichbar`, wenn er die Einrichtung dazu zählt; `Ort.sonstige` ist eine Einrichtung, die nicht dazugehört.
 * Die Tatsachenfrage „wahrscheinlich gemacht“ (Abs 2 und 4) ist ein Eingabefeld, keine Beweiswürdigung.
