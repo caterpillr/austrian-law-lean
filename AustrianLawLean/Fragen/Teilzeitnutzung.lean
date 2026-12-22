@@ -92,7 +92,8 @@ open TNG.Abgrenzung in
     **Antwort:** Nein, nach § 1 Abs 2 Z 9 FAGG gilt das FAGG nicht für Verträge im Geltungsbereich der Richtlinie 2008/122/EG;
     als solcher gilt im Modell ein Vertrag im Anwendungsbereich des TNG 2011 (*Anwendung*). Es gilt das Rücktrittsrecht nach
     § 8 Abs 1 TNG. Nach dem österreichischen Wortlaut schließt § 3 Abs 3 Z 4 KSchG (nur FAGG und VersVG) das Rücktrittsrecht
-    nach § 3 KSchG nicht aus; ob das TNG oder die Richtlinie es verdrängt, ist im Modell offen. -/
+    nach § 3 KSchG nicht aus. Ob das TNG oder die Richtlinie es verdrängt, ist nicht entschieden (im Modell eine offene Wertung,
+    siehe die nächste Frage). -/
 theorem frage_verkaufsveranstaltung_urlaub :
     unterFagg zehnJahre true .offen = .nein ∧ tngRuecktrittsrecht zehnJahre = true ∧
     kschgRecht zehnJahre hotelVerkauf true false .offen = .ja := by decide
@@ -106,7 +107,7 @@ open TNG.Abgrenzung in
     besteht. Ob das TNG oder die Richtlinie es verdrängt, ist nicht entschieden. -/
 theorem frage_frist_ohne_informationen :
     endeFuerVertrag zehnJahre hotelVerkauf true false .offen .offen
-        (TNG.Ruecktritt.endeKumulativ ohneInformationen.lage) (kschgEnde ohneInformationen none) = .offen ∧
+        (TNG.Ruecktritt.endeKumulativ ohneInformationen.lage) (kschgEnde ohneInformationen none) = some .offen ∧
     TNG.Ruecktritt.endeKumulativ ohneInformationen.lage = (⟨2028, 9, 15⟩ : Grundlagen.Datum).toTag ∧
     kschgEnde ohneInformationen none = (⟨2029, 6, 15⟩ : Grundlagen.Datum).toTag := by decide
 
