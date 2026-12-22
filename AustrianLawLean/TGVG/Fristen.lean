@@ -1,4 +1,4 @@
-import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -23,8 +23,10 @@ Zitate (gekürzt mit „[…]“):
   Grundstück dem der Flächenwidmung entsprechenden Verwendungszweck zuzuführen, sind in diese Fristen nicht einzurechnen. Ist das Grundstück
   nach der entsprechenden Flächenwidmung mit einem Gebäude zu bebauen, so gilt die Errichtung eines Gebäudes von untergeordneter Bedeutung
   im Sinn des § 2 Abs. 3 zweiter Satz nicht als Bebauung.“
-* **§ 14 Abs 2 lit b TGVG:** „Soweit im Abs. 2a nichts anderes bestimmt ist, sind Gemeinden jedenfalls zu Vorbehaltsgemeinden zu erklären,
-  wenn […] b) der Anteil der sich aus dem Verzeichnis der Freizeitwohnsitze nach § 14 Abs. 1 des Tiroler Raumordnungsgesetzes 2022 ergebenden
+* **§ 14 Abs 2 TGVG:** „Soweit im Abs. 2a nichts anderes bestimmt ist, sind Gemeinden jedenfalls zu Vorbehaltsgemeinden zu erklären,
+  wenn a) im örtlichen Raumordnungskonzept zu Gunsten der Vorsorge für den geförderten Wohnbau eine Festlegung nach § 31a Abs. 1 erster
+  Satz des Tiroler Raumordnungsgesetzes 2022 besteht oder eine solche Festlegung ausschließlich deshalb unterblieben ist, weil Grundflächen,
+  die als Vorbehaltsflächen für den geförderten Wohnbau in Betracht kommen, nicht zur Verfügung stehen oder b) der Anteil der sich aus dem Verzeichnis der Freizeitwohnsitze nach § 14 Abs. 1 des Tiroler Raumordnungsgesetzes 2022 ergebenden
   Freizeitwohnsitze zuzüglich der Anzahl jener Freizeitwohnsitze, die darüber hinaus aufgrund einer Festlegung im Flächenwidmungsplan nach
   § 13 Abs. 3 zweiter Satz des Tiroler Raumordnungsgesetzes 2022 neu geschaffen werden dürfen, an der Gesamtzahl der Wohnungen entsprechend
   dem endgültigen Ergebnis der jeweils letzten Gebäude- und Wohnungszählung 8 v. H. übersteigt.“ **Abs 2a:** „Nicht zu Vorbehaltsgemeinden zu
@@ -53,45 +55,60 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 13. 12. 2026 (`ris.py judikatur "GVG Tir 1996 §11" --gericht Vwgh --text`, 30 Treffer; die Rechtssätze zu Ra 2024/11/0039 gelesen;
 `"GVG Tir 1996 §16"` und `"GVG Tir 1996 §14"` beim VwGH: je 0 Treffer; `"GVG Tir 1996 §23"` beim VwGH: 9 Treffer, darunter Ra 2024/11/0039 (ECLI …L11, § 23 Abs 2 lit f
-mit § 11), zur Frist des § 23 Abs 1 selbst nichts gelesen).
+mit § 11; der Rechtssatz …L11 ist nicht gelesen), zur Frist des § 23 Abs 1 selbst nichts gelesen).
 
 * **VwGH 27. 5. 2025, Ra 2024/11/0039** (ECLI:AT:VWGH:2025:RA2024110039.L06, Normen §§ 9, 11 TGVG): „Ebenso wenig wie die ausnahmsweise Erklärungsfreiheit eines
   nachfolgenden Rechtserwerbs eine bestehende Bebauungsverpflichtung und die bezüglich dieser Verpflichtung bereits laufende Frist gemäß § 11 TGVG unmittelbar
   berührt, kann eine gemäß § 9 Abs. 1 TGVG bestehende Erklärungspflicht eines nachfolgenden Rechtserwerbs, der nicht der Ausnahmebestimmung des § 10 TGVG
   unterliegt, Einfluss auf eine bereits bestehende Bebauungsverpflichtung und den betreffenden Fristenlauf haben.“ Und (ECLI …L07): Dem Gesetz kann nicht entnommen
   werden, „dass im Fall von mehreren „parallelen“ Verpflichtungserklärungen durch die jeweils zeitlich letzte Erklärung ein Neubeginn aller Fristen im Sinn von § 11
-  TGVG erfolgen würde.“ **Satz zur Rechtsprechung** `parallele_fristen_unabhaengig`: Jede Verpflichtung hat ihre eigene Frist; das Modell rechnet deshalb
-  `bebauungsfristEnde` je Verpflichtung aus ihren eigenen Daten und kennt keine Wechselwirkung zwischen zwei Verpflichtungen. (Der Satz selbst entfaltet nur diese
-  Bauart und ist insoweit ausgewiesen; der Rechtsprechungsgehalt liegt in der Entscheidung.)
+  TGVG erfolgen würde.“ Das Modell rechnet deshalb die Frist je Verpflichtung aus ihren eigenen Daten und kennt keine Wechselwirkung
+  zwischen zwei Verpflichtungen (Bauart, kein eigener Satz).
 
 ## Befunde
 
-* **Zehn Jahre, zwanzig bei Gewerbeerweiterung und gemeinnütziger Bauvereinigung (`frist_jahre_beispiele`):** Gewerbliche Erweiterung und gemeinnützige Bauvereinigung haben 20
-  Jahre, alle anderen zehn.
-* **Beginn mit der Anzeige, im Entwicklungsbereich erst mit der Widmung (`beginn_entwicklungsbereich`):** Liegt ein Grundstück im Entwicklungsbereich und fehlt die Widmung,
-  läuft die Frist nicht (`none`); ist die Widmung früher als die Anzeige, zählt die Anzeige.
-* **Bebauungsfrist Ende (`bebauungsfrist_grenze`):** Anzeige am 15. 3. 2024: Frist von zehn Jahren, am 15. 3. 2034 noch rechtzeitig, am 16. 3. 2034 nicht mehr; nicht
-  eingerechnete Zeiträume verlängern um ihre Tage (`verlaengerung_ende`).
-* **Vorlagefrist des Erben (`vorlage_grenze`, `vorlage_verlaengert`):** Sechs Monate ab Rechtskraft; war das Verfahren zu diesem Zeitpunkt noch anhängig, endet die Frist einen Monat
-  nach seinem Abschluss; ein früherer Abschluss verlängert nicht (Lesart zur Grenze: siehe unten).
-* **Acht Wochen für die Anzeige (`anzeige_grenze`):** Der 56. Tag nach Abschluss ist noch rechtzeitig, der 57. nicht.
-* **Vorbehaltsgemeinde (`vorbehaltsgemeinde_8_prozent`, `vorbehaltsgemeinde_ausnahme`):** Mehr als 8 v. H. Freizeitwohnsitze führen zwingend zur Erklärung (8 von 100 Wohnungen
-  noch nicht, 9 von 100 ja), aber nicht, wenn die Gemeinde nach Abs 2a befreit ist (feststehend schlägt offen).
+* **Zehn Jahre, zwanzig bei Gewerbeerweiterung und gemeinnütziger Bauvereinigung (`frist_jahre_beispiele`):** Ist offen, ob die
+  Voraussetzungen der lit a vorliegen (Eignung, Fläche, Nähe), steht die Dauer nicht fest; rechtzeitig ist eine Bebauung dann
+  jedenfalls innerhalb von zehn und zu spät jedenfalls nach 20 Jahren (`gewerbe_offen`).
+* **Beginn mit der Anzeige, im Entwicklungsbereich erst mit der Widmung (`beginn_entwicklungsbereich`):** Liegt ein Grundstück im
+  Entwicklungsbereich und fehlt die Widmung, läuft die Frist nicht (`none`); ist die Widmung früher als die Anzeige, zählt die Anzeige.
+* **Ein freier Tag am Fristende macht die Antwort nicht einfach:** Endet die Anzeigefrist an einem Sonntag, ist der Montag nach § 33
+  Abs 2 AVG wie nach Art 5 EuFrÜb noch rechtzeitig (`anzeige_grenze`). Bei der Bebauungs- und der Vorlagefrist sagt das Gesetz nichts
+  zur Verschiebung: Der Montag bleibt dort offen (`bebauungsfrist_sonntag_offen`, `vorlage_sonntag_offen`).
+* **Vorlagefrist des Erben (`vorlage_grenze`, `vorlage_verlaengert`):** Sechs Monate ab Rechtskraft; war das Verfahren zu diesem
+  Zeitpunkt noch anhängig, endet die Frist nicht vor einem Monat nach seinem Abschluss.
+* **Vorbehaltsgemeinde (`vorbehaltsgemeinde_8_prozent`, `vorbehaltsgemeinde_ausnahme`):** Mehr als 8 v. H. Freizeitwohnsitze führen
+  zwingend zur Erklärung (8 von 100 Wohnungen noch nicht, 9 von 100 ja), ebenso die Festlegung nach lit a, aber nicht, wenn die Gemeinde
+  nach Abs 2a befreit ist.
 
-**Annahmen (Lesarten):** (1) Das Ende einer Frist von `n` Jahren, Monaten oder Wochen liegt am Tag der gleichen Zahl (`Datum.plusJahre`, `plusMonate`, `plusTage` mit der Klemmregel
-der Grundlagen); ob das Ende auf einen Samstag, Sonntag oder Feiertag verschoben wird, ist nicht modelliert (Rechtsfrage, siehe `Grundlagen/Fristende.lean`). (2) Die nicht eingerechneten
-Zeiträume des § 11 Abs 2 verlängern die Frist um ihre Gesamtzahl an Tagen (`plusTage`); der Wortlaut sagt nur „nicht einzurechnen“. (3) § 16 Abs 2: „sechs Monate nach Rechtskraft … noch
-anhängig“ heißt im Modell: Der Abschluss liegt nicht vor dem Tag, an dem die sechs Monate enden (ein Abschluss genau an diesem Tag verlängert, `vorlage_grenze`). (4) § 14 Abs 2 lit b:
-„8 v. H. übersteigt“ ist echt größer (`100 * (fws + neu) > 8 * wohnungen`); Zahlen sind Eingaben der Zählung und der Verordnung.
+**Annahmen (Lesarten):** (1) Das rechnerische Ende einer Frist von `n` Jahren, Monaten oder Wochen liegt am Tag der gleichen Zahl
+(`Datum.plusJahre`, `plusMonate`, `plusTage` mit der Klemmregel der Grundlagen). Ob es an einem freien Tag weiterrückt, rechnet das
+Modell mit den Bausteinen aus `Grundlagen/Fristende.lean`: Bei der **Anzeige** (§ 23 Abs 1, eine Handlung gegenüber der Behörde) ist
+offen, ob § 33 Abs 2 AVG oder Art 5 EuFrÜb gilt; beide verschieben ein Ende am Wochenende, am 24. Dezember gehen sie auseinander
+(`rechtzeitigAvgOderArt5`). Bei **Bebauungs-, Vorlage- und Evaluierungsfrist** ist offen, ob überhaupt verschoben wird
+(`rechtzeitigMitOderOhneVerschiebung`: bis zum rechnerischen Ende `ja`, nach dem verschobenen `nein`, dazwischen `offen`). (2) Die nicht
+eingerechneten Zeiträume des § 11 Abs 2 verlängern die Frist um ihre Gesamtzahl an Tagen (`plusTage`); der Wortlaut sagt nur „nicht
+einzurechnen“. (3) § 16 Abs 2: „sechs Monate nach Rechtskraft … noch anhängig“ heißt im Modell: Der Abschluss liegt nicht vor dem
+rechnerischen Ende der sechs Monate (ein Abschluss genau an diesem Tag verlängert, `vorlage_grenze`). (4) § 14 Abs 2 lit b: „8 v. H.
+übersteigt“ ist echt größer (`100 * (fws + neu) > 8 * wohnungen`); Zahlen sind Eingaben der Zählung und der Verordnung.
+
+## Übergangsrecht
+
+§ 40 TGVG (`LTI40050742`) betrifft Altfälle: Abs 1 bis 3 verlängern am 1. Oktober 2016 noch offene Fünfjahresfristen des § 11 Abs 3 in
+der früheren Fassung auf zehn (auf Antrag bis 20) Jahre. Das Modul rechnet die Fassungen seit 14. Oktober 2025 (§ 11) bzw. 2. Juli 2024
+(§ 23); die Übergangsbestimmungen der einzelnen Novellen sind nicht gelesen, deshalb sind die Beispiele Erwerbe ab dem 14. Oktober 2025.
 
 ## Nicht modelliert
 
-* Die Gebäude von untergeordneter Bedeutung (§ 11 Abs 2 letzter Satz, § 2 Abs 3 zweiter Satz) und die Ausnahme der nicht zugänglichen Grundstücke (§ 11 Abs 1): als Eingabe (das Modell fragt nur, ob die Zuführung am Tag `tag` liegt).
-* Die Zwangsversteigerung bei Fristablauf (§ 11 Abs 3, Härteklausel), die Frist für Auftrag und Versteigerung bei Freizeitwohnsitzen (§ 14a Abs 3 bis 5), die Anhörung (§ 14 Abs 3), die Mitteilung
-  an die Grundbuchsgerichte (§ 14 Abs 4) und die Kriterien des § 14 Abs 1 und 1a (Wohnungsmarkt; Wertung `offen`).
-* Die Frist für den Antrag auf Eintragung in das Grundbuch (§ 16 Abs 3 mit § 182 Abs 2 AußStrG), der Fall des § 16 Abs 1 lit b (Überlassung durch Vertrag) und § 15 erster Satz (gesetzliche Erben,
-  keine Anzeige).
-* Der Fristbeginn bei „Abschluss“ des Rechtsgeschäfts (§ 23 Abs 1): als Datum Eingabe; Notarsakt und Anzeige durch den Veräußerer ändern die Frist nicht.
+* Die Gebäude von untergeordneter Bedeutung (§ 11 Abs 2 letzter Satz, § 2 Abs 3 zweiter Satz) und die Ausnahme der nicht zugänglichen
+  Grundstücke (§ 11 Abs 1): als Eingabe (das Modell fragt nur, ob die Zuführung am Tag `tag` liegt).
+* Die Zwangsversteigerung bei Fristablauf (§ 11 Abs 3, Härteklausel), die Frist für Auftrag und Versteigerung bei Freizeitwohnsitzen
+  (§ 14a Abs 3 bis 5), die Anhörung (§ 14 Abs 3), die Mitteilung an die Grundbuchsgerichte (§ 14 Abs 4) und die Kriterien des § 14 Abs 1
+  und 1a (Wohnungsmarkt; Ergebnis `offen`).
+* Die Frist für den Antrag auf Eintragung in das Grundbuch (§ 16 Abs 3 mit § 182 Abs 2 AußStrG), der Fall des § 16 Abs 1 lit b
+  (Überlassung durch Vertrag) und § 15 erster Satz (keine Anzeige).
+* Ob überhaupt eine Anzeigepflicht besteht (Genehmigungs- oder Erklärungspflicht, `TGVG/Pflichten.lean`): `anzeigeEnde` setzt sie voraus.
+* Die Übergangsbestimmungen des § 40 und der Novellen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -104,22 +121,25 @@ open AustrianLawLean.Grundlagen.Wertung
 /-! ## § 11 Abs 2: Bebauungsfrist -/
 
 /-- Der Fall des § 11 Abs 2: lit a (Gewerbe- und Industriegebiet, Erweiterung einer Anlage), lit b (gemeinnützige Bauvereinigung) oder lit c (alle anderen).
-    Die Tatsachen der lit a (geeignet, angemessene Fläche, angrenzend oder in unmittelbarer Nähe) sind in `gewerbeerweiterung` zusammengefasst. -/
+    Ob die Voraussetzungen der lit a erfüllt sind (geeignet, angemessene Fläche, angrenzend oder in unmittelbarer Nähe), enthält
+    unbestimmte Begriffe: eine `Wertung`. -/
 inductive Bebauungsfall where
-  /-- lit a: Erweiterung einer gewerblichen oder industriellen Anlage; `alleVoraussetzungen`: alle Bedingungen der lit a erfüllt (Tatsache). -/
-  | gewerbeerweiterung (alleVoraussetzungen : Bool)
+  /-- lit a: Erweiterung einer gewerblichen oder industriellen Anlage; `voraussetzungen`: alle Bedingungen der lit a erfüllt (Wertung). -/
+  | gewerbeerweiterung (voraussetzungen : Wertung)
   /-- lit b: Erwerb durch eine als gemeinnützig anerkannte Bauvereinigung. -/
   | gemeinnuetzigeBauvereinigung
   /-- lit c: alle anderen Fälle. -/
   | sonstige
   deriving DecidableEq, Repr
 
-/-- § 11 Abs 2: Die Frist in Jahren: 20 bei lit a (wenn alle Voraussetzungen vorliegen) und lit b, sonst zehn (lit c). -/
-def fristJahre : Bebauungsfall → Nat
-  | .gewerbeerweiterung true => 20
-  | .gewerbeerweiterung false => 10
-  | .gemeinnuetzigeBauvereinigung => 20
-  | .sonstige => 10
+/-- § 11 Abs 2: Die Frist in Jahren: 20 bei lit a (wenn alle Voraussetzungen vorliegen) und lit b, sonst zehn (lit c); `none`, solange
+    die Voraussetzungen der lit a offen sind. -/
+def fristJahre : Bebauungsfall → Option Nat
+  | .gewerbeerweiterung .ja => some 20
+  | .gewerbeerweiterung .nein => some 10
+  | .gewerbeerweiterung .offen => none
+  | .gemeinnuetzigeBauvereinigung => some 20
+  | .sonstige => some 10
 
 /-- § 11 Abs 2 Satz 2: Der Beginn der Frist. `eingang`: Eingang der Anzeige nach § 23 Abs 1 bei der Grundverkehrsbehörde. `entwicklungsbereich`: Das Grundstück liegt im baulichen
     Entwicklungsbereich nach dem örtlichen Raumordnungskonzept; dann beginnt die Frist erst mit dem Vorliegen der Flächenwidmung (`widmung`). `none` heißt: Die Frist hat
@@ -131,18 +151,30 @@ def fristBeginn (eingang : Datum) (entwicklungsbereich : Bool) (widmung : Option
     | some w => if Datum.le eingang w then some w else some eingang
   else some eingang
 
-/-- § 11 Abs 2: Der letzte Tag der Bebauungsfrist. `nichtEingerechneteTage`: die Zahl der Tage, in denen es aus raumordnungsrechtlichen Gründen nicht zulässig war, das Grundstück
-    dem Verwendungszweck zuzuführen (Lesart: Sie verlängern die Frist um ihre Tage). -/
-def bebauungsfristEnde (fall : Bebauungsfall) (beginn : Datum) (nichtEingerechneteTage : Nat) : Datum :=
-  Datum.plusTage (Datum.plusJahre beginn (fristJahre fall)) nichtEingerechneteTage
+/-- § 11 Abs 2: Der rechnerisch letzte Tag einer Frist von `jahre` Jahren. `nichtEingerechneteTage`: die Zahl der Tage, in denen es aus
+    raumordnungsrechtlichen Gründen nicht zulässig war, das Grundstück dem Verwendungszweck zuzuführen (Lesart: Sie verlängern die
+    Frist um ihre Tage). -/
+def bebauungsfristEnde (jahre : Nat) (beginn : Datum) (nichtEingerechneteTage : Nat) : Datum :=
+  Datum.plusTage (Datum.plusJahre beginn jahre) nichtEingerechneteTage
 
-/-- Ist eine Zuführung (Bebauung) am Tag `tag` noch innerhalb der Frist? -/
-def rechtzeitigBebaut (fall : Bebauungsfall) (beginn : Datum) (nichtEingerechneteTage : Nat) (tag : Datum) : Bool :=
-  Datum.le tag (bebauungsfristEnde fall beginn nichtEingerechneteTage)
+/-- Ist eine Bebauung am Tag `tag` innerhalb einer Frist von `jahre` Jahren? Ob ein Ende an einem freien Tag weiterrückt, ist offen
+    (Annahme 1). -/
+def rechtzeitigNachJahren (jahre : Nat) (beginn : Datum) (nichtEingerechneteTage : Nat) (tag : Datum) : Wertung :=
+  Fristende.rechtzeitigMitOderOhneVerschiebung (bebauungsfristEnde jahre beginn nichtEingerechneteTage) tag
+
+/-- Ist eine Zuführung (Bebauung) am Tag `tag` noch innerhalb der Frist des Falls? Steht die Dauer nicht fest (lit a offen), gilt das
+    Ergebnis beider Fristen, wenn es übereinstimmt, sonst `offen`. -/
+def rechtzeitigBebaut (fall : Bebauungsfall) (beginn : Datum) (nichtEingerechneteTage : Nat) (tag : Datum) : Wertung :=
+  match fristJahre fall with
+  | some j => rechtzeitigNachJahren j beginn nichtEingerechneteTage tag
+  | none =>
+      if rechtzeitigNachJahren 10 beginn nichtEingerechneteTage tag = rechtzeitigNachJahren 20 beginn nichtEingerechneteTage tag
+      then rechtzeitigNachJahren 10 beginn nichtEingerechneteTage tag
+      else .offen
 
 /-! ## § 16: Vorlagefrist des Erben -/
 
-/-- § 16 Abs 1: Das Ende der sechs Monate ab Rechtskraft der Einantwortung. -/
+/-- § 16 Abs 1: Das rechnerische Ende der sechs Monate ab Rechtskraft der Einantwortung. -/
 def vorlageEnde6 (rechtskraft : Datum) : Datum := Datum.plusMonate rechtskraft 6
 
 /-- Das Verfahren über den nach § 23 angezeigten Rechtserwerb (§ 16 Abs 2): keines, noch anhängig oder rechtskräftig abgeschlossen am Tag `a`. -/
@@ -152,7 +184,7 @@ inductive Verfahren where
   | abgeschlossen (a : Datum)
   deriving DecidableEq, Repr
 
-/-- § 16 Abs 1 und 2: Das Ende der Vorlagefrist. Ohne Verfahren (`keines`) enden die sechs Monate; `anhaengig`: das Verfahren läuft noch. Liegt der Abschluss
+/-- § 16 Abs 1 und 2: Das rechnerische Ende der Vorlagefrist. Ohne Verfahren (`keines`) enden die sechs Monate; `anhaengig`: das Verfahren läuft noch. Liegt der Abschluss
     nicht vor dem Ende der sechs Monate (das Verfahren war an diesem Tag noch anhängig), endet die Frist nicht vor einem Monat nach dem Abschluss. Ist das Verfahren noch anhängig,
     steht das Ende nicht fest (`none`). Ein Abschluss vor dem Ende der sechs Monate ändert die Frist nicht. -/
 def vorlageEnde (rechtskraft : Datum) : Verfahren → Option Datum
@@ -162,13 +194,19 @@ def vorlageEnde (rechtskraft : Datum) : Verfahren → Option Datum
       if Datum.lt a (vorlageEnde6 rechtskraft) then some (vorlageEnde6 rechtskraft)
       else some (Datum.plusMonate a 1)
 
+/-- Ist die Vorlage am Tag `tag` rechtzeitig? `none`, solange das Verfahren anhängig ist (kein Ende); ob ein Ende an einem freien Tag
+    weiterrückt, ist offen (Annahme 1). -/
+def vorlageRechtzeitig (rechtskraft : Datum) (v : Verfahren) (tag : Datum) : Option Wertung :=
+  (vorlageEnde rechtskraft v).map (fun e => Fristende.rechtzeitigMitOderOhneVerschiebung e tag)
+
 /-! ## § 23 Abs 1: Anzeige binnen acht Wochen -/
 
-/-- § 23 Abs 1: Der letzte Tag, an dem die Anzeige noch rechtzeitig ist: acht Wochen (56 Tage) nach Abschluss des Rechtsgeschäfts. -/
+/-- § 23 Abs 1: Der rechnerisch letzte Tag: acht Wochen (56 Tage) nach Abschluss des Rechtsgeschäfts. Setzt voraus, dass eine
+    Anzeigepflicht besteht. -/
 def anzeigeEnde (abschluss : Datum) : Datum := Datum.plusTage abschluss 56
 
-/-- Ist die Anzeige am Tag `tag` noch rechtzeitig? -/
-def anzeigeRechtzeitig (abschluss tag : Datum) : Bool := Datum.le tag (anzeigeEnde abschluss)
+/-- Ist die Anzeige am Tag `tag` noch rechtzeitig? Offen, ob § 33 Abs 2 AVG oder Art 5 EuFrÜb gilt (Annahme 1). -/
+def anzeigeRechtzeitig (abschluss tag : Datum) : Wertung := Fristende.rechtzeitigAvgOderArt5 (anzeigeEnde abschluss) tag
 
 /-! ## § 14: Vorbehaltsgemeinden -/
 
@@ -187,23 +225,26 @@ def jedenfallsVorbehaltsgemeinde (festlegungFoerderbau : Bool) (fws neu wohnunge
 /-- § 14 Abs 5: Änderungen sind zum 1. Jänner eines Jahres in Kraft zu setzen. -/
 def inkrafttretenOk (d : Datum) : Bool := decide (d.monat = 1 ∧ d.tag = 1)
 
-/-- § 14 Abs 5: Die nächste Evaluierung ist spätestens drei Jahre nach der letzten fällig (`Datum.plusJahre`). -/
-def evaluierungRechtzeitig (letzte naechste : Datum) : Bool := Datum.le naechste (Datum.plusJahre letzte 3)
+/-- § 14 Abs 5: Die nächste Evaluierung ist „höchstens“ drei Jahre nach der letzten fällig; ob ein Ende an einem freien Tag weiterrückt,
+    ist offen (Höchstfrist, Annahme 1). -/
+def evaluierungRechtzeitig (letzte naechste : Datum) : Wertung :=
+  Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusJahre letzte 3) naechste
 
 /-! ## Sätze -/
 
-/-- § 11 Abs 2: Die Frist beträgt 20 Jahre bei der gemeinnützigen Bauvereinigung und bei der Gewerbeerweiterung mit allen Voraussetzungen, in allen anderen Fällen zehn (auch bei
-    einer Gewerbeerweiterung, der eine Voraussetzung fehlt). -/
+/-- § 11 Abs 2: 20 Jahre bei der gemeinnützigen Bauvereinigung und bei der Gewerbeerweiterung mit allen Voraussetzungen, sonst zehn;
+    offen, solange die Voraussetzungen offen sind. -/
 theorem frist_jahre_beispiele :
-    fristJahre (.gewerbeerweiterung true) = 20 ∧ fristJahre .gemeinnuetzigeBauvereinigung = 20 ∧
-    fristJahre (.gewerbeerweiterung false) = 10 ∧ fristJahre .sonstige = 10 := by decide
+    fristJahre (.gewerbeerweiterung .ja) = some 20 ∧ fristJahre .gemeinnuetzigeBauvereinigung = some 20 ∧
+    fristJahre (.gewerbeerweiterung .nein) = some 10 ∧ fristJahre (.gewerbeerweiterung .offen) = none ∧
+    fristJahre .sonstige = some 10 := by decide
 
-/-- Die Frist ist nie kürzer als zehn Jahre und nie länger als 20 (für jeden Fall). -/
-theorem frist_jahre_schranken (f : Bebauungsfall) : 10 ≤ fristJahre f ∧ fristJahre f ≤ 20 := by
-  cases f with
-  | gewerbeerweiterung b => cases b <;> simp [fristJahre]
-  | gemeinnuetzigeBauvereinigung => simp [fristJahre]
-  | sonstige => simp [fristJahre]
+/-- Voraussetzungen der lit a offen, Anzeige am 16. 3. 2026: Am 1. 3. 2030 steht die Rechtzeitigkeit trotzdem fest (beide Fristen
+    laufen), am 1. 3. 2040 ist sie offen, am 1. 3. 2047 sind beide abgelaufen. -/
+theorem gewerbe_offen :
+    rechtzeitigBebaut (.gewerbeerweiterung .offen) ⟨2026, 3, 16⟩ 0 ⟨2030, 3, 1⟩ = .ja ∧
+    rechtzeitigBebaut (.gewerbeerweiterung .offen) ⟨2026, 3, 16⟩ 0 ⟨2040, 3, 1⟩ = .offen ∧
+    rechtzeitigBebaut (.gewerbeerweiterung .offen) ⟨2026, 3, 16⟩ 0 ⟨2047, 3, 1⟩ = .nein := by decide +kernel
 
 /-- § 11 Abs 2 Satz 2: Im Entwicklungsbereich ohne Widmung läuft die Frist nicht; mit späterer Widmung beginnt sie mit dieser, mit früherer Widmung mit der Anzeige; außerhalb des
     Entwicklungsbereichs immer mit der Anzeige. -/
@@ -213,32 +254,31 @@ theorem beginn_entwicklungsbereich :
     fristBeginn ⟨2024, 3, 15⟩ true (some ⟨2023, 12, 1⟩) = some ⟨2024, 3, 15⟩ ∧
     fristBeginn ⟨2024, 3, 15⟩ false none = some ⟨2024, 3, 15⟩ := by decide
 
-/-- § 11 Abs 2 lit c: Anzeige am 15. 3. 2024: Das Ende der Zehnjahresfrist ist der 15. 3. 2034; am 15. 3. 2034 ist die Bebauung noch rechtzeitig, am 16. 3. 2034 nicht mehr. -/
+/-- § 11 Abs 2 lit c: Anzeige am 16. November 2025: Das Ende der Zehnjahresfrist ist Freitag, der 16. November 2035; an diesem Tag ist
+    die Bebauung rechtzeitig, am 17. November nicht mehr. -/
 theorem bebauungsfrist_grenze :
-    bebauungsfristEnde .sonstige ⟨2024, 3, 15⟩ 0 = ⟨2034, 3, 15⟩ ∧
-    rechtzeitigBebaut .sonstige ⟨2024, 3, 15⟩ 0 ⟨2034, 3, 15⟩ = true ∧
-    rechtzeitigBebaut .sonstige ⟨2024, 3, 15⟩ 0 ⟨2034, 3, 16⟩ = false := by decide +kernel
+    bebauungsfristEnde 10 ⟨2025, 11, 16⟩ 0 = ⟨2035, 11, 16⟩ ∧
+    rechtzeitigBebaut .sonstige ⟨2025, 11, 16⟩ 0 ⟨2035, 11, 16⟩ = .ja ∧
+    rechtzeitigBebaut .sonstige ⟨2025, 11, 16⟩ 0 ⟨2035, 11, 17⟩ = .nein := by decide +kernel
 
-/-- § 11 Abs 2 lit b: Eine gemeinnützige Bauvereinigung hat 20 Jahre: am 15. 3. 2044 rechtzeitig, am 16. 3. 2044 nicht. -/
+/-- Anzeige am 16. März 2026: Das rechnerische Ende, der 16. März 2036, ist ein Sonntag. Am Montag, dem 17. März, ist offen, ob die
+    Bebauung noch rechtzeitig ist; am 18. März ist sie es nach keiner Lesart. -/
+theorem bebauungsfrist_sonntag_offen :
+    rechtzeitigBebaut .sonstige ⟨2026, 3, 16⟩ 0 ⟨2036, 3, 16⟩ = .ja ∧
+    rechtzeitigBebaut .sonstige ⟨2026, 3, 16⟩ 0 ⟨2036, 3, 17⟩ = .offen ∧
+    rechtzeitigBebaut .sonstige ⟨2026, 3, 16⟩ 0 ⟨2036, 3, 18⟩ = .nein := by decide +kernel
+
+/-- § 11 Abs 2 lit b: Eine gemeinnützige Bauvereinigung hat 20 Jahre (Ende Freitag, 16. November 2045). -/
 theorem bebauungsfrist_bauvereinigung :
-    rechtzeitigBebaut .gemeinnuetzigeBauvereinigung ⟨2024, 3, 15⟩ 0 ⟨2044, 3, 15⟩ = true ∧
-    rechtzeitigBebaut .gemeinnuetzigeBauvereinigung ⟨2024, 3, 15⟩ 0 ⟨2044, 3, 16⟩ = false := by decide +kernel
+    rechtzeitigBebaut .gemeinnuetzigeBauvereinigung ⟨2025, 11, 16⟩ 0 ⟨2045, 11, 16⟩ = .ja ∧
+    rechtzeitigBebaut .gemeinnuetzigeBauvereinigung ⟨2025, 11, 16⟩ 0 ⟨2045, 11, 17⟩ = .nein := by decide +kernel
 
-/-- § 11 Abs 2 Satz 3 (Lesart: Verlängerung um die nicht eingerechneten Tage): 30 Tage, in denen die Bebauung raumordnungsrechtlich unzulässig war, verschieben das Ende vom 15. 3. 2034
-    auf den 14. 4. 2034; der 14. 4. 2034 ist rechtzeitig, der 15. 4. 2034 nicht. -/
+/-- § 11 Abs 2 Satz 3 (Lesart: Verlängerung um die nicht eingerechneten Tage): 30 Tage verschieben das rechnerische Ende vom
+    16. November 2035 auf Sonntag, den 16. Dezember 2035; der 17. Dezember ist offen. -/
 theorem verlaengerung_ende :
-    bebauungsfristEnde .sonstige ⟨2024, 3, 15⟩ 30 = ⟨2034, 4, 14⟩ ∧
-    rechtzeitigBebaut .sonstige ⟨2024, 3, 15⟩ 30 ⟨2034, 4, 14⟩ = true ∧
-    rechtzeitigBebaut .sonstige ⟨2024, 3, 15⟩ 30 ⟨2034, 4, 15⟩ = false := by decide +kernel
-
-/-- **Satz zur Rechtsprechung (VwGH 27. 5. 2025, Ra 2024/11/0039; ausgewiesen in seiner Bauart):** Zwei parallele Verpflichtungen am selben Grundstück haben je ihre Frist; die später entstandene
-    ersetzt die frühere nicht. Beispiel: Anzeigen am 15. 3. 2024 und am 1. 7. 2026 (beide Fall lit c) enden am 15. 3. 2034 und am 1. 7. 2036; der Zeitpunkt 1. 7. 2035 liegt für die erste
-    Verpflichtung außerhalb der Frist, für die zweite innerhalb. -/
-theorem parallele_fristen_unabhaengig :
-    bebauungsfristEnde .sonstige ⟨2024, 3, 15⟩ 0 = ⟨2034, 3, 15⟩ ∧
-    bebauungsfristEnde .sonstige ⟨2026, 7, 1⟩ 0 = ⟨2036, 7, 1⟩ ∧
-    rechtzeitigBebaut .sonstige ⟨2024, 3, 15⟩ 0 ⟨2035, 7, 1⟩ = false ∧
-    rechtzeitigBebaut .sonstige ⟨2026, 7, 1⟩ 0 ⟨2035, 7, 1⟩ = true := by decide +kernel
+    bebauungsfristEnde 10 ⟨2025, 11, 16⟩ 30 = ⟨2035, 12, 16⟩ ∧
+    rechtzeitigBebaut .sonstige ⟨2025, 11, 16⟩ 30 ⟨2035, 12, 16⟩ = .ja ∧
+    rechtzeitigBebaut .sonstige ⟨2025, 11, 16⟩ 30 ⟨2035, 12, 17⟩ = .offen := by decide +kernel
 
 /-- § 16 Abs 1: Rechtskraft 10. 1. 2026: Die sechs Monate enden am 10. 7. 2026. Ohne Verfahren oder bei Abschluss vor dem 10. 7. (etwa am 5. 6. 2026) bleibt das Ende; bei Abschluss am 10. 7. 2026
     selbst (genau am Ende der sechs Monate, Lesart) endet die Frist einen Monat danach (10. 8. 2026); noch anhängig: kein Ende feststehend. -/
@@ -255,18 +295,35 @@ theorem vorlage_verlaengert :
     vorlageEnde ⟨2026, 1, 10⟩ (.abgeschlossen ⟨2026, 9, 20⟩) = some ⟨2026, 10, 20⟩ ∧
     vorlageEnde ⟨2026, 1, 10⟩ (.abgeschlossen ⟨2026, 7, 31⟩) = some ⟨2026, 8, 31⟩ := by decide
 
-/-- Klemmregel (Lesart 1): Anzeige am 29. 2. 2024: zehn Jahre enden am 28. 2. 2034; Rechtskraft am 31. 8. 2025: sechs Monate enden am 28. 2. 2026; Widmung genau am Tag der Anzeige: Beginn an diesem Tag;
-    Gewerbeerweiterung mit allen Voraussetzungen: 20 Jahre. -/
-theorem klemmregel_und_gewerbe :
-    bebauungsfristEnde .sonstige ⟨2024, 2, 29⟩ 0 = ⟨2034, 2, 28⟩ ∧ vorlageEnde6 ⟨2025, 8, 31⟩ = ⟨2026, 2, 28⟩ ∧
-    fristBeginn ⟨2024, 3, 15⟩ true (some ⟨2024, 3, 15⟩) = some ⟨2024, 3, 15⟩ ∧
-    rechtzeitigBebaut (.gewerbeerweiterung true) ⟨2024, 3, 15⟩ 0 ⟨2044, 3, 15⟩ = true ∧
-    rechtzeitigBebaut (.gewerbeerweiterung true) ⟨2024, 3, 15⟩ 0 ⟨2044, 3, 16⟩ = false := by decide +kernel
+/-- § 16 Abs 1: Rechtskraft am 16. September 2025: Die sechs Monate enden rechnerisch am 16. März 2026 (Montag), rechtzeitig bis dahin,
+    danach nicht. Bei anhängigem Verfahren gibt es kein Ende. -/
+example :
+    vorlageRechtzeitig ⟨2025, 9, 16⟩ .keines ⟨2026, 3, 16⟩ = some .ja ∧
+    vorlageRechtzeitig ⟨2025, 9, 16⟩ .keines ⟨2026, 3, 17⟩ = some .nein ∧
+    vorlageRechtzeitig ⟨2025, 9, 16⟩ .anhaengig ⟨2026, 3, 17⟩ = none := by decide +kernel
 
-/-- § 23 Abs 1: Abschluss am 1. 3. 2026: Der 56. Tag (26. 4. 2026) ist noch rechtzeitig, der 57. (27. 4. 2026) nicht. -/
+/-- § 16 Abs 1: Rechtskraft am 15. September 2025: Das rechnerische Ende, der 15. März 2026, ist ein Sonntag; der Montag ist offen. -/
+theorem vorlage_sonntag_offen :
+    vorlageRechtzeitig ⟨2025, 9, 15⟩ .keines ⟨2026, 3, 15⟩ = some .ja ∧
+    vorlageRechtzeitig ⟨2025, 9, 15⟩ .keines ⟨2026, 3, 16⟩ = some .offen ∧
+    vorlageRechtzeitig ⟨2025, 9, 15⟩ .keines ⟨2026, 3, 17⟩ = some .nein := by decide +kernel
+
+/-- Klemmregel (Annahme 1): Rechtskraft am 31. 8. 2025: sechs Monate enden rechnerisch am 28. 2. 2026; zehn Jahre ab dem 29. 2. 2028 am
+    28. 2. 2038; Widmung genau am Tag der Anzeige: Beginn an diesem Tag. -/
+theorem klemmregel :
+    bebauungsfristEnde 10 ⟨2028, 2, 29⟩ 0 = ⟨2038, 2, 28⟩ ∧ vorlageEnde6 ⟨2025, 8, 31⟩ = ⟨2026, 2, 28⟩ ∧
+    fristBeginn ⟨2026, 3, 16⟩ true (some ⟨2026, 3, 16⟩) = some ⟨2026, 3, 16⟩ := by decide +kernel
+
+/-- § 23 Abs 1: Abschluss am 1. März 2026: Der 56. Tag, der 26. April 2026, ist ein Sonntag. Nach § 33 Abs 2 AVG wie nach Art 5 EuFrÜb
+    ist die Anzeige noch am Montag, dem 27. April, rechtzeitig, am 28. nicht mehr. -/
 theorem anzeige_grenze :
-    anzeigeEnde ⟨2026, 3, 1⟩ = ⟨2026, 4, 26⟩ ∧ anzeigeRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 4, 26⟩ = true ∧
-    anzeigeRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 4, 27⟩ = false := by decide +kernel
+    anzeigeEnde ⟨2026, 3, 1⟩ = ⟨2026, 4, 26⟩ ∧ anzeigeRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 4, 27⟩ = .ja ∧
+    anzeigeRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 4, 28⟩ = .nein := by decide +kernel
+
+/-- § 23 Abs 1: Endet die Frist rechnerisch am 24. Dezember (Abschluss am 29. Oktober 2026), verschiebt § 33 Abs 2 AVG, Art 5 EuFrÜb
+    nicht: Am Montag, dem 28. Dezember, ist offen, ob die Anzeige rechtzeitig ist. -/
+theorem anzeige_heiligabend_offen :
+    anzeigeEnde ⟨2026, 10, 29⟩ = ⟨2026, 12, 24⟩ ∧ anzeigeRechtzeitig ⟨2026, 10, 29⟩ ⟨2026, 12, 28⟩ = .offen := by decide +kernel
 
 /-- § 14 Abs 2 lit b: 8 Freizeitwohnsitze bei 100 Wohnungen übersteigen 8 v. H. nicht, 9 ja; mit den neu zulässigen zusammengerechnet 6 plus 3 ja (9 von 100). -/
 theorem vorbehaltsgemeinde_8_prozent :
@@ -281,9 +338,10 @@ theorem vorbehaltsgemeinde_ausnahme :
     jedenfallsVorbehaltsgemeinde false 9 0 100 false = .ja ∧
     jedenfallsVorbehaltsgemeinde false 8 0 100 false = .offen := by decide
 
-/-- § 14 Abs 5: Der 1. 1. ist ein zulässiger Tag des Inkrafttretens, der 2. 1. und der 31. 12. nicht; die Evaluierung ist nach genau drei Jahren noch rechtzeitig, einen Tag später nicht. -/
+/-- § 14 Abs 5: Der 1. 1. ist ein zulässiger Tag des Inkrafttretens, der 2. 1. und der 31. 12. nicht; die Evaluierung ist nach genau drei
+    Jahren noch rechtzeitig, einen Tag später nicht (1. Juni 2026 ist ein Montag). -/
 theorem evaluierung_und_inkrafttreten :
     inkrafttretenOk ⟨2027, 1, 1⟩ = true ∧ inkrafttretenOk ⟨2027, 1, 2⟩ = false ∧ inkrafttretenOk ⟨2026, 12, 31⟩ = false ∧
-    evaluierungRechtzeitig ⟨2023, 6, 1⟩ ⟨2026, 6, 1⟩ = true ∧ evaluierungRechtzeitig ⟨2023, 6, 1⟩ ⟨2026, 6, 2⟩ = false := by decide
+    evaluierungRechtzeitig ⟨2023, 6, 1⟩ ⟨2026, 6, 1⟩ = .ja ∧ evaluierungRechtzeitig ⟨2023, 6, 1⟩ ⟨2026, 6, 2⟩ = .nein := by decide +kernel
 
 end AustrianLawLean.TGVG.Fristen

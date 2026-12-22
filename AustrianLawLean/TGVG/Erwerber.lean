@@ -46,20 +46,21 @@ Abgefragt am 13. 12. 2026 (`ris.py judikatur "GVG Tir 1996 §12" --gericht Vwgh 
   handelt. Es kann ihm folglich aufgrund der Richtlinie 2004/38/EG auch kein von seiner Ehegattin abgeleitetes Recht zukommen,
   aufgrund dessen er gemäß § 3 Abs. 3 TGVG 1996 beim Rechtserwerb an Grundstücken österreichischen Staatsbürgern gleichgestellt
   wäre.“ Zur Gleichstellung des drittstaatsangehörigen Ehegatten einer Österreicherin (Rechtserwerb: Wohnung) trägt das den
-  **Satz zur Rechtsprechung** `ehegatte_einer_oesterreicherin_nicht_gleichgestellt` (Anwendung: er setzt die Wertung selbst auf `nein`; das Gericht hat nur die Richtlinie und Art 20, 21 AEUV geprüft): Auf die Richtlinie lässt sich die Gleichstellung
-  nach § 3 Abs 3 dort nicht stützen; das Modell setzt dafür die Wertung `gleichstellungSonst` auf `nein`. Dass eine Gleichstellung
-  auch auf anderem Weg (Staatsvertrag, andere Unionsrechtsquelle) ausscheidet, sagt der Rechtssatz nicht (**Anwendung**:
-  dort hat das Gericht nur die Richtlinie und Art 20, 21 AEUV geprüft). Ebenda L03: Es bestünden „keinerlei Anhaltspunkte“ dafür, dass die Regelungen des 4. Abschnitts der Ehegattin den Kernbestand der mit dem Unionsbürgerstatus verbundenen
+  keine Aussage über andere Grundlagen: Auf die Richtlinie lässt sich die Gleichstellung nach § 3 Abs 3 dort nicht stützen. Dass sie auch
+  auf anderem Weg (Staatsvertrag, andere Unionsrechtsquelle) ausscheidet, sagt der Rechtssatz nicht. Das Modell führt deshalb die
+  Wertung `gleichstellungSonst` als Eingabe und setzt sie auch für diesen Ehegatten nicht fest (kein eigener Satz).
+  Ebenda L03: Es bestünden „keinerlei Anhaltspunkte“ dafür, dass die Regelungen des 4. Abschnitts der Ehegattin den Kernbestand der mit dem Unionsbürgerstatus verbundenen
   Rechte verwehren (Einzelfall, nicht modelliert).
 * **VfGH 18. 6. 2019, G 216/2018** (ECLI:AT:VFGH:2019:G216.2018, VfSlg. 20.335; Rechtssatz im RIS gelesen): Der Gerichtsantrag auf Aufhebung der
   Wortfolge „oder deren Gesellschaftskapital oder Anteile am Vermögen […] mindestens zur Hälfte Ausländern gehören“ in § 2 Abs 7 lit b wurde abgewiesen. Der
   Rechtssatz beschreibt die Rechtslage so: „Demzufolge unterliegen juristische Personen aus dem EU/EWR-Ausland, an denen mehrheitlich Drittstaatsangehörige
   beteiligt sind - im Gegensatz zu juristischen Personen mit Sitz im Inland, an denen Drittstaatsangehörige in vergleichbarer Weise beteiligt sind - keiner
-  grundverkehrsrechtlichen Genehmigungspflicht.“ Das trägt den **Satz zur Rechtsprechung** `eu_verband_beteiligung_egal` (der Satz entfaltet nur § 3 Abs 2; der VfGH beschreibt die Rechtslage so, die Entscheidung ist die Abweisung): Für eine EU- oder EWR-Gesellschaft, die in Ausübung einer Grundfreiheit erwirbt, kommt es auf die Beteiligung von
-  Drittstaatsangehörigen nicht an, für die inländische Gesellschaft schon (`gmbh_haelfte_beidseitig`).
+  grundverkehrsrechtlichen Genehmigungspflicht.“ Das ist der **Satz zur Rechtsprechung** `eu_und_inland_ungleich`: Bei mindestens hälftiger ausländischer Beteiligung unterliegt die
+  inländische Gesellschaft dem Ausländerrecht, die EU- oder EWR-Gesellschaft, die in Ausübung einer Grundfreiheit erwirbt, nicht
+  (`eu_verband_beteiligung_egal` entfaltet nur § 3 Abs 2; ausgewiesen).
 * **VfGH 18. 6. 2019, G 299/2018** (ECLI:AT:VFGH:2019:G299.2018, VfSlg. 20.336): Das gleiche für Vereine: „Diese „Begünstigung“ bedeutet, dass es bei Vereinen aus dem
-  „EU/EWR-Ausland“ auf die Staatsangehörigkeit ihrer Mitglieder nicht ankommt.“ Das ist der **Satz zur Rechtsprechung** `eu_verein_mitglieder_egal` (ebenso nur Entfaltung von § 3 Abs 2); er setzt (wie das
-  Modell) voraus, dass der Rechtserwerb im Rahmen der Ausübung einer der Grundfreiheiten oder sonst staatsvertraglich verbürgter Freizügigkeitsrechte erfolgt.
+  „EU/EWR-Ausland“ auf die Staatsangehörigkeit ihrer Mitglieder nicht ankommt.“ `eu_verein_mitglieder_egal` entfaltet dazu nur § 3 Abs 2
+  (ausgewiesen); der Rechtserwerb muss in Ausübung einer der Grundfreiheiten erfolgen.
 
 ## Befunde
 
@@ -67,18 +68,19 @@ Abgefragt am 13. 12. 2026 (`ris.py judikatur "GVG Tir 1996 §12" --gericht Vwgh 
   lit a knüpft allein an die österreichische Staatsbürgerschaft; die Gleichstellung nach § 3 Abs 1 nimmt dem EU- oder EWR-Bürger
   erst im zweiten Schritt die Wirkung. Das Modell führt beide Schritte getrennt (`istAuslaender`, `unterliegtAuslaenderrecht`).
 * **Die Hälfte ist erreicht, nicht überschritten (`haelfte_grenze`):** „mindestens zur Hälfte“: 2 von 4 genügen, 1 von 4 nicht, 3 von 5
-  genügen, 2 von 5 nicht (`mindestensHaelfte`, ganzzahlig durch Kreuzmultiplikation).
+  genügen, 2 von 5 nicht. Ohne Gesamtzahl (0 von 0) ist offen, ob die Schwelle erreicht ist, nicht „nein“.
 * **Gleichstellung nach Abs 1 schlägt offene Wertungen (`artikel50_unabhaengig_von_wertung`):** Wer
   Staatsangehöriger eines EU- oder EWR-Staats ist oder den Titel „Artikel 50 EUV“ hat, ist gleichgestellt, wie auch immer die
   Wertungen zu Abs 3 ausgehen.
 * **Sprung der Wertung (`drittstaat_wertung_entscheidet`):** Für den Drittstaatsangehörigen ohne Abs-1-Titel hängt der Ausgang allein an
   der Wertung zu Abs 3 (`ja` oder `nein` für „gleichgestellt“ ergibt `nein` bzw. `ja` für das Ausländerrecht, `offen` bleibt `offen`).
-* **Ehegatte einer Österreicherin (`ehegatte_einer_oesterreicherin_nicht_gleichgestellt`):** siehe Rechtsprechung (Anwendung des Modells
-  auf den Sachverhalt der Entscheidung).
+* **Inland und EU-Ausland werden ungleich behandelt (`eu_und_inland_ungleich`):** siehe Rechtsprechung (G 216/2018).
 
 **Annahmen (Lesarten):** (1) Stiftungen, Fonds und Vereine mit Sitz im Ausland fallen unter lit b (jede ist eine juristische Person); lit d und
-e nennen nur den Fall „Sitz im Inland“. (2) Bei Verbänden nennt Abs 2 nur die Gründung nach dem Recht eines Staats nach Abs 1 und den Sitz
-dort (Tatsache `euEwrGruendungUndSitz`) und die Ausübung einer der drei Freiheiten (Wertung); der Rechtserwerb „in Ausübung“ einer Freiheit
+e nennen nur den Fall „Sitz im Inland“. (2) Abs 2 verlangt die Gründung nach dem Recht eines Staats nach Abs 1 und den Sitz dort (Tatsache `euEwrGruendungUndSitz`) und die
+Ausübung einer der drei Freiheiten (je eine Wertung für lit a bis c). Abs 1 nennt „anderen“ EU-Mitgliedstaaten; Lesart: ein in
+Österreich gegründeter Verband mit Sitz im Inland ist nicht über Abs 2 gleichgestellt (so beschreibt G 216/2018 die Rechtslage). Der
+Aufrufer setzt die Tatsache für ihn auf `false`; der Rechtserwerb „in Ausübung“ einer Freiheit
 ist keine Tatsache, die das Modell berechnen kann. (3) Ein Verband ohne Gründung und Sitz im Sinn des Abs 2 kann sich nur auf Abs 3 stützen.
 (4) Ein Verband mit „mindestens zur Hälfte“ ausländischer Beteiligung und Sitz im Inland gilt nach lit b als Ausländer, auch wenn die
 Ausländer EU-Bürger sind; ob Abs 2 oder 3 ihn dann gleichstellt, zeigt die Wertung `freiheit` bzw. `gleichstellungSonst` (Abs 2 spricht von
@@ -99,9 +101,9 @@ namespace AustrianLawLean.TGVG.Erwerber
 open AustrianLawLean.Grundlagen.Wertung
 
 /-- „Mindestens zur Hälfte“ (§ 2 Abs 7 lit b bis e): `ausl` von `gesamt` Einheiten (Köpfe, Anteile, Cent), ganzzahlig durch
-    Kreuzmultiplikation: `gesamt ≤ 2 * ausl`. Bei `gesamt = 0` gibt es keinen Anteil: `false`. -/
-def mindestensHaelfte (ausl gesamt : Nat) : Bool :=
-  decide (0 < gesamt ∧ gesamt ≤ 2 * ausl)
+    Kreuzmultiplikation: `gesamt ≤ 2 * ausl`. Ohne Angabe (`gesamt = 0`) oder bei unmöglicher Angabe (`ausl > gesamt`): `offen`. -/
+def mindestensHaelfte (ausl gesamt : Nat) : Wertung :=
+  if gesamt = 0 ∨ gesamt < ausl then .offen else Wertung.ofBool (decide (gesamt ≤ 2 * ausl))
 
 /-- Die Staatsangehörigkeit einer natürlichen Person (§ 2 Abs 7 lit a, § 3 Abs 1 und 3). -/
 inductive Staatsangehoerigkeit where
@@ -120,8 +122,12 @@ structure Gleichstellungsangaben where
   /-- § 3 Abs 2 Eingangssatz: nach dem Recht eines EU- oder EWR-Staats gegründet und satzungsmäßiger Sitz, Hauptverwaltung oder
       Hauptniederlassung in einem dieser Staaten (Tatsache). -/
   euEwrGruendungUndSitz : Bool
-  /-- § 3 Abs 2: Der Rechtserwerb erfolgt in Ausübung der Niederlassungs-, Dienstleistungs- oder Kapitalverkehrsfreiheit (Wertung). -/
-  freiheit : Wertung := .offen
+  /-- § 3 Abs 2 lit a: Der Rechtserwerb erfolgt in Ausübung der Niederlassungsfreiheit (Wertung). -/
+  niederlassung : Wertung := .offen
+  /-- § 3 Abs 2 lit b: in Ausübung des freien Dienstleistungsverkehrs (Wertung). -/
+  dienstleistung : Wertung := .offen
+  /-- § 3 Abs 2 lit c: in Ausübung der Kapitalverkehrsfreiheit (Wertung). -/
+  kapitalverkehr : Wertung := .offen
   /-- § 3 Abs 3: Gleichstellung „in sonstiger Weise“ aus Unionsrecht oder Staatsverträgen (Wertung). -/
   gleichstellungSonst : Wertung := .offen
   deriving DecidableEq, Repr
@@ -142,13 +148,19 @@ inductive Erwerber where
   | verein (sitzImAusland : Bool) (auslMitglieder mitglieder : Nat) (g : Gleichstellungsangaben)
   deriving DecidableEq, Repr
 
-/-- § 2 Abs 7 lit a bis e: Ist der Erwerber Ausländer (noch ohne die Gleichstellung nach § 3)? -/
-def istAuslaender : Erwerber → Bool
-  | .natuerlichePerson s => decide (s ≠ .oesterreich)
-  | .juristischePerson sitz a g _ => sitz || mindestensHaelfte a g
-  | .personengesellschaft sitz ag gs av v _ => sitz || mindestensHaelfte ag gs || mindestensHaelfte av v
-  | .stiftungOderFonds sitz av v ae e _ => sitz || mindestensHaelfte av v || mindestensHaelfte ae e
-  | .verein sitz am m _ => sitz || mindestensHaelfte am m
+/-- § 2 Abs 7 lit a bis e: Ist der Erwerber Ausländer (noch ohne die Gleichstellung nach § 3)? Die Tatbestände stehen mit „oder“. -/
+def istAuslaender : Erwerber → Wertung
+  | .natuerlichePerson s => Wertung.ofBool (decide (s ≠ .oesterreich))
+  | .juristischePerson sitz a g _ => Wertung.oder (.ofBool sitz) (mindestensHaelfte a g)
+  | .personengesellschaft sitz ag gs av v _ =>
+      Wertung.oder (.ofBool sitz) (Wertung.oder (mindestensHaelfte ag gs) (mindestensHaelfte av v))
+  | .stiftungOderFonds sitz av v ae e _ =>
+      Wertung.oder (.ofBool sitz) (Wertung.oder (mindestensHaelfte av v) (mindestensHaelfte ae e))
+  | .verein sitz am m _ => Wertung.oder (.ofBool sitz) (mindestensHaelfte am m)
+
+/-- § 3 Abs 2 lit a bis c: Der Rechtserwerb erfolgt in Ausübung „einer der folgenden Freiheiten“. -/
+def Gleichstellungsangaben.freiheit (g : Gleichstellungsangaben) : Wertung :=
+  Wertung.oder g.niederlassung (Wertung.oder g.dienstleistung g.kapitalverkehr)
 
 /-- § 3 Abs 2 und 3 für einen Verband: gleichgestellt, wenn die Gründung und der Sitz nach Abs 2 vorliegen **und** der Rechtserwerb in Ausübung
     einer Freiheit erfolgt, oder wenn sich das sonst aus Unionsrecht oder Staatsverträgen ergibt (Abs 3). Kleene-Verknüpfung. -/
@@ -162,40 +174,51 @@ def gleichgestelltPerson : Staatsangehoerigkeit → Wertung
   | .euEwr => .ja
   | .sonstige titel w => Wertung.oder (Wertung.ofBool titel) w
 
-/-- **Gilt für den Erwerb der 4. Abschnitt (Rechtserwerbe durch Ausländer)?** `ja`, wenn der Erwerber Ausländer nach § 2 Abs 7 und nicht nach § 3
-    gleichgestellt ist; `nein`, wenn er kein Ausländer oder gleichgestellt ist; `offen`, wenn es an einer offenen Wertung nach § 3 hängt. -/
+/-- § 3: Ist der Erwerber den österreichischen Staatsbürgern bzw. juristischen Personen gleichgestellt? -/
+def gleichgestellt : Erwerber → Wertung
+  | .natuerlichePerson s => gleichgestelltPerson s
+  | .juristischePerson _ _ _ g => g.gleichgestellt
+  | .personengesellschaft _ _ _ _ _ g => g.gleichgestellt
+  | .stiftungOderFonds _ _ _ _ _ g => g.gleichgestellt
+  | .verein _ _ _ g => g.gleichgestellt
+
+/-- **Gilt für den Erwerb der 4. Abschnitt (Rechtserwerbe durch Ausländer)?** Ausländer nach § 2 Abs 7 und nicht nach § 3
+    gleichgestellt (Kleene-Verknüpfung: steht eines der beiden fest dagegen, `nein`). -/
 def unterliegtAuslaenderrecht (e : Erwerber) : Wertung :=
-  if istAuslaender e then
-    Wertung.nicht (match e with
-      | .natuerlichePerson s => gleichgestelltPerson s
-      | .juristischePerson _ _ _ g => g.gleichgestellt
-      | .personengesellschaft _ _ _ _ _ g => g.gleichgestellt
-      | .stiftungOderFonds _ _ _ _ _ g => g.gleichgestellt
-      | .verein _ _ _ g => g.gleichgestellt)
-  else .nein
+  Wertung.und (istAuslaender e) (Wertung.nicht (gleichgestellt e))
 
 /-! ## Sätze -/
 
-/-- § 2 Abs 7: Grenze „mindestens zur Hälfte“ beidseitig: 2 von 4 und 3 von 5 genügen, 1 von 4 und 2 von 5 nicht, 0 von 0 nicht. -/
+/-- § 2 Abs 7: Grenze „mindestens zur Hälfte“ beidseitig: 2 von 4 und 3 von 5 genügen, 1 von 4 und 2 von 5 nicht; 0 von 0 ist offen. -/
 theorem haelfte_grenze :
-    mindestensHaelfte 2 4 = true ∧ mindestensHaelfte 1 4 = false ∧ mindestensHaelfte 3 5 = true ∧
-    mindestensHaelfte 2 5 = false ∧ mindestensHaelfte 0 0 = false := by decide
+    mindestensHaelfte 2 4 = .ja ∧ mindestensHaelfte 1 4 = .nein ∧ mindestensHaelfte 3 5 = .ja ∧
+    mindestensHaelfte 2 5 = .nein ∧ mindestensHaelfte 0 0 = .offen ∧ mindestensHaelfte 5 4 = .offen := by decide
 
-/-- Monotonie: Je mehr ausländischer Anteil, desto eher „mindestens zur Hälfte“ (für jede Gesamtzahl). -/
-theorem haelfte_mono (a a' g : Nat) (h : a ≤ a') (hm : mindestensHaelfte a g = true) :
-    mindestensHaelfte a' g = true := by
-  simp only [mindestensHaelfte, decide_eq_true_eq] at *
-  omega
+/-- Monotonie: Je mehr ausländischer Anteil (höchstens die Gesamtzahl), desto eher „mindestens zur Hälfte“. -/
+theorem haelfte_mono (a a' g : Nat) (h : a ≤ a') (h' : a' ≤ g) (hm : mindestensHaelfte a g = .ja) :
+    mindestensHaelfte a' g = .ja := by
+  unfold mindestensHaelfte at *
+  split at hm
+  · cases hm
+  · rw [ite_eq_right (by omega)]
+    simp only [Wertung.ofBool] at hm ⊢
+    split at hm
+    · rename_i hd
+      rw [decide_eq_true_eq] at hd
+      rw [decide_eq_true (by omega)]
+    · cases hm
+
+example : mindestensHaelfte 4 6 = .ja := haelfte_mono 3 4 6 (by omega) (by omega) (by decide)
 
 /-- Österreichische Staatsbürger sind nie Ausländer und unterliegen nie dem Ausländerrecht (§ 2 Abs 7 lit a). -/
 theorem oesterreicher_nie :
-    istAuslaender (.natuerlichePerson .oesterreich) = false ∧
+    istAuslaender (.natuerlichePerson .oesterreich) = .nein ∧
     unterliegtAuslaenderrecht (.natuerlichePerson .oesterreich) = .nein := by decide
 
 /-- § 2 Abs 7 lit a und § 3 Abs 1: Der EU- oder EWR-Bürger ist Ausländer (lit a), aber nach § 3 Abs 1 gleichgestellt: Das Ausländerrecht gilt für
     ihn nicht. -/
 theorem eu_buerger_ist_auslaender_aber_gleichgestellt :
-    istAuslaender (.natuerlichePerson .euEwr) = true ∧
+    istAuslaender (.natuerlichePerson .euEwr) = .ja ∧
     unterliegtAuslaenderrecht (.natuerlichePerson .euEwr) = .nein := by decide
 
 /-- § 3 Abs 1: Der Titel „Artikel 50 EUV“ stellt gleich, wie auch immer die Wertung zu Abs 3 ausgeht (feststehend schlägt offen). -/
@@ -210,58 +233,69 @@ theorem drittstaat_wertung_entscheidet :
     unterliegtAuslaenderrecht (.natuerlichePerson (.sonstige false .ja)) = .nein ∧
     unterliegtAuslaenderrecht (.natuerlichePerson (.sonstige false .offen)) = .offen := by decide
 
-/-- **Satz zur Rechtsprechung (Anwendung; VwGH 29. 1. 2026, Ra 2024/11/0163):** Der drittstaatsangehörige Ehegatte einer Österreicherin ist nach der Richtlinie
-    2004/38/EG nicht nach § 3 Abs 3 gleichgestellt; das Modell trägt das als Wertung `nein` ein, und der 4. Abschnitt gilt für ihn. Das ist
-    der Befund des Gerichts für den entschiedenen Sachverhalt (Anwendung auf andere Gleichstellungsquellen offen). -/
-theorem ehegatte_einer_oesterreicherin_nicht_gleichgestellt :
-    unterliegtAuslaenderrecht (.natuerlichePerson (.sonstige false .nein)) = .ja := by decide
-
 /-- § 2 Abs 7 lit b: Eine inländische GmbH, deren Stammkapital zur Hälfte (50 von 100 Anteilen) Ausländern gehört, ist Ausländer; bei 49 von 100
     nicht. Ohne Gleichstellung gilt das Ausländerrecht. -/
 theorem gmbh_haelfte_beidseitig :
-    let g : Gleichstellungsangaben := { euEwrGruendungUndSitz := false, freiheit := .nein, gleichstellungSonst := .nein }
-    istAuslaender (.juristischePerson false 50 100 g) = true ∧
+    let g : Gleichstellungsangaben := { euEwrGruendungUndSitz := false, niederlassung := .nein, dienstleistung := .nein, kapitalverkehr := .nein, gleichstellungSonst := .nein }
+    istAuslaender (.juristischePerson false 50 100 g) = .ja ∧
     unterliegtAuslaenderrecht (.juristischePerson false 50 100 g) = .ja ∧
-    istAuslaender (.juristischePerson false 49 100 g) = false ∧
+    istAuslaender (.juristischePerson false 49 100 g) = .nein ∧
     unterliegtAuslaenderrecht (.juristischePerson false 49 100 g) = .nein := by decide
 
 /-- § 2 Abs 7 lit c: Eine Personengesellschaft mit inländischem Sitz ist schon Ausländer, wenn nur das Gesellschaftsvermögen zur Hälfte
     Ausländern gehört, auch wenn die Gesellschafter mehrheitlich Österreicher sind (die drei Tatbestände stehen mit „oder“). -/
 theorem personengesellschaft_vermoegen_genuegt :
-    let g : Gleichstellungsangaben := { euEwrGruendungUndSitz := false, freiheit := .nein, gleichstellungSonst := .nein }
-    istAuslaender (.personengesellschaft false 1 4 50 100 g) = true := by decide
+    let g : Gleichstellungsangaben := { euEwrGruendungUndSitz := false, niederlassung := .nein, dienstleistung := .nein, kapitalverkehr := .nein, gleichstellungSonst := .nein }
+    istAuslaender (.personengesellschaft false 1 4 50 100 g) = .ja := by decide
 
-/-- § 3 Abs 2: Eine Gesellschaft mit Gründung und Sitz in der EU, die in Ausübung der Niederlassungsfreiheit erwirbt, ist gleichgestellt (Ausländerrecht
-    gilt nicht); bleibt die Ausübung einer Freiheit offen, bleibt auch das Ergebnis offen. -/
+/-- § 3 Abs 2: Eine Gesellschaft mit Gründung und Sitz in der EU, die in Ausübung **einer** der Freiheiten (hier: Kapitalverkehr) erwirbt,
+    ist gleichgestellt; bleibt die Ausübung offen, bleibt auch das Ergebnis offen. -/
 theorem verband_freiheit :
-    let g : Gleichstellungsangaben := { euEwrGruendungUndSitz := true, freiheit := .ja, gleichstellungSonst := .nein }
-    let h : Gleichstellungsangaben := { g with freiheit := .offen }
+    let g : Gleichstellungsangaben := { euEwrGruendungUndSitz := true, niederlassung := .nein, dienstleistung := .nein, kapitalverkehr := .ja, gleichstellungSonst := .nein }
+    let h : Gleichstellungsangaben := { g with kapitalverkehr := .offen }
     unterliegtAuslaenderrecht (.juristischePerson true 1 1 g) = .nein ∧
     unterliegtAuslaenderrecht (.juristischePerson true 1 1 h) = .offen := by decide
 
-/-- **Satz zur Rechtsprechung (VfGH 18. 6. 2019, G 216/2018; entfaltet § 3 Abs 2):** Bei einer EU- oder EWR-Gesellschaft, die in Ausübung einer Grundfreiheit erwirbt, spielt der Anteil der
-    Drittstaatsangehörigen keine Rolle: Für jeden ausländischen Anteil und jede Gesamtzahl gilt das Ausländerrecht nicht. -/
-theorem eu_verband_beteiligung_egal (ausl gesamt : Nat) :
-    let g : Gleichstellungsangaben := { euEwrGruendungUndSitz := true, freiheit := .ja, gleichstellungSonst := .nein }
-    unterliegtAuslaenderrecht (.juristischePerson true ausl gesamt g) = .nein := by
-  simp [unterliegtAuslaenderrecht, istAuslaender, Gleichstellungsangaben.gleichgestellt, Wertung.oder, Wertung.und,
-    Wertung.ofBool, Wertung.nicht]
+/-- **Satz zur Rechtsprechung (VfGH 18. 6. 2019, G 216/2018):** Gehört die Gesellschaft mindestens zur Hälfte Ausländern, unterliegt sie
+    mit Sitz im Inland (ohne Gleichstellung nach Abs 3) dem Ausländerrecht; dieselbe Beteiligung an einer EU- oder EWR-Gesellschaft, die
+    in Ausübung der Niederlassungsfreiheit erwirbt, führt nicht dazu (für jede Beteiligung ab der Hälfte). -/
+theorem eu_und_inland_ungleich (ausl gesamt : Nat) (h : mindestensHaelfte ausl gesamt = .ja) :
+    let inland : Gleichstellungsangaben := { euEwrGruendungUndSitz := false, niederlassung := .ja, dienstleistung := .nein, kapitalverkehr := .nein, gleichstellungSonst := .nein }
+    let eu : Gleichstellungsangaben := { inland with euEwrGruendungUndSitz := true }
+    unterliegtAuslaenderrecht (.juristischePerson false ausl gesamt inland) = .ja ∧
+    unterliegtAuslaenderrecht (.juristischePerson true ausl gesamt eu) = .nein := by
+  simp [unterliegtAuslaenderrecht, istAuslaender, gleichgestellt, Gleichstellungsangaben.gleichgestellt,
+    Gleichstellungsangaben.freiheit, h, Wertung.oder, Wertung.und, Wertung.ofBool, Wertung.nicht]
 
-/-- **Satz zur Rechtsprechung (VfGH 18. 6. 2019, G 299/2018; entfaltet § 3 Abs 2):** Bei einem Verein aus dem EU- oder EWR-Ausland, der in Ausübung einer Grundfreiheit erwirbt, kommt es auf die
-    Staatsangehörigkeit der Mitglieder nicht an (für jede Mitgliederzahl). -/
+example := eu_und_inland_ungleich 60 100 (by decide)
+
+/-- **Ausgewiesen (entfaltet § 3 Abs 2; so beschreibt G 216/2018 die Rechtslage):** Bei einer EU- oder EWR-Gesellschaft, die in Ausübung
+    einer Grundfreiheit erwirbt, spielt die Beteiligung keine Rolle. -/
+theorem eu_verband_beteiligung_egal (ausl gesamt : Nat) :
+    let g : Gleichstellungsangaben := { euEwrGruendungUndSitz := true, niederlassung := .ja, dienstleistung := .nein, kapitalverkehr := .nein, gleichstellungSonst := .nein }
+    unterliegtAuslaenderrecht (.juristischePerson true ausl gesamt g) = .nein := by
+  simp [unterliegtAuslaenderrecht, istAuslaender, gleichgestellt, Gleichstellungsangaben.gleichgestellt,
+    Gleichstellungsangaben.freiheit, Wertung.oder, Wertung.und, Wertung.ofBool, Wertung.nicht]
+
+example := eu_verband_beteiligung_egal 90 100
+
+/-- **Ausgewiesen (entfaltet § 3 Abs 2; so beschreibt G 299/2018 die Rechtslage):** Bei einem Verein aus dem EU- oder EWR-Ausland, der in
+    Ausübung einer Grundfreiheit erwirbt, kommt es auf die Staatsangehörigkeit der Mitglieder nicht an. -/
 theorem eu_verein_mitglieder_egal (ausl mitglieder : Nat) :
-    let g : Gleichstellungsangaben := { euEwrGruendungUndSitz := true, freiheit := .ja, gleichstellungSonst := .nein }
+    let g : Gleichstellungsangaben := { euEwrGruendungUndSitz := true, niederlassung := .ja, dienstleistung := .nein, kapitalverkehr := .nein, gleichstellungSonst := .nein }
     unterliegtAuslaenderrecht (.verein true ausl mitglieder g) = .nein := by
-  simp [unterliegtAuslaenderrecht, istAuslaender, Gleichstellungsangaben.gleichgestellt, Wertung.oder, Wertung.und,
-    Wertung.ofBool, Wertung.nicht]
+  simp [unterliegtAuslaenderrecht, istAuslaender, gleichgestellt, Gleichstellungsangaben.gleichgestellt,
+    Gleichstellungsangaben.freiheit, Wertung.oder, Wertung.und, Wertung.ofBool, Wertung.nicht]
+
+example := eu_verein_mitglieder_egal 9 10
 
 /-- § 2 Abs 7 lit c bis e: Personengesellschaft (Gesellschafter 2 von 4 ja, 1 von 4 nein, wenn auch das Vermögen unter der Hälfte liegt), Stiftung (Erträgnisse 1 von 2), Verein (50 von 100 ja,
     49 von 100 nein); Verband mit Sitz im Ausland, aber ohne Gründung nach EU- oder EWR-Recht: Ausländerrecht gilt; Gleichstellung nach Abs 3 für den Verband wirkt. -/
 theorem verbaende_beispiele :
-    let g : Gleichstellungsangaben := { euEwrGruendungUndSitz := false, freiheit := .nein, gleichstellungSonst := .nein }
-    istAuslaender (.personengesellschaft false 2 4 0 100 g) = true ∧ istAuslaender (.personengesellschaft false 1 4 49 100 g) = false ∧
-    istAuslaender (.stiftungOderFonds false 0 100 1 2 g) = true ∧ istAuslaender (.stiftungOderFonds false 49 100 0 2 g) = false ∧
-    istAuslaender (.verein false 50 100 g) = true ∧ istAuslaender (.verein false 49 100 g) = false ∧
+    let g : Gleichstellungsangaben := { euEwrGruendungUndSitz := false, niederlassung := .nein, dienstleistung := .nein, kapitalverkehr := .nein, gleichstellungSonst := .nein }
+    istAuslaender (.personengesellschaft false 2 4 0 100 g) = .ja ∧ istAuslaender (.personengesellschaft false 1 4 49 100 g) = .nein ∧
+    istAuslaender (.stiftungOderFonds false 0 100 1 2 g) = .ja ∧ istAuslaender (.stiftungOderFonds false 49 100 0 2 g) = .nein ∧
+    istAuslaender (.verein false 50 100 g) = .ja ∧ istAuslaender (.verein false 49 100 g) = .nein ∧
     unterliegtAuslaenderrecht (.juristischePerson true 0 100 g) = .ja ∧
     unterliegtAuslaenderrecht (.juristischePerson true 0 100 { g with gleichstellungSonst := .ja }) = .nein ∧
     unterliegtAuslaenderrecht (.juristischePerson true 0 100 { g with gleichstellungSonst := .offen }) = .offen := by decide
