@@ -142,7 +142,7 @@ Weitere Treffer unter § 382e und § 382d sind oben schon geführt (§ 382b). RS
 
 **Annahmen:**
 
-* **Übergangsrecht:** §§ 378 bis 402 gelten in der geltenden Fassung nur, wenn der Antrag auf die einstweilige Verfügung nach dem 30. Juni 2021 bei Gericht eingelangt ist (§ 502 Abs 7 EO, `Uebergang502`). `anordnung382b`, `anordnung382c` und `anordnung382dNach` prüfen das, die übrigen Funktionen setzen es voraus. Für ältere Anträge gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
+* **Übergangsrecht:** §§ 378 bis 402 gelten in der geltenden Fassung nur, wenn der Antrag auf die einstweilige Verfügung nach dem 30. Juni 2021 bei Gericht eingelangt ist (§ 502 Abs 7 EO, `Uebergang502`). `anordnung382b`, `anordnung382c` und `anordnung382dNach` prüfen das am Tag des Antrags. `gilt382eNach`, `gilt382e` und `verlaengerung382e` kennen nur den Beginn der Verfügung: Liegt er vor dem 1. Juli 2021, war auch der Antrag alt (‚nicht geregelt‘); liegt er danach, setzen sie einen neuen Antrag voraus. Ob ein neuer Verlängerungsantrag zu einer alten Verfügung schon dem geltenden Recht folgt, sagt § 502 Abs 7 nicht: `offen`, soweit das geltende Recht etwas ergibt (`verlaengerung382e_stichtag`). `laeuft382eNach` rechnet nur die Frist, die übrigen Funktionen setzen einen neuen Antrag voraus. Für ältere Anträge gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: ‚hat … aufzutragen‘ = Pflicht (‚besteht‘); ‚auf Antrag‘ = notwendig (ohne Antrag ‚ausgeschlossen‘); ‚wenn‘ ohne ‚nur‘ = hinreichend; ‚soweit dem nicht … zuwiderlaufen‘ = feste Ausnahme (‚ausgeschlossen‘ je Mittel); ‚kann … längstens‘ = Befugnis innerhalb der Höchstdauer, darüber ‚ausgeschlossen‘.
 * Die Dauer wird in ganzen Monaten angeordnet; der letzte Tag ist der Tag gleicher Zahl nach den Monaten (`Grundlagen.Datum.plusMonate`, so auch 7 Ob 157/07z: verkündet am 4. Dezember, drei Monate, letzter Tag 4. März). Andere Dauern (Wochen, Tage) sind nicht gerechnet.
 * Antrag, Tage, Eingriffsstand, Art des Hauptverfahrens und gemeinsame Erlassung sind Tatsachen; Verhalten (außer Angriff und Drohung), Unzumutbarkeit, Wohnbedürfnis, Interessen, Rechtswidrigkeit, Zweckgerechtheit, Zweck der Verlängerung und Wegfall der Voraussetzungen sind Wertungen.
@@ -152,7 +152,7 @@ Weitere Treffer unter § 382e und § 382d sind oben schon geführt (§ 382b). RS
 
 `tools/mutiere.py`: 74 Mutanten, 50 gültig, 49 getötet, 1 überlebt, 24 ungültig (Fehler in einer Definition). Überlebend und gleichwertig: in `gilt382eNach` die Vertauschung von `beide5b bis nurDauer`, denn `beide5b` ist in seinen Argumenten symmetrisch. Handmutanten (7 von 7 getötet) für die Definitionen ohne gültigen Mutanten (`genehmigung382cNach`, `mittel382d`, `ablauf382e`, `letzterTag382eNach`) und für Anspruch und Gefahr in `anordnung382dNach`. Zwei weitere an `gilt382eNach` (Verbot bis zum verschobenen Ende, Einleitung nur bis zum rechnerischen) brechen `gilt382e_nach_ende` und `gilt382e_sichten`. `le_verschiebeP382e` und `le_ende_frueh382e` brechen unter keinem Mutanten dieses Moduls: sie sind Hilfssätze über Funktionen aus `Grundlagen.Fristende`.
 
-Übergangsrecht ergänzt (22. Dezember 2026), nur `anordnung382b`, `anordnung382c`, `anordnung382dNach`: 5 Mutanten, 5 gültig, 5 getötet, 0 überlebt, 0 ungültig. Drei Handmutanten am Stichtag: getötet.
+Übergangsrecht ergänzt (22. Dezember 2026), nur `anordnung382b`, `anordnung382c`, `anordnung382dNach`: 5 Mutanten, 5 gültig, 5 getötet, 0 überlebt, 0 ungültig. Drei Handmutanten am Stichtag: getötet. Nach dem Review `gilt382eNach`, `gilt382e`, `verlaengerung382e`: 41 Mutanten, 28 gültig, 27 getötet, 1 überlebt (`beide5b` vertauscht, gleichwertig), 13 ungültig. Vier Handmutanten am Stichtag brechen `verlaengerung382e_stichtag`.
 
 ## Nicht modelliert
 
@@ -319,7 +319,7 @@ def hauptsache382e (a : Art) (gemeinsamMit382b : Bool) (h : Hauptsache) : Ausgan
   | .allgemein => if gemeinsamMit382b then (if istHauptsache382b h then .besteht else .ausgeschlossen) else .nichtGeregelt
   | .privatsphaere => .nichtGeregelt
 
-/-- **§ 382e Abs 1 bis 4 (je Sicht):** Gilt die Verfügung an diesem Tag? Bis zum letzten Tag der Dauer ja; danach nein, auch wenn das Ende auf einen freien Tag fällt (das Verbot endet mit dem bestimmten Zeitpunkt, 7 Ob 157/07z). Hat das Gericht **zusätzlich** den rechtskräftigen Abschluss des Hauptverfahrens festgesetzt (Abs 3) und ist dieses anhängig oder binnen der angeordneten Dauer eingeleitet, gilt sie bis dahin; endet das Verfahren vor der Dauer oder ist der Tag der des Abschlusses, ist es offen. Ein vor dem Beginn der Verfügung abgeschlossenes Verfahren ist nicht ‚anhängig‘ und zählt nicht. Die Verschiebung auf den nächsten Werktag nach der **Rechtsprechung** gilt nur für die Einleitung des Verfahrens (`letzterTag382eNach`), eine Handlung. Ein Verfahren, für das Abs 4 nichts sagt, lässt nach Ablauf offen. Tag vor dem Beginn, Dauer null oder Abschluss vor der Einleitung: none.
+/-- **§ 382e Abs 1 bis 4 (je Sicht):** Gilt die Verfügung an diesem Tag? Bis zum letzten Tag der Dauer ja; danach nein, auch wenn das Ende auf einen freien Tag fällt (das Verbot endet mit dem bestimmten Zeitpunkt, 7 Ob 157/07z). Hat das Gericht **zusätzlich** den rechtskräftigen Abschluss des Hauptverfahrens festgesetzt (Abs 3) und ist dieses anhängig oder binnen der angeordneten Dauer eingeleitet, gilt sie bis dahin; endet das Verfahren vor der Dauer oder ist der Tag der des Abschlusses, ist es offen. Ein vor dem Beginn der Verfügung abgeschlossenes Verfahren ist nicht ‚anhängig‘ und zählt nicht. Die Verschiebung auf den nächsten Werktag nach der **Rechtsprechung** gilt nur für die Einleitung des Verfahrens (`letzterTag382eNach`), eine Handlung. Ein Verfahren, für das Abs 4 nichts sagt, lässt nach Ablauf offen. Tag vor dem Beginn, Dauer null oder Abschluss vor der Einleitung: none. Beginn vor dem 1. Juli 2021: der Antrag war alt, ‚nicht geregelt‘ (§ 502 Abs 7).
     * @key p382e/abs3
     * @key p382e/abs4 -/
 def gilt382eNach (s : Sicht5b) (k : Fristkalender) (a : Art) (gemeinsamMit382b : Bool) (beginn : KalenderTag) (monate : Nat)
@@ -328,7 +328,7 @@ def gilt382eNach (s : Sicht5b) (k : Fristkalender) (a : Art) (gemeinsamMit382b :
   if tag.val.toTag < beginn.val.toTag || monate = 0 then none else
     let inDauer : Bool := tag.val.toTag ≤ ablauf382e beginn monate
     let nurDauer : Ausgang := if inDauer then .besteht else .ausgeschlossen
-    some <|
+    some <| nach502 (.verfuegungsantrag beginn) <|
     match abschlussFestgesetzt, verfahren.filter (fun v => !v.abschluss.any (fun ab => ab.val.toTag < beginn.val.toTag)) with
     | true, some v =>
       let bis : Ausgang := match v.abschluss with
@@ -354,21 +354,24 @@ def gilt382e (k : Fristkalender) (a : Art) (gemeinsamMit382b : Bool) (beginn : K
   (gilt382eNach .wortlaut k a gemeinsamMit382b beginn monate abschlussFestgesetzt verfahren tag).bind fun x =>
     (gilt382eNach .rechtsprechung k a gemeinsamMit382b beginn monate abschlussFestgesetzt verfahren tag).map (beide5b x)
 
-/-- **§ 382e mit §§ 382b bis 382d (Verlängerung, je Sicht):** Ist die Befristung zu verlängern? Der **Wortlaut** sagt nichts. Nach der **Rechtsprechung**: auf Antrag, der innerhalb der Verfügungsfrist gestellt ist (7 Ob 157/07z), wenn der Zweck nicht erreicht wurde (OGH RS0005534, RS0005613); nicht, wenn die Klage verspätet oder beim unzuständigen Gericht eingebracht und zurückgewiesen wurde (RS0005534) oder die Voraussetzungen offenkundig weggefallen sind (RS0005613, Wertung). Antrag vor dem Beginn oder Dauer null: none.
+/-- **§ 382e mit §§ 382b bis 382d (Verlängerung, je Sicht):** Ist die Befristung zu verlängern? Der **Wortlaut** sagt nichts. Nach der **Rechtsprechung**: auf Antrag, der innerhalb der Verfügungsfrist gestellt ist (7 Ob 157/07z), wenn der Zweck nicht erreicht wurde (OGH RS0005534, RS0005613); nicht, wenn die Klage verspätet oder beim unzuständigen Gericht eingebracht und zurückgewiesen wurde (RS0005534) oder die Voraussetzungen offenkundig weggefallen sind (RS0005613, Wertung). Beginn vor dem 1. Juli 2021 (§ 502 Abs 7): ohne oder mit altem Verlängerungsantrag ‚nicht geregelt‘; mit neuem `offen`, wo das geltende Recht etwas ergibt. Antrag vor dem Beginn oder Dauer null: none.
     * @key p382e/abs2/satz2 -/
 def verlaengerung382e (s : Sicht5b) (k : Fristkalender) (beginn : KalenderTag) (monate : Nat) (antrag : Option KalenderTag)
     (zweckNichtErreicht voraussetzungenEntfallen : Wertung) (klageZurueckgewiesen : Bool) : Option Ausgang :=
   if monate = 0 || antrag.any (fun t => t.val.toTag < beginn.val.toTag) then none
-  else some <| match s with
-    | .wortlaut => .nichtGeregelt
-    | .rechtsprechung => match antrag with
-      | none => .ausgeschlossen
-      | some t =>
-        ausschlussUeber44
-          (Wertung.oder (Wertung.ofBool klageZurueckgewiesen)
-            (Wertung.oder voraussetzungenEntfallen
-              (Wertung.nicht ((letzterTag382eNach .rechtsprechung k beginn monate).rechtzeitig t.val.toTag))))
-          (folgeWenn zweckNichtErreicht)
+  else
+    let geltend : Ausgang := match s with
+      | .wortlaut => .nichtGeregelt
+      | .rechtsprechung => match antrag with
+        | none => .ausgeschlossen
+        | some t =>
+          ausschlussUeber44
+            (Wertung.oder (Wertung.ofBool klageZurueckgewiesen)
+              (Wertung.oder voraussetzungenEntfallen
+                (Wertung.nicht ((letzterTag382eNach .rechtsprechung k beginn monate).rechtzeitig t.val.toTag))))
+            (folgeWenn zweckNichtErreicht)
+    some (if nachStichtag502 beginn then geltend
+      else if antrag.any nachStichtag502 && geltend ≠ .nichtGeregelt then .offen else .nichtGeregelt)
 
 /-! ## Sätze -/
 
@@ -599,11 +602,11 @@ theorem gilt382eNach_beispiele :
     gilt382eNach .wortlaut argKalender .wohnung false (kt 2026 2 1) 6 true (some ⟨.scheidung, kt 2025 5 1, some (kt 2026 1 31)⟩) (kt 2026 6 1) = some .besteht ∧
     gilt382eNach .wortlaut argKalender .wohnung false (kt 2026 2 1) 6 true (some ⟨.scheidung, kt 2025 5 1, some (kt 2026 2 1)⟩) (kt 2026 6 1) = some .offen := by decide +kernel
 
-/-- **§ 382e (für alle Sichten, Kalender, Arten, Beginne und Dauern):** Ohne ein Verfahren in der Hauptsache gilt das Verbot nach dem rechnerischen letzten Tag nicht mehr, gleich ob dieser auf einen freien Tag fällt. -/
+/-- **§ 382e (für alle Sichten, Kalender, Arten, Dauern und Beginne ab 1. Juli 2021):** Ohne ein Verfahren in der Hauptsache gilt das Verbot nach dem rechnerischen letzten Tag nicht mehr, gleich ob dieser auf einen freien Tag fällt. -/
 theorem gilt382e_nach_ende (s : Sicht5b) (k : Fristkalender) (a : Art) (g f : Bool) (b t : KalenderTag) (m : Nat)
-    (hm : m ≠ 0) (hb : b.val.toTag ≤ t.val.toTag) (h : ablauf382e b m < t.val.toTag) :
+    (hs : nachStichtag502 b = true) (hm : m ≠ 0) (hb : b.val.toTag ≤ t.val.toTag) (h : ablauf382e b m < t.val.toTag) :
     gilt382eNach s k a g b m f none t = some .ausgeschlossen := by
-  cases f <;> simp [gilt382eNach, hm, Nat.not_lt.2 hb, Nat.not_le.2 h]
+  cases f <;> simp [gilt382eNach, nach502, anwendbar502, hs, hm, Nat.not_lt.2 hb, Nat.not_le.2 h]
 
 /-- **§ 382e mit 7 Ob 157/07z (Sichten):** Sechs Monate ab 1. 2. 2026 enden am Samstag, 1. 8.; ab Sonntag, 2. 8., gilt das Verbot in beiden Sichten nicht mehr, obwohl ein Verlängerungsantrag am Montag, 3. 8., nach der Rechtsprechung noch rechtzeitig ist. Ein am Montag, 3. 8., eingeleitetes Verfahren zählt nach dem Wortlaut nicht, nach der Rechtsprechung schon. -/
 theorem gilt382e_sichten :
@@ -618,19 +621,29 @@ theorem gilt382e_sichten :
     gilt382e argKalender .wohnung false (kt 2026 2 1) 6 true (some musterScheidung382e) (kt 2026 1 31) = none ∧
     gilt382e argKalender .allgemein true (kt 2026 2 1) 6 true (some musterScheidung382e) (kt 2026 9 1) = some .besteht := by decide +kernel
 
-/-- **§ 382e (Verlängerung, Beispiele):** Nach der Rechtsprechung auf rechtzeitigen Antrag, wenn der Zweck nicht erreicht ist; ohne Antrag, mit verspätetem Antrag, bei zurückgewiesener Klage oder weggefallenen Voraussetzungen nicht; bei erreichtem Zweck nichts geregelt. Der Wortlaut schweigt. -/
+/-- **§ 382e (Verlängerung, Beispiele):** Sechs Monate ab 1. 2. 2026 enden am Samstag, 1. 8. 2026; der Antrag ist bis Montag, 3. 8., rechtzeitig. Nach der Rechtsprechung auf rechtzeitigen Antrag, wenn der Zweck nicht erreicht ist; ohne Antrag, mit verspätetem Antrag, bei zurückgewiesener Klage oder weggefallenen Voraussetzungen nicht; bei erreichtem Zweck nichts geregelt. Der Wortlaut schweigt. -/
 theorem verlaengerung382e_beispiele :
-    verlaengerung382e .rechtsprechung argKalender (kt 2006 12 4) 3 (some (kt 2007 3 5)) .ja .nein false = some .besteht ∧
-    verlaengerung382e .rechtsprechung argKalender (kt 2006 12 4) 3 (some (kt 2007 3 6)) .ja .nein false = some .ausgeschlossen ∧
-    verlaengerung382e .rechtsprechung argKalender (kt 2006 12 4) 3 none .ja .nein false = some .ausgeschlossen ∧
-    verlaengerung382e .rechtsprechung argKalender (kt 2006 12 4) 3 (some (kt 2007 3 1)) .ja .nein true = some .ausgeschlossen ∧
-    verlaengerung382e .rechtsprechung argKalender (kt 2006 12 4) 3 (some (kt 2007 3 1)) .ja .ja false = some .ausgeschlossen ∧
-    verlaengerung382e .rechtsprechung argKalender (kt 2006 12 4) 3 (some (kt 2007 3 1)) .nein .nein false = some .nichtGeregelt ∧
-    verlaengerung382e .rechtsprechung argKalender (kt 2006 12 4) 3 (some (kt 2007 3 1)) .offen .nein false = some .offen ∧
-    verlaengerung382e .rechtsprechung argKalender (kt 2006 12 4) 3 (some (kt 2007 3 1)) .ja .offen false = some .offen ∧
-    verlaengerung382e .wortlaut argKalender (kt 2006 12 4) 3 (some (kt 2007 3 1)) .ja .nein false = some .nichtGeregelt ∧
-    verlaengerung382e .rechtsprechung argKalender (kt 2006 12 4) 3 (some (kt 2006 12 3)) .ja .nein false = none ∧
-    verlaengerung382e .rechtsprechung argKalender (kt 2006 12 4) 0 none .ja .nein false = none ∧
-    verlaengerung382e .rechtsprechung argKalender (kt 2006 12 4) 3 (some (kt 2006 12 4)) .ja .nein false = some .besteht := by decide +kernel
+    verlaengerung382e .rechtsprechung argKalender (kt 2026 2 1) 6 (some (kt 2026 8 3)) .ja .nein false = some .besteht ∧
+    verlaengerung382e .rechtsprechung argKalender (kt 2026 2 1) 6 (some (kt 2026 8 4)) .ja .nein false = some .ausgeschlossen ∧
+    verlaengerung382e .rechtsprechung argKalender (kt 2026 2 1) 6 none .ja .nein false = some .ausgeschlossen ∧
+    verlaengerung382e .rechtsprechung argKalender (kt 2026 2 1) 6 (some (kt 2026 7 1)) .ja .nein true = some .ausgeschlossen ∧
+    verlaengerung382e .rechtsprechung argKalender (kt 2026 2 1) 6 (some (kt 2026 7 1)) .ja .ja false = some .ausgeschlossen ∧
+    verlaengerung382e .rechtsprechung argKalender (kt 2026 2 1) 6 (some (kt 2026 7 1)) .nein .nein false = some .nichtGeregelt ∧
+    verlaengerung382e .rechtsprechung argKalender (kt 2026 2 1) 6 (some (kt 2026 7 1)) .offen .nein false = some .offen ∧
+    verlaengerung382e .rechtsprechung argKalender (kt 2026 2 1) 6 (some (kt 2026 7 1)) .ja .offen false = some .offen ∧
+    verlaengerung382e .wortlaut argKalender (kt 2026 2 1) 6 (some (kt 2026 7 1)) .ja .nein false = some .nichtGeregelt ∧
+    verlaengerung382e .rechtsprechung argKalender (kt 2026 2 1) 6 (some (kt 2026 1 31)) .ja .nein false = none ∧
+    verlaengerung382e .rechtsprechung argKalender (kt 2026 2 1) 0 none .ja .nein false = none ∧
+    verlaengerung382e .rechtsprechung argKalender (kt 2026 2 1) 6 (some (kt 2026 2 1)) .ja .nein false = some .besteht := by decide +kernel
+
+/-- **Grenze des § 502 Abs 7 bei § 382e:** Verfügung mit Beginn am 30. Juni 2021, also auf alten Antrag: Dauer und Verlängerung ‚nicht geregelt‘; mit Verlängerungsantrag vom 1. Juli 2021 `offen`, im Wortlaut weiter ‚nicht geregelt‘. Beginn am 1. Juli 2021: geltendes Recht. -/
+theorem verlaengerung382e_stichtag :
+    gilt382eNach .rechtsprechung argKalender .wohnung false (kt 2021 6 30) 6 false none (kt 2021 7 5) = some .nichtGeregelt ∧
+    gilt382eNach .rechtsprechung argKalender .wohnung false (kt 2021 7 1) 6 false none (kt 2021 7 5) = some .besteht ∧
+    verlaengerung382e .rechtsprechung argKalender (kt 2021 6 30) 6 none .ja .nein false = some .nichtGeregelt ∧
+    verlaengerung382e .rechtsprechung argKalender (kt 2021 6 30) 6 (some (kt 2021 6 30)) .ja .nein false = some .nichtGeregelt ∧
+    verlaengerung382e .rechtsprechung argKalender (kt 2021 6 30) 6 (some (kt 2021 7 1)) .ja .nein false = some .offen ∧
+    verlaengerung382e .wortlaut argKalender (kt 2021 6 30) 6 (some (kt 2021 7 1)) .ja .nein false = some .nichtGeregelt ∧
+    verlaengerung382e .rechtsprechung argKalender (kt 2021 7 1) 6 (some (kt 2021 7 5)) .ja .nein false = some .besteht := by decide +kernel
 
 end AustrianLawLean.EO.Gewaltschutz382b
