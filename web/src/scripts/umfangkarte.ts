@@ -6,8 +6,9 @@
  *  formal erfassten Gruppe im Modell (`stand/` nennt sie nicht; tools/gruppen_erfasst.py). */
 type Gesetz = [string, string, string, number, number, string, number];
 interface Anteil { x: number; n: number }
-/** `z`: beide Anteile (tools/katalog.py), `k`: "Kreis|Gesetzesnummer" → [Zahl, Art] der eingestuften Kataloge und Vordrucke. */
-interface Daten { stand: string | null; gesetze: Gesetz[]; d?: Record<string, string>; z: { alle: Anteil; gehalt: Anteil }; k: Record<string, [number, 'katalog' | 'vordruck']> }
+/** `z`: beide Anteile (tools/katalog.py), `o`: was der Regelungsgehalt nicht zählt, `k`: "Kreis|Gesetzesnummer" → je eingestuftem
+ *  Katalog oder Vordruck [Zahl, Art, geschätzt]. */
+interface Daten { stand: string | null; gesetze: Gesetz[]; d?: Record<string, string>; z: { alle: Anteil; gehalt: Anteil }; o: string; k: Record<string, [number, 'katalog' | 'vordruck', boolean][]> }
 type Kasten = [number, number, number, number];
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -68,10 +69,11 @@ export async function einrichten(karte: HTMLElement): Promise<void> {
   G.forEach((g) => { (kreise[g[0]] ??= []).push(g); });
   const reihe = Object.keys(kreise).sort((a, b) => sum(kreise[b]!) - sum(kreise[a]!));
 
-  const katalog = (g: Gesetz) => {
-    const e = D.k[g[0] + '|' + g[1]];
-    return e ? ' · davon ' + fmt(e[0]) + (e[1] === 'vordruck' ? ' Vordrucke' : ' Katalog (zählt nicht zum Regelungsgehalt)') : '';
-  };
+  const katalog = (g: Gesetz) => (D.k[g[0] + '|' + g[1]] ?? []).map(([n, art, geschaetzt]) => {
+    const was = art === 'vordruck' ? (n === 1 ? 'Vordruck' : 'Vordrucke') : 'Katalog';
+    return ' · ' + (geschaetzt ? 'etwa ' : '') + fmt(n) + (n === 1 ? ' Bestimmung ist ' : ' Bestimmungen sind ') + was
+      + ' (' + (n === 1 ? 'zählt' : 'zählen') + ' nicht zum Regelungsgehalt)';
+  }).join('');
 
   function zeichneKreis(kn: string, x: number, y: number, w: number, h: number, gross: boolean) {
     const l = kreise[kn]!.slice().sort((a, b) => b[3] - a[3]), top = gross ? 0 : (h > 40 && w > 90 ? 15 : 0);
@@ -139,7 +141,7 @@ export async function einrichten(karte: HTMLElement): Promise<void> {
   const gv = G.reduce((a, g) => a + davonGruppe(g), 0), gn = G.filter((g) => g[6] > 0).length;
   const { alle, gehalt } = D.z;
   info.insertAdjacentHTML('afterend', '<p><b>Anteil am Regelungsgehalt (Ziel): ' + fmt(gehalt.x) + ' von ' + fmt(gehalt.n) + ' Bestimmungen (' + prozent(gehalt)
-    + ')</b><br><b>Anteil an allen Bestimmungen: ' + fmt(alle.x) + ' von ' + fmt(alle.n) + ' (' + prozent(alle) + ')</b> in ' + mg + ' von ' + fmt(G.length)
+    + ')</b> ' + D.o + '<br><b>Anteil an allen Bestimmungen: ' + fmt(alle.x) + ' von ' + fmt(alle.n) + ' (' + prozent(alle) + ')</b> in ' + mg + ' von ' + fmt(G.length)
     + ' Gesetzen (darunter ' + fmt(gv) + ' Bestimmungen in ' + fmt(gn) + ' Vorschriften formal erfasster Gruppen). Stand RIS ' + D.stand
     + '. Umfang, nicht Qualität. <a href="#kataloge-und-vordrucke">Welche Kataloge nicht zum Regelungsgehalt zählen</a></p>');
   neu();

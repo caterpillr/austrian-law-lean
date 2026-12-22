@@ -2363,48 +2363,14 @@ def umfang_karte_block() -> str:
 
 
 def kataloge_block() -> str:
-    """`<!-- KATALOGE -->` auf karte.html: beide Anteile in einem Satz und die Tabellen aus `site/katalog.json` (tools/katalog.py)."""
+    """`<!-- KATALOGE -->` auf karte.html: beide Anteile und die Tabellen aus `site/katalog.json` (tools/katalog.py, `seite`)."""
     sys.path.insert(0, str(ROOT / "tools"))
     import katalog as kt
     import umfang_karte
     gesetze = json.loads((ROOT / "site" / "umfang.json").read_text(encoding="utf-8"))["gesetze"]
     daten = kt.laden()
     dk = umfang_karte.Deckung(stand_gesamt(), {(g["kreis"], g["gesetzesnummer"]) for g in gesetze})
-    z = kt.kennzahlen(gesetze, dk.anzahl, daten)
-    ganz = {kt.schluessel(g): g["dokumente"] for g in gesetze}
-
-    def prozent(a: dict) -> str:
-        return f"{100 * a['x'] / a['n']:.2f}".replace(".", ",") + " %"
-
-    def tabelle(zeilen: list[dict], titel: str) -> str:
-        kopf = "<tr><th>Gesetz oder Verordnung</th><th>Was</th><th>Bestimmungen</th><th>Warum</th></tr>"
-        rumpf = "".join(
-            f'<tr><td><a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&amp;Gesetzesnummer={e["gesetzesnummer"]}">'
-            f'{html.escape(e["titel"])}</a></td><td>{html.escape(e["bezeichnung"])}</td>'
-            f'<td>{"etwa " if e["grundlage"] == "schaetzung" else ""}{e["zahl"]} von {ganz[kt.schluessel(e)]}</td>'
-            f'<td>{html.escape(e["begruendung"])}</td></tr>'
-            for e in sorted(zeilen, key=lambda e: (-e["zahl"], e["titel"])))
-        summe = _zahl(sum(e["zahl"] for e in zeilen))
-        return (f"<details><summary>{titel}: {len(zeilen)} Vorschriften, {summe} Bestimmungen</summary>"
-                f"<table><thead>{kopf}</thead><tbody>{rumpf}</tbody></table></details>")
-
-    abgezogen = [e for e in daten["eintraege"] if e["status"] == "eingestuft"]
-    offen = [e for e in daten["eintraege"] if e["status"] != "eingestuft"]
-    teile = [
-        f"**Anteil am Regelungsgehalt (Ziel): {prozent(z['gehalt'])}** ({_zahl(z['gehalt']['x'])} von {_zahl(z['gehalt']['n'])} "
-        f"Bestimmungen). **Anteil an allen Bestimmungen: {prozent(z['alle'])}** ({_zahl(z['alle']['x'])} von {_zahl(z['alle']['n'])}).",
-        f"Für den Regelungsgehalt abgezogen sind {_zahl(z['katalog'] + z['vordruck'])} Bestimmungen aus Katalogen und Vordrucken und "
-        f"{_zahl(z['vertraege'])} aus Staatsverträgen und Kundmachungen über ihren Geltungsbereich. Trotzdem mit zählen: "
-        f"{', '.join(e['titel'] for e in daten['staatsvertraege_im_ziel'])}.",
-        tabelle([e for e in abgezogen if e["grundlage"] == "dokumentliste"], "Aus der Dokumentliste gezählte Kataloge (Lehrpläne)"),
-        tabelle([e for e in abgezogen if e["grundlage"] == "schaetzung"],
-                "Ausbildungsordnungen der Lehrberufe (Zahl geschätzt: zwei Bestimmungen je Verordnung)"),
-    ]
-    if offen:
-        teile.append("Bei diesen Vorschriften ist noch nicht geprüft, welcher Teil Katalog oder Vordruck ist. Sie zählen bis dahin voll "
-                     "zum Regelungsgehalt; die Zahl ist die Höchstzahl, die abgezogen werden könnte.")
-        teile.append(tabelle(offen, "Noch nicht aufgeteilt"))
-    return "\n\n".join(teile)
+    return kt.seite(kt.kennzahlen(gesetze, dk.anzahl, daten, dk.dokumente), daten, gesetze)
 
 
 # --- Seite „Abläufe als Diagramme“ (AP 200): DOT-Texte und Lean-Auszüge aus den Dateien -----------
@@ -2555,8 +2521,10 @@ def statisch_kopieren(ziel: Path) -> None:
     import stand_daten
     (ziel / "stand.json").write_text(stand_daten.formatieren(stand_daten.laden(ROOT)), encoding="utf-8")
     shutil.copy(ROOT / "protocol.txt", ziel / "protocol.txt")
-    if (ROOT / "site" / "umfang.svg").exists():
-        shutil.copy(ROOT / "site" / "umfang.svg", ziel / "umfang.svg")
+    if (ROOT / "site" / "umfang.json").exists():  # das Bild frisch zeichnen, damit es dieselben Zahlen führt wie die Seite
+        import umfang_karte
+        umfang = json.loads((ROOT / "site" / "umfang.json").read_text(encoding="utf-8"))
+        (ziel / "umfang.svg").write_text(umfang_karte.zeichnen(umfang, stand_daten.laden(ROOT)), encoding="utf-8")
     if (ROOT / "site" / "dot").is_dir():  # Diagramme der Seite dot.html (tools/dot_export.sh)
         shutil.copytree(ROOT / "site" / "dot", ziel / "dot", dirs_exist_ok=True)
     # Weiterleitung für bisherige Links auf dot.html

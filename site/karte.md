@@ -36,9 +36,10 @@ und den an **allen Bestimmungen**. Im Zweifel zählt eine Bestimmung zum Regelun
   Vorschrift eine Instanz in Lean, `AustrianLawLean/Gruppen/`; gelesen mit `tools/gruppen_erfasst.py`). Von einer solchen Vorschrift
   zählen also nur die Bestimmungen, die ihre Instanz nennt, nicht jede Bestimmung der Verordnung. Eine Bestimmung zählt höchstens einmal, auch wenn beide sie nennen. Eine Gruppe, die nur der Navigation
   dient, zählt nicht. Vorschriften, die im RIS nicht mehr gelten (aufgehoben), sind nicht in der Karte.
-* Zum **Regelungsgehalt** zählen alle Bestimmungen außer den oben eingestuften Katalogen und Vordrucken, den Staatsverträgen
-  und den Kundmachungen über ihren Geltungsbereich (Ausnahme: Europäische Menschenrechtskonvention). Kataloge sind nur im
-  Bundesrecht geprüft, das Landesrecht noch nicht.
+* Zum **Regelungsgehalt** zählen alle Bestimmungen außer den oben abgezogenen: Kataloge, Vordrucke, Staatsverträge und
+  Kundmachungen über ihren Geltungsbereich (Ausnahmen oben). Das Fristenberechnungs-Übereinkommen, das ADR samt
+  Sondervereinbarungen und die Pariser Verbandsübereinkunft zählen noch nicht; sie sind ein eigenes späteres Vorhaben.
+  Kataloge sind nur im Bundesrecht geprüft, das Landesrecht noch nicht.
 * Ein Gesetz hat meist mehr Bestimmungen als Paragraphen, weil Artikel, Anlagen und Überschriften mitzählen; Verordnungen
   stehen als eigene Gesetze neben den Gesetzen. Die Zahl sagt also, wie groß ein Gesetz im RIS ist, nicht, wie schwer es
   zu formalisieren ist.
