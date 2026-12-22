@@ -15,7 +15,7 @@
 #    Als Fehler zählt auch ein kaputter Import, ein unbekannter Bezeichner oder ein Speicher- oder Zeitabbruch: Dann ist die
 #    Kontrolle selbst kaputt und würde sonst still als „abgelehnt“ gelten. Voraussetzung: `lake build AustrianLawLean` ist durch.
 # 2. Außerhalb von Lean, ohne Netz: ein erfundenes Zitat muss tools/zitate.py melden (Normtext als Fixture, kein RIS-Zugriff);
-#    in einer Kopie des Projekts (Temp-Verzeichnis, KEINE Projektdatei wird geändert) muss verify/check_sources.sh `native_decide`,
+#    in Kopien des Projekts (Temp-Verzeichnis, bis zu vier gleichzeitig, KEINE Projektdatei wird geändert) muss verify/check_sources.sh `native_decide`,
 #    ein nicht importiertes Modul, eine Modultabelle, die nicht neu erzeugt wurde oder noch ZUORDNEN enthält, eine Dokumentnummer ohne Eintrag im Stand (stand/), ein altes stand.json, eine Norm in der Datei eines anderen Gesetzes, eine stille `Wertung := .ja` und eine neue
 #    `Bool := true`-Voreinstellung ablehnen, und der Bau der Webseite (wie verify/check_links.sh) einen Verweis ins Leere.
 #
@@ -115,48 +115,28 @@ EOF
   python3 "$TMP/zitat.py" "$TMP/zitat_falsch.txt" > "$TMP/aus.txt" 2>&1
   bewerte "zitate.py: erfundenes Zitat (23% -> 24%)" "nicht im RIS-Text gefunden" "$?" "$TMP/aus.txt"
 
-  # 2b. Kopie des Projekts im Temp-Verzeichnis für Quellen-, Kernlogik- und Verweisprüfung (die Projektdateien bleiben unberührt).
-  K="$TMP/kopie"
-  mkdir "$K"
-  tar --exclude=./.git --exclude=./.lake --exclude=./paket --exclude=./.ris-cache --exclude=./.richtlinien-cache --exclude=./.claude --exclude=./NegativeControls \
-      -cf - . | tar -xf - -C "$K"
+  # 2b. Quellen-, Kernlogik- und Richtlinienprüfung in Kopien des Projekts im Temp-Verzeichnis (die Projektdateien bleiben unberührt).
+  #     Jede Kontrolle ist eine Funktion `m_…`, die in der Kopie $K genau eine Sache kaputt macht; danach muss check_sources.sh sie melden.
+  #     Aufgerufen wird es mit --ohne-tests: Die Selbsttests der Werkzeuge (verify/test_*.py) laufen im Gate schon einmal für sich und
+  #     sagen hier nichts aus. Die Kontrollen sind voneinander unabhängig und laufen auf bis zu vier Kopien gleichzeitig
+  #     (PRUEFUNG_PROZESSE senkt die Zahl wie bei tools/parallel.py); die Ausgabe steht immer in derselben Reihenfolge.
   W="AustrianLawLean/Grundlagen/Wertung.lean"
   G="AustrianLawLean/GebG/Eingaben.lean"
   R="quellen/richtlinien/bmf-findok.json"
+  kopiere() { mkdir "$1"; tar --exclude=./.git --exclude=./.lake --exclude=./paket --exclude=./.ris-cache --exclude=./.richtlinien-cache --exclude=./.claude \
+      --exclude=./NegativeControls --exclude=./web/node_modules --exclude=./web/dist -cf - . | tar -xf - -C "$1"; }
   zurueck() { cp "$WURZEL/$W" "$K/$W"; cp "$WURZEL/$G" "$K/$G"; cp "$WURZEL/$R" "$K/$R"; rm -f "$K/AustrianLawLean/Grundlagen/NichtImportiert.lean" "$K/stand.json"
               rm -rf "$K/stand"; cp -r "$WURZEL/stand" "$K/stand"; }
 
-  ( cd "$K" && verify/check_sources.sh ) > "$TMP/aus.txt" 2>&1
-  if [ "$?" != 0 ]; then
-    anzahl=$((anzahl + 1)); echo "FEHLER: Grundprobe check_sources.sh in der Kopie schlägt fehl (Kopie unvollständig?)"; sed -n '1,6p' "$TMP/aus.txt" | sed 's/^/      /'; fehler=1
-  fi
-
-  printf '\nexample : 1 + 1 = 2 := by native_decide\n' >> "$K/$W"
-  ( cd "$K" && verify/check_sources.sh ) > "$TMP/aus.txt" 2>&1
-  bewerte "check_sources.sh: native_decide" "verbotene Option oder verbotener Befehl" "$?" "$TMP/aus.txt"; zurueck
-
-  printf 'import AustrianLawLean.Grundlagen.Wertung\n' > "$K/AustrianLawLean/Grundlagen/NichtImportiert.lean"
-  ( cd "$K" && verify/check_sources.sh ) > "$TMP/aus.txt" 2>&1
-  bewerte "check_sources.sh: Modul nicht importiert" "nicht in AustrianLawLean.lean importiert: AustrianLawLean.Grundlagen.NichtImportiert" "$?" "$TMP/aus.txt"; zurueck
-
-  sed -i 's/^-- Modultabelle: /-- Modultabelle: geändert, ohne neu zu erzeugen, /' "$K/$W"
-  ( cd "$K" && verify/check_sources.sh ) > "$TMP/aus.txt" 2>&1
-  bewerte "check_sources.sh: Modultabelle nicht neu erzeugt" "site/module.md entspricht nicht der erzeugten Fassung" "$?" "$TMP/aus.txt"; zurueck
-
-  sed -i 's/^-- Modultabelle: .* | /-- Modultabelle: ZUORDNEN | /' "$K/$W"
-  ( cd "$K" && verify/check_sources.sh ) > "$TMP/aus.txt" 2>&1
-  bewerte "check_sources.sh: Modultabelle mit ZUORDNEN" "enthält noch den Platzhalter ZUORDNEN" "$?" "$TMP/aus.txt"; zurueck
-
-  printf '\n-- zitiert NOR99999999\n' >> "$K/$W"
-  ( cd "$K" && verify/check_sources.sh ) > "$TMP/aus.txt" 2>&1
-  bewerte "check_sources.sh: Dokumentnummer ohne Stand" "zitierte Fassung NOR99999999 fehlt in stand/" "$?" "$TMP/aus.txt"; zurueck
-
-  printf '{}\n' > "$K/stand.json"
-  ( cd "$K" && verify/check_sources.sh ) > "$TMP/aus.txt" 2>&1
-  bewerte "check_sources.sh: altes stand.json wieder da" "stand.json gibt es nicht mehr" "$?" "$TMP/aus.txt"; zurueck
-
-  # eine Norm des ABGB in die Datei des StGB verschoben: gehört nicht dorthin
-  python3 - "$K/stand" <<'EOF2'
+  m_unveraendert() { :; }
+  m_native_decide() { printf '\nexample : 1 + 1 = 2 := by native_decide\n' >> "$K/$W"; }
+  m_nicht_importiert() { printf 'import AustrianLawLean.Grundlagen.Wertung\n' > "$K/AustrianLawLean/Grundlagen/NichtImportiert.lean"; }
+  m_tabelle_alt() { sed -i 's/^-- Modultabelle: /-- Modultabelle: geändert, ohne neu zu erzeugen, /' "$K/$W"; }
+  m_tabelle_zuordnen() { sed -i 's/^-- Modultabelle: .* | /-- Modultabelle: ZUORDNEN | /' "$K/$W"; }
+  m_ohne_stand() { printf '\n-- zitiert NOR99999999\n' >> "$K/$W"; }
+  m_altes_stand_json() { printf '{}\n' > "$K/stand.json"; }
+  m_norm_falsche_datei() {   # eine Norm des ABGB in die Datei des StGB verschoben: gehört nicht dorthin
+    python3 - "$K/stand" <<'EOF2'
 import json, sys
 from pathlib import Path
 d = Path(sys.argv[1])
@@ -166,36 +146,55 @@ jb["normen"].append(ja["normen"].pop(0))
 for f, j in ((a, ja), (b, jb)):
     f.write_text(json.dumps(j, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 EOF2
-  ( cd "$K" && verify/check_sources.sh ) > "$TMP/aus.txt" 2>&1
-  bewerte "check_sources.sh: Norm in der Datei eines anderen Gesetzes" "Einträge gehören in andere Dateien" "$?" "$TMP/aus.txt"; zurueck
+  }
+  m_wertung_ja() { printf '\nstructure NegativeKontrolle where\n  w : Wertung := .ja\n' >> "$K/$W"; }
+  m_bool_true() { printf '\nstructure NegativeKontrolle where\n  b : Bool := true\n' >> "$K/$W"; }
+  m_option_none() { printf '\nstructure NegativeKontrolle where\n  flag : Option Bool := none\n' >> "$K/$W"; }
+  m_rl_ohne_register() { printf '\n-- zitiert EStR 2000 Rz 9999\n' >> "$K/$W"; }
+  m_rl_zukunft() { python3 -c 'import pathlib, re, sys; p=pathlib.Path(sys.argv[1]); p.write_text(re.sub(r"\"abgerufen\":\s*\"[^\"]+\"", "\"abgerufen\": \"2099-01-01\"", p.read_text(encoding="utf-8"), count=1), encoding="utf-8")' "$K/$R"; }
+  m_rl_abweichung() { printf '\ndef negativeStelle : Richtlinie.Stelle where\n  id := "bmf-findok/estr-2000/rz-6639"\n  richtlinie := "EStR 2000"\n  rz := "6639"\n  fassung := ⟨2026, 4, 21⟩\n  abgerufen := ⟨2020, 1, 1⟩\n' >> "$K/$W"; }
+  m_rl_zitat() { sed -i 's/Die einfache Eingabengebühr beträgt 14,30 Euro/Die einfache Eingabengebühr beträgt 14,40 Euro/' "$K/$G"; }
 
-  printf '\nstructure NegativeKontrolle where\n  w : Wertung := .ja\n' >> "$K/$W"
-  ( cd "$K" && verify/check_sources.sh ) > "$TMP/aus.txt" 2>&1
-  bewerte "kernlogik.py: stille Wertung := .ja" "stille Wertung als Voreinstellung" "$?" "$TMP/aus.txt"; zurueck
+  M=(); N=(); E=()
+  k() { M+=("$1"); N+=("$2"); E+=("$3"); }
+  k m_unveraendert       "Grundprobe" ""
+  k m_native_decide      "check_sources.sh: native_decide" "verbotene Option oder verbotener Befehl"
+  k m_nicht_importiert   "check_sources.sh: Modul nicht importiert" "nicht in AustrianLawLean.lean importiert: AustrianLawLean.Grundlagen.NichtImportiert"
+  k m_tabelle_alt        "check_sources.sh: Modultabelle nicht neu erzeugt" "site/module.md entspricht nicht der erzeugten Fassung"
+  k m_tabelle_zuordnen   "check_sources.sh: Modultabelle mit ZUORDNEN" "enthält noch den Platzhalter ZUORDNEN"
+  k m_ohne_stand         "check_sources.sh: Dokumentnummer ohne Stand" "zitierte Fassung NOR99999999 fehlt in stand/"
+  k m_altes_stand_json   "check_sources.sh: altes stand.json wieder da" "stand.json gibt es nicht mehr"
+  k m_norm_falsche_datei "check_sources.sh: Norm in der Datei eines anderen Gesetzes" "Einträge gehören in andere Dateien"
+  k m_wertung_ja         "kernlogik.py: stille Wertung := .ja" "stille Wertung als Voreinstellung"
+  k m_bool_true          "kernlogik.py: neue Bool := true-Voreinstellung" "neue stille \`Bool := true/false\`-Voreinstellung"
+  k m_option_none        "kernlogik.py: neue Option Bool := none" "neue stille \`Option … := none\`-Voreinstellung"
+  k m_rl_ohne_register   "richtlinien_gate.py: Fundstelle ohne Register" "zitierte Richtlinienstelle EStR 2000 Rz 9999 fehlt in quellen/richtlinien/"
+  k m_rl_zukunft         "richtlinien_gate.py: Abrufdatum in Zukunft" "liegt in der Zukunft"
+  k m_rl_abweichung      "richtlinien_gate.py: Stelle weicht vom Register ab" "abgerufen ist '2020-01-01', das Register hat"
+  k m_rl_zitat           "richtlinien_gate.py: verfälschtes Richtlinienzitat" "Richtlinienzitat weicht vom Register ab (GebR 2025 Rz 440)"
 
-  printf '\nstructure NegativeKontrolle where\n  b : Bool := true\n' >> "$K/$W"
-  ( cd "$K" && verify/check_sources.sh ) > "$TMP/aus.txt" 2>&1
-  bewerte "kernlogik.py: neue Bool := true-Voreinstellung" "neue stille \`Bool := true/false\`-Voreinstellung" "$?" "$TMP/aus.txt"; zurueck
-
-  printf '\nstructure NegativeKontrolle where\n  flag : Option Bool := none\n' >> "$K/$W"
-  ( cd "$K" && verify/check_sources.sh ) > "$TMP/aus.txt" 2>&1
-  bewerte "kernlogik.py: neue Option Bool := none" "neue stille \`Option … := none\`-Voreinstellung" "$?" "$TMP/aus.txt"; zurueck
-
-  printf '\n-- zitiert EStR 2000 Rz 9999\n' >> "$K/$W"
-  ( cd "$K" && verify/check_sources.sh ) > "$TMP/aus.txt" 2>&1
-  bewerte "richtlinien_gate.py: Fundstelle ohne Register" "zitierte Richtlinienstelle EStR 2000 Rz 9999 fehlt in quellen/richtlinien/" "$?" "$TMP/aus.txt"; zurueck
-
-  python3 -c 'import pathlib, re; p=pathlib.Path("'"$K/$R"'"); p.write_text(re.sub(r"\"abgerufen\":\s*\"[^\"]+\"", "\"abgerufen\": \"2099-01-01\"", p.read_text(encoding="utf-8"), count=1), encoding="utf-8")'
-  ( cd "$K" && verify/check_sources.sh ) > "$TMP/aus.txt" 2>&1
-  bewerte "richtlinien_gate.py: Abrufdatum in Zukunft" "liegt in der Zukunft" "$?" "$TMP/aus.txt"; zurueck
-
-  printf '\ndef negativeStelle : Richtlinie.Stelle where\n  id := "bmf-findok/estr-2000/rz-6639"\n  richtlinie := "EStR 2000"\n  rz := "6639"\n  fassung := ⟨2026, 4, 21⟩\n  abgerufen := ⟨2020, 1, 1⟩\n' >> "$K/$W"
-  ( cd "$K" && verify/check_sources.sh ) > "$TMP/aus.txt" 2>&1
-  bewerte "richtlinien_gate.py: Stelle weicht vom Register ab" "abgerufen ist '2020-01-01', das Register hat" "$?" "$TMP/aus.txt"; zurueck
-
-  sed -i 's/Die einfache Eingabengebühr beträgt 14,30 Euro/Die einfache Eingabengebühr beträgt 14,40 Euro/' "$K/$G"
-  ( cd "$K" && verify/check_sources.sh ) > "$TMP/aus.txt" 2>&1
-  bewerte "richtlinien_gate.py: verfälschtes Richtlinienzitat" "Richtlinienzitat weicht vom Register ab (GebR 2025 Rz 440)" "$?" "$TMP/aus.txt"; zurueck
+  np="${PRUEFUNG_PROZESSE:-4}"; case "$np" in ''|*[!0-9]*|0) np=1 ;; esac; [ "$np" -gt 4 ] && np=4
+  spur() {   # spur NR: arbeitet die Kontrollen NR, NR+np, NR+2np, … auf einer eigenen Kopie ab
+    local i; K="$TMP/kopie$1"; kopiere "$K" || return 1
+    for ((i = $1; i < ${#M[@]}; i += np)); do
+      "${M[i]}" || { echo "Änderung ${M[i]} gescheitert (Traceback)" > "$TMP/aus$i.txt"; echo 1 > "$TMP/rc$i"; zurueck; continue; }
+      ( cd "$K" && verify/check_sources.sh --ohne-tests ) > "$TMP/aus$i.txt" 2>&1
+      echo "$?" > "$TMP/rc$i"; zurueck
+    done
+  }
+  for ((j = 0; j < np; j++)); do spur "$j" & done; wait
+  for ((i = 0; i < ${#M[@]}; i++)); do
+    if [ ! -s "$TMP/rc$i" ]; then
+      anzahl=$((anzahl + 1)); echo "FEHLER: ${N[i]}: Kontrolle ist nicht gelaufen (Kopie gescheitert?)"; fehler=1; continue
+    fi
+    rc=$(cat "$TMP/rc$i")
+    if [ "$i" = 0 ]; then
+      if [ "$rc" != 0 ]; then
+        anzahl=$((anzahl + 1)); echo "FEHLER: Grundprobe check_sources.sh in der Kopie schlägt fehl (Kopie unvollständig?)"; sed -n '1,6p' "$TMP/aus0.txt" | sed 's/^/      /'; fehler=1
+      fi
+    else bewerte "${N[i]}" "${E[i]}" "$rc" "$TMP/aus$i.txt"; fi
+  done
+  K="$TMP/kopie0"
 
   # 2c. Verweis ins Leere: Bau der Webseite wie in verify/check_links.sh, mit einem Namen in Code-Schrift, den es nicht gibt.
   timeout 300 tools/begrenzt.sh lake env lean --run verify/ApiIndex.lean > "$TMP/api-index.tsv" 2> "$TMP/aus.txt"
