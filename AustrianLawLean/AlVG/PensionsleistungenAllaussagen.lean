@@ -25,7 +25,18 @@ Was hier **für alle Eingaben** bewiesen ist (mit `∀`):
   `uebergang_mono_gewaehrt`, `uebergang_anti_kv`, `erstattung_le_rueckerstattet`).
 
 Die Aufzählung ist nicht abschließend. Nicht bewiesen sind Allaussagen zu `ausgeschlossen` (§ 22 Abs 1 Satz 1) und zur Gutachtenvermutung (dort stehen nur Beispiele); bei der Rückwirkung ist nur bewiesen, dass ein Antrag bis zum 14. Tag nach der Bestätigung rechtzeitig ist (das Ende der Rechtzeitigkeit nach hinten hängt vom Kalender ab; ein Antrag vor der Bestätigung gilt im Modell auch als rechtzeitig, die Definition schließt ihn nicht aus);
-die Annahme, dass der festgelegte Prozentsatz höchstens 100 beträgt, steht im Gesetz nicht, `erstattung_le_rueckerstattet` führt sie als Voraussetzung.
+`erstattung_le_rueckerstattet` setzt voraus, dass der Prozentsatz höchstens 100 ist. Nach § 23 Abs 7 ist es der nach § 42 Abs 1 in Verbindung mit
+Abs 5 festgelegte Satz (7,5 bis 7,65 vH); `erstattungKrankenversicherung` im Grundmodul nimmt nur ganze Prozent und kann ihn nicht genau darstellen.
+
+**Lesart des Grundmoduls (§ 23 Abs 6):** `uebergang` zieht die Krankenversicherungsbeiträge vom Parameter `gewaehrt` ab. Die Sätze gelten also, wenn
+`gewaehrt` das Gewährte **einschließlich** der Beiträge meint. Ist damit nur die ausbezahlte Leistung gemeint, gehen die Beiträge nicht noch einmal ab
+(dann ist `krankenversicherungsbeitraege` mit null einzugeben); der Text sagt „mit Ausnahme der Krankenversicherungsbeiträge“, und diese werden nach Abs 7
+gesondert erstattet.
+
+**Geltung, Änderung mit 1. Jänner 2027:** Die Sätze betreffen § 22 in der Fassung `NOR40144548`, die bis 31. Dezember 2026 gilt. Die Fassung danach
+(`NOR40280221`, BGBl. I Nr. 62/2026) ist nicht modelliert: Die Korridorausnahme (letzter Satz des Abs 1) tritt mit Ablauf des 31. Dezember 2026 außer
+Kraft und gilt nur für Ansprüche weiter, deren Leistungsbezug bis dahin begonnen hat und keine Unterbrechung von mehr als 62 Tagen aufweist (§ 80 Abs 20);
+nach dem neuen Abs 3 schließen vergleichbare ausländische Pensionsleistungen ohne die Schwelle des Richtsatzes aus.
 
 ## Befunde
 
@@ -35,7 +46,7 @@ die Annahme, dass der festgelegte Prozentsatz höchstens 100 beträgt, steht im 
 * **Fehlt die Wartezeit, ist die Zuerkennung nicht zu erwarten, auch wenn die Umstände offen sind** (`zuerkennung_ohne_wartezeit_nein`). `offen` kommt nur aus den Umständen
   (`zuerkennung_offen_nur_umstaende`).
 * **Beim Vorschuss ist die Bestätigung nur bei der Altersleistung nötig** (`vorschuss_ja_gdw`; `vorschuss_bestaetigung_nur_alterspension` zeigt ihre Unerheblichkeit ohne Altersleistung).
-* **Die Legalzession ist nie größer als die Nachzahlung und nie größer als die gewährte Leistung ohne Krankenversicherungsbeiträge** (`uebergang_hoechstens_ohne_kv`, für alle Eingaben).
+* **Die Legalzession ist im Modell nie größer als die Nachzahlung und nie größer als `gewaehrt` abzüglich der Beiträge (Lesart zum Parameter siehe oben)** (`uebergang_hoechstens_ohne_kv`, für alle Eingaben).
 
 ## Nicht modelliert
 
@@ -112,14 +123,14 @@ theorem korridor_grenzen (b : Beendigung) (hb : beendigungBegruenstigt b = .ja) 
 example : korridorAusnahme .kuendigungArbeitgeber ⟨2026, 3, 1⟩ none ⟨2027, 2, 28⟩ = .ja ∧
     korridorAusnahme .kuendigungArbeitgeber ⟨2026, 3, 1⟩ none ⟨2027, 3, 1⟩ = .nein := by decide +kernel
 
-/-- **Beispiel der Lesart des Modells:** Beginnt das Jahr am 29. 2. 2028, endet das Fenster im Modell am 27. 2. 2029 (Klemmung auf den 28. 2. 2029 als Jahrestag, davon der
-    Vortag); beginnt es am 28. 2. 2028, ist das Ende dasselbe. Der Text sagt zum Jahresende bei fehlendem Jahrestag nichts; der 28. 2. 2029 liegt im Modell nicht mehr im Fenster
-    des 29. 2. 2028; läse man den Monatsletzten als letzten Tag, läge er darin. Das Modell entscheidet diese Lesart (wie `Grundlagen.Datum.plusJahre`); der Text lässt sie offen. -/
+/-- **Beispiel der Lesart des Modells:** Beginnt das Jahr am 29. 2. 2024, endet das Fenster im Modell am 27. 2. 2025 (Klemmung auf den 28. 2. 2025 als Jahrestag, davon der
+    Vortag); beginnt es am 28. 2. 2024, ist das Ende dasselbe. Der Text sagt zum Jahresende bei fehlendem Jahrestag nichts; der 28. 2. 2025 liegt im Modell nicht mehr im Fenster
+    des 29. 2. 2024; läse man den Monatsletzten als letzten Tag, läge er darin. Das Modell entscheidet diese Lesart (wie `Grundlagen.Datum.plusJahre`); der Text lässt sie offen. -/
 theorem korridor_schalttag_beispiel :
-    korridorAusnahme .kuendigungArbeitgeber ⟨2028, 2, 29⟩ none ⟨2029, 2, 27⟩ = .ja ∧
-    korridorAusnahme .kuendigungArbeitgeber ⟨2028, 2, 29⟩ none ⟨2029, 2, 28⟩ = .nein ∧
-    korridorAusnahme .kuendigungArbeitgeber ⟨2028, 2, 28⟩ none ⟨2029, 2, 27⟩ = .ja ∧
-    korridorAusnahme .kuendigungArbeitgeber ⟨2028, 2, 28⟩ none ⟨2029, 2, 28⟩ = .nein := by decide +kernel
+    korridorAusnahme .kuendigungArbeitgeber ⟨2024, 2, 29⟩ none ⟨2025, 2, 27⟩ = .ja ∧
+    korridorAusnahme .kuendigungArbeitgeber ⟨2024, 2, 29⟩ none ⟨2025, 2, 28⟩ = .nein ∧
+    korridorAusnahme .kuendigungArbeitgeber ⟨2024, 2, 28⟩ none ⟨2025, 2, 27⟩ = .ja ∧
+    korridorAusnahme .kuendigungArbeitgeber ⟨2024, 2, 28⟩ none ⟨2025, 2, 28⟩ = .nein := by decide +kernel
 
 /-! ## § 22 Abs 3: Ausländische Leistungen -/
 
@@ -268,8 +279,8 @@ theorem uebergang_anti_kv (g : Bool) (gew kv kv' nach : Nat) (h : kv ≤ kv') :
     uebergang g gew kv' nach ≤ uebergang g gew kv nach := by
   cases g <;> simp [uebergang] <;> omega
 
-/-- **Satz (Annahme: Prozentsatz höchstens 100):** Die Erstattung (Zähler durch Nenner 100) übersteigt die rückerstatteten Beträge nicht. Dass der festgelegte Prozentsatz
-    höchstens 100 beträgt, nennt der Text nicht; es ist eine Voraussetzung dieses Satzes. -/
+/-- **Satz (Voraussetzung: Prozentsatz höchstens 100):** Die Erstattung (Zähler durch Nenner 100) übersteigt die rückerstatteten Beträge nicht. Der Satz nach
+    § 23 Abs 7 (§ 42 Abs 1 und 5) liegt weit darunter; das Grundmodul führt ihn als beliebige ganze Zahl in Prozent, daher die Voraussetzung. -/
 theorem erstattung_le_rueckerstattet (r p : Nat) (hp : p ≤ 100) :
     (erstattungKrankenversicherung r p).1 ≤ r * (erstattungKrankenversicherung r p).2 := by
   simp only [erstattungKrankenversicherung]

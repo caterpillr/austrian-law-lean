@@ -112,8 +112,8 @@ example : rueckforderungsBetrag true 5000 3000 ≤ 3000 ∧ rueckforderungsBetra
 
 /-! ## § 25 Abs 2: Wochen und Sonderbeitrag -/
 
-/-- **Sechs oder acht Wochen (Lesart des Modells):** Der Text sagt ‚zumindest‘ sechs Wochen und nennt keine Obergrenze; `rueckforderungWochen` führt die Untergrenze als Wert. Im Modell liegt die Zahl deshalb stets bei sechs bis acht; über das Gesetz sagt der Satz nichts. Ohne Betretung gibt es keine Angabe (`none`). -/
-theorem rueckforderungWochen_grenzen (n w : Nat) (h : rueckforderungWochen n = some w) : 6 ≤ w ∧ w ≤ 8 := by
+/-- **Sechs oder acht Wochen (Lesart des Modells):** Der Text sagt ‚zumindest‘ sechs Wochen und nennt keine Obergrenze; `rueckforderungWochen` führt die Untergrenze als Wert. Im Modell ist die Zahl deshalb stets sechs oder acht; über das Gesetz sagt der Satz nichts. Ohne Betretung gibt es keine Angabe (`none`). -/
+theorem rueckforderungWochen_grenzen (n w : Nat) (h : rueckforderungWochen n = some w) : w = 6 ∨ w = 8 := by
   unfold rueckforderungWochen at h
   split at h <;> try simp at h
   split at h <;> simp at h <;> omega
@@ -132,7 +132,7 @@ theorem sonderbeitrag_nur_bei_verspaeteter_meldung (fall meldung : Bool) (d n : 
     fall = true ∧ meldung = false := by
   cases fall <;> cases meldung <;> simp_all [sonderbeitragsHoehe]
 
-/-- **Höhe des Sonderbeitrags im Modell:** Ist er vorzuschreiben, beträgt er das Doppelte der Summe beider Anteile (insbesondere eine gerade Zahl). -/
+/-- **Höhe des Sonderbeitrags im Modell:** Ist er vorzuschreiben, beträgt er das Doppelte der Summe beider Anteile (insbesondere eine gerade Zahl). Die eingegebenen Anteile sind die für die acht Wochen des Abs 2 Satz 3; das Modell vervielfacht keinen Wochenbetrag. -/
 theorem sonderbeitrag_hoehe (d n h : Nat) (hh : sonderbeitragsHoehe true false d n = some h) : h = 2 * (d + n) ∧ h % 2 = 0 := by
   simp [sonderbeitragsHoehe] at hh; omega
 
@@ -146,7 +146,7 @@ theorem dritte_vorsatz_oder_grobe_gleich (a v g b : Bool) :
   cases a <;> cases v <;> cases g <;> cases b <;> rfl
 
 /-- **Alle drei Voraussetzungen sind im Modell nötig (Lesart: Abs 3 ‚kann‘ nennt hinreichende Gründe; die Umkehr ist ein Umkehrschluss):** Der Ersatz ist genau dann möglich, wenn Anzeige unterlassen oder falsche Angabe, Vorsatz oder grobe Fahrlässigkeit
-    und Verursachung des Bezugs vorliegen (ausgewiesen: rollt die Definition aus). -/
+    und Verursachung des Bezugs vorliegen (ausgewiesen: rollt die Definition aus). Dass Vorsatz oder grobe Fahrlässigkeit auch für falsche Angaben verlangt sind, ist eine Lesart des Grundmoduls; nach dem Satzbau kann sich das Verschulden auch nur auf die unterlassene Anzeige beziehen. -/
 theorem dritte_gdw (a v g b : Bool) :
     drittePersonErsatzMoeglich a v g b = true ↔ (a = true ∧ (v = true ∨ g = true) ∧ b = true) := by
   cases a <;> cases v <;> cases g <;> cases b <;> simp [drittePersonErsatzMoeglich]

@@ -224,7 +224,7 @@ theorem familienzuschlagKind_ja_nur_wenn (k : Bool) (w : Wertung) (f : Bool) :
     familienzuschlagKind k w f = .ja → k = true ∧ w = .ja ∧ f = true := by
   cases k <;> cases f <;> cases w <;> simp [familienzuschlagKind, Wertung.und, Wertung.ofBool]
 
-/-- Partner (Abs 3, 5): Übersteigt das Einkommen die Geringfügigkeitsgrenze, gibt es keinen Zuschlag nach Abs 2 im Haushalt oder ist der wesentliche Beitrag verneint, ist
+/-- Partner (Abs 3, 5): Übersteigt das Einkommen die Geringfügigkeitsgrenze, gibt es keinen Zuschlag nach Abs 2 für eine minderjährige oder wegen Behinderung familienbeihilfeberechtigte Person im Haushalt oder in der Obsorge (`n = 0`) oder ist der wesentliche Beitrag verneint, ist
     das Ergebnis `nein`, welche Wertung auch offen bleibt. Für alle Eingaben.
     @key art2p20/abs3, art2p20/abs5 -/
 theorem familienzuschlagPartner_nein_schlaegt_offen (e g : Nat) (w : Wertung) (n : Nat) :
@@ -239,7 +239,7 @@ theorem familienzuschlagPartner_nein_schlaegt_offen (e g : Nat) (w : Wertung) (n
   · subst h
     by_cases h1 : e ≤ g <;> simp [familienzuschlagPartner, Wertung.und, Wertung.ofBool, h1]
 
-/-- Ausgewiesen (Entfaltung der Definition). Partner (Abs 3, 5): Ein `ja` setzt alle drei Voraussetzungen voraus: Einkommen höchstens an der Grenze, wesentlicher Beitrag, mindestens ein Zuschlag nach Abs 2. -/
+/-- Ausgewiesen (Entfaltung der Definition). Partner (Abs 3, 5): Ein `ja` setzt alle drei Voraussetzungen voraus: Einkommen höchstens an der Grenze, wesentlicher Beitrag, mindestens ein Zuschlag nach Abs 2 für eine minderjährige oder wegen Behinderung familienbeihilfeberechtigte Person im gemeinsamen Haushalt oder in der Obsorge des Arbeitslosen oder des Partners (`n` zählt nur solche, wie im Grundmodul). -/
 theorem familienzuschlagPartner_ja_nur_wenn (e g : Nat) (w : Wertung) (n : Nat) :
     familienzuschlagPartner e g w n = .ja → e ≤ g ∧ w = .ja ∧ 1 ≤ n := by
   by_cases h1 : e ≤ g <;> by_cases h2 : 1 ≤ n <;> cases w <;>

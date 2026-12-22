@@ -31,6 +31,9 @@ Was bewiesen ist (alle Sätze mit Allquantor, Beispiele mit konkreten Zahlen ste
 
 **Welche Sätze nur die Definition entfalten (ausgewiesen):** `abgeltungstage_null_gdw`, `einmalzahlung_jaenner_staffel_gdw`, `einmalzahlung_dezember_gdw`, `krankengeld_basis_gleich`, `wochengeld_allgemein`, `wochengeld_asvg_sonst_unerheblich`, `beitrag_ab_2008_linear` und `abgeltung_additiv` sagen für alle Eingaben, was die Definition ohnehin festlegt; sie halten die Rechenregel gegen Verschiebungen fest. Aussagekräftig im Sinn einer Eigenschaft sind die Monotonie-, Schranken- und Nicht-Monotonie-Sätze.
 
+**Geltung:** § 42 in der hier verwendeten Fassung `NOR40269863` gilt bis 31. Dezember 2026. Wenn ein Satz oder eine Frage von „jedem Jahr ab 2008“ spricht, ist
+das eine Aussage über `beitragssatz` dieser Fassung, nicht über spätere Änderungen (die Fassung ab 1. Jänner 2027, `NOR40269908`, nennt in Abs 1 weiter 7,65 vH).
+
 **Lesarten und Annahmen des Grundmoduls bleiben:** Die Zählung der Bezugstage in den Fenstern (Bezugstage, nicht Kalendertage) und die Abrundung der
 Monatsabgeltung (bei Aufrundung wäre der Ausgleich negativ) und das Nicht-Verschieben der Fälligkeit sind Lesarten des Grundmoduls (Dateikopf dort), keine Aussage des Gesetzestextes. Die Sätze über das Wochengeld gelten für die dort
 gewählte Rechnung: der Arbeitsverdienst wird als Tagesbetrag hundertfach genommen (Annahme des Grundmoduls, Docstring von `wochengeldNotstandshilfe`).

@@ -17,7 +17,7 @@ von 46,67 € übersteigen. Bekomme ich trotzdem den dreifachen Schulungszuschla
 **Antwort:** Ja, nach der im Modell gewählten Lesart des Satzbaus. Der Text nennt den Grenzbetrag nur im Satz über das Fünffache (§ 20 Abs 6 Satz 3), nicht beim Dreifachen
 (Satz 2); er sagt nicht ausdrücklich, ob die Grenze auch das Dreifache kappt, und in der Abfrage der Justiz ist keine Entscheidung dazu gefunden (VwGH und VfGH nicht abgefragt). Im Modell bleibt es dann in beiden Lesarten der Grenze
 beim Dreifachen. Beispiele: 44,00 € Arbeitslosengeld und 2,27 € Zuschlag ergeben 6,81 € täglich (zusammen 50,81 €); bei 48,00 € Arbeitslosengeld (über der Grenze) ebenso.
-(Annahme: kein Zuschuss des Trägers oder anderer Stellen.) -/
+(Annahme: kein Zuschuss des Trägers oder anderer Stellen. 2,27 € und 46,67 € sind die Werte des Gesetzestextes; sie werden seit 2024 jährlich angepasst, die Beträge des Beispiels sind also nicht die heute zahlbaren.) -/
 theorem frage_ueber_grenze :
     (∀ (l : GrenzLesart) (z g a : Nat), g < a + 3 * z → schulungszuschlag l z g a .abZwoelfMonate false false = 3 * z) ∧
     schulungszuschlag .soweit 227 4667 4400 .abZwoelfMonate false false = 681 ∧
@@ -39,8 +39,8 @@ theorem frage_hoeheres_alg :
     schulungszuschlag .ganzOderGar 227 4667 3600 .abZwoelfMonate false false = 681 :=
   ⟨fun l z g a a' s t b h => schulungszuschlag_antiton_alg l z g a a' s t b h, by decide, by decide, by decide, by decide⟩
 
-/-- **Frage:** Ich habe als Arbeitsloser zwei Wochen lang bei einem Event gearbeitet und netto 450 € verdient. Wird mein Arbeitslosengeld im Monat gekürzt?
-**Antwort:** Nein, soweit es um die Anrechnung nach § 21a geht und das Nettoeinkommen die Geringfügigkeitsgrenze (Eingabe, § 5 Abs 2 ASVG) nicht übersteigt; andere Vorschriften des AlVG sind nicht modelliert. Im Modell ist die Anrechnung nach § 21a Abs 3 (der Zähler der Tagesanrechnung) für jedes Nettoeinkommen bis zur Grenze null, und
+/-- **Frage:** Ich habe als Arbeitsloser zwei Wochen lang bei einem Event gearbeitet und netto 450 € verdient. Wird mir davon nach § 21a etwas auf das Arbeitslosengeld der übrigen Tage des Monats angerechnet?
+**Antwort:** Nein, wenn das Nettoeinkommen die Geringfügigkeitsgrenze (Eingabe, § 5 Abs 2 ASVG) nicht übersteigt. **Die Frage betrifft nur die Anrechnung:** Ob für die Tage der Beschäftigung selbst Arbeitslosengeld gebührt, richtet sich nach § 12 AlVG (wer in einem Dienstverhältnis steht, gilt nicht als arbeitslos; die Ausnahmen für geringfügige Beschäftigung sind eng) und ist hier nicht modelliert. Im Modell ist die Anrechnung nach § 21a Abs 3 (der Zähler der Tagesanrechnung) für jedes Nettoeinkommen bis zur Grenze null, und
 das tägliche Arbeitslosengeld bleibt unverändert (Annahme: die Beschäftigung war für weniger als vier Wochen vereinbart; als Geringfügigkeitsgrenze dient der Wert 2026 von 551,10 €
 (`ASVG.Pflichtversicherung.grenze2026`; er steht nicht im AlVG)). Darüber werden 90 vH des übersteigenden Betrags, geteilt durch die Tage des Monats, angerechnet. -/
 theorem frage_nebenverdienst_unter_grenze :

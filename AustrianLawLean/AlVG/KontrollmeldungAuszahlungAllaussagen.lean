@@ -157,7 +157,7 @@ theorem verlust_nein_unbelehrt (u : Bool) (g : Wertung) : verlustTritt ⟨false,
 theorem verlust_nein_nicht_unterlassen (b : Bool) (g : Wertung) : verlustTritt ⟨b, false, g⟩ = .nein := by
   cases b <;> cases g <;> rfl
 
-/-- Ausgewiesen (Entfaltung der Definition). **Satz (feststehend schlägt offen):** Ein feststehender triftiger Grund schließt den Verlust aus. -/
+/-- Ausgewiesen (Entfaltung der Definition). **Satz (feststehend schlägt offen):** Hat er sich mit einem triftigen Grund entschuldigt (`triftigerGrund := .ja`), tritt kein Verlust ein. -/
 theorem verlust_nein_triftig (b u : Bool) : verlustTritt ⟨b, u, .ja⟩ = .nein := by
   cases b <;> cases u <;> rfl
 
@@ -219,7 +219,7 @@ example :
     kontrollmeldungErfuellt (.oefter 3) ZustaendigkeitAntragVerfahren.beispielPerson [⟨true, 1⟩, ⟨true, 1⟩, ⟨true, 1⟩] = .ja ∧
     kontrollmeldungErfuellt .regel ZustaendigkeitAntragVerfahren.beispielPerson [⟨true, 1⟩, ⟨true, 1⟩, ⟨true, 1⟩] = .ja := by decide
 
-/-- **Satz (§ 49 Abs 1 Satz 3):** Öftere Meldungen sind bei begründetem Verdacht zulässig, welche Wertung der Arbeitsmarktlage auch offen bleibt (feststehend schlägt offen). -/
+/-- **Satz (§ 49 Abs 1 Satz 3):** Öftere Meldungen sind bei begründetem Verdacht zulässig, welche Wertung der Arbeitsmarktlage auch offen bleibt (feststehend schlägt offen). „Öftere“ meint mehr als eine je Woche (`2 ≤ n`); das Modell prüft `n` nicht. -/
 theorem vorschreibung_oefter_ja_bei_verdacht (n : Nat) (a : Wertung) : vorschreibungZulaessig (.oefter n) a .ja = .ja := by
   cases a <;> rfl
 

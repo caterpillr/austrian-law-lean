@@ -27,7 +27,7 @@ theorem frage_abs1_fenster :
 
 /-- **Frage:** Mein Regelpensionsalter liegt höchstens fünf Jahre entfernt. Kann das Altersteilzeitgeld bei einem späteren Beginn der Laufzeit für längere Zeit gebühren als bei einem
 früheren Beginn (§ 82 Abs 8 AlVG)?
-**Antwort:** Soweit das Modell eine Höchstdauer bestimmt, Nein: Sie wird mit späterem Laufzeitbeginn nie länger (`hoechstdauer_antiton`) und beträgt mindestens dreieinhalb und höchstens
+**Antwort:** Nein, soweit das Modell eine Höchstdauer bestimmt: Sie wird mit späterem Laufzeitbeginn nie länger (`hoechstdauer_antiton`) und beträgt mindestens dreieinhalb und höchstens
 viereinhalb Jahre (`hoechstdauer_schranken`): Beginn 2026 viereinhalb Jahre, 2027 vier, 2028 dreieinhalb. Ab Laufzeit 2029 ist es offen: Der Text nennt dort keine Obergrenze (das Modell
 liefert `some .offen`; wörtlich träfen Z 1 und Z 2 weiter zu, was länger wäre). Das Modell nimmt sonst bei überschneidenden Ziffern die spätere. -/
 theorem frage_hoechstdauer_nie_laenger :
@@ -41,7 +41,7 @@ theorem frage_hoechstdauer_nie_laenger :
 Z 3 lit a und Abs 5 erster Satz (Lohnausgleich) gilt (§ 82 Abs 7 Satz 4 und 5 AlVG)?
 **Antwort:** Nein, es ist nicht offen: Die Neufassung gilt. Im Modell ist die Berechnung `ja`, wenn die Laufzeit nach dem 31. Oktober 2026 beginnt, für jeden Anspruchsbeginn
 (`berechnung_blockzeit_ja`); offen ist sie nur bei Laufzeit bis 31. Oktober 2026 und Anspruchsbeginn ab 1. November 2026 (`berechnung_blockzeit_offen_nur`, Beispiel Laufzeit 1. 10. 2026,
-Anspruch 1. 11. 2026). Der übrige Lohnausgleich bleibt nach Satz 3 bei der Fassung BGBl. I Nr. 118/2023. -/
+Anspruch 1. 11. 2026; das Offenlassen ist eine Entscheidung des Grundmoduls, nach dem letzten Satz des Abs 7 liegt auch nahe, dass dann die Neufassung gilt). Der übrige Lohnausgleich bleibt nach Satz 3 bei der Fassung BGBl. I Nr. 118/2023. -/
 theorem frage_blockzeit_neufassung :
     (∀ l a a' : Datum, neuesRechtBlockzeit l = true → neueBerechnungBlockzeit l a = .ja ∧ neueBerechnungBlockzeit l a = neueBerechnungBlockzeit l a') ∧
     neueBerechnungBlockzeit (d 2026 12 1) (d 2027 3 1) = .ja ∧ neueBerechnungBlockzeit (d 2026 10 1) (d 2026 11 1) = .offen ∧

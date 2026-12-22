@@ -22,7 +22,7 @@ theorem frage_anderer_grund :
 
 /-- **Frage:** Ich bin Dienstnehmer in Pflegeteilzeit nach § 14d AVRAG, mein Dienstverhältnis unterliegt nicht der Pensionsversicherung. Gilt die Zeit als ruhegenussfähige Dienstzeit?
     **Antwort:** Offen. § 30 Abs 1 Satz 2 AlVG nennt für die Herabsetzung der Normalarbeitszeit nur die §§ 14a bis 14c und 14e AVRAG, nicht § 14d; zu § 14d sagt der Text nichts,
-    und das Modell macht daraus kein „Nein“ (`ruhegenussfaehig_nie_nein`, `ruhegenussfaehig_offen_gdw`). Für die anderen vier Karenzarten ist die Antwort im Modell Ja, unter der Annahme,
+    und das Modell macht daraus kein „Nein“ (`ruhegenussfaehig_nie_nein`, `ruhegenussfaehig_offen_gdw`). Für die anderen vier Karenzarten ist die Antwort im Modell Ja, wenn es um eine Herabsetzung oder Freistellung geht (nicht nur um die Lage der Arbeitszeit), unter der Annahme,
     dass die Voraussetzung des Satzes 1 (Dienstverhältnis ohne Pensionsversicherung) erfüllt ist, die das Modell hier nicht prüft. -/
 theorem frage_ruhegenuss_14d :
     ruhegenussfaehig .p14d = .offen ∧ ruhegenussfaehig .p14b = .ja := by decide
