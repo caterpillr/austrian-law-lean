@@ -45,21 +45,23 @@ Nicht übernommen:
 ## Spannungen
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* § 18 Abs 1 Satz 2: ‚ist … örtlich zuständig‘ sagt nicht ‚ausschließlich‘; ob ein anderes Gericht ausgeschlossen ist, führt das Modell als Eingabe.
 * § 18 Abs 1 Satz 1 sagt nicht ausdrücklich, dass die Rechtsfähigkeit auf Verwaltungsangelegenheiten beschränkt ist.
 * § 18 Abs 3 Z 1: Verhältnis zum Verwalter und Kollisionsbereich können zusammentreffen; das ‚nur‘ der lit c geht vor.
 
 ## Befunde
 
-* **Gegen die Gemeinschaft nur am Ort der Liegenschaft (`Eigentuemergemeinschaft.gericht_beispiele`).**
+* **Gericht am Ort der Liegenschaft (`Eigentuemergemeinschaft.gericht_beispiele`):** Ob es bei Klagen gegen die Gemeinschaft ausschließlich
+  zuständig ist, ist Eingabe.
 * **Alle Vertreter (`Eigentuemergemeinschaft.vertreter_beispiele`):** Verwalter, Mehrheit, Eigentümervertreter, vorläufiger Verwalter.
 * **Nur Rücklage und Zahlungen (`Eigentuemergemeinschaft.vollstreckbar_beispiele`).**
-* **Ausfall nach Anteilen (`ausfall_beispiele`):** Die Wohnungseigentümer haften für das Uneinbringliche im Verhältnis ihrer Anteile (abgerundet).
+* **Ausfall nach Anteilen (`ausfall_beispiele`):** Die Wohnungseigentümer haften für das Uneinbringliche im Verhältnis ihrer Anteile (abgerundet); solange es nicht feststeht, ist offen.
 
 **Annahmen:** Anteile als ganze Zahlen; der Ausfall wird abgerundet verteilt (`ABGB.Miteigentum.verteile`), der Rest bleibt unverteilt. Der Vorrang des § 27 (Vorzugspfandrecht) gehört zu einem späteren Paket.
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 51 Mutanten, 49 gültig, 49 getötet, 0 überlebt, 2 ungültig; kein Satz ohne brechenden Mutanten.
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 48 Mutanten, 46 gültig, 46 getötet, 0 überlebt, 2 ungültig; kein Satz ohne brechenden Mutanten.
 
 ## Nicht modelliert
 
@@ -112,20 +114,24 @@ inductive Klagerichtung where
   deriving DecidableEq, Repr
 
 /-- § 18 Abs 1 Satz 2 und 3: Ob das Gericht, in dessen Sprengel die Liegenschaft liegt (`sprengelDerLiegenschaft`), zuständig ist, oder ein anderes.
-    Gegen die Eigentümergemeinschaft ist dieses Gericht zuständig und kein anderes; die Klage der Gemeinschaft gegen einen Wohnungseigentümer kann
-    „auch“ dort erhoben werden: ein anderes Gericht ist dafür nicht ausgeschlossen.
+    Dieses Gericht ist in beiden Richtungen zuständig. Ob bei Klagen gegen die Eigentümergemeinschaft ein anderes ausgeschlossen ist, sagt der Text
+    nicht („ist … zuständig“, nicht ‚ausschließlich‘): `ausschliesslich` ist die Antwort darauf, ohne sie ist offen. Die Klage der Gemeinschaft gegen
+    einen Wohnungseigentümer kann „auch“ dort erhoben werden: ein anderes Gericht ist dafür nicht ausgeschlossen.
 
     @key p18/abs1/satz2
     @key p18/abs1/satz3 -/
-def gerichtZustaendig (r : Klagerichtung) (sprengelDerLiegenschaft : Bool) : Wertung :=
-  match r with
-  | .gegenEG => if sprengelDerLiegenschaft then .ja else .nein
-  | .egGegenEigentuemer => if sprengelDerLiegenschaft then .ja else .offen
+def gerichtZustaendig (r : Klagerichtung) (sprengelDerLiegenschaft : Bool) (ausschliesslich : Wertung := .offen) : Wertung :=
+  if sprengelDerLiegenschaft then .ja
+  else match r, ausschliesslich with
+    | .gegenEG, .ja => .nein
+    | _, _ => .offen
 
-/-- Im Sprengel immer; außerhalb gegen die Gemeinschaft nein, gegen einen Eigentümer offen. -/
+/-- Im Sprengel immer; außerhalb offen, gegen die Gemeinschaft nur dann nein, wenn die Zuständigkeit als ausschließlich angenommen wird. -/
 theorem gericht_beispiele :
-    gerichtZustaendig .gegenEG true = .ja ∧ gerichtZustaendig .gegenEG false = .nein ∧
-    gerichtZustaendig .egGegenEigentuemer true = .ja ∧ gerichtZustaendig .egGegenEigentuemer false = .offen := by decide
+    gerichtZustaendig .gegenEG true = .ja ∧ gerichtZustaendig .gegenEG false = .offen ∧
+    gerichtZustaendig .gegenEG false .ja = .nein ∧ gerichtZustaendig .gegenEG false .nein = .offen ∧
+    gerichtZustaendig .egGegenEigentuemer true = .ja ∧ gerichtZustaendig .egGegenEigentuemer false = .offen ∧
+    gerichtZustaendig .egGegenEigentuemer false .ja = .offen := by decide
 
 /-- § 18 Abs 1 Satz 4: Eine Forderung gegen die Gemeinschaft gegen einen einzelnen Wohnungseigentümer: nur nach Abs 4 Satz 2 (Ausfall) und nur durch
     gesonderte Klage. `ausfallNachAbs4`: die Forderung ist durch Exekution nach Abs 4 Satz 1 nicht hereinzubringen.
@@ -298,16 +304,19 @@ theorem vollstreckbar_beispiele :
     vollstreckbarIn .ruecklage = true ∧ vollstreckbarIn .geleisteteZahlungen = true ∧ vollstreckbarIn .geschuldeteZahlungen = true ∧
     vollstreckbarIn .anderes = false := by decide
 
-/-- § 18 Abs 4 Satz 2: Soweit die Forderung so nicht hereinzubringen ist, haften die Wohnungseigentümer im Verhältnis ihrer Miteigentumsanteile
-    (`ABGB.Miteigentum.verteile`, abgerundet). `hereingebracht` ist das durch die Exekution Erlangte.
+/-- § 18 Abs 4 Satz 2: Soweit die Forderung so nicht hereingebracht werden kann, haften die Wohnungseigentümer im Verhältnis ihrer Miteigentumsanteile
+    (`ABGB.Miteigentum.verteile`, abgerundet). `uneinbringlich` ist der so nicht hereinzubringende Teil in Cent, `none`, solange das nicht feststeht
+    (dann ist offen); verteilt wird höchstens die Forderung.
 
     @key p18/abs4/satz2 -/
-def ausfallAnteile (forderung hereingebracht : Nat) (anteile : List Nat) : List Nat :=
-  ABGB.Miteigentum.verteile (forderung - hereingebracht) anteile
+def ausfallAnteile (forderung : Nat) (uneinbringlich : Option Nat) (anteile : List Nat) : Option (List Nat) :=
+  uneinbringlich.map fun u => ABGB.Miteigentum.verteile (min u forderung) anteile
 
-/-- 1 000 offen, 400 aus der Rücklage, Anteile 1 und 2: 200 und 400; ist alles hereingebracht, haftet niemand. -/
+/-- 600 von 1 000 sind nicht hereinzubringen, Anteile 1 und 2: 200 und 400; ist nichts uneinbringlich, haftet niemand; mehr als die Forderung wird nicht
+    verteilt; ohne Feststellung offen. -/
 theorem ausfall_beispiele :
-    ausfallAnteile 1000 400 [1, 2] = [200, 400] ∧ ausfallAnteile 1000 1000 [1, 2] = [0, 0] ∧
-    ausfallAnteile 1000 1500 [1, 2] = [0, 0] ∧ ausfallAnteile 700 0 [1, 1, 5] = [100, 100, 500] := by decide
+    ausfallAnteile 1000 (some 600) [1, 2] = some [200, 400] ∧ ausfallAnteile 1000 (some 0) [1, 2] = some [0, 0] ∧
+    ausfallAnteile 1000 (some 1500) [1, 2] = some [333, 666] ∧ ausfallAnteile 700 (some 700) [1, 1, 5] = some [100, 100, 500] ∧
+    ausfallAnteile 700 none [1, 1] = none := by decide
 
 end AustrianLawLean.WEG.Eigentuemergemeinschaft

@@ -62,8 +62,9 @@ Nicht übernommen:
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * § 7 Satz 3: die Bezugsgröße der 3 vH; das Modell nimmt das Naturmaß, wie ‚Abweichung des Bauplans vom Naturmaß‘ sagt.
 * § 8 Abs 2 Satz 2: ‚insgesamt‘; das Modell saldiert Zuschläge und Abstriche.
-* § 8 Abs 3 Satz 1: ‚rechnerisch nicht übersteigen‘, vor oder nach dem Runden; beides ja: erlaubt, beides nein: nicht, sonst offen.
-* § 10 Abs 2: zur Z 5 nennt der Text keine Frist.
+* § 8 Abs 3 Satz 1: ‚rechnerisch nicht übersteigen‘, vor oder nach dem Runden; halten beide Lesarten die Fläche ein: erlaubt, übersteigen beide
+  sie: nicht, sonst offen.
+* § 10 Abs 2: befristet sind nur die Z 2 bis 4; die Z 1 (RS0117708) und, als Lesart, die Z 5 sind unbefristet.
 
 ## Befunde
 
@@ -77,7 +78,7 @@ Nicht übernommen:
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 113 Mutanten, 94 gültig, 93 getötet, 1 überlebt, 19 ungültig. Der Überlebende (‚<‘ statt ‚≤‘ beim Betrag der Differenz) ist gleichwertig. Ohne brechenden Mutanten: `baubewilligung_ohne_einfluss` (Aussage über ein nicht gelesenes Feld).
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 121 Mutanten, 103 gültig, 102 getötet, 1 überlebt, 18 ungültig. Der Überlebende (‚<‘ statt ‚≤‘ beim Betrag der Differenz) ist gleichwertig. Ohne brechenden Mutanten: `baubewilligung_ohne_einfluss` (Aussage über ein nicht gelesenes Feld).
 
 ## Nicht modelliert
 
@@ -182,20 +183,22 @@ theorem nutzwert_beispiele :
     nutzwert 1004949 [] [] = 10049 ∧ nutzwert 1004950 [] [] = 10050 ∧ nutzwert 40 [] [] = 0 ∧ nutzwert 8000 [] [40] = 81 := by decide
 
 /-- § 8 Abs 3 Satz 1: Der Nutzwert eines Abstellplatzes darf dessen Nutzfläche (in Hundertsteln, ohne Zubehör) rechnerisch nicht übersteigen.
-    `grund` ist der Nutzwert ohne Zubehör vor dem Runden. Liegt er über der Fläche: `.nein`. Liegt er nicht darüber, rundet aber über sie:
-    `.offen` (ob „rechnerisch“ vor oder nach dem Runden gilt, sagt der Text nicht); sonst `.ja`.
+    `grund` ist der Nutzwert ohne Zubehör vor dem Runden. Ob „rechnerisch“ vor oder nach dem Runden gilt, sagt der Text nicht; beide Lesarten
+    werden gerechnet: halten beide die Fläche ein, `.ja`, übersteigen beide sie, `.nein`, sonst `.offen`.
 
     @key p8/abs3/satz1 -/
 def abstellplatzZulaessig (grund flaeche : Nat) : Wertung :=
-  if flaeche < grund then .nein
-  else if runde grund * 100 ≤ flaeche then .ja
+  if flaeche < grund && flaeche < runde grund * 100 then .nein
+  else if grund ≤ flaeche && runde grund * 100 ≤ flaeche then .ja
   else .offen
 
-/-- Fläche 12,50 m²: Grundwert 13 darüber ist unzulässig; 12,50 rundet auf 13 und bleibt offen; 12 ist zulässig. -/
+/-- Fläche 12,50 m²: Grundwert 13 darüber ist unzulässig; 12,50 rundet auf 13 und bleibt offen; 12 ist zulässig. 12,01 bei 12 m² und 12,20 bei
+    12,10 m² liegen ungerundet darüber, gerundet (12) nicht: offen. -/
 theorem abstellplatz_beispiele :
     abstellplatzZulaessig 1300 1250 = .nein ∧ abstellplatzZulaessig 1250 1250 = .offen ∧
     abstellplatzZulaessig 1249 1250 = .ja ∧ abstellplatzZulaessig 1200 1200 = .ja ∧
-    abstellplatzZulaessig 1201 1200 = .nein ∧ abstellplatzZulaessig 1299 1299 = .offen ∧ abstellplatzZulaessig 40 40 = .ja := by decide
+    abstellplatzZulaessig 1201 1200 = .offen ∧ abstellplatzZulaessig 1220 1210 = .offen ∧
+    abstellplatzZulaessig 1251 1250 = .nein ∧ abstellplatzZulaessig 1300 1290 = .nein ∧ abstellplatzZulaessig 40 30 = .offen ∧ abstellplatzZulaessig 1299 1299 = .offen ∧ abstellplatzZulaessig 40 40 = .ja := by decide
 
 /-- Wo ein Abstellplatz liegt (§ 8 Abs 3 Satz 2). -/
 inductive Stellplatzlage where
@@ -274,10 +277,8 @@ theorem antragsrecht_beispiele :
 inductive Antragsfrist where
   /-- Ein Jahr, mit diesem Ende. -/
   | endet (ende : Ende)
-  /-- Unbefristet (Z 1 nach RS0117708). -/
+  /-- Unbefristet (Z 1 nach RS0117708; Z 5 als Lesart, weil § 10 Abs 2 keine Frist nennt). -/
   | unbefristet
-  /-- Für diesen Fall nennt § 10 Abs 2 keine Frist. -/
-  | nichtGeregelt
   /-- Das fristauslösende Ereignis ist noch nicht eingetreten oder nicht bekannt. -/
   | offen
   deriving DecidableEq, Repr
@@ -298,13 +299,14 @@ def jahresfrist (k : Fristkalender) (ab : Datum) : Ende :=
   Regel.zivilrecht.ende k (Datum.toTag (Datum.plusJahre ab 1))
 
 /-- § 10 Abs 2: Für Z 2 läuft die Frist ab Rechtskraft der Einverleibungsbewilligung, für den Bewerber erst ab seiner Verständigung; für Z 3 und 4
-    ab Vollendung der Bauführung. Die Z 1 ist nach RS0117708 unbefristet; für Z 5 nennt der Text keine Frist.
+    ab Vollendung der Bauführung. Die Z 1 ist nach RS0117708 unbefristet. Für die Z 5 nennt der Text ebenso keine Frist; Lesart: auch sie ist
+    unbefristet.
 
     @key p10/abs2/satz1
     @key p10/abs2/satz2 -/
 def antragsfrist (k : Fristkalender) (f : Fall9) (bewerber : Bool) (e : Ereignisse10) : Antragsfrist :=
   match f with
-  | .z1 => .unbefristet
+  | .z1 | .z5 => .unbefristet
   | .z2 =>
     match (if bewerber then e.verstaendigungBewerber else e.rechtskraftEinverleibung) with
     | some d => .endet (jahresfrist k d)
@@ -313,15 +315,12 @@ def antragsfrist (k : Fristkalender) (f : Fall9) (bewerber : Bool) (e : Ereignis
     match e.bauvollendung with
     | some d => .endet (jahresfrist k d)
     | none => .offen
-  | .z5 => .nichtGeregelt
 
-/-- Ist der Antrag am Tag `heute` rechtzeitig? `ja`, wenn unbefristet oder nicht nach dem Ende; `offen`, wenn die Frist offen ist oder keine
-    Frist genannt ist. -/
+/-- Ist der Antrag am Tag `heute` rechtzeitig? `ja`, wenn unbefristet oder nicht nach dem Ende; `offen`, wenn die Frist offen ist. -/
 def rechtzeitigBeantragt (f : Antragsfrist) (heute : Datum) : Wertung :=
   match f with
   | .endet e => e.rechtzeitig (Datum.toTag heute)
   | .unbefristet => .ja
-  | .nichtGeregelt => .offen
   | .offen => .offen
 
 /-- Die Baubewilligung ändert die Frist nicht (RS0134478). -/
@@ -341,8 +340,8 @@ theorem antragsfrist_nutzwert_beispiele :
     rechtzeitigBeantragt (antragsfrist kalender2026 .z4 false ⟨none, some ⟨2026, 3, 1⟩, none, none⟩) ⟨2027, 3, 2⟩ = .nein ∧
     antragsfrist kalender2026 .z3 false ⟨some ⟨2026, 1, 1⟩, none, none, none⟩ = .offen ∧
     antragsfrist kalender2026 .z1 false ⟨none, none, none, none⟩ = .unbefristet ∧
-    antragsfrist kalender2026 .z5 false ⟨some ⟨2026, 1, 1⟩, some ⟨2026, 1, 1⟩, none, none⟩ = .nichtGeregelt ∧
-    rechtzeitigBeantragt .nichtGeregelt ⟨2027, 1, 1⟩ = .offen ∧ rechtzeitigBeantragt .offen ⟨2027, 1, 1⟩ = .offen ∧ rechtzeitigBeantragt .unbefristet ⟨2030, 1, 1⟩ = .ja := by
+    antragsfrist kalender2026 .z5 false ⟨some ⟨2026, 1, 1⟩, some ⟨2026, 1, 1⟩, none, none⟩ = .unbefristet ∧
+    rechtzeitigBeantragt .offen ⟨2027, 1, 1⟩ = .offen ∧ rechtzeitigBeantragt .unbefristet ⟨2030, 1, 1⟩ = .ja := by
   decide +kernel
 
 /-! ## § 10 Abs 3 und 4: Änderung der Miteigentumsanteile -/
@@ -471,15 +470,27 @@ theorem differenzen_ausgeglichen (l : List (Nat × Nat)) (h : (l.map Prod.fst).s
 /-- Ein Eigentümer mit 30 und erforderlichen 40 übernimmt 10, der andere überträgt 10. -/
 theorem differenz_beispiele : differenz 30 40 = 10 ∧ differenz 40 30 = -10 ∧ differenz 25 25 = 0 := by decide
 
-/-- § 10 Abs 4 Satz 1 nennt die Übertragung nur, wenn die Berichtigung nicht möglich ist: Ob Änderungen durch Übertragung stattfinden müssen. -/
-def uebertragungNoetig (weg : Berichtigungsweg) (b : Berichtigung) : Bool :=
-  weg ≠ .eroeffnet || b = .unzulaessig
+/-- § 10 Abs 4 Satz 1: Müssen die Anteile durch Übernahme und Übertragung geändert werden? Der Satz setzt eine gerichtliche oder einvernehmliche
+    Nutzwertfestsetzung voraus („entsprechend“): Ohne sie (Weg `.ausgeschlossen`) nein. Bei nicht einverleibtem Wohnungseigentum (Weg
+    `.nichtGeregelt`) spricht der Satz von noch keinem „Wohnungseigentümer“: offen. Ist der Weg eröffnet, ja, wenn die Berichtigung an einer
+    Zustimmung scheitert, nein, wenn sie vorzunehmen oder zulässig ist, und offen, wenn Abs 3 zum Fall ohne Antrag nichts sagt. -/
+def uebertragungNoetig (weg : Berichtigungsweg) (b : Berichtigung) : Wertung :=
+  match weg with
+  | .ausgeschlossen => .nein
+  | .nichtGeregelt => .offen
+  | .eroeffnet =>
+    match b with
+    | .unzulaessig => .ja
+    | .vorzunehmen | .zulaessig => .nein
+    | .nichtGeregelt => .offen
 
-/-- Ist der Weg offen und die Berichtigung zulässig, braucht es keine Übertragung; scheitert sie an der Zustimmung oder ist der Weg versperrt, schon. -/
+/-- Zulässige Berichtigung: keine Übertragung; scheitert sie an der Zustimmung, schon; ohne Festsetzung nein; ohne Einverleibung oder ohne Antrag
+    offen. -/
 theorem uebertragung_beispiele :
-    uebertragungNoetig .eroeffnet .vorzunehmen = false ∧ uebertragungNoetig .eroeffnet .zulaessig = false ∧
-    uebertragungNoetig .eroeffnet .unzulaessig = true ∧ uebertragungNoetig .nichtGeregelt .zulaessig = true ∧
-    uebertragungNoetig .ausgeschlossen .vorzunehmen = true := by decide
+    uebertragungNoetig .eroeffnet .vorzunehmen = .nein ∧ uebertragungNoetig .eroeffnet .zulaessig = .nein ∧
+    uebertragungNoetig .eroeffnet .unzulaessig = .ja ∧ uebertragungNoetig .eroeffnet .nichtGeregelt = .offen ∧
+    uebertragungNoetig .nichtGeregelt .zulaessig = .offen ∧ uebertragungNoetig .nichtGeregelt .unzulaessig = .offen ∧
+    uebertragungNoetig .ausgeschlossen .vorzunehmen = .nein ∧ uebertragungNoetig .ausgeschlossen .unzulaessig = .nein := by decide
 
 /-- § 10 Abs 4 Satz 2: Mangels vereinbarter Unentgeltlichkeit ist ein angemessenes Entgelt zu entrichten; `none` heißt: kein Entgelt. `angemessen`
     ist der Betrag, den die Angemessenheit verlangt (Wertung, Eingabe).

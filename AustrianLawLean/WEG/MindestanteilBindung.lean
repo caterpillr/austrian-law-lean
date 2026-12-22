@@ -269,7 +269,7 @@ theorem nachtod_beispiele :
 
 /-- Stand der Frist, die das Grundbuchsgericht gesetzt hat. -/
 inductive Grundbuchsfrist where
-  | noNichtGesetzt
+  | nochNichtGesetzt
   | laeuft
   | ungenuetztVerstrichen
   deriving DecidableEq, Repr
@@ -295,16 +295,16 @@ inductive Grundbuch12 where
 def grundbuchAntrag (mehrheitVonTodesWegen partnerschaft : Bool) (frist : Grundbuchsfrist) : Grundbuch12 :=
   if mehrheitVonTodesWegen && !partnerschaft then
     match frist with
-    | .noNichtGesetzt => .abweisenHinweisFrist
+    | .nochNichtGesetzt => .abweisenHinweisFrist
     | .laeuft => .abwarten
     | .ungenuetztVerstrichen => .feilbietung
   else .nichtGeregelt
 
 /-- Die drei Schritte; mit Partnerschaft oder ohne Mehrheit greift Abs 3 nicht. -/
 theorem grundbuch_beispiele :
-    grundbuchAntrag true false .noNichtGesetzt = .abweisenHinweisFrist ∧ grundbuchAntrag true false .laeuft = .abwarten ∧
+    grundbuchAntrag true false .nochNichtGesetzt = .abweisenHinweisFrist ∧ grundbuchAntrag true false .laeuft = .abwarten ∧
     grundbuchAntrag true false .ungenuetztVerstrichen = .feilbietung ∧ grundbuchAntrag true true .ungenuetztVerstrichen = .nichtGeregelt ∧
-    grundbuchAntrag false false .noNichtGesetzt = .nichtGeregelt := by decide
+    grundbuchAntrag false false .nochNichtGesetzt = .nichtGeregelt := by decide
 
 /-! ## § 15: Partnerschaft nach Auflösung der Ehe -/
 

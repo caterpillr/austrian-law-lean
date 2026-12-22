@@ -21,7 +21,7 @@ Abgefragt am 22. Dezember 2026, Justiz (RIS), mit Text, erste 10 Treffer: § 17 
 
 * RS0117862 (§ 17 Abs 1): »Einer Vereinbarung nach § 17 Abs 1 WEG (Benützungsregelung) können jene allgemeinen Teile der Liegenschaft unterzogen werden, die nicht zwingend allgemeine Teile zu bleiben haben und insofern verfügbar sind.«
 * RS0118535 (§ 17 Abs 1): »Eine Benützungsvereinbarung kann auch für den künftigen Fall der Verfügbarkeit eines Objektes geschlossen werden.«
-* RS0118456 (§ 17 Abs 2): »ist nach dem im Zeitpunkt des Abschlusses der Vereinbarung geltenden Recht zu beurteilen.« (Eingabe ‚bestehende Vereinbarung nach damaligem Recht‘).
+* RS0118456 (§ 17 Abs 2): »ist nach dem im Zeitpunkt des Abschlusses der Vereinbarung geltenden Recht zu beurteilen.« (Eingabe ‚bestehende Regelung‘; nur auf die Vereinbarung bezogen).
 * RS0118532 (§ 17 Abs 3): »Die Ersichtlichmachung einer schriftlichen Benützungsvereinbarung im Grundbuch wirkt nur deklarativ.« Die Wirksamkeit (`Benuetzungsregelung.vereinbarungWirksam`) hängt darum nicht an der Eintragung.
 
 Nicht übernommen:
@@ -35,7 +35,10 @@ Nicht übernommen:
 ## Spannungen
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
-* § 17 Abs 2 Satz 1: ob die Abänderung auch eine bloß tatsächliche Regelung betrifft, ist nicht gesagt; das Modell verlangt eine bestehende Vereinbarung.
+* § 17 Abs 2 Satz 1: ob die Abänderung auch eine bloß tatsächliche Regelung betrifft, ist nicht gesagt; das Modell verlangt eine bestehende
+  Regelung durch Vereinbarung oder Gericht. Ob neben einer gerichtlichen Regelung eine neue beantragt werden kann, sagt der Satz nicht.
+* § 17 Abs 2 Satz 1: ob der gerichtliche Antrag auch ein erst künftig verfügbares Objekt erfassen kann (RS0118535 betrifft die Vereinbarung), ist
+  offen.
 * § 17 Abs 2 Satz 2: Die vorläufige Regelung nennt nur ‚den erstgenannten Fall‘.
 
 ## Befunde
@@ -48,7 +51,7 @@ Nicht übernommen:
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 36 Mutanten, 35 gültig, 35 getötet, 0 überlebt, 1 ungültig. Ohne brechenden Mutanten: `benuetzer_wechsel`; die Definition des Benützers hat keinen gültigen Werkzeug-Mutanten, ein von Hand gesetzter Mutant bricht.
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 42 Mutanten, 37 gültig, 37 getötet, 0 überlebt, 5 ungültig. Ohne brechenden Mutanten: `benuetzer_wechsel`; die Definition des Benützers hat keinen gültigen Werkzeug-Mutanten, ein von Hand gesetzter Mutant bricht.
 
 ## Nicht modelliert
 
@@ -94,6 +97,12 @@ theorem vereinbarung_beispiele :
     vereinbarungWirksam true true .zwingendAllgemein = false ∧ vereinbarungWirksam true true .rechtAnNachbarliegenschaft = false := by
   decide
 
+/-- Wer eine Regelung festgesetzt hat. -/
+inductive Festsetzer where
+  | gericht
+  | vereinbarung
+  deriving DecidableEq, Repr
+
 /-- Was der Antrag an das Gericht will. -/
 inductive Antragsart17 where
   /-- Eine neue gerichtliche Regelung. -/
@@ -106,7 +115,7 @@ inductive Antragsart17 where
 inductive Antrag17 where
   | zulaessig
   | unzulaessig
-  /-- Ob die wichtigen Gründe vorliegen, steht nicht fest. -/
+  /-- Die wichtigen Gründe stehen nicht fest, oder der Antrag betrifft ein erst künftig verfügbares Objekt. -/
   | offen
   /-- § 17 Abs 2 Satz 1 sagt zu diesem Fall nichts. -/
   | nichtGeregelt
@@ -118,41 +127,56 @@ structure Regelungsantrag where
   /-- Der Antragsteller ist Wohnungseigentümer. -/
   wohnungseigentuemer : Bool
   gegenstand : Gegenstand17
-  /-- Es besteht schon eine Vereinbarung, die nach dem Recht ihres Abschlusses wirksam ist (RS0118456). -/
-  bestehendeVereinbarungNachDamaligemRecht : Bool
+  /-- Es besteht schon eine Regelung, nach ihrer Herkunft; eine Vereinbarung zählt nur, wenn sie nach dem Recht ihres Abschlusses wirksam ist
+      (RS0118456). `none`: keine. -/
+  bestehendeRegelung : Option Festsetzer
   /-- Wichtige Gründe für die Abänderung (unbestimmter Rechtsbegriff). -/
   wichtigeGruende : Wertung
 
 /-- § 17 Abs 2 Satz 1: Jeder Wohnungseigentümer kann eine Regelung über verfügbare allgemeine Teile oder die Abänderung einer bestehenden aus
     wichtigen Gründen beantragen. Eine nach damaligem Recht wirksame Vereinbarung nimmt dem Gegenstand die Verfügbarkeit (RS0118456); dann bleibt
-    nur die Abänderung.
+    nur die Abänderung. Zu einer neuen Regelung neben einer gerichtlichen sagt der Satz nichts. Ob der gerichtliche Antrag ein erst künftig
+    verfügbares Objekt erfasst, ist offen (der Satz spricht von verfügbaren Teilen; RS0118535 betrifft die Vereinbarung).
 
     @key p17/abs2/satz1 -/
 def pruefeRegelungsantrag (a : Regelungsantrag) : Antrag17 :=
   if !a.wohnungseigentuemer then .nichtGeregelt
   else if !a.gegenstand.regelbar then .unzulaessig
-  else match a.art with
-    | .neueRegelung => if a.bestehendeVereinbarungNachDamaligemRecht then .unzulaessig else .zulaessig
+  else
+    let kuenftig := a.gegenstand = .kuenftigVerfuegbar
+    match a.art with
+    | .neueRegelung =>
+      match a.bestehendeRegelung with
+      | some .vereinbarung => .unzulaessig
+      | some .gericht => .nichtGeregelt
+      | none => if kuenftig then .offen else .zulaessig
     | .abaenderung =>
-      if !a.bestehendeVereinbarungNachDamaligemRecht then .nichtGeregelt
+      if a.bestehendeRegelung = none then .nichtGeregelt
       else match a.wichtigeGruende with
-        | .ja => .zulaessig
+        | .ja => if kuenftig then .offen else .zulaessig
         | .nein => .unzulaessig
         | .offen => .offen
 
 /-- Musterantrag auf neue Regelung. -/
 def musterAntrag : Regelungsantrag :=
   { art := .neueRegelung, wohnungseigentuemer := true, gegenstand := .verfuegbarerAllgemeinerTeil,
-    bestehendeVereinbarungNachDamaligemRecht := false, wichtigeGruende := .offen }
+    bestehendeRegelung := none, wichtigeGruende := .offen }
 
-/-- Neue Regelung: zulässig, außer es besteht schon eine; Abänderung nur bei wichtigen Gründen; ein Nichteigentümer ist nicht genannt. -/
+/-- Neue Regelung: zulässig ohne bestehende, neben einer Vereinbarung unzulässig, neben einer gerichtlichen nicht geregelt; Abänderung der einen
+    wie der anderen nur bei wichtigen Gründen; ein erst künftig verfügbares Objekt bleibt offen; ein Nichteigentümer ist nicht genannt. -/
 theorem regelungsantrag_beispiele :
     pruefeRegelungsantrag musterAntrag = .zulaessig ∧
-    pruefeRegelungsantrag { musterAntrag with bestehendeVereinbarungNachDamaligemRecht := true } = .unzulaessig ∧
+    pruefeRegelungsantrag { musterAntrag with bestehendeRegelung := some .vereinbarung } = .unzulaessig ∧
+    pruefeRegelungsantrag { musterAntrag with bestehendeRegelung := some .gericht } = .nichtGeregelt ∧
     pruefeRegelungsantrag { musterAntrag with art := .abaenderung } = .nichtGeregelt ∧
-    pruefeRegelungsantrag { musterAntrag with art := .abaenderung, bestehendeVereinbarungNachDamaligemRecht := true } = .offen ∧
-    pruefeRegelungsantrag { musterAntrag with art := .abaenderung, bestehendeVereinbarungNachDamaligemRecht := true, wichtigeGruende := .ja } = .zulaessig ∧
-    pruefeRegelungsantrag { musterAntrag with art := .abaenderung, bestehendeVereinbarungNachDamaligemRecht := true, wichtigeGruende := .nein } = .unzulaessig ∧
+    pruefeRegelungsantrag { musterAntrag with art := .abaenderung, bestehendeRegelung := some .vereinbarung } = .offen ∧
+    pruefeRegelungsantrag { musterAntrag with art := .abaenderung, bestehendeRegelung := some .vereinbarung, wichtigeGruende := .ja } = .zulaessig ∧
+    pruefeRegelungsantrag { musterAntrag with art := .abaenderung, bestehendeRegelung := some .gericht, wichtigeGruende := .ja } = .zulaessig ∧
+    pruefeRegelungsantrag { musterAntrag with art := .abaenderung, bestehendeRegelung := some .gericht, wichtigeGruende := .nein } = .unzulaessig ∧
+    pruefeRegelungsantrag { musterAntrag with gegenstand := .kuenftigVerfuegbar } = .offen ∧
+    pruefeRegelungsantrag { musterAntrag with gegenstand := .kuenftigVerfuegbar, bestehendeRegelung := some .vereinbarung } = .unzulaessig ∧
+    pruefeRegelungsantrag { musterAntrag with art := .abaenderung, gegenstand := .kuenftigVerfuegbar, bestehendeRegelung := some .vereinbarung, wichtigeGruende := .ja } = .offen ∧
+    pruefeRegelungsantrag { musterAntrag with art := .abaenderung, gegenstand := .kuenftigVerfuegbar, bestehendeRegelung := some .vereinbarung, wichtigeGruende := .nein } = .unzulaessig ∧
     pruefeRegelungsantrag { musterAntrag with wohnungseigentuemer := false } = .nichtGeregelt ∧
     pruefeRegelungsantrag { musterAntrag with gegenstand := .zwingendAllgemein } = .unzulaessig := by decide
 
@@ -183,12 +207,6 @@ theorem benuetzer_wechsel :
     benuetzer (fun f => if f = 1 then some 7 else none) (fun _ => 3) 1 = some 3 ∧
     benuetzer (fun f => if f = 1 then some 7 else none) (fun _ => 4) 1 = some 4 ∧
     benuetzer (fun f => if f = 1 then some 7 else none) (fun _ => 4) 2 = none := by decide
-
-/-- Wer eine Regelung festgesetzt hat. -/
-inductive Festsetzer where
-  | gericht
-  | vereinbarung
-  deriving DecidableEq, Repr
 
 /-- Wie die Regelung ins Grundbuch kommt. -/
 inductive Ersichtlichmachung where

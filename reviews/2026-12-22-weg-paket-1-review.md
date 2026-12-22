@@ -78,3 +78,18 @@ Nicht gemacht.
 ## Nicht geprüft
 
 Gate und Vollbau; Wortlaut-Zitate und Hashes (Automatik); VwGH, VfGH und Literatur; Rechtssätze über die in den Modulen genannten und die gezielt nachgeschlagenen hinaus; die von Hand gesetzten Mutanten des Autors (`~/scratch/mut/weg1/gezielt/`) wurden nicht nachgeprüft; `site/`, `stand/`.
+
+## Behebung
+
+Stand 22. 12. 2026. Je Befund am Normtext geprüft (`tools/saetze.py`, offline); alle acht tragen.
+
+1. § 8 Abs 3 Satz 1: `abstellplatzZulaessig` liefert `.nein` und `.ja` nur, wenn beide Lesarten (vor und nach dem Runden) übereinstimmen, sonst `.offen` (1201/1200 und 1220/1210 offen).
+2. § 17 Abs 2: a) Feld `bestehendeRegelung : Option Festsetzer` statt `bestehendeVereinbarungNachDamaligemRecht`; RS0118456 schließt nur bei Vereinbarung die neue Regelung aus, neben einer gerichtlichen ist sie `.nichtGeregelt`, die Abänderung beider geht aus wichtigen Gründen. b) Antrag über ein erst künftig verfügbares Objekt höchstens `.offen`; die Vereinbarung bleibt wirksam möglich (RS0118535).
+3. § 18 Abs 1 Satz 2: außerhalb des Sprengels `.offen`; `.nein` nur mit der Eingabe `ausschliesslich := .ja` (Vorgabe `.offen`). Im Zwischenspeicher der Rechtsprechung kein Beleg zur Ausschließlichkeit gefunden.
+4. § 21 Abs 2: Beginn ist der erste Vertragstag (`letzterTagDerDreiJahre`); Beginn 1. 1. 2024: Kündigung zum 31. 12. 2026 möglich, zum 30. 12. 2026 nicht; auch 15. 3. 2024, 29. 2. 2024 und 1. 3. 2025 als Beispiele; beide Lesarten bleiben.
+5. § 10 Abs 4 Satz 1: `uebertragungNoetig` ist `Wertung`: ohne Festsetzung `.nein` (Abs 4 setzt eine voraus), ohne Einverleibung und ohne Antrag bei zulässiger Berichtigungsmöglichkeit `.offen`.
+6. § 18 Abs 4 Satz 2: `ausfallAnteile` nimmt `uneinbringlich : Option Nat` und gibt `Option (List Nat)`; ohne Feststellung `none`.
+7. § 10 Abs 2: Z 5 wie Z 1 unbefristet (als Lesart); der Konstruktor `Antragsfrist.nichtGeregelt` entfällt.
+8. § 12 Abs 3: `noNichtGesetzt` heißt `nochNichtGesetzt`.
+
+Mutation der geänderten Module (`-j 2`): NutzflaecheNutzwert 121/103 gültig/102 getötet/1 überlebt; MindestanteilBindung 63/61/57/4; Benuetzungsregelung 42/37/37/0; Eigentuemergemeinschaft 48/46/46/0; Verwaltervertrag 89/80/79/1. Die Überlebenden sind die schon bekannten gleichwertigen.
