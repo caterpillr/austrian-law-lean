@@ -130,11 +130,16 @@ nennen die Bedingung.
 | 1 | `auslandBetrag`: ohne Beweis gilt für die bescheinigte Nächtigung § 15 Abs 2; Beispiele ergänzt. |
 | 2 | `wiederwahlZulaessig` folgt dem Wortlaut (nach einer Wiederwahl nein); `wiederwahl_hoechstens_zwoelf`. |
 | 3 | `empfehlungRechtzeitig` hat Aufgabe und Einlangen als Eingaben; nur rechtzeitig aufgegeben: offen. |
-| 4, 9 | Zuschreibung berichtigt (Gerichtssäumnis: Art 148a Abs 4 Satz 2); die Definitionsentfaltungen sind als ausgewiesen bezeichnet. |
+| 4 | Zuschreibung berichtigt: Gerichtssäumnis folgt aus Art 148a Abs 4 Satz 2. |
 | 5 | § 13 Z 1 als Annahme 8 im Kopf von `GebAG/Zeuge.lean`, in Frage und Fall. |
 | 6 | `GebAG.Frist.rechtzeitigNach`: aus dem Ausland ohne § 16-Beträge zwischen Tag 14 und vier Wochen offen. |
 | 7 | Frage antwortet „Offen“; `deckel_andere_lesart` zeigt den Unterschied; Tätigkeit ist in der Frage genannt. |
 | 8 | `rueckzahlungUntergrenze` hat die Eingabe `entfaellt` (§ 17 Abs 7, 8). |
-| 10, 11, 12, 14 | berichtigt (Docstrings, Frage, Vergleich vor dem Runden). |
+| 9 | Die Sätze, die nur eine Definition entfalten, sind als ausgewiesen bezeichnet. |
+| 10 | Docstring repariert. |
+| 11 | Antwort nennt den Tag („Ja: Die Frist läuft bis Montag, 21. Dezember 2026“). |
+| 12 | Docstring berichtigt. |
+| 14 | `zeit` vergleicht vor dem Runden. |
 | 13 | mit Fund 2 erledigt. |
-| 15, 16 | 16 berichtigt; 15 nicht geändert: die Lesart ist im Docstring genannt. |
+| 15 | nicht geändert: die freie Wahl des Beginns ist im Docstring als Lesart genannt. |
+| 16 | Wortlaut der Antwort berichtigt. |
