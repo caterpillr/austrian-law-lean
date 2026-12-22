@@ -3,6 +3,7 @@ import AustrianLawLean.GGG.Eintragungsgebuehr
 import AustrianLawLean.GrEStG.Steuer
 import AustrianLawLean.EStG.Immobilienertragsteuer
 import AustrianLawLean.MaklerG.Provision
+import AustrianLawLean.MaklerG.Beendigung
 
 /-!
 # Fragen: Wohnungskauf
@@ -90,10 +91,50 @@ open MaklerG.Provision in
     inserieren. Darf mir der Makler als Wohnungssuchendem eine Provision verrechnen?
     **Antwort:** Nein. Hat der Vermieter den Makler als Erster beauftragt, kann der Makler nur mit dem
     Vermieter eine Provision vereinbaren (§ 17a Abs 1 MaklerG); eine Vereinbarung mit dem
-    Wohnungssuchenden ist unwirksam (Erstauftraggeberprinzip). -/
+    Wohnungssuchenden ist unwirksam (Erstauftraggeberprinzip). Das gilt für Maklerverträge ab dem
+    1. 7. 2023; für ältere gilt § 17a noch nicht. -/
 theorem makler_mietwohnung_vermieter_beauftragt :
-    vomWohnungssuchenden { erster := .vermieter, inseriertMitEinverstaendnis := true }
+    vomWohnungssuchenden { musterMiete with erster := some .vermieter, inseriertMitEinverstaendnis := some true }
       = .ausgeschlossen .vermieterWarErster := by
+  decide
+
+open MaklerG.Provision in
+/-- **Frage:** Ich habe als Erste den Makler mit der Suche nach einer Mietwohnung beauftragt. Er hat die
+    Wohnung, die ich nehme, aber mit Einverständnis des Vermieters inseriert. Muss ich Provision zahlen?
+    **Antwort:** Nein. Wer die Wohnung mit Einverständnis des Vermieters inseriert oder bewirbt, darf mit
+    der Wohnungssuchenden keine Provision vereinbaren (§ 17a Abs 3 Z 3 MaklerG). Das gilt für
+    Maklerverträge ab dem 1. 7. 2023. -/
+theorem makler_mietwohnung_inserat :
+    vomWohnungssuchenden { musterMiete with inseriertMitEinverstaendnis := some true }
+      = .ausgeschlossen .inseriertMitEinverstaendnis ∧
+    vomWohnungssuchenden { musterMiete with maklervertrag := some ⟨2023, 6, 30⟩, inseriertMitEinverstaendnis := some true }
+      = .altesRecht := by
+  decide
+
+open MaklerG.Provision in
+/-- **Frage:** Ich hätte die Wohnung auch ohne den Makler gefunden. Muss ich ihm trotzdem Provision zahlen?
+    **Antwort:** Die Provision setzt voraus, dass das Geschäft durch die verdienstliche Tätigkeit des Maklers
+    zustande gekommen ist (§ 6 Abs 1 MaklerG). Steht fest, dass seine Tätigkeit nichts bewirkt hat, gibt es
+    keine; bloß, dass Sie die Wohnung vermutlich auch selbst gefunden hätten, beantwortet das nicht. Bei
+    Vereinbarungen über Leistungen ohne Vermittlungserfolg (§ 15 MaklerG) kann anderes gelten. -/
+theorem makler_ohne_beitrag :
+    anspruch { muster with verdienstlichUndUrsaechlich := .nein } = .bestehtNicht .nichtVerdienstlich ∧
+    anspruch { muster with verdienstlichUndUrsaechlich := .offen } = .offen := by
+  decide
+
+open MaklerG.Beendigung in
+/-- **Frage:** Was kostet es mich, wenn ich einen Alleinvermittlungsauftrag vorzeitig und ohne wichtigen Grund
+    löse?
+    **Antwort:** Aus § 15 Abs 2 Z 1 MaklerG nur dann etwas, wenn es vereinbart ist (mit Verbrauchern
+    ausdrücklich und schriftlich, § 31 Abs 1 Z 3 KSchG; das Beispiel ist ein Verbrauchervertrag aus 2026). Die Vereinbarung wirkt höchstens bis zur
+    vereinbarten, sonst ortsüblichen Provision, und das Gericht kann mäßigen (§ 15 Abs 3 MaklerG). Haben
+    Sie einen wichtigen Grund, ist dieser Fall nicht erfüllt. -/
+theorem makler_alleinauftrag_vorzeitig :
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some true) (some true) (some ⟨true, true, .ja⟩) (.vorzeitigeAufloesung .ja .ja) = .ja ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some true) (some true) (some ⟨true, true, .ja⟩) (.vorzeitigeAufloesung .ja .nein) = .nein ∧
+    zulaessigNach15 (some ⟨2026, 3, 2⟩) (some true) (some true) (some ⟨false, false, .ja⟩) (.vorzeitigeAufloesung .ja .ja) = .nein ∧
+    obergrenze (some 1080000) none = some 1080000 ∧
+    wirksamerBetrag 2000000 (obergrenze (some 1080000) none) = some 1080000 := by
   decide
 
 end AustrianLawLean.Fragen.Wohnungskauf
