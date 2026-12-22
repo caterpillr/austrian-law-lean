@@ -615,8 +615,14 @@ import AustrianLawLean.BStMG.Vignette
 import AustrianLawLean.BStMG.VignetteAuslegung
 import AustrianLawLean.BSVG.Beitrag
 import AustrianLawLean.BSVG.Beitragsgrundlage
+import AustrianLawLean.BTVG.Gesetzeskopf
+import AustrianLawLean.BTVG.Haftung
 import AustrianLawLean.BTVG.Ratenplan
 import AustrianLawLean.BTVG.Ruecktritt
+import AustrianLawLean.BTVG.Sicherung
+import AustrianLawLean.BTVG.Treuhaender
+import AustrianLawLean.BTVG.Uebergang
+import AustrianLawLean.BTVG.Vertrag
 import AustrianLawLean.BUAG.Abfertigung
 import AustrianLawLean.BUAG.Geltung
 import AustrianLawLean.BUAG.Urlaub

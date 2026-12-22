@@ -6,11 +6,12 @@ import AustrianLawLean.BTVG.Ruecktritt
 
 ## Sachverhalt
 
-Eine Käuferin (Verbraucherin) kauft 2026 von einer Bauträgerin eine noch zu errichtende Eigentumswohnung mit 85,40 m²
+Eine Käuferin (Verbraucherin) kauft 2026 (nach dem 30. Juni 2008, `BTVG.Uebergang.regime`) von einer Bauträgerin eine noch zu errichtende Eigentumswohnung mit 85,40 m²
 Nutzfläche um 420 000 Euro. Vereinbart sind die Zahlung nach Ratenplan B und die grundbücherliche Sicherstellung durch
 Anmerkung der Einräumung von Wohnungseigentum; die Gewährleistung ist nicht durch Garantie oder Versicherung gesichert. Der
 Fall nimmt an, dass die Sicherung vollständig vorliegt (auch die Lastenfreiheit nach § 9 Abs 3 BTVG und die übrigen
-Voraussetzungen: die Anmerkung allein genügt nach OGH RS0132311 nicht); ohne sie wäre nach § 7 Abs 4 BTVG nichts fällig. Den
+Voraussetzungen: die Anmerkung allein genügt nach OGH RS0132311 nicht); ohne sie wäre nach § 7 Abs 4 BTVG nichts fällig, ohne die
+eingetragene Anmerkung auch nach § 37 Abs 1 WEG 2002 nicht. Den
 vollständigen Vertragsinhalt hatte die Käuferin vier Tage vor ihrer Unterschrift bekommen, die schriftliche Belehrung über das
 Rücktrittsrecht aber erst 20 Tage nach dem Zustandekommen des Vertrags.
 
@@ -46,7 +47,7 @@ Drei Fragen stellen sich nacheinander:
 
 ## Verwendete Normen
 
-§§ 1, 5, 7, 9, 10, 14 BTVG; § 902 ABGB (Lesart zur Fristberechnung); OGH RS0129938 mit 1 Ob 121/14x und 4 Ob 128/23m, RS0129152,
+§§ 1, 5, 7, 9, 10, 14 BTVG; § 37 Abs 1 WEG 2002; § 902 ABGB (Lesart zur Fristberechnung); OGH RS0129938 mit 1 Ob 121/14x und 4 Ob 128/23m, RS0129152,
 RS0132450, RS0132311. Wortlaut und Quellen in
 `BTVG/Ratenplan.lean` und `BTVG/Ruecktritt.lean`.
 
