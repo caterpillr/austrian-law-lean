@@ -126,7 +126,9 @@ erkennbar sind). Alle unten genannten Rechtssätze sind im RIS im Wortlaut geles
 
 **§ 13 Abs 3 Satz 2** (`Eingetragen.aufrechterhaltung`): „wenn“ nennt eine hinreichende Bedingung. Eine verneinte Gewährleistung allein
 ergibt `offen`; `nein` folgt nur aus einem feststehenden übrigen Grund nach § 14 (`aufrechterhaltung_nein_gdw`). „Der übrigen
-Voraussetzungen“ liest das Modell als die Gründe des § 14 Abs 1 ohne die fachliche Qualifikation (**Lesart**).
+Voraussetzungen“ liest das Modell als die Gründe des § 14 Abs 1 ohne die fachliche Qualifikation (**Lesart**). Für `ja` muss außerdem die
+Qualifikation nach § 9 (Feld `person`) bejaht sein: Ist sie offen oder verneint, bleibt das Ergebnis `offen`, weil § 14 Abs 1 bei einer
+weggefallenen Voraussetzung streicht (**Lesart**).
 
 ## Nicht modelliert
 
@@ -431,8 +433,8 @@ def Eingetragen.uebrigeGruende (e : Eingetragen) (stichtag : Datum) : Wertung :=
     (Wertung.oder (Wertung.ofBool (e.fortbildungVerletzt)) e.verstoss)
 
 /-- § 13 Abs 3 Satz 2: Ist die Eintragung aufrechtzuerhalten? Der Satz nennt eine hinreichende Bedingung („ist aufrechtzuerhalten,
-    wenn“): `ja`, wenn die Qualifikation durch Fortbildung weiter gewährleistet ist (Wertung `qualifikationGewaehrleistet`) und feststeht,
-    dass kein übriger Grund vorliegt. `nein` nur, wenn ein übriger Grund nach § 14 feststeht; dann ist der Mediator nach § 14 Abs 1 zu
+    wenn“): `ja`, wenn die Qualifikation durch Fortbildung weiter gewährleistet ist (Wertung `qualifikationGewaehrleistet`), feststeht,
+    dass kein übriger Grund vorliegt, und die Qualifikation nach § 9 (Feld `person`) bejaht ist (**Lesart**). `nein` nur, wenn ein übriger Grund nach § 14 feststeht; dann ist der Mediator nach § 14 Abs 1 zu
     streichen. Sonst `offen`: Ist die Gewährleistung verneint, sagt Satz 2 nichts. Fehlt die Qualifikation nach § 9 (Feld `person`),
     während die Fortbildung sie gewährleisten soll, gehen § 13 Abs 3 und § 14 Abs 1 auseinander, ebenfalls `offen`. -/
 def Eingetragen.aufrechterhaltung (e : Eingetragen) (stichtag : Datum) (qualifikationGewaehrleistet : Wertung) : Wertung :=
@@ -495,6 +497,7 @@ theorem streichung_ausgaenge :
     musterEingetragen.aufrechterhaltung ⟨2026, 12, 14⟩ .nein = .offen ∧
     { musterEingetragen with verstoss := .ja }.aufrechterhaltung ⟨2026, 12, 14⟩ .ja = .nein ∧
     { musterEingetragen with person := { musterBewerber with qualifikation := { mediationsausbildung := .nein } } }.aufrechterhaltung ⟨2026, 12, 14⟩ .ja = .offen ∧
+    { musterEingetragen with person := { musterBewerber with qualifikation := {} } }.aufrechterhaltung ⟨2026, 12, 14⟩ .ja = .offen ∧
     { musterEingetragen with fortbildungsstunden := 49 }.streichungNachAbs1 ⟨2026, 12, 14⟩ = .ja ∧
     { musterEingetragen with fortbildungsstunden := 49, fortbildungszeitraumAbgelaufen := false }.streichungNachAbs1 ⟨2026, 12, 14⟩ = .nein ∧
     { musterEingetragen with verstoss := .offen }.streichungNachAbs1 ⟨2026, 12, 14⟩ = .offen ∧

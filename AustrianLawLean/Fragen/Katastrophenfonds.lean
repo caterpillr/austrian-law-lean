@@ -20,7 +20,8 @@ open KatFG.Einsatzkraefte in
     voraus, dass „mehr als 100 Personen insgesamt notwendig im Einsatz“ im Sinn des Gesetzes zutrifft. Was das Land dem Betrieb tatsächlich zahlt, regelt das Gesetz nicht. -/
 theorem frage_entgeltfortzahlung_hochwasser :
     zuschussCent [{ art := .grossschadensereignis, lage := ⟨600, 150⟩, eigeneDauerMinuten := 540, anerkannteOrganisation := true,
-                    dienstgeber := .privat }] = 20000 := by decide
+                    dienstgeber := .privat }] = 20000 ∧
+    zuschussfaehigAm ⟨2019, 8, 31⟩ beispielTag = none ∧ zuschussfaehigAm ⟨2019, 9, 1⟩ beispielTag = some true := by decide
 
 open KatFG.Einsatzkraefte in
 /-- **Frage:** Dieselbe Lage, aber der Dienstnehmer arbeitet bei einer Gemeinde. Gibt es dann Fondsmittel für die Entgeltfortzahlung?
