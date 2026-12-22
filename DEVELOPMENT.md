@@ -77,7 +77,7 @@ eingecheckt, neue Versionen erst nach sieben Tagen (`minimumReleaseAge` in `web/
 
 ```sh
 verify/bau_webseite.sh                  # API-Index, Daten (site/build.py --daten web/.daten) und Bau mit Astro nach web/dist
-cd web && pnpm vorschau                 # Vorschau unter http://localhost:4321/austrian-law-lean/
+cd web && pnpm vorschau                 # Vorschau unter http://localhost:4321/
 verify/check_astro.sh                   # Bau samt Typprüfung (astro check) und Test der Rechner
 verify/check_links.sh web/dist          # jedes Linkziel der gebauten Seite (Seiten, Anker, Ziele in der API)
 verify/check_seitengroesse.sh web/dist  # Größe jeder Seite (AGENTS.md 3b)

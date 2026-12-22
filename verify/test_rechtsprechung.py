@@ -571,29 +571,29 @@ class LinkpruefungTest(unittest.TestCase):
 
     def test_mit_docs_alles_gut(self) -> None:
         self.modulseite()
-        fehler, z = self.cl.pruefen(self.web, "/austrian-law-lean/", None, self.quelle)
+        fehler, z = self.cl.pruefen(self.web, "/", None, self.quelle)
         self.assertEqual(fehler, [])
         self.assertEqual(z["Modul → Rechtsprechung"], 5)
 
     def test_mit_docs_ohne_tabelle_fehlen_die_anker(self) -> None:
         self.modulseite(mit_tabelle=False)
-        fehler, _ = self.cl.pruefen(self.web, "/austrian-law-lean/", None, self.quelle)
+        fehler, _ = self.cl.pruefen(self.web, "/", None, self.quelle)
         self.assertTrue(any("#rs-RS0133230 fehlt" in f for f in fehler), fehler)
 
     def test_mit_docs_kaputter_link_der_modulseite(self) -> None:
         datei = self.modulseite()
         datei.write_text(datei.read_text(encoding="utf-8").replace("zpo.html#RS0133230", "zpo.html#RS0000000"), encoding="utf-8")
-        fehler, _ = self.cl.pruefen(self.web, "/austrian-law-lean/", None, self.quelle)
+        fehler, _ = self.cl.pruefen(self.web, "/", None, self.quelle)
         self.assertTrue(any("Anker #RS0000000 fehlt" in f for f in fehler), fehler)
 
     def test_ohne_docs_gegen_die_zeilen_aus_den_lean_dateien(self) -> None:
         module = {"AustrianLawLean", MODUL}
-        fehler, _ = self.cl.pruefen(self.web, "/austrian-law-lean/", (module, {}), self.quelle)
+        fehler, _ = self.cl.pruefen(self.web, "/", (module, {}), self.quelle)
         self.assertEqual(fehler, [])
         # ein Anker, den die Tabelle nicht hat
         (self.web / "rechtsprechung" / "zpo.html").write_text(
             f'<html><body><a href="../docs/AustrianLawLean/ZPO/Durchfuehrung594.html#rs-RS1111111">x</a></body></html>', encoding="utf-8")
-        fehler, _ = self.cl.pruefen(self.web, "/austrian-law-lean/", (module, {}), self.quelle)
+        fehler, _ = self.cl.pruefen(self.web, "/", (module, {}), self.quelle)
         self.assertTrue(any("rs-RS1111111" in f for f in fehler), fehler)
 
 
