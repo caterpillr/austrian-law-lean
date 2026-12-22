@@ -1,11 +1,25 @@
-import AustrianLawLean.Grundlagen.Datum
-import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.BauRG.Regime
+import AustrianLawLean.WGG.UebergangBestand
 
 /-!
 # Baurechtsgesetz: Bestellung des Baurechts (Dauer, Bauzins, Bestandsgarantie, Antragsunterlagen)
 
-Quelle: RIS, Baurechtsgesetz (BauRG), RGBl. Nr. 86/1912, Gesetzesnummer 10001732, Fassung vom 13. Dezember 2026,
-CC BY 4.0. Die zitierten Bestimmungen gelten in dieser Form seit 1. Juli 1990 (§§ 1, 3, 4, 5), § 13 seit 1. Mai 2012.
+Fassung: RIS, geltende Fassung vom 22. Dezember 2026, CC BY 4.0, BauRG (RGBl. Nr. 86/1912, Gesetzesnummer `10001732`): § 1 (`NOR12035382`), § 3 (`NOR12035380`), § 4 (`NOR12035383`), § 5 (`NOR12035384`), § 13 (`NOR40138422`).
+Die §§ 1, 3, 4 und 5 gelten in dieser Form seit 1. Juli 1990, § 13 seit 1. Mai 2012. Für Bestellungen vor dem 1. Juli 1990 gilt die
+alte Fassung (`BauRG/Regime.lean`): Dauer 30 bis 80 Jahre, kein Wertsicherungsbauzins bei der Bestellung, § 2 zum Eigentümer. §§ 1, 4
+und 5 hatten denselben Wortlaut (im RIS gelesen: `NOR12023172`, `NOR12023175`, `NOR12023176`). Ein vor dem 1. Juli 1990 vereinbarter
+Index, der der neuen Fassung entspricht, ist seit diesem Tag nach Art. III Abs 2 wirksam (`BauRG/Uebergang1990.lean`); die Prüfung
+hier beurteilt nur die Bestellung.
+
+**Annahmen zu § 13 Satz 2:** ‚Zeitpunkt der Antragstellung‘ ist das Einlangen des Ansuchens beim Grundbuchsgericht (*Lesart* nach
+§ 93 GBG 1955 und § 29 Abs 1 GBG 1955: Der Zeitpunkt des Einlangens ist für die Beurteilung des Ansuchens und für den Rang
+entscheidend); ein Postlauf zählt nicht.
+
+**§ 903 ABGB** (NOR12018627), zum Endtag: „Die Rechtsfolgen der Nichterfüllung einer Verbindlichkeit oder eines Versäumnisses
+treten erst mit dem Ablauf des letzten Tages der Frist ein.“ Das Erlöschen eines Rechts durch Zeitablauf ist weder das eine noch das
+andere, und § 902 Abs 2 ABGB sagt nur, auf welchen Tag das Ende einer Frist fällt. Ob das Baurecht mit Beginn oder mit Ablauf des
+vereinbarten Endtags erlischt, ist im Gesetz nicht geregelt; eine Entscheidung dazu fand sich nicht (Volltextsuche in den
+Rechtssätzen, Justiz, 22. 12. 2026). Am Endtag selbst antwortet das Modell daher überall `offen` (`erloschenDurchZeit`).
 
 **§ 1 BauRG** (NOR12035382), Abs 1 und 3: „(1) Ein Grundstück kann mit dem dinglichen, veräußerlichen und vererblichen
 Rechte, auf oder unter der Bodenfläche ein Bauwerk zu haben, belastet werden (Baurecht).“ „(3) Die Beschränkung des
@@ -78,12 +92,23 @@ Rechtssätze zu §§ 1 Abs 3, 3, 4 und 5 Abs 2 (alle 39 Treffer der Abfrage „B
   Veräußerungsbeschränkungen, die die Veräußerlichkeit des Baurechts nicht schlechthin, sondern nur für eine bestimmte Zeit oder in
   bestimmten Fällen aufheben.« Das schränkt RS0118459 ein: Nur eine Veräußerungsbeschränkung, deren Verletzung das Erlöschen
   nach sich zieht, läuft § 4 zuwider.
+* **RS0052451** und **RS0052452** (OGH, Bauzins bei gemeinnützigen Bauvereinigungen bzw. bei Anteilsschenkung; ECLI:AT:OGH0002:1994:RS0052451,
+  ECLI:AT:OGH0002:1993:RS0052452): Einordnung ohne Folge für diese Prüfung, nicht modelliert.
 * **RS0115311** (OGH, 5 Ob 31/01x, 29. 5. 2001; ECLI:AT:OGH0002:2001:RS0115311), zu § 5 Abs 2 Satz 1: »Es entspricht einhelliger
   Auffassung, dass sich das Baurecht als Belastung des Grundstücks nur auf den ganzen Grundbuchskörper beziehen kann. Von dem auf der
   ganzen Liegenschaft haftenden Baurecht ist die zwischen den Parteien vereinbarte Nutzungsbefugnis des Bauberechtigten, die räumlich
   begrenzt auf Teile des Baurechtsgrundstückes eingeschränkt sein kann, zu unterscheiden.« Folge für das Modell:
   `nurTeilEinesGrundbuchskoerpers` ist nur wahr, wenn das Baurecht selbst an einem Teil begründet werden soll; eine räumlich begrenzte
   Nutzungsbefugnis bei einem Baurecht an der ganzen Liegenschaft ist es nicht (Rechtssatz gelesen, der Entscheidungstext nicht).
+
+* **VwGH Ra 2019/16/0163** (9. 10. 2019, zu § 3 Abs 1): »Eine Verlängerung eines bestehenden Baurechtes kommt materiellrechtlich
+  einer Neubegründung eines Baurechtes gleich, wobei durch die Verlängerung die gesetzliche Höchstdauer des Baurechts nicht
+  überschritten werden darf«. Die Verlängerung ist nicht modelliert (siehe unten).
+* **VfGH G 35/2026** (28. 4. 2026) und **G 121/2026** (16. 6. 2026), Anträge gegen § 4 Abs 2 (hilfsweise §§ 3 und 4 und Art. III):
+  beide formell zurückgewiesen (fehlende Unterlage bzw. verspätete Einbringung); keine Aussage zur Verfassungsmäßigkeit.
+* **VwGH zum BauRG** (Abfrage „BauRG“, 33 Treffer, 22. 12. 2026, durchgesehen): überwiegend Abgaben, Bilanz und Baurecht der
+  Länder. Zu § 6 (99/07/0187 und Ro 2019/07/0013) und § 9 (2002/16/0083, Ro 2019/16/0006) siehe `BauRG/Rechtsstellung.lean`; zu
+  § 3 Abs 1: 99/16/0405 (99 Jahre entsprechen den Grenzen). Keine Entscheidung ändert ein Ergebnis dieses Moduls.
 
 ## Spannungen
 
@@ -98,9 +123,10 @@ Rechtssätze zu §§ 1 Abs 3, 3, 4 und 5 Abs 2 (alle 39 Treffer der Abfrage „B
 
 ## Befunde
 
-* **Dauer, beide Grenzen (`dauer_grenzen`):** Ein Baurecht ab 1. 3. 2027 mit Ende am 1. 3. 2037 (zehn Jahre) oder am
-  1. 3. 2127 (hundert Jahre) ist zulässig, mit Ende einen Tag früher bzw. einen Tag später nicht (Beispiele an den Grenzen). Das Modell rechnet die Grenzen mit
-  `Datum.plusJahre` (*Lesart*: das Ende der Dauer ist der Tag, an dem das Baurecht erlischt; das Gesetz sagt nur „Jahre“).
+* **Dauer, beide Grenzen (`dauer_grenzen`):** Ein Baurecht ab 1. 3. 2027 mit Ende am 1. 3. 2037 (zehn Jahre) ist zulässig, mit Ende
+  einen Tag früher (28. 2. 2037) offen, weil es dann vom Erlöschen mit Beginn oder Ablauf dieses Tages abhängt; mit Ende am
+  1. 3. 2127 (hundert Jahre) offen, am 28. 2. 2127 zulässig, am 2. 3. 2127 unzulässig. Die Grenzen rechnet `Datum.plusJahre`
+  (*Lesart*: ‚Jahre‘ von Datum zu Datum, der Beginn ab Anfang dieses Tages, § 903 Satz 1 ABGB).
 * **Zwei Jahre Rückstand (`verfall_grenze`):** Eine Verfallsklausel ist nur ab zwei vollen Jahren Bauzinsrückstand zulässig
   (*Lesart*: „wenigstens zwei aufeindanderfolgende Jahre“ als zwei aufeinanderfolgende volle Jahre); `verfall_mono` zeigt für alle Jahreszahlen, dass
   eine Verfallsklausel mit höherer Schwelle (in vollen Jahren) nie wieder unzulässig wird, wenn die Klausel mit niedrigerer Schwelle zulässig war.
@@ -111,15 +137,21 @@ Rechtssätze zu §§ 1 Abs 3, 3, 4 und 5 Abs 2 (alle 39 Treffer der Abfrage „B
 * **Wertsicherung (`bauzins_wertsicherung`):** Eine Wertsicherung über einen allgemeinen Index ist zulässig, die Bindung des
   Ausmaßes an den Wert von Grund und Boden nicht; fehlen Ausmaß oder Fälligkeit, ist der Bauzins unzulässig.
 * **Bescheinigung (`bescheinigung_grenze`, `bescheinigung_spaeter_antrag`):** Die Bescheinigung nach § 13 ist im Beispiel am
-  Tag drei Monate nach ihrem Datum noch jung genug, am Tag danach nicht mehr; für alle gültigen Kalendertage gilt: Ist die
-  Bescheinigung bei einem Antrag noch aktuell, war sie es auch bei jedem früheren Antrag, an dem sie schon existierte.
+  Tag drei Monate nach ihrem Datum noch jung genug, am Tag danach nicht mehr; fällt dieser Tag auf einen freien Tag, ist der
+  Antrag am nächsten Werktag `offen`. Für gültige Kalendertage gilt: War die Bescheinigung beim späteren Antrag im
+  rechnerischen Alter, war sie es auch bei jedem früheren Antrag, an dem sie schon existierte.
+* **Alte Baurechte (`alte_grenzen`):** Ein vor dem 1. Juli 1990 bestelltes Baurecht wird an 30 bis 80 Jahren Dauer gemessen,
+  an § 2 (Eigentümer) und an der alten Fassung des § 3 Abs 2 (keine Wertsicherung); liegen Vertrag und Eintragung auf
+  verschiedenen Seiten des Stichtags, gilt ein Ergebnis nur bei Übereinstimmung beider Fassungen.
+
+## Mutationstest
+
+`tools/mutiere.py`, `-j 1`, 22. Dezember 2026. Nach der Behebung der Review-Befunde die geänderten Definitionen (`erloschenDurchZeit`, `dauerZulaessig`, `maengel`, `tatsachenOk`, `zulaessigIn`): 35 Mutanten, 28 gültig, 28 getötet, 7 ungültig. Die übrigen Definitionen (Stand des Pakets): keine Überlebenden. Ohne brechenden Mutanten: `zulaessig_regime` und `verfall_mono` (Struktureigenschaften).
 
 ## Nicht modelliert
 
-* § 1 Abs 1 und 2, § 2 (im RIS nicht als eigene Bestimmung geführt), § 5 Abs 1 (Entstehung durch bücherliche Eintragung) und
-  Abs 2 Sätze 2 bis 4 (Rang von Pfandrechten, eigene Grundbuchseinlage), §§ 6, 6a (Baurechtswohnungseigentum), 8, 10 bis 12,
-  § 13 Satz 1 (welche Bescheinigungen beizulegen sind; nur die Frist des Satzes 2 ist modelliert), § 14 (nach § 21 mit Ablauf des
-  30. April 2012 außer Kraft) und § 20 (Vollziehung).
+* Was die §§ 5 Abs 1 und Abs 2 Sätze 2 bis 4, 6, 6a, 8, 10 bis 12 regeln, steht in `BauRG/Rechtsstellung.lean`; § 13 Satz 1 und § 21 in
+  `BauRG/Verfahren.lean`; § 19 in `BauRG/Wert.lean`.
 * Vertragliche Veräußerungsbeschränkungen, die ein Zuwiderhandeln mit dem Erlöschen sanktionieren (RS0118459): Das Modell kennt sie nur als Teil der Wertung `weitererBeendigungsgrund`; Beschränkungen ohne diese Sanktion sind zulässig (RS0052496, RS0110788) und nicht modelliert. `nurTeilEinesGebaeudes` ist als Eingabe das Ergebnis der Abgrenzung nach RS0134681 (bautechnisch), keine eigene Wertung.
 * Verlängerung des Baurechts während des Bestehens (RS0103290) und Eigentümer-Baurecht (RS0108048).
 * Ob ein Vertragswortlaut eine auflösende Bedingung, einen unbestimmten Endtermin oder ein Kündigungsrecht enthält: Das
@@ -127,22 +159,21 @@ Rechtssätze zu §§ 1 Abs 3, 3, 4 und 5 Abs 2 (alle 39 Treffer der Abfrage „B
 * Die Aufspaltung der Kündigungsvereinbarung in Tatsache und Gewicht (siehe Spannungen) und Verfallsklauseln, die nicht auf
   aufeinanderfolgende Jahre abstellen: `verfallNachJahren` zählt aufeinanderfolgende volle Jahre; ob die Klausel das verlangt,
   ist Eingabe. Ob ein Rückstand von zwei nicht aufeinanderfolgenden Jahren genügt, ist nicht modelliert.
-* Der Tag, an dem das Baurecht erlischt (mit Beginn oder Ablauf des Tages `ende`): `dauer_grenzen`, `frage_dauer` und der Befund zur Dauer gelten nur für die Lesart, dass das Baurecht mit dem Beginn des Tages `ende` erlischt; erlischt es erst mit dem Ablauf dieses Tages, verschieben sich beide Grenzen um einen Tag (28. 2. 2037 wäre dann genau zehn Jahre, 1. 3. 2127 hundert Jahre und einen Tag).
-* Die Zählung von Tagen im Fristbeginn (ABGB § 902) für die Dauer; die Dauer wird von Datum zu Datum gerechnet.
-* Übergangsrecht: Art. III der Novelle BGBl. Nr. 258/1990 (NOR12160263; Wertsicherungsvereinbarungen aus Verträgen vor dem
-  1. Juli 1990 sind ab diesem Tag wirksam, wenn sie § 3 Abs 2 in der neuen Fassung entsprechen; Anspruch auf Erhöhung des
-  Bauzinses; RS0052453, OGH 7 Ob 546/90, 7. 6. 1990, ECLI:AT:OGH0002:1990:RS0052453) und § 21 (§ 13 in dieser Fassung für Anträge nach dem 30. April 2012). Das Modell prüft Verträge und
-  Anträge nach der geltenden Fassung.
+* Welche der beiden Lesarten zum Endtag richtig ist (siehe § 903 ABGB oben); ein Vertrag, der das Erlöschen ausdrücklich auf
+  Beginn oder Ablauf des Tages legt, ist keine Eingabe.
+* Die Heilung alter Wertsicherungsvereinbarungen ab dem 1. Juli 1990 und die Erhöhung des Bauzinses (Art. III) stehen in
+  `BauRG/Uebergang1990.lean`; diese Prüfung beurteilt die Bestellung nach der Fassung am Bestellungstag.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1 Abs 3, 3, 4, 5 Abs 2, 13 BauRG, OGH RS0052489, RS0118459, RS0118460, RS0052476 | `zulaessig_ja_gdw`, `mangel_schlaegt_offen`, `zulaessig_monoton`, `dauer_grenzen`, `bescheinigung_spaeter_antrag`
+-- Modultabelle: §§ 1, 3, 4, 5 Abs 2 Satz 1, 13 Satz 2 BauRG (alte und neue Fassung), OGH RS0052489, RS0118459, RS0118460, RS0052476 | `zulaessig_ja_gdw`, `mangel_schlaegt_offen`, `zulaessig_monoton`, `dauer_grenzen`, `alte_grenzen`, `bescheinigung_grenze`
 
 namespace AustrianLawLean.BauRG.Bestellung
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.BauRG.Regime
 
 /-! ## Die Eingabe -/
 
@@ -163,9 +194,17 @@ structure Bauzins where
   wertsicherung : Wertsicherung
   deriving DecidableEq, Repr
 
-/-- Ein Baurechtsvertrag, soweit die §§ 1, 3, 4 und 5 Abs 2 ihn bestimmen. Keine Voreinstellungen: Tatsachen sind
-    Pflichtfelder, die Auslegungsfragen sind `Wertung`en. -/
+/-- Ein Baurechtsvertrag, soweit die §§ 1, 3, 4 und 5 Abs 2 ihn bestimmen (§ 1 Abs 1: das dingliche, veräußerliche und vererbliche
+    Recht, auf oder unter der Bodenfläche ein Bauwerk zu haben). Keine Voreinstellungen: Tatsachen sind Pflichtfelder, die
+    Auslegungsfragen sind `Wertung`en.
+    @key 10001732/p1/abs1 -/
 structure Bestellung where
+  /-- Tag der Bestellung (des Baurechtsvertrags); mit `eintragung` entscheidet er das Regime (`Regime.regime`). -/
+  vertrag : Datum
+  /-- § 5 Abs 1: Tag der bücherlichen Eintragung (`none`: nicht bekannt). -/
+  eintragung : Option Datum
+  /-- § 2 der alten Fassung; seit 1990 ohne Bedeutung. -/
+  grundeigentuemer : Grundeigentuemer
   /-- Tag des Beginns der Dauer. -/
   beginn : Datum
   /-- Tag, an dem das Baurecht nach dem Vertrag erlischt (Ende der Dauer). -/
@@ -191,30 +230,64 @@ structure Bestellung where
 
 /-! ## Die einzelnen Voraussetzungen -/
 
-/-- § 3 Abs 1: Die Dauer ist nicht kürzer als zehn und nicht länger als hundert Jahre. *Lesart:* Das Ende liegt nicht vor
-    dem Tag zehn Jahre nach dem Beginn und nicht nach dem Tag hundert Jahre nach dem Beginn (`Datum.plusJahre`, mit
-    Klemmregel); beide Daten müssen gültige Kalendertage sein. -/
-def dauerZulaessig (beginn ende : Datum) : Bool :=
-  beginn.gueltig && ende.gueltig && Datum.le (Datum.plusJahre beginn 10) ende && Datum.le ende (Datum.plusJahre beginn 100)
+/-- **Die eine Lesart zum Endtag:** Ist die vereinbarte Zeit am Tag `tag` abgelaufen? Vor dem Endtag nein, danach ja; am Endtag
+    selbst `offen` (ob das Baurecht mit Beginn oder Ablauf dieses Tages erlischt, sagt das Gesetz nicht, und eine Entscheidung dazu
+    fand sich nicht). Daneben erlischt es auch durch Löschung. Dauer (`dauerZulaessig`) und Heimfall
+    (`Rechtsstellung.bauwerkEigentuemer`) benutzen dieselbe Funktion. Die Daten müssen gültige Kalendertage sein. -/
+def erloschenDurchZeit (ende tag : Datum) : Wertung :=
+  if Datum.lt tag ende then .nein else if Datum.lt ende tag then .ja else .offen
 
-/-- § 3 Abs 2: Ausmaß und Fälligkeit bestimmt, und das Ausmaß nicht durch die Bezugnahme auf den Wert von Grund und Boden
-    bestimmt (Wertsicherungsvereinbarung nach dem Wert des Grundstücks). Ohne Bauzins gibt es nichts zu prüfen. -/
-def bauzinsZulaessig : Option Bauzins → Bool
+/-- § 3 (Abs 1) in der jeweiligen Fassung: Die Dauer ist nicht kürzer als zehn und nicht länger als hundert Jahre, vor 1990 nicht
+    kürzer als dreißig und nicht länger als achtzig (`Regime.dauerGrenzen`). Nicht zu kurz: Am Tag vor dem Ende der Mindestfrist
+    ist das Baurecht noch nicht erloschen; nicht zu lang: am Tag, an dem die Höchstfrist endet, ist es erloschen
+    (`erloschenDurchZeit`, also `offen` an den Tagen, an denen die Lesart zum Endtag entscheidet). Die Fristen rechnet
+    `Datum.plusJahre` (mit Klemmregel); ungültige Kalendertage: `nein`. Eingabe ist der im Vertrag genannte Endtag: Eine nach Jahren
+    bemessene Bestellung ‚auf hundert Jahre‘ hält die Höchstdauer schon nach dem Wortlaut ein, ohne dass es auf den Endtag ankommt.
+    @key 10001732/p3/abs1 -/
+def dauerZulaessig (f : Fassung) (beginn ende : Datum) : Wertung :=
+  Wertung.und (Wertung.ofBool (beginn.gueltig && ende.gueltig))
+    (Wertung.und (Wertung.nicht (erloschenDurchZeit ende (Datum.vortag (Datum.plusJahre beginn (dauerGrenzen f).1))))
+      (erloschenDurchZeit ende (Datum.plusJahre beginn (dauerGrenzen f).2)))
+
+/-- § 3 Abs 2: Ausmaß und Fälligkeit bestimmt. Neu: das Ausmaß nicht durch die Bezugnahme auf den Wert von Grund und Boden
+    bestimmt. Alt (`NOR12023174`): ‚unabhängig von ungewissen künftigen Ereignissen bestimmt‘, jede Wertsicherung ist damit
+    ausgeschlossen (RS0052469, zur alten Fassung). Ohne Bauzins gibt es nichts zu prüfen.
+    @key 10001732/p3/abs2 -/
+def bauzinsZulaessig (f : Fassung) : Option Bauzins → Bool
   | none => true
-  | some b => b.ausmassBestimmt && b.faelligkeitBestimmt && b.wertsicherung != .wertGrundstueck
+  | some b => b.ausmassBestimmt && b.faelligkeitBestimmt &&
+      (match f with
+       | .alt => b.wertsicherung == .keine
+       | .neu => b.wertsicherung != .wertGrundstueck)
 
 /-- § 4 Abs 2: Eine Verfallsklausel wegen Bauzinsverzugs ist nur zulässig, wenn sie einen Rückstand von wenigstens zwei
-    aufeinanderfolgenden Jahren verlangt (*Lesart:* in vollen Jahren; das RIS schreibt „aufeindanderfolgende“). Keine Klausel: nichts zu beanstanden. -/
+    aufeinanderfolgenden Jahren verlangt (*Lesart:* in vollen Jahren; das RIS schreibt „aufeindanderfolgende“). Keine Klausel: nichts zu beanstanden.
+    Der Wortlaut ist vor und nach 1990 gleich.
+    @key 10001732/p4/abs2 -/
 def verfallZulaessig : Option Nat → Bool
   | none => true
   | some n => decide (2 ≤ n)
 
-/-- § 13 Satz 2: Die Bescheinigung ist im Zeitpunkt der Antragstellung nicht älter als drei Monate. *Lesart:* Sie ist es
-    bis einschließlich zum Tag drei Monate nach ihrem Datum (`Datum.plusMonate`, mit Klemmregel); eine Bescheinigung,
-    die jünger als der Antrag ist (Datum nach dem Antrag), gibt es dem Antrag nicht bei. Die Daten müssen gültige Kalendertage
-    sein; die Funktion prüft das nicht. -/
-def bescheinigungAktuell (bescheinigung antrag : Datum) : Bool :=
+/-- § 1 Abs 2: Kann sich das Baurecht auf diesen Teil des Grundstücks erstrecken? Für das Bauwerk selbst erforderlich: ja; sonst,
+    wenn er für dessen Benützung vorteilhaft ist (Wertung): ja. Ist er das nicht, sagt Abs 2 nichts (`offen`, kein Umkehrschluss).
+    @key 10001732/p1/abs2 -/
+def flaecheErstreckbar (erforderlich : Bool) (vorteilhaft : Wertung) : Wertung :=
+  if erforderlich then .ja else (match vorteilhaft with | .ja => .ja | _ => .offen)
+
+/-- § 13 Satz 2 rechnerisch: Die Bescheinigung ist im Zeitpunkt der Antragstellung nicht älter als drei Monate, wenn der Antrag
+    nicht vor ihr und spätestens am Tag drei Monate nach ihrem Datum liegt (`Datum.plusMonate`, mit Klemmregel). -/
+def bescheinigungImAlter (bescheinigung antrag : Datum) : Bool :=
   Datum.le bescheinigung antrag && Datum.le antrag (Datum.plusMonate bescheinigung 3)
+
+/-- § 13 Satz 2: `ja` bis zum rechnerischen Grenztag (`bescheinigungImAlter`). Liegt der Antrag danach, aber höchstens am nächsten
+    Werktag, wenn der Grenztag ein freier Tag ist, ist es `offen` (*Lesart:* § 903 ABGB bzw. Art 5 EuFrÜb erfasst den Fall eines
+    Alters nicht ausdrücklich; `WGG.UebergangBestand.fristBis` rechnet die Verschiebung), sonst `nein`; ein Antrag vor der
+    Bescheinigung: `nein`. Die Daten müssen gültige Kalendertage sein; die Funktion prüft das nicht.
+    @key 10001732/p13/t1/satz2 -/
+def bescheinigungAktuell (bescheinigung antrag : Datum) : Wertung :=
+  if Datum.le bescheinigung antrag then
+    WGG.UebergangBestand.fristBis (Datum.folgetag (Datum.plusMonate bescheinigung 3)) (Datum.plusMonate bescheinigung 3) antrag
+  else .nein
 
 /-! ## Die Prüfung der Bestellung -/
 
@@ -230,73 +303,124 @@ inductive Mangel where
   | gebaeudeteil
   /-- § 5 Abs 2 Satz 1. -/
   | grundbuchskoerperteil
+  /-- § 2 der alten Fassung. -/
+  | grundeigentuemer
   deriving DecidableEq, Repr
 
-/-- Alle feststehenden Mängel, in der Reihenfolge der Paragraphen. -/
-def maengel (b : Bestellung) : List Mangel :=
-  (if dauerZulaessig b.beginn b.ende then [] else [Mangel.dauer]) ++
-  (if bauzinsZulaessig b.bauzins then [] else [Mangel.bauzins]) ++
+/-- Alle feststehenden Mängel in der Fassung `f`, in der Reihenfolge der Paragraphen.
+    @key 10001732/p1/abs3
+    @key 10001732/p5/abs2/satz1 -/
+def maengel (f : Fassung) (b : Bestellung) : List Mangel :=
+  (if dauerZulaessig f b.beginn b.ende != .nein then [] else [Mangel.dauer]) ++
+  (if bauzinsZulaessig f b.bauzins then [] else [Mangel.bauzins]) ++
   (if verfallZulaessig b.verfallNachJahren then [] else [Mangel.verfallsklausel]) ++
   (if b.nurTeilEinesGebaeudes then [Mangel.gebaeudeteil] else []) ++
-  (if b.nurTeilEinesGrundbuchskoerpers then [Mangel.grundbuchskoerperteil] else [])
+  (if b.nurTeilEinesGrundbuchskoerpers then [Mangel.grundbuchskoerperteil] else []) ++
+  (if grundeigentuemerBefugt f b.grundeigentuemer then [] else [Mangel.grundeigentuemer])
 
-/-- Die Tatsachen allein lassen keinen Mangel erkennen (`maengel_leer_gdw`). Kein Satz, dass die Bestellung zulässig ist:
-    dafür gehören die Wertungen dazu (`zulaessig`). -/
-def tatsachenOk (b : Bestellung) : Bool :=
-  dauerZulaessig b.beginn b.ende && bauzinsZulaessig b.bauzins && verfallZulaessig b.verfallNachJahren &&
-    !b.nurTeilEinesGebaeudes && !b.nurTeilEinesGrundbuchskoerpers
+/-- Die Tatsachen allein lassen in der Fassung `f` keinen Mangel erkennen (`maengel_leer_gdw`). Kein Satz, dass die Bestellung
+    zulässig ist: dafür gehören die Wertungen und die Dauer am Endtag dazu (`zulaessigIn`). -/
+def tatsachenOk (f : Fassung) (b : Bestellung) : Bool :=
+  (dauerZulaessig f b.beginn b.ende != .nein) && bauzinsZulaessig f b.bauzins && verfallZulaessig b.verfallNachJahren &&
+    !b.nurTeilEinesGebaeudes && !b.nurTeilEinesGrundbuchskoerpers && grundeigentuemerBefugt f b.grundeigentuemer
 
-/-- **Ergebnis der Prüfung:** `ja` nur, wenn kein Mangel feststeht und beide Auslegungsfragen verneint sind; `nein`, sobald
-    ein Mangel feststeht oder eine Wertung bejaht ist (auch wenn die andere offen ist); sonst `offen`. Die Sätze 1 und 2 in
-    § 4 hängen an der Auslegung (RS0118459, RS0118460), daher keine `Bool`-Antwort. -/
+/-- Prüfung in einer Fassung: `ja` nur, wenn kein Mangel feststeht, die Dauer sicher passt und beide Auslegungsfragen verneint sind;
+    `nein`, sobald ein Mangel feststeht oder eine Wertung bejaht ist (auch wenn die andere offen ist); sonst `offen`. Die Sätze 1 und 2 in § 4 hängen
+    an der Auslegung (RS0118459, RS0118460), daher keine `Bool`-Antwort.
+    @key 10001732/p4/abs1 -/
+def zulaessigIn (f : Fassung) (b : Bestellung) : Wertung :=
+  Wertung.und (dauerZulaessig f b.beginn b.ende)
+    (Wertung.und (Wertung.ofBool (tatsachenOk f b))
+      (Wertung.und (Wertung.nicht b.aufloesendeBedingung) (Wertung.nicht b.weitererBeendigungsgrund)))
+
+/-- **Ergebnis der Prüfung der Bestellung** nach der Fassung am Bestellungstag (`Regime.regime`, `Regime.unterRegime`). Ob ein
+    alter Index seit dem 1. Juli 1990 wirksam ist, ist eine andere Frage (`Uebergang1990.wertsicherungWirksam`). -/
 def zulaessig (b : Bestellung) : Wertung :=
-  Wertung.und (Wertung.ofBool (tatsachenOk b))
-    (Wertung.und (Wertung.nicht b.aufloesendeBedingung) (Wertung.nicht b.weitererBeendigungsgrund))
+  unterRegime (regime b.vertrag b.eintragung) (fun f => zulaessigIn f b)
 
 /-! ## Sätze -/
 
-theorem maengel_leer_gdw (b : Bestellung) : maengel b = [] ↔ tatsachenOk b = true := by
+theorem maengel_leer_gdw (f : Fassung) (b : Bestellung) : maengel f b = [] ↔ tatsachenOk f b = true := by
   unfold maengel tatsachenOk
-  by_cases h1 : dauerZulaessig b.beginn b.ende = true <;> by_cases h2 : bauzinsZulaessig b.bauzins = true <;>
+  by_cases h1 : (dauerZulaessig f b.beginn b.ende != .nein) = true <;> by_cases h2 : bauzinsZulaessig f b.bauzins = true <;>
     by_cases h3 : verfallZulaessig b.verfallNachJahren = true <;> by_cases h4 : b.nurTeilEinesGebaeudes = true <;>
-    by_cases h5 : b.nurTeilEinesGrundbuchskoerpers = true <;> simp_all
+    by_cases h5 : b.nurTeilEinesGrundbuchskoerpers = true <;>
+    by_cases h6 : grundeigentuemerBefugt f b.grundeigentuemer = true <;> simp_all
 
-/-- **Satz (feststehender Mangel schlägt offene Wertungen):** Steht ein Mangel aus den Tatsachen fest, ist das Ergebnis `nein`,
-    wie auch immer die beiden Wertungen stehen, auch `offen`. -/
-theorem mangel_schlaegt_offen (b : Bestellung) (h : tatsachenOk b = false) : zulaessig b = Wertung.nein := by
+/-- **Satz (feststehender Mangel schlägt offene Wertungen):** Steht ein Mangel in beiden Fassungen aus den Tatsachen fest (oder in
+    der einen, die gilt), ist das Ergebnis `nein`, wie auch immer die beiden Wertungen stehen, auch `offen`. -/
+theorem mangel_schlaegt_offen (b : Bestellung) (ha : tatsachenOk .alt b = false) (hn : tatsachenOk .neu b = false) :
+    zulaessig b = Wertung.nein := by
+  have e : ∀ f, zulaessigIn f b = Wertung.nein := by
+    intro f
+    unfold zulaessigIn
+    cases f
+    · rw [ha]; cases dauerZulaessig .alt b.beginn b.ende <;> rfl
+    · rw [hn]; cases dauerZulaessig .neu b.beginn b.ende <;> rfl
   unfold zulaessig
-  rw [h]
-  rfl
+  cases regime b.vertrag b.eintragung <;> simp [unterRegime, e]
 
-/-- **Satz (`ja` genau bei sauberen Tatsachen und zwei verneinten Wertungen):** `zulaessig b = ja` gilt genau dann, wenn
-    `tatsachenOk b` gilt und beide Wertungen `nein` sind. -/
-theorem zulaessig_ja_gdw (b : Bestellung) :
-    zulaessig b = Wertung.ja ↔
-      (tatsachenOk b = true ∧ b.aufloesendeBedingung = Wertung.nein ∧ b.weitererBeendigungsgrund = Wertung.nein) := by
-  unfold zulaessig
-  cases h : tatsachenOk b <;> cases h1 : b.aufloesendeBedingung <;> cases h2 : b.weitererBeendigungsgrund <;>
-    simp [Wertung.und, Wertung.nicht, Wertung.ofBool]
+/-- **Satz (`ja` genau bei sauberen Tatsachen, sicher passender Dauer und zwei verneinten Wertungen):** in jeder Fassung. -/
+theorem zulaessig_ja_gdw (f : Fassung) (b : Bestellung) :
+    zulaessigIn f b = Wertung.ja ↔
+      (dauerZulaessig f b.beginn b.ende = Wertung.ja ∧ tatsachenOk f b = true ∧ b.aufloesendeBedingung = Wertung.nein ∧
+        b.weitererBeendigungsgrund = Wertung.nein) := by
+  unfold zulaessigIn
+  cases hd : dauerZulaessig f b.beginn b.ende <;> cases h : tatsachenOk f b <;> cases h1 : b.aufloesendeBedingung <;>
+    cases h2 : b.weitererBeendigungsgrund <;> simp [Wertung.und, Wertung.nicht, Wertung.ofBool]
 
-/-- **Satz (`offen` genau bei sauberen Tatsachen, keiner bejahten Wertung und mindestens einer offenen):** `zulaessig b = offen` gilt
-    genau dann, wenn `tatsachenOk b` gilt, keine der beiden Wertungen `ja` ist und mindestens eine `offen` ist. Mit `zulaessig_ja_gdw`
-    und `mangel_schlaegt_offen` ist damit jeder Ausgang der Prüfung beschrieben (alles andere ist `nein`). -/
-theorem zulaessig_offen_gdw (b : Bestellung) :
-    zulaessig b = Wertung.offen ↔
-      (tatsachenOk b = true ∧ b.aufloesendeBedingung ≠ Wertung.ja ∧ b.weitererBeendigungsgrund ≠ Wertung.ja ∧
-        (b.aufloesendeBedingung = Wertung.offen ∨ b.weitererBeendigungsgrund = Wertung.offen)) := by
+/-- **Satz (`offen` genau bei sauberen Tatsachen, keiner bejahten Wertung und mindestens einem offenen Punkt, auch der Dauer am
+    Endtag):** in jeder Fassung. Mit `zulaessig_ja_gdw` ist damit jeder Ausgang beschrieben (alles andere ist `nein`). -/
+theorem zulaessig_offen_gdw (f : Fassung) (b : Bestellung) :
+    zulaessigIn f b = Wertung.offen ↔
+      (tatsachenOk f b = true ∧ b.aufloesendeBedingung ≠ Wertung.ja ∧ b.weitererBeendigungsgrund ≠ Wertung.ja ∧
+        (dauerZulaessig f b.beginn b.ende = Wertung.offen ∨ b.aufloesendeBedingung = Wertung.offen ∨
+          b.weitererBeendigungsgrund = Wertung.offen)) := by
+  have hn : dauerZulaessig f b.beginn b.ende = .nein → tatsachenOk f b = false := by
+    intro h
+    simp [tatsachenOk, h]
+  unfold zulaessigIn
+  cases hd : dauerZulaessig f b.beginn b.ende <;> cases h : tatsachenOk f b <;> cases h1 : b.aufloesendeBedingung <;>
+    cases h2 : b.weitererBeendigungsgrund <;> simp [Wertung.und, Wertung.nicht, Wertung.ofBool]
+  all_goals
+    have := hn hd
+    rw [h] at this
+    exact absurd this (by decide)
+
+/-- **Satz (Regime entscheidet):** Bei Vertrag und Eintragung ab dem Stichtag gilt die neue Fassung, davor die alte. -/
+theorem zulaessig_regime (b : Bestellung) :
+    (regime b.vertrag b.eintragung = .neu → zulaessig b = zulaessigIn .neu b) ∧
+    (regime b.vertrag b.eintragung = .alt → zulaessig b = zulaessigIn .alt b) ∧
+    (regime b.vertrag b.eintragung = .offen → zulaessigIn .alt b ≠ zulaessigIn .neu b → zulaessig b = .offen) := by
   unfold zulaessig
-  cases h : tatsachenOk b <;> cases h1 : b.aufloesendeBedingung <;> cases h2 : b.weitererBeendigungsgrund <;>
-    simp [Wertung.und, Wertung.nicht, Wertung.ofBool]
+  refine ⟨fun h => ?_, fun h => ?_, fun h h2 => ?_⟩ <;> rw [h]
+  · rfl
+  · rfl
+  · simp [unterRegime, h2]
 
 /-- **Satz (Monotonie):** Entscheidet man die offenen Wertungen (verfeinert man sie), verfeinert sich das Ergebnis; ein
     entschiedenes Ergebnis ändert sich nicht mehr. Die Tatsachen bleiben gleich. -/
 theorem zulaessig_monoton (b : Bestellung) (a1 a2 : Wertung)
-    (h1 : Wertung.Verfeinert b.aufloesendeBedingung a1) (h2 : Wertung.Verfeinert b.weitererBeendigungsgrund a2)
-    :
+    (h1 : Wertung.Verfeinert b.aufloesendeBedingung a1) (h2 : Wertung.Verfeinert b.weitererBeendigungsgrund a2) :
     Wertung.Verfeinert (zulaessig b) (zulaessig { b with aufloesendeBedingung := a1, weitererBeendigungsgrund := a2 }) := by
+  have e : ∀ f, Wertung.Verfeinert (zulaessigIn f b)
+      (zulaessigIn f { b with aufloesendeBedingung := a1, weitererBeendigungsgrund := a2 }) := by
+    intro f
+    unfold zulaessigIn
+    exact Wertung.und_mono (Wertung.verfeinert_refl _) (Wertung.und_mono (Wertung.verfeinert_refl _)
+      (Wertung.und_mono (Wertung.nicht_mono h1) (Wertung.nicht_mono h2)))
   unfold zulaessig
-  exact Wertung.und_mono (Wertung.verfeinert_refl _)
-    (Wertung.und_mono (Wertung.nicht_mono h1) (Wertung.nicht_mono h2))
+  generalize hr : regime b.vertrag b.eintragung = r
+  cases r with
+  | alt => exact e .alt
+  | neu => exact e .neu
+  | offen =>
+    simp only [unterRegime]
+    have hmono : ∀ {x y x' y' : Wertung}, Wertung.Verfeinert x x' → Wertung.Verfeinert y y' →
+        Wertung.Verfeinert (if x = y then x else .offen) (if x' = y' then x' else .offen) := by
+      intro x y x' y' hx hy
+      cases x <;> cases y <;> cases x' <;> cases y' <;> simp [Wertung.Verfeinert] at hx hy ⊢
+    exact hmono (e .alt) (e .neu)
 
 /-- **Satz (Verfallsklausel, alle Jahre):** Ist eine Verfallsklausel bei `n` vollen Jahren Rückstand zulässig, dann auch bei
     jedem größeren. -/
@@ -305,12 +429,12 @@ theorem verfall_mono (n m : Nat) (h : verfallZulaessig (some n) = true) (hnm : n
   simp only [verfallZulaessig, decide_eq_true_eq] at h ⊢
   omega
 
-/-- **Satz (Bescheinigung, spätere Anträge):** Ist die Bescheinigung beim Antrag `a'` aktuell und liegt der Antrag `a` nicht
+/-- **Satz (Bescheinigung im Alter, spätere Anträge):** Ist die Bescheinigung beim Antrag `a'` aktuell und liegt der Antrag `a` nicht
     nach `a'`, aber nicht vor der Bescheinigung, dann war sie auch bei `a` aktuell (für gültige Kalendertage). -/
 theorem bescheinigung_spaeter_antrag (b a a' : Datum) (hb : b.gueltig = true) (ha : a.gueltig = true)
-    (ha' : a'.gueltig = true) (h' : bescheinigungAktuell b a' = true) (hba : Datum.le b a = true)
-    (haa' : Datum.le a a' = true) : bescheinigungAktuell b a = true := by
-  unfold bescheinigungAktuell at h' ⊢
+    (ha' : a'.gueltig = true) (h' : bescheinigungImAlter b a' = true) (hba : Datum.le b a = true)
+    (haa' : Datum.le a a' = true) : bescheinigungImAlter b a = true := by
+  unfold bescheinigungImAlter at h' ⊢
   simp only [Bool.and_eq_true] at h' ⊢
   refine ⟨hba, ?_⟩
   have hp : (Datum.plusMonate b 3).gueltig = true := by
@@ -320,17 +444,26 @@ theorem bescheinigung_spaeter_antrag (b a a' : Datum) (hb : b.gueltig = true) (h
   have e2 := (Datum.le_iff_schluessel a' _ ha' hp).1 h'.2
   exact (Datum.le_iff_schluessel a _ ha hp).2 (Nat.le_trans e1 e2)
 
-/-- **Satz (nur gültige Kalendertage):** Eine zulässige Dauer setzt voraus, dass Beginn und Ende gültige Kalendertage sind. -/
-theorem dauerZulaessig_gueltig (beginn ende : Datum) (h : dauerZulaessig beginn ende = true) :
+/-- **Satz (nur gültige Kalendertage):** Eine nicht unzulässige Dauer setzt voraus, dass Beginn und Ende gültige Kalendertage
+    sind. -/
+theorem dauerZulaessig_gueltig (f : Fassung) (beginn ende : Datum) (h : dauerZulaessig f beginn ende ≠ .nein) :
     beginn.gueltig = true ∧ ende.gueltig = true := by
-  simp only [dauerZulaessig, Bool.and_eq_true] at h
-  exact ⟨h.1.1.1, h.1.1.2⟩
+  cases hg : (beginn.gueltig && ende.gueltig) with
+  | true => exact Bool.and_eq_true_iff.1 hg
+  | false =>
+    refine absurd ?_ h
+    unfold dauerZulaessig
+    rw [hg]
+    rfl
 
 /-! ## Beispiele -/
 
 /-- Beispiel: Baurecht auf 99 Jahre ab 1. 3. 2027 mit Bauzins nach einem Verbraucherpreisindex, Verfallsklausel nach zwei
     Jahren Rückstand, ohne auflösende Bedingung und ohne weitere Kündigungsmöglichkeit: zulässig. -/
 def muster : Bestellung where
+  vertrag := ⟨2027, 2, 1⟩
+  eintragung := some ⟨2027, 2, 15⟩
+  grundeigentuemer := .sonstiger
   beginn := ⟨2027, 3, 1⟩
   ende := ⟨2126, 3, 1⟩
   bauzins := some ⟨true, true, .sonstige⟩
@@ -340,51 +473,90 @@ def muster : Bestellung where
   aufloesendeBedingung := .nein
   weitererBeendigungsgrund := .nein
 
+/-- Beispiel aus der Zeit vor 1990: 1975 auf 50 Jahre an einem Grundstück der Gemeinde, fester Bauzins. -/
+def muster1975 : Bestellung :=
+  { muster with vertrag := ⟨1975, 2, 1⟩, eintragung := some ⟨1975, 3, 1⟩, grundeigentuemer := .oeffentlich,
+                beginn := ⟨1975, 3, 1⟩, ende := ⟨2025, 3, 1⟩, bauzins := some ⟨true, true, .keine⟩ }
+
 /-- Nicht-Leerheit von `zulaessig_ja_gdw` und `mangel_schlaegt_offen`: Das Muster ist zulässig; mit offener Wertung ohne
     Mangel `offen`; mit einem Mangel (Dauer neun Jahre) `nein`, auch bei offener Wertung. -/
 theorem ausgaenge :
     zulaessig muster = .ja ∧
     zulaessig { muster with aufloesendeBedingung := .offen } = .offen ∧
     zulaessig { muster with aufloesendeBedingung := .ja } = .nein ∧
-    zulaessig { muster with ende := ⟨2036, 3, 1⟩, weitererBeendigungsgrund := .offen } = .nein := by decide
+    zulaessig { muster with ende := ⟨2036, 3, 1⟩, weitererBeendigungsgrund := .offen } = .nein ∧
+    zulaessig { muster with ende := ⟨2127, 3, 1⟩ } = .offen := by decide
+
+/-- **Satz (alte und neue Fassung):** Das Baurecht von 1975 auf 50 Jahre ist zulässig, obwohl der Eigentümer eine Gemeinde ist und
+    die Fassung alt; auf 20 Jahre wäre es nach der alten Fassung unzulässig (heute zulässig), eine Privatperson durfte es nicht
+    begründen, ein indexierter Bauzins war unzulässig. Liegt der Vertrag vor, die Eintragung nach dem Stichtag, ist das Ergebnis
+    nur bei Übereinstimmung entschieden. -/
+theorem alte_grenzen :
+    zulaessig muster1975 = .ja ∧
+    zulaessig { muster1975 with ende := ⟨1995, 3, 1⟩ } = .nein ∧
+    zulaessigIn .neu { muster1975 with ende := ⟨1995, 3, 1⟩ } = .ja ∧
+    zulaessig { muster1975 with grundeigentuemer := .sonstiger } = .nein ∧
+    zulaessig { muster1975 with bauzins := some ⟨true, true, .sonstige⟩ } = .nein ∧
+    zulaessig { muster1975 with eintragung := some ⟨1990, 8, 1⟩ } = .ja ∧
+    zulaessig { muster1975 with eintragung := some ⟨1990, 8, 1⟩, ende := ⟨1995, 3, 1⟩ } = .offen ∧
+    zulaessig { muster1975 with eintragung := none } = .ja := by decide
 
 /-- Beispiel zu `maengel_leer_gdw`: Das Muster hat keinen Mangel; mit zwei Mängeln die erwartete Liste. -/
 theorem maengel_beispiele :
-    maengel muster = [] ∧
-    maengel { muster with ende := ⟨2036, 3, 1⟩, verfallNachJahren := some 1 } = [.dauer, .verfallsklausel] ∧
-    maengel { muster with nurTeilEinesGebaeudes := true, nurTeilEinesGrundbuchskoerpers := true } =
+    maengel .neu muster = [] ∧
+    maengel .neu { muster with ende := ⟨2036, 3, 1⟩, verfallNachJahren := some 1 } = [.dauer, .verfallsklausel] ∧
+    maengel .neu { muster with nurTeilEinesGebaeudes := true, nurTeilEinesGrundbuchskoerpers := true } =
       [.gebaeudeteil, .grundbuchskoerperteil] ∧
-    maengel { muster with bauzins := some ⟨true, true, .wertGrundstueck⟩ } = [.bauzins] := by decide
+    maengel .neu { muster with bauzins := some ⟨true, true, .wertGrundstueck⟩ } = [.bauzins] ∧
+    maengel .alt muster = [.dauer, .bauzins, .grundeigentuemer] := by decide
 
-/-- **§ 3 Abs 1, beide Seiten jeder Grenze:** zehn Jahre sind noch zulässig, ein Tag weniger nicht; hundert Jahre sind noch
-    zulässig, ein Tag mehr nicht. Beginn 1. 3. 2027. -/
+/-- **§ 3 Abs 1, beide Seiten jeder Grenze:** mit Ende am Tag zehn Jahre nach dem Beginn zulässig, einen Tag davor offen (je nach
+    Lesart zum Endtag), zwei Tage davor nicht; mit Ende am Tag hundert Jahre nach dem Beginn offen, einen Tag davor zulässig, einen
+    Tag danach nicht. Alt: dreißig und achtzig Jahre ebenso. -/
 theorem dauer_grenzen :
-    dauerZulaessig ⟨2027, 3, 1⟩ ⟨2037, 3, 1⟩ = true ∧ dauerZulaessig ⟨2027, 3, 1⟩ ⟨2037, 2, 28⟩ = false ∧
-    dauerZulaessig ⟨2027, 3, 1⟩ ⟨2127, 3, 1⟩ = true ∧ dauerZulaessig ⟨2027, 3, 1⟩ ⟨2127, 3, 2⟩ = false := by decide
+    dauerZulaessig .neu ⟨2027, 3, 1⟩ ⟨2037, 3, 1⟩ = .ja ∧ dauerZulaessig .neu ⟨2027, 3, 1⟩ ⟨2037, 2, 28⟩ = .offen ∧
+    dauerZulaessig .neu ⟨2027, 3, 1⟩ ⟨2037, 2, 27⟩ = .nein ∧
+    dauerZulaessig .neu ⟨2027, 3, 1⟩ ⟨2127, 2, 28⟩ = .ja ∧ dauerZulaessig .neu ⟨2027, 3, 1⟩ ⟨2127, 3, 1⟩ = .offen ∧
+    dauerZulaessig .neu ⟨2027, 3, 1⟩ ⟨2127, 3, 2⟩ = .nein ∧
+    dauerZulaessig .alt ⟨1975, 3, 1⟩ ⟨2005, 3, 1⟩ = .ja ∧ dauerZulaessig .alt ⟨1975, 3, 1⟩ ⟨2005, 2, 28⟩ = .offen ∧
+    dauerZulaessig .alt ⟨1975, 3, 1⟩ ⟨2005, 2, 27⟩ = .nein ∧
+    dauerZulaessig .alt ⟨1975, 3, 1⟩ ⟨2055, 2, 28⟩ = .ja ∧ dauerZulaessig .alt ⟨1975, 3, 1⟩ ⟨2055, 3, 1⟩ = .offen ∧
+    dauerZulaessig .alt ⟨1975, 3, 1⟩ ⟨2055, 3, 2⟩ = .nein := by decide
 
 /-- **§ 3 Abs 1, Nicht-Leerheit von `dauerZulaessig_gueltig`:** Ein Beginn am 30. 2. 2027 oder ein Ende am 32. 3. 2037 ist kein
     Kalendertag; die Dauer gilt nicht als zulässig, obwohl sie (mit der Klemmregel gerechnet) zehn Jahre betrüge. -/
 theorem dauer_ungueltige_daten :
-    dauerZulaessig ⟨2027, 2, 30⟩ ⟨2037, 3, 1⟩ = false ∧ dauerZulaessig ⟨2027, 3, 1⟩ ⟨2037, 3, 32⟩ = false := by decide
+    dauerZulaessig .neu ⟨2027, 2, 30⟩ ⟨2037, 3, 1⟩ = .nein ∧ dauerZulaessig .neu ⟨2027, 3, 1⟩ ⟨2037, 3, 32⟩ = .nein := by decide
 
 /-- **§ 4 Abs 2, beide Seiten:** zwei Jahre Rückstand genügen, eines nicht; ohne Klausel ist nichts zu beanstanden. -/
 theorem verfall_grenze :
     verfallZulaessig (some 2) = true ∧ verfallZulaessig (some 1) = false ∧ verfallZulaessig (some 0) = false ∧
     verfallZulaessig none = true := by decide
 
-/-- **§ 3 Abs 2, beide Seiten:** Index ja, Bindung an den Grundwert nein, fehlende Fälligkeit oder fehlendes Ausmaß nein,
-    kein Bauzins ja. -/
+/-- **§ 3 Abs 2, beide Seiten:** neu: Index ja, Bindung an den Grundwert nein, fehlende Fälligkeit oder fehlendes Ausmaß nein,
+    kein Bauzins ja; alt: nur der feste Bauzins. -/
 theorem bauzins_wertsicherung :
-    bauzinsZulaessig (some ⟨true, true, .keine⟩) = true ∧ bauzinsZulaessig (some ⟨true, true, .sonstige⟩) = true ∧
-    bauzinsZulaessig (some ⟨true, true, .wertGrundstueck⟩) = false ∧
-    bauzinsZulaessig (some ⟨false, true, .keine⟩) = false ∧ bauzinsZulaessig (some ⟨true, false, .keine⟩) = false ∧
-    bauzinsZulaessig none = true := by decide
+    bauzinsZulaessig .neu (some ⟨true, true, .keine⟩) = true ∧ bauzinsZulaessig .neu (some ⟨true, true, .sonstige⟩) = true ∧
+    bauzinsZulaessig .neu (some ⟨true, true, .wertGrundstueck⟩) = false ∧
+    bauzinsZulaessig .neu (some ⟨false, true, .keine⟩) = false ∧ bauzinsZulaessig .neu (some ⟨true, false, .keine⟩) = false ∧
+    bauzinsZulaessig .neu none = true ∧
+    bauzinsZulaessig .alt (some ⟨true, true, .keine⟩) = true ∧ bauzinsZulaessig .alt (some ⟨true, true, .sonstige⟩) = false ∧
+    bauzinsZulaessig .alt (some ⟨true, true, .wertGrundstueck⟩) = false ∧
+    bauzinsZulaessig .alt (some ⟨false, true, .keine⟩) = false ∧ bauzinsZulaessig .alt none = true := by decide
 
-/-- **§ 13 Satz 2, beide Seiten:** Bescheinigung vom 31. 12. 2026: am 31. 3. 2027 (drei Monate danach) aktuell, am 1. 4. 2027
-    nicht mehr; Bescheinigung vom 30. 11. 2026: Klemmregel, Ende 28. 2. 2027; sie ist nach dem Antrag datiert: nicht gültig. -/
+/-- **§ 1 Abs 2:** erforderliche Fläche immer, sonst nur bei bejahter Vorteilhaftigkeit, sonst offen. -/
+theorem flaeche_beispiele :
+    flaecheErstreckbar true .nein = .ja ∧ flaecheErstreckbar false .ja = .ja ∧ flaecheErstreckbar false .offen = .offen ∧
+    flaecheErstreckbar false .nein = .offen := by decide
+
+/-- **§ 13 Satz 2, beide Seiten:** Bescheinigung vom 31. 12. 2026: am 31. 3. 2027 (drei Monate danach, Mittwoch) aktuell, am
+    1. 4. 2027 nicht mehr; Bescheinigung vom 30. 11. 2026: Klemmregel, Ende 28. 2. 2027 (Sonntag), am 1. 3. offen, am 2. 3. nein;
+    ein Antrag vor der Bescheinigung: nein. -/
 theorem bescheinigung_grenze :
-    bescheinigungAktuell ⟨2026, 12, 31⟩ ⟨2027, 3, 31⟩ = true ∧ bescheinigungAktuell ⟨2026, 12, 31⟩ ⟨2027, 4, 1⟩ = false ∧
-    bescheinigungAktuell ⟨2026, 11, 30⟩ ⟨2027, 2, 28⟩ = true ∧ bescheinigungAktuell ⟨2026, 11, 30⟩ ⟨2027, 3, 1⟩ = false ∧
-    bescheinigungAktuell ⟨2027, 1, 5⟩ ⟨2027, 1, 4⟩ = false := by decide
+    bescheinigungAktuell ⟨2027, 1, 5⟩ ⟨2027, 1, 5⟩ = .ja ∧
+    bescheinigungAktuell ⟨2026, 12, 31⟩ ⟨2027, 3, 31⟩ = .ja ∧ bescheinigungAktuell ⟨2026, 12, 31⟩ ⟨2027, 4, 1⟩ = .nein ∧
+    bescheinigungAktuell ⟨2026, 11, 30⟩ ⟨2027, 2, 28⟩ = .ja ∧ bescheinigungAktuell ⟨2026, 11, 30⟩ ⟨2027, 3, 1⟩ = .offen ∧
+    bescheinigungAktuell ⟨2026, 11, 30⟩ ⟨2027, 3, 2⟩ = .nein ∧ bescheinigungAktuell ⟨2027, 1, 5⟩ ⟨2027, 1, 4⟩ = .nein ∧
+    bescheinigungImAlter ⟨2027, 1, 5⟩ ⟨2027, 1, 5⟩ = true ∧ bescheinigungImAlter ⟨2027, 1, 5⟩ ⟨2027, 1, 4⟩ = false := by decide
 
 end AustrianLawLean.BauRG.Bestellung

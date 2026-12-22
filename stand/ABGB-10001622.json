@@ -237,6 +237,7 @@
         "AustrianLawLean/ABGB/Verjaehrung.lean",
         "AustrianLawLean/ABGB/VerjaehrungHemmung.lean",
         "AustrianLawLean/AStG/Verfahren.lean",
+        "AustrianLawLean/BauRG/Bestellung.lean",
         "AustrianLawLean/EAVG/Vorlage.lean",
         "AustrianLawLean/EO/Fristart78.lean",
         "AustrianLawLean/Faelle/BewerbungBetriebBeendigung.lean",
