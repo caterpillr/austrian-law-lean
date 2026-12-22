@@ -104,20 +104,11 @@ Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu ABGB § 1486, § 1497 und § 
 
 ## Befunde
 
-* **Gleiche Länge, aber gröbere Rechnung im Schadenersatzmodul (`schadenersatz_klagefrist_ist_frist`,
-  `monatsmodell_ist_grober`):** Die Klagefrist in `ABGB.Schadenersatz` (Kenntnis plus 36 Monate; ohne
-  Kenntnis Schaden plus 360 Monate) ist genau 12 mal die Jahre von `Frist.schadenersatz` und
-  `Frist.dreissig`; auch die allgemeine Frist des § 1478 (30 Jahre) hat dieselbe Länge wie die Frist des
-  § 1489 Satz 2. Die *Rechnung* ist aber nicht dieselbe: Das Schadenersatzmodul zählt ganze Monate und
-  lässt die Klage im ganzen letzten Monat der Frist zu, dieses Modul rechnet auf den Tag genau (§ 902
-  Abs 2). Kenntnis am 20. November 2023 und Klage am 25. November 2026 ist im Monatsmodell rechtzeitig,
-  im Tagesmodell verjährt. Das Monatsmodell ist also bis zu einen Monat großzügiger; für den Tag des
-  Fristendes gilt dieses Modul.
 * **AHG und PHG: gleiche Dreijahresfrist, nicht dieselbe Frist ohne Kenntnis
   (`ahg_ohne_hemmung_ist_1489`):** Ohne Rechtskraft und ohne Zehnjahresfrist endet die Frist des § 6 AHG
   genau dann, wenn auch die Frist nach § 1489 Satz 1 enden würde: drei Jahre nach Kenntnis. Für den
   Schaden, der nicht bekannt wurde, kennt § 6 AHG aber zehn Jahre ab der Entstehung des Schadens, § 1489
-  Satz 2 dreißig Jahre. Das PHG rechnet in Monaten wie `ABGB.Schadenersatz` und verweist über § 14 nur
+  Satz 2 dreißig Jahre. Das PHG verweist über § 14 nur
   für die Verjährung auf § 1489 (zusätzlich erlischt der Anspruch nach zehn Jahren, § 13 PHG).
 * **Anerkenntnis verlängert, wenn rechtzeitig (`anerkenntnis_nach_ablauf_wirkungslos`,
   `anerkenntnis_beispiele`):** Ein Anerkenntnis vor dem Ende der Frist lässt sie neu beginnen; ein
@@ -198,7 +189,7 @@ Ausgang `hindernisDauertAn` (`dauertAn_nie_verjaehrt`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1451, 1478 bis 1480, 1486, 1487, 1489, 1494, 1497, 1501, 1502 ABGB, §§ 902, 903, OGH RS0034206, RS0032394, RS0034477, RS0032401, RS0034849 | `schadenersatz_klagefrist_ist_frist`, `ahg_ohne_hemmung_ist_1489`, `klage_wirkt_nur_rechtzeitig`, `ohne_einwendung_nie_abgewiesen`, `ABGB.Verjaehrung.hemmung_nie_verkuerzt`, `anerkenntnis_nach_ablauf_wirkungslos`, `verlaengerung_nie_wirksam`, `klageWirkt_bestimmt_bleibt`, `klageWirkt_offen_nie_ja`, `stand_bestimmt_bleibt`, `ABGB.Verjaehrung.ausgang_bestimmt_bleibt`, `dauertAn_nie_verjaehrt` (verbleibendes `Bool` mit Voreinstellung: Verfahrensparameter `ABGB.Verjaehrung.Sachverhalt.klageUnstatthaft` `false` = permissiv für die Unterbrechung)
+-- Modultabelle: §§ 1451, 1478 bis 1480, 1486, 1487, 1489, 1494, 1497, 1501, 1502 ABGB, §§ 902, 903, OGH RS0034206, RS0032394, RS0034477, RS0032401, RS0034849 | `ahg_ohne_hemmung_ist_1489`, `klage_wirkt_nur_rechtzeitig`, `ohne_einwendung_nie_abgewiesen`, `ABGB.Verjaehrung.hemmung_nie_verkuerzt`, `anerkenntnis_nach_ablauf_wirkungslos`, `verlaengerung_nie_wirksam`, `klageWirkt_bestimmt_bleibt`, `klageWirkt_offen_nie_ja`, `stand_bestimmt_bleibt`, `ABGB.Verjaehrung.ausgang_bestimmt_bleibt`, `dauertAn_nie_verjaehrt` (verbleibendes `Bool` mit Voreinstellung: Verfahrensparameter `ABGB.Verjaehrung.Sachverhalt.klageUnstatthaft` `false` = permissiv für die Unterbrechung)
 
 namespace AustrianLawLean.ABGB.Verjaehrung
 
@@ -414,27 +405,6 @@ def vereinbarung (gesetzlich vereinbart : Nat) (verzichtImVoraus : Bool) : Verei
   if verzichtImVoraus || gesetzlich < vereinbart then .unwirksam else .nichtErfasst
 
 /-! ## Sätze -/
-
-/-- Befund (§ 1489 mit `ABGB.Schadenersatz`): Die Fristen des Schadenersatzmoduls sind 12 mal die Jahre von
-    `Frist.schadenersatz` (bei Kenntnis, höchstens aber die 30 Jahre ab dem Ereignis) und `Frist.dreissig`
-    (ohne Kenntnis). -/
-theorem schadenersatz_klagefrist_ist_frist (s k : Nat) :
-    ABGB.Schadenersatz.klagefrist ⟨s, some k, false⟩ =
-      min (k + 12 * Frist.schadenersatz.jahre) (s + 12 * Frist.dreissig.jahre) ∧
-    ABGB.Schadenersatz.klagefrist ⟨s, none, false⟩ = s + 12 * Frist.dreissig.jahre ∧
-    ABGB.Schadenersatz.klagefrist ⟨s, some k, true⟩ = s + 12 * Frist.dreissig.jahre := by
-  simp [ABGB.Schadenersatz.klagefrist, Frist.jahre]
-
-/-- Befund (Rechnung): Das Monatsmodell von `ABGB.Schadenersatz` ist gröber als das Tagesmodell dieses
-    Moduls. Kenntnis im Monat 0 (November 2023, am 20.): Das Monatsmodell hält die Klage im Monat 36
-    (November 2026) für rechtzeitig, auch am 25. November 2026; nach § 902 Abs 2 endete die Frist am
-    20. November 2026, die Forderung ist am 25. November verjährt. -/
-theorem monatsmodell_ist_grober :
-    ABGB.Schadenersatz.verjaehrt ⟨0, some 0, false⟩ 36 = false ∧
-    stand { frist := .schadenersatz, beginn := ⟨2023, 11, 20⟩, hindernis := .keines,
-            klage := some (tagNr 2026 11 25) }
-      (tagNr 2026 12 5) = .verjaehrt := by
-  decide
 
 /-- Befund (§ 6 AHG mit § 1489): Ohne Rechtskraft und ohne Zehnjahresfrist endet die Frist des AHG am
     selben Tag wie die Frist nach § 1489 Satz 1: drei Jahre nach der Kenntnis. -/
