@@ -1,3 +1,4 @@
+import AustrianLawLean.Fischerei.Altersgrenze
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Lebensalter
 
@@ -186,5 +187,26 @@ example : jahresKarteVoraussetzungen 12 true offen true = offen := by decide
 example : jahresKarteVoraussetzungen 12 true nein true = nein := by decide
 example : jahresKarteVoraussetzungen 12 false offen true = nein := by decide
 example : jahresKarteVoraussetzungen 12 true ja false = nein := by decide
+
+/-! ## Dieselbe Obergrenze mit offenem Geburtstag -/
+
+open AustrianLawLean.Grundlagen AustrianLawLean.Fischerei
+
+/-- § 15 Abs 3 Z 1 mit Geburtsdatum und Stichtag, ohne die Vollendungsregel festzulegen: Trägt die Begleitausnahme („bis zum
+vollendeten 15. Lebensjahr“)? `begleitet` wie bei `fischenSbg`. -/
+def begleitAusnahmeW (geb stichtag : Datum) (begleitet : Bool) : Wertung :=
+  und (unterBisVollendet geb stichtag 15) (ofBool begleitet)
+
+/-- Offen ist die Ausnahme nur am 15. Geburtstag und nur, wenn die Person begleitet wird. -/
+theorem begleitAusnahmeW_offen_gdw (geb stichtag : Datum) (begleitet : Bool) :
+    begleitAusnahmeW geb stichtag begleitet = offen ↔ begleitet = true ∧ stichtag = Datum.geburtstag geb 15 := by
+  rw [← unterBisVollendet_offen_gdw]
+  unfold begleitAusnahmeW
+  cases begleitet <;> cases unterBisVollendet geb stichtag 15 <;> simp [und, ofBool]
+
+example : begleitAusnahmeW ⟨2011, 5, 15⟩ ⟨2026, 5, 14⟩ true = ja := by decide
+example : begleitAusnahmeW ⟨2011, 5, 15⟩ ⟨2026, 5, 15⟩ true = offen := by decide
+example : begleitAusnahmeW ⟨2011, 5, 15⟩ ⟨2026, 5, 16⟩ true = nein := by decide
+example : begleitAusnahmeW ⟨2011, 5, 15⟩ ⟨2026, 5, 15⟩ false = nein := by decide
 
 end AustrianLawLean.SbgFischG

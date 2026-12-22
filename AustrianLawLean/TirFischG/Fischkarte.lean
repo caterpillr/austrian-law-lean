@@ -50,8 +50,8 @@ Kein Rechtssatz des VwGH zu §§ 16, 18 Tiroler Fischereigesetz 2020 gefunden. D
   höchstens drei Jahre bei lit a und e, höchstens sechs Jahre bei lit c und d), und der letzte Satz nimmt die Versagung aus, wenn sie
   außer Verhältnis stünde; beides führt das Modell als Wertung (`versagungACDE`). Das Modell bündelt die vier Gründe in einem
   `grund` und einer Wertung `dauerLaeuft`; bei einem einzigen Grund ist das eine Wertung je Merkmal, beim Zusammentreffen von
-  Gründen mit verschiedener Höchstdauer fasst sie diese zusammen, was das Modell nicht trennt. Mindest- und Höchstdauer sind nicht
-  gerechnet, sondern stecken in der Wertung. Liegt kein Grund vor, kommt es auf diese Wertungen nicht an
+  Gründen mit verschiedener Höchstdauer fasst sie diese zusammen, was das Modell nicht trennt. In `versagungACDE` stecken Mindest- und
+  Höchstdauer in der Wertung; `TirFischG/Versagung.lean` rechnet sie je Grund. Liegt kein Grund vor, kommt es auf diese Wertungen nicht an
   (`tirolKarteVoraussetzungen_ohne_grund`).
 * **Gastfischerkarte (§ 31 Abs 2 lit a):** Auch die Gastfischerkarte darf nur an Personen ausgegeben werden, die „das 14. Lebensjahr vollendet haben“;
   das Modell bildet sie nicht ab.
@@ -67,7 +67,7 @@ Kein Rechtssatz des VwGH zu §§ 16, 18 Tiroler Fischereigesetz 2020 gefunden. D
 
 * § 16 Abs 1, 3 und 4 (Zuständigkeit, Nachweis der Eignung, JAFAT); § 17 (Fischerprüfung, Zulassung ab 14 im Jahr der
   Prüfung); § 18 Abs 1 lit a, c, d und e im Einzelnen (nur als Tatsache `grund`; die Gründe sind gebündelt) und die Bemessung der Dauer
-  (nur als Wertung; weder Mindestdauer von einem Jahr noch Höchstdauer von drei oder sechs Jahren sind gerechnet), § 18 Abs 2 und 3
+  (die Rahmen von einem Jahr bis drei oder sechs Jahren rechnet `TirFischG/Versagung.lean`), § 18 Abs 2 und 3
   (Einziehung, Verständigung); § 28 (Begleitfischen); § 31 (Gastfischerkarte, ab 14); § 32 (Schonzeiten und Brittelmaße, Verordnung);
   § 62 Abs 5 nur als Grundlage der Tatsache `aberkannt` (Straferkenntnis, Verlust der Fähigkeit), nicht als eigene Prüfung.
 -/
@@ -134,5 +134,7 @@ example : tirolKarteVoraussetzungen 14 true false true ja nein = nein := by deci
 example : tirolKarteVoraussetzungen 14 true false true ja ja = ja := by decide
 example : tirolKarteVoraussetzungen 14 true false true offen nein = offen := by decide
 example : tirolKarteVoraussetzungen 14 true false true nein nein = ja := by decide
+
+
 
 end AustrianLawLean.TirFischG
