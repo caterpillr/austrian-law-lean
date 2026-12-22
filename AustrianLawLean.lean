@@ -3077,9 +3077,14 @@ import AustrianLawLean.WFBG.Wohnbaufoerderungsbeitrag
 import AustrianLawLean.WG.Aufschub
 import AustrianLawLean.WG.Stellung
 import AustrianLawLean.WG.Wehrpflicht
+import AustrianLawLean.WGG.AnerkennungAufbau
+import AustrianLawLean.WGG.Bautaetigkeit
 import AustrianLawLean.WGG.Eigentum
+import AustrianLawLean.WGG.EinflussOrgane
 import AustrianLawLean.WGG.Entgelt
 import AustrianLawLean.WGG.Finanzierungsbeitrag
+import AustrianLawLean.WGG.Geschaeftskreis
+import AustrianLawLean.WGG.Gewinnverteilung
 import AustrianLawLean.WGG.Mietrecht
 import AustrianLawLean.WiEReG.Eigentuemer
 import AustrianLawLean.WKG.Grundumlage
