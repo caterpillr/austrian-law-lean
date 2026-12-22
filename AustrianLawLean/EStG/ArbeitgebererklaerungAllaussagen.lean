@@ -16,13 +16,13 @@ Vollendung des 18. Lebensjahres am Geburtstag), nicht unmittelbar für den Geset
 * **Meldefrist (`meldung_im_folgemonat_gdw`, `meldung_spaeter_als_folgemonat`, `meldung_im_selben_monat`, `meldung_rechtzeitig_abwaerts`):** Im Folgemonat ist die Meldung genau dann
   rechtzeitig, wenn ihr Tag nicht nach dem Tag der Änderung liegt (auch wenn der Folgemonat kürzer ist); später als im Folgemonat nie; im Monat der Änderung immer; und wer an einem Tag
   rechtzeitig ist, war es an jedem früheren auch. Lesart: gleicher Tag des Folgemonats.
-* **Monat des 18. Geburtstags (`monat18_gleicher_monat`, `lesarten_monat18_gdw`):** Für jedes gültige Geburtsdatum liegt der Monat im Jahr plus 18 und im Geburtsmonat; die beiden Lesarten
+* **Monat des 18. Geburtstags (`lesarten_monat18_gdw`; `monat18_gleicher_monat` ausgewiesen: Entfaltung):** Für jedes gültige Geburtsdatum liegt der Monat im Jahr plus 18 und im Geburtsmonat; die beiden Lesarten
   („Vollendung am Geburtstag“ und „mit Ablauf des Vortags“) gehen genau dann auseinander, wenn das Kind an einem Monatsersten geboren ist (auch bei einem 29. Februar bleibt der Geburtsmonat).
 * **Sperren des Familienbonus Plus (`fbpSperre_*`):** Ohne Familienbeihilfenanspruch ist jeder Monat gesperrt; mit beiden neuen Erklärungen ist bei Anspruch nie etwas gesperrt; der Monat des
-  18. Geburtstags selbst ist nie gesperrt und jeder spätere Monat ohne neue Erklärung gesperrt (für jede Aufteilung); bei „zur Gänze“ sperrt Z 5 genau die Monate nach dem Voraussetzungsmonat (und bei keinem anderen Anteil etwas); und bei gleichbleibendem Anspruch und gleichbleibenden Erklärungen endet eine einmal eingetretene Sperre in einem späteren Monat nicht (eine neue Erklärung beendet sie nach Z 4 Satz 2 und Z 5 Satz 2).
-* **Haftungsobergrenze (`haftungsobergrenze_*`):** Sie ist nie größer als der richtig berechnete Betrag, genau dann null, wenn mindestens so viel einbehalten wurde, wie richtig war, und steigt
+  18. Geburtstags selbst ist bei Anspruch und einem anderen Anteil als ‚zur Gänze‘ nie gesperrt und jeder spätere Monat bei Anspruch ohne neue Erklärung nach Z 4 gesperrt (für jede Aufteilung); bei ‚zur Gänze‘ sperrt Z 5 ohne neue Erklärung nach Z 5 genau die Monate nach dem Voraussetzungsmonat (und bei keinem anderen Anteil etwas); und bei gleichbleibendem Anspruch und gleichbleibenden Erklärungen endet eine einmal eingetretene Sperre in einem späteren Monat nicht (eine neue Erklärung beendet sie nach Z 4 Satz 2 und Z 5 Satz 2).
+* **Haftungsobergrenze (`haftungsobergrenze_*`):** (Ausgewiesen: Entfaltung einer Differenz natürlicher Zahlen.) Sie ist nie größer als der richtig berechnete Betrag, genau dann null, wenn mindestens so viel einbehalten wurde, wie richtig war, und steigt
   mit dem Einbehalt nie (Cent).
-* **Wirkung der Änderung (`aenderungWirksamAb_*`):** Die Wirkung einer Erklärung, die das Modell als Änderung der Höhe bei gleichbleibenden Verhältnissen behandelt (Z 3), beginnt am 1. Jänner des Folgejahres (`aenderungWirksamAb_folgejahr`) und liegt nach dem Tag der Erklärung; Erklärungen desselben Jahres wirken am selben Tag.
+* **Wirkung der Änderung (`aenderungWirksamAb_*`):** Die Wirkung einer Erklärung, die das Modell als Änderung der Höhe bei gleichbleibenden Verhältnissen behandelt (Z 3), beginnt am 1. Jänner des Folgejahres (`aenderungWirksamAb_folgejahr`, ausgewiesen: Entfaltung) und liegt nach dem Tag der Erklärung; Erklärungen desselben Jahres wirken am selben Tag.
 * **Anteile (`aufteilungInErklaerung_gdw`):** Die genannten Anteile sind genau die mit mindestens einem Viertel.
 
 ## Mutationstest
@@ -299,7 +299,7 @@ example : haftungsobergrenzeCent 50000 42000 = 8000 ∧ haftungsobergrenzeCent 5
 
 /-! ## Wirkung der Änderung (Abs 6 Z 3) -/
 
-/-- Die Wirkung einer Erklärung über eine Änderung beginnt (Z 3, Modell: „erst ab“) an einem 1. Jänner, der nach dem Tag der Erklärung liegt. -/
+/-- Die Wirkung einer Erklärung über eine Änderung der Höhe bei gleichbleibenden Verhältnissen beginnt (Z 3, Modell: ‚erst ab‘) an einem 1. Jänner, der nach dem Tag der Erklärung liegt. -/
 theorem aenderungWirksamAb_nach (e : Datum) :
     (aenderungWirksamAb e).monat = 1 ∧ (aenderungWirksamAb e).tag = 1 ∧ Datum.lt e (aenderungWirksamAb e) = true := by
   simp [aenderungWirksamAb, Datum.lt]

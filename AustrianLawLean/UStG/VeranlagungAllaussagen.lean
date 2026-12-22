@@ -22,17 +22,19 @@ Werte (`decide`); hier stehen Aussagen **für alle Umsätze, Monate und Daten**,
 * **Monatsrechnung (§ 20 Abs 2 Z 2):** `ausMonatsnummer` macht `monatsnummer` rückgängig (`aus_monatsnummer`); die Einfuhrumsatzsteuer nach § 26 Abs 3 Z 2 fällt genau zwei Kalendermonate vor den Fälligkeitsmonat,
   auch über den Jahreswechsel (`einfuhrumsatzsteuer_zwei_monate_vorher`).
 
+**Befristung:** Die Fassung des § 21 (`NOR40265464`) ist im RIS mit 31. 12. 2026 befristet; eine Nachfolgefassung wurde nicht geprüft. Daten ab 2027 sind Rechenbeispiele nach dieser Fassung.
+
 ## Rechtsprechung
 
 Keine eigene. Die Sätze dieses Moduls sind Aussagen über das Modell (Rechnung mit Cent, Monatsnummern und Kalendertagen), keine Rechtsprechungssätze. Abfragen des Moduls `Veranlagung` gelten weiter.
 
 ## Befunde
 
-* **Die Quartalsgrenze ist genau eine Zahl** (`voranmeldungszeitraum_quartal_gdw`): Für jeden Vorjahresumsatz bis einschließlich 100 000 Euro gilt das Quartal, für jeden darüber der Monat;
+* **Die Quartalsgrenze ist genau eine Zahl** (`voranmeldungszeitraum_quartal_gdw`; ausgewiesen: Entfaltung der Definition): Für jeden Vorjahresumsatz bis einschließlich 100 000 Euro gilt das Quartal, für jeden darüber der Monat;
   Annahme: weder Monat gewählt noch abweichender Veranlagungszeitraum. Wer den Monat wählt (`wahl_fuehrt_zum_monat`) oder dessen Veranlagungszeitraum abweicht (`abweichung_fuehrt_zum_monat`), hat bei jedem Umsatz den Monat.
 * **Im Modell ändert kein Wochenende den Fälligkeitstag** (`faelligkeitstag_gueltig`: immer ein 15.); die Fälligkeit liegt für jeden Monat 1 bis 12 zwei Monate nach dem Ende des Zeitraums
   (`faelligkeitstag_zwei_monate_spaeter`). Ob ein Samstag, Sonntag oder Feiertag die Zahlungsfrist verschiebt, regelt das Modul `Veranlagung` nicht; der Satz sagt darüber nichts.
-* **Die Befreiung nach Abs 6 hängt an der Summe aus Grenze und Hilfsgeschäften** (`befreit_gdw`): Die Hilfsgeschäfte erhöhen den zulässigen Gesamtumsatz um genau ihren Betrag, nicht mehr.
+* **Die Befreiung nach Abs 6 hängt an der Summe aus Grenze und Hilfsgeschäften** (`befreit_gdw`; ausgewiesen: Entfaltung der Definition): Die Hilfsgeschäfte erhöhen den zulässigen Gesamtumsatz um genau ihren Betrag, nicht mehr.
   Annahme: Hilfsgeschäfte sind im Gesamtumsatz enthalten (so rechnet `kleinunternehmerBefreit`).
 * **Rückwirkung auf den Einreichungstag oder den Tag nach Ablauf** (`gutschriftTag_kleinste_obere_schranke`): Im Modell wirkt die Gutschrift auf den späteren der beiden Tage, Einreichungstag und Tag nach Ablauf
   des Voranmeldungszeitraums, also nie auf einen Tag vor dem Ablauf und nie auf einen vor der Einreichung (Lesart des Moduls: `gutschriftTag` ist das Maximum beider Tage).

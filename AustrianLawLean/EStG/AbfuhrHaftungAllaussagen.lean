@@ -24,7 +24,7 @@ Was `EStG.AbfuhrHaftung` an Einzelwerten zeigt und dieses Modul für alle Eingab
 `hoechstbetrag_rundung_scharf` zeigt, wie weit sie reicht). (2) Die Datumsätze gelten für gültige Daten ab dem Jahr 2000 (Tageszählung der Grundlagen). (3) Eine Verschiebung der Fälligkeit
 bei Samstag, Sonntag oder Feiertag ist nicht modelliert (siehe `EStG.AbfuhrHaftung`); die Sätze zur Fälligkeit gelten für den rechnerischen Tag.
 
-Rechtsprechung: keine eigene; die Sätze betreffen den Wortlaut (die Rechtssätze zu §§ 82 und 82a stehen im Kopf von `EStG.AbfuhrHaftung`).
+Rechtsprechung: keine eigene; die Sätze betreffen den Wortlaut (die Rechtssätze zu § 82 stehen im Kopf von `EStG.AbfuhrHaftung`; zu § 82a nennt es 0 Treffer).
 
 ## Befunde
 
@@ -37,7 +37,7 @@ Rechtsprechung: keine eigene; die Sätze betreffen den Wortlaut (die Rechtssätz
 * **Höchstbetrag der Haftung des Auftraggebers: monoton, im Modell um weniger als einen Cent abgerundet, bei Teilung des Werklohns höchstens ein Cent Unterschied
   (`hoechstbetrag_rundung_scharf`, `hoechstbetrag_teilung`; Annahme: Abrunden ist die Lesart des Modells).** Die Haftung selbst ist nie höher als die Abgaben und nie höher als
   der Höchstbetrag (`abfuhr_haftung_hoechstens`).
-* **Aufteilung der Haftungsbeträge verliert nie einen Cent (`aufteilung_erhaelt_betrag`).** Im Modell (Rundung als Lesart 0b) geht der Rest an die Lohnsteuer; deren Anteil ist dann nie kleiner als 20 % (`aufteilung_lohnsteueranteil`).
+* **Aufteilung der Haftungsbeträge verliert nie einen Cent (`aufteilung_erhaelt_betrag`).** Im Modell (Rundung als Lesart 0b) geht der Rest an die Lohnsteuer; ohne Verrechnungsweisung und mit ASVG-Pflichten ist deren Anteil nie kleiner als 20 % (`aufteilung_lohnsteueranteil`).
 
 ## Nicht modelliert
 
@@ -47,7 +47,7 @@ Rechtsprechung: keine eigene; die Sätze betreffen den Wortlaut (die Rechtssätz
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 79 bis 82a EStG 1988 (Allaussagen zu Abfuhr, Haftung und Bauleistungen) | `faelligkeit_ist_15_tage_nach_monatsende`, `haftbar_machen_faelle`, `hoechstbetrag_teilung`, `aufteilung_erhaelt_betrag`
+-- Modultabelle: §§ 79 bis 82a EStG 1988 (Allaussagen zu Abfuhr, Haftung und Bauleistungen) | `faelligkeit_ist_15_tage_nach_monatsende`, `einbehaltungsmonat_faelligkeit_nicht_vor_zahlung`, `hoechstbetrag_teilung`, `aufteilung_erhaelt_betrag`
 
 namespace AustrianLawLean.EStG.AbfuhrHaftungAllaussagen
 
@@ -186,7 +186,7 @@ example : einbehaltungsmonat ⟨2026, 5, 15⟩ true = (2026, 4) ∧ abfuhrFaelli
 /-! ## Vorjahresbezüge (§ 79 Abs 2 Satz 1) -/
 
 /-- Das Fenster der Vorjahresbezüge, für jedes Datum im Jahr der Auszahlung `kj`: im Jänner ab dem 16., im Februar bis zum 15. (jeweils bei einem Bezug für das Vorjahr);
-    ab März und bei Bezügen nicht für das Vorjahr sagt Abs 2 nichts (`none`). Das Ergebnis ist stets der 15. Februar.
+    ab März sagt Abs 2 nichts (`none`); bei Bezügen nicht für das Vorjahr gibt es im Jänner und Februar nie den 15. Februar.
     Beispiel: 16. 1. 2027 und 15. 2. 2027 sind im Fenster, der 15. 1. und der 16. 2. nicht. -/
 theorem vorjahresbezug_fenster (kj : Nat) (a : Datum) (f : Bool) (hj : a.jahr = kj) :
     (a.monat = 1 → (abfuhrVorjahresbezug kj a f = some ⟨kj, 2, 15⟩ ↔ f = true ∧ 15 < a.tag)) ∧

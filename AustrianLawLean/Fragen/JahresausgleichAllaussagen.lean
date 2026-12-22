@@ -4,7 +4,7 @@ import AustrianLawLean.EStG.JahresausgleichAllaussagen
 # Fragen: Jahresausgleich (§§ 72 bis 74 EStG 1988)
 
 Beispielfragen an das Modul `EStG.JahresausgleichAllaussagen`. Die Antworten gelten im Modell (Fassung vom 20. Dezember 2026, Beträge in Schilling, wie im Text); sie sind keine Auskunft darüber, wie das
-Finanzamt heute vorgeht. Keine Rechtsauskunft. Siehe README.
+Finanzamt heute vorgeht. Die RIS-Dokumente der §§ 72, 73 und 74 tragen den Vermerk ‚Ende des Bezugszeitraums: bis 31.12.1993‘ (§ 127 Abs 1 idF BGBl. Nr. 818/1993; § 127 selbst nicht gelesen). Jahreszahlen wie 2026 sind reine Rechenbeispiele. Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.JahresausgleichAllaussagen

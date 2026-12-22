@@ -39,7 +39,7 @@ Keine eigene Abfrage; für §§ 25a, 25b und 26a UStG ist im RIS unter der Norm 
 ## Spannungen
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
-* § 25a Abs 8 Satz 3, § 25b Abs 6 Satz 3: „fünfzehn Tage vor Ablauf des diesem vorangehenden Kalendervierteljahres“. Ob die Periode mit ihrem letzten Tag oder mit dem Beginn des Tages der Wirkung „abläuft“, sagt der Text nicht. `UStG.Sonderregelungen` rechnet beide Lesarten; `Sonderregelungen.beendigungsfrist_abstand` zeigt für jedes gültige Datum ab 2001, dass die Fristen genau einen Tag auseinanderliegen, und `Sonderregelungen.beendigung_lesarten_unterschied`, dass nur die Erklärung genau 15 Tage vor der Wirkung unterscheidet.
+* § 25a Abs 8 Satz 3, § 25b Abs 6 Satz 3: „fünfzehn Tage vor Ablauf des diesem vorangehenden Kalendervierteljahres“. Ob die Periode mit ihrem letzten Tag oder mit dem Beginn des Tages der Wirkung ‚abläuft‘, sagt der Text nicht. `UStG.Sonderregelungen` rechnet beide Lesarten; `Sonderregelungen.beendigungsfrist_abstand` zeigt für jedes gültige Datum ab 2001, dass die Fristen genau einen Tag auseinanderliegen, und `Sonderregelungen.beendigung_lesarten_unterschied`, dass nur die Erklärung genau 15 Tage vor der Wirkung unterscheidet.
 * § 25a Abs 10 Satz 1, § 25b Abs 8 Z 1 Satz 1: „zwei Jahre ab Wirksamkeit des Ausschlusses“. Das Modell lässt die Sperre am Tag vor dem zweiten Jahrestag enden (Lesart, Kopf von `Sonderregelungen.gesperrt`); `Sonderregelungen.sperre_laenge` gilt für diese Lesart (730 oder 731 Tage). Die Lesart ‚am Jahrestag noch gesperrt‘ würde um einen Tag verlängern; sie ist nicht modelliert.
 * § 25b Abs 8 Z 2: „zwei Jahre nach dem Monat, in dem der Entzug wirksam wurde“. Das Modell nimmt das Ende des gleichnamigen Monats zwei Jahre später (Lesart); `Sonderregelungen.vertretersperre_eigenschaften` vergleicht sie mit der Sperre des Unternehmers.
 
@@ -243,7 +243,7 @@ theorem beendigung_gdw (p : Periode) (w e : Datum) (hw : w.gueltig = true) (hj :
   simp only [beendigungMoeglich, beendigungsfrist, Bool.and_eq_true, this]
   constructor <;> rintro ⟨a, b⟩ <;> exact ⟨a, by omega⟩
 
-/-- Lesart B der Fünfzehn-Tage-Frist als Entscheidung (Lesart: die vorangehende Periode „läuft ab“ mit dem Beginn des Tages der Wirkung; `Sonderregelungen.beendigungsfristLesartB`). Die Lesart steht nicht im Gesetz, sie ist die zweite Möglichkeit neben `Sonderregelungen.beendigungMoeglich`. -/
+/-- Lesart B der Fünfzehn-Tage-Frist als Entscheidung (Lesart: die vorangehende Periode ‚läuft ab‘ mit dem Beginn des Tages der Wirkung; `Sonderregelungen.beendigungsfristLesartB`). Die Lesart steht nicht im Gesetz, sie ist die zweite Möglichkeit neben `Sonderregelungen.beendigungMoeglich`. -/
 def beendigungMoeglichB (p : Periode) (wirkung erklaerung : Datum) : Bool :=
   istPeriodenbeginn p wirkung && Datum.le erklaerung (beendigungsfristLesartB wirkung)
 

@@ -32,8 +32,8 @@ Rechtsprechungssätze.
 * **Die Schätzung der Jahressteuer (Lesart des Ausgangsmoduls) wächst in jedem der drei Werte nie fallend (`jahressteuer_mono`)** und der um 15 Prozent erhöhte Zinsaufwand ist der Zinsaufwand plus 15 Prozent davon, abgerundet
   (`aufschlag_gleich`, ausgewiesen: folgt aus der Definition). Die Verknüpfung der drei Werte ist eine Lesart des Ausgangsmoduls; der Satz gilt für diese Lesart.
 * **Die Termine der Vorauszahlung liegen in jedem Jahr nach den Stichtagen des Zinssatzes und des Zinsaufwands (der Bestand hat keinen Stichtag) und vor dem Restbetrag (`stichtage_vor_vorauszahlung`).**
-* **Anmeldung (`anmeldung_ohne_maengel_gdw`, `anmeldung_maengel_einzeln`):** Die Anmeldung hat keinen Mangel genau dann, wenn sie elektronisch und rechtzeitig übermittelt ist und
-  entweder ein Steuerabzug vorzunehmen war oder das Unterbleiben begründet ist; der Mangel „Begründung fehlt“ besteht genau dann, wenn weder abgezogen noch begründet ist.
+* **Anmeldung (`anmeldung_ohne_maengel_gdw`, `anmeldung_maengel_einzeln`; ausgewiesen: Wiedergaben der Definition):** Die Anmeldung hat keinen Mangel genau dann, wenn sie elektronisch und rechtzeitig übermittelt ist und
+  entweder ein Steuerabzug vorzunehmen war oder das Unterbleiben begründet ist; der Mangel ‚Begründung fehlt‘ besteht genau dann, wenn weder abgezogen noch begründet ist.
 * **Bescheinigung (`bescheinigungspflicht_entfaellt_gdw`):** Die Pflicht entfällt genau dann, wenn beide Voraussetzungen vorliegen (alle vier Fälle der beiden Eingaben, ausgewiesen:
   das Ausgangsmodul prüft sie als `decide`-Beispiel).
 
@@ -138,8 +138,8 @@ theorem termin_litd_tage_scharf :
     (∃ t, abfuhrTermin .uebrigeUeberlassung ⟨2026, 12, 1⟩ = some t ∧ toTag t = toTag ⟨2026, 12, 1⟩ + 76) := by
   refine ⟨⟨⟨2027, 3, 15⟩, rfl, ?_⟩, ⟨⟨2027, 2, 15⟩, rfl, ?_⟩⟩ <;> decide +kernel
 
-/-- **Satz (lit c und Z 3: 46 bis 411 Tage nach der Einbehaltung):** Für jeden gültigen Tag der Einbehaltung ab 2000 ist der Termin der 15. Februar des Folgejahres, und er liegt mindestens 46 und
-    höchstens 411 Tage nach diesem Tag. -/
+/-- **Satz (lit c und Z 3: 46 bis 411 Tage nach der Einbehaltung):** Für jeden gültigen Tag der Einbehaltung ab 2000 liegt der Termin mindestens 46 und
+    höchstens 411 Tage nach diesem Tag. Dass er der 15. Februar des Folgejahres ist, folgt aus der Definition; die Aussage nennt nur die Schranken. -/
 theorem termin_jahresende_tage (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
     (∃ t, abfuhrTermin .zinsenBeschraenkt d = some t ∧ toTag d + 46 ≤ toTag t ∧ toTag t ≤ toTag d + 411) ∧
     (∃ t, abfuhrTermin .krypto d = some t ∧ toTag d + 46 ≤ toTag t ∧ toTag t ≤ toTag d + 411) := by
@@ -267,7 +267,7 @@ theorem jahressteuer_mono (b b' z z' a a' : Nat) (hb : b ≤ b') (hz : z ≤ z')
 example : jahressteuerSchaetzung 10000000 200 100000 ≤ jahressteuerSchaetzung 20000000 200 100000 := by decide
 
 /-- **Satz (Reihenfolge der Termine, für jedes Jahr):** In jedem Kalenderjahr liegen der Stichtag des Zinsaufwands (30. Oktober) und der des Zinssatzes (1. Dezember) vor dem Termin der
-    Vorauszahlung (15. Dezember), und der Termin des Rests (30. September des Folgejahres) liegt nach ihm. Die Konjunkte über die Daten sind ausgewiesen (Konstantenrechnung): nur der Termin der Vorauszahlung als 15. Dezember ist an die Definition gebunden. -/
+    Vorauszahlung (15. Dezember), und der Termin des Rests (30. September des Folgejahres) liegt nach ihm. Die Konjunkte über die Daten sind ausgewiesen (Konstantenrechnung): der erste Vergleich je Zeile hängt zusätzlich an `stichtag`, der letzte an `restzahlungTermin`. -/
 theorem stichtage_vor_vorauszahlung (j : Nat) :
     (∃ t, stichtag j .zinsaufwand = some t ∧ t.lt (vorauszahlungTermin j) = true) ∧
     (∃ t, stichtag j .zinssatz = some t ∧ t.lt (vorauszahlungTermin j) = true) ∧

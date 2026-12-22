@@ -11,6 +11,7 @@ Sätze und eine Lesart zur Fristverschiebung hinzu.
 Fassung: RIS, geltende Fassung vom 20. Dezember 2026, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 72 (`NOR12051440`), § 73 (`NOR12052255`), § 74 (`NOR12050395`); Wortlaut dieser Bestimmungen im Kopf von
 `EStG.Jahresausgleich`. Bundesabgabenordnung (BAO, Gesetzesnummer `10003940`): § 108 (`NOR12043881`).
 Die Beträge des Textes stehen in Schilling; das Modell rechnet in ganzen Schilling.
+**Bezugszeitraum:** Die RIS-Dokumente der §§ 72, 73 und 74 tragen den Vermerk ‚Ende des Bezugszeitraums: bis 31.12.1993‘ (§ 127 Abs 1 idF BGBl. Nr. 818/1993; § 127 selbst nicht gelesen). Beispiele mit späteren Jahren (2026, 2027) sind reine Rechenbeispiele des Modells.
 
 Zitat (nur für die Lesart zur Fristverschiebung):
 * **§ 108 Abs 3 Satz 2 BAO:** „Fällt das Ende einer Frist auf einen Samstag, Sonntag, gesetzlichen Feiertag, Karfreitag oder 24. Dezember, so ist der nächste Tag, der nicht einer der vorgenannten Tage ist, als letzter Tag der Frist anzusehen.“
@@ -19,11 +20,11 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Keine eigene Abfrage; die Abfrage zu §§ 72 bis 74 steht im Kopf von `EStG.Jahresausgleich` (0 Treffer). Keine Rechtsprechungssätze in diesem Modul.
+Keine eigene Abfrage zu §§ 72 bis 74; die Abfrage steht im Kopf von `EStG.Jahresausgleich` (0 Treffer). Zu § 108 BAO wurden nur die ersten 10 VwGH-Treffer gesichtet (siehe unten). Keine Rechtsprechungssätze in diesem Modul.
 
 ## Spannungen
 
-Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (keine Rechtsprechung gelesen).
+Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (zu §§ 72 bis 74 keine Rechtsprechung gelesen).
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * § 72 Abs 2 Schlussteil Satz 2: „bis zum Ende des zweitfolgenden Kalenderjahres“. Ob ein Fristende an einem Sonntag oder Feiertag auf den nächsten Werktag rückt
@@ -40,7 +41,7 @@ Alle Aussagen gelten im Modell von `EStG.Jahresausgleich` (Eingaben als Tatsache
 
 * **Gegenüberstellung (`erstattung_gdw`, `keineDifferenz_gdw`, `vorschreibung_gdw`, `ausgleich_saldo`, `vorschreibung_hoechstens_unterschied`):** Erstattung genau dann, wenn
   die einbehaltene Lohnsteuer höher ist, und zwar in Höhe des Unterschieds; Vorschreibung genau dann, wenn sie niedriger ist, nie über dem Unterschied und bei zwei oder mehr
-  Bezügen nie über dem 120 000 S übersteigenden Betrag. Die Vorschreibung `0` kommt vor, wenn die Summe die Grenze nicht übersteigt (`vorschreibung_null_ohne_summenueberschuss`); das ist
+  Bezügen nie über dem 120 000 S übersteigenden Betrag. Ob die Nachforderung festgesetzt wird, ist eine eigene Frage: Bis 100 S unterbleibt die Festsetzung (§ 72 Abs 5, `festsetzungUnterbleibt`), die Sätze hier rechnen nur den Unterschied. Die Vorschreibung `0` kommt vor, wenn die Summe die Grenze nicht übersteigt (`vorschreibung_null_ohne_summenueberschuss`); das ist
   eine Folge der Rechenform (Abzug in `Nat`) und kein Text des Gesetzes.
 * **Kürzungen (`kuerzungen_vollstaendig`, `unterschiedsbetrag_eq`):** Jede Kürzung gehört genau einer Stelle (Finanzamt oder Arbeitgeber); die Summe beider Stellen
   ist die Summe aller Beträge. Wer kürzt, ändert den Unterschiedsbetrag nicht (Aussage über die Rechenform: gilt für jede Zuordnung in `wer`; die Zuordnung selbst steht nur in `wer_zuordnung`; alle Posten werden einzeln und ohne Höchstgrenze abgezogen).
@@ -48,10 +49,10 @@ Alle Aussagen gelten im Modell von `EStG.Jahresausgleich` (Eingaben als Tatsache
 * **Siebentel (`siebentel_schranken`, `siebentel_mono`):** Das Siebentel ist (Lesart: der Text sagt nichts zur Rundung) abgerundet; die als einbehalten geltende Lohnsteuer ist nie mehr als 6 % davon und höchstens einen
   Schilling weniger (abgerundet).
 * **Zuständigkeit (`zustaendigkeit_arbeitgeber_gdw`, `arbeitgeber_nur_ohne_stoerung`, `unterbleibt_bei_veranlagung`, `amtswegig_vorrang_vor_antrag`):** Arbeitgeber nur ohne Störung; Veranlagung sticht
-  Amts wegen und Antrag; Amts wegen sticht den Antrag. **Lesart:** Der Arbeitgeber geht der Veranlagung vor (`arbeitgeber_vor_veranlagung`; § 72 Abs 4 nennt nur Abs 2 und 3).
+  Amts wegen und Antrag; Amts wegen sticht den Antrag (diese Sätze sind ausgewiesen: Entfaltung der Fallkette von `zustaendigkeit`). **Lesart:** Der Arbeitgeber geht der Veranlagung vor (`arbeitgeber_vor_veranlagung`; § 72 Abs 4 nennt nur Abs 2 und 3).
 * **Summengrenze (`amtswegig_mono_summe`, `amtswegig_grenze_genau`, `amtswegig_ohne_summe`, `amtswegig_mit_antrag_nur_summe`):** Z 1 und 2 hängen genau an „über 120 000 S“ (nicht „ab“); Z 3 und 4 nicht an der Summe.
 * **Fristen für jedes gültige Datum (`antragRechtzeitig_gdw_jahr`, `antragRechtzeitig_mono`, `lohnzettelFrist_gdw`, `austauschAntrag_gdw`, `offene_ausgaenge_nie_nein`):** Der Antrag ist rechtzeitig genau dann, wenn das Jahr
-  höchstens das zweitfolgende ist (auch Daten vor dem Kalenderjahr zählen als rechtzeitig); 31. Jänner und 31. März sind jeweils der letzte Tag **ohne Verschiebung** auf einen Werktag (die Lesart zur Verschiebung ist nur für die Antragsfrist geführt, `antragRechtzeitigW`; der 31. Jänner 2027 ist ein Sonntag). Ohne die Beschränkung auf gültige Daten (Tag 1 bis 31, Monat 1 bis 12) gelten die Sätze nicht.
+  höchstens das zweitfolgende ist (auch Daten vor dem Kalenderjahr zählen als rechtzeitig); 31. Jänner und 31. März sind jeweils der letzte Tag **ohne Verschiebung** auf einen Werktag (die Lesart zur Verschiebung ist nur für die Antragsfrist geführt, `antragRechtzeitigW`; der 31. Jänner 2027 ist ein Sonntag). Die Sätze zu den Fristen als Jahreszahl setzen gültige Daten voraus (Tag 1 bis 31, Monat 1 bis 12); `antragRechtzeitig_mono` und `offene_ausgaenge_nie_nein` brauchen das nicht.
 * **Keine stillen Nein (`offene_ausgaenge_nie_nein`):** Wo der Text nur eine Bedingung nennt (Belege später, Vorlage später, Aufbewahrung, Datenträgeraustausch), lautet das Ergebnis nie `nein`.
 
 **Annahmen:** Gültige Daten (Tag 1 bis 31) nur dort, wo der Satz es verlangt; kein Feiertagskalender außer im Beispiel `antragRechtzeitigW`.
@@ -145,7 +146,7 @@ theorem vorschreibung_null_ohne_summenueberschuss (e n t : Nat) (h : e < n) (ht 
 
 example : ausgleich 800 1000 (some 100000) = .vorschreibung 0 := vorschreibung_null_ohne_summenueberschuss 800 1000 100000 (by decide) (by decide)
 
-/-- **Satz (Erstattung fällt, wenn die neue Lohnsteuer steigt):** Je höher die neu berechnete Lohnsteuer, desto niedriger die Erstattung (bei gleicher einbehaltener). -/
+/-- **Satz (Erstattung fällt, wenn die neue Lohnsteuer steigt):** Je höher die neu berechnete Lohnsteuer, desto niedriger oder gleich die Erstattung (bei gleicher einbehaltener). -/
 theorem erstattung_antiton (e n n' b b' : Nat) (s s' : Option Nat) (h : n ≤ n')
     (h1 : ausgleich e n s = .erstattung b) (h2 : ausgleich e n' s' = .erstattung b') : b' ≤ b := by
   obtain ⟨_, hb⟩ := (erstattung_gdw e n s b).1 h1
@@ -262,7 +263,7 @@ example : (siebentelAlsFesterBezug 700).2 ≤ (siebentelAlsFesterBezug 7000).2 :
 
 /-! ## § 72: wer durchführt -/
 
-/-- **Satz (Zuständigkeit Arbeitgeber, für alle Fälle):** Der Arbeitgeber ist zuständig genau dann, wenn seine Voraussetzungen erfüllt sind (Abs 1). -/
+/-- **Satz (Zuständigkeit Arbeitgeber, für alle Fälle):** (Ausgewiesen: Entfaltung von `zustaendigkeit`.) Der Arbeitgeber ist zuständig genau dann, wenn seine Voraussetzungen erfüllt sind (Abs 1). -/
 theorem zustaendigkeit_arbeitgeber_gdw (f : Fall) : zustaendigkeit f = .arbeitgeber ↔ arbeitgeberZustaendig f = true := by
   unfold zustaendigkeit
   by_cases h1 : arbeitgeberZustaendig f = true
@@ -280,19 +281,19 @@ theorem arbeitgeber_nur_ohne_stoerung (f : Fall) (h : arbeitgeberZustaendig f = 
   cases h1 : f.lohnzettelNachAblaufAusgestellt <;> cases h2 : f.lohnsteuerkarteOhneOrdnungszahl <;>
     cases h3 : f.freibetraegeNach63 <;> simp_all
 
-/-- **Satz (Veranlagung sticht, wenn der Arbeitgeber nicht zuständig ist):** Der Jahresausgleich des Finanzamts unterbleibt (Abs 4), gleich ob Antrag oder Amts-wegen-Gründe vorliegen. -/
+/-- **Satz (Veranlagung sticht, wenn der Arbeitgeber nicht zuständig ist):** (Ausgewiesen: Entfaltung von `zustaendigkeit`.) Der Jahresausgleich des Finanzamts unterbleibt (Abs 4), gleich ob Antrag oder Amts-wegen-Gründe vorliegen. -/
 theorem unterbleibt_bei_veranlagung (f : Fall) (h1 : arbeitgeberZustaendig f = false) (h2 : f.veranlagt = true) :
     zustaendigkeit f = .unterbleibt := by
   unfold zustaendigkeit
   simp [h1, h2]
 
-/-- **Satz (Amts wegen vor Antrag):** Ohne Zuständigkeit des Arbeitgebers und ohne Veranlagung gilt, wenn die Voraussetzungen von Amts wegen vorliegen, die Zuständigkeit von Amts wegen, auch wenn ein Antrag gestellt ist (Abs 2 Satz 1: „Liegen die Voraussetzungen … von Amts wegen (Abs. 3) nicht vor“). -/
+/-- **Satz (Amts wegen vor Antrag):** (Ausgewiesen: Entfaltung von `zustaendigkeit`.) Ohne Zuständigkeit des Arbeitgebers und ohne Veranlagung gilt, wenn die Voraussetzungen von Amts wegen vorliegen, die Zuständigkeit von Amts wegen, auch wenn ein Antrag gestellt ist (Abs 2 Satz 1: „Liegen die Voraussetzungen … von Amts wegen (Abs. 3) nicht vor“). -/
 theorem amtswegig_vorrang_vor_antrag (f : Fall) (h1 : arbeitgeberZustaendig f = false) (h2 : f.veranlagt = false)
     (h3 : amtswegig f = true) : zustaendigkeit f = .finanzamtVonAmtsWegen := by
   unfold zustaendigkeit
   simp [h1, h2, h3]
 
-/-- **Satz (Lesart: der Arbeitgeber geht der Veranlagung vor):** Ist der Arbeitgeber nach Abs 1 zuständig, bleibt es dabei, auch wenn die Einkünfte veranlagt werden; Abs 4 nennt nur den Jahresausgleich nach Abs 2 oder 3
+/-- **Satz (Lesart: der Arbeitgeber geht der Veranlagung vor):** (Ausgewiesen: Entfaltung von `zustaendigkeit`.) Ist der Arbeitgeber nach Abs 1 zuständig, bleibt es dabei, auch wenn die Einkünfte veranlagt werden; Abs 4 nennt nur den Jahresausgleich nach Abs 2 oder 3
     (Wortlautfrage im Kopf von `EStG.Jahresausgleich`). Die Lesart, Abs 4 gelte auch für Abs 1, führte zu `.unterbleibt`. -/
 theorem arbeitgeber_vor_veranlagung (f : Fall) (h : arbeitgeberZustaendig f = true) : zustaendigkeit f = .arbeitgeber :=
   (zustaendigkeit_arbeitgeber_gdw f).2 h
@@ -415,7 +416,7 @@ def antragRechtzeitigW (kj : Nat) (tag : Datum) : Wertung :=
   Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung (antragsfristEnde kj) tag
 
 /-- **Satz (Sonntag als Fristende, Beispiel Jahr 2026):** Das rechnerische Fristende für 2026 ist Sonntag, der 31. Dezember 2028; bis dahin `ja`, am Montag, dem 1. Jänner 2029 (Feiertag) und am 2. Jänner 2029 `offen`, danach `nein`
-    (am 3. Jänner 2029 `nein`). Der Unterschied zu `antragRechtzeitig` (am 1. und 2. Jänner 2029 `false`) ist die Lesart. -/
+    (am 3. Jänner 2029 `nein`). Der Unterschied zu `antragRechtzeitig` (am 1. Jänner 2029 `false`) ist die Lesart. -/
 theorem antragRechtzeitigW_beispiel_2026 :
     (antragsfristEnde 2026).wochentag = 6 ∧
     antragRechtzeitigW 2026 ⟨2028, 12, 31⟩ = .ja ∧ antragRechtzeitigW 2026 ⟨2029, 1, 1⟩ = .offen ∧

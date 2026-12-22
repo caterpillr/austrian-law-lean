@@ -17,7 +17,7 @@ open AustrianLawLean.UStG.Sonderregelungen
 /-- **Frage:** Ein Unternehmer aus einem Drittland nimmt die Sonderregelung nach § 25a UStG in Anspruch. Hat er nach dem Ende jedes
     Kalendervierteljahres mindestens 30 Tage Zeit für die Steuererklärung?
     **Antwort:** Ja: Die Frist ist der letzte Tag des Folgemonats; das sind in jedem Jahr ab 2000 und für jedes Vierteljahr 30 oder
-    31 Tage nach dem Quartalsende (30 nach dem ersten Vierteljahr, 31 nach den anderen drei). -/
+    31 Tage nach dem Quartalsende. -/
 theorem frage_quartal_dreissig_tage (j n : Nat) (hj : 2000 ≤ j) (h1 : 1 ≤ n) (h2 : n ≤ 4) :
     toTag (periodenende .quartal j n) + 30 ≤ toTag (erklaerungsfrist .quartal j n) ∧
       toTag (erklaerungsfrist .quartal j n) ≤ toTag (periodenende .quartal j n) + 31 :=

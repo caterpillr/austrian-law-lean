@@ -5,6 +5,7 @@ import AustrianLawLean.Grundlagen.Wertung
 # Jahresausgleich, seine Durchführung und die Lohnsteuerkarte (§§ 72, 73, 74 EStG 1988)
 
 Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 72 (`NOR12051440`), § 73 (`NOR12052255`), § 74 (`NOR12050395`).
+**Bezugszeitraum:** Die RIS-Dokumente der §§ 72, 73 und 74 tragen den Vermerk ‚Ende des Bezugszeitraums: bis 31.12.1993‘ (§ 127 Abs 1 idF BGBl. Nr. 818/1993; § 127 selbst nicht gelesen). Daten aus späteren Jahren in diesem Modul sind reine Rechenbeispiele.
 Das Modul bestimmt, wer den Jahresausgleich durchführt (Arbeitgeber, Finanzamt von Amts wegen, Finanzamt auf Antrag; § 72), wie er rechnet (Kürzungen, zwölf Monatsteile, Gegenüberstellung mit der einbehaltenen Lohnsteuer; § 73) und welche Fristen und Regeln für die Lohnsteuerkarte gelten (§ 74). Die Beträge stehen im Text in Schilling; das Modul rechnet in ganzen Schilling und rechnet nicht um. Die Veranlagung (§ 41) steht in `Veranlagung`, die Jahresrechnung der Arbeitnehmerveranlagung in `Lohnsteuer`. Die Lohnsteuer nach dem Lohnsteuertarif (§ 66) ist Eingabe.
 
 Zitate:

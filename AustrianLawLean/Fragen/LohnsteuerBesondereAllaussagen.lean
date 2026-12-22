@@ -4,7 +4,7 @@ import AustrianLawLean.EStG.LohnsteuerBesondereAllaussagen
 # Fragen: Lohnsteuer in besonderen Fällen (§§ 69, 70, 75 EStG 1988)
 
 Beispielfragen an das Modul `EStG.LohnsteuerBesondereAllaussagen`. Die Antworten gelten im Modell (siehe Dateikopf von `EStG.LohnsteuerBesondere`; Fassung vom 15. Dezember 2026);
-das Abrunden auf ganze Cent ist dort eine Annahme. Keine Rechtsauskunft. Siehe README.
+das Abrunden auf ganze Cent ist dort eine Annahme. Die RIS-Dokumente der §§ 71 und 75 tragen den Vermerk ‚Ende des Bezugszeitraums: bis 31.12.1993‘ (§ 127 Abs 1 idF BGBl. Nr. 818/1993; § 127 selbst nicht gelesen). Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.LohnsteuerBesondereAllaussagen
@@ -27,7 +27,7 @@ theorem frage_werbungskosten_beschraenkt :
 
 /-- **Frage:** Ich bekomme Krankengeld aus der gesetzlichen Krankenversicherung, 10 Tage lang je genau 30 Euro (verteilt auf die Tage gleichmäßig, Annahme des Modells). Wird davon Lohnsteuer einbehalten (§ 69 Abs 2 EStG)?
 **Antwort:** Nein. Einbehalten wird nur auf den Teil über 30 Euro täglich; bei genau 30 Euro täglich (300 Euro) ist der Einbehalt null, und er bleibt es bis zu 300,04 Euro (Abrunden der 20 %, Annahme);
-bei 300,05 Euro ist es ein Cent. Das gilt für jede Zahl von Tagen. -/
+bei 300,05 Euro ist es ein Cent. Für jede Zahl von Tagen gilt: null Einbehalt genau bis 30 Euro je Tag plus 4 Cent. -/
 theorem frage_krankengeld_einbehalt :
     einbehaltKrankenCent 30000 10 = 0 ∧ einbehaltKrankenCent 30005 10 = 1 ∧
     (∀ t : Nat, einbehaltKrankenCent (3000 * t) t = 0) ∧

@@ -7,6 +7,7 @@ Dieses Modul beweist Aussagen über `EStG.LohnsteuerBesondere` für **alle** Ein
 einzelne Werte mit `decide` prüft. Es ändert keine Definition und fügt dem Gesetzestext nichts hinzu; Wortlaut, Dokumentnummern und Fassungsdatum
 (geltende Fassung 15. Dezember 2026; § 69 `NOR40254910`, § 70 `NOR40263370`, § 71 `NOR12049973`, § 75 `NOR12049977`) stehen im Kopf von `EStG.LohnsteuerBesondere`.
 Neue wörtliche Zitate enthält dieses Modul nicht.
+**Bezugszeitraum:** Die RIS-Dokumente der §§ 71 und 75 tragen den Vermerk ‚Ende des Bezugszeitraums: bis 31.12.1993‘ (§ 127 Abs 1 idF BGBl. Nr. 818/1993; § 127 selbst nicht gelesen).
 
 Alle Sätze gelten für das **Modell** (Beträge in Cent, Prozentsätze abgerundet, Annahme des Ausgangsmoduls), nicht unmittelbar für den Gesetzestext; was ein Satz über das Gesetz
 sagt, steht in seinem Docstring. Sätze, die nur eine Definition entfalten, sind als „ausgewiesen“ gekennzeichnet und kein Befund.
@@ -17,6 +18,9 @@ Keine eigene Abfrage: Das Ausgangsmodul nennt für §§ 69, 70, 71 und 75 EStG k
 Moduls sind Eigenschaften des Modells, keine Rechtsprechungssätze.
 
 ## Befunde
+
+Ausgewiesen (Entfaltung von Definitionen, kein eigenes Ergebnis) sind auch die hier genannten Sätze `pauschbetrag_offen_gdw`, `vorlaeufigerAbzug_nie_nein`, `abzugVom13Oder14_nie_nein`, `lohnzettelUnterbleibt_ja_gdw`,
+`schiffsausnahme_nein`, `schiffsausnahme_ja_gdw`, `berechnungsart_nichtGeregelt_gdw` und `berechnungsart_47_gdw`.
 
 * **Höchstsätze des Pauschbetrags (`hoechstPauschbetrag_mono`, `hoechstPauschbetrag_koerperlich_halb`, `hoechstPauschbetrag_unter_sechstel`):** Der Höchstbetrag wächst mit den Bezügen nie fallend; der für
   ausschließlich körperlich tätige Arbeitnehmer (7,5 %) ist verdoppelt nie höher als der für die Künstler-Gruppe (15 %; die statistischen Erhebungen haben denselben Satz), und beide bleiben höchstens bei einem Sechstel der Bezüge.
@@ -35,12 +39,12 @@ Moduls sind Eigenschaften des Modells, keine Rechtsprechungssätze.
 * **Siebentel (`siebentel_nah`, `siebentel_nur_vier_faelle`):** Wo der Text das Siebentel anordnet, gilt für jeden Bezug `7 · Siebentel ≤ Bezug < 7 · Siebentel + 7` (Abrunden, Lesart des Ausgangsmoduls); bei Bauarbeiter-Kasse,
   Insolvenz-Entgelt und Abs 9 ordnet der Text nichts an (`none`).
 * **Schweigen ist nicht „nein“ (`vorlaeufigerAbzug_nie_nein`, `abzugVom13Oder14_nie_nein`):** Der vorläufige Abzug (`vorlaeufigerAbzugUnterbleibt`, `abzugVom13Oder14Unterbleibt`) ergibt für
-  keine Eingabe `some false`; wo der Text nichts anordnet, steht `none`. (Offener Punkt am Ausgangsmodul, hier nicht geändert: `lohnzettelUnterbleibt` gibt bei quotaler Auszahlung über 100 Euro `offen`, obwohl Abs 6 Z 2 Satz 1 den Lohnzettel anordnet und Satz 2 nur Bezüge bis 100 Euro ausnimmt; „feststehend schlägt offen“ spräche für `nein`.) `lohnzettelUnterbleibt` ist `ja` genau bei quotaler Auszahlung durch den Insolvenzverwalter mit Bezügen bis 100 Euro
+  keine Eingabe `some false`; wo der Text nichts anordnet, steht `none`. (Offener Punkt am Ausgangsmodul, hier nicht geändert: `lohnzettelUnterbleibt` gibt bei quotaler Auszahlung über 100 Euro `offen`, obwohl Abs 6 Z 2 Satz 1 den Lohnzettel anordnet und Satz 2 nur Bezüge bis 100 Euro ausnimmt; ‚feststehend schlägt offen‘ spräche für `nein`.) `lohnzettelUnterbleibt` ist `ja` genau bei quotaler Auszahlung durch den Insolvenzverwalter mit Bezügen bis 100 Euro
   und fällt mit höheren Bezügen nie von `offen` zu `ja` (`lohnzettelUnterbleibt_ja_gdw`, `lohnzettelUnterbleibt_anti`).
 * **Stichtage (`stichtag_jaenner_immer`, `stichtagQuartal_monat`, `stichtag_insolvenz_abgelaufen`):** Außer bei der Auszahlung nach Abs 6 (im Modell `insolvenzEntgelt`, das auch die quotale Auszahlung durch den Insolvenzverwalter trägt) für ein abgelaufenes Kalenderjahr ist der Stichtag für jede Auszahlung und jedes Datum der
   31. Jänner des folgenden Jahres (`stichtag_jaenner_immer` mit Hypothese; ausgewiesen: folgt aus der Definition). Der Monat des Quartalsstichtags ist April, Juli, Oktober (gleiches Jahr) oder Jänner (Folgejahr) für Zahlungen im ersten, zweiten, dritten bzw. vierten Quartal; der Tag ist das Monatsende (der Satz nennt nur Monat und Jahr).
 * **Beschränkt Steuerpflichtige (`steuerZ2_mono`, `steuerZ2MitWK_mono_bezuege`, `steuerZ2MitWK_fast_mono_bisher`, `steuerZ2MitWK_anti_werbungskosten`, `steuerZ2MitWK_zwischen`, `steuerZ2MitWK_unter_grenze`, `steuerZ2MitWK_ueber_grenze`):**
-  Die Steuer wächst mit den Bezügen nie fallend und sinkt mit höheren Werbungskosten nie. Sie ist nie höher als 25 % der Einkünfte und höchstens einen Cent unter 20 % davon; bleiben alle Einkünfte
+  Die Steuer wächst mit den Bezügen nie fallend und steigt mit höheren Werbungskosten nie. Sie ist nie höher als 25 % der Einkünfte und höchstens einen Cent unter 20 % davon; bleiben alle Einkünfte
   bis 20 000 Euro (einschließlich der bisherigen), sind es genau 20 %, sind die 20 000 Euro schon erreicht, genau 25 %. **Grenze des Modells:** Wegen des Abrundens je Teil (20 % und 25 % getrennt, Annahme des Ausgangsmoduls) ist die Steuer in den
   schon zugeflossenen Einkünften nicht ganz monoton: Sie kann mit mehr Vorbezügen um einen Cent sinken (`steuerZ2MitWK_nicht_monoton_bisher`), und höchstens um einen Cent (`steuerZ2MitWK_fast_mono_bisher`); ebenso kann sie einen Cent unter 20 % liegen (`steuerZ2MitWK_unter_20_gegenbeispiel`).
 * **Werbungskosten können die Steuer erhöhen (`werbungskosten_nachteil`, `werbungskosten_vorteil`, `werbungskosten_nachteil_beispiel`):** Im Modell (Vorbezüge null, Werbungskosten echt positiv, Voraussetzungen des Satzes 2 erfüllt, eine einzige Auszahlung; Einkünfte = Bezüge minus Werbungskosten, nicht unter null; Lesart: Satz 2 und 3 vergleichen den Abzug mit dem Zustand
@@ -48,7 +52,7 @@ Moduls sind Eigenschaften des Modells, keine Rechtsprechungssätze.
   wenn sie das Fünffache der Werbungskosten plus 20 000 Euro nicht übersteigen. Beispiel: Bezüge 30 000 Euro, Werbungskosten 100 Euro: 6 000 Euro ohne Abzug, 6 475 Euro mit Abzug. Ob der Arbeitgeber den Abzug dennoch vornimmt oder
   ablehnen darf, sagt der Wortlaut nicht; das Modell entscheidet es nicht.
 * **Schiffsausnahme (`schiffsausnahme_nein`, `schiffsausnahme_ja_gdw`):** Fehlt eine feststehende Voraussetzung (ausländischer Arbeitnehmer, österreichisches Schiff im ausländischen Hafen), ist das Ergebnis `nein`, gleich wie die
-  „vorübergehende Dauer“ bewertet wird; `ja` nur, wenn alles zutrifft.
+  ‚vorübergehende Dauer‘ bewertet wird; `ja` nur, wenn alles zutrifft.
 * **Mehrere Arbeitgeber (`berechnungsart_nichtGeregelt_gdw`, `berechnungsart_47_gdw`):** `nichtGeregelt` genau dann, wenn weder mehrere Arbeitgeber noch mehrere Bezugsarten desselben Arbeitgebers vorliegen (Schweigen ist nicht „gesondert“).
 * **Nichtvorlage der Lohnsteuerkarte (`hinzurechnung_ausgenommen`, `hinzurechnung_kein_verschulden`, `hinzurechnung_schilling_gdw`, `hinzurechnung_offen_gdw`, `hinzurechnung_vielfache`):** Für Ausgenommene (§§ 69, 70, 92) ist Abs 1 für jedes Verschulden,
   auch ein offenes, nicht anzuwenden (Feststehendes schlägt Offenes); bei verneintem Verschulden ebenso. Für nicht Ausgenommene kommt ein Betrag nur bei bejahtem Verschulden und einem der drei Zeiträume heraus; `offen` genau bei offenem Verschulden oder, bei bejahtem Verschulden, bei einem anderen Zeitraum. Beide Sätze sind Wiedergaben der Definition (ausgewiesen).
@@ -206,7 +210,7 @@ theorem sechsProzent_teilung (a b : Nat) :
 example : sonstigerBezug6Cent 850 + sonstigerBezug6Cent 850 = 102 ∧ sonstigerBezug6Cent 1700 = 102 ∧
     sonstigerBezug6Cent 10 + sonstigerBezug6Cent 10 = 0 ∧ sonstigerBezug6Cent 20 = 1 := by decide
 
-/-- **Satz (zwei Definitionen derselben Regel, ausgewiesen):** `sonstigerBezug6Cent` (Abs 3 Z 2) und `sonstigerBezug6ProzentCent` (§ 75 Abs 1 Satz 4) rechnen für jeden Bezug gleich. -/
+/-- **Satz (zwei Definitionen derselben Regel, ausgewiesen):** `sonstigerBezug6Cent` (Abs 4 Z 2) und `sonstigerBezug6ProzentCent` (§ 75 Abs 1 Satz 4) rechnen für jeden Bezug gleich. -/
 theorem sechsProzent_gleich (b : Nat) : sonstigerBezug6Cent b = sonstigerBezug6ProzentCent b := rfl
 
 /-! ## Lohnzettel -/

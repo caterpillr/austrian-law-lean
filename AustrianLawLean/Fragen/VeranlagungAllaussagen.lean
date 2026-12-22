@@ -27,7 +27,7 @@ theorem frage_abweichendes_wirtschaftsjahr :
 
 /-- **Frage:** Bis wann ist die Voranmeldung für das Quartal fällig, das Ende Dezember 2026 endet?
     **Antwort:** Im Modell am 15. Februar 2027: der 15. des zweitfolgenden Kalendermonats, auch über den Jahreswechsel (`faelligkeitstag_zwei_monate_spaeter`).
-    Beim Quartal gilt der letzte Monat des Zeitraums als Ende (Lesart des Moduls `Veranlagung`). Das Modell verschiebt den Tag nie auf einen Werktag; ob ein Samstag, Sonntag oder Feiertag die Zahlungsfrist verschiebt, beantwortet es nicht (der 15. Februar 2027 ist ein Montag). -/
+    Beim Quartal gilt der letzte Monat des Zeitraums als Ende (Lesart des Moduls `Veranlagung`). Das Modell verschiebt den Tag nie auf einen Werktag; ob ein Samstag, Sonntag oder Feiertag die Zahlungsfrist verschiebt, beantwortet es nicht (der 15. Februar 2027 ist ein Montag). Die Fassung des § 21 (`NOR40265464`) ist im RIS mit 31. 12. 2026 befristet; eine Nachfolgefassung wurde nicht geprüft. -/
 theorem frage_faelligkeit_jahreswechsel :
     faelligkeitstag 2026 12 = ⟨2027, 2, 15⟩ ∧ faelligkeitstag 2026 11 = ⟨2027, 1, 15⟩ ∧ faelligkeitstag 2026 10 = ⟨2026, 12, 15⟩ := by decide
 

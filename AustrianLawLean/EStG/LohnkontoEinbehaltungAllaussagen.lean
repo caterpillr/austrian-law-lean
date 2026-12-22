@@ -7,7 +7,7 @@ Dieses Modul beweist Aussagen über `EStG.LohnkontoEinbehaltung` für **alle** E
 `decide` prüft. Es ändert keine Definition und fügt dem Gesetzestext nichts hinzu; Wortlaut, Dokumentnummern und Fassungsdatum (geltende Fassung vom
 15. Dezember 2026, § 76 `NOR40263371`, § 77 `NOR40274897`, § 78 `NOR40205208`) stehen im Kopf von `EStG.LohnkontoEinbehaltung`. Neue wörtliche Zitate enthält
 dieses Modul nicht. Alle Sätze gelten für das **Modell**, nicht unmittelbar für den Gesetzestext; was ein Satz über das Gesetz sagt, steht in seinem Docstring.
-Sätze, die nur eine Definition entfalten oder umstellen, sind als ‚ausgewiesen‘ gekennzeichnet (im Docstring) und tragen die Befunde nicht allein: `lohnkonto_frist_tagunabhaengig`, `neuberechnungImMonat_tagunabhaengig`, `kontrollsechstel_mono`, `aufrollung_gleich`, `abrechnungVollstaendig_gdw`, `abrechnungRechtzeitig_refl_mono`, `pflichtangaben_mem_gdw`, `lohnzahlungszeitraum_tag_gdw`, `lohnzahlungszeitraum_monat_gdw`, `lohnzahlungszeitraum_none_gdw`, `einbehaltung_ja_gdw`, `einbehaltung_dritter_ohne_wissen_offen`, `einbehaltungszeitpunkt_gdw`, `neuberechnungAbs4_wert`, `aufrollung_ueber`, `aufrollung_unter`, `vorjahresbezug_nicht_geregelt_gdw`, `aufrollung_abs10_ergibt_kontrollsechstel` (Umstellung von `aufrollung`, kein Satz über § 67 Abs 10).
+Sätze, die nur eine Definition entfalten oder umstellen, sind als ‚ausgewiesen‘ gekennzeichnet (im Docstring) und tragen die Befunde nicht allein: `lohnkonto_frist_tagunabhaengig`, `neuberechnungImMonat_tagunabhaengig`, `kontrollsechstel_mono`, `aufrollung_gleich`, `abrechnungVollstaendig_gdw`, `abrechnungRechtzeitig_refl_mono`, `pflichtangaben_mem_gdw`, `lohnzahlungszeitraum_tag_gdw`, `lohnzahlungszeitraum_monat_gdw`, `lohnzahlungszeitraum_none_gdw`, `einbehaltung_ja_gdw`, `einbehaltung_dritter_ohne_wissen_offen`, `einbehaltungszeitpunkt_gdw`, `neuberechnungAbs4_wert`, `aufrollung_ueber`, `aufrollung_unter`, `vorjahresbezug_nicht_geregelt_gdw`, `aufrollung_abs10_ergibt_kontrollsechstel`, `aufrollung_abs1_ergibt_kontrollsechstel` (beide Umstellungen von `aufrollung`, keine Sätze über § 67), `einbehaltungszeitpunkt_wie_lohnkonto` (zwei gleiche Datumsausdrücke).
 
 ## Rechtsprechung
 
@@ -25,9 +25,9 @@ Eigenschaften des Modells, keine Rechtsprechungssätze.
   ausgeschieden wird; Kalendermonat nur bei durchgehender Beschäftigung ohne beides; sonst sagt § 77 nichts (`none`). Beginn oder Ende im Monat gehen der Durchgehendheit vor (Lesart: Satz 2 als Ausnahme zu Satz 1).
 * **Neuberechnung nach Abs 4 (`neuberechnungAbs4_some_gdw`, `neuberechnungAbs4_wert`, `bemessungAbs4_eigenschaften`, `neuSteuerCent_mono`, `neuSteuer_bis_620_null`, `neuSteuer_hoechstens_6`, `neuSteuer_hoechstens_30`, `neuSteuer_grenze30_anheben`,
   `neuberechnungAbs4_freigrenze_enger`):** Das Ergebnis ist genau dann `some`, wenn der Arbeitnehmer ständig von diesem Arbeitgeber bezieht und das Jahressechstel über der Freigrenze, aber nicht über 25 000 Euro liegt;
-  die Steuer steigt mit der Bemessungsgrundlage nie ab, ist bis 620 Euro null und nie höher als 6 vH der 620 Euro übersteigenden und 30 vH der 2 490 Euro (2027: 2 547 Euro) übersteigenden Bemessungsgrundlage.
+  die Steuer fällt mit steigender Bemessungsgrundlage nie, ist bis 620 Euro null und nie höher als 6 vH der 620 Euro übersteigenden und 30 vH der 2 490 Euro (2027: 2 547 Euro) übersteigenden Bemessungsgrundlage.
   Eine höhere Grenze von 30 vH (2027) macht die Steuer bei jeder Bemessungsgrundlage nie höher; eine höhere Freigrenze (2027) liefert nur seltener einen Betrag, nie häufiger (`none` heißt: Abs 4 nennt keinen Betrag, nicht: die Neuberechnung ist unzulässig).
-  Die Bemessungsgrundlage (`bemessungAbs4Cent`) steigt mit den sonstigen Bezügen, sinkt mit den Beiträgen und ist nie höher als die sonstigen Bezüge.
+  Die Bemessungsgrundlage (`bemessungAbs4Cent`) fällt nie mit höheren sonstigen Bezügen, steigt nie mit höheren Beiträgen und ist nie höher als die sonstigen Bezüge.
 * **Zeitpunkt (`neuberechnungImMonat_tagunabhaengig`, `neuberechnungMitZeitpunkt_ausserhalb`, `neuberechnungMitZeitpunkt_im_monat`):** Es zählt nur Jahr und Monat des letzten sonstigen Bezuges, nie der Tag;
   außerhalb dieses Monats gibt das Modell immer `none` (der Text sagt dort nichts).
 * **Kontrollsechstel (`kontrollsechstel_abrunden`, `kontrollsechstel_mono`, `ausnahme_gdw_nicht_keine`, `aufrollung_gleich`, `aufrollung_ueber`, `aufrollung_unter`, `aufrollung_z2_ausnahmenfrei`,
@@ -62,7 +62,7 @@ bei angefallenem Pauschbetrag nötig (der Text nennt keine Bedingung); für ein 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 76, 77, 78 EStG 1988 (Allaussagen zu Lohnkonto, Aufrollen, Kontrollsechstel, Einbehaltung und Abrechnung) | `neuSteuer_hoechstens_6`, `neuSteuer_grenze30_anheben`, `einbehaltungszeitpunkt_wie_lohnkonto`, `lohnsteuer_genau_gedeckt_gdw`
+-- Modultabelle: §§ 76, 77, 78 EStG 1988 (Allaussagen zu Lohnkonto, Aufrollen, Kontrollsechstel, Einbehaltung und Abrechnung) | `neuSteuer_hoechstens_6`, `neuSteuer_grenze30_anheben`, `neuberechnungAbs4_some_gdw`, `lohnsteuer_genau_gedeckt_gdw`
 
 namespace AustrianLawLean.EStG.LohnkontoEinbehaltung
 
@@ -199,7 +199,7 @@ example :
     lohnzahlungszeitraum true false true = some .kalendertag ∧
     lohnzahlungszeitraum false false false = none := by decide
 
-/-- **Satz (ausgewiesen, Entfaltung):** Berufsverbandsbeiträge sind bei einer Aufrollung genau dann zu berücksichtigen, wenn alle vier Voraussetzungen vorliegen; fehlt eine, nie. -/
+/-- **Satz (ausgewiesen, Entfaltung):** Berufsverbandsbeiträge sind bei einer Aufrollung genau dann berücksichtigbar (§ 77 Abs 3: ‚können‘), wenn alle vier Voraussetzungen vorliegen; fehlt eine, nie. -/
 theorem berufsverband_gdw (a b c d : Bool) :
     berufsverbandBeruecksichtigbar a b c d = true ↔ (a = true ∧ b = true ∧ c = true ∧ d = true) := by
   simp [berufsverbandBeruecksichtigbar, and_assoc]
@@ -362,7 +362,7 @@ theorem aufrollung_jede_ausnahme_gleich (k f n : Nat) (a a' : Ausnahmen) (ha : a
     (ha' : ausnahmeVorliegt a' = true) : aufrollung k f n a = aufrollung k f n a' := by
   simp [aufrollung, ha, ha']
 
-/-- **Satz (eine Ausnahme befreit nie zum Aufrollen nach Abs 10):** Liegt eine Ausnahme vor, ist das Ergebnis nie `nachAbs10`. -/
+/-- **Satz (mit Ausnahme nie Aufrollen nach Abs 10):** Liegt eine Ausnahme vor, ist das Ergebnis nie `nachAbs10`. -/
 theorem aufrollung_ausnahme_nie_abs10 (k f n b : Nat) (a : Ausnahmen) (ha : ausnahmeVorliegt a = true) :
     aufrollung k f n a ≠ .nachAbs10 b := by
   unfold aufrollung
@@ -370,7 +370,7 @@ theorem aufrollung_ausnahme_nie_abs10 (k f n b : Nat) (a : Ausnahmen) (ha : ausn
   · simp
   · split <;> simp
 
-/-- **Satz (Aufrollen nach Abs 10, danach genau das Kontrollsechstel):** Ist das Ergebnis `nachAbs10 b`, dann ist `b` positiv, die festen Sätze wurden auf mehr als das Kontrollsechstel angewandt, keine Ausnahme
+/-- **Satz (Aufrollen nach Abs 10, danach genau das Kontrollsechstel; ausgewiesen: Umstellung von `aufrollung`):** Ist das Ergebnis `nachAbs10 b`, dann ist `b` positiv, die festen Sätze wurden auf mehr als das Kontrollsechstel angewandt, keine Ausnahme
     liegt vor, und nach dem Aufrollen sind genau das Kontrollsechstel mit festen Sätzen versteuert (`f - b = k`). -/
 theorem aufrollung_abs10_ergibt_kontrollsechstel (k f n b : Nat) (a : Ausnahmen)
     (h : aufrollung k f n a = .nachAbs10 b) : 0 < b ∧ k < f ∧ ausnahmeVorliegt a = false ∧ f - b = k := by
@@ -386,7 +386,7 @@ theorem aufrollung_abs10_ergibt_kontrollsechstel (k f n b : Nat) (a : Ausnahmen)
       exact ⟨by omega, hk, hn, by omega⟩
   · split at h <;> cases h
 
-/-- **Satz (Aufrollen nach Abs 1, danach genau das Kontrollsechstel):** Ist das Ergebnis `nachAbs1 b`, dann ist `b` positiv, es wurde weniger als das Kontrollsechstel versteuert, es sind Bezüge nach Abs 10
+/-- **Satz (Aufrollen nach Abs 1, danach genau das Kontrollsechstel; ausgewiesen: Umstellung von `aufrollung`):** Ist das Ergebnis `nachAbs1 b`, dann ist `b` positiv, es wurde weniger als das Kontrollsechstel versteuert, es sind Bezüge nach Abs 10
     besteuert worden, und mit dem Differenzbetrag ergibt sich genau das Kontrollsechstel (`f + b = k`). -/
 theorem aufrollung_abs1_ergibt_kontrollsechstel (k f n b : Nat) (a : Ausnahmen)
     (h : aufrollung k f n a = .nachAbs1 b) : 0 < b ∧ f < k ∧ 0 < n ∧ f + b = k := by

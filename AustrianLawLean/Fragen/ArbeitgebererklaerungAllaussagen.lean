@@ -27,7 +27,7 @@ theorem frage_monat18_monatserster :
 
 /-- **Frage:** Ich habe meine Erklärung für den Familienbonus Plus meinem Arbeitgeber A vorgelegt, mein Partner seine für dasselbe Kind seinem Arbeitgeber B. Verstößt das gegen Abs 6 Z 1?
     **Antwort:** Nein, im Modell (nur diese Regel geprüft, nicht die Zulässigkeit insgesamt): Die Regel „nur einem Arbeitgeber“ gilt je Paar aus Anspruchsberechtigtem und Kind; verschiedene Anspruchsberechtigte desselben Kindes stören einander
-    nicht (`vorlagen_neues_paar`, angewendet auf die Vorlage des Partners). Legte ich dieselbe Erklärung für dasselbe Kind auch einem zweiten Arbeitgeber vor, wäre sie unzulässig. -/
+    nicht (allgemein `vorlagen_neues_paar`; hier an der Liste nachgerechnet). Legte ich meine Erklärung für dasselbe Kind gleichzeitig auch einem zweiten Arbeitgeber vor, wäre das unzulässig; für aufeinanderfolgende Arbeitgeber in derselben Liste ist das nur die Lesart des Modells (Abs 6 Z 1 sagt nichts von ‚gleichzeitig‘). -/
 theorem frage_zwei_elternteile :
     familienbonusVorlagenZulaessig [⟨1, 1, 1⟩, ⟨2, 1, 2⟩] = true ∧ familienbonusVorlagenZulaessig [⟨1, 1, 1⟩, ⟨2, 1, 2⟩, ⟨1, 1, 3⟩] = false := by decide
 

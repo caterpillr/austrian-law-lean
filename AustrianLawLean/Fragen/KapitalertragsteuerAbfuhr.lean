@@ -32,13 +32,13 @@ theorem frage_mehr_als_sechs_wochen (d : Datum) (hd : d.gueltig = true) (h2000 :
   exact ⟨t, ht, by omega⟩
 
 /-- **Frage:** Eine Bank hat im November 2026 Steuer einbehalten. Wann ist sie nach § 96 Abs 1 Z 1 lit d EStG abzuführen, und wann nach der verwandten Regel des § 101 Abs 1 EStG? **Antwort:** Nach lit d
-    bis 15. Jänner 2027, nach § 101 Abs 1 bis 15. Dezember 2026. Der Unterschied von einem Monat gilt im Modell für jeden Monat (`termin_litd_ein_monat_nach_101`). -/
+    bis 15. Jänner 2027, nach § 101 Abs 1 bis 15. Dezember 2026 (der 15. steht im Text des § 101; der Satz unten beweist dafür nur den Monat). Der Unterschied von einem Monat gilt im Modell für jeden Monat (`termin_litd_ein_monat_nach_101`). -/
 theorem frage_lit_d_gegen_101 :
     abfuhrTermin .uebrigeUeberlassung ⟨2026, 11, 3⟩ = some ⟨2027, 1, 15⟩ ∧
     AustrianLawLean.EStG.Abzugsteuer.abfuhrMonat 2026 11 = (2026, 12) := by decide +kernel
 
 /-- **Frage:** Die Jahressteuer auf Zinsen aus Spareinlagen beträgt 787,50 Euro. Bleibt neben der Vorauszahlung am 15. Dezember immer noch etwas für den 30. September des Folgejahres? **Antwort:** Ja im Modell:
-    Vorauszahlung 708,75 Euro, Rest 78,75 Euro. Bei jeder positiven Jahressteuer bleibt mindestens ein Cent (`rest_positiv`); das gilt unter zwei Lesarten: Der Rest wird als Jahressteuer minus Vorauszahlung gerechnet (`restzahlung`), und die Vorauszahlung auf ganze Cent abgerundet wird (der
+    Vorauszahlung 708,75 Euro, Rest 78,75 Euro. Bei jeder positiven Jahressteuer bleibt mindestens ein Cent (`rest_positiv`); das gilt unter zwei Annahmen zugleich: Der Rest wird als Jahressteuer minus Vorauszahlung gerechnet (`restzahlung`), und die Vorauszahlung wird auf ganze Cent abgerundet (der
     Text sagt dazu nichts: bei Aufrundung wäre der Rest bei einem Cent Jahressteuer null). -/
 theorem frage_rest_bleibt :
     vorauszahlung 78750 = 70875 ∧ restzahlung 78750 = 7875 ∧ (∀ s : Nat, 0 < s → 1 ≤ restzahlung s) :=

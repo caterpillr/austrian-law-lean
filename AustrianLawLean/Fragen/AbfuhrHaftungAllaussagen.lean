@@ -47,9 +47,9 @@ theorem frage_haftung_bauleistung_raten :
 
 /-- **Frage:** Ich bin Auftraggeber einer Bauleistung und habe gleichzeitig mit der Zahlung des Werklohns (Auftragssumme 1 000 Euro, gesamtes Entgelt) einen Haftungsbetrag von 49,99 Euro an das Dienstleistungszentrum
 bei der Österreichischen Gesundheitskasse überwiesen, einen Cent weniger als 5 % des Werklohns. Entfällt meine Haftung?
-**Antwort:** Offen. Im Modell steht nur fest, dass die Haftung bei genau dem Haftungsbetrag, gleichzeitig mit der Leistung und an das Dienstleistungszentrum entfällt (oder wenn
-das beauftragte Unternehmen in der HFU-Gesamtliste geführt wird); bei einem Cent weniger sagt der Text nicht, dass sie bleibt, deshalb `offen`, nie `nein`. Beispiel: Auftragssumme (gesamtes Entgelt)
-100 000 Cent, 4 999 Cent überwiesen. -/
+**Antwort:** Offen. § 82a Abs 1 ordnet die Haftung an; Abs 3 nimmt sie aus, wenn das beauftragte Unternehmen in der HFU-Gesamtliste geführt wird oder der Haftungsbetrag gleichzeitig mit der Leistung an das
+Dienstleistungszentrum überwiesen wird. Mit einem Cent weniger ist diese zweite Ausnahme nicht erfüllt. Das Modell antwortet hier dennoch `offen` und nie `nein`: Das ist eine Lesart des Ausgangsmoduls `AbfuhrHaftung`,
+dessen Funktion nur die Ausnahme prüft, nicht die Haftung dem Grunde nach. Beispiel: Auftragssumme (gesamtes Entgelt) 100 000 Cent, 4 999 Cent überwiesen. -/
 theorem frage_haftung_entfaellt_ein_cent_weniger :
     haftungEntfaellt false 4999 100000 .bauleistung true true = .offen ∧
     (∀ (hfu : Bool) (ue w : Nat) (l : Leistung) (g d : Bool), haftungEntfaellt hfu ue w l g d ≠ .nein) :=
