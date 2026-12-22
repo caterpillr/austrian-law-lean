@@ -10,7 +10,7 @@ import AustrianLawLean.OoeKBBG.Betrieb
 Familie Berger (erfunden) wohnt mit Hauptwohnsitz in Linz. Tochter Lena ist am 1. September 2021 geboren, Sohn Jonas am 20. Februar
 2025. Im Juli 2026 überlegen die Eltern, Lena vom Kindergarten abzumelden und zu Hause zu betreuen. Lena besucht die Schule nicht
 vorzeitig; ob die häusliche Betreuung den „aktuellen Standards“ entspricht und ob Lena Sprachförderung braucht, hat noch niemand
-beurteilt. Sie bliebe auch am Nachmittag freiwillig in einem (weder freien noch betrieblichen) Kindergarten. Jonas soll im Dezember 2026 in die
+beurteilt. Sie bliebe auch am Nachmittag (bis 14:00 Uhr) freiwillig in einem (weder freien noch betrieblichen) Kindergarten. Jonas soll im Dezember 2026 in die
 Krabbelstube der Gemeinde: Für die Gruppe sind dann elf Kinder angemeldet, von denen nie mehr als zehn gleichzeitig da sind.
 
 Ist Lena im Arbeitsjahr ab 1. September 2026 kindergartenpflichtig? Reicht eine Abmeldung am 16. Juli 2026? Was kostet der
@@ -22,18 +22,20 @@ Kindergarten am Nachmittag? Darf die Krabbelstube elf Kinder in einer Gruppe fü
   erst mit dem Geburtstag, 2027. Eine am 2. September 2021 geborene Schwester wäre nach beiden Lesarten erst 2027 pflichtig
   (`lena_und_schwester`).
 * **Die Frist läuft (`abmeldung_frist`):** Tritt die Pflicht 2026 ein, wäre die Abmeldung am 15. Juli 2026 noch fristgerecht, am
-  16. Juli nicht; nach der Gegenlesart (Pflicht ab 2027) wäre auch der 16. Juli 2026 rechtzeitig. Die Voraussetzungen
+  16. Juli nach der Grundregel nicht mehr (§ 3b Abs 1: ‚grundsätzlich‘ bis 15. Juli; ob eine spätere Abmeldung zulässig ist, sagt das
+  Gesetz nicht); nach der Gegenlesart (Pflicht ab 2027) wäre auch der 16. Juli 2026 rechtzeitig. Die Voraussetzungen
   (Unzumutbarkeit, Standards, Sprachförderung) sind unbestimmte Rechtsbegriffe und stehen auf `offen`, solange niemand sie entscheidet
   (`abmeldung_offen`).
 * **Kein Beitrag in der Pflicht (`beitrag_lena`):** Für den verpflichtenden Besuch darf kein Elternbeitrag eingehoben werden; wer
-  nachmittags freiwillig bleibt, zahlt ab 13:00 Uhr den Nachmittagstarif.
+  nachmittags freiwillig bleibt, zahlt ab 13:00 Uhr den Nachmittagstarif. Ob Lenas Besuch 2026 verpflichtend ist, ist offen
+  (`lena_pflicht`); bis 13:00 Uhr zahlen die Eltern in beiden Lesarten nichts (§ 3 Abs 3a).
 * **Elf angemeldete Krabbelstubenkinder (`jonas_krabbelstube`):** Ein geteilter Platz genügt (§ 7 Abs 5 Z 1). Wären alle elf
   gleichzeitig da, wäre die Höchstzahl überschritten (Zustimmung nach Abs 6); eine Teilung in zwei Gruppen ergäbe 6 und 5 Kinder, die
   kleinere unter der Mindestzahl (Zustimmung nach Abs 8).
 
 ## Verwendete Normen
 
-RIS, geltende Fassung am 13. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importierten Modulen: Oö. Kinderbildungs- und
+RIS, geltende Fassung am 13. Dezember 2026 (am 22. Dezember 2026 erneut verglichen), CC BY 4.0. Der Wortlaut steht in den importierten Modulen: Oö. Kinderbildungs- und
 -betreuungsgesetz (Gesetzesnummer 20000460) § 3 (`LOO40024979`), § 3a (`LOO40019756`), § 3b (`LOO40024235`), § 7 (`LOO40024980`), § 8
 (`LOO40024240`), § 9 (`LOO40024241`), § 11 (`LOO40027115`), § 27 (`LOO40024985`).
 
@@ -59,7 +61,8 @@ def lena : Kindergartenpflicht.Kind := ⟨⟨2021, 9, 1⟩, true, false⟩
 /-- Ob Lena im Arbeitsjahr ab 1. September 2026 kindergartenpflichtig ist, lässt das Gesetz offen; erst 2028 ist die Pflicht nach
     beiden Lesarten vorbei. -/
 theorem lena_pflicht :
-    Kindergartenpflicht.lage lena 2026 = .stichtagOffen ∧ Kindergartenpflicht.lage lena 2028 = .pflichtBeendet := by decide
+    Kindergartenpflicht.lage lena 2026 = .stichtagOffen ∧ Kindergartenpflicht.lage lena 2027 = .stichtagOffen ∧
+    Kindergartenpflicht.lage lena 2028 = .pflichtBeendet := by decide
 
 /-- Eine am 2. September 2021 geborene Schwester wäre erst im Arbeitsjahr 2027 pflichtig. -/
 theorem lena_und_schwester :
@@ -67,7 +70,7 @@ theorem lena_und_schwester :
     Kindergartenpflicht.lage ⟨⟨2021, 9, 2⟩, true, false⟩ 2027 = .pflichtig := by decide
 
 /-- Die Frist der Abmeldung hängt am offenen Beginn: Tritt die Pflicht 2026 ein, ist der 16. Juli 2026 zu spät (der 15. nicht); tritt sie
-    erst 2027 ein, ist er rechtzeitig. -/
+    erst 2027 ein, ist er rechtzeitig (jeweils nach der Grundregel ‚grundsätzlich bis 15. Juli‘). -/
 theorem abmeldung_frist :
     Kindergartenpflicht.abmeldungFristgerecht ⟨2026, 7, 15⟩ 2026 = .ja ∧
     Kindergartenpflicht.abmeldungFristgerecht ⟨2026, 7, 16⟩ 2026 = .nein ∧

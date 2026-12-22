@@ -4,7 +4,8 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Gruppengrößen in Oberösterreichs Kinderbildungs- und -betreuungseinrichtungen (§ 7 Oö. KBBG)
 
-Fassung: RIS, Landesrecht Oberösterreich, geltende Fassung am 13. Dezember 2026 (CC BY 4.0). Oö. Kinderbildungs- und
+Fassung: RIS, Landesrecht Oberösterreich, geltende Fassung am 13. Dezember 2026, am 22. Dezember 2026 erneut mit
+der Gesamtfassung verglichen (CC BY 4.0). Oö. Kinderbildungs- und
 -betreuungsgesetz (Oö. KBBG, Gesetzesnummer 20000460): § 7 (`LOO40024980`, seit 24. Mai 2024, mit dem Vermerk „bis 2028-08-31“ im
 RIS; die Fassung ab 1. September 2028 ist als `LOO40026859` kundgemacht und gilt am Stichtag 13. Dezember 2026 nicht), Artikel III
 Abs 5 LGBl Nr 56/2023 (`LOO40024232`) und Artikel II Abs 4 LGBl Nr 45/2024 (`LOO40024978`).
@@ -26,6 +27,8 @@ Zitate:
 * **§ 7 Abs 4:** „Übersteigt die Anzahl der Kinder, welche die Kinderbildungs- und -betreuungseinrichtung besuchen, die jeweilige
   Gruppenhöchstzahl, sind die Kinder auf mehrere Gruppen aufzuteilen, soweit nicht Abs. 5 bis 7 anzuwenden sind. Dabei ist darauf
   zu achten, dass möglichst gleich große Gruppen entstehen.“
+* **§ 7 Abs 5 Z 1:** „In einer Krabbelstubengruppe dürfen zwei Plätze zwischen jeweils zwei Kindern geteilt werden; es dürfen aber
+  nicht mehr als zehn Kinder gleichzeitig betreut werden.“
 * **§ 7 Abs 6:** „In den Gruppen einer Kinderbildungs- und -betreuungseinrichtung ist mit Zustimmung der Bildungsdirektion eine
   Überschreitung der zulässigen Kinderhöchstzahl um maximal zwei Kinder zulässig, wenn die Notwendigkeit der Überschreitung auf
   Grund der Berufstätigkeit, Arbeitssuche oder Ausbildung der Eltern oder auf Grund sonstiger familiärer oder sozialer Verhältnisse
@@ -57,7 +60,7 @@ oder Lesart.
 * **Aufteilen führt zu kleinen Gruppen (`aufteilung_unter_mindest_formen`, `elf_krabbelkinder`):** § 7 Abs 4 verlangt bei Überschreiten der
   Höchstzahl möglichst gleich große Gruppen, soweit nicht Abs 5 bis 7 anzuwenden sind. **Unter der Annahme** der gleichmäßigen Aufteilung
   auf zwei Gruppen (und ohne Abs 5 bis 7) unterschreitet bei 7 der 12 Organisationsformen die kleinere Gruppe die Mindestzahl, sobald
-  genau ein Kind über der Höchstzahl liegt (Stichtag 13. Dezember 2026; etwa elf gleichzeitig betreute Krabbelstubenkinder: Gruppen zu
+  genau ein Kind über der Höchstzahl liegt (Stichtag 13. Dezember 2026; etwa elf Krabbelstubenkinder ohne geteilte Plätze: Gruppen zu
   6 und 5). Dann bleibt die Überschreitung nach Abs 6 oder die Zustimmung nach Abs 8.
 * **Aufteilung hält die Höchstzahl (`aufteilung_haelt_hoechstzahl`):** Die gleichmäßige Aufteilung auf `gruppenzahl` Gruppen
   überschreitet die Höchstzahl in keiner Gruppe (für jede positive Höchstzahl und jede Kinderzahl).
@@ -68,7 +71,11 @@ oder Lesart.
 Übergangshöchstzahl 23/22 gilt für Z 2 und Z 5 (Anmerkung zu Abs 1) und bei der Teilung von Plätzen nach Abs 5 Z 3 für die gleichzeitig
 Betreuten (Anmerkung zu Abs 5, Artikel II Abs 4 LGBl Nr 45/2024). (3) Die geteilten Plätze nach Abs 5 sind Plätze innerhalb der
 Höchstzahl; das Modell prüft die Zahl der geteilten Plätze und der gleichzeitig Betreuten, nicht die Zahl der Angemeldeten.
+`belegung` zählt die Kinder der Gruppe (§ 7 Abs 1: ‚Zahl der Kinder pro Gruppe‘, Abs 4) ohne geteilte Plätze; auf die gleichzeitig
+Anwesenden kommt es nur beim Teilen nach Abs 5 an.
 (4) `gruppenzahl` ist die kleinste Zahl von Gruppen, die ausreicht; der Text sagt nur „auf mehrere Gruppen“.
+(5) Die alterserweiterte heilpädagogische Gruppe (Z 12) zählt bei der Überschreitung nach `kinderUnterDrei`: eins nur, wenn Kinder unter
+drei Jahren tatsächlich in der Gruppe sind.
 
 ## Nicht modelliert
 
@@ -78,7 +85,8 @@ Höchstzahl; das Modell prüft die Zahl der geteilten Plätze und der gleichzeit
   überschritten werden darf (Gruppenzusammensetzung).
 * Die Zusammensetzung der Gruppen (Abs 1 Z 4 bis 6 und 8, 9: Höchstzahlen einzelner Kindergruppen), Abs 2 bis 3a (Alter in Krabbelstube
   und alterserweiterten Gruppen) und Abs 3b (Integrationsgruppe als alterserweiterte Gruppe: niedrigere Höchstzahl).
-* Die Fassung ab 1. September 2028 (`LOO40026859`) ist nur insoweit abgebildet, als die Höchstzahl der Z 2 und 5 danach 21 beträgt.
+* Die Fassung ab 1. September 2028 (`LOO40026859`, am 22. Dezember 2026 gelesen) wird nicht eigens modelliert: Gegenüber der geltenden
+  Fassung entfallen nach diesem Vergleich nur die Übergangsanmerkungen; die Höchstzahlen ab diesem Tag sind die der Tabelle.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -217,7 +225,7 @@ theorem integration_ueberschreitung_unabhaengig (u : Bool) :
 /-- Die Lage einer Gruppe mit `n` Kindern nach § 7. Es gibt keinen Ausgang „unzulässig“: Jede Abweichung ist nur mit Zustimmung der
     Bildungsdirektion möglich (Abs 6 bis 8; deren Voraussetzungen und ihr Vorliegen sind hier nicht modelliert). -/
 inductive Belegung where
-  /-- Mindestzahl bis Höchstzahl: ohne Zustimmung zulässig. -/
+  /-- Mindestzahl bis Höchstzahl: nach der Gesamtzahl ohne Zustimmung; die Zusammensetzung der Gruppe ist nicht geprüft. -/
   | regulaer
   /-- Abs 8: Unterschreitung der Mindestzahl, nur mit Zustimmung der Bildungsdirektion. -/
   | unterMindestzahl
@@ -227,8 +235,8 @@ inductive Belegung where
   | ueberAbs6
   deriving DecidableEq, Repr
 
-/-- § 7 Abs 1 und 6 bis 8: Die Lage einer Gruppe der Form `f` mit `n` gleichzeitig betreuten Kindern am `stichtag`, ohne Teilung von
-    Plätzen (Abs 5, `teilungErlaubt`). `kinderUnterDrei`: in der Gruppe sind Kinder unter drei Jahren (Abs 6 Satz 2). -/
+/-- § 7 Abs 1 und 6 bis 8: Die Lage einer Gruppe der Form `f` mit `n` Kindern am `stichtag`, ohne Teilung von
+    Plätzen (Abs 5, `teilungErlaubt`; Annahme 3). `kinderUnterDrei`: in der Gruppe sind Kinder unter drei Jahren (Abs 6 Satz 2). -/
 def belegung (f : Form) (stichtag : Datum) (kinderUnterDrei : Bool) (n : Nat) : Belegung :=
   if n < f.mindest then .unterMindestzahl
   else if n ≤ f.hoechst stichtag then .regulaer
@@ -322,7 +330,8 @@ def Teilung.gleichzeitigHoechst (t : Teilung) (stichtag : Datum) : Nat :=
 /-- § 7 Abs 5: Ist die Belegung mit `geteilt` geteilten Plätzen und `gleichzeitig` gleichzeitig betreuten Kindern erlaubt? `uebrige`
     ist die Wertung der übrigen Voraussetzungen der Ziffer (Z 2: die Teilenden sind unter drei Jahre alt und die Zusammensetzung nach
     Z 4 der Tabelle gewahrt; Z 3: keine Kinder unter drei Jahren und die Räume lassen es zu; Z 1, 4 und 5 nennen keine). Die
-    Mindestzahl (Abs 8) prüft `belegung`, nicht diese Funktion. -/
+    Mindestzahl (Abs 8) prüft `belegung`, nicht diese Funktion, ebenso nicht die Höchstzahl 8 der Z 11 bei Kindern mit schwerster
+    Beeinträchtigung in einer heilpädagogischen Hortgruppe. -/
 def teilungErlaubt (t : Teilung) (stichtag : Datum) (geteilt gleichzeitig : Nat) (uebrige : Wertung) : Wertung :=
   if geteilt ≤ t.plaetze ∧ gleichzeitig ≤ t.gleichzeitigHoechst stichtag then
     (match t with
@@ -344,6 +353,13 @@ theorem vs_teilung_grenzen :
     teilungErlaubt .alterserweitertVs ⟨2025, 9, 1⟩ 5 23 .ja = .nein ∧
     teilungErlaubt .alterserweitertVs ⟨2025, 9, 1⟩ 5 22 .offen = .offen ∧
     teilungErlaubt .alterserweitertVs ⟨2028, 9, 1⟩ 5 22 .ja = .nein := by decide
+
+/-- Beispiel (Z 2, 4 und 5 des Abs 5): je die Grenze der geteilten Plätze und der gleichzeitig Betreuten. -/
+example : teilungErlaubt .alterserweitertU3 ⟨2026, 12, 13⟩ 2 18 .ja = .ja ∧
+    teilungErlaubt .alterserweitertU3 ⟨2026, 12, 13⟩ 2 19 .ja = .nein ∧
+    teilungErlaubt .hort ⟨2026, 12, 13⟩ 5 23 .offen = .ja ∧ teilungErlaubt .hort ⟨2026, 12, 13⟩ 6 23 .offen = .nein ∧
+    teilungErlaubt .heilpaedagogischerHort ⟨2026, 12, 13⟩ 2 12 .offen = .ja ∧
+    teilungErlaubt .heilpaedagogischerHort ⟨2026, 12, 13⟩ 2 13 .offen = .nein := by decide
 
 /-! ## Aufteilen auf mehrere Gruppen (Abs 4) -/
 
@@ -421,5 +437,11 @@ theorem elf_krabbelkinder :
 theorem dreiundzwanzig_kindergartenkinder :
     gruppenzahl 23 22 = 2 ∧ kleinsteGruppe 23 2 = 11 ∧
     belegung .kindergarten ⟨2026, 12, 13⟩ false (kleinsteGruppe 23 2) = .regulaer := by decide
+
+/-- Beispiele zu den allgemeinen Sätzen: `hoechst_fallend` und `gruppenzahl_minimal` an Zahlen. -/
+example : Form.hoechst .kindergarten ⟨2028, 9, 1⟩ ≤ Form.hoechst .kindergarten ⟨2026, 12, 13⟩ :=
+  hoechst_fallend .kindergarten ⟨2026, 12, 13⟩ ⟨2028, 9, 1⟩ (by decide)
+
+example : gruppenzahl 45 21 ≤ 3 := gruppenzahl_minimal 45 21 3 (by decide) (by decide)
 
 end AustrianLawLean.OoeKBBG.Gruppen

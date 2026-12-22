@@ -5,7 +5,8 @@ import AustrianLawLean.Grundlagen.Fristende
 /-!
 # Allgemeine Kindergartenpflicht in Oberösterreich: Beginn, Ende, Abmeldung, Mindestanwesenheit (§§ 3a, 3b, 3c Oö. KBBG)
 
-Fassung: RIS, Landesrecht Oberösterreich, geltende Fassung am 13. Dezember 2026 (CC BY 4.0). Oö. Kinderbildungs- und
+Fassung: RIS, Landesrecht Oberösterreich, geltende Fassung am 13. Dezember 2026, am 22. Dezember 2026 erneut mit
+der Gesamtfassung verglichen (CC BY 4.0). Oö. Kinderbildungs- und
 -betreuungsgesetz (Oö. KBBG, Gesetzesnummer 20000460): § 3a (`LOO40019756`, seit 15. März 2019), § 3b (`LOO40024235`, seit
 1. September 2023), § 3c (`LOO40019758`, seit 15. März 2019). Eine spätere Fassung dieser Paragraphen ist im RIS nicht
 kundgemacht.
@@ -49,8 +50,8 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "Kinderbildungs- und -betreuun
 VwGH und VfGH, ferner `"OöKBBG §3a"` und `"OöKBBG §7"` beim Lvwg und `"OöKBBG"` beim VwGH. Treffer gibt es nur zwei
 Rechtssätze des Landesverwaltungsgerichts Oberösterreich (LVwG-250145/2/Gf/RoK vom 27. Mai 2019, ECLI:AT:LVWGOB:2019:LVwG.250145.2.Gf.RoK,
 zu §§ 15 und 28 Oö. KBBG; LVwG-250144/2/Gf/RoK vom 21. Mai 2019, ECLI:AT:LVWGOB:2019:LVwG.250144.2.Gf.RoK, zu §§ 12 und 28 sowie der
-Elternbeitragsverordnung), beide zum Gastbeitrag und Elternbeitrag und nicht zu den hier modellierten Paragraphen; sie sind nicht
-gelesen und stützen nichts in diesem Modul. Zu §§ 3a bis 3c keine Rechtsprechung gefunden; alles hier ist Wortlaut oder Lesart.
+Elternbeitragsverordnung), beide zum Gastbeitrag und nicht zu den hier modellierten Paragraphen; die Rechtssätze wurden am 22. Dezember
+2026 gelesen (die Volltexte nicht) und stützen nichts in diesem Modul. Zu §§ 3a bis 3c keine Rechtsprechung gefunden; alles hier ist Wortlaut oder Lesart.
 
 ## Befunde
 
@@ -59,12 +60,14 @@ gelesen und stützen nichts in diesem Modul. Zu §§ 3a bis 3c keine Rechtsprech
   Lesarten auseinander; das Modell antwortet dort `stichtagOffen`. Nach der Ablaufregel (Annahme 2) beginnt die Pflicht ein Jahr früher
   und endet mit dem Schulbeginn; nach der Gegenlesart läge das einzige Pflichtjahr in dem Arbeitsjahr, in dem nach `SchPflG/` schon die
   Schulpflicht beginnt.
-* **Keine Überschneidung mit der Schulpflicht (`kein_zugleich_pflichtig`):** Wer nach beiden Lesarten kindergartenpflichtig ist, ist in diesem Jahr noch
-  nicht schulpflichtig (ohne den Wunsch nach dem Mutter-Kind-Pass-Termin, § 2 Abs 2 SchPflG, und ohne vorzeitigen Schulbesuch).
+* **Keine Überschneidung bei sicherer Pflicht (`kein_zugleich_pflichtig`):** Wer nach beiden Lesarten kindergartenpflichtig ist, ist in diesem
+  Jahr noch nicht schulpflichtig (ohne den Wunsch nach dem Mutter-Kind-Pass-Termin, § 2 Abs 2 SchPflG, und ohne vorzeitigen Schulbesuch).
+  Für die am 1. September Geborenen gilt das nur unter der Ablaufregel: Nach der Gegenlesart fiele ihr Pflichtjahr in das Jahr des
+  Schulbeginns.
 * **Fünf Wochen Urlaub (`urlaub_grenze`):** Die Z 3 deckt höchstens fünf Wochen. Weil die Aufzählung „insbesondere“ gilt, folgt aus
   einer längeren Abwesenheit allein noch nicht, dass sie ungerechtfertigt ist.
-* **Abmeldung (`abmeldung_ohne_grund_nein`, `abmeldung_offen_beispiel`):** Die Voraussetzungen des § 3b Abs 1 sind unbestimmte
-  Rechtsbegriffe und stehen als `Wertung`; steht fest, dass keiner der Gründe vorliegt, ist die Antwort „nein“.
+* **Abmeldung (ausgewiesen: `abmeldung_ohne_grund_nein`, `abmeldung_offen_beispiel`):** Die Voraussetzungen des § 3b Abs 1 sind unbestimmte
+  Rechtsbegriffe und stehen als `Wertung`; steht fest, dass keiner der Gründe vorliegt, ist die Antwort ‚nein‘.
 * **Fristtage am Wochenende (`abmeldung_frist_grenze`):** Der 15. Juli 2028 ist ein Samstag. Ob die Frist auf Montag rückt, sagt das
   Gesetz nicht; das Modell antwortet für diesen Montag `offen`.
 
@@ -94,7 +97,7 @@ mit dem Geburtstag als vollendet. „Bis zum 31. August nach Vollendung des sech
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 3a, 3b, 3c Oö. KBBG | `beginn_lesarten_verschieden_gdw`, `kein_zugleich_pflichtig`, `kindergartenpflichtig_gdw`, `abmeldung_frist_grenze`, `abmeldung_ohne_grund_nein`, `voraussetzungen_monoton`
+-- Modultabelle: §§ 3a, 3b, 3c Oö. KBBG | `beginn_lesarten_verschieden_gdw`, `kein_zugleich_pflichtig`, `kindergartenpflichtig_gdw`, `abmeldung_frist_grenze`
 
 namespace AustrianLawLean.OoeKBBG.Kindergartenpflicht
 
@@ -232,6 +235,21 @@ def lage (k : Kind) (y : Nat) : Lage :=
   let ablauf := lageNach k (ersterPflichtjahr k.geb) (pflichtEndeJahr k.geb) y
   if ablauf = lageNach k (ersterPflichtjahrGeburtstag k.geb) (pflichtEndeJahrGeburtstag k.geb) y then ablauf else .stichtagOffen
 
+/-- § 3a Abs 1: Ist das Kind im Arbeitsjahr `y` kindergartenpflichtig? Die Antwortsicht zu `lage`: ‚ja‘ bzw. ‚nein‘, wenn beide Lesarten
+    zur Vollendung des Lebensjahres darin übereinstimmen (auch wenn sie verschiedene Gründe nennen), sonst ‚offen‘. -/
+def pflichtigW (k : Kind) (y : Nat) : Wertung :=
+  match decide (lageNach k (ersterPflichtjahr k.geb) (pflichtEndeJahr k.geb) y = .pflichtig),
+        decide (lageNach k (ersterPflichtjahrGeburtstag k.geb) (pflichtEndeJahrGeburtstag k.geb) y = .pflichtig) with
+  | true, true => .ja
+  | false, false => .nein
+  | _, _ => .offen
+
+/-- Beispiel: Die am 1. September 2021 geborene Person mit vorzeitigem Schulbesuch ist in keiner Lesart pflichtig, auch wenn `lage` den Grund
+    offen lässt; ohne vorzeitigen Schulbesuch ist die Antwort offen. -/
+example : lage ⟨⟨2021, 9, 1⟩, true, true⟩ 2026 = .stichtagOffen ∧ pflichtigW ⟨⟨2021, 9, 1⟩, true, true⟩ 2026 = .nein ∧
+    pflichtigW ⟨⟨2021, 9, 1⟩, true, true⟩ 2027 = .nein ∧ pflichtigW ⟨⟨2021, 9, 1⟩, true, false⟩ 2026 = .offen ∧
+    pflichtigW ⟨⟨2021, 3, 15⟩, true, false⟩ 2026 = .ja := by decide
+
 /-- Wer nicht am 1. September geboren ist, für den geben beide Lesarten dasselbe: die Lage ist die der Ablaufregel. -/
 theorem lage_eindeutig (k : Kind) (y : Nat) (h : ¬(k.geb.monat = 9 ∧ k.geb.tag = 1)) :
     lage k y = lageNach k (ersterPflichtjahr k.geb) (pflichtEndeJahr k.geb) y := by
@@ -293,6 +311,12 @@ example : lage ⟨⟨2021, 8, 31⟩, true, false⟩ 2026 = .pflichtig ∧
 example : lage ⟨⟨2021, 3, 15⟩, false, false⟩ 2026 = .keinHauptwohnsitzOoe ∧
     lage ⟨⟨2021, 3, 15⟩, true, true⟩ 2026 = .vorzeitigSchule := by decide
 
+/-- Beispiel zur Gegenlesart: Für die am 1. September 2021 geborene Person fiele das Pflichtjahr in das Jahr des Schulbeginns. -/
+example : ersterPflichtjahrGeburtstag ⟨2021, 9, 1⟩ = schulbeginnJahr ⟨2021, 9, 1⟩ := by decide
+
+/-- Beispiel: `kein_zugleich_pflichtig` an einem Kind vom 15. März 2021. -/
+example : 2026 < schulbeginnJahr ⟨2021, 3, 15⟩ := kein_zugleich_pflichtig ⟨⟨2021, 3, 15⟩, true, false⟩ 2026 (by decide)
+
 /-! ## Mindestanwesenheit und Urlaub (Abs 2 bis 4) -/
 
 /-- § 3a Abs 4 Z 3: Ist eine urlaubsbedingte Abwesenheit von `wochen` Wochen (an denen Kindergartenpflicht besteht) von der Z 3 gedeckt
@@ -322,6 +346,9 @@ theorem mindestanwesenheit_monoton (s t : Nat) (w : Nat) (h : s ≤ t) :
   unfold mindestanwesenheit mindestStundenProWoche
   simp only [Bool.and_eq_true, decide_eq_true_eq]
   omega
+
+/-- Beispiel: `mindestanwesenheit_monoton` von 20 auf 25 Stunden. -/
+example : mindestanwesenheit 25 5 = true := mindestanwesenheit_monoton 20 25 5 (by decide) (by decide)
 
 /-! ## Fristen (§ 3a Abs 3 Satz 3, § 3b Abs 1, § 3c Abs 1)
 
@@ -421,5 +448,9 @@ theorem voraussetzungen_monoton (a b : Abmeldung)
   unfold Abmeldung.voraussetzungen Abmeldung.besuchUnzumutbar
   exact Wertung.oder_mono (Wertung.oder_mono h1 (Wertung.oder_mono h2 h3))
     (Wertung.und_mono h4 (Wertung.nicht_mono h5))
+
+/-- Beispiel: `voraussetzungen_monoton` an einer Entscheidung der offenen Wertung zum Weg. -/
+example : Wertung.Verfeinert ({} : Abmeldung).voraussetzungen ({ unzumutbarWeg := .ja } : Abmeldung).voraussetzungen :=
+  voraussetzungen_monoton {} { unzumutbarWeg := .ja } (Or.inr rfl) (Or.inr rfl) (Or.inl rfl) (Or.inr rfl) (Or.inr rfl)
 
 end AustrianLawLean.OoeKBBG.Kindergartenpflicht

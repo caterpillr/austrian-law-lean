@@ -3,7 +3,8 @@ import AustrianLawLean.OoeKBBG.Gruppen
 /-!
 # Betrieb einer Kinderbildungs- und -betreuungseinrichtung in Oberösterreich: Öffnungszeiten, Ferien, Personal, Beitragsfreiheit (§§ 3, 8, 9, 11, 27 Oö. KBBG)
 
-Fassung: RIS, Landesrecht Oberösterreich, geltende Fassung am 13. Dezember 2026 (CC BY 4.0). Oö. Kinderbildungs- und
+Fassung: RIS, Landesrecht Oberösterreich, geltende Fassung am 13. Dezember 2026, am 22. Dezember 2026 erneut mit
+der Gesamtfassung verglichen (CC BY 4.0). Oö. Kinderbildungs- und
 -betreuungsgesetz (Oö. KBBG, Gesetzesnummer 20000460): § 3 (`LOO40024979`, seit 1. September 2024), § 8 (`LOO40024240`, seit
 1. September 2023), § 9 (`LOO40024241`, seit 1. September 2023), § 11 (`LOO40027115`, seit 1. September 2026), § 27
 (`LOO40024985`, seit 1. September 2024). Spätere Fassungen dieser Paragraphen sind im RIS nicht kundgemacht.
@@ -15,6 +16,8 @@ Zitate:
   oder Tagesvätern gegen einen angemessenen Kostenbeitrag der Eltern.“
 * **§ 8 Abs 2 Satz 1:** „Der Rechtsträger darf entsprechend den jeweiligen örtlichen Bedürfnissen Ferien festlegen, wobei die
   Anzahl der mindestens geöffneten Wochen pro Arbeitsjahr 47 Wochen nicht unterschreiten darf.“
+* **§ 8 Abs 2 Satz 2:** „Zur Erreichung dieser Wochenanzahl ist es während der Schulferien gemäß Oö. Schulzeitgesetz 1976 zulässig,
+  einrichtungs- bzw. gemeindeübergreifende Angebote zur Verfügung zu stellen.“
 * **§ 9 Abs 1:** „Die Wochenöffnungszeit muss für Krabbelstuben- und Kindergartengruppen mindestens 30 Stunden, für Hortgruppen
   mindestens 25 Stunden betragen. Die Tagesöffnungszeit von Krabbelstuben- und Kindergartengruppen muss mindestens von 7.30 Uhr
   bis 13.30 Uhr und von Hortgruppen mindestens von 11.30 Uhr bis 16.30 Uhr festgesetzt sein. Eine andere, mindestens gleich
@@ -51,24 +54,25 @@ Pakets nichts.
 ## Rechtsprechung
 
 Abgefragt am 13. Dezember 2026: `ris.py judikatur "Kinderbildungs- und -betreuungsgesetz"` bei Lvwg, VwGH und VfGH. Zwei Rechtssätze des
-Landesverwaltungsgerichts Oberösterreich vom 21. und 27. Mai 2019 (siehe `OoeKBBG/Kindergartenpflicht.lean`) betreffen den Elternbeitrag
-(§ 28 Gastbeitrag, § 12, Elternbeitragsverordnung) und sind nicht gelesen; das Modell zu § 27 stützt sich nicht auf sie (offener Punkt). Zu den hier modellierten Bestimmungen keine Rechtsprechung
+Landesverwaltungsgerichts Oberösterreich vom 21. und 27. Mai 2019 (siehe `OoeKBBG/Kindergartenpflicht.lean`) betreffen den Gastbeitrag
+(§§ 12, 15 und 28, Elternbeitragsverordnung); die Rechtssätze wurden am 22. Dezember 2026 gelesen, die Volltexte nicht; das Modell zu § 27 stützt sich nicht auf sie (offener Punkt). Zu den hier modellierten Bestimmungen keine Rechtsprechung
 gefunden; alles hier ist Wortlaut oder Lesart.
 
 ## Befunde
 
-* **Bei voller Anwesenheit einer Krabbelstubengruppe in Mindestgröße ist Assistenz nötig (`assistenz_bei_mindestgroesse`):** Die Mindestzahl
+* **Bei voller Anwesenheit einer Krabbelstubengruppe in Mindestgröße ist Assistenz nötig (ausgewiesen: `assistenz_bei_mindestgroesse`):** Die Mindestzahl
   der Krabbelstubengruppe (6, § 7) und die Schwelle der Assistenzkraft (sechstes gleichzeitig anwesendes Kind, § 11 Abs 3 Z 1) fallen
   zusammen. Der Mindestpersonaleinsatz gilt „jedenfalls für die Kernzeit“ (§ 11 Abs 4).
-* **Höchstens fünf Wochen ohne Angebot (`ferien_hoechstens_fuenf`), Lesart:** Von einem Arbeitsjahr mit 52 Wochen dürfen höchstens fünf
+* **Höchstens fünf Wochen ohne Angebot (ausgewiesen: `ferien_hoechstens_fuenf`), Lesart:** Von einem Arbeitsjahr mit 52 Wochen dürfen höchstens fünf
   Wochen ohne eigenen Betrieb und ohne übergreifendes Ferienangebot bleiben (§ 8 Abs 2; Annahme 2). Die Einrichtung selbst kann länger
   schließen, wenn ein einrichtungs- oder gemeindeübergreifendes Angebot in den Schulferien die Wochen abdeckt.
-* **Randzeiten schließen sich ab einer Kinderzahl aus (`randzeit_notwendig`):** Randzeiten kommen nur in Betracht, wenn regelmäßig
+* **Randzeiten schließen sich ab einer Kinderzahl aus (ausgewiesen: `randzeit_notwendig`):** Randzeiten kommen nur in Betracht, wenn regelmäßig
   höchstens fünf Kinder anwesend sind (in Krabbelstuben und Horten höchstens drei) und jede Randzeit höchstens eine Stunde lang ist.
-* **Beitragsfreiheit endet um 13:00 Uhr (`beitragsart_beispiele`, `vor_dreizehn_beitragsfrei`):** In nicht freien Einrichtungen ist der
+* **Beitragsfreiheit endet um 13:00 Uhr (ausgewiesen: `beitragsart_beispiele`, `vor_dreizehn_beitragsfrei`):** In nicht freien Einrichtungen ist der
   Besuch von Krabbelstube und Kindergarten vor dem Schuleintritt bis 13:00 Uhr beitragsfrei (vorbehaltlich des § 27 Abs 1a Satz 1); für
   freie Einrichtungen gilt das nur für den Besuch zur Erfüllung der Kindergartenpflicht (§ 3 Abs 7). Weil § 27 für freie und
-  betriebliche Einrichtungen nicht gilt, stützt sich die Freiheit des Pflichtbesuchs dort auf § 3 Abs 3a.
+  betriebliche Einrichtungen nicht gilt, stützt sich die Freiheit des Pflichtbesuchs dort auf § 3 Abs 3a; Pflichtzeit ab 13:00 Uhr ergibt
+  dort nach diesem Wortlaut den Nachmittagstarif (§ 3a Abs 3: die Pflicht ist ‚grundsätzlich an Vormittagen‘ zu erfüllen).
 
 **Annahmen:** (1) Zeiten sind Minuten ab Mitternacht; „bis 13:00 Uhr“ schließt 13:00 Uhr nicht ein (ab 13:00 Uhr gilt der Nachmittagstarif,
 Satz 2). (2) Ein Arbeitsjahr hat 52 Wochen (Hilfsannahme für den Rechenbefund zu § 8 Abs 2; das Gesetz sagt nur „47 Wochen“). (3) Die
@@ -87,7 +91,7 @@ Mindestzeit enthält, ist nach dem Wortlaut zulässig, ebenso „eine andere, mi
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 3, 8, 9, 11, 27 Oö. KBBG | `ferien_hoechstens_fuenf`, `mindestfenster_genuegt`, `randzeit_notwendig`, `assistenz_bei_mindestgroesse`, `vor_dreizehn_beitragsfrei`
+-- Modultabelle: §§ 3, 8, 9, 11, 27 Oö. KBBG | `wochen_grenze`, `regeloeffnung_grenzen`, `randzeit_grenzen`, `personal_grenzen`, `beitragsart_beispiele`
 
 namespace AustrianLawLean.OoeKBBG.Betrieb
 
@@ -97,14 +101,14 @@ open AustrianLawLean.OoeKBBG.Gruppen
 
 /-- § 8 Abs 2: Sind die mindestens 47 Wochen pro Arbeitsjahr erreicht? `eigene`: Wochen, in denen die Einrichtung selbst geöffnet hat;
     `uebergreifend`: weitere Wochen während der Schulferien, die durch einrichtungs- oder gemeindeübergreifende Angebote abgedeckt sind
-    (Satz 2: zulässig „zur Erreichung dieser Wochenanzahl“). -/
+    (Satz 2: zulässig zur Erreichung dieser Wochenzahl). Ob die Summe in ein Arbeitsjahr passt, prüft die Funktion nicht. -/
 def wochenGeoeffnetGenuegt (eigene uebergreifend : Nat) : Bool := decide (47 ≤ eigene + uebergreifend)
 
 /-- § 8 Abs 2 beidseitig: 47 Wochen genügen, 46 nicht; 46 eigene Wochen und eine Woche übergreifendes Angebot genügen. -/
 theorem wochen_grenze : wochenGeoeffnetGenuegt 47 0 = true ∧ wochenGeoeffnetGenuegt 46 0 = false ∧
     wochenGeoeffnetGenuegt 46 1 = true := by decide
 
-/-- Befund (Lesart, Annahme 2): Bei 52 Wochen im Arbeitsjahr dürfen höchstens fünf Wochen ohne eigenen Betrieb und ohne übergreifendes
+/-- Ausgewiesen (Rechnung aus 47 und 52; Lesart, Annahme 2): Bei 52 Wochen im Arbeitsjahr dürfen höchstens fünf Wochen ohne eigenen Betrieb und ohne übergreifendes
     Angebot bleiben. -/
 theorem ferien_hoechstens_fuenf (ohne : Nat) (h : 5 < ohne) (eigene uebergreifend : Nat) (hg : eigene + uebergreifend + ohne = 52) :
     wochenGeoeffnetGenuegt eigene uebergreifend = false := by
@@ -129,12 +133,13 @@ def Art.mindestTagesminuten : Art → Nat
   | .krabbelstubeOderKindergarten => 360
   | .hort => 300
 
-/-- § 9 Abs 1: Genügt die Regel-Öffnungszeit: Wochenstunden und Tagesöffnungszeit von `von` bis `bis` (Minuten ab Mitternacht)? -/
+/-- § 9 Abs 1: Genügt die Regel-Öffnungszeit: Wochenstunden und Tagesöffnungszeit von `von` bis `bis` (Minuten ab Mitternacht; Werte über 1440 werden nicht abgefangen)? -/
 def regeloeffnungGenuegt (a : Art) (wochenstunden von bis : Nat) : Bool :=
   decide (a.mindestWochenstunden ≤ wochenstunden) && decide (von + a.mindestTagesminuten ≤ bis)
 
-/-- § 9 Abs 2: Bei nachgewiesenem geringerem Bedarf eine kürzere Öffnung, „mindestens aber 20 Stunden pro Woche“. Gilt die Untergrenze? -/
-def kuerzereOeffnungGenuegt (wochenstunden : Nat) : Bool := decide (20 ≤ wochenstunden)
+/-- § 9 Abs 2: Bei nachgewiesenem geringerem Bedarf eine kürzere Öffnung, „mindestens aber 20 Stunden pro Woche“. Gilt die Untergrenze? Der Nachweis des
+    geringeren Bedarfs wird nicht geprüft. -/
+def kuerzereOeffnungUeberUntergrenze (wochenstunden : Nat) : Bool := decide (20 ≤ wochenstunden)
 
 /-- § 9 Abs 1 beidseitig: 30 Stunden bei 7.30 bis 13.30 Uhr genügen für Kindergarten, 29 Stunden oder 7.30 bis 13.29 Uhr nicht; Hort mit
     25 Stunden und 11.30 bis 16.30 Uhr genügt, 24 Stunden nicht. -/
@@ -145,9 +150,9 @@ theorem regeloeffnung_grenzen :
     regeloeffnungGenuegt .hort 25 690 990 = true ∧ regeloeffnungGenuegt .hort 24 690 990 = false := by decide
 
 /-- § 9 Abs 2 beidseitig: 20 Stunden genügen, 19 nicht. -/
-theorem kuerzere_oeffnung_grenze : kuerzereOeffnungGenuegt 20 = true ∧ kuerzereOeffnungGenuegt 19 = false := by decide
+theorem kuerzere_oeffnung_grenze : kuerzereOeffnungUeberUntergrenze 20 = true ∧ kuerzereOeffnungUeberUntergrenze 19 = false := by decide
 
-/-- Befund: Ein Fenster, das die gesetzliche Mindestzeit (7.30 bis 13.30 Uhr bzw. 11.30 bis 16.30 Uhr) enthält, ist lang genug
+/-- Ausgewiesen (entfaltet die Definition): Ein Fenster, das die gesetzliche Mindestzeit (7.30 bis 13.30 Uhr bzw. 11.30 bis 16.30 Uhr) enthält, ist lang genug
     (Annahme 3). -/
 theorem mindestfenster_genuegt (a : Art) (wochenstunden von bis : Nat) (hw : a.mindestWochenstunden ≤ wochenstunden)
     (hv : von ≤ (match a with | .krabbelstubeOderKindergarten => 450 | .hort => 690))
@@ -175,11 +180,12 @@ def Einrichtung.randzeitKinderHoechst : Einrichtung → Nat
 
 /-- § 9 Abs 4 Z 2 bis 4: Greift keines der drei Verbote (Kinderzahl, Länge von Früh- und Spätdienst in Minuten)? `true` heißt nicht schon,
     dass Randzeiten zulässig sind: Abs 4 setzt voraus, dass Gruppen länger als die Mindestzeit geöffnet haben, und nach Z 1 darf die
-    tägliche Mindestöffnungszeit nur Kernzeit sein; beides prüft die Funktion nicht. -/
+    tägliche Mindestöffnungszeit nur Kernzeit sein; beides prüft die Funktion nicht. Die eine Stunde der Z 4 wird je Randzeit gelesen
+    (Früh- und Spätdienst einzeln, **Lesart**). -/
 def randzeitNichtAusgeschlossen (e : Einrichtung) (regelmaessigAnwesend frueh spaet : Nat) : Bool :=
   decide (regelmaessigAnwesend ≤ e.randzeitKinderHoechst) && decide (frueh ≤ 60) && decide (spaet ≤ 60)
 
-/-- Kein Verbot greift nur bei höchstens fünf regelmäßig anwesenden Kindern und höchstens 60 Minuten je Randzeit, in jeder Art von
+/-- Ausgewiesen (entfaltet die Definition): Kein Verbot greift nur bei höchstens fünf regelmäßig anwesenden Kindern und höchstens 60 Minuten je Randzeit, in jeder Art von
     Einrichtung; außerhalb des Kindergartens bei höchstens drei Kindern. -/
 theorem randzeit_notwendig (e : Einrichtung) (n f s : Nat) (h : randzeitNichtAusgeschlossen e n f s = true) :
     n ≤ 5 ∧ (e ≠ .kindergarten → n ≤ 3) ∧ f ≤ 60 ∧ s ≤ 60 := by
@@ -201,11 +207,12 @@ theorem randzeit_grenzen :
 
 /-! ## Personal (§ 11 Abs 3 und 4) -/
 
-/-- § 11 Abs 3 Z 1: In einer Krabbelstubengruppe ist ab dem sechsten gleichzeitig anwesenden Kind eine pädagogische Assistenzkraft nötig. -/
+/-- § 11 Abs 3 Z 1: In einer Krabbelstubengruppe ist in der Kernzeit (§ 11 Abs 4) ab dem sechsten gleichzeitig anwesenden Kind eine
+    pädagogische Assistenzkraft nötig. -/
 def krabbelstubeBrauchtAssistenz (gleichzeitigAnwesend : Nat) : Bool := decide (6 ≤ gleichzeitigAnwesend)
 
-/-- § 11 Abs 3 Z 3: In einer alterserweiterten Kindergartengruppe ist bei mehr als einem Kind außerhalb des Kindergartenalters eine
-    zusätzliche pädagogische Fachkraft nötig. -/
+/-- § 11 Abs 3 Z 3: In einer alterserweiterten Kindergartengruppe ist in der Kernzeit bei mehr als einem Kind außerhalb des
+    Kindergartenalters eine zusätzliche pädagogische Fachkraft nötig; in Randzeiten muss keine Fachkraft anwesend sein (§ 11 Abs 4). -/
 def alterserweitertBrauchtZweiteFachkraft (kinderAusserhalbKindergartenalter : Nat) : Bool :=
   decide (1 < kinderAusserhalbKindergartenalter)
 
@@ -215,7 +222,7 @@ theorem personal_grenzen :
     krabbelstubeBrauchtAssistenz 5 = false ∧ krabbelstubeBrauchtAssistenz 6 = true ∧
     alterserweitertBrauchtZweiteFachkraft 1 = false ∧ alterserweitertBrauchtZweiteFachkraft 2 = true := by decide
 
-/-- Befund: Sind in einer Krabbelstubengruppe alle Kinder der Mindestgröße (`Form.mindest .krabbelstube`, § 7 Abs 1 Z 1, 6 Kinder)
+/-- Ausgewiesen (folgt aus den beiden Schwellen 6): Sind in einer Krabbelstubengruppe alle Kinder der Mindestgröße (`Form.mindest .krabbelstube`, § 7 Abs 1 Z 1, 6 Kinder)
     anwesend, braucht sie eine pädagogische Assistenzkraft. Für jede Anwesenheit ab der Mindestzahl. -/
 theorem assistenz_bei_mindestgroesse (n : Nat) (h : Form.mindest .krabbelstube ≤ n) :
     krabbelstubeBrauchtAssistenz n = true := by
@@ -282,14 +289,21 @@ theorem beitragsart_beispiele :
 
 /-- Ausgewiesen (entfaltet die Definition): In einer weder freien noch betrieblichen Einrichtung wird für den verpflichtenden
     Kindergartenbesuch kein Elternbeitrag verlangt (§ 27 Abs 1a Satz 2). -/
-theorem pflicht_nie_beitrag (e : Einrichtung) (v : Bool) (m : Nat) :
+theorem pflicht_sonstig_ohne_elternbeitrag (e : Einrichtung) (v : Bool) (m : Nat) :
     beitragsart .sonstig e v m true = .keinElternbeitragWegenPflicht := by
   simp [beitragsart]
 
-/-- Vor dem Schuleintritt ist der Besuch von Krabbelstube oder Kindergarten einer nicht freien Einrichtung außerhalb der Pflicht bis
+/-- Gegenfall: Bei freien und betrieblichen Einrichtungen ergibt auch Pflichtzeit ab 13:00 Uhr den Nachmittagstarif. -/
+example : beitragsart .frei .kindergarten true 840 true = .nachmittagstarif ∧
+    beitragsart .betrieblich .kindergarten true 840 true = .nachmittagstarif := by decide
+
+/-- Ausgewiesen (entfaltet die Definition): Vor dem Schuleintritt ist der Besuch von Krabbelstube oder Kindergarten einer nicht freien Einrichtung außerhalb der Pflicht bis
     12:59 Uhr beitragsfrei. -/
 theorem vor_dreizehn_beitragsfrei (t : Traeger) (ht : t ≠ .frei) (e : Einrichtung) (h : e ≠ .hort) (m : Nat) (hm : m < 780) :
     beitragsart t e true m false = .beitragsfrei := by
   cases e <;> simp [beitragsart, hm, ht] at h ⊢
+
+/-- Beispiel: `ferien_hoechstens_fuenf` mit sechs Wochen ohne Betrieb und Angebot. -/
+example : wochenGeoeffnetGenuegt 46 0 = false := ferien_hoechstens_fuenf 6 (by decide) 46 0 rfl
 
 end AustrianLawLean.OoeKBBG.Betrieb
