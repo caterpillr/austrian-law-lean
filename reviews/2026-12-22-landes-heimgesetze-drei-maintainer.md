@@ -40,3 +40,7 @@ Mutation der geänderten Definitionen (`tools/mutiere.py … -j 1`): `strafbarOh
 `keinGrundAbs10`, `verlaengerungZulaessig` 36/36, `monateZurueck` 18/18. `monateFrueher` ist nur noch der Aufruf von
 `monateZurueck`; der einzige Mutant ist ungültig (Typfehler), die Beispiele in `UGB/RechnungslegungFristen` binden die Werte.
 Kein Überlebender.
+
+## Gate
+
+Erstes Gate am 22. 12. 2026 auf b5146deb: 17 Prüfungen grün, `hinweise` rot wegen einer falschen Jahreszahl in der ECLI zu RS0020422 (`ABGB/Bestandvertrag`, schon vorher auf main; berichtigt in 0dc7c8e7). Volles Gate danach zusammen mit WGG Paket 6 auf 2fdcbca4 (main bis c039a5e2): alle 18 Prüfungen grün, darunter 31 Negativkontrollen; 508 s.
