@@ -388,7 +388,9 @@ theorem endeNach_monoton (n : Nat) (a b : Datum) (ha : a.gueltig = true) (hb : b
 /-- Die Ablaufhemmung ändert die Reihenfolge zweier Fristenden nicht. -/
 theorem mitAblaufhemmung_monoton (h : Verjaehrung.Hindernis) (u v e e' : Tag) (huv : u ≤ v) (he : mitAblaufhemmung h u = some e)
     (he' : mitAblaufhemmung h v = some e') : e ≤ e' := by
-  cases h <;> simp only [mitAblaufhemmung, Option.some.injEq, reduceCtorEq] at he he' <;> omega
+  cases h <;> simp only [mitAblaufhemmung, Option.some.injEq, reduceCtorEq] at he he' <;> subst he he'
+  · exact huv
+  · exact Nat.max_le.mpr ⟨Nat.le_trans huv (Nat.le_max_left _ _), Nat.le_max_right _ _⟩
 
 /-- Befund (§ 1489 Satz 1): Eine spätere Kenntnis endet die Frist nie früher. Zwei Fälle mit derselben Handlung und demselben Hindernis, ohne
     Vorsatzstraftat: Ist die Kenntnis im zweiten nicht früher als im ersten (oder noch gar nicht da), endet auch die Frist nicht früher. -/
@@ -414,7 +416,8 @@ theorem spaetere_kenntnis_nie_frueher (f f' : Fall) (a : Datum) (e e' : Tag) (hh
         min (Verjaehrung.endeNach 3 b) (Verjaehrung.endeNach 30 f.handlung)) := by
       simp [grundEnde, langBeginn, kurzGrundEnde, hv', hb, hh]
     simp only [ende, hg', ↓reduceIte, hw] at he'
-    exact mitAblaufhemmung_monoton _ _ _ _ _ (by omega) he he'
+    exact mitAblaufhemmung_monoton _ _ _ _ _
+      (Nat.le_min.mpr ⟨Nat.le_trans (Nat.min_le_left _ _) hm, Nat.min_le_right _ _⟩) he he'
 
 /-- Befund (§ 1494 Abs 3): Solange ein Hindernis andauert (`Hindernis.dauertAn`), steht das Ende nicht fest
     (`ende = none`) und `rechtzeitig` liefert nie `.nein`. -/

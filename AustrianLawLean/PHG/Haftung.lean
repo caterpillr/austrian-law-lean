@@ -604,7 +604,8 @@ def zehnJahreVerjaehrungGewahrt (k : Fristkalender) (verkehr klage : Datum) (hem
 
 /-- Der Anspruch ist am Tag `klage` klagbar, wenn er weder erloschen (§ 13) noch verjährt ist (§ 13 in der früheren Fassung; § 14 mit § 1489
     ABGB: Das PHG regelt die kurze Verjährung nicht, daher gilt das ABGB). Auf Produkte, die vor dem 1. Juli 1988 in Verkehr gebracht wurden, ist
-    das PHG nicht anzuwenden (§ 19): `nein`. `hemmungBehauptet` betrifft nur die Verjährung, nicht das Erlöschen. -/
+    das PHG nicht anzuwenden (§ 19): `nein`. `hemmungBehauptet` betrifft nur die Verjährung, nicht das Erlöschen. Kenntnis und Klage liegen
+    ab dem Jahr 2000 (Annahme von `ABGB.VerjaehrungSchadenersatz`). -/
 def klagbar (k : Fristkalender) (verkehr : Datum) (f : ABGB.VerjaehrungSchadenersatz.Fall) (klage : Datum) (hemmungBehauptet : Bool) :
     Wertung :=
   if Datum.lt verkehr ⟨1988, 7, 1⟩ then .nein
@@ -690,8 +691,8 @@ theorem richtlinie_2024_offen :
 /-- Beispiele zu den früheren Fassungen, Schaden und Kenntnis jeweils am 10. Juni 2003 (§ 1489 ABGB: bis 10. Juni 2006). Inverkehrbringen am
     31. Dezember 1993: Die zehn Jahre enden am Mittwoch, 31. Dezember 2003; die Klage an diesem Tag ist rechtzeitig, am 2. Jänner 2004 ist der
     Anspruch verjährt, bei behaupteter Hemmung `offen`. Inverkehrbringen am 1. Jänner 1994: Das Ende fällt auf den Neujahrstag 2004; am 2. Jänner
-    `offen`, am 5. erloschen, auch bei behaupteter Hemmung. Inverkehrbringen am 30. Juni 1988, Schaden und Klage 1989: kein Anspruch nach dem PHG,
-    am 1. Juli 1988 schon. -/
+    `offen`, am 5. erloschen, auch bei behaupteter Hemmung. Grenze des § 19, Schaden am 3. Jänner 2000, Klage am 10., Hemmung behauptet:
+    Inverkehrbringen am 30. Juni 1988: kein Anspruch nach dem PHG (`nein`), am 1. Juli 1988: `offen`, ohne Hemmung verjährt. -/
 theorem fruehere_fassung_beispiele :
     let k := argKalender .offen
     let alt := schadenAm ⟨1993, 12, 31⟩ ⟨2003, 6, 10⟩
@@ -699,8 +700,9 @@ theorem fruehere_fassung_beispiele :
     klagbar k ⟨1993, 12, 31⟩ alt ⟨2003, 12, 31⟩ false = .ja ∧ klagbar k ⟨1993, 12, 31⟩ alt ⟨2004, 1, 2⟩ false = .nein ∧
     klagbar k ⟨1993, 12, 31⟩ alt ⟨2004, 1, 2⟩ true = .offen ∧
     klagbar k ⟨1994, 1, 1⟩ neu ⟨2004, 1, 2⟩ false = .offen ∧ klagbar k ⟨1994, 1, 1⟩ neu ⟨2004, 1, 5⟩ true = .nein ∧
-    klagbar k ⟨1988, 6, 30⟩ (schadenAm ⟨1988, 6, 30⟩ ⟨1989, 3, 1⟩) ⟨1989, 9, 1⟩ false = .nein ∧
-    klagbar k ⟨1988, 7, 1⟩ (schadenAm ⟨1988, 7, 1⟩ ⟨1989, 3, 1⟩) ⟨1989, 9, 1⟩ false = .ja := by
+    klagbar k ⟨1988, 6, 30⟩ (schadenAm ⟨1988, 6, 30⟩ ⟨2000, 1, 3⟩) ⟨2000, 1, 10⟩ true = .nein ∧
+    klagbar k ⟨1988, 7, 1⟩ (schadenAm ⟨1988, 7, 1⟩ ⟨2000, 1, 3⟩) ⟨2000, 1, 10⟩ true = .offen ∧
+    klagbar k ⟨1988, 7, 1⟩ (schadenAm ⟨1988, 7, 1⟩ ⟨2000, 1, 3⟩) ⟨2000, 1, 10⟩ false = .nein := by
   decide +kernel
 
 /-- Beispiele zu `klagbar`: Inverkehrbringen am 4. Mai 2026, Schaden und Kenntnis am 15. Jänner 2027: Die drei Jahre enden am
