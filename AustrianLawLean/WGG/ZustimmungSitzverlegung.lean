@@ -28,6 +28,9 @@ Zitate:
   * § 10b Abs 3: „Eine Zustimmung gemäß Abs. 1 kann aus wichtigen Gründen versagt werden.“
   * § 10b Abs 4: „Die Zustimmung gemäß Abs. 1 ist jedenfalls zu versagen, solange die Bauvereinigung festgestellte Mängel nicht behoben hat, insbesondere einer behördlichen Anordnung zur Abstellung von Mängeln gemäß § 29 nicht nachgekommen ist.“
 
+**§ 39 Abs 36 Satz 2 WGG** (`NOR40268886`; Übergang zu § 10a Abs 1 lit d, nicht gerechnet):
+* § 39 Abs 36 Satz 2: „§ 10a Abs. 1 lit. d, idF BGBl. I Nr. 85/2019, ist auf Veräußerungen von mehr als drei Objekten in noch nicht fertiggestellten Baulichkeiten dann nicht anzuwenden, wenn zum Zeitpunkt dessen Inkrafttretens bestehende schriftliche Vorverträge oder schriftlich pönalisierte Kaufanbote binnen drei Monaten dem zuständigen Revisionsverband angezeigt werden und der Baubeginn spätestens bis zum 31. Dezember 2020 erfolgt.“
+
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
@@ -40,18 +43,20 @@ Abgefragt am 22. Dezember 2026 (RIS Justiz): „WGG §10a“ und „WGG §10b“
 * § 10a Abs 1 lit d: „betreffend einzelne Wohnungen … und Geschäftsräume nicht jedoch von Ein- und Abstellplätzen ab einer Anzahl von mehr als drei Objekten“ lässt offen, ob Ein- und Abstellplätze von der lit d ganz ausgenommen sind oder nur von der Schwelle (dann immer erfasst). Die Lesart ist Eingabe (`LesartPlaetze`), ohne Lesart offen. Ob die drei Objekte je Vereinbarung oder über mehrere zu zählen sind, sagt der Text nicht; das Modell zählt die Objekte der Vereinbarung.
 * § 10a Abs 1 lit d und e überschneiden sich: Eine vermietete Wohnung an Dritte unterhalb der Schwelle fällt nicht unter lit d, aber unter lit e (`litE_unter_der_schwelle`).
 * § 10a Abs 3: Die Ausnahme nennt nur Abs 1; für Abs 1a gilt sie nicht (`nennwert_nur_abs1`).
+* § 10a Abs 1 lit d, Lesart `ohneSchwelle`: Schon ein Stellplatz bräuchte dann die Zustimmung, eine Wohnung erst ab vier; das spricht gegen sie. Eine gemischte Vereinbarung (Wohnungen und Stellplätze) ist nicht darstellbar (`Gegenstand` hat einen Wert), und `anzahl` zählt bei Wohnungen und Geschäftsräumen keine Stellplätze mit.
+* § 10a Abs 2 lit d: Ob mit Bauten und Anlagen vermietete Wohnungen oder Geschäftsräume übergehen, ist Eingabe.
 * § 10b Abs 1: Liegen alter und neuer Sitz im selben Land, ist dieselbe Landesregierung zweimal genannt; das Modell verlangt ihre eine Zustimmung.
 
 ## Befunde
 
-* **Zwingende Versagung (`jeder_grund_allein`):** Die Gründe des § 10a Abs 2 wirken je für sich; ohne Grund folgt nichts über die Zustimmung.
+* **Zwingende Versagung (`jeder_grund_allein`, `ohne_erfordernis_nie_untersagt`):** Die Gründe des § 10a Abs 2 wirken je für sich, aber nur, wenn die Vereinbarung eine Zustimmung braucht; ohne Grund folgt nichts über die Zustimmung.
 * **Sitzverlegung (`sitz_versagung_beispiele`):** Ein unbehobener Mangel verpflichtet zur Versagung auch ohne wichtigen Grund.
 
 **Annahmen:** Beträge in Cent. „überwiegender Geschäftszweck“ und die Voraussetzungen der §§ 23, 29, 34 und 35 sind Eingaben. § 15c lit b und § 15g Abs 3 sind Eingaben (§ 15g ist nicht im Modell).
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 93 Mutanten, 83 gültig, 77 getötet, 6 überlebt, 10 ungültig. Die Überlebenden sind gleichwertig: vertauschte Argumente von „und“/„oder“ und im Beispielwert ein Preis, der die Einlagen weiterhin nicht übersteigt.
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 103 Mutanten, 88 gültig, 82 getötet, 6 überlebt, 15 ungültig. Die Überlebenden sind gleichwertig: vertauschte Argumente von „und“/„oder“ und im Beispielwert ein Preis, der die Einlagen weiterhin nicht übersteigt.
 
 ## Nicht modelliert
 
@@ -61,7 +66,7 @@ Abgefragt am 22. Dezember 2026 (RIS Justiz): „WGG §10a“ und „WGG §10b“
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 10a, 10b WGG | `litD_schwelle_beidseitig`, `plaetze_lesarten`, `jeder_grund_allein`, `sitzverlegung_beispiele`
+-- Modultabelle: §§ 10a, 10b WGG | `litD_schwelle_beidseitig`, `plaetze_lesarten`, `jeder_grund_allein`, `ohne_erfordernis_nie_untersagt`, `sitzverlegung_beispiele`
 
 namespace AustrianLawLean.WGG.ZustimmungSitzverlegung
 
@@ -199,10 +204,10 @@ def unwirksamMangelsZustimmung (e : Erfordernis) (zugestimmt : Bool) : Wertung :
     ausgeschlossen; mit Nachweis und für andere Eintragungen sagt der Absatz nichts Hinreichendes.
 
     @key p10a/abs4 -/
-def eintragungZulaessig (v : Vorgang) (l : Option LesartPlaetze) (nachweis : Bool) : Wertung :=
+def eintragungZulaessig (v : Vorgang) (l : Option LesartPlaetze) (nennwertIstNutzungsvoraussetzung nachweis : Bool) : Wertung :=
   match v with
   | .anteilserwerb _ | .fusion _ | .einbringung _ =>
-    if nachAbs1 v l == .erforderlich && !nachweis then .nein else .offen
+    if erfordernis v l nennwertIstNutzungsvoraussetzung == .erforderlich && !nachweis then .nein else .offen
   | _ => .offen
 
 /-! ## § 10a Abs 2: Zwingende Versagung -/
@@ -220,6 +225,8 @@ structure Versagungstatsachen where
   preisNach23Angemessen : Wertung
   /-- Lit d: Angebot an die Mieter nach § 15c lit b gelegt. -/
   angebotGelegt : Bool
+  /-- Lit d bei Bauten und Anlagen: Mit ihnen gehen vermietete Wohnungen oder Geschäftsräume über. -/
+  mitBautenWohnungenUebertragen : Wertung
 
 /-- § 10a Abs 2 lit a: Kaufpreis oder Bewertung übersteigt die eingezahlten Einlagen (gleich genügt nicht); nur bei Anteilserwerb und
     Einbringung.
@@ -253,7 +260,11 @@ def grundC (v : Vorgang) (l : Option LesartPlaetze) (t : Versagungstatsachen) : 
 def grundD (v : Vorgang) (t : Versagungstatsachen) : Wertung :=
   match v with
   | .veraeusserung x =>
-    Wertung.ofBool (x.gegenstand == .einzelneWohnungenOderGeschaeftsraeume && !x.erwerberGemeinnuetzig && !t.angebotGelegt)
+    if x.erwerberGemeinnuetzig || t.angebotGelegt then .nein
+    else match x.gegenstand with
+      | .einzelneWohnungenOderGeschaeftsraeume => .ja
+      | .bautenUndAnlagen => t.mitBautenWohnungenUebertragen
+      | .einOderAbstellplaetze => .nein
   | _ => .nein
 
 /-- § 10a Abs 2: Ergebnis. -/
@@ -261,18 +272,32 @@ inductive Versagung where
   | jedenfallsZuUntersagen
   /-- Abs 2 verlangt keine Versagung; daraus folgt keine Pflicht zur Zustimmung. -/
   | nichtNachAbs2
+  /-- Die Vereinbarung braucht keine Zustimmung nach Abs 1 oder 1a, also auch keine Versagung. -/
+  | nichtAnwendbar
   | offen
   deriving DecidableEq, Repr
 
-/-- § 10a Abs 2 („ist jedenfalls zu untersagen, wenn“): hinreichende Gründe lit a bis d; ein feststehender Grund schlägt offene. Ohne
-    Grund sagt Abs 2 nichts über die Zustimmung.
+/-- Die Gründe des § 10a Abs 2 lit a bis d zusammen; ein feststehender Grund schlägt offene. -/
+def gruende (v : Vorgang) (l : Option LesartPlaetze) (t : Versagungstatsachen) : Wertung :=
+  Wertung.oder (grundA v t) (Wertung.oder (grundB v t) (Wertung.oder (grundC v l t) (grundD v t)))
+
+/-- § 10a Abs 2 („Die Zustimmung nach Abs. 1 und Abs. 1a ist jedenfalls zu untersagen, wenn“): zuerst, ob es überhaupt eine Zustimmung
+    braucht (`erfordernis`, mit der Ausnahme zum Nennwert); sonst nicht anwendbar. Steht das Erfordernis nicht fest, ist eine Versagung
+    offen. Ohne Grund sagt Abs 2 nichts über die Zustimmung.
 
     @key p10a/abs2/satz1 -/
-def versagung (v : Vorgang) (l : Option LesartPlaetze) (t : Versagungstatsachen) : Versagung :=
-  match Wertung.oder (grundA v t) (Wertung.oder (grundB v t) (Wertung.oder (grundC v l t) (grundD v t))) with
-  | .ja => .jedenfallsZuUntersagen
-  | .offen => .offen
-  | .nein => .nichtNachAbs2
+def versagung (v : Vorgang) (l : Option LesartPlaetze) (nennwertIstNutzungsvoraussetzung : Bool) (t : Versagungstatsachen) : Versagung :=
+  match erfordernis v l nennwertIstNutzungsvoraussetzung with
+  | .befreit | .nichtGeregelt => .nichtAnwendbar
+  | .erforderlich =>
+    match gruende v l t with
+    | .ja => .jedenfallsZuUntersagen
+    | .offen => .offen
+    | .nein => .nichtNachAbs2
+  | .offen =>
+    match gruende v l t with
+    | .nein => .nichtNachAbs2
+    | _ => .offen
 
 /-! ## § 10b: Sitzverlegung -/
 
@@ -357,30 +382,74 @@ theorem unwirksam_beispiele :
 
 /-- Abs 4 beidseitig: ohne Nachweis keine Eintragung nach lit a bis c; mit Nachweis folgt daraus allein nichts. -/
 theorem firmenbuch_beispiele :
-    eintragungZulaessig (.fusion true) none false = .nein ∧ eintragungZulaessig (.fusion true) none true = .offen ∧
-    eintragungZulaessig (.anteilserwerb .genossenschaft) none false = .offen ∧
-    eintragungZulaessig (.veraeusserung beispielVeraeusserung) none false = .offen := by decide
+    eintragungZulaessig (.fusion true) none false false = .nein ∧ eintragungZulaessig (.fusion true) none false true = .offen ∧
+    eintragungZulaessig (.anteilserwerb .aktiengesellschaft) none false false = .nein ∧
+    eintragungZulaessig (.anteilserwerb .aktiengesellschaft) none true false = .offen ∧
+    eintragungZulaessig (.anteilserwerb .genossenschaft) none false false = .offen ∧
+    eintragungZulaessig (.veraeusserung beispielVeraeusserung) none false false = .offen := by decide
 
 /-- Beispieltatsachen ohne Versagungsgrund. -/
 def ohneGrund : Versagungstatsachen :=
   { preisOderBewertungCent := 100, eingezahlteEinlagenCent := 100, anerkennungEntfaellt := .nein, entziehungEntsteht := .nein,
-    preisNach23Angemessen := .ja, angebotGelegt := true }
+    preisNach23Angemessen := .ja, angebotGelegt := true, mitBautenWohnungenUebertragen := .nein }
 
 /-- Jeder Versagungsgrund allein, beidseitig: ein Cent über den Einlagen; fehlendes Angebot; unangemessener Preis. -/
 theorem jeder_grund_allein :
-    versagung (.anteilserwerb .aktiengesellschaft) none ohneGrund = .nichtNachAbs2 ∧
-    versagung (.einbringung true) none ohneGrund = .nichtNachAbs2 ∧
-    versagung (.anteilserwerb .aktiengesellschaft) none { ohneGrund with preisOderBewertungCent := 101 } = .jedenfallsZuUntersagen ∧
-    versagung (.einbringung true) none { ohneGrund with anerkennungEntfaellt := .ja } = .jedenfallsZuUntersagen ∧
-    versagung (.einbringung true) none { ohneGrund with entziehungEntsteht := .ja } = .jedenfallsZuUntersagen ∧
-    versagung (.einbringung true) none { ohneGrund with entziehungEntsteht := .offen } = .offen ∧
-    versagung (.einbringung true) none { ohneGrund with entziehungEntsteht := .offen, preisOderBewertungCent := 101 } = .jedenfallsZuUntersagen ∧
-    versagung (.veraeusserung beispielVeraeusserung) none { ohneGrund with preisNach23Angemessen := .nein } = .jedenfallsZuUntersagen ∧
-    versagung (.veraeusserung beispielVeraeusserung) none { ohneGrund with angebotGelegt := false } = .jedenfallsZuUntersagen ∧
-    versagung (.veraeusserung beispielVeraeusserung) none ohneGrund = .nichtNachAbs2 ∧
-    versagung (.veraeusserung { beispielVeraeusserung with gegenstand := .einOderAbstellplaetze }) none
+    versagung (.anteilserwerb .aktiengesellschaft) none false ohneGrund = .nichtNachAbs2 ∧
+    versagung (.einbringung true) none false ohneGrund = .nichtNachAbs2 ∧
+    versagung (.anteilserwerb .aktiengesellschaft) none false { ohneGrund with preisOderBewertungCent := 101 } = .jedenfallsZuUntersagen ∧
+    versagung (.einbringung true) none false { ohneGrund with anerkennungEntfaellt := .ja } = .jedenfallsZuUntersagen ∧
+    versagung (.einbringung true) none false { ohneGrund with entziehungEntsteht := .ja } = .jedenfallsZuUntersagen ∧
+    versagung (.einbringung true) none false { ohneGrund with entziehungEntsteht := .offen } = .offen ∧
+    versagung (.einbringung true) none false { ohneGrund with entziehungEntsteht := .offen, preisOderBewertungCent := 101 } = .jedenfallsZuUntersagen ∧
+    versagung (.veraeusserung beispielVeraeusserung) none false { ohneGrund with preisNach23Angemessen := .nein } = .jedenfallsZuUntersagen ∧
+    versagung (.veraeusserung beispielVeraeusserung) none false { ohneGrund with angebotGelegt := false } = .jedenfallsZuUntersagen ∧
+    versagung (.veraeusserung beispielVeraeusserung) none false ohneGrund = .nichtNachAbs2 ∧
+    versagung (.veraeusserung { beispielVeraeusserung with gegenstand := .einOderAbstellplaetze }) none false
       { ohneGrund with preisNach23Angemessen := .nein } = .offen ∧
-    versagung (.fusion true) none { ohneGrund with preisOderBewertungCent := 200 } = .nichtNachAbs2 := by decide
+    versagung (.fusion true) none false { ohneGrund with preisOderBewertungCent := 200 } = .nichtNachAbs2 ∧
+    versagung (.veraeusserung { beispielVeraeusserung with gegenstand := .bautenUndAnlagen }) none false
+      { ohneGrund with angebotGelegt := false, mitBautenWohnungenUebertragen := .ja } = .jedenfallsZuUntersagen ∧
+    versagung (.veraeusserung { beispielVeraeusserung with gegenstand := .bautenUndAnlagen }) none false
+      { ohneGrund with angebotGelegt := false, mitBautenWohnungenUebertragen := .offen } = .offen ∧
+    versagung (.veraeusserung { beispielVeraeusserung with gegenstand := .bautenUndAnlagen }) none false
+      { ohneGrund with angebotGelegt := false } = .nichtNachAbs2 := by decide
+
+/-- Ohne Zustimmungserfordernis (Abs 3 oder nicht von Abs 1, 1a genannt) wird nach Abs 2 nie untersagt. -/
+theorem ohne_erfordernis_nie_untersagt (v : Vorgang) (l : Option LesartPlaetze) (n : Bool) (t : Versagungstatsachen)
+    (h : erfordernis v l n = .befreit ∨ erfordernis v l n = .nichtGeregelt) : versagung v l n t = .nichtAnwendbar := by
+  unfold versagung
+  cases h with
+  | inl h => rw [h]
+  | inr h => rw [h]
+
+/-- Eine Untersagung nach Abs 2 setzt das Zustimmungserfordernis voraus. -/
+theorem untersagung_nur_bei_erfordernis (v : Vorgang) (l : Option LesartPlaetze) (n : Bool) (t : Versagungstatsachen)
+    (h : versagung v l n t = .jedenfallsZuUntersagen) : erfordernis v l n = .erforderlich := by
+  unfold versagung at h
+  split at h
+  · cases h
+  · cases h
+  · assumption
+  · split at h <;> cases h
+
+/-- Steht das Erfordernis nicht fest, ist ein Grund offen (nicht untersagt), kein Grund bleibt „nicht nach Abs 2“; Abstellplätze fallen nicht
+    unter lit d. -/
+theorem versagung_erfordernis_offen :
+    versagung (.beteiligungsunternehmen .offen) none false { ohneGrund with preisOderBewertungCent := 101 } = .offen ∧
+    versagung (.beteiligungsunternehmen .offen) none false ohneGrund = .nichtNachAbs2 ∧
+    versagung (.veraeusserung { beispielVeraeusserung with gegenstand := .einOderAbstellplaetze }) (some .ohneSchwelle) false
+      { ohneGrund with angebotGelegt := false } = .nichtNachAbs2 := by decide
+
+/-- Genossenschaftsanteile, eine unvermietete Einzelwohnung unter der Schwelle und der befreite Erwerb: nicht anwendbar. -/
+theorem versagung_ohne_erfordernis_beispiele :
+    versagung (.anteilserwerb .genossenschaft) none false { ohneGrund with preisOderBewertungCent := 101 } = .nichtAnwendbar ∧
+    versagung (.veraeusserung { beispielVeraeusserung with anzahl := 1 }) none false { ohneGrund with angebotGelegt := false }
+      = .nichtAnwendbar ∧
+    versagung (.einbringung false) none false { ohneGrund with preisOderBewertungCent := 101 } = .nichtAnwendbar ∧
+    versagung (.beteiligungsunternehmen .nein) none false { ohneGrund with preisOderBewertungCent := 101 } = .nichtAnwendbar ∧
+    versagung (.anteilserwerb .aktiengesellschaft) none true { ohneGrund with preisOderBewertungCent := 101 } = .nichtAnwendbar := by
+  decide
 
 /-- § 10b Abs 1: beide Landesregierungen; im selben Land genügt die eine. -/
 theorem sitzverlegung_beispiele :

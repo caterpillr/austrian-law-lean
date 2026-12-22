@@ -217,7 +217,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 370 (56 T
 * **Keine Geldforderung (`keineGeldforderung370`):** §§ 370 bis 371a und 373 regeln dann nichts.
 * **§ 371a Satz 2 (`vorNachweis371a_ausgeschlossen`):** Vor dem Tag des Nachweises ist der Vollzug bei jedem Betrag ausgeschlossen.
 * **Herkunft des Titels (`herkunft370_beispiele`):** Ein Titel aus einem anderen Staat trägt weder § 370 noch § 371 noch § 373; bei § 371a bleibt es offen.
-* **Vollstreckbarkeit eines Titels nicht aus dem Inland (`vollstreckbar370_ausland`, `uebergang370_ausland`, `zulaessig372_ausland`):** Sie steht im Modell nie fest, weil die Vollstreckbarerklärung nicht gerechnet wird. Der Übergang in die Exekution zur Befriedigung und die Exekution nach § 372 bestehen für einen solchen Titel, auch einen deutschen, in der Sicht der Rechtsprechung daher nie.
+* **Vollstreckbarkeit eines Titels nicht aus dem Inland (`vollstreckbar370_ausland`, `uebergang370_ausland`, `zulaessig372_ausland`):** Sie steht im Modell nie fest, weil dieses Modul die Vollstreckbarkeit nach österreichischem Verfahrensrecht rechnet und die im Ursprungsstaat nicht kennt; ob eine Vollstreckbarerklärung nötig und zu erteilen ist, rechnet `Vollstreckbarerklaerung403`. Der Übergang in die Exekution zur Befriedigung und die Exekution nach § 372 bestehen für einen solchen Titel, auch einen deutschen, in der Sicht der Rechtsprechung daher nie.
 * **Alle vier Grundlagen (`erwirkbar370_beispiele`):** Jede trägt in einem Fall allein.
 
 **Annahmen:**
@@ -241,7 +241,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 370 (56 T
 
 * Die Zeit nach der Bewilligung (Bestand bei Änderung der Prozesslage, RS0004680 Satz 2, RS0004792), Pfandrang und Einstellung (RS0108055), die Aufschiebung nach § 372 (RS0110415) und die Rechtsmittel.
 * Die Höhe der Sicherheit nach § 371a (‚nach freiem Ermessen‘) und die Bewilligung der einzelnen Exekutionsmittel (§ 374, `Sicherungsexekution374`).
-* Die Vollstreckbarerklärung ausländischer Titel (§§ 403 ff) und die Fälle, in denen ein Titel ohne sie zu vollstrecken ist (§ 2 Abs 2, siehe `Exekutionstitel1.gleichstellung2`): `Herkunft370` unterscheidet sie nicht, die Vollstreckbarkeit eines Titels nicht aus dem Inland ist deshalb höchstens offen.
+* Die Vollstreckbarkeit eines ausländischen Titels im Ursprungsstaat. Ob er eine Vollstreckbarerklärung braucht und ob sie zu erteilen ist, steht in `Vollstreckbarerklaerung403` (§§ 403 ff); `Herkunft370` unterscheidet das nicht, die Vollstreckbarkeit eines Titels nicht aus dem Inland ist deshalb höchstens offen.
 * Unionsrecht, insbesondere ob die Verordnung (EU) Nr. 1215/2012 bei Titeln aus einem Mitgliedstaat Sicherungsmaßnahmen neben den §§ 370 ff zulässt: Der Text der Verordnung ist nicht gelesen.
 
 Alle Stellen der §§ 370 bis 373 sind in Definitionen zugeordnet; es gibt keine `@nicht-modelliert`-Stelle.
@@ -426,7 +426,7 @@ def akt370 : Stand370 → Option Akt1
   | .aufgehobenNachWiderspruch _ _ => none
   | .beseitigt => none
 
-/-- **§ 1 Z 1 bis 3, 6 und 8 mit §§ 370 und 371:** Ist der Titel schon vollstreckbar, sodass die Befriedigungsexekution möglich ist? Die Voraussetzung der Ziffer (`Exekutionstitel1.voraussetzung1`) und der Ablauf der Leistungsfrist. Ein beseitigter Titel ist nicht vollstreckbar. Ein Titel nicht aus dem Inland (auch ein deutscher: OGH RS0084564 sagt dazu nichts) ist höchstens ‚offen‘: Ob er für vollstreckbar erklärt ist oder das nicht braucht (§ 2 Abs 2), ist nicht modelliert.
+/-- **§ 1 Z 1 bis 3, 6 und 8 mit §§ 370 und 371:** Ist der Titel schon vollstreckbar, sodass die Befriedigungsexekution möglich ist? Die Voraussetzung der Ziffer (`Exekutionstitel1.voraussetzung1`) und der Ablauf der Leistungsfrist. Ein beseitigter Titel ist nicht vollstreckbar. Ein Titel nicht aus dem Inland (auch ein deutscher: OGH RS0084564 sagt dazu nichts) ist höchstens ‚offen‘: Ob er im Ursprungsstaat vollstreckbar und hier für vollstreckbar erklärt ist, liest die Funktion nicht (ob er die Erklärung braucht: `Vollstreckbarerklaerung403.bedarf403`).
     * Baustein für §§ 370 bis 372. -/
 def vollstreckbar370 (t : Titel370) : Wertung :=
   let v := match t.stand, akt370 t.stand with
