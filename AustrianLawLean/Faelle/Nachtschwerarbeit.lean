@@ -19,6 +19,8 @@ selbständige noch eine unselbständige Erwerbstätigkeit aus.
 Ist ihre Schicht Nachtschwerarbeit, welche Monate sind Nachtschwerarbeitsmonate, wie hoch ist der Beitrag, und hat sie
 Anspruch auf das Sonderruhegeld?
 
+Angenommen ist Arbeit ohne Pausen; Pausen sind nicht modelliert.
+
 ## Was der Fall zeigt
 
 * **Nachtschwerarbeit durch die Temperatur (`fall_nachtschwerarbeit`).** Die Schicht hat acht Nachtstunden, die

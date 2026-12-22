@@ -82,9 +82,11 @@ Ausübung einer der drei Freiheiten (je eine Wertung für lit a bis c). Abs 1 ne
 Österreich gegründeter Verband mit Sitz im Inland ist nicht über Abs 2 gleichgestellt (so beschreibt G 216/2018 die Rechtslage). Der
 Aufrufer setzt die Tatsache für ihn auf `false`; der Rechtserwerb „in Ausübung“ einer Freiheit
 ist keine Tatsache, die das Modell berechnen kann. (3) Ein Verband ohne Gründung und Sitz im Sinn des Abs 2 kann sich nur auf Abs 3 stützen.
-(4) Ein Verband mit „mindestens zur Hälfte“ ausländischer Beteiligung und Sitz im Inland gilt nach lit b als Ausländer, auch wenn die
-Ausländer EU-Bürger sind; ist er in Österreich gegründet, kommt nur `gleichstellungSonst` in Betracht (Annahme 2), ist er in einem anderen EU- oder
-EWR-Staat gegründet, auch die Freiheit nach Abs 2 (Abs 2 spricht von der juristischen Person selbst, nicht von ihren Gesellschaftern).
+(4) Lesart: In den Zählgrößen des § 2 Abs 7 lit b bis e sind „Ausländer“ nur
+Personen, die weder die österreichische Staatsbürgerschaft besitzen noch nach § 3 gleichgestellt sind; EU- und EWR-Bürger zählen nicht
+mit, weil § 3 Abs 1 sie „für den Geltungsbereich dieses Gesetzes den österreichischen Staatsbürgern“ gleichstellt (so stellt auch der
+Rechtssatz zu G 216/2018 auf Drittstaatsangehörige ab). Die Gegenlesart, nach der jeder ohne österreichische Staatsbürgerschaft mitzählt
+(§ 2 Abs 7 lit a), ist nicht modelliert. Der Aufrufer gibt die Zahl nach dieser Lesart an.
 
 ## Nicht modelliert
 
@@ -135,7 +137,8 @@ structure Gleichstellungsangaben where
   gleichstellungSonst : Wertung := .offen
   deriving DecidableEq, Repr
 
-/-- Der Erwerber eines Rechts (§ 2 Abs 7). Alle Zahlen sind Pflichtfelder (keine stillen Voreinstellungen). -/
+/-- Der Erwerber eines Rechts (§ 2 Abs 7). Alle Zahlen sind Pflichtfelder (keine stillen Voreinstellungen). Die ausländischen Einheiten
+    (`ausl…`) sind die von Personen, die weder Österreicher noch nach § 3 gleichgestellt sind (Lesart, Annahme 4). -/
 inductive Erwerber where
   /-- lit a: natürliche Person -/
   | natuerlichePerson (staat : Staatsangehoerigkeit)

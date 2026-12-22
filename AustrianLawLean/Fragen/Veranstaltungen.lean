@@ -71,7 +71,7 @@ open WrVG.Betrieb Grundlagen in
     zu Ende. Ist das erlaubt?
     **Antwort:** Nein, im Freien oder in Zelten müssen Veranstaltungen um 22 Uhr beendet sein (§ 24 Abs 1 Wr. VG); 22:00 Uhr ist noch
     in Ordnung. In Räumen gilt 2 Uhr. Angenommen ist, dass keine abweichende Sperrzeit festgelegt ist (§ 24 Abs 4 und 5; nicht modelliert), das
-    Fest keine Heurigenmusik ist (23 Uhr, am Freitag, Samstag und vor Feiertagen 23:30 Uhr) und vor 6 Uhr des folgenden Tages endet. -/
+    Fest keine Heurigenmusik ist (23 Uhr, an Freitagen und Samstagen 23:30 Uhr) und vor 6 Uhr des folgenden Tages endet. -/
 theorem frage_gartenfest_22_uhr :
     (sperrzeit .freies ohneSonderfall .werktag .werktag).eingehalten (Uhrzeit.um 22 30) = some false ∧
     (sperrzeit .freies ohneSonderfall .werktag .werktag).eingehalten (Uhrzeit.um 22 0) = some true := by

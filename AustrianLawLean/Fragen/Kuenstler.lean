@@ -55,8 +55,9 @@ open KSVFG.Anspruch in
     (§ 17 Abs 5 Z 3 und Abs 9 K-SVFG; das Modell rechnet die erste Lesart). -/
 theorem frage_nebentaetigkeit_halbjahr :
     untergrenzeErreicht geringfuegigkeit2026
-      { beispiel with kuenstlerisch := 0, nebentaetigkeit := 330660, monate := 6 } = true :=
-  nebentaetigkeit_allein_halbjahr _ _ (by decide) (by decide)
+      { beispiel with kuenstlerisch := 0, nebentaetigkeit := 330660, monate := 6 } = true ∧
+    min 330660 (untergrenzeMonate geringfuegigkeit2026 6 / 2) < untergrenzeMonate geringfuegigkeit2026 6 :=
+  deckel_andere_lesart
 
 /-! ## Höhe und Rückzahlung -/
 

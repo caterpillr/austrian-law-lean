@@ -103,13 +103,13 @@ Stellvertreters, der nach § 42 ZPO beurteilt; `"GebAG 1975 §19"` beim VwGH, 41
   die kleinste Zahl `n` mit Dauer ≤ 60 · `n`: Genau 60 Minuten sind eine Stunde, 61 Minuten zwei (`pauschale_grenze`).
 * **Konkreter Schaden unter der Pauschale (`zeit`):** Ob er anstelle der Pauschale verlangt werden kann, lässt das Modell offen (Wortlaut gegen VwGH Ra 2019/16/0081 »(höheren)«).
 * **Nächtigung zwischen Pauschbetrag und Dreifachem (`nachtigung_zwischen`):** Ist die Nächtigung unvermeidlich (wegen der Nachtzeit immer, § 15 Abs 1 Satz 2,
-  `nachtzeit_unvermeidlich`) und besteht kein Anspruch auf Schlafwagen oder Kabine, liegt der Ersatz zwischen dem Pauschbetrag und seinem Dreifachen
+  `nachtzeit_unvermeidlich``, ausgewiesen) und besteht kein Anspruch auf Schlafwagen oder Kabine, liegt der Ersatz zwischen dem Pauschbetrag und seinem Dreifachen
   (`nachtigung_grenzen`); sonst ist sie eine **Wertung**, der Betrag dann eine Spanne.
 * **Anspruch dem Grunde nach (`anspruch`):** Wer die Aussage verweigert, verliert den Anspruch nur, wenn die Verweigerung ungerechtfertigt ist (**Wertung**,
   Voreinstellung offen). Wer weder vernommen noch ohne sein Verschulden an der Vernehmung gehindert wurde, für den sagt § 4 Abs 1 nichts: Das Modell gibt
-  `offen`, nicht „nein“ (`anspruch_schweigen_offen`). Privat- und Subsidiarankläger haben nie Anspruch (`anspruch_privatankl_nein`).
+  `offen`, nicht „nein“ (`anspruch_schweigen_offen``, ausgewiesen). Privat- und Subsidiarankläger haben nie Anspruch (`anspruch_privatankl_nein``, ausgewiesen).
 * **Fahrtkosten anderer Beförderungsmittel als Spanne (`fahrtkosten`):** Die Voraussetzungen der Z 1, 3 und 4 sind **Wertungen**; solange offen, liegt der Ersatz
-  zwischen dem Fahrpreis des Massenmittels und den tatsächlichen Kosten (`fahrtkosten_spanne`).
+  zwischen dem Fahrpreis des Massenmittels und den tatsächlichen Kosten (`fahrtkosten_spanne``, ausgewiesen).
 
 **Annahmen:** (1) Geld in Cent, Zeit in ganzen Minuten seit Mitternacht (`Grundlagen.Uhrzeit`; „von 22 Uhr bis 6 Uhr“ schließt nach der Regel dieses
 Moduls beide Grenzen ein, das Gesetz sagt es nicht). (2) „Vor 7 Uhr“, „nach 14 Uhr“, „nach 19 Uhr“ sind strenge Vergleiche mit der vollen Stunde
@@ -369,8 +369,6 @@ inductive KeineZeit where
   | oeffentlichDienstlich
   /-- § 3 Abs 1 Z 2 und § 18 Abs 2: Ein Vermögensnachteil ist nicht bescheinigt. -/
   | nachteilNichtBescheinigt
-  /-- § 18 Abs 1 Z 2 und Abs 2: konkreter Schaden verlangt, aber nicht bescheinigt. -/
-  | schadenNichtBescheinigt
   deriving DecidableEq, Repr
 
 /-- Die Entschädigung für Zeitversäumnis. -/
@@ -388,7 +386,8 @@ inductive Zeitentschaedigung where
 
 /-- **Entschädigung für Zeitversäumnis** der Stufe `s` (§ 3 Abs 1 Z 2, Abs 2 Satz 2, § 18). Der öffentlich Bedienstete hat keinen Anspruch; ohne bescheinigten Nachteil
     keiner; sonst Pauschale je begonnene Stunde oder der bescheinigte Schaden (auf volle 10 Cent, § 20 Abs 3). Liegt der verlangte bescheinigte Schaden unter der
-    Pauschale, ist das Ergebnis `offen` (Lesartenstreit, siehe Kopf; verglichen wird der ungerundete Betrag). -/
+    Pauschale, ist das Ergebnis `offen`. Ist der verlangte Schaden nicht bescheinigt, bleibt es bei der Pauschale nach § 18 Abs 1 Z 1
+    („anstatt der Entschädigung nach Z 1“ setzt den bescheinigten Betrag voraus). (Lesartenstreit, siehe Kopf; verglichen wird der ungerundete Betrag). -/
 def zeit (s : Stufe) (l : ZeitLage) : Zeitentschaedigung :=
   if l.oeffentlichDienstlich then .keine .oeffentlichDienstlich
   else if !l.nachteilBescheinigt then .keine .nachteilNichtBescheinigt
@@ -399,7 +398,7 @@ def zeit (s : Stufe) (l : ZeitLage) : Zeitentschaedigung :=
     | .konkret =>
       match l.konkreterSchaden with
       | some c => if c < p then .offen (runde10 c) p else .konkret (runde10 c)
-      | none => .keine .schadenNichtBescheinigt
+      | none => .pauschale p
 
 /-- Das Produkt aus begonnenen Stunden und Stundensatz wächst mit der Dauer (für jede Stufe). -/
 theorem pauschale_monoton (s : Stufe) (a b : Nat) (h : a ≤ b) :
@@ -416,14 +415,14 @@ theorem pauschale_grenze :
 theorem zeit_beispiel_pauschale :
     zeit .ab2024 ⟨181, true, false, none, .pauschale⟩ = .pauschale 8240 := by decide
 
-/-- Alle Ausgänge von `zeit`: Pauschale, konkreter Schaden (auch genau in Höhe der Pauschale), offen unter der Pauschale, und jeder der drei Gründe,
-    nichts zu erhalten. Zwei Stunden ab 2024 sind 41,20 Euro. -/
+/-- Alle Ausgänge von `zeit`: Pauschale, konkreter Schaden (auch genau in Höhe der Pauschale), offen unter der Pauschale, die Pauschale bei nicht
+    bescheinigtem Betrag und beide Gründe, nichts zu erhalten. Zwei Stunden ab 2024 sind 41,20 Euro. -/
 theorem zeit_beispiele :
     zeit .ab2024 ⟨120, true, false, some 9000, .konkret⟩ = .konkret 9000 ∧
     zeit .ab2024 ⟨120, true, false, some 4120, .konkret⟩ = .konkret 4120 ∧
     zeit .ab2024 ⟨120, true, false, some 4110, .konkret⟩ = .offen 4110 4120 ∧
     zeit .ab2024 ⟨120, true, false, some 9005, .konkret⟩ = .konkret 9010 ∧
-    zeit .ab2024 ⟨120, true, false, none, .konkret⟩ = .keine .schadenNichtBescheinigt ∧
+    zeit .ab2024 ⟨120, true, false, none, .konkret⟩ = .pauschale 4120 ∧
     zeit .ab2024 ⟨120, false, false, none, .pauschale⟩ = .keine .nachteilNichtBescheinigt ∧
     zeit .ab2024 ⟨120, true, true, none, .pauschale⟩ = .keine .oeffentlichDienstlich := by
   decide
@@ -549,22 +548,23 @@ def auslandGrenze (s : Stufe) : Posten → Option Nat
   | .zeit => none
 
 /-- **§ 16:** Beweist der aus dem Ausland geladene Zeuge höhere Beträge (`bewiesen`) und bescheinigt er, dass sie seinen Lebensverhältnissen entsprechen
-    (`bescheinigt`), gebühren die höheren Kosten `kosten`, höchstens die Grenze je Posten. Sonst bleibt es bei den §§ 14 und 15: für die Nächtigung mit
-    bescheinigten Kosten nach § 15 Abs 2 (bis zum Dreifachen), sonst beim festen Betrag. `none` für Posten, die § 16 nicht nennt. -/
-def auslandBetrag (s : Stufe) (p : Posten) (bewiesen bescheinigt : Bool) (kosten : Nat) : Option Nat :=
+    (`lebensverhaeltnisse`), gebühren die höheren Kosten `kosten`, höchstens die Grenze je Posten. Sonst bleibt es bei den §§ 14 und 15: für die
+    Nächtigung mit bescheinigten (`kostenBescheinigt`) oder bewiesenen Kosten nach § 15 Abs 2 (bis zum Dreifachen), sonst beim festen Betrag.
+    `none` für Posten, die § 16 nicht nennt. -/
+def auslandBetrag (s : Stufe) (p : Posten) (bewiesen lebensverhaeltnisse kostenBescheinigt : Bool) (kosten : Nat) : Option Nat :=
   (auslandGrenze s p).map fun g =>
-    if bewiesen && bescheinigt then runde10 (max (betrag s p) (min kosten g))
-    else if p == .nacht && bescheinigt then nachtBetrag s (some kosten)
+    if bewiesen && lebensverhaeltnisse then runde10 (max (betrag s p) (min kosten g))
+    else if p == .nacht && (bewiesen || kostenBescheinigt) then nachtBetrag s (some kosten)
     else betrag s p
 
-/-- Beispiel (Stufe 2024): Frühstück höchstens 17,40, Nächtigung höchstens 108 Euro; ohne Beweis bleibt für die bescheinigte Nächtigung § 15 Abs 2
-    (höchstens 54 Euro), sonst der Betrag der §§ 14, 15. -/
+/-- Beispiel (Stufe 2024): Frühstück höchstens 17,40, Nächtigung höchstens 108 Euro; ohne Bescheinigung der Lebensverhältnisse bleibt für die
+    bewiesene oder bescheinigte Nächtigung § 15 Abs 2 (höchstens 54 Euro); die Lebensverhältnisse allein belegen keine Kosten. -/
 theorem ausland_grenzen_beispiel :
-    auslandBetrag .ab2024 .fruehstueck true true 2000 = some 1740 ∧ auslandBetrag .ab2024 .nacht true true 20000 = some 10800 ∧
-    auslandBetrag .ab2024 .nacht true true 5000 = some 5000 ∧ auslandBetrag .ab2024 .nacht false true 5000 = some 5000 ∧
-    auslandBetrag .ab2024 .nacht false true 20000 = some 5400 ∧ auslandBetrag .ab2024 .nacht true false 5000 = some 1800 ∧
-    auslandBetrag .ab2024 .fruehstueck false true 2000 = some 580 ∧ auslandBetrag .ab2024 .nacht true true 1000 = some 1800 ∧
-    auslandBetrag .ab2024 .zeit true true 5000 = none := by
+    auslandBetrag .ab2024 .fruehstueck true true false 2000 = some 1740 ∧ auslandBetrag .ab2024 .nacht true true false 20000 = some 10800 ∧
+    auslandBetrag .ab2024 .nacht true true false 5000 = some 5000 ∧ auslandBetrag .ab2024 .nacht false true true 5000 = some 5000 ∧
+    auslandBetrag .ab2024 .nacht false true true 20000 = some 5400 ∧ auslandBetrag .ab2024 .nacht false true false 20000 = some 1800 ∧
+    auslandBetrag .ab2024 .nacht true false false 5000 = some 5000 ∧ auslandBetrag .ab2024 .fruehstueck false true true 2000 = some 580 ∧
+    auslandBetrag .ab2024 .nacht true true false 1000 = some 1800 ∧ auslandBetrag .ab2024 .zeit true true true 5000 = none := by
   decide
 
 /-! ## Kilometergeld (§ 12 Abs 1) -/

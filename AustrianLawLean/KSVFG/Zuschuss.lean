@@ -47,13 +47,13 @@ Keine aus Rechtsprechung oder Materialien belegt.
   Grundbetrag; die Verordnung BGBl. II Nr. 446/2012 in der Fassung BGBl. II Nr. 372/2017 setzt seit 1. Jänner 2018 den Betrag
   1 896 Euro. Eine spätere Verordnung steht im RIS nicht (die Abfrage der Gesetzesnummer 20008136 liefert nur diese);
   das Modell nimmt 1 896 Euro als geltenden Wert 2026 (Lesart: keine neuere Verordnung gefunden).
-* **Der Zuschuss ist nie höher als die Beiträge, und die Pensionsversicherung geht vor (`summe_verteilung`, `pv_vorrang`):**
+* **Der Zuschuss ist nie höher als die Beiträge, und die Pensionsversicherung geht vor (`summe_verteilung`, `pv_vorrang``, ausgewiesen):**
   Die ersten Euro des Zuschusses decken die Pensionsversicherung, der Rest die Krankenversicherung und zuletzt die
   Unfallversicherung; zusammen höchstens so viel wie der Zuschussbetrag und so viel wie alle Beiträge. Beispiel: 1 896 Euro
   Zuschuss bei 1 500 Euro Pensionsversicherung und 600 Euro Krankenversicherung: 1 500 plus 396 Euro (`verteilung_beispiel`).
 * **Aliquote Kürzung je Monat (`aliquot_monate`):** Für ein halbes Jahr gebühren 948 Euro; für volle Monate des Ruhens gebührt
   nichts (§ 22a Abs 6): zwölf Monate Anspruch, drei Monate Ruhen ergeben 1 422 Euro (`ruhen_beispiel`).
-* **Rückzahlung höchstens in Höhe der Überschreitung (`rueckzahlung_obergrenze_le`):** Wer die Obergrenze um 500 Euro
+* **Rückzahlung höchstens in Höhe der Überschreitung (`rueckzahlung_obergrenze_le``, ausgewiesen):** Wer die Obergrenze um 500 Euro
   überschreitet, zahlt 500 Euro zurück, nicht den ganzen Zuschuss; bei genau der Obergrenze ist nichts zurückzuzahlen
   (`rueckzahlung_obergrenze_genau`).
 

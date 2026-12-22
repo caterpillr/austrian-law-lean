@@ -42,9 +42,10 @@ theorem taxi_dialyse : leistung ⟨false, true, false, false⟩ = .keinLeistungs
 /-! ## Gemeindebeitrag -/
 
 open TRDG.Kosten in
-/-- **Frage:** Unsere Gemeinde hat 2 000 Hauptwohnsitze und keine Nächtigungen, das Jahr hat 365 Tage. Die Gemeinde beginnt am
-    1. Juli 2026 mit dem neuen Rettungsdienst (Aufnahme am Tag 182). Zahlt sie in diesem Jahr den vollen Beitrag?
-    **Antwort:** Nein. Der Vollbetrag wären 8 000 Euro (800 000 Cent). Nach § 18 Abs 2 zahlt sie nur für den restlichen Teil des
+/-- **Frage:** Unsere Gemeinde hat 2 000 Hauptwohnsitze und keine Nächtigungen, das Jahr hat 365 Tage. Nach der Übergangsregel des § 18 wird
+    sie erst im Lauf des Jahres in den neuen Rettungsdienst aufgenommen (Tag 182). Zahlt sie in diesem Jahr den vollen Beitrag?
+    **Antwort:** Nein. Der Beitrag nach § 11 Abs 1 wären 8 000 Euro (800 000 Cent, ohne Wertsicherung nach Abs 4 und ohne den
+    zweiten Beitrag nach Abs 2). Nach § 18 Abs 2 zahlt sie nur für den restlichen Teil des
     Jahres; nach der Lesart des Modells sind das 184 Tage, also 403 287 Cent (4 032,87 Euro) abgeschnitten. Ob das Gesetz so
     rechnet, steht im Modell als Lesart. -/
 theorem gemeinde_start_juli :

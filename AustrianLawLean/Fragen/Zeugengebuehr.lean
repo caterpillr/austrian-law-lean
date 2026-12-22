@@ -40,10 +40,10 @@ theorem frage_naechtigung :
 
 open AustrianLawLean.GebAG.Zeuge in
 /-- **Frage:** Ich bin selbständig und habe 300 Euro Einkommen verloren. Kann ich den tatsächlichen Verlust statt der Pauschale verlangen?
-    **Antwort:** Ja, wenn du den Verlust bescheinigst und er höher ist als die Pauschale: Dann gebühren dir die 300 Euro statt der Pauschale (§ 18 Abs 1 Z 2 lit b GebAG; VwGH Ra 2019/16/0081 nennt ein Wahlrecht, das einen »(höheren)« konkreten Vermögensschaden voraussetzt); ohne Bescheinigung nicht. Liegt der Verlust unter der Pauschale, lässt das Modell die Wahl offen. -/
+    **Antwort:** Ja, wenn du den Verlust bescheinigst und er höher ist als die Pauschale: Dann gebühren dir die 300 Euro statt der Pauschale (§ 18 Abs 1 Z 2 lit b GebAG; VwGH Ra 2019/16/0081 nennt ein Wahlrecht, das einen »(höheren)« konkreten Vermögensschaden voraussetzt); ohne Bescheinigung des Betrags bleibt es bei der Pauschale. Liegt der Verlust unter der Pauschale, lässt das Modell die Wahl offen. -/
 theorem frage_konkreter_schaden :
     zeit .ab2024 ⟨240, true, false, some 30000, .konkret⟩ = .konkret 30000 ∧
-    zeit .ab2024 ⟨240, true, false, none, .konkret⟩ = .keine .schadenNichtBescheinigt ∧
+    zeit .ab2024 ⟨240, true, false, none, .konkret⟩ = .pauschale 8240 ∧
     zeit .ab2024 ⟨240, true, false, some 5000, .konkret⟩ = .offen 5000 8240 := by
   decide
 

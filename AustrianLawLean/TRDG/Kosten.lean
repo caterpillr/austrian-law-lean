@@ -29,8 +29,8 @@ ausgewertet.
 
 ## Befunde
 
-* **Ohne Nächtigungen hängt der Beitrag nicht von der Länge des Jahres ab** (`beitrag_ohne_naechtigung`): Jeder Hauptwohnsitz
-  kostet 4 Euro im Jahr, gleichgültig ob das Jahr 365 oder 366 Tage hat. Erst die Nächtigungen werden auf die Tageszahl
+* **Ohne Nächtigungen hängt der Beitrag nicht von der Länge des Jahres ab** (`beitrag_ohne_naechtigung``, ausgewiesen): Jeder Hauptwohnsitz
+  kostet 4 Euro im Jahr (Ausgangsbetrag von 2009; § 11 Abs 4 sichert ihn mit dem Verbraucherpreisindex wert, das ist nicht gerechnet), gleichgültig ob das Jahr 365 oder 366 Tage hat. Erst die Nächtigungen werden auf die Tageszahl
   umgelegt.
 * **Der Beitrag sinkt nie, wenn Einwohner oder Nächtigungen hinzukommen** (`beitrag_monoton_hauptwohnsitze`,
   `beitrag_monoton_naechtigungen`); die Monotonie gilt für die abgeschnittene Cent-Form (schwach: durch das Abschneiden
@@ -45,7 +45,7 @@ ausgewertet.
   die Tageszahl geteilt werden (EWG = Hauptwohnsitze + Nächtigungen / Tage). Das Modell rechnet so. Die andere grammatische
   Lesart, die ganze Summe durch die Tage zu teilen, ergäbe für 2 000 Hauptwohnsitze 8 000 Euro geteilt durch 365, also
   rund 22 Euro statt 8 000 Euro, und würde den Gemeindebeitrag auf einen Bruchteil des Sinnvollen drücken. Die Materialien
-  (ErläutRV, Landtag Tirol 318/2009) sind nicht geprüft; die Lesart ist offen und wird in der Übergabe benannt.
+  (ErläutRV, Landtag Tirol 318/2009) sind nicht geprüft; die Lesart ist offen und bleibt offen.
 * **Lesart (Rechnung):** Das Gesetz sagt nicht, ob und wie gerundet wird. Das Modell rechnet mit ganzen Cent und schneidet ab
   (`beitragGanzCent`); das ist eine Darstellung, kein Gesetzesbefehl.
 * **Lesart (aliquot):** Der aliquote Teil ist die Zahl der Tage von der Aufnahme bis zum Jahresende im Verhältnis zur

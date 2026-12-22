@@ -48,7 +48,7 @@ Abgefragt am 13. 12. 2026 (`ris.py judikatur "GebAG 1975 §19" --gericht Vwgh`: 
 * **Wer am Freitag, 11. 12. 2026 (zwei Wochen vor Weihnachten), vernommen wird, hat bis Montag, 28. 12. 2026 (`beispiel_weihnachten`):** Der 14. Tag (Freitag, 25. 12.) ist Feiertag;
   nach beiden Verschiebungsregeln rückt das Ende auf den Montag. Wer am Tag danach (Dienstag, 29. 12.) kommt, hat den Anspruch verloren (`rechtzeitig` = `nein`).
 * **Die Grenze ist scharf (`frist_grenze_werktag`):** Am letzten Tag ist der Antrag rechtzeitig, am Tag danach nicht mehr (Vernehmung Montag, 7. 12. 2026:
-  Montag, 21. 12. ja, Dienstag, 22. 12. nein). Für den Fall des § 16 (aus dem Ausland geladen) verdoppelt sich die Frist auf 28 Tage (`frist_vier_wochen`).
+  Montag, 21. 12. ja, Dienstag, 22. 12. nein). Für den Fall des § 16 (aus dem Ausland geladen) verdoppelt sich die Frist auf 28 Tage (`frist_vier_wochen``, ausgewiesen).
 * **Bis zum rechnerischen Ende rechtzeitig, nach dem spätesten Ende nicht (`rechtzeitig_bis_rechnerisch`, `rechtzeitig_nach_spaetestem`):** Bis zum rechnerischen Ende (Vernehmung + 14 bzw. 28 Tage) ist der
   Antrag rechtzeitig, was auch der Kalender sagt; nach dem spätesten möglichen Ende nie.
 * **Am 24. Dezember und am Karfreitag kann die Antwort offen sein (`ende_regeln_unterscheiden`, `beispiel_karfreitag`):** Die beiden Lesarten der Verschiebung

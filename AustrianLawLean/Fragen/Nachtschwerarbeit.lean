@@ -18,7 +18,7 @@ open NSchG.Begriffe in
     anfällt. Leiste ich Nachtarbeit im Sinn des Nachtschwerarbeitsgesetzes? Und wenn ich von 0:01 Uhr bis 6:01 Uhr arbeite?
     **Antwort:** Ja, von 22 bis 6 Uhr: Das sind acht Stunden zwischen 22 Uhr und 6 Uhr, verlangt sind mindestens sechs
     (Art. VII Abs. 1). Nein, von 0:01 bis 6:01 Uhr: Es sind nur 359 Minuten zwischen 22 Uhr und 6 Uhr, also eine Minute zu
-    wenig. -/
+    wenig. Angenommen ist Arbeit ohne Pausen (Pausen sind nicht modelliert). -/
 theorem frage_nachtarbeit_sechs_stunden :
     nachtarbeit (22 * 60) 480 .nein = .ja ∧ nachtarbeit 1 360 .nein = .nein := by
   decide +kernel

@@ -81,7 +81,7 @@ dieses Moduls:
   Wertungen (Lärm, Gefahrenpotenzial, Einordnung als einfacher Bau) offen sind (`anmeldepflicht_feststehend_schlaegt_offen`).
   Ist dagegen die Ausnahme nach § 2 Abs 1 und 2 offen, bleibt auch die Anmeldepflicht offen (`ausnahme_offen_laesst_anmeldung_offen`).
 * **Familienfeier ist nie anmeldepflichtig:** Nach § 1 Abs 3 ist sie „jedenfalls“ nicht öffentlich; deshalb fällt auch eine
-  Familienfeier mit 5 000 Gästen nicht unter das Gesetz (`nicht_oeffentlich_nie_anmeldepflichtig`).
+  Familienfeier mit 5 000 Gästen nicht unter das Gesetz (`nicht_oeffentlich_nie_anmeldepflichtig``, ausgewiesen).
 * **Anmelden und anzeigen schließen sich nur bei der Musik aus:** „nicht anmeldepflichtig“ steht nur in § 5 Z 1
   (`musik_nie_beide`, `anzeigepflicht_feststehend_nein`). Die Aufstellung bewilligter Anlagen und Spielapparate ist nach dem Wortlaut auch
   dann anzuzeigen, wenn die Veranstaltung anzumelden ist (im Modell an

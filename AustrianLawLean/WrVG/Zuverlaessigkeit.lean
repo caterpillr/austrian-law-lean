@@ -54,11 +54,11 @@ Rechtsprechungssatz in diesem Modul.
   keiner davon vorliegt, nicht, dass die Person zuverlässig ist.
 * **Z 2 ist dreiwertig:** Ob eine Übertretung „schwerwiegend“ ist, sagt das Gesetz nicht; das Modell nimmt es als Wertung je
   Übertretung. Mit drei sicher schwerwiegenden im Dreijahreszeitraum `ja`, auch wenn weitere offen sind
-  (`strafenGrund_feststehend`); reichen erst die offenen zu drei, `offen`; sonst `nein`.
+  (`strafenGrund_feststehend``, ausgewiesen); reichen erst die offenen zu drei, `offen`; sonst `nein`.
 * **Gerade noch drei Monate:** Eine Freiheitsstrafe von genau drei Monaten reicht nicht („übersteigenden“), drei Monate und ein Tag
   schon; ebenso 180 gegenüber 181 Tagessätzen (`grenze_verurteilung`).
 * **Nachsicht:** Eine nicht getilgte Verurteilung wegen eines Verbrechens schließt sie für jede Wertung aus
-  (`verbrechen_keine_nachsicht`). Fehlt der Antrag oder ist eine Wiederholung zu befürchten, besteht keine Pflicht zur Erteilung;
+  (`verbrechen_keine_nachsicht``, ausgewiesen). Fehlt der Antrag oder ist eine Wiederholung zu befürchten, besteht keine Pflicht zur Erteilung;
   mehr sagt § 9 Abs 1 dazu nicht.
 
 ## Nicht modelliert

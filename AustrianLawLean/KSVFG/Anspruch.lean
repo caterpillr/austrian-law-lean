@@ -59,10 +59,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abfragen im RIS am 13. 12. 2026: VwGH `ris.py judikatur "K-SVFG §17"`, `"KSVFG"`, `"Künstler-Sozialversicherungsfondsgesetz"`;
-Justiz `"KSVFG"`; BVwG `"Künstler-Sozialversicherungsfondsgesetz"` und `"KSVFG"`; VfGH `"KSVFG"`: jeweils 0 Treffer.
-Das heißt: im RIS unter diesen Schreibweisen nicht gefunden, nicht „es gibt keine“ (eine Volltextsuche nach
-Entscheidungen des BVwG gegen Bescheide des Fonds ist nicht erfolgt). Das Modell
+Abfragen im RIS am 13. 12. 2026 in den Rechtssätzen (VwGH `K-SVFG §17`, `KSVFG`, voller Titel; Justiz und VfGH `KSVFG`):
+0 Treffer. Entscheidungstexte des BVwG zu Bescheiden des Fonds gibt es (eine Volltextsuche findet Treffer, auch zu den §§ 17,
+19 und 23); sie sind nicht ausgewertet. Das Modell
 stützt sich daher nur auf den Gesetzestext; jede Rechenregel, die der Wortlaut nicht selbst ordnet, steht unten als Lesart.
 
 ## Spannungen
@@ -80,7 +79,7 @@ Keine aus Rechtsprechung oder Materialien belegt. Zu einem mutmaßlichen Fehler 
   Kalendermonat kein höheres Entgelt als 425,70 € (Anm. 1) gebührt.“ Das Modell liest den Verweis als den Monatsbetrag
   der Geringfügigkeitsgrenze (Lesart, in der Sache die frühere Ziffer 2, 2026: 551,10 Euro,
   `ASVG.Pflichtversicherung.grenze2026`); den Wortlaut ändert es nicht.
-* **Beide Grenzen hängen an einem Betrag (`untergrenze_obergrenze`):** Das Zwölffache der Geringfügigkeitsgrenze ist die
+* **Beide Grenzen hängen an einem Betrag (`untergrenze_obergrenze``, ausgewiesen):** Das Zwölffache der Geringfügigkeitsgrenze ist die
   Untergrenze (2026: 6 613,20 Euro), das 65-fache die Obergrenze der gesamten Einkünfte (2026: 35 821,50 Euro, je Kind
   plus das Sechsfache, 3 306,60 Euro).
 * **Eine Nebentätigkeit allein erreicht die Untergrenze eines vollen Kalenderjahres nie (`nebentaetigkeit_allein_volljahr`):** Sie zählt nur bis zur Hälfte
@@ -107,6 +106,8 @@ Ende rechtzeitig, bis zum verschobenen (Art 5 EuFrÜb, § 33 Abs 2 AVG) offen, d
 
 ## Nicht modelliert
 
+* **§ 30 Abs 8** (Übergangsrecht zur Neufassung des § 17 und Anrechnung früherer Zeiträume) ist nicht modelliert; die Aussagen gelten für
+  Kalenderjahre ab 2014 (Annahme). **§ 19 Abs 3** (Erlöschen des Anspruchs) ist nicht modelliert; das Feld `festgestellt` sagt darüber nichts.
 * Die Künstlereigenschaft selbst (§ 2 Abs 1), das Verfahren (§ 20, Gutachten der Kurien), Organe und Finanzierung des Fonds
   (§§ 3 bis 16), Mitwirkung der Sozialversicherungsträger und Abgabenbehörden (§§ 24, 25), Beihilfen in Notfällen (§ 25a ff.,
   Ermessen), Strafbestimmungen und Schlussbestimmungen.
@@ -192,7 +193,8 @@ def durchschnittErreicht (g a b c : Nat) : Bool :=
   decide (3 * untergrenze g ≤ a + b + c)
 
 /-- § 17 Abs 8 Satz 1 und 2: Die Mindesteinkünfte entfallen in den ersten fünf Kalenderjahren, in denen sie nicht
-    erreicht wurden (`frueherNichtErreicht`: Zahl der früheren solchen Jahre, vom Aufrufer gezählt), und in den
+    erreicht wurden (`frueherNichtErreicht`: Zahl der früheren solchen Jahre ohne 2020 bis 2022, für die Satz 2 „zusätzlich“ gilt; vom
+    Aufrufer gezählt), und in den
     Kalenderjahren 2020, 2021 und 2022. -/
 def entfaelltAbs8 (kalenderjahr frueherNichtErreicht : Nat) : Bool :=
   decide (frueherNichtErreicht < 5) || (decide (2020 ≤ kalenderjahr) && decide (kalenderjahr ≤ 2022))

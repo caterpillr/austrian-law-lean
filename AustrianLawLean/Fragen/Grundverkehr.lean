@@ -70,7 +70,7 @@ open AustrianLawLean.TGVG.Fristen in
     oder Genehmigung. Reicht es, ihn am Montag, dem 27. April 2026, bei der Grundverkehrsbehörde anzuzeigen?
     **Antwort:** Ja. Die acht Wochen des § 23 Abs 1 TGVG enden rechnerisch am 26. April 2026, einem Sonntag; nach § 33 Abs 2 AVG ebenso wie
     nach dem Europäischen Fristenübereinkommen (Art 5) zählt dann noch der Montag. Am 28. April wäre es zu spät. Gemeint ist der
-    Tag, an dem die Anzeige bei der Behörde einlangt; ob eine Aufgabe zur Post genügt, prüft das Modell nicht. -/
+    Tag, an dem die Anzeige bei der Behörde einlangt; ob eine Aufgabe zur Post genügt, prüft das Modell nicht. Bei Postaufgabe zählt der Aufgabetag (§ 33 Abs 3 AVG). -/
 theorem frage_anzeige_acht_wochen :
     anzeigeRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 4, 27⟩ = .ja ∧ anzeigeRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 4, 28⟩ = .nein := by
   decide +kernel

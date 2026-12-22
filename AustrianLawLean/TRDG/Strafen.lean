@@ -34,11 +34,11 @@ ausgewertet.
 
 ## Befunde
 
-* **Eine Übertretung setzt ein bejahtes Tatbestandsmerkmal voraus** (`strafbar_nur_bei_ja`): Eine Verwaltungsübertretung liegt nur
+* **Eine Übertretung setzt ein bejahtes Tatbestandsmerkmal voraus** (`strafbar_nur_bei_ja``, ausgewiesen): Eine Verwaltungsübertretung liegt nur
   vor, wenn das Merkmal (mutwillig, missbräuchlich oder beschädigt, verwechslungsfähig ohne Berechtigung) bejaht ist. Bei
   „nein“ liegt keine Übertretung vor; bei „offen“ bleibt das Ergebnis offen und wird nicht als straflos ausgegeben.
 * **Ein verneintes Merkmal ist kein Tatbestand, ein offenes bleibt offen** (`nein_kein_tatbestand`, `offen_bleibt_offen`).
-* **Der Versuch steht der Vollendung gleich** (`versuch_wie_vollendung`): Die Strafbarkeit des Versuchs (§ 17 Abs 3) ändert das
+* **Der Versuch steht der Vollendung gleich** (`versuch_wie_vollendung``, ausgewiesen): Die Strafbarkeit des Versuchs (§ 17 Abs 3) ändert das
   Ergebnis nicht.
 * **Der Strafrahmen ist eine harte Obergrenze** (`strafe_grenze`): 5 000 Euro sind zulässig, 5 000,01 Euro nicht. Die Untergrenze
   regelt das Gesetz nicht.

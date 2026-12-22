@@ -69,7 +69,7 @@ mit § 11; der Rechtssatz …L11 ist nicht gelesen), zur Frist des § 23 Abs 1 s
 
 * **Zehn Jahre, zwanzig bei Gewerbeerweiterung und gemeinnütziger Bauvereinigung (`frist_jahre_beispiele`):** Ist offen, ob die
   Voraussetzungen der lit a vorliegen (Eignung, Fläche, Nähe), steht die Dauer nicht fest; rechtzeitig ist eine Bebauung dann
-  jedenfalls innerhalb von zehn und zu spät jedenfalls nach 20 Jahren (`gewerbe_offen`).
+  innerhalb von zehn und zu spät nach 20 Jahren; `gewerbe_offen` zeigt das an drei Daten.
 * **Beginn mit der Anzeige, im Entwicklungsbereich erst mit der Widmung (`beginn_entwicklungsbereich`):** Liegt ein Grundstück im
   Entwicklungsbereich und fehlt die Widmung, läuft die Frist nicht (`none`); ist die Widmung früher als die Anzeige, zählt die Anzeige.
 * **Ein freier Tag am Fristende macht die Antwort nicht einfach:** Endet die Anzeigefrist an einem Sonntag, ist der Montag nach § 33
@@ -210,7 +210,8 @@ def vorlageRechtzeitig (rechtskraft : Datum) (v : Verfahren) (tag : Datum) : Opt
     Anzeigepflicht besteht. -/
 def anzeigeEnde (abschluss : Datum) : Datum := Datum.plusTage abschluss 56
 
-/-- Ist die Anzeige am Tag `tag` noch rechtzeitig? Offen, ob § 33 Abs 2 AVG oder Art 5 EuFrÜb gilt (Annahme 1). -/
+/-- Ist die Anzeige am Tag `tag` noch rechtzeitig? Offen, ob § 33 Abs 2 AVG oder Art 5 EuFrÜb gilt (Annahme 1). **Annahme:** Der Tag der Anzeige ist der Tag des
+    Einlangens oder, bei Postaufgabe, der Aufgabetag (§ 33 Abs 3 AVG rechnet den Postlauf nicht ein). -/
 def anzeigeRechtzeitig (abschluss tag : Datum) : Wertung := Fristende.rechtzeitigAvgOderArt5 (anzeigeEnde abschluss) tag
 
 /-! ## § 14: Vorbehaltsgemeinden -/

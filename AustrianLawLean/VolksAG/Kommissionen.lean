@@ -59,7 +59,7 @@ Abgefragt am 13. 12. 2026: `ris.py judikatur "VolksanwaltschaftsG §1"` beim VwG
   eine kollegiale Beschlussfassung (mit Stimmenmehrheit) erforderlich ist (vgl. § 1 Abs. 1 und 2 VolksanwaltschaftsG 1982), sondern auch
   an das Vorliegen gesetzlich normierter Abberufungsgründe«. Der Teil »gesetzlich normierte Abberufungsgründe« geht über den Wortlaut des
   § 12 Abs 4 hinaus, der nur sagt, die Volksanwaltschaft »kann« aus den drei Gründen abberufen (Rechtsprechungssatz, im Modell
-  getrennt vom Wortlaut geführt: `abberufungNachRechtssatz`; ob er nach der Novelle von 2021 unverändert gilt, ist nicht entschieden);
+  getrennt vom Wortlaut geführt: `abberufung`; ob er nach der Novelle von 2021 unverändert gilt, ist nicht entschieden);
   der Kollegialbeschluss steht seit der Novelle ausdrücklich im Gesetz (§ 1 Abs 2 Z 6).
   Dieselbe Entscheidung (`…J22`): »Zudem verfügen Kommissionsmitglieder über ein subjektiv-öffentliches Recht, nur bei Vorliegen der in
   § 12 Abs. 4 VolksanwaltschaftsG 1982 gesetzlich normierten Voraussetzungen abberufen zu werden«. Dazu **VwGH Ra 2020/03/0003, 25. 2. 2020**
@@ -87,7 +87,7 @@ insbesondere die Bestellung und die Abberufung der Mitglieder der Kommissionen, 
 Verwaltungsorgan tätig und hat in Ausübung der Befugnisse nach Art. 148h Abs. 3 B-VG einen Bescheid über die Abberufung der Revisionswerberin
 als Kommissionsmitglied zu erlassen.«
 
-**Modell:** Das Modell rechnet nur die Voraussetzungen der Abberufung (`abberufung` nach dem Wortlaut, `abberufungNachRechtssatz`), nicht ihre Rechtsnatur und nicht den Rechtsschutz.
+**Modell:** Das Modell rechnet nur die Voraussetzungen der Abberufung (`abberufung` nach der Rechtsprechung, `abberufungNurWortlaut` nach dem bloßen Wortlaut), nicht ihre Rechtsnatur und nicht den Rechtsschutz.
 Die Rechtssätze zur Bescheidqualität und zum Rechtsschutz (VwGH 2019, 2020; VfGH E7/2020) betreffen die Fassung vor dem Gesetz von 2021
 und sind hier nicht übernommen; ob der Rechtssatz, die Abberufung setze das Vorliegen der gesetzlich normierten Gründe voraus, danach fortgilt, ist nicht entschieden.
 
@@ -96,13 +96,14 @@ und sind hier nicht übernommen; ob der Rechtssatz, die Abberufung setze das Vor
 * Die 42 Mitglieder verlangt das Gesetz für alle Kommissionen zusammen, nicht je Kommission; sechs Kommissionen mit je sieben und sieben
   Kommissionen mit je sechs Mitgliedern genügen (`kommissionen_beispiele`; Wortlaut des § 12 Abs 1 Satz 2).
 * Ohne Kollegialbeschluss (§ 1 Abs 2 Z 6) oder ohne schriftliche Begründung ist die Abberufung nicht zulässig; mit beidem und einem der drei Gründe ist sie
-  zulässig. Ohne Grund sagt der Wortlaut („kann … 1. … 2. … 3.“) nicht ausdrücklich nein: Das Modell gibt `offen` (`abberufung`); nach dem Rechtssatz VwGH
-  Ro 2018/03/0009 zur Fassung vor 2021 wäre sie unzulässig (`abberufungNachRechtssatz`, `wortlaut_und_rechtssatz`).
+  zulässig. Ohne Grund sagt der Wortlaut („kann … 1. … 2. … 3.“) nicht ausdrücklich nein: Nach VwGH Ro 2018/03/0009 (zur Fassung vor
+  2021, Abs 4 seither im Wortlaut der Gründe gleich) ist sie unzulässig; dem folgt `abberufung`. Die Gegenlesart allein aus dem Wortlaut lässt sie
+  offen (`abberufungNurWortlaut`, `wortlaut_und_rechtssatz`).
 * Bei Stimmengleichheit in einer Kommission oder im Menschenrechtsbeirat entscheidet die Leiterin bzw. der Vorsitzende, sonst die
   Mehrheit (`stichentscheid_regel`, `stichentscheid_wirkt_nur_bei_gleichstand`).
 * Der Menschenrechtsbeirat hat 14 bindende Vorschläge der Ministerien und Organisationen für seine 14 weiteren Mitglieder; erklärt ein
   Land die Volksanwaltschaft für zuständig, kommen zwei Mitglieder, ein Vorschlag einer Organisation und einer der Länder, dazu
-  (`vorschlaege_gleich_weitere_mitglieder`). Mit dem Vorsitz, dem Stellvertreter und den Ersatzmitgliedern sind es 30 bzw. 34 Personen
+  (`vorschlaege_gleich_weitere_mitglieder``, ausgewiesen). Mit dem Vorsitz, dem Stellvertreter und den Ersatzmitgliedern sind es 30 bzw. 34 Personen
   (`beirat_personen_beispiele`).
 * Beschlussfähig ist der Menschenrechtsbeirat nur mit dem Vorsitz oder dem Stellvertreter und sieben weiteren Mitgliedern oder
   Ersatzmitgliedern, also mit mindestens acht Anwesenden (`beirat_mindestens_acht`; `beirat_beschlussfaehig_grenze`).
@@ -167,48 +168,48 @@ def grundVorhanden (wunsch : Bool) (g : Gruende) : Wertung :=
 def formalia (kollegialbeschluss : Ausgang) (schriftlichBegruendet : Bool) : Bool :=
   decide (kollegialbeschluss = .angenommen) && schriftlichBegruendet
 
-/-- § 12 Abs 4 VAG nach dem **Wortlaut** („kann … abberufen, 1. … 2. … 3.“): Fehlen die Formalia, `nein`; liegt ein Grund vor, `ja`; liegt keiner
+/-- Gegenlesart: § 12 Abs 4 VAG nach dem **bloßen Wortlaut** („kann … abberufen, 1. … 2. … 3.“): Fehlen die Formalia, `nein`; liegt ein Grund vor, `ja`; liegt keiner
     vor, sagt der Wortlaut nicht ausdrücklich „nur dann“: `offen`. -/
-def abberufung (kollegialbeschluss : Ausgang) (schriftlichBegruendet wunsch : Bool) (g : Gruende) : Wertung :=
+def abberufungNurWortlaut (kollegialbeschluss : Ausgang) (schriftlichBegruendet wunsch : Bool) (g : Gruende) : Wertung :=
   Wertung.und (Wertung.ofBool (formalia kollegialbeschluss schriftlichBegruendet)) (Wertung.oder (grundVorhanden wunsch g) .offen)
 
-/-- **Rechtsprechungssatz** (VwGH Ro 2018/03/0009, `ECLI:AT:VWGH:2019:RO2018030009.J22`, zur Fassung vor 2021): Die Abberufung setzt neben dem
+/-- **Hauptantwort, Rechtsprechungssatz** (VwGH Ro 2018/03/0009, `ECLI:AT:VWGH:2019:RO2018030009.J22`, zur Fassung vor 2021): Die Abberufung setzt neben dem
     Beschluss auch das Vorliegen der gesetzlich normierten Abberufungsgründe voraus. -/
-def abberufungNachRechtssatz (kollegialbeschluss : Ausgang) (schriftlichBegruendet wunsch : Bool) (g : Gruende) : Wertung :=
+def abberufung (kollegialbeschluss : Ausgang) (schriftlichBegruendet wunsch : Bool) (g : Gruende) : Wertung :=
   Wertung.und (Wertung.ofBool (formalia kollegialbeschluss schriftlichBegruendet)) (grundVorhanden wunsch g)
 
 /-- Feststehend schlägt offen: Fehlt der Beschluss oder die schriftliche Begründung, ist die Abberufung nach beiden Lesarten `nein`, was auch
     die Gründe ergeben. -/
 theorem abberufung_mangel_schlaegt_offen (a : Ausgang) (b w : Bool) (g : Gruende) (h : formalia a b = false) :
-    abberufung a b w g = .nein ∧ abberufungNachRechtssatz a b w g = .nein := by
+    abberufungNurWortlaut a b w g = .nein ∧ abberufung a b w g = .nein := by
   constructor
-  · unfold abberufung; rw [h]; cases Wertung.oder (grundVorhanden w g) .offen <;> rfl
-  · unfold abberufungNachRechtssatz; rw [h]; cases grundVorhanden w g <;> rfl
+  · unfold abberufungNurWortlaut; rw [h]; cases Wertung.oder (grundVorhanden w g) .offen <;> rfl
+  · unfold abberufung; rw [h]; cases grundVorhanden w g <;> rfl
 
-/-- Die beiden Lesarten unterscheiden sich nur ohne Grund: Ist ein Grund sicher gegeben, sagen beide `ja`; sind alle verneint, sagt der
+/-- Beispiele: Die beiden Lesarten unterscheiden sich dort ohne Grund; Ist ein Grund sicher gegeben, sagen beide `ja`; sind alle verneint, sagt der
     Wortlaut `offen` und der Rechtssatz `nein`. -/
 theorem wortlaut_und_rechtssatz :
+    abberufungNurWortlaut .angenommen true false (.ja, .nein, .nein, .nein) = .ja ∧
     abberufung .angenommen true false (.ja, .nein, .nein, .nein) = .ja ∧
-    abberufungNachRechtssatz .angenommen true false (.ja, .nein, .nein, .nein) = .ja ∧
-    abberufung .angenommen true false (.nein, .nein, .nein, .nein) = .offen ∧
-    abberufungNachRechtssatz .angenommen true false (.nein, .nein, .nein, .nein) = .nein ∧
-    abberufung .angenommen true true (.nein, .nein, .nein, .nein) = .ja ∧
-    abberufung .abgelehnt true true (.ja, .ja, .ja, .ja) = .nein ∧
-    abberufung .angenommen false true (.ja, .ja, .ja, .ja) = .nein := by
+    abberufungNurWortlaut .angenommen true false (.nein, .nein, .nein, .nein) = .offen ∧
+    abberufung .angenommen true false (.nein, .nein, .nein, .nein) = .nein ∧
+    abberufungNurWortlaut .angenommen true true (.nein, .nein, .nein, .nein) = .ja ∧
+    abberufungNurWortlaut .abgelehnt true true (.ja, .ja, .ja, .ja) = .nein ∧
+    abberufungNurWortlaut .angenommen false true (.ja, .ja, .ja, .ja) = .nein := by
   decide
 
 /-- Monotonie des Rechtssatzes: Wird eine Wertung der Gründe entschieden, entscheidet sich das Ergebnis nur im Sinn der Verfeinerung. -/
-theorem abberufungNachRechtssatz_monoton (a : Ausgang) (b w : Bool) : Monoton (abberufungNachRechtssatz a b w) := by
+theorem abberufung_monoton (a : Ausgang) (b w : Bool) : Monoton (abberufung a b w) := by
   intro x y h
-  unfold abberufungNachRechtssatz grundVorhanden
+  unfold abberufung grundVorhanden
   exact Wertung.und_mono (Wertung.verfeinert_refl _)
     (Wertung.oder_mono (Wertung.verfeinert_refl _)
       (Wertung.oder_mono h.1 (Wertung.oder_mono h.2.1 (Wertung.oder_mono h.2.2.1 h.2.2.2))))
 
 /-- Monotonie der Wortlaut-Lesart. -/
-theorem abberufung_monoton (a : Ausgang) (b w : Bool) : Monoton (abberufung a b w) := by
+theorem abberufungNurWortlaut_monoton (a : Ausgang) (b w : Bool) : Monoton (abberufungNurWortlaut a b w) := by
   intro x y h
-  unfold abberufung grundVorhanden
+  unfold abberufungNurWortlaut grundVorhanden
   exact Wertung.und_mono (Wertung.verfeinert_refl _)
     (Wertung.oder_mono (Wertung.oder_mono (Wertung.verfeinert_refl _)
       (Wertung.oder_mono h.1 (Wertung.oder_mono h.2.1 (Wertung.oder_mono h.2.2.1 h.2.2.2))))
