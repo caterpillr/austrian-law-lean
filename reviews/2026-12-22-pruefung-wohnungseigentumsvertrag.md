@@ -134,3 +134,7 @@ Zusätzlich: `klauselText` gibt den Wortlaut der fünf Vertragspunkte samt ‚ge
 Lean-Wert aus (neue Felder: Tage, Gäste, Durchmesser, Maße); auf der Seite als eigener Abschnitt
 ‚So könnten die Klauseln lauten‘ (`site/build.py`: optionaler Abschnitt `klauseln`). Die Seite zeigt die zwei Ebenen
 der Kurzzeitvermietung als Tabelle.
+
+## Gate
+
+Volles Gate am 22. 12. 2026 auf 2d075973 (main bis ddee7386, zusammen mit PR #1252 und PR #1253): alle 18 Prüfungen grün, samt Negativkontrollen.
