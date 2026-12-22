@@ -39,7 +39,7 @@ Zitate (wörtlich, RIS):
 
 Abgefragt im RIS: Judikatur ‚Grundverkehr‘ bei Vwgh (0 Treffer, Stand 20. 12. 2026). Bei Lvwg zwei Treffer zum Suchbegriff
 ‚Grundverkehr‘; der gelesene erste betrifft § 17 Abs 5 GVG Stmk 1993 (Verwaltungsabgabe), der zweite ist nicht gelesen.
-Keine Entscheidung zu den modellierten Bestimmungen gefunden.
+Keine Entscheidung zu den modellierten Bestimmungen gefunden. OGH und VfGH nicht abgefragt.
 
 ## Befunde
 
@@ -62,13 +62,17 @@ Keine Entscheidung zu den modellierten Bestimmungen gefunden.
   Abweichung `offen` (`beispiel_zwei_interessen`).
 * **Lesart (Familienausnahme):** „übertragen werden“ erfasst die Übertragung des Eigentums, nicht die Verpachtung. Für
   Fruchtnießung, Bauwerk auf fremdem Grund und sonstige Überlassung bleibt die Ausnahme `offen`.
+* **Offen gelassen (unbefristete Pacht):** Ob sie „mehr als 20 Jahre“ dauert, sagt § 5 Abs 1 Z 4 nicht.
 * **Lesart (Antragsfrist „binnen einem Monat“):** Die Frist endet am gleichen Tag des Folgemonats (`Datum.plusMonate`, bei
   kürzerem Monat an dessen letztem Tag). Ob das Ende an einem freien Tag nach § 33 Abs 2 AVG auf den nächsten Werktag
   rückt, bleibt offen (`rechtzeitigMitOderOhneVerschiebung`).
 
 ## Nicht modelliert
 
-* § 2 und § 3 (Begriffe, Katastralgemeinden, Verordnung): Eingaben `landForstlich` und `imGeltungsbereich`.
+* § 3 (Katastralgemeinden, Verordnung), § 4 (persönlicher Geltungsbereich) und § 4a (Begriffe): Eingaben
+  `imGeltungsbereich`, `inlaenderOderGleichgestellt` und `landForstlich`. Außerhalb des Geltungsbereichs gibt das Modell
+  kein Ergebnis; die Regeln für andere Ausländer und für Erwerbe von Todes wegen sind nicht modelliert. Jedes `Geschaeft`
+  ist ein Rechtsgeschäft unter Lebenden.
 * § 6 Abs 1 Z 1, 2 und 4: nur als Tatsachen; § 6 Abs 2 und 3 (Bestätigung der Behörde, Antrag): nicht modelliert.
 * § 7 Abs 2 und 3 (Inhalt des Antrags, Bewirtschaftungskonzept): nicht modelliert.
 * § 8 Abs 1 (Begriff Landwirt, allgemeine Interessen, Glaubhaftmachung): Wertungen.
@@ -105,7 +109,7 @@ inductive Art where
 
 /-- Dauer einer Pacht: befristet in vollen Jahren und restlichen Tagen, oder unbefristet. -/
 inductive Pachtdauer where
-  /-- Befristet: volle Jahre und zusätzliche Tage. -/
+  /-- Befristet: volle Jahre und zusätzliche Tage (weniger als ein Jahr). -/
   | befristet (jahre tage : Nat)
   /-- Auf unbestimmte Zeit. -/
   | unbefristet
@@ -136,10 +140,12 @@ structure Geschaeft where
   flaecheM2 : Nat
   /-- Pachtdauer (§ 5 Abs 1 Z 4). -/
   pachtdauer : Pachtdauer
-  /-- Land- oder forstwirtschaftliches Grundstück (§ 2). -/
+  /-- Land- oder forstwirtschaftliches Grundstück (§ 4a Z 1). -/
   landForstlich : Bool
   /-- Abschnitt anwendbar, insbesondere keine ausgenommene Katastralgemeinde (§ 3). -/
   imGeltungsbereich : Bool
+  /-- § 4: Inländerin oder gleichgestellte Ausländerin (Rechte aus AEUV oder EWR-Abkommen). -/
+  inlaenderOderGleichgestellt : Bool
   /-- § 5 Abs 1 Z 5: die Nutzung beeinträchtigt die land- und forstwirtschaftliche Nutzung oder schließt sie aus. -/
   nutzungBeeintraechtigt : Wertung
   /-- § 6 Abs 1 Z 1: für Zwecke der öffentlichen Verwaltung oder des öffentlichen Verkehrs bestimmt. -/
@@ -155,7 +161,7 @@ structure Geschaeft where
 
 /-- Tatbestand des § 5 Abs 1. -/
 def genehmigungspflichtTatbestand (g : Geschaeft) : Wertung :=
-  und (ofBool (g.landForstlich && g.imGeltungsbereich)) <| match g.art with
+  und (ofBool g.landForstlich) <| match g.art with
     | .eigentum | .fruchtniessung | .bauwerk => ja
     | .verpachtung => und (ofBool (decide (g.flaecheM2 > 20000))) g.pachtdauer.mehrAls20Jahre
     | .sonstige => g.nutzungBeeintraechtigt
@@ -175,9 +181,12 @@ def kleinflaechenausnahme (g : Geschaeft) : Bool :=
 def freistellung (g : Geschaeft) : Bool :=
   g.verwaltungOderVerkehr || g.bodenreform || g.trennstueckOderAnlage || kleinflaechenausnahme g
 
-/-- Genehmigungspflicht: Tatbestand des § 5 ohne die Ausnahmen des § 6 Abs 1. -/
-def genehmigungspflicht (g : Geschaeft) : Wertung :=
-  und (genehmigungspflichtTatbestand g) (und (nicht (familienausnahme g)) (ofBool (!freistellung g)))
+/-- Genehmigungspflicht: Tatbestand des § 5 ohne die Ausnahmen des § 6 Abs 1. `none`, wenn der Abschnitt nicht gilt
+    (§§ 3 und 4): dann sagt das Modell nichts. -/
+def genehmigungspflicht (g : Geschaeft) : Option Wertung :=
+  if g.imGeltungsbereich && g.inlaenderOderGleichgestellt then
+    some (und (genehmigungspflichtTatbestand g) (und (nicht (familienausnahme g)) (ofBool (!freistellung g))))
+  else none
 
 /-- Wesentliche Bedeutung (§ 8 Abs 5): mindestens 2 ha und mehr als ein Drittel der zuletzt bewirtschafteten
     landwirtschaftlichen Flächen ohne Almflächen. -/
@@ -198,7 +207,9 @@ structure Pruefung where
   keinLandwirtMeldet : Wertung := offen
   /-- § 8 Abs 4: in den letzten 10 Jahren im Rahmen desselben Betriebs in Pacht bewirtschaftet. -/
   zehnJahrePacht : Wertung := offen
-  /-- § 8 Abs 4 und 5: Fläche der Grundstücke in Quadratmetern. -/
+  /-- § 8 Abs 4: es sind landwirtschaftliche Grundstücke eines landwirtschaftlichen Betriebs (nicht etwa Wald). -/
+  landwirtschaftlicheGrundstuecke : Bool
+  /-- § 8 Abs 4 und 5: Fläche der Grundstücke in Quadratmetern (Almflächen zählen beim Drittel nicht mit). -/
   pachtflaecheM2 : Nat
   /-- § 8 Abs 5: zuletzt bewirtschaftete landwirtschaftliche Flächen des Pächterbetriebs ohne Almflächen. -/
   betriebM2 : Nat
@@ -225,7 +236,7 @@ def abs1 (p : Pruefung) : Wertung :=
 
 /-- Die Merkmale des § 8 Abs 4 mit Abs 5. -/
 def pachtfall (p : Pruefung) : Wertung :=
-  und (und (und (und p.zehnJahrePacht (ofBool (wesentlich p.pachtflaecheM2 p.betriebM2))) p.zusicherung)
+  und (und (und (und (und (ofBool p.landwirtschaftlicheGrundstuecke) p.zehnJahrePacht) (ofBool (wesentlich p.pachtflaecheM2 p.betriebM2))) p.zusicherung)
     (ofBool (decide (p.zusicherungJahre ≥ 10)))) p.paechterErklaert
 
 /-- Ob nach § 8 zu genehmigen ist. Die Bestimmung nennt nur Gründe für die Genehmigung: liegt keiner vor, ist das Ergebnis
@@ -236,26 +247,29 @@ def genehmigung (p : Pruefung) : Option Wertung :=
   | .offen => some offen
   | .nein => none
 
-/-- Antragsfrist des § 7 Abs 1 (Zählweise und Verschiebung: siehe Lesarten im Dateikopf). -/
-def antragsfrist (vertrag eingang : Datum) : Wertung :=
-  rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate vertrag 1) eingang
+/-- Antragsfrist des § 7 Abs 1 (Zählweise und Verschiebung: siehe Lesarten im Dateikopf). `einbringung` ist der Tag, der
+    für die Rechtzeitigkeit zählt: bei Postversand der Tag der Aufgabe, weil der Postlauf nicht in die Frist eingerechnet
+    wird (§ 33 Abs 3 AVG). -/
+def antragsfrist (vertrag einbringung : Datum) : Wertung :=
+  rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate vertrag 1) einbringung
 
 /-! ## Sätze -/
 
 /-- **Pacht:** genau dann nach dem Tatbestand genehmigungspflichtig, wenn alle vier Voraussetzungen vorliegen. -/
 theorem verpachtung_pflicht_gdw (g : Geschaeft) (h : g.art = .verpachtung) :
     genehmigungspflichtTatbestand g = ja ↔
-      g.landForstlich = true ∧ g.imGeltungsbereich = true ∧ 20000 < g.flaecheM2 ∧ g.pachtdauer.mehrAls20Jahre = ja := by
+      g.landForstlich = true ∧ 20000 < g.flaecheM2 ∧ g.pachtdauer.mehrAls20Jahre = ja := by
   unfold genehmigungspflichtTatbestand
   rw [h]
   dsimp only
-  cases g.landForstlich <;> cases g.imGeltungsbereich <;> cases g.pachtdauer.mehrAls20Jahre <;>
+  cases g.landForstlich <;> cases g.pachtdauer.mehrAls20Jahre <;>
     by_cases hf : 20000 < g.flaecheM2 <;> simp [und, ofBool, hf]
 
 /-- Die aus Tatsachen entschiedenen Ausnahmen schließen die Pflicht aus. -/
-theorem freistellung_schliesst_pflicht_aus (g : Geschaeft) (h : freistellung g = true) : genehmigungspflicht g = nein := by
+theorem freistellung_schliesst_pflicht_aus (g : Geschaeft) (h : freistellung g = true)
+    (hg : (g.imGeltungsbereich && g.inlaenderOderGleichgestellt) = true) : genehmigungspflicht g = some nein := by
   unfold genehmigungspflicht
-  rw [h]
+  simp only [hg, ite_true, h]
   cases genehmigungspflichtTatbestand g <;> cases familienausnahme g <;> rfl
 
 /-- Sind die Merkmale des § 8 Abs 4 festgestellt, ist zu genehmigen, was immer zu Abs 1 gilt. -/
@@ -282,6 +296,7 @@ theorem z1_ohne_landwirt_nein (p : Pruefung) (h : p.landwirt = nein) : abs1Z1 p 
 /-- Eigentum an 6 000 m² zwischen Fremden. -/
 def beispielKauf : Geschaeft :=
   { art := .eigentum, flaecheM2 := 6000, pachtdauer := .befristet 0 0, landForstlich := true, imGeltungsbereich := true,
+    inlaenderOderGleichgestellt := true,
     nutzungBeeintraechtigt := nein, verwaltungOderVerkehr := false, bodenreform := false, trennstueckOderAnlage := false,
     verhaeltnis := .keines, vorerwerbeM2 := 0 }
 
@@ -297,24 +312,24 @@ def beispielPachtGrenze : Geschaeft :=
   { beispielKauf with art := .verpachtung, flaecheM2 := 20000, pachtdauer := .befristet 20 0 }
 
 theorem beispiel_pacht_grenzen :
-    genehmigungspflicht beispielPachtGrenze = nein ∧
-    genehmigungspflicht { beispielPachtGrenze with flaecheM2 := 20001 } = nein ∧
-    genehmigungspflicht { beispielPachtGrenze with pachtdauer := .befristet 20 1 } = nein ∧
-    genehmigungspflicht { beispielPachtGrenze with pachtdauer := .befristet 20 1, flaecheM2 := 20001 } = ja ∧
-    genehmigungspflicht { beispielPachtGrenze with pachtdauer := .unbefristet, flaecheM2 := 20001 } = offen := by
+    genehmigungspflicht beispielPachtGrenze = some nein ∧
+    genehmigungspflicht { beispielPachtGrenze with flaecheM2 := 20001 } = some nein ∧
+    genehmigungspflicht { beispielPachtGrenze with pachtdauer := .befristet 20 1 } = some nein ∧
+    genehmigungspflicht { beispielPachtGrenze with pachtdauer := .befristet 20 1, flaecheM2 := 20001 } = some ja ∧
+    genehmigungspflicht { beispielPachtGrenze with pachtdauer := .unbefristet, flaecheM2 := 20001 } = some offen := by
   decide
 
-theorem beispiel_verpachtung_familie : genehmigungspflicht beispielVerpachtungVerwandt = ja := by decide
+theorem beispiel_verpachtung_familie : genehmigungspflicht beispielVerpachtungVerwandt = some ja := by decide
 
-theorem beispiel_kind_frei : genehmigungspflicht beispielKind = nein := by decide
+theorem beispiel_kind_frei : genehmigungspflicht beispielKind = some nein := by decide
 
 /-- Fruchtnießung für ein Kind: ob das ein „Übertragen“ ist, bleibt offen. -/
-theorem beispiel_kind_fruchtniessung : genehmigungspflicht { beispielKind with art := .fruchtniessung } = offen := by decide
+theorem beispiel_kind_fruchtniessung : genehmigungspflicht { beispielKind with art := .fruchtniessung } = some offen := by decide
 
 /-- 3 000 m² Gesamtausmaß sind frei, 3 001 m² nicht. -/
 theorem beispiel_gesamtausmass_grenze :
-    genehmigungspflicht { beispielKauf with flaecheM2 := 2000, vorerwerbeM2 := 1000 } = nein ∧
-    genehmigungspflicht { beispielKauf with flaecheM2 := 2000, vorerwerbeM2 := 1001 } = ja := by decide
+    genehmigungspflicht { beispielKauf with flaecheM2 := 2000, vorerwerbeM2 := 1000 } = some nein ∧
+    genehmigungspflicht { beispielKauf with flaecheM2 := 2000, vorerwerbeM2 := 1001 } = some ja := by decide
 
 /-- Genau 2 ha genügen für die wesentliche Bedeutung, genau ein Drittel nicht. -/
 theorem beispiel_wesentlich :
@@ -323,7 +338,7 @@ theorem beispiel_wesentlich :
 /-- Eine Landwirtin, die die Merkmale der Z 1 erfüllt; kein Pachtfall. -/
 def muster : Pruefung :=
   { landwirt := ja, ordnungsgemaess := ja, bauernstandNichtWidersprochen := ja, grundbesitzNichtWidersprochen := ja,
-    keinLandwirtMeldet := nein, zehnJahrePacht := nein, pachtflaecheM2 := 30000, betriebM2 := 60000, zusicherung := ja,
+    keinLandwirtMeldet := nein, zehnJahrePacht := nein, landwirtschaftlicheGrundstuecke := true, pachtflaecheM2 := 30000, betriebM2 := 60000, zusicherung := ja,
     zusicherungJahre := 10, paechterErklaert := ja }
 
 /-- Ohne Landwirtin, mit allen Merkmalen des § 8 Abs 4. -/
@@ -337,6 +352,24 @@ theorem beispiel_landwirt_offen : genehmigung { muster with landwirt := offen } 
 theorem beispiel_zwei_interessen : abs1Z1 { muster with bauernstandNichtWidersprochen := nein } = offen := by decide
 
 theorem beispiel_pachtausnahme : genehmigung pachtVorlage = some ja := pachtfall_traegt _ (by decide)
+
+/-- Verpachteter Wald ist kein Fall des § 8 Abs 4. -/
+theorem beispiel_wald : genehmigung { pachtVorlage with landwirtschaftlicheGrundstuecke := false } = none := by decide
+
+/-- Z 2 allein: keine Landwirtin, niemand meldet sich. -/
+theorem beispiel_z2 : genehmigung { muster with landwirt := nein, keinLandwirtMeldet := ja } = some ja := by decide
+
+/-- Sonstige Überlassung hängt an der Beeinträchtigung; die Ausnahmen Z 1, 2, 4 schließen die Pflicht aus. -/
+theorem beispiel_sonstige_und_freistellungen :
+    genehmigungspflicht { beispielKauf with art := .sonstige } = some nein ∧
+    genehmigungspflicht { beispielKauf with art := .sonstige, nutzungBeeintraechtigt := ja } = some ja ∧
+    genehmigungspflicht { beispielKauf with verwaltungOderVerkehr := true } = some nein ∧
+    genehmigungspflicht { beispielKauf with bodenreform := true } = some nein ∧
+    genehmigungspflicht { beispielKauf with trennstueckOderAnlage := true } = some nein := by decide
+
+/-- Für andere Ausländer gilt der Abschnitt nicht: keine Aussage. -/
+theorem beispiel_auslaender : genehmigungspflicht { beispielKauf with inlaenderOderGleichgestellt := false } = none := by
+  decide
 
 /-- Neun Jahre Zusicherung genügen nicht; dann sagt § 8 nichts. -/
 theorem beispiel_nicht_geregelt : genehmigung { pachtVorlage with zusicherungJahre := 9 } = none :=

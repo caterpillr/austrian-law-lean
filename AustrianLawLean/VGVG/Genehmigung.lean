@@ -40,11 +40,13 @@ Zitate (wörtlich, RIS):
 
 ## Rechtsprechung
 
-Abgefragt im RIS: Judikatur ‚Grundverkehr‘ bei Vwgh (0 Treffer, Stand 20. 12. 2026); Lvwg und Vfgh nicht abgefragt.
+Abgefragt im RIS: Judikatur ‚Grundverkehr‘ bei Vwgh (0 Treffer, Stand 20. 12. 2026); Lvwg, Vfgh und OGH nicht abgefragt.
 Keine Entscheidung zu §§ 4 bis 8 VGVG gefunden.
 
 ## Befunde
 
+* `beispiel_ausnahme9` und `gleichgestellt_frei`: Die Fälle des § 9 Abs 1 (Familie; unbebaute Grundstücke bis 300 m² bei
+  bewilligter Teilung) und die Gleichstellung nach § 3 nehmen die Genehmigungspflicht weg.
 * `ausschluss_gdw` und `ausschluss_macht_nein`: Jeder festgestellte Fall des § 6 Abs 2 lit a bis g macht die
   Voraussetzungen des § 6 `nein`, was immer zu Abs 1 festgestellt ist.
 * `litA_ohne_ausnahme_einig`: Steht fest, dass ein Betrieb mit Wohnsitz in Frage kommt, führen beide Lesarten der lit a zum
@@ -71,8 +73,9 @@ Keine Entscheidung zu §§ 4 bis 8 VGVG gefunden.
 
 ## Nicht modelliert
 
-* § 1 (Ziel, Anwendungsbereich) und § 2 (Begriffe: Landwirt, Ausländer, Baugrundstück): Eingaben oder vorausgesetzt. §§ 7
-  und 8 gelten nur für Ausländer im Sinne des § 2; das Modell setzt das voraus.
+* § 9 Abs 1 lit c bis k nur als Wertung `andere`; § 9 Abs 2 (Erwerb von Todes wegen durch andere Personen) nicht modelliert.
+* § 1 (Ziel, Anwendungsbereich, Eisenbahnbuch) und § 2 (Begriffe: Landwirt, Ausländer, Baugrundstück): Eingaben oder
+  vorausgesetzt. §§ 7 und 8 gelten nur für Ausländer im Sinne des § 2; das Modell setzt das voraus.
 * § 4 Abs 1 lit f (Rechte an juristischen Personen) und die Verordnung nach Abs 2 selbst (nur als Tatsache
   `verordnungPacht`).
 * § 5 (Bekanntmachung, Mitteilung des Landwirts, Fristen): nicht modelliert.
@@ -108,11 +111,37 @@ inductive Recht4 where
   | ferien
   deriving DecidableEq, Repr
 
-/-- Genehmigungspflicht nach § 4: die Rechte des Abs 1 an land- oder forstwirtschaftlichen Grundstücken; die Pacht
-    einzelner Grundstücke nur bei landwirtschaftlichen und nur, wenn eine Verordnung nach Abs 2 sie erfasst. -/
-def genehmigungspflicht4 (landForstlich landwirtschaftlich verordnungPacht : Bool) : Recht4 → Bool
-  | .pachtGrundstueck => landForstlich && landwirtschaftlich && verordnungPacht
-  | _ => landForstlich
+/-- Die Tatsachen für die Ausnahmen des § 9 Abs 1. -/
+structure Ausnahme where
+  /-- lit a oder b: Verwandtschaft oder Schwägerschaft in gerader Linie, Geschwister (samt Ehegatten und eingetragenen
+      Partnern), Onkel oder Tante und Neffe oder Nichte als gesetzliche Erben, Ehegatten und eingetragene Partner (auch nach
+      Auflösung im Rahmen der Aufteilung). -/
+  familie : Bool
+  /-- lit l: land- oder forstwirtschaftliches Grundstück. -/
+  landForstlich : Bool
+  /-- lit l: unbebaut. -/
+  unbebaut : Bool
+  /-- lit l: Ausmaß in Quadratmetern (höchstens 300). -/
+  flaecheM2 : Nat
+  /-- lit l: die für die Teilung nach dem Raumplanungsgesetz erforderliche Bewilligung ist erteilt. -/
+  teilungBewilligt : Bool
+  /-- Liegt ein Fall der lit c bis k vor? -/
+  andere : Wertung
+
+/-- § 9 Abs 1: ob der Rechtserwerb keiner Genehmigung bedarf. lit l gilt nur beim Eigentum. -/
+def ausnahme9 (eigentum : Bool) (a : Ausnahme) : Wertung :=
+  oder (ofBool (a.familie || (eigentum && a.landForstlich && a.unbebaut && decide (a.flaecheM2 ≤ 300) && a.teilungBewilligt)))
+    a.andere
+
+/-- Genehmigungspflicht nach § 4 ohne die Ausnahmen des § 9 Abs 1: die Rechte des Abs 1 an land- oder forstwirtschaftlichen
+    Grundstücken (lit d nur landwirtschaftliche Betriebe); die Pacht einzelner Grundstücke nur bei landwirtschaftlichen und
+    nur, wenn eine Verordnung nach Abs 2 sie erfasst. -/
+def genehmigungspflicht4 (recht : Recht4) (landwirtschaftlich verordnungPacht : Bool) (a : Ausnahme) : Wertung :=
+  let tatbestand := a.landForstlich && match recht with
+    | .pachtBetrieb => landwirtschaftlich
+    | .pachtGrundstueck => landwirtschaftlich && verordnungPacht
+    | _ => true
+  und (ofBool tatbestand) (nicht (ausnahme9 (decide (recht = .eigentum)) a))
 
 /-- Art des Erwerbs durch einen Ausländer nach § 7 Abs 1. -/
 inductive Recht7 where
@@ -149,9 +178,13 @@ structure Auslaender where
   glaeubigerKiOderVersicherung : Bool
   /-- lit f: es findet nur die Vormerkung der Erwirkung des Pfandrechts statt. -/
   nurVormerkung : Bool
+  /-- § 3: nach Unionsrecht oder Staatsvertrag wie ein Inländer zu behandeln. -/
+  gleichgestellt : Wertung
+  /-- § 9 Abs 1: die Tatsachen der Ausnahmen. -/
+  ausnahme : Ausnahme
 
-/-- Genehmigungspflicht nach § 7 Abs 1. Beim Pfandrecht `offen`, wo die beiden Lesarten der lit f abweichen. -/
-def auslaenderPflicht (a : Auslaender) : Wertung :=
+/-- Tatbestand des § 7 Abs 1. Beim Pfandrecht `offen`, wo die beiden Lesarten der lit f abweichen. -/
+def auslaenderTatbestand (a : Auslaender) : Wertung :=
   match a.recht with
   | .eigentum | .baurecht | .gebrauchFruchtWohnung => ja
   | .bestand | .nutzungRaeume => ofBool (!a.wohnbedarf)
@@ -159,6 +192,11 @@ def auslaenderPflicht (a : Auslaender) : Wertung :=
   | .pfandrecht =>
       sichtBool (!a.glaeubigerKiOderVersicherung || !a.nurVormerkung)
         (!a.glaeubigerKiOderVersicherung && !a.nurVormerkung)
+
+/-- Genehmigungspflicht nach § 7 Abs 1: Tatbestand, keine Gleichstellung (§ 3) und keine Ausnahme (§ 9 Abs 1). -/
+def auslaenderPflicht (a : Auslaender) : Wertung :=
+  und (auslaenderTatbestand a)
+    (und (nicht a.gleichgestellt) (nicht (ausnahme9 (decide (a.recht = .eigentum)) a.ausnahme)))
 
 /-- Die Beurteilungen zu § 6 Abs 1 und Abs 2. Jedes Merkmal eine Wertung, Voreinstellung nur `offen`. -/
 structure Pruefung where
@@ -218,7 +256,8 @@ def litA (p : Pruefung) : Wertung :=
     (oder (und p.bauernstandInteresse (und p.selbstBewirtschaftet p.wohnsitzImBetrieb))
       (und p.kommtNichtInFrage p.nichtWiderspruchGesund))
 
-/-- § 6 Abs 1: lit a oder lit c (landwirtschaftlich), lit b oder lit c (forstwirtschaftlich). -/
+/-- § 6 Abs 1: lit a oder lit c (landwirtschaftlich), lit b oder lit c (forstwirtschaftlich). Ohne den zweiten Teil der
+    lit c (Land, Gemeinde: keine Interessenabwägung), für solche Erwerber ist ein `nein` nicht verlässlich. -/
 def grundVoraussetzung (art : GrundArt) (p : Pruefung) : Wertung :=
   let c := und p.zweckOeffentlich (nicht p.bisherigeNutzungUeberwiegt)
   match art with
@@ -230,13 +269,13 @@ def voraussetzung6 (art : GrundArt) (zuFerienzwecken : Bool) (p : Pruefung) : We
   und (und (grundVoraussetzung art p) (nicht (ausschluss p)))
     (if zuFerienzwecken then p.ferienNutzungZulaessig else ja)
 
-/-- Voraussetzungen des § 8 Abs 1 für den Erwerb durch einen Ausländer. Soweit Staatsverträge entgegenstehen (Abs 2), ist
-    Abs 1 nicht anzuwenden (`none`). -/
-def auslaender8 (staatsvertrag : Wertung) (landForstlich unbebautesBauland erklaerungBeigelegt : Bool)
+/-- Voraussetzungen des § 8 Abs 1 für den Erwerb durch einen Ausländer. Bei Gleichstellung (§ 3) gelten die Regeln über den
+    Ausländergrunderwerb nicht, und soweit Staatsverträge entgegenstehen (§ 8 Abs 2), ist Abs 1 nicht anzuwenden (`none`). -/
+def auslaender8 (gleichgestellt staatsvertrag : Wertung) (landForstlich unbebautesBauland erklaerungBeigelegt : Bool)
     (vor6 staatspolitischUnbeeintraechtigt interesseAmErwerb : Wertung) : Option Wertung :=
   let v := und (und (if landForstlich then vor6 else ja) (ofBool (!unbebautesBauland || erklaerungBeigelegt)))
     (und staatspolitischUnbeeintraechtigt interesseAmErwerb)
-  match staatsvertrag with
+  match oder gleichgestellt staatsvertrag with
   | .ja => none
   | .nein => some v
   | .offen => some offen
@@ -267,36 +306,57 @@ theorem litA_ohne_ausnahme_einig (p : Pruefung) (h : p.kommtNichtInFrage = nein)
   cases p.bauernstandInteresse <;> cases p.selbstBewirtschaftet <;> cases p.wohnsitzImBetrieb <;>
     cases p.nichtWiderspruchGesund <;> rfl
 
-/-- **Pfandrecht:** `offen` genau dann, wenn genau eines der beiden Merkmale zutrifft. -/
+/-- **Pfandrecht:** Der Tatbestand ist `offen` genau dann, wenn genau eines der beiden Merkmale zutrifft. -/
 theorem pfand_offen_gdw (a : Auslaender) (h : a.recht = .pfandrecht) :
-    auslaenderPflicht a = offen ↔ a.glaeubigerKiOderVersicherung ≠ a.nurVormerkung := by
-  unfold auslaenderPflicht
+    auslaenderTatbestand a = offen ↔ a.glaeubigerKiOderVersicherung ≠ a.nurVormerkung := by
+  unfold auslaenderTatbestand
   rw [h]
   dsimp only
   cases a.glaeubigerKiOderVersicherung <;> cases a.nurVormerkung <;> decide
 
-/-- Staatsvertrag: § 8 Abs 1 ist nicht anzuwenden. -/
-theorem auslaender8_vertrag (l b e : Bool) (v s i : Wertung) : auslaender8 ja l b e v s i = none := rfl
+/-- Wer gleichgestellt ist (§ 3), braucht die Genehmigung nach § 7 nicht. -/
+theorem gleichgestellt_frei (a : Auslaender) (h : a.gleichgestellt = ja) : auslaenderPflicht a = nein := by
+  unfold auslaenderPflicht
+  rw [h]
+  cases auslaenderTatbestand a <;> cases nicht (ausnahme9 (decide (a.recht = .eigentum)) a.ausnahme) <;> rfl
 
-/-- **Ohne Staatsvertrag** sind die Voraussetzungen genau dann erfüllt, wenn lit a bis d erfüllt sind. -/
+/-- Staatsvertrag: § 8 Abs 1 ist nicht anzuwenden. -/
+theorem auslaender8_vertrag (g : Wertung) (l b e : Bool) (v s i : Wertung) : auslaender8 g ja l b e v s i = none := by
+  cases g <;> rfl
+
+/-- **Ohne Gleichstellung und Staatsvertrag** sind die Voraussetzungen genau dann erfüllt, wenn lit a bis d erfüllt sind. -/
 theorem auslaender8_ja_gdw (l b e : Bool) (v s i : Wertung) :
-    auslaender8 nein l b e v s i = some ja ↔
+    auslaender8 nein nein l b e v s i = some ja ↔
       (l = true → v = ja) ∧ (b = true → e = true) ∧ s = ja ∧ i = ja := by
   cases l <;> cases b <;> cases e <;> cases v <;> cases s <;> cases i <;> decide
 
 /-! ## Nicht-Leerheit: Beispiele auf beiden Seiten -/
 
+/-- Zwischen Fremden, 5 000 m², kein Fall des § 9. -/
+def keineAusnahme : Ausnahme :=
+  { familie := false, landForstlich := true, unbebaut := true, flaecheM2 := 5000, teilungBewilligt := false, andere := nein }
+
 theorem beispiel_pflicht4 :
-    genehmigungspflicht4 true true false .eigentum = true ∧ genehmigungspflicht4 false true false .eigentum = false ∧
-    genehmigungspflicht4 true true false .pachtBetrieb = true ∧
-    genehmigungspflicht4 true true false .pachtGrundstueck = false ∧
-    genehmigungspflicht4 true true true .pachtGrundstueck = true ∧
-    genehmigungspflicht4 true false true .pachtGrundstueck = false := by decide
+    genehmigungspflicht4 .eigentum true false keineAusnahme = ja ∧
+    genehmigungspflicht4 .eigentum true false { keineAusnahme with landForstlich := false } = nein ∧
+    genehmigungspflicht4 .pachtBetrieb true false keineAusnahme = ja ∧
+    genehmigungspflicht4 .pachtBetrieb false false keineAusnahme = nein ∧
+    genehmigungspflicht4 .pachtGrundstueck true false keineAusnahme = nein ∧
+    genehmigungspflicht4 .pachtGrundstueck true true keineAusnahme = ja ∧
+    genehmigungspflicht4 .pachtGrundstueck false true keineAusnahme = nein := by decide
+
+/-- § 9 Abs 1: Familie ist frei; 300 m² mit bewilligter Teilung sind frei, 301 m² nicht. -/
+theorem beispiel_ausnahme9 :
+    genehmigungspflicht4 .eigentum true false { keineAusnahme with familie := true } = nein ∧
+    genehmigungspflicht4 .eigentum true false { keineAusnahme with flaecheM2 := 300, teilungBewilligt := true } = nein ∧
+    genehmigungspflicht4 .eigentum true false { keineAusnahme with flaecheM2 := 301, teilungBewilligt := true } = ja ∧
+    genehmigungspflicht4 .eigentum true false { keineAusnahme with andere := offen } = offen := by decide
 
 /-- Ein Pfandrecht einer Bank, das einverleibt wird. -/
 def pfandBank : Auslaender :=
   { recht := .pfandrecht, wohnbedarf := false, fuehrtZuUeberwiegend := false, grundvermoegenVorarlberg := false,
-    jahreSeitErwerb := 0, glaeubigerKiOderVersicherung := true, nurVormerkung := false }
+    jahreSeitErwerb := 0, glaeubigerKiOderVersicherung := true, nurVormerkung := false, gleichgestellt := nein,
+    ausnahme := keineAusnahme }
 
 theorem beispiel_pfand :
     auslaenderPflicht pfandBank = offen ∧
@@ -340,6 +400,11 @@ theorem beispiel_grossgrund_ausschluss :
     voraussetzung6 .landwirtschaftlich false { beispielLandwirt with grossgrundOderJagd := ja } = nein :=
   ausschluss_macht_nein _ _ _ (by decide)
 
+/-- Allein über lit c: öffentlicher Zweck ohne Interesse am Bauernstand. -/
+theorem beispiel_litC :
+    voraussetzung6 .landwirtschaftlich false
+      { beispielLandwirt with bauernstandInteresse := nein, zweckOeffentlich := ja } = ja := by decide
+
 theorem beispiel_ferien : voraussetzung6 .landwirtschaftlich true beispielLandwirt = nein := by decide
 
 /-- Ohne Interesse am Bauernstand, aber mit dem Ausnahmeteil: die Lesarten gehen auseinander. -/
@@ -347,8 +412,9 @@ theorem beispiel_litA_abhaengig :
     litA { beispielLandwirt with bauernstandInteresse := nein, kommtNichtInFrage := ja } = offen := by decide
 
 theorem beispiel_ausl8 :
-    auslaender8 nein true false false ja ja ja = some ja ∧
-    auslaender8 nein false true false ja ja ja = some nein ∧
-    auslaender8 offen true false false ja ja ja = some offen := by decide
+    auslaender8 nein nein true false false ja ja ja = some ja ∧
+    auslaender8 nein nein false true false ja ja ja = some nein ∧
+    auslaender8 nein offen true false false ja ja ja = some offen ∧
+    auslaender8 ja nein true false false ja ja ja = none := by decide
 
 end AustrianLawLean.VGVG.Genehmigung

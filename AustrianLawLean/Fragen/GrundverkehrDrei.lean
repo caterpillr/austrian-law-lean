@@ -42,15 +42,16 @@ def pacht21Jahre : Geschaeft :=
 
 open AustrianLawLean.StmkGVG.Genehmigung in
 /-- **Frage:** Ich verpachte in der Steiermark 3 Hektar Ackerland für 21 Jahre an eine fremde Person. Brauche ich eine
-    Genehmigung? (Angenommen: keine ausgenommene Katastralgemeinde, kein Fall des § 6.)
+    Genehmigung? (Angenommen: Vertrag unter Lebenden, ich bin Inländerin, keine ausgenommene
+    Katastralgemeinde, kein Fall des § 6.)
     **Antwort:** Ja, bei mehr als 2 ha und mehr als 20 Jahren (§ 5 Abs 1 Z 4 StGVG). -/
-theorem frage_stmk_pacht : genehmigungspflicht pacht21Jahre = AustrianLawLean.Grundlagen.Wertung.Wertung.ja := by decide
+theorem frage_stmk_pacht : genehmigungspflicht pacht21Jahre = some ja := by decide
 
 open AustrianLawLean.StmkGVG.Genehmigung in
 /-- **Frage:** Ich verpachte in der Steiermark genau 2 Hektar für genau 20 Jahre. Brauche ich eine Genehmigung nach § 5
-    Abs 1 Z 4?
+    Abs 1 Z 4? (Angenommen: Geltungsbereich eröffnet.)
     **Antwort:** Nein. Genau 20 000 m² und genau 20 Jahre sind nicht „mehr als“. -/
-theorem frage_stmk_pacht_grenze : genehmigungspflicht beispielPachtGrenze = nein := by decide
+theorem frage_stmk_pacht_grenze : genehmigungspflicht beispielPachtGrenze = some nein := by decide
 
 open AustrianLawLean.StmkGVG.Genehmigung in
 /-- **Frage:** Ich habe in der Steiermark am 10. März 2027 einen genehmigungspflichtigen Kaufvertrag geschlossen. Ist ein
@@ -62,10 +63,11 @@ theorem frage_stmk_antrag : antragsfrist { jahr := 2027, monat := 3, tag := 10 }
 
 open AustrianLawLean.VGVG.Genehmigung in
 /-- **Frage:** Meine Nachbarin, die keine Landwirtin ist, kauft einen landwirtschaftlichen Acker in Vorarlberg. Braucht der
-    Kauf eine grundverkehrsbehördliche Genehmigung?
+    Kauf eine grundverkehrsbehördliche Genehmigung? (Angenommen: kein Fall des § 9, also etwa keine Verwandtschaft und nicht
+    höchstens 300 m².)
     **Antwort:** Ja. Der Verkehr mit land- oder forstwirtschaftlichen Grundstücken bedarf ihrer, wenn er das Eigentum zum
     Gegenstand hat (§ 4 Abs 1 lit a VGVG); ob die Erwerberin Landwirtin ist, spielt dafür keine Rolle. -/
-theorem frage_vbg_nachbar : genehmigungspflicht4 true true false .eigentum = true := by decide
+theorem frage_vbg_nachbar : genehmigungspflicht4 .eigentum true false keineAusnahme = ja := by decide
 
 open AustrianLawLean.VGVG.Genehmigung in
 /-- **Frage:** Eine Person, die Ausländerin im Sinne des § 2 VGVG ist, mietet in Vorarlberg eine Wohnung, die ständig ihren
@@ -74,7 +76,7 @@ open AustrianLawLean.VGVG.Genehmigung in
 theorem frage_vbg_wohnbedarf : auslaenderPflicht wohnungMiete = nein := by decide
 
 open AustrianLawLean.VGVG.Genehmigung in
-/-- **Frage:** Eine Bank, die Ausländerin im Sinne des § 2 VGVG ist, lässt ein Pfandrecht an einem Grundstück in Vorarlberg
+/-- **Frage:** Eine Bank aus einem Drittstaat, die Ausländerin im Sinne des § 2 VGVG und nicht nach § 3 gleichgestellt ist, lässt ein Pfandrecht an einem Grundstück in Vorarlberg
     einverleiben (nicht bloß vormerken). Braucht das eine Genehmigung?
     **Antwort:** Offen. Der Halbsatz in § 7 Abs 1 lit f („oder nicht nur die Vormerkung …“) lässt zwei Lesarten zu. -/
 theorem frage_vbg_pfand : auslaenderPflicht pfandBank = offen := by decide

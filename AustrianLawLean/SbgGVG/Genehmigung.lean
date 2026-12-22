@@ -22,7 +22,7 @@ Zitate (wörtlich, RIS):
 ## Rechtsprechung
 
 Abgefragt im RIS: Judikatur ‚Grundverkehrsgesetz‘ und ‚Grundverkehr‘ bei Vwgh (0 Treffer, Stand 20. 12. 2026);
-Lvwg nicht abgefragt. Keine Entscheidung zu §§ 7 bis 9 S.GVG gefunden. Die Abfrage ist nicht erschöpfend: nur die
+Lvwg, Vfgh und OGH nicht abgefragt. Keine Entscheidung zu §§ 7 bis 9 S.GVG gefunden. Die Abfrage ist nicht erschöpfend: nur die
 Vwgh-Suche mit den genannten Suchbegriffen wurde gemacht.
 
 ## Befunde
@@ -48,6 +48,8 @@ Vwgh-Suche mit den genannten Suchbegriffen wurde gemacht.
   gemäß § 9 vorliegt“ wirkt wegen § 9 Abs 1 für beide Fälle (lit a und lit b).
 
 ## Nicht modelliert
+
+* Erwerb von Todes wegen: § 7 Abs 1 erfasst nur Rechtsgeschäfte unter Lebenden. Jedes `Geschaeft` ist ein solches.
 
 * § 1 Abs 2 (Ziele) als eigene Prüfung; die Zielwidrigkeit ist eine Eingabe (`zielNichtWidersprochen`).
 * § 2 (land- und forstwirtschaftliche Grundstücke) und die Begriffe Landwirt und Forstwirt: Eingaben (`landForstlich`,
@@ -80,7 +82,7 @@ inductive Art where
   | sonstigeNutzung
   deriving DecidableEq, Repr
 
-/-- Das Rechtsgeschäft nach § 7: Tatsachen und, für die nicht zerlegten Ausnahmen, eine Wertung. -/
+/-- Ein unter Lebenden abgeschlossenes Rechtsgeschäft nach § 7: Tatsachen und, für die nicht zerlegten Ausnahmen, eine Wertung. -/
 structure Geschaeft where
   /-- Art des Rechts (§ 7 Abs 1 Z 1, Z 2, Z 4). -/
   art : Art
@@ -178,7 +180,7 @@ structure Pruefung where
   erwerberNichtLandwirt : Wertung := offen
   /-- § 9 Abs 1 Z 8: Fläche in Quadratmetern (mehr als 0,1 ha). -/
   eintrittFlaecheM2 : Nat
-  /-- § 9 Abs 1 Z 8: ein Landwirt ist bereit und im Stande, zu gleichen Bedingungen nach § 32 zu erwerben. -/
+  /-- § 9 Abs 1 Z 8: ein Landwirt ist bereit und im Stande (lit b: ein Land- oder Forstwirt), zu gleichen Bedingungen nach § 32 zu erwerben. -/
   landwirtBereit : Wertung := offen
   /-- § 9 Abs 1 Z 8 letzter Satz: der Erwerb durch den Rechtserwerber entspricht besser den Zielen oder Schutzzwecken. -/
   besondereUmstaende : Wertung := offen
@@ -324,6 +326,10 @@ theorem beispiel_gehemmt : wirksamkeitGehemmt beispielEigentum false = ja := geh
 
 /-- Ist offen, ob eine andere Ausnahme greift, bleibt auch die Hemmung offen. -/
 theorem beispiel_ausnahme_offen : wirksamkeitGehemmt { beispielEigentum with andereAusnahme := offen } false = offen := by
+  decide
+
+/-- Ein Gebäude löst die Pflicht unabhängig von der Fläche aus. -/
+theorem beispiel_gebaeude : zustimmungspflicht { beispielBestandGrenzeUnten with gebaeude := true, flaecheM2 := 100 } = ja := by
   decide
 
 end AustrianLawLean.SbgGVG.Genehmigung
