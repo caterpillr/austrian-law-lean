@@ -282,3 +282,7 @@ Prüfungen nach dem Review:
 * `mutiere.py -j 1 --def` für die geänderten Definitionen (7 Module): 54 Mutanten, 42 gültig, 42 getötet, 12 ungültig.
 * `stellen.py --streng`, `hinweise.py`, `zitate.py --offline` für die geänderten Module, `check_sources.sh --ohne-tests` und `module_erzeugen.py --pruefen`: OK.
 * Kein Gate, kein Vollbau, keine Link-Prüfung.
+
+## Gate
+
+Volles Gate am 22. 12. 2026 auf 6316b8b3 (main bis 251e71c6 eingemischt): 17 Prüfungen grün, Negativkontrollen übersprungen (kein Prüfcode geändert).
