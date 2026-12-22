@@ -1,0 +1,62 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "10001108",
+  "normen": [
+    {
+      "kurz": "Sbg. GWO 1998",
+      "gesetzesnummer": "10001108",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LSB40005415",
+      "dateien": [
+        "AustrianLawLean/SbgGWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. GWO 1998",
+      "gesetzesnummer": "10001108",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LSB40006350",
+      "dateien": [
+        "AustrianLawLean/SbgGWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. GWO 1998",
+      "gesetzesnummer": "10001108",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LSB40014278",
+      "dateien": [
+        "AustrianLawLean/SbgGWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. GWO 1998",
+      "gesetzesnummer": "10001108",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LSB40027475",
+      "dateien": [
+        "AustrianLawLean/SbgGWO/Wahlrecht.lean",
+        "AustrianLawLean/GemeindeWahl/Gemeinsam.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. GWO 1998",
+      "gesetzesnummer": "10001108",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LSB40027476",
+      "dateien": [
+        "AustrianLawLean/SbgGWO/Wahlvorschlag.lean"
+      ]
+    }
+  ]
+}

@@ -549,6 +549,8 @@ import AustrianLawLean.BFAVG.Schubhaftkontrolle
 import AustrianLawLean.BgldBauG.Querschnitt
 import AustrianLawLean.BgldBuG.Ausschank
 import AustrianLawLean.BgldGO.Gemeinderat
+import AustrianLawLean.BgldGWO.Wahlrecht
+import AustrianLawLean.BgldGWO.Wahlvorschlag
 import AustrianLawLean.BgldJagdG.Jagdkarte
 import AustrianLawLean.BgldJSchG.Querschnitt
 import AustrianLawLean.BgldKFBG.Kulturfoerderungsbeitrag
@@ -1386,6 +1388,7 @@ import AustrianLawLean.Fragen.Gemeindeabgaben2
 import AustrianLawLean.Fragen.Gemeindegrundabgabe
 import AustrianLawLean.Fragen.Gemeinderat
 import AustrianLawLean.Fragen.GemeindeVertragsbedienstete
+import AustrianLawLean.Fragen.Gemeindewahl
 import AustrianLawLean.Fragen.GemischterZweck
 import AustrianLawLean.Fragen.Genossenschaftswohnung
 import AustrianLawLean.Fragen.Genussmittelsteuern
@@ -1682,6 +1685,7 @@ import AustrianLawLean.GemeindeAbg.Verkehrsflaechenbeitrag
 import AustrianLawLean.GemeindeAbg.Wasser
 import AustrianLawLean.GemeindeOrdnung.Beschluss
 import AustrianLawLean.GemeindeOrdnung.Vergleich
+import AustrianLawLean.GemeindeWahl.Gemeinsam
 import AustrianLawLean.GemVBG.Frist
 import AustrianLawLean.GemVBG.Vergleich
 import AustrianLawLean.GenG.Genossenschaft
@@ -2330,6 +2334,8 @@ import AustrianLawLean.SbgCampG.Stellplatz
 import AustrianLawLean.SbgFischG.Fischkarte
 import AustrianLawLean.SbgGO.Gemeinderat
 import AustrianLawLean.SbgGVBG.Dienstverhaeltnis
+import AustrianLawLean.SbgGWO.Wahlrecht
+import AustrianLawLean.SbgGWO.Wahlvorschlag
 import AustrianLawLean.SbgLBG.Fristen
 import AustrianLawLean.SbgPFG.Foerderung
 import AustrianLawLean.SbgSHG.Ersatz
@@ -2520,6 +2526,8 @@ import AustrianLawLean.StmkBuG.Ausschank
 import AustrianLawLean.StmkFwG.Dienstpflicht
 import AustrianLawLean.StmkGO.Gemeinderat
 import AustrianLawLean.StmkGVBG.Dienstverhaeltnis
+import AustrianLawLean.StmkGWO.Wahlrecht
+import AustrianLawLean.StmkGWO.Wahlvorschlag
 import AustrianLawLean.StmkJagdG.Jagdkarte
 import AustrianLawLean.StmkLBG.Angehoerige
 import AustrianLawLean.StmkLBG.Fristen

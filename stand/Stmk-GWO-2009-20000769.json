@@ -1,0 +1,62 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000769",
+  "normen": [
+    {
+      "kurz": "Stmk. GWO 2009",
+      "gesetzesnummer": "20000769",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40017924",
+      "dateien": [
+        "AustrianLawLean/StmkGWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. GWO 2009",
+      "gesetzesnummer": "20000769",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LST40024698",
+      "dateien": [
+        "AustrianLawLean/StmkGWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. GWO 2009",
+      "gesetzesnummer": "20000769",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LST40024699",
+      "dateien": [
+        "AustrianLawLean/StmkGWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. GWO 2009",
+      "gesetzesnummer": "20000769",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LST40031842",
+      "dateien": [
+        "AustrianLawLean/StmkGWO/Wahlrecht.lean",
+        "AustrianLawLean/GemeindeWahl/Gemeinsam.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. GWO 2009",
+      "gesetzesnummer": "20000769",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LST40031843",
+      "dateien": [
+        "AustrianLawLean/StmkGWO/Wahlvorschlag.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "10000304",
+  "normen": [
+    {
+      "kurz": "Bgld. GWO 1992",
+      "gesetzesnummer": "10000304",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG40018466",
+      "dateien": [
+        "AustrianLawLean/BgldGWO/Wahlvorschlag.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GWO 1992",
+      "gesetzesnummer": "10000304",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LBG40024267",
+      "dateien": [
+        "AustrianLawLean/BgldGWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GWO 1992",
+      "gesetzesnummer": "10000304",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LBG40002783",
+      "dateien": [
+        "AustrianLawLean/BgldGWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GWO 1992",
+      "gesetzesnummer": "10000304",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LBG40027742",
+      "dateien": [
+        "AustrianLawLean/BgldGWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GWO 1992",
+      "gesetzesnummer": "10000304",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LBG40024269",
+      "dateien": [
+        "AustrianLawLean/BgldGWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GWO 1992",
+      "gesetzesnummer": "10000304",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "19a",
+      "dokumentnummer": "LBG40027743",
+      "dateien": [
+        "AustrianLawLean/BgldGWO/Wahlrecht.lean",
+        "AustrianLawLean/GemeindeWahl/Gemeinsam.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GWO 1992",
+      "gesetzesnummer": "10000304",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LBG40027753",
+      "dateien": [
+        "AustrianLawLean/BgldGWO/Wahlvorschlag.lean"
+      ]
+    }
+  ]
+}
