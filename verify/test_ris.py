@@ -44,6 +44,14 @@ def _bgbl_doc(teil: str, nr: str, datum: str, kurztitel: str, titel: str | None 
     }
 
 
+# Übergangsparagraphen aus Änderungsgesetzen mit derselben Bezeichnung wie ein Paragraph des Stammgesetzes:
+# WGG § 16 (aus BGBl. Nr. 340/1987) und § 29 (aus BGBl. Nr. 827/1992).
+UEBERGANGSPARAGRAPHEN = {
+    (None, "10011509", "§", "16"): {"NOR40030013", "NOR12162006"},
+    (None, "10011509", "§", "29"): {"NOR12154549", "NOR12162008"},
+}
+
+
 class TestRisTools(unittest.TestCase):
     def test_judikatur_params_suchworte(self):
         p = ris.judikatur_params(None, "bewegliches System", "Justiz", 10)
@@ -157,6 +165,18 @@ class TestRisTools(unittest.TestCase):
         self.assertEqual(alle[3]["art"], "aktualisierung")
         self.assertEqual(alle[3]["betrifft"], ["EStG 1988"])
 
+    def test_uebergangsparagraphen_brauchen_die_dokumentnummer(self):
+        """`p16`/`p29` beim WGG sind zweimal bezeichnet: ohne Dokumentnummer mehrdeutig, mit ihr je die richtige Bestimmung."""
+        sys.path.insert(0, os.path.join(ROOT, "tools"))
+        import saetze  # noqa: E402
+        for (_, g, _, nummer), nors in UEBERGANGSPARAGRAPHEN.items():
+            with self.assertRaises(saetze.Mehrdeutig):
+                saetze.aufloesen(g, f"p{nummer}")
+            for nor in nors:
+                self.assertEqual(saetze.aufloesen(g, f"p{nummer}@{nor}"), (nor, f"p{nummer}@{nor}"))
+            with self.assertRaises(saetze.TextFehlt):
+                saetze.aufloesen(g, f"p{nummer}@NOR40216869")  # § 8, nicht § 16 oder § 29
+
     def test_stand_json_konsistent(self):
         import stand_daten
         cfg = stand_daten.laden(ROOT)
@@ -181,6 +201,10 @@ class TestRisTools(unittest.TestCase):
                 # Dokumentnummer, jeder Eintrag mit eigenem ausser_kraft-Datum
                 erlaubt = erlaubt or (n["dokumentnummer"] not in gesehen[schluessel] and n.get("ausser_kraft")
                                       and None not in ausser[schluessel] and n["ausser_kraft"] not in ausser[schluessel])
+                # oder ein Übergangsparagraph eines Änderungsgesetzes, der im RIS unter derselben schlichten Bezeichnung neben dem
+                # Paragraphen des Stammgesetzes steht; nur die einzeln genannten Dokumente (Stellenschlüssel dann mit `@NOR…`)
+                erlaubt = erlaubt or (n["dokumentnummer"] not in gesehen[schluessel]
+                                      and {n["dokumentnummer"], *gesehen[schluessel]} == UEBERGANGSPARAGRAPHEN.get(schluessel))
                 self.assertTrue(erlaubt, f"Doppelter Eintrag in stand.json: {schluessel}")
             gesehen.setdefault(schluessel, set()).add(n["dokumentnummer"])
             ausser.setdefault(schluessel, set()).add(n.get("ausser_kraft"))

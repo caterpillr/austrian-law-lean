@@ -1112,6 +1112,32 @@
       "dateien": [
         "AustrianLawLean/WGG/UebergangNovellen.lean"
       ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR12162006",
+      "hash": "sha256:4c9bff5396c2423452e603d954979593de57c0ce7f30d41e30e1c69d17807206",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/UebergangNovellen.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR12162008",
+      "hash": "sha256:87954977dc68ea2303f5822f6b3582f2b4b4d5bd198425de138fb4ca03c04cee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/UebergangNovellen.lean"
+      ]
     }
   ],
   "judikatur": [

@@ -132,7 +132,7 @@ def hausbesorgerwohnungAllgemein (beginn : Datum) (ende : Option Datum) (periode
 /-- § 16 Abs 1: die Bezugsfläche: alle in Bestand oder sonstige Nutzung gegebenen oder hiezu geeigneten Gegenstände, ohne die
     Hausbesorgerdienstwohnung des § 39 Abs 25.
 
-    @key p16/abs1 -/
+    @key p16@NOR40030013/abs1 -/
 def gesamtNutzflaeche (l : List Gegenstand) : Nat :=
   ((l.filter fun g => g.gegebenOderGeeignet && !g.hausbesorgerwohnung).map Gegenstand.flaeche).sum
 
@@ -141,7 +141,7 @@ def gesamtNutzflaeche (l : List Gegenstand) : Nat :=
     Hausbesorgerdienstwohnung haben keinen Anteil (none); ebenso bei Altbauten (§ 39 Abs 8 Z 1), wo die Verhältnismäßigkeit nach Nutzflächen
     für Miet- und Nutzungsverträge über Wohnungen und Geschäftsräume nicht gilt (altbau; was dort gilt, ist nicht gerechnet).
 
-    @key p16/abs1 -/
+    @key p16@NOR40030013/abs1 -/
 def anteil (g : Gegenstand) (alle : List Gegenstand) (gesamtkostenCent : Nat) (altbau : Bool) : Option Nat :=
   if !altbau && g.gegebenOderGeeignet && !g.hausbesorgerwohnung then
     kostenanteil g.flaeche (gesamtNutzflaeche alle) gesamtkostenCent false
@@ -161,7 +161,7 @@ inductive Teil where
 
 /-- § 16 Abs 2 Satz 2: Was bei der Berechnung zählt.
 
-    @key p16/abs2/satz2 -/
+    @key p16@NOR40030013/abs2/satz2 -/
 def zaehlt : Teil → Bool
   | .wieMrg r => zaehltZurNutzflaeche r
   | .zubehoerfaehigNachWeg2Abs3 | .abstellplatz => false
@@ -170,13 +170,13 @@ def zaehlt : Teil → Bool
 /-- § 16 Abs 2 Satz 1: Die Nutzfläche ist die Bodenfläche abzüglich Wandstärken und Durchbrechungen; gerechnet wie § 17 Abs 2 MRG
     (`MRG.Hauptmietzinserhoehung.nutzflaeche`, gleicher Wortlaut).
 
-    @key p16/abs2/satz1 -/
+    @key p16@NOR40030013/abs2/satz1 -/
 theorem nutzflaeche_abzueglich (b w d : Nat) : AustrianLawLean.MRG.Hauptmietzinserhoehung.nutzflaeche b w d = b - w - d := rfl
 
 /-- § 16 Abs 2 Satz 3: Bauliche Maßnahmen des Nutzers bleiben bis zur Beendigung seines Verhältnisses unberücksichtigt, danach zählt die
     neue Fläche (`MRG.Hauptmietzinserhoehung.massgeblicheNutzflaeche`).
 
-    @key p16/abs2/satz3 -/
+    @key p16@NOR40030013/abs2/satz3 -/
 theorem massnahme_bis_beendigung (vor nach : Nat) :
     massgeblicheNutzflaeche vor nach true false = vor ∧ massgeblicheNutzflaeche vor nach true true = nach ∧
     massgeblicheNutzflaeche vor nach false false = nach := by simp [massgeblicheNutzflaeche]
@@ -194,7 +194,7 @@ structure Planlage where
     dem 1. Jänner 1985 nur bei Unmöglichkeit oder erwiesener Abweichung von mehr als 3 vH (Satz 5). Ohne möglichen Bauplan sagt Satz 4 nichts
     (none). Anders als § 17 Abs 3 MRG (`MRG.Hauptmietzinserhoehung.grundlage`), wo für ältere Bewilligungen das Naturmaß der Ausgang ist.
 
-    @key p16/abs2/satz4 p16/abs2/satz5 -/
+    @key p16@NOR40030013/abs2/satz4 p16@NOR40030013/abs2/satz5 -/
 def grundlage (p : Planlage) : Option Berechnungsgrundlage :=
   let abweichung := p.erwiesenesNaturmass.map fun n =>
     if p.bauplanFlaeche ≤ n then n - p.bauplanFlaeche else p.bauplanFlaeche - n
@@ -213,7 +213,7 @@ def grundlage (p : Planlage) : Option Berechnungsgrundlage :=
 /-- § 16 Abs 3: der Anteil im Verhältnis der Nutzwerte (Ermächtigung der Bauvereinigung); in Cent, abgerundet; ohne Nutzwert oder Summe
     keine Zahl.
 
-    @key p16/abs3 -/
+    @key p16@NOR40030013/abs3 -/
 def anteilNutzwert (nutzwert : Option Nat) (summe : Option Nat) (kostenCent : Nat) : Option Nat :=
   match nutzwert, summe with
   | some w, some s => if s = 0 then none else some (kostenCent * w / s)
@@ -230,7 +230,7 @@ inductive Nutzwertquelle where
 /-- § 16 Abs 4 Satz 1 mit RS0131747: Besteht Wohnungseigentum, gelten dessen Nutzwerte ohne eigene Festsetzung; sonst setzt das Gericht
     auf Antrag der Bauvereinigung fest.
 
-    @key p16/abs4/satz1 -/
+    @key p16@NOR40030013/abs4/satz1 -/
 def nutzwertquelle (wohnungseigentumBegruendet : Bool) : Nutzwertquelle :=
   if wohnungseigentumBegruendet then .ausWohnungseigentum else .gericht
 
@@ -243,7 +243,7 @@ inductive Antragsteller where
 
 /-- § 16 Abs 4 Satz 1: Antragsrecht auf Nutzwertfestsetzung.
 
-    @key p16/abs4/satz1 -/
+    @key p16@NOR40030013/abs4/satz1 -/
 def antragNutzwert : Antragsteller → Wertung
   | .bauvereinigung => .ja
   | .mieterOderNutzer | .andere => .offen
@@ -251,7 +251,7 @@ def antragNutzwert : Antragsteller → Wertung
 /-- § 16 Abs 4 Satz 2: Die §§ 8 bis 10 WEG 2002 sind anzuwenden: die Summe der Nutzwerte kommt aus `WEG.NutzflaecheNutzwert.nutzwertSumme`,
     ein Gegenstand ohne Wert macht sie unbestimmt.
 
-    @key p16/abs4/satz2 -/
+    @key p16@NOR40030013/abs4/satz2 -/
 def anteilNachFestsetzung (nutzwert : Option Nat) (alleNutzwerte : List (Option Nat)) (kostenCent : Nat) : Option Nat :=
   anteilNutzwert nutzwert (AustrianLawLean.WEG.NutzflaecheNutzwert.nutzwertSumme alleNutzwerte) kostenCent
 
@@ -275,7 +275,7 @@ structure Vereinbarung where
     Annahme (Übergangsrecht): Abrechnungsperiode beginnt nach dem 31. Dezember 1997 (Art 4 Abs 1b; § 16 Abs 5a idF 2002 ab 1. Juli
     2002, Abs 1l).
 
-    @key p16/abs5a -/
+    @key p16@NOR40030013/abs5a -/
 def zustimmungEigentuemerNoetig (v : Vereinbarung) : Bool :=
   v.wohnungseigentumBesteht && v.nachWohnungseigentumsbegruendung && v.schluesselFuerWohnungseigentuemerMassgeblich
 
@@ -283,7 +283,7 @@ def zustimmungEigentuemerNoetig (v : Vereinbarung) : Bool :=
 
     Annahme (Übergangsrecht): wie bei `zustimmungEigentuemerNoetig` (Abrechnungsperiode nach dem 31. Dezember 1997).
 
-    @key p16/abs5/satz1 p16/abs5/z1 -/
+    @key p16@NOR40030013/abs5/satz1 p16@NOR40030013/abs5/z1 -/
 def vereinbarungWirksam (v : Vereinbarung) : Bool :=
   v.schriftlich && v.alleMieterUndNutzer && (!zustimmungEigentuemerNoetig v || v.alleWohnungseigentuemerZugestimmt)
     && (!v.summenvereinbarung || v.jedeEnthaeltGanzenSchluessel)
@@ -303,7 +303,7 @@ def mindestensFuenfProzent (alt neu : Nat) : Bool :=
 /-- § 16 Abs 5: Ist eine Abweichung von den Schlüsseln der Abs 1 und 3 nach Abs 5 wirksam? Nur Abs 5: Abs 6 und Abs 7 sind eigene Wege
     (`nutzungsschluesselDurchVereinbarung`, `verbrauchsschluessel`); `sonstiger` heißt: kein Weg des Abs 5.
 
-    @key p16/abs5/satz1 p16/abs5/z2/satz1 -/
+    @key p16@NOR40030013/abs5/satz1 p16@NOR40030013/abs5/z2/satz1 -/
 def abweichungWirksam : Weg → Bool
   | .vereinbarung v => vereinbarungWirksam v
   | .gericht antrag abs3 vorgang zuschlaege alt neu =>
@@ -313,7 +313,7 @@ def abweichungWirksam : Weg → Bool
 /-- § 16 Abs 5 Z 2 Satz 2: Antrag bis zum Ablauf eines Jahres nach Rechtskraft der baubehördlichen Bewilligung oder nach der tatsächlichen
     Änderung (Ausgangstag ab nach dem Anlass).
 
-    @key p16/abs5/z2/satz2 -/
+    @key p16@NOR40030013/abs5/z2/satz2 -/
 def antragsEnde (k : Fristkalender) (ab : Datum) : Ende := endeZpoOderZivil k (Datum.plusJahre ab 1)
 
 /-- Ist der Antrag am Tag antrag rechtzeitig? -/
@@ -334,7 +334,7 @@ inductive Kostenart where
 /-- § 16 Abs 6 Satz 1: Vereinbarung aller nach den unterschiedlichen Nutzungsmöglichkeiten: nur für einzelne Betriebskostenarten und
     gemeinschaftliche Anlagen, nicht für Heiz- und Warmwasserkosten; für andere Kosten sagt der Satz nichts.
 
-    @key p16/abs6/satz1 -/
+    @key p16@NOR40030013/abs6/satz1 -/
 def nutzungsschluesselDurchVereinbarung (art : Kostenart) (schriftlich alle : Bool) : Wertung :=
   match art with
   | .betriebskostenart | .gemeinschaftsanlage => Wertung.ofBool (schriftlich && alle)
@@ -354,7 +354,7 @@ inductive Heizmassstab where
 /-- § 16 Abs 6 Satz 2; Aufwand, der nicht mit der Wärmeversorgung von Räumen zusammenhängt (etwa Beheizung von Außenstiegen), ist kein
     Heizkostenaufwand (RS0125523).
 
-    @key p16/abs6/satz2 -/
+    @key p16@NOR40030013/abs6/satz2 -/
 def heizmassstab (art : Kostenart) (waermeversorgungVonRaeumen : Bool) (heizKgAnwendbar : Wertung) : Heizmassstab :=
   match art with
   | .warmwasser | .heizung =>
@@ -378,7 +378,7 @@ def liftkostenbefreiung (v : Option Vereinbarung) (siehtBefreiungVor : Bool) : B
     Zahl der gegebenen Gegenstände (`MRG.Hauptmietzinserhoehung.verbrauchsaufteilungVereinbart`, § 17 Abs 1a MRG gleichen Inhalts); die
     Messbarkeit mit wirtschaftlich vernünftigem Aufwand ist Wertung.
 
-    @key p16/abs7/satz1 -/
+    @key p16@NOR40030013/abs7/satz1 -/
 def verbrauchsschluessel (dafuer gesamtGegenstaende : Nat) (schriftlich verbrauchsabhaengig : Bool) (messbarMitVernuenftigemAufwand : Wertung) :
     Wertung :=
   if !(verbrauchsabhaengig && verbrauchsaufteilungVereinbart dafuer gesamtGegenstaende schriftlich true) then .nein
@@ -386,7 +386,7 @@ def verbrauchsschluessel (dafuer gesamtGegenstaende : Nat) (schriftlich verbrauc
 
 /-- § 16 Abs 7 Satz 2: Besteht eine solche Vereinbarung, hat jeder Nutzer die Erfassung in seinem Gegenstand zu dulden.
 
-    @key p16/abs7/satz2 -/
+    @key p16@NOR40030013/abs7/satz2 -/
 def erfassungDulden (vereinbarungBesteht : Wertung) : Wertung :=
   match vereinbarungBesteht with
   | .ja => .ja
@@ -396,7 +396,7 @@ def erfassungDulden (vereinbarungBesteht : Wertung) : Wertung :=
 /-- § 16 Abs 7 Satz 3: Rechnerische Ermittlung nicht erfasster Anteile: trotz zumutbarer Bemühungen nicht erfasst, Stand der Technik und
     Nutzfläche höchstens 20 vH (`MRG.Hauptmietzinserhoehung.rechnerischErmittelbar`).
 
-    @key p16/abs7/satz3 -/
+    @key p16@NOR40030013/abs7/satz3 -/
 def rechnerischZulaessig (erfasst : Bool) (bemuehungenZumutbar standDerTechnik : Wertung) (flaecheRechnerisch gesamtFlaeche : Nat) :
     Wertung :=
   if erfasst || !rechnerischErmittelbar flaecheRechnerisch gesamtFlaeche then .nein
@@ -405,7 +405,7 @@ def rechnerischZulaessig (erfasst : Bool) (bemuehungenZumutbar standDerTechnik :
 /-- § 16 Abs 7 Satz 4: Der auf die allgemeinen Teile entfallende Verbrauchsanteil wird nach den Nutzflächen des Abs 1 aufgeteilt
     (`Nutzflaechenschluessel.anteil`); der Anteil eines einbezogenen Gegenstands übersteigt den Betrag nie.
 
-    @key p16/abs7/satz4 -/
+    @key p16@NOR40030013/abs7/satz4 -/
 theorem allgemeiner_anteil_nie_ueber (g : Gegenstand) (alle : List Gegenstand) (cent a : Nat) (altbau : Bool)
     (h : anteil g alle cent altbau = some a) (hg : 0 < gesamtNutzflaeche alle) (hn : g.flaeche ≤ gesamtNutzflaeche alle) : a ≤ cent := by
   unfold anteil at h
@@ -416,7 +416,7 @@ theorem allgemeiner_anteil_nie_ueber (g : Gegenstand) (alle : List Gegenstand) (
 /-- § 16 Abs 7 Satz 5: Die vom Kalenderjahr abweichende Abrechnungsperiode dauert zwölf Monate
     (`MRG.Hauptmietzinserhoehung.abrechnungsperiodeZulaessig`).
 
-    @key p16/abs7/satz5 -/
+    @key p16@NOR40030013/abs7/satz5 -/
 theorem abrechnungsperiode_zwoelf (monate : Nat) : abrechnungsperiodeZulaessig monate = true ↔ monate = 12 := by
   simp [abrechnungsperiodeZulaessig]
 
