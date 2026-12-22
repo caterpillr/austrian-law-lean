@@ -66,6 +66,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/EO/VorlaeufigerUnterhalt382a.lean",
         "AustrianLawLean/FLAG/Familienbeihilfe.lean",
         "AustrianLawLean/FLAG/Kalender.lean",
         "AustrianLawLean/Faelle/EinKindKommt.lean"
