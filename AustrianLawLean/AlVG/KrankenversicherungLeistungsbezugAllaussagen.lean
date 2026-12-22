@@ -18,8 +18,8 @@ Was bewiesen ist (alle Sätze mit Allquantor, Beispiele mit konkreten Zahlen ste
 * **Zwölftel und Ausgleich** (§ 42 Abs 2 Satz 2 und 3): `zwoelf_monate_unter_jahresaufwand` und `jahresaufwand_unter_zwoelf_monate_plus_elf` (die Abrundung
   verliert höchstens elf Einheiten), `ausgleich_nach_zwoelf_monaten` (bei gleicher Grundlage im Zweitvorjahr und im Vorjahr ist der Ausgleich nie negativ und
   höchstens elf; er ist genau der Rest der Division).
-* **Beitragssatz** (§ 42 Abs 1 und Abs 5 Satz 1): `beitragssatz_grenzen`, `beitragssatz_2005_2007_niedriger` (der Satz ist über die Jahre nicht monoton),
-  `beitragssatz_vor_2005`, `beitragssatz_ab_2008`, `beitrag_mono_leistung`, `beitrag_anti_zusatzbetrag`, `beitrag_null_nur_zusatzbetrag`, `beitrag_ab_2008_linear`.
+* **Beitragssatz** (§ 42 Abs 1 und Abs 5 Satz 1): `beitragssatz_grenzen`, `beitragssatz_2005_bis_2007`, `beitragssatz_2005_2007_niedriger` und
+  `beitragssatz_vor_2005` (Modellverhalten für Jahre vor 2005, keine Aussage über das damalige Recht), `beitragssatz_ab_2008`, `beitrag_mono_leistung`, `beitrag_anti_zusatzbetrag`, `beitrag_null_nur_zusatzbetrag`, `beitrag_ab_2008_linear`.
 * **Krankengeld** (§ 41 Abs 1 Satz 1): `krankengeld_hoechstens_bezug`, `krankengeld_gdw_basis`, `krankengeld_basis_gleich`, `krankengeld_pensionsvorschuss`, `krankengeld_z3_unerheblich` (die Beantragung nach § 23 Abs 1 Z 2
   wirkt nur beim Pensionsvorschuss).
 * **Wochengeld** (§ 41 Abs 1 Satz 2 und 3): `wochengeld_allgemein` und `wochengeld_asvg_sonst_unerheblich` (nur Rechnung nach Satz 2),
@@ -32,7 +32,7 @@ Was bewiesen ist (alle Sätze mit Allquantor, Beispiele mit konkreten Zahlen ste
 **Welche Sätze nur die Definition entfalten (ausgewiesen):** `abgeltungstage_null_gdw`, `einmalzahlung_jaenner_staffel_gdw`, `einmalzahlung_dezember_gdw`, `krankengeld_basis_gleich`, `wochengeld_allgemein`, `wochengeld_asvg_sonst_unerheblich`, `beitrag_ab_2008_linear` und `abgeltung_additiv` sagen für alle Eingaben, was die Definition ohnehin festlegt; sie halten die Rechenregel gegen Verschiebungen fest. Aussagekräftig im Sinn einer Eigenschaft sind die Monotonie-, Schranken- und Nicht-Monotonie-Sätze.
 
 **Geltung:** § 42 in der hier verwendeten Fassung `NOR40269863` gilt bis 31. Dezember 2026. Wenn ein Satz oder eine Frage von „jedem Jahr ab 2008“ spricht, ist
-das eine Aussage über `beitragssatz` dieser Fassung, nicht über spätere Änderungen (die Fassung ab 1. Jänner 2027, `NOR40269908`, nennt in Abs 1 weiter 7,65 vH).
+das eine Aussage über `beitragssatz` dieser Fassung, nicht über spätere Änderungen (die Fassung ab 1. Jänner 2027, `NOR40269908`, nennt 7,65 vH schon in Abs 1; ihr Abs 5 betrifft das Wochengeld).
 
 **Lesarten und Annahmen des Grundmoduls bleiben:** Die Zählung der Bezugstage in den Fenstern (Bezugstage, nicht Kalendertage) und die Abrundung der
 Monatsabgeltung (bei Aufrundung wäre der Ausgleich negativ) und das Nicht-Verschieben der Fälligkeit sind Lesarten des Grundmoduls (Dateikopf dort), keine Aussage des Gesetzestextes. Die Sätze über das Wochengeld gelten für die dort
@@ -47,11 +47,11 @@ Wochengeld ohne Arbeitsverdienst, dort). Dieses Modul stützt keinen Satz auf Re
 
 ## Befunde
 
-* **Karenz von drei Tagen im Modell (`abgeltungstage_succ`, ausgewiesen auch `abgeltungstage_null_gdw`):** Bis zum dritten Tag der Erkrankung null Abgeltungstage, ab dem
+* **Karenz von drei Tagen im Modell (`abgeltungstage_succ`):** Bis zum dritten Tag der Erkrankung null Abgeltungstage, ab dem
   vierten Tag zählt jeder Tag. Abgeltung ist die Zahlung der Arbeitslosenversicherung an den Krankenversicherungsträger, keine Leistung an die Person.
 * **Der Ausgleich nach § 42 Abs 2 Satz 3 ist bei gleicher Grundlage nie negativ und höchstens elf Einheiten (`ausgleich_nach_zwoelf_monaten`)** (Annahme: Tage und
   Höhe des Zweitvorjahrs und des Vorjahrs sind gleich; sonst ist über sein Vorzeichen nichts bewiesen); die Abrundung ist eine Lesart des Grundmoduls.
-* **Der Beitragssatz ist über die Jahre nicht monoton (`beitragssatz_2005_2007_niedriger`):** 2005 bis 2007 liegt er unter den Sätzen davor und danach.
+* **Beitragssatz nach § 42 Abs 5 Satz 1:** 2005 bis 2007 gelten 7,5 vH (`beitragssatz_2005_bis_2007`), ab 2008 7,65 vH (`beitragssatz_ab_2008`). Für Jahre vor 2005 rechnet das Modell mit 7,55 vH aus dem heutigen Abs 1; das ist Modellverhalten und keine Aussage über das damalige Recht.
 * **Die Vergleichsrechnung beim Wochengeld der Notstandshilfebezieherin ändert genau dann etwas, wenn der Arbeitsverdienst über dem 1,8-fachen der
   Notstandshilfe liegt (`wochengeld_nh_gdw`)** (im Modell, mit den Annahmen des Grundmoduls: „günstiger“ heißt das Maximum der beiden Beträge, der Arbeitsverdienst wird als Tagesbetrag hundertfach genommen).
 * **Die Einmalzahlung nach Abs 5 sinkt nie, wenn der Bezug (bei gleichem Beginn) später endet (`einmalzahlung_jaenner_mono_bis`)** (Lesart des Grundmoduls: Bezugstage im Fenster, ein zusammenhängender Bezug).
@@ -63,7 +63,7 @@ Wochengeld ohne Arbeitsverdienst, dort). Dieses Modul stützt keinen Satz auf Re
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 41, 42, 43a AlVG (Allaussagen) | `ausgleich_nach_zwoelf_monaten`, `beitragssatz_2005_2007_niedriger`, `einmalzahlung_jaenner_mono_bis`
+-- Modultabelle: §§ 41, 42, 43a AlVG (Allaussagen) | `ausgleich_nach_zwoelf_monaten`, `beitrag_mono_leistung`, `einmalzahlung_jaenner_mono_bis`
 
 namespace AustrianLawLean.AlVG.KrankenversicherungLeistungsbezugAllaussagen
 
@@ -129,7 +129,7 @@ theorem beitragssatz_grenzen (jahr : Nat) : 750 ≤ beitragssatz jahr ∧ beitra
   repeat' split
   all_goals omega
 
-/-- **Satz (vor 2005):** Für jedes Jahr vor 2005 gilt 7,55 vH. -/
+/-- **Satz (Modellverhalten vor 2005):** Für jedes Jahr vor 2005 rechnet das Modell mit 7,55 vH aus dem heutigen Abs 1; über das damalige Recht sagt der Satz nichts. -/
 theorem beitragssatz_vor_2005 (jahr : Nat) (h : jahr < 2005) : beitragssatz jahr = 755 := by
   unfold beitragssatz
   repeat' split
@@ -141,7 +141,13 @@ theorem beitragssatz_ab_2008 (jahr : Nat) (h : 2008 ≤ jahr) : beitragssatz jah
   repeat' split
   all_goals omega
 
-/-- **Satz (nicht monoton):** Der Satz der Jahre 2005 bis 2007 liegt unter dem Satz jedes früheren und jedes Jahres ab 2008; er steigt also nicht von Jahr zu Jahr. -/
+/-- **Satz (2005 bis 2007, § 42 Abs 5 Satz 1):** In diesen Jahren gilt 7,5 vH. -/
+theorem beitragssatz_2005_bis_2007 (jahr : Nat) (h1 : 2005 ≤ jahr) (h2 : jahr ≤ 2007) : beitragssatz jahr = 750 := by
+  unfold beitragssatz
+  repeat' split
+  all_goals omega
+
+/-- **Satz (Modellverhalten, nicht monoton):** Im Modell liegt der Satz der Jahre 2005 bis 2007 unter dem jedes früheren und jedes Jahres ab 2008. Die Werte vor 2005 sind die des heutigen Abs 1 und sagen nichts über das damalige Recht. -/
 theorem beitragssatz_2005_2007_niedriger (frueher mitte spaeter : Nat) (h1 : frueher < 2005) (h2 : 2005 ≤ mitte) (h3 : mitte ≤ 2007) (h4 : 2008 ≤ spaeter) :
     beitragssatz mitte < beitragssatz frueher ∧ beitragssatz mitte < beitragssatz spaeter := by
   unfold beitragssatz
@@ -169,6 +175,8 @@ theorem beitrag_null_nur_zusatzbetrag (l z jahr : Nat) (h : l ≤ z) : krankenve
 theorem beitrag_ab_2008_linear (l z jahr : Nat) (h : 2008 ≤ jahr) : krankenversicherungsbeitrag l z jahr = (l - z) * 765 := by
   unfold krankenversicherungsbeitrag
   rw [beitragssatz_ab_2008 jahr h]
+
+example := beitragssatz_2005_bis_2007 2006 (by decide) (by decide)
 
 example : beitragssatz 2006 < beitragssatz 2004 ∧ beitragssatz 2006 < beitragssatz 2008 ∧
     krankenversicherungsbeitrag 10000 1000 2026 = 9000 * 765 ∧ krankenversicherungsbeitrag 1000 1000 2026 = 0 := by decide

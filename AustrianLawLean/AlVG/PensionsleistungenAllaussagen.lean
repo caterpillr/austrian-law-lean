@@ -25,28 +25,26 @@ Was hier **für alle Eingaben** bewiesen ist (mit `∀`):
   `uebergang_mono_gewaehrt`, `uebergang_anti_kv`, `erstattung_le_rueckerstattet`).
 
 Die Aufzählung ist nicht abschließend. Nicht bewiesen sind Allaussagen zu `ausgeschlossen` (§ 22 Abs 1 Satz 1) und zur Gutachtenvermutung (dort stehen nur Beispiele); bei der Rückwirkung ist nur bewiesen, dass ein Antrag bis zum 14. Tag nach der Bestätigung rechtzeitig ist (das Ende der Rechtzeitigkeit nach hinten hängt vom Kalender ab; ein Antrag vor der Bestätigung gilt im Modell auch als rechtzeitig, die Definition schließt ihn nicht aus);
-`erstattung_le_rueckerstattet` setzt voraus, dass der Prozentsatz höchstens 100 ist. Nach § 23 Abs 7 ist es der nach § 42 Abs 1 in Verbindung mit
-Abs 5 festgelegte Satz (7,5 bis 7,65 vH); `erstattungKrankenversicherung` im Grundmodul nimmt nur ganze Prozent und kann ihn nicht genau darstellen.
+`erstattung_le_rueckerstattet` setzt voraus, dass der Satz höchstens 10 000 Hundertstel Prozent (100 vH) ist. Nach § 23 Abs 7 ist es der nach § 42 Abs 1 in Verbindung mit
+Abs 5 festgelegte Satz (7,5 bis 7,65 vH, also 750 bis 765); das Grundmodul führt ihn in Hundertstel Prozent.
 
-**Lesart des Grundmoduls (§ 23 Abs 6):** `uebergang` zieht die Krankenversicherungsbeiträge vom Parameter `gewaehrt` ab. Die Sätze gelten also, wenn
-`gewaehrt` das Gewährte **einschließlich** der Beiträge meint. Ist damit nur die ausbezahlte Leistung gemeint, gehen die Beiträge nicht noch einmal ab
-(dann ist `krankenversicherungsbeitraege` mit null einzugeben); der Text sagt „mit Ausnahme der Krankenversicherungsbeiträge“, und diese werden nach Abs 7
+**Lesart des Grundmoduls (§ 23 Abs 6):** `uebergang` zieht die Krankenversicherungsbeiträge vom Parameter `gewaehrtEinschliesslichBeitraege` ab, dem Gewährten **einschließlich** der Beiträge.
+Wer nur die ausbezahlte Leistung eingibt, gibt `krankenversicherungsbeitraege` mit null ein; der Text sagt „mit Ausnahme der Krankenversicherungsbeiträge“, und diese werden nach Abs 7
 gesondert erstattet.
 
 **Geltung, Änderung mit 1. Jänner 2027:** Die Sätze betreffen § 22 in der Fassung `NOR40144548`, die bis 31. Dezember 2026 gilt. Die Fassung danach
 (`NOR40280221`, BGBl. I Nr. 62/2026) ist nicht modelliert: Die Korridorausnahme (letzter Satz des Abs 1) tritt mit Ablauf des 31. Dezember 2026 außer
 Kraft und gilt nur für Ansprüche weiter, deren Leistungsbezug bis dahin begonnen hat und keine Unterbrechung von mehr als 62 Tagen aufweist (§ 80 Abs 20);
-nach dem neuen Abs 3 schließen vergleichbare ausländische Pensionsleistungen ohne die Schwelle des Richtsatzes aus.
+nach dem neuen Abs 3 gilt der Ausschluss auch bei Erfüllung der Anspruchsvoraussetzungen oder bei Bezug vergleichbarer ausländischer Pensionsleistungen, ohne die Schwelle des Richtsatzes.
 
 ## Befunde
 
-* **Die Korridorausnahme hat ein festes Jahresfenster.** Für jede begünstigte Beendigung ist sie genau im Fenster vom Beginn bis zum Vortag des Jahrestages (und vor der langen Versicherungsdauer, falls bekannt) `ja`
-  (`korridor_ja_gdw`). Beginnt das Jahr an einem 29. Februar, endet es im Modell (Lesart des Moduls `Grundlagen.Datum`: Klemmung auf den 28. 2. des Folgejahres, dann Vortag) am 27. 2.; wer am
+* **Die Korridorausnahme gilt nicht außerhalb ihres Fensters** (`korridor_vor_beginn_nein`, `korridor_nach_ende_nein`): Vor dem Beginn und nach dem Vortag des Jahrestages ist sie `nein`, auch bei offener
+  Beendigung. Beginnt das Jahr an einem 29. Februar, endet es im Modell (Lesart des Moduls `Grundlagen.Datum`: Klemmung auf den 28. 2. des Folgejahres, dann Vortag) am 27. 2.; wer am
   28. 2. beginnt, hat dasselbe Ende (`korridor_schalttag_beispiel`). Der Text sagt zum Jahresende bei fehlendem Jahrestag nichts; liest man den 28. 2. als letzten Tag, ergäbe sich ein anderes Ende. Das Modell entscheidet diese Lesart, das Beispiel zeigt nur ihre Folge.
-* **Fehlt die Wartezeit, ist die Zuerkennung nicht zu erwarten, auch wenn die Umstände offen sind** (`zuerkennung_ohne_wartezeit_nein`). `offen` kommt nur aus den Umständen
-  (`zuerkennung_offen_nur_umstaende`).
-* **Beim Vorschuss ist die Bestätigung nur bei der Altersleistung nötig** (`vorschuss_ja_gdw`; `vorschuss_bestaetigung_nur_alterspension` zeigt ihre Unerheblichkeit ohne Altersleistung).
-* **Die Legalzession ist im Modell nie größer als die Nachzahlung und nie größer als `gewaehrt` abzüglich der Beiträge (Lesart zum Parameter siehe oben)** (`uebergang_hoechstens_ohne_kv`, für alle Eingaben).
+* **`offen` kommt bei der Zuerkennung nur aus den Umständen** (`zuerkennung_offen_nur_umstaende`), und dann sind Wartezeit und die Bedingung der Minderung erfüllt.
+* **Ohne Altersleistung ist die Bestätigung beim Vorschuss unerheblich** (`vorschuss_bestaetigung_nur_alterspension`).
+* **Es geht genau dann nichts auf den Bund über,** wenn der Übergang nicht geltend gemacht ist, die Beiträge das Gewährte (einschließlich der Beiträge, Lesart siehe oben) erreichen oder nichts nachzuzahlen ist (`uebergang_null_gdw`).
 
 ## Nicht modelliert
 
@@ -256,7 +254,7 @@ theorem rueckwirkend_bis_14_tage_ja (bestaetigung antrag : Datum) (h : antrag.to
 
 /-! ## § 23 Abs 6 und 7: Übergang und Erstattung -/
 
-/-- Ausgewiesen (Entfaltung): Ist der Übergang geltend gemacht, so ist er das Minimum aus der gewährten Leistung ohne Krankenversicherungsbeiträge und der Nachzahlung. -/
+/-- Ausgewiesen (Entfaltung): Ist der Übergang geltend gemacht, so ist er das Minimum aus der gewährten Leistung (Eingabe einschließlich der Beiträge) ohne Krankenversicherungsbeiträge und der Nachzahlung. -/
 theorem uebergang_formel (gew kv nach : Nat) : uebergang true gew kv nach = min (gew - kv) nach := rfl
 
 /-- **Satz (für alle Beträge, scharf):** Es geht genau dann nichts über, wenn der Übergang nicht geltend gemacht ist, die Beiträge die Leistung erreichen, oder nichts nachzuzahlen ist. -/
@@ -279,9 +277,9 @@ theorem uebergang_anti_kv (g : Bool) (gew kv kv' nach : Nat) (h : kv ≤ kv') :
     uebergang g gew kv' nach ≤ uebergang g gew kv nach := by
   cases g <;> simp [uebergang] <;> omega
 
-/-- **Satz (Voraussetzung: Prozentsatz höchstens 100):** Die Erstattung (Zähler durch Nenner 100) übersteigt die rückerstatteten Beträge nicht. Der Satz nach
-    § 23 Abs 7 (§ 42 Abs 1 und 5) liegt weit darunter; das Grundmodul führt ihn als beliebige ganze Zahl in Prozent, daher die Voraussetzung. -/
-theorem erstattung_le_rueckerstattet (r p : Nat) (hp : p ≤ 100) :
+/-- **Satz (Voraussetzung: Satz höchstens 100 vH, also 10 000 Hundertstel Prozent):** Die Erstattung (Zähler durch Nenner 100) übersteigt die rückerstatteten Beträge nicht. Der Satz nach
+    § 23 Abs 7 (§ 42 Abs 1 und 5) liegt weit darunter; das Grundmodul führt ihn als beliebige ganze Zahl in Hundertstel Prozent, daher die Voraussetzung. -/
+theorem erstattung_le_rueckerstattet (r p : Nat) (hp : p ≤ 10000) :
     (erstattungKrankenversicherung r p).1 ≤ r * (erstattungKrankenversicherung r p).2 := by
   simp only [erstattungKrankenversicherung]
   exact Nat.mul_le_mul_left r hp
@@ -324,6 +322,6 @@ example := uebergang_null_gdw true 90000 6000 80000
 example := uebergang_hoechstens_ohne_kv false 90000 6000 120000
 example := uebergang_mono_gewaehrt true 80000 90000 6000 120000 (by decide)
 example := uebergang_anti_kv true 90000 5000 6000 120000 (by decide)
-example := erstattung_le_rueckerstattet 90000 50 (by decide)
+example := erstattung_le_rueckerstattet 90000 765 (by decide)
 
 end AustrianLawLean.AlVG.Pensionsleistungen

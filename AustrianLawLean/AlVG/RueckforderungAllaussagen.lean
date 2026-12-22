@@ -8,25 +8,24 @@ Es ändert keine Definition und fügt dem Gesetzestext nichts hinzu; Wortlaut, D
 (geltende Fassung 16. Dezember 2026) stehen im Kopf von `AlVG.Rueckforderung`. Neue wörtliche Zitate enthält dieses Modul nicht.
 
 Alle Sätze gelten für das **Modell**, nicht unmittelbar für den Gesetzestext. Was ein Satz über das Gesetz sagt, steht in seinem Docstring.
-Sätze, die nur eine Definition ausrollen, sind als ‚ausgewiesen‘ gekennzeichnet und zählen nicht als Befund. Die Wochen- und Sonderbeitragssätze sowie `dritte_gdw` gelten unter Lesarten (Untergrenze als Wert, Umkehrschluss), die in ihren Docstrings stehen.
+Sätze, die nur eine Definition ausrollen, sind als ‚ausgewiesen‘ gekennzeichnet und zählen nicht als Befund. Die Wochen- und Sonderbeitragssätze sowie `dritte_gdw` und `dritte_offen_gdw` gelten unter Lesarten (Untergrenze als Wert, Umkehrschluss), die in ihren Docstrings stehen.
 
 ## Befunde
 
-* **Ersatzpflicht (`ersatz_ohne_massnahme`, `ersatz_ja_bei_feststehendem_tatbestand`, `ersatz_nein_gdw`, `ersatz_offen_gdw`, `ersatz_offen_entscheidet`).**
-  Im Modell gilt für jede Eingabe: Ohne getroffene Maßnahme gibt es keine Ersatzpflicht; steht ein Tatbestand außer „erkennen musste“ fest, ist die Pflicht
+* **Ersatzpflicht ohne die Frist des § 25 Abs 6 (drei Jahre nach dem Leistungszeitraum, Verlängerung nach Satz 4), die `ersatzPflicht` nicht prüft (`ersatz_ja_bei_feststehendem_tatbestand`, `ersatz_nein_gdw`, `ersatz_offen_gdw`, `ersatz_offen_entscheidet`).**
+  Im Modell gilt für jede Eingabe: Steht ein Tatbestand außer „erkennen musste“ fest, ist die Pflicht
   `ja`, auch wenn die Wertung „erkennen musste“ offen oder `nein` ist (feststehend schlägt offen); `nein` genau dann, wenn keine Maßnahme getroffen ist oder
   kein Tatbestand vorliegt und „erkennen musste“ `nein` ist; `offen` genau dann, wenn die Maßnahme getroffen ist, kein anderer Tatbestand feststeht und allein „erkennen
   musste“ offen ist. In diesem Fall entscheidet die Wertung das Ergebnis (`ja` und `nein` führen zu `ja` und `nein`): Der Offen-Ausgang ist exakt.
-* **Rückforderungsbetrag (`rueckforderungsBetrag_le`, `rueckforderungsBetrag_deckel`).** Der Betrag übersteigt nie den unberechtigten Bezug und bei
+* **Rückforderungsbetrag (`rueckforderungsBetrag_deckel`).** Der Betrag übersteigt nie den unberechtigten Bezug und bei
   Rückforderung nur wegen des Steuerbescheids (Modell: der Höchstwert ist der Betrag) nie das erzielte Einkommen (Abs 1 Satz 3).
 * **Wochen der Rückforderung (`rueckforderungWochen_grenzen`, `rueckforderungWochen_mono`).** Die Zahl der Wochen liegt im Modell stets bei sechs oder acht, und
-  weitere Betretungen verkürzen sie nie (Abs 2 Satz 2).
+  weitere Betretungen verkürzen sie nie (Abs 2 Satz 2; die Betretungen zählt das Grundmodul seit dem Erwerb der letzten Anwartschaft, Annahme).
 * **Sonderbeitrag (`sonderbeitrag_nur_bei_verspaeteter_meldung`, `sonderbeitrag_hoehe`).** Der Sonderbeitrag fällt nur im Fall bei fehlender oder verspäteter
   Meldung an und ist dann das Doppelte der Summe der Anteile (Abs 2 Satz 3).
 * **Aufrechnung (`aufrechnung_maximal`, `aufrechnung_mono`, `aufrechnung_scharf`).** Die Hälfte der Leistung (abgerundet) ist die **größte** aufrechenbare Zahl,
   deren Rest mindestens ebenso groß bleibt (Abs 4 Satz 1: „die Hälfte des Leistungsbezuges freibleiben muß“); der Rest ist höchstens einen Cent größer als die Hälfte.
-* **Dritte Person (`dritte_vorsatz_oder_grobe_gleich`, `dritte_gdw`).** Vorsatz und grobe Fahrlässigkeit wirken im Modell gleich (Abs 3 „oder“); jede der drei
-  Voraussetzungen ist notwendig.
+* **Dritte Person (`dritte_vorsatz_oder_grobe_gleich`).** Vorsatz und grobe Fahrlässigkeit wirken im Modell gleich (Abs 3 „oder“).
 * **Frist (`nichtLaenger_ja_bis_gleiches_datum`).** Bis zum Tag gleichen Datums drei Jahre nach dem Leistungstag ist der Tag stets `ja` (alle Tage, nicht nur die
   Beispiele des Ausgangsmoduls).
 
@@ -141,15 +140,21 @@ example : sonderbeitragsHoehe true false 40 25 = some 130 ∧ sonderbeitragsHoeh
 /-! ## § 25 Abs 3: dritte Person -/
 
 /-- **Vorsatz und grobe Fahrlässigkeit wirken gleich** (Abs 3 „oder“): Vertauscht man beide, bleibt das Ergebnis. -/
-theorem dritte_vorsatz_oder_grobe_gleich (a v g b : Bool) :
-    drittePersonErsatzMoeglich a v g b = drittePersonErsatzMoeglich a g v b := by
-  cases a <;> cases v <;> cases g <;> cases b <;> rfl
+theorem dritte_vorsatz_oder_grobe_gleich (a f v g b : Bool) :
+    drittePersonErsatzMoeglich a f v g b = drittePersonErsatzMoeglich a f g v b := by
+  cases a <;> cases f <;> cases v <;> cases g <;> cases b <;> rfl
 
-/-- **Alle drei Voraussetzungen sind im Modell nötig (Lesart: Abs 3 ‚kann‘ nennt hinreichende Gründe; die Umkehr ist ein Umkehrschluss):** Der Ersatz ist genau dann möglich, wenn Anzeige unterlassen oder falsche Angabe, Vorsatz oder grobe Fahrlässigkeit
-    und Verursachung des Bezugs vorliegen (ausgewiesen: rollt die Definition aus). Dass Vorsatz oder grobe Fahrlässigkeit auch für falsche Angaben verlangt sind, ist eine Lesart des Grundmoduls; nach dem Satzbau kann sich das Verschulden auch nur auf die unterlassene Anzeige beziehen. -/
-theorem dritte_gdw (a v g b : Bool) :
-    drittePersonErsatzMoeglich a v g b = true ↔ (a = true ∧ (v = true ∨ g = true) ∧ b = true) := by
-  cases a <;> cases v <;> cases g <;> cases b <;> simp [drittePersonErsatzMoeglich]
+/-- **Ausgewiesen (Entfaltung der Definition; Lesart: Abs 3 ‚kann‘ nennt hinreichende Gründe, die Umkehr ist ein Umkehrschluss):** Der Ersatz ist genau dann möglich (`ja`), wenn der Bezug verursacht ist, die Anzeige unterlassen oder
+    eine falsche Angabe gemacht wurde und Vorsatz oder grobe Fahrlässigkeit vorliegen. -/
+theorem dritte_gdw (a f v g b : Bool) :
+    drittePersonErsatzMoeglich a f v g b = .ja ↔ (b = true ∧ (a = true ∨ f = true) ∧ (v = true ∨ g = true)) := by
+  cases a <;> cases f <;> cases v <;> cases g <;> cases b <;> simp [drittePersonErsatzMoeglich, Wertung.ofBool]
+
+/-- **Ausgewiesen (Entfaltung der Definition; Lesart):** `offen` ist das Ergebnis genau bei falschen Angaben ohne Vorsatz und ohne grobe Fahrlässigkeit, die den Bezug verursacht haben: Der Satzbau sagt nicht, ob das Verschulden auch für die falschen Angaben
+    verlangt ist. -/
+theorem dritte_offen_gdw (a f v g b : Bool) :
+    drittePersonErsatzMoeglich a f v g b = .offen ↔ (b = true ∧ f = true ∧ v = false ∧ g = false) := by
+  cases a <;> cases f <;> cases v <;> cases g <;> cases b <;> simp [drittePersonErsatzMoeglich, Wertung.ofBool]
 
 /-! ## § 25 Abs 4: Aufrechnung -/
 
@@ -195,8 +200,9 @@ example := rueckforderungWochen_grenzen 1 6 (by decide)
 example := rueckforderungWochen_mono 1 3 6 8 (by decide) (by decide) (by decide)
 example := sonderbeitrag_nur_bei_verspaeteter_meldung true false 5000 3000 (by decide)
 example := sonderbeitrag_hoehe 5000 3000 16000 (by decide)
-example := dritte_vorsatz_oder_grobe_gleich true false true true
-example := dritte_gdw true true false true
+example := dritte_vorsatz_oder_grobe_gleich true false false true true
+example := dritte_gdw true false true false true
+example := dritte_offen_gdw false true false false true
 example := aufrechnung_maximal 100001 50000 (by decide)
 example := aufrechnung_mono 100000 120001 (by decide)
 example := aufrechnung_scharf 100001

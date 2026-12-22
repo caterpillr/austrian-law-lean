@@ -37,8 +37,8 @@ theorem frage_wohnungsaenderung :
     aenderungRechtzeitig kalender2026 (tagNr 2026 12 1) (tagNr 2026 12 9) .ja = .ja ∧
     aenderungRechtzeitig kalender2026 (tagNr 2026 12 1) (tagNr 2026 12 10) .offen = .nein := by decide +kernel
 
-/-- **Frage:** Meine Leistung für November 2026 wird wann ausgezahlt, und was gilt, wenn der Einbehalt höher ist als der Betrag? **Antwort:** Im Modell im Dezember 2026 (monatlich im Nachhinein, `auszahlungsmonat_folgemonat`);
-    für Dezember im Jänner des Folgejahres. Übersteigen Gebühr und Service-Entgelt den Betrag, sagt § 51 Abs 4 nichts: das Modell gibt keinen Betrag (`none`, nicht „unzulässig“); bei 1 600 Cent Betrag und 1 600 Cent Einbehalt bleibt null. -/
+/-- **Frage:** Wird meine Leistung für November 2026 noch im November ausgezahlt? **Antwort:** Nein, im Modell erst im Dezember 2026 (monatlich im Nachhinein, `auszahlungsmonat_folgemonat`);
+    für Dezember im Jänner des Folgejahres. Ist der Einbehalt höher als der Betrag: Übersteigen Gebühr und Service-Entgelt den Betrag, sagt § 51 Abs 4 nichts: das Modell gibt keinen Betrag (`none`, nicht „unzulässig“); bei 1 600 Cent Betrag und 1 600 Cent Einbehalt bleibt null. -/
 theorem frage_auszahlung :
     auszahlungsmonat 2026 11 = (2026, 12) ∧ auszahlungsmonat 2026 12 = (2027, 1) ∧
     auszahlungNachEinbehalt 1600 600 1000 = some 0 ∧ auszahlungNachEinbehalt 1599 600 1000 = none := by decide

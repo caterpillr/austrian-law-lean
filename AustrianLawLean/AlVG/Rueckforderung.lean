@@ -67,6 +67,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Normen „Al
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * § 24 Abs 2 Satz 5 und § 25 Abs 6 Satz 4: Die Frist verlängert sich, wenn die Nachweise nicht vor Ablauf von drei Jahren vorgelegt werden (können), „bis längstens drei Monate nach dem Vorliegen der Nachweise“. Wie weit die Verlängerung im Einzelnen reicht, sagt der Text nicht; das Modell lässt den Bereich zwischen dem Ende der drei Jahre und dem Ende der drei Monate offen (`Rueckforderung.zulaessig_beispiele`).
+* § 25 Abs 3: „vorsätzlich oder aus grober Fahrlässigkeit unterlassen oder falsche Angaben gemacht“ lässt nach dem Satzbau offen, ob das Verschulden auch für die falschen Angaben verlangt ist. Das Modell trennt beide Eingaben: unterlassene Anzeige ohne Verschulden ist `nein`, falsche Angaben ohne Vorsatz und ohne grobe Fahrlässigkeit sind `offen` (`Rueckforderung.dritte_beispiele`).
 * § 24 Abs 1 Satz 3 und 4: Das Begehren und die Vier-Wochen-Frist zur Bescheiderlassung sind Verfahrensfristen. Das Modell wendet § 33 Abs 2 AVG an (fällt das Fristende auf einen Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember, endet die Frist am nächsten Werktag), weil das AlVG nichts Abweichendes bestimmt und § 24 Abs 1 von einem Bescheid im Verfahren der Behörde spricht (`Rueckforderung.begehren_beispiele`, `Rueckforderung.ausser_kraft_beispiele`). Dass § 33 Abs 2 AVG auch für diese Frist gilt, ist eine Annahme aus dem Zusammenhang, kein Rechtssatz.
 * § 24 Abs 2 Satz 3 bis 5 und § 25 Abs 6: Die Dreijahresfristen und die Dreimonatsfrist nach dem Vorliegen der Nachweise sind Fristen, vor deren Ablauf die Behörde handeln muss. Ob ein Ende an einem Samstag, Sonntag oder Feiertag auf den nächsten Werktag rückt (§ 33 Abs 2 AVG), sagt der Text nicht, und Rechtsprechung dazu ist nicht abgefragt. Das Modell rechnet beide Lesarten: bis zum rechnerischen Ende ist die Maßnahme zulässig, am Tag des verschobenen Endes und davor offen, danach nicht mehr (`Rueckforderung.zulaessig_beispiele`, `Rueckforderung.zurueck_beispiele`).
 * § 24 Abs 2 Satz 3: „nach Ablauf von drei Jahren nach dem jeweiligen Anspruchs- oder Leistungszeitraum“: Das Modell lässt die Frist am Tag gleichen Datums drei Jahre nach dem Ende des Zeitraums enden.
@@ -86,7 +87,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Normen „Al
 
 ## Mutationstest
 
-Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den Definitionen): 90 Mutanten, 83 gültig, 83 getötet, 0 überlebt, 7 ungültig (Fehler in einer Definition). Sätze ohne brechenden Mutanten: keine. Definitionen ohne Killer: keine. Definitionen ohne gültigen Mutanten: sonderbeitragsGrundlage; gezielt von Hand mutiert (Anspruchslohn statt Kollektivvertragslohn, null statt Anspruchslohn): beide getötet.
+Geprüft am 22. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den Definitionen): 94 Mutanten, 87 gültig, 87 getötet, 0 überlebt, 7 ungültig (Fehler in einer Definition). Sätze ohne brechenden Mutanten: keine. Definitionen ohne Killer: keine. Definitionen ohne gültigen Mutanten: sonderbeitragsGrundlage; gezielt von Hand mutiert (Anspruchslohn statt Kollektivvertragslohn, null statt Anspruchslohn): beide getötet.
 
 ## Nicht modelliert
 
@@ -247,10 +248,15 @@ def sonderbeitragsGrundlage (kollektivvertragslohn : Option Nat) (anspruchslohn 
   | none => anspruchslohn
 
 /-- Abs 3: Eine dritte Person kann zum Ersatz verpflichtet werden, wenn sie eine ihr obliegende Anzeige vorsätzlich oder aus grober Fahrlässigkeit unterlassen oder falsche
-    Angaben gemacht und dadurch einen unberechtigten Bezug verursacht hat. Das Ergebnis ist die Möglichkeit (der Text sagt „kann“).
+    Angaben gemacht und dadurch einen unberechtigten Bezug verursacht hat. Das Ergebnis ist die Möglichkeit (der Text sagt „kann“). Ohne verursachten Bezug `nein`; bei Vorsatz oder grober
+    Fahrlässigkeit `ja`, wenn die Anzeige unterlassen oder eine falsche Angabe gemacht wurde. Ohne Verschulden ist die unterlassene Anzeige `nein`; falsche Angaben sind `offen`, weil der
+    Satzbau nicht sagt, ob das Verschulden auch für sie verlangt ist. `vorsatz` und `grobeFahrlaessigkeit` betreffen die jeweilige Handlung.
     @key art2p25/abs3 -/
-def drittePersonErsatzMoeglich (anzeigeUnterlassenOderFalsch vorsatz grobeFahrlaessigkeit bezugVerursacht : Bool) : Bool :=
-  anzeigeUnterlassenOderFalsch && (vorsatz || grobeFahrlaessigkeit) && bezugVerursacht
+def drittePersonErsatzMoeglich (anzeigeUnterlassen falscheAngaben vorsatz grobeFahrlaessigkeit bezugVerursacht : Bool) : Wertung :=
+  if !bezugVerursacht then .nein
+  else if vorsatz || grobeFahrlaessigkeit then Wertung.ofBool (anzeigeUnterlassen || falscheAngaben)
+  else if falscheAngaben then .offen
+  else .nein
 
 /-- Abs 4 Satz 1 und Abs 7 Satz 1: Rückforderungen können auf zu erbringende Leistungen aufgerechnet werden, wenn dem Leistungsbezieher die Hälfte des
     Leistungsbezuges freibleibt; das gilt auch für unberechtigt bezogene Beihilfen. Der höchstens aufrechenbare Betrag (Cent).
@@ -358,11 +364,14 @@ theorem sonderbeitrag_beispiele :
     sonderbeitragsHoehe true false 3 3 = some 12 ∧ sonderbeitragsHoehe true true 3 3 = none ∧ sonderbeitragsHoehe false false 3 3 = none ∧
     sonderbeitragsGrundlage (some 2000) 1800 = 2000 ∧ sonderbeitragsGrundlage none 1800 = 1800 := by decide
 
-/-- Befund: Die dritte Person: Anzeige unterlassen oder falsch, Vorsatz oder grobe Fahrlässigkeit, Bezug verursacht. -/
+/-- Befund: Die dritte Person: Anzeige unterlassen oder falsche Angaben, Verschulden, Bezug verursacht; falsche Angaben ohne Verschulden bleiben offen. -/
 theorem dritte_beispiele :
-    drittePersonErsatzMoeglich true true false true = true ∧ drittePersonErsatzMoeglich true false true true = true ∧
-    drittePersonErsatzMoeglich true false false true = false ∧ drittePersonErsatzMoeglich false true true true = false ∧
-    drittePersonErsatzMoeglich true true true false = false := by decide
+    drittePersonErsatzMoeglich true false true false true = .ja ∧ drittePersonErsatzMoeglich true false false true true = .ja ∧
+    drittePersonErsatzMoeglich false true true false true = .ja ∧ drittePersonErsatzMoeglich false true false true true = .ja ∧
+    drittePersonErsatzMoeglich true false false false true = .nein ∧ drittePersonErsatzMoeglich false true false false true = .offen ∧
+    drittePersonErsatzMoeglich true true false false true = .offen ∧ drittePersonErsatzMoeglich false false true true true = .nein ∧
+    drittePersonErsatzMoeglich false false false false true = .nein ∧ drittePersonErsatzMoeglich true true true true false = .nein ∧
+    drittePersonErsatzMoeglich false true false false false = .nein := by decide
 
 /-- Befund: Aufrechenbar ist höchstens die Hälfte der Leistung; der Rest bleibt frei. -/
 theorem aufrechnung_beispiele :

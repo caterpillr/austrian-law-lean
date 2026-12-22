@@ -700,7 +700,7 @@
       "dateien": [
         "AustrianLawLean/AlVG/KrankenversicherungLeistungsbezug.lean"
       ],
-      "notiz": "NOR40269908 (ab 2027-01-01): Abs 1 nennt weiter 7,65 vH; im Modell die Fassung bis 2026-12-31.",
+      "notiz": "NOR40269908 (ab 2027-01-01): Abs 1 nennt 7,65 vH (heute Abs 5), Abs 5 betrifft das Wochengeld; im Modell die Fassung bis 2026-12-31.",
       "bekannt": [
         "NOR40269908"
       ]

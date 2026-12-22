@@ -107,3 +107,25 @@ Unter dieser Bedeutung sind alle `nein` richtig und kein Verbot: Abs 3 ermächti
 * Gate, Vollbau, Links, Seitengröße, Negativkontrollen.
 * Die mitgelieferten `reviews/*` nur als Darstellung, nicht nachgeprüft. Mutationszahlen der Beitragenden nicht nachgerechnet.
 * Fragen: an den Sätzen und am Normtext gelesen; Zahlen durch den Bau (`decide`) gedeckt, nicht alle von Hand nachgerechnet.
+
+## Behebung
+
+22. Dezember 2026. Jeder Befund wurde zuerst am Normtext bzw. an den abgerufenen Dokumenten geprüft; alle tragen.
+
+1. Frist des § 25 Abs 6 als nicht geprüft benannt (Modulkopf, Frage mit Annahme ‚innerhalb der Frist verfügt‘, `site/befunde.md`).
+2. Befund auf 2005 bis 2007 (7,5) und ab 2008 (7,65) beschränkt, neuer Satz `beitragssatz_2005_bis_2007`; Werte vor 2005 als Modellverhalten bezeichnet (Allaussagen, Grundmodul, Frage, `site/befunde.md`).
+3. `uebergang`: Abzug bleibt, Eingabe heißt `gewaehrtEinschliesslichBeitraege`, Lesart im Kopf; kein Ergebnis ändert sich.
+4. `drittePersonErsatzMoeglich`: Eingaben geteilt, Ergebnis `Wertung`, falsche Angaben ohne Verschulden `offen`; `CORRECTIONS.md`.
+5. `auszahlungAnDritten`: Ermächtigung nach § 53 Abs 3, sonstiger Dritter `nein`; `CORRECTIONS.md`.
+6. Gesetzesnummer in beide Köpfe; `tools/stellen.py` 0 Fehler.
+7. Am 22. Dezember 2026 vom RIS abgerufen: Ra 2025/08/0044 (Rechtssatz L01) mit Wortlaut, Datum 20. 8. 2025, ECLI und ‚GRS wie Ra 2020/08/0177 B 19. Mai 2022 RS 1‘ sowie der Stammrechtssatz selbst. Das Zitat stimmt, nichts geändert.
+8. `example` mit der Rangordnung der Dauerstufen ergänzt.
+9. Die genannten Entfaltungen aus den Befunden (Modulköpfe, `site/befunde.md`) entfernt; Lesarten aus den Pflegekarenz-Befunden stehen jetzt bei den Annahmen.
+10. `site/befunde.md`: Beiträge zur Kranken- und Pensionsversicherung nach § 29.
+11. Docstring: ‚in der Summe enthaltener Bezug‘.
+12. Zählung der Betretungen seit der letzten Anwartschaft in Kopf und Frage.
+13. Frage umgestellt, Antwort beginnt mit Nein.
+
+Offene Fragen: a) nur das Redundanzargument in die Spannung von `AlVG.Altersteilzeit82`; b) siehe Befund 3; c) Satz in Hundertstel Prozent, `CORRECTIONS.md`; d) Befund 4; e) Befund 5.
+
+NOR40280221 (§ 22 ab 2027) und NOR40269908 (§ 42 ab 2027) am selben Tag abgerufen: Die Korridorausnahme fehlt in Abs 1, Abs 3 erfasst auch die Erfüllung der Anspruchsvoraussetzungen (im Kopf ergänzt); § 42 Abs 1 nennt 7,65 vH (‚weiter‘ berichtigt, auch in `stand/`).

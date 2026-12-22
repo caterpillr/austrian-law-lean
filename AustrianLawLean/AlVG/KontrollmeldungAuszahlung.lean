@@ -74,7 +74,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Normen „Al
 * § 51 Abs 2 Satz 3 und Abs 3: Die Sonder- oder Zwischenauszahlung (Abs 2 Satz 3) hängt nur am besonders berücksichtigungswürdigen Fall; die Bedingungen des Abs 3 (Zuerkennung, Umgehungsabsicht) gelten für die vorzeitige Auszahlung. Ob ein besonders berücksichtigungswürdiger Fall vorliegt und ob die Absicht besteht, die monatliche Auszahlung zu umgehen, ist Wertung; das Modell liefert die Zulässigkeit, nicht das Ermessen („kann“) (`KontrollmeldungAuszahlung.vorzeitig_beispiele`).
 * § 51 Abs 4 Satz 1: Übersteigt der Einbehalt den auszuzahlenden Betrag, sagt der Text nichts; das Modell gibt dann `none` (`KontrollmeldungAuszahlung.einbehalt_beispiele`).
 * § 51 Abs 4 Satz 2: „Anfang Dezember“ ist kein Datum; das Modell begrenzt nur den abzuführenden Betrag.
-* § 53 Abs 3: „kann die Leistung verläßlichen Familienangehörigen oder der Aufenthaltsgemeinde zur Verwendung für den Bezugsberechtigten ausgezahlt werden“ ist eine Ermächtigung ohne Verbot anderer Empfänger; für sonstige Dritte gibt das Modell `offen`, nicht `nein`. „Verläßlich“ ist Wertung (`KontrollmeldungAuszahlung.dritte_beispiele`).
+* § 53 Abs 3: „kann die Leistung verläßlichen Familienangehörigen oder der Aufenthaltsgemeinde zur Verwendung für den Bezugsberechtigten ausgezahlt werden“ ist eine Ermächtigung, kein Verbot anderer Empfänger. Das Modell fragt, ob Abs 3 zur Auszahlung an den Dritten ermächtigt: für sonstige Dritte `nein`; andere Gründe (Abs 1 und 2) sind damit nicht erfasst. „Verläßlich“ ist Wertung (`KontrollmeldungAuszahlung.dritte_beispiele`).
 * § 53 Abs 1: Der Text spricht nur vom Arbeitslosengeld; für die Notstandshilfe gibt das Modell `offen` (`KontrollmeldungAuszahlung.dritte_beispiele`).
 * § 55 Abs 1: „des Arbeitslosengeldes“ steht nur bei der Auszahlung; für die Geltendmachung und die Kontrollmeldung gibt das Modell bei jeder Leistungsart `ja`, für die Auszahlung der Notstandshilfe `offen` (`KontrollmeldungAuszahlung.gemeinde_beispiele`).
 
@@ -91,7 +91,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Normen „Al
 
 ## Mutationstest
 
-Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den Definitionen), nach der Überarbeitung aus der Prüfung: 131 Mutanten, 123 gültig, 120 getötet, 3 überlebt, 8 ungültig (Fehler in einer Definition). Sätze ohne brechenden Mutanten: keine. Definitionen ohne Killer: keine. Definitionen ohne gültigen Mutanten: `Cent` (Typabkürzung auf Nat, kein Rechenwert; jede Änderung des Typs bricht die Definitionen, die damit rechnen) und `sonderauszahlungZulaessig` (reicht die Wertung nur weiter; von Hand mutiert mit verneinter Wertung: getötet). Überlebende: `vorschreibungZulaessig` (`Wertung.oder`), `vorzeitigeAuszahlungZulaessig` und `auszahlungAnDritten` (`Wertung.und`), jeweils mit vertauschten Argumenten: gleichwertig, weil `Wertung.oder` und `Wertung.und` kommutativ sind.
+Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den Definitionen), nach der Überarbeitung aus der Prüfung und erneut am 22. Dezember 2026 (§ 53 Abs 3, gleiche Zahlen): 131 Mutanten, 123 gültig, 120 getötet, 3 überlebt, 8 ungültig (Fehler in einer Definition). Sätze ohne brechenden Mutanten: keine. Definitionen ohne Killer: keine. Definitionen ohne gültigen Mutanten: `Cent` (Typabkürzung auf Nat, kein Rechenwert; jede Änderung des Typs bricht die Definitionen, die damit rechnen) und `sonderauszahlungZulaessig` (reicht die Wertung nur weiter; von Hand mutiert mit verneinter Wertung: getötet). Überlebende: `vorschreibungZulaessig` (`Wertung.oder`), `vorzeitigeAuszahlungZulaessig` und `auszahlungAnDritten` (`Wertung.und`), jeweils mit vertauschten Argumenten: gleichwertig, weil `Wertung.oder` und `Wertung.und` kommutativ sind.
 
 ## Nicht modelliert
 
@@ -474,13 +474,14 @@ inductive Dritter where
   deriving DecidableEq, Repr
 
 /-- Abs 3: Ist der Bezugsberechtigte trunksüchtig oder rauschgiftsüchtig, kann die Leistung verlässlichen Familienangehörigen oder der Aufenthaltsgemeinde zur
-    Verwendung für den Bezugsberechtigten ausgezahlt werden (Ergebnis: Zulässigkeit der Auszahlung an den Dritten).
+    Verwendung für den Bezugsberechtigten ausgezahlt werden. Ergebnis: ob **Abs 3** zur Auszahlung an den Dritten ermächtigt. `nein` (etwa für sonstige Dritte) heißt nur, dass Abs 3 nicht
+    ermächtigt; andere Gründe (Abs 1 und 2) sind nicht erfasst, und es ist kein Verbot.
     @key art3p53/abs3 -/
 def auszahlungAnDritten (suechtig : Wertung) (d : Dritter) (verlaesslich : Wertung) : Wertung :=
   match d with
   | .familienangehoeriger => Wertung.und suechtig verlaesslich
   | .aufenthaltsgemeinde => suechtig
-  | .sonstiger => .offen
+  | .sonstiger => .nein
 
 theorem dritte_beispiele :
     anordnungZulaessig .arbeitslosengeld false true = .ja ∧ anordnungZulaessig .arbeitslosengeld true false = .ja ∧
@@ -491,8 +492,8 @@ theorem dritte_beispiele :
     auszahlungAnDritten .ja .familienangehoeriger .nein = .nein ∧ auszahlungAnDritten .ja .familienangehoeriger .offen = .offen ∧
     auszahlungAnDritten .nein .familienangehoeriger .offen = .nein ∧
     auszahlungAnDritten .offen .aufenthaltsgemeinde .ja = .offen ∧ auszahlungAnDritten .nein .aufenthaltsgemeinde .ja = .nein ∧
-    -- andere Dritte: der Text sagt nichts (Ermächtigung, kein Verbot)
-    auszahlungAnDritten .ja .sonstiger .ja = .offen ∧ auszahlungAnDritten .nein .sonstiger .ja = .offen := by
+    -- andere Dritte: Abs 3 ermächtigt nicht (kein Verbot; Abs 1 und 2 sind nicht erfasst)
+    auszahlungAnDritten .ja .sonstiger .ja = .nein ∧ auszahlungAnDritten .offen .sonstiger .offen = .nein := by
   decide
 
 /-! ## § 55: Mitwirkung der Gemeinden -/

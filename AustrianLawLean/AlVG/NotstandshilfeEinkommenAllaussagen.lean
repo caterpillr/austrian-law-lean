@@ -36,7 +36,6 @@ und zur Folge fehlender Nachweise; für den Fünfjahreszeitraum ist nur die Schr
   gar nicht (feste Sätze, Winterfeiertagsvergütung) oder nur mit seiner abgerundeten Hälfte (Unfallversorgung). Ob die Hälfte bei ungeradem Betrag auf- oder abzurunden ist, sagt der Text nicht; das Modell
   rundet den zählenden Teil ab (Lesart; `unfall_haelfte_grenzen` zeigt, dass der Unterschied höchstens einen Cent ausmacht).
 * **Die Monatswerte sind abgerundet: nie größer als der genaue Wert und um weniger als einen Cent kleiner (je Monatswert; bei vorübergehender Tätigkeit für `n ≥ 1`)** (`monatswert_durchgehend_grenzen`, `monatswert_voruebergehend_grenzen`); der Text nennt keine Rundung (Lesart, abgerundet).
-* **Beim Fortbezug geht die feststehende Fristüberschreitung den offenen Bedingungen vor, für alle Eingaben** (`fortbezug_ausserhalb_hat_vorrang`).
 
 ## Nicht modelliert
 
@@ -132,7 +131,7 @@ theorem einkommen_winterfeiertag_unerheblich (p : Posten) (w : Nat) :
     einkommen { p with einkommenEStG := p.einkommenEStG + w, winterfeiertagsverguetung := p.winterfeiertagsverguetung + w } = einkommen p := by
   simp only [einkommen]; omega
 
-/-- Ausgewiesen (Entfaltung der Definition). **Satz (für alle Eingaben, nur Unfallversorgung):** Ohne weitere Unfallversorgung im Posten (`unfallversorgungBezuege = 0`) erhöht ein im EStG-Einkommen enthaltener Bezug `u` das Einkommen um genau `u / 2`. -/
+/-- Ausgewiesen (Entfaltung der Definition). **Satz (für alle Eingaben, nur Unfallversorgung):** Ohne weitere Unfallversorgung im Posten (`unfallversorgungBezuege = 0`) erhöht ein in der Summe enthaltener Bezug `u` das Einkommen um genau `u / 2`. -/
 theorem einkommen_unfall_haelfte_einzeln (p : Posten) (h : p.unfallversorgungBezuege = 0) (u : Nat) :
     einkommen { p with einkommenEStG := p.einkommenEStG + u, unfallversorgungBezuege := u } = einkommen p + (unfallHaelfte u : Int) := by
   simp only [einkommen, unfallHaelfte, h]; omega

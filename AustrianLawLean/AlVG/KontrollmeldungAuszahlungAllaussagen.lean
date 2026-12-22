@@ -27,8 +27,7 @@ Eingaben, was `AlVG.KontrollmeldungAuszahlung` nur an einzelnen Werten prüft. Q
   liegt nie über dem Service-Entgelt und nie über der Novemberleistung (`abzufuehren_le`); nach Annahme (5) des Basismoduls (keine Verfahrensfrist, kein Text) wird die Frist des Dachverbands nicht verschoben, sie ist der Vergleich der Tageszahlen
   (`datenRechtzeitig_gdw`, `datenRechtzeitig_abwaerts`; Entfaltung, ausgewiesen). Der Höchstbetrag der vorzeitigen Auszahlung ist im Modell (Formel Tagessatz mal Anspruchstage ist eine Annahme des Basismoduls, kein Text) monoton (`hoechstbetrag_mono`, ausgewiesen). **Feststehend schlägt offen:** Eine wiederholte vorzeitige Auszahlung mit Umgehungsabsicht ist `nein`, welche Wertung auch offen bleibt
   (`vorzeitig_umgehung_nein`); ist sie nicht wiederholt, liest das Modell die Absicht nicht (`vorzeitig_nicht_wiederholt_absicht_egal`; der Text schweigt dort, das ist keine Aussage, die Absicht sei unerheblich). Ferner: `vorschreibung_oefter_ja_bei_verdacht`, `taetigkeit_nicht_angezeigt_nein`, `pflichtige_leistungsbezieher`.
-* **Dritte und Gemeinden (§ 53, § 55).** Ein Schweigen des Textes bleibt `offen` bzw. `none`: die Anordnung bei Notstandshilfe (`anordnung_notstandshilfe_offen`), die Auszahlung
-  an sonstige Dritte (`dritte_sonstige_offen`), der Empfänger ohne Vertreter (`empfaenger_none_gdw`). Das Basismodul gibt für Familienangehörige ohne Sucht `nein` (während es für sonstige Dritte `offen` lässt, obwohl Abs 3 nur ermächtigt und nichts verbietet: eine Unstimmigkeit im Basismodul, hier nur bewiesen, nicht gutgeheißen); dieses `nein` entscheidet, auch wenn die Verlässlichkeit offen ist (`dritte_familie_nein_schlaegt_offen`). Bei der Aufenthaltsgemeinde liest das Modell die Verlässlichkeit nicht (Satzbau-Lesart: „verlässlichen“ bezieht sich nur auf die Familienangehörigen; `dritte_gemeinde_verlaesslichkeit_egal`, ausgewiesen). Die Gemeinde
+* **Dritte und Gemeinden (§ 53, § 55).** Ein Schweigen des Textes bleibt `offen` bzw. `none`: die Anordnung bei Notstandshilfe (`anordnung_notstandshilfe_offen`), der Empfänger ohne Vertreter (`empfaenger_none_gdw`). Abs 3 ermächtigt nur bei Sucht und nur gegenüber Familienangehörigen und Aufenthaltsgemeinde: Für sonstige Dritte (`dritte_sonstige_nein`, ausgewiesen) und ohne Sucht gibt das Basismodul `nein`, das heißt nur: Abs 3 ermächtigt nicht (kein Verbot, Abs 1 und 2 sind nicht erfasst); dieses `nein` entscheidet, auch wenn die Verlässlichkeit offen ist (`dritte_familie_nein_schlaegt_offen`). Bei der Aufenthaltsgemeinde liest das Modell die Verlässlichkeit nicht (Satzbau-Lesart: „verlässlichen“ bezieht sich nur auf die Familienangehörigen; `dritte_gemeinde_verlaesslichkeit_egal`, ausgewiesen). Die Gemeinde
   hat nach § 55 Abs 1 keine Pflicht, wenn die Landesgeschäftsstelle es nicht verlangt (Lesart: „auf Verlangen“ ist notwendige Bedingung; `gemeinde_ohne_verlangen_nein`); bei Verlangen unterscheiden sich Arbeitslosengeld und Notstandshilfe nur bei der Auszahlung
   (`gemeinde_unterschied_nur_auszahlung`).
 
@@ -345,14 +344,14 @@ example :
 /-- **Satz (Schweigen ist nicht „nein“, Abs 1; ausgewiesen als Entfaltung):** Bei der Notstandshilfe nennt § 53 Abs 1 nur das Arbeitslosengeld; das Ergebnis ist für alle Eingaben `offen`. -/
 theorem anordnung_notstandshilfe_offen (a b : Bool) : anordnungZulaessig .notstandshilfe a b = .offen := rfl
 
-/-- **Satz (Schweigen, Abs 3; ausgewiesen als Entfaltung):** Für sonstige Dritte sagt der Text nichts: das Ergebnis ist für alle Eingaben `offen`. -/
-theorem dritte_sonstige_offen (s v : Wertung) : auszahlungAnDritten s .sonstiger v = .offen := rfl
+/-- **Satz (Abs 3; ausgewiesen als Entfaltung):** Für sonstige Dritte ermächtigt Abs 3 nicht: das Ergebnis ist für alle Eingaben `nein` (kein Verbot, Abs 1 und 2 sind nicht erfasst). -/
+theorem dritte_sonstige_nein (s v : Wertung) : auszahlungAnDritten s .sonstiger v = .nein := rfl
 
 /-- **Satz (Abs 2):** Es gibt keinen Empfänger genau dann, wenn der Bezugsberechtigte handlungsunfähig ist und keinen Vertreter hat. -/
 theorem empfaenger_none_gdw (h : Bool) (v : Vertretung) : empfaenger h v = none ↔ h = true ∧ v = .keine := by
   cases h <;> cases v <;> simp [empfaenger]
 
-/-- **Satz (feststehend schlägt offen, Abs 3):** Steht fest, dass keine Sucht vorliegt, gibt das Basismodul `nein` für Familienangehörige, auch wenn die Verlässlichkeit offen ist. Abs 3 ermächtigt nur bei Sucht und verbietet sonst nichts; das `nein` ist hier das des Basismoduls (dort für sonstige Dritte `offen`, uneinheitlich), nicht eine Aussage über ein Verbot. -/
+/-- **Satz (feststehend schlägt offen, Abs 3):** Steht fest, dass keine Sucht vorliegt, gibt das Basismodul `nein` für Familienangehörige, auch wenn die Verlässlichkeit offen ist. Abs 3 ermächtigt nur bei Sucht; das `nein` heißt, dass Abs 3 nicht ermächtigt, und ist keine Aussage über ein Verbot. -/
 theorem dritte_familie_nein_schlaegt_offen (v : Wertung) : auszahlungAnDritten .nein .familienangehoeriger v = .nein := by
   cases v <;> rfl
 
@@ -421,7 +420,7 @@ example := hoechstbetrag_mono 10 20 3000 4000 (by decide) (by decide)
 example := vorzeitig_umgehung_nein .ja true .ja
 example := vorzeitig_nicht_wiederholt_absicht_egal .ja true .ja .ja .nein
 example := anordnung_notstandshilfe_offen true false
-example := dritte_sonstige_offen .ja .nein
+example := dritte_sonstige_nein .ja .nein
 example := empfaenger_none_gdw true .keine
 example := dritte_familie_nein_schlaegt_offen .offen
 example := dritte_gemeinde_verlaesslichkeit_egal .ja .ja .nein

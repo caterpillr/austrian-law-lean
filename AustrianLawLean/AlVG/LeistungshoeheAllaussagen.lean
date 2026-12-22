@@ -3,7 +3,7 @@ import AustrianLawLean.AlVG.Leistungshoehe
 /-!
 # Allaussagen zu §§ 20 und 21a AlVG: Schulungszuschlag, Anpassung, Familienzuschlag und Anrechnung
 
-Fassung: wie `AlVG.Leistungshoehe` (RIS, geltende Fassung vom 16. Dezember 2026, Arbeitslosenversicherungsgesetz 1977, `NOR40272227` für Art. 2 § 20,
+Fassung: wie `AlVG.Leistungshoehe` (RIS, geltende Fassung vom 16. Dezember 2026, Arbeitslosenversicherungsgesetz 1977, Gesetzesnummer `10008407`, `NOR40272227` für Art. 2 § 20,
 `NOR40053737` für Art. 2 § 21a). Dieses Modul ändert keine Definition; es beweist für alle Eingaben, was `AlVG.Leistungshoehe` nur an einzelnen Werten
 prüft (`Leistungshoehe.zuschlag_beispiele`, `Leistungshoehe.anpassung_beispiele`, `Leistungshoehe.anrechnung_beispiele` und andere). Quellen und Wortlaut stehen im Kopf
 von `AlVG.Leistungshoehe`; hier werden Normen nur genannt, nicht neu zitiert.
@@ -345,6 +345,8 @@ def rang : Dauerstufe → Nat
   | .unterVierMonate => 0
   | .abVierMonate => 1
   | .abZwoelfMonate => 2
+
+example : rang .unterVierMonate < rang .abVierMonate ∧ rang .abVierMonate < rang .abZwoelfMonate := by decide
 
 /-- Ein späterer letzter Tag der Maßnahme ergibt nie eine niedrigere Dauerstufe (für jeden Beginn).
     @key art2p20/abs6/satz2 -/

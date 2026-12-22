@@ -22,7 +22,7 @@ theorem frage_drei_krankheitstage :
 
 /-- **Frage:** Ist der Beitragssatz zur Krankenversicherung der Leistungsbezieher ab 2008 niedriger als 2006?
     **Antwort:** Nein, höher (hier nur der Satz bei gleicher Leistung; wer den Beitrag trägt, ist nicht modelliert). Der Satz beträgt ab 2008 7,65 vH, 2005 bis 2007 7,5 vH (§ 42 Abs 1 und Abs 5 Satz 1 AlVG). Im Modell der bis 31. Dezember 2026 geltenden Fassung gilt für jedes Jahr ab 2008 derselbe Satz (auch die Fassung ab 2027 nennt 7,65 vH)
-    (`beitragssatz_ab_2008`); der Satz der Jahre 2005 bis 2007 liegt unter dem davor und dem danach (`beitragssatz_2005_2007_niedriger`). -/
+    (`beitragssatz_ab_2008`); in den Jahren 2005 bis 2007 gelten 7,5 vH (`beitragssatz_2005_bis_2007`). -/
 theorem frage_beitrag_2008_gegen_2006 :
     beitragssatz 2006 < beitragssatz 2008 ∧ (∀ j, 2008 ≤ j → beitragssatz j = 765) := by
   exact ⟨by decide, beitragssatz_ab_2008⟩
