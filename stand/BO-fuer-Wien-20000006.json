@@ -113,6 +113,51 @@
         "AustrianLawLean/Raumordnung/Plan.lean"
       ],
       "land": "Wien"
+    },
+    {
+      "kurz": "BO für Wien",
+      "land": "Wien",
+      "gesetzesnummer": "20000006",
+      "art": "§",
+      "nummer": "7a",
+      "dokumentnummer": "LWI40018419",
+      "hash": "sha256:7ddb2f03b12bdd6b426b056b53bf33cd1631ce0bb0c3f5513514e97660636a25",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WrBO/KurzfristigeVermietung.lean",
+        "AustrianLawLean/Pruefungen/Wohnungseigentumsvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "BO für Wien",
+      "land": "Wien",
+      "gesetzesnummer": "20000006",
+      "art": "§",
+      "nummer": "119",
+      "dokumentnummer": "LWI40018420",
+      "hash": "sha256:9ade457a4a1f7b3a24ecff811a2edd4649c50776e22dbf633a343a3f462c23a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WrBO/KurzfristigeVermietung.lean",
+        "AustrianLawLean/Pruefungen/Wohnungseigentumsvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "BO für Wien",
+      "land": "Wien",
+      "gesetzesnummer": "20000006",
+      "art": "§",
+      "nummer": "129",
+      "dokumentnummer": "LWI40017756",
+      "hash": "sha256:76e6e7b5fb06635ac5c82bc41a79bd6568de559fead4ee9cfec884e35f178c6b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WrBO/KurzfristigeVermietung.lean",
+        "AustrianLawLean/Pruefungen/Wohnungseigentumsvertrag.lean"
+      ]
     }
   ]
 }

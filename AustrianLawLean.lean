@@ -2292,6 +2292,7 @@ import AustrianLawLean.Pruefungen.OnlineShopAGB
 import AustrianLawLean.Pruefungen.Rechnung
 import AustrianLawLean.Pruefungen.Umlaufbeschluss
 import AustrianLawLean.Pruefungen.Vereinsstatuten
+import AustrianLawLean.Pruefungen.Wohnungseigentumsvertrag
 import AustrianLawLean.Pruefungen.Wohnungskaufvertrag
 import AustrianLawLean.PSG.Grunderwerb
 import AustrianLawLean.PSG.Privatstiftung
@@ -3224,6 +3225,7 @@ import AustrianLawLean.WMG.Zeitreihe
 import AustrianLawLean.WrBaumSchG.Bewilligung
 import AustrianLawLean.WrBaumSchG.Schutz
 import AustrianLawLean.WrBaumSchG.Strafen
+import AustrianLawLean.WrBO.KurzfristigeVermietung
 import AustrianLawLean.WrBO.Querschnitt
 import AustrianLawLean.WrBuG.Ausschank
 import AustrianLawLean.WrFischG.Fischkarte

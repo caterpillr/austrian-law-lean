@@ -4,6 +4,7 @@ import AustrianLawLean.WEG.Aenderung
 import AustrianLawLean.WEG.Verwaltung
 import AustrianLawLean.WEG.Minderheit
 import AustrianLawLean.WEG.Ausschluss
+import AustrianLawLean.WrBO.KurzfristigeVermietung
 
 /-!
 # Fragen: Wohnungseigentum
@@ -103,5 +104,24 @@ theorem anfechtung_garagenumbau :
     aufhebungsantragInFrist true ⟨2027, 1, 31⟩ ⟨2027, 3, 1⟩ = true ∧
     aufhebungsantragInFrist true ⟨2027, 1, 31⟩ ⟨2027, 4, 30⟩ = true ∧
     aufhebungsantragInFrist true ⟨2027, 1, 31⟩ ⟨2027, 5, 1⟩ = false := by decide
+
+/-! ## Kurzzeitvermietung in Wien -/
+
+open WEG.Aenderung WrBO.KurzfristigeVermietung in
+/-- **Frage:** Darf ich meine Eigentumswohnung in Wien über Airbnb vermieten?
+    **Antwort:** Es braucht zwei Dinge. Im Haus: Tageweise Vermietung an Touristen ändert die Widmung der
+    Wohnung (OGH 5 Ob 2/25t), dafür müssen alle anderen Wohnungseigentümer zustimmen, vorweg im
+    Wohnungseigentumsvertrag oder einzeln; ohne Zustimmung können sie sich wehren. Nach der Bauordnung: Ohne
+    Bewilligung geht es (ab 10. November 2026) nur bis 90 Tage im Jahr, wenn Sie dort wohnen bleiben, keine
+    andere Wohnung in Wien so vermieten und die Ortstaxe zahlen (§ 119 Abs 2a lit b BO für Wien), außerhalb
+    einer Wohnzone; in der Wohnzone ist das offen. Darüber hinaus braucht es eine Ausnahmebewilligung, für die
+    alle Miteigentümer eigens schriftlich zustimmen müssen; die Klausel im Vertrag genügt dafür nicht
+    (VwGH Ra 2025/05/0007). -/
+theorem airbnb_eigentumswohnung :
+    zustimmung { art := .sonstige, beeintraechtigungMoeglich := .ja } ≠ .nichtErforderlich ∧
+    erlaubnis beispiel = .ohneBewilligung ∧
+    erlaubnis { beispiel with wohnzone := some true } = .nichtEntschieden ∧
+    erlaubnis { beispiel with tageImJahr := some 91 } = .nurMitAusnahmebewilligung ∧
+    genuegtDemAntrag .nurImWohnungseigentumsvertrag = false := by decide
 
 end AustrianLawLean.Fragen.Wohnungseigentum
