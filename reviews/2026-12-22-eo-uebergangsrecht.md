@@ -56,6 +56,7 @@ Fragen und Fälle: Keine Frage und kein Fall ruft eine geänderte Funktion auf. 
 * `lake build --wfail` aller 140 Module der EO und der zwei geänderten Fragen/Fälle: erfolgreich (712 Jobs). Kein Vollbau, kein Gate.
 * `stellen.py --streng` über die zwölf Module mit geänderten oder neuen Definitionen: 114/114 Absätze, 162/162 Sätze, 0 Fehler. `hinweise.py` über alle geänderten Dateien: 0 Fehler, 0 Hinweise (3268 Rechtssatz-Zitate geprüft, 56 nicht prüfbar).
 * `zitate.py`: zwei Zitate nicht gefunden, beide in `Gewaltschutz` (Zeilen 91 und 111). Sie standen dort schon vorher, der alte Stand ergibt dieselben zwei; nicht angefasst.
+* Nach dem Merge von `origin/main` (`4127ac3b`, mit PR #1241): alle Module der EO und die zwölf anderen, die EO-Module importieren, mit `--wfail` erfolgreich; `check_sources.sh --ohne-tests` OK.
 * Linkprüfung ohne Aussage: Sie braucht die API eines Vollbaus, hier liegt nur eine ältere.
 * `check_sources.sh --ohne-tests`: OK. `module_erzeugen.py` gelaufen.
 * Mutation, `-j 2`: `Uebergang502` ganz 68/61/60/1/7 (Mutanten/gültig/getötet/überlebt/ungültig), `Zustaendigkeit3` ganz 61/43/42/1/18; sonst nur die geänderten Definitionen, Zahlen im jeweiligen Kopf. Alle Überlebenden sind gleichwertig. 21 Handmutanten (Stichtag entfernt oder vertauscht): 20 getötet; der eine Überlebende (`auftrag382k`, Zinsbildung in der Wortlautsicht) ist gleichwertig.
