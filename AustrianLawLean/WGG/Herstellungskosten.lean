@@ -121,7 +121,7 @@ theorem sonstige_nur_soweit (p : Posten) :
     nützlicher Aufwendungen, höchstens der Verkehrswert zum maßgebenden Zeitpunkt (Satz 2). Für vor dem 1. Juli 1979 erworbene
     Grundstücke gilt die Regel nicht (§ 39 Abs 10; `none`, das frühere Recht ist nicht gerechnet).
 
-    @key p13/abs2/s1/satz1 p13/abs2/s1/satz2 -/
+    @key p13/abs2/s1/satz1 p13/abs2/s1/satz2 p39/abs10 -/
 def grundkosten (erwerb : Datum) (wertErwerbCent anpassungCent abgeltungCent wertMassgebendCent : Nat) : Option Nat :=
   if Datum.lt erwerb ⟨1979, 7, 1⟩ then none
   else some (min (wertErwerbCent + anpassungCent + abgeltungCent) wertMassgebendCent)

@@ -101,10 +101,11 @@
       "hash": "sha256:0ca318180772e65040215420403d54821938edc9f08e79542840c58a59304d78",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
-      "notiz": "nur Abs 1 und 2 zitiert; Abs 2 Frist von sechs Monaten modelliert",
+      "notiz": "Abs 2 und 3 modelliert (Fixpreisverfahren, Frist von sechs Monaten auch Eigentum); Abs 1 nicht modelliert (Ermächtigung)",
       "dateien": [
+        "AustrianLawLean/Faelle/Genossenschaftswohnung.lean",
         "AustrianLawLean/WGG/Eigentum.lean",
-        "AustrianLawLean/Faelle/Genossenschaftswohnung.lean"
+        "AustrianLawLean/WGG/Fixpreisverfahren.lean"
       ]
     },
     {
@@ -116,10 +117,11 @@
       "hash": "sha256:25ddca1225e59749c5f820527e4ef8bed4ea53a65410206fb50b7354a2a7ca02",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
-      "notiz": "Abs 1 und Eingang von Abs 3 modelliert",
+      "notiz": "Abs 1 (Eigentum), 2, 3, 3a, 4 (Fixpreisverfahren) modelliert",
       "dateien": [
+        "AustrianLawLean/Faelle/Genossenschaftswohnung.lean",
         "AustrianLawLean/WGG/Eigentum.lean",
-        "AustrianLawLean/Faelle/Genossenschaftswohnung.lean"
+        "AustrianLawLean/WGG/Fixpreisverfahren.lean"
       ],
       "historisch": [
         "NOR40080557"
@@ -148,7 +150,7 @@
       "hash": "sha256:91fb3532242fe6b51ed1045cc888737930f24c3edae2959f6a40351948d816fe",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
-      "notiz": "nur Abs 2 zitiert und modelliert",
+      "notiz": "Abs 1 bis 3 modelliert (Finanzierungsbeitrag)",
       "dateien": [
         "AustrianLawLean/WGG/Finanzierungsbeitrag.lean",
         "AustrianLawLean/Faelle/Genossenschaftswohnung.lean"
@@ -190,11 +192,14 @@
         "AustrianLawLean/WGG/Finanzierungsbeitrag.lean",
         "AustrianLawLean/WGG/GrundsaetzeFixpreisband.lean",
         "AustrianLawLean/WGG/PflichtenPruefung.lean",
+        "AustrianLawLean/WGG/UebergangAltbau.lean",
+        "AustrianLawLean/WGG/UebergangBestand.lean",
+        "AustrianLawLean/WGG/UebergangStichtage.lean",
         "AustrianLawLean/WGG/WohnungseigentumPreis.lean",
         "AustrianLawLean/WGG/ZustimmungSitzverlegung.lean",
         "AustrianLawLean/WGG/ZuverlaessigkeitBezuege.lean"
       ],
-      "notiz": "Übergangsbestimmungen; Abs 37 Satz 1 bis 3 (Vertragszeitpunkt, WGG.Eigentum) modelliert; Abs 36 Satz 2 und Abs 25 genannt; Abs 27 (Rückzahlung bei vor dem 1. 7. 2000 bezogenen Baulichkeiten) zitiert, nicht modelliert (Issue #65)"
+      "notiz": "Übergangsbestimmungen; alle Absätze zugeordnet (UebergangAltbau, UebergangBestand, UebergangStichtage und die Module zu den jeweiligen Vorschriften); Abs 2, 4a, 5, 6d, 15, 18 Z 6, 23 Satz 2, 28 nicht modelliert"
     },
     {
       "kurz": "WGG",
@@ -205,11 +210,12 @@
       "hash": "sha256:21aa6849c3c6a520aea7be190baefa3f52dca83d16a5a131e4d228151f3fbdc3",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
-      "notiz": "Abs 3 Eingang zitiert (grundsätzlich unbefristete Vergabe, Issue #62), nicht modelliert; Abs 4 bis 6 als Personenkreis für § 15f modelliert (WGG.Eigentum)",
+      "notiz": "Abs 1 und 2, 3, 5 Z 1, 6 modelliert (Wohnungsvergabe); Abs 4 und Gleichstellung als Personenkreis (Eigentum); Abs 5 Satz 1, Z 2 und 3 nicht modelliert (Verweise)",
       "dateien": [
         "AustrianLawLean/WGG/Eigentum.lean",
         "AustrianLawLean/WGG/Mietrecht.lean",
-        "AustrianLawLean/WGG/WohnungseigentumPreis.lean"
+        "AustrianLawLean/WGG/WohnungseigentumPreis.lean",
+        "AustrianLawLean/WGG/Wohnungsvergabe.lean"
       ]
     },
     {
@@ -1194,6 +1200,31 @@
       "dateien": [
         "AustrianLawLean/WGG/Mietrecht.lean",
         "AustrianLawLean/WGG/Kuendigungsgruende.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WGG 1979 §8",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/WGG/Wohnungsvergabe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WGG 1979 §15d",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/WGG/Fixpreisverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WGG 1979 §39",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/WGG/UebergangAltbau.lean",
+        "AustrianLawLean/WGG/UebergangStichtage.lean"
       ]
     }
   ]

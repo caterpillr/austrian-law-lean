@@ -1,7 +1,10 @@
+import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.WGG.Entgelt
+
 /-!
 # Finanzierungsbeitrag und Rückzahlung bei Auflösung (§ 17 WGG)
 
-Fassung: RIS, geltende Fassung am 5. Dezember 2026, CC BY 4.0. WGG (Gesetzesnummer 10011509): § 17
+Fassung: RIS, geltende Fassung am 5. Dezember 2026 (§ 17a: 22. Dezember 2026), CC BY 4.0. WGG (Gesetzesnummer `10011509`): § 17
 (`NOR40177541`), § 17a (`NOR40216882`).
 
 Zitate:
@@ -26,6 +29,12 @@ Zitate:
   ein Jahr, gerechnet vom Vertragsabschluß, zurückliegt. Die geleisteten Beträge sind im Falle der
   Vertragsauflösung vor Baubeginn zurückzuerstatten und mit dem sich aus § 14 Abs. 1 Z 3 ergebenden
   Zinsfuß jährlich zu verzinsen.“
+* **§ 17a Abs 1 WGG:** „Abweichend von § 13 Abs. 2 können vom Mieter oder sonstigen Nutzungsberechtigten neben dem
+  Entgelt geleistete Grund- und Baukostenbeiträge nachträglich bis zum Ausmaß gemäß § 17 Abs. 1 unter sinngemäßer Anwendung des
+  § 13 Abs. 2b durch Eigen- oder Fremdmittel ersetzt werden. Für die sich daraus ergebende Änderung der Entgeltberechnung ist
+  § 14 Abs. 1 sinngemäß anzuwenden.“
+* **§ 17a Abs 3 WGG:** „Für die von der Bauvereinigung zur Umfinanzierung eingesetzten Eigen- oder Fremdmittel können auch die
+  Beträge gemäß § 14 Abs. 7 Z 1 verwendet werden.“
 * **§ 17a Abs 2 WGG:** „Im Falle einer Umfinanzierung gemäß Abs. 1 hat der Mieter oder sonstige
   Nutzungsberechtigte – unabhängig von der Auflösung seines Miet- oder sonstigen Nutzungsvertrages – binnen acht
   Wochen insoweit einen Anspruch auf Rückzahlung gemäß § 17 Abs. 1.“
@@ -81,7 +90,7 @@ Issue #65, teilweise (Stand 9. 12. 2026): Die Normgeschichte
 1. 7. 2000 (BGBl I 36/2000) „1 vH pro Jahr“ ohne Aufwertung; eine Umstellung zwischen Jahren und Monaten gab es nicht. Die
 Übergangsbestimmung § 39 Abs 27 WGG (NOR40268886) sagt für Baulichkeiten, die vor dem 1. Juli 2000 bezogen wurden: bis
 31. Dezember 2000 Rückzahlung „im Ausmaß gemäß § 17 Abs. 4 in der bis 30. Juni 2000 geltenden Fassung“, „ab dem 1. Jänner 2001
-vermindert um eine Abschreibung von 1 vH pro Jahr“ (nicht modelliert). Eine OGH-Entscheidung zur Zählung von Teiljahren in der
+vermindert um eine Abschreibung von 1 vH pro Jahr“ (`WGG.UebergangStichtage.rueckzahlung27`). Eine OGH-Entscheidung zur Zählung von Teiljahren in der
 geltenden Fassung wurde nicht gefunden. Abgefragt: Justiz, Suchworte ‚Finanzierungsbeitrag‘ (12 Rechtssätze, keiner zur
 Zählweise), ‚Abschreibung‘ mit Norm WGG § 17, ‚Benützungsbewilligung Abschreibung‘, ‚Finanzierungsbeitrag Monate
 Abschreibung‘; Bvwg ‚Finanzierungsbeitrag Abschreibung‘ (ein Treffer, nicht gelesen). Beide Rechnungen am Beispiel 14 000 Euro,
@@ -94,13 +103,12 @@ Abs 4 Satz 2 und § 13 Abs 2 in älteren Fassungen ist nicht Teil des geltenden 
 
 * Die Verrechnung mit Forderungen des Vermieters (§ 17 Abs 3 Halbsatz 2), der Verzug und die
   Verzinsung nach acht Wochen, die Höhe der Beträge selbst (Grund- und Baukostenbeiträge nach § 17 Abs 6
-  Satz 1, Preisbasis wird nur als Alter geprüft), die Umfinanzierung (§ 17a: nur der Anspruch
-  auf Rückzahlung nach 8 Wochen ist als `umfinanzierungFaellig` modelliert; §§ 17b und 17c rechnet `WGG.Umfinanzierung`), Auswirkung der Insolvenz
+  Satz 1, Preisbasis wird nur als Alter geprüft), die sinngemäße Anwendung des § 13 Abs 2b bei der Ersetzung nach § 17a Abs 1
+  (§§ 17b und 17c rechnet `WGG.Umfinanzierung`), Auswirkung der Insolvenz
   (RS0134344), mehrere Mieter und Erben, die Rückzahlung bei Eintritt (§ 14 MRG, RS0116682, RS0116683).
-* Die Übergangsregel § 39 Abs 27 WGG für vor dem 1. Juli 2000 bezogene Baulichkeiten (Altbetrag mit 2 vH und Aufwertung bis
-  31. 12. 2000, danach 1 vH; dazu LG Wr. Neustadt 18 R 132/15p, Rechtssatz RWN0000020, 19. 4. 2016, ECLI:AT:LG00239:2016:RWN0000020:
-  zum 31. 12. 2000 ist eine »Bilanz« zu erstellen, der Betrag »wird in Folge einer 1%-igen Abwertung unterzogen«; Landesgericht, nicht
-  bindend). `abschreibung` gilt nur für die reine 1-vH-Rechnung, also für Fälle ohne diese Übergangsregel.
+* Die Übergangsregel § 39 Abs 27 WGG für vor dem 1. Juli 2000 bezogene Baulichkeiten rechnet
+  `WGG.UebergangStichtage.rueckzahlung27`; der Betrag nach der alten Fassung zum 31. Dezember 2000 ist dort Eingabe.
+  `abschreibung` gilt nur für die reine 1-vH-Rechnung, also für Fälle ohne diese Übergangsregel.
 * Tage: Fristen als ganze Tage seit Räumung, ohne Samstag, Sonntag, Feiertag (§ 903 ABGB).
 
 Keine Rechtsauskunft. Siehe README.
@@ -115,7 +123,9 @@ namespace AustrianLawLean.WGG.Finanzierungsbeitrag
 def vor1955 (bewilligungsjahr : Nat) : Bool := bewilligungsjahr ≤ 1954
 
 /-- § 17 Abs 4: Abschreibung in Cent: 1 vH pro vollendetem Jahr ab Benützungsbewilligung (bei früherem
-    Beziehen ab diesem Zeitpunkt), höchstens der ganze Beitrag. -/
+    Beziehen ab diesem Zeitpunkt), höchstens der ganze Beitrag.
+
+    @key p17/abs4 -/
 def abschreibung (beitragCent jahre : Nat) : Nat := beitragCent * (min 100 jahre) / 100
 
 /-- § 17 Abs 4, **andere Lesart** (anteilig nach vollendeten Monaten, wie der OGH in 5 Ob 323/00m zur alten
@@ -135,7 +145,9 @@ theorem monate_ge_jahre (b j m : Nat) (h : 12 * j ≤ m) : abschreibung b j ≤ 
   omega
 
 /-- § 17 Abs 1 und 4: Rückzahlungsanspruch bei Auflösung in Cent: der Beitrag, vermindert um die
-    Abschreibung. -/
+    Abschreibung.
+
+    @key p17/abs1 -/
 def rueckzahlung (beitragCent jahre : Nat) : Nat := beitragCent - abschreibung beitragCent jahre
 
 /-- Ergebnis der Prüfung des Anspruchs bei Auflösung (Abs 1, 5). -/
@@ -147,11 +159,15 @@ inductive Anspruch where
   | geltenNicht
   deriving DecidableEq, Repr
 
-/-- § 17 Abs 1, 4 und 5 zusammen. -/
+/-- § 17 Abs 1, 4 und 5 zusammen.
+
+    @key p17/abs5 -/
 def anspruch (bewilligungsjahr beitragCent jahre : Nat) : Anspruch :=
   if vor1955 bewilligungsjahr then .geltenNicht else .betrag (rueckzahlung beitragCent jahre)
 
-/-- § 17 Abs 3: letzter Tag der Auszahlungsfrist, acht Wochen (56 Tage) nach der Räumung. -/
+/-- § 17 Abs 3: letzter Tag der Auszahlungsfrist, acht Wochen (56 Tage) nach der Räumung.
+
+    @key p17/abs3 -/
 def faelligBis (raeumungsTag : Nat) : Nat := raeumungsTag + 56
 
 /-- § 17 Abs 3: Ist die Auszahlung am Tag `heute` verspätet (nach Ablauf der acht Wochen) und nicht
@@ -159,21 +175,70 @@ def faelligBis (raeumungsTag : Nat) : Nat := raeumungsTag + 56
 def verspaetet (raeumungsTag heute : Nat) (verrechnet : Bool) : Bool :=
   !verrechnet && faelligBis raeumungsTag < heute
 
-/-- § 17a Abs 2: Bei Umfinanzierung binnen acht Wochen (56 Tage) fällig, unabhängig von der Auflösung. -/
+/-- § 17a Abs 2: Bei Umfinanzierung binnen acht Wochen (56 Tage) fällig, unabhängig von der Auflösung.
+
+    @key p17a/abs2 -/
 def umfinanzierungFaellig (umfinanzierungsTag : Nat) : Nat := umfinanzierungsTag + 56
 
 /-- § 17 Abs 2: Der Nachfolgemieter darf höchstens den Betrag nach Abs 1 zahlen müssen (Forderung neben
-    dem Entgelt). -/
+    dem Entgelt).
+
+    @key p17/abs2 -/
 def nachfolgerForderungOk (forderungCent beitragCent jahre : Nat) : Bool :=
   forderungCent ≤ rueckzahlung beitragCent jahre
 
-/-- § 17 Abs 6 Satz 1: Die Preisbasis liegt höchstens ein Jahr (12 Monate) vor dem Vertragsabschluss. -/
+/-- § 17 Abs 6 Satz 1: Die Preisbasis liegt höchstens ein Jahr (12 Monate) vor dem Vertragsabschluss.
+
+    @key p17/abs6/satz1 -/
 def preisbasisOk (monateVorVertragsabschluss : Nat) : Bool := monateVorVertragsabschluss ≤ 12
 
 /-- § 17 Abs 6 Satz 2: Bei Vertragsauflösung vor Baubeginn volle Rückerstattung samt Zinsen, jährlich
-    verzinst (`zinsBp` = Zinsfuß nach § 14 Abs 1 Z 3 in Hundertstel Prozent, für ganze Jahre). -/
+    verzinst (`zinsBp` = Zinsfuß nach § 14 Abs 1 Z 3 in Hundertstel Prozent, für ganze Jahre).
+
+    @key p17/abs6/satz2 -/
 def rueckerstattungVorBaubeginn (beitragCent zinsBp jahre : Nat) : Nat :=
   beitragCent + beitragCent * zinsBp * jahre / 10000
+
+/-! ## § 17a: Ersetzung der Beiträge durch Eigen- oder Fremdmittel -/
+
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+
+/-- § 17a Abs 1 Satz 1: Wie viel der geleisteten Beiträge darf nachträglich durch Eigen- oder Fremdmittel ersetzt werden? Der
+    gewünschte Betrag, höchstens der Rückzahlungsbetrag nach § 17 Abs 1.
+
+    @key p17a/abs1/satz1 -/
+def ersetzbarCent (ersatzCent beitragCent jahre : Nat) : Nat := min ersatzCent (rueckzahlung beitragCent jahre)
+
+/-- § 17a Abs 1 Satz 2: Die Änderung der Entgeltberechnung richtet sich sinngemäß nach § 14 Abs 1, also auch nach dessen
+    Bekanntgabepflicht (`WGG.Entgelt.bekanntgabePflichtErfuellt`).
+
+    @key p17a/abs1/satz2 -/
+def bekanntgabeNachErsetzung (ersetzt schriftlich beiNaechsterVorschreibung : Bool) : Wertung :=
+  WGG.Entgelt.bekanntgabePflichtErfuellt ersetzt schriftlich beiNaechsterVorschreibung
+
+/-- § 17a Abs 2: Rückzahlungsanspruch bei Umfinanzierung: ‚insoweit‘, also in Höhe des ersetzten Betrags, fällig nach
+    `umfinanzierungFaellig`, unabhängig von der Auflösung.
+
+    @key p17a/abs2 -/
+def umfinanzierungsAnspruchCent (ersatzCent beitragCent jahre : Nat) : Nat := ersetzbarCent ersatzCent beitragCent jahre
+
+/-- § 17a Abs 3: Dürfen die Beträge nach § 14 Abs 7 Z 1 für die eingesetzten Eigen- oder Fremdmittel verwendet werden? Ja;
+    zu anderen Beträgen sagt der Absatz nichts.
+
+    @key p17a/abs3 -/
+def verwendungFuerUmfinanzierung (betraegeNachPar14Abs7Z1 : Bool) : Wertung := if betraegeNachPar14Abs7Z1 then .ja else .offen
+
+/-- Ersetzt wird nie mehr als der Rückzahlungsbetrag. -/
+theorem ersetzbar_hoechstens (e b j : Nat) : ersetzbarCent e b j ≤ rueckzahlung b j := by
+  unfold ersetzbarCent; omega
+
+/-- § 17a an Beispielen: 14 000 Euro Beitrag nach 17 Jahren; gewünschte 20 000 Euro werden auf den Rückzahlungsbetrag begrenzt,
+    5000 Euro bleiben ganz. Ersetzung mit Bekanntgabe; ohne Änderung sagt § 14 Abs 1 nichts. -/
+theorem par17a_faelle :
+    ersetzbarCent 2000000 1400000 17 = 1162000 ∧ ersetzbarCent 500000 1400000 17 = 500000 ∧
+    umfinanzierungsAnspruchCent 500000 1400000 17 = 500000 ∧ bekanntgabeNachErsetzung true true true = .ja ∧
+    bekanntgabeNachErsetzung true false true = .nein ∧ bekanntgabeNachErsetzung false true true = .offen ∧
+    verwendungFuerUmfinanzierung true = .ja ∧ verwendungFuerUmfinanzierung false = .offen := by decide
 
 /-- Die Rückzahlung ist nie höher als der geleistete Beitrag. -/
 theorem rueckzahlung_le (b j : Nat) : rueckzahlung b j ≤ b := by

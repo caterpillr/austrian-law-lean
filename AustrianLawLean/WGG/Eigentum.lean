@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Datum
 /-!
 # Nachträgliche Übertragung ins Wohnungseigentum (§§ 15b bis 15f, 14d Abs 5 WGG)
 
-Fassung: RIS, geltende Fassung am 5. Dezember 2026, CC BY 4.0. WGG (Gesetzesnummer 10011509): § 15b
+Fassung: RIS, geltende Fassung am 5. Dezember 2026, CC BY 4.0. WGG (Gesetzesnummer `10011509`): § 15b
 (`NOR40216877`), § 15c (`NOR40216878`), § 15d (`NOR40026145`), § 15e (`NOR40216879`), § 14d
 (`NOR40268885`). Künftige Fassungen sind im RIS nicht verzeichnet.
 
@@ -151,6 +151,12 @@ die Fälle des § 15c lit a meinen.
 * Die Abrechnung nach § 19c und die Höhe der nicht verbrauchten Beiträge (Parameter), die Übertragung
   in die Rücklage bei erstmaliger Wohnungseigentumsbegründung (§ 14d Abs 5 Satz 1).
 
+* @nicht-modelliert p15c/litb/z1: Zulässige Bedingung des Angebots (Mindestzahl von Erklärungen); das verbindliche Angebot ist Eingabe.
+* @nicht-modelliert p15c/litb/z2: Zulässige Bedingung des Angebots (Finanzierung des Kaufpreises); das Angebot ist Eingabe.
+* @nicht-modelliert p15c/litb/z3: Zulässige Bedingung des Angebots (Kosten nach § 23 Abs 4c lit d); das Angebot ist Eingabe.
+* @nicht-modelliert p15c/litb/s1: Schlussworte der lit b, ohne eigene Rechtsregel.
+* @nicht-modelliert p15c/s1: Jährliche Valorisierung des Satzes von 50 € nach dem Verbraucherpreisindex; die Werte sind Konstanten.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -186,7 +192,9 @@ structure Person where
   /-- § 8 Abs 6: vom Zeugnis befreit (Gesundheit mit amtsärztlichem Gutachten oder erster Hauptwohnsitz nach dem 60. Lebensjahr). -/
   zeugnisbefreit : Bool
 
-/-- § 8 Abs 4 (`NOR40216869`): Gehört die Person zum Kreis des § 8 Abs 4 und 5 („seit mehr als fünf Jahren“)? Verweisnorm für § 15f. -/
+/-- § 8 Abs 4 (`NOR40216869`): Gehört die Person zum Kreis des § 8 Abs 4 und 5 („seit mehr als fünf Jahren“)? Verweisnorm für § 15f.
+
+    @key p8/abs4 -/
 def imPersonenkreis (p : Person) (stichtag : Datum) : Bool :=
   p.oesterreichischeStaatsbuergerschaft || p.gleichgestellt.isSome ||
     (p.aufenthaltSeit.any (fun s => Datum.lt (Datum.plusJahre s 5) stichtag) && (p.pruefungszeugnis || p.zeugnisbefreit))
@@ -246,7 +254,9 @@ structure Uebertragung where
 /-- § 15b Abs 1 mit Abs 2 und 3: Voraussetzungen der nachträglichen Übertragung. `anGemeinnuetzige`:
     Übertragung an eine gemeinnützige Bauvereinigung (Abs 2: lit b und c entfallen);
     `fall15cLitB`: Übertragung auf Grund eines verbindlichen Angebots nach § 15c lit b (Abs 3: lit c
-    entfällt). -/
+    entfällt).
+
+    @key p15b/abs1/satz1 p15b/abs1/lita p15b/abs1/litb p15b/abs1/litc p15b/abs1/litd p15b/abs1/lite p15b/abs2 p15b/abs3 -/
 def voraussetzungen15b (u : Uebertragung) (anGemeinnuetzige fall15cLitB : Bool) : Bool :=
   u.erstUeberlassungMiete
     && (anGemeinnuetzige || 60 < u.monateSeitErstbezug)
@@ -254,7 +264,9 @@ def voraussetzungen15b (u : Uebertragung) (anGemeinnuetzige fall15cLitB : Bool) 
     && u.erwerberUebernimmt && u.preisAngemessen
 
 /-- § 15c lit a in heutiger Fassung (Verträge ab 1. August 2019): Anspruch aus Förderung und Einmalbetrag, längstens bis zum Ablauf
-    des 30. Jahres nach Erstbezug (360 Monate); ohne Personenkreis (`anspruch`). -/
+    des 30. Jahres nach Erstbezug (360 Monate); ohne Personenkreis (`anspruch`).
+
+    @key p15c/t1/satz1 p15c/lita/satz1 p15c/lita/z1 p15c/lita/z2 -/
 def litA (schwelleCent : Nat) (o : Objekt) (monateSeitErstbezug : Nat) : Bool :=
   monateSeitErstbezug ≤ 360
     && o.oeffentlichGefoerdert && (o.geschaeftsraum || 40 < o.nutzflaecheM2)
@@ -267,7 +279,9 @@ def litAVorfassung (schwelleCent : Nat) (o : Objekt) : Bool :=
   o.oeffentlichGefoerdert && o.foerderungAufrechtHeute && schwelleCent < o.einmalbetragCentJeM2 && o.anlass != .sonstiger
 
 /-- § 15c lit a nach dem Vertragszeitpunkt, mit § 15f Abs 1 für neue Verträge. Vor dem 1. Jänner 2002 (Beginn der gelesenen
-    Vorfassung) ist offen. -/
+    Vorfassung) ist offen.
+
+    @key p39/abs37/satz3 -/
 def litAStand (vertragsabschluss : Datum) (schwelleCent : Nat) (o : Objekt) (monateSeitErstbezug : Nat) (imKreis : Wertung) : Wertung :=
   if nachInkrafttreten2019 vertragsabschluss then
     if litA schwelleCent o monateSeitErstbezug then imKreis else .nein
@@ -285,7 +299,9 @@ structure Anspruch where
     Bedingungen (lit b). Die Voraussetzungen des § 15b müssen für jeden Anspruch vorliegen; die Erleichterung des Abs 3 (lit c entfällt)
     gilt nur für den Anspruch nach lit b. `imKreis` (§ 8 Abs 4 und 5) zählt nur bei Verträgen ab dem 1. August 2019: für lit a
     (§ 15f Abs 1) und, bei aufrechter Förderung einer geförderten Wohnung, für das Angebot (Abs 2; was ein dennoch gelegtes bewirkt, ist
-    offen). -/
+    offen).
+
+    @key p15c/litb/satz1 -/
 def anspruch (vertragsabschluss : Datum) (u : Uebertragung) (o : Objekt) (angebot : Bool) (imKreis : Wertung) : Anspruch :=
   { litA := if voraussetzungen15b u false false
             then litAStand vertragsabschluss schwelleEinmalbetragCent o u.monateSeitErstbezug imKreis else .nein
@@ -317,7 +333,9 @@ def imAltenFenster (anlass : Anlass) (vertragsjahr monateSeitErstbezug : Nat) : 
 
 /-- Das Fenster nach Vertragszeitpunkt: neue Verträge nach dem heutigen § 15e Abs 1 Satz 3 (6. bis 20. Vertragsjahr); ältere nach der
     Vorfassung und, bei aufrechter Förderung, zusätzlich im 16. bis 20. Jahr (§ 39 Abs 37 Satz 1). Vor dem 1. Oktober 2006 ist nur
-    die Verlängerung bestimmt. `vertragsjahr`: 1 = erstes Jahr. -/
+    die Verlängerung bestimmt. `vertragsjahr`: 1 = erstes Jahr.
+
+    @key p39/abs37/satz1 -/
 def fenster (vertragsabschluss : Datum) (anlass : Anlass) (foerderungAufrecht : Bool) (vertragsjahr monateSeitErstbezug : Nat) :
     Fenster :=
   if nachInkrafttreten2019 vertragsabschluss then
@@ -331,7 +349,9 @@ def fenster (vertragsabschluss : Datum) (anlass : Anlass) (foerderungAufrecht : 
 /-- § 15e Abs 1: Ist ein Antrag (mit der Pflicht der Bauvereinigung, einen Fixpreis anzubieten) zulässig? Heute je Fenster einer
     (`antraegeImFenster`: schon gestellte). Bei der Vorfassung sagt der Text nicht, ob ein zweiter geht (offen). Der Anspruch nach
     § 15c lit a selbst wird nicht geprüft (`anspruch`). Was nach dem 20. Vertragsjahr und vor dem Ablauf des 30. Jahres nach
-    Erstbezug gilt, sagt § 15e nicht. -/
+    Erstbezug gilt, sagt § 15e nicht.
+
+    @key p15e/abs1/satz3 -/
 def antragZulaessig (vertragsabschluss : Datum) (anlass : Anlass) (foerderungAufrecht : Bool)
     (vertragsjahr monateSeitErstbezug antraegeImFenster : Nat) : Wertung :=
   match fenster vertragsabschluss anlass foerderungAufrecht vertragsjahr monateSeitErstbezug with
@@ -342,7 +362,9 @@ def antragZulaessig (vertragsabschluss : Datum) (anlass : Anlass) (foerderungAuf
 
 /-- § 15e Abs 1 Satz 1 und 2: Frist für das schriftliche Angebot der Bauvereinigung in Monaten: drei,
     oder eine vereinbarte längere Frist bis höchstens sechs Monate; eine längere Vereinbarung ist
-    unzulässig (`none`). -/
+    unzulässig (`none`).
+
+    @key p15e/abs1/satz1 p15e/abs1/satz2 -/
 def angebotsfristMonate (vereinbart : Option Nat) : Option Nat :=
   match vereinbart with
   | none => some 3
@@ -356,7 +378,9 @@ def erklaerungRechtzeitig (monate : Nat) : Bool := monate ≤ 6
 
 /-- § 14d Abs 5 Satz 2 mit § 39 Abs 34 und Abs 36 Satz 3: Zahlungsminderung beim nachträglichen Wohnungseigentumserwerb: 60 vH der nicht
     verbrauchten Erhaltungs- und Verbesserungsbeiträge (Cent, abgerundet), bei Antrag nach § 15e oder Angebot nach § 15c lit b ab
-    1. Jänner 2016; für frühere gibt die Funktion nichts an (none). -/
+    1. Jänner 2016; für frühere gibt die Funktion nichts an (none).
+
+    @key p39/abs34 p39/abs36/satz4 p39/abs38 -/
 def evbAnrechnung (antragOderAngebot : Datum) (nichtVerbrauchtCent : Nat) : Option Nat :=
   if Datum.le ⟨2016, 1, 1⟩ antragOderAngebot then some (nichtVerbrauchtCent * 60 / 100) else none
 

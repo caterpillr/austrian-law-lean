@@ -240,7 +240,7 @@ def offenkundigUnangemessen (fixpreisCent : Nat) (ortsueblichCent : Option Nat) 
 /-- § 15f Abs 1 Satz 1 mit § 39 Abs 37 Satz 2 und 3: der Anspruch nach § 15c mit dem Personenkreis des § 8 Abs 4 und 5 am Stichtag.
     Rechnet in `Eigentum.anspruch` (`Eigentum.imPersonenkreis`).
 
-    @key p15f/abs1/satz1 -/
+    @key p15f/abs1/satz1 p39/abs37/satz2 -/
 def anspruchMitPersonenkreis (vertragsabschluss : Datum) (u : Uebertragung) (o : Objekt) (angebot : Bool) (p : Person)
     (stichtag : Datum) : Anspruch :=
   anspruch vertragsabschluss u o angebot (Wertung.ofBool (imPersonenkreis p stichtag))

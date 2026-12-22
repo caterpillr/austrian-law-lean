@@ -123,7 +123,9 @@ structure Gegenstand where
 
 /-- § 39 Abs 25: Zählt die Wohnung in der Abrechnungsperiode, die am periodenBeginn beginnt, zu den allgemeinen Teilen? Nur wenn sie als
     Hausbesorgerdienstwohnung benützt wird, das Dienstverhältnis vor dem 1. Juli 2000 einging und nach dem 30. Juni 2000 aufrecht war; nach
-    der Beendigung erst ab der folgenden Abrechnungsperiode nicht mehr (Satz 2). ende = none: noch aufrecht. -/
+    der Beendigung erst ab der folgenden Abrechnungsperiode nicht mehr (Satz 2). ende = none: noch aufrecht.
+
+    @key p39/abs25/satz1 p39/abs25/satz2 -/
 def hausbesorgerwohnungAllgemein (beginn : Datum) (ende : Option Datum) (periodenBeginn : Datum) (alsDienstwohnungBenuetzt : Bool) : Bool :=
   alsDienstwohnungBenuetzt && Datum.lt beginn ⟨2000, 7, 1⟩ && match ende with
     | none => true

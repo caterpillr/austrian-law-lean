@@ -163,7 +163,9 @@ inductive Antragsgegenstand22 where
 
 /-- § 39 Abs 8 Z 3: Bei einem Altbau (Baulichkeit im Sinn des § 39 Abs 8 Satz 1 oder Abs 11, Eingabe) gilt § 22 nicht für Anträge auf
     Überprüfung der Endabrechnung der gesamten Baukosten oder des Saldos zum 31. Dezember 1978; Einwendungen dagegen nur nach den früheren
-    Vorschriften oder Vereinbarungen (nicht gerechnet). -/
+    Vorschriften oder Vereinbarungen (nicht gerechnet).
+
+    @key p39/abs8/z3 -/
 def ausgeschlossen39Abs8Z3 (altbau : Bool) (g : Antragsgegenstand22) : Bool := altbau && g != .anderer
 
 /-- § 22 Abs 1 Einleitungssatz: Über Anträge in den genannten Angelegenheiten entscheidet das für Zivilrechtssachen zuständige Bezirksgericht

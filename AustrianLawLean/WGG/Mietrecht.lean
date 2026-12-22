@@ -275,7 +275,7 @@ inductive Frist where
     Mieter (ab Zustellung); sonst zwei Monate ab Rechtskraft des Räumungstitels (oder früher bei
     Zurückstellung). Annahme: Das Verhältnis wird nach dem 30. September 2006 aufgelöst (§ 39 Abs 29).
 
-    @key p20/abs5/z4/satz1 p20/abs5/z4/lita p20/abs5/z4/litb p20/abs5/z4/litc -/
+    @key p20/abs5/z4/satz1 p20/abs5/z4/lita p20/abs5/z4/litb p20/abs5/z4/litc p39/abs29 -/
 def anzeigefrist : Aufloesung → Frist
   | .einvernehmlich => .tage 14
   | .kuendigungDurchMieter => .tage 14
@@ -437,7 +437,7 @@ def ersatzAusgeschlossen (zustimmungBerechtigtVerweigert anWiederherstellungGebu
     einer Frist von mindestens 14 Tagen nicht fristgerecht nachgekommen wird (`aufforderungsFristTage`: gesetzte Frist, `none`:
     keine Aufforderung). Annahme: Das Verhältnis wird nach dem 30. September 2006 aufgelöst (§ 39 Abs 29).
 
-    @key p20/abs5/z4a/satz1 p20/abs5/z4a/satz2 -/
+    @key p20/abs5/z4a/satz1 p20/abs5/z4a/satz2 p39/abs29 -/
 def verlustWegenMangel (aufforderungsFristTage : Option Nat) (fristgerechtVerbessert : Bool) : Wertung :=
   match aufforderungsFristTage with
   | none => .nein

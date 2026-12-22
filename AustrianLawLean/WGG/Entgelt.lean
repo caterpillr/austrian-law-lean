@@ -236,7 +236,7 @@ def Bestandteile.summeZ1bis3 (b : Bestandteile) : Nat :=
 
     Bei Baulichkeiten nach § 39 Abs 8 ist Z 8 nicht anwendbar (`abs1Z1Z2Z8Anwendbar`).
 
-    @key p14/abs1/z8 -/
+    @key p14/abs1/z8 p39/abs3/satz3 -/
 def ruecklageHoechst (b : Bestandteile) (verwaltungsvereinigung : Bool) : Nat :=
   if verwaltungsvereinigung then b.summeZ1bis5 * 2 / 100 / 2 else b.summeZ1bis5 * 2 / 100
 
@@ -482,7 +482,9 @@ def ziffer1Betrag (abnuetzungCent : Nat) (tilgungCent : Option Nat) : Nat := til
 def fixpreisGrundlageZulaessig (fall15cLitaZ1 : Bool) : Wertung := if fall15cLitaZ1 then .ja else .offen
 
 /-- § 39 Abs 8 Z 1: Auf Miet- und Nutzungsverträge über Wohnungen und Geschäftsräume in Baulichkeiten, die vor dem Inkrafttreten
-    erstmalig bezogen oder benützungsbewilligt wurden (`altbau`), finden § 14 Abs 1 Z 1, 2 und 8 keine Anwendung. -/
+    erstmalig bezogen oder benützungsbewilligt wurden (`altbau`), finden § 14 Abs 1 Z 1, 2 und 8 keine Anwendung.
+
+    @key p39/abs8/z1 -/
 def abs1Z1Z2Z8Anwendbar (mietOderNutzungsvertragWohnenOderGeschaeft altbau : Bool) : Wertung :=
   if mietOderNutzungsvertragWohnenOderGeschaeft && altbau then .nein else .ja
 
