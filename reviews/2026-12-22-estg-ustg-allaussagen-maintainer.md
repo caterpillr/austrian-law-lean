@@ -35,3 +35,7 @@ Die zwölf Befunde und die Antworten zu den sechs offenen Fragen wurden am Normt
 ## Nicht geprüft
 
 Gate und Vollbau nicht ausgeführt. Rechtsprechung und das Übergangsrecht (§ 124b EStG, § 28 UStG) nicht gelesen.
+
+## Gate
+
+Volles Gate am 22. 12. 2026 auf 6aa2f00e (main bis a386242f): alle 18 Prüfungen grün, auch die Negativkontrollen; 1221 s.
