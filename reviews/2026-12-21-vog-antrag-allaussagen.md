@@ -5,7 +5,7 @@ Geprüft (nur Quelltext und die gespeicherte RIS-Seite, kein Netz):
 * `AustrianLawLean/VOG/AntragAllaussagen.lean`
 * `AustrianLawLean/Fragen/VerbrechensopferAntrag.lean`
 * Bezug: `AustrianLawLean/VOG/Antrag.lean`, `AustrianLawLean/VOG/Leistungen.lean`
-* Normtext: `fleet/state/ris-web/vog-antrag-allaussagen/L1-vog-par10-NOR40218028.html.txt`
+* Normtext: § 10 VOG (`NOR40218028`), Text der Seite im RIS
 
 Verfahren nach `.agents/skills/semantische-pruefung/SKILL.md`. Kein Lean-Build gelaufen; die Beweise wurden gelesen,
 die Zahlenbeispiele von Hand nachgerechnet.
