@@ -70,3 +70,24 @@ Nicht gemacht.
 * Vorhandene WGG-Module nicht inhaltlich gelesen.
 
 Keine Rechtsauskunft. Siehe README.
+
+## Behebung
+
+Alle 16 Befunde wurden am Normtext geprüft (`tools/saetze.py`) und übernommen.
+
+1. § 9a Abs 1 mit Abs 4: Lesart als Eingabe (`wirkung9a`, `angehoerigeWieOrganmitglied`, Voreinstellung offen); beide Argumente im Kopf; Angehörige mit eigener Kapitaleinlage sind als Eingabe erfasst (`angehoeriger_lesart_ja`, `wirkung9a_angehoerige`).
+2. § 7 Abs 4: `zustimmungNoetig4` hat den Gegenstand als Eingabe (`Gegenstand4`, `ausnahme4`); `zustimmungNoetig4_folgt_abs4a_4b`.
+3. § 10 Abs 2: Spannung und Doc-Kommentar nennen § 10a Abs 1 lit a, Abs 2 lit a, Abs 3; `none` heißt nur, dass § 10 Abs 2 nichts sagt.
+4. § 3: `eignung3` folgt allein dem Gesamturteil; die genannten Umstände sind keine Voraussetzungen (Parameter ohne Wirkung, ausgewiesen: `eignung3_gesamturteil_entscheidet`).
+5. § 7 Abs 6a: Nur ein erhöhter Wert ergibt offen.
+6. § 2 Z 1: `errichtungOrdnungsgemaess1` gestrichen; `errichtungVonBefugtenNoetig` sagt nur, ob die Ziffer eine Befugnis verlangt.
+7. § 9a Abs 3: `wirkung9a` nimmt je Bauvereinigung `Zustimmung9a` (Einzelzustimmung oder `gedecktDurchErmaechtigung`).
+8. § 7 Abs 5 Satz 2: `festlegbar5` verlangt Antrag und Voraussetzungen.
+9. § 10 Abs 1 mit Abs 4: `verteilbarerGewinn` und `ausschuettungZulaessig1` ziehen die Kapitalberichtigung ab.
+10. § 2 Z 2, § 7 Abs 3 Z 4b: Anschlussmöglichkeiten und Sanierung sind `Wertung`.
+11. § 7 Abs 1 Satz 2: `errichtungNachAbs1` hat Name und Rechnung.
+12. § 7 Abs 5 Satz 3: Satz heißt `festlegung_und_verlaengerung_zusammen_hoechstens_72_monate`; weitere Verlängerung als Wortlautfrage.
+13. § 10 Abs 4: `aufloesung_ohne_berichtigung` ist die Gleichung mit (e − k) + g, als ausgewiesen gekennzeichnet.
+14. § 7 Abs 3: Doc-Kommentar mit Vorbehalt „sofern nicht Abs 1 bis 2“.
+15. Satznamen: neun doppelte umbenannt (`…3_`, `…4c_`, `…6a_`, `…7_`, `…10_`, `…3a_`, `stiftungsEinfluss_beispiele`).
+16. § 2 Z 1: „mindestens die Hälfte“.

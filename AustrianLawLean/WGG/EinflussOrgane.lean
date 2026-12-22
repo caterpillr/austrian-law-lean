@@ -42,7 +42,7 @@ Abgefragt am 22. Dezember 2026 (RIS Justiz): § 9 3 Treffer (RS0083869, RS008329
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * § 9 Abs 2: ‚sowie‘ zwischen Versammlung und Vorstand oder Aufsichtsrat; nur beide Organe zusammen sind sicher, sonst offen.
-* § 9a Abs 1 mit Abs 4: Ob der Angehörige eines Organmitglieds nach § 9 Abs 1 unter die Unwirksamkeit des Abs 1 fällt, ist offen (`wirkung9a_angehoerige`).
+* § 9a Abs 1 mit Abs 4: Ob der Angehörige eines Organmitglieds nach § 9 Abs 1 unter die Unwirksamkeit des Abs 1 fällt, lässt der Wortlaut in zwei Lesarten zu (Eingabe mit Voreinstellung ‚offen‘). Dafür: Abs 4 stellt Angehörige ‚in Anwendung der vorstehenden Absätze‘ einer Person nach § 9 Abs 1 gleich, der Plural umfasst Abs 1, und Abs 2 und 2a nennen die Angehörigen ohnehin selbst. Dagegen: Abs 4 sagt nicht, dass die Gleichstellung auch die Zugehörigkeit zum Organ umfasst, und nur Abs 2 und 2a beziehen Angehörige ausdrücklich ein (`wirkung9a_angehoerige`, `angehoeriger_lesart_ja`).
 * § 9a Abs 3 Satz 2: Ein Eintritt am Beschlusstag beendet die Ermächtigung nach dem Modell nicht.
 * § 9b Satz 1 nennt ‚Bauvereinigungen von Unternehmen‘; ob eine bloße Beteiligung genügt, sagt der Text nicht (Eingabe).
 * RS0083295 (früheres Recht) sagt, das WGG wirke nicht unmittelbar auf Verträge; § 9a ordnet die Unwirksamkeit ausdrücklich an.
@@ -50,14 +50,14 @@ Abgefragt am 22. Dezember 2026 (RIS Justiz): § 9 3 Treffer (RS0083869, RS008329
 ## Befunde
 
 * **Viertelgrenze (`personNach9_beispiele`):** mehr als ein Viertel, auch zusammen mit Gleichzuhaltenden.
-* **Organgeschäfte (`abs1_zustimmung_hilft_nicht`, `wirkung9a_beispiele`):** Nach Abs 1 unwirksam trotz Zustimmung; nach Abs 2 nur mit einstimmiger Zustimmung.
+* **Organgeschäfte (`abs1_zustimmung_hilft_nicht`, `wirkung9a_beispiele`):** Nach Abs 1 unwirksam trotz Zustimmung; nach Abs 2 nur mit einstimmiger Zustimmung oder gedeckt durch eine Ermächtigung nach Abs 3.
 * **Ermächtigung (`ermaechtigung_grenzen`, `ermaechtigung_neueintritt`):** endet mit dem ersten Neueintritt in den Aufsichtsrat.
 
-**Annahmen:** Anteile in Teilen eines Ganzen. Die Genehmigung nach Abs 2 ist je beteiligter Bauvereinigung zu erteilen. Ohne Angabe einer Zustimmung gilt sie als nicht erteilt.
+**Annahmen:** Anteile in Teilen eines Ganzen. Die Deckung durch eine Ermächtigung nach Abs 3 zählt wie die Zustimmung nach Abs 2. Die Genehmigung nach Abs 2 ist je beteiligter Bauvereinigung zu erteilen. Ohne Angabe einer Zustimmung gilt sie als nicht erteilt.
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 97 Mutanten, 95 gültig, 94 getötet, 1 überlebt (Argumente von `Wertung.und` vertauscht, gleichwertig), 2 ungültig.
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 106 Mutanten, 104 gültig, 102 getötet, 2 überlebt (Argumente von `Wertung.und` und die beiden addierten Beträge vertauscht, gleichwertig), 2 ungültig.
 
 ## Nicht modelliert
 
@@ -224,7 +224,7 @@ def stiftungsEinflussGesperrt (b : Bauvereinigung9b) (stiftungUeberBauvereinigun
   if gelten9und9a b then Wertung.und stiftungUeberBauvereinigung ausgeschlosseneUeberStiftung else .nein
 
 /-- Beide Einflüsse nötig; die Ausnahme nach § 9b sticht. -/
-theorem stiftung_beispiele :
+theorem stiftungsEinfluss_beispiele :
     stiftungsEinflussGesperrt ⟨false, false⟩ .ja .ja = .ja ∧ stiftungsEinflussGesperrt ⟨false, false⟩ .nein .ja = .nein ∧
     stiftungsEinflussGesperrt ⟨false, false⟩ .ja .nein = .nein ∧ stiftungsEinflussGesperrt ⟨false, false⟩ .ja .offen = .offen ∧
     stiftungsEinflussGesperrt ⟨true, true⟩ .ja .ja = .nein := by decide
@@ -261,103 +261,6 @@ theorem gleichzuhalten_beispiele :
     gleichzuhaltenNach4 .wahlkindschaft = true ∧ gleichzuhaltenNach4 .haushaltsgemeinschaftWieEhe = true ∧
     gleichzuhaltenNach4 .sonstiges = false := by decide
 
-/-- Der Vertragspartner der Bauvereinigung (selbst, nicht über eine Angehörigkeit). -/
-structure Partner9a where
-  /-- Person im Sinn des § 9 Abs 1. -/
-  personNach9Abs1 : Bool
-  /-- Mitglied des Vorstandes, der Geschäftsführung oder des Aufsichtsrates. -/
-  organmitglied : Bool
-  mitKapitaleinlageBeteiligt : Bool
-
-/-- Die Beteiligten eines Geschäfts: direkt oder als naher Angehöriger eines anderen. -/
-inductive Gegenpartei9a where
-  | selbst (p : Partner9a)
-  | angehoerig (v : Verhaeltnis4) (von : Partner9a)
-
-/-- Folge des § 9a. -/
-inductive Wirkung9a where
-  /-- Rechtsunwirksam. -/
-  | unwirksam
-  /-- Nach § 9a nicht unwirksam (andere Gründe unberührt). -/
-  | nichtUnwirksamNach9a
-  /-- § 9a erfasst das Geschäft nicht. -/
-  | nichtErfasst
-  /-- Ob der Angehörige unter Abs 1 fällt, ist nicht entschieden. -/
-  | offen
-  deriving DecidableEq, Repr
-
-/-- Die Abs 2 Z 1 oder Z 2 erfassten Partner: Organmitglieder, die nicht Personen des § 9 Abs 1 sind, und Personen des § 9 Abs 1 mit Kapitaleinlage,
-    die nicht Organmitglied sind. -/
-def nachAbs2Erfasst (p : Partner9a) : Bool :=
-  (p.organmitglied && !p.personNach9Abs1) || (p.personNach9Abs1 && !p.organmitglied && p.mitKapitaleinlageBeteiligt)
-
-/-- § 9a Abs 1, 2 und 4: Wirkung eines Rechtsgeschäfts. `alleZustimmungen` je beteiligter Bauvereinigung: ob der Aufsichtsrat einstimmig zugestimmt hat.
-    Abs 1: Person des § 9 Abs 1 im Organ: unwirksam, auch mit Zustimmung. Abs 2: nur mit einstimmiger Zustimmung bei allen. Abs 2 Schlussteil: auch für
-    deren nahe Angehörige. Bei einem Angehörigen eines Organmitglieds nach § 9 Abs 1 ist nicht entschieden, ob Abs 4 ihn in Abs 1 hineinzieht (`offen`).
-
-    @key p9a/abs1
-    @key p9a/abs2/satz1
-    @key p9a/abs2/z1
-    @key p9a/abs2/z2
-    @key p9a/abs2/s1 -/
-def wirkung9a (gelten : Bool) (imRahmenVermoegensverwaltungOderParagraf7 : Bool) (g : Gegenpartei9a) (alleZustimmungen : List Bool) : Wirkung9a :=
-  if !gelten || !imRahmenVermoegensverwaltungOderParagraf7 then .nichtErfasst
-  else
-    let zugestimmt := !alleZustimmungen.isEmpty && alleZustimmungen.all id
-    match g with
-    | .selbst p =>
-      if p.personNach9Abs1 && p.organmitglied then .unwirksam
-      else if nachAbs2Erfasst p then (if zugestimmt then .nichtUnwirksamNach9a else .unwirksam)
-      else .nichtErfasst
-    | .angehoerig v p =>
-      if !gleichzuhaltenNach4 v then .nichtErfasst
-      else if p.personNach9Abs1 && p.organmitglied then .offen
-      else if nachAbs2Erfasst p then (if zugestimmt then .nichtUnwirksamNach9a else .unwirksam)
-      else .nichtErfasst
-
-/-- Abs 1: auch die einstimmige Zustimmung hilft nicht. -/
-theorem abs1_zustimmung_hilft_nicht (z : List Bool) :
-    wirkung9a true true (.selbst ⟨true, true, false⟩) z = .unwirksam := by
-  simp [wirkung9a]
-
-/-- Die Fälle: Organmitglied ohne § 9 Abs 1, Kapitalbeteiligter, Außenstehender, Angehörige, gemeinsam finanziert, Ausnahme nach § 9b. -/
-theorem wirkung9a_beispiele :
-    wirkung9a true true (.selbst ⟨false, true, false⟩) [true] = .nichtUnwirksamNach9a ∧
-    wirkung9a true true (.selbst ⟨false, true, false⟩) [false] = .unwirksam ∧
-    wirkung9a true true (.selbst ⟨false, true, false⟩) [] = .unwirksam ∧
-    wirkung9a true true (.selbst ⟨false, true, false⟩) [true, false] = .unwirksam ∧
-    wirkung9a true true (.selbst ⟨true, false, true⟩) [true, true] = .nichtUnwirksamNach9a ∧
-    wirkung9a true true (.selbst ⟨true, false, false⟩) [] = .nichtErfasst ∧
-    wirkung9a true true (.selbst ⟨false, false, true⟩) [] = .nichtErfasst ∧
-    wirkung9a true false (.selbst ⟨true, true, false⟩) [] = .nichtErfasst ∧
-    wirkung9a false true (.selbst ⟨true, true, false⟩) [] = .nichtErfasst := by decide
-
-/-- Angehörige. -/
-theorem wirkung9a_angehoerige :
-    wirkung9a true true (.angehoerig .ehegatte ⟨false, true, false⟩) [false] = .unwirksam ∧
-    wirkung9a true true (.angehoerig .ehegatte ⟨false, true, false⟩) [true] = .nichtUnwirksamNach9a ∧
-    wirkung9a true true (.angehoerig (.verwandtSeitenlinie 3) ⟨false, true, false⟩) [false] = .nichtErfasst ∧
-    wirkung9a true true (.angehoerig .wahlkindschaft ⟨true, true, false⟩) [true] = .offen ∧
-    wirkung9a true true (.angehoerig .ehegatte ⟨false, false, false⟩) [] = .nichtErfasst := by decide
-
-/-- § 9a Abs 2a: Geschäft einer Gesellschaft nach § 7 Abs 4 oder 4b mit einem Organmitglied des gemeinnützigen Mutterunternehmens oder dessen nahen
-    Angehörigen: nur mit einstimmiger Zustimmung des Aufsichtsrates der Bauvereinigung.
-
-    @key p9a/abs2a -/
-def wirkung9a2a (tochterNach7Abs4oder4b organDerMutter : Bool) (angehoeriger : Option Verhaeltnis4) (aufsichtsratEinstimmig : Bool) : Wirkung9a :=
-  if !tochterNach7Abs4oder4b || !organDerMutter then .nichtErfasst
-  else
-    let erfasst := match angehoeriger with
-      | none => true
-      | some v => gleichzuhaltenNach4 v
-    if !erfasst then .nichtErfasst else if aufsichtsratEinstimmig then .nichtUnwirksamNach9a else .unwirksam
-
-/-- Ohne Zustimmung unwirksam, mit ihr nicht. -/
-theorem wirkung9a2a_beispiele :
-    wirkung9a2a true true none false = .unwirksam ∧ wirkung9a2a true true none true = .nichtUnwirksamNach9a ∧
-    wirkung9a2a true true (some .ehegatte) false = .unwirksam ∧ wirkung9a2a true true (some (.verwandtSeitenlinie 3)) false = .nichtErfasst ∧
-    wirkung9a2a false true none false = .nichtErfasst ∧ wirkung9a2a true false none false = .nichtErfasst := by decide
-
 /-- § 9a Abs 3: Ermächtigung des Vorstandes oder der Geschäftsführung. -/
 structure Ermaechtigung9a3 where
   einstimmig : Bool
@@ -392,6 +295,154 @@ theorem ermaechtigung_neueintritt :
     gedecktDurchErmaechtigung ⟨true, ⟨2026, 1, 5⟩, ⟨2026, 1, 10⟩, ⟨2026, 6, 30⟩, 100000, [⟨2026, 2, 1⟩]⟩ ⟨2026, 2, 1⟩ 0 1 = false ∧
     gedecktDurchErmaechtigung ⟨true, ⟨2026, 1, 5⟩, ⟨2026, 1, 10⟩, ⟨2026, 6, 30⟩, 100000, [⟨2026, 2, 2⟩]⟩ ⟨2026, 2, 1⟩ 0 1 = true ∧
     gedecktDurchErmaechtigung ⟨true, ⟨2026, 1, 5⟩, ⟨2026, 1, 10⟩, ⟨2026, 6, 30⟩, 100000, [⟨2026, 1, 5⟩]⟩ ⟨2026, 2, 1⟩ 0 1 = true := by decide
+
+/-- Ein Geschäft im Rahmen einer Ermächtigung nach Abs 3: die Ermächtigung, der Tag des Geschäfts, die Summe der früheren Geschäfte und der Betrag. -/
+structure Ermaechtigungsfall9a3 where
+  ermaechtigung : Ermaechtigung9a3
+  tag : Datum
+  bisherCent : Nat
+  neuCent : Nat
+
+/-- Lage je beteiligter Bauvereinigung: einzelne einstimmige Zustimmung des Aufsichtsrates (Abs 2) und gegebenenfalls ein Geschäft im Rahmen einer
+    Ermächtigung (Abs 3; `none`: keine). -/
+structure Zustimmung9a where
+  einzelnZugestimmt : Bool
+  ermaechtigung : Option Ermaechtigungsfall9a3
+
+/-- § 9a Abs 2 und 3: Liegt die Zustimmung für eine Bauvereinigung vor, einzeln oder durch eine das Geschäft deckende Ermächtigung?
+
+    @key p9a/abs3/satz1 -/
+def zugestimmt9a (z : Zustimmung9a) : Bool :=
+  z.einzelnZugestimmt || z.ermaechtigung.any (fun f => gedecktDurchErmaechtigung f.ermaechtigung f.tag f.bisherCent f.neuCent)
+
+/-- Einzelzustimmung oder deckende Ermächtigung genügt; eine nicht deckende nicht. -/
+theorem zugestimmt9a_beispiele :
+    zugestimmt9a ⟨true, none⟩ = true ∧ zugestimmt9a ⟨false, none⟩ = false ∧
+    zugestimmt9a ⟨false, some ⟨⟨true, ⟨2026, 1, 5⟩, ⟨2026, 1, 10⟩, ⟨2026, 6, 30⟩, 100000, []⟩, ⟨2026, 2, 1⟩, 60000, 40000⟩⟩ = true ∧
+    zugestimmt9a ⟨false, some ⟨⟨true, ⟨2026, 1, 5⟩, ⟨2026, 1, 10⟩, ⟨2026, 6, 30⟩, 100000, []⟩, ⟨2026, 2, 1⟩, 60000, 40001⟩⟩ = false ∧
+    zugestimmt9a ⟨false, some ⟨⟨true, ⟨2026, 1, 5⟩, ⟨2026, 1, 10⟩, ⟨2026, 6, 30⟩, 100000, []⟩, ⟨2026, 7, 1⟩, 0, 1⟩⟩ = false ∧
+    zugestimmt9a ⟨false, some ⟨⟨true, ⟨2026, 1, 5⟩, ⟨2026, 1, 10⟩, ⟨2026, 6, 30⟩, 100000, [⟨2026, 1, 6⟩]⟩, ⟨2026, 2, 1⟩, 0, 1⟩⟩ = false := by decide
+
+/-- Der Vertragspartner der Bauvereinigung (selbst, nicht über eine Angehörigkeit). -/
+structure Partner9a where
+  /-- Person im Sinn des § 9 Abs 1. -/
+  personNach9Abs1 : Bool
+  /-- Mitglied des Vorstandes, der Geschäftsführung oder des Aufsichtsrates. -/
+  organmitglied : Bool
+  mitKapitaleinlageBeteiligt : Bool
+
+/-- Die Beteiligten eines Geschäfts: direkt oder als naher Angehöriger eines anderen. -/
+inductive Gegenpartei9a where
+  | selbst (p : Partner9a)
+  /-- `selbstMitKapitaleinlage`: Der Angehörige ist selbst mit Kapitaleinlagen beteiligt (dann nach Abs 4 auch als Person des § 9 Abs 1 erfasst). -/
+  | angehoerig (v : Verhaeltnis4) (von : Partner9a) (selbstMitKapitaleinlage : Bool)
+
+/-- Folge des § 9a. -/
+inductive Wirkung9a where
+  /-- Rechtsunwirksam. -/
+  | unwirksam
+  /-- Nach § 9a nicht unwirksam (andere Gründe unberührt). -/
+  | nichtUnwirksamNach9a
+  /-- § 9a erfasst das Geschäft nicht. -/
+  | nichtErfasst
+  /-- Ob der Angehörige unter Abs 1 fällt, ist nicht entschieden. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- Die Abs 2 Z 1 oder Z 2 erfassten Partner: Organmitglieder, die nicht Personen des § 9 Abs 1 sind, und Personen des § 9 Abs 1 mit Kapitaleinlage,
+    die nicht Organmitglied sind. -/
+def nachAbs2Erfasst (p : Partner9a) : Bool :=
+  (p.organmitglied && !p.personNach9Abs1) || (p.personNach9Abs1 && !p.organmitglied && p.mitKapitaleinlageBeteiligt)
+
+/-- § 9a Abs 1 bis 4: Wirkung eines Rechtsgeschäfts. `zustimmungen` je beteiligter Bauvereinigung (`zugestimmt9a`: Zustimmung nach Abs 2 oder
+    Deckung durch Ermächtigung nach Abs 3). Abs 1: Person des § 9 Abs 1 im Organ: unwirksam, auch mit Zustimmung. Abs 2: nur mit Zustimmung bei allen.
+    Abs 2 Schlussteil: auch für deren nahe Angehörige; nach Abs 4 ist ein Angehöriger einer Person des § 9 Abs 1 mit eigener Kapitaleinlage selbst
+    erfasst. `angehoerigeWieOrganmitglied` ist die Lesart zu Abs 1 mit Abs 4 für den Angehörigen eines Organmitglieds nach § 9 Abs 1: `ja`, die
+    Gleichstellung reicht in Abs 1 (unwirksam); `nein`, nur Abs 2; `offen` (Voreinstellung), offen, außer beide Lesarten ergeben unwirksam.
+
+    @key p9a/abs1
+    @key p9a/abs2/satz1
+    @key p9a/abs2/z1
+    @key p9a/abs2/z2
+    @key p9a/abs2/s1 -/
+def wirkung9a (gelten : Bool) (imRahmenVermoegensverwaltungOderParagraf7 : Bool) (g : Gegenpartei9a) (zustimmungen : List Zustimmung9a)
+    (angehoerigeWieOrganmitglied : Wertung := .offen) : Wirkung9a :=
+  if !gelten || !imRahmenVermoegensverwaltungOderParagraf7 then .nichtErfasst
+  else
+    let zugestimmt := !zustimmungen.isEmpty && zustimmungen.all zugestimmt9a
+    let nachAbs2 : Wirkung9a := if zugestimmt then .nichtUnwirksamNach9a else .unwirksam
+    match g with
+    | .selbst p =>
+      if p.personNach9Abs1 && p.organmitglied then .unwirksam
+      else if nachAbs2Erfasst p then nachAbs2
+      else .nichtErfasst
+    | .angehoerig v p eigene =>
+      if !gleichzuhaltenNach4 v then .nichtErfasst
+      else
+        let nurAbs2 : Wirkung9a := if nachAbs2Erfasst p || (p.personNach9Abs1 && eigene) then nachAbs2 else .nichtErfasst
+        if p.personNach9Abs1 && p.organmitglied then
+          match angehoerigeWieOrganmitglied with
+          | .ja => .unwirksam
+          | .nein => nurAbs2
+          | .offen => if nurAbs2 = .unwirksam then .unwirksam else .offen
+        else nurAbs2
+
+/-- Abs 1: auch die Zustimmung hilft nicht. -/
+theorem abs1_zustimmung_hilft_nicht (z : List Zustimmung9a) (w : Wertung) :
+    wirkung9a true true (.selbst ⟨true, true, false⟩) z w = .unwirksam := by
+  simp [wirkung9a]
+
+/-- Mit der Lesart `ja` ist jeder gleichzuhaltende Angehörige eines Organmitglieds nach § 9 Abs 1 erfasst: unwirksam, auch mit Zustimmung. -/
+theorem angehoeriger_lesart_ja (v : Verhaeltnis4) (k e : Bool) (z : List Zustimmung9a) (h : gleichzuhaltenNach4 v = true) :
+    wirkung9a true true (.angehoerig v ⟨true, true, k⟩ e) z .ja = .unwirksam := by
+  simp [wirkung9a, h]
+
+/-- Die Fälle: Organmitglied ohne § 9 Abs 1, Kapitalbeteiligter, Außenstehender, gemeinsam finanziert, Ermächtigung, Ausnahme nach § 9b. -/
+theorem wirkung9a_beispiele :
+    wirkung9a true true (.selbst ⟨false, true, false⟩) [⟨true, none⟩] = .nichtUnwirksamNach9a ∧
+    wirkung9a true true (.selbst ⟨false, true, false⟩) [⟨false, none⟩] = .unwirksam ∧
+    wirkung9a true true (.selbst ⟨false, true, false⟩) [] = .unwirksam ∧
+    wirkung9a true true (.selbst ⟨false, true, false⟩) [⟨true, none⟩, ⟨false, none⟩] = .unwirksam ∧
+    wirkung9a true true (.selbst ⟨false, true, false⟩)
+      [⟨false, some ⟨⟨true, ⟨2026, 1, 5⟩, ⟨2026, 1, 10⟩, ⟨2026, 6, 30⟩, 100000, []⟩, ⟨2026, 2, 1⟩, 0, 1⟩⟩] = .nichtUnwirksamNach9a ∧
+    wirkung9a true true (.selbst ⟨true, false, true⟩) [⟨true, none⟩, ⟨true, none⟩] = .nichtUnwirksamNach9a ∧
+    wirkung9a true true (.selbst ⟨true, false, false⟩) [] = .nichtErfasst ∧
+    wirkung9a true true (.selbst ⟨false, false, true⟩) [] = .nichtErfasst ∧
+    wirkung9a true false (.selbst ⟨true, true, false⟩) [] = .nichtErfasst ∧
+    wirkung9a false true (.selbst ⟨true, true, false⟩) [] = .nichtErfasst := by decide
+
+/-- Angehörige, auch mit den drei Lesarten zu Abs 1 mit Abs 4 und eigener Kapitaleinlage. -/
+theorem wirkung9a_angehoerige :
+    wirkung9a true true (.angehoerig .ehegatte ⟨false, true, false⟩ false) [⟨false, none⟩] = .unwirksam ∧
+    wirkung9a true true (.angehoerig .ehegatte ⟨false, true, false⟩ false) [⟨true, none⟩] = .nichtUnwirksamNach9a ∧
+    wirkung9a true true (.angehoerig (.verwandtSeitenlinie 3) ⟨false, true, false⟩ false) [⟨false, none⟩] = .nichtErfasst ∧
+    wirkung9a true true (.angehoerig .wahlkindschaft ⟨true, true, false⟩ false) [⟨true, none⟩] = .offen ∧
+    wirkung9a true true (.angehoerig .wahlkindschaft ⟨true, true, false⟩ false) [⟨true, none⟩] .ja = .unwirksam ∧
+    wirkung9a true true (.angehoerig .wahlkindschaft ⟨true, true, false⟩ false) [⟨true, none⟩] .nein = .nichtErfasst ∧
+    wirkung9a true true (.angehoerig .ehegatte ⟨true, true, false⟩ true) [⟨true, none⟩] .nein = .nichtUnwirksamNach9a ∧
+    wirkung9a true true (.angehoerig .ehegatte ⟨true, true, false⟩ true) [⟨true, none⟩] = .offen ∧
+    wirkung9a true true (.angehoerig .ehegatte ⟨true, true, false⟩ true) [⟨false, none⟩] = .unwirksam ∧
+    wirkung9a true true (.angehoerig .ehegatte ⟨true, false, false⟩ true) [⟨false, none⟩] = .unwirksam ∧
+    wirkung9a true true (.angehoerig .ehegatte ⟨true, false, false⟩ false) [] = .nichtErfasst ∧
+    wirkung9a true true (.angehoerig .ehegatte ⟨false, false, false⟩ true) [] = .nichtErfasst := by decide
+
+/-- § 9a Abs 2a: Geschäft einer Gesellschaft nach § 7 Abs 4 oder 4b mit einem Organmitglied des gemeinnützigen Mutterunternehmens oder dessen nahen
+    Angehörigen: nur mit einstimmiger Zustimmung des Aufsichtsrates der Bauvereinigung.
+
+    @key p9a/abs2a -/
+def wirkung9a2a (tochterNach7Abs4oder4b organDerMutter : Bool) (angehoeriger : Option Verhaeltnis4) (aufsichtsratEinstimmig : Bool) : Wirkung9a :=
+  if !tochterNach7Abs4oder4b || !organDerMutter then .nichtErfasst
+  else
+    let erfasst := match angehoeriger with
+      | none => true
+      | some v => gleichzuhaltenNach4 v
+    if !erfasst then .nichtErfasst else if aufsichtsratEinstimmig then .nichtUnwirksamNach9a else .unwirksam
+
+/-- Ohne Zustimmung unwirksam, mit ihr nicht. -/
+theorem wirkung9a2a_beispiele :
+    wirkung9a2a true true none false = .unwirksam ∧ wirkung9a2a true true none true = .nichtUnwirksamNach9a ∧
+    wirkung9a2a true true (some .ehegatte) false = .unwirksam ∧ wirkung9a2a true true (some (.verwandtSeitenlinie 3)) false = .nichtErfasst ∧
+    wirkung9a2a false true none false = .nichtErfasst ∧ wirkung9a2a true false none false = .nichtErfasst := by decide
 
 /-- § 9a Abs 5: Voraussetzung der Genehmigung eines Geschäftes nach Abs 2 oder 2a über die Vergabe einer Wohnung an einen Wohnungswerber aus dem
     Personenkreis: ein geeigneter Nachweis der regelmäßigen Verwendung für das eigene Wohnbedürfnis oder das naher Angehöriger. Für andere Geschäfte

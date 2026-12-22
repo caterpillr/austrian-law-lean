@@ -28,11 +28,12 @@ Abgefragt mit § 7 am 22. Dezember 2026 (RIS Justiz, 27 Treffer, erste 10 gelese
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * § 7 Abs 5 Satz 2: Die Folge einer fehlenden Anhörung der Finanzbehörde nennt der Text nicht.
 * § 7 Abs 6: Auf welche Größe sich die Liquiditätsreserve von 20 vH bezieht, sagt der Text nicht; die Bezugsgröße ist Eingabe.
-* § 7 Abs 6a: Ob eine Verordnung nur einen der beiden Werte erhöhen darf, ist offen gelassen; das Modell lässt es zu.
+* § 7 Abs 6a: Ob eine Verordnung nur einen der beiden Werte erhöhen darf, ist offen; das Modell gibt dort ‚offen‘.
+* § 7 Abs 5 Satz 3: Ob nach der Verlängerung nochmals verlängert werden darf, sagt der Text nicht ausdrücklich.
 
 ## Befunde
 
-* **Höchstdauer (`unterbrechung_hoechstens_sechs_jahre`):** zweimal höchstens drei Jahre.
+* **Höchstdauer (`festlegung_und_verlaengerung_zusammen_hoechstens_72_monate`):** eine Festlegung und eine Verlängerung zusammen höchstens 72 Monate. Über weitere Verlängerungen sagt das nichts.
 * **Widmungsfrist (`widmungsfrist_beispiele`):** Geschäftsjahre mit festgelegter Unterbrechung zählen nicht.
 * **Reservekapital (`reservekapital_antiton`):** eine höhere Reserve gibt nie mehr Reservekapital.
 
@@ -40,7 +41,7 @@ Abgefragt mit § 7 am 22. Dezember 2026 (RIS Justiz, 27 Treffer, erste 10 gelese
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 98 Mutanten, 94 gültig, 94 getötet, 0 überlebt, 4 ungültig.
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 96 Mutanten, 92 gültig, 92 getötet, 0 überlebt, 4 ungültig.
 
 ## Nicht modelliert
 
@@ -49,7 +50,7 @@ Abgefragt mit § 7 am 22. Dezember 2026 (RIS Justiz, 27 Treffer, erste 10 gelese
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 7 Abs 5 bis 7 WGG | `unterbrechung_hoechstens_sechs_jahre`, `widmungsfrist_beispiele`, `reservekapital_antiton`, `erhoehung_grenzen`
+-- Modultabelle: § 7 Abs 5 bis 7 WGG | `festlegung_und_verlaengerung_zusammen_hoechstens_72_monate`, `widmungsfrist_beispiele`, `reservekapital_antiton`, `erhoehung6a_grenzen`
 
 namespace AustrianLawLean.WGG.Bautaetigkeit
 
@@ -78,16 +79,18 @@ theorem antragspflicht5_beispiele :
     antragspflicht5 false true .wohnungsbedarfFehlt = .offen ∧ antragspflicht5 true false .wohnungsbedarfFehlt = .offen ∧
     antragspflicht5 true true .sonstiger = .offen := by decide
 
-/-- § 7 Abs 5 Satz 2: Die Landesregierung kann nach Anhörung der Finanzbehörde höchstens drei Jahre festlegen (in Monaten). Länger ist ausgeschlossen;
-    ohne Anhörung sagt der Text die Folge nicht.
+/-- § 7 Abs 5 Satz 2: Die Landesregierung kann nach Anhörung der Finanzbehörde höchstens drei Jahre festlegen (in Monaten), auf den Antrag nach Satz 1
+    bei Vorliegen seiner Voraussetzungen. Länger ist ausgeschlossen; ohne Antrag, Voraussetzungen oder Anhörung sagt der Text die Folge nicht.
 
     @key p7/abs5/satz2 -/
-def festlegbar5 (monate : Nat) (finanzbehoerdeAngehoert : Bool) : Wertung :=
-  if 36 < monate then .nein else if finanzbehoerdeAngehoert then .ja else .offen
+def festlegbar5 (antrag : Bool) (voraussetzungenLiegenVor : Wertung) (monate : Nat) (finanzbehoerdeAngehoert : Bool) : Wertung :=
+  if 36 < monate then .nein else if antrag && voraussetzungenLiegenVor = .ja && finanzbehoerdeAngehoert then .ja else .offen
 
-/-- Grenze bei 36 Monaten. -/
+/-- Grenze bei 36 Monaten; Antrag, Voraussetzungen und Anhörung je einzeln. -/
 theorem festlegbar5_grenzen :
-    festlegbar5 36 true = .ja ∧ festlegbar5 37 true = .nein ∧ festlegbar5 37 false = .nein ∧ festlegbar5 12 false = .offen := by decide
+    festlegbar5 true .ja 36 true = .ja ∧ festlegbar5 true .ja 37 true = .nein ∧ festlegbar5 false .nein 37 false = .nein ∧
+    festlegbar5 false .ja 12 true = .offen ∧ festlegbar5 true .offen 12 true = .offen ∧ festlegbar5 true .nein 12 true = .offen ∧
+    festlegbar5 true .ja 12 false = .offen := by decide
 
 /-- § 7 Abs 5 Satz 3: Auf Antrag kann bei Vorliegen der Voraussetzungen auf „weitere drei Jahre“ bewilligt werden. Länger ist ausgeschlossen.
 
@@ -100,9 +103,9 @@ theorem verlaengerbar5_grenzen :
     verlaengerbar5 true .ja 36 = .ja ∧ verlaengerbar5 true .ja 37 = .nein ∧ verlaengerbar5 false .ja 36 = .offen ∧
     verlaengerbar5 true .offen 36 = .offen := by decide
 
-/-- Wird beides bejaht, sind es zusammen höchstens sechs Jahre. -/
-theorem unterbrechung_hoechstens_sechs_jahre (a b : Nat) (ha ga : Bool) (v : Wertung) (h1 : festlegbar5 a ha = .ja)
-    (h2 : verlaengerbar5 ga v b = .ja) : a + b ≤ 72 := by
+/-- Werden Festlegung und eine Verlängerung bejaht, sind es zusammen höchstens 72 Monate. -/
+theorem festlegung_und_verlaengerung_zusammen_hoechstens_72_monate (a b : Nat) (ha ga : Bool) (v w : Wertung) (h : Bool)
+    (h1 : festlegbar5 ha v a h = .ja) (h2 : verlaengerbar5 ga w b = .ja) : a + b ≤ 72 := by
   unfold festlegbar5 at h1
   unfold verlaengerbar5 at h2
   split at h1
@@ -160,18 +163,20 @@ theorem widmungsfrist_beispiele :
 def verordnungspflicht6a (aenderung : Wertung) : Wertung := if aenderung = .ja then .ja else .offen
 
 /-- § 7 Abs 6a Satz 1: Ist eine verordnete Liquiditätsreserve (vH) mit Verwendungszeitraum (Jahre) eine zulässige Erhöhung? Höchstens 110 vH bzw. fünf
-    Jahre; eine Erhöhung liegt über den Werten des Abs 6 (20 vH, zwei Jahre).
+    Jahre; die Verordnung erhöht Liquiditätsreserve „und“ Verwendungszeitraum gegenüber Abs 6 (20 vH, zwei Jahre). Ob nur einer der Werte erhöht werden
+    darf, sagt der Text nicht: dann offen.
 
     @key p7/abs6a/satz1 -/
 def erhoehungZulaessig6a (reserveVH jahre : Nat) : Wertung :=
   if 110 < reserveVH || 5 < jahre then .nein
-  else if 20 ≤ reserveVH ∧ 2 ≤ jahre ∧ (20 < reserveVH ∨ 2 < jahre) then .ja
+  else if 20 < reserveVH ∧ 2 < jahre then .ja
   else .offen
 
-/-- Beide Höchstwerte beidseitig; ohne Erhöhung offen. -/
-theorem erhoehung_grenzen :
+/-- Beide Höchstwerte beidseitig; ohne oder mit nur einer Erhöhung offen. -/
+theorem erhoehung6a_grenzen :
     erhoehungZulaessig6a 110 5 = .ja ∧ erhoehungZulaessig6a 111 5 = .nein ∧ erhoehungZulaessig6a 110 6 = .nein ∧
-    erhoehungZulaessig6a 21 2 = .ja ∧ erhoehungZulaessig6a 20 3 = .ja ∧ erhoehungZulaessig6a 20 2 = .offen ∧
+    erhoehungZulaessig6a 21 3 = .ja ∧ erhoehungZulaessig6a 21 2 = .offen ∧ erhoehungZulaessig6a 20 3 = .offen ∧
+    erhoehungZulaessig6a 110 2 = .offen ∧ erhoehungZulaessig6a 20 2 = .offen ∧
     erhoehungZulaessig6a 19 3 = .offen ∧ erhoehungZulaessig6a 21 1 = .offen ∧ verordnungspflicht6a .ja = .ja ∧
     verordnungspflicht6a .nein = .offen := by decide
 
