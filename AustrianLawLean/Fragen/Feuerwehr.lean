@@ -37,7 +37,7 @@ theorem frage_wien_hoechstalter :
 
 open TirLFG.Mitglieder in
 /-- **Frage:** Ich bin in Tirol am 1. Juni 1962 geboren und bei der Freiwilligen Feuerwehr aktiv. Darf ich am 31. Dezember 2027 noch aktiven Dienst leisten, und am 1. Jänner 2028?
-    **Antwort:** Ja am 31. Dezember 2027, nein am 1. Jänner 2028: Der aktive Dienst endet mit dem Ablauf des Jahres, in dem Sie das 65. Lebensjahr vollenden (§ 17 Abs 1 LFG 2001); danach gehören Sie der Reserve an, sofern Sie nicht auf eigenes Ansuchen außer Dienst gestellt werden. -/
+    **Antwort:** Ja am 31. Dezember 2027 (sofern Ihr Dienst nicht vorher aus anderem Grund geendet hat), nein am 1. Jänner 2028: Der aktive Dienst endet spätestens mit dem Ablauf des Jahres, in dem Sie das 65. Lebensjahr vollenden (§ 17 Abs 1 LFG 2001); danach gehören Sie der Reserve an, sofern Sie nicht auf eigenes Ansuchen außer Dienst gestellt werden. -/
 theorem frage_tirol_aktivdienst :
     imAktivdienst ⟨1962, 6, 1⟩ ⟨2027, 12, 31⟩ = true ∧ imAktivdienst ⟨1962, 6, 1⟩ ⟨2028, 1, 1⟩ = false := by
   decide
@@ -52,7 +52,7 @@ theorem frage_tirol_mindeststaerke :
 
 open SbgFwG.Mitglieder in
 /-- **Frage:** Ich bin am 20. Juni 2011 geboren (Salzburg). Kann ich am 20. Juni 2026 in den aktiven Dienst der Freiwilligen Feuerwehr, und wann endet das?
-    **Antwort:** Ja, ab Ihrem 15. Geburtstag erfüllen Sie die Altersvoraussetzung des § 7 Abs 1 lit a Salzburger Feuerwehrgesetz 2018 (am 19. Juni noch nicht); sie endet mit Beginn Ihres 70. Geburtstags, hier am 20. Juni 2081. Ob Sie körperlich und geistig
+    **Antwort:** Ja, was das Alter betrifft: Ab Ihrem 15. Geburtstag erfüllen Sie die Altersvoraussetzung des § 7 Abs 1 lit a Salzburger Feuerwehrgesetz 2018 (am 19. Juni noch nicht); sie endet mit Beginn Ihres 70. Geburtstags, hier am 20. Juni 2081. Ob Sie körperlich und geistig
     geeignet und verlässlich sind, ist davon unabhängig. -/
 theorem frage_salzburg_aktivalter :
     aktivalterErfuellt ⟨2011, 6, 20⟩ ⟨2026, 6, 19⟩ = false ∧ aktivalterErfuellt ⟨2011, 6, 20⟩ ⟨2026, 6, 20⟩ = true ∧
@@ -69,14 +69,14 @@ theorem frage_salzburg_wahl :
 open BgldFwG.Mitglieder in
 /-- **Frage:** Ich wurde in Burgenland zu 12 Monaten Freiheitsstrafe (bedingt, vorsätzliche Tat) verurteilt und möchte aktives Mitglied werden. Darf ich?
     **Antwort:** Ja, dieses Urteil allein steht dem nicht entgegen: Es schließt Sie nach § 41 Abs 3 Z 5 lit a Bgld. FwG 2019 nicht aus (die Strafe ist nicht „mehr als einjährig“ und nicht mehr als sechs Monate unbedingt); bei 12 Monaten und einem Tag wäre es anders. Andere Voraussetzungen
-    (Tauglichkeit, Wohnsitz, keine weitere Mitgliedschaft, die verlangte Strafregisterbescheinigung vorgelegt) bleiben; angenommen ist außerdem, dass es kein Delikt der §§ 169 oder 201 bis 217 StGB war. -/
+    (Mindestalter 16, bei Minderjährigen die Zustimmung, Tauglichkeit, Wohnsitz, keine weitere Mitgliedschaft, die verlangte Strafregisterbescheinigung vorgelegt) bleiben; angenommen ist außerdem, dass es kein Delikt der §§ 169 oder 201 bis 217 StGB war. -/
 theorem frage_bgld_vorstrafe :
     Verurteilung.schliesstAus ⟨true, ⟨12, 0⟩, ⟨0, 0⟩, false⟩ = false ∧ Verurteilung.schliesstAus ⟨true, ⟨12, 1⟩, ⟨0, 0⟩, false⟩ = true := by
   decide
 
 open BgldFwG.Mitglieder in
 /-- **Frage:** Kann in Burgenland 2027 noch am 1. März eine Ortsfeuerwehrkommandantin oder ein Ortsfeuerwehrkommandant in der regelmäßigen Wahl gewählt werden?
-    **Antwort:** Nein, nach dem Wortlaut des § 68 Abs 2 Z 1 Bgld. FwG 2019 ist die Wahl „zwischen 1. Jänner und 28. Februar“ abzuhalten. 2027 ist nach § 89 Abs 4 (erstmals 2021, Periode sechs Jahre) das nächste Wahljahr. Außerordentliche Wahlen sind nicht modelliert. -/
+    **Antwort:** Nein, nach dem Wortlaut des § 68 Abs 2 Z 1 Bgld. FwG 2019 ist die Wahl „zwischen 1. Jänner und 28. Februar“ abzuhalten. 2027 ist nach § 89 Abs 4 (erstmals 2021, Periode sechs Jahre) das nächste Wahljahr. Außerordentliche Wahlen sind nicht modelliert. **Lesart:** Obwohl der 28. Februar 2027 ein Sonntag ist, rückt das Fensterende nicht auf den 1. März. -/
 theorem frage_bgld_wahltermin :
     Ebene.imFenster .feuerwehr ⟨2027, 1, 1⟩ = true ∧ Ebene.imFenster .feuerwehr ⟨2027, 2, 28⟩ = true ∧
     Ebene.imFenster .feuerwehr ⟨2027, 3, 1⟩ = false := by

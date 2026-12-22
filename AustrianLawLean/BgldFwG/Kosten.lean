@@ -35,10 +35,10 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "Bgld. FwG 2019 §64" --gerich
 
 ## Befunde
 
-* **Ganz kostenfrei sind nur Erstmaßnahmen und Rettung (`kostenfolge_keine_gdw`):** Beim Brand ist zwar der Einsatz kostenfrei, die verbrauchten Sondereinsatzmittel und Verbrauchsgüter sind aber „jedenfalls zu ersetzen“
+* **Nach § 64 Abs 1 sind nur Erstmaßnahmen und Rettung ganz kostenfrei (`kostenfolge_keine_gdw`; der Verursacher nach Abs 3 haftet daneben):** Beim Brand ist zwar der Einsatz kostenfrei, die verbrauchten Sondereinsatzmittel und Verbrauchsgüter sind aber „jedenfalls zu ersetzen“
   (Kostenfolge `nurSondereinsatzmittel`, `brand_nur_sondereinsatzmittel`). Wer die Feuerwehr bei einem Elementarereignis über die Erstmaßnahmen hinaus in Anspruch nimmt (etwa das spätere Auspumpen eines Kellers),
   zahlt alle Kosten (`kostenfolge_alle_nur_sonstiges`); im Tiroler Landes-Feuerwehrgesetz 2001 ist jeder Einsatz bei „Elementarereignissen“ kostenfrei (`TirLFG.Kosten.Anlass.kostenersatz`).
-* **Fristen der Entschädigung (`antrag_fristen_grenzen`, `antrag_feiertag_offen`):** Der Antrag auf Verdienstentgang ist innerhalb eines Jahres, der auf Ersatz persönlicher Sachwerte unverzüglich, längstens binnen 14 Tagen nach dem Einsatz zu stellen.
+* **Fristen der Entschädigung (`antrag_fristen_grenzen`, `antrag_feiertag_offen`):** Der Antrag auf Verdienstentgang (Einsätze im Rahmen der örtlichen Feuer- und Gefahrenpolizei) ist innerhalb eines Jahres, der auf Ersatz persönlicher Sachwerte unverzüglich, längstens binnen 14 Tagen nach dem Einsatz zu stellen.
   Den Beginn der Jahresfrist nennt Abs 1 nicht (**Lesart:** Ende des Einsatzes). Ob ein Fristende an einem freien Tag auf den nächsten Werktag rückt, sagt das Gesetz nicht: Dazwischen ist das Ergebnis `offen`.
 * **Versicherungssumme (`versicherung_grenze`):** Drei Millionen Euro sind noch ausreichend, ein Cent weniger nicht.
 
@@ -97,31 +97,40 @@ theorem kostenfolge_alle_nur_sonstiges (a : Anlass) :
     a.kostenfolge = .alle ↔ (a = .elementarWeitere ∨ a = .sonstigesInteresse) := by
   cases a <;> decide
 
+example := kostenfolge_alle_nur_sonstiges .elementarWeitere
+
 /-- Ausgewiesen (entfaltet die Definition): Nur beim Brand ist die Kostenfolge „nur Sondereinsatzmittel“. -/
 theorem brand_nur_sondereinsatzmittel (a : Anlass) : a.kostenfolge = .nurSondereinsatzmittel ↔ a = .brand := by
   cases a <;> decide
+
+example := brand_nur_sondereinsatzmittel .brand
 
 /-- Ausgewiesen (entfaltet die Definition): Ganz kostenfrei sind nur die Erstmaßnahmen beim Elementarereignis und die Rettung; der Brand ist es nicht. -/
 theorem kostenfolge_keine_gdw (a : Anlass) : a.kostenfolge = .keine ↔ (a = .elementarErstmassnahme ∨ a = .rettung) := by
   cases a <;> decide
 
+example := kostenfolge_keine_gdw .rettung
+
 /-- § 64 Abs 3: Kostenersatz des Verursachers: „vorsätzlich oder grob fahrlässig“ (Wertung) oder „ohne hinreichenden Grund“ ausgerückt (Wertung); verbunden durch „oder“. Ein `ja` heißt: Einsatzkosten und Schäden sind zu ersetzen. -/
 def verursacherErsatz (vorsatzOderGrobeFahrlaessigkeit ohneHinreichendenGrund : Wertung) : Wertung :=
   Wertung.oder vorsatzOderGrobeFahrlaessigkeit ohneHinreichendenGrund
 
-/-- § 64 Abs 4: Muss die Gemeinde des Einsatzortes der pflichtbereichsfremden Feuerwehr die Sondereinsatzmittel ersetzen? Pflichtbereichsfremde Feuerwehr, Einsatz auf Anordnung der Behörde oder des Einsatzleiters, keine Kostenersatzpflicht Dritter. -/
-def gemeindeErsetztSondermittel (pflichtbereichsfremd angeordnet dritteErsatzpflichtig : Bool) : Bool :=
-  pflichtbereichsfremd && angeordnet && !dritteErsatzpflichtig
+/-- § 64 Abs 4: Muss die Gemeinde des Einsatzortes der pflichtbereichsfremden Feuerwehr die Sondereinsatzmittel ersetzen? Pflichtbereichsfremde Feuerwehr, Einsatz auf Anordnung der Behörde oder des Einsatzleiters, keine Kostenersatzpflicht Dritter, und „über Aufforderung“. -/
+def gemeindeErsetztSondermittel (pflichtbereichsfremd angeordnet dritteErsatzpflichtig aufgefordert : Bool) : Bool :=
+  pflichtbereichsfremd && angeordnet && !dritteErsatzpflichtig && aufgefordert
 
 /-- Ausgewiesen (entfaltet die Definition): Ist ein Dritter nach Abs 1 bis 3 ersatzpflichtig, entfällt die Pflicht der Gemeinde (für jede Kombination der übrigen Tatsachen). -/
-theorem gemeinde_nicht_bei_dritten (p a : Bool) : gemeindeErsetztSondermittel p a true = false := by
+theorem gemeinde_nicht_bei_dritten (p a f : Bool) : gemeindeErsetztSondermittel p a true f = false := by
   simp [gemeindeErsetztSondermittel]
 
-/-- Beispiele (alle Ausgänge): Brand: nur Sondereinsatzmittel; weitere Hilfe nach einem Unwetter: alle Kosten; Rettung: keine; die Gemeinde ersetzt bei Anordnung und fehlendem Dritten, nicht bei fehlender Anordnung. -/
+example := gemeinde_nicht_bei_dritten true true true
+
+/-- Beispiele (alle Ausgänge): Brand: nur Sondereinsatzmittel; weitere Hilfe nach einem Unwetter: alle Kosten; Rettung: keine; die Gemeinde ersetzt bei Anordnung, fehlendem Dritten und Aufforderung, nicht ohne Anordnung oder ohne Aufforderung. -/
 theorem kosten_beispiele :
     Anlass.brand.kostenfolge = .nurSondereinsatzmittel ∧ Anlass.elementarWeitere.kostenfolge = .alle ∧ Anlass.rettung.kostenfolge = .keine ∧
     Anlass.elementarErstmassnahme.kostenfolge = .keine ∧ verursacherErsatz .nein .nein = .nein ∧ verursacherErsatz .nein .offen = .offen ∧
-    verursacherErsatz .ja .offen = .ja ∧ gemeindeErsetztSondermittel true true false = true ∧ gemeindeErsetztSondermittel true false false = false := by
+    verursacherErsatz .ja .offen = .ja ∧ gemeindeErsetztSondermittel true true false true = true ∧ gemeindeErsetztSondermittel true false false true = false ∧
+    gemeindeErsetztSondermittel true true false false = false := by
   decide
 
 /-! ## § 65: Entschädigung und Versicherungsschutz -/

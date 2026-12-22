@@ -11,6 +11,7 @@ Dokumentnummern je Bestimmung in Klammern.
 
 Zitate (wörtlich, teils mit […] gekürzt):
 * **§ 24 Abs 1 Satz 1** (`LBG40021923`, gekürzt): „Auf Antrag von mindestens zehn Personen, die die Voraussetzungen gemäß § 41 Abs. 3 erfüllen, kann der Gemeinderat einer Gemeinde die Errichtung einer Freiwilligen Feuerwehr beschließen, […]“
+* **§ 41 Abs 2 Satz 2** (`LBG40021940`): „Bei Minderjährigen ist die ausdrückliche schriftliche Zustimmung des gesetzlichen Vertreters erforderlich.“
 * **§ 41 Abs 3** (`LBG40021940`): „Als aktive Feuerwehrmitglieder dürfen nur Personen aufgenommen oder von der Feuerwehrjugend übernommen werden, die 1. nicht bereits Mitglieder einer anderen Freiwilligen Feuerwehr im Burgenland
   sind, 2. für ihren Dienst in der Feuerwehr tauglich sind, 3. das 16. Lebensjahr vollendet haben, 4. in der Standortgemeinde oder in einer unmittelbar daran angrenzenden Gemeinde einen Wohnsitz haben und
   5. keine rechtskräftige Verurteilung durch ein inländisches Gericht a) wegen einer oder mehrerer mit Vorsatz begangener strafbarer Handlungen zu einer mehr als einjährigen Freiheitsstrafe oder einer mehr als
@@ -43,7 +44,7 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "Bgld. FwG 2019 §64" --gerich
 * **Die ersten Perioden auf Bezirks- und Landesebene dauern nur fünf Jahre (`erste_periode_fuenf_jahre`):** Nach § 89 Abs 4 wurde auf Ortsebene erstmals 2021, auf Bezirks- und Landesebene erstmals 2022 gewählt, die Perioden nach den Wahlen 2022 dauern fünf statt sechs Jahre.
   Alle drei Ebenen wählen damit 2027 wieder (**Anwendung:** Wahljahre im Abstand der Periodendauer).
 * **Die regelmäßigen Wahljahre sind keine Schaltjahre (`kein_regelwahljahr_schaltjahr`):** 2021, 2027, 2033 usw. sind ungerade. Das Wahlfenster der Ortsebene endet nach dem Wortlaut am 28. Februar (`wahltermin_fenster`); die zwei Lesarten des Periodenendes,
-  die sich bei einer Wahl im Schaltjahr um einen Tag trennen (`periodenende_lesarten`), stimmen für die Wahlen 2027 und 2033 überein (`periodenende_regelzyklus`). Anders wäre das nur bei einer Wahl außerhalb des Zyklus.
+  die sich bei Wahlen außerhalb des Zyklus (Beispiele 2026 und 2028) um einen Tag trennen (`periodenende_lesarten`), stimmen für die Wahlen 2027 und 2033 überein (`periodenende_regelzyklus`).
 * **Reservestand (`reserve_uebertritt_beispiele`):** Das aktive Mitglied tritt mit dem Ende des Monats nach dem Monat des 70. Geburtstags in den Reservestand über (**Lesart** von dem der Vollendung des 70. Lebensjahres folgenden Monat).
 * **Jugend und Aktivstand (`aktivalter_grenzen`, `jugend_uebertritt_beispiele`):** Das aktive Alter beginnt mit dem 16. Geburtstag; der Übertritt aus der Feuerwehrjugend erfolgt spätestens am 1. Jänner des folgenden Jahres, also bis zu einem Jahr nach dem 16. Geburtstag.
 * **Feststehend schlägt offen (`aufnahme_verurteilung_schlaegt_offen`):** Eine Verurteilung nach Abs 3 Z 5 macht die Aufnahme zu „nein“, auch bei offener Tauglichkeit.
@@ -52,9 +53,9 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "Bgld. FwG 2019 §64" --gerich
 
 ## Nicht modelliert
 
-* § 24 Abs 2 bis 7 (Auflösung, Zusammenschluss, Feuerwehrregister), §§ 22 bis 23, 25 bis 40, § 41 Abs 1, 2, 6, 7 und 9, §§ 42 bis 67, §§ 69 Abs 2 bis 72, §§ 73 bis 75 (Ehrenmedaille), §§ 76 bis 84 (Datenschutz, Strafbestimmungen: siehe `BgldFwG.Kosten`).
+* § 24 Abs 2 bis 7 (Auflösung, Zusammenschluss, Feuerwehrregister), §§ 22 bis 23, 25 bis 40, § 41 Abs 1, 2 (außer der Zustimmung bei Minderjährigen), 6, 7 und 9, §§ 42 bis 67, §§ 69 Abs 2 bis 72, §§ 73 bis 75 (Ehrenmedaille), §§ 76 bis 84 (Datenschutz, Strafbestimmungen: siehe `BgldFwG.Kosten`).
 * § 89 außer Abs 4 (Weitergelten alter Verordnungen und Funktionen, Vereinbarungen, Versicherungen).
-* Der Beginn der Mitgliedschaft „rückwirkend mit dem Monatsersten“ (§ 41 Abs 2), die Zustimmung des gesetzlichen Vertreters bei Minderjährigen; was „tauglich“ ist (Wertung, hier Parameter); die Wahlausschließungsgründe der LTWO 1995.
+* Der Beginn der Mitgliedschaft „rückwirkend mit dem Monatsersten“ (§ 41 Abs 2), Form der Zustimmung; was „tauglich“ ist (Wertung, hier Parameter); die Wahlausschließungsgründe der LTWO 1995.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -106,6 +107,8 @@ structure Werber where
   verurteilungen : List Verurteilung
   /-- Eine verlangte Strafregisterbescheinigung wurde nicht vorgelegt (§ 41 Abs 10 Satz 3). -/
   bescheinigungNichtVorgelegt : Bool
+  /-- Ausdrückliche schriftliche Zustimmung des gesetzlichen Vertreters liegt vor (§ 41 Abs 2; nur für Minderjährige von Belang). -/
+  zustimmungVertreter : Bool
   /-- „für ihren Dienst in der Feuerwehr tauglich“ (Z 2, Wertung). -/
   tauglich : Wertung := .offen
   deriving DecidableEq, Repr
@@ -113,13 +116,14 @@ structure Werber where
 /-- § 41 Abs 3 Z 3: Mindestalter 16 (vollendet). -/
 def aktivalterErfuellt (geburt stichtag : Datum) : Bool := Datum.vollendetAmAnfang geburt stichtag 16
 
-/-- § 41 Abs 3: Darf die Person am `stichtag` in den Aktivstand aufgenommen werden? Z 1 bis 5 mit der Kleene-Verknüpfung verbunden; die Nichtvorlage der verlangten Bescheinigung steht einer Verurteilung gleich (Abs 10 Satz 3). -/
+/-- § 41 Abs 2 und 3: Darf die Person am `stichtag` in den Aktivstand aufgenommen werden? Minderjährige nur mit Zustimmung; Z 1 bis 5 mit der Kleene-Verknüpfung verbunden; die Nichtvorlage der verlangten Bescheinigung steht einer Verurteilung gleich (Abs 10 Satz 3). -/
 def aufnahme (w : Werber) (stichtag : Datum) : Wertung :=
   Wertung.und (Wertung.ofBool !w.schonMitgliedAnderswo)
     (Wertung.und w.tauglich
       (Wertung.und (Wertung.ofBool (aktivalterErfuellt w.geburt stichtag))
         (Wertung.und (Wertung.ofBool w.wohnsitzStandortOderAngrenzend)
-          (Wertung.ofBool !(w.bescheinigungNichtVorgelegt || w.verurteilungen.any Verurteilung.schliesstAus)))))
+          (Wertung.ofBool (!(w.bescheinigungNichtVorgelegt || w.verurteilungen.any Verurteilung.schliesstAus) &&
+            (Datum.vollendetAmAnfang w.geburt stichtag 18 || w.zustimmungVertreter))))))
 
 /-- Hilfssatz: Ein feststehendes „nein“ links entscheidet die Kleene-Verknüpfung. -/
 theorem und_nein_links (x : Wertung) : Wertung.und Wertung.nein x = Wertung.nein := by
@@ -135,14 +139,23 @@ theorem aufnahme_verurteilung_schlaegt_offen (w : Werber) (stichtag : Datum) (v 
   have h : w.verurteilungen.any Verurteilung.schliesstAus = true := List.any_eq_true.mpr ⟨v, hv, hs⟩
   unfold aufnahme
   rw [h]
-  simp only [Bool.or_true, Bool.not_true, Wertung.ofBool, und_nein_rechts]
+  simp only [Bool.or_true, Bool.not_true, Bool.false_and, Wertung.ofBool, und_nein_rechts]
+
+example := aufnahme_verurteilung_schlaegt_offen ⟨⟨2000, 1, 1⟩, false, true, [⟨true, ⟨24, 0⟩, ⟨0, 0⟩, false⟩], false, false, .offen⟩ ⟨2026, 12, 13⟩
+  ⟨true, ⟨24, 0⟩, ⟨0, 0⟩, false⟩ (by decide) (by decide)
 
 /-- Beispiel (alle Ausgänge): Eine Person, geboren 2000, ohne Vorstrafen, tauglich, mit Wohnsitz in der Standortgemeinde: `ja`; bei offener Tauglichkeit `offen`; wenn sie schon Mitglied einer anderen Feuerwehr ist: `nein`; ohne die verlangte Bescheinigung ebenfalls `nein`. -/
 theorem aufnahme_beispiele :
-    aufnahme ⟨⟨2000, 1, 1⟩, false, true, [], false, .ja⟩ ⟨2026, 12, 13⟩ = Wertung.ja ∧
-    aufnahme ⟨⟨2000, 1, 1⟩, false, true, [], false, .offen⟩ ⟨2026, 12, 13⟩ = Wertung.offen ∧
-    aufnahme ⟨⟨2000, 1, 1⟩, true, true, [], false, .offen⟩ ⟨2026, 12, 13⟩ = Wertung.nein ∧
-    aufnahme ⟨⟨2000, 1, 1⟩, false, true, [], true, .ja⟩ ⟨2026, 12, 13⟩ = Wertung.nein := by
+    aufnahme ⟨⟨2000, 1, 1⟩, false, true, [], false, false, .ja⟩ ⟨2026, 12, 13⟩ = Wertung.ja ∧
+    aufnahme ⟨⟨2000, 1, 1⟩, false, true, [], false, false, .offen⟩ ⟨2026, 12, 13⟩ = Wertung.offen ∧
+    aufnahme ⟨⟨2000, 1, 1⟩, true, true, [], false, false, .offen⟩ ⟨2026, 12, 13⟩ = Wertung.nein ∧
+    aufnahme ⟨⟨2000, 1, 1⟩, false, true, [], true, false, .ja⟩ ⟨2026, 12, 13⟩ = Wertung.nein := by
+  decide
+
+/-- § 41 Abs 2: Mit 16 ohne Zustimmung nein, mit Zustimmung ja. -/
+theorem aufnahme_minderjaehrig :
+    aufnahme ⟨⟨2010, 6, 15⟩, false, true, [], false, false, .ja⟩ ⟨2026, 12, 13⟩ = Wertung.nein ∧
+    aufnahme ⟨⟨2010, 6, 15⟩, false, true, [], false, true, .ja⟩ ⟨2026, 12, 13⟩ = Wertung.ja := by
   decide
 
 /-- Beispiel (beide Seiten der Strafgrenzen, lit a): Vorsätzlich zu zwölf Monaten (genau ein Jahr) bedingt: nicht ausgeschlossen; zu zwölf Monaten und einem Tag: ausgeschlossen; sechs Monate unbedingt nicht, sechs Monate und ein Tag unbedingt ja;
@@ -221,7 +234,7 @@ def Ebene.fenster : Ebene → (Nat × Nat) × (Nat × Nat)
   | .bezirkAbschnitt => ((3, 1), (4, 30))
   | .land => ((5, 1), (6, 30))
 
-/-- § 68 Abs 2: Liegt der Tag im Wahlfenster der Ebene (im Wahljahr)? -/
+/-- § 68 Abs 2: Liegt der Tag im Wahlfenster der Ebene (im Wahljahr)? **Lesart:** Ein Fensterende an einem freien Tag rückt nicht (Wahlzeitraum, an den die Periode anschließt, keine Verfahrensfrist einer Partei). -/
 def Ebene.imFenster (e : Ebene) (d : Datum) : Bool :=
   let f := e.fenster
   decide (f.1.1 * 100 + f.1.2 ≤ d.monat * 100 + d.tag) && decide (d.monat * 100 + d.tag ≤ f.2.1 * 100 + f.2.2)
@@ -256,6 +269,8 @@ theorem kein_regelwahljahr_schaltjahr (k : Nat) : Datum.schaltjahr (2021 + 6 * k
   have h400 : (2021 + 6 * k) % 400 ≠ 0 := by omega
   simp [Datum.schaltjahr, h4, h400]
 
+example := kein_regelwahljahr_schaltjahr 1
+
 /-- § 89 Abs 4: Nach den erstmaligen Wahlen 2022 dauert die Periode der Bezirks- und Landesebene fünf Jahre und endet so, dass 2027 wieder gewählt wird; auf Ortsebene (Wahl 2021) dauert sie sechs. -/
 theorem erste_periode_fuenf_jahre :
     Ebene.periodendauer .bezirkAbschnitt 2022 = 5 ∧ Ebene.periodendauer .land 2022 = 5 ∧ Ebene.periodendauer .feuerwehr 2021 = 6 ∧
@@ -284,6 +299,8 @@ theorem periodenende_regelzyklus :
   cases e <;> unfold Ebene.periodenende Ebene.periodenendeBisNaechsterBeginn Ebene.periodenbeginn Ebene.fenster Ebene.periodendauer <;>
     refine ⟨?_, ?_⟩ <;> decide +kernel
 
+example := periodenende_regelzyklus .land
+
 /-- Kandidatin oder Kandidat für die Funktion einer Feuerwehrkommandantin oder eines Feuerwehrkommandanten (§ 69 Abs 1). -/
 structure Kandidat where
   /-- Im aktiven Dienst (Z 1). -/
@@ -307,7 +324,7 @@ def Kandidat.passivWahlberechtigt (k : Kandidat) : Bool :=
   k.aktiv && (decide (3 ≤ k.dienstjahre) || k.neugruendung) && !k.wahlausschluss && k.wahlvorschlag &&
     (k.ausbildungAbgeschlossen || k.ersteWahl)
 
-/-- § 69 Abs 1 Z 5: Letzter Tag der Nachholung der Ausbildung: zwei Jahre nach der ersten Wahl. -/
+/-- § 69 Abs 1 Z 5: Letzter Tag der Nachholung der Ausbildung: zwei Jahre nach der ersten Wahl. Eine Verschiebung an freien Tagen ist nicht angesetzt (**Lesart**). -/
 def nachholungSpaetestens (ersteWahl : Datum) : Datum := Datum.plusJahre ersteWahl 2
 
 /-- Beispiel (alle Ausgänge): Mit drei Dienstjahren, gültigem Vorschlag und abgeschlossener Ausbildung: ja; mit zwei Dienstjahren nein, außer bei Neugründung; ohne Ausbildung nur bei der ersten Wahl. -/

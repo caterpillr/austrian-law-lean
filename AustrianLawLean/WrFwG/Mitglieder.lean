@@ -40,8 +40,8 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "W-FWG §5" --gericht Vwgh` (0
 * **Siebzehnjährige brauchen immer die Zustimmung (`minderjaehrige_brauchen_zustimmung`):** Das Mindestalter 17 liegt unter der
   Volljährigkeit (18); jede Person im Alter von 17 Jahren ist minderjährig, ihre Aufnahme ohne Zustimmung der gesetzlichen Vertretung ist ausgeschlossen.
 * **Feststehend schlägt offen (`verurteilung_schlaegt_offen`, `aufnahme_monoton`):** Steht eine Verurteilung nach § 5 Abs 4 Satz 2 fest,
-  ist die Aufnahme „nein“, auch wenn Eignung und Leumund noch offen sind; sonst bleibt das Ergebnis offen, solange eine der beiden
-  Wertungen offen ist, und folgt ihnen monoton.
+  ist die Aufnahme „nein“, auch wenn Eignung und Leumund noch offen sind; sonst, wenn keine andere Voraussetzung fehlt und keine
+  Wertung verneint ist, bleibt das Ergebnis offen, solange eine der beiden Wertungen offen ist; es folgt ihnen monoton.
 * **Austritt (`austritt_28_tage`):** Der Austritt wirkt 28 Tage nach Einlangen der Erklärung, also am selben Wochentag vier Wochen später.
 
 **Annahmen:** Das Alter wird nach § 903 Satz 1 ABGB mit dem Beginn des Geburtstags vollendet (`Datum.vollendetAmAnfang`); die
@@ -118,6 +118,8 @@ theorem aufnahmealter_fenster (geburt stichtag : Datum) :
   unfold aufnahmealterErfuellt
   cases Datum.vollendetAmAnfang geburt stichtag 17 <;> cases Datum.vollendetAmAnfang geburt stichtag 51 <;> simp
 
+example := aufnahmealter_fenster ⟨1976, 3, 10⟩ ⟨2026, 3, 10⟩
+
 /-- Beispiel (beide Seiten beider Grenzen): Geboren am 15. Juni 2009 ist man am 14. Juni 2026 noch nicht 17 und am 15. Juni 2026
     17; geboren am 10. März 1976 ist man am 9. März 2027 noch 50 und am 10. März 2027 schon 51. -/
 theorem aufnahmealter_grenzen :
@@ -149,6 +151,8 @@ theorem minderjaehrige_brauchen_zustimmung (b : Bewerber) (stichtag : Datum)
   rw [hz']
   simp only [Wertung.ofBool, und_nein_links, und_nein_rechts]
 
+example := minderjaehrige_brauchen_zustimmung ⟨⟨2009, 7, 1⟩, true, false, false, .ja, .ja⟩ ⟨2026, 12, 13⟩ (by decide) rfl
+
 /-- Befund (feststehend schlägt offen): Eine nicht getilgte Verurteilung nach § 5 Abs 4 Satz 2 macht die Aufnahme zu „nein“, auch
     wenn Eignung und Leumund offen sind. -/
 theorem verurteilung_schlaegt_offen (b : Bewerber) (stichtag : Datum) (h : b.verurteilungNichtGetilgt = true) :
@@ -157,6 +161,8 @@ theorem verurteilung_schlaegt_offen (b : Bewerber) (stichtag : Datum) (h : b.ver
   rw [h]
   simp only [Bool.not_true, Wertung.ofBool, und_nein_links, und_nein_rechts]
 
+example := verurteilung_schlaegt_offen ⟨⟨2000, 1, 1⟩, true, true, true, .offen, .offen⟩ ⟨2026, 12, 13⟩ rfl
+
 /-- Befund: Die Aufnahme ist monoton in den beiden Wertungen: Wird eine offene Wertung entschieden, ändert sich ein schon
     bestimmtes Ergebnis nicht. -/
 theorem aufnahme_monoton (b : Bewerber) (stichtag : Datum) (e l : Wertung) (he : Wertung.Verfeinert b.eignung e) (hl : Wertung.Verfeinert b.leumund l) :
@@ -164,6 +170,8 @@ theorem aufnahme_monoton (b : Bewerber) (stichtag : Datum) (e l : Wertung) (he :
   unfold aufnahme
   exact Wertung.und_mono (Wertung.verfeinert_refl _) (Wertung.und_mono (Wertung.verfeinert_refl _) (Wertung.und_mono (Wertung.verfeinert_refl _)
     (Wertung.und_mono (Wertung.verfeinert_refl _) (Wertung.und_mono he hl))))
+
+example := aufnahme_monoton ⟨⟨2000, 1, 1⟩, true, false, true, .offen, .offen⟩ ⟨2026, 12, 13⟩ .ja .ja (by decide) (by decide)
 
 /-- Beispiel (alle Ausgänge): Eine geeignete Bewerberin mit gutem Leumund, geboren 1990, wird aufgenommen (`ja`); sind Eignung und
     Leumund offen, bleibt es `offen`; ein Bewerber ohne Wohnsitz im Gebiet ist `nein`. -/
@@ -192,6 +200,8 @@ theorem austritt_28_tage (einlangen : Datum) :
   unfold austrittWirksam
   exact Datum.toTag_plusTage einlangen 28
 
+example := austritt_28_tage ⟨2026, 2, 2⟩
+
 /-- Beispiel: Geht die Austrittserklärung am 5. Jänner 2026 ein, wirkt der Austritt am 2. Februar 2026; geht sie am 4. Februar 2026 ein,
     wirkt er am 4. März 2026 (kein Schaltjahr). -/
 theorem austritt_beispiele :
@@ -209,6 +219,8 @@ def ausschlussZuVerfuegen (wiederholteGrobePflichtverletzung leumundVerloren : W
 /-- Befund: Eine Verurteilung nach lit b zwingt zum Ausschluss, auch wenn die anderen Wertungen offen sind. -/
 theorem ausschluss_bei_verurteilung (a l : Wertung) : ausschlussZuVerfuegen a l true = Wertung.ja := by
   cases a <;> cases l <;> decide
+
+example := ausschluss_bei_verurteilung .offen .offen
 
 /-- Beispiel (alle Ausgänge): ohne Verurteilung und mit beiden Wertungen verneint ist der Ausschluss nicht zu verfügen (`nein`), mit
     einer offenen Wertung `offen`, mit einer bejahten `ja`. -/

@@ -50,7 +50,7 @@ Keine abgefragt. Landesrecht zur Jagdkarte hat im VfGH-Bestand keinen Treffer (`
   Wien verlangen sie.
 * **Ab 18 ohne Zustimmung (`achtzehn_ohne_zustimmung_ja`):** Die Grenze liegt bei der Vollendung des 18. Lebensjahres.
 * **Verurteilung nach lit d (`verurteilung_nein`):** Eine nicht getilgte Verurteilung verweigert die Karte. Der
-  Verweigerungsgrund lit d gilt nicht bei den Fällen des Abs 2 (`ohne_verurteilung_ja` ist nur der Ausgangsfall ohne Verurteilung). Das Modell verlangt, dass der Aufrufer diese Fälle ausfiltert (Tatsache
+  Verweigerungsgrund lit d gilt nicht bei den Fällen des Abs 2. Das Modell verlangt, dass der Aufrufer diese Fälle ausfiltert (Tatsache
   `litD`); es prüft sie nicht selbst.
 * **Keine Gewähr ist eine Wertung (`keine_gewaehr_offen`):** Bleibt die Gewähr offen, bleibt die Karte offen.
 * **Gastkarte nur zwei Wochen (`gast_zwei_wochen`):** Anders als in Kärnten (drei Tage oder zwei Wochen) und in Salzburg
@@ -68,7 +68,7 @@ nach lit h ist eine Wertung. Der Nachweis der Eignung nach § 50 Abs 3 und 4 (Zw
   Einzelnen, Zulassung ab 16 und Zustimmung unter 18), § 53 Abs 3 (Fünf-Jahres-Prüfung durch den Magistrat).
 * § 54 (Entzug), § 55 (Jagderlaubnisschein), § 56 bis § 61 (Landesjagdverband), die ermäßigte Landesjagdkarte für
   Bedienstete und Schüler forstlicher Stellen (§ 50 Abs 6).
-* Die Beschränkung der Gastkarte auf das Jagdgebiet (§ 51 Abs 2, zweiter Halbsatz) und die Verzeichnispflicht (Abs 4).
+* Die Beschränkung der Gastkarte auf das Jagdgebiet (§ 51 Abs 2, zweiter Halbsatz) und die Verzeichnispflicht (Abs 4), die Verweigerung und Einziehung von Gastkarten (§ 51 Abs 5).
 * Die Verurteilungen nach lit d, die Abs 2 nicht berücksichtigt, und die Vorbehalte des Jugendgerichtsgesetzes:
   Der Aufrufer gibt `litD` nur ein, wenn die Verurteilung zählt.
 * §§ 134 ff.: Die Gesamtfassung (Stand 14. Dezember 2026) nennt in § 134 nur das Inkrafttreten am 1. Jänner 1948 und Übergangsregeln dazu; zu §§ 50 bis 53 keine.
@@ -135,7 +135,7 @@ def tatsachenVerweigern (b : Bewerber) : Bool :=
 def verweigerung (b : Bewerber) : Wertung :=
   oder (ofBool (tatsachenVerweigern b)) b.keineGewaehr
 
-/-- § 50 Abs 1: Die Landesjagdkarte darf ausgestellt werden (`ja`), darf nicht (`nein`) oder ist offen. Fehlt der Nachweis
+/-- § 50 Abs 1: Die Landesjagdkarte ist auf Antrag auszustellen (`ja`), nicht auszustellen (`nein`) oder offen. Fehlt der Nachweis
     der Eignung oder des Beitrags, ist das Ergebnis `nein`, auch wenn die Gewähr offen ist. -/
 def landesjagdkarte (b : Bewerber) : Wertung :=
   und (ofBool (b.eignung && b.beitrag)) (nicht (verweigerung b))
@@ -167,6 +167,8 @@ theorem unter_sechzehn_nein (b : Bewerber) (h : b.lebensjahre < 16) : landesjagd
   rw [hv]
   cases b.eignung && b.beitrag <;> rfl
 
+example := unter_sechzehn_nein (beispielBewerber 15 true true nein) (by decide)
+
 /-- § 53 Abs 1 lit b: Mit 16 braucht es Zustimmung und Ausnahme; fehlt eines, ist die Karte `nein`. -/
 theorem sechzehn_grenze :
     landesjagdkarte (beispielBewerber 16 true false nein) = nein ∧
@@ -180,10 +182,8 @@ theorem achtzehn_ohne_zustimmung_ja :
     landesjagdkarte (beispielBewerber 18 false false nein) = ja := by
   decide
 
-/-- Ohne jeden Verweigerungsgrund ist die Karte ausstellbar (Ausgangsfall für die Beispiele, auch ohne Verurteilung). -/
-theorem ohne_verurteilung_ja :
-    landesjagdkarte { beispielBewerber 30 false false nein with litD := false } = ja := by
-  decide
+/-- Ausgangsfall für die Beispiele: Ohne jeden Verweigerungsgrund ist die Karte auszustellen. -/
+example : landesjagdkarte (beispielBewerber 30 false false nein) = ja := by decide
 
 /-- § 53 Abs 1 lit d: Eine nicht getilgte Verurteilung verweigert die Karte. -/
 theorem verurteilung_nein :
@@ -221,6 +221,8 @@ def gastGeltungTage : Nat := 14
 theorem gast_ohne_berechtigung (g : Gast) (h1 : g.anderesBundeslandLandesjagdkarte = false)
     (h2 : g.auslandKarteUndHaftpflicht = false) : gastberechtigt g = none := by
   simp [gastberechtigt, h1, h2]
+
+example := gast_ohne_berechtigung ⟨false, false⟩ rfl rfl
 
 /-- § 51 Abs 2: Die Geltung beträgt zwei Wochen (Definition; ausgewiesen, keine Aussage über das Recht). -/
 theorem gast_zwei_wochen : gastGeltungTage = 14 := rfl
