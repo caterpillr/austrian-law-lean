@@ -1,0 +1,80 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000022",
+  "indizes": [
+    "05 Landtag, Landesregierung"
+  ],
+  "normen": [
+    {
+      "kurz": "K-LTWO",
+      "gesetzesnummer": "20000022",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LKT40014935",
+      "hash": "sha256:8333ef1c82f20a690d440d5ecce2b48d1c313b930e80c3b1d9852d1647b088cc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/KtnLWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "K-LTWO",
+      "gesetzesnummer": "20000022",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LKT40016815",
+      "hash": "sha256:b68d47b18d3da7880f270498926cec3843ecdc89dbea58d8cd34dc934867c45e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/KtnLWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "K-LTWO",
+      "gesetzesnummer": "20000022",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "81",
+      "dokumentnummer": "LKT40001710",
+      "hash": "sha256:624835118e5a35ee7f5faaf42c5fbf6e30651e1a5c9b083a7743e012256fd857",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/LTWO/Mandate.lean"
+      ]
+    },
+    {
+      "kurz": "K-LTWO",
+      "gesetzesnummer": "20000022",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LKT40018439",
+      "hash": "sha256:39b7a904c20bef67a14e6682cf2436e06a7945d2b75188b69550c27bb3959430",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/KtnLWO/Wahlrecht.lean",
+        "AustrianLawLean/LTWO/Ausschluss.lean"
+      ]
+    },
+    {
+      "kurz": "K-LTWO",
+      "gesetzesnummer": "20000022",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "82a",
+      "dokumentnummer": "LKT40001712",
+      "hash": "sha256:8f3919e0af6def3f074382412acf7f177232d7b7a28750b882f12249abecdb39",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/LTWO/Mandate.lean"
+      ]
+    }
+  ]
+}
