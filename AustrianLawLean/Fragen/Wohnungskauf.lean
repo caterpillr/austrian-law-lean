@@ -175,7 +175,8 @@ open GBG.Bereinigung GBG.Loeschungsverfahren in
     **Antwort:** Der gewöhnliche Weg: Ist die Schuld bezahlt, lassen Sie sich vom Gläubiger eine Löschungserklärung mit beglaubigter Unterschrift geben und beantragen
     damit selbst beim Grundbuchsgericht die Löschung. Geht das nicht (etwa weil der Gläubiger nicht mehr zu finden ist), können Sie beim Grundbuchsgericht anregen, das
     Recht von Amts wegen zu löschen; ein Recht darauf haben Sie nicht, und gegen die Ablehnung gibt es kein Rechtsmittel (§§ 131 und 132 GBG). Die folgenden Aussagen
-    gelten für ein Pfandrecht; als Wert zählt dabei der heutige Betrag der gesicherten Forderung. Gegenstandslos ist ein Recht zum Beispiel, wenn es nicht (mehr) besteht oder verjährt ist, ein Pfandrecht auch dann, wenn es
+    gelten für ein Pfandrecht; als Wert zählt dabei der heutige Betrag der gesicherten Forderung.
+    Gegenstandslos ist ein Recht zum Beispiel, wenn es nicht (mehr) besteht oder verjährt ist, ein Pfandrecht auch dann, wenn es
     höchstens 1 000 Euro wert ist und seit mehr als 40 Jahren eingetragen ist (§ 131 Abs 2). Ohne eindeutigen Nachweis kündigt das Gericht dem Berechtigten die
     Löschung an; widerspricht er rechtzeitig, braucht es einen rechtskräftigen Beschluss (§ 133). Ist das Grundbuch wegen einer späteren außerbücherlichen Änderung
     unrichtig, kommt außerdem ein Antrag auf Berichtigung nach § 136 in Betracht. Das Beispiel prüft ein Pfandrecht über 500 Euro, eingetragen 1975, im Jahr 2026.
