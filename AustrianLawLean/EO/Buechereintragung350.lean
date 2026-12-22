@@ -1,6 +1,7 @@
 import AustrianLawLean.EO.Raeumung349
 import AustrianLawLean.EO.Einstellung39
 import AustrianLawLean.GBG.Eintragung
+import AustrianLawLean.GBG.Vormann
 import AustrianLawLean.ABGB.EinverleibungUrkunde
 import AustrianLawLean.ZPO.Revisionsrekurs526
 
@@ -121,6 +122,7 @@ open AustrianLawLean.EO.Zustaendigkeit5b (Sicht5b beide5b Unbeweglich5b gerichte
 open AustrianLawLean.EO.Einstellung39 (sicht7)
 open AustrianLawLean.EO.Herausgabe346 (ueberVerweis346)
 open AustrianLawLean.GBG.Eintragung (Urkunde Mangel maengel)
+open AustrianLawLean.Grundlagen (Datum)
 
 /-! ## Vollstreckung durch bücherliche Eintragung (§ 350 Abs 1, 4 und 5) -/
 
@@ -199,21 +201,13 @@ def urkunde350 (bewilligt : Bool) (u : Urkunde) : Urkunde :=
 
 /-! ## Der Verpflichtete ist noch nicht eingetragen (§ 350 Abs 2 und 3) -/
 
-/-- Eine außerbücherliche Übertragung: Personen sind durch Nummern bezeichnet. -/
-structure Uebertragung350 where
-  /-- Wer übertragen hat. -/
-  von : Nat
-  /-- Wer übernommen hat. -/
-  an : Nat
-  /-- Ist die Übertragung nachgewiesen (Wertung)? -/
-  nachgewiesen : Wertung
-  deriving DecidableEq, Repr
+/-- Eine außerbücherliche Übertragung (`GBG.Vormann.Uebertragung`). -/
+abbrev Uebertragung350 := AustrianLawLean.GBG.Vormann.Uebertragung
 
-/-- **§ 350 Abs 2 Satz 2 mit § 22 Satz 1 GBG:** Sind die Voreigentümer nachgewiesen? Von dem im Grundbuch Eingetragenen über die einzelnen Übertragungen ‚nacheinander‘ bis zum letzten Übernehmer: Jede Übertragung geht von dem aus, der vorher übernommen hat, und ist nachgewiesen. Ohne Übertragung muss der Eingetragene selbst der letzte Übernehmer sein.
+/-- **§ 350 Abs 2 Satz 2 mit § 22 Satz 1 GBG:** Sind die Voreigentümer nachgewiesen? Die Kette des § 22 (`GBG.Vormann.nachweisKette`) vom im Grundbuch Eingetragenen bis zum letzten Übernehmer.
     * @key p350/abs2/satz2 -/
-def vormaenner350 (eingetragen : Nat) : List Uebertragung350 → Nat → Wertung
-  | [], letzter => Wertung.ofBool (eingetragen = letzter)
-  | u :: us, letzter => Wertung.und (Wertung.und (Wertung.ofBool (u.von = eingetragen)) u.nachgewiesen) (vormaenner350 u.an us letzter)
+def vormaenner350 (eingetragen : Nat) (uebertragungen : List Uebertragung350) (letzter : Nat) : Wertung :=
+  AustrianLawLean.GBG.Vormann.nachweisKette eingetragen uebertragungen letzter
 
 /-- Was dem betreibenden Gläubiger zugesprochen wurde (§ 350 Abs 2 Satz 1). -/
 inductive Zugesprochen350 where
@@ -322,10 +316,10 @@ theorem veranlassung350_lage (buch lage : Nat) :
   by_cases h : lage = buch <;> simp [h]
 
 /-- **§ 350 Abs 5 mit §§ 26 ff GBG (für alle Urkunden):** Nach der Bewilligung fehlt nie die Aufsandungserklärung; jeder andere Mangel bleibt genau, wie er war. -/
-theorem urkunde350_nur_aufsandung (u : Urkunde) (m : Mangel) :
-    m ∈ maengel (urkunde350 true u) ↔ m ∈ maengel u ∧ m ≠ .aufsandungserklaerungFehlt := by
-  obtain ⟨a, b, c, d, e, f, g, h, i, j, k, l⟩ := u
-  cases m <;> cases l <;> simp [urkunde350, ersetzt350, maengel, GBG.Eintragung.beglaubigungNoetig]
+theorem urkunde350_nur_aufsandung (u : Urkunde) (tag : Datum) (m : Mangel) :
+    m ∈ maengel (urkunde350 true u) tag ↔ m ∈ maengel u tag ∧ m ≠ .aufsandungserklaerungFehlt := by
+  obtain ⟨a, b, c, d, e, f, g, h, i, j, k, l, n⟩ := u
+  cases m <;> cases n <;> simp [urkunde350, ersetzt350, maengel, GBG.Eintragung.beglaubigungNoetig]
 
 /-- **§ 350 Abs 5 (für alle Urkunden):** Ohne Bewilligung bleibt die Urkunde, wie sie ist. -/
 theorem urkunde350_ohne_bewilligung (u : Urkunde) : urkunde350 false u = u := by
@@ -339,13 +333,14 @@ theorem rechtsgrund350_wie_433 :
 /-- **§ 350 Abs 2 mit § 22 GBG (für alle Ketten):** Der Titel ist das letzte Glied: Ist er nachgewiesen, sind die Vormänner des betreibenden Gläubigers genau so weit nachgewiesen wie die des Verpflichteten. -/
 theorem vormaenner350_titel (e v g : Nat) (us : List Uebertragung350) :
     vormaenner350 e (us ++ [⟨v, g, .ja⟩]) g = vormaenner350 e us v := by
+  unfold vormaenner350
   induction us generalizing e with
   | nil =>
-    simp only [List.nil_append, vormaenner350, decide_true]
+    simp only [List.nil_append, AustrianLawLean.GBG.Vormann.nachweisKette, decide_true]
     by_cases h : v = e
     · simp [h, Wertung.ofBool, Wertung.und]
     · simp [h, Ne.symm h, Wertung.ofBool, Wertung.und]
-  | cons u us ih => simp only [List.cons_append, vormaenner350, ih]
+  | cons u us ih => simp only [List.cons_append, AustrianLawLean.GBG.Vormann.nachweisKette, ih]
 
 /-- **§ 350 Abs 2 (Beispiele):** Eingetragen ist 1, verpflichtet 3. Kette 1 an 2 an 3 nachgewiesen: besteht; fehlt ein Glied, ist die Reihenfolge unterbrochen oder ein Glied nicht nachgewiesen, ausgeschlossen; ein ungewisses Glied offen. Ist der Verpflichtete eingetragen, braucht es keinen Nachweis. -/
 theorem unmittelbar350_beispiele :
