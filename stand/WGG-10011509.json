@@ -176,7 +176,14 @@
         "AustrianLawLean/WGG/Eigentum.lean",
         "AustrianLawLean/WGG/Finanzierungsbeitrag.lean",
         "AustrianLawLean/WGG/WohnungseigentumPreis.lean",
-        "AustrianLawLean/WGG/ZustimmungSitzverlegung.lean"
+        "AustrianLawLean/WGG/ZustimmungSitzverlegung.lean",
+        "AustrianLawLean/WGG/BezirksgerichtsVerfahren22.lean",
+        "AustrianLawLean/WGG/ZuverlaessigkeitBezuege.lean",
+        "AustrianLawLean/WGG/GrundsaetzeFixpreisband.lean",
+        "AustrianLawLean/WGG/PflichtenPruefung.lean",
+        "AustrianLawLean/WGG/AufsichtRegierungskommissaer.lean",
+        "AustrianLawLean/WGG/EntziehungAnerkennung.lean",
+        "AustrianLawLean/WGG/BezeichnungAufhebung.lean"
       ],
       "notiz": "Übergangsbestimmungen; Abs 37 Satz 1 bis 3 (Vertragszeitpunkt, WGG.Eigentum) modelliert; Abs 36 Satz 2 und Abs 25 genannt; Abs 27 (Rückzahlung bei vor dem 1. 7. 2000 bezogenen Baulichkeiten) zitiert, nicht modelliert (Issue #65)"
     },
@@ -665,6 +672,318 @@
       "hash_stand": "2026-12-22",
       "dateien": [
         "AustrianLawLean/WGG/AbrechnungWohnungseigentum.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "20a",
+      "dokumentnummer": "NOR12159405",
+      "hash": "sha256:3b60cf61aafa176d8411ab2c38eae3c474f4b0bc735ba9c9ba623f06f3203f46",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/Sanierungserwerb.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40030014",
+      "hash": "sha256:78a7dcd1c34f2316808dd7f83b5f9dd7f19b83e89ad6c8ad47f542b9534239d9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/Vereinbarungsschranken.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40244832",
+      "hash": "sha256:bc27f62d8babda0783d0bb9a726ed4ec4af8ae1ea921380b7bb37a860b6bab1a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/BezirksgerichtsVerfahren22.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40177548",
+      "hash": "sha256:7af356a5da7931e8387ff806edb476f72b2b26d0dad20d26288d88f7eb790cd2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/GrundsaetzeFixpreisband.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40216889",
+      "hash": "sha256:7f88c74c7b961e3a1fbf01798e1ec053f127991e2a06e4ac709e9e128ea41cd3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/ZuverlaessigkeitBezuege.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "24a",
+      "dokumentnummer": "NOR40244837",
+      "hash": "sha256:f516379ea6b49fbc4fae087853a2a3a3ff5d5edcda8c91bfe12f31a65a61b486",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/ZuverlaessigkeitBezuege.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40216890",
+      "hash": "sha256:c8c3584d8c9bfdb6e282996a5d2605acbc4eecaa6da3d8ddc154d59a4e1e3df1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/ZuverlaessigkeitBezuege.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40216891",
+      "hash": "sha256:fe932628ce08f7722f4dfb7a05ead2fa80c31a97de108cb7f7ee0af37b09fe20",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/ZuverlaessigkeitBezuege.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40244833",
+      "hash": "sha256:0a69f05fb0ddc32ea512b65a6f1244440e4d742254162ebf39f7627d03293491",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/PflichtenPruefung.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40177550",
+      "hash": "sha256:cfc274e6f7306368e0ac0b9ab8955c96ee267ca5c53cc891faf1d3c307da42a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/PflichtenPruefung.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR12154549",
+      "hash": "sha256:87954977dc68ea2303f5822f6b3582f2b4b4d5bd198425de138fb4ca03c04cee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/AufsichtRegierungskommissaer.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40216899",
+      "hash": "sha256:85f02e3ac1548f576cdbf445d2235f8f8bd043064176c24aef6b79233e732039",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/AufsichtRegierungskommissaer.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR12148601",
+      "hash": "sha256:829c587be24b663f9d19bdc3602e0255d398665a5863dcffa30aa6eaa3bfceb3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/AnerkennungVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR12148602",
+      "hash": "sha256:848fd0ad732bdb82480b7fd3ff3400ecff74c824ab01ab9b7ad7f773be60c7d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/AnerkennungVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40216892",
+      "hash": "sha256:7dc098a26ec2996e4b12e1b9aaf6994e99059e54b1596ecef1cc0a1c5340d842",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/AnerkennungVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40080691",
+      "hash": "sha256:39f30d1a80912da04bb7fee6ed9323152e3ca09c93886598337f4000fd8f456c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/AnerkennungVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40080693",
+      "hash": "sha256:9c92187c562c0c49f2684a6f4423a16b53cde06fdedc17797cafc07106d52eaf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/EntziehungAnerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "35a",
+      "dokumentnummer": "NOR40216900",
+      "hash": "sha256:431bb6d6d7cd5d560977467cc114b83e7ec04b69e3bc6e321708400cb5cda92b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/EntziehungAnerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40218116",
+      "hash": "sha256:8d1ffd41b2b0de1e5534d490f4958f469e57597d2737772d64f88776a25d0a77",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/EntziehungFolgen.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "36a",
+      "dokumentnummer": "NOR12154551",
+      "hash": "sha256:c5aef78cbf3a22bf31e12ff99ee41498c69f3f94e21396169dd5a105a02599b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/EntziehungFolgen.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "36b",
+      "dokumentnummer": "NOR40216901",
+      "hash": "sha256:361d4008a87366d86287f61a96c27310194326947ffd065b3f59fc56d757e4d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/EntziehungFolgen.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40216895",
+      "hash": "sha256:14ff83112477ee323bf2488b8373958304b474428bd2a67fad443fa68a49311f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/BezeichnungAufhebung.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40023656",
+      "hash": "sha256:3848a2908542ebd5a166d71e79e3ee7d32c3aa91d6ce35320e6bb1feb9712450",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/BezeichnungAufhebung.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR12154553",
+      "hash": "sha256:30f65259eadc38ebca57a2a596eb1a6d8621f8328f3478a72ae7f3f026a64843",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/BezeichnungAufhebung.lean"
       ]
     }
   ],

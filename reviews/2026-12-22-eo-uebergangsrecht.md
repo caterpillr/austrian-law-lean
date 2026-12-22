@@ -88,3 +88,7 @@ Prüfungen: alle Module der EO, `Faelle/Lohnpfaendung`, `Fragen/Schulden` und `F
 * **Alter Antrag und Ausschluss:** Bei einem alten Antrag geht ‚nicht geregelt‘ jedem anderen Ergebnis vor, auch einem Ausschluss nach geltendem Recht. Fehlt der Antrag, bleibt es beim Ausschluss.
 
 Nicht geprüft: Rechtsprechung zu §§ 502 und 506; ob alte Fälle nach altem Recht anders ausgingen; die Grenzen der §§ 494 bis 501, 504 und 505 in den einzelnen Modulen, außer § 498 wie oben. Dass die Bestimmungen im Wortlaut gleich blieben, stützt sich auf einen maschinellen Vergleich mit der Fassung vom 30. 6. 2021. Kein Mensch hat die rechtliche Richtigkeit geprüft.
+
+## Gate
+
+Volles Gate am 22. 12. 2026 auf 7ce3a4df (main bis 5624f591): 17 Prüfungen grün, Negativkontrollen übersprungen (kein Prüfcode geändert); 456 s.
