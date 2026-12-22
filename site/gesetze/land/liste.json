@@ -47,6 +47,7 @@
 {"land": "Kärnten", "kurz": "K-GVG 2002", "gesetzesnummer": "20000167", "titel": "Kärntner Grundverkehrsgesetz 2002 - K-GVG"},
 {"land": "Kärnten", "kurz": "K-GWVG", "gesetzesnummer": "10000243", "titel": "Kärntner Gemeindewasserversorgungsgesetz - K-GWVG"},
 {"land": "Kärnten", "kurz": "K-HAG", "gesetzesnummer": "10000042", "titel": "Hundeabgabengesetz - K-HAG"},
+{"land": "Kärnten", "kurz": "K-HG", "gesetzesnummer": "10000206", "titel": "Kärntner Heimgesetz - K-HG"},
 {"land": "Kärnten", "kurz": "K-JAG", "gesetzesnummer": "10000047", "titel": "Kärntner Jagdabgabengesetz - K-JAG"},
 {"land": "Kärnten", "kurz": "K-JSG", "gesetzesnummer": "10000260", "titel": "Kärntner Jugendschutzgesetz - K-JSG"},
 {"land": "Kärnten", "kurz": "K-KBBG", "gesetzesnummer": "20000229", "titel": "Kärntner Kinderbildungs- und -betreuungsgesetz – K-KBBG"},
@@ -250,6 +251,7 @@
 {"land": "Tirol", "kurz": "TBO 2022", "gesetzesnummer": "20000911", "titel": "Bauordnung 2022, Tiroler"},
 {"land": "Tirol", "kurz": "TFLAG", "gesetzesnummer": "20000923", "titel": "Freizeitwohnsitz- und Leerstandsabgabegesetz, Tiroler"},
 {"land": "Tirol", "kurz": "TGO 2001", "gesetzesnummer": "20000101", "titel": "Gemeindeordnung 2001, Tiroler"},
+{"land": "Tirol", "kurz": "THPG", "gesetzesnummer": "20000318", "titel": "Heim- und Pflegeleistungsgesetz, Tiroler"},
 {"land": "Tirol", "kurz": "Tir. AbfallgebührenG", "gesetzesnummer": "10000122", "titel": "Abfallgebührengesetz, Tiroler"},
 {"land": "Tirol", "kurz": "Tir. AufenthaltsabgabeG 2003", "gesetzesnummer": "10000125", "titel": "Aufenthaltsabgabegesetz 2003, Tiroler"},
 {"land": "Tirol", "kurz": "Tir. GebrauchsabgabeG", "gesetzesnummer": "10000142", "titel": "Gebrauchsabgabegesetz, Tiroler"},
@@ -359,5 +361,6 @@
 {"land": "Wien", "kurz": "WStV", "gesetzesnummer": "20000308", "titel": "Wiener Stadtverfassung"},
 {"land": "Wien", "kurz": "WWAG", "gesetzesnummer": "20000514", "titel": "Wiener Wettterminalabgabegesetz"},
 {"land": "Wien", "kurz": "WWBG", "gesetzesnummer": "20000697", "titel": "Wiener Wohnbeihilfegesetz"},
-{"land": "Wien", "kurz": "WWFSG", "gesetzesnummer": "20000049", "titel": "Wiener Wohnbauförderungs- und Wohnhaussanierungsgesetz"}
+{"land": "Wien", "kurz": "WWFSG", "gesetzesnummer": "20000049", "titel": "Wiener Wohnbauförderungs- und Wohnhaussanierungsgesetz"},
+{"land": "Wien", "kurz": "WWPG", "gesetzesnummer": "20000277", "titel": "Wiener Wohn- und Pflegeheimgesetz"}
 ]}
