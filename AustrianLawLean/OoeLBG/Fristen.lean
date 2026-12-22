@@ -24,7 +24,8 @@ anatomisches Universitätsinstitut oder mit Bewilligung der Bürgermeisterin bzw
   Konservierungsmöglichkeiten „vorhanden“ sind, nicht darauf, ob sie benützt wurden; die Eingabe `kuehlung` meint das.
 * **Zehn Tage (Lesart und offene Enden):** `erlaubt` liest „zehn Tage“ als 240 Stunden. Zählt man nach § 902 Abs 1 ABGB in
   Kalendertagen (der Todestag zählt nicht), ist auch der ganze zehnte Tag noch gedeckt; ob dann ein Ende auf einem Sonntag oder
-  Feiertag nach § 903 Satz 3 ABGB rückt, ist ebenfalls offen. `obergrenzeMitKuehlungW` hält das fest: `ja` bis zum neunten Tag,
+  Feiertag nach § 903 Satz 3 ABGB rückt, ist ebenfalls offen. Ungeklärt ist auch, ob Art 5 EuFrÜb gilt, der auch den Samstag erfasst (`Regel.art5`); die Beispiele mit
+  § 903 Satz 3 ABGB sagen nichts über ein Ende am Samstag. `obergrenzeMitKuehlungW` hält das fest: `ja` bis zum neunten Tag,
   `offen` bis zum (verschobenen) zehnten, `nein` danach (nur die Obergrenze des Regelfalls).
 * **Ausnahmen (nicht modelliert):** Die Abgabe an ein anatomisches Universitätsinstitut und die Bewilligung der Bürgermeisterin
   bzw. des Bürgermeisters (Wertung, Auflagen) machen eine spätere Bestattung zulässig. Das Modell sagt deshalb nur, ob die

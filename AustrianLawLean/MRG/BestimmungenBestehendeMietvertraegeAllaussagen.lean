@@ -16,7 +16,7 @@ Fassung: wie `MRG.BestimmungenBestehendeMietvertraege` (RIS, geltende Fassung vo
   der Tabelle liegt und `x` dieser Betrag ist (`anhebung45_auf_gdw`); die Anhebung erhöht den Zins immer (`anhebung45_auf_erhoeht`); sinkt der bisherige Zins, bleibt die Anhebung bestehen
   (`anhebung45_auf_mono`); der Abbruch schlägt jeden anderen Ausgang außer ‚nicht erfasst‘ (`anhebung45_abbruch_vor_zins`).
   Ist die Tabelle geordnet (D unbrauchbar ≤ C ≤ B ≤ A), so ist kein Betrag höher als A, und eine schlechtere Ausstattung bringt nie einen höheren Betrag
-  (`satz45_betrag_le_a`, `satz45_betrag_kategorien_geordnet`); eine Geschäftsräumlichkeit wird immer wie Kategorie A behandelt (`satz45_betrag_geschaeftsraum`).
+  (`satz45_betrag_le_a`, `satz45_betrag_kategorien_geordnet`); in der Tabelle des Abs 1 steht eine Geschäftsräumlichkeit bei Kategorie A (`satz45_betrag_geschaeftsraum`, Entfaltung). Für Geschäftsräumlichkeiten gilt `anhebung45` nur, wenn der zulässige Zins die Schwelle erreicht; darunter geht Abs 2 vor (`anhebung45Geschaeft`).
 * **Geschäftsräumlichkeiten nach § 45 Abs 2.** `.aufZweiDrittelVon z` setzt voraus, dass der zulässige Zins unter der Schwelle liegt und der bisherige Zins unter zwei Dritteln davon
   (`anhebung45_geschaeft_zweidrittel_gdw`); die Anhebung geht über den bisherigen Zins (`anhebung45_geschaeft_zweidrittel_erhoeht`). **Befund:** Weil Abs 2 „abweichend von Abs. 1“ gilt, kann Abs 2 eine Anhebung
   zulassen, die nach Abs 1 nicht möglich wäre (`abs2_kann_ueber_abs1_liegen`: bei zulässigen 2,63 Euro und bisher 1,75 Euro; Abs 1 sagt für 1,75 Euro ‚nicht niedriger‘).
@@ -26,8 +26,8 @@ Fassung: wie `MRG.BestimmungenBestehendeMietvertraege` (RIS, geltende Fassung vo
   sonstige Angehörige und welche Beträge es auch sind (`zins46_abs1_schuetzt`). Offene Ersatzansprüche nach § 10 ändern nur, ob angehoben werden darf, nicht den Betrag: Wo ohne sie
   `.erhoehungBis` herauskäme, kommt mit ihnen `.gehindertDurchErsatz`, sonst bleibt alles gleich (`zins46_ersatz_nur_hinderung`). Ein höherer Zinsrahmen (valorisierte Schwelle) senkt den Höchstbetrag nie
   (`zins46_schwelle_mono`).
-* **Fünfzehntel nach § 46a Abs 2.** Im Anhebungsjahr und davor gilt der bisherige Zins, jeder Jahresschritt beträgt gleich viel (`zinsFuenfzehntel_schritt`), er ist positiv, wenn der bisherige Zins
-  unter dem angemessenen liegt (`zinsFuenfzehntel_streng`; die Umkehrung ist nicht eigens bewiesen), und nach fünfzehn Jahren ist der angemessene Zins erreicht, sofern der bisherige nicht über dem angemessenen liegt (`zinsFuenfzehntel_erreicht`); bis dahin steigt der Zins streng (`zinsFuenfzehntel_streng`).
+* **Fünfzehntel nach § 46a Abs 2.** ‚Anhebungsjahr‘ ist das Todesjahr bzw. das Jahr des Begehrens. Im Anhebungsjahr und davor gilt der bisherige Zins, ohne die Valorisierung nach § 16 Abs 6 (nicht modelliert) beträgt jeder Jahresschritt gleich viel (`zinsFuenfzehntel_schritt`), er ist positiv, wenn der bisherige Zins
+  unter dem angemessenen liegt (`zinsFuenfzehntel_streng`; die Umkehrung ist nicht eigens bewiesen), und nach fünfzehn Jahren ist der angemessene Zins erreicht, sofern der bisherige nicht über dem angemessenen liegt (`zinsFuenfzehntel_erreicht`).
 * **Wirkung und Rundung nach § 46b.** Ohne Schriftform ist die Wirkung immer `.ungeregelt` (`wirkung46b_ohne_schriftform`); `.keinVerlustFuerKalenderjahr` setzt ein schriftliches, verspätetes Begehren bei schrittweiser
   Anhebung voraus (`wirkung46b_kein_verlust_gdw`). Die Rundung: ein halber Cent rundet ab, mehr als ein halber auf, für jeden Centbetrag (`runde_halber_cent`, `runde_ueber_halbem_cent`); genau ausgedrückt
   `runde_eq` (Entfaltung) (Rest über 50 rundet auf), monoton (`runde_mono`), und ganze Cent bleiben unverändert (`runde_ganze_cent`).
@@ -53,7 +53,7 @@ Wie in `MRG.BestimmungenBestehendeMietvertraege`; dieses Modul fügt keine Stell
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 45, 46, 46a, 46b MRG (Allaussagen) | `abs2_kann_ueber_abs1_liegen`, `zins46_abs1_schuetzt`, `zins46_ersatz_nur_hinderung`, `zinsFuenfzehntel_erreicht`, `runde_halber_cent`
+-- Modultabelle: §§ 45, 46, 46a, 46b MRG (Allaussagen) | `abs2_kann_ueber_abs1_liegen`, `zins46_schwelle_mono`, `zins46_ersatz_nur_hinderung`, `zinsFuenfzehntel_erreicht`, `runde_halber_cent`
 
 namespace AustrianLawLean.MRG.BestimmungenBestehendeMietvertraegeAllaussagen
 
@@ -96,7 +96,7 @@ theorem anhebung45_auf_mono (s : Satz45) (abschluss : Datum) (g : Bool) (k : Kat
 example : anhebung45 grundbetraege ⟨1994, 2, 28⟩ false .a true 100 false = .auf 175 :=
   anhebung45_auf_mono _ _ _ _ _ 174 100 _ _ (by decide) (by decide)
 
-/-- Satz 3 (Abbruch): Bei einem vor dem 1. März 1994 geschlossenen Vertrag ist der Ausgang mit Abbruch immer `.abbruchHindert`, gleichgültig, wie hoch der bisherige Zins ist. -/
+/-- Entfaltung (ausgewiesen). Satz 3 (Abbruch): Bei einem vor dem 1. März 1994 geschlossenen Vertrag ist der Ausgang mit Abbruch immer `.abbruchHindert`, gleichgültig, wie hoch der bisherige Zins ist. -/
 theorem anhebung45_abbruch_vor_zins (s : Satz45) (abschluss : Datum) (g : Bool) (k : Kategorie) (br : Bool) (bisher : Nat)
     (h : vor abschluss maerz1994 = true) : anhebung45 s abschluss g k br bisher true = .abbruchHindert := by
   simp [anhebung45, h]
@@ -105,7 +105,7 @@ theorem anhebung45_abbruch_vor_zins (s : Satz45) (abschluss : Datum) (g : Bool) 
 example : anhebung45 grundbetraege ⟨1994, 2, 28⟩ false .a true 0 true = .abbruchHindert :=
   anhebung45_abbruch_vor_zins _ _ _ _ _ _ (by decide)
 
-/-- Ein am oder nach dem 1. März 1994 geschlossener Vertrag ist nie erfasst, gleichgültig, was sonst gilt. -/
+/-- Entfaltung (ausgewiesen). Ein am oder nach dem 1. März 1994 geschlossener Vertrag ist nie erfasst, gleichgültig, was sonst gilt. -/
 theorem anhebung45_nicht_erfasst (s : Satz45) (abschluss : Datum) (g : Bool) (k : Kategorie) (br : Bool) (bisher : Nat) (abbruch : Bool)
     (h : vor abschluss maerz1994 = false) : anhebung45 s abschluss g k br bisher abbruch = .nichtErfasst := by
   simp [anhebung45, h]
@@ -130,7 +130,7 @@ theorem grundbetraege_geordnet : geordnet grundbetraege := by decide
 /-- Die Beträge ab 1. Juli 2023 sind geordnet. -/
 theorem betraege_ab2023_geordnet : geordnet betraegeAb2023 := by decide
 
-/-- Eine Geschäftsräumlichkeit wird immer wie Kategorie A behandelt, was Kategorie und Brauchbarkeit auch sind (Abs 1 Satz 1: „Wohnung der Ausstattungskategorie A oder eine Geschäftsräumlichkeit“). -/
+/-- Entfaltung (ausgewiesen): Im Betrag der Tabelle des Abs 1 steht eine Geschäftsräumlichkeit bei Kategorie A; ob Abs 2 vorgeht, sagt dieser Satz nicht. Gleichgültig, was Kategorie und Brauchbarkeit auch sind (Abs 1 Satz 1: „Wohnung der Ausstattungskategorie A oder eine Geschäftsräumlichkeit“). -/
 theorem satz45_betrag_geschaeftsraum (s : Satz45) (k : Kategorie) (br : Bool) : s.betrag true k br = s.a := by
   simp [Satz45.betrag]
 
@@ -223,7 +223,7 @@ example : ∀ h, zins46 betraegeAb2023 true ⟨false, false, true⟩ false 600 1
   fun _ hz => zins46_erhoehung_le_schwelle _ _ _ _ _ _ _ _ hz
 
 /-- **§ 46 Abs 1:** Tritt ein Ehegatte, Lebensgefährte, ein minderjähriges Kind oder auf Grund gerichtlicher Anordnung jemand ein (`inAbs1Genannt`), und sind noch nicht alle Genannten weg,
-    bleibt es beim bisherigen Zins: für alle Beträge, mit oder ohne sonstige Angehörige und mit oder ohne offene Ersatzansprüche. -/
+    gibt es keine Erhöhung wegen des Eintritts (das Modell gibt `.bisherigerZins`; Entfaltung von `zins46`, ausgewiesen): für alle Beträge, mit oder ohne sonstige Angehörige und mit oder ohne offene Ersatzansprüche. -/
 theorem zins46_abs1_schuetzt (s : Satz45) (e : Eintretende) (zulaessig bisher : Nat) (ersatz : Bool)
     (h1 : inAbs1Genannt e = true) : zins46 s true e false zulaessig bisher ersatz = .bisherigerZins := by
   simp [zins46, h1]
@@ -261,7 +261,7 @@ example : ∃ h', zins46 betraegeAb2023 true ⟨false, false, true⟩ false 400 
 
 /-! ## § 46a Abs 2: Fünfzehntel -/
 
-/-- Im Anhebungsjahr und davor gilt der bisherige Zins (in Fünfzehntelcent). -/
+/-- Entfaltung (ausgewiesen). Im Anhebungsjahr und davor gilt der bisherige Zins (in Fünfzehntelcent). -/
 theorem zinsFuenfzehntel_vor_beginn (anhebungsjahr jahr bisher angemessen : Nat) (h : jahr ≤ anhebungsjahr) :
     zinsFuenfzehntel anhebungsjahr jahr bisher angemessen = 15 * bisher := by
   unfold zinsFuenfzehntel
@@ -271,7 +271,7 @@ theorem zinsFuenfzehntel_vor_beginn (anhebungsjahr jahr bisher angemessen : Nat)
 /-- Beispiel: Ein Jahr vor dem Todesjahr 2030 gilt der bisherige Zins. -/
 example : zinsFuenfzehntel 2030 2029 150 600 = 15 * 150 := zinsFuenfzehntel_vor_beginn _ _ _ _ (by decide)
 
-/-- Jeder der fünfzehn Jahresschritte ist gleich groß: Ein Jahr später (innerhalb der fünfzehn Jahre) beträgt der Zins genau `angemessen - bisher` mehr. -/
+/-- Ohne die Valorisierung des fehlenden Betrags nach § 16 Abs 6 (nicht modelliert) ist jeder der fünfzehn Jahresschritte gleich groß: Ein Jahr später (innerhalb der fünfzehn Jahre) beträgt der Zins genau `angemessen - bisher` mehr. -/
 theorem zinsFuenfzehntel_schritt (anhebungsjahr jahr bisher angemessen : Nat) (h1 : anhebungsjahr ≤ jahr) (h2 : jahr < anhebungsjahr + 15) :
     zinsFuenfzehntel anhebungsjahr (jahr + 1) bisher angemessen = zinsFuenfzehntel anhebungsjahr jahr bisher angemessen + (angemessen - bisher) := by
   unfold zinsFuenfzehntel
@@ -279,7 +279,7 @@ theorem zinsFuenfzehntel_schritt (anhebungsjahr jahr bisher angemessen : Nat) (h
   rw [e1, Nat.add_mul, Nat.one_mul]
   omega
 
-/-- Beispiel: Vom Jahr 2031 auf 2032 steigt der Zins um 450 (angemessen 600, bisher 150). -/
+/-- Beispiel: Vom Jahr 2031 auf 2032 steigt der Zins um 450 Fünfzehntelcent, also 30 Cent (angemessen 600, bisher 150 Cent). -/
 example : zinsFuenfzehntel 2030 2032 150 600 = zinsFuenfzehntel 2030 2031 150 600 + (600 - 150) :=
   zinsFuenfzehntel_schritt _ _ _ _ (by decide) (by decide)
 
@@ -307,7 +307,7 @@ example : zinsFuenfzehntel 2030 2044 150 600 < zinsFuenfzehntel 2030 2045 150 60
 
 /-! ## § 46b: Begehren und Rundung -/
 
-/-- Ohne Schriftform ist die Wirkung eines Begehrens immer `.ungeregelt`, wann auch zugegangen und welche Anhebungsart. -/
+/-- Entfaltung (ausgewiesen). Ohne Schriftform ist die Wirkung eines Begehrens immer `.ungeregelt`, wann auch zugegangen und welche Anhebungsart. -/
 theorem wirkung46b_ohne_schriftform (zugang zinstermin : Datum) (schrittweise : Bool) :
     wirkung46b false zugang zinstermin schrittweise = .ungeregelt := by
   simp [wirkung46b]
@@ -315,7 +315,7 @@ theorem wirkung46b_ohne_schriftform (zugang zinstermin : Datum) (schrittweise : 
 /-- Beispiel: Zugang im April für den 1. Juni, schrittweise Anhebung, aber nicht schriftlich. -/
 example : wirkung46b false ⟨2024, 4, 1⟩ ⟨2024, 6, 1⟩ true = .ungeregelt := wirkung46b_ohne_schriftform _ _ _
 
-/-- `.keinVerlustFuerKalenderjahr` genau dann, wenn schriftlich, verspätet und schrittweise nach § 46a Abs 2 bis 4. -/
+/-- Entfaltung (ausgewiesen). `.keinVerlustFuerKalenderjahr` genau dann, wenn schriftlich, verspätet und schrittweise nach § 46a Abs 2 bis 4. -/
 theorem wirkung46b_kein_verlust_gdw (zugang zinstermin : Datum) (schriftlich schrittweise : Bool) :
     wirkung46b schriftlich zugang zinstermin schrittweise = .keinVerlustFuerKalenderjahr ↔
       (schriftlich = true ∧ begehrenRechtzeitig schriftlich zugang zinstermin = false ∧ schrittweise = true) := by

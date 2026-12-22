@@ -89,7 +89,8 @@ theorem frage_ktn_minderjaehriges_kind :
 /-- **Frage:** Im Burgenland wird der Tote 20 Stunden nach dem Tod von der Totenbeschauerin untersucht. Darf die Bestattung
 30 Stunden nach dem Tod stattfinden?
 **Antwort:** Nein, nicht im Regelfall: § 19 Abs 1 BgldLBG rechnet die 24 Stunden ab der Totenbeschau, hier sind es erst
-10 Stunden. Ausnahmen kann die Bürgermeisterin oder der Bürgermeister bewilligen (Abs 2). -/
+10 Stunden. Ausnahmen kann die Bürgermeisterin oder der Bürgermeister aus gewichtigen Gründen bewilligen, wenn keine
+sanitätspolizeilichen Bedenken bestehen, nach Anhörung der Amtsärztin oder des Amtsarztes (Abs 2). -/
 theorem frage_bgld_ab_totenbeschau :
     AustrianLawLean.BgldLBG.Fristen.erlaubtAbTotenbeschau 20 30 = false := by
   decide

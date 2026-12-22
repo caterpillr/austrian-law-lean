@@ -10,10 +10,10 @@ namespace AustrianLawLean.Fragen.ErstattungGesamt
 
 open EStG.Absetzbetraege
 
-/-- **Frage:** Meine Einkommensteuer nach Abs 1 und 2 ergibt minus 1 000 Euro. Ich habe Anspruch auf den Alleinverdienerabsetzbetrag (612 Euro) und die SV-Rückerstattung
+/-- **Frage:** Meine Einkommensteuer nach Abs 1 und 2 ergibt minus 1 000 Euro. Veranlagung 2026: Ich habe Anspruch auf den Alleinverdienerabsetzbetrag (612 Euro) und die SV-Rückerstattung
 (55 % von 2 400 Euro, Deckel 1 300 Euro). Bekomme ich 1 612 Euro erstattet?
 **Antwort:** Offen. § 33 Abs 8 Z 5 EStG begrenzt „die Erstattung“ mit der Einkommensteuer unter null; ob das jede Erstattung für sich oder alle zusammen meint, sagt der Wortlaut nicht
-(Annahme: keine Rechtsprechung dazu gelesen). Im Modell ergeben die Einzelbegrenzungen 1 612 Euro (das ist in keiner Lesart mehr), die Gesamtbegrenzung 1 000 Euro. Annahmen: die 1 000 Euro negativer Steuer sind die Steuer nach Abs 1 und 2 (Absetzbeträge schon abgezogen); kein Kindermehrbetrag. -/
+(Annahme: keine Rechtsprechung dazu gelesen). Im Modell ergeben die Einzelbegrenzungen 1 612 Euro, die Gesamtbegrenzung 1 000 Euro; mehr als 1 612 Euro ergibt keine der beiden Lesarten. Annahmen: die 1 000 Euro negativer Steuer sind die Steuer nach Abs 1 und 2 (Absetzbeträge schon abgezogen); kein Kindermehrbetrag; die Voraussetzungen des Zuschlags, mit dem der Höchstbetrag 1 300 Euro ist, sind erfüllt. -/
 theorem frage_avab_und_sv_zusammen :
     erstattungEinzeln (-100000) 61200 55 240000 130000 = 161200 ∧
     erstattungGesamt (-100000) 61200 55 240000 130000 = 100000 := by

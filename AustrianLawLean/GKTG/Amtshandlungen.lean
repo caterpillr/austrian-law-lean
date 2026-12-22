@@ -632,7 +632,8 @@ inductive Einzelakt where
       oder ein Nachweis. -/
   | sonstige
   /-- § 17 letzter Halbsatz: eine mit der Errichtung eines Inventars verbundene Schätzung. Wann eine Schätzung damit
-      verbunden ist, ist Eingabe (Wahl dieses Konstruktors). -/
+      verbunden ist, ist Eingabe (Wahl dieses Konstruktors). Die Gebühr 0 aus `einzelgebuehr` gilt nur neben `.inventar`;
+      die Eingabe ohne Inventar fängt erst `gesamt` ab. -/
   | schaetzungZumInventar
   /-- § 17: Errichtung eines Inventars. -/
   | inventar

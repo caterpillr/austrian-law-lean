@@ -22,7 +22,8 @@ gewichtigen Gründen bewilligt werden, […]“
 * **Acht Tage (Lesart und offene Enden):** `erlaubt` liest „längstens acht Tage“ als 192 Stunden; die Stunde 192 ist noch
   zulässig. Die Eingabe sind ganze Stunden; Bruchteile (etwa 192 Stunden 30 Minuten) bildet das Modell nicht ab. Zählt man nach
   § 902 Abs 1 ABGB in Kalendertagen (der Tag der Totenbeschau zählt nicht), ist auch der ganze achte Tag noch gedeckt; ob dann
-  ein Ende auf einem Sonntag oder Feiertag nach § 903 Satz 3 ABGB rückt, ist ebenfalls offen. `obergrenzeAchtTageW` hält das
+  ein Ende auf einem Sonntag oder Feiertag nach § 903 Satz 3 ABGB rückt, ist ebenfalls offen. Ungeklärt ist auch, ob Art 5 EuFrÜb gilt, der auch den Samstag erfasst (`Regel.art5`); die Beispiele mit
+  § 903 Satz 3 ABGB sagen nichts über ein Ende am Samstag. `obergrenzeAchtTageW` hält das
   fest: `ja` bis zum siebenten Tag, `offen` bis zum (verschobenen) achten, `nein` danach.
 * **Ausnahmen (nicht modelliert):** Die Freigabe durch die Staatsanwaltschaft oder die Behörde (Satz 2) und die Bewilligung der
   Bürgermeisterin bzw. des Bürgermeisters (Abs 2) sind Tatsachen beziehungsweise Wertungen; das Modell sagt nur, ob die

@@ -29,7 +29,7 @@ zuzuführen.“
   festzulegen, ob „diese“ alle genannten Personen oder nur die Berechtigten der ersten vorhandenen Gruppe meint. Das Modell
   nimmt die Einigung als eine Eingabe (`einig`) und entscheidet diese Frage nicht. Die Einigung betrifft nach dem Wortlaut
   nur die Bestattungsart; die Auffangregel legt nur die Art fest (Erdbestattung), nicht den Ort. Deshalb heißt `einig = true`
-  „kein Streit über die Art“: Wer sich nur über den Ort streitet, ist in diesem Sinn einig. `einig = false` setzt mindestens
+  ‚kein Streit über die Art‘: Wer sich nur über den Ort streitet, ist in diesem Sinn einig. `einig = false` setzt mindestens
   zwei Personen voraus, die sich über die Art nicht einigen; das Modell zählt keine Personen.
 
 ## Rechtsprechung

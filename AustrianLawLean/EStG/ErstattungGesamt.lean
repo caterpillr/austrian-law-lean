@@ -22,7 +22,7 @@ hängt davon nicht ab, nur seine Verteilung.
 
 ## Befunde
 
-* **Einzelbegrenzung reicht für den Gesamtdeckel nicht (`einzeln_gegen_gesamt`):** Bei 1 000 Euro negativer Steuer, 612 Euro AVAB, 2 400 Euro SV-Beiträgen (55 % ergeben 1 320 Euro) und 1 300 Euro Deckel erstattet Lesart A 612 Euro AVAB plus 1 000 Euro SV (begrenzt durch die negative Steuer), zusammen 1 612 Euro, Lesart B 1 000 Euro.
+* **Einzelbegrenzung reicht für den Gesamtdeckel nicht (`einzeln_gegen_gesamt`):** Veranlagung 2026: Bei 1 000 Euro negativer Steuer, 612 Euro AVAB, 2 400 Euro SV-Beiträgen (55 % ergeben 1 320 Euro) und 1 300 Euro Deckel erstattet Lesart A 612 Euro AVAB plus 1 000 Euro SV (begrenzt durch die negative Steuer), zusammen 1 612 Euro, Lesart B 1 000 Euro.
 * **Obergrenze der Einzelsumme (`erstattungEinzeln_le_doppelt`):** Die Summe der einzeln begrenzten Erstattungen ist höchstens das Doppelte der negativen Steuer; das Doppelte wird im Beispiel mit 500 Euro negativer Steuer erreicht (erstes `example` nach `einzeln_gegen_gesamt`: 500 plus 500 Euro); ein Satz über alle solchen Eingaben ist nicht bewiesen.
 * **Wann beide Lesarten gleich sind (`erstattungGesamt_eq_einzeln_gdw`):** genau dann, wenn die Einzelsumme die negative Steuer nicht übersteigt; im Beispiel des Ausgangsmoduls
   (`beispiel_negativsteuer_2026`, negative Steuer 1 912 Euro, Erstattungen 612 und 1 300 Euro) ist das der Fall, mit Gleichheit an der Grenze.
