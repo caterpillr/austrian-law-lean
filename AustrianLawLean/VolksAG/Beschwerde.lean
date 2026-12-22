@@ -43,7 +43,7 @@ Abgefragt am 13. 12. 2026: `ris.py judikatur "B-VG Art148a"` beim VfGH (7 Treffe
   gesamte Verwaltungstätigkeit des Bundes, und zwar ohne Rücksicht darauf, ob es sich dabei um unmittelbare oder mittelbare, um hoheitliche
   oder nichthoheitliche Besorgung von Aufgaben handelt (VfSlg. 13.323/1992).« Und: »Art148a Abs2 B-VG ermächtigt also die
   Volksanwaltschaft jedenfalls auch zur Durchführung von Prüfungen, die über eine Beschwerde hinausgehen, sowie zur Prüfung von vermuteten
-  Mißständen ohne jede Beschwerde; irgendeines ‚Anlaßfalles‘ bedarf es dazu nicht.« Zum Rechtsprechungssatz `hoheitlich_wie_privatrecht` und
+  Mißständen ohne jede Beschwerde; irgendeines ‚Anlaßfalles‘ bedarf es dazu nicht.« Zu `hoheitlich_wie_privatrecht` und
   `von_amts_wegen_bundesverwaltung`.
 * **VfGH B1669/95, 13. 6. 1995** (`ECLI:AT:VFGH:1995:B1669.1995`): wiederholt den Wortlaut des Art 148a Abs 1 (»Weiters kann sich jedermann gemäß Art148a Abs1 B-VG bei der Volksanwaltschaft wegen
   behaupteter Mißstände in der Verwaltung des Bundes beschweren, sofern er von diesen Mißständen betroffen ist und soweit ihm ein
@@ -204,7 +204,8 @@ theorem pruefen_monoton (g : Gegenstand) : Monoton (fun w : Wertung × Wertung =
     | (cases a' <;> simp [pruefen])
     | (cases a <;> cases b' <;> simp [pruefen])
 
-/-- Rechtsprechungssatz (VfGH KV1/95): Hoheitliche und nichthoheitliche Besorgung der Bundesverwaltung werden gleich behandelt. -/
+/-- Ausgewiesen: folgt aus der Definition und steht schon im Wortlaut des Art 148a Abs 1 („einschließlich dessen Tätigkeit als Träger von
+    Privatrechten“; bestätigt durch VfGH KV1/95). -/
 theorem hoheitlich_wie_privatrecht (betroffen rm : Wertung) :
     pruefen ⟨.bundesHoheitlich, betroffen, rm⟩ = pruefen ⟨.bundesPrivatrecht, betroffen, rm⟩ := by
   cases betroffen <;> cases rm <;> rfl
@@ -219,9 +220,8 @@ theorem saeumnis_ohne_rechtsmittelbedingung (betroffen rm rm' : Wertung) :
 theorem anderer_traeger_nicht_zustaendig (betroffen rm : Wertung) :
     pruefen ⟨.andererRechtstraeger, betroffen, rm⟩ = .nichtZustaendigAndererRechtstraeger := rfl
 
-/-- Rechtsprechungssatz (VfGH KV1/95): Von Amts wegen darf die Volksanwaltschaft die Bundesverwaltung (hoheitlich wie privatrechtlich) und
-    die Säumnis eines Gerichts auch ohne Beschwerde prüfen, unabhängig von Betroffenheit und Rechtsmittel (der Satz hängt nicht von
-    der Beschwerde ab). -/
+/-- Ausgewiesen: Die Bundesverwaltung darf die Volksanwaltschaft nach Art 148a Abs 2 auch ohne Beschwerde prüfen (VfGH KV1/95 bestätigt das),
+    die Säumnis eines Gerichts nach Art 148a Abs 4 Satz 2 („Abs. 2 gilt sinngemäß“). -/
 theorem von_amts_wegen_bundesverwaltung (g : Gegenstand)
     (hg : g = .bundesHoheitlich ∨ g = .bundesPrivatrecht ∨ g = .gerichtssaeumnis) :
     vonAmtsWegenPruefbar g = some true := by

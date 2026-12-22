@@ -21,7 +21,7 @@ theorem frage_begonnene_stunde :
 
 open AustrianLawLean.GebAG.Zeuge in
 /-- **Frage:** Ich war um 6:30 Uhr aufgebrochen und kam um 20:00 Uhr heim. Bekomme ich auch Geld fürs Essen?
-    **Antwort:** Ja, 30,40 Euro (Stufe ab 1. 1. 2024): Frühstück (Aufbruch vor 7 Uhr), Mittagessen (Aufbruch vor 11 Uhr, Rückkehr nach 14 Uhr) und Abendessen (Rückkehr nach 19 Uhr, § 14 Abs 2 GebAG). Wäre ich erst um 7:00 Uhr
+    **Antwort:** Ja, 30,40 Euro (Stufe ab 1. 1. 2024), wenn die Reise Sie zwingt, auswärts zu essen (§ 13 Z 1): Frühstück (Aufbruch vor 7 Uhr), Mittagessen (Aufbruch vor 11 Uhr, Rückkehr nach 14 Uhr) und Abendessen (Rückkehr nach 19 Uhr, § 14 Abs 2 GebAG). Wäre ich erst um 7:00 Uhr
     aufgebrochen, gäbe es kein Frühstück (Lesart: „vor 7 Uhr“ ist strenger Vergleich). -/
 theorem frage_verpflegung :
     verpflegung .ab2024 (6 * 60 + 30) (20 * 60) = 3040 ∧
@@ -51,8 +51,8 @@ theorem frage_konkreter_schaden :
 
 open AustrianLawLean.AVG.Fristen (tagNr) in
 open AustrianLawLean.GebAG.Frist in
-/-- **Frage:** Ich wurde am Montag, 7. Dezember 2026, vernommen. Bis wann muss ich meine Gebühr verlangen?
-    **Antwort:** Ja, bis Montag, 21. Dezember 2026 (14 Tage nach der Vernehmung, § 19 Abs 1 GebAG, bei sonstigem Verlust); am 22. Dezember ist es zu spät. Wer aus dem Ausland geladen wurde und die Beträge des § 16 verlangt, hat vier Wochen, also bis Montag, 4. Jänner 2027. -/
+/-- **Frage:** Ich wurde am Montag, 7. Dezember 2026, vernommen. Genügt es, wenn ich meine Gebühr am 21. Dezember verlange?
+    **Antwort:** Ja: Die Frist läuft bis Montag, 21. Dezember 2026 (14 Tage nach der Vernehmung, § 19 Abs 1 GebAG, bei sonstigem Verlust); am 22. Dezember ist es zu spät. Wer aus dem Ausland geladen wurde und die Beträge des § 16 verlangt, hat vier Wochen, also bis Montag, 4. Jänner 2027. -/
 theorem frage_frist :
     rechtzeitig kal (tagNr 2026 12 7) false (tagNr 2026 12 21) = .ja ∧
     rechtzeitig kal (tagNr 2026 12 7) false (tagNr 2026 12 22) = .nein ∧

@@ -172,8 +172,8 @@ def formalia (kollegialbeschluss : Ausgang) (schriftlichBegruendet : Bool) : Boo
 def abberufung (kollegialbeschluss : Ausgang) (schriftlichBegruendet wunsch : Bool) (g : Gruende) : Wertung :=
   Wertung.und (Wertung.ofBool (formalia kollegialbeschluss schriftlichBegruendet)) (Wertung.oder (grundVorhanden wunsch g) .offen)
 
-/-- **Rechtsprechungssatz** (VwGH Ro 2018/03/0009, `ECLI:AT:VWGH:2019:RO2018030009.J22`, zur Fassung vor 2021): Die Abberufung ist auch (`ECLI:AT:VWGH:2019:RO2018030009.J22`) an das Vorliegen der
-    gesetzlich normierten Abberufungsgründe geknüpft. -/
+/-- **Rechtsprechungssatz** (VwGH Ro 2018/03/0009, `ECLI:AT:VWGH:2019:RO2018030009.J22`, zur Fassung vor 2021): Die Abberufung setzt neben dem
+    Beschluss auch das Vorliegen der gesetzlich normierten Abberufungsgründe voraus. -/
 def abberufungNachRechtssatz (kollegialbeschluss : Ausgang) (schriftlichBegruendet wunsch : Bool) (g : Gruende) : Wertung :=
   Wertung.und (Wertung.ofBool (formalia kollegialbeschluss schriftlichBegruendet)) (grundVorhanden wunsch g)
 

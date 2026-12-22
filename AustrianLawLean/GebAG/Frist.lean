@@ -56,7 +56,7 @@ Abgefragt am 13. 12. 2026 (`ris.py judikatur "GebAG 1975 §19" --gericht Vwgh`: 
 * **Keine Wiedereinsetzung (`rechtzeitig` hat keinen Parameter dafür):** Nach VwGH Ro 2024/16/0023 ist § 71 Abs 1 AVG nicht anwendbar; ein versäumter Tag ist verloren.
 
 **Annahmen:** (0) Das Fristende wird unter Art 5 EuFrÜb und unter § 33 Abs 2 AVG gerechnet; wo die beiden auseinandergehen, ist das Ende `offen` (Lesart). (1) Tage sind ganze Kalendertage; die Frist beginnt mit dem Tag nach der Vernehmung und endet 14 bzw. 28 Tage später (Art 2 bis 4 EuFrÜb; ein Tag
-nach „nach Abschluß“ ist Lesart, die Frage ist nicht entschieden). (2) „Im Fall des § 16“ heißt: der Zeuge ist aus dem Ausland geladen und macht die Beträge des § 16
+nach „nach Abschluß“ ist Lesart, die Frage ist nicht entschieden). (2) `fall16` = `true` heißt „Im Fall des § 16“ im Sinn von: der Zeuge ist aus dem Ausland geladen und macht die Beträge des § 16
 geltend (Pflichtfeld `fall16`). (3) Der Antrag zählt, wenn er am Tag bei Gericht einlangt (schriftlich oder mündlich); Postlauf (§ 33 Abs 3 AVG) ist nicht modelliert,
 weil die Frist materiell-rechtlich ist. (4) Der Kalender (`Fristkalender`) kommt vom Aufrufer.
 
@@ -150,6 +150,21 @@ theorem rechtzeitig_nach_spaetestem (k : Fristkalender) (v : Tag) (f : Bool) (e 
 
 /-- Der Beispielkalender: 2026 und 2027 mit offener Notifikation des Karfreitags. -/
 abbrev kal : Fristkalender := kalender2026
+
+/-- **„Im Fall des § 16“** (§ 19 Abs 1): Ein aus dem Ausland geladener Zeuge, der die höheren Beträge des § 16 verlangt, hat vier Wochen. Verlangt er sie
+    nicht, lässt der Wortlaut offen, ob die vier Wochen trotzdem gelten: nach den 14 Tagen bis zum Ende der vier Wochen `offen`. -/
+def rechtzeitigNach (k : Fristkalender) (vernehmung : Tag) (ausAusland verlangt16 : Bool) (eingelangt : Tag) : Wertung :=
+  if !ausAusland then rechtzeitig k vernehmung false eingelangt
+  else if verlangt16 then rechtzeitig k vernehmung true eingelangt
+  else Wertung.oder (rechtzeitig k vernehmung false eingelangt) (Wertung.und (rechtzeitig k vernehmung true eingelangt) .offen)
+
+/-- Vernehmung am 7. 12. 2026, Antrag am 29. 12.: aus dem Inland zu spät, aus dem Ausland mit § 16 rechtzeitig, ohne § 16 offen. -/
+theorem rechtzeitigNach_beispiel :
+    rechtzeitigNach kal (tagNr 2026 12 7) false false (tagNr 2026 12 29) = .nein ∧
+    rechtzeitigNach kal (tagNr 2026 12 7) true true (tagNr 2026 12 29) = .ja ∧
+    rechtzeitigNach kal (tagNr 2026 12 7) true false (tagNr 2026 12 29) = .offen ∧
+    rechtzeitigNach kal (tagNr 2026 12 7) true false (tagNr 2027 1 5) = .nein := by
+  decide
 
 /-- **Grenze am Werktag:** Vernehmung am Montag, 7. 12. 2026: letzter Tag Montag, 21. 12. 2026; am 22. 12. zu spät. -/
 theorem frist_grenze_werktag :

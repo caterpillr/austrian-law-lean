@@ -48,11 +48,11 @@ theorem frage_nebentaetigkeit (n : Nat) :
   nebentaetigkeit_allein_volljahr _ (by decide) _ rfl rfl rfl rfl
 
 open KSVFG.Anspruch in
-/-- **Frage:** Ich habe die Tätigkeit erst im Juli begonnen und bisher nur Workshops im Kunstbereich gegeben (3 306,60 Euro).
-    Reicht das?
-    **Antwort:** Ja, nach der Lesart des Modells: Bei sechs Monaten beträgt die Untergrenze 3 306,60 Euro, und der Deckel für
-    Nebentätigkeiten bleibt die Hälfte des unverkürzten Jahresbetrags (§ 17 Abs 5 Z 3 und Abs 9 K-SVFG; das Gesetz sagt zur
-    Berechnung nichts). -/
+/-- **Frage:** Ich arbeite erst seit Juli selbständig künstlerisch, habe damit selbst noch nichts eingenommen und mit Workshops im Kunstbereich
+    3 306,60 Euro verdient. Reicht das?
+    **Antwort:** Offen: Das Gesetz sagt nicht, ob sich beim unterjährigen Beginn auch der Deckel für Nebentätigkeiten (Hälfte „des Betrages gemäß
+    Abs. 1 Z 2“) verkürzt. Zählt der Jahresbetrag, ist die Untergrenze von 3 306,60 Euro erreicht; zählt der anteilige, zählen nur 1 653,30 Euro
+    (§ 17 Abs 5 Z 3 und Abs 9 K-SVFG; das Modell rechnet die erste Lesart). -/
 theorem frage_nebentaetigkeit_halbjahr :
     untergrenzeErreicht geringfuegigkeit2026
       { beispiel with kuenstlerisch := 0, nebentaetigkeit := 330660, monate := 6 } = true :=

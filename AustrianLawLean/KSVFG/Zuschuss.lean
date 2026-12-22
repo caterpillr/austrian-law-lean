@@ -196,9 +196,10 @@ def rueckzahlungObergrenze (zuschuss : Nat) (gesamt : Int) (obergrenze : Nat) : 
   min zuschuss (gesamt - obergrenze).toNat
 
 /-- § 23 Abs 1 Satz 3 (Lesart, Annahme 3): Bei unterschrittener Untergrenze besteht die Rückzahlungsverpflichtung nur in der Höhe
-    des Betrags, um den die Untergrenze unterschritten wurde, höchstens in Höhe des geleisteten Zuschusses. -/
-def rueckzahlungUntergrenze (zuschuss untergrenze anrechenbar : Nat) : Nat :=
-  min zuschuss (untergrenze - anrechenbar)
+    des Betrags, um den die Untergrenze unterschritten wurde, höchstens in Höhe des geleisteten Zuschusses. Ist der Anspruch trotzdem nicht erloschen,
+    weil die Voraussetzung durch Durchrechnung oder Entfall erfüllt ist (§ 17 Abs 7, 8; `entfaellt`), ist nichts zurückzuzahlen. -/
+def rueckzahlungUntergrenze (zuschuss untergrenze anrechenbar : Nat) (entfaellt : Bool) : Nat :=
+  if entfaellt then 0 else min zuschuss (untergrenze - anrechenbar)
 
 /-- Die Rückzahlung bei überschrittener Obergrenze ist höchstens der Zuschuss und, wenn die Obergrenze überschritten ist,
     höchstens die Überschreitung. -/
@@ -226,9 +227,10 @@ theorem rueckzahlung_beispiel :
 /-- Untergrenze beidseitig: Wer 6 613,20 Euro erreicht, zahlt nichts zurück; fehlen 100 Euro, sind 100 Euro zurückzuzahlen; fehlen
     mehr als der Zuschuss, ist der ganze Zuschuss zurückzuzahlen. -/
 theorem rueckzahlung_untergrenze_beispiel :
-    rueckzahlungUntergrenze jahresbetrag 661320 661320 = 0 ∧
-    rueckzahlungUntergrenze jahresbetrag 661320 651320 = 10000 ∧
-    rueckzahlungUntergrenze jahresbetrag 661320 0 = 189600 := by
+    rueckzahlungUntergrenze jahresbetrag 661320 661320 false = 0 ∧
+    rueckzahlungUntergrenze jahresbetrag 661320 651320 false = 10000 ∧
+    rueckzahlungUntergrenze jahresbetrag 661320 0 false = 189600 ∧
+    rueckzahlungUntergrenze jahresbetrag 661320 0 true = 0 := by
   decide
 
 end AustrianLawLean.KSVFG.Zuschuss
