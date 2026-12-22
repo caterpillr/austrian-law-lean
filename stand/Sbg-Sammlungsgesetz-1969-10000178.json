@@ -1,0 +1,121 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "10000178",
+  "indizes": [
+    "16 Veranstaltungswesen"
+  ],
+  "normen": [
+    {
+      "kurz": "Sbg. Sammlungsgesetz 1969",
+      "gesetzesnummer": "10000178",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB12002052",
+      "hash": "sha256:813b399c307b1166e0722d5725f795c4b5cd96a986b8ddc103f10efa2737bde5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/SbgSG/Sammlung.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. Sammlungsgesetz 1969",
+      "gesetzesnummer": "10000178",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB12002053",
+      "hash": "sha256:90deefcccc6f56a8068689cfe102618519971f421ff5e21da48422ff6672b0b3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/SbgSG/Sammlung.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. Sammlungsgesetz 1969",
+      "gesetzesnummer": "10000178",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB12014003",
+      "hash": "sha256:b75418944abcf7e88a6e9d523a8980c0bbb57ff7c05fea4dcae4273a7d2eb6b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/SbgSG/Sammlung.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. Sammlungsgesetz 1969",
+      "gesetzesnummer": "10000178",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LSB12002055",
+      "hash": "sha256:e3c36863873290a57ef628f240120cfa6d411650acf5dc4cb3aa06e1b8d31675",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/SbgSG/Sammlung.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. Sammlungsgesetz 1969",
+      "gesetzesnummer": "10000178",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LSB12002057",
+      "hash": "sha256:fbff5cf0940c1c01ec513807178ad91e80c20ccec69b2f78b08de1c0ff4aaf6c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/SbgSG/Sammlung.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. Sammlungsgesetz 1969",
+      "gesetzesnummer": "10000178",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LSB12002058",
+      "hash": "sha256:9799b85ee26bfd518e7e0540d2b00e673f5faa16bdaad8ced16e2d7013ab977f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/SbgSG/Sammlung.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. Sammlungsgesetz 1969",
+      "gesetzesnummer": "10000178",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LSB12002059",
+      "hash": "sha256:1e29734e8f06f706bd93473418cb4b7aeded8689d1593ac2f7f6fdd3d9cea5ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/SbgSG/Sammlung.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. Sammlungsgesetz 1969",
+      "gesetzesnummer": "10000178",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LSB40002350",
+      "hash": "sha256:afc5daf16f3f4c4254060d42f9a00e9cb3cbf6d1bc3f8313289a0423d94fd010",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/SbgSG/Sammlung.lean"
+      ]
+    }
+  ]
+}

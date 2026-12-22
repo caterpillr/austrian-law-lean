@@ -46,7 +46,7 @@ verzeichnet (Abfrage am 22. Dezember 2026). Nicht abgefragt: Justiz (ohne Bezug 
 
 ## Befunde
 
-* `zulaessig_ohne_bewilligung_nein`: Eine öffentliche, nicht ausgenommene Sammlung ohne Bewilligung ist nicht zulässig.
+* `verbotFrei_ohne_bewilligung_nein`: Eine öffentliche, nicht ausgenommene Sammlung ohne Bewilligung ist nicht zulässig.
 * `ausnahme_ja`: Eine ausgenommene Sammlung braucht keine Bewilligung (§ 3 Z 1 bis 7).
 * `dienststelle_verboten_auch_bewilligt`: Eine öffentliche Sammlung in einer Dienststelle ist auch mit Bewilligung verboten (§ 7).
   Das ist eine feste Regel des Gesetzes, keine Wertung.
@@ -103,9 +103,9 @@ def uebertretungOhneBewilligung (s : Sammlung) : Bool :=
 def verbotenInDienststelle (s : Sammlung) : Bool :=
   s.oeffentlich && s.dienststelle
 
-/-- Befund `zulaessig_ohne_bewilligung_nein`: Ohne Ausnahme, ohne Bewilligung und außerhalb einer Dienststelle ist die
+/-- Befund `verbotFrei_ohne_bewilligung_nein`: Ohne Ausnahme, ohne Bewilligung und außerhalb einer Dienststelle ist die
     öffentliche Sammlung nicht zulässig (`nein`), egal welche Wertung der Erteilung anhängt. -/
-theorem zulaessig_ohne_bewilligung_nein (s : Sammlung) (h1 : s.oeffentlich = true) (h2 : s.ausgenommen = false)
+theorem verbotFrei_ohne_bewilligung_nein (s : Sammlung) (h1 : s.oeffentlich = true) (h2 : s.ausgenommen = false)
     (h3 : s.bewilligt = false) (h4 : s.dienststelle = false) : verbotFrei s = .nein := by
   simp [verbotFrei, h1, h2, h3, h4]
 
