@@ -5,7 +5,7 @@ Empfänger (§ 11 Abs 1 Z 3 lit b): Name und Anschrift vorhanden; UID des Empfä
 Belegdaten (§ 11 Abs 1 Z 3 lit g, h): fortlaufende Nummer vorhanden; Ausstellungsdatum vorhanden.
 Leistung (§ 11 Abs 1 Z 3 lit c, d): Menge und Bezeichnung vorhanden; Leistungsdatum vorhanden.
 Beträge (§ 11 Abs 1 Z 3 lit e, f): Gesamtbetrag 1200,00 Euro, Steuer (für den Vorsteuerabzug) 200,00 Euro; Entgelt ausgewiesen; Steuersatz ausgewiesen; Steuerbetrag gesondert ausgewiesen; kein Hinweis auf Steuerschuldnerschaft des Empfängers.
-Umstände: Leistender im Inland (ja), an Unternehmer (ja), Vorsteuerabzugsrecht des Leistenden (ja), Kleinunternehmer (nein), Reverse Charge (nein), Reverse Charge EU (nein).
+Umstände: Leistender im Inland (ja), an Unternehmer (ja), Vorsteuerabzugsrecht des Leistenden (ja), Kleinunternehmer (nein), Reverse Charge (nein), Reverse Charge EU (nein), Sonderfall nach § 11 Abs 6 (keiner).
 Vorsteuer (§ 12 UStG): Leistung im Inland (ja), Steuer nach dem UStG tatsächlich geschuldet (ja), Anteil der unternehmerischen Zwecke 100 %, überwiegend nicht abzugsfähige Ausgaben (nein), Fahrzeug: kein Pkw, Kombi oder Kraftrad, Istbesteuerung (nein), Zahlung geleistet (nein), Überrechnung nach § 215 Abs 4 BAO (nein), Vorjahresumsätze 0,00 Euro.
 Unternehmer (§ 14 UGB): GmbH, im Firmenbuch eingetragen (ja), in Liquidation (nein), Vollhafter natürliche Person: bei dieser Rechtsform nicht erheblich, Name ≠ Firma: bei dieser Rechtsform nicht erheblich, ausländische Zweigniederlassung (nein), Einlagen ausstehend (nein).
 Schriftstück (§ 14 UGB): Geschäftsbrief, an bestimmten Empfänger (ja), Vordruck (nein), Kapitalangaben (nein).
@@ -184,7 +184,7 @@ Empfänger (§ 11 Abs 1 Z 3 lit b): Name und Anschrift fehlen; UID des Empfänge
 Belegdaten (§ 11 Abs 1 Z 3 lit g, h): fortlaufende Nummer fehlt; Ausstellungsdatum vorhanden.
 Leistung (§ 11 Abs 1 Z 3 lit c, d): Menge und Bezeichnung vorhanden; Leistungsdatum vorhanden.
 Beträge (§ 11 Abs 1 Z 3 lit e, f): Gesamtbetrag 300,00 Euro, Steuer (für den Vorsteuerabzug) 50,00 Euro; Entgelt ausgewiesen; Steuersatz ausgewiesen; kein gesonderter Steuerbetrag; kein Hinweis auf Steuerschuldnerschaft des Empfängers.
-Umstände: Leistender im Inland (ja), an Unternehmer (ja), Vorsteuerabzugsrecht des Leistenden (ja), Kleinunternehmer (nein), Reverse Charge (nein), Reverse Charge EU (nein).
+Umstände: Leistender im Inland (ja), an Unternehmer (ja), Vorsteuerabzugsrecht des Leistenden (ja), Kleinunternehmer (nein), Reverse Charge (nein), Reverse Charge EU (nein), Sonderfall nach § 11 Abs 6 (keiner).
 Vorsteuer (§ 12 UStG): Leistung im Inland (ja), Steuer nach dem UStG tatsächlich geschuldet (ja), Anteil der unternehmerischen Zwecke 100 %, überwiegend nicht abzugsfähige Ausgaben (nein), Fahrzeug: kein Pkw, Kombi oder Kraftrad, Istbesteuerung (nein), Zahlung geleistet (nein), Überrechnung nach § 215 Abs 4 BAO (nein), Vorjahresumsätze 0,00 Euro.
 Unternehmer (§ 14 UGB): GmbH, im Firmenbuch eingetragen (ja), in Liquidation (nein), Vollhafter natürliche Person: bei dieser Rechtsform nicht erheblich, Name ≠ Firma: bei dieser Rechtsform nicht erheblich, ausländische Zweigniederlassung (nein), Einlagen ausstehend (nein).
 Schriftstück (§ 14 UGB): Geschäftsbrief, an bestimmten Empfänger (ja), Vordruck (nein), Kapitalangaben (nein).
@@ -198,7 +198,7 @@ Empfänger (§ 11 Abs 1 Z 3 lit b): Name und Anschrift vorhanden; UID des Empfä
 Belegdaten (§ 11 Abs 1 Z 3 lit g, h): fortlaufende Nummer vorhanden; Ausstellungsdatum vorhanden.
 Leistung (§ 11 Abs 1 Z 3 lit c, d): Menge und Bezeichnung vorhanden; Leistungsdatum vorhanden.
 Beträge (§ 11 Abs 1 Z 3 lit e, f): Gesamtbetrag 8000,00 Euro, Steuer (für den Vorsteuerabzug) 1600,00 Euro; Entgelt ausgewiesen; Steuersatz ausgewiesen; kein gesonderter Steuerbetrag; Hinweis auf Steuerschuldnerschaft des Empfängers vorhanden.
-Umstände: Leistender im Inland (ja), an Unternehmer (ja), Vorsteuerabzugsrecht des Leistenden (nein), Kleinunternehmer (nein), Reverse Charge (ja), Reverse Charge EU (nein).
+Umstände: Leistender im Inland (ja), an Unternehmer (ja), Vorsteuerabzugsrecht des Leistenden (nein), Kleinunternehmer (nein), Reverse Charge (ja), Reverse Charge EU (nein), Sonderfall nach § 11 Abs 6 (keiner).
 Vorsteuer (§ 12 UStG): Leistung im Inland (ja), Steuer nach dem UStG tatsächlich geschuldet (ja), Anteil der unternehmerischen Zwecke 100 %, überwiegend nicht abzugsfähige Ausgaben (nein), Fahrzeug: kein Pkw, Kombi oder Kraftrad, Istbesteuerung (nein), Zahlung geleistet (nein), Überrechnung nach § 215 Abs 4 BAO (nein), Vorjahresumsätze 0,00 Euro.
 Unternehmer (§ 14 UGB): Offene Gesellschaft (OG), im Firmenbuch eingetragen (ja), in Liquidation (nein), Vollhafter natürliche Person (nein), Name ≠ Firma: bei dieser Rechtsform nicht erheblich, ausländische Zweigniederlassung (nein), Einlagen ausstehend: bei dieser Rechtsform nicht erheblich.
 Schriftstück (§ 14 UGB): Geschäftsbrief, an bestimmten Empfänger (ja), Vordruck (nein), Kapitalangaben (nein).
@@ -212,7 +212,7 @@ Empfänger (§ 11 Abs 1 Z 3 lit b): Name und Anschrift vorhanden; UID des Empfä
 Belegdaten (§ 11 Abs 1 Z 3 lit g, h): fortlaufende Nummer vorhanden; Ausstellungsdatum fehlt.
 Leistung (§ 11 Abs 1 Z 3 lit c, d): Leistungsbeschreibung fehlt; Leistungsdatum vorhanden.
 Beträge (§ 11 Abs 1 Z 3 lit e, f): Gesamtbetrag 1200,00 Euro, Steuer (für den Vorsteuerabzug) 200,00 Euro; Entgelt ausgewiesen; Steuersatz ausgewiesen; Steuerbetrag gesondert ausgewiesen; kein Hinweis auf Steuerschuldnerschaft des Empfängers.
-Umstände: Leistender im Inland (ja), an Unternehmer (ja), Vorsteuerabzugsrecht des Leistenden (ja), Kleinunternehmer (nein), Reverse Charge (nein), Reverse Charge EU (nein).
+Umstände: Leistender im Inland (ja), an Unternehmer (ja), Vorsteuerabzugsrecht des Leistenden (ja), Kleinunternehmer (nein), Reverse Charge (nein), Reverse Charge EU (nein), Sonderfall nach § 11 Abs 6 (keiner).
 Vorsteuer (§ 12 UStG): Leistung im Inland (ja), Steuer nach dem UStG tatsächlich geschuldet (ja), Anteil der unternehmerischen Zwecke 100 %, überwiegend nicht abzugsfähige Ausgaben (nein), Fahrzeug: kein Pkw, Kombi oder Kraftrad, Istbesteuerung (nein), Zahlung geleistet (nein), Überrechnung nach § 215 Abs 4 BAO (nein), Vorjahresumsätze 0,00 Euro.
 Unternehmer (§ 14 UGB): GmbH, im Firmenbuch eingetragen (ja), in Liquidation (ja), Vollhafter natürliche Person: bei dieser Rechtsform nicht erheblich, Name ≠ Firma: bei dieser Rechtsform nicht erheblich, ausländische Zweigniederlassung (nein), Einlagen ausstehend (ja).
 Schriftstück (§ 14 UGB): Geschäftsbrief, an bestimmten Empfänger (ja), Vordruck (offen), Kapitalangaben (ja).
@@ -226,7 +226,7 @@ Empfänger (§ 11 Abs 1 Z 3 lit b): Name und Anschrift vorhanden; UID des Empfä
 Belegdaten (§ 11 Abs 1 Z 3 lit g, h): fortlaufende Nummer vorhanden; Ausstellungsdatum vorhanden.
 Leistung (§ 11 Abs 1 Z 3 lit c, d): Menge und Bezeichnung vorhanden; Leistungsdatum vorhanden.
 Beträge (§ 11 Abs 1 Z 3 lit e, f): Gesamtbetrag 1200,00 Euro, Steuer (für den Vorsteuerabzug) 200,00 Euro; Entgelt ausgewiesen; Steuersatz ausgewiesen; Steuerbetrag gesondert ausgewiesen; kein Hinweis auf Steuerschuldnerschaft des Empfängers.
-Umstände: Leistender im Inland (ja), an Unternehmer (ja), Vorsteuerabzugsrecht des Leistenden (ja), Kleinunternehmer (nein), Reverse Charge (nein), Reverse Charge EU (nein).
+Umstände: Leistender im Inland (ja), an Unternehmer (ja), Vorsteuerabzugsrecht des Leistenden (ja), Kleinunternehmer (nein), Reverse Charge (nein), Reverse Charge EU (nein), Sonderfall nach § 11 Abs 6 (keiner).
 Vorsteuer (§ 12 UStG): Leistung im Inland (nein), Steuer nach dem UStG tatsächlich geschuldet (nein), Anteil der unternehmerischen Zwecke 60 %, überwiegend nicht abzugsfähige Ausgaben (ja), Fahrzeug: Pkw mit Ausnahme (Z 2 lit b), Istbesteuerung (ja), Zahlung geleistet (ja), Überrechnung nach § 215 Abs 4 BAO (ja), Vorjahresumsätze 2500000,00 Euro.
 Unternehmer (§ 14 UGB): Einzelunternehmer, im Firmenbuch eingetragen (ja), in Liquidation (nein), Vollhafter natürliche Person: bei dieser Rechtsform nicht erheblich, Name ≠ Firma (ja), ausländische Zweigniederlassung (nein), Einlagen ausstehend: bei dieser Rechtsform nicht erheblich.
 Schriftstück (§ 14 UGB): Geschäftsbrief, an bestimmten Empfänger (ja), Vordruck (nein), Kapitalangaben (nein).
