@@ -353,7 +353,7 @@ theorem vorausschau_grenze :
   decide
 
 /-- § 11a Abs 3, **andere Lesart:** Es genügt, dass die Auflage vor Ablauf des laufenden Kalenderjahres beginnt (die vier Wochen
-    dürfen ins nächste Jahr reichen); ein früherer Beginn genügt immer. -/
+    dürfen ins nächste Jahr reichen). Geprüft wird nur diese Obergrenze; zum Beginn im Vorjahr siehe `vorausschauRechtzeitigW`. -/
 def vorausschauBeginntImJahr (jahr : Nat) (beginn : Datum) : Bool := beginn.toTag ≤ Datum.toTag ⟨jahr, 12, 31⟩
 
 /-- § 11a Abs 3 ohne Entscheidung zwischen den Lesarten: `offen` bei Beginn vor dem 1. Jänner des Jahres `jahr` (der Wortlaut knüpft

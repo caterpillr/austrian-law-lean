@@ -50,6 +50,9 @@ Abfrage `ris.py judikatur "VOG §10" --gericht Vwgh` (5. 12. 2026): 3 Treffer, a
   rückt, § 33 Abs 2 AVG oder Europäisches Fristenübereinkommen, ist hier nicht entschieden). Gehen rechtzeitig und
   verspätet verschieden aus, ist das Ergebnis `fristOffen`; gehen sie gleich aus (etwa Voraussetzungen erst nach
   dem Antragsmonat), steht es fest.
+  Annahme: `monatAntrag` ist der Monat, der für die Frist zählt (ob der Postenlauf nach § 33 Abs 3 AVG
+  eingerechnet wird, ist nicht geprüft). Ist Abs 1a so offen und die Handlung vor 2020, ist das Ergebnis
+  `fristOffen` und nicht `vorfassung`, weil ein rechtzeitiger Antrag nach Abs 1a die Leistung ergäbe.
 * **Nie vor den Voraussetzungen:** Kein Ergebnis mit Monat liegt vor dem Monat der Voraussetzungen
   (Allaussage in `AustrianLawLean.VOG.AntragAllaussagen`). Für verspätete Anträge ist das eine **Lesart:**
   Satz 2 („mit Beginn des auf den Antrag folgenden Monates zu erbringen“) verschiebt den Beginn, ersetzt
@@ -115,8 +118,9 @@ inductive Beginn where
   /-- Handlung vor dem 1. Jänner 2020 (§ 16 Abs 22 Satz 2): Die Frist richtet sich nach der früheren Fassung,
       die hier nicht vorliegt; das Modell entscheidet nicht. -/
   | vorfassung
-  /-- Antrag im 36. oder 37. Monat: Ob die drei Jahre gewahrt sind, hängt an den Tagen (`fristwahrung`), und
-      davon hängt das Ergebnis ab. -/
+  /-- Antrag im 36. oder 37. Monat nach dem Ereignis (Abs 1 Satz 1) oder nach dem Ende des Strafverfahrens (Abs 1a):
+      Ob die drei Jahre gewahrt sind, hängt an den Tagen (`fristwahrung`), und davon hängt das Ergebnis ab; bei
+      offenem Abs 1a auch für Handlungen vor 2020 (statt `vorfassung`). -/
   | fristOffen
   deriving DecidableEq, Repr
 
@@ -222,8 +226,8 @@ def muster : Antrag :=
 
 /-- **Der 36. und der 37. Monat** (Verletzung im Monat 0, Voraussetzungen im Monat 2): Monat 35 steht fest, 36 und
     37 sind offen, 38 ist verspätet. Liegen die Voraussetzungen erst im Monat 60, kommt es auf die Frist nicht an.
-    Bei der Pauschale nach Abs 1a (Strafverfahren im Monat 30 beendet) ebenso: 65 steht fest, 66 und 67 offen, 68
-    nicht mehr nach Abs 1a. -/
+    Bei der Pauschale nach Abs 1a (Strafverfahren im Monat 30 beendet) ebenso: 65 steht fest, 66 offen, 68
+    nicht mehr nach Abs 1a (beide offenen Monate: `AntragAllaussagen.abs1a_grenze`). -/
 theorem letzter_monat_offen :
     beginn { muster with monatAntrag := 35 } = .abMonat 2 ∧
     beginn { muster with monatAntrag := 36 } = .fristOffen ∧
@@ -300,7 +304,7 @@ theorem verspaetung_kostet_rueckwirkung (l : Leistung) (hl : beiVerspaetungZuErb
     simp [beginn, beginnAbs1, beginnVerspaetet, fristfrei, ht, fristwahrung, h1, h2, abs1aErfuellt, hl]
 
 /-- Befund (§ 10 Abs 1 Satz 2): Bei verspätetem Antrag zu einer Handlung ab 2020 ist die
-    Pauschalentschädigung (Z 10) im Modell `nichtGeregelt`, sofern nicht Abs 1a erfüllt ist. -/
+    Pauschalentschädigung (Z 10) im Modell `nichtGeregelt`, sofern Abs 1a sicher nicht erfüllt ist. -/
 theorem verspaeteter_antrag_pauschale_nicht_geregelt (a : Antrag)
     (h : fristwahrung a.monatEreignis a.monatAntrag = .nein) (hp : a.leistung = .pauschalentschaedigung)
     (ht : handlungAb2020 a.tattag = true) (h1a : abs1aErfuellt a = .nein) : beginn a = .nichtGeregelt := by
