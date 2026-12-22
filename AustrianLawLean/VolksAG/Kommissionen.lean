@@ -57,7 +57,7 @@ Abgefragt am 13. 12. 2026: `ris.py judikatur "VolksanwaltschaftsG §1"` beim VwG
 * **VwGH Ro 2018/03/0009, 26. 6. 2019** (`ECLI:AT:VWGH:2019:RO2018030009.J22`), zur Fassung vor BGBl. I Nr. 56/2021 (Abs 4 und Abs 6 des
   § 12 trugen schon dieselben Nummern; § 12 Abs 1 Satz 4 und § 1 Abs 2 Z 6 gab es noch nicht in der heutigen Form): »Die Abberufung eines Kommissionsmitgliedes ist nicht nur an einen Beschluss der Volksanwaltschaft geknüpft, wozu
   eine kollegiale Beschlussfassung (mit Stimmenmehrheit) erforderlich ist (vgl. § 1 Abs. 1 und 2 VolksanwaltschaftsG 1982), sondern auch
-  an das Vorliegen gesetzlich normierter Abberufungsgründe«. Der Teil »gesetzlich normierte Abberufungsgründe« geht über den Wortlaut des
+  an das Vorliegen gesetzlich normierter Abberufungsgründe«. Der Teil ‚gesetzlich normierte Abberufungsgründe‘ geht über den Wortlaut des
   § 12 Abs 4 hinaus, der nur sagt, die Volksanwaltschaft »kann« aus den drei Gründen abberufen (Rechtsprechungssatz, im Modell
   getrennt vom Wortlaut geführt: `abberufung`; ob er nach der Novelle von 2021 unverändert gilt, ist nicht entschieden);
   der Kollegialbeschluss steht seit der Novelle ausdrücklich im Gesetz (§ 1 Abs 2 Z 6).
