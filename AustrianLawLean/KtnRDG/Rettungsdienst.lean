@@ -66,6 +66,7 @@ keine Entdeckung.
   Ersatzfreiheitsstrafen sind nach § 12 Abs 2 nicht vorgesehen.
 ## Nicht modelliert
 
+* **§§ 1 bis 3 (Zielsetzung, Anwendungsbereich, Aufgaben) und § 5a (Anerkennung einer Flugrettungsorganisation).**
 * Die Tilgung: lit c nennt sie nicht; die Folgen einer Tilgung nach dem Tilgungsgesetz sind nicht geprüft.
 * **§ 5 Abs 1 bis 2a, 3 bis 12 (Anerkennung, Rettungskonkurrenz, Flugrettungs- und Bereichsbeauftragter, Anerkennungen per Gesetz):** Nur der
   Ausschluss durch die Verurteilung nach Abs 2 lit c ist modelliert. Die Bedenken nach lit c im Übrigen sind eine Wertung und bleiben offen.

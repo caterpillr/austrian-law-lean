@@ -43,7 +43,8 @@ angesehenen Rechtssätze betrifft die hier modellierten Rechenregeln (§ 3 Abs 3
   (nicht modelliert).
 * VwGH 30. 9. 2002, 2001/11/0136, und 15. 10. 1986, 86/03/0080: zum früheren NÖ Rettungsdienstgesetz 1974.
 * LVwG Niederösterreich, LVwG-AV-573/001-2026, LVwG-AV-460/001-2026 und LVwG-AV-1139/001-2025, führt das RIS unter diesem
-  Gesetz; die Entscheidungstexte sind nicht gelesen.
+  Gesetz (gelesen: Rechtssätze und der Spruch samt Schluss der Begründung von LVwG-AV-573/001-2026, das die Abweisung eines
+  Anerkennungsantrags wegen fehlender Voraussetzungen des § 7 Abs 2 bestätigt).
 
 ## Befunde
 
@@ -64,6 +65,7 @@ keine Entdeckung.
 
 ## Nicht modelliert
 
+* **§ 1 (Anwendungsbereich) und § 2 (Begriffsbestimmungen).**
 * Die außerordentliche Milderung nach § 20 VStG (Unterschreiten der Mindeststrafe) und die übrigen allgemeinen Regeln des VStG.
 * **§ 3 Abs 1, 2, 4 NÖ RDG:** Sicherstellung durch den Krankenanstaltensprengel und Vertragsabschluss als Aufgabe; die Genehmigung nach
   Abs 4 (Gültigkeit des Vertrags) ist nur insoweit modelliert, als Abs 5 die Versagung vorschreibt.

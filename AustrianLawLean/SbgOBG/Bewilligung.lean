@@ -66,6 +66,7 @@ Vorgängergesetz `OrtsbildschutzG Slbg 1975` bei `Vwgh` 49 Treffer.
 
 ## Nicht modelliert
 
+* §§ 1 und 2 (Ziele und Begriffsbestimmungen): die Einordnung als Ankündigung oder Anlage ist eine Eingabe.
 * § 3 (grobe Beeinträchtigungen), § 7 Abs 2 (Verlängerung), § 8 (Entfernung), § 10 Abs 2 und 3 (Einzelbewilligung,
   Kundmachung, drei Jahre Bauzeit), § 12 Abs 1 und 3 (Erhaltungspflicht), § 13, § 14, § 16 bis § 28 (Besichtigung, Kommission,
   Förderung), § 29 bis § 35 (Ensembleschutz in der Stadt Salzburg).

@@ -48,6 +48,8 @@ keine Entdeckung.
 
 ## Nicht modelliert
 
+* §§ 1 bis 3 samt § 1a (Berechtigung, Gesellschaften, Ausnahmen, Anerkennung): ob eine Tätigkeit genehmigungspflichtig ist,
+  wird nicht geprüft.
 * Der Nachweis der Verlässlichkeit durch die Strafregisterbescheinigung, nicht älter als drei Monate (§ 5 Abs 3 Satz 3), und die
   Nachweise von Unionsbürgern (§ 5 Abs 3 Satz 4 und 5). Das Modell nimmt die Tatsachen aus der Eingabe.
 * Die Entscheidung, welche Handlungen unter „Gewinnsucht“ oder „gegen die öffentliche Sittlichkeit“ fallen: die Eingabe setzt sie als

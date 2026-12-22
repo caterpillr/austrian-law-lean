@@ -49,6 +49,7 @@ keine Entdeckung.
 
 ## Nicht modelliert
 
+* § 1 (Anwendungsbereich), § 2 (Begriffsbestimmungen) und § 33 (Übergangsbestimmungen zu Novellen, nicht gelesen).
 * Die Z 2 „andere begünstigte Staatsangehörige im Sinn des § 1 Abs 2 BQ-AnerG“: das Modell nimmt die Gleichstellung als Tatsache
   (`Antrag.staatsbuergerschaftOderBegunstigt`) und prüft das Salzburger Berufsqualifikationen-Anerkennungsgesetz nicht.
 * Die Nachweise nach § 13 Abs 2, 4 und 5 (ärztliches Zeugnis, Haftpflichtbestätigung, Zeugnis über die Prüfung), die

@@ -52,6 +52,8 @@ keine Entdeckung.
 
 ## Nicht modelliert
 
+* § 1 (Geltungsbereich), § 2 (Begriffe) und § 3 (Konzessionspflicht): ob die Tätigkeit konzessionspflichtig ist, wird nicht
+  geprüft.
 * Die Unterscheidung nach Bergführer, Canyoning-Führer und Sportkletterlehrer: § 4 Abs 1 nennt die drei Konzessionen mit denselben
   Voraussetzungen, das Modell gilt für alle drei. Die Prüfungen (§§ 5 bis 7), die Anerkennung (§§ 10, 11) und das Verfahren nach
   § 4 Abs 5 bis 7 (ärztliches Zeugnis, Unionsbürger, Drittstaaten, drei Monate Höchstalter der Nachweise): `Antrag.geeignet` und
