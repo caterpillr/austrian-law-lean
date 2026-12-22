@@ -554,6 +554,8 @@ import AustrianLawLean.BFAVG.Schubhaftkontrolle
 import AustrianLawLean.BgldBauG.Querschnitt
 import AustrianLawLean.BgldBuG.Ausschank
 import AustrianLawLean.BgldGO.Gemeinderat
+import AustrianLawLean.BgldGWO.Wahlrecht
+import AustrianLawLean.BgldGWO.Wahlvorschlag
 import AustrianLawLean.BgldJagdG.Jagdkarte
 import AustrianLawLean.BgldJSchG.Querschnitt
 import AustrianLawLean.BgldKFBG.Kulturfoerderungsbeitrag
@@ -1410,6 +1412,7 @@ import AustrianLawLean.Fragen.Gemeindeabgaben2
 import AustrianLawLean.Fragen.Gemeindegrundabgabe
 import AustrianLawLean.Fragen.Gemeinderat
 import AustrianLawLean.Fragen.GemeindeVertragsbedienstete
+import AustrianLawLean.Fragen.Gemeindewahl
 import AustrianLawLean.Fragen.GemischterZweck
 import AustrianLawLean.Fragen.Genossenschaftswohnung
 import AustrianLawLean.Fragen.Genussmittelsteuern
@@ -1438,6 +1441,7 @@ import AustrianLawLean.Fragen.Heeresgebuehren
 import AustrianLawLean.Fragen.Heimarbeit
 import AustrianLawLean.Fragen.Heime
 import AustrianLawLean.Fragen.Heimopfer
+import AustrianLawLean.Fragen.HeimopferVerfahren
 import AustrianLawLean.Fragen.Heizkosten
 import AustrianLawLean.Fragen.Hinterbliebenenrenten
 import AustrianLawLean.Fragen.Hunde
@@ -1689,6 +1693,9 @@ import AustrianLawLean.FSVG.Pflichtversicherung
 import AustrianLawLean.GBG.AbschreibungZustaendigkeit
 import AustrianLawLean.GBG.Anmerkung
 import AustrianLawLean.GBG.Antragsberechtigung
+import AustrianLawLean.GBG.Bereinigung
+import AustrianLawLean.GBG.Berichtigung
+import AustrianLawLean.GBG.Beschlusszustellung
 import AustrianLawLean.GBG.Eintragung
 import AustrianLawLean.GBG.Eintragungsgegenstand
 import AustrianLawLean.GBG.Gesetzeskopf
@@ -1701,13 +1708,20 @@ import AustrianLawLean.GBG.Grundbuchsvollzug
 import AustrianLawLean.GBG.Hauptbuch
 import AustrianLawLean.GBG.Hypothek
 import AustrianLawLean.GBG.Loeschungsklage
+import AustrianLawLean.GBG.Loeschungsverfahren
 import AustrianLawLean.GBG.Nebenrang
 import AustrianLawLean.GBG.Pfandstelle
 import AustrianLawLean.GBG.Rangordnung
 import AustrianLawLean.GBG.RangordnungGesuch
 import AustrianLawLean.GBG.RangordnungWirkung
 import AustrianLawLean.GBG.Rechtfertigung
+import AustrianLawLean.GBG.Rekursfolgen
+import AustrianLawLean.GBG.Rekursverfahren
+import AustrianLawLean.GBG.Schlussbestimmungen
+import AustrianLawLean.GBG.SimultanAenderung
+import AustrianLawLean.GBG.Simultanhypothek
 import AustrianLawLean.GBG.Streitanmerkung
+import AustrianLawLean.GBG.Uebergangsartikel
 import AustrianLawLean.GBG.Urkundenbeilagen
 import AustrianLawLean.GBG.Urkundennachweis
 import AustrianLawLean.GBG.Vormann
@@ -1744,6 +1758,7 @@ import AustrianLawLean.GemeindeAbg.Verkehrsflaechenbeitrag
 import AustrianLawLean.GemeindeAbg.Wasser
 import AustrianLawLean.GemeindeOrdnung.Beschluss
 import AustrianLawLean.GemeindeOrdnung.Vergleich
+import AustrianLawLean.GemeindeWahl.Gemeinsam
 import AustrianLawLean.GemVBG.Frist
 import AustrianLawLean.GemVBG.Vergleich
 import AustrianLawLean.GenG.Genossenschaft
@@ -1938,6 +1953,7 @@ import AustrianLawLean.HGG.Bezuege
 import AustrianLawLean.HGG.Familienunterhalt
 import AustrianLawLean.HOG.Anspruch
 import AustrianLawLean.HOG.Rente
+import AustrianLawLean.HOG.Verfahren
 import AustrianLawLean.HSG.Beitrag
 import AustrianLawLean.Hundehaltung
 import AustrianLawLean.IESG.Zuschlag
@@ -2426,6 +2442,8 @@ import AustrianLawLean.SbgFischG.Fischkarte
 import AustrianLawLean.SbgGO.Gemeinderat
 import AustrianLawLean.SbgGVBG.Dienstverhaeltnis
 import AustrianLawLean.SbgGVG.Genehmigung
+import AustrianLawLean.SbgGWO.Wahlrecht
+import AustrianLawLean.SbgGWO.Wahlvorschlag
 import AustrianLawLean.SbgLBG.Fristen
 import AustrianLawLean.SbgLTWO.Wahlrecht
 import AustrianLawLean.SbgPFG.Foerderung
@@ -2623,6 +2641,8 @@ import AustrianLawLean.StmkFwG.Dienstpflicht
 import AustrianLawLean.StmkGO.Gemeinderat
 import AustrianLawLean.StmkGVBG.Dienstverhaeltnis
 import AustrianLawLean.StmkGVG.Genehmigung
+import AustrianLawLean.StmkGWO.Wahlrecht
+import AustrianLawLean.StmkGWO.Wahlvorschlag
 import AustrianLawLean.StmkJagdG.Jagdkarte
 import AustrianLawLean.StmkLBG.Angehoerige
 import AustrianLawLean.StmkLBG.Fristen

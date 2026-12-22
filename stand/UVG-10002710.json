@@ -146,7 +146,10 @@
       "dateien": [
         "AustrianLawLean/UVG/Hoehe.lean"
       ],
-      "notiz": "nur Abs 1 und 4 zitiert"
+      "notiz": "nur Abs 1 und 4 zitiert; NOR12033666: Fassung bis 31. 12. 2009, derselbe Satz in Abs 3",
+      "historisch": [
+        "NOR12033666"
+      ]
     },
     {
       "kurz": "UVG",
@@ -220,6 +223,20 @@
         "AustrianLawLean/Faelle/Unterhaltsvorschuss.lean"
       ],
       "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "UVG",
+      "gesetzesnummer": "10002710",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40279833",
+      "hash": "sha256:c51bba58f62367203812ae79d19a285a64637e6ca1fd6531b201531e913733d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/UVG/Hoehe.lean"
+      ],
+      "notiz": "nur Abs 1 (Inkrafttreten) zitiert"
     }
   ],
   "judikatur": [

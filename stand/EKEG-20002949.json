@@ -91,6 +91,20 @@
         "NOR40045370"
       ],
       "notiz": "Stammfassung NOR40045370 (Zwangsausgleich und Ausgleich statt Sanierungsplan) zum Vergleich zitiert, weil die Erläuterungen (124 BlgNR XXII. GP) zu ihr geschrieben sind."
+    },
+    {
+      "kurz": "EKEG",
+      "gesetzesnummer": "20002949",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40120155",
+      "hash": "sha256:8e8832d335eaa5c906baa413d7ff575a58363b59dbf0379d66717bf973dc08e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EKEG/Eigenkapitalersatz.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
     }
   ],
   "judikatur": [
