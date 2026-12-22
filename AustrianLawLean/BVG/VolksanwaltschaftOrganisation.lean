@@ -247,15 +247,18 @@ theorem dritte_partei_beispiele :
   decide
 
 /-- Art 148g Abs 2 Satz 2: Der Hauptausschuss erstellt seinen Gesamtvorschlag bei Anwesenheit von mindestens der Hälfte seiner
-    Mitglieder. Eine bestimmte Mehrheit nennt der Satz nicht.
+    Mitglieder. Eine bestimmte Mehrheit nennt der Satz nicht. Unmögliche Eingaben (kein Mitglied oder mehr Anwesende
+    als Mitglieder) ergeben `false`.
     @key art148g/abs2/satz2 -/
 def gesamtvorschlagBeschlussfaehig (mitgliederHauptausschuss anwesend : Nat) : Bool :=
-  decide (mitgliederHauptausschuss ≤ 2 * anwesend)
+  decide (0 < mitgliederHauptausschuss ∧ anwesend ≤ mitgliederHauptausschuss ∧ mitgliederHauptausschuss ≤ 2 * anwesend)
 
-/-- Beidseitig bei 30 und bei 31 Mitgliedern des Hauptausschusses. -/
+/-- Beidseitig bei 30 und bei 31 Mitgliedern des Hauptausschusses; unmögliche Eingaben ergeben `false`. -/
 theorem hauptausschuss_grenzen :
     gesamtvorschlagBeschlussfaehig 30 15 = true ∧ gesamtvorschlagBeschlussfaehig 30 14 = false ∧
-    gesamtvorschlagBeschlussfaehig 31 16 = true ∧ gesamtvorschlagBeschlussfaehig 31 15 = false := by
+    gesamtvorschlagBeschlussfaehig 31 16 = true ∧ gesamtvorschlagBeschlussfaehig 31 15 = false ∧
+    gesamtvorschlagBeschlussfaehig 30 30 = true ∧ gesamtvorschlagBeschlussfaehig 30 31 = false ∧
+    gesamtvorschlagBeschlussfaehig 0 0 = false ∧ gesamtvorschlagBeschlussfaehig 1 1 = true := by
   decide
 
 /-- Art 148g Abs 2 Satz 1: Die Mitglieder werden vom Nationalrat auf Grund eines Gesamtvorschlages des Hauptausschusses gewählt.

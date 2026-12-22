@@ -182,14 +182,14 @@ angemessenes Ersatzgrundstück, zwingender Grund, geringfügige Fälle) sind Par
 * @nicht-modelliert 10011324/p7/abs5/satz3: Beschluss über die Höhe des geschuldeten Betrags bei Streit: Verfahrensregel.
 * @nicht-modelliert 10011324/p7/abs5/satz4: Unterbrechung des Kündigungsverfahrens, wenn ein Verfahren nach § 5 Abs 3 anhängig ist: Verfahrensregel.
 * @nicht-modelliert 10011324/p12/abs3: Gleichstellung des Verhaltens besuchender Personen (lit b und c) mit dem des Unterpächters, wenn er die mögliche Abhilfe unterlässt: Wertung der „möglichen Abhilfe“.
-* @nicht-modelliert 10011324/p12/abs5: sinngemäße Anwendung von § 6 Abs 4 und § 7 Abs 1 und 4 auf Unterpachtverträge: Verweis auf nicht modellierte Regeln (siehe dort).
+* @nicht-modelliert 10011324/p12/abs5: sinngemäße Anwendung von § 6 Abs 4 und § 7 Abs 1 und 4 auf Unterpachtverträge: Die Übertragung auf die Unterpacht ist nicht modelliert.
 * @nicht-modelliert 10011324/p12/abs6/satz2: Kostenersatz des zahlenden Unterpächters (wie § 7 Abs 5 Satz 2).
 * @nicht-modelliert 10011324/p12/abs6/satz3: Beschluss über die Höhe des geschuldeten Betrags (wie § 7 Abs 5 Satz 3).
 * @nicht-modelliert 10011324/p12/abs6/satz4: Unterbrechung des Kündigungsverfahrens bei anhängigem Verfahren nach § 11 Abs 4: Verfahrensregel.
 * @nicht-modelliert 10011324/p15/abs1/satz2: Anerkennung des Eintritts durch den Generalpächter „längstens binnen einem weiteren Monat“: Der Beginn der Frist ist nach dem Wortlaut nicht eindeutig.
 * @nicht-modelliert 10011324/p15/abs1a: Ehegatten oder Lebensgefährten als gemeinsame Unterpächter: Der Überlebende setzt den Vertrag allein fort; das Modell kennt nur einen einzelnen Unterpächter.
 * @nicht-modelliert 10011324/p15/abs2: Wert der Aufwendungen, für die im Todeszeitpunkt ein Entschädigungsanspruch bestünde: Rechtsfolge der Höhe nach.
-* @nicht-modelliert 10011324/p17/t1/satz1: Unternehmer als Verpächter an Betriebsangehörige: welche Bestimmungen für den Pachtvertrag gelten („sinngemäß“), ist nicht im Einzelnen modelliert; Beginn und Ende des Dienstverhältnisses ist Eingabe.
+* @nicht-modelliert 10011324/p17/t1/satz1: Unternehmer als Verpächter an Betriebsangehörige: für den Pachtvertrag gelten während des Dienstverhältnisses die §§ 11 bis 14; ihre Anwendung auf diese Verträge ist nicht eigens modelliert; Beginn und Ende des Dienstverhältnisses ist Eingabe.
 * @nicht-modelliert 10011324/p17/t1/satz4: Bei Beendigung des Pachtverhältnisses ist § 16 (Entschädigung) anzuwenden: Verweis auf die Höhe der Entschädigung, nicht modelliert.
 * @nicht-modelliert 10011324/p15/abs4: Eintrittsrecht bei Eisenbahngrundstücken, beschränkt auf Bedienstete oder Versorgungsgenussbezieher des Eisenbahnunternehmens: Das Modell führt kein Eisenbahnunternehmen.
 
@@ -555,6 +555,7 @@ theorem frist_weit_zu_spaet :
     einem freien Tag nach der Regel `r`). `offen` nur, wenn das Ende auf einen Karfreitag fällt und dessen Notifikation offen ist.
     **Lesart:** Die Frist läuft ab der (eingeschriebenen) Mahnung; der Wortlaut („trotz einer [...] Mahnung [...] länger als
     drei Monate im Rückstande bleibt“) nennt den Beginn nicht ausdrücklich; die Lesart ab Fälligkeit rechnet `rueckstandUeberFristW`.
+    **Lesart:** „länger als“ ist hier als Handlungsfrist eingeordnet (die Zahlung ist vor Ablauf zu leisten), darum rückt ein Ende an einem freien Tag; ein reiner Zeitablauf würde nicht rücken.
     @key 10011324/p6/abs2/litd, 10011324/p12/abs2/lita -/
 def rueckstandUeberFrist (r : Fristende.Regel) (k : Fristende.Fristkalender) (mahnung stichtag : Datum) (monate : Nat) : Wertung :=
   Wertung.nicht ((fristEndeAb r k mahnung monate).rechtzeitig stichtag.toTag)
@@ -608,8 +609,8 @@ theorem rueckstand_samstag :
   decide
 
 /-- **§ 12 Abs 2 lit a gegen § 6 Abs 2 lit d:** Dauert der Rückstand eines Generalpächters länger als drei Monate, dann bei
-    gleicher Mahnung der eines Unterpächters erst recht länger als einen Monat; die Umkehrung gilt nicht. Hier als Beispiel für den Gegensatz (der
-    Satz für jedes Datum ist nicht bewiesen). -/
+    gleicher Mahnung der eines Unterpächters erst recht länger als einen Monat; die Umkehrung gilt nicht. Hier als Beispiel für den Gegensatz (für
+    jedes Datum: `KlGG.FristenAllaussagen.generalpaechter_ja_dann_unterpaechter_ja`). -/
 theorem rueckstandsfrist_beispiele :
     generalpaechterRueckstandUeberFrist .zivilrecht beispielKalender ⟨2027, 1, 15⟩ ⟨2027, 4, 16⟩ = .ja ∧
     unterpaechterRueckstandUeberFrist .zivilrecht beispielKalender ⟨2027, 1, 15⟩ ⟨2027, 4, 16⟩ = .ja ∧
@@ -681,7 +682,7 @@ inductive UnterpachtGrund where
 /-- § 12 Abs 4: Das Verhalten am Tag `verhalten` kann bei lit b und c nicht mehr herangezogen werden (`ja`), wenn bei einer
     Kündigung am Stichtag mehr als ein halbes Jahr verstrichen ist: Der Stichtag liegt nach dem Ende der Frist von sechs Monaten
     (`fristEndeAb`; die Kündigung ist die Handlung vor Ablauf, darum rückt ein Ende an einem freien Tag nach der Regel `r`; Lesart wie
-    in `rueckstandUeberFrist`). Bei den anderen Gründen gilt Abs 4 nicht (`nein`: nicht nach Abs 4 verfristet).
+    in `rueckstandUeberFrist`: „mehr als ein halbes Jahr verstrichen“ ist als Handlungsfrist für die Kündigung eingeordnet, nicht als reiner Zeitablauf). Bei den anderen Gründen gilt Abs 4 nicht (‚nein‘: nicht nach Abs 4 verfristet).
     @key 10011324/p12/abs4 -/
 def verhaltenVerfristet (g : UnterpachtGrund) (r : Fristende.Regel) (k : Fristende.Fristkalender) (verhalten stichtag : Datum) :
     Wertung :=

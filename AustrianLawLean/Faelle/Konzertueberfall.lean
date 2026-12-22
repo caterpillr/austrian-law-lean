@@ -60,7 +60,7 @@ Körperverletzung in `StGB.Delikte` (§§ 83, 84, 88 StGB), das Schmerzengeld in
 * Verfahren beim Bundesamt für Soziales und Behindertenwesen (§ 9), Sachverständigenbeweis, Beweismaß
   „mit Wahrscheinlichkeit“, Höhe des Verdienstentganges und der übrigen Leistungen (§§ 3 bis 7), die
   einkommensabhängige Zusatzleistung.
-* Krisenintervention (§ 4 Abs 5, § 4a) und deren Fristfreiheit, Handlungen vor dem 1. April 2013
+* Krisenintervention (§ 4a) und die Kosten psychotherapeutischer Behandlung (§ 4 Abs 5, ohne Frist nach § 10 Abs 1 Satz 4), Handlungen vor dem 1. April 2013
   (§ 16 Abs 13), die tatsächliche Höhe des zivilen Schmerzengeldes (Ermessen des Gerichts).
 * Dass im Strafverfahren ein Privatbeteiligtenanschluss zugleich das zivile Schmerzengeld sichert; die
   Folgen des Anschlusses für § 12 VOG im Einzelnen.
@@ -105,7 +105,8 @@ theorem nora_pauschale :
 /-- Der Antrag auf Verdienstentgang: Tat im Monat 0 (März 2026), Voraussetzungen ab Monat 1, Antrag im
     Monat 9 (Dezember 2026). -/
 def antrag : Antrag.Antrag :=
-  { leistung := .verdienstentgang, monatEreignis := 0, monatAntrag := 9, monatVoraussetzungen := 1 }
+  { leistung := .verdienstentgang, monatEreignis := 0, monatAntrag := 9, monatVoraussetzungen := 1,
+    kostenNach4Abs5 := false, tattag := ⟨2026, 3, 15⟩ }
 
 /-- Teil 3: Der Antrag im Monat 9 beginnt im Monat 1; im Monat 48 gestellt, erst im Monat 49; die Pauschale ist
     bei verspätetem Antrag nicht geregelt. -/
