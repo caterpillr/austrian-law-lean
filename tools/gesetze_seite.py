@@ -3,7 +3,8 @@
 
 Quellen (alles offline, nur Standardbibliothek):
 
-* `site/gesetze/liste.json`: die Gesetze mit Detailseite, das sind alle Bundesgesetze der Tabellen (Kürzel, Gesetzesnummer, Titel),
+* `site/gesetze/liste.json` und `site/gesetze/land/liste.json`: die Gesetze mit Detailseite, das sind die Bundes- und Landesgesetze der
+  Tabellen (Kürzel, Gesetzesnummer, Titel; bei Landesrecht auch das Land, Schlüssel (Land, Gesetzesnummer)),
 * `site/gesetze/<kürzel>.json`: Liste aller geltenden Dokumente mit Überschrift und Gliederung
   (`tools/gesetze_gliederung.py abholen`),
 * `stand.json`: welche Bestimmungen das Modell erfasst, mit Hash und Lean-Modulen,
@@ -101,8 +102,9 @@ def slug(text: str) -> str:
 
 
 def ris_url(nor: str) -> str:
-    """Wie `ris_url` in `site/build.py`: der Text des Dokuments im RIS."""
-    return f"https://www.ris.bka.gv.at/Dokumente/Bundesnormen/{nor}/{nor}.html"
+    """Wie `ris_url` in `site/build.py`: der Text des Dokuments im RIS (Bundes- oder Landesrecht)."""
+    art = "Bundesnormen" if nor.startswith("NOR") else "Landesnormen"
+    return f"https://www.ris.bka.gv.at/Dokumente/{art}/{nor}/{nor}.html"
 
 
 def balken(x: int, y: int) -> str:
@@ -174,6 +176,21 @@ def stellen_index(root: Path = ROOT) -> dict[tuple[str, str, str | None], list[i
                 idx.setdefault((gnr, basis, nor), [0, 0])[0 if t.art == "key" else 1] += 1
         _STELLEN[k] = idx
     return _STELLEN[k]
+
+
+def stellen_index_von(dateien: set[str], root: Path = ROOT) -> dict[tuple[str, str, str | None], list[int]]:
+    """Wie `stellen_index`, aber nur die Tags dieser Module. Für Landesgesetze: Ihre Gesetzesnummern kommen in mehreren Ländern (und
+    im Bund) vor, ein Schlüssel ohne Dokumentnummer meint darum nur die Module, die diese Norm zitieren."""
+    idx: dict[tuple[str, str, str | None], list[int]] = {}
+    for datei in sorted(dateien):
+        if not (root / datei).is_file():
+            continue
+        tags, _ = stellen.tags_lesen(root / datei)
+        for t in tags:
+            gnr, pid = t.schluessel.split("/")[:2]
+            basis, nor = saetze.pid_teile(pid)
+            idx.setdefault((gnr, basis, nor), [0, 0])[0 if t.art == "key" else 1] += 1
+    return idx
 
 
 def status_von(d: dict, norm: dict | None, gnr: str, index: dict[tuple[str, str, str | None], list[int]],
@@ -282,7 +299,7 @@ def gliederung_bauen(eintraege: list[dict]) -> Knoten:
                     continue          # Überschrift mitten in den Anhängen („Personenbezogene Bezeichnungen“)
                 aktuell = wurzel      # eine echte Einheit nach den Anhängen
             if rang is None:
-                if letzter is not None:   # weitere Zeile derselben Überschrift
+                if letzter is not None and typ != "gpunkt":   # weitere Zeile derselben Überschrift
                     if text.lower().rstrip(".") not in ("des", "bürgerlichen gesetzbuches"):  # Zeilen von „Dritter Theil des …“
                         letzter.titel = f"{letzter.titel} {text}".strip()
                     continue
@@ -291,7 +308,7 @@ def gliederung_bauen(eintraege: list[dict]) -> Knoten:
                 # unterhalb der offenen Einheit (UGB § 115: „Geschäftsführung durch mehrere Gesellschafter;“ im Zweiten Titel)
                 if aktuell.rang >= PUNKT_RANG:
                     rang = aktuell.rang
-                elif typ == "g1min" and aktuell.eltern is not None:
+                elif typ in ("g1min", "gpunkt") and aktuell.eltern is not None:
                     rang = PUNKT_RANG
                 else:
                     rang = 1
@@ -643,10 +660,10 @@ def ergaenzen(stand_map: dict[str, dict], eintraege: list[dict], gnr: str, index
     return aus
 
 
-def gesetz_seitenname(kurz: str) -> str:
+def gesetz_seitenname(kurz: str, land: str | None = None) -> str:
     """Name der Seite eines Gesetzes unter `gesetze/`: Kurzname klein, ASCII, Bindestriche („EStG 1988“ → „estg-1988“,
-    „AÜG“ → „aueg“); siehe `gesetze_gliederung.seitenname`."""
-    return gg.seitenname(kurz)
+    „AÜG“ → „aueg“), bei Landesrecht mit dem Land davor („wien-wr-bo“); siehe `gesetze_gliederung.seitenname`."""
+    return gg.seitenname(kurz) if land is None else gg.land_seitenname(land, kurz)
 
 
 # --- Seite je Gesetz -----------------------------------------------------------------------------------
@@ -654,12 +671,20 @@ def gesetz_seitenname(kurz: str) -> str:
 
 def gesetz_seiten(g: dict, stand: dict, daten: dict, index: dict | None = None,
                   ziele: dict[str, dict] | None = None) -> tuple[list[dict], dict]:
-    """Erzeugt die Seiten eines Gesetzes. Ergebnis: (Seiten als {rel_url, titel, md, tiefe}, Zahlen für die Tabelle).
+    """Erzeugt die Seiten eines Gesetzes (`g` mit `land`: Landesgesetz). Ergebnis: (Seiten als {rel_url, titel, md, tiefe}, Zahlen für die Tabelle).
     `index` sind die Tags der Module (`stellen_index`), `ziele` die Seiten der Fälle, Fragen usw. (`module_daten`)."""
-    kurz, slg = g["kurz"], gesetz_seitenname(g["kurz"])
+    land = g.get("land")
+    kurz, slg = g["kurz"], gesetz_seitenname(g["kurz"], land)
+    ris_kreis = "Bundesnormen" if land is None else LAND_KREIS[land]
     eintraege = daten["eintraege"]
-    normen = [n for n in stand["normen"] if n["gesetzesnummer"] == g["gesetzesnummer"] and not n.get("land")]
+    # Landesgesetze nennen ihr Bundesland (Titel, Überschrift, Suche) und führen über die Brotkrume auf die Seite ihres Landesrechts
+    name = kurz if land is None else f"{kurz} ({land})"
+    oben = None if land is None else {"href": f"gesetze/sachgebiet/{landesrecht_id(land)}.html", "name": f"Landesrecht {land}"}
+    krume = "" if oben is None else f' · <a href="{oben["href"]}">← {e(oben["name"])}</a>'
+    normen = [n for n in stand["normen"] if n["gesetzesnummer"] == g["gesetzesnummer"] and (n.get("land") or None) == land]
     roh, ausserhalb = zuordnen(eintraege, normen)
+    if land is not None:
+        index = stellen_index_von({d for n in normen for d in n.get("dateien") or []})
     index = index if index is not None else stellen_index()
     zeilen_nor = {d["nor"]: d for d in eintraege}
     nachfolger = nachfolger_zuordnen(normen, zeilen_nor)
@@ -688,8 +713,8 @@ def gesetz_seiten(g: dict, stand: dict, daten: dict, index: dict | None = None,
         n_s = len(s.zeilen)
         x_s = sum(1 for d in s.zeilen if erfasst_ist_d(d, stand_map))
         pfad = " › ".join(k.name for k in s.knoten.pfad()) or s.knoten.name
-        titel = f"{kurz}: {pfad}{s.titel_zusatz}"
-        md = (f'<p class="quelle"><a href="gesetze.html">← Gesetze</a> · <a href="gesetze/{slg}.html">← {e(kurz)}</a></p>\n\n'
+        titel = f"{name}: {pfad}{s.titel_zusatz}"
+        md = (f'<p class="quelle"><a href="gesetze.html">← Gesetze</a>{krume} · <a href="gesetze/{slg}.html">← {e(kurz)}</a></p>\n\n'
               f"# {e(titel)}\n\n"
               f'<p class="gz">{balken(x_s, n_s)} {zaehlung(x_s, n_s)}. Fassung vom {e(daten["stand"])}; '
               f'<a href="gesetze/{slg}.html">Gliederung und Anteile</a>.</p>\n\n'
@@ -781,10 +806,10 @@ def gesetz_seiten(g: dict, stand: dict, daten: dict, index: dict | None = None,
                   "status": status_ausserhalb(n, g["gesetzesnummer"], index), "hinweis": notiz_kurz(n),
                   "zusatz": hinweis_daten(n, nachfolger.get(n["dokumentnummer"]), zeilen_nor, seite_der),
                   "module": module_daten(n["dateien"], ziele)} for n in ausserhalb]
-    md = [f'<p class="quelle"><a href="gesetze.html">← Gesetze</a></p>\n',
-          f"# {e(kurz)}: {e(g['titel'])}\n",
+    md = [f'<p class="quelle"><a href="gesetze.html">← Gesetze</a>{krume}</p>\n',
+          f"# {e(name)}: {e(g['titel'])}\n",
           f'<p class="gz">{balken(erfasst, gesamt)} <b>{zaehlung(erfasst, gesamt)}</b>. Fassung vom {e(daten["stand"])}. '
-          f'Gesetz im RIS: <a class="ris" href="{RIS_GESETZ.format(kreis="Bundesnormen", nr=g["gesetzesnummer"])}">'
+          f'Gesetz im RIS: <a class="ris" href="{RIS_GESETZ.format(kreis=ris_kreis, nr=g["gesetzesnummer"])}">'
           f'Gesetzesnummer {e(g["gesetzesnummer"])}</a>.</p>\n',
           "Gezählt wird jede geltende Bestimmung (ein Dokument des RIS: Paragraph, Artikel, Anlage, auch der Kopf „§ 0“ mit dem "
           "Titel), wie auf der [Karte](karte.html). **Erfasst** heißt: Der Paragraph steht in `stand.json` mit Hash (eine Bestimmung "
@@ -805,16 +830,16 @@ def gesetz_seiten(g: dict, stand: dict, daten: dict, index: dict | None = None,
             f'<td>{e(a["hinweis"])}{hinweis_html(a["zusatz"])}</td><td>{modul_zelle(a["module"])}</td></tr>' for a in aus_daten)
         md.append(legende_html() + '<div class="table-wrap"><table class="gesetze"><thead><tr><th>§ / Art.</th><th>Status</th>'
                   f"<th>Hinweis</th><th>Lean-Module</th></tr></thead><tbody>{reihen}</tbody></table></div>\n")
-    out.insert(0, {"rel_url": f"gesetze/{slg}.html", "titel": f"{kurz}: {g['titel']}", "md": "\n".join(md), "tiefe": 1})
+    out.insert(0, {"rel_url": f"gesetze/{slg}.html", "titel": f"{name}: {g['titel']}", "md": "\n".join(md), "tiefe": 1})
     # Dieselbe Seite und ihre Einheiten als Daten für den Bau mit Astro (web/src/pages/gesetze/, konzepte/astro-umstieg.md U3)
     daten_astro = {"id": slg, "pfad": f"gesetze/{slg}.html", "kurz": kurz, "titel": g["titel"],
-                   "gesetzesnummer": g["gesetzesnummer"], "fassung": daten["stand"], "x": erfasst, "n": gesamt,
-                   "ris": RIS_GESETZ.format(kreis="Bundesnormen", nr=g["gesetzesnummer"]), "gliederung": punkte,
+                   "gesetzesnummer": g["gesetzesnummer"], "fassung": daten["stand"], **({} if oben is None else {"land": land, "oben": oben}), "x": erfasst, "n": gesamt,
+                   "ris": RIS_GESETZ.format(kreis=ris_kreis, nr=g["gesetzesnummer"]), "gliederung": punkte,
                    "ausserhalb": aus_daten,
                    "einheiten": einheiten}
     if ganz:   # kleines Gesetz: statt der Gliederung die Tabelle aller Bestimmungen (Astro: `tabelle`)
         daten_astro["tabelle"] = tabelle_daten(seiten[0], stand_map)
-    zahlen = {"kurz": kurz, "gesetzesnummer": g["gesetzesnummer"], "titel": g["titel"], "gesamt": gesamt,
+    zahlen = {"kurz": kurz, "land": land, "gesetzesnummer": g["gesetzesnummer"], "titel": g["titel"], "gesamt": gesamt,
               "erfasst": erfasst, "ausserhalb": len(ausserhalb), "seiten": len(seiten),
               "stand_map": stand_map, "rel_url": f"gesetze/{slg}.html", "daten": daten_astro}
     return out, zahlen
@@ -907,7 +932,7 @@ def systematik_satz() -> str:
             f'des RIS (abgerufen am {SYSTEMATIK_DATEN["abgerufen"]}); jedes Gesetz steht dort, wo sein RIS-Index es einordnet.')
 
 
-def alle_gesetze(stand: dict, umfang: dict, detail: dict[str, dict],
+def alle_gesetze(stand: dict, umfang: dict, detail: dict[tuple[str, str], dict],
                  indizes_map: dict[tuple, list[str] | None] | None = None) -> tuple[list[dict], int]:
     """Alle Gesetze, aus denen `stand/` etwas führt, mit der Zahl der Dokumente im RIS (`site/umfang.json`).
     Ergebnis: (Zeilen, Zahl der Normen ohne Gesetz in der geltenden Fassung des RIS)."""
@@ -928,7 +953,7 @@ def alle_gesetze(stand: dict, umfang: dict, detail: dict[str, dict],
         r = im_ris[(kreis, nr)]
         gesamt = r["dokumente"]
         x = min(len(z["nors"]), gesamt)
-        d = detail.get(nr) if kreis == "Bund" else None
+        d = detail.get((kreis, nr))
         if d:
             x, gesamt = d["erfasst"], d["gesamt"]
         land_key = None if kreis == "Bund" else kreis
@@ -1127,14 +1152,18 @@ def baue(root: Path = ROOT, ziele: dict[str, dict] | None = None) -> tuple[str, 
     seiten: list[dict] = []
     detail: list[dict] = []
     index = stellen_index(root)
-    for g in liste:
-        fehler = gg.pruefe(g["kurz"], verz, root / "site" / "umfang.json")
+    normen_je: dict[tuple[str | None, str], list[dict]] = {}   # `gesetz_seiten` sucht sonst je Gesetz alle Normen durch
+    for n in stand["normen"]:
+        normen_je.setdefault((n.get("land") or None, n["gesetzesnummer"]), []).append(n)
+    for g in liste + gg.land_liste(verz):
+        land = g.get("land")
+        fehler = gg.pruefe(g["kurz"], verz, root / "site" / "umfang.json", land)
         if fehler:
             raise ValueError("; ".join(fehler))
-        s, z = gesetz_seiten(g, stand, gg.laden(g["kurz"], verz), index, ziele)
+        s, z = gesetz_seiten(g, {"normen": normen_je.get((land, g["gesetzesnummer"]), [])}, gg.laden(g["kurz"], verz, land), index, ziele)
         seiten += s
         detail.append(z)
-    zeilen, ausserhalb = alle_gesetze(stand, umfang, {d["gesetzesnummer"]: d for d in detail}, stand_daten.indizes(root))
+    zeilen, ausserhalb = alle_gesetze(stand, umfang, {(d["land"] or "Bund", d["gesetzesnummer"]): d for d in detail}, stand_daten.indizes(root))
     # Gruppen gleichartiger kleiner Gesetze (site/gesetzesgruppen.json): je Gruppe eine Zeile mit Link auf ihre Seite; ihre
     # Mitglieder ohne Lean-Modul stehen nicht mehr einzeln in der Liste (AGENTS.md 3b)
     gruppen, gruppiert = gesetzesgruppen.uebersicht(root)

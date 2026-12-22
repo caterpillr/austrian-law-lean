@@ -17,10 +17,10 @@ export const getStaticPaths = (async () =>
 ) satisfies GetStaticPaths;
 
 const { g } = Astro.props;
-const titel = `${g.kurz}: ${g.titel}`;
+const titel = `${g.kurz}${g.land ? ` (${g.land})` : ''}: ${g.titel}`;
 ---
 <Seite titel={titel} aktuell="gesetze.html">
-<p class="quelle"><a href={ziel('gesetze.html')}>← Gesetze</a></p>
+<p class="quelle"><a href={ziel('gesetze.html')}>← Gesetze</a>{g.oben && <> · <a href={ziel(g.oben.href)}>← {g.oben.name}</a></>}</p>
 <h1 id={anker(titel)}>{titel}</h1>
 <p class="gz"><Balken x={g.x} n={g.n} /> <b>{zahl(g.x)} von {zahl(g.n)} Paragraphen erfasst ({prozent(g.x, g.n)})</b>. Fassung vom {g.fassung}. Gesetz im RIS: <a class="ris" href={g.ris}>Gesetzesnummer {g.gesetzesnummer}</a>.</p>
 <p>Gezählt wird jede geltende Bestimmung (ein Dokument des RIS: Paragraph, Artikel, Anlage, auch der Kopf „§ 0“ mit dem Titel), wie auf der <a href={ziel('karte.html')}>Karte</a>. <strong>Erfasst</strong> heißt: Der Paragraph steht in <code>stand.json</code> mit Hash (eine Bestimmung ohne Normtext, etwa der Kopf „§ 0“, mit dem Vermerk dazu), und mindestens ein Lean-Modul zitiert ihn. Das sagt nichts über die Qualität; ob dazu eine Definition oder ein Satz steht, zeigt das verlinkte Modul. Die Überschriften und die Gliederung stammen aus dem RIS (<code>tools/gesetze_gliederung.py</code>).</p>
