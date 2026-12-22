@@ -648,8 +648,8 @@ inductive Einzelakt where
 
 /-- Die Gebühr eines Einzelakts bei der Bemessungsgrundlage *b* (§§ 14 bis 18, 22), je auf volle 10 Cent aufgerundet
     (§ 11). Bei einem Hof wird zweimal gerundet: erst die 75 vH nach § 14 Abs 2, dann der Hundertsatz oder das Doppelte davon
-    (**Lesart**: auch die Gebühr „nach dem § 14“ ist ein nach § 11 gerundeter Gebührenbetrag); einmal gerundet käme weniger
-    heraus (`hof_rundung_lesarten`). -/
+    (**Lesart**: auch die Gebühr „nach dem § 14“ ist ein nach § 11 gerundeter Gebührenbetrag); einmal gerundet kann weniger
+    herauskommen (Beispiel `hof_rundung_lesarten`). -/
 def einzelgebuehr (st : Stand) (hof : Bool) (b : Nat) : Einzelakt → Nat
   | .todesfallaufnahme => tarif14 st hof b
   | .sperre => 2 * tarif14 st hof b
@@ -767,9 +767,10 @@ theorem einzelakte_beispiel :
 /-- § 19 GKTG: Mehrere Amtshandlungen der §§ 14 bis 17 eines Notars im Zuge des Verfahrens nach § 13 Abs 1 kosten zusammen
     höchstens die Gebühr nach § 13 (vorbehaltlich § 5, nicht modelliert). Für Akte außerhalb der §§ 14 bis 17 (§§ 18, 22)
     gilt § 19 nach der **Lesart** des Modells nicht (§ 19 Satz 1 sagt „im Zuge eines Verlassenschaftsverfahrens gemäß § 13 Abs. 1 mehrere
-    Amtshandlungen“, die Einschränkung auf die §§ 14 bis 17 steht nicht im Wortlaut); `none` heißt hier „das Modell sagt es nicht“. -/
+    Amtshandlungen“, die Einschränkung auf die §§ 14 bis 17 steht nicht im Wortlaut); `none` heißt hier „das Modell sagt es nicht“.
+    Steht eine verbundene Schätzung ohne Inventar in der Liste, ist das Ergebnis ebenfalls `none` (unvollständige Eingabe). -/
 def gesamt (st : Stand) (hof : Bool) (b : Nat) (akte : List Einzelakt) : Option Nat :=
-  if akte.all nach14bis17 then some (min ((akte.map (einzelgebuehr st hof b)).sum) (tarif13 st hof b)) else none
+  if akte.all nach14bis17 && (!akte.contains .schaetzungZumInventar || akte.contains .inventar) then some (min ((akte.map (einzelgebuehr st hof b)).sum) (tarif13 st hof b)) else none
 
 /-- § 19, ausgewiesen: Wo § 19 gilt, ist die Summe durch die Gebühr nach § 13 begrenzt (folgt aus der Definition mit dem
     Minimum). -/
@@ -821,11 +822,11 @@ theorem hof_beispiel :
     einzelgebuehr .vo2023 true 25000000 .inventar = 152580 ∧ einzelgebuehr .vo2023 false 25000000 .inventar = 158970 := by
   decide
 
-/-- **§ 17 letzter Halbsatz:** Eine mit dem Inventar verbundene Schätzung erhöht die Summe der Gebühren nicht, für jede
-    Liste von Akten, jeden Stand, mit und ohne Hof. Dass sie verbunden ist, sagt die Wahl des Akts. -/
-theorem verbundene_schaetzung_ohne_gebuehr (st : Stand) (hof : Bool) (b : Nat) (akte : List Einzelakt) :
-    gesamt st hof b (.schaetzungZumInventar :: akte) = gesamt st hof b akte := by
-  simp [gesamt, nach14bis17, einzelgebuehr]
+/-- **§ 17 letzter Halbsatz:** Neben dem Inventar erhöht eine mit ihm verbundene Schätzung die Summe der Gebühren nicht, für
+    jede Liste von Akten mit Inventar, jeden Stand, mit und ohne Hof. Dass sie verbunden ist, sagt die Wahl des Akts. -/
+theorem verbundene_schaetzung_ohne_gebuehr (st : Stand) (hof : Bool) (b : Nat) (akte : List Einzelakt)
+    (h : Einzelakt.inventar ∈ akte) : gesamt st hof b (.schaetzungZumInventar :: akte) = gesamt st hof b akte := by
+  simp [gesamt, nach14bis17, einzelgebuehr, h]
 
 /-- Inventar mit verbundener Schätzung (2023, 250 000 Euro, kein Hof) kostet 1 589,70 Euro wie das Inventar allein; eine
     nicht verbundene Schätzung kommt mit 1 192,30 Euro dazu. -/
@@ -836,7 +837,9 @@ theorem verbundene_schaetzung_beispiel :
     zuschlag21 .vo2023 false 25000000 .schaetzungZumInventar = none := by decide
 
 example : gesamt .vo2023 false 25000000 [.schaetzungZumInventar, .inventar] = gesamt .vo2023 false 25000000 [.inventar] :=
-  verbundene_schaetzung_ohne_gebuehr _ _ _ _
+  verbundene_schaetzung_ohne_gebuehr _ _ _ _ (by decide)
+
+example : gesamt .vo2023 false 25000000 [.schaetzungZumInventar] = none := by decide
 
 /-- **Zwei Lesarten zu „im Regelfall“ beim Hof (2023, 250 000 Euro):** Kürzung um § 14 Abs 2 (Modell): 3 083,10 Euro;
     um § 14 Abs 1: 2 839,40 Euro. -/
