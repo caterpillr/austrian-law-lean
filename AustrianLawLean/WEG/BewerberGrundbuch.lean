@@ -68,7 +68,9 @@ Nicht übernommen:
 ## Spannungen
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
-* § 40 Abs 4 Satz 3 Z 3: ‚bis zum angemerkten Betrag‘ wird auf die Pfandrechte im Rang der vorbehaltenen Verpfändung zusammen bezogen.
+* § 40 Abs 4 Satz 3 Z 3: ‚bis zum angemerkten Betrag‘ wird auf die Pfandrechte im Rang der vorbehaltenen Verpfändung zusammen bezogen. Ohne Vorrang der
+  Verpfändungsanmerkung ist nichts ausgenommen; ob der Rest zu löschen ist, folgt § 57 Abs 1 GBG (RS0060997, RS0061019).
+* § 40 Abs 2 Satz 4: ‚Rang wahrend‘ wird als Fortbestand der Einlaufzahl der ursprünglichen Anmerkung gelesen.
 * § 40 Abs 5 Satz 2: ‚vor den in Abs. 4 genannten Eintragungen‘ wird als zeitlich vor der Einverleibung im Rang der Anmerkung gelesen; nach ihr sagt der Satz nichts.
 * § 41 Abs 2 sagt ‚die nach Köpfen berechnete Mehrheit der Wohnungseigentumsbewerber‘; gerechnet als mehr als die Hälfte aller Bewerber.
 * § 42 Abs 2 Z 1: Wie viele Köpfe oder Stimmen der Treuhänder in § 41 Abs 2 hat, sagt der Text nicht.
@@ -76,7 +78,7 @@ Nicht übernommen:
 ## Befunde
 
 * **Anmerkungen (`vorbehalt40_beispiele`, `anmerkung40_beispiele`, `uebertragung40_beispiele`).**
-* **Rang und Löschung (`rang40_beispiele`, `vorbehaltBetraege_beispiele`, `zuLoeschen40_beispiele`, `loeschungSchutz_beispiele`).**
+* **Rang und Löschung (`rang40_beispiele`, `vorbehaltBetraege_beispiele`, `nichtAusgenommen40_beispiele`, `zuLoeschen40_beispiele`, `loeschungSchutz_beispiele`).**
 * **Nachfinanzierung (`zustimmung41_beispiele`, `mehrheit41_beispiele`).**
 * **Rangordnung (`rangordnung42_beispiele`, `treuhaender_beispiele`, `loeschung42_beispiele`).**
 
@@ -84,7 +86,7 @@ Nicht übernommen:
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 70 Mutanten, 67 gültig, 67 getötet, 0 überlebt, 3 ungültig. Ohne brechenden Mutanten nur die Sätze über unerhebliche Umstände.
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 81 Mutanten, 75 gültig, 74 getötet, 1 überlebt (gleichwertig: Operanden von ‚und‘ vertauscht), 6 ungültig. Ohne brechenden Mutanten nur die Sätze über unerhebliche Umstände.
 
 ## Nicht modelliert
 
@@ -121,33 +123,35 @@ structure Antrag40 where
   /-- Zustimmung des alleinigen Eigentümers oder aller (anderen) Miteigentümer. -/
   zustimmungAller : Bool
   bewerberAngefuehrt : Bool
-  /-- Das Objekt ist objektivierbar bezeichnet, etwa durch Bauplan (RS0109567). -/
-  objektBestimmt : Bool
+  /-- Das Objekt ist objektivierbar bezeichnet, etwa durch Bauplan (RS0109567; Wertung). -/
+  objektBestimmt : Wertung
   /-- Die Zustimmungserklärungen sind öffentlich beglaubigt (nicht nötig). -/
   zustimmungBeglaubigt : Bool
   /-- Der Bewerber ist schon schlichter Miteigentümer (RS0127718: hindert nicht). -/
   bewerberSchlichterMiteigentuemer : Bool
 
-/-- § 40 Abs 2 Satz 1 bis 3 mit RS0109567: Ist die Zusage anzumerken? Antrag, gegebenenfalls Zustimmung, Bewerber und Objekt.
+/-- § 40 Abs 2 Satz 1 bis 3 mit RS0109567: Ist die Zusage anzumerken? Antrag, gegebenenfalls Zustimmung, Bewerber und Objekt. Ob das Objekt objektivierbar
+    bezeichnet ist, ist Wertung; ist sie offen, ist das Ergebnis offen.
 
     @key p40/abs2/satz1
     @key p40/abs2/satz2
     @key p40/abs2/satz3 -/
-def anmerkung40 (a : Antrag40) : Bool :=
-  a.berechtigterAntrag && (a.organisatorAlleinEigentuemer || a.zustimmungAller) && a.bewerberAngefuehrt && a.objektBestimmt
+def anmerkung40 (a : Antrag40) : Wertung :=
+  if a.berechtigterAntrag && (a.organisatorAlleinEigentuemer || a.zustimmungAller) && a.bewerberAngefuehrt then a.objektBestimmt else .nein
 
 /-- Vollständiger Antrag bei fremdem Eigentum. -/
 def musterAntrag40 : Antrag40 :=
   { berechtigterAntrag := true, organisatorAlleinEigentuemer := false, zustimmungAller := true, bewerberAngefuehrt := true,
-    objektBestimmt := true, zustimmungBeglaubigt := false, bewerberSchlichterMiteigentuemer := false }
+    objektBestimmt := .ja, zustimmungBeglaubigt := false, bewerberSchlichterMiteigentuemer := false }
 
 /-- Jede Voraussetzung; Beglaubigung nicht; alleiniger Organisator braucht keine Zustimmung. -/
 theorem anmerkung40_beispiele :
-    anmerkung40 musterAntrag40 = true ∧ anmerkung40 { musterAntrag40 with berechtigterAntrag := false } = false ∧
-    anmerkung40 { musterAntrag40 with zustimmungAller := false } = false ∧
-    anmerkung40 { musterAntrag40 with zustimmungAller := false, organisatorAlleinEigentuemer := true } = true ∧
-    anmerkung40 { musterAntrag40 with bewerberAngefuehrt := false } = false ∧
-    anmerkung40 { musterAntrag40 with objektBestimmt := false } = false := by decide
+    anmerkung40 musterAntrag40 = .ja ∧ anmerkung40 { musterAntrag40 with berechtigterAntrag := false } = .nein ∧
+    anmerkung40 { musterAntrag40 with zustimmungAller := false } = .nein ∧
+    anmerkung40 { musterAntrag40 with zustimmungAller := false, organisatorAlleinEigentuemer := true } = .ja ∧
+    anmerkung40 { musterAntrag40 with bewerberAngefuehrt := false } = .nein ∧
+    anmerkung40 { musterAntrag40 with objektBestimmt := .nein } = .nein ∧
+    anmerkung40 { musterAntrag40 with objektBestimmt := .offen } = .offen := by decide
 
 /-- § 40 Abs 2 Satz 2: Eine öffentliche Beglaubigung der Zustimmungen ist nicht nötig. -/
 theorem anmerkung40_ohne_beglaubigung (a : Antrag40) :
@@ -171,10 +175,16 @@ structure Uebertragung40 where
     @key p40/abs2/satz4 -/
 def uebertragungAnzumerken (u : Uebertragung40) : Bool := u.rechtsgeschaeftOderTodesfall && u.antragEines && u.zustimmungAnderer
 
+/-- § 40 Abs 2 Satz 4 („mit Rang wahrender Wirkung“): Der Rang der übertragenen Anmerkung bleibt der der ursprünglichen Anmerkung (Einlaufzahl
+    `rangAnmerkung`); ohne wirksame Übertragung gibt es für den Erwerber keinen. -/
+def rangNachUebertragung (u : Uebertragung40) (rangAnmerkung : Nat) : Option Nat :=
+  if uebertragungAnzumerken u then some rangAnmerkung else none
+
 /-- Titel, Antrag und Zustimmung. -/
 theorem uebertragung40_beispiele :
     uebertragungAnzumerken ⟨true, true, true, false⟩ = true ∧ uebertragungAnzumerken ⟨false, true, true, false⟩ = false ∧
-    uebertragungAnzumerken ⟨true, false, true, false⟩ = false ∧ uebertragungAnzumerken ⟨true, true, false, true⟩ = false := by decide
+    uebertragungAnzumerken ⟨true, false, true, false⟩ = false ∧ uebertragungAnzumerken ⟨true, true, false, true⟩ = false ∧
+    rangNachUebertragung ⟨true, true, true, false⟩ 7 = some 7 ∧ rangNachUebertragung ⟨true, true, false, false⟩ 7 = none := by decide
 
 /-- RS0118477: Die Aufsandungserklärung ändert nichts. -/
 theorem aufsandung_unerheblich (u : Uebertragung40) :
@@ -221,40 +231,55 @@ theorem vorbehaltBetraege_beispiele :
     vorbehaltBetraege 100 [60, 60, 10] = [60, 40, 0] ∧ vorbehaltBetraege 100 [30] = [30] ∧ vorbehaltBetraege 0 [30] = [0] := by
   decide
 
+/-- § 40 Abs 4 Z 3: Was von den Pfandrechten im Rang der Verpfändungsanmerkung nicht ausgenommen ist, je Pfandrecht: ging die Verpfändungsanmerkung der
+    Einräumungsanmerkung im Rang vor (`vorbehaltVorging`), nur der Teil über dem angemerkten Betrag (der Reihe nach verbraucht, `vorbehaltBetraege`), sonst
+    alles. -/
+def nichtAusgenommen40 (vorbehaltVorging : Bool) (grenze : Nat) (betraege : List Nat) : List Nat :=
+  if vorbehaltVorging then List.zipWith (· - ·) betraege (vorbehaltBetraege grenze betraege) else betraege
+
+/-- Ausgenommen nur bei Vorrang und nur bis zum angemerkten Betrag. -/
+theorem nichtAusgenommen40_beispiele :
+    nichtAusgenommen40 true 100 [60, 60, 10] = [0, 20, 10] ∧ nichtAusgenommen40 true 100 [30] = [0] ∧
+    nichtAusgenommen40 false 100 [60, 60] = [60, 60] := by decide
+
 /-- Eine Eintragung nach § 40 Abs 4. -/
 inductive Zwischeneintragung40 where
   /-- Veräußerungsverbot nach Wohnbauförderungsrecht (Z 1). -/
   | verbotWohnbaufoerderung
   /-- Vom Bewerber übernommene Eintragung (Z 2). -/
   | uebernommen
-  /-- Pfandrecht im Rang einer vorgehenden Verpfändungsanmerkung (Z 3). -/
-  | pfandrechtImVorbehalt
+  /-- Pfandrecht im Rang einer Verpfändungsanmerkung (Z 3); `nichtAusgenommen` ist der Betrag daraus (`nichtAusgenommen40`). -/
+  | pfandrechtImVorbehalt (nichtAusgenommen : Nat)
   | sonstige
   deriving DecidableEq, Repr
 
 /-- § 40 Abs 4 Satz 2 und 3 mit § 57 Abs 1 GBG und RS0060997, RS0061019, RS0112058: Zu löschen ist eine Eintragung nach der Anmerkung, die nicht ausgenommen ist
-    und die Rechte beeinträchtigt. Ein Recht, das der Anmerkung im Rang vorgeht, bleibt; ebenso, was ohne Zustimmung erwirkbar gewesen wäre (Wertung).
+    und die Rechte beeinträchtigt. Ein Recht, das der Anmerkung im Rang vorgeht, bleibt; ebenso, was ohne Zustimmung erwirkbar gewesen wäre
+    (`ohneZustimmungErwirkbar`, Wertung), und was die Rechte des Erwerbers nicht beeinträchtigt (`beeintraechtigt`, Wertung, RS0060997). Bei einem
+    Pfandrecht nach Z 3 ist nur der nicht ausgenommene Betrag zu löschen; `rangEintrag` ist dessen Einlaufzahl, nicht der gewahrte Rang.
 
     @key p40/abs4/satz2
     @key p40/abs4/satz3
     @key p40/abs4/z1
     @key p40/abs4/z2
     @key p40/abs4/z3 -/
-def zuLoeschen40 (rangAnmerkung rangEintrag : Nat) (art : Zwischeneintragung40) (ohneZustimmungErwirkbar : Wertung) : Wertung :=
+def zuLoeschen40 (rangAnmerkung rangEintrag : Nat) (art : Zwischeneintragung40) (ohneZustimmungErwirkbar beeintraechtigt : Wertung) : Wertung :=
   if !GBG.Rangordnung.geht_vor rangAnmerkung rangEintrag then .nein
-  else match art with
-    | .sonstige => match ohneZustimmungErwirkbar with
-      | .ja => .nein
-      | .nein => .ja
-      | .offen => .offen
+  else
+    let nach57 := Wertung.und (Wertung.nicht ohneZustimmungErwirkbar) beeintraechtigt
+    match art with
+    | .sonstige => nach57
+    | .pfandrechtImVorbehalt rest => if rest = 0 then .nein else nach57
     | _ => .nein
 
-/-- Nur spätere, nicht ausgenommene. -/
+/-- Nur spätere, beeinträchtigende, nicht ausgenommene; beim Pfandrecht nach Z 3 nur, wenn etwas über dem angemerkten Betrag liegt. -/
 theorem zuLoeschen40_beispiele :
-    zuLoeschen40 10 20 .sonstige .nein = .ja ∧ zuLoeschen40 10 5 .sonstige .nein = .nein ∧ zuLoeschen40 10 10 .sonstige .nein = .nein ∧
-    zuLoeschen40 10 20 .sonstige .ja = .nein ∧ zuLoeschen40 10 20 .sonstige .offen = .offen ∧
-    zuLoeschen40 10 20 .verbotWohnbaufoerderung .nein = .nein ∧ zuLoeschen40 10 20 .uebernommen .nein = .nein ∧
-    zuLoeschen40 10 20 .pfandrechtImVorbehalt .nein = .nein := by decide
+    zuLoeschen40 10 20 .sonstige .nein .ja = .ja ∧ zuLoeschen40 10 5 .sonstige .nein .ja = .nein ∧ zuLoeschen40 10 10 .sonstige .nein .ja = .nein ∧
+    zuLoeschen40 10 20 .sonstige .ja .ja = .nein ∧ zuLoeschen40 10 20 .sonstige .offen .ja = .offen ∧
+    zuLoeschen40 10 20 .sonstige .nein .nein = .nein ∧ zuLoeschen40 10 20 .sonstige .nein .offen = .offen ∧
+    zuLoeschen40 10 20 .verbotWohnbaufoerderung .nein .ja = .nein ∧ zuLoeschen40 10 20 .uebernommen .nein .ja = .nein ∧
+    zuLoeschen40 10 20 (.pfandrechtImVorbehalt 0) .nein .ja = .nein ∧ zuLoeschen40 10 20 (.pfandrechtImVorbehalt 1) .nein .ja = .ja ∧
+    zuLoeschen40 10 20 (.pfandrechtImVorbehalt 1) .ja .ja = .nein := by decide
 
 /-! ## § 40 Abs 5: Löschung der Anmerkungen -/
 
@@ -298,13 +323,13 @@ theorem zustimmung41_beispiele :
     zustimmungspflicht41 true .bau = .ja ∧ zustimmungspflicht41 true .finanzierung = .ja ∧
     zustimmungspflicht41 true .grundbeschaffung = .offen ∧ zustimmungspflicht41 false .bau = .offen := by decide
 
-/-- § 41 Abs 1 Satz 2: Die Höhe setzt das Gericht in entsprechender Anwendung des § 273 ZPO fest; ohne Festsetzung kein Betrag.
+/-- § 41 Abs 1 Satz 2: Die Höhe setzt das Gericht in entsprechender Anwendung des § 273 ZPO fest; ohne Festsetzung kein Betrag. Ergebnis ist der neue Gesamtbetrag.
 
     @key p41/abs1/satz2 -/
-def zusatzPfandbetrag (festsetzung : Option Nat) (bisherigerBetrag : Nat) : Option Nat := festsetzung.map (bisherigerBetrag + ·)
+def gesamtPfandbetrag41 (festsetzung : Option Nat) (bisherigerBetrag : Nat) : Option Nat := festsetzung.map (bisherigerBetrag + ·)
 
 /-- Der Zusatz kommt zum eingetragenen oder vorbehaltenen Betrag hinzu. -/
-theorem zusatz41_beispiele : zusatzPfandbetrag (some 50) 100 = some 150 ∧ zusatzPfandbetrag none 100 = none := by decide
+theorem gesamtPfandbetrag41_beispiele : gesamtPfandbetrag41 (some 50) 100 = some 150 ∧ gesamtPfandbetrag41 none 100 = none := by decide
 
 /-- Die Vermögenslage des Organisators. -/
 inductive Lage41 where

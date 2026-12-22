@@ -67,3 +67,26 @@ Nicht gemacht.
 ## Nicht geprüft
 
 Gate, Vollbau, Negativkontrollen, Zitate und Hashes; `verify/zitate_gate.py` schlägt laut Paketbericht wegen `EO/VorlaeufigerUnterhalt382a.lean` fehl (nicht untersucht); Mutation der sechs übrigen Module nur nach Bericht; Rechtssätze nur stichprobenartig am Zwischenspeicher (RS0134789, RS0134590, RS0130867, RS0118026, RS0131184, RS0119531, RS0131554, RS0118609, RS0108933, RS0108935).
+
+## Behebung
+
+Alle 16 Befunde am Normtext (`tools/saetze.py "WEG 2002"`, offline) und an den zwischengespeicherten Rechtssätzen geprüft; alle tragen.
+
+1. Behoben: `nichtAusgenommen40` rechnet den nicht ausgenommenen Betrag je Pfandrecht (Vorrang als Eingabe, der Reihe nach bis zum angemerkten Betrag, ohne Vorrang alles); `Zwischeneintragung40.pfandrechtImVorbehalt` führt diesen Betrag, `zuLoeschen40` löscht ihn nach § 57 GBG.
+2. Behoben: `Festsetzung34.gericht` führt die Entscheidung (`entschieden`); die Voraussetzungen stehen getrennt in `gerichtlichFestsetzbar34`. „Frühestens ab der Folgeperiode“ bleibt.
+3. Behoben: `Festlegung33.kostenschluessel : Option (List Nat)` ersetzt den freien Schlüssel; ohne ihn keine abweichende Verteilung; § 38 Abs 1 bleibt.
+4. Behoben: `sanierungsanspruch` ist an `gutachtenPflicht` gebunden; darunter `nichtGeregelt`.
+5. Behoben: die zehn Jahre gelten je Lesart für den maßgebenden Tag (RS0130867: »innerhalb von zehn Jahren«).
+6. Behoben: RS0114276 verlangt nur die Prüfung und nennt kein Ergebnis für andere Forderungen; beide Funktionen über `inAnspruchNehmbar27`: genannt `ja`, Gemeinschaftsforderung gegen ein anderes Objekt `nein` (RS0116756, »nur«), sonst `offen`.
+7. Behoben: `verteilung33NachWechsel` (§ 32 Abs 7) und `festlegung33Ersichtlich` (§ 32 Abs 8).
+8. Behoben: `loeschung22` über `Verwaltervertrag.loeschung`.
+9. Behoben: `uebergabeRechtzeitig37`; `gutachtenTauglich` verlangt ein Datum nicht nach der Zusage. Eine Folge der verspäteten Übergabe nennt der Text nicht, `zustandsregel` rechnet weiter nur Satz 3.
+10. Behoben: `zuLoeschen40` hat `beeintraechtigt : Wertung` (RS0060997).
+11. Behoben: `rangNachUebertragung` gibt den gewahrten Rang.
+12. Behoben: `einsichtErfuellt` (`geeignet`), `Antrag40.objektBestimmt` (`anmerkung40` liefert `Wertung`), `Sanierung37.groessereArbeitInZehnJahren` sind `Wertung` mit offenem Ergebnis.
+13. Behoben: `gewaehrleistungsEnde37` führt beide Lesarten zusammen, bei Abweichung offen.
+14. Behoben: je Feld ein Beispiel mit `.nicht`.
+15. Behoben: umbenannt in `ausfallAnteil27_beispiele`, Docstring und Kopf sagen, dass „kein Rückgriff“ nicht gerechnet ist.
+16. Behoben: Zahlen im Modulkopf und Paketbericht neu; der Bericht nennt die Änderung an `Eigentuemergemeinschaft`.
+
+Zusatzfrage 6 (`vertritt22`): kein Widerspruch in der Sache; `imKollisionsbereich` in `Eigentuemergemeinschaft.vertreter` bündelt im Verhältnis zum Verwalter das „soweit“ des § 22 Abs 1 Satz 2. Im Docstring von `vertritt22` genannt. `zusatzPfandbetrag` heißt `gesamtPfandbetrag41`.
