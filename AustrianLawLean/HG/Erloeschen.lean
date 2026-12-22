@@ -219,7 +219,7 @@ theorem beurlaubung_zaehlt_nicht (l : List Bool) :
 
 /-- **Satz (ausgewiesen):** Eine Anerkennung, deren zugrunde liegende Leistung nicht in den Semestern erbracht wurde, zählt
     nicht (§ 63a Abs 1 Satz 2 HG), wann immer sie erfolgt. -/
-theorem anerkennung_ausserhalb_zaehlt_nicht (s : Semesterart) (j n : Nat) (d : Datum) :
+theorem ph_anerkennung_ausserhalb_zaehlt_nicht (s : Semesterart) (j n : Nat) (d : Datum) :
     ({ ects := n, erbracht := d, anerkannt := true, waehrendDerSemester := false } : Leistung).zaehlt s j
       = false := by
   simp [Leistung.zaehlt]
