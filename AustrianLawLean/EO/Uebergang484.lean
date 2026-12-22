@@ -94,7 +94,7 @@ Abgefragt am 22. Dezember 2026, Justiz: §§ 484 bis 496 (je 0 Treffer). Die Bes
 * **Regel und Inkrafttreten passen zusammen (`beginn484_schliesst_an`):** Bei allen Regeln, für die ein Tag des Inkrafttretens genannt ist, ist der erste Tag des neuen Rechts genau dieser Tag. Es gibt drei Ausnahmen: § 7a gilt für Titel nach dem 20. Jänner 2005, obwohl die Bestimmung erst am 1. September 2005 in Kraft tritt; § 285 Abs 3 für Edikte nach dem 31. Dezember 2007 (in Kraft am 1. März 2008); § 80 Z 2 für Zustellungen nach dem 30. Juni 2009 (in Kraft am 1. Jänner 2011). Diese drei erfassen also auch ältere Tatsachen.
 * **Vor dem allgemeinen Inkrafttreten:** §§ 8a, 54 und 63 gelten schon für Exekutionsanträge ab dem 8. Juni 2003 (§ 486 Abs 2), die übrige EO-Novelle 2003 erst ab 2004.
 * **§ 2 Abs 2 fehlt in der Liste des § 488 Abs 1:** § 488 Abs 2 nennt nur, für welche Exekutionsanträge er gilt, aber keinen Tag des Inkrafttretens.
-* **Für heutige Verfahren erledigt (`exekutionsantrag484_nach_502`):** Wer unter die Gesamtreform 2021 fällt, weil der Exekutionsantrag nach dem 30. Juni 2021 eingelangt ist, erfüllt auch jede Regel dieses Moduls, die an den Exekutionsantrag anknüpft. Offen bleiben kann eine alte Fassung nur, wo das Ereignis vor dem Exekutionsantrag liegen kann, etwa der Exekutionstitel (§ 488 Abs 3).
+* **Für heutige Verfahren erledigt (`exekutionsantrag484_nach_502`):** Wer unter die Gesamtreform 2021 fällt, weil der Exekutionsantrag nach dem 30. Juni 2021 eingelangt ist, erfüllt auch jede Regel dieses Moduls, die an den Exekutionsantrag anknüpft. An den Exekutionstitel, der älter sein kann, knüpft nur § 488 Abs 3 an, und § 7a steht nicht mehr in der EO (RIS, Abfrage am 22. Dezember 2026).
 
 ## Modellumfang
 
@@ -667,13 +667,13 @@ theorem exekutionsantrag484_nach_502 (r : Regel484) (hr : .exekutionsantrag ∈ 
     anwendbar484 r ts = .ja := by
   exact gilt484_ein_ereignis _ ts _ t hr (nach502_nach_aelterem _ t (by revert hr; cases r <;> decide) h) hm
 
-/-- **§ 486 Abs 1 Satz 2 und § 488 Abs 3 (Beispiele):** Alter Exekutionsantrag mit neuem Antrag auf neuerlichen Vollzug: neue Fassung. Ein Vollzugsauftrag sagt dazu nichts: `offen`. § 7a: Titel vom Jänner 2005 alt, auch wenn der Exekutionsantrag aus dem Jahr 2026 ist. -/
+/-- **§ 486 Abs 1 Satz 2 und § 488 Abs 3 (Beispiele):** Alter Exekutionsantrag mit neuem Antrag auf neuerlichen Vollzug: neue Fassung. Ein Vollzugsauftrag sagt dazu nichts: `offen`. § 7a: Titel vom Jänner 2005 alt, auch wenn der Exekutionsantrag aus dem Jahr 2006 ist. -/
 theorem anwendbar484_beispiele :
     anwendbar484 .p486abs1 [(.exekutionsantrag, kt 2003 5 5), (.neuerVollzug, kt 2004 2 2)] = .ja ∧
     anwendbar484 .p486abs1 [(.exekutionsantrag, kt 2003 5 5), (.neuerVollzug, kt 2003 9 1)] = .nein ∧
     anwendbar484 .p486abs1 [(.vollzugsauftrag, kt 2004 2 2)] = .offen ∧
     anwendbar484 .p486abs1 [(.exekutionsantrag, kt 2003 5 5), (.vollzugsauftrag, kt 2004 2 2)] = .nein ∧
-    anwendbar484 .p488abs3 [(.titel, kt 2005 1 14), (.exekutionsantrag, kt 2026 3 2)] = .nein ∧
+    anwendbar484 .p488abs3 [(.titel, kt 2005 1 14), (.exekutionsantrag, kt 2006 3 2)] = .nein ∧
     anwendbar484 .p488abs3 [] = .offen := by decide +kernel
 
 /-- **§ 486 Abs 6 und § 490 Abs 2 (Grenzen):** Altes Verfahren am Stichtag noch anhängig `ja`, am Tag davor beendet `nein`, am Stichtag beendet `offen`; neues Verfahren `ja`. -/
