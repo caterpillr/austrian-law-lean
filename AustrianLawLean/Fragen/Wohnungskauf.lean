@@ -1,11 +1,14 @@
 import AustrianLawLean.ABGB.Kauf
 import AustrianLawLean.ABGB.Pfandrecht
+import AustrianLawLean.GBG.Bereinigung
 import AustrianLawLean.GBG.Eintragung
 import AustrianLawLean.GBG.Gesuchsverbesserung
 import AustrianLawLean.GBG.Loeschungsklage
+import AustrianLawLean.GBG.Loeschungsverfahren
 import AustrianLawLean.GBG.RangordnungWirkung
 import AustrianLawLean.GBG.Streitanmerkung
 import AustrianLawLean.GBG.Rechtfertigung
+import AustrianLawLean.GBG.Rekursverfahren
 import AustrianLawLean.GBG.Urkundennachweis
 import AustrianLawLean.GBG.Vormerkung
 import AustrianLawLean.GGG.Eintragungsgebuehr
@@ -141,8 +144,8 @@ open GBG.Loeschungsklage GBG.Streitanmerkung in
     weiter gutgläubig erworben haben: bei ordnungsgemäßer Verständigung muss die Anmerkung innerhalb der Rekursfrist
     beantragt und binnen weiterer 60 Tage geklagt werden (§ 63), ohne Verständigung erlischt das Klagerecht gegen sie drei
     Jahre nach dem Gesuch um die angefochtene Eintragung (§ 64). Gesuch und Klage müssen rechtzeitig beim Gericht ankommen.
-    Mit einer Strafanzeige kommt die Anmerkung nach § 66 dazu. Wann die Rekursfrist endet, hängt von der Zustellung ab und wird
-    hier nicht berechnet. Stand: 22. Dezember 2026. Holen Sie rasch Rechtsberatung. -/
+    Mit einer Strafanzeige kommt die Anmerkung nach § 66 dazu. Die Rekursfrist läuft ab der Zustellung an Sie (bei Zustellung im Inland
+    30 Tage, § 123); ihr Ende im Einzelfall ist hier nicht Teil der Frage. Stand: 22. Dezember 2026. Holen Sie rasch Rechtsberatung. -/
 theorem faelschung_loeschen :
     streitanmerkung61 true true true true true = .ja ∧ urteilWirktGegen61 20 21 = .ja ∧
       dauerNachVerjaehrung62 true false = .ja ∧
@@ -151,6 +154,40 @@ theorem faelschung_loeschen :
       klagerecht63 true false ⟨2026, 3, 31⟩ none ⟨2023, 3, 1⟩ ⟨2026, 3, 1⟩ .ja = .nichtVerfristet ∧
       klagerecht63 true false ⟨2026, 3, 31⟩ none ⟨2023, 3, 1⟩ ⟨2026, 3, 3⟩ .ja = .erloschen ∧
       anmerkung66 .ja .ja true true = .ja := by
+  decide
+
+open GBG.Rekursverfahren in
+/-- **Frage:** Wie lange kann ich gegen einen Grundbuchsbeschluss Rekurs erheben?
+    **Antwort:** Bei Zustellung im Inland 30 Tage, im europäischen Ausland 60, außerhalb Europas sowie in Island und auf den Färöern 90 (§ 123 Abs 1 GBG). Der Tag der
+    Zustellung zählt nicht; fällt das Ende auf einen Samstag, Sonn- oder Feiertag, genügt der nächste Werktag. Der Rekurs muss dann beim Gericht erster Instanz
+    eingelangt sein, die Aufgabe bei der Post genügt nicht; ein verspäteter wird zurückgewiesen (§ 123 Abs 2). Neue Tatsachen und neue Urkunden sind darin nicht
+    erlaubt (§ 122 Abs 2). Achtung: Eine eigene Frist hat nur, wem der Beschluss zuzustellen ist; bei einem Antrag auf Verfahrenshilfe ist das Ende hier offen.
+    Das Beispiel ist eine Zustellung am 1. Februar 2024. Stand: 22. Dezember 2026. -/
+theorem rekursfrist_grundbuch :
+    rekursfristEnde123 .inland ⟨2024, 2, 1⟩ = ⟨2024, 3, 2⟩ ∧
+      rekursRechtzeitig123 (.eigeneZustellung .inland (some ⟨2024, 2, 1⟩)) ⟨2024, 3, 4⟩ false false = .ja ∧
+      rekursRechtzeitig123 (.eigeneZustellung .inland (some ⟨2024, 2, 1⟩)) ⟨2024, 3, 5⟩ false false = .nein ∧
+      verspaeteterRekurs123 .nein = .zurueckweisenInErsterInstanz ∧ neuesVorbringenBeachtlich122 true false = .nein := by
+  decide
+
+open GBG.Bereinigung GBG.Loeschungsverfahren in
+/-- **Frage:** Im Grundbuch meines Hauses steht noch ein uraltes Pfandrecht über einen kleinen Betrag. Wie werde ich so ein gegenstandsloses Recht los?
+    **Antwort:** Der gewöhnliche Weg: Ist die Schuld bezahlt, lassen Sie sich vom Gläubiger eine Löschungserklärung mit beglaubigter Unterschrift geben und beantragen
+    damit selbst beim Grundbuchsgericht die Löschung. Geht das nicht (etwa weil der Gläubiger nicht mehr zu finden ist), können Sie beim Grundbuchsgericht anregen, das
+    Recht von Amts wegen zu löschen; ein Recht darauf haben Sie nicht, und gegen die Ablehnung gibt es kein Rechtsmittel (§§ 131 und 132 GBG). Die folgenden Aussagen
+    gelten für ein Pfandrecht; als Wert zählt dabei der heutige Betrag der gesicherten Forderung.
+    Gegenstandslos ist ein Recht zum Beispiel, wenn es nicht (mehr) besteht oder verjährt ist, ein Pfandrecht auch dann, wenn es
+    höchstens 1 000 Euro wert ist und seit mehr als 40 Jahren eingetragen ist (§ 131 Abs 2). Ohne eindeutigen Nachweis kündigt das Gericht dem Berechtigten die
+    Löschung an; widerspricht er rechtzeitig, braucht es einen rechtskräftigen Beschluss (§ 133). Ist das Grundbuch wegen einer späteren außerbücherlichen Änderung
+    unrichtig, kommt außerdem ein Antrag auf Berichtigung nach § 136 in Betracht. Das Beispiel prüft ein Pfandrecht über 500 Euro, eingetragen 1975, im Jahr 2026.
+    Stand: 22. Dezember 2026. -/
+theorem altes_pfandrecht_loswerden :
+    pfandrechtKlein131 true false .offen (.euroCent 50000) ⟨1975, 5, 1⟩ ⟨2026, 3, 1⟩ = .ja ∧
+      pfandrechtKlein131 true false .offen (.euroCent 150000) ⟨1975, 5, 1⟩ ⟨2026, 3, 1⟩ = .nein ∧
+      antragsrecht130 = .nein ∧ anfechtbar132 true = .nein ∧
+      loeschung133 false false .nichtZugestellt = .beschlussNoetig ∧
+      loeschung133 false false (.zugestellt ⟨2026, 3, 2⟩ (some ⟨2026, 3, 2⟩) ⟨2026, 4, 1⟩) = .beschlussNoetig ∧
+      loeschung133 false false (.zugestellt ⟨2026, 3, 2⟩ none ⟨2026, 4, 1⟩) = .loeschen := by
   decide
 
 /-! ## Schenkung in der Familie -/

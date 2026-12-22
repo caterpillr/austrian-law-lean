@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.GBG.Grundbuchsfristen
 
 /-!
 # Anmerkungen: persönliche Verhältnisse und Rechtswirkungen (GBG §§ 20, 25, 52)
@@ -77,6 +78,7 @@ namespace AustrianLawLean.GBG.Anmerkung
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.GBG.Grundbuchsfristen (neuesRecht)
 
 /-- § 20 lit a: Kann sich, wer in der Einlage eine Eintragung erwirkt, auf die Unkenntnis der Verhältnisse berufen? Sind sie angemerkt, nein; sonst sagt lit a nichts.
     @key 10001941/p20/lita -/
@@ -89,8 +91,8 @@ def genehmigungsvorbehaltAnmerkbar (umfasstEingetrageneRechte : Bool) : Wertung 
   if umfasstEingetrageneRechte then .ja else .offen
 
 /-- § 137 Abs 7 GBG: Ist eine noch eingetragene Sachwalter-Anmerkung an diesem Tag zu löschen (nach Ablauf des 30. Juni 2019, von Amts wegen über Auftrag)?
-    * Keine Stelle des Pakets (§ 137 gehört zu Paket 3). -/
-def sachwalterAnmerkungZuLoeschen (tag : Datum) : Bool := Datum.lt ⟨2019, 6, 30⟩ tag
+    @key 10001941/p137/abs7/satz2 -/
+def sachwalterAnmerkungZuLoeschen (tag : Datum) : Bool := neuesRecht .juli2019 tag
 
 /-- Anmerkungen zur Begründung von Rechtswirkungen (§ 20 lit b): die Beispiele des Gesetzes und andere. -/
 inductive AnmerkungB where
