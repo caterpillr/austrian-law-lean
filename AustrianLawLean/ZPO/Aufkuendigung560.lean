@@ -1,6 +1,7 @@
 import AustrianLawLean.ZPO.Revisionszulaessigkeit502
 import AustrianLawLean.ZPO.Bevollmaechtigte34
 import AustrianLawLean.ZPO.Rekursverfahren521
+import AustrianLawLean.Grundlagen.DatumZurueck
 
 /-!
 # Gerichtliche Aufkündigung und Übergabsauftrag: Termine, Fristen, Zustellung (§§ 560 bis 564 und 567 ZPO)
@@ -164,6 +165,7 @@ namespace AustrianLawLean.ZPO.Aufkuendigung560
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Datum (tageImMonat)
+open AustrianLawLean.Grundlagen.DatumZurueck (monateZurueck)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender Ende kalender2026)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
@@ -209,14 +211,6 @@ def istKuendigungstermin560 (v : Vertrag560) (t : Datum) : Bool :=
   | .wohnungsmiete _ => 1 ≤ t.monat && t.monat ≤ 12 && t.tag == tageImMonat t.jahr t.monat
   | .andereMiete =>
       (t.monat == 3 && t.tag == 31) || (t.monat == 6 && t.tag == 30) || (t.monat == 9 && t.tag == 30) || (t.monat == 12 && t.tag == 31)
-
-/-- Das Datum `n` Monate vor `d` mit Klemmregel: fehlt der Tag im Zielmonat, der letzte Tag dieses Monats (Spiegelbild von `Datum.plusMonate`).
-    * Keine Stelle des Gesetzes; Baustein für die Rückwärtsfristen. -/
-def monateZurueck (d : Datum) (n : Nat) : Datum :=
-  let gm := d.jahr * 12 + (d.monat - 1) - n
-  let j := gm / 12
-  let m := gm % 12 + 1
-  ⟨j, m, min d.tag (tageImMonat j m)⟩
 
 /-- Die Lesart der Rückwärtsrechnung der Monatsfristen: ‚zahlgleich‘ (der Tag mit derselben Zahl im Zielmonat, sonst der letzte Tag dieses Monats) oder ‚Monatsende‘ (liegt der Termin am letzten Tag seines Monats, der letzte Tag des Zielmonats). Der Text nennt keine der beiden. -/
 inductive Rueckrechnung560 where

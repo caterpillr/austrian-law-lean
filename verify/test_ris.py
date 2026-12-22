@@ -75,6 +75,32 @@ class TestRisTools(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 ris.main(["judikatur"])
 
+    def test_judikatur_entscheidungstexte(self):
+        """`--entscheidungstexte` setzt den Parameter der OGD-API; ohne die Option fehlt er, und die Ausgabe sagt, worin gesucht wurde."""
+        schluessel = "Dokumenttyp.SucheInEntscheidungstexten"
+
+        def lauf(*argv):
+            gesehen, out = {}, io.StringIO()
+
+            def falsche_abfrage(endpunkt, params):
+                gesehen.update(params)
+                return 0, []
+
+            with mock.patch.object(ris, "abfrage", falsche_abfrage), contextlib.redirect_stdout(out):
+                self.assertEqual(ris.main(["judikatur", *argv]), 0)
+            return gesehen, out.getvalue()
+
+        for argv in (["--suchworte", "Überbot"], ["EO §196"]):
+            with self.subTest(argv=argv):
+                p, text = lauf(*argv, "--entscheidungstexte")
+                self.assertEqual(p[schluessel], "true")
+                self.assertIn("Gesucht in den Entscheidungstexten", text)
+                p, text = lauf(*argv)
+                self.assertNotIn(schluessel, p)
+                self.assertIn("nur in den Rechtssätzen", text)
+        # das Bundesverwaltungsgericht hat im RIS keine Rechtssätze: kein irreführender Hinweis
+        self.assertNotIn("Gesucht", lauf("--suchworte", "Überbot", "--gericht", "Bvwg")[1])
+
     def test_norm_nummer(self):
         self.assertEqual(ris.norm_nummer("§ 11a"), "11a")
         self.assertEqual(ris.norm_nummer("Art. 44"), "44")
