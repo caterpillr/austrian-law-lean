@@ -221,7 +221,8 @@
         "AustrianLawLean/ZivMediatG/Eintragung.lean",
         "AustrianLawLean/ZivMediatG/Pflichten.lean",
         "AustrianLawLean/OoeLBG/Fristen.lean",
-        "AustrianLawLean/BgldLBG/Fristen.lean"
+        "AustrianLawLean/BgldLBG/Fristen.lean",
+        "AustrianLawLean/StVfG/Errichtung.lean"
       ],
       "notiz": "Abs 1 zitiert"
     },
@@ -2976,7 +2977,11 @@
       "dateien": [
         "AustrianLawLean/ABGB/AdoptionEnde.lean",
         "AustrianLawLean/Faelle/Stiefkindadoption.lean"
-      ]
+      ],
+      "historisch": [
+        "NOR12017906"
+      ],
+      "notiz": "NOR12017906 ist die Vorgängerbestimmung § 184a (bis 2013-01-31), in ABGB/AdoptionEnde.lean zitiert."
     },
     {
       "kurz": "ABGB",
