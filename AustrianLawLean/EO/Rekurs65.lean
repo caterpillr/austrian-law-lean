@@ -168,7 +168,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 65 (270 Treffer, nur die er
 
 * **‚nur anzuwenden, wenn‘ (§ 65 Abs 3):** ‚nur‘ nennt eine notwendige Bedingung. Dass § 521a ZPO in den Fällen der Z 1 bis 3 anzuwenden ist, folgt erst aus § 78 Abs 1 EO; `zweiseitig65` gibt dort ‚nicht geregelt‘.
 * **Vollzug vor der Zustellung (§ 67 Abs 1):** ‚schon vor Ablauf der Rekursfrist‘ umfasst auch die Zeit vor ihrem Beginn; `vollzug67` gibt vor der Zustellung `besteht` (RS0030813). Nach Ablauf der Frist sagt Abs 1 nichts.
-* **Rekursfrist und Vollzugsbeschwerde am freien Tag:** Die Rekursfrist ist die des § 521 ZPO; ein Ende an einem Samstag, Sonntag, Feiertag oder Karfreitag verschiebt § 126 Abs 2 ZPO (`rekursfristEnde65`). Die Fristen der §§ 68 und 70 bestimmt die EO selbst; ob § 126 Abs 2 ZPO über § 78 EO auf sie anzuwenden ist, sagt der Text nicht: offener Rahmen `Bewilligung7.rahmen7`, gerechnet mit der Einspruchsfrist des § 54c (`Bewilligungsverfahren54b.einspruchsfristEnde54c` in `rechtzeitig68`, `Bewilligungsverfahren54b.rechtzeitig54c` in `widerspruch70`).
+* **Rekursfrist und Vollzugsbeschwerde am freien Tag:** Die Rekursfrist ist die des § 521 ZPO; ein Ende an einem Samstag, Sonntag, Feiertag oder Karfreitag verschiebt § 126 Abs 2 ZPO (`rekursfristEnde65`). Auch die Fristen der §§ 68 und 70, die die EO selbst bestimmt, rücken nach § 126 Abs 2 ZPO über § 78 EO (Verfahrensfristen, Belege in `Fristart78`), gerechnet mit der Einspruchsfrist des § 54c (`Bewilligungsverfahren54b.einspruchsfristEnde54c` in `rechtzeitig68`, `Bewilligungsverfahren54b.rechtzeitig54c` in `widerspruch70`).
 * **Widerspruch vor der Zustellung (§ 70 Abs 1 Satz 2):** Ob ein Widerspruch vor der Zustellung des Beschlusses schon rechtzeitig ist, sagt der Text nicht: `offen` (`widerspruch70`), wie beim Einspruch nach § 54c.
 * **Gericht, das die Entscheidung getroffen hat (§ 70 Abs 1 Satz 2):** ‚muss … bei dem Gericht erhoben werden‘: Ein bei einem anderen Gericht erhobener Widerspruch ist `ausgeschlossen` (`widerspruch70`).
 
@@ -182,8 +182,8 @@ Das Modul `Rekurs65` bildet §§ 65 bis 70 in Definitionen und Sätzen ab; alle 
 * **Sicherheitsleistung (`sicherheit66_grenze`):** 2 700 Euro nicht anfechtbar, 2 700,01 Euro schon; die Grenze war bis 2026 gleich der Grenze des § 517 ZPO (`ZPO.Verfahrensgang.grenzeBagatelle`), ab 2027 nicht mehr.
 * **Rekursfrist (`rekursfrist65_feiertag`, `rekursfrist65_verfahrenshilfe`, `rekursfrist65_wie_521`, `rekursfristEnde65_ohne_antrag`):** Zustellung am 24. 11. 2026: Ende nach § 126 ZPO am 9. 12. (der 8. 12. ist Feiertag); am 10. 12. verspätet, mit einem noch unentschiedenen Antrag auf Beigebung eines Rechtsanwalts `offen`. Für alle Kalender, Beschlussarten, Tage und Anträge rechnet der Wortlaut wie `ZPO.Rekursverfahren521.rekursRechtzeitig521` ohne Hemmung; ohne Antrag endet die Frist für alle Sichten an `rekursfristEnde65`.
 * **Hemmung (`hemmung67_gegen_524`, `hemmung70_gegen_54c`):** Eine Strafverfügung hemmt der Rekurs nach § 524 Abs 1 ZPO, nach § 67 Abs 2 nicht (RS0002069). Der Widerspruch hemmt die Vollziehung nie; der Einspruch nach § 54c Abs 3 verlangt dagegen das Innehalten vor der Verwertung.
-* **Vollzugsbeschwerde (`vollzugsbeschwerde68_statt_61`, `beschwerde68_feiertag`, `fristen68_70_mit_58`):** Eine Partei kann keine Weisung beantragen, aber gegen die Amtshandlung des Vollstreckungsorgans Beschwerde erheben (für alle Sichten). Kenntnis am 24. 11. 2026: rechtzeitig am 8. 12., `offen` am 9. 12., verspätet am 10. 12.; vor der Kenntnis unmöglich. Die Fristen der §§ 68 und 70 sind nach § 58 unerstreckbar, Wiedereinsetzung gibt es nicht.
-* **Widerspruch (`widerspruch70_feiertag`, `hemmung70_gegen_54c`):** Zustellung am 24. 11. 2026: rechtzeitig am 8. 12., `offen` am 9. 12., verspätet am 10. 12., vor der Zustellung `offen`; die Frist rechnet mit `Bewilligungsverfahren54b.rechtzeitig54c`, eine eigene Fristfunktion gibt es nicht.
+* **Vollzugsbeschwerde (`vollzugsbeschwerde68_statt_61`, `beschwerde68_feiertag`, `fristen68_70_mit_58`):** Eine Partei kann keine Weisung beantragen, aber gegen die Amtshandlung des Vollstreckungsorgans Beschwerde erheben (für alle Sichten). Kenntnis am 24. 11. 2026: rechtzeitig am 8. und 9. 12., verspätet am 10. 12.; vor der Kenntnis unmöglich. Die Fristen der §§ 68 und 70 sind nach § 58 unerstreckbar, Wiedereinsetzung gibt es nicht.
+* **Widerspruch (`widerspruch70_feiertag`, `hemmung70_gegen_54c`):** Zustellung am 24. 11. 2026: rechtzeitig am 8. und 9. 12., verspätet am 10. 12., vor der Zustellung `offen`; die Frist rechnet mit `Bewilligungsverfahren54b.rechtzeitig54c`, eine eigene Fristfunktion gibt es nicht.
 
 **Annahmen:**
 
@@ -484,7 +484,7 @@ def vollzugsbeschwerde68 (s : Sicht5b) (v : Vorgang68) (beschwertErachtet : Bool
     | .entscheidung, .rechtsprechung => .ausgeschlossen
     | _, _ => .besteht
 
-/-- **§ 68 Satz 2:** Ist die am Tag `einbringung` eingebrachte Vollzugsbeschwerde rechtzeitig? Die Frist von 14 Tagen nach Kenntnis vom Vollzug oder von der Verweigerung (der Tag der Kenntnis zählt nicht mit) rechnet wie die Einspruchsfrist nach § 54c Abs 2 (`Bewilligungsverfahren54b.einspruchsfristEnde54c`, ab der Kenntnis): Ein Ende an einem freien Tag liegt im offenen Rahmen zwischen keiner Verschiebung und § 126 Abs 2 ZPO (`Bewilligung7.rahmen7`); keine Hemmung nach § 222 ZPO. Bis zum frühesten Ende `ja`, nach dem spätesten `nein`, dazwischen `offen`. Vor der Kenntnis unmöglich (`none`).
+/-- **§ 68 Satz 2:** Ist die am Tag `einbringung` eingebrachte Vollzugsbeschwerde rechtzeitig? Die Frist von 14 Tagen nach Kenntnis vom Vollzug oder von der Verweigerung (der Tag der Kenntnis zählt nicht mit) rechnet wie die Einspruchsfrist nach § 54c Abs 2 (`Bewilligungsverfahren54b.einspruchsfristEnde54c`, ab der Kenntnis): Ein Ende an einem freien Tag rückt nach § 126 Abs 2 ZPO (Verfahrensfrist); keine Hemmung nach § 222 ZPO. Bis zum Ende `ja`, danach `nein`. Vor der Kenntnis unmöglich (`none`).
     * @key p68/t1/satz2 -/
 def rechtzeitig68 (k : Fristkalender) (kenntnis einbringung : KalenderTag) : Option Wertung :=
   if einbringung.val.toTag < kenntnis.val.toTag then none
@@ -510,7 +510,7 @@ def ersuchen69 (gerichtNotwendig behoerdeNotwendig : Wertung) : Ausgang :=
 
 /-! ## Widerspruch (§ 70) -/
 
-/-- **§ 70 Abs 1:** Kann der Widerspruch erhoben werden? ‚wenn dies in diesem Gesetz vorgesehen ist‘ (`vorgesehen`; sonst ‚nicht geregelt‘); er ‚muss‘ bei dem Gericht erhoben werden, das entschieden hat (sonst `ausgeschlossen`), und ‚innerhalb von vierzehn Tagen nach Zustellung des Beschlusses‘: Diese Frist und ihre Rechtzeitigkeit rechnen wie der Einspruch nach § 54c Abs 2 (`Bewilligungsverfahren54b.rechtzeitig54c`: offener Rahmen bei einem Ende an einem freien Tag, keine Hemmung nach § 222 ZPO; vor der Zustellung `offen`, Wortlautfrage); rechtzeitig `besteht`, verspätet `ausgeschlossen`, sonst `offen`.
+/-- **§ 70 Abs 1:** Kann der Widerspruch erhoben werden? ‚wenn dies in diesem Gesetz vorgesehen ist‘ (`vorgesehen`; sonst ‚nicht geregelt‘); er ‚muss‘ bei dem Gericht erhoben werden, das entschieden hat (sonst `ausgeschlossen`), und ‚innerhalb von vierzehn Tagen nach Zustellung des Beschlusses‘: Diese Frist und ihre Rechtzeitigkeit rechnen wie der Einspruch nach § 54c Abs 2 (`Bewilligungsverfahren54b.rechtzeitig54c`: ein Ende an einem freien Tag rückt nach § 126 Abs 2 ZPO, keine Hemmung nach § 222 ZPO; vor der Zustellung `offen`, Wortlautfrage); rechtzeitig `besteht`, verspätet `ausgeschlossen`, sonst `offen`.
     * @key p70/abs1/satz1
     * @key p70/abs1/satz2 -/
 def widerspruch70 (vorgesehen beimEntscheidendenGericht : Bool) (k : Fristkalender) (zustellung erhebung : KalenderTag) : Ausgang :=
@@ -725,10 +725,10 @@ theorem vollzugsbeschwerde68_statt_61 (s : Sicht5b) (w : Wertung) :
     Beschluesse60.antrag61 .rechtsprechung = .ausgeschlossen ∧ vollzugsbeschwerde68 s .amtshandlungOrgan true w = .besteht := by
   cases s <;> exact ⟨rfl, rfl⟩
 
-/-- **§ 68 Satz 2, Feiertag:** Kenntnis am 24. 11. 2026: Beschwerde am 8. 12. (Feiertag) `besteht`, am 9. 12. `offen`, am 10. 12. `ausgeschlossen`, am 23. 11. unmöglich. Gegen eine Entscheidung nach dem Wortlaut: am 8. 12. `offen`, am 10. 12. `ausgeschlossen`. Ohne Beschwer ‚nicht geregelt‘. -/
+/-- **§ 68 Satz 2, Feiertag:** Kenntnis am 24. 11. 2026: Beschwerde am 8. (Feiertag) und 9. 12. `besteht`, am 10. 12. `ausgeschlossen`, am 23. 11. unmöglich. Gegen eine Entscheidung nach dem Wortlaut: am 8. 12. `offen`, am 10. 12. `ausgeschlossen`. Ohne Beschwer ‚nicht geregelt‘. -/
 theorem beschwerde68_feiertag :
     beschwerde68 .wortlaut .amtshandlungOrgan true .nein kalender2026 (kt 2026 11 24) (kt 2026 12 8) = some .besteht ∧
-    beschwerde68 .wortlaut .amtshandlungOrgan true .nein kalender2026 (kt 2026 11 24) (kt 2026 12 9) = some .offen ∧
+    beschwerde68 .wortlaut .amtshandlungOrgan true .nein kalender2026 (kt 2026 11 24) (kt 2026 12 9) = some .besteht ∧
     beschwerde68 .wortlaut .amtshandlungOrgan true .nein kalender2026 (kt 2026 11 24) (kt 2026 12 10) = some .ausgeschlossen ∧
     beschwerde68 .wortlaut .amtshandlungOrgan true .nein kalender2026 (kt 2026 11 24) (kt 2026 11 23) = none ∧
     beschwerde68 .wortlaut .amtshandlungOrgan true .nein kalender2026 (kt 2026 11 24) (kt 2026 11 24) = some .besteht ∧
@@ -737,10 +737,10 @@ theorem beschwerde68_feiertag :
     beschwerde68 .rechtsprechung .entscheidung true .nein kalender2026 (kt 2026 11 24) (kt 2026 12 8) = some .ausgeschlossen ∧
     beschwerde68 .wortlaut .amtshandlungOrgan false .nein kalender2026 (kt 2026 11 24) (kt 2026 12 8) = some .nichtGeregelt := by decide
 
-/-- **§ 70 Abs 1:** Zustellung am 24. 11. 2026, vorgesehen, beim entscheidenden Gericht: am 8. 12. `besteht`, am 9. 12. `offen`, am 10. 12. `ausgeschlossen`, am 23. 11. `offen`. Beim falschen Gericht `ausgeschlossen`; nicht vorgesehen ‚nicht geregelt‘. -/
+/-- **§ 70 Abs 1:** Zustellung am 24. 11. 2026, vorgesehen, beim entscheidenden Gericht: am 8. und 9. 12. `besteht`, am 10. 12. `ausgeschlossen`, am 23. 11. `offen`. Beim falschen Gericht `ausgeschlossen`; nicht vorgesehen ‚nicht geregelt‘. -/
 theorem widerspruch70_feiertag :
     widerspruch70 true true kalender2026 (kt 2026 11 24) (kt 2026 12 8) = .besteht ∧
-    widerspruch70 true true kalender2026 (kt 2026 11 24) (kt 2026 12 9) = .offen ∧
+    widerspruch70 true true kalender2026 (kt 2026 11 24) (kt 2026 12 9) = .besteht ∧
     widerspruch70 true true kalender2026 (kt 2026 11 24) (kt 2026 12 10) = .ausgeschlossen ∧
     widerspruch70 true true kalender2026 (kt 2026 11 24) (kt 2026 11 23) = .offen ∧
     widerspruch70 true false kalender2026 (kt 2026 11 24) (kt 2026 12 8) = .ausgeschlossen ∧

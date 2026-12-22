@@ -1,11 +1,12 @@
 import AustrianLawLean.EO.Bestellung99
 import AustrianLawLean.EO.Weiterer94
 import AustrianLawLean.EO.Rekurs65
+import AustrianLawLean.EO.Fristart78
 
 /-!
 # Verteilungstagsatzung, Einstellung der Zwangsverwaltung, Anteile und Rekurs (§§ 128, 129, 130, 131, 132 EO)
 
-Das Modul erfasst die Verhandlung über die Ansprüche bei der Tagsatzung zur Verteilung der Ertragsüberschüsse, die Verweisung von Widersprüchen auf den Rechtsweg, die Befugnis zum Widerspruch und den Verweis auf die Meistbotsverteilung mit §§ 212 Abs 2, 214 Abs 2 und 231 Abs 2 (§ 128); die Einstellung der Zwangsverwaltung nach Tilgung, wegen unzureichender Erträgnisse oder Kosten und auf Antrag des betreibenden Gläubigers, auch bei mehreren Gläubigern (§ 129); die Verständigung von der Einstellung und ihre Folgen (§ 130, das Original zu `Bestellung99.folge130`); die Anwendung auf Liegenschaftsanteile, Superädifikate und Baurechte (§ 131, neben `Weiterer94.verweis96`); und den Ausschluss des Rekurses (§ 132, mit `Rekurs65.rekurs65`). Die Präklusion rechnet über `Saeumnis55a.praeklusion57`, die Empfänger über `Bestellung99.zustellung99`, die bücherliche Anmerkung über `Zwangsverwaltung97.anmerkung98`, die Rechtskraft über `Rekurs65.rekursfristEnde65`, der offene Fristrahmen über `Bewilligung7.rahmen7`, der Abgleich mit § 97 Abs 4 über `Zwangsverwaltung97.abs4_97` und mit § 39 Abs 1 Z 8 über `Einstellung39.tatbestand39`.
+Das Modul erfasst die Verhandlung über die Ansprüche bei der Tagsatzung zur Verteilung der Ertragsüberschüsse, die Verweisung von Widersprüchen auf den Rechtsweg, die Befugnis zum Widerspruch und den Verweis auf die Meistbotsverteilung mit §§ 212 Abs 2, 214 Abs 2 und 231 Abs 2 (§ 128); die Einstellung der Zwangsverwaltung nach Tilgung, wegen unzureichender Erträgnisse oder Kosten und auf Antrag des betreibenden Gläubigers, auch bei mehreren Gläubigern (§ 129); die Verständigung von der Einstellung und ihre Folgen (§ 130, das Original zu `Bestellung99.folge130`); die Anwendung auf Liegenschaftsanteile, Superädifikate und Baurechte (§ 131, neben `Weiterer94.verweis96`); und den Ausschluss des Rekurses (§ 132, mit `Rekurs65.rekurs65`). Die Präklusion rechnet über `Saeumnis55a.praeklusion57`, die Empfänger über `Bestellung99.zustellung99`, die bücherliche Anmerkung über `Zwangsverwaltung97.anmerkung98`, die Rechtskraft über `Rekurs65.rekursfristEnde65`, das Fristende über `Fristart78.ende78`, der Abgleich mit § 97 Abs 4 über `Zwangsverwaltung97.abs4_97` und mit § 39 Abs 1 Z 8 über `Einstellung39.tatbestand39`.
 
 Fassung: RIS, geltende Fassung vom 20. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 128 (`NOR40237161`), § 129 (`NOR40234059`), § 130 (`NOR40234060`), § 131 (`NOR40233690`), § 132 (`NOR40233691`).
 
@@ -122,7 +123,7 @@ Das Modul `Einstellung128` bildet §§ 128 bis 132 EO in Definitionen und Sätze
 
 * **§ 212 Abs 2 sinngemäß (`verhandlung128_grenze`, `widerspruch128_wie_verhandlung`):** Überschüsse 1 000 Euro, 999,99 Euro gehen unbestritten vor: zu verhandeln, bei 1 000 Euro nicht einzubeziehen. Für alle Beträge ist ein erschienener Gläubiger genau dann zum Widerspruch befugt, wenn über seinen angemeldeten Anspruch bei derselben Summe zu verhandeln wäre.
 * **Präklusion (`widerspruch128_beispiele`):** Wer gehörig geladen war und nicht erschienen ist, kann nach § 57 Abs 1 Satz 2 nicht widersprechen; im Beispiel kann der Verpflichtete gegen einen Anspruch mit Exekutionstitel nicht widersprechen.
-* **Klagsanbringung (`ausfuehrung128_feiertag`):** Verteilungsbeschluss zugestellt am 8. 11. 2026, Monatsfrist des § 231 Abs 2 bis zum Feiertag 8. 12. oder 9. 12.: ohne Ausweis auf Antrag am 10. 12. ohne Rücksicht auf den Widerspruch auszuführen, am 9. 12. `offen`.
+* **Klagsanbringung (`ausfuehrung128_feiertag`):** Verteilungsbeschluss zugestellt am 8. 11. 2026, Monatsfrist des § 231 Abs 2 bis 9. 12. (8. 12. Feiertag): ohne Ausweis auf Antrag am 10. 12. ohne Rücksicht auf den Widerspruch auszuführen, am 9. 12. noch nicht.
 * **Einstellung mangels Erträgnissen (`einstellung129abs2_zinsen`, `einstellung129abs2_kosten`, `einstellung129abs2_jeder_fall`):** Jahreszinsen 100 Euro: 25 Euro Erträgnisse genügen, 24,99 Euro nicht. Kosten 500 Euro, Einkünfte 200 Euro: Vorschuss 300 Euro genügt, 299,99 Euro nicht. Für alle Eingaben genügt jeder Fall allein (RS0126772).
 * **§ 129 Abs 2 und § 97 Abs 4 (`einstellung129_und_97`, `einstellung129_und_97_beispiel`):** Nach einer Einstellung im zweiten Fall (keine Erträgnisse) verlangt eine neue Bewilligung innerhalb eines Jahres die Bescheinigung (Beispiel); nach dem dritten Fall (unter 25 % der Zinsen) ist für alle Tage und Wertungen nichts zu bescheinigen, obwohl auch dann kaum Erträgnisse zu erwarten sind.
 * **§ 129 Abs 2 und § 39 Abs 1 Z 8 (`einstellung129_und_39`, `einstellung129_und_39_abweichung`):** Ohne zu erwartende Erträgnisse führen für alle Eingaben beide Bestimmungen zur Einstellung; § 129 Abs 2 reicht weiter: 200 Euro Erträgnisse bei 100 Euro Kosten und 1 000 Euro Zinsen sind kein Fall der Z 8, aber einer des § 129 Abs 2.
@@ -138,7 +139,7 @@ Das Modul `Einstellung128` bildet §§ 128 bis 132 EO in Definitionen und Sätze
 * **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Rechtsfolge = `besteht`; ‚nur‘, ‚nur dann … wenn‘ = notwendige Bedingung (fehlt sie, `ausgeschlossen`, sonst ‚nicht geregelt‘); ‚nicht einzubeziehen‘, ‚findet ein Rekurs nicht statt‘, ‚bloß die Wirkung‘ (für die Einstellung) = `ausgeschlossen`; Schweigen des Textes = ‚nicht geregelt‘.
 * Beträge in Cent. Ertragsüberschüsse, vorausgehende Ansprüche, Forderungen und Tilgungen, Kosten, Einkünfte, Vorschuss, Restbetrag sind Eingaben; die Erträgnisse im nächsten Jahr sind eine Prognose (Eingabe, nach den Zuweisungen an Vorrangige, RS0124638). Ob Kosten ‚besondere‘ sind und ob ein Anspruch nach Ansicht des Leiters zum Zug gelangt, sind Wertungen.
-* Tage als `KalenderTag`. Rechtskraft (Tatsache oder aus `rechtskraft130`), Zustellung, Ausweis, Antrag, Zustimmung, Ladung, Erscheinen, Exekutionstitel, Übergabe, Unternehmen und Einigkeit sind Tatsachen. Zählweise der Monatsfrist: Monat nach `Grundlagen.Datum.plusMonate` (gleicher Monatstag, sonst Monatsende); Verschiebung offen zwischen keiner und § 126 Abs 2 ZPO.
+* Tage als `KalenderTag`. Rechtskraft (Tatsache oder aus `rechtskraft130`), Zustellung, Ausweis, Antrag, Zustimmung, Ladung, Erscheinen, Exekutionstitel, Übergabe, Unternehmen und Einigkeit sind Tatsachen. Zählweise der Monatsfrist: Monat nach `Grundlagen.Datum.plusMonate` (gleicher Monatstag, sonst Monatsende); Verschiebung nach § 126 Abs 2 ZPO über § 78 EO (Verfahrensfrist, `Fristart78`).
 * Unmögliche Eingaben ergeben `none`: keine Forderung, Forderung null oder mehr getilgt als geschuldet (`einstellung129abs1`), kein Gläubiger oder mehr Antragsteller als Gläubiger (`antrag129`).
 
 ## Mutationstest
@@ -280,12 +281,12 @@ def widerspruch128 (p : Person128) (ueberschuss vorgehendOhneBestrittenes : Nat)
 def einverstaendnis128 (einig : Bool) : Ausgang :=
   if einig then .besteht else .nichtGeregelt
 
-/-- **§ 128 Abs 4 Satz 1 mit § 231 Abs 2 Satz 1 (sinngemäß), Fristende:** Ende der Frist, binnen der sich ausweisen muss, wer auf den Rechtsweg verwiesen ist: ‚binnen einem Monat nach Zustellung des Verteilungsbeschlusses‘ (Monat nach `Grundlagen.Datum.plusMonate`); ein Ende an einem freien Tag liegt zwischen keiner Verschiebung und § 126 Abs 2 ZPO (`Bewilligung7.rahmen7`, offener Rahmen).
+/-- **§ 128 Abs 4 Satz 1 mit § 231 Abs 2 Satz 1 (sinngemäß), Fristende:** Ende der Frist, binnen der sich ausweisen muss, wer auf den Rechtsweg verwiesen ist: ‚binnen einem Monat nach Zustellung des Verteilungsbeschlusses‘ (Monat nach `Grundlagen.Datum.plusMonate`); ein Ende an einem freien Tag rückt nach § 126 Abs 2 ZPO (Verfahrensfrist, `Fristart78.ende78`).
     * @key p128/abs4/satz1 -/
 def ausweisfristEnde128 (k : Fristkalender) (zustellung : KalenderTag) : Ende :=
-  Bewilligung7.rahmen7 .keine .zpo126 k (Datum.plusMonate zustellung.val 1).toTag
+  Fristart78.ende78 .verfahren k (Datum.plusMonate zustellung.val 1).toTag
 
-/-- **§ 128 Abs 4 Satz 1 mit § 231 Abs 2 Satz 1 (sinngemäß), Rechtsfolge der versäumten Klagsanbringung:** Ist der Verteilungsbeschluss am Tag ohne Rücksicht auf den auf den Rechtsweg verwiesenen Widerspruch auszuführen? Hat sich der Widersprechende nicht binnen der Frist (`ausweisfristEnde128`) ausgewiesen, dass er das Streitverfahren anhängig gemacht hat (Tag des Ausweises, keiner: `none`; ein Ausweis nach dem Ende macht die Frist nicht gewahrt), wird der Beschluss ‚auf Antrag eines jeden durch den Widerspruch betroffenen Berechtigten‘ (Tatsache) ausgeführt: `besteht`; ohne Antrag oder vor dem Ablauf sagt der Satz nichts; am offenen Ende `offen`.
+/-- **§ 128 Abs 4 Satz 1 mit § 231 Abs 2 Satz 1 (sinngemäß), Rechtsfolge der versäumten Klagsanbringung:** Ist der Verteilungsbeschluss am Tag ohne Rücksicht auf den auf den Rechtsweg verwiesenen Widerspruch auszuführen? Hat sich der Widersprechende nicht binnen der Frist (`ausweisfristEnde128`) ausgewiesen, dass er das Streitverfahren anhängig gemacht hat (Tag des Ausweises, keiner: `none`; ein Ausweis nach dem Ende macht die Frist nicht gewahrt), wird der Beschluss ‚auf Antrag eines jeden durch den Widerspruch betroffenen Berechtigten‘ (Tatsache) ausgeführt: `besteht`; ohne Antrag oder vor dem Ablauf sagt der Satz nichts.
     * @key p128/abs4/satz1 -/
 def ausfuehrung128 (k : Fristkalender) (zustellung : KalenderTag) (ausweis : Option KalenderTag) (antrag : Bool) (tag : KalenderTag) :
     Ausgang :=
@@ -626,18 +627,23 @@ theorem rechtsweg128_beispiele :
 theorem einverstaendnis128_beispiele :
     einverstaendnis128 true = .besteht ∧ einverstaendnis128 false = .nichtGeregelt := by decide
 
-/-- **§ 128 Abs 4 Satz 1 mit § 231 Abs 2, Fristende auf einem Feiertag:** Verteilungsbeschluss zugestellt am 8. 11. 2026: ein Monat endet am Feiertag 8. 12., nach § 126 Abs 2 ZPO am 9. 12. Ohne Ausweis und auf Antrag: am 8. 12. ‚nicht geregelt‘, am 9. 12. `offen`, am 10. 12. auszuführen; ohne Antrag ‚nicht geregelt‘. Ausweis am 8. 12.: nicht auszuführen; am 9. 12. `offen`; am 10. 12. zu spät. -/
+/-- **§ 128 Abs 4 Satz 1 mit § 231 Abs 2, Fristende auf einem Feiertag:** Verteilungsbeschluss zugestellt am 8. 11. 2026: ein Monat endet am Feiertag 8. 12., nach § 126 Abs 2 ZPO am 9. 12. Ohne Ausweis und auf Antrag: am 8. und 9. 12. ‚nicht geregelt‘, am 10. 12. auszuführen; ohne Antrag ‚nicht geregelt‘. Ausweis am 8. oder 9. 12.: nicht auszuführen; am 10. 12. zu spät. -/
 theorem ausfuehrung128_feiertag :
-    ausweisfristEnde128 (argKalender .offen) (kt 2026 11 8) = .offen (kt 2026 12 8).val.toTag (kt 2026 12 9).val.toTag ∧
+    ausweisfristEnde128 (argKalender .offen) (kt 2026 11 8) = .am (kt 2026 12 9).val.toTag ∧
     ausfuehrung128 (argKalender .offen) (kt 2026 11 8) none true (kt 2026 12 8) = .nichtGeregelt ∧
-    ausfuehrung128 (argKalender .offen) (kt 2026 11 8) none true (kt 2026 12 9) = .offen ∧
+    ausfuehrung128 (argKalender .offen) (kt 2026 11 8) none true (kt 2026 12 9) = .nichtGeregelt ∧
     ausfuehrung128 (argKalender .offen) (kt 2026 11 8) none true (kt 2026 12 10) = .besteht ∧
     ausfuehrung128 (argKalender .offen) (kt 2026 11 8) none false (kt 2026 12 10) = .nichtGeregelt ∧
     ausfuehrung128 (argKalender .offen) (kt 2026 11 8) (some (kt 2026 12 8)) true (kt 2026 12 15) = .nichtGeregelt ∧
-    ausfuehrung128 (argKalender .offen) (kt 2026 11 8) (some (kt 2026 12 9)) true (kt 2026 12 15) = .offen ∧
+    ausfuehrung128 (argKalender .offen) (kt 2026 11 8) (some (kt 2026 12 9)) true (kt 2026 12 15) = .nichtGeregelt ∧
     ausfuehrung128 (argKalender .offen) (kt 2026 11 8) (some (kt 2026 12 10)) true (kt 2026 12 15) = .besteht ∧
     ausfuehrung128 (argKalender .offen) (kt 2026 11 8) (some (kt 2026 12 20)) true (kt 2026 12 15) = .besteht ∧
     ausfuehrung128 (argKalender .offen) (kt 2026 11 8) none true (kt 2026 11 8) = .nichtGeregelt := by decide +kernel
+
+/-- **§ 128 Abs 4 mit § 231 Abs 2, Ende am Karfreitag:** Zustellung am 3. 3. 2026: der Monat endet rechnerisch am Karfreitag, 3. 4. 2026, als Verfahrensfrist bis Dienstag, 7. 4. (§ 126 Abs 2 ZPO); eine materielle Frist bliebe hier offen. -/
+theorem ausweisfrist128_karfreitag :
+    ausweisfristEnde128 (argKalender .offen) (kt 2026 3 3) = .am (kt 2026 4 7).val.toTag := by
+  decide +kernel
 
 /-! ## Sätze zu § 129 -/
 

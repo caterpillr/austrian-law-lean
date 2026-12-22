@@ -840,11 +840,11 @@ theorem hinweis137_beispiele :
     hinweisNach137 .wortlaut true false = .besteht ∧ hinweisNach137 .rechtsprechung true false = .nichtGeregelt ∧
     hinweis137 true false = .offen ∧ hinweis137 true true = .besteht ∧ hinweis137 false true = .nichtGeregelt := by decide
 
-/-- **§ 137 Abs 3 mit § 101:** Gerichte 1 (Bewilligung) und 2 (Vollzug), Antrag beim Bewilligungsgericht, Auftrag zugestellt am 24. 11. 2026, Frist 14 Tage (Ende am Feiertag 8. 12. oder am 9. 12.). Undurchführbar und beseitigbar: Auftrag; ohne Dartun Abweisung am 10. 12., am 9. 12. `offen`. Erst aus dem Vollzugsstand und nicht beseitigbar: Einstellung sofort; ist die Undurchführbarkeit offen, `offen`; nicht undurchführbar ‚nicht geregelt‘. Frist von null Tagen: `none`. -/
+/-- **§ 137 Abs 3 mit § 101:** Gerichte 1 (Bewilligung) und 2 (Vollzug), Antrag beim Bewilligungsgericht, Auftrag zugestellt am 24. 11. 2026, Frist 14 Tage (Feiertag 8. 12., verschoben auf den 9. 12.). Undurchführbar und beseitigbar: Auftrag; ohne Dartun Abweisung am 10. 12., am 9. 12. noch nicht. Erst aus dem Vollzugsstand und nicht beseitigbar: Einstellung sofort; ist die Undurchführbarkeit offen, `offen`; nicht undurchführbar ‚nicht geregelt‘. Frist von null Tagen: `none`. -/
 theorem undurchfuehrbar137_beispiele :
     undurchfuehrbar137 ⟨1, 2⟩ 1 .ja .ja false (argKalender .offen) (kt 2026 11 24) 14 none (kt 2026 12 10) .auftrag = some .besteht ∧
     undurchfuehrbar137 ⟨1, 2⟩ 1 .ja .ja false (argKalender .offen) (kt 2026 11 24) 14 none (kt 2026 12 10) .abweisung = some .besteht ∧
-    undurchfuehrbar137 ⟨1, 2⟩ 1 .ja .ja false (argKalender .offen) (kt 2026 11 24) 14 none (kt 2026 12 9) .abweisung = some .offen ∧
+    undurchfuehrbar137 ⟨1, 2⟩ 1 .ja .ja false (argKalender .offen) (kt 2026 11 24) 14 none (kt 2026 12 9) .abweisung = some .nichtGeregelt ∧
     undurchfuehrbar137 ⟨1, 2⟩ 1 .ja .nein true (argKalender .offen) (kt 2026 11 24) 14 none (kt 2026 11 24) .einstellung = some .besteht ∧
     undurchfuehrbar137 ⟨1, 2⟩ 1 .offen .nein true (argKalender .offen) (kt 2026 11 24) 14 none (kt 2026 11 24) .einstellung = some .offen ∧
     undurchfuehrbar137 ⟨1, 2⟩ 1 .nein .nein true (argKalender .offen) (kt 2026 11 24) 14 none (kt 2026 11 24) .einstellung

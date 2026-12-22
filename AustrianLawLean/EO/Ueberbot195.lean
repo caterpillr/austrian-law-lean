@@ -60,6 +60,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text: § 195 (11 Treffer, alle geles
 * §§ 195, 198 und 199, OGH **RS0002916** (`ECLI:AT:OGH0002:1973:RS0002916`, 3Ob44/73; 1973-03-06): »Zulässigkeit eines Überbotes eines Bieters, dem der Zuschlag nach der Versteigerung gemäß § 8 Abs 6 BgldGVG versagt wurde.« Einordnung: Betrifft ein Überbot nach Burgenländischem Grundverkehrsrecht; über `grundverkehr195` nur als Wertung, nicht modelliert.
 * § 195, OGH **RS0002911** (`ECLI:AT:OGH0002:1972:RS0002911`, 3Ob26/72; 1972-02-24): »Überbot nur unter den Voraussetzungen des § 195 Abs 1 EO zulässig.« Einordnung: Überbot nur unter den Voraussetzungen des Abs 1. Spannung (siehe dort), gerechnet in `zulaessigNach195 .rechtsprechung`. § 195 Abs 1 lautet seit der Stammfassung gleich (Fassung vom 30. 6. 2021 gelesen, `NOR40009564`).
 * § 195, OGH **RS0002993** (`ECLI:AT:OGH0002:1968:RS0002993`, 3Ob139/68; 1968-11-20): »Ein Überbieter, der nicht unter die im § 187 EO genannten Personen fällt, kann den Zuschlag nicht wegen Verletzung des § 171 Abs 6 EO anfechten.« Einordnung: Betrifft die Anfechtung des Zuschlags durch einen Überbieter (§§ 171, 187); nicht modelliert.
+* § 196, **OGH 3 Ob 37/91** (24. 4. 1991, `JJT_19910424_OGH0002_0030OB00037_9100000_000`): »Die Ausführungen des Rekursgerichtes über die Rechtzeitigkeit des Überbotes entsprechen den Bestimmungen des § 126 Abs 2 und § 125 Abs 1 ZPO iVm § 78 EO und der ständigen Rechtsprechung«. Einordnung: Die 14 Tage endeten am 1. Jänner; die Frist für das Überbot rückt nach § 126 Abs 2 ZPO auf den nächsten Werktag. Gerechnet in `fristEnde196` (siehe `Fristart78`).
 * § 196, OGH **RS0107697** (`ECLI:AT:OGH0002:1997:RS0107697`, 3Ob4/97b; 5Ob81/98t; 7Ob164/01w; 4Ob172/03b; 3Ob156/06x; 8Ob95/25s; 3Ob51/26k; 2026-04-29): »Auch eine befristete Bankgarantie ist als Sicherheitsleistung geeignet, wenn sie weder zusätzliche Bedingungen noch Effektivklauseln enthält.« Einordnung: Ergänzt § 196 Abs 1 Satz 2 (§ 196 steht in den Normen des Rechtssatzes): Die Bankgarantie ohne zusätzliche Bedingungen und Effektivklauseln ist eine geeignete Sicherheit, auch befristet. Spannung (siehe dort), gerechnet in `tauglich196` (`Sicherheit196.bankgarantie` mit der Wertung ‚ohne Bedingungen‘ als Eingabe).
 * § 196, OGH **RS0108248** (`ECLI:AT:OGH0002:1997:RS0108248`, 3Ob2194/96k (3Ob2195/96g); 1997-07-09): »Ein wirksames Überbot kann auch vor Anschlag der Zuschlagserteilung an der Gerichtstafel abgegeben werden.« Einordnung: Ein wirksames Überbot kann schon vor dem Anschlag der Zuschlagserteilung abgegeben werden. Zur Fassung vor der EO-Novelle 2008 (Fassung vom 1. 1. 2008 gelesen, `NOR40009565`: § 196 Abs 1 bestand nur aus den heutigen Sätzen 1 und 2, gleich lautend); der Anschlag an der Gerichtstafel ist heute die öffentliche Bekanntmachung. Spannung (siehe dort), gerechnet in `anbringungNach196 .rechtsprechung`.
 * § 196, OGH **RS0002935** (`ECLI:AT:OGH0002:1988:RS0002935`, 3Ob111/88 (3Ob112/88 - 3Ob116/88); 1988-10-19): »Auch ein Auswechseln der Person des Überbieters ist unzulässig.« Einordnung: Auswechseln des Überbieters unzulässig. Spannung (siehe dort), gerechnet in `aenderungNach196 .rechtsprechung`.
@@ -141,7 +142,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text: § 195 (11 Treffer, alle geles
 
 **Rechtsprechung:** OGH RS0125881, 3 Ob 22/10x, 24. 3. 2010: »Die Antinomie zwischen § 197 Satz 1 EO idF der EO-Novelle 2008 und § 198 Abs 1 Satz 1 EO ist im Hinblick auf den Gesetzeszweck, Missbräuche zu vermeiden, dahin aufzulösen, dass § 198 Abs 1 Satz 1 EO berichtigend dahin auszulegen ist, dass nach Einlangen eines Überbots die Aufforderung zum Erlag der Sicherheit bereits nach Ablauf der für die Anbringung des Überbots offenstehenden Frist zu erlassen ist.«
 
-**Modell:** `aufforderungNach198` rechnet beide Sichten: Der Wortlaut nennt keinen Zeitpunkt (‚nicht geregelt‘), nach der Rechtsprechung nach dem Fristende `besteht`, im offenen Rahmen `offen`; vorher sagt auch der Rechtssatz nichts (‚nicht geregelt‘, kein Umkehrschluss aus ‚nach Ablauf‘); `aufforderung198_beispiele`.
+**Modell:** `aufforderungNach198` rechnet beide Sichten: Der Wortlaut nennt keinen Zeitpunkt (‚nicht geregelt‘), nach der Rechtsprechung nach dem Fristende `besteht`; vorher sagt auch der Rechtssatz nichts (‚nicht geregelt‘, kein Umkehrschluss aus ‚nach Ablauf‘); `aufforderung198_beispiele`.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
@@ -149,7 +150,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text: § 195 (11 Treffer, alle geles
 * **Wirksamkeit ohne Sicherheit (§ 196 Abs 1 Satz 3):** ‚wird wirksam, wenn‘ ohne ‚nur‘: ohne Leistung ‚nicht geregelt‘ (`wirksam196`); zugelassen wird nach § 198 Abs 1 Satz 2 nur ein wirksames Überbot (`zulassung198`).
 * **Bargeld (§ 196 Abs 1 Satz 2):** Anders als das Vadium nach § 179 Abs 1 (nur Sparurkunden, `Termin177.geeignet179`) genügt für das Überbot auch Bargeld (`tauglich196`).
 * **Viertel und drei Viertel:** ohne Rundung über Vielfache gerechnet (`Zuschlag182.unterDreiViertel195`, `reichtPreis195`, `tauglich196`); der bekannt zu machende Mindestbetrag ist auf Cent aufgerundet (`mindestpreis195`, `reichtPreis195_gdw`).
-* **Fristen ohne Verschiebungsregel:** Ob ein Fristende an einem freien Tag rückt, sagt die EO für §§ 196, 197 und 199 nicht: offener Rahmen (`Saeumnis55a.fristEnde56`, `Zuschlag182.achtTage183`).
+* **Fristen ohne eigene Verschiebungsregel:** Ob ein Fristende an einem freien Tag rückt, sagt die EO für §§ 196, 197 und 199 nicht selbst. Die Fristen für die Anbringung des Überbots, die Sicherheit und die Entkräftung sind Verfahrensfristen: § 126 Abs 2 ZPO gilt über § 78 Abs 1 EO (`Saeumnis55a.fristEnde56`; zur Anbringung OGH 3 Ob 37/91, siehe „Rechtsprechung“). Die acht Tage des § 199 treffen das Gericht; ihr Ende bleibt im offenen Rahmen (`Zuschlag182.achtTage183`).
 * **Gleichstand (§ 198 Abs 1 Satz 2):** Gleicher Preis und gleicher Zeitpunkt des Einlangens: das Zuvorkommen entscheidet nicht, `offen` (`zulassung198`).
 * **‚Liegenschaft‘ und § 238:** Anmerkung im Grundbuch und Übergabe der Liegenschaft (§ 199 Abs 1 Satz 4, Abs 4 Satz 2) beim Anteil, beim Superädifikat und beim Baurecht über `Versteigerung133.liegenschaft238`.
 
@@ -160,7 +161,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text: § 195 (11 Treffer, alle geles
 * **Höchstens ein Überbieter (`vorrang198_asymm`):** Der Vorrang nach Preis und Zuvorkommen ist für alle Überbote asymmetrisch.
 * **Bekanntmachung und Anmerkung wie § 183 (`schritt199_wie_183`):** für alle Gegenstände.
 * **Verwaltung nach Übergabe (`anordnung199_wie_190`):** Nach der Übergabe kann niemand mehr nach § 190 beantragen; nach der Annahme des Überbots ordnet das Gericht von Amts wegen an.
-* **Fristen (`anbringung196_feiertag`, `wirksam196_feiertag`, `entkraeftung197_feiertag`, `achtTage199_feiertag`):** Enden am Feiertag 8. 12. 2026 sind offen bis 9. 12.
+* **Fristen (`anbringung196_feiertag`, `wirksam196_feiertag`, `entkraeftung197_feiertag`, `achtTage199_feiertag`):** Rechnerische Enden am Feiertag 8. 12. 2026 rücken nach §§ 196 und 197 auf den 9. 12.; bei der Zustellung nach § 199 ist das Ende offen bis 9. 12.
 
 **Annahmen:**
 
@@ -234,12 +235,12 @@ def grundverkehr195 (unterliegt : Bool) (erfuellt : Wertung) : Ausgang :=
 
 /-! ## Anbringung und Sicherheit (§ 196) -/
 
-/-- **§ 196 Abs 1 Satz 1 (Fristende, offener Rahmen):** ‚innerhalb von 14 Tagen nach öffentlicher Bekanntmachung der Zuschlagserteilung‘: der Tag der Bekanntmachung zählt nicht; ein Ende an einem freien Tag zwischen keiner Verschiebung und § 126 Abs 2 ZPO (`Saeumnis55a.fristEnde56`).
+/-- **§ 196 Abs 1 Satz 1 (Fristende):** ‚innerhalb von 14 Tagen nach öffentlicher Bekanntmachung der Zuschlagserteilung‘: der Tag der Bekanntmachung zählt nicht; ein Ende an einem freien Tag rückt nach § 126 Abs 2 ZPO (`Saeumnis55a.fristEnde56`, Verfahrensfrist; OGH 3 Ob 37/91).
     * @key p196/abs1/satz1 -/
 def fristEnde196 (k : Fristkalender) (bekanntmachung : KalenderTag) : Ende :=
-  Saeumnis55a.fristEnde56 k bekanntmachung 14
+  Saeumnis55a.fristEnde56 .verfahren k bekanntmachung 14
 
-/-- **§ 196 Abs 1 Satz 1 (je Sicht):** Ist das am Tag angebrachte Überbot rechtzeitig? Nach der Bekanntmachung bis zum Fristende `besteht`, im offenen Rahmen `offen`. Danach nach dem **Wortlaut** ‚nicht geregelt‘ (die Folge der Verspätung nennt § 196 nicht), nach der **Rechtsprechung** `ausgeschlossen` (OGH RS0002921: Zwangswirkung, ein nicht entsprechendes Überbot ist zurückzuweisen). Vor der Bekanntmachung (keine oder später): nach dem Wortlaut ‚nicht geregelt‘, nach der Rechtsprechung `besteht` (OGH RS0108248: ein wirksames Überbot auch vor dem Anschlag).
+/-- **§ 196 Abs 1 Satz 1 (je Sicht):** Ist das am Tag angebrachte Überbot rechtzeitig? Nach der Bekanntmachung bis zum Fristende `besteht`. Danach nach dem **Wortlaut** ‚nicht geregelt‘ (die Folge der Verspätung nennt § 196 nicht), nach der **Rechtsprechung** `ausgeschlossen` (OGH RS0002921: Zwangswirkung, ein nicht entsprechendes Überbot ist zurückzuweisen). Vor der Bekanntmachung (keine oder später): nach dem Wortlaut ‚nicht geregelt‘, nach der Rechtsprechung `besteht` (OGH RS0108248: ein wirksames Überbot auch vor dem Anschlag).
     * @key p196/abs1/satz1 -/
 def anbringungNach196 (s : Sicht5b) (k : Fristkalender) (bekanntmachung : Option KalenderTag) (anbringung : KalenderTag) :
     Ausgang :=
@@ -286,10 +287,10 @@ def tauglich196 (preis : Nat) : Sicherheit196 → Wertung
          | _ => .offen)
   | .andere _ => .offen
 
-/-- **§ 196 Abs 1 Satz 2 (Fristende):** ‚binnen sieben Tagen nach gerichtlicher Aufforderung‘: der Tag der Aufforderung zählt nicht; offener Rahmen wie `fristEnde196`.
+/-- **§ 196 Abs 1 Satz 2 (Fristende):** ‚binnen sieben Tagen nach gerichtlicher Aufforderung‘: der Tag der Aufforderung zählt nicht; Verschiebung wie `fristEnde196`.
     * @key p196/abs1/satz2 -/
 def erlagEnde196 (k : Fristkalender) (aufforderung : KalenderTag) : Ende :=
-  Saeumnis55a.fristEnde56 k aufforderung 7
+  Saeumnis55a.fristEnde56 .verfahren k aufforderung 7
 
 /-- Der Erlag der Sicherheit für ein Überbot (Tatsachen). -/
 structure Erlag196 where
@@ -375,10 +376,10 @@ def verstaendigung197 (hoechstesMitSicherheit letztesWirksam : Bool) : Ausgang :
   beide5b (verstaendigungNach197 .wortlaut hoechstesMitSicherheit letztesWirksam)
     (verstaendigungNach197 .rechtsprechung hoechstesMitSicherheit letztesWirksam)
 
-/-- **§ 197 Satz 2 (Fristende):** ‚innerhalb dreier Tage, nachdem ihm das letzte rechtzeitig eingelangte Überbot mitgeteilt wurde‘: der Tag der Mitteilung zählt nicht; offener Rahmen wie `fristEnde196`.
+/-- **§ 197 Satz 2 (Fristende):** ‚innerhalb dreier Tage, nachdem ihm das letzte rechtzeitig eingelangte Überbot mitgeteilt wurde‘: der Tag der Mitteilung zählt nicht; Verschiebung wie `fristEnde196`.
     * @key p197/t1/satz2 -/
 def entkraeftungEnde197 (k : Fristkalender) (mitteilung : KalenderTag) : Ende :=
-  Saeumnis55a.fristEnde56 k mitteilung 3
+  Saeumnis55a.fristEnde56 .verfahren k mitteilung 3
 
 /-- Die Mitteilung des letzten Überbots an den Ersteher (Tatsachen). -/
 structure Mitteilung197 where
@@ -456,7 +457,7 @@ def zulassung198 (erhoeht : Bool) (u : Ueberbot198) (andere : List Ueberbot198) 
     else if wirksame.all (fun b => vorrang198 u b) then .besteht
     else .offen
 
-/-- **§ 198 Abs 1 Satz 1 mit § 196 Abs 1 Satz 2 (je Sicht):** Darf das Gericht den Überbieter am Tag zum Erlag der Sicherheit auffordern? Der **Wortlaut** nennt keinen Zeitpunkt (‚nicht geregelt‘). Nach der **Rechtsprechung** ist § 198 Abs 1 Satz 1 berichtigend so auszulegen, dass die Aufforderung ‚bereits nach Ablauf der für die Anbringung des Überbots offenstehenden Frist‘ zu erlassen ist (OGH RS0125881): nach dem Fristende `besteht`, im offenen Rahmen `offen`. Vor dem Fristende sagt der Rechtssatz nichts (er verbietet die frühere Aufforderung nicht, kein Umkehrschluss): `nichtGeregelt`.
+/-- **§ 198 Abs 1 Satz 1 mit § 196 Abs 1 Satz 2 (je Sicht):** Darf das Gericht den Überbieter am Tag zum Erlag der Sicherheit auffordern? Der **Wortlaut** nennt keinen Zeitpunkt (‚nicht geregelt‘). Nach der **Rechtsprechung** ist § 198 Abs 1 Satz 1 berichtigend so auszulegen, dass die Aufforderung ‚bereits nach Ablauf der für die Anbringung des Überbots offenstehenden Frist‘ zu erlassen ist (OGH RS0125881): nach dem Fristende `besteht`. Vor dem Fristende sagt der Rechtssatz nichts (er verbietet die frühere Aufforderung nicht, kein Umkehrschluss): `nichtGeregelt`.
     * @key p198/abs1/satz1 -/
 def aufforderungNach198 (s : Sicht5b) (k : Fristkalender) (bekanntmachung tag : KalenderTag) : Ausgang :=
   match s with
@@ -646,10 +647,10 @@ theorem beruecksichtigung195_beispiele :
     grundverkehr195 true .nein = .ausgeschlossen ∧ grundverkehr195 true .ja = .nichtGeregelt ∧
     grundverkehr195 true .offen = .offen ∧ grundverkehr195 false .nein = .nichtGeregelt := by decide
 
-/-- **§ 196 Abs 1 Satz 1, Fristende auf einem Feiertag:** Bekanntmachung am 24. 11. 2026: der 14. Tag ist der Feiertag 8. 12., offen bis 9. 12.; Überbot am 8. 12. rechtzeitig, am 9. 12. `offen`; am 10. 12. nach dem Wortlaut nicht geregelt, nach der Rechtsprechung zurückzuweisen (zusammen `offen`). Vor der Bekanntmachung und ohne Bekanntmachung: nach der Rechtsprechung rechtzeitig, nach dem Wortlaut nicht geregelt. -/
+/-- **§ 196 Abs 1 Satz 1, Fristende auf einem Feiertag:** Bekanntmachung am 24. 11. 2026: der 14. Tag ist der Feiertag 8. 12., verschoben auf den 9. 12.; Überbot am 8. und 9. 12. rechtzeitig; am 10. 12. nach dem Wortlaut nicht geregelt, nach der Rechtsprechung zurückzuweisen (zusammen `offen`). Vor der Bekanntmachung und ohne Bekanntmachung: nach der Rechtsprechung rechtzeitig, nach dem Wortlaut nicht geregelt. -/
 theorem anbringung196_feiertag :
     anbringung196 kalender2026 (some (kt 2026 11 24)) (kt 2026 12 8) = .besteht ∧
-    anbringung196 kalender2026 (some (kt 2026 11 24)) (kt 2026 12 9) = .offen ∧
+    anbringung196 kalender2026 (some (kt 2026 11 24)) (kt 2026 12 9) = .besteht ∧
     anbringungNach196 .wortlaut kalender2026 (some (kt 2026 11 24)) (kt 2026 12 10) = .nichtGeregelt ∧
     anbringungNach196 .rechtsprechung kalender2026 (some (kt 2026 11 24)) (kt 2026 12 10) = .ausgeschlossen ∧
     anbringung196 kalender2026 (some (kt 2026 11 24)) (kt 2026 11 24) = .besteht ∧
@@ -657,6 +658,20 @@ theorem anbringung196_feiertag :
     anbringungNach196 .rechtsprechung kalender2026 (some (kt 2026 11 24)) (kt 2026 11 23) = .besteht ∧
     anbringungNach196 .rechtsprechung kalender2026 none (kt 2026 11 23) = .besteht ∧
     anbringung196 kalender2026 none (kt 2026 11 23) = .offen := by
+  decide +kernel
+
+/-- **§§ 196 und 197, Ende an einem Werktag:** Bekanntmachung am 25. 11. (vierzehn Tage), Aufforderung am 2. 12. (sieben Tage) und Mitteilung am 6. 12. 2026 (drei Tage): alle drei Fristen enden am Mittwoch, 9. 12. Bindet die Längen der Fristen. -/
+theorem fristen196_197_werktag :
+    fristEnde196 kalender2026 (kt 2026 11 25) = .am (kt 2026 12 9).val.toTag ∧
+    erlagEnde196 kalender2026 (kt 2026 12 2) = .am (kt 2026 12 9).val.toTag ∧
+    entkraeftungEnde197 kalender2026 (kt 2026 12 6) = .am (kt 2026 12 9).val.toTag := by
+  decide +kernel
+
+/-- **§§ 196 und 197, Ende am Karfreitag:** Bekanntmachung am 20. 3., Aufforderung am 27. 3. oder Mitteilung am 31. 3. 2026: rechnerisches Ende am Karfreitag, 3. 4. 2026, als Verfahrensfrist bis Dienstag, 7. 4. (§ 126 Abs 2 ZPO); eine materielle Frist bliebe hier offen. -/
+theorem fristen196_197_karfreitag :
+    fristEnde196 kalender2026 (kt 2026 3 20) = .am (kt 2026 4 7).val.toTag ∧
+    erlagEnde196 kalender2026 (kt 2026 3 27) = .am (kt 2026 4 7).val.toTag ∧
+    entkraeftungEnde197 kalender2026 (kt 2026 3 31) = .am (kt 2026 4 7).val.toTag := by
   decide +kernel
 
 /-- **§ 196 Abs 1 Satz 2, Grenze:** Welche Sicherheit reicht? Preis 125 000 Euro: Bargeld oder Sparurkunden über 31 250 Euro reichen, über 31 249,99 Euro nicht. Eine Bankgarantie über 31 250 Euro ohne Bedingungen reicht (OGH RS0107697), mit Bedingungen oder wenn das offen ist: `offen`; unter dem Viertel nicht. Eine andere Sicherheit nennt Satz 2 nicht, ohne sie auszuschließen: `offen`. -/
@@ -670,10 +685,10 @@ theorem tauglich196_grenze :
     tauglich196 12500000 (.bankgarantie 3125000 .offen) = .offen ∧
     tauglich196 12500000 (.bankgarantie 3124999 .offen) = .nein := by decide
 
-/-- **§ 196 Abs 1 Satz 2 und 3, Fristende auf einem Feiertag:** Aufforderung am 1. 12. 2026: der 7. Tag ist der Feiertag 8. 12., offen bis 9. 12. Wird das Überbot wirksam? Erlag reichenden Bargelds am 8. 12.: wirksam; am 9. 12. `offen`; am 10. 12. oder zu wenig oder kein Erlag: nicht geregelt. Eine reichende Bankgarantie ohne Bedingungen (OGH RS0107697) am 8. 12.: wirksam; ist offen, ob sie Bedingungen enthält, oder eine andere Sicherheit: `offen`. -/
+/-- **§ 196 Abs 1 Satz 2 und 3, Fristende auf einem Feiertag:** Aufforderung am 1. 12. 2026: der 7. Tag ist der Feiertag 8. 12., verschoben auf den 9. 12. Wird das Überbot wirksam? Erlag reichenden Bargelds am 8. oder 9. 12.: wirksam; am 10. 12. oder zu wenig oder kein Erlag: nicht geregelt. Eine reichende Bankgarantie ohne Bedingungen (OGH RS0107697) am 8. 12.: wirksam; ist offen, ob sie Bedingungen enthält, oder eine andere Sicherheit: `offen`. -/
 theorem wirksam196_feiertag :
     wirksam196 kalender2026 12500000 (kt 2026 12 1) (some ⟨kt 2026 12 8, .bargeld 3125000⟩) = .besteht ∧
-    wirksam196 kalender2026 12500000 (kt 2026 12 1) (some ⟨kt 2026 12 9, .bargeld 3125000⟩) = .offen ∧
+    wirksam196 kalender2026 12500000 (kt 2026 12 1) (some ⟨kt 2026 12 9, .bargeld 3125000⟩) = .besteht ∧
     wirksam196 kalender2026 12500000 (kt 2026 12 1) (some ⟨kt 2026 12 10, .bargeld 3125000⟩) = .nichtGeregelt ∧
     wirksam196 kalender2026 12500000 (kt 2026 12 1) (some ⟨kt 2026 12 8, .bargeld 3124999⟩) = .nichtGeregelt ∧
     wirksam196 kalender2026 12500000 (kt 2026 12 1) none = .nichtGeregelt ∧
@@ -714,10 +729,10 @@ theorem verstaendigung197_beispiele :
 /-- Musterfall der Mitteilung: am 5. 12. 2026, ausdrücklich als letztes Überbot oder nicht. -/
 def mitteilungBsp197 (alsLetztes : Bool) : Mitteilung197 := ⟨kt 2026 12 5, alsLetztes⟩
 
-/-- **§ 197 Satz 2, Fristende auf einem Feiertag:** Mitteilung am 5. 12. 2026: der dritte Tag ist der Feiertag 8. 12., offen bis 9. 12. Erhöhung auf das höchste Überbot (125 000 Euro) am 8. 12.: entkräftet; am 9. 12. `offen`; am 10. 12. nicht geregelt. Wurde das Überbot nicht ausdrücklich als letztes mitgeteilt, ist die Erhöhung am 10. 12. nach der Rechtsprechung noch rechtzeitig (`offen`). Erhöhung um einen Cent zu wenig: nicht geregelt. Ohne Mitteilung: entkräftet. -/
+/-- **§ 197 Satz 2, Fristende auf einem Feiertag:** Mitteilung am 5. 12. 2026: der dritte Tag ist der Feiertag 8. 12., verschoben auf den 9. 12. Erhöhung auf das höchste Überbot (125 000 Euro) am 8. oder 9. 12.: entkräftet; am 10. 12. nicht geregelt. Wurde das Überbot nicht ausdrücklich als letztes mitgeteilt, ist die Erhöhung am 10. 12. nach der Rechtsprechung noch rechtzeitig (`offen`). Erhöhung um einen Cent zu wenig: nicht geregelt. Ohne Mitteilung: entkräftet. -/
 theorem entkraeftung197_feiertag :
     entkraeftung197 kalender2026 (some (mitteilungBsp197 true)) (kt 2026 12 8) 12500000 12500000 = .besteht ∧
-    entkraeftung197 kalender2026 (some (mitteilungBsp197 true)) (kt 2026 12 9) 12500000 12500000 = .offen ∧
+    entkraeftung197 kalender2026 (some (mitteilungBsp197 true)) (kt 2026 12 9) 12500000 12500000 = .besteht ∧
     entkraeftung197 kalender2026 (some (mitteilungBsp197 true)) (kt 2026 12 10) 12500000 12500000 = .nichtGeregelt ∧
     entkraeftung197 kalender2026 (some (mitteilungBsp197 false)) (kt 2026 12 10) 12500000 12500000 = .offen ∧
     entkraeftungNach197 .rechtsprechung kalender2026 (some (mitteilungBsp197 false)) (kt 2026 12 10) 12500000 12500000 = .besteht ∧
@@ -748,11 +763,11 @@ theorem zulassung198_beispiele :
     zulassung198 false ⟨13000000, 2, false⟩ [] = .nichtGeregelt ∧
     zulassung198 true ⟨13000000, 2, true⟩ [] = .ausgeschlossen := by decide
 
-/-- **§ 198 Abs 1 Satz 1 mit § 196 Abs 1 Satz 2, Beispiele:** Bekanntmachung am 24. 11. 2026, Anbringungsfrist offen bis 9. 12.: Wann hat das Gericht zum Erlag aufzufordern? Nach der Rechtsprechung ab 10. 12., am 9. 12. ist es offen; zum 8. 12. sagt auch der Rechtssatz nichts (nicht geregelt, in beiden Sichten); der Wortlaut nennt keinen Zeitpunkt. -/
+/-- **§ 198 Abs 1 Satz 1 mit § 196 Abs 1 Satz 2, Beispiele:** Bekanntmachung am 24. 11. 2026, Anbringungsfrist bis 9. 12. (der 8. 12. ist Feiertag): Wann hat das Gericht zum Erlag aufzufordern? Nach der Rechtsprechung ab 10. 12.; zum 8. und 9. 12. sagt auch der Rechtssatz nichts (nicht geregelt, in beiden Sichten); der Wortlaut nennt keinen Zeitpunkt. -/
 theorem aufforderung198_beispiele :
     aufforderungNach198 .rechtsprechung kalender2026 (kt 2026 11 24) (kt 2026 12 8) = .nichtGeregelt ∧
     aufforderung198 kalender2026 (kt 2026 11 24) (kt 2026 12 8) = .nichtGeregelt ∧
-    aufforderungNach198 .rechtsprechung kalender2026 (kt 2026 11 24) (kt 2026 12 9) = .offen ∧
+    aufforderungNach198 .rechtsprechung kalender2026 (kt 2026 11 24) (kt 2026 12 9) = .nichtGeregelt ∧
     aufforderungNach198 .rechtsprechung kalender2026 (kt 2026 11 24) (kt 2026 12 10) = .besteht ∧
     aufforderungNach198 .wortlaut kalender2026 (kt 2026 11 24) (kt 2026 12 10) = .nichtGeregelt ∧
     aufforderung198 kalender2026 (kt 2026 11 24) (kt 2026 12 10) = .offen := by

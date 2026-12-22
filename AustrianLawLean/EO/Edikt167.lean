@@ -227,10 +227,10 @@ open AustrianLawLean.EO.Ediktsdatei71 (Weg71)
 
 /-! ## Anberaumung des Termins (§ 167) -/
 
-/-- **§ 167 Abs 1:** Hat das Gericht am Tag den Versteigerungstermin zu bestimmen? ‚Nach Ablauf der Einwendungsfrist gegen den Schätzwert‘ (§ 144 Abs 1 Satz 2: Zustellung der Aufforderung, festgesetzte Länge in Tagen; Ablauf wie `Saeumnis55a.fristVersaeumt56`): nach dem Ablauf `besteht`, am offenen Ende `offen`; vorher sagt Abs 1 nichts (kein ‚erst‘). Frist von null Tagen: `none`. Rechnet wie die Ergänzung nach § 145 bei nötiger Ergänzung (`anberaumung167_wie_145`).
+/-- **§ 167 Abs 1:** Hat das Gericht am Tag den Versteigerungstermin zu bestimmen? ‚Nach Ablauf der Einwendungsfrist gegen den Schätzwert‘ (§ 144 Abs 1 Satz 2: Zustellung der Aufforderung, festgesetzte Länge in Tagen; Ablauf wie `Saeumnis55a.fristVersaeumt56`): nach dem Ablauf `besteht`; vorher sagt Abs 1 nichts (kein ‚erst‘). Frist von null Tagen: `none`. Rechnet wie die Ergänzung nach § 145 bei nötiger Ergänzung (`anberaumung167_wie_145`).
     * @key p167/abs1 -/
 def anberaumung167 (k : Fristkalender) (aufforderung : KalenderTag) (fristTage : Nat) (tag : KalenderTag) : Option Ausgang :=
-  (Saeumnis55a.fristVersaeumt56 k aufforderung fristTage none tag).map folgeWenn
+  (Saeumnis55a.fristVersaeumt56 .verfahren k aufforderung fristTage none tag).map folgeWenn
 
 /-- **§ 167 Abs 2 Satz 1:** Liegt der Termin ‚auf ein bis zwei Monate hinaus‘ ab der Anberaumung? Grenzen mit der Monatsrechnung der Grundlagen (`Datum.plusMonate`, Klemmregel auf das Monatsende), beide Grenzen eingeschlossen; innerhalb entscheidet das Ermessen des Gerichts (nicht abgebildet). Ein Termin vor der Anberaumung: `none`.
     * @key p167/abs2/satz1 -/
@@ -411,12 +411,12 @@ def angaben168z4 (g : Gegenstand97) : List Angabe168 :=
   | .anteil false => [.grundstuecksgroesse, .anteilsgroesse]
   | _ => [.grundstuecksgroesse]
 
-/-- **§ 168 Z 10:** Hat der Verpflichtete den Verzicht auf die Steuerbefreiung ‚bis spätestens vierzehn Tage nach Bekanntgabe des Schätzwertes (§ 144)‘ mitgeteilt? Keine Mitteilung: `nein`; sonst, ob sie bis zum Ende der Frist kam (Ende wie `Saeumnis55a.fristEnde56`: offener Rahmen bei einem freien Tag); eine Mitteilung vor der Bekanntgabe ist rechtzeitig. Gleiche Frist wie die Anträge nach § 146 Abs 1 Z 2, 4 und 5 (`verzicht168_wie_146`).
+/-- **§ 168 Z 10:** Hat der Verpflichtete den Verzicht auf die Steuerbefreiung ‚bis spätestens vierzehn Tage nach Bekanntgabe des Schätzwertes (§ 144)‘ mitgeteilt? Keine Mitteilung: `nein`; sonst, ob sie bis zum Ende der Frist kam (Ende wie `Saeumnis55a.fristEnde56`, an einem freien Tag am nächsten Werktag, Verfahrensfrist); eine Mitteilung vor der Bekanntgabe ist rechtzeitig. Gleiche Frist wie die Anträge nach § 146 Abs 1 Z 2, 4 und 5 (`verzicht168_wie_146`).
     * @key p168/z10 -/
 def verzicht168 (k : Fristkalender) (bekanntgabe : KalenderTag) (mitteilung : Option KalenderTag) : Wertung :=
   match mitteilung with
   | none => .nein
-  | some m => (Saeumnis55a.fristEnde56 k bekanntgabe 14).rechtzeitig m.val.toTag
+  | some m => (Saeumnis55a.fristEnde56 .verfahren k bekanntgabe 14).rechtzeitig m.val.toTag
 
 /-- Die Aufforderungen des § 169. -/
 inductive Aufforderung169 where
@@ -487,13 +487,13 @@ def nachrang169 (l : Lesart169z3) (g : Gegenstand97) (sichergestellt angemeldet 
   beide5b (nachrangNach169 .wortlaut l g sichergestellt angemeldet beitritt rechtzeitigZugestellt)
     (nachrangNach169 .rechtsprechung l g sichergestellt angemeldet beitritt rechtzeitigZugestellt)
 
-/-- **§ 169 Z 4 (Frist):** Wurde das dingliche Recht am Superädifikat ‚innerhalb einer bestimmten Frist‘ angemeldet? Die Frist setzt das Gericht in Tagen ab einem Anfangstag (Eingaben); Ende wie `Saeumnis55a.fristEnde56` (offener Rahmen bei einem freien Tag). Keine Anmeldung: `nein`; eine Anmeldung vor dem Beginn ist rechtzeitig. Frist von null Tagen: `none`.
+/-- **§ 169 Z 4 (Frist):** Wurde das dingliche Recht am Superädifikat ‚innerhalb einer bestimmten Frist‘ angemeldet? Die Frist setzt das Gericht in Tagen ab einem Anfangstag (Eingaben); Ende wie `Saeumnis55a.fristEnde56` (an einem freien Tag am nächsten Werktag, Verfahrensfrist). Keine Anmeldung: `nein`; eine Anmeldung vor dem Beginn ist rechtzeitig. Frist von null Tagen: `none`.
     * @key p169/z4 -/
 def anmeldung169z4 (k : Fristkalender) (beginn : KalenderTag) (fristTage : Nat) (anmeldung : Option KalenderTag) : Option Wertung :=
   if fristTage = 0 then none
   else match anmeldung with
     | none => some .nein
-    | some a => some ((Saeumnis55a.fristEnde56 k beginn fristTage).rechtzeitig a.val.toTag)
+    | some a => some ((Saeumnis55a.fristEnde56 .verfahren k beginn fristTage).rechtzeitig a.val.toTag)
 
 /-- **§ 169 Z 4 (Folge):** Wird auf das Recht am Superädifikat im Versteigerungsverfahren Rücksicht genommen? Ergibt es sich aus den Exekutionsakten (Tatsache): `besteht` (‚insoweit … als‘); sonst ist es bei nicht rechtzeitiger Anmeldung (`anmeldung169z4`) ‚nur insoweit‘ zu berücksichtigen: `ausgeschlossen`; rechtzeitig angemeldet: ‚nicht geregelt‘. Bei einem anderen Gegenstand als dem Superädifikat ‚nicht geregelt‘.
     * @key p169/z4 -/
@@ -741,14 +741,14 @@ def vorschuss176 (drittBewohnt bekanntgegeben verschlossen : Bool) : Ausgang :=
 theorem anberaumung167_wie_145 (k : Fristkalender) (z t : KalenderTag) (n : Nat) :
     anberaumung167 k z n t = Schaetzung140.ergaenzung145 k z n t .ja := by
   unfold anberaumung167 Schaetzung140.ergaenzung145
-  cases Saeumnis55a.fristVersaeumt56 k z n none t with
+  cases Saeumnis55a.fristVersaeumt56 .verfahren k z n none t with
   | none => rfl
   | some w => cases w <;> rfl
 
-/-- **§ 167 Abs 1 (Feiertag):** Aufforderung am 24. 11. 2026, Frist 14 Tage: Ende am 8. 12. (Feiertag) oder 9. 12.; am 8. 12. ‚nicht geregelt‘, am 9. 12. `offen`, am 10. 12. `besteht`; Frist von null Tagen `none`. -/
+/-- **§ 167 Abs 1 (Feiertag):** Aufforderung am 24. 11. 2026, Frist 14 Tage: Ende am 9. 12. (8. 12. Feiertag); am 8. und 9. 12. ‚nicht geregelt‘, am 10. 12. `besteht`; Frist von null Tagen `none`. -/
 theorem anberaumung167_feiertag :
     anberaumung167 (argKalender .offen) (kt 2026 11 24) 14 (kt 2026 12 8) = some .nichtGeregelt ∧
-    anberaumung167 (argKalender .offen) (kt 2026 11 24) 14 (kt 2026 12 9) = some .offen ∧
+    anberaumung167 (argKalender .offen) (kt 2026 11 24) 14 (kt 2026 12 9) = some .nichtGeregelt ∧
     anberaumung167 (argKalender .offen) (kt 2026 11 24) 14 (kt 2026 12 10) = some .besteht ∧
     anberaumung167 (argKalender .offen) (kt 2026 11 24) 0 (kt 2026 12 10) = none := by
   decide +kernel
@@ -827,10 +827,10 @@ theorem angaben168z4_beispiele :
 theorem verzicht168_wie_146 (k : Fristkalender) (v b m : KalenderTag) (n : Nat) :
     Schaetzung140.rechtzeitig146 .z2 k v n b m = some (verzicht168 k b (some m)) := rfl
 
-/-- **§ 168 Z 10 (Feiertag):** Bekanntgabe am 24. 11. 2026: Ende am 8. 12. (Feiertag) oder 9. 12.; Mitteilung am 8. 12. `ja`, am 9. 12. `offen`, am 10. 12. `nein`; ohne Mitteilung `nein`. -/
+/-- **§ 168 Z 10 (Feiertag):** Bekanntgabe am 24. 11. 2026: Ende am 9. 12. (8. 12. Feiertag); Mitteilung am 8. und 9. 12. `ja`, am 10. 12. `nein`; ohne Mitteilung `nein`. -/
 theorem verzicht168_feiertag :
     verzicht168 (argKalender .offen) (kt 2026 11 24) (some (kt 2026 12 8)) = .ja ∧
-    verzicht168 (argKalender .offen) (kt 2026 11 24) (some (kt 2026 12 9)) = .offen ∧
+    verzicht168 (argKalender .offen) (kt 2026 11 24) (some (kt 2026 12 9)) = .ja ∧
     verzicht168 (argKalender .offen) (kt 2026 11 24) (some (kt 2026 12 10)) = .nein ∧
     verzicht168 (argKalender .offen) (kt 2026 11 24) none = .nein := by
   decide +kernel
@@ -870,10 +870,10 @@ theorem nachrang169_sichten :
     nachrang169 .nurBeiZustellung .liegenschaft false true false .nein = .nichtGeregelt := by
   decide
 
-/-- **§ 169 Z 4 (Feiertag):** Frist 14 Tage ab 24. 11. 2026: Anmeldung am 8. 12. `ja`, am 9. 12. `offen`, am 10. 12. `nein`. Nicht rechtzeitig und nicht aus den Akten: Rücksicht `ausgeschlossen`; aus den Akten `besteht`; rechtzeitig ‚nicht geregelt‘; bei der Liegenschaft ‚nicht geregelt‘. -/
+/-- **§ 169 Z 4 (Feiertag):** Frist 14 Tage ab 24. 11. 2026: Anmeldung am 8. und 9. 12. `ja`, am 10. 12. `nein`. Nicht rechtzeitig und nicht aus den Akten: Rücksicht `ausgeschlossen`; aus den Akten `besteht`; rechtzeitig ‚nicht geregelt‘; bei der Liegenschaft ‚nicht geregelt‘. -/
 theorem superaedifikat169z4_feiertag :
     anmeldung169z4 (argKalender .offen) (kt 2026 11 24) 14 (some (kt 2026 12 8)) = some .ja ∧
-    anmeldung169z4 (argKalender .offen) (kt 2026 11 24) 14 (some (kt 2026 12 9)) = some .offen ∧
+    anmeldung169z4 (argKalender .offen) (kt 2026 11 24) 14 (some (kt 2026 12 9)) = some .ja ∧
     anmeldung169z4 (argKalender .offen) (kt 2026 11 24) 14 (some (kt 2026 12 10)) = some .nein ∧
     anmeldung169z4 (argKalender .offen) (kt 2026 11 24) 14 none = some .nein ∧
     anmeldung169z4 (argKalender .offen) (kt 2026 11 24) 0 none = none ∧
@@ -882,6 +882,13 @@ theorem superaedifikat169z4_feiertag :
     beruecksichtigung169z4 .superaedifikat .ja false = .nichtGeregelt ∧
     beruecksichtigung169z4 .superaedifikat .offen false = .offen ∧
     beruecksichtigung169z4 .liegenschaft .nein false = .nichtGeregelt := by
+  decide +kernel
+
+/-- **§§ 167 Abs 1, 168 Z 10 und 169 Z 4, Ende am Karfreitag:** Beginn am 20. 3. 2026, 14 Tage: rechnerisches Ende am Karfreitag, 3. 4. 2026, als Verfahrensfrist bis Dienstag, 7. 4. (§ 126 Abs 2 ZPO); eine materielle Frist bliebe hier offen. Am 7. 4. ist die Frist noch nicht abgelaufen, Mitteilung und Anmeldung sind rechtzeitig. -/
+theorem fristen167_169_karfreitag :
+    anberaumung167 (argKalender .offen) (kt 2026 3 20) 14 (kt 2026 4 7) = some .nichtGeregelt ∧
+    verzicht168 (argKalender .offen) (kt 2026 3 20) (some (kt 2026 4 7)) = .ja ∧
+    anmeldung169z4 (argKalender .offen) (kt 2026 3 20) 14 (some (kt 2026 4 7)) = some .ja := by
   decide +kernel
 
 /-- **§ 170 Abs 1 und 2:** In der Ediktsdatei immer, in der Zeitung nur verfügt; die Abberaumung auf den Wegen des Termins, nach dessen Bekanntmachung. -/

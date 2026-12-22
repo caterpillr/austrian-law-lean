@@ -809,6 +809,7 @@ import AustrianLawLean.EO.Fahrnis249
 import AustrianLawLean.EO.Forderungen289
 import AustrianLawLean.EO.Freibetrag291a
 import AustrianLawLean.EO.Freihandverkauf335
+import AustrianLawLean.EO.Fristart78
 import AustrianLawLean.EO.Geldsicherung379
 import AustrianLawLean.EO.Gemeinschaft351
 import AustrianLawLean.EO.Gemeinschaftsversteigerung352a
@@ -1857,10 +1858,14 @@ import AustrianLawLean.HeimAufG.Freiheitsbeschraenkung
 import AustrianLawLean.HeimAufG.Gericht
 import AustrianLawLean.Heimrecht.Rueckfrist
 import AustrianLawLean.HeizKG.Abrechnung
+import AustrianLawLean.HeizKG.AbrechnungInfo
 import AustrianLawLean.HeizKG.Aufteilung
+import AustrianLawLean.HeizKG.Ausgleich
 import AustrianLawLean.HeizKG.Ausstattung
 import AustrianLawLean.HeizKG.Begriffe
 import AustrianLawLean.HeizKG.Erfassung
+import AustrianLawLean.HeizKG.Uebergang
+import AustrianLawLean.HeizKG.Verfahren
 import AustrianLawLean.HeizKG.Verhaeltnis
 import AustrianLawLean.HeizKG.WechselGrundbuch
 import AustrianLawLean.HGG.Bezuege

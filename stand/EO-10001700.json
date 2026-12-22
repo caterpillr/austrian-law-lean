@@ -14,6 +14,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/EO/Fristart78.lean",
         "AustrianLawLean/EO/Gewaltschutz.lean",
         "AustrianLawLean/EO/Handlung353.lean",
         "AustrianLawLean/EO/Kosten74.lean",

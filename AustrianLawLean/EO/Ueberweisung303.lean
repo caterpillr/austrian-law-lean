@@ -296,7 +296,7 @@ inductive Zaehlung303 where
 /-- **§ 303 Abs 2 Satz 2 (Ende, eine Zählweise):** Das Ende der drei Tage ab Einlangen des Betrags: über `Saeumnis55a.fristEnde56` (Verschiebung nach § 126 Abs 2 ZPO über § 78 EO offen, `Bewilligung7.rahmen7`), mit drei Tagen nach `Zaehlung303.ohneErstenTag` und zwei nach `Zaehlung303.mitErstemTag`.
     * @key p303/abs2/satz2 -/
 def zahlungsfristEnde303 (z : Zaehlung303) (k : Fristkalender) (einlangen : KalenderTag) : Ende :=
-  Saeumnis55a.fristEnde56 k einlangen (match z with
+  Saeumnis55a.fristEnde56 .ungeklaert k einlangen (match z with
     | .ohneErstenTag => 3
     | .mitErstemTag => 2)
 
@@ -347,7 +347,7 @@ inductive Lesart304 where
 /-- **§ 304 Satz 3 (Ende, eine Lesart):** Bis wann darf der Drittschuldner längstens zuwarten? Acht Wochen (56 Tage) ab der Zustellung (`Lesart304.abZustellung`) oder ab dem Ende der vier Wochen (insgesamt 84 Tage, `Lesart304.nachSperre`); Wochen nach § 125 Abs 2 ZPO über § 78 EO, Verschiebung offen (`Saeumnis55a.fristEnde56`).
     * @key p304/t1/satz3 -/
 def zuwartenEnde304 (l : Lesart304) (k : Fristkalender) (zustellung : KalenderTag) : Ende :=
-  Saeumnis55a.fristEnde56 k zustellung (match l with
+  Saeumnis55a.fristEnde56 .ungeklaert k zustellung (match l with
     | .abZustellung => 56
     | .nachSperre => 84)
 

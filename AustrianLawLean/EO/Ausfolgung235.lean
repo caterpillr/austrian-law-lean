@@ -215,7 +215,7 @@ def zinsen235 (r : Rundung201) (rest : Nat) (zuschlag erlag : KalenderTag) : Opt
 /-- **§ 235 Abs 1 (Fristende):** Bis wann hat der Ersteher den Meistbotsrest samt Zinsen zu erlegen? ‚binnen der nächsten vierzehn Tage‘ ab der Zustellung des Auftrags (Annahme): der Zustelltag zählt nicht, ein Ende an einem freien Tag liegt im offenen Rahmen wie bei `Saeumnis55a.fristEnde56`.
     * @key p235/abs1 -/
 def erlagfristEnde235 (k : Fristkalender) (zustellung : KalenderTag) : Ende :=
-  Saeumnis55a.fristEnde56 k zustellung 14
+  Saeumnis55a.fristEnde56 .ungeklaert k zustellung 14
 
 /-- **§ 235 Abs 2:** Findet am Tag auf Antrag Exekution auf das Vermögen des Erstehers zur Hereinbringung des restlichen Meistbots samt Zinsen statt? ‚nach Ablauf der Frist‘ (`erlagfristEnde235`), wenn nicht erlegt ist (Tatsache), auf Antrag einer der zur Verteilungstagsatzung geladenen Personen (Tatsache): `besteht`; am offenen Ende `offen`; vor dem Ablauf, nach dem Erlag oder auf Antrag anderer sagt Abs 2 nichts.
     * @key p235/abs2/satz1
