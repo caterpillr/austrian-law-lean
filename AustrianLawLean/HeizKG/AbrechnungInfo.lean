@@ -75,6 +75,8 @@ Abgefragt am 22. Dezember 2026, Justiz, je § erste zehn Treffer: § 17 (4 Treff
 
 **Annahmen:** (1) Für die Informationspflichten gilt die neue Fassung bei Perioden ab dem 5. Juni 2021 (`HeizKG.Uebergang.abrechnungsrecht`; ohne sicher geltende Fassung keine Aussage); der Stand des § 18 Abs 1 Z 6 und Abs 1a richtet sich nach dem Tag der Übersendung. (2) Die Häufigkeit der Verbrauchsinformationen wird als Zahl je Jahr verstanden.
 
+**Mutation** (`tools/mutiere.py`, 22. Dezember 2026, Stand nach der Behebung der Review-Befunde): geänderte Definitionen 65 gültige Mutanten, alle getötet.
+
 ## Nicht modelliert
 
 * @nicht-modelliert p3/abs2/satz1, p3/abs2/z1: Einleitung und die Abrechnung nach den vertraglich vereinbarten oder
@@ -252,6 +254,7 @@ theorem uebersicht_einzelfragen :
     aufschluesselungVerlangt ⟨2025, 1, 1⟩ ⟨2025, 12, 31⟩ true = some true ∧
     aufschluesselungVerlangt ⟨2025, 1, 1⟩ ⟨2025, 12, 31⟩ false = none ∧
     aufschluesselungVerlangt ⟨2020, 1, 1⟩ ⟨2020, 12, 31⟩ true = none ∧
+    aufschluesselungVerlangt ⟨2021, 1, 1⟩ ⟨2021, 12, 31⟩ true = none ∧
     v true false false false = some true ∧ v false true true true = some true ∧ v false false true true = some false ∧
     v false true false true = some false ∧ v false true true false = some false ∧
     durchschnittsVergleichErfuellt ⟨2020, 1, 1⟩ ⟨2020, 12, 31⟩ true true true true = none := by decide
@@ -356,7 +359,8 @@ theorem eigentuemer_beispiele :
     e true (verstaendigungspflicht ⟨2025, 1, 1⟩ ⟨2025, 12, 31⟩ true true true false false) = some false ∧
     e true (verstaendigungspflicht ⟨2025, 1, 1⟩ ⟨2025, 12, 31⟩ true true false true false) = some true ∧
     e true none = some true ∧ e false none = none ∧
-    eigentuemerMussUebermitteln ⟨2020, 1, 1⟩ ⟨2020, 12, 31⟩ true none = none := by decide
+    eigentuemerMussUebermitteln ⟨2020, 1, 1⟩ ⟨2020, 12, 31⟩ true none = none ∧
+    eigentuemerMussUebermitteln ⟨2021, 1, 1⟩ ⟨2021, 12, 31⟩ true none = none := by decide
 
 /-- § 18 Abs 4: Die Informationskosten sind zum Selbstkostenpreis als sonstige Kosten des Betriebes aufzuteilen: der
     Teil bis zu den Selbstkosten (erster Wert) und der Teil darüber, für den Abs 4 keine Grundlage gibt (zweiter).

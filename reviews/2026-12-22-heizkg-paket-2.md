@@ -106,13 +106,27 @@ Erster Lauf über die neuen und geänderten Module:
 * Elf sind gleichwertig: `abstand` mit `<` statt `≤` und mit vertauschten Operanden; der Rahmen des `arbeitspreisFall` in der Untergrenze (für beide Werte gleich); vier vertauschte Operanden symmetrischer Verknüpfungen in `Ausstattung`, zwei in `Erfassung`; dort zwei vertauschte Periodengrenzen, die für Beginn vor Ende dasselbe Ergebnis geben.
 * Sätze ohne brechenden Mutanten: `altvertrag_unerheblich` und die Definition `zinsbeginn` (ohne gültigen Mutanten) werden von je einem Mutanten von Hand gebrochen. `sum_zipWith_add_le` ist ein Hilfslemma; `standard_im_rahmen` und drei ältere Sätze in `Verhaeltnis` sind allgemeine Eigenschaften, die die Werkzeug-Mutanten nicht brechen.
 
+**Nach der Behebung der Review-Befunde** (geänderte Definitionen, `-j 1`): 240 gültige Mutanten, 234 getötet, 6 gleichwertig.
+
+| Modul | gültig | getötet |
+|---|---|---|
+| `Uebergang` | 57 | 57 |
+| `Aufteilung` | 11 | 10 |
+| `Erfassung` | 6 | 6 |
+| `Abrechnung` | 49 | 44 |
+| `AbrechnungInfo` | 65 | 65 |
+| `Ausgleich` | 7 | 7 |
+| `Verfahren` | 45 | 45 |
+
 ## Prüfungen
 
 `lake build` der geänderten und neuen Module; `tools/zitate.py` je Modul (zwei Meldungen in `Abrechnung`, Zitate aus den Erläuterungen, schon vorher vorhanden); `verify/check_sources.sh --ohne-tests`, `verify/zitate_gate.py`, `verify/test_ris.py`, `verify/test_gesetze.py`, `verify/test_rechtsprechung.py`, `verify/hash_gate.py`, `verify/kernlogik.py` (0 harte Verstöße) ohne Fehler; `tools/hinweise.py`: 0 Fehler, im Paket ein Hinweis (`Verfahren.zusatzheizung_beispiele`: `some false` ist der geregelte Fall ‚allein wegen der Zusatzheizung‘, `none` der ungeregelte).
 
-`verify/kernlogik.py` meldet, dass der Bestand in `verify/bool_defaults.json` gesenkt werden kann (`Aufteilung.lean` 3 auf 0); nicht geschrieben (`verify/` nicht anzufassen). `verify/zitate_gate.py` meldet ebenso eine mögliche Senkung.
+Der Bestand für `Aufteilung.lean` in `verify/bool_defaults.json` ist von 3 auf 0 gesenkt. `verify/zitate_gate.py` meldet eine mögliche Senkung seines Bestands.
+
+Nach der Behebung zusätzlich: `tools/stellen.py --streng` und `tools/module_erzeugen.py --pruefen` ohne Fehler.
 
 ## Nicht geprüft und offen
 
 * Gate, Negativkontrollen, Vollbau, Seitenbau, Linkprüfung (`site/build.py --check-only`) und `tools/dot_export.sh --pruefen` nicht gelaufen (kein Vollbau laut Auftrag).
-* `PLAN.md`, `CORRECTIONS.md`, `site/befunde.md` unverändert.
+* `PLAN.md`, `CORRECTIONS.md` unverändert.

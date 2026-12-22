@@ -53,6 +53,8 @@ Abgefragt am 22. Dezember 2026, Justiz, je § erste zehn Treffer: § 22 und § 2
 
 **Annahmen:** Monate zählen als volle Monate; wann ein Fehlbetrag angefallen ist, ist Eingabe als Tag. Die Berichtigungsinformation setzt eine gehörig gelegte Abrechnung voraus.
 
+**Mutation** (`tools/mutiere.py`, 22. Dezember 2026, Stand nach der Behebung der Review-Befunde): geänderte Definitionen 7 gültige Mutanten, alle getötet.
+
 ## Nicht modelliert
 
 * @nicht-modelliert p21/abs6/satz2-3: RIS-Anmerkung zu den ersetzten Wörtern, keine Rechtsregel.

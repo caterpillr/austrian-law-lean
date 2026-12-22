@@ -115,6 +115,8 @@ später (sonst dem letzten Tag des Monats), ein so bestimmtes Ende auf einem fre
 Nachzahlungsfrist führt, ist die ordnungsgemäß und vollständig vorgelegte (RS0107091). Der sachliche Grund erlaubt die
 Abweichung (der Wortlaut nennt ihn nur als Voraussetzung).
 
+**Mutation** (`tools/mutiere.py`, 22. Dezember 2026, Stand nach der Behebung der Review-Befunde): geänderte Definitionen 49 gültige Mutanten, 44 getötet; die fünf überlebenden sind gleichwertig (vertauschte Summanden, vertauschte Anhängigkeit und Abschluss im Karfreitagszweig, `abrechnungsfrist` statt `einwendungsfrist`: beide sechs Monate).
+
 ## Nicht modelliert
 
 * Die Verbrauchsinformationen, der Inhalt der Abrechnungsübersicht und die Belegsammlung (§ 17 Abs 4 und 5, §§ 18, 19;
@@ -461,6 +463,13 @@ theorem hemmung_grenztage :
 theorem hemmung_verschobenes_ende :
     nachforderungInFrist (argKalender .offen) ⟨2027, 12, 31⟩ ⟨2029, 2, 1⟩ (some (⟨2029, 1, 2⟩, ⟨2029, 2, 1⟩)) = .ja ∧
     nachforderungInFrist (argKalender .offen) ⟨2027, 12, 31⟩ ⟨2029, 2, 1⟩ (some (⟨2029, 1, 3⟩, ⟨2029, 2, 1⟩)) = .nein := by
+  decide
+
+/-- Periode bis 26. März 2026: Die Frist endet am Karfreitag, 26. März 2027, oder erst danach (offen). Ein Verfahren ab dem
+    29. März lässt offen, ob es noch hemmt: Ändert das die Antwort, ist sie `offen`, sonst nicht. -/
+theorem hemmung_karfreitag :
+    nachforderungInFrist (argKalender .offen) ⟨2026, 3, 26⟩ ⟨2027, 5, 1⟩ (some (⟨2027, 3, 29⟩, ⟨2027, 6, 1⟩)) = .offen ∧
+    nachforderungInFrist (argKalender .offen) ⟨2026, 3, 26⟩ ⟨2027, 3, 1⟩ (some (⟨2027, 3, 29⟩, ⟨2027, 6, 1⟩)) = .ja := by
   decide
 
 /-- Beispiel aus Issue #61 mit beiden Bezugsgrößen nebeneinander. Vorauszahlungen 1700, Abrechnungssumme 1469,

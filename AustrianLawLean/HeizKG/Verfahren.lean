@@ -76,6 +76,8 @@ Abgefragt am 22. Dezember 2026, Justiz: § 24a 0 Treffer; § 25 14 Treffer, die 
 
 **Annahmen:** (1) § 25 in der Fassung BGBl. I Nr. 101/2021 gilt für Verfahren, die ab dem 5. Juni 2021 anhängig werden. (2) Die Antragsberechtigung des Abgebers gilt auch bei Z 9 (§ 25 Abs 3 Satz 1 ‚soweit nichts anderes bestimmt‘).
 
+**Mutation** (`tools/mutiere.py`, 22. Dezember 2026, Stand nach der Behebung der Review-Befunde): geänderte Definitionen 45 gültige Mutanten, alle getötet.
+
 ## Nicht modelliert
 
 * Von § 25 Abs 2 Satz 2 rechnet `kompetenz` nur § 39 MRG; die Verfahrensregeln der §§ 37 und 40 MRG (dort für Verfahren nach dem MRG) und § 41 MRG sind hier nicht sinngemäß übertragen.

@@ -111,3 +111,25 @@ Nicht gemacht.
 ## Nicht geprüft
 
 Übersetzung, Sätze durch Lean, Mutation, Gate, Seitenbau. §§ 20 und 24 nur gestreift. Vorfassungen von § 19 und § 24. Die übrigen neun Rechtssätze zu § 25 nicht einzeln am RIS-Dokument verglichen (nur RS0116552). Kundmachungstag von BGBl. I Nr. 35/2020.
+
+## Behebung
+
+1. Behoben: `Verfahren.kompetenz` fragt Schlichtungsstelle und vorherige Anhängigkeit (`MRG.Verfahren.gerichtsverfahrenEinleitbar`), Ausnahme RS0132061 nur gegen den Verwalter nach § 20 Abs 3 WEG bei Z 8 und 8a; Frage und Fall nennen die Schlichtungsstelle.
+2. Behoben: `Erfassung.aufteilungArbeitspreis` wendet den Satz auf den Arbeitspreis an, Grund- und Messpreis nach Fläche; ohne getrennte Beträge `none`.
+3. Behoben: `Uebergang.periodenSatz` ist die eine Quelle für `verbrauchsprozent` und `trennungsprozent`, samt § 29 Abs 3; bei offener Fassung nur gleiches Ergebnis.
+4. Behoben: Periode als Eingabe, wo sich die Vorfassung unterscheidet (§ 18 Abs 1 Z 1a, 8, 15, Abs 3 bis 5, § 24b, § 23 Monatsanteile); sonst verglichen und im Docstring vermerkt. Die Pflicht der Vorfassung nach § 18 Abs 3 (auf Verlangen) wird nicht gerechnet (`none`).
+5. Behoben: `antragsberechtigt` nimmt den Anhängigkeitstag (nur dort unterscheidet sich die Vorfassung: Abs 3 Satz 4).
+6. Behoben: Vorfassung entscheidet nach `ueberwiegendAndere`.
+7. Behoben: Versorger `none`.
+8. Behoben: Beginn vor 1. 10. 1992 ist in beiden Regimen `offen`; die Aufteilung folgt dort Abs 3 und 10.
+9. Behoben: Abs 8 vor dem 1. 1. 1994 `offen`.
+10. Behoben: Die Hemmung vergleicht mit dem verschobenen Fristende.
+11. Behoben: Auflage vor Periodenende `offen`.
+12. Behoben: `art32Anwendung` ruft `MRG.Uebergang1997.bestimmungenAnzuwenden` auf.
+13. Behoben: `site/befunde.md`.
+14. Behoben: beide Sätze berichtigt.
+15. Behoben: Spannung als überholt beschrieben.
+16. Behoben: Tabelle ergänzt.
+17. Behoben: Satz verständlich gefasst.
+
+Zusatz (Frage 4): `genehmigung` hat einen Stichtag; vor Fristablauf `nochOffen`.

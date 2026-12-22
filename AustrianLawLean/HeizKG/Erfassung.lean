@@ -64,7 +64,8 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, je erste zehn Treffer: § 9 (1
 
 **Grenze:** Für Perioden vor dem 5. Juni 2021 sagt ‚altes Recht‘ nur, dass nicht die geltende Fassung gerechnet wird. Ob und wie das HeizKG für ältere Perioden gilt (§ 29 Abs 2 bis 9, etwa die schriftliche Vereinbarung nach Abs 7), beantwortet nicht dieses Modul, sondern `HeizKG.Uebergang`.
 
-**Mutation** (`tools/mutiere.py`, 22. Dezember 2026, Stand nach dem Review): die geänderten Definitionen 86 gültige Mutanten, alle getötet.
+**Mutation** (`tools/mutiere.py`, 22. Dezember 2026, Stand nach dem Review): die geänderten Definitionen 86 gültige Mutanten, alle getötet; nach der Behebung der Review-Befunde `arbeitspreisToepfe` und
+`aufteilungArbeitspreis` 6 gültige Mutanten, alle getötet.
 
 ## Nicht modelliert
 

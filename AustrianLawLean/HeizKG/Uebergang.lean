@@ -84,6 +84,8 @@ Abgefragt am 22. Dezember 2026, Justiz, je § erste zehn Treffer: §§ 26, 27, 2
 
 **Annahmen:** (1) Als Kundmachungstag gilt der Tag vor dem Inkrafttretensdatum des RIS (BGBl. I Nr. 101/2021: 4. Juni 2021, BGBl. I Nr. 22/2023: 22. März 2023). (2) Für das Verfahrensrecht der Abrechnung (§§ 16 bis 23) gilt die geltende Fassung für Perioden, die am oder nach dem 5. Juni 2021 beginnen; für Perioden, die vorher beginnen und nachher enden, sagt das Gesetz nichts, für Perioden, die vorher enden, gilt die Vorfassung. (3) ‚Mangels einstimmiger anderer Vereinbarung‘ in § 29 Abs 4 gilt auch für die sonstigen Kosten (Satz 2: ‚Ebenso‘).
 
+**Mutation** (`tools/mutiere.py`, 22. Dezember 2026, Stand nach der Behebung der Review-Befunde): geänderte Definitionen 57 gültige Mutanten, alle getötet (`art32Anwendung` ohne gültigen Mutanten).
+
 ## Nicht modelliert
 
 * @nicht-modelliert p26/t1: RIS-Vermerk, dass § 26 das Wohnungseigentumsgesetz 1975 änderte; keine eigene Regel des HeizKG.
@@ -318,6 +320,7 @@ theorem periodensatz_beispiele :
     periodenSatz ⟨1993, 1, 1⟩ ⟨1993, 12, 31⟩ ⟨some 60, some 50, some 65⟩ 70 = some 65 ∧
     periodenSatz ⟨1992, 1, 1⟩ ⟨1992, 12, 31⟩ ⟨none, some 50, none⟩ 70 = some 50 ∧
     periodenSatz ⟨1994, 1, 1⟩ ⟨1994, 12, 31⟩ ⟨some 60, some 50, none⟩ 70 = some 60 ∧
+    periodenSatz ⟨1993, 1, 2⟩ ⟨1994, 1, 1⟩ ⟨some 60, some 50, none⟩ 70 = some 60 ∧
     periodenSatz ⟨2021, 7, 1⟩ ⟨2022, 6, 30⟩ ⟨some 70, none, none⟩ 70 = some 70 ∧
     periodenSatz ⟨2021, 7, 1⟩ ⟨2022, 6, 30⟩ ⟨some 60, none, none⟩ 70 = none ∧
     periodenSatz ⟨2021, 1, 1⟩ ⟨2021, 12, 31⟩ ⟨none, none, none⟩ 70 = none := by decide

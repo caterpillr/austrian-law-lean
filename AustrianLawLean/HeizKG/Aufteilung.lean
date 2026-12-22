@@ -115,6 +115,8 @@ modelliert. Die Obergrenze 100 vH für Kälte ergibt sich aus der Rechenlogik, n
 nicht wirkt und der Standard des § 13 Abs 3 gilt. Denkbar wäre auch, dass sie auf die Grenze (85 vH)
 zurückgeführt wird; eine Entscheidung dazu wurde nicht gefunden.
 
+**Mutation** (`tools/mutiere.py`, 22. Dezember 2026, Stand nach der Behebung der Review-Befunde): `verbrauchsprozent` und `trennungsprozent` 11 gültige Mutanten, 10 getötet; der überlebende (Verneinung von `arbeitspreisFall` in der Untergrenze) ist gleichwertig.
+
 ## Nicht modelliert
 
 * Der Stand der Technik, die überwiegende Beeinflussbarkeit (§ 5 Abs 1, 3) und die technische
