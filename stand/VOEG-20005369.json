@@ -1,0 +1,48 @@
+{
+  "gesetzesnummer": "20005369",
+  "indizes": [
+    "20/07 Schadenersatz, Haftpflicht"
+  ],
+  "normen": [
+    {
+      "kurz": "VOEG",
+      "gesetzesnummer": "20005369",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40256436",
+      "hash": "sha256:cfb60b90e18aa5013f60d480750a6301e9755ca45e780e0ffebfa3848e81e46b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/VOEG/Anspruch.lean",
+        "AustrianLawLean/VOEG/Sachschaden.lean"
+      ]
+    },
+    {
+      "kurz": "VOEG",
+      "gesetzesnummer": "20005369",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40088429",
+      "hash": "sha256:3efed84732d69d14bf4c6caf64e64a4a7455b45e726b2ca27c1a119bf03ef8c9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/VOEG/Sachschaden.lean"
+      ]
+    },
+    {
+      "kurz": "VOEG",
+      "gesetzesnummer": "20005369",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40256441",
+      "hash": "sha256:fdd843b85d752f657d9282ad9e434584544f4ed8b5e88fac92d2d6e4644da136",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/VOEG/Sachschaden.lean"
+      ]
+    }
+  ]
+}

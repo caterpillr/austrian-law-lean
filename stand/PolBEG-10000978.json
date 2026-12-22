@@ -1,0 +1,73 @@
+{
+  "gesetzesnummer": "10000978",
+  "indizes": [
+    "10/13 Amtshaftung, Organhaftpflicht, Polizeibefugnis-Entschädigung"
+  ],
+  "normen": [
+    {
+      "kurz": "PolBEG",
+      "gesetzesnummer": "10000978",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12012592",
+      "hash": "sha256:70a7c67d827608bbc281eaeba8f5985a2204ba391474dc4bb287fde1b87a57e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/PolBEG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "PolBEG",
+      "gesetzesnummer": "10000978",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12015837",
+      "hash": "sha256:23d80b8db9fbe20bc530d0a18d25aa885c8e98cb27cb7e0199f892cfb91fbd14",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/PolBEG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "PolBEG",
+      "gesetzesnummer": "10000978",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40154746",
+      "hash": "sha256:4308e2a8e1aef891b23935a35aa8b76f8378096b43fb9d5da9557f17719bb7f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/PolBEG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "PolBEG",
+      "gesetzesnummer": "10000978",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40154742",
+      "hash": "sha256:34a682405725fee6513677cf86056ad7bdf61767b5c8388065ba03fb5bfd0304",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/PolBEG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "PolBEG",
+      "gesetzesnummer": "10000978",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR12012606",
+      "hash": "sha256:0377992188dca4817e1ce1616096dbe8d2491150efe7789470d446c2b1d71dc1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/PolBEG/Anspruch.lean"
+      ]
+    }
+  ]
+}

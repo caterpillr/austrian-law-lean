@@ -1,0 +1,60 @@
+{
+  "gesetzesnummer": "20001054",
+  "indizes": [
+    "67 Versorgungsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "KGEG",
+      "gesetzesnummer": "20001054",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40028679",
+      "hash": "sha256:0e624d16e68ee4659ac1920cb6ee2f47f0f36be246b6bcbbc82f989e3b846eb1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/KGEG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "KGEG",
+      "gesetzesnummer": "20001054",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40013643",
+      "hash": "sha256:1671fe888e7dd0e98fa3f5b62662df170fa63b0c56ba5cea6993ccdabb1b81e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/KGEG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "KGEG",
+      "gesetzesnummer": "20001054",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40190433",
+      "hash": "sha256:0b6d42a0627e1eefac13559fc2bce4c294dda1c4c96b60b8433fb07efa840729",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/KGEG/Hoehe.lean"
+      ]
+    },
+    {
+      "kurz": "KGEG",
+      "gesetzesnummer": "20001054",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40013646",
+      "hash": "sha256:78b3bbf7e11c0c70410aa47a8c8fc1cc5bbbbd69c33fd1866c9c69c74bd469fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/KGEG/Hoehe.lean"
+      ]
+    }
+  ]
+}
