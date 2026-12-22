@@ -43,7 +43,7 @@ Annahmen (Lesarten):
 OGH-Rechtssätze zu § 1 KGEG, abgefragt am 22. 12. 2026 (RIS-Web, Justiz, ‚KGEG §1‘: sechs Rechtssätze; ‚KGEG §4‘ und VwGH zu
 §§ 1, 4: keine Treffer). Die zugehörigen Entscheidungstexte sind nicht gelesen.
 
-* RS0117915 (ECLI:AT:OGH0002:2003:RS0117915): »Ein Leistungsanspruch nach dem Kriegsgefangenenentschädigungsgesetz setzt den aufrechten Besitz der österreichischen Staatsbürgerschaft voraus.« Die Eingabe `oesterreicherin` meint daher die Staatsbürgerschaft im Zeitpunkt der Leistung.
+* RS0117915 (ECLI:AT:OGH0002:2003:RS0117915): »Ein Leistungsanspruch nach dem Kriegsgefangenenentschädigungsgesetz setzt den aufrechten Besitz der österreichischen Staatsbürgerschaft voraus.« Die Eingabe `oesterreicherin` meint daher die aufrechte Staatsbürgerschaft, nicht bloß eine frühere.
 * RS0116513 (ECLI:AT:OGH0002:2002:RS0116513, zu § 1 idF BGBl. I Nr. 40/2002): § 1 ist eine Einschränkung auf Personen, die schon während der Gefangenschaft österreichische Staatsbürger waren, nicht zu entnehmen. Das Modell fragt danach nicht.
 * RS0116514 (ECLI:AT:OGH0002:2002:RS0116514, zu § 1 idF BGBl. I Nr. 40/2002): Erfasst sind nicht nur Festnahmen und Anhaltungen durch fremde Staaten, sondern auch durch Organisationen wie Partisanen oder Aufständische. Das gehört zu den Eingaben `festgenommenZ2` und `festgenommenZ3`.
 * RS0119500 (ECLI:AT:OGH0002:2004:RS0119500, zu § 1 idF BGBl. I Nr. 40/2002): »Das Deutsche Reich stellt keine ausländische Macht im Sinn des § 1 Z 2 KGEG dar« (Fall: vom NS-Regime deportierte Kärntner Slowenen). Auch das ist beim Eingeben zu beachten.

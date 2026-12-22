@@ -23,3 +23,16 @@ Gesetzestext: neun gleich; abweichend bei zwei Monaten Gefangenschaft (Nachrechn
 * § 9 Abs 1 PolBEG: Ob die beiden Klagewege abschließend sind, bleibt Eingabe (`klage_lesarten`); die Antwort nennt beide Ergebnisse.
 
 Die Korrekturen selbst wurden nicht noch einmal gegengeprüft.
+
+## Nachtrag: Rechtsprechung zu den Entschädigungsgesetzen (22. 12. 2026)
+
+Eine weitere frische Gegenprüfung (Claude) verglich die neuen Angaben in den Modulköpfen, den Docstrings und der Frage zu
+§ 9 PolBEG mit den gespeicherten RIS-Seiten. Kein Fund der Klasse 1.
+
+| # | Klasse | Fund | Erledigung |
+|---|---|---|---|
+| 1 | 2/3 | `PolBEG/Verfahren.lean`: OLG Wien 14 R 110/25m fehlte, obwohl es die Frage zu § 9 Abs 1 tragend entscheidet | als Hauptbeleg aufgenommen (Kopf, `klage_vor_ablauf_olg`, Frage; Antwort jetzt ‚Nein‘ mit genannter Annahme) |
+| 2 | 3 | `VOEG/Anspruch.lean`: ‚kein Verschulden‘ zu allgemein | auf § 4 Abs 1 Z 2 eingeschränkt |
+| 3 | 3 | alle sieben VOEG-Rechtssätze liegen vor der geltenden Fassung | so formuliert |
+| 4 | 3 | `KGEG/Anspruch.lean`: RS0117915 nennt keinen Zeitpunkt | ‚aufrechte Staatsbürgerschaft, nicht bloß eine frühere‘ |
+| 5 | 3/4 | `klage_vor_ablauf_olg` entfaltet nur die Definition | als ausgewiesen gekennzeichnet, aus der Modultabelle entfernt |

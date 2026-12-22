@@ -50,11 +50,11 @@ Annahmen (Lesarten):
 ## Rechtsprechung
 
 OGH-Rechtssätze zu § 4 VOEG, abgefragt am 22. 12. 2026 (RIS-Web, Justiz, ‚VOEG §4‘: sieben Rechtssätze). Die Entscheidungstexte sind
-nicht gelesen. Mehrere Sätze sind zu früheren Fassungen oder zum VerkOG ergangen; § 4 ist seit 23. 12. 2023 neu gefasst.
+nicht gelesen. Alle sieben sind vor der geltenden Fassung des § 4 (seit 23. 12. 2023) ergangen, teils zum VerkOG.
 
 * RS0128775 (ECLI:AT:OGH0002:2013:RS0128775): Die §§ 4 und 5 VOEG umschreiben die früheren Entschädigungstatbestände des § 2 VerkOG;
-  der Fachverband hat in den aufgezählten Fällen, darunter vorsätzliche Schädigung, Personen- und Sachschäden zu ersetzen.
-* RS0126190 (ECLI:AT:OGH0002:2010:RS0126190): »Es besteht kein Zweifel daran, dass der Fachverband nicht nur für Ansprüche aus einem vom Gegner verschuldeten Unfall, sondern auch für auf das EKHG gestützte Schadenersatzforderungen einzustehen hat.« Das Modell verlangt kein Verschulden.
+  der Fachverband hat nach Verkehrsunfällen im Inland in den aufgezählten Fällen, darunter vorsätzliche Schädigung, Personen- und Sachschäden zu ersetzen.
+* RS0126190 (ECLI:AT:OGH0002:2010:RS0126190): »Es besteht kein Zweifel daran, dass der Fachverband nicht nur für Ansprüche aus einem vom Gegner verschuldeten Unfall, sondern auch für auf das EKHG gestützte Schadenersatzforderungen einzustehen hat.« Der Rechtssatz ist zu § 4 Abs 1 Z 2 eingeordnet; bei Z 2 verlangt das Modell kein Verschulden.
 * RS0126188 (ECLI:AT:OGH0002:2010:RS0126188): Auch für die Haftung nach § 4 Abs 1 Z 2 müssen adäquat verursachte Schäden vorliegen.
   Die Verursachung ist im Modell die Eingabe `durchFahrzeug`.
 * RS0080553 (ECLI:AT:OGH0002:1983:RS0080553, zu § 152 VersVG): Der Ausschluss wegen vorsätzlicher Herbeiführung durch den
