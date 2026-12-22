@@ -904,7 +904,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/UGB/OGAnmeldungBeteiligung.lean"
+        "AustrianLawLean/UGB/OGAnmeldungBeteiligung.lean",
+        "AustrianLawLean/UGB/OGAnmeldungBeteiligungAllaussagen.lean"
       ]
     },
     {
@@ -917,7 +918,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/UGB/OGAnmeldungBeteiligung.lean"
+        "AustrianLawLean/UGB/OGAnmeldungBeteiligung.lean",
+        "AustrianLawLean/UGB/OGAnmeldungBeteiligungAllaussagen.lean"
       ]
     },
     {
@@ -930,7 +932,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/UGB/OGAnmeldungBeteiligung.lean"
+        "AustrianLawLean/UGB/OGAnmeldungBeteiligung.lean",
+        "AustrianLawLean/UGB/OGAnmeldungBeteiligungAllaussagen.lean"
       ]
     },
     {
@@ -943,7 +946,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/UGB/OGAnmeldungBeteiligung.lean"
+        "AustrianLawLean/UGB/OGAnmeldungBeteiligung.lean",
+        "AustrianLawLean/UGB/OGAnmeldungBeteiligungAllaussagen.lean"
       ]
     },
     {
@@ -969,7 +973,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/UGB/OGGesellschafterpflichten.lean"
+        "AustrianLawLean/UGB/OGGesellschafterpflichten.lean",
+        "AustrianLawLean/UGB/OGGesellschafterpflichtenAllaussagen.lean"
       ]
     },
     {
@@ -982,7 +987,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/UGB/OGGesellschafterpflichten.lean"
+        "AustrianLawLean/UGB/OGGesellschafterpflichten.lean",
+        "AustrianLawLean/UGB/OGGesellschafterpflichtenAllaussagen.lean"
       ]
     },
     {
@@ -995,7 +1001,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/UGB/OGGesellschafterpflichten.lean"
+        "AustrianLawLean/UGB/OGGesellschafterpflichten.lean",
+        "AustrianLawLean/UGB/OGGesellschafterpflichtenAllaussagen.lean"
       ]
     },
     {
@@ -1008,7 +1015,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/UGB/OGGesellschafterpflichten.lean"
+        "AustrianLawLean/UGB/OGGesellschafterpflichten.lean",
+        "AustrianLawLean/UGB/OGGesellschafterpflichtenAllaussagen.lean"
       ]
     },
     {
@@ -1021,7 +1029,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/UGB/OGGeschaeftsfuehrung.lean"
+        "AustrianLawLean/UGB/OGGeschaeftsfuehrung.lean",
+        "AustrianLawLean/UGB/OGGeschaeftsfuehrungAllaussagen.lean"
       ]
     },
     {
@@ -1034,7 +1043,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/UGB/OGGeschaeftsfuehrung.lean"
+        "AustrianLawLean/UGB/OGGeschaeftsfuehrung.lean",
+        "AustrianLawLean/UGB/OGGeschaeftsfuehrungAllaussagen.lean"
       ]
     },
     {
@@ -1047,7 +1057,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/UGB/OGGeschaeftsfuehrung.lean"
+        "AustrianLawLean/UGB/OGGeschaeftsfuehrung.lean",
+        "AustrianLawLean/UGB/OGGeschaeftsfuehrungAllaussagen.lean"
       ]
     },
     {
@@ -1060,7 +1071,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/UGB/OGGeschaeftsfuehrung.lean"
+        "AustrianLawLean/UGB/OGGeschaeftsfuehrung.lean",
+        "AustrianLawLean/UGB/OGGeschaeftsfuehrungAllaussagen.lean"
       ]
     },
     {
@@ -1073,7 +1085,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/UGB/OGGeschaeftsfuehrung.lean"
+        "AustrianLawLean/UGB/OGGeschaeftsfuehrung.lean",
+        "AustrianLawLean/UGB/OGGeschaeftsfuehrungAllaussagen.lean"
       ]
     },
     {
@@ -1086,7 +1099,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/UGB/OGGewinnVertretung.lean"
+        "AustrianLawLean/UGB/OGGewinnVertretung.lean",
+        "AustrianLawLean/UGB/OGGewinnVertretungAllaussagen.lean"
       ]
     },
     {
@@ -1099,7 +1113,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/UGB/OGGewinnVertretung.lean"
+        "AustrianLawLean/UGB/OGGewinnVertretung.lean",
+        "AustrianLawLean/UGB/OGGewinnVertretungAllaussagen.lean"
       ]
     },
     {
@@ -1112,7 +1127,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/UGB/OGGewinnVertretung.lean"
+        "AustrianLawLean/UGB/OGGewinnVertretung.lean",
+        "AustrianLawLean/UGB/OGGewinnVertretungAllaussagen.lean"
       ]
     },
     {
@@ -1125,7 +1141,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/UGB/OGGewinnVertretung.lean"
+        "AustrianLawLean/UGB/OGGewinnVertretung.lean",
+        "AustrianLawLean/UGB/OGGewinnVertretungAllaussagen.lean"
       ]
     },
     {
@@ -2014,7 +2031,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/UGB/UmlaufvermoegenWertansaetze.lean"
+        "AustrianLawLean/UGB/UmlaufvermoegenWertansaetze.lean",
+        "AustrianLawLean/UGB/UmlaufvermoegenWertansaetzeAllaussagen.lean"
       ]
     },
     {
@@ -2027,7 +2045,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/UGB/UmlaufvermoegenWertansaetze.lean"
+        "AustrianLawLean/UGB/UmlaufvermoegenWertansaetze.lean",
+        "AustrianLawLean/UGB/UmlaufvermoegenWertansaetzeAllaussagen.lean"
       ]
     },
     {
@@ -2040,7 +2059,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/UGB/UmlaufvermoegenWertansaetze.lean"
+        "AustrianLawLean/UGB/UmlaufvermoegenWertansaetze.lean",
+        "AustrianLawLean/UGB/UmlaufvermoegenWertansaetzeAllaussagen.lean"
       ]
     },
     {
@@ -2053,7 +2073,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/UGB/UmlaufvermoegenWertansaetze.lean"
+        "AustrianLawLean/UGB/UmlaufvermoegenWertansaetze.lean",
+        "AustrianLawLean/UGB/UmlaufvermoegenWertansaetzeAllaussagen.lean"
       ]
     },
     {
@@ -2248,7 +2269,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/UGB/AnteilmaessigeKonsolidierungAssoziierte.lean"
+        "AustrianLawLean/UGB/AnteilmaessigeKonsolidierungAssoziierte.lean",
+        "AustrianLawLean/UGB/AnteilmaessigeKonsolidierungAssoziierteAllaussagen.lean"
       ]
     },
     {
@@ -2261,7 +2283,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/UGB/AnteilmaessigeKonsolidierungAssoziierte.lean"
+        "AustrianLawLean/UGB/AnteilmaessigeKonsolidierungAssoziierte.lean",
+        "AustrianLawLean/UGB/AnteilmaessigeKonsolidierungAssoziierteAllaussagen.lean"
       ]
     },
     {
@@ -2274,7 +2297,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/UGB/AnteilmaessigeKonsolidierungAssoziierte.lean"
+        "AustrianLawLean/UGB/AnteilmaessigeKonsolidierungAssoziierte.lean",
+        "AustrianLawLean/Fragen/AssoziierteAllaussagen.lean",
+        "AustrianLawLean/UGB/AnteilmaessigeKonsolidierungAssoziierteAllaussagen.lean"
       ]
     },
     {
@@ -2924,7 +2949,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/UGB/KonzernabschlussPflicht.lean"
+        "AustrianLawLean/UGB/KonzernabschlussPflicht.lean",
+        "AustrianLawLean/UGB/KonzernabschlussPflichtAllaussagen.lean"
       ]
     },
     {
@@ -2937,7 +2963,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/UGB/KonzernabschlussPflicht.lean"
+        "AustrianLawLean/UGB/KonzernabschlussPflicht.lean",
+        "AustrianLawLean/UGB/KonzernabschlussPflichtAllaussagen.lean"
       ]
     },
     {
@@ -2963,7 +2990,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/UGB/KonzernabschlussPflicht.lean"
+        "AustrianLawLean/UGB/KonzernabschlussPflicht.lean",
+        "AustrianLawLean/UGB/KonzernabschlussPflichtAllaussagen.lean"
       ]
     },
     {
