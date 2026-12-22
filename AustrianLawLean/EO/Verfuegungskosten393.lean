@@ -134,6 +134,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 393 (17 T
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Antrag auf die einstweilige Verfügung ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 7 EO, `Uebergang502`). Für ältere Anträge gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Beträge in Cent. ‚stets auf Kosten der antragstellenden Partei‘ ist die vorläufige Kostentragung; der Ersatzanspruch wird davon nicht entschieden.
 * Die Aberkennung ist eine Tatsache mit Rechtskraft, das ‚sonst ungerechtfertigt‘, der verursachte Vermögensnachteil und das offenbare Mutwillen sind Wertungen; die Frist versäumt `Verfuegungsbewilligung391.aufhebung391` (Ausgang `besteht` = versäumt).
 * Die Höhe der Entschädigung (§ 273 ZPO) und der Mutwillensstrafe sind Ermessen, nicht gerechnet.

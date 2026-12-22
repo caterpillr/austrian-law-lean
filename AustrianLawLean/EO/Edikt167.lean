@@ -192,6 +192,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 167 (1 Treffer, gelesen), �
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`); nach einem Beitritt kommt es auf den Antrag des führenden betreibenden Gläubigers an (§ 502 Abs 5). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung wie `EO.Versteigerung133`: Pflicht, Befugnis oder Rechtsfolge = `besteht`; ausdrücklich verneint (‚darf … nicht‘, ‚mit Ausnahme‘, ‚nur insoweit‘) = `ausgeschlossen`; Norm schweigt = ‚nicht geregelt‘; ‚soweit‘ und ‚kann‘ ohne Umkehrschluss.
 * Der Mindestzeitraum von drei Monaten ist ein Zeitablauf; sein Ende rückt an einem freien Tag nicht (`Grundlagen.Fristende.Fristfunktion.zeitablauf`). Der Rahmen von ein bis zwei Monaten schließt beide Grenzen ein.
 * Die Frist zur Anfechtung des ändernden Beschlusses (§ 167 Abs 4) ist die Rekursfrist gegen einen Beschluss erster Instanz (§ 65 Abs 1 mit § 521 ZPO, 14 Tage).

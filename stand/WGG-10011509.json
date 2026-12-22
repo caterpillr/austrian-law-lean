@@ -181,7 +181,9 @@
         "AustrianLawLean/WGG/ZuverlaessigkeitBezuege.lean",
         "AustrianLawLean/WGG/GrundsaetzeFixpreisband.lean",
         "AustrianLawLean/WGG/PflichtenPruefung.lean",
-        "AustrianLawLean/WGG/AufsichtRegierungskommissaer.lean"
+        "AustrianLawLean/WGG/AufsichtRegierungskommissaer.lean",
+        "AustrianLawLean/WGG/EntziehungAnerkennung.lean",
+        "AustrianLawLean/WGG/BezeichnungAufhebung.lean"
       ],
       "notiz": "Übergangsbestimmungen; Abs 37 Satz 1 bis 3 (Vertragszeitpunkt, WGG.Eigentum) modelliert; Abs 36 Satz 2 und Abs 25 genannt; Abs 27 (Rückzahlung bei vor dem 1. 7. 2000 bezogenen Baulichkeiten) zitiert, nicht modelliert (Issue #65)"
     },

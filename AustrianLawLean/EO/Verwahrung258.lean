@@ -160,6 +160,7 @@ Das Modul `Verwahrung258` bildet §§ 258 bis 263 EO in Definitionen und Sätzen
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Rechtsfolge = `besteht`; ‚kann‘ = Befugnis (`besteht`); ‚nur‘, ‚erforderlich‘ = notwendige Bedingung (fehlt sie, `ausgeschlossen`); ‚nicht widersprechen‘, ‚kein Rekurs zulässig‘, ‚darf … nicht‘ = `ausgeschlossen`; Schweigen des Textes = ‚nicht geregelt‘.
 * Beträge in Cent, Kurse in Cent je Einheit. Besitz, Recht, Antrag, Transport, Zeitpunkt des Antrags, Zustimmungen, Entscheidung des Leiters, Zahl der Gläubiger, Behauptung, Weisung, Ablieferung, Gewahrsame und Bestellung sind Tatsachen; Eignung, Größe, Wert eines Bild- oder Tonträgers, Ausschluss nach § 274 Abs 3, Bescheinigung, unzulässig machendes Recht, Zweifel, geeignete Gründe und Beschaffenheit des Falles sind Wertungen.
 * Tage als `KalenderTag`; die Sperre des § 261 Abs 5 über `Saeumnis55a.fristEnde56` ab der Pfändung.

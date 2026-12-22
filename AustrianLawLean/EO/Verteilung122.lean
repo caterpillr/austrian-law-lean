@@ -146,6 +146,7 @@ Das Modul `Verteilung122` bildet §§ 122 bis 127 EO in Definitionen und Sätzen
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Befugnis = `besteht`; ‚nur nach Anmeldung‘, ‚nur dann … wenn‘ = notwendige Bedingung (fehlt sie, `ausgeschlossen`); ‚vorausgesetzt, dass‘ = Bedingung der Zuordnung; Schweigen des Textes = ‚nicht geregelt‘.
 * Beträge in Cent. Entlohnung, Barauslagen, Vorschüsse, berichtigte Beträge, Erträgnisse, Auslagen und die Forderungen der betreibenden Gläubiger samt Zinsen und Kosten sind Eingaben; die Einordnung der Ansprüche in die Stufen nimmt der Aufrufer mit `abgabe124`, `stelle124` und `vorgehend125` vor. Ränge sind Zahlen (kleiner ist früher, `GBG.Rangordnung`).
 * Tage als `KalenderTag`. Hinreichende Zahlungsmittel, Feststehen des Überschusses, Unzweckmäßigkeit, Leiden der Rechte, Sicherstellung, Unanfechtbarkeit und Grundbuchstand sind Wertungen; Antrag, Ausweis, unmittelbare Befriedigung, Urkunden, Pfandrecht und Erstreckung sind Tatsachen. Die Jahre zählen mit `Verwalter79.innerhalb80b` (Jahrestag `offen`, keine Verschiebung); die Anmeldefrist ist zurückberechnet (`Fristfunktion.rueckwaerts`).

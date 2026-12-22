@@ -1006,6 +1006,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
+        "AustrianLawLean/EO/Anfechtungsbefugnis443.lean",
         "AustrianLawLean/ZPO/SchriftsatzVerbesserung.lean"
       ]
     },
@@ -1019,6 +1020,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
+        "AustrianLawLean/EO/Anfechtungsbefugnis443.lean",
         "AustrianLawLean/ZPO/SchriftsatzVerbesserung.lean"
       ]
     },
@@ -1201,6 +1203,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
+        "AustrianLawLean/EO/Anfechtungsfrist444.lean",
         "AustrianLawLean/EO/Pfaendung294.lean",
         "AustrianLawLean/EO/Verfuegungsbewilligung391.lean",
         "AustrianLawLean/EO/Verwalter308.lean",

@@ -74,6 +74,7 @@ Das Modul `Anpassung404` bildet §§ 404 und 405 EO in Definitionen und Sätzen 
 
 **Annahmen:**
 
+* **Übergangsrecht:** Die Gesamtreform 2021 hat diese Bestimmungen im Wortlaut nicht geändert, der Stichtag des § 502 Abs 1 EO (`Uebergang502`) ändert das Ergebnis also nicht. Angenommen ist, dass der Antrag auf Anpassung nach dem 1. Jänner 2017 eingebracht oder über die Anpassung von Amts wegen danach entschieden wird (§ 498 Abs 4 EO).
 * Die vier Wochen und die weiteren Fristen sind Fristen für eine Handlung im Verfahren: § 126 Abs 2 ZPO über § 78 EO (`ZPO.Bevollmaechtigte34.tagesfristEnde`). Der Widerspruch rechnet wie in `Unterlassung355.widerspruchRechtzeitig358`. Die Jahressperre des Abs 3 verschiebt sich nicht.
 * ‚Einvernommen‘, ‚vergleichbare Wirkungen‘, ‚wesentlich‘ und die Glaubhaftmachung sind Wertungen oder Tatsachen als Eingabe.
 * Ein Antrag oder ein anzuwendender internationaler Rechtsakt sind die zwei Wege des § 404 Abs 1 Satz 1 (‚auf Antrag‘ als notwendige Bedingung, soweit nicht von Amts wegen).

@@ -1,5 +1,6 @@
 import AustrianLawLean.EO.Sicherungsmittel382
 import AustrianLawLean.FLAG.Kalender
+import AustrianLawLean.EO.Uebergang502
 
 /-!
 # Vorläufiger Unterhalt für Minderjährige (§ 382a EO)
@@ -88,6 +89,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text: § 382a (31 Treffer). Gelesen 
 
 **Annahmen:**
 
+* **Übergangsrecht:** §§ 378 bis 402 gelten in der geltenden Fassung nur, wenn der Antrag auf die einstweilige Verfügung nach dem 30. Juni 2021 bei Gericht eingelangt ist (§ 502 Abs 7 EO, `Uebergang502`). `bewilligung382aNach` prüft das, die übrigen Funktionen setzen es voraus. Für ältere Anträge gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: ‚ist zu bewilligen, wenn‘ = Pflicht und hinreichend, sonst nicht geregelt; ohne Antrag ausgeschlossen (§ 378 Abs 1 ‚auf Antrag‘); ‚können … nicht‘ und ‚nur, wenn‘ = ausgeschlossen; ‚höchstens‘ = Grenze.
 * Die Minderjährigkeit, die Betreuung im Haushalt, der Titel und das Verfahren sind Tatsachen. Der Kalendermonat zählt als `FLAG.Kalender.monatsnummer`; die Beträge des § 8 Abs 2 gelten ab Jänner 2026, für frühere Monate rechnet das Modul nicht.
 * Die Vollendung eines Lebensjahres für die Altersstufe ist eine Lesart von `FLAG.Kalender`.
@@ -97,6 +99,8 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text: § 382a (31 Treffer). Gelesen 
 `tools/mutiere.py` (22. Dezember 2026): 91 Mutanten, 76 gültig, 74 getötet, 2 überlebt, 15 ungültig. Beide Überlebenden sind gleichwertig: in `zulaessig382a` wird ‚<‘ zu ‚≤‘ an der Grenze mit Augustzuschlag (Gleichheit ist unmöglich, weil der Zuschlag in Cent kein Vielfaches von zwölf ist), in `bescheinigt382a` sind die Argumente von `Wertung.oder` vertauscht.
 
 Dreizehn Handmutanten auf einer Kopie, alle getötet: sieben an den Jahresgrenzen von `augustzuschlag382a` und an der Lesart, dem Kalenderjahr und dem offenen Fall in `zulaessig382a`; die Zweige von `ausschluss382a` (`bewilligung382a_grosseltern`, `bewilligung382a_vaterschaft`, `bewilligung382a_beispiele`) und von `schritt382a` (`schritt382a_beispiele`).
+
+Übergangsrecht ergänzt (22. Dezember 2026), nur `bewilligung382aNach`: 13 Mutanten, 13 gültig, 13 getötet, 0 überlebt, 0 ungültig. Ein Handmutant am Stichtag: getötet.
 
 ## Nicht modelliert
 
@@ -117,6 +121,7 @@ open AustrianLawLean.EO.Zustaendigkeit5b (Sicht5b beide5b)
 open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
 open AustrianLawLean.FLAG.Kalender (Vollendung grundbetragImMonat monatsnummer monatVon nachJahrDerVollendung vollendungsmonat)
 open AustrianLawLean.FLAG.Familienbeihilfe (augustzuschlagCent)
+open AustrianLawLean.EO.Uebergang502 (verfuegung502 alterAntrag502)
 
 /-! ## Voraussetzungen (Abs 1 und 3) -/
 
@@ -157,14 +162,15 @@ def ausschluss382a : Schuldner382a → Ausgang
   | .vaterUnehelich false => .ausgeschlossen
   | _ => .nichtGeregelt
 
-/-- **§ 382a Abs 1 und 3 (je Sicht, Pflicht):** Ist der Antrag auf vorläufigen Unterhalt zu bewilligen? Antrag eines Minderjährigen gegen einen Elternteil, in dessen Haushalt er nicht betreut wird, kein vollstreckbarer Unterhaltstitel gegen diesen, ein Bemessungsverfahren anhängig oder zugleich anhängig gemacht; Abs 3 schließt Großeltern und den nicht festgestellten Vater aus; ohne Antrag nicht (§ 378 Abs 1). Sonst sagt Abs 1 nichts. **Rechtsprechung:** Der Antrag muss den Unterhalt beziffern und den Sachverhalt behaupten (OGH RS0006131); der Jugendwohlfahrtsträger kann nach der Legalzession nicht (OGH RS0097430).
+/-- **§ 382a Abs 1 und 3 (je Sicht, Pflicht):** Ist der Antrag auf vorläufigen Unterhalt zu bewilligen? Antrag eines Minderjährigen gegen einen Elternteil, in dessen Haushalt er nicht betreut wird, kein vollstreckbarer Unterhaltstitel gegen diesen, ein Bemessungsverfahren anhängig oder zugleich anhängig gemacht; Abs 3 schließt Großeltern und den nicht festgestellten Vater aus; ohne Antrag nicht (§ 378 Abs 1). Sonst sagt Abs 1 nichts. **Rechtsprechung:** Der Antrag muss den Unterhalt beziffern und den Sachverhalt behaupten (OGH RS0006131); der Jugendwohlfahrtsträger kann nach der Legalzession nicht (OGH RS0097430). `antrag` ist der Tag, an dem der Antrag eingelangt ist (`none`: kein Antrag); bis 30. Juni 2021 gilt altes Recht, ‚nicht geregelt‘ (§ 502 Abs 7).
     * @key p382a/abs1
     * @key p382a/abs3 -/
-def bewilligung382aNach (s : Sicht5b) (a : Antragsteller382a) (antrag bestimmt : Bool) (w : Schuldner382a) (betreutImHaushalt titel : Bool) (v : Verfahren382abs1) : Ausgang :=
-  if !antrag || ausschluss382a w = .ausgeschlossen then .ausgeschlossen
-  else if s = .rechtsprechung && (!bestimmt || a = .traegerLegalzession) then .ausgeschlossen
-  else if a = .minderjaehriger && !betreutImHaushalt && !titel && v != .keines then .besteht
-  else .nichtGeregelt
+def bewilligung382aNach (s : Sicht5b) (a : Antragsteller382a) (antrag : Option KalenderTag) (bestimmt : Bool) (w : Schuldner382a) (betreutImHaushalt titel : Bool) (v : Verfahren382abs1) : Ausgang :=
+  verfuegung502 antrag <|
+    if antrag.isNone || ausschluss382a w = .ausgeschlossen then .ausgeschlossen
+    else if s = .rechtsprechung && (!bestimmt || a = .traegerLegalzession) then .ausgeschlossen
+    else if a = .minderjaehriger && !betreutImHaushalt && !titel && v != .keines then .besteht
+    else .nichtGeregelt
 
 /-! ## Höhe (Abs 2) -/
 
@@ -260,31 +266,40 @@ def unterhaltsverfuegung382a (vorlaeufig z8a : Ausgang) : Ausgang :=
 
 /-- **§ 382a Abs 1 (Beispiele):** Bei anhängigem oder zugleich anhängig gemachtem Verfahren zu bewilligen; Titel, Betreuung im Haushalt, kein Verfahren, anderer Antragsteller lassen Abs 1 schweigen; ohne Antrag ausgeschlossen. -/
 theorem bewilligung382a_beispiele :
-    bewilligung382aNach .wortlaut .minderjaehriger true true .elternteil false false .anhaengig = .besteht ∧
-    bewilligung382aNach .rechtsprechung .minderjaehriger true true .elternteil false false .zugleich = .besteht ∧
-    bewilligung382aNach .wortlaut .minderjaehriger true true (.vaterUnehelich true) false false .anhaengig = .besteht ∧
-    bewilligung382aNach .wortlaut .minderjaehriger false true .elternteil false false .anhaengig = .ausgeschlossen ∧
-    bewilligung382aNach .wortlaut .minderjaehriger true true .elternteil true false .anhaengig = .nichtGeregelt ∧
-    bewilligung382aNach .wortlaut .minderjaehriger true true .elternteil false true .anhaengig = .nichtGeregelt ∧
-    bewilligung382aNach .wortlaut .minderjaehriger true true .elternteil false false .keines = .nichtGeregelt ∧
-    bewilligung382aNach .wortlaut .anderer true true .elternteil false false .anhaengig = .nichtGeregelt := by decide
+    bewilligung382aNach .wortlaut .minderjaehriger (some (kt 2026 3 2)) true .elternteil false false .anhaengig = .besteht ∧
+    bewilligung382aNach .rechtsprechung .minderjaehriger (some (kt 2026 3 2)) true .elternteil false false .zugleich = .besteht ∧
+    bewilligung382aNach .wortlaut .minderjaehriger (some (kt 2026 3 2)) true (.vaterUnehelich true) false false .anhaengig = .besteht ∧
+    bewilligung382aNach .wortlaut .minderjaehriger none true .elternteil false false .anhaengig = .ausgeschlossen ∧
+    bewilligung382aNach .wortlaut .minderjaehriger (some (kt 2026 3 2)) true .elternteil true false .anhaengig = .nichtGeregelt ∧
+    bewilligung382aNach .wortlaut .minderjaehriger (some (kt 2026 3 2)) true .elternteil false true .anhaengig = .nichtGeregelt ∧
+    bewilligung382aNach .wortlaut .minderjaehriger (some (kt 2026 3 2)) true .elternteil false false .keines = .nichtGeregelt ∧
+    bewilligung382aNach .wortlaut .anderer (some (kt 2026 3 2)) true .elternteil false false .anhaengig = .nichtGeregelt := by decide
+
+/-- **Grenze des § 502 Abs 7:** Antrag vom 30. Juni 2021 ‚nicht geregelt‘, auch gegen Großeltern; vom 1. Juli 2021 das Ergebnis nach § 382a. -/
+theorem bewilligung382a_stichtag :
+    bewilligung382aNach .wortlaut .minderjaehriger (some (kt 2021 6 30)) true .elternteil false false .anhaengig = .nichtGeregelt ∧
+    bewilligung382aNach .wortlaut .minderjaehriger (some (kt 2021 7 1)) true .elternteil false false .anhaengig = .besteht ∧
+    bewilligung382aNach .wortlaut .minderjaehriger (some (kt 2021 6 30)) true .grosseltern false false .anhaengig = .nichtGeregelt ∧
+    bewilligung382aNach .wortlaut .minderjaehriger (some (kt 2021 7 1)) true .grosseltern false false .anhaengig = .ausgeschlossen := by decide
 
 /-- **§ 382a Abs 1 (Sichten):** Ohne Bezifferung und beim Träger der Jugendwohlfahrt nur die Rechtsprechung ausschließend. -/
 theorem bewilligung382a_sichten :
-    bewilligung382aNach .wortlaut .minderjaehriger true false .elternteil false false .anhaengig = .besteht ∧
-    bewilligung382aNach .rechtsprechung .minderjaehriger true false .elternteil false false .anhaengig = .ausgeschlossen ∧
-    bewilligung382aNach .wortlaut .traegerLegalzession true true .elternteil false false .anhaengig = .nichtGeregelt ∧
-    bewilligung382aNach .rechtsprechung .traegerLegalzession true true .elternteil false false .anhaengig = .ausgeschlossen := by decide
+    bewilligung382aNach .wortlaut .minderjaehriger (some (kt 2026 3 2)) false .elternteil false false .anhaengig = .besteht ∧
+    bewilligung382aNach .rechtsprechung .minderjaehriger (some (kt 2026 3 2)) false .elternteil false false .anhaengig = .ausgeschlossen ∧
+    bewilligung382aNach .wortlaut .traegerLegalzession (some (kt 2026 3 2)) true .elternteil false false .anhaengig = .nichtGeregelt ∧
+    bewilligung382aNach .rechtsprechung .traegerLegalzession (some (kt 2026 3 2)) true .elternteil false false .anhaengig = .ausgeschlossen := by decide
 
-/-- **§ 382a Abs 3 (für alle übrigen Umstände):** Gegen Großeltern ausgeschlossen. -/
-theorem bewilligung382a_grosseltern (s : Sicht5b) (a : Antragsteller382a) (x y h t : Bool) (v : Verfahren382abs1) :
+/-- **§ 382a Abs 3 (für alle übrigen Umstände):** Gegen Großeltern ausgeschlossen (außer bei einem Antrag bis 30. Juni 2021, § 502 Abs 7). -/
+theorem bewilligung382a_grosseltern (s : Sicht5b) (a : Antragsteller382a) (x : Option KalenderTag) (y h t : Bool) (v : Verfahren382abs1)
+    (hx : alterAntrag502 x = false) :
     bewilligung382aNach s a x y .grosseltern h t v = .ausgeschlossen := by
-  cases x <;> rfl
+  simp [bewilligung382aNach, verfuegung502, hx, ausschluss382a]
 
-/-- **§ 382a Abs 3 (für alle übrigen Umstände):** Ohne festgestellte Vaterschaft ausgeschlossen. -/
-theorem bewilligung382a_vaterschaft (s : Sicht5b) (a : Antragsteller382a) (x y h t : Bool) (v : Verfahren382abs1) :
+/-- **§ 382a Abs 3 (für alle übrigen Umstände):** Ohne festgestellte Vaterschaft ausgeschlossen (außer bei einem Antrag bis 30. Juni 2021, § 502 Abs 7). -/
+theorem bewilligung382a_vaterschaft (s : Sicht5b) (a : Antragsteller382a) (x : Option KalenderTag) (y h t : Bool) (v : Verfahren382abs1)
+    (hx : alterAntrag502 x = false) :
     bewilligung382aNach s a x y (.vaterUnehelich false) h t v = .ausgeschlossen := by
-  cases x <;> rfl
+  simp [bewilligung382aNach, verfuegung502, hx, ausschluss382a]
 
 /-- **§ 382a Abs 2 mit § 8 Abs 8 FLAG (Beispiele):** Im Jahr der Vollendung des 6. Lebensjahres steht der Augustzuschlag schon zu, davor nicht; im Jahr nach der Vollendung des 16. nicht mehr. Im Jahr der Vollendung des 16. nicht, wenn sie vor August liegt, sonst offen. Bei Geburt am 1. Jänner entscheidet die Lesart der Vollendung. -/
 theorem augustzuschlag382a_beispiele :
@@ -364,7 +379,7 @@ theorem unterhaltsverfuegung382a_z8a (x : Ausgang) : unterhaltsverfuegung382a x 
 
 /-- **§ 382a Abs 5 mit § 382 Z 8 lit a (Beispiele):** Trotz Titels (dann sagt § 382a nichts) bleibt die Verfügung nach Z 8 lit a; gegen Großeltern scheidet beides aus oder bleibt ungeregelt. -/
 theorem unterhaltsverfuegung382a_beispiele :
-    unterhaltsverfuegung382a (bewilligung382aNach .wortlaut .minderjaehriger true true .elternteil false true .anhaengig)
+    unterhaltsverfuegung382a (bewilligung382aNach .wortlaut .minderjaehriger (some (kt 2026 3 2)) true .elternteil false true .anhaengig)
       (AustrianLawLean.EO.Sicherungsmittel382.unterhalt382a .ehelichesKind .unterhalt) = .besteht ∧
     unterhaltsverfuegung382a .besteht .ausgeschlossen = .besteht ∧ unterhaltsverfuegung382a .offen .ausgeschlossen = .offen ∧
     unterhaltsverfuegung382a .nichtGeregelt .offen = .offen ∧ unterhaltsverfuegung382a .ausgeschlossen .ausgeschlossen = .ausgeschlossen ∧

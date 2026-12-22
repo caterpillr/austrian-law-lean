@@ -56,6 +56,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text: § 382i (0 Treffer). Die Abfra
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Antrag auf die einstweilige Verfügung ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 7 EO, `Uebergang502`). Für ältere Anträge gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: ‚sind … zu vollziehen‘, ‚hat … zu‘ = Pflicht; ‚kann auch‘, ‚können auch‘ = Befugnis; ‚auf seinen Antrag‘ und ‚auf Ersuchen‘ = notwendig (ohne sie ‚ausgeschlossen‘); ‚sofort‘ = Wertung.
 * Anwesenheit, Antrag, Ersuchen, Herkunft der Schlüssel und Art der Sache sind Tatsachen; Strittigkeit und Sofortigkeit Wertungen.
 * Die zwei Tage sind eine Frist nach § 126 ZPO ab dem Antrag.

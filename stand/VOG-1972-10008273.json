@@ -102,9 +102,10 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/VOG/Leistungen.lean",
+        "AustrianLawLean/VOG/Antrag.lean",
         "AustrianLawLean/Faelle/Konzertueberfall.lean"
       ],
-      "notiz": "nur Abs 13 Satz 2 zitiert (Übergangsrecht zu § 6a)"
+      "notiz": "Abs 13 Satz 2 (Übergangsrecht zu § 6a) und Abs 22 Satz 2 (zu § 10 Abs 1 Satz 1) zitiert"
     }
   ],
   "judikatur": [

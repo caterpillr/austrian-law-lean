@@ -112,6 +112,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 303 (12 T
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Befugnis = ‚besteht‘; ‚nur‘, ‚erst‘, ‚auf Antrag‘ als notwendige Bedingung = ‚ausgeschlossen‘ ohne sie; ‚bis zur Höhe‘ und ‚nicht jedoch länger‘ = ‚ausgeschlossen‘ darüber; Schweigen des Textes = ‚nicht geregelt‘. Bei `berechtigt303` (Verwalter), `befugnis303`, `befugnis307`, `entlassung307` heißt ‚besteht‘ Befugnis, sonst Pflicht.
 * Tage als `KalenderTag`, Beträge in Cent. Bestellung des Verwalters, Überweisung, vereinfachtes Verfahren, Zugänge, Termine, Anträge, Klage und Erlag sind Tatsachen; Interesse der Parteien, Unverzüglichkeit, Erforderlichkeit der Auskunft, unklare Sach- oder Rechtslage und offene Gegenleistung sind Wertungen.
 * Unmögliche Eingaben ergeben none: Zahlung vor dem Einlangen, Auszahlungstermin nicht nach der Zustellung, Leistung vor der Zustellung, ein Antrag nach § 289 auf nichts.

@@ -69,6 +69,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung: Zu § 338 gibt es keinen Tr
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht, Befugnis oder Rechtsfolge = ‚besteht‘; ‚auf Antrag‘ = notwendige Bedingung; ‚bedarf nicht‘ und ‚steht nicht entgegen‘ = ausgeschlossen; Sätze ohne ‚nur‘ geben außerhalb ihres Tatbestands ‚nicht geregelt‘. Bei `durchsetzung337` heißt ‚besteht‘ Befugnis, bei `ersatzNach336` Anspruch, sonst Pflicht oder Rechtsfolge; bei `bewilligung337` und `entgegen337` heißt ‚ausgeschlossen‘, dass das Erfordernis oder Hindernis entfällt.
 * Pfändung, Zahlung, Zahler, Erhalt, Rücktritt, Tage, Antrag, Bestellung des Verwalters, Titel, Rechte Dritter, Aufforderung, Mitwirkung, Öffnung, Fälligkeit, Art der Sache, Inanspruchnahme durch andere und Beträge in Cent sind Tatsachen; Unerlässlichkeit des Rücktritts, Notwendigkeit der Kosten, besonderer Fall und Eignung des Organs, unklare Lage und Eignung zum Erlag sind Wertungen. Was der Schrankfachvertrag dem Verpflichteten bei Verlust des Schlüssels gibt, ist eine Eingabe (`rechte337`).
 * Unmögliche Eingaben ergeben none: eine Zahlung des Restkaufpreises vor der Pfändung des Anwartschaftsrechts und ein Restkaufpreis von null Cent.

@@ -87,6 +87,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 350 (42 T
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht, Befugnis oder Erfordernis = ‚besteht‘; ‚muss … enthalten‘ und ‚unter Nachweisung‘ als notwendige Bedingung (fehlt sie, ‚ausgeschlossen‘); ersetzte Erklärung = kein Erfordernis (‚ausgeschlossen‘); Schweigen = ‚nicht geregelt‘.
 * Personen, Gerichte und Übertragungen sind durch Nummern bezeichnet; der Nachweis jeder Übertragung ist eine Wertung ohne Voreinstellung. Jede Übertragung betrifft dasselbe Recht im selben Umfang.
 * Nach Abs 2 gilt der Nachweis der Voreigentümer für die Übertragungen bis zum Verpflichteten; vom Verpflichteten zum Gläubiger führt der Titel (`vormaenner350_titel`).

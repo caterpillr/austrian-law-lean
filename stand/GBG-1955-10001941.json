@@ -269,6 +269,19 @@
       "dateien": [
         "AustrianLawLean/EO/Buechereintragung350.lean"
       ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR12025576",
+      "hash": "sha256:2b8798759e19c1c2c429b9e282c5736b0265dbb724c98b6c2cc7e2f1c30cbf31",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Anfechtungsbefugnis443.lean"
+      ]
     }
   ],
   "judikatur": [

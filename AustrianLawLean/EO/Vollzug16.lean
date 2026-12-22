@@ -88,6 +88,7 @@ Das Modul `Vollzug16` bildet §§ 16 bis 18 EO in Definitionen und Sätzen ab; a
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht, Zuständigkeit oder Befugnis = `besteht`; ‚nur dann … wenn‘ nicht erfüllt und eine Rechtsprechung mit ‚nur dann‘ = `ausgeschlossen`; der Text schweigt = ‚nicht geregelt‘ (auch für die Fortsetzung eines ruhenden Verfahrens von Amts wegen). Ob die EO anderes bestimmt (§ 16 Abs 1, § 17 Abs 1, § 18 Abs 3), ist eine Wertung.
 * Die sechs Monate rechnen mit `Datum.plusMonate` ab dem Tag, an dem das Verfahren zu ruhen beginnt (Klemmregel am Monatsende wie § 125 Abs 2 ZPO). Maßgeblich ist der Tag der Entscheidung über die Fortsetzung; ‚nach Ablauf‘ heißt ab dem Tag nach dem letzten Tag der Frist.
 * Gerichte sind Nummern ihres Sprengels wie in `EO.Zustaendigkeit5b`; Beträge in Cent.

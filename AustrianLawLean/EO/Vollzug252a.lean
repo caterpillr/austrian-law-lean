@@ -84,6 +84,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt (zu §§ 252a b
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht = `besteht`; ‚nur …, wenn‘ und ‚erst …, wenn nicht‘ = notwendige Bedingung; ‚spätestens‘ = Überschreiten `ausgeschlossen`; das Schweigen des Textes = ‚nicht geregelt‘.
 * Tage als `KalenderTag`, Monate über `Datum.plusMonate`. Betretbarkeit, Bezahlung, Vollzugsort, Abschluss des Verkaufs, Begehren des Gerichts, Mitteilung, Vorlage, Unternehmen, anderes Verfahren und Abgabe des Verzeichnisses sind Tatsachen; Anwesenheit, Erfolgsaussicht und Glaubhaftmachung sind Wertungen.
 * Unmögliche Eingaben ergeben `none`: keine Versuche (`weitereVersuche252b`), Mitteilung oder Vorlage vor dem Erhalt (`berichtsfrist252d`), Antrag vor dem Versuch, Entscheidung vor dem Antrag, Tag vor dem Versuch oder vor der Abgabe (`bewilligungNach252e`, `vollzugNach252e`, `uebersendung252e`).

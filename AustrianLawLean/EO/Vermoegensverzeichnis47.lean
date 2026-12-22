@@ -147,6 +147,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 47 (52 Treffer, nur die ers
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Befugnis = `besteht`; ‚nur dann‘, ‚endet‘, ‚verliert ihre Wirksamkeit‘ = `ausgeschlossen`, wo die Voraussetzung fehlt; der Text schweigt = ‚nicht geregelt‘ (kein Umkehrschluss aus ‚wenn‘).
 * Erscheinen, Ladung, Antreffen, Antrag, Verhaftung, Haftbefehl, Abgabe, Vollzug und Tage sind Tatsachen (Eingaben); genügende Entschuldigung, ungerechtfertigte Verweigerung, Erforderlichkeit, Gefahr für die Gesundheit, Glaubhaftmachung, Dienlichkeit und Unzulänglichkeit der Sachen sind Wertungen. Beträge in Cent, Tage als `KalenderTag`.
 

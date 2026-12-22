@@ -58,11 +58,11 @@ Nicht übernommen:
 
 **Annahmen:** Gewährleistung, Verzögerung und Verschulden sind Wertungen. Die Finanzbehörde, der Revisionsverband und die Bauvereinigung, die ein Satz
 nennt, sind Eingaben (ob es die genannte ist). Die Frist nach § 33 Abs 3 ist von der Behörde gesetzt (Eingabe) und läuft nach § 33 Abs 2 AVG
-(Verschiebung an freien Tagen); das AVG als Rahmen ist eine Annahme. Die Bescheidform richtet sich nach § 62 Abs 1 AVG mit § 33 Abs 1 WGG.
+(Verschiebung an freien Tagen); das AVG als Rahmen ist eine Annahme. `vorgelegt` ist der nach § 33 Abs 3 AVG maßgebliche Tag (die Tage des Postlaufs werden nicht gerechnet, sondern sind vor der Eingabe zu berücksichtigen). Die Bescheidform richtet sich nach § 62 Abs 1 AVG mit § 33 Abs 1 WGG.
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 78 Mutanten, 66 gültig, 63 getötet, 3 überlebt, 12 ungültig. Alle Überlebenden sind gleichwertig: Vertauschungen der Argumente des Vergleichs in `antragRichtigEingebracht31` und der Operanden von `Wertung.und` in `mitwirkungErfuellt33` und `kostenTatbestand33`.
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026 (nach der Behebung der Review-Befunde): 78 Mutanten, 66 gültig, 63 getötet, 3 überlebt, 12 ungültig. Alle Überlebenden sind gleichwertig: Vertauschungen der Argumente des Vergleichs in `antragRichtigEingebracht31` und der Operanden von `Wertung.und` in `mitwirkungErfuellt33` und `kostenTatbestand33`.
 
 ## Nicht modelliert
 
@@ -281,7 +281,7 @@ inductive Rueckwirkung34 where
   deriving DecidableEq, Repr
 
 /-- § 34 Abs 2: Waren die Voraussetzungen schon bei der Antragstellung vorhanden, ist die Anerkennung auf diesen Zeitpunkt auszusprechen; sonst sagt
-    der Absatz nichts.
+    der Absatz nichts. Fehlt nur die Anhörung nach Abs 1, ist offen, worauf die spätere Anerkennung bezogen wird.
 
     @key p34/abs2 -/
 def rueckwirkung34 (a : Antrag34) (vorhandenBeiAntrag : Wertung) (antragstag : Datum) : Rueckwirkung34 :=
@@ -291,8 +291,8 @@ def rueckwirkung34 (a : Antrag34) (vorhandenBeiAntrag : Wertung) (antragstag : D
     | .ja => .abAntragstag antragstag
     | .nein => .nichtGeregelt
     | .offen => .offen
-  | .offen => .offen
-  | _ => .nichtGeregelt
+  | .erstNachAnhoerung | .offen => .offen
+  | .nichtGeregelt => .nichtGeregelt
 
 /-! ## Sätze -/
 
@@ -387,7 +387,8 @@ theorem rueckwirkung34_faelle :
     rueckwirkung34 musterAntrag34 .ja ⟨2026, 1, 2⟩ = .abAntragstag ⟨2026, 1, 2⟩ ∧
     rueckwirkung34 musterAntrag34 .nein ⟨2026, 1, 2⟩ = .nichtGeregelt ∧ rueckwirkung34 musterAntrag34 .offen ⟨2026, 1, 2⟩ = .offen ∧
     rueckwirkung34 { musterAntrag34 with beantragt := false } .ja ⟨2026, 1, 2⟩ = .nichtGeregelt ∧
-    rueckwirkung34 { musterAntrag34 with finanzbehoerdeAngehoert := false } .ja ⟨2026, 1, 2⟩ = .nichtGeregelt ∧
+    rueckwirkung34 { musterAntrag34 with finanzbehoerdeAngehoert := false } .ja ⟨2026, 1, 2⟩ = .offen ∧
+    rueckwirkung34 { musterAntrag34 with form := .sonstige } .ja ⟨2026, 1, 2⟩ = .nichtGeregelt ∧
     rueckwirkung34 { musterAntrag34 with rechtlichGewaehrleistet := .offen } .ja ⟨2026, 1, 2⟩ = .offen := by decide
 
 end AustrianLawLean.WGG.AnerkennungVerfahren

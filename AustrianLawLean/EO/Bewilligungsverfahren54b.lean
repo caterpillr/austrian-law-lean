@@ -231,6 +231,7 @@ Das Modul `Bewilligungsverfahren54b` bildet §§ 54b bis 55 in Definitionen und 
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht, Befugnis, Beweislast oder Rechtsfolge = `besteht`; ‚nur‘, ‚braucht … keine‘, ‚hemmt nicht‘, ‚nicht gebunden‘, ‚ohne vorherige mündliche Verhandlung‘ und ‚ausgenommen‘ = `ausgeschlossen`; ‚Norm schweigt‘ = ‚nicht geregelt‘.
 * Beträge in Cent; die Forderung ist Eingabe getrennt nach fälligem Kapital, Jahresleistung künftig fälliger wiederkehrender Leistungen und Prozesskosten samt Nebengebühren. Nichts hereinzubringen (alles null) ist unmöglich (`none`); ebenso ein Antrag mit leerer Liste der Exekutionsmittel.
 * Tage als `KalenderTag`. Die Fristen beginnen mit der Zustellung (der Tag zählt nicht mit, § 125 Abs 1 ZPO über § 78 Abs 1 EO). Vorlage vor der Zustellung des Vorlageauftrags und ein Stichtag vor ihr sind unmöglich (`none`); ein Einspruch vor der Zustellung der Bewilligung ist möglich (`offen`, siehe oben).

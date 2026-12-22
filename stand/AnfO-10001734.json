@@ -1,0 +1,249 @@
+{
+  "gesetzesnummer": "10001734",
+  "indizes": [
+    "23/02 Anfechtungsordnung"
+  ],
+  "normen": [
+    {
+      "kurz": "AnfO",
+      "gesetzesnummer": "10001734",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12023207",
+      "dateien": [
+        "AustrianLawLean/EO/Rechtshandlung438.lean"
+      ],
+      "ausser_kraft": "2021-06-30",
+      "notiz": "Vorgängerrecht der §§ 438 bis 453 EO; gilt weiter für Rechtshandlungen bis 30. Juni 2021 (§ 502 Abs 8 EO), im Modell nur zum Wortlautvergleich zitiert, nicht modelliert"
+    },
+    {
+      "kurz": "AnfO",
+      "gesetzesnummer": "10001734",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12023208",
+      "dateien": [
+        "AustrianLawLean/EO/Anfechtungsgruende439.lean"
+      ],
+      "ausser_kraft": "2021-06-30",
+      "notiz": "Vorgängerrecht der §§ 438 bis 453 EO; gilt weiter für Rechtshandlungen bis 30. Juni 2021 (§ 502 Abs 8 EO), im Modell nur zum Wortlautvergleich zitiert, nicht modelliert"
+    },
+    {
+      "kurz": "AnfO",
+      "gesetzesnummer": "10001734",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40108846",
+      "dateien": [
+        "AustrianLawLean/EO/Anfechtungsgruende439.lean"
+      ],
+      "ausser_kraft": "2021-06-30",
+      "notiz": "Vorgängerrecht der §§ 438 bis 453 EO; gilt weiter für Rechtshandlungen bis 30. Juni 2021 (§ 502 Abs 8 EO), im Modell nur zum Wortlautvergleich zitiert, nicht modelliert"
+    },
+    {
+      "kurz": "AnfO",
+      "gesetzesnummer": "10001734",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40073685",
+      "dateien": [
+        "AustrianLawLean/EO/Rechtshandlung438.lean"
+      ],
+      "ausser_kraft": "2021-06-30",
+      "notiz": "Vorgängerrecht der §§ 438 bis 453 EO; gilt weiter für Rechtshandlungen bis 30. Juni 2021 (§ 502 Abs 8 EO), im Modell nur zum Wortlautvergleich zitiert, nicht modelliert"
+    },
+    {
+      "kurz": "AnfO",
+      "gesetzesnummer": "10001734",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12023211",
+      "dateien": [
+        "AustrianLawLean/EO/Anfechtungsgruende439.lean"
+      ],
+      "ausser_kraft": "2021-06-30",
+      "notiz": "Vorgängerrecht der §§ 438 bis 453 EO; gilt weiter für Rechtshandlungen bis 30. Juni 2021 (§ 502 Abs 8 EO), im Modell nur zum Wortlautvergleich zitiert, nicht modelliert"
+    },
+    {
+      "kurz": "AnfO",
+      "gesetzesnummer": "10001734",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12023212",
+      "dateien": [
+        "AustrianLawLean/EO/Anfechtungsgruende439.lean"
+      ],
+      "ausser_kraft": "2021-06-30",
+      "notiz": "Vorgängerrecht der §§ 438 bis 453 EO; gilt weiter für Rechtshandlungen bis 30. Juni 2021 (§ 502 Abs 8 EO), im Modell nur zum Wortlautvergleich zitiert, nicht modelliert"
+    },
+    {
+      "kurz": "AnfO",
+      "gesetzesnummer": "10001734",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12023213",
+      "dateien": [
+        "AustrianLawLean/EO/Rechtshandlung438.lean"
+      ],
+      "ausser_kraft": "2021-06-30",
+      "notiz": "Vorgängerrecht der §§ 438 bis 453 EO; gilt weiter für Rechtshandlungen bis 30. Juni 2021 (§ 502 Abs 8 EO), im Modell nur zum Wortlautvergleich zitiert, nicht modelliert"
+    },
+    {
+      "kurz": "AnfO",
+      "gesetzesnummer": "10001734",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR12023214",
+      "dateien": [
+        "AustrianLawLean/EO/Anfechtungsbefugnis443.lean"
+      ],
+      "ausser_kraft": "2021-06-30",
+      "notiz": "Vorgängerrecht der §§ 438 bis 453 EO; gilt weiter für Rechtshandlungen bis 30. Juni 2021 (§ 502 Abs 8 EO), im Modell nur zum Wortlautvergleich zitiert, nicht modelliert"
+    },
+    {
+      "kurz": "AnfO",
+      "gesetzesnummer": "10001734",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR12023215",
+      "dateien": [
+        "AustrianLawLean/EO/Anfechtungsfrist444.lean"
+      ],
+      "ausser_kraft": "2021-06-30",
+      "notiz": "Vorgängerrecht der §§ 438 bis 453 EO; gilt weiter für Rechtshandlungen bis 30. Juni 2021 (§ 502 Abs 8 EO), im Modell nur zum Wortlautvergleich zitiert, nicht modelliert"
+    },
+    {
+      "kurz": "AnfO",
+      "gesetzesnummer": "10001734",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR12023216",
+      "dateien": [
+        "AustrianLawLean/EO/Anfechtungsbefugnis443.lean"
+      ],
+      "ausser_kraft": "2021-06-30",
+      "notiz": "Vorgängerrecht der §§ 438 bis 453 EO; gilt weiter für Rechtshandlungen bis 30. Juni 2021 (§ 502 Abs 8 EO), im Modell nur zum Wortlautvergleich zitiert, nicht modelliert"
+    },
+    {
+      "kurz": "AnfO",
+      "gesetzesnummer": "10001734",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR12023217",
+      "dateien": [
+        "AustrianLawLean/EO/Anfechtungsfrist444.lean",
+        "AustrianLawLean/EO/Rechtshandlung438.lean"
+      ],
+      "ausser_kraft": "2021-06-30",
+      "notiz": "Vorgängerrecht der §§ 438 bis 453 EO; gilt weiter für Rechtshandlungen bis 30. Juni 2021 (§ 502 Abs 8 EO), im Modell nur zum Wortlautvergleich zitiert, nicht modelliert"
+    },
+    {
+      "kurz": "AnfO",
+      "gesetzesnummer": "10001734",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR12023218",
+      "dateien": [
+        "AustrianLawLean/EO/Anfechtungsbefugnis443.lean"
+      ],
+      "ausser_kraft": "2021-06-30",
+      "notiz": "Vorgängerrecht der §§ 438 bis 453 EO; gilt weiter für Rechtshandlungen bis 30. Juni 2021 (§ 502 Abs 8 EO), im Modell nur zum Wortlautvergleich zitiert, nicht modelliert"
+    },
+    {
+      "kurz": "AnfO",
+      "gesetzesnummer": "10001734",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR12023219",
+      "dateien": [
+        "AustrianLawLean/EO/Anfechtungsfolgen447.lean"
+      ],
+      "ausser_kraft": "2021-06-30",
+      "notiz": "Vorgängerrecht der §§ 438 bis 453 EO; gilt weiter für Rechtshandlungen bis 30. Juni 2021 (§ 502 Abs 8 EO), im Modell nur zum Wortlautvergleich zitiert, nicht modelliert"
+    },
+    {
+      "kurz": "AnfO",
+      "gesetzesnummer": "10001734",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR12023220",
+      "dateien": [
+        "AustrianLawLean/EO/Anfechtungsfolgen447.lean"
+      ],
+      "ausser_kraft": "2021-06-30",
+      "notiz": "Vorgängerrecht der §§ 438 bis 453 EO; gilt weiter für Rechtshandlungen bis 30. Juni 2021 (§ 502 Abs 8 EO), im Modell nur zum Wortlautvergleich zitiert, nicht modelliert"
+    },
+    {
+      "kurz": "AnfO",
+      "gesetzesnummer": "10001734",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR12023221",
+      "dateien": [
+        "AustrianLawLean/EO/Anfechtungsfolgen447.lean"
+      ],
+      "ausser_kraft": "2021-06-30",
+      "notiz": "Vorgängerrecht der §§ 438 bis 453 EO; gilt weiter für Rechtshandlungen bis 30. Juni 2021 (§ 502 Abs 8 EO), im Modell nur zum Wortlautvergleich zitiert, nicht modelliert"
+    },
+    {
+      "kurz": "AnfO",
+      "gesetzesnummer": "10001734",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR12023222",
+      "dateien": [
+        "AustrianLawLean/EO/Rechtshandlung438.lean"
+      ],
+      "ausser_kraft": "2021-06-30",
+      "notiz": "Vorgängerrecht der §§ 438 bis 453 EO; gilt weiter für Rechtshandlungen bis 30. Juni 2021 (§ 502 Abs 8 EO), im Modell nur zum Wortlautvergleich zitiert, nicht modelliert"
+    },
+    {
+      "kurz": "AnfO",
+      "gesetzesnummer": "10001734",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR12023223",
+      "dateien": [
+        "AustrianLawLean/EO/Anfechtungsfolgen447.lean"
+      ],
+      "ausser_kraft": "2021-06-30",
+      "notiz": "Vorgängerrecht der §§ 438 bis 453 EO; gilt weiter für Rechtshandlungen bis 30. Juni 2021 (§ 502 Abs 8 EO), im Modell nur zum Wortlautvergleich zitiert, nicht modelliert"
+    },
+    {
+      "kurz": "AnfO",
+      "gesetzesnummer": "10001734",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR12023224",
+      "dateien": [
+        "AustrianLawLean/EO/Anfechtungsfolgen447.lean"
+      ],
+      "ausser_kraft": "2021-06-30",
+      "notiz": "Vorgängerrecht der §§ 438 bis 453 EO; gilt weiter für Rechtshandlungen bis 30. Juni 2021 (§ 502 Abs 8 EO), im Modell nur zum Wortlautvergleich zitiert, nicht modelliert"
+    },
+    {
+      "kurz": "AnfO",
+      "gesetzesnummer": "10001734",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40118660",
+      "dateien": [
+        "AustrianLawLean/EO/Anfechtungsfolgen447.lean"
+      ],
+      "ausser_kraft": "2021-06-30",
+      "notiz": "Vorgängerrecht der §§ 438 bis 453 EO; gilt weiter für Rechtshandlungen bis 30. Juni 2021 (§ 502 Abs 8 EO), im Modell nur zum Wortlautvergleich zitiert, nicht modelliert"
+    },
+    {
+      "kurz": "AnfO",
+      "gesetzesnummer": "10001734",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR12023226",
+      "dateien": [
+        "AustrianLawLean/EO/Anfechtungsbefugnis443.lean"
+      ],
+      "ausser_kraft": "2021-06-30",
+      "notiz": "Vorgängerrecht der §§ 438 bis 453 EO; gilt weiter für Rechtshandlungen bis 30. Juni 2021 (§ 502 Abs 8 EO), im Modell nur zum Wortlautvergleich zitiert, nicht modelliert"
+    }
+  ]
+}

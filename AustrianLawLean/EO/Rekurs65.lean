@@ -187,6 +187,7 @@ Das Modul `Rekurs65` bildet §§ 65 bis 70 in Definitionen und Sätzen ab; alle 
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht, Befugnis oder Rechtsfolge = `besteht`; ‚nur‘, ‚nicht gestattet‘, ‚kein Rekurs zulässig‘, ‚keine Vertretungspflicht‘, ‚gilt nicht‘ und ‚nicht gehemmt‘ = `ausgeschlossen`; ‚Norm schweigt‘ = ‚nicht geregelt‘.
 * Tage als `KalenderTag`; die Fristen beginnen mit der Zustellung oder Kenntnis (der Tag zählt nicht mit). Eine Hemmung nach § 222 ZPO gibt es im Exekutionsverfahren nicht (§ 78 Abs 2 Z 3 EO); ein Antrag auf Beigebung eines Rechtsanwalts (§ 464 Abs 3 ZPO über § 521 Abs 3 ZPO und § 78 EO) ist Eingabe der Rekursfrist (`ZPO.Berufungsbeantwortung468.Antrag464`). Eine Vollzugsbeschwerde vor der Kenntnis ist unmöglich (`none`).
 * Beträge in Cent; eine Sicherheitsleistung von null ist unmöglich (`none`).

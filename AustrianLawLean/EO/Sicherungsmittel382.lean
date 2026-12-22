@@ -1,4 +1,5 @@
 import AustrianLawLean.EO.Geldsicherung379
+import AustrianLawLean.EO.Uebergang502
 
 /-!
 # Sicherungsmittel für andere Ansprüche (§ 382 EO)
@@ -64,6 +65,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text: § 382 (478 Treffer). Gelesen 
 
 **Annahmen:**
 
+* **Übergangsrecht:** §§ 378 bis 402 gelten in der geltenden Fassung nur, wenn der Antrag auf die einstweilige Verfügung nach dem 30. Juni 2021 bei Gericht eingelangt ist (§ 502 Abs 7 EO, `Uebergang502`). `anordnung382` prüft das, die übrigen Funktionen setzen es voraus. Für ältere Anträge gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: ‚kann … anordnen … insbesondere‘ = Befugnis; die genannten Mittel sind Fälle, andere sind zulässig, soweit sie dem Zweck entsprechen; ‚auf Antrag‘ = notwendig (§ 378a: von Amts wegen wie in `Verfuegung378.erlassen378`); ‚gilt dies nur, wenn‘ = notwendig; ‚genügt‘ = hinreichend; fehlende Voraussetzung einer Ziffer ohne ‚nur‘ = nicht geregelt.
 * Z 8 lit a: ‚im Fall des Unterhalts des Ehegatten oder eines ehelichen Kindes‘ erfasst den geschiedenen Ehegatten nicht, weil der erste Satzteil beide nebeneinander nennt; für ihn genügt die Ehesache also nicht (‚nicht geregelt‘).
 * Z 1: Wenn sich die Sachen nicht zum gerichtlichen Erlag eignen, tritt die Verwahrung an die Stelle der Hinterlegung (‚oder wenn‘), die dann ausgeschlossen ist. Für geeignete Sachen sagt Z 1 zur Verwahrung nichts, wie bei § 338 Abs 2 (`Eigentumsvorbehalt336`). Ob die Sachen sich eignen, ist eine Wertung; nennt § 259 Abs 1a den Gegenstand geeignet, gilt das.
@@ -75,6 +77,8 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text: § 382 (478 Treffer). Gelesen 
 `tools/mutiere.py` (22. Dezember 2026): 74 Mutanten, 62 gültig, 58 getötet, 4 überlebt, 12 ungültig. Die Überlebenden sind gleichwertig: drei vertauschen Argumente symmetrischer Verknüpfungen (`zusammen378`, `Wertung.und` zweimal), einer ändert im Aufruf von `Verwahrung258.verwahrung259` die Wertung der Eignung, die bei Antrag nicht gelesen wird.
 
 Zwölf Handmutanten auf einer Kopie, alle getötet: die Wertung in `sonstigesMittel382` (`anordnung382_beispiele`), der Zweig der geeigneten Sache in `verwahrung382` (`hinterlegung382_oder_verwahrung`), `befehl382` mit der Geldforderung (`befehl382_keine_zahlung`), die fehlende Vaterschaft in `unterhalt382a` (`unterhalt382a_vaterschaft`), die Zweige von `benuetzung382b` und `sicherung382b` (`benuetzung382b_beispiele`), die Zweige von `gefahr382` (`gefahr382_sichten`).
+
+Übergangsrecht ergänzt (22. Dezember 2026), nur `anordnung382`: 2 Mutanten, 1 gültig, 0 getötet, 1 überlebt, 1 ungültig. Überlebende gleichwertig (vertauschte Argumente von `zusammen378`). Ein Handmutant am Stichtag: getötet.
 
 ## Nicht modelliert
 
@@ -89,12 +93,14 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.EO.Sicherungsmittel382
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
 open AustrianLawLean.EO.Zustaendigkeit5b (Sicht5b beide5b)
 open AustrianLawLean.EO.Verfuegung378 (Zeitpunkt378 Verfahren378a zusammen378 erlassen378)
 open AustrianLawLean.EO.Geldsicherung379 (Befehl379 befehl379)
 open AustrianLawLean.EO.Verwahrung258 (Gegenstand259 Lesart259 erlag259 verwahrung259)
+open AustrianLawLean.EO.Uebergang502 (verfuegung502)
 
 /-! ## Gegenstand und Antrag -/
 
@@ -114,10 +120,10 @@ inductive Sache382 where
   | anderesRecht
   deriving DecidableEq, Repr
 
-/-- **§ 382 Satz 1 (Befugnis auf Antrag):** Kann das Gericht ein Sicherungsmittel dieser Art anordnen? Auf Antrag (ohne Antrag nur nach § 378a, `Verfuegung378.erlassen378`), wenn der Tatbestand der Ziffer erfüllt ist und das Mittel nach der Beschaffenheit des Zweckes passt (Wertung).
+/-- **§ 382 Satz 1 (Befugnis auf Antrag):** Kann das Gericht ein Sicherungsmittel dieser Art anordnen? Auf Antrag (ohne Antrag nur nach § 378a, `Verfuegung378.erlassen378`), wenn der Tatbestand der Ziffer erfüllt ist und das Mittel nach der Beschaffenheit des Zweckes passt (Wertung). `antrag` ist der Tag, an dem der Antrag eingelangt ist (`none`: kein Antrag); bis 30. Juni 2021 gilt altes Recht, ‚nicht geregelt‘ (§ 502 Abs 7).
     * @key p382/t1/satz1 -/
-def anordnung382 (z : Zeitpunkt378) (v : Verfahren378a) (antrag : Bool) (tatbestand : Ausgang) (zweckgerecht : Wertung) : Ausgang :=
-  zusammen378 (erlassen378 z v antrag) (zusammen378 tatbestand (folgeWenn zweckgerecht))
+def anordnung382 (z : Zeitpunkt378) (v : Verfahren378a) (antrag : Option KalenderTag) (tatbestand : Ausgang) (zweckgerecht : Wertung) : Ausgang :=
+  verfuegung502 antrag (zusammen378 (erlassen378 z v antrag) (zusammen378 tatbestand (folgeWenn zweckgerecht)))
 
 /-- **§ 382 Satz 1 (‚insbesondere‘):** Ein nicht genanntes Mittel ist zulässig, soweit es dem Zweck entspricht (Wertung).
     * @key p382/t1/satz1 -/
@@ -312,17 +318,24 @@ def gefahr382 (s : Sicht5b) (f : Fall382z8) : Ausgang :=
 
 /-- **§ 382 (für alle Zeitpunkte, Tatbestände und Zwecke):** Ohne Antrag gibt es im streitigen und im Antragsverfahren kein Sicherungsmittel. -/
 theorem anordnung382_ohne_antrag (z : Zeitpunkt378) (t : Ausgang) (w : Wertung) :
-    anordnung382 z .streitig false t w = .ausgeschlossen ∧ anordnung382 z .ausserStreitAntrag false t w = .ausgeschlossen := by
+    anordnung382 z .streitig none t w = .ausgeschlossen ∧ anordnung382 z .ausserStreitAntrag none t w = .ausgeschlossen := by
   cases z <;> cases t <;> cases w <;> decide
+
+/-- **Grenze des § 502 Abs 7:** Antrag vom 30. Juni 2021 ‚nicht geregelt‘, auch wo der Tatbestand das Mittel ausschließt; vom 1. Juli 2021 das Ergebnis nach § 382. -/
+theorem anordnung382_stichtag :
+    anordnung382 .imRechtsstreit .streitig (some (kt 2021 6 30)) .besteht .ja = .nichtGeregelt ∧
+    anordnung382 .imRechtsstreit .streitig (some (kt 2021 7 1)) .besteht .ja = .besteht ∧
+    anordnung382 .imRechtsstreit .streitig (some (kt 2021 6 30)) .ausgeschlossen .ja = .nichtGeregelt ∧
+    anordnung382 .imRechtsstreit .streitig (some (kt 2021 7 1)) .ausgeschlossen .ja = .ausgeschlossen := by decide
 
 /-- **§ 382 Satz 1 (Beispiele):** Mit Antrag, Tatbestand und passendem Zweck besteht die Befugnis; ein unpassender Zweck oder ein nicht erfüllter Tatbestand lassen sie ungeregelt; ein offener Tatbestand bleibt offen. -/
 theorem anordnung382_beispiele :
-    anordnung382 .imRechtsstreit .streitig true .besteht .ja = .besteht ∧
-    anordnung382 .imRechtsstreit .streitig true .besteht .nein = .nichtGeregelt ∧
-    anordnung382 .imRechtsstreit .streitig true .nichtGeregelt .ja = .nichtGeregelt ∧
-    anordnung382 .imRechtsstreit .streitig true .offen .ja = .offen ∧
-    anordnung382 .imRechtsstreit .ausserStreitAmtswegig false .besteht .ja = .besteht ∧
-    anordnung382 .imRechtsstreit .streitig true .ausgeschlossen .ja = .ausgeschlossen ∧
+    anordnung382 .imRechtsstreit .streitig (some (kt 2026 3 2)) .besteht .ja = .besteht ∧
+    anordnung382 .imRechtsstreit .streitig (some (kt 2026 3 2)) .besteht .nein = .nichtGeregelt ∧
+    anordnung382 .imRechtsstreit .streitig (some (kt 2026 3 2)) .nichtGeregelt .ja = .nichtGeregelt ∧
+    anordnung382 .imRechtsstreit .streitig (some (kt 2026 3 2)) .offen .ja = .offen ∧
+    anordnung382 .imRechtsstreit .ausserStreitAmtswegig none .besteht .ja = .besteht ∧
+    anordnung382 .imRechtsstreit .streitig (some (kt 2026 3 2)) .ausgeschlossen .ja = .ausgeschlossen ∧
     sonstigesMittel382 .ja = .besteht ∧ sonstigesMittel382 .nein = .nichtGeregelt ∧ sonstigesMittel382 .offen = .offen := by decide
 
 /-- **§ 382 Z 1 (für alle Gegenstände):** Hinterlegung und Verwahrung bestehen nie zugleich. -/
