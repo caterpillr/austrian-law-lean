@@ -34,13 +34,13 @@ Abgefragt im RIS (Stichwort „Heimgesetz“, Stand 21. Dezember 2026). Einschl�
 
 * **Sechs Monate vor der Betriebsaufnahme (`thpg_anzeige_monatsende`):** Am Monatsende gehen die Zählweisen auseinander; die Antwort ist dort offen.
 * **Vier Monate vor einer Einstellung oder einem Trägerwechsel (`thpg_vier_monate_grenze`).**
-* **Keine Untersagungspflicht nach § 14 Abs 4 ohne Gefährdung oder erhebliche Beeinträchtigung (`untersagung_nie_ohne_grund`).** Offen bleibt sie, wenn die Feststellung offen ist (`untersagung_offen`).
+* **Keine Untersagungspflicht nach § 14 Abs 4 ohne Gefährdung oder erhebliche Beeinträchtigung (`untersagung_nie_ohne_grund`).** Offen bleibt sie, wenn eine Feststellung oder das Scheitern der Aufträge offen ist (`untersagung_offen`, an Beispielen).
 * **Strafbarkeit ohne Meldung hängt an einer offenen Meldung (`ohne_meldung_offen`):** Ob eine verspätete Meldung als Meldung nach § 4 gilt, sagt der Text nicht (Annahme 2).
 * **Höchstbeträge 10 000, 5 000 und 2 000 Euro, keine Mindeststrafe (`thpg_strafrahmen_hoechstens`).**
 
 ## Nicht modelliert
 
-Das Betriebsleitbild (§ 5), die Benützungsbewilligung als Vorlagepflicht nach § 4 (nur im Wortlaut genannt), die Mängelbeseitigung nach § 14 Abs 3 als Vorstufe der Untersagung, der Trägerwechsel als eigener Vorgang nach § 14 Abs 6 (nur die Frist), und der Strafvollzug (Verwaltungsstrafverfahren).
+Der nach § 4 anzuschließende Nachweis der Baubewilligung, das Betriebsleitbild (§ 5), die Benützungsbewilligung als Vorlagepflicht nach § 4 (nur im Wortlaut genannt), die Mängelbeseitigung nach § 14 Abs 3 als Vorstufe der Untersagung, der Trägerwechsel als eigener Vorgang nach § 14 Abs 6 (nur die Frist), und der Strafvollzug (Verwaltungsstrafverfahren).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -92,7 +92,7 @@ theorem thpg_vier_monate_grenze :
 def untersagungGeboten (gefaehrdung beeintraechtigung auftraegeNichtZielfuehrend auftraegeNichtErfuellt : Wertung) : Wertung :=
   und (oder gefaehrdung beeintraechtigung) (oder auftraegeNichtZielfuehrend auftraegeNichtErfuellt)
 
-/-- **Keine Untersagungspflicht ohne beide Alternativen:** Sind weder die Gefährdung noch die erhebliche Beeinträchtigung festgestellt, besteht keine Pflicht
+/-- **Keine Untersagungspflicht, wenn keine der beiden Alternativen vorliegt:** Sind weder die Gefährdung noch die erhebliche Beeinträchtigung festgestellt, besteht keine Pflicht
     zur Untersagung nach Abs 4, gleich wie die Aufträge ausgehen. -/
 theorem untersagung_nie_ohne_grund (z e : Wertung) : untersagungGeboten .nein .nein z e = .nein := by
   cases z <;> cases e <;> rfl
@@ -100,7 +100,7 @@ theorem untersagung_nie_ohne_grund (z e : Wertung) : untersagungGeboten .nein .n
 /-- **Offen bleibt offen:** Ist eine Alternative festgestellt, aber offen, ob die Aufträge scheitern, ist die Untersagung offen;
     sind die Aufträge nicht zielführend, genügt die Gefährdung. -/
 theorem untersagung_offen : untersagungGeboten .ja .nein .nein .offen = .offen ∧
-    untersagungGeboten .ja .nein .ja .offen = .ja := by
+    untersagungGeboten .ja .nein .ja .offen = .ja ∧ untersagungGeboten .offen .nein .ja .nein = .offen := by
   decide
 
 /-! ## Strafbarkeit nach § 49 Abs 1 und 2 -/
@@ -138,7 +138,8 @@ inductive Ueberschreitung where
 
 /-- Der Betrieb trotz Untersagung (§ 49 Abs 1 zweite Alternative): nur bei festgestellter Untersagung. -/
 theorem trotz_untersagung_beispiele :
-    strafbarTrotzUntersagung false .ja = .nein ∧ strafbarTrotzUntersagung true .nein = .nein ∧
+    strafbarTrotzUntersagung false .ja = .nein ∧ strafbarTrotzUntersagung true .ja = .ja ∧
+      strafbarTrotzUntersagung true .nein = .nein ∧
       strafbarTrotzUntersagung true .offen = .offen := by
   decide
 

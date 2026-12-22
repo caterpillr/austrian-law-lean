@@ -112,4 +112,10 @@ theorem thpg_schweigen_beispiele :
       gilt ⟨4, .nein, .ja, .ja, .nein, .nein, .nein, .nein, .nein⟩ = .nein := by
   decide
 
+example : gilt ⟨4, .ja, .ja, .ja, .ja, .nein, .nein, .nein, .nein⟩ = .nein ∧
+    gilt ⟨4, .ja, .ja, .ja, .nein, .nein, .ja, .nein, .nein⟩ = .nein ∧
+    gilt ⟨4, .ja, .ja, .ja, .nein, .nein, .nein, .ja, .nein⟩ = .nein ∧
+    gilt ⟨4, .ja, .ja, .ja, .nein, .nein, .nein, .nein, .ja⟩ = .nein := by
+  decide
+
 end AustrianLawLean.TirHPG.Anwendungsbereich

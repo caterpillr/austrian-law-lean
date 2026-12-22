@@ -43,7 +43,7 @@ theorem frage_thpg_anzeige :
 
 open TirHPG.Anwendungsbereich in
 /-- **Frage:** Wir betreiben in Tirol ein Heim für drei Personen, die entgeltlich betreut werden. Gilt für uns das THPG?
-    **Antwort:** Nein. Das Gesetz gilt für Einrichtungen, die für „mehr als drei“ Personen bestimmt sind (§ 2 Abs 1 THPG). In Wien gilt das WWPG schon ab drei Personen. -/
+    **Antwort:** Nein. Das Gesetz gilt für Einrichtungen, die für „mehr als drei“ Personen bestimmt sind (§ 2 Abs 1 THPG). -/
 theorem frage_thpg_drei :
     gilt ⟨3, .ja, .ja, .ja, .nein, .nein, .nein, .nein, .nein⟩ = .nein := by
   decide
@@ -52,7 +52,7 @@ theorem frage_thpg_drei :
 
 open WrWWPG.Anzeige in
 /-- **Frage:** Wir haben in Wien die Aufnahme am 4. März 2026 angezeigt und die vollständigen Unterlagen gleich mitgeschickt. Dürfen wir am 5. Juni 2026 aufnehmen, wenn der Magistrat weder untersagt noch etwas erklärt hat?
-    **Antwort:** Offen. Drei Monate nach dem 4. März ist der 4. Juni 2026, Fronleichnam. Ohne Verschiebung ist die Frist dann abgelaufen und der Betrieb darf aufgenommen werden (§ 22 Abs 7 WWPG); nach § 33 Abs 2 AVG liefe sie bis 5. Juni. Ab dem 6. Juni ist die Antwort in beiden Rechnungen Ja. -/
+    **Antwort:** Offen. Drei Monate nach dem 4. März ist der 4. Juni 2026, Fronleichnam. Ohne Verschiebung ist die Frist dann abgelaufen und der Betrieb darf aufgenommen werden (§ 22 Abs 7 WWPG); nach § 33 Abs 2 AVG liefe sie bis 5. Juni. Am 6. Juni ist die Antwort in beiden Rechnungen Ja. -/
 theorem frage_wien_aufnahme :
     betriebDarf (untersagungsEndeOffen ⟨2026, 3, 4⟩ ⟨2026, 3, 4⟩) false none (⟨2026, 6, 5⟩ : Datum).toTag = .offen ∧
       betriebDarf (untersagungsEndeOffen ⟨2026, 3, 4⟩ ⟨2026, 3, 4⟩) false none (⟨2026, 6, 6⟩ : Datum).toTag = .erlaubt := by

@@ -35,7 +35,7 @@ Annahmen (Lesarten):
 
 ## Rechtsprechung
 
-Im RIS zu § 22, § 23 und § 31 WWPG nicht abgefragt (Lesestand: Gesetzestext). Offen für die Nacharbeit: Entscheidungen des Verwaltungsgerichts Wien zur Untersagung nach § 22 Abs 6 und zur Erlaubnis nach § 22 Abs 7.
+Rechtsprechung zu § 22, § 23 und § 31 WWPG nicht abgefragt.
 
 ## Befunde
 
@@ -47,7 +47,7 @@ Im RIS zu § 22, § 23 und § 31 WWPG nicht abgefragt (Lesestand: Gesetzestext).
 
 ## Nicht modelliert
 
-Die Subsidiarität nach § 31 Abs 3 (gerichtlich strafbare Tat), die übrigen Tatbestände des § 31 Abs 1 (Z 1, 2 und 6) und
+Die Ersatzfreiheitsstrafen nach § 31 Abs 1 und 2, die Subsidiarität nach § 31 Abs 3 (gerichtlich strafbare Tat), die übrigen Tatbestände des § 31 Abs 1 (Z 1, 2 und 6) und
 2 (Z 1 bis 3 und 5 bis 8), der Verfall nach § 31 Abs 4, die Unterlagen nach § 22 Abs 2 und 3 (Aufzählung; sie gehen in „vollständige Unterlagen“ ein), die Untersagung nach fruchtlosem Ablauf der Frist für Unterlagen (§ 22 Abs 5), die Aufträge nach § 22 Abs 8, die Modelle nach § 24, die Aufsicht nach § 28 (nur der Mangel nach Abs 4 als Tatbestand des § 31), und die Übergangsfristen des § 32 (Anzeige binnen einem Jahr, sechs Monate, fünf Jahre) als Text ohne Rechnung.
 
 Keine Rechtsauskunft. Siehe README.
@@ -186,7 +186,8 @@ theorem untersagt_bleibt (e : Ende) (tag : Nat) (erklaertAm : Option Nat) :
 
 /-! ## Die beiden Lesarten des § 23 Abs 2 (Annahme 3) -/
 
-/-- Lesart „oder“: Der Wechsel ist zu untersagen, wenn der neue Träger nicht verlässlich ist oder kein Recht am Heim hat. -/
+/-- `verlaesslich` meint „der neue Heimträger oder die für ihn handelnde Person“ (Z 1).
+    Lesart „oder“: Der Wechsel ist zu untersagen, wenn der neue Träger nicht verlässlich ist oder kein Recht am Heim hat. -/
 def traegerwechselUntersagenOder (verlaesslich eigentumsrecht : Wertung) : Wertung :=
   oder (nicht verlaesslich) (nicht eigentumsrecht)
 

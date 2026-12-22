@@ -22,7 +22,7 @@ Annahmen (Lesarten):
 
 ## Rechtsprechung
 
-Im RIS zu § 1 und § 2 WWPG nicht abgefragt (die Abfrage des Lesers galt dem Titel und dem Gesetzestext). Offen für die Nacharbeit: Rechtsprechung des Verwaltungsgerichts Wien zu „mindestens drei Personen“ und zu den Ausnahmen des § 2 Abs 3.
+Rechtsprechung zu § 1 und § 2 WWPG nicht abgefragt.
 
 ## Befunde
 
@@ -127,6 +127,12 @@ theorem wwpg_schweigen_beispiele :
     gilt { musterPflegeheim with artNachAbs1 := .offen } = .offen ∧
       gilt { musterPflegeheim with aerztlichBetreut := .offen } = .offen ∧
       gilt { musterPflegeheim with angehoerigenpflege := .offen } = .offen := by
+  decide
+
+example : gilt { musterPflegeheim with ohneWohnmoeglichkeit := .ja } = .nein ∧
+    gilt { musterPflegeheim with nurWohnmoeglichkeiten := .ja } = .nein ∧
+    gilt { musterPflegeheim with betreut := .nein } = .nein ∧
+    gilt { musterPflegeheim with gepflegtBeiBedarf := .nein } = .nein := by
   decide
 
 end AustrianLawLean.WrWWPG.Anwendungsbereich

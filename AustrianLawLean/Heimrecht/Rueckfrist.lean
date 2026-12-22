@@ -37,21 +37,27 @@ def rechtzeitig (rechnerisch anzeige : Nat) (vorwaerts : Bool) : Wertung :=
   else if !vorwaerts && decide (e.spaet < anzeige) then .nein
   else .offen
 
-/-- **Ein Ja trägt in beiden Wegen:** Ist die Antwort `ja`, ist auch die Vorwärtsrechnung erfüllt. -/
-theorem rechtzeitig_ja_vorwaerts (r a : Nat) (v : Bool) (h : rechtzeitig r a v = .ja) : v = true := by
+/-- **Ein Ja trägt in beiden Wegen:** Dann ist die Vorwärtsrechnung erfüllt und die Anzeige liegt am früheren Rückwärtsende oder davor. -/
+theorem rechtzeitig_ja_beide (r a : Nat) (v : Bool) (h : rechtzeitig r a v = .ja) :
+    v = true ∧ a ≤ (Fristfunktion.rueckwaerts.ende (argKalender .offen) r).frueh := by
   unfold rechtzeitig at h
-  cases v
-  · simp at h
-    split at h <;> cases h
-  · rfl
+  dsimp only at h
+  split at h
+  · rename_i c
+    simpa using c
+  · split at h <;> cases h
 
-/-- **Ein Nein trägt in keinem Weg:** Ist die Antwort `nein`, ist die Vorwärtsrechnung nicht erfüllt. -/
-theorem rechtzeitig_nein_vorwaerts (r a : Nat) (v : Bool) (h : rechtzeitig r a v = .nein) : v = false := by
+/-- **Ein Nein trägt in keinem Weg:** Dann ist die Vorwärtsrechnung nicht erfüllt und die Anzeige liegt nach dem späteren Rückwärtsende. -/
+theorem rechtzeitig_nein_keiner (r a : Nat) (v : Bool) (h : rechtzeitig r a v = .nein) :
+    v = false ∧ (Fristfunktion.rueckwaerts.ende (argKalender .offen) r).spaet < a := by
   unfold rechtzeitig at h
-  cases v
-  · rfl
-  · simp at h
-    split at h <;> cases h
+  dsimp only at h
+  split at h
+  · cases h
+  · split at h
+    · rename_i c
+      simpa using c
+    · cases h
 
 example : rechtzeitig (⟨2026, 3, 2⟩ : Datum).toTag (⟨2026, 3, 2⟩ : Datum).toTag true = .ja ∧
     rechtzeitig (⟨2026, 3, 2⟩ : Datum).toTag (⟨2026, 3, 3⟩ : Datum).toTag false = .nein := by

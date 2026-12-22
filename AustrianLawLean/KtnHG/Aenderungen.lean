@@ -29,7 +29,8 @@ Annahmen (Lesarten):
 (5) § 18 Abs 2a Satz 2 nennt keinen Beginn der Zweimonatsfrist. Das Modell rechnet ab dem Tag der Anzeige (Lesart);
     das ist eine Wortlautfrage, im Gegensatz zu Abs 3a („ab der Anzeige“).
 (6) Die Rückwärtsfristen (Abs 3a Satz 1: acht Wochen vor der Durchführung; Abs 4: mindestens drei Monate vorher) sind
-    zurückberechnet (`Heimrecht/Rueckfrist`): Wo die Zählweisen oder ein freier Tag auseinandergehen, ist die Antwort offen.
+    zurückberechnet (`Heimrecht/Rueckfrist`); „acht Wochen vor der Durchführung“ ist als „spätestens acht Wochen vorher“
+    gelesen: Wo die Zählweisen oder ein freier Tag auseinandergehen, ist die Antwort offen.
 
 ## Rechtsprechung
 
@@ -41,9 +42,9 @@ Abgefragt im RIS (Stichwort „Heimgesetz“, Stand 21. Dezember 2026, Abfrage d
   ist die Anzeige an diesem Sonntag im Beispiel offen (`acht_wochen_sonntag`).
 * **Nach Ablauf der Untersagungsfrist sagt der Text nichts ausdrücklich (`inbetriebnahme_nach_ablauf_nicht_geregelt`):** Der Ausgang ist `nichtGeregelt`, nie „erlaubt“ und nie „verboten“. Das ist ein Unterschied zum Wiener Gesetz, das die Erlaubnis ausdrücklich ausspricht (`WrWWPG/Anzeige`).
 * **Fällt das Ende der Frist auf einen Feiertag, hängt die Antwort am Rahmen (`untersagungsEnde_rahmen_offen`):** Der Text regelt den Rahmen nicht; das Ende bleibt offen.
-* **Vier Lesarten am Monatsende (`einstellung_monatsende`):** Für die Einstellung am 28. Februar 2027 ist eine Anzeige am 30. November
+* **Zwei Rechenwege am Monatsende (`einstellung_monatsende`):** Für die Einstellung am 28. Februar 2027 ist eine Anzeige am 30. November
   2026 im Beispiel weder sicher rechtzeitig noch sicher verspätet.
-* **Im Beispiel endet die Untersagungsfrist nach Abs 3a (sechs Wochen) vor der nach Abs 2a (zwei Monate) (`sechs_wochen_nach_acht`).**
+* **Im Beispiel endet die Untersagungsfrist nach Abs 3a (sechs Wochen) vor der nach Abs 2a (zwei Monate) (`sechs_wochen_vor_zwei_monaten`).**
 
 ## Nicht modelliert
 
@@ -52,7 +53,7 @@ Die unverzügliche Anzeige eines neuen Leiters (§ 18 Abs 3), der Inhalt der Än
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 18 Abs 2a, 3a und 4 K-HG (Landesrecht Kärnten) | `untersagungsEnde_beispiel`, `untersagungsEnde_rahmen_offen`, `inbetriebnahme_vor_ablauf`, `inbetriebnahme_nach_ablauf_nicht_geregelt`, `acht_wochen_grenze`, `acht_wochen_sonntag`, `sechs_wochen_nach_acht`, `einstellung_monatsende`, `inbetriebnahme_verfeinert`
+-- Modultabelle: § 18 Abs 2a, 3a und 4 K-HG (Landesrecht Kärnten) | `untersagungsEnde_beispiel`, `untersagungsEnde_rahmen_offen`, `inbetriebnahme_nach_ablauf_nicht_geregelt`, `acht_wochen_grenze`, `acht_wochen_sonntag`, `sechs_wochen_vor_zwei_monaten`, `einstellung_monatsende`, `inbetriebnahme_verfeinert`
 
 namespace AustrianLawLean.KtnHG.Aenderungen
 
@@ -114,7 +115,7 @@ def inbetriebnahmeAbs2a (e : Ende) (untersagt : Bool) (tag : Nat) : Inbetriebnah
   else if e.spaet < tag then .nichtGeregelt
   else .offen
 
-/-- Vor Ablauf der Frist (bis einschließlich des Endtages) ist die Inbetriebnahme unzulässig, auch ohne Untersagung. -/
+/-- Ausgewiesen (entfaltet die Definition): Vor Ablauf der Frist (bis einschließlich des Endtages) ist die Inbetriebnahme unzulässig, auch ohne Untersagung. -/
 theorem inbetriebnahme_vor_ablauf (e : Ende) (tag : Nat) (h : tag ≤ e.frueh) :
     inbetriebnahmeAbs2a e false tag = .unzulaessig := by
   unfold inbetriebnahmeAbs2a
@@ -129,7 +130,7 @@ theorem inbetriebnahme_nach_ablauf_nicht_geregelt (e : Ende) (tag : Nat)
   have h1 : ¬ tag ≤ e.frueh := fun hc => Nat.not_le_of_lt h (Nat.le_trans hc hord)
   simp [h1, h]
 
-/-- Eine Untersagung innerhalb der Frist macht die Inbetriebnahme unzulässig, auch nach dem Ende der Frist (Annahme 3). -/
+/-- Ausgewiesen (entfaltet die Definition): Eine Untersagung innerhalb der Frist macht die Inbetriebnahme unzulässig, auch nach dem Ende der Frist (Annahme 3). -/
 theorem untersagt_bleibt_unzulaessig (e : Ende) (tag : Nat) :
     inbetriebnahmeAbs2a e true tag = .unzulaessig := by
   simp [inbetriebnahmeAbs2a]
@@ -188,7 +189,7 @@ theorem acht_wochen_sonntag :
 
 /-- **Sechs Wochen sind kürzer als zwei Monate (Beispiel):** Dieselbe Anzeige am 4. März 2026 führt nach Abs 3a zum Ende am
     15. April 2026, nach Abs 2a zum Ende am 4. Mai 2026 (beide Werktage). -/
-theorem sechs_wochen_nach_acht :
+theorem sechs_wochen_vor_zwei_monaten :
     untersagungsEndeAbs3a .avg33 ⟨2026, 3, 4⟩ = .am (⟨2026, 4, 15⟩ : Datum).toTag ∧
       untersagungsEndeAbs2a .avg33 ⟨2026, 3, 4⟩ = .am (⟨2026, 5, 4⟩ : Datum).toTag := by
   decide

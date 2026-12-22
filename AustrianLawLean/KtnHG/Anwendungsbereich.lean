@@ -32,7 +32,7 @@ Abgefragt im RIS (Stichwort „Heimgesetz“, Landesverwaltungsgerichte und VwGH
 
 ## Befunde
 
-* **Die Grenze der Kleinheime liegt bei neun Personen (`kleinheim_grenze`):** Zehn Personen fallen nie unter § 16 Abs 2a, gleich welche Merkmale vorliegen (`kleinheim_zehn_nie`). Offene Merkmale ergeben offen (`kleinheim_offen`).
+* **Die Grenze der Kleinheime liegt bei neun Personen (`kleinheim_grenze`):** Zehn Personen fallen nie unter § 16 Abs 2a, gleich welche Merkmale vorliegen (`kleinheim_zehn_nie`). Im Beispiel ergibt ein offenes Merkmal offen (`kleinheim_offen`).
 * **Die Ausnahmen entscheiden vor den Tatbestandsmerkmalen (`ktn_ausnahme_nein`, `ktn_angehoerige_nein`):** Ist eine Krankenanstalt oder die
   Pflege durch Angehörige festgestellt, gilt das Gesetz nicht, auch wenn das Pflegeheim-Merkmal ja ist.
 
@@ -118,6 +118,9 @@ theorem kleinheim_zehn_nie (w u a : Wertung) : kleinheim 10 w u a = .nein := by
 
 /-- **Offen bleibt offen:** Ist das Merkmal der Betreuungsbedürftigkeit offen, bleibt das Kleinheim bei neun Personen offen. -/
 theorem kleinheim_offen : kleinheim 9 .ja .offen .nein = .offen := by
+  decide
+
+example : kleinheim 9 .nein .nein .nein = .nein ∧ kleinheim 9 .ja .nein .ja = .nein ∧ kleinheim 9 .ja .ja .nein = .nein := by
   decide
 
 end AustrianLawLean.KtnHG.Anwendungsbereich

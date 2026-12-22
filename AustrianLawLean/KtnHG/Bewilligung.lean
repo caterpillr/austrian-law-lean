@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Kärntner Heimgesetz (K-HG): Bewilligung, Versagung, Auflagenfrist und Entziehung (§ 16 Abs 2, 6, 7, 7a, 8 und 10 K-HG)
@@ -39,9 +40,10 @@ Abgefragt im RIS (Stichwort „Heimgesetz“, Stand 21. Dezember 2026). Einschl�
   aus, auch wenn die übrigen Merkmale offen oder erfüllt sind.
 * **Versagungspflicht nach Abs 7 nur, wenn Auflagen nicht helfen (`versagung_nur_ohne_behebung`):** Die Behebbarkeit ist Eingabe.
 * **Auflagenfrist: höchstens zwei Jahre, bei Übernahme fünf (`auflagenfrist_grenzen`).**
-* **Wortlautfrage zur Zahl der Verlängerungen (`ktn_auflagen_verlaengerung_grenze`, Annahme 2):** Ob mehrere Verlängerungen zulässig sind,
-  sagt der Text nicht.
-* **Entziehung (`ruhe_drei_jahre`, `entzug_durch_gruende`):** Die fünf Gründe des Abs 8 lit a bis e; lit d ist eine Wertung.
+* **Verlängerung der Auflagenfrist (`ktn_auflagen_verlaengerung_grenze`):** Jede Verlängerung ist für sich geprüft; zur Zahl der
+  Verlängerungen sagt der Text nichts (Wortlautfrage, Annahme 2).
+* **Entziehung (`ruhe_drei_jahre`, `entzug_durch_gruende`):** Die Gründe des Abs 8 lit a bis e; lit d ist eine Wertung. Fehlt nur die Personalzahl nach lit c, erlaubt Abs 9 eine
+  Einschränkung statt der Entziehung; dann bleibt die Pflicht aus lit d offen.
 
 ## Nicht modelliert
 
@@ -57,6 +59,7 @@ namespace AustrianLawLean.KtnHG.Bewilligung
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder nicht ofBool und_mono Verfeinert)
+open AustrianLawLean.Grundlagen.Fristende (fristendeAvg33)
 
 /-! ## Verlässlichkeit (§ 16 Abs 10) -/
 
@@ -217,10 +220,13 @@ theorem auflagenfrist_grenzen :
   decide +kernel
 
 /-- § 16 Abs 6 Satz 4: „In begründeten Fällen darf die Frist auf Antrag des Trägers vor ihrem Ablauf um höchstens zwei Jahre verlängert
-    werden.“ `begruendet`: Wertung; `alt`: letzter Tag der bisherigen Frist; `neu`: letzter Tag der verlängerten; `antrag`: Tag des
+    werden.“ Ob ein Ablauf an einem freien Tag auf den nächsten
+    Werktag rückt, sagt der Text nicht: Ein Antrag danach, aber bis zum Ende nach § 33 Abs 2 AVG, ist offen. `begruendet`: Wertung; `alt`: letzter Tag der bisherigen Frist; `neu`: letzter Tag der verlängerten; `antrag`: Tag des
     Antrags. `ja` heißt: Die Behörde darf, nicht: sie muss. -/
 def verlaengerungZulaessig (begruendet : Wertung) (antrag alt neu : Datum) : Wertung :=
-  und (ofBool (decide (antrag.toTag ≤ alt.toTag ∧ neu.toTag ≤ (alt.plusJahre 2).toTag))) begruendet
+  let vorAblauf : Wertung :=
+    if antrag.toTag ≤ alt.toTag then .ja else if antrag.toTag ≤ (fristendeAvg33 alt).toTag then .offen else .nein
+  und vorAblauf (und (ofBool (decide (neu.toTag ≤ (alt.plusJahre 2).toTag))) begruendet)
 
 /-- **Grenze der Verlängerung:** Am letzten Tag beantragt um zwei Jahre: zulässig, wenn der Fall begründet ist; nach dem Ablauf beantragt
     oder um einen Tag länger nicht. -/
@@ -228,7 +234,8 @@ theorem ktn_auflagen_verlaengerung_grenze :
     verlaengerungZulaessig .ja ⟨2028, 3, 2⟩ ⟨2028, 3, 2⟩ ⟨2030, 3, 2⟩ = .ja ∧
       verlaengerungZulaessig .ja ⟨2028, 3, 3⟩ ⟨2028, 3, 2⟩ ⟨2030, 3, 2⟩ = .nein ∧
       verlaengerungZulaessig .ja ⟨2028, 3, 2⟩ ⟨2028, 3, 2⟩ ⟨2030, 3, 3⟩ = .nein ∧
-      verlaengerungZulaessig .offen ⟨2028, 3, 2⟩ ⟨2028, 3, 2⟩ ⟨2030, 3, 2⟩ = .offen := by
+      verlaengerungZulaessig .offen ⟨2028, 3, 2⟩ ⟨2028, 3, 2⟩ ⟨2030, 3, 2⟩ = .offen ∧
+      verlaengerungZulaessig .ja ⟨2028, 3, 6⟩ ⟨2028, 3, 4⟩ ⟨2030, 3, 4⟩ = .offen := by
   decide +kernel
 
 /-! ## Entziehung (§ 16 Abs 8) -/
@@ -245,15 +252,21 @@ theorem ruhe_drei_jahre :
 
 /-- § 16 Abs 8: Pflicht zur Entziehung nach lit a (Ruhen), b (nicht selbst weiterbetrieben), c (nicht weiter betrieben), d
     (Voraussetzungen nach Abs 2 lit c oder e oder Abs 2a letzter Satz nicht mehr erfüllt, Wertung) oder e (Auflagen nicht fristgerecht
-    erfüllt). Abs 9 erlaubt bei Personalmangel stattdessen eine Einschränkung (nicht modelliert). -/
+    erfüllt). Betrifft lit d nur die
+    Personalzahl nach lit c (`nurPersonalzahl`), erlaubt Abs 9 stattdessen eine Einschränkung: die Pflicht ist dann offen. -/
 def entzug (ruheDrei nichtSelbstGefuehrt nichtWeiterBetrieben : Bool) (voraussetzungenWeggefallen : Wertung)
-    (auflagenVersaeumt : Bool) : Wertung :=
-  oder (ofBool (ruheDrei || nichtSelbstGefuehrt || nichtWeiterBetrieben || auflagenVersaeumt)) voraussetzungenWeggefallen
+    (nurPersonalzahl auflagenVersaeumt : Bool) : Wertung :=
+  oder (ofBool (ruheDrei || nichtSelbstGefuehrt || nichtWeiterBetrieben || auflagenVersaeumt)) (und voraussetzungenWeggefallen (if nurPersonalzahl then .offen else .ja))
 
 /-- **Gründe:** Ohne jeden Grund keine Pflicht; eine versäumte Auflagenfrist allein genügt; lit d kann offen sein. -/
 theorem entzug_durch_gruende :
-    entzug false false false .nein false = .nein ∧ entzug false false false .nein true = .ja ∧
-      entzug false false false .offen false = .offen ∧ entzug true false false .offen false = .ja := by
+    entzug false false false .nein false false = .nein ∧ entzug false false false .nein false true = .ja ∧
+      entzug false false false .offen false false = .offen ∧ entzug true false false .offen false false = .ja ∧
+      entzug false true false .nein false false = .ja ∧ entzug false false true .nein false false = .ja ∧
+      entzug false false false .ja false false = .ja ∧ entzug false false false .ja true false = .offen := by
   decide
+
+/-- § 16 Abs 10 liefert lit d: Nach dem dritten Verstoß sind die Voraussetzungen weggefallen. -/
+example : entzug false false false (nicht (keinGrundAbs10 ⟨3, 0, .nein⟩)) false false = .ja := by decide
 
 end AustrianLawLean.KtnHG.Bewilligung
