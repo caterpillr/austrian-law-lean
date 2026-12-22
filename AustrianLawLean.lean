@@ -809,6 +809,7 @@ import AustrianLawLean.EO.Fahrnis249
 import AustrianLawLean.EO.Forderungen289
 import AustrianLawLean.EO.Freibetrag291a
 import AustrianLawLean.EO.Freihandverkauf335
+import AustrianLawLean.EO.Fristart78
 import AustrianLawLean.EO.Geldsicherung379
 import AustrianLawLean.EO.Gemeinschaft351
 import AustrianLawLean.EO.Gemeinschaftsversteigerung352a
@@ -1058,6 +1059,7 @@ import AustrianLawLean.Faelle.Behandlung
 import AustrianLawLean.Faelle.Behindertenpass
 import AustrianLawLean.Faelle.Behindertenquote
 import AustrianLawLean.Faelle.Bemessungsgrundlagen
+import AustrianLawLean.Faelle.Bestattung
 import AustrianLawLean.Faelle.Betriebsuntersagung
 import AustrianLawLean.Faelle.BewerbungBetriebBeendigung
 import AustrianLawLean.Faelle.Bildungsteilzeit
@@ -1325,6 +1327,7 @@ import AustrianLawLean.Fragen.BeitragsgrundlageAllaussagen
 import AustrianLawLean.Fragen.Bemessung
 import AustrianLawLean.Fragen.Berufsreifepruefung
 import AustrianLawLean.Fragen.BerufsreifepruefungAnerkennung
+import AustrianLawLean.Fragen.Bestattung
 import AustrianLawLean.Fragen.BestattungLaender
 import AustrianLawLean.Fragen.BestattungRest
 import AustrianLawLean.Fragen.Betriebsrat
@@ -1354,6 +1357,7 @@ import AustrianLawLean.Fragen.ElternKindPass
 import AustrianLawLean.Fragen.Energieabgaben
 import AustrianLawLean.Fragen.Energieausweis
 import AustrianLawLean.Fragen.Energiegemeinschaften
+import AustrianLawLean.Fragen.Entschaedigungen
 import AustrianLawLean.Fragen.ErbeUndStiften
 import AustrianLawLean.Fragen.Erdgasabgabe
 import AustrianLawLean.Fragen.Erwachsenenschutz
@@ -1854,10 +1858,14 @@ import AustrianLawLean.HeimAufG.Freiheitsbeschraenkung
 import AustrianLawLean.HeimAufG.Gericht
 import AustrianLawLean.Heimrecht.Rueckfrist
 import AustrianLawLean.HeizKG.Abrechnung
+import AustrianLawLean.HeizKG.AbrechnungInfo
 import AustrianLawLean.HeizKG.Aufteilung
+import AustrianLawLean.HeizKG.Ausgleich
 import AustrianLawLean.HeizKG.Ausstattung
 import AustrianLawLean.HeizKG.Begriffe
 import AustrianLawLean.HeizKG.Erfassung
+import AustrianLawLean.HeizKG.Uebergang
+import AustrianLawLean.HeizKG.Verfahren
 import AustrianLawLean.HeizKG.Verhaeltnis
 import AustrianLawLean.HeizKG.WechselGrundbuch
 import AustrianLawLean.HGG.Bezuege
@@ -1941,6 +1949,8 @@ import AustrianLawLean.KfzStG.Berechnung
 import AustrianLawLean.KfzStG.Steuerpflicht
 import AustrianLawLean.KfzStG.Steuersatz
 import AustrianLawLean.KfzStG.SteuersatzAllaussagen
+import AustrianLawLean.KGEG.Anspruch
+import AustrianLawLean.KGEG.Hoehe
 import AustrianLawLean.KGG.Konsulargebuehren
 import AustrianLawLean.KGVG.Genehmigung
 import AustrianLawLean.KHVG.Direktanspruch
@@ -2244,6 +2254,8 @@ import AustrianLawLean.PKG.Kosten
 import AustrianLawLean.PKG.Kuendigung
 import AustrianLawLean.PKG.Standardprodukt
 import AustrianLawLean.PKG.Vertrag
+import AustrianLawLean.PolBEG.Anspruch
+import AustrianLawLean.PolBEG.Verfahren
 import AustrianLawLean.Praxisfaelle.AbbruchfreigabeVorarlberg
 import AustrianLawLean.Praxisfaelle.AdoptionAltersabstand
 import AustrianLawLean.Praxisfaelle.AusreiseverordnungSchwaz
@@ -3060,6 +3072,8 @@ import AustrianLawLean.VKG.Karenz
 import AustrianLawLean.VKrG.Verbraucherkredit
 import AustrianLawLean.VoBG.Einleitung
 import AustrianLawLean.VoBG.Eintragung
+import AustrianLawLean.VOEG.Anspruch
+import AustrianLawLean.VOEG.Sachschaden
 import AustrianLawLean.VOG.Anspruch
 import AustrianLawLean.VOG.Antrag
 import AustrianLawLean.VOG.AntragAllaussagen
@@ -3241,6 +3255,10 @@ import AustrianLawLean.WrJSchG.Verbote
 import AustrianLawLean.WrKGG.Betrieb
 import AustrianLawLean.WrKGG.Gruppen
 import AustrianLawLean.WrKGG.Personal
+import AustrianLawLean.WrLBG.Bestattung
+import AustrianLawLean.WrLBG.Obduktion
+import AustrianLawLean.WrLBG.Totenbeschau
+import AustrianLawLean.WrLBG.Urne
 import AustrianLawLean.WrParkG.Parkometer
 import AustrianLawLean.WrProstG.Querschnitt
 import AustrianLawLean.WrTanzG.Bewilligung

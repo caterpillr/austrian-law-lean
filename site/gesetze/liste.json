@@ -396,5 +396,8 @@
   {"kurz": "Zoll-TE-Inf-V 2019", "gesetzesnummer": "20010511", "titel": "Zoll-Touristenexport-Informatikverordnung 2019"},
   {"kurz": "ZollR-DG", "gesetzesnummer": "10004913", "titel": "Zollrechts-Durchführungsgesetz"},
   {"kurz": "ÄrzteG 1998", "gesetzesnummer": "10011138", "titel": "Ärztegesetz 1998"},
-  {"kurz": "Öffnungszeitengesetz 2003", "gesetzesnummer": "20002816", "titel": "Öffnungszeitengesetz 2003"}
+  {"kurz": "Öffnungszeitengesetz 2003", "gesetzesnummer": "20002816", "titel": "Öffnungszeitengesetz 2003"},
+  {"kurz": "KGEG", "gesetzesnummer": "20001054", "titel": "Kriegsgefangenenentschädigungsgesetz"},
+  {"kurz": "PolBEG", "gesetzesnummer": "10000978", "titel": "Polizeibefugnis-Entschädigungsgesetz"},
+  {"kurz": "VOEG", "gesetzesnummer": "20005369", "titel": "Verkehrsopfer-Entschädigungsgesetz"}
 ]}

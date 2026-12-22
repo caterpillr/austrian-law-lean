@@ -314,7 +314,7 @@ def einstellungDrittschuldner292j (nurLaufend fortlaufend festeBetraegeBezahlt a
     * @key p292j/abs4 -/
 def einstellungVerpflichteter292j (k : Fristkalender) (nurLaufend antrag : Bool) (aufforderung : KalenderTag)
     (uebersendung : Option KalenderTag) (tag : KalenderTag) : Option Ausgang :=
-  match Saeumnis55a.fristVersaeumt56 k aufforderung 28 uebersendung tag with
+  match Saeumnis55a.fristVersaeumt56 .ungeklaert k aufforderung 28 uebersendung tag with
   | none => none
   | some v =>
     if nurLaufend || !antrag then some .nichtGeregelt

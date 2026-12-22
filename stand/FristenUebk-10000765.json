@@ -17,6 +17,7 @@
         "AustrianLawLean/ABGB/VerjaehrungHemmung.lean",
         "AustrianLawLean/AStG/Verfahren.lean",
         "AustrianLawLean/AStG/Verjaehrungshemmung.lean",
+        "AustrianLawLean/EO/Fristart78.lean",
         "AustrianLawLean/GlBG/Fristen.lean",
         "AustrianLawLean/Grundlagen/Fristende.lean",
         "AustrianLawLean/LDG/Ernennung.lean",

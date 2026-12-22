@@ -496,7 +496,7 @@ def verteilung261 (glaeubiger : Nat) (abgesondertNachBeschaffenheit : Wertung) :
 def ausfolgung261 (k : Fristkalender) (behauptet : Bool) (pfaendung tag : KalenderTag) : Option Ausgang :=
   if tag.val.toTag < pfaendung.val.toTag then none
   else if !behauptet then some .nichtGeregelt
-  else some (ausschlussWenn (Wertung.nicht (Bewilligung7.fristAbgelaufen7 (Saeumnis55a.fristEnde56 k pfaendung 8) tag.val.toTag)))
+  else some (ausschlussWenn (Wertung.nicht (Bewilligung7.fristAbgelaufen7 (Saeumnis55a.fristEnde56 .ungeklaert k pfaendung 8) tag.val.toTag)))
 
 /-- **§ 261 Abs 5 Satz 2:** Hat das Vollstreckungsorgan die Anwesenden auf die Frist von acht Tagen aufmerksam zu machen? Nach der Behauptung eines Aufschiebungsgrundes (Tatsache): `besteht`; sonst sagt Satz 2 nichts.
     * @key p261/abs5/satz2 -/
