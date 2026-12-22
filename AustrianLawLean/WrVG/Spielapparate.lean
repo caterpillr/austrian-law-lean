@@ -1,0 +1,238 @@
+import AustrianLawLean.WrVG.Verfahren
+
+/-!
+# Wiener Veranstaltungsgesetz 2020: Unterhaltungsspielapparate (§ 15)
+
+Fassung: RIS, Landesrecht Wien, geltende Fassung vom 13. Dezember 2026, CC BY 4.0. Wiener Veranstaltungsgesetz 2020
+(Wr. VG, Gesetzesnummer 20000607): § 15 (`LWI40017600`, ab 1. Juli 2025).
+
+Zitate:
+* **§ 15 Abs 1 Wr. VG:** „Unterhaltungsspielapparate sind Geräte und Spielapparate, die keine Vermögensleistung vorsehen und der
+  bloßen Unterhaltung dienen. Darunter fällt auch der entgeltliche Betrieb von nicht als Glücksspielapparate zu beurteilenden
+  Spielapparaten.“
+* **§ 15 Abs 2 Satz 2 bis 4 Wr. VG:** „Pro Spiel dürfen der Einsatz den Betrag von 1 Euro und die Summe der in Aussicht gestellten
+  vermögenswerten Leistungen 5 Euro oder eine bloße automatische Spielverlängerung bis zu fünf Freispielen nicht übersteigen. Geld
+  oder Wertgutscheine als Vermögensleistung sind nicht erlaubt. Bei Unterhaltungsspielapparaten, die keine vermögenswerte
+  Gegenleistung in Aussicht stellen, darf der Einsatz maximal 2 Euro pro Spiel betragen.“
+* **§ 15 Abs 3 Satz 1 und 4 Wr. VG:** „Die Aufstellung und die Entfernung von Unterhaltungsspielapparaten sind der Behörde
+  mindestens eine Woche vorher schriftlich anzuzeigen.“ und „Liegen die Voraussetzungen der Abs. 1 bis 3 nicht vor, hat die
+  Behörde die Aufstellung des Apparates binnen einem Monat nach der Anzeige zu untersagen.“
+* **§ 15 Abs 4 und 5 Wr. VG:** „(4) In jeder Betriebsstätte (Gewerbebetrieb, Veranstaltungsstätte, etc.) dürfen höchstens drei
+  Unterhaltungsspielapparate aufgestellt werden. […] (5) In Betriebsstätten für den Betrieb von Unterhaltungsspielapparaten können
+  auch mehr als drei Apparate aufgestellt werden, wenn 1. diese eine Nutzfläche von mindestens 400 Quadratmetern und höchstens
+  1 000 Quadratmetern aufweisen, 2. pro Unterhaltungsspielapparat mindestens eine Fläche von fünf Quadratmetern zur Verfügung
+  steht, 3. für die Personen in der Veranstaltungsstätte WC-Anlagen zur Verfügung stehen, 4. die Veranstaltungsstätte behördlich
+  als geeignet festgestellt worden ist und 5. barrierefrei erreichbar ist.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), Landesrecht Wien, CC BY 4.0.
+
+## Rechtsprechung
+
+Abgefragt am 13. 12. 2026: `ris.py judikatur "Wr VeranstaltungsG 2020" --gericht Vwgh --text` (6 Rechtssätze, alle gelesen).
+* **VwGH Ra 2021/02/0172** (9. 11. 2022, `ECLI:AT:VWGH:2022:RA2021020172.L03`; Normen § 15 Abs 1 Wr. VG): »Die gesetzliche Bestimmung
+  des § 15 Abs. 1 Wiener Veranstaltungsgesetz 2020 gestattet den entgeltlichen Betrieb von nicht als Glücksspielapparate zu
+  beurteilenden Spielapparaten unter zwei Voraussetzungen. Erstens darf der Einsatz pro Spiel den Betrag von einem Euro nicht
+  übersteigen. Zweitens darf die in Aussicht gestellte Vermögensleistung in Form von Waren den Gegenwert von höchstens fünf Euro
+  nicht übersteigen oder eine bloße automatische Spielverlängerung bis zu fünf Freispielen in Aussicht gestellt werden. Die
+  Rechtsansicht, wonach das Inaussichtstellen eines Gewinnes in Form einer Ware im (Verkaufs)Wert von 24 Euro durch häufigeres
+  Spielen, somit durch das Sammeln von vom Unterhaltungsspielapparat ausgegebenen Tickets, den Voraussetzungen des § 15 Abs. 1
+  Wiener Veranstaltungsgesetz 2020 entspreche, erweist sich als unzutreffend. Eine derartige Ausgestaltung hätte nämlich eine
+  Umgehung der normierten Wertgrenze von fünf Euro zur Folge […] Die ausgegebenen ‚Tickets‘, die gesammelt und in der Folge gegen
+  Vermögensleistungen in Form von Waren eingetauscht werden können, sind daher als Wertgutscheine zu qualifizieren, die vom
+  Anwendungsbereich des § 15 Abs. 1 Wiener Veranstaltungsgesetz 2020 explizit ausgenommen sind.« Der Rechtssatz (Normenkette § 15 Abs 1) nennt
+  Einsatz- und Wertgrenze, die im Gesetz in Abs 2 stehen, und fügt die Auslegung hinzu: Ein Gewinn, der erst über gesammelte
+  Tickets (Wertgutscheine) zu einer Ware im Wert von 24 Euro führt, umgeht die Wertgrenze. Das Modell führt diesen Weg als eigene
+  Gewinnart (`Gewinn.ticketsGegenWare`) und behandelt ihn nach dem Satz des Rechtssatzes über die Tickets für jeden Warenwert als
+  Wertgutschein.
+
+## Befunde
+
+* **Wie viele Geräte?** Drei sind in jeder Betriebsstätte zulässig (`drei_immer_zulaessig`), mehr nur, wenn alle Voraussetzungen des
+  Abs 5 vorliegen (`mehr_als_drei_braucht_alle`); unter 400 m² bleibt es bei drei (`unter_400_hoechstens_drei`). Aus 1 000 m² und
+  5 m² je Gerät folgt im Modell eine Schranke von 200 (`hoechstens_zweihundert`).
+* **Einsatz und Gewinn:** 1 Euro bei Gewinn, 2 Euro ohne Gewinn, je beidseitig (`grenze_einsatz`); Warenwert 5 Euro, fünf Freispiele
+  (`grenze_gewinn`). Ob Freispiele allein den Einsatz bis 2 Euro erlauben, lässt der Text offen.
+* **Tickets (Ra 2021/02/0172):** Ein Gewinn, der erst über gesammelte Tickets zu einer Ware führt, hält die Grenzen nie ein
+  (`tickets_nie`), auch wenn dieselbe Ware unmittelbar ausgegeben die Grenzen einhielte (`tickets_statt_ware`; vorausgesetzt: kein
+  Glücksspielapparat).
+
+## Nicht modelliert
+
+* **Lesart (Gewinnarten):** Das Modell hat fünf Gewinnarten (keiner, Ware, Freispiele, Geld oder Wertgutschein, Tickets), die sich
+  ausschließen; Waren und Freispiele zugleich nennt § 15 Abs 2 nicht. Ob ein Gerät ein Glücksspielapparat ist (dann gilt das
+  Glücksspielgesetz), ob es eine Vermögensleistung vorsieht und die Zuordnung eines Gewinns zu einer Gewinnart sind Tat- und
+  Wertungsfragen, die das Modell als Eingabe nimmt.
+* **Lesart (Betriebsstätte):** Das Modell wendet Abs 5 auf jede Betriebsstätte an, nicht nur auf solche „für den Betrieb von“ Spielapparaten, und liest die fünf Bedingungen als abschließend (Äquivalenz).
+* **Lesart (Fläche pro Gerät):** „pro Unterhaltungsspielapparat mindestens eine Fläche von fünf Quadratmetern“ rechnet das Modell
+  als Nutzfläche gleich oder größer 5 mal Gerätezahl (die Fläche muss nicht frei, nur vorhanden sein).
+* Die Anzeige (Abs 3: Gutachten, Inhalt), die Kennzeichnung (Abs 2 Satz 1), die Ausnahme des Abs 6 (Kinderunterhaltungsapparate,
+  rein mechanische Geräte, sportlicher Wettbewerb; dazu VwGH Ra 2023/02/0015, Entscheidungstext `ECLI:AT:VWGH:2025:RA2023020015.L00`: Eine Kindereisenbahn ist
+  nicht schon deshalb ein Kinderunterhaltungsapparat, weil nur Kinder sie benutzen), die persönliche Bewilligung (§ 13) und die Strafen
+  (§ 43 Abs 3 Z 4, siehe `WrVG.Betrieb`).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: § 15 Wr. VG, VwGH Ra 2021/02/0172 | `grenzenEingehalten`, `anzahlZulaessig`, `mehr_als_drei_braucht_alle`, `tickets_statt_ware`
+
+namespace AustrianLawLean.WrVG.Spielapparate
+
+open Grundlagen Datum WrVG.Verfahren
+open Grundlagen.Wertung Grundlagen.Wertung.Wertung
+
+/-- Was ein Unterhaltungsspielapparat pro Spiel in Aussicht stellt (§ 15 Abs 2); die vier Arten schließen einander aus (Lesart,
+    siehe Dateikopf). -/
+inductive Gewinn where
+  /-- keine vermögenswerte Gegenleistung -/
+  | keiner
+  /-- Waren, deren in Aussicht gestellte Summe `wertCent` Cent beträgt -/
+  | ware (wertCent : Nat)
+  /-- bloße automatische Spielverlängerung um `anzahl` Freispiele -/
+  | freispiele (anzahl : Nat)
+  /-- Geld oder Wertgutscheine als Vermögensleistung -/
+  | geldOderWertgutschein
+  /-- Tickets, die gesammelt gegen eine Ware im Wert von `wertCent` Cent eingetauscht werden können (Ra 2021/02/0172) -/
+  | ticketsGegenWare (wertCent : Nat)
+  deriving DecidableEq, Repr
+
+/-- **§ 15 Abs 2 Satz 2 bis 4:** Halten Einsatz und Gewinn pro Spiel die Grenzen des Abs 2 ein (nicht: ist das Gerät zulässig)? Ohne
+    Gewinn höchstens 2 Euro; mit Waren höchstens 1 Euro Einsatz und 5 Euro Warenwert; Geld oder Wertgutscheine nie. Bis zu fünf
+    Freispiele bis 1 Euro Einsatz `ja`, mehr als fünf `nein`; zwischen 1 und 2 Euro `offen`, weil der Text nicht sagt, ob eine
+    Spielverlängerung eine vermögenswerte Gegenleistung ist (Satz 4: ohne eine solche 2 Euro). Gesammelte Tickets sind nach Ra
+    2021/02/0172 Wertgutscheine. -/
+def grenzenEingehalten (einsatzCent : Nat) : Gewinn → Wertung
+  | .keiner => ofBool (decide (einsatzCent ≤ 200))
+  | .ware w => ofBool (decide (einsatzCent ≤ 100) && decide (w ≤ 500))
+  | .freispiele n =>
+    if 5 < n then .nein else if einsatzCent ≤ 100 then .ja else if einsatzCent ≤ 200 then .offen else .nein
+  | .geldOderWertgutschein => .nein
+  | .ticketsGegenWare _ => .nein
+
+/-- Eine Betriebsstätte (Gewerbebetrieb, Veranstaltungsstätte und so weiter) mit den Tatsachen des § 15 Abs 5. -/
+structure Betriebsstaette where
+  /-- Nutzfläche in Quadratmetern (Abs 5 Z 1 und 2). -/
+  nutzflaecheQm : Nat
+  /-- Abs 5 Z 3: WC-Anlagen stehen zur Verfügung. -/
+  wcAnlagen : Bool
+  /-- Abs 5 Z 4: Die Veranstaltungsstätte wurde behördlich als geeignet festgestellt. -/
+  alsGeeignetFestgestellt : Bool
+  /-- Abs 5 Z 5: barrierefrei erreichbar. -/
+  barrierefrei : Bool
+  deriving DecidableEq, Repr
+
+/-- **§ 15 Abs 4 und 5:** Dürfen `n` Unterhaltungsspielapparate aufgestellt werden? Höchstens drei immer; mehr als drei nur, wenn die
+    Nutzfläche 400 bis 1 000 Quadratmeter beträgt, je Gerät mindestens 5 Quadratmeter zur Verfügung stehen, WC-Anlagen vorhanden sind,
+    die Stätte als geeignet festgestellt und barrierefrei erreichbar ist. -/
+def anzahlZulaessig (s : Betriebsstaette) (n : Nat) : Bool :=
+  decide (n ≤ 3) ||
+    (decide (400 ≤ s.nutzflaecheQm) && decide (s.nutzflaecheQm ≤ 1000) && decide (5 * n ≤ s.nutzflaecheQm) &&
+      s.wcAnlagen && s.alsGeeignetFestgestellt && s.barrierefrei)
+
+/-- **§ 15 Abs 3 Satz 4:** Ende der Monatsfrist ab der Anzeige, in der die Behörde die Aufstellung untersagen muss, wenn die
+    Voraussetzungen nicht vorliegen (Klemmregel; ob ein freier Tag verschiebt, ist offen, `WrVG.Verfahren.fristEnde`). -/
+def untersagungsEnde (anzeige : Datum) : Fristende.Ende := fristEnde (plusMonate anzeige 1)
+
+/-! ## Sätze -/
+
+/-- **Satz (Abs 4):** Drei Geräte sind in jeder Betriebsstätte zulässig, auch ohne die Voraussetzungen des Abs 5. -/
+theorem drei_immer_zulaessig (s : Betriebsstaette) (n : Nat) (h : n ≤ 3) : anzahlZulaessig s n = true := by
+  unfold anzahlZulaessig
+  simp [h]
+
+/-- **Satz (Abs 5 Z 1):** Unter 400 Quadratmetern Nutzfläche sind es höchstens drei Geräte. -/
+theorem unter_400_hoechstens_drei (s : Betriebsstaette) (n : Nat) (hf : s.nutzflaecheQm < 400)
+    (h : anzahlZulaessig s n = true) : n ≤ 3 := by
+  unfold anzahlZulaessig at h
+  simp only [Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq] at h
+  omega
+
+/-- **Satz (Abs 5):** Mehr als drei Geräte nur, wenn alle Voraussetzungen vorliegen: 400 bis 1 000 Quadratmeter, fünf Quadratmeter je
+    Gerät, WC-Anlagen, Eignungsfeststellung und Barrierefreiheit. -/
+theorem mehr_als_drei_braucht_alle (s : Betriebsstaette) (n : Nat) (h : anzahlZulaessig s n = true) (hn : 3 < n) :
+    400 ≤ s.nutzflaecheQm ∧ s.nutzflaecheQm ≤ 1000 ∧ 5 * n ≤ s.nutzflaecheQm ∧ s.wcAnlagen = true ∧
+    s.alsGeeignetFestgestellt = true ∧ s.barrierefrei = true := by
+  unfold anzahlZulaessig at h
+  simp only [Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq] at h
+  rcases h with h | ⟨⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩, h6⟩
+  · omega
+  · exact ⟨h1, h2, h3, h4, h5, h6⟩
+
+/-- **Satz (Abs 5 Z 1 und 2):** Für jede Betriebsstätte und jede Gerätezahl, die das Modell zulässt, sind es höchstens 200 Geräte. Das ist
+    eine Schranke des Modells aus 1 000 Quadratmetern und fünf Quadratmetern je Gerät, keine Zahl des Gesetzes. -/
+theorem hoechstens_zweihundert (s : Betriebsstaette) (n : Nat) (h : anzahlZulaessig s n = true) : n ≤ 200 := by
+  unfold anzahlZulaessig at h
+  simp only [Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq] at h
+  omega
+
+/-- **Satz (Wertgrenze):** Ein Warengewinn über 5 Euro (500 Cent) hält die Grenzen bei keinem Einsatz ein. -/
+theorem ware_ueber_fuenf_euro_nie (einsatz w : Nat) (h : 500 < w) : grenzenEingehalten einsatz (.ware w) = .nein := by
+  simp [grenzenEingehalten, ofBool, Nat.not_le.mpr h]
+
+/-- **Rechtsprechungssatz (VwGH Ra 2021/02/0172, `ECLI:AT:VWGH:2022:RA2021020172.L03`):** Jede Ware, die unmittelbar ausgegeben die
+    Grenzen einhält (Einsatz bis 1 Euro, Wert bis 5 Euro), hält sie über gesammelte Tickets nicht ein. Die Einordnung der Tickets als
+    Wertgutschein steht im Rechtssatz, nicht im Gesetzeswortlaut. -/
+theorem tickets_statt_ware (einsatz w : Nat) (he : einsatz ≤ 100) (hw : w ≤ 500) :
+    grenzenEingehalten einsatz (.ware w) = .ja ∧ grenzenEingehalten einsatz (.ticketsGegenWare w) = .nein := by
+  simp [grenzenEingehalten, ofBool, he, hw]
+
+/-- Ausgewiesen (entfaltet die Definition): Über Tickets werden die Grenzen bei keinem Einsatz und keinem Warenwert eingehalten. -/
+theorem tickets_nie (einsatz w : Nat) : grenzenEingehalten einsatz (.ticketsGegenWare w) = .nein := rfl
+
+example : grenzenEingehalten 100 (.ware 500) = .ja ∧ grenzenEingehalten 100 (.ticketsGegenWare 500) = .nein :=
+  tickets_statt_ware 100 500 (by decide) (by decide)
+
+/-! ## Grenzen beidseitig -/
+
+/-- § 15 Abs 2: Einsatz ohne Gewinn höchstens 2 Euro (200 Cent), mit Waren höchstens 1 Euro (100 Cent); Freispiele zwischen 1 und 2
+    Euro offen. -/
+theorem grenze_einsatz :
+    grenzenEingehalten 200 .keiner = .ja ∧ grenzenEingehalten 201 .keiner = .nein ∧
+    grenzenEingehalten 100 (.ware 500) = .ja ∧ grenzenEingehalten 101 (.ware 500) = .nein ∧
+    grenzenEingehalten 100 (.freispiele 5) = .ja ∧ grenzenEingehalten 101 (.freispiele 5) = .offen ∧
+    grenzenEingehalten 200 (.freispiele 5) = .offen ∧ grenzenEingehalten 201 (.freispiele 5) = .nein := by decide
+
+/-- § 15 Abs 2: Warenwert höchstens 5 Euro (500 Cent) und höchstens fünf Freispiele. -/
+theorem grenze_gewinn :
+    grenzenEingehalten 100 (.ware 500) = .ja ∧ grenzenEingehalten 100 (.ware 501) = .nein ∧
+    grenzenEingehalten 100 (.freispiele 5) = .ja ∧ grenzenEingehalten 100 (.freispiele 6) = .nein ∧
+    grenzenEingehalten 100 .geldOderWertgutschein = .nein := by decide
+
+/-- § 15 Abs 5 Z 1 und 2: Bei 399 Quadratmetern sind vier Geräte nicht zulässig, bei 400 schon, bei 1 000 sind 200 Geräte noch
+    zulässig, bei 1 001 Quadratmetern vier nicht mehr; je Gerät 5 Quadratmeter: bei 400 Quadratmetern 80 Geräte, 81 nicht. -/
+theorem grenze_flaeche :
+    anzahlZulaessig ⟨399, true, true, true⟩ 4 = false ∧ anzahlZulaessig ⟨400, true, true, true⟩ 4 = true ∧
+    anzahlZulaessig ⟨1000, true, true, true⟩ 200 = true ∧ anzahlZulaessig ⟨1000, true, true, true⟩ 201 = false ∧
+    anzahlZulaessig ⟨1001, true, true, true⟩ 4 = false ∧
+    anzahlZulaessig ⟨400, true, true, true⟩ 80 = true ∧ anzahlZulaessig ⟨400, true, true, true⟩ 81 = false := by decide
+
+/-- § 15 Abs 4 und 5: Drei Geräte immer, vier brauchen jede der drei weiteren Voraussetzungen (WC, Eignung, Barrierefreiheit). -/
+theorem grenze_anzahl_voraussetzungen :
+    anzahlZulaessig ⟨500, false, false, false⟩ 3 = true ∧ anzahlZulaessig ⟨500, false, false, false⟩ 4 = false ∧
+    anzahlZulaessig ⟨500, false, true, true⟩ 4 = false ∧ anzahlZulaessig ⟨500, true, false, true⟩ 4 = false ∧
+    anzahlZulaessig ⟨500, true, true, false⟩ 4 = false ∧ anzahlZulaessig ⟨500, true, true, true⟩ 4 = true := by decide
+
+/-! ## Nicht-Leerheit -/
+
+/-- Beispiel (Ra 2021/02/0172): Eine Ware zu 5 Euro unmittelbar hält die Grenzen ein, über gesammelte Tickets nicht. -/
+theorem ticket_gewinn :
+    grenzenEingehalten 100 (.ware 500) = .ja ∧ grenzenEingehalten 100 (.ticketsGegenWare 500) = .nein ∧
+    grenzenEingehalten 100 (.ticketsGegenWare 2400) = .nein := by decide
+
+set_option maxRecDepth 100000 in
+/-- Beispiel (§ 15 Abs 3): Anzeige am 31. 1. 2027; die Monatsfrist endet am Sonntag, 28. 2., oder am Montag, 1. 3. Eine Woche Vorlauf:
+    Aufstellung am Montag, 8. 2. 2027, Anzeige am 1. 2. rechtzeitig; Aufstellung am 7. 2., Anzeige am 1. 2. verspätet. -/
+theorem beispiel_untersagung :
+    untersagungsEnde ⟨2027, 1, 31⟩ = .offen (toTag ⟨2027, 2, 28⟩) (toTag ⟨2027, 3, 1⟩) ∧
+    rechtzeitigVorher vorlaufWoche ⟨2027, 2, 1⟩ ⟨2027, 2, 8⟩ = .ja ∧
+    rechtzeitigVorher vorlaufWoche ⟨2027, 2, 1⟩ ⟨2027, 2, 7⟩ = .nein := by decide
+
+/-! ## Die allgemeinen Sätze an Daten -/
+
+example : anzahlZulaessig ⟨100, false, false, false⟩ 2 = true := drei_immer_zulaessig _ _ (by decide)
+example : (3 : Nat) ≤ 3 := unter_400_hoechstens_drei ⟨399, true, true, true⟩ 3 (by decide) (by decide)
+example : 5 * 80 ≤ 400 := (mehr_als_drei_braucht_alle ⟨400, true, true, true⟩ 80 (by decide) (by decide)).2.2.1
+example : (200 : Nat) ≤ 200 := hoechstens_zweihundert ⟨1000, true, true, true⟩ 200 (by decide)
+example : grenzenEingehalten 50 (.ware 2400) = .nein := ware_ueber_fuenf_euro_nie _ _ (by decide)
+example : grenzenEingehalten 10 (.ticketsGegenWare 100) = .nein := tickets_nie _ _
+
+end AustrianLawLean.WrVG.Spielapparate
