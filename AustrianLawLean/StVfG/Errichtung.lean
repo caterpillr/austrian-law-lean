@@ -73,18 +73,17 @@ auf parlament.gv.at am 22. 12. 2026.
 
 * **Zwei Aufklärungen über die Alternativen (`zwei_alternativen_offen`):** Haben beide ärztlichen Personen an verschiedenen Tagen
   über die Behandlungsalternativen aufgeklärt, sagt der Text nicht, ab welcher die fünf Jahre laufen. Liegt die Errichtung zwischen
-  den beiden Enden, bleibt das Ergebnis offen (`fristendeOffen`).
+  den beiden Enden und steht kein anderer Mangel fest, bleibt das Ergebnis offen (`fristendeOffen`).
 * **Ein freier Tag am Ende (`fristende_frei`):** Endet ein Jahr oder die Fünfjahresfrist rechnerisch an einem Samstag, Sonntag oder
-  Feiertag, ist eine Errichtung bis zum nächsten Werktag weder sicher rechtzeitig noch sicher verspätet.
-* **Nach fünf Jahren hilft keine Bestätigung (`fuenf_jahre_ohne_ausweg`):** Steht fest, dass die Fünfjahresfrist überschritten ist,
-  kommt das Modell nie zu `zulaessigImModell`, auch mit einer frischen Bestätigung nach dem dritten Satz nicht. Vor dem
-  30. Juli 2026 errichtete Verfügungen trifft die Grenze nicht (`fuenf_jahre_nicht_rueckwirkend`).
-* **Nach einem Jahr braucht es die Bestätigung (`ohne_bestaetigung_nach_einem_jahr`):** Steht fest, dass die Errichtung später als
-  ein Jahr nach der zweiten Aufklärung liegt, und fehlt eine Bestätigung, ist das Ergebnis nie `zulaessigImModell`.
-* **Aufklärung vorher (`zulaessig_nur_nach_aufklaerung`):** Kommt das Modell zu `zulaessigImModell`, liegen beide Aufklärungen und
-  die Aufklärung über die Behandlungsalternativen spätestens am Tag der Errichtung (§ 7 Abs 1 „voranzugehen“).
-* **Offene Wertung ist nie zulässig (`offen_nie_zulaessig`):** Ist eine Wertung des § 6 (Entscheidungsfähigkeit, freier Entschluss,
-  Krankheit) offen, liefert das Modell nie `zulaessigImModell`.
+  Feiertag, ist offen, ob die Frist bis zum nächsten Werktag reicht. Beim Jahr wirkt sich das nur ohne gültige Bestätigung aus,
+  und ein feststehender Mangel geht immer vor.
+* **Prüfreihenfolge (ausgewiesen, folgt aus der Reihenfolge in `pruefe`):** Eine feststehend überschrittene Fünfjahresfrist, eine
+  nach Ablauf des Jahres fehlende Bestätigung, eine nicht vorangegangene Aufklärung und eine verneinte oder offene Wertung des § 6
+  führen nie zu `zulaessigImModell` (`fuenf_jahre_ohne_ausweg`, `ohne_bestaetigung_nach_einem_jahr`,
+  `zulaessig_nur_nach_aufklaerung`, `offen_nie_zulaessig`).
+* **Fünfjahresgrenze nicht rückwirkend (`vor_novelle_keine_fuenfjahresgrenze`, ausgewiesen):** Für eine Errichtung vor dem
+  30. Juli 2026 greift sie nicht (§ 14 Abs 2). Praktisch kann sie frühestens 2027 greifen, fünf Jahre nach dem Inkrafttreten des
+  Gesetzes.
 
 **Annahmen (Lesarten):** (1) Das StVfG ordnet keine Fristberechnung an. ‚Frühestens zwölf Wochen nach‘ heißt nach der Lesart
 `tagGleicherBenennung` frühestens am Tag, der 84 Tage nach der ersten Aufklärung liegt (derselbe Wochentag zwölf Wochen später),
@@ -116,7 +115,7 @@ spricht davon, dass die Wartefrist von zwölf Wochen »auf zwei Wochen verkürzt
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 6, 7, 8 Abs 1, 14 StVfG, VfGH G 229/2023 | `fuenf_jahre_ohne_ausweg`, `zwei_alternativen_offen`, `fristende_frei`
+-- Modultabelle: §§ 1, 6, 7, 8 Abs 1, 14 StVfG, VfGH G 229/2023 | `wartefrist_grenze_regel`, `zwei_alternativen_offen`, `fristende_frei`
 
 namespace AustrianLawLean.StVfG.Errichtung
 
@@ -430,6 +429,12 @@ theorem fuenf_jahre_nicht_rueckwirkend :
     fuenfJahresgrenzeEingehalten ⟨2021, 7, 1⟩ ⟨2026, 7, 29⟩ = .ja ∧
     fuenfJahresgrenzeEingehalten ⟨2021, 7, 1⟩ ⟨2026, 7, 30⟩ = .nein := by
   decide +kernel
+
+/-- § 14 Abs 2: Für jede Errichtung vor dem 30. Juli 2026 ist die Fünfjahresgrenze eingehalten, gleich wann die Aufklärung über die
+    Behandlungsalternativen war. Ausgewiesen (folgt aus `fuenfJahresgrenzeEingehalten`). -/
+theorem vor_novelle_keine_fuenfjahresgrenze (b e : Datum) (h : Datum.le inkrafttretenNovelle e = false) :
+    fuenfJahresgrenzeEingehalten b e = .ja := by
+  simp [fuenfJahresgrenzeEingehalten, h]
 
 /-- § 7 Abs 1, Grenze: Die zweite Aufklärung am Tag der Errichtung (1. 2. 2027) genügt im Modell, am Tag danach nicht; ebenso eine
     Aufklärung über die Behandlungsalternativen nach der Errichtung. -/

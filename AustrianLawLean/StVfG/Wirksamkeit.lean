@@ -35,8 +35,9 @@ Zitate:
   Procedere (Aufklärung durch zwei Ärzte nach §7 StVfG und Errichtung einer Sterbeverfügung gemäß §8 StVfG) durchlaufen muss«; es
   stehe dem Gesetzgeber offen, »die Wirksamkeitsdauer einer Sterbeverfügung mit einem Jahr zu begrenzen; für diesen Fall darf
   aber der Gesetzgeber nicht verlangen, dass die sterbewillige Person sämtliche im Sterbeverfügungsgesetz vorgesehene Schritte
-  neuerlich durchlaufen muss«. Satz:
-  `vfgh_vorgabe_erneuerung` (über den Wortlaut hinaus: die Vorgabe des VfGH an die Neuregelung).
+  neuerlich durchlaufen muss«. `vfgh_vorgabe_erneuerung` hält am
+  Modell fest, dass die Neuregelung nach dem Ablauf keine neue Errichtung verlangt (ausgewiesen: folgt aus `pruefeErneuerung`).
+  Eine Entscheidung zur Berechnung der Fristen wurde nicht gefunden.
 * **§ 903 ABGB an einem freien Tag:** OGH RS0017550 (`ECLI:AT:OGH0002:1965:RS0017550`): »Die Bestimmung des § 903 letzter Satz ABGB
   ist ausdehnend auch auf Verjährungsfristen anzuwenden«. Der Rechtssatz betrifft Verjährungsfristen; seine Übertragung auf die
   Fristen des StVfG ist eine Analogie und hier nur ein Grund, das Ende an einem freien Tag offen zu lassen.
@@ -62,7 +63,7 @@ Materialien. Volltexte gelesen auf parlament.gv.at am 22. 12. 2026.
 
 ## Befunde
 
-* **Früh erneuern verlängert nicht (`fruehe_erneuerung_nie_laenger`, `beispiel_materialien`):** Das Jahr der Erneuerung läuft ab dem
+* **Früh erneuern reicht nie weiter als eine Erneuerung am letzten Tag (`fruehe_erneuerung_nie_laenger`, `beispiel_materialien`):** Das Jahr der Erneuerung läuft ab dem
   Tag der Erneuerung (Wortlaut „nach Ablauf eines Jahres nach […] ihrer Erneuerung“, so auch die Materialien), sie gilt aber erst ab
   dem Ende der bisherigen Verfügung. Für jede Erneuerung bis zum letzten Tag gilt daher: Ihr letzter Tag liegt nie nach dem, den eine
   Erneuerung am letzten Tag ergäbe. Im Beispiel der Materialien endet die Erneuerung vom 22. 12. 2026 am 22. 12. 2027, 14 Tage vor
@@ -71,17 +72,18 @@ Materialien. Volltexte gelesen auf parlament.gv.at am 22. 12. 2026.
   Wirksamkeit erneuert, ist sie (ohne Widerruf) an jedem Tag von der Errichtung bis zum Ende der Erneuerung wirksam, an dem die
   Novelle gilt (der Satz ist für eine Erneuerung und für Tage ab dem 30. 7. 2026 bewiesen). Wer später
   erneuert, kann eine Lücke haben: Eine Erneuerung am Tag nach dem Ablauf schließt noch an, die vom 1. 3. 2027 nach einem Ablauf
-  am 5. 1. 2027 nicht (`spaete_erneuerung_luecke`).
+  am 5. 1. 2027 nicht (beide in `spaete_erneuerung_luecke`).
 * **Höchstens bis ein Jahr nach dem fünften Jahrestag (`hoechstens_sechs_jahre`):** Für jede fristgerechte Erneuerung endet ihre
-  Wirksamkeit spätestens ein Jahr nach dem Tag gleicher Benennung fünf Jahre nach der Errichtung; danach braucht es eine neue
-  Errichtung mit Aufklärung durch zwei ärztliche Personen.
+  Wirksamkeit spätestens ein Jahr nach dem Tag gleicher Benennung fünf Jahre nach der Errichtung. Die an freien Tagen offenen
+  Erneuerungen erfasst der Satz nicht.
 * **Drei Fassungen, ein abrupter Übergang (`altverfuegung_uebergang`):** Eine Sterbeverfügung, die am 29. 7. 2025 errichtet wurde,
   war im Juni 2026 ohne Frist wirksam (die Jahresfrist war aufgehoben) und verlor sie am 30. 7. 2026, dem ersten Tag der Novelle,
   weil § 10 Abs 2 nach § 14 Abs 2 auch für vor der Novelle errichtete Verfügungen gilt. Eine am 30. 7. 2025 errichtete war an diesem
   Tag noch wirksam, am 31. 7. 2026 nicht mehr. Die erste ist bis 29. 7. 2030 erneuerbar, am 30. 7. 2030 nicht mehr (fünf Jahre ab
   Errichtung).
-* **Die Vorgabe des VfGH (`vfgh_vorgabe_erneuerung`):** Innerhalb der fünf Jahre genügt für die Erneuerung eine gültige ärztliche
-  Bestätigung, auch wenn die Wirksamkeit schon länger abgelaufen ist.
+* **Die Vorgabe des VfGH (`vfgh_vorgabe_erneuerung`, ausgewiesen):** Innerhalb der fünf Jahre sind die Fristen mit einer gültigen,
+  ab dem 30. 7. 2026 ausgestellten Bestätigung auch dann eingehalten, wenn die Wirksamkeit schon länger abgelaufen ist (vor einer
+  ärztlichen Person ab dem 1. 2. 2027). § 1 Abs 2 und § 6 prüft der Satz nicht.
 * **Ein freier Tag am Ende der Fünfjahresfrist (`erneuerung_freier_tag`):** Endet die Frist rechnerisch an einem Sonntag vor einem
   Feiertag, ist eine Erneuerung an den folgenden Tagen bis zum nächsten Werktag offen.
 
@@ -217,6 +219,8 @@ def wirksamAm (sv : Sterbeverfuegung) (d : Datum) : Bool :=
 /-- Ergebnis der Prüfung einer Erneuerung nach den Fristen des § 8a und § 14 Abs 2. Die Wertungen (§ 6 Abs 1 und 2) prüft das
     Modell nicht; `fristgerecht` heißt nur: Die Fristen sind eingehalten. -/
 inductive ErneuerungsErgebnis where
+  /-- § 8a Abs 1: „ab ihrer Errichtung“; der Tag der Erneuerung liegt vor der Errichtung. -/
+  | vorErrichtung
   /-- Vor dem Inkrafttreten der Novelle gab es keine Erneuerung. -/
   | vorNovelle
   /-- § 8a Abs 1 erster Satz: mehr als fünf Jahre nach der Errichtung (Annahme 2). -/
@@ -241,6 +245,7 @@ def erneuerungVorAerztinAb : Datum := ⟨2027, 2, 1⟩
     Bestätigung vom Tag `b`, vor einer ärztlichen Person (`vorAerztlicherPerson`) oder vor einer dokumentierenden Person. -/
 def pruefeErneuerung (e r b : Datum) (vorAerztlicherPerson : Bool) : ErneuerungsErgebnis :=
   if Datum.lt r inkrafttretenNovelle then .vorNovelle
+  else if Datum.lt r e then .vorErrichtung
   else if fristRechtzeitig (Datum.plusJahre e 5) r = .nein then .fuenfJahreVerstrichen
   else if bestaetigungGueltig b r = .nein then .bestaetigungUngueltig
   else if vorAerztlicherPerson && Datum.lt r erneuerungVorAerztinAb then .vorAerztlicherPersonNochNicht
@@ -295,20 +300,21 @@ theorem rechtzeitig_lueckenlos (e r d : Datum) (h2 : Datum.le r (jahresende e) =
   · exact Or.inr ⟨le_trans' r (jahresende e) d h2 (le_total' d (jahresende e) hc), hd2⟩
   · exact Or.inl ⟨hd1, rfl⟩
 
-/-- VfGH G 229/2023: Nach dem Ablauf der Wirksamkeit darf nicht unter allen Umständen das ganze Verfahren neu verlangt werden.
-    Seit der Novelle: Liegt die Erneuerung innerhalb der fünf Jahre und ist eine ärztliche Bestätigung gültig, die ab dem 30. 7. 2026
-    ausgestellt wurde, ist sie fristgerecht, gleich wie lange die Wirksamkeit schon abgelaufen ist; eine neue Aufklärung durch zwei
+/-- VfGH G 229/2023 (ausgewiesen: folgt aus `pruefeErneuerung`): Nach dem Ablauf der Wirksamkeit darf nicht unter allen Umständen das ganze Verfahren neu verlangt werden.
+    Seit der Novelle: Liegt die Erneuerung zwischen Errichtung und Ende der fünf Jahre und ist eine ärztliche Bestätigung gültig, die
+    ab dem 30. 7. 2026 ausgestellt wurde, ist sie (vor einer ärztlichen Person ab dem 1. 2. 2027) fristgerecht, gleich wie lange die Wirksamkeit schon abgelaufen ist; eine neue Aufklärung durch zwei
     ärztliche Personen ist nicht Eingabe der Prüfung. -/
 theorem vfgh_vorgabe_erneuerung (e r b : Datum) (v : Bool) (hn : Datum.lt r inkrafttretenNovelle = false)
+    (he : Datum.lt r e = false)
     (h5 : fristRechtzeitig (Datum.plusJahre e 5) r = .ja) (hb : bestaetigungGueltig b r = .ja)
     (hbn : Datum.lt b inkrafttretenNovelle = false) (hv : (v && Datum.lt r erneuerungVorAerztinAb) = false) :
     pruefeErneuerung e r b v = .fristgerecht := by
-  simp [pruefeErneuerung, hn, h5, hb, hbn, hv, Wertung.und]
+  simp [pruefeErneuerung, hn, he, h5, hb, hbn, hv, Wertung.und]
 
 /-- Nicht-Leerheit von `vfgh_vorgabe_erneuerung`: zwei Jahre nach dem Ablauf, mit neuer Bestätigung. -/
 example : pruefeErneuerung ⟨2026, 1, 5⟩ ⟨2029, 3, 1⟩ ⟨2029, 2, 1⟩ true = .fristgerecht :=
   vfgh_vorgabe_erneuerung _ _ _ _ (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-    (by decide +kernel)
+    (by decide +kernel) (by decide +kernel)
 
 /-- § 8a Abs 1 zweiter Satz: Eine erst nach dem Tag der Erneuerung ausgestellte Bestätigung trägt sie nicht. -/
 theorem bestaetigung_nach_erneuerung :
@@ -335,9 +341,11 @@ theorem lueckenlos_annahmen :
     fassungAm ⟨2027, 6, 1⟩ = .novelle2026 := by
   decide +kernel
 
-/-- Spätere Erneuerung: errichtet am 5. 1. 2026, erneuert erst am 1. 3. 2027; vom 6. 1. 2027 bis 28. 2. 2027 ist sie nicht wirksam,
-    ab 1. 3. 2027 wieder. -/
+/-- Spätere Erneuerung einer am 5. 1. 2026 errichteten Verfügung: Am 6. 1. 2027, dem Tag nach dem Ablauf, schließt sie noch an; erst
+    am 1. 3. 2027 erneuert, ist sie vom 6. 1. 2027 bis 28. 2. 2027 nicht wirksam, ab 1. 3. 2027 wieder. -/
 theorem spaete_erneuerung_luecke :
+    wirksamAm ⟨⟨2026, 1, 5⟩, [⟨2027, 1, 6⟩], none⟩ ⟨2027, 1, 5⟩ = true ∧
+    wirksamAm ⟨⟨2026, 1, 5⟩, [⟨2027, 1, 6⟩], none⟩ ⟨2027, 1, 6⟩ = true ∧
     wirksamAm ⟨⟨2026, 1, 5⟩, [⟨2027, 3, 1⟩], none⟩ ⟨2027, 2, 28⟩ = false ∧
     wirksamAm ⟨⟨2026, 1, 5⟩, [⟨2027, 3, 1⟩], none⟩ ⟨2027, 3, 1⟩ = true := by
   decide +kernel
@@ -409,7 +417,8 @@ theorem erneuerung_grenzen :
     pruefeErneuerung ⟨2026, 1, 5⟩ ⟨2027, 2, 1⟩ ⟨2026, 12, 1⟩ true = .fristgerecht ∧
     pruefeErneuerung ⟨2026, 1, 5⟩ ⟨2026, 7, 29⟩ ⟨2026, 7, 1⟩ false = .vorNovelle ∧
     pruefeErneuerung ⟨2026, 1, 5⟩ ⟨2026, 7, 30⟩ ⟨2026, 7, 29⟩ false = .bestaetigungVorNovelleOffen ∧
-    pruefeErneuerung ⟨2026, 1, 5⟩ ⟨2026, 7, 30⟩ ⟨2026, 7, 30⟩ false = .fristgerecht := by
+    pruefeErneuerung ⟨2026, 1, 5⟩ ⟨2026, 7, 30⟩ ⟨2026, 7, 30⟩ false = .fristgerecht ∧
+    pruefeErneuerung ⟨2027, 6, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ false = .vorErrichtung := by
   decide +kernel
 
 /-- Nicht-Leerheit von `hoechstens_sechs_jahre`: Die Erneuerung am 4. 1. 2031 ist fristgerecht. -/

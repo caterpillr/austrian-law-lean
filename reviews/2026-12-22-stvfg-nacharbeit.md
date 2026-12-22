@@ -125,3 +125,23 @@ dem letzten Tag sichert nach `rechtzeitig_lueckenlos` den lückenlosen Anschluss
 | 9 | Befundtitel: „Früh erneuern verlängert nicht“. |
 | 10 bis 12, 14 | Docstrings, Anführungszeichen und Beispiele berichtigt (`bestaetigung_nach_erneuerung`). |
 | 13 | Der Befund nennt fristgerechte Erneuerungen; über offene Tage sagt der Satz nichts. |
+
+## Zweite Prüfung (nur die Lean-Aussagen) und blinde Nachrechnung, 22. 12. 2026
+
+Ein zweiter, unabhängiger Prüfer hat die Aussagen der drei Module geprüft, ein dritter die sechs Fragen nur aus dem Gesetzestext
+beantwortet. Keine unerfüllbaren Voraussetzungen, Ton in Ordnung.
+
+| Fund | Klasse | Was geschah |
+| --- | --- | --- |
+| `pruefeErneuerung` nahm eine Erneuerung vor der Errichtung an | 1 (nur bei unmöglicher Eingabe) | Neuer Ausgang `vorErrichtung`, Beispiel in `erneuerung_grenzen`. |
+| Titel „Früh erneuern verlängert nicht“ | 2 | Jetzt: reicht nie weiter als eine Erneuerung am letzten Tag. |
+| Befund zur Vorgabe des VfGH nennt die Bedingungen nicht | 3 | Bedingungen genannt; „die Fristen sind eingehalten“. |
+| Sätze, die nur aus der Definition folgen, als Befunde | 3 | Als ausgewiesen gekennzeichnet, zu einem Befund zusammengefasst, aus der Modultabelle genommen. |
+| Fünfjahresgrenze „nicht rückwirkend“ nur an einem Datumspaar | 3 | Allsatz `vor_novelle_keine_fuenfjahresgrenze`. |
+| Befunde zu freien Tagen ohne ihre Bedingungen | 4 | Ergänzt. |
+| Anschluss am Tag nach dem Ablauf ohne Beispiel | 4 | Beispiel in `spaete_erneuerung_luecke`. |
+
+Die blinde Nachrechnung stimmt bei den Fragen zur Wartefrist, zum Ablauf, zur Lückenlosigkeit und zum freien Tag mit dem Modell
+überein. Zur frühen Erneuerung und zur Altverfügung am 1. August 2026 ließ sie ‚offen, eher nein‘; das Modell sagt Nein. Sie kannte
+die Materialien nicht, die beide Punkte im Sinn des Modells beantworten (ErläutRV 525 d.B., ‚Zu Z 4 (§ 8a)‘ und ‚Zu Z 8 (§ 14)‘).
+
