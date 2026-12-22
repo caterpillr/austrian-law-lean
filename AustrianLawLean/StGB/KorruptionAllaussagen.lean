@@ -210,7 +210,7 @@ theorem gesamtwert_cons (v : Nat) (vs : List Nat) : gesamtwert (v :: vs) = v + g
   simp only [List.foldl_cons, Nat.zero_add]
   exact foldl_add_anfang vs v
 
-/-- **Satz:** Der Gesamtwert zweier Aufzählungen ist die Summe ihrer Gesamtwerte (die Reihenfolge der Aufzählung ändert nichts). -/
+/-- **Satz:** Der Gesamtwert zweier Aufzählungen ist die Summe ihrer Gesamtwerte (damit ist auch die Reihenfolge zweier Blöcke gleichgültig). -/
 theorem gesamtwert_append (xs ys : List Nat) : gesamtwert (xs ++ ys) = gesamtwert xs + gesamtwert ys := by
   induction xs with
   | nil => simp [gesamtwert]

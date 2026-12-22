@@ -146,8 +146,8 @@ inductive Ausgang where
 def massgeblicherAusgang (a : Ausgang) (nachVorlage aoRevision vorverfahrenEingeleitet : Bool) : Ausgang :=
   match a with
   | .teilaufhebung => .aufhebung
-  | .zurueckweisung => if nachVorlage || (aoRevision && vorverfahrenEingeleitet) then .abweisung else .zurueckweisung
-  | .zurueckziehung => if nachVorlage || (aoRevision && vorverfahrenEingeleitet) then .abweisung else .zurueckziehung
+  | .zurueckweisung => if (!aoRevision && nachVorlage) || (aoRevision && vorverfahrenEingeleitet) then .abweisung else .zurueckweisung
+  | .zurueckziehung => if (!aoRevision && nachVorlage) || (aoRevision && vorverfahrenEingeleitet) then .abweisung else .zurueckziehung
   | .abweisung => .abweisung
   | .aufhebung => .aufhebung
   | .sachentscheidung => .sachentscheidung
@@ -162,6 +162,7 @@ theorem massgeblicherAusgang_faelle :
     massgeblicherAusgang .zurueckziehung false false true = .zurueckziehung ∧ massgeblicherAusgang .zurueckweisung false false false = .zurueckweisung ∧
     massgeblicherAusgang .zurueckziehung false true true = .abweisung ∧ massgeblicherAusgang .zurueckziehung false true false = .zurueckziehung ∧
     massgeblicherAusgang .zurueckweisung false false true = .zurueckweisung ∧
+    massgeblicherAusgang .zurueckweisung true true false = .zurueckweisung ∧ massgeblicherAusgang .zurueckziehung true true false = .zurueckziehung ∧
     massgeblicherAusgang .abweisung false false false = .abweisung ∧ massgeblicherAusgang .aufhebung false false false = .aufhebung ∧
     massgeblicherAusgang .sachentscheidung false false false = .sachentscheidung ∧ massgeblicherAusgang .sonstige false false false = .sonstige := by
   decide
@@ -227,7 +228,8 @@ theorem anspruchNach47bis51_faelle :
     anspruchNach47bis51 .mitbeteiligter .zurueckziehung false false false false = .nichtBegruendet ∧
     anspruchNach47bis51 .mitbeteiligter .zurueckweisung false true true false = .besteht ∧
     anspruchNach47bis51 .mitbeteiligter .zurueckweisung false true false false = .nichtBegruendet ∧
-    anspruchNach47bis51 .mitbeteiligter .zurueckweisung false false true false = .nichtBegruendet := by
+    anspruchNach47bis51 .mitbeteiligter .zurueckweisung false false true false = .nichtBegruendet ∧
+    anspruchNach47bis51 .mitbeteiligter .zurueckweisung true true false false = .nichtBegruendet := by
   decide
 
 /-! ## § 48 VwGG: Ersatzfähige Kosten -/

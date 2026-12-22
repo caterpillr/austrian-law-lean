@@ -26,7 +26,7 @@ Gezeigt wird:
   (`koerperschaft_nie_nein`, `gemeinde_gebarung_nie_nein`).
 * Die Zahl der Landtagsmitglieder, deren Verlangen die Landesverfassung festlegen darf, ist höchstens ein Drittel: `verlangenAnzahlZulaessig`
   ist genau dann wahr, wenn die Anzahl höchstens `mitglieder / 3` ist (`verlangen_anzahl_gdw`); das Verlangen von mehr Mitgliedern
-  macht es nie schwächer (`besonderer_akt_land_mono`).
+  lässt ein `ja` nicht verloren gehen (`besonderer_akt_land_mono`).
 * Fristen: Die Berichtsvorlage ist für jedes Datum bis zum 31. Dezember rechtzeitig und für jedes spätere nicht
   (`bericht_rechtzeitig_gdw`); die Mitteilung nach drei Monaten bleibt rechtzeitig, wenn sie früher eingeht
   (`mitteilung_rechtzeitig_frueher`; das Modell hat keine Untergrenze: eine Mitteilung vor der Bekanntgabe gilt als rechtzeitig, ebenso eine
@@ -45,7 +45,7 @@ Keine eigene; die Sätze betreffen das Modell des Wortlauts, nicht eine Entschei
 
 ## Befunde
 
-* **Unternehmungen:** Mehr Beteiligung macht die Prüfbarkeit nie schwächer (`unternehmung_mono_beteiligung`); die Beherrschung genügt allein
+* **Unternehmungen:** Bei mehr Beteiligung geht ein `ja` zur Prüfbarkeit nicht verloren (`unternehmung_mono_beteiligung`); die Beherrschung genügt allein
   (`unternehmung_beherrscht_ja`). Der Modellausgang `nein` verlangt Beteiligung unter 50 vH, kein Betreiben und Nicht-Beherrschung
   zugleich (`unternehmung_nein_gdw`); weitere Stufen (Satz 3) und Abs 1 und 3 sind darin nicht enthalten, `nein` heißt also nur ‚keiner der drei
   Gründe von Satz 1 und 2‘.
@@ -121,7 +121,7 @@ example :
 
 /-! ## Gemeinden (Art 127a) -/
 
-/-- **Satz (Gemeindegrenze):** Der unmittelbare Zugang besteht genau ab 10 000 Einwohnern; darunter bleibt nur der Weg über Ersuchen oder Beschluss. -/
+/-- **Satz (Gemeindegrenze):** Der unmittelbare Zugang besteht genau ab 10 000 Einwohnern; darunter bleibt nur der Weg über Ersuchen oder Beschluss. (Ausgewiesen als Umformung der Definition.) -/
 theorem gemeinde_zugang_gdw (e : Nat) : gemeindeZugang e = .unmittelbar ↔ 10000 ≤ e := by
   unfold gemeindeZugang; split <;> simp_all
 
@@ -204,7 +204,7 @@ theorem lvg_ohne_lrh_nein (r : LrhRegelung) (e : Nat) : lvgErmaechtigt false r e
 /-! ## Besondere Akte (Art 126b Abs 4, 127 Abs 7) -/
 
 /-- **Satz (Drittel, genau):** Die festgelegte Anzahl von Mitgliedern darf ein Drittel der Mitglieder nicht übersteigen; das ist genau
-    `anzahl ≤ mitglieder / 3` (ganzzahlig abgerundet). -/
+    `anzahl ≤ mitglieder / 3` (ganzzahlig abgerundet). (Ausgewiesen als Umformung der Definition.) -/
 theorem verlangen_anzahl_gdw (mitglieder anzahl : Nat) :
     verlangenAnzahlZulaessig mitglieder anzahl = true ↔ anzahl ≤ mitglieder / 3 := by
   simp only [verlangenAnzahlZulaessig, decide_eq_true_eq]

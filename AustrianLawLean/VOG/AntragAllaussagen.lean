@@ -16,9 +16,9 @@ Keine eigene. Zur Dreijahresfrist des Abs 1 und zu Abs 1a ist im Modul `Austrian
 
 ## Befunde
 
-Das Modul `AustrianLawLean.VOG.Antrag` prüft `beginn` an sieben Einzelfällen und beweist drei Aussagen. Hier kommen Aussagen für **alle** Eingaben dazu (Monate als ganze Zahlen ab einem gemeinsamen Bezugspunkt, wie dort; Annahme des Moduls: „binnen drei Jahren“ heißt höchstens 36 Monate nach dem Monat der Tat):
+Das Modul `AustrianLawLean.VOG.Antrag` prüft `beginn` an sieben Einzelfällen und beweist drei Aussagen. Hier kommen Aussagen für **alle** Eingaben dazu (Monate als ganze Zahlen ab einem gemeinsamen Bezugspunkt, wie dort; Annahme des Moduls: „binnen drei Jahren“ heißt höchstens 36 Monate nach dem Monat der Verletzung):
 
-* **Vollständige Fallunterscheidung (`beginn_fallunterscheidung`):** `beginn` hat für jeden Antrag genau vier Ausgänge: fristgerecht gleich Monat der Voraussetzungen; sonst Abs 1a gleich Monat der Voraussetzungen; sonst eine Leistung der Satz-2-Liste gleich Monat nach dem Antrag; sonst `nichtGeregelt`.
+* **Vollständige Fallunterscheidung (`beginn_fallunterscheidung`):** `beginn` hat für jeden Antrag genau vier Zweige: fristgerecht gleich Monat der Voraussetzungen; sonst Abs 1a gleich Monat der Voraussetzungen; sonst eine Leistung der Satz-2-Liste gleich Monat nach dem Antrag; sonst `nichtGeregelt`.
 * **Der Antragsmonat innerhalb der Frist ist gleichgültig (`fristgerecht_antragsmonat_gleichgueltig`):** Zwei fristgerechte Anträge zur selben Leistung mit denselben Voraussetzungen beginnen im selben Monat.
 * **Verspätet beginnt im Monat nach dem Antrag, von zwei verspäteten Anträgen beginnt der spätere nie früher (`verspaetet_beginn_nach_antrag`, `verspaetet_beginn_monoton`):** Bei verspätetem Antrag einer Leistung der Satz-2-Liste ohne Abs 1a ist der Beginn der Monat nach dem Antrag. Das gilt nur unter dieser Einschränkung; verglichen mit einem fristgerechten Antrag siehe das Gegenbeispiel unten.
 * **Abs 1a betrifft nur die Pauschale (`abs1a_nur_pauschale`, `abs1a_konkurriert_nicht_mit_satz2`):** Ist Abs 1a erfüllt, ist die Leistung die Pauschalentschädigung, und sie steht nicht in der Satz-2-Liste; beide Wege überschneiden sich im Modell nie.

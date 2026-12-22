@@ -18,7 +18,7 @@ Was bewiesen ist (jeweils für alle Eingaben der genannten Art):
 * **Vorsitz (Abs 3):** jedes Jahr wechselt der Rang im Vorsitz (`vorsitz_wechselt_jaehrlich`, für alle Jahre, auch über die Periode hinaus gerechnet), und in je drei aufeinanderfolgenden Jahren kommen die drei Ränge 0, 1, 2 je einmal dran (`vorsitz_drei_jahre_verschieden`); der Rang steht für die Person, solange die Reihenfolge unverändert bleibt (Art 148g Abs 3 Satz 2).
 * **Funktionsperiode (Abs 1 Satz 3, Abs 4 Satz 2):** für jedes gültige Datum ab 2000 gehört der Beginn dazu und der Jahrestag nicht mehr
   (`funktionsperiode_gdw_tage`, `beginn_gehoert_dazu`, `jahrestag_gehoert_nicht_mehr`); die Periode ist 2190 bis 2192 Tage lang
-  (`periodenlaenge_schranken`; 2191 und 2192 kommen bis 2099 vor, 2190 erst bei einem Beginn ab dem 1. 3. 2097, weil 2100 kein
+  (`periodenlaenge_schranken`; 2191 und 2192 kommen bis 2099 vor, 2190 erstmals bei einem Beginn am 29. 2. 2096, weil 2100 kein
   Schaltjahr ist: `periodenlaenge_beispiele`); eine Neuwahl bis zum Jahrestag endet am Jahrestag (`neuwahl_verlaengert_nicht`, ausgewiesen: entfaltet `restdauerTage`).
 * **Zählweise der Periode (Lesart, wie Annahme 4 des Moduls `VolksanwaltschaftOrganisation`):** Der Jahrestag des Beginns gehört nicht mehr dazu, der 29. Februar wird im Nichtschaltjahr zum 28. Februar geklemmt; der Text sagt dazu nichts. `jahrestag_gehoert_nicht_mehr` und `periode_schalttag_beispiel` folgen dieser Lesart.
 
@@ -28,12 +28,12 @@ gilt daher für die Dreierreihenfolge der Mandatsstärke und sagt nichts über e
 ## Befunde
 
 * **Die Mandatsstärke ist eine Ordnung, kein Würfel (`staerker_gegenrichtung`, `staerker_trans`).** Eine Partei ist genau dann stärker (`ja`) als eine andere, wenn die andere schwächer (`nein`) ist, außer bei völligem Gleichstand (`staerker_offen_gdw`).
-* **Bei höchstens drei Parteien im Nationalrat haben alle das Recht zur Namhaftmachung (`hoechstens_drei_parteien_alle_berechtigt`).** Bei höchstens drei Parteien im Nationalrat hat jede das Recht, gleich welche Stärke sie hat.
+* **Bei höchstens drei Parteien im Nationalrat haben alle das Recht zur Namhaftmachung (`hoechstens_drei_parteien_alle_berechtigt`).** Jede hat es, gleich welche Stärke sie hat.
 * **Ein halbes Hauptausschussmitglied gibt es nicht (`beschlussfaehig_gdw`).** Bei ungerader Mitgliederzahl braucht es die aufgerundete Hälfte. Randfälle der Eingabe: `gesamtvorschlagBeschlussfaehig 0 0` ist `true` (`0 ≤ 2 · anwesend` gilt immer; `beschlussfaehig_null_mitglieder`), ebenso jede Eingabe mit mehr Anwesenden als Mitgliedern; der Text regelt das nicht, es ist kein Ergebnis über das Gesetz.
 * **Die Periode ist nie kürzer als 2190 und nie länger als 2192 Tage (`periodenlaenge_schranken`)**; eine Neuwahl bis zum Jahrestag ändert ihr Ende nicht (`neuwahl_verlaengert_nicht`, ausgewiesen: entfaltet `restdauerTage`).
 
 **Annahmen:** (1) Die Eingaben sind gültige Daten ab 2000 (die Tageszählung des Moduls `Grundlagen.Datum` gilt dort). (2) `einstimmig` nimmt die Zahl der Zustimmenden
-als Eingabe: mehr Zustimmende als Mitglieder im Amt ist eine unmögliche Eingabe, die das Modell mit `false` abfängt (`einstimmig_gdw`), kein Ergebnis über das Gesetz; ebenso `gesamtvorschlagBeschlussfaehig` bei mehr Anwesenden als Mitgliedern (liefert `true`). (3) Die Zählweise der Periode ist die Lesart oben.
+als Eingabe: mehr Zustimmende als Mitglieder im Amt ist eine unmögliche Eingabe, die das Modell mit `false` abfängt (`einstimmig_gdw`), kein Ergebnis über das Gesetz; `gesamtvorschlagBeschlussfaehig` fängt mehr Anwesende als Mitglieder dagegen nicht ab (liefert `true`). (3) Die Zählweise der Periode ist die Lesart oben.
 
 ## Mutationstest
 

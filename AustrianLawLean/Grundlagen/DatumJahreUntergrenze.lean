@@ -5,8 +5,8 @@ import AustrianLawLean.Grundlagen.DatumJahre
 
 Dieses Modul enthält keine Gesetzeszitate. Es ergänzt `Grundlagen/DatumJahre.lean` (ohne dessen Definitionen oder Sätze zu
 ändern). Dort gilt die untere Schranke `jahreUntergrenze k = 365 · k + (k − 4) / 4` nur bis `k = 103`; für `k` von 104 bis 999 ist
-sie falsch (`jahre_untergrenze_ab_104`, dort bewiesen), und die Kopfzeile von `DatumJahre.lean` nennt als nicht bewiesen, dass sich die
-Verhältnisse alle 400 Jahre wiederholen. Hier steht die Antwort für jedes `k`.
+sie falsch (`jahre_untergrenze_ab_104`, dort bewiesen), und ob sie ab `k = 1000` scheitert, lässt die Kopfzeile
+von `DatumJahre.lean` offen (die Wiederholung alle 400 Jahre ist dort bewiesen, `schaltjahreBis_periodisch`). Hier steht die Antwort für jedes `k`.
 
 ## Befunde
 
@@ -18,14 +18,14 @@ Verhältnisse alle 400 Jahre wiederholen. Hier steht die Antwort für jedes `k`.
   gültige Datum `d` ab 2000 liegt `plusJahre d k` mindestens `jahreUntergrenzeAlle k = 365 · k + schalttageMin k` Tage nach `d`;
   und für jedes `k` gibt es einen Beginn (am 1. Jänner eines Jahres 2000 bis 2399, `y < 400` in `schalttageMin_erreicht`), bei dem genau diese Länge herauskommt. Die Schranke
   ist also scharf, für jedes `k`, auch dort, wo die einfache Formel nicht mehr gilt (104 Jahre 37 984, 400 Jahre 146 097 Tage).
-* **Die obere Schranke bleibt wie in `DatumJahre.lean`** (`jahre_obergrenze`, für jedes `k`). Die Länge einer Frist von `k` Jahren
-  liegt damit für jedes `k` zwischen `jahreUntergrenzeAlle k` und `jahreObergrenze k`.
+* **Obere Schranke:** `jahre_obergrenze` aus `DatumJahre.lean` gilt für jedes `k`; die für jedes `k` scharfe obere Schranke
+  steht in `Grundlagen/DatumJahreObergrenze.lean` (`jahreObergrenzeAlle`).
 * **Annahme:** reines Kalendermodell ab dem Jahr 2000 (derselbe Tag im Jahr `k` später, 29. Februar im Nichtschaltjahr als
   28. Februar); die Verschiebung über freie Tage steht in `AVG/Fristen.lean`.
 
 ## Nicht modelliert
 
-* Die obere Schranke ist für `k` über 103 nicht als scharf bewiesen (wie in `DatumJahre.lean`).
+* Die obere Schranke (siehe `Grundlagen/DatumJahreObergrenze.lean`).
 * `n` Monate mit `n` nicht durch 12 teilbar, untere Schranke (siehe `DatumJahre.lean`).
 
 Keine Rechtsauskunft. Siehe README.
@@ -221,7 +221,7 @@ theorem jahre_alle_beispiel_schalttag :
     toTag (plusJahre ⟨2096, 2, 29⟩ 104) = toTag ⟨2096, 2, 29⟩ + jahreUntergrenzeAlle 104 := by
   decide
 
-/-- Beispiel zu `schalttageMin_erreicht`: 100 Jahre ab 2101 haben 24 Schaltjahre (2104 bis 2196, 2100 und 2200 fehlen), 104 Jahre
+/-- Beispiel zu `schalttageMin_erreicht`: 100 Jahre ab 2101 haben 24 Schaltjahre (2104 bis 2196, 2200 fehlt), 104 Jahre
     ab 2097 ebenso; 400 Jahre immer 97. -/
 theorem schalttage_alle_beispiel :
     schaltjahreBis 201 - schaltjahreBis 101 = 24 ∧ schalttageMin 100 = 24 ∧

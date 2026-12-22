@@ -28,8 +28,8 @@ Keine belegte Spannung (keine Rechtsprechung gelesen).
 * **Schwelle (`uebersteigtEinJahr_gdw`, `unterlassen_bis_zwoelf_kein_tatbestand`):** Bis zu zwölf Monaten Obergrenze der Tat ist § 286 für jede Belegung aller Merkmale (auch offener) nicht erfüllt; für das Muster (alle Merkmale bejaht, alle Ausschlussgründe verneint) ist es ab dreizehn erfüllt (`unterlassen_ab_dreizehn_muster`; für andere Belegungen sagt der Satz nichts). Die Schwelle über die Obergrenze des Strafrahmens der Tat ist die Annahme von `StGB.UnterlassungVerhinderung`; liest man sie anders, gelten diese Sätze für die andere Größe nicht.
 * **Feststehend schlägt offen (`unterlassen_nein_schlaegt_offen`, `rausch_nein_schlaegt_offen`):** Verneint der Aufrufer ein Merkmal, ist der Tatbestand nicht erfüllt, gleich wie die übrigen Merkmale belegt sind.
 * **Ausschluss des Abs 2 (`unterlassen_ausschluss_hebt_auf`):** Steht ein Ausschlussgrund fest, ist der Täter nicht zu bestrafen, außer ein Tatbestandsmerkmal steht als fehlend fest.
-* **Ergebnis des § 287 ist nie ‚nicht zu bestrafen‘ (`rausch_nie_nichtZuBestrafen`)**, weil § 287 keinen Ausschlussgrund kennt; das Modell setzt dort `.nein` (Annahme des Moduls).
-* **Indiz (`indiz_gdw`, `indiz_monoton`):** Die Stufen der Blutalkoholkonzentration sind monoton und die Grenzen liegen genau bei 25 und 30 Zehntelpromille.
+* **Ergebnis des § 287 ist nie ‚nicht zu bestrafen‘ (`rausch_nie_nichtZuBestrafen`)**: der modellierte Wortlaut des § 287 nennt keinen Ausschlussgrund, das Modell setzt dort `.nein`.
+* **Indiz (`indiz_gdw`, `indiz_monoton`):** Ausgewiesen als Entfaltung: die Stufen des Moduls sind monoton, ihre Grenzen liegen bei 25 und 30 Zehntelpromille. Die Stufe ‚indiziert‘ ab 3,0 ist eine Lesart: RS0089898 sagt nur, dass erst ab diesem Wert (in besonderen Fällen ab 2,5) eine volle Berauschung indiziert sein kann.
 
 **Annahmen:** wie in `StGB.UnterlassungVerhinderung`; die Blutalkoholkonzentration in Zehntelpromille.
 
@@ -40,7 +40,7 @@ Wie in `StGB.UnterlassungVerhinderung`.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 286, 287 StGB, Allaussagen | `strafeZulaessig_gdw`, `unterlassen_bis_zwoelf_kein_tatbestand`, `unterlassen_nein_schlaegt_offen`, `indiz_gdw`
+-- Modultabelle: §§ 286, 287 StGB, Allaussagen | `strafeZulaessig_gdw`, `unterlassen_bis_zwoelf_kein_tatbestand`, `unterlassen_nein_schlaegt_offen`, `indiz_monoton`
 
 namespace AustrianLawLean.StGB.UnterlassungVerhinderung
 
@@ -109,7 +109,7 @@ theorem rahmen286Gedeckelt_bis (t : Nat) :
 /-! ### Die Schwelle ‚ein Jahr übersteigend‘ -/
 
 /-- **Satz (Schwelle, für alle Obergrenzen):** `uebersteigtEinJahr h` gilt genau dann, wenn `h` mindestens 13 Monate beträgt (Annahme von `StGB.UnterlassungVerhinderung`: `h` ist die Obergrenze des Strafrahmens der Tat). Ausgewiesen als Entfaltung von
-    `decide`; der Nutzen liegt im Folgenden (`unterlassen_bis_zwoelf_kein_tatbestand`). -/
+    `decide`; der Nutzen liegt im Folgenden (`unterlassen_bis_zwoelf_kein_tatbestand`). (Ausgewiesen als Entfaltung.) -/
 theorem uebersteigtEinJahr_gdw (h : Nat) : uebersteigtEinJahr h = true ↔ 13 ≤ h := by
   simp [uebersteigtEinJahr]
   omega
@@ -232,8 +232,8 @@ theorem rausch_nein_beispiel :
     ({ rauschtatHoechststrafeMonate := 12, rauschSchliesstZurechnungsfaehigkeitAus := .nein } : Volltrunkenheit).beurteile = .keinTatbestand := by
   decide
 
-/-- **Satz (§ 287 kennt keinen Ausschlussgrund, für jede Eingabe; ausgewiesen als Entfaltung von `auswerten … .nein`):** Das Ergebnis ist nie `nichtZuBestrafen`; es ist `keinTatbestand`, `offen` oder `tatbestandErfuellt` mit dem gedeckelten Rahmen
-    (Annahme des Moduls: kein Ausschlussgrund, `auswerten … .nein`). -/
+/-- **Satz (kein Ausschlussgrund im Modell, für jede Eingabe; ausgewiesen als Entfaltung von `auswerten … .nein`):** Das Ergebnis ist nie `nichtZuBestrafen`; es ist `keinTatbestand`, `offen` oder `tatbestandErfuellt` mit dem gedeckelten Rahmen
+    (der modellierte Wortlaut nennt keinen Ausschlussgrund; das Modell setzt `.nein`). -/
 theorem rausch_nie_nichtZuBestrafen (v : Volltrunkenheit) : v.beurteile ≠ .nichtZuBestrafen := by
   unfold Volltrunkenheit.beurteile auswerten
   cases v.tatbestand <;> simp
@@ -252,7 +252,7 @@ theorem rausch_erfuellt_rahmen (v : Volltrunkenheit) (r : Strafrahmen) (h : v.be
 
 /-! ### Indiz der Blutalkoholkonzentration -/
 
-/-- **Satz (Indizstufen, für jede Konzentration):** `indiziert` genau ab 30 Zehntelpromille, `keinIndiz` genau unter 25, dazwischen `nurInBesonderenFaellen` (RS0089898: Modell der Stufen).
+/-- **Satz (Indizstufen, für jede Konzentration; ausgewiesen als Entfaltung von `indiz`):** `indiziert` genau ab 30 Zehntelpromille, `keinIndiz` genau unter 25, dazwischen `nurInBesonderenFaellen` (RS0089898: Modell der Stufen).
     Die Stufen und ihre Grenzen sind Modellannahme zu RS0089898 und RS0089826 (Indiz, kein Erfahrungssatz). Beispiele: `rausch_indiz_grenzen`. -/
 theorem indiz_gdw (n : Nat) :
     (indiz n = .indiziert ↔ 30 ≤ n) ∧ (indiz n = .keinIndiz ↔ n < 25) ∧
@@ -281,7 +281,7 @@ theorem indiz_monoton_beispiel :
     (indiz 24).rang = 0 ∧ (indiz 25).rang = 1 ∧ (indiz 30).rang = 2 := by
   decide
 
-/-- **Satz (ein Vergehen, für jede Zahl von Taten, RS0095936; ausgewiesen als Entfaltung von `anzahlVergehen`):** Die Zahl der Vergehen nach § 287 ist höchstens eins und genau dann eins, wenn es mindestens eine Tat gibt. -/
+/-- **Satz (ein Vergehen, für jede Zahl von Taten, RS0095936; ausgewiesen als Entfaltung von `anzahlVergehen`):** Die Zahl der Vergehen nach § 287 ist höchstens eins und, bei erfülltem Tatbestand, genau dann eins, wenn es mindestens eine Tat gibt. -/
 theorem anzahlVergehen_hoechstens_eins (n : Nat) : anzahlVergehen n ≤ 1 ∧ (anzahlVergehen n = 1 ↔ 1 ≤ n) := by
   simp [anzahlVergehen]
   omega

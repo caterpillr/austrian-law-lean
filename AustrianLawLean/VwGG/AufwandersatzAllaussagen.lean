@@ -77,13 +77,13 @@ theorem revisionswerber_anspruch_gdw (a : Ausgang) (nachVorlage aoRevision vorve
 /-- **Satz (§ 47 Abs 2 Z 2, Abs 4, §§ 50, 51):** Der Rechtsträger hat genau dann einen Anspruch, wenn Abs 4 nicht eingreift und die Revision abgewiesen wurde oder nach § 51 als abgewiesen gilt. -/
 theorem traeger_anspruch_gdw (a : Ausgang) (nachVorlage aoRevision vorverfahren art133 : Bool) :
     anspruchNach47bis51 .parteiNachParagraph21 a nachVorlage aoRevision vorverfahren art133 = .besteht ↔
-      (art133 = false ∧ (a = .abweisung ∨ ((a = .zurueckweisung ∨ a = .zurueckziehung) ∧ (nachVorlage = true ∨ (aoRevision = true ∧ vorverfahren = true))))) := by
+      (art133 = false ∧ (a = .abweisung ∨ ((a = .zurueckweisung ∨ a = .zurueckziehung) ∧ ((aoRevision = false ∧ nachVorlage = true) ∨ (aoRevision = true ∧ vorverfahren = true))))) := by
   cases a <;> cases nachVorlage <;> cases aoRevision <;> cases vorverfahren <;> cases art133 <;> decide
 
 /-- **Satz (§ 47 Abs 3, Abs 4, §§ 50, 51):** Ein Mitbeteiligter hat genau dann einen Anspruch, wenn die Revision abgewiesen wurde oder nach § 51 als abgewiesen gilt; die Art-133-Eingabe ändert daran nichts (Abs 4 nennt die Mitbeteiligten nicht). -/
 theorem mitbeteiligter_anspruch_gdw (a : Ausgang) (nachVorlage aoRevision vorverfahren art133 : Bool) :
     anspruchNach47bis51 .mitbeteiligter a nachVorlage aoRevision vorverfahren art133 = .besteht ↔
-      (a = .abweisung ∨ ((a = .zurueckweisung ∨ a = .zurueckziehung) ∧ (nachVorlage = true ∨ (aoRevision = true ∧ vorverfahren = true)))) := by
+      (a = .abweisung ∨ ((a = .zurueckweisung ∨ a = .zurueckziehung) ∧ ((aoRevision = false ∧ nachVorlage = true) ∨ (aoRevision = true ∧ vorverfahren = true)))) := by
   cases a <;> cases nachVorlage <;> cases aoRevision <;> cases vorverfahren <;> cases art133 <;> decide
 
 /-- **Satz (Rechtsträger und Mitbeteiligter zusammen; ausgewiesen: folgt aus den beiden Äquivalenzen darüber, wird hier eigens bewiesen):** Greift Abs 4 nicht ein, hat der Rechtsträger genau dann einen Anspruch, wenn ihn der Mitbeteiligte hat (für jeden Ausgang). -/

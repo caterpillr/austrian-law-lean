@@ -20,7 +20,7 @@ theorem frage_hauptausschuss_31 :
 
 open AustrianLawLean.BVG.VolksanwaltschaftOrganisation in
 /-- **Frage:** Kann dieselbe Person zwei Jahre hintereinander den Vorsitz der Volksanwaltschaft haben?
-    **Antwort:** Nein, im Modell (Annahme: drei Mitglieder und unveränderte Reihenfolge nach Art 148g Abs 3 B-VG; der Rang steht für das Mitglied): Der Vorsitz wechselt jedes Jahr, in drei
+    **Antwort:** Innerhalb einer Funktionsperiode nein, im Modell; über den Wechsel der Periode sagt der Satz nichts (Annahme: drei Mitglieder und unveränderte Reihenfolge nach Art 148g Abs 3 B-VG; der Rang steht für das Mitglied): Der Vorsitz wechselt jedes Jahr, in drei
     Jahren kommt jeder der drei Ränge einmal dran (`vorsitz_wechselt_jaehrlich`, `vorsitz_drei_jahre_verschieden`). -/
 theorem frage_vorsitz_zwei_jahre :
     vorsitzRang 0 ≠ vorsitzRang 1 ∧ vorsitzRang 1 ≠ vorsitzRang 2 ∧ vorsitzRang 2 ≠ vorsitzRang 3 := by

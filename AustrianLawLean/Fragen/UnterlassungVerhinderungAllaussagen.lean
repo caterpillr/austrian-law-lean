@@ -29,14 +29,13 @@ theorem frage_mehr_als_zwei_jahre :
 
 /-- **Frage:** Ich habe im Vollrausch mehrere Straftaten begangen. Wie viele Vergehen der Volltrunkenheit nach § 287 StGB sind das?
 **Antwort:** Höchstens eines. Alle in demselben Rauschzustand verübten Taten begründen nur ein Vergehen nach § 287 (RS0095936, im Kopf von `StGB.UnterlassungVerhinderung`); im Modell
-`anzahlVergehen_hoechstens_eins`: nie mehr als eines, und eines genau dann, wenn es mindestens eine Tat gab. Im Beispiel drei Taten: ein Vergehen. -/
+`anzahlVergehen_hoechstens_eins`: nie mehr als eines, und bei erfülltem Tatbestand eines genau dann, wenn es mindestens eine Tat gab. Im Beispiel drei Taten: ein Vergehen. -/
 theorem frage_mehrere_taten_im_rausch :
     (∀ n : Nat, anzahlVergehen n ≤ 1) ∧ anzahlVergehen 3 = 1 :=
   ⟨fun n => (anzahlVergehen_hoechstens_eins n).1, by decide⟩
 
 /-- **Frage:** Reichen 2,7 Promille, damit § 287 StGB (Volltrunkenheit) erfüllt ist?
-**Antwort:** Nein, nicht allein, im Modell. Die Blutalkoholkonzentration ist dort kein Eingabefeld von `Volltrunkenheit`, sondern nur ein Indiz (`indiz`): ab 3,0 Promille indiziert, ab 2,5 bis unter 3,0 nur in besonderen
-Fällen, darunter keines (`indiz_gdw`; Modell zu RS0089898 und RS0089826, die von ‚voller Berauschung‘ bzw. Zurechnungsunfähigkeit sprechen; ihre Gleichsetzung ist eine Lesart). Der Tatbestand braucht außerdem alle vier Merkmale der Wertung
+**Antwort:** Nein, nicht allein, im Modell. Die Blutalkoholkonzentration ist dort kein Eingabefeld von `Volltrunkenheit`, sondern nur ein Indiz (`indiz`): erst ab 3,0 Promille (in besonderen Fällen ab 2,5) kann die Konzentration eine volle Berauschung indizieren; das Modell nennt die Stufe ab 3,0 ‚indiziert‘ (Lesart), darunter keines (`indiz_gdw`; Modell zu RS0089898 und RS0089826, die von ‚voller Berauschung‘ bzw. Zurechnungsunfähigkeit sprechen; ihre Gleichsetzung ist eine Lesart). Der Tatbestand braucht außerdem alle vier Merkmale der Wertung
 (Rausch, überwiegende Berauschung, Ausschluss der Zurechnungsfähigkeit, Rauschtat); ohne Angaben bleibt das Ergebnis offen. -/
 theorem frage_promille_indiz :
     indiz 27 = .nurInBesonderenFaellen ∧ (∀ n : Nat, indiz n = .indiziert ↔ 30 ≤ n) ∧

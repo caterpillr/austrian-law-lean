@@ -25,7 +25,7 @@ open BVG.RechnungshofPruefung in
 /-- **Frage:** Ein Land hält 49,99 Prozent an einer GmbH, betreibt sie nicht selbst, und ob es sie tatsächlich beherrscht, ist ungeklärt. Darf der
     Rechnungshof sie prüfen?
     **Antwort:** Offen. Unter 50 vH und ohne Betreiben entscheidet allein die tatsächliche Beherrschung (Art 127 Abs 3 Satz 2 B-VG, sinngemäß nach
-    Art 126b Abs 2); ist sie ungeklärt, bleibt die Prüfbarkeit offen. Mit genau 50 vH wäre es ein Ja, auch bei offener Beherrschung (zweiter Teil des Satzes). Annahmen: Das Land ist der einzige
+    Art 126b Abs 2); ist sie ungeklärt, bleibt die Prüfbarkeit offen. Mit genau 50 vH wäre es ein Ja, auch bei offener Beherrschung (zweiter Teil des Lean-Satzes). Annahmen: Das Land ist der einzige
     Rechtsträger, und die Beteiligung bezieht sich auf das Stamm-, Grund- oder Eigenkapital. -/
 theorem frage_gmbh_49_99 :
     unternehmungPruefbar ⟨4999, false, .offen⟩ = .offen ∧ unternehmungPruefbar ⟨5000, false, .offen⟩ = .ja := by

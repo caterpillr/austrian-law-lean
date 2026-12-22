@@ -25,7 +25,7 @@ die Schranke nicht mehr scharf: Unter 200 Jahren gibt es höchstens 49 Schaltjah
 
 ## Nicht modelliert
 
-* `n` Monate mit `n` nicht durch 12 teilbar, scharfe Schranken ab 85 Monaten (siehe `DatumJahre.lean`).
+* `n` Monate mit `n` nicht durch 12 teilbar, die scharfe untere Schranke ab 85 Monaten (siehe `DatumJahre.lean`).
 * Frist mit Verschiebung über freie Tage (`AVG/Fristen.lean`); Jahre vor 2000.
 
 Keine Rechtsauskunft. Siehe README.
@@ -36,9 +36,8 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.Grundlagen
 namespace Datum
 
-/-- Meiste Schalttage unter `k` aufeinanderfolgenden Jahren: `(k + 3) / 4 − (k + 3) / 100 + (k + 303) / 400` (ganzzahlig). Das ist
-    die Formel `(k + 3) / 4 − (k + 3) / 100 + (k + 303) / 400`, hergeleitet durch Auszählen (Kernel-Rechnung über einen Zyklus). Scharf für jedes `k` (`schalttageMax_erreicht`); die Formel wurde gegen die Auszählung
-    über alle 400 Beginne für `k` bis 1 199 geprüft, bewiesen wird sie hier durch Kernel-Rechnung über einen Zyklus. -/
+/-- Meiste Schalttage unter `k` aufeinanderfolgenden Jahren: `(k + 3) / 4 − (k + 3) / 100 + (k + 303) / 400` (ganzzahlig). Die Formel ist durch Auszählen gefunden. Scharf für jedes `k`
+    (`schalttageMax_erreicht`), bewiesen durch Kernel-Rechnung über einen Zyklus. -/
 def schalttageMax (k : Nat) : Nat := (k + 3) / 4 - (k + 3) / 100 + (k + 303) / 400
 
 /-- Ausgewiesen (Rechenregel): nach 400 Jahren kommen 97 Schalttage dazu. -/
@@ -219,7 +218,7 @@ theorem jahre_obergrenze_alle_beispiel :
   decide +kernel
 
 /-- Beispiel zu `schalttageMax_erreicht` und `schalttageMax_lt`: 200 Jahre ab 2000 haben 49 Schaltjahre (2100 fehlt), 204 Jahre
-    höchstens 50 (`schalttageMax`), 400 Jahre höchstens 97, und zwischen den Jahren 100 und 500 sind es genau 97; die Grenze liegt bei 196 gegen 197 Jahre. -/
+    höchstens 50 (`schalttageMax`), 400 Jahre höchstens 97, und in den 400 Jahren von 2100 bis 2499 sind es genau 97; die Grenze liegt bei 196 gegen 197 Jahre. -/
 theorem schalttage_max_beispiel :
     schaltjahreBis 200 - schaltjahreBis 0 = 49 ∧ schalttageMax 200 = 49 ∧
     schalttageMax 204 = 50 ∧ schalttageMax 400 = 97 ∧
