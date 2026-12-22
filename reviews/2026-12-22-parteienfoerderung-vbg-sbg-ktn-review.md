@@ -106,3 +106,7 @@ Werkzeuge: `lake build --wfail` der Fragen samt drei Modulen grün; `zitate.py` 
 
 VfGH E 1406/2016 und G 62/2017 (Rechtssätze am 22. 12. 2026 mit `tools/ris.py judikatur` gelesen): die Aussagen im Salzburg-Modul tragen; ergänzt wurden
 die mitaufgehobene Wortfolge „und 3“ in § 16 Abs 5, der Gleichheitssatz als Grund und die Rückwirkung.
+
+## Gate
+
+22. 12. 2026, Stand 03e26b7b: alle 18 Prüfungen grün, Negativkontrollen 31 von 31 abgelehnt.
