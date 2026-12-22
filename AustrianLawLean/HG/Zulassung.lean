@@ -81,6 +81,8 @@ Abfragen siehe `HG/Fristen.lean`). Das Modell setzt nur den Wortlaut um.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 52 HG | `fehlende_reife_nein`, `eignung_nur_bei_lehramt`, `ausschluss_offen_gdw`, `dasselbeStudium_symm`
+
 namespace AustrianLawLean.HG.Zulassung
 
 open AustrianLawLean.Grundlagen.Wertung

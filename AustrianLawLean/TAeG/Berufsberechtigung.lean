@@ -82,6 +82,8 @@ Ein Ergebnis `nichtBefugt` heißt im Augenblick nicht befugt, nicht Verbot; die 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 5, 6, 9, 10, 11 TÄG (Befugnis, Eintragung, Fristen) | `ergebnis`, `ohne_eintragung_nicht_befugt`, `ergebnis_monoton`, `eintragung_grenze`
+
 namespace AustrianLawLean.TAeG.Berufsberechtigung
 
 open Grundlagen

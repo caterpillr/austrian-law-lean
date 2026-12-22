@@ -72,6 +72,8 @@ jeweils 0 Treffer. Das Modell setzt nur den Wortlaut um.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 51, 55, 63a HG | `nachfrist_winter_acht_wochen`, `nachfrist_sommer_tage`, `erloeschen_folgetag_nachfrist`, `zulassungMoeglich_ohne_ausnahme_offen`, `nach_nachfrist_nein`
+
 namespace AustrianLawLean.HG.Fristen
 
 open AustrianLawLean.Grundlagen

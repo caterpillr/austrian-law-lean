@@ -74,6 +74,8 @@ Diplomstudiums zählt nicht (Umkehrschluss aus § 6 Abs 4); die Eingabe `imStudi
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 4, 5, 6 ZTG 2019 (Verleihung, drei Jahre Praxis, Studiendeckel) | `praxis_drei_jahre_halbe_zeit`, `studium_deckel`, `verleihung_monoton`, `ausschluss_schliesst_aus`
+
 namespace AustrianLawLean.ZTG.Befugnis
 
 open Grundlagen

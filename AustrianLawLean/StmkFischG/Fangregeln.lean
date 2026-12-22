@@ -85,6 +85,8 @@ zitiert.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 12, 26, 26a Stmk. FischG 2000, Schonzeiten-Verordnung LGBl. Nr. 81/2000 | `entnahme_erlaubt_gdw`, `schonzeit_grenzen`, `bachforelle_schonzeit_gdw`, `salmoniden_schonzeit_gleich`, `regenbogenforelle_schonzeit_nur_fruehjahr`, `verfall_auszusprechen`
+
 namespace AustrianLawLean.StmkFischG.Fangregeln
 
 /-- Ein Tag im Jahr (Monat und Tag), ohne Jahr. -/

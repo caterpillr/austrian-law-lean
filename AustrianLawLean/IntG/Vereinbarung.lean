@@ -168,6 +168,8 @@ selbst (Ra 2020/22/0027).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 7, 9 bis 12, 14 Integrationsgesetz, VwGH Ra 2026/01/0063, Ra 2020/21/0185, Ra 2020/22/0027, Ra 2020/19/0447 | `fristMonate_schranke`, `ohne_bescheid_keine_wirkung`, `sprachzertifikat_allein_besteht_nicht`, `modul2_beinhaltet_modul1`, `modul2_ausnahme_impliziert_modul1_ausnahme`, `kein_verzug_vor_fristende`, `kostenbeteiligung_grenzen`
+
 namespace AustrianLawLean.IntG.Vereinbarung
 
 open AustrianLawLean.Grundlagen

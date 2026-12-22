@@ -38,6 +38,8 @@ Annahmen: Die Frist des § 63a Abs 2 wird als Frist nach dem vierten zählenden 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall (fiktiv): §§ 52, 55, 56, 59, 63a HG | `berger_ects`, `berger_erlischt`, `berger_neuzulassung`
+
 namespace AustrianLawLean.Faelle.Mindeststudienleistung
 
 open AustrianLawLean.Grundlagen
