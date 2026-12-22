@@ -5,21 +5,22 @@ import AustrianLawLean.EStG.Arbeitgebererklaerung
 
 Dieses Modul beweist Aussagen über `EStG.Arbeitgebererklaerung` für **alle** Eingaben (alle Vorlagenlisten, alle Meldetage, alle Geburtsdaten, alle Monate),
 wo das Ausgangsmodul Einzelwerte prüft. Es ändert keine Definition und fügt dem Gesetzestext nichts hinzu; Wortlaut, Fassung und Dokumentnummern der
-Bestimmungen stehen im Kopf von `EStG.Arbeitgebererklaerung`. Alle Sätze gelten für das **Modell** dieses Moduls (Monatsfrist als „gleicher Tag des Folgemonats“,
+Bestimmungen stehen im Kopf von `EStG.Arbeitgebererklaerung`. Alle Sätze gelten für das **Modell** dieses Moduls (Monatsfrist als ‚gleicher Tag des Folgemonats‘,
 Vollendung des 18. Lebensjahres am Geburtstag), nicht unmittelbar für den Gesetzestext; was ein Satz über das Gesetz sagt, steht in seinem Docstring.
 
 ## Befunde
 
-* **Eine Erklärung, ein Arbeitgeber (`vorlagen_zulaessig_gdw`, `vorlagen_teilliste`, `vorlagen_neues_paar`):** Die Listenprüfung ist genau die Aussage „zwei Vorlagen
-  desselben Anspruchsberechtigten für dasselbe Kind nennen denselben Arbeitgeber“; eine Teilliste einer zulässigen Liste ist zulässig, und eine Vorlage für ein bisher nicht
+* **Eine Erklärung, ein Arbeitgeber (`vorlagen_zulaessig_gdw`, `vorlagen_teilliste`, `vorlagen_neues_paar`):** Die Listenprüfung ist genau die Aussage ‚zwei Vorlagen
+  desselben Anspruchsberechtigten für dasselbe Kind nennen denselben Arbeitgeber‘; eine Teilliste einer zulässigen Liste ist zulässig, und eine Vorlage für ein bisher nicht
   vorkommendes Paar aus Anspruchsberechtigtem und Kind verletzt die Regel nie.
 * **Meldefrist (`meldung_im_folgemonat_gdw`, `meldung_spaeter_als_folgemonat`, `meldung_im_selben_monat`, `meldung_rechtzeitig_abwaerts`):** Im Folgemonat ist die Meldung genau dann
   rechtzeitig, wenn ihr Tag nicht nach dem Tag der Änderung liegt (auch wenn der Folgemonat kürzer ist); später als im Folgemonat nie; im Monat der Änderung immer; und wer an einem Tag
   rechtzeitig ist, war es an jedem früheren auch. Lesart: gleicher Tag des Folgemonats.
 * **Monat des 18. Geburtstags (`lesarten_monat18_gdw`; `monat18_gleicher_monat` ausgewiesen: Entfaltung):** Für jedes gültige Geburtsdatum liegt der Monat im Jahr plus 18 und im Geburtsmonat; die beiden Lesarten
-  („Vollendung am Geburtstag“ und „mit Ablauf des Vortags“) gehen genau dann auseinander, wenn das Kind an einem Monatsersten geboren ist (auch bei einem 29. Februar bleibt der Geburtsmonat).
+  (‚Vollendung am Geburtstag‘ und ‚mit Ablauf des Vortags‘) gehen genau dann auseinander, wenn das Kind an einem Monatsersten geboren ist (auch bei einem 29. Februar bleibt der Geburtsmonat).
 * **Sperren des Familienbonus Plus (`fbpSperre_*`):** Ohne Familienbeihilfenanspruch ist jeder Monat gesperrt; mit beiden neuen Erklärungen ist bei Anspruch nie etwas gesperrt; der Monat des
   18. Geburtstags selbst ist bei Anspruch und einem anderen Anteil als ‚zur Gänze‘ nie gesperrt und jeder spätere Monat bei Anspruch ohne neue Erklärung nach Z 4 gesperrt (für jede Aufteilung); bei ‚zur Gänze‘ sperrt Z 5 ohne neue Erklärung nach Z 5 genau die Monate nach dem Voraussetzungsmonat (und bei keinem anderen Anteil etwas); und bei gleichbleibendem Anspruch und gleichbleibenden Erklärungen endet eine einmal eingetretene Sperre in einem späteren Monat nicht (eine neue Erklärung beendet sie nach Z 4 Satz 2 und Z 5 Satz 2).
+  Dass eine neue Erklärung nach Z 5 die Sperre bei ‚zur Gänze‘ aufhebt, ist eine Lesart des Ausgangsmoduls: Z 5 Satz 2 verlangt die Erklärung, erlaubt die Berücksichtigung zur Gänze danach aber nicht ausdrücklich.
 * **Haftungsobergrenze (`haftungsobergrenze_*`):** (Ausgewiesen: Entfaltung einer Differenz natürlicher Zahlen.) Sie ist nie größer als der richtig berechnete Betrag, genau dann null, wenn mindestens so viel einbehalten wurde, wie richtig war, und steigt
   mit dem Einbehalt nie (Cent).
 * **Wirkung der Änderung (`aenderungWirksamAb_*`):** Die Wirkung einer Erklärung, die das Modell als Änderung der Höhe bei gleichbleibenden Verhältnissen behandelt (Z 3), beginnt am 1. Jänner des Folgejahres (`aenderungWirksamAb_folgejahr`, ausgewiesen: Entfaltung) und liegt nach dem Tag der Erklärung; Erklärungen desselben Jahres wirken am selben Tag.
@@ -38,7 +39,7 @@ Sätze ohne brechenden Mutanten: `vorlagen_teilliste` und `vorlagen_neues_paar` 
 
 Nur Allaussagen zu bestehenden Definitionen; nicht bewiesen sind Aussagen über das Zusammenspiel mit dem Steuerabzug (§ 82) und über Lesarten, die das Ausgangsmodul nicht führt.
 
-Fristverschiebung (§ 903 ABGB, § 33 Abs 2 AVG) bei Fristende an einem Samstag, Sonntag oder Feiertag: im Ausgangsmodul nicht modelliert, daher auch hier nicht; ob sie für die Meldung nach Abs 4 gilt, ist offen.
+Fristverschiebung (§ 108 Abs 3 BAO oder § 903 ABGB) bei Fristende an einem Samstag, Sonntag oder Feiertag: im Ausgangsmodul nicht modelliert, daher auch hier nicht; ob sie für die Meldung nach Abs 4 gilt, ist offen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -178,7 +179,7 @@ example : meldungRechtzeitig ⟨2026, 1, 31⟩ ⟨2026, 2, 28⟩ = true ∧ meld
 theorem monat18_gleicher_monat (geb : Datum) : monatDes18Geburtstags geb = (geb.jahr + 18, geb.monat) := by
   simp [monatDes18Geburtstags, Datum.geburtstag]
 
-/-- Die beiden Lesarten der Vollendung („am Geburtstag“ und „mit Ablauf des Vortags“) nennen für ein gültiges Geburtsdatum genau dann denselben Monat, wenn das Kind
+/-- Die beiden Lesarten der Vollendung (‚am Geburtstag‘ und ‚mit Ablauf des Vortags‘) nennen für ein gültiges Geburtsdatum genau dann denselben Monat, wenn das Kind
     nicht an einem Monatsersten geboren ist (Geburtstag nach § 902 Abs 2 ABGB mit Klemmung). -/
 theorem lesarten_monat18_gdw (geb : Datum) (hg : geb.gueltig = true) :
     monatDes18GeburtstagsVortag geb = monatDes18Geburtstags geb ↔ geb.tag ≠ 1 := by
@@ -224,7 +225,7 @@ theorem fbpSperre_ohne_anspruch (monat : Nat × Nat) (geburt : Datum) (n18 : Boo
     fbpSperre monat geburt false n18 a vm n5 = .gesperrt := by
   simp [fbpSperre]
 
-/-- Mit Anspruch und mit beiden neuen Erklärungen steht Abs 6 dem Familienbonus Plus in keinem Monat entgegen. -/
+/-- Mit Anspruch und mit beiden neuen Erklärungen sperrt `fbpSperre` (Z 2, 4 und 5) in keinem Monat; Z 1 und Z 3 prüft die Funktion nicht. Zu Z 5 ist das eine Lesart des Ausgangsmoduls (siehe `fbpSperre_z5`). -/
 theorem fbpSperre_mit_neuen_erklaerungen (monat : Nat × Nat) (geburt : Datum) (a : Aufteilung) (vm : Option (Nat × Nat)) :
     fbpSperre monat geburt true true a vm true = .nichtGesperrt := by
   cases a <;> cases vm <;> simp [fbpSperre]
@@ -241,7 +242,9 @@ theorem fbpSperre_nach_monat18 (monat : Nat × Nat) (geburt : Datum) (a : Auftei
   simp [fbpSperre, h]
 
 /-- Z 5: Bei Berücksichtigung „zur Gänze“ mit Voraussetzungsmonat `vm` ist bei Anspruch und neuer Erklärung nach Z 4 genau der Monat gesperrt, der nach `vm` liegt, wenn
-    keine neue Erklärung nach Z 5 vorliegt; mit neuer Erklärung nach Z 5 nie. -/
+    keine neue Erklärung nach Z 5 vorliegt; mit neuer Erklärung nach Z 5 nie.
+    **Lesart des Ausgangsmoduls:** Z 5 Satz 2 verlangt nach Ablauf des Monats eine neue Erklärung, erlaubt die Berücksichtigung zur Gänze danach aber nicht ausdrücklich (anders als Z 4 Satz 2);
+    Satz 1 spricht dafür, dass es dann auf die Voraussetzungen ankommt. -/
 theorem fbpSperre_z5 (monat vm : Nat × Nat) (geburt : Datum) :
     fbpSperre monat geburt true true .ganz (some vm) false = (if monatNach monat vm = true then .gesperrt else .nichtGesperrt) ∧
     fbpSperre monat geburt true true .ganz (some vm) true = .nichtGesperrt := by
@@ -315,7 +318,7 @@ example : Datum.lt ⟨2026, 12, 31⟩ (aenderungWirksamAb ⟨2026, 12, 31⟩) = 
 
 /-! ## Anteile (Abs 2 Z 4 Strich 4) -/
 
-/-- Die in der Erklärung genannten Anteile sind genau die mit mindestens einem Viertel („kein Anteil“ ist nicht genannt). -/
+/-- Die in der Erklärung genannten Anteile sind genau die mit mindestens einem Viertel (‚kein Anteil‘ ist nicht genannt). -/
 theorem aufteilungInErklaerung_gdw (a : Aufteilung) : aufteilungInErklaerung a = true ↔ 1 ≤ a.viertel := by
   cases a <;> simp [aufteilungInErklaerung, Aufteilung.viertel]
 

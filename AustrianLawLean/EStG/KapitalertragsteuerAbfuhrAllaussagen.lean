@@ -8,7 +8,7 @@ Werte mit `decide` prüft. Es ändert keine Definition. Wortlaut, Dokumentnummer
 `EStG.KapitalertragsteuerAbfuhr`; neue wörtliche Zitate enthält dieses Modul nicht.
 
 Alle Sätze gelten für das **Modell**: Die Termine sind die rechnerischen Kalendertage des Textes (ohne Verschiebung über Samstag, Sonntag oder Feiertag; § 96 sagt dazu nichts, siehe
-„Wortlautfragen“ im Ausgangsmodul), und die Rundung der Jahressteuer und der Vorauszahlung nach unten ist eine Annahme des Ausgangsmoduls.
+‚Wortlautfragen‘ im Ausgangsmodul), und die Rundung der Jahressteuer und der Vorauszahlung nach unten ist eine Annahme des Ausgangsmoduls.
 
 ## Rechtsprechung
 
@@ -26,9 +26,8 @@ Rechtsprechungssätze.
   (gleich ist möglich: alle Tage eines Monats haben bei lit d denselben Termin).
 * **Eine Woche (lit a) sind sieben Tage (`termin_lita_sieben_tage`), lit c und Z 3 liegen 46 bis 411 Tage nach der Einbehaltung (`termin_jahresende_tage`, `termin_jahresende_tage_scharf`):**
   Einbehaltung am 31. Dezember: 46 Tage; am 1. Jänner eines Schaltjahres: 411 Tage.
-* **Vorauszahlung und Rest (Lesart: Rundung der Vorauszahlung nach unten) (`vorauszahlung_plus_rest`, `rest_positiv`, `vorauszahlung_rest_mono`; ausgewiesen: Entfaltung der Definitionen, der Rest ist Lesart):**
-  Vorauszahlung und Rest ergeben genau die Jahressteuer; der Rest ist ein Zehntel der Jahressteuer, aufgerundet auf ganze Cent (Folge der Abrundung der Vorauszahlung); bei positiver Jahressteuer
-  bleibt immer ein Rest für den 30. September des Folgejahres. Beide Teile wachsen mit der Jahressteuer nie fallend. Der Rest als Rechengröße ist eine Lesart dieses Moduls (`restzahlung`).
+* **Vorauszahlung wächst mit der errechneten Jahressteuer (`vorauszahlung_mono`; ausgewiesen: Entfaltung der Definition, Abrunden ist Annahme).** Wie hoch die ‚restliche Kapitalertragsteuer‘
+  am 30. September ist, sagt dieses Modul nicht: Die Vorauszahlung bemisst sich an der aus den drei Stichtagswerten errechneten Jahressteuer, die tatsächliche Steuer des Jahres kann davon abweichen.
 * **Die Schätzung der Jahressteuer (Lesart des Ausgangsmoduls) wächst in jedem der drei Werte nie fallend (`jahressteuer_mono`)** und der um 15 Prozent erhöhte Zinsaufwand ist der Zinsaufwand plus 15 Prozent davon, abgerundet
   (`aufschlag_gleich`, ausgewiesen: folgt aus der Definition). Die Verknüpfung der drei Werte ist eine Lesart des Ausgangsmoduls; der Satz gilt für diese Lesart.
 * **Die Termine der Vorauszahlung liegen in jedem Jahr nach den Stichtagen des Zinssatzes und des Zinsaufwands (der Bestand hat keinen Stichtag) und vor dem Restbetrag (`stichtage_vor_vorauszahlung`).**
@@ -52,7 +51,7 @@ Wie im Ausgangsmodul `EStG.KapitalertragsteuerAbfuhr`; dieses Modul fügt keine 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 96 EStG 1988 (Allaussagen zu Abfuhrterminen, Vorauszahlung, Anmeldung) | `termin_litd_tage`, `termin_litd_ein_monat_nach_101`, `termin_mono`, `vorauszahlung_plus_rest`
+-- Modultabelle: § 96 EStG 1988 (Allaussagen zu Abfuhrterminen, Vorauszahlung, Anmeldung) | `termin_litd_tage`, `termin_litd_ein_monat_nach_101`, `termin_mono`, `stichtage_vor_vorauszahlung`
 
 namespace AustrianLawLean.EStG.KapitalertragsteuerAbfuhr
 
@@ -223,32 +222,15 @@ theorem termin_mono (e : Ertragsart) (a b : Datum) (ha : a.gueltig = true) (hb :
 example : abfuhrTermin .ueberlassungSchuldnerAbzugsverpflichteter ⟨2027, 2, 28⟩ = some ⟨2027, 3, 7⟩ ∧
     abfuhrTermin .ueberlassungSchuldnerAbzugsverpflichteter ⟨2027, 3, 1⟩ = some ⟨2027, 3, 8⟩ := by decide +kernel
 
-/-! ## Vorauszahlung und Rest -/
+/-! ## Vorauszahlung -/
 
-/-- Lesart zu § 96 Abs 1 Z 1 lit b Schlussteil Satz 2: Der Rest ist die Jahressteuer ohne die (abgerundete) Vorauszahlung, in ganzen Cent. Das Ausgangsmodul
-    nennt den Rest nicht; der Text sagt nur „die restliche Kapitalertragsteuer“. -/
-def restzahlung (jahressteuer : Nat) : Nat := jahressteuer - vorauszahlung jahressteuer
-
-/-- **Satz (Vorauszahlung und Rest ergeben die Jahressteuer; Rest = Zehntel aufgerundet; ausgewiesen: Entfaltung der Definitionen, der Rest ist Lesart):** Für jede Jahressteuer ist Vorauszahlung plus Rest gleich der Jahressteuer,
-    und der Rest ist ein Zehntel der Jahressteuer, aufgerundet. -/
-theorem vorauszahlung_plus_rest (s : Nat) : vorauszahlung s + restzahlung s = s ∧ restzahlung s = (s + 9) / 10 := by
-  unfold restzahlung vorauszahlung
+/-- **Satz (Monotonie, ausgewiesen: Entfaltung):** Die Vorauszahlung wächst mit der errechneten Jahressteuer nicht fallend (Abrunden: Annahme). -/
+theorem vorauszahlung_mono (s s' : Nat) (h : s ≤ s') : vorauszahlung s ≤ vorauszahlung s' := by
+  unfold vorauszahlung
   omega
 
-/-- **Satz (bei positiver Jahressteuer bleibt ein Rest; ausgewiesen: Entfaltung, Lesart):** Ist die Jahressteuer positiv, ist die Vorauszahlung kleiner als die Jahressteuer und der Rest mindestens ein Cent
-    (Lesart: Rundung der Vorauszahlung nach unten). -/
-theorem rest_positiv (s : Nat) (h : 0 < s) : vorauszahlung s < s ∧ 1 ≤ restzahlung s := by
-  unfold restzahlung vorauszahlung
-  omega
-
-/-- **Satz (Monotonie, ausgewiesen: Entfaltung):** Vorauszahlung und Rest wachsen mit der Jahressteuer nicht fallend. -/
-theorem vorauszahlung_rest_mono (s s' : Nat) (h : s ≤ s') :
-    vorauszahlung s ≤ vorauszahlung s' ∧ restzahlung s ≤ restzahlung s' := by
-  unfold restzahlung vorauszahlung
-  omega
-
-/-- **Beispiel zu `vorauszahlung_plus_rest`:** Bei einer Jahressteuer von 787,50 Euro sind es 708,75 Euro Vorauszahlung und 78,75 Euro Rest; bei einem Cent ist die Vorauszahlung 0 und der Rest ein Cent. -/
-example : vorauszahlung 78750 = 70875 ∧ restzahlung 78750 = 7875 ∧ vorauszahlung 1 = 0 ∧ restzahlung 1 = 1 := by decide
+/-- **Beispiel:** Bei einer errechneten Jahressteuer von 787,50 Euro beträgt die Vorauszahlung 708,75 Euro, bei einem Cent ist sie 0 (Abrunden: Annahme). -/
+example : vorauszahlung 78750 = 70875 ∧ vorauszahlung 1 = 0 := by decide
 
 /-- **Satz (Zinsaufschlag, ausgewiesen: folgt aus der Definition):** Der um 15 % erhöhte Zinsaufwand ist der Zinsaufwand plus 15 Prozent davon, abgerundet; er ist nie kleiner als der Zinsaufwand. -/
 theorem aufschlag_gleich (a : Nat) : erhoehterZinsaufwand a = a + a * 15 / 100 ∧ a ≤ erhoehterZinsaufwand a := by

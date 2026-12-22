@@ -10,7 +10,7 @@ Neue wörtliche Zitate enthält dieses Modul nicht.
 **Bezugszeitraum:** Die RIS-Dokumente der §§ 71 und 75 tragen den Vermerk ‚Ende des Bezugszeitraums: bis 31.12.1993‘ (§ 127 Abs 1 idF BGBl. Nr. 818/1993; § 127 selbst nicht gelesen).
 
 Alle Sätze gelten für das **Modell** (Beträge in Cent, Prozentsätze abgerundet, Annahme des Ausgangsmoduls), nicht unmittelbar für den Gesetzestext; was ein Satz über das Gesetz
-sagt, steht in seinem Docstring. Sätze, die nur eine Definition entfalten, sind als „ausgewiesen“ gekennzeichnet und kein Befund.
+sagt, steht in seinem Docstring. Sätze, die nur eine Definition entfalten, sind als ‚ausgewiesen‘ gekennzeichnet und kein Befund.
 
 ## Rechtsprechung
 
@@ -38,7 +38,7 @@ Ausgewiesen (Entfaltung von Definitionen, kein eigenes Ergebnis) sind auch die h
   (6 %); die Bezüge zählen ab fünf Cent (20 %) bzw. 17 Cent (6 %). Zahlt man einen sonstigen Bezug in zwei Teilen, ist die Summe der Steuern nie höher als die Steuer auf die Summe und um höchstens einen Cent niedriger.
 * **Siebentel (`siebentel_nah`, `siebentel_nur_vier_faelle`):** Wo der Text das Siebentel anordnet, gilt für jeden Bezug `7 · Siebentel ≤ Bezug < 7 · Siebentel + 7` (Abrunden, Lesart des Ausgangsmoduls); bei Bauarbeiter-Kasse,
   Insolvenz-Entgelt und Abs 9 ordnet der Text nichts an (`none`).
-* **Schweigen ist nicht „nein“ (`vorlaeufigerAbzug_nie_nein`, `abzugVom13Oder14_nie_nein`):** Der vorläufige Abzug (`vorlaeufigerAbzugUnterbleibt`, `abzugVom13Oder14Unterbleibt`) ergibt für
+* **Schweigen ist nicht ‚nein‘ (`vorlaeufigerAbzug_nie_nein`, `abzugVom13Oder14_nie_nein`):** Der vorläufige Abzug (`vorlaeufigerAbzugUnterbleibt`, `abzugVom13Oder14Unterbleibt`) ergibt für
   keine Eingabe `some false`; wo der Text nichts anordnet, steht `none`. (Offener Punkt am Ausgangsmodul, hier nicht geändert: `lohnzettelUnterbleibt` gibt bei quotaler Auszahlung über 100 Euro `offen`, obwohl Abs 6 Z 2 Satz 1 den Lohnzettel anordnet und Satz 2 nur Bezüge bis 100 Euro ausnimmt; ‚feststehend schlägt offen‘ spräche für `nein`.) `lohnzettelUnterbleibt` ist `ja` genau bei quotaler Auszahlung durch den Insolvenzverwalter mit Bezügen bis 100 Euro
   und fällt mit höheren Bezügen nie von `offen` zu `ja` (`lohnzettelUnterbleibt_ja_gdw`, `lohnzettelUnterbleibt_anti`).
 * **Stichtage (`stichtag_jaenner_immer`, `stichtagQuartal_monat`, `stichtag_insolvenz_abgelaufen`):** Außer bei der Auszahlung nach Abs 6 (im Modell `insolvenzEntgelt`, das auch die quotale Auszahlung durch den Insolvenzverwalter trägt) für ein abgelaufenes Kalenderjahr ist der Stichtag für jede Auszahlung und jedes Datum der
@@ -53,14 +53,14 @@ Ausgewiesen (Entfaltung von Definitionen, kein eigenes Ergebnis) sind auch die h
   ablehnen darf, sagt der Wortlaut nicht; das Modell entscheidet es nicht.
 * **Schiffsausnahme (`schiffsausnahme_nein`, `schiffsausnahme_ja_gdw`):** Fehlt eine feststehende Voraussetzung (ausländischer Arbeitnehmer, österreichisches Schiff im ausländischen Hafen), ist das Ergebnis `nein`, gleich wie die
   ‚vorübergehende Dauer‘ bewertet wird; `ja` nur, wenn alles zutrifft.
-* **Mehrere Arbeitgeber (`berechnungsart_nichtGeregelt_gdw`, `berechnungsart_47_gdw`):** `nichtGeregelt` genau dann, wenn weder mehrere Arbeitgeber noch mehrere Bezugsarten desselben Arbeitgebers vorliegen (Schweigen ist nicht „gesondert“).
+* **Mehrere Arbeitgeber (`berechnungsart_nichtGeregelt_gdw`, `berechnungsart_47_gdw`):** `nichtGeregelt` genau dann, wenn weder mehrere Arbeitgeber noch mehrere Bezugsarten desselben Arbeitgebers vorliegen (Schweigen ist nicht ‚gesondert‘).
 * **Nichtvorlage der Lohnsteuerkarte (`hinzurechnung_ausgenommen`, `hinzurechnung_kein_verschulden`, `hinzurechnung_schilling_gdw`, `hinzurechnung_offen_gdw`, `hinzurechnung_vielfache`):** Für Ausgenommene (§§ 69, 70, 92) ist Abs 1 für jedes Verschulden,
   auch ein offenes, nicht anzuwenden (Feststehendes schlägt Offenes); bei verneintem Verschulden ebenso. Für nicht Ausgenommene kommt ein Betrag nur bei bejahtem Verschulden und einem der drei Zeiträume heraus; `offen` genau bei offenem Verschulden oder, bei bejahtem Verschulden, bei einem anderen Zeitraum. Beide Sätze sind Wiedergaben der Definition (ausgewiesen).
   Zahlen: 1 110 S sind sechs und 4 810 S sind 26 Tagesbeträge zu 185 S (nachgerechnet; der Text sagt nicht, dass diese Zahl von Tagen gemeint ist).
 
 ## Nicht modelliert
 
-* Alles, was `EStG.LohnsteuerBesondere` „Nicht modelliert“ nennt (Verweise auf § 67, die Tarifsteuer nach § 66, die Umrechnung anderer Lohnzahlungszeiträume nach § 66 Abs 1).
+* Alles, was `EStG.LohnsteuerBesondere` ‚Nicht modelliert‘ nennt (Verweise auf § 67, die Tarifsteuer nach § 66, die Umrechnung anderer Lohnzahlungszeiträume nach § 66 Abs 1).
 * Sätze über `beschraenktLohnsteuerpflichtig`, `werbungskostenAbziehbar`, `absetzbetragBeruecksichtigt`, `einbehaltenErforderlich` und `bemessungMitHinzurechnung`: Sie sind einstellige oder zweistellige Boolesche Verknüpfungen bzw. eine Summe, die das Ausgangsmodul vollständig mit `decide` abdeckt.
 * Eine Gesamtbetrachtung von Taglohn und Wochenlohn nach Abs 1 Satz 3 (das Modell hat nur einen der beiden Löhne je Aufruf).
 
@@ -225,7 +225,7 @@ theorem siebentel_nur_vier_faelle (a : Auszahlung) (b : Nat) :
       (a = .krankenUnfall ∨ a = .heeresgebuehren ∨ a = .bezuegeNach25Z3d ∨ a = .dienstleistungsscheck) := by
   cases a <;> simp [siebentelAusweisen]
 
-/-- **Satz (Schweigen ist nicht „nein“, für alle Auszahlungen):** Der vorläufige Lohnsteuerabzug ist nie ausdrücklich „nicht unterbleibt“ (`some false`): der Text ordnet nur das Unterbleiben an. -/
+/-- **Satz (Schweigen ist nicht ‚nein‘, für alle Auszahlungen):** Der vorläufige Lohnsteuerabzug ist nie ausdrücklich ‚nicht unterbleibt‘ (`some false`): der Text ordnet nur das Unterbleiben an. -/
 theorem vorlaeufigerAbzug_nie_nein (a : Auszahlung) : vorlaeufigerAbzugUnterbleibt a ≠ some false := by
   cases a <;> simp [vorlaeufigerAbzugUnterbleibt]
 

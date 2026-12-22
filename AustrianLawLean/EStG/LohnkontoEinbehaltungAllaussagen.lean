@@ -7,7 +7,7 @@ Dieses Modul beweist Aussagen über `EStG.LohnkontoEinbehaltung` für **alle** E
 `decide` prüft. Es ändert keine Definition und fügt dem Gesetzestext nichts hinzu; Wortlaut, Dokumentnummern und Fassungsdatum (geltende Fassung vom
 15. Dezember 2026, § 76 `NOR40263371`, § 77 `NOR40274897`, § 78 `NOR40205208`) stehen im Kopf von `EStG.LohnkontoEinbehaltung`. Neue wörtliche Zitate enthält
 dieses Modul nicht. Alle Sätze gelten für das **Modell**, nicht unmittelbar für den Gesetzestext; was ein Satz über das Gesetz sagt, steht in seinem Docstring.
-Sätze, die nur eine Definition entfalten oder umstellen, sind als ‚ausgewiesen‘ gekennzeichnet (im Docstring) und tragen die Befunde nicht allein: `lohnkonto_frist_tagunabhaengig`, `neuberechnungImMonat_tagunabhaengig`, `kontrollsechstel_mono`, `aufrollung_gleich`, `abrechnungVollstaendig_gdw`, `abrechnungRechtzeitig_refl_mono`, `pflichtangaben_mem_gdw`, `lohnzahlungszeitraum_tag_gdw`, `lohnzahlungszeitraum_monat_gdw`, `lohnzahlungszeitraum_none_gdw`, `einbehaltung_ja_gdw`, `einbehaltung_dritter_ohne_wissen_offen`, `einbehaltungszeitpunkt_gdw`, `neuberechnungAbs4_wert`, `aufrollung_ueber`, `aufrollung_unter`, `vorjahresbezug_nicht_geregelt_gdw`, `aufrollung_abs10_ergibt_kontrollsechstel`, `aufrollung_abs1_ergibt_kontrollsechstel` (beide Umstellungen von `aufrollung`, keine Sätze über § 67), `einbehaltungszeitpunkt_wie_lohnkonto` (zwei gleiche Datumsausdrücke).
+Sätze, die nur eine Definition entfalten oder umstellen, sind als ‚ausgewiesen‘ gekennzeichnet (im Docstring) und tragen die Befunde nicht allein: `lohnkonto_frist_tagunabhaengig`, `neuberechnungImMonat_tagunabhaengig`, `kontrollsechstel_mono`, `aufrollung_gleich`, `abrechnungVollstaendig_gdw`, `abrechnungRechtzeitig_refl_mono`, `pflichtangaben_mem_gdw`, `lohnzahlungszeitraum_tag_gdw`, `lohnzahlungszeitraum_monat_gdw`, `lohnzahlungszeitraum_none_gdw`, `einbehaltung_ja_gdw`, `einbehaltung_dritter_ohne_wissen_offen`, `einbehaltungszeitpunkt_gdw`, `neuberechnungAbs4_wert`, `aufrollung_ueber`, `aufrollung_unter`, `vorjahresbezug_nicht_geregelt_gdw`, `aufrollung_abs10_ergibt_kontrollsechstel` (Umstellung von `aufrollung`, kein Satz über § 67), `einbehaltungszeitpunkt_wie_lohnkonto` (zwei gleiche Datumsausdrücke).
 
 ## Rechtsprechung
 
@@ -28,12 +28,15 @@ Eigenschaften des Modells, keine Rechtsprechungssätze.
   die Steuer fällt mit steigender Bemessungsgrundlage nie, ist bis 620 Euro null und nie höher als 6 vH der 620 Euro übersteigenden und 30 vH der 2 490 Euro (2027: 2 547 Euro) übersteigenden Bemessungsgrundlage.
   Eine höhere Grenze von 30 vH (2027) macht die Steuer bei jeder Bemessungsgrundlage nie höher; eine höhere Freigrenze (2027) liefert nur seltener einen Betrag, nie häufiger (`none` heißt: Abs 4 nennt keinen Betrag, nicht: die Neuberechnung ist unzulässig).
   Die Bemessungsgrundlage (`bemessungAbs4Cent`) fällt nie mit höheren sonstigen Bezügen, steigt nie mit höheren Beiträgen und ist nie höher als die sonstigen Bezüge.
+* **Nicht geprüft in Abs 4:** Das Verbot des § 77 Abs 3 letzter Satz bei Krankengeld ist keine Eingabe von `neuberechnungAbs4Cent`; die Sätze zur Neuberechnung gelten, soweit es nicht greift.
 * **Zeitpunkt (`neuberechnungImMonat_tagunabhaengig`, `neuberechnungMitZeitpunkt_ausserhalb`, `neuberechnungMitZeitpunkt_im_monat`):** Es zählt nur Jahr und Monat des letzten sonstigen Bezuges, nie der Tag;
   außerhalb dieses Monats gibt das Modell immer `none` (der Text sagt dort nichts).
 * **Kontrollsechstel (`kontrollsechstel_abrunden`, `kontrollsechstel_mono`, `ausnahme_gdw_nicht_keine`, `aufrollung_gleich`, `aufrollung_ueber`, `aufrollung_unter`, `aufrollung_z2_ausnahmenfrei`,
-  `aufrollung_jede_ausnahme_gleich`, `aufrollung_ausnahme_nie_abs10`, `aufrollung_abs10_ergibt_kontrollsechstel`, `aufrollung_abs1_ergibt_kontrollsechstel`):** Das Kontrollsechstel ist das abgerundete Sechstel;
+  `aufrollung_jede_ausnahme_gleich`, `aufrollung_ausnahme_nie_abs10`, `aufrollung_abs10_ergibt_kontrollsechstel`):** Das Kontrollsechstel ist das abgerundete Sechstel;
   eine Ausnahme der Z 1 befreit nie von Z 2 (Lesart, siehe Ausgangsmodul ‚Spannungen‘), und welche der zehn Ausnahmen vorliegt, ändert das Ergebnis nie. Jeder nach Abs 10 aufzurollende Betrag ist positiv, und
-  danach liegt der mit festen Sätzen versteuerte Betrag genau auf dem Kontrollsechstel (ebenso beim Differenzbetrag nach Abs 1).
+  danach liegt der mit festen Sätzen versteuerte Betrag genau auf dem Kontrollsechstel.
+  **Grenze bei Z 2:** Das Ausgangsmodul gibt die ganze Differenz zum Kontrollsechstel aus, sobald überhaupt etwas nach Abs 10 besteuert wurde; es begrenzt sie nicht auf diese Bezüge. Ob der Text
+  (‚entsprechende sonstige Bezüge‘) eine solche Begrenzung verlangt, ist offen.
 * **Bezüge für das Vorjahr (`vorjahresbezug_nicht_geregelt_gdw`, `vorjahresbezug_jaenner_februar`, `vorjahresbezug_aufgerollt_gdw`, `vorjahresbezug_nach_frist_unabhaengig`):**
   Geregelt ist nur die Auszahlung im Jänner oder bis einschließlich 15. Februar des Folgejahres; dort entscheidet allein, ob aufgerollt wird; danach und in jedem anderen Jahr bleibt es `nichtGeregelt`, gleich ob aufgerollt wird.
 * **Einbehaltung (`einbehaltung_nie_nein`, `einbehaltung_ja_gdw`, `einbehaltung_dritter_ohne_wissen_offen`, `einbehaltung_monoton`):** Das Modell antwortet nie `nein`: Wer die Lohnsteuer nicht sicher einbehalten muss,
@@ -49,7 +52,7 @@ Eigenschaften des Modells, keine Rechtsprechungssätze.
 * **Abrechnung (`abrechnungVollstaendig_gdw`, `abrechnung_mono`, `abrechnung_zusatz_schadet_nie`, `abrechnung_fehlt_eine`, `abrechnungRechtzeitig_refl_mono`):** Vollständig ist sie genau dann, wenn jede der sieben Pflichtangaben enthalten ist;
   weitere Angaben schaden nie, das Fehlen jeder einzelnen macht sie unvollständig.
 
-**Annahmen und Lesarten:** Wie im Ausgangsmodul (dessen „Spannungen“ sie ausführen): Beträge in Cent; die 15. wird nicht auf einen Werktag verschoben (nicht von diesem Modul eingeführt); die Ausnahmen der Z 1 gelten nicht für Z 2;
+**Annahmen und Lesarten:** Wie im Ausgangsmodul (dessen ‚Spannungen‘ sie ausführen): Beträge in Cent; die 15. wird nicht auf einen Werktag verschoben (nicht von diesem Modul eingeführt); die Ausnahmen der Z 1 gelten nicht für Z 2;
 der Nebensatz ‚wenn der Arbeitgeber weiß oder wissen muss‘ (§ 78 Abs 1 Satz 2) wird nur auf Vergütungen Dritter bezogen (der Satzbau erlaubt auch den Bezug auf die ganze Aufzählung); die Angabe ‚Pauschbetrag und Kostenbeiträge‘ (§ 76 Abs 1 Strich 9) ist nur
 bei angefallenem Pauschbetrag nötig (der Text nennt keine Bedingung); für ein Jahressechstel über 25 000 Euro nennt Abs 4 keinen Betrag (`none`); `regelmaessigAbschlag` fasst ‚regelmäßig nur in ungefährer Höhe in Teilbeträgen‘ und ‚erst für den Kalendermonat eine genaue Lohnabrechnung‘ zusammen;
 § 77 Abs 5 Satz 2 wird nur auf Auszahlungen bis zum 15. Februar bezogen (Anschluss an Satz 1; der Wortlaut sagt das nicht ausdrücklich). Sätze zu Daten gelten für gültige Monate (1 bis 12), soweit sie es nennen.
@@ -221,7 +224,8 @@ theorem bemessungAbs4_eigenschaften (s b : Nat) :
   refine ⟨by omega, by omega, by omega, fun s' h => by omega, fun b' h => by omega⟩
 
 /-- **Satz (genau wann das Modell eine Neuberechnung nach Abs 4 ausweist; `none` heißt ‚Abs 4 nennt keinen Betrag‘, nicht ‚unzulässig‘):** Das Modell liefert genau dann einen Betrag, wenn der Arbeitnehmer ständig von diesem Arbeitgeber bezieht und das Jahressechstel über der
-    Freigrenze (2 615 Euro, 2027: 2 675 Euro) und höchstens bei 25 000 Euro liegt; die Bemessungsgrundlage ist dafür ohne Belang. -/
+    Freigrenze (2 615 Euro, 2027: 2 675 Euro) und höchstens bei 25 000 Euro liegt; die Bemessungsgrundlage ist dafür ohne Belang.
+    Das Verbot des § 77 Abs 3 letzter Satz bei Krankengeld prüft diese Funktion nicht (dafür steht `aufrollenZulaessig`). -/
 theorem neuberechnungAbs4_some_gdw (w : Werte) (st : Bool) (js bm : Nat) :
     (∃ v, neuberechnungAbs4Cent w st js bm = some v) ↔
       (st = true ∧ 100 * w.freigrenzeEuro < js ∧ js ≤ grenze25000Cent) := by
@@ -345,7 +349,8 @@ theorem aufrollung_ueber (k f n : Nat) (a : Ausnahmen) (h : k < f) :
     aufrollung k f n a = if ausnahmeVorliegt a = true then .keinePflichtNachAbs4a else .nachAbs10 (f - k) := by
   simp [aufrollung, h]
 
-/-- **Satz (weniger versteuert, Z 2; ausgewiesen):** Der Differenzbetrag ist nach Abs 1 aufzurollen, wenn Bezüge nach Abs 10 besteuert worden sind, sonst nichts. -/
+/-- **Satz (weniger versteuert, Z 2; ausgewiesen):** Das Modell gibt die ganze Differenz nach Abs 1 aus, wenn überhaupt Bezüge nach Abs 10 besteuert worden sind, sonst nichts. **Grenze:** Es begrenzt
+    die Differenz nicht auf die nach Abs 10 besteuerten Bezüge; ob Z 2 (‚entsprechende sonstige Bezüge‘) das verlangt, ist offen. -/
 theorem aufrollung_unter (k f n : Nat) (a : Ausnahmen) (h : f < k) :
     aufrollung k f n a = if 0 < n then .nachAbs1 (k - f) else .keinePflichtNachAbs4a := by
   have h' : ¬ k < f := by omega
@@ -386,25 +391,10 @@ theorem aufrollung_abs10_ergibt_kontrollsechstel (k f n b : Nat) (a : Ausnahmen)
       exact ⟨by omega, hk, hn, by omega⟩
   · split at h <;> cases h
 
-/-- **Satz (Aufrollen nach Abs 1, danach genau das Kontrollsechstel; ausgewiesen: Umstellung von `aufrollung`):** Ist das Ergebnis `nachAbs1 b`, dann ist `b` positiv, es wurde weniger als das Kontrollsechstel versteuert, es sind Bezüge nach Abs 10
-    besteuert worden, und mit dem Differenzbetrag ergibt sich genau das Kontrollsechstel (`f + b = k`). -/
-theorem aufrollung_abs1_ergibt_kontrollsechstel (k f n b : Nat) (a : Ausnahmen)
-    (h : aufrollung k f n a = .nachAbs1 b) : 0 < b ∧ f < k ∧ 0 < n ∧ f + b = k := by
-  unfold aufrollung at h
-  split at h
-  · split at h <;> cases h
-  · split at h
-    · rename_i hc
-      simp only [Bool.and_eq_true, decide_eq_true_eq] at hc
-      simp only [Aufrollung.nachAbs1.injEq] at h
-      subst h
-      exact ⟨by omega, hc.1, hc.2, by omega⟩
-    · cases h
-
-/-- Beispiel zu den Sätzen: Kontrollsechstel 1 000 Euro, 1 500 Euro fest versteuert: 500 Euro nach Abs 10 (Rest 1 000 Euro); 700 Euro fest versteuert und Abs-10-Bezüge: 300 Euro nach Abs 1. -/
+/-- Beispiel zu den Sätzen: Kontrollsechstel 1 000 Euro, 1 500 Euro fest versteuert: 500 Euro nach Abs 10 (Rest 1 000 Euro); 700 Euro fest versteuert und 400 Euro Abs-10-Bezüge: 300 Euro nach Abs 1. -/
 example :
     aufrollung 100000 150000 0 keineAusnahme = .nachAbs10 50000 ∧
-    aufrollung 100000 70000 5000 keineAusnahme = .nachAbs1 30000 ∧
+    aufrollung 100000 70000 40000 keineAusnahme = .nachAbs1 30000 ∧
     aufrollung 100000 70000 0 keineAusnahme = .keinePflichtNachAbs4a := by decide
 
 /-! ## Bezüge für das Vorjahr (§ 77 Abs 5) -/

@@ -33,12 +33,4 @@ theorem frage_antrag_zweitfolgendes_jahr :
   ⟨fun kj d hm ht => antragRechtzeitig_gdw_jahr kj d hm ht, by decide,
    (antragRechtzeitigW_beispiel_2026).2.2.2.2.2, (antragRechtzeitigW_beispiel_2026).2.2.1⟩
 
-/-- **Frage:** Beim Jahresausgleich werden Werbungskosten durch das Finanzamt und Kirchenbeiträge durch den Arbeitgeber abgezogen. Macht es für den Betrag einen Unterschied, wer was abzieht?
-**Antwort:** Nein, in der Rechenform des Modells nicht (wer abzieht, regelt der Text; es ändert die Summe nicht): Jeder Posten wird genau einer Stelle zugeordnet, und der Unterschiedsbetrag ist der Arbeitslohn abzüglich der Summe aller Posten, gleich welche Stelle sie abzieht (§ 73 Abs 2). Beispiel:
-100 000 S Arbeitslohn, 3 000 S Werbungskosten und 500 S Kirchenbeiträge ergeben 96 500 S. -/
-theorem frage_wer_kuerzt :
-    (∀ (lohn : Nat) (l : List (Kuerzung × Nat)), unterschiedsbetrag lohn l = lohn - (l.map (·.2)).sum) ∧
-    unterschiedsbetrag 100000 [(.werbungskosten, 3000), (.kirchenbeitraege, 500)] = 96500 :=
-  ⟨unterschiedsbetrag_eq, by decide⟩
-
 end AustrianLawLean.Fragen.JahresausgleichAllaussagen

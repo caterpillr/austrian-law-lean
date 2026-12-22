@@ -59,7 +59,7 @@ Von Hand am 21. Dezember 2026 (`tools/mutiere.py` prüft mit `--saetze-in` zuers
 
 ## Nicht modelliert
 
-* Der Vergleich der beiden Lesarten der Sperre (Ende am Tag vor dem oder am Jahrestag) als Satz; die Aufbewahrung (Beginn der Frist) und die Verweise auf andere Teile des Gesetzes (`UStG.Sonderregelungen`, „Nicht modelliert“).
+* Der Vergleich der beiden Lesarten der Sperre (Ende am Tag vor dem oder am Jahrestag) als Satz; die Aufbewahrung (Beginn der Frist) und die Verweise auf andere Teile des Gesetzes (`UStG.Sonderregelungen`, ‚Nicht modelliert‘).
 * Verschiebung der Fristen auf einen Werktag: die Bestimmungen nennen keine.
 
 Keine Rechtsauskunft. Siehe README.
@@ -294,7 +294,8 @@ theorem plusMonate_ok_sonder (b : Datum) (m : Nat) (hb : b.gueltig = true) (h2 :
     (plusMonate b m).gueltig = true ∧ 2000 ≤ (plusMonate b m).jahr :=
   ⟨(plusMonate_klemmt b m hb).1, by simp only [plusMonate]; omega⟩
 
-/-- Die Sperre (`Sonderregelungen.gesperrt`) gilt genau, solange die Tageszahl des Tages vor der Tageszahl des zweiten Jahrestags (`plusJahre _ 2`, Klemmregel) liegt (für gültige Daten ab 2000; ausgewiesen: Übersetzung von `Datum.lt` in Tageszahlen). -/
+/-- Die Sperre (`Sonderregelungen.gesperrt`) gilt genau, solange die Tageszahl des Tages vor der Tageszahl des zweiten Jahrestags (`plusJahre _ 2`, Klemmregel) liegt (für gültige Daten ab 2000; ausgewiesen: Übersetzung von `Datum.lt` in Tageszahlen). 
+    **Ohne Untergrenze:** `gesperrt` gibt auch für Tage vor der Wirksamkeit `true`, obwohl der Text ‚zwei Jahre ab Wirksamkeit‘ sagt; `sperre_laenge` betrachtet erst die Tage ab der Wirksamkeit. -/
 theorem gesperrt_gdw (w h : Datum) (hw : w.gueltig = true) (hwj : 2000 ≤ w.jahr)
     (hh : h.gueltig = true) (hhj : 2000 ≤ h.jahr) :
     gesperrt w h = true ↔ toTag h < toTag (plusJahre w 2) := by
@@ -400,7 +401,7 @@ theorem vertretersperre_eigenschaften (w : Datum) (hw : w.gueltig = true) :
     simp only [vertreterGesperrtBis, monatsletzter, toTag]
     omega
 
-/-- **Ein Ausschluss ohne Änderung des Ortes wirkt nie am Tag der Übermittlung, für jedes gültige Datum:** Die Wirkung liegt nach § 25a Abs 9 und § 25b Abs 7 Z 1 stets nach dem Tag der Übermittlung (am Quartals- bzw. Monatsersten; nur § 25b Abs 7 Z 1 lit d am Folgetag, Satz 3). Bei einer Änderung des Ortes gilt der Tag der Änderung; das Modell lässt sie vorgehen, auch bei lit d, wo Satz 2 und Satz 3 kollidieren können (Lesart, Annahme: Satz 2 geht vor), und nimmt den Tag als Eingabe. Der dritte Teil (`some d`) ist ausgewiesen (Entfaltung der Definition). -/
+/-- **Ein Ausschluss ohne Änderung des Ortes wirkt nie am Tag der Übermittlung, für jedes gültige Datum:** Die Wirkung liegt nach § 25a Abs 9 und § 25b Abs 7 Z 1 stets nach dem Tag der Übermittlung (am Quartals- bzw. Monatsersten; nur § 25b Abs 7 Z 1 lit d am Folgetag, Satz 3). Geht der Ausschluss auf eine im Text genannte Änderung des Ortes zurück (§ 25a Abs 9: Verlegung ins Gemeinschaftsgebiet oder Betriebsstätte dort; § 25b Abs 7 Z 1 nennt eigene Fälle), gilt der Tag der Änderung; das Modell lässt sie vorgehen, auch bei lit d, wo Satz 2 und Satz 3 kollidieren können (Lesart, Annahme: Satz 2 geht vor), und nimmt den Tag als Eingabe. Der dritte Teil (`some d`) ist ausgewiesen (Entfaltung der Definition). -/
 theorem ausschluss_wirkt_spaeter (u : Datum) (hu : u.gueltig = true) :
     Datum.lt u (ausschlussWirkung25a u none) = true ∧
     Datum.lt u (ausschlussWirkung25b false u none) = true ∧

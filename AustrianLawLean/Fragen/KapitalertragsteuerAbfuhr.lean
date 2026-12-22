@@ -37,11 +37,4 @@ theorem frage_lit_d_gegen_101 :
     abfuhrTermin .uebrigeUeberlassung ⟨2026, 11, 3⟩ = some ⟨2027, 1, 15⟩ ∧
     AustrianLawLean.EStG.Abzugsteuer.abfuhrMonat 2026 11 = (2026, 12) := by decide +kernel
 
-/-- **Frage:** Die Jahressteuer auf Zinsen aus Spareinlagen beträgt 787,50 Euro. Bleibt neben der Vorauszahlung am 15. Dezember immer noch etwas für den 30. September des Folgejahres? **Antwort:** Ja im Modell:
-    Vorauszahlung 708,75 Euro, Rest 78,75 Euro. Bei jeder positiven Jahressteuer bleibt mindestens ein Cent (`rest_positiv`); das gilt unter zwei Annahmen zugleich: Der Rest wird als Jahressteuer minus Vorauszahlung gerechnet (`restzahlung`), und die Vorauszahlung wird auf ganze Cent abgerundet (der
-    Text sagt dazu nichts: bei Aufrundung wäre der Rest bei einem Cent Jahressteuer null). -/
-theorem frage_rest_bleibt :
-    vorauszahlung 78750 = 70875 ∧ restzahlung 78750 = 7875 ∧ (∀ s : Nat, 0 < s → 1 ≤ restzahlung s) :=
-  ⟨by decide, by decide, fun s h => (rest_positiv s h).2⟩
-
 end AustrianLawLean.Fragen.KapitalertragsteuerAbfuhr

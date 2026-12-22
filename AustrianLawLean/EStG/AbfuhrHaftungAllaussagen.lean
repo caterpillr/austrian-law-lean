@@ -20,7 +20,7 @@ Was `EStG.AbfuhrHaftung` an Einzelwerten zeigt und dieses Modul für alle Eingab
   einen Cent (`hoechstbetrag_teilung`); `haftungEntfaellt` und `haftungGeltendMachbar` liefern nie `.nein` (`haftung_entfaellt_gdw`, `haftung_geltend_machbar_gdw`); die
   Aufteilung der Haftungsbeträge verliert keinen Cent (`aufteilung_erhaelt_betrag`) und die Verrechnung ebenso (`lohnabgaben_verrechnung_summe`).
 
-**Lesarten und Annahmen:** (0) Die Zählweise der Betriebsstätte (§ 81) rechnet beide Tage mit (`plusMonate von 1 ≤ bis`; ob der letzte Tag mitzählt, sagt der Text nicht, siehe `Spannungen` in `EStG.AbfuhrHaftung`): 1. 2. bis 1. 3. 2027 ist im Modell „mehr als ein Monat“, zählte der letzte Tag nicht mit, wäre es genau ein Monat. (0b) Die Rundung der Aufteilung nach § 82a Abs 5 (80 und 20 vH) sagt der Text nicht; das Modell rundet den ASVG-Anteil ab, der Rest geht an die Lohnsteuer (beim Aufrunden wäre ihr Anteil bei 1 001 Cent 200 statt 201). (1) Das Abrunden des Höchstbetrags auf ganze Cent ist die Lesart von `EStG.AbfuhrHaftung.haftungsHoechstbetragCent` (der Text nennt keine Rundung;
+**Lesarten und Annahmen:** (0) Die Zählweise der Betriebsstätte (§ 81) rechnet beide Tage mit (`plusMonate von 1 ≤ bis`; ob der letzte Tag mitzählt, sagt der Text nicht, siehe `Spannungen` in `EStG.AbfuhrHaftung`): 1. 2. bis 1. 3. 2027 ist im Modell ‚mehr als ein Monat‘, zählte der letzte Tag nicht mit, wäre es genau ein Monat. (0b) Die Rundung der Aufteilung nach § 82a Abs 5 (80 und 20 vH) sagt der Text nicht; das Modell rundet den ASVG-Anteil ab, der Rest geht an die Lohnsteuer (beim Aufrunden wäre ihr Anteil bei 1 001 Cent 200 statt 201). (1) Das Abrunden des Höchstbetrags auf ganze Cent ist die Lesart von `EStG.AbfuhrHaftung.haftungsHoechstbetragCent` (der Text nennt keine Rundung;
 `hoechstbetrag_rundung_scharf` zeigt, wie weit sie reicht). (2) Die Datumsätze gelten für gültige Daten ab dem Jahr 2000 (Tageszählung der Grundlagen). (3) Eine Verschiebung der Fälligkeit
 bei Samstag, Sonntag oder Feiertag ist nicht modelliert (siehe `EStG.AbfuhrHaftung`); die Sätze zur Fälligkeit gelten für den rechnerischen Tag.
 
@@ -32,7 +32,7 @@ Rechtsprechung: keine eigene; die Sätze betreffen den Wortlaut (die Rechtssätz
   im rechnerischen Sinn (ohne Verschiebung bei freien Tagen); die Fälligkeitstage aufeinanderfolgender Monate stehen in strenger Reihenfolge.
 * **Die Abfuhr ist nie vor der Auszahlung fällig (`einbehaltungsmonat_faelligkeit_nicht_vor_zahlung`; Auszahlung ab 2000, Monat 1 bis 12, rechnerischer Tag).** Auch wenn ein regelmäßiger Bezug für den Vormonat in den Vormonat gezogen wird, endet
   die Abfuhrfrist am 15. des Zahlungsmonats, also nicht vor einer Auszahlung bis zum 15.
-* **Haftbarmachung: ‚feststehend schlägt offen‘ für alle Eingaben (`haftbar_machen_faelle`).** Ohne erfolglose Erinnerung ist das Ergebnis des Modells `nein` (die Pflicht nach Abs 3 tritt nicht ein; ob eine Inanspruchnahme auf anderem Weg offen bleibt, sagt Abs 3 nicht und führt das Modell nicht), gleich wie offen die Wertung
+* **Haftbarmachung: ‚feststehend schlägt offen‘ für alle Eingaben (`haftbar_machen_faelle`; Lesart: die Erinnerung gehört zu beiden Fällen).** Ohne erfolglose Erinnerung ist das Ergebnis des Modells `nein` (die Pflicht nach Abs 3 tritt nicht ein; ob eine Inanspruchnahme auf anderem Weg offen bleibt, sagt Abs 3 nicht und führt das Modell nicht), gleich wie offen die Wertung
   „auffallend gering“ ist; bei unterbleibender Abfuhr und erfolgloser Erinnerung ist es `ja`.
 * **Höchstbetrag der Haftung des Auftraggebers: monoton, im Modell um weniger als einen Cent abgerundet, bei Teilung des Werklohns höchstens ein Cent Unterschied
   (`hoechstbetrag_rundung_scharf`, `hoechstbetrag_teilung`; Annahme: Abrunden ist die Lesart des Modells).** Die Haftung selbst ist nie höher als die Abgaben und nie höher als
@@ -208,7 +208,8 @@ example : abfuhrVorjahresbezug 2027 ⟨2027, 1, 16⟩ true = some ⟨2027, 2, 15
 /-! ## Haftbarmachung (§ 79 Abs 3) -/
 
 /-- **Feststehend schlägt offen, für alle Eingaben (die drei Fälle, zusammen alle Eingaben; keine Äquivalenz, ausgewiesen als Tabelle von `haftbarMachen`).** Ohne erfolglose Erinnerung ist das Ergebnis `nein`, gleich wie die Wertung „auffallend gering“ ausfällt; mit
-    erfolgloser Erinnerung und unterbleibender Abfuhr ist es `ja`, gleich wie die Wertung ausfällt; sonst hängt es allein an der Wertung. -/
+    erfolgloser Erinnerung und unterbleibender Abfuhr ist es `ja`, gleich wie die Wertung ausfällt; sonst hängt es allein an der Wertung.
+    **Lesart des Ausgangsmoduls:** Die erfolglose Erinnerung gehört zu beiden Fällen; liest man sie nur zur auffallend geringen Abfuhr, käme es bei unterbliebener Abfuhr auf sie nicht an. -/
 theorem haftbar_machen_faelle (u : Bool) (g : Wertung) (e : Bool) :
     (e = false → haftbarMachen u g e = .nein) ∧ (e = true ∧ u = true → haftbarMachen u g e = .ja) ∧
     (e = true ∧ u = false → haftbarMachen u g e = g) := by
@@ -231,7 +232,7 @@ example : anmeldung false 1000 = .nichtAngefordert ∧ anmeldung true 0 = .nullm
 
 /-! ## Betriebsstätte (§ 81) -/
 
-/-- **Die Monatsschwelle in Tagen (im Modell zählen beide Tage mit, Lesart 0).** Für jede gültige Zeitspanne ab 2000: Liegt das Ende weniger als 28 Tage nach dem Beginn, ist die Anlage nicht „mehr als einen Monat“
+/-- **Die Monatsschwelle in Tagen (im Modell zählen beide Tage mit, Lesart 0).** Für jede gültige Zeitspanne ab 2000: Liegt das Ende weniger als 28 Tage nach dem Beginn, ist die Anlage nicht ‚mehr als einen Monat‘
     unterhalten; liegt es 31 Tage nach dem Beginn oder später, ist sie es immer. Dazwischen (28 bis 30 Tage Abstand) hängt es vom Monat ab (`Grundlagen.Datum`: die Monatsfrist ist 28 bis 31 Tage lang).
     Beispiel: 1. 2. 2027 bis 1. 3. 2027 (28 Tage Abstand): ja; 1. 1. 2027 bis 31. 1. 2027 (30 Tage Abstand): nein; 27 Tage Abstand (1. 2. bis 28. 2. 2027): nein; 31 Tage Abstand (1. 1. bis 1. 2. 2027): ja. -/
 theorem mehr_als_ein_monat_tage (von bis : Datum) (hv : von.gueltig = true) (hb : bis.gueltig = true)
@@ -336,8 +337,8 @@ theorem abfuhr_haftung_hoechstens (w : Nat) (l : Leistung) (b b' w' : Nat) (hb :
 example : haftungCent 100000 .bauleistung 3000 = 3000 ∧ haftungCent 100000 .bauleistung 9000 = 5000 ∧
     haftungCent 100000 .arbeitskraefteueberlassung 9000 = 8000 ∧ haftungCent 100000 .bauleistung 5000 = 5000 := by decide
 
-/-- Die Haftung umfasst eine Abgabe genau dann, wenn sie spätestens am Fälligkeitstag des Folgemonats fällig wird; was früher fällig war, ist erst recht umfasst
-    (nach unten abgeschlossen). Beispiel: Werklohn im November 2026: Abgabe fällig am 15. 12. 2026 umfasst, am 16. 12. nicht. -/
+/-- Nach unten abgeschlossen: Umfasst das Modell eine Abgabe mit Fälligkeit `f`, umfasst es auch jede früher fällige (Lesart des Ausgangsmoduls: Abs 2 nennt nur das Ende ‚bis zum 15. Tag nach Ablauf des
+    Kalendermonats‘; ob lange vor der Zahlung fällige Rückstände erfasst sind, ist nicht geprüft). Beispiel: Werklohn im November 2026: Abgabe fällig am 15. 12. 2026 umfasst, am 16. 12. nicht. -/
 theorem haftung_umfasst_abwaerts (j m : Nat) (f f' : Datum) (hle : Datum.le f' f = true) (h : haftungUmfasstAbgabe j m f = true) :
     haftungUmfasstAbgabe j m f' = true := by
   simp only [haftungUmfasstAbgabe, Datum.le, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at hle h ⊢
@@ -347,7 +348,8 @@ example : haftungUmfasstAbgabe 2026 11 ⟨2026, 12, 15⟩ = true ∧ haftungUmfa
     haftungUmfasstAbgabe 2026 11 ⟨2026, 12, 1⟩ = true := by decide
 
 /-- **Die Haftung entfällt oder nicht: nie ein feststehendes Nein.** Der Text nennt zwei Gründe (HFU-Liste, Überweisung des Haftungsbetrags gleichzeitig an das
-    Dienstleistungszentrum); fehlt beides, sagt er nicht, dass die Haftung bleibt. Daher ist das Ergebnis genau dann `ja`, wenn einer der Gründe feststeht, sonst `offen`, und nie `nein`.
+    Dienstleistungszentrum). Die Haftung selbst ordnet Abs 1 an; die Funktion des Ausgangsmoduls prüft nur die Ausnahmen und gibt `ja`, wenn einer der Gründe feststeht, sonst `offen`, nie `nein`.
+    Abs 3 erklärt außerdem die beiden letzten Sätze des § 67a Abs 3 ASVG für entsprechend anwendbar; sie sind hier nicht gelesen.
     Beispiel: ein Cent zu wenig überwiesen: `offen`. -/
 theorem haftung_entfaellt_gdw (hfu : Bool) (ue w : Nat) (l : Leistung) (g d : Bool) :
     (haftungEntfaellt hfu ue w l g d = .ja ↔ (hfu = true ∨ (ue = haftungsbetragZ2Cent w l ∧ g = true ∧ d = true))) ∧

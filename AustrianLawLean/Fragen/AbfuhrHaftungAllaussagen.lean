@@ -25,7 +25,7 @@ theorem frage_abfuhr_nie_vor_auszahlung :
 
 /-- **Frage:** Das Finanzamt hat mich wegen einer ausgebliebenen Lohnsteuerabfuhr erinnert, und ich habe daraufhin gezahlt. Muss es mich nach § 79 Abs 3 EStG trotzdem für den
 Rückstand haftbar machen?
-**Antwort:** Nein. Im Modell verlangt die Pflicht des Abs 3 („hat … haftbar zu machen, wenn …“), dass die besondere Erinnerung erfolglos blieb: Ist sie erfolgreich, tritt die Pflicht nach Abs 3
+**Antwort:** Nein, im Modell (Lesart: die Erinnerung gehört zu beiden Fällen, auch zur unterbliebenen Abfuhr; liest man sie nur zur auffallend geringen Abfuhr, käme es bei unterbliebener Abfuhr auf sie nicht an). Im Modell verlangt die Pflicht des Abs 3 („hat … haftbar zu machen, wenn …“), dass die besondere Erinnerung erfolglos blieb: Ist sie erfolgreich, tritt die Pflicht nach Abs 3
 nicht ein, gleich ob die Abfuhr zunächst unterblieb und gleich wie die Wertung „auffallend gering“ ausfällt. Ob eine Inanspruchnahme nach § 82 auf anderem Weg offen bleibt, sagt Abs 3 nicht
 und führt das Modell nicht. -/
 theorem frage_haftbarmachung_erinnerung_erfolgreich :
@@ -46,10 +46,11 @@ theorem frage_haftung_bauleistung_raten :
   ⟨fun a b l => hoechstbetrag_teilung a b l, by decide, by decide⟩
 
 /-- **Frage:** Ich bin Auftraggeber einer Bauleistung und habe gleichzeitig mit der Zahlung des Werklohns (Auftragssumme 1 000 Euro, gesamtes Entgelt) einen Haftungsbetrag von 49,99 Euro an das Dienstleistungszentrum
-bei der Österreichischen Gesundheitskasse überwiesen, einen Cent weniger als 5 % des Werklohns. Entfällt meine Haftung?
+bei der Österreichischen Gesundheitskasse überwiesen, einen Cent weniger als 5 % des Werklohns. Das beauftragte Unternehmen steht nicht in der HFU-Gesamtliste. Entfällt meine Haftung?
 **Antwort:** Offen. § 82a Abs 1 ordnet die Haftung an; Abs 3 nimmt sie aus, wenn das beauftragte Unternehmen in der HFU-Gesamtliste geführt wird oder der Haftungsbetrag gleichzeitig mit der Leistung an das
-Dienstleistungszentrum überwiesen wird. Mit einem Cent weniger ist diese zweite Ausnahme nicht erfüllt. Das Modell antwortet hier dennoch `offen` und nie `nein`: Das ist eine Lesart des Ausgangsmoduls `AbfuhrHaftung`,
-dessen Funktion nur die Ausnahme prüft, nicht die Haftung dem Grunde nach. Beispiel: Auftragssumme (gesamtes Entgelt) 100 000 Cent, 4 999 Cent überwiesen. -/
+Dienstleistungszentrum überwiesen wird. Mit einem Cent weniger ist der volle Haftungsbetrag nicht überwiesen. Abs 3 erklärt außerdem die beiden letzten Sätze des § 67a Abs 3 ASVG für entsprechend
+anwendbar; sie sind hier nicht gelesen, und ob eine zu geringe Überweisung die Haftung vermindert, ist nicht geprüft. Das Modell antwortet `offen` und nie `nein`: Die Funktion des Ausgangsmoduls
+`AbfuhrHaftung` prüft nur die Ausnahmen, nicht die Haftung dem Grunde nach. Beispiel: Auftragssumme (gesamtes Entgelt) 100 000 Cent, 4 999 Cent überwiesen. -/
 theorem frage_haftung_entfaellt_ein_cent_weniger :
     haftungEntfaellt false 4999 100000 .bauleistung true true = .offen ∧
     (∀ (hfu : Bool) (ue w : Nat) (l : Leistung) (g d : Bool), haftungEntfaellt hfu ue w l g d ≠ .nein) :=
