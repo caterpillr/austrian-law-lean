@@ -1,3 +1,5 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 /-!
 # Energieabgaben: gemeinsame Bausteine (Einheit Millicent, Rundung nach § 204 BAO, Tatbestände, Fälligkeit, Antragsfrist)
 
@@ -15,6 +17,10 @@ Modulen `ElAbgG.Abgabe` (§ 1, § 3, § 5 ElAbgG), `ErdgasAbgG.Abgabe` (§ 1, §
   ist auf volle Cent abzurunden oder aufzurunden. Hiebei sind Beträge unter 0,5 Cent abzurunden, Beträge ab 0,5 Cent aufzurunden.“
   und „Für die Selbstberechnung von Abgaben (§ 201) gilt Abs. 1 sinngemäß.“
 
+* **§ 108 Abs 3 BAO** (`NOR12043881`): „Beginn und Lauf einer Frist werden durch Samstage, Sonntage oder Feiertage nicht behindert. Fällt das Ende einer Frist auf einen
+  Samstag, Sonntag, gesetzlichen Feiertag, Karfreitag oder 24. Dezember, so ist der nächste Tag, der nicht einer der vorgenannten Tage ist, als letzter Tag der Frist
+  anzusehen.“
+
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
@@ -22,12 +28,20 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine eigene. Zu den Energieabgaben im Einzelnen siehe die Köpfe der Module (die Rechtsprechung zu § 204 BAO wurde hier nicht
 abgefragt, weil das Modul nur die Rechenregel des Wortlauts nachbildet).
 
+**Antragsfrist, Stand der Suche (Issue #1167, 22. 12. 2026):** Zur Frage, ob § 108 Abs 3 BAO die materiellrechtliche Antragsfrist „bei sonstigem Verlust des Anspruchs“
+verlängert, wurde keine Entscheidung gefunden: VwGH-Volltextsuche ‚§ 108 Abs 3 BAO materiell‘ (26 Treffer, die zehn neuesten gespeichert und auf „108“ durchsucht),
+‚Energieabgabenvergütung Frist‘ (13 Treffer) und ‚ElAbgG‘ (2 Treffer); die Normsuche ‚BAO §108‘ liefert beim VwGH nichts, das Bundesfinanzgericht wurde nicht abgefragt. `ElAbgG.Jahresabrechnung.bahnAntragsendeEffektiv` (Bahnstrom, § 5 Abs 8 ElAbgG) nimmt die Verlängerung dagegen als
+ausgewiesene Annahme an; `antragRechtzeitigLesarten` lässt sie offen.
+
 ## Befunde
 
 * **Die Rundung nach § 204 BAO ist kaufmännisch (`inCentGerundet_zwischen`):** Ab einem halben Cent wird aufgerundet. Sie gilt für
   den selbstberechneten Abgabenbetrag (die Summe), nicht für den Posten einer einzelnen Rechnung; das Modell rechnet daher intern
   in **Millicent** (1 Cent sind 1 000 Millicent, also 0,00001 Euro), weil alle Sätze der Energieabgaben (0,0082 Euro je kWh,
   0,01196 Euro je m³ …) auf ganze Millicent lauten, und rundet nur beim Übergang zu Cent.
+* **Ein Antrag zum 31. Dezember auf freiem Tag (`antrag_lesarten_sonntag_2028`):** Verwendung 2027: Der 31. Dezember 2028 ist ein Sonntag. Ob der Antrag am 2. Jänner 2029
+  noch rechtzeitig ist, ist im Modell `offen`. Für die Verlängerung spricht der Wortlaut des § 108 Abs 3 BAO, der das Ende „einer Frist“ erfasst; ob er auch eine Frist
+  mit Anspruchsverlust erfasst, ist nicht entschieden (Stand der Suche oben).
 * **Die Abgabe wird erst am 15. des zweitfolgenden Kalendermonats fällig (`faelligkeit_dezember`):** Für Dezember 2026 am
   15. Februar 2027.
 
@@ -42,7 +56,7 @@ abgefragt, weil das Modul nur die Rechenregel des Wortlauts nachbildet).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 204 BAO, § 5 ElAbgG, § 6 ErdgasAbgG (gemeinsame Grundlagen der Energieabgaben: Millicent, Rundung, Fälligkeit, Tatbestände, Schuldner) | `inCentGerundet_zwischen`, `gerundet_gegen_abgerundet`, `faelligkeit_dezember`, `antrag_frist`, `lieferung_an_endverbraucher`, `lieferung_ohne_tatbestand`, `verbrauch_tatbestand`
+-- Modultabelle: § 204 BAO, § 5 ElAbgG, § 6 ErdgasAbgG (gemeinsame Grundlagen der Energieabgaben: Millicent, Rundung, Fälligkeit, Tatbestände, Schuldner) | `inCentGerundet_zwischen`, `gerundet_gegen_abgerundet`, `faelligkeit_dezember`, `antrag_frist`, `antrag_lesarten_sonntag_2028`, `lieferung_an_endverbraucher`, `lieferung_ohne_tatbestand`, `verbrauch_tatbestand`
 
 namespace AustrianLawLean.Energieabgaben.Gemeinsam
 
@@ -83,8 +97,61 @@ def faelligkeit (z : Zeitpunkt) : Zeitpunkt :=
 
 /-- § 5 Abs 8 ElAbgG und § 6 Abs 6 ErdgasAbgG: Anträge auf Vergütung sind „bei sonstigem Verlust des Anspruchs bis zum Ablauf
     des auf die Verwendung folgenden Kalenderjahrs“ zu stellen. `verwendungsjahr` ist das Jahr der Verwendung, `antragsjahr`
-    das Jahr, in dem der Antrag gestellt wird. -/
+    das Jahr, in dem der Antrag gestellt wird. **Nur Jahreszahlen:** Ein freier 31. Dezember bleibt unberücksichtigt; dafür `antragRechtzeitigLesarten`. -/
 def antragRechtzeitig (verwendungsjahr antragsjahr : Nat) : Bool := decide (antragsjahr ≤ verwendungsjahr + 1)
+
+/-- Das Fristende der Antragsfrist mit Kalender (§ 5 Abs 8 ElAbgG, § 6 Abs 6 ErdgasAbgG): Das rechnerische Ende ist der 31. Dezember des auf die Verwendung
+    folgenden Kalenderjahrs; die Fristfunktion `f` (Eingabe) sagt, ob und wie es auf einen freien Tag rückt. Ob § 108 Abs 3 BAO (`.handlung Regel.avg33`: dieselben
+    freien Tage) oder Art 5 EuFrÜb (`.handlung Regel.art5`) die Frist erfasst, ist offene Lesart; `.handlung Regel.keine` rechnet ohne Verschiebung.
+    Kalender: Feiertage nach § 7 ARG, Karfreitag offen (`Grundlagen.Fristende.argKalender`). -/
+def antragEnde (f : Grundlagen.Fristende.Fristfunktion) (verwendungsjahr : Nat) : Grundlagen.Fristende.Ende :=
+  f.ende (Grundlagen.Fristende.argKalender .offen) (Grundlagen.Datum.toTag ⟨verwendungsjahr + 1, 12, 31⟩)
+
+/-- Der Antrag am Tag `tag` gegen das Fristende `antragEnde` (`ja`, `nein`, bei offenem Karfreitag auch `offen`). -/
+def antragRechtzeitigAm (f : Grundlagen.Fristende.Fristfunktion) (verwendungsjahr : Nat) (tag : Grundlagen.Datum) : Grundlagen.Wertung.Wertung :=
+  (antragEnde f verwendungsjahr).rechtzeitig tag.toTag
+
+/-- Ob der Antrag am Tag `tag` rechtzeitig ist, wenn offen ist, ob § 108 Abs 3 BAO die Frist verlängert: `ja` bis zum 31. Dezember des Folgejahres, `nein` nach dem
+    nach § 108 Abs 3 BAO verschobenen Ende, dazwischen `offen`. Ein nach Art 5 EuFrÜb berechnetes Ende liegt nie außerhalb dieser Spanne
+    (`Grundlagen.Fristende.ende_art5_le_avg33`; `avg33` hat dieselben freien Tage wie § 108 Abs 3 BAO). -/
+def antragRechtzeitigLesarten (verwendungsjahr : Nat) (tag : Grundlagen.Datum) : Grundlagen.Wertung.Wertung :=
+  (Grundlagen.Fristende.Ende.aus (Grundlagen.Datum.toTag ⟨verwendungsjahr + 1, 12, 31⟩)
+    (antragEnde (.handlung .avg33) verwendungsjahr).spaet).rechtzeitig tag.toTag
+
+/-- **Sicher rechtzeitig genau bis zum 31. Dezember** des auf die Verwendung folgenden Jahres, für jedes Verwendungsjahr und jeden Tag des Antrags. -/
+theorem antrag_lesarten_ja_gdw (j : Nat) (tag : Grundlagen.Datum) :
+    antragRechtzeitigLesarten j tag = .ja ↔ tag.toTag ≤ Grundlagen.Datum.toTag ⟨j + 1, 12, 31⟩ := by
+  unfold antragRechtzeitigLesarten
+  constructor
+  · intro h
+    have := Grundlagen.Fristende.le_frueh_of_rechtzeitig_ja _ _ h
+    rwa [Grundlagen.Fristende.aus_frueh] at this
+  · intro h
+    exact Grundlagen.Fristende.rechtzeitig_ja_wenn_le_frueh _ _ (by rw [Grundlagen.Fristende.aus_frueh]; exact h)
+
+/-- **Sicher verspätet genau nach dem nach § 108 Abs 3 BAO verschobenen Ende** (spätestes Ende, Karfreitag eingerechnet), für jedes Verwendungsjahr und jeden Tag. -/
+theorem antrag_lesarten_nein_gdw (j : Nat) (tag : Grundlagen.Datum) :
+    antragRechtzeitigLesarten j tag = .nein ↔ (antragEnde (.handlung .avg33) j).spaet < tag.toTag := by
+  unfold antragRechtzeitigLesarten
+  constructor
+  · intro h
+    have := Grundlagen.Fristende.spaet_lt_of_rechtzeitig_nein _ _ h
+    rwa [Grundlagen.Fristende.aus_spaet] at this
+  · intro h
+    refine Grundlagen.Fristende.rechtzeitig_nein_wenn_spaet_lt _ _ ?_ (by rw [Grundlagen.Fristende.aus_spaet]; exact h)
+    rw [Grundlagen.Fristende.aus_frueh, Grundlagen.Fristende.aus_spaet]
+    show _ ≤ (Grundlagen.Fristende.Regel.avg33.ende (Grundlagen.Fristende.argKalender .offen) (Grundlagen.Datum.toTag ⟨j + 1, 12, 31⟩)).spaet
+    exact Nat.le_trans (Grundlagen.Fristende.ende_frueh_nie_frueher _ _ _) (Grundlagen.Fristende.ende_frueh_le_spaet _ _ _)
+
+/-- Beispiel (Issue #1167): Verwendung 2027, 31. Dezember 2028 ist ein Sonntag, der 1. Jänner Neujahr. Am 31. Dezember `ja`, am 2. Jänner 2029 `offen`, am 3. Jänner `nein`.
+    Verwendung 2026 (31. Dezember 2027 ist ein Freitag): am 1. Jänner 2028 `nein`, ohne `offen`. -/
+theorem antrag_lesarten_sonntag_2028 :
+    antragRechtzeitigLesarten 2027 ⟨2028, 12, 31⟩ = .ja ∧
+    antragRechtzeitigLesarten 2027 ⟨2029, 1, 2⟩ = .offen ∧
+    antragRechtzeitigLesarten 2027 ⟨2029, 1, 3⟩ = .nein ∧
+    antragRechtzeitigLesarten 2026 ⟨2027, 12, 31⟩ = .ja ∧
+    antragRechtzeitigLesarten 2026 ⟨2028, 1, 1⟩ = .nein := by
+  decide +kernel
 
 /-- Die steuerbaren Vorgänge (§ 1 Abs 1 Z 1 und 2 ElAbgG, ErdgasAbgG, KohleAbgG): die Lieferung im Steuergebiet oder der
     Verbrauch. -/

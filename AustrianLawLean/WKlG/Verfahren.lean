@@ -1,5 +1,6 @@
 import AustrianLawLean.WKlG.Bebauung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Wiener Kleingartengesetz 1996: Baubewilligung durch Vorlage, Untersagung, Einwendungen, Fristen (§§ 4, 7, 8, 11)
@@ -93,14 +94,17 @@ Abfrage beim VwGH (`ris.py judikatur "KlGG Wr 1996 §8" --gericht Vwgh --text`, 
 * § 4 Abs 3 Satz 2 (Verlängerung des Beschlusses) und § 7 Abs 3 Satz 4 (Widerruf der Stellplatzbewilligung),
   § 8 Abs 7 (Zustellung bei Unzustellbarkeit), § 8 Abs 8 Satz 4 und 5 (nachträgliche Bewilligung: Frist ab Kenntnis der
   Nachbarn), § 8 Abs 10 Satz 2 (Rechtslage im Zeitpunkt der Vorlage), § 70a Abs 11 BO für Wien, §§ 9, 10.
-* Ob § 33 Abs 2 AVG (Verschiebung auf den nächsten Werktag) für die Fristen des § 8 Abs 6, 8 und 13 gilt: Das Modell rechnet
-  das kalendarische Ende (`Grundlagen.Datum.plusMonate`, Klemmregel) und verschiebt nicht (**Lesart**).
+* Ob § 33 Abs 2 AVG (Verschiebung auf den nächsten Werktag) für die Fristen des § 8 Abs 6, 8 und 13 gilt, ist offen (Issue #1059). `untersagungsfristEnde`, `einwendungsfristEnde` und
+  `ausgang` rechnen das kalendarische Ende ohne Verschiebung (**Lesart**); `untersagungRechtzeitigW`, `einwendungRechtzeitigW` und `ausgangNachLesarten` rechnen beide Lesarten und geben
+  `offen` bzw. `none`, wo sie verschieden ausgehen (Issue #1173). **Stand der Suche (22. 12. 2026):** VwGH-Volltextsuchen ‚Untersagungsfrist‘ (92 Treffer, die zehn neuesten gelesen:
+  Oö., Tiroler, Wiener und NÖ Bauordnung, Salzburger Ortsbildschutz, keiner zum WKlG), ‚Untersagungsfrist Samstag‘ (2 Treffer) und ‚§ 33 Abs 2 AVG Samstag‘ (158 Treffer, nicht ausgewertet):
+  keine Entscheidung zur Verschiebung der Untersagungsfrist gefunden. Auch eine Verlängerung nach Art 5 EuFrÜb liegt in der Spanne der beiden Lesarten (`Grundlagen.Fristende.ende_art5_le_avg33`).
 * Rechtskraft und Rechtsmittel (§ 21 Abs 2); der Ausgang nimmt eine rechtskräftige Untersagung oder Versagung als Eingabe.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 4, 7, 8, 11 Wiener Kleingartengesetz 1996, VwGH 2009/05/0006, 2006/05/0265, 2008/05/0024 | `einwendungsfrist_nicht_frueher`, `bewilligungsfrei_aber_unzulaessig`, `ausgang_grenzen`
+-- Modultabelle: §§ 4, 7, 8, 11 Wiener Kleingartengesetz 1996, VwGH 2009/05/0006, 2006/05/0265, 2008/05/0024 | `einwendungsfrist_nicht_frueher`, `bewilligungsfrei_aber_unzulaessig`, `ausgang_grenzen`, `untersagung_samstag`, `ausgang_samstag`
 
 namespace AustrianLawLean.WKlG.Verfahren
 
@@ -220,21 +224,25 @@ example : untersagungsfristEnde ⟨2027, 3, 15⟩ = ⟨2027, 6, 15⟩ ∧ einwen
     toTag (untersagungsfristEnde ⟨2027, 3, 15⟩) ≤ toTag (einwendungsfristEnde ⟨2027, 4, 1⟩) := by
   decide
 
+/-- `einreichungWirksam` mit einer Verschiebung `s` des letzten Tages jeder der beiden Zweijahresfristen (`id`: keine Verschiebung). -/
+def einreichungWirksamMit (s : Datum → Datum) (vorlage stichtag : Datum) (baubeginn vollendung : Option Datum) : Bool :=
+  -- Ereignisse nach dem `stichtag` sind an diesem Tag noch nicht eingetreten.
+  let baubeginn := baubeginn.filter (fun b => le b stichtag)
+  let vollendung := vollendung.filter (fun v => le v stichtag)
+  match baubeginn with
+  | none => le stichtag (s (plusJahre vorlage 2))
+  | some b =>
+    le b (s (plusJahre vorlage 2)) &&
+      (match vollendung with
+       | none => le stichtag (s (plusJahre b 2))
+       | some v => le v (s (plusJahre b 2)))
+
 /-- § 8 Abs 13: Die Einreichung bleibt wirksam, solange (am `stichtag`) nicht feststeht, dass binnen zwei Jahren ab der
     Vorlage nicht begonnen oder binnen zwei Jahren ab Baubeginn nicht vollendet wurde. `baubeginn`, `vollendung`: Tag des
     Ereignisses, `none`, wenn es (noch) nicht eingetreten ist. **Lesart:** „binnen zwei Jahren“ endet am gleichnamigen Tag
     (`plusJahre`). -/
 def einreichungWirksam (vorlage stichtag : Datum) (baubeginn vollendung : Option Datum) : Bool :=
-  -- Ereignisse nach dem `stichtag` sind an diesem Tag noch nicht eingetreten.
-  let baubeginn := baubeginn.filter (fun b => le b stichtag)
-  let vollendung := vollendung.filter (fun v => le v stichtag)
-  match baubeginn with
-  | none => le stichtag (plusJahre vorlage 2)
-  | some b =>
-    le b (plusJahre vorlage 2) &&
-      (match vollendung with
-       | none => le stichtag (plusJahre b 2)
-       | some v => le v (plusJahre b 2))
+  einreichungWirksamMit id vorlage stichtag baubeginn vollendung
 
 /-- Grenzen des § 8 Abs 13 beidseitig: Vorlage 15. 3. 2027; Beginn am 15. 3. 2029 noch rechtzeitig, am 16. 3. 2029 nicht;
     ohne Beginn ist die Einreichung am 15. 3. 2029 noch wirksam, am 16. 3. 2029 nicht mehr; Beginn 1. 4. 2027, Vollendung am
@@ -304,6 +312,21 @@ inductive Ausgang
   | unwirksam
   deriving DecidableEq, Repr
 
+/-- `ausgang` mit je einer Verschiebung des letzten Tages für die Fristen des § 8 Abs 6 (`s6`), Abs 8 (`s8`) und Abs 13 (`s13`); `id`: keine Verschiebung. -/
+def ausgangMit (s6 s8 s13 : Datum → Datum) (e : Einreichung) (stichtag : Datum) : Ausgang :=
+  if e.untersagt then .untersagt
+  else if e.einwendungen = .versagung then .versagt
+  else if !e.zustimmungBeiVorlage
+      || (!e.zustimmungBeiFristende && !lt stichtag (s6 (untersagungsfristEnde e.vorlage))) then .unvollstaendig
+  else if !einreichungWirksamMit s13 e.vorlage stichtag e.baubeginn e.vollendung then .unwirksam
+  else match e.baubeginn with
+    | none => .schwebend
+    | some b =>
+      if e.einwendungen != .anhaengig && lt (s6 (untersagungsfristEnde e.vorlage)) stichtag
+          && lt (s8 (einwendungsfristEnde b)) stichtag then
+        (if e.kleingartenBewilligt then .giltAlsBewilligt else .giltAlsBewilligtNach71)
+      else .schwebend
+
 /-- Der Ausgang am `stichtag` (nach seinem Ende, gezählt in ganzen Tagen). **Lesart:** Das Fristende ist kalendarisch ohne Verschiebung
     gerechnet (`untersagungsfristEnde`, `plusMonate`); fällt es auf einen Samstag, Sonntag oder Feiertag, verschiebt das Modell es nicht
     (§ 33 Abs 2 AVG, siehe Kopf, „Nicht modelliert“). Reihenfolge: rechtskräftige Untersagung oder
@@ -318,18 +341,27 @@ inductive Ausgang
     die Beendigung des dreimonatigen Zeitraums an und sagt ‚jedenfalls‘ zu diesen Zeitpunkten; ob eine schon vorher
     zurückgezogene Zustimmung früher schadet, sagt er nicht, darum bis dahin `schwebend` und nicht schon `unvollstaendig`). -/
 def ausgang (e : Einreichung) (stichtag : Datum) : Ausgang :=
-  if e.untersagt then .untersagt
-  else if e.einwendungen = .versagung then .versagt
-  else if !e.zustimmungBeiVorlage
-      || (!e.zustimmungBeiFristende && !lt stichtag (untersagungsfristEnde e.vorlage)) then .unvollstaendig
-  else if !einreichungWirksam e.vorlage stichtag e.baubeginn e.vollendung then .unwirksam
-  else match e.baubeginn with
-    | none => .schwebend
-    | some b =>
-      if e.einwendungen != .anhaengig && lt (untersagungsfristEnde e.vorlage) stichtag
-          && lt (einwendungsfristEnde b) stichtag then
-        (if e.kleingartenBewilligt then .giltAlsBewilligt else .giltAlsBewilligtNach71)
-      else .schwebend
+  ausgangMit id id id e stichtag
+
+/-- Die zwei Lesarten zum letzten Tag einer Frist: ohne Verschiebung (`id`) oder nach § 33 Abs 2 AVG. -/
+def fristLesarten : List (Datum → Datum) := [id, Grundlagen.Fristende.fristendeAvg33]
+
+/-- Der Ausgang, wenn offen ist, ob § 33 Abs 2 AVG die Fristen des § 8 Abs 6, 8 und 13 verlängert (Issue #1059): je Frist beide Lesarten, also acht Rechnungen.
+    `some a`, wenn alle `a` ergeben; `none` (vom Modell nicht entschieden), wenn sie verschieden ausgehen. -/
+def ausgangNachLesarten (e : Einreichung) (stichtag : Datum) : Option Ausgang :=
+  if fristLesarten.all fun s6 => fristLesarten.all fun s8 => fristLesarten.all fun s13 =>
+      ausgangMit s6 s8 s13 e stichtag == ausgang e stichtag
+  then some (ausgang e stichtag) else none
+
+/-- § 8 Abs 6 bei offener Verschiebung: `ja` bis zum kalendarischen Ende, `nein` nach dem nach § 33 Abs 2 AVG verschobenen, dazwischen `offen`. -/
+def untersagungRechtzeitigW (vorlage zustellung : Datum) : Grundlagen.Wertung.Wertung :=
+  Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung (untersagungsfristEnde vorlage) zustellung
+
+/-- § 8 Abs 8 Satz 1 bei offener Verschiebung: Vor der Einreichung nie (`nein`); sonst wie `untersagungRechtzeitigW`, mit dem Ende der Einwendungsfrist. -/
+def einwendungRechtzeitigW (einreichung baubeginn einwendung : Datum) : Grundlagen.Wertung.Wertung :=
+  if le einreichung einwendung then
+    Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung (einwendungsfristEnde baubeginn) einwendung
+  else .nein
 
 /-- Eine Muster-Einreichung: Vorlage 15. 3. 2027, Zustimmung liegt vor, Baubeginn 1. 4. 2027, Vollendung 1. 10. 2027, keine
     Untersagung, keine Einwendung, bewilligter Kleingarten. -/
@@ -344,6 +376,78 @@ theorem ausgang_grenzen :
     ausgang mustereinreichung ⟨2027, 7, 2⟩ = .giltAlsBewilligt := by
   decide
 
+/-- **Fristende am Samstag (Issue #1173):** Vorlage am 19. 3. 2027, die Untersagungsfrist endet kalendarisch am Samstag, 19. 6. 2027, nach § 33 Abs 2 AVG am Montag, 21. 6.
+    Ein Untersagungsbescheid, der am 19. 6. zugestellt wird, ist rechtzeitig, am 21. 6. `offen`, am 22. 6. verspätet. -/
+theorem untersagung_samstag :
+    untersagungsfristEnde ⟨2027, 3, 19⟩ = ⟨2027, 6, 19⟩ ∧
+    Grundlagen.Fristende.fristendeAvg33 ⟨2027, 6, 19⟩ = ⟨2027, 6, 21⟩ ∧
+    untersagungRechtzeitigW ⟨2027, 3, 19⟩ ⟨2027, 6, 19⟩ = .ja ∧
+    untersagungRechtzeitigW ⟨2027, 3, 19⟩ ⟨2027, 6, 21⟩ = .offen ∧
+    untersagungRechtzeitigW ⟨2027, 3, 19⟩ ⟨2027, 6, 22⟩ = .nein := by
+  decide +kernel
+
+/-- Dieselbe Frist im Übergang von `schwebend` zu `unvollstaendig`: Fehlt bei Vorlage am 19. 3. 2027 die Zustimmung am Fristende, ist die Einreichung am 18. 6. noch `schwebend`, am 19. und
+    am 20. 6. hängt der Ausgang an der Verschiebung (`none`), am 21. 6. ist sie nach beiden Lesarten `unvollstaendig`. -/
+theorem ausgang_samstag :
+    let e := { mustereinreichung with vorlage := ⟨2027, 3, 19⟩, zustimmungBeiFristende := false }
+    ausgangNachLesarten e ⟨2027, 6, 18⟩ = some .schwebend ∧
+    ausgangNachLesarten e ⟨2027, 6, 19⟩ = none ∧
+    ausgangNachLesarten e ⟨2027, 6, 20⟩ = none ∧
+    ausgangNachLesarten e ⟨2027, 6, 21⟩ = some .unvollstaendig := by
+  decide +kernel
+
+/-- Die Einwendungsfrist ebenso: Baubeginn am 19. 3. 2027, kalendarisches Ende Samstag, 19. 6.; vor der Einreichung nie. -/
+example :
+    einwendungRechtzeitigW ⟨2027, 3, 15⟩ ⟨2027, 3, 19⟩ ⟨2027, 6, 19⟩ = .ja ∧
+    einwendungRechtzeitigW ⟨2027, 3, 15⟩ ⟨2027, 3, 19⟩ ⟨2027, 6, 21⟩ = .offen ∧
+    einwendungRechtzeitigW ⟨2027, 3, 15⟩ ⟨2027, 3, 19⟩ ⟨2027, 6, 22⟩ = .nein ∧
+    einwendungRechtzeitigW ⟨2027, 3, 15⟩ ⟨2027, 3, 19⟩ ⟨2027, 3, 14⟩ = .nein := by
+  decide +kernel
+
+/-- **Die offene Frage wirkt nur über freie Tage:** Verschiebt § 33 Abs 2 AVG keines der vier möglichen Fristenden (Untersagung, Einwendungen, die beiden Zweijahresfristen), so ist der Ausgang
+    an jedem Stichtag entschieden und gleich `ausgang`. -/
+theorem ausgangNachLesarten_werktage (e : Einreichung) (stichtag : Datum)
+    (h6 : Grundlagen.Fristende.fristendeAvg33 (untersagungsfristEnde e.vorlage) = untersagungsfristEnde e.vorlage)
+    (h13 : Grundlagen.Fristende.fristendeAvg33 (plusJahre e.vorlage 2) = plusJahre e.vorlage 2)
+    (h8 : ∀ b, e.baubeginn = some b → Grundlagen.Fristende.fristendeAvg33 (einwendungsfristEnde b) = einwendungsfristEnde b)
+    (h13b : ∀ b, e.baubeginn = some b → Grundlagen.Fristende.fristendeAvg33 (plusJahre b 2) = plusJahre b 2) :
+    ausgangNachLesarten e stichtag = some (ausgang e stichtag) := by
+  have gleich : ∀ s6 ∈ fristLesarten, ∀ s8 ∈ fristLesarten, ∀ s13 ∈ fristLesarten,
+      ausgangMit s6 s8 s13 e stichtag = ausgang e stichtag := by
+    intro s6 m6 s8 m8 s13 m13
+    simp only [fristLesarten, List.mem_cons, List.not_mem_nil, or_false] at m6 m8 m13
+    unfold ausgang ausgangMit einreichungWirksamMit
+    cases hb : e.baubeginn with
+    | none => rcases m6 with rfl | rfl <;> rcases m13 with rfl | rfl <;> simp [h6, h13]
+    | some b =>
+      have h8b := h8 b hb
+      have h13c := h13b b hb
+      cases hle : le b stichtag <;>
+        rcases m6 with rfl | rfl <;> rcases m8 with rfl | rfl <;> rcases m13 with rfl | rfl <;>
+        simp [Option.filter, hle, h6, h13, h8b, h13c]
+  have alle : (fristLesarten.all fun s6 => fristLesarten.all fun s8 => fristLesarten.all fun s13 =>
+      ausgangMit s6 s8 s13 e stichtag == ausgang e stichtag) = true := by
+    simp only [List.all_eq_true, beq_iff_eq]
+    intro s6 m6 s8 m8 s13 m13
+    exact gleich s6 m6 s8 m8 s13 m13
+  simp [ausgangNachLesarten, alle]
+
+/-- Die Voraussetzungen des Satzes bei der Muster-Einreichung mit Baubeginn am 5. 4. 2027: keines der vier möglichen Fristenden rückt.
+    (Mit dem Baubeginn der Muster-Einreichung, 1. 4. 2027, fiele das Ende der zwei Jahre auf den Ostersonntag, 1. 4. 2029.) -/
+private theorem muster_werktage :
+    Grundlagen.Fristende.fristendeAvg33 (untersagungsfristEnde ⟨2027, 3, 15⟩) = untersagungsfristEnde ⟨2027, 3, 15⟩ ∧
+    Grundlagen.Fristende.fristendeAvg33 (plusJahre ⟨2027, 3, 15⟩ 2) = plusJahre ⟨2027, 3, 15⟩ 2 ∧
+    Grundlagen.Fristende.fristendeAvg33 (einwendungsfristEnde ⟨2027, 4, 5⟩) = einwendungsfristEnde ⟨2027, 4, 5⟩ ∧
+    Grundlagen.Fristende.fristendeAvg33 (plusJahre ⟨2027, 4, 5⟩ 2) = plusJahre ⟨2027, 4, 5⟩ 2 := by
+  decide +kernel
+
+/-- Beispiel zum Satz: Mit Baubeginn am 5. 4. 2027 ist der Ausgang am 6. 7. 2027 entschieden und gleich `ausgang`. -/
+example :
+    let e := { mustereinreichung with baubeginn := some ⟨2027, 4, 5⟩ }
+    ausgangNachLesarten e ⟨2027, 7, 6⟩ = some (ausgang e ⟨2027, 7, 6⟩) :=
+  ausgangNachLesarten_werktage _ _ muster_werktage.1 muster_werktage.2.1
+    (fun _ h => (Option.some.inj h) ▸ muster_werktage.2.2.1) (fun _ h => (Option.some.inj h) ▸ muster_werktage.2.2.2)
+
 /-- **Rechtsprechungssatz (VwGH 26. 2. 2009, 2006/05/0265; Analogie: zur Unterfertigung nach § 8 Abs 2 Z 1 alter Fassung,
     übertragen auf die Zustimmung nach Z 1a):** Die Zustimmung des Grundeigentümers muss am Anfang und am Ende
     der Dreimonatsfrist vorliegen. Fehlt sie bei der Vorlage, oder fehlt sie am Ende der Frist (am letzten Tag und danach),
@@ -355,7 +459,7 @@ theorem zustimmung_am_fristende (e : Einreichung) (stichtag : Datum)
     (h : e.zustimmungBeiVorlage = false ∨ e.zustimmungBeiFristende = false) :
     ausgang e stichtag = .unvollstaendig := by
   have hv' : (e.einwendungen = .versagung) = False := by simp [hv]
-  rcases h with h | h <;> simp [ausgang, hu, hv', hf, h]
+  rcases h with h | h <;> simp [ausgang, ausgangMit, hu, hv', hf, h]
 
 /-- Beispiel dazu: Die Muster-Einreichung ohne Zustimmung am Fristende oder bei der Vorlage ist am 1. 8. 2027 unvollständig;
     ohne Zustimmung am Fristende gilt das schon am letzten Tag der Frist (15. 6. 2027), nicht aber am Tag davor. -/
@@ -373,7 +477,7 @@ theorem zustimmung_bei_vorlage_fehlt (e : Einreichung) (stichtag : Datum)
     (hu : e.untersagt = false) (hv : e.einwendungen ≠ .versagung) (h : e.zustimmungBeiVorlage = false) :
     ausgang e stichtag = .unvollstaendig := by
   have hv' : (e.einwendungen = .versagung) = False := by simp [hv]
-  simp [ausgang, hu, hv', h]
+  simp [ausgang, ausgangMit, hu, hv', h]
 
 /-- Beispiel dazu: ohne Zustimmung bei der Vorlage schon am Tag der Vorlage (15. 3. 2027) unvollständig. -/
 example : ausgang { mustereinreichung with zustimmungBeiVorlage := false } ⟨2027, 3, 15⟩ = .unvollstaendig :=
@@ -389,7 +493,8 @@ theorem fehlende_zustimmung_vor_fristende_schwebend (v : Datum) (stichtag : Datu
     (hw : einreichungWirksam v stichtag none none = true) :
     ausgang ⟨v, true, false, none, none, false, ew, kb⟩ stichtag = .schwebend := by
   have hew' : (ew = .versagung) = False := by simp [hew]
-  simp [ausgang, hew', hf, hw]
+  have hw' : einreichungWirksamMit id v stichtag none none = true := hw
+  simp [ausgang, ausgangMit, hew', hf, hw']
 
 /-- Die Annahmen des Satzes sind erfüllbar: Vorlage 15. 3. 2027, Stichtag 14. 6. 2027, keine Einwendung. -/
 example : ausgang ⟨⟨2027, 3, 15⟩, true, false, none, none, false, .keine, true⟩ ⟨2027, 6, 14⟩ = .schwebend :=
@@ -402,7 +507,7 @@ example : ausgang ⟨⟨2027, 3, 15⟩, true, false, none, none, false, .keine, 
 theorem bescheid_vor_zustimmung (e : Einreichung) (stichtag : Datum) :
     (e.untersagt = true → ausgang e stichtag = .untersagt) ∧
     (e.untersagt = false → e.einwendungen = .versagung → ausgang e stichtag = .versagt) := by
-  refine ⟨fun h => by simp [ausgang, h], fun h h' => by simp [ausgang, h, h']⟩
+  refine ⟨fun h => by simp [ausgang, ausgangMit, h], fun h h' => by simp [ausgang, ausgangMit, h, h']⟩
 
 /-- Beispiel dazu: Ohne Zustimmung bei der Vorlage ist die Muster-Einreichung `untersagt` bzw. `versagt`, wenn der Bescheid
     ergangen ist, sonst `unvollstaendig`. -/
@@ -422,7 +527,8 @@ theorem baubeginn_vor_fristende (v : Datum) (vollendung : Option Datum) (ew : Ei
   have hlt : lt (untersagungsfristEnde v) (untersagungsfristEnde v) = false := by
     simp [lt]
   have hew' : (ew = .versagung) = False := by simp [hew]
-  simp [ausgang, hew', hw, hlt]
+  have hw' : einreichungWirksamMit id v (untersagungsfristEnde v) (some v) vollendung = true := hw
+  simp [ausgang, ausgangMit, hew', hw', hlt]
 
 /-- Die Annahmen von `baubeginn_vor_fristende` sind erfüllbar: Vorlage und Baubeginn am 15. 3. 2027, keine Einwendung; am
     15. 6. 2027 schwebend. -/
