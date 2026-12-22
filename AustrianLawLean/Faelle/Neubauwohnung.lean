@@ -6,7 +6,7 @@ import AustrianLawLean.BTVG.Ruecktritt
 
 ## Sachverhalt
 
-Eine Käuferin (Verbraucherin) kauft 2026 von einer Bauträgerin eine noch zu errichtende Eigentumswohnung mit 85,40 m²
+Eine Käuferin (Verbraucherin) kauft 2026 (nach dem 30. Juni 2008, `BTVG.Uebergang.regime`) von einer Bauträgerin eine noch zu errichtende Eigentumswohnung mit 85,40 m²
 Nutzfläche um 420 000 Euro. Vereinbart sind die Zahlung nach Ratenplan B und die grundbücherliche Sicherstellung durch
 Anmerkung der Einräumung von Wohnungseigentum; die Gewährleistung ist nicht durch Garantie oder Versicherung gesichert. Der
 Fall nimmt an, dass die Sicherung vollständig vorliegt (auch die Lastenfreiheit nach § 9 Abs 3 BTVG und die übrigen

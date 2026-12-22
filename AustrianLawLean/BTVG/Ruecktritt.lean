@@ -1,13 +1,14 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.BTVG.Vertrag
 import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Bauträgervertrag: gesetzliche Rücktrittsrechte des Erwerbers (§ 5 BTVG)
 
-Fassung: RIS, geltende Fassung am 11. Dezember 2026, CC BY 4.0. Bauträgervertragsgesetz (BTVG, Gesetzesnummer 10003474):
-§ 5 (`NOR40097180`, ab 1. 7. 2008); zur Fristberechnung ABGB § 902 (`NOR12018626`). Diese Fassung des § 5 gilt nach § 18 Abs 6
-BTVG (in der Gesamten Rechtsvorschrift im RIS am 11. 12. 2026 gelesen) für Bauträgerverträge, die nach dem 30. Juni 2008
-abgeschlossen werden; eine künftige Fassung ist nicht angekündigt.
+Fassung: RIS, geltende Fassung am 11. Dezember 2026, CC BY 4.0. Bauträgervertragsgesetz (BTVG, Gesetzesnummer `10003474`):
+§ 5 (`NOR40097180`) ab 1. 7. 2008; zur Fristberechnung ABGB § 902 (`NOR12018626`), zur Rücktrittserklärung § 3 Abs 4 KSchG (`NOR40204682`). Diese Fassung des § 5 gilt nach § 18 Abs 6
+BTVG für Bauträgerverträge, die nach dem 30. Juni 2008 abgeschlossen werden (`BTVG.Uebergang.regime`); die frühere Fassung des § 5
+(eine Woche statt 14 Tage, Erlöschen nach einem Monat) steht in `BTVG.Uebergang`. Eine künftige Fassung ist nicht angekündigt.
 
 Zitate:
 * **§ 5 Abs 1 BTVG** (Einleitung): „Der Erwerber kann von seiner Vertragserklärung oder vom Vertrag zurücktreten, wenn ihm der
@@ -25,6 +26,17 @@ Zitate:
   Wohnbauförderung.“
 * **§ 5 Abs 4 Satz 1 und 2 BTVG:** „Der Erwerber kann den Rücktritt dem Bauträger oder dem Treuhänder gegenüber erklären. Für die
   Rücktrittserklärung gilt § 3 Abs. 4 KSchG sinngemäß.“
+* **§ 5 Abs 4 Satz 3 BTVG:** „Rechte des Erwerbers, die Aufhebung oder Änderung des Vertrags nach anderen Bestimmungen zu verlangen,
+  bleiben unberührt.“ **§ 5 Abs 5 BTVG:** „Der Rücktritt gilt im Fall des § 2 Abs. 4 auch für den mit dem Dritten geschlossenen
+  Vertrag.“
+* **§ 5 Abs 1 Z 2 bis 5 BTVG:** „2. wenn die Sicherungspflicht nach § 7 Abs. 6 Z 2 erfüllt werden soll, den vorgesehenen Wortlaut der
+  Vereinbarung mit dem Kreditinstitut; 3. wenn die Sicherungspflicht nach § 7 Abs. 6 Z 3 erfüllt werden soll, den vorgesehenen Wortlaut
+  der Bescheinigung nach § 7 Abs. 6 Z 3 lit. c; 4. wenn die Sicherungspflicht schuldrechtlich (§ 8) ohne Bestellung eines Treuhänders
+  erfüllt werden soll, den vorgesehenen Wortlaut der ihm auszustellenden Sicherheit; 5. wenn die Sicherungspflicht des Bauträgers durch
+  grundbücherliche Sicherstellung (§§ 9 und 10) erfüllt werden soll, gegebenenfalls den vorgesehenen Wortlaut der Zusatzsicherheit nach
+  § 9 Abs. 4.“
+* **§ 3 Abs 4 KSchG:** „Die Erklärung des Rücktritts ist an keine bestimmte Form gebunden. Die Rücktrittsfrist ist gewahrt, wenn die
+  Rücktrittserklärung innerhalb der Frist abgesendet wird.“
 * **§ 902 Abs 1 ABGB:** „Eine durch Vertrag oder Gesetz bestimmte Frist ist vorbehaltlich anderer Festsetzung so zu berechnen,
   daß bei einer nach Tagen bestimmten Frist der Tag nicht mitgezählt wird, in welchen das Ereignis fällt, von dem der
   Fristenlauf beginnt.“
@@ -72,8 +84,7 @@ Auch RS0017546 (in `GlBG/Fristen.lean`: § 903 Satz 3 ABGB gelte »nur für rech
   Spannung in `GlBG/Fristen.lean` und `Grundlagen.Fristende`); dass das auch für die Ausschlussfrist und das Erlöschen nach sechs Wochen gilt, ist eine Folgerung, eine Entscheidung dazu fand sich nicht. Art 5 braucht diese Frage nicht, wenn das Übereinkommen anwendbar ist.
 * **„eine Woche vor Abgabe“ (Abs 1):** Eine Information, die genau sieben Tage vor der Vertragserklärung einlangt, gilt als
   rechtzeitig (`vorlauf_grenze`).
-* **Erklärungstag:** Nach § 5 Abs 4 gilt § 3 Abs 4 KSchG sinngemäß (nicht zitiert, nicht modelliert); das Modell nimmt den Tag,
-  an dem der Rücktritt im Sinn dieser Bestimmung erklärt ist, als Eingabe.
+* **Erklärungstag:** Nach § 5 Abs 4 gilt § 3 Abs 4 KSchG sinngemäß: Der Tag `tag` ist der Tag der Absendung (`erklaerung`).
 
 ## Befunde
 
@@ -96,18 +107,19 @@ Auch RS0017546 (in `GlBG/Fristen.lean`: § 903 Satz 3 ABGB gelte »nur für rech
 ## Nicht modelliert
 
 * Ob die Wohnbauförderung „von den Parteien dem Vertrag zugrunde gelegt“ war (§ 5 Abs 3): Tatsache, Eingabe
-  `zugrundeGelegt`; wie sie festzustellen ist, ist nicht modelliert.
-* Welche Angaben vollständig sein müssen (§ 5 Abs 1 Z 1 bis 5, § 4): Eingabe ist nur, wann die vollständige Information
-  einlangte (`vorlaufTage`, gezählt vor der Vertragserklärung) und an welchem Tag Information und Belehrung beide schriftlich
-  vorlagen (`infoTag`, gezählt ab dem Zustandekommen des Vertrags).
-* Der Kalender in `pruefen` (welcher Tag ein Samstag, Sonntag oder Feiertag ist; mit Kalender: `pruefenKalender`), § 3 Abs 4 KSchG, die Form der Erklärung und ihr Adressat (Abs 4).
-* Folgen des Rücktritts, der Rücktritt vom Vertrag mit dem Dritten (Abs 5), andere Aufhebungsrechte (Abs 4 Satz 3).
-* Das vertragliche Rücktrittsrecht des Bauträgers (§ 6).
+  zugrundeGelegt; wie sie festzustellen ist, ist nicht modelliert.
+* Ob eine Angabe inhaltlich genügt (§ 4, `BTVG.Vertrag`): Welche Angaben nötig sind, rechnet `mitteilungVollstaendig`; Eingabe
+  ist, wann die vollständige Information einlangte (vorlaufTage, gezählt vor der Vertragserklärung) und an welchem Tag Information und Belehrung beide schriftlich
+  vorlagen (infoTag, gezählt ab dem Zustandekommen des Vertrags).
+* Der Kalender in `pruefen` (welcher Tag ein Samstag, Sonntag oder Feiertag ist; mit Kalender: `pruefenKalender`), die Form der
+  Erklärung (§ 3 Abs 4 KSchG: keine).
+* Folgen des Rücktritts, andere Aufhebungsrechte (Abs 4 Satz 3).
+* Das vertragliche Rücktrittsrecht des Bauträgers (§ 6, `BTVG.Vertrag`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 5 BTVG, § 902 ABGB | `nie_nach_sechs_wochen`, `kappe_ab_tag_28`, `spaetere_info_nie_kuerzer`, `nie_nach_tag_46`, `foerderung_nie_nach_sechs_wochen`
+-- Modultabelle: § 5 BTVG, § 3 Abs 4 KSchG, § 902 ABGB | `nie_nach_sechs_wochen`, `kappe_ab_tag_28`, `spaetere_info_nie_kuerzer`, `nie_nach_tag_46`, `foerderung_nie_nach_sechs_wochen`
 
 namespace AustrianLawLean.BTVG.Ruecktritt
 
@@ -130,8 +142,9 @@ inductive Ergebnis where
 /-! ## § 5 Abs 1 und 2: fehlende Information vor der Vertragserklärung -/
 
 /-- § 5 Abs 1: Das Rücktrittsrecht entsteht, wenn die Information nicht „spätestens eine Woche vor Abgabe der
-    Vertragserklärung“ schriftlich vorlag. `vorlaufTage`: so viele Tage vor der Vertragserklärung lag die vollständige
-    Information schriftlich vor; `none`: gar nicht vor der Erklärung. -/
+    Vertragserklärung“ schriftlich vorlag. vorlaufTage: so viele Tage vor der Vertragserklärung lag die vollständige
+    Information schriftlich vor; `none`: gar nicht vor der Erklärung.
+    @key 10003474/p5/abs1/satz1 -/
 def rechtEntsteht : Option Nat → Bool
   | none => true
   | some v => decide (v < 7)
@@ -141,12 +154,14 @@ theorem vorlauf_grenze : rechtEntsteht (some 7) = false ∧ rechtEntsteht (some 
   decide
 
 /-- § 5 Abs 2 Satz 2: Beginn der Frist am Tag, an dem Information und Belehrung schriftlich einlangen, „frühestens jedoch mit
-    dem Zustandekommen des Vertrags“ (Tag 0). -/
+    dem Zustandekommen des Vertrags“ (Tag 0).
+    @key 10003474/p5/abs2/satz2 -/
 def fristbeginn (infoTag : Int) : Int := max infoTag 0
 
 /-- § 5 Abs 2 mit § 902 ABGB (Lesart): letzter Tag für den Rücktritt. 14 Tage ab dem Beginn, aber höchstens Tag 42 („erlischt
     spätestens sechs Wochen nach dem Zustandekommen“). Ohne Information und Belehrung (`none`) beginnt die 14-Tage-Frist nie,
-    es bleibt die Grenze von Tag 42. -/
+    es bleibt die Grenze von Tag 42.
+    @key 10003474/p5/abs2/satz3 -/
 def letzterTag : Option Int → Int
   | none => 42
   | some i => min (fristbeginn i + 14) 42
@@ -157,7 +172,8 @@ def verschiebungHoechstens : Nat := 4
 
 /-- § 5 Abs 1 und 2: Prüfung eines Rücktritts am Tag `tag` (negativ: vor dem Zustandekommen, dann „bis zum Zustandekommen“
     jedenfalls möglich), **ohne Kalender**. Bis zum rechnerischen Ende `rechtzeitig`, in den vier Tagen danach `offen` (das Ende könnte
-    auf einen freien Tag fallen und verschoben sein, der Kalender ist unbekannt), danach `verspaetet`. Mit Kalender: `pruefenKalender`. -/
+    auf einen freien Tag fallen und verschoben sein, der Kalender ist unbekannt), danach `verspaetet`. Mit Kalender: `pruefenKalender`.
+    @key 10003474/p5/abs2/satz1 -/
 def pruefen (vorlaufTage : Option Nat) (infoTag : Option Int) (tag : Int) : Ergebnis :=
   if !rechtEntsteht vorlaufTage then .keinRecht
   else if tag ≤ letzterTag infoTag then .rechtzeitig
@@ -171,10 +187,10 @@ theorem frist_grenze :
     pruefen (some 2) (some 0) 14 = .rechtzeitig ∧ pruefen (some 2) (some 0) 15 = .offen ∧
     pruefen (some 2) (some 0) 18 = .offen ∧ pruefen (some 2) (some 0) 19 = .verspaetet := by decide
 
-/-- § 5 Abs 1 und 2: Prüfung eines Rücktritts am Tag `tag` **mit Kalender**. `schluss` ist die Tageszahl des Vertragsschlusses (Tag 0, `Grundlagen.Datum.toTag`), `w` die Wertung zur
+/-- § 5 Abs 1 und 2: Prüfung eines Rücktritts am Tag `tag` **mit Kalender**. schluss ist die Tageszahl des Vertragsschlusses (Tag 0, `Grundlagen.Datum.toTag`), ‚w‘ die Wertung zur
     Notifikation des Karfreitags. Das rechnerische Ende (`letzterTag`) rückt nach Art 5 des Fristenübereinkommens auf den nächsten Werktag, wenn es auf einen Samstag, Sonntag, Feiertag
     nach § 7 Abs 2 ARG oder (nach der Wertung) den Karfreitag fällt (`Grundlagen.Fristende.Regel.zivilrecht`, `argKalender`): `rechtzeitig`, `verspaetet`, und nur `offen`, wenn es
-    vom Karfreitag abhängt und `w` offen ist. -/
+    vom Karfreitag abhängt und ‚w‘ offen ist. -/
 def pruefenKalender (w : Wertung) (schluss : Nat) (vorlaufTage : Option Nat) (infoTag : Option Int) (tag : Int) : Ergebnis :=
   if !rechtEntsteht vorlaufTage then .keinRecht
   else if tag ≤ letzterTag infoTag then .rechtzeitig
@@ -184,6 +200,9 @@ def pruefenKalender (w : Wertung) (schluss : Nat) (vorlaufTage : Option Nat) (in
     | .ja => .rechtzeitig
     | .nein => .verspaetet
     | .offen => .offen
+
+/-- § 5 Abs 1: Wurde rechtzeitig vorher mitgeteilt, gibt es auch mit Kalender kein Recht. -/
+theorem kalender_ohne_recht : pruefenKalender .offen 0 (some 7) (some 0) 3 = .keinRecht := by decide
 
 /-- **Mit Kalender sicher rechtzeitig, wenn es ohne Kalender sicher rechtzeitig ist:** Das Ende rückt nie nach vorn (für alle Eingaben und Wertungen). -/
 theorem kalender_behaelt_rechtzeitig (w : Wertung) (schluss : Nat) (v : Option Nat) (i : Option Int) (t : Int)
@@ -313,14 +332,15 @@ example : letzterTag (some 20) ≤ letzterTag (some 35) := spaetere_info_nie_kue
 /-! ## § 5 Abs 3: Wohnbauförderung bleibt aus -/
 
 /-- § 5 Abs 3 mit § 902 ABGB (Lesart): letzter Tag, gezählt ab der Information über das Unterbleiben der Förderung (Tag 0).
-    `belehrungTag`: Tag der schriftlichen Belehrung, „gleichzeitig oder nachher“ (also ab Tag 0); `none`: keine. -/
+    belehrungTag: Tag der schriftlichen Belehrung, „gleichzeitig oder nachher“ (also ab Tag 0); `none`: keine. -/
 def letzterTagFoerderung : Option Nat → Nat
   | none => 42
   | some b => min (b + 14) 42
 
-/-- § 5 Abs 3 Satz 1: Rücktritt, wenn eine „von den Parteien dem Vertrag zugrunde gelegte“ Förderung (`zugrundeGelegt`,
+/-- § 5 Abs 3 Satz 1: Rücktritt, wenn eine „von den Parteien dem Vertrag zugrunde gelegte“ Förderung (zugrundeGelegt,
     Tatsache) „ganz oder in erheblichem Ausmaß aus nicht bei ihm gelegenen Gründen nicht gewährt wird“. Die beiden letzten Teile
-    sind Wertungen: `erheblich` (bei völligem Ausbleiben `ja`) und `nichtBeimErwerber`. -/
+    sind Wertungen: `erheblich` (bei völligem Ausbleiben `ja`) und nichtBeimErwerber.
+    @key 10003474/p5/abs3/satz1-4 -/
 def pruefenFoerderung (zugrundeGelegt : Bool) (erheblich nichtBeimErwerber : Wertung) (belehrungTag : Option Nat)
     (tag : Nat) : Ergebnis :=
   if !zugrundeGelegt then .keinRecht else
@@ -331,6 +351,9 @@ def pruefenFoerderung (zugrundeGelegt : Bool) (erheblich nichtBeimErwerber : Wer
     if tag ≤ letzterTagFoerderung belehrungTag then .rechtzeitig
     else if tag ≤ letzterTagFoerderung belehrungTag + verschiebungHoechstens then .offen
     else .verspaetet
+
+/-- § 5 Abs 3 Satz 4: Ohne Belehrung erlischt das Recht sechs Wochen nach der Information. -/
+theorem foerderung_ohne_belehrung_sechs_wochen : letzterTagFoerderung none = 42 := by decide
 
 /-- § 5 Abs 3: Belehrung mit der Information (Tag 0): Tag 14 rechtzeitig, Tag 15 offen (Kalender), Tag 19 verspätet;
     Belehrung an Tag 30: Tag 42 rechtzeitig, Tag 46 offen, Tag 47 verspätet; die übrigen Ausgänge. -/
@@ -362,5 +385,111 @@ theorem foerderung_nie_nach_sechs_wochen (z : Bool) (e n : Wertung) (b : Option 
 /-- Beispiel zu `foerderung_nie_nach_sechs_wochen`: Belehrung an Tag 30, ein Rücktritt an Tag 43 ist nicht rechtzeitig. -/
 example : pruefenFoerderung true .ja .ja (some 30) 43 ≠ .rechtzeitig :=
   fun h => absurd (foerderung_nie_nach_sechs_wochen true .ja .ja (some 30) 43 h) (by decide)
+
+/-! ## Was mitzuteilen ist (§ 5 Abs 1 Z 1 bis 5) -/
+
+/-- § 5 Abs 1 Z 1 bis 5: die Mitteilungen vor der Vertragserklärung. -/
+inductive Mitteilung where
+  /-- Z 1: der vorgesehene Vertragsinhalt (§ 4). -/
+  | vertragsinhalt
+  /-- Z 2: der Wortlaut der Vereinbarung mit dem Kreditinstitut (§ 7 Abs 6 Z 2). -/
+  | kreditinstitutVereinbarung
+  /-- Z 3: der Wortlaut der Bescheinigung nach § 7 Abs 6 Z 3 lit c. -/
+  | bescheinigungWortlaut
+  /-- Z 4: der Wortlaut der auszustellenden Sicherheit (schuldrechtlich ohne Treuhänder). -/
+  | sicherheitWortlaut
+  /-- Z 5: gegebenenfalls der Wortlaut der Zusatzsicherheit nach § 9 Abs 4. -/
+  | zusatzsicherheitWortlaut
+  deriving DecidableEq, Repr
+
+/-- Wie die Sicherungspflicht erfüllt werden soll. -/
+structure Sicherungsplan where
+  /-- § 7 Abs 6 Z 2: Treuhandkonto beim Kreditinstitut. -/
+  treuhandkonto : Bool
+  /-- § 7 Abs 6 Z 3: Förderungsmodell. -/
+  foerderungsmodell : Bool
+  /-- § 8 ohne Bestellung eines Treuhänders. -/
+  schuldrechtlichOhneTreuhaender : Bool
+  /-- §§ 9 und 10 mit Zusatzsicherheit nach § 9 Abs 4 („gegebenenfalls“). -/
+  grundbuchMitZusatzsicherheit : Bool
+  deriving DecidableEq, Repr
+
+/-- § 5 Abs 1: Ist diese Mitteilung nach dem Sicherungsplan nötig?
+    @key 10003474/p5/abs1/z1-5 -/
+def mitteilungNoetig (p : Sicherungsplan) : Mitteilung → Bool
+  | .vertragsinhalt => true
+  | .kreditinstitutVereinbarung => p.treuhandkonto
+  | .bescheinigungWortlaut => p.foerderungsmodell
+  | .sicherheitWortlaut => p.schuldrechtlichOhneTreuhaender
+  | .zusatzsicherheitWortlaut => p.grundbuchMitZusatzsicherheit
+
+/-- Alle Mitteilungen. -/
+def alleMitteilungen : List Mitteilung :=
+  [.vertragsinhalt, .kreditinstitutVereinbarung, .bescheinigungWortlaut, .sicherheitWortlaut, .zusatzsicherheitWortlaut]
+
+/-- § 5 Abs 1: Sind alle nötigen Mitteilungen erfolgt? -/
+def mitteilungVollstaendig (p : Sicherungsplan) (erfolgt : List Mitteilung) : Bool :=
+  alleMitteilungen.all fun m => !mitteilungNoetig p m || erfolgt.contains m
+
+/-- § 5 Abs 1 Z 1 bis 5: die fünf Mitteilungen. -/
+theorem alle_fuenf_mitteilungen :
+    alleMitteilungen = [.vertragsinhalt, .kreditinstitutVereinbarung, .bescheinigungWortlaut, .sicherheitWortlaut,
+      .zusatzsicherheitWortlaut] := by decide
+
+/-- § 5 Abs 1: Bei bloßem Grundbuchmodell ohne Zusatzsicherheit genügt der Vertragsinhalt; mit Zusatzsicherheit fehlt ihr Wortlaut; ohne
+    Vertragsinhalt ist nie vollständig. -/
+theorem mitteilung_je_sicherung :
+    mitteilungVollstaendig ⟨false, false, false, false⟩ [.vertragsinhalt] = true ∧
+    mitteilungVollstaendig ⟨false, false, false, true⟩ [.vertragsinhalt] = false ∧
+    mitteilungVollstaendig ⟨false, false, false, true⟩ [.vertragsinhalt, .zusatzsicherheitWortlaut] = true ∧
+    mitteilungVollstaendig ⟨true, false, false, false⟩ [.vertragsinhalt] = false ∧
+    mitteilungVollstaendig ⟨false, true, true, false⟩ [.vertragsinhalt, .bescheinigungWortlaut] = false ∧
+    mitteilungVollstaendig ⟨false, false, false, false⟩ [] = false := by decide
+
+/-! ## Erklärung (§ 5 Abs 4) und Vertrag mit dem Dritten (Abs 5) -/
+
+/-- An wen der Rücktritt erklärt wird. -/
+inductive Adressat where
+  | bautraeger
+  | treuhaender
+  | anderer
+  deriving DecidableEq, Repr
+
+/-- § 5 Abs 4 Satz 1 und 2 mit § 3 Abs 4 KSchG: Rücktritt gegenüber Bauträger oder Treuhänder; maßgeblich ist allein der Tag der
+    Absendung (der Zugang geht nicht in die Frist ein). `none`: andere Adressaten regelt der Absatz nicht.
+    @key 10003474/p5/abs4/satz1
+    @key 10003474/p5/abs4/satz2
+    @nicht-modelliert 10003474/p5/abs4/satz3: Vorbehalt anderer Aufhebungs- und Änderungsrechte, ohne eigene Rechtsfolge.
+    @key 10002462/p3/abs4
+    @nicht-modelliert 10002462/p3/abs1: das eigene Rücktrittsrecht des KSchG; hier gilt nur § 3 Abs 4 sinngemäß.
+    @nicht-modelliert 10002462/p3/abs2: betrifft das Rücktrittsrecht des KSchG.
+    @nicht-modelliert 10002462/p3/abs3: Ausnahmen vom Rücktrittsrecht des KSchG.
+    @nicht-modelliert 10002462/p3/abs5: weiteres Rücktrittsrecht des KSchG.
+    @key 10001622/p902/abs1
+    @key 10001622/p902/abs2
+    @nicht-modelliert 10001622/p902/abs3: halbe Monate und Monatsmitte kommen in § 5 nicht vor. -/
+def erklaerung (vorlaufTage : Option Nat) (infoTag : Option Int) (an : Adressat) (absendeTag : Int) : Option Ergebnis :=
+  match an with
+  | .anderer => none
+  | _ => some (pruefen vorlaufTage infoTag absendeTag)
+
+/-- § 5 Abs 4: Absendung an Tag 14 rechtzeitig, an Tag 19 nicht; an andere Adressaten nicht geregelt. -/
+theorem absendung_genuegt :
+    erklaerung (some 2) (some 0) .bautraeger 14 = some .rechtzeitig ∧
+    erklaerung (some 2) (some 0) .treuhaender 14 = some .rechtzeitig ∧
+    erklaerung (some 2) (some 0) .bautraeger 19 = some .verspaetet ∧
+    erklaerung (some 2) (some 0) .anderer 1 = none := by decide
+
+/-- § 5 Abs 5: Erfasst der Rücktritt auch den mit dem Dritten geschlossenen Vertrag? Im Fall des § 2 Abs 4 (Erwerb vom Dritten in
+    wirtschaftlicher Einheit, `BTVG.Vertrag.bautraegervertrag`).
+    @key 10003474/p5/abs5 -/
+def erfasstDrittvertrag (v : BTVG.Vertrag.Vertragslage) : Wertung :=
+  if v.rechtVomDritten then BTVG.Vertrag.bautraegervertrag v else .nein
+
+/-- § 5 Abs 5: nur beim Erwerb vom Dritten; die wirtschaftliche Einheit entscheidet, offen bleibt offen. -/
+theorem drittvertrag_ausgaenge :
+    erfasstDrittvertrag BTVG.Vertrag.musterVertrag = .nein ∧
+    erfasstDrittvertrag { BTVG.Vertrag.musterVertrag with rechtVomDritten := true } = .offen ∧
+    erfasstDrittvertrag { BTVG.Vertrag.musterVertrag with rechtVomDritten := true, wirtschaftlicheEinheit := .ja } = .ja := by decide
 
 end AustrianLawLean.BTVG.Ruecktritt
