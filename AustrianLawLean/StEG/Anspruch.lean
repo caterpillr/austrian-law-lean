@@ -1,3 +1,4 @@
+import AustrianLawLean.AVG.Fristen
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
@@ -5,9 +6,9 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 Fassung: RIS, geltende Fassung am 13. Dezember 2026, CC BY 4.0. Strafrechtliches Entschädigungsgesetz 2005
 (BGBl. I Nr. 125/2004, Gesetzesnummer 20003749): § 1 (`NOR40057724`), § 2 (`NOR40124551`), § 3 (`NOR40124552`),
-§ 4 (`NOR40057727`), § 10 (`NOR40057733`). Keine kundgemachte künftige Fassung gefunden (Abfrage der Paragraphenliste mit
+§ 4 (`NOR40057727`), § 10 (`NOR40057733`), § 13 (`NOR40124554`), § 14 (`NOR40124555`). Keine kundgemachte künftige Fassung gefunden (Abfrage der Paragraphenliste mit
 Fassungsdatum 13. Dezember 2026). § 2 Abs 1 Z 2, § 3 Abs 1 Z 3 bis 5 und Abs 2 gelten in der Fassung des Budgetbegleitgesetzes 2011 für
-Freiheitsentzug ab 1. Jänner 2011 (§ 13 Abs 3, § 14 Abs 3); das Modell nimmt Sachverhalte nach diesem Stichtag an.
+Freiheitsentzug, der nach dem 31. Dezember 2010 begonnen hat (§ 13 Abs 3, § 14 Abs 3). `pruefeArt` und `pruefe` gelten für solche Sachverhalte; `pruefeAb` gibt für einen früheren Beginn `none` (ältere Rechtslage nicht modelliert).
 
 Zitate:
 * **§ 1 Abs 1:** „Der Bund haftet nach den Bestimmungen dieses Bundesgesetzes für den Schaden, den eine Person durch den Entzug der persönlichen Freiheit zum Zweck der Strafrechtspflege oder durch eine strafgerichtliche Verurteilung erlitten hat.“
@@ -17,6 +18,8 @@ Zitate:
 * **§ 4 Abs 1:** „Die Haftung des Bundes kann wegen eines Mitverschuldens nach § 1304 des allgemeinen bürgerlichen Gesetzbuchs (ABGB), JGS Nr. 936/1811, eingeschränkt oder ausgeschlossen werden, wenn die geschädigte Person an ihrer Festnahme oder Anhaltung ein Verschulden trifft, insbesondere weil sie“
 * **§ 4 Abs 2:** „Die Haftung des Bundes kann jedoch im Fall der gesetzwidrigen Haft aufgrund eines Mitverschuldens der geschädigten Person weder ausgeschlossen noch gemindert werden, wenn die Festnahme oder Anhaltung unter Verletzung der Bestimmungen des Art. 5 der Europäischen Menschenrechtskonvention, BGBl. Nr. 210/1958, oder des Bundesverfassungsgesetzes über den Schutz der persönlichen Freiheit, BGBl. Nr. 684/1988, erfolgte.“
 * **§ 10 Satz 1:** „Jede rechtskräftige Entscheidung eines inländischen Gerichts, mit der die Rechtswidrigkeit einer Festnahme oder Anhaltung ausgesprochen wird, ist für das weitere Verfahren über einen Ersatzanspruch nach § 1 Abs. 1 bindend.“
+* **§ 10 Satz 2:** „Gleiches gilt für ein endgültiges Urteil des Europäischen Gerichtshofs für Menschenrechte, in dem ausgesprochen wird, dass das Grundrecht auf persönliche Freiheit verletzt worden ist.“
+* **§ 14 Abs 3:** „§ 2 Abs. 1 Z 2, § 3 Abs. 1 Z 3 bis 5, Abs. 2 und Abs. 3 sowie § 5 Abs. 2 in der Fassung des Budgetbegleitgesetzes 2011 sind anzuwenden, wenn der Entzug der persönlichen Freiheit nach dem 31. Dezember2010 begonnen hat.“
 
 ## Rechtsprechung
 
@@ -25,7 +28,7 @@ Abfrage `ris.py judikatur "StEG 2005 §2"`, `§3`, `§4` (Justiz): zu § 4 kein 
 * **OGH RS0131057** (ECLI:AT:OGH0002:2016:RS0131057): »Die Abweisung eines Antrags auf Anordnung der Unterbringung in einer Anstalt für geistig abnorme Rechtsbrecher nach § 21 Abs 1 StGB ist als Freispruch iSd § 2 Abs 1 Z 2 StEG 2005 anzusehen.« Das Modell führt dafür den Ausgang `Ausgang.unterbringungAbgewiesen`.
 * **OGH RS0131058** (ECLI:AT:OGH0002:2016:RS0131058): Bei Verneinung der Anlasstat durch die Geschworenen und Abweisung des Unterbringungsantrags »ist eine solche Abweisung bei Anwendung des § 3 Abs 2 StEG einem Freispruch gemäß § 259 Z 3 StPO gleichzuhalten, sodass der Tatverdacht nicht berücksichtigt werden darf.« Das Feld `Lage.freispruchOhneVerdachtslage` ist so zu füllen.
 * **OGH RS0123973** (ECLI:AT:OGH0002:2008:RS0123973): »Die Bestimmung des § 3 Abs 2 2. Satz StEG 2005, wonach die Verdachtslage im Fall eines Freispruchs nach § 259 Z 3 StPO 1975 nicht berücksichtigt werden kann, ist auf den Fall eines Freispruchs nach § 336 StPO 1975 analog anzuwenden.« (Analogie des OGH, gleiches Feld.)
-* **OGH RS0123972** (ECLI:AT:OGH0002:2008:RS0123972): Haftgründe »reichen für sich alleine nie für eine Anhaltung aus« und »können für sich genommen nicht zu einer Mäßigung der Entschädigung nach einem [...] ‚qualifizierten‘ Freispruch gemäß § 259 Z 3 StPO führen«. Das Modell rechnet die Minderung nicht (Ermessen), es sagt nur, welche Gründe das Gericht berücksichtigen kann.
+* **OGH RS0123972** (ECLI:AT:OGH0002:2008:RS0123972): Haftgründe »reichen für sich alleine nie für eine Anhaltung aus« und »können für sich genommen nicht zu einer Mäßigung der Entschädigung nach einem [...] ‚qualifizierten‘ Freispruch gemäß § 259 Z 3 StPO führen«. Die Haftgründe sind kein Feld des Modells; es rechnet die Minderung nicht und sagt nur, ob Ermessen, Verdachtslage und Mitverschulden in Betracht kommen (`Minderung`). Die Rechtssätze RS0123972 und RS0123973 ergingen 2008 zur Fassung vor dem Budgetbegleitgesetz 2011.
 * **OGH RS0087692** (ECLI:AT:OGH0002:1986:RS0087692, zur Fassung vor 2005, Z 1 inhaltsgleich): Der Ersatzanspruch setzt einen Rechtswidrigkeitszusammenhang voraus, »Wäre auch bei gesetzmäßigem Vorgehen die strafgerichtliche Anhaltung [...] erfolgt, so besteht kein Ersatzanspruch.« Nicht modelliert (Kausalitätsfrage, Tatsache).
 
 ## Lesarten und Anwendungen (nicht im Wortlaut)
@@ -54,22 +57,23 @@ Abfrage `ris.py judikatur "StEG 2005 §2"`, `§3`, `§4` (Justiz): zu § 4 kein 
 
 ## Befunde
 
-* **Ein Anspruch und ein Ausschluss sind getrennt (`anspruch_ohne_ausschluss`):** Ein Anspruch dem Grunde nach besteht bei ungerechtfertigter Haft nur, wenn keiner der Ausschlüsse des § 3 Abs 1 Z 2, 3 und 5 vorliegt (`anspruch_ohne_ausschluss`); bei der Wiederaufnahme nur, wenn keiner der Z 4 und 5 vorliegt (`wiederaufnahme_anspruch_ohne_ausschluss`). Der Ausschluss der Z 1 (Anrechnung) wirkt auf die Tage und steht in `StEG.Hoehe`.
-* **Die gesetzwidrige Haft ist durch die Ausschlüsse der Z 2 bis 5 nie ausgeschlossen (`gesetzwidrig_nie_ausgeschlossen`):** Sie nennen ausdrücklich nur die ungerechtfertigte Haft und die Wiederaufnahme.
-* **Bindung (§ 10) wirkt stärker als die Wertung (`bindung_gibt_anspruch`):** Eine rechtskräftig ausgesprochene Rechtswidrigkeit macht die Haft zur gesetzwidrigen, auch wenn die Wertung im Modell `nein` oder `offen` wäre.
-* **Mitverschulden ist bei Verletzung des Art 5 EMRK oder des PersFrBVG nie zu berücksichtigen (`mitverschulden_nie_bei_verletzung`)**, die Verdachtslage nie nach Freispruch gemäß § 259 Z 3 StPO (`verdachtslage_nie_nach_259z3`).
-* **Der Offen-Ausgang hängt genau an der Wertung (`pruefeArt_offen_gdw`).**
+* **Ein Anspruch setzt voraus, dass kein Ausschluss greift (`anspruch_ohne_ausschluss`, `wiederaufnahme_anspruch_ohne_ausschluss`):** Bei ungerechtfertigter Haft nach § 3 Abs 1 Z 2, 3 und 5, bei der Wiederaufnahme nach Z 4 und 5; die Merkmale der jeweils anderen Art wirken nicht (`ausschluss_nur_in_seiner_art`). Die Anrechnung der Z 1 wirkt auf die Tage und steht in `StEG.Hoehe`.
+* **Die Abweisung eines Unterbringungsantrags zählt wie ein Freispruch (`unterbringung_abgewiesen_anspruch`, RS0131057):** Der Wortlaut des § 2 Abs 1 Z 2 nennt diesen Ausgang nicht.
+* **Der Offen-Ausgang (`pruefeArt_offen_gdw`):** Offen ist nur die gesetzwidrige Haft, und nur wenn inländische Stelle und Freiheitsentzug feststehen, keine bindende Entscheidung vorliegt und die Wertung offen ist.
 * **Grenzen des Befunds:** Alles gilt unter den Annahmen der Tatsachenfelder (Sachverhalt wie festgestellt, Freiheitsentzug nach dem 31. Dezember 2010).
 
 ## Nicht modelliert
 
 * Die Rechtswidrigkeitsprüfung selbst (Haftgründe, dringender Tatverdacht, Verhältnismäßigkeit, Art 5 EMRK, `PersFrBVG.Katalog`), der Rechtswidrigkeitszusammenhang (RS0087692).
 * Die Höhe der Minderung nach § 3 Abs 2 und § 4 Abs 1 (Ermessen des Gerichts), der Einzelfall des Mitverschuldens (Z 1 bis 3).
+* Mehrere Taten mit Teilfreispruch (1 Ob 116/17s: Der Anspruch kann entfallen, wenn die Haft allein wegen der Taten verhängt worden wäre, wegen derer verurteilt wurde); `Ausgang` kennt nur eine Handlung.
 * Der Anspruch nach Art 7 PersFrBVG (`PersFrBVG.Genugtuung`) und das Amtshaftungsgesetz (§ 1 Abs 2 StEG: „bleiben unberührt“); die Ersatzpflicht für Kosten des Strafverfahrens, die Ersatzfähigkeit des Vermögensschadens im Einzelnen (§ 5 Abs 1).
-* Das Übergangsrecht für Sachverhalte vor 2005 und vor 2011 (§ 14).
+* Die Rechtslage für einen Freiheitsentzug, der vor dem 1. Jänner 2011 begonnen hat (§ 14 Abs 1 bis 3; `pruefeAb` gibt `none`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
+
+-- Modultabelle: §§ 1 bis 4, 10, 14 Abs 3 StEG; OGH RS0122965, RS0131057, RS0131058, RS0123973 | `anspruch_ohne_ausschluss`, `unterbringung_abgewiesen_anspruch`, `pruefeArt_offen_gdw`
 
 namespace AustrianLawLean.StEG.Anspruch
 
@@ -245,6 +249,11 @@ def pruefeArt (l : Lage) (a : Haftart) : ArtErgebnis :=
 def pruefe (l : Lage) : List (Haftart × ArtErgebnis) :=
   [.gesetzwidrig, .ungerechtfertigt, .wiederaufnahme].map fun a => (a, pruefeArt l a)
 
+/-- § 14 Abs 3: `pruefeArt` nur für einen Freiheitsentzug, der nach dem 31. Dezember 2010 begonnen hat (`beginn`); sonst `none` (die ältere Rechtslage ist nicht modelliert,
+    das ist weder Anspruch noch kein Anspruch). -/
+def pruefeAb (beginn : AustrianLawLean.AVG.Fristen.Datum) (l : Lage) (a : Haftart) : Option ArtErgebnis :=
+  if AustrianLawLean.AVG.Fristen.tagNr 2010 12 31 < beginn.toTag then some (pruefeArt l a) else none
+
 /-- Steht ein Anspruch dem Grunde nach in mindestens einem Fall fest? (`Festgestellt`: `false` heißt nicht „kein Anspruch“, auch `offen` ergibt `false`.) -/
 def anspruchFestgestellt (l : Lage) : Bool :=
   (pruefe l).any fun p => match p.2 with | .anspruch _ => true | _ => false
@@ -308,19 +317,19 @@ theorem pruefeArt_exakt (l : Lage) (a : Haftart) :
   refine ⟨.ja, .nein, Or.inl rfl, Or.inl rfl, ?_, ?_, ?_⟩ <;>
     simp [Verfeinerbar.Entschieden, Verfeinerbar.Verfeinert, pruefeArt, gesetzwidrigWirksam, hi, hf, hb]
 
-/-- **Satz (Rechtsprechung 1 Ob 116/17s, Wortlaut der geltenden Fassung):** Wer wegen derselben Tat, aber einer anderen strafbaren Handlung verurteilt
+/-- **Satz (1 Ob 116/17s, Wortlaut der geltenden Fassung; ausgewiesen: folgt aus der Definition):** Wer wegen derselben Tat, aber einer anderen strafbaren Handlung verurteilt
     wurde (`Ausgang.endgueltigLosgeloest`), hat nach der geltenden Fassung keine ungerechtfertigte Haft erlitten; der ältere Rechtssatz RS0122965 gilt für die
     Fassung vor 2011 (Lesart des OGH, siehe `## Spannungen`). -/
 theorem losgeloest_nicht_ungerechtfertigt (l : Lage) (ha : l.ausgang = .endgueltigLosgeloest) : ungerechtfertigt l = false := by
   simp [ungerechtfertigt, ha]
 
-/-- **Satz (§ 10, Bindung):** Hat ein inländisches Gericht die Rechtswidrigkeit rechtskräftig ausgesprochen und stammt der Freiheitsentzug von einer inländischen
+/-- **Satz (§ 10, Bindung; ausgewiesen: folgt aus der Definition):** Hat ein inländisches Gericht die Rechtswidrigkeit rechtskräftig ausgesprochen und stammt der Freiheitsentzug von einer inländischen
     Stelle, besteht der Anspruch dem Grunde nach, gleich welche Wertung `gesetzwidrig` sonst hat. -/
 theorem bindung_gibt_anspruch (l : Lage) (hi : l.inlaendischeStelle = true) (hf : l.freiheitsentzug = true) (hb : l.bindend = true) :
     pruefeArt l .gesetzwidrig = .anspruch (minderung l .gesetzwidrig) := by
   simp [pruefeArt, gesetzwidrigWirksam, hi, hf, hb]
 
-/-- **Satz (§ 3 Abs 1 Z 2 bis 5 treffen die gesetzwidrige Haft nicht):** Die gesetzwidrige Haft ist durch keinen Ausschluss der Z 2 bis 5 ausgeschlossen. -/
+/-- **Satz (§ 3 Abs 1 Z 2 bis 5 treffen die gesetzwidrige Haft nicht; ausgewiesen: folgt aus der Definition):** Die gesetzwidrige Haft ist durch keinen Ausschluss der Z 2 bis 5 ausgeschlossen. -/
 theorem gesetzwidrig_nie_ausgeschlossen (l : Lage) (g : Ausschluss) : pruefeArt l .gesetzwidrig ≠ .ausgeschlossen g := by
   unfold pruefeArt
   cases gesetzwidrigWirksam l <;> simp
@@ -348,17 +357,17 @@ theorem wiederaufnahme_anspruch_ohne_ausschluss (l : Lage) (m : Minderung) (h : 
     cases h1 : l.gesetzesaenderung <;> cases h3 : l.diversion <;> simp_all
   · simp at h
 
-/-- **Satz (§ 4 Abs 2):** Bei gesetzwidriger Haft unter Verletzung des Art 5 EMRK oder des PersFrBVG ist das Mitverschulden nie zu berücksichtigen. -/
+/-- **Satz (§ 4 Abs 2; ausgewiesen: folgt aus der Definition):** Bei gesetzwidriger Haft unter Verletzung des Art 5 EMRK oder des PersFrBVG ist das Mitverschulden nie zu berücksichtigen. -/
 theorem mitverschulden_nie_bei_verletzung (l : Lage) (h : l.verletzungArt5OderPersFrBVG = true) :
     (minderung l .gesetzwidrig).mitverschuldenBeachtlich = false := by
   simp [minderung, h]
 
-/-- **Satz (§ 3 Abs 2 Satz 2):** Nach einem Freispruch gemäß § 259 Z 3 StPO darf die Verdachtslage nie berücksichtigt werden. -/
+/-- **Satz (§ 3 Abs 2 Satz 2; ausgewiesen: folgt aus der Definition):** Nach einem Freispruch gemäß § 259 Z 3 StPO darf die Verdachtslage nie berücksichtigt werden. -/
 theorem verdachtslage_nie_nach_259z3 (l : Lage) (a : Haftart) (h : l.freispruchOhneVerdachtslage = true) :
     (minderung l a).verdachtslageBeachtlich = false := by
   simp [minderung, h]
 
-/-- **Satz (§ 3 Abs 2 gilt nicht für die gesetzwidrige Haft):** Für die gesetzwidrige Haft gibt es kein Ermessen nach § 3 Abs 2 und keine Berücksichtigung der Verdachtslage. -/
+/-- **Satz (§ 3 Abs 2 gilt nicht für die gesetzwidrige Haft; ausgewiesen: folgt aus der Definition):** Für die gesetzwidrige Haft gibt es kein Ermessen nach § 3 Abs 2 und keine Berücksichtigung der Verdachtslage. -/
 theorem gesetzwidrig_ohne_ermessen_abs2 (l : Lage) :
     (minderung l .gesetzwidrig).ermessenAbs2 = false ∧ (minderung l .gesetzwidrig).verdachtslageBeachtlich = false := by
   simp [minderung]
@@ -381,13 +390,13 @@ def muster : Lage where
   freispruchOhneVerdachtslage := false
   verletzungArt5OderPersFrBVG := false
 
-/-- Beispiel: Freispruch aus Mangel an Beweisen nach Untersuchungshaft ergibt einen Anspruch aus ungerechtfertigter Haft, mit Ermessen nach § 3 Abs 2 und
-    Mitverschulden (kein Freispruch nach § 259 Z 3 StPO). -/
+/-- Beispiel: Freispruch ohne das Merkmal `freispruchOhneVerdachtslage` nach Untersuchungshaft ergibt einen Anspruch aus ungerechtfertigter Haft, mit Ermessen nach § 3 Abs 2 und
+    Mitverschulden; die Verdachtslage darf dann berücksichtigt werden. -/
 theorem beispiel_freispruch_anspruch :
     pruefeArt { muster with ausgang := .freispruch } .ungerechtfertigt =
       .anspruch ⟨true, true, true⟩ := by decide
 
-/-- Beispiel: Freispruch nach § 259 Z 3 StPO (Tat nicht begangen): Anspruch, die Verdachtslage darf nicht berücksichtigt werden. -/
+/-- Beispiel: Freispruch nach § 259 Z 3 StPO: Anspruch, die Verdachtslage darf nicht berücksichtigt werden. -/
 theorem beispiel_freispruch_259z3 :
     pruefeArt { muster with ausgang := .freispruch, freispruchOhneVerdachtslage := true } .ungerechtfertigt =
       .anspruch ⟨true, false, true⟩ := by decide
@@ -438,6 +447,48 @@ theorem beispiel_losgeloest :
 
 /-- Beispiel (Mehrere Fälle): Ein Sachverhalt kann mehrere Fälle erfüllen; hier gesetzwidrige und ungerechtfertigte Haft zugleich. -/
 theorem beispiel_mehrere_faelle :
-    anspruchFestgestellt { muster with gesetzwidrig := .ja, ausgang := .freispruch } = true ∧ anspruchFestgestellt muster = false := by decide
+    let l : Lage := { muster with gesetzwidrig := .ja, ausgang := .freispruch }
+    pruefe l = [(.gesetzwidrig, .anspruch ⟨false, false, true⟩), (.ungerechtfertigt, .anspruch ⟨true, true, true⟩), (.wiederaufnahme, .nichtErfuellt)] ∧
+    anspruchFestgestellt l = true ∧ anspruchFestgestellt muster = false := by decide
+
+/-- **Satz (Rechtsprechung, OGH RS0131057, ECLI:AT:OGH0002:2016:RS0131057):** Die Abweisung des Antrags auf Unterbringung nach § 21 Abs 1 StGB ergibt nach Untersuchungshaft wegen Verdachts
+    den Anspruch wegen ungerechtfertigter Haft, obwohl § 2 Abs 1 Z 2 nur Freispruch und Außerverfolgungsetzung nennt. -/
+theorem unterbringung_abgewiesen_anspruch (l : Lage) (h : l.ausgang = .unterbringungAbgewiesen) (hf : l.freiheitsentzug = true) (hv : l.verdacht = true)
+    (hg : l.inlaendischesGericht = true) : ungerechtfertigt l = true := by
+  simp [ungerechtfertigt, h, hf, hv, hg]
+
+/-- **Beispiel (OGH RS0131058, ECLI:AT:OGH0002:2016:RS0131058):** Verneinen die Geschworenen die Anlasstat und wird die Unterbringung abgewiesen, füllt der Aufrufer `freispruchOhneVerdachtslage`:
+    Anspruch, ohne dass die Verdachtslage berücksichtigt werden darf. -/
+theorem beispiel_unterbringung_abgewiesen :
+    pruefeArt { muster with ausgang := .unterbringungAbgewiesen } .ungerechtfertigt = .anspruch ⟨true, true, true⟩ ∧
+    pruefeArt { muster with ausgang := .unterbringungAbgewiesen, freispruchOhneVerdachtslage := true } .ungerechtfertigt = .anspruch ⟨true, false, true⟩ := by decide
+
+/-- **Beispiel (jede Tatsache der Z 2 und 3 ist nötig):** Ohne Freiheitsentzug, ohne Verdacht oder ohne inländisches Gericht ist die Haft nicht „ungerechtfertigt“; ohne inländisches Gericht
+    auch keine Wiederaufnahme. -/
+theorem beispiel_tatsachen_noetig :
+    ungerechtfertigt { muster with ausgang := .freispruch } = true ∧
+    ungerechtfertigt { muster with ausgang := .freispruch, freiheitsentzug := false } = false ∧
+    ungerechtfertigt { muster with ausgang := .freispruch, verdacht := false } = false ∧
+    ungerechtfertigt { muster with ausgang := .freispruch, inlaendischesGericht := false } = false ∧
+    wiederaufnahmeErfuellt { muster with neuentscheidung := .freispruchOderAusserVerfolgung } = true ∧
+    wiederaufnahmeErfuellt { muster with neuentscheidung := .freispruchOderAusserVerfolgung, inlaendischesGericht := false } = false := by decide
+
+/-- **Beispiel (ein Ausschluss wirkt nur in seiner Haftart, § 3 Abs 1):** Ermächtigung (Z 2) und Zurechnungsunfähigkeit (Z 3) schließen die Wiederaufnahme nicht aus, die Gesetzesänderung (Z 4)
+    nicht die ungerechtfertigte Haft. Treffen Z 2 und Z 5 zusammen, nennt das Modell den ersten Grund in der Reihenfolge des Gesetzes. -/
+theorem ausschluss_nur_in_seiner_art :
+    ausschluss { muster with ermaechtigungZurueck := true, zurechnungsunfaehig := true } .wiederaufnahme = none ∧
+    ausschluss { muster with gesetzesaenderung := true } .ungerechtfertigt = none ∧
+    ausschluss { muster with ermaechtigungZurueck := true, diversion := true } .ungerechtfertigt = some .ermaechtigungZurueck := by decide
+
+/-- **Beispiel (§ 4 Abs 1):** Ohne Freiheitsentzug (Wiederaufnahme ohne Haft) gibt es kein Mitverschulden an Festnahme oder Anhaltung; bei ungerechtfertigter Haft bleibt es auch bei
+    Verletzung des Art 5 EMRK beachtlich (§ 4 Abs 2 nennt nur die gesetzwidrige Haft). -/
+theorem beispiel_mitverschulden_grenzen :
+    (minderung { muster with freiheitsentzug := false } .wiederaufnahme).mitverschuldenBeachtlich = false ∧
+    (minderung { muster with verletzungArt5OderPersFrBVG := true } .ungerechtfertigt).mitverschuldenBeachtlich = true := by decide
+
+/-- **Beispiel (§ 14 Abs 3, beide Seiten):** Beginnt der Freiheitsentzug am 31. Dezember 2010, sagt das Modell nichts (`none`), am 1. Jänner 2011 prüft es. -/
+theorem beispiel_uebergang :
+    pruefeAb ⟨2010, 12, 31⟩ { muster with ausgang := .freispruch } .ungerechtfertigt = none ∧
+    pruefeAb ⟨2011, 1, 1⟩ { muster with ausgang := .freispruch } .ungerechtfertigt = some (.anspruch ⟨true, true, true⟩) := by decide
 
 end AustrianLawLean.StEG.Anspruch
