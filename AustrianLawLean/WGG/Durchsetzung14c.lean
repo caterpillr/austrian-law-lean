@@ -63,6 +63,10 @@ Nicht übernommen:
 
 `tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 147 Mutanten, 140 gültig, 137 getötet, 3 überlebt, 7 ungültig. Die Überlebenden vertauschen Argumente symmetrischer Verknüpfungen. `mrgAntragsteller` ohne gültigen Mutanten; ein Mutant von Hand (Mehrheit als Einzelner) wird getötet. Die Gemeinde und der einzelne Nutzer sind im MRG gleich behandelt, ihre Vertauschung wäre gleichwertig.
 
+**Übergangsrecht (Annahmen):**
+* `gefahrenauftrag` rechnet die Ausnahme für Maßnahmen nach § 14a Abs 2 Z 2b nur richtig für Mietverträge nach dem 31. Dezember
+  2015 (Art 4 Abs 1q); für ältere Verträge: `WGG.AnwendungSchlussbestimmung.gefahrenauftrag1q`.
+
 ## Nicht modelliert
 
 * Die Zwangsverwaltung nach der Exekutionsordnung selbst (§§ 97 ff EO) und die Befugnisse des Verwalters im Einzelnen; die Parteistellung nach § 22 WGG.
@@ -174,6 +178,9 @@ inductive Gefahrenauftrag where
 
 /-- § 14c Abs 1a („nur aufgetragen werden, wenn“): notwendige Bedingung: nicht durch zumutbare andere Maßnahmen abwendbar oder Maßnahme nach
     § 14a Abs 2 Z 2b.
+
+    Annahme (Übergangsrecht): Mietvertrag nach dem 31. Dezember 2015 geschlossen (Art 4 Abs 1q: die Neuregelung zu Maßnahmen nach
+    § 14a Abs 2 Z 2b gilt nur für solche Verträge); den Vertragstag prüft `WGG.AnwendungSchlussbestimmung.gefahrenauftrag1q`.
 
     @key p14c/abs1a -/
 def gefahrenauftrag (abwendbarDurchZumutbares : Wertung) (massnahmeZ2b : Bool) : Gefahrenauftrag :=

@@ -58,6 +58,10 @@ Abgefragt am 22. Dezember 2026 (RIS Justiz): „WGG §10a“ und „WGG §10b“
 
 `tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 103 Mutanten, 88 gültig, 82 getötet, 6 überlebt, 15 ungültig. Die Überlebenden sind gleichwertig: vertauschte Argumente von „und“/„oder“ und im Beispielwert ein Preis, der die Einlagen weiterhin nicht übersteigt.
 
+**Übergangsrecht (Annahmen):**
+* § 10a: Entscheidung nach dem Inkrafttreten des § 10a (Art 4 Abs 1s nennt den Tag nur als „xx. xx. xxxx“; zeitlicher
+  Anwendungsbereich nach § 8 ABGB, `WGG.AnwendungSchlussbestimmung.anwendung1s1v`).
+
 ## Nicht modelliert
 
 * @nicht-modelliert p10b/abs2: Anzeige an den Revisionsverband ohne Frist, Form oder Rechtsfolge.
@@ -184,6 +188,9 @@ def nachAbs1 (v : Vorgang) (l : Option LesartPlaetze) : Erfordernis :=
 /-- § 10a Abs 1, 1a und 3: Die Ausnahme („falls der Erwerb eines Anteils zum Nennwert Voraussetzung für die Nutzung … ist“) wirkt nur auf
     die Zustimmung nach Abs 1 und nur beim Anteilserwerb, nicht auf Abs 1a.
 
+    Annahme (Übergangsrecht): Entscheidung nach dem Inkrafttreten des § 10a (Art 4 Abs 1s nennt den Tag nur als „xx. xx. xxxx“;
+    zeitlicher Anwendungsbereich nach § 8 ABGB, `WGG.AnwendungSchlussbestimmung.anwendung1s1v`).
+
     @key p10a/abs3 -/
 def erfordernis (v : Vorgang) (l : Option LesartPlaetze) (nennwertIstNutzungsvoraussetzung : Bool) : Erfordernis :=
   match v with
@@ -191,7 +198,9 @@ def erfordernis (v : Vorgang) (l : Option LesartPlaetze) (nennwertIstNutzungsvor
   | _ => nachAbs1 v l
 
 /-- § 10a Abs 1 und 1a („Bei sonstiger Rechtsunwirksamkeit“): Ist die Vereinbarung mangels Zustimmung unwirksam? Ist die Zustimmung erteilt
-    oder nicht nötig (Abs 3), nicht aus diesem Grund; sagt § 10a nichts, offen. -/
+    oder nicht nötig (Abs 3), nicht aus diesem Grund; sagt § 10a nichts, offen.
+
+    Annahme (Übergangsrecht): wie bei `erfordernis`. -/
 def unwirksamMangelsZustimmung (e : Erfordernis) (zugestimmt : Bool) : Wertung :=
   if zugestimmt then .nein
   else match e with
@@ -202,6 +211,8 @@ def unwirksamMangelsZustimmung (e : Erfordernis) (zugestimmt : Bool) : Wertung :
 
 /-- § 10a Abs 4: Eintragungen ins Firmenbuch nach Abs 1 lit a bis c „dürfen nur unter Nachweis der Zustimmung … erfolgen“: ohne Nachweis
     ausgeschlossen; mit Nachweis und für andere Eintragungen sagt der Absatz nichts Hinreichendes.
+
+    Annahme (Übergangsrecht): wie bei `erfordernis`.
 
     @key p10a/abs4 -/
 def eintragungZulaessig (v : Vorgang) (l : Option LesartPlaetze) (nennwertIstNutzungsvoraussetzung nachweis : Bool) : Wertung :=
@@ -284,6 +295,8 @@ def gruende (v : Vorgang) (l : Option LesartPlaetze) (t : Versagungstatsachen) :
 /-- § 10a Abs 2 („Die Zustimmung nach Abs. 1 und Abs. 1a ist jedenfalls zu untersagen, wenn“): zuerst, ob es überhaupt eine Zustimmung
     braucht (`erfordernis`, mit der Ausnahme zum Nennwert); sonst nicht anwendbar. Steht das Erfordernis nicht fest, ist eine Versagung
     offen. Ohne Grund sagt Abs 2 nichts über die Zustimmung.
+
+    Annahme (Übergangsrecht): wie bei `erfordernis`.
 
     @key p10a/abs2/satz1 -/
 def versagung (v : Vorgang) (l : Option LesartPlaetze) (nennwertIstNutzungsvoraussetzung : Bool) (t : Versagungstatsachen) : Versagung :=

@@ -74,6 +74,10 @@ Nicht übernommen (keine Rechenregel zu §§ 1 bis 6):
 
 `tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 104 Mutanten, 99 gültig, 94 getötet, 5 überlebt, 5 ungültig. Die 5 Überlebenden vertauschen die Argumente von `Wertung.und` (gleichwertig, das Und ist kommutativ). Ohne brechenden Mutanten: die Sätze über unerhebliche Umstände, `richtlinien_beispiele`, `anhoerung5_beispiele` (die Definitionen erreicht das Werkzeug nicht; gezielte Mutanten, `any` statt `all` und ein festes Ergebnis, scheitern).
 
+**Übergangsrecht (Annahmen):**
+* § 5 Abs 1 idF BGBl. I Nr. 88/2022: Entscheidung nach der Kundmachung von BGBl. I Nr. 88/2022 (Art 4 Abs 1v, § 8 ABGB;
+  `WGG.AnwendungSchlussbestimmung.anwendung1s1v`). Für frühere Entscheidungen nicht gerechnet.
+
 ## Nicht modelliert
 
 * @nicht-modelliert p3/t1: Gesamturteil über die Eignung (‚als geeignet erscheinen‘); die genannten Umstände sind dessen Gegenstände, Schwellen oder eine Verknüpfung nennt der Text nicht.
@@ -342,6 +346,9 @@ structure Revisionsverband where
 
 /-- § 5 Abs 1 Satz 1: Erfüllt der Verband alle genannten Anforderungen?
 
+    Annahme (Übergangsrecht): Entscheidung nach der Kundmachung von BGBl. I Nr. 88/2022 (Art 4 Abs 1v, § 8 ABGB;
+    `WGG.AnwendungSchlussbestimmung.anwendung1s1v`).
+
     @key p5/abs1/satz1 -/
 def revisionsverbandGeeignet (v : Revisionsverband) : Bool :=
   v.zulaessigNachGenRevG && v.eigenerPruefungsbetrieb && v.bundesweit && v.aufnahmeUnabweisbar && v.prueftWggEinhaltung
@@ -352,7 +359,9 @@ structure Zugehoerigkeit5 where
   /-- Der Verband, dem sie angehört (`none`: keinem). -/
   verband : Option Revisionsverband
 
-/-- § 5 Abs 1 Satz 1: Die Bauvereinigung hat „ohne Rücksicht auf die Rechtsform“ einem solchen Verband anzugehören. -/
+/-- § 5 Abs 1 Satz 1: Die Bauvereinigung hat „ohne Rücksicht auf die Rechtsform“ einem solchen Verband anzugehören.
+
+    Annahme (Übergangsrecht): wie bei `revisionsverbandGeeignet`. -/
 def angehoerigkeitErfuellt (z : Zugehoerigkeit5) : Bool :=
   match z.verband with
   | some v => revisionsverbandGeeignet v
@@ -378,6 +387,8 @@ inductive Verbandsbereich where
 
 /-- § 5 Abs 1 Satz 2: „Unter diesen Voraussetzungen“ kommt dem Verband in zwei Bereichen die Rechtsstellung einer gemeinnützigen Bauvereinigung zu.
     Sonst sagt der Satz nichts.
+
+    Annahme (Übergangsrecht): wie bei `revisionsverbandGeeignet`.
 
     @key p5/abs1/satz2 -/
 def verbandHatStellung (v : Revisionsverband) (b : Verbandsbereich) : Wertung :=
