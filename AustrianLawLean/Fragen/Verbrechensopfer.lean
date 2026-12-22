@@ -80,12 +80,14 @@ open VOG.Antrag VOG.Leistungen in
     rückwirkend?
     **Antwort:** Nein, nur ab dem Monat nach dem Antrag, im Modell ab Monat 49: Die Dreijahresfrist des § 10
     Abs 1 VOG war versäumt, deshalb gibt es keine Leistung für die Zeit davor. Für die Pauschalentschädigung sagt
-    das Gesetz bei verspätetem Antrag nichts, das Modell lässt sie offen. -/
+    das Gesetz bei verspätetem Antrag nichts, das Modell lässt sie offen.
+    **Annahme:** Die Tat war ab dem 1. Jänner 2020 (§ 16 Abs 22 VOG; für frühere Taten entscheidet das
+    Modell nicht). -/
 theorem antrag_nach_vier_jahren :
     beginn { leistung := .verdienstentgang, monatEreignis := 0, monatAntrag := 48,
-             monatVoraussetzungen := 2 } = .abMonat 49 ∧
+             monatVoraussetzungen := 2, kostenNach4Abs5 := false, tattag := ⟨2022, 12, 1⟩ } = .abMonat 49 ∧
     beginn { leistung := .pauschalentschaedigung, monatEreignis := 0, monatAntrag := 48,
-             monatVoraussetzungen := 2 } = .nichtGeregelt := by
+             monatVoraussetzungen := 2, kostenNach4Abs5 := false, tattag := ⟨2022, 12, 1⟩ } = .nichtGeregelt := by
   decide
 
 end AustrianLawLean.Fragen.Verbrechensopfer
