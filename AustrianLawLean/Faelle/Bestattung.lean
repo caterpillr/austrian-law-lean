@@ -67,8 +67,8 @@ theorem anzeige :
     veranlasst hat. -/
 theorem frist :
     Bestattung.fristEnde false ⟨2026, 12, 18⟩ = AVG.Fristen.Datum.toTag ⟨2026, 12, 23⟩ ∧
-    Bestattung.magistratMussVeranlassen false ⟨2026, 12, 18⟩ ⟨2026, 12, 23⟩ false = false ∧
-    Bestattung.magistratMussVeranlassen false ⟨2026, 12, 18⟩ ⟨2026, 12, 24⟩ false = true := by
+    Bestattung.magistratMussVeranlassen false false ⟨2026, 12, 18⟩ ⟨2026, 12, 23⟩ false = false ∧
+    Bestattung.magistratMussVeranlassen false false ⟨2026, 12, 18⟩ ⟨2026, 12, 24⟩ false = true := by
   decide +kernel
 
 /-- § 19 Abs 5: Die Kinder sind nahe Angehörige, der Lebensgefährte nicht. -/

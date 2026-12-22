@@ -21,8 +21,8 @@ open WrLBG.Bestattung in
     Bestattung veranlassen, wenn niemand es getan hat (Lesart: der Tag der Ausstellung zählt nicht mit). -/
 theorem frage_bestattung_frist :
     fristEnde false ⟨2026, 12, 14⟩ = AVG.Fristen.Datum.toTag ⟨2026, 12, 21⟩ ∧
-    magistratMussVeranlassen false ⟨2026, 12, 14⟩ ⟨2026, 12, 21⟩ false = false ∧
-    magistratMussVeranlassen false ⟨2026, 12, 14⟩ ⟨2026, 12, 22⟩ false = true := by decide +kernel
+    magistratMussVeranlassen false false ⟨2026, 12, 14⟩ ⟨2026, 12, 21⟩ false = false ∧
+    magistratMussVeranlassen false false ⟨2026, 12, 14⟩ ⟨2026, 12, 22⟩ false = true := by decide +kernel
 
 open WrLBG.Urne in
 /-- **Frage:** Ich wohne in Wien zur Miete. Meine Mutter hat schriftlich festgelegt, dass ihre Urne bei mir zu Hause bleiben
@@ -40,7 +40,8 @@ open WrLBG.Urne in
     **Antwort:** Nein. Verstreuen oder Verbringen in die Erde, ins Wasser oder in die Luft ist nach § 30 Abs 5 Satz 2 Wr. LBG
     nur in dafür vorgesehenen Bereichen von Bestattungsanlagen zulässig (etwa einer Streuwiese), und jede Bestattung darf nach
     § 19 Abs 3 nur in einer Bestattungsanlage oder Privatbegräbnisstätte vorgenommen werden; im Wald oder Garten ist also
-    auch das Beisetzen ausgeschlossen, solange dort keine Privatbegräbnisstätte bewilligt ist (§ 25). -/
+    auch das Beisetzen ausgeschlossen, solange dort keine Privatbegräbnisstätte bewilligt ist (§ 25 Abs 1); auch in einer bewilligten braucht jede Bestattung eine
+    eigene Bewilligung des Magistrats (§ 25 Abs 4). -/
 theorem frage_asche_verstreuen :
     verwendungZulaessig .verstreuen .sonstigerOrt = false ∧ verwendungZulaessig .beisetzung .sonstigerOrt = false ∧
     verwendungZulaessig .verstreuen .vorgesehenerBereichBestattungsanlage = true := by decide

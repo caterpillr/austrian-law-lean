@@ -114,7 +114,8 @@ open AustrianLawLean.Grundlagen.Wertung Wertung
 
 /-- Die Einordnung einer Leibesfrucht nach § 1 Abs 3 bis 5 Wr. LBG. -/
 inductive Einordnung where
-  /-- Weder Tot- noch Fehlgeburt wegen eines Lebenszeichens nach dem vollständigen Austritt (§ 1 Abs 3 und 4). Stirbt das
+  /-- Weder Tot- noch Fehlgeburt wegen Atmung oder eines anderen Lebenszeichens nach dem vollständigen Austritt (§ 1 Abs 3
+      und 4); mehr sagt der Konstruktor nicht, auch wenn er so heißt. Stirbt das
       Kind danach, ist es eine Leiche nach § 1 Abs 1; das regelt diese Einordnung nicht. -/
   | lebendgeboren
   /-- § 1 Abs 3: kein Lebenszeichen und mindestens 500 Gramm. -/
@@ -427,7 +428,8 @@ theorem unterbringung_ausnahmen_beispiele :
     dauerZulaessig ⟨60, false, false⟩ = false := by decide
 
 /-- § 10 Abs 1 Satz 2 aus dem Datum: der letzte Tag, an dem die Unterbringung die vier Wochen nicht überschreitet. Zählt der
-    Tag der Unterbringung mit, ist es der 27. Tag danach, sonst der 28.; das Gesetz sagt es nicht. -/
+    Tag der Unterbringung mit, ist es der 27. Tag danach, sonst der 28.; das Gesetz sagt es nicht. Ohne die Ausnahmen des
+    Satzes 3 (siehe `dauerZulaessig`). -/
 def unterbringungBis (beginn : AVG.Fristen.Datum) : Grundlagen.Fristende.Ende :=
   Grundlagen.Fristende.Ende.aus (beginn.toTag + 27) (beginn.toTag + 28)
 

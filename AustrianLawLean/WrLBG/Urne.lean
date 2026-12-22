@@ -418,7 +418,8 @@ inductive Verwendung where
     Bestattungsanlagen und Privatbegräbnisstätten (§ 19 Abs 3: „Jede Bestattung“ nur dort; Leichenasche fällt nach § 19 Abs 1
     Z 1 unter die Bestattungspflicht). Satz 1 ist eine Befugnis, keine abschließende Liste: Andere Arten der Beisetzung in einer
     Bestattungsanlage (etwa in einer Urnennische) schließt er nicht aus; sie sind nicht modelliert. Die Beisetzung im
-    vorgesehenen Bereich ist ein Verbringen in die Erde nach Satz 2. -/
+    vorgesehenen Bereich ist ein Verbringen in die Erde nach Satz 2. In einer Privatbegräbnisstätte braucht nach § 25 Abs 4
+    außerdem jede einzelne Bestattung eine Bewilligung des Magistrats; diese prüft die Funktion nicht. -/
 def verwendungZulaessig : Verwendung → Ort → Bool
   | .beisetzung, .grabstelleBestattungsanlage => true
   | .beisetzung, .vorgesehenerBereichBestattungsanlage => true
