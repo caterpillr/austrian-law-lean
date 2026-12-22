@@ -1,4 +1,5 @@
 import AustrianLawLean.EO.Gewaltschutzverfahren382f
+import AustrianLawLean.EO.Fristart78
 
 /-!
 # Vollzug einstweiliger Verfügungen zum Schutz vor Gewalt und zum Schutz vor Eingriffen in die Privatsphäre (§ 382i EO)
@@ -7,7 +8,7 @@ Wie die Verfügungen vollzogen werden: die Wohnungsverfügung sofort durch das V
 
 Fassung: RIS, geltende Fassung vom 22. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 382i (`NOR40233920`).
 
-Zitierte Normen außerhalb der Fassung: SPG § 38a; EO §§ 346 ff (Dritter Abschnitt im Ersten Teil, in `Unterlassung355` und `Handlung353`); ZPO § 126 Abs 2 (über § 78 EO, in `Grundlagen.Fristende`).
+Zitierte Normen außerhalb der Fassung: SPG § 38a; EO §§ 346 ff (Dritter Abschnitt im Ersten Teil, in `Unterlassung355` und `Handlung353`); ZPO § 126 Abs 2 (über § 78 EO, in `Fristart78`).
 
 Zitate:
 * **§ 382i EO:**
@@ -45,12 +46,12 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text: § 382i (0 Treffer). Die Abfra
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **‚binnen zwei Tagen Gelegenheit zu geben‘ (§ 382i Abs 1 Z 2 Satz 1):** Die zwei Tage beziehen sich nach dem Satzbau auf die Gelegenheit, nicht auf den Antrag; ab wann sie laufen, sagt der Text nicht. Das Modell zählt sie ab dem Antrag (`abholfrist382i`) und verschiebt das Ende nach § 126 Abs 2 ZPO.
+* **‚binnen zwei Tagen Gelegenheit zu geben‘ (§ 382i Abs 1 Z 2 Satz 1):** Die zwei Tage beziehen sich nach dem Satzbau auf die Gelegenheit, nicht auf den Antrag; ab wann sie laufen, sagt der Text nicht. Das Modell zählt sie ab dem Antrag (`abholfrist382i`). Die Frist trifft das Vollstreckungsorgan, nicht eine Partei; ob sie an einem freien Tag rückt, ist wie bei den anderen Fristen des Organs (§§ 25 Abs 3, 25d, 252d) ungeklärt: offen zwischen keiner Verschiebung und § 126 Abs 2 ZPO.
 * **‚sofort … zu vollziehen‘ (§ 382i Abs 1 Satz 1):** Eine Höchstdauer nennt der Text nicht; ‚sofort‘ ist Wertung (`sofortVollzogen382i`).
 
 ## Befunde
 
-* **§ 382i Abs 1 Z 2 (`abholfrist382i_beispiele`):** Fällt der zweite Tag auf ein Wochenende oder einen Feiertag, endet die Frist am nächsten Werktag (Antrag am 29. April 2026, Fristende Montag, 4. Mai, wegen des 1. Mai).
+* **§ 382i Abs 1 Z 2 (`abholfrist382i_beispiele`):** Fällt der zweite Tag auf ein Wochenende oder einen Feiertag, ist bis zum nächsten Werktag offen, ob die Gelegenheit noch rechtzeitig ist (Antrag am 29. April 2026: bis 1. Mai rechtzeitig, bis Montag, 4. Mai, offen).
 * **§ 382i Abs 2 (`sicherheitsbehoerden382i_beispiele`):** Die Sicherheitsbehörden sind bei § 382d nur für drei der acht Mittel zu beauftragen.
 * **§ 382i Abs 1 Z 3 (`einvernahme382i_beispiele`):** Die Einvernahme der Parteien gilt für abgenommene wie für nach § 38a SPG erlegte Schlüssel.
 
@@ -59,7 +60,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text: § 382i (0 Treffer). Die Abfra
 * **Übergangsrecht:** Der Antrag auf die einstweilige Verfügung ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 7 EO, `Uebergang502`). Für ältere Anträge gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: ‚sind … zu vollziehen‘, ‚hat … zu‘ = Pflicht; ‚kann auch‘, ‚können auch‘ = Befugnis; ‚auf seinen Antrag‘ und ‚auf Ersuchen‘ = notwendig (ohne sie ‚ausgeschlossen‘); ‚sofort‘ = Wertung.
 * Anwesenheit, Antrag, Ersuchen, Herkunft der Schlüssel und Art der Sache sind Tatsachen; Strittigkeit und Sofortigkeit Wertungen.
-* Die zwei Tage sind eine Frist nach § 126 ZPO ab dem Antrag.
+* Die zwei Tage laufen ab dem Antrag; ihr Ende an einem freien Tag bleibt offen (`Fristart78.Art78.ungeklaert`).
 
 ## Mutationstest
 
@@ -78,7 +79,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.EO.Gewaltschutzvollzug382i
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Fristende (Fristkalender Regel Ende argKalender)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender Ende argKalender)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
 open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
@@ -144,9 +145,9 @@ def abholung382i (anwesend antrag : Bool) (s : Sache382i) : Ausgang :=
   else if !antrag then .ausgeschlossen
   else mitnahme382i s
 
-/-- **§ 382i Abs 1 Z 2 Satz 1 mit § 126 Abs 2 ZPO:** Das Ende der zwei Tage, gerechnet ab dem Antrag.
+/-- **§ 382i Abs 1 Z 2 Satz 1:** Das Ende der zwei Tage, gerechnet ab dem Antrag. Eine Frist des Vollstreckungsorgans; ob sie an einem freien Tag rückt, ist ungeklärt (`Fristart78.Art78.ungeklaert`).
     * @key p382i/abs1/z2/satz1 -/
-def abholfrist382i (k : Fristkalender) (antrag : KalenderTag) : Ende := Regel.zpo126.ende k (antrag.val.toTag + 2)
+def abholfrist382i (k : Fristkalender) (antrag : KalenderTag) : Ende := Fristart78.ende78 .ungeklaert k (antrag.val.toTag + 2)
 
 /-- **§ 382i Abs 1 Z 2 Satz 1:** Wurde die Gelegenheit rechtzeitig gegeben? Vor dem Antrag ist unmöglich: none.
     * @key p382i/abs1/z2/satz1 -/
@@ -235,11 +236,12 @@ theorem abholung382i_beispiele :
     abholung382i false true .beruf = .besteht ∧ abholung382i false false .beruf = .ausgeschlossen ∧
     abholung382i true true .beruf = .nichtGeregelt ∧ abholung382i false true .sonstige = .nichtGeregelt := by decide
 
-/-- **§ 382i Abs 1 Z 2 (Fristen):** Antrag am Mittwoch, 29. 4. 2026: zwei Tage sind der 1. Mai (Feiertag), dann Samstag und Sonntag; Fristende Montag, 4. 5. Antrag am Montag, 2. 3. 2026: Fristende Mittwoch, 4. 3. Vor dem Antrag unmöglich. -/
+/-- **§ 382i Abs 1 Z 2 (Fristen):** Antrag am Mittwoch, 29. 4. 2026: der zweite Tag ist der 1. Mai (Feiertag), dann folgen Samstag und Sonntag: am 1. 5. rechtzeitig, bis Montag, 4. 5., offen, am 5. 5. verspätet. Antrag am Montag, 2. 3. 2026: Fristende Mittwoch, 4. 3. Vor dem Antrag unmöglich. -/
 theorem abholfrist382i_beispiele :
-    abholfrist382i argKalender (kt 2026 4 29) = .am (kt 2026 5 4).val.toTag ∧
+    abholfrist382i argKalender (kt 2026 4 29) = .offen (kt 2026 5 1).val.toTag (kt 2026 5 4).val.toTag ∧
     abholfrist382i argKalender (kt 2026 3 2) = .am (kt 2026 3 4).val.toTag ∧
-    abholungRechtzeitig382i argKalender (kt 2026 4 29) (kt 2026 5 4) = some .ja ∧
+    abholungRechtzeitig382i argKalender (kt 2026 4 29) (kt 2026 5 1) = some .ja ∧
+    abholungRechtzeitig382i argKalender (kt 2026 4 29) (kt 2026 5 4) = some .offen ∧
     abholungRechtzeitig382i argKalender (kt 2026 4 29) (kt 2026 5 5) = some .nein ∧
     abholungRechtzeitig382i argKalender (kt 2026 4 29) (kt 2026 4 29) = some .ja ∧
     abholungRechtzeitig382i argKalender (kt 2026 4 29) (kt 2026 4 28) = none := by decide +kernel
