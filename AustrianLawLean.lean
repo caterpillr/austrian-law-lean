@@ -762,6 +762,10 @@ import AustrianLawLean.EMRK.Zwangsarbeit
 import AustrianLawLean.EnAbgVergG.Verguetung
 import AustrianLawLean.Energieabgaben.Gemeinsam
 import AustrianLawLean.EO.Abbruch277b
+import AustrianLawLean.EO.Anfechtungsbefugnis443
+import AustrianLawLean.EO.Anfechtungsfolgen447
+import AustrianLawLean.EO.Anfechtungsfrist444
+import AustrianLawLean.EO.Anfechtungsgruende439
 import AustrianLawLean.EO.Anpassung404
 import AustrianLawLean.EO.Ansprueche219
 import AustrianLawLean.EO.Antraege50
@@ -828,6 +832,7 @@ import AustrianLawLean.EO.Protokoll193
 import AustrianLawLean.EO.Raeumung349
 import AustrianLawLean.EO.Rang215
 import AustrianLawLean.EO.Rechnungslegung83
+import AustrianLawLean.EO.Rechtshandlung438
 import AustrianLawLean.EO.Rekurs65
 import AustrianLawLean.EO.Saeumnis55a
 import AustrianLawLean.EO.Schaetzung140
