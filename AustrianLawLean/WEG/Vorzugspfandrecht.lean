@@ -40,11 +40,11 @@ Nicht übernommen:
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * § 27 Abs 2 nennt eine Frist von sechs Monaten, aber keinen Beginn. Der Beginn ist Eingabe; ohne ihn ist die Rechtzeitigkeit offen.
 * § 27 Abs 2: Ob auch der Antrag auf Anmerkung innerhalb der sechs Monate gestellt werden muss, ist dem Satzbau nicht sicher zu entnehmen; beide Lesarten, bei Abweichung offen.
-* § 27 Abs 1 Z 1 und 2 zählen Forderungen auf; über andere sagt der Satz nichts.
+* § 27 Abs 1 Z 1 und 2 zählen Forderungen auf; über andere sagt der Satz nichts, auch nicht im Anmerkungsverfahren (RS0114276, `inAnspruchNehmbar27`).
 
 ## Befunde
 
-* **Welche Forderungen (`deckung27_beispiele`, `deckung27_objekt`):** die der Gemeinschaft gegen den Eigentümer des Anteils und die drei Rückgriffsfälle; ohne Haftung nach § 18 kein Rückgriff daraus (`ohne_ausfall_kein_rueckgriff`).
+* **Welche Forderungen (`deckung27_beispiele`, `deckung27_objekt`):** die der Gemeinschaft gegen den Eigentümer des Anteils und die drei Rückgriffsfälle; die Haftung nach § 18 Abs 4 selbst ist Eingabe (`ausfallAnteil27_beispiele` rechnet die Anteile).
 * **Fünf Jahre (`umfang27_beispiele`):** das Ausmaß folgt § 216 Abs 1 Z 3 EO (`EO.Rang215.weg216`); am Jahrestag bleibt offen.
 * **Sechs Monate, Klage und Anmerkung (`Vorzugspfandrecht.frist27_beispiele`, `vorzugsrecht27_beispiele`).**
 * **Bar berichtigen, Rest übernehmen (`tilgung27_summe`).**
@@ -53,7 +53,7 @@ Nicht übernommen:
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 62 Mutanten, 54 gültig, 52 getötet, 2 überlebt (beide gleichwertig: vertauschte Operanden von ‚und‘, gleicher Zweig bei Gleichheit), 8 ungültig. Ohne brechenden Mutanten nur die Sätze über unerhebliche Umstände.
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 64 Mutanten, 58 gültig, 55 getötet, 3 überlebt (alle gleichwertig: zweimal Operanden von ‚und‘ vertauscht, einmal derselbe Zweig bei Gleichheit), 6 ungültig. Ohne brechenden Mutanten nur die Sätze über unerhebliche Umstände.
 
 ## Nicht modelliert
 
@@ -62,7 +62,7 @@ Nicht übernommen:
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 27 WEG 2002, OGH RS0116756, RS0113514, RS0114276, RS0115386, RS0122783, OLG Graz RI0100221 | `deckung27_beispiele`, `deckung27_objekt`, `ohne_ausfall_kein_rueckgriff`, `umfang27_beispiele`, `vorzugsrecht27_beispiele`, `tilgung27_summe`
+-- Modultabelle: § 27 WEG 2002, OGH RS0116756, RS0113514, RS0114276, RS0115386, RS0122783, OLG Graz RI0100221 | `deckung27_beispiele`, `deckung27_objekt`, `ausfallAnteil27_beispiele`, `umfang27_beispiele`, `vorzugsrecht27_beispiele`, `tilgung27_summe`
 
 namespace AustrianLawLean.WEG.Vorzugspfandrecht
 
@@ -145,9 +145,9 @@ def ausfallAnteilPositiv (forderung : Nat) (uneinbringlich : Option Nat) (anteil
   | none => .offen
   | some l => Wertung.ofBool (decide (0 < l[i]?.getD 0))
 
-/-- Ist nichts uneinbringlich, gibt es keine Inanspruchnahme und darum keinen Rückgriff nach lit a; sonst entfällt auf jeden ein Teil; ohne Feststellung
-    offen. -/
-theorem ohne_ausfall_kein_rueckgriff :
+/-- Ist nichts uneinbringlich, entfällt auf niemanden ein Teil des Ausfalls; sonst entfällt auf jeden ein Teil; ohne Feststellung offen. Ob daraus kein
+    Rückgriff folgt, rechnet `deckung27` nicht: dort ist `inAnspruchGenommen` Eingabe. -/
+theorem ausfallAnteil27_beispiele :
     ausfallAnteilPositiv 1000 (some 0) [1, 2] 0 = .nein ∧ ausfallAnteilPositiv 1000 (some 0) [1, 2] 1 = .nein ∧
     ausfallAnteilPositiv 1000 (some 600) [1, 2] 0 = .ja ∧ ausfallAnteilPositiv 1000 (some 600) [1, 2] 5 = .nein ∧
     ausfallAnteilPositiv 1001 (some 1) [1] 0 = .ja ∧ ausfallAnteilPositiv 1001 none [1] 0 = .offen := by decide
@@ -218,11 +218,19 @@ def wahrung27Nach (l : LesartAnmerkung27) (k : Fristkalender) (s : Klage27) : We
 def wahrung27 (k : Fristkalender) (s : Klage27) : Wertung :=
   if wahrung27Nach .auchInDerFrist k s = wahrung27Nach .ohneFrist k s then wahrung27Nach .ohneFrist k s else .offen
 
+/-- § 27 Abs 1: Kann das Vorzugspfandrecht für die Forderung in Anspruch genommen werden? Genannte Forderung: ja. Eine Forderung der Gemeinschaft, die nicht
+    dieses Objekt betrifft: nein (RS0116756, »nur«). Über andere nicht genannte sagt der Text nichts. RS0114276 verlangt nur die Prüfung, nennt aber keine
+    weiteren Ergebnisse. -/
+def inAnspruchNehmbar27 (l : Lage27) : Wertung :=
+  if deckung27 l = .gedeckt then .ja
+  else if l.art = .gemeinschaftGegenEigentuemer && !l.dieserAnteil then .nein
+  else .offen
+
 /-- § 27 Abs 2: Kommt das Vorzugspfandrecht dem Berechtigten zu? Die Forderung muss von Abs 1 gedeckt sein (dort „besteht“ es) und die Wahrung muss vorliegen.
 
     @key p27/abs2 -/
 def vorzugsrecht27 (k : Fristkalender) (l : Lage27) (s : Klage27) : Wertung :=
-  if wahrung27 k s = .nein then .nein else if deckung27 l = .gedeckt then wahrung27 k s else .offen
+  Wertung.und (inAnspruchNehmbar27 l) (wahrung27 k s)
 
 /-- Eine Klage am 1. 9. 2026 ab Beginn 10. 3. -/
 def musterKlage : Klage27 :=
@@ -234,6 +242,7 @@ theorem vorzugsrecht27_beispiele :
     vorzugsrecht27 kalender2026 ⟨.gemeinschaftGegenEigentuemer, true, false, false, false⟩ musterKlage = .ja ∧
     vorzugsrecht27 kalender2026 ⟨.sonstige, true, false, false, false⟩ musterKlage = .offen ∧
     vorzugsrecht27 kalender2026 ⟨.sonstige, true, false, false, false⟩ { musterKlage with klage := none } = .nein ∧
+    vorzugsrecht27 kalender2026 ⟨.gemeinschaftGegenEigentuemer, false, false, false, false⟩ musterKlage = .nein ∧
     wahrung27 kalender2026 { musterKlage with klage := none } = .nein ∧
     wahrung27 kalender2026 { musterKlage with anmerkungsantrag := none } = .nein ∧
     wahrung27 kalender2026 { musterKlage with klage := some ⟨2026, 9, 11⟩ } = .nein ∧
@@ -255,7 +264,7 @@ structure Anmerkungsantrag27 where
 
 /-- RS0114276: Das Gericht, das über die Anmerkung entscheidet, prüft, ob für die Forderung das Vorzugspfandrecht in Anspruch genommen werden kann. -/
 def anmerkungPruefung (l : Lage27) (a : Anmerkungsantrag27) : Wertung :=
-  if a.antrag then (if deckung27 l = .gedeckt then .ja else .nein) else .offen
+  if a.antrag then inAnspruchNehmbar27 l else .offen
 
 /-- RS0122783: Der Konkurs steht der Anmerkung nicht entgegen. -/
 theorem konkurs_unerheblich (l : Lage27) (antrag : Bool) :
@@ -267,7 +276,9 @@ def anmerkungGegenErsteher (zuschlagAngemerkt : Bool) : Wertung := if zuschlagAn
 /-- Die Prüfung des Anmerkungsgerichts und die Erweiterung auf den Ersteher. -/
 theorem anmerkung_beispiele :
     anmerkungPruefung ⟨.gemeinschaftGegenEigentuemer, true, false, false, false⟩ ⟨true, false⟩ = .ja ∧
-    anmerkungPruefung ⟨.sonstige, true, false, false, false⟩ ⟨true, true⟩ = .nein ∧
+    anmerkungPruefung ⟨.sonstige, true, false, false, false⟩ ⟨true, true⟩ = .offen ∧
+    anmerkungPruefung ⟨.gemeinschaftGegenEigentuemer, false, false, false, false⟩ ⟨true, false⟩ = .nein ∧
+    anmerkungPruefung ⟨.rueckgriffHaftung, false, false, true, false⟩ ⟨true, false⟩ = .offen ∧
     anmerkungPruefung ⟨.sonstige, true, false, false, false⟩ ⟨false, false⟩ = .offen ∧
     anmerkungGegenErsteher true = .ja ∧ anmerkungGegenErsteher false = .offen := by decide
 

@@ -56,6 +56,7 @@ Nicht übernommen:
 * **Bestellung und Ende (`bestellbar22_beispiele`, `Eigentuemervertreter.funktion_beispiele`):** natürliche Person aus dem Kreis der Wohnungseigentümer mit Zustimmung; die Funktion endet spätestens zwei Jahre nach der Bestellung.
 * **Kollision (`vertritt22_beispiele`, `vertritt22_dritter_nur_vertreter`).**
 * **Gesetzwidrige Teile einer Weisung (`weisungsteile_beispiele`).**
+* **Ersichtlichmachung und Löschung (`ersichtlichmachung22_beispiele`, `loeschung22_beispiele`).**
 * **Vorläufiger Verwalter (`Eigentuemervertreter.antrag23_beispiele`, `zustellung23_beispiele`).**
 * **Gemeinschaftsordnung (`Eigentuemervertreter.ordnung_beispiele`).**
 
@@ -63,7 +64,7 @@ Nicht übernommen:
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 73 Mutanten, 70 gültig, 70 getötet, 0 überlebt, 3 ungültig. Ohne brechenden Mutanten: die Sätze über unerhebliche Umstände und die Löschung der Unterschrift; die vom Werkzeug nicht erreichten Definitionen (`Eigentuemervertreter.ersichtlichmachung22`, `ordnungGilt`) fallen mit je einem von Hand gesetzten Mutanten.
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 76 Mutanten, 73 gültig, 73 getötet, 0 überlebt, 3 ungültig. Ohne brechenden Mutanten: die Sätze über unerhebliche Umstände, die Löschung der Unterschrift und `ersichtlichmachung22_beispiele`; die vom Werkzeug nicht erreichten Definitionen (`Eigentuemervertreter.ersichtlichmachung22`, `ordnungGilt`) fallen mit von Hand gesetzten Mutanten. Vertauschte Felder, die beide verlangt sind, sind gleichwertig.
 
 ## Nicht modelliert
 
@@ -127,7 +128,9 @@ inductive Gegenueber22 where
   deriving DecidableEq, Repr
 
 /-- § 22 Abs 1 Satz 2: Gegenüber dem Verwalter, soweit dieser die Belange wegen widerstreitender Interessen nicht ausreichend wahrnehmen kann (`kollision`);
-    in dem davon betroffenen Geschäftsbereich (`betroffen`) auch gegenüber Dritten. Außerhalb sagt der Satz nichts (`offen`).
+    in dem davon betroffenen Geschäftsbereich (`betroffen`) auch gegenüber Dritten. Außerhalb sagt der Satz nichts (`offen`). Unterschied zu
+    `Eigentuemergemeinschaft.vertreter`: Dort bündelt `imKollisionsbereich` auch im Verhältnis zum Verwalter das ‚soweit‘; wer dort das Verhältnis zum
+    Verwalter mit bejahter Kollision rechnet, muss den Parameter `true` setzen, während `betroffen` hier nur Dritte betrifft.
 
     @key p22/abs1/satz2 -/
 def vertritt22 (g : Gegenueber22) (kollision : Wertung) (betroffen : Bool) : Wertung :=
@@ -189,7 +192,7 @@ structure Ersichtlichmachung22 where
   offenkundigRechtswidrig : Bool
 
 /-- § 22 Abs 2 Satz 3 mit § 19 Satz 2 („gelten … entsprechend“): Die Ersichtlichmachung läuft wie beim Verwalter (`Verwaltervertrag.ersichtlichmachung`),
-    mit dem Eigentümervertreter an seiner Stelle. Die Löschung folgt § 21 Abs 4 (`Verwaltervertrag.loeschung`).
+    mit dem Eigentümervertreter an seiner Stelle. Die Löschung rechnet `loeschung22`.
 
     @key p22/abs2/satz3 -/
 def ersichtlichmachung22 (e : Ersichtlichmachung22) : Verwaltervertrag.Grundbuchweg19 :=
@@ -197,6 +200,19 @@ def ersichtlichmachung22 (e : Ersichtlichmachung22) : Verwaltervertrag.Grundbuch
     { durchGericht := e.durchGericht, urkunde := e.urkunde, unterschriftEigentuemerBeglaubigt := e.unterschriftEigentuemerBeglaubigt,
       unterschriftVerwalterBeglaubigt := e.unterschriftVertreterBeglaubigt, artUndZeitpunktDargestellt := e.artUndZeitpunktDargestellt,
       offenkundigRechtswidrig := e.offenkundigRechtswidrig }
+
+/-- § 22 Abs 2 Satz 3 mit § 21 Abs 4 („gelten … entsprechend“): Die Löschung läuft wie beim Verwalter (`Verwaltervertrag.loeschung`), mit dem
+    Eigentümervertreter an seiner Stelle.
+
+    @key p22/abs2/satz3 -/
+def loeschung22 (e : Verwaltervertrag.Ende21) (urkunde unterschriftVertreter unterschriftEigentuemer : Bool) : Verwaltervertrag.Loeschung :=
+  Verwaltervertrag.loeschung e urkunde unterschriftVertreter unterschriftEigentuemer
+
+/-- Die richtige Unterschrift je nach Art des Endes. -/
+theorem loeschung22_beispiele :
+    loeschung22 .gerichtlich false false false = .vonAmtsWegen ∧ loeschung22 .durchVerwalter true true false = .aufAntrag ∧
+    loeschung22 .durchVerwalter true false true = .nicht ∧ loeschung22 .sonstWie true false true = .aufAntrag ∧
+    loeschung22 .sonstWie true true false = .nicht ∧ loeschung22 .durchVerwalter false true true = .nicht := by decide
 
 /-- Ohne die Unterschrift des Eigentümervertreters kein Antrag. -/
 theorem ersichtlichmachung22_ohne_vertreter (e : Ersichtlichmachung22) (hg : e.durchGericht = false)
@@ -207,7 +223,11 @@ theorem ersichtlichmachung22_ohne_vertreter (e : Ersichtlichmachung22) (hg : e.d
 theorem ersichtlichmachung22_beispiele :
     ersichtlichmachung22 ⟨false, true, true, true, true, false⟩ = .aufAntrag ∧
     ersichtlichmachung22 ⟨true, false, false, false, false, false⟩ = .vonAmtsWegen ∧
-    ersichtlichmachung22 ⟨false, true, false, true, true, false⟩ = .nicht := by decide
+    ersichtlichmachung22 ⟨false, true, false, true, true, false⟩ = .nicht ∧
+    ersichtlichmachung22 ⟨false, false, true, true, true, false⟩ = .nicht ∧
+    ersichtlichmachung22 ⟨false, true, true, false, true, false⟩ = .nicht ∧
+    ersichtlichmachung22 ⟨false, true, true, true, false, false⟩ = .nicht ∧
+    ersichtlichmachung22 ⟨false, true, true, true, true, true⟩ = .nicht := by decide
 
 /-! ## § 23: Vorläufiger Verwalter -/
 

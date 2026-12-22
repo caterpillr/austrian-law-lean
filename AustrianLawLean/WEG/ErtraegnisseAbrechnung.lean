@@ -59,13 +59,14 @@ Nicht übernommen:
 ## Spannungen
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* § 34 Abs 2 Satz 2: Die gerichtliche Festsetzung ist eine Entscheidung (Eingabe); die wichtigen Gründe sind ihre Voraussetzung (`gerichtlichFestsetzbar34`).
 * § 34 Abs 1 Satz 4 knüpft die Verjährung an das Ende der Abrechnungsfrist. Ob dieses Ende bei einem freien Tag verschoben ist und ob die Verjährungsfrist selbst verschoben wird, ist offen; beide Grenzen werden gerechnet.
 * § 34 Abs 4 Satz 2 und 3 nennen die Fälligkeit nicht näher; der Fälligkeitstag ist Eingabe.
 * § 34 Abs 3 Satz 1: Zu den Gründen sagt der Text nichts weiter, wenn keiner vorliegt.
 
 ## Befunde
 
-* **Erträgnisse (`ertraege33_beispiele`, `festlegung33_beispiele`):** aus dem Objekt dem Eigentümer allein, aus allgemeinen Teilen nach Anteilen, bei festgelegtem Schlüssel nach ihm.
+* **Erträgnisse (`ertraege33_beispiele`, `festlegung33_beispiele`, `festlegung33Ersichtlich_beispiele`):** aus dem Objekt dem Eigentümer allein, aus allgemeinen Teilen nach Anteilen, bei festgelegter Verteilung nach dem vereinbarten Errichtungskostenschlüssel.
 * **Fristen (`abrechnungsfrist_beispiele`, `verjaehrung34_beispiele`, `nachzahlung_beispiele`).**
 * **Abrechnungsperiode (`periode_beispiele`).**
 * **Gericht und Geldstrafe (`auftrag34_beispiele`, `strafe_beispiele`, `strafdrohung_grenze`).**
@@ -75,7 +76,7 @@ Nicht übernommen:
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 107 Mutanten, 92 gültig, 92 getötet, 0 überlebt, 15 ungültig. Ohne brechenden Mutanten nur der Satz über den Wechsel; `ErtraegnisseAbrechnung.periodeNachWechsel` fällt mit einem von Hand gesetzten Mutanten.
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 115 Mutanten, 99 gültig, 99 getötet, 0 überlebt, 16 ungültig. Ohne brechenden Mutanten nur die zwei Sätze über den Wechsel; `ErtraegnisseAbrechnung.periodeNachWechsel` und `verteilung33NachWechsel` fallen mit von Hand gesetzten Mutanten.
 
 ## Nicht modelliert
 
@@ -110,16 +111,14 @@ theorem ertraege33_beispiele :
 
 /-- Die Festlegung eines abweichenden Schlüssels für Erträgnisse. -/
 structure Festlegung33 where
-  /-- Für die Errichtungskosten dieser allgemeinen Teile ist ein abweichender Schlüssel vereinbart. -/
-  kostenschluesselAbweichend : Bool
+  /-- Der für die Errichtungskosten dieser allgemeinen Teile vereinbarte, vom Verhältnis der Miteigentumsanteile abweichende Schlüssel; `none`: keiner. -/
+  kostenschluessel : Option (List Nat)
   /-- Sämtliche Wohnungseigentümer legen fest. -/
   alle : Bool
   /-- Schriftform (§ 32 Abs 2 zweiter Satz). -/
   schriftlich : Bool
   /-- Die Festlegung widerspricht § 38 Abs 1 nicht (Wertung). -/
   vereinbarMit38 : Wertung
-  /-- Der Schlüssel. -/
-  schluessel : List Nat
   /-- Jahr des Abschlusses. -/
   abschlussJahr : Nat
 
@@ -128,29 +127,32 @@ structure Festlegung33 where
 
     @key p33/abs3/satz1 -/
 def festlegung33Wirkt (f : Festlegung33) (jahr : Nat) : Wertung :=
-  if !(f.kostenschluesselAbweichend && f.alle && f.schriftlich) || jahr ≤ f.abschlussJahr then .nein
+  if !(f.kostenschluessel.isSome && f.alle && f.schriftlich) || jahr ≤ f.abschlussJahr then .nein
   else f.vereinbarMit38
 
-/-- § 33 Abs 3 Satz 2 und 3: Die Verteilung der Erträgnisse aus den allgemeinen Teilen im Jahr `jahr`: nach dem festgelegten Schlüssel, wenn er wirkt, sonst nach
+/-- § 33 Abs 3 Satz 1 bis 3: Die Verteilung der Erträgnisse aus den allgemeinen Teilen im Jahr `jahr`: „entsprechend diesem Schlüssel“, also nach dem für die
+    Errichtungskosten vereinbarten, wenn die Festlegung wirkt, sonst nach
     den Anteilen; ist die Vereinbarkeit mit § 38 offen, keine Zahlen. Andere Abweichungen sind ausgeschlossen (`vertragsAbweichung33`).
 
     @key p33/abs3/satz2 -/
 def verteilung33 (f : Festlegung33) (jahr betrag : Nat) (anteile : List Nat) : Option (List Nat) :=
   match festlegung33Wirkt f jahr with
-  | .ja => some (ABGB.Miteigentum.verteile betrag f.schluessel)
+  | .ja => some (ABGB.Miteigentum.verteile betrag (f.kostenschluessel.getD anteile))
   | .nein => some (ABGB.Miteigentum.verteile betrag anteile)
   | .offen => none
 
 /-- Die Musterfestlegung 2026 mit Schlüssel 3 : 1 statt Anteilen 1 : 1. -/
 def musterFestlegung : Festlegung33 :=
-  { kostenschluesselAbweichend := true, alle := true, schriftlich := true, vereinbarMit38 := .ja, schluessel := [3, 1], abschlussJahr := 2026 }
+  { kostenschluessel := some [3, 1], alle := true, schriftlich := true, vereinbarMit38 := .ja, abschlussJahr := 2026 }
 
 /-- Erst ab der folgenden Periode; jede Voraussetzung nötig; offen bei offener Vereinbarkeit. -/
 theorem festlegung33_beispiele :
     verteilung33 musterFestlegung 2027 800 [1, 1] = some [600, 200] ∧ verteilung33 musterFestlegung 2026 800 [1, 1] = some [400, 400] ∧
     festlegung33Wirkt { musterFestlegung with alle := false } 2027 = .nein ∧
     festlegung33Wirkt { musterFestlegung with schriftlich := false } 2027 = .nein ∧
-    festlegung33Wirkt { musterFestlegung with kostenschluesselAbweichend := false } 2027 = .nein ∧
+    festlegung33Wirkt { musterFestlegung with kostenschluessel := none } 2027 = .nein ∧
+    verteilung33 { musterFestlegung with kostenschluessel := none } 2027 800 [1, 1] = some [400, 400] ∧
+    verteilung33 { musterFestlegung with kostenschluessel := some [1, 3] } 2027 800 [1, 1] = some [200, 600] ∧
     festlegung33Wirkt { musterFestlegung with vereinbarMit38 := .nein } 2027 = .nein ∧
     verteilung33 { musterFestlegung with vereinbarMit38 := .offen } 2027 800 [1, 1] = none := by decide
 
@@ -184,10 +186,11 @@ theorem abrechnungsfrist_beispiele :
     uebersendungRechtzeitig kalender2026 ⟨2026, 12, 31⟩ ⟨2027, 7, 1⟩ true = .nein ∧
     uebersendungRechtzeitig kalender2026 ⟨2026, 12, 31⟩ ⟨2027, 6, 30⟩ false = .nein := by decide +kernel
 
-/-- § 34 Abs 1 Satz 2: Einsicht in Belege in geeigneter Weise; bei Belegen auf Datenträgern in Ausdrucke.
+/-- § 34 Abs 1 Satz 2: Einsicht in Belege in geeigneter Weise (Wertung); bei Belegen auf Datenträgern in Ausdrucke.
 
     @key p34/abs1/satz2 -/
-def einsichtErfuellt (datentraeger ausdrucke geeignet : Bool) : Bool := geeignet && (!datentraeger || ausdrucke)
+def einsichtErfuellt (datentraeger ausdrucke : Bool) (geeignet : Wertung) : Wertung :=
+  if datentraeger && !ausdrucke then .nein else geeignet
 
 /-- § 34 Abs 1 Satz 3: Auf Verlangen sind gegen Kostenersatz Kopien anzufertigen.
 
@@ -196,8 +199,8 @@ def kopienPflicht (verlangt kostenersatzAngeboten : Bool) : Wertung := if verlan
 
 /-- Ausdrucke bei Datenträgern; Kopien nur auf Verlangen gegen Ersatz. -/
 theorem belege_beispiele :
-    einsichtErfuellt false false true = true ∧ einsichtErfuellt true false true = false ∧ einsichtErfuellt true true true = true ∧
-    einsichtErfuellt false true false = false ∧ kopienPflicht true true = .ja ∧ kopienPflicht false true = .offen ∧
+    einsichtErfuellt false false .ja = .ja ∧ einsichtErfuellt true false .ja = .nein ∧ einsichtErfuellt true true .ja = .ja ∧
+    einsichtErfuellt false true .nein = .nein ∧ einsichtErfuellt true true .offen = .offen ∧ kopienPflicht true true = .ja ∧ kopienPflicht false true = .offen ∧
     kopienPflicht true false = .offen := by decide
 
 /-- § 34 Abs 1 Satz 4: Verjährung des Anspruchs auf Rechnungslegung: drei Jahre ab dem Ende der Abrechnungsfrist. Die Grenzen: ohne jede Verschiebung und mit
@@ -220,17 +223,28 @@ inductive Festsetzung34 where
   /-- Kein abweichender Weg: es bleibt beim Kalenderjahr. -/
   | keine
   | vereinbarung (alle schriftlich : Bool)
-  | gericht (antragEinesEigentuemers : Bool) (wichtigeGruende : Wertung)
+  | gericht (antragEinesEigentuemers entschieden : Bool)
   deriving Repr
 
-/-- § 34 Abs 2 Satz 1 und 2: Ist eine abweichende Periode wirksam festgesetzt? Sonst ist die Periode das Kalenderjahr.
+/-- § 34 Abs 2 Satz 2: Das Gericht kann die abweichende Periode auf Antrag eines Eigentümers aus wichtigen Gründen festsetzen (Voraussetzungen, noch keine
+    Festsetzung). -/
+def gerichtlichFestsetzbar34 (antragEinesEigentuemers : Bool) (wichtigeGruende : Wertung) : Wertung :=
+  if antragEinesEigentuemers then wichtigeGruende else .nein
+
+/-- Nur auf Antrag und aus wichtigen Gründen. -/
+theorem gerichtlichFestsetzbar34_beispiele :
+    gerichtlichFestsetzbar34 true .ja = .ja ∧ gerichtlichFestsetzbar34 true .nein = .nein ∧ gerichtlichFestsetzbar34 true .offen = .offen ∧
+    gerichtlichFestsetzbar34 false .ja = .nein := by decide
+
+/-- § 34 Abs 2 Satz 1 und 2: Ist eine abweichende Periode wirksam festgesetzt? Beim Gericht nur durch seine Entscheidung auf Antrag. Sonst ist die Periode das
+    Kalenderjahr.
 
     @key p34/abs2/satz1
     @key p34/abs2/satz2 -/
 def abweichendFestgesetzt : Festsetzung34 → Wertung
   | .keine => .nein
   | .vereinbarung alle schriftlich => if alle && schriftlich then .ja else .nein
-  | .gericht antrag gruende => if antrag then gruende else .nein
+  | .gericht antrag entschieden => if antrag && entschieden then .ja else .nein
 
 /-- § 34 Abs 2 Satz 3: Frühestens ab der Periode nach der Vereinbarung beziehungsweise nach der Antragstellung; früher geht nicht (`nein`).
     `ausloeserJahr` ist das Jahr der Vereinbarung oder des Antrags, `wunsch` die erste betroffene Periode.
@@ -258,15 +272,41 @@ theorem wechsel34_unerheblich (f : Festsetzung34) : periodeNachWechsel ⟨f, tru
 def periodeErsichtlich (durchGericht einerBeglaubigt antrag : Bool) : Wertung :=
   if durchGericht then .ja else if einerBeglaubigt && antrag then .ja else .offen
 
-/-- Alle vereinbaren schriftlich oder das Gericht bei wichtigen Gründen auf Antrag; frühestens die Folgeperiode. -/
+/-- Alle vereinbaren schriftlich oder das Gericht entscheidet auf Antrag; frühestens die Folgeperiode. -/
 theorem periode_beispiele :
     abweichendFestgesetzt .keine = .nein ∧ abweichendFestgesetzt (.vereinbarung true true) = .ja ∧
     abweichendFestgesetzt (.vereinbarung false true) = .nein ∧ abweichendFestgesetzt (.vereinbarung true false) = .nein ∧
-    abweichendFestgesetzt (.gericht true .ja) = .ja ∧ abweichendFestgesetzt (.gericht true .offen) = .offen ∧
-    abweichendFestgesetzt (.gericht false .ja) = .nein ∧ wirksamAb (.vereinbarung true true) 2026 2027 = .ja ∧
+    abweichendFestgesetzt (.gericht true true) = .ja ∧ abweichendFestgesetzt (.gericht true false) = .nein ∧
+    abweichendFestgesetzt (.gericht false true) = .nein ∧ wirksamAb (.vereinbarung true true) 2026 2027 = .ja ∧
     wirksamAb (.vereinbarung true true) 2026 2026 = .nein ∧ periodeNachWechsel ⟨.vereinbarung true true, true⟩ = .ja ∧
     periodeErsichtlich true false false = .ja ∧ periodeErsichtlich false true true = .ja ∧
     periodeErsichtlich false false true = .offen ∧ periodeErsichtlich false true false = .offen := by decide
+
+/-! ## § 33 Abs 3 Satz 2: Wechsel und Ersichtlichmachung (§ 32 Abs 7 und 8 entsprechend) -/
+
+/-- Die Festlegung nach einem Wechsel. -/
+structure Festlegungslage33 where
+  festlegung : Festlegung33
+  eigentuemerGewechselt : Bool
+
+/-- § 33 Abs 3 Satz 2 mit § 32 Abs 7: Der Wechsel eines Eigentümers berührt den festgelegten Schlüssel nicht.
+
+    @key p33/abs3/satz2 -/
+def verteilung33NachWechsel (l : Festlegungslage33) (jahr betrag : Nat) (anteile : List Nat) : Option (List Nat) :=
+  verteilung33 l.festlegung jahr betrag anteile
+
+/-- Der Wechsel ändert nichts. -/
+theorem wechsel33_unerheblich (f : Festlegung33) (jahr betrag : Nat) (anteile : List Nat) :
+    verteilung33NachWechsel ⟨f, true⟩ jahr betrag anteile = verteilung33NachWechsel ⟨f, false⟩ jahr betrag anteile := rfl
+
+/-- § 33 Abs 3 Satz 2 mit § 32 Abs 8: Die Festlegung ist bei beglaubigter Unterschrift eines Eigentümers auf Antrag im Grundbuch ersichtlich zu machen, wie bei
+    der Abrechnungsperiode (`periodeErsichtlich`); eine gerichtliche Festsetzung kennt § 33 Abs 3 nicht. -/
+def festlegung33Ersichtlich (einerBeglaubigt antrag : Bool) : Wertung := periodeErsichtlich false einerBeglaubigt antrag
+
+/-- Beglaubigung und Antrag; die Verteilung bleibt nach einem Wechsel. -/
+theorem festlegung33Ersichtlich_beispiele :
+    festlegung33Ersichtlich true true = .ja ∧ festlegung33Ersichtlich false true = .offen ∧ festlegung33Ersichtlich true false = .offen ∧
+    verteilung33NachWechsel ⟨musterFestlegung, true⟩ 2027 800 [1, 1] = some [600, 200] := by decide
 
 /-! ## § 34 Abs 3: Gericht und Geldstrafe -/
 

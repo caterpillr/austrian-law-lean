@@ -52,7 +52,8 @@ Nicht übernommen:
 ## Spannungen
 
 **Wortlautfragen und Lesarten**:
-* § 37 Abs 4 Satz 3: Wann die Gewährleistungsfrist beginnt, ist nach RS0134590 (objektive Erkennbarkeit) und RS0130867 (zweifelsfreies Feststehen) verschieden formuliert; beide Lesarten, bei Abweichung offen.
+* § 37 Abs 4 Satz 3: Wann die Gewährleistungsfrist beginnt, ist nach RS0134590 (objektive Erkennbarkeit) und RS0130867 (zweifelsfreies Feststehen) verschieden formuliert; beide Lesarten, bei Abweichung offen (`gewaehrleistungsEnde37`). Die zehn Jahre gelten in jeder Lesart für den dort maßgebenden Tag.
+* § 37 Abs 4 Satz 1: Eine Rechtsfolge der verspäteten Übergabe nennt der Text nicht (`uebergabeRechtzeitig37`).
 * § 37 Abs 1 Satz 3 nennt den jeweiligen Basiszinssatz und sechs Prozentpunkte, aber keine Tageszählung.
 * § 37 Abs 5 Satz 1 sagt nicht, was vorher gilt.
 * § 39 Satz 2: Zahlt der Bewerber nicht vollständig, sagt der Satz nichts.
@@ -61,8 +62,8 @@ Nicht übernommen:
 
 * **Fälligkeit und Rückforderung (`faellig37_beispiele`, `rueckforderung_beispiele`, `verzugszins37_beispiele`).**
 * **Ansprüche und Pflichten (`anspruch37_beispiele`, `erklaerung_beispiele`).**
-* **Bauzustandsgutachten (`gutachten_beispiele`).**
-* **Gewährleistung (`gewaehrleistungsBeginn_beispiele`).**
+* **Bauzustandsgutachten (`gutachten_beispiele`, `uebergabe37_beispiele`, `sanierung37_beispiele`).**
+* **Gewährleistung (`gewaehrleistungsBeginn_beispiele`, `gewaehrleistungsEnde37_beispiele`).**
 * **Verwaltung (`verwaltung37_beispiele`, `rechte37_beispiele`).**
 * **Rücktritt (`ruecktritt39_beispiele`).**
 
@@ -70,11 +71,11 @@ Nicht übernommen:
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 126 Mutanten, 113 gültig, 113 getötet, 0 überlebt, 13 ungültig. Ohne brechenden Mutanten nur der Satz über die Rücklage; `inAllenVerfahrenBenannt` fällt mit einem von Hand gesetzten Mutanten.
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 142 Mutanten, 129 gültig, 129 getötet, 0 überlebt, 13 ungültig. Ohne brechenden Mutanten nur der Satz über die Rücklage; `inAllenVerfahrenBenannt` fällt mit einem von Hand gesetzten Mutanten.
 
 ## Nicht modelliert
 
-* Die Übergabe selbst und der Inhalt des Gutachtens.
+* Der Inhalt des Gutachtens.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -234,10 +235,23 @@ structure Gutachten37 where
   datum : Datum
   imKaufvertragEinbezogen : Bool
 
-/-- § 37 Abs 4 Satz 2: Ist das Gutachten zum Zeitpunkt der Zusage nicht älter als ein Jahr und vom befugten Gutachter?
+/-- § 37 Abs 4 Satz 2: Ist das Gutachten vom befugten Gutachter, zum Zeitpunkt der Zusage schon erstellt und nicht älter als ein Jahr?
 
     @key p37/abs4/satz2 -/
-def gutachtenTauglich (g : Gutachten37) (zusage : Datum) : Bool := g.befugterGutachter && Datum.le zusage (Datum.plusJahre g.datum 1)
+def gutachtenTauglich (g : Gutachten37) (zusage : Datum) : Bool :=
+  g.befugterGutachter && Datum.le g.datum zusage && Datum.le zusage (Datum.plusJahre g.datum 1)
+
+/-- § 37 Abs 4 Satz 1: Wurde das Gutachten vor oder mit der Zusage übergeben (`uebergabe`; `none`: gar nicht)? Eine eigene Rechtsfolge eines Verstoßes nennt der
+    Text nicht; Satz 3 knüpft an die Einbeziehung in den Kaufvertrag (`zustandsregel`). -/
+def uebergabeRechtzeitig37 (uebergabe : Option Datum) (zusage : Datum) : Bool :=
+  match uebergabe with
+  | some u => Datum.le u zusage
+  | none => false
+
+/-- Am Tag der Zusage noch rechtzeitig, danach und ohne Übergabe nicht. -/
+theorem uebergabe37_beispiele :
+    uebergabeRechtzeitig37 (some ⟨2027, 3, 2⟩) ⟨2027, 3, 2⟩ = true ∧ uebergabeRechtzeitig37 (some ⟨2027, 3, 1⟩) ⟨2027, 3, 2⟩ = true ∧
+    uebergabeRechtzeitig37 (some ⟨2027, 3, 3⟩) ⟨2027, 3, 2⟩ = false ∧ uebergabeRechtzeitig37 none ⟨2027, 3, 2⟩ = false := by decide
 
 /-- Was nach dem Vertrag über den Bauzustand gilt. -/
 inductive Zustandsregel37 where
@@ -264,6 +278,8 @@ theorem gutachten_beispiele :
     gutachtenPflicht ⟨2007, 3, 1⟩ ⟨2027, 3, 1⟩ = false ∧ gutachtenPflicht ⟨2007, 3, 1⟩ ⟨2027, 3, 2⟩ = true ∧
     gutachtenTauglich ⟨true, ⟨2026, 3, 2⟩, true⟩ ⟨2027, 3, 2⟩ = true ∧ gutachtenTauglich ⟨true, ⟨2026, 3, 1⟩, true⟩ ⟨2027, 3, 2⟩ = false ∧
     gutachtenTauglich ⟨false, ⟨2027, 3, 2⟩, true⟩ ⟨2027, 3, 2⟩ = false ∧
+    gutachtenTauglich ⟨true, ⟨2027, 3, 3⟩, true⟩ ⟨2027, 3, 2⟩ = false ∧
+    gutachtenTauglich ⟨true, ⟨2027, 3, 2⟩, true⟩ ⟨2027, 3, 2⟩ = true ∧
     zustandsregel ⟨2000, 1, 1⟩ ⟨2027, 3, 2⟩ (some ⟨true, ⟨2027, 1, 1⟩, true⟩) = .gutachtenEigenschaft ∧
     zustandsregel ⟨2000, 1, 1⟩ ⟨2027, 3, 2⟩ (some ⟨true, ⟨2027, 1, 1⟩, false⟩) = .zehnJahreOhneGroessereArbeiten ∧
     zustandsregel ⟨2000, 1, 1⟩ ⟨2027, 3, 2⟩ (some ⟨true, ⟨2025, 1, 1⟩, true⟩) = .zehnJahreOhneGroessereArbeiten ∧
@@ -275,21 +291,49 @@ structure Sanierung37 where
   /-- Der Anteil der Kosten, der der Wohnung zugeordnet ist, in Cent. -/
   anteilAnDenKosten : Nat
   ohneGutachten : Bool
-  groessereArbeitInZehnJahren : Bool
+  /-- Eine größere Erhaltungsarbeit wird in den zehn Jahren erforderlich (Wertung). -/
+  groessereArbeitInZehnJahren : Wertung
   ausRuecklageFinanzierbar : Bool
+  baubewilligung : Datum
+  zusage : Datum
+
+/-- Ergebnis der Prüfung des Sanierungsanspruchs. -/
+inductive Sanierungsergebnis37 where
+  /-- Anspruch auf den Anteil in Cent. -/
+  | anspruch (betrag : Nat)
+  /-- Der Rechtssatz sagt nichts. -/
+  | nichtGeregelt
+  /-- Ob größere Arbeiten erforderlich werden, ist offen. -/
+  | offen
+  deriving DecidableEq, Repr
 
 /-- RS0134789: Ohne Gutachten kann der Bewerber den Organisator auf den seiner Wohnung zugeordneten Anteil der Kosten größerer Arbeiten in Anspruch nehmen, auch
-    wenn sie aus der Rücklage finanziert werden könnten. Sonst sagt der Rechtssatz nichts. -/
-def sanierungsanspruch (s : Sanierung37) : Option Nat :=
-  if s.ohneGutachten && s.groessereArbeitInZehnJahren then some s.anteilAnDenKosten else none
+    wenn sie aus der Rücklage finanziert werden könnten. Die Pflicht zum Gutachten besteht nur, wenn die Baubewilligung zum Zeitpunkt der Zusage älter als
+    20 Jahre ist (`gutachtenPflicht`); sonst und mit Gutachten sagt der Rechtssatz nichts. -/
+def sanierungsanspruch (s : Sanierung37) : Sanierungsergebnis37 :=
+  if !gutachtenPflicht s.baubewilligung s.zusage || !s.ohneGutachten then .nichtGeregelt
+  else match s.groessereArbeitInZehnJahren with
+    | .ja => .anspruch s.anteilAnDenKosten
+    | .nein => .nichtGeregelt
+    | .offen => .offen
 
 /-- Die Rücklage ändert nichts (RS0134789). -/
-theorem ruecklage_unerheblich (n : Nat) (o g : Bool) : sanierungsanspruch ⟨n, o, g, true⟩ = sanierungsanspruch ⟨n, o, g, false⟩ := rfl
+theorem ruecklage_unerheblich (s : Sanierung37) :
+    sanierungsanspruch { s with ausRuecklageFinanzierbar := true } = sanierungsanspruch { s with ausRuecklageFinanzierbar := false } := rfl
 
-/-- Nur ohne Gutachten und bei größeren Arbeiten; die Rücklage ändert nichts. -/
+/-- Muster: altes Haus, ohne Gutachten, größere Arbeit. -/
+def musterSanierung : Sanierung37 :=
+  { anteilAnDenKosten := 500, ohneGutachten := true, groessereArbeitInZehnJahren := .ja, ausRuecklageFinanzierbar := true,
+    baubewilligung := ⟨2000, 1, 1⟩, zusage := ⟨2027, 3, 2⟩ }
+
+/-- Nur ohne Gutachten, bei größeren Arbeiten und wenn das Haus älter als 20 Jahre ist. -/
 theorem sanierung37_beispiele :
-    sanierungsanspruch ⟨500, true, true, true⟩ = some 500 ∧ sanierungsanspruch ⟨500, true, true, false⟩ = some 500 ∧
-    sanierungsanspruch ⟨500, false, true, true⟩ = none ∧ sanierungsanspruch ⟨500, true, false, true⟩ = none := by decide
+    sanierungsanspruch musterSanierung = .anspruch 500 ∧
+    sanierungsanspruch { musterSanierung with ausRuecklageFinanzierbar := false } = .anspruch 500 ∧
+    sanierungsanspruch { musterSanierung with ohneGutachten := false } = .nichtGeregelt ∧
+    sanierungsanspruch { musterSanierung with groessereArbeitInZehnJahren := .nein } = .nichtGeregelt ∧
+    sanierungsanspruch { musterSanierung with groessereArbeitInZehnJahren := .offen } = .offen ∧
+    sanierungsanspruch { musterSanierung with baubewilligung := ⟨2025, 1, 1⟩ } = .nichtGeregelt := by decide
 
 /-- Wann die Gewährleistungsfrist beginnt. -/
 inductive LesartBeginn37 where
@@ -300,18 +344,46 @@ inductive LesartBeginn37 where
   deriving DecidableEq, Repr
 
 /-- § 37 Abs 4 Satz 3 mit RS0134590 und RS0130867: Das Ende der dreijährigen Gewährleistungsfrist (§ 933 ABGB, `ABGB.VerjaehrungHemmung.gewaehrleistungEnde`) je
-    größerer Arbeit, wenn sie in den zehn Jahren ab Zusage erkennbar wird; sonst keines. -/
+    größerer Arbeit nach einer Lesart: der jeweils maßgebende Tag (Erkennbarkeit beziehungsweise zweifelsfreies Feststehen) muss in den zehn Jahren ab Zusage
+    liegen; sonst keines. -/
 def gewaehrleistungsBeginn (l : LesartBeginn37) (zusage erkennbar zweifelsfrei : Datum) : Option Nat :=
-  if Datum.le erkennbar (Datum.plusJahre zusage 10) then
-    some (ABGB.VerjaehrungHemmung.gewaehrleistungEnde .unbeweglich (match l with | .erkennbar => erkennbar | .zweifelsfrei => zweifelsfrei))
-  else none
+  let beginn := match l with | .erkennbar => erkennbar | .zweifelsfrei => zweifelsfrei
+  if Datum.le beginn (Datum.plusJahre zusage 10) then some (ABGB.VerjaehrungHemmung.gewaehrleistungEnde .unbeweglich beginn) else none
 
 /-- Jede Arbeit für sich; die Lesarten unterscheiden sich; nach zehn Jahren nichts. -/
 theorem gewaehrleistungsBeginn_beispiele :
     gewaehrleistungsBeginn .erkennbar ⟨2020, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 9, 1⟩ = some (Datum.toTag ⟨2030, 3, 1⟩) ∧
     gewaehrleistungsBeginn .zweifelsfrei ⟨2020, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 9, 1⟩ = some (Datum.toTag ⟨2030, 9, 1⟩) ∧
     gewaehrleistungsBeginn .erkennbar ⟨2020, 1, 1⟩ ⟨2030, 1, 2⟩ ⟨2030, 1, 2⟩ = none ∧
-    gewaehrleistungsBeginn .erkennbar ⟨2020, 1, 1⟩ ⟨2030, 1, 1⟩ ⟨2030, 1, 1⟩ = some (Datum.toTag ⟨2033, 1, 1⟩) := by
+    gewaehrleistungsBeginn .erkennbar ⟨2020, 1, 1⟩ ⟨2030, 1, 1⟩ ⟨2030, 1, 1⟩ = some (Datum.toTag ⟨2033, 1, 1⟩) ∧
+    gewaehrleistungsBeginn .zweifelsfrei ⟨2020, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2031, 1, 1⟩ = none := by
+  decide +kernel
+
+/-- Ergebnis beider Lesarten zusammen. -/
+inductive Gewaehrleistung37 where
+  /-- Die Frist endet an diesem Tag (`Datum.toTag`). -/
+  | ende (tag : Nat)
+  /-- Für diese Arbeit läuft keine Frist. -/
+  | keine
+  /-- Die Lesarten weichen ab. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 37 Abs 4 Satz 3: beide Lesarten (RS0134590, RS0130867); weichen sie ab, offen. -/
+def gewaehrleistungsEnde37 (zusage erkennbar zweifelsfrei : Datum) : Gewaehrleistung37 :=
+  let a := gewaehrleistungsBeginn .erkennbar zusage erkennbar zweifelsfrei
+  if a = gewaehrleistungsBeginn .zweifelsfrei zusage erkennbar zweifelsfrei then
+    match a with
+    | some t => .ende t
+    | none => .keine
+  else .offen
+
+/-- Gleich: Ende oder keine Frist; verschieden: offen. -/
+theorem gewaehrleistungsEnde37_beispiele :
+    gewaehrleistungsEnde37 ⟨2020, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = .ende (Datum.toTag ⟨2030, 3, 1⟩) ∧
+    gewaehrleistungsEnde37 ⟨2020, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 9, 1⟩ = .offen ∧
+    gewaehrleistungsEnde37 ⟨2020, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2031, 1, 1⟩ = .offen ∧
+    gewaehrleistungsEnde37 ⟨2020, 1, 1⟩ ⟨2031, 1, 1⟩ ⟨2031, 1, 1⟩ = .keine := by
   decide +kernel
 
 /-! ## § 37 Abs 5 und 6: Verwaltung vor der Verbücherung -/
