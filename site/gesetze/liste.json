@@ -5,6 +5,7 @@
   {"kurz": "AVG", "gesetzesnummer": "10005768", "titel": "Allgemeines Verwaltungsverfahrensgesetz 1991"},
   {"kurz": "ZustG", "gesetzesnummer": "10005522", "titel": "Zustellgesetz"},
   {"kurz": "KSchG", "gesetzesnummer": "10002462", "titel": "Konsumentenschutzgesetz"},
+  {"kurz": "B-KJHG 2013", "gesetzesnummer": "20008375", "titel": "Bundes-Kinder- und Jugendhilfegesetz 2013"},
   {"kurz": "B-VG", "gesetzesnummer": "10000138", "titel": "Bundes-Verfassungsgesetz"},
   {"kurz": "MRG", "gesetzesnummer": "10002531", "titel": "Mietrechtsgesetz"},
   {"kurz": "EPG", "gesetzesnummer": "20006586", "titel": "Eingetragene Partnerschaft-Gesetz"},
@@ -396,5 +397,8 @@
   {"kurz": "Zoll-TE-Inf-V 2019", "gesetzesnummer": "20010511", "titel": "Zoll-Touristenexport-Informatikverordnung 2019"},
   {"kurz": "ZollR-DG", "gesetzesnummer": "10004913", "titel": "Zollrechts-Durchführungsgesetz"},
   {"kurz": "ÄrzteG 1998", "gesetzesnummer": "10011138", "titel": "Ärztegesetz 1998"},
-  {"kurz": "Öffnungszeitengesetz 2003", "gesetzesnummer": "20002816", "titel": "Öffnungszeitengesetz 2003"}
+  {"kurz": "Öffnungszeitengesetz 2003", "gesetzesnummer": "20002816", "titel": "Öffnungszeitengesetz 2003"},
+  {"kurz": "KGEG", "gesetzesnummer": "20001054", "titel": "Kriegsgefangenenentschädigungsgesetz"},
+  {"kurz": "PolBEG", "gesetzesnummer": "10000978", "titel": "Polizeibefugnis-Entschädigungsgesetz"},
+  {"kurz": "VOEG", "gesetzesnummer": "20005369", "titel": "Verkehrsopfer-Entschädigungsgesetz"}
 ]}

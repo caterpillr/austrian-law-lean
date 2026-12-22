@@ -363,10 +363,10 @@ structure Androhung354 where
   fristTage : Nat
   deriving DecidableEq, Repr
 
-/-- **§ 354 Abs 2 Satz 2 (‚Nach fruchtlosem Ablauf der … Frist‘):** Ist die Frist an diesem Tag fruchtlos abgelaufen? Das Ende der richterlichen Frist rechnet `Saeumnis55a.fristEnde56` (Tage ab der Zustellung, § 125 ZPO über § 78 EO; Verschiebung an freien Tagen im offenen Rahmen). Bis zum Ende ‚nein‘; nach dem Ende ohne Vornahme ‚ja‘. Wurde die Handlung in der Frist vorgenommen (Tag; none: gar nicht), ‚nein‘; wurde sie erst danach vorgenommen, sagt Satz 2 nicht, ob das Zwangsmittel noch zu vollziehen ist, obwohl es nach Abs 1 ‚zur Vornahme der Handlung‘ anhalten soll: ‚offen‘. Eine Frist von null Tagen ist keine (none).
+/-- **§ 354 Abs 2 Satz 2 (‚Nach fruchtlosem Ablauf der … Frist‘):** Ist die Frist an diesem Tag fruchtlos abgelaufen? Das Ende der richterlichen Frist rechnet `Saeumnis55a.fristEnde56` (Tage ab der Zustellung, § 125 ZPO über § 78 EO). Die Handlung ist gegenüber dem Gläubiger vorzunehmen, wie bei der Leistungsfrist des § 409 ZPO: materielle Frist (`Fristart78.Art78.materiell`): Ein Ende an einem Samstag, Sonntag oder Feiertag rückt auf den nächsten Werktag, am Karfreitag bleibt das offen. Bis zum Ende ‚nein‘; nach dem Ende ohne Vornahme ‚ja‘. Wurde die Handlung in der Frist vorgenommen (Tag; none: gar nicht), ‚nein‘; wurde sie erst danach vorgenommen, sagt Satz 2 nicht, ob das Zwangsmittel noch zu vollziehen ist, obwohl es nach Abs 1 ‚zur Vornahme der Handlung‘ anhalten soll: ‚offen‘. Eine Frist von null Tagen ist keine (none).
     * @key p354/abs2/satz2 -/
 def fruchtlos354 (k : Fristkalender) (a : Androhung354) (vornahme : Option KalenderTag) (tag : KalenderTag) : Option Wertung :=
-  let ende := Saeumnis55a.fristEnde56 k a.zustellung a.fristTage
+  let ende := Saeumnis55a.fristEnde56 .materiell k a.zustellung a.fristTage
   if a.fristTage = 0 then none
   else
     let abgelaufen := Wertung.nicht (ende.rechtzeitig tag.val.toTag)
@@ -547,21 +547,29 @@ theorem geldstrafe359_grenze :
 /-- Eine Androhung von 1 000 Euro, zugestellt am 24. 11. 2026, Frist 14 Tage: das rechnerische Ende ist der Feiertag 8. 12. 2026 (Muster für Beispiele). -/
 def musterAndrohung354 : Androhung354 := ⟨.geldstrafe 100000, kt 2026 11 24, 14⟩
 
-/-- **§ 354 Abs 2 Satz 2 und 3 (Feiertag):** Die Frist endet am 8. 12. 2026 (Feiertag; offen bis 9. 12.). Mit Antrag ist das Zwangsmittel am 8. 12. noch nicht zu vollziehen, am 9. 12. ist es offen, am 10. 12. ist es zu vollziehen und zugleich ein neues anzudrohen; ohne Antrag nie. Wurde die Handlung am 8. 12. vorgenommen, ist nichts zu vollziehen; wurde sie am 9. oder 10. 12. vorgenommen, ist es offen; eine Vornahme erst nach dem Tag der Frage ändert nichts. -/
+/-- **§ 354 Abs 2 Satz 2 und 3 (Feiertag):** Die Frist fällt auf den 8. 12. 2026 (Feiertag) und endet am 9. 12. Mit Antrag ist das Zwangsmittel am 8. und 9. 12. noch nicht zu vollziehen, am 10. 12. ist es zu vollziehen und zugleich ein neues anzudrohen; ohne Antrag nie. Wurde die Handlung am 8. oder 9. 12. vorgenommen, ist nichts zu vollziehen; wurde sie am 10. 12. vorgenommen, ist es offen; eine Vornahme erst nach dem Tag der Frage ändert nichts. -/
 theorem schritt354_feiertag :
     fruchtlos354 kalender2026 musterAndrohung354 none (kt 2026 12 8) = some .nein ∧
     schritt354 .vollzug kalender2026 musterAndrohung354 none (kt 2026 12 8) true .nein = some .nichtGeregelt ∧
-    schritt354 .vollzug kalender2026 musterAndrohung354 none (kt 2026 12 9) true .nein = some .offen ∧
+    schritt354 .vollzug kalender2026 musterAndrohung354 none (kt 2026 12 9) true .nein = some .nichtGeregelt ∧
     schritt354 .vollzug kalender2026 musterAndrohung354 none (kt 2026 12 10) true .nein = some .besteht ∧
     schritt354 .neueAndrohung kalender2026 musterAndrohung354 none (kt 2026 12 10) true .nein = some .besteht ∧
     schritt354 .vollzug kalender2026 musterAndrohung354 none (kt 2026 12 10) false .nein = some .ausgeschlossen ∧
     fruchtlos354 kalender2026 musterAndrohung354 (some (kt 2026 12 8)) (kt 2026 12 10) = some .nein ∧
-    fruchtlos354 kalender2026 musterAndrohung354 (some (kt 2026 12 9)) (kt 2026 12 10) = some .offen ∧
+    fruchtlos354 kalender2026 musterAndrohung354 (some (kt 2026 12 9)) (kt 2026 12 10) = some .nein ∧
     fruchtlos354 kalender2026 musterAndrohung354 (some (kt 2026 12 10)) (kt 2026 12 10) = some .offen ∧
     fruchtlos354 kalender2026 musterAndrohung354 (some (kt 2026 12 11)) (kt 2026 12 10) = some .ja ∧
     fruchtlos354 kalender2026 { musterAndrohung354 with fristTage := 0 } none (kt 2026 12 10) = none ∧
     schritt354 .vollzug kalender2026 { musterAndrohung354 with fristTage := 0 } none (kt 2026 12 10) true .nein = none ∧
     fruchtlos354 kalender2026 { musterAndrohung354 with fristTage := 1 } none (kt 2026 11 26) = some .ja := by decide +kernel
+
+/-- **§ 354 Abs 2 Satz 2 (Karfreitag):** Zustellung am 20. 3. 2026, Frist 14 Tage: rechnerisches Ende am Karfreitag, 3. 4. 2026. Am 7. 4. ist `offen`, ob die Frist fruchtlos abgelaufen ist, am 8. 4. ist sie es; auch bei einer Vornahme am 7. 4. ist es `offen`. -/
+theorem fruchtlos354_karfreitag :
+    fruchtlos354 kalender2026 { musterAndrohung354 with zustellung := kt 2026 3 20 } none (kt 2026 4 3) = some .nein ∧
+    fruchtlos354 kalender2026 { musterAndrohung354 with zustellung := kt 2026 3 20 } none (kt 2026 4 7) = some .offen ∧
+    fruchtlos354 kalender2026 { musterAndrohung354 with zustellung := kt 2026 3 20 } none (kt 2026 4 8) = some .ja ∧
+    fruchtlos354 kalender2026 { musterAndrohung354 with zustellung := kt 2026 3 20 } (some (kt 2026 4 7)) (kt 2026 4 8) = some .offen := by
+  decide +kernel
 
 /-- **§ 354 Abs 2 Satz 2 mit OGH RS0106432 (Sichten):** Nach geänderter Sachlage ist das angedrohte Mittel nach dem Wortlaut zu vollziehen, nach der Rechtsprechung besteht keine Bindung; die neue Androhung bleibt in beiden Sichten geboten. Statt der angedrohten Haft kann nach der Rechtsprechung eine weitere Geldstrafe verhängt werden, wenn sich die Sachlage geändert hat; eine Haft statt einer Geldstrafe nicht auf Grund dieses Rechtssatzes. -/
 theorem schritt354_sichten :

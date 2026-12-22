@@ -308,13 +308,13 @@ def einstellungDrittschuldner292j (nurLaufend fortlaufend festeBetraegeBezahlt a
   if nurLaufend || !antrag then .nichtGeregelt
   else recht292j fortlaufend festeBetraegeBezahlt aufstellungZugekommen
 
-/-- **§ 292j Abs 2 Satz 1 und 4, Abs 4:** Hat das Exekutionsgericht auf Antrag des Verpflichteten die Exekution am Tag einzustellen, weil der betreibende Gläubiger der Aufforderung nicht nachgekommen ist? Die Pflicht nach Abs 2 Satz 1 muss bestehen (wird nur wegen laufenden Unterhalts oder wiederkehrender Leistungen Exekution geführt, besteht sie nach Abs 4 nicht, `pflicht292j`); ob die Frist von vier Wochen ab der Aufforderung versäumt ist, rechnet `Saeumnis55a.fristVersaeumt56` (28 Tage, offener Rahmen der Verschiebung). Versäumt und Antrag (Tatsache): `besteht`; offen `offen`; sonst ‚nicht geregelt‘. Unmögliche Tage (Übersendung vor der Aufforderung): `none`.
+/-- **§ 292j Abs 2 Satz 1 und 4, Abs 4:** Hat das Exekutionsgericht auf Antrag des Verpflichteten die Exekution am Tag einzustellen, weil der betreibende Gläubiger der Aufforderung nicht nachgekommen ist? Die Pflicht nach Abs 2 Satz 1 muss bestehen (wird nur wegen laufenden Unterhalts oder wiederkehrender Leistungen Exekution geführt, besteht sie nach Abs 4 nicht, `pflicht292j`); ob die Frist von vier Wochen ab der Aufforderung versäumt ist, rechnet `Saeumnis55a.fristVersaeumt56` (28 Tage). Die Quittung geht an den Verpflichteten, nicht an das Gericht: materielle Frist (`Fristart78.Art78.materiell`): Ein Ende an einem Samstag, Sonntag oder Feiertag rückt auf den nächsten Werktag, am Karfreitag bleibt das offen. Versäumt und Antrag (Tatsache): `besteht`; offen `offen`; sonst ‚nicht geregelt‘. Unmögliche Tage (Übersendung vor der Aufforderung): `none`.
     * @key p292j/abs2/satz1
     * @key p292j/abs2/satz4
     * @key p292j/abs4 -/
 def einstellungVerpflichteter292j (k : Fristkalender) (nurLaufend antrag : Bool) (aufforderung : KalenderTag)
     (uebersendung : Option KalenderTag) (tag : KalenderTag) : Option Ausgang :=
-  match Saeumnis55a.fristVersaeumt56 k aufforderung 28 uebersendung tag with
+  match Saeumnis55a.fristVersaeumt56 .materiell k aufforderung 28 uebersendung tag with
   | none => none
   | some v =>
     if nurLaufend || !antrag then some .nichtGeregelt
@@ -533,15 +533,23 @@ theorem ankuendigung292j_grenzen :
     ankuendigungEnde292j .abstand argKalender (kt 2000 1 30) ≠ none := by
   decide
 
-/-- **§ 292j Abs 2 Satz 1 und 4 (Grenzen):** Aufforderung am Dienstag, 10. 11. 2026: die vier Wochen enden am 8. 12. (Feiertag; ob das Ende auf den 9. 12. rückt, ist offen). Ohne Übersendung am 8. 12. nicht versäumt, am 9. 12. offen, am 10. 12. einzustellen (auf Antrag); ohne Antrag nicht geregelt; Übersendung vor der Aufforderung unmöglich. -/
+/-- **§ 292j Abs 2 Satz 1 und 4 (Grenzen):** Aufforderung am Dienstag, 10. 11. 2026: die vier Wochen fallen auf den 8. 12. (Feiertag) und enden am 9. 12. Ohne Übersendung am 8. und 9. 12. nicht versäumt, am 10. 12. einzustellen (auf Antrag); ohne Antrag nicht geregelt; Übersendung vor der Aufforderung unmöglich. -/
 theorem einstellungVerpflichteter292j_grenzen :
     einstellungVerpflichteter292j argKalender false true (kt 2026 11 10) none (kt 2026 12 8) = some .nichtGeregelt ∧
-    einstellungVerpflichteter292j argKalender false true (kt 2026 11 10) none (kt 2026 12 9) = some .offen ∧
+    einstellungVerpflichteter292j argKalender false true (kt 2026 11 10) none (kt 2026 12 9) = some .nichtGeregelt ∧
     einstellungVerpflichteter292j argKalender false true (kt 2026 11 10) none (kt 2026 12 10) = some .besteht ∧
     einstellungVerpflichteter292j argKalender false false (kt 2026 11 10) none (kt 2026 12 10) = some .nichtGeregelt ∧
     einstellungVerpflichteter292j argKalender false true (kt 2026 11 10) (some (kt 2026 12 1)) (kt 2026 12 10) = some .nichtGeregelt ∧
     einstellungVerpflichteter292j argKalender false true (kt 2026 11 10) (some (kt 2026 11 9)) (kt 2026 12 10) = none := by
   decide
+
+/-- **§ 292j Abs 2 Satz 1 und 4 (Werktag und Karfreitag):** Aufforderung am 17. 11. 2026: die vier Wochen enden am Dienstag, 15. 12., am 16. 12. ist einzustellen. Aufforderung am 6. 3. 2026: rechnerisches Ende am Karfreitag, 3. 4.; am 7. 4. `offen`, am 8. 4. einzustellen. -/
+theorem einstellungVerpflichteter292j_werktag_karfreitag :
+    einstellungVerpflichteter292j argKalender false true (kt 2026 11 17) none (kt 2026 12 15) = some .nichtGeregelt ∧
+    einstellungVerpflichteter292j argKalender false true (kt 2026 11 17) none (kt 2026 12 16) = some .besteht ∧
+    einstellungVerpflichteter292j argKalender false true (kt 2026 3 6) none (kt 2026 4 7) = some .offen ∧
+    einstellungVerpflichteter292j argKalender false true (kt 2026 3 6) none (kt 2026 4 8) = some .besteht := by
+  decide +kernel
 
 /-- **§ 292j Abs 4 (für alle Eingaben):** Wird die Exekution nur wegen laufenden Unterhalts oder anderer wiederkehrender Leistungen geführt, gibt es keine Pflicht zur Übersendung und keine Einstellung nach Abs 2 Satz 4. -/
 theorem einstellung292j_unterhalt (k : Fristkalender) (antrag a : Bool) (auff t : KalenderTag) (u : Option KalenderTag)

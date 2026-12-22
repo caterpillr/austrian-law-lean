@@ -158,7 +158,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 326 (9 Tr
 * **§ 330 Abs 4 und § 331 Abs 2 (`bestellpflicht330_genehmigung331`):** Jede Verwertung mit Bestellpflicht bedarf der Genehmigung; umgekehrt nicht (die Zwangsverwaltung bedarf der Genehmigung, eine Bestellpflicht nennt § 330 Abs 4 für sie nicht).
 * **§ 326 Abs 3 und § 292 Abs 1 (`zusammenrechnung326_292`):** ‚ausgeschlossen‘ nur, wenn § 292 Abs 1 die Zusammenrechnung bejaht und sie unterbleibt.
 * **§ 328 Abs 1 und 2 und § 294 (`gepfaendet328_wie294`, `zustellung328_wie294`):** Pfändungstag und Zuständigkeit für die Zustellung rechnen wie bei der Geldforderung.
-* **§ 328 Abs 5 und § 301 (`auftrag328_wie301`, `auftrag328_nie_beide`, `haftung328_feiertag`):** Der Auftrag folgt in der ersten Lesart § 301 Abs 1; Haftung und Kosten lesen die Frist von vier Wochen: Zustellung am 10. 11. 2026, rechnerisches Ende am Feiertag 8. 12., am 9. 12. offen, ab 10. 12. Haftung.
+* **§ 328 Abs 5 und § 301 (`auftrag328_wie301`, `auftrag328_nie_beide`, `haftung328_feiertag`):** Der Auftrag folgt in der ersten Lesart § 301 Abs 1; Haftung und Kosten lesen die Frist von vier Wochen: Zustellung am 10. 11. 2026, rechnerisches Ende am Feiertag 8. 12., verschoben auf den 9. 12., ab 10. 12. Haftung.
 * **§ 329 Abs 1 und § 308 Abs 1 (`befugnis329_wie308`):** Ist der Verwalter zur Geltendmachung befugt, so auch zum Empfang der Zahlung nach § 308.
 * **§ 329 und § 330 Abs 3 (`zustaendig330_nie_zwei`, `zustaendig330_genau_einer`, `zustaendig330_beispiele`):** Für alle Eingaben sind nie zwei zugleich zuständig; ohne Verwalter und ohne offene Sicht genau einer. Jede Rolle entscheidet in einem Beispiel, auch Verwalter bestellt und Antrag des Gläubigers zugleich.
 * **§ 326 Abs 2 Z 4 (`unternehmen326_grenzen`, `unternehmen326_feststellung`):** Ist nichts bewiesen, wird die Prägung mit vier Arbeitnehmern vermutet, mit fünf nicht; eine Feststellung in die eine oder andere Richtung geht der Vermutung für alle Eingaben vor.
@@ -170,7 +170,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 326 (9 Tr
 * Kodierung: Befugnis, Pflicht oder Zuständigkeit = ‚besteht‘; ‚unpfändbar‘, ‚unwirksam‘, ‚darf nur‘ nicht erfüllt = ‚ausgeschlossen‘; ‚auf Antrag‘ (§ 327 Abs 1, § 330 Abs 1 und 2) und ‚bedürfen der Genehmigung‘ als notwendige Bedingung; ‚insbesondere‘ = Beispiele einer offenen Liste; Schweigen = ‚nicht geregelt‘.
 * Tage als `KalenderTag`, Beträge in Cent. Antrag, Bestellung, Bewilligung, Zustellungen, Arbeitnehmerzahl, Art und Gegenstand der Verwertung sind Tatsachen; vermögenswert, unübertragbar, erforderlich, Befriedigung und höherer Erlös (§ 330 Abs 2) sind Wertungen ohne Voreinstellung; zur Prägung (§ 326 Abs 2 Z 4) nimmt das Modell den Stand der Feststellung (`Praegung326`).
 * Unmögliche Eingaben ergeben none (Haftung und Kosten vor der Zustellung des Auftrags).
-* Gesetzliche Feiertage nach dem Kalender (`Grundlagen.Fristende.anerkannterFeiertag`); das Ende der vier Wochen an einem freien Tag liegt im offenen Rahmen zwischen keiner Verschiebung und § 126 ZPO (wie `Drittschuldnererklaerung300a.erklaerungsfristEnde301`).
+* Gesetzliche Feiertage nach dem Kalender (`Grundlagen.Fristende.anerkannterFeiertag`); das Ende der vier Wochen rückt an einem Samstag, Sonntag oder Feiertag auf den nächsten Werktag, am Karfreitag bleibt das offen (materielle Frist, wie `Drittschuldnererklaerung300a.erklaerungsfristEnde301`).
 
 ## Mutationstest
 
@@ -850,15 +850,15 @@ theorem auftrag328_beispiele :
     uebersendung301 true (.abschrift .verwalter) = .besteht ∧ uebersendung301 false (.abschrift .glaeubiger) = .besteht ∧
     uebersendung301 true .gericht = .besteht := by decide
 
-/-- **§ 328 Abs 5 mit § 301 Abs 1 und 3 (Frist mit Feiertag):** Auftrag am 10. November 2026 zugestellt, keine Erklärung: die vier Wochen enden am 8. Dezember (Feiertag), der Rahmen reicht bis zum 9. Dezember. Haftung am 8. Dezember ‚nicht geregelt‘ (die Frist läuft), am 9. offen, am 10. besteht; ohne Auftrag ‚nicht geregelt‘; Kosten ebenso. -/
+/-- **§ 328 Abs 5 mit § 301 Abs 1 und 3 (Frist mit Feiertag):** Auftrag am 10. November 2026 zugestellt, keine Erklärung: die vier Wochen fallen auf den 8. Dezember (Feiertag) und enden am 9. Dezember. Haftung am 8. und 9. Dezember ‚nicht geregelt‘ (die Frist läuft), am 10. besteht; ohne Auftrag ‚nicht geregelt‘; Kosten ebenso. -/
 theorem haftung328_feiertag :
     haftung328 argKalender true ⟨kt 2026 11 10, none, .richtig, .ja, .nein⟩ (kt 2026 12 8) .ja = some .nichtGeregelt ∧
-    haftung328 argKalender true ⟨kt 2026 11 10, none, .richtig, .ja, .nein⟩ (kt 2026 12 9) .ja = some .offen ∧
+    haftung328 argKalender true ⟨kt 2026 11 10, none, .richtig, .ja, .nein⟩ (kt 2026 12 9) .ja = some .nichtGeregelt ∧
     haftung328 argKalender true ⟨kt 2026 11 10, none, .richtig, .ja, .nein⟩ (kt 2026 12 10) .ja = some .besteht ∧
     haftung328 argKalender false ⟨kt 2026 11 10, none, .richtig, .ja, .nein⟩ (kt 2026 12 10) .ja = some .nichtGeregelt ∧
     haftung328 argKalender true ⟨kt 2026 11 10, none, .richtig, .ja, .nein⟩ (kt 2026 11 9) .ja = none ∧
     kosten328 argKalender true ⟨kt 2026 11 10, none, .richtig, .ja, .nein⟩ (kt 2026 12 10) true 100000 100000 .nein = some .besteht ∧
-    kosten328 argKalender true ⟨kt 2026 11 10, none, .richtig, .ja, .nein⟩ (kt 2026 12 9) true 100000 100000 .nein = some .offen ∧
+    kosten328 argKalender true ⟨kt 2026 11 10, none, .richtig, .ja, .nein⟩ (kt 2026 12 9) true 100000 100000 .nein = some .nichtGeregelt ∧
     kosten328 argKalender false ⟨kt 2026 11 10, none, .richtig, .ja, .nein⟩ (kt 2026 12 10) true 100000 100000 .nein =
       some .nichtGeregelt := by decide +kernel
 

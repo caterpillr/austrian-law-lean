@@ -125,7 +125,7 @@ Das Modul `Aufschiebung153` bildet §§ 153 bis 158 EO in Definitionen und Sätz
 * **‚nur auf Antrag‘ (`aufschiebung153_nur_auf_antrag`, `aufschiebung153_antrag_unerheblich`):** Bei einer anderen unbeweglichen Sache ist die Aufschiebung ohne Antrag für alle Wertungen und Vorbehalte ausgeschlossen; in allen anderen Fällen ist der Antrag für das Ergebnis gleichgültig.
 * **‚Liegenschaft‘ (`liegenschaft154_155_beispiele`):** Beim Anteil, Superädifikat und Baurecht geben §§ 154 und 155 über § 238 `offen`, wo sie bei der Liegenschaft eine Folge hätten, wie die §§ 133 bis 139 im Modul `Versteigerung133`.
 * **§ 155, Grenze (`anordnung155_grenze`):** Überschuss 10 000 Euro: Annuität samt Zinsen 10 000 Euro reicht, 10 000,01 Euro nicht.
-* **§ 156 Abs 1, Feiertag (`frist156_feiertag`, `aufschiebung156_verspaetet`):** Verständigung am 24. 11. 2026, vierzehn Tage bis zum Feiertag 8. 12., offen bis 9. 12.; ein Antrag am 10. 12. ist ausgeschlossen. Für alle Eingaben: ist die Frist feststehend abgelaufen, schließt sie die Aufschiebung aus, gleich wie § 155 ausgeht.
+* **§ 156 Abs 1, Feiertag (`frist156_feiertag`, `aufschiebung156_verspaetet`):** Verständigung am 24. 11. 2026, vierzehn Tage bis zum Feiertag 8. 12., verschoben auf den 9. 12.; ein Antrag am 10. 12. ist ausgeschlossen. Für alle Eingaben: ist die Frist feststehend abgelaufen, schließt sie die Aufschiebung aus, gleich wie § 155 ausgeht.
 * **§ 157 und § 45a (`aufschiebung157_wie_45a`):** Liegen Antrag und Entscheidung vor dem Beginn, rechnet § 157 für alle Eingaben wie `Zahlungsvereinbarung45a.aufschiebungBeide45a` bei einer Geldforderung.
 * **§ 158 neben § 45 Abs 3 (`vernehmung158_und_45`):** Der betreibende Gläubiger ist nach § 158 stets zu vernehmen, auch wenn der Antrag offenkundig unberechtigt ist; nach § 45 Abs 3 wäre dann nichts geregelt.
 * **§ 158 Abs 1 und 3 (`sicherheitsleistung158_nie`, `kosten158_nie`):** Für alle Eingaben: wird nach § 158 aufgeschoben, ist keine Sicherheitsleistung aufzuerlegen; Kostenersatz ist in beide Richtungen ausgeschlossen, als Sonderregel in `Kosten74.ersatz74`.
@@ -136,7 +136,7 @@ Das Modul `Aufschiebung153` bildet §§ 153 bis 158 EO in Definitionen und Sätz
 * **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`); nach einem Beitritt kommt es auf den Antrag des führenden betreibenden Gläubigers an (§ 502 Abs 5). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Rechtsfolge = `besteht`; ‚kann‘ = Befugnis (`besteht` bei der Frage nach der Befugnis); ‚nur auf Antrag‘ und ‚bei sonstigem Ausschluss‘ = notwendige Bedingung (fehlt sie, `ausgeschlossen`); ‚möglich bis‘ = danach `ausgeschlossen`; ‚keinen Kostenersatz‘ = `ausgeschlossen`; Schweigen des Textes = ‚nicht geregelt‘.
 * Beträge in Cent. Pfändbarer Betrag im Jahr, Erträgnisse, Auslagen, Jahresleistung, Forderung samt Nebengebühren und die vorgehenden Ansprüche sind Eingaben (Prognosen); die Deckung durch gepfändete Objekte, die Vergeblichkeit der Kosten, die Merkmale des § 158 und der Wegfall seiner Voraussetzungen sind Wertungen. `Ertraege113.ueberschuss121` zieht die Auslagen mit natürlicher Subtraktion ab: übersteigen sie die Erträgnisse, ist der Überschuss null.
-* Tage als `KalenderTag`. Verständigung, Antrag, Schätzung, Einlangen, Beginn der Versteigerung und Rechtskraft der Klärung sind Tatsachen. Fristberechnung: Der Tag der Verständigung zählt nicht; Verschiebung offen zwischen keiner und § 126 Abs 2 ZPO.
+* Tage als `KalenderTag`. Verständigung, Antrag, Schätzung, Einlangen, Beginn der Versteigerung und Rechtskraft der Klärung sind Tatsachen. Fristberechnung: Der Tag der Verständigung zählt nicht; die Antragsfrist des § 156 rückt nach § 126 Abs 2 ZPO über § 78 EO (Verfahrensfrist, `Fristart78`); beim Jahr des § 158 Abs 2 ist die Verschiebung offen.
 * Unmögliche Eingaben ergeben `none`: Forderung null bei der Exekution auf wiederkehrende Geldforderungen (`aufschiebung153` über `Bestellung99.aufschiebung99b`), Jahresleistung oder Forderung null (`deckung155`), eine Entscheidung vor dem Beginn auf einen Antrag danach (`aufschiebungNach157`), ein Tag vor dem Einlangen (`fortsetzung158`).
 
 ## Mutationstest
@@ -284,18 +284,18 @@ def anordnung155 (g : Gegenstand97) (w : Wirkung155) (antragDesVerpflichteten ve
 
 /-! ## Frist für den Antrag nach § 155, Unterbleiben der Schätzung (§ 156) -/
 
-/-- **§ 156 Abs 1 (Fristende, offener Rahmen):** Vierzehn Tage nach der Verständigung des Verpflichteten von der Bewilligung der Versteigerung; der Tag der Verständigung zählt nicht (§ 125 ZPO über § 78 EO), ein Ende an einem Samstag, Sonntag, Feiertag oder Karfreitag liegt zwischen keiner Verschiebung und § 126 Abs 2 ZPO (über `Saeumnis55a.fristEnde56`, `Bewilligung7.rahmen7`).
+/-- **§ 156 Abs 1 (Fristende):** Vierzehn Tage nach der Verständigung des Verpflichteten von der Bewilligung der Versteigerung; der Tag der Verständigung zählt nicht (§ 125 ZPO über § 78 EO), ein Ende an einem Samstag, Sonntag, Feiertag oder Karfreitag rückt nach § 126 Abs 2 ZPO (Verfahrensfrist, über `Saeumnis55a.fristEnde56`).
     * @key p156/abs1 -/
 def fristEnde156 (k : Fristkalender) (verstaendigung : KalenderTag) : Ende :=
-  Saeumnis55a.fristEnde56 k verstaendigung 14
+  Saeumnis55a.fristEnde56 .verfahren k verstaendigung 14
 
-/-- **§ 156 Abs 1:** Ist der am Tag des Antrags angebrachte Antrag auf Aufschiebung nach § 155 rechtzeitig? ‚müssen bei sonstigem Ausschluss innerhalb vierzehn Tagen … angebracht werden‘: notwendige Bedingung; nach dem Fristende `ausgeschlossen`, bis dahin ‚nicht geregelt‘ (ob aufzuschieben ist, sagt § 155), im offenen Rahmen `offen`. Zu einem Antrag vor der Verständigung sagt Abs 1 nichts (‚nicht geregelt‘).
+/-- **§ 156 Abs 1:** Ist der am Tag des Antrags angebrachte Antrag auf Aufschiebung nach § 155 rechtzeitig? ‚müssen bei sonstigem Ausschluss innerhalb vierzehn Tagen … angebracht werden‘: notwendige Bedingung; nach dem Fristende `ausgeschlossen`, bis dahin ‚nicht geregelt‘ (ob aufzuschieben ist, sagt § 155). Zu einem Antrag vor der Verständigung sagt Abs 1 nichts (‚nicht geregelt‘).
     * @key p156/abs1 -/
 def frist156 (k : Fristkalender) (verstaendigung antrag : KalenderTag) : Ausgang :=
   if antrag.val.toTag < verstaendigung.val.toTag then .nichtGeregelt
   else notwendigeBedingung ((fristEnde156 k verstaendigung).rechtzeitig antrag.val.toTag)
 
-/-- **§ 155 mit § 156 Abs 1 (beide Sichten):** die Anordnung nach `anordnung155`, eingeschränkt durch die Frist (`frist156`): verspätet `ausgeschlossen`; im offenen Rahmen `offen`, außer § 155 sagt ohnehin nichts; sonst wie § 155.
+/-- **§ 155 mit § 156 Abs 1 (beide Sichten):** die Anordnung nach `anordnung155`, eingeschränkt durch die Frist (`frist156`): verspätet `ausgeschlossen`; ist die Rechtzeitigkeit offen, `offen`, außer § 155 sagt ohnehin nichts; sonst wie § 155.
     * @key p155/abs1
     * @key p156/abs1 -/
 def aufschiebung156 (k : Fristkalender) (verstaendigung antrag : KalenderTag) (g : Gegenstand97) (w : Wirkung155) (verzichtImVoraus : Bool)
@@ -527,18 +527,28 @@ theorem deckung155_rechtsprechung_enger (t : Tilgung155) (e : Nat) (l : List Nat
   unfold deckung155 at *
   split at h <;> simp_all <;> omega
 
-/-- **§ 156 Abs 1, Fristende auf einem Feiertag:** Verständigung am Dienstag, 24. 11. 2026; vierzehn Tage enden am Feiertag 8. 12., offen bis 9. 12. Antrag am Tag der Verständigung und am 8. 12.: wie § 155 (Befugnis nach beiden Sichten); am 9. 12. `offen`; am 10. 12. `ausgeschlossen`; vor der Verständigung sagt Abs 1 nichts. -/
+/-- **§ 156 Abs 1, Fristende auf einem Feiertag:** Verständigung am Dienstag, 24. 11. 2026; vierzehn Tage enden am Feiertag 8. 12., verschoben auf den 9. 12. Antrag am Tag der Verständigung, am 8. und am 9. 12.: wie § 155 (Befugnis nach beiden Sichten); am 10. 12. `ausgeschlossen`; vor der Verständigung sagt Abs 1 nichts. -/
 theorem frist156_feiertag :
-    fristEnde156 kalender2026 (kt 2026 11 24) = .offen (kt 2026 12 8).val.toTag (kt 2026 12 9).val.toTag ∧
+    fristEnde156 kalender2026 (kt 2026 11 24) = .am (kt 2026 12 9).val.toTag ∧
     frist156 kalender2026 (kt 2026 11 24) (kt 2026 11 24) = .nichtGeregelt ∧
     frist156 kalender2026 (kt 2026 11 24) (kt 2026 12 8) = .nichtGeregelt ∧
-    frist156 kalender2026 (kt 2026 11 24) (kt 2026 12 9) = .offen ∧
+    frist156 kalender2026 (kt 2026 11 24) (kt 2026 12 9) = .nichtGeregelt ∧
     frist156 kalender2026 (kt 2026 11 24) (kt 2026 12 10) = .ausgeschlossen ∧
     frist156 kalender2026 (kt 2026 11 24) (kt 2026 11 23) = .nichtGeregelt ∧
     aufschiebung156 kalender2026 (kt 2026 11 24) (kt 2026 12 8) .liegenschaft .befugnis false (.vereinbart 800000) 1200000 [200000] 0 = some .besteht ∧
-    aufschiebung156 kalender2026 (kt 2026 11 24) (kt 2026 12 9) .liegenschaft .befugnis false (.vereinbart 800000) 1200000 [200000] 0 = some .offen ∧
+    aufschiebung156 kalender2026 (kt 2026 11 24) (kt 2026 12 9) .liegenschaft .befugnis false (.vereinbart 800000) 1200000 [200000] 0 = some .besteht ∧
     aufschiebung156 kalender2026 (kt 2026 11 24) (kt 2026 12 9) .liegenschaft .befugnis false (.vereinbart 1000001) 1200000 [200000] 0 = some .nichtGeregelt ∧
     aufschiebung156 kalender2026 (kt 2026 11 24) (kt 2026 12 10) .liegenschaft .befugnis false (.vereinbart 800000) 1200000 [200000] 0 = some .ausgeschlossen := by
+  decide +kernel
+
+/-- **§ 156 Abs 1, Ende an einem Werktag:** Verständigung am Mittwoch, 25. 11. 2026: vierzehn Tage enden am Mittwoch, 9. 12. Bindet die Länge der Frist. -/
+theorem frist156_werktag :
+    fristEnde156 kalender2026 (kt 2026 11 25) = .am (kt 2026 12 9).val.toTag := by
+  decide
+
+/-- **§ 156 Abs 1, Ende am Karfreitag:** Verständigung am 20. 3. 2026: vierzehn Tage enden rechnerisch am Karfreitag, 3. 4. 2026, als Verfahrensfrist bis Dienstag, 7. 4. (§ 126 Abs 2 ZPO); eine materielle Frist bliebe hier offen. -/
+theorem frist156_karfreitag :
+    fristEnde156 kalender2026 (kt 2026 3 20) = .am (kt 2026 4 7).val.toTag := by
   decide +kernel
 
 /-- **§ 156 Abs 1 (für alle Eingaben):** Ist die Frist am Tag des Antrags (nach der Verständigung) feststehend abgelaufen, ist die Aufschiebung ausgeschlossen, gleich wie § 155 ausgeht (außer bei einer unmöglichen Eingabe). -/

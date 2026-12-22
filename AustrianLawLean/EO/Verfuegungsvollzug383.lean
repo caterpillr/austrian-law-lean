@@ -405,12 +405,12 @@ theorem haftung385_beispiele :
     haftung385 .p382z7 .inhaber (some (kt 2026 12 1)) (kt 2026 12 5) .ja (.uebergabe (kt 2026 12 4) true) = .ausgeschlossen ∧
     haftung385 .p382z7 .inhaber (some (kt 2026 12 1)) (kt 2026 12 5) .ja (.uebergabe (kt 2026 12 4) false) = .besteht := by decide
 
-/-- **§ 385 Abs 4 (Beispiele):** Auftrag und Auferlegung nur auf Antrag, die Auferlegung nur für eine abgegebene Erklärung; Zustellung am 10. 11. 2026, Fristende 8. 12. (Feiertag): an ihm rechtzeitig, am 9. 12. offen, am 10. 12. nicht; ohne Auftrag keine Frist. -/
+/-- **§ 385 Abs 4 (Beispiele):** Auftrag und Auferlegung nur auf Antrag, die Auferlegung nur für eine abgegebene Erklärung; Zustellung am 10. 11. 2026, rechnerisches Fristende 8. 12. (Feiertag), verschoben auf den 9. 12.: am 8. und 9. 12. rechtzeitig, am 10. 12. nicht; ohne Auftrag keine Frist. -/
 theorem erklaerung385_beispiele :
     auftragErklaerung385 true = .besteht ∧ auftragErklaerung385 false = .ausgeschlossen ∧
     auferlegung385 true true = .besteht ∧ auferlegung385 true false = .nichtGeregelt ∧ auferlegung385 false true = .ausgeschlossen ∧
     erklaerungRechtzeitig385 argKalender true (kt 2026 11 10) (kt 2026 12 8) = some .ja ∧
-    erklaerungRechtzeitig385 argKalender true (kt 2026 11 10) (kt 2026 12 9) = some .offen ∧
+    erklaerungRechtzeitig385 argKalender true (kt 2026 11 10) (kt 2026 12 9) = some .ja ∧
     erklaerungRechtzeitig385 argKalender true (kt 2026 11 10) (kt 2026 12 10) = some .nein ∧
     erklaerungRechtzeitig385 argKalender false (kt 2026 11 10) (kt 2026 12 8) = none ∧
     ersatz385 true = some 2500 ∧ ersatz385 false = none := by decide +kernel

@@ -1,5 +1,6 @@
 import AustrianLawLean.EO.Zuschlag182
 import AustrianLawLean.ABGB.BestandAufhebung
+import AustrianLawLean.EO.Fristart78
 
 /-!
 # Übernahme von Lasten, Berichtigung des Meistbots, Energie-Dienstbarkeiten, Kündigung und Superädifikat (§§ 200, 201, 202, 203, 204 EO)
@@ -169,7 +170,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text. Unter der geltenden Nummer: §
 * **Grundlage der Zinsen (§ 201 Abs 3 Satz 1):** ‚soweit es nicht auf Forderungen und Lasten aufzurechnen ist‘ nennt das erlegte Vadium nicht: `Lesart201`, beide gerechnet (`zinsbasis201_lesarten`).
 * **Rundung und Zinsjahr (§ 201 Abs 3 Satz 1, § 202 Abs 2 Satz 2):** Die EO sagt nicht, wie auf Cent gerundet wird: `Rundung201` (beide liegen höchstens einen Cent auseinander, `zinsen201_rundung`); das Jahr zu 365 Tagen ist Annahme.
 * **Grundverkehr beim Übernahmebetrag (§ 202 Abs 1 Satz 1):** § 202 übernimmt den Beginn mit der Wirksamerklärung nach § 201 Abs 1 Satz 2 nicht. Das Modell folgt dem Wortlaut (`rechtzeitig202_grundverkehr` zeigt die Abweichung, `rechtzeitig202_wie_201` die Gleichheit ohne Grundverkehrsrecht).
-* **Fristen ohne Verschiebungsregel:** Ob ein Fristende an einem freien Tag rückt, sagt die EO für § 201 Abs 1 und Abs 3 nicht: offener Rahmen (`fristEnde201`, `Saeumnis55a.fristEnde56`; `rechtzeitig201_feiertag`).
+* **Fristen ohne eigene Verschiebungsregel:** Ob ein Fristende an einem freien Tag rückt, sagt § 201 nicht selbst. Der Erlag des Meistbots (Abs 1) ist die Zahlung des Kaufpreises, dieselbe, an die Abs 3 die Zinsen knüpft; ob seine Frist verfahrensrechtlich oder materiell ist, lässt sich bestreiten. Das Modell rechnet sie materiell (`fristEnde201`, `Fristart78.Art78.materiell`): Ein Ende an einem Samstag, Sonntag oder Feiertag rückt auf den nächsten Werktag, am Karfreitag bleibt es offen (`rechtzeitig201_feiertag`, `rechtzeitig201_karfreitag`). Gegenlesart: Erlegt wird bei Gericht im laufenden Verfahren, dann rückte auch der Karfreitag fest (§ 126 Abs 2 ZPO über § 78 Abs 1 EO). Dasselbe gilt für den Übernahmebetrag (§ 202 Abs 1). Ebenso die 14 Tage, nach denen die Zinspflicht beginnt (Abs 3, `zinspflicht201_grenze`).
 * **Verspätete Erklärung (§ 200 Abs 1a):** § 144 Abs 2 sagt nicht, was eine Erklärung nach 14 Tagen bewirkt; `erklaert200` gibt `offen` (wie `Schaetzung140.erklaerung144`: `nichtGeregelt`, kein ‚nur‘), die nachfolgende Energie-Dienstbarkeit ist dann offen.
 * **‚halbjährig‘ und ‚vier von Hundert‘ (§ 203 Abs 1):** Kündigungsfrist von sechs Monaten (Annahme); die Leistungen im Jahr bezogen auf das Kapital der Forderung (Annahme), ‚übersteigen‘ heißt mehr als 4 % (`kuendigung203_grenze`).
 * **Teildeckung eines Bestandrechts (§ 200 Abs 1 Satz 2 mit Abs 3):** Ein eingetragenes Bestandrecht ist unteilbar; ob es bei einer Deckung über null, aber unter seinem Wert (‚nur insoweit … als sie … Deckung finden‘) zu übernehmen ist, entscheidet der Text nicht: `Teildeckung200`, beide gerechnet (`bestand200`, `gedeckt200_lesarten`). Nach Wert null fragt das Modell nicht (dann gilt das Recht nur nach `Teildeckung200.volleDeckung` als gedeckt).
@@ -180,9 +181,9 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text. Unter der geltenden Nummer: §
 * **Grundtypen für §§ 205 ff:** `Abzug201` und `abzug201` (Posten, die den Erlag mindern), `zuErlegen201` (zu erlegender Betrag, `none` bei Posten über dem Meistbot), `inAnrechnung200` (übernommener Betrag einer nachfolgenden Last), `rechtzeitig201` und `fristEnde201` (Erlagsfrist), `zinspflicht201`, `zinsbasis201` und `zinsen201` (Zinsen), `ohneAnrechnung200` (Lasten ohne Anrechnung).
 * **Zu erlegender Betrag (`zuErlegen201_grenzen`, `zuErlegen201_ohne_rueckstand_und_gebuehr`):** Für alle Eingaben nie mehr als das Meistbot, und mit Minderungen und Vadium deckt er es ganz; Rückstände, Kosten und Übertragungsgebühren ändern ihn nie. Ein Vadium über dem Rest ergibt null (`zuErlegen201_grenze`).
 * **Vadium wie § 180 (`erlegt201_wie_180`):** Genügt das Vadium nach `Termin177.erlagGenuegt180`, mindert es den Erlag für alle Eingaben mindestens um das Vadium nach § 179 Abs 1.
-* **Fristen (`rechtzeitig201_feiertag`, `zinspflicht201_grenze`):** Rechtskraft am 8. 10. 2026: Ende am Feiertag 8. 12., offen bis 9. 12.; Zinsen ab dem 15. Tag nach dem Zuschlag.
+* **Fristen (`rechtzeitig201_feiertag`, `zinspflicht201_grenze`):** Rechtskraft am 8. 10. 2026: Ende am Feiertag 8. 12., verschoben auf den 9. 12.; Zinsen ab dem 15. Tag nach dem Zuschlag.
 * **Lesart und Rechtsprechung zum Vorrang (`ohneAnrechnung200_vorAllen`):** Mit Vorrang vor allen Pfandrechten ist eine private Last nach allen Lesarten und Sichten ohne Anrechnung zu übernehmen.
-* **Säumnis aus der gesetzlichen Frist (`saeumnis201_wie_190_191`, `saeumnis201_feiertag`):** `nichtSaeumig201` rechnet die Säumnis des Erstehers aus der Frist des § 201 Abs 1; `antrag190Nach201` und `einfluss191Nach201` geben für alle Eingaben bei feststehender Säumnis dieselbe Antwort wie `Verwaltung188.antragNach190` und `Verwaltung188.einfluss191` mit der Säumnis als Tatsache, im offenen Rahmen `offen`, wo beide auseinandergehen. Verwaltung188 kann dieses Modul nicht importieren (Zuschlag182 importiert Verwaltung188); dort bleibt die Säumnis Tatsache.
+* **Säumnis aus der gesetzlichen Frist (`saeumnis201_wie_190_191`, `saeumnis201_feiertag`):** `nichtSaeumig201` rechnet die Säumnis des Erstehers aus der Frist des § 201 Abs 1; `antrag190Nach201` und `einfluss191Nach201` geben für alle Eingaben bei feststehender Säumnis dieselbe Antwort wie `Verwaltung188.antragNach190` und `Verwaltung188.einfluss191` mit der Säumnis als Tatsache. Verwaltung188 kann dieses Modul nicht importieren (Zuschlag182 importiert Verwaltung188); dort bleibt die Säumnis Tatsache.
 * **Erklärung wie § 144 (`erklaert200_wie_144`):** Für alle Eingaben ist eine abgegebene Erklärung genau dann wirksam (`ja`), wenn `Schaetzung140.erklaerung144` `besteht` gibt, und nie `nein`; verspätet (dort `nichtGeregelt`) ist sie `offen`.
 * **Bestandrecht bei Teildeckung, nachgezogen mit EO Paket 12 (`gedeckt200_lesarten`, `bestand200_beispiele`):** Bisher ließ `bestand200` den Ersteher ein eingetragenes Bestandrecht schon bei einer Deckung über null übernehmen; `Dienstbarkeit224.bestand227` (§ 227 Abs 2) verlangte volle Deckung. Beide nehmen jetzt die Lesart `Teildeckung200` (bisheriges Verhalten: `Teildeckung200.jedeDeckung`); für alle Eingaben und beide Lesarten passen sie zusammen (`Dienstbarkeit224.bestand200_und_227`).
 * **Zuschlag unter Vorbehalt (`beginn201_wie_183`):** Die Erlagsfrist beginnt für alle Eingaben genau dann mit der Wirksamerklärung, wenn `Zuschlag182.art183` den Zuschlag unter Vorbehalt gibt.
@@ -437,12 +438,12 @@ def beginn201 (grundverkehr : Bool) (rechtskraftZuschlag : KalenderTag) (rechtsk
     Option KalenderTag :=
   if grundverkehr then rechtskraftWirksamerklaerung else some rechtskraftZuschlag
 
-/-- **§ 201 Abs 1 Satz 1 (Fristende, offener Rahmen):** ‚binnen zwei Monaten ab‘ dem Beginn (`Datum.plusMonate`, Klemmregel am Monatsende); ob ein Ende an einem freien Tag rückt, sagt die EO nicht: offener Rahmen zwischen keiner Verschiebung und § 126 Abs 2 ZPO (`Bewilligung7.rahmen7`).
+/-- **§ 201 Abs 1 Satz 1 (Fristende):** ‚binnen zwei Monaten ab‘ dem Beginn (`Datum.plusMonate`, Klemmregel am Monatsende); ein Ende an einem Samstag, Sonntag oder Feiertag rückt nach § 903 Satz 3 ABGB mit Art 5 EuFrÜb, am Karfreitag ist das offen (`Fristart78.ende78`, materiell; Lesart, siehe Modulkopf).
     * @key p201/abs1/satz1 -/
 def fristEnde201 (k : Fristkalender) (beginn : KalenderTag) : Ende :=
-  Bewilligung7.rahmen7 .keine .zpo126 k (Datum.plusMonate beginn.val 2).toTag
+  Fristart78.ende78 .materiell k (Datum.plusMonate beginn.val 2).toTag
 
-/-- **§ 201 Abs 1 Satz 1 und 2:** Ist der Erlag am Tag rechtzeitig? Bis zum Fristende `ja`, im offenen Rahmen `offen`, danach `nein` (`fristEnde201` ab `beginn201`). Hat die Frist noch nicht begonnen (Wirksamerklärung noch nicht rechtskräftig), ist der Erlag nicht verspätet: `ja`; ein Erlag vor dem Beginn ebenso.
+/-- **§ 201 Abs 1 Satz 1 und 2:** Ist der Erlag am Tag rechtzeitig? Bis zum Fristende `ja`, danach `nein` (`fristEnde201` ab `beginn201`). Hat die Frist noch nicht begonnen (Wirksamerklärung noch nicht rechtskräftig), ist der Erlag nicht verspätet: `ja`; ein Erlag vor dem Beginn ebenso.
     * @key p201/abs1/satz1
     * @key p201/abs1/satz2 -/
 def rechtzeitig201 (k : Fristkalender) (grundverkehr : Bool) (rechtskraftZuschlag : KalenderTag)
@@ -451,11 +452,11 @@ def rechtzeitig201 (k : Fristkalender) (grundverkehr : Bool) (rechtskraftZuschla
   | none => .ja
   | some b => (fristEnde201 k b).rechtzeitig erlag.val.toTag
 
-/-- **§ 201 Abs 3 Satz 1 (Pflicht):** Hat der Ersteher das Meistbot zu verzinsen? ‚Wird das Meistbot nicht binnen 14 Tagen nach Erteilung des Zuschlags erlegt‘: Tag der Erteilung zählt nicht, Ende über `Saeumnis55a.fristEnde56` (offener Rahmen); Erlag nach dem Ende `ja`, im offenen Rahmen `offen`, sonst `nein`. Ein Erlag vor der Erteilung des Zuschlags ist unmöglich: `none`.
+/-- **§ 201 Abs 3 Satz 1 (Pflicht):** Hat der Ersteher das Meistbot zu verzinsen? ‚Wird das Meistbot nicht binnen 14 Tagen nach Erteilung des Zuschlags erlegt‘: Tag der Erteilung zählt nicht, Ende über `Saeumnis55a.fristEnde56` als materielle Frist (`Fristart78.Art78.materiell`): Ein Ende an einem Samstag, Sonntag oder Feiertag rückt auf den nächsten Werktag, am Karfreitag bleibt das offen; Erlag nach dem Ende `ja`, sonst `nein`. Ein Erlag vor der Erteilung des Zuschlags ist unmöglich: `none`.
     * @key p201/abs3/satz1 -/
 def zinspflicht201 (k : Fristkalender) (zuschlag erlag : KalenderTag) : Option Wertung :=
   if erlag.val.toTag < zuschlag.val.toTag then none
-  else some (Wertung.nicht ((Saeumnis55a.fristEnde56 k zuschlag 14).rechtzeitig erlag.val.toTag))
+  else some (Wertung.nicht ((Saeumnis55a.fristEnde56 .materiell k zuschlag 14).rechtzeitig erlag.val.toTag))
 
 /-- Ob das bei Gericht erlegte Vadium die Grundlage der Zinsen nach § 201 Abs 3 Satz 1 mindert (Lesart, keine Voreinstellung): ‚soweit es nicht auf Forderungen und Lasten aufzurechnen ist‘ nennt das Vadium nicht; es liegt aber schon bei Gericht (Abs 2). -/
 inductive Lesart201 where
@@ -510,7 +511,7 @@ def masse201 : Betrag201 → Ausgang
 
 /-! ## Säumnis des Erstehers (§ 201 Abs 1 mit §§ 190 und 191 Z 2) -/
 
-/-- **§ 201 Abs 1 Satz 1 und 2 (Säumnis):** Ist der Ersteher am Tag mit dem Erlag des Meistbots nicht säumig? Hat er bis zum Tag erlegt (Tag des Erlags, `none`: noch nicht; ein späterer Erlag zählt am Tag nicht), zählt der Tag des Erlags, sonst der Tag selbst; rechtzeitig nach `rechtzeitig201`: `ja`, im offenen Rahmen `offen`, danach `nein`.
+/-- **§ 201 Abs 1 Satz 1 und 2 (Säumnis):** Ist der Ersteher am Tag mit dem Erlag des Meistbots nicht säumig? Hat er bis zum Tag erlegt (Tag des Erlags, `none`: noch nicht; ein späterer Erlag zählt am Tag nicht), zählt der Tag des Erlags, sonst der Tag selbst; rechtzeitig nach `rechtzeitig201`: `ja`, danach `nein`.
     * @key p201/abs1/satz1
     * @key p201/abs1/satz2 -/
 def nichtSaeumig201 (k : Fristkalender) (grundverkehr : Bool) (rechtskraftZuschlag : KalenderTag)
@@ -780,16 +781,25 @@ theorem erlegt201_beispiele :
     erlegt201 { bieter := .sonstiger, schaetzwert := 30000000, erlassen := 0, erlegt := some (.andere 3000000) } = 0 ∧
     erlegt201 { bieter := .sonstiger, schaetzwert := 30000000, erlassen := 0, erlegt := none } = 0 := by decide
 
-/-- **§ 201 Abs 1 Satz 1 und 2, Fristende auf einem Feiertag:** Rechtskraft des Zuschlags am 8. 10. 2026: zwei Monate bis zum Feiertag 8. 12., offen bis 9. 12.; am 8. 12. rechtzeitig, am 9. 12. `offen`, am 10. 12. verspätet. Mit Grundverkehrsgesetz und noch nicht rechtskräftiger Wirksamerklärung läuft die Frist nicht (`ja`); mit Rechtskraft der Wirksamerklärung am 30. 11. 2026 bis 1. 2. 2027 (der 30. 1. ist ein Samstag, offen), am 29. 1. rechtzeitig. Am Tag des Beginns rechtzeitig. -/
+/-- **§ 201 Abs 1 Satz 1 und 2, Fristende auf einem Feiertag:** Rechtskraft des Zuschlags am 8. 10. 2026: zwei Monate bis zum Feiertag 8. 12., verschoben auf den 9. 12.; am 8. und 9. 12. rechtzeitig, am 10. 12. verspätet. Mit Grundverkehrsgesetz und noch nicht rechtskräftiger Wirksamerklärung läuft die Frist nicht (`ja`); mit Rechtskraft der Wirksamerklärung am 30. 11. 2026 bis 1. 2. 2027 (der 30. 1. ist ein Samstag), am 29. 1. rechtzeitig. Am Tag des Beginns rechtzeitig. -/
 theorem rechtzeitig201_feiertag :
-    fristEnde201 kalender2026 (kt 2026 10 8) = .offen (kt 2026 12 8).val.toTag (kt 2026 12 9).val.toTag ∧
+    fristEnde201 kalender2026 (kt 2026 10 8) = .am (kt 2026 12 9).val.toTag ∧
     rechtzeitig201 kalender2026 false (kt 2026 10 8) none (kt 2026 12 8) = .ja ∧
-    rechtzeitig201 kalender2026 false (kt 2026 10 8) none (kt 2026 12 9) = .offen ∧
+    rechtzeitig201 kalender2026 false (kt 2026 10 8) none (kt 2026 12 9) = .ja ∧
     rechtzeitig201 kalender2026 false (kt 2026 10 8) none (kt 2026 12 10) = .nein ∧
     rechtzeitig201 kalender2026 true (kt 2026 10 8) none (kt 2026 12 10) = .ja ∧
     rechtzeitig201 kalender2026 true (kt 2026 10 8) (some (kt 2026 11 30)) (kt 2027 1 29) = .ja ∧
     rechtzeitig201 kalender2026 true (kt 2026 10 8) (some (kt 2026 11 30)) (kt 2027 2 2) = .nein ∧
     rechtzeitig201 kalender2026 false (kt 2026 10 8) none (kt 2026 10 8) = .ja := by
+  decide +kernel
+
+/-- **§§ 201 Abs 1 und 202 Abs 1, Ende am Karfreitag:** Rechtskraft des Zuschlags am 3. 2. 2026: die zwei Monate enden rechnerisch am Karfreitag, 3. 4. 2026. Die Frist ist materiell gerechnet: ob der Karfreitag nach Art 5 EuFrÜb zählt, ist offen, das Ende liegt am 3. oder am 7. 4. Erlag am 3. 4. rechtzeitig, am 7. 4. `offen`, am 8. 4. verspätet; ebenso der Übernahmebetrag. -/
+theorem rechtzeitig201_karfreitag :
+    fristEnde201 kalender2026 (kt 2026 2 3) = .offen (kt 2026 4 3).val.toTag (kt 2026 4 7).val.toTag ∧
+    rechtzeitig201 kalender2026 false (kt 2026 2 3) none (kt 2026 4 3) = .ja ∧
+    rechtzeitig201 kalender2026 false (kt 2026 2 3) none (kt 2026 4 7) = .offen ∧
+    rechtzeitig201 kalender2026 false (kt 2026 2 3) none (kt 2026 4 8) = .nein ∧
+    rechtzeitig202 kalender2026 (kt 2026 2 3) (kt 2026 4 7) = .offen := by
   decide +kernel
 
 /-- **§ 202 Abs 1 Satz 1 und § 201 Abs 1 Satz 2, Abweichung:** Bei Grundverkehrsrecht beginnt die Frist für den Übernahmebetrag schon mit der Rechtskraft der Zuschlagserteilung (8. 10. 2026; am 10. 12. verspätet), die für das Meistbot erst mit der Rechtskraft der Wirksamerklärung (30. 11.; am 10. 12. rechtzeitig). Ohne Grundverkehrsrecht rechnen beide gleich (für alle Tage, `rechtzeitig202_wie_201`). -/
@@ -803,14 +813,16 @@ theorem rechtzeitig202_wie_201 (k : Fristkalender) (r e : KalenderTag) (w : Opti
     rechtzeitig202 k r e = rechtzeitig201 k false r w e := by
   simp [rechtzeitig202, rechtzeitig201, beginn201]
 
-/-- **§ 201 Abs 3 Satz 1, Grenze:** Zuschlag am 1. 12. 2026: Erlag am 15. 12. (14. Tag) ohne Zinsen, am 16. 12. mit; am Tag des Zuschlags ohne; vor dem Zuschlag `none`. Zuschlag am 24. 11. 2026: der 14. Tag ist der Feiertag 8. 12., Erlag am 9. 12. `offen`. -/
+/-- **§ 201 Abs 3 Satz 1, Grenze:** Zuschlag am 1. 12. 2026: Erlag am 15. 12. (14. Tag) ohne Zinsen, am 16. 12. mit; am Tag des Zuschlags ohne; vor dem Zuschlag `none`. Zuschlag am 24. 11. 2026: der 14. Tag ist der Feiertag 8. 12., Erlag am 9. 12. noch ohne Zinsen. Zuschlag am 20. 3. 2026: der 14. Tag ist der Karfreitag, 3. 4., Erlag am 7. 4. `offen`, am 8. 4. mit Zinsen. -/
 theorem zinspflicht201_grenze :
     zinspflicht201 kalender2026 (kt 2026 12 1) (kt 2026 12 15) = some .nein ∧
     zinspflicht201 kalender2026 (kt 2026 12 1) (kt 2026 12 16) = some .ja ∧
     zinspflicht201 kalender2026 (kt 2026 12 1) (kt 2026 12 1) = some .nein ∧
     zinspflicht201 kalender2026 (kt 2026 12 1) (kt 2026 11 30) = none ∧
     zinspflicht201 kalender2026 (kt 2026 11 24) (kt 2026 12 8) = some .nein ∧
-    zinspflicht201 kalender2026 (kt 2026 11 24) (kt 2026 12 9) = some .offen ∧
+    zinspflicht201 kalender2026 (kt 2026 11 24) (kt 2026 12 9) = some .nein ∧
+    zinspflicht201 kalender2026 (kt 2026 3 20) (kt 2026 4 7) = some .offen ∧
+    zinspflicht201 kalender2026 (kt 2026 3 20) (kt 2026 4 8) = some .ja ∧
     zinspflicht201 kalender2026 (kt 2026 11 24) (kt 2026 12 10) = some .ja := by
   decide +kernel
 
@@ -875,17 +887,17 @@ theorem saeumnis201_wie_190_191 (s : Sicht5b) (g : Gegenstand97) (z : Verwaltung
       einfluss191Nach201 v f k gv r w e t = Verwaltung188.einfluss191 (.ersteher v true) f) := by
   refine ⟨fun h => ?_, fun h => ?_⟩ <;> simp [antrag190Nach201, einfluss191Nach201, h]
 
-/-- **§ 190 und § 191 Z 2 mit § 201 Abs 1, Fristende auf einem Feiertag:** Rechtskraft des Zuschlags am 8. 10. 2026, Frist offen bis 9. 12., kein Erlag. Am 8. 12. nicht säumig: Antrag nach § 190 möglich, Einflussnahme wie der betreibende Gläubiger. Am 9. 12. offen: nach der Rechtsprechung gehen `besteht` und `ausgeschlossen` auseinander (`offen`), ebenso die Einflussnahme. Am 10. 12. säumig: Antrag nach der Rechtsprechung `ausgeschlossen`, nach dem Wortlaut nicht geregelt, Einflussnahme nicht geregelt. Am 1. 12. erlegt: am 10. 12. nicht säumig; Erlag erst am 11. 12.: am 10. 12. säumig. Ist der Ersteher selbst Verwalter, sagt Z 2 nichts. Übergabe ohne Zuschlag: `none` wie § 190. -/
+/-- **§ 190 und § 191 Z 2 mit § 201 Abs 1, Fristende auf einem Feiertag:** Rechtskraft des Zuschlags am 8. 10. 2026, Frist bis 9. 12. (der 8. 12. ist Feiertag), kein Erlag. Am 8. und 9. 12. nicht säumig: Antrag nach § 190 möglich, Einflussnahme wie der betreibende Gläubiger. Am 10. 12. säumig: Antrag nach der Rechtsprechung `ausgeschlossen`, nach dem Wortlaut nicht geregelt, Einflussnahme nicht geregelt. Am 1. 12. erlegt: am 10. 12. nicht säumig; Erlag erst am 11. 12.: am 10. 12. säumig. Ist der Ersteher selbst Verwalter, sagt Z 2 nichts. Übergabe ohne Zuschlag: `none` wie § 190. -/
 theorem saeumnis201_feiertag :
     antrag190Nach201 .rechtsprechung .liegenschaft .erteilt false kalender2026 false (kt 2026 10 8) none none (kt 2026 12 8) = some .besteht ∧
-    antrag190Nach201 .rechtsprechung .liegenschaft .erteilt false kalender2026 false (kt 2026 10 8) none none (kt 2026 12 9) = some .offen ∧
+    antrag190Nach201 .rechtsprechung .liegenschaft .erteilt false kalender2026 false (kt 2026 10 8) none none (kt 2026 12 9) = some .besteht ∧
     antrag190Nach201 .rechtsprechung .liegenschaft .erteilt false kalender2026 false (kt 2026 10 8) none none (kt 2026 12 10) = some .ausgeschlossen ∧
     antrag190Nach201 .wortlaut .liegenschaft .erteilt false kalender2026 false (kt 2026 10 8) none none (kt 2026 12 10) = some .nichtGeregelt ∧
     antrag190Nach201 .rechtsprechung .liegenschaft .erteilt false kalender2026 false (kt 2026 10 8) none (some (kt 2026 12 1)) (kt 2026 12 10) = some .besteht ∧
     antrag190Nach201 .rechtsprechung .liegenschaft .erteilt false kalender2026 false (kt 2026 10 8) none (some (kt 2026 12 11)) (kt 2026 12 10) = some .ausgeschlossen ∧
     antrag190Nach201 .rechtsprechung .liegenschaft .nichtErteilt true kalender2026 false (kt 2026 10 8) none none (kt 2026 12 9) = none ∧
     einfluss191Nach201 false .besteht kalender2026 false (kt 2026 10 8) none none (kt 2026 12 8) = .besteht ∧
-    einfluss191Nach201 false .besteht kalender2026 false (kt 2026 10 8) none none (kt 2026 12 9) = .offen ∧
+    einfluss191Nach201 false .besteht kalender2026 false (kt 2026 10 8) none none (kt 2026 12 9) = .besteht ∧
     einfluss191Nach201 false .besteht kalender2026 false (kt 2026 10 8) none none (kt 2026 12 10) = .nichtGeregelt ∧
     einfluss191Nach201 true .besteht kalender2026 false (kt 2026 10 8) none none (kt 2026 12 8) = .nichtGeregelt := by
   decide +kernel

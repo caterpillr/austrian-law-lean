@@ -189,6 +189,7 @@ DIAGRAMM_SEITEN = [
     ("site/stufenbau.md", "diagramme/stufenbau.html"),
     ("site/zpo-diagramme.md", "diagramme/zpo.html"),
     ("site/stpo-diagramme.md", "diagramme/stpo.html"),
+    ("site/kurzzeitvermietung-diagramm.md", "diagramme/kurzzeitvermietung.html"),
 ]
 # Unterseiten unter „Verwandte Projekte“ (je Projekt oder Gruppe eine Seite): (Quelle, Ausgabe). Navigation „Verwandte Projekte“.
 VERWANDTE_SEITEN = [
@@ -307,13 +308,13 @@ THEMEN_ZUSATZ = {8: "Querschnitt und Grundlagen", 9: "Kleine Vorschriften"}
 # Hauptthema eines Moduls nach seinem Verzeichnis (Gesetz); Ausnahmen je Datei in `THEMA_DATEI`.
 # Ein neues Gesetzesverzeichnis braucht hier einen Eintrag, sonst steht es unter „Weitere“.
 THEMA_GESETZ = {
-    1: "EheG EPG KBGG EKPG FamZeitbG FMedG IVFFondsG FLAG PatVG OTPG NAeG UVG VKG AussStrG GKTG ErbStG AerzteG KAKuG GuKG UbG HeimAufG AMG ApothekenG PStG RelKEG TEG",
+    1: "EheG EPG KBGG EKPG FamZeitbG FMedG IVFFondsG FLAG PatVG OTPG NAeG UVG VKG AussStrG GKTG ErbStG AerzteG KAKuG GuKG UbG HeimAufG AMG ApothekenG PStG RelKEG TEG WrLBG BKJHG WKJHG KKJHG",
     2: "AMPFG AMSG APG APSG APflG ARG ASVG ASchG AUeG AVRAG AZG AlVG AngG ArbVG AuslBG BAG BBG BEinstG BMSVG BPGG BSVG "
        "EFZG GSVG GlBG HBeG IESG KJBG MSchG SchPflG SchUG SchZG SchOG StudFG SchBG UG FHG HSG UrlG SHGG WMG SOHAG NOeKGG FreiwG DLSG "
-       "WrKGG WrJSchG BgldJSchG KOVG OFG HOG WFBG BDG GehG VBG PG1965 DHG BUAG BKUVG NVG LAG LDG PKG BezugeG RUG BRPG HbG HeimarbG BSchEG FSVG JournG KtnHG TirHPG WrWWPG Heimrecht",
+       "WrKGG WrJSchG BgldJSchG KOVG KGEG OFG HOG WFBG BDG GehG VBG PG1965 DHG BUAG BKUVG NVG LAG LDG PKG BezugeG RUG BRPG HbG HeimarbG BSchEG FSVG JournG KtnHG TirHPG WrWWPG Heimrecht",
     3: "MRG RichtWG WEG BTVG WGG WrBaumSchG WWFSG HeizKG BgldBauG KBO NOeBO OoeBauO SbgBauPolG StmkBauG TBO VbgBauG WrBO GBG BauRG "
        "GrStG BWAG DMSG ElWG MaklerG GrEStG GGG WWBG Raumordnung EAVG EWG EAG LiegTeilG WKlG KlGG NOeCPG KtnCPG SbgCampG",
-    4: "BSpG ABGB FAGG KSchG VGG PRG VKrG TNG AStG ZivMediatG EO PHG ZaDiG VZKG VersVG KHVG TKG ECG EKHG EisbBFG MarkSchG NOeFischG OoeFischG BWG ESAEG FMGwG "
+    4: "BSpG ABGB FAGG KSchG VGG PRG VKrG TNG AStG ZivMediatG EO PHG ZaDiG VZKG VersVG KHVG VOEG TKG ECG EKHG EisbBFG MarkSchG NOeFischG OoeFischG BWG ESAEG FMGwG "
        "NOeJagdG OoeJagdG WRG ForstG Naturschutz AWG UVPG IGL LMSVG",
     5: "AktG BAO EStG FinStrG FlexKapGG GenG GewO GmbHG IO InvFG KStG KommStG KryptowaehrungsVO UGB UStG UmgrStG UmwG WAG KMG BoerseG VAG "
        "VbVG VerG WiEReG UWG KartG WettbG PSG StiftEG OeZG BVergG GebG NoVAG MinStG NEHG ALSAG LFAbgabe LandesAbg Einfuhr PakStG FlugAbgG VersStG EKEG URG HAG BgldKFBG "
@@ -322,7 +323,7 @@ THEMA_GESETZ = {
     6: "AVG VStG VwGVG ZustG StGB StPO GSchG JGG SMG SPG StVO FSG KFG WaffG TSchG TilgG GSpG BStMG WrParkG "
        "NOeVAG StmkVAG KtnVAG NOeHHG WrTHG TNRSG VOG LFG GelverkG KflG StVG BewHG EisbG WLSG StLSG OoePolStG Landespolizeistrafrecht",
     7: "BVG EMRK StGG DSG DSGVO NRWO WEviG BPraesWG EuWO PartG VAbstG VBefrG VoBG MeldeG StbG PassG AsylG NAG FPG BFAVG IFG UIG ORFBeitrG ZDG WG HGG "
-       "AHG JN ZPO UrhG MedienG VersG RAO NO WTBG NISG EGovG KDDG Landesverfassung GOGNR PersFrBVG GRBG StVStGermain StVWien VoGrG",
+       "AHG PolBEG JN ZPO UrhG MedienG VersG RAO NO WTBG NISG EGovG KDDG Landesverfassung GOGNR PersFrBVG GRBG StVStGermain StVWien VoGrG",
     8: "Grundlagen Befunde Faelle Praxisfaelle Fragen Pruefungen Literatur Vermoegen Aenderungen Altersgrenzen Abgaben",
     9: "Gruppen",  # die Module der kleinen Vorschriften (AustrianLawLean/Gruppen/)
 }
@@ -1385,6 +1386,10 @@ def md_zu_html(text: str, toc: bool = False, basis: str = "", seite: str = "",
 DOC = re.compile(r"/--(.*?)-/", re.S)
 
 
+# Fragen, zu denen es ein Bild gibt: Name des Satzes -> (Seite, Linktext). Docstrings können keine Links tragen (sie stehen auch in der API).
+FRAGE_BILDER = {"airbnb_eigentumswohnung": ("diagramme/kurzzeitvermietung.html", "Als Entscheidungsbaum ansehen")}
+
+
 def fragen_html(hat_docs: bool, datei: Path | None = None, basis: str = "") -> str:
     """Alle Fragen einer Lean-Datei (Standard: Fragen.lean) als HTML, mit Zwischenüberschriften."""
     return "\n".join((f"<h3>{html.escape(a['titel'])}</h3>\n" if a["titel"] else "") + a["html"]
@@ -1433,11 +1438,15 @@ def fragen_abschnitte(hat_docs: bool, datei: Path | None = None, basis: str = ""
             if hat_docs and name:
                 api = (f' <a class="api" href="{basis}docs/{modul}.html#{ns}.'
                        f'{html.escape(name.group(1))}">API</a>')
+            bild = ""
+            if name and name.group(1) in FRAGE_BILDER:
+                seite, linktext = FRAGE_BILDER[name.group(1)]
+                bild = f'<p class="a"><a href="{basis}{seite}">{html.escape(linktext)}</a></p>'
             hilfen_ausgeben()
             abschnitte[-1]["anzahl"] += 1
             aus.append(
                 f'<div class="frage {art}"><p class="f"><b>Frage.</b> {kursiv(frage)}</p>'
-                f'<p class="a"><b>Antwort.</b> {kursiv(antwort)}</p>'
+                f'<p class="a"><b>Antwort.</b> {kursiv(antwort)}</p>{bild}'
                 f'<div class="satz"><p class="satz-titel">Als Lean-Satz{api}</p>{lean_html(code)}'
                 f"</div></div>")
         else:
@@ -1543,11 +1552,14 @@ FRAGEN_GRUPPE = {
     "Wahlrecht": 7, "Eigentum": 4, "Verfassungsgesetze": 7, "Jugendschutz": 2, "Einkommensteuer": 5,
     "Altersgrenzen im Bundesrecht": 2, "Vereinsrecht und Statutenprüfung": 5,
     "Nationalratswahl: Mandatsverteilung": 7, "Strafrecht (StGB)": 6,
+    "Kinderschutz": 1,  # AustrianLawLean/Fragen/Kinderschutz.lean
+    "JungeErwachsene": 1,  # AustrianLawLean/Fragen/JungeErwachsene.lean (Kinder- und Jugendhilfe)
     "Familienzeitbonus": 1,  # AustrianLawLean/Fragen/Familienzeitbonus.lean
     "Kinderwunsch": 1,  # AustrianLawLean/Fragen/Kinderwunsch.lean
     "KaerntnerJugendschutz": 2,  # AustrianLawLean/Fragen/KaerntnerJugendschutz.lean
     "LandesVeranstaltungen": 6,  # AustrianLawLean/Fragen/LandesVeranstaltungen.lean
     "LandesProstitution": 7,  # AustrianLawLean/Fragen/LandesProstitution.lean
+    "Entschaedigungen": 1,  # AustrianLawLean/Fragen/Entschaedigungen.lean
     "Tanzschulen": 5,  # AustrianLawLean/Fragen/Tanzschulen.lean
     "FeuerwehrLaender": 6,  # AustrianLawLean/Fragen/FeuerwehrLaender.lean
     "GemeindeVertragsbedienstete": 2,  # AustrianLawLean/Fragen/GemeindeVertragsbedienstete.lean
@@ -1572,7 +1584,7 @@ FRAGEN_GRUPPE = {
     "Nachbarn": 3, "Fahrgastrechte": 4, "WasserWald": 4, "Abfall": 4, "Raumordnung": 3, "Schadenersatz": 4, "Schulden": 4, "Schule": 2, "Sozialbeitraege": 2, "Bauernbeitraege": 2, "Arbeitslosenversicherung": 2, "AltersteilzeitUebergang": 2, "KontrollmeldungAllaussagen": 2, "KrankenversicherungLeistungsbezugAllaussagen": 2, "LeistungshoeheAllaussagen": 2, "NotstandshilfeAllaussagen": 2, "PensionsleistungenAllaussagen": 2, "PflegekarenzVersicherung": 2, "RueckforderungAllaussagen": 2, "Kammerumlagen": 5, "Sozialversicherung": 2, "Studium": 2, "Fachhochschule": 2, "Schischulen": 2, "OehBeitrag": 2, "Schuelerbeihilfe": 2, "Berufsreifepruefung": 2, "BerufsreifepruefungAnerkennung": 2, "Zeitkarte": 4, "BauenGrenzen": 3, "Gesundheitsberufe": 1,
     "Unternehmenssteuern": 5, "Erdgasabgabe": 5, "KommunalsteuerAllaussagen": 5, "Unternehmensabgaben": 5, "Bundesgebuehren": 5, "Tourismusabgaben": 5, "Vergnuegungssteuer": 5, "Kohleabgabe": 5, "Gemeindeabgaben1": 5, "Gemeindeabgaben2": 5, "Gemeindegrundabgabe": 5, "Landesabgaben1": 5, "Landesabgaben2": 5, "Sonderabgaben": 5, "Windkraftabgabe": 5, "Naturabgaben": 5, "Verwaltungsabgaben": 5, "Jagdabgaben": 5, "Landesumlagen": 5, "Abschluss1": 5, "Abschluss2": 5, "Verwaltungsverfahren": 6, "Wohnungseigentum": 3, "Wohnungskauf": 3, "LandarbeitsG": 2, "Urlaubskarenz": 2, "Personenstand": 1, "Schulorganisation": 2, "Schulversuche": 2, "Lebensmittel": 4, "Lehrerdienstrecht": 2, "Pensionskasse": 2, "Nationalrat": 7, "Freiberufler": 2, "FsvgBeitragAllaussagen": 2, "Abgabenexekution": 5, "Eisenbahn": 6, "PensionskasseErtrag": 2, "EisenbahnkreuzungAllgemein": 6, "Paketsteuer": 5, "Umweltinformation": 7,
     "Unfall": 6, "Fahrregeln": 6, "Parken": 6, "HaltenParkenAllgemein": 6, "Lenkberechtigung": 6, "Vormerkungen": 6, "FuehrerscheinKlassen": 6, "Fahrpruefung": 6, "Geschwindigkeit": 6, "Gleichheit": 7,
-    "Pflichten": 4, "FischereiLaender": 4, "Baumschutz": 3, "Wohnbaufoerderung": 3, "WohnbaufoerderungLaender": 3, "Grundverkehr4": 3, "Wetten": 6, "Bausparen": 4, "JagdLaender": 4, "BestattungLaender": 1, "BestattungRest": 1, "VerwaltungspraxisWohnung": 5, "VerwaltungspraxisWertpapiere": 5, "VerwaltungspraxisWegzug": 5,
+    "Pflichten": 4, "FischereiLaender": 4, "Baumschutz": 3, "Wohnbaufoerderung": 3, "WohnbaufoerderungLaender": 3, "Grundverkehr4": 3, "Wetten": 6, "Bausparen": 4, "JagdLaender": 4, "Bestattung": 1, "BestattungLaender": 1, "BestattungRest": 1, "VerwaltungspraxisWohnung": 5, "VerwaltungspraxisWertpapiere": 5, "VerwaltungspraxisWegzug": 5,
     "WaldBegriff": 4, "DienstgeberabgabeAllgemein": 5, "NationalratAnfragen": 7, "Kriegsopfer": 2, "Heimopfer": 2,
     "Buschenschank": 5,  # AustrianLawLean/Fragen/Buschenschank.lean
     "Landespolizeistrafrecht": 6,  # AustrianLawLean/Fragen/Landespolizeistrafrecht.lean
@@ -2060,6 +2072,7 @@ PRUEFUNGEN_ORDNER = ROOT / "site" / "pruefungen"
 PRUEFUNG_FELDER = ("name", "titel", "nummer", "datei", "beginn", "defs", "berichte", "kurz")
 ABSCHNITT = re.compile(r"(?m)^<!-- ABSCHNITT ([a-z_0-9]+) -->\n")
 BERICHT_KOPF = re.compile(r"(?m)^(?=PRÜFBERICHT:)")
+KLAUSEL_KOPF = re.compile(r"(?m)^(?=KLAUSELTEXT)")
 # Ausgabe, die nur der Schnappschuss prüft (verify/check_snapshots.sh): ab der ersten Zeile `ZUSATZ-SCHNAPPSCHUSS` steht sie
 # nicht auf der Webseite, die zugehörigen `#eval`-Zeilen beginnen hinter einer Zeile `-- NUR SCHNAPPSCHUSS` in der Lean-Datei
 # (Issue #903: Zweige von `formularText`).
@@ -2163,7 +2176,7 @@ def pruefung_abschnitte(s: dict) -> dict[str, str]:
     abschnitte = {teile[i]: teile[i + 1].strip() for i in range(1, len(teile), 2)}
     n = len(s["berichte"])
     erwartet = ["einleitung", "gesetze", "formular_text", "lean_text", "nachwort"]
-    erlaubt = set(erwartet) | {f"bericht_{i}" for i in range(1, n + 1)}
+    erlaubt = set(erwartet) | {"klauseln"} | {f"bericht_{i}" for i in range(1, n + 1)}
     fehlt = [e for e in erwartet[:4] if e not in abschnitte]
     if fehlt or set(abschnitte) - erlaubt:
         raise SystemExit(f"{pfad.relative_to(ROOT)}: Abschnitte fehlen ({', '.join(fehlt) or '-'}) oder sind unbekannt "
@@ -2184,6 +2197,8 @@ def pruefung_seite(s: dict, vorlage: str, ausgaben: Path | None) -> dict:
             "formular_ueberschrift": s.get("formular_ueberschrift", "Das Dokument, wie die Parteien es lesen"),
             "formular_text": abschnitte["formular_text"], "lean_text": abschnitte["lean_text"],
             "nachwort": abschnitte.get("nachwort", ""),
+            "klauseln_abschnitt": ("### So könnten die Klauseln lauten\n\n" + abschnitte["klauseln"] + "\n\n{{klauseln}}"
+                                   if "klauseln" in abschnitte else ""),
             "berichte": "\n\n".join(f"### {titel}\n\n" + (abschnitte.get(f"bericht_{i}", "") + "\n\n").lstrip()
                                      + f"{{{{bericht_{i}}}}}" for i, titel in enumerate(s["berichte"], 1))}
     code = {"lean": code_block(lean_defs(datei, s["defs"]), "lean"), "evals": code_block(lean_evals(datei), "lean")}
@@ -2193,12 +2208,18 @@ def pruefung_seite(s: dict, vorlage: str, ausgaben: Path | None) -> dict:
     fehlend = ("*Die Ausgabe erzeugt Lean beim Bau der Webseite (`site/build.py --ausprobieren`); "
                "in diesem Bau fehlt sie.*")
     if ausgaben is None:
-        for k in ["formular", "beispiel_ausgabe"] + [f"bericht_{i}" for i in range(1, anzahl + 1)]:
+        for k in ["formular", "klauseln", "beispiel_ausgabe"] + [f"bericht_{i}" for i in range(1, anzahl + 1)]:
             code[k] = fehlend
     else:
         roh = ausgabe_lesen(ausgaben, f"{s['name']}.txt", s, s["beginn"])
         teile = BERICHT_KOPF.split(ZUSATZ_KOPF.split(roh, maxsplit=1)[0])
         formular, berichte = teile[0], teile[1:]
+        # Optionaler Wortlaut vor dem ersten Prüfbericht, ab der Zeile „KLAUSELTEXT“: eigener Abschnitt der Seite.
+        formular, *klauseln = KLAUSEL_KOPF.split(formular, maxsplit=1)
+        if bool(klauseln) != ("klauseln" in abschnitte):
+            raise SystemExit(f"Ausprobieren, Seite {s['name']}: Ausgabe „KLAUSELTEXT“ und Abschnitt `klauseln` gehören zusammen")
+        if klauseln:
+            code["klauseln"] = code_block(klauseln[0], "text")
         if len(berichte) != anzahl:
             raise SystemExit(f"Ausprobieren, Seite {s['name']}: {s['name']}.txt hat {len(berichte)} Prüfberichte "
                              f"(Zeilen mit „PRÜFBERICHT:“), site/pruefungen.json erwartet {anzahl} "

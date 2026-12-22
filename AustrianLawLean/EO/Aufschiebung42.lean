@@ -6,11 +6,12 @@ import AustrianLawLean.EO.Zustaendigkeit5b
 import AustrianLawLean.EO.Bewilligung7
 import AustrianLawLean.EO.Vollzug16
 import AustrianLawLean.EO.Einstellung39
+import AustrianLawLean.EO.Fristart78
 
 /-!
 # Aufschiebung der Exekution (§§ 42, 43, 44, 45 EO)
 
-Das Modul erfasst die Gründe der Aufschiebung auf Antrag (§ 42 Abs 1, mit dem Verweis auf § 39 Abs 1 über `Einstellung39.Grund39`), die Aufschiebung bei Aufhebung der Bestätigung der Vollstreckbarkeit, die Verbindung der Anträge und die Weiterleitung (§ 42 Abs 2 und 3, abgeglichen mit `Bewilligung7.verbindung7` und `Bewilligung7.weiterleitung7`); das Fortbestehen vollzogener Akte, ihre Aufhebung nur gegen Sicherheit und die Teilaufschiebung (§ 43); den Ausschluss ohne Gefahr eines Vermögensnachteils, die Sicherheitsleistung mit der Frist von 14 Tagen der Z 2, die nachträgliche Sicherheit, die Erfolgsaussichten der außerordentlichen Revision, die Dauer und die Wiederaufnahme (§ 44); die besonderen Vorschriften, das zuständige Gericht vor und nach Beginn des Vollzugs (`Vollzug16.begonnen16`) und die Einvernehmung der Parteien (§ 45). Die Arten der Sicherheit rechnet `ZPO.Sicherheitsleistung56.zulaessig56`, die Wiederaufnahme ohne Erlag `Vollzug16.fortsetzungOhneSicherheit16`, den offenen Fristrahmen `Bewilligung7.rahmen7`.
+Das Modul erfasst die Gründe der Aufschiebung auf Antrag (§ 42 Abs 1, mit dem Verweis auf § 39 Abs 1 über `Einstellung39.Grund39`), die Aufschiebung bei Aufhebung der Bestätigung der Vollstreckbarkeit, die Verbindung der Anträge und die Weiterleitung (§ 42 Abs 2 und 3, abgeglichen mit `Bewilligung7.verbindung7` und `Bewilligung7.weiterleitung7`); das Fortbestehen vollzogener Akte, ihre Aufhebung nur gegen Sicherheit und die Teilaufschiebung (§ 43); den Ausschluss ohne Gefahr eines Vermögensnachteils, die Sicherheitsleistung mit der Frist von 14 Tagen der Z 2, die nachträgliche Sicherheit, die Erfolgsaussichten der außerordentlichen Revision, die Dauer und die Wiederaufnahme (§ 44); die besonderen Vorschriften, das zuständige Gericht vor und nach Beginn des Vollzugs (`Vollzug16.begonnen16`) und die Einvernehmung der Parteien (§ 45). Die Arten der Sicherheit rechnet `ZPO.Sicherheitsleistung56.zulaessig56`, die Wiederaufnahme ohne Erlag `Vollzug16.fortsetzungOhneSicherheit16`, die Fristenden `Fristart78.ende78`.
 
 Fassung: RIS, geltende Fassung vom 20. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 42 (`NOR40233554`), § 43 (`NOR40237070`), § 44 (`NOR40237071`), § 45 (`NOR40233557`).
 
@@ -147,7 +148,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 42 (184 Treffer), § 43 (19
 
 * **‚kann … angeordnet werden‘ (§ 42 Abs 1 und 2):** Befugnis (`besteht`); ohne Grund oder ohne Antrag sagt § 42 nichts (‚nicht geregelt‘, kein Umkehrschluss, `befugnis42`).
 * **Zur Zeit des Ansuchens (§ 43 Abs 1):** Ein am Tag des Ansuchens vollzogener Akt: ob er ‚bereits‘ in Vollzug gesetzt war, hängt von der Stunde ab: `offen` (`bestehenBleiben43`).
-* **14 Tage (§ 44 Abs 2 Z 2):** Ob ein Ende an einem freien Tag verschoben wird, sagt der Text nicht: `offen` zwischen den Enden (`z2_44_feiertag`); die Frist zum Erlag nach Z 3 Satz 2 ebenso (`wiederaufnahmeOhneSicherheit44_feiertag`).
+* **14 Tage (§ 44 Abs 2 Z 2):** Klage und Erlag sind Handlungen gegenüber dem Gericht; ein Ende an einem freien Tag rückt nach § 126 Abs 2 ZPO über § 78 EO (`Fristart78`, `z2_44_feiertag`), ebenso bei der Frist zum Erlag nach Z 3 Satz 2 (`wiederaufnahmeOhneSicherheit44_feiertag`).
 * **Wiederaufnahme (§ 44 Abs 5):** ‚nur auf Antrag‘ ist notwendige Bedingung; § 44 Abs 2 Z 3 Satz 2 ist eine andere Anordnung, die das Modell als Tatsache eingibt (`wiederaufnahme44_beispiele`).
 * **Einvernehmung (§ 45 Abs 3):** ‚sofern nicht‘ nimmt die Fälle aus; dort ‚nicht geregelt‘, nicht ausgeschlossen (`einvernehmung45`).
 
@@ -156,7 +157,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 42 (184 Treffer), § 43 (19
 * **Abgleich mit `Bewilligung7` (`abs3_42_wie_7`):** Für alle Gerichte, die nicht Exekutionsgericht sind, verlangen § 7 Abs 5 und § 42 Abs 3 Satz 2 gleich die Weiterleitung eines verbundenen Aufschiebungsantrags, wenn das Gericht nur für die Aufhebung zuständig ist; die Verbindung erlauben beide.
 * **Verweis auf § 39 (`z3_42_auswahl`):** Von den elf Gründen des § 39 Abs 1 tragen genau Z 2, 3, 4, 6, 8 und 10 eine Aufschiebung.
 * **Ohne Gefahr nie (`bewilligung44_ohne_gefahr`):** Für alle Anträge ist die Aufschiebung ohne Gefahr eines Vermögensnachteils nach beiden Sichten ausgeschlossen.
-* **14 Tage am Feiertag (`z2_44_feiertag`):** Vollzug am 24. 11. 2026, Ende am Feiertag 8. 12. 2026: Klage am 8. 12. nicht später, am 9. 12. `offen`, am 10. 12. später.
+* **14 Tage am Feiertag (`z2_44_feiertag`):** Vollzug am 24. 11. 2026, Ende am Feiertag 8. 12. 2026: Die Frist rückt auf den 9. 12.; Klage am 8. und 9. 12. nicht später, am 10. 12. später.
 * **Abgleich mit § 56 ZPO (`form44_sichten`):** Für alle Arten und Lagen rechnet die Sicherheit nach § 44 wie `ZPO.Sicherheitsleistung56.zulaessig56`; nur die Bankgarantie weicht ab.
 * **Gericht nach dem Beginn des Vollzugs (`gericht45_sichten`):** Ersuchen am 3. 12. 2026 beim Vollzugsgericht eingelangt: am 2. 12. ist das Bewilligungsgericht zuständig, am 3. 12. das Exekutionsgericht.
 
@@ -385,10 +386,10 @@ def unterhaltSichergestellt44 (einkuenfte ausgleichszulagenrichtsatz : Nat) : We
 def z1_44 (einwendungen3536 : Bool) (unbedenklicheUrkunden : Wertung) : Wertung :=
   Wertung.und (Wertung.ofBool einwendungen3536) (Wertung.nicht unbedenklicheUrkunden)
 
-/-- **§ 44 Abs 2 Z 2 (Ende der 14 Tage, offener Rahmen):** 14 Tage nach dem Exekutionsvollzug; ein Ende an einem freien Tag liegt zwischen keiner Verschiebung und § 126 Abs 2 ZPO (`Bewilligung7.rahmen7`).
+/-- **§ 44 Abs 2 Z 2 (Ende der 14 Tage):** 14 Tage nach dem Exekutionsvollzug; ein Ende an einem freien Tag rückt nach § 126 Abs 2 ZPO (Verfahrensfrist, `Fristart78.ende78`).
     * @key p44/abs2/z2 -/
 def klagefristEnde44 (k : Fristkalender) (vollzug : KalenderTag) : Ende :=
-  Bewilligung7.rahmen7 .keine .zpo126 k (vollzug.val.toTag + 14)
+  Fristart78.ende78 .verfahren k (vollzug.val.toTag + 14)
 
 /-- **§ 44 Abs 2 Z 2:** Erhebt ein naher Angehöriger des Verpflichteten (§ 32 IO) oder eine Person in Hausgemeinschaft mit ihm (Tatsache) die Widerspruchsklage nach § 37 ‚später als 14 Tage nach dem Exekutionsvollzuge‘ (`klagefristEnde44`), ohne zu bescheinigen, dass er erst kurz vor oder nach Ablauf davon erfahren konnte und ohne unnötigen Aufschub geklagt hat (Wertung)? Klage vor dem Vollzug: `none`.
     * @key p44/abs2/z2 -/
@@ -409,11 +410,11 @@ def sicherheitPflicht44 (z1 z2 gefaehrdung : Wertung) : Ausgang :=
 def nachtraeglicheSicherheit44 (antrag umstaendeNachBewilligung : Bool) (gefaehrdungWahrscheinlich : Wertung) : Ausgang :=
   if antrag && umstaendeNachBewilligung then folgeWenn gefaehrdungWahrscheinlich else .nichtGeregelt
 
-/-- **§ 44 Abs 2 Z 3 Satz 2 (Folge, ‚widrigens die Exekution wieder aufgenommen werden würde‘):** Ist die Exekution nach Ablauf der Frist zum Erlag (Ende am Tag `fristEnde`, offener Rahmen wie `Bewilligung7.rahmen7`) am Tag `tag` wieder aufzunehmen? Erlegt an oder vor `tag`: ob rechtzeitig; sonst, ob die Frist abgelaufen ist. Die Wiederaufnahme von Amts wegen rechnet `Vollzug16.fortsetzungOhneSicherheit16` (OGH RS0000606). Tag oder Erlag vor dem Auftrag: `none`.
+/-- **§ 44 Abs 2 Z 3 Satz 2 (Folge, ‚widrigens die Exekution wieder aufgenommen werden würde‘):** Ist die Exekution nach Ablauf der Frist zum Erlag (Ende am Tag `fristEnde`, an einem freien Tag nach § 126 Abs 2 ZPO am nächsten Werktag) am Tag `tag` wieder aufzunehmen? Erlegt an oder vor `tag`: ob rechtzeitig; sonst, ob die Frist abgelaufen ist. Die Wiederaufnahme von Amts wegen rechnet `Vollzug16.fortsetzungOhneSicherheit16` (OGH RS0000606). Tag oder Erlag vor dem Auftrag: `none`.
     * @key p44/abs2/z3/satz2 -/
 def wiederaufnahmeOhneSicherheit44 (k : Fristkalender) (auftrag fristEnde : KalenderTag) (erlag : Option KalenderTag) (tag : KalenderTag) :
     Option Ausgang :=
-  let ende := Bewilligung7.rahmen7 .keine .zpo126 k fristEnde.val.toTag
+  let ende := Fristart78.ende78 .verfahren k fristEnde.val.toTag
   if tag.val.toTag < auftrag.val.toTag then none
   else match erlag with
     | some e =>
@@ -592,10 +593,10 @@ theorem unterhaltSichergestellt44_grenze :
     bewilligung44 true
       { musterAntrag44 with laufenderUnterhalt := true, unterhaltSichergestellt := unterhaltSichergestellt44 120000 120000 } = .offen := by decide
 
-/-- **§ 44 Abs 2 Z 2, Ende am Feiertag:** Vollzug am Dienstag, 24. 11. 2026; die 14 Tage enden am Feiertag 8. 12. 2026. Widerspruchsklage eines nahen Angehörigen ohne Bescheinigung: am 8. 12. nicht ‚später‘, am 9. 12. `offen` (Verschiebung nach § 126 ZPO), am 10. 12. später. Mit Bescheinigung, ohne Angehörigen oder ohne Widerspruchsklage `nein`; Klage vor dem Vollzug `none`. -/
+/-- **§ 44 Abs 2 Z 2, Ende am Feiertag:** Vollzug am Dienstag, 24. 11. 2026; die 14 Tage enden am Feiertag 8. 12. 2026. Widerspruchsklage eines nahen Angehörigen ohne Bescheinigung: am 8. 12. nicht ‚später‘, am 9. 12. auch nicht (Verschiebung nach § 126 Abs 2 ZPO), am 10. 12. später. Mit Bescheinigung, ohne Angehörigen oder ohne Widerspruchsklage `nein`; Klage vor dem Vollzug `none`. -/
 theorem z2_44_feiertag :
     z2_44 (argKalender .offen) true true (kt 2026 11 24) (kt 2026 12 8) .nein = some .nein ∧
-    z2_44 (argKalender .offen) true true (kt 2026 11 24) (kt 2026 12 9) .nein = some .offen ∧
+    z2_44 (argKalender .offen) true true (kt 2026 11 24) (kt 2026 12 9) .nein = some .nein ∧
     z2_44 (argKalender .offen) true true (kt 2026 11 24) (kt 2026 12 10) .nein = some .ja ∧
     z2_44 (argKalender .offen) true true (kt 2026 11 24) (kt 2026 12 10) .ja = some .nein ∧
     z2_44 (argKalender .offen) false true (kt 2026 11 24) (kt 2026 12 10) .nein = some .nein ∧
@@ -612,13 +613,13 @@ theorem sicherheit44_beispiele :
     nachtraeglicheSicherheit44 true true .ja = .besteht ∧ nachtraeglicheSicherheit44 false true .ja = .nichtGeregelt ∧
     nachtraeglicheSicherheit44 true false .ja = .nichtGeregelt ∧ nachtraeglicheSicherheit44 true true .offen = .offen := by decide
 
-/-- **§ 44 Abs 2 Z 3 Satz 2, Ende am Feiertag:** Auftrag am 20. 11. 2026, Frist bis zum Feiertag 8. 12. 2026. Ohne Erlag: am 8. 12. keine Wiederaufnahme, am 9. 12. `offen`, am 10. 12. von Amts wegen (`Vollzug16.fortsetzungOhneSicherheit16`). Erlag am 7. 12.: keine; am 9. 12.: `offen`. Erlag oder Tag vor dem Auftrag `none`. -/
+/-- **§ 44 Abs 2 Z 3 Satz 2, Ende am Feiertag:** Auftrag am 20. 11. 2026, Frist bis zum Feiertag 8. 12. 2026. Ohne Erlag: am 8. und 9. 12. keine Wiederaufnahme, am 10. 12. von Amts wegen (`Vollzug16.fortsetzungOhneSicherheit16`). Erlag am 7. oder 9. 12.: keine. Erlag oder Tag vor dem Auftrag `none`. -/
 theorem wiederaufnahmeOhneSicherheit44_feiertag :
     wiederaufnahmeOhneSicherheit44 (argKalender .offen) (kt 2026 11 20) (kt 2026 12 8) none (kt 2026 12 8) = some .nichtGeregelt ∧
-    wiederaufnahmeOhneSicherheit44 (argKalender .offen) (kt 2026 11 20) (kt 2026 12 8) none (kt 2026 12 9) = some .offen ∧
+    wiederaufnahmeOhneSicherheit44 (argKalender .offen) (kt 2026 11 20) (kt 2026 12 8) none (kt 2026 12 9) = some .nichtGeregelt ∧
     wiederaufnahmeOhneSicherheit44 (argKalender .offen) (kt 2026 11 20) (kt 2026 12 8) none (kt 2026 12 10) = some .besteht ∧
     wiederaufnahmeOhneSicherheit44 (argKalender .offen) (kt 2026 11 20) (kt 2026 12 8) (some (kt 2026 12 7)) (kt 2027 1 15) = some .nichtGeregelt ∧
-    wiederaufnahmeOhneSicherheit44 (argKalender .offen) (kt 2026 11 20) (kt 2026 12 8) (some (kt 2026 12 9)) (kt 2027 1 15) = some .offen ∧
+    wiederaufnahmeOhneSicherheit44 (argKalender .offen) (kt 2026 11 20) (kt 2026 12 8) (some (kt 2026 12 9)) (kt 2027 1 15) = some .nichtGeregelt ∧
     wiederaufnahmeOhneSicherheit44 (argKalender .offen) (kt 2026 11 20) (kt 2026 12 8) (some (kt 2026 12 20)) (kt 2026 12 10) = some .besteht ∧
     wiederaufnahmeOhneSicherheit44 (argKalender .offen) (kt 2026 11 20) (kt 2026 12 8) (some (kt 2026 11 20)) (kt 2026 12 10) = some .nichtGeregelt ∧
     wiederaufnahmeOhneSicherheit44 (argKalender .offen) (kt 2026 11 20) (kt 2026 12 8) (some (kt 2026 11 19)) (kt 2026 12 10) = none ∧
@@ -643,6 +644,17 @@ theorem form44_sichten :
     (∀ (s : Sicht5b) (a : Art56) (l : Lage56), formNach44 s (.zpo a l) = ZPO.Sicherheitsleistung56.zulaessig56 a l) := by
   refine ⟨by decide, by decide, rfl, rfl, by decide, by decide, ?_⟩
   intro s a l; cases s <;> rfl
+
+/-- **§ 44 Abs 2 Z 2, Ende an einem Werktag:** Vollzug am Mittwoch, 25. 11. 2026: vierzehn Tage enden am Mittwoch, 9. 12. Bindet die Länge der Frist. -/
+theorem klagefrist44_werktag :
+    klagefristEnde44 (argKalender .offen) (kt 2026 11 25) = .am (kt 2026 12 9).val.toTag := by
+  decide +kernel
+
+/-- **§ 44 Abs 2 Z 2 und Z 3 Satz 2, Ende am Karfreitag:** Vollzug am 20. 3. 2026 oder Frist zum Erlag bis Karfreitag, 3. 4. 2026: als Verfahrensfrist bis Dienstag, 7. 4. (§ 126 Abs 2 ZPO); eine materielle Frist bliebe hier offen. Ohne Erlag am 7. 4. keine Wiederaufnahme. -/
+theorem fristen44_karfreitag :
+    klagefristEnde44 (argKalender .offen) (kt 2026 3 20) = .am (kt 2026 4 7).val.toTag ∧
+    wiederaufnahmeOhneSicherheit44 (argKalender .offen) (kt 2026 3 10) (kt 2026 4 3) none (kt 2026 4 7) = some .nichtGeregelt := by
+  decide +kernel
 
 /-- **§ 45 Abs 2 mit § 16 Abs 3:** Bewilligung beim Bezirksgericht 1 beantragt, Vollzug durch Gericht 2 (Exekutionsgericht), Auftrag am 1. 12. 2026, Ersuchen eingelangt am 3. 12. 2026. Antrag am 2. 12. beim Gericht 1: zuständig; beim Gericht 2: nach dem Wortlaut ‚nicht geregelt‘, nach der Rechtsprechung nichtig (`ausgeschlossen`), zusammen `offen`. Am 3. 12. (Vollzug begonnen) beim Gericht 2 zuständig, beim Gericht 1 nicht. Andere Anordnung: ‚nicht geregelt‘. Besondere Vorschriften bleiben anwendbar. -/
 theorem gericht45_sichten :

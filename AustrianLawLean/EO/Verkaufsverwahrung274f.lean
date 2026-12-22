@@ -366,7 +366,7 @@ def mitteilung275a (innegehalten : Bool) : Ausgang :=
     * @key p275a/abs2 -/
 def zeitraum275a (k : Fristkalender) (beginn ende : KalenderTag) : Option Wertung :=
   if ende.val.toTag < beginn.val.toTag then none
-  else some ((Saeumnis55a.fristEnde56 k beginn 3).rechtzeitig ende.val.toTag)
+  else some ((Saeumnis55a.fristEnde56 .ungeklaert k beginn 3).rechtzeitig ende.val.toTag)
 
 /-! ## Sätze -/
 

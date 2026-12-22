@@ -165,7 +165,6 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
-open AustrianLawLean.EO.Anfechtungsfrist444 (Lesart444)
 open AustrianLawLean.EO.Rechtshandlung438
 open AustrianLawLean.EO.Anfechtungsgruende439
 open AustrianLawLean.ABGB.BesitzerRechte (Lesart335 Herausgabe zurueckzustellen335)
@@ -279,15 +278,15 @@ def begrenzung447 (unentgeltlich : Wertung) (gutglaubeBewiesen : Bool) (alsEntge
 
 /-- **§ 447 Abs 3 (‚als entgeltlicher anfechtbar‘):** Greift ein Grund, der auch einen entgeltlichen Erwerb trifft, also § 439 Z 1 bis 3 oder (nicht bei Einzelverkäufen, § 441) Z 4? Die Gründe wegen Unentgeltlichkeit (§ 440) zählen nicht. Setzt eine Handlung nach dem 30. Juni 2021 voraus (§ 502 Abs 8).
     * @key p447/abs3 -/
-def alsEntgeltlich447 (l : Lesart444) (g : Geschaeft439) (a : Anfechtung439) : Option Wertung := do
-  let abs ← benachteiligungsabsicht439 l g a
-  let z4 ← verschleuderung439z4 l g a
+def alsEntgeltlich447 (g : Geschaeft439) (a : Anfechtung439) : Option Wertung := do
+  let abs ← benachteiligungsabsicht439 g a
+  let z4 ← verschleuderung439z4 g a
   pure (Wertung.oder abs (Wertung.und (Wertung.nicht (einzelverkauf441 g.verkauf g.gewerbemaessig)) z4))
 
 /-- **§ 447 Abs 3 aus den Anfechtungsgründen:** Die Beschränkung mit der Unentgeltlichkeit aus § 440 Z 1 und dem Grund aus §§ 439 und 441. Setzt eine Handlung nach dem 30. Juni 2021 voraus (§ 502 Abs 8).
     * @key p447/abs3 -/
-def begrenzungAus439 (l : Lesart444) (g : Geschaeft439) (a : Anfechtung439) (gutglaubeBewiesen : Bool) : Option Wertung := do
-  let e ← alsEntgeltlich447 l g a
+def begrenzungAus439 (g : Geschaeft439) (a : Anfechtung439) (gutglaubeBewiesen : Bool) : Option Wertung := do
+  let e ← alsEntgeltlich447 g a
   pure (begrenzung447 (unentgeltlich440 g.entgelt) gutglaubeBewiesen e)
 
 /-- **§ 447 Abs 1 bis 3:** Der ganze Anspruch. Greift Abs 3, nur die Bereicherung (höchstens der Wert der Leistung), sonst der Anspruch nach Abs 2; steht die Beschränkung nicht fest, nur, wenn beide Wege denselben Betrag geben. Trägt nur § 440 Z 1 die Anfechtung, ist `sachwert` der anfechtbare Teil (`anfechtbarerBetrag440`), nicht der ganze Wert.
@@ -356,12 +355,12 @@ theorem anspruch447_beispiele :
 
 /-- **§ 447 Abs 3 aus den Gründen:** Unentgeltlich und gutgläubig: beschränkt; mit bekannter Absicht (als entgeltlich anfechtbar): nicht; ohne Beweis: nicht. Ein Kauf mit erkennbarer Verschleuderung wäre als entgeltlich anfechtbar, außer beim Einzelverkauf (§ 441). -/
 theorem begrenzungAus439_beispiele :
-    begrenzungAus439 .wortlaut musterSchenkung439 (muster439Lage 2026 6 1) true = some .ja ∧
-    begrenzungAus439 .wortlaut { musterSchenkung439 with absicht := .ja, kenntnis := .bekannt } (muster439Lage 2026 6 1) true = some .nein ∧
-    begrenzungAus439 .wortlaut musterSchenkung439 (muster439Lage 2026 6 1) false = some .nein ∧
-    begrenzungAus439 .wortlaut muster439 (muster439Lage 2026 6 1) true = some .nein ∧
-    alsEntgeltlich447 .wortlaut musterSchleuder439 (muster439Lage 2026 6 1) = some .ja ∧
-    alsEntgeltlich447 .wortlaut { musterSchleuder439 with verkauf := .einzelverkauf, gewerbemaessig := .ja } (muster439Lage 2026 6 1) = some .nein := by
+    begrenzungAus439 musterSchenkung439 (muster439Lage 2026 6 1) true = some .ja ∧
+    begrenzungAus439 { musterSchenkung439 with absicht := .ja, kenntnis := .bekannt } (muster439Lage 2026 6 1) true = some .nein ∧
+    begrenzungAus439 musterSchenkung439 (muster439Lage 2026 6 1) false = some .nein ∧
+    begrenzungAus439 muster439 (muster439Lage 2026 6 1) true = some .nein ∧
+    alsEntgeltlich447 musterSchleuder439 (muster439Lage 2026 6 1) = some .ja ∧
+    alsEntgeltlich447 { musterSchleuder439 with verkauf := .einzelverkauf, gewerbemaessig := .ja } (muster439Lage 2026 6 1) = some .nein := by
   decide
 
 /-! ## Rechte Dritter (§ 448) -/
