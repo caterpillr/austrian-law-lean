@@ -12,7 +12,7 @@ namespace AustrianLawLean.Fragen.VolksanwaltschaftAllaussagen
 open AustrianLawLean.BVG.VolksanwaltschaftOrganisation in
 /-- **Frage:** Der Hauptausschuss des Nationalrates hat 31 Mitglieder. Ist der Gesamtvorschlag für die Volksanwaltschaft bei 15 Anwesenden beschlussfähig?
     **Antwort:** Nein: Mindestens die Hälfte der Mitglieder muss anwesend sein (Art 148g Abs 2 Satz 2 B-VG), bei 31 Mitgliedern also 16 (aufgerundet); bei 30
-    Mitgliedern genügen 15. Allgemein ist es genau ab `(n + 1) / 2` Anwesenden so (`beschlussfaehig_gdw`). -/
+    Mitgliedern genügen 15. Allgemein ist es bei höchstens allen Mitgliedern genau ab `(n + 1) / 2` Anwesenden so (`beschlussfaehig_gdw`). -/
 theorem frage_hauptausschuss_31 :
     gesamtvorschlagBeschlussfaehig 31 15 = false ∧ gesamtvorschlagBeschlussfaehig 31 16 = true ∧
     gesamtvorschlagBeschlussfaehig 30 15 = true := by

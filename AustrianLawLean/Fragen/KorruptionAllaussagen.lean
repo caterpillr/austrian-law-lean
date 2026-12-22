@@ -4,7 +4,7 @@ import AustrianLawLean.StGB.KorruptionAllaussagen
 # Fragen: Strafrahmen bei Korruptionsdelikten (§§ 304 bis 309 StGB)
 
 Beispielfragen an das Modul `StGB.KorruptionAllaussagen`. Die Antworten gelten im Modell (siehe Dateikopf von `StGB.Korruption`; Fassung vom 13. Dezember 2026);
-sie betreffen den Strafrahmen nach dem Wert des Vorteils, nicht die Strafzumessung im Einzelfall. Keine Rechtsauskunft. Siehe README.
+sie betreffen den Strafrahmen nach dem Wert des Vorteils, nicht die Strafzumessung im Einzelfall. Sie gelten für Taten unter der geltenden Fassung; ältere Fassungen sind nicht modelliert (§§ 1 und 61 StGB). Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.KorruptionAllaussagen
@@ -22,7 +22,7 @@ theorem frage_genau_3000_euro :
   ⟨by decide, by decide, rahmen_wechsel_pflichtwidrig⟩
 
 /-- **Frage:** Kann es sein, dass ein höherer Wert des Vorteils zu einem milderen Strafrahmen führt, etwa wegen der Staffelung?
-**Antwort:** Im Modell nein, in keiner der drei Staffeln (§ 304 Abs 2, § 305 Abs 3, § 308 Abs 3 StGB und die entsprechenden Absätze der übrigen Tatbestände): Bei einem höheren Wert sind Untergrenze und
+**Antwort:** Nein, im Modell in keiner der drei Staffeln (§ 304 Abs 2, § 305 Abs 3, § 308 Abs 3 StGB und die entsprechenden Absätze der übrigen Tatbestände): Bei einem höheren Wert sind Untergrenze und
 Obergrenze der Freiheitsstrafe nie kleiner (`rahmen_monoton_pflichtwidrig`, `rahmen_monoton_pflichtgemaess`, `rahmen_monoton_intervention`). Beispiel: 2 000 Euro gegen 60 000 Euro bei § 304: bis zu drei Jahren
 gegen ein bis zehn Jahre. Die Aussage gilt für das Modell der Staffeln, nicht für die Strafzumessung im Einzelfall. -/
 theorem frage_hoeherer_wert_nie_milder :
@@ -33,7 +33,7 @@ theorem frage_hoeherer_wert_nie_milder :
   ⟨rahmen_monoton_pflichtwidrig, rahmen_monoton_pflichtgemaess, rahmen_monoton_intervention, by decide, by decide⟩
 
 /-- **Frage:** Ein Unternehmer schenkt einem Amtsträger für ein pflichtwidriges Amtsgeschäft nacheinander drei Vorteile, die jeder für sich unter 3 000 Euro bleiben. Zählt jedes für sich?
-**Antwort:** Im Modell nicht, wenn sie aus einem einheitlichen Anlass stammen: Dann ist der Gesamtwert die Summe (Lesart nach OGH RS0096174, die für §§ 304, 305 und 307 den Zusammenrechnungsgrundsatz des § 29 ablehnt, aber bei einheitlichem Vorsatz, demselben Anlass und demselben Geschenkgeber zusammenzählt; `gesamtwert_cons`), und ein weiterer
+**Antwort:** Nein, im Modell nicht, wenn sie aus einem einheitlichen Anlass stammen: Dann ist der Gesamtwert die Summe (Lesart nach OGH RS0096174, die für §§ 304, 305 und 307 den Zusammenrechnungsgrundsatz des § 29 ablehnt, aber bei einheitlichem Vorsatz, demselben Anlass und demselben Geschenkgeber zusammenzählt; `gesamtwert_cons`), und ein weiterer
 Vorteil macht den Rahmen nie milder (`rahmen_mit_weiterem_vorteil`). Beispiel: 3 × 1 500 Euro ergeben 4 500 Euro, also sechs Monate bis fünf Jahre statt höchstens drei Jahre.
 Das setzt voraus, dass die drei Vorteile aus einem einheitlichen Vorsatz vom selben Geber stammen. Stammen sie aus verschiedenen Anlässen, rechnet das Modell nicht zusammen (nicht modelliert). -/
 theorem frage_mehrere_geschenke :

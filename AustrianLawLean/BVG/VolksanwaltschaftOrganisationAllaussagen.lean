@@ -13,7 +13,7 @@ Was bewiesen ist (jeweils für alle Eingaben der genannten Art):
   gleichen Mandaten und gleichen Stimmen (`staerker_offen_gdw`), und `ja` setzt sich fort (`staerker_trans`).
 * **Namhaftmachung (Abs 2 Satz 2 und Abs 4 Satz 1):** bei höchstens zwei anderen Parteien hat jede das Recht (`hoechstens_drei_parteien_alle_berechtigt`);
   die Pflicht zur Nachfolge trifft höchstens eine Partei (`nachfolge_hoechstens_eine_partei`).
-* **Beschlussfähigkeit und Einstimmigkeit:** der Hauptausschuss ist beschlussfähig genau ab der aufgerundeten Hälfte (`beschlussfaehig_gdw`,
+* **Beschlussfähigkeit und Einstimmigkeit:** der Hauptausschuss ist beschlussfähig genau dann, wenn er Mitglieder hat und die Anwesenden mindestens die aufgerundete Hälfte und höchstens alle sind (`beschlussfaehig_gdw`,
   `beschlussfaehig_mono`); `einstimmig` verlangt genau, dass mindestens ein Mitglied im Amt ist und alle im Amt befindlichen zustimmen (Lesart ‚alle im Amt‘, nicht alle drei; `einstimmig_gdw`).
 * **Vorsitz (Abs 3):** jedes Jahr wechselt der Rang im Vorsitz (`vorsitz_wechselt_jaehrlich`, für alle Jahre, auch über die Periode hinaus gerechnet), und in je drei aufeinanderfolgenden Jahren kommen die drei Ränge 0, 1, 2 je einmal dran (`vorsitz_drei_jahre_verschieden`); der Rang steht für die Person, solange die Reihenfolge unverändert bleibt (Art 148g Abs 3 Satz 2).
 * **Funktionsperiode (Abs 1 Satz 3, Abs 4 Satz 2):** für jedes gültige Datum ab 2000 gehört der Beginn dazu und der Jahrestag nicht mehr
@@ -29,11 +29,11 @@ gilt daher für die Dreierreihenfolge der Mandatsstärke und sagt nichts über e
 
 * **Die Mandatsstärke ist eine Ordnung, kein Würfel (`staerker_gegenrichtung`, `staerker_trans`).** Eine Partei ist genau dann stärker (`ja`) als eine andere, wenn die andere schwächer (`nein`) ist, außer bei völligem Gleichstand (`staerker_offen_gdw`).
 * **Bei höchstens drei Parteien im Nationalrat haben alle das Recht zur Namhaftmachung (`hoechstens_drei_parteien_alle_berechtigt`).** Jede hat es, gleich welche Stärke sie hat.
-* **Ein halbes Hauptausschussmitglied gibt es nicht (`beschlussfaehig_gdw`).** Bei ungerader Mitgliederzahl braucht es die aufgerundete Hälfte. Randfälle der Eingabe: `gesamtvorschlagBeschlussfaehig 0 0` ist `true` (`0 ≤ 2 · anwesend` gilt immer; `beschlussfaehig_null_mitglieder`), ebenso jede Eingabe mit mehr Anwesenden als Mitgliedern; der Text regelt das nicht, es ist kein Ergebnis über das Gesetz.
+* **Ein halbes Hauptausschussmitglied gibt es nicht (`beschlussfaehig_gdw`).** Bei ungerader Mitgliederzahl braucht es die aufgerundete Hälfte. Unmögliche Eingaben (kein Mitglied oder mehr Anwesende als Mitglieder) fängt das Modell mit `false` ab (`beschlussfaehig_unmoeglich`); das ist kein Ergebnis über das Gesetz.
 * **Die Periode ist nie kürzer als 2190 und nie länger als 2192 Tage (`periodenlaenge_schranken`)**; eine Neuwahl bis zum Jahrestag ändert ihr Ende nicht (`neuwahl_verlaengert_nicht`, ausgewiesen: entfaltet `restdauerTage`).
 
 **Annahmen:** (1) Die Eingaben sind gültige Daten ab 2000 (die Tageszählung des Moduls `Grundlagen.Datum` gilt dort). (2) `einstimmig` nimmt die Zahl der Zustimmenden
-als Eingabe: mehr Zustimmende als Mitglieder im Amt ist eine unmögliche Eingabe, die das Modell mit `false` abfängt (`einstimmig_gdw`), kein Ergebnis über das Gesetz; `gesamtvorschlagBeschlussfaehig` fängt mehr Anwesende als Mitglieder dagegen nicht ab (liefert `true`). (3) Die Zählweise der Periode ist die Lesart oben.
+als Eingabe: mehr Zustimmende als Mitglieder im Amt ist eine unmögliche Eingabe, die das Modell mit `false` abfängt (`einstimmig_gdw`), kein Ergebnis über das Gesetz; ebenso fängt `gesamtvorschlagBeschlussfaehig` mehr Anwesende als Mitglieder ab. (3) Die Zählweise der Periode ist die Lesart oben.
 
 ## Mutationstest
 
@@ -46,7 +46,7 @@ Nicht ausgeführt: Das Modul fügt keine Definition hinzu, nur Sätze über die 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Art 148g, 148h B-VG, Allaussagen: Mandatsvergleich, Hauptausschuss, Vorsitz, Funktionsperiode | `staerker_gegenrichtung`, `beschlussfaehig_gdw`, `vorsitz_drei_jahre_verschieden`, `funktionsperiode_gdw_tage`
+-- Modultabelle: Art 148g, 148h B-VG, Allaussagen: Mandatsvergleich, Hauptausschuss, Vorsitz, Funktionsperiode | `staerker_gegenrichtung`, `vorsitz_drei_jahre_verschieden`, `funktionsperiode_gdw_tage`
 
 namespace AustrianLawLean.BVG.VolksanwaltschaftOrganisation
 
@@ -128,10 +128,11 @@ example :
 
 /-! ## Beschlussfähigkeit und Einstimmigkeit (Art 148g Abs 2 Satz 2, Art 148h Abs 5 Satz 2) -/
 
-/-- **Satz (genau):** Der Hauptausschuss ist bei `anwesend` Anwesenden genau dann beschlussfähig, wenn mindestens die Hälfte seiner
-    `n` Mitglieder da ist, also mindestens `(n + 1) / 2` (aufgerundet). Trägt Art 148g Abs 2 Satz 2 („mindestens der Hälfte“). -/
+/-- **Satz (genau, ausgewiesen: Entfaltung):** Der Hauptausschuss ist bei `anwesend` Anwesenden genau dann beschlussfähig, wenn er Mitglieder
+    hat, nicht mehr Anwesende als Mitglieder da sind und mindestens die Hälfte seiner `n` Mitglieder da ist, also mindestens `(n + 1) / 2` (aufgerundet).
+    Trägt Art 148g Abs 2 Satz 2 („mindestens der Hälfte“). -/
 theorem beschlussfaehig_gdw (n anwesend : Nat) :
-    gesamtvorschlagBeschlussfaehig n anwesend = true ↔ (n + 1) / 2 ≤ anwesend := by
+    gesamtvorschlagBeschlussfaehig n anwesend = true ↔ 0 < n ∧ anwesend ≤ n ∧ (n + 1) / 2 ≤ anwesend := by
   unfold gesamtvorschlagBeschlussfaehig
   simp only [decide_eq_true_eq]
   omega
@@ -139,22 +140,24 @@ theorem beschlussfaehig_gdw (n anwesend : Nat) :
 -- Anwendung auf konkrete Werte:
 example : gesamtvorschlagBeschlussfaehig 28 14 = true := (beschlussfaehig_gdw 28 14).2 (by decide)
 
-/-- **Satz (monoton):** Wer bei `a` Anwesenden beschlussfähig ist, ist es auch bei mehr Anwesenden. -/
-theorem beschlussfaehig_mono (n a b : Nat) (hab : a ≤ b) (h : gesamtvorschlagBeschlussfaehig n a = true) :
+/-- **Satz (monoton):** Wer bei `a` Anwesenden beschlussfähig ist, ist es auch bei mehr Anwesenden, höchstens so vielen wie Mitglieder. -/
+theorem beschlussfaehig_mono (n a b : Nat) (hab : a ≤ b) (hbn : b ≤ n) (h : gesamtvorschlagBeschlussfaehig n a = true) :
     gesamtvorschlagBeschlussfaehig n b = true := by
   rw [beschlussfaehig_gdw] at *
   omega
 
 -- Anwendung auf konkrete Werte:
-example : gesamtvorschlagBeschlussfaehig 28 20 = true := beschlussfaehig_mono 28 14 20 (by decide) (by decide)
+example : gesamtvorschlagBeschlussfaehig 28 20 = true := beschlussfaehig_mono 28 14 20 (by decide) (by decide) (by decide)
 
-/-- Randfälle der Eingabe (im Text nicht geregelt): ein Hauptausschuss ohne Mitglieder ist mit niemandem Anwesenden beschlussfähig, ebenso bei mehr Anwesenden als Mitgliedern. -/
-theorem beschlussfaehig_null_mitglieder :
-    gesamtvorschlagBeschlussfaehig 0 0 = true ∧ gesamtvorschlagBeschlussfaehig 3 5 = true := by
-  decide
+/-- **Satz (unmögliche Eingaben):** Ohne Mitglieder oder mit mehr Anwesenden als Mitgliedern ist das Ergebnis `false`. -/
+theorem beschlussfaehig_unmoeglich (n anwesend : Nat) (h : n = 0 ∨ n < anwesend) :
+    gesamtvorschlagBeschlussfaehig n anwesend = false := by
+  unfold gesamtvorschlagBeschlussfaehig
+  simp only [decide_eq_false_iff_not]
+  omega
 
 -- Anwendung auf konkrete Werte:
-example : gesamtvorschlagBeschlussfaehig 0 0 = true := beschlussfaehig_null_mitglieder.1
+example : gesamtvorschlagBeschlussfaehig 0 0 = false := beschlussfaehig_unmoeglich 0 0 (Or.inl rfl)
 
 /-- Beispiel zu `beschlussfaehig_gdw`: bei 30 Mitgliedern 15 Anwesende, bei 31 Mitgliedern 16 (aufgerundet). -/
 example : (30 + 1) / 2 = 15 ∧ (31 + 1) / 2 = 16 ∧

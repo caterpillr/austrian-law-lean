@@ -27,6 +27,9 @@ dort modellierte Staffel für jeden Wert tut:
   (`StGB.KorruptionAllaussagen.beurteile304_strafbar_rahmen`) und bei steigendem Wert nie einen milderen
   (`StGB.KorruptionAllaussagen.beurteile304_wert_monoton`).
 
+**Zeitlicher Geltungsbereich:** Die Aussagen gelten für Taten unter der geltenden Fassung. Ältere Fassungen (vor dem
+Korruptionsstrafrechtsänderungsgesetz) sind nicht modelliert; für frühere Taten richtet sich das anwendbare Recht nach §§ 1 und 61 StGB.
+
 **Lesarten und Annahmen:** (1) Die Aussagen gelten für das Modell `StGB.Korruption`, nicht für das ganze Gesetz: Vorteile, die nicht in Geld bewertbar sind, die Berechnung des Werts
 (`## Nicht modelliert` dort) und die Zusammenrechnung über verschiedene Anlässe sind nicht erfasst. (2) Die Zusammenrechnung mehrerer Vorteile aus einem Anlass ist die Rechtsprechung
 RS0096174 (in `StGB.Korruption` gelesen); hier wird nur bewiesen, dass `gesamtwert` die Summe ist. (3) Der Satz, dass die Drohung bei pflichtwidriger Amtsführung nie milder ist als bei

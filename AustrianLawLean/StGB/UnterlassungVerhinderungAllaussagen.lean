@@ -40,7 +40,7 @@ Wie in `StGB.UnterlassungVerhinderung`.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 286, 287 StGB, Allaussagen | `strafeZulaessig_gdw`, `unterlassen_bis_zwoelf_kein_tatbestand`, `unterlassen_nein_schlaegt_offen`, `indiz_monoton`
+-- Modultabelle: §§ 286, 287 StGB, Allaussagen | `unterlassen_bis_zwoelf_kein_tatbestand`, `unterlassen_nein_schlaegt_offen`, `unterlassen_ausschluss_hebt_auf`
 
 namespace AustrianLawLean.StGB.UnterlassungVerhinderung
 
