@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Aufschub der Räumungsexekution, Ausmietungsschaden und Verfahren (§§ 35, 36, 37, 38, 39, 40 MRG)
@@ -123,6 +124,13 @@ Modell nicht abbildet. VwGH und VfGH wurden nicht abgefragt.
   ab dem Anschlag (`zustellungVollzogen`), ob der Anschlagstag mitzählt, sagt der Wortlaut nicht.
 * Der Beginn der Zahlungsfrist von 14 Tagen in § 37 Abs 4 ist nicht genannt; das Modell nimmt ihn als Parameter
   (`zahlungsfristEnde`).
+* **Fristende an einem freien Tag (§ 37 Abs 3 Z 15 und 16):** Rekurs, Revisionsrekurs, Zulassungsvorstellung und ihre Beantwortungen sind
+  Fristen des Außerstreitverfahrens; nach § 23 Abs 1 AußStrG gilt die ZPO über Fristen (ausgenommen § 222) sinngemäß, also § 126 Abs 2
+  ZPO: Ein Ende an Samstag, Sonntag, Feiertag oder Karfreitag rückt (`rechtsmittelfristEnde`; § 23 Abs 2 AußStrG: Notfristen).
+* **§ 40 Abs 1 (Anrufung) und § 37 Abs 4 (Zahlung):** Bei beiden ist binnen der Frist zu handeln, aber der Wortlaut sagt nicht, ob sie
+  verfahrensrechtlich (§ 126 Abs 2 ZPO) oder materiellrechtlich (§ 903 ABGB, Art 5 EuFrÜb) zu rechnen sind; die Wiedereinsetzung (§ 40
+  Abs 1 Satz 4) spricht bei der Anrufung für das Erste, ist aber keine Entscheidung darüber. Beide Regeln rücken ein Ende an Samstag, Sonntag und
+  Feiertag; sie gehen nur am Karfreitag auseinander (dort `offen`, solange seine Notifikation offen ist).
 * § 35 Abs 1 Satz 2 ist eine Sollvorschrift („soll drei Monate nicht übersteigen“); `regelAufschubEingehalten` meldet nur, ob
   die Regel eingehalten ist, nicht, ob eine Überschreitung unzulässig wäre.
 * § 40 Abs 2 Satz 1 („nicht binnen drei Monaten zum Abschluß gelangt“): das Modell lässt die Anrufung ab dem Tag nach dem
@@ -136,7 +144,7 @@ Modell nicht abbildet. VwGH und VfGH wurden nicht abgefragt.
 * **Ausmietungsschaden (§ 36):** Die Gründe Z 8, 9, 10, 11, 14, 15, 16 und Z 13 mit Bedarfseintritt lösen die Pflicht aus
   (`ausmietung_grundfaelle`); war der Vermieter durch eine Änderung veranlasst, entfällt sie (`ausmietung_veranlasst`).
 * **Zuständigkeit (§ 37):** alle 17 Angelegenheiten des Katalogs (`katalog_alle_genannten_ja`); die Grenzen sechs und zwei
-  Personen (`personen_grenzen`); vier Wochen Rekursfrist (`rechtsmittelfrist_vier_wochen`); Kostenersatz 800 und 360 Euro mit
+  Personen (`personen_grenzen`); vier Wochen Rekursfrist mit Verschiebung (`rechtsmittelfrist_vier_wochen`); Kostenersatz 800 und 360 Euro mit
   Zuschlägen (`kostenersatz_betraege`, `zuschlag_stufen`, `zuschlag_nie_abnehmend`).
 * **Gemeinde (§§ 38, 39, 40):** Gelegenheit zur Stellungnahme in drei Fällen (`stellungnahme_faelle`); kein Rechtsmittel gegen die
   Entscheidung der Gemeinde (`kein_rechtsmittel`); vier Wochen für die Anrufung (`anrufung_grenzen`), drei Monate bei Säumnis
@@ -144,9 +152,15 @@ Modell nicht abbildet. VwGH und VfGH wurden nicht abgefragt.
 
 **Annahmen:**
 
-* Beträge in Cent; Fristen als Tageszahlen (vier Wochen als 28 Tage) oder nach der Monatsrechnung von `Grundlagen.Datum`.
+* Beträge in Cent; Fristen als Tageszahlen (vier Wochen als 28 Tage) oder nach der Monatsrechnung von `Grundlagen.Datum`; der Kalender
+  (Feiertage, Karfreitag) ist Eingabe (`Grundlagen.Fristende.Fristkalender`).
 * Besondere Umstände, Obdachlosigkeit und Zumutbarkeit sind Wertungen mit Voreinstellung `offen`.
 * Vom Außerstreitverfahren (AußStrG) und von der Exekutionsordnung modelliert das Modul nur, was in § 37 selbst steht.
+
+## Mutationstest
+
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 170 Mutanten, 163 gültig, 163 getötet, 7 ungültig. Ein gezielter Mutant an `zustaendigesGericht`
+(ohne gültigen Mutanten) scheitert.
 
 ## Nicht modelliert
 
@@ -197,6 +211,7 @@ namespace AustrianLawLean.MRG.Verfahren
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender Regel Ende kalender2026)
 
 /-! ## § 35: Aufschub der Räumungsexekution -/
 
@@ -412,18 +427,19 @@ inductive Instanz
 
 /-- § 37 Abs 3 Z 9 Satz 1 und 2: In erster und zweiter Instanz kann sich die Partei durch jede volljährige und
     geschäftsfähige Person ohne Erwachsenenvertretung vertreten lassen, in dritter Instanz nur durch Rechtsanwalt, Notar
-    oder Interessenvertreter. `some true`: ausdrücklich zulässig; `some false`: in dritter Instanz nicht zulässig;
-    `none`: der Satz sagt nichts (in erster und zweiter Instanz, wenn die Person nicht als volljährig und
-    geschäftsfähig ohne Erwachsenenvertretung gilt, etwa ein Rechtsanwalt, der ohnehin jede Person sein kann).
-    @key p37/abs3/z9/satz1 p37/abs3/z9/satz2 -/
+    oder Interessenvertreter. Der Interessenvertreter ist nach Satz 3 zweiter Halbsatz in allen Instanzen befugt.
+    `some true`: ausdrücklich zulässig; `some false`: in dritter Instanz nicht zulässig; `none`: die Sätze sagen
+    nichts (in erster und zweiter Instanz, wenn die Person nicht als volljährig und geschäftsfähig ohne
+    Erwachsenenvertretung gilt und nicht Interessenvertreter ist, etwa ein Rechtsanwalt, der ohnehin jede Person
+    sein kann).
+    @key p37/abs3/z9/satz1 p37/abs3/z9/satz2 p37/abs3/z9/satz3 -/
 def vertretungZulaessig (instanz : Instanz) (v : Vertreter) (volljaehrigGeschaeftsfaehigOhneVertretung : Bool) :
     Option Bool :=
-  match instanz with
-  | .dritte =>
-      match v with
-      | .andere => some false
-      | _ => some true
-  | _ => if volljaehrigGeschaeftsfaehigOhneVertretung then some true else none
+  match instanz, v with
+  | _, .interessenvertreter => some true
+  | .dritte, .andere => some false
+  | .dritte, _ => some true
+  | _, _ => if volljaehrigGeschaeftsfaehigOhneVertretung then some true else none
 
 /-- § 37 Abs 3 Z 9 Satz 3: Interessenvertreter ist ein Funktionär oder Angestellter eines Vereins, zu dessen satzungsmäßigen
     Zwecken der Schutz der Interessen der Vermieter oder der Mieter gehört und der sich regelmäßig mit Beratung in
@@ -432,10 +448,13 @@ def vertretungZulaessig (instanz : Instanz) (v : Vertreter) (volljaehrigGeschaef
 def istInteressenvertreter (funktionaerOderAngestellter vereinszweckSchutz : Bool) (bundeslaender : Nat) : Bool :=
   funktionaerOderAngestellter && vereinszweckSchutz && 2 < bundeslaender
 
-/-- § 37 Abs 3 Z 15 Satz 1 und Z 16 Satz 2: Die Frist für Rekurs, Rekursbeantwortung, Revisionsrekurs und
-    Revisionsrekursbeantwortung beträgt vier Wochen. Das Ende liegt 28 Tage nach der Zustellung.
+/-- § 37 Abs 3 Z 15 Satz 1 und Z 16 Satz 2: Die Frist für Rekurs, Rekursbeantwortung, Revisionsrekurs,
+    Zulassungsvorstellung und Revisionsrekursbeantwortung beträgt vier Wochen (28 Tage nach der Zustellung). Fällt
+    das Ende auf einen Samstag, Sonntag, Feiertag oder Karfreitag, ist der nächste Werktag der letzte Tag (§ 126
+    Abs 2 ZPO, `Regel.zpo126`, sinngemäß nach § 23 Abs 1 AußStrG; § 222 ZPO ist dort ausgenommen).
     @key p37/abs3/z15/satz1 p37/abs3/z16/satz2 -/
-def rechtsmittelfristEnde (zustellung : Datum) : Datum := Datum.plusTage zustellung 28
+def rechtsmittelfristEnde (k : Fristkalender) (zustellung : Datum) : Datum :=
+  Datum.ofTag (Regel.zpo126.ende k (Datum.toTag (Datum.plusTage zustellung 28))).frueh
 
 /-- § 37 Abs 3 Z 16 Satz 1: Die maßgebliche Wertgrenze für den Revisionsrekurs beträgt 10 000 Euro (in Cent).
     @key p37/abs3/z16/satz1 -/
@@ -462,10 +481,19 @@ def vertretungskostenersatz (instanz : Instanz) (personen : Nat) : Nat :=
 def gemeindeverfahrenAnhaengigMachbar (antragEinstweiligeVerfuegungGestellt : Bool) : Wertung :=
   if antragEinstweiligeVerfuegungGestellt then .nein else .offen
 
+/-- Das Ende einer Frist, bei der offen ist, ob sie nach § 126 Abs 2 ZPO (verfahrensrechtlich) oder nach § 903 ABGB und
+    Art 5 EuFrÜb (materiellrechtlich, `Regel.zivilrecht`) zu rechnen ist: frühestes und spätestes Ende beider Regeln. Sie
+    gehen nur am Karfreitag auseinander. -/
+def endeZpoOderZivil (k : Fristkalender) (rechnerisch : Datum) : Ende :=
+  let a := Regel.zpo126.ende k rechnerisch.toTag
+  let b := Regel.zivilrecht.ende k rechnerisch.toTag
+  Ende.aus (min a.frueh b.frueh) (max a.spaet b.spaet)
+
 /-- § 37 Abs 4: Der Gegner ist zur Zahlung des zustehenden Betrags samt Zinsen binnen 14 Tagen zu verhalten. Das Ende der
-    Frist, ab der Entscheidung gerechnet (den Beginn nennt der Satz nicht, er ist ein Parameter).
+    Frist, ab der Entscheidung gerechnet (den Beginn nennt der Satz nicht, er ist ein Parameter). Binnen ihr ist zu
+    zahlen, ein Ende an einem freien Tag rückt (`endeZpoOderZivil`: nur am Karfreitag offen).
     @key p37/abs4 -/
-def zahlungsfristEnde (beginn : Datum) : Datum := Datum.plusTage beginn 14
+def zahlungsfristEnde (k : Fristkalender) (beginn : Datum) : Ende := endeZpoOderZivil k (Datum.plusTage beginn 14)
 
 theorem katalog_alle_genannten_ja :
     imKatalog .anerkennungHauptmieter = .ja ∧ imKatalog .erhaltungVerbesserung = .ja ∧ imKatalog .anbotspflicht = .ja ∧
@@ -495,14 +523,22 @@ theorem vertretung_faelle :
     vertretungZulaessig .erste .andere true = some true ∧ vertretungZulaessig .zweite .andere false = none ∧
     vertretungZulaessig .zweite .rechtsanwalt false = none ∧
     vertretungZulaessig .dritte .andere true = some false ∧ vertretungZulaessig .dritte .rechtsanwalt false = some true ∧
-    vertretungZulaessig .dritte .notar false = some true ∧ vertretungZulaessig .dritte .interessenvertreter false = some true := by decide
+    vertretungZulaessig .dritte .notar false = some true ∧ vertretungZulaessig .dritte .interessenvertreter false = some true ∧
+    vertretungZulaessig .erste .interessenvertreter false = some true ∧
+    vertretungZulaessig .zweite .interessenvertreter false = some true := by decide
 
 theorem interessenvertreter_grenzen :
     istInteressenvertreter true true 3 = true ∧ istInteressenvertreter true true 2 = false ∧
     istInteressenvertreter false true 3 = false ∧ istInteressenvertreter true false 3 = false := by decide
 
+/-- Ende am Sonntag (29. 3. und 15. 3. 2026 → Montag), am Pfingstmontag (→ Dienstag), am Karfreitag (→ Dienstag nach
+    Ostern) und an einem Werktag (Mittwoch, 1. 4. 2026, unverändert). -/
 theorem rechtsmittelfrist_vier_wochen :
-    rechtsmittelfristEnde ⟨2026, 3, 1⟩ = ⟨2026, 3, 29⟩ ∧ rechtsmittelfristEnde ⟨2026, 2, 15⟩ = ⟨2026, 3, 15⟩ := by
+    rechtsmittelfristEnde kalender2026 ⟨2026, 3, 1⟩ = ⟨2026, 3, 30⟩ ∧
+    rechtsmittelfristEnde kalender2026 ⟨2026, 2, 15⟩ = ⟨2026, 3, 16⟩ ∧
+    rechtsmittelfristEnde kalender2026 ⟨2026, 4, 27⟩ = ⟨2026, 5, 26⟩ ∧
+    rechtsmittelfristEnde kalender2026 ⟨2026, 3, 6⟩ = ⟨2026, 4, 7⟩ ∧
+    rechtsmittelfristEnde kalender2026 ⟨2026, 3, 4⟩ = ⟨2026, 4, 1⟩ := by
   decide +kernel
 
 theorem wertgrenze : wertgrenzeRevisionsrekurs = 1000000 := rfl
@@ -536,8 +572,15 @@ theorem bereits_anhaengig_faelle :
 theorem gemeindeverfahren_faelle :
     gemeindeverfahrenAnhaengigMachbar true = .nein ∧ gemeindeverfahrenAnhaengigMachbar false = .offen := by decide
 
+/-- Ende am Sonntag (15. 3. → 16. 3. 2026), am Pfingstmontag (→ 26. 5.), an einem Werktag (18. 3. und 6. 3.) und am
+    Karfreitag (offen zwischen 3. und 7. 4.). -/
 theorem zahlungsfrist_vierzehn_tage :
-    zahlungsfristEnde ⟨2026, 3, 1⟩ = ⟨2026, 3, 15⟩ ∧ zahlungsfristEnde ⟨2026, 2, 20⟩ = ⟨2026, 3, 6⟩ := by decide +kernel
+    zahlungsfristEnde kalender2026 ⟨2026, 3, 1⟩ = .am (Datum.toTag ⟨2026, 3, 16⟩) ∧
+    zahlungsfristEnde kalender2026 ⟨2026, 5, 11⟩ = .am (Datum.toTag ⟨2026, 5, 26⟩) ∧
+    zahlungsfristEnde kalender2026 ⟨2026, 3, 4⟩ = .am (Datum.toTag ⟨2026, 3, 18⟩) ∧
+    zahlungsfristEnde kalender2026 ⟨2026, 2, 20⟩ = .am (Datum.toTag ⟨2026, 3, 6⟩) ∧
+    zahlungsfristEnde kalender2026 ⟨2026, 3, 20⟩ = .offen (Datum.toTag ⟨2026, 4, 3⟩) (Datum.toTag ⟨2026, 4, 7⟩) := by
+  decide +kernel
 
 /-! ## § 38: Gelegenheit zur Stellungnahme für die Gemeinde -/
 
@@ -597,8 +640,11 @@ theorem exekutionstitel_faelle :
 /-! ## § 40: Anrufung des Gerichts -/
 
 /-- § 40 Abs 1 Satz 1: Das Gericht kann binnen vier Wochen ab Zustellung der Entscheidung der Gemeinde angerufen werden.
+    Ein Ende an einem freien Tag rückt (`endeZpoOderZivil`); `offen` nur, wenn die Anrufung zwischen dem Karfreitag und
+    dem gerückten Ende liegt.
     @key p40/abs1/satz1 -/
-def anrufungRechtzeitig (zustellung anrufung : Datum) : Bool := Datum.le anrufung (Datum.plusTage zustellung 28)
+def anrufungRechtzeitig (k : Fristkalender) (zustellung anrufung : Datum) : Wertung :=
+  (endeZpoOderZivil k (Datum.plusTage zustellung 28)).rechtzeitig anrufung.toTag
 
 /-- § 40 Abs 1 Satz 2 und 3: Durch die Anrufung des Gerichts tritt die Entscheidung der Gemeinde außer Kraft; sie tritt
     wieder in Kraft, wenn der Antrag zurückgezogen wird.
@@ -616,8 +662,26 @@ def anrufungWegenSaeumnis (anhaengig heute : Datum) (binnenDreiMonatenAbgeschlos
 def gemeindeMussEinstellen (begehrenBeiGerichtEingebracht : Bool) : Option Bool :=
   if begehrenBeiGerichtEingebracht then some true else none
 
+/-- Entscheidet die Notifikation des Karfreitags (`kalender2026Mit`): gilt er als notifiziert, ist am 7. 4. 2026 noch rechtzeitig; sonst bleibt
+    offen, weil § 126 Abs 2 ZPO (rückt) und Art 5 EuFrÜb (rückt nicht) auseinandergehen. -/
+theorem anrufung_karfreitag_notifikation :
+    anrufungRechtzeitig (Grundlagen.Fristende.kalender2026Mit .ja) ⟨2026, 3, 6⟩ ⟨2026, 4, 7⟩ = .ja ∧
+    anrufungRechtzeitig (Grundlagen.Fristende.kalender2026Mit .nein) ⟨2026, 3, 6⟩ ⟨2026, 4, 7⟩ = .offen ∧
+    anrufungRechtzeitig (Grundlagen.Fristende.kalender2026Mit .nein) ⟨2026, 3, 6⟩ ⟨2026, 4, 3⟩ = .ja := by
+  decide +kernel
+
+/-- Ende am Sonntag, 29. 3. 2026: der Montag, 30. 3., ist noch rechtzeitig. Pfingstmontag: bis 26. 5. An einem Werktag
+    (1. 4.) kein Rücken. Karfreitag, 3. 4.: bis dahin ja, bis 7. 4. offen, danach nein. -/
 theorem anrufung_grenzen :
-    anrufungRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 3, 29⟩ = true ∧ anrufungRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 3, 30⟩ = false := by
+    anrufungRechtzeitig kalender2026 ⟨2026, 3, 1⟩ ⟨2026, 3, 30⟩ = .ja ∧
+    anrufungRechtzeitig kalender2026 ⟨2026, 3, 1⟩ ⟨2026, 3, 31⟩ = .nein ∧
+    anrufungRechtzeitig kalender2026 ⟨2026, 4, 27⟩ ⟨2026, 5, 26⟩ = .ja ∧
+    anrufungRechtzeitig kalender2026 ⟨2026, 4, 27⟩ ⟨2026, 5, 27⟩ = .nein ∧
+    anrufungRechtzeitig kalender2026 ⟨2026, 3, 4⟩ ⟨2026, 4, 1⟩ = .ja ∧
+    anrufungRechtzeitig kalender2026 ⟨2026, 3, 4⟩ ⟨2026, 4, 2⟩ = .nein ∧
+    anrufungRechtzeitig kalender2026 ⟨2026, 3, 6⟩ ⟨2026, 4, 3⟩ = .ja ∧
+    anrufungRechtzeitig kalender2026 ⟨2026, 3, 6⟩ ⟨2026, 4, 7⟩ = .offen ∧
+    anrufungRechtzeitig kalender2026 ⟨2026, 3, 6⟩ ⟨2026, 4, 8⟩ = .nein := by
   decide +kernel
 
 theorem in_kraft_faelle :
