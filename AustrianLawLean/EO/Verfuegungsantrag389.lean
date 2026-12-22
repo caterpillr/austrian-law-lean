@@ -126,7 +126,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 389 (152 
 
 **Annahmen:**
 
-* **Übergangsrecht:** §§ 378 bis 402 gelten in der geltenden Fassung nur, wenn der Antrag auf die einstweilige Verfügung nach dem 30. Juni 2021 bei Gericht eingelangt ist (§ 502 Abs 7 EO, `Uebergang502`). `bewilligung390abs1` prüft das, die übrigen Funktionen setzen es voraus. Für ältere Anträge gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
+* **Übergangsrecht:** §§ 378 bis 402 gelten in der geltenden Fassung nur, wenn der Antrag auf die einstweilige Verfügung nach dem 30. Juni 2021 bei Gericht eingelangt ist (§ 502 Abs 7 EO, `Uebergang502`). `bewilligung390abs1` prüft das, die übrigen Funktionen setzen es voraus. Für ältere Anträge gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht. § 389 Abs 3 gilt in dieser Fassung erst seit 14. Juli 2023 (§ 504 EO).
 * ‚hat … zu bezeichnen‘ (Abs 1) und ‚sind … glaubhaft zu machen‘ sind Pflichten ohne ausdrückliche Folge; ‚hat … zu informieren‘ (§ 389a) ebenso, keine Folge bei Verletzung gerechnet.
 * Die Bescheinigung in urkundlicher Form, die Ausgleichbarkeit in Geld und die Lage der Umstände sind Wertungen oder Tatsachen als Eingabe. Beträge in Cent.
 * § 389a: ‚ein solcher Antrag‘ und ‚ein solcher Beschluss‘ (Z 2, Z 3) beziehen sich auf den Antrag und Beschluss gegen denselben Gegner für dieselbe Forderung; die VO (EU) Nr. 655/2014 selbst ist nicht gelesen.

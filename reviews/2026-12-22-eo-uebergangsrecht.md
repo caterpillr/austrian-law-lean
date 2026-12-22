@@ -61,6 +61,24 @@ Fragen und Fälle: Keine Frage und kein Fall ruft eine geänderte Funktion auf. 
 * `check_sources.sh --ohne-tests`: OK. `module_erzeugen.py` gelaufen.
 * Mutation, `-j 2`: `Uebergang502` ganz 68/61/60/1/7 (Mutanten/gültig/getötet/überlebt/ungültig), `Zustaendigkeit3` ganz 61/43/42/1/18; sonst nur die geänderten Definitionen, Zahlen im jeweiligen Kopf. Alle Überlebenden sind gleichwertig. 21 Handmutanten (Stichtag entfernt oder vertauscht): 20 getötet; der eine Überlebende (`auftrag382k`, Zinsbildung in der Wortlautsicht) ist gleichwertig.
 
+## Behebung nach dem Review zu PR #1243 (22. Dezember 2026)
+
+| Nr | Befund | Behebung |
+|---|---|---|
+| 1 | `faellig382k` ohne § 502 Abs 7 | `faellig382kNach` rechnet über `verfuegung502`, `faellig382k` folgt; `faellig382k_stichtag`; Kopf und `CORRECTIONS.md` erweitert. |
+| 2 | § 382e ohne Stichtag | `gilt382eNach`, `gilt382e`: Beginn vor dem 1. Juli 2021 ‚nicht geregelt‘. `verlaengerung382e`: ebenso ohne oder mit altem Verlängerungsantrag. Neuer Verlängerungsantrag zu einer alten Verfügung: `offen`, weil § 502 Abs 7 nicht sagt, ob er selbst der maßgebliche Antrag ist. `laeuft382eNach` und `letzterTag382eNach` sind reine Fristrechnung und bleiben. `gilt382e_nach_ende` und `Verfuegungsbewilligung391.verbotGilt391_gewalt` setzen den Beginn ab 1. Juli 2021 voraus; die Beispiele zur Verlängerung stehen jetzt im Jahr 2026. |
+| 3 | 27. Juli 2021 auf § 502 gestützt | § 417 (§ 502 Abs 1) und § 407 (eigener Tag, in § 502 nicht genannt) getrennt. |
+| 4 | Spätere Novellen | § 59a, § 389 Abs 3 seit 14. Juli 2023 (§ 504); § 25a Abs 3 seit 1. Jänner 2024 (§ 505 Abs 2). |
+| 5 | § 502 Abs 4, „§§ 4 ff“ | Lesart mit § 5 Abs 2 genannt; bleibt `offen`. |
+| 6 | `ueberweisung5` zu oft `offen` | `offen` nur, wenn eine der beiden Rechnungen ‚besteht‘ oder `offen` ergibt; sonst ‚nicht geregelt‘ (`ueberweisung5_abs3_stichtag`). |
+| 7 | Fall und Fragen | Je ein Satz Annahme in `Faelle/Lohnpfaendung` und `Fragen/Schulden`. |
+| 8 | `anordnung382b` | Steht im Docstring; unverändert. |
+| 9 | Sammelzeile | §§ 503 bis 505 ergänzt. |
+
+§ 419: Beleg ist der Textvergleich der Fassung bis 30. Juni 2021 (`NOR40187885`) mit der geltenden (`NOR40233942`). Einziger Unterschied: in Abs 3 Satz 1 „§§ 119, 146, 149 NO“ gegen „§§ 119 und 146 NO“. Die alte Fassung steht jetzt im Kopf und in `stand/`.
+
+Prüfungen: alle Module der EO, `Faelle/Lohnpfaendung`, `Fragen/Schulden` und `Faelle/Unterhaltsvorschuss` mit `--wfail` gebaut (720 Jobs); `stellen.py --streng` über die geänderten EO-Module 0 Fehler, 0 Warnungen; `hinweise.py` 0/0; Zitate, `stand/` und `check_sources.sh --ohne-tests` OK. Mutation der geänderten Funktionen: Zahlen in den Köpfen, Überlebende gleichwertig oder durch ein ergänztes Beispiel getötet. Kein Gate, kein Vollbau.
+
 ## Bitte im Review ansehen
 
 * **§ 5 Abs 2 und 3 bei alten und neuen Verfahren nebeneinander:** Ob alte bei ‚mehrere Gerichte‘ und ‚zuerst bewilligt‘ mitzählen, sagt der Text nicht; `offen`, wenn es darauf ankommt.

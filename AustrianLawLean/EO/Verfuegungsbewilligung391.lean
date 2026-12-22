@@ -492,13 +492,13 @@ theorem bestimmen391_beispiele :
     bestimmen391 .hinterlegung .frist = .besteht ∧ bestimmen391 .handlungen .frist = .besteht := by
   decide
 
-/-- **§ 391 Abs 1 mit § 382e:** Nach dem Ende der angeordneten Dauer gilt das Verbot einer Gewaltschutzverfügung nicht mehr, nach `Gewaltschutz382b.gilt382eNach` und nach `verbotGilt391` gleich. -/
+/-- **§ 391 Abs 1 mit § 382e (Beginn ab 1. Juli 2021, § 502 Abs 7):** Nach dem Ende der angeordneten Dauer gilt das Verbot einer Gewaltschutzverfügung nicht mehr, nach `Gewaltschutz382b.gilt382eNach` und nach `verbotGilt391` gleich. -/
 theorem verbotGilt391_gewalt (s : Sicht5b) (k : Fristkalender) (a : Gewaltschutz.Art) (beginn tag : KalenderTag) (monate : Nat)
-    (hm : monate ≠ 0) (hb : beginn.val.toTag ≤ tag.val.toTag) (he : ablauf382e beginn monate < tag.val.toTag) :
+    (hs : Uebergang502.nachStichtag502 beginn = true) (hm : monate ≠ 0) (hb : beginn.val.toTag ≤ tag.val.toTag) (he : ablauf382e beginn monate < tag.val.toTag) :
     gilt382eNach s k a false beginn monate false none tag = some (verbotGilt391 (ablauf382e beginn monate) tag.val.toTag) := by
   have h2 : ¬ (tag.val.toTag ≤ ablauf382e beginn monate) := by omega
   have h1 : ¬ (tag.val.toTag < beginn.val.toTag) := by omega
-  simp [gilt382eNach, verbotGilt391, h1, h2, hm]
+  simp [gilt382eNach, Uebergang502.nach502, Uebergang502.anwendbar502, hs, verbotGilt391, h1, h2, hm]
 
 /-- **§ 391 Abs 1 (Beispiele):** Die Verfügung erlischt nach der Rechtsprechung nicht mit der Zeit, ihr Verbot endet aber (letzter Tag 10, Verstoß am Tag 10 oder 11); Verlängerung nur nach der Rechtsprechung, auf Antrag vor Ablauf und ohne Säumnis bei der Klage. -/
 theorem dauer391_beispiele :
