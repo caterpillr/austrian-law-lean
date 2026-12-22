@@ -55,7 +55,7 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung festgestellt.
 * **Im Modell (Lesart Abzug des Zuerkannten) ist der Mindestvorschuss nach § 18a bei Stufe 4 und höher null** (`mindestvorschuss_2026_ab_stufe_4`): Unter der Lesart des Ausgangsmoduls (das zuerkannte Pflegegeld wird vom Mindestbetrag abgezogen) ist der Mindestvorschuss dann null, weil das
   zuerkannte Pflegegeld den Betrag der Stufe 4 schon erreicht. Damit läuft der Halbsatz „Vorschüsse mindestens in Höhe des Pflegegeldes der Stufe 4“ (§ 18a Abs 3) für Stufe 4 bis 7 leer; das ist ein Hinweis, dass die Lesart fraglich ist (Vorschuss als Erhöhung statt Aufstockung bis zum Mindestbetrag). Die Gegenlesart ist hier nicht modelliert; das Gesetz entscheidet nicht. Das gilt für die Beträge 2026; für andere Jahre verlangt der Satz `mindestvorschuss_gdw_null` die Prüfung `Betrag ≤ Zuerkanntes + Anrechenbares`.
 * **Die Lücke zwischen Vorschuss und Auszahlung ist höchstens ein Monat** (`vorschuss_le_auszahlung`, `auszahlung_le_vorschuss_plus_eins`): Beginnt die Karenz nicht nach dem Antragsmonat (`auszahlung_gdw_vorschuss_plus_eins`), bekommt der Antragsmonat nur den Vorschuss, nicht die geänderte Auszahlung; beginnt sie später, beide erst ab Karenzbeginn.
-* **Ein Antrag in der Rangordnung schließt `offen` und Nachlass aus** (`berechtigte_antrag_im_rang`). `offen` heißt im Modell, dass nur nachrangige Personen beantragt haben; dort schweigt § 19 (Ausgangsmodul, Annahmen), und der Satz zeigt, dass diese Lücke nie entsteht, sobald ein
+* **Ein Antrag in der Rangordnung schließt `offen` und Nachlass aus** (`berechtigte_antrag_im_rang`). `offen` heißt im Modell, dass nur Personen der Z 2 oder bloß Beteiligte beantragt haben, ohne berechtigt zu sein; das Ausgangsmodul entscheidet diesen Fall nicht (für bloß Beteiligte bei vorliegendem Überwiegen liegt nach dem Wortlaut Abs 2, Nachlass, nahe; nicht modelliert), und der Satz zeigt, dass diese Lücke nie entsteht, sobald ein
   Rangberechtigter beantragt.
 * **§ 18a Abs 3 Satz 4 und 5 regeln die Überzahlung durch Vorschuss nicht** (`restNachVorschuss` rechnet nie unter null; ob § 11 BPGG, Rückforderung, einen überzahlten Vorschuss erfasst, ist nicht geprüft): Ist der Vorschuss höher als das gebührende Pflegegeld, sagt § 18a Abs 3 Satz 4 und 5 nichts über die Rückforderung des Überschusses; der Satz `rest_nach_vorschuss_gdw` gilt deshalb nur für nicht überzahlte Vorschüsse (Voraussetzung `vorschuss ≤ gebuehrend`).
 
@@ -80,8 +80,8 @@ open AustrianLawLean.BPGG.Pflegegeld (Betraege Stufe betrag betraege2026)
 
 /-! ## § 14a: Übergang auf Bund und Träger -/
 
-/-- **§ 14a Abs 1 Satz 1:** Der Übergang ist nie größer als die Minderung.
-@key p14a/abs1/satz1 -/
+/-- **§ 14a Abs 1 Satz 2:** Der Übergang ist nie größer als die Minderung.
+@key p14a/abs1/satz2 -/
 theorem uebergang14a_le_minderung (g : Bool) (m n : Nat) : uebergang14a g m n ≤ m := by
   unfold uebergang14a
   split <;> omega
@@ -121,7 +121,7 @@ example : uebergang14a true 9000 8000 ≤ 8000 ∧ (8000 - uebergang14a true 900
 theorem uebergangSchadenersatz_le_ersatz (e p : Nat) : uebergangSchadenersatz e p ≤ e := by
   unfold uebergangSchadenersatz; omega
 
-/-- **§ 16 Abs 1:** Der Übergang ist nie größer als das aus dem Anlass geleistete Pflegegeld.
+/-- **§ 16 Abs 1:** Der Übergang ist nie größer als das aus dem Anlass zu leistende Pflegegeld.
 @key p16/abs1/satz1 -/
 theorem uebergangSchadenersatz_le_pflegegeld (e p : Nat) : uebergangSchadenersatz e p ≤ p := by
   unfold uebergangSchadenersatz; omega
@@ -283,9 +283,8 @@ theorem mindestvorschuss_2026_stufe_3 (a : Nat) :
   simp [mindestvorschuss_eq, Stufe.nr, betrag, betraege2026]
   omega
 
-/-- **§ 18a Abs 3 Satz 4 und 5:** Der Rest nach dem Vorschuss ist nie größer als das Gebührende, und Rest und Vorschuss ergeben mindestens das Gebührende.
-@key p18a/abs3/satz4
-@key p18a/abs3/satz5 -/
+/-- **§ 18a Abs 3 Satz 4:** Der Rest nach dem Vorschuss ist nie größer als das Gebührende, und Rest und Vorschuss ergeben mindestens das Gebührende.
+@key p18a/abs3/satz4 -/
 theorem rest_nach_vorschuss_le (g v : Nat) : restNachVorschuss g v ≤ g ∧ g ≤ restNachVorschuss g v + v := by
   unfold restNachVorschuss; omega
 

@@ -182,14 +182,14 @@ angemessenes Ersatzgrundstück, zwingender Grund, geringfügige Fälle) sind Par
 * @nicht-modelliert 10011324/p7/abs5/satz3: Beschluss über die Höhe des geschuldeten Betrags bei Streit: Verfahrensregel.
 * @nicht-modelliert 10011324/p7/abs5/satz4: Unterbrechung des Kündigungsverfahrens, wenn ein Verfahren nach § 5 Abs 3 anhängig ist: Verfahrensregel.
 * @nicht-modelliert 10011324/p12/abs3: Gleichstellung des Verhaltens besuchender Personen (lit b und c) mit dem des Unterpächters, wenn er die mögliche Abhilfe unterlässt: Wertung der „möglichen Abhilfe“.
-* @nicht-modelliert 10011324/p12/abs5: sinngemäße Anwendung von § 6 Abs 4 und § 7 Abs 1 und 4 auf Unterpachtverträge: Verweis auf nicht modellierte Regeln (siehe dort).
+* @nicht-modelliert 10011324/p12/abs5: sinngemäße Anwendung von § 6 Abs 4 und § 7 Abs 1 und 4 auf Unterpachtverträge: Die Übertragung auf die Unterpacht ist nicht modelliert.
 * @nicht-modelliert 10011324/p12/abs6/satz2: Kostenersatz des zahlenden Unterpächters (wie § 7 Abs 5 Satz 2).
 * @nicht-modelliert 10011324/p12/abs6/satz3: Beschluss über die Höhe des geschuldeten Betrags (wie § 7 Abs 5 Satz 3).
 * @nicht-modelliert 10011324/p12/abs6/satz4: Unterbrechung des Kündigungsverfahrens bei anhängigem Verfahren nach § 11 Abs 4: Verfahrensregel.
 * @nicht-modelliert 10011324/p15/abs1/satz2: Anerkennung des Eintritts durch den Generalpächter „längstens binnen einem weiteren Monat“: Der Beginn der Frist ist nach dem Wortlaut nicht eindeutig.
 * @nicht-modelliert 10011324/p15/abs1a: Ehegatten oder Lebensgefährten als gemeinsame Unterpächter: Der Überlebende setzt den Vertrag allein fort; das Modell kennt nur einen einzelnen Unterpächter.
 * @nicht-modelliert 10011324/p15/abs2: Wert der Aufwendungen, für die im Todeszeitpunkt ein Entschädigungsanspruch bestünde: Rechtsfolge der Höhe nach.
-* @nicht-modelliert 10011324/p17/t1/satz1: Unternehmer als Verpächter an Betriebsangehörige: welche Bestimmungen für den Pachtvertrag gelten („sinngemäß“), ist nicht im Einzelnen modelliert; Beginn und Ende des Dienstverhältnisses ist Eingabe.
+* @nicht-modelliert 10011324/p17/t1/satz1: Unternehmer als Verpächter an Betriebsangehörige: für den Pachtvertrag gelten während des Dienstverhältnisses die §§ 11 bis 14; ihre Anwendung auf diese Verträge ist nicht eigens modelliert; Beginn und Ende des Dienstverhältnisses ist Eingabe.
 * @nicht-modelliert 10011324/p17/t1/satz4: Bei Beendigung des Pachtverhältnisses ist § 16 (Entschädigung) anzuwenden: Verweis auf die Höhe der Entschädigung, nicht modelliert.
 * @nicht-modelliert 10011324/p15/abs4: Eintrittsrecht bei Eisenbahngrundstücken, beschränkt auf Bedienstete oder Versorgungsgenussbezieher des Eisenbahnunternehmens: Das Modell führt kein Eisenbahnunternehmen.
 

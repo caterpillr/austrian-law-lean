@@ -11,11 +11,11 @@ Fassung: wie im Grundmodul, K-SHG 2021 (Gesetzesnummer 20000380), § 12 (`LKT400
 Z 1 bis 4 steht im Kopf des Grundmoduls. Drei Rechenwege sind Lesarten des Wortlauts: **Z 2 lit a und b** (je 70 v. H. für die ersten zwei,
 45 v. H. ab der dritten volljährigen Person; im Grundmodul als Lesart gekennzeichnet), **Z 3** (21 v. H. je minderjähriger Person; der Text sagt bei
 Z 3 nicht ‚pro‘ wie bei Z 2 lit a) und **Z 4** (die Zuschläge der Stufen lit a bis d werden für die Kinder in der Reihenfolge ihrer
-Zählung zusammengerechnet, also 12, 21, 27, 30 …; nur für alleinerziehende Personen, nie für Paare). Die Gegenlesart von Z 3 und Z 4 zeigt ein `example`
-bei `alleinerziehend_gegen_paar` (Gegenlesart zu Z 3 wird nicht gezeigt). Dass der Anteil ‚je Person‘ der Prozentsatz geteilt durch die Zahl der volljährigen
+Zählung zusammengerechnet, also 12, 21, 27, 30 …; nur für alleinerziehende Personen, nie für Paare). Die Gegenlesart zu Z 4 zeigt ein `example`
+bei `alleinerziehend_gegen_paar` (die zu Z 3 wird nicht gezeigt). Dass der Anteil ‚je Person‘ der Prozentsatz geteilt durch die Zahl der volljährigen
 leistungsberechtigten Personen ist, folgt aus § 12 Abs 4 Satz 1 (gleichmäßige Aufteilung der Summe nach Abs 2 Z 2; hier nur auf die Zahl der
 Erwachsenen bezogen, ohne die Frage, wer ‚leistungsberechtigt‘ ist). Die Deckelung nach § 13 Abs 1 (175 v. H. des Richtsatzes je
-Haushaltsgemeinschaft für die volljährigen Personen) ist nicht modelliert; bei drei und mehr Erwachsenen (185 v. H. und mehr) greift sie.
+Haushaltsgemeinschaft für die volljährigen Personen) ist nicht modelliert; bei drei und mehr Erwachsenen (185 v. H. und mehr) greift sie, soweit keine Ausnahme des § 13 gilt.
 
 ## Rechtsprechung
 
@@ -140,7 +140,7 @@ example : alleinerziehendPct 7 = 286 ∧ haushaltErwachsenPct 2 + minderjaehrigP
     alleinerziehendPct 8 = 310 ∧ haushaltErwachsenPct 2 + minderjaehrigPct 8 = 308 := by
   decide
 
-/-- **Gegenlesart zu Z 3 und Z 4** (Beispiel, kein Wortlaut): Zählte man als Zuschlag der Z 4 nur die Stufe der letzten Person (12, 9, 6, 3
+/-- **Gegenlesart zu Z 4** (Beispiel, kein Wortlaut): Zählte man als Zuschlag der Z 4 nur die Stufe der letzten Person (12, 9, 6, 3
     statt 12, 21, 27, 30), wären es bei drei Kindern 6 statt 27 v. H.; dann läge die Alleinerziehende bei acht Kindern mit 100 + 168 + 3 = 271
     v. H. unter dem Paar mit 308 v. H., die Kippstelle von `alleinerziehend_gegen_paar` hinge also an der kumulativen Lesart. -/
 example : 100 + minderjaehrigPct 8 + 3 < haushaltErwachsenPct 2 + minderjaehrigPct 8 ∧ alleinerziehendZuschlagPct 3 = 27 := by

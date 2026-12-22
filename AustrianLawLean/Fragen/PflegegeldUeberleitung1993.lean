@@ -14,8 +14,9 @@ open AustrianLawLean.BPGG.Uebergang1993BPGGAllaussagen
 
 /-- **Frage:** Jemand bezog bis 1993 Hilflosenzuschuss nach einem der Gesetze des § 3 BPGG; die Zuerkennung wurde am 30. Juni 1993 rechtskräftig, die Person gehört zum Personenkreis
     des § 3. Wurde ihr das Pflegegeld nach § 38 Abs 1 BPGG von Amts wegen in Höhe der Stufe 2 mit Wirkung vom 1. Juli 1993 gewährt?
-    **Antwort:** Ja, im Modell. Das Ergebnis `stufe2Ab` mit dem 1. Juli 1993 tritt genau dann ein, wenn alle drei Voraussetzungen vorliegen (`ueberleitung_stufe2_gdw`). Wäre die
-    Zuerkennung erst am 1. Juli 1993 rechtskräftig geworden, wäre § 38 Abs 1 nicht anwendbar. -/
+    **Antwort:** Ja, im Modell. Das Ergebnis `stufe2Ab` mit dem 1. Juli 1993 tritt genau dann ein, wenn alle drei Voraussetzungen vorliegen (`ueberleitung_stufe2_gdw`). Annahme: Die Leistung
+    ist am 30. Juni 1993 noch zuerkannt. Wäre die Zuerkennung erst am 1. Juli 1993 rechtskräftig geworden, erfasst § 38 Abs 1 Satz 1 allein sie im Modell nicht; in einem am 1. Juli 1993
+    noch offenen Verfahren gilt er aber nach § 43 Abs 2 Satz 1 sinngemäß (nicht modelliert). -/
 theorem frage_ueberleitung_stufe2 :
     ueberleitung ⟨.normenDesParagraph3, ⟨1993, 6, 30⟩, .ja⟩ = .stufe2Ab ⟨1993, 7, 1⟩ ∧
     ueberleitung ⟨.normenDesParagraph3, ⟨1993, 7, 1⟩, .ja⟩ = .nichtErfasst := by

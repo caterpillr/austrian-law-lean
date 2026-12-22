@@ -22,7 +22,7 @@ allgemein; hier stehen Aussagen **für alle Tage, Verfahrensstände und Beträge
   Stichtag liegen (`bpgg_verfahren_nicht_vor_stichtag`).
 * **Überleitung in die Stufe 2 nur unter allen Voraussetzungen** (§ 38 Abs 1 Satz 1): `ueberleitung_stufe2_gdw` (Rechtsgrundlage nach § 3, Rechtskraft spätestens am
   30. Juni 1993 und Personenkreis bejaht, und dann immer mit Wirkung vom 1. Juli 1993); `ueberleitung_landesrecht_nie` und `ueberleitung_spaet_nie` (Feststehendes schlägt
-  Offenes: auch bei offenem Personenkreis ist die Überleitung ausgeschlossen); `ueberleitung_offen_gdw`; `giltAlsZuerkannt_gdw` (Stufe 2 gilt als zuerkannt genau bei erfolgter Überleitung).
+  Offenes: auch bei offenem Personenkreis erfasst § 38 Abs 1 Satz 1 sie nicht; zu § 43 Abs 2 siehe ‚Nicht modelliert‘; Annahme: Die Leistung ist am 30. Juni 1993 noch zuerkannt); `ueberleitung_offen_gdw`; `giltAlsZuerkannt_gdw` (Stufe 2 gilt als zuerkannt genau bei erfolgter Überleitung).
 * **Anrechnung nach § 39 Abs 2 für jeden Betrag:** Für Zeiträume bis einschließlich 30. Juni 1993 rechnet das Modell nichts an (`anrechnung_vor_stichtag`; § 39 Abs 2 schweigt dazu, die Null ist die Lesart des Modells); eine höhere
   Auszahlung lässt es nie steigen (`nach_anrechnung_antitone`); ohne Auszahlung bleibt es unverändert (`anrechnung_ohne_auszahlung`); für Zeiträume nach dem 30. Juni 1993 wird es genau dann null, wenn die bisherige
   Leistung das Pflegegeld erreicht (`nach_anrechnung_null_gdw`). Die Deckelung mit dem Pflegegeld ist eine Lesart der Modelldefinition (Kopf von `BPGG/Uebergang1993BPGG.lean`, Überschuss
@@ -50,8 +50,8 @@ Alle Befunde gelten für das Modell und seine Annahmen aus `BPGG/Uebergang1993BP
   ‚am 1. Juli 1993 noch nicht abgeschlossen‘ nicht; bei `bisherigeBestimmungen` tritt `offen` in keinem anderen Fall auf (das Verfahrensrecht ist hier für beliebige erste Entscheidung offen, auch für Eingaben, die § 43 Abs 1 Satz 2 anders regeln könnte). Der Unterschied zwischen den Lesarten ist ein
   Satz des Moduls (`rechtskraft_am_stichtag_offen` in `BPGG/Uebergang1993BPGG.lean`: ein Tag später angeordnet, ein Tag früher nicht angeordnet).
 * **Feststehendes schlägt Offenes bei der Überleitung** (`ueberleitung_landesrecht_nie`, `ueberleitung_spaet_nie`): Ist die Leistung ausschließlich landesrechtlich oder erst nach dem 30. Juni 1993
-  rechtskräftig zuerkannt, ist die Überleitung ausgeschlossen, auch wenn die Zugehörigkeit zum Personenkreis offen ist. ‚Ausgeschlossen‘ heißt hier: § 38 Abs 1 ordnet nichts an
-  (`nichtErfasst`), nicht ‚verneint‘.
+  rechtskräftig zuerkannt, erfasst § 38 Abs 1 Satz 1 sie nicht, auch wenn die Zugehörigkeit zum Personenkreis offen ist (`nichtErfasst`, nicht ‚verneint‘). Für eine spätere Rechtskraft
+  in einem am 1. Juli 1993 offenen Verfahren sagt das nichts über die sinngemäße Geltung nach § 43 Abs 2 (siehe ‚Nicht modelliert‘).
 * **Mehr bisherige Leistung bringt nie mehr Pflegegeld** (`nach_anrechnung_antitone`); für Zeiträume bis 30. Juni 1993 rechnet das Modell nichts an (`anrechnung_vor_stichtag`, Lesart). Annahme: Das
   Modell deckelt die Anrechnung mit dem Pflegegeld; der Satz selbst nennt keine Obergrenze; ein Satz über eine andere Lesart fehlt.
 * **Das höhere Pflegegeld nach § 40 Abs 1 kann frühestens ab dem 1. Juli 1993 beginnen** (`erhoehung_beginn_nie_frueher`), gleich wann die Voraussetzungen vorlagen. Das Ergebnis ist der frühestmögliche Beginn, kein Anspruch.
@@ -59,6 +59,8 @@ Alle Befunde gelten für das Modell und seine Annahmen aus `BPGG/Uebergang1993BP
 ## Nicht modelliert
 
 * Alles, was in `BPGG/Uebergang1993BPGG.lean` unter »Nicht modelliert« steht (§ 38 Abs 2, die Normen des § 3 in der bis 30. Juni 1993 geltenden Fassung, die übrigen Übergangsbestimmungen §§ 44 bis 48g).
+* § 43 Abs 2 Satz 1 zweiter Halbsatz (NOR12110290): „§ 38 Abs. 1 erster Satz und Abs. 2 gelten sinngemäß“. In Verfahren, die am 1. Juli 1993 noch nicht rechtskräftig abgeschlossen waren,
+  kann darum auch eine später rechtskräftige Zuerkennung in die Stufe 2 überzuleiten sein; `ueberleitung` bildet nur § 38 Abs 1 Satz 1 ab.
 * Ob die Überleitung auch ohne Bescheid wirkt, ob ‚kann‘ in § 40 Abs 1 ein Ermessen meint, und der Überschuss der Anrechnung; das Modell lässt es offen (siehe oben).
 
 Keine Rechtsauskunft. Siehe README.
@@ -228,7 +230,8 @@ theorem ueberleitung_landesrecht_nie (r : Datum) (z : Wertung) :
     ueberleitung ⟨.ausschliesslichLandesrecht, r, z⟩ = .nichtErfasst := by
   simp [ueberleitung]
 
-/-- **Eine nach dem 30. Juni 1993 rechtskräftige Zuerkennung wird nie übergeleitet, auch bei offenem Personenkreis (Feststehendes schlägt Offenes).** -/
+/-- **Eine nach dem 30. Juni 1993 rechtskräftige Zuerkennung erfasst § 38 Abs 1 Satz 1 nie, auch bei offenem Personenkreis (Feststehendes schlägt Offenes).** Die sinngemäße Geltung
+in am 1. Juli 1993 offenen Verfahren (§ 43 Abs 2 Satz 1 zweiter Halbsatz) bildet die Funktion nicht ab. -/
 theorem ueberleitung_spaet_nie (g : Rechtsgrundlage) (r : Datum) (z : Wertung) (h : Datum.lt letzterTagAltesRecht r = true) :
     ueberleitung ⟨g, r, z⟩ = .nichtErfasst := by
   cases g <;> simp [ueberleitung, h]

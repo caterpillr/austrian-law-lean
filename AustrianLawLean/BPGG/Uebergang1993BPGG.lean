@@ -251,7 +251,8 @@ inductive Ueberleitung where
 
 /-- **§ 38 Abs 1 Satz 1:** Wem zum 30. Juni 1993 eine bisherige pflegebezogene Leistung nach den Normen des § 3 rechtskräftig zuerkannt ist und wer zum Personenkreis
 des § 3 zählt, dem ist von Amts wegen mit Wirkung vom 1. Juli 1993 Pflegegeld in Höhe der Stufe 2 zu gewähren. Ausschließlich landesgesetzliche Leistungen sind nicht
-erfasst (RS0106706, RS0106367); eine erst nach dem 30. Juni 1993 rechtskräftige Zuerkennung ebenso nicht. Ein Bescheid ist nicht erforderlich (RS0061700), die
+erfasst (RS0106706, RS0106367); eine erst nach dem 30. Juni 1993 rechtskräftige Zuerkennung erfasst Satz 1 ebenso nicht (die sinngemäße Geltung
+in am 1. Juli 1993 offenen Verfahren nach § 43 Abs 2 Satz 1 zweiter Halbsatz bildet die Funktion nicht ab). Ein Bescheid ist nicht erforderlich (RS0061700), die
 Überleitung hat darum keinen Bescheid-Parameter.
 @key p38/abs1/satz1 -/
 def ueberleitung (l : Altleistung) : Ueberleitung :=

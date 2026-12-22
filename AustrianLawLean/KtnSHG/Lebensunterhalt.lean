@@ -29,7 +29,7 @@ Abgefragt (17. 12. 2026, RIS): `judikatur "K-SHG 2021 §12"` beim `Vwgh` und bei
 ## Befunde
 
 * **Mehr erwachsene Personen, nie weniger Prozent (`haushalt_steigt`):** Der Prozentsatz der Erwachsenen (`haushaltErwachsenPct`) sinkt nie,
-  wenn eine erwachsene Person dazukommt (für jede Personenzahl `n`, auch 0 und 1; er steigt sogar streng: 70, 140, 185, 230 v. H.; für
+  wenn eine erwachsene Person dazukommt (für jede Personenzahl `n`, auch 0 und 1; die Werte für eins bis vier sind 70, 140, 185, 230 v. H.; für
   den Übergang von eins auf zwei gilt die Lesart der Z 2). Die Aussage gilt für diese Prozentsätze, nicht für die ganze Summe mit
   minderjährigen Personen (`summe_steigt` zeigt die Summe bei gleichem Richtsatz). **Je Person weniger
   (`pro_kopf_drei_gegen_zwei`):** Nur ein Zahlenbeispiel für den Übergang von zwei auf drei Erwachsene (185 v. H. auf drei, 140 v. H. auf
@@ -114,7 +114,7 @@ theorem prozent_werte :
     alleinerziehendZuschlagPct 3 = 27 := by
   decide
 
-/-- Bei gleichem Richtsatz steigt die Summe in Cent nicht, wenn der Prozentsatz steigt (Monotonie von `summe` im Prozentsatz). -/
+/-- Bei gleichem Richtsatz sinkt die Summe in Cent nicht, wenn der Prozentsatz steigt (Monotonie von `summe` im Prozentsatz). -/
 theorem summe_steigt (r a b : Nat) (h : a ≤ b) : summe r a ≤ summe r b := by
   unfold summe
   exact Nat.div_le_div_right (Nat.mul_le_mul_left r h)

@@ -75,3 +75,18 @@ Ein zweiter, unabhängiger Durchgang (ohne Rechtsrecherche) fand keine falsche A
 | L8 | Entfaltungen als ausgewiesen gekennzeichnet. |
 | L10 bis L14 | Berichtigt. |
 | L9 | Belassen: Fragen dürfen Beispiele des Grundmoduls wiederholen. |
+
+## Dritte Durchsicht (ohne Vorwissen, nur Dateien und Normtexte)
+
+Fand einen Fund der Klasse 1, drei der Klasse 2 und zwölf der Klasse 3. Jeder wurde gegen den Wortlaut geprüft.
+
+| Fund | Klasse | Was geschehen ist |
+|---|---|---|
+| `KtnSHG.summe_steigt`: Docstring sagte „steigt nicht“, der Satz zeigt „sinkt nicht“ | 1 | berichtigt |
+| § 43 Abs 2 Satz 1 zweiter Halbsatz (sinngemäße Geltung von § 38 Abs 1 erster Satz) fehlte; Prosa sagte „nie übergeleitet“ | 2 | Prosa auf § 38 Abs 1 Satz 1 eingeschränkt, Halbsatz unter ‚Nicht modelliert‘ genannt |
+| § 19: bloß Beteiligte bei vorliegendem Überwiegen | 2 | Frage und Befund nennen, dass der Wortlaut eher zum Nachlass führt; die Definition des Ausgangsmoduls (`offen`) bleibt unverändert, offene Frage |
+| `vorausschauRechtzeitig`: Auflage im Vorjahr gilt als rechtzeitig (`KlGG/Pachtzins.lean`) | 2 | nicht Teil dieses Beitrags (Definition bereits übernommen), offene Frage |
+| `KlGG/Kuendigung.lean`: Ende von ‚länger als …‘ rückt auf den Werktag | 3 | wie oben, offene Frage |
+| Annahme ‚am 30. Juni 1993 noch zuerkannt‘; ‚leistungsberechtigt‘ bei drei Erwachsenen; Ausnahmen des § 13 K-SHG | 3 | ergänzt |
+| Vorschussfrage begann mit ‚Nein‘, obwohl der Wortlaut offen lässt, wie das Zuerkannte zu berücksichtigen ist | 3 | beginnt mit ‚Offen‘ |
+| § 14a Satz 1 statt Satz 2; `@key` für § 18a Abs 3 Satz 5 ohne Aussage; ‚geleistet‘ statt ‚zu leisten‘; Gegenlesart Z 3; Rundungsfrage ohne Teilbarkeit; ‚steigt sogar streng‘; zwei Begründungen in `KlGG/Kuendigung.lean` | 3 | berichtigt |
