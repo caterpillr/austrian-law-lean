@@ -8,7 +8,9 @@ Dieses Modul enthält keine Gesetzeszitate. Es baut auf dem reinen Kalendermodul
 2 700 Module neu bauen lassen. `Datum.lean` beweist die Länge einer Frist von einem Jahr (`jahresfrist_laenge`),
 von zwei Jahren (`zwei_jahre_laenge`) und von `n` Monaten (`monate_laenge`); für mehr als zwei Jahre ist die untere
 Schranke dort nicht als scharf bewiesen, die obere schon bei 24 Monaten nicht (dort steht: 366 Tage je Jahr, obwohl
-Schaltjahre mindestens vier Jahre auseinander liegen). Dieses Modul schließt die Lücke für volle Jahre.
+Schaltjahre mindestens vier Jahre auseinander liegen). Dieses Modul schließt die Lücke für volle Jahre bis 103; die
+für jedes `k` scharfen Schranken stehen in `Grundlagen/DatumJahreUntergrenze.lean` (`jahre_untergrenze_scharf`) und
+`Grundlagen/DatumJahreObergrenze.lean` (`jahre_obergrenze_scharf`).
 
 ## Befunde
 
@@ -42,7 +44,7 @@ Schaltjahre mindestens vier Jahre auseinander liegen). Dieses Modul schließt di
 * **Grenze der unteren Schranke (`jahre_untergrenze_104`, `jahre_untergrenze_ab_104`, `jahre_untergrenze_400`):** Ab 104 Jahren gilt
   die untere Schranke nicht mehr: Vom 1. 3. 2096 zum 1. 3. 2200 sind es 37 984 Tage, die Formel verlangt 37 985. Das gilt für jedes `k`
   von 104 bis 999 (bewiesen, Beginn am 1. März eines Jahres 2000 bis 2099; darüber trägt die Periode von 400 Jahren, die Formel wächst
-  je 400 Jahre um drei Tage mehr als die wahre Länge, ohne dass das bewiesen ist). Bei 400 Jahren sind es 146 097 Tage, die Formel sagt
+  je 400 Jahre um drei Tage mehr als die wahre Länge; die für jedes `k` scharfe Schranke steht in `Grundlagen/DatumJahreUntergrenze.lean`). Bei 400 Jahren sind es 146 097 Tage, die Formel sagt
   146 099.
 * **Jahre mehr, auch mit Klemmung (`plusMonate_jahre_mehr`, `plusMonate_vier_jahre_grenzen`):** Für jedes `n` endet
   `plusMonate d (n + 12 * k)` mindestens `jahreUntergrenze k` (für `k` bis 103) und höchstens `jahreObergrenze k` Tage nach
@@ -62,7 +64,8 @@ Schaltjahre mindestens vier Jahre auseinander liegen). Dieses Modul schließt di
   bis 84 Monate; ab 85 Monaten (sieben Jahre und ein Monat) liegt das Minimum nach der Python-Rechnung (Beginntage 2000
   bis 2599) darüber (bei 85 Monaten um einen Tag, 2 584 statt 2 583; ab 133 Monaten um zwei und mehr, bis 240 Monate um höchstens vier),
   nicht bewiesen (für Vielfache von 12 liefert `jahreUntergrenze` die scharfe Schranke). Klemmung am Monatsende und Lage des 29. Februars wirken zusammen.
-* Die obere Schranke `jahreObergrenze` ist für `k` über 103 richtig, aber nicht als scharf bewiesen; die untere gilt dort nicht.
+* Die obere Schranke `jahreObergrenze` ist für `k` über 103 richtig, hier aber nicht als scharf bewiesen (bis 196 scharf, die für jedes `k`
+  scharfe Schranke steht in `Grundlagen/DatumJahreObergrenze.lean`); die untere gilt dort nicht (scharf in `Grundlagen/DatumJahreUntergrenze.lean`).
 * Frist mit Verschiebung über freie Tage (`AVG/Fristen.lean`); Jahre vor 2000.
 
 Keine Rechtsauskunft. Siehe README.
