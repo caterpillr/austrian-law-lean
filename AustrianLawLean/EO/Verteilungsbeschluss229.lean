@@ -646,6 +646,11 @@ theorem nachtrag230_feiertag :
     nachtrag230 (argKalender .offen) (kt 2021 12 8) (some (kt 2026 12 10)) (kt 2027 1 15) = .besteht := by
   decide +kernel
 
+/-- **§ 230 Abs 1 Satz 3, Ende am Karfreitag:** Rechtskraft am 3. 4. 2021: die fünf Jahre enden rechnerisch am Karfreitag, 3. 4. 2026, als Verfahrensfrist bis Dienstag, 7. 4. (§ 126 Abs 2 ZPO); eine materielle Frist bliebe hier offen. -/
+theorem nachtragsfrist230_karfreitag :
+    nachtragsfristEnde230 (argKalender .offen) (kt 2021 4 3) = .am (kt 2026 4 7).val.toTag := by
+  decide +kernel
+
 /-- **§ 230 Abs 2 und 3 (Beispiele):** Das Exekutionsgericht bestellt; die Bestellung kommt in die Ediktsdatei; der Kurator ist zu entheben, wenn der Gläubiger erscheint oder einen anderen Vertreter namhaft macht. Die Kosten trägt zunächst der betreibende Gläubiger; ersetzt werden sie auf Verlangen, wenn verursacht und notwendig. Gelöscht wird nach rechtskräftiger Nachtragsverteilung. Ist nur der Meistbotsverteilungsbeschluss rechtskräftig, löscht § 174 Abs 3 die Kuratorbestellung, § 230 Abs 3 nicht. -/
 theorem kurator230_verfahren :
     bestellung230 .exekutionsgericht = .besteht ∧ bestellung230 .konkursgericht = .nichtGeregelt ∧

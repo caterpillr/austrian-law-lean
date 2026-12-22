@@ -884,6 +884,13 @@ theorem superaedifikat169z4_feiertag :
     beruecksichtigung169z4 .liegenschaft .nein false = .nichtGeregelt := by
   decide +kernel
 
+/-- **§§ 167 Abs 1, 168 Z 10 und 169 Z 4, Ende am Karfreitag:** Beginn am 20. 3. 2026, 14 Tage: rechnerisches Ende am Karfreitag, 3. 4. 2026, als Verfahrensfrist bis Dienstag, 7. 4. (§ 126 Abs 2 ZPO); eine materielle Frist bliebe hier offen. Am 7. 4. ist die Frist noch nicht abgelaufen, Mitteilung und Anmeldung sind rechtzeitig. -/
+theorem fristen167_169_karfreitag :
+    anberaumung167 (argKalender .offen) (kt 2026 3 20) 14 (kt 2026 4 7) = some .nichtGeregelt ∧
+    verzicht168 (argKalender .offen) (kt 2026 3 20) (some (kt 2026 4 7)) = .ja ∧
+    anmeldung169z4 (argKalender .offen) (kt 2026 3 20) 14 (some (kt 2026 4 7)) = some .ja := by
+  decide +kernel
+
 /-- **§ 170 Abs 1 und 2:** In der Ediktsdatei immer, in der Zeitung nur verfügt; die Abberaumung auf den Wegen des Termins, nach dessen Bekanntmachung. -/
 theorem bekanntmachung170_beispiele :
     bekanntmachung170 .ediktsdatei false = .besteht ∧

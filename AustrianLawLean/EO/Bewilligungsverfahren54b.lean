@@ -866,6 +866,21 @@ theorem aufforderungsfrist54b_feiertag :
     (aufforderungsfristEnde54b kalender2026 (kt 2026 11 30) (kt 2026 12 3)).map (fun e => e.rechtzeitig (kt 2026 12 10).val.toTag) = some .nein ∧
     aufforderungsfristEnde54b kalender2026 (kt 2026 12 3) (kt 2026 11 30) = none := by decide
 
+/-- **§§ 54b Abs 2 Z 3 und 54d Abs 1, Ende an einem Werktag:** Zustellung am Freitag, 4. 12. 2026: die fünf Tage enden am Mittwoch, 9. 12.; Vorlage am 9. 12. rechtzeitig, am 10. 12. nicht. Bindet die Länge beider Fristen. -/
+theorem fristen54b_54d_werktag :
+    (vorlagefristEnde54 kalender2026 (kt 2026 12 4)).rechtzeitig (kt 2026 12 9).val.toTag = .ja ∧
+    (vorlagefristEnde54 kalender2026 (kt 2026 12 4)).rechtzeitig (kt 2026 12 10).val.toTag = .nein ∧
+    (aufforderungsfristEnde54b kalender2026 (kt 2026 12 1) (kt 2026 12 4)).map (fun e => e.rechtzeitig (kt 2026 12 9).val.toTag) = some .ja ∧
+    (aufforderungsfristEnde54b kalender2026 (kt 2026 12 1) (kt 2026 12 4)).map (fun e => e.rechtzeitig (kt 2026 12 10).val.toTag) = some .nein := by
+  decide +kernel
+
+/-- **§§ 54b Abs 2 Z 3, 54c und 54d Abs 1, Ende am Karfreitag:** Zustellung des Auftrags am 29. 3. 2026 (fünf Tage) oder der Bewilligung am 20. 3. 2026 (vierzehn Tage): rechnerisches Ende am Karfreitag, 3. 4. 2026, als Verfahrensfrist bis Dienstag, 7. 4. (§ 126 Abs 2 ZPO); eine materielle Frist bliebe hier offen. -/
+theorem fristen54_karfreitag :
+    vorlagefristEnde54 kalender2026 (kt 2026 3 29) = .am (kt 2026 4 7).val.toTag ∧
+    aufforderungsfristEnde54b kalender2026 (kt 2026 3 25) (kt 2026 3 29) = some (.am (kt 2026 4 7).val.toTag) ∧
+    einspruchsfristEnde54c kalender2026 (kt 2026 3 20) = .am (kt 2026 4 7).val.toTag := by
+  decide +kernel
+
 /-- **§ 54c Abs 1:** Gegen eine Bewilligung im vereinfachten Verfahren: fehlender Titel, nicht deckender Titel und Abweichung `besteht`; anderer Grund `ausgeschlossen` (RS0132804); nachträgliche Änderung `offen` (ob der Titel dann nicht mehr ‚deckt‘, sagt der Text nicht; RS0121801 betrifft nur die Einstellung). Ordentliche Bewilligung oder nicht der Verpflichtete: ‚nicht geregelt‘. -/
 theorem einspruch54c_beispiele :
     einspruch54c true true .titelFehlt = .besteht ∧ einspruch54c true true .nichtGedeckt = .besteht ∧

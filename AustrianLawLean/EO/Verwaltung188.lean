@@ -666,6 +666,11 @@ theorem weitererTermin188_feiertag :
     weitererTermin188 kalender2026 termin188 [9000000, 9999999] 10000000 (kt 2027 5 8) = some .nichtGeregelt := by
   decide +kernel
 
+/-- **§ 188 Abs 4 Satz 1, Ende am Karfreitag:** Termin am 3. 4. 2024: zwei Jahre enden rechnerisch am Karfreitag, 3. 4. 2026, als Verfahrensfrist bis Dienstag, 7. 4. (§ 126 Abs 2 ZPO); eine materielle Frist bliebe hier offen. -/
+theorem fristEnde188_karfreitag :
+    fristEnde188 kalender2026 (kt 2024 4 3) = .am (kt 2026 4 7).val.toTag := by
+  decide +kernel
+
 /-- **§ 188 Abs 4 Satz 1, Grenze:** Meistbot gleich dem geringsten Gebot: Abs 4 sagt nichts; ohne Gebot: anzuberaumen. Unmöglich (`none`): fallende Gebote, geringstes Gebot null, Antrag vor dem Termin, Termin vor der Bewilligung. -/
 theorem weitererTermin188_grenze :
     weitererTermin188 kalender2026 termin188 [9000000, 10000000] 10000000 (kt 2026 6 1) = some .nichtGeregelt ∧

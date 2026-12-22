@@ -170,7 +170,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text. Unter der geltenden Nummer: §
 * **Grundlage der Zinsen (§ 201 Abs 3 Satz 1):** ‚soweit es nicht auf Forderungen und Lasten aufzurechnen ist‘ nennt das erlegte Vadium nicht: `Lesart201`, beide gerechnet (`zinsbasis201_lesarten`).
 * **Rundung und Zinsjahr (§ 201 Abs 3 Satz 1, § 202 Abs 2 Satz 2):** Die EO sagt nicht, wie auf Cent gerundet wird: `Rundung201` (beide liegen höchstens einen Cent auseinander, `zinsen201_rundung`); das Jahr zu 365 Tagen ist Annahme.
 * **Grundverkehr beim Übernahmebetrag (§ 202 Abs 1 Satz 1):** § 202 übernimmt den Beginn mit der Wirksamerklärung nach § 201 Abs 1 Satz 2 nicht. Das Modell folgt dem Wortlaut (`rechtzeitig202_grundverkehr` zeigt die Abweichung, `rechtzeitig202_wie_201` die Gleichheit ohne Grundverkehrsrecht).
-* **Fristen ohne eigene Verschiebungsregel:** Ob ein Fristende an einem freien Tag rückt, sagt § 201 nicht selbst. Der Erlag des Meistbots beim Gericht (Abs 1) ist eine Handlung im Verfahren; § 126 Abs 2 ZPO gilt über § 78 Abs 1 EO (`fristEnde201`, `Fristart78.ende78`, `rechtzeitig201_feiertag`). Der Beginn der Zinspflicht (Abs 3) bleibt im offenen Rahmen (`Saeumnis55a.fristEnde56`).
+* **Fristen ohne eigene Verschiebungsregel:** Ob ein Fristende an einem freien Tag rückt, sagt § 201 nicht selbst. Der Erlag des Meistbots (Abs 1) ist die Zahlung des Kaufpreises, dieselbe, an die Abs 3 die Zinsen knüpft; ob seine Frist verfahrensrechtlich oder materiell ist, lässt sich bestreiten. Das Modell rechnet sie materiell (`fristEnde201`, `Fristart78.Art78.materiell`): Ein Ende an einem Samstag, Sonntag oder Feiertag rückt auf den nächsten Werktag, am Karfreitag bleibt es offen (`rechtzeitig201_feiertag`, `rechtzeitig201_karfreitag`). Gegenlesart: Erlegt wird bei Gericht im laufenden Verfahren, dann rückte auch der Karfreitag fest (§ 126 Abs 2 ZPO über § 78 Abs 1 EO). Dasselbe gilt für den Übernahmebetrag (§ 202 Abs 1). Der Beginn der Zinspflicht (Abs 3) bleibt im offenen Rahmen (`Saeumnis55a.fristEnde56`).
 * **Verspätete Erklärung (§ 200 Abs 1a):** § 144 Abs 2 sagt nicht, was eine Erklärung nach 14 Tagen bewirkt; `erklaert200` gibt `offen` (wie `Schaetzung140.erklaerung144`: `nichtGeregelt`, kein ‚nur‘), die nachfolgende Energie-Dienstbarkeit ist dann offen.
 * **‚halbjährig‘ und ‚vier von Hundert‘ (§ 203 Abs 1):** Kündigungsfrist von sechs Monaten (Annahme); die Leistungen im Jahr bezogen auf das Kapital der Forderung (Annahme), ‚übersteigen‘ heißt mehr als 4 % (`kuendigung203_grenze`).
 * **Teildeckung eines Bestandrechts (§ 200 Abs 1 Satz 2 mit Abs 3):** Ein eingetragenes Bestandrecht ist unteilbar; ob es bei einer Deckung über null, aber unter seinem Wert (‚nur insoweit … als sie … Deckung finden‘) zu übernehmen ist, entscheidet der Text nicht: `Teildeckung200`, beide gerechnet (`bestand200`, `gedeckt200_lesarten`). Nach Wert null fragt das Modell nicht (dann gilt das Recht nur nach `Teildeckung200.volleDeckung` als gedeckt).
@@ -438,10 +438,10 @@ def beginn201 (grundverkehr : Bool) (rechtskraftZuschlag : KalenderTag) (rechtsk
     Option KalenderTag :=
   if grundverkehr then rechtskraftWirksamerklaerung else some rechtskraftZuschlag
 
-/-- **§ 201 Abs 1 Satz 1 (Fristende):** ‚binnen zwei Monaten ab‘ dem Beginn (`Datum.plusMonate`, Klemmregel am Monatsende); ein Ende an einem freien Tag rückt nach § 126 Abs 2 ZPO über § 78 Abs 1 EO (`Fristart78.ende78`, Verfahrensfrist).
+/-- **§ 201 Abs 1 Satz 1 (Fristende):** ‚binnen zwei Monaten ab‘ dem Beginn (`Datum.plusMonate`, Klemmregel am Monatsende); ein Ende an einem Samstag, Sonntag oder Feiertag rückt nach § 903 Satz 3 ABGB mit Art 5 EuFrÜb, am Karfreitag ist das offen (`Fristart78.ende78`, materiell; Lesart, siehe Modulkopf).
     * @key p201/abs1/satz1 -/
 def fristEnde201 (k : Fristkalender) (beginn : KalenderTag) : Ende :=
-  Fristart78.ende78 .verfahren k (Datum.plusMonate beginn.val 2).toTag
+  Fristart78.ende78 .materiell k (Datum.plusMonate beginn.val 2).toTag
 
 /-- **§ 201 Abs 1 Satz 1 und 2:** Ist der Erlag am Tag rechtzeitig? Bis zum Fristende `ja`, danach `nein` (`fristEnde201` ab `beginn201`). Hat die Frist noch nicht begonnen (Wirksamerklärung noch nicht rechtskräftig), ist der Erlag nicht verspätet: `ja`; ein Erlag vor dem Beginn ebenso.
     * @key p201/abs1/satz1
@@ -791,6 +791,15 @@ theorem rechtzeitig201_feiertag :
     rechtzeitig201 kalender2026 true (kt 2026 10 8) (some (kt 2026 11 30)) (kt 2027 1 29) = .ja ∧
     rechtzeitig201 kalender2026 true (kt 2026 10 8) (some (kt 2026 11 30)) (kt 2027 2 2) = .nein ∧
     rechtzeitig201 kalender2026 false (kt 2026 10 8) none (kt 2026 10 8) = .ja := by
+  decide +kernel
+
+/-- **§§ 201 Abs 1 und 202 Abs 1, Ende am Karfreitag:** Rechtskraft des Zuschlags am 3. 2. 2026: die zwei Monate enden rechnerisch am Karfreitag, 3. 4. 2026. Die Frist ist materiell gerechnet: ob der Karfreitag nach Art 5 EuFrÜb zählt, ist offen, das Ende liegt am 3. oder am 7. 4. Erlag am 3. 4. rechtzeitig, am 7. 4. `offen`, am 8. 4. verspätet; ebenso der Übernahmebetrag. -/
+theorem rechtzeitig201_karfreitag :
+    fristEnde201 kalender2026 (kt 2026 2 3) = .offen (kt 2026 4 3).val.toTag (kt 2026 4 7).val.toTag ∧
+    rechtzeitig201 kalender2026 false (kt 2026 2 3) none (kt 2026 4 3) = .ja ∧
+    rechtzeitig201 kalender2026 false (kt 2026 2 3) none (kt 2026 4 7) = .offen ∧
+    rechtzeitig201 kalender2026 false (kt 2026 2 3) none (kt 2026 4 8) = .nein ∧
+    rechtzeitig202 kalender2026 (kt 2026 2 3) (kt 2026 4 7) = .offen := by
   decide +kernel
 
 /-- **§ 202 Abs 1 Satz 1 und § 201 Abs 1 Satz 2, Abweichung:** Bei Grundverkehrsrecht beginnt die Frist für den Übernahmebetrag schon mit der Rechtskraft der Zuschlagserteilung (8. 10. 2026; am 10. 12. verspätet), die für das Meistbot erst mit der Rechtskraft der Wirksamerklärung (30. 11.; am 10. 12. rechtzeitig). Ohne Grundverkehrsrecht rechnen beide gleich (für alle Tage, `rechtzeitig202_wie_201`). -/

@@ -592,4 +592,11 @@ theorem erlag352b_werktag :
     erlagEnde352b kalender2026 (kt 2026 11 25) = .am (kt 2026 12 9).val.toTag := by
   decide
 
+/-- **§ 352a Abs 1 und § 352b Z 3 und 4, Ende am Karfreitag:** Beginn am 20. 3. 2026 (14 Tage) oder am 6. 3. 2026 (vier Wochen): rechnerisches Ende am Karfreitag, 3. 4. 2026, als Verfahrensfrist bis Dienstag, 7. 4. (§ 126 Abs 2 ZPO); eine materielle Frist bliebe hier offen. -/
+theorem fristen352a_352b_karfreitag :
+    fristEnde352a kalender2026 (kt 2026 3 20) = .am (kt 2026 4 7).val.toTag ∧
+    fristEnde352b kalender2026 (kt 2026 3 6) 28 = .am (kt 2026 4 7).val.toTag ∧
+    erlagEnde352b kalender2026 (kt 2026 3 20) = .am (kt 2026 4 7).val.toTag := by
+  decide +kernel
+
 end AustrianLawLean.EO.Gemeinschaftsversteigerung352a

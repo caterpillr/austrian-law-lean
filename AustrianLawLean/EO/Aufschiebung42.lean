@@ -650,6 +650,12 @@ theorem klagefrist44_werktag :
     klagefristEnde44 (argKalender .offen) (kt 2026 11 25) = .am (kt 2026 12 9).val.toTag := by
   decide +kernel
 
+/-- **§ 44 Abs 2 Z 2 und Z 3 Satz 2, Ende am Karfreitag:** Vollzug am 20. 3. 2026 oder Frist zum Erlag bis Karfreitag, 3. 4. 2026: als Verfahrensfrist bis Dienstag, 7. 4. (§ 126 Abs 2 ZPO); eine materielle Frist bliebe hier offen. Ohne Erlag am 7. 4. keine Wiederaufnahme. -/
+theorem fristen44_karfreitag :
+    klagefristEnde44 (argKalender .offen) (kt 2026 3 20) = .am (kt 2026 4 7).val.toTag ∧
+    wiederaufnahmeOhneSicherheit44 (argKalender .offen) (kt 2026 3 10) (kt 2026 4 3) none (kt 2026 4 7) = some .nichtGeregelt := by
+  decide +kernel
+
 /-- **§ 45 Abs 2 mit § 16 Abs 3:** Bewilligung beim Bezirksgericht 1 beantragt, Vollzug durch Gericht 2 (Exekutionsgericht), Auftrag am 1. 12. 2026, Ersuchen eingelangt am 3. 12. 2026. Antrag am 2. 12. beim Gericht 1: zuständig; beim Gericht 2: nach dem Wortlaut ‚nicht geregelt‘, nach der Rechtsprechung nichtig (`ausgeschlossen`), zusammen `offen`. Am 3. 12. (Vollzug begonnen) beim Gericht 2 zuständig, beim Gericht 1 nicht. Andere Anordnung: ‚nicht geregelt‘. Besondere Vorschriften bleiben anwendbar. -/
 theorem gericht45_sichten :
     gericht45 false 1 2 2 1 (kt 2026 12 1) (kt 2026 12 3) (kt 2026 12 2) = .besteht ∧

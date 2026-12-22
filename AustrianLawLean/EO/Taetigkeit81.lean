@@ -843,6 +843,11 @@ theorem rekurs82c_werktag :
     rekurs82c (argKalender .offen) (kt 2026 11 25) (kt 2026 12 9) .beantwortung = .besteht ∧
     rekurs82c (argKalender .offen) (kt 2026 11 25) (kt 2026 12 10) .beantwortung = .ausgeschlossen := by decide +kernel
 
+/-- **§ 82c Abs 2 Satz 3, Ende am Karfreitag:** Rekurs zugestellt am 20. 3. 2026: rechnerisches Ende am Karfreitag, 3. 4. 2026, als Verfahrensfrist bis Dienstag, 7. 4. (§ 126 Abs 2 ZPO); eine materielle Frist bliebe hier offen. Beantwortung am 7. 4. rechtzeitig. -/
+theorem rekurs82c_karfreitag :
+    rekurs82c (argKalender .offen) (kt 2026 3 20) (kt 2026 4 7) .beantwortung = .besteht := by
+  decide +kernel
+
 /-- **§ 82c Abs 1 und Abs 2 Satz 1 (für alle Zeitpunkte):** Die Pflicht des Verwalters ist nur bei Geltendmachung zugleich mit der Rechnungslegung erfüllt. Das Gericht hat dennoch über jeden Anspruch gemeinsam mit der Rechnung zu entscheiden, der vor dieser Entscheidung geltend gemacht ist, auch über einen später geltend gemachten; über einen erst nach ihr oder nie geltend gemachten sagt § 82c nichts. -/
 theorem gemeinsam82c_ohne_zugleich (g : Geltendmachung82c) :
     (pflicht82c g = .ja ↔ g = .zugleich) ∧ pflicht82c g ≠ .offen ∧

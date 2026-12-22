@@ -162,7 +162,7 @@ Das Modul `Wiederversteigerung205` bildet §§ 205 bis 208 EO in Definitionen un
 * **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`); nach einem Beitritt kommt es auf den Antrag des führenden betreibenden Gläubigers an (§ 502 Abs 5). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Rechtsfolge = `besteht`; ‚kann‘ = Befugnis (`besteht`); ‚keinen Anspruch‘ = `ausgeschlossen`; ‚erst nach‘ = vorher `ausgeschlossen`; Schweigen des Textes = ‚nicht geregelt‘. ‚auf Antrag oder von Amts wegen‘: der Antrag ist keine Eingabe.
 * Beträge in Cent. Erlag, Rechtskraft, Grundverkehr, Erfüllung der Versteigerungsbedingungen, Saumsal als Grund der Wiederversteigerung, Wegfall des Zuschlags und Räumungskosten sind Tatsachen; Ordnungsmäßigkeit, Verursachung sonstiger Schäden, Nötigkeit der Verwertung und Abweichung bei entsprechender Anwendung sind Wertungen.
-* Tage als `KalenderTag`. Die Frist des § 201 (zwei Monate, `Datum.plusMonate`, Klemmregel am Monatsende, Verschiebung nach § 126 Abs 2 ZPO) aus `Lasten200.fristEnde201`; die Rekursfrist über `Rekurs65.rekursfristEnde65`.
+* Tage als `KalenderTag`. Die Frist des § 201 (zwei Monate, `Datum.plusMonate`, Klemmregel am Monatsende, Verschiebung nach § 903 Satz 3 ABGB mit Art 5 EuFrÜb, am Karfreitag offen) aus `Lasten200.fristEnde201`; die Rekursfrist über `Rekurs65.rekursfristEnde65`.
 * Unmögliche Eingaben ergeben `none`: geringstes Gebot null (`bieten205`), Meistbot null und ein erstes Meistbot unter dem geringsten Gebot (`ausfall206`).
 
 ## Mutationstest
@@ -475,6 +475,13 @@ theorem wiederversteigerung205_feiertag :
     wiederversteigerung205 frist205 (some (kt 2026 12 9)) .ja (kt 2026 12 20) = .nichtGeregelt ∧
     wiederversteigerung205 frist205 (some (kt 2026 12 10)) .ja (kt 2026 12 20) = .besteht ∧
     wiederversteigerung205 frist205 (some (kt 2026 12 20)) .ja (kt 2026 12 8) = .nichtGeregelt := by
+  decide +kernel
+
+/-- **§ 205 Abs 1, Fristende am Karfreitag:** Rechtskraft des Zuschlags am 3. 2. 2026, Frist des § 201 rechnerisch bis Karfreitag, 3. 4. 2026. Ohne Erlag ist die Wiederversteigerung am 7. 4. `offen`, am 8. 4. `besteht`; am 3. 4. sagt Abs 1 nichts. -/
+theorem wiederversteigerung205_karfreitag :
+    wiederversteigerung205 (Lasten200.fristEnde201 kalender2026 (kt 2026 2 3)) none .ja (kt 2026 4 3) = .nichtGeregelt ∧
+    wiederversteigerung205 (Lasten200.fristEnde201 kalender2026 (kt 2026 2 3)) none .ja (kt 2026 4 7) = .offen ∧
+    wiederversteigerung205 (Lasten200.fristEnde201 kalender2026 (kt 2026 2 3)) none .ja (kt 2026 4 8) = .besteht := by
   decide +kernel
 
 /-- **§ 205 Abs 1 (für alle Fristen, Erlagstage und Tage):** Ist das Meistbot bis zum Tag rechtzeitig und ordnungsgemäß erlegt, findet keine Wiederversteigerung statt (Abs 1 sagt nichts); die Rechnung liest kein Verschulden (OGH RS0105088). -/

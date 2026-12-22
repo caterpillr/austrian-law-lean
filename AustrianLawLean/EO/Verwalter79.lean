@@ -814,6 +814,12 @@ theorem antrag80c_werktag :
     antrag80c (argKalender .offen) .verpflichteter (kt 2026 11 25) (kt 2026 12 9) = .besteht ∧
     antrag80c (argKalender .offen) .verpflichteter (kt 2026 11 25) (kt 2026 12 10) = .ausgeschlossen := by decide +kernel
 
+/-- **§ 79 Abs 2 und § 80c Abs 1, Ende am Karfreitag:** Auftrag am 6. 3. 2026 (28 Tage) oder Bestellung zugestellt am 20. 3. 2026 (14 Tage): rechnerisches Ende am Karfreitag, 3. 4. 2026, als Verfahrensfrist bis Dienstag, 7. 4. (§ 126 Abs 2 ZPO); eine materielle Frist bliebe hier offen. Am 7. 4. hält das erweiterte Paket seinen Umfang, der Antrag ist rechtzeitig. -/
+theorem fristen79_80c_karfreitag :
+    umfang79 .rechtsprechung (argKalender .offen) (kt 2026 3 6) 28 none (kt 2026 4 7) .anderesBeweglich = .besteht ∧
+    antrag80c (argKalender .offen) .verpflichteter (kt 2026 3 20) (kt 2026 4 7) = .besteht := by
+  decide +kernel
+
 /-- **Fristen ab Zustellung (für alle Kalender, Zustelltage und Fristen):** Eine Handlung am Tag der Zustellung ist bei einer Verfahrensfrist (`Saeumnis55a.fristEnde56`) stets rechtzeitig.
     * Keine Stelle des Gesetzes; Baustein für § 80c Abs 1 und § 82c Abs 2 Satz 3. -/
 theorem zustelltag_rechtzeitig79 (k : Fristkalender) (z : KalenderTag) (n : Nat) :

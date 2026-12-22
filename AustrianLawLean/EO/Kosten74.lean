@@ -572,6 +572,11 @@ theorem erloschen74_feiertag :
     erloschen74 argKalender false (kt 2026 11 27) (.danach (kt 2026 11 20)) none (kt 2026 12 29) = none := by
   decide +kernel
 
+/-- **§ 74 Abs 2, Ende am Karfreitag:** Beendigung am 6. 3. 2026: die vier Wochen enden rechnerisch am Karfreitag, 3. 4. 2026, als Verfahrensfrist bis Dienstag, 7. 4. (§ 126 Abs 2 ZPO); eine materielle Frist bliebe hier offen. Ohne Antrag ist der Anspruch am 7. 4. noch nicht erloschen. -/
+theorem erloschen74_karfreitag :
+    erloschen74 argKalender false (kt 2026 3 6) .bisBeendigung none (kt 2026 4 7) = some .nichtGeregelt := by
+  decide +kernel
+
 /-- Beendigung am 1. 7. 2026: Die vier Wochen enden am 29. 7.; ab 30. 7. ist der Anspruch erloschen. Die Hemmung nach § 222 ZPO verlängerte eine solche Frist bis 1. 9. 2026 (`ZPO.Fristberechnung125.hemmungsende`); § 78 Abs 2 Z 3 schließt sie aus. -/
 theorem erloschen74_ohne_222 :
     erloschen74 argKalender false (kt 2026 7 1) .bisBeendigung none (kt 2026 7 30) = some .besteht ∧

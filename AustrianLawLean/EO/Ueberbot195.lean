@@ -667,6 +667,13 @@ theorem fristen196_197_werktag :
     entkraeftungEnde197 kalender2026 (kt 2026 12 6) = .am (kt 2026 12 9).val.toTag := by
   decide +kernel
 
+/-- **§§ 196 und 197, Ende am Karfreitag:** Bekanntmachung am 20. 3., Aufforderung am 27. 3. oder Mitteilung am 31. 3. 2026: rechnerisches Ende am Karfreitag, 3. 4. 2026, als Verfahrensfrist bis Dienstag, 7. 4. (§ 126 Abs 2 ZPO); eine materielle Frist bliebe hier offen. -/
+theorem fristen196_197_karfreitag :
+    fristEnde196 kalender2026 (kt 2026 3 20) = .am (kt 2026 4 7).val.toTag ∧
+    erlagEnde196 kalender2026 (kt 2026 3 27) = .am (kt 2026 4 7).val.toTag ∧
+    entkraeftungEnde197 kalender2026 (kt 2026 3 31) = .am (kt 2026 4 7).val.toTag := by
+  decide +kernel
+
 /-- **§ 196 Abs 1 Satz 2, Grenze:** Welche Sicherheit reicht? Preis 125 000 Euro: Bargeld oder Sparurkunden über 31 250 Euro reichen, über 31 249,99 Euro nicht. Eine Bankgarantie über 31 250 Euro ohne Bedingungen reicht (OGH RS0107697), mit Bedingungen oder wenn das offen ist: `offen`; unter dem Viertel nicht. Eine andere Sicherheit nennt Satz 2 nicht, ohne sie auszuschließen: `offen`. -/
 theorem tauglich196_grenze :
     tauglich196 12500000 (.bargeld 3125000) = .ja ∧ tauglich196 12500000 (.sparurkunde 3125000) = .ja ∧

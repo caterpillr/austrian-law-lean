@@ -546,6 +546,11 @@ theorem frist156_werktag :
     fristEnde156 kalender2026 (kt 2026 11 25) = .am (kt 2026 12 9).val.toTag := by
   decide
 
+/-- **§ 156 Abs 1, Ende am Karfreitag:** Verständigung am 20. 3. 2026: vierzehn Tage enden rechnerisch am Karfreitag, 3. 4. 2026, als Verfahrensfrist bis Dienstag, 7. 4. (§ 126 Abs 2 ZPO); eine materielle Frist bliebe hier offen. -/
+theorem frist156_karfreitag :
+    fristEnde156 kalender2026 (kt 2026 3 20) = .am (kt 2026 4 7).val.toTag := by
+  decide +kernel
+
 /-- **§ 156 Abs 1 (für alle Eingaben):** Ist die Frist am Tag des Antrags (nach der Verständigung) feststehend abgelaufen, ist die Aufschiebung ausgeschlossen, gleich wie § 155 ausgeht (außer bei einer unmöglichen Eingabe). -/
 theorem aufschiebung156_verspaetet (k : Fristkalender) (v a : KalenderTag) (g : Gegenstand97) (w : Wirkung155) (z : Bool) (t : Tilgung155)
     (e : Nat) (l : List Nat) (x : Nat) (h : (fristEnde156 k v).rechtzeitig a.val.toTag = .nein) (hv : v.val.toTag ≤ a.val.toTag)

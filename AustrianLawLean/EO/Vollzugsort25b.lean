@@ -4,7 +4,7 @@ import AustrianLawLean.EO.Fristart78
 /-!
 # Vollzugsort, Auskunft, Bericht, Durchsuchung, Öffnen von Türen und Umfang der Exekution (§§ 25b, 25c, 25d, 26, 26a, 27 EO)
 
-Das Modul erfasst den Ort des Vollzugs und das Aufsuchen anderer Orte (§ 25b Abs 1 und 2), die Auskunft aus der Zulassungsevidenz (§ 25b Abs 2a), das Überschreiten der Gebietsgrenzen und das Ersuchen eines anderen Vollstreckungsorgans (§ 25b Abs 3), die Aufforderung, sich zu melden (§ 25c), den Bericht mit der Frist von vier Monaten (§ 25d), die Durchsuchung, das Öffnen, die Zeugen und die Hilfe bei Widerstand (§ 26), das Öffnen von Haus- und Wohnungstüren mit Kostenvorschuss, Arbeitskräften und Kostenteilung (§ 26a) und den Umfang der Exekution (§ 27). Die Sperrzeit des § 26a Abs 1 Z 1 kommt aus `Mitwirkung27a` (`Mitwirkung27a.sperrzeit30`), die Fristen rechnen über `Grundlagen.Fristende` (`Grundlagen.Fristende.argKalender`) im offenen Rahmen `Bewilligung7.rahmen7` (derselbe wie `ZPO.Bevollmaechtigte34.tagesfristEndeOffen`, `Mitwirkung27a.rahmen7_wie_tagesfrist27a`). Das Überschreiten der Gebietsgrenzen (§ 25b Abs 3) ist an § 24 angeschlossen: wer als Vollstreckungsorgan einschreitet (`Vollstreckungsorgan24.vollstreckungsorgan24`, über `Mitwirkung27a.alsOrgan27a`) und ob es Gebiete gibt (`Vollstreckungsorgan24.aufteilung24`). Sichten über `Zustaendigkeit5b.Sicht5b` und `Zustaendigkeit5b.beide5b`.
+Das Modul erfasst den Ort des Vollzugs und das Aufsuchen anderer Orte (§ 25b Abs 1 und 2), die Auskunft aus der Zulassungsevidenz (§ 25b Abs 2a), das Überschreiten der Gebietsgrenzen und das Ersuchen eines anderen Vollstreckungsorgans (§ 25b Abs 3), die Aufforderung, sich zu melden (§ 25c), den Bericht mit der Frist von vier Monaten (§ 25d), die Durchsuchung, das Öffnen, die Zeugen und die Hilfe bei Widerstand (§ 26), das Öffnen von Haus- und Wohnungstüren mit Kostenvorschuss, Arbeitskräften und Kostenteilung (§ 26a) und den Umfang der Exekution (§ 27). Die Sperrzeit des § 26a Abs 1 Z 1 kommt aus `Mitwirkung27a` (`Mitwirkung27a.sperrzeit30`), die Fristen rechnen über `Grundlagen.Fristende` (`Grundlagen.Fristende.argKalender`) im offenen Rahmen `Bewilligung7.rahmen7`, die Frist des § 26a Abs 2 als Verfahrensfrist über `Fristart78.ende78` (der Rahmen ist derselbe wie `ZPO.Bevollmaechtigte34.tagesfristEndeOffen`, `Mitwirkung27a.rahmen7_wie_tagesfrist27a`). Das Überschreiten der Gebietsgrenzen (§ 25b Abs 3) ist an § 24 angeschlossen: wer als Vollstreckungsorgan einschreitet (`Vollstreckungsorgan24.vollstreckungsorgan24`, über `Mitwirkung27a.alsOrgan27a`) und ob es Gebiete gibt (`Vollstreckungsorgan24.aufteilung24`). Sichten über `Zustaendigkeit5b.Sicht5b` und `Zustaendigkeit5b.beide5b`.
 
 Fassung: RIS, geltende Fassung vom 20. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 25b (`NOR40233539`), § 25c (`NOR40041554`), § 25d (`NOR40233540`), § 26 (`NOR40233541`), § 26a (`NOR40096247`), § 27 (`NOR40233542`).
 
@@ -695,6 +695,11 @@ theorem arbeitskraefte26a_grenze :
     arbeitskraefte26a (argKalender .offen) (kt 2026 11 30) 14 (kt 2026 12 14) = some .besteht ∧
     arbeitskraefte26a (argKalender .offen) (kt 2026 11 30) 14 (kt 2026 12 15) = some .nichtGeregelt ∧
     vorschuss26a .besteht = .besteht ∧ vorschuss26a .offen = .offen ∧ vorschuss26a .ausgeschlossen = .nichtGeregelt := by
+  decide +kernel
+
+/-- **§ 26a Abs 2 Satz 2, Ende am Karfreitag:** Aufforderung am 20. 3. 2026 mit 14 Tagen: rechnerisches Ende am Karfreitag, 3. 4. 2026, als Verfahrensfrist bis Dienstag, 7. 4. (§ 126 Abs 2 ZPO); eine materielle Frist bliebe hier offen. Bekanntgabe am 7. 4. `besteht`. -/
+theorem arbeitskraefte26a_karfreitag :
+    arbeitskraefte26a (argKalender .offen) (kt 2026 3 20) 14 (kt 2026 4 7) = some .besteht := by
   decide +kernel
 
 /-- **§ 26a Abs 3 und RWN0000024:** Kosten 300 Euro, Forderungen 2 000 und 1 000 Euro: der erste trägt 200 Euro (`ja`), 200,01 Euro `nein`; Kosten 100 Euro bei drei gleichen Forderungen: 33,33 Euro `offen` (Rundung); ein einziger Gläubiger trägt alles. Ersatz nach § 74 nur bei zulässiger Öffnung. -/

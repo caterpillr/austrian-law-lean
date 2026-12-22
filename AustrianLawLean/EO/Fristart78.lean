@@ -19,7 +19,7 @@ Zitate:
 Abgefragt am 22. Dezember 2026 im RIS (Justiz), Rechtssätze und Entscheidungstexte; Kommentare sind nicht eingesehen.
 
 * **OGH 3 Ob 37/91** (24. 4. 1991, `JJT_19910424_OGH0002_0030OB00037_9100000_000`), Überbot nach § 196 EO, Ende der 14 Tage am 1. Jänner 1991: »Die Ausführungen des Rekursgerichtes über die Rechtzeitigkeit des Überbotes entsprechen den Bestimmungen des § 126 Abs 2 und § 125 Abs 1 ZPO iVm § 78 EO und der ständigen Rechtsprechung«. Einordnung: § 126 Abs 2 ZPO gilt auch für eine Frist, die die EO selbst bestimmt. Die dort genannten älteren Fundstellen sind nicht gelesen.
-* **OGH 3 Ob 60/84** (13. 6. 1984, `JJT_19840613_OGH0002_0030OB00060_8400000_000`), Rekurs gegen die zwangsweise Pfandrechtsbegründung: »Nach dem gemäß § 78 EO auch im Exekutionsverfahren anzuwendenden § 126 Abs 2 ZPO ist vielmehr der nächste Werktag als letzter Tag der Frist anzusehen, wenn ihr Ende auf einen Sonntag oder Feiertag fällt.« Einordnung: Samstag und Karfreitag folgten damals aus einem eigenen Gesetz, heute aus § 126 Abs 2 ZPO.
+* **OGH 3 Ob 60/84** (13. 6. 1984, `JJT_19840613_OGH0002_0030OB00060_8400000_000`), Rekurs gegen die zwangsweise Pfandrechtsbegründung: »Nach dem gemäß § 78 EO auch im Exekutionsverfahren anzuwendenden § 126 Abs 2 ZPO ist vielmehr der nächste Werktag als letzter Tag der Frist anzusehen, wenn ihr Ende auf einen Sonntag oder Feiertag fällt.« Einordnung: Entschieden ist, dass die Frist nach der EO und nicht nach dem GBG zu berechnen ist; den freien Endtag nennt der OGH dabei mit, im Fall endete die Frist an einem Werktag. Samstag und Karfreitag folgten damals aus einem eigenen Gesetz, heute aus § 126 Abs 2 ZPO.
 * **OGH 7 Ob 157/07z** (26. 9. 2007, `JJT_20070926_OGH0002_0070OB00157_07Z0000_000`): Für »alle materiell-rechtlichen Fristen des Privatrechts« gilt »nach § 903 Satz 3 ABGB und Art 5 des Europäischen Übereinkommens über die Berechnung von Fristen« eine Ablaufhemmung (Wortlaut in `Grundlagen.Fristende`).
 * **LG 6 R 254/08g** (23. 9. 2008, `JJT_20080923_LG00469_00600R00254_08G0000_000`, zweite Instanz): Rekursfrist im Exekutionsverfahren, ebenso nach § 126 Abs 2 ZPO über § 78 EO.
 
@@ -44,7 +44,8 @@ Abgefragt am 22. Dezember 2026 im RIS (Justiz), Rechtssätze und Entscheidungste
 ## Modellumfang
 
 **Annahmen:**
-* **Eine Handlung gegenüber dem Gericht im laufenden Verfahren hat eine verfahrensrechtliche Frist:** Entschieden ist das für das Überbot (§ 196) und den Rekurs (§ 89 Abs 2). Für die übrigen Fristen dieser Art ist es eine Folgerung aus dem Wortlaut des § 78 Abs 1 EO und diesen beiden Entscheidungen.
+* **Eine Handlung gegenüber dem Gericht im laufenden Verfahren hat eine verfahrensrechtliche Frist:** Entschieden ist für das Überbot (§ 196) der freie Endtag (3 Ob 37/91). Für den Rekurs (§ 89 Abs 2) ist entschieden, dass die Frist nach der EO zu berechnen ist; den freien Endtag nennt 3 Ob 60/84 dabei mit, der Fall hatte keinen. Für die übrigen Fristen dieser Art ist es eine Folgerung aus dem Wortlaut des § 78 Abs 1 EO und diesen beiden Entscheidungen.
+* **Der Erlag bei Gericht im laufenden Verfahren gilt als Verfahrenshandlung:** Sicherheit, Kostenvorschuss und Vadium (§ 44 Abs 2 Z 3, § 79 Abs 2, § 196 Abs 1 Satz 2, § 352b Z 4) sichern einen Antrag, ein Gebot oder den Fortgang des Verfahrens. Das Meistbot (§ 201 Abs 1, mit §§ 202 und 205) ist anders behandelt: Es ist der Kaufpreis, sein Erlag erfüllt eine Zahlungspflicht, und § 201 Abs 3 knüpft an dieselbe Zahlung Zinsen. Weil die Einordnung streitig sein kann, ist seine Frist `materiell`; der Unterschied zeigt sich nur am Karfreitag.
 * **Der Samstag** steht in § 126 Abs 2 ZPO und in Art 5 des Übereinkommens, nicht aber in § 903 Satz 3 ABGB; für materielle Fristen gilt die Regel des Zivilrechts aus `Grundlagen.Fristende`.
 * Tage als `Tag` ab dem 1. Jänner 2000; das rechnerische Ende (§ 125 ZPO, § 902 ABGB) rechnet das Modul der jeweiligen Bestimmung.
 
@@ -53,6 +54,8 @@ Abgefragt am 22. Dezember 2026 im RIS (Justiz), Rechtssätze und Entscheidungste
 `tools/mutiere.py` erzeugt für `ende78` nur drei ungültige Mutanten. Handmutanten (Kopien unter `~/scratch/eo/tmp-Fristart78/hand/`): jeder der vier Zweige mit der Regel eines anderen oder mit dem rechnerischen Ende, 8 Mutanten, alle getötet.
 
 Die mit diesem Baustein umgestellten Definitionen (22. Dezember 2026, `-j 1`): In jeder die Art `verfahren` einzeln gegen `ungeklaert` getauscht, 48 Handmutanten, alle getötet (jede umgestellte Frist hat ein Beispiel mit freiem Endtag). `tools/mutiere.py` mit `--def` in 24 Modulen: 257 Mutanten, 180 gültig, 171 getötet, 9 überlebt, 77 ungültig. Kein Überlebender ändert ein Ergebnis: in `Aufschiebung42.wiederaufnahmeOhneSicherheit44` und `Kosten74.erloschen74` (dort zweimal) und in `Zuschlag182.wochenEnde187a` ‚<‘ gegen ‚≤‘ (bei gleichem Tag dasselbe Ergebnis); in `Schaetzung140.ergaenzung145` und `Freihandverkauf335.uebergabe335` vertauschte Glieder des Kleene-‚und‘ (kommutativ); in `Verwalter79.umfang79` dreimal der Zweig für ein offenes Ende (bei einer Verfahrensfrist nicht erreichbar).
+
+Nachlauf nach dem Review: 58 Handmutanten, alle getötet. 43 tauschen in den Verfahrensfristen `verfahren` gegen `materiell`; bis auf einen bricht sie ein Beispiel mit Ende am Karfreitag (`…_karfreitag`). In `Bestellung99.einstellung101` (Beseitigbarkeit offen) sind beide Arten am Ergebnis nicht zu unterscheiden, dort bricht nur der Beweis eines allgemeinen Satzes. 10 tauschen in `Lasten200.fristEnde201` und `Unpfaendbar250.erklaerungsfrist251a` (beide `materiell`) gegen `verfahren` und `ungeklaert`. 5 ändern die Länge der Fristen der §§ 54b, 54d und 288 um einen Tag. `tools/mutiere.py --def` für `fristEnde201`, `erklaerungsfrist251a`, `sperre288`, `vorlagefristEnde54` und `aufforderungsfristEnde54b`: 41 Mutanten, 32 gültig, 32 getötet, 9 ungültig.
 
 ## Nicht modelliert
 
@@ -76,7 +79,7 @@ open AustrianLawLean.Grundlagen.Fristende
 inductive Art78 where
   /-- Handlung gegenüber dem Gericht im laufenden Verfahren: § 126 Abs 2 ZPO über § 78 Abs 1 EO. -/
   | verfahren
-  /-- Handlung gegenüber anderen, Zahlung, Abholung, oder streitige Einordnung: § 903 Satz 3 ABGB mit Art 5 EuFrÜb. -/
+  /-- Handlung gegenüber anderen, Zahlung an andere als das Gericht, Abholung, oder streitige Einordnung (so das Meistbot, § 201): § 903 Satz 3 ABGB mit Art 5 EuFrÜb. -/
   | materiell
   /-- Bloßer Zeitablauf (Sperre, Mindestabstand, Höchstdauer): keine Verschiebung. -/
   | zeitablauf

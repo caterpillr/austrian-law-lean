@@ -658,6 +658,12 @@ theorem einstellung101_feiertag :
     einstellung101 true .nein (argKalender .offen) (kt 2026 11 24) 0 none (kt 2026 12 10) = some .besteht := by
   decide +kernel
 
+/-- **§ 101 Satz 2 und 3, Ende am Karfreitag:** Auftrag zugestellt am 20. 3. 2026, Frist 14 Tage: rechnerisches Ende am Karfreitag, 3. 4. 2026, als Verfahrensfrist bis Dienstag, 7. 4. (§ 126 Abs 2 ZPO); eine materielle Frist bliebe hier offen. Ohne Dartun am 7. 4. weder Abweisung noch Einstellung. -/
+theorem fristen101_karfreitag :
+    abweisung101 ⟨1, 2⟩ 1 .ja .ja (argKalender .offen) (kt 2026 3 20) 14 none (kt 2026 4 7) = some .nichtGeregelt ∧
+    einstellung101 true .ja (argKalender .offen) (kt 2026 3 20) 14 none (kt 2026 4 7) = some .nichtGeregelt := by
+  decide +kernel
+
 /-- **Satz (§ 101 Satz 3, für alle Wertungen und Fristen):** Ist die Frist am Tag fruchtlos abgelaufen (`Saeumnis55a.fristVersaeumt56` gibt `ja`), ist die Zwangsverwaltung bei einem Hindernis aus dem Vollzugsstand einzustellen, ob es beseitigt werden kann oder nicht. -/
 theorem einstellung101_nach_ablauf (b : Wertung) (k : Fristkalender) (z : KalenderTag) (t : Nat) (d : Option KalenderTag)
     (tag : KalenderTag) (h : Saeumnis55a.fristVersaeumt56 .verfahren k z t d tag = some .ja) :

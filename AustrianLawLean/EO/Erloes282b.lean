@@ -818,6 +818,11 @@ theorem ausfolgung286a_werktag :
     ausfolgung286a kalender2026 (kt 2026 11 25) none (kt 2026 12 10) = some .besteht := by
   decide
 
+/-- **§ 286a Abs 3, Ende am Karfreitag:** Zustellung am 20. 3. 2026: rechnerisches Ende am Karfreitag, 3. 4. 2026, als Verfahrensfrist bis Dienstag, 7. 4. (§ 126 Abs 2 ZPO); eine materielle Frist bliebe hier offen. Ohne Äußerung am 7. 4. noch keine Ausfolgung. -/
+theorem ausfolgung286a_karfreitag :
+    ausfolgung286a kalender2026 (kt 2026 3 20) none (kt 2026 4 7) = some .nichtGeregelt := by
+  decide +kernel
+
 /-- **§ 287 (Beispiele):** Angabe im Verteilungsbeschluss, außer die Verfügungen werden gesondert getroffen; Ausfolgung nach Rechtskraft, davor offen. -/
 theorem ausfolgung287_beispiele :
     angabe287 false = .besteht ∧ angabe287 true = .nichtGeregelt ∧
@@ -853,5 +858,16 @@ theorem sperre288_feiertag :
     ersatz288 .verkauf kalender2026 (kt 2026 11 10) (kt 2026 11 30) (some (kt 2026 12 1)) (kt 2026 12 10) true
       (Kosten74.musterPosten74 .ja .ja) = some .besteht := by
   decide
+
+/-- **§ 288 Satz 3, Ende an einem Werktag:** Verkauf am Mittwoch, 11. 11. 2026: die vier Wochen enden am Mittwoch, 9. 12.; am 9. 12. gesperrt, am 10. 12. frei. Bindet die Länge der Frist. -/
+theorem sperre288_werktag :
+    sperre288 .verkauf kalender2026 (kt 2026 11 11) (kt 2026 11 30) (kt 2026 12 9) = .ausgeschlossen ∧
+    sperre288 .verkauf kalender2026 (kt 2026 11 11) (kt 2026 11 30) (kt 2026 12 10) = .nichtGeregelt := by
+  decide +kernel
+
+/-- **§ 288 Satz 3, Ende am Karfreitag:** Verkauf am 6. 3. 2026: die vier Wochen enden rechnerisch am Karfreitag, 3. 4. 2026, als Verfahrensfrist bis Dienstag, 7. 4. (§ 126 Abs 2 ZPO); eine materielle Frist bliebe hier offen. Am 7. 4. noch gesperrt. -/
+theorem sperre288_karfreitag :
+    sperre288 .verkauf kalender2026 (kt 2026 3 6) (kt 2026 3 20) (kt 2026 4 7) = .ausgeschlossen := by
+  decide +kernel
 
 end AustrianLawLean.EO.Erloes282b

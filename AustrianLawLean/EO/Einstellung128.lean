@@ -640,6 +640,11 @@ theorem ausfuehrung128_feiertag :
     ausfuehrung128 (argKalender .offen) (kt 2026 11 8) (some (kt 2026 12 20)) true (kt 2026 12 15) = .besteht ∧
     ausfuehrung128 (argKalender .offen) (kt 2026 11 8) none true (kt 2026 11 8) = .nichtGeregelt := by decide +kernel
 
+/-- **§ 128 Abs 4 mit § 231 Abs 2, Ende am Karfreitag:** Zustellung am 3. 3. 2026: der Monat endet rechnerisch am Karfreitag, 3. 4. 2026, als Verfahrensfrist bis Dienstag, 7. 4. (§ 126 Abs 2 ZPO); eine materielle Frist bliebe hier offen. -/
+theorem ausweisfrist128_karfreitag :
+    ausweisfristEnde128 (argKalender .offen) (kt 2026 3 3) = .am (kt 2026 4 7).val.toTag := by
+  decide +kernel
+
 /-! ## Sätze zu § 129 -/
 
 /-- **§ 129 Abs 1:** Zwei Forderungen, beide getilgt: einzustellen; eine um einen Cent nicht getilgt: ‚nicht geregelt‘. Keine Forderung, Forderung null oder mehr getilgt als geschuldet: `none`. -/

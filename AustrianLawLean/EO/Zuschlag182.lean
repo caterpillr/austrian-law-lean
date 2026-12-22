@@ -1025,6 +1025,13 @@ theorem fristen187_187a_grenze :
     wochenEnde187a kalender2026 (kt 2026 11 10) (kt 2026 11 10) = .am (kt 2026 12 9).val.toTag := by
   decide +kernel
 
+/-- **§ 187 Abs 1 Satz 4 und § 187a Abs 4, Ende am Karfreitag:** Termin am 20. 3. 2026 (14 Tage), Zustellung und Rechtskraft am 6. 3. 2026 (vier Wochen) oder Termin am 3. 1. 2026 (drei Monate): rechnerisches Ende am Karfreitag, 3. 4. 2026, als Verfahrensfrist bis Dienstag, 7. 4. (§ 126 Abs 2 ZPO); eine materielle Frist bliebe hier offen. -/
+theorem fristen187_187a_karfreitag :
+    fristEnde187 kalender2026 (kt 2026 3 20) = .am (kt 2026 4 7).val.toTag ∧
+    wochenEnde187a kalender2026 (kt 2026 3 6) (kt 2026 3 6) = .am (kt 2026 4 7).val.toTag ∧
+    monateEnde187a kalender2026 (kt 2026 1 3) = .am (kt 2026 4 7).val.toTag := by
+  decide +kernel
+
 /-- Voraussetzungen im Beispiel: Vertretungsmangel und Wohnbedürfnis gegeben, Forderung erfüllt (Wertung), keine Nichtigkeitsklage, Vertretungsmangel nicht schon geltend zu machen. -/
 def aufhebungBsp187a (z3 : Wertung) : Aufhebung187a :=
   { z1 := .ja, z2 := .ja, z3 := z3, nichtigkeitGeltend := false, titelZ1 := .nein, titelZ2 := .nein, schonGeltend := .nein }

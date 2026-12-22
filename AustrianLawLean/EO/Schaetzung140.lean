@@ -888,6 +888,14 @@ theorem rechtzeitig146_werktag :
     rechtzeitig146 .z5 (argKalender .offen) (kt 2026 11 10) 28 (kt 2026 11 25) (kt 2026 12 9) = some .ja ∧
     rechtzeitig146 .z5 (argKalender .offen) (kt 2026 11 10) 28 (kt 2026 11 25) (kt 2026 12 10) = some .nein := by decide +kernel
 
+/-- **§§ 144 Abs 2, 145 und 146 Abs 2, Ende am Karfreitag:** Beginn am 20. 3. 2026 (14 Tage), Vorschussauftrag am 6. 3. 2026 (28 Tage): rechnerisches Ende am Karfreitag, 3. 4. 2026, als Verfahrensfrist bis Dienstag, 7. 4. (§ 126 Abs 2 ZPO); eine materielle Frist bliebe hier offen. -/
+theorem fristen144_146_karfreitag :
+    erklaerung144 .liegenschaft true (argKalender .offen) (kt 2026 3 20) (kt 2026 4 7) = some .besteht ∧
+    ergaenzung145 (argKalender .offen) (kt 2026 3 20) 14 (kt 2026 4 7) .ja = some .nichtGeregelt ∧
+    rechtzeitig146 .z1 (argKalender .offen) (kt 2026 3 6) 28 (kt 2026 3 10) (kt 2026 4 7) = some .ja ∧
+    rechtzeitig146 .z5 (argKalender .offen) (kt 2026 3 2) 28 (kt 2026 3 20) (kt 2026 4 7) = some .ja := by
+  decide +kernel
+
 /-- **§ 146 Abs 1 Satz 1 und Schlussteil:** Einvernahme von Verpflichtetem, Gläubiger und dinglich Berechtigten (beim Anteil `offen`); die Zustellung des Beschlusses kann bei unverzüglicher Zustellung des Edikts unterbleiben. -/
 theorem einvernahme146_beispiele :
     einvernahme146 .liegenschaft .verpflichteter = .besteht ∧ einvernahme146 .liegenschaft .glaeubiger = .besteht ∧

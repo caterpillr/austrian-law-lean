@@ -410,6 +410,12 @@ theorem einstellungNachBehoerde45a_feiertag :
     einstellungNachBehoerde45a kalender2026 (kt 2025 7 1) true true .fristverlaengerung (kt 2025 12 8) (some (kt 2025 11 1)) (kt 2026 12 10) = .nichtGeregelt ∧
     einstellungNachBehoerde45a kalender2026 (kt 2025 7 1) true true .fristverlaengerung (kt 2025 12 8) (some (kt 2026 12 10)) (kt 2026 12 11) = .besteht := by decide
 
+/-- **§ 45a Abs 1 Satz 3 und Abs 2 Satz 3, Ende am Karfreitag:** Einlangen am 3. 4. 2024 (zwei Jahre) oder Zahlungsfrist bis 3. 4. 2025 (ein Jahr): rechnerisches Ende am Karfreitag, 3. 4. 2026, als Verfahrensfrist bis Dienstag, 7. 4. (§ 126 Abs 2 ZPO); eine materielle Frist bliebe hier offen. Ohne Antrag am 7. 4. noch keine Einstellung. -/
+theorem fristen45a_karfreitag :
+    zweiJahreEnde45a .abEinlangen kalender2026 (kt 2024 4 3) (kt 2024 4 5) = .am (kt 2026 4 7).val.toTag ∧
+    einstellungNachBehoerde45a kalender2026 (kt 2025 1 7) true true .fristverlaengerung (kt 2025 4 3) none (kt 2026 4 7) = .nichtGeregelt := by
+  decide +kernel
+
 /-- **§ 46 (je Sicht):** Titel erlassen am 1. 6. 2026. Befriedigung am 2. 6. nachgewiesen: ‚nicht geregelt‘ (das Innehalten ist nicht ausgeschlossen); nicht nachgewiesen oder Zahlung am 31. 5.: `ausgeschlossen`; am 1. 6.: `offen`. Einverständnis mit dem Innehalten: Wortlaut `offen`, Rechtsprechung `ausgeschlossen`. Grund nach einem anderen Gesetz: Wortlaut `ausgeschlossen`, Rechtsprechung ‚nicht geregelt‘, beide `offen`. -/
 theorem innehalten46_sichten :
     innehalten46 .wortlaut (.befriedigung (kt 2026 6 1) (kt 2026 6 2)) .ja = .nichtGeregelt ∧

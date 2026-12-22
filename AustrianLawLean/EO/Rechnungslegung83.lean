@@ -673,6 +673,14 @@ theorem aeusserungsfrist83a_feiertag :
     aeusserungsfrist83a kalender2026 (kt 2026 11 24) 14 = some (.am (kt 2026 12 9).val.toTag) := by
   decide
 
+/-- **§ 83 Abs 1 und § 83a, Ende am Karfreitag:** Schluss der Verwaltung oder Zustellung der Aufforderung am 20. 3. 2026: vierzehn Tage enden rechnerisch am Karfreitag, 3. 4. 2026, als Verfahrensfrist bis Dienstag, 7. 4. (§ 126 Abs 2 ZPO); eine materielle Frist bliebe hier offen. Am 7. 4. ist der Verwalter nicht säumig und die Rechnung nicht anerkannt. -/
+theorem fristen83_83a_karfreitag :
+    fristEnde83 kalender2026 .bestellung verwalterApril (kt 2025 4 14) (some (kt 2026 3 20)) .schluss = some (.am (kt 2026 4 7).val.toTag) ∧
+    saeumig83 kalender2026 .bestellung verwalterApril (kt 2025 4 14) false (some (kt 2026 3 20)) .schluss none .ja (kt 2026 4 7) = some .nein ∧
+    aeusserungsfrist83a kalender2026 (kt 2026 3 20) 14 = some (.am (kt 2026 4 7).val.toTag) ∧
+    anerkennung83a .wortlaut kalender2026 .verpflichteter (some (kt 2026 3 20)) 14 none false (kt 2026 4 7) = some .nichtGeregelt := by
+  decide +kernel
+
 /-- **§ 83 Abs 1 Satz 1 (beide Lesarten des Bezugstags; Bestellung am 10. April 2025, Zustellung am 5. Mai 2025):** Nach der Lesart der Zustellung endet das erste Rechnungsjahr am Sonntag, 31. Mai 2026, die Frist rechnerisch am Sonntag, 14. Juni, verschoben auf Montag, 15. Juni. Ohne Rechnung ist der Verwalter am 20. Mai nach der Lesart der Bestellung säumig, nach der der Zustellung nicht (beide: `offen`); am 16. Juni nach beiden. -/
 theorem frist83_lesarten :
     fristEnde83 kalender2026 .zustellung verwalterApril (kt 2025 5 5) none (.rechnungsjahr 0) =

@@ -633,6 +633,13 @@ theorem fristVersaeumt56_feiertag :
     fristVersaeumt56 .verfahren (argKalender .offen) (kt 2026 11 24) 14 (some (kt 2026 11 23)) (kt 2026 12 20) = none ∧
     fristVersaeumt56 .verfahren (argKalender .offen) (kt 2026 11 24) 0 none (kt 2026 12 20) = none := by decide +kernel
 
+/-- **§ 56 Abs 3, Ende am Karfreitag:** Zustellung am 20. 3. 2026, 14 Tage: rechnerisches Ende am Karfreitag, 3. 4. 2026. Die Äußerungsfrist als Verfahrensfrist endet am Dienstag, 7. 4. (§ 126 Abs 2 ZPO); eine materielle Frist wäre am 7. 4. `offen`. Hier zählt die Art. -/
+theorem fristVersaeumt56_karfreitag :
+    fristVersaeumt56 .verfahren (argKalender .offen) (kt 2026 3 20) 14 none (kt 2026 4 7) = some .nein ∧
+    fristVersaeumt56 .verfahren (argKalender .offen) (kt 2026 3 20) 14 none (kt 2026 4 8) = some .ja ∧
+    fristVersaeumt56 .materiell (argKalender .offen) (kt 2026 3 20) 14 none (kt 2026 4 7) = some .offen := by
+  decide +kernel
+
 /-- **§ 56 Abs 1 und 3:** Versäumt die gehörig geladene oder aufgeforderte Person, hindert das den Fortgang nicht; ohne gehörige Ladung sagt Abs 1 nichts. -/
 theorem hindernis56_beispiele :
     ((fristVersaeumt56 .verfahren (argKalender .offen) (kt 2026 11 24) 14 none (kt 2026 12 10)).map (hindernis56 true)) = some .ausgeschlossen ∧

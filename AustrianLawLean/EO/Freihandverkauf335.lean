@@ -508,6 +508,11 @@ theorem antrag335_samstag :
     antrag335 .verpflichteter argKalender (some (kt 2026 9 5)) .zwangsverwaltung (kt 2026 10 1) = .nichtGeregelt := by
   decide +kernel
 
+/-- **§ 335 Abs 3 Satz 1, Ende am Karfreitag:** Verständigung am 3. 1. 2026: die drei Monate enden rechnerisch am Karfreitag, 3. 4. 2026, als Verfahrensfrist bis Dienstag, 7. 4. (§ 126 Abs 2 ZPO); eine materielle Frist bliebe hier offen. -/
+theorem antragsfrist335_karfreitag :
+    antragsfristEnde335 argKalender (kt 2026 1 3) = .am (kt 2026 4 7).val.toTag := by
+  decide +kernel
+
 /-- **§ 335 Abs 2 Satz 1 und Abs 3 Satz 1 (für alle Kalender und Tage):** Beide Fristen dauern drei Monate ab ihrem jeweiligen Beginn; das Ende der Antragsfrist (Prozesshandlung, § 126 Abs 2 ZPO) ist das späteste Ende der Verkaufsfrist. -/
 theorem antragsfrist335_spaetestes_verkaufsende (k : Fristkalender) (t : KalenderTag) :
     (antragsfristEnde335 k t).spaet = (verkaufsfristEnde335 k t).spaet :=
