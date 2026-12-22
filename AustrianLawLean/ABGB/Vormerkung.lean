@@ -37,9 +37,10 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 
 * **Wann Vormerkung möglich ist (`mit_allen_erfordernissen_keine_vormerkung`, `glaubwuerdigkeit_entscheidet`, `beispiel_vormerkung_moeglich`):** Die Vormerkung ist für die Urkunde gedacht, die glaubwürdig ist, aber nicht alle Erfordernisse der Einverleibung erfüllt; erfüllt sie alle, braucht es keine Vormerkung.
 * **Frist (`klage_am_14_tag_rechtzeitig`, `verspaetete_klage_nach_dem_loeschungsgesuch`, `ohne_klage_nach_frist_loeschbar`,
-  `freier_vierzehnter_tag_offen`):** Die Klage binnen vierzehn Tagen ab Zustellung hält die Vormerkung; die verspätete oder
+  `freier_vierzehnter_tag_rueckt`):** Die Klage binnen vierzehn Tagen ab Zustellung hält die Vormerkung; die verspätete oder
   fehlende macht sie auf ein danach überreichtes Löschungsgesuch hin löschbar, eine vor dem Gesuch erhobene nicht
-  (§ 45 Abs 3 GBG). Fällt der 14. Tag auf einen freien Tag, ist der nächste Werktag offen.
+  (§ 45 Abs 3 GBG). Fällt der 14. Tag auf einen freien Tag, ist der nächste Werktag noch rechtzeitig (wie `GBG.Rechtfertigung.fristWahrt`, eine Folgerung aus
+  RS0060996); beim Karfreitag offen.
 * **Wirkung (`gerechtfertigt_wirkt_ab_gesuch`, `bedingt_bis_rechtfertigung`):** Mit der Rechtfertigung durch richterlichen Ausspruch gilt der Werber von der Zeit des Vormerkungsgesuches an als wahrer Eigentümer (bzw. das Pfandrecht als unbedingt); vorher ist sein Recht bedingt. Der Tag der Klage ändert den Rückwirkungszeitpunkt nicht.
 * **Eigentum und Pfandrecht (`pfandrecht_wie_eigentum`):** § 453 behandelt das Pfandrecht wie § 438 das Eigentum.
 
@@ -101,7 +102,7 @@ inductive Rechtslage where
   /-- Die Frist ist ohne rechtzeitige Klage verstrichen: Die Vormerkung ist auf das Löschungsgesuch zu löschen (§ 439,
       GBG § 45). -/
   | loeschbar (r : Vormerkungsrecht)
-  /-- Ob die Frist an einem freien Tag gerückt ist, ist nicht belegt. -/
+  /-- Ob die Frist gewahrt ist, ist offen (Fristende am Karfreitag oder an einem freien Tag vor dem 28. April 1983). -/
   | offen (r : Vormerkungsrecht)
   deriving DecidableEq, Repr
 
@@ -134,9 +135,12 @@ theorem ohne_klage_nach_frist_loeschbar (r : Vormerkungsrecht) :
       rechtslage r ⟨2026, 11, 1⟩ ⟨2026, 12, 1⟩ none none false ⟨2026, 12, 15⟩ = .bedingt r := by
   cases r <;> decide
 
-/-- **Befund:** Fällt der vierzehnte Tag auf den Sonntag (20. 12. 2026), ist der Montag offen. -/
-theorem freier_vierzehnter_tag_offen (r : Vormerkungsrecht) :
-    rechtslage r ⟨2026, 11, 1⟩ ⟨2026, 12, 6⟩ none none false ⟨2026, 12, 21⟩ = .offen r := by
+/-- **Befund:** Fällt der vierzehnte Tag auf den Sonntag (20. 12. 2026), ist die Frist am Montag noch offen (Löschung noch nicht möglich), am Dienstag nicht
+    mehr. Fällt er auf den Karfreitag (3. 4. 2026), ist die Rechtslage am Dienstag nach Ostern offen. -/
+theorem freier_vierzehnter_tag_rueckt (r : Vormerkungsrecht) :
+    rechtslage r ⟨2026, 11, 1⟩ ⟨2026, 12, 6⟩ none none false ⟨2026, 12, 21⟩ = .bedingt r ∧
+      rechtslage r ⟨2026, 11, 1⟩ ⟨2026, 12, 6⟩ none none false ⟨2026, 12, 22⟩ = .loeschbar r ∧
+      rechtslage r ⟨2026, 3, 1⟩ ⟨2026, 3, 20⟩ none none false ⟨2026, 4, 7⟩ = .offen r := by
   cases r <;> decide
 
 /-- **Befund (§ 438 Satz 2, § 453):** Mit der Rechtfertigung durch richterlichen Ausspruch gilt das Recht unbedingt, und zwar

@@ -1,4 +1,5 @@
 import AustrianLawLean.GBG.Rangordnung
+import AustrianLawLean.GBG.RangordnungWirkung
 import AustrianLawLean.WEG.Beschluss
 import AustrianLawLean.Grundlagen.Wertung
 
@@ -266,7 +267,7 @@ inductive Zwischeneintragung40 where
 def zuLoeschen40 (rangAnmerkung rangEintrag : Nat) (art : Zwischeneintragung40) (ohneZustimmungErwirkbar beeintraechtigt : Wertung) : Wertung :=
   if !GBG.Rangordnung.geht_vor rangAnmerkung rangEintrag then .nein
   else
-    let nach57 := Wertung.und (Wertung.nicht ohneZustimmungErwirkbar) beeintraechtigt
+    let nach57 := GBG.RangordnungWirkung.zuLoeschen57 true true (GBG.Rangordnung.geht_vor rangAnmerkung rangEintrag) ohneZustimmungErwirkbar beeintraechtigt
     match art with
     | .sonstige => nach57
     | .pfandrechtImVorbehalt rest => if rest = 0 then .nein else nach57
