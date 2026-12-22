@@ -698,7 +698,8 @@ def holen(nor: str) -> Path:
     ziel = zwischenspeicher.schreibziel()
     ziel.mkdir(parents=True, exist_ok=True)
     p = ziel / f"{nor}.html"
-    url = f"https://www.ris.bka.gv.at/Dokumente/Bundesnormen/{nor}/{nor}.html"
+    art = "Bundesnormen" if nor.startswith("NOR") else "Landesnormen"
+    url = f"https://www.ris.bka.gv.at/Dokumente/{art}/{nor}/{nor}.html"
     try:
         roh = ris.get(url)
     except Exception as e:  # Netz, Sperre, 404: laut scheitern, nie still raten

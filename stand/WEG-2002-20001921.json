@@ -221,6 +221,357 @@
       "dateien": [
         "AustrianLawLean/WEG/Ausschluss.lean"
       ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40029885",
+      "hash": "sha256:351038094c84b56b7253cbf5c38f33964fd5229614e6fed3e87252ba1b0df284",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/MietverhaeltnisEinverleibung.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40029888",
+      "hash": "sha256:7924ff09cb672c6facf1e0ec47491844a774265a2372281d8f8350a9abb3e42d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/MietverhaeltnisEinverleibung.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40080360",
+      "hash": "sha256:9b28412c00b5ee80f5c0b10bd25679c0556de69bb64b4a0fd2a0c04b8edd9c3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/MietverhaeltnisEinverleibung.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40029891",
+      "hash": "sha256:378cdb47b404c5b549374065ca573ff340f3ea495507779348143fc7a60159a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/NutzflaecheNutzwert.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40080361",
+      "hash": "sha256:d41139098fb0a0ca3ce7f25911d5f5433ae546b79b5a2662ba0b4c168558abb4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/NutzflaecheNutzwert.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40138440",
+      "hash": "sha256:0d9d2173ac54a9a4141a9acc9b6c263a662780b30f960330a3e53c85ab8a5051",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/NutzflaecheNutzwert.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40029895",
+      "hash": "sha256:36bca3cf215bc40dd688cea48b22397cd9b1b008cb63978d17513b53685cedd9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/MindestanteilBindung.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40225243",
+      "hash": "sha256:ae7312d0f313f6d2ddaf7d3237bf2248c276079fefa547609796751a0115d6a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/MindestanteilBindung.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40080374",
+      "hash": "sha256:460086b4ddbff4178c17b556e14f48d6452718f71a11ee6491f91b035f23caae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/MindestanteilBindung.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40029901",
+      "hash": "sha256:291a0fa7cb6eefceb32baa5eabf069bea90d44e56f743c6f52c7a8996cdd5cff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/Benuetzungsregelung.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40080375",
+      "hash": "sha256:902aed6a00085f33d3991146d0ab9494abb269622ae45d9c4a25a5075a6ccc81",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/Eigentuemergemeinschaft.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40080379",
+      "hash": "sha256:20ed61bb70dddd59ea7356dc995d4ad1ab7cf4d5448d49a4f560de7d9740b821",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/Verwaltervertrag.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40080382",
+      "hash": "sha256:99cd95fda6707e95da64f99cda4e71fbb4126f375656918238ce01cb24b91bd7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/Verwaltervertrag.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40080396",
+      "hash": "sha256:cb44e951177f981c7d93188b49a16f6ed249f18e2398374963d16effed8090fb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/BewerberAnsprueche.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40029924",
+      "hash": "sha256:0360b4ad9098b032dc8a61a3d701a8fbb323b847ff5b1e48e80a327c280a83cd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/BewerberAnsprueche.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40029925",
+      "hash": "sha256:e71249bd90518375b6183098c49d2817464a2fc1fa3a2c13d2300919f53f8460",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/BewerberGrundbuch.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40120313",
+      "hash": "sha256:b80c7c2937a9bf302ab632d7f9cf70f3281ad83cde88f96bab17702e754270e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/BewerberGrundbuch.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40029927",
+      "hash": "sha256:b8132ce49f9c8d12b09d5d5928a2bebff187acc98a2053c1252257baedce7eb3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/BewerberGrundbuch.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40240613",
+      "hash": "sha256:f496f09801b4f28e8ec48d961cd98450a1be105962c106de2cde2bb417a1a959",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/Eigentuemervertreter.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40029908",
+      "hash": "sha256:d8ddd93199ce4f9f747dc216c687783d14663066629b90954c6fbc68dcf7a8e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/Eigentuemervertreter.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40029911",
+      "hash": "sha256:6cc9ced5076500faf22dffe167fb0cd432356803b50117d55e8a44fad2569cce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/Eigentuemervertreter.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40029920",
+      "hash": "sha256:a5cab221ba68f769694632cb29597031ec1fee153e4db894baa9c452eb1aa430",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/Erloeschen.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40029918",
+      "hash": "sha256:f3e82888a9f139c8ad65f2d67cd57415e9af30c5c863fb0f8a2c0b701c0bbad8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/ErtraegnisseAbrechnung.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40240621",
+      "hash": "sha256:c608b0d32039947be1c774a7e4cc84f7da4b4969e04c766800c143bd40947318",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/ErtraegnisseAbrechnung.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40080398",
+      "hash": "sha256:930c5db581e36985379297dcc055063d9c21b41c6205e215a41b7ef8dff44eb5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/KlageEinverleibung.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40029923",
+      "hash": "sha256:364788c297af285c0a279de0786e7f407fa48a114fbbb5bed6a73eaba01c59a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/UnwirksameVereinbarungen.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40080386",
+      "hash": "sha256:da0059c710261fc6b0a6891c49849713e98d4915392c7a47ef727adfa0858b24",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/Vorzugspfandrecht.lean"
+      ]
     }
   ],
   "judikatur": [
