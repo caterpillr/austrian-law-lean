@@ -20,7 +20,7 @@ theorem frage_gemeindeamt :
       = some (.am ⟨2017, 7, 1⟩) := gemeindeamt_wahrt_frist.1
 
 /-- **Frage:** Dieselbe Person hat erst am 2. Juli 2018 beim Entscheidungsträger beantragt. Gebührt die Rente noch ab
-Juli 2017?
+Juli 2017, wenn ihr Anspruch nicht erst auf der neuen Rechtslage (§ 19b Abs 1) beruht?
 **Antwort:** Offen. Der 1. Juli 2018 war ein Sonntag; ob das Jahr am 30. Juni oder erst am verschobenen Jahrestag endet,
 entscheidet das Modell nicht. Sonst gebührt sie ab August 2018. -/
 theorem frage_zweiter_juli :
@@ -33,18 +33,18 @@ theorem frage_ohne_hinweis : ablehnung true .ja .nein false = .hinweisFehlt := b
 
 /-- **Frage:** Am 1. Dezember 2026 beginnt für eine Person mit Heimopferrente eine Freiheitsstrafe. Ist die Anzeige am
 30. Dezember 2026 noch rechtzeitig?
-**Antwort:** Nein. Die vier Wochen enden am Dienstag, dem 29. Dezember 2026 (§ 8 HOG). -/
+**Antwort:** Nein, wenn die vier Wochen ab dem Tag der Änderung laufen (Lesart des Modells, nicht ab der Kenntnis). Sie enden dann am Dienstag, dem 29. Dezember 2026 (§ 8 HOG). -/
 theorem frage_anzeige : anzeigeRechtzeitig ⟨2026, 12, 1⟩ ⟨2026, 12, 30⟩ = .nein := by decide +kernel
 
 /-- **Frage:** Eine Person hat eine Leistung zu Unrecht bezogen. Weder sie noch ein Vertreter hat bewusst Falsches
 angegeben oder Wesentliches verschwiegen, und weder sie noch ein Vertreter musste den Fehler erkennen. Muss sie nach
 § 9 HOG ersetzen?
-**Antwort:** Nein, nicht nach § 9 Satz 1; weitere Regeln des Entscheidungsträgers zum Ersatz bildet das Modell nicht ab. -/
+**Antwort:** Nein, nicht nach § 9 Satz 1; weitere Regeln des Entscheidungsträgers zum Ersatz und den Abzug von Übergenüssen nach § 2 Abs 1 bildet das Modell nicht ab. -/
 theorem frage_gutglaeubig : ersatz true false .nein = some .nein := ersatz_nur_erkennen .nein
 
 /-- **Frage:** Ein Antrag wurde wegen eines Rechtsirrtums zu Unrecht abgelehnt. Muss nach § 7 Abs 3 HOG rückwirkend der
 gesetzliche Zustand hergestellt werden?
-**Antwort:** Offen. § 7 Abs 3 nennt nur den Irrtum über den Sachverhalt und das offenkundige Versehen. -/
+**Antwort:** Offen. § 7 Abs 3 nennt nur den wesentlichen Irrtum über den Sachverhalt und das offenkundige Versehen. -/
 theorem frage_rechtsirrtum : herstellen .nein .nein ⟨2020, 3, 1⟩ = .offen := rfl
 
 /-- **Frage:** Wie hoch war die Heimopferrente im Jahr 2022?

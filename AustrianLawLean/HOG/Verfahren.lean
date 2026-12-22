@@ -61,21 +61,25 @@ Zitate (wörtlich):
 Abgefragt am 22. Dezember 2026 (RIS): Justiz mit den Suchworten ‚Heimopferrente‘ (23 Treffer), ‚Heimopferrentengesetz
 Antragstellung‘ (1 Treffer) und ‚Heimopferrente Anzeigepflicht Ersatz‘ (0 Treffer), VwGH mit ‚Heimopferrentengesetz‘
 (0 Treffer). Die Rechtssätze mit Norm HOG (RS0143764, RS0133504, RS0133915, RS0133503) betreffen § 1. In den
-gespeicherten zehn Entscheidungstexten wurde zu den hier modellierten Stellen (§ 5 Abs 1 bis 5 und 7, § 7 Abs 3,
-§§ 8, 9, 19a, 19b) keine Aussage gefunden; die Stichwortsuche darin traf nur § 5 Abs 6 (Ruhen, siehe `HOG/Rente.lean`).
+gespeicherten zehn Entscheidungstexten betrifft eine Stelle § 5 Abs 7: OLG Wien 25. 2. 2026, 7 Rs 123/25x
+(ECLI:AT:OLG0009:2026:0070RS00123.25X.0225.000) führt, der Literatur folgend und nicht entscheidungstragend zu Abs 7,
+an, wer in keine der gleichgestellten Gruppen falle, könne vor dem Pensionsalter einen Antrag auf Feststellung stellen,
+wenn er keinen Anspruch auf eine pauschalierte Entschädigung habe. Das Modell folgt dem Wortlaut (‚kein Ansuchen mehr
+stellen können‘, `keinAnsuchenMehr`); ob beides dasselbe meint, ist nicht entschieden. Zu § 5 Abs 1 bis 5, § 7 Abs 3
+und §§ 8, 9, 19a, 19b wurde dort keine Aussage gefunden.
 
 ## Befunde
 
-* **Der letzte Tag der Jahresfrist ist nicht bestimmt (`erstes_jahr_2018`):** Ein Antrag bis 30. Juni 2018 liegt
-  sicher im ersten Jahr, einer ab 3. Juli 2018 sicher nicht mehr; am 1. und 2. Juli 2018 lässt das Modell den
-  Beginn offen.
+* **Der letzte Tag der Jahresfrist ist nicht bestimmt (`erstes_jahr_2018`):** Läuft das Jahr ab dem 1. Juli 2017, liegt ein Antrag
+  bis 30. Juni 2018 sicher im Jahr, einer ab 3. Juli 2018 sicher nicht mehr; am 1. und 2. Juli 2018 lässt das Modell
+  den Beginn offen. Für Anträge nach der neuen Rechtslage (§ 19b Abs 1) läuft das Jahr erst ab dem 1. Juli 2018.
 * **Nach der Frist kein Beginn vor dem Antragsmonat (`beginn_nach_frist`):** Steht fest, dass der Antrag zu spät ist, so
   beginnt die Rente frühestens mit dem Folgemonat des Antrags.
 * **Die Stelle, bei der eingebracht wird, zählt (`gemeindeamt_wahrt_frist`):** Ein beim Gemeindeamt eingebrachter Antrag
   gilt mit diesem Tag; für eine nicht genannte Stelle sagt § 5 Abs 2 nichts.
 * **Ohne nachweislichen Hinweis kein Ablehnungsbescheid (`ohne_hinweis_keine_ablehnung`)**, auch wenn offen ist, ob der
   Grund triftig ist.
-* **§ 7 Abs 3 nennt Irrtum über den Sachverhalt und offenkundiges Versehen**; für andere Ursachen sagt das Modell nichts.
+* **§ 7 Abs 3 nennt den wesentlichen Irrtum über den Sachverhalt und das offenkundige Versehen**; für andere Ursachen sagt das Modell nichts.
 * **2018 bis 2022 nennt das Gesetz eigene Faktoren (`betraege_2018_bis_2022`):** von 306,60 € bis 347,40 €.
 
 ## Lesarten
@@ -94,10 +98,13 @@ gespeicherten zehn Entscheidungstexten wurde zu den hier modellierten Stellen (�
 ## Nicht modelliert
 
 * § 4 (Zuständigkeit bei mehreren Ansprüchen), § 6 und § 7 Abs 1 und 2 (Klage, Form und Inhalt der Bescheide),
-  § 10 (Auszahlung), §§ 11 bis 18.
+  § 10 (Auszahlung), §§ 11 bis 14, § 15 Abs 1 bis 3, §§ 16 bis 18.
 * § 5 Abs 1 Satz 5 (Belege); welcher Träger den Feststellungsbescheid nach Abs 7 erlässt.
 * § 19b Abs 1 Satz 2 (amtswegige Neuentscheidung abgewiesener Verfahren) und Abs 3 (frühere Urteile; amtswegige
-  Zuerkennung ab 1. Jänner 2023): reine Eingangsbedingungen ohne eigene Rechnung.
+  Zuerkennung ab 1. Jänner 2023): Eingangsbedingungen mit festem Datum, keine eigene Funktion.
+* § 20 Abs 5: § 5 Abs 3 erster Satz und § 8 gelten in der zitierten Fassung (BGBl. I Nr. 59/2018) seit 1. Juli 2018;
+  die frühere Fassung ist nicht gelesen. `antragsberechtigt` und `anzeigeRechtzeitig` gelten für Sachverhalte ab dann.
+* § 2 Abs 1 dritter Satz (Abzug von Übergenüssen von der Rentenleistung), der neben § 9 steht.
 * Die Anpassung ab 2023 (Faktor des ASVG).
 * § 9 Satz 2 („Bezüglich des Ersatzes und der Hereinbringung gelten die beim jeweiligen Entscheidungsträger anzuwendenden
   Bestimmungen“), also auch Verjährung, Raten und Nachsicht.
@@ -372,11 +379,11 @@ inductive Feststellung where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 5 Abs 7 HOG. `keinAnsuchenMehr`: kann kein Ansuchen auf Entschädigung mehr stellen; `nurMangelsPension`: der Antrag
+/-- § 5 Abs 7 HOG. `keinAnsuchenMehr`: kann kein Ansuchen auf Entschädigung mehr stellen; `mangelsPensionAbzulehnen`: der Antrag
 wäre mangels Eigenpension, Regelpensionsalter, Leistungsbezug oder Angehörigeneigenschaft abzulehnen. `none`: Abs 7 ist
 nicht einschlägig. -/
-def feststellung (beantragt keinAnsuchenMehr nurMangelsPension : Bool) (uebrige : Wertung) : Option Feststellung :=
-  if beantragt && keinAnsuchenMehr && nurMangelsPension then
+def feststellung (beantragt keinAnsuchenMehr mangelsPensionAbzulehnen : Bool) (uebrige : Wertung) : Option Feststellung :=
+  if beantragt && keinAnsuchenMehr && mangelsPensionAbzulehnen then
     some (match uebrige with | .ja => .positivBindend | .nein => .negativMitAblehnung | .offen => .offen)
   else none
 
@@ -395,9 +402,9 @@ inductive Herstellung where
   deriving DecidableEq, Repr
 
 /-- § 7 Abs 3 HOG für eine bescheidmäßig zu Unrecht abgelehnte Leistung. `auswirkung`: Tag der Auswirkung des Irrtums
-oder Versehens. Der Text nennt zwei Ursachen; steht keine fest, ist das Ergebnis `offen`, nie „nein“. -/
-def herstellen (irrtumUeberSachverhalt offenkundigesVersehen : Wertung) (auswirkung : Datum) : Herstellung :=
-  match Wertung.oder irrtumUeberSachverhalt offenkundigesVersehen with
+oder Versehens; `wesentlicherIrrtum`: ein wesentlicher Irrtum über den Sachverhalt. Der Text nennt zwei Ursachen; steht keine fest, ist das Ergebnis `offen`, nie „nein“. -/
+def herstellen (wesentlicherIrrtum offenkundigesVersehen : Wertung) (auswirkung : Datum) : Herstellung :=
+  match Wertung.oder wesentlicherIrrtum offenkundigesVersehen with
   | .ja => .abTag auswirkung
   | _ => .offen
 
@@ -431,7 +438,7 @@ theorem anzeige_ab_kenntnis :
 /-! ## Ersatz zu Unrecht empfangener Leistungen (§ 9) -/
 
 /-- § 9 Satz 1 HOG. `bewusst`: Antragsteller oder Vertreter hat den Bezug durch bewusst unwahre Angaben oder bewusste
-Verschweigung herbeigeführt; `erkennenMusste`: Opfer oder Vertreter musste erkennen, dass die Leistung nicht gebührte.
+Verschweigung wesentlicher Tatsachen herbeigeführt; `erkennenMusste`: Opfer oder Vertreter musste erkennen, dass die Leistung nicht gebührte.
 `none`: Die Leistung wurde nicht zu Unrecht empfangen. -/
 def ersatz (zuUnrecht bewusst : Bool) (erkennenMusste : Wertung) : Option Wertung :=
   if zuUnrecht then some (Wertung.oder (Wertung.ofBool bewusst) erkennenMusste) else none
