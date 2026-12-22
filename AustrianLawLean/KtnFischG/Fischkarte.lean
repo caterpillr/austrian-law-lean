@@ -62,7 +62,7 @@ wäre das 14. Lebensjahr am 14. Geburtstag noch nicht vollendet und ein Antrag a
 `kartePruefungLitABAm_geburtstag` zeigt den Unterschied am Beispiel. `litABVerweigernW` legt keine der beiden Regeln fest und
 gibt genau am maßgeblichen Geburtstag `offen` (`litABVerweigernW_offen_gdw`).
 
-**Karte der Aufsichtsperson (§ 25 Abs 2a):** `aufsichtAbs2aErfuellt` führt die Frage als Eingabe mit der Voreinstellung
+**Karte und Erlaubnisschein der Aufsichtsperson (§ 25 Abs 2a):** `aufsichtAbs2aErfuellt` führt die Frage als Eingabe mit der Voreinstellung
 `.offen`; `aufsichtAbs2Abs2aErfuellt` rechnet weiter nach dem Wortlaut.
 
 ## Nicht modelliert
@@ -162,8 +162,8 @@ theorem kartePruefungLitABAm_zehn_bis_13_ohne_zustimmung (geb stichtag : Datum) 
 open AustrianLawLean.Grundlagen in
 /-- Der Unterschied der Lesarten am Beispiel (14. Geburtstag am 15. Mai 2026, Antrag ohne Zustimmung): Nach der Konvention
 (`Datum.vollendetAmAnfang`) verweigern lit a und b an diesem Tag nicht mehr; nach der Ablaufregel (`Datum.vollendetNachAblauf`, VwGH 84/03/0354)
-wäre das 14. Lebensjahr an diesem Tag noch nicht vollendet, und lit b würde noch verweigern. Das Modell rechnet nur die erste
-Lesart; die zweite ist hier nur als Unterschied der beiden Vollendungsregeln gezeigt, nicht als Ergebnis der Prüfung. -/
+wäre das 14. Lebensjahr an diesem Tag noch nicht vollendet, und lit b würde noch verweigern. Diese Funktion rechnet nur die erste
+Lesart; `litABVerweigernW` lässt den Tag offen. -/
 theorem kartePruefungLitABAm_geburtstag :
     kartePruefungLitABAm ⟨2012, 5, 15⟩ ⟨2026, 5, 15⟩ false = .litABVerweigernNicht ∧
     kartePruefungLitABAm ⟨2012, 5, 16⟩ ⟨2026, 5, 15⟩ false = .verweigert ∧
@@ -267,21 +267,21 @@ example : litABVerweigernW ⟨2016, 5, 15⟩ ⟨2026, 5, 15⟩ true = offen := b
 example : litABVerweigernW ⟨2016, 5, 15⟩ ⟨2026, 5, 15⟩ false = ja := by decide
 example : litABVerweigernW ⟨2016, 5, 15⟩ ⟨2026, 5, 16⟩ true = nein := by decide
 
-/-- § 25 Abs 2a (10 bis unter 14) mit der Frage als Eingabe, ob auch die Aufsichtsperson eine Karte braucht: Abs 2 verlangt
-sie ausdrücklich, Abs 2a sagt dazu nichts. `eigeneKarte`, `erlaubnisschein`, `aufsichtHandlungsfaehig` und `aufsichtKarte`
+/-- § 25 Abs 2a (10 bis unter 14) mit der Frage als Eingabe, ob auch die Aufsichtsperson Karte und Erlaubnisschein braucht: Abs 2
+verlangt beides ausdrücklich, Abs 2a sagt dazu nichts. `eigeneKarte`, `erlaubnisschein`, `aufsichtHandlungsfaehig` und `aufsichtPapiere`
 sind Tatsachen; das Alter ist hier nicht geprüft. -/
-def aufsichtAbs2aErfuellt (eigeneKarte erlaubnisschein aufsichtHandlungsfaehig aufsichtKarte : Bool)
-    (aufsichtKarteNoetig : Wertung := .offen) : Wertung :=
+def aufsichtAbs2aErfuellt (eigeneKarte erlaubnisschein aufsichtHandlungsfaehig aufsichtPapiere : Bool)
+    (aufsichtPapiereNoetig : Wertung := .offen) : Wertung :=
   und (ofBool (eigeneKarte && erlaubnisschein && aufsichtHandlungsfaehig))
-    (oder (ofBool aufsichtKarte) (nicht aufsichtKarteNoetig))
+    (oder (ofBool aufsichtPapiere) (nicht aufsichtPapiereNoetig))
 
-/-- Offen ist nur der Fall, dass alles andere stimmt, die Aufsichtsperson keine Karte hat und die Frage nicht entschieden
+/-- Offen ist nur der Fall, dass alles andere stimmt, der Aufsichtsperson Karte oder Erlaubnisschein fehlen und die Frage nicht entschieden
 ist. -/
 theorem aufsichtAbs2aErfuellt_offen_gdw (k e h a : Bool) (n : Wertung) :
     aufsichtAbs2aErfuellt k e h a n = offen ↔ (k && e && h) = true ∧ a = false ∧ n = offen := by
   cases k <;> cases e <;> cases h <;> cases a <;> cases n <;> decide
 
-/-- Verneint man die Kartenpflicht der Aufsichtsperson, ergibt sich die bisherige Rechnung nach dem Wortlaut
+/-- Verneint man das Erfordernis für die Aufsichtsperson, ergibt sich die bisherige Rechnung nach dem Wortlaut
 (`aufsichtAbs2Abs2aErfuellt`) für das Alter von 10 bis unter 14 (ausgewiesen: entfaltet die Definitionen). -/
 theorem aufsichtAbs2aErfuellt_wortlaut (alter : Nat) (e a h k ak : Bool) (h1 : 10 ≤ alter) (h2 : alter < 14) :
     aufsichtAbs2Abs2aErfuellt alter e a h k = some (decide (aufsichtAbs2aErfuellt k e h ak .nein = ja)) := by

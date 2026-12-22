@@ -129,11 +129,11 @@ theorem frage_wien_zehn_keine_karte :
 
 open AustrianLawLean.WrFischG AustrianLawLean.Grundlagen in
 /-- **Frage:** Ich bin am 15. Mai 2012 geboren und beantrage am 15. Mai 2026, meinem 14. Geburtstag, eine Wiener Fischerkarte. Verweigert
-§ 30 lit a die Karte? **Antwort:** Das hängt davon ab, wann das 14. Lebensjahr vollendet ist, und das ist offen. Nach der Konvention des
-Repos (`Grundlagen/Lebensalter.lean`: das Alter gilt am Geburtstag schon, VwGH 95/08/0240) greift lit a an diesem Tag nicht mehr; nach der
-Ablaufregel (VwGH 84/03/0354) wäre das 14. Lebensjahr noch nicht vollendet. Das Modell rechnet nur die erste Lesart (`karteVerweigertLitAAm`);
-der Satz zeigt den Unterschied der beiden Vollendungsregeln, keine Entscheidung. lit b und c sind nicht geprüft. -/
+§ 30 lit a die Karte? **Antwort:** Offen. Nach der Konvention des Repos (`Grundlagen/Lebensalter.lean`: das Alter
+gilt am Geburtstag schon, VwGH 95/08/0240) greift lit a an diesem Tag nicht mehr; nach der Ablaufregel (VwGH 84/03/0354) wäre
+das 14. Lebensjahr noch nicht vollendet. lit b und c sind nicht geprüft. -/
 theorem frage_wien_vierzehnter_geburtstag :
+    litAVerweigertW ⟨2012, 5, 15⟩ ⟨2026, 5, 15⟩ = .offen ∧
     karteVerweigertLitAAm ⟨2012, 5, 15⟩ ⟨2026, 5, 15⟩ = false ∧
     Datum.vollendetAmAnfang ⟨2012, 5, 15⟩ ⟨2026, 5, 15⟩ 14 = true ∧
     Datum.vollendetNachAblauf ⟨2012, 5, 15⟩ ⟨2026, 5, 15⟩ 14 = false := by
@@ -151,16 +151,19 @@ vorliegt. -/
 theorem frage_tirol_vier_jahre_nach_strafe (b : Option (Bemessung .litA)) :
     laeuft ⟨.litA, ⟨2023, 3, 1⟩, none, b, .offen⟩ ⟨2027, 3, 1⟩ = .nein :=
   laeuft_nach_hoechstdauer _ _ (show Datum.gueltig ⟨2023, 3, 1⟩ = true by decide) (show 2000 ≤ 2023 by decide)
+    (show Datum.toTag ⟨2023, 3, 1⟩ ≤ Datum.toTag ⟨2023, 3, 1⟩ by decide)
     (show Datum.toTag ⟨2023, 3, 1⟩ ≤ Datum.toTag ⟨2027, 3, 1⟩ by decide)
     (show Datum.toTag (Datum.plusMonate ⟨2023, 3, 1⟩ 36) < Datum.toTag ⟨2027, 3, 1⟩ by decide)
 
 open AustrianLawLean.TirFischG in
 /-- **Frage:** Meine Tiroler Fischerkarte wird wegen einer alten Bestrafung eingezogen, rechtskräftig am 1. Juni 2027. Läuft die
 Versagung am 1. Jänner 2028? **Antwort:** Ja, ‚im Modell‘ für jede zulässige Bemessung: Nach § 18 Abs 2 zählt die Dauer ab der
-Rechtskraft der Einziehung und beträgt zumindest ein Jahr. Ob die Versagung außer Verhältnis stünde, ist damit nicht gesagt. -/
+Rechtskraft der Einziehung und beträgt zumindest ein Jahr. Vorausgesetzt ist, dass die Einziehung erfolgt ist; ob sie noch zulässig war und ob die Versagung außer Verhältnis
+stünde, ist damit nicht gesagt. -/
 theorem frage_tirol_nach_einziehung (b : Option (Bemessung .litA)) :
     laeuft ⟨.litA, ⟨2023, 3, 1⟩, some ⟨2027, 6, 1⟩, b, .offen⟩ ⟨2028, 1, 1⟩ = .ja :=
   laeuft_erstes_jahr _ _ (show Datum.gueltig ⟨2027, 6, 1⟩ = true by decide) (show 2000 ≤ 2027 by decide)
+    (show Datum.toTag ⟨2023, 3, 1⟩ ≤ Datum.toTag ⟨2027, 6, 1⟩ by decide)
     (show Datum.toTag ⟨2027, 6, 1⟩ ≤ Datum.toTag ⟨2028, 1, 1⟩ by decide)
     (show Datum.toTag ⟨2028, 1, 1⟩ < Datum.toTag (Datum.plusMonate ⟨2027, 6, 1⟩ 12) by decide)
 
@@ -173,8 +176,9 @@ theorem frage_kaernten_vierzehnter_geburtstag (geb : Datum) :
   (litABVerweigernW_offen_gdw geb _ false).mpr rfl
 
 open AustrianLawLean.VbgFischG in
-/-- **Frage:** Mein Vorarlberger Fischerausweis wurde ausgestellt, als ich 15 war; geboren bin ich am 15. Mai 2012. Gilt er am
-1. Jänner 2029 noch? **Antwort:** Nein. Nach § 14 Abs 1 Satz 3 verliert er mit Ablauf des Jahres 2028 seine Gültigkeit. -/
+/-- **Frage:** Ich bin am 15. Mai 2012 geboren, mein Vorarlberger Fischerausweis wurde am 1. Juni 2027 ausgestellt. Gilt er am
+1. Jänner 2029 noch? **Antwort:** Nein. Nach § 14 Abs 1 Satz 3 verliert er mit Ablauf des Jahres 2028 seine Gültigkeit.
+Gelesen ist, dass „noch nicht vollendet“ auf die Ausstellung abstellt (`VbgFischG.pruefungszeitpunkt_liefe_nie_ab`). -/
 theorem frage_vorarlberg_ausweis_mit_fuenfzehn :
     satz3LaesstGueltig ⟨2012, 5, 15⟩ ⟨2027, 6, 1⟩ ⟨2029, 1, 1⟩ = .nein := by decide
 

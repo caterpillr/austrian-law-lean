@@ -180,27 +180,41 @@ theorem pruefungszeitpunkt_liefe_nie_ab (geb stichtag : Datum) :
     simp [ausweisNichtAbgelaufen, hj]
   · simp [ausweisNichtAbgelaufen]
 
-/-- § 14 Abs 1 Satz 3 aus Geburtsdatum, Ausstellungstag und Stichtag: Lässt Satz 3 den Ausweis noch nicht ablaufen? Wurde er
-genau am 16. Geburtstag ausgestellt, hängt die Antwort nach dem Jahresende von der Vollendungsregel ab (`offen`). `ja` heißt
-nicht, dass der Ausweis gültig ist. -/
-def satz3LaesstGueltig (geb ausstellung stichtag : Datum) : Wertung :=
-  oder (ofBool (decide (stichtag.jahr ≤ (Datum.geburtstag geb 16).jahr)))
-    (nicht (unterBisVollendet geb ausstellung 16))
+/-- Das frühere der beiden Kalenderjahre, in denen das 16. Lebensjahr vollendet sein kann: Wer am 1. Jänner geboren ist,
+vollendet es nach der Vortagsregel (VwGH 95/08/0240) schon mit Ablauf des 31. Dezember davor. -/
+def fruehestesVollendungsjahr (geb : Datum) : Nat :=
+  if geb.monat = 1 ∧ geb.tag = 1 then geb.jahr + 15 else geb.jahr + 16
 
-/-- Offen ist nur ein am 16. Geburtstag ausgestellter Ausweis nach dem Ende dieses Kalenderjahres. -/
-theorem satz3LaesstGueltig_offen_gdw (geb ausstellung stichtag : Datum) :
+/-- Liegt der Stichtag sicher noch nicht nach dem Kalenderjahr der Vollendung? -/
+def jahrNochOffen (geb stichtag : Datum) : Wertung :=
+  if stichtag.jahr ≤ fruehestesVollendungsjahr geb then ja
+  else if stichtag.jahr ≤ geb.jahr + 16 then offen
+  else nein
+
+/-- § 14 Abs 1 Satz 3 aus Geburtsdatum, Ausstellungstag und Stichtag: Lässt Satz 3 den Ausweis noch nicht ablaufen? `offen`
+ist er, wo die Vollendungsregeln auseinandergehen (Ausstellung am 16. Geburtstag; Geburtstag am 1. Jänner). `ja` heißt nicht,
+dass der Ausweis gültig ist. -/
+def satz3LaesstGueltig (geb ausstellung stichtag : Datum) : Wertung :=
+  oder (jahrNochOffen geb stichtag) (nicht (unterBisVollendet geb ausstellung 16))
+
+/-- Für alle, die nicht am 1. Jänner geboren sind, ist nur ein am 16. Geburtstag ausgestellter Ausweis nach dem Ende dieses
+Kalenderjahres offen. -/
+theorem satz3LaesstGueltig_offen_gdw (geb ausstellung stichtag : Datum) (h1 : ¬ (geb.monat = 1 ∧ geb.tag = 1)) :
     satz3LaesstGueltig geb ausstellung stichtag = offen ↔
       geb.jahr + 16 < stichtag.jahr ∧ ausstellung = Datum.geburtstag geb 16 := by
   rw [← unterBisVollendet_offen_gdw]
-  have hj : (Datum.geburtstag geb 16).jahr = geb.jahr + 16 := rfl
-  unfold satz3LaesstGueltig
-  rw [hj]
+  unfold satz3LaesstGueltig jahrNochOffen fruehestesVollendungsjahr
+  rw [ite_eq_right h1]
   by_cases h : stichtag.jahr ≤ geb.jahr + 16
   · have h2 : ¬ geb.jahr + 16 < stichtag.jahr := by omega
-    cases unterBisVollendet geb ausstellung 16 <;> simp [h, h2, oder, nicht, ofBool]
+    cases unterBisVollendet geb ausstellung 16 <;> simp [h, h2, oder, nicht]
   · have h2 : geb.jahr + 16 < stichtag.jahr := by omega
-    cases unterBisVollendet geb ausstellung 16 <;> simp [h, h2, oder, nicht, ofBool]
+    cases unterBisVollendet geb ausstellung 16 <;> simp [h, h2, oder, nicht]
 
+example : satz3LaesstGueltig ⟨2012, 1, 1⟩ ⟨2027, 6, 1⟩ ⟨2027, 12, 31⟩ = ja := by decide
+example : satz3LaesstGueltig ⟨2012, 1, 1⟩ ⟨2027, 6, 1⟩ ⟨2028, 6, 1⟩ = offen := by decide
+example : satz3LaesstGueltig ⟨2012, 1, 1⟩ ⟨2027, 6, 1⟩ ⟨2029, 1, 1⟩ = nein := by decide
+example : satz3LaesstGueltig ⟨2012, 1, 2⟩ ⟨2027, 6, 1⟩ ⟨2028, 6, 1⟩ = ja := by decide
 example : satz3LaesstGueltig ⟨2012, 5, 15⟩ ⟨2027, 6, 1⟩ ⟨2028, 12, 31⟩ = ja := by decide
 example : satz3LaesstGueltig ⟨2012, 5, 15⟩ ⟨2027, 6, 1⟩ ⟨2029, 1, 1⟩ = nein := by decide
 example : satz3LaesstGueltig ⟨2012, 5, 15⟩ ⟨2028, 5, 14⟩ ⟨2029, 1, 1⟩ = nein := by decide

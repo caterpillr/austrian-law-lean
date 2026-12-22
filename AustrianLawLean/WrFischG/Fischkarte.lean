@@ -37,7 +37,8 @@ Kein Rechtssatz des VwGH oder eines Landesverwaltungsgerichts zum Wiener Fischer
   Vollendung anknüpfenden Rechtsverlust erst mit dem Ende des Geburtstags eintreten lässt (Spannung `vwgh_84_03_0354_ne_95_08_0240`; zum Wiener
   Fischereigesetz gibt es keine Entscheidung). Mit `alter` gleich `Datum.lebensalter geb stichtag` (`karteVerweigertLitAAm`) endet die
   Verweigerung am 14. Geburtstag; nach der Ablaufregel gälte sie an diesem Tag noch (`karteVerweigertLitAAm_geburtstag` zeigt den
-  Unterschied am Beispiel). Die andere Lesart ist im Modell nicht ausdrückbar. Das ist eine Lesart, kein Befund aus dem Gesetz.
+  Unterschied am Beispiel). `litAVerweigertW` legt keine der beiden Regeln fest und gibt am
+  14. Geburtstag `offen`.
 * **Unmündige 6 bis unter 14 mit Aufsicht (`unmuendigFischenGestattet`):** Nach § 27 Abs 2 kann ein
   Fischereiausübungsberechtigter (§ 27 Abs 1: Eigentümer, Pächter oder Bewirtschafter) das Fischen in dieser
   Altersspanne gestatten, und zwar unter Aufsicht einer volljährigen, zur Fischerei berechtigten Person. Ein bloßer
@@ -129,7 +130,7 @@ theorem karteVerweigertLitAAm_unter_vierzehn (geb stichtag : Datum) (hg : geb.gu
 open AustrianLawLean.Grundlagen in
 /-- Der Unterschied der Lesarten am Beispiel (14. Geburtstag am 15. Mai 2026): Nach der Konvention (`Datum.vollendetAmAnfang`) verweigert
 lit a an diesem Tag nicht mehr; nach der Ablaufregel (`Datum.vollendetNachAblauf`, VwGH 84/03/0354) wäre das 14. Lebensjahr an diesem Tag noch
-nicht vollendet, und lit a würde noch verweigern. Das Modell rechnet nur die erste Lesart; die zweite ist nur als Unterschied der beiden
+nicht vollendet, und lit a würde noch verweigern. Diese Funktion rechnet nur die erste Lesart (`litAVerweigertW` lässt den Tag offen); die zweite ist hier nur als Unterschied der beiden
 Vollendungsregeln gezeigt, nicht als Ergebnis der Prüfung. -/
 theorem karteVerweigertLitAAm_geburtstag :
     karteVerweigertLitAAm ⟨2012, 5, 15⟩ ⟨2026, 5, 15⟩ = false ∧

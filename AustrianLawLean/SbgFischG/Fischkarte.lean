@@ -55,8 +55,8 @@ Das Repo folgt der Konvention aus `Grundlagen/Lebensalter.lean` (das Alter gilt 
 Höchstgrenze endet am Geburtstag; VwGH 95/08/0240), während VwGH 84/03/0354 einen an die Vollendung anknüpfenden Rechtsverlust erst mit dem Ende des
 Geburtstags eintreten lässt (Spannung `vwgh_84_03_0354_ne_95_08_0240`; zum Salzburger Fischereigesetz gibt es keine Entscheidung). Mit
 `alter` gleich `Datum.lebensalter geb stichtag` (`fischenSbgAm`) endet Z 1 am 15. Geburtstag; nach der Ablaufregel wäre das 15. Lebensjahr
-an diesem Tag noch nicht vollendet (`fischenSbgAm_geburtstag` zeigt den Unterschied am Beispiel). Die andere Lesart ist im Modell
-nicht ausdrückbar.
+an diesem Tag noch nicht vollendet (`fischenSbgAm_geburtstag` zeigt den Unterschied am Beispiel). `begleitAusnahmeW` legt keine der
+beiden Regeln fest und gibt am 15. Geburtstag `offen`.
 
 ## Nicht modelliert
 
@@ -147,8 +147,8 @@ theorem fischenSbgAm_unter_fuenfzehn (geb stichtag : Datum) (berechtigt : Bool) 
 open AustrianLawLean.Grundlagen in
 /-- Der Unterschied der Lesarten am Beispiel (15. Geburtstag am 15. Mai 2026, mit Begleitung, ohne Berechtigung): Nach der Konvention
 (`Datum.vollendetAmAnfang`) greift Z 1 an diesem Tag nicht mehr; nach der Ablaufregel (`Datum.vollendetNachAblauf`, VwGH 84/03/0354) wäre das
-15. Lebensjahr an diesem Tag noch nicht vollendet, und Z 1 würde noch gelten. Das Modell rechnet nur die erste Lesart; die zweite ist nur
-als Unterschied der beiden Vollendungsregeln gezeigt, nicht als Ergebnis der Prüfung. -/
+15. Lebensjahr an diesem Tag noch nicht vollendet, und Z 1 würde noch gelten. Diese Funktion rechnet nur die erste Lesart;
+`begleitAusnahmeW` lässt den Tag offen. -/
 theorem fischenSbgAm_geburtstag :
     fischenSbgAm ⟨2011, 5, 15⟩ ⟨2026, 5, 15⟩ true false = .keinModellierterGrund ∧
     fischenSbgAm ⟨2011, 5, 16⟩ ⟨2026, 5, 15⟩ true false = .begleitet ∧
