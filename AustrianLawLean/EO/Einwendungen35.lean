@@ -210,7 +210,7 @@ def gerichtlich35 : Akt1 → Wertung
   | .ausserstreitbeschluss _ => .ja
   | .insolvenzbeschluss _ _ => .ja
   | .anmeldungsverzeichnis _ => .nein
-  | .strafgerichtserkenntnis _ => .ja
+  | .strafgerichtserkenntnis _ _ => .ja
   | .geldstrafeDesGerichts _ => .ja
   | .verwaltungsentscheidungPrivatrecht _ _ => .nein
   | .bescheidDesVersicherungstraegers => .nein
@@ -556,7 +556,7 @@ theorem gerichtlich35_einteilung :
     (∀ x y, gerichtlich35 (.aufkuendigung x y) = .offen) ∧ (∀ x, gerichtlich35 (.uebergabeauftrag x) = .ja) ∧
     (∀ x y, gerichtlich35 (.vergleichVorGericht x y) = .nein) ∧ (∀ x, gerichtlich35 (.ausserstreitbeschluss x) = .ja) ∧
     (∀ x y, gerichtlich35 (.insolvenzbeschluss x y) = .ja) ∧ (∀ x, gerichtlich35 (.anmeldungsverzeichnis x) = .nein) ∧
-    (∀ x, gerichtlich35 (.strafgerichtserkenntnis x) = .ja) ∧ (∀ x, gerichtlich35 (.geldstrafeDesGerichts x) = .ja) ∧
+    (∀ x y, gerichtlich35 (.strafgerichtserkenntnis x y) = .ja) ∧ (∀ x, gerichtlich35 (.geldstrafeDesGerichts x) = .ja) ∧
     (∀ x y, gerichtlich35 (.verwaltungsentscheidungPrivatrecht x y) = .nein) ∧
     gerichtlich35 .bescheidDesVersicherungstraegers = .nein ∧
     (∀ x y, gerichtlich35 (.verwaltungsakt x y) = .offen) ∧ (∀ x, gerichtlich35 (.zahlungsauftragAbgaben x) = .nein) ∧

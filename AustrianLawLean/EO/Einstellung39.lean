@@ -1,3 +1,4 @@
+import AustrianLawLean.EO.Uebergang497
 import AustrianLawLean.EO.Einwendungen35
 
 
@@ -7,6 +8,8 @@ import AustrianLawLean.EO.Einwendungen35
 Das Modul erfasst die Einstellungsgründe des § 39 Abs 1 (je Ziffer ein Konstruktor von `Grund39`, mit den Tatsachen in `Fall39`), die Einstellung nur auf Antrag in den Fällen der Z 1, 6 und 7 und von Amts wegen sonst, die Einvernehmung, die Zustellung, die Verbindung mit der Klage gegen den Titel und mit dem Antrag auf Aufhebung der Bestätigung (§ 39 Abs 2 bis 4), den Kostenersatz (Abs 5), die Einstellung auf Antrag ohne Klage nach § 40 (Befriedigung, Stundung, Verzicht; Einvernehmung, unbedenkliche Urkunden, Verweisung auf den Rechtsweg), die Einschränkung statt Einstellung und wegen Überdeckung (§ 41) und die Feststellung der Beendigung (§ 41a). Die Sichten rechnen über `Zustaendigkeit5b.Sicht5b`; die Wahlschuld über `Bewilligung7.wahlrecht12`, die Gemeinde über `Bewilligung7.Erklaerung15`, die Verbindung über `Bewilligung7.verbindung7`, der Zeitpunkt des § 40 über `Einwendungen35.nachStichtag35`, der Verzicht über `Einwendungen35.verzichtBeide35`.
 
 Fassung: RIS, geltende Fassung vom 20. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 39 (`NOR40237069`), § 40 (`NOR40233552`), § 41 (`NOR40233553`), § 41a (`NOR40214113`).
+
+Frühere Fassung (Geltung bis 31. Juli 2017 nach RIS, abgefragt mit diesem Stichtag): § 40 (`NOR12020962`) hatte den Abs 1 Satz 4 nicht, sonst lautete er bis auf die Schreibung wie heute. Zum Übergang § 499 Abs 1 (`NOR40233962`, in `Uebergang497`).
 
 Zitate:
 * **§ 39 EO:**
@@ -137,16 +140,19 @@ Das Modul `Einstellung39` bildet §§ 39, 40, 41 und 41a in Definitionen und Sä
 * **Bezugstag des Verzichts (`einstellung39_40_bezugstag`):** Verzicht bis Montag, 30. 11. 2026, Bewilligung am 20. 11., Entscheidung am 15. 12.: zur Bewilligung läuft die Frist noch, zur Entscheidung nicht mehr; die Einstellung nach § 39 Abs 1 Z 6 und nach § 40 ist `offen`. Entscheidung am 30. 11.: `besteht`.
 * **§ 40 mit § 35 (`einstellung40_beispiele`, `einstellung40_und_35`):** Gerichtlicher Vergleich vom 1. 6. 2026: Befriedigung am 2. 6. einzustellen, am 1. 6. `offen`, am 31. 5. ‚nicht geregelt‘; streitige Tatumstände: Verweisung auf den Rechtsweg (`ausgeschlossen`). Für alle Titel, Tage, Gründe und Sichten gilt: Wo die Einstellung nach § 40 `besteht`, ist dieselbe Tatsache als Einwendung nach § 35 nicht präkludiert. Die Stundungsentscheidung einer Behörde führt nicht zur Einstellung (§ 40 Abs 1 Satz 4, `Zahlungsvereinbarung45a`).
 * **Einschränkung (`massnahme41_beispiele`, `massnahme41_nie_beide`, `ueberdeckung41_grenze`, `einvernehmung40_und_41`):** Einstellung und Einschränkung bestehen nie zugleich; Deckung aus zwei Exekutionen 5 000 und 3 000 Euro: bei einer Forderung von 8 000 Euro keine Überdeckung, um einen Cent weniger einzuschränken. Mit unbedenklichen Urkunden entfällt die Einvernehmung nach § 40, nicht aber nach § 41 Abs 2.
+* **Behördliche Stundung vor August 2017 (`stundung499_uebergang`):** Bis zum 31. Juli 2017 verwies § 40 dafür nicht auf § 45a Abs 2; ob eine solche Stundung zur Einstellung führt, ist `offen`.
 * **Beendigung (`beendigung41a_beispiele`):** Zwei Forderungen ganz getilgt, auf Antrag: festzustellen; ein Cent Rest oder kein Antrag: ‚nicht geregelt‘. Kein Rechtsmittel, aber Abänderung auf Antrag.
 
 **Annahmen:**
 
-* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht. Ausgenommen die Stundungsentscheidung einer Behörde: Dort kommt es auf ihren Tag an (§ 499 Abs 1, `stundung499`).
 * Kodierung: Pflicht zur Einstellung oder Befugnis = `besteht`, ‚nur auf Antrag‘, ‚unzulässig‘ und die Verweisung auf den Rechtsweg = `ausgeschlossen`, ‚Norm schweigt‘ = ‚nicht geregelt‘. Ob ein Titel für ungültig erklärt, eine Sache der Exekution entzogen oder die Exekution gedeckt ist, sind Wertungen der Eingabe.
 * Der Bezugstag des Verzichts für eine Frist nach § 39 Abs 1 Z 6 und § 40 Abs 1 ist Lesart: Tag der Bewilligung oder Tag der Entscheidung über die Einstellung, beide gerechnet; dass die Entscheidung nicht vor der Bewilligung liegt, wird nicht geprüft.
 * Beträge in Cent; die Deckung nach § 41 Abs 2 ist je vollzogener Exekution Eingabe (ohne erlegte Sicherheiten, RS0116018). Die Forderung nach § 41a samt Nebengebühren ist Eingabe.
 
 ## Mutationstest
+
+Nachtrag mit EO Paket 26 (`-j 1 --def stundung499 --def grund40`): 8 Mutanten, 8 gültig, 7 getötet, 1 überlebt. Er vertauscht in `grund40` die beiden Tage von `verzichtBeide35`; die Funktion vergleicht beide Lesarten und ist darin symmetrisch, also gleichwertig. `stundung499` hat keinen gültigen Werkzeug-Mutanten; drei Handmutanten: getötet.
 
 Nachlauf nach dem Review (voller Lauf, `tools/mutiere.py` mit `-j 2`): 101 Mutanten, 90 gültig, 84 getötet, 6 überlebt, 11 ungültig. Alle sechs Überlebenden sind gleichwertig (siehe unten); die im ersten Lauf überlebenden und danach durch neue Sätze getöteten Mutanten in `Fall39.grund` und `nurAufAntrag39` sind getötet.
 
@@ -413,11 +419,16 @@ inductive Grund40 where
   | anderer
   deriving DecidableEq
 
-/-- **§ 40 Abs 1 Satz 1 und 4 (je Sicht):** Ist der Grund einer des § 40? Befriedigung, Stundung durch den Gläubiger und der Verzicht, solange die Frist ‚einstweilen noch nicht abgelaufen‘ ist: Ob das am Tag `bewilligung` der Bewilligung oder am Tag `entscheidung` der Entscheidung über den Antrag zu messen ist, sagt der Text nicht (`Einwendungen35.verzichtBeide35`: beide Lesarten, `offen` wo sie abweichen): `ja`. Die Stundungsentscheidung einer Behörde nicht: für sie gilt § 45a Abs 2 (Satz 4, gerechnet in `Zahlungsvereinbarung45a`): `nein`. Abtretung, Ausgleich der Gesellschaft und Verjährung nennt der **Wortlaut** nicht (`nein`, keine Folge); nach der **Rechtsprechung** sind sie nur mit Klage nach § 35 geltend zu machen (OGH RS0000326, RS0001126; LG Salzburg RSA0000056) und schließen die Einstellung nach § 40 aus (siehe `einstellung40`).
+/-- **§ 40 Abs 1 Satz 4 und § 45a Abs 2 mit § 499 Abs 1:** Gelten § 40 Abs 1 Satz 4 und § 45a Abs 2 für die Stundungsentscheidung einer Behörde von diesem Tag? Nur, wenn sie nach dem 31. Juli 2017 ergangen ist (`Uebergang497.anwendbar497`).
+    * @key p40/abs1/satz4 -/
+def stundung499 (ergangen : KalenderTag) : Wertung :=
+  Uebergang497.anwendbar497 .p499abs1 [(.stundungsentscheidung, ergangen)]
+
+/-- **§ 40 Abs 1 Satz 1 und 4 (je Sicht):** Ist der Grund einer des § 40? Befriedigung, Stundung durch den Gläubiger und der Verzicht, solange die Frist ‚einstweilen noch nicht abgelaufen‘ ist: Ob das am Tag `bewilligung` der Bewilligung oder am Tag `entscheidung` der Entscheidung über den Antrag zu messen ist, sagt der Text nicht (`Einwendungen35.verzichtBeide35`: beide Lesarten, `offen` wo sie abweichen): `ja`. Die Stundungsentscheidung einer Behörde nicht: für sie gilt § 45a Abs 2 (Satz 4, gerechnet in `Zahlungsvereinbarung45a`): `nein`. Ist sie bis zum 31. Juli 2017 ergangen (Tag `ereignis`, `stundung499`), fehlt Satz 4; ob sie dann als vom Gläubiger bewilligte Stundung zählt, sagt die frühere Fassung nicht: `offen`. Abtretung, Ausgleich der Gesellschaft und Verjährung nennt der **Wortlaut** nicht (`nein`, keine Folge); nach der **Rechtsprechung** sind sie nur mit Klage nach § 35 geltend zu machen (OGH RS0000326, RS0001126; LG Salzburg RSA0000056) und schließen die Einstellung nach § 40 aus (siehe `einstellung40`).
     * @key p40/abs1/satz1 -/
-def grund40 (k : Fristkalender) (bewilligung entscheidung : KalenderTag) : Grund40 → Wertung
+def grund40 (k : Fristkalender) (ereignis bewilligung entscheidung : KalenderTag) : Grund40 → Wertung
   | .befriedigung => .ja
-  | .stundung b => Wertung.ofBool !b
+  | .stundung b => if !b then .ja else if stundung499 ereignis = .ja then .nein else .offen
   | .verzicht e => verzichtBeide35 k e bewilligung entscheidung
   | _ => .nein
 
@@ -431,7 +442,7 @@ def einstellung40 (s : Sicht5b) (k : Fristkalender) (a : Akt1) (entstehung gebra
     | .rechtsprechung, .ausgleichDerGesellschaft => true
     | .rechtsprechung, .verjaehrung => true
     | _, _ => false
-  let w := Wertung.und (grund40 k bewilligung entscheidung g) (nachStichtag35 a entstehung gebrauchBis ereignis)
+  let w := Wertung.und (grund40 k ereignis bewilligung entscheidung g) (nachStichtag35 a entstehung gebrauchBis ereignis)
   if rechtsprechungAus then .ausgeschlossen
   else if streitig = .ja then .ausgeschlossen
   else if w = .nein then .nichtGeregelt
@@ -559,9 +570,9 @@ theorem einstellung39_40_bezugstag :
     einstellung39 .wortlaut kalender2026 (kt 2026 11 20) (kt 2026 12 15) (.z6 (.verzichtBis (kt 2026 11 30)) false) .antrag = .offen ∧
     einstellung39 .wortlaut kalender2026 (kt 2026 11 20) (kt 2026 11 30) (.z6 (.verzichtBis (kt 2026 11 30)) false) .antrag = .besteht ∧
     einstellung39 .wortlaut kalender2026 (kt 2026 12 1) (kt 2026 12 15) (.z6 (.verzichtBis (kt 2026 11 30)) false) .antrag = .nichtGeregelt ∧
-    grund40 kalender2026 (kt 2026 11 20) (kt 2026 12 15) (.verzicht (some (kt 2026 11 30))) = .offen ∧
-    grund40 kalender2026 (kt 2026 11 20) (kt 2026 11 30) (.verzicht (some (kt 2026 11 30))) = .ja ∧
-    grund40 kalender2026 (kt 2026 12 1) (kt 2026 12 15) (.verzicht (some (kt 2026 11 30))) = .nein ∧
+    grund40 kalender2026 (kt 2026 6 2) (kt 2026 11 20) (kt 2026 12 15) (.verzicht (some (kt 2026 11 30))) = .offen ∧
+    grund40 kalender2026 (kt 2026 6 2) (kt 2026 11 20) (kt 2026 11 30) (.verzicht (some (kt 2026 11 30))) = .ja ∧
+    grund40 kalender2026 (kt 2026 6 2) (kt 2026 12 1) (kt 2026 12 15) (.verzicht (some (kt 2026 11 30))) = .nein ∧
     einstellung40 .wortlaut kalender2026 (.vergleichVorGericht .ja false) (kt 2026 6 1) (kt 2026 5 15) (kt 2026 6 2) (kt 2026 11 20) (kt 2026 12 15)
       (.verzicht (some (kt 2026 11 30))) .nein = .offen ∧
     einstellung40 .wortlaut kalender2026 (.vergleichVorGericht .ja false) (kt 2026 6 1) (kt 2026 5 15) (kt 2026 6 2) (kt 2026 11 20) (kt 2026 11 30)
@@ -656,13 +667,20 @@ theorem einstellung40_beispiele :
     einstellung40 .wortlaut kalender2026 (.vergleichVorGericht .ja false) (kt 2026 6 1) (kt 2026 5 15) (kt 2026 6 2) (kt 2026 12 8) (kt 2026 12 8) (.verzicht (some (kt 2026 12 8))) .nein = .besteht ∧
     einstellung40 .wortlaut kalender2026 (.vergleichVorGericht .ja false) (kt 2026 6 1) (kt 2026 5 15) (kt 2026 6 2) (kt 2026 12 10) (kt 2026 12 10) (.verzicht (some (kt 2026 12 8))) .nein = .nichtGeregelt := by decide
 
+/-- **§ 40 Abs 1 Satz 4 mit § 499 Abs 1 (Grenztage):** Vergleich vom 1. 6. 2017, danach Stundung durch eine Behörde am 31. Juli 2017: `offen`; am 1. August 2017: ‚nicht geregelt‘ (es gilt § 45a Abs 2). Die Stundung durch den Gläubiger selbst führt an beiden Tagen zur Einstellung. -/
+theorem stundung499_uebergang :
+    einstellung40 .wortlaut kalender2026 (.vergleichVorGericht .ja false) (kt 2017 6 1) (kt 2017 6 1) (kt 2017 7 31) (kt 2026 7 1) (kt 2026 7 1) (.stundung true) .nein = .offen ∧
+    einstellung40 .wortlaut kalender2026 (.vergleichVorGericht .ja false) (kt 2017 6 1) (kt 2017 6 1) (kt 2017 8 1) (kt 2026 7 1) (kt 2026 7 1) (.stundung true) .nein = .nichtGeregelt ∧
+    einstellung40 .wortlaut kalender2026 (.vergleichVorGericht .ja false) (kt 2017 6 1) (kt 2017 6 1) (kt 2017 7 31) (kt 2026 7 1) (kt 2026 7 1) (.stundung false) .nein = .besteht ∧
+    einstellung40 .wortlaut kalender2026 (.vergleichVorGericht .ja false) (kt 2017 6 1) (kt 2017 6 1) (kt 2017 8 1) (kt 2026 7 1) (kt 2026 7 1) (.stundung false) .nein = .besteht := by decide
+
 /-- **Abgleich § 40 mit § 35 Abs 1 (für alle Titel, Tage, Gründe und Sichten):** Wo die Einstellung nach § 40 `besteht`, ist dieselbe Tatsache als Einwendung nach § 35 nicht präkludiert (‚nicht geregelt‘, wenn sie aufhebend oder hemmend ist): § 40 übernimmt den Zeitpunkt des § 35 Abs 1. -/
 theorem einstellung40_und_35 (s : Sicht5b) (k : Fristkalender) (a : Akt1) (entstehung gebrauchBis ereignis bewilligung entscheidung : KalenderTag)
     (g : Grund40) (streitig : Wertung) (h : einstellung40 s k a entstehung gebrauchBis ereignis bewilligung entscheidung g streitig = .besteht) :
     Einwendungen35.einwendung35 a entstehung gebrauchBis ereignis .ja = .nichtGeregelt := by
   unfold einstellung40 at h
   unfold Einwendungen35.einwendung35
-  cases h1 : grund40 k bewilligung entscheidung g <;> cases h2 : nachStichtag35 a entstehung gebrauchBis ereignis <;>
+  cases h1 : grund40 k ereignis bewilligung entscheidung g <;> cases h2 : nachStichtag35 a entstehung gebrauchBis ereignis <;>
     cases streitig <;> simp_all [Wertung.und, notwendigeBedingung] <;> (split at h <;> simp_all)
 
 /-- **§ 40 Abs 1 Satz 2 und 3, § 41 Abs 2 Satz 2:** Mit unbedenklichen Urkunden entfällt die Pflicht zur Einvernehmung nach § 40, nicht aber nach § 41 Abs 2. -/
