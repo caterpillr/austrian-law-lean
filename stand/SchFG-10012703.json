@@ -1,0 +1,45 @@
+{
+  "gesetzesnummer": "10012703",
+  "normen": [
+    {
+      "kurz": "SchFG",
+      "gesetzesnummer": "10012703",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR40270522",
+      "ohne_normtext": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/SchFG/Befaehigung.lean"
+      ],
+      "notiz": "Kopf (§ 0), nur für die Fassungsangabe"
+    },
+    {
+      "kurz": "SchFG",
+      "gesetzesnummer": "10012703",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40104737",
+      "hash": "sha256:e0fe817422c084c429ebaf046bd44198e9cd2f4544d05dd8abc7d59cfeb67b78",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/SchFG/Befaehigung.lean"
+      ],
+      "notiz": "Abs 3 (gültig ab 26. 3. 2009)"
+    },
+    {
+      "kurz": "SchFG",
+      "gesetzesnummer": "10012703",
+      "art": "§",
+      "nummer": "125",
+      "dokumentnummer": "NOR40240203",
+      "hash": "sha256:997503d6f4299b773435d6d218dc325aa9406148cddae1942181790b9a8356c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/SchFG/Befaehigung.lean"
+      ],
+      "notiz": "Abs 2 (gültig ab 17. 1. 2022)"
+    }
+  ]
+}
