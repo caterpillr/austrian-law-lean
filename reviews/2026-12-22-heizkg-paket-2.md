@@ -1,6 +1,6 @@
 # Bericht: HeizKG Paket 2 (§§ 16 bis 19, 21 bis 23, 24a bis 30, Art. 9, Art. 10 § 2, Art. 32), 22. 12. 2026
 
-Branch `heizkg-2` im Worktree `~/p/austrian-law-lean-heizkg2`. Vier neue Module in `AustrianLawLean/HeizKG/` (`Uebergang`, `AbrechnungInfo`, `Ausgleich`, `Verfahren`); `Abrechnung`, `Aufteilung`, `Verhaeltnis`, `Erfassung`, `Ausstattung`, `Begriffe`, `Fragen/Heizkosten` und `Faelle/Heizkostenabrechnung` geändert.
+Branch `heizkg-2`. Vier neue Module in `AustrianLawLean/HeizKG/` (`Uebergang`, `AbrechnungInfo`, `Ausgleich`, `Verfahren`); `Abrechnung`, `Aufteilung`, `Verhaeltnis`, `Erfassung`, `Ausstattung`, `Begriffe`, `Fragen/Heizkosten` und `Faelle/Heizkostenabrechnung` geändert.
 
 ## Ergebnis
 
@@ -81,7 +81,7 @@ Keine formale Spannung. Wortlautfragen in den Modulköpfen, unter anderem:
 
 ## Mutationstest (`tools/mutiere.py`, `-j 1`)
 
-Verzeichnis `~/scratch/mut/heizkg2/`. Erster Lauf über die neuen und geänderten Module:
+Erster Lauf über die neuen und geänderten Module:
 
 | Modul | Mutanten | gültig | getötet | überlebt | ungültig |
 |---|---|---|---|---|---|
