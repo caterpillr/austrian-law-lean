@@ -33,7 +33,7 @@ open AustrianLawLean.BgldGWO.Wahlrecht AustrianLawLean.GemeindeWahl in
     **Antwort:** Offen. § 16 Abs 1 verlangt, dass das 16. Lebensjahr „am Wahltag“ vollendet ist; ob das mit Ablauf des Wahltags
     oder erst am Geburtstag der Fall ist, sagt der Text nicht. -/
 theorem burgenland_sohn_am_tag_nach_wahl :
-    wahlberechtigt ⟨⟨2010, 12, 16⟩, .oesterreich, false, false, ⟨true, true, .nein, 0, false, .nein, true⟩, false, none⟩
+    wahlberechtigt ⟨⟨2010, 12, 16⟩, .oesterreich, false, false, ⟨true, true, .nein, 0, false, .nein, true⟩, false, false, none⟩
       ⟨2026, 12, 15⟩ = .offen := by
   decide
 
@@ -53,7 +53,7 @@ open AustrianLawLean.SbgGWO.Wahlrecht AustrianLawLean.GemeindeWahl in
     der Ausschluss ist noch nicht abgelaufen und keine Rechtsfolge entfallen. Ist er wählbar?
     **Antwort:** Nein, die Strafe übersteigt sechs Monate (§ 36 Abs 1 Z 1). -/
 theorem salzburg_sechs_monate_und_ein_tag :
-    waehlbar ⟨⟨1996, 5, 3⟩, .oesterreich, true, false, some (musterVerurteilung 6 1 .keine false)⟩ ⟨2026, 12, 15⟩ = .nein := by
+    waehlbar ⟨⟨1996, 5, 3⟩, .oesterreich, true, false, false, some (musterVerurteilung 6 1 .keine false)⟩ ⟨2026, 12, 15⟩ = .nein := by
   decide
 
 /-! ## Unterschriften und Frist: Salzburg -/

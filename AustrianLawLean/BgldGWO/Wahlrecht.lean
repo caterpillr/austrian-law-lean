@@ -40,6 +40,9 @@ Zitate:
 * **§ 19 Abs 1 GWO Bgld:** „Zum Gemeinderat wählbar sind alle Personen, die die österreichische Staatsbürgerschaft besitzen, oder
   einem anderen Mitgliedstaat der Europäischen Union angehören, sofern sie am Wahltag das 18. Lebensjahr vollendet haben, vom
   Wahlrecht oder von der Wählbarkeit nicht ausgeschlossen sind (§§ 18 und 19a) und in der Gemeinde ihren Wohnsitz (§ 17) haben.“
+* **§ 19 Abs 1 GWO Bgld (Satz 2):** „Für Angehörige eines Mitgliedstaates der Europäischen Union gilt die Wahlberechtigung nur,
+  sofern sie nach den Bestimmungen des Burgenländischen Wählerevidenz-Gesetzes, LGBl. Nr. 5/1996, in der jeweils geltenden
+  Fassung, in die Gemeinde-Wählerevidenz eingetragen sind.“
 * **§ 19 Abs 4 GWO Bgld:** „Zum Bürgermeister wählbar sind alle nach Abs. 1 wählbaren Personen, die die österreichische
   Staatsbürgerschaft besitzen.“
 * **§ 19a Abs 1 GWO Bgld (Eingang):** „Von der Wählbarkeit ausgeschlossen ist, wer durch ein inländisches Gericht wegen einer oder
@@ -63,7 +66,7 @@ Die Modelle dieser Datei beruhen daher nur auf dem Gesetzeswortlaut und den gena
   Geburtstag vollendet. Der Wortlaut „am Wahltag“ entscheidet das nicht.
 * **Hauptwohnsitz gegen Ausschlussgrund (`hauptwohnsitz_und_ausschlussgrund`):** § 17 Abs 1 („jedenfalls“ begründet) und Abs 3
   („jedenfalls dann nicht“) treffen beim Hauptwohnsitz mit nur vorübergehendem Aufenthalt aufeinander; das Modell sagt dort `offen`.
-* **Ein Wohnsitz ohne Hauptwohnsitz (`wohnsitz_mittelpunkt`)** braucht die Niederlassung, die Absicht und mindestens zwei der vier Lebensbereiche;
+* **Ein Wohnsitz ohne Hauptwohnsitz (Beispiele `wohnsitz_mittelpunkt`)** braucht die Niederlassung, die Absicht und mindestens zwei der vier Lebensbereiche;
   ohne Meldung in der Gemeinde gibt es ihn nie (`ohne_meldung_kein_wohnsitz`).
 * **Ausschluss vom Wahlrecht (`ausschluss_grenzen`):** Ein Jahr unbedingt bei den Delikten der Z 1 bis 4, mehr als fünf Jahre
   bei sonstigen vorsätzlichen Taten; das Gericht **kann** dann ausschließen. Ob es das getan hat, ist eine Tatsache.
@@ -74,7 +77,9 @@ Die Modelle dieser Datei beruhen daher nur auf dem Gesetzeswortlaut und den gena
 (2) Treffen § 17 Abs 1 und Abs 3 zusammen, ist das Ergebnis offen. (3) Die Angaben gelten für den Stichtag (§ 16 Abs 2, § 19 Abs 2);
 Ausschluss durch das Gericht und Eintragung sind Tatsachen. (4) Bei einer teilbedingten Freiheitsstrafe ist offen, ob sie „nicht
 bedingt nachgesehen“ ist (§ 18 Abs 1). (5) § 16 Abs 2 Satz 2 wird auf Unionsbürger ohne Hauptwohnsitz angewandt, die den Antrag
-bis zum Stichtag eingebracht haben.
+bis zum Stichtag eingebracht haben. (6) § 19 Abs 1 Satz 2 spricht von der ‚Wahlberechtigung‘; das Modell liest ihn als Bedingung auch der Wählbarkeit und lässt den
+Antrag nach § 19 Abs 2 Satz 2 genügen. (7) Fällt das Ende des Ausschlusses nach dem Stichtag, ist das Ergebnis offen (§ 18 Abs 2
+letzter Satz).
 
 ## Nicht modelliert
 
@@ -86,7 +91,7 @@ Bürgermeisterwahl nach §§ 72 ff. Übergangsrecht: Nach § 110 Abs 3 gelten f�
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 16 bis 19a GWO Bgld (Wahlrecht, Wohnsitz, Ausschluss, Wählbarkeit) | `wohnsitz_mittelpunkt`, `ohne_meldung_kein_wohnsitz`, `ausschluss_grenzen`
+-- Modultabelle: §§ 16 bis 19a GWO Bgld (Wahlrecht, Wohnsitz, Ausschluss, Wählbarkeit) | `wohnsitz_mittelpunkt`, `hauptwohnsitz_und_ausschlussgrund`, `ausschluss_grenzen`
 
 namespace AustrianLawLean.BgldGWO.Wahlrecht
 
@@ -122,7 +127,7 @@ def wohnsitzBegruendet (w : Wohnsitzangaben) : Wertung :=
   else und (nicht (ausschlussgrund w))
     (und w.absichtMittelpunkt (ofBool (w.niedergelassen && decide (2 ≤ w.lebensbereiche.val))))
 
-/-- Die Angaben zu § 18 Abs 1. -/
+/-- Die Angaben zu § 18 Abs 1; vorausgesetzt ist das Urteil eines inländischen Gerichts. -/
 structure Ausschlussurteil where
   /-- Eines der Delikte nach Z 1 bis 4. -/
   listedDelikt : Bool
@@ -152,8 +157,10 @@ structure Person where
   /-- Antrag auf Eintragung spätestens am Stichtag eingebracht (§ 16 Abs 2 Satz 2). -/
   antragBisStichtag : Bool
   wohnsitz : Wohnsitzangaben
-  /-- Ein Gericht hat nach § 18 Abs 1 vom Wahlrecht ausgeschlossen. -/
+  /-- Am Stichtag: Ein inländisches Gericht hat nach § 18 Abs 1 vom Wahlrecht ausgeschlossen. -/
   gerichtlichAusgeschlossen : Bool
+  /-- Das Ende dieses Ausschlusses fällt in die Zeit nach dem Stichtag (letzter Satz des Abs 2). -/
+  ausschlussEndetNachStichtag : Bool
   /-- Verurteilung für die Wählbarkeit (§ 19a). -/
   verurteilung : Option Verurteilung
 
@@ -163,7 +170,8 @@ def evidenzErfuellt (p : Person) : Bool :=
 
 /-- § 16 Abs 1 und § 19 Abs 1: was beide verlangen, abgesehen vom Alter. -/
 def grundvoraussetzungen (p : Person) : Wertung :=
-  und (ofBool (staatsbuergerOderEu p.staatsangehoerigkeit && evidenzErfuellt p && !p.gerichtlichAusgeschlossen))
+  und (und (ofBool (staatsbuergerOderEu p.staatsangehoerigkeit && evidenzErfuellt p))
+      (nichtAusgeschlossen p.gerichtlichAusgeschlossen p.ausschlussEndetNachStichtag))
     (wohnsitzBegruendet p.wohnsitz)
 
 /-- § 16 Abs 1: wahlberechtigt am Wahltag. -/
@@ -187,7 +195,7 @@ theorem wahlalter_grenze :
     vollendetAmWahltag ⟨2010, 12, 16⟩ ⟨2026, 12, 15⟩ 16 = .offen ∧
     vollendetAmWahltag ⟨2010, 12, 17⟩ ⟨2026, 12, 15⟩ 16 = .nein := wahltag_alter_grenze
 
-/-- **Satz (Wohnsitz ohne Hauptwohnsitz, § 17 Abs 2):** Wer sich niedergelassen hat, dem genügen zwei Lebensbereiche mit Absicht, einer nicht, und ohne Niederlassung nichts; eine offene
+/-- **Satz (Wohnsitz ohne Hauptwohnsitz, § 17 Abs 2), an fünf Beispielen:** Wer sich niedergelassen hat, dem genügen zwei Lebensbereiche mit Absicht, einer nicht, und ohne Niederlassung nichts; eine offene
     Absicht bleibt offen, solange zwei Bereiche zutreffen, und schadet nicht, wenn nur einer zutrifft. -/
 theorem wohnsitz_mittelpunkt :
     wohnsitzBegruendet ⟨false, true, .ja, 2, false, .nein, true⟩ = .ja ∧
@@ -196,7 +204,7 @@ theorem wohnsitz_mittelpunkt :
     wohnsitzBegruendet ⟨false, true, .offen, 1, false, .nein, true⟩ = .nein ∧
     wohnsitzBegruendet ⟨false, false, .ja, 4, false, .nein, true⟩ = .nein := by decide
 
-/-- **Satz (Meldung, § 17 Abs 3 Z 2):** Ohne Hauptwohnsitz und ohne Meldung gibt es nie einen Wohnsitz. -/
+/-- **Satz (Meldung, § 17 Abs 3 Z 2):** Ohne Hauptwohnsitz und ohne Meldung gibt es nie einen Wohnsitz. Ausgewiesen: folgt unmittelbar aus der Definition. -/
 theorem ohne_meldung_kein_wohnsitz (w : Wohnsitzangaben) (h : w.gemeldet = false) (hh : w.hauptwohnsitz = false) :
     wohnsitzBegruendet w = .nein := by
   have ha : ausschlussgrund w = .ja := by
@@ -223,17 +231,19 @@ theorem ausschluss_grenzen :
 
 /-- Österreichische Person mit Hauptwohnsitz, unbescholten. -/
 def beispielWaehlbar : Person :=
-  ⟨⟨1996, 5, 3⟩, .oesterreich, false, false, ⟨true, true, .nein, 0, false, .nein, true⟩, false, none⟩
+  ⟨⟨1996, 5, 3⟩, .oesterreich, false, false, ⟨true, true, .nein, 0, false, .nein, true⟩, false, false, none⟩
 
 example : wahlberechtigt beispielWaehlbar ⟨2026, 12, 15⟩ = .ja := by decide
 example : waehlbar beispielWaehlbar ⟨2026, 12, 15⟩ = .ja := by decide
 example : waehlbarAlsBuergermeister beispielWaehlbar ⟨2026, 12, 15⟩ = .ja := by decide
 /-- Unionsbürgerin mit Zweitwohnsitz: ohne Eintragung und Antrag nein, mit Antrag bis zum Stichtag ja. -/
-example : wahlberechtigt ⟨⟨1990, 1, 1⟩, .euMitgliedstaat, false, false, ⟨false, true, .ja, 2, false, .nein, true⟩, false, none⟩
+example : wahlberechtigt ⟨⟨1990, 1, 1⟩, .euMitgliedstaat, false, false, ⟨false, true, .ja, 2, false, .nein, true⟩, false, false, none⟩
     ⟨2026, 12, 15⟩ = .nein := by decide
-example : wahlberechtigt ⟨⟨1990, 1, 1⟩, .euMitgliedstaat, false, true, ⟨false, true, .ja, 2, false, .nein, true⟩, false, none⟩
+example : wahlberechtigt ⟨⟨1990, 1, 1⟩, .euMitgliedstaat, false, true, ⟨false, true, .ja, 2, false, .nein, true⟩, false, false, none⟩
     ⟨2026, 12, 15⟩ = .ja := by decide
 example : wahlberechtigt { beispielWaehlbar with gerichtlichAusgeschlossen := true } ⟨2026, 12, 15⟩ = .nein := by decide
+example : wahlberechtigt { beispielWaehlbar with gerichtlichAusgeschlossen := true, ausschlussEndetNachStichtag := true }
+    ⟨2026, 12, 15⟩ = .offen := by decide
 example : waehlbar { beispielWaehlbar with verurteilung := some (musterVerurteilung 7 0 .keine false) } ⟨2026, 12, 15⟩ = .nein := by
   decide
 example : wohnsitzBegruendet ⟨false, true, .ja, 3, false, .nein, false⟩ = .nein := ohne_meldung_kein_wohnsitz _ rfl rfl

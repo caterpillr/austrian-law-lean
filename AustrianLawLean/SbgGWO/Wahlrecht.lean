@@ -36,8 +36,8 @@ Die Modelle dieser Datei beruhen daher nur auf dem Gesetzeswortlaut und den gena
 
 ## Befunde
 
-* **Wahlalter bis zum Ende des Wahltags (`wahlalter_grenze`):** Wer am Tag nach dem Wahltag 16 wird, ist noch wahlberechtigt
-  (Lebensjahr mit Ablauf des Wahltags vollendet); wer zwei Tage nach dem Wahltag 16 wird, nicht.
+* **Wahlalter bis zum Ende des Wahltags (`wahlalter_grenze`):** Wer am Tag nach dem Wahltag 16 wird, erfüllt nach Lesart 1 noch das
+  Wahlalter (nach der Gegenlesart nicht); wer zwei Tage nach dem Wahltag 16 wird, nicht.
 * **Wählbarkeit mit 18 (`wahlbar_alter_grenze`):** § 36 Abs 1 sagt nur „am Tag der Wahl“, ohne „bis zum Ende“. Wer am Tag danach
   18 wird, ist im Modell offen.
 * **Verurteilung:** § 36 Abs 1, 3 und 4 wie in `GemeindeWahl.Verurteilung.schliesstAus`: sechs Monate und ein Tag unbedingt
@@ -56,7 +56,7 @@ festgestellte Tatsachen.
 
 ## Nicht modelliert
 
-Die Dauer des Ausschlusses vom Wahlrecht (§ 21 Abs 2), Wählerverzeichnis und Einsichtsfrist (§§ 22 bis 25), die Wahlbehörden,
+Beginn und Ende des Ausschlusses vom Wahlrecht (§ 21 Abs 2; ob es nach dem Stichtag liegt, ist eine Eingabe), Wählerverzeichnis und Einsichtsfrist (§§ 22 bis 25), die Wahlbehörden,
 der Stichtag (§ 3), Wahl- und Stichwahlregeln des Bürgermeisters. § 1: Das Hauptstück gilt nicht für die Landeshauptstadt
 Salzburg. Übergang und Inkrafttreten: Das Modell bildet die Fassung vom 18. Dezember 2026 ab; für frühere Wahlen gelten die
 damaligen Fassungen.
@@ -64,7 +64,7 @@ damaligen Fassungen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 5, 19, 21, 36 SGWO (Wahlrecht, Wählbarkeit, Größe der Gemeindevertretung) | `mitgliederzahl_monoton`, `wahlalter_gegenlesart`, `wahlbar_alter_grenze`
+-- Modultabelle: §§ 5, 19, 21, 36 SGWO (Wahlrecht, Wählbarkeit, Größe der Gemeindevertretung) | `mitgliederzahl_monoton`, `wahlalter_grenze`, `wahlbar_alter_grenze`
 
 namespace AustrianLawLean.SbgGWO.Wahlrecht
 
@@ -95,19 +95,21 @@ structure Person where
   staatsangehoerigkeit : Staatsangehoerigkeit
   /-- Hauptwohnsitz in der Gemeinde am Stichtag (§ 19 Abs 1 Z 3, § 36 Abs 1). -/
   hauptwohnsitzAmStichtag : Bool
-  /-- Nach § 446a StPO vom Wahlrecht zum Nationalrat ausgeschlossen (§ 21 Abs 1). -/
+  /-- Am Stichtag: Nach § 446a StPO vom Wahlrecht zum Nationalrat ausgeschlossen (§ 21 Abs 1). -/
   gerichtlichAusgeschlossen : Bool
+  /-- Das Ende dieses Ausschlusses fällt in die Zeit nach dem Stichtag (letzter Satz des Abs 2). -/
+  ausschlussEndetNachStichtag : Bool
   /-- Verurteilung für die Wählbarkeit (§ 36 Abs 1); `none`: keine. -/
   verurteilung : Option Verurteilung
 
-/-- § 19 Abs 1: wahlberechtigt am Wahltag. -/
-def wahlberechtigt (p : Person) (wahltag : Datum) : Bool :=
-  staatsbuergerOderEu p.staatsangehoerigkeit && wahlalter p.geburtstag wahltag
-    && !p.gerichtlichAusgeschlossen && p.hauptwohnsitzAmStichtag
+/-- § 19 Abs 1 und § 21 Abs 2: wahlberechtigt am Wahltag. -/
+def wahlberechtigt (p : Person) (wahltag : Datum) : Wertung :=
+  und (ofBool (staatsbuergerOderEu p.staatsangehoerigkeit && wahlalter p.geburtstag wahltag && p.hauptwohnsitzAmStichtag))
+    (nichtAusgeschlossen p.gerichtlichAusgeschlossen p.ausschlussEndetNachStichtag)
 
 /-- § 36 Abs 1, 3 und 4: wählbar in die Gemeindevertretung. -/
 def waehlbar (p : Person) (wahltag : Datum) : Wertung :=
-  und (und (ofBool (wahlberechtigt p wahltag)) (wahlbarAlter p.geburtstag wahltag))
+  und (und (wahlberechtigt p wahltag) (wahlbarAlter p.geburtstag wahltag))
     (nicht (verurteilungSchliesstAus p.verurteilung))
 
 /-- § 36 Abs 2: wählbar als Bürgermeister, zusätzlich österreichische Staatsbürgerschaft. -/
@@ -136,7 +138,7 @@ theorem wahlalter_grenze :
   decide
 
 /-- **Satz (Gegenlesart, § 19 Abs 1 Z 1):** Nach der Vollendung erst am Geburtstag (`Datum.vollendetAmAnfang`) fiele die Person,
-    die am Tag nach der Wahl 16 wird, heraus. -/
+    die am Tag nach der Wahl 16 wird, heraus. Ausgewiesen: folgt unmittelbar aus der Definition. -/
 theorem wahlalter_gegenlesart :
     wahlalter ⟨2010, 12, 16⟩ ⟨2026, 12, 15⟩ = true ∧ Datum.vollendetAmAnfang ⟨2010, 12, 16⟩ ⟨2026, 12, 15⟩ 16 = false := by
   decide
@@ -151,14 +153,16 @@ theorem wahlbar_alter_grenze :
 
 /-- Österreichische Person mit Hauptwohnsitz, unbescholten. -/
 def beispielWaehlbar : Person :=
-  ⟨⟨1996, 5, 3⟩, .oesterreich, true, false, none⟩
+  ⟨⟨1996, 5, 3⟩, .oesterreich, true, false, false, none⟩
 
 example : waehlbar beispielWaehlbar ⟨2026, 12, 15⟩ = .ja := by decide
 example : waehlbarAlsBuergermeister beispielWaehlbar ⟨2026, 12, 15⟩ = .ja := by decide
 example : waehlbar { beispielWaehlbar with hauptwohnsitzAmStichtag := false } ⟨2026, 12, 15⟩ = .nein := by decide
 example : waehlbarAlsBuergermeister { beispielWaehlbar with staatsangehoerigkeit := .euMitgliedstaat } ⟨2026, 12, 15⟩ = .nein := by
   decide
-example : wahlberechtigt { beispielWaehlbar with gerichtlichAusgeschlossen := true } ⟨2026, 12, 15⟩ = false := by decide
+example : wahlberechtigt { beispielWaehlbar with gerichtlichAusgeschlossen := true } ⟨2026, 12, 15⟩ = .nein := by decide
+example : wahlberechtigt { beispielWaehlbar with gerichtlichAusgeschlossen := true, ausschlussEndetNachStichtag := true }
+    ⟨2026, 12, 15⟩ = .offen := by decide
 example : waehlbar { beispielWaehlbar with verurteilung := some (musterVerurteilung 6 1 .keine false) } ⟨2026, 12, 15⟩ = .nein := by
   decide
 example : waehlbar { beispielWaehlbar with verurteilung := some (musterVerurteilung 9 0 .teilweise false) } ⟨2026, 12, 15⟩

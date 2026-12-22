@@ -17,7 +17,7 @@ Dokumentnummern (NOR): § 19a GWO Bgld `LBG40027743`, § 36 SGWO `LSB40027475`, 
 * **Dauer und Ausnahmen (§ 19a Abs 1 letzte Sätze und Abs 2 GWO Bgld; § 36 Abs 3 und 4 SGWO; § 41 Abs 3 und 4 GWO Stmk):**
   „Der Ausschluss von der Wählbarkeit endet nach sechs Monaten.“ „Ist nach anderen gesetzlichen Bestimmungen der Eintritt von
   Rechtsfolgen ausgeschlossen, sind die Rechtsfolgen erloschen oder sind dem Verurteilten alle Rechtsfolgen nachgesehen worden, so
-  ist er auch von der Wählbarkeit nicht ausgeschlossen.“ (Wortlaut Bgld; Salzburg gleich, Steiermark mit „der/dem Verurteilten“.)
+  ist er auch von der Wählbarkeit nicht ausgeschlossen.“ (Wortlaut Bgld; Salzburg und Steiermark gleichen Inhalts, die Steiermark mit anderen Formulierungen, etwa „der/dem Verurteilten“.)
 
 ## Befunde
 
@@ -80,6 +80,12 @@ structure Dauer where
 def Dauer.uebersteigt (d : Dauer) (m : Nat) : Bool :=
   decide (m < d.monate) || (decide (d.monate = m) && decide (0 < d.tage.val))
 
+/-- Ausschluss vom Wahlrecht am Stichtag (§ 18 Abs 2 GWO Bgld, § 21 Abs 2 SGWO, § 23 Abs 2 GWO Stmk, jeweils letzter Satz):
+    nicht ausgeschlossen: `ja`; ausgeschlossen: `nein`; ausgeschlossen, das Ende fällt aber in die Zeit nach dem Stichtag:
+    `offen`, weil bis zum Ende der Einsichtsfrist die Aufnahme in das Wählerverzeichnis begehrt werden kann. -/
+def nichtAusgeschlossen (ausgeschlossenAmStichtag endetNachStichtag : Bool) : Wertung :=
+  if !ausgeschlossenAmStichtag then .ja else if endetNachStichtag then .offen else .nein
+
 /-- Die bedingte Nachsicht der Freiheitsstrafe. -/
 inductive Nachsicht where
   /-- Nicht bedingt nachgesehen. -/
@@ -105,7 +111,8 @@ structure Verurteilung where
   rechtsfolgenEntfallen : Bool
   deriving DecidableEq, Repr
 
-/-- § 19a Abs 1 GWO Bgld, § 36 Abs 1, 3, 4 SGWO, § 41 Abs 2 bis 4 GWO Stmk: Schließt die Verurteilung die Wählbarkeit aus? -/
+/-- § 19a Abs 1 GWO Bgld, § 36 Abs 1, 3, 4 SGWO, § 41 Abs 2 bis 4 GWO Stmk: Schließt die Verurteilung die Wählbarkeit aus?
+    Der Widerruf einer bedingten Nachsicht ist nicht erfasst: Tritt danach der Ausschluss ein, gilt das Ergebnis dieser Funktion nicht. -/
 def Verurteilung.schliesstAus (v : Verurteilung) : Wertung :=
   if !v.vorsatzOffizialdelikt || !v.rechtskraeftig || v.ausschlussBeendet || v.rechtsfolgenEntfallen then .nein
   else if v.stgb304bis307b && v.dauer.uebersteigt 6 then .ja
@@ -125,7 +132,7 @@ def musterVerurteilung (monate : Nat) (tage : Fin 30) (n : Nachsicht) (amtsdelik
 
 /-! ## Sätze -/
 
-/-- **Satz (Z 1):** Bei nicht bedingt nachgesehener Strafe entscheidet genau das Übersteigen der sechs Monate, für jede Dauer. -/
+/-- **Satz (Z 1):** Bei rechtskräftiger, noch wirksamer, nicht bedingt nachgesehener Strafe wegen eines vorsätzlichen Offizialdelikts entscheidet genau das Übersteigen der sechs Monate, für jede Dauer. -/
 theorem unbedingt_gdw (m : Nat) (t : Fin 30) :
     (musterVerurteilung m t .keine false).schliesstAus = .ja ↔ 6 < m ∨ (m = 6 ∧ 0 < t.val) := by
   have h : ∀ b, ofBool b = .ja ↔ b = true := fun b => by cases b <;> decide

@@ -31,7 +31,7 @@ Die Modelle dieser Datei beruhen daher nur auf dem Gesetzeswortlaut und den gena
 
 * **Die Unterschriftenzahl hängt an der Zahl der Wahlberechtigten (`unterschriften_grenzen`):** 5, 10, 15, 20 oder 30 Unterschriften;
   bei 500 Wahlberechtigten genügen fünf, bei 501 sind zehn nötig.
-* **Die 58-Tage-Frist rückt auf den nächsten Werktag (`frist_karfreitag`, `fristEnde_nie_frueher`):** Anders als in Salzburg und in
+* **Die 58-Tage-Frist rückt auf den nächsten Werktag (Beispiel `frist_karfreitag`; allgemein bewiesen ist nur ‚nie früher‘, `fristEnde_nie_frueher`):** Anders als in Salzburg und in
   der Steiermark verschiebt § 106 Abs 1 das Ende. Für die Wahl am 23. Mai 2027 ist der 58. Tag davor Karfreitag, der 26. März; wegen
   des Ostermontags endet die Frist erst am Dienstag, 30. März 2027. Die Uhrzeit (13 Uhr) am letzten Tag ist nicht erfasst.
 * **Stichtag (`stichtag_grenzen`):** mindestens 84 Tage vor dem Wahltag und nicht vor dem Tag der Wahlausschreibung.

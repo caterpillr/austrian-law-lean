@@ -42,7 +42,7 @@ Die Modelle dieser Datei beruhen daher nur auf dem Gesetzeswortlaut und den gena
 
 ## Befunde
 
-* **Am Tag nach der Wahl 16 oder 18: offen (`wahlalter_grenze`):** ‚Spätestens am Wahltag‘ entscheidet nicht, ob das Lebensjahr
+* **Am Tag nach der Wahl 16 oder 18: offen (`wahlalter_grenze`, `wahlbar_alter_grenze`):** ‚Spätestens am Wahltag‘ entscheidet nicht, ob das Lebensjahr
   mit Ablauf des Wahltags oder erst am Geburtstag vollendet ist.
 * **Die Zahl der Gemeinderäte steigt in vier Stufen (`anzahl_grenzen`, `anzahl_monoton`):** „Über“ 1 000, 3 000, 5 000 und 10 000
   Einwohner; bei 1 000 Einwohnern noch neun, bei 1 001 schon 15 Mitglieder.
@@ -59,7 +59,7 @@ Wählbarkeit nimmt, ist offen.
 
 ## Nicht modelliert
 
-Die Dauer des Ausschlusses vom Wahlrecht (§ 23 Abs 2), die Einwohnerzahl nach Gemeindezusammenlegungen (§ 3 Abs 3a), die
+Beginn und Ende des Ausschlusses vom Wahlrecht (§ 23 Abs 2; ob es nach dem Stichtag liegt, ist eine Eingabe), die Einwohnerzahl nach Gemeindezusammenlegungen (§ 3 Abs 3a), die
 Wählerverzeichnisse (§§ 24 bis 33), die Wahlbehörden, die Briefwahl. § 1: nicht für die Landeshauptstadt Graz. Übergang und
 Inkrafttreten: Das Gesetz gilt für nach seinem Inkrafttreten durchzuführende Gemeinderatswahlen; das Modell bildet die Fassung
 vom 18. Dezember 2026 ab, nicht die früherer Wahlen.
@@ -67,7 +67,7 @@ vom 18. Dezember 2026 ab, nicht die früherer Wahlen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 3, 22, 23, 41 GWO Stmk (Wahlrecht, Wählbarkeit, Zahl der Gemeinderäte) | `anzahl_monoton`, `wahlrechtsausschluss_offen`, `ohne_hauptwohnsitz_nichts`
+-- Modultabelle: §§ 3, 22, 23, 41 GWO Stmk (Wahlrecht, Wählbarkeit, Zahl der Gemeinderäte) | `anzahl_monoton`, `wahlrechtsausschluss_offen`, `anzahl_grenzen`
 
 namespace AustrianLawLean.StmkGWO.Wahlrecht
 
@@ -98,14 +98,17 @@ structure Person where
   staatsangehoerigkeit : Staatsangehoerigkeit
   /-- Hauptwohnsitz in der Gemeinde am Stichtag (§ 22 Abs 1, § 41 Abs 1). -/
   hauptwohnsitzAmStichtag : Bool
-  /-- Von einem ordentlichen Gericht nach § 22 Abs 1 NRWO vom Wahlrecht ausgeschlossen (§ 23 Abs 1). -/
+  /-- Am Stichtag: Von einem ordentlichen Gericht nach § 22 Abs 1 NRWO vom Wahlrecht ausgeschlossen (§ 23 Abs 1). -/
   gerichtlichAusgeschlossen : Bool
+  /-- Das Ende dieses Ausschlusses fällt in die Zeit nach dem Stichtag (letzter Satz des Abs 2). -/
+  ausschlussEndetNachStichtag : Bool
   /-- Verurteilung für die Wählbarkeit (§ 41 Abs 2); `none`: keine. -/
   verurteilung : Option Verurteilung
 
 /-- § 22 Abs 1: wahlberechtigt am Wahltag. -/
 def wahlberechtigt (p : Person) (wahltag : Datum) : Wertung :=
-  und (ofBool (staatsbuergerOderEu p.staatsangehoerigkeit && !p.gerichtlichAusgeschlossen && p.hauptwohnsitzAmStichtag))
+  und (und (ofBool (staatsbuergerOderEu p.staatsangehoerigkeit && p.hauptwohnsitzAmStichtag))
+      (nichtAusgeschlossen p.gerichtlichAusgeschlossen p.ausschlussEndetNachStichtag))
     (wahlalter p.geburtstag wahltag)
 
 /-- § 41 Abs 1 bis 4: wählbar. Ein Ausschluss nur vom Wahlrecht (§ 23) lässt das Ergebnis offen (Lesart 4). -/
@@ -141,15 +144,16 @@ theorem wahlbar_alter_grenze :
   decide
 
 /-- **Satz (Ausschluss vom Wahlrecht und Wählbarkeit, §§ 23, 41):** Wer vom Wahlrecht ausgeschlossen ist, ist nicht
-    wahlberechtigt; ob er wählbar ist, bleibt offen; eine ausschließende Verurteilung entscheidet trotzdem. -/
+    wahlberechtigt; im Beispiel mit sonst erfüllten Voraussetzungen bleibt die Wählbarkeit offen, und eine ausschließende
+    Verurteilung entscheidet trotzdem. -/
 theorem wahlrechtsausschluss_offen :
-    wahlberechtigt ⟨⟨1990, 1, 1⟩, .oesterreich, true, true, none⟩ ⟨2026, 12, 15⟩ = .nein ∧
-    waehlbar ⟨⟨1990, 1, 1⟩, .oesterreich, true, true, none⟩ ⟨2026, 12, 15⟩ = .offen ∧
-    waehlbar ⟨⟨1990, 1, 1⟩, .oesterreich, true, true, some (musterVerurteilung 24 0 .keine false)⟩ ⟨2026, 12, 15⟩ = .nein := by
+    wahlberechtigt ⟨⟨1990, 1, 1⟩, .oesterreich, true, true, false, none⟩ ⟨2026, 12, 15⟩ = .nein ∧
+    waehlbar ⟨⟨1990, 1, 1⟩, .oesterreich, true, true, false, none⟩ ⟨2026, 12, 15⟩ = .offen ∧
+    waehlbar ⟨⟨1990, 1, 1⟩, .oesterreich, true, true, false, some (musterVerurteilung 24 0 .keine false)⟩ ⟨2026, 12, 15⟩ = .nein := by
   decide
 
 /-- **Satz (Hauptwohnsitz, § 22 Abs 1 und § 41 Abs 1):** Ohne Hauptwohnsitz am Stichtag ist niemand wahlberechtigt oder
-    wählbar. -/
+    wählbar. Ausgewiesen: folgt unmittelbar aus der Definition. -/
 theorem ohne_hauptwohnsitz_nichts (p : Person) (w : Datum) (h : p.hauptwohnsitzAmStichtag = false) :
     wahlberechtigt p w = .nein ∧ waehlbar p w = .nein := by
   simp [wahlberechtigt, waehlbar, h, ofBool, und]
@@ -158,7 +162,7 @@ theorem ohne_hauptwohnsitz_nichts (p : Person) (w : Datum) (h : p.hauptwohnsitzA
 
 /-- Österreichische Person mit Hauptwohnsitz, unbescholten. -/
 def beispielWaehlbar : Person :=
-  ⟨⟨1996, 5, 3⟩, .oesterreich, true, false, none⟩
+  ⟨⟨1996, 5, 3⟩, .oesterreich, true, false, false, none⟩
 
 example : waehlbar beispielWaehlbar ⟨2026, 12, 15⟩ = .ja := by decide
 example : wahlberechtigt beispielWaehlbar ⟨2026, 12, 15⟩ = .ja := by decide

@@ -131,7 +131,7 @@ theorem aufgerundet_oder_abgerundet (einwohner : Nat) :
   unfold unterschriftenAbgerundet unterschriftenErforderlich
   omega
 
-/-- **Satz (Die beiden Lesarten zum Mitglied):** Ohne weitere Unterschrift gehen sie auseinander. -/
+/-- **Satz (Die beiden Lesarten zum Mitglied):** Ohne weitere Unterschrift gehen sie auseinander. Ausgewiesen: folgt unmittelbar aus der Definition. -/
 theorem mitglied_lesarten (einwohner : Nat) :
     unterzeichnet true 0 einwohner = true ∧ unterzeichnetGegenlesart true 0 einwohner = false := by
   have h : ¬ unterschriftenErforderlich einwohner ≤ 0 := by rw [erforderlich_gdw]; omega
@@ -151,7 +151,7 @@ theorem einbringung_grenzen :
     einbringung ⟨2027, 1, 1⟩ ⟨2027, 3, 14⟩ ⟨2027, 1, 19⟩ = .verspaetet := by
   decide +kernel
 
-/-- **Satz (Kein Verschieben, § 88 Abs 1):** Für die Wahl am 23. Mai 2027 ist der Ostermontag (29. März) der letzte Tag, und am
+/-- **Satz (Kein Verschieben, § 88 Abs 1; ohne die Nachfrist des § 37 Abs 6 für Mitglieder der Gemeindevertretung):** Für die Wahl am 23. Mai 2027 ist der Ostermontag (29. März) der letzte Tag, und am
     Dienstag danach ist es zu spät. -/
 theorem frist_ostermontag :
     fristEnde ⟨2027, 5, 23⟩ = ⟨2027, 3, 29⟩ ∧
