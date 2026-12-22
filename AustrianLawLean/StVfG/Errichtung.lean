@@ -55,9 +55,9 @@ Zitate:
   Palliativmedizin nach der Spezialisierungsverordnung der Österreichischen Ärztekammer aufweist oder über ein Diplom der
   Ärztekammer in Palliativmedizin verfügt. Diese Auslegung geht über den Wortlaut hinaus; das Modell führt die Qualifikation als
   Tatsache (`Errichtungsfall.palliativ`), die der Aufrufer nach diesem Maßstab feststellt.
-* Abfragen (RIS, 22. 12. 2026): Norm ‚SterbeverfügungsG‘ beim VfGH (vier Rechtssätze: G 229/2023 und die Zurückweisung
-  G 164/2023), beim VwGH und bei den Landesverwaltungsgerichten kein Treffer; bei der Justiz Suchwort ‚Sterbeverfügung‘ ein
-  Treffer, eine Entscheidung in einer Strafsache, die keine der hier modellierten Bestimmungen auslegt. Zur Zählung der Fristen
+* Abfragen (RIS, 22. 12. 2026), Norm ‚SterbeverfügungsG‘: beim VfGH vier Treffer (Rechtssatz und Entscheidungstext zu
+  G 229/2023 und zur Zurückweisung G 164/2023), beim VwGH und bei den Landesverwaltungsgerichten kein Treffer; bei der Justiz
+  Suchwort ‚Sterbeverfügung‘ ein Treffer, eine Entscheidung in einer Strafsache, die keine der hier modellierten Bestimmungen auslegt. Zur Zählung der Fristen
   des StVfG wurde keine Entscheidung gefunden.
 
 ## Materialien

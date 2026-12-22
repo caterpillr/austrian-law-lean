@@ -53,7 +53,9 @@ erneuert werden.‘ ‚Wird die Sterbeverfügung am 4. Jänner 2031 noch – all
 zum Ablauf des 4. Jänner 2032 wirksam.‘ Der Ausschussbericht (AB 567 d.B. XXVIII. GP, ‚Zu § 8a Abs. 1‘) stellt klar, ‚dass eine
 Sterbeverfügung auch kurz vor dem Ablauf ihrer Wirksamkeit erneuert werden kann‘. Die Erläuterungen der Regierungsvorlage nennen
 für die Erneuerung vor einer ärztlichen Person den 1. Jänner 2027; das kundgemachte Gesetz (RIS) nennt den 1. Februar 2027.
-Das Modell folgt dem RIS. Die Materialien sind keine Rechtsquelle. Ihr Beispiel zur Fünfjahresfrist (‚Ab dem 6. Jänner 2031 ist
+Das Modell folgt dem RIS. Zum Übergang (‚Zu Z 8 (§ 14)‘) nennen die Erläuterungen als Zweifelsfall nur, ‚ob jene
+Sterbeverfügungen, deren Wirksamkeit nach dem § 10 Abs. 2 aF erst nach dem 1.6.2026, aber noch vor dem Inkrafttreten der
+Novelle abgelaufen wäre, nun unbeschränkt wirksam wären‘; das stützt Annahme 4. Die Materialien sind keine Rechtsquelle. Ihr Beispiel zur Fünfjahresfrist (‚Ab dem 6. Jänner 2031 ist
 eine Erneuerung nicht mehr möglich‘) geht nicht darauf ein, dass der 5. Jänner 2031 ein Sonntag und der 6. Jänner ein Feiertag ist;
 das Modell lässt den 6. und 7. Jänner 2031 deshalb offen (`erneuerung_freier_tag`), nach der Lesart ohne Verschiebung gilt das Beispiel der
 Materialien. Volltexte gelesen auf parlament.gv.at am 22. 12. 2026.

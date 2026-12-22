@@ -125,6 +125,3 @@ dem letzten Tag sichert nach `rechtzeitig_lueckenlos` den lückenlosen Anschluss
 | 9 | Befundtitel: „Früh erneuern verlängert nicht“. |
 | 10 bis 12, 14 | Docstrings, Anführungszeichen und Beispiele berichtigt (`bestaetigung_nach_erneuerung`). |
 | 13 | Der Befund nennt fristgerechte Erneuerungen; über offene Tage sagt der Satz nichts. |
-
-Der Bericht `reviews/2026-12-11-stvfg-sterbeverfuegung.md` betrifft die frühere Fassung des Pakets; die dort genannte Abgabe des Präparats
-ist nicht mehr Teil davon.
