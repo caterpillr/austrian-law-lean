@@ -1,4 +1,4 @@
-{"stand": "2026-12-09", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; Fassung.FassungVom, Applikation BrKons und LrKons", "dokumente": {"Bund": 158977, "Land": 110536}, "erwartet": {"Bund": 158977, "Land": 110536},"gesetze":[
+{"stand": "2026-12-09", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; Fassung.FassungVom, Applikation BrKons und LrKons", "dokumente": {"Bund": 158977, "Land": 110498}, "erwartet": {"Bund": 158977, "Land": 110498},"gesetze":[
 {"kreis":"Bund","gesetzesnummer":"10001622","titel":"Allgemeines bürgerliches Gesetzbuch","typ":"BG","dokumente":1380},
 {"kreis":"Bund","gesetzesnummer":"10008147","titel":"Allgemeines Sozialversicherungsgesetz","typ":"BG","dokumente":1121},
 {"kreis":"Bund","gesetzesnummer":"10001702","titel":"Unternehmensgesetzbuch","typ":"BG","dokumente":774},
@@ -188,7 +188,7 @@
 {"kreis":"Bund","gesetzesnummer":"20004241","titel":"Fremdenpolizeigesetz 2005","typ":"BG","dokumente":130},
 {"kreis":"Bund","gesetzesnummer":"20010304","titel":"Partnerschafts- und Kooperationsabkommen zwischen EU, Mitgliedstaaten und Irak","typ":"Vertrag – Multilateral","dokumente":130},
 {"kreis":"Steiermark","gesetzesnummer":"20000218","titel":"Steiermärkische Gemeindeordnung 1967","typ":"LG","dokumente":130},
-{"kreis":"Niederösterreich","gesetzesnummer":"20001057","titel":"NÖ Jagdverordnung","typ":"V","dokumente":129},
+{"kreis":"Niederösterreich","gesetzesnummer":"20001057","titel":"NÖ Jagdverordnung","typ":"V","dokumente":91},
 {"kreis":"Tirol","gesetzesnummer":"20000196","titel":"Innsbrucker Stadtrecht 1975, Gesetz","typ":"LG","dokumente":128},
 {"kreis":"Bund","gesetzesnummer":"10002180","titel":"Markenschutzgesetz 1970","typ":"BG","dokumente":127},
 {"kreis":"Kärnten","gesetzesnummer":"10000276","titel":"Kärntner Allgemeine Gemeindeordnung - K-AGO","typ":"LG","dokumente":127},

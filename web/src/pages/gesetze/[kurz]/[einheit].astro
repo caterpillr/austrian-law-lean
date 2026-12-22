@@ -21,7 +21,7 @@ export const getStaticPaths = (async () =>
 const { g, einheit } = Astro.props;
 ---
 <Seite titel={einheit.titel} aktuell="gesetze.html">
-<p class="quelle"><a href={ziel('gesetze.html')}>← Gesetze</a> · <a href={ziel(g.pfad)}>← {g.kurz}</a></p>
+<p class="quelle"><a href={ziel('gesetze.html')}>← Gesetze</a>{g.oben && <> · <a href={ziel(g.oben.href)}>← {g.oben.name}</a></>} · <a href={ziel(g.pfad)}>← {g.kurz}</a></p>
 <h1 id={anker(einheit.titel)}>{einheit.titel}</h1>
 <p class="gz"><Balken x={einheit.x} n={einheit.n} /> {zahl(einheit.x)} von {zahl(einheit.n)} Paragraphen erfasst ({prozent(einheit.x, einheit.n)}). Fassung vom {g.fassung}; <a href={ziel(g.pfad)}>Gliederung und Anteile</a>.</p>
 <StatusLegende />

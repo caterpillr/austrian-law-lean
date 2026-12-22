@@ -62,6 +62,8 @@ const gesetze = defineCollection({
   loader: glob({ pattern: '*.json', base: '.daten/gesetze' }),
   schema: z.object({
     pfad, kurz: z.string(), titel: z.string(), gesetzesnummer: z.string(), fassung: z.string(), ris: z.url(), ...anteil,
+    // nur Landesgesetze: Bundesland und die Seite seines Landesrechts (Brotkrume)
+    land: z.string().optional(), oben: z.object({ href: z.string(), name: z.string() }).optional(),
     gliederung: z.array(z.discriminatedUnion('art', [
       z.object({ art: z.literal('gl'), tiefe: z.number().int().nonnegative(), name: z.string(), href: z.string().nullable(), ...anteil }),
       z.object({ art: z.literal('teile'), tiefe: z.number().int().nonnegative(), teile: z.array(z.object({ bez: z.string(), href: z.string(), ...anteil })) }),
