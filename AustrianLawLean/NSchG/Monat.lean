@@ -96,7 +96,7 @@ Abgefragt (RIS, Justiz und Vwgh, 13. 12. 2026): `NSchG ArtXI`; Treffer nur bei J
   ist und wie Schichten über Mitternacht zählen, bestimmt der Aufrufer (Ergebnis von `Begriffe.nachtschwerarbeit` je Tag).
 * **Pflichtversicherung in der Pensionsversicherung** (Abs 6 Satz 1): Eingabe `pflichtversichert`; ihr Fortbestehen
   bei Arbeitsunterbrechungen (Abs 6 Satz 2) ist nicht geprüft.
-* **Zeitliche Geltung:** Art. XI Abs. 6 in dieser Fassung gilt nach Art. XIV Abs. 7 (`NOR40151928`) seit 1. Jänner 2013; frühere
+* **Zeitliche Geltung:** Art. XI Abs. 6 in dieser Fassung gilt nach Art. XIV Abs. 7 (RIS, Fassung vom 13. Dezember 2026) seit 1. Jänner 2013; frühere
   Monate sind nicht modelliert. Die freiwillige Beitragsleistung nach Art. XIII Abs. 11 und die Gleichstellung früherer
   Beitragsmonate (Art. XIII Abs. 6, 8, 13) sind nicht modelliert.
 * **Meldungen:** Die Frist der laufenden Meldung (Art. VIII Abs. 2 lit. b, siehe Befunde) und die Erstmeldungen nach Art. XIII

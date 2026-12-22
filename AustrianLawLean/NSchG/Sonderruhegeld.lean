@@ -78,7 +78,7 @@ Abgefragt (RIS, Justiz, 13. 12. 2026): `NSchG ArtX` (ein Rechtssatz); Vwgh: kein
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Art. X, XII NSchG | `anspruch_monoton`, `anspruch_grenzen`
+-- Modultabelle: Art. X, XII NSchG | `Sonderruhegeld.anspruch_monoton`, `Sonderruhegeld.anspruch_grenzen`
 
 namespace AustrianLawLean.NSchG.Sonderruhegeld
 
