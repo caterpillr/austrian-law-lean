@@ -53,12 +53,12 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 120 (0 Tr
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * § 120: Ob „nach den Vorschriften des Dritten Buches“ eine Pflicht zur Rechnungslegung besteht, ist Eingabe; die Pflicht selbst steht im Modul `Rechnungslegung`.
 * § 120: Der Anteil jedes Gesellschafters wird „berechnet“; wie er verteilt wird, regelt § 121. Die Rundung nennt der Text nicht; das Modell rundet je Anteil ab (ein Rest bleibt unverteilt).
-* § 121 Abs 1 Satz 1: „sofern alle … in gleichem Ausmaß zur Mitwirkung verpflichtet sind“; fehlt das und gibt der Vertrag nichts vor, sagt Abs 2 nur „angemessen zu berücksichtigen“. Das Modell gibt dann `offen`, nicht eine Verteilung.
+* § 121 Abs 1 Satz 1: „sofern alle … in gleichem Ausmaß zur Mitwirkung verpflichtet sind“; fehlt das und gilt für das verteilte Ergebnis keine Bestimmung des Vertrags, sagt Abs 2 für den Gewinn nur „angemessen zu berücksichtigen“ und zum Verlust nichts. Das Modell gibt dann `offen`, nicht eine Verteilung.
 * § 121 Abs 1 Satz 2: „im Zweifel“: Steht fest, dass die abweichende Bestimmung nur für Gewinn oder nur für Verlust gewollt ist, gilt sie nur dafür; sonst für beide (Eingabe: ob das feststeht).
-* § 121 Abs 3: Ein „den Umständen nach angemessener Betrag“ für Arbeitsgesellschafter ist eine Wertung; das Modell nimmt ihn als Eingabe und rechnet nur den Rest aus. Übersteigt er den Jahresgewinn, wird er auf den Jahresgewinn begrenzt (Annahme). Ob der Rest den Arbeitsgesellschaftern ohne Kapitalanteil mit zugewiesen wird („im Verhältnis ihrer Beteiligung“), hängt an der Beteiligung (§ 109 Abs 1, dort offen).
+* § 121 Abs 3: Ein „den Umständen nach angemessener Betrag“ für Arbeitsgesellschafter ist eine Wertung; das Modell nimmt ihn als Eingabe und rechnet nur den Rest aus. Übersteigt er den Jahresgewinn, wird er auf den Jahresgewinn begrenzt (Annahme). Bleibt ein Rest und ist die Summe der Beteiligungen null, gibt das Modell für den Rest `offen`. Ob der Rest den Arbeitsgesellschaftern ohne Kapitalanteil mit zugewiesen wird („im Verhältnis ihrer Beteiligung“), hängt an der Beteiligung (§ 109 Abs 1, dort offen).
 * § 122 Abs 1 Satz 2: „soweit“ erlaubt eine teilweise Sperre; der Betrag, dessen Auszahlung zum offenbaren Schaden gereicht, ist Eingabe (Feld `Sperre.schadensbetrag`), die Einlagenrückstände wirken in ihrer Höhe. Der Sperrgrund „zum offenbaren Schaden der Gesellschaft“ ist eine Wertung; wo der Schaden offen ist, gibt das Modell eine Spanne (kleinster und größter auszahlbarer Betrag).
 * § 122 Abs 2: „im Übrigen“ trennt die Entnahme vom Gewinnanspruch: Entnahmen innerhalb des auszahlbaren Gewinns sind der Gewinnanspruch nach Abs 1 (Annahme); darüber hinaus ist die Einwilligung der anderen notwendig, aber nicht hinreichend: ohne sie `Wertung.nein`, mit ihr `Wertung.offen`.
-* § 124 Abs 1: „nicht ohne Zustimmung aller“ nennt eine notwendige Bedingung; das Modell gibt ohne sie `Wertung.nein`, mit ihr `Wertung.offen`; eine Abrede im Gesellschaftsvertrag geht vor (§ 108).
+* § 124 Abs 1: „nicht ohne Zustimmung aller“ nennt eine notwendige Bedingung; das Modell gibt ohne sie `Wertung.nein`, mit ihr `Wertung.offen`; eine Abrede im Gesellschaftsvertrag geht vor (§ 108). Erlaubt der Vertrag die Verfügung, gilt bei Übertragung an einen Dritten ohne dessen Zustimmung `offen` (RS0061550 nennt den Vertrag als eigenen Weg; ob „und des Beitretenden“ auch diesen Weg erfasst, lässt der Satz offen). Verbietet er sie, gibt das Modell `nein` auch bei Zustimmung aller (**Annahme**: dass alle gemeinsam den Vertrag ändern könnten, ist nicht modelliert).
 * § 126 Abs 2 und 3: Die Beschränkung der Vertretungsmacht regelt `ProkuraUmfangWiderruf.wirkungGegenDritte`; das Modul nimmt sie unverändert (mit dem Ergebnis `Wirkung.offen` bei verschiedenen Firmen als notwendiger Bedingung).
 * § 124 Abs 3 Satz 2: Der Text nimmt Geschäftsführungsansprüche nur aus, „soweit deren Befriedigung vor der Auseinandersetzung verlangt werden kann“; das Modell fragt das mit einer Eingabe ab.
 * § 126 Abs 1: Das Modell nennt die Handlungen, die der Text aufzählt; was darüber hinaus „alle gerichtlichen und außergerichtlichen Geschäfte“ sind, ist die Summe der ersten beiden Arten.
@@ -77,6 +77,10 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 120 (0 Tr
 ## Mutationstest
 
 Geprüft am 16. Dezember 2026 mit `tools/mutiere.py`: 62 Mutanten, 56 gültig, 56 getötet, 0 überlebt, 6 ungültig. `wirkungBeschraenkung` ist eine Abkürzung für `ProkuraUmfangWiderruf.wirkungGegenDritte` und hat keinen gültigen Werkzeug-Mutanten; Handmutant (konstant `unwirksam`) wird von `wirkung_beschraenkung_ist_p50` getötet. Die Sätze `wirkung_beschraenkung_ist_p50`, `og_gewinn_beschraenkung_beispiele` und `og_gewinn_prokura_organ_beispiele` haben keinen Werkzeug-Mutanten, weil die Definitionen woanders stehen (`ProkuraUmfangWiderruf`, `ProkuraErteilungUmfang`); dort prüft der Mutationstest sie. Ungültige Mutanten übersetzen nicht und zählen nicht.
+
+Nachtrag 22. Dezember 2026 (geändert: `verteilung`, neu: `abredeErfasst`): nur diese beiden erneut mutiert, 21 Mutanten, 20 gültig, 20 getötet, 0 überlebt, 1 ungültig.
+
+Nachtrag 22. Dezember 2026 (geändert: `verfuegungUeberAnteilZulaessig`, `arbeitsgesellschafterZuweisung`): nur diese beiden erneut mutiert, 27 Mutanten, 23 gültig, 23 getötet, 0 überlebt, 4 ungültig.
 
 ## Nicht modelliert
 
@@ -151,18 +155,29 @@ def gewichte (a : Abweichung) (kapitalanteile : List Nat) (nurFuerEinesGewollt f
 inductive Verteilung where
   /-- Die Beträge je Gesellschafter. -/
   | zugewiesen (betraege : List Nat)
-  /-- Ungleiche Mitwirkung ohne Regelung im Vertrag: „angemessen zu berücksichtigen“ (Abs 2) ist nicht berechenbar. -/
+  /-- Keine Verteilung nach dem Modell: ungleiche Mitwirkung ohne Regelung im Vertrag für dieses Ergebnis (Abs 2 ist nicht berechenbar; zum Verlust schweigt Abs 2), oder alle Gewichte null. -/
   | offen
   deriving DecidableEq, Repr
 
+/-- § 121 Abs 1 Satz 2: Ob für das verteilte Ergebnis (`fuerGewinn`) eine Bestimmung des Vertrags gilt: eine Abrede über beide immer, eine Abrede nur über das andere Ergebnis
+    im Zweifel auch, aber nicht, wenn feststeht, dass sie nur dafür gewollt ist. -/
+def abredeErfasst (a : Abweichung) (nurFuerEinesGewollt fuerGewinn : Bool) : Bool :=
+  match a with
+  | .keine => false
+  | .nurGewinn _ => fuerGewinn || !nurFuerEinesGewollt
+  | .nurVerlust _ => !fuerGewinn || !nurFuerEinesGewollt
+  | .beide _ _ => true
+
 /-- § 121 Abs 1 und 2: Sind alle Gesellschafter in gleichem Ausmaß zur Mitwirkung verpflichtet, wird der Gewinn oder Verlust im Verhältnis der Kapitalanteile zugewiesen; sind sie es nicht
-    und hat der Vertrag nichts bestimmt, ist das bei der Zuweisung angemessen zu berücksichtigen, was das Modell nicht berechnet (`offen`). Eine vertragliche Bestimmung geht vor (§ 108).
+    und gilt für das verteilte Ergebnis keine Bestimmung des Vertrags, ist das beim Gewinn angemessen zu berücksichtigen, was das Modell nicht berechnet, und zum Verlust sagt
+    Abs 2 nichts (beides `offen`). Eine vertragliche Bestimmung geht vor (§ 108). Sind alle maßgebenden Gewichte null, gibt es kein Verhältnis, nach dem zugewiesen werden könnte
+    (`offen`; vgl. § 109 Abs 1 Satz 2 und § 121 Abs 3, hier nicht angewandt).
     @key p121/abs2 -/
 def verteilung (gleichesAusmassMitwirkung : Bool) (a : Abweichung) (kapitalanteile : List Nat) (nurFuerEinesGewollt fuerGewinn : Bool)
     (betrag : Nat) : Verteilung :=
-  match a with
-  | .keine => if gleichesAusmassMitwirkung then .zugewiesen (anteilsbetraege betrag kapitalanteile) else .offen
-  | _ => .zugewiesen (anteilsbetraege betrag (gewichte a kapitalanteile nurFuerEinesGewollt fuerGewinn))
+  if (!abredeErfasst a nurFuerEinesGewollt fuerGewinn && !gleichesAusmassMitwirkung)
+      || (gewichte a kapitalanteile nurFuerEinesGewollt fuerGewinn).sum == 0 then .offen
+  else .zugewiesen (anteilsbetraege betrag (gewichte a kapitalanteile nurFuerEinesGewollt fuerGewinn))
 
 theorem og_gewinn_verteilung_beispiele :
     verteilung true .keine [60, 40] false true 1000 = .zugewiesen [600, 400] ∧
@@ -174,7 +189,18 @@ theorem og_gewinn_verteilung_beispiele :
     verteilung true (.beide [1, 1] [1, 3]) [60, 40] false true 1000 = .zugewiesen [500, 500] ∧
     -- nur über den Gewinn bestimmt: für den Verlust im Zweifel dieselbe Abrede, bei feststehendem Willen nur für den Gewinn das Gesetz
     verteilung true (.nurGewinn [1, 1]) [60, 40] false false 1000 = .zugewiesen [500, 500] ∧
-    verteilung true (.nurGewinn [1, 1]) [60, 40] true false 1000 = .zugewiesen [600, 400] := by
+    verteilung true (.nurGewinn [1, 1]) [60, 40] true false 1000 = .zugewiesen [600, 400] ∧
+    -- Abrede nur über das andere Ergebnis und ungleiche Mitwirkung: offen
+    verteilung false (.nurVerlust [1, 3]) [60, 40] true true 1000 = .offen ∧
+    verteilung false (.nurGewinn [1, 1]) [60, 40] true false 1000 = .offen ∧
+    -- alle Gewichte null: offen
+    verteilung true .keine [0, 0] false true 1000 = .offen ∧
+    -- erfasst die Abrede das Ergebnis, gilt sie auch bei ungleicher Mitwirkung
+    verteilung false (.nurGewinn [1, 1]) [60, 40] true true 1000 = .zugewiesen [500, 500] ∧
+    verteilung false (.nurVerlust [1, 3]) [60, 40] true false 1000 = .zugewiesen [250, 750] ∧
+    -- maßgebend sind die Gewichte des verteilten Ergebnisses
+    verteilung true (.beide [0, 0] [1, 1]) [60, 40] false false 1000 = .zugewiesen [500, 500] ∧
+    verteilung true (.nurGewinn [0, 0]) [60, 40] true false 1000 = .zugewiesen [600, 400] := by
   decide
 
 theorem zweifelsregel_beispiele :
@@ -190,20 +216,27 @@ theorem zweifelsregel_beispiele :
 
 /-- § 121 Abs 3: Arbeitsgesellschaftern ohne Kapitalanteil ist ein den Umständen nach angemessener Betrag des Jahresgewinns zuzuweisen (`angemessenerBetrag`: Wertung des Einzelfalls, `none`,
     solange nicht bestimmt); der diesen Betrag übersteigende Teil wird den Gesellschaftern im Verhältnis ihrer Beteiligung zugewiesen. Das Ergebnis ist (Betrag für die Arbeitsgesellschafter,
-    Beträge nach Beteiligung); ein Betrag über dem Jahresgewinn wird auf ihn begrenzt.
+    Beträge nach Beteiligung); ein Betrag über dem Jahresgewinn wird auf ihn begrenzt. Bleibt ein Rest und ist die Summe der Beteiligungen null, gibt es kein Verhältnis, nach dem er
+    zugewiesen werden könnte: Die Verteilung des Rests ist `offen` (wie in `verteilung`); der Betrag der Arbeitsgesellschafter steht trotzdem fest.
     @key p121/abs3/satz1, p121/abs3/satz2 -/
-def arbeitsgesellschafterZuweisung (jahresgewinn : Nat) (angemessenerBetrag : Option Nat) (beteiligung : List Nat) : Option (Nat × List Nat) :=
+def arbeitsgesellschafterZuweisung (jahresgewinn : Nat) (angemessenerBetrag : Option Nat) (beteiligung : List Nat) : Option (Nat × Verteilung) :=
   match angemessenerBetrag with
   | none => none
-  | some b => some (min b jahresgewinn, anteilsbetraege (jahresgewinn - min b jahresgewinn) beteiligung)
+  | some b => some (min b jahresgewinn,
+      if decide (0 < jahresgewinn - min b jahresgewinn) && beteiligung.sum == 0 then .offen
+      else .zugewiesen (anteilsbetraege (jahresgewinn - min b jahresgewinn) beteiligung))
 
 theorem arbeitsgesellschafter_beispiele :
-    arbeitsgesellschafterZuweisung 1000 (some 200) [1, 1] = some (200, [400, 400]) ∧
+    arbeitsgesellschafterZuweisung 1000 (some 200) [1, 1] = some (200, .zugewiesen [400, 400]) ∧
     arbeitsgesellschafterZuweisung 1000 none [1, 1] = none ∧
     -- Betrag gleich und über dem Jahresgewinn
-    arbeitsgesellschafterZuweisung 1000 (some 1000) [1, 1] = some (1000, [0, 0]) ∧
-    arbeitsgesellschafterZuweisung 1000 (some 1500) [1, 1] = some (1000, [0, 0]) ∧
-    arbeitsgesellschafterZuweisung 1000 (some 0) [3, 1] = some (0, [750, 250]) := by
+    arbeitsgesellschafterZuweisung 1000 (some 1000) [1, 1] = some (1000, .zugewiesen [0, 0]) ∧
+    arbeitsgesellschafterZuweisung 1000 (some 1500) [1, 1] = some (1000, .zugewiesen [0, 0]) ∧
+    arbeitsgesellschafterZuweisung 1000 (some 0) [3, 1] = some (0, .zugewiesen [750, 250]) ∧
+    -- Gewichtssumme null: mit Rest offen, ohne Rest ist nichts zuzuweisen
+    arbeitsgesellschafterZuweisung 1000 (some 200) [0, 0] = some (200, .offen) ∧
+    arbeitsgesellschafterZuweisung 1000 (some 999) [] = some (999, .offen) ∧
+    arbeitsgesellschafterZuweisung 1000 (some 1000) [0, 0] = some (1000, .zugewiesen [0, 0]) := by
   decide
 
 /-- § 121 Abs 4: Die Gesellschafterstellung steht der Vereinbarung eines Entgelts für der Gesellschaft geleistete Dienste nicht entgegen (`_istGesellschafter`: unerheblich).
@@ -277,10 +310,12 @@ theorem og_gewinn_entnahme_beispiele :
 
 /-- § 124 Abs 1: Soweit im Gesellschaftsvertrag nichts anderes bestimmt ist (`vertraglich`: ob der Vertrag die Verfügung erlaubt), kann ein Gesellschafter nicht ohne Zustimmung aller
     Gesellschafter über seinen Gesellschaftsanteil verfügen: Die Zustimmung ist notwendige Bedingung; ohne sie `nein`, mit ihr `offen`. Bei der Übertragung an einen Dritten (`anDritten`) verlangt die Rechtsprechung zusätzlich die Zustimmung des Beitretenden
-    (RS0061550).
+    (RS0061550). Erlaubt der Vertrag die Verfügung, ersetzt die Klausel die Zustimmung der
+    Mitgesellschafter; ob sie bei der Übertragung an einen Dritten auch dessen Zustimmung ersetzt, sagt weder § 124 noch der Rechtssatz (`offen`, wenn er nicht zustimmt). Verbietet der
+    Vertrag die Verfügung, ist das Ergebnis `nein`, auch wenn alle zustimmen (Annahme: eine Änderung des Vertrags durch alle ist nicht modelliert).
     @key p124/abs1 -/
 def verfuegungUeberAnteilZulaessig (vertraglich : Option Bool) (zustimmungAller anDritten zustimmungBeitretender : Bool) : Wertung :=
-  massgeblich (vertraglich.map (fun b => if b then Wertung.ja else Wertung.nein))
+  massgeblich (vertraglich.map (fun b => if b then (if anDritten && !zustimmungBeitretender then Wertung.offen else .ja) else .nein))
     (if zustimmungAller && (!anDritten || zustimmungBeitretender) then .offen else .nein)
 
 theorem og_gewinn_verfuegung_beispiele :
@@ -289,7 +324,10 @@ theorem og_gewinn_verfuegung_beispiele :
     -- Übertragung an einen Dritten: auch der Beitretende muss zustimmen
     verfuegungUeberAnteilZulaessig none true true false = .nein ∧ verfuegungUeberAnteilZulaessig none true true true = .offen ∧
     -- der Vertrag geht vor, in beide Richtungen
-    verfuegungUeberAnteilZulaessig (some true) false true false = .ja ∧ verfuegungUeberAnteilZulaessig (some false) true false false = .nein := by
+    verfuegungUeberAnteilZulaessig (some true) false false false = .ja ∧ verfuegungUeberAnteilZulaessig (some false) true false false = .nein ∧
+    -- Vertragsklausel und Dritter: ohne seine Zustimmung offen, mit ihr ja
+    verfuegungUeberAnteilZulaessig (some true) false true false = .offen ∧ verfuegungUeberAnteilZulaessig (some true) false true true = .ja ∧
+    verfuegungUeberAnteilZulaessig (some false) true true true = .nein := by
   decide
 
 /-- Gegen wen sich die Forderung richtet, mit der der Schuldner aufrechnen will. -/
