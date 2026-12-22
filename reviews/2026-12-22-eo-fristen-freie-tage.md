@@ -75,9 +75,10 @@ Am freien Endtag und bis zum nächsten Werktag wird aus `offen` ein festes Ergeb
 
 Kein Gate, kein Vollbau.
 
-* `lake build` aller Module unter `EO/` mit `--wfail`: OK (724 Jobs). Außerhalb der EO importieren 12 Module etwas aus `EO/`, sie bauen ebenfalls.
+* `lake build` aller Module unter `EO/` mit `--wfail`: OK (724 Jobs). Außerhalb der EO importieren 12 Module etwas aus `EO/`, sie bauen ebenfalls. Danach ist `main` mit WGG Paket 7 eingemischt; das ändert nichts unter `EO/`.
 * `stellen.py --streng` über alle geänderten Module, `hinweise.py`, `zitate.py`, `check_sources.sh --ohne-tests`, `module_erzeugen.py --pruefen`: OK
 * Handmutanten: `ende78` 8 von 8 getötet; in jeder umgestellten Definition die Art `verfahren` gegen `ungeklaert`, 48 von 48 getötet.
 * `mutiere.py -j 1` für die umgestellten Definitionen (24 Module): 257 Mutanten, 180 gültig, 171 getötet, 9 überlebt, 77 ungültig. Die Überlebenden sind im Kopf von `Fristart78` erklärt.
+* Link-Prüfung: nicht vollständig gelaufen, sie braucht den Vollbau. Umbenannte Sätze kommen außerhalb älterer Berichte nicht mehr vor.
 
 Der erste Lauf zeigte eine Lücke: Seit das Ende vom Feiertag 8. 12. auf den 9. 12. rückt, unterschieden manche Beispiele 14 nicht mehr von 15 Tagen. Dafür gibt es jetzt je Frist einen Satz mit einem Ende an einem Werktag (`…_werktag`, `…_grenze`).
