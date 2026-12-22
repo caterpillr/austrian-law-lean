@@ -411,6 +411,8 @@ class TestRegisterKonsistenz(unittest.TestCase):
             "bmf-findok/lstr-2002/rz-767",
             "bmf-findok/lstr-2002/rz-767a",
             "bmf-findok/lstr-2002/rz-769",
+            "bmf-findok/lstr-2002/rz-811a",
+            "bmf-findok/lstr-2002/rz-811e",
             "bmf-findok/lstr-2002/rz-835",
             "bmf-findok/lstr-2002/rz-873",
             "bmf-findok/lstr-2002/rz-912",
@@ -1369,14 +1371,14 @@ class TestRichtlinienWebseite(unittest.TestCase):
     def test_echtes_register_baut_gruppen_und_unterseiten(self) -> None:
         uebersicht_md, gruppen_map, register, unterseiten = richtlinien_seite.baue_richtlinien_seiten(ROOT)
         self.assertIn("bmf-findok", gruppen_map)
-        self.assertEqual(len(register["bmf-findok"]), 109)
+        self.assertEqual(len(register["bmf-findok"]), 111)
 
         # Gruppen-Übersichtstabelle
         self.assertIn('<a class="entry-card" href="richtlinien/bmf.html"><b>BMF-Richtlinien (Findok) →</b>', uebersicht_md)
         self.assertIn("Bundesministerium für Finanzen", uebersicht_md)
         self.assertIn("CC0 1.0", uebersicht_md)
-        self.assertIn("109 Stellen aus 13 Richtlinien", uebersicht_md)
-        self.assertIn("2026-12-20", uebersicht_md)
+        self.assertIn("111 Stellen aus 13 Richtlinien", uebersicht_md)
+        self.assertIn("2026-12-22", uebersicht_md)
 
         # Text der Seite und die Zellen ihrer Tabellen (die Stellentabelle geht als Einschub an Astro)
         nach_url = {s["rel_url"]: s["md"] + "".join(z for e in s.get("einschuebe", []) for zeile in e["tabelle"]["zeilen"]

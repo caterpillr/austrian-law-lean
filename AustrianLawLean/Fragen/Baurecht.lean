@@ -21,9 +21,10 @@ open BauRG.Bestellung in
 /-- **Frage:** Ich will auf einem fremden Grundstück ab dem 1. März 2027 ein Haus bauen und bekomme dafür ein Baurecht auf
     acht Jahre. Geht das?
     **Antwort:** Nein, nach § 3 Abs 1 BauRG kann das Baurecht nicht auf weniger als zehn Jahre bestellt werden. Mit Ende am
-    1. März 2037 (zehn Jahre) wäre es zulässig, mit Ende am 28. Februar 2127 (knapp hundert Jahre) auch; mit Ende am 1. März 2127
-    hängt es daran, ob das Baurecht mit Beginn oder Ablauf dieses Tages endet, das lässt das Gesetz offen; mit Ende am 2. März 2127
-    ist es zu lang. -/
+    1. März 2037 (zehn Jahre) wäre es zulässig, mit Ende am 28. Februar 2127 (knapp hundert Jahre) auch; mit Ende am 2. März 2127
+    ist es zu lang. Eine Bestellung ‚auf hundert Jahre‘ ist zulässig („nicht mehr als hundert Jahre“). Nennt der Vertrag dagegen nur
+    den 1. März 2127 als Endtag, hängt es daran, ob das Baurecht mit Beginn oder Ablauf dieses Tages endet; das lässt das Gesetz
+    offen. -/
 theorem frage_dauer :
     dauerZulaessig .neu ⟨2027, 3, 1⟩ ⟨2035, 3, 1⟩ = .nein ∧ dauerZulaessig .neu ⟨2027, 3, 1⟩ ⟨2037, 3, 1⟩ = .ja ∧
     dauerZulaessig .neu ⟨2027, 3, 1⟩ ⟨2127, 2, 28⟩ = .ja ∧ dauerZulaessig .neu ⟨2027, 3, 1⟩ ⟨2127, 3, 1⟩ = .offen ∧

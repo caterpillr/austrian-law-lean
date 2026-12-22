@@ -241,7 +241,8 @@ def erloschenDurchZeit (ende tag : Datum) : Wertung :=
     kürzer als dreißig und nicht länger als achtzig (`Regime.dauerGrenzen`). Nicht zu kurz: Am Tag vor dem Ende der Mindestfrist
     ist das Baurecht noch nicht erloschen; nicht zu lang: am Tag, an dem die Höchstfrist endet, ist es erloschen
     (`erloschenDurchZeit`, also `offen` an den Tagen, an denen die Lesart zum Endtag entscheidet). Die Fristen rechnet
-    `Datum.plusJahre` (mit Klemmregel); ungültige Kalendertage: `nein`.
+    `Datum.plusJahre` (mit Klemmregel); ungültige Kalendertage: `nein`. Eingabe ist der im Vertrag genannte Endtag: Eine nach Jahren
+    bemessene Bestellung ‚auf hundert Jahre‘ hält die Höchstdauer schon nach dem Wortlaut ein, ohne dass es auf den Endtag ankommt.
     @key 10001732/p3/abs1 -/
 def dauerZulaessig (f : Fassung) (beginn ende : Datum) : Wertung :=
   Wertung.und (Wertung.ofBool (beginn.gueltig && ende.gueltig))

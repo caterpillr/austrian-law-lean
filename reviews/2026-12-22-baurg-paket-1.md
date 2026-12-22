@@ -77,7 +77,7 @@ Nur Module und Antworten, die schon auf `main` waren. Vorlage für `CORRECTIONS.
 | `Bestellung` | `zulaessig` in diesen beiden Fällen | ja bzw. nein | offen | § 3 Abs 1 |
 | `Bestellung` | `bescheinigungAktuell` | `Bool`; nach freiem Grenztag am nächsten Werktag nein | `Wertung`; dort offen | § 13 Satz 2 |
 | `Wert` | `massgebendesEnde`, § 18, alte Fassung | 100 Jahre | 80 Jahre; bei offenem Regime `none` | § 18 mit § 3 Abs 1 |
-| `Fragen/Baurecht` | `frage_dauer`, Ende am 1. 3. 2127 | zulässig | offen | § 3 Abs 1 |
+| `Fragen/Baurecht` | `frage_dauer`, Ende am 1. 3. 2127 | zulässig | offen (Bestellung ‚auf hundert Jahre‘ bleibt zulässig, steht in der Antwort) | § 3 Abs 1 |
 | `Fragen/Baurecht` | Index im Vertrag | nur neue Fassung | alte Verträge: eigene Frage, seit 1. 7. 1990 wirksam | Art. III Abs 2 |
 | `site/befunde.md` | Baurecht-Befund | ‚Wer … nicht einklagte‘ | Grundeigentümer, Wirksamkeit des Index genannt | Art. III |
 
