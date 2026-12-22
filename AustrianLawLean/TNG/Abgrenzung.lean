@@ -103,7 +103,7 @@ Abs 2 lässt ‚allgemeine vertragsrechtliche Rechtsbehelfe‘ unberührt. Ob §
 Entscheidung; die Rechtsprechung des EuGH wurde nicht durchsucht.
 
 **Modell:** `kschg_und_tng_nebeneinander` gibt das Ergebnis des österreichischen Wortlauts; die Verdrängung ist in `gesamtende` eine
-Wertung (`kschgVerdraengt`, auch `.offen`). `beispiel_abstand_273` zeigt, wie weit die beiden Enden auseinanderliegen.
+Wertung (Parameter ‚kschgVerdraengt‘, auch `.offen`). `beispiel_abstand_273` zeigt, wie weit die beiden Enden auseinanderliegen.
 
 ## Rechtsprechung
 
