@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Lesarten
 import AustrianLawLean.Grundlagen.Fristende
 
 /-!
@@ -42,261 +43,315 @@ Keine Entscheidung zu den modellierten Bestimmungen gefunden.
 
 ## Befunde
 
-* `beispiel_pacht_grenzen`: Die Verpachtung ist erst bei mehr als 2 ha und mehr als 20 Jahren genehmigungspflichtig; genau
-  20 000 m² oder genau 240 Monate lösen die Pflicht nicht aus.
-* `familienausnahme_nur_eigentum`: Die Familienausnahme nach § 6 Abs 1 Z 5 betrifft nur ein Übertragen; eine Verpachtung
-  unter Verwandten bleibt genehmigungspflichtig (`beispiel_verpachtung_familie`).
-* `beispiel_gesamtausmass_grenze`: Die Ausnahme nach § 6 Abs 1 Z 7 gilt bis einschließlich 3 000 m² Gesamtausmaß; Zukäufe der letzten
-  sieben Jahre an angrenzenden Grundstücken zählen mit (`beispiel_gesamtausmass_grenze`).
-* `beispiel_wesentlich_drittel`: „mehr als 1/3“ heißt, dass genau ein Drittel nicht genügt.
-* `abs4_offen_bei_offen`: Die Pachtausnahme des § 8 Abs 4 greift nur, wenn die Voraussetzungen des § 8 Abs 1 nicht vorliegen;
-  ist das offen, bleibt auch die Ausnahme offen.
+* `verpachtung_pflicht_gdw`: Die Verpachtung ist genau dann nach dem Tatbestand genehmigungspflichtig, wenn das Grundstück
+  land- oder forstwirtschaftlich ist, im Geltungsbereich liegt, mehr als 20 000 m² hat und die Pacht länger als 20 Jahre
+  dauert (`beispiel_pacht_grenzen`: genau 2 ha oder genau 20 Jahre genügen nicht).
+* `freistellung_schliesst_pflicht_aus`: Jeder der Fälle des § 6 Abs 1 Z 1, 2, 4 und 7 schließt die Genehmigungspflicht aus.
+* `pachtfall_traegt`: Sind die Merkmale des § 8 Abs 4 festgestellt, ist zu genehmigen, ohne dass Abs 1 geprüft sein muss
+  (nach Abs 1, wenn er vorliegt, sonst nach Abs 4).
+* `genehmigung_nicht_geregelt`: Liegen weder Abs 1 noch die Merkmale des Abs 4 vor, sagt § 8 nicht, dass zu versagen wäre;
+  das Modell gibt dann kein Ergebnis (`none`).
+* `z1_ohne_landwirt_nein`: Wer nicht Landwirt ist, erfüllt Z 1 nie; der zweite Halbsatz der Z 1 (Widerspruch, wenn ein
+  geeigneter Landwirt auftritt) betrifft nur solche Erwerber und ändert deshalb an Z 1 nichts.
 
 ## Lesarten
 
-* **Lesart (Z 1 und Z 2 des § 8 Abs 1 als Alternativen):** Der Wortlaut „wenn 1. … 2. …“ wird als Alternative gelesen: die
-  Genehmigung ist zu erteilen, wenn Z 1 oder Z 2 vorliegt. Das Modell trägt das im Ergebnistyp (`abs1`).
-* **Lesart (Antragsfrist „binnen einem Monat“):** Die Frist endet am gleichen Tag des Folgemonats (`Datum.plusMonate`); ob bei
-  einem kürzeren Monat der letzte Tag des Monats gilt, ist eine Zählweise-Annahme, nicht geprüft. Die Verschiebung nach § 33
-  Abs 2 AVG ist als Lesart geführt (`rechtzeitigMitOderOhneVerschiebung` liefert `offen` dazwischen).
-* **Lesart (Familienausnahme):** „übertragen werden“ bezieht sich nur auf die Übertragung des Eigentums (Z 5 zählt nur die
-  Übertragung auf); das Modell führt Übertragung als `eigentum` und schließt die Verpachtung aus.
+* **Lesart (Z 1 und Z 2 des § 8 Abs 1 als Alternativen):** „wenn 1. … 2. …“ wird als Alternative gelesen (`abs1`).
+* **Offen gelassen (§ 8 Abs 1 Z 1, zwei Interessen):** „dem … Bauernstandes oder dem … Grundbesitzes nicht widerspricht“
+  kann heißen, dass eines von beiden nicht widersprochen sein muss, oder keines. Das Modell rechnet beide und gibt bei
+  Abweichung `offen` (`beispiel_zwei_interessen`).
+* **Lesart (Familienausnahme):** „übertragen werden“ erfasst die Übertragung des Eigentums, nicht die Verpachtung. Für
+  Fruchtnießung, Bauwerk auf fremdem Grund und sonstige Überlassung bleibt die Ausnahme `offen`.
+* **Lesart (Antragsfrist „binnen einem Monat“):** Die Frist endet am gleichen Tag des Folgemonats (`Datum.plusMonate`, bei
+  kürzerem Monat an dessen letztem Tag). Ob das Ende an einem freien Tag nach § 33 Abs 2 AVG auf den nächsten Werktag
+  rückt, bleibt offen (`rechtzeitigMitOderOhneVerschiebung`).
 
 ## Nicht modelliert
 
-* § 2 und § 3 (Geltungsbereich, Katastralgemeinden, Verordnung nach § 3 Abs 2): Eingabe `landForstlich`; die Ausnahme der
-  Katastralgemeinden ist nicht geprüft.
-* § 5 Abs 1 Z 1 bis 3 und Z 5 (Baurecht, Überlassung mit Beeinträchtigung): als Tatbestand vereinfacht (Z 3 ist die
-  Einräumung des Rechts, auf fremdem Grund zu bauen, nicht modelliert).
-* § 6 Abs 1 Z 1 bis 4 (öffentliche Verwaltung, Bodenreform, Liegenschaftsteilung): Eingaben, nicht als Ausnahme gerechnet.
-* § 6 Abs 2 (Bestätigung der Behörde) und § 6 Abs 3 (Urkunden): nicht modelliert.
+* § 2 und § 3 (Begriffe, Katastralgemeinden, Verordnung): Eingaben `landForstlich` und `imGeltungsbereich`.
+* § 6 Abs 1 Z 1, 2 und 4: nur als Tatsachen; § 6 Abs 2 und 3 (Bestätigung der Behörde, Antrag): nicht modelliert.
 * § 7 Abs 2 und 3 (Inhalt des Antrags, Bewirtschaftungskonzept): nicht modelliert.
-* § 8 Abs 1 Z 1 und Z 2 (Begriff Landwirt, ‚allgemeines Interesse‘, ‚wirtschaftlich gesunder Grundbesitz‘): Wertungen,
-  deren Inhalt nicht aus dem Text folgt; die Beurteilung ist Eingabe.
-* § 8 Abs 2 und Abs 3 (Beispiele für ordnungsgemäße Bewirtschaftung, zweijährige Tätigkeit): nicht modelliert.
-* § 8 Abs 4 Z 1 bis 4 (Zusicherung, Dauer 10 Jahre, Erklärung des Pächters) als Eingabe `pachtZusicherung`.
-* § 8a (Kundmachungsverfahren): nicht gelesen; Z 2 hängt davon ab und ist als Eingabe geführt.
+* § 8 Abs 1 (Begriff Landwirt, allgemeine Interessen, Glaubhaftmachung): Wertungen.
+* § 8 Abs 2 und 3 (Vermutungen ordnungsgemäßer Bewirtschaftung): nicht modelliert. Abs 4 nennt auch diese Absätze als
+  nicht vorliegend; das Modell verlangt für Abs 4 nur die Merkmale des Abs 4.
+* § 8a (Kundmachungsverfahren), §§ 9 ff.: nicht gelesen. Ob eine Genehmigung an anderer Stelle zu versagen ist, weiß das
+  Modell nicht.
+* Übergangs- und Inkrafttretensbestimmungen: nicht geprüft; das Modell gilt für die genannte Fassung und sagt nichts über
+  ältere Rechtsgeschäfte.
 -/
--- Modultabelle: §§ 5 bis 8 StGVG (Pacht, Familien- und Kleinflächenausnahme, Voraussetzungen) | `beispiel_pacht_grenzen`, `beispiel_gesamtausmass_grenze`, `abs4_offen_bei_offen`
+-- Modultabelle: §§ 5 bis 8 StGVG (Genehmigungspflicht, Ausnahmen, Voraussetzungen) | `verpachtung_pflicht_gdw`, `pachtfall_traegt`, `genehmigung_nicht_geregelt`
 
 namespace AustrianLawLean.StmkGVG.Genehmigung
 
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Lesarten (zusammen)
 open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 
-/-- Art des Rechtsgeschäfts (§ 5 Abs 1): Eigentum (Z 1), Fruchtnießung (Z 2), Verpachtung (Z 4), sonstige Überlassung (Z 5). -/
+/-- Art des Rechtsgeschäfts (§ 5 Abs 1 Z 1 bis 5). -/
 inductive Art where
-  /-- § 5 Abs 1 Z 1: die Übertragung des Eigentums. -/
+  /-- Z 1: die Übertragung des Eigentums. -/
   | eigentum
-  /-- § 5 Abs 1 Z 2: die Einräumung des Fruchtnießungsrechtes. -/
-  | fruchtnuss
-  /-- § 5 Abs 1 Z 4: die Verpachtung. -/
+  /-- Z 2: die Einräumung des Fruchtnießungsrechtes. -/
+  | fruchtniessung
+  /-- Z 3: Recht oder Zustimmung, auf fremdem Grund ein Bauwerk zu errichten. -/
+  | bauwerk
+  /-- Z 4: die Verpachtung. -/
   | verpachtung
-  /-- § 5 Abs 1 Z 5: jede sonstige Überlassung zu einer Nutzung, die die land- und forstwirtschaftliche Nutzung beeinträchtigt. -/
+  /-- Z 5: jede sonstige Überlassung. -/
   | sonstige
   deriving DecidableEq, Repr
 
-/-- Verhältnis zwischen Veräußerer und Erwerber für die Familienausnahme (§ 6 Abs 1 Z 5). -/
+/-- Dauer einer Pacht: befristet in vollen Jahren und restlichen Tagen, oder unbefristet. -/
+inductive Pachtdauer where
+  /-- Befristet: volle Jahre und zusätzliche Tage. -/
+  | befristet (jahre tage : Nat)
+  /-- Auf unbestimmte Zeit. -/
+  | unbefristet
+  deriving DecidableEq, Repr
+
+/-- „mehr als 20 Jahre“ (§ 5 Abs 1 Z 4). Bei unbefristeter Pacht sagt der Text nicht, wie zu rechnen ist. -/
+def Pachtdauer.mehrAls20Jahre : Pachtdauer → Wertung
+  | .befristet j t => ofBool (decide (j > 20) || (decide (j = 20) && decide (t > 0)))
+  | .unbefristet => offen
+
+/-- Verhältnis zwischen Veräußerer und Erwerber (§ 6 Abs 1 Z 5). -/
 inductive Verhaeltnis where
-  /-- Ehegatten, Lebensgefährtinnen oder Lebensgefährten, eingetragene Partnerinnen oder Partner (lit a). -/
+  /-- lit a: Ehegatten, Lebensgefährten, eingetragene Partner. -/
   | ehePartner
-  /-- Verwandte in gerader Linie und die in lit b genannten Personen. -/
+  /-- lit b: Verwandte in gerader Linie und die dort genannten Personen. -/
   | geradeLinie
-  /-- Verwandte zweiten und dritten Grades in der Seitenlinie (lit c). -/
+  /-- lit c: Verwandte zweiten und dritten Grades in der Seitenlinie. -/
   | seitenlinie
-  /-- Kein Verhältnis dieser Art. -/
+  /-- Kein solches Verhältnis. -/
   | keines
   deriving DecidableEq, Repr
 
-/-- Das Rechtsgeschäft mit den Tatsachen, die §§ 5 und 6 verwenden. Alle Felder sind Pflichtfelder ohne Voreinstellung. -/
+/-- Das Rechtsgeschäft nach §§ 5 und 6. -/
 structure Geschaeft where
-  /-- Art des Rechtsgeschäfts (§ 5 Abs 1). -/
+  /-- Art (§ 5 Abs 1). -/
   art : Art
-  /-- Ausmaß des Grundstücks in Quadratmetern, bei mehreren Pachtverträgen im räumlichen Zusammenhang einschließlich (§ 5 Abs 2). -/
+  /-- Ausmaß in Quadratmetern, bei mehreren zusammenhängenden Pachtverträgen zusammen (§ 5 Abs 2). -/
   flaecheM2 : Nat
-  /-- Dauer der Pacht in Monaten (§ 5 Abs 1 Z 4: mehr als 20 Jahre; Monate, damit die Grenze genau liegt). -/
-  pachtdauerMonate : Nat
-  /-- Land- oder forstwirtschaftliches Grundstück (Tatsache, § 2). -/
+  /-- Pachtdauer (§ 5 Abs 1 Z 4). -/
+  pachtdauer : Pachtdauer
+  /-- Land- oder forstwirtschaftliches Grundstück (§ 2). -/
   landForstlich : Bool
-  /-- Verhältnis zwischen den Vertragsparteien (§ 6 Abs 1 Z 5). -/
+  /-- Abschnitt anwendbar, insbesondere keine ausgenommene Katastralgemeinde (§ 3). -/
+  imGeltungsbereich : Bool
+  /-- § 5 Abs 1 Z 5: die Nutzung beeinträchtigt die land- und forstwirtschaftliche Nutzung oder schließt sie aus. -/
+  nutzungBeeintraechtigt : Wertung
+  /-- § 6 Abs 1 Z 1: für Zwecke der öffentlichen Verwaltung oder des öffentlichen Verkehrs bestimmt. -/
+  verwaltungOderVerkehr : Bool
+  /-- § 6 Abs 1 Z 2: Bodenreform, vor der Agrarbezirksbehörde abgeschlossen oder durch sie genehmigt. -/
+  bodenreform : Bool
+  /-- § 6 Abs 1 Z 4: Übertragung nach dem Verfahren der §§ 13 oder 15 bis 22 Liegenschaftsteilungsgesetz. -/
+  trennstueckOderAnlage : Bool
+  /-- Verhältnis der Parteien (§ 6 Abs 1 Z 5). -/
   verhaeltnis : Verhaeltnis
-  /-- Flächen der letzten sieben Jahre, die unmittelbar angrenzend von derselben Käuferin oder demselben Käufer erworben wurden
-      (§ 6 Abs 1 Z 7 zweiter Satz), in Quadratmetern. -/
+  /-- Unmittelbar angrenzende Vorerwerbe derselben Käuferin in den letzten sieben Jahren, in Quadratmetern (§ 6 Abs 1 Z 7). -/
   vorerwerbeM2 : Nat
 
-/-- Genehmigungspflicht nach § 5 Abs 1 (Tatbestand, nur aus Tatsachen). Bei der Verpachtung (Z 4) braucht es mehr als
-    2 ha (20 000 m²) und mehr als 20 Jahre (240 Monate). -/
-def genehmigungspflichtTatbestand (g : Geschaeft) : Bool :=
-  g.landForstlich && match g.art with
-    | .eigentum => true
-    | .fruchtnuss => true
-    | .verpachtung => decide (g.flaecheM2 > 20000) && decide (g.pachtdauerMonate > 240)
-    | .sonstige => true
+/-- Tatbestand des § 5 Abs 1. -/
+def genehmigungspflichtTatbestand (g : Geschaeft) : Wertung :=
+  und (ofBool (g.landForstlich && g.imGeltungsbereich)) <| match g.art with
+    | .eigentum | .fruchtniessung | .bauwerk => ja
+    | .verpachtung => und (ofBool (decide (g.flaecheM2 > 20000))) g.pachtdauer.mehrAls20Jahre
+    | .sonstige => g.nutzungBeeintraechtigt
 
-/-- Die Familienausnahme nach § 6 Abs 1 Z 5: nur bei einer Übertragung des Eigentums zwischen den genannten Personen. -/
-def familienausnahme (g : Geschaeft) : Bool :=
-  (g.art == .eigentum) && (g.verhaeltnis != .keines)
+/-- Familienausnahme (§ 6 Abs 1 Z 5 „übertragen werden“): beim Eigentum ja, bei der Verpachtung nein (Lesart), sonst offen. -/
+def familienausnahme (g : Geschaeft) : Wertung :=
+  if g.verhaeltnis = .keines then nein else match g.art with
+    | .eigentum => ja
+    | .verpachtung => nein
+    | _ => offen
 
-/-- Die Kleinflächenausnahme nach § 6 Abs 1 Z 7: das Gesamtausmaß (Grundstück und angrenzende Vorerwerbe) bis
-    einschließlich 3 000 m². -/
+/-- § 6 Abs 1 Z 7: Gesamtausmaß bis einschließlich 3 000 m². -/
 def kleinflaechenausnahme (g : Geschaeft) : Bool :=
   decide (g.flaecheM2 + g.vorerwerbeM2 ≤ 3000)
 
-/-- Genehmigungspflicht nach § 5 abzüglich der Ausnahmen des § 6 Abs 1 Z 5 und Z 7 (nur Tatsachen). -/
-def genehmigungspflicht (g : Geschaeft) : Bool :=
-  genehmigungspflichtTatbestand g && !familienausnahme g && !kleinflaechenausnahme g
+/-- Die aus Tatsachen entschiedenen Fälle des § 6 Abs 1 (Z 1, 2, 4, 7). -/
+def freistellung (g : Geschaeft) : Bool :=
+  g.verwaltungOderVerkehr || g.bodenreform || g.trennstueckOderAnlage || kleinflaechenausnahme g
 
-/-- Wesentliche Bedeutung für den Betrieb des Pächters (§ 8 Abs 5): mindestens 2 ha und mehr als ein Drittel der
-    landwirtschaftlichen Flächen des Betriebs (ohne Almflächen). `3 * g > b` heißt „mehr als ein Drittel“. -/
+/-- Genehmigungspflicht: Tatbestand des § 5 ohne die Ausnahmen des § 6 Abs 1. -/
+def genehmigungspflicht (g : Geschaeft) : Wertung :=
+  und (genehmigungspflichtTatbestand g) (und (nicht (familienausnahme g)) (ofBool (!freistellung g)))
+
+/-- Wesentliche Bedeutung (§ 8 Abs 5): mindestens 2 ha und mehr als ein Drittel der zuletzt bewirtschafteten
+    landwirtschaftlichen Flächen ohne Almflächen. -/
 def wesentlich (grundstueckM2 betriebM2 : Nat) : Bool :=
   decide (grundstueckM2 ≥ 20000) && decide (3 * grundstueckM2 > betriebM2)
 
-/-- Die Wertungen der Genehmigung nach § 8 Abs 1 und Abs 4. Jede Wertung steht für ein Merkmal; Voreinstellung nur `offen`. -/
+/-- Die Merkmale nach § 8 Abs 1 und Abs 4. -/
 structure Pruefung where
-  /-- § 8 Abs 1 Z 1: die Erwerberin oder der Erwerber ist Landwirtin oder Landwirt (Begriff nicht modelliert). -/
+  /-- § 8 Abs 1 Z 1: die Erwerberin ist Landwirtin. -/
   landwirt : Wertung := offen
-  /-- § 8 Abs 1 Z 1: ordnungsgemäße Bewirtschaftung ist glaubhaft gemacht. -/
+  /-- § 8 Abs 1: die ordnungsgemäße Bewirtschaftung ist glaubhaft gemacht. -/
   ordnungsgemaess : Wertung := offen
-  /-- § 8 Abs 1 Z 1 und Z 2: das Rechtsgeschäft widerspricht dem allgemeinen Interesse am Bauernstand bzw. am gesunden Grundbesitz nicht. -/
-  keinWiderspruch : Wertung := offen
-  /-- § 8 Abs 1 Z 1 zweiter Halbsatz: ein geeigneter Landwirt tritt im Kundmachungsverfahren auf (§ 8a Abs 3, nicht gelesen). -/
-  geeigneterLandwirtAufgetreten : Wertung := offen
-  /-- § 8 Abs 1 Z 2: im Kundmachungsverfahren meldet sich keine Landwirtin und kein Landwirt (§ 8a, nicht gelesen). -/
+  /-- § 8 Abs 1 Z 1: kein Widerspruch zum allgemeinen Interesse am leistungsfähigen Bauernstand. -/
+  bauernstandNichtWidersprochen : Wertung := offen
+  /-- § 8 Abs 1 Z 1 und Z 2: kein Widerspruch zum allgemeinen Interesse am wirtschaftlich gesunden Grundbesitz. -/
+  grundbesitzNichtWidersprochen : Wertung := offen
+  /-- § 8 Abs 1 Z 2: im Kundmachungsverfahren meldet sich keine Landwirtin und kein Landwirt. -/
   keinLandwirtMeldet : Wertung := offen
-  /-- § 8 Abs 4: die Grundstücke wurden in den letzten 10 Jahren in Pacht bewirtschaftet, und die Erwerberin oder der Erwerber
-      sichert die Bewirtschaftung für mindestens 10 Jahre schriftlich zu (zusammengefasst als Eingabe). -/
-  pachtZusicherung : Wertung := offen
+  /-- § 8 Abs 4: in den letzten 10 Jahren im Rahmen desselben Betriebs in Pacht bewirtschaftet. -/
+  zehnJahrePacht : Wertung := offen
+  /-- § 8 Abs 4 und 5: Fläche der Grundstücke in Quadratmetern. -/
+  pachtflaecheM2 : Nat
+  /-- § 8 Abs 5: zuletzt bewirtschaftete landwirtschaftliche Flächen des Pächterbetriebs ohne Almflächen. -/
+  betriebM2 : Nat
+  /-- § 8 Abs 4: verbindliche schriftliche Zusicherung der Weiterbewirtschaftung unter Nennung der wesentlichen Vertragspunkte. -/
+  zusicherung : Wertung := offen
+  /-- § 8 Abs 4: zugesicherte Dauer in vollen Jahren. -/
+  zusicherungJahre : Nat
+  /-- § 8 Abs 4: die Pächterin erklärt, die Grundstücke auch künftig in Pacht zu bewirtschaften. -/
+  paechterErklaert : Wertung := offen
 
-/-- Voraussetzungen nach § 8 Abs 1 Z 1: Landwirt, ordnungsgemäß bewirtschaftet und nicht widersprechend; der Widerspruch
-    ist nach dem zweiten Halbsatz „jedenfalls“ anzunehmen, wenn die Erwerberin keine Landwirtin ist und ein geeigneter
-    Landwirt auftritt. -/
+/-- § 8 Abs 1 Z 1, mit beiden Lesarten der zwei Interessen (`offen`, wenn sie abweichen). -/
 def abs1Z1 (p : Pruefung) : Wertung :=
-  und (und p.landwirt p.ordnungsgemaess)
-    (nicht (oder (und (nicht p.landwirt) p.geeigneterLandwirtAufgetreten) (nicht p.keinWiderspruch)))
+  zusammen
+    (und (und p.landwirt p.ordnungsgemaess) (oder p.bauernstandNichtWidersprochen p.grundbesitzNichtWidersprochen))
+    (und (und p.landwirt p.ordnungsgemaess) (und p.bauernstandNichtWidersprochen p.grundbesitzNichtWidersprochen))
 
-/-- Voraussetzungen nach § 8 Abs 1 Z 2: keine Landwirtin und kein Landwirt meldet sich, kein Widerspruch, ordnungsgemäß. -/
+/-- § 8 Abs 1 Z 2. -/
 def abs1Z2 (p : Pruefung) : Wertung :=
-  und (und p.keinLandwirtMeldet p.keinWiderspruch) p.ordnungsgemaess
+  und (und p.keinLandwirtMeldet p.grundbesitzNichtWidersprochen) p.ordnungsgemaess
 
-/-- § 8 Abs 1: die Genehmigung ist zu erteilen, wenn Z 1 oder Z 2 vorliegt (Lesart: Alternative). -/
+/-- § 8 Abs 1 (Lesart: Z 1 oder Z 2). -/
 def abs1 (p : Pruefung) : Wertung :=
   oder (abs1Z1 p) (abs1Z2 p)
 
-/-- § 8 Abs 4: „Liegen die Voraussetzungen des Abs. 1 … nicht vor“, ist dennoch zu genehmigen, wenn die Pachtzusicherung
-    gegeben ist. Die Ausnahme greift nur bei `nein` des Abs 1 (nicht bei `offen`). -/
-def abs4 (p : Pruefung) : Wertung :=
-  und (nicht (abs1 p)) p.pachtZusicherung
+/-- Die Merkmale des § 8 Abs 4 mit Abs 5. -/
+def pachtfall (p : Pruefung) : Wertung :=
+  und (und (und (und p.zehnJahrePacht (ofBool (wesentlich p.pachtflaecheM2 p.betriebM2))) p.zusicherung)
+    (ofBool (decide (p.zusicherungJahre ≥ 10)))) p.paechterErklaert
 
-/-- Die Genehmigung nach § 8 insgesamt (Abs 1 oder die Ausnahme des Abs 4). -/
-def genehmigung (p : Pruefung) : Wertung :=
-  oder (abs1 p) (abs4 p)
+/-- Ob nach § 8 zu genehmigen ist. Die Bestimmung nennt nur Gründe für die Genehmigung: liegt keiner vor, ist das Ergebnis
+    `none` (nicht geregelt), nicht „zu versagen“. -/
+def genehmigung (p : Pruefung) : Option Wertung :=
+  match oder (abs1 p) (pachtfall p) with
+  | .ja => some ja
+  | .offen => some offen
+  | .nein => none
 
-/-! ## Sätze -/
-
-/-- Die Pachtpflicht verlangt beides: mehr als 2 ha und mehr als 20 Jahre. -/
-theorem verpachtung_braucht_beides (g : Geschaeft) (h : g.art = .verpachtung) (hf : g.flaecheM2 ≤ 20000) :
-    genehmigungspflichtTatbestand g = false := by
-  simp only [genehmigungspflichtTatbestand, h]
-  have : decide (g.flaecheM2 > 20000) = false := by simp; omega
-  simp [this]
-
-/-- Eine Übertragung zwischen Ehegatten ist nie Verpachtung und kann nur über die Familienausnahme frei sein. -/
-theorem familienausnahme_nur_eigentum (g : Geschaeft) (h : g.art ≠ .eigentum) : familienausnahme g = false := by
-  simp [familienausnahme, h]
-
-/-- Die Ausnahmen nach § 6 schließen die Genehmigungspflicht aus. -/
-theorem ausnahme_schliesst_pflicht_aus (g : Geschaeft) (h : familienausnahme g = true) :
-    genehmigungspflicht g = false := by
-  simp [genehmigungspflicht, h]
-
-/-- Die Pachtausnahme nach § 8 Abs 4 greift nur, wenn Abs 1 nicht vorliegt: bei offenem Abs 1 bleibt sie offen. -/
-theorem abs4_offen_bei_offen (p : Pruefung) (h : abs1 p = offen) (hz : p.pachtZusicherung = ja) :
-    abs4 p = offen := by
-  simp only [abs4, h, hz, nicht, und]
-
-/-- Die Frist des § 7 Abs 1 („binnen einem Monat ab Vertragsabschluss“): der Tag im Folgemonat (Lesart, Zählweise als Annahme),
-    mit dem Fristende nach § 33 Abs 2 AVG als offener Bereich (`Grundlagen.Fristende`). -/
+/-- Antragsfrist des § 7 Abs 1 (Zählweise und Verschiebung: siehe Lesarten im Dateikopf). -/
 def antragsfrist (vertrag eingang : Datum) : Wertung :=
   rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate vertrag 1) eingang
 
-/-- Vertrag am 10. März 2027: der rechnerische Tag 10. April 2027 ist ein Samstag, Antrag am Freitag, 9. April, ist rechtzeitig. -/
-theorem beispiel_antrag_freitag :
-    antragsfrist { jahr := 2027, monat := 3, tag := 10 } { jahr := 2027, monat := 4, tag := 9 } = ja := by decide
+/-! ## Sätze -/
 
-/-- Derselbe Vertrag, Antrag am Sonntag, 11. April 2027: zwischen rechnerischem Tag und Verschiebung offen. -/
-theorem beispiel_antrag_sonntag :
-    antragsfrist { jahr := 2027, monat := 3, tag := 10 } { jahr := 2027, monat := 4, tag := 11 } = offen := by decide
+/-- **Pacht:** genau dann nach dem Tatbestand genehmigungspflichtig, wenn alle vier Voraussetzungen vorliegen. -/
+theorem verpachtung_pflicht_gdw (g : Geschaeft) (h : g.art = .verpachtung) :
+    genehmigungspflichtTatbestand g = ja ↔
+      g.landForstlich = true ∧ g.imGeltungsbereich = true ∧ 20000 < g.flaecheM2 ∧ g.pachtdauer.mehrAls20Jahre = ja := by
+  unfold genehmigungspflichtTatbestand
+  rw [h]
+  dsimp only
+  cases g.landForstlich <;> cases g.imGeltungsbereich <;> cases g.pachtdauer.mehrAls20Jahre <;>
+    by_cases hf : 20000 < g.flaecheM2 <;> simp [und, ofBool, hf]
 
-/-- Antrag am 13. April 2027: nach dem verschobenen Ende nicht mehr rechtzeitig. -/
-theorem beispiel_antrag_zu_spaet :
-    antragsfrist { jahr := 2027, monat := 3, tag := 10 } { jahr := 2027, monat := 4, tag := 13 } = nein := by decide
+/-- Die aus Tatsachen entschiedenen Ausnahmen schließen die Pflicht aus. -/
+theorem freistellung_schliesst_pflicht_aus (g : Geschaeft) (h : freistellung g = true) : genehmigungspflicht g = nein := by
+  unfold genehmigungspflicht
+  rw [h]
+  cases genehmigungspflichtTatbestand g <;> cases familienausnahme g <;> rfl
 
-/-- Ist Abs 1 erfüllt, genügt das für die Genehmigung. -/
-theorem abs1_genuegt (p : Pruefung) (h : abs1 p = ja) : genehmigung p = ja := by
-  simp only [genehmigung, h, oder]
+/-- Sind die Merkmale des § 8 Abs 4 festgestellt, ist zu genehmigen, was immer zu Abs 1 gilt. -/
+theorem pachtfall_traegt (p : Pruefung) (h : pachtfall p = ja) : genehmigung p = some ja := by
+  unfold genehmigung
+  rw [h]
+  cases abs1 p <;> rfl
+
+/-- Weder Abs 1 noch Abs 4: keine Aussage. -/
+theorem genehmigung_nicht_geregelt (p : Pruefung) (h1 : abs1 p = nein) (h4 : pachtfall p = nein) :
+    genehmigung p = none := by
+  unfold genehmigung
+  rw [h1, h4]
+  rfl
+
+/-- Wer nicht Landwirt ist, erfüllt Z 1 nicht. -/
+theorem z1_ohne_landwirt_nein (p : Pruefung) (h : p.landwirt = nein) : abs1Z1 p = nein := by
+  unfold abs1Z1
+  rw [h]
+  rfl
 
 /-! ## Nicht-Leerheit: Beispiele auf beiden Seiten -/
 
-/-- Ein Grundstück ohne Ausnahme: Eigentumsübertragung zwischen Fremden, 6 000 m², Vorerwerb 0. -/
+/-- Eigentum an 6 000 m² zwischen Fremden. -/
 def beispielKauf : Geschaeft :=
-  { art := .eigentum, flaecheM2 := 6000, pachtdauerMonate := 0, landForstlich := true, verhaeltnis := .keines,
-    vorerwerbeM2 := 0 }
+  { art := .eigentum, flaecheM2 := 6000, pachtdauer := .befristet 0 0, landForstlich := true, imGeltungsbereich := true,
+    nutzungBeeintraechtigt := nein, verwaltungOderVerkehr := false, bodenreform := false, trennstueckOderAnlage := false,
+    verhaeltnis := .keines, vorerwerbeM2 := 0 }
 
-/-- Übertragung an ein Kind (gerade Linie): Familienausnahme, keine Genehmigungspflicht. -/
+/-- Übertragung an ein Kind. -/
 def beispielKind : Geschaeft := { beispielKauf with verhaeltnis := .geradeLinie }
 
-/-- Verpachtung unter Verwandten: Familienausnahme gilt nicht, die Pacht bleibt genehmigungspflichtig. -/
+/-- Pacht unter Verwandten über 3 ha und 20 Jahre und einen Tag. -/
 def beispielVerpachtungVerwandt : Geschaeft :=
-  { beispielKauf with art := .verpachtung, flaecheM2 := 30000, pachtdauerMonate := 241, verhaeltnis := .geradeLinie }
+  { beispielKauf with art := .verpachtung, flaecheM2 := 30000, pachtdauer := .befristet 20 1, verhaeltnis := .geradeLinie }
 
-/-- Gesamtausmaß genau 3 000 m² (Grundstück 2 000 m², Vorerwerb 1 000 m²): Kleinflächenausnahme. -/
-def beispielKlein : Geschaeft := { beispielKauf with flaecheM2 := 2000, vorerwerbeM2 := 1000 }
-
-/-- Gesamtausmaß 3 001 m²: keine Kleinflächenausnahme. -/
-def beispielKlein1 : Geschaeft := { beispielKauf with flaecheM2 := 2000, vorerwerbeM2 := 1001 }
-
-/-- Eine Vorlage mit allen Wertungen `nein`, außer der Landwirtin oder dem Landwirt (ja). -/
-def muster : Pruefung :=
-  { landwirt := ja, ordnungsgemaess := ja, keinWiderspruch := ja, geeigneterLandwirtAufgetreten := nein,
-    keinLandwirtMeldet := nein, pachtZusicherung := nein }
-
-/-- Beispiel für die Pachtverhältnisse: 20 000 m² genau und 240 Monate genau: keine Pflicht. -/
+/-- Pacht über genau 2 ha für genau 20 Jahre. -/
 def beispielPachtGrenze : Geschaeft :=
-  { beispielKauf with art := .verpachtung, flaecheM2 := 20000, pachtdauerMonate := 240 }
+  { beispielKauf with art := .verpachtung, flaecheM2 := 20000, pachtdauer := .befristet 20 0 }
 
 theorem beispiel_pacht_grenzen :
-    genehmigungspflichtTatbestand beispielPachtGrenze = false ∧
-    genehmigungspflichtTatbestand { beispielPachtGrenze with flaecheM2 := 20001 } = false ∧
-    genehmigungspflichtTatbestand { beispielPachtGrenze with pachtdauerMonate := 241, flaecheM2 := 20001 } = true := by
+    genehmigungspflicht beispielPachtGrenze = nein ∧
+    genehmigungspflicht { beispielPachtGrenze with flaecheM2 := 20001 } = nein ∧
+    genehmigungspflicht { beispielPachtGrenze with pachtdauer := .befristet 20 1 } = nein ∧
+    genehmigungspflicht { beispielPachtGrenze with pachtdauer := .befristet 20 1, flaecheM2 := 20001 } = ja ∧
+    genehmigungspflicht { beispielPachtGrenze with pachtdauer := .unbefristet, flaecheM2 := 20001 } = offen := by
   decide
 
-theorem beispiel_verpachtung_familie :
-    genehmigungspflicht beispielVerpachtungVerwandt = true := by decide
+theorem beispiel_verpachtung_familie : genehmigungspflicht beispielVerpachtungVerwandt = ja := by decide
 
+theorem beispiel_kind_frei : genehmigungspflicht beispielKind = nein := by decide
+
+/-- Fruchtnießung für ein Kind: ob das ein „Übertragen“ ist, bleibt offen. -/
+theorem beispiel_kind_fruchtniessung : genehmigungspflicht { beispielKind with art := .fruchtniessung } = offen := by decide
+
+/-- 3 000 m² Gesamtausmaß sind frei, 3 001 m² nicht. -/
 theorem beispiel_gesamtausmass_grenze :
-    kleinflaechenausnahme beispielKlein = true ∧ kleinflaechenausnahme beispielKlein1 = false := by decide
+    genehmigungspflicht { beispielKauf with flaecheM2 := 2000, vorerwerbeM2 := 1000 } = nein ∧
+    genehmigungspflicht { beispielKauf with flaecheM2 := 2000, vorerwerbeM2 := 1001 } = ja := by decide
 
-theorem beispiel_kind_frei : genehmigungspflicht beispielKind = false := by decide
+/-- Genau 2 ha genügen für die wesentliche Bedeutung, genau ein Drittel nicht. -/
+theorem beispiel_wesentlich :
+    wesentlich 20000 59999 = true ∧ wesentlich 19999 30000 = false ∧ wesentlich 20000 60000 = false := by decide
 
-theorem beispiel_wesentlich_drittel :
-    wesentlich 20000 60000 = false ∧ wesentlich 20001 60000 = true := by decide
+/-- Eine Landwirtin, die die Merkmale der Z 1 erfüllt; kein Pachtfall. -/
+def muster : Pruefung :=
+  { landwirt := ja, ordnungsgemaess := ja, bauernstandNichtWidersprochen := ja, grundbesitzNichtWidersprochen := ja,
+    keinLandwirtMeldet := nein, zehnJahrePacht := nein, pachtflaecheM2 := 30000, betriebM2 := 60000, zusicherung := ja,
+    zusicherungJahre := 10, paechterErklaert := ja }
 
-/-- Eine Erwerberin, die Landwirtin ist und alle Voraussetzungen erfüllt: Genehmigung erteilt. -/
-theorem beispiel_abs1_erteilt : genehmigung muster = ja := by decide
+/-- Ohne Landwirtin, mit allen Merkmalen des § 8 Abs 4. -/
+def pachtVorlage : Pruefung := { muster with landwirt := nein, zehnJahrePacht := ja }
 
-/-- Dieselbe Vorlage, aber die Landwirtin ist offen: die Genehmigung bleibt offen. -/
-theorem beispiel_landwirt_offen : genehmigung { muster with landwirt := offen } = offen := by decide
+theorem beispiel_abs1_erteilt : genehmigung muster = some ja := by decide
 
-/-- Ohne Landwirtin, aber mit einem geeigneten Landwirt im Verfahren: Widerspruch, Abs 1 Z 1 scheitert. -/
-theorem beispiel_geeigneter_landwirt : abs1Z1 { muster with landwirt := nein, geeigneterLandwirtAufgetreten := ja } = nein := by
-  decide
+theorem beispiel_landwirt_offen : genehmigung { muster with landwirt := offen } = some offen := by decide
 
-/-- Eine Vorlage ohne Landwirtin mit Pachtzusicherung: der Fall des § 8 Abs 4. -/
-def pachtVorlage : Pruefung := { muster with landwirt := nein, pachtZusicherung := ja }
+/-- Widerspruch nur zum Bauernstand-Interesse: die beiden Lesarten gehen auseinander. -/
+theorem beispiel_zwei_interessen : abs1Z1 { muster with bauernstandNichtWidersprochen := nein } = offen := by decide
 
-/-- Pachtausnahme: ohne Landwirtin, aber mit Zusicherung, greift § 8 Abs 4. -/
-theorem beispiel_pachtausnahme : genehmigung pachtVorlage = ja := by decide
+theorem beispiel_pachtausnahme : genehmigung pachtVorlage = some ja := pachtfall_traegt _ (by decide)
+
+/-- Neun Jahre Zusicherung genügen nicht; dann sagt § 8 nichts. -/
+theorem beispiel_nicht_geregelt : genehmigung { pachtVorlage with zusicherungJahre := 9 } = none :=
+  genehmigung_nicht_geregelt _ (by decide) (by decide)
+
+/-- Vertrag am 10. März 2027: der 10. April ist ein Samstag, ein Antrag am Freitag ist rechtzeitig. -/
+theorem beispiel_antrag_freitag :
+    antragsfrist { jahr := 2027, monat := 3, tag := 10 } { jahr := 2027, monat := 4, tag := 9 } = ja := by decide
+
+/-- Am Sonntag, 11. April: offen. -/
+theorem beispiel_antrag_sonntag :
+    antragsfrist { jahr := 2027, monat := 3, tag := 10 } { jahr := 2027, monat := 4, tag := 11 } = offen := by decide
+
+/-- Am 13. April: zu spät. -/
+theorem beispiel_antrag_zu_spaet :
+    antragsfrist { jahr := 2027, monat := 3, tag := 10 } { jahr := 2027, monat := 4, tag := 13 } = nein := by decide
 
 end AustrianLawLean.StmkGVG.Genehmigung

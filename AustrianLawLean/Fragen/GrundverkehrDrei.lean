@@ -18,60 +18,65 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.SbgGVG.Genehmigung in
 /-- **Frage:** Ich übertrage meinem Ehemann einen landwirtschaftlichen Acker von 6 000 m² (Salzburg). Brauche ich dafür die
     Zustimmung der Grundverkehrsbehörde?
-    **Antwort:** Nein, zwischen Ehegatten (§ 7 Abs 2 Z 1 lit a S.GVG) ist keine Zustimmung nötig. -/
-theorem frage_sbg_ehegatten : zustimmungspflicht beispielEhegatten = false := by decide
+    **Antwort:** Nein, zwischen Ehegatten ist keine Zustimmung nötig (§ 7 Abs 2 Z 1 lit a S.GVG). -/
+theorem frage_sbg_ehegatten : zustimmungspflicht beispielEhegatten = nein := by decide
 
 open AustrianLawLean.SbgGVG.Genehmigung in
-/-- **Frage:** Ich verpachte eine Bestandfläche von 5 000 m² ohne Gebäude an einen Fremden (Salzburg). Ist dafür die Zustimmung nötig?
-    **Antwort:** Nein. Die Bestandgabe von Nutzungsrechten braucht die Zustimmung erst über 0,5 ha oder bei Gebäuden (§ 7 Abs 1 Z 4). Bei 5 001 m² ist sie nötig. -/
-theorem frage_sbg_flaeche : zustimmungspflicht beispielBestandGrenzeUnten = false ∧
-    zustimmungspflicht beispielBestandGrenzeOben = true := by decide
+/-- **Frage:** Ich verpachte in Salzburg ein landwirtschaftliches Grundstück von 5 000 m² ohne Gebäude an eine fremde Person,
+    und keine Ausnahme des § 7 Abs 2 greift. Ist dafür die Zustimmung nötig?
+    **Antwort:** Nein. Die Bestandgabe braucht sie erst bei mehr als 0,5 ha oder bei Gebäuden (§ 7 Abs 1 Z 4); bei 5 001 m²
+    ist sie nötig. -/
+theorem frage_sbg_flaeche : zustimmungspflicht beispielBestandGrenzeUnten = nein ∧
+    zustimmungspflicht beispielBestandGrenzeOben = ja := by decide
 
 open AustrianLawLean.SbgGVG.Genehmigung in
-/-- **Frage:** Die Behörde hat über die Zustimmung zu meinem Kauf des Ackers in Salzburg noch nicht entschieden. Ist der Kauf schon wirksam?
-    **Antwort:** Offen. Solange die Behörde die Zustimmung nicht erteilt hat, ist das Geschäft weder wirksam noch unwirksam (§ 7 Abs 1). -/
-theorem frage_sbg_offen : wirksam beispielEigentum offen = offen := by decide
+/-- **Frage:** Ich habe in Salzburg einen Acker gekauft (keine Ausnahme des § 7 Abs 2), und die Zustimmung ist noch nicht
+    erteilt. Ist der Kauf schon voll wirksam?
+    **Antwort:** Nein. Zur vollen Wirksamkeit bedarf er der Zustimmung der Grundverkehrsbehörde (§ 7 Abs 1 S.GVG). -/
+theorem frage_sbg_wirksam : wirksamkeitGehemmt beispielEigentum false = ja := beispiel_gehemmt
 
 open AustrianLawLean.StmkGVG.Genehmigung in
-/-- Pachtvertrag über 3 Hektar für 21 Jahre (Fragenbeispiel). -/
+/-- Pacht über 3 Hektar für 21 Jahre. -/
 def pacht21Jahre : Geschaeft :=
-  { beispielKauf with art := .verpachtung, flaecheM2 := 30000, pachtdauerMonate := 252 }
+  { beispielKauf with art := .verpachtung, flaecheM2 := 30000, pachtdauer := .befristet 21 0 }
 
 open AustrianLawLean.StmkGVG.Genehmigung in
-/-- **Frage:** Ich verpachte in der Steiermark 3 Hektar Ackerland für 21 Jahre. Brauche ich eine Genehmigung?
+/-- **Frage:** Ich verpachte in der Steiermark 3 Hektar Ackerland für 21 Jahre an eine fremde Person. Brauche ich eine
+    Genehmigung? (Angenommen: keine ausgenommene Katastralgemeinde, kein Fall des § 6.)
     **Antwort:** Ja, bei mehr als 2 ha und mehr als 20 Jahren (§ 5 Abs 1 Z 4 StGVG). -/
-theorem frage_stmk_pacht : genehmigungspflichtTatbestand pacht21Jahre = true := by decide
+theorem frage_stmk_pacht : genehmigungspflicht pacht21Jahre = AustrianLawLean.Grundlagen.Wertung.Wertung.ja := by decide
 
 open AustrianLawLean.StmkGVG.Genehmigung in
-/-- **Frage:** Ich verpachte in der Steiermark genau 2 Hektar für genau 20 Jahre. Brauche ich eine Genehmigung?
-    **Antwort:** Nein. „Mehr als“ heißt, dass genau 20 000 m² und genau 240 Monate die Pflicht nicht auslösen (§ 5 Abs 1 Z 4 StGVG). -/
-theorem frage_stmk_pacht_grenze : genehmigungspflichtTatbestand beispielPachtGrenze = false := by decide
+/-- **Frage:** Ich verpachte in der Steiermark genau 2 Hektar für genau 20 Jahre. Brauche ich eine Genehmigung nach § 5
+    Abs 1 Z 4?
+    **Antwort:** Nein. Genau 20 000 m² und genau 20 Jahre sind nicht „mehr als“. -/
+theorem frage_stmk_pacht_grenze : genehmigungspflicht beispielPachtGrenze = nein := by decide
 
 open AustrianLawLean.StmkGVG.Genehmigung in
-/-- **Frage:** Ich habe in der Steiermark am 10. März 2027 einen Kaufvertrag geschlossen. Reicht ein Antrag am 9. April 2027 noch rechtzeitig?
-    **Antwort:** Ja. Der Antrag ist binnen eines Monats zu stellen (§ 7 Abs 1 StGVG); der rechnerische Tag 10. April 2027 fällt auf einen
-    Samstag, der Antrag am Freitag ist also rechtzeitig. -/
-theorem frage_stmk_antrag : antragsfrist { jahr := 2027, monat := 3, tag := 10 } { jahr := 2027, monat := 4, tag := 9 } = ja := by
-  decide
+/-- **Frage:** Ich habe in der Steiermark am 10. März 2027 einen genehmigungspflichtigen Kaufvertrag geschlossen. Ist ein
+    Antrag am 9. April 2027 rechtzeitig?
+    **Antwort:** Ja. Der Antrag ist binnen einem Monat zu stellen (§ 7 Abs 1 StGVG), und der 9. April liegt vor dem
+    rechnerischen Ende am 10. April (Zählweise: siehe Modul). -/
+theorem frage_stmk_antrag : antragsfrist { jahr := 2027, monat := 3, tag := 10 } { jahr := 2027, monat := 4, tag := 9 } = ja :=
+  beispiel_antrag_freitag
 
 open AustrianLawLean.VGVG.Genehmigung in
-/-- **Frage:** Mein Nachbar, der kein Landwirt ist, kauft einen landwirtschaftlich gewidmeten Acker in Vorarlberg. Braucht er eine
-    Genehmigung?
-    **Antwort:** Ja, der Verkehr mit land- oder forstwirtschaftlichen Grundstücken braucht sie bei Eigentum und den anderen Rechten
-    des § 4 Abs 1 VGVG. -/
-theorem frage_vbg_nachbar : genehmigungspflichtLandwirt true = true := by decide
+/-- **Frage:** Meine Nachbarin, die keine Landwirtin ist, kauft einen landwirtschaftlichen Acker in Vorarlberg. Braucht der
+    Kauf eine grundverkehrsbehördliche Genehmigung?
+    **Antwort:** Ja. Der Verkehr mit land- oder forstwirtschaftlichen Grundstücken bedarf ihrer, wenn er das Eigentum zum
+    Gegenstand hat (§ 4 Abs 1 lit a VGVG); ob die Erwerberin Landwirtin ist, spielt dafür keine Rolle. -/
+theorem frage_vbg_nachbar : genehmigungspflicht4 true true false .eigentum = true := by decide
 
 open AustrianLawLean.VGVG.Genehmigung in
-/-- **Frage:** Eine Person ohne österreichische Staatsbürgerschaft will in Vorarlberg eine Wohnung zum eigenen Wohnbedarf mieten.
-    Braucht sie eine Genehmigung?
-    **Antwort:** Nein, das Bestandrecht an Räumlichkeiten für den ständigen ganzjährigen Wohnbedarf ist nach § 7 Abs 1 lit c ausgenommen. -/
-theorem frage_vbg_wohnbedarf : auslaenderPflicht wohnungMiete = false := by decide
+/-- **Frage:** Eine Person, die Ausländerin im Sinne des § 2 VGVG ist, mietet in Vorarlberg eine Wohnung, die ständig ihren
+    ganzjährigen Wohnbedarf und den ihrer Familie deckt. Braucht sie eine Genehmigung?
+    **Antwort:** Nein, dieses Bestandrecht ist ausgenommen (§ 7 Abs 1 lit c VGVG). -/
+theorem frage_vbg_wohnbedarf : auslaenderPflicht wohnungMiete = nein := by decide
 
 open AustrianLawLean.VGVG.Genehmigung in
-/-- **Frage:** Eine Bank lässt sich an meinem Grundstück in Vorarlberg ein Pfandrecht nicht nur vormerken, sondern einverleiben.
-    Braucht ein Ausländer-Pfandrecht dafür eine Genehmigung?
-    **Antwort:** Offen. Der Satz des § 7 Abs 1 lit f („oder nicht nur die Vormerkung …“) lässt zwei Lesarten zu; nach Lesart A
-    braucht es die Genehmigung, nach Lesart B nicht. -/
-theorem frage_vbg_pfand : auslaenderPflicht pfandBeispiel = true ∧ pfandrechtPflichtLesartB true false = false := by decide
+/-- **Frage:** Eine Bank, die Ausländerin im Sinne des § 2 VGVG ist, lässt ein Pfandrecht an einem Grundstück in Vorarlberg
+    einverleiben (nicht bloß vormerken). Braucht das eine Genehmigung?
+    **Antwort:** Offen. Der Halbsatz in § 7 Abs 1 lit f („oder nicht nur die Vormerkung …“) lässt zwei Lesarten zu. -/
+theorem frage_vbg_pfand : auslaenderPflicht pfandBank = offen := by decide
 
 end AustrianLawLean.Fragen.GrundverkehrDrei

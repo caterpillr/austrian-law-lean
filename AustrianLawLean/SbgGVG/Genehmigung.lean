@@ -1,13 +1,13 @@
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Salzburger Grundverkehrsgesetz 2023 (S.GVG): Zustimmung zu Rechtsgeschäften über land- und forstwirtschaftliche Grundstücke (§§ 7 bis 10)
+# Salzburger Grundverkehrsgesetz 2023 (S.GVG): Zustimmung zu Rechtsgeschäften über land- und forstwirtschaftliche Grundstücke (§§ 7 bis 9)
 
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Salzburger Grundverkehrsgesetz 2023, Gesetzesnummer 20001397, Fassung vom 20. Dezember 2026 (CC BY 4.0).
-Dokumentnummern: § 1 (`LSB40029588`), § 7 (`LSB40029593`), § 8 (`LSB40029594`), § 9 (`LSB40029595`), § 10 (`LSB40029596`).
-Die RIS-Fassungen der §§ 7 bis 10 sind nach der RIS-Angabe ab 1. September 2025 gültig (`ab 2025-09-01`).
+Dokumentnummern: § 1 (`LSB40029588`), § 7 (`LSB40029593`), § 8 (`LSB40029594`), § 9 (`LSB40029595`).
+Die RIS-Fassungen der §§ 7 bis 9 sind nach der RIS-Angabe ab 1. September 2025 gültig (`ab 2025-09-01`).
 
 Zitate (wörtlich, RIS):
 * **§ 7 Abs 1 (Einleitung):** „Unter Lebenden abgeschlossene Rechtsgeschäfte, die ein land- oder forstwirtschaftliches Grundstück betreffen, bedürfen zu ihrer vollen Wirksamkeit der Zustimmung der Grundverkehrsbehörde, wenn sie zum Gegenstand haben:“
@@ -18,48 +18,50 @@ Zitate (wörtlich, RIS):
 * **§ 9 Abs 1 (Einleitung, Auszug):** „Einem Rechtsgeschäft ist die Zustimmung zu versagen, wenn 1. zu befürchten ist, dass […]“
 * **§ 9 Abs 1 Z 6 und Z 7:** „die Gegenleistung den gemäß § 6 ermittelten Wert erheblich überschreitet“; „die Bewirtschaftung entsprechend den Zielen dieses Gesetzes oder bei einem Erwerb zu einem anderen Zweck dessen nachhaltige Verwirklichung nicht gewährleistet ist“
 * **§ 9 Abs 2:** „Die Versagungsgründe gemäß Abs 1 Z 1 lit a, b und c, Z 2, 3, 4, 5, 6 sowie 8 sind nicht anzuwenden, wenn ein öffentliches Interesse an der Nutzung auf Grund des Rechtsgeschäfts und allenfalls dafür notwendiger unmittelbar folgender Rechtsgeschäfte besteht, welche die Beeinträchtigung des Schutzzweckes des jeweiligen Versagungsgrundes überwiegt.“
-* **§ 10 Abs 1 (Auszug):** „wenigstens durch fünfzehn Jahre ab rechtskräftiger Zustimmung zum Rechtsgeschäft“
 
 ## Rechtsprechung
 
 Abgefragt im RIS: Judikatur `Grundverkehrsgesetz` und `Grundverkehr` bei Vwgh (0 Treffer, Stand 20. 12. 2026);
-Lvwg nicht abgefragt. Keine Entscheidung zu §§ 7 bis 10 S.GVG gefunden. Die Abfrage ist nicht erschöpfend: nur die
+Lvwg nicht abgefragt. Keine Entscheidung zu §§ 7 bis 9 S.GVG gefunden. Die Abfrage ist nicht erschöpfend: nur die
 Vwgh-Suche mit den genannten Suchbegriffen wurde gemacht.
 
 ## Befunde
 
-* `z7_nicht_ueberwindbar` und `kapitalanlage_nicht_ueberwindbar`: Die Versagungsgründe des § 9 Abs 1 Z 7 und Z 1 lit d
-  bleiben auch bei einem öffentlichen Interesse bestehen, weil § 9 Abs 2 sie nicht nennt.
-* `oi_hebt_ueberwindbar` und `oi_offen_laesst_offen`: Ein überwindbarer Grund (etwa Großgrundbesitz) wird nur durch ein
-  festgestelltes öffentliches Interesse aufgehoben; ist das öffentliche Interesse offen, bleibt er offen.
-* `ehegatten_frei` und `wirksam_ohne_pflicht`: Ein Geschäft zwischen Ehegatten braucht keine Zustimmung; die Wirksamkeit
-  ist dann `ja`, ohne dass eine Wertung gesetzt sein muss.
-* Die Flächengrenze der Bestandgabe (§ 7 Abs 1 Z 4 lit a): mehr als 5 000 m² (0,5 ha) lösen die Pflicht aus, 5 000 m² nicht
-  (`beispiel_bestand_unten`, `beispiel_bestand_oben`). Ein Gebäude (lit b) löst sie unabhängig von der Fläche aus.
+* `nicht_ueberwindbar_bleibt`: Die Versagungsgründe, die § 9 Abs 2 nicht nennt (§ 9 Abs 1 Z 1 lit d und e, Z 7), bleiben
+  auch dann bestehen, wenn für jeden Grund ein überwiegendes öffentliches Interesse festgestellt ist.
+* `versagt_gdw`: Die Zustimmung ist genau dann zu versagen, wenn ein Grund vorliegt, der entweder nicht überwindbar ist oder
+  für den das Überwiegen des öffentlichen Interesses verneint ist. Das Überwiegen wird je Grund beurteilt
+  (`beispiel_oi_nur_ein_grund`: Es kann den Großgrundbesitz überwiegen und die Agrarstruktur nicht).
+* `versagt_schliesst_voraussetzungen_aus`: Liegt ein Versagungsgrund vor, sind die Voraussetzungen der §§ 8 und 9 nicht
+  erfüllt. Umgekehrt ist ihr Vorliegen noch keine erteilte Zustimmung.
+* `gehemmt_ohne_zustimmung`: Braucht das Geschäft die Zustimmung und ist sie nicht erteilt, fehlt ihm die volle Wirksamkeit,
+  gleichgültig, ob die Behörde sie noch prüft (§ 7 Abs 1).
+* Die Flächengrenze der Bestandgabe und der sonstigen Nutzungsrechte (§ 7 Abs 1 Z 4 lit a): mehr als 5 000 m² lösen die
+  Pflicht aus, 5 000 m² nicht (`beispiel_bestand_unten`, `beispiel_bestand_oben`).
 
 ## Lesarten
 
-* **Lesart (Zuordnung der Versagungsgründe zu § 9 Abs 2):** Der Wortlaut des § 9 Abs 2 nennt Z 1 lit a bis c, Z 2 bis 6
-  und Z 8 als überwindbar. Das Modell führt Z 1 lit d und lit e sowie Z 7 als nicht überwindbar. Die Buchstaben sind
-  nach dem Wortlaut zugeordnet; dass die Zuordnung das Gesetz vollständig trifft, ist nicht geprüft.
-* **Lesart (öffentliches Interesse als Wertung):** Das öffentliche Interesse (§ 8 Abs 1 lit b, § 9 Abs 2) ist eine
-  Eingabe der Behörde, nicht vom Modell festgestellt.
+* **Annahme zu § 9 Abs 1:** Die Wertung zu jedem Grund meint den Grund samt seinen eigenen Ausnahmen (Arrondierung und
+  Österreichische Bundesforste in Z 1 lit a, untergeordneter Teil in Z 1 lit c, Erwerbe durch Ehegatten oder Miteigentümer
+  in Z 4). Das Modell zerlegt nur Z 2 (Restteile und Interesse an der Erhaltung) und Z 8 (Eintrittsrecht).
+* **Annahme zu § 8 Abs 1:** „darf nur erteilt werden, wenn“ nennt notwendige Voraussetzungen. „und kein Versagungsgrund
+  gemäß § 9 vorliegt“ wirkt wegen § 9 Abs 1 für beide Fälle (lit a und lit b).
 
 ## Nicht modelliert
 
 * § 1 Abs 2 (Ziele) als eigene Prüfung; die Zielwidrigkeit ist eine Eingabe (`zielNichtWidersprochen`).
-* § 2 (land- und forstwirtschaftliche Grundstücke, Abs 1 Z 1 und Z 2 lit a bis e) und § 4 (Landwirt, Forstwirt): Eingabe `landForstlich`.
-* § 6 (Bewertung nach dem Bodenrichtpreis): der Wert der Gegenleistung ist eine Wertung `gegenleistungUeberhoeht`.
-* § 7 Abs 1 Z 3, 3a, 5 (Baurecht, Superädifikat, Rechte an juristischen Personen) und § 7 Abs 2 Z 1 lit b bis e und Z 2 bis 15
-  (weitere Ausnahmen): nicht modelliert; eine Ausnahme außerhalb der Ehegatten-Regel ist in der Eingabe nicht vorgesehen.
-* § 8 Abs 2 und 3 (Beispiele, Beweis): als Eingaben, nicht als Regeln.
-* § 9 Abs 1 Z 1 lit a bis e, Z 2 bis 5 und Z 8 als einzelne Regeln: Wertungen je Merkmal; ihr Inhalt ist nicht geprüft.
-* § 10 Abs 1 bis 4 (Bewirtschaftungsverpflichtung, Ausnahmen): nicht als Rechenregel modelliert (Dauer und Beginn
-  nach der rechtskräftigen Zustimmung ist ein Datum, das im Modell nicht berechnet wird).
-* § 11 ff. (Baugrundstücke, Grauer Grundverkehr): anderer Abschnitt, nicht Teil dieses Moduls.
-* Antragsfrist und Verfahren (§§ 30 ff.): nicht gelesen; keine Frist ist modelliert.
+* § 2 (land- und forstwirtschaftliche Grundstücke) und die Begriffe Landwirt und Forstwirt: Eingaben (`landForstlich`,
+  `erwerberNichtLandwirt`).
+* § 6 (Wert der Gegenleistung): Wertung zum Grund `gegenleistung`.
+* § 7 Abs 1 Z 3, 3a und 5 (Baurecht, Superädifikat, Rechte an juristischen Personen): nicht modelliert.
+* § 7 Abs 2 Z 1 lit b bis e und Z 2 bis 17 (weitere Ausnahmen): zusammen eine Eingabe (`andereAusnahme`), ihre
+  Voraussetzungen sind nicht zerlegt.
+* § 8 Abs 2 (kein Widerspruch zu den Zielen) und Abs 3, § 9 Abs 3 (Belegpflichten): nicht modelliert.
+* § 10 (Bewirtschaftungsverpflichtung), § 11 ff. (Baugrundstücke), §§ 30 ff. und § 32 (Verfahren, Eintrittsrecht): nicht
+  gelesen. Übergangs- und Inkrafttretensbestimmungen sind nicht geprüft; das Modell gilt für die genannte Fassung und
+  sagt nichts über ältere Rechtsgeschäfte.
 -/
--- Modultabelle: §§ 7 bis 10 S.GVG (Zustimmung, Versagung, Bewirtschaftung) | `z7_nicht_ueberwindbar`, `oi_hebt_ueberwindbar`, `wirksam_ohne_pflicht`
+-- Modultabelle: §§ 7 bis 9 S.GVG (Zustimmungspflicht, Voraussetzungen, Versagungsgründe) | `versagt_gdw`, `nicht_ueberwindbar_bleibt`, `gehemmt_ohne_zustimmung`
 
 namespace AustrianLawLean.SbgGVG.Genehmigung
 
@@ -72,181 +74,256 @@ inductive Art where
   | eigentum
   /-- § 7 Abs 1 Z 2: Einräumung des Fruchtnießungsrechtes oder des Gebrauchsrechtes. -/
   | fruchtnutzGebrauch
-  /-- § 7 Abs 1 Z 4: Bestandgabe oder sonstige Nutzungs- und Benutzungsrechte (Schwelle: mehr als 0,5 ha oder Gebäude). -/
-  | bestandOderNutzung
+  /-- § 7 Abs 1 Z 4: die Bestandgabe. -/
+  | bestandgabe
+  /-- § 7 Abs 1 Z 4: die Einräumung sonstiger Nutzungs- und Benutzungsrechte. -/
+  | sonstigeNutzung
   deriving DecidableEq, Repr
 
-/-- Das Rechtsgeschäft nach § 7 Abs 1 (Auszug): Art des Rechts und die Tatsachen, von denen die Zustimmungspflicht abhängt.
-    Alle Felder sind Tatsachen ohne Voreinstellung. -/
+/-- Das Rechtsgeschäft nach § 7: Tatsachen und, für die nicht zerlegten Ausnahmen, eine Wertung. -/
 structure Geschaeft where
-  /-- Art des Rechts nach § 7 Abs 1 Z 1, Z 2 (Eigentum, Fruchtnießung/Gebrauch) oder Z 4 (Bestandgabe, sonstige Nutzung). -/
+  /-- Art des Rechts (§ 7 Abs 1 Z 1, Z 2, Z 4). -/
   art : Art
-  /-- Fläche des Grundstücks in Quadratmetern (Tatsache, für § 7 Abs 1 Z 4 lit a). -/
+  /-- Fläche in Quadratmetern, an der das Recht besteht (§ 7 Abs 1 Z 4 lit a). -/
   flaecheM2 : Nat
-  /-- Betrifft das Rechtsgeschäft Gebäude oder Gebäudeteile (§ 2 Abs 1 Z 2; für § 7 Abs 1 Z 4 lit b). -/
+  /-- Bezieht sich das Recht auf Gebäude oder Gebäudeteile (§ 7 Abs 1 Z 4 lit b)? -/
   gebaeude : Bool
-  /-- Ist das betroffene Grundstück ein land- oder forstwirtschaftliches (§ 2 Abs 1 Z 1, Tatsache)? -/
+  /-- Ist das Grundstück land- oder forstwirtschaftlich (§ 2)? -/
   landForstlich : Bool
+  /-- Geh-, Fahr-, Bringungs-, Seil- oder Leitungsrecht oder Dienstbarkeit der Schiabfahrt (Ausnahme in Z 4, nur für sonstige
+      Nutzungsrechte). -/
+  wegeLeitungsOderSchirecht : Bool
   /-- Geschäft zwischen Ehegatten oder eingetragenen Partnern (§ 7 Abs 2 Z 1 lit a)? -/
   zwischenEhegatten : Bool
+  /-- Trifft eine andere Ausnahme des § 7 Abs 2 (Z 1 lit b bis e, Z 2 bis 17) zu? -/
+  andereAusnahme : Wertung
 
-/-- Zustimmungspflicht nach § 7 Abs 1 (Tatbestand, nur aus Tatsachen): die Art des Rechts; bei Z 4 zusätzlich
-    eine Fläche von mehr als 5 000 m² (0,5 ha) oder ein Gebäude. Der Tatbestand ist ohne Rechtsfrage entschieden. -/
+/-- Tatbestand des § 7 Abs 1: Art des Rechts; bei Z 4 mehr als 5 000 m² oder ein Gebäude, bei sonstigen Nutzungsrechten
+    nicht für Wege-, Leitungs- und Schiabfahrtsrechte. -/
 def zustimmungspflichtTatbestand (g : Geschaeft) : Bool :=
   g.landForstlich && match g.art with
     | .eigentum => true
     | .fruchtnutzGebrauch => true
-    | .bestandOderNutzung => decide (g.flaecheM2 > 5000) || g.gebaeude
+    | .bestandgabe => decide (g.flaecheM2 > 5000) || g.gebaeude
+    | .sonstigeNutzung => !g.wegeLeitungsOderSchirecht && (decide (g.flaecheM2 > 5000) || g.gebaeude)
 
-/-- Die Zustimmung ist nach § 7 Abs 2 Z 1 lit a nicht erforderlich, wenn das Geschäft zwischen Ehegatten oder
-    eingetragenen Partnern abgeschlossen wird. -/
-def zustimmungspflicht (g : Geschaeft) : Bool :=
-  zustimmungspflichtTatbestand g && !g.zwischenEhegatten
+/-- Zustimmungspflicht: Tatbestand des § 7 Abs 1, keine Ausnahme für Ehegatten (§ 7 Abs 2 Z 1 lit a) und keine andere
+    Ausnahme des § 7 Abs 2. Ist eine andere Ausnahme offen, bleibt auch die Pflicht offen. -/
+def zustimmungspflicht (g : Geschaeft) : Wertung :=
+  und (ofBool (zustimmungspflichtTatbestand g && !g.zwischenEhegatten)) (nicht g.andereAusnahme)
 
-/-- Die Wertungen der Prüfung nach § 8 Abs 1 und § 9 Abs 1. Jede Wertung steht für ein Merkmal des Gesetzes; die
-    Voreinstellung ist nur `offen` (nie `ja` oder `nein`). -/
+/-- Fehlt dem Geschäft wegen § 7 Abs 1 die volle Wirksamkeit? Ja, wenn es der Zustimmung bedarf und sie nicht erteilt ist.
+    `erteilt` ist eine Tatsache (liegt die Zustimmung vor?), kein Urteil darüber, ob sie erteilt werden dürfte. `nein` heißt
+    nur, dass § 7 Abs 1 die Wirksamkeit nicht hemmt; andere Wirksamkeitserfordernisse prüft das Modell nicht. -/
+def wirksamkeitGehemmt (g : Geschaeft) (erteilt : Bool) : Wertung :=
+  und (zustimmungspflicht g) (ofBool (!erteilt))
+
+/-- Die Versagungsgründe des § 9 Abs 1. -/
+inductive Grund where
+  /-- Z 1 lit a: Großgrundbesitz. -/
+  | grossgrundbesitz
+  /-- Z 1 lit b: Eigenjagdgebiete ohne überwiegendes land- oder forstwirtschaftliches Interesse. -/
+  | eigenjagd
+  /-- Z 1 lit c: Weiterveräußerung mit Gewinn. -/
+  | weiterveraeusserung
+  /-- Z 1 lit d: bloße Kapitalanlage. -/
+  | kapitalanlage
+  /-- Z 1 lit e: Entzug ohne zureichenden Grund. -/
+  | entzug
+  /-- Z 2: Restteile reichen nicht für einen leistungsfähigen Betrieb, dessen Erhaltung im Interesse liegt. -/
+  | restteile
+  /-- Z 3: Zerstörung der Flurverfassung. -/
+  | flurverfassung
+  /-- Z 4: nachteilige Miteigentümerstruktur. -/
+  | miteigentum
+  /-- Z 5: nachteilige Agrarstruktur. -/
+  | agrarstruktur
+  /-- Z 6: Gegenleistung erheblich über dem Wert nach § 6. -/
+  | gegenleistung
+  /-- Z 7: Bewirtschaftung nicht gewährleistet. -/
+  | bewirtschaftung
+  /-- Z 8: Eintrittsrecht eines Landwirts oder Forstwirts. -/
+  | eintrittsrecht
+  deriving DecidableEq, Repr
+
+/-- Alle Gründe des § 9 Abs 1 in der Reihenfolge des Textes. -/
+def alleGruende : List Grund :=
+  [.grossgrundbesitz, .eigenjagd, .weiterveraeusserung, .kapitalanlage, .entzug, .restteile, .flurverfassung, .miteigentum,
+    .agrarstruktur, .gegenleistung, .bewirtschaftung, .eintrittsrecht]
+
+/-- § 9 Abs 2 nennt Z 1 lit a, b und c, Z 2 bis 6 und Z 8. -/
+def Grund.ueberwindbar : Grund → Bool
+  | .kapitalanlage | .entzug | .bewirtschaftung => false
+  | _ => true
+
+/-- Die Liste enthält jeden Grund. -/
+theorem alle_vollstaendig (g : Grund) : g ∈ alleGruende := by
+  cases g <;> decide
+
+/-- Die Beurteilungen nach §§ 8 und 9. Jede Wertung steht für ein Merkmal; die Voreinstellung ist nur `offen`. -/
 structure Pruefung where
   /-- § 8 Abs 1 lit a: das Rechtsgeschäft widerspricht den Zielen des § 1 Abs 2 nicht. -/
   zielNichtWidersprochen : Wertung := offen
-  /-- § 8 Abs 1 lit b: ein öffentliches Interesse an der Nutzung besteht (und wird als überwiegend beurteilt). -/
-  oeffentlichesInteresse : Wertung := offen
-  /-- § 9 Abs 1 Z 1 lit a: Bildung oder Vergrößerung von Großgrundbesitz ist zu befürchten. -/
-  grossgrundbesitz : Wertung := offen
-  /-- § 9 Abs 1 Z 1 lit b: Bildung oder Vergrößerung von Eigenjagdgebieten ohne überwiegendes land- oder forstwirtschaftliches Interesse. -/
-  eigenjagd : Wertung := offen
-  /-- § 9 Abs 1 Z 1 lit c: der Erwerb dient der Weiterveräußerung mit Gewinn. -/
-  gewinnWeiterverkauf : Wertung := offen
-  /-- § 9 Abs 1 Z 1 lit d: der Erwerb ist eine bloße Kapitalanlage. -/
-  kapitalanlage : Wertung := offen
-  /-- § 9 Abs 1 Z 1 lit e: land- oder forstwirtschaftliche Grundstücke werden ohne zureichenden Grund entzogen. -/
-  entzug : Wertung := offen
+  /-- § 8 Abs 1 lit b: ein öffentliches Interesse an der Nutzung überwiegt die Beeinträchtigung der Ziele. -/
+  oeffInteresseZiele : Wertung := offen
+  /-- § 9 Abs 1: liegt der Grund vor? (Für `restteile` und `eintrittsrecht` werden die Merkmale unten verwendet.) -/
+  befund : Grund → Wertung := fun _ => offen
+  /-- § 9 Abs 2: das öffentliche Interesse überwiegt die Beeinträchtigung des Schutzzweckes gerade dieses Grundes. -/
+  oeffInteresseUeberwiegt : Grund → Wertung := fun _ => offen
   /-- § 9 Abs 1 Z 2: die verbleibenden Teile reichen für einen leistungsfähigen Betrieb nicht mehr aus. -/
-  restteile : Wertung := offen
-  /-- § 9 Abs 1 Z 3: die im Zuge einer Zusammenlegung oder Flurbereinigung erzielte günstige Flurverfassung wird ohne stichhaltigen Grund zerstört. -/
-  flurverfassung : Wertung := offen
-  /-- § 9 Abs 1 Z 4: eine nachteilige Miteigentümerstruktur entsteht. -/
-  miteigentum : Wertung := offen
-  /-- § 9 Abs 1 Z 5: eine nachteilige Agrarstruktur entsteht. -/
-  agrarstruktur : Wertung := offen
-  /-- § 9 Abs 1 Z 6: die Gegenleistung überschreitet den nach § 6 ermittelten Wert erheblich. -/
-  gegenleistungUeberhoeht : Wertung := offen
-  /-- § 9 Abs 1 Z 7: die Bewirtschaftung entsprechend den Zielen ist nicht gewährleistet. -/
-  bewirtschaftungNichtGewaehrleistet : Wertung := offen
-  /-- § 9 Abs 1 Z 8: ein Eintrittsrecht eines Landwirts ist ausgeübt oder möglich (nicht geprüft, Eingabe). -/
-  eintrittsrecht : Wertung := offen
+  restteileReichenNicht : Wertung := offen
+  /-- § 9 Abs 1 Z 2: die Erhaltung dieses Betriebs liegt im Interesse der Land- und Forstwirtschaft und erscheint vorteilhaft. -/
+  erhaltungImInteresse : Wertung := offen
+  /-- § 9 Abs 1 Z 8: der Rechtserwerber ist kein Landwirt (lit a) bzw. kein Land- oder Forstwirt (lit b). -/
+  erwerberNichtLandwirt : Wertung := offen
+  /-- § 9 Abs 1 Z 8: Fläche in Quadratmetern (mehr als 0,1 ha). -/
+  eintrittFlaecheM2 : Nat
+  /-- § 9 Abs 1 Z 8: ein Landwirt ist bereit und im Stande, zu gleichen Bedingungen nach § 32 zu erwerben. -/
+  landwirtBereit : Wertung := offen
+  /-- § 9 Abs 1 Z 8 letzter Satz: der Erwerb durch den Rechtserwerber entspricht besser den Zielen oder Schutzzwecken. -/
+  besondereUmstaende : Wertung := offen
 
-/-- Die Versagungsgründe, die ein öffentliches Interesse nach § 9 Abs 2 überwindet: Z 1 lit a bis c, Z 2 bis 6 und Z 8
-    (Z 3 eingeschlossen). -/
-def ueberwindbar (p : Pruefung) : Wertung :=
-  oder (oder (oder (oder (oder (oder (oder p.grossgrundbesitz p.eigenjagd) p.gewinnWeiterverkauf) p.restteile)
-    p.flurverfassung) p.miteigentum) p.agrarstruktur) (oder p.gegenleistungUeberhoeht p.eintrittsrecht)
+/-- Ob ein Grund des § 9 Abs 1 vorliegt. Z 2 und Z 8 werden aus ihren Merkmalen gebildet, die übrigen sind die Wertung. -/
+def liegtVor (p : Pruefung) : Grund → Wertung
+  | .restteile => und p.restteileReichenNicht p.erhaltungImInteresse
+  | .eintrittsrecht =>
+      und (und (und p.erwerberNichtLandwirt (ofBool (decide (p.eintrittFlaecheM2 > 1000)))) p.landwirtBereit)
+        (nicht p.besondereUmstaende)
+  | g => p.befund g
 
-/-- Die Versagungsgründe, die kein öffentliches Interesse überwindet: Z 1 lit d und lit e sowie Z 7. -/
-def nichtUeberwindbar (p : Pruefung) : Wertung :=
-  oder (oder p.kapitalanlage p.entzug) p.bewirtschaftungNichtGewaehrleistet
+/-- Ob ein Grund zur Versagung führt: er liegt vor, und er ist nicht überwindbar oder das öffentliche Interesse überwiegt
+    bei diesem Grund nicht (§ 9 Abs 2). -/
+def schlaegtDurch (p : Pruefung) (g : Grund) : Wertung :=
+  und (liegtVor p g) (nicht (if g.ueberwindbar then p.oeffInteresseUeberwiegt g else nein))
 
-/-- Die Zustimmung ist zu versagen (§ 9 Abs 1 und Abs 2): ein nicht überwindbarer Grund oder ein überwindbarer Grund,
-    der ohne öffentliches Interesse gilt. Ein offenes öffentliches Interesse lässt überwindbare Gründe offen. -/
+/-- Kleene-Oder über eine Liste. -/
+def einer : List Wertung → Wertung
+  | [] => nein
+  | a :: l => oder a (einer l)
+
+/-- Die Zustimmung ist zu versagen (§ 9): einer der Gründe schlägt durch. -/
 def versagt (p : Pruefung) : Wertung :=
-  oder (nichtUeberwindbar p) (und (nicht p.oeffentlichesInteresse) (ueberwindbar p))
+  einer (alleGruende.map (schlaegtDurch p))
 
-/-- Die Zustimmung wird erteilt (§ 8 Abs 1): die Ziele werden nicht widersprochen oder ein öffentliches Interesse besteht,
-    und kein Versagungsgrund liegt vor. -/
-def zustimmung (p : Pruefung) : Wertung :=
-  und (oder p.zielNichtWidersprochen p.oeffentlichesInteresse) (nicht (versagt p))
-
-/-- Wirksamkeit nach § 7 Abs 1 („zu ihrer vollen Wirksamkeit“): ohne Zustimmungspflicht ist das Geschäft ohne Zustimmung
-    wirksam; sonst hängt es an der tatsächlichen Erteilung `erteilt` durch die Grundverkehrsbehörde (Eingabe). Dass die
-    Voraussetzungen der §§ 8 und 9 erfüllt wären (`zustimmung`), macht das Geschäft nicht wirksam. Schweigen ist nicht
-    `nein`: `offen` bleibt `offen`. -/
-def wirksam (g : Geschaeft) (erteilt : Wertung) : Wertung :=
-  if zustimmungspflicht g then erteilt else ja
+/-- Sind die notwendigen Voraussetzungen der §§ 8 und 9 erfüllt? `ja` heißt nicht, dass die Zustimmung erteilt ist. -/
+def voraussetzungenErfuellt (p : Pruefung) : Wertung :=
+  und (oder p.zielNichtWidersprochen p.oeffInteresseZiele) (nicht (versagt p))
 
 /-! ## Sätze -/
 
-/-- Ein `ja` bei Z 7 bleibt bestehen, gleichgültig, was das öffentliche Interesse sagt (§ 9 Abs 2 nennt Z 7 nicht). -/
-theorem z7_nicht_ueberwindbar (p : Pruefung) (h : p.bewirtschaftungNichtGewaehrleistet = ja) :
-    versagt p = ja := by
-  simp only [versagt, nichtUeberwindbar, h]
-  cases oder p.kapitalanlage p.entzug <;> rfl
+/-- Das Kleene-Oder über eine Liste ist genau dann `ja`, wenn ein Glied `ja` ist. -/
+theorem einer_ja_gdw (l : List Wertung) : einer l = ja ↔ ja ∈ l := by
+  induction l with
+  | nil => simp [einer]
+  | cons a l ih =>
+    have h : oder a (einer l) = ja ↔ a = ja ∨ einer l = ja := by
+      cases a <;> cases einer l <;> simp [oder]
+    simp only [einer, h, ih, List.mem_cons, eq_comm (a := a)]
 
-/-- Ein `ja` bei Z 1 lit d (Kapitalanlage) wird durch ein öffentliches Interesse nicht aufgehoben. -/
-theorem kapitalanlage_nicht_ueberwindbar (p : Pruefung) (h : p.kapitalanlage = ja) :
-    versagt p = ja := by
-  simp only [versagt, nichtUeberwindbar, h, oder]
+/-- **Genau dann zu versagen,** wenn ein Grund vorliegt, der nicht überwindbar ist oder bei dem das Überwiegen des
+    öffentlichen Interesses verneint ist. -/
+theorem versagt_gdw (p : Pruefung) :
+    versagt p = ja ↔ ∃ g, liegtVor p g = ja ∧ (g.ueberwindbar = false ∨ p.oeffInteresseUeberwiegt g = nein) := by
+  have h : ∀ g, schlaegtDurch p g = ja ↔
+      liegtVor p g = ja ∧ (g.ueberwindbar = false ∨ p.oeffInteresseUeberwiegt g = nein) := by
+    intro g
+    unfold schlaegtDurch
+    cases hu : g.ueberwindbar <;> cases liegtVor p g <;> cases p.oeffInteresseUeberwiegt g <;> simp [und, nicht]
+  rw [versagt, einer_ja_gdw, List.mem_map]
+  exact ⟨fun ⟨g, _, hg⟩ => ⟨g, (h g).1 hg⟩, fun ⟨g, hg⟩ => ⟨g, alle_vollstaendig g, (h g).2 hg⟩⟩
 
-/-- Ein festgestelltes öffentliches Interesse hebt einen überwindbaren Grund auf, wenn kein nicht überwindbarer Grund
-    vorliegt (§ 9 Abs 2). -/
-theorem oi_hebt_ueberwindbar (p : Pruefung) (hoi : p.oeffentlichesInteresse = ja)
-    (hnu : nichtUeberwindbar p = nein) : versagt p = nein := by
-  simp only [versagt, hnu, hoi, nicht, und, oder]
+/-- **Nicht überwindbar bleibt:** Ein Grund außerhalb des § 9 Abs 2 führt zur Versagung, gleichgültig, was zum
+    öffentlichen Interesse festgestellt ist. -/
+theorem nicht_ueberwindbar_bleibt (p : Pruefung) (g : Grund) (hu : g.ueberwindbar = false) (hv : liegtVor p g = ja) :
+    versagt p = ja :=
+  (versagt_gdw p).2 ⟨g, hv, Or.inl hu⟩
 
-/-- Ein offenes öffentliches Interesse lässt einen überwindbaren Grund offen, wenn nichts Nicht-Überwindbares vorliegt. -/
-theorem oi_offen_laesst_offen (p : Pruefung) (hgg : p.grossgrundbesitz = ja) (hoi : p.oeffentlichesInteresse = offen)
-    (hnu : nichtUeberwindbar p = nein) : versagt p = offen := by
-  simp only [versagt, hnu, hoi, hgg, nicht, und, oder, ueberwindbar]
+/-- Liegt ein Versagungsgrund vor, sind die Voraussetzungen nicht erfüllt. -/
+theorem versagt_schliesst_voraussetzungen_aus (p : Pruefung) (h : versagt p = ja) : voraussetzungenErfuellt p = nein := by
+  unfold voraussetzungenErfuellt
+  rw [h]
+  cases oder p.zielNichtWidersprochen p.oeffInteresseZiele <;> rfl
 
-/-- Wenn die Zustimmungspflicht nicht besteht, ist das Geschäft ohne Zustimmung wirksam. -/
-theorem wirksam_ohne_pflicht (g : Geschaeft) (e : Wertung) (h : zustimmungspflicht g = false) :
-    wirksam g e = ja := by
-  simp only [wirksam, h]
+/-- **Ohne Zustimmung keine volle Wirksamkeit:** Steht die Pflicht fest und ist die Zustimmung nicht erteilt, ist die
+    Wirksamkeit gehemmt. -/
+theorem gehemmt_ohne_zustimmung (g : Geschaeft) (h : zustimmungspflicht g = ja) : wirksamkeitGehemmt g false = ja := by
+  simp only [wirksamkeitGehemmt, h]
   rfl
 
-/-- Die Zustimmungspflicht fällt bei Ehegatten weg, unabhängig von der Fläche. -/
-theorem ehegatten_frei (g : Geschaeft) (h : g.zwischenEhegatten = true) : zustimmungspflicht g = false := by
-  simp only [zustimmungspflicht, h]
-  cases zustimmungspflichtTatbestand g <;> rfl
+/-- Mit erteilter Zustimmung hemmt § 7 Abs 1 nie. -/
+theorem erteilt_nicht_gehemmt (g : Geschaeft) : wirksamkeitGehemmt g true = nein := by
+  unfold wirksamkeitGehemmt
+  cases zustimmungspflicht g <;> rfl
 
 /-! ## Nicht-Leerheit: Beispiele auf beiden Seiten -/
 
-/-- Eine Vorlage mit allen Wertungen `nein` (muster für Beispiele); einzelne Merkmale werden darüber gesetzt. -/
+/-- Eine geprüfte Lage: Ziele nicht widersprochen, kein Grund liegt vor, kein öffentliches Interesse. -/
 def muster : Pruefung :=
-  { zielNichtWidersprochen := ja, oeffentlichesInteresse := nein, grossgrundbesitz := nein, eigenjagd := nein,
-    gewinnWeiterverkauf := nein, kapitalanlage := nein, entzug := nein, restteile := nein, flurverfassung := nein,
-    miteigentum := nein,
-    agrarstruktur := nein, gegenleistungUeberhoeht := nein, bewirtschaftungNichtGewaehrleistet := nein,
-    eintrittsrecht := nein }
+  { zielNichtWidersprochen := ja, oeffInteresseZiele := nein, befund := fun _ => nein,
+    oeffInteresseUeberwiegt := fun _ => nein, restteileReichenNicht := nein, erhaltungImInteresse := nein,
+    erwerberNichtLandwirt := nein, eintrittFlaecheM2 := 6000, landwirtBereit := nein, besondereUmstaende := nein }
 
-/-- Ein Landgeschäft über 6 000 m² (Eigentum) ohne Gebäude. -/
-def beispielEigentum : Geschaeft :=
-  { art := .eigentum, flaecheM2 := 6000, gebaeude := false, landForstlich := true, zwischenEhegatten := false }
+/-- Großgrundbesitz und nachteilige Agrarstruktur; das öffentliche Interesse überwiegt nur beim Großgrundbesitz. -/
+def beispielZweiGruende : Pruefung :=
+  { muster with
+    befund := fun g => if g = .grossgrundbesitz ∨ g = .agrarstruktur then ja else nein
+    oeffInteresseUeberwiegt := fun g => if g = .grossgrundbesitz then ja else nein }
 
-/-- Bestandgabe über genau 5 000 m² ohne Gebäude: die Schwelle „mehr als 0,5 ha“ wird nicht überschritten. -/
-def beispielBestandGrenzeUnten : Geschaeft :=
-  { art := .bestandOderNutzung, flaecheM2 := 5000, gebaeude := false, landForstlich := true, zwischenEhegatten := false }
+theorem beispiel_erfuellt : voraussetzungenErfuellt muster = ja := by decide
 
-/-- Bestandgabe über 5 001 m²: über der Schwelle, also zustimmungspflichtig. -/
-def beispielBestandGrenzeOben : Geschaeft :=
-  { art := .bestandOderNutzung, flaecheM2 := 5001, gebaeude := false, landForstlich := true, zwischenEhegatten := false }
+/-- Das öffentliche Interesse hilft nur dem Grund, dessen Schutzzweck es überwiegt. -/
+theorem beispiel_oi_nur_ein_grund :
+    schlaegtDurch beispielZweiGruende .grossgrundbesitz = nein ∧ versagt beispielZweiGruende = ja := by decide
 
-/-- Übertragung zwischen Ehegatten: keine Zustimmungspflicht. -/
-def beispielEhegatten : Geschaeft :=
-  { art := .eigentum, flaecheM2 := 6000, gebaeude := false, landForstlich := true, zwischenEhegatten := true }
+/-- Überwiegt es auch bei der Agrarstruktur, wird nicht versagt. -/
+theorem beispiel_oi_beide :
+    versagt { beispielZweiGruende with oeffInteresseUeberwiegt := fun _ => ja } = nein := by decide
 
-/-- Der Beispielfall mit Zielen nicht widersprochen und keinem Versagungsgrund: Zustimmung erteilt. -/
-theorem beispiel_erteilt : zustimmung muster = ja := by decide
+/-- Z 7 bleibt auch bei durchwegs überwiegendem öffentlichem Interesse (Anwendung von `nicht_ueberwindbar_bleibt`). -/
+theorem beispiel_z7_bleibt :
+    versagt { muster with befund := fun _ => ja, oeffInteresseUeberwiegt := fun _ => ja } = ja :=
+  nicht_ueberwindbar_bleibt _ .bewirtschaftung rfl rfl
 
-/-- Der Großgrundbesitz (überwindbar) ohne öffentliches Interesse: versagt. -/
-theorem beispiel_versagt_ohne_oi : versagt { muster with grossgrundbesitz := ja } = ja := by decide
-
-/-- Derselbe Großgrundbesitz mit öffentlichem Interesse: nicht versagt, die Zustimmung bleibt erteilbar. -/
-theorem beispiel_oi_hebt : versagt { muster with grossgrundbesitz := ja, oeffentlichesInteresse := ja } = nein := by decide
-
-/-- Bewirtschaftung nicht gewährleistet (Z 7): auch mit öffentlichem Interesse versagt. -/
-theorem beispiel_z7_bleibt : zustimmung { muster with bewirtschaftungNichtGewaehrleistet := ja, oeffentlichesInteresse := ja } = nein := by
+/-- Z 8: erst über 1 000 m² (0,1 ha). -/
+theorem beispiel_eintrittsrecht :
+    liegtVor { muster with erwerberNichtLandwirt := ja, landwirtBereit := ja, eintrittFlaecheM2 := 1001 } .eintrittsrecht = ja ∧
+    liegtVor { muster with erwerberNichtLandwirt := ja, landwirtBereit := ja, eintrittFlaecheM2 := 1000 } .eintrittsrecht = nein := by
   decide
 
-/-- Ein Erwerb ohne Antwort der Behörde bleibt offen (Schweigen ist nicht `nein`). -/
-theorem beispiel_offen_wirksam : wirksam beispielEigentum offen = offen := by decide
+/-- Z 2 braucht beide Merkmale. -/
+theorem beispiel_restteile :
+    liegtVor { muster with restteileReichenNicht := ja, erhaltungImInteresse := ja } .restteile = ja ∧
+    liegtVor { muster with restteileReichenNicht := ja } .restteile = nein := by decide
 
-/-- Ehegatten: wirksam, ohne dass eine Wertung gesetzt ist. -/
-theorem beispiel_ehegatten_wirksam : wirksam beispielEhegatten offen = ja := by decide
+/-- Eigentum an 6 000 m² zwischen Fremden, keine andere Ausnahme. -/
+def beispielEigentum : Geschaeft :=
+  { art := .eigentum, flaecheM2 := 6000, gebaeude := false, landForstlich := true, wegeLeitungsOderSchirecht := false,
+    zwischenEhegatten := false, andereAusnahme := nein }
 
-/-- Bestandgabe mit 5 000 m²: keine Zustimmungspflicht, wirksam. -/
-theorem beispiel_bestand_unten : wirksam beispielBestandGrenzeUnten offen = ja := by decide
+/-- Bestandgabe über genau 5 000 m² ohne Gebäude. -/
+def beispielBestandGrenzeUnten : Geschaeft := { beispielEigentum with art := .bestandgabe, flaecheM2 := 5000 }
 
-/-- Bestandgabe mit 5 001 m²: Zustimmungspflicht, ohne Wertungen offen. -/
-theorem beispiel_bestand_oben : wirksam beispielBestandGrenzeOben offen = offen := by decide
-theorem beispiel_bestand_erteilt : wirksam beispielBestandGrenzeOben ja = ja := by decide
+/-- Bestandgabe über 5 001 m². -/
+def beispielBestandGrenzeOben : Geschaeft := { beispielEigentum with art := .bestandgabe, flaecheM2 := 5001 }
+
+/-- Übertragung zwischen Ehegatten. -/
+def beispielEhegatten : Geschaeft := { beispielEigentum with zwischenEhegatten := true }
+
+theorem beispiel_bestand_unten : zustimmungspflicht beispielBestandGrenzeUnten = nein := by decide
+
+theorem beispiel_bestand_oben : zustimmungspflicht beispielBestandGrenzeOben = ja := by decide
+
+theorem beispiel_ehegatten : zustimmungspflicht beispielEhegatten = nein := by decide
+
+/-- Ein Leitungsrecht über 6 000 m² braucht keine Zustimmung, ein anderes Nutzungsrecht schon. -/
+theorem beispiel_leitungsrecht :
+    zustimmungspflicht { beispielEigentum with art := .sonstigeNutzung, wegeLeitungsOderSchirecht := true } = nein ∧
+    zustimmungspflicht { beispielEigentum with art := .sonstigeNutzung } = ja := by decide
+
+theorem beispiel_gehemmt : wirksamkeitGehemmt beispielEigentum false = ja := gehemmt_ohne_zustimmung _ (by decide)
+
+/-- Ist offen, ob eine andere Ausnahme greift, bleibt auch die Hemmung offen. -/
+theorem beispiel_ausnahme_offen : wirksamkeitGehemmt { beispielEigentum with andereAusnahme := offen } false = offen := by
+  decide
 
 end AustrianLawLean.SbgGVG.Genehmigung
