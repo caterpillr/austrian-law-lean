@@ -93,3 +93,7 @@ Stand 22. 12. 2026. Je Befund am Normtext geprüft (`tools/saetze.py`, offline);
 8. § 12 Abs 3: `noNichtGesetzt` heißt `nochNichtGesetzt`.
 
 Mutation der geänderten Module (`-j 2`): NutzflaecheNutzwert 121/103 gültig/102 getötet/1 überlebt; MindestanteilBindung 63/61/57/4; Benuetzungsregelung 42/37/37/0; Eigentuemergemeinschaft 48/46/46/0; Verwaltervertrag 89/80/79/1. Die Überlebenden sind die schon bekannten gleichwertigen.
+
+## Gate
+
+22. 12. 2026, Stand e9f28b3f nach der Behebung: 17 Prüfungen grün, Negativkontrollen übersprungen (kein Prüfcode geändert).
