@@ -20,7 +20,7 @@ Zitate:
   Pensionsversicherung, 2. zur Krankenversicherung, soweit der Zuschuss für Beiträge gemäß Z 1 nicht ausgeschöpft wurde und
   3. zur Unfallversicherung, soweit der Zuschuss für Beiträge gemäß Z 1 und 2 nicht ausgeschöpft wurde.“
 * **§ 1 der Verordnung BGBl. II Nr. 446/2012:** „Der Beitragszuschuss gemäß § 18 Abs. 1 Künstler-Sozialversicherungsfondsgesetz
-  beträgt € 1.896,-- jährlich.“ **§ 2:** „(1) Diese Verordnung tritt mit 1. Jänner 2013 in Kraft. (2) § 1 in der Fassung der
+  beträgt € 1.896“ (weiter im Text: ‚,-- jährlich.‘). **§ 2:** „(1) Diese Verordnung tritt mit 1. Jänner 2013 in Kraft. (2) § 1 in der Fassung der
   Verordnung BGBl. II Nr. 372/2017 tritt mit 1. Jänner 2018 in Kraft.“
 * **§ 22a Abs 6 K-SVFG:** „Für volle Kalendermonate des Ruhens der selbständigen künstlerischen Erwerbstätigkeit besteht kein
   Anspruch auf Beitragszuschuss.“
