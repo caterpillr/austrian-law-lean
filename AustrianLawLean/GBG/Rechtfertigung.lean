@@ -1,5 +1,4 @@
-import AustrianLawLean.WGG.UebergangBestand
-import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.GBG.Grundbuchsfristen
 
 /-!
 # Rechtfertigungsklage und Löschung der Vormerkung (GBG §§ 42 bis 45)
@@ -30,6 +29,8 @@ Abgefragt am 22. Dezember 2026 (RIS Justiz, Abfrage „GBG § n“, höchstens z
 * **RS0060750** (`ECLI:AT:OGH0002:1951:RS0060750`): Zu § 45 Abs 2 (nicht modelliert): »Wenn im Vormerkungsbescheid keine Frist für die Einbringung der Rechtfertigungsklage gesetzt wurde, ist über ein vom bücherlichen Vormann eingebrachtes Löschungsgesuch eine Tagsatzung anzuordnen.«
 * **RS0010799** (`ECLI:AT:OGH0002:1992:RS0010799`): nicht modelliert: Vorrang und Veräußerungsverbot.
 
+* **RS0060996** (`ECLI:AT:OGH0002:1991:RS0060996`): Lesart zu `fristWahrt`: eine Folgerung, keine Entscheidung zu § 42. »Fällt aber der letzte Tag einer Frist, vor deren Ablauf eine Handlung vorzunehmen ist, auf einen solchen Tag, so wird die Frist dahin verlängert, dass sie den nächstfolgenden Werktag einschließt.«
+
 **VwGH und VfGH:** Die Abfragen („GBG § n“, 22. Dezember 2026, nur Rechtssätze) ergaben zu diesen Paragraphen keine Treffer.
 
 ## Spannungen
@@ -37,14 +38,14 @@ Abgefragt am 22. Dezember 2026 (RIS Justiz, Abfrage „GBG § n“, höchstens z
 Keine dokumentierte Abweichung zwischen Wortlaut und Rechtsprechung in den gerechneten Fragen.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
-* Ob die Frist an einem freien Tag rückt, ist ohne Beleg nicht entschieden: nach dem 14. Tag bis zum verschobenen
-  Ende offen, erst danach nein (wie `WGG.UebergangBestand.fristBis`).
-* §§ 75, 81 und 82 GBG regeln die Fristen des Grundbuchsverfahrens; die Klagefrist des § 42 ist eine Klage beim
-  ‚zuständigen Gericht‘ und wird nicht daran gemessen.
+* Ob das Ende der Klagefrist an einem freien Tag rückt, sagt § 42 nicht. Gerechnet wird es wie jede Frist, vor deren Ablauf eine Handlung vorzunehmen ist
+  (RS0060996 mit Art 5 des Europäischen Übereinkommens über die Berechnung von Fristen, `GBG.Grundbuchsfristen.fristGB`; eine Folgerung, keine Entscheidung zu § 42);
+  beim Karfreitag und für Enden vor dem 28. April 1983 offen.
+* §§ 75, 81 und 82 GBG regeln die Fristen des Grundbuchsverfahrens; die Klage nach § 42 ist beim ‚zuständigen Gericht‘ zu erheben.
 
 ## Befunde
 
-* **Vierzehn Tage (`klage_14_tage`):** Der 14. Tag nach der Zustellung ist rechtzeitig.
+* **Vierzehn Tage (`klage_14_tage`):** Der 14. Tag nach der Zustellung ist rechtzeitig, ein freier 14. Tag rückt.
 * **Verlängerung verkürzt nie (`verlaengerung_verkuerzt_nicht`).**
 * **Klage vor dem Löschungsgesuch genügt (`klage_vor_gesuch_genuegt`):** Auch wenn die Frist schon abgelaufen war
   (§ 45 Abs 3). Die §§ 42 und 45 gelten nur, wenn die Rechtfertigung im Prozessweg nötig ist; eine schon erfolgte
@@ -58,7 +59,8 @@ Keine dokumentierte Abweichung zwischen Wortlaut und Rechtsprechung in den gerec
 
 ## Mutationstest
 
-Nach den Review-Befunden mit `tools/mutiere.py -j 1`, nur die geänderten Definitionen (`loeschungBewilligen`): 11 Mutanten, 8 gültig, alle getötet, 3 ungültig.
+Nach den Review-Befunden mit `tools/mutiere.py -j 1`, nur die geänderten Definitionen (`fristWahrt`): 7 Mutanten, 6 gültig,
+5 getötet, 1 überlebt, 1 ungültig. Der Überlebende (`<` gegen `≤` beim Vergleich mit dem 14. Tag) ist gleichwertig: bei Gleichheit sind beide Tage dieselben.
 
 ## Nicht modelliert
 
@@ -80,14 +82,9 @@ namespace AustrianLawLean.GBG.Rechtfertigung
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.GBG.Grundbuchsfristen (fristGB tageSpaeter)
 
-/-- Datum `n` Tage später, auch vor 2000 (Rechnung um 400 Jahre verschoben; der Kalender wiederholt sich).
-    * Keine eigene Stelle; Baustein für `fristWahrt`. -/
-def tageSpaeter (d : Datum) (n : Nat) : Datum :=
-  let s := (⟨d.jahr + 400, d.monat, d.tag⟩ : Datum).plusTage n
-  ⟨s.jahr - 400, s.monat, s.tag⟩
-
-/-- § 42 Abs 1 und § 43 Abs 1: Ist die Klage an diesem Tag noch in der Frist? Bis zum 14. Tag nach der Zustellung des Vormerkungsbeschlusses (bei Verlängerung bis zum späteren der beiden Tage) ja; danach offen bis zu dem Ende, das ein freier Tag ergäbe, sonst nein.
+/-- § 42 Abs 1 und § 43 Abs 1: Ist die Klage an diesem Tag noch in der Frist? Bis zum 14. Tag nach der Zustellung des Vormerkungsbeschlusses (bei Verlängerung bis zum späteren der beiden Tage) ja; ein freier Endtag rückt (`fristGB`), danach nein.
     @key 10001941/p42/abs1
     @key 10001941/p43/abs1/satz2 -/
 def fristWahrt (zustellung : Datum) (verlaengertBis : Option Datum) (tag : Datum) : Wertung :=
@@ -95,7 +92,7 @@ def fristWahrt (zustellung : Datum) (verlaengertBis : Option Datum) (tag : Datum
   let letzter := match verlaengertBis with
     | some v => if Datum.lt vierzehnter v then v else vierzehnter
     | none => vierzehnter
-  AustrianLawLean.WGG.UebergangBestand.fristBis (tageSpaeter letzter 1) letzter tag
+  fristGB letzter tag
 
 /-- § 44: Braucht es keine besondere Rechtfertigungsklage? Ist bei Überreichung des Ansuchens der Prozess schon anhängig und die Ausdehnung auf die Rechtfertigung noch zulässig: ja; sonst sagt § 44 nichts.
     @key 10001941/p44/t1 -/
@@ -116,10 +113,10 @@ def loeschungBewilligen (klageNoetig gerechtfertigt : Bool) (zustellung : Datum)
   else if !klageNoetig then .offen
   else if klageVorGesuch then .nein else Wertung.nicht (fristWahrt zustellung verlaengertBis gesuch)
 
-/-- § 42: Zustellung am 1. 12. 2026. Der 15. 12. ist der 14. Tag (ja), der 16. 12. zu spät; fällt der 14. Tag auf den Sonntag (20. 12.), ist der Montag offen und der Dienstag zu spät. -/
+/-- § 42: Zustellung am 1. 12. 2026. Der 15. 12. ist der 14. Tag (ja), der 16. 12. zu spät; fällt der 14. Tag auf den Sonntag (20. 12.), ist der Montag noch rechtzeitig und der Dienstag zu spät. -/
 theorem klage_14_tage :
     fristWahrt ⟨2026, 12, 1⟩ none ⟨2026, 12, 15⟩ = .ja ∧ fristWahrt ⟨2026, 12, 1⟩ none ⟨2026, 12, 16⟩ = .nein ∧
-      fristWahrt ⟨2026, 12, 6⟩ none ⟨2026, 12, 20⟩ = .ja ∧ fristWahrt ⟨2026, 12, 6⟩ none ⟨2026, 12, 21⟩ = .offen ∧
+      fristWahrt ⟨2026, 12, 6⟩ none ⟨2026, 12, 20⟩ = .ja ∧ fristWahrt ⟨2026, 12, 6⟩ none ⟨2026, 12, 21⟩ = .ja ∧
       fristWahrt ⟨2026, 12, 6⟩ none ⟨2026, 12, 22⟩ = .nein ∧ fristWahrt ⟨1995, 3, 1⟩ none ⟨1995, 3, 15⟩ = .ja ∧
       fristWahrt ⟨1995, 3, 1⟩ none ⟨1995, 3, 16⟩ = .nein := by decide
 
