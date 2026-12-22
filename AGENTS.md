@@ -36,6 +36,15 @@ neue Arbeitspakete (Milestones) definieren, Gesetzesänderungen erkennen und jed
   verweist unmittelbar auf sie (z. B. EMRK). Die Einstufung als Katalog steht je Gesetz bzw. Anlage mit Begründung
   im Stand und ist prüfbar; Webseite und Karte zeigen den Anteil am Regelungsgehalt (Ziel) und den Anteil an allen
   Dokumenten getrennt. Im Zweifel gilt Regelungsgehalt.
+  **Trennlinie (Harald, 22. 12. 2026):** Was beschreibt, was jemand lernen oder können soll, ist Katalog; was über
+  Zulassung, Bestehen oder nötige Stunden entscheidet, wird formalisiert; Anlagen mit beidem werden aufgeteilt. So bei
+  den Ausbildungen der Gesundheitsberufe, der Grundausbildung im Bundesdienst, den FH-Ausbildungen der
+  medizinisch-technischen Dienste (Mindestanforderungen an die praktische Ausbildung: formalisieren) und den
+  Ausbildungsordnungen der Lehrberufe (Prüfungsaufgaben: Katalog; Dauer, Bewertung, Bestehen: formalisieren).
+  Prüfungsordnungen sind kein Katalog (Prüfungsgebiete als Tabelle), bei Curricula und Bildungsstandards nur die
+  Kompetenzanlagen. **Vordrucke und Muster** (Zeugnisse, Formulare) zählen wie Kataloge, mit eigener Kennzeichnung
+  „Vordruck“: Formalisiert wird, wann sie zu verwenden sind und welche Angaben Pflicht sind. Listen, an denen eine
+  Rechtsfolge hängt (Suchtgifte, Abfallarten, Bundesstraßen), sind Regelungsgehalt. Für Landesrecht gilt dasselbe.
 * **Keine Rechtsauskunft:** Jede Datei weist ausdrücklich darauf hin („Keine Rechtsauskunft. Siehe
   README.“).
 
