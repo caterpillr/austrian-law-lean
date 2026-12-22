@@ -94,7 +94,7 @@ Das Modul `Zahlungsvereinbarung45a` bildet §§ 45a und 46 in Definitionen und S
 
 ## Mutationstest
 
-Nachtrag mit EO Paket 26 (`-j 1 --def wirkung45a --def fortsetzungNachBehoerde45a --def einstellungNachBehoerde45a`): MUT3
+Nachtrag mit EO Paket 26 (`-j 1 --def wirkung45a --def fortsetzungNachBehoerde45a --def einstellungNachBehoerde45a`): 18 Mutanten, 16 gültig, 15 getötet, 1 überlebt, 2 ungültig. Der Überlebende vertauscht nur die beiden Glieder von `Wertung.und` und ist gleichwertig.
 
 Nachlauf nach dem Review (voller Lauf, `tools/mutiere.py` mit `-j 2`): 63 Mutanten, 49 gültig, 43 getötet, 6 überlebt, 14 ungültig. Die sechs Überlebenden sind die unten als gleichwertig begründeten; die im ersten Lauf überlebenden und danach durch neue Teilsätze getöteten Mutanten sind getötet.
 

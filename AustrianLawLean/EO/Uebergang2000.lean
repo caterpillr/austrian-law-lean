@@ -89,7 +89,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit der Norm in der Form ‚EO-Nov 2000 
 
 ## Mutationstest
 
-MUTATION
+`tools/mutiere.py` mit `-j 1` (22. Dezember 2026): 181 Mutanten, 175 gültig, 175 getötet, 0 überlebt, 6 ungültig. Dazu sieben Handmutanten, auch für die Definitionen ohne gültigen Werkzeug-Mutanten (`anwendbar2000`, `geldstrafe3`), alle getötet.
 
 ## Nicht modelliert
 

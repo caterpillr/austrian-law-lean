@@ -130,7 +130,7 @@ Das Modul `Exekutionstitel1` bildet §§ 1 und 2 EO in Definitionen und Sätzen 
 
 ## Mutationstest
 
-Nachtrag mit EO Paket 26 (`-j 1 --def erfasst1z8 --def voraussetzungNach1`): MUT1
+Nachtrag mit EO Paket 26 (`-j 1 --def erfasst1z8 --def voraussetzungNach1`): 22 Mutanten, 22 gültig, 14 getötet, 8 überlebt. Alle acht vertauschen nur die beiden Glieder von `Wertung.und` oder `Wertung.oder` und sind gleichwertig. Zwei Handmutanten (Stichtag oder Ausspruch nicht beachtet): getötet.
 
 `tools/mutiere.py` mit `-j 1` (voller Lauf): 130 Mutanten, 111 gültig, 73 getötet, 38 überlebt, 19 ungültig. 29 Überlebende verschoben die Nummer einer Ziffer in einer früheren Hilfsfunktion (Nummer je Akt für § 2 Abs 1), die die Sätze nur an den Grenzen prüften; sie ist gestrichen, `vonAbs1Erfasst2` nennt jetzt die nicht erfassten Akte selbst, und `abs1_ziffern2` prüft je einen Akt der Z 9, 13, 16 dazu. Nachlauf mit `-j 1` über `vonAbs1Erfasst2`, `gleichstellung2` und `exekutionstitel2`: 7 Mutanten, 4 gültig, 4 getötet, 0 überlebt, 3 ungültig.
 

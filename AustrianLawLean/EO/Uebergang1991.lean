@@ -99,7 +99,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit der Norm in der Form ‚EO ArtXXXIV�
 
 ## Mutationstest
 
-MUTATION
+`tools/mutiere.py` mit `-j 1` (22. Dezember 2026): 216 Mutanten, 204 gültig, 202 getötet, 2 überlebt, 12 ungültig. Die beiden Überlebenden lagen in `altfall1991` (`nein` statt `offen`); `altfall1991_nur_bescheid` prüft jetzt den genauen Wert, danach lief `altfall1991` neu (3 gültig, 3 getötet). Dazu fünf Handmutanten, auch für die Definitionen ohne gültigen Werkzeug-Mutanten (darunter `anwendbar1991`), alle getötet.
 
 ## Nicht modelliert
 

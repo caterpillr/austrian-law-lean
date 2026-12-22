@@ -152,7 +152,7 @@ Das Modul `Einstellung39` bildet §§ 39, 40, 41 und 41a in Definitionen und Sä
 
 ## Mutationstest
 
-Nachtrag mit EO Paket 26 (`-j 1 --def stundung499 --def grund40`): MUT2
+Nachtrag mit EO Paket 26 (`-j 1 --def stundung499 --def grund40`): 8 Mutanten, 8 gültig, 7 getötet, 1 überlebt. Er vertauscht in `grund40` die beiden Tage von `verzichtBeide35`; die Funktion vergleicht beide Lesarten und ist darin symmetrisch, also gleichwertig. `stundung499` hat keinen gültigen Werkzeug-Mutanten; drei Handmutanten: getötet.
 
 Nachlauf nach dem Review (voller Lauf, `tools/mutiere.py` mit `-j 2`): 101 Mutanten, 90 gültig, 84 getötet, 6 überlebt, 11 ungültig. Alle sechs Überlebenden sind gleichwertig (siehe unten); die im ersten Lauf überlebenden und danach durch neue Sätze getöteten Mutanten in `Fall39.grund` und `nurAufAntrag39` sind getötet.
 
