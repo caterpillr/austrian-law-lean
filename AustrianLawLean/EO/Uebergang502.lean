@@ -54,7 +54,7 @@ Zu §§ 502 und 506 ist die Rechtsprechung nicht abgefragt.
 
 ## Mutationstest
 
-`tools/mutiere.py` (22. Dezember 2026): 85 Mutanten, 67 gültig, 66 getötet, 1 überlebt, 18 ungültig. Der Überlebende tauscht in `alterAntrag502` den Anknüpfungspunkt gegen den der Rechtshandlung und ist gleichwertig: Beide haben denselben Stichtag.
+`tools/mutiere.py` (22. Dezember 2026): 83 Mutanten, 66 gültig, 65 getötet, 1 überlebt, 17 ungültig. Der Überlebende tauscht in `alterAntrag502` den Anknüpfungspunkt gegen den der Rechtshandlung und ist gleichwertig: Beide haben denselben Stichtag.
 
 ## Nicht modelliert
 

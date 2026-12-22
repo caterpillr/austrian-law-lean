@@ -107,7 +107,7 @@ Abgefragt am 22. Dezember 2026, Justiz: §§ 484 bis 496 (je 0 Treffer). Die Bes
 
 ## Mutationstest
 
-MUTATION
+`tools/mutiere.py` (22. Dezember 2026): 341 Mutanten, 321 gültig, 321 getötet, 0 überlebt, 20 ungültig. Im ersten Lauf überlebten drei in `beginn484`; dafür kam `beginn484_ausnahmen` dazu, danach lief nur `beginn484` neu (50 gültig, 50 getötet). `anwendbar484`, `sinngemaess486` und `vorkehrung486` haben keinen gültigen Werkzeug-Mutanten; acht Handmutanten, alle getötet.
 
 ## Nicht modelliert
 
@@ -636,6 +636,13 @@ theorem beginn484_schliesst_an (r : Regel484) :
   · cases r <;> decide
   · intro i h
     cases r <;> cases h <;> decide +kernel
+
+/-- **Die drei Ausnahmen mit ihren Tagen (§ 488 Abs 1 und 3, § 490 Abs 1 und 6, § 495):** letzter alter Tag und Tag des Inkrafttretens. -/
+theorem beginn484_ausnahmen :
+    ∀ x ∈ ([(.p488abs3, ⟨2005, 1, 20⟩, ⟨2005, 9, 1⟩), (.p490abs6, ⟨2007, 12, 31⟩, ⟨2008, 3, 1⟩),
+      (.p495satz2, ⟨2009, 6, 30⟩, ⟨2011, 1, 1⟩)] : List (Regel484 × Datum × Datum)),
+      (stichtag484 x.1).letzterAlterTag = x.2.1 ∧ (beginn484 x.1).map ersterTag484 = some x.2.2 := by
+  decide +kernel
 
 /-- **Ein einziges Ereignis nach dem Stichtag genügt (für jede Regel und alle Tatsachen):** Kommt ein maßgebliches Ereignis dazu, das nach dem Stichtag liegt, ist die geänderte Fassung anzuwenden, was sonst auch vorliegt. -/
 theorem gilt484_ein_ereignis (s : Stichtag484) (ts : List (Ereignis484 × KalenderTag)) (e : Ereignis484) (t : KalenderTag)

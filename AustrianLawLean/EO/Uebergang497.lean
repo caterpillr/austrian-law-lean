@@ -101,7 +101,7 @@ Abgefragt am 22. Dezember 2026, Justiz: §§ 497 bis 501, 503 und 504 (je 0 Tref
 
 ## Mutationstest
 
-MUTATION
+`tools/mutiere.py` (22. Dezember 2026): 187 Mutanten, 169 gültig, 169 getötet, 0 überlebt, 18 ungültig. `anwendbar497` hat keinen gültigen Werkzeug-Mutanten; zwei Handmutanten, beide getötet.
 
 ## Nicht modelliert
 
