@@ -34,3 +34,7 @@ Artikel deshalb ohne Dokumentnummer genannt.
   Kindergarten vor der Schule), daher gleichwertig.
 
 `ersterPflichtjahr` und `fuenftesVollendet` sind jetzt Verweise ohne eigene Mutanten.
+
+## Gate
+
+Volles Gate am 22. 12. 2026 auf dc4fd7af: alle 18 Prüfungen grün, samt Negativkontrollen.
