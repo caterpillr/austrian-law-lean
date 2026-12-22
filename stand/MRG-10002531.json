@@ -72,7 +72,8 @@
         "AustrianLawLean/GrStG/Steuer.lean",
         "AustrianLawLean/MRG/Mietvertrag.lean",
         "AustrianLawLean/Pruefungen/Mietvertrag.lean",
-        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean"
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean",
+        "AustrianLawLean/WGG/AbrechnungWohnungseigentum.lean"
       ]
     },
     {
