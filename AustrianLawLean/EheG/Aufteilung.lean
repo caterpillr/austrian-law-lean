@@ -1,8 +1,14 @@
+import AustrianLawLean.Grundlagen.Fristende
+
 /-!
 # Aufteilung des ehelichen Vermögens (§§ 81, 82, 83, 91, 95 EheG)
 
 Fassung: RIS, geltende Fassung am 4. Dezember 2026. EheG § 81 (`NOR12024822`), § 82 (`NOR40108870`),
 § 83 (`NOR12024824`), § 91 (`NOR12041172`), § 95 (`NOR12024836`).
+
+Zitierte Normen außerhalb der Fassung: ABGB § 902 (`NOR12018626`) und § 903 (`NOR12018627`), Europäisches
+Übereinkommen über die Berechnung von Fristen Art 5 (`NOR12010626`); die Verschiebung an einem freien Tag rechnet
+`Grundlagen.Fristende`.
 
 Zitate:
 * **§ 81 Abs 1 Satz 1 EheG:** „Wird die Ehe geschieden, aufgehoben oder für nichtig erklärt, so sind das
@@ -48,6 +54,27 @@ eigens EheG §§ 81 ff; Rechtssätze zur Aufteilung (etwa zur Gewichtung der Bei
 Hälfteteilung als Ausgangspunkt) sind daher **nicht** zitiert. Die in diesem Modul benutzte
 Aufteilungsquote ist ein Parameter (Ausdruck der Billigkeit nach § 83 Abs 1), kein Rechtssatz.
 
+Zur Jahresfrist des § 95 am 22. Dezember 2026 in den Entscheidungstexten (Justiz) gesucht (§ 95 EheG mit § 903, mit
+Werktag und mit Postaufgabe) und im Volltext gelesen:
+
+* **OGH 2 Ob 636/90** (30. 1. 1991, `JJT_19910130_OGH0002_002OB000636_9000000_000`), Rechtskraft am 22. Jänner 1988,
+  Antrag am Montag, 23. Jänner 1989: »Die Einjahresfrist des § 95 EheG ist eine Präklusivfrist«; »sie ist nach
+  §§ 902, 903 ABGB zu berechnen«. »Der Endtermin wäre im vorliegenden Fall der 22. Jänner 1989 gewesen. Da dieser Tag
+  jedoch ein Sonntag war, lief die einjährige Frist des § 95 EheG in analoger Anwendung des § 903 dritter Satz ABGB
+  erst am nachfolgenden Werktag, demnach am 23. Jänner 1989, ab.« Einordnung: Das Ende rückt (`inJahresfrist95`).
+  Entschieden ist der Sonntag; für den Feiertag folgt dasselbe aus § 903 Satz 3 ABGB.
+* **OGH 4 Ob 285/04x** (14. 3. 2005, `JJT_20050314_OGH0002_0040OB00285_04X0000_000`): Die Frist ist
+  nach herrschender Auffassung »eine materiellrechtliche Fall-, Ausschluss- oder Präklusivfrist. Sie wird durch Antragstellung bei Gericht gewahrt. Die
+  Postaufgabe des Antrags reicht nicht aus, weil § 89 GOG nur auf prozessuale Fristen anzuwenden ist«. Einordnung:
+  Maßgebend ist der Tag, an dem der Antrag bei Gericht einlangt.
+* **OGH 1 Ob 536/92** (19. 2. 1992, `JJT_19920219_OGH0002_0010OB00536_9200000_000`): ebenso »eine materiellrechtliche
+  Ausschlussfrist, deren Nichtbeachtung zum Anspruchsverlust führt«; auf Fallfristen werden die Verjährungsvorschriften
+  »weitgehend sinngemäß angewendet« (Vergleichsverhandlungen). Hemmung ist nicht modelliert.
+* **OGH 1 Ob 46/13s** (11. 4. 2013, `JJT_20130411_OGH0002_0010OB00046_13S0000_000`): Nach Ablauf der Jahresfrist können
+  die Parteien »zwar nicht die Zuweisung weiterer, nicht rechtzeitig behaupteter Vermögensgegenstände verlangen«; die
+  Forderung einer Ausgleichszahlung »wird davon allerdings nicht berührt«. Einordnung: Grenze der Frist in einem
+  Verfahren, das schon läuft; nicht modelliert.
+
 ## Befunde
 
 * **Erbstück und Geschenk bleiben draußen (`geschenkte_sache_nicht_aufteilbar`):** Was ein Ehegatte in die
@@ -59,19 +86,23 @@ Aufteilungsquote ist ein Parameter (Ausdruck der Billigkeit nach § 83 Abs 1), k
   Ausnahmen Z 2 bis 4 bleiben stets ausgenommen.
 * **Das Jahr (`aufteilung_nach_einem_jahr_erloschen`):** Wird der Anspruch nicht binnen einem Jahr nach
   Rechtskraft der Scheidung anerkannt oder geltend gemacht, erlischt er; dies gilt unabhängig vom Wert.
+* **Der freie Tag am Ende (`jahresfrist_sonntag_nachgebildet`, `jahresfrist_freie_tage`):** Endet das Jahr an einem
+  Samstag, Sonntag oder Feiertag, genügt noch der nächste Werktag; am Karfreitag bleibt das offen.
 * **Ausgleichszahlung erhält die Masse (`ausgleich_erhaelt_masse`,
   `keine_zahlung_bei_gleichheit`):** Zahlt der eine Ehegatte dem anderen die Ausgleichszahlung, bleibt die
   Summe der Werte gleich (`ausgleich_erhaelt_masse`); bei Quote 50 % und gleichen Zuteilungen ist nichts
   zu zahlen (`keine_zahlung_bei_gleichheit`).
 
 **Annahmen:** (1) Geld in Cent. (2) Der Wert der Aufteilungsmasse ist gegeben; die Bewertung ist nicht
-modelliert. (3) Fristen in Monaten zählen **verstrichene Monate, ohne den Tag gleicher Benennung**
-(Fristende nach § 902 Abs 2 ABGB: Eine Frist von einem Jahr ab Rechtskraft am 15. 3. 2027 endet mit Ablauf des
-15. 3. 2028). Am 15. 3. 2028 sind seit dem 15. 3. 2027 erst 11 Monate verstrichen, am 16. 3. 2028 sind es 12.
-„Binnen einem Jahr“ heißt daher `monate < 12`, „frühestens zwei Jahre vor“ `monate < 24`. Wer mit
-vollendeten Monaten rechnet (Datumsdifferenz, am 15. 3. 2028 gleich 12), liegt am Tag gleicher Benennung um eins
-zu hoch; gerechnet mit „vollen Monaten“ und `≤` wären bis zu 29 Tage zu viel zugelassen worden (Review AP 162).
-Mit Kalenderdaten rechnet `EPG.Aufteilung`.
+modelliert. (3) Die zwei Jahre des § 91 Abs 1 zählen in **verstrichenen Monaten, ohne den Tag gleicher Benennung**:
+Bei einer Verringerung am 5. 4. 2024 sind am 5. 4. 2026 erst 23 Monate verstrichen, am 6. 4. 2026 sind es 24.
+„Frühestens zwei Jahre vor“ heißt daher `monate < 24`. Wer mit vollendeten Monaten rechnet (Datumsdifferenz), liegt am
+Tag gleicher Benennung um eins zu hoch (Review AP 162). Mit Kalenderdaten rechnet hier `EPG.Aufteilung`.
+Das Jahr des § 95 rechnet mit Datum und Kalender (`inJahresfrist95`): Der Tag der Rechtskraft zählt nicht, das Jahr endet
+am Tag gleicher Benennung (§ 902 ABGB; beim 29. Februar am 28.). An einem Samstag, Sonntag oder Feiertag rückt das Ende
+auf den nächsten Werktag. Für den Sonntag ist das entschieden, für den Samstag folgt es aus Art 5 EuFrÜb; ob der Karfreitag
+mitzählt, ist offen (`Regel.zivilrecht`). Endet das Jahr rechnerisch vor dem 1. Jänner 2000, ist jeder spätere Tag offen,
+weil die Tageszählung erst dort beginnt. Wann das Urteil rechtskräftig wird, ist Eingabe.
 (4) Die Quote in Prozent wählt der Aufrufer (Billigkeit, § 83); ganze Prozent genügen für das Modell.
 
 ## Nicht modelliert
@@ -80,14 +111,20 @@ Mit Kalenderdaten rechnet `EPG.Aufteilung`.
   Beitragsbegriff des Abs 2 als Wertung, das Vermeidungsgebot für Berührung (§ 84), die Übertragung der
   Ehewohnung (§ 87), Ausgleichszahlung mit Ratenzahlung (§ 94), die Unternehmensausnahmen im Einzelnen
   (§ 82 Abs 1 Z 3 und 4, § 91 Abs 2 und 3), Bewertung und Schulden (§ 81 Abs 1 Satz 2).
+* Hemmung der Jahresfrist (§ 95) durch Vergleichsverhandlungen und die Ausgleichszahlung, die erst nach Ablauf der Frist
+  im laufenden Verfahren verlangt wird.
 * Die Aufteilung im Fall des Todes eines Ehegatten (§ 82 Abs 1 Z 2 bis 4 sind nur als Merkmale gegeben).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 81, 82, 83, 91, 95 EheG | `geschenkte_sache_nicht_aufteilbar`, `geerbte_wohnung_mit_ausnahme_aufteilbar`, `geerbter_hausrat_mit_bedarf_aufteilbar`, `ausgleich_erhaelt_masse`, `aufteilung_nach_einem_jahr_erloschen`
+-- Modultabelle: §§ 81, 82, 83, 91, 95 EheG | `geschenkte_sache_nicht_aufteilbar`, `geerbte_wohnung_mit_ausnahme_aufteilbar`, `geerbter_hausrat_mit_bedarf_aufteilbar`, `ausgleich_erhaelt_masse`, `aufteilung_nach_einem_jahr_erloschen`, `jahresfrist_sonntag_nachgebildet`, `jahresfrist_freie_tage`, `jahresfrist_vor_2000`
 
 namespace AustrianLawLean.EheG.Aufteilung
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender Regel argKalender)
 
 /-- Art des Vermögensgegenstandes nach § 81 EheG. -/
 inductive Art where
@@ -217,31 +254,97 @@ example : ausgleichszahlungAnB 30000000 10000000 50 = 10000000 := by decide
 def verringerungEinzubeziehen (monateVorKlage : Nat) (zugestimmt widerspricht : Bool) : Bool :=
   decide (monateVorKlage < 24) && !zugestimmt && widerspricht
 
-/-- § 95 EheG: Der Anspruch bleibt nur bestehen, wenn er binnen einem Jahr nach Rechtskraft durch Vertrag
-    oder Vergleich anerkannt oder gerichtlich geltend gemacht wird. `monateSeitRechtskraft`: die seit der
-    Rechtskraft verstrichenen Monate, **ohne den Tag gleicher Benennung** (Rechtskraft am 15. 3. 2027: am
-    15. 3. 2028 sind es 11, am 16. 3. 2028 sind es 12); die Grenze ist `< 12`. -/
-def anspruchBleibt (monateSeitRechtskraft : Nat) (anerkanntOderGeltendGemacht : Bool) : Bool :=
-  decide (monateSeitRechtskraft < 12) && anerkanntOderGeltendGemacht
+/-- § 95 EheG mit § 902 ABGB: Das rechnerische Ende der Jahresfrist: der Tag gleicher Benennung ein Jahr nach dem Eintritt
+    der Rechtskraft (dieser Tag zählt nicht; beim 29. Februar der 28.). -/
+def jahresEnde95 (rechtskraft : Datum) : Datum := rechtskraft.plusJahre 1
 
-/-- Befund: Nach Ablauf des Jahres (zwölf verstrichene Monate) bleibt der Anspruch nie bestehen. -/
-theorem aufteilung_nach_einem_jahr_erloschen (m : Nat) (h : 12 ≤ m) (b : Bool) :
-    anspruchBleibt m b = false := by
-  simp [anspruchBleibt]
-  omega
+/-- **§ 95 EheG mit §§ 902, 903 ABGB:** Liegt der Tag `tag` noch in der Jahresfrist ab `rechtskraft`? Bis zum rechnerischen Ende
+    `ja`. Fällt es auf einen Samstag, Sonntag oder Feiertag, noch bis zum nächsten Werktag `ja` (OGH 2 Ob 636/90 zum
+    Sonntag; `Regel.zivilrecht`), am Karfreitag bis dahin `offen`; danach `nein`. `rechtskraft` ist der Tag, an dem die
+    Rechtskraft eintritt; er kann für jede Partei ein anderer sein (Eingabe). Endet das Jahr rechnerisch vor dem
+    1. Jänner 2000, ist jeder Tag danach `offen` (die Tageszählung beginnt erst dort). -/
+def inJahresfrist95 (k : Fristkalender) (rechtskraft tag : Datum) : Wertung :=
+  if Datum.le tag (jahresEnde95 rechtskraft) then .ja
+  else if (jahresEnde95 rechtskraft).jahr < 2000 then .offen
+  else (Regel.zivilrecht.ende k (jahresEnde95 rechtskraft).toTag).rechtzeitig tag.toTag
+
+/-- **§ 95 EheG:** Bleibt der Anspruch bestehen? Nur, wenn er binnen einem Jahr nach Eintritt der Rechtskraft durch Vertrag oder
+    Vergleich anerkannt oder gerichtlich geltend gemacht wird (`inJahresfrist95`). `tag`: der Tag der Anerkennung oder der Tag,
+    an dem der Antrag **bei Gericht einlangt**; die Postaufgabe reicht nicht (OGH 4 Ob 285/04x). Ohne Anerkennung oder
+    Geltendmachung `nein`. -/
+def anspruchBleibt (k : Fristkalender) (rechtskraft tag : Datum) (anerkanntOderGeltendGemacht : Bool) : Wertung :=
+  if anerkanntOderGeltendGemacht then inJahresfrist95 k rechtskraft tag else .nein
+
+/-- Befund: Nach Ablauf des Jahres bleibt der Anspruch nie bestehen, für jeden Kalender und jede Rechtskraft: `tag` liegt nach
+    dem rechnerischen Ende (`hr`) und nach dem spätesten Ende der Verschiebung (`hs`); das Jahr endet 2000 oder später. -/
+theorem aufteilung_nach_einem_jahr_erloschen (k : Fristkalender) (r t : Datum) (b : Bool)
+    (h2000 : 2000 ≤ (jahresEnde95 r).jahr) (hr : Datum.lt (jahresEnde95 r) t = true)
+    (hs : (Regel.zivilrecht.ende k (jahresEnde95 r).toTag).spaet < t.toTag) :
+    anspruchBleibt k r t b = .nein := by
+  have hn := Grundlagen.Fristende.rechtzeitig_nein_wenn_spaet_lt _ _
+    (Grundlagen.Fristende.ende_frueh_le_spaet Regel.zivilrecht k (jahresEnde95 r).toTag) hs
+  cases b <;> simp [anspruchBleibt, inJahresfrist95, Datum.le_eq_false_of_lt _ _ hr, Nat.not_lt.mpr h2000, hn]
+
+/-- Befund: Bis zum rechnerischen Ende wahrt jede Anerkennung oder Geltendmachung den Anspruch, für jeden Kalender und jedes
+    Jahr. -/
+theorem bis_zum_jahrestag_gewahrt (k : Fristkalender) (r t : Datum) (h : Datum.le t (jahresEnde95 r) = true) :
+    anspruchBleibt k r t true = .ja := by
+  simp [anspruchBleibt, inJahresfrist95, h]
+
+/-- **Ende an einem Sonntag, der Fall aus OGH 2 Ob 636/90 auf andere Jahre übertragen:** Gerechnet sind die Rechtskraft am
+    22. Jänner 2016 und das Ende am Sonntag, 22. Jänner 2017, nicht die Daten der Entscheidung. Dort trat die Rechtskraft am
+    22. Jänner 1988 ein, das Jahr endete am Sonntag, 22. Jänner 1989, und der Antrag langte am Montag, 23. Jänner 1989, noch
+    rechtzeitig ein. Grund der Übertragung: Die Tageszählung beginnt am 1. Jänner 2000; 2017 fällt jeder Tag auf denselben
+    Wochentag wie 1989. Am Montag `ja`, am Dienstag `nein`. -/
+theorem jahresfrist_sonntag_nachgebildet :
+    anspruchBleibt argKalender ⟨2016, 1, 22⟩ ⟨2017, 1, 22⟩ true = .ja ∧
+    anspruchBleibt argKalender ⟨2016, 1, 22⟩ ⟨2017, 1, 23⟩ true = .ja ∧
+    anspruchBleibt argKalender ⟨2016, 1, 22⟩ ⟨2017, 1, 24⟩ true = .nein := by
+  decide +kernel
+
+/-- **Andere freie Tage am Ende (Folgerung):** Feiertag Dienstag, 8. Dezember 2026: noch am 9. `ja`, am 10. `nein`. Samstag,
+    12. Dezember 2026: noch am Montag, 14., `ja`, am 15. `nein`. Karfreitag, 3. April 2026: bis Dienstag nach Ostern, 7. April,
+    `offen`, am 8. `nein`. -/
+theorem jahresfrist_freie_tage :
+    anspruchBleibt argKalender ⟨2025, 12, 8⟩ ⟨2026, 12, 9⟩ true = .ja ∧
+    anspruchBleibt argKalender ⟨2025, 12, 8⟩ ⟨2026, 12, 10⟩ true = .nein ∧
+    anspruchBleibt argKalender ⟨2025, 12, 12⟩ ⟨2026, 12, 14⟩ true = .ja ∧
+    anspruchBleibt argKalender ⟨2025, 12, 12⟩ ⟨2026, 12, 15⟩ true = .nein ∧
+    anspruchBleibt argKalender ⟨2025, 4, 3⟩ ⟨2026, 4, 3⟩ true = .ja ∧
+    anspruchBleibt argKalender ⟨2025, 4, 3⟩ ⟨2026, 4, 7⟩ true = .offen ∧
+    anspruchBleibt argKalender ⟨2025, 4, 3⟩ ⟨2026, 4, 8⟩ true = .nein := by
+  decide +kernel
+
+/-- **Ende an einem Werktag:** Rechtskraft am 15. März 2027: am Mittwoch, 15. März 2028, `ja`, am 16. `nein`; ohne Anerkennung oder
+    Geltendmachung `nein`. Rechtskraft am 29. Februar 2024: Ende am Freitag, 28. Februar 2025. -/
+theorem jahresfrist_werktag :
+    anspruchBleibt argKalender ⟨2027, 3, 15⟩ ⟨2028, 3, 15⟩ true = .ja ∧
+    anspruchBleibt argKalender ⟨2027, 3, 15⟩ ⟨2028, 3, 16⟩ true = .nein ∧
+    anspruchBleibt argKalender ⟨2027, 3, 15⟩ ⟨2027, 6, 1⟩ false = .nein ∧
+    anspruchBleibt argKalender ⟨2024, 2, 29⟩ ⟨2025, 2, 28⟩ true = .ja ∧
+    anspruchBleibt argKalender ⟨2024, 2, 29⟩ ⟨2025, 3, 1⟩ true = .nein := by
+  decide +kernel
+
+/-- **Grenze der Tageszählung:** Endet das Jahr am 31. Dezember 1999, ist der 1. Jänner 2000 und jeder spätere Tag `offen`, der letzte
+    Tag selbst `ja`. Endet es am Samstag, 1. Jänner 2000, wird gerechnet: am Montag, 3. Jänner, `ja`, am 4. `nein`. -/
+theorem jahresfrist_vor_2000 :
+    anspruchBleibt argKalender ⟨1998, 12, 31⟩ ⟨1999, 12, 31⟩ true = .ja ∧
+    anspruchBleibt argKalender ⟨1998, 12, 31⟩ ⟨2000, 1, 1⟩ true = .offen ∧
+    anspruchBleibt argKalender ⟨1998, 12, 31⟩ ⟨2001, 1, 1⟩ true = .offen ∧
+    anspruchBleibt argKalender ⟨1999, 1, 1⟩ ⟨2000, 1, 3⟩ true = .ja ∧
+    anspruchBleibt argKalender ⟨1999, 1, 1⟩ ⟨2000, 1, 4⟩ true = .nein := by
+  decide +kernel
 
 example :
     verringerungEinzubeziehen 10 false true = true ∧
     verringerungEinzubeziehen 30 false true = false ∧
-    verringerungEinzubeziehen 10 true true = false ∧
-    anspruchBleibt 11 true = true ∧ anspruchBleibt 11 false = false ∧ anspruchBleibt 13 true = false := by
+    verringerungEinzubeziehen 10 true true = false := by
   decide
 
 /-- Grenzfälle der Monatszählung: 23 verstrichene Monate (am Tag gleicher Benennung zwei Jahre später) sind noch
-    zulässig, 24 nicht mehr; ebenso 11 und 12 bei der Jahresfrist. -/
+    zulässig, 24 nicht mehr. -/
 example :
-    verringerungEinzubeziehen 23 false true = true ∧ verringerungEinzubeziehen 24 false true = false ∧
-    anspruchBleibt 11 true = true ∧ anspruchBleibt 12 true = false := by
+    verringerungEinzubeziehen 23 false true = true ∧ verringerungEinzubeziehen 24 false true = false := by
   decide
 
 end AustrianLawLean.EheG.Aufteilung
