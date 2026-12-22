@@ -231,8 +231,8 @@ die Höhe der zurückbehaltenen Summe sind nicht modelliert. Der Unterschied am 
   Modell sagt, ob eine Zahlung verfrüht ist, und rechnet den Teil nicht aus.
 * Die schuldrechtliche und die pfandrechtliche Sicherung (§§ 8, 11), der Treuhänder (§§ 12, 13), die Lastenfreistellung
   (§ 9 Abs 3) und die Sonderfälle des § 7 Abs 6; ob eine Sicherung vorliegt, ist Eingabe (`sicherungLiegtVor`).
-* Ob ein Bauabschnitt „fertiggestellt“ ist (etwa ein Rechtsmangel wie fremdes Vorbehaltseigentum an der Heizungsanlage, OGH
-  RS0135237; die Bezugsfertigstellung ohne vollständige Fertigstellungsanzeige nach der NÖ Bauordnung, OGH 7 Ob 177/25t), ist
+* Ob ein Bauabschnitt „fertiggestellt“ ist (etwa die Bezugsfertigstellung ohne vollständige Fertigstellungsanzeige nach der NÖ
+  Bauordnung, OGH 7 Ob 177/25t; ein Rechtsmangel wie fremdes Vorbehaltseigentum an der Heizungsanlage, OGH RS0135237), ist
   Eingabe: der erreichte Abschnitt. Nach § 13 Abs 1 BTVG ist der Abschluss eines Bauabschnitts nach dem Fertigstellungsgrad der
   Hauptanlage zu beurteilen (bei mehreren selbständigen Bauwerken nach dem Bauwerk, auf das sich der Anspruch bezieht); auch
   das steckt in der Eingabe. Gewöhnliche Mängel hindern den Abschluss eines Abschnitts nicht (3 Ob 123/13d Punkt 10.3 mit
