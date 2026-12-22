@@ -1463,6 +1463,42 @@
         "AustrianLawLean/AGesVG/Vollziehung.lean"
       ],
       "notiz": "RIS-Kürzel Anti-GesichtsverhüllungsG (AGesVG, Gesetzesnummer 20009892); am 21. 12. 2026 abgefragt (Rechtssätze, `tools/rechtsprechung.py norm`); unter dem Kürzel AGesVG findet das RIS nichts"
+    },
+    {
+      "gesichtet": [],
+      "norm": "LeichenbestattungsG Wr 2004 §25",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WrLBG/Urne.lean"
+      ],
+      "notiz": "Ra 2021/11/0167 (4. 5. 2023), Rechtssatz ECLI:AT:VWGH:2023:RA2021110167.L01 gelesen; Entscheidungstext über die RIS-Webseite gelesen; Rechtssätze zum äußeren Erscheinungsbild betreffen ältere Fassung (§ 25 Abs 8 aF, § 25a Abs 3 aF)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "LeichenbestattungsG Wr 2004 §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WrLBG/Totenbeschau.lean"
+      ],
+      "notiz": "keine Treffer zu §§ 1, 2, 10 (Abfrage der Norm 'LeichenbestattungsG Wr. 2004' bei Vwgh, Vfgh, Lvwg und Suchworte bei Justiz)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "LeichenbestattungsG Wr 2004 §13",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WrLBG/Obduktion.lean"
+      ],
+      "notiz": "keine Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "LeichenbestattungsG Wr 2004 §19",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WrLBG/Bestattung.lean"
+      ],
+      "notiz": "keine Treffer zu §§ 18, 19, 27, 28, 30"
     }
   ]
 }
