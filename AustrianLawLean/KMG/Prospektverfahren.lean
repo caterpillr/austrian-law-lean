@@ -1,4 +1,5 @@
 import AustrianLawLean.ESAEG.Erstattung
+import AustrianLawLean.Grundlagen.MaterielleFrist
 
 /-!
 # Prospektverfahren, Nachtrag, Rücktritt und Prospekthaftung (§§ 2, 6, 7, 8, 21, 22 KMG 2019), Fassungen 2026 und 2027
@@ -43,6 +44,9 @@ Anwendung auf § 22 KMG 2019 ist **Analogie**, das Modell rechnet aus ihnen nich
 * **OGH RS0108626 (ECLI:AT:OGH0002:1997:RS0108626):** »Die Ursächlichkeit ist gegeben, wenn sich der Anleger im Vertrauen auf den ihm bekannten Prospekt zum Kauf entschlossen hat«.
 * **OGH RS0108627 (ECLI:AT:OGH0002:1997:RS0108627):** »In der Frage des Kausalitätszusammenhanges zwischen mangelhaften Prospektangaben und dem Anlageentschluss eines Anlegers ist ein Anscheinsbeweis nicht zulässig.«
 
+Zur Frist des § 22 Abs 7 (Abfrage 22. 12. 2026, Entscheidungstexte):
+* **OGH 8 Ob 14/19w** (24. 9. 2019, `JJT_20190924_OGH0002_0080OB00014_19W0000_000`) nennt sie die »Präklusivfrist des § 11 Abs 7 KMG (alt), nunmehr § 22 Abs 7 KMG 2019«. **OGH 8 Ob 26/16f** (27. 4. 2016, `JJT_20160427_OGH0002_0080OB00026_16F0000_000`): »Bei der genannten Frist handelt es sich um eine Präklusivfrist, die auch auf eine Daueremission anzuwenden ist (6 Ob 16/13s).« Für Präklusivfristen gelten die Regeln über Hemmung und Unterbrechung zumindest analog (8 Ob 129/08s, siehe `Grundlagen.MaterielleFrist`); eine Entscheidung, die das gerade für § 22 Abs 7 ausspricht, ist nicht gelesen. Darum macht eine behauptete Hemmung das Ergebnis nach der Frist `offen`.
+
 ## Befunde
 
 * **Zum 1. Jänner 2027 bekommt die Prospektprüfung eine Frist (`ab2027_hat_frist`, `stand2026_keine_frist`):** Bis 31. Dezember 2026 prüft ein Prospektkontrollor und das Gesetz nennt für die Kontrolle des Prospekts keine Frist (nur für den Nachtrag: sieben Bankarbeitstage);
@@ -57,12 +61,14 @@ Anwendung auf § 22 KMG 2019 ist **Analogie**, das Modell rechnet aus ihnen nich
 
 **Annahmen:** Alle Fristen in Arbeitstagen rechnet das Modell mit `ESAEG.Erstattung.plusArbeitstage` (der Tag der Vorlage zählt nicht mit; Feiertage gibt der Aufrufer an). Das KMG ordnet keine Fristenregel an und erklärt „Arbeitstag“ und „Bankarbeitstag“ nicht (Lesart; AVG und ZPO sind
 nicht anwendbar erklärt). „Ablauf einer Woche nach dem Tag“ (§ 21 Abs 4) rechnet das Modell mit sieben Kalendertagen, „zwölf Monate gültig“ (§ 7 Abs 6) und „zehn Jahre“ (§ 22 Abs 7) mit dem Tag gleicher Zahl (Klemmregel am Monatsende), Lesart ohne Rechtsprechung.
+Die zwölf Monate sind eine Dauer, in der niemand handeln muss; ihr Ende bleibt am rechnerischen Tag, auch wenn er frei ist (Lesart; die Gegenlesart rückt es nach § 903 Satz 3 ABGB und Art 5 EuFrÜb auf den nächsten Werktag). Die zehn Jahre verlangen eine
+Klage; ihr Ende rückt an einem Samstag, Sonntag oder Feiertag auf den nächsten Werktag. Eine Entscheidung dazu gerade für das KMG fand sich nicht (Suche 22. 12. 2026, Justiz, Volltext), die Regel gilt für alle materiellen Fristen des Privatrechts (`Grundlagen.Fristende`).
 Der Rücktritt nach § 21 Abs 1 setzt voraus, dass das Angebot prospektpflichtig war (siehe `KMG.Prospektpflicht.prospektpflicht`); das prüft der Aufrufer.
 
 ## Nicht modelliert
 
 * Der Inhalt der Prüfung (Vollständigkeit, Verständlichkeit, Kohärenz), die Ablehnung der Billigung (§ 7 Abs 4), die Unterbrechung der Frist beim Nachtrag bis zur Beistellung von Unterlagen (§ 6 Abs 1 Fassung bis 2026), Ausschlussgründe und Versicherungspflicht der Prospektkontrollore (§ 7 Abs 4 bis 6, 2026).
-* Die Strafbestimmungen (§ 10: Geldstrafe bis 100 000 Euro), die Prospekthaftung im Einzelnen (Haftungsträger, Verschulden, Kausalität, § 22 Abs 1 bis 2, 5, 8 bis 12), Übergangsrecht für Prospekte, die vor 2027 kontrolliert wurden.
+* Die Strafbestimmungen (§ 10: Geldstrafe bis 100 000 Euro), die Prospekthaftung im Einzelnen (Haftungsträger, Verschulden, Kausalität, § 22 Abs 1 bis 2, 5, 8 bis 12), Übergangsrecht für Prospekte, die vor 2027 kontrolliert wurden; die frühere fünfjährige Frist des § 11 Abs 7 KMG für Ansprüche, die vor dem 10. August 2005 entstanden sind (RS0129095); der Beginn der zehn Jahre bei Daueremissionen (8 Ob 26/16f; das Ende des Angebots ist eine Eingabe); ob eine rechtzeitige Klage auch gehörig fortgesetzt wurde (§ 1497 ABGB, bei Präklusivfristen analog; `ja` in `rechtzeitigGeltendGemacht` setzt es voraus).
 * Die Veröffentlichungswege (§ 8 Abs 3), die Meldestelle (§ 23) und Sonderbestimmungen für Immobilien (§ 9).
 
 Keine Rechtsauskunft. Siehe README.
@@ -75,6 +81,9 @@ namespace AustrianLawLean.KMG.Prospektverfahren
 open Grundlagen
 open Grundlagen.Datum
 open ESAEG.Erstattung (arbeitstag plusArbeitstage)
+open Grundlagen.Wertung (Wertung)
+open Grundlagen.Fristende (Fristkalender argKalender)
+open Grundlagen.MaterielleFrist (inFristMitHemmung)
 
 /-- Die Fassung des KMG 2019: bis 31. 12. 2026 Prospektkontrolle durch einen Prospektkontrollor, ab 1. 1. 2027 Billigung durch die FMA (BGBl. I Nr. 27/2026). -/
 inductive Fassung where
@@ -198,9 +207,9 @@ def ersatzbetrag (schadenCent : Nat) : Obergrenze → Nat
   | .hoechstens c => min schadenCent c
   | .keineGrenzeNachAbs6 => schadenCent
 
-/-- Der Anspruch ist noch rechtzeitig geltend gemacht: spätestens am Tag gleicher Zahl zehn Jahre nach Beendigung des prospektpflichtigen Angebots (§ 22 Abs 7; Lesart der Fristrechnung). -/
-def rechtzeitigGeltendGemacht (angebotsende klage : Datum) : Bool :=
-  Datum.le klage (Datum.plusJahre angebotsende 10)
+/-- § 22 Abs 7: Ist der Anspruch noch rechtzeitig gerichtlich geltend gemacht (`klage`: Tag, an dem die Klage bei Gericht einlangt)? Die zehn Jahre nach Beendigung des prospektpflichtigen Angebots enden am Tag gleicher Zahl; fällt er auf einen Samstag, Sonntag oder Feiertag, genügt der nächste Werktag, am Karfreitag ist das `offen` (`Grundlagen.MaterielleFrist`, Folgerung). `hemmungBehauptet`: Ist eine Hemmung oder Unterbrechung der Präklusivfrist behauptet, ist nach der Frist `offen`, was sonst `nein` wäre. -/
+def rechtzeitigGeltendGemacht (k : Fristkalender) (angebotsende klage : Datum) (hemmungBehauptet : Bool) : Wertung :=
+  inFristMitHemmung k (Datum.plusJahre angebotsende 10) klage hemmungBehauptet
 
 /-! ## Sätze -/
 
@@ -312,7 +321,15 @@ example : ersatzbetrag 1500000 (haftungsobergrenze false 1000000 30000 40000) = 
 /-- Der Prospektkontrollor haftet 2026 bei grobem Verschulden, ab 2027 nie nach Z 3 (siehe `kontrollor_haftet_nur_bis_2026`). -/
 example : kontrollorHaftet .stand2026 true = true ∧ kontrollorHaftet .ab2027 true = false := by decide
 
-/-- Zehn-Jahres-Frist der Haftung: Angebot endet am 30. Juni 2027, Klage am 30. Juni 2037 noch rechtzeitig, am 1. Juli 2037 nicht. -/
-example : rechtzeitigGeltendGemacht ⟨2027, 6, 30⟩ ⟨2037, 6, 30⟩ = true ∧ rechtzeitigGeltendGemacht ⟨2027, 6, 30⟩ ⟨2037, 7, 1⟩ = false := by decide
+/-- Zehn-Jahres-Frist der Haftung: Angebot endet am 30. Juni 2027, Klage am Dienstag, 30. Juni 2037, noch rechtzeitig, am 1. Juli 2037 nicht, mit behaupteter Hemmung `offen`. Angebot endet am 9. Mai 2027, Ende am Samstag, 9. Mai 2037: Klage am Montag, 11. Mai, rechtzeitig, am 12. nicht. Angebot endet am 3. April 2027, Ende am Karfreitag, 3. April 2037: am Dienstag nach Ostern `offen`, am Mittwoch nicht. -/
+theorem haftungsfrist_beispiele :
+    rechtzeitigGeltendGemacht (argKalender .offen) ⟨2027, 6, 30⟩ ⟨2037, 6, 30⟩ false = .ja ∧
+    rechtzeitigGeltendGemacht (argKalender .offen) ⟨2027, 6, 30⟩ ⟨2037, 7, 1⟩ false = .nein ∧
+    rechtzeitigGeltendGemacht (argKalender .offen) ⟨2027, 6, 30⟩ ⟨2037, 7, 1⟩ true = .offen ∧
+    rechtzeitigGeltendGemacht (argKalender .offen) ⟨2027, 5, 9⟩ ⟨2037, 5, 11⟩ false = .ja ∧
+    rechtzeitigGeltendGemacht (argKalender .offen) ⟨2027, 5, 9⟩ ⟨2037, 5, 12⟩ false = .nein ∧
+    rechtzeitigGeltendGemacht (argKalender .offen) ⟨2027, 4, 3⟩ ⟨2037, 4, 7⟩ false = .offen ∧
+    rechtzeitigGeltendGemacht (argKalender .offen) ⟨2027, 4, 3⟩ ⟨2037, 4, 8⟩ false = .nein := by
+  decide +kernel
 
 end AustrianLawLean.KMG.Prospektverfahren

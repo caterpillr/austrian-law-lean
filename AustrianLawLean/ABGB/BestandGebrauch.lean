@@ -1,5 +1,4 @@
-import AustrianLawLean.Grundlagen.Wertung
-import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.MaterielleFrist
 
 /-!
 # Gebrauch, Anzeige, Aufwand und Haftung des Bestandnehmers (§§ 1097, 1098, 1110, 1111 ABGB)
@@ -18,7 +17,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abfragen am 14. 12. 2026, jeweils Justiz und mit Text: `ris.py judikatur "ABGB §<Nr>" --text --anzahl 10`, je Norm die ersten zehn Treffer gelesen. Trefferzahlen: § 1097: 101, § 1098: 270, § 1110: 1 (gelesen), § 1111: 65. Nicht abgefragt: alle übrigen Treffer (bei § 1098 die große Mehrheit), VwGH und VfGH.
 * **§ 1097, OGH RS0020583** (`ECLI:AT:OGH0002:1985:RS0020583`, 4 Entscheidungen, zuletzt 2025): »Die im § 1097 ABGB normierte Pflicht des Bestandnehmers, dem Bestandgeber obliegende Reparaturen diesem unverzüglich anzuzeigen, soll diesen lediglich in die Lage versetzen, seiner Instandhaltungspflicht nachzukommen; hat er, auf welche Weise immer, ohnehin davon erfahren, so ist diese Verpflichtung gegenstandslos. Die Verletzung dieser Obliegenheit durch den Bestandnehmer kann (bis zur Nachholung oder sonstigen Kenntnis des Bestandgebers) zum Ausschluß der Zinsbefreiung nach § 1096 ABGB bzw des Rücktrittsrechtes nach § 1117 ABGB führen, jedenfalls aber schadenersatzpflichtig machen.« **RS0020459** (`ECLI:AT:OGH0002:1983:RS0020459`, 5 Entscheidungen, zuletzt 2025): § 1097 sei abdingbar; deshalb könne vereinbart werden, dass der Bestandnehmer die Sache erst auf seine Kosten brauchbar zu machen hat. **RS0020595** (`ECLI:AT:OGH0002:1983:RS0020595`, 11 Entscheidungen, zuletzt 2025): Ein Verzicht auf den Ersatz von Aufwendungen sei, soweit nicht § 10 MRG anzuwenden ist, grundsätzlich auch im Vorhinein zulässig. **RS0114740** (`ECLI:AT:OGH0002:1999:RS0114740`, 6 Entscheidungen, zuletzt 2025): Der Ersatzanspruch für notwendige Aufwendungen (§ 1036) sei gegen den im Zeitpunkt der Aufwendung geltenden Vermieter geltend zu machen, der für nützlichen Aufwand (§ 1037) gegen den im Zeitpunkt der Rückstellung. **RS0020480** (`ECLI:AT:OGH0002:1990:RS0020480`, 13 Entscheidungen, zuletzt 2025): Die spezielle Regelung des § 1097 beziehungsweise des § 10 MRG schließe bereicherungsrechtliche Grundsätze aus. **RS0020474**, **RS0021155**, **RS0124630**, **RS0009928** (Wegnahmerecht): nicht modelliert.
-* **§ 1111, OGH RS0020683** (`ECLI:AT:OGH0002:1983:RS0020683`, 11 Entscheidungen, zuletzt 2026): Der Bestandnehmer haftet bei Beschädigungen »nicht nur für sein eigenes Verschulden, sondern auch für das Verschulden seiner Erfüllungsgehilfen«; die Literatur schließe darin namentlich Familienangehörige, Personal, Gäste und Handwerker ein. **RS0020483** (`ECLI:AT:OGH0002:1983:RS0020483`, 33 Entscheidungen, zuletzt 2025, bei § 1097 gelesen): Im Hinblick auf den Gesetzeswortlaut „sonst ist das Recht erloschen“ handle es sich bei der Frist des § 1111 um eine Präklusivfrist. **RS0020748** (`ECLI:AT:OGH0002:1983:RS0020748`, 27 Entscheidungen, zuletzt 2025): »Auch eine Präklusivfrist wie die des § 1111 ABGB kann durch Vergleichsverhandlungen verlängert werden; bei Zuwarten mit der Klagsführung nach endgültigem Scheitern der Vergleichsverhandlungen um mehr als drei Monate ist jedoch Rechtsverlust bereits eingetreten.« **RS0020733** (`ECLI:AT:OGH0002:1983:RS0020733`, 16 Entscheidungen, zuletzt 2025): § 1111 bezwecke die möglichst rasche Klärung; bei objektiv erkennbaren Schäden sei § 1489 auf die Frist des § 1111 nicht anzuwenden. **RS0020755** (`ECLI:AT:OGH0002:1983:RS0020755`, 6 Entscheidungen, zuletzt 2025): Die Befristung gelte nicht für die Rückstellung der Bestandsache selbst oder von Inventargegenständen. **RS0020773** (`ECLI:AT:OGH0002:1983:RS0020773`, 3 Entscheidungen, zuletzt 2025): Die Jahresfrist gelte auch für eine vertraglich vereinbarte, verschärfte Haftung und für normale Abnützung. **RS0020800** (`ECLI:AT:OGH0002:1983:RS0020800`, 8 Entscheidungen, zuletzt 2025): § 1109 regle nur Zeitpunkt und Inhalt der Rückgabepflicht, § 1111 die Haftung für die Beschädigung. **RS0020652** (`ECLI:AT:OGH0002:1983:RS0020652`, 9 Entscheidungen, zuletzt 2025): Den Mieter treffe nach § 1298 die Beweislast hinsichtlich des Entschuldungsbeweises. **RS0110891**, **RS0036961**, **RS0020675**: Umbauten, Kleingartengesetz, allgemein; nicht modelliert.
+* **§ 1111, OGH RS0020683** (`ECLI:AT:OGH0002:1983:RS0020683`, 11 Entscheidungen, zuletzt 2026): Der Bestandnehmer haftet bei Beschädigungen »nicht nur für sein eigenes Verschulden, sondern auch für das Verschulden seiner Erfüllungsgehilfen«; die Literatur schließe darin namentlich Familienangehörige, Personal, Gäste und Handwerker ein. **RS0020483** (`ECLI:AT:OGH0002:1983:RS0020483`, 33 Entscheidungen, zuletzt 2025, bei § 1097 gelesen): Im Hinblick auf den Gesetzeswortlaut „sonst ist das Recht erloschen“ handle es sich bei der Frist des § 1111 um eine Präklusivfrist. **OGH 8 Ob 129/08s** (27. 1. 2009, `JJT_20090127_OGH0002_0080OB00129_08S0000_000`, zu § 1097, Abfrage 22. 12. 2026): »Nach herrschender Ansicht stellt die Frist des § 1097 ABGB eine Präklusivfrist dar«; Hemmung und Unterbrechung gelten für sie wie für Verjährungsfristen (Zitat in `Grundlagen.MaterielleFrist`). **RS0020748** (`ECLI:AT:OGH0002:1983:RS0020748`, 27 Entscheidungen, zuletzt 2025): »Auch eine Präklusivfrist wie die des § 1111 ABGB kann durch Vergleichsverhandlungen verlängert werden; bei Zuwarten mit der Klagsführung nach endgültigem Scheitern der Vergleichsverhandlungen um mehr als drei Monate ist jedoch Rechtsverlust bereits eingetreten.« **RS0020733** (`ECLI:AT:OGH0002:1983:RS0020733`, 16 Entscheidungen, zuletzt 2025): § 1111 bezwecke die möglichst rasche Klärung; bei objektiv erkennbaren Schäden sei § 1489 auf die Frist des § 1111 nicht anzuwenden. **RS0020755** (`ECLI:AT:OGH0002:1983:RS0020755`, 6 Entscheidungen, zuletzt 2025): Die Befristung gelte nicht für die Rückstellung der Bestandsache selbst oder von Inventargegenständen. **RS0020773** (`ECLI:AT:OGH0002:1983:RS0020773`, 3 Entscheidungen, zuletzt 2025): Die Jahresfrist gelte auch für eine vertraglich vereinbarte, verschärfte Haftung und für normale Abnützung. **RS0020800** (`ECLI:AT:OGH0002:1983:RS0020800`, 8 Entscheidungen, zuletzt 2025): § 1109 regle nur Zeitpunkt und Inhalt der Rückgabepflicht, § 1111 die Haftung für die Beschädigung. **RS0020652** (`ECLI:AT:OGH0002:1983:RS0020652`, 9 Entscheidungen, zuletzt 2025): Den Mieter treffe nach § 1298 die Beweislast hinsichtlich des Entschuldungsbeweises. **RS0110891**, **RS0036961**, **RS0020675**: Umbauten, Kleingartengesetz, allgemein; nicht modelliert.
 * **§ 1098, OGH RS0010367** (`ECLI:AT:OGH0002:1954:RS0010367`, 11 Entscheidungen, zuletzt 2026): Der Hauptbestandgeber könne bei vertragswidriger Unterbestandgabe nicht gegen den Unterbestandnehmer mit der Räumungsklage vorgehen, sondern müsse sich an den Hauptbestandnehmer halten. **RS0062380** (`ECLI:AT:OGH0002:1953:RS0062380`, 23 Entscheidungen, zuletzt 2025): Durch die Beendigung der Hauptmiete ende auch die Untermiete. **RS0020707** (`ECLI:AT:OGH0002:1983:RS0020707`, 15 Entscheidungen, zuletzt 2024): Das Gebrauchsrecht berechtige auch zu baulichen Veränderungen, wenn die Substanz nicht verletzt wird, sie nicht erheblich sind und leicht beseitigt werden können. **RS0020522** (`ECLI:AT:OGH0002:1983:RS0020522`, 10 Entscheidungen, zuletzt 2025): Wird ein Bestandobjekt nur zu Wohnzwecken in Bestand gegeben, dürfe der Bestandnehmer darin kein Gewerbe ausüben. **RS0126573** (Tierhaltungsverbot, § 879 Abs 3), **RS0020922** (Mitbenützung von Zubehör), **RS0011878**, **RS0020936**, **RS0038223**, **RS0020673**: nicht modelliert.
 * **§ 1110, OGH RS0104117** (`ECLI:AT:OGH0002:1950:RS0104117`, 1 Entscheidung, 1950): Betrifft in erster Linie das Nationalsozialistengesetz; sagt unter anderem, der Pächter könne bei Räumung des Grundstücks die von ihm gepflanzten Bäume und Sträucher entfernen, soweit dies ohne Schädigung des Grundes möglich ist. Nicht modelliert.
 
@@ -49,23 +48,23 @@ Abfragen am 14. 12. 2026, jeweils Justiz und mit Text: `ris.py judikatur "ABGB �
 
 **Rechtsprechung:** OGH RS0020748: »Auch eine Präklusivfrist wie die des § 1111 ABGB kann durch Vergleichsverhandlungen verlängert werden; bei Zuwarten mit der Klagsführung nach endgültigem Scheitern der Vergleichsverhandlungen um mehr als drei Monate ist jedoch Rechtsverlust bereits eingetreten.«
 
-**Modell:** Zwei Lesarten (`LesartFrist`, `fristende1111`): Nach dem Wortlaut endet die Frist ein Jahr nach der Zurückstellung; nach der Rechtsprechung verlängert sie sich, wenn Vergleichsverhandlungen endgültig gescheitert sind, bis drei Monate nach dem Scheitern (Annahme 6: Das Modell liest „mehr als drei Monate“ als Obergrenze der Verlängerung). Die Lesarten weichen nur ab, wenn die Verhandlungen später als neun Monate nach der Zurückstellung scheitern (`lesarten_frist_weichen_ab`, `verhandlungen_verlaengern_nie_verkuerzen`).
+**Modell:** Zwei Lesarten (`LesartFrist`, `fristende1111`, `klageStand1111`): Nach dem Wortlaut endet die Frist ein Jahr nach der Zurückstellung; nach der Rechtsprechung verlängert sie sich, wenn Vergleichsverhandlungen endgültig gescheitert sind, bis drei Monate nach dem Scheitern (Annahme 6: Das Modell liest „mehr als drei Monate“ als Obergrenze der Verlängerung). Die Lesarten weichen nur ab, wenn die Verhandlungen später als neun Monate nach der Zurückstellung scheitern (`lesarten_frist_weichen_ab`, `verhandlungen_verlaengern_nie_verkuerzen`).
 
 **Wortlautfragen** (nicht als Spannung geführt, weil Wortlaut und Rechtsprechung nicht belegt auseinandergehen):
 * § 1097 sagt, der Bestandnehmer sei „bei sonstigem Schadenersatz“ zur Anzeige „ohne Verzug“ verpflichtet. Ob ein Schaden und ein Verschulden dazu gehören, sagt der Wortlaut nicht; RS0020583 spricht von „schadenersatzpflichtig“. Das Modell führt nur die Verletzung der Anzeigepflicht (`anzeigepflicht1097`), nicht den Schaden.
-* § 1097 Satz 2 lässt die Klage innerhalb von sechs Monaten nach der „Zurückstellung“ erheben; das Modell zählt die Monatsfrist nach § 902 Abs 2 ABGB (Annahme 3). Ob die Sechsmonatsfrist des § 1097 eine Präklusivfrist wie die des § 1111 ist, sagt der gelesene Rechtssatz RS0020483 nicht; der Wortlaut „sonst ist die Klage erloschen“ ist ähnlich.
+* § 1097 Satz 2 lässt die Klage innerhalb von sechs Monaten nach der „Zurückstellung“ erheben; das Modell zählt die Monatsfrist nach § 902 Abs 2 ABGB (Annahme 3). Auch die Sechsmonatsfrist des § 1097 ist eine Präklusivfrist; Hemmung und Unterbrechung gelten für sie wie für Verjährungsfristen (8 Ob 129/08s, siehe Rechtsprechung).
 * § 1098 nennt den „Nachteil des Eigentümers“; der Untervermieter ist nicht immer Eigentümer. Das Modell nimmt den Nachteil als Wertung und Eingabe (Annahme 2).
 * § 1098 gestattet den Gebrauch „dem Vertrage gemäß durch die bestimmte Zeit“; ob der Gebrauch vertragsgemäß ist, ist eine Wertung (`gebrauchsrecht1098`).
 * § 1111 nennt „Miether und Pächter“ und „Bestandgeber“; das Modell verwendet beides gleich.
 
 ## Befunde
 
-* **§ 1097: Ohne Anzeige der dem Bestandgeber obliegenden Ausbesserung ist der Bestandnehmer nach dem Wortlaut ersatzpflichtig; der Aufwand (§ 1036, § 1037) macht ihn zum Geschäftsführer ohne Auftrag, aber nur, wenn er binnen sechs Monaten nach der Zurückstellung klagt (`anzeigepflicht_ohne_anzeige`, `gf_aufwand`, `ersatzklage_am_letzten_tag`, `ersatzklage_zu_spaet`, `frist1097_beispiele`).**
+* **§ 1097: Ohne Anzeige der dem Bestandgeber obliegenden Ausbesserung ist der Bestandnehmer nach dem Wortlaut ersatzpflichtig; der Aufwand (§ 1036, § 1037) macht ihn zum Geschäftsführer ohne Auftrag, aber nur, wenn er binnen sechs Monaten nach der Zurückstellung klagt (`anzeigepflicht_ohne_anzeige`, `gf_aufwand`, `ersatzklage_am_letzten_tag`, `ersatzklage_zu_spaet`, `frist1097_beispiele`, `klage_freie_tage`).**
 * **§ 1098: Der Bestandnehmer darf in Afterbestand geben, wenn das ohne Nachteil des Eigentümers geschehen kann und nicht ausdrücklich untersagt ist (`afterbestand_gdw`, `afterbestand_untersagt`, `afterbestand_nachteil`).**
-* **§ 1111: Der Bestandnehmer haftet für eigenes und des Afterbestandnehmers Verschulden, nicht für den Zufall; der Bestandgeber muss binnen eines Jahres nach der Zurückstellung klagen (`zufall_keine_haftung`, `eigenes_verschulden_haftet`, `ersatzklage1111_am_letzten_tag`, `frist1111_beispiele`).**
+* **§ 1111: Der Bestandnehmer haftet für eigenes und des Afterbestandnehmers Verschulden, nicht für den Zufall; der Bestandgeber muss binnen eines Jahres nach der Zurückstellung klagen (`zufall_keine_haftung`, `eigenes_verschulden_haftet`, `ersatzklage1111_am_letzten_tag`, `frist1111_beispiele`, `frist1111_freie_tage`).**
 * **Spannungen:** `lesarten_anzeige_weichen_nur_ab`, `lesarten_haftung_weichen_nur_ab`, `lesarten_frist_weichen_ab`.
 
-**Annahmen:** (1) Beträge kommen nicht vor; Tage sind gültige Kalendertage. (2) Ob die Ausbesserung dem Bestandgeber obliegt, ob der Bestandgeber Kenntnis hat, ob der Gebrauch vertragsgemäß ist, ob ein Nachteil des Eigentümers besteht, ob Verschulden vorliegt und ob die Anzeige ohne Verzug erfolgte, sind Tatsachen oder Wertungen und Eingaben; Wertungen sind `ja`, `nein`, `offen`. (3) Die Sechsmonatsfrist des § 1097 endet nach § 902 Abs 2 ABGB am entsprechenden Tag des sechsten Folgemonats (fehlt er, am Monatsletzten); die Jahresfrist des § 1111 am gleichnamigen Tag des Folgejahres (der 29. Februar wird zum 28. Februar). Der letzte Tag gehört noch zur Frist („längstens binnen“). Ein Fristablauf an einem Samstag, Sonntag oder Feiertag ist nicht modelliert (siehe `Grundlagen.Fristende`). (4) `nein` einer Wertung zu einem Satz heißt nur, dass die Vorschrift die Rechtsfolge nicht anordnet. (5) Die Vorschrift des § 1110 (Vermutung wie bei der Fruchtnießung, § 518) ist nur zitiert. (6) Die Verlängerung nach RS0020748 bis zum Ablauf von drei Monaten nach dem endgültigen Scheitern der Verhandlungen ist die Lesart des Modells; der Rechtssatz sagt nur, dass nach mehr als drei Monaten Zuwarten der Rechtsverlust eingetreten ist.
+**Annahmen:** (1) Beträge kommen nicht vor; Tage sind gültige Kalendertage. (2) Ob die Ausbesserung dem Bestandgeber obliegt, ob der Bestandgeber Kenntnis hat, ob der Gebrauch vertragsgemäß ist, ob ein Nachteil des Eigentümers besteht, ob Verschulden vorliegt und ob die Anzeige ohne Verzug erfolgte, sind Tatsachen oder Wertungen und Eingaben; Wertungen sind `ja`, `nein`, `offen`. (3) Die Sechsmonatsfrist des § 1097 endet nach § 902 Abs 2 ABGB am entsprechenden Tag des sechsten Folgemonats (fehlt er, am Monatsletzten); die Jahresfrist des § 1111 am gleichnamigen Tag des Folgejahres (der 29. Februar wird zum 28. Februar). Der letzte Tag gehört noch zur Frist („längstens binnen“). Fällt er auf einen Samstag, Sonntag oder Feiertag, genügt nach § 903 Satz 3 ABGB und Art 5 EuFrÜb der nächste Werktag, am Karfreitag ist das offen (`Grundlagen.MaterielleFrist`); eine Entscheidung gerade zu § 1097 oder § 1111 fand sich nicht (Suche 22. 12. 2026, Justiz, Volltext), die Regel gilt für alle materiellen Fristen des Privatrechts (1 Ob 55/13i, 7 Ob 157/07z, `Grundlagen.Fristende`). Ob eine Hemmung oder Unterbrechung vorliegt, ist eine Behauptung der Eingabe. (4) `nein` einer Wertung zu einem Satz heißt nur, dass die Vorschrift die Rechtsfolge nicht anordnet. (5) Die Vorschrift des § 1110 (Vermutung wie bei der Fruchtnießung, § 518) ist nur zitiert. (6) Die Verlängerung nach RS0020748 bis zum Ablauf von drei Monaten nach dem endgültigen Scheitern der Verhandlungen ist die Lesart des Modells; der Rechtssatz sagt nur, dass nach mehr als drei Monaten Zuwarten der Rechtsverlust eingetreten ist.
 
 ## Nicht modelliert
 
@@ -73,6 +72,7 @@ Abfragen am 14. 12. 2026, jeweils Justiz und mit Text: `ris.py judikatur "ABGB �
 * § 1098: Die Unterbestandgabe im Einzelnen (RS0010367, RS0062380), bauliche Veränderungen (RS0020707), die Nutzung nach dem Vertragszweck (RS0020522), formularmäßige Verbote (RS0126573) und die Mitbenützung von Zubehör (RS0020922).
 * § 1110: Die Vermutung bei fehlendem Inventar; sie verweist auf § 518 ABGB (Fruchtnießung) und ist nicht modelliert.
 * § 1111: Der Beweis des Verschuldens und die Beweislast (§ 1298; RS0020652), die Abgrenzung der normalen Abnützung (RS0020773), die Rückstellung selbst (RS0020755, RS0020800), die Anwendung der Verjährungsregeln (RS0020733).
+* §§ 1097, 1111: Ob eine rechtzeitige Klage auch gehörig fortgesetzt wurde (§ 1497 ABGB, bei Präklusivfristen analog); `gewahrt` setzt es voraus.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -83,6 +83,8 @@ namespace AustrianLawLean.ABGB.BestandGebrauch
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
+open AustrianLawLean.Grundlagen.MaterielleFrist (inFrist inFristMitHemmung inFristVerschiebungOffen bis_zum_ende_mit_hemmung ohne_hemmung)
 
 /-! ## Klage innerhalb einer Frist -/
 
@@ -92,29 +94,55 @@ inductive Klage where
   | gewahrt
   /-- Die Frist läuft noch. -/
   | frist
+  /-- Ob die Frist gewahrt ist oder noch läuft, ist nicht geklärt (Ende am Karfreitag, behauptete Hemmung oder Unterbrechung). -/
+  | offen
   /-- Die Klage ist erloschen. -/
   | erloschen
   deriving DecidableEq, Repr
 
-/-- Stand der Klage: erhoben am (falls geschehen) spätestens am letzten Tag der Frist (`ende`): gewahrt, sonst erloschen; nicht erhoben: bis zum letzten Tag noch Frist, danach erloschen (Annahme 3). -/
-def klageStand (ende stichtag : Datum) (geklagtAm : Option Datum) : Klage :=
-  match geklagtAm with
-  | some g => if Datum.le g ende then .gewahrt else .erloschen
-  | none => if Datum.le stichtag ende then .frist else .erloschen
+/-- Der Stand aus zwei Antworten: Liegt die Klage in der Frist (`klageInFrist`, `none`: keine Klage), und liegt der Stichtag in ihr? -/
+def standAus (klageInFrist : Option Wertung) (stichtagInFrist : Wertung) : Klage :=
+  match klageInFrist with
+  | some .ja => .gewahrt
+  | some .offen => .offen
+  | some .nein => .erloschen
+  | none =>
+    match stichtagInFrist with
+    | .ja => .frist
+    | .offen => .offen
+    | .nein => .erloschen
+
+/-- Stand der Klage zum rechnerischen Fristende `ende`: bei Gericht eingelangt am (falls geschehen) spätestens am letzten Tag der Frist: gewahrt, sonst erloschen; nicht erhoben: bis zum letzten Tag noch Frist, danach erloschen. Ein Ende an einem Samstag, Sonntag oder Feiertag rückt auf den nächsten Werktag, am Karfreitag ist das `offen` (Annahme 3). `hemmungBehauptet`: Ist eine Hemmung oder Unterbrechung behauptet (8 Ob 129/08s), ist nach der Frist `offen`, was sonst erloschen wäre. -/
+def klageStand (k : Fristkalender) (ende stichtag : Datum) (geklagtAm : Option Datum) (hemmungBehauptet : Bool) : Klage :=
+  standAus (geklagtAm.map (inFristMitHemmung k ende · hemmungBehauptet)) (inFristMitHemmung k ende stichtag hemmungBehauptet)
 
 /-- **Befund (Fristlogik der §§ 1097, 1111):** Wird am letzten Tag der Frist geklagt, ist die Klage gewahrt. -/
-theorem klage_am_letzten_tag (e s : Datum) : klageStand e s (some e) = .gewahrt := by
-  simp [klageStand, Datum.le]
+theorem klage_am_letzten_tag (k : Fristkalender) (e s : Datum) (h : Bool) : klageStand k e s (some e) h = .gewahrt := by
+  simp [klageStand, standAus, bis_zum_ende_mit_hemmung k e e h (by simp [Datum.le])]
 
-/-- **Befund (Fristlogik der §§ 1097, 1111):** Wird erst nach dem letzten Tag geklagt, ist die Klage erloschen. -/
-theorem klage_zu_spaet (e s g : Datum) (h : Datum.lt e g = true) : klageStand e s (some g) = .erloschen := by
-  have h' : Datum.le g e = false := Datum.le_eq_false_of_lt g _ h
-  simp [klageStand, h']
+/-- **Befund (Fristlogik der §§ 1097, 1111):** Wird erst nach der Frist geklagt (auch nach dem nächsten Werktag, wenn das Ende auf einen freien Tag fiel), ist die Klage erloschen. -/
+theorem klage_zu_spaet (k : Fristkalender) (e s g : Datum) (h : inFrist k e g = .nein) :
+    klageStand k e s (some g) false = .erloschen := by
+  simp [klageStand, standAus, ohne_hemmung, h]
 
-/-- **Befund (Fristlogik der §§ 1097, 1111):** Ohne Klage ist das Recht nach dem letzten Tag erloschen, bis dahin läuft die Frist. -/
-theorem ohne_klage_frist (e s : Datum) :
-    klageStand e s none = (if Datum.le s e then .frist else .erloschen) := by
-  simp [klageStand]
+/-- **Befund (Fristlogik der §§ 1097, 1111):** Ohne Klage läuft die Frist bis zum letzten Tag; danach ist das Recht erloschen, sobald auch der nächste Werktag nach einem freien Endtag vorbei ist. -/
+theorem ohne_klage_frist (k : Fristkalender) (e s : Datum) (h : Bool) :
+    (Datum.le s e = true → klageStand k e s none h = .frist) ∧
+    (inFrist k e s = .nein → klageStand k e s none false = .erloschen) := by
+  constructor
+  · intro hs; simp [klageStand, standAus, bis_zum_ende_mit_hemmung k e s h hs]
+  · intro hs; simp [klageStand, standAus, ohne_hemmung, hs]
+
+/-- Beispiele (freier Endtag): Ende am Sonntag, 9. 5. 2027: Klage am Montag gewahrt, am Dienstag erloschen, mit behaupteter Hemmung offen; ohne Klage läuft die Frist am Montag noch. Ende am Karfreitag, 26. 3. 2027: am Dienstag nach Ostern offen (mit und ohne Klage), am Mittwoch erloschen. -/
+theorem klage_freie_tage :
+    klageStand (argKalender .offen) ⟨2027, 5, 9⟩ ⟨2027, 6, 1⟩ (some ⟨2027, 5, 10⟩) false = .gewahrt ∧
+    klageStand (argKalender .offen) ⟨2027, 5, 9⟩ ⟨2027, 6, 1⟩ (some ⟨2027, 5, 11⟩) false = .erloschen ∧
+    klageStand (argKalender .offen) ⟨2027, 5, 9⟩ ⟨2027, 6, 1⟩ (some ⟨2027, 5, 11⟩) true = .offen ∧
+    klageStand (argKalender .offen) ⟨2027, 5, 9⟩ ⟨2027, 5, 10⟩ none false = .frist ∧
+    klageStand (argKalender .offen) ⟨2027, 3, 26⟩ ⟨2027, 6, 1⟩ (some ⟨2027, 3, 30⟩) false = .offen ∧
+    klageStand (argKalender .offen) ⟨2027, 3, 26⟩ ⟨2027, 3, 30⟩ none false = .offen ∧
+    klageStand (argKalender .offen) ⟨2027, 3, 26⟩ ⟨2027, 3, 31⟩ none false = .erloschen := by
+  decide +kernel
 
 /-! ## Anzeigepflicht und Aufwand des Bestandnehmers (§ 1097) -/
 
@@ -175,19 +203,22 @@ theorem gf_aufwand :
 def fristende1097 (rueckstellung : Datum) : Datum := Datum.plusMonate rueckstellung 6
 
 /-- **Befund (§ 1097 Satz 2):** Wird am letzten Tag der Sechsmonatsfrist geklagt, ist der Ersatzanspruch gewahrt. -/
-theorem ersatzklage_am_letzten_tag (r s : Datum) : klageStand (fristende1097 r) s (some (fristende1097 r)) = .gewahrt := by
-  simp [fristende1097, klageStand, Datum.le]
+theorem ersatzklage_am_letzten_tag (k : Fristkalender) (r s : Datum) (h : Bool) :
+    klageStand k (fristende1097 r) s (some (fristende1097 r)) h = .gewahrt :=
+  klage_am_letzten_tag k _ s h
 
 /-- **Befund (§ 1097 Satz 2):** Wird erst nach der Sechsmonatsfrist geklagt, ist die Klage erloschen. -/
-theorem ersatzklage_zu_spaet (r s g : Datum) (h : Datum.lt (fristende1097 r) g = true) :
-    klageStand (fristende1097 r) s (some g) = .erloschen := by
-  have h' : Datum.le g (fristende1097 r) = false := Datum.le_eq_false_of_lt g _ h
-  simp [klageStand, h']
+theorem ersatzklage_zu_spaet (k : Fristkalender) (r s g : Datum) (h : inFrist k (fristende1097 r) g = .nein) :
+    klageStand k (fristende1097 r) s (some g) false = .erloschen :=
+  klage_zu_spaet k _ s g h
 
-/-- Beispiele (Grenzen): Zurückstellung am 1. 3. 2027: Ende der Frist am 1. 9. 2027, Klage am 1. 9. gewahrt, am 2. 9. erloschen; Zurückstellung am 31. 8. 2027: Ende am 28. 2. 2028 (Klemmregel). -/
+/-- Beispiele (Grenzen): Zurückstellung am 1. 3. 2027: Ende der Frist am Mittwoch, 1. 9. 2027, Klage am 1. 9. gewahrt, am 2. 9. erloschen; Zurückstellung am 31. 8. 2027: Ende am 29. 2. 2028 (Klemmregel). Zurückstellung am 9. 11. 2026: Ende am Sonntag, 9. 5. 2027, Klage am Montag gewahrt, am Dienstag erloschen. -/
 theorem frist1097_beispiele :
-    fristende1097 ⟨2027, 3, 1⟩ = ⟨2027, 9, 1⟩ ∧ klageStand ⟨2027, 9, 1⟩ ⟨2027, 9, 1⟩ (some ⟨2027, 9, 1⟩) = .gewahrt ∧
-    klageStand ⟨2027, 9, 1⟩ ⟨2027, 9, 2⟩ (some ⟨2027, 9, 2⟩) = .erloschen ∧ fristende1097 ⟨2027, 8, 31⟩ = ⟨2028, 2, 29⟩ := by
+    fristende1097 ⟨2027, 3, 1⟩ = ⟨2027, 9, 1⟩ ∧ fristende1097 ⟨2027, 8, 31⟩ = ⟨2028, 2, 29⟩ ∧
+    klageStand (argKalender .offen) (fristende1097 ⟨2027, 3, 1⟩) ⟨2027, 9, 1⟩ (some ⟨2027, 9, 1⟩) false = .gewahrt ∧
+    klageStand (argKalender .offen) (fristende1097 ⟨2027, 3, 1⟩) ⟨2027, 9, 2⟩ (some ⟨2027, 9, 2⟩) false = .erloschen ∧
+    klageStand (argKalender .offen) (fristende1097 ⟨2026, 11, 9⟩) ⟨2027, 6, 1⟩ (some ⟨2027, 5, 10⟩) false = .gewahrt ∧
+    klageStand (argKalender .offen) (fristende1097 ⟨2026, 11, 9⟩) ⟨2027, 6, 1⟩ (some ⟨2027, 5, 11⟩) false = .erloschen := by
   decide +kernel
 
 /-! ## Gebrauch und Afterbestand (§ 1098) -/
@@ -263,10 +294,30 @@ def fristende1111 (l : LesartFrist) (rueckstellung : Datum) (gescheitertAm : Opt
   | .vergleichsverhandlungen, some g => if Datum.le ende (Datum.plusMonate g 3) then Datum.plusMonate g 3 else ende
   | _, _ => ende
 
-/-- **Befund (§ 1111 Satz 2):** Wird am letzten Tag der Jahresfrist geklagt (ohne Vergleichsverhandlungen), ist der Ersatzanspruch gewahrt. -/
-theorem ersatzklage1111_am_letzten_tag (r s : Datum) :
-    klageStand (fristende1111 .wortlaut r none) s (some (Datum.plusJahre r 1)) = .gewahrt := by
-  simp [fristende1111, klageStand, Datum.le]
+/-- Liegt der Tag `tag` in der Klagefrist des § 1111 Satz 2? Das Jahr nach der Zurückstellung ist eine Frist, deren Ende an einem freien Tag rückt (Annahme 3). In der Lesart mit Vergleichsverhandlungen genügt auch ein Tag bis drei Monate nach dem endgültigen Scheitern. Ob diese drei Monate (eine Grenze der Rechtsprechung für das Zuwarten, keine gesetzliche Frist) an einem freien Tag rücken, sagt RS0020748 nicht; die Tage bis zum nächsten Werktag sind dort `offen`. -/
+def inFrist1111 (k : Fristkalender) (l : LesartFrist) (rueckstellung : Datum) (gescheitertAm : Option Datum) (hemmungBehauptet : Bool)
+    (tag : Datum) : Wertung :=
+  let jahr := inFristMitHemmung k (Datum.plusJahre rueckstellung 1) tag hemmungBehauptet
+  match l, gescheitertAm with
+  | .vergleichsverhandlungen, some g => jahr.oder (inFristVerschiebungOffen k (Datum.plusMonate g 3) tag)
+  | _, _ => jahr
+
+/-- § 1111 Satz 2: Stand der Klage des Bestandgebers. `geklagtAm`: Tag, an dem die Klage bei Gericht einlangte, falls geschehen; `hemmungBehauptet`: eine andere Hemmung oder Unterbrechung als durch Vergleichsverhandlungen ist behauptet. -/
+def klageStand1111 (k : Fristkalender) (l : LesartFrist) (rueckstellung : Datum) (gescheitertAm : Option Datum) (stichtag : Datum)
+    (geklagtAm : Option Datum) (hemmungBehauptet : Bool) : Klage :=
+  standAus (geklagtAm.map (inFrist1111 k l rueckstellung gescheitertAm hemmungBehauptet))
+    (inFrist1111 k l rueckstellung gescheitertAm hemmungBehauptet stichtag)
+
+/-- **Befund (§ 1111 Satz 2):** Wird am letzten Tag der Jahresfrist geklagt, ist der Ersatzanspruch gewahrt, in beiden Lesarten und gleich, ob Vergleichsverhandlungen gescheitert sind. -/
+theorem ersatzklage1111_am_letzten_tag (k : Fristkalender) (l : LesartFrist) (r s : Datum) (g : Option Datum) (h : Bool) :
+    klageStand1111 k l r g s (some (Datum.plusJahre r 1)) h = .gewahrt := by
+  have hj := bis_zum_ende_mit_hemmung k (Datum.plusJahre r 1) (Datum.plusJahre r 1) h (by simp [Datum.le])
+  cases l <;> cases g <;> simp [klageStand1111, inFrist1111, standAus, hj, Wertung.oder]
+
+/-- **Befund (§ 1111 Satz 2):** Nach dem Wortlaut kommt es auf Vergleichsverhandlungen nicht an: Der Stand ist der einer Klagefrist bis zum rechnerischen Ende `fristende1111`. -/
+theorem wortlaut_ohne_verhandlungen (k : Fristkalender) (r s : Datum) (g c : Option Datum) (h : Bool) :
+    klageStand1111 k .wortlaut r g s c h = klageStand k (fristende1111 .wortlaut r g) s c h := by
+  cases g <;> rfl
 
 /-- **Befund (Spannung zu § 1111):** Vergleichsverhandlungen verkürzen die Frist nie; sie verlängern sie höchstens. -/
 theorem verhandlungen_verlaengern_nie_verkuerzen (r : Datum) (g : Option Datum) :
@@ -285,12 +336,24 @@ theorem lesarten_frist_weichen_ab :
     fristende1111 .wortlaut ⟨2027, 3, 1⟩ none = fristende1111 .vergleichsverhandlungen ⟨2027, 3, 1⟩ none := by
   decide +kernel
 
-/-- Beispiele (Grenzen): Zurückstellung am 1. 3. 2027, Ende nach dem Wortlaut am 1. 3. 2028. Scheitern die Vergleichsverhandlungen am 15. 2. 2028, endet die Frist nach der Rechtsprechung am 15. 5. 2028: Klage am 15. 5. 2028 gewahrt, am 16. 5. 2028 erloschen; nach dem Wortlaut wäre schon die Klage am 2. 3. 2028 zu spät. -/
+/-- Beispiele (Grenzen): Zurückstellung am 1. 3. 2027, Ende nach dem Wortlaut am Mittwoch, 1. 3. 2028. Scheitern die Vergleichsverhandlungen am 15. 2. 2028, endet die Frist nach der Rechtsprechung am Montag, 15. 5. 2028: Klage am 15. 5. 2028 gewahrt, am 16. 5. 2028 erloschen; nach dem Wortlaut ist schon die Klage am 2. 3. 2028 zu spät. -/
 theorem frist1111_beispiele :
     fristende1111 .wortlaut ⟨2027, 3, 1⟩ none = ⟨2028, 3, 1⟩ ∧
-    klageStand (fristende1111 .vergleichsverhandlungen ⟨2027, 3, 1⟩ (some ⟨2028, 2, 15⟩)) ⟨2028, 5, 20⟩ (some ⟨2028, 5, 15⟩) = .gewahrt ∧
-    klageStand (fristende1111 .vergleichsverhandlungen ⟨2027, 3, 1⟩ (some ⟨2028, 2, 15⟩)) ⟨2028, 5, 20⟩ (some ⟨2028, 5, 16⟩) = .erloschen ∧
-    klageStand (fristende1111 .wortlaut ⟨2027, 3, 1⟩ (some ⟨2028, 2, 15⟩)) ⟨2028, 5, 20⟩ (some ⟨2028, 3, 2⟩) = .erloschen := by
+    klageStand1111 (argKalender .offen) .vergleichsverhandlungen ⟨2027, 3, 1⟩ (some ⟨2028, 2, 15⟩) ⟨2028, 5, 20⟩ (some ⟨2028, 5, 15⟩) false = .gewahrt ∧
+    klageStand1111 (argKalender .offen) .vergleichsverhandlungen ⟨2027, 3, 1⟩ (some ⟨2028, 2, 15⟩) ⟨2028, 5, 20⟩ (some ⟨2028, 5, 16⟩) false = .erloschen ∧
+    klageStand1111 (argKalender .offen) .wortlaut ⟨2027, 3, 1⟩ (some ⟨2028, 2, 15⟩) ⟨2028, 5, 20⟩ (some ⟨2028, 3, 1⟩) false = .gewahrt ∧
+    klageStand1111 (argKalender .offen) .wortlaut ⟨2027, 3, 1⟩ (some ⟨2028, 2, 15⟩) ⟨2028, 5, 20⟩ (some ⟨2028, 3, 2⟩) false = .erloschen ∧
+    klageStand1111 (argKalender .offen) .wortlaut ⟨2027, 3, 1⟩ none ⟨2028, 5, 20⟩ (some ⟨2028, 3, 2⟩) true = .offen := by
+  decide +kernel
+
+/-- Beispiele (freier Endtag): Zurückstellung am 9. 5. 2026, Ende des Jahres am Sonntag, 9. 5. 2027: Klage am Montag gewahrt, am Dienstag erloschen. Scheitern die Verhandlungen am 9. 2. 2027 (Zurückstellung am 1. 3. 2026), enden die drei Monate am selben Sonntag: Klage am Sonntag gewahrt, am Montag offen, am Dienstag erloschen; ohne Klage ist der Stand am Montag offen. -/
+theorem frist1111_freie_tage :
+    klageStand1111 (argKalender .offen) .wortlaut ⟨2026, 5, 9⟩ none ⟨2027, 6, 1⟩ (some ⟨2027, 5, 10⟩) false = .gewahrt ∧
+    klageStand1111 (argKalender .offen) .wortlaut ⟨2026, 5, 9⟩ none ⟨2027, 6, 1⟩ (some ⟨2027, 5, 11⟩) false = .erloschen ∧
+    klageStand1111 (argKalender .offen) .vergleichsverhandlungen ⟨2026, 3, 1⟩ (some ⟨2027, 2, 9⟩) ⟨2027, 6, 1⟩ (some ⟨2027, 5, 9⟩) false = .gewahrt ∧
+    klageStand1111 (argKalender .offen) .vergleichsverhandlungen ⟨2026, 3, 1⟩ (some ⟨2027, 2, 9⟩) ⟨2027, 6, 1⟩ (some ⟨2027, 5, 10⟩) false = .offen ∧
+    klageStand1111 (argKalender .offen) .vergleichsverhandlungen ⟨2026, 3, 1⟩ (some ⟨2027, 2, 9⟩) ⟨2027, 6, 1⟩ (some ⟨2027, 5, 11⟩) false = .erloschen ∧
+    klageStand1111 (argKalender .offen) .vergleichsverhandlungen ⟨2026, 3, 1⟩ (some ⟨2027, 2, 9⟩) ⟨2027, 5, 10⟩ none false = .offen := by
   decide +kernel
 
 end AustrianLawLean.ABGB.BestandGebrauch
