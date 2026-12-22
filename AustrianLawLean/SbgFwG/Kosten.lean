@@ -31,7 +31,7 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "FwG 2018 §37" --gericht Vwgh
 * **Dreißig Kilometer unentgeltlich (`pflicht_30_km_grenzen`):** Im Land Salzburg ist die Hilfe über Anforderung bis 30 Kilometer von der Gemeindegrenze unentgeltlich, wenn der Schutz der eigenen Gemeinde nicht gefährdet wird; darüber besteht die Pflicht auf Ersuchen
   bei größerer Ausdehnung oder Gefährlichkeit, gegen Ersatz der Kosten durch die anfordernde Gemeinde (`kostentraeger_beispiele`). Wer die Kosten trägt, wenn ohne Ersuchen oder trotz Gefährdung geholfen wird, sagt § 34 nicht. Im Vergleich: Tirol zieht die Grundgrenze bei 20 Kilometern
   und lässt die Landesregierung bis 30 vergrößern (`TirLFG.Kosten.reichweiteKm`).
-* **Mindestens der Tarif (`tarifErsatz_beispiele`):** Von dem, der den Einsatz verschuldet hat, kann der Ersatz der Kosten verlangt werden; „zumindest der Tarif“ ist heranzuziehen, ein höherer Tarif braucht einen Beschluss der Gemeindevertretung. Ob weniger als der Tarif verlangt werden darf, lässt das Modell offen.
+* **Mindestens der Tarif (`tarifErsatz_beispiele`):** Von dem, der den Einsatz verschuldet hat, kann der Ersatz der Kosten verlangt werden, die nach § 37 Abs 3, nach § 39 oder nach § 19 Abs 2 der Salzburger Feuerpolizeiordnung 1973 entstanden sind; „zumindest der Tarif“ ist heranzuziehen, ein höherer Tarif braucht einen Beschluss der Gemeindevertretung. Ob weniger als der Tarif verlangt werden darf, lässt das Modell offen: Der Ersatz „kann“ verlangt werden, und der Tarifsatz sagt nicht ausdrücklich, ob ein teilweiser Verzicht zulässig ist.
   Eine Forderung über dem Tarifbetrag ohne Beschluss ist als höherer Tarif gelesen (**Lesart**).
 * **Verdienstentgang (`verdienstentgang_beispiele`):** Anspruch auf Antrag für Freiwillige und Pflichtfeuerwehr im Fall des Einsatzes, für die Betriebsfeuerwehr „nur“ außerhalb des Betriebes; zur Berufsfeuerwehr schweigt § 39.
 
@@ -69,10 +69,10 @@ inductive Kostentraeger where
   | anfordernde
   deriving DecidableEq, Repr
 
-/-- § 34 Abs 2 und 3: Wer trägt die Kosten? Bis 30 Kilometer bei ungefährdetem Schutz die Hilfe unentgeltlich (Abs 2); darüber die anfordernde Gemeinde, wenn die Pflicht des Abs 3 besteht. `none`: Das Gesetz sagt es nicht (Hilfe ohne Ersuchen oder trotz möglicher Gefährdung). -/
+/-- § 34 Abs 2 und 3: Wer trägt die Kosten? Bis 30 Kilometer über Anforderung bei ungefährdetem Schutz die Hilfe unentgeltlich (Abs 2); darüber die anfordernde Gemeinde, wenn die Pflicht des Abs 3 besteht. `none`: Das Gesetz sagt es nicht (Hilfe ohne Ersuchen oder trotz möglicher Gefährdung). -/
 def kostentraeger (entfernungKm : Nat) (ersucht : Bool) (groessereAusdehnung schutzGefaehrdet : Wertung) : Option Kostentraeger :=
   if entfernungKm ≤ 30 then
-    (if pflichtUnentgeltlich entfernungKm schutzGefaehrdet = .ja then some .unentgeltlich else none)
+    (if ersucht = true ∧ pflichtUnentgeltlich entfernungKm schutzGefaehrdet = .ja then some .unentgeltlich else none)
   else
     (if pflichtAufErsuchen ersucht groessereAusdehnung schutzGefaehrdet = .ja then some .anfordernde else none)
 
@@ -82,10 +82,10 @@ theorem pflicht_30_km_grenzen :
     pflichtUnentgeltlich 30 .ja = .nein ∧ pflichtUnentgeltlich 30 .offen = .offen := by
   decide
 
-/-- Beispiel (Kostenträger beidseitig, alle Ausgänge): Bis 30 Kilometer unentgeltlich, darüber auf Ersuchen bei größerer Ausdehnung die anfordernde Gemeinde; ohne Ersuchen oder bei offener Gefährdung sagt das Modell nichts. -/
+/-- Beispiel (Kostenträger beidseitig, alle Ausgänge): Bis 30 Kilometer über Anforderung unentgeltlich, darüber auf Ersuchen bei größerer Ausdehnung die anfordernde Gemeinde; ohne Ersuchen oder bei offener Gefährdung sagt das Modell nichts. -/
 theorem kostentraeger_beispiele :
-    kostentraeger 30 false .nein .nein = some .unentgeltlich ∧ kostentraeger 31 true .ja .nein = some .anfordernde ∧
-    kostentraeger 31 false .ja .nein = none ∧ kostentraeger 30 false .nein .offen = none := by
+    kostentraeger 30 true .nein .nein = some .unentgeltlich ∧ kostentraeger 30 false .nein .nein = none ∧ kostentraeger 31 true .ja .nein = some .anfordernde ∧
+    kostentraeger 31 false .ja .nein = none ∧ kostentraeger 30 true .nein .offen = none := by
   decide
 
 /-- Beispiel: Ein Ersuchen bei größerer Ausdehnung und ungefährdetem Schutz verpflichtet (`ja`); ohne Ersuchen nicht (`nein`); bei offener Ausdehnung `offen`. -/
@@ -104,6 +104,8 @@ def tarifErsatz (verlangtCent tarifCent : Nat) (beschlussHoehererTarif : Bool) :
 /-- Ausgewiesen (entfaltet die Definition): Unter dem Tarif antwortet das Modell immer `offen`. -/
 theorem unter_tarif_offen (v t : Nat) (b : Bool) (h : v < t) : tarifErsatz v t b = .offen := by
   simp [tarifErsatz, h]
+
+example := unter_tarif_offen 9999 10000 false (by decide)
 
 /-- Beispiel (beide Seiten, Tarif 100 Euro): 99,99 Euro offen; genau 100 Euro ja; 100,01 Euro nur mit Beschluss. -/
 theorem tarifErsatz_beispiele :

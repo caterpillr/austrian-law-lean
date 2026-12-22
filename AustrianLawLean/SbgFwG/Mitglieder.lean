@@ -128,6 +128,8 @@ theorem hoechste_einstufung_median (e b g k : Nat) :
   simp only [decide_eq_true_eq]
   split <;> split <;> split <;> omega
 
+example := hoechste_einstufung_median 1 1 1 1
+
 /-- Beispiel (beide Seiten der Grenzen): 800 Einwohner sind Klasse 1, 801 Klasse 2; 240 Bauten Klasse 1, 241 Klasse 2; 500 Gästebetten Klasse 1, 501 Klasse 2; 2 800 Einwohner Klasse 2, 2 801 Klasse 3; ebenso an den übrigen Grenzen der Tabelle (6 200/6 201 Einwohner, 600/601 und 1 100/1 101 Bauten, 2 000/2 001 und 4 000/4 001 Gästebetten). -/
 theorem klassen_grenzen :
     klasseEinwohner 800 = 1 ∧ klasseEinwohner 801 = 2 ∧ klasseEinwohner 2800 = 2 ∧ klasseEinwohner 2801 = 3 ∧
@@ -153,6 +155,8 @@ theorem gruppen_beispiele : gruppen 1 = some (2, 2) ∧ gruppen 2 = some (3, 4) 
 theorem gruppen_monoton : ∀ k ∈ [1, 2, 3, 4],
     (gruppen k).all (fun a => (gruppen (k + 1)).all (fun b => decide (a.1 ≤ a.2 ∧ a.1 ≤ b.1 ∧ b.1 ≤ b.2))) = true := by
   decide
+
+example := gruppen_monoton 2 (by decide)
 
 /-- § 3 Abs 3: Personen in einem Zug: „zwei Gruppen sowie einer Zugtruppe“, eine Gruppe neun, ein Zugtrupp vier. -/
 def zugPersonen : Nat := 2 * 9 + 4

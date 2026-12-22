@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Fristende
 # Wiener Feuerwehrgesetz: Betriebsfeuerwehren (Fristen), Kostentragung und Strafrahmen
 
 Fassung: RIS, Wiener Landesrecht, geltende Fassung am 13. Dezember 2026 (Gesetzesnummer 20000067, Wiener Feuerwehrgesetz, W-FWG,
-zuletzt geändert durch LGBl. Nr. 43/2025; die §§ 14 bis 16 gelten ab dem 1. November 2025). Dokumentnummern je Bestimmung in Klammern.
+zuletzt geändert durch LGBl. Nr. 43/2025). Dokumentnummern je Bestimmung in Klammern.
 
 Zitate (wörtlich, teils mit […] gekürzt):
 * **§ 14 Abs 2 Satz 1** (`LWI40017734`): „Die beabsichtigte Aufstellung einer Betriebsfeuerwehr und die wesentliche Änderung der
@@ -95,11 +95,15 @@ theorem wochenfrist_28_56 (d : Datum) :
     Datum.toTag (vierWochenEnde d) = Datum.toTag d + 28 ∧ Datum.toTag (achtWochenEnde d) = Datum.toTag d + 56 :=
   ⟨Datum.toTag_plusTage d 28, Datum.toTag_plusTage d 56⟩
 
+example := wochenfrist_28_56 ⟨2026, 2, 2⟩
+
 /-- Ausgewiesen (entfaltet die Definition): Die Frist der Behörde nach Abs 3 ist doppelt so lang wie die der Betreiberin nach Abs 2. -/
 theorem untersagung_doppelt (d : Datum) :
     Datum.toTag (achtWochenEnde d) - Datum.toTag d = 2 * (Datum.toTag (vierWochenEnde d) - Datum.toTag d) := by
   have h := wochenfrist_28_56 d
   omega
+
+example := untersagung_doppelt ⟨2026, 2, 2⟩
 
 /-- Beispiel (beide Seiten der Grenze): Ist am 2. Februar 2026 die Absicht gefasst, ist die Anzeige am 2. März 2026 noch, am 3. März 2026 nicht mehr
     rechtzeitig; der Bescheid zur Vorlage vom 2. Februar 2026 ist am 30. März 2026 noch, am 31. März 2026 nicht mehr rechtzeitig. -/
@@ -153,6 +157,8 @@ def Hilfeleistung.kosten : Hilfeleistung → Kosten
 theorem kosten_nur_fuer_sonstige (h : Hilfeleistung) : h.kosten = .gebuehrMoeglich ↔ h = .sonstige := by
   cases h <;> decide
 
+example := kosten_nur_fuer_sonstige .sonstige
+
 /-- Welche Kosten die Behörde auferlegen kann (§ 15 Abs 4). -/
 inductive Ersatzumfang where
   /-- „alle Kosten […], die der Stadt Wien dadurch erwachsen sind“ (vorsätzliche oder grob fahrlässige Verursachung). -/
@@ -171,6 +177,8 @@ def ersatzMoeglich (umfang : Ersatzumfang) (vorsatzOderGrobeFahrlaessigkeit miss
 /-- Befund: Wo alle Kosten auferlegt werden können, können es erst recht die der Ausrückung. -/
 theorem ersatz_alle_dann_ausrueckung (v m : Wertung) : ersatzMoeglich .alleKosten v m = .ja → ersatzMoeglich .ausrueckung v m = .ja := by
   cases v <;> cases m <;> decide
+
+example := ersatz_alle_dann_ausrueckung .ja .nein
 
 /-- Beispiel (alle Ausgänge): Bloßer Missbrauch reicht für die Ausrückung (`ja`), nicht für alle Kosten (`nein`); offenes Verschulden bleibt `offen`. -/
 theorem ersatz_beispiele :
@@ -211,6 +219,8 @@ theorem strafrahmen_gestaffelt :
 /-- Ausgewiesen (entfaltet die Definition): Keine der drei modellierten Übertretungen des § 16 hat eine Ersatzfreiheitsstrafe über sechs Wochen. -/
 theorem ersatzfreiheit_hoechstens_sechs_wochen (u : Uebertretung) : u.ersatzfreiheitWochen ≤ 6 := by
   cases u <;> decide
+
+example := ersatzfreiheit_hoechstens_sechs_wochen .betriebsfeuerwehr
 
 /-- Beispiel (Ersatzfreiheitsstrafen genau): sechs, zwei und zwei Wochen. -/
 theorem ersatzfreiheit_beispiele :

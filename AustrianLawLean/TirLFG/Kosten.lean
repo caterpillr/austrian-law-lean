@@ -35,7 +35,7 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "LFG 2001 §26" --gericht Vwgh
   30 Straßenkilometer vergrößern; die Grundentfernung 20 sinkt nie.
 * **Kosten trägt, wer die Feuerwehr in seinem Interesse in Anspruch nimmt:** Bei Bränden, Brandgefahr, Elementarereignissen und Rettung von Menschen
   und Tieren nicht; in jedem anderen Fall (hier `sonstigesInteresse`) schon. Das ist eine **Lesart** der Ausnahmeliste als abschließend.
-* **Das Ausrücken ohne hinreichenden Grund kostet auch dort (`ausruecken_ohne_grund`):** Auch bei einem Brandalarm (kostenfrei nach Abs 3) trägt die Kosten, wer ohne hinreichenden
+* **Das Ausrücken ohne hinreichenden Grund kostet auch dort:** Weil Abs 4 nicht an den Anlass anknüpft, trägt auch bei einem Brandalarm (kostenfrei nach Abs 3) die Kosten, wer ohne hinreichenden
   Grund das Ausrücken veranlasst oder den Einsatz vorsätzlich oder grob fahrlässig verursacht (Abs 4); eine Wertung, die ja oder offen sein kann.
 * **Verdienstentgang (`verdienstentgang_beispiele`):** § 28 nennt Freiwillige und Pflichtfeuerwehr und „auch“ die Betriebsfeuerwehr außerhalb des Betriebes. Zur Berufsfeuerwehr, zu anderen Einsätzen und zur Betriebsfeuerwehr im eigenen Betrieb
   schweigt er; das Modell antwortet dort nicht.
@@ -48,7 +48,7 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "LFG 2001 §26" --gericht Vwgh
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 23, 26, 28 LFG 2001 | `ausruecken_ohne_grund`, `verdienstentgang_beispiele`
+-- Modultabelle: §§ 23, 26, 28 LFG 2001 | `pflicht_beispiele`, `verdienstentgang_beispiele`
 
 namespace AustrianLawLean.TirLFG.Kosten
 
@@ -70,6 +70,8 @@ def unentgeltlichePflicht (entfernungKm : Nat) (angeordnetKm : Option Nat) (eige
 /-- Die Reichweite ist mindestens 20 und höchstens 30 Kilometer. -/
 theorem reichweite_zwischen (a : Option Nat) : 20 ≤ reichweiteKm a ∧ reichweiteKm a ≤ 30 := by
   cases a <;> simp only [reichweiteKm] <;> omega
+
+example := reichweite_zwischen (some 40)
 
 /-- Beispiel (beide Seiten der Grenzen): 20 Kilometer sind ohne Anordnung noch Pflicht, 21 nicht; mit Anordnung von 30 Kilometern 30 noch, 31 nicht; ist der eigene Brandschutz gefährdet, ist
     keine Pflicht (`nein`); offene Gefährdung macht das Ergebnis `offen`. -/
@@ -109,9 +111,13 @@ def verursacherErsatz (vorsatzOderGrobeFahrlaessigkeit ohneHinreichendenGrund : 
 theorem kostenersatz_nur_sonstiges_interesse (a : Anlass) : a.kostenersatz = true ↔ a = .sonstigesInteresse := by
   cases a <;> decide
 
-/-- Wer ohne hinreichenden Grund das Ausrücken veranlasst, ersetzt (Abs 4), auch wenn der Anlass nach Abs 3 kostenfrei wäre (etwa ein Brandalarm): Abs 4 hängt nicht vom Anlass ab. -/
+example := kostenersatz_nur_sonstiges_interesse .brand
+
+/-- Ausgewiesen (entfaltet die Definition): Ist das grundlose Ausrücken bejaht, ist zu ersetzen. -/
 theorem ausruecken_ohne_grund (w : Wertung) : verursacherErsatz w .ja = .ja := by
   cases w <;> rfl
+
+example := ausruecken_ohne_grund .offen
 
 /-- Beispiel (alle Ausgänge): beide Wertungen verneint `nein`, eine offen `offen`, eine bejaht `ja`. -/
 theorem verursacher_beispiele :

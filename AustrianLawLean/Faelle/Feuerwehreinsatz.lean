@@ -23,12 +23,12 @@ Dürfen A und B beitreten, und wo? Wer zahlt das Auspumpen? Muss die Feuerwehr i
 
 ## Was der Fall zeigt
 
-* **Mindestalter (`person_a_alter`):** Person A ist am Stichtag 16 Jahre alt. Das Mindestalter für den aktiven Dienst ist in Salzburg 15, im Burgenland 16, in Wien 17 (zusätzlich ist A minderjährig und braucht die Zustimmung
-  der gesetzlichen Vertretung, `WrFwG.Mitglieder.minderjaehrige_brauchen_zustimmung`): Die Altersvoraussetzung ist in Salzburg und im Burgenland erfüllt, in Wien nicht.
+* **Mindestalter (`person_a_alter`):** Person A ist am Stichtag 16 Jahre alt. Das Mindestalter für den aktiven Dienst ist in Salzburg 15, im Burgenland 16, in Wien 17; A ist minderjährig und braucht im Burgenland (§ 41 Abs 2) wie in Wien die Zustimmung
+  der gesetzlichen Vertretung (`WrFwG.Mitglieder.minderjaehrige_brauchen_zustimmung`): Die Altersvoraussetzung ist in Salzburg und im Burgenland erfüllt, in Wien nicht.
 * **Höchstalter (`person_b_alter`):** Person B ist am Stichtag 64 Jahre alt. In Wien liegt sie über dem Höchstalter von 50 Jahren der Aufnahme, in Salzburg (Vollendung des 70. Lebensjahres) und im Burgenland (Übertritt in den Reservestand mit Ablauf des Monats nach dem 70. Geburtstag, für B am 31. Juli 2032, `person_b_alter`) ist sie
   aktiv geeignet; in Tirol endet der aktive Dienst mit dem Jahr, in dem das 65. Lebensjahr vollendet wird, also Ende 2027.
 * **Kosten des Auspumpens (`keller_kosten`):** Im Burgenland sind bei Elementarereignissen nur die Erstmaßnahmen kostenfrei; das spätere Auspumpen ist Tätigkeit im Interesse der Hausbesitzerin, alle Kosten sind zu ersetzen (§ 64 Abs 1 Bgld. FwG 2019).
-  In Tirol sind Einsätze bei Elementarereignissen kostenfrei (§ 26 Abs 3 LFG 2001). In Wien ist die Hilfeleistung bei „anderen öffentlichen Notständen“ kostenlos (§ 15 Abs 2 W-FWG); ob ein Unwetter, das einen Keller flutet, ein öffentlicher Notstand ist, ist
+  In Tirol sind Einsätze bei Elementarereignissen kostenfrei (§ 26 Abs 3 LFG 2001); dass das spätere Auspumpen noch darunter fällt, ist als **Anwendung** angenommen. In Wien ist die Hilfeleistung bei „anderen öffentlichen Notständen“ kostenlos (§ 15 Abs 2 W-FWG); ob ein Unwetter, das einen Keller flutet, ein öffentlicher Notstand ist, ist
   hier als **Anwendung** angenommen.
 * **Hilfe über die Gemeindegrenze (`hilfe_25_km`):** In Tirol besteht die unentgeltliche Pflicht nur bis 20 Kilometer, es sei denn, die Landesregierung hat für die Feuerwehr bis zu 30 Kilometer angeordnet; in Salzburg gilt die Pflicht bis 30 Kilometer. Bei 25 Kilometern also
   Salzburg ja, Tirol nur bei Anordnung.
@@ -68,8 +68,8 @@ theorem person_b_alter :
     TirLFG.Mitglieder.imAktivdienst ⟨1962, 6, 1⟩ ⟨2028, 1, 1⟩ = false := by
   decide
 
-/-- **Frage:** Wer zahlt das Auspumpen eines Kellers nach dem Unwetter, nachdem die unmittelbare Gefahr beseitigt ist? **Antwort:** Im Burgenland die Hausbesitzerin (alle Kosten), in Tirol und in Wien nach dem Wortlaut niemand
-    (kostenfrei; in Wien nach der Anwendung „anderer öffentlicher Notstand“). -/
+/-- **Frage:** Wer zahlt das Auspumpen eines Kellers nach dem Unwetter, nachdem die unmittelbare Gefahr beseitigt ist? **Antwort:** Im Burgenland die Hausbesitzerin (alle Kosten), in Tirol und in Wien niemand
+    (kostenfrei; beides nach einer Anwendung: in Tirol noch „bei Elementarereignissen“, in Wien „anderer öffentlicher Notstand“). -/
 theorem keller_kosten :
     BgldFwG.Kosten.Anlass.elementarWeitere.kostenfolge = .alle ∧
     TirLFG.Kosten.Anlass.elementarereignis.kostenersatz = false ∧

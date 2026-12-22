@@ -19,10 +19,10 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.SbgJagdG.Jagdkarte in
 /-- **Frage:** Ich bin 16 Jahre alt, habe die Jagdprüfung bestanden, den Beitrag an die Salzburger Jägerschaft bezahlt und
     keine Verurteilung. Bekomme ich in Salzburg eine Jahresjagdkarte?
-    **Antwort:** Offen, ob Sie die Karte bekommen: § 42 Abs 2 sagt, unter welchen Voraussetzungen nicht ausgestellt werden darf („nur ausstellen, wenn“), und diese sind bei Ihnen erfüllt. Annahmen: Keine Verweigerungsgründe nach § 44 Abs 1 Z 2 und Z 4 (Gefahr und Gewähr sind
-    entschieden), keine Sperre nach Z 3 oder 3a, kein Ausschluss durch das Ehrengericht (Z 5), und für den Besitz von Jagdwaffen ist keine Ausnahmebewilligung nötig. Die Altersgrenze ist 16 Jahre (§ 42 Abs 2 Z 1). -/
+    **Antwort:** Offen: § 42 Abs 2 nennt notwendige Voraussetzungen („nur ausstellen, wenn“); bei Ihnen fehlt nach den Annahmen keine davon. Ob Sie damit einen Anspruch auf die Karte haben, sagt das Modell nicht. Annahmen: Keine Verweigerungsgründe nach § 44 Abs 1 Z 2 und Z 4 (Gefahr und Gewähr sind
+    entschieden), keine Sperre nach Z 3 oder 3a, kein Ausschluss durch das Ehrengericht (Z 5), und die wegen Ihres Alters für Jagdwaffen nötige waffenrechtliche Ausnahmebewilligung liegt vor. Die Altersgrenze ist 16 Jahre (§ 42 Abs 2 Z 1). -/
 theorem frage_sbg_16_jahresjagdkarte :
-    voraussetzungen42 (beispielBewerber 16 nein nein) = AustrianLawLean.Grundlagen.Wertung.Wertung.ja := by decide
+    voraussetzungen42 { beispielBewerber 16 nein nein with waffenAusnahmeNoetig := true, waffenAusnahmeVorhanden := true } = AustrianLawLean.Grundlagen.Wertung.Wertung.ja := by decide
 
 open AustrianLawLean.SbgJagdG.Jagdkarte in
 /-- **Frage:** Ich bin 17 Jahre alt und kein Lehrling. Darf mir der Jagdinhaber in Salzburg eine Jagdgastkarte ausstellen?

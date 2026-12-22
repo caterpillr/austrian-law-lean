@@ -48,8 +48,8 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "LFG 2001 §26" --gericht Vwgh
 
 ## Befunde
 
-* **Der aktive Dienst endet immer am 31. Dezember (`aktivdienst_jahresende`):** Wer das 65. Lebensjahr in einem Jahr vollendet, bleibt bis zum Ablauf dieses
-  Jahres im aktiven Dienst, gleich an welchem Tag im Jahr sie oder er Geburtstag hat; alle in einem Jahr Geborenen scheiden am selben Tag aus.
+* **Die Altersgrenze wirkt erst zum 31. Dezember (`aktivdienst_jahresende`):** Wer das 65. Lebensjahr in einem Jahr vollendet, bleibt bis zum Ablauf dieses
+  Jahres im aktiven Dienst, gleich an welchem Tag im Jahr sie oder er Geburtstag hat; spätestens an diesem Tag scheiden alle in einem Jahr Geborenen aus („jedenfalls“; frühere andere Gründe sind nicht modelliert).
 * **Das Amt endet mit der Neuwahl, spätestens mit der Altersgrenze (`amtsende_frueher`, `amtsende_beispiel`):** Die fünf Jahre beenden es nicht, denn die Gewählten „bleiben bis zur Neuwahl im Amt“; ein Kommandant kurz vor der Altersgrenze
   scheidet mit dem Jahr des 65. Lebensjahres aus (§ 17 Abs 2).
 * **Mindeststärke (`mindeststaerke_monoton`):** Zwanzig Mitglieder erfüllen sie immer, zehn bis neunzehn nur bei entsprechender Ausrüstung (Wertung); weniger als zehn nie. Das ist eine notwendige Bedingung der Bildung, nicht schon die Bildung. „Mit doppelter
@@ -61,7 +61,7 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "LFG 2001 §26" --gericht Vwgh
 
 ## Nicht modelliert
 
-* § 1 (Aufgaben), § 2 Abs 1, 3 bis 5, § 3 (Leitung), § 4 Abs 4 (Wahlvorschläge, Stichwahl), Abs 5 bis 7 (Bestätigung, Enthebung, Dienststellungen), § 4a (Feuerwehrausschuss),
+* § 1 (Aufgaben), § 2 Abs 1, 3 bis 5, § 3 (Leitung), § 4 Abs 2 und 3, Abs 4 (Wahlvorschläge, Stichwahl), Abs 5 bis 7 (Bestätigung, Enthebung, Dienststellungen), § 4a (Feuerwehrausschuss),
   § 5 Abs 1, 2, 3 lit b bis e und 4, §§ 7 bis 16, 18 bis 22, § 24a, §§ 25, 27, 29 bis 31.
 * Die Gesamtfassung des LFG 2001 (Stand 13. Dezember 2026) enthält keine Übergangsbestimmungen.
 * Die Wählbarkeit zum Gemeinderat (Tiroler Gemeindewahlordnung 1994); was „hinlänglich vertraut“ heißt (hier Parameter).
@@ -102,6 +102,8 @@ theorem mindeststaerke_monoton (m n : Nat) (w w' : Wertung) (hmn : m ≤ n) (hw 
         | inl hw => rw [hw] at h; cases h
         | inr hw => rw [← hw]; exact h
     · simp [h20, h10] at h
+
+example := mindeststaerke_monoton 15 20 .offen .ja (by decide) (by decide)
 
 /-- Beispiel (beide Seiten beider Grenzen): neunzehn Mitglieder mit gesicherter Ausrüstung genügen (`ja`), zwanzig immer; neun nie; zehn mit offener Ausrüstungswertung `offen`. -/
 theorem mindeststaerke_beispiele :
@@ -150,6 +152,8 @@ theorem aktivdienst_jahresende (geburt stichtag : Datum) (h : stichtag.gueltig =
   unfold imAktivdienst aktivdienstLetzterTag Datum.le
   simp only [Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq]
   omega
+
+example := aktivdienst_jahresende ⟨1962, 6, 1⟩ ⟨2027, 12, 31⟩ (by decide)
 
 /-- Beispiel (beide Seiten): Wer 1962 geboren ist, ist am 31. Dezember 2027 noch im aktiven Dienst, am 1. Jänner 2028 nicht mehr. -/
 theorem aktivdienst_grenze :
@@ -219,6 +223,8 @@ theorem amtsende_frueher (geburt neuwahl : Datum) :
     have hf : Datum.le neuwahl (aktivdienstLetzterTag geburt) = false := by
       revert h; cases Datum.le neuwahl (aktivdienstLetzterTag geburt) <;> simp
     exact ⟨by unfold Datum.le; simp, le_total_datum _ _ hf, Or.inr rfl⟩
+
+example := amtsende_frueher ⟨1962, 6, 1⟩ ⟨2029, 3, 1⟩
 
 /-- Beispiel: Wer 1962 geboren ist, scheidet am 31. Dezember 2027 aus dem Amt, auch wenn erst 2031 neu gewählt wird; wer 1980 geboren ist, bleibt auch nach Ablauf der fünf Jahre (hier bis zur Neuwahl am 20. April 2031) im Amt. -/
 theorem amtsende_beispiel :

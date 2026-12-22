@@ -79,7 +79,7 @@ Die andere Lesart steht in `keinesfallsNichtVerlaesslichEng`; sie ändert das Er
 * Die Beschränkung des § 37 Abs 4 lit a auf Verbrechen gegen Leib, Leben oder fremdes Vermögen sowie Suchtmittel- und
   Wilderer-Delikte ist im Feld `litA` als Tatsache eingegeben, nicht geprüft. Der Verweis auf § 37 Abs 4 lit b gilt für
   Verwaltungsübertretungen, nicht nur für gerichtliche Verurteilungen (das Feld `litBSchwer` ist eine Bestrafung).
-* Übergangsrecht (Anlage 1): Vor dem Inkrafttreten ausgestellte Jagdkarten gelten weiter; das Modell beurteilt nur neue Anträge.
+* Übergangsrecht (Anlage 1): Vor dem Inkrafttreten ausgestellte Jagdkarten gelten bis zu ihrem Ablauf weiter; das Modell beurteilt nur neue Anträge.
 * § 40 Abs 4 und 6 bis 8 (Verzeichnis, Verbot durch den Bezirksjägermeister), § 40a (Beitrag). Die Ausschlussregel des
   § 40 Abs 5 ist modelliert.
 
@@ -136,7 +136,7 @@ def keinesfallsNichtVerlaesslich (b : Bewerber) : Wertung :=
 def verlaesslichW (b : Bewerber) : Wertung :=
   und (nicht (keinesfallsNichtVerlaesslich b)) (und b.verlaesslich (nicht b.gefahrOeffentlicheSicherheit))
 
-/-- § 37 Abs 1 und § 38 Abs 1: Die Jagdkarte darf ausgestellt werden (`ja`), darf nicht (`nein`) oder ist offen. -/
+/-- § 37 Abs 1 und § 38 Abs 1: Die Jagdkarte ist auf Antrag auszustellen (`ja`), nicht auszustellen (`nein`) oder offen. -/
 def jagdkarte (b : Bewerber) : Wertung :=
   und (ofBool (altersOk b && b.eignungUndKenntnisse && b.ersteHilfe && !b.ausschliessungFakten)) (verlaesslichW b)
 
@@ -161,6 +161,8 @@ theorem unter_sechzehn_nein (b : Bewerber) (h : b.lebensjahre < 16) : jagdkarte 
   have h18 : ¬ (18 ≤ b.lebensjahre) := by omega
   have h16 : ¬ (16 ≤ b.lebensjahre) := by omega
   simp [h18, h16, ofBool, und]
+
+example := unter_sechzehn_nein (beispielBewerber 15 true ja) (by decide)
 
 /-- § 38 Abs 1 lit c: Mit 16 ohne Zustimmung nein, mit Zustimmung ja. -/
 theorem sechzehn_zustimmung_grenze :
@@ -228,10 +230,14 @@ theorem gast_ohne_berechtigung (g : Gast) (h0 : g.ausgeschlossenNach38 = false) 
     (h2 : g.auslandKarteUndHaftpflicht = false) : gastberechtigt g = none := by
   simp [gastberechtigt, h0, h1, h2]
 
+example := gast_ohne_berechtigung ⟨false, false, false⟩ rfl rfl rfl
+
 /-- § 40 Abs 5: Wer nach § 38 ausgeschlossen ist, bekommt keine Gastkarte, auch mit einem der beiden Wege nach Abs 1. -/
 theorem ausschluss_schlaegt_gastkarte (g : Gast) (h : g.ausgeschlossenNach38 = true) :
     gastberechtigt g = some false := by
   simp [gastberechtigt, h]
+
+example := ausschluss_schlaegt_gastkarte ⟨true, true, false⟩ rfl
 
 /-- § 40 Abs 2 (ausgewiesen, entfaltet die Definition): Die beiden Geltungen zählen drei und vierzehn Tage. -/
 theorem geltung_tage_ktn : Geltung.dreiTage.tage = 3 ∧ Geltung.zweiWochen.tage = 14 := by decide
@@ -247,6 +253,16 @@ theorem gast_beispiele :
 /-- Andere Lesart des § 37 Abs 4 lit b: Die Prognose („wenn … zu befürchten ist“) gilt auch für den Verstoß gegen die Weidgerechtigkeit. -/
 def keinesfallsNichtVerlaesslichEng (b : Bewerber) : Wertung :=
   oder (und (ofBool b.litA) b.befuerchtet) (und (ofBool (b.litBSchwer || b.litBWiederholt || b.litBWaffen)) b.befuerchtet)
+
+/-- Dritte Lesart des § 37 Abs 4 lit b: Auch die Bestrafung nach dem Waffengesetz genügt ohne Prognose. -/
+def keinesfallsNichtVerlaesslichWaffenOhnePrognose (b : Bewerber) : Wertung :=
+  oder (und (ofBool b.litA) b.befuerchtet) (oder (ofBool (b.litBSchwer || b.litBWaffen)) (und (ofBool b.litBWiederholt) b.befuerchtet))
+
+/-- Sie trennt sich vom Modell bei einer Bestrafung nach dem Waffengesetz ohne Befürchtung. -/
+theorem waffengesetz_lesarten :
+    keinesfallsNichtVerlaesslich { beispielBewerber 30 false ja with litBWaffen := true } = nein ∧
+    keinesfallsNichtVerlaesslichWaffenOhnePrognose { beispielBewerber 30 false ja with litBWaffen := true } = ja := by
+  decide
 
 /-- Die zwei Lesarten trennen sich bei einem Verstoß gegen die Weidgerechtigkeit ohne Befürchtung. -/
 theorem weidgerechtigkeit_lesarten :
