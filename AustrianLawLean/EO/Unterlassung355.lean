@@ -11,7 +11,7 @@ Wann wegen eines Zuwiderhandelns eine Strafe zu verhängen ist, welche und bis z
 
 Fassung: RIS, geltende Fassung vom 21. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 355 (`NOR40234171`), § 356 (`NOR40233874`), § 357 (`NOR40233875`), § 358 (`NOR40233876`), § 359 (`NOR40234172`), § 363 (`NOR40233879`).
 
-Zitierte Normen außerhalb der Fassung: EO § 5c Abs 2 (`NOR40233500`, in `Zustaendigkeit5b`), § 48 Abs 2 Satz 3 (`NOR40233560`, in `Vermoegensverzeichnis47`), § 54c Abs 2 (`NOR40234037`, in `Bewilligungsverfahren54b`, über `Bewilligungsverfahren54b.rechtzeitig54c` als Fristbaustein), § 55 Abs 1 Satz 3 (`NOR40237075`, in `Bewilligungsverfahren54b`), § 63a Abs 2 und § 63b (`NOR40233573`, `NOR40233574`, in `Bewilligung63`, über `Bewilligung63.festsetzung63a`, `Bewilligung63.freieUeberzeugungBeide63a`, `Bewilligung63.exekutionBeide63a` und `Bewilligung63.strafe63b`), § 78 (`NOR40233593`), § 353 Abs 1 und 2 (`NOR40233872`) und § 354 Abs 1 (`NOR40233873`, beide in `Handlung353`, über `Handlung353.wegNach353`, `Handlung353.vollstreckbarNach353`, `Handlung353.vorauszahlung353`, `Handlung353.geldstrafe359` und `Handlung353.gesamt354`), § 361 (`NOR40233877`, in `Haft360`), § 397 (`NOR40234183`) und § 398 (`NOR40233914`, beide ohne eigenes Modul); KSchG (Gesetzesnummer 10002462) § 32a (`NOR40245469`, in `KSchG.Strafbestimmungen`, über `KSchG.Strafbestimmungen.obergrenze32aCent`); ZPO (Gesetzesnummer 10001699) § 126 Abs 2 (`NOR40138482`) und § 220 Abs 1 (`NOR40106061`, in `ZPO.Strafen220`, über `ZPO.Strafen220.mutwillensstrafeZulaessig`).
+Zitierte Normen außerhalb der Fassung: EO § 5c Abs 2 (`NOR40233500`, in `Zustaendigkeit5b`), § 48 Abs 2 Satz 3 (`NOR40233560`, in `Vermoegensverzeichnis47`), § 55 Abs 1 Satz 3 (`NOR40237075`, in `Bewilligungsverfahren54b`), § 63a Abs 2 und § 63b (`NOR40233573`, `NOR40233574`, in `Bewilligung63`, über `Bewilligung63.festsetzung63a`, `Bewilligung63.freieUeberzeugungBeide63a`, `Bewilligung63.exekutionBeide63a` und `Bewilligung63.strafe63b`), § 78 (`NOR40233593`), § 353 Abs 1 und 2 (`NOR40233872`) und § 354 Abs 1 (`NOR40233873`, beide in `Handlung353`, über `Handlung353.wegNach353`, `Handlung353.vollstreckbarNach353`, `Handlung353.vorauszahlung353`, `Handlung353.geldstrafe359` und `Handlung353.gesamt354`), § 361 (`NOR40233877`, in `Haft360`), § 397 (`NOR40234183`) und § 398 (`NOR40233914`, beide in `Widerspruch397`); KSchG (Gesetzesnummer 10002462) § 32a (`NOR40245469`, in `KSchG.Strafbestimmungen`, über `KSchG.Strafbestimmungen.obergrenze32aCent`); ZPO (Gesetzesnummer 10001699) § 126 Abs 2 (`NOR40138482`, über `ZPO.Bevollmaechtigte34.tagesfristEnde`) und § 220 Abs 1 (`NOR40106061`, in `ZPO.Strafen220`, über `ZPO.Strafen220.mutwillensstrafeZulaessig`).
 
 Zitate:
 * **§ 355 EO:**
@@ -168,6 +168,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 355 (286 
 * **‚einvernommen‘ (§ 358 Abs 2 Satz 2):** Satz 1 verlangt nur Gelegenheit zu einer Äußerung, Satz 2 stellt auf die Einvernahme ab, die nach § 55 Abs 1 Satz 3 auch durch Abfordern schriftlicher Äußerungen geschehen kann. Ob eine ungenützte Gelegenheit genügt, bleibt offen (`widerspruch358_beispiele`).
 * **‚Bei unrichtigen Angaben … Mutwillensstrafe‘ (§ 358 Abs 1 Satz 2):** Der Satz nennt keinen Mindestbetrag und verlangt kein Verschulden ausdrücklich; ob § 220 Abs 1 ZPO die Höhe begrenzt, ist wie bei § 63b eine Lesart als Eingabe (`mutwillensstrafe358_grenzen`).
 * **‚§ 63a Abs. 2 ist sinngemäß anzuwenden‘ (§ 363 Satz 2):** Ob auch der Pauschalbetrag für die Kosten des Einspruchs sinngemäß gilt (etwa für den Widerspruch), sagt der Verweis nicht; `regel363` rechnet ihn nicht.
+* **Fristende an einem freien Tag (§ 358 Abs 2 Satz 3 mit § 397 Abs 2):** Der Widerspruch ist eine Handlung im Verfahren; für seine Frist gilt über § 78 Abs 1 EO § 126 Abs 2 ZPO: Fällt das Ende auf einen Samstag, Sonntag, Feiertag oder Karfreitag, ist der nächste Werktag der letzte Tag (`widerspruchRechtzeitig358`, `erhoben358_feiertag`). Dass § 126 Abs 2 ZPO nach § 78 EO auch im Exekutionsverfahren anzuwenden ist, sagt OGH 3 Ob 60/84 (13. Juni 1984, im Volltext gelesen, `JJT_19840613_OGH0002_0030OB00060_8400000_000`) für die Rekursfrist; für den Widerspruch ist es eine Folgerung. `Widerspruch397` rechnet mit derselben Funktion.
 
 ## Befunde
 
@@ -192,6 +193,8 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 355 (286 
 10 Handmutanten (Kopien unter `~/scratch/eo/tmp-B19/`) für `widerspruchNach358` und `regel363` (kein gültiger Werkzeug-Mutant), alle getötet; sie brechen auch `widerspruch358_beispiele`, das kein Werkzeug-Mutant bricht.
 
 `strafe355_bewilligung_nie_haft` und `folge358_hemmt_nie`, die kein Werkzeug-Mutant bricht, brechen zwei Handmutanten (Kopien unter `~/scratch/eo/tmp-fix19/`): `strafe355` mit ‚nicht geregelt‘ bei Haft anlässlich der Bewilligung, `folge358` mit Hemmung, wenn der Widerspruch zusteht.
+
+Nachlauf nach dem Review (22. Dezember 2026, `-j 2`, Verzeichnis `~/scratch/mut/eo/fix21/`, nur `widerspruchRechtzeitig358` und `erhoben358`): 8 Mutanten, 7 getötet. Der Überlebende vertauscht Ereignis und Tage in `tagesfristEnde` und ist gleichwertig (Summe). Ein Handmutant, der die Frist wieder mit `rechtzeitig54c` rechnet, ist getötet.
 
 ## Nicht modelliert
 
@@ -488,10 +491,16 @@ def widerspruchNach358 (s : Sicht5b) (a : Angriff358) (g : Gehoer358) : Ausgang 
     | .wortlaut => .offen
     | .rechtsprechung => ausschlussUeber44 (Wertung.nicht neu) .besteht
 
-/-- **§ 358 Abs 2 Satz 3 mit § 397 Abs 2:** Ist der Widerspruch fristgerecht beim richtigen Gericht erhoben? ‚Der Widerspruch muss innerhalb vierzehn Tagen nach Zustellung des Beschlusses‘ bei dem Gericht erhoben werden, bei dem der Antrag angebracht wurde; beides ist nötig. Die 14 Tage rechnet `Bewilligungsverfahren54b.rechtzeitig54c` (gleiche Frist ab Zustellung, Verschiebung an freien Tagen im offenen Rahmen).
+/-- **§ 358 Abs 2 Satz 3 mit § 397 Abs 2:** Ist der Widerspruch rechtzeitig? Vierzehn Tage nach der Zustellung, der Tag der Zustellung zählt nicht mit; ein Ende an einem freien Tag verschiebt sich auf den nächsten Werktag (§ 126 Abs 2 ZPO, `tagesfristEnde`). Vor der Zustellung offen. Dieselbe Funktion rechnet die Frist in `Widerspruch397.rechtzeitig397`.
+    * @key p358/abs2/satz3 -/
+def widerspruchRechtzeitig358 (k : Fristkalender) (zustellung einbringung : KalenderTag) : Wertung :=
+  if einbringung.val.toTag < zustellung.val.toTag then .offen
+  else Wertung.ofBool (decide (einbringung.val.toTag ≤ ZPO.Bevollmaechtigte34.tagesfristEnde k zustellung.val.toTag 14))
+
+/-- **§ 358 Abs 2 Satz 3 mit § 397 Abs 2:** Ist der Widerspruch fristgerecht beim richtigen Gericht erhoben? ‚Der Widerspruch muss innerhalb vierzehn Tagen nach Zustellung des Beschlusses‘ bei dem Gericht erhoben werden, bei dem der Antrag angebracht wurde; beides ist nötig. Die Frist rechnet `widerspruchRechtzeitig358`.
     * @key p358/abs2/satz3 -/
 def erhoben358 (k : Fristkalender) (zustellung einbringung : KalenderTag) (gerichtDesAntrags bei : Nat) : Wertung :=
-  Wertung.und (Wertung.ofBool (bei = gerichtDesAntrags)) (Bewilligungsverfahren54b.rechtzeitig54c k zustellung einbringung)
+  Wertung.und (Wertung.ofBool (bei = gerichtDesAntrags)) (widerspruchRechtzeitig358 k zustellung einbringung)
 
 /-- Was auf einen Widerspruch folgen kann (§§ 397 und 398). -/
 inductive Folge358 where
@@ -715,9 +724,11 @@ theorem widerspruch358_beispiele :
 /-- **§ 358 Abs 2 Satz 3 mit § 397 Abs 3 (für jeden Widerspruch):** Der Widerspruch hemmt die Vollziehung nie, gleich ob er zusteht und ob er ordnungsgemäß erhoben ist. -/
 theorem folge358_hemmt_nie (w : Ausgang) (e : Wertung) : folge358 .hemmung w e = .ausgeschlossen := rfl
 
-/-- **§ 358 Abs 2 Satz 3 mit §§ 397 und 398 (Feiertag):** Strafbeschluss zugestellt am 24. 11. 2026: Die 14 Tage enden am Feiertag 8. 12. 2026. Widerspruch am 8. 12. rechtzeitig, am 9. 12. offen, am 10. 12. verspätet; beim falschen Gericht nicht ordnungsgemäß. Dann ist mündlich zu verhandeln; die Vollziehung wird nie gehemmt. -/
+/-- **§ 358 Abs 2 Satz 3 mit §§ 397 und 398 (Feiertag):** Strafbeschluss zugestellt am 24. 11. 2026: Die 14 Tage enden am Feiertag 8. 12. 2026. Der letzte Tag ist der 9. 12. (§ 126 Abs 2 ZPO). Widerspruch am 8. und am 9. 12. rechtzeitig, am 10. 12. verspätet, vor der Zustellung offen. Zustellung am 1. 12. 2026: Der letzte Tag ist der 15. 12., kein freier Tag. Beim falschen Gericht nicht ordnungsgemäß. Dann ist mündlich zu verhandeln; die Vollziehung wird nie gehemmt. -/
 theorem erhoben358_feiertag :
-    erhoben358 kalender2026 (kt 2026 11 24) (kt 2026 12 8) 1 1 = .ja ∧ erhoben358 kalender2026 (kt 2026 11 24) (kt 2026 12 9) 1 1 = .offen ∧
+    erhoben358 kalender2026 (kt 2026 11 24) (kt 2026 12 8) 1 1 = .ja ∧ erhoben358 kalender2026 (kt 2026 11 24) (kt 2026 12 9) 1 1 = .ja ∧
+    erhoben358 kalender2026 (kt 2026 12 1) (kt 2026 12 15) 1 1 = .ja ∧ erhoben358 kalender2026 (kt 2026 12 1) (kt 2026 12 16) 1 1 = .nein ∧
+    erhoben358 kalender2026 (kt 2026 11 24) (kt 2026 11 24) 1 1 = .ja ∧ erhoben358 kalender2026 (kt 2026 11 24) (kt 2026 11 23) 1 1 = .offen ∧
     erhoben358 kalender2026 (kt 2026 11 24) (kt 2026 12 10) 1 1 = .nein ∧ erhoben358 kalender2026 (kt 2026 11 24) (kt 2026 12 8) 1 2 = .nein ∧
     folge358 .verhandlung (widerspruchNach358 .wortlaut .hoehe .nichtGehoert) (erhoben358 kalender2026 (kt 2026 11 24) (kt 2026 12 8) 1 1) = .besteht ∧
     folge358 .verhandlung (widerspruchNach358 .wortlaut .hoehe .nichtGehoert) (erhoben358 kalender2026 (kt 2026 11 24) (kt 2026 12 10) 1 1) = .nichtGeregelt ∧

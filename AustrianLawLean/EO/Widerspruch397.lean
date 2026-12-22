@@ -1,6 +1,5 @@
 import AustrianLawLean.EO.Verfuegungsgericht387
 import AustrianLawLean.EO.Unterlassung355
-import AustrianLawLean.ZPO.Bevollmaechtigte34
 
 /-!
 # Widerspruch gegen die einstweilige Verfügung (§§ 397 und 398 EO)
@@ -9,7 +8,7 @@ Wer gegen die Bewilligung Widerspruch erheben kann, wie lange und wo, und was da
 
 Fassung: RIS, geltende Fassung vom 22. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 397 (`NOR40234183`), § 398 (`NOR40233914`).
 
-Zitierte Normen außerhalb der Fassung: ZPO § 126 Abs 2 (Gesetzesnummer `10001699`, über `tagesfristEnde`), EO § 358 (über `erhoben358` und `folge358`), § 382a (nur als Verfügungsart). Frühere Fassung des § 397, nur zur Einordnung gelesen: `NOR12021350` (bis 30. September 2014: Widerspruch nur durch den Gegner der gefährdeten Partei) und `NOR40163877` (1. Oktober 2014 bis 30. Juni 2021, BGBl. I Nr. 69/2014: auch durch den Drittschuldner, wie heute).
+Zitierte Normen außerhalb der Fassung: ZPO § 126 Abs 2 (Gesetzesnummer `10001699`, über `widerspruchRechtzeitig358`), EO § 358 (über `widerspruchRechtzeitig358`, `erhoben358` und `folge358`), § 382a (nur als Verfügungsart). Frühere Fassung des § 397, nur zur Einordnung gelesen: `NOR12021350` (bis 30. September 2014: Widerspruch nur durch den Gegner der gefährdeten Partei) und `NOR40163877` (1. Oktober 2014 bis 30. Juni 2021, BGBl. I Nr. 69/2014: auch durch den Drittschuldner, wie heute).
 
 Zitate:
 * **§ 397 EO:**
@@ -84,19 +83,21 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text: § 397 (31 Treffer), § 398 (1
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * Der Text sagt nichts darüber, was bei tatsächlicher Einvernahme vor Beschlussfassung gilt, außer dass die Befugnis nur ‚falls nicht‘ eingeräumt wird: nach dem Wortlaut 'nicht geregelt'.
 * RS0107987 (kein Widerspruchsrecht des Drittschuldners) stammt aus der Zeit der Fassung `NOR12021350`, die nur den Gegner nannte, und ist seit 1. Oktober 2014 vom Text überholt; sie ist keine Sicht.
-* Die Frist des § 397 Abs 2 läuft bis zum nächsten Werktag, wenn ihr letzter Tag ein Samstag, Sonntag, Feiertag oder der Karfreitag ist (§ 126 Abs 2 ZPO, Folgerung: die Frist ist eine prozessuale Frist). `erhoben358` lässt das am Randtag noch offen; `ordnungsgemaess397` entscheidet es. Außerhalb des Randtags stimmen beide überein (`erhoben358_ordnungsgemaess397`).
+* Die Frist des § 397 Abs 2 läuft bis zum nächsten Werktag, wenn ihr letzter Tag ein Samstag, Sonntag, Feiertag oder der Karfreitag ist (§ 126 Abs 2 ZPO über §§ 402 Abs 4 und 78 Abs 1 EO, Folgerung: die Frist ist eine prozessuale Frist; OGH 3 Ob 60/84 (13. Juni 1984, im Volltext gelesen, `JJT_19840613_OGH0002_0030OB00060_8400000_000`) wendet § 126 Abs 2 ZPO nach § 78 EO auf die Rekursfrist im Exekutionsverfahren an). § 358 Abs 2 Satz 3 verweist auf dieselbe Frist und rechnet mit derselben Funktion (`erhoben358_ordnungsgemaess397`). Die Fristen des § 54c Abs 2 und des § 70 Abs 1 lassen die älteren Module an einem freien Tag noch offen; siehe den Kopf von `Bewilligungsverfahren54b`.
 
 ## Befunde
 
 * Gegen eine Verfügung nach § 382a gibt es keinen Widerspruch, gleich wer ihn erhebt (`widerspruch397_unterhalt`).
 * Die Erhebung hemmt die Vollziehung nicht (`hemmung397_erhoben`).
-* Entscheidet `erhoben358` für eine Einbringung nach Zustellung eindeutig, so entscheidet `ordnungsgemaess397` gleich (`erhoben358_ordnungsgemaess397`).
+* `erhoben358` und `ordnungsgemaess397` geben für jeden Kalender, jede Zustellung, jede Einbringung und jedes Gericht dieselbe Antwort (`erhoben358_ordnungsgemaess397`).
 
 **Annahmen:** Die Frist beginnt mit der Zustellung, der Zustellungstag zählt nicht mit (§ 125 Abs 1 ZPO). Eine Einbringung vor der Zustellung ist offen.
 
 ## Mutationstest
 
 Lauf am 22. Dezember 2026 (`-j 1`, Verzeichnis `~/scratch/mut/eo/Widerspruch397/`): 26 Mutanten, 24 gültig, 24 getötet, 0 überlebt, 2 ungültig (Typfehler in der Definition). Ohne brechenden Werkzeug-Mutanten waren `widerspruch397_unterhalt`, `verhandlung398_beispiele` und `sicherheitMoeglich398_beispiele` (die letzten beiden Definitionen ohne gültigen Mutanten); dafür drei Handmutanten (Verfügungsart der Ausnahme, anderer Fall von `folge358`, Aufhebung ohne Sicherheit), alle getötet.
+
+Nachlauf nach dem Review (22. Dezember 2026, `-j 2`, Verzeichnis `~/scratch/mut/eo/fix21/`, nur `rechtzeitig397` und `ordnungsgemaess397`): 3 Mutanten, alle getötet. Dazu ein Handmutant, der die Frist wieder mit `rechtzeitig54c` rechnet, getötet.
 
 ## Nicht modelliert
 
@@ -114,9 +115,8 @@ open AustrianLawLean.Grundlagen.Fristende (Fristkalender kalender2026)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
 open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
-open AustrianLawLean.ZPO.Bevollmaechtigte34 (tagesfristEnde)
 open AustrianLawLean.EO.Zustaendigkeit5b (Sicht5b)
-open AustrianLawLean.EO.Unterlassung355 (erhoben358 folge358)
+open AustrianLawLean.EO.Unterlassung355 (erhoben358 folge358 widerspruchRechtzeitig358)
 open AustrianLawLean.EO.Verfuegungsgericht387 (Verfuegungsart387)
 
 /-- Wer den Widerspruch erhebt. -/
@@ -154,11 +154,10 @@ def widerspruchNach397 (s : Sicht5b) (art : Verfuegungsart387) (wer : Beteiligte
       | .wortlaut => .besteht
       | .rechtsprechung => if wer = .gegner then .ausgeschlossen else .offen
 
-/-- **§ 397 Abs 2:** Ist der Widerspruch rechtzeitig? Vierzehn Tage nach der Zustellung; ein letzter Tag, der ein freier Tag ist, verschiebt sich (§ 126 Abs 2 ZPO). Vor der Zustellung offen.
+/-- **§ 397 Abs 2:** Ist der Widerspruch rechtzeitig? Vierzehn Tage nach der Zustellung; ein letzter Tag, der ein freier Tag ist, verschiebt sich (§ 126 Abs 2 ZPO). Vor der Zustellung offen. Gerechnet mit `widerspruchRechtzeitig358`.
     * @key 10001700/p397/abs2 -/
 def rechtzeitig397 (k : Fristkalender) (zustellung einbringung : KalenderTag) : Wertung :=
-  if einbringung.val.toTag < zustellung.val.toTag then .offen
-  else Wertung.ofBool (decide (einbringung.val.toTag ≤ tagesfristEnde k zustellung.val.toTag 14))
+  widerspruchRechtzeitig358 k zustellung einbringung
 
 /-- **§ 397 Abs 2:** Ordnungsgemäß erhoben ist der Widerspruch bei dem Gericht, bei dem der Antrag angebracht wurde, und rechtzeitig.
     * @key 10001700/p397/abs2 -/
@@ -243,47 +242,9 @@ theorem ordnungsgemaess397_gericht :
     ordnungsgemaess397 kalender2026 (kt 2026 12 1) (kt 2026 12 15) 1 1 = .ja ∧
     ordnungsgemaess397 kalender2026 (kt 2026 12 1) (kt 2026 12 15) 1 2 = .nein := by decide
 
-/-- Entscheidet `erhoben358` für eine Einbringung ab der Zustellung eindeutig, so entscheidet `ordnungsgemaess397` gleich. -/
-theorem erhoben358_ordnungsgemaess397 (k : Fristkalender) (z e : KalenderTag) (g b : Nat) (h : ¬ e.val.toTag < z.val.toTag) :
-    (erhoben358 k z e g b = .ja → ordnungsgemaess397 k z e g b = .ja) ∧
-    (erhoben358 k z e g b = .nein → ordnungsgemaess397 k z e g b = .nein) := by
-  have hle : z.val.toTag + 14 ≤ tagesfristEnde k z.val.toTag 14 :=
-    AustrianLawLean.ZPO.Bevollmaechtigte34.tagesfristEnde_nie_frueher k _ _
-  have hz := AustrianLawLean.ZPO.Bevollmaechtigte34.tagesfristEnde_ist_zpo126_ende k z.val.toTag 14
-  have hn : AustrianLawLean.Grundlagen.Fristende.Regel.keine.ende k (z.val.toTag + 14)
-      = .am (z.val.toTag + 14) := by
-    unfold AustrianLawLean.Grundlagen.Fristende.Regel.ende
-    cases k.karfreitagNotifiziert <;>
-      simp [AustrianLawLean.Grundlagen.Fristende.Regel.verschiebe, AustrianLawLean.Grundlagen.Fristende.verschiebeP,
-        AustrianLawLean.AVG.Fristen.maxVerschiebung, AustrianLawLean.Grundlagen.Fristende.Regel.frei,
-        AustrianLawLean.Grundlagen.Fristende.Ende.aus]
-  have hr : AustrianLawLean.EO.Bewilligung7.rahmen7 .keine .zpo126 k (z.val.toTag + 14)
-      = AustrianLawLean.Grundlagen.Fristende.Ende.aus (z.val.toTag + 14) (tagesfristEnde k z.val.toTag 14) := by
-    simp only [AustrianLawLean.EO.Bewilligung7.rahmen7, hn, hz,
-      AustrianLawLean.Grundlagen.Fristende.Ende.frueh, AustrianLawLean.Grundlagen.Fristende.Ende.spaet,
-      Nat.min_eq_left hle, Nat.max_eq_right hle]
-  unfold erhoben358 ordnungsgemaess397 rechtzeitig397 AustrianLawLean.EO.Bewilligungsverfahren54b.rechtzeitig54c
-    AustrianLawLean.EO.Bewilligungsverfahren54b.einspruchsfristEnde54c
-  rw [ite_eq_right h, ite_eq_right h, hr]
-  clear hn hz hr
-  generalize tagesfristEnde k z.val.toTag 14 = t at hle ⊢
-  generalize z.val.toTag + 14 = f at hle ⊢
-  unfold AustrianLawLean.Grundlagen.Fristende.Ende.aus
-  by_cases hft : f = t
-  · subst hft
-    rw [ite_eq_left rfl]
-    simp only [AustrianLawLean.Grundlagen.Fristende.Ende.rechtzeitig]
-    by_cases hbg : b = g <;> by_cases he : e.val.toTag ≤ f <;> simp [hbg, he, Wertung.und, Wertung.ofBool]
-  · rw [ite_eq_right hft]
-    simp only [AustrianLawLean.Grundlagen.Fristende.Ende.rechtzeitig]
-    by_cases hbg : b = g <;> by_cases he : e.val.toTag ≤ f
-    · have : e.val.toTag ≤ t := Nat.le_trans he hle
-      simp [hbg, he, this, Wertung.und, Wertung.ofBool]
-    · by_cases hs : t < e.val.toTag
-      · have : ¬ e.val.toTag ≤ t := Nat.not_le.mpr hs
-        simp [hbg, he, hs, this, Wertung.und, Wertung.ofBool]
-      · simp [hbg, he, hs, Wertung.und, Wertung.ofBool]
-    all_goals simp [hbg, he, Wertung.und, Wertung.ofBool]
+/-- § 358 und § 397 geben für denselben Widerspruch dieselbe Antwort (alle Kalender, Tage und Gerichte), auch wenn die Frist an einem freien Tag endet. -/
+theorem erhoben358_ordnungsgemaess397 (k : Fristkalender) (z e : KalenderTag) (g b : Nat) :
+    erhoben358 k z e g b = ordnungsgemaess397 k z e g b := rfl
 
 theorem hemmung397_erhoben :
     hemmung397 true = .ausgeschlossen ∧ hemmung397 false = .nichtGeregelt ∧

@@ -25,7 +25,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 22. Dezember 2026, Justiz, mit Text: § 402 (124 Treffer). Gelesen sind nur die ersten zehn Treffer; es kann weitere, auch abweichende Rechtssätze geben. Nicht abgefragt: VwGH und VfGH. Gerichte zweiter Instanz unter den gelesenen Treffern: keine. RS0010757, RS0006135, RS0005596, RS0005731 und RS0106820 sind in den Abfragen zu § 399a, § 399 oder § 394 gefunden.
+Abgefragt am 22. Dezember 2026, Justiz, mit Text: § 402 (124 Treffer). Gelesen sind nur die ersten zehn Treffer; es kann weitere, auch abweichende Rechtssätze geben. Nicht abgefragt: VwGH und VfGH. Gerichte zweiter Instanz unter den gelesenen Treffern: keine. RS0010757, RS0006135, RS0005596, RS0005731 und RS0106820 sind in den Abfragen zu § 399a, § 399 oder § 394 gefunden, RS0097162 und RS0117002 bei einer Suche nach der Zurückweisung des Sicherungsantrags.
 
 * § 402, OGH **RS0010757** (`ECLI:AT:OGH0002:1993:RS0010757`, 8Ob579/93; 1Ob576/93; 7Ob508/94; 7Ob508/96; 7Ob147/01w; 2Ob126/03y; 10Ob28/04x; 2004-06-08): »Im Rechtsmittelverfahren über Beschlüsse gem § 382 a EO ist § 402 Abs 1 EO teleologisch dahin zu reduzieren, daß die in § 521 a ZPO angeordnete Zweiseitigkeit nicht gilt.« Einordnung: Spannung oben (`zweiseitig402`).
 * § 402, OGH **RS0115714** (`ECLI:AT:OGH0002:2001:RS0115714`, 4Ob177/01k; 17Ob36/09g; 3Ob51/26k; 2026-04-29): »§ 402 Abs 1 EO ist auf Beschlüsse über die Höhe der Sicherheitsleistung analog anzuwenden, weil mit dieser (allenfalls) auch über das weitere Schicksal der einstweiligen Verfügung entschieden wird und durch einen Beschluss über die Höhe der Sicherheitsleistung werden die Interessen der Parteien ähnlich stark berührt wie durch einen Beschluss über einen Sicherheitsantrag.« Einordnung: Spannung oben.
@@ -33,6 +33,8 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text: § 402 (124 Treffer). Gelesen 
 * § 402, OGH **RS0106372** (`ECLI:AT:OGH0002:1996:RS0106372`, 10Ob2319/96v; 4Ob213/01d; 3Ob51/26k; 2026-04-29): »Geht es im Rahmen einer beantragten einstweiligen Verfügung um die Frage, ob eine Sicherheitsleistung zu verhängen ist oder nicht, ist das Rekurs(Revisionsrekurs)verfahren zweiseitig.« Einordnung: Wie RS0115714, für die Verhängung.
 * § 402, OGH **RS0104478** (`ECLI:AT:OGH0002:1996:RS0104478`, 4Ob2097/96b; 3Ob102/98s; 1Ob175/98m; 4Ob269/04v; 4Ob107/07z; 4Ob45/08h; 4Ob83/08x; 4Ob44/09p; 8ObA44/11w; 4Ob241/17w; 5Ob151/18v; 10Ob27/26g; 2026-06-30): »Das Verfahren nach § 394 EO wird in § 402 Abs 1 EO nicht erwähnt. Auf Grund analoger Anwendung des § 402 Abs 1 EO können aber auch zur Gänze bestätigende Beschlüsse über den Ersatzanspruch nach § 394 EO beim Obersten Gerichtshof angefochten werden.« Einordnung: Spannung oben (`revisionsrekurs402`).
 * § 402, OGH **RS0097225** (`ECLI:AT:OGH0002:1996:RS0097225`, 5Ob2008/96x; 3Ob102/98s; 6Ob236/98v; 9Ob361/98y; 9Ob17/02v; 6Ob74/03f; 4Ob118/06s; 4Ob202/06v; 6Ob43/07b; 4Ob10/09p; 2Ob140/10t; 7Ob201/11a; 3Ob223/13k; 7Ob44/14t; 1Ob84/14f; 1Ob132/14i; 4Ob183/15p; 7Ob106/16p; 2Ob82/17y (2Ob91/17x); 7Ob143/17f; 4Ob242/17t; 4Ob241/17w; 5Ob151/18v; 7Ob202/19k; 4Ob126/21i (4Ob127/21m; 4Ob128/21h); 4Ob77/22k; 10Ob4/24x; 7Ob68/24m; 7Ob64/24y; 10Ob1/25g; 6Ob55/25v (6Ob56/25s; 6Ob57/25p); 1Ob27/25i; 4Ob28/25h; 7Ob34/25p; 8Ob28/25p; 5Ob23/25f; 2Ob31/25k; 1Ob28/25m; 7Ob140/25a; 4Ob204/25s (4Ob7/26x); 6Ob148/26x; 8Ob26/26w; 2026-09-29): »§ 402 Abs 1 EO nimmt nur Sachentscheidungen, nicht jedoch Entscheidungen über Prozesshindernisse von der Unanfechtbarkeit bestätigender Beschlüsse aus. Wurde das Vorliegen eines Prozesshindernisses von den Vorinstanzen übereinstimmend verneint, greift daher auch im Provisorialverfahren der Rechtsmittelausschluss des § 528 Abs 2 Z 2 ZPO, wie überhaupt nach dem Rechtsmittelsystem der ZPO (das von der EO prinzipiell übernommen wurde) die Verneinung einer gerügten Nichtigkeit durch die zweite Instanz nicht weiter anfechtbar ist.« Einordnung: Spannung oben (`revisionsrekurs402`).
+* § 402, OGH **RS0097162** (`ECLI:AT:OGH0002:1996:RS0097162`, 5Ob2106/96h; 1Ob225/02y; 4Ob177/08w; 8Ob28/25p; 2025-02-27): »Gegen den Beschluss eines Rekursgerichts, mit dem die Zurückweisung eines Sicherungsantrages bestätigt wurde, ist der Revisionsrekurs nicht jedenfalls unzulässig, sondern vielmehr gemäß § 528 Abs 2 Z 2 ZPO bei Vorliegen einer erheblichen Rechtsfrage im Sinne des § 528 Abs 1 ZPO - und einem Wert des Entscheidungsgegenstandes von über fünfzigtausend Schilling trotz bestätigender Entscheidung des Rekursgerichts zulässig.« Einordnung: Spannung oben (`antragZurueckgewiesen402`). Der Schillingbetrag ist überholt.
+* § 402, OGH **RS0117002** (`ECLI:AT:OGH0002:2002:RS0117002`, 1Ob226/02w; 1Ob232/03d; 4Ob177/08w; 4Ob234/08b; 7Ob61/11p; 1Ob172/21g; 7Ob3/22z; 9Ob71/25v; 2025-06-25): »Der Revisionsrekurs gegen die Bestätigung einer ohne vorherige Anhörung des Verfügungsgegners ausgesprochenen Zurückweisung eines Sicherungsantrags aus formellen Gründen ist jedenfalls unzulässig.« Einordnung: Spannung oben (`antragZurueckgewiesen402`).
 * § 402, OGH **RS0006135** (`ECLI:AT:OGH0002:1988:RS0006135`, 6Ob679/88; 2Ob556/88; 7Ob557/90; 8Ob579/93; 1Ob576/93; 7Ob508/94; 3Ob197/01v; 6Ob166/02h; 10Ob8/03d; 2Ob126/03y; 10Ob28/04x; 4Ob126/21i (4Ob127/21m; 4Ob128/21h); 10Ob4/24x; 2024-02-13): »Im Verfahren nach den §§ 382a, 399a und 399b EO ist § 520 Abs 1, letzter Halbsatz ZPO nicht anzuwenden (teleologische Reduktion der Verweisungen nach den §§ 402 Abs 2 und 78 EO auf die Rekursvorschriften der ZPO).« Einordnung: Spannung oben (`unterschrift402`).
 * § 402, OGH **RS0012260** (`ECLI:AT:OGH0002:1993:RS0012260`, 9ObA255/93; 7Ob520/95; 1Ob529/95; 6Ob579/95; 2Ob2035/96w; 10Ob2012/96x; 1Ob2347/96w; 1Ob65/97h; 4Ob110/97y; 4Ob279/97a; 2Ob269/97s; 1Ob143/99g; 4Ob52/00a; 4Ob134/01m; 1Ob226/02w; 4Ob286/02s; 4Ob43/03g; 1Ob245/03s; 1Ob232/03d; 4Ob193/04t; 3Ob140/04s; 4Ob185/05t; 4Ob237/06s; 17Ob12/07z; 10Ob62/07a; 2Ob186/07b; 2Ob181/08v; 7Ob265/08h; 4Ob234/08b; 6Ob174/09w; 4Ob54/09h; 4Ob172/09m; 6Ob61/10d; 4Ob180/10i; 10Ob28/11g; 7Ob60/11s; 7Ob61/11p; 10Ob78/11k; 8Ob67/12d; 10ObS11/13k (10ObS17/13t); 5Ob236/13m; 3Ob17/14t; 4Ob63/14i; 7Ob132/16m; 2Ob82/17y (2Ob91/17x); 4Ob103/19d; 4Ob57/19i; 5Ob123/19b; 1Ob101/20i; 2Ob155/20p; 1Ob31/21x; 6Ob183/21m; 7Ob3/22z; 3Ob99/22p; 6Ob169/24g; 2Ob31/25k; 9Ob71/25v; 2Ob29/26t; 7Ob98/26a; 1Ob142/26b; 2026-09-25): »Der Revisionsrekurs gegen eine Entscheidung, mit der die Abweisung eines Antrags auf Erlassung einer einstweiligen Verfügung ohne Einvernahme des Gegners der gefährdeten Partei, bestätigt wurde, ist unzulässig (§ 402 Abs 2 EO, 780 BlgNR 18 GP, 2).« Einordnung: Deckt sich mit dem Wortlaut des Abs 2 (`revisionsrekurs402_abs2`).
 * § 402, OGH **RS0132903** (`ECLI:AT:OGH0002:2019:RS0132903`, 3Ob174/19p; 3Ob41/20f (3Ob42/20b); 3Ob65/20k; 3Ob137/20y; 3Ob169/20d; 3Ob120/25f; 3Ob100/25i; 3Ob126/25p; 3Ob11/26b; 3Ob17/26k; 3Ob101/26p (3Ob102/26k); 3Ob46/26z (3Ob47/26x); 3Ob167/26v; 2026-10-28): »Von § 528 Abs 2 Z 2 ZPO iVm § 78 EO macht die EO nur in den Fällen des § 402 Abs 1 letzter Satz (Entscheidung im Provisorialverfahren), § 411 Abs 4 EO (Erteilung oder Versagung der Vollstreckbarerklärung eines ausländischen Exekutionstitels) und § 418 Abs 4 EO (Entscheidungen über den Antrag auf Versagung der Vollstreckung) eine Ausnahme. Wegen des generellen Verweises in § 88 Abs 2 EO auf das GBG gilt das nach der Rechtsprechung auch für die zwangsweise Pfandrechtsbegründung (so schon 3 Ob 43/18x).« Einordnung: Bestätigt, dass § 402 Abs 1 Satz 2 die Ausnahme von § 528 Abs 2 Z 2 ZPO ist.
@@ -44,6 +46,8 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text: § 402 (124 Treffer). Gelesen 
 * § 402, OGH **RS0005709** (`ECLI:AT:OGH0002:1958:RS0005709`, 1Ob301/58; 3Ob61/26f; 2026-05-12): »Im Verfahren über EV findet § 7 JN über die Beiziehung eines fachmännischen Laienrichters keine Anwendung. Der Verstoß begründet Nichtigkeit gem § 477 Z 2 ZPO.« Einordnung: Zum Verfahren vor dem Laienrichter; nicht modelliert.
 
 **Entscheidung 10 Ob 4/24x** (13. Februar 2024, im Volltext gelesen, `JJT_20240213_OGH0002_0100OB00004_24X0000_000`): Das Verfahren über die Verfügung nach § 382a richtet sich, von dort unerheblichen Ausnahmen abgesehen, nach der EO; die Verweisungen in § 402 Abs 4 und § 78 auf die ZPO gelten auch, wenn sie im außerstreitigen Verfahren erlassen wird. Die vierzehntägige Frist des § 402 Abs 3 gilt auch für die Beantwortung des Revisionsrekurses. Zur Vertretungspflicht nach Abs 3a sagt die Entscheidung nichts.
+
+**Entscheidung 10 Ob 1/25g** (14. Jänner 2025, im Volltext gelesen, `JJT_20250114_OGH0002_0100OB00001_25G0000_000`): Die Ausnahme des § 528 Abs 2 Z 2 ZPO für die Zurückweisung aus formellen Gründen ist auch auf Sicherungsanträge anwendbar (unter Hinweis auf RS0097162). Verneint das Gericht seine Zuständigkeit und überweist es die Sache nach § 44 Abs 1 JN, liegt sie nicht vor, weil dadurch der Rechtsschutz nicht definitiv verweigert wird: Der Revisionsrekurs gegen die Bestätigung ist jedenfalls unzulässig.
 
 ## Spannungen
 
@@ -85,7 +89,27 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text: § 402 (124 Treffer). Gelesen 
 
 **Rechtsprechung:** OGH RS0097225: »§ 402 Abs 1 EO nimmt nur Sachentscheidungen, nicht jedoch Entscheidungen über Prozesshindernisse von der Unanfechtbarkeit bestätigender Beschlüsse aus.«
 
-**Modell:** `revisionsrekurs402` je Sicht.
+**Modell:** `revisionsrekurs402` je Sicht. Ist das Hindernis übereinstimmend verneint oder die Sache nur überwiesen, ist der Revisionsrekurs nach der Rechtsprechung ausgeschlossen (`revisionsrekurs402_prozesshindernis`).
+
+### Zurückweisung des Sicherungsantrags aus formellen Gründen
+
+**Art:** Analogie
+
+**Wortlaut:** § 528 Abs 2 Z 2 ZPO (`NOR40273753`): „es sei denn, daß die Klage ohne Sachentscheidung aus formellen Gründen zurückgewiesen worden ist,“
+
+**Rechtsprechung:** OGH RS0097162: »mit dem die Zurückweisung eines Sicherungsantrages bestätigt wurde, ist der Revisionsrekurs nicht jedenfalls unzulässig«
+
+**Modell:** `antragZurueckgewiesen402` je Sicht: Der Wortlaut nennt nur die Klage; ob ein Antrag bei sinngemäßer Anwendung (§ 402 Abs 4, § 78 EO) gleichsteht, ist dort offen.
+
+### Zurückweisung ohne Anhörung des Gegners
+
+**Art:** Analogie
+
+**Wortlaut:** § 402 Abs 2 EO (`NOR40233941`): „gegen die Abweisung eines Antrags auf Erlassung einer einstweiligen Verfügung, wenn der Gegner der gefährdeten Partei zu dem Antrag noch nicht einvernommen worden ist“
+
+**Rechtsprechung:** OGH RS0117002: »ohne vorherige Anhörung des Verfügungsgegners ausgesprochenen Zurückweisung eines Sicherungsantrags aus formellen Gründen ist jedenfalls unzulässig.«
+
+**Modell:** `antragZurueckgewiesen402` je Sicht (`revisionsrekurs402_zurueckweisung`). Der Wortlaut nennt nur die Abweisung; für die Zurückweisung bleibt das Ergebnis dort offen.
 
 ### Anwaltsunterschrift im Verfahren nach §§ 382a, 399a und 399b
 
@@ -100,6 +124,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text: § 402 (124 Treffer). Gelesen 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * Die Rechtsprechung zum Ersatzanspruch des § 394 EO ist zur Rekursbeantwortung nicht einheitlich (RS0005731: nicht vorgesehen; RS0106820: Revisionsrekursverfahren zweiseitig); `zweiseitig402` folgt für den Rekurs dem Wortlaut und liefert 'ausgeschlossen'.
 * Abs 2 schließt auch Satz 2 aus: Gegen die bestätigte Abweisung ohne Einvernehmung des Gegners ist der Revisionsrekurs nach § 528 Abs 2 Z 2 ZPO unzulässig (RS0012260, deckt sich mit dem Wortlaut).
+* RS0097162 und RS0117002 sprechen nur vom Sicherungsantrag. Ob die Zurückweisung eines Widerspruchs, eines Aufhebungsantrags oder eines Ersatzantrags der Zurückweisung einer Klage gleichsteht, sagen sie nicht: offen.
 * RS0005596 (Besitzstörung: kein Revisionsrekurs ‚unter allen Umständen‘) ist älter als § 528 Abs 3a ZPO; `revisionsrekursZ6_528` rechnet das Fenster des Abs 3a.
 * Beim vorläufigen Unterhalt weist 10 Ob 4/24x eine Revisionsrekursbeantwortung nur wegen Verspätung zurück; ob die Einseitigkeit auch im Revisionsrekursverfahren gilt, ist damit nicht gesagt.
 * Zur Vertretung in Verfahren mit gegenüberstehenden Anträgen regelt § 6 Abs 1 AußStrG im Rekursverfahren nur die Befugnis; eine Pflicht ergibt sich dort nur für den Revisionsrekurs.
@@ -108,13 +133,16 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text: § 402 (124 Treffer). Gelesen 
 
 * Die Rekursfrist stimmt für jede Eingabe mit `rekursRechtzeitig65` nach Wortlaut für einen anderen Beschluss überein (`rekursRechtzeitig402_wie65`).
 * Die Abweisung ohne Einvernehmung des Gegners bleibt einseitig (`zweiseitig402_abs2`).
-* Ist die Abweisung ohne Einvernehmung bestätigt, ist der Revisionsrekurs ausgeschlossen, gleich welche Sicht (`revisionsrekurs402_abs2`).
+* Ist die Abweisung ohne Einvernehmung bestätigt, ist der Revisionsrekurs ausgeschlossen, gleich welche Sicht; nach der Rechtsprechung auch bei Zurückweisung aus formellen Gründen (`revisionsrekurs402_abs2`).
+* Wird der Sicherungsantrag nach Einvernehmung des Gegners aus formellen Gründen zurückgewiesen und das bestätigt, ist der Revisionsrekurs nicht schon deshalb ausgeschlossen; ist das Prozesshindernis übereinstimmend verneint, ist er es nach der Rechtsprechung (`revisionsrekurs402_prozesshindernis`, `revisionsrekurs402_zurueckweisung`).
 
 **Annahmen:** Die Besitzstörung im Fenster des § 528 Abs 3a ZPO wird mit dem Datum der Klage geprüft. Ein anderer Revisionsrekursausschluss als § 528 Abs 2 Z 2 und Z 6 ZPO ist hier nicht gerechnet.
 
 ## Mutationstest
 
 Lauf am 22. Dezember 2026 (`-j 1`, Verzeichnis `~/scratch/mut/eo/Verfuegungsrekurs402/`): 60 Mutanten, 54 gültig, 49 getötet, 5 überlebt, 6 ungültig (Typfehler in der Definition). Die fünf Überlebenden sind gleichwertig: zweimal in `zweiseitig402` die Wertung an `zweiseitig65` mit einem anderen Gegenstand, die dort nicht gelesen wird; in `rekursfristEnde402` die Vertauschung von Ereignis und Tagen (Summe); in `rekursRechtzeitig402` das Rechtsmittel `revisionsrekurs` statt `rekurs`, das ohne Hemmung nichts ändert; in `rekursZulaessig402` die Vertauschung von Beschwer und Rechtsschutzinteresse, die nur in einem ‚und‘ stehen. Ein Überlebender (15 statt 14 Tage) wurde durch `rekursfristEnde402_vierzehn` getötet. Ohne brechenden Werkzeug-Mutanten waren `revisionsrekurs402_besitzstoerung` und `rekursZulaessig402_beispiele`; dafür und für `beantwortungRechtzeitig402` drei Handmutanten, dazu zwei für `unterschrift402`, alle getötet.
+
+Nachlauf nach dem Review (22. Dezember 2026, `-j 2`, Verzeichnis `~/scratch/mut/eo/fix21/`, nur `erfasstSatz2_402`, `antragZurueckgewiesen402`, `revisionsrekurs402`): 26 Mutanten, 21 gültig, 21 getötet, 5 ungültig. Dazu fünf Handmutanten, alle getötet: die Zurückweisung wieder fest auf ‚nein‘, RS0117002 weggelassen, andere Gegenstände auf ‚nein‘, Überweisung wie Zurückweisung, nur das verneinte Hindernis aus Abs 1 Satz 2 ausgenommen.
 
 ## Nicht modelliert
 
@@ -123,7 +151,7 @@ Alle Stellen des § 402 sind durch `@key` belegt. Die übrigen Zulässigkeitsgr�
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 402 EO, OGH RS0010757, RS0115714, RS0104478, RS0097225, RS0006135 | `rekursRechtzeitig402_wie65`, `revisionsrekurs402_abs2`
+-- Modultabelle: § 402 EO, OGH RS0010757, RS0115714, RS0104478, RS0097225, RS0097162, RS0117002, RS0006135 | `rekursRechtzeitig402_wie65`, `revisionsrekurs402_abs2`
 
 namespace AustrianLawLean.EO.Verfuegungsrekurs402
 
@@ -193,21 +221,41 @@ def zweiseitig402 (s : Sicht5b) (g : Gegenstand402) (art : Verfuegungsart387) (r
   else if s = .rechtsprechung && (g = .sicherheitshoehe || g = .sicherheitVerhaengen) then .besteht
   else zweiseitig65 s .anderer .nein
 
+/-- Worüber die Vorinstanzen übereinstimmend entschieden haben, soweit es ein Prozesshindernis oder eine fehlende Prozessvoraussetzung betrifft. -/
+inductive Prozessfrage402 where
+  /-- Kein Prozesshindernis war Gegenstand; es ist eine Sachentscheidung. -/
+  | keine
+  /-- Das Prozesshindernis wurde verneint. -/
+  | verneint
+  /-- Die Zuständigkeit wurde verneint und die Sache an das zuständige Gericht überwiesen. -/
+  | ueberwiesen
+  /-- Das Prozesshindernis wurde bejaht und der Antrag oder Widerspruch ohne Sachentscheidung aus formellen Gründen zurückgewiesen. -/
+  | zurueckgewiesen
+  deriving DecidableEq, Repr
+
 /-- Ob § 402 Abs 1 Satz 2 den Beschluss erfasst (je Sicht): die aufgezählten Gegenstände außer im Fall des Abs 2; nach der Rechtsprechung dazu die Sicherheitsleistung und der Ersatz nach § 394, aber keine Entscheidung über ein Prozesshindernis (RS0097225).
     * @key 10001700/p402/abs1/satz2 -/
-def erfasstSatz2_402 (s : Sicht5b) (g : Gegenstand402) (rek : Rekurrent402) (gegnerEinvernommen prozesshindernis : Bool) : Bool :=
+def erfasstSatz2_402 (s : Sicht5b) (g : Gegenstand402) (rek : Rekurrent402) (gegnerEinvernommen : Bool) (p : Prozessfrage402) : Bool :=
   if abs2Fall402 g rek gegnerEinvernommen then false
-  else if s = .rechtsprechung && prozesshindernis then false
+  else if s = .rechtsprechung && p ≠ .keine then false
   else aufgezaehlt402 g ||
     (s = .rechtsprechung && (g = .sicherheitshoehe || g = .sicherheitVerhaengen || g = .ersatz394))
 
-/-- **§ 402 Abs 1 Satz 2 mit § 528 Abs 2 Z 2 und Z 6 ZPO (je Sicht):** Ist der Revisionsrekurs gegen den zur Gänze bestätigenden Beschluss ausgeschlossen? Erfasst Satz 2 den Beschluss, scheidet Z 2 als Grund aus; sonst rechnet `revisionsrekursZ2_528`. Die Besitzstörung (`revisionsrekursZ6_528`) schließt ihn in jedem Fall aus.
+/-- **§ 402 Abs 4 mit § 78 EO und § 528 Abs 2 Z 2 ZPO (je Sicht):** Liegt die Ausnahme ‚ohne Sachentscheidung aus formellen Gründen zurückgewiesen‘ vor? Nur bei einer Zurückweisung, nicht bei verneintem Hindernis und nicht bei Überweisung (10 Ob 1/25g). Der Wortlaut nennt nur die Klage: für einen Antrag offen. Nach der Rechtsprechung gilt sie für den Sicherungsantrag (RS0097162), aber nicht, wenn er ohne Anhörung des Gegners zurückgewiesen wurde (RS0117002); für andere Gegenstände offen.
+    * @key 10001700/p402/abs4 -/
+def antragZurueckgewiesen402 (s : Sicht5b) (g : Gegenstand402) (rek : Rekurrent402) (gegnerEinvernommen : Bool) (p : Prozessfrage402) : Wertung :=
+  if p ≠ .zurueckgewiesen then .nein
+  else match s, g with
+    | .rechtsprechung, .antragErlassung false => if abs2Fall402 g rek gegnerEinvernommen then .nein else .ja
+    | _, _ => .offen
+
+/-- **§ 402 Abs 1 Satz 2 mit § 528 Abs 2 Z 2 und Z 6 ZPO (je Sicht):** Ist der Revisionsrekurs gegen den zur Gänze bestätigenden Beschluss ausgeschlossen? Erfasst Satz 2 den Beschluss, scheidet Z 2 als Grund aus; sonst rechnet `revisionsrekursZ2_528`, mit der Zurückweisung aus formellen Gründen nach `antragZurueckgewiesen402`. Die Besitzstörung (`revisionsrekursZ6_528`) schließt ihn in jedem Fall aus.
     * @key 10001700/p402/abs1/satz2 -/
-def revisionsrekurs402 (s : Sicht5b) (g : Gegenstand402) (rek : Rekurrent402) (gegnerEinvernommen prozesshindernis : Bool)
+def revisionsrekurs402 (s : Sicht5b) (g : Gegenstand402) (rek : Rekurrent402) (gegnerEinvernommen : Bool) (p : Prozessfrage402)
     (zurGaenzeBestaetigt besitzstoerung : Wertung) (klageEingebracht : Datum) : Ausgang :=
   kombiniere
-    (if erfasstSatz2_402 s g rek gegnerEinvernommen prozesshindernis then .nichtGeregelt
-     else revisionsrekursZ2_528 { lage528Muster with zurGaenzeBestaetigt := zurGaenzeBestaetigt, besitzstoerung := besitzstoerung, klageEingebracht := klageEingebracht })
+    (if erfasstSatz2_402 s g rek gegnerEinvernommen p then .nichtGeregelt
+     else revisionsrekursZ2_528 { lage528Muster with zurGaenzeBestaetigt := zurGaenzeBestaetigt, klageAusFormellenGruendenZurueckgewiesen := antragZurueckgewiesen402 s g rek gegnerEinvernommen p, besitzstoerung := besitzstoerung, klageEingebracht := klageEingebracht })
     (revisionsrekursZ6_528 besitzstoerung klageEingebracht)
 
 /-! ## Frist (Abs 3) -/
@@ -272,7 +320,7 @@ def vertreterBefugt402 (ausserstreitAnspruch gegenueberstehendeAntraege : Bool) 
 def rekursZulaessig402 (s : Sicht5b) (unanfechtbar abgesondertVersagt beschwer rechtsschutzinteresse : Wertung) : Ausgang :=
   rekurs65 s unanfechtbar abgesondertVersagt beschwer rechtsschutzinteresse
 
-/-- **§ 402 Abs 3a und Abs 4 mit § 520 Abs 1 ZPO (je Sicht):** Ist die Rechtsmittelschrift ohne Unterschrift eines Rechtsanwalts mangelhaft? Bei einem Anspruch des Außerstreitverfahrens richtet sich das nach `vertretung402`: Ohne Vertretungspflicht nicht geregelt; besteht sie, genügt bei gegenüberstehenden Anträgen nur ein Rechtsanwalt, sonst auch ein Notar (dann ohne Anwaltsunterschrift offen). Sonst gilt § 520 ZPO (`rekursbeantwortungMitAnwalt521a`), nach RS0006135 aber nicht im Verfahren über den vorläufigen Unterhalt.
+/-- **§ 402 Abs 3a und Abs 4 mit § 520 Abs 1 ZPO (je Sicht):** Ist die Rechtsmittelschrift, was die Unterschrift eines Rechtsanwalts betrifft, in Ordnung? `ausgeschlossen` heißt: ohne die Unterschrift mangelhaft; ‚nicht geregelt‘: kein Mangel aus diesem Grund. Bei einem Anspruch des Außerstreitverfahrens richtet sich das nach `vertretung402`: Ohne Vertretungspflicht nicht geregelt; besteht sie, genügt bei gegenüberstehenden Anträgen nur ein Rechtsanwalt, sonst auch ein Notar (dann ohne Anwaltsunterschrift offen). Sonst gilt § 520 ZPO (`rekursbeantwortungMitAnwalt521a`), nach RS0006135 aber nicht im Verfahren über den vorläufigen Unterhalt.
     * @key 10001700/p402/abs3a
     * @key 10001700/p402/abs4 -/
 def unterschrift402 (s : Sicht5b) (art : Verfuegungsart387) (ausserstreitAnspruch : Bool) (i : Instanz402)
@@ -313,35 +361,62 @@ theorem zweiseitig402_unterhalt :
     zweiseitig402 .rechtsprechung .einschraenkungAufhebung .unterhalt382a .gegner true = .ausgeschlossen := by decide
 
 theorem erfasstSatz2_402_beispiele :
-    erfasstSatz2_402 .wortlaut .widerspruch397 .gegner false false = true ∧ erfasstSatz2_402 .wortlaut .ersatz394 .gegner false false = false ∧
-    erfasstSatz2_402 .rechtsprechung .ersatz394 .gegner false false = true ∧ erfasstSatz2_402 .rechtsprechung .sicherheitshoehe .gegner false false = true ∧
-    erfasstSatz2_402 .rechtsprechung .sicherheitVerhaengen .gegner false false = true ∧
-    erfasstSatz2_402 .wortlaut .widerspruch397 .gegner false true = true ∧ erfasstSatz2_402 .rechtsprechung .widerspruch397 .gegner false true = false ∧
-    erfasstSatz2_402 .rechtsprechung .sonstiger .gegner false false = false ∧
-    erfasstSatz2_402 .wortlaut (.antragErlassung false) .gefaehrdet false false = false ∧
-    erfasstSatz2_402 .wortlaut (.antragErlassung false) .gefaehrdet true false = true := by decide
+    erfasstSatz2_402 .wortlaut .widerspruch397 .gegner false .keine = true ∧ erfasstSatz2_402 .wortlaut .ersatz394 .gegner false .keine = false ∧
+    erfasstSatz2_402 .rechtsprechung .ersatz394 .gegner false .keine = true ∧ erfasstSatz2_402 .rechtsprechung .sicherheitshoehe .gegner false .keine = true ∧
+    erfasstSatz2_402 .rechtsprechung .sicherheitVerhaengen .gegner false .keine = true ∧
+    erfasstSatz2_402 .wortlaut .widerspruch397 .gegner false .verneint = true ∧ erfasstSatz2_402 .rechtsprechung .widerspruch397 .gegner false .verneint = false ∧
+    erfasstSatz2_402 .rechtsprechung .sonstiger .gegner false .keine = false ∧
+    erfasstSatz2_402 .wortlaut (.antragErlassung false) .gefaehrdet false .keine = false ∧
+    erfasstSatz2_402 .wortlaut (.antragErlassung false) .gefaehrdet true .keine = true := by decide
 
-theorem revisionsrekurs402_abs2 (s : Sicht5b) (p : Bool) (d : Datum) :
+/-- Im Fall des Abs 2 ist der Revisionsrekurs gegen den bestätigenden Beschluss ausgeschlossen: in beiden Sichten, solange der Antrag nicht aus formellen Gründen zurückgewiesen wurde, nach der Rechtsprechung auch dann (RS0012260, RS0117002). -/
+theorem revisionsrekurs402_abs2 (s : Sicht5b) (p : Prozessfrage402) (d : Datum) (h : s = .rechtsprechung ∨ p ≠ .zurueckgewiesen) :
     revisionsrekurs402 s (.antragErlassung false) .gefaehrdet false p .ja .nein d = .ausgeschlossen := by
-  have h : erfasstSatz2_402 s (.antragErlassung false) .gefaehrdet false p = false := by simp [erfasstSatz2_402, abs2Fall402]
+  have h1 : erfasstSatz2_402 s (.antragErlassung false) .gefaehrdet false p = false := by simp [erfasstSatz2_402, abs2Fall402]
+  have h2 : antragZurueckgewiesen402 s (.antragErlassung false) .gefaehrdet false p = .nein := by
+    cases s <;> cases p <;> simp_all [antragZurueckgewiesen402, abs2Fall402]
   unfold revisionsrekurs402
-  rw [h]
-  simp [revisionsrekursZ2_528, revisionsrekursZ6_528, lage528Muster, kombiniere,
+  rw [h1, h2]
+  simp [revisionsrekursZ2_528, revisionsrekursZ6_528, kombiniere,
     AustrianLawLean.ZPO.Revisionsrekurs526.entfaelltBeiAbs3a, AustrianLawLean.ZPO.Revisionsrekurs526.abs3aGilt528,
     AustrianLawLean.ZPO.Revisionszulaessigkeit502.ausschlussWenn, Wertung.und, Wertung.nicht]
 
 theorem revisionsrekurs402_beispiele :
-    revisionsrekurs402 .wortlaut .widerspruch397 .gegner false false .ja .nein ⟨2026, 3, 1⟩ = .nichtGeregelt ∧
-    revisionsrekurs402 .wortlaut .sonstiger .gegner false false .ja .nein ⟨2026, 3, 1⟩ = .ausgeschlossen ∧
-    revisionsrekurs402 .wortlaut .sonstiger .gegner false false .nein .nein ⟨2026, 3, 1⟩ = .nichtGeregelt ∧
-    revisionsrekurs402 .wortlaut .ersatz394 .gegner false false .ja .nein ⟨2026, 3, 1⟩ = .ausgeschlossen ∧
-    revisionsrekurs402 .rechtsprechung .ersatz394 .gegner false false .ja .nein ⟨2026, 3, 1⟩ = .nichtGeregelt ∧
-    revisionsrekurs402 .rechtsprechung .widerspruch397 .gegner false true .ja .nein ⟨2026, 3, 1⟩ = .ausgeschlossen := by decide
+    revisionsrekurs402 .wortlaut .widerspruch397 .gegner false .keine .ja .nein ⟨2026, 3, 1⟩ = .nichtGeregelt ∧
+    revisionsrekurs402 .wortlaut .sonstiger .gegner false .keine .ja .nein ⟨2026, 3, 1⟩ = .ausgeschlossen ∧
+    revisionsrekurs402 .wortlaut .sonstiger .gegner false .keine .nein .nein ⟨2026, 3, 1⟩ = .nichtGeregelt ∧
+    revisionsrekurs402 .wortlaut .ersatz394 .gegner false .keine .ja .nein ⟨2026, 3, 1⟩ = .ausgeschlossen ∧
+    revisionsrekurs402 .rechtsprechung .ersatz394 .gegner false .keine .ja .nein ⟨2026, 3, 1⟩ = .nichtGeregelt ∧
+    revisionsrekurs402 .rechtsprechung .widerspruch397 .gegner false .verneint .ja .nein ⟨2026, 3, 1⟩ = .ausgeschlossen := by decide
 
 /-- Besitzstörung mit Klage vor und im Fenster des § 528 Abs 3a ZPO. -/
 theorem revisionsrekurs402_besitzstoerung :
-    revisionsrekurs402 .wortlaut .widerspruch397 .gegner false false .ja .ja ⟨2024, 1, 1⟩ = .ausgeschlossen ∧
-    revisionsrekurs402 .wortlaut .widerspruch397 .gegner false false .ja .ja ⟨2026, 3, 1⟩ = .nichtGeregelt := by decide
+    revisionsrekurs402 .wortlaut .widerspruch397 .gegner false .keine .ja .ja ⟨2024, 1, 1⟩ = .ausgeschlossen ∧
+    revisionsrekurs402 .wortlaut .widerspruch397 .gegner false .keine .ja .ja ⟨2026, 3, 1⟩ = .nichtGeregelt := by decide
+
+/-- Bestätigter Beschluss zu einem Sicherungsantrag, Gegner einvernommen: Wurde das Prozesshindernis verneint oder die Sache nur überwiesen, greift nach der Rechtsprechung § 528 Abs 2 Z 2 ZPO; nach dem Wortlaut nimmt Abs 1 Satz 2 jeden Beschluss über den Antrag aus. -/
+theorem revisionsrekurs402_prozesshindernis :
+    revisionsrekurs402 .rechtsprechung (.antragErlassung true) .gegner true .verneint .ja .nein ⟨2026, 3, 1⟩ = .ausgeschlossen ∧
+    revisionsrekurs402 .wortlaut (.antragErlassung true) .gegner true .verneint .ja .nein ⟨2026, 3, 1⟩ = .nichtGeregelt ∧
+    revisionsrekurs402 .rechtsprechung (.antragErlassung false) .gefaehrdet true .ueberwiesen .ja .nein ⟨2026, 3, 1⟩ = .ausgeschlossen ∧
+    revisionsrekurs402 .wortlaut (.antragErlassung false) .gefaehrdet true .ueberwiesen .ja .nein ⟨2026, 3, 1⟩ = .nichtGeregelt ∧
+    revisionsrekurs402 .rechtsprechung .widerspruch397 .gegner true .ueberwiesen .ja .nein ⟨2026, 3, 1⟩ = .ausgeschlossen := by decide
+
+/-- Bestätigte Zurückweisung aus formellen Gründen: nach Einvernehmung des Gegners in keiner Sicht ausgeschlossen; ohne sie nach der Rechtsprechung ausgeschlossen (RS0117002), nach dem Wortlaut offen. Für andere Anträge als den Sicherungsantrag nach der Rechtsprechung offen. -/
+theorem revisionsrekurs402_zurueckweisung :
+    revisionsrekurs402 .rechtsprechung (.antragErlassung false) .gefaehrdet true .zurueckgewiesen .ja .nein ⟨2026, 3, 1⟩ = .nichtGeregelt ∧
+    revisionsrekurs402 .wortlaut (.antragErlassung false) .gefaehrdet true .zurueckgewiesen .ja .nein ⟨2026, 3, 1⟩ = .nichtGeregelt ∧
+    revisionsrekurs402 .rechtsprechung (.antragErlassung false) .gefaehrdet false .zurueckgewiesen .ja .nein ⟨2026, 3, 1⟩ = .ausgeschlossen ∧
+    revisionsrekurs402 .wortlaut (.antragErlassung false) .gefaehrdet false .zurueckgewiesen .ja .nein ⟨2026, 3, 1⟩ = .offen ∧
+    revisionsrekurs402 .rechtsprechung .widerspruch397 .gegner true .zurueckgewiesen .ja .nein ⟨2026, 3, 1⟩ = .offen ∧
+    revisionsrekurs402 .wortlaut .sonstiger .gegner true .zurueckgewiesen .ja .nein ⟨2026, 3, 1⟩ = .offen := by decide
+
+/-- Für jeden Gegenstand, jeden Rekurrenten und beide Sichten: Eine bestätigte Zurückweisung nach Einvernehmung des Gegners schließt den Revisionsrekurs nie sicher aus (ohne Besitzstörung). -/
+theorem revisionsrekurs402_zurueckweisung_nie_ausgeschlossen (s : Sicht5b) (g : Gegenstand402) (rek : Rekurrent402) :
+    revisionsrekurs402 s g rek true .zurueckgewiesen .ja .nein ⟨2026, 3, 1⟩ ≠ .ausgeschlossen := by
+  cases g with
+  | antragErlassung b => cases s <;> cases rek <;> cases b <;> decide
+  | _ => cases s <;> cases rek <;> decide
 
 /-- Zustellung am 11. Dezember 2026: der letzte Tag ist der 28. Dezember. -/
 theorem rekursfristEnde402_feiertag :
