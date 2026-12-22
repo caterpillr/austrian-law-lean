@@ -41,3 +41,28 @@
 - Kein Monat wird von Hand gerechnet (Tirol, Wien); 14, 28, 56 Tage sind in den Köpfen Salzburg und Kärnten als Lesart genannt.
 - Fragen: Antwortanfang passt zum bewiesenen Wert; inhaltlich falsch nur die zu Punkt 3 und 4.
 - Die Angaben „kein Treffer im RIS“ unter `## Rechtsprechung` wurden nicht nachgeprüft (kein Netz).
+
+## Erledigung
+
+| Punkt | Erledigung |
+|---|---|
+| 1 Ktn § 3 Abs 5 | `Erteilung.ergebnis`: fehlende oder verneinte Voraussetzung ergibt `nein`; `fehlender_zweck_nein`. |
+| 2 Wien § 2 Abs 3 | Nicht geändert: `erteilungErgebnis` gibt bei Versagungsgrund `nein`; Versagung oder Bedingungen sind im Text alternativ, offene Folge bleibt als Lesart in den Befunden. Offen. |
+| 3 Wien § 6 Abs 3 | `verbotFrei` ohne Abrechnungsklausel; `bewilligungRechtswidrig`; Frage neu gefasst. |
+| 4 Tirol § 2 Abs 2 lit a | `ankuendigungVerboten` als eigene Handlung; Frage neu gefasst. |
+| 5 Tirol § 3 gegen § 6 | Dienststellenverbot vor der Ausnahme geprüft. |
+| 6 Stmk § 3 gegen § 7 | Ausgenommene Sammlungen vor dem Dienststellenverbot; `dienststelle_verboten_auch_bewilligt` mit `ausgenommen = false`. |
+| 7 Sbg § 6 Abs 3, § 8 Abs 3 | Nicht modelliert, im Kopf ausdrücklich genannt. |
+| 8 Vbg Befund | Befund und Kopf an `Erteilung.ergebnis` angeglichen. |
+| 9 Stmk lit a, lit b | Nicht ergänzt: die Zweckbestimmung und die Kostenaufstellung bleiben Wertungen; offen. |
+| 10 Ktn bewilligt vor Wertung | `verbotFrei` gibt `ja` bei Bewilligung; Satz mit `bewilligt = false`. |
+| 11 Ktn § 1 Abs 3 zweiter Fall | Im Kopf unter Nicht modelliert. |
+| 12 Fristende von Hand | Nicht geändert; die Zählung in Tagen ist als Lesart gekennzeichnet. Offen (Grundlagen/Fristende). |
+| 13 Sbg festspielAusnahme | `verbotFrei`: Bescheid ersetzt die Bewilligung. |
+| 14 Sbg § 4 Abs 2 | Nicht geändert: `nein` ohne Glaubhaftmachung ist eine Lesart (Erfordernis des § 1). Offen. |
+| 15 Sbg Zuständigkeit | Allsatz `∀ b`. |
+| 16 Tirol Warenhinweis | Nicht in `verbotFrei` eingehängt; im Kopf als Tatsache beschrieben. Offen. |
+| 17 Befunde ohne Deklaration | Namen angeglichen oder gestrichen. |
+| 18 Wien Gewerbeordnung, Abrechnung | Kopf korrigiert. |
+| 19 Wien § 1 Abs 2 | Nicht geändert. Offen. |
+| 20 Darstellung | Nicht geändert. Offen. |
