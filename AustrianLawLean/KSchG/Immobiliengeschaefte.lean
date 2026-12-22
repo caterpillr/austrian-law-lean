@@ -1,12 +1,13 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.MaklerG.Allgemein
 
 /-!
 # Immobiliengeschäfte: Rücktritt, Aufklärung des Maklers, Alleinvermittlung, Schriftform (§§ 30a, 30b, 30c, 31 KSchG)
 
 Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, Konsumentenschutzgesetz (KSchG, Gesetzesnummer `10002462`): § 30a (`NOR40162138`), § 30b (`NOR40045314`), § 30c (`NOR12038561`), § 31 (`NOR12039285`).
-Verweise: § 3 Abs 4 KSchG (Form und Absendung des Rücktritts, `KSchG.Ruecktritt`), §§ 2, 3, 9, 10, 14, 15, 28 und 39 MaklerG (ihr Wortlaut ist hier nicht gelesen; die Provision steht in `MaklerG.Provision`).
+Verweise: § 3 Abs 4 KSchG (Form und Absendung des Rücktritts, `KSchG.Ruecktritt`), §§ 2, 3, 9, 10, 14, 15, 28 und 39 MaklerG (gerechnet in den Modulen unter `MaklerG`; die Mäßigung nach § 3 Abs 4 in `MaklerG.Allgemein`, die Provision in `MaklerG.Provision`).
 
 Zitate:
 * **§ 30a KSchG:**
@@ -87,8 +88,8 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt, die ein Ausein
   lässt sie ohne Erhalt von Zweitschrift und Belehrung gar nicht laufen (dann gilt nur die Monatsfrist).
 * § 31 Abs 1 verlangt „ausdrücklich und schriftlich“, nennt aber keine Unterschrift. Nach RS0129488 gehören die Unterschriften der Parteien zur Schriftform; bei der Übersicht nach § 30b verlangt RS0131958 keine Unterfertigung. Das Modell trennt beides:
   die Vereinbarung nach § 31 Abs 1 braucht die Unterschriften (Rechtsprechung), die Übersicht nach § 30b nicht (`unterfertigung_unerheblich`).
-* § 30b Abs 1 Satz 5 sagt nur, es gelte § 3 Abs 4 MaklerG, wenn der Makler die Pflichten „nicht spätestens vor einer Vertragserklärung des Auftraggebers zum vermittelten Geschäft“ erfüllt. Dessen Wortlaut ist hier nicht gelesen;
-  das Modell führt als Rechtsfolge, dass diese Bestimmung gilt (`folgeParagraph3Abs4MaklerG`), und die Mäßigung nach RS0111058 als Wertung. Die Rechtsfolge hängt nur an der Lage gegenüber der Vertragserklärung: Eine Übersicht
+* § 30b Abs 1 Satz 5 sagt nur, es gelte § 3 Abs 4 MaklerG, wenn der Makler die Pflichten „nicht spätestens vor einer Vertragserklärung des Auftraggebers zum vermittelten Geschäft“ erfüllt. Dessen Rechtsfolge rechnet `MaklerG.Allgemein.maessigung`;
+  dieses Modul führt, dass die Bestimmung gilt (`folgeParagraph3Abs4MaklerG`), und ruft die Mäßigung mit der Verdienstlichkeit nach RS0111058 auf (Annahme: die Pflichten des § 30b sind wesentlich). Die Rechtsfolge hängt nur an der Lage gegenüber der Vertragserklärung: Eine Übersicht
   nach dem Abschluss des Maklervertrags, aber vor der Vertragserklärung verletzt Satz 1 („vor Abschluß des Maklervertrags“), löst aber nach dem Wortlaut des Satzes 5 die Rechtsfolge nicht aus; ob sie aus Satz 1 allein folgt,
   sagt der Text nicht (`offen`, `uebersicht_zwischen_maklervertrag_und_vertragserklaerung`).
 * § 30a Abs 4 spricht vom „Ablauf der Rücktrittsfrist“. Läuft die Wochenfrist des Abs 2 (noch) nicht, weil Zweitschrift und Belehrung fehlen, bleibt offen, welche Frist gemeint ist. Das Modell nimmt den früheren
@@ -121,7 +122,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt, die ein Ausein
 ## Nicht modelliert
 
 * @nicht-modelliert p30a/abs3/satz3: Rücktrittsrechte nach anderen Bestimmungen (§§ 11 ff FAGG) bleiben unberührt; das FAGG-Recht steht in `FAGG.Verbraucherkauf`, die Vorschrift enthält keine eigene Rechenregel.
-* Die Aufklärungspflicht des Maklers nach § 3 Abs 3 MaklerG selbst (Inhalt der „erforderlichen Nachrichten“) und der Wortlaut des § 3 Abs 4 MaklerG; die Alleinvermittlung nach § 14 MaklerG.
+* Die Aufklärungspflicht des Maklers nach § 3 Abs 3 MaklerG selbst (Inhalt der „erforderlichen Nachrichten“); die Mäßigung nach § 3 Abs 4 und die Alleinvermittlung nach § 14 MaklerG stehen in den Modulen unter `MaklerG`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -450,7 +451,7 @@ def folgeParagraph3Abs4MaklerG (u : Uebersicht) : Wertung :=
 
 /-- Rechtsprechungssatz (RS0111058): Mäßigung des Provisionsanspruchs nur, wenn die Verdienstlichkeit durch den Pflichtverstoß geringer ist als ohne ihn (Wertung). -/
 def maessigungMoeglich (u : Uebersicht) (verdienstlichkeitGeringer : Wertung) : Wertung :=
-  und (folgeParagraph3Abs4MaklerG u) verdienstlichkeitGeringer
+  MaklerG.Allgemein.maessigung .ja (folgeParagraph3Abs4MaklerG u) verdienstlichkeitGeringer
 
 /-- Befund (§ 30b Abs 1 Satz 1): Ohne Schriftlichkeit ist die Pflicht nicht erfüllt. -/
 theorem nicht_schriftlich_nicht_erfuellt (u : Uebersicht) (h1 : u.auftraggeberVerbraucher = true) (h : u.schriftlich = false) :

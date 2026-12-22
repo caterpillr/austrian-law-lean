@@ -123,11 +123,11 @@ theorem lena_nebenkosten :
 
 /-- Der Provisionsanspruch des Maklers gegen die Käuferin besteht, wenn sie seine Auftraggeberin ist
     und das Geschäft durch seine verdienstliche Tätigkeit rechtswirksam zustande gekommen ist (§ 6
-    Abs 1 MaklerG); ohne rechtswirksames Geschäft ist er noch nicht entstanden. -/
+    Abs 1 MaklerG); ohne rechtswirksames Geschäft ist er noch nicht entstanden. Der Maklervertrag ist vom
+    2. 3. 2026 und alle übrigen Voraussetzungen der §§ 6 und 7 liegen vor (`Provision.muster`, Annahme). -/
 theorem lena_provision_besteht :
-    Provision.anspruch { geschaeftDurchTaetigkeit := true } = .besteht ∧
-    Provision.anspruch { geschaeftDurchTaetigkeit := true, rechtswirksam := false }
-      = .bestehtNicht .nochNichtEntstanden := by
+    Provision.anspruch Provision.muster = .besteht ∧
+    Provision.anspruch { Provision.muster with rechtswirksam := .nein } = .bestehtNicht .nochNichtEntstanden := by
   decide
 
 /-- Teil 2: Mit Kaufvertrag und Übergabe, aber ohne Einverleibung, hat Lena nur den Anspruch; mit

@@ -1,5 +1,4 @@
-import AustrianLawLean.AVG.Fristen
-import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.MaterielleFrist
 
 /-!
 # Natürlicher Zuwachs: Früchte, Tiernutzungen, Inseln, verlassenes Flussbett, Anspülung (§§ 404 bis 412 ABGB)
@@ -69,7 +68,7 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 * **§ 411: Unmerklich angespültes Erdreich gehört dem Uferbesitzer (`uferEigentuemerErwirbt411`, `lesarten411_weichen_ab_gdw`).**
 * **§ 412: Der vorige Besitzer verliert das Eigentum an einem merklichen Erdteil nur, wenn er es nicht in einem Jahr ausübt (`folge412`, `rechtzeitig_behalten`, `verspaetet_verliert`, `frist_laeuft`, `nicht_merklich_nicht_anwendbar`).**
 
-**Annahmen:** (1) „Unmerklich“, „merklich“ und die Abgrenzung der Beete sind Tatsachen oder Wertungen der Eingabe (`unmerklich` ist `Wertung`, ohne Voreinstellung; alles andere Tatsachen). (2) Die Anspruchsberechtigung in § 409 ist an die Schadenshöhe und den Beetwert in Cent gebunden; die Bewertung ist nicht modelliert. (3) § 412 rechnet die Jahresfrist wie § 902 Abs 2 ABGB mit der Monatsarithmetik des Repos (`AVG.Fristen.plusMonate`); das Fristende ist der letzte Tag, die Rechtsfolge tritt mit Ablauf dieses Tages ein (siehe `ABGB.Fund`). (4) Die Ausnahme zu § 405 für den redlichen Besitzer gilt im Modell nur für natürliche Früchte des Grundes (RS0010223 nennt „die Frucht“); für Tiernutzungen ist sie nicht gelesen. (5) Das öffentliche Wassergut wird nur als Tatsache `oeffentlich` geführt; § 4 WRG selbst ist nicht modelliert.
+**Annahmen:** (1) „Unmerklich“, „merklich“ und die Abgrenzung der Beete sind Tatsachen oder Wertungen der Eingabe (`unmerklich` ist `Wertung`, ohne Voreinstellung; alles andere Tatsachen). (2) Die Anspruchsberechtigung in § 409 ist an die Schadenshöhe und den Beetwert in Cent gebunden; die Bewertung ist nicht modelliert. (3) § 412 rechnet die Jahresfrist wie § 902 Abs 2 ABGB (`Datum.plusJahre`); die Rechtsfolge tritt mit Ablauf des letzten Tages ein (siehe `ABGB.Fund`). Die Frist verlangt eine Handlung (die Ausübung), darum rückt ein Ende an einem Samstag, Sonntag oder Feiertag nach § 903 Satz 3 ABGB und Art 5 EuFrÜb auf den nächsten Werktag, am Karfreitag ist das offen (`Grundlagen.MaterielleFrist`); auch Hemmung und Unterbrechung sind nur als Behauptung geführt. Eine Entscheidung dazu fand sich nicht, beides ist eine Folgerung aus der Regel für alle materiellen Fristen (Suche 22. 12. 2026, Justiz, Volltext ‚§ 412 ABGB‘). (4) Die Ausnahme zu § 405 für den redlichen Besitzer gilt im Modell nur für natürliche Früchte des Grundes (RS0010223 nennt „die Frucht“); für Tiernutzungen ist sie nicht gelesen. (5) Das öffentliche Wassergut wird nur als Tatsache `oeffentlich` geführt; § 4 WRG selbst ist nicht modelliert.
 
 ## Nicht modelliert
 
@@ -82,7 +81,9 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.ABGB.ZuwachsNatuerlich
 
-open AustrianLawLean.AVG.Fristen
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender Regel argKalender)
+open AustrianLawLean.Grundlagen.MaterielleFrist (inFrist inFristMitHemmung bis_zum_ende_mit_hemmung ohne_hemmung)
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
 
 /-! ## §§ 405, 406: Früchte, Tiernutzungen, Lohn -/
@@ -326,47 +327,68 @@ inductive Folge412 where
   | fristLaeuft
   /-- Der vorige Besitzer hat sein Recht rechtzeitig ausgeübt und behält das Eigentum. -/
   | behaeltEigentum
+  /-- Ob die Frist noch läuft oder gewahrt ist, ist nicht geklärt (Ende am Karfreitag, behauptete Hemmung oder Unterbrechung). -/
+  | offen
   /-- Die Frist ist ohne Ausübung abgelaufen: Der vorige Besitzer verliert das Eigentum. -/
   | verliertEigentum
   deriving DecidableEq, Repr
 
-/-- Letzter Tag der Jahresfrist des § 412, gerechnet ab dem Tag der Anlandung (`beginn`) wie § 902 Abs 2 ABGB (zwölf Monate, derselbe Tag des Monats). -/
-def fristEnde412 (beginn : Datum) : Tag := (plusMonate beginn 12).toTag
+/-- Rechnerisches Ende der Jahresfrist des § 412, gerechnet ab dem Tag der Anlandung (`beginn`) wie § 902 Abs 2 ABGB (derselbe Tag des nächsten Jahres). -/
+def fristEnde412 (beginn : Datum) : Datum := beginn.plusJahre 1
 
-/-- § 412: Die Folge am Tag `heute`. `merklich`: Ein merklicher Erdteil wurde durch die Gewalt des Flusses an ein fremdes Ufer gelegt; `ausuebung`: der Tag, an dem der vorige Besitzer sein Eigentumsrecht ausgeübt hat (`none`: noch nicht). -/
-def folge412 (merklich : Bool) (beginn : Datum) (ausuebung : Option Tag) (heute : Tag) : Folge412 :=
+/-- § 412: Die Folge am Tag `heute`. `merklich`: Ein merklicher Erdteil wurde durch die Gewalt des Flusses an ein fremdes Ufer gelegt; `ausuebung`: der Tag, an dem der vorige Besitzer sein Eigentumsrecht ausgeübt hat (`none`: noch nicht). Fällt das Ende auf einen Samstag, Sonntag oder Feiertag, genügt der nächste Werktag, am Karfreitag ist das `offen` (Folgerung, Annahme 3). `hemmungBehauptet`: Ist eine Hemmung oder Unterbrechung behauptet, ist nach dem Ende `offen`, was sonst verloren wäre. -/
+def folge412 (k : Fristkalender) (merklich : Bool) (beginn : Datum) (ausuebung : Option Datum) (heute : Datum) (hemmungBehauptet : Bool) :
+    Folge412 :=
   if !merklich then .nichtAnwendbar
   else
-    match ausuebung with
-    | some a => if a ≤ fristEnde412 beginn then .behaeltEigentum
-                else if fristEnde412 beginn < heute then .verliertEigentum else .fristLaeuft
-    | none => if fristEnde412 beginn < heute then .verliertEigentum else .fristLaeuft
+    let gewahrt := match ausuebung with
+      | some a => inFristMitHemmung k (fristEnde412 beginn) a hemmungBehauptet
+      | none => .nein
+    match gewahrt, inFristMitHemmung k (fristEnde412 beginn) heute hemmungBehauptet with
+    | .ja, _ => .behaeltEigentum
+    | .offen, _ => .offen
+    | .nein, .ja => .fristLaeuft
+    | .nein, .offen => .offen
+    | .nein, .nein => .verliertEigentum
 
 /-- **Befund (§ 412 „nur in dem Falle, wenn er es in einer Jahresfrist nicht ausübt“, Grenze beidseitig):** Wer sein Recht spätestens am letzten Tag der Frist ausübt, behält das Eigentum. -/
-theorem rechtzeitig_behalten (b : Datum) (a h : Tag) (ha : a ≤ fristEnde412 b) : folge412 true b (some a) h = .behaeltEigentum := by
-  simp [folge412, ha]
+theorem rechtzeitig_behalten (k : Fristkalender) (b a t : Datum) (h : Bool) (ha : Datum.le a (fristEnde412 b) = true) :
+    folge412 k true b (some a) t h = .behaeltEigentum := by
+  simp [folge412, bis_zum_ende_mit_hemmung k _ _ h ha]
 
-/-- **Befund (§ 412, Grenze beidseitig):** Wer sein Recht erst nach dem letzten Tag der Frist ausübt, verliert das Eigentum, sobald die Frist abgelaufen ist; ohne Ausübung ebenso. -/
-theorem verspaetet_verliert (b : Datum) (a h : Tag) (ha : fristEnde412 b < a) (hh : fristEnde412 b < h) :
-    folge412 true b (some a) h = .verliertEigentum ∧ folge412 true b none h = .verliertEigentum := by
-  have h1 : ¬ a ≤ fristEnde412 b := Nat.not_le.mpr ha
-  simp [folge412, h1, hh]
+/-- **Befund (§ 412, Grenze beidseitig):** Wer sein Recht erst nach der Frist ausübt, verliert das Eigentum, sobald sie abgelaufen ist; ohne Ausübung ebenso. Die Frist ist abgelaufen, wenn auch der nächste Werktag nach einem freien Endtag vorbei ist (`inFrist` ist `nein`). -/
+theorem verspaetet_verliert (k : Fristkalender) (b a t : Datum) (ha : inFrist k (fristEnde412 b) a = .nein)
+    (ht : inFrist k (fristEnde412 b) t = .nein) :
+    folge412 k true b (some a) t false = .verliertEigentum ∧ folge412 k true b none t false = .verliertEigentum := by
+  simp [folge412, ohne_hemmung, ha, ht]
 
 /-- **Befund (§ 412):** Bis zum letzten Tag der Frist läuft sie noch, wenn nicht ausgeübt wurde. -/
-theorem frist_laeuft (b : Datum) (h : Tag) (hh : h ≤ fristEnde412 b) : folge412 true b none h = .fristLaeuft := by
-  have h1 : ¬ fristEnde412 b < h := Nat.not_lt.mpr hh
-  simp [folge412, h1]
+theorem frist_laeuft (k : Fristkalender) (b t : Datum) (h : Bool) (ht : Datum.le t (fristEnde412 b) = true) :
+    folge412 k true b none t h = .fristLaeuft := by
+  simp [folge412, bis_zum_ende_mit_hemmung k _ _ h ht]
 
 /-- **Befund (§ 412 „merklicher Erdtheil“):** Ist der Erdteil nicht merklich (oder nicht durch die Gewalt des Flusses angelegt), ist § 412 nicht anwendbar, auch wenn die Jahresfrist abgelaufen ist (dann gilt § 411). -/
-theorem nicht_merklich_nicht_anwendbar (b : Datum) (a : Option Tag) (h : Tag) : folge412 false b a h = .nichtAnwendbar := rfl
+theorem nicht_merklich_nicht_anwendbar (k : Fristkalender) (b : Datum) (a : Option Datum) (t : Datum) (h : Bool) :
+    folge412 k false b a t h = .nichtAnwendbar := rfl
 
-/-- **Beispiele (§ 412):** Angelandet am 10. 3. 2026: Fristende ist der 10. 3. 2027. Ausübung am Endtag: behält; am Tag danach: verloren (am Tag danach geprüft); ohne Ausübung am Endtag: Frist läuft, am Tag danach: verloren. -/
+/-- **Beispiele (§ 412):** Angelandet am 10. 3. 2026: Fristende ist Mittwoch, der 10. 3. 2027. Ausübung am Endtag: behält; am Tag danach: verloren, mit behaupteter Hemmung offen; ohne Ausübung am Endtag: Frist läuft, am Tag danach: verloren. -/
 theorem beispiele_412 :
-    folge412 true ⟨2026, 3, 10⟩ (some (tagNr 2027 3 10)) (tagNr 2027 5 1) = .behaeltEigentum ∧
-    folge412 true ⟨2026, 3, 10⟩ (some (tagNr 2027 3 11)) (tagNr 2027 3 11) = .verliertEigentum ∧
-    folge412 true ⟨2026, 3, 10⟩ none (tagNr 2027 3 10) = .fristLaeuft ∧
-    folge412 true ⟨2026, 3, 10⟩ none (tagNr 2027 3 11) = .verliertEigentum := by
-  decide
+    folge412 (argKalender .offen) true ⟨2026, 3, 10⟩ (some ⟨2027, 3, 10⟩) ⟨2027, 5, 1⟩ false = .behaeltEigentum ∧
+    folge412 (argKalender .offen) true ⟨2026, 3, 10⟩ (some ⟨2027, 3, 11⟩) ⟨2027, 3, 11⟩ false = .verliertEigentum ∧
+    folge412 (argKalender .offen) true ⟨2026, 3, 10⟩ (some ⟨2027, 3, 11⟩) ⟨2027, 3, 11⟩ true = .offen ∧
+    folge412 (argKalender .offen) true ⟨2026, 3, 10⟩ none ⟨2027, 3, 10⟩ false = .fristLaeuft ∧
+    folge412 (argKalender .offen) true ⟨2026, 3, 10⟩ none ⟨2027, 3, 11⟩ false = .verliertEigentum := by
+  decide +kernel
+
+/-- **Beispiele (§ 412, freier Endtag):** Angelandet am 9. 5. 2026, Ende am Sonntag, 9. 5. 2027: am Montag läuft die Frist noch, eine Ausübung am Montag wahrt sie, am Dienstag ist das Recht verloren. Angelandet am 26. 3. 2026, Ende am Karfreitag, 26. 3. 2027: am Dienstag nach Ostern offen (mit und ohne Ausübung), am Mittwoch verloren. -/
+theorem freie_tage_412 :
+    folge412 (argKalender .offen) true ⟨2026, 5, 9⟩ none ⟨2027, 5, 10⟩ false = .fristLaeuft ∧
+    folge412 (argKalender .offen) true ⟨2026, 5, 9⟩ (some ⟨2027, 5, 10⟩) ⟨2027, 6, 1⟩ false = .behaeltEigentum ∧
+    folge412 (argKalender .offen) true ⟨2026, 5, 9⟩ none ⟨2027, 5, 11⟩ false = .verliertEigentum ∧
+    folge412 (argKalender .offen) true ⟨2026, 3, 26⟩ none ⟨2027, 3, 30⟩ false = .offen ∧
+    folge412 (argKalender .offen) true ⟨2026, 3, 26⟩ (some ⟨2027, 3, 30⟩) ⟨2027, 6, 1⟩ false = .offen ∧
+    folge412 (argKalender .offen) true ⟨2026, 3, 26⟩ none ⟨2027, 3, 31⟩ false = .verliertEigentum := by
+  decide +kernel
 
 /-- **Beispiele (§§ 405 bis 411):** Ein Beet im Wert von 100 000 Cent, Schaden 30 000 Cent: Entschädigung 30 000, Rest 70 000; Schaden 150 000: Entschädigung 100 000, Rest 0. Eine Insel von 1001 Quadratmetern: je Hälfte 500, ein Rest. -/
 theorem beispiele_409_410 :
