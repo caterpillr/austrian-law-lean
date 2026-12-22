@@ -13,13 +13,13 @@ open AustrianLawLean.AlVG.Rueckforderung
 
 /-- **Frage:** Das AMS hat meinen Bezug widerrufen, und es steht fest, dass ich unwahre Angaben gemacht habe, die den Bezug herbeiführten. Spielt es eine Rolle, ob ich
     erkennen musste, dass mir das Geld nicht zustand?
-    **Antwort:** Nein, im Modell nicht (§ 25 Abs 1 Satz 1; Annahme: unwahre Angaben und Bezug stehen fest, ‚wissentlich‘ ist nicht verlangt): die Ersatzpflicht ist `ja`, wie auch die Wertung zu ‚erkennen musste‘ steht
+    **Antwort:** Nein, im Modell nicht (§ 25 Abs 1 Satz 1; Annahme: Die unwahren Angaben wurden mit zumindest bedingtem Vorsatz gemacht und haben den Bezug herbeigeführt, und beides steht fest; VwGH 20. 8. 2025, Ra 2025/08/0044): die Ersatzpflicht ist `ja`, wie auch die Wertung zu ‚erkennen musste‘ steht
     (für alle Eingaben `ersatz_ja_bei_feststehendem_tatbestand`; hier am Beispiel mit offener Wertung). -/
 theorem frage_unwahre_angaben :
     ersatzPflicht true ⟨true, .offen, false, false, false, false⟩ = .ja ∧
     ersatzPflicht true ⟨true, .nein, false, false, false, false⟩ = .ja := by decide
 
-/-- **Frage:** Ich habe 3 001 Euro Leistung bekommen und es wird aufgerechnet. Kann mir weniger als die Hälfte bleiben?
+/-- **Frage:** Mir stehen 3 001 Euro Leistung zu und es wird aufgerechnet. Kann mir weniger als die Hälfte bleiben?
     **Antwort:** Nein. Aufrechenbar sind höchstens 1 500,50 Euro (die Hälfte, bei ungeradem Cent-Betrag abgerundet); es bleiben 1 500,50 Euro, nie weniger als die Hälfte
     (für alle Beträge `aufrechnung_scharf`; Abs 4 Satz 1). Bei 3 001,01 Euro (ungerade): aufrechenbar 1 500,50, frei bleiben 1 500,51 Euro. -/
 theorem frage_aufrechnung :

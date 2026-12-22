@@ -13,7 +13,7 @@ Was hier **für alle Eingaben** bewiesen ist (mit `∀`):
   Zeitraum bleibt zulässig (`zeitraum_letztes_ende`, `zeitraum_spaeter_unzulaessig`, `zeitraum_kuerzer_zulaessig`).
 * Einkommen (§ 36a Abs 2; die Sätze zu festen Sätzen, Winterfeiertagsvergütung, Hinzurechnung und Pauschalierung sind als Entfaltung der Definition ausgewiesen, unter der Annahme des Grundmoduls, dass der Posten in der Summe enthalten ist): Feste Sätze nach § 67 EStG und die Winterfeiertagsvergütung ändern das Einkommen nie, wenn sie in der Summe des EStG-Einkommens enthalten sind
   (`einkommen_fester_satz_unerheblich`, `einkommen_winterfeiertag_unerheblich`); Unfallversorgungsbezüge zählen im Modell mit der abgerundeten Hälfte
-  (`einkommen_unfall_haelfte_einzeln`, `unfall_haelfte_grenzen`); Hinzurechnungen und Pauschalierungsausgleich wirken eins zu eins (`einkommen_hinzurechnung_additiv`,
+  (`einkommen_unfall_haelfte_einzeln` ausgewiesen, `unfall_haelfte_grenzen`); Hinzurechnungen und Pauschalierungsausgleich wirken eins zu eins (`einkommen_hinzurechnung_additiv`,
   `einkommen_pauschalierung_additiv`).
 * Land(forst)wirtschaft und Pauschalierung (§ 36a Abs 4): Das Monatseinkommen liegt für jeden Einheitswert zwischen drei Hundertsteln abzüglich eines Cents und drei Hundertsteln
   (`lf_grenzen`); der Pauschalierungsausgleich ist nie mehr als ein Zehntel der Einkünfte, und für die Land- und Forstwirtschaft immer null (`pauschalierung_grenzen`,
@@ -21,19 +21,18 @@ Was hier **für alle Eingaben** bewiesen ist (mit `∀`):
 * Monatswerte (§ 36a Abs 7, § 36b Abs 2): Für jeden Jahreswert ist das Zwölftel (bzw. bei `n ≥ 1` Tätigkeitsmonaten der Wert je Monat) abgerundet: nie größer und um weniger als einen Cent kleiner als der genaue Wert; der Wert wächst
   mit dem Jahreswert (`monatswert_durchgehend_grenzen`, `monatswert_voruebergehend_grenzen`, `monatswert_mono`, `vorlaeufiger_monatswert_isSome_gdw`, `vorlaeufiger_monatswert_durchschnitt`).
 * Fortbezug (§ 37): Die Frist ist feststehend, die Bedingungen sind es nicht: Außerhalb der Frist ist das Ergebnis immer „außerhalb der Frist“, auch bei offenen oder fehlenden
-  Bedingungen (`fortbezug_ausserhalb_gdw`, `fortbezug_ausserhalb_hat_vorrang`); innerhalb der Frist entscheiden allein die Bedingungen (`fortbezug_ermessen_gdw`,
+  Bedingungen (`fortbezug_ausserhalb_gdw`, `fortbezug_ausserhalb_hat_vorrang`, wie die weiteren Fortbezugssätze zur Bedingung ausgewiesen); innerhalb der Frist entscheiden allein die Bedingungen (`fortbezug_ermessen_gdw`,
   `fortbezug_offen_gdw`, `fortbezug_bedingungen_fehlen_gdw`). Bei gleichem letztem Bezug und gleicher Verlängerung macht ein späterer Stichtag nie wieder rechtzeitig (`fortbezug_spaeter_bleibt_ausserhalb`; das ist die Lesart des Grundmoduls: eine Höchstfrist ohne Verschiebung); ist ein gültiger Stichtag ab 2000 mit der Verlängerung `v'` verspätet, ist er es mit jeder kleineren auch
   (`fortbezug_verlaengerung_hilft`); das Fristende liegt 1825 bis 1830 Tage plus Verlängerung nach dem letzten Bezug (`frist_laenge`).
 
 Die Aufzählung ist nicht abschließend. Nicht bewiesen sind Allaussagen zu den Nachweisarten, der Erklärung, den Fristen für Mitteilungen und Vorlage (§ 36c, Kalender des AVG)
-und zur Folge fehlender Nachweise; für den Fünfjahreszeitraum ist nur die Schranke 1825 bis 1830 Tage bewiesen (die tatsächliche Spanne 1826 bis 1827 zeigen nur
-`frist_laenge_beispiele`).
+und zur Folge fehlender Nachweise; für den Fünfjahreszeitraum ist nur die Schranke 1825 bis 1830 Tage bewiesen (`frist_laenge_beispiele` zeigt 1826 und 1827 Tage als Beispiele).
 
 ## Befunde
 
 * **Der Gewährungszeitraum der Notstandshilfe hat im Modell höchstens 364 Tage, einschließlich Beginntag, und kürzere sind zulässig, solange das Ende nicht vor dem Beginn liegt** (`zeitraum_letztes_ende`, `zeitraum_spaeter_unzulaessig`,
   `zeitraum_kuerzer_zulaessig`; Lesart: „52 Wochen“ als 364 Tage ohne Verschiebung über freie Tage, siehe `zeitraum_beispiele` im Grundmodul).
-* **Feste Sätze, Winterfeiertagsvergütung und die Hälfte der Unfallversorgung sind im Modell Abzüge von der Summe des EStG-Einkommens**: Ist der Posten in der Summe enthalten, ändert er das Einkommen
+* **Feste Sätze, Winterfeiertagsvergütung und die Hälfte der Unfallversorgung sind im Modell Abzüge von der Summe aus EStG-Einkommen und Hinzurechnungen** (eine gesetzliche Unfallrente steht wegen der Steuerbefreiung nicht im Steuerbescheid und ist vom Aufrufer voll in die Summe zu nehmen; Lesart, siehe Grundmodul, ‚Wortlautfragen ohne eigenen Rechtssatz‘): Ist der Posten in der Summe enthalten, ändert er das Einkommen
   gar nicht (feste Sätze, Winterfeiertagsvergütung) oder nur mit seiner abgerundeten Hälfte (Unfallversorgung). Ob die Hälfte bei ungeradem Betrag auf- oder abzurunden ist, sagt der Text nicht; das Modell
   rundet den zählenden Teil ab (Lesart; `unfall_haelfte_grenzen` zeigt, dass der Unterschied höchstens einen Cent ausmacht).
 * **Die Monatswerte sind abgerundet: nie größer als der genaue Wert und um weniger als einen Cent kleiner (je Monatswert; bei vorübergehender Tätigkeit für `n ≥ 1`)** (`monatswert_durchgehend_grenzen`, `monatswert_voruebergehend_grenzen`); der Text nennt keine Rundung (Lesart, abgerundet).
@@ -46,7 +45,7 @@ Alles, was `AustrianLawLean.AlVG.NotstandshilfeEinkommen` nicht modelliert; dies
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 35, 36a, 36b, 37 AlVG (Allaussagen: Gewährungszeitraum, Einkommen, Monatswerte, Fortbezugsfrist) | `zeitraum_letztes_ende`, `einkommen_unfall_haelfte_einzeln`, `monatswert_durchgehend_grenzen`, `fortbezug_ausserhalb_hat_vorrang`, `fortbezug_grenze`
+-- Modultabelle: §§ 35, 36a, 36b, 37 AlVG (Allaussagen: Gewährungszeitraum, Einkommen, Monatswerte, Fortbezugsfrist) | `zeitraum_letztes_ende`, `monatswert_durchgehend_grenzen`, `monatswert_mono`, `fortbezug_verlaengerung_hilft`
 
 namespace AustrianLawLean.AlVG.NotstandshilfeEinkommen
 
@@ -133,22 +132,22 @@ theorem einkommen_winterfeiertag_unerheblich (p : Posten) (w : Nat) :
     einkommen { p with einkommenEStG := p.einkommenEStG + w, winterfeiertagsverguetung := p.winterfeiertagsverguetung + w } = einkommen p := by
   simp only [einkommen]; omega
 
-/-- **Satz (für alle Eingaben, nur Unfallversorgung):** Ohne weitere Unfallversorgung im Posten (`unfallversorgungBezuege = 0`) erhöht ein im EStG-Einkommen enthaltener Bezug `u` das Einkommen um genau `u / 2`. -/
+/-- Ausgewiesen (Entfaltung der Definition). **Satz (für alle Eingaben, nur Unfallversorgung):** Ohne weitere Unfallversorgung im Posten (`unfallversorgungBezuege = 0`) erhöht ein im EStG-Einkommen enthaltener Bezug `u` das Einkommen um genau `u / 2`. -/
 theorem einkommen_unfall_haelfte_einzeln (p : Posten) (h : p.unfallversorgungBezuege = 0) (u : Nat) :
     einkommen { p with einkommenEStG := p.einkommenEStG + u, unfallversorgungBezuege := u } = einkommen p + (unfallHaelfte u : Int) := by
   simp only [einkommen, unfallHaelfte, h]; omega
 
-/-- *Ausgewiesen (Entfaltung der Definition; zeigt die Verdrahtung des Modells, unter Annahme 2 des Grundmoduls: Der Posten ist in der Summe enthalten).* **Satz (für alle Eingaben):** Jede Hinzurechnung nach Abs 3 erhöht das Einkommen um genau ihren Betrag. -/
+/-- *Ausgewiesen (Entfaltung der Definition).* **Satz (für alle Eingaben):** Jede Hinzurechnung nach Abs 3 erhöht das Einkommen um genau ihren Betrag. -/
 theorem einkommen_hinzurechnung_additiv (p : Posten) (k : Nat) :
     einkommen { p with hinzurechnungen := p.hinzurechnungen + k } = einkommen p + k := by
   simp only [einkommen]; omega
 
-/-- *Ausgewiesen (Entfaltung der Definition; zeigt die Verdrahtung des Modells, unter Annahme 2 des Grundmoduls: Der Posten ist in der Summe enthalten).* **Satz (für alle Eingaben):** Der Pauschalierungsausgleich nach Abs 4 erhöht das Einkommen um genau seinen Betrag. -/
+/-- *Ausgewiesen (Entfaltung der Definition).* **Satz (für alle Eingaben):** Der Pauschalierungsausgleich nach Abs 4 erhöht das Einkommen um genau seinen Betrag. -/
 theorem einkommen_pauschalierung_additiv (p : Posten) (k : Nat) :
     einkommen { p with pauschalierungsausgleich := p.pauschalierungsausgleich + k } = einkommen p + k := by
   simp only [einkommen]; omega
 
-/-- *Ausgewiesen (Entfaltung der Definition; zeigt die Verdrahtung des Modells, unter Annahme 2 des Grundmoduls: Der Posten ist in der Summe enthalten).* **Satz (für alle Eingaben):** Die Hinzurechnung nach Abs 3 ist die Summe ihrer drei Teile und wächst mit jedem Teil. -/
+/-- *Ausgewiesen (Entfaltung der Definition).* **Satz (für alle Eingaben):** Die Hinzurechnung nach Abs 3 ist die Summe ihrer drei Teile und wächst mit jedem Teil. -/
 theorem hinzurechnung_mono (a a' b b' c c' : Nat) (ha : a ≤ a') (hb : b ≤ b') (hc : c ≤ c') :
     hinzurechnung a b c ≤ hinzurechnung a' b' c' := by
   simp only [hinzurechnung]; omega
@@ -177,7 +176,7 @@ theorem pauschalierung_mono (e e' : Nat) (h : e ≤ e') (a n : Bool) :
 theorem pauschalierung_land_forst_null (e : Nat) (n : Bool) : pauschalierungsausgleich e false n = 0 := by
   simp [pauschalierungsausgleich]
 
-/-- *Ausgewiesen (Entfaltung der Definition; zeigt die Verdrahtung des Modells, unter Annahme 2 des Grundmoduls: Der Posten ist in der Summe enthalten).* **Satz (für alle Eingaben):** Ohne Ermittlung nach Durchschnittssätzen gibt es keinen Pauschalierungsausgleich; mit ihr beträgt er genau ein Zehntel. -/
+/-- *Ausgewiesen (Entfaltung der Definition).* **Satz (für alle Eingaben):** Ohne Ermittlung nach Durchschnittssätzen gibt es keinen Pauschalierungsausgleich; mit ihr bei anderer selbständiger Erwerbstätigkeit (nicht Land- und Forstwirtschaft) ein Zehntel der Einkünfte, abgerundet. -/
 theorem pauschalierung_nur_durchschnittssaetze (e : Nat) (a : Bool) :
     pauschalierungsausgleich e a false = 0 ∧ pauschalierungsausgleich e true true = e / 10 := by
   simp [pauschalierungsausgleich]
@@ -196,7 +195,7 @@ theorem monatswert_voruebergehend_grenzen (j : Int) (n : Nat) (hn : 1 ≤ n) :
   simp only [monatswert, Bool.true_and, show 0 < n from hn]
   exact ⟨Int.mul_ediv_self_le (by omega), Int.lt_mul_ediv_self_add hn'⟩
 
-/-- *Ausgewiesen (Entfaltung der Definition; zeigt die Verdrahtung des Modells, unter Annahme 2 des Grundmoduls: Der Posten ist in der Summe enthalten).* **Satz (für alle Eingaben):** Im Monat ohne Tätigkeit gibt es keinen Wert aus dieser Tätigkeit. -/
+/-- *Ausgewiesen (Entfaltung der Definition).* **Satz (für alle Eingaben):** Im Monat ohne Tätigkeit gibt es keinen Wert aus dieser Tätigkeit. -/
 theorem monatswert_ohne_taetigkeit_null (j : Int) (n : Nat) : monatswert j (.voruebergehend n) false = 0 := by
   simp [monatswert]
 
@@ -228,8 +227,7 @@ theorem vorlaeufiger_monatswert_durchschnitt (s : Int) (m : Nat) (hm : 1 ≤ m) 
 
 /-! ## § 37: Fortbezug -/
 
-/-- **Satz (für jeden letzten Bezug ab 2000 und jede Verlängerung):** Das Fristende liegt mindestens 1825 und höchstens 1830 Tage nach dem letzten Bezug, vermehrt um die Verlängerung (fünf Jahre sind 1825 bis 1830 Tage:
-    `Datum.monate_laenge`; die tatsächliche Spanne 1826 bis 1827 zeigt `frist_laenge_beispiele`). -/
+/-- **Satz (für jeden letzten Bezug ab 2000 und jede Verlängerung):** Das Fristende liegt mindestens 1825 und höchstens 1830 Tage nach dem letzten Bezug, vermehrt um die Verlängerung (die Schranke stammt aus `Datum.monate_laenge`; `frist_laenge_beispiele` zeigt 1826 und 1827 Tage). -/
 theorem frist_laenge (b : Datum) (hb : b.gueltig = true) (h2 : 2000 ≤ b.jahr) (v : Nat) :
     Datum.toTag b + 1825 + v ≤ Datum.toTag (fristEndeFortbezug b v) ∧
     Datum.toTag (fristEndeFortbezug b v) ≤ Datum.toTag b + 1830 + v := by
@@ -246,7 +244,7 @@ theorem frist_laenge_beispiele :
     Datum.toTag (fristEndeFortbezug ⟨2027, 3, 10⟩ 0) = Datum.toTag ⟨2027, 3, 10⟩ + 1827 := by
   decide +kernel
 
-/-- **Satz (für alle Eingaben):** Das Ergebnis ist genau dann „außerhalb der Frist“, wenn das Fristende vor dem Stichtag liegt, gleich wie die Bedingungen ausfallen (`ja`, `nein`, `offen`). -/
+/-- Ausgewiesen (Entfaltung der Definition). **Satz (für alle Eingaben):** Das Ergebnis ist genau dann „außerhalb der Frist“, wenn das Fristende vor dem Stichtag liegt, gleich wie die Bedingungen ausfallen (`ja`, `nein`, `offen`). -/
 theorem fortbezug_ausserhalb_gdw (b s : Datum) (v : Nat) (w : Wertung) :
     fortbezug b s v w = .ausserhalbDerFrist ↔ Datum.lt (fristEndeFortbezug b v) s = true := by
   unfold fortbezug
@@ -254,24 +252,24 @@ theorem fortbezug_ausserhalb_gdw (b s : Datum) (v : Nat) (w : Wertung) :
   · simp [h]
   · cases w <;> simp [h]
 
-/-- **Satz (für alle Eingaben; feststehend schlägt offen):** Liegt der Stichtag nach dem Fristende, ist das Ergebnis „außerhalb der Frist“, auch wenn die Bedingungen offen sind. -/
+/-- Ausgewiesen (Entfaltung der Definition). **Satz (für alle Eingaben; feststehend schlägt offen):** Liegt der Stichtag nach dem Fristende, ist das Ergebnis „außerhalb der Frist“, auch wenn die Bedingungen offen sind. -/
 theorem fortbezug_ausserhalb_hat_vorrang (b s : Datum) (v : Nat) (h : Datum.lt (fristEndeFortbezug b v) s = true) (w : Wertung) :
     fortbezug b s v w = .ausserhalbDerFrist :=
   (fortbezug_ausserhalb_gdw b s v w).2 h
 
-/-- **Satz (für alle Eingaben):** Innerhalb der Frist ist der Fortbezug im Ermessen genau dann, wenn die Bedingungen erfüllt sind (`ja`). -/
+/-- Ausgewiesen (Entfaltung der Definition). **Satz (für alle Eingaben):** Innerhalb der Frist ist der Fortbezug im Ermessen genau dann, wenn die Bedingungen erfüllt sind (`ja`). -/
 theorem fortbezug_ermessen_gdw (b s : Datum) (v : Nat) (w : Wertung) (h : Datum.lt (fristEndeFortbezug b v) s = false) :
     fortbezug b s v w = .imErmessen ↔ w = .ja := by
   unfold fortbezug
   cases w <;> simp [h]
 
-/-- **Satz (für alle Eingaben):** Innerhalb der Frist ist das Ergebnis genau dann „offen“, wenn die Bedingungen offen sind. -/
+/-- Ausgewiesen (Entfaltung der Definition). **Satz (für alle Eingaben):** Innerhalb der Frist ist das Ergebnis genau dann „offen“, wenn die Bedingungen offen sind. -/
 theorem fortbezug_offen_gdw (b s : Datum) (v : Nat) (w : Wertung) (h : Datum.lt (fristEndeFortbezug b v) s = false) :
     fortbezug b s v w = .offen ↔ w = .offen := by
   unfold fortbezug
   cases w <;> simp [h]
 
-/-- **Satz (für alle Eingaben):** Innerhalb der Frist fehlen die Bedingungen genau dann feststehend, wenn die Wertung `nein` ist. -/
+/-- Ausgewiesen (Entfaltung der Definition). **Satz (für alle Eingaben):** Innerhalb der Frist fehlen die Bedingungen genau dann feststehend, wenn die Wertung `nein` ist. -/
 theorem fortbezug_bedingungen_fehlen_gdw (b s : Datum) (v : Nat) (w : Wertung) (h : Datum.lt (fristEndeFortbezug b v) s = false) :
     fortbezug b s v w = .bedingungenFehlen ↔ w = .nein := by
   unfold fortbezug
@@ -285,7 +283,7 @@ theorem fortbezug_spaeter_bleibt_ausserhalb (b s s' : Datum) (v : Nat) (w w' : W
   simp only [Datum.lt, Datum.le, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at h hs ⊢
   omega
 
-/-- **Satz (für jeden letzten Bezug und jede Verlängerung):** Der Stichtag am Fristende ist noch innerhalb der Frist, der Tag danach nicht mehr. -/
+/-- Ausgewiesen (Entfaltung der Definition). **Satz (für jeden letzten Bezug und jede Verlängerung):** Der Stichtag am Fristende ist noch innerhalb der Frist, der Tag danach nicht mehr. -/
 theorem fortbezug_grenze (b : Datum) (v : Nat) (w : Wertung) :
     fortbezug b (fristEndeFortbezug b v) v w ≠ .ausserhalbDerFrist ∧
     fortbezug b (Datum.plusTage (fristEndeFortbezug b v) 1) v w = .ausserhalbDerFrist := by

@@ -25,9 +25,9 @@ Alle Sätze gelten für das **Modell** (Lesarten der Spannungen im Ausgangsmodul
 * **Abs 6 (`abs6_satz1_gdw`, `abs6_satz2_gdw`):** Satz 1 greift (bei früherem Pensionsantrittsalter) für jeden Bewilligungstag bis 31. Dezember 2022 (Jahr höchstens 2022; Stichtag 1. Jänner 2023 ist Annahme des Ausgangsmoduls), Satz 2 für jeden Antragstag bis 31. Dezember 2023 (Jahr höchstens 2023; „Ende 2023“ als 31. Dezember ist Lesart des Ausgangsmoduls), bei weiblichen Versicherten und höchstens sechs Monaten nach dem Regelpensionsalter.
 * **Abs 7 (`neues_recht_blockzeit_gdw`, `berechnung_blockzeit_ja`, `neues_recht_blockzeit_mono`, `aufwandsersatz_schranken`, `aufwandsersatz_antiton`):** Die Neufassung gilt für jeden Laufzeitbeginn ab dem 1. November 2026
   und dann für jeden späteren; der offene Fall des Satzes 5 (Anspruchsbeginn nach Laufzeitbeginn) entsteht dort nicht: das Ergebnis ist `ja`, unabhängig vom Anspruchsbeginn, und `offen` kommt nur bei Laufzeit bis 31. Oktober 2026 mit Anspruchsbeginn ab 1. November 2026 vor (`berechnung_blockzeit_offen_nur`). Die Neufassung betrifft nach Satz 4 nur § 27 Abs 2 Z 3 lit a und Abs 5 erster Satz; das Modell hat keinen Blockzeit-Parameter (die Sätze gelten für Blockzeitvereinbarungen, von denen Satz 4 spricht). Der abzugeltende Anteil
-  ist höchstens 42,5 vH und null genau ab dem maßgeblichen Jahr 2029; er sinkt mit dem maßgeblichen Jahr nie (bei gleichem Antragstag). Bewiesen ist das für die Promillewerte 425, 350, 275, 200, 100 und 0 des Modells (`aufwandsersatzPromille`).
+  ist höchstens 42,5 vH und null genau ab dem maßgeblichen Jahr 2029; er steigt mit dem maßgeblichen Jahr nie (bei gleichem Antragstag). Bewiesen ist das für die Promillewerte 425, 350, 275, 200, 100 und 0 des Modells (`aufwandsersatzPromille`).
 * **Abs 8 (`hoechstdauer_antiton`, `hoechstdauer_schranken`, `erfuellung_schranken`, `erfuellung_antiton_monate`, `wochen_schranken`, `wochen_monoton`, `wochen_aussage_gdw`):** Soweit das Modell eine Höchstdauer in Halbjahren bestimmt, ist sie mindestens dreieinhalb und höchstens viereinhalb Jahre (7 bis 9 Halbjahre)
-  und wird mit dem Laufzeitbeginn nie länger; ab Laufzeit 1. Jänner 2029 bestimmt das Modell keine (`some .offen`, wörtlich träfen Z 1 und Z 2 weiter zu), dort sagt der Satz nichts. Eine bloße Erfüllung schadet nicht, solange höchstens sechs Monate je Halbjahr der Höchstdauer, also höchstens 54 Monate, seit Laufzeitbeginn vergangen sind (Zählung ab Laufzeitbeginn in vollen Monaten ist Lesart des Ausgangsmoduls); danach sagt Abs 8 nichts (`none`). Das gilt auch bei weniger Monaten (`erfuellung_antiton_monate`). Die erforderlichen
+  und wird mit dem Laufzeitbeginn nie länger; ab Laufzeit 1. Jänner 2029 bestimmt das Modell keine (`some .offen`, wörtlich träfen Z 1 und Z 2 weiter zu), dort sagt der Satz nichts. Eine bloße Erfüllung (ohne Bezug, bei Regelpensionsalter binnen fünf Jahren) schadet nicht, solange höchstens sechs Monate je Halbjahr der Höchstdauer, also höchstens 54 Monate, seit Laufzeitbeginn vergangen sind (`erfuellung_schadet_nicht_bis`) (Zählung ab Laufzeitbeginn in vollen Monaten ist Lesart des Ausgangsmoduls); danach sagt Abs 8 nichts (`none`). Das gilt auch bei weniger Monaten (`erfuellung_antiton_monate`). Die erforderlichen
   Wochen liegen für jeden Laufzeitbeginn zwischen 788 und 884, sinken mit späterem Laufzeitbeginn nie und sind genau dann bestimmt, wenn die Laufzeit nach dem 31. Dezember 2025 beginnt.
 
 **Annahmen:** (1) Alle Sätze betreffen die Definitionen von `AlVG.Altersteilzeit82` in der dort geprüften Fassung; ändert eine Novelle eine Zahl, bricht der Beweis. (2) Die Lesarten
@@ -43,7 +43,7 @@ und die Folgen späterer Abänderungen (VwGH 2008/08/0120).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 82 AlVG (Allaussagen) | `abs1_fenster_alle_tage`, `abs2_ja_gdw`, `covid_zeitraum_alle_tage`, `hoechstdauer_antiton`, `wochen_monoton`, `aufwandsersatz_antiton`
+-- Modultabelle: § 82 AlVG (Allaussagen) | `neues_recht_blockzeit_mono`, `hoechstdauer_antiton`, `wochen_monoton`, `aufwandsersatz_antiton`
 
 namespace AustrianLawLean.AlVG.Altersteilzeit82Allaussagen
 
@@ -74,7 +74,7 @@ theorem datum_lt_le (x a b : Datum) (h1 : Datum.lt x a = true) (h2 : Datum.le a 
 
 /-! ## Abs 1: das Fenster der Vereinbarung -/
 
-/-- **Satz (Abs 1, für jeden Tag):** Für jeden gültigen Tag des Wirksamwerdens gilt Abs 1 (bei erfüllten übrigen Voraussetzungen) genau dann, wenn die Vereinbarung im Jahr 2003 ab April wirksam wurde,
+/-- Ausgewiesen (Entfaltung der Definition). **Satz (Abs 1, für jeden Tag):** Für jeden gültigen Tag des Wirksamwerdens gilt Abs 1 (bei erfüllten übrigen Voraussetzungen) genau dann, wenn die Vereinbarung im Jahr 2003 ab April wirksam wurde,
     das heißt nach dem 31. März 2003 und vor dem 1. Jänner 2004.
     @key art7p82/abs1 -/
 theorem abs1_fenster_alle_tage (w : Datum) (hm : 1 ≤ w.monat) (ht0 : 1 ≤ w.tag) (ht : w.tag ≤ 31) :
@@ -97,7 +97,7 @@ example : abs1Anwendbar (d 2003 4 1) true true true = some true ∧ abs1Anwendba
 
 /-! ## Abs 2: Pensionsleistung nur auf Grund des Übergangsrechts -/
 
-/-- **Satz (Abs 2, `ja` genau):** `ja` steht genau dann, wenn die Leistung nur auf Grund des Übergangsrechts vorliegt, nicht bezogen wird und die Vereinbarung vor dem 1. Jänner 2005 wirksam wurde.
+/-- Ausgewiesen (Entfaltung der Definition). **Satz (Abs 2, `ja` genau):** `ja` steht genau dann, wenn die Leistung nur auf Grund des Übergangsrechts vorliegt, nicht bezogen wird und die Vereinbarung vor dem 1. Jänner 2005 wirksam wurde.
     Für Vereinbarungen ab dem 1. Jänner 2005 ist `ja` nie das Ergebnis (Satz 2: „nur dann, wenn“ nennt eine notwendige Bedingung).
     @key art7p82/abs2/satz1 -/
 theorem abs2_ja_gdw (nu bez l : Bool) (w : Datum) :
@@ -125,7 +125,7 @@ example : abs2NichtEntgegen true false (d 2004 12 31) false = .ja ∧ abs2NichtE
 
 /-! ## Abs 5: COVID-19 -/
 
-/-- **Satz (Abs 5, für jeden Tag):** Ein gültiger Tag liegt im Zeitraum genau dann, wenn er nicht vor dem 15. März 2020 und nicht nach dem 31. März 2022 liegt (in Jahr, Monat und Tag ausgeschrieben).
+/-- Ausgewiesen (Entfaltung der Definition). **Satz (Abs 5, für jeden Tag):** Ein gültiger Tag liegt im Zeitraum genau dann, wenn er nicht vor dem 15. März 2020 und nicht nach dem 31. März 2022 liegt (in Jahr, Monat und Tag ausgeschrieben).
     @key art7p82/abs5/satz1 -/
 theorem covid_zeitraum_alle_tage (t : Datum) (hm : 1 ≤ t.monat) (hm2 : t.monat ≤ 12) (ht : 1 ≤ t.tag) (ht2 : t.tag ≤ 31) :
     imCovidZeitraum t = true ↔ (2020 < t.jahr ∨ (t.jahr = 2020 ∧ (3 < t.monat ∨ (t.monat = 3 ∧ 15 ≤ t.tag)))) ∧
@@ -281,7 +281,7 @@ theorem aufwandsersatz_schranken (b : Bool) (l a t : Datum) (p : Nat) (h : aufwa
     generalize massgeblichesJahr l a = j at h ⊢
     split at h <;> first | (split at h <;> simp at h <;> omega) | (simp at h; omega)
 
-/-- **Satz (Abs 7 Satz 1 und 2, fällt nie):** Bei gleichem Antragstag sinkt der abzugeltende Anteil mit dem maßgeblichen Jahr nie: ist das maßgebliche Jahr zweier Vereinbarungen kleiner oder gleich,
+/-- **Satz (Abs 7 Satz 1 und 2, steigt nie):** Bei gleichem Antragstag steigt der abzugeltende Anteil mit dem maßgeblichen Jahr nie: ist das maßgebliche Jahr zweier Vereinbarungen kleiner oder gleich,
     ist der Anteil der späteren höchstens so groß.
     @key art7p82/abs7/satz2 -/
 theorem aufwandsersatz_antiton (l a l' a' t : Datum) (p p' : Nat)
@@ -324,6 +324,15 @@ theorem hoechstdauer_schranken (w : Datum) (n : Nat) (h : hoechstdauerHalbjahre 
 /-- Beispiel zu `hoechstdauer_antiton` und `hoechstdauer_schranken`: Laufzeit am 15. 6. 2026 neun, am 15. 6. 2027 acht, am 15. 6. 2028 sieben Halbjahre. -/
 example : hoechstdauerHalbjahre true (d 2026 6 15) = some (.halbjahre 9) ∧ hoechstdauerHalbjahre true (d 2027 6 15) = some (.halbjahre 8) ∧
     hoechstdauerHalbjahre true (d 2028 6 15) = some (.halbjahre 7) := by decide
+
+/-- **Satz (Abs 8 Schlussteil Satz 2, hinreichend):** Bestimmt das Modell eine Höchstdauer von `n` Halbjahren, so schadet eine bloße Erfüllung ohne Bezug nicht, solange höchstens
+    `6 · n` Monate seit Laufzeitbeginn vergangen sind (Annahme: Regelpensionsalter binnen fünf Jahren; Zählung in vollen Monaten ab Laufzeitbeginn ist Lesart des Ausgangsmoduls). -/
+theorem erfuellung_schadet_nicht_bis (l : Datum) (m n : Nat) (h : hoechstdauerHalbjahre true l = some (.halbjahre n)) (hm : m ≤ 6 * n) :
+    erfuellungSchadetNicht true l m false true = some true := by
+  simp [erfuellungSchadetNicht, h, hm]
+
+example : erfuellungSchadetNicht true (d 2027 1 1) 48 false true = some true :=
+  erfuellung_schadet_nicht_bis (d 2027 1 1) 48 8 (by decide) (by decide)
 
 /-- **Satz (Abs 8 Schlussteil Satz 2, Schranken):** Steht fest, dass die Erfüllung nicht schadet (`some true`), dann bei Regelpensionsalter binnen fünf Jahren, ohne Bezug, bei bloßer Erfüllung und
     höchstens 54 Monate nach dem Laufzeitbeginn (Zählung ab Laufzeitbeginn: Lesart des Ausgangsmoduls). Eine Implikation: danach sagt Abs 8 nichts (`none`), nicht „schadet“.

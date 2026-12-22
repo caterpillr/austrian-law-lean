@@ -44,7 +44,7 @@ Alles, was `AustrianLawLean.AlVG.Pensionsleistungen` nicht modelliert; dieses Mo
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 22, 23 AlVG (Allaussagen: Korridorfenster, Vorschuss, Höhe, Übergang) | `korridor_ja_gdw`, `zuerkennung_ohne_wartezeit_nein`, `vorschuss_ja_gdw`, `uebergang_hoechstens_ohne_kv`, `hoehe_gleich_gebuehrend_gdw`
+-- Modultabelle: §§ 22, 23 AlVG (Allaussagen: Korridorfenster, Vorschuss, Höhe, Übergang) | `korridor_grenzen`, `zuerkennung_offen_nur_umstaende`, `erstattung_le_rueckerstattet`
 
 namespace AustrianLawLean.AlVG.Pensionsleistungen
 
@@ -66,7 +66,7 @@ theorem korridor_eq (b : Beendigung) (beginn : Datum) (lv : Option Datum) (tag :
     korridorAusnahme b beginn lv tag = Wertung.und (beendigungBegruenstigt b) (Wertung.ofBool (inFenster beginn lv tag)) := rfl
 
 /-- **Satz (für alle Eingaben):** Die Korridorausnahme ist genau dann `ja`, wenn die Beendigung begünstigt ist (`ja`) und der Tag im Fenster liegt. Gegenüber der Definition
-    ausgewiesen als Umformung; der Wert liegt in der Aussage, dass die Wertung der Beendigung allein entscheidet, ob `ja` überhaupt möglich ist. -/
+    ausgewiesen als Umformung: ohne begünstigte Beendigung ist `ja` unmöglich, mit ihr braucht es zusätzlich das Fenster. -/
 theorem korridor_ja_gdw (b : Beendigung) (beginn : Datum) (lv : Option Datum) (tag : Datum) :
     korridorAusnahme b beginn lv tag = .ja ↔ beendigungBegruenstigt b = .ja ∧ inFenster beginn lv tag = true := by
   rw [korridor_eq]
@@ -141,7 +141,7 @@ example : auslandsleistungSchliesstAus false 99999 100000 = false ∧ auslandsle
 
 /-! ## § 23 Abs 2 und 3: Zuerkennung und Vorschuss -/
 
-/-- **Satz (für alle Eingaben):** Fehlt die Wartezeit, ist die Zuerkennung nicht zu rechnen (`nein`), auch bei offenen Umständen. -/
+/-- Ausgewiesen (Entfaltung der Definition). **Satz (für alle Eingaben):** Fehlt die Wartezeit, ist die Zuerkennung nicht zu rechnen (`nein`), auch bei offenen Umständen. -/
 theorem zuerkennung_ohne_wartezeit_nein (u : Wertung) (m a : Bool) : zuerkennungZuRechnen u false m a = .nein := by
   simp [zuerkennungZuRechnen]
 
@@ -156,15 +156,16 @@ theorem zuerkennung_offen_nur_umstaende (u : Wertung) (w m a : Bool) (h : zuerke
   · simp only [hc] at h
     simp at h
 
-/-- **Satz (für alle Eingaben):** Bei einer Leistung wegen geminderter Arbeitsfähigkeit oder Erwerbsunfähigkeit, wenn Arbeitsfähigkeit nicht als fehlend feststeht (kein Gutachten oder eines, das sie bejaht) ist die Zuerkennung nicht zu rechnen. -/
-theorem zuerkennung_minderung_ohne_gutachten_nein (u : Wertung) (w : Bool) : zuerkennungZuRechnen u w true false = .nein := by
+/-- Ausgewiesen (Entfaltung der Definition). **Satz (für alle Eingaben):** Bei einer Leistung wegen geminderter Arbeitsfähigkeit oder Erwerbsunfähigkeit ist mit der Zuerkennung nicht zu rechnen, wenn das Fehlen der
+    Arbeitsfähigkeit nicht feststeht. Ob es feststeht, entscheidet `arbeitsfaehigkeitFehlt` (nach dem Gutachten, ohne Gutachten nach der Vermutung des Abs 4). -/
+theorem zuerkennung_minderung_ohne_feststellung_nein (u : Wertung) (w : Bool) : zuerkennungZuRechnen u w true false = .nein := by
   cases w <;> simp [zuerkennungZuRechnen]
 
 /-- **Satz (für alle Eingaben):** Ohne Antrag ist der Vorschuss nicht möglich (`nein`), auch bei offener Zuerkennung. -/
 theorem vorschuss_ohne_antrag_nein (u : Bool) (z : Wertung) (a b : Bool) : vorschussMoeglich false u z a b = .nein := by
   simp [vorschussMoeglich, Wertung.ofBool, Wertung.und]
 
-/-- **Satz (für alle Eingaben):** Der Vorschuss ist genau dann `ja`, wenn beantragt ist, die übrigen Voraussetzungen vorliegen, bei der Altersleistung die Bestätigung vorliegt
+/-- Ausgewiesen (Entfaltung der Definition). **Satz (für alle Eingaben):** Der Vorschuss ist genau dann `ja`, wenn beantragt ist, die übrigen Voraussetzungen vorliegen, bei der Altersleistung die Bestätigung vorliegt
     und die Zuerkennung `ja` zu rechnen ist. -/
 theorem vorschuss_ja_gdw (be u : Bool) (z : Wertung) (a b : Bool) :
     vorschussMoeglich be u z a b = .ja ↔ (be = true ∧ u = true ∧ (a = false ∨ b = true)) ∧ z = .ja := by
@@ -217,7 +218,7 @@ theorem hoehe_le_gebuehrend (g : Nat) (e : Option Nat) : vorschussHoehe g e ≤ 
 theorem hoehe_le_erwartet (g x : Nat) : vorschussHoehe g (some x) ≤ x := by
   simp [vorschussHoehe, Nat.min_le_right]
 
-/-- **Satz (für alle Beträge, scharf):** Der Vorschuss ist genau dann das gebührende Arbeitslosengeld, wenn keine niedrigere Leistung bekannt ist (bei Gleichheit ist er es auch). -/
+/-- Ausgewiesen (Entfaltung der Definition). **Satz (für alle Beträge, scharf):** Der Vorschuss ist genau dann das gebührende Arbeitslosengeld, wenn keine niedrigere Leistung bekannt ist (bei Gleichheit ist er es auch). -/
 theorem hoehe_gleich_gebuehrend_gdw (g : Nat) (e : Option Nat) :
     vorschussHoehe g e = g ↔ (e = none ∨ ∃ x, e = some x ∧ g ≤ x) := by
   cases e with
@@ -252,7 +253,7 @@ theorem uebergang_null_gdw (g : Bool) (gew kv nach : Nat) :
     uebergang g gew kv nach = 0 ↔ (g = false ∨ gew ≤ kv ∨ nach = 0) := by
   cases g <;> simp [uebergang] <;> omega
 
-/-- **Satz (für alle Eingaben):** Der Übergang übersteigt weder die gewährte Leistung ohne Krankenversicherungsbeiträge noch die Nachzahlung, gleich ob geltend gemacht. -/
+/-- Ausgewiesen (Entfaltung der Definition). **Satz (für alle Eingaben):** Der Übergang übersteigt weder die gewährte Leistung ohne Krankenversicherungsbeiträge noch die Nachzahlung, gleich ob geltend gemacht. -/
 theorem uebergang_hoechstens_ohne_kv (g : Bool) (gew kv nach : Nat) :
     uebergang g gew kv nach ≤ gew - kv ∧ uebergang g gew kv nach ≤ nach := by
   cases g <;> simp [uebergang, Nat.min_le_left, Nat.min_le_right]

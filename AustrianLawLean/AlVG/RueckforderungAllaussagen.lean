@@ -8,7 +8,7 @@ Es ändert keine Definition und fügt dem Gesetzestext nichts hinzu; Wortlaut, D
 (geltende Fassung 16. Dezember 2026) stehen im Kopf von `AlVG.Rueckforderung`. Neue wörtliche Zitate enthält dieses Modul nicht.
 
 Alle Sätze gelten für das **Modell**, nicht unmittelbar für den Gesetzestext. Was ein Satz über das Gesetz sagt, steht in seinem Docstring.
-Der einzige Satz, der nur eine Definition ausrollt (`dritte_gdw`), ist als „ausgewiesen“ gekennzeichnet und zählt nicht als Befund. Die Wochen- und Sonderbeitragssätze sowie `dritte_gdw` gelten unter Lesarten (Untergrenze als Wert, Umkehrschluss), die in ihren Docstrings stehen.
+Sätze, die nur eine Definition ausrollen, sind als ‚ausgewiesen‘ gekennzeichnet und zählen nicht als Befund. Die Wochen- und Sonderbeitragssätze sowie `dritte_gdw` gelten unter Lesarten (Untergrenze als Wert, Umkehrschluss), die in ihren Docstrings stehen.
 
 ## Befunde
 
@@ -30,7 +30,7 @@ Der einzige Satz, der nur eine Definition ausrollt (`dritte_gdw`), ist als „au
 * **Frist (`nichtLaenger_ja_bis_gleiches_datum`).** Bis zum Tag gleichen Datums drei Jahre nach dem Leistungstag ist der Tag stets `ja` (alle Tage, nicht nur die
   Beispiele des Ausgangsmoduls).
 
-**Annahmen:** Die Wertung „erkennen musste“ (RS0050739) bleibt Eingabe. Alle Sätze gelten unter den Lesarten, die `AlVG.Rueckforderung` im Kopf nennt.
+**Annahmen:** Die Wertung „erkennen musste“ (RS0050739) bleibt Eingabe. Die Tatsache `unwahreAngaben` heißt: unwahre Angaben oder Verschweigung mit zumindest bedingtem Vorsatz, die den Bezug herbeigeführt haben (VwGH 20. 8. 2025, Ra 2025/08/0044; das Modell prüft den Vorsatz nicht selbst). Alle Sätze gelten unter den Lesarten, die `AlVG.Rueckforderung` im Kopf nennt.
 
 ## Nicht modelliert
 
@@ -49,7 +49,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-! ## § 25 Abs 1: Ersatzpflicht -/
 
-/-- **Ohne Maßnahme keine Ersatzpflicht:** Für jede Belegung der Tatbestände ist das Ergebnis `nein`, wenn keine Einstellung, Herabsetzung, Widerruf oder
+/-- Ausgewiesen (Entfaltung der Definition). **Ohne Maßnahme keine Ersatzpflicht:** Für jede Belegung der Tatbestände ist das Ergebnis `nein`, wenn keine Einstellung, Herabsetzung, Widerruf oder
     Berichtigung getroffen ist (Abs 1 Satz 1 „bei Einstellung, Herabsetzung, Widerruf oder Berichtigung“; Lesart des Modells: die Maßnahme ist Voraussetzung). -/
 theorem ersatz_ohne_massnahme (t : Tatbestaende) : ersatzPflicht false t = .nein := by
   simp [ersatzPflicht, Wertung.ofBool, Wertung.und]
@@ -98,7 +98,7 @@ example :
 
 /-! ## § 25 Abs 1 Satz 3: Rückforderungsbetrag -/
 
-/-- **Nie mehr als der unberechtigte Bezug** (für jede Eingabe). -/
+/-- Ausgewiesen (Entfaltung der Definition). **Nie mehr als der unberechtigte Bezug** (für jede Eingabe). -/
 theorem rueckforderungsBetrag_le (n : Bool) (u e : Nat) : rueckforderungsBetrag n u e ≤ u := by
   unfold rueckforderungsBetrag; split <;> omega
 
@@ -162,7 +162,7 @@ theorem aufrechnung_maximal (l a : Nat) (h : a ≤ l - a) : a ≤ hoechstensAufr
 theorem aufrechnung_mono (l l' : Nat) (h : l ≤ l') : hoechstensAufrechenbar l ≤ hoechstensAufrechenbar l' := by
   unfold hoechstensAufrechenbar; omega
 
-/-- **Scharf:** Der Rest nach der Aufrechnung ist höchstens einen Cent größer als der aufgerechnete Betrag (bei ungerader Leistung genau einen Cent). -/
+/-- **Scharf:** Der Rest nach der Aufrechnung ist höchstens einen Cent größer als der aufgerechnete Betrag -/
 theorem aufrechnung_scharf (l : Nat) :
     hoechstensAufrechenbar l ≤ l - hoechstensAufrechenbar l ∧ l - hoechstensAufrechenbar l ≤ hoechstensAufrechenbar l + 1 := by
   unfold hoechstensAufrechenbar; omega

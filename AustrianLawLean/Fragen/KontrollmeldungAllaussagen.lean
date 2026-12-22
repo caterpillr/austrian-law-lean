@@ -30,7 +30,7 @@ theorem frage_unbelehrt :
     verlustTritt ⟨false, true, .offen⟩ = .nein ∧ verlustTritt ⟨true, true, .offen⟩ = .offen := by decide
 
 /-- **Frage:** Eine Wohnungsänderung ist am Dienstag, 1. Dezember 2026, eingetreten; ich gebe sie am Mittwoch, 9. Dezember 2026, zur Post. Rechtzeitig?
-    **Antwort:** Ja, vorausgesetzt „ohne Verzug“ ist erfüllt (Annahme): Die Wochenfrist des § 50 Abs 1 Satz 2 endet rechnerisch am Dienstag, 8. Dezember 2026 (Feiertag) und verschiebt sich
+    **Antwort:** Ja, vorausgesetzt ‚ohne Verzug‘ ist erfüllt und die Übergabe an die Post wahrt die Frist, weil die Postlaufzeit nach § 33 Abs 3 AVG nicht eingerechnet wird (Annahmen; das Modell wendet auch § 33 Abs 2 AVG an): Die Wochenfrist des § 50 Abs 1 Satz 2 endet rechnerisch am Dienstag, 8. Dezember 2026 (Feiertag) und verschiebt sich
     nach § 33 Abs 2 AVG auf Mittwoch, den 9. Dezember 2026 (Modell: `anzeigeFristEnde`, Verfahren vor dem Arbeitsmarktservice). Am 10. Dezember wäre es zu spät, auch wenn „ohne Verzug“ offen ist
     (`aenderung_verspaetet_nein`). Am siebten Tag nach dem Ereignis ist die Übergabe in jedem Kalender rechtzeitig (`aenderung_siebter_tag`). -/
 theorem frage_wohnungsaenderung :

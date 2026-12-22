@@ -9,7 +9,7 @@ Eingaben, was `AlVG.KontrollmeldungAuszahlung` nur an einzelnen Werten prüft. Q
 
 ## Was bewiesen ist
 
-* **Anspruchsverlust (§ 49 Abs 2).** Der Anspruchsverlust ist `ja` genau dann, wenn belehrt, unterlassen und kein triftiger Grund feststeht (`verlust_ja_gdw`); fehlt
+* **Anspruchsverlust (§ 49 Abs 2).** Der Anspruchsverlust ist `ja` genau dann, wenn belehrt, unterlassen und feststeht, dass kein triftiger Grund vorliegt (`verlust_ja_gdw`, ausgewiesen); fehlt
   Belehrung oder Unterlassung oder liegt ein triftiger Grund vor, ist er `nein`, auch wenn die übrige Wertung offen bliebe (`verlust_nein_unbelehrt`,
   `verlust_nein_nicht_unterlassen`, `verlust_nein_triftig`). Der Zeitraum über 62 Tage (Satz 2) und der um Beschäftigungstage verkürzte Verlustzeitraum (Satz 3) haben für alle Tage mit Geltendmachung nicht vor der versäumten Meldung (`v ≤ g`; davor ist das Ergebnis `none`, `ueber62_vor_meldung_none`) die geschlossene Form `Geltendmachung - versäumter Tag - 62`
   bzw. `… - Beschäftigungstage`; das Modell führt beide Größen getrennt, weil der Text offen lässt, wie Satz 2 zu Satz 1 steht (`ueber62_eq`, `verlorenTage_eq`); null genau, wenn die Geltendmachung höchstens 62 Tage (bzw. so viele Tage, wie Beschäftigung vorliegt) nach der
@@ -47,7 +47,7 @@ Wie in `AlVG.KontrollmeldungAuszahlung`; dieses Modul fügt keine Norm hinzu.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 49 bis 55 AlVG (Allaussagen) | `ueber62_null_gdw`, `lesarten_ueber62_gdw`, `verlust_ja_gdw`, `auszahlungsmonat_folgemonat`, `vorzeitig_umgehung_nein`
+-- Modultabelle: §§ 49 bis 55 AlVG (Allaussagen) | `ueber62_null_gdw`, `lesarten_ueber62_gdw`, `ueber62_mono`, `anzeigeFristEnde_ge`, `auszahlungsmonat_folgemonat`
 
 namespace AustrianLawLean.AlVG.KontrollmeldungAuszahlungAllaussagen
 
@@ -143,21 +143,21 @@ example :
     ohneAnspruchUeber62 110 100 = none ∧
     verlorenTage 100 110 3 = some 7 ∧ verlorenTage 100 110 10 = some 0 ∧ verlorenTage 100 110 11 = some 0 := by decide
 
-/-- **Satz (Anspruchsverlust genau, Satz 1):** `ja` genau dann, wenn belehrt, unterlassen und kein triftiger Grund (`nein`). -/
+/-- Ausgewiesen (Entfaltung der Definition). **Satz (Anspruchsverlust genau, Satz 1):** `ja` genau dann, wenn belehrt, unterlassen und kein triftiger Grund (`nein`). -/
 theorem verlust_ja_gdw (v : Versaeumnis) :
     verlustTritt v = .ja ↔ v.belehrt = true ∧ v.unterlassen = true ∧ v.triftigerGrund = .nein := by
   rcases v with ⟨b, u, g⟩
   cases b <;> cases u <;> cases g <;> simp [verlustTritt, Wertung.und, Wertung.ofBool, Wertung.nicht]
 
-/-- **Satz (feststehend schlägt offen):** Ohne Belehrung kein Anspruchsverlust, welche Wertung auch offen bleibt. -/
+/-- Ausgewiesen (Entfaltung der Definition). **Satz (feststehend schlägt offen):** Ohne Belehrung kein Anspruchsverlust, welche Wertung auch offen bleibt. -/
 theorem verlust_nein_unbelehrt (u : Bool) (g : Wertung) : verlustTritt ⟨false, u, g⟩ = .nein := by
   cases u <;> cases g <;> rfl
 
-/-- **Satz (feststehend schlägt offen):** Ohne Unterlassen kein Anspruchsverlust. -/
+/-- Ausgewiesen (Entfaltung der Definition). **Satz (feststehend schlägt offen):** Ohne Unterlassen kein Anspruchsverlust. -/
 theorem verlust_nein_nicht_unterlassen (b : Bool) (g : Wertung) : verlustTritt ⟨b, false, g⟩ = .nein := by
   cases b <;> cases g <;> rfl
 
-/-- **Satz (feststehend schlägt offen):** Ein feststehender triftiger Grund schließt den Verlust aus. -/
+/-- Ausgewiesen (Entfaltung der Definition). **Satz (feststehend schlägt offen):** Ein feststehender triftiger Grund schließt den Verlust aus. -/
 theorem verlust_nein_triftig (b u : Bool) : verlustTritt ⟨b, u, .ja⟩ = .nein := by
   cases b <;> cases u <;> rfl
 
@@ -321,7 +321,7 @@ theorem datenRechtzeitig_abwaerts (j : Nat) (d d' : Datum) (h : Datum.toTag d �
 theorem hoechstbetrag_mono (t t' a a' : Nat) (ht : t ≤ t') (ha : a ≤ a') : hoechstbetragVorzeitig t a ≤ hoechstbetragVorzeitig t' a' :=
   Nat.mul_le_mul ht ha
 
-/-- **Satz (feststehend schlägt offen, Abs 3 Satz 3):** Eine wiederholte vorzeitige Auszahlung in der Absicht, die monatliche Auszahlung zu umgehen, ist unzulässig,
+/-- Ausgewiesen (Entfaltung der Definition). **Satz (feststehend schlägt offen, Abs 3 Satz 3):** Eine wiederholte vorzeitige Auszahlung in der Absicht, die monatliche Auszahlung zu umgehen, ist unzulässig,
     welche der übrigen Wertungen auch offen bleibt. -/
 theorem vorzeitig_umgehung_nein (b : Wertung) (z : Bool) (e : Wertung) :
     vorzeitigeAuszahlungZulaessig b z e true .ja = .nein := by

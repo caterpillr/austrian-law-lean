@@ -15,7 +15,7 @@ Zitate (Wortlaut wie im Modul `AlVG.Pflegekarenzversicherung`):
 ## Befunde
 
 * **Alles oder nichts (`abs2_abs4_gleicher_bereich`, `versorgung_gdw`, beide ausgewiesen):** Die vier Ergebnisse der Abs 2 und 4 des § 29 (Beitragsgrundlagen, Umfang der Krankenversicherung, Beitragszeit, vom Bund getragener Beitrag) liegen im Modell für dieselben Eingaben vor, nämlich genau dann, wenn die Pflichtversicherung nur auf Grund des Abs 1 besteht; sonst gibt das Modell für alle vier `none`, nie `false` und nie eine Ersatzzahl. **Lesart:** Satz 1 knüpft die Bedingung „nur auf Grund des Abs. 1“ ausdrücklich, Abs 2 Satz 2 und Abs 4 nicht; das Grundmodul liest sie dort mit (der Text sagt für den anderen Fall nichts). Die Beitragsleistung an den Versorgungsträger (§ 30 Abs 1 Satz 1) liegt genau dann vor, wenn ein Dienstverhältnis besteht und es nicht der Pensionsversicherung unterliegt.
-* **§ 14d AVRAG bleibt für jede Eingabe offen (`ruhegenussfaehig_nie_nein`, `ruhegenussfaehig_offen_gdw`):** Für keine der fünf Karenzarten (§ 14d AVRAG ist die Pflegeteilzeit) ergibt § 30 Abs 1 Satz 2 im Modell ein `nein`; das Modell liest nur die Karenzart, nicht die Voraussetzung des Satzes 1; `offen` steht genau bei § 14d. Das ist die Lesart des Schweigens (kein Umkehrschluss): Der Text nennt § 14d nicht, ordnet für ihn aber auch nichts an.
+* **§ 14d AVRAG bleibt für jede Eingabe offen (`ruhegenussfaehig_nie_nein`, `ruhegenussfaehig_offen_gdw`, beide ausgewiesen):** Für keine der fünf Karenzarten (§ 14d AVRAG ist die Pflegeteilzeit) ergibt § 30 Abs 1 Satz 2 im Modell ein `nein`; das Modell liest nur die Karenzart, nicht die Voraussetzung des Satzes 1; `offen` steht genau bei § 14d. Das ist die Lesart des Schweigens (kein Umkehrschluss): Der Text nennt § 14d nicht, ordnet für ihn aber auch nichts an.
 * **Beiträge wachsen mit Grundlage und Satz (`beitrag_mono`, `bundGesamt_mono`, beide nur Monotonie der Multiplikation, ausgewiesen):** Eine höhere Beitragsgrundlage oder ein höherer Satz führt nie zu einem niedrigeren Beitrag; ebenso die Summe der Beiträge von Kranken- und Pensionsversicherung, wenn Richtsatz, Betrag nach § 44 Abs 1 Z 18 ASVG oder einer der Sätze steigt (Sätze und Beträge sind Eingaben, die anderen Gesetze bestimmen sie).
 * **Die Rundung ist offen (`abrunden_summe_untergrenze`, `abrunden_summe_obergrenze`, `bundGesamt_abrunden`, `rundungsabstand_erreicht`):** §§ 29 und 30 AlVG nennen keine Rundung, das Modell rechnet mit Brüchen (Nenner 100). Rundet man auf ganze Cent ab, liegt die Summe der einzeln abgerundeten Beiträge von Kranken- und Pensionsversicherung (je mit eigenem Satz) nie über dem abgerundeten Gesamtbeitrag und höchstens einen Cent darunter; der Abstand von einem Cent kommt vor (Beispiel `rundungsabstand_erreicht`). Wo der Bund rundet, ist daher eine **Lesart**, die bis zu einem Cent je Fall ausmacht (je Versicherungszweig oder einmal über beide).
 
@@ -33,7 +33,7 @@ Keine eigene Abfrage; die Abfrage des Grundmoduls (Normen „AlVG §29“ und �
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 29, 30 AlVG, Allaussagen | `ruhegenussfaehig_nie_nein`, `abrunden_summe_untergrenze`, `rundungsabstand_erreicht`
+-- Modultabelle: §§ 29, 30 AlVG, Allaussagen | `abrunden_summe_untergrenze`, `abrunden_summe_obergrenze`, `rundungsabstand_erreicht`
 
 namespace AustrianLawLean.AlVG.PflegekarenzversicherungAllaussagen
 
@@ -76,7 +76,7 @@ example :
 
 /-! ## § 30 Abs 1 Satz 2: Ruhegenussfähigkeit für jede Karenzart -/
 
-/-- Für keine Karenzart (Voraussetzung des Satzes 1 nicht gelesen) ergibt § 30 Abs 1 Satz 2 im Modell `nein`: Die fünf Arten sind `ja` oder `offen`. Lesart des Schweigens: Der Text nennt § 14d AVRAG nicht
+/-- Ausgewiesen (Entfaltung der Definition). Für keine Karenzart (Voraussetzung des Satzes 1 nicht gelesen) ergibt § 30 Abs 1 Satz 2 im Modell `nein`: Die fünf Arten sind `ja` oder `offen`. Lesart des Schweigens: Der Text nennt § 14d AVRAG nicht
     und ordnet für ihn weder an noch schließt er aus. -/
 theorem ruhegenussfaehig_nie_nein (a : Avrag) : ruhegenussfaehig a ≠ .nein := by
   cases a <;> decide

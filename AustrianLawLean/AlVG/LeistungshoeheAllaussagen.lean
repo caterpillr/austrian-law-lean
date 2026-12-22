@@ -54,7 +54,7 @@ Wie in `AlVG.Leistungshoehe`; dieses Modul fügt keine Stelle hinzu.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 20, 21a AlVG (Allaussagen) | `schulungszuschlag_lesarten_gdw`, `schulungszuschlag_dreifach_bei_ueberschreitung`, `valorisieren_rundung`, `anrechnungTag_null_gdw`
+-- Modultabelle: §§ 20, 21a AlVG (Allaussagen) | `schulungszuschlag_lesarten_gdw`, `schulungszuschlag_dreifach_bei_ueberschreitung`, `schulungszuschlag_antiton_alg`, `valorisieren_rundung`
 
 namespace AustrianLawLean.AlVG.LeistungshoeheAllaussagen
 
@@ -64,7 +64,7 @@ open AustrianLawLean.AlVG.Leistungshoehe
 
 /-! ## Schulungszuschlag (§ 20 Abs 6 Satz 1 bis 5) -/
 
-/-- Satz 4: Deckt der Träger der Einrichtung die Mehrkosten durch einen Zuschuss, gebührt kein Schulungszuschlag, für alle Eingaben und beide Lesarten.
+/-- Ausgewiesen (Entfaltung der Definition). Satz 4: Deckt der Träger der Einrichtung die Mehrkosten durch einen Zuschuss, gebührt kein Schulungszuschlag, für alle Eingaben und beide Lesarten.
     @key art2p20/abs6/satz4 -/
 theorem schulungszuschlag_traeger_null (l : GrenzLesart) (z g a : Nat) (s : Dauerstufe) (b : Bool) :
     schulungszuschlag l z g a s true b = 0 := by
@@ -219,7 +219,7 @@ theorem familienzuschlagKind_nein_schlaegt_offen (k : Bool) (w : Wertung) (f : B
     (w = .nein → familienzuschlagKind k w f = .nein) := by
   cases k <;> cases f <;> cases w <;> simp [familienzuschlagKind, Wertung.und, Wertung.ofBool]
 
-/-- Kinder (Abs 2): Ein `ja` setzt alle drei Voraussetzungen voraus. -/
+/-- Ausgewiesen (Entfaltung der Definition). Kinder (Abs 2): Ein `ja` setzt alle drei Voraussetzungen voraus. -/
 theorem familienzuschlagKind_ja_nur_wenn (k : Bool) (w : Wertung) (f : Bool) :
     familienzuschlagKind k w f = .ja → k = true ∧ w = .ja ∧ f = true := by
   cases k <;> cases f <;> cases w <;> simp [familienzuschlagKind, Wertung.und, Wertung.ofBool]
@@ -239,7 +239,7 @@ theorem familienzuschlagPartner_nein_schlaegt_offen (e g : Nat) (w : Wertung) (n
   · subst h
     by_cases h1 : e ≤ g <;> simp [familienzuschlagPartner, Wertung.und, Wertung.ofBool, h1]
 
-/-- Partner (Abs 3, 5): Ein `ja` setzt alle drei Voraussetzungen voraus: Einkommen höchstens an der Grenze, wesentlicher Beitrag, mindestens ein Zuschlag nach Abs 2. -/
+/-- Ausgewiesen (Entfaltung der Definition). Partner (Abs 3, 5): Ein `ja` setzt alle drei Voraussetzungen voraus: Einkommen höchstens an der Grenze, wesentlicher Beitrag, mindestens ein Zuschlag nach Abs 2. -/
 theorem familienzuschlagPartner_ja_nur_wenn (e g : Nat) (w : Wertung) (n : Nat) :
     familienzuschlagPartner e g w n = .ja → e ≤ g ∧ w = .ja ∧ 1 ≤ n := by
   by_cases h1 : e ≤ g <;> by_cases h2 : 1 ≤ n <;> cases w <;>
@@ -263,7 +263,7 @@ theorem nettoeinkommen_anti_steuern (a s s' v : Nat) (h : s ≤ s') : nettoeinko
   simp only [nettoeinkommen]
   omega
 
-/-- Abs 3: Der Zähler des täglichen Anrechnungsbetrags ist genau dann null, wenn das Nettoeinkommen die Geringfügigkeitsgrenze nicht übersteigt. -/
+/-- Ausgewiesen (Entfaltung der Definition). Abs 3: Der Zähler des täglichen Anrechnungsbetrags ist genau dann null, wenn das Nettoeinkommen die Geringfügigkeitsgrenze nicht übersteigt. -/
 theorem anrechnungTag_null_gdw (n g j m : Nat) :
     (anrechnungTag n g j m).1 = 0 ↔ n ≤ g := by
   simp only [anrechnungTag]
@@ -288,7 +288,7 @@ theorem anrechnungTag_nenner_mindestens (n g j m : Nat) (h1 : 1 ≤ m) (h2 : m �
   rcases hm with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
     simp [anrechnungTag, Datum.tageImMonat] <;> split <;> omega
 
-/-- Bei gleichem Nettoeinkommen ist die Tagesanrechnung in einem Monat mit mehr Tagen nie höher (antiton in der Zahl der Tage; als Bruch verglichen:
+/-- Ausgewiesen (Entfaltung der Definition). Bei gleichem Nettoeinkommen ist die Tagesanrechnung in einem Monat mit mehr Tagen nie höher (antiton in der Zahl der Tage; als Bruch verglichen:
     `Zähler · Nenner ≤ Zähler · Nenner'` für `Nenner ≤ Nenner'`). Für Monate 1 bis 12 sinnvoll; bei ungültigen Monaten ist der Nenner null und die Aussage nichtssagend. -/
 theorem anrechnungTag_tage_antiton (n g j m j' m' : Nat)
     (h : Datum.tageImMonat j m ≤ Datum.tageImMonat j' m') :
@@ -323,7 +323,7 @@ theorem nach_anrechnung_anti_netto (alg n n' g j m : Nat) (h : n ≤ n') :
   simp only [tagesbetragNachAnrechnung, anrechnungTag] at this ⊢
   omega
 
-/-- Abs 1 Satz 2: ‚Vorübergehend‘ ist nach unten abgeschlossen: Was bei `t` Tagen vorübergehend ist, ist es bei weniger Tagen auch (Zählung: vier Wochen = 28 Tage, Lesart; das Modell stellt ‚vereinbart‘ (Beschäftigung) und ‚ausgeübt‘ (selbständig) nur durch die Zahl der Tage dar). -/
+/-- Ausgewiesen (Entfaltung der Definition). Abs 1 Satz 2: ‚Vorübergehend‘ ist nach unten abgeschlossen: Was bei `t` Tagen vorübergehend ist, ist es bei weniger Tagen auch (Zählung: vier Wochen = 28 Tage, Lesart; das Modell stellt ‚vereinbart‘ (Beschäftigung) und ‚ausgeübt‘ (selbständig) nur durch die Zahl der Tage dar). -/
 theorem vorUebergehend_abwaerts (t t' : Nat) (h : t' ≤ t) (hv : vorUebergehend t = true) : vorUebergehend t' = true := by
   simp only [vorUebergehend, decide_eq_true_eq] at hv ⊢
   omega

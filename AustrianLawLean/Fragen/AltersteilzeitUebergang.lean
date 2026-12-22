@@ -17,7 +17,7 @@ open AustrianLawLean.AlVG.Altersteilzeit82Allaussagen
 /-- **Frage:** Unsere Altersteilzeitvereinbarung wurde irgendwann zwischen dem 1. April und dem 31. Dezember 2003 wirksam. Ist das für die Übergangsregel in § 82 Abs 1 AlVG
 (Altersteilzeitgeld trotz höherem Pensionsalter) gleichgültig, an welchem Tag genau?
 **Antwort:** Ja. **Annahme:** Der Arbeitgeber hat Anspruch nach § 27 in der Fassung BGBl. I Nr. 92/2000, die Person kann wegen des höheren Mindestalters nicht mit dem Ende der Laufzeit in
-Pension gehen und die übrigen Voraussetzungen sind erfüllt. Im Modell gilt Abs 1 dann für jeden gültigen Tag des Wirksamwerdens im Fenster (`abs1_fenster_alle_tage`), zum Beispiel
+Pension gehen, die Vereinbarung wird verlängert und die übrigen Voraussetzungen sind erfüllt (das Modell führt beides als eine Eingabe). Im Modell gilt Abs 1 dann für jeden gültigen Tag des Wirksamwerdens im Fenster (`abs1_fenster_alle_tage`), zum Beispiel
 den 1. 4. 2003 und den 31. 12. 2003; der 31. 3. 2003 und der 1. 1. 2004 liegen außerhalb. -/
 theorem frage_abs1_fenster :
     (∀ w : Datum, 1 ≤ w.monat → 1 ≤ w.tag → w.tag ≤ 31 → w.jahr = 2003 → 4 ≤ w.monat → abs1Anwendbar w true true true = some true) ∧

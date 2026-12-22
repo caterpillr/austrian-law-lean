@@ -15,7 +15,7 @@ open AustrianLawLean.AlVG.LeistungshoeheAllaussagen
 /-- **Frage:** Ich besuche eine Schulung des Arbeitsmarktservice, die zwölf Monate dauert; mein Arbeitslosengeld plus der dreifache Schulungszuschlag würde den Grenzbetrag
 von 46,67 € übersteigen. Bekomme ich trotzdem den dreifachen Schulungszuschlag?
 **Antwort:** Ja, nach der im Modell gewählten Lesart des Satzbaus. Der Text nennt den Grenzbetrag nur im Satz über das Fünffache (§ 20 Abs 6 Satz 3), nicht beim Dreifachen
-(Satz 2); er sagt nicht ausdrücklich, ob die Grenze auch das Dreifache kappt, und eine Entscheidung dazu ist nicht gefunden. Im Modell bleibt es dann in beiden Lesarten der Grenze
+(Satz 2); er sagt nicht ausdrücklich, ob die Grenze auch das Dreifache kappt, und in der Abfrage der Justiz ist keine Entscheidung dazu gefunden (VwGH und VfGH nicht abgefragt). Im Modell bleibt es dann in beiden Lesarten der Grenze
 beim Dreifachen. Beispiele: 44,00 € Arbeitslosengeld und 2,27 € Zuschlag ergeben 6,81 € täglich (zusammen 50,81 €); bei 48,00 € Arbeitslosengeld (über der Grenze) ebenso.
 (Annahme: kein Zuschuss des Trägers oder anderer Stellen.) -/
 theorem frage_ueber_grenze :
@@ -41,8 +41,8 @@ theorem frage_hoeheres_alg :
 
 /-- **Frage:** Ich habe als Arbeitsloser zwei Wochen lang bei einem Event gearbeitet und netto 450 € verdient. Wird mein Arbeitslosengeld im Monat gekürzt?
 **Antwort:** Nein, soweit es um die Anrechnung nach § 21a geht und das Nettoeinkommen die Geringfügigkeitsgrenze (Eingabe, § 5 Abs 2 ASVG) nicht übersteigt; andere Vorschriften des AlVG sind nicht modelliert. Im Modell ist die Anrechnung nach § 21a Abs 3 (der Zähler der Tagesanrechnung) für jedes Nettoeinkommen bis zur Grenze null, und
-das tägliche Arbeitslosengeld bleibt unverändert (Annahme: die Beschäftigung war für weniger als vier Wochen vereinbart; die Geringfügigkeitsgrenze ist hier mit 551,10 €
-ein Beispielwert, nicht die geltende Grenze, die nicht im AlVG steht). Darüber werden 90 vH des übersteigenden Betrags, geteilt durch die Tage des Monats, angerechnet. -/
+das tägliche Arbeitslosengeld bleibt unverändert (Annahme: die Beschäftigung war für weniger als vier Wochen vereinbart; als Geringfügigkeitsgrenze dient der Wert 2026 von 551,10 €
+(`ASVG.Pflichtversicherung.grenze2026`; er steht nicht im AlVG)). Darüber werden 90 vH des übersteigenden Betrags, geteilt durch die Tage des Monats, angerechnet. -/
 theorem frage_nebenverdienst_unter_grenze :
     (∀ (alg n g j m : Nat), n ≤ g →
       (tagesbetragNachAnrechnung alg (anrechnungTag n g j m)).1 =

@@ -22,14 +22,14 @@ Was bewiesen ist (alle Sätze mit Allquantor, Beispiele mit konkreten Zahlen ste
   `beitragssatz_vor_2005`, `beitragssatz_ab_2008`, `beitrag_mono_leistung`, `beitrag_anti_zusatzbetrag`, `beitrag_null_nur_zusatzbetrag`, `beitrag_ab_2008_linear`.
 * **Krankengeld** (§ 41 Abs 1 Satz 1): `krankengeld_hoechstens_bezug`, `krankengeld_gdw_basis`, `krankengeld_basis_gleich`, `krankengeld_pensionsvorschuss`, `krankengeld_z3_unerheblich` (die Beantragung nach § 23 Abs 1 Z 2
   wirkt nur beim Pensionsvorschuss).
-* **Wochengeld** (§ 41 Abs 1 Satz 2 und 3): `wochengeld_allgemein` und `wochengeld_asvg_sonst_unerheblich`,
+* **Wochengeld** (§ 41 Abs 1 Satz 2 und 3): `wochengeld_allgemein` und `wochengeld_asvg_sonst_unerheblich` (nur Rechnung nach Satz 2),
   `wochengeld_nh_untere_schranken`, `wochengeld_nh_gdw` (die Vergleichsrechnung bringt genau dann nichts, wenn der Arbeitsverdienst hundertfach höchstens das 1,8-fache der Notstandshilfe
   hundertfach ist), `wochengeld_nh_mono`, `wochengeld_nh_mono_notstandshilfe`, `arbeitsverdienst_kbg_hoechstens`, `arbeitsverdienst_ohne_zusatzbetrag`.
 * **Einmalzahlungen** (§ 41 Abs 5 und 6): `tageImFenster_hoechstens`, `tageImFenster_mono_bis`, `tageImFenster_mono_von`, `einmalzahlung_jaenner_mono_bis`,
   `einmalzahlung_jaenner_staffel_gdw`, `einmalzahlung_jaenner_ohne_anschluss`, `einmalzahlung_dezember_gdw`, `einmalzahlung_dezember_mono_bis`.
 * **Abgeltung der Schutzfrist** (§ 43a Abs 1): `abgeltung_additiv`, `faelligkeit_letzter_februartag`, `rechtzeitig_nach_februar_nie`, `rechtzeitig_bis_februar` (beide in der Lesart des Grundmoduls: kein Verschieben der Frist auf einen Werktag, denn es ist ein Zahlungstermin zwischen Rechtsträgern).
 
-**Welche Sätze nur die Definition entfalten (ausgewiesen):** `abgeltungstage_null_gdw`, `einmalzahlung_jaenner_staffel_gdw`, `einmalzahlung_dezember_gdw`, `krankengeld_basis_gleich`, `wochengeld_allgemein`, `beitrag_ab_2008_linear` und `abgeltung_additiv` sagen für alle Eingaben, was die Definition ohnehin festlegt; sie halten die Rechenregel gegen Verschiebungen fest. Aussagekräftig im Sinn einer Eigenschaft sind die Monotonie-, Schranken- und Nicht-Monotonie-Sätze.
+**Welche Sätze nur die Definition entfalten (ausgewiesen):** `abgeltungstage_null_gdw`, `einmalzahlung_jaenner_staffel_gdw`, `einmalzahlung_dezember_gdw`, `krankengeld_basis_gleich`, `wochengeld_allgemein`, `wochengeld_asvg_sonst_unerheblich`, `beitrag_ab_2008_linear` und `abgeltung_additiv` sagen für alle Eingaben, was die Definition ohnehin festlegt; sie halten die Rechenregel gegen Verschiebungen fest. Aussagekräftig im Sinn einer Eigenschaft sind die Monotonie-, Schranken- und Nicht-Monotonie-Sätze.
 
 **Lesarten und Annahmen des Grundmoduls bleiben:** Die Zählung der Bezugstage in den Fenstern (Bezugstage, nicht Kalendertage) und die Abrundung der
 Monatsabgeltung (bei Aufrundung wäre der Ausgleich negativ) und das Nicht-Verschieben der Fälligkeit sind Lesarten des Grundmoduls (Dateikopf dort), keine Aussage des Gesetzestextes. Die Sätze über das Wochengeld gelten für die dort
@@ -162,7 +162,7 @@ theorem beitrag_null_nur_zusatzbetrag (l z jahr : Nat) (h : l ≤ z) : krankenve
   unfold krankenversicherungsbeitrag
   simp [Nat.sub_eq_zero_of_le h]
 
-/-- **Satz (ab 2008 linear):** Ab 2008 beträgt der Beitrag stets die Leistung ohne Zusatzbetrag mal 765. -/
+/-- Ausgewiesen (Entfaltung der Definition). **Satz (ab 2008 linear):** Ab 2008 beträgt der Beitrag stets die Leistung ohne Zusatzbetrag mal 765. -/
 theorem beitrag_ab_2008_linear (l z jahr : Nat) (h : 2008 ≤ jahr) : krankenversicherungsbeitrag l z jahr = (l - z) * 765 := by
   unfold krankenversicherungsbeitrag
   rw [beitragssatz_ab_2008 jahr h]
@@ -206,13 +206,13 @@ example : krankengeld .pensionsvorschuss true 5000 0 = some 5000 ∧ krankengeld
 
 /-! ## § 41 Abs 1 Satz 2 und 3: Wochengeld -/
 
-/-- **Satz (allgemeine Regel):** Außer bei Weiterbildungsgeld und Bildungsteilzeitgeld ist das Wochengeld der um 80 vH erhöhte Leistungsbezug (hundertfach: mal 180),
-    gleich, was an Beträgen aus dem ASVG vorliegt. -/
+/-- Ausgewiesen (Entfaltung der Definition). **Satz (allgemeine Regel):** Außer bei Weiterbildungsgeld und Bildungsteilzeitgeld ergibt die Rechnung nach § 41 Abs 1 Satz 2 (`wochengeld`) den um 80 vH erhöhten Leistungsbezug (hundertfach: mal 180),
+    gleich, was an Beträgen aus dem ASVG vorliegt. Die Vergleichsrechnung des Satzes 3 für die Notstandshilfe, bei der der Arbeitsverdienst zählt, steht in `wochengeldNotstandshilfe`, nicht hier. -/
 theorem wochengeld_allgemein (z : Leistung) (h1 : z ≠ .weiterbildungsgeld) (h2 : z ≠ .bildungsteilzeitgeld) (l : Nat) (a : Option Nat) :
     wochengeld z l a = l * 180 := by
   cases z <;> simp_all [wochengeld]
 
-/-- **Satz (ASVG-Betrag sonst unerheblich):** Außer bei Weiterbildungsgeld und Bildungsteilzeitgeld ist der Betrag aus dem Arbeitsverdienst unerheblich (dass er dort wirkt, zeigt das Beispiel am Ende des Abschnitts). -/
+/-- Ausgewiesen (Entfaltung der Definition). **Satz (ASVG-Betrag sonst unerheblich):** Außer bei Weiterbildungsgeld und Bildungsteilzeitgeld ist der Betrag aus dem Arbeitsverdienst in der Rechnung nach Satz 2 (`wochengeld`) unerheblich (dass er dort wirkt, zeigt das Beispiel am Ende des Abschnitts; für die Notstandshilfe gilt zusätzlich Satz 3, `wochengeldNotstandshilfe`). -/
 theorem wochengeld_asvg_sonst_unerheblich (z : Leistung) (h1 : z ≠ .weiterbildungsgeld) (h2 : z ≠ .bildungsteilzeitgeld) (l : Nat) (a b : Option Nat) :
     wochengeld z l a = wochengeld z l b := by
   rw [wochengeld_allgemein z h1 h2, wochengeld_allgemein z h1 h2]
@@ -335,7 +335,7 @@ example : tageImFenster ⟨2020, 9, 1⟩ ⟨2020, 11, 30⟩ ⟨2020, 9, 1⟩ ⟨
 
 /-! ## § 43a Abs 1: Abgeltung der Schutzfrist -/
 
-/-- **Satz (Additivität der Tage):** Der Betrag zu den Tagen nach § 122 Abs 2 Z 2 lit b ASVG und nach § 40 Abs 3 ist die Summe der Beträge zu den beiden Tagezahlen
+/-- Ausgewiesen (Entfaltung der Definition). **Satz (Additivität der Tage):** Der Betrag zu den Tagen nach § 122 Abs 2 Z 2 lit b ASVG und nach § 40 Abs 3 ist die Summe der Beträge zu den beiden Tagezahlen
     (bei gleicher Beitragsgrundlage und gleichem Beitragssatz). -/
 theorem abgeltung_additiv (t1 t2 grundlage satz : Nat) :
     abgeltungBetrag (abgeltungsTage t1 t2) grundlage satz = abgeltungBetrag t1 grundlage satz + abgeltungBetrag t2 grundlage satz := by
