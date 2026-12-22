@@ -37,7 +37,7 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "W-FWG §5" --gericht Vwgh` (0
   vollendet und das 51. noch nicht vollendet hat. Das ist eine **Lesart** von „Höchstalter von 50 Jahren“: Der Wortlaut sagt nicht,
   ob am Tag des 50. Geburtstags oder bis zum Vortag des 51. Geburtstags aufgenommen werden darf; `hoechstalter_lesarten` zeigt den
   Unterschied am 50. Geburtstag.
-* **Siebzehnjährige brauchen immer die Zustimmung (`siebzehnjaehrige_brauchen_zustimmung`):** Das Mindestalter 17 liegt unter der
+* **Siebzehnjährige brauchen immer die Zustimmung (`minderjaehrige_brauchen_zustimmung`):** Das Mindestalter 17 liegt unter der
   Volljährigkeit (18); jede Person im Alter von 17 Jahren ist minderjährig, ihre Aufnahme ohne Zustimmung der gesetzlichen Vertretung ist ausgeschlossen.
 * **Feststehend schlägt offen (`verurteilung_schlaegt_offen`, `aufnahme_monoton`):** Steht eine Verurteilung nach § 5 Abs 4 Satz 2 fest,
   ist die Aufnahme „nein“, auch wenn Eignung und Leumund noch offen sind; sonst bleibt das Ergebnis offen, solange eine der beiden
@@ -53,10 +53,12 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "W-FWG §5" --gericht Vwgh` (0
   (Vorgesetzte, Pflichten, Rechte), § 12 Abs 1 und 2 (ehrenvolle Entlassung), § 13 (Auflassung), § 17 (Zuständigkeiten).
 * Was „guter Leumund“ und „körperliche und geistige Eignung“ im Einzelnen verlangen (Wertungen, hier Parameter); die Verfahren der Aufnahme und des Ausschlusses.
 * Der Dreiervorschlag und die Mehrheit bei der Bestellung der Kommandantinnen und Kommandanten (§ 8 Abs 2 Satz 1).
-* Fristenlauf mit Sonn- und Feiertagen (Fristende, Verlängerung nach dem AVG).
+* Fristenlauf mit Sonn- und Feiertagen beim Austritt (ein Wirksamkeitstermin, keine Frist für eine Handlung).
+* Die Gesamtfassung des W-FWG (Stand 13. Dezember 2026) enthält keine Übergangsbestimmungen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
+-- Modultabelle: §§ 5, 8, 12 W-FWG | `minderjaehrige_brauchen_zustimmung`, `verurteilung_schlaegt_offen`, `aufnahme_monoton`
 
 namespace AustrianLawLean.WrFwG.Mitglieder
 
@@ -109,7 +111,7 @@ def aufnahme (b : Bewerber) (stichtag : Datum) : Wertung :=
         (Wertung.und (Wertung.ofBool (zustimmungErfuellt b stichtag))
           (Wertung.und b.eignung b.leumund))))
 
-/-- Befund: Das Alterfenster ist genau 17 vollendet und 51 nicht vollendet. -/
+/-- Ausgewiesen (entfaltet die Definition): Das Alterfenster ist genau 17 vollendet und 51 nicht vollendet. -/
 theorem aufnahmealter_fenster (geburt stichtag : Datum) :
     aufnahmealterErfuellt geburt stichtag = true ↔
       (Datum.vollendetAmAnfang geburt stichtag 17 = true ∧ Datum.vollendetAmAnfang geburt stichtag 51 = false) := by
@@ -136,10 +138,10 @@ theorem und_nein_links (x : Wertung) : Wertung.und Wertung.nein x = Wertung.nein
 theorem und_nein_rechts (x : Wertung) : Wertung.und x Wertung.nein = Wertung.nein := by
   cases x <;> rfl
 
-/-- Befund: Wer das 17., aber noch nicht das 18. Lebensjahr vollendet hat, darf nur mit Zustimmung der gesetzlichen Vertretung
+/-- Befund: Wer das 18. Lebensjahr noch nicht vollendet hat (also auch mit 17, dem Mindestalter), darf nur mit Zustimmung der gesetzlichen Vertretung
     aufgenommen werden: ohne Zustimmung ist das Ergebnis „nein“, gleich wie Eignung und Leumund ausfallen. -/
-theorem siebzehnjaehrige_brauchen_zustimmung (b : Bewerber) (stichtag : Datum)
-    (_h17 : Datum.vollendetAmAnfang b.geburt stichtag 17 = true) (h18 : Datum.vollendetAmAnfang b.geburt stichtag 18 = false)
+theorem minderjaehrige_brauchen_zustimmung (b : Bewerber) (stichtag : Datum)
+    (h18 : Datum.vollendetAmAnfang b.geburt stichtag 18 = false)
     (hz : b.zustimmungVertretung = false) : aufnahme b stichtag = Wertung.nein := by
   have hz' : zustimmungErfuellt b stichtag = false := by
     simp [zustimmungErfuellt, volljaehrig, h18, hz]
@@ -184,7 +186,7 @@ theorem siebzehn_mit_und_ohne_zustimmung :
     der Austritt wirkt am Tag, der 28 Tage nach dem Einlangen liegt. -/
 def austrittWirksam (einlangen : Datum) : Datum := Datum.plusTage einlangen 28
 
-/-- Befund: Der Austritt wirkt am selben Wochentag vier Wochen später. -/
+/-- Ausgewiesen (entfaltet die Definition): Der Austritt wirkt am selben Wochentag vier Wochen später. -/
 theorem austritt_28_tage (einlangen : Datum) :
     Datum.toTag (austrittWirksam einlangen) = Datum.toTag einlangen + 28 := by
   unfold austrittWirksam

@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Lebensalter
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Tiroler Landes-Feuerwehrgesetz 2001: Mindeststärke, Altersgrenzen, Wahl der Organe und Dauer ihres Amtes
@@ -49,10 +50,9 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "LFG 2001 §26" --gericht Vwgh
 
 * **Der aktive Dienst endet immer am 31. Dezember (`aktivdienst_jahresende`):** Wer das 65. Lebensjahr in einem Jahr vollendet, bleibt bis zum Ablauf dieses
   Jahres im aktiven Dienst, gleich an welchem Tag im Jahr sie oder er Geburtstag hat; alle in einem Jahr Geborenen scheiden am selben Tag aus.
-* **Das Amt endet mit dem früheren der beiden Enden (`amtsende_frueher`, `amtsende_beispiel`):** Ein Kommandant, der kurz vor der Altersgrenze gewählt wird, hat nicht die vollen
-  fünf Jahre, sondern endet mit dem Jahr des 65. Lebensjahres (§ 17 Abs 2 vor § 4 Abs 1). Die Dauer der Funktionsperiode ist dabei als Vortag des fünften Jahrestags gelesen
-  (**Lesart**).
-* **Mindeststärke (`mindeststaerke_monoton`):** Zwanzig Mitglieder genügen immer, zehn bis neunzehn nur bei entsprechender Ausrüstung (Wertung); weniger als zehn nie. „Mit doppelter
+* **Das Amt endet mit der Neuwahl, spätestens mit der Altersgrenze (`amtsende_frueher`, `amtsende_beispiel`):** Die fünf Jahre beenden es nicht, denn die Gewählten „bleiben bis zur Neuwahl im Amt“; ein Kommandant kurz vor der Altersgrenze
+  scheidet mit dem Jahr des 65. Lebensjahres aus (§ 17 Abs 2).
+* **Mindeststärke (`mindeststaerke_monoton`):** Zwanzig Mitglieder erfüllen sie immer, zehn bis neunzehn nur bei entsprechender Ausrüstung (Wertung); weniger als zehn nie. Das ist eine notwendige Bedingung der Bildung, nicht schon die Bildung. „Mit doppelter
   Besetzung“ ist als Verdoppelung der Löschgruppe von zehn auf zwanzig Mitglieder gelesen (**Lesart**).
 * **Pflichtfeuerwehr (`pflichtalter_grenzen`):** Das 60. Lebensjahr „überschritten“ hat nach der hier gewählten **Lesart**, wer den 60. Geburtstag hinter sich hat (ab dem Tag nach dem 60. Geburtstag);
   der Wortlaut nennt den Tag nicht, und für das Wort „überschritten“ fand sich keine Rechtsprechung.
@@ -63,11 +63,13 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "LFG 2001 §26" --gericht Vwgh
 
 * § 1 (Aufgaben), § 2 Abs 1, 3 bis 5, § 3 (Leitung), § 4 Abs 4 (Wahlvorschläge, Stichwahl), Abs 5 bis 7 (Bestätigung, Enthebung, Dienststellungen), § 4a (Feuerwehrausschuss),
   § 5 Abs 1, 2, 3 lit b bis e und 4, §§ 7 bis 16, 18 bis 22, § 24a, §§ 25, 27, 29 bis 31.
+* Die Gesamtfassung des LFG 2001 (Stand 13. Dezember 2026) enthält keine Übergangsbestimmungen.
 * Die Wählbarkeit zum Gemeinderat (Tiroler Gemeindewahlordnung 1994); was „hinlänglich vertraut“ heißt (hier Parameter).
 * Der Wortlaut der Reserve nach „Nähere Bestimmungen […] in der Satzung“ (§ 17 Abs 1 Satz 4).
 
 Keine Rechtsauskunft. Siehe README.
 -/
+-- Modultabelle: §§ 2, 4, 5, 6, 17 LFG 2001 | `aktivdienst_jahresende`, `amtsende_frueher`, `mindeststaerke_monoton`
 
 namespace AustrianLawLean.TirLFG.Mitglieder
 
@@ -76,16 +78,16 @@ open AustrianLawLean.Grundlagen.Wertung
 
 /-! ## § 2 Abs 2: Mindeststärke -/
 
-/-- § 2 Abs 2: Kann eine Freiwillige Feuerwehr mit `mitglieder` Mitgliedern gebildet werden? **Lesart:** „Mindeststärke von einer Löschgruppe (zehn
-    Mitglieder) mit doppelter Besetzung“ sind zwanzig Mitglieder; mit nur einer Löschgruppe (zehn bis neunzehn Mitglieder) geht es, „wenn durch entsprechende
+/-- § 2 Abs 2: Ist die Mindeststärke erfüllt, ohne die eine Freiwillige Feuerwehr nicht gebildet werden kann („kann nur gebildet werden, wenn“)? Ein `ja` heißt nur, dass diese notwendige Bedingung erfüllt ist, nicht, dass die Feuerwehr gebildet wird
+    (Abs 1 und 3). **Lesart:** „Mindeststärke von einer Löschgruppe (zehn Mitglieder) mit doppelter Besetzung“ sind zwanzig Mitglieder; mit nur einer Löschgruppe (zehn bis neunzehn Mitglieder) genügt es, „wenn durch entsprechende
     Ausrüstung […] die Erfüllung der Aufgaben nach § 1 Abs. 1 sichergestellt ist“ (Wertung `ausruestungSichert`). -/
-def bildungMoeglich (mitglieder : Nat) (ausruestungSichert : Wertung) : Wertung :=
+def mindeststaerkeErfuellt (mitglieder : Nat) (ausruestungSichert : Wertung) : Wertung :=
   if 20 ≤ mitglieder then .ja else if 10 ≤ mitglieder then ausruestungSichert else .nein
 
-/-- Befund: Mehr Mitglieder machen die Bildung nie weniger möglich, und die Ausrüstungswertung wirkt monoton. -/
+/-- Befund: Mehr Mitglieder erfüllen die Mindeststärke nie weniger, und die Ausrüstungswertung wirkt monoton. -/
 theorem mindeststaerke_monoton (m n : Nat) (w w' : Wertung) (hmn : m ≤ n) (hw : Wertung.Verfeinert w w') :
-    bildungMoeglich m w = .ja → bildungMoeglich n w' = .ja := by
-  unfold bildungMoeglich
+    mindeststaerkeErfuellt m w = .ja → mindeststaerkeErfuellt n w' = .ja := by
+  unfold mindeststaerkeErfuellt
   intro h
   by_cases h20 : 20 ≤ m
   · have : 20 ≤ n := by omega
@@ -102,9 +104,9 @@ theorem mindeststaerke_monoton (m n : Nat) (w w' : Wertung) (hmn : m ≤ n) (hw 
     · simp [h20, h10] at h
 
 /-- Beispiel (beide Seiten beider Grenzen): neunzehn Mitglieder mit gesicherter Ausrüstung genügen (`ja`), zwanzig immer; neun nie; zehn mit offener Ausrüstungswertung `offen`. -/
-theorem bildung_beispiele :
-    bildungMoeglich 19 .ja = .ja ∧ bildungMoeglich 19 .nein = .nein ∧ bildungMoeglich 20 .nein = .ja ∧
-    bildungMoeglich 9 .ja = .nein ∧ bildungMoeglich 10 .offen = .offen := by
+theorem mindeststaerke_beispiele :
+    mindeststaerkeErfuellt 19 .ja = .ja ∧ mindeststaerkeErfuellt 19 .nein = .nein ∧ mindeststaerkeErfuellt 20 .nein = .ja ∧
+    mindeststaerkeErfuellt 9 .ja = .nein ∧ mindeststaerkeErfuellt 10 .offen = .offen := by
   decide
 
 /-! ## § 6 Abs 1: Berufsfeuerwehr -/
@@ -193,11 +195,10 @@ theorem kommandant_dienstjahre :
     (KommandantKandidat.waehlbar ⟨true, true, 4, true⟩) = false ∧ (KommandantKandidat.waehlbar ⟨true, true, 5, true⟩) = true := by
   decide
 
-/-- § 4 Abs 1 Satz 1 und § 17 Abs 2: Letzter Tag des Amtes einer oder eines am `wahltag` Gewählten: das frühere von „fünf Jahren“ und Ende des Jahres des 65. Lebensjahres.
-    **Lesart:** Die fünf Jahre enden am Vortag des fünften Jahrestags der Wahl; „sie bleiben bis zur Neuwahl im Amt“ (Satz 2) bleibt unberücksichtigt, weil die Altersgrenze „jedenfalls“ gilt. -/
-def amtsende (geburt wahltag : Datum) : Datum :=
-  let periode := Datum.vortag (Datum.plusJahre wahltag 5)
-  if Datum.le periode (aktivdienstLetzterTag geburt) then periode else aktivdienstLetzterTag geburt
+/-- § 4 Abs 1 und § 17 Abs 2: Letzter Tag des Amtes. Gewählt wird auf fünf Jahre, die Gewählten „bleiben bis zur Neuwahl im Amt“ (Satz 2): Nicht der Ablauf der fünf Jahre beendet das Amt, sondern die Neuwahl (`neuwahl`), spätestens aber das Ende des Jahres
+    des 65. Lebensjahres („jedenfalls“). **Lesart:** Der Tag der Neuwahl ist der letzte Tag. Enthebung und vorzeitiges Ausscheiden (Abs 6 und 8) sind nicht modelliert. -/
+def amtsende (geburt neuwahl : Datum) : Datum :=
+  if Datum.le neuwahl (aktivdienstLetzterTag geburt) then neuwahl else aktivdienstLetzterTag geburt
 
 /-- Hilfssatz: Ist `a` nicht vor oder gleich `b`, dann ist `b` vor oder gleich `a` (Totalität der kalendarischen Ordnung). -/
 theorem le_total_datum (a b : Datum) (h : Datum.le a b = false) : Datum.le b a = true := by
@@ -206,43 +207,37 @@ theorem le_total_datum (a b : Datum) (h : Datum.le a b = false) : Datum.le b a =
     decide_eq_true_eq, beq_eq_false_iff_ne, ne_eq] at h ⊢
   omega
 
-/-- Befund: Das Amt endet nie nach der Altersgrenze und nie nach der Funktionsperiode (beides ist bewiesen), und es endet genau mit dem früheren der beiden Tage. -/
-theorem amtsende_frueher (geburt wahltag : Datum) :
-    Datum.le (amtsende geburt wahltag) (aktivdienstLetzterTag geburt) = true ∧
-    Datum.le (amtsende geburt wahltag) (Datum.vortag (Datum.plusJahre wahltag 5)) = true ∧
-    (amtsende geburt wahltag = Datum.vortag (Datum.plusJahre wahltag 5) ∨ amtsende geburt wahltag = aktivdienstLetzterTag geburt) := by
+/-- Befund: Das Amt endet nie nach der Altersgrenze und nie nach der Neuwahl, und zwar genau mit dem früheren der beiden Tage. -/
+theorem amtsende_frueher (geburt neuwahl : Datum) :
+    Datum.le (amtsende geburt neuwahl) (aktivdienstLetzterTag geburt) = true ∧ Datum.le (amtsende geburt neuwahl) neuwahl = true ∧
+    (amtsende geburt neuwahl = neuwahl ∨ amtsende geburt neuwahl = aktivdienstLetzterTag geburt) := by
   unfold amtsende
-  dsimp only
   split
   · rename_i h
-    refine ⟨h, ?_, Or.inl rfl⟩
-    unfold Datum.le
-    simp
+    exact ⟨h, by unfold Datum.le; simp, Or.inl rfl⟩
   · rename_i h
-    have hf : Datum.le (Datum.vortag (Datum.plusJahre wahltag 5)) (aktivdienstLetzterTag geburt) = false := by
-      revert h; cases Datum.le (Datum.vortag (Datum.plusJahre wahltag 5)) (aktivdienstLetzterTag geburt) <;> simp
-    refine ⟨?_, le_total_datum _ _ hf, Or.inr rfl⟩
-    unfold Datum.le
-    simp
+    have hf : Datum.le neuwahl (aktivdienstLetzterTag geburt) = false := by
+      revert h; cases Datum.le neuwahl (aktivdienstLetzterTag geburt) <;> simp
+    exact ⟨by unfold Datum.le; simp, le_total_datum _ _ hf, Or.inr rfl⟩
 
-/-- Beispiel: Wer 1962 geboren ist und am 1. März 2026 gewählt wird, scheidet nach dem Altersgrenze-Ende am 31. Dezember 2027 aus dem Amt (und nicht erst am
-    28. Februar 2031); wer 1980 geboren ist, am 28. Februar 2031. -/
+/-- Beispiel: Wer 1962 geboren ist, scheidet am 31. Dezember 2027 aus dem Amt, auch wenn erst 2031 neu gewählt wird; wer 1980 geboren ist, bleibt auch nach Ablauf der fünf Jahre (hier bis zur Neuwahl am 20. April 2031) im Amt. -/
 theorem amtsende_beispiel :
-    amtsende ⟨1962, 6, 1⟩ ⟨2026, 3, 1⟩ = ⟨2027, 12, 31⟩ ∧ amtsende ⟨1980, 6, 1⟩ ⟨2026, 3, 1⟩ = ⟨2031, 2, 28⟩ := by
-  unfold amtsende
+    amtsende ⟨1962, 6, 1⟩ ⟨2031, 4, 20⟩ = ⟨2027, 12, 31⟩ ∧ amtsende ⟨1980, 6, 1⟩ ⟨2031, 4, 20⟩ = ⟨2031, 4, 20⟩ := by
   constructor <;> decide +kernel
 
-/-- § 4 Abs 8: Spätester Tag der Neuwahl nach vorzeitigem Ausscheiden aus einem anderen als dem in Abs 6 genannten Grund: drei Monate. -/
-def neuwahlSpaetestens (ausscheiden : Datum) : Datum := Datum.plusMonate ausscheiden 3
+/-- § 4 Abs 8: Ist die Neuwahl nach vorzeitigem Ausscheiden (anderer Grund als Abs 6) am `tag` rechtzeitig („innerhalb von drei Monaten“)? Ob ein Ende an einem freien Tag rückt, ist offen. -/
+def neuwahlRechtzeitig (ausscheiden tag : Datum) : Wertung :=
+  Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate ausscheiden 3) tag
 
-/-- § 4 Abs 6 Satz 4: Spätester Tag der Einberufung der Hauptversammlung nach Rechtskraft des Enthebungsbescheides: vier Wochen (28 Tage). -/
-def einberufungSpaetestens (rechtskraft : Datum) : Datum := Datum.plusTage rechtskraft 28
+/-- § 4 Abs 6 Satz 4: Ist die Einberufung der Hauptversammlung am `tag` rechtzeitig („binnen vier Wochen“ nach Rechtskraft des Enthebungsbescheides)? Verschiebung offen wie oben. -/
+def einberufungRechtzeitig (rechtskraft tag : Datum) : Wertung :=
+  Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusTage rechtskraft 28) tag
 
-/-- Beispiel: Scheidet der Kommandant am 30. November 2026 aus, ist die Neuwahl spätestens am 28. Februar 2027 durchzuführen (Klemmregel); bei Rechtskraft der Enthebung am
-    1. Februar 2026 ist die Hauptversammlung spätestens am 1. März 2026 einzuberufen. -/
+/-- Beispiel (beide Seiten, mit Fristende am Wochenende): Scheidet der Kommandant am 30. November 2026 aus, ist die Neuwahl rechnerisch bis 28. Februar 2027 (Sonntag) durchzuführen: am 1. März 2027 `offen`, am 2. März verspätet. Bei Rechtskraft am 2. Februar 2026 ist die
+    Einberufung am 2. März noch, am 3. März nicht mehr rechtzeitig. -/
 theorem neuwahl_beispiele :
-    neuwahlSpaetestens ⟨2026, 11, 30⟩ = ⟨2027, 2, 28⟩ ∧ einberufungSpaetestens ⟨2026, 2, 1⟩ = ⟨2026, 3, 1⟩ := by
-  unfold neuwahlSpaetestens einberufungSpaetestens
-  constructor <;> decide +kernel
+    neuwahlRechtzeitig ⟨2026, 11, 30⟩ ⟨2027, 2, 28⟩ = .ja ∧ neuwahlRechtzeitig ⟨2026, 11, 30⟩ ⟨2027, 3, 1⟩ = .offen ∧ neuwahlRechtzeitig ⟨2026, 11, 30⟩ ⟨2027, 3, 2⟩ = .nein ∧
+    einberufungRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 3, 2⟩ = .ja ∧ einberufungRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 3, 3⟩ = .nein := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
 end AustrianLawLean.TirLFG.Mitglieder

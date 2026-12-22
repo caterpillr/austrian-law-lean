@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Burgenländisches Feuerwehrgesetz 2019: Kostenersatz, Entschädigung und Strafrahmen
@@ -34,24 +35,28 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "Bgld. FwG 2019 §64" --gerich
 
 ## Befunde
 
-* **Kostenfrei sind nur Brand, Erstmaßnahmen bei Elementarereignissen und Rettung (`kostenfolge_alle_nur_sonstiges`):** Wer die Feuerwehr bei einem Elementarereignis über die Erstmaßnahmen hinaus in Anspruch nimmt (etwa das spätere Auspumpen eines Kellers),
-  zahlt die Kosten; im Tiroler Landes-Feuerwehrgesetz 2001 ist jeder Einsatz bei „Elementarereignissen“ kostenfrei (`TirLFG.Kosten.Anlass.kostenersatz`). Der Vergleich beider Gesetze am selben Einsatz steht im Fall dieser Familie.
-* **Beim Brand sind die Sondereinsatzmittel jedenfalls zu ersetzen (`brand_nur_sondereinsatzmittel`):** Der Einsatz selbst ist kostenfrei, die verbrauchten Sondereinsatzmittel nicht; das Modell nennt dafür die Kostenfolge `nurSondereinsatzmittel`.
-* **Fristen der Entschädigung (`antrag_fristen_grenzen`):** Der Antrag auf Verdienstentgang ist innerhalb eines Jahres, der auf Ersatz persönlicher Sachwerte binnen 14 Tagen nach dem Einsatz zu stellen. Der Wortlaut des Abs 1 nennt den Beginn der Jahresfrist nicht; das Modell nimmt als **Lesart** das Ende des Einsatzes an.
+* **Ganz kostenfrei sind nur Erstmaßnahmen und Rettung (`kostenfolge_keine_gdw`):** Beim Brand ist zwar der Einsatz kostenfrei, die verbrauchten Sondereinsatzmittel und Verbrauchsgüter sind aber „jedenfalls zu ersetzen“
+  (Kostenfolge `nurSondereinsatzmittel`, `brand_nur_sondereinsatzmittel`). Wer die Feuerwehr bei einem Elementarereignis über die Erstmaßnahmen hinaus in Anspruch nimmt (etwa das spätere Auspumpen eines Kellers),
+  zahlt alle Kosten (`kostenfolge_alle_nur_sonstiges`); im Tiroler Landes-Feuerwehrgesetz 2001 ist jeder Einsatz bei „Elementarereignissen“ kostenfrei (`TirLFG.Kosten.Anlass.kostenersatz`).
+* **Fristen der Entschädigung (`antrag_fristen_grenzen`, `antrag_feiertag_offen`):** Der Antrag auf Verdienstentgang ist innerhalb eines Jahres, der auf Ersatz persönlicher Sachwerte unverzüglich, längstens binnen 14 Tagen nach dem Einsatz zu stellen.
+  Den Beginn der Jahresfrist nennt Abs 1 nicht (**Lesart:** Ende des Einsatzes). Ob ein Fristende an einem freien Tag auf den nächsten Werktag rückt, sagt das Gesetz nicht: Dazwischen ist das Ergebnis `offen`.
 * **Versicherungssumme (`versicherung_grenze`):** Drei Millionen Euro sind noch ausreichend, ein Cent weniger nicht.
 
 ## Nicht modelliert
 
 * § 62 und § 63 (Kosten des Feuerwehrwesens, Finanzierung des Landesfeuerwehrverbands), § 64 Abs 2 und Abs 5 bis 7 (Brandsicherheitswache, Betriebsfeuerwehr, Verfahren, Tarifordnung), § 65 Abs 1 Satz 3 (überörtliche Einsätze) und Abs 2 Satz 1, 3 und 4, § 66, § 17 (Entschädigung bei Hilfeleistung und Duldung), § 82 Abs 1 Z 3 bis 8.
+* §§ 88 und 89 (Inkrafttreten am 1. Jänner 2020, Übergangsbestimmungen) enthalten keine Übergangsregel zu §§ 64, 65 und 82; ältere Sachverhalte (Bgld. FWG 1994) sind nicht modelliert.
 * Der Betrag des Kostenersatzes und die Beweislast; was „grob fahrlässig“, „ohne hinreichenden Grund“, „missbräuchlich“ und „mutwillig“ bedeuten (Wertungen, hier Parameter); der Beginn der Frist des § 65 Abs 1 im Wortlaut.
 
 Keine Rechtsauskunft. Siehe README.
 -/
+-- Modultabelle: §§ 64, 65, 82 Bgld. FwG 2019 | `antrag_feiertag_offen`, `antrag_fristen_grenzen`
 
 namespace AustrianLawLean.BgldFwG.Kosten
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 
 /-! ## § 64: Kostenersatz -/
 
@@ -87,13 +92,17 @@ def Anlass.kostenfolge : Anlass → Kostenfolge
   | .elementarWeitere => .alle
   | .sonstigesInteresse => .alle
 
-/-- Befund: Alle Kosten sind zu ersetzen genau bei den Anlässen, die nicht unter Z 1 bis 3 fallen. -/
+/-- Ausgewiesen (entfaltet die Definition): Alle Kosten sind zu ersetzen genau bei den Anlässen, die nicht unter Z 1 bis 3 fallen. -/
 theorem kostenfolge_alle_nur_sonstiges (a : Anlass) :
     a.kostenfolge = .alle ↔ (a = .elementarWeitere ∨ a = .sonstigesInteresse) := by
   cases a <;> decide
 
-/-- Befund: Nur beim Brand ist die Kostenfolge „nur Sondereinsatzmittel“. -/
+/-- Ausgewiesen (entfaltet die Definition): Nur beim Brand ist die Kostenfolge „nur Sondereinsatzmittel“. -/
 theorem brand_nur_sondereinsatzmittel (a : Anlass) : a.kostenfolge = .nurSondereinsatzmittel ↔ a = .brand := by
+  cases a <;> decide
+
+/-- Ausgewiesen (entfaltet die Definition): Ganz kostenfrei sind nur die Erstmaßnahmen beim Elementarereignis und die Rettung; der Brand ist es nicht. -/
+theorem kostenfolge_keine_gdw (a : Anlass) : a.kostenfolge = .keine ↔ (a = .elementarErstmassnahme ∨ a = .rettung) := by
   cases a <;> decide
 
 /-- § 64 Abs 3: Kostenersatz des Verursachers: „vorsätzlich oder grob fahrlässig“ (Wertung) oder „ohne hinreichenden Grund“ ausgerückt (Wertung); verbunden durch „oder“. Ein `ja` heißt: Einsatzkosten und Schäden sind zu ersetzen. -/
@@ -104,7 +113,7 @@ def verursacherErsatz (vorsatzOderGrobeFahrlaessigkeit ohneHinreichendenGrund : 
 def gemeindeErsetztSondermittel (pflichtbereichsfremd angeordnet dritteErsatzpflichtig : Bool) : Bool :=
   pflichtbereichsfremd && angeordnet && !dritteErsatzpflichtig
 
-/-- Befund: Ist ein Dritter nach Abs 1 bis 3 ersatzpflichtig, entfällt die Pflicht der Gemeinde (für jede Kombination der übrigen Tatsachen). -/
+/-- Ausgewiesen (entfaltet die Definition): Ist ein Dritter nach Abs 1 bis 3 ersatzpflichtig, entfällt die Pflicht der Gemeinde (für jede Kombination der übrigen Tatsachen). -/
 theorem gemeinde_nicht_bei_dritten (p a : Bool) : gemeindeErsetztSondermittel p a true = false := by
   simp [gemeindeErsetztSondermittel]
 
@@ -117,39 +126,61 @@ theorem kosten_beispiele :
 
 /-! ## § 65: Entschädigung und Versicherungsschutz -/
 
-/-- § 65 Abs 1 Satz 2: Der Antrag auf Entschädigung wird „innerhalb eines Jahres“ eingebracht. **Lesart:** Das Jahr beginnt mit dem Ende des Einsatzes (der Wortlaut nennt den Fristbeginn nicht) und endet am Jahrestag; der Jahrestag zählt noch mit. -/
-def entschaedigungsantragRechtzeitig (einsatzende antrag : Datum) : Bool := Datum.le antrag (Datum.plusJahre einsatzende 1)
+/-- § 65 Abs 1 Satz 2: Der Antrag auf Entschädigung wird „innerhalb eines Jahres“ eingebracht. **Lesart:** Das Jahr beginnt mit dem Ende des Einsatzes (der Wortlaut nennt den Fristbeginn nicht) und endet rechnerisch am Jahrestag. Ob das Ende
+    an einem Samstag, Sonntag oder Feiertag auf den nächsten Werktag rückt, ist offen (`Fristende.rechtzeitigMitOderOhneVerschiebung`). -/
+def entschaedigungsantragRechtzeitig (einsatzende antrag : Datum) : Wertung :=
+  rechtzeitigMitOderOhneVerschiebung (Datum.plusJahre einsatzende 1) antrag
 
-/-- § 65 Abs 2 Satz 2: Der Ersatz der Schäden an persönlichen Sachwerten ist „längstens jedoch 14 Tage nach Beendigung des Einsatzes“ zu beantragen: spätestens am 14. Tag danach. -/
-def sachschadenantragRechtzeitig (ende antrag : Datum) : Bool := Datum.le antrag (Datum.plusTage ende 14)
+/-- § 65 Abs 2 Satz 2: Der Ersatz der Schäden an persönlichen Sachwerten ist „unverzüglich, längstens jedoch 14 Tage nach Beendigung des Einsatzes“ zu beantragen. Beides muss erfüllt sein: „unverzüglich“ ist eine Wertung, die 14 Tage sind die Höchstfrist
+    (Verschiebung eines Endes an einem freien Tag offen). -/
+def sachschadenantragRechtzeitig (ende antrag : Datum) (unverzueglich : Wertung) : Wertung :=
+  Wertung.und unverzueglich (rechtzeitigMitOderOhneVerschiebung (Datum.plusTage ende 14) antrag)
 
 /-- § 65 Abs 3 Satz 1: Die Mindestversicherungssumme der Haftpflichtversicherung: drei Millionen Euro, in Cent. -/
 def versicherungssummeAusreichend (summeCent : Nat) : Bool := decide (300000000 ≤ summeCent)
 
-/-- Beispiel (beide Seiten der Fristen und der Summe): Endet der Einsatz am 10. Juni 2026, ist der Antrag auf Verdienstentgang am 10. Juni 2027 noch, am 11. Juni 2027 nicht mehr rechtzeitig; der auf Ersatz persönlicher Sachwerte am 24. Juni 2026 noch,
-    am 25. Juni 2026 nicht mehr. Drei Millionen Euro genügen, ein Cent weniger nicht. -/
+/-- Beispiel (beide Seiten der Fristen): Endet der Einsatz am 10. Juni 2026, ist der Antrag auf Verdienstentgang am 10. Juni 2027 (Donnerstag) noch, am 11. Juni 2027 nicht mehr rechtzeitig; der auf Ersatz persönlicher Sachwerte, unverzüglich gestellt,
+    am 24. Juni 2026 noch, am 25. Juni 2026 nicht mehr. Ohne „unverzüglich“ genügt auch die Einhaltung der 14 Tage nicht. -/
 theorem antrag_fristen_grenzen :
-    entschaedigungsantragRechtzeitig ⟨2026, 6, 10⟩ ⟨2027, 6, 10⟩ = true ∧ entschaedigungsantragRechtzeitig ⟨2026, 6, 10⟩ ⟨2027, 6, 11⟩ = false ∧
-    sachschadenantragRechtzeitig ⟨2026, 6, 10⟩ ⟨2026, 6, 24⟩ = true ∧ sachschadenantragRechtzeitig ⟨2026, 6, 10⟩ ⟨2026, 6, 25⟩ = false := by
-  unfold entschaedigungsantragRechtzeitig sachschadenantragRechtzeitig
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> decide +kernel
+    entschaedigungsantragRechtzeitig ⟨2026, 6, 10⟩ ⟨2027, 6, 10⟩ = .ja ∧ entschaedigungsantragRechtzeitig ⟨2026, 6, 10⟩ ⟨2027, 6, 11⟩ = .nein ∧
+    sachschadenantragRechtzeitig ⟨2026, 6, 10⟩ ⟨2026, 6, 24⟩ .ja = .ja ∧ sachschadenantragRechtzeitig ⟨2026, 6, 10⟩ ⟨2026, 6, 25⟩ .ja = .nein ∧
+    sachschadenantragRechtzeitig ⟨2026, 6, 10⟩ ⟨2026, 6, 24⟩ .nein = .nein ∧ sachschadenantragRechtzeitig ⟨2026, 6, 10⟩ ⟨2026, 6, 24⟩ .offen = .offen := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+
+/-- Beispiel (Fristende am Feiertag): Endet der Einsatz am 11. Dezember 2026, ist der 14. Tag der 25. Dezember 2026. Ein Antrag am 28. Dezember (Montag) ist `offen` (je nachdem, ob das Ende rückt), am 29. Dezember verspätet. -/
+theorem antrag_feiertag_offen :
+    sachschadenantragRechtzeitig ⟨2026, 12, 11⟩ ⟨2026, 12, 25⟩ .ja = .ja ∧ sachschadenantragRechtzeitig ⟨2026, 12, 11⟩ ⟨2026, 12, 28⟩ .ja = .offen ∧
+    sachschadenantragRechtzeitig ⟨2026, 12, 11⟩ ⟨2026, 12, 29⟩ .ja = .nein := by
+  refine ⟨?_, ?_, ?_⟩ <;> decide +kernel
 
 /-- Beispiel (Summe, beide Seiten). -/
 theorem versicherung_grenze : versicherungssummeAusreichend 300000000 = true ∧ versicherungssummeAusreichend 299999999 = false := by decide
 
 /-! ## § 82: Verwaltungsübertretungen -/
 
-/-- § 82 Abs 1 und 2: Liegt eine Verwaltungsübertretung nach § 82 vor? Nur bei Vorsatz (oder dessen Versuch), „sofern keine gerichtlich strafbare Handlung vorliegt“. Ein `false` heißt: keine Verwaltungsübertretung nach dieser Bestimmung
-    (das sagt nichts über andere Vorschriften). -/
-def verwaltungsuebertretung (vorsaetzlich gerichtlichStrafbar : Bool) : Bool := vorsaetzlich && !gerichtlichStrafbar
+/-- Die Tathandlung nach § 82 Abs 1. Die Z 3 bis 8 sind nicht modelliert. -/
+inductive Tathandlung where
+  /-- Z 1: den Einsatz einer Feuerwehr in Erfüllung der Aufgaben nach § 23 behindern oder vereiteln. -/
+  | behindern
+  /-- Z 2: die Hilfe der Feuerwehr missbräuchlich oder mutwillig in Anspruch nehmen. -/
+  | missbrauch
+  /-- Jede andere Handlung (darunter Z 3 bis 8). -/
+  | andere
+  deriving DecidableEq, Repr
+
+/-- § 82 Abs 1 Z 1 und 2, Abs 2 (Versuch strafbar): Verwaltungsübertretung bei Vorsatz, „sofern keine gerichtlich strafbare Handlung vorliegt“. `none` heißt: Für andere Handlungen sagt das Modell nichts (die Z 3 bis 8 sind nicht modelliert). -/
+def verwaltungsuebertretung (tat : Tathandlung) (vorsaetzlich gerichtlichStrafbar : Bool) : Option Bool :=
+  match tat with
+  | .andere => none
+  | _ => some (vorsaetzlich && !gerichtlichStrafbar)
 
 /-- § 82 Abs 1: Höchststrafe in Cent: 1 500 Euro. -/
 def hoechststrafeCent : Nat := 150000
 
-/-- Beispiel (alle Ausgänge): Vorsätzlich ohne gerichtliche Strafbarkeit ist strafbar, fahrlässig nicht, bei gerichtlicher Strafbarkeit nicht; der Rahmen ist 1 500 Euro. -/
+/-- Beispiel (alle Ausgänge): Vorsätzlich ohne gerichtliche Strafbarkeit ist das Behindern strafbar, fahrlässig nicht, bei gerichtlicher Strafbarkeit nicht; zu anderen Handlungen sagt das Modell nichts; der Rahmen ist 1 500 Euro. -/
 theorem uebertretung_beispiele :
-    verwaltungsuebertretung true false = true ∧ verwaltungsuebertretung false false = false ∧ verwaltungsuebertretung true true = false ∧
-    hoechststrafeCent = 1500 * 100 := by
+    verwaltungsuebertretung .behindern true false = some true ∧ verwaltungsuebertretung .missbrauch false false = some false ∧ verwaltungsuebertretung .behindern true true = some false ∧
+    verwaltungsuebertretung .andere true false = none ∧ hoechststrafeCent = 1500 * 100 := by
   decide
 
 end AustrianLawLean.BgldFwG.Kosten

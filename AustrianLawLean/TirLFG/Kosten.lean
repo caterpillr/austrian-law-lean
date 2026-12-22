@@ -33,20 +33,22 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "LFG 2001 §26" --gericht Vwgh
 
 * **Die Reichweite der unentgeltlichen Hilfe liegt zwischen 20 und 30 Kilometern (`reichweite_zwischen`):** Die Landesregierung kann die Entfernung für einzelne Feuerwehren bis
   30 Straßenkilometer vergrößern; die Grundentfernung 20 sinkt nie.
-* **Kosten trägt, wer die Feuerwehr in seinem Interesse ruft (`kostenersatz_nur_sonstiges_interesse`):** Bei Bränden, Brandgefahr, Elementarereignissen und Rettung von Menschen
+* **Kosten trägt, wer die Feuerwehr in seinem Interesse in Anspruch nimmt:** Bei Bränden, Brandgefahr, Elementarereignissen und Rettung von Menschen
   und Tieren nicht; in jedem anderen Fall (hier `sonstigesInteresse`) schon. Das ist eine **Lesart** der Ausnahmeliste als abschließend.
 * **Das Ausrücken ohne hinreichenden Grund kostet auch dort (`ausruecken_ohne_grund`):** Auch bei einem Brandalarm (kostenfrei nach Abs 3) trägt die Kosten, wer ohne hinreichenden
   Grund das Ausrücken veranlasst oder den Einsatz vorsätzlich oder grob fahrlässig verursacht (Abs 4); eine Wertung, die ja oder offen sein kann.
-* **Verdienstentgang (`verdienstentgang_berufsfeuerwehr_nicht`):** § 28 nennt Freiwillige und Pflichtfeuerwehr, die Betriebsfeuerwehr nur außerhalb des Betriebes; die Berufsfeuerwehr nennt
-  er nicht, ein Anspruch aus dieser Bestimmung besteht für sie also nicht (ein Anspruch aus anderen Vorschriften ist damit nicht verneint).
+* **Verdienstentgang (`verdienstentgang_beispiele`):** § 28 nennt Freiwillige und Pflichtfeuerwehr und „auch“ die Betriebsfeuerwehr außerhalb des Betriebes. Zur Berufsfeuerwehr, zu anderen Einsätzen und zur Betriebsfeuerwehr im eigenen Betrieb
+  schweigt er; das Modell antwortet dort nicht.
 
 ## Nicht modelliert
 
-* § 23 Abs 2 Satz 3 (Streitfälle) und die Frage, ob die Gefährdung des Brandschutzes der eigenen Gemeinde vorliegt (Wertung, hier Parameter); § 26 Abs 1, 2 und 5 bis 7, § 27, § 29.
+* § 23 Abs 1 Satz 2 (Betriebsfeuerwehren nur als Hilfsorgane nach § 11 Abs 1), § 23 Abs 2 (größere Entfernung auf Ersuchen gegen Kostenersatz, mit Streitfällen) und die Frage, ob die Gefährdung des Brandschutzes der eigenen Gemeinde vorliegt (Wertung, hier Parameter); § 26 Abs 1, 2 und 5 bis 7, § 27, § 29.
+* Die Gesamtfassung des LFG 2001 (Stand 13. Dezember 2026) enthält keine Übergangsbestimmungen.
 * Der Betrag: „Kosten des Einsatzes“ und der „nachgewiesene Lohnausfall“ (Beweis und Höhe); die Anwendung des § 1304 ABGB (Mitverschulden).
 
 Keine Rechtsauskunft. Siehe README.
 -/
+-- Modultabelle: §§ 23, 26, 28 LFG 2001 | `ausruecken_ohne_grund`, `verdienstentgang_beispiele`
 
 namespace AustrianLawLean.TirLFG.Kosten
 
@@ -54,26 +56,27 @@ open AustrianLawLean.Grundlagen.Wertung
 
 /-! ## § 23: Hilfeleistungspflicht -/
 
-/-- § 23 Abs 1 und 3: Reichweite der Pflicht zur unentgeltlichen Hilfe in Straßenkilometern von der Gemeindegrenze: 20, bei Anordnung der Landesregierung bis zu 30. Die
-    Anordnung `angeordnetKm` ist die von der Landesregierung angeordnete Entfernung (0, wenn keine angeordnet ist). -/
-def reichweiteKm (angeordnetKm : Nat) : Nat := max 20 (min 30 angeordnetKm)
+/-- § 23 Abs 1 und 3: Reichweite der Pflicht zur unentgeltlichen Hilfe in Straßenkilometern von der Gemeindegrenze: 20, bei Anordnung der Landesregierung bis zu 30. `angeordnetKm` ist `none`, wenn keine
+    Entfernung angeordnet ist; eine Anordnung außerhalb von 20 bis 30 Kilometern lässt § 23 Abs 3 nicht zu und wird auf diese Grenzen begrenzt. -/
+def reichweiteKm : Option Nat → Nat
+  | none => 20
+  | some a => max 20 (min 30 a)
 
 /-- § 23 Abs 1: Besteht die Pflicht zur unentgeltlichen Hilfe? Entfernung höchstens die Reichweite und der Brandschutz der eigenen Gemeinde ist „nicht gefährdet“
     (Wertung `eigenerBrandschutzGefaehrdet`). -/
-def unentgeltlichePflicht (entfernungKm angeordnetKm : Nat) (eigenerBrandschutzGefaehrdet : Wertung) : Wertung :=
+def unentgeltlichePflicht (entfernungKm : Nat) (angeordnetKm : Option Nat) (eigenerBrandschutzGefaehrdet : Wertung) : Wertung :=
   Wertung.und (Wertung.ofBool (decide (entfernungKm ≤ reichweiteKm angeordnetKm))) (Wertung.nicht eigenerBrandschutzGefaehrdet)
 
-/-- Befund: Die Reichweite ist mindestens 20 und höchstens 30 Kilometer. -/
-theorem reichweite_zwischen (a : Nat) : 20 ≤ reichweiteKm a ∧ reichweiteKm a ≤ 30 := by
-  unfold reichweiteKm
-  omega
+/-- Die Reichweite ist mindestens 20 und höchstens 30 Kilometer. -/
+theorem reichweite_zwischen (a : Option Nat) : 20 ≤ reichweiteKm a ∧ reichweiteKm a ≤ 30 := by
+  cases a <;> simp only [reichweiteKm] <;> omega
 
 /-- Beispiel (beide Seiten der Grenzen): 20 Kilometer sind ohne Anordnung noch Pflicht, 21 nicht; mit Anordnung von 30 Kilometern 30 noch, 31 nicht; ist der eigene Brandschutz gefährdet, ist
     keine Pflicht (`nein`); offene Gefährdung macht das Ergebnis `offen`. -/
 theorem pflicht_beispiele :
-    unentgeltlichePflicht 20 0 .nein = .ja ∧ unentgeltlichePflicht 21 0 .nein = .nein ∧
-    unentgeltlichePflicht 30 30 .nein = .ja ∧ unentgeltlichePflicht 31 30 .nein = .nein ∧
-    unentgeltlichePflicht 20 0 .ja = .nein ∧ unentgeltlichePflicht 20 0 .offen = .offen := by
+    unentgeltlichePflicht 20 none .nein = .ja ∧ unentgeltlichePflicht 21 none .nein = .nein ∧
+    unentgeltlichePflicht 30 (some 30) .nein = .ja ∧ unentgeltlichePflicht 31 (some 30) .nein = .nein ∧
+    unentgeltlichePflicht 20 none .ja = .nein ∧ unentgeltlichePflicht 20 none .offen = .offen := by
   decide
 
 /-! ## § 26 Abs 3 und 4: Kostenersatz -/
@@ -102,14 +105,12 @@ def Anlass.kostenersatz : Anlass → Bool
 def verursacherErsatz (vorsatzOderGrobeFahrlaessigkeit ohneHinreichendenGrund : Wertung) : Wertung :=
   Wertung.oder vorsatzOderGrobeFahrlaessigkeit ohneHinreichendenGrund
 
-/-- Befund: Nur das sonstige Interesse löst den Kostenersatz nach Abs 3 aus. -/
+/-- Ausgewiesen (entfaltet die Definition): Nur das sonstige Interesse löst den Kostenersatz nach Abs 3 aus. -/
 theorem kostenersatz_nur_sonstiges_interesse (a : Anlass) : a.kostenersatz = true ↔ a = .sonstigesInteresse := by
   cases a <;> decide
 
-/-- Befund: Ein Brandalarm ist nach Abs 3 kostenfrei; wer ihn ohne hinreichenden Grund auslöst, ersetzt trotzdem (Abs 4). -/
-theorem ausruecken_ohne_grund (w : Wertung) :
-    Anlass.brand.kostenersatz = false ∧ verursacherErsatz w .ja = .ja := by
-  refine ⟨rfl, ?_⟩
+/-- Wer ohne hinreichenden Grund das Ausrücken veranlasst, ersetzt (Abs 4), auch wenn der Anlass nach Abs 3 kostenfrei wäre (etwa ein Brandalarm): Abs 4 hängt nicht vom Anlass ab. -/
+theorem ausruecken_ohne_grund (w : Wertung) : verursacherErsatz w .ja = .ja := by
   cases w <;> rfl
 
 /-- Beispiel (alle Ausgänge): beide Wertungen verneint `nein`, eine offen `offen`, eine bejaht `ja`. -/
@@ -131,26 +132,20 @@ inductive Feuerwehrart where
   | beruf
   deriving DecidableEq, Repr
 
-/-- § 28: Gewährt die Bestimmung den Anspruch auf Ersatz des Lohnausfalls? Freiwillige und Pflichtfeuerwehr: im Fall des Einsatzes zur Brand- und Katastrophenbekämpfung auf Antrag; Betriebsfeuerwehr
-    nur außerhalb des Betriebes; die Berufsfeuerwehr nennt § 28 nicht. -/
-def verdienstentgangAnspruch (art : Feuerwehrart) (brandOderKatastrophe ausserhalbBetrieb antrag : Bool) : Bool :=
-  brandOderKatastrophe && antrag &&
-    (match art with
-     | .freiwillig => true
-     | .pflicht => true
-     | .betrieb => ausserhalbBetrieb
-     | .beruf => false)
+/-- § 28: Ersatz des Lohnausfalls nach dieser Bestimmung. `some true`: Freiwillige und Pflichtfeuerwehr im Fall des Einsatzes zur Brand- und Katastrophenbekämpfung auf Antrag, „auch“ die Betriebsfeuerwehr außerhalb ihres Betriebes. `some false`: ohne Antrag („auf ihren Antrag“).
+    `none`: § 28 schweigt (Berufsfeuerwehr, andere Einsätze, Betriebsfeuerwehr im eigenen Betrieb); das Modell schließt daraus keinen fehlenden Anspruch. -/
+def verdienstentgangAnspruch (art : Feuerwehrart) (brandOderKatastrophe ausserhalbBetrieb antrag : Bool) : Option Bool :=
+  match art, brandOderKatastrophe, ausserhalbBetrieb with
+  | .beruf, _, _ => none
+  | _, false, _ => none
+  | .betrieb, true, false => none
+  | _, true, _ => some antrag
 
-/-- Befund: Ein Mitglied der Berufsfeuerwehr hat nach § 28 nie einen Anspruch. -/
-theorem verdienstentgang_berufsfeuerwehr_nicht (b a c : Bool) : verdienstentgangAnspruch .beruf b a c = false := by
-  simp [verdienstentgangAnspruch]
-
-/-- Beispiel (alle Ausgänge): Freiwillige mit Antrag im Brand haben den Anspruch, ohne Antrag nicht; Betriebsfeuerwehr nur außerhalb des Betriebes; nicht bei einem Einsatz, der weder Brand noch
-    Katastrophe ist. -/
+/-- Beispiel (alle Ausgänge): Freiwillige mit Antrag im Brand haben den Anspruch, ohne Antrag nicht; die Betriebsfeuerwehr außerhalb des Betriebes; für die Berufsfeuerwehr, für andere Einsätze und im eigenen Betrieb sagt § 28 nichts. -/
 theorem verdienstentgang_beispiele :
-    verdienstentgangAnspruch .freiwillig true false true = true ∧ verdienstentgangAnspruch .freiwillig true false false = false ∧
-    verdienstentgangAnspruch .betrieb true false true = false ∧ verdienstentgangAnspruch .betrieb true true true = true ∧
-    verdienstentgangAnspruch .pflicht false false true = false := by
+    verdienstentgangAnspruch .freiwillig true false true = some true ∧ verdienstentgangAnspruch .freiwillig true false false = some false ∧
+    verdienstentgangAnspruch .betrieb true false true = none ∧ verdienstentgangAnspruch .betrieb true true true = some true ∧
+    verdienstentgangAnspruch .pflicht false false true = none ∧ verdienstentgangAnspruch .beruf true true true = none := by
   decide
 
 end AustrianLawLean.TirLFG.Kosten

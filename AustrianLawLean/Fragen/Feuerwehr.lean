@@ -47,7 +47,7 @@ open TirLFG.Mitglieder in
     **Antwort:** Offen: Nach § 2 Abs 2 LFG 2001 sind 20 Mitglieder die Regel (eine Löschgruppe mit doppelter Besetzung, nach der Lesart des Modells), mit nur einer Löschgruppe (ab 10 Mitgliedern) geht es nur, wenn die Ausrüstung die Aufgaben sicherstellt;
     ob das so ist, entscheidet das Modell nicht. -/
 theorem frage_tirol_mindeststaerke :
-    bildungMoeglich 15 .offen = .offen ∧ bildungMoeglich 20 .nein = .ja ∧ bildungMoeglich 9 .ja = .nein := by
+    mindeststaerkeErfuellt 15 .offen = .offen ∧ mindeststaerkeErfuellt 20 .nein = .ja ∧ mindeststaerkeErfuellt 9 .ja = .nein := by
   decide
 
 open SbgFwG.Mitglieder in
@@ -69,28 +69,27 @@ theorem frage_salzburg_wahl :
 open BgldFwG.Mitglieder in
 /-- **Frage:** Ich wurde in Burgenland zu 12 Monaten Freiheitsstrafe (bedingt, vorsätzliche Tat) verurteilt und möchte aktives Mitglied werden. Darf ich?
     **Antwort:** Ja, dieses Urteil allein steht dem nicht entgegen: Es schließt Sie nach § 41 Abs 3 Z 5 lit a Bgld. FwG 2019 nicht aus (die Strafe ist nicht „mehr als einjährig“ und nicht mehr als sechs Monate unbedingt); bei 12 Monaten und einem Tag wäre es anders. Andere Voraussetzungen
-    (Tauglichkeit, Wohnsitz) bleiben. -/
+    (Tauglichkeit, Wohnsitz, keine weitere Mitgliedschaft, die verlangte Strafregisterbescheinigung vorgelegt) bleiben; angenommen ist außerdem, dass es kein Delikt der §§ 169 oder 201 bis 217 StGB war. -/
 theorem frage_bgld_vorstrafe :
     Verurteilung.schliesstAus ⟨true, ⟨12, 0⟩, ⟨0, 0⟩, false⟩ = false ∧ Verurteilung.schliesstAus ⟨true, ⟨12, 1⟩, ⟨0, 0⟩, false⟩ = true := by
   decide
 
 open BgldFwG.Mitglieder in
-/-- **Frage:** Kann in Burgenland die Feuerwehrkommandantin oder der Feuerwehrkommandant im Schaltjahr 2028 am 29. Februar gewählt werden?
-    **Antwort:** Nein, nach dem Wortlaut des § 68 Abs 2 Z 1 Bgld. FwG 2019 ist die Wahl „zwischen 1. Jänner und 28. Februar“ abzuhalten; der 28. Februar 2026 ist im Fenster, der 29. Februar 2028 liegt außerhalb. -/
+/-- **Frage:** Kann in Burgenland 2027 noch am 1. März eine Ortsfeuerwehrkommandantin oder ein Ortsfeuerwehrkommandant in der regelmäßigen Wahl gewählt werden?
+    **Antwort:** Nein, nach dem Wortlaut des § 68 Abs 2 Z 1 Bgld. FwG 2019 ist die Wahl „zwischen 1. Jänner und 28. Februar“ abzuhalten. 2027 ist nach § 89 Abs 4 (erstmals 2021, Periode sechs Jahre) das nächste Wahljahr. Außerordentliche Wahlen sind nicht modelliert. -/
 theorem frage_bgld_wahltermin :
-    Ebene.imFenster .feuerwehr ⟨2026, 1, 1⟩ = true ∧ Ebene.imFenster .feuerwehr ⟨2026, 2, 28⟩ = true ∧
-    Ebene.imFenster .feuerwehr ⟨2028, 2, 29⟩ = false := by
+    Ebene.imFenster .feuerwehr ⟨2027, 1, 1⟩ = true ∧ Ebene.imFenster .feuerwehr ⟨2027, 2, 28⟩ = true ∧
+    Ebene.imFenster .feuerwehr ⟨2027, 3, 1⟩ = false := by
   decide
 
 /-! ## Kosten und Strafen -/
 
 open WrFwG.Betrieb in
 /-- **Frage:** Ich will in Wien eine Betriebsfeuerwehr aufstellen. Ist die Anzeige am 2. März 2026 noch rechtzeitig, wenn die Absicht am 2. Februar 2026 gefasst wurde, und am 3. März 2026?
-    **Antwort:** Ja am 2. März 2026, nein am 3. März 2026: Die Anzeige ist binnen vier Wochen zu erstatten (§ 14 Abs 2 W-FWG; im Modell 28 Tage); die Verletzung ist strafbar (Strafrahmen bis 3 600 Euro nach § 16 Abs 1a). -/
+    **Antwort:** Ja am 2. März 2026, nein am 3. März 2026: Die Anzeige ist binnen vier Wochen zu erstatten (§ 14 Abs 2 W-FWG; im Modell 28 Tage, gezählt ab dem Tag der Absicht, den das Gesetz als Beginn nicht nennt); die Verletzung ist strafbar (Strafrahmen bis 3 600 Euro nach § 16 Abs 1a). -/
 theorem frage_wien_anzeige :
-    anzeigeRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 3, 2⟩ = true ∧ anzeigeRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 3, 3⟩ = false ∧
+    anzeigeRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 3, 2⟩ = .ja ∧ anzeigeRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 3, 3⟩ = .nein ∧
     Uebertretung.betriebsfeuerwehr.hoechststrafeCent = 360000 := by
-  unfold anzeigeRechtzeitig vierWochenEnde
   refine ⟨?_, ?_, ?_⟩ <;> decide +kernel
 
 open BgldFwG.Kosten in
@@ -100,9 +99,9 @@ theorem frage_bgld_brand : Anlass.brand.kostenfolge = .nurSondereinsatzmittel :=
 
 open SbgFwG.Kosten in
 /-- **Frage:** Der Salzburger Feuerwehr entstand durch meinen verschuldeten Einsatz ein Aufwand, den ich nach dem Tarif mit 100 Euro ersetzen soll. Darf die Gemeinde mehr verlangen?
-    **Antwort:** Ja, aber nur mit einem Beschluss der Gemeindevertretung (§ 37 Abs 5 Salzburger Feuerwehrgesetz 2018); ohne Beschluss genau der Tarif, weniger ist nach der Lesart des Modells nicht vorgesehen. -/
+    **Antwort:** Ja, aber nur, wenn die Gemeindevertretung für den höheren Tarif einen Beschluss gefasst hat (§ 37 Abs 5 Salzburger Feuerwehrgesetz 2018); ohne Beschluss genau der Tarif. Ein höherer Betrag ist dabei als höherer Tarif gelesen (**Lesart**). -/
 theorem frage_salzburg_tarif :
-    ersatzZulaessig 10001 10000 false = false ∧ ersatzZulaessig 10001 10000 true = true ∧ ersatzZulaessig 10000 10000 false = true := by
+    tarifErsatz 10001 10000 false = .nein ∧ tarifErsatz 10001 10000 true = .ja ∧ tarifErsatz 10000 10000 false = .ja := by
   decide
 
 end AustrianLawLean.Fragen.Feuerwehr

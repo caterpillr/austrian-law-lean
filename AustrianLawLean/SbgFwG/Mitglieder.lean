@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Lebensalter
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Salzburger Feuerwehrgesetz 2018: Ortsklassen und Gruppenstärke, Mitgliedschaft nach Alter, Wahl der Ortsfeuerwehrkommandantin oder des Ortsfeuerwehrkommandanten
@@ -53,16 +54,18 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "FwG 2018 §37" --gericht Vwgh
 * **Das aktive Alter ist ein halboffenes Fenster (`aktivalter_grenzen`):** Aktiv geeignet ist, wer das 15. Lebensjahr vollendet und das 70. noch nicht vollendet hat; am 70. Geburtstag ist die Altersvoraussetzung nach § 903 Satz 1
   ABGB schon nicht mehr erfüllt.
 
-**Annahmen:** Alter nach § 903 Satz 1 ABGB (mit Beginn des Geburtstags). Fristen in vollen Tagen, Wochen und Monaten ohne Verlängerung durch Sonn- und Feiertage.
+**Annahmen:** Alter nach § 903 Satz 1 ABGB (mit Beginn des Geburtstags). „Mindestens n Jahre“ Dienst ist mit vollen Jahren geprüft. Ob ein Fristende oder ein zurückgerechneter Termin an einem freien Tag verschoben wird, sagt das Gesetz nicht: Dazwischen ist das Ergebnis `offen`.
 
 ## Nicht modelliert
 
+* § 44 Abs 3 und 4: Die Einordnung in eine Ortsklasse vor dem 1. März 2018 bleibt bis zur ersten Überprüfung aufrecht, und die Funktionsperiode damals bestehender Organe wird nicht berührt; beides ist nicht modelliert (`einordnung` gilt für eine neue Einstufung).
 * § 3 Abs 3 Satz 1 bis 4, Abs 4 bis 6 (Bezeichnung, gemeinsamer Löschzug), die Überprüfung der Einstufung alle fünf Jahre; § 4 (Feuerwehrjugend: Zweck), § 5 Abs 1, 2, 4, 5, 7 und 8 (Aufnahme, Austritt, Ausschluss), § 6, § 7 Abs 1 lit b bis d, Abs 2 und 3 (Eignung, ärztliches Gutachten, Verlässlichkeit),
   § 8, § 9 Abs 2 und 5, § 9a, § 10 Abs 2, § 11, § 12 und alle Teile II bis VIII außer den Kosten.
 * Was körperlich und geistig gewachsen, „Verlässlichkeit“ und wichtige und berücksichtigungswürdige Gründe bedeuten (Wertungen); das Stichwahlverfahren und das Los.
 
 Keine Rechtsauskunft. Siehe README.
 -/
+-- Modultabelle: §§ 3, 5, 7, 9, 10 Salzburger Feuerwehrgesetz 2018 | `hoechste_einstufung_median`, `gruppen_monoton`, `fristen_feiertag`
 
 namespace AustrianLawLean.SbgFwG.Mitglieder
 
@@ -83,14 +86,15 @@ def klasseBauten (n : Nat) : Nat :=
 def klasseGaestebetten (n : Nat) : Nat :=
   if n ≤ 500 then 1 else if n ≤ 2000 then 2 else if n ≤ 4000 then 3 else if n ≤ 6000 then 4 else 5
 
-/-- § 3 Abs 1: „haben mindestens zu bestehen“: Gruppen je Ortsklasse als Paar (jedenfalls, tunlichst). Ortsklasse 1: 2 Gruppen; Klasse 2: jedenfalls 3, tunlichst 4; Klasse 3: 4;
-    Klasse 4: jedenfalls 4, tunlichst 5; Klasse 5: jedenfalls 5, tunlichst 6. Wo die Tabelle nur eine Zahl nennt, sind „jedenfalls“ und „tunlichst“ gleich (**Lesart** der flachen Tabelle). -/
-def gruppen : Nat → Nat × Nat
-  | 1 => (2, 2)
-  | 2 => (3, 4)
-  | 3 => (4, 4)
-  | 4 => (4, 5)
-  | _ => (5, 6)
+/-- § 3 Abs 1: „haben mindestens zu bestehen“: Gruppen je Ortsklasse 1 bis 5 als Paar (jedenfalls, tunlichst). Ortsklasse 1: 2 Gruppen; Klasse 2: jedenfalls 3, tunlichst 4; Klasse 3: 4; Klasse 4: jedenfalls 4, tunlichst 5; Klasse 5: jedenfalls 5, tunlichst 6.
+    Wo die Tabelle nur eine Zahl nennt, sind „jedenfalls“ und „tunlichst“ gleich (**Lesart** der flachen Tabelle). `none`: keine solche Ortsklasse. -/
+def gruppen : Nat → Option (Nat × Nat)
+  | 1 => some (2, 2)
+  | 2 => some (3, 4)
+  | 3 => some (4, 4)
+  | 4 => some (4, 5)
+  | 5 => some (5, 6)
+  | _ => none
 
 /-- § 3 Abs 2: Zahl der Parameter (von drei), die mindestens die Klasse `k` erreichen. -/
 def parameterAb (e b g k : Nat) : Nat :=
@@ -142,21 +146,18 @@ theorem einordnung_beispiele :
     hoehereEinstufungMoeglich 3000 700 300 3 = true ∧ hoehereEinstufungMoeglich 3000 700 300 4 = false := by
   decide
 
-/-- Beispiel (Gruppenzahl nach Klasse): Klasse 1 hat 2, Klasse 2 jedenfalls 3 und tunlichst 4, Klasse 5 jedenfalls 5 und tunlichst 6 Gruppen. -/
-theorem gruppen_beispiele : gruppen 1 = (2, 2) ∧ gruppen 2 = (3, 4) ∧ gruppen 5 = (5, 6) := by decide
+/-- Beispiel (Gruppenzahl nach Klasse): Klasse 1 hat 2, Klasse 2 jedenfalls 3 und tunlichst 4, Klasse 5 jedenfalls 5 und tunlichst 6 Gruppen; eine Klasse 6 gibt es nicht. -/
+theorem gruppen_beispiele : gruppen 1 = some (2, 2) ∧ gruppen 2 = some (3, 4) ∧ gruppen 5 = some (5, 6) ∧ gruppen 6 = none := by decide
 
-/-- Befund: „Jedenfalls“ ist nie mehr als „tunlichst“, und die Mindestzahl wächst mit der Ortsklasse. -/
-theorem gruppen_monoton : (∀ k, (gruppen k).1 ≤ (gruppen k).2) ∧ (∀ k, 1 ≤ k → k ≤ 4 → (gruppen k).1 ≤ (gruppen (k + 1)).1) := by
-  refine ⟨?_, ?_⟩
-  · intro k
-    rcases k with _ | _ | _ | _ | _ | k <;> simp [gruppen]
-  · intro k h1 h4
-    rcases k with _ | _ | _ | _ | _ | k <;> simp [gruppen] <;> omega
+/-- Befund: In jeder Ortsklasse 1 bis 5 ist „jedenfalls“ nie mehr als „tunlichst“, und die jedenfalls nötige Zahl wächst nicht zurück. -/
+theorem gruppen_monoton : ∀ k ∈ [1, 2, 3, 4],
+    (gruppen k).all (fun a => (gruppen (k + 1)).all (fun b => decide (a.1 ≤ a.2 ∧ a.1 ≤ b.1 ∧ b.1 ≤ b.2))) = true := by
+  decide
 
 /-- § 3 Abs 3: Personen in einem Zug: „zwei Gruppen sowie einer Zugtruppe“, eine Gruppe neun, ein Zugtrupp vier. -/
 def zugPersonen : Nat := 2 * 9 + 4
 
-/-- Befund: Ein Zug besteht aus 22 Personen. -/
+/-- Ausgewiesen (entfaltet die Definition): Ein Zug besteht aus 22 Personen. -/
 theorem zug_22_personen : zugPersonen = 22 := by decide
 
 /-! ## §§ 5 und 7: Mitgliedschaft nach dem Alter -/
@@ -213,20 +214,27 @@ def wahlMoeglich (wahlberechtigte anwesende : Nat) (halbeStundeGewartet : Bool) 
 /-- § 9 Abs 4 Satz 1: „Als gewählt gilt, wer mehr als die Hälfte der abgegebenen gültigen Stimmen auf sich vereinigt.“ -/
 def gewaehlt (stimmen gueltige : Nat) : Bool := decide (gueltige < 2 * stimmen)
 
-/-- § 9 Abs 1 Satz 2: Die Einberufung ist „mindestens zwei Wochen vorher“ erfolgt: zwischen Einberufung und Wahl liegen mindestens 14 Tage (**Lesart**: der Wahltag ist frühestens der Tag, der 14 Tage nach dem Einberufungstag liegt). -/
-def einberufungRechtzeitig (einberufung wahltag : Datum) : Bool := Datum.le (Datum.plusTage einberufung 14) wahltag
+/-- § 9 Abs 1 Satz 2: Die Einberufung ist „mindestens zwei Wochen vorher“: rechnerisch spätestens am 14. Tag vor der Wahl (**Lesart** der Zählung). Ob ein solcher Termin an einem Sonntag oder Feiertag auf den vorangehenden Werktag rückt (§ 903 Satz 3 ABGB spiegelbildlich), ist offen:
+    bis zum Werktag davor `ja`, nach dem rechnerischen Tag `nein`, dazwischen `offen`. -/
+def rueckwaertsRechtzeitig (stichtag : Datum) (tag : Datum) : Wertung :=
+  let fruehest := Fristende.vorangehenderWerktag (Fristende.argKalender .offen) stichtag.toTag
+  if tag.toTag ≤ fruehest then .ja else if stichtag.toTag < tag.toTag then .nein else .offen
 
-/-- § 9 Abs 3 Satz 1: Ein Wahlvorschlag ist rechtzeitig, wenn er „bis spätestens drei Tage vor der Wahl“ eingebracht wird: spätestens am dritten Tag davor. -/
-def wahlvorschlagRechtzeitig (vorschlag wahltag : Datum) : Bool := Datum.le (Datum.plusTage vorschlag 3) wahltag
+/-- § 9 Abs 1 Satz 2: Einberufung mindestens zwei Wochen vor der Wahl. -/
+def einberufungRechtzeitig (einberufung wahltag : Datum) : Wertung := rueckwaertsRechtzeitig (Datum.ofTag (wahltag.toTag - 14)) einberufung
 
-/-- § 10 Abs 1: Beurlaubung ist möglich, wenn die Verhinderung „voraussichtlich längere, sechs Monate übersteigende Zeit“ dauert (Prognose in Monaten, hier ganzzahlig). -/
-def beurlaubungMoeglich (verhindertMonate : Nat) : Bool := decide (6 < verhindertMonate)
+/-- § 9 Abs 3 Satz 1: Ein Wahlvorschlag ist „bis spätestens drei Tage vor der Wahl“ einzubringen (gleiche offene Verschiebung). -/
+def wahlvorschlagRechtzeitig (vorschlag wahltag : Datum) : Wertung := rueckwaertsRechtzeitig (Datum.ofTag (wahltag.toTag - 3)) vorschlag
+
+/-- § 10 Abs 1: Beurlaubung ist möglich, wenn die Verhinderung „voraussichtlich längere, sechs Monate übersteigende Zeit“ dauert (Prognose in vollen Monaten und Resttagen). -/
+def beurlaubungMoeglich (monate tage : Nat) : Bool := decide (6 < monate) || (monate == 6 && decide (0 < tage))
 
 /-- § 10 Abs 3: Die Abberufung ist vorzunehmen, „wenn zwei Drittel der Wahlberechtigten dies schriftlich verlangen“. -/
 def abberufungGeboten (verlangende wahlberechtigte : Nat) : Bool := decide (2 * wahlberechtigte ≤ 3 * verlangende)
 
-/-- § 10 Abs 4: Spätester Tag der Neuwahl: „innerhalb eines Monats“ (Klemmregel). -/
-def neuwahlSpaetestens (erledigung : Datum) : Datum := Datum.plusMonate erledigung 1
+/-- § 10 Abs 4: Ist die Neuwahl am `tag` rechtzeitig („innerhalb eines Monats“)? Ein Ende an einem freien Tag kann auf den nächsten Werktag rücken (offen). -/
+def neuwahlRechtzeitig (erledigung tag : Datum) : Wertung :=
+  Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate erledigung 1) tag
 
 /-- Beispiel (beide Seiten der Grenzen, 30 Wahlberechtigte): 20 Anwesende genügen, 19 nicht (es sei denn, die halbe Stunde ist abgewartet); 20 Verlangende erzwingen die Abberufung, 19 nicht. -/
 theorem wahl_quorum_grenzen :
@@ -237,13 +245,17 @@ theorem wahl_quorum_grenzen :
 /-- Beispiel (Mehrheit): Bei 30 gültigen Stimmen sind 16 eine Mehrheit, 15 nicht. -/
 theorem mehrheit_grenzen : gewaehlt 16 30 = true ∧ gewaehlt 15 30 = false := by decide
 
-/-- Beispiel (Fristen, beide Seiten): Bei Wahl am 28. März 2026 ist die Einberufung am 14. März noch rechtzeitig, am 15. nicht; der Wahlvorschlag am 25. März noch, am 26. nicht. Beurlaubung bei sechs Monaten nicht, bei sieben ja;
-    Neuwahl bei Erledigung am 31. Jänner 2026 spätestens am 28. Februar 2026. -/
+/-- Beispiel (Fristen, beide Seiten): Bei Wahl am Samstag, 28. März 2026, ist der 14. Tag davor der Samstag, 14. März: Die Einberufung an ihm ist rechtzeitig, am 15. nicht; der Wahlvorschlag am 25. März (Mittwoch) noch, am 26. nicht. Beurlaubung bei genau sechs Monaten nicht, bei sechs Monaten und einem Tag ja. -/
 theorem fristen_beispiele :
-    einberufungRechtzeitig ⟨2026, 3, 14⟩ ⟨2026, 3, 28⟩ = true ∧ einberufungRechtzeitig ⟨2026, 3, 15⟩ ⟨2026, 3, 28⟩ = false ∧
-    wahlvorschlagRechtzeitig ⟨2026, 3, 25⟩ ⟨2026, 3, 28⟩ = true ∧ wahlvorschlagRechtzeitig ⟨2026, 3, 26⟩ ⟨2026, 3, 28⟩ = false ∧
-    beurlaubungMoeglich 6 = false ∧ beurlaubungMoeglich 7 = true ∧ neuwahlSpaetestens ⟨2026, 1, 31⟩ = ⟨2026, 2, 28⟩ := by
-  unfold einberufungRechtzeitig wahlvorschlagRechtzeitig neuwahlSpaetestens
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+    einberufungRechtzeitig ⟨2026, 3, 14⟩ ⟨2026, 3, 28⟩ = .ja ∧ einberufungRechtzeitig ⟨2026, 3, 15⟩ ⟨2026, 3, 28⟩ = .nein ∧
+    wahlvorschlagRechtzeitig ⟨2026, 3, 25⟩ ⟨2026, 3, 28⟩ = .ja ∧ wahlvorschlagRechtzeitig ⟨2026, 3, 26⟩ ⟨2026, 3, 28⟩ = .nein ∧
+    beurlaubungMoeglich 6 0 = false ∧ beurlaubungMoeglich 6 1 = true := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+
+/-- Beispiel (Termin an einem Feiertag): Wird am 9. Jänner 2027 gewählt, ist der 14. Tag davor der 26. Dezember 2026 (Feiertag, Samstag). Einberufung am 24. Dezember: `ja`; am 26.: `offen`; am 27.: `nein`. Die Neuwahl nach Erledigung am 25. November 2026 ist rechnerisch am 25. Dezember fällig: am 28. Dezember `offen`. -/
+theorem fristen_feiertag :
+    einberufungRechtzeitig ⟨2026, 12, 24⟩ ⟨2027, 1, 9⟩ = .ja ∧ einberufungRechtzeitig ⟨2026, 12, 26⟩ ⟨2027, 1, 9⟩ = .offen ∧
+    einberufungRechtzeitig ⟨2026, 12, 27⟩ ⟨2027, 1, 9⟩ = .nein ∧ neuwahlRechtzeitig ⟨2026, 11, 25⟩ ⟨2026, 12, 28⟩ = .offen := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
 end AustrianLawLean.SbgFwG.Mitglieder

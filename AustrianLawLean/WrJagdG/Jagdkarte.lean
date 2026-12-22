@@ -55,9 +55,8 @@ Keine abgefragt. Landesrecht zur Jagdkarte hat im VfGH-Bestand keinen Treffer (`
 * **Keine Gewähr ist eine Wertung (`keine_gewaehr_offen`):** Bleibt die Gewähr offen, bleibt die Karte offen.
 * **Gastkarte nur zwei Wochen (`gast_zwei_wochen`):** Anders als in Kärnten (drei Tage oder zwei Wochen) und in Salzburg
   (ein Kalendertag oder zwei Wochen) gibt es in Wien nur die zweiwöchige Geltung.
-* **Gastkarte ohne Mindestalter in § 51 (`gast_ohne_berechtigung`):** § 51 nennt nur die beiden Wege nach Abs 1; ohne
-  beide gibt es keine Gastkarte. Das Modell verlangt keine Altersgrenze, weil der Gesetzestext keine nennt; die
-  Altersgrenze des § 53 gilt für die Landesjagdkarte.
+* **Gastkarte ohne Mindestalter in § 51 (`gast_ohne_berechtigung`):** § 51 Abs 1 nennt die beiden Wege, auf denen ausgefolgt werden darf; zu anderen Personen sagt er nichts ausdrücklich, und das Modell antwortet dort nicht. Eine Altersgrenze nennt § 51 nicht;
+  die des § 53 gilt für die Landesjagdkarte.
 
 **Annahmen:** Alle Tatsachen sind Pflichtfelder ohne Voreinstellung. Die Verurteilungen und Bestrafungen nach lit d und
 lit e (einschließlich der Dreijahresfrist und der Ausnahmen des Abs 2) gibt der Aufrufer als Tatsache ein. Die Gewähr
@@ -72,11 +71,13 @@ nach lit h ist eine Wertung. Der Nachweis der Eignung nach § 50 Abs 3 und 4 (Zw
 * Die Beschränkung der Gastkarte auf das Jagdgebiet (§ 51 Abs 2, zweiter Halbsatz) und die Verzeichnispflicht (Abs 4).
 * Die Verurteilungen nach lit d, die Abs 2 nicht berücksichtigt, und die Vorbehalte des Jugendgerichtsgesetzes:
   Der Aufrufer gibt `litD` nur ein, wenn die Verurteilung zählt.
+* §§ 134 ff.: Die Gesamtfassung (Stand 14. Dezember 2026) nennt in § 134 nur das Inkrafttreten am 1. Jänner 1948 und Übergangsregeln dazu; zu §§ 50 bis 53 keine.
 * Der Waffenrechtsteil: nur die Tatsache der Ausnahmebewilligung (`waffenAusnahme`) und der Besitzverbot-Tatbestand
   (lit g), kein Waffengesetz.
 
 Keine Rechtsauskunft. Siehe README.
 -/
+-- Modultabelle: §§ 50, 51, 53 Wiener Jagdgesetz | `unter_sechzehn_nein`, `sechzehn_grenze`, `keine_gewaehr_offen`, `gast_ohne_berechtigung`
 
 namespace AustrianLawLean.WrJagdG.Jagdkarte
 
@@ -209,26 +210,26 @@ structure Gast where
   auslandKarteUndHaftpflicht : Bool
   deriving Repr
 
-/-- § 51 Abs 1: Der Jagdausübungsberechtigte darf eine Gastkarte ausfolgen, wenn einer der beiden Wege gilt. -/
-def gastberechtigt (g : Gast) : Bool :=
-  g.anderesBundeslandLandesjagdkarte || g.auslandKarteUndHaftpflicht
+/-- § 51 Abs 1 („darf … ausfolgen“): `some true`, wenn einer der beiden Wege gilt; `none` sonst, weil die Befugnis den Fall ohne beide Wege nicht ausdrücklich verbietet. -/
+def gastberechtigt (g : Gast) : Option Bool :=
+  if g.anderesBundeslandLandesjagdkarte || g.auslandKarteUndHaftpflicht then some true else none
 
 /-- § 51 Abs 2: Die Gastkarte gilt zwei Wochen ab Ausfolgung. -/
 def gastGeltungTage : Nat := 14
 
-/-- § 51 Abs 1: Ohne einen der beiden Wege keine Gastkarte. -/
+/-- § 51 Abs 1: Ohne beide Wege sagt das Modell nichts. -/
 theorem gast_ohne_berechtigung (g : Gast) (h1 : g.anderesBundeslandLandesjagdkarte = false)
-    (h2 : g.auslandKarteUndHaftpflicht = false) : gastberechtigt g = false := by
-  unfold gastberechtigt
-  simp [h1, h2]
+    (h2 : g.auslandKarteUndHaftpflicht = false) : gastberechtigt g = none := by
+  simp [gastberechtigt, h1, h2]
 
 /-- § 51 Abs 2: Die Geltung beträgt zwei Wochen (Definition; ausgewiesen, keine Aussage über das Recht). -/
 theorem gast_zwei_wochen : gastGeltungTage = 14 := rfl
 
 /-- Beispiele für beide Wege nach § 51 Abs 1. -/
 theorem gast_beispiele :
-    gastberechtigt { anderesBundeslandLandesjagdkarte := true, auslandKarteUndHaftpflicht := false } = true ∧
-    gastberechtigt { anderesBundeslandLandesjagdkarte := false, auslandKarteUndHaftpflicht := true } = true := by
+    gastberechtigt { anderesBundeslandLandesjagdkarte := true, auslandKarteUndHaftpflicht := false } = some true ∧
+    gastberechtigt { anderesBundeslandLandesjagdkarte := false, auslandKarteUndHaftpflicht := true } = some true ∧
+    gastberechtigt { anderesBundeslandLandesjagdkarte := false, auslandKarteUndHaftpflicht := false } = none := by
   decide
 
 end AustrianLawLean.WrJagdG.Jagdkarte

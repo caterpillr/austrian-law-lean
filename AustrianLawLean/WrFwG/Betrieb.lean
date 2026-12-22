@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Wiener Feuerwehrgesetz: Betriebsfeuerwehren (Fristen), Kostentragung und Strafrahmen
@@ -44,57 +45,57 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "W-FWG §5" --gericht Vwgh` (0
 
 ## Befunde
 
-* **Die Fristen des § 14 sind Wochenfristen (`wochenfrist_28_56`):** vier Wochen sind 28 Tage, acht Wochen 56 Tage. Die Untersagungsfrist der
-  Behörde ist doppelt so lang wie die Anzeigefrist der Betreiberin (`untersagung_doppelt`). Das ist eine **Lesart** des Wortlauts
-  („binnen vier Wochen“ als 28 Tage; ohne Fristverlängerung durch Sonn- und Feiertage).
-* **Die Strafrahmen sind gestaffelt (`strafrahmen_gestaffelt`):** Das Verhalten nach §§ 3a, 3b, 3c wird bis 21 000 Euro, die Verletzung der
+* **Die Fristen des § 14 sind Wochenfristen (`fristen_grenzen`, `fristen_feiertag`):** vier Wochen sind 28 Tage, acht Wochen 56 Tage (**Lesart**). Ob ein Ende an einem freien Tag auf den nächsten Werktag rückt, sagt das Gesetz nicht: Dazwischen ist das Ergebnis `offen`.
+  Den Beginn der Anzeigefrist nennt § 14 Abs 2 nicht; das Modell nimmt den Tag der Absicht als **Lesart**.
+* **Die Strafrahmen sind gestaffelt (`strafrahmen_beispiele`):** Das Verhalten nach §§ 3a, 3b, 3c wird bis 21 000 Euro, die Verletzung der
   Betriebsfeuerwehr-Pflichten bis 3 600 Euro und die Verletzung der Mitgliederpflichten bis 420 Euro bestraft; die Ersatzfreiheitsstrafe
-  beträgt jeweils höchstens sechs, zwei und zwei Wochen (`ersatzfreiheit_beispiele`; für alle Übertretungen höchstens sechs: `ersatzfreiheit_hoechstens_sechs_wochen`).
-* **Kostenlos bleibt die Hilfe bei Brand, Notstand, Zwangslage und Leichenbergung (`kosten_nur_fuer_sonstige`):** Für jede andere Hilfeleistung kann
+  beträgt bei den drei modellierten Übertretungen höchstens sechs, zwei und zwei Wochen (`ersatzfreiheit_beispiele`).
+* **Kostenlos bleibt die Hilfe bei Brand, Notstand, Zwangslage und Leichenbergung:** Für jede andere Hilfeleistung kann
   der Gemeinderat eine Gebühr festsetzen; wie hoch, sagt das Gesetz nicht und das Modell auch nicht (`Kosten.gebuehrMoeglich`).
-* **Kostenersatz beim Verursacher (`ersatz_bei_vorsatz`):** Wer die Feuerwehraktion vorsätzlich oder grob fahrlässig verursacht, kann zum Ersatz
-  herangezogen werden; „kann“ ist Ermessen der Behörde und nicht modelliert.
+* **Der Umfang des Ersatzes hängt vom Grund ab (`ersatz_beispiele`):** Bei vorsätzlicher oder grob fahrlässiger Verursachung können „alle Kosten“ auferlegt werden, bei missbräuchlichem Herbeirufen nur „die Kosten der Ausrückung“ (§ 15 Abs 4); „kann“ ist Ermessen der Behörde.
 
 ## Nicht modelliert
 
 * § 14 Abs 1, 4 bis 8, 10, 11 und 13 (Eintragung ins Feuerwehrregister, Datenverarbeitung, Streichung, Überprüfung vor Ort, Anhörung, Dienstgrade),
   § 14a (Inhalt des Einsatz- und Gefahrenabwehrkonzepts), § 15 Abs 1 und 5, § 16 Abs 3, §§ 17 bis 19.
-* Das Ende der Frist, wenn es auf einen Samstag, Sonntag oder Feiertag fällt (Verlängerung); die Höhe der Gebühr nach § 15 Abs 3; die Ersatzfreiheitsstrafe
+* Die Gesamtfassung des W-FWG (Stand 13. Dezember 2026) enthält keine Übergangsbestimmungen; die Höhe der Gebühr nach § 15 Abs 3; die Ersatzfreiheitsstrafe
   im Einzelfall; was „wesentlich“, „vorsätzlich“ und „grob fahrlässig“ bedeutet (hier Parameter).
 
 Keine Rechtsauskunft. Siehe README.
 -/
+-- Modultabelle: §§ 14 bis 16 W-FWG | `ersatz_alle_dann_ausrueckung`, `fristen_feiertag`
 
 namespace AustrianLawLean.WrFwG.Betrieb
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 
 /-! ## § 14: Fristen der Betriebsfeuerwehr -/
 
-/-- § 14 Abs 2 Satz 1, Abs 9 Satz 2, Abs 12: „binnen vier Wochen“. **Lesart:** 28 Tage; der letzte rechtzeitige Tag ist der Tag, der 28 Tage nach dem
+/-- § 14 Abs 2 Satz 1, Abs 9 Satz 2, Abs 12: „binnen vier Wochen“. **Lesart:** 28 Tage; der rechnerisch letzte Tag ist der Tag, der 28 Tage nach dem
     Auslöser liegt. -/
 def vierWochenEnde (ausloeser : Datum) : Datum := Datum.plusTage ausloeser 28
 
 /-- § 14 Abs 3 Satz 2: „binnen acht Wochen ab Vorlage der vollständigen Unterlagen“. **Lesart:** 56 Tage nach der Vorlage. -/
 def achtWochenEnde (vorlage : Datum) : Datum := Datum.plusTage vorlage 56
 
-/-- § 14 Abs 2: Die Anzeige am `tag` ist rechtzeitig, wenn sie spätestens am letzten Tag der Vierwochenfrist eingeht. -/
-def anzeigeRechtzeitig (ausloeser tag : Datum) : Bool := Datum.le tag (vierWochenEnde ausloeser)
+/-- § 14 Abs 2: Ist die Anzeige am `tag` rechtzeitig? Rechnerisch spätestens am 28. Tag; ein Ende an einem freien Tag kann auf den nächsten Werktag rücken (offen). -/
+def anzeigeRechtzeitig (ausloeser tag : Datum) : Wertung := rechtzeitigMitOderOhneVerschiebung (vierWochenEnde ausloeser) tag
 
-/-- § 14 Abs 3: Die Untersagung ist rechtzeitig, wenn der Bescheid spätestens am letzten Tag der Achtwochenfrist erlassen wird. -/
-def untersagungRechtzeitig (vorlage bescheid : Datum) : Bool := Datum.le bescheid (achtWochenEnde vorlage)
+/-- § 14 Abs 3: Ist der Untersagungsbescheid am `bescheid` rechtzeitig (binnen acht Wochen ab Vorlage)? Verschiebung offen wie oben. -/
+def untersagungRechtzeitig (vorlage bescheid : Datum) : Wertung := rechtzeitigMitOderOhneVerschiebung (achtWochenEnde vorlage) bescheid
 
 /-- § 14 Abs 9 Satz 1: Spätester Tag der nächsten Evaluierung: „spätestens jedoch alle fünf Jahre“. **Lesart:** am fünften Jahrestag der letzten Evaluierung (Klemmregel für den
     29. Februar). -/
 def naechsteEvaluierungSpaetestens (letzte : Datum) : Datum := Datum.plusJahre letzte 5
 
-/-- Befund: Vier Wochen sind 28, acht Wochen 56 Tage. -/
+/-- Ausgewiesen (entfaltet die Definition): Vier Wochen sind 28, acht Wochen 56 Tage. -/
 theorem wochenfrist_28_56 (d : Datum) :
     Datum.toTag (vierWochenEnde d) = Datum.toTag d + 28 ∧ Datum.toTag (achtWochenEnde d) = Datum.toTag d + 56 :=
   ⟨Datum.toTag_plusTage d 28, Datum.toTag_plusTage d 56⟩
 
-/-- Befund: Die Frist der Behörde nach Abs 3 ist doppelt so lang wie die der Betreiberin nach Abs 2. -/
+/-- Ausgewiesen (entfaltet die Definition): Die Frist der Behörde nach Abs 3 ist doppelt so lang wie die der Betreiberin nach Abs 2. -/
 theorem untersagung_doppelt (d : Datum) :
     Datum.toTag (achtWochenEnde d) - Datum.toTag d = 2 * (Datum.toTag (vierWochenEnde d) - Datum.toTag d) := by
   have h := wochenfrist_28_56 d
@@ -103,10 +104,15 @@ theorem untersagung_doppelt (d : Datum) :
 /-- Beispiel (beide Seiten der Grenze): Ist am 2. Februar 2026 die Absicht gefasst, ist die Anzeige am 2. März 2026 noch, am 3. März 2026 nicht mehr
     rechtzeitig; der Bescheid zur Vorlage vom 2. Februar 2026 ist am 30. März 2026 noch, am 31. März 2026 nicht mehr rechtzeitig. -/
 theorem fristen_grenzen :
-    anzeigeRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 3, 2⟩ = true ∧ anzeigeRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 3, 3⟩ = false ∧
-    untersagungRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 3, 30⟩ = true ∧ untersagungRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 3, 31⟩ = false := by
-  unfold anzeigeRechtzeitig untersagungRechtzeitig vierWochenEnde achtWochenEnde
+    anzeigeRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 3, 2⟩ = .ja ∧ anzeigeRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 3, 3⟩ = .nein ∧
+    untersagungRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 3, 30⟩ = .ja ∧ untersagungRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 3, 31⟩ = .nein := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> decide +kernel
+
+/-- Beispiel (Ende am Feiertag): Ist die Absicht am 27. November 2026 gefasst, ist der 28. Tag der 25. Dezember (Feiertag): Anzeige am 25. `ja`, am 28. (Montag) `offen`, am 29. `nein`. -/
+theorem fristen_feiertag :
+    anzeigeRechtzeitig ⟨2026, 11, 27⟩ ⟨2026, 12, 25⟩ = .ja ∧ anzeigeRechtzeitig ⟨2026, 11, 27⟩ ⟨2026, 12, 28⟩ = .offen ∧
+    anzeigeRechtzeitig ⟨2026, 11, 27⟩ ⟨2026, 12, 29⟩ = .nein := by
+  refine ⟨?_, ?_, ?_⟩ <;> decide +kernel
 
 /-- Beispiel: Die Evaluierung vom 29. Februar 2024 ist spätestens am 28. Februar 2029 zu wiederholen; die vom 15. Mai 2026 am 15. Mai 2031. -/
 theorem evaluierung_beispiele :
@@ -143,22 +149,33 @@ def Hilfeleistung.kosten : Hilfeleistung → Kosten
   | .sonstige => .gebuehrMoeglich
   | _ => .kostenlos
 
-/-- Befund: Nur die sonstige Hilfeleistung kann eine Gebühr auslösen. -/
+/-- Ausgewiesen (entfaltet die Definition): Nur die sonstige Hilfeleistung kann eine Gebühr auslösen. -/
 theorem kosten_nur_fuer_sonstige (h : Hilfeleistung) : h.kosten = .gebuehrMoeglich ↔ h = .sonstige := by
   cases h <;> decide
 
-/-- § 15 Abs 4: Kann die Verursacherin oder der Verursacher zum Ersatz der Kosten herangezogen werden? „vorsätzliches oder grob fahrlässiges Verhalten“
-    (Wertung) oder mißbräuchliches Herbeirufen (Wertung). Ein `ja` heißt: Die Behörde kann Ersatz vorschreiben (Ermessen nicht modelliert). -/
-def ersatzMoeglich (vorsatzOderGrobeFahrlaessigkeit missbraeuchlichesHerbeirufen : Wertung) : Wertung :=
-  Wertung.oder vorsatzOderGrobeFahrlaessigkeit missbraeuchlichesHerbeirufen
+/-- Welche Kosten die Behörde auferlegen kann (§ 15 Abs 4). -/
+inductive Ersatzumfang where
+  /-- „alle Kosten […], die der Stadt Wien dadurch erwachsen sind“ (vorsätzliche oder grob fahrlässige Verursachung). -/
+  | alleKosten
+  /-- „die Kosten der Ausrückung“ (missbräuchliches Herbeirufen). -/
+  | ausrueckung
+  deriving DecidableEq, Repr
 
-/-- Befund: Ein feststehender Ersatzgrund genügt, auch wenn der andere offen ist. -/
-theorem ersatz_bei_vorsatz (m : Wertung) : ersatzMoeglich .ja m = .ja := by
-  cases m <;> rfl
+/-- § 15 Abs 4: Kann die Verursacherin oder der Verursacher zum Ersatz in diesem Umfang herangezogen werden? Ein `ja` heißt: Die Behörde kann Ersatz vorschreiben (Ermessen nicht modelliert). Der Umfang folgt dem Grund: alle Kosten bei Verschulden, nur die Ausrückung bei Missbrauch.
+    Ein `nein` beim Umfang „alle Kosten“ sagt nichts über die Kosten der Ausrückung. -/
+def ersatzMoeglich (umfang : Ersatzumfang) (vorsatzOderGrobeFahrlaessigkeit missbraeuchlichesHerbeirufen : Wertung) : Wertung :=
+  match umfang with
+  | .alleKosten => vorsatzOderGrobeFahrlaessigkeit
+  | .ausrueckung => Wertung.oder vorsatzOderGrobeFahrlaessigkeit missbraeuchlichesHerbeirufen
 
-/-- Beispiel (alle Ausgänge): beides verneint `nein`, eines offen `offen`, Missbrauch bejaht `ja`. -/
+/-- Befund: Wo alle Kosten auferlegt werden können, können es erst recht die der Ausrückung. -/
+theorem ersatz_alle_dann_ausrueckung (v m : Wertung) : ersatzMoeglich .alleKosten v m = .ja → ersatzMoeglich .ausrueckung v m = .ja := by
+  cases v <;> cases m <;> decide
+
+/-- Beispiel (alle Ausgänge): Bloßer Missbrauch reicht für die Ausrückung (`ja`), nicht für alle Kosten (`nein`); offenes Verschulden bleibt `offen`. -/
 theorem ersatz_beispiele :
-    ersatzMoeglich .nein .nein = .nein ∧ ersatzMoeglich .nein .offen = .offen ∧ ersatzMoeglich .nein .ja = .ja := by
+    ersatzMoeglich .ausrueckung .nein .ja = .ja ∧ ersatzMoeglich .alleKosten .nein .ja = .nein ∧ ersatzMoeglich .alleKosten .offen .nein = .offen ∧
+    ersatzMoeglich .ausrueckung .nein .nein = .nein := by
   decide
 
 /-! ## § 16: Strafrahmen -/
@@ -185,13 +202,13 @@ def Uebertretung.ersatzfreiheitWochen : Uebertretung → Nat
   | .betriebsfeuerwehr => 2
   | .mitgliederPflicht => 2
 
-/-- Befund: Die Strafrahmen sind gestaffelt: Mitgliederpflicht ≤ Betriebsfeuerwehr ≤ Einsatzpflicht. -/
+/-- Ausgewiesen (Vergleich der Konstanten): Die Strafrahmen sind gestaffelt: Mitgliederpflicht ≤ Betriebsfeuerwehr ≤ Einsatzpflicht. -/
 theorem strafrahmen_gestaffelt :
     Uebertretung.mitgliederPflicht.hoechststrafeCent ≤ Uebertretung.betriebsfeuerwehr.hoechststrafeCent ∧
     Uebertretung.betriebsfeuerwehr.hoechststrafeCent ≤ Uebertretung.einsatzPflicht.hoechststrafeCent := by
   decide
 
-/-- Befund: Keine Ersatzfreiheitsstrafe des § 16 überschreitet sechs Wochen (für alle Übertretungen). -/
+/-- Ausgewiesen (entfaltet die Definition): Keine der drei modellierten Übertretungen des § 16 hat eine Ersatzfreiheitsstrafe über sechs Wochen. -/
 theorem ersatzfreiheit_hoechstens_sechs_wochen (u : Uebertretung) : u.ersatzfreiheitWochen ≤ 6 := by
   cases u <;> decide
 

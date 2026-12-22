@@ -24,7 +24,7 @@ Dürfen A und B beitreten, und wo? Wer zahlt das Auspumpen? Muss die Feuerwehr i
 ## Was der Fall zeigt
 
 * **Mindestalter (`person_a_alter`):** Person A ist am Stichtag 16 Jahre alt. Das Mindestalter für den aktiven Dienst ist in Salzburg 15, im Burgenland 16, in Wien 17 (zusätzlich ist A minderjährig und braucht die Zustimmung
-  der gesetzlichen Vertretung, `WrFwG.Mitglieder.siebzehnjaehrige_brauchen_zustimmung`): Die Altersvoraussetzung ist in Salzburg und im Burgenland erfüllt, in Wien nicht.
+  der gesetzlichen Vertretung, `WrFwG.Mitglieder.minderjaehrige_brauchen_zustimmung`): Die Altersvoraussetzung ist in Salzburg und im Burgenland erfüllt, in Wien nicht.
 * **Höchstalter (`person_b_alter`):** Person B ist am Stichtag 64 Jahre alt. In Wien liegt sie über dem Höchstalter von 50 Jahren der Aufnahme, in Salzburg (Vollendung des 70. Lebensjahres) und im Burgenland (Übertritt in den Reservestand mit Ablauf des Monats nach dem 70. Geburtstag, für B am 31. Juli 2032, `person_b_alter`) ist sie
   aktiv geeignet; in Tirol endet der aktive Dienst mit dem Jahr, in dem das 65. Lebensjahr vollendet wird, also Ende 2027.
 * **Kosten des Auspumpens (`keller_kosten`):** Im Burgenland sind bei Elementarereignissen nur die Erstmaßnahmen kostenfrei; das spätere Auspumpen ist Tätigkeit im Interesse der Hausbesitzerin, alle Kosten sind zu ersetzen (§ 64 Abs 1 Bgld. FwG 2019).
@@ -44,6 +44,7 @@ RIS, geltende Fassung am 13. Dezember 2026. Der Wortlaut steht in den importiert
 
 Keine Rechtsauskunft. Siehe README.
 -/
+-- Modultabelle: Fall 6.30: Feuerwehrgesetze Wien, Tirol, Salzburg, Burgenland im Vergleich | `person_a_alter`, `keller_kosten`, `hilfe_25_km`
 
 namespace AustrianLawLean.Faelle.Feuerwehreinsatz
 
@@ -79,8 +80,8 @@ theorem keller_kosten :
     bei gefährdetem Schutz der eigenen Gemeinde in keinem der beiden Länder. -/
 theorem hilfe_25_km :
     SbgFwG.Kosten.pflichtUnentgeltlich 25 .nein = .ja ∧
-    TirLFG.Kosten.unentgeltlichePflicht 25 0 .nein = .nein ∧ TirLFG.Kosten.unentgeltlichePflicht 25 30 .nein = .ja ∧
-    SbgFwG.Kosten.pflichtUnentgeltlich 25 .ja = .nein ∧ TirLFG.Kosten.unentgeltlichePflicht 25 30 .ja = .nein := by
+    TirLFG.Kosten.unentgeltlichePflicht 25 none .nein = .nein ∧ TirLFG.Kosten.unentgeltlichePflicht 25 (some 30) .nein = .ja ∧
+    SbgFwG.Kosten.pflichtUnentgeltlich 25 .ja = .nein ∧ TirLFG.Kosten.unentgeltlichePflicht 25 (some 30) .ja = .nein := by
   decide
 
 end AustrianLawLean.Faelle.Feuerwehreinsatz
