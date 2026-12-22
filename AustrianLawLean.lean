@@ -1162,6 +1162,7 @@ import AustrianLawLean.Faelle.Namensrecht
 import AustrianLawLean.Faelle.Nationalrat
 import AustrianLawLean.Faelle.Nebenberuflich
 import AustrianLawLean.Faelle.Neubauwohnung
+import AustrianLawLean.Faelle.OoeKindergartenplatz
 import AustrianLawLean.Faelle.OrfBeitragWG
 import AustrianLawLean.Faelle.Papamonat
 import AustrianLawLean.Faelle.ParkenSchutzweg
@@ -1514,6 +1515,7 @@ import AustrianLawLean.Fragen.OGGeschaeftsfuehrungAllaussagen
 import AustrianLawLean.Fragen.OGGesellschafterpflichtenAllaussagen
 import AustrianLawLean.Fragen.OGGewinn
 import AustrianLawLean.Fragen.OoeJugendschutzAllaussagen
+import AustrianLawLean.Fragen.OoeKinderbetreuung
 import AustrianLawLean.Fragen.ORFBeitrag
 import AustrianLawLean.Fragen.Organspende
 import AustrianLawLean.Fragen.Paketsteuer
@@ -2215,6 +2217,9 @@ import AustrianLawLean.OoeJagdG.Jagdkarte
 import AustrianLawLean.OoeJagdG.Wild
 import AustrianLawLean.OoeJSchG.Querschnitt
 import AustrianLawLean.OoeJSchG.QuerschnittAllaussagen
+import AustrianLawLean.OoeKBBG.Betrieb
+import AustrianLawLean.OoeKBBG.Gruppen
+import AustrianLawLean.OoeKBBG.Kindergartenpflicht
 import AustrianLawLean.OoeLBG.Fristen
 import AustrianLawLean.OoePolStG.Strafrahmen
 import AustrianLawLean.OoeSHG.Anspruch
