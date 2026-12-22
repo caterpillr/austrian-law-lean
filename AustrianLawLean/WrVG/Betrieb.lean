@@ -57,19 +57,26 @@ den Strafdrohungen enthält keiner einen Rechtssatz. Zum Verschulden bei der Üb
 * **Spielapparate nach Mitternacht:** Die Sperrstunde 3 oder 4 Uhr liegt am Tag nach dem Beginn, und § 24 Abs 2 Z 3 sagt nicht, welcher
   Wochentag zählt. Stimmen beide Lesarten nicht überein (Nacht auf Samstag, Nacht auf Montag), ist ein Ende zwischen 3 und 4 Uhr offen
   (`freitagnacht_offen`).
-* **Mehrere Ziffern:** Treffen mehrere Ziffern des § 24 Abs 2 oder 3 zu, gibt das Modell `konflikt` (`konflikt_mehrere_ziffern`).
+* **Mehrere Ziffern:** Treffen mehrere Ziffern des § 24 Abs 2 oder 3 zu, gibt das Modell `konflikt`, zum Beispiel bei
+  Silvester im Volksbelustigungsort (`konflikt_mehrere_ziffern`). Ausnahme: Buschenschank in der Silvesternacht hat keine Sperrzeit
+  (`beispiel_sperrzeit_sonderfaelle`).
 
 ## Nicht modelliert
 
+* **Altbestand (§ 47 Abs 9 Wr. VG; gelesen in der Gesamtfassung vom 20. 12. 2026):** Bis zu einer Verordnung nach § 36 Abs 1 gelten die in § 6
+  Abs 2 Z 1 und 2 des Wiener Veranstaltungsgesetzes, LGBl. Nr. 12/1971 idF LGBl. Nr. 44/2019, genannten Gebiete als Volksbelustigungsorte.
+  Ob ein Ort dazugehört, ist Eingabe; ob eine Verordnung nach § 36 Abs 1 erlassen ist, ist nicht geprüft.
 * **Zelte:** § 24 Abs 1 nennt „im Freien oder in Zelten“, Abs 3 nur „im Freien“. Ob die Abweichungen des Abs 3 für Zelte gelten, ist
   offen (`zelt_offen`).
-* **Lesart (Sperrzeit um Mitternacht):** „Um 24 Uhr“ wird als 0:00 Uhr gelesen; ein Ende gilt als eingehalten, wenn es, vom Tagesbeginn
-  6 Uhr gezählt (keine Veranstaltung beginnt vor 6 Uhr), nicht nach der Sperrzeit liegt (`Ende.eingehalten`); der Zeitpunkt 6:00 Uhr selbst
+* **Lesart (Sperrzeit um Mitternacht):** ‚Um 24 Uhr‘ wird als 0:00 Uhr gelesen; ein Ende gilt als eingehalten, wenn es, vom Tagesbeginn
+  6 Uhr gezählt (keine Veranstaltung beginnt vor 6 Uhr), nicht nach der Sperrzeit liegt (`Ende.eingehalten`; **vorausgesetzt**, das Ende liegt vor
+  6 Uhr des auf den Beginn folgenden Tages: eingegeben wird nur die Uhrzeit, ein späteres Ende beantwortet das Modell nicht); der Zeitpunkt 6:00 Uhr selbst
   zählt dabei als 24 Stunden nach Beginn des Tages.
 * **Lesart (Tag der Sperrzeit):** § 24 Abs 2 Z 3 und Abs 3 Z 2 knüpfen an Wochentage. Für Spielapparate führt das Modell beide Lesarten
   (Tag des Beginns, Kalendertag der Sperrstunde). Die Heurigenmusik endet vor Mitternacht, dort fallen beide Tage zusammen.
 * **Lesart (mehrere Ziffern):** Treffen mehrere Ziffern des § 24 Abs 2 oder 3 zu (zum Beispiel Silvesternacht und Volksbelustigungsort),
-  sagt das Gesetz nicht, welche vorgeht; das Modell gibt `konflikt` zurück, statt eine Ziffer zu wählen. Die Sperrzeit des Gastgewerbes und die
+  sagt das Gesetz nicht, welche vorgeht; das Modell gibt `konflikt` zurück, statt eine Ziffer zu wählen (außer bei
+  Buschenschank in der Silvesternacht: keine Sperrzeit). Die Sperrzeit des Gastgewerbes und die
   der Buschenschank sind nur durch Verweis (`nachBetriebsbescheid`, Ausschankende) modelliert; ihr Zahlenwert steht anderswo.
 * Abweichende Sperrzeiten der Behörde (Abs 4 und 5), Tage vor dem 6-Uhr-Beginn für Spezialfälle, die Verfallsstrafen (§ 43 Abs 9),
   Freiheitsstrafe und gerichtliche Strafbarkeit beim Hütchenspiel (Abs 6 und 7), die Verantwortlichkeit der Geschäftsführerin und des
@@ -208,7 +215,8 @@ def minutenSeitSechs (u : Uhrzeit) : Nat :=
 def beginnZulaessig (u : Uhrzeit) : Bool := decide (360 ≤ u.minute)
 
 /-- **Satz-Definition:** Das Ende `ende` der Veranstaltung hält die Sperrzeit ein: Bei einer festen Uhrzeit liegt es (vom Tagesbeginn 6 Uhr
-    gezählt) nicht nach ihr; ohne Sperrzeit immer; bei `nachBetriebsbescheid` und `konflikt`, und zwischen den beiden Uhrzeiten von `zwischen`, steht es nicht fest (`none`). -/
+    gezählt) nicht nach ihr; ohne Sperrzeit immer. Vorausgesetzt ist, dass `tatsaechlich` vor 6 Uhr des auf den Beginn
+    folgenden Tages liegt (nur die Uhrzeit wird eingegeben: Ein Ende am Folgetag um 7 Uhr ist hier nicht darstellbar); bei `nachBetriebsbescheid` und `konflikt`, und zwischen den beiden Uhrzeiten von `zwischen`, steht es nicht fest (`none`). -/
 def Ende.eingehalten (e : Ende) (tatsaechlich : Uhrzeit) : Option Bool :=
   match e with
   | .um u => some (decide (minutenSeitSechs tatsaechlich ≤ minutenSeitSechs u))
@@ -357,11 +365,12 @@ theorem beispiel_sperrzeit_sonderfaelle :
     sperrzeit .freies { ohneSonderfall with volksbelustigungsort := true } Tagesart.werktag Tagesart.werktag = .um (Uhrzeit.um 1 0) ∧
     sperrzeit .raeume { ohneSonderfall with gastgewerbe := true } Tagesart.werktag Tagesart.werktag = .nachBetriebsbescheid := by decide
 
-/-- Beispiel (Tag des Beginns, unabhängige Eigenschaften): Der 24. 12. 2027 ist ein Freitag: Spielapparate bis 3 Uhr, Heurigenmusik bis
-    23:30 Uhr (Freitag), Buschenschank bis 14 Uhr; ein Feiertag auf einem Freitag: Spielapparate bis 4 Uhr. -/
+/-- Beispiel (Tag des Beginns, unabhängige Eigenschaften): Der 24. 12. 2027 ist ein Freitag: Spielapparate (der Folgetag ist ein Feiertag)
+    offen zwischen 3 und 4 Uhr, Heurigenmusik bis 23:30 Uhr (Freitag), Buschenschank bis 14 Uhr; ein Feiertag auf einem Freitag mit
+    ebenso eingeordnetem Folgetag: Spielapparate bis 4 Uhr. -/
 theorem beispiel_heiliger_abend_freitag :
     let hf : Tagesart := ⟨true, false, false, true⟩
-    sperrzeit .raeume { ohneSonderfall with spielapparate := true } hf hf = .um (Uhrzeit.um 3 0) ∧
+    sperrzeit .raeume { ohneSonderfall with spielapparate := true } hf ⟨false, true, true, false⟩ = .zwischen (Uhrzeit.um 3 0) (Uhrzeit.um 4 0) ∧
     sperrzeit .freies { ohneSonderfall with heurigenmusik := true } hf hf = .um (Uhrzeit.um 23 30) ∧
     sperrzeit .raeume { ohneSonderfall with buschenschank := true } hf hf = .um (Uhrzeit.um 14 0) ∧
     sperrzeit .raeume { ohneSonderfall with spielapparate := true } ⟨true, false, true, false⟩ ⟨true, false, true, false⟩ = .um (Uhrzeit.um 4 0) := by decide

@@ -58,7 +58,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), Landesrecht Wien
 ## Rechtsprechung
 
 Abgefragt am 13. 12. 2026: `ris.py judikatur "Wr VeranstaltungsG 2020" --gericht Vwgh --text` (6 Rechtssätze, alle gelesen); die
-Norm heißt im RIS „VeranstaltungsG Wr 2020“. Justiz und VfGH nicht abgefragt (Verwaltungsrecht). Rechtssätze zu den Pflichten
+Norm heißt im RIS ‚VeranstaltungsG Wr 2020‘. Justiz und VfGH nicht abgefragt (Verwaltungsrecht). Rechtssätze zu den Pflichten
 dieses Moduls:
 * **VwGH Ra 2026/02/0041** (29. 6. 2026, `ECLI:AT:VWGH:2026:RA2026020041.L04`; Normen § 17 Abs 1, § 18 Abs 3, § 4 Abs 2 Z 8
   Wr. VG): »Im Zusammenhang mit der Verwendung pyrotechnischer Gegenstände im Sinne des § 4 Abs. 2 Z 8 Wr. VG besteht eine
@@ -70,7 +70,8 @@ dieses Moduls:
   Kindereisenbahn, die zur Fortbewegung von Kindern auf einer Lok verwendet wird, ist ein Fahrgeschäft; sie »kann unter die
   „einfachen fliegenden Bauten und Anlagen in Volksbelustigungsorten ohne Gefährdung für die in § 18 Abs. 1 genannten
   Schutzinteressen“ in Form einer Modellbahn im Sinn des § 5 Z 4 Wr. VG zu subsumieren sein, für die eine Anzeigepflicht
-  besteht«. Der Entscheidungstext (die Rechtssätze zu dieser Entscheidung sind nicht gelesen) sagt »kann«: Die Einordnung bleibt eine Wertung (`Veranstaltung.einfacherBau`); das Modell lässt sie
+  besteht«. Der Rechtssatz (`ECLI:AT:VWGH:2025:RA2023020015.L04`) knüpft das an eine
+  Bedingung: »wenn die Kindereisenbahn wiederholt ohne Substanzverlust aufgestellt werden kann«. Er sagt »kann«: Die Einordnung bleibt eine Wertung (`Veranstaltung.einfacherBau`); das Modell lässt sie
   offen, bis sie jemand trifft. Ist sie entschieden, folgt `einfacherBau_anzeige` bzw. `schaustellerei_ohne_einfachen_bau_anmeldepflichtig`.
 
 ## Befunde
@@ -83,7 +84,8 @@ dieses Moduls:
   Familienfeier mit 5 000 Gästen nicht unter das Gesetz (`nicht_oeffentlich_nie_anmeldepflichtig`).
 * **Anmelden und anzeigen schließen sich nur bei der Musik aus:** „nicht anmeldepflichtig“ steht nur in § 5 Z 1
   (`musik_nie_beide`, `anzeigepflicht_feststehend_nein`). Die Aufstellung bewilligter Anlagen und Spielapparate ist nach dem Wortlaut auch
-  dann anzuzeigen, wenn die Veranstaltung anzumelden ist.
+  dann anzuzeigen, wenn die Veranstaltung anzumelden ist (im Modell an
+  Beispielen mit 300 Personen, kein allgemeiner Satz).
 * **Schwellen beidseitig:** 300, 200 und 120 Personen und „mehr als 50“ bei Theatern (50 reicht nicht, 51 schon) sind an der Grenze
   geprüft; die Schwelle des § 4 Abs 1 Z 1 bleibt erreicht, wenn die Besucherzahl steigt (`schwelle_mono_besucher`; für `anmeldepflichtW` insgesamt nicht bewiesen).
 
@@ -92,10 +94,15 @@ dieses Moduls:
 * **Altbestand (§ 47 Wr. VG, Übergangsbestimmungen; gelesen in der Gesamtfassung vom 20. 12. 2026):** Frühere Berechtigungen und
   Bewilligungen gelten weiter (Abs 1). Für Kino-, Film- oder Theatervorführungen verliehene Konzessionen gelten als Daueranmeldung
   (§ 3 Abs 4, Abs 4): `anmeldepflichtW` sagt, ob eine Anmeldung nötig ist, nicht, ob sie schon vorliegt. Frühere Eignungsfeststellungen
-  und früher eignungsfreie Stätten zählen als geeignet (Abs 2 und 3); das ist bei `staetteGeeignetFestgestellt` mitzuzählen. Für
-  Betriebsanlagen mit Genehmigung siehe Abs 6. Übergangsbestimmungen einzelner Novellen sind nicht abgefragt.
+  und früher eignungsfreie Stätten zählen als geeignet (Abs 2 und 3); das Modell führt das als Eingabe
+  `staetteGeeignetFestgestellt`. Ob ‚gelten als geeignet‘ (Abs 3) dasselbe ist wie ‚dafür bereits als geeignet festgestellt‘ (§ 5 Z 1),
+  sagt das Gesetz nicht (offene Lesart; wer es so zählt, verliert die Anzeigepflicht nach § 5 Z 1). Abs 2 betrifft nur Dauerstätten. Für
+  Betriebsanlagen mit Genehmigung siehe Abs 6. Volksbelustigungsorte: bis zu einer Verordnung nach § 36 Abs 1 gelten die früheren Gebiete
+  des § 6 Abs 2 Z 1 und 2 des Gesetzes von 1971 als solche (Abs 9). Übergangsbestimmungen einzelner Novellen sind nicht abgefragt.
 * Die Ausnahmen des § 2 Abs 1 und 2 einzeln, die Anmeldung und das Verfahren (§§ 16 bis 20, siehe `WrVG.Verfahren`), die
   Eignungsfeststellung, Einzel- und Dauerveranstaltungen (§ 3 Abs 4), die Pflichten bei „sonstigen“ Veranstaltungen (§ 3 Abs 3).
+* Die Ausnahme des § 15 Abs 6 (Kinderunterhaltungsapparate, rein mechanische Geräte, Apparate zum sportlichen Wettbewerb: weder
+  Anmeldung noch Anzeige) ist nicht modelliert; `anmeldepflichtW` und `anzeigepflichtW` beantworten solche Geräte nicht.
 * **Lesart:** Dass eine Veranstaltung, die keinen der drei Fälle des § 1 Abs 2 erfüllt, nicht öffentlich ist, sagt § 1 Abs 2 nicht
   ausdrücklich („Öffentlich … sind Veranstaltungen, …“ ist seinem Wortlaut nach eine Aufzählung); das Modell liest sie als
   abschließend. Lesart: § 5 Z 2 (bewilligte mobile Anlagen, Beispiel Zirkusbetriebe) und § 4 Abs 2 Z 7 (Zirkusvorführungen) überschneiden sich; das Modell lässt § 4 vorgehen, eine Zirkusvorführung ist also nie nur anzeigepflichtig (`aufstellungBewilligteMobileAnlage` ist nicht an `imUmherziehen` gekoppelt). Ebenso liest es die drei Schwellen des § 4 Abs 1 als voneinander unabhängige Eingaben (eine Personenzahl in
@@ -268,7 +275,8 @@ open Veranstaltung
 /-! ## Sätze -/
 
 /-- **Satz (Monotonie):** Wird eine offene Wertung entschieden, kann die Anmeldepflicht nur von `offen` zu `ja` oder `nein` werden,
-    sie wird nie von `ja` zu `nein`: Entscheidet jemand die Wertungen (Ausnahme, Lärm, einfacher Bau, Gefahrenpotenzial), bleibt
+    sie wird nie von `ja` zu `nein`: Entscheidet jemand die Wertungen (Ausnahme nach § 2 Abs 1 und 2, Lärm, einfacher Bau, Gefahrenpotenzial,
+    Sachkenntnisse; die Befreiung bleibt unverändert), bleibt
     ein schon entschiedenes Ergebnis stehen. -/
 theorem anmeldepflicht_monoton (v v' : Veranstaltung)
     (h1 : v.ausnahmeAbs1Abs2 ⊑ v'.ausnahmeAbs1Abs2) (h2 : v.musikRaumBelaestigung ⊑ v'.musikRaumBelaestigung)
@@ -297,8 +305,8 @@ theorem anmeldepflicht_feststehend_schlaegt_offen (v : Veranstaltung) (ho : v.oe
   rw [ho, hb, hn, hfest]
   simp [und, oder, nicht, ofBool]
 
-/-- **Satz (Ausnahme offen):** Ist die Ausnahme nach § 2 Abs 1 und 2 offen, ist die Anmeldepflicht nicht `ja`, sondern `offen`:
-    Auch bei 5 000 Personen (fester Fall des Abs 1) steht sie erst fest, wenn die Ausnahme entschieden ist. -/
+/-- **Satz (Ausnahme offen):** Ist eine öffentliche, nicht befreite Veranstaltung an einer festen Schwelle oder in einem festen Fall
+    und die Ausnahme nach § 2 Abs 1 und 2 offen, ist die Anmeldepflicht `offen`: Auch bei 5 000 Personen (fester Fall des Abs 1) steht sie erst fest, wenn die Ausnahme entschieden ist. -/
 theorem ausnahme_offen_laesst_anmeldung_offen (v : Veranstaltung) (ho : v.oeffentlich = true) (hb : v.befreit = .nein)
     (hn : v.ausnahmeAbs1Abs2 = .offen) (hf : v.schwelleAbs1 = true ∨ v.festerFallAbs2 = true) :
     v.anmeldepflichtW = .offen := by
@@ -432,7 +440,8 @@ theorem einfacherBau_anzeige :
     let kb : Veranstaltung :=
       { muster with schaustellereinrichtung := true, inVolksbelustigungsort := true, einfacherBau := .offen }
     kb.anmeldepflichtW = .offen ∧ kb.anzeigepflichtW = .offen ∧
-    { kb with einfacherBau := .ja }.anzeigepflichtW = .ja ∧ { kb with einfacherBau := .ja }.anmeldepflichtW = .nein := by
+    { kb with einfacherBau := .ja }.anzeigepflichtW = .ja ∧ { kb with einfacherBau := .ja }.anmeldepflichtW = .nein ∧
+    { kb with einfacherBau := .nein }.anmeldepflichtW = .ja := by
   decide
 
 /-- Beispiel (§ 4 Abs 2 Z 5): Ist die Schaustellereinrichtung kein einfacher Bau (Wertung `nein`), ist sie anmeldepflichtig; im
@@ -472,6 +481,10 @@ theorem beispiel_ausnahme_offen :
 example : { muster with aufstellungBewilligteMobileAnlage := true, gleichzeitigGesamt := 300 }.anmeldepflichtW = .ja ∧
     { muster with aufstellungBewilligteMobileAnlage := true, gleichzeitigGesamt := 300 }.anzeigepflichtW = .ja ∧
     { muster with musikImFreienOderZelt := true, gleichzeitigGesamt := 300 }.anzeigepflichtW = .nein := by decide
+
+/-- Beispiel (§ 5 Z 3): Spielapparate bei 300 Personen: anmeldepflichtig und anzuzeigen. -/
+example : { muster with aufstellungSpielapparate := true, gleichzeitigGesamt := 300 }.anmeldepflichtW = .ja ∧
+    { muster with aufstellungSpielapparate := true, gleichzeitigGesamt := 300 }.anzeigepflichtW = .ja := by decide
 
 /-! ## Die allgemeinen Sätze an Daten -/
 

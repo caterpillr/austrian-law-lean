@@ -40,14 +40,15 @@ Abgefragt am 13. 12. 2026: `ris.py judikatur "Wr VeranstaltungsG 2020" --gericht
   Umgehung der normierten Wertgrenze von fünf Euro zur Folge […] Die ausgegebenen ‚Tickets‘, die gesammelt und in der Folge gegen
   Vermögensleistungen in Form von Waren eingetauscht werden können, sind daher als Wertgutscheine zu qualifizieren, die vom
   Anwendungsbereich des § 15 Abs. 1 Wiener Veranstaltungsgesetz 2020 explizit ausgenommen sind.« Der Rechtssatz (Normenkette § 15 Abs 1) nennt
-  Einsatz- und Wertgrenze, die im Gesetz in Abs 2 stehen, und fügt die Auslegung hinzu: Ein Gewinn, der erst über gesammelte
+  Einsatz- und Wertgrenze, die im Gesetz in Abs 2 stehen, und fügt die Auslegung hinzu (er erging zur Stammfassung, in der die Grenzen in § 15 Abs 1 standen, vgl. den Wortlaut in Ra 2023/02/0015;
+  die Übertragung auf den heutigen Abs 2 ist eine Lesart): Ein Gewinn, der erst über gesammelte
   Tickets (Wertgutscheine) zu einer Ware im Wert von 24 Euro führt, umgeht die Wertgrenze. Das Modell führt diesen Weg als eigene
   Gewinnart (`Gewinn.ticketsGegenWare`) und behandelt ihn nach dem Satz des Rechtssatzes über die Tickets für jeden Warenwert als
   Wertgutschein.
 
 ## Befunde
 
-* **Wie viele Geräte?** Drei sind in jeder Betriebsstätte zulässig (`drei_immer_zulaessig`). Mehr nur in Betriebsstätten für den Betrieb
+* **Wie viele Geräte?** Bis zu drei Geräte überschreiten in keiner Betriebsstätte die Zahlengrenze (`drei_immer_zulaessig`). Mehr nur in Betriebsstätten für den Betrieb
   solcher Apparate, wenn alle Voraussetzungen des Abs 5 vorliegen (`mehr_als_drei_braucht_alle`); unter 400 m² bleibt es bei drei
   (`unter_400_hoechstens_drei`). In Volksbelustigungsorten gelten diese Grenzen nicht (§ 36 Abs 3,
   `volksbelustigungsort_ohne_grenze`). Aus 1 000 m² und
@@ -60,6 +61,9 @@ Abgefragt am 13. 12. 2026: `ris.py judikatur "Wr VeranstaltungsG 2020" --gericht
 
 ## Nicht modelliert
 
+* **Altbestand (§ 47 Abs 9 Wr. VG; gelesen in der Gesamtfassung vom 20. 12. 2026):** Bis zu einer Verordnung nach § 36 Abs 1 gelten die in § 6
+  Abs 2 Z 1 und 2 des Wiener Veranstaltungsgesetzes, LGBl. Nr. 12/1971 idF LGBl. Nr. 44/2019, genannten Gebiete als Volksbelustigungsorte.
+  Ob ein Ort dazugehört, ist Eingabe; ob eine Verordnung nach § 36 Abs 1 erlassen ist, ist nicht geprüft.
 * **Lesart (Gewinnarten):** Das Modell hat fünf Gewinnarten (keiner, Ware, Freispiele, Geld oder Wertgutschein, Tickets), die sich
   ausschließen; Waren und Freispiele zugleich nennt § 15 Abs 2 nicht. Ob ein Gerät ein Glücksspielapparat ist (dann gilt das
   Glücksspielgesetz), ob es eine Vermögensleistung vorsieht und die Zuordnung eines Gewinns zu einer Gewinnart sind Tat- und
@@ -73,8 +77,9 @@ Abgefragt am 13. 12. 2026: `ris.py judikatur "Wr VeranstaltungsG 2020" --gericht
   als Nutzfläche gleich oder größer 5 mal Gerätezahl (die Fläche muss nicht frei, nur vorhanden sein).
 * Die Anzeige (Abs 3: Gutachten, Inhalt), die Kennzeichnung (Abs 2 Satz 1), die Ausnahme des Abs 6 (Kinderunterhaltungsapparate,
   rein mechanische Geräte, sportlicher Wettbewerb; dazu VwGH Ra 2023/02/0015, Entscheidungstext `ECLI:AT:VWGH:2025:RA2023020015.L00`: Eine Kindereisenbahn ist
-  nicht schon deshalb ein Kinderunterhaltungsapparat, weil nur Kinder sie benutzen), die persönliche Bewilligung (§ 13) und die Strafen
-  (§ 43 Abs 3 Z 4, siehe `WrVG.Betrieb`).
+  nicht schon deshalb ein Kinderunterhaltungsapparat, weil nur Kinder sie benutzen), die persönliche Bewilligung (§ 13) und die Strafen:
+  Geräte, die § 15 Abs 1 und 2 nicht entsprechen, sind nach § 42 Z 4 verboten (§ 43 Abs 1 Z 8: bis 12 000 Euro, mindestens 1 200 Euro
+  nach Abs 8; nicht modelliert), sonstige Übertretungen § 43 Abs 3 Z 4, siehe `WrVG.Betrieb`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -150,7 +155,7 @@ theorem drei_immer_zulaessig (s : Betriebsstaette) (n : Nat) (h : n ≤ 3) : anz
   unfold anzahlZulaessig
   simp [h]
 
-/-- **Satz (Abs 5 Z 1):** Unter 400 Quadratmetern Nutzfläche sind es höchstens drei Geräte. -/
+/-- **Satz (Abs 5 Z 1):** Außerhalb von Volksbelustigungsorten sind es unter 400 Quadratmetern Nutzfläche höchstens drei Geräte. -/
 theorem unter_400_hoechstens_drei (s : Betriebsstaette) (n : Nat) (hv : s.imVolksbelustigungsort = false) (hf : s.nutzflaecheQm < 400)
     (h : anzahlZulaessig s n = true) : n ≤ 3 := by
   unfold anzahlZulaessig at h

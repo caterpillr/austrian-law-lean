@@ -8,7 +8,7 @@ import AustrianLawLean.WrVG.Betrieb
 
 ## Sachverhalt
 
-Ein Wiener Verein („Grätzelverein“, ein fiktiver Verein) plant ein öffentliches Straßenfest im Freien auf einem Platz, für den die
+Ein Wiener Verein (‚Grätzelverein‘, ein fiktiver Verein) plant ein öffentliches Straßenfest im Freien auf einem Platz, für den die
 Eignung als Veranstaltungsstätte nie festgestellt wurde. Beginn Samstag, 19. Juni 2027, Live-Band, geplant sind höchstens 280 Personen
 gleichzeitig, die Lärmgrenzwerte des § 23 Abs 3 sollen eingehalten werden. Als veranstaltungsrechtliche Geschäftsführung kommt Person A
 (eigenberechtigt, Wohnsitz in Wien, vor zwei Jahren wegen einer vorsätzlichen Körperverletzung zu vier Monaten Freiheitsstrafe verurteilt,
@@ -25,7 +25,7 @@ wenn der Verein ein anmeldepflichtiges Fest ohne Anmeldung durchführt?
 * **Eine Woche Vorlauf (`faell_anzeige_frist`):** Die Anzeige am 12. Juni 2027 wahrt die Frist von § 23 Abs 8 (zurückgerechnet: sieben Tage vor dem
   19. Juni ist Samstag, der 12. Juni), eine am 13. Juni nicht.
 * **Der Verein braucht einen Geschäftsführer (`faell_geschaeftsfuehrer`):** Er ist keine natürliche Person (§ 7 Abs 1). Person A scheidet
-  aus: Eine vorsätzliche Verurteilung zu mehr als drei Monaten Freiheitsstrafe, nicht getilgt, nimmt die Zuverlässigkeit (§ 6 Abs 3 Z 1); die
+  aus: Eine vorsätzliche Verurteilung zu mehr als drei Monaten Freiheitsstrafe, nicht getilgt, nimmt die Zuverlässigkeit (§ 6 Abs 3 Z 1); 
   § 9 Abs 1 spricht vom Ausschluss von der Durchführung; ob es für die
   Geschäftsführung eine Nachsicht gibt, ist hier nicht beantwortet. Bei Person B liegt kein Ausschlussgrund nach
   § 6 Abs 3 Z 1 und 2 vor, und die Voraussetzungen des § 6 Abs 2 sind erfüllt.

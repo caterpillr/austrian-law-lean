@@ -51,9 +51,9 @@ Modul nicht.
   Veranstaltung nach jeder groß. Liegt nur eine weitere Zahl darüber, bleibt es offen (`gross_offen`), und die Entscheidungsfrist reicht vom
   Ende der kurzen bis zum Ende der langen Frist (`beispiel_gross_offen`).
 * **Vorlaufzeiten sind Rückwärtsfristen:** Fällt der rechnerisch letzte Tag auf einen Sonntag oder Feiertag, ist eine Anzeige an
-  diesem Tag offen (`grenze_vorlauf_sonntag`); nach ihm ist sie in jedem Fall verspätet (`zu_spaet_nein`).
+  diesem Tag offen (am Beispiel eines Sonntags geprüft: `grenze_vorlauf_sonntag`); nach ihm ist sie in jedem Fall verspätet (`zu_spaet_nein`).
 * **„Erst nach“ genügt allein nicht:** Ohne Eignungsfeststellung bzw. Kenntnisnahme darf nicht durchgeführt werden; mit ihr folgt aus
-  diesem Satz noch nicht, dass durchgeführt werden darf (`durchfuehrung_nie_ja`).
+  diesem Satz noch nicht, dass durchgeführt werden darf (`beispiel_durchfuehrung`, `durchfuehrung_nie_ja`).
 
 ## Nicht modelliert
 
@@ -67,7 +67,8 @@ Modul nicht.
   Lesart des vorangehenden Werktags); eine Zählregel steht im Gesetz nicht.
 * **Altbestand (§ 47 Wr. VG, Übergangsbestimmungen; gelesen in der Gesamtfassung vom 20. 12. 2026):** Frühere Eignungsfeststellungen für
   Dauerstätten gelten als generelle Eignungsfeststellung nach § 18 Abs 3, Stätten, die früher keine brauchten, als geeignet (Abs 2 und
-  3); in `durchfuehrungW` ist das bei `eignungRechtskraeftig` mitzuzählen. Für diese Stätten war die erste wiederkehrende Prüfung
+  3); für sie kommt damit im Umfang der Feststellung das vereinfachte Verfahren
+  (§ 17, `kenntnisnahme`) in Betracht, nicht eine neue Feststellung. Für diese Stätten war die erste wiederkehrende Prüfung
   spätestens fünf Jahre nach Inkrafttreten fällig (Abs 3); diese Frist rechnet `naechstePruefungSpaetestens` nicht. Anhängige Verfahren
   liefen nach altem Recht weiter (Abs 5). Übergangsbestimmungen einzelner Novellen sind nicht abgefragt.
 * Keine Genehmigungsfiktion: Das Wr. VG sieht keine Wirkung des Fristablaufs vor (nicht nachgeprüft: Entscheidungspflicht
@@ -168,10 +169,14 @@ def vorlaufMobileAnlage : Nat := 28
     20. 12. 2026). -/
 def vorlaufZweiWochen : Nat := 14
 
+example : rechtzeitigVorher vorlaufZweiWochen ⟨2027, 6, 1⟩ ⟨2027, 6, 15⟩ = .ja ∧
+    rechtzeitigVorher vorlaufZweiWochen ⟨2027, 6, 2⟩ ⟨2027, 6, 15⟩ = .nein := by decide
+
 /-- **§ 15 Abs 3 Satz 1 und § 23 Abs 8 Satz 1:** eine Woche, 7 Tage. -/
 def vorlaufWoche : Nat := 7
 
-/-- **§ 21 Abs 1:** Muss die Veranstaltungsstätte wiederkehrend geprüft werden? Auf Dauer bewilligt und Fassungsraum 500 oder mehr. -/
+/-- **§ 21 Abs 1:** Muss die Veranstaltungsstätte wiederkehrend geprüft werden? Auf Dauer bewilligt und Fassungsraum 500 oder mehr. Stätten, die nach § 47 Abs 3
+    als geeignet gelten, fallen nach dessen Satz 2 auch unter § 21 und sind hier wie bewilligte einzugeben. -/
 def wiederkehrendePruefung (aufDauerBewilligt : Bool) (fassungsraum : Nat) : Bool :=
   aufDauerBewilligt && decide (500 ≤ fassungsraum)
 
@@ -311,7 +316,7 @@ theorem grenze_vorlauf_sonntag :
     rechtzeitigVorher vorlaufWoche ⟨2027, 6, 13⟩ ⟨2027, 6, 20⟩ = .offen ∧
     rechtzeitigVorher vorlaufWoche ⟨2027, 6, 14⟩ ⟨2027, 6, 20⟩ = .nein := by decide
 
-/-- § 21 Abs 1: Prüfpflicht ab Fassungsraum 500, bei 499 nicht; ohne Bewilligung auf Dauer nie. -/
+/-- § 21 Abs 1: Prüfpflicht ab Fassungsraum 500, bei 499 nicht; ohne Bewilligung auf Dauer nicht (Beispiel: 800). -/
 theorem grenze_pruefung_500 :
     wiederkehrendePruefung true 499 = false ∧ wiederkehrendePruefung true 500 = true ∧
     wiederkehrendePruefung false 800 = false := by decide
