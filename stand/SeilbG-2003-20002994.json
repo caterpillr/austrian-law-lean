@@ -94,5 +94,15 @@
         "AustrianLawLean/SeilbG/Konzession.lean"
       ]
     }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "SeilbG 2003 §28",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Konzession.lean"
+      ]
+    }
   ]
 }
