@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.MaterielleFrist
 
 /-!
 # Anweisung: Ermächtigung, Annahme, Einwendungen, Widerruf (§§ 1400 bis 1403 ABGB)
@@ -33,16 +34,16 @@ Keine Spannung belegt: Die gelesenen Rechtssätze bestätigen oder ergänzen den
 * § 1401 Abs 3 sagt „wenn nichts anderes vereinbart ist“; RS0033078 sagt, die Anweisung sei im Zweifel zahlungshalber gegeben. Beides betrifft den Zeitpunkt der Tilgung, das Modell trennt „mit Annahme“ und „mit Leistung“ und nimmt die Vereinbarung als Eingabe.
 * § 1402 sagt „nur solche Einwendungen“; das Modell rechnet die drei genannten Gruppen als zulässig und Deckungs- und Valutaverhältnis als nicht zulässig (RS0033174 bestätigt das); vor der Annahme sagt § 1402 nichts.
 * § 1403 Abs 1 Satz 2 sagt „kein anderer Rechtsgrund“ und verweist auf das Vollmachtsrecht; das Modell erfasst nur das Nichterlöschen durch den Tod.
-* § 1403 Abs 2 sagt „verjährt in drei Jahren“ ohne den Beginn der Frist; das Modell zählt vollendete Jahre ab dem Beginn der Frist nach den allgemeinen Regeln (nicht modelliert).
+* § 1403 Abs 2 sagt „verjährt in drei Jahren“ ohne den Beginn der Frist; das Modell nimmt den Tag, an dem sie beginnt, als Eingabe.
 
 ## Befunde
 
 * **§ 1400: Einen unmittelbaren Anspruch erlangt der Empfänger genau mit dem Zugang der Annahmeerklärung des Angewiesenen (`anspruch_gdw_zugekommen`).**
 * **§ 1401: Der Angewiesene muss der Anweisung folgen, soweit er dem Anweisenden schuldet, höchstens bis zum Anweisungsbetrag (`folgepflicht_ist_min`, `folgepflicht_nie_ueber_anweisung`); der Empfänger muss auffordern, wenn die Anweisung seine Schuld tilgen soll und er sie angenommen hat (`aufforderungspflicht_gdw`); er muss unverzüglich anzeigen, wenn er nicht Gebrauch macht oder der Angewiesene verweigert (`anzeigepflicht_gdw`); mangels Vereinbarung tilgt erst die Leistung (`tilgung_mangels_vereinbarung_erst_durch_leistung`).**
 * **§ 1402: Nach der Annahme sind nur Einwendungen gegen die Gültigkeit der Annahme, aus dem Inhalt der Anweisung und aus persönlichen Beziehungen zum Empfänger zulässig (`einwendung_gdw`, `deckung_valuta_nie_zulaessig`).**
-* **§ 1403: Vor der Annahme kann der Anweisende widerrufen, nach ihr nicht (`widerruf_vor_und_nach_annahme`); der Tod beendet die Anweisung nicht (`tod_erlischt_nie`); der Anspruch des Empfängers verjährt mit Vollendung des dritten Jahres (`verjaehrung_grenze`).**
+* **§ 1403: Vor der Annahme kann der Anweisende widerrufen, nach ihr nicht (`widerruf_vor_und_nach_annahme`); der Tod beendet die Anweisung nicht (`tod_erlischt_nie`); der Anspruch des Empfängers verjährt mit Ablauf des letzten Tages der drei Jahre: Eine Klage an diesem Tag ist noch rechtzeitig (`verjaehrung_grenze`, `verjaehrung_beispiele`).**
 
-**Annahmen:** (1) Beträge in ganzen Cent, Verjährung in vollendeten Jahren. (2) Ob die Erklärung zugekommen ist, ist Tatsache als Eingabe. (3) Die Vereinbarung über den Zeitpunkt der Tilgung ist Eingabe (`none`: nichts vereinbart).
+**Annahmen:** (1) Beträge in ganzen Cent. Die Verjährung rechnet in Kalendertagen. Eine Klage am letzten Tag ist rechtzeitig, erst am Tag danach ist verjährt. Fällt der letzte Tag auf einen Samstag, Sonntag oder Feiertag, ist die Klage am nächsten Werktag rechtzeitig (§ 903 Satz 3 ABGB, `NOR12018627`; für Verjährungsfristen OGH RS0017550; Rechnung in `Grundlagen.MaterielleFrist`); der Karfreitag bleibt `offen`. Ist eine Hemmung oder Unterbrechung behauptet, ist das Ergebnis nach dem Ende `offen`. (2) Ob die Erklärung zugekommen ist, ist Tatsache als Eingabe. (3) Die Vereinbarung über den Zeitpunkt der Tilgung ist Eingabe (`none`: nichts vereinbart).
 
 ## Nicht modelliert
 
@@ -57,6 +58,10 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: §§ 1400–1403 ABGB, OGH RS0032722, RS0033004 | `anspruch_gdw_zugekommen`, `folgepflicht_ist_min`, `einwendung_gdw`, `verjaehrung_grenze`
 
 namespace AustrianLawLean.ABGB.Anweisung
+
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
+open AustrianLawLean.Grundlagen.MaterielleFrist (inFristMitHemmung bis_zum_ende_mit_hemmung mit_hemmung_nie_abgelaufen)
 
 /-! ## Annahme und Anspruch (§ 1400 ABGB) -/
 
@@ -192,24 +197,45 @@ theorem tod_erlischt_nie (s : AnnahmeStand) :
     anweisungErlischt .todAnweisender s = some false ∧ anweisungErlischt .todAngewiesener s = some false := by
   exact ⟨rfl, rfl⟩
 
-/-- § 1403 Abs 2: Der Anspruch des Empfängers gegen den Angewiesenen verjährt in drei Jahren (vollendete Jahre seit Beginn der Frist). -/
-def anspruchVerjaehrt (vollendeteJahre : Nat) : Bool :=
-  3 ≤ vollendeteJahre
+/-- § 1403 Abs 2: Ist der Anspruch des Empfängers gegen den Angewiesenen verjährt, wenn er am Tag `klage` klagt? Die drei Jahre laufen ab
+    `beginn` (Eingabe, der Wortlaut nennt den Beginn nicht). Am letzten Tag `nein`, danach `ja`. -/
+def anspruchVerjaehrt (k : Fristkalender) (beginn klage : Grundlagen.Datum) (hemmungBehauptet : Bool) : Wertung :=
+  (inFristMitHemmung k (beginn.plusJahre 3) klage hemmungBehauptet).nicht
 
-/-- **Befund (§ 1403 Abs 2):** Die Verjährung tritt mit dem dritten vollendeten Jahr ein, nicht davor. -/
-theorem verjaehrung_grenze (j : Nat) : anspruchVerjaehrt j = true ↔ 3 ≤ j := by
-  simp [anspruchVerjaehrt]
+/-- **Befund (§ 1403 Abs 2):** Bis zum letzten Tag der drei Jahre, diesen eingeschlossen, ist der Anspruch nicht verjährt. -/
+theorem verjaehrung_grenze (k : Fristkalender) (beginn klage : Grundlagen.Datum) (h : Bool)
+    (hk : Grundlagen.Datum.le klage (beginn.plusJahre 3) = true) : anspruchVerjaehrt k beginn klage h = .nein := by
+  rw [anspruchVerjaehrt, bis_zum_ende_mit_hemmung k _ klage h hk]; rfl
+
+/-- **Befund (§ 1403 Abs 2):** Ist eine Hemmung oder Unterbrechung behauptet, meldet das Modell nie sicher „verjährt“. -/
+theorem hemmung_nie_sicher_verjaehrt (k : Fristkalender) (beginn klage : Grundlagen.Datum) :
+    anspruchVerjaehrt k beginn klage true ≠ .ja := by
+  have h := mit_hemmung_nie_abgelaufen k (beginn.plusJahre 3) klage
+  unfold anspruchVerjaehrt
+  cases hc : inFristMitHemmung k (beginn.plusJahre 3) klage true <;> simp_all [Wertung.nicht]
+
+/-- Beispiele. Beginn 10. 6. 2024: Klage am Donnerstag, 10. 6. 2027, nicht verjährt, am 11. 6. verjährt, bei behaupteter Hemmung `offen`.
+    Beginn 14. 7. 2026, Ende am Samstag, 14. 7. 2029: Klage am Montag, 16. 7., nicht verjährt, am 17. 7. verjährt. Beginn 26. 3. 2024, Ende am
+    Karfreitag, 26. 3. 2027: am Dienstag nach Ostern `offen`, am Mittwoch verjährt. -/
+theorem verjaehrung_beispiele :
+    anspruchVerjaehrt (argKalender .offen) ⟨2024, 6, 10⟩ ⟨2027, 6, 10⟩ false = .nein ∧
+    anspruchVerjaehrt (argKalender .offen) ⟨2024, 6, 10⟩ ⟨2027, 6, 11⟩ false = .ja ∧
+    anspruchVerjaehrt (argKalender .offen) ⟨2024, 6, 10⟩ ⟨2027, 6, 11⟩ true = .offen ∧
+    anspruchVerjaehrt (argKalender .offen) ⟨2026, 7, 14⟩ ⟨2029, 7, 16⟩ false = .nein ∧
+    anspruchVerjaehrt (argKalender .offen) ⟨2026, 7, 14⟩ ⟨2029, 7, 17⟩ false = .ja ∧
+    anspruchVerjaehrt (argKalender .offen) ⟨2024, 3, 26⟩ ⟨2027, 3, 30⟩ false = .offen ∧
+    anspruchVerjaehrt (argKalender .offen) ⟨2024, 3, 26⟩ ⟨2027, 3, 31⟩ false = .ja := by
+  decide +kernel
 
 /-- Beispiele: Angewiesener schuldet 700, Anweisung über 1000: Folgepflicht 700; nach Annahme ist die Einwendung aus dem Valutaverhältnis nicht zulässig, die aus persönlicher Beziehung zulässig; ohne
-    Vereinbarung ist die Schuld nach der bloßen Annahme nicht getilgt; Verjährung nach 2 Jahren nicht, nach 3 Jahren ja. -/
+    Vereinbarung ist die Schuld nach der bloßen Annahme nicht getilgt. -/
 theorem anweisung_beispiele :
     folgepflichtCent 700 1000 = 700 ∧
     einwendungZulaessig true .valutaverhaeltnis = some false ∧ einwendungZulaessig true .persoenlicheBeziehung = some true ∧
     einwendungZulaessig false .inhaltAnweisung = none ∧
     schuldGetilgt none true false = false ∧ schuldGetilgt (some .mitAnnahme) true false = true ∧
     hatUnmittelbarenAnspruch .erklaertNichtZugekommen = false ∧ hatUnmittelbarenAnspruch .zugekommen = true ∧
-    mussAuffordern true true = true ∧ mussAnzeigen false false true = true ∧ mussAnzeigen false false false = false ∧
-    anspruchVerjaehrt 2 = false ∧ anspruchVerjaehrt 3 = true := by
+    mussAuffordern true true = true ∧ mussAnzeigen false false true = true ∧ mussAnzeigen false false false = false := by
   decide
 
 end AustrianLawLean.ABGB.Anweisung

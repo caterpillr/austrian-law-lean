@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.MaterielleFrist
 import AustrianLawLean.ABGB.BuergschaftVertrag
 
 /-!
@@ -14,7 +15,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abfragen am 15. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §1363"` (17 Treffer, die ersten zehn mit Text gelesen), `"ABGB §1367"` (4 Treffer, alle gelesen). Nicht abgefragt: die übrigen sieben Treffer zu § 1363, VwGH und VfGH.
+Abfragen am 15. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §1363"` (17 Treffer, die ersten zehn mit Text gelesen), `"ABGB §1367"` (4 Treffer, alle gelesen). Am 22. 12. 2026 in den Entscheidungstexten: `--entscheidungstexte --suchworte "'§ 1367 ABGB'"` (3 Treffer; 3 Ob 549/80 und 9 ObA 298/99k zur Frist gelesen, 1 Ob 565/81 betrifft § 1409). Nicht abgefragt: die übrigen sieben Treffer zu § 1363, VwGH und VfGH.
 * **§ 1363, OGH RS0032155** (`ECLI:AT:OGH0002:1974:RS0032155`, 2 Ob 237/74 u. a.; zuletzt 27. 4. 2026): »Bürgschaften können ohne Rücksicht auf die Dauer des zu befestigenden Rechtsgeschäftes zeitlich begrenzt werden.« **RS0032272** (`ECLI:AT:OGH0002:1973:RS0032272`, 5 Ob 57/73 u. a.; zuletzt 27. 4. 2026): Bankgarantien seien üblicherweise befristet, »aber auch Bürgschaften können zeitlich begrenzt werden«.
 * **§ 1363, OGH RS0111691** (`ECLI:AT:OGH0002:1999:RS0111691`, 1 Ob 326/98t u. a.; zuletzt 27. 2. 2025): »Eine Bürgschaft als Dauerschuldverhältnis kann entweder durch ordentliche oder durch außerordentliche Kündigung mit der Wirkung ex nunc beendet werden. Eine Bürgschaft auf unbestimmte Zeit kann nach angemessener Dauer aufgelöst werden, es sei denn, die Bürgenhaftung wäre unwiderruflich übernommen worden, was deren Beendigung nur mehr aus wichtigen Gründen zuließe.«
 * **§ 1363, OGH RS0032209** (`ECLI:AT:OGH0002:1981:RS0032209`, 1 Ob 599/81 u. a.; zuletzt 29. 11. 2021): »Die Bürgschaftsschuld verjährt ohne Rücksicht auf die für die Hauptschuld geltende Verjährung in dreißig Jahren und nur bei tatsächlicher früherer Verjährung der Hauptschuld mit dieser«; eine Unterbrechung der Verjährung gegen den Hauptschuldner müsse der Bürge innerhalb der dreißigjährigen Verjährungsfrist gegen sich gelten lassen. **RS0032296** (`ECLI:AT:OGH0002:1933:RS0032296`, 3 Ob 1124/32 u. a.; zuletzt 23. 10. 2018): »Die Verpflichtung aus der Bürgschaft verjährt in dreißig Jahren; sie erlischt aber, wenn die Hauptschuld infolge Ablaufs einer kürzeren Verjährungsfrist erloschen ist.«
@@ -29,7 +30,10 @@ Abfragen am 15. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §1363"` (17 T
 **Wortlautfragen (keine Spannung zwischen Wortlaut und Rechtsprechung):**
 * § 1363 Satz 1 sagt, die Verbindlichkeit des Bürgen höre „verhältnißmäßig“ mit der des Schuldners auf. Ob das heißt, die Haftung sei höchstens so hoch wie der Rest der Hauptschuld, oder ob eine anteilige Kürzung gemeint ist, sagt der Wortlaut nicht; das Modell nimmt den Höchstbetrag (Rest der Hauptschuld) und verwendet `haftungCent` aus `ABGB.BuergschaftVertrag`.
 * § 1363 Satz 2 sagt, der auf eine gewisse Zeit verpflichtete Bürge hafte „nur für diesen Zeitraum“; ob die Haftung am letzten Tag des Zeitraums noch besteht, sagt der Wortlaut nicht. Das Modell lässt den Fall des Zeitpunkts auf der Grenze offen (`haftetZeitpunkt`).
-* § 1367 sagt „binnen drey Jahren nach dem Tode“; wie die Frist berechnet wird, wurde nicht untersucht. Das Modell nimmt die Zahl der vollendeten Jahre seit dem Tod als Eingabe.
+* § 1367 sagt „binnen drey Jahren nach dem Tode“; das Modell rechnet drei Jahre in Kalendertagen ab dem Todestag (§§ 902, 903 ABGB); eine Einmahnung am letzten Tag ist noch „in der Zwischenzeit“. OGH 3 Ob 549/80 (11. 6. 1980, `JJT_19800611_OGH0002_0030OB00549_8000000_000`): Die ungesicherte Bürgschaftsschuld erlischt drei Jahre nach dem Tod des Bürgen, »wenn sie vom Gläubiger nicht vorher gegenüber dem Erben eingemahnt wurde«; bei fristgerechter Mahnung dauere die Haftung des Erben »ohne die angeführte zeitliche Beschränkung fort«.
+* § 1367 verlangt die Einmahnung der „verfallene[n] Schuld“. Was gilt, wenn die Schuld in den drei Jahren gar nicht fällig wird, sagt der Wortlaut nicht; das Modell gibt dann nach dem Ende `offen`.
+* § 1367 sagt nicht, ob bei der außergerichtlichen Einmahnung der Tag der Absendung oder des Zugangs zählt; das Modell nimmt den Tag der Einmahnung als Eingabe.
+* Fällt der letzte Tag des § 1367 auf einen Samstag, Sonntag oder Feiertag, genügt im Modell die Einmahnung am nächsten Werktag. Das ist eine Folgerung aus § 903 Satz 3 ABGB (`NOR12018627`), der auch für gesetzliche Fristen gilt (OGH 6 Ob 575/94, siehe `Grundlagen.MaterielleFrist`); eine Entscheidung gerade zu dieser Frist ist nicht gefunden. Auch ob eine Hemmung wirkt, ist nicht entschieden (RS0032352: keine Verjährungsfrist); ist sie behauptet, bleibt das Ergebnis nach dem Ende `offen`.
 * § 1367 sagt „von dem Erben die verfallene Schuld“: ob die Einmahnung bei jedem von mehreren Erben nötig ist, sagt der Wortlaut nicht; das Modell nimmt die Einmahnung beim Erben als Eingabe.
 
 **Offene Frage der Rechtsprechung (nicht entschieden):** RS0013962 beurteilt die Bekundung, der Bürge werde nach der Zahlung (irrig) aus der Haftung entlassen, als Wissenserklärung; RS0032348 (`ABGB.BuergschaftSchutz`) sagt zur Erklärung der Entlassung oder des Erlöschens, sie sei eine Willenserklärung. Wie beide zusammenpassen, wurde nicht untersucht; das Modell führt die Frage nicht.
@@ -55,15 +59,15 @@ Abfragen am 15. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §1363"` (17 T
 ## Befunde
 
 * **§ 1363: Die Haftung des Bürgen endet mit der Hauptschuld (`haftung_endet_mit_hauptschuld`); die Haftung nach Befristung besteht im Zeitraum, nicht danach, auf der Grenze bleibt sie offen (`befristung_zeitraum`, `befristung_grenze_offen`); die Entlassung eines Mitbürgen wirkt gegenüber dem Gläubiger, nicht gegenüber den übrigen Mitbürgen (`entlassung_nur_gegenueber_glaeubiger`); Lesarten zur Verjährung und zur Kündigung, siehe Spannungen.**
-* **§ 1367: Die Bürgschaft erlischt drei Jahre nach dem Tod des Bürgen, wenn sie nicht durch Hypothek oder Faustpfand befestigt ist und der Gläubiger den Erben nicht eingemahnt hat (`erloschen_nach_tod_voraussetzungen`); jede der Bedingungen allein verhindert das Erlöschen (`erloschen_nach_tod_grenzen`, `ohne_ablauf_kein_erloeschen`); bei Wechselbürgschaft gilt § 1367 nicht (`wechselbuergschaft_nicht_erfasst`); die Verfristung ist keine Verjährung (`verfristung_kein_verjaehrungseinwand`).**
-* **Nicht-Leerheit:** `erloeschen_beispiele` erreicht jeden Ausgang der Entscheidungsfunktionen.
+* **§ 1367: Die Bürgschaft erlischt mit Ablauf des letzten Tages der drei Jahre nach dem Tod des Bürgen, wenn sie nicht durch Hypothek oder Faustpfand befestigt ist und der Gläubiger den Erben nicht eingemahnt hat (`erloschen_nach_tod_voraussetzungen`); eine Einmahnung am letzten Tag ist rechtzeitig, eine spätere hilft nicht mehr (`einmahnung_in_der_frist`, `erloschen_nach_tod_kalender`); jede der Bedingungen allein verhindert das Erlöschen (`erloschen_nach_tod_grenzen`, `ohne_ablauf_kein_erloeschen`); bei Wechselbürgschaft gilt § 1367 nicht (`wechselbuergschaft_nicht_erfasst`); die Verfristung ist keine Verjährung (`verfristung_kein_verjaehrungseinwand`).**
+* **Nicht-Leerheit:** `erloeschen_beispiele`, `lesarten_zeit_beispiel` und `erloschen_nach_tod_grenzen` erreichen jeden Ausgang der Entscheidungsfunktionen.
 
-**Annahmen:** (1) Die Tatsachen (Hauptschuld, Zeit, Befristung, Einmahnung, Befestigung) sind Eingaben. (2) „Angemessene Dauer“ und „wichtiger Grund“ sind Wertungen (`ja`, `nein`, `offen`). (3) Zeiten sind in vollendeten Jahren oder in Tagen als natürliche Zahlen gegeben. (4) Die Verjährung der Hauptschuld ist Eingabe: das Erlöschen der Hauptschuld, gleich aus welchem Grund, beendet die Bürgschaft. (5) Die Befestigung nach § 1367 durch Hypothek oder Faustpfand ist ein einziges Merkmal (Eingabe).
+**Annahmen:** (1) Die Tatsachen (Hauptschuld, Zeit, Befristung, Einmahnung, Befestigung) sind Eingaben. (2) „Angemessene Dauer“ und „wichtiger Grund“ sind Wertungen (`ja`, `nein`, `offen`). (3) Die Befristung nach § 1363 Satz 2 zählt Tage als natürliche Zahlen; die dreißig Jahre (RS0032209) und die drei Jahre des § 1367 rechnen in Kalendertagen. Zu den dreißig Jahren ab Fälligkeit: Eine Klage am letzten Tag ist rechtzeitig, erst am Tag danach ist verjährt. Fällt der letzte Tag auf einen Samstag, Sonntag oder Feiertag, ist die Klage am nächsten Werktag rechtzeitig (§ 903 Satz 3 ABGB, `NOR12018627`; für Verjährungsfristen OGH RS0017550; Rechnung in `Grundlagen.MaterielleFrist`); der Karfreitag bleibt `offen`. Ist eine Hemmung oder Unterbrechung behauptet, ist das Ergebnis nach dem Ende `offen`. (4) Die Verjährung der Hauptschuld ist Eingabe: das Erlöschen der Hauptschuld, gleich aus welchem Grund, beendet die Bürgschaft. (5) Die Befestigung nach § 1367 durch Hypothek oder Faustpfand ist ein einziges Merkmal (Eingabe).
 
 ## Nicht modelliert
 
-* § 1363: Anrechnung von Teilzahlungen (siehe `ABGB.BuergschaftVertrag`), Klauseln im Formblatt (RS0016906), Verzicht auf eine dingliche Haftung (RS0087235), Vollstreckung auf Befreiung des Bürgen (RS0109452), die übrigen sieben nicht abgefragten Treffer, Unterbrechung der Verjährung gegen den Hauptschuldner (RS0032209), Regress gegen den Mitschuldner im Einzelnen (RS0017488, siehe `ABGB.BuergschaftRueckgriff`), Garantie und Patronatserklärung.
-* § 1367: Berechnung der Frist, mehrere Erben, Inhalt der Einmahnung, Wirkung der Befestigung im Einzelnen.
+* § 1363: Anrechnung von Teilzahlungen (siehe `ABGB.BuergschaftVertrag`), Klauseln im Formblatt (RS0016906), Verzicht auf eine dingliche Haftung (RS0087235), Vollstreckung auf Befreiung des Bürgen (RS0109452), die übrigen sieben nicht abgefragten Treffer, die Unterbrechung der Verjährung gegen den Hauptschuldner im Einzelnen (RS0032209; als Behauptung in `buergschaftErloschenDurchZeit`), Regress gegen den Mitschuldner im Einzelnen (RS0017488, siehe `ABGB.BuergschaftRueckgriff`), Garantie und Patronatserklärung.
+* § 1367: mehrere Erben, Inhalt der Einmahnung, Wirkung der Befestigung im Einzelnen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -74,6 +78,8 @@ namespace AustrianLawLean.ABGB.BuergschaftErloeschen
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.ABGB.BuergschaftVertrag
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
+open AustrianLawLean.Grundlagen.MaterielleFrist (inFristMitHemmung bis_zum_ende_mit_hemmung mit_hemmung_nie_abgelaufen)
 
 /-! ## Erlöschen mit der Hauptschuld (§ 1363 Satz 1 ABGB) -/
 
@@ -109,23 +115,44 @@ inductive LesartZeit where
   | mitDreissigJahren
   deriving DecidableEq, Repr
 
-/-- Ist die Bürgschaftsschuld erloschen? `jahre`: seit Fälligkeit vergangene vollendete Jahre; `hauptschuldErloschen`: die Hauptschuld ist erloschen, gleich aus welchem Grund (auch durch kürzere Verjährung, RS0032296). -/
-def buergschaftErloschenDurchZeit (l : LesartZeit) (jahre : Nat) (hauptschuldErloschen : Bool) : Bool :=
-  hauptschuldErloschen || (match l with
-    | .nurWortlaut => false
-    | .mitDreissigJahren => decide (30 ≤ jahre))
+/-- Ist die Bürgschaftsschuld am Tag `tag` erloschen oder verjährt? `tag`: Tag der Klage gegen den Bürgen; `faelligkeit`: Beginn der dreißig Jahre;
+    `hauptschuldErloschen`: die Hauptschuld ist erloschen, gleich aus welchem Grund (auch durch kürzere Verjährung, RS0032296);
+    `hemmungBehauptet`: Hemmung oder Unterbrechung, auch die gegen den Hauptschuldner (RS0032209). Am letzten Tag der dreißig Jahre `nein`. -/
+def buergschaftErloschenDurchZeit (k : Fristkalender) (l : LesartZeit) (faelligkeit tag : Grundlagen.Datum)
+    (hauptschuldErloschen hemmungBehauptet : Bool) : Wertung :=
+  if hauptschuldErloschen then .ja
+  else match l with
+    | .nurWortlaut => .nein
+    | .mitDreissigJahren => (inFristMitHemmung k (faelligkeit.plusJahre 30) tag hemmungBehauptet).nicht
 
-/-- **Befund (Lesarten zu § 1363):** Die Lesarten weichen nur ab, wenn die Hauptschuld nicht erloschen ist und dreißig Jahre vergangen sind. -/
-theorem lesarten_zeit_weichen_nur_nach_dreissig_jahren_ab (j : Nat) (e : Bool)
-    (h : buergschaftErloschenDurchZeit .nurWortlaut j e ≠ buergschaftErloschenDurchZeit .mitDreissigJahren j e) :
-    e = false ∧ 30 ≤ j := by
-  cases e <;> simp_all [buergschaftErloschenDurchZeit]
+/-- **Befund (Lesarten zu § 1363):** Die Lesarten weichen nur ab, wenn die Hauptschuld nicht erloschen ist und der letzte Tag der dreißig Jahre
+    vorbei ist. -/
+theorem lesarten_zeit_weichen_nur_nach_dreissig_jahren_ab (k : Fristkalender) (f t : Grundlagen.Datum) (e u : Bool)
+    (h : buergschaftErloschenDurchZeit k .nurWortlaut f t e u ≠ buergschaftErloschenDurchZeit k .mitDreissigJahren f t e u) :
+    e = false ∧ Grundlagen.Datum.le t (f.plusJahre 30) = false := by
+  cases e with
+  | true => exact absurd rfl h
+  | false =>
+    refine ⟨rfl, ?_⟩
+    cases hle : Grundlagen.Datum.le t (f.plusJahre 30) with
+    | false => rfl
+    | true =>
+      refine absurd ?_ h
+      simp [buergschaftErloschenDurchZeit, bis_zum_ende_mit_hemmung k _ t u hle, nicht]
 
-/-- **Befund (Lesarten zu § 1363), Nicht-Leerheit und Grenze:** Nach 29 Jahren weichen die Lesarten nicht ab; nach 30 Jahren ohne erloschene Hauptschuld erlischt die Bürgschaft nur nach der zweiten Lesart; ist die Hauptschuld erloschen, nach beiden. -/
+/-- **Befund (Lesarten zu § 1363), Nicht-Leerheit und Grenze:** Fälligkeit am 10. 6. 1997. Klage am Donnerstag, 10. 6. 2027: nach beiden Lesarten nicht
+    erloschen; am 11. 6. 2027 nur nach der zweiten verjährt, bei behaupteter Unterbrechung `offen`. Ist die Hauptschuld erloschen, nach beiden
+    Lesarten `ja`. Fälligkeit am 14. 7. 1999, Ende am Samstag, 14. 7. 2029: am Montag, 16. 7., nicht verjährt, am 17. 7. verjährt. -/
 theorem lesarten_zeit_beispiel :
-    buergschaftErloschenDurchZeit .mitDreissigJahren 29 false = false ∧ buergschaftErloschenDurchZeit .mitDreissigJahren 30 false = true ∧
-    buergschaftErloschenDurchZeit .nurWortlaut 30 false = false ∧ buergschaftErloschenDurchZeit .nurWortlaut 0 true = true := by
-  decide
+    buergschaftErloschenDurchZeit (argKalender .offen) .mitDreissigJahren ⟨1997, 6, 10⟩ ⟨2027, 6, 10⟩ false false = .nein ∧
+    buergschaftErloschenDurchZeit (argKalender .offen) .mitDreissigJahren ⟨1997, 6, 10⟩ ⟨2027, 6, 11⟩ false false = .ja ∧
+    buergschaftErloschenDurchZeit (argKalender .offen) .mitDreissigJahren ⟨1997, 6, 10⟩ ⟨2027, 6, 11⟩ false true = .offen ∧
+    buergschaftErloschenDurchZeit (argKalender .offen) .nurWortlaut ⟨1997, 6, 10⟩ ⟨2027, 6, 11⟩ false false = .nein ∧
+    buergschaftErloschenDurchZeit (argKalender .offen) .nurWortlaut ⟨1997, 6, 10⟩ ⟨1997, 6, 10⟩ true false = .ja ∧
+    buergschaftErloschenDurchZeit (argKalender .offen) .mitDreissigJahren ⟨1997, 6, 10⟩ ⟨1997, 6, 10⟩ true false = .ja ∧
+    buergschaftErloschenDurchZeit (argKalender .offen) .mitDreissigJahren ⟨1999, 7, 14⟩ ⟨2029, 7, 16⟩ false false = .nein ∧
+    buergschaftErloschenDurchZeit (argKalender .offen) .mitDreissigJahren ⟨1999, 7, 14⟩ ⟨2029, 7, 17⟩ false false = .ja := by
+  decide +kernel
 
 /-! ## Kündigung der Dauerbürgschaft (RS0111691) -/
 
@@ -194,26 +221,89 @@ theorem entlassung_nur_gegenueber_glaeubiger :
 
 /-! ## Erlöschen nach dem Tod des Bürgen (§ 1367 ABGB) -/
 
-/-- § 1367: Ist der Bürgschaftsvertrag weder durch eine Hypothek noch durch ein Faustpfand befestigt, erlischt er binnen drei Jahren nach dem Tod des Bürgen, wenn der Gläubiger in der Zwischenzeit unterlassen hat, den Erben einzumahnen. Nach RS0032354 gilt das nicht für die Wechselbürgschaft. -/
-def erloschenNachTod (wechselbuergschaft befestigtDurchPfand erbeEingemahnt : Bool) (vollendeteJahreSeitTod : Nat) : Bool :=
-  !wechselbuergschaft && !befestigtDurchPfand && !erbeEingemahnt && decide (3 ≤ vollendeteJahreSeitTod)
+/-- Tatsachen zu § 1367. Keine Voreinstellungen. -/
+structure Todesfall where
+  /-- Wechselbürgschaft: § 1367 gilt nicht (RS0032354). -/
+  wechselbuergschaft : Bool
+  /-- Der Vertrag ist durch eine Hypothek oder ein Faustpfand befestigt. -/
+  befestigtDurchPfand : Bool
+  /-- Die Schuld wurde in den drei Jahren nach dem Tod fällig oder war es schon („verfallene Schuld“). -/
+  schuldVerfallen : Bool
+  /-- Todestag des Bürgen. -/
+  tod : Grundlagen.Datum
+  /-- Tag, an dem der Gläubiger den Erben gerichtlich oder außergerichtlich eingemahnt hat; `none`: nicht eingemahnt. -/
+  eingemahntAm : Option Grundlagen.Datum
+  /-- Eine Hemmung oder Unterbrechung der drei Jahre ist behauptet. -/
+  hemmungBehauptet : Bool
+  deriving DecidableEq, Repr
 
-/-- **Befund (§ 1367):** Sind alle Voraussetzungen erfüllt (keine Wechselbürgschaft, keine Befestigung, keine Einmahnung, drei Jahre), erlischt die Bürgschaft. -/
-theorem erloschen_nach_tod_voraussetzungen : erloschenNachTod false false false 3 = true := by decide
+/-- Der Tag, an dem die Frist des § 1367 geprüft wird: der Tag der Einmahnung, wenn sie bis zum Tag `tag` geschehen ist, sonst `tag`. -/
+def pruefTag (eingemahntAm : Option Grundlagen.Datum) (tag : Grundlagen.Datum) : Grundlagen.Datum :=
+  match eingemahntAm with
+  | none => tag
+  | some m => if Grundlagen.Datum.le m tag then m else tag
 
-/-- **Befund (§ 1367, Grenzen beidseitig):** Fehlt eine einzelne Voraussetzung (Befestigung, Einmahnung, Wechselbürgschaft, oder erst zwei Jahre), erlischt die Bürgschaft nicht. -/
+/-- § 1367: Ist die Bürgschaft am Tag `tag` erloschen? Weder durch Hypothek noch durch Faustpfand befestigt, erlischt sie drei Jahre nach dem
+    Tod des Bürgen, wenn der Gläubiger den Erben bis dahin nicht eingemahnt hat. Am letzten Tag `nein`. Wurde die Schuld nicht fällig, ist das
+    Ergebnis nach dem Ende `offen`. -/
+def erloschenNachTod (k : Fristkalender) (s : Todesfall) (tag : Grundlagen.Datum) : Wertung :=
+  if s.wechselbuergschaft || s.befestigtDurchPfand then .nein
+  else (inFristMitHemmung k (s.tod.plusJahre 3) (pruefTag s.eingemahntAm tag) (s.hemmungBehauptet || !s.schuldVerfallen)).nicht
+
+/-- Beispieldaten: Der Bürge starb am 10. 6. 2024, keine Wechselbürgschaft, keine Befestigung, die Schuld ist fällig, keine Einmahnung. -/
+def todJuni2024 : Todesfall :=
+  { wechselbuergschaft := false, befestigtDurchPfand := false, schuldVerfallen := true, tod := ⟨2024, 6, 10⟩, eingemahntAm := none,
+    hemmungBehauptet := false }
+
+/-- **Befund (§ 1367):** Sind alle Voraussetzungen erfüllt, ist die Bürgschaft am Tag nach den drei Jahren (11. 6. 2027) erloschen, am letzten Tag
+    (Donnerstag, 10. 6. 2027) noch nicht. -/
+theorem erloschen_nach_tod_voraussetzungen :
+    erloschenNachTod (argKalender .offen) todJuni2024 ⟨2027, 6, 11⟩ = .ja ∧
+    erloschenNachTod (argKalender .offen) todJuni2024 ⟨2027, 6, 10⟩ = .nein := by decide +kernel
+
+/-- **Befund (§ 1367, Grenzen beidseitig):** Zehn Jahre nach dem Tod: Mit Befestigung, als Wechselbürgschaft oder nach einer Einmahnung am letzten Tag
+    (10. 6. 2027) ist die Bürgschaft nicht erloschen; eine Einmahnung am 11. 6. 2027 kommt zu spät. War die Schuld nicht fällig oder ist eine
+    Hemmung behauptet, ist das Ergebnis `offen`. -/
 theorem erloschen_nach_tod_grenzen :
-    erloschenNachTod false true false 10 = false ∧ erloschenNachTod false false true 10 = false ∧
-    erloschenNachTod true false false 10 = false ∧ erloschenNachTod false false false 2 = false := by decide
+    erloschenNachTod (argKalender .offen) { todJuni2024 with befestigtDurchPfand := true } ⟨2034, 6, 12⟩ = .nein ∧
+    erloschenNachTod (argKalender .offen) { todJuni2024 with wechselbuergschaft := true } ⟨2034, 6, 12⟩ = .nein ∧
+    erloschenNachTod (argKalender .offen) { todJuni2024 with eingemahntAm := some ⟨2027, 6, 10⟩ } ⟨2034, 6, 12⟩ = .nein ∧
+    erloschenNachTod (argKalender .offen) { todJuni2024 with eingemahntAm := some ⟨2027, 6, 11⟩ } ⟨2034, 6, 12⟩ = .ja ∧
+    erloschenNachTod (argKalender .offen) { todJuni2024 with schuldVerfallen := false } ⟨2034, 6, 12⟩ = .offen ∧
+    erloschenNachTod (argKalender .offen) { todJuni2024 with hemmungBehauptet := true } ⟨2034, 6, 12⟩ = .offen := by decide +kernel
 
-/-- **Befund (§ 1367):** Vor Ablauf der drei Jahre erlischt die Bürgschaft in keinem Fall. -/
-theorem ohne_ablauf_kein_erloeschen (w b e : Bool) (j : Nat) (hj : j < 3) : erloschenNachTod w b e j = false := by
-  have : ¬ (3 ≤ j) := by omega
-  simp [erloschenNachTod, this]
+/-- **Beispiele (§ 1367, freier letzter Tag):** Tod am 14. 7. 2026, die drei Jahre enden am Samstag, 14. 7. 2029: Einmahnung am Montag, 16. 7.,
+    rechtzeitig, am 17. 7. zu spät. Tod am 26. 3. 2024, Ende am Karfreitag, 26. 3. 2027: Einmahnung am Dienstag nach Ostern `offen`. Eine erst
+    künftige Einmahnung zählt am gefragten Tag nicht. -/
+theorem erloschen_nach_tod_kalender :
+    erloschenNachTod (argKalender .offen) { todJuni2024 with tod := ⟨2026, 7, 14⟩, eingemahntAm := some ⟨2029, 7, 16⟩ } ⟨2030, 1, 2⟩ = .nein ∧
+    erloschenNachTod (argKalender .offen) { todJuni2024 with tod := ⟨2026, 7, 14⟩, eingemahntAm := some ⟨2029, 7, 17⟩ } ⟨2030, 1, 2⟩ = .ja ∧
+    erloschenNachTod (argKalender .offen) { todJuni2024 with tod := ⟨2024, 3, 26⟩, eingemahntAm := some ⟨2027, 3, 30⟩ } ⟨2030, 1, 2⟩ = .offen ∧
+    erloschenNachTod (argKalender .offen) { todJuni2024 with eingemahntAm := some ⟨2028, 1, 3⟩ } ⟨2027, 6, 10⟩ = .nein := by decide +kernel
+
+/-- **Befund (§ 1367):** Bis zum letzten Tag der drei Jahre, diesen eingeschlossen, erlischt die Bürgschaft ohne Einmahnung in keinem Fall. -/
+theorem ohne_ablauf_kein_erloeschen (k : Fristkalender) (s : Todesfall) (tag : Grundlagen.Datum) (hn : s.eingemahntAm = none)
+    (h : Grundlagen.Datum.le tag (s.tod.plusJahre 3) = true) : erloschenNachTod k s tag = .nein := by
+  unfold erloschenNachTod
+  split
+  · rfl
+  · simp only [hn, pruefTag]
+    rw [bis_zum_ende_mit_hemmung k _ tag _ h]; rfl
+
+/-- **Befund (§ 1367):** Hat der Gläubiger den Erben bis zum letzten Tag der drei Jahre eingemahnt, erlischt die Bürgschaft auch später nicht. -/
+theorem einmahnung_in_der_frist (k : Fristkalender) (s : Todesfall) (m tag : Grundlagen.Datum) (hm : s.eingemahntAm = some m)
+    (hmt : Grundlagen.Datum.le m tag = true) (h : Grundlagen.Datum.le m (s.tod.plusJahre 3) = true) :
+    erloschenNachTod k s tag = .nein := by
+  unfold erloschenNachTod
+  split
+  · rfl
+  · simp only [hm, pruefTag, hmt, if_true]
+    rw [bis_zum_ende_mit_hemmung k _ m _ h]; rfl
 
 /-- **Befund (RS0032354):** Bei Wechselbürgschaft erlischt die Bürgschaft nach § 1367 nie. -/
-theorem wechselbuergschaft_nicht_erfasst (b e : Bool) (j : Nat) : erloschenNachTod true b e j = false := by
-  simp [erloschenNachTod]
+theorem wechselbuergschaft_nicht_erfasst (k : Fristkalender) (s : Todesfall) (tag : Grundlagen.Datum) (h : s.wechselbuergschaft = true) :
+    erloschenNachTod k s tag = .nein := by
+  simp [erloschenNachTod, h]
 
 /-- Welche Einwendung der Schuldner erhebt. -/
 inductive Einwand where
@@ -232,11 +322,11 @@ def istAllgemeinerVerjaehrungseinwand : Einwand → Bool
 theorem verfristung_kein_verjaehrungseinwand :
     istAllgemeinerVerjaehrungseinwand .verfristungNachBuergentod = false ∧ istAllgemeinerVerjaehrungseinwand .verjaehrung = true := by decide
 
-/-- **Befund (Nicht-Leerheit):** Jeder Ausgang jeder Entscheidungsfunktion kommt vor. -/
+/-- **Befund (Nicht-Leerheit):** Jeder Ausgang der Entscheidungsfunktionen ohne Kalender kommt vor; die Fristen haben eigene Beispiele
+    (`lesarten_zeit_beispiel`, `erloschen_nach_tod_grenzen`). -/
 theorem erloeschen_beispiele :
     haftungNachTilgungCent 10000 0 = 0 ∧ haftungNachTilgungCent 10000 4000 = 4000 ∧ haftungNachTilgungCent 10000 20000 = 10000 ∧
     haftetZeitpunkt (some 30) 10 = .ja ∧ haftetZeitpunkt (some 30) 30 = .offen ∧ haftetZeitpunkt (some 30) 31 = .nein ∧
-    erloschenNachTod false false false 3 = true ∧ erloschenNachTod false false false 2 = false ∧
     entlassungWirkt .glaeubiger = true ∧ entlassungWirkt .uebrigeMitbuergen = false := by
   decide
 

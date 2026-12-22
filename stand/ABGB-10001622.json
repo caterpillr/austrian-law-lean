@@ -235,11 +235,18 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ABGB/Anweisung.lean",
+        "AustrianLawLean/ABGB/BuergschaftErloeschen.lean",
+        "AustrianLawLean/ABGB/Leibrente.lean",
         "AustrianLawLean/ABGB/Verjaehrung.lean",
+        "AustrianLawLean/ABGB/VerjaehrungAusnahmen.lean",
         "AustrianLawLean/ABGB/VerjaehrungHemmung.lean",
+        "AustrianLawLean/ABGB/VerjaehrungPfandDienstbarkeit.lean",
         "AustrianLawLean/AStG/Verfahren.lean",
         "AustrianLawLean/BauRG/Bestellung.lean",
+        "AustrianLawLean/BgldLBG/Fristen.lean",
         "AustrianLawLean/EAVG/Vorlage.lean",
+        "AustrianLawLean/EKEG/Eigenkapitalersatz.lean",
         "AustrianLawLean/EO/Fristart78.lean",
         "AustrianLawLean/Faelle/BewerbungBetriebBeendigung.lean",
         "AustrianLawLean/Faelle/Geldboerse.lean",
@@ -250,12 +257,12 @@
         "AustrianLawLean/GlBG/Fristen.lean",
         "AustrianLawLean/Grundlagen/Lebensalter.lean",
         "AustrianLawLean/MedienG/Gegendarstellung.lean",
+        "AustrianLawLean/OoeLBG/Fristen.lean",
+        "AustrianLawLean/StmkLBG/Fristen.lean",
+        "AustrianLawLean/UVG/Hoehe.lean",
         "AustrianLawLean/UmgrStG/Gesellschaftsrecht.lean",
         "AustrianLawLean/VerG/Mitgliedschaft.lean",
-        "AustrianLawLean/ZustG/Uebersendung.lean",
-        "AustrianLawLean/StmkLBG/Fristen.lean",
-        "AustrianLawLean/OoeLBG/Fristen.lean",
-        "AustrianLawLean/BgldLBG/Fristen.lean"
+        "AustrianLawLean/ZustG/Uebersendung.lean"
       ]
     },
     {
@@ -11041,9 +11048,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ABGB/Leibrente.lean",
         "AustrianLawLean/ABGB/Verjaehrung.lean",
-        "AustrianLawLean/Faelle/Geldboerse.lean",
-        "AustrianLawLean/ABGB/VerjaehrungAusnahmen.lean"
+        "AustrianLawLean/ABGB/VerjaehrungAusnahmen.lean",
+        "AustrianLawLean/Faelle/Geldboerse.lean"
       ]
     },
     {

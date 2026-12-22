@@ -1,5 +1,6 @@
 import AustrianLawLean.UVG.Voraussetzungen
 import AustrianLawLean.ABGB.Unterhalt
+import AustrianLawLean.Grundlagen.MaterielleFrist
 
 /-!
 # Unterhaltsvorschuss: Höhe, Dauer und Rückzahlung (§§ 5 bis 8, 18, 22, 24, 26 bis 29 UVG)
@@ -46,7 +47,8 @@ Zitate:
   Gewährung der Vorschüsse durch unrichtige Angaben in der Erklärung (§ 11 Abs. 2) oder durch Verletzung
   der Mitteilungspflicht (§ 21) vorsätzlich oder grob fahrlässig veranlasst oder die Vorschüsse
   vorsätzlich oder grob fahrlässig für den Unterhalt des Kindes verbraucht hat. […] (4) Die Ersatzpflicht
-  erlischt drei Jahre nach Auszahlung der Vorschüsse.“
+  erlischt drei Jahre nach Auszahlung der Vorschüsse.“ Bis zum 31. Dezember 2009 stand derselbe Satz in Abs 3
+  (`NOR12033666`); § 22 in der geltenden Fassung gilt seit 1. Jänner 2010 (§ 37 Abs 1 UVG, `NOR40279833`).
 * **§ 24 Satz 1 UVG:** „Für Entscheidungen über die Gewährung oder Weitergewährung von Vorschüssen hat der
   Unterhaltsschuldner eine Pauschalgebühr in Höhe des gewährten (weitergewährten) monatlichen
   Vorschussbetrags, für das Verfahren über die Erhöhung der Vorschüsse eine Pauschalgebühr in Höhe des
@@ -83,7 +85,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "UVG §7"` (Justiz, mit Text), dazu die bei §§ 3 und 4 gefundenen Rechtssätze
-(siehe `UVG/Voraussetzungen.lean`). Im Wortlaut:
+(siehe `UVG/Voraussetzungen.lean`); am 22. Dezember 2026 in den Entscheidungstexten `'§ 22 Abs 3 UVG'` (12 Treffer, die
+Stellen zur Frist gelesen) und `'§ 22 Abs 4 UVG'` (1 Treffer, nichts zur Frist). Im Wortlaut:
 * **RS0042675** (ECLI:AT:OGH0002:1991:RS0042675): »Die Prüfung ob die im Titel festgesetzte
   Unterhaltspflicht noch besteht oder, der gesetzlichen Unterhaltspflicht nicht entsprechend, zu hoch
   festgesetzt ist, hat nach den Umständen des Einzelfalles vom materiellen Unterhaltsanspruch des Kindes
@@ -95,6 +98,16 @@ Abgefragt: `ris.py judikatur "UVG §7"` (Justiz, mit Text), dazu die bei §§ 3 
   anders zu berechnen«.
 * **RS0142721** (ECLI:AT:OGH0002:2025:RS0142721): Ziel des UVG sei es, »den Unterhalt von Kindern im
   ausreichenden Maß zu sichern« (Bedarfsdeckung, „Regelbedarf“).
+
+* **§ 22 Abs 4 (bis 2009 Abs 3), OGH 3 Ob 584/85, 13. November 1985** (`JJT_19851113_OGH0002_0030OB00584_8500000_000`): Die Frist sei
+  »keine Verjährungsfrist sondern eine Präklusivfrist«; aus dem Zweck sei zu schließen, »daß innerhalb der Dreijahresfrist
+  des § 22 Abs 3 UVG der Antrag auf Verpflichtung zum Rückersatz dem Ersatzpflichtigen zugekommen sein muß«.
+  Der Tag der Entscheidung ist nicht maßgeblich. Welche Regeln über die Verjährung sonst gelten, ist dort nicht entschieden.
+* **OGH 2 Ob 577/92, 30. September 1992** (`JJT_19920930_OGH0002_0020OB00577_9200000_000`), ebenso. Der Antrag war bis zum
+  1. Oktober 1991 zugestellt; die ab 1. Oktober 1988 ausbezahlten Vorschüsse waren noch zu ersetzen. Wann der Präsident des
+  Oberlandesgerichts den Antrag erstmals stellen konnte, ist »ohne Bedeutung«.
+* **OGH 2 Ob 602/90, 10. Oktober 1990** (`JJT_19901010_OGH0002_0020OB00602_9000000_000`): Die Frist gilt nur für zu Unrecht
+  gewährte Vorschüsse, nicht für die Rückzahlung nach § 29.
 
 ## Befunde
 
@@ -118,6 +131,8 @@ Abgefragt: `ris.py judikatur "UVG §7"` (Justiz, mit Text), dazu die bei §§ 3 
   nur, soweit der Schuldner zahlt; bei § 4 Z 2 und Z 3 zahlt der Schuldner unmittelbar an den Bund.
   Hereingebrachte Beträge gehen zuerst an den laufenden Unterhalt ohne Vorschuss, dann an den Bund, dann
   an Rückstände (`verteile27_vorrang_bund_vor_rueckstand`).
+* **Erlöschen der Ersatzpflicht (`ersatz_bis_zum_letzten_tag`, `beispiele_ersatz_erloschen`):** Für jeden Vorschuss laufen drei Jahre ab
+  seiner Auszahlung. Kommt der Ersatzantrag dem Ersatzpflichtigen am letzten Tag zu, ist die Ersatzpflicht nicht erloschen, am Tag danach schon.
 
 **Annahmen:** (1) Der Höchstbetrag ist Parameter; 2026 gilt der in Anmerkung 5 zu § 293 ASVG genannte Betrag
 (855,16 Euro, Richtsatz „bb) nach Vollendung des 24. Lebensjahres“, mit Anpassungsfaktor; nicht der höhere
@@ -130,7 +145,11 @@ weil der Monat davor der letzte der ersten Stufe ist. (3) Das Alter 18 beendet d
 **Anwendung** der drei Bestimmungen, im Gesetz steht „längstens für fünf Jahre“ und die Einstellung nach
 Wegfall. (4) Eigene Einkünfte werden nach § 231 Abs 3 ABGB (Modul `ABGB.Unterhalt`) angerechnet; der
 Geldanteil ist Parameter, 1000 Promille ist volle Anrechnung. Wie das Gericht die teilweise Versagung
-im Einzelnen bemisst, ist nicht entschieden.
+im Einzelnen bemisst, ist nicht entschieden. (5) § 22 Abs 4: Ob ein letzter Tag am Samstag, Sonntag oder
+Feiertag auf den nächsten Werktag rückt, ist nicht entschieden. Dafür spricht § 903 Satz 3 ABGB (`NOR12018627`), der auch
+für gesetzliche Fristen gilt (OGH 6 Ob 575/94, siehe `Grundlagen.MaterielleFrist`); dagegen der Zweck, dass der
+Ersatzpflichtige höchstens drei Jahre im Ungewissen sein soll (3 Ob 584/85). Das Modell gibt an diesen Tagen `offen`.
+Ist eine Hemmung oder Unterbrechung behauptet, ist das Ergebnis nach dem Ende ebenfalls `offen`.
 
 ## Nicht modelliert
 
@@ -154,6 +173,9 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.UVG.Hoehe
 
 open AustrianLawLean.UVG.Voraussetzungen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
+open AustrianLawLean.Grundlagen.MaterielleFrist (inFristVerschiebungOffen neinWirdOffen)
 
 /-- Höchstbetrag 2026 in Cent: Richtsatz für Halbwaisen nach Vollendung des 24. Lebensjahres mit Anpassungsfaktor, Anmerkung 5 zu
     § 293 ASVG, BGBl. II Nr. 263/2025: 855,16 Euro (§ 6 Abs 1 UVG). Wird jedes Jahr angepasst
@@ -280,8 +302,32 @@ def kindZahltZurueck (hereingebracht vorschuss : Nat) : Nat := min hereingebrach
 def haftetFuerUnrecht (veranlasst verbraucht qualifiziertesVerschulden : Bool) : Bool :=
   (veranlasst || verbraucht) && qualifiziertesVerschulden
 
-/-- § 22 Abs 4: Die Ersatzpflicht erlischt drei Jahre nach Auszahlung (im Modell: 36 Monate). -/
-def ersatzErloschen (monateSeitAuszahlung : Nat) : Bool := decide (36 ≤ monateSeitAuszahlung)
+/-- § 22 Abs 4: Ist die Ersatzpflicht für einen am Tag `auszahlung` ausbezahlten Vorschuss erloschen, wenn der Ersatzantrag dem
+    Ersatzpflichtigen am Tag `zugekommen` zukommt (OGH 3 Ob 584/85, 2 Ob 577/92)? Am letzten Tag der drei Jahre `nein`,
+    danach `ja`; fällt der letzte Tag auf einen freien Tag, bis zum nächsten Werktag `offen` (Annahme 5). -/
+def ersatzErloschen (k : Fristkalender) (auszahlung zugekommen : Grundlagen.Datum) (hemmungBehauptet : Bool) : Wertung :=
+  (neinWirdOffen (inFristVerschiebungOffen k (auszahlung.plusJahre 3) zugekommen) hemmungBehauptet).nicht
+
+/-- Befund (§ 22 Abs 4): Kommt der Antrag bis zum letzten Tag der drei Jahre zu, ist die Ersatzpflicht nicht erloschen. -/
+theorem ersatz_bis_zum_letzten_tag (k : Fristkalender) (auszahlung zugekommen : Grundlagen.Datum) (h : Bool)
+    (hz : Grundlagen.Datum.le zugekommen (auszahlung.plusJahre 3) = true) :
+    ersatzErloschen k auszahlung zugekommen h = .nein := by
+  simp [ersatzErloschen, inFristVerschiebungOffen, neinWirdOffen, hz, Wertung.nicht]
+
+/-- Beispiele zu § 22 Abs 4. Aus OGH 2 Ob 577/92: Antrag zugestellt am 1. 10. 1991, Auszahlung am 1. 10. 1988 nicht erloschen, am 1. 9. 1988
+    erloschen. Auszahlung am 10. 6. 2024: Zugang am Donnerstag, 10. 6. 2027, nicht erloschen, am 11. 6. erloschen, bei behaupteter
+    Hemmung `offen`. Auszahlung am 14. 7. 2026, Ende am Samstag, 14. 7. 2029: am Samstag nicht erloschen, am Montag, 16. 7., `offen`, am
+    17. 7. erloschen. -/
+theorem beispiele_ersatz_erloschen :
+    ersatzErloschen (argKalender .offen) ⟨1988, 10, 1⟩ ⟨1991, 10, 1⟩ false = .nein ∧
+    ersatzErloschen (argKalender .offen) ⟨1988, 9, 1⟩ ⟨1991, 10, 1⟩ false = .ja ∧
+    ersatzErloschen (argKalender .offen) ⟨2024, 6, 10⟩ ⟨2027, 6, 10⟩ false = .nein ∧
+    ersatzErloschen (argKalender .offen) ⟨2024, 6, 10⟩ ⟨2027, 6, 11⟩ false = .ja ∧
+    ersatzErloschen (argKalender .offen) ⟨2024, 6, 10⟩ ⟨2027, 6, 11⟩ true = .offen ∧
+    ersatzErloschen (argKalender .offen) ⟨2026, 7, 14⟩ ⟨2029, 7, 14⟩ false = .nein ∧
+    ersatzErloschen (argKalender .offen) ⟨2026, 7, 14⟩ ⟨2029, 7, 16⟩ false = .offen ∧
+    ersatzErloschen (argKalender .offen) ⟨2026, 7, 14⟩ ⟨2029, 7, 17⟩ false = .ja := by
+  decide +kernel
 
 /-- Verteilung der hereingebrachten Unterhaltsbeiträge nach § 27 Abs 1. -/
 structure Verteilung27 where
@@ -479,7 +525,7 @@ theorem beispiel_dauer_rueckzahlung :
     rueckzahler .haft = .schuldnerNachBilligkeit ∧
     rueckzahlungZ2 16900 5000 = 5000 ∧ kindZahltZurueck 20000 40000 = 20000 ∧
     haftetFuerUnrecht true false true = true ∧ haftetFuerUnrecht true false false = false ∧
-    ersatzErloschen 35 = false ∧ ersatzErloschen 36 = true ∧ pauschalgebuehr 40000 = 40000 ∧
+    pauschalgebuehr 40000 = 40000 ∧
     verteile27 50000 40000 30000 20000 = { laufend := 40000, bund := 10000, rueckstand := 0 } ∧
     verteile27 90000 40000 30000 20000 = { laufend := 40000, bund := 30000, rueckstand := 20000 } := by
   decide
