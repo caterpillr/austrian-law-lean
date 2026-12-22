@@ -52,7 +52,8 @@ keine Frist, und ist nicht modelliert (VwGH 21. 1. 2019, Ra 2018/03/0118):
 * **Verlängerung um ein Jahr (`entscheidung_spaet_verlaengert_gdw`):** Wird über einen rechtzeitigen Antrag nicht spätestens
   sechs Monate vor Ablauf entschieden, gilt die Konzession als um ein Jahr verlängert (§ 28 Abs 3 Satz 2), sofern die
   Fristüberschreitung nicht auf das Verhalten des Antragstellers zurückzuführen ist (Wertung). Ob das auch für einen zu
-  früh gestellten Antrag gilt, ist offen.
+  früh gestellten Antrag gilt, ist offen. Der Text sagt ‚auf ein Jahr verlängert‘; das Modell liest das als ein weiteres Jahr
+  ab dem Ablauf (Lesart; wann dieses Jahr beginnt, sagt der Text nicht ausdrücklich).
 * **Generalrevision (`generalrevisionGrundfrist`):** § 49a Abs 2 gibt nur die Grundfrist (40 Jahre, dann alle 30 Jahre). Die
   SeilGV setzt in § 4 für bestimmte Seilbahnen andere Fälligkeiten (verlängerte Konzession, grundlegende Erneuerung,
   Wiederaufstellung, Übergangsfristen für bestehende Anlagen, Fristerstreckung); diese sind nicht modelliert.

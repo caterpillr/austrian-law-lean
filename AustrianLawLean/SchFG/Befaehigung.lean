@@ -32,7 +32,9 @@ Andere Gerichte, auch die Landesverwaltungsgerichte: nicht abgefragt. **Keine Re
 
 **Annahmen:** (1) Zeitpunkte sind ganze Monate; fünf Jahre sind 60 Monate, ein Anlass genau 60 Monate nach dem ersten liegt
 noch im Zeitraum (Lesart). Ob sich ein Fristende verschiebt, ist nicht modelliert. (2) Die Person verfügt über ein Befähigungszeugnis für Schiffsführer, und jeder übergebene Monat ist
-ein Anlass nach § 125 Abs 2. Die früheren Anlässe sind vollständig (nicht geprüft) und zeitlich geordnet; eine falsche Reihenfolge
+ein Anlass nach § 125 Abs 2. Als Wiederholungsfall zählt jeder weitere Anlass, auch nach einer anderen
+Ziffer als der erste (Lesart: der Text verlangt nicht, dass die Anlässe gleichartig sind). Ob Anlässe vor dem 17. Jänner 2022
+(Beginn der geltenden Fassung) mitzählen, ist nicht geprüft; das Modell setzt voraus, dass alle danach liegen. Die früheren Anlässe sind vollständig (nicht geprüft) und zeitlich geordnet; eine falsche Reihenfolge
 ergibt `ungueltig`.
 
 ## Nicht modelliert

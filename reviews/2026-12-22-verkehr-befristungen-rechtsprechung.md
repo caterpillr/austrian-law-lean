@@ -72,4 +72,6 @@ Inoffiziell, keine Rechtsauskunft.
 | Klasse 4: Abfrage- und Lesedatum SeilbG | Beide Daten genannt. |
 | Klasse 4: § 121 SeilbG | Ende der Hemmung und Verordnungsermächtigung ergänzt. |
 
-Offen: Entscheidungstexte zum SeilbG sind noch nicht durchsucht.
+Nachgetragen: Auch die Entscheidungstexte zum SeilbG wurden durchsucht (Umfang im Kopf von `SeilbG/Konzession`), ohne Fund zu den
+modellierten Fristen. In der Schlussdurchsicht ergänzt: ‚auf ein Jahr verlängert‘ (§ 28 Abs 3 SeilbG) als Lesart gekennzeichnet;
+zu § 125 Abs 2 SchFG angegeben, dass Anlässe verschiedener Ziffern zusammenzählen und alle nach dem 17. Jänner 2022 liegen.
