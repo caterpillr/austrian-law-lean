@@ -86,3 +86,7 @@ Review zu PR #1260 vom 22. 12. 2026: K1 0, K2 4, K3 2, K4 3. Alle neun Punkte si
 Dazu steht 6 Ob 575/94 im Kopf von `MaterielleFrist`, mit dem Hinweis, dass nur der Sonntag entschieden ist. Der neue Hilfsbegriff `neinWirdOffen` macht aus `nein` unter einem Vorbehalt `offen`; `inFristMitHemmung` rechnet damit wie bisher.
 
 Prüfungen danach: Die geänderten und alle abhängigen Module (25) bauen mit `--wfail`. `mutiere.py` auf die geänderten Definitionen: 34 Mutanten, 32 gültig, alle getötet. `zitate.py` findet alle Zitate, auch in `EPG/Aufloesung`. `stellen.py --streng`, `hinweise.py` und `check_sources.sh --ohne-tests` ohne Fehler. Gate und voller Build sind nicht gelaufen.
+
+## Gate
+
+Volles Gate am 22. 12. 2026 auf 4c9c703a (dieser PR, MaklerG Paket 1 und die geteilte Seite „Spannungen“ zusammen): alle 18 Prüfungen grün, darunter 31 Negativkontrollen. Im ersten Lauf auf a86a5769 waren `links`, `size` und `hinweise` rot: ein mehrdeutiger Name in `ABGB/Vorvertrag` und zwei ECLI in `ABGB/Bestandvertrag`; beides ist berichtigt.
