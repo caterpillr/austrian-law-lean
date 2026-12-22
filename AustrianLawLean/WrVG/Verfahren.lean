@@ -47,8 +47,8 @@ Modul nicht.
   (voll bei mehr als 5 000 Personen). Das rechnerische Ende des vereinfachten Verfahrens liegt nie nach dem des vollen
   (`vereinfacht_nie_spaeter`, jeder gültige Anmeldetag ab 2000), auch nicht der früheste mögliche letzte Tag
   (`vereinfacht_ende_nie_spaeter`).
-* **„Personenzahl“ hat zwei Lesarten:** Bis 5 000 insgesamt ist die Veranstaltung nach keiner groß, über 5 000 gleichzeitig nach beiden.
-  Liegt nur die Zahl der insgesamt Anwesenden darüber, bleibt es offen (`gross_offen`), und die Entscheidungsfrist reicht vom
+* **„Personenzahl“ hat mehrere Lesarten** (gleichzeitig, insgesamt, mit den sonst anwesenden Personen): Über 5 000 gleichzeitig ist die
+  Veranstaltung nach jeder groß. Liegt nur eine weitere Zahl darüber, bleibt es offen (`gross_offen`), und die Entscheidungsfrist reicht vom
   Ende der kurzen bis zum Ende der langen Frist (`beispiel_gross_offen`).
 * **Vorlaufzeiten sind Rückwärtsfristen:** Fällt der rechnerisch letzte Tag auf einen Sonntag oder Feiertag, ist eine Anzeige an
   diesem Tag offen (`grenze_vorlauf_sonntag`); nach ihm ist sie in jedem Fall verspätet (`zu_spaet_nein`).
@@ -58,7 +58,7 @@ Modul nicht.
 ## Nicht modelliert
 
 * **Lesart (Wochen und Monate):** Das Wr. VG sagt nicht, wie die Fristen zu berechnen sind. Das Modell rechnet sie wie § 32 Abs 2
-  und 3 AVG (Monat mit Klemmregel `Grundlagen.Datum.plusMonate`, Woche zu sieben Tagen, der Tag des Einlangens zählt nicht mit).
+  und 3 AVG; § 17 Abs 3 nennt keinen Fristbeginn, das Modell übernimmt das Einlangen aus § 16 Abs 5 (Monat mit Klemmregel `Grundlagen.Datum.plusMonate`, Woche zu sieben Tagen, der Tag des Einlangens zählt nicht mit).
 * **Lesart (Ende an einem freien Tag):** Ob die Frist der Behörde an einem Samstag, Sonntag oder Feiertag auf den nächsten Werktag
   rückt (§ 33 Abs 2 AVG), sagt das Wr. VG nicht; das Modell gibt beide Tage als Spanne (`fristEnde`). Bei der Prüfung nach § 21 ist
   ebenso offen, ob sich das Ende verschiebt.
@@ -98,15 +98,17 @@ inductive Verfahren where
 structure Besucher where
   /-- Höchstzahl der gleichzeitig anwesenden Besucherinnen und Besucher. -/
   gleichzeitig : Nat
-  /-- Zahl der insgesamt anwesenden Besucherinnen und Besucher. -/
+  /-- Zahl der insgesamt anwesenden Besucherinnen und Besucher (vorausgesetzt: mindestens `gleichzeitig`). -/
   insgesamt : Nat
+  /-- § 16 Abs 2 Z 1 lit c: sonst anwesende Personen (nicht Besucherinnen oder Besucher). -/
+  sonstige : Nat
   deriving DecidableEq, Repr
 
 /-- **§ 16 Abs 5 Satz 2 und § 17 Abs 3 Satz 1:** Eine Veranstaltung mit einer Personenzahl von „mehr als 5 000“. `ja`, wenn mehr als
-    5 000 gleichzeitig anwesend sind; `nein`, wenn weder gleichzeitig noch insgesamt mehr als 5 000 anwesend sind; sonst `offen`, weil
-    der Text nicht sagt, welche Zahl gemeint ist. -/
+    5 000 Besucherinnen und Besucher gleichzeitig anwesend sind; `nein`, wenn auch alle Besucher zusammen mit den sonst anwesenden
+    Personen (§ 16 Abs 2 Z 1 lit c) nicht mehr als 5 000 sind; sonst `offen`, weil der Text nicht sagt, welche Zahl gemeint ist. -/
 def gross (b : Besucher) : Wertung :=
-  if 5000 < b.gleichzeitig then .ja else if b.insgesamt ≤ 5000 then .nein else .offen
+  if 5000 < b.gleichzeitig then .ja else if b.insgesamt + b.sonstige ≤ 5000 then .nein else .offen
 
 /-- Die Unterlagen, die § 16 Abs 3 Z 7 und 8 zusätzlich verlangt. -/
 structure Zusatzunterlagen where
@@ -130,7 +132,8 @@ def fristEnde (rechnerisch : Datum) : Fristende.Ende :=
 
 /-- **§ 16 Abs 5 und § 17 Abs 3:** Rechnerisch letzter Tag der Entscheidungsfrist bei Einlangen der vollständigen Anmeldung am Tag
     `eingang`, `mehr` für die Personenzahl über 5 000: im vollen Verfahren ein Monat (drei), im vereinfachten zwei Wochen (ein Monat;
-    die Frist zur Kenntnisnahme, für die Untersagung nennt § 17 keine). Der Tag des Einlangens zählt nicht mit. -/
+    die Frist zur Kenntnisnahme, für die Untersagung nennt § 17 keine). Der Tag des Einlangens zählt nicht mit; einen Fristbeginn nennt
+    nur § 16 Abs 5, für § 17 Abs 3 ist er von dort übernommen (Lesart). -/
 def entscheidungsTag (v : Verfahren) (mehr : Bool) (eingang : Datum) : Datum :=
   match v with
   | .voll => plusMonate eingang (if mehr then 3 else 1)
@@ -160,6 +163,10 @@ def rechtzeitigVorher (tage : Nat) (anzeige beginn : Datum) : Wertung :=
 
 /-- **§ 14 Abs 3:** vier Wochen, 28 Tage. -/
 def vorlaufMobileAnlage : Nat := 28
+
+/-- **§ 36 Abs 4:** zwei Wochen, 14 Tage (einfache fliegende Bauten in Volksbelustigungsorten; gelesen in der Gesamtfassung vom
+    20. 12. 2026). -/
+def vorlaufZweiWochen : Nat := 14
 
 /-- **§ 15 Abs 3 Satz 1 und § 23 Abs 8 Satz 1:** eine Woche, 7 Tage. -/
 def vorlaufWoche : Nat := 7
@@ -224,8 +231,8 @@ theorem grossveranstaltung_nie_frueher (eingang : Datum) (hd : eingang.gueltig =
   rw [u3] at h3
   omega
 
-/-- **Satz (Personenzahl):** Liegen nur insgesamt, nicht gleichzeitig, mehr als 5 000 vor, ist offen, ob die lange Frist gilt. -/
-theorem gross_offen (b : Besucher) (h1 : b.gleichzeitig ≤ 5000) (h2 : 5000 < b.insgesamt) : gross b = .offen := by
+/-- **Satz (Personenzahl):** Liegen nur insgesamt oder mit den sonst anwesenden Personen, nicht gleichzeitig, mehr als 5 000 vor, ist offen, ob die lange Frist gilt. -/
+theorem gross_offen (b : Besucher) (h1 : b.gleichzeitig ≤ 5000) (h2 : 5000 < b.insgesamt + b.sonstige) : gross b = .offen := by
   unfold gross
   rw [ite_eq_right (Nat.not_lt.mpr h1), ite_eq_right (Nat.not_le.mpr h2)]
 
@@ -275,14 +282,14 @@ theorem frueher_anzeigen_wahrt (tage : Nat) (a a' beginn : Datum) (hle : toTag a
 /-- § 16 Abs 5, § 17 Abs 3: 5 000 Personen sind noch keine Großveranstaltung, 5 001 gleichzeitig schon; 5 000 gleichzeitig bei 5 001
     insgesamt ist offen. -/
 theorem grenze_grossveranstaltung :
-    gross ⟨5000, 5000⟩ = .nein ∧ gross ⟨5001, 5001⟩ = .ja ∧ gross ⟨5000, 5001⟩ = .offen := by decide
+    gross ⟨5000, 5000, 0⟩ = .nein ∧ gross ⟨5001, 5001, 0⟩ = .ja ∧ gross ⟨5000, 5001, 0⟩ = .offen ∧ gross ⟨4000, 4000, 1001⟩ = .offen := by decide
 
 /-- § 16 Abs 3 Z 7 und 8: Sicherheits- und Sanitätskonzept erst über 5 000 (gleichzeitig), Umwelt- und Abfallkonzept erst über 2 000;
     beide Grenzen beidseitig. -/
 theorem grenze_unterlagen :
-    zusatzunterlagen ⟨5000, 5000⟩ = ⟨false, .ja⟩ ∧ zusatzunterlagen ⟨5001, 5001⟩ = ⟨true, .ja⟩ ∧
-    zusatzunterlagen ⟨2000, 2000⟩ = ⟨false, .nein⟩ ∧ zusatzunterlagen ⟨2001, 2001⟩ = ⟨false, .ja⟩ ∧
-    zusatzunterlagen ⟨2000, 2001⟩ = ⟨false, .offen⟩ := by decide
+    zusatzunterlagen ⟨5000, 5000, 0⟩ = ⟨false, .ja⟩ ∧ zusatzunterlagen ⟨5001, 5001, 0⟩ = ⟨true, .ja⟩ ∧
+    zusatzunterlagen ⟨2000, 2000, 0⟩ = ⟨false, .nein⟩ ∧ zusatzunterlagen ⟨2001, 2001, 0⟩ = ⟨false, .ja⟩ ∧
+    zusatzunterlagen ⟨2000, 2001, 0⟩ = ⟨false, .offen⟩ := by decide
 
 set_option maxRecDepth 100000 in
 /-- § 14 Abs 3: Anzeige am Dienstag, 1. 6. 2027, für einen Beginn am 29. 6. 2027 (28 Tage) ist rechtzeitig, am 2. 6. 2027 nicht mehr. -/
@@ -315,16 +322,16 @@ set_option maxRecDepth 100000 in
 /-- Beispiel: Anmeldung, vollständig eingelangt am 31. 1. 2027 (Klemmregel). Voll: 28. 2. 2027 ist ein Sonntag, die Spanne reicht bis
     1. 3.; bei 6 000 Personen Freitag, 30. 4. Vereinfacht: Sonntag, 14. 2., bis 15. 2.; bei 6 000 Personen wie ein Monat. -/
 theorem beispiel_entscheidungsfristen :
-    entscheidungsEnde .voll ⟨3000, 3000⟩ ⟨2027, 1, 31⟩ = .offen (toTag ⟨2027, 2, 28⟩) (toTag ⟨2027, 3, 1⟩) ∧
-    entscheidungsEnde .voll ⟨6000, 6000⟩ ⟨2027, 1, 31⟩ = .am (toTag ⟨2027, 4, 30⟩) ∧
-    entscheidungsEnde .vereinfacht ⟨3000, 3000⟩ ⟨2027, 1, 31⟩ = .offen (toTag ⟨2027, 2, 14⟩) (toTag ⟨2027, 2, 15⟩) ∧
-    entscheidungsEnde .vereinfacht ⟨6000, 6000⟩ ⟨2027, 1, 31⟩ = .offen (toTag ⟨2027, 2, 28⟩) (toTag ⟨2027, 3, 1⟩) := by decide
+    entscheidungsEnde .voll ⟨3000, 3000, 0⟩ ⟨2027, 1, 31⟩ = .offen (toTag ⟨2027, 2, 28⟩) (toTag ⟨2027, 3, 1⟩) ∧
+    entscheidungsEnde .voll ⟨6000, 6000, 0⟩ ⟨2027, 1, 31⟩ = .am (toTag ⟨2027, 4, 30⟩) ∧
+    entscheidungsEnde .vereinfacht ⟨3000, 3000, 0⟩ ⟨2027, 1, 31⟩ = .offen (toTag ⟨2027, 2, 14⟩) (toTag ⟨2027, 2, 15⟩) ∧
+    entscheidungsEnde .vereinfacht ⟨6000, 6000, 0⟩ ⟨2027, 1, 31⟩ = .offen (toTag ⟨2027, 2, 28⟩) (toTag ⟨2027, 3, 1⟩) := by decide
 
 set_option maxRecDepth 100000 in
 /-- Beispiel (Personenzahl offen): 4 000 gleichzeitig, 6 000 insgesamt: Die Frist des vollen Verfahrens endet zwischen dem 28. 2. und
     dem 30. 4. 2027. -/
 theorem beispiel_gross_offen :
-    entscheidungsEnde .voll ⟨4000, 6000⟩ ⟨2027, 1, 31⟩ = .offen (toTag ⟨2027, 2, 28⟩) (toTag ⟨2027, 4, 30⟩) := by decide
+    entscheidungsEnde .voll ⟨4000, 6000, 0⟩ ⟨2027, 1, 31⟩ = .offen (toTag ⟨2027, 2, 28⟩) (toTag ⟨2027, 4, 30⟩) := by decide
 
 /-- Beispiel (Durchführung): Im vollen Verfahren hilft die Kenntnisnahme nicht, es braucht die rechtskräftige Eignungsfeststellung; im
     vereinfachten umgekehrt. -/
@@ -344,11 +351,11 @@ theorem beispiel_pruefung :
 example : (Fristende.Ende.aus 3 5).frueh = 3 := frueh_aus 3 5
 example : toTag (entscheidungsTag .vereinfacht true ⟨2027, 1, 31⟩) ≤ toTag (entscheidungsTag .voll true ⟨2027, 1, 31⟩) :=
   vereinfacht_nie_spaeter _ _ (by decide) (by decide)
-example : (entscheidungsEnde .vereinfacht ⟨4000, 6000⟩ ⟨2027, 1, 31⟩).frueh ≤ (entscheidungsEnde .voll ⟨4000, 6000⟩ ⟨2027, 1, 31⟩).frueh :=
+example : (entscheidungsEnde .vereinfacht ⟨4000, 6000, 0⟩ ⟨2027, 1, 31⟩).frueh ≤ (entscheidungsEnde .voll ⟨4000, 6000, 0⟩ ⟨2027, 1, 31⟩).frueh :=
   vereinfacht_ende_nie_spaeter _ _ (by decide) (by decide)
 example : toTag (plusMonate ⟨2027, 1, 31⟩ 1) + 58 ≤ toTag (plusMonate ⟨2027, 1, 31⟩ 3) :=
   grossveranstaltung_nie_frueher _ (by decide) (by decide)
-example : gross ⟨4000, 6000⟩ = .offen := gross_offen _ (by decide) (by decide)
+example : gross ⟨4000, 6000, 0⟩ = .offen := gross_offen _ (by decide) (by decide)
 example : durchfuehrungW .voll true true ≠ .ja := durchfuehrung_nie_ja _ _ _
 set_option maxRecDepth 100000 in
 example : rechtzeitigVorher vorlaufWoche ⟨2027, 6, 14⟩ ⟨2027, 6, 20⟩ = .nein := zu_spaet_nein _ _ _ (by decide)

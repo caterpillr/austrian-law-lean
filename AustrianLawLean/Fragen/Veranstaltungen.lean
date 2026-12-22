@@ -72,8 +72,8 @@ open WrVG.Betrieb Grundlagen in
     **Antwort:** Nein, im Freien oder in Zelten müssen Veranstaltungen um 22 Uhr beendet sein (§ 24 Abs 1 Wr. VG); 22:00 Uhr ist noch
     in Ordnung. In Räumen gilt 2 Uhr. Die Behörde kann im Einzelfall auf Antrag eine andere Sperrzeit festlegen (§ 24 Abs 4; nicht modelliert). -/
 theorem frage_gartenfest_22_uhr :
-    (sperrzeit .freiesOderZelt ohneSonderfall .werktag .werktag).eingehalten (Uhrzeit.um 22 30) = some false ∧
-    (sperrzeit .freiesOderZelt ohneSonderfall .werktag .werktag).eingehalten (Uhrzeit.um 22 0) = some true := by
+    (sperrzeit .freies ohneSonderfall .werktag .werktag).eingehalten (Uhrzeit.um 22 30) = some false ∧
+    (sperrzeit .freies ohneSonderfall .werktag .werktag).eingehalten (Uhrzeit.um 22 0) = some true := by
   decide
 
 /-! ## Strafen und Spielautomaten -/
@@ -83,7 +83,7 @@ open WrVG.Betrieb in
     durchführe?
     **Antwort:** Ja, bis zu 8 000 Euro, im Nichteinbringungsfall bis zu vier Wochen Ersatzfreiheitsstrafe (§ 43 Abs 2 Z 6 Wr. VG). Fehlt nur die
     Anmeldung im vereinfachten Verfahren nach § 17 (Stätte schon als geeignet festgestellt), sind es bis zu 4 000 Euro und zwei Wochen
-    (§ 43 Abs 3 Z 5). Das ist der Rahmen; die Strafe im Einzelfall und das Verschulden bemisst die Behörde. -/
+    (§ 43 Abs 3 Z 5). Ist eine veranstaltungsrechtliche Geschäftsführung bestellt, trifft die Strafe nach § 43 Abs 11 sie. Das ist der Rahmen; die Strafe im Einzelfall und das Verschulden bemisst die Behörde. -/
 theorem frage_strafe_ohne_anmeldung :
     hoechststrafe .ohneAnmeldungVoll = ⟨8000, 672⟩ ∧ hoechststrafe .ohneAnmeldungVereinfacht = ⟨4000, 336⟩ := by
   decide

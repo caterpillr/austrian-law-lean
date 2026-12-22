@@ -47,8 +47,10 @@ Abgefragt am 13. 12. 2026: `ris.py judikatur "Wr VeranstaltungsG 2020" --gericht
 
 ## Befunde
 
-* **Wie viele Geräte?** Drei sind in jeder Betriebsstätte zulässig (`drei_immer_zulaessig`), mehr nur, wenn alle Voraussetzungen des
-  Abs 5 vorliegen (`mehr_als_drei_braucht_alle`); unter 400 m² bleibt es bei drei (`unter_400_hoechstens_drei`). Aus 1 000 m² und
+* **Wie viele Geräte?** Drei sind in jeder Betriebsstätte zulässig (`drei_immer_zulaessig`). Mehr nur in Betriebsstätten für den Betrieb
+  solcher Apparate, wenn alle Voraussetzungen des Abs 5 vorliegen (`mehr_als_drei_braucht_alle`); unter 400 m² bleibt es bei drei
+  (`unter_400_hoechstens_drei`). In Volksbelustigungsorten gelten diese Grenzen nicht (§ 36 Abs 3,
+  `volksbelustigungsort_ohne_grenze`). Aus 1 000 m² und
   5 m² je Gerät folgt im Modell eine Schranke von 200 (`hoechstens_zweihundert`).
 * **Einsatz und Gewinn:** 1 Euro bei Gewinn, 2 Euro ohne Gewinn, je beidseitig (`grenze_einsatz`); Warenwert 5 Euro, fünf Freispiele
   (`grenze_gewinn`). Ob Freispiele allein den Einsatz bis 2 Euro erlauben, lässt der Text offen.
@@ -62,7 +64,11 @@ Abgefragt am 13. 12. 2026: `ris.py judikatur "Wr VeranstaltungsG 2020" --gericht
   ausschließen; Waren und Freispiele zugleich nennt § 15 Abs 2 nicht. Ob ein Gerät ein Glücksspielapparat ist (dann gilt das
   Glücksspielgesetz), ob es eine Vermögensleistung vorsieht und die Zuordnung eines Gewinns zu einer Gewinnart sind Tat- und
   Wertungsfragen, die das Modell als Eingabe nimmt.
-* **Lesart (Betriebsstätte):** Das Modell wendet Abs 5 auf jede Betriebsstätte an, nicht nur auf solche „für den Betrieb von“ Spielapparaten, und liest die fünf Bedingungen als abschließend (Äquivalenz).
+* **Lesart (Betriebsstätte):** Das Modell liest die fünf Bedingungen des Abs 5 als abschließend (Äquivalenz). Was eine Betriebsstätte
+  „für den Betrieb von“ Spielapparaten ist und was nach Abs 4 als Betriebsstätte zählt, ist Eingabe.
+* **Lesart (Freispiele über 1 Euro):** Für `offen` spricht Satz 4, dagegen Ra 2021/02/0172, der den Höchsteinsatz von 1 Euro auch für
+  Freispiele nennt.
+* § 36 Abs 2 (Höchsteinsatz bei Geschicklichkeitsspielen in Volksbelustigungsorten) ist nicht modelliert.
 * **Lesart (Fläche pro Gerät):** „pro Unterhaltungsspielapparat mindestens eine Fläche von fünf Quadratmetern“ rechnet das Modell
   als Nutzfläche gleich oder größer 5 mal Gerätezahl (die Fläche muss nicht frei, nur vorhanden sein).
 * Die Anzeige (Abs 3: Gutachten, Inhalt), die Kennzeichnung (Abs 2 Satz 1), die Ausnahme des Abs 6 (Kinderunterhaltungsapparate,
@@ -118,14 +124,19 @@ structure Betriebsstaette where
   alsGeeignetFestgestellt : Bool
   /-- Abs 5 Z 5: barrierefrei erreichbar. -/
   barrierefrei : Bool
+  /-- Abs 5 Einleitung: eine Betriebsstätte „für den Betrieb von Unterhaltungsspielapparaten“ (nicht etwa ein Gasthaus). -/
+  fuerSpielapparate : Bool
+  /-- § 36 Abs 3: in einem Volksbelustigungsort; dort gelten § 15 Abs 4 und 5 nicht. -/
+  imVolksbelustigungsort : Bool
   deriving DecidableEq, Repr
 
 /-- **§ 15 Abs 4 und 5:** Dürfen `n` Unterhaltungsspielapparate aufgestellt werden? Höchstens drei immer; mehr als drei nur, wenn die
     Nutzfläche 400 bis 1 000 Quadratmeter beträgt, je Gerät mindestens 5 Quadratmeter zur Verfügung stehen, WC-Anlagen vorhanden sind,
-    die Stätte als geeignet festgestellt und barrierefrei erreichbar ist. -/
+    die Stätte als geeignet festgestellt und barrierefrei erreichbar ist, und nur in Betriebsstätten für den Betrieb solcher Apparate.
+    In Volksbelustigungsorten gelten Abs 4 und 5 nicht (§ 36 Abs 3): dort begrenzen sie die Zahl nicht. -/
 def anzahlZulaessig (s : Betriebsstaette) (n : Nat) : Bool :=
-  decide (n ≤ 3) ||
-    (decide (400 ≤ s.nutzflaecheQm) && decide (s.nutzflaecheQm ≤ 1000) && decide (5 * n ≤ s.nutzflaecheQm) &&
+  s.imVolksbelustigungsort || decide (n ≤ 3) ||
+    (s.fuerSpielapparate && decide (400 ≤ s.nutzflaecheQm) && decide (s.nutzflaecheQm ≤ 1000) && decide (5 * n ≤ s.nutzflaecheQm) &&
       s.wcAnlagen && s.alsGeeignetFestgestellt && s.barrierefrei)
 
 /-- **§ 15 Abs 3 Satz 4:** Ende der Monatsfrist ab der Anzeige, in der die Behörde die Aufstellung untersagen muss, wenn die
@@ -140,29 +151,39 @@ theorem drei_immer_zulaessig (s : Betriebsstaette) (n : Nat) (h : n ≤ 3) : anz
   simp [h]
 
 /-- **Satz (Abs 5 Z 1):** Unter 400 Quadratmetern Nutzfläche sind es höchstens drei Geräte. -/
-theorem unter_400_hoechstens_drei (s : Betriebsstaette) (n : Nat) (hf : s.nutzflaecheQm < 400)
+theorem unter_400_hoechstens_drei (s : Betriebsstaette) (n : Nat) (hv : s.imVolksbelustigungsort = false) (hf : s.nutzflaecheQm < 400)
     (h : anzahlZulaessig s n = true) : n ≤ 3 := by
   unfold anzahlZulaessig at h
-  simp only [Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq] at h
+  rw [hv] at h
+  simp only [Bool.false_or, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq] at h
   omega
 
-/-- **Satz (Abs 5):** Mehr als drei Geräte nur, wenn alle Voraussetzungen vorliegen: 400 bis 1 000 Quadratmeter, fünf Quadratmeter je
-    Gerät, WC-Anlagen, Eignungsfeststellung und Barrierefreiheit. -/
-theorem mehr_als_drei_braucht_alle (s : Betriebsstaette) (n : Nat) (h : anzahlZulaessig s n = true) (hn : 3 < n) :
-    400 ≤ s.nutzflaecheQm ∧ s.nutzflaecheQm ≤ 1000 ∧ 5 * n ≤ s.nutzflaecheQm ∧ s.wcAnlagen = true ∧
+/-- **Satz (Abs 5):** Außerhalb von Volksbelustigungsorten mehr als drei Geräte nur, wenn die Betriebsstätte dem Betrieb solcher Apparate
+    dient und alle Voraussetzungen vorliegen. -/
+theorem mehr_als_drei_braucht_alle (s : Betriebsstaette) (n : Nat) (hv : s.imVolksbelustigungsort = false)
+    (h : anzahlZulaessig s n = true) (hn : 3 < n) :
+    s.fuerSpielapparate = true ∧ 400 ≤ s.nutzflaecheQm ∧ s.nutzflaecheQm ≤ 1000 ∧ 5 * n ≤ s.nutzflaecheQm ∧ s.wcAnlagen = true ∧
     s.alsGeeignetFestgestellt = true ∧ s.barrierefrei = true := by
   unfold anzahlZulaessig at h
-  simp only [Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq] at h
-  rcases h with h | ⟨⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩, h6⟩
+  rw [hv] at h
+  simp only [Bool.false_or, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq] at h
+  rcases h with h | ⟨⟨⟨⟨⟨⟨h0, h1⟩, h2⟩, h3⟩, h4⟩, h5⟩, h6⟩
   · omega
-  · exact ⟨h1, h2, h3, h4, h5, h6⟩
+  · exact ⟨h0, h1, h2, h3, h4, h5, h6⟩
 
-/-- **Satz (Abs 5 Z 1 und 2):** Für jede Betriebsstätte und jede Gerätezahl, die das Modell zulässt, sind es höchstens 200 Geräte. Das ist
-    eine Schranke des Modells aus 1 000 Quadratmetern und fünf Quadratmetern je Gerät, keine Zahl des Gesetzes. -/
-theorem hoechstens_zweihundert (s : Betriebsstaette) (n : Nat) (h : anzahlZulaessig s n = true) : n ≤ 200 := by
+/-- **Satz (Abs 5 Z 1 und 2):** Außerhalb von Volksbelustigungsorten sind es im Modell höchstens 200 Geräte. Das ist eine Schranke aus
+    1 000 Quadratmetern und fünf Quadratmetern je Gerät, keine Zahl des Gesetzes. -/
+theorem hoechstens_zweihundert (s : Betriebsstaette) (n : Nat) (hv : s.imVolksbelustigungsort = false)
+    (h : anzahlZulaessig s n = true) : n ≤ 200 := by
   unfold anzahlZulaessig at h
-  simp only [Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq] at h
+  rw [hv] at h
+  simp only [Bool.false_or, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq] at h
   omega
+
+/-- **Satz (§ 36 Abs 3):** In einem Volksbelustigungsort begrenzen § 15 Abs 4 und 5 die Zahl der Geräte nicht. -/
+theorem volksbelustigungsort_ohne_grenze (s : Betriebsstaette) (n : Nat) (h : s.imVolksbelustigungsort = true) :
+    anzahlZulaessig s n = true := by
+  simp [anzahlZulaessig, h]
 
 /-- **Satz (Wertgrenze):** Ein Warengewinn über 5 Euro (500 Cent) hält die Grenzen bei keinem Einsatz ein. -/
 theorem ware_ueber_fuenf_euro_nie (einsatz w : Nat) (h : 500 < w) : grenzenEingehalten einsatz (.ware w) = .nein := by
@@ -200,16 +221,16 @@ theorem grenze_gewinn :
 /-- § 15 Abs 5 Z 1 und 2: Bei 399 Quadratmetern sind vier Geräte nicht zulässig, bei 400 schon, bei 1 000 sind 200 Geräte noch
     zulässig, bei 1 001 Quadratmetern vier nicht mehr; je Gerät 5 Quadratmeter: bei 400 Quadratmetern 80 Geräte, 81 nicht. -/
 theorem grenze_flaeche :
-    anzahlZulaessig ⟨399, true, true, true⟩ 4 = false ∧ anzahlZulaessig ⟨400, true, true, true⟩ 4 = true ∧
-    anzahlZulaessig ⟨1000, true, true, true⟩ 200 = true ∧ anzahlZulaessig ⟨1000, true, true, true⟩ 201 = false ∧
-    anzahlZulaessig ⟨1001, true, true, true⟩ 4 = false ∧
-    anzahlZulaessig ⟨400, true, true, true⟩ 80 = true ∧ anzahlZulaessig ⟨400, true, true, true⟩ 81 = false := by decide
+    anzahlZulaessig ⟨399, true, true, true, true, false⟩ 4 = false ∧ anzahlZulaessig ⟨400, true, true, true, true, false⟩ 4 = true ∧
+    anzahlZulaessig ⟨1000, true, true, true, true, false⟩ 200 = true ∧ anzahlZulaessig ⟨1000, true, true, true, true, false⟩ 201 = false ∧
+    anzahlZulaessig ⟨1001, true, true, true, true, false⟩ 4 = false ∧
+    anzahlZulaessig ⟨400, true, true, true, true, false⟩ 80 = true ∧ anzahlZulaessig ⟨400, true, true, true, true, false⟩ 81 = false := by decide
 
 /-- § 15 Abs 4 und 5: Drei Geräte immer, vier brauchen jede der drei weiteren Voraussetzungen (WC, Eignung, Barrierefreiheit). -/
 theorem grenze_anzahl_voraussetzungen :
-    anzahlZulaessig ⟨500, false, false, false⟩ 3 = true ∧ anzahlZulaessig ⟨500, false, false, false⟩ 4 = false ∧
-    anzahlZulaessig ⟨500, false, true, true⟩ 4 = false ∧ anzahlZulaessig ⟨500, true, false, true⟩ 4 = false ∧
-    anzahlZulaessig ⟨500, true, true, false⟩ 4 = false ∧ anzahlZulaessig ⟨500, true, true, true⟩ 4 = true := by decide
+    anzahlZulaessig ⟨500, false, false, false, true, false⟩ 3 = true ∧ anzahlZulaessig ⟨500, false, false, false, true, false⟩ 4 = false ∧
+    anzahlZulaessig ⟨500, false, true, true, true, false⟩ 4 = false ∧ anzahlZulaessig ⟨500, true, false, true, true, false⟩ 4 = false ∧
+    anzahlZulaessig ⟨500, true, true, false, true, false⟩ 4 = false ∧ anzahlZulaessig ⟨500, true, true, true, true, false⟩ 4 = true := by decide
 
 /-! ## Nicht-Leerheit -/
 
@@ -228,10 +249,12 @@ theorem beispiel_untersagung :
 
 /-! ## Die allgemeinen Sätze an Daten -/
 
-example : anzahlZulaessig ⟨100, false, false, false⟩ 2 = true := drei_immer_zulaessig _ _ (by decide)
-example : (3 : Nat) ≤ 3 := unter_400_hoechstens_drei ⟨399, true, true, true⟩ 3 (by decide) (by decide)
-example : 5 * 80 ≤ 400 := (mehr_als_drei_braucht_alle ⟨400, true, true, true⟩ 80 (by decide) (by decide)).2.2.1
-example : (200 : Nat) ≤ 200 := hoechstens_zweihundert ⟨1000, true, true, true⟩ 200 (by decide)
+example : anzahlZulaessig ⟨100, false, false, false, true, false⟩ 2 = true := drei_immer_zulaessig _ _ (by decide)
+example : (3 : Nat) ≤ 3 := unter_400_hoechstens_drei ⟨399, true, true, true, true, false⟩ 3 rfl (by decide) (by decide)
+example : 5 * 80 ≤ 400 := (mehr_als_drei_braucht_alle ⟨400, true, true, true, true, false⟩ 80 rfl (by decide) (by decide)).2.2.2.1
+example : (200 : Nat) ≤ 200 := hoechstens_zweihundert ⟨1000, true, true, true, true, false⟩ 200 rfl (by decide)
+example : anzahlZulaessig ⟨50, false, false, false, false, true⟩ 7 = true := volksbelustigungsort_ohne_grenze _ _ rfl
+example : anzahlZulaessig ⟨500, true, true, true, false, false⟩ 4 = false := by decide
 example : grenzenEingehalten 50 (.ware 2400) = .nein := ware_ueber_fuenf_euro_nie _ _ (by decide)
 example : grenzenEingehalten 10 (.ticketsGegenWare 100) = .nein := tickets_nie _ _
 

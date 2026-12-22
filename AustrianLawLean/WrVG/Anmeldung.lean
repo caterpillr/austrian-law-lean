@@ -76,14 +76,14 @@ dieses Moduls:
 ## Befunde
 
 * **Wertung offen, Rechtsfolge doch entschieden:** Steht eine der festen Schwellen des § 4 Abs 1 oder ein fester Fall des § 4 Abs 2
-  fest und steht die Ausnahme nach § 2 Abs 1 und 2 als nicht gegeben fest, ist die Anmeldepflicht `ja`, auch wenn die übrigen
+  fest, ist die Veranstaltung öffentlich und stehen Befreiung und Ausnahme nach § 2 als nicht gegeben fest, ist die Anmeldepflicht `ja`, auch wenn die übrigen
   Wertungen (Lärm, Gefahrenpotenzial, Einordnung als einfacher Bau) offen sind (`anmeldepflicht_feststehend_schlaegt_offen`).
   Ist dagegen die Ausnahme nach § 2 Abs 1 und 2 offen, bleibt auch die Anmeldepflicht offen (`ausnahme_offen_laesst_anmeldung_offen`).
 * **Familienfeier ist nie anmeldepflichtig:** Nach § 1 Abs 3 ist sie „jedenfalls“ nicht öffentlich; deshalb fällt auch eine
   Familienfeier mit 5 000 Gästen nicht unter das Gesetz (`nicht_oeffentlich_nie_anmeldepflichtig`).
-* **Anmelden oder anzeigen, nie beides (Eigenschaft der Lesart):** `anmeldepflicht_und_anzeigepflicht_nie_beide` folgt aus der Definition von `anzeigepflichtW`, die
-  „nicht anmeldepflichtig“ für alle Ziffern des § 5 voraussetzt (Lesart: nur Z 1 sagt es). Auch bei offener Ausnahme gilt:
-  Ein fester Fall des § 4 macht die Anzeigepflicht `nein` (`anzeigepflicht_feststehend_nein`).
+* **Anmelden und anzeigen schließen sich nur bei der Musik aus:** „nicht anmeldepflichtig“ steht nur in § 5 Z 1
+  (`musik_nie_beide`, `anzeigepflicht_feststehend_nein`). Die Aufstellung bewilligter Anlagen und Spielapparate ist nach dem Wortlaut auch
+  dann anzuzeigen, wenn die Veranstaltung anzumelden ist.
 * **Schwellen beidseitig:** 300, 200 und 120 Personen und „mehr als 50“ bei Theatern (50 reicht nicht, 51 schon) sind an der Grenze
   geprüft; die Schwelle des § 4 Abs 1 Z 1 bleibt erreicht, wenn die Besucherzahl steigt (`schwelle_mono_besucher`; für `anmeldepflichtW` insgesamt nicht bewiesen).
 
@@ -175,7 +175,7 @@ structure Veranstaltung where
   besondereSachkenntnisse : Wertung := .offen
   /-- § 5 Z 1: Musikdarbietung im Freien oder in Zelten. -/
   musikImFreienOderZelt : Bool
-  /-- § 5 Z 1: Die Veranstaltungsstätte wurde bereits als geeignet festgestellt. -/
+  /-- § 5 Z 1, § 23 Abs 8: Die Veranstaltungsstätte wurde bereits dafür (für Musik im Freien oder in Zelten) als geeignet festgestellt. -/
   staetteGeeignetFestgestellt : Bool
   /-- § 5 Z 2: Aufstellung einer bereits bewilligten mobilen Anlage im Rahmen einer Bewilligung nach § 13 Abs 1 Z 1. -/
   aufstellungBewilligteMobileAnlage : Bool
@@ -248,17 +248,17 @@ def anmeldeGrundW (v : Veranstaltung) : Wertung :=
 def anmeldepflichtW (v : Veranstaltung) : Wertung :=
   und (ofBool v.oeffentlich) (und (nicht v.befreit) (und (nicht v.ausnahmeAbs1Abs2) v.anmeldeGrundW))
 
-/-- **§ 5 (Anzeigepflicht):** Muss die Veranstaltung der Behörde angezeigt werden? `ja`, wenn sie öffentlich, nicht befreit, nicht
-    ausgenommen und nicht anmeldepflichtig ist (der Grund des § 4, ohne die Ausnahme ein zweites Mal zu zählen, damit ein feststehender Fall
-    auch bei offener Ausnahme „keine Anzeige“ ergibt) und einen Fall des § 5 erfüllt: Z 1 Musik im Freien oder in Zelten ohne bereits
-    festgestellte Eignung der Stätte, Z 2 und 3 Aufstellung bewilligter Anlagen und Spielapparate, Z 4 einfacher fliegender Bau in
-    einem Volksbelustigungsort (Wertung). „Nicht anmeldepflichtig“ steht nur in Z 1; das Modell liest es für alle Ziffern so (Lesart). -/
+/-- **§ 5 (Anzeigepflicht):** Muss der Behörde angezeigt werden? `ja`, wenn die Veranstaltung öffentlich, nicht befreit und nicht
+    ausgenommen ist und einen Fall des § 5 erfüllt: Z 1 Musik im Freien oder in Zelten ohne bereits festgestellte Eignung der Stätte,
+    die **nicht anmeldepflichtig** ist; Z 2 und 3 Aufstellung bewilligter Anlagen und Spielapparate; Z 4 einfacher fliegender Bau in
+    einem Volksbelustigungsort (Wertung). „Nicht anmeldepflichtig“ steht nur in Z 1; Z 2 bis 4 gelten nach dem Wortlaut ohne diesen
+    Vorbehalt (§ 14 Abs 3, § 15 Abs 3, § 36 Abs 4). Gegenlesart: § 3 Abs 1 teilt in anmelde- und anzeigepflichtige Veranstaltungen ein,
+    als schlössen sie einander aus; dieser Lesart folgt das Modell nicht. -/
 def anzeigepflichtW (v : Veranstaltung) : Wertung :=
   und (ofBool v.oeffentlich)
     (und (und (nicht v.befreit) (nicht v.ausnahmeAbs1Abs2))
-      (und (nicht v.anmeldeGrundW)
-        (oder (ofBool ((v.musikImFreienOderZelt && !v.staetteGeeignetFestgestellt) ||
-                        v.aufstellungBewilligteMobileAnlage || v.aufstellungSpielapparate))
+      (oder (und (ofBool (v.musikImFreienOderZelt && !v.staetteGeeignetFestgestellt)) (nicht v.anmeldeGrundW))
+        (oder (ofBool (v.aufstellungBewilligteMobileAnlage || v.aufstellungSpielapparate))
           v.einfacherBauImVolksbelustigungsort)))
 
 end Veranstaltung
@@ -327,32 +327,41 @@ theorem befreit_nie_anmeldepflichtig (v : Veranstaltung) (h : v.befreit = .ja) :
   rw [h]
   cases v.oeffentlich <;> simp [und, nicht, ofBool]
 
-/-- **Satz (§ 3 Abs 1):** Eine Veranstaltung ist nie zugleich anmelde- und anzeigepflichtig (Eigenschaft der Lesart zu § 5, siehe
-    `anzeigepflichtW`). -/
-theorem anmeldepflicht_und_anzeigepflicht_nie_beide (v : Veranstaltung) :
-    ¬ (v.anmeldepflichtW = .ja ∧ v.anzeigepflichtW = .ja) := by
-  intro ⟨h1, h2⟩
-  unfold anmeldepflichtW at h1
-  unfold anzeigepflichtW at h2
-  generalize ofBool v.oeffentlich = a at h1 h2
-  generalize nicht v.befreit = f at h1 h2
-  generalize nicht v.ausnahmeAbs1Abs2 = b at h1 h2
-  generalize v.anmeldeGrundW = g at h1 h2
-  generalize (oder (ofBool ((v.musikImFreienOderZelt && !v.staetteGeeignetFestgestellt) || v.aufstellungBewilligteMobileAnlage || v.aufstellungSpielapparate)) v.einfacherBauImVolksbelustigungsort) = c at h2
-  revert h1 h2
-  cases a <;> cases f <;> cases b <;> cases g <;> cases c <;> decide
+/-- **Satz (§ 5 Z 1):** Wo nur die Musik im Freien (Z 1) in Betracht kommt (keine Aufstellung nach Z 2 bis 4), ist eine Veranstaltung nie
+    zugleich anmelde- und anzeigepflichtig. -/
+theorem musik_nie_beide (v : Veranstaltung) (h2 : v.aufstellungBewilligteMobileAnlage = false) (h3 : v.aufstellungSpielapparate = false)
+    (h4 : v.inVolksbelustigungsort = false) : ¬ (v.anmeldepflichtW = .ja ∧ v.anzeigepflichtW = .ja) := by
+  intro ⟨ha, hz⟩
+  unfold anmeldepflichtW at ha
+  unfold anzeigepflichtW einfacherBauImVolksbelustigungsort at hz
+  rw [h2, h3, h4] at hz
+  generalize ofBool v.oeffentlich = a at ha hz
+  generalize nicht v.befreit = f at ha hz
+  generalize nicht v.ausnahmeAbs1Abs2 = b at ha hz
+  generalize v.anmeldeGrundW = g at ha hz
+  generalize ofBool (v.musikImFreienOderZelt && !v.staetteGeeignetFestgestellt) = m at hz
+  generalize v.einfacherBau = e at hz
+  revert ha hz
+  cases a <;> cases f <;> cases b <;> cases g <;> cases m <;> cases e <;> decide
 
-/-- **Satz (feststehend schlägt offen, Anzeige):** Steht ein fester Fall des § 4 fest, ist die Veranstaltung nicht anzeigepflichtig, auch
-    wenn Befreiung und Ausnahme offen sind (dann ist sie befreit, ausgenommen, nicht öffentlich oder anmeldepflichtig). -/
-theorem anzeigepflicht_feststehend_nein (v : Veranstaltung) (hf : v.schwelleAbs1 = true ∨ v.festerFallAbs2 = true) :
-    v.anzeigepflichtW = .nein := by
-  unfold anzeigepflichtW anmeldeGrundW
-  have hfest : (v.schwelleAbs1 || v.festerFallAbs2) = true := by
-    rcases hf with h | h <;> simp [h]
-  rw [hfest]
+/-- **Satz (feststehend schlägt offen, Anzeige):** Steht ein fester Fall des § 4 fest und kommt nur Z 1 in Betracht, ist die Veranstaltung
+    nicht anzeigepflichtig, auch wenn Befreiung und Ausnahme offen sind. -/
+theorem anzeigepflicht_feststehend_nein (v : Veranstaltung) (h2 : v.aufstellungBewilligteMobileAnlage = false)
+    (h3 : v.aufstellungSpielapparate = false) (h4 : v.inVolksbelustigungsort = false)
+    (hf : v.schwelleAbs1 = true ∨ v.festerFallAbs2 = true) : v.anzeigepflichtW = .nein := by
+  have hg : v.anmeldeGrundW = .ja := by
+    unfold anmeldeGrundW
+    have hfest : (v.schwelleAbs1 || v.festerFallAbs2) = true := by
+      rcases hf with h | h <;> simp [h]
+    rw [hfest]
+    simp [oder, ofBool]
+  unfold anzeigepflichtW einfacherBauImVolksbelustigungsort
+  rw [hg, h2, h3, h4]
   generalize v.befreit = f
   generalize v.ausnahmeAbs1Abs2 = b
-  cases v.oeffentlich <;> cases f <;> cases b <;> simp [und, oder, nicht, ofBool]
+  generalize ofBool (v.musikImFreienOderZelt && !v.staetteGeeignetFestgestellt) = m
+  generalize v.einfacherBau = e
+  cases v.oeffentlich <;> cases f <;> cases b <;> cases m <;> cases e <;> decide
 
 /-- **Satz (§ 4 Abs 1 Z 1):** Ist bei `n` Personen eine Schwelle des Abs 1 erreicht, dann auch bei `m ≥ n` (nur die Schwelle, nicht die
     Anmeldepflicht insgesamt). -/
@@ -458,10 +467,11 @@ theorem beispiel_ausnahme_offen :
     { muster with gleichzeitigGesamt := 400, ausnahmeAbs1Abs2 := .ja }.anmeldepflichtW = .nein := by
   decide
 
-/-- Beispiel (Lesart zu § 5 Z 2): Eine bewilligte mobile Anlage, die 300 Personen fasst, ist nach dem Modell anmeldepflichtig und nicht
-    anzeigepflichtig. Wer „nicht anmeldepflichtig“ nur in Z 1 liest, käme zusätzlich zur Anzeigepflicht. -/
+/-- Beispiel (§ 5 Z 2 gegen Z 1): Eine bewilligte mobile Anlage, die 300 Personen fasst, ist nach dem Wortlaut anmeldepflichtig und
+    anzuzeigen; Musik im Freien mit 300 Personen ist nur anmeldepflichtig. -/
 example : { muster with aufstellungBewilligteMobileAnlage := true, gleichzeitigGesamt := 300 }.anmeldepflichtW = .ja ∧
-    { muster with aufstellungBewilligteMobileAnlage := true, gleichzeitigGesamt := 300 }.anzeigepflichtW = .nein := by decide
+    { muster with aufstellungBewilligteMobileAnlage := true, gleichzeitigGesamt := 300 }.anzeigepflichtW = .ja ∧
+    { muster with musikImFreienOderZelt := true, gleichzeitigGesamt := 300 }.anzeigepflichtW = .nein := by decide
 
 /-! ## Die allgemeinen Sätze an Daten -/
 
@@ -479,9 +489,8 @@ example : { beispielFest with familienfeier := true }.anmeldepflichtW = .nein :=
   (nicht_oeffentlich_nie_anmeldepflichtig _ (Or.inl rfl)).1
 example : { beispielFest with buschenschankMusik := .ja }.anzeigepflichtW = .nein :=
   (befreit_nie_anmeldepflichtig _ rfl).2
-example : ¬ (beispielFest.anmeldepflichtW = .ja ∧ beispielFest.anzeigepflichtW = .ja) :=
-  anmeldepflicht_und_anzeigepflicht_nie_beide _
-example : beispielFest.anzeigepflichtW = .nein := anzeigepflicht_feststehend_nein _ (Or.inl rfl)
+example : ¬ (beispielFest.anmeldepflichtW = .ja ∧ beispielFest.anzeigepflichtW = .ja) := musik_nie_beide _ rfl rfl rfl
+example : beispielFest.anzeigepflichtW = .nein := anzeigepflicht_feststehend_nein _ rfl rfl rfl (Or.inl rfl)
 example : { muster with gleichzeitigGesamt := 450 }.schwelleAbs1 = true :=
   schwelle_mono_besucher muster 300 450 (by decide) (by decide)
 
