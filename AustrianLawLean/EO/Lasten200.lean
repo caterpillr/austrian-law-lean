@@ -170,7 +170,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text. Unter der geltenden Nummer: §
 * **Grundlage der Zinsen (§ 201 Abs 3 Satz 1):** ‚soweit es nicht auf Forderungen und Lasten aufzurechnen ist‘ nennt das erlegte Vadium nicht: `Lesart201`, beide gerechnet (`zinsbasis201_lesarten`).
 * **Rundung und Zinsjahr (§ 201 Abs 3 Satz 1, § 202 Abs 2 Satz 2):** Die EO sagt nicht, wie auf Cent gerundet wird: `Rundung201` (beide liegen höchstens einen Cent auseinander, `zinsen201_rundung`); das Jahr zu 365 Tagen ist Annahme.
 * **Grundverkehr beim Übernahmebetrag (§ 202 Abs 1 Satz 1):** § 202 übernimmt den Beginn mit der Wirksamerklärung nach § 201 Abs 1 Satz 2 nicht. Das Modell folgt dem Wortlaut (`rechtzeitig202_grundverkehr` zeigt die Abweichung, `rechtzeitig202_wie_201` die Gleichheit ohne Grundverkehrsrecht).
-* **Fristen ohne eigene Verschiebungsregel:** Ob ein Fristende an einem freien Tag rückt, sagt § 201 nicht selbst. Der Erlag des Meistbots (Abs 1) ist die Zahlung des Kaufpreises, dieselbe, an die Abs 3 die Zinsen knüpft; ob seine Frist verfahrensrechtlich oder materiell ist, lässt sich bestreiten. Das Modell rechnet sie materiell (`fristEnde201`, `Fristart78.Art78.materiell`): Ein Ende an einem Samstag, Sonntag oder Feiertag rückt auf den nächsten Werktag, am Karfreitag bleibt es offen (`rechtzeitig201_feiertag`, `rechtzeitig201_karfreitag`). Gegenlesart: Erlegt wird bei Gericht im laufenden Verfahren, dann rückte auch der Karfreitag fest (§ 126 Abs 2 ZPO über § 78 Abs 1 EO). Dasselbe gilt für den Übernahmebetrag (§ 202 Abs 1). Der Beginn der Zinspflicht (Abs 3) bleibt im offenen Rahmen (`Saeumnis55a.fristEnde56`).
+* **Fristen ohne eigene Verschiebungsregel:** Ob ein Fristende an einem freien Tag rückt, sagt § 201 nicht selbst. Der Erlag des Meistbots (Abs 1) ist die Zahlung des Kaufpreises, dieselbe, an die Abs 3 die Zinsen knüpft; ob seine Frist verfahrensrechtlich oder materiell ist, lässt sich bestreiten. Das Modell rechnet sie materiell (`fristEnde201`, `Fristart78.Art78.materiell`): Ein Ende an einem Samstag, Sonntag oder Feiertag rückt auf den nächsten Werktag, am Karfreitag bleibt es offen (`rechtzeitig201_feiertag`, `rechtzeitig201_karfreitag`). Gegenlesart: Erlegt wird bei Gericht im laufenden Verfahren, dann rückte auch der Karfreitag fest (§ 126 Abs 2 ZPO über § 78 Abs 1 EO). Dasselbe gilt für den Übernahmebetrag (§ 202 Abs 1). Ebenso die 14 Tage, nach denen die Zinspflicht beginnt (Abs 3, `zinspflicht201_grenze`).
 * **Verspätete Erklärung (§ 200 Abs 1a):** § 144 Abs 2 sagt nicht, was eine Erklärung nach 14 Tagen bewirkt; `erklaert200` gibt `offen` (wie `Schaetzung140.erklaerung144`: `nichtGeregelt`, kein ‚nur‘), die nachfolgende Energie-Dienstbarkeit ist dann offen.
 * **‚halbjährig‘ und ‚vier von Hundert‘ (§ 203 Abs 1):** Kündigungsfrist von sechs Monaten (Annahme); die Leistungen im Jahr bezogen auf das Kapital der Forderung (Annahme), ‚übersteigen‘ heißt mehr als 4 % (`kuendigung203_grenze`).
 * **Teildeckung eines Bestandrechts (§ 200 Abs 1 Satz 2 mit Abs 3):** Ein eingetragenes Bestandrecht ist unteilbar; ob es bei einer Deckung über null, aber unter seinem Wert (‚nur insoweit … als sie … Deckung finden‘) zu übernehmen ist, entscheidet der Text nicht: `Teildeckung200`, beide gerechnet (`bestand200`, `gedeckt200_lesarten`). Nach Wert null fragt das Modell nicht (dann gilt das Recht nur nach `Teildeckung200.volleDeckung` als gedeckt).
@@ -452,11 +452,11 @@ def rechtzeitig201 (k : Fristkalender) (grundverkehr : Bool) (rechtskraftZuschla
   | none => .ja
   | some b => (fristEnde201 k b).rechtzeitig erlag.val.toTag
 
-/-- **§ 201 Abs 3 Satz 1 (Pflicht):** Hat der Ersteher das Meistbot zu verzinsen? ‚Wird das Meistbot nicht binnen 14 Tagen nach Erteilung des Zuschlags erlegt‘: Tag der Erteilung zählt nicht, Ende über `Saeumnis55a.fristEnde56` (offener Rahmen); Erlag nach dem Ende `ja`, im offenen Rahmen `offen`, sonst `nein`. Ein Erlag vor der Erteilung des Zuschlags ist unmöglich: `none`.
+/-- **§ 201 Abs 3 Satz 1 (Pflicht):** Hat der Ersteher das Meistbot zu verzinsen? ‚Wird das Meistbot nicht binnen 14 Tagen nach Erteilung des Zuschlags erlegt‘: Tag der Erteilung zählt nicht, Ende über `Saeumnis55a.fristEnde56` als materielle Frist (`Fristart78.Art78.materiell`): Ein Ende an einem Samstag, Sonntag oder Feiertag rückt auf den nächsten Werktag, am Karfreitag bleibt das offen; Erlag nach dem Ende `ja`, sonst `nein`. Ein Erlag vor der Erteilung des Zuschlags ist unmöglich: `none`.
     * @key p201/abs3/satz1 -/
 def zinspflicht201 (k : Fristkalender) (zuschlag erlag : KalenderTag) : Option Wertung :=
   if erlag.val.toTag < zuschlag.val.toTag then none
-  else some (Wertung.nicht ((Saeumnis55a.fristEnde56 .ungeklaert k zuschlag 14).rechtzeitig erlag.val.toTag))
+  else some (Wertung.nicht ((Saeumnis55a.fristEnde56 .materiell k zuschlag 14).rechtzeitig erlag.val.toTag))
 
 /-- Ob das bei Gericht erlegte Vadium die Grundlage der Zinsen nach § 201 Abs 3 Satz 1 mindert (Lesart, keine Voreinstellung): ‚soweit es nicht auf Forderungen und Lasten aufzurechnen ist‘ nennt das Vadium nicht; es liegt aber schon bei Gericht (Abs 2). -/
 inductive Lesart201 where
@@ -813,14 +813,16 @@ theorem rechtzeitig202_wie_201 (k : Fristkalender) (r e : KalenderTag) (w : Opti
     rechtzeitig202 k r e = rechtzeitig201 k false r w e := by
   simp [rechtzeitig202, rechtzeitig201, beginn201]
 
-/-- **§ 201 Abs 3 Satz 1, Grenze:** Zuschlag am 1. 12. 2026: Erlag am 15. 12. (14. Tag) ohne Zinsen, am 16. 12. mit; am Tag des Zuschlags ohne; vor dem Zuschlag `none`. Zuschlag am 24. 11. 2026: der 14. Tag ist der Feiertag 8. 12., Erlag am 9. 12. `offen`. -/
+/-- **§ 201 Abs 3 Satz 1, Grenze:** Zuschlag am 1. 12. 2026: Erlag am 15. 12. (14. Tag) ohne Zinsen, am 16. 12. mit; am Tag des Zuschlags ohne; vor dem Zuschlag `none`. Zuschlag am 24. 11. 2026: der 14. Tag ist der Feiertag 8. 12., Erlag am 9. 12. noch ohne Zinsen. Zuschlag am 20. 3. 2026: der 14. Tag ist der Karfreitag, 3. 4., Erlag am 7. 4. `offen`, am 8. 4. mit Zinsen. -/
 theorem zinspflicht201_grenze :
     zinspflicht201 kalender2026 (kt 2026 12 1) (kt 2026 12 15) = some .nein ∧
     zinspflicht201 kalender2026 (kt 2026 12 1) (kt 2026 12 16) = some .ja ∧
     zinspflicht201 kalender2026 (kt 2026 12 1) (kt 2026 12 1) = some .nein ∧
     zinspflicht201 kalender2026 (kt 2026 12 1) (kt 2026 11 30) = none ∧
     zinspflicht201 kalender2026 (kt 2026 11 24) (kt 2026 12 8) = some .nein ∧
-    zinspflicht201 kalender2026 (kt 2026 11 24) (kt 2026 12 9) = some .offen ∧
+    zinspflicht201 kalender2026 (kt 2026 11 24) (kt 2026 12 9) = some .nein ∧
+    zinspflicht201 kalender2026 (kt 2026 3 20) (kt 2026 4 7) = some .offen ∧
+    zinspflicht201 kalender2026 (kt 2026 3 20) (kt 2026 4 8) = some .ja ∧
     zinspflicht201 kalender2026 (kt 2026 11 24) (kt 2026 12 10) = some .ja := by
   decide +kernel
 

@@ -13,7 +13,7 @@ import AustrianLawLean.EO.Uebergang502
 
 Das Modul erfasst den Beginn der Dritten Abteilung (Zwangsversteigerung) des Ersten Titels über die Exekution auf das unbewegliche Vermögen: die Bewilligung der Zwangsversteigerung einer Liegenschaft, eines Superädifikats oder eines Baurechts auf Antrag des betreibenden Gläubigers und das Verzeichnis der Buchberechtigten (§ 133); die Glaubhaftmachung, die Erhebungen und die pfandweise Beschreibung beim Superädifikat (§ 134); den betreibenden Gläubiger mit Pfandrecht und die Bewilligung im Rang dieses Pfandrechts (§ 135); den nicht eingetragenen Verpflichteten bei einer an den Verwalter übergebenen Liegenschaft (§ 135a); die Zustellungen, den Kostenvorschuss und die Frist der Wiederkaufsberechtigten (§ 136); die Anmerkung der Einleitung des Versteigerungsverfahrens und die Undurchführbarkeit (§ 137); die Wirkung der Anmerkung gegen spätere Erwerber, den Vorrang aus dem Erlös, den Rangvorbehalt und die Unwirksamkeit nicht ordentlicher Rechtshandlungen (§ 138); den Beitritt weiterer Gläubiger (§ 139).
 
-Das Modul legt den gemeinsamen Grundtyp der Zwangsversteigerung an (`Einleitung133`) und den Verweis auf andere Gegenstände als die Liegenschaft (`liegenschaft238`). Objekt und Lasten kommen aus `Zwangsverwaltung97` (`Zwangsverwaltung97.Gegenstand97`, `Zwangsverwaltung97.Last97`, `Zwangsverwaltung97.buecherlich97`, `Zwangsverwaltung97.spaetererErwerber97`). Wo der Text der Zwangsversteigerung dem der Zwangsverwaltung gleicht, rechnet das Modul über deren Funktionen: die Bewilligung über `Zwangsverwaltung97.bewilligung97`, die Urkunden über `Zwangsverwaltung97.urkunde97`, der nicht eingetragene Verpflichtete über `Zwangsverwaltung97.eigentum98`, die Anmerkung über `Zwangsverwaltung97.anmerkung98` und `Zwangsverwaltung97.ersuchenAnmerkung98`, das Superädifikat über `Wirkung102.vorBewilligung102` und `Wirkung102.beschreibung102`, die Priorität über `Wirkung102.zeitpunkt104`, die Undurchführbarkeit über `Bestellung99.auftrag101`, `Bestellung99.abweisung101` und `Bestellung99.einstellung101`, der Verweis des § 238 über `Einstellung128.verweis131`, die Fristen über `Bewilligung7.rahmen7`.
+Das Modul legt den gemeinsamen Grundtyp der Zwangsversteigerung an (`Einleitung133`) und den Verweis auf andere Gegenstände als die Liegenschaft (`liegenschaft238`). Objekt und Lasten kommen aus `Zwangsverwaltung97` (`Zwangsverwaltung97.Gegenstand97`, `Zwangsverwaltung97.Last97`, `Zwangsverwaltung97.buecherlich97`, `Zwangsverwaltung97.spaetererErwerber97`). Wo der Text der Zwangsversteigerung dem der Zwangsverwaltung gleicht, rechnet das Modul über deren Funktionen: die Bewilligung über `Zwangsverwaltung97.bewilligung97`, die Urkunden über `Zwangsverwaltung97.urkunde97`, der nicht eingetragene Verpflichtete über `Zwangsverwaltung97.eigentum98`, die Anmerkung über `Zwangsverwaltung97.anmerkung98` und `Zwangsverwaltung97.ersuchenAnmerkung98`, das Superädifikat über `Wirkung102.vorBewilligung102` und `Wirkung102.beschreibung102`, die Priorität über `Wirkung102.zeitpunkt104`, die Undurchführbarkeit über `Bestellung99.auftrag101`, `Bestellung99.abweisung101` und `Bestellung99.einstellung101`, der Verweis des § 238 über `Einstellung128.verweis131`, die Fristen über `Fristart78.ende78`.
 
 Fassung: RIS, geltende Fassung vom 20. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 133 (`NOR40234061`), § 134 (`NOR40233692`), § 135 (`NOR40009504`), § 135a (`NOR40233703`), § 136 (`NOR40009505`), § 137 (`NOR40009506`), § 138 (`NOR40233693`), § 139 (`NOR40233694`).
 
@@ -198,7 +198,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 133 (54 Treffer; nur die er
 * **Rang nach § 135 und Priorität nach § 138 Abs 1 Satz 2:** Ist die Exekution im Rang des Pfandrechts bewilligt, nimmt das Modell diesen Rang als Zeitpunkt der Priorität (`zeitpunkt138`; **Folgerung** aus dem Wortlaut ‚im Rang dieses Pfandrechts zu bewilligen‘). Den Rang der Anmerkung nach § 335 Abs 3 Satz 3 rechnet das Modell nicht.
 * **Adresse (§ 136 Abs 1 Satz 2):** Ob schon die Abweichung von einer der beiden Adressen (Antrag oder Titel) genügt oder die Grundbuchsadresse von der Adresse abweichen muss, an die zugestellt wird, sagt der Text nicht: `Lesart136`, beide gerechnet (`uebersendung136`).
 * **Kostenvorschuss (§ 136 Abs 2 Satz 1):** ‚mindestens vierwöchig‘ ist eine Untergrenze: 28 Tage oder mehr; die Länge darüber ist Ermessen. Die Folge eines nicht erlegten Vorschusses nennt § 136 nicht (RS0002844 zu § 140 nennt eine Androhung nach § 200 Z 3; nicht modelliert).
-* **Wiederkaufsrecht (§ 136 Abs 2 Satz 2):** Eine Ausübung vor der Zustellung der Verständigung versäumt die Frist nicht (**Folgerung**: der Ausschluss knüpft an das Versäumen). Ob sich das Ende an einem Samstag, Sonntag oder Feiertag verschiebt, sagen Text und Rechtsprechung nicht: offener Rahmen (`Bewilligung7.rahmen7`).
+* **Wiederkaufsrecht (§ 136 Abs 2 Satz 2):** Eine Ausübung vor der Zustellung der Verständigung versäumt die Frist nicht (**Folgerung**: der Ausschluss knüpft an das Versäumen). Ob sich das Ende an einem Samstag, Sonntag oder Feiertag verschiebt, sagt der Text nicht. Das Modell rechnet die Frist als materielle (Gestaltungsrecht, Belege in `Fristart78`): Das Ende rückt auf den nächsten Werktag, am Karfreitag bleibt das offen.
 * **Zeitpunkt der Anmerkung (§ 138 Abs 2, § 139 Abs 1):** Das Modell setzt ihn dem Zeitpunkt des Einlangens des Ersuchens gleich (Rang, § 29 GBG; beim Superädifikat die Anmerkung im Protokoll), Rechtshandlung und weitere Bewilligung im selben Maß. Im selben Zeitpunkt ist die Reihenfolge nicht bekannt: `offen`.
 * **‚im Gang‘ und ‚Anhängigkeit‘ (§ 139 Abs 1 und 2):** Das Modell liest beide als dieselbe Tatsache (das Verfahren ist anhängig, nicht beendet und nicht eingestellt).
 
@@ -208,7 +208,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 133 (54 Treffer; nur die er
 * **Bewilligung wie bei der Zwangsverwaltung (`bewilligung133_wie_97`, `bewilligung133_beispiele`):** Ohne Hindernis rechnet § 133 Abs 1 für Liegenschaft, Superädifikat und Baurecht für alle Eingaben wie § 97 Abs 1 ohne Last und ohne Abs 4; beim Anteil über § 238 `offen`, wo dort eine Folge bestünde. Ein vorausgehendes Veräußerungsverbot ohne Zustimmung schließt die Zwangsversteigerung nach der Rechtsprechung aus, die Zwangsverwaltung nicht (`verbot133_gegen_97`).
 * **Verzeichnis (`verzeichnis133_beispiele`):** Ohne Verzeichnis ist der Antrag bei Liegenschaft und Superädifikat aus diesem Grund nicht abzuweisen, beim Anteil und Baurecht `offen` (§ 238).
 * **Pfandrecht (`urkunde135_wie_97`, `urkunde135_beispiele`, `rang135_beispiele`):** Außer beim Notariatsakt rechnet § 135 erster Halbsatz für alle Eingaben wie § 97 Abs 3; der Rang des Pfandrechts nur auf Antrag und mit Nachweis der Identität.
-* **Wiederkauf (`ausschluss136_feiertag`, `ausschluss136_grenzen`):** Verständigung zugestellt am 8. 11. 2026, die Monatsfrist endet am Feiertag 8. 12. oder am 9. 12.: ohne Ausübung am 9. 12. `offen`, ab 10. 12. ausgeschlossen. Am Tag der Zustellung ist nichts versäumt.
+* **Wiederkauf (`ausschluss136_feiertag`, `ausschluss136_grenzen`):** Verständigung zugestellt am 8. 11. 2026, die Monatsfrist fällt auf den Feiertag 8. 12. und endet am 9. 12.: ohne Ausübung ab 10. 12. ausgeschlossen. Endet sie am Karfreitag, ist es bis zum nächsten Werktag `offen` (`ausschluss136_karfreitag`). Am Tag der Zustellung ist nichts versäumt.
 * **Kostenvorschuss (`vorschussfrist136_grenzen`):** Der Auftrag ist mit der Bewilligung zu erteilen (`vorschussauftrag136`); zur Länge der Frist sind 27 Tage zu kurz (`ausgeschlossen`), ab 28 Tagen sagt das Gesetz nichts mehr (‚nicht geregelt‘, `vorschussfrist136`).
 * **Späterer Erwerber (`wirkung138_wie_98`, `wirkung138_beispiele`, `wirkung138_superaedifikat`):** Für alle Objekte im öffentlichen Buch wirkt die Anmerkung nach dem Wortlaut wie die der Zwangsverwaltung mit offener Wertung nach § 131 (`Zwangsverwaltung97.wirkung98`); beim Superädifikat `offen`, bei der Zwangsverwaltung `besteht` (§ 102 Abs 3, `Wirkung102.gegenErwerber102`).
 * **Priorität (`zeitpunkt138_beispiele`, `vorrang138_wie_104`, `rangvorbehalt138_beispiele`):** Der Vorrang rechnet für alle Gegenstände und Zeitpunkte wie § 104 Abs 1 Satz 2 mit offener Wertung nach § 131, bei Liegenschaft und Superädifikat mit jeder Wertung; ein Rangvorbehalt ohne Gebrauch bis zur Anmerkung bleibt unberücksichtigt, gleicher Zeitpunkt `offen`.
@@ -445,10 +445,10 @@ def vorschussauftrag136 (bewilligung : Ausgang) : Ausgang :=
 def vorschussfrist136 (tage : Nat) : Ausgang :=
   if 28 ≤ tage then .nichtGeregelt else .ausgeschlossen
 
-/-- **§ 136 Abs 2 Satz 2 (Fristende):** Ende der Frist der Wiederkaufsberechtigten, ‚innerhalb eines Monats nach Zustellung dieser Verständigung‘ (Monat nach `Grundlagen.Datum.plusMonate`); ein Ende an einem freien Tag liegt zwischen keiner Verschiebung und § 126 Abs 2 ZPO (`Bewilligung7.rahmen7`, offener Rahmen).
+/-- **§ 136 Abs 2 Satz 2 (Fristende):** Ende der Frist der Wiederkaufsberechtigten, ‚innerhalb eines Monats nach Zustellung dieser Verständigung‘ (Monat nach `Grundlagen.Datum.plusMonate`); das Wiederkaufsrecht ist ein Gestaltungsrecht, seine Frist eine materielle Frist (`Fristart78.Art78.materiell`): Ein Ende an einem Samstag, Sonntag oder Feiertag rückt auf den nächsten Werktag, am Karfreitag bleibt das offen.
     * @key p136/abs2/satz2 -/
 def wiederkaufsfristEnde136 (k : Fristkalender) (zustellung : KalenderTag) : Ende :=
-  Bewilligung7.rahmen7 .keine .zpo126 k (Datum.plusMonate zustellung.val 1).toTag
+  Fristart78.ende78 .materiell k (Datum.plusMonate zustellung.val 1).toTag
 
 /-- **§ 136 Abs 2 Satz 2:** Ist der Wiederkaufsberechtigte am Tag mit seinem Recht ausgeschlossen? Die Verständigung mit dem Hinweis auf die Frist (Tag ihrer Zustellung; keine: `none`, dann sagt Satz 2 nichts); ‚bei sonstigem Ausschluss‘: Hat er sein Recht bis zum Ende (`wiederkaufsfristEnde136`) nicht ausgeübt (Tag der Ausübung, keine: `none`; eine Ausübung nach dem Ende macht die Frist nicht gewahrt, eine vor der Zustellung versäumt sie nicht), `besteht` der Ausschluss; vor dem Ablauf sagt der Satz nichts, am offenen Ende `offen`.
     * @key p136/abs2/satz2 -/
@@ -806,13 +806,13 @@ theorem vorschussfrist136_grenzen :
     vorschussauftrag136 (bewilligung133 (.anteil false) .antragDesGlaeubigers .ja .ja .nichtGeregelt) = .offen ∧
     vorschussauftrag136 .ausgeschlossen = .nichtGeregelt ∧ vorschussauftrag136 .nichtGeregelt = .nichtGeregelt := by decide
 
-/-- **§ 136 Abs 2 Satz 2, Fristende auf einem Feiertag:** Verständigung zugestellt am Sonntag, 8. 11. 2026: die Monatsfrist endet am Feiertag 8. 12. oder (§ 126 Abs 2 ZPO) am 9. 12. Ohne Ausübung am 8. 12. ‚nicht geregelt‘, am 9. 12. `offen`, ab 10. 12. ausgeschlossen. Ausübung am 9. 12.: `offen`; am 8. 12.: kein Ausschluss. Am Tag der Zustellung ist nichts versäumt. -/
+/-- **§ 136 Abs 2 Satz 2, Fristende auf einem Feiertag:** Verständigung zugestellt am Sonntag, 8. 11. 2026: die Monatsfrist fällt auf den Feiertag 8. 12. und endet am 9. 12. Ohne Ausübung am 8. und 9. 12. ‚nicht geregelt‘, ab 10. 12. ausgeschlossen. Ausübung am 8. oder 9. 12.: kein Ausschluss. Am Tag der Zustellung ist nichts versäumt. -/
 theorem ausschluss136_feiertag :
-    wiederkaufsfristEnde136 (argKalender .offen) (kt 2026 11 8) = .offen (AVG.Fristen.tagNr 2026 12 8) (AVG.Fristen.tagNr 2026 12 9) ∧
+    wiederkaufsfristEnde136 (argKalender .offen) (kt 2026 11 8) = .am (AVG.Fristen.tagNr 2026 12 9) ∧
     ausschluss136 (argKalender .offen) (some (kt 2026 11 8)) none (kt 2026 12 8) = .nichtGeregelt ∧
-    ausschluss136 (argKalender .offen) (some (kt 2026 11 8)) none (kt 2026 12 9) = .offen ∧
+    ausschluss136 (argKalender .offen) (some (kt 2026 11 8)) none (kt 2026 12 9) = .nichtGeregelt ∧
     ausschluss136 (argKalender .offen) (some (kt 2026 11 8)) none (kt 2026 12 10) = .besteht ∧
-    ausschluss136 (argKalender .offen) (some (kt 2026 11 8)) (some (kt 2026 12 9)) (kt 2026 12 20) = .offen ∧
+    ausschluss136 (argKalender .offen) (some (kt 2026 11 8)) (some (kt 2026 12 9)) (kt 2026 12 20) = .nichtGeregelt ∧
     ausschluss136 (argKalender .offen) (some (kt 2026 11 8)) (some (kt 2026 12 8)) (kt 2026 12 20) = .nichtGeregelt ∧
     ausschluss136 (argKalender .offen) (some (kt 2026 11 8)) none (kt 2026 11 8) = .nichtGeregelt := by decide +kernel
 
@@ -826,6 +826,12 @@ theorem ausschluss136_grenzen :
     ausschluss136 (argKalender .offen) (some (kt 2026 11 3)) (some (kt 2026 12 3)) (kt 2026 12 20) = .nichtGeregelt ∧
     ausschluss136 (argKalender .offen) (some (kt 2026 11 3)) (some (kt 2026 11 1)) (kt 2026 12 20) = .nichtGeregelt ∧
     ausschluss136 (argKalender .offen) none none (kt 2026 12 20) = .nichtGeregelt := by decide +kernel
+
+/-- **§ 136 Abs 2 Satz 2, Fristende am Karfreitag:** Zustellung am 3. 3. 2026: der Monat endet am Karfreitag, 3. 4. 2026; ob das Ende auf Dienstag, 7. 4. rückt, ist offen. Ohne Ausübung am 3. 4. ‚nicht geregelt‘, am 7. 4. `offen`, am 8. 4. ausgeschlossen. -/
+theorem ausschluss136_karfreitag :
+    ausschluss136 (argKalender .offen) (some (kt 2026 3 3)) none (kt 2026 4 3) = .nichtGeregelt ∧
+    ausschluss136 (argKalender .offen) (some (kt 2026 3 3)) none (kt 2026 4 7) = .offen ∧
+    ausschluss136 (argKalender .offen) (some (kt 2026 3 3)) none (kt 2026 4 8) = .besteht := by decide +kernel
 
 /-- **§ 137 Abs 1 und 2:** Liegenschaft: Anmerkung anzuordnen; Bewilligungsgericht 7, Grundbuchsgericht 3: Ersuchen, gleiches Gericht nicht. Anteil: `offen` (§ 238). Superädifikat: keine bücherliche Anmerkung, Anmerkung im Protokoll. Fehlende Angaben werden aufgezählt. -/
 theorem anmerkung137_beispiele :

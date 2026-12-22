@@ -96,7 +96,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 303 (12 T
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **‚ein Fall der Zusammenrechnung nach § 292 Abs. 2‘ (§ 303 Abs 3):** ob die Voraussetzung des § 292 Abs 2 genügt oder die Pflicht zur Anordnung gemeint ist. Lesart `Lesart303` als Eingabe von `interesseNach303`; `interesse303` gibt offen, wo die Lesarten abweichen (`fall303_beispiele`).
-* **‚längstens innerhalb von drei Tagen ab Einlangen‘ (§ 303 Abs 2 Satz 2):** ob der Tag des Einlangens mitzählt. Zählweise `Zaehlung303` als Eingabe von `zahlungsfristEnde303`; ob ein Ende an einem freien Tag verschoben wird, ist offen (offener Rahmen, `Saeumnis55a.fristEnde56`); `zahlungRechtzeitig303` nimmt beide Zählweisen (`zahlung303_feiertag`).
+* **‚längstens innerhalb von drei Tagen ab Einlangen‘ (§ 303 Abs 2 Satz 2):** ob der Tag des Einlangens mitzählt. Zählweise `Zaehlung303` als Eingabe von `zahlungsfristEnde303`; ein Ende an einem Samstag, Sonntag oder Feiertag rückt auf den nächsten Werktag, am Karfreitag bleibt das offen (materielle Frist, `Fristart78`); `zahlungRechtzeitig303` nimmt beide Zählweisen (`zahlung303_feiertag`).
 * **‚nicht jedoch länger als 8 Wochen‘ (§ 304 Satz 3):** ab der Zustellung oder ab dem Ende der vier Wochen. Lesart `Lesart304`; `zuwarten304` gibt offen, wo die Lesarten abweichen (`zuwarten304_feiertag`).
 * **‚vier Wochen nach Zustellung des Zahlungsverbots‘ (§ 304 Satz 1), ‚durch Zustellung des … Beschlusses‘ (§ 305 Abs 1):** ob eine Weiterleitung (Konzern, nicht anweisende Stelle) als Zustellung zählt, wie in § 294 (`Pfaendung294.Lesart294`); `sperre304` und `ueberwiesen305` nehmen beide Lesarten.
 * **Überweisung an Zahlungs statt:** nennt der geltende Text nicht (OGH RS0116629 spricht von ihr); `art303` gibt ‚nicht geregelt‘. Die Fassungsgeschichte ist nicht gelesen.
@@ -106,7 +106,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 303 (12 T
 * **§ 303 Abs 1 und § 289 (`berechtigt303_weg289`, `berechtigt303_weg289_glaeubiger`):** Für jeden Antrag rechnen § 303 Abs 1 und `Forderungen289.weg289` beide Wege gleich: die Einziehung durch den Verwalter und die Überweisung an den Gläubiger. Ist ein Verwalter zu bestellen, regeln beide die Überweisung nicht; sie geht dann nur auf Antrag nach § 308 Abs 4 (`Verwalter308.ueberweisung308`, `Verwalter308.ueberweisung308_ergaenzt303`). Bis zum Review-Fix gab `weg289` hier ‚besteht‘ und widersprach damit § 308 Abs 4; `weg289` ist berichtigt.
 * **§ 303 Abs 1 (`umfang303_hoechstens`):** Für alle Eingaben ist ein Betrag, den der Gläubiger nach `umfang303` einziehen darf, höchstens die vollstreckbare Forderung.
 * **§ 303 Abs 3 (`interesse303_abs3`):** Für jede Wertung des Interesses: Ist der Drittschuldner häufig befasst, hat er nicht angeregt und liegt nach keiner Lesart ein Fall des § 292 Abs 2 vor, fehlt das Interesse.
-* **Fristen mit Feiertag (`zahlung303_feiertag`, `sperre304_grenzen`, `zuwarten304_feiertag`):** Einlangen am 5. 12. 2026: Ende am 7. 12. (mit erstem Tag) oder 8./9. 12. (ohne, mit oder ohne Verschiebung); Zustellung am 10. 11. 2026: Leistung bis 7. 12. gesperrt, am 8. 12. offen; Zustellung am 13. 10. 2026: acht Wochen enden am 8. 12. (Feiertag), offen bis 9. 12.
+* **Fristen mit Feiertag (`zahlung303_feiertag`, `sperre304_grenzen`, `zuwarten304_feiertag`):** Einlangen am 5. 12. 2026: Ende am 7. 12. (mit erstem Tag) oder 9. 12. (ohne, verschoben vom Feiertag); Zustellung am 10. 11. 2026: Leistung bis 7. 12. gesperrt, am 8. 12. offen; Zustellung am 13. 10. 2026: acht Wochen fallen auf den 8. 12. (Feiertag) und enden am 9. 12.
 * **§ 307 Abs 4 und § 292g (`befugnis307_abs4`):** Für jede Frage des § 292g Abs 1 und jede Wertung: Darf der Drittschuldner die Entscheidung nach § 292g Abs 3 beantragen, ist die Hinterlegungsbefugnis ausgeschlossen; die Pflicht auf Antrag eines Gläubigers bleibt.
 * **§ 307 Abs 2 (`verteilung307_beispiel`):** Die Verteilung rechnet `Erloes282b.verteilung286`; erlegt 1 000 Euro, 200 Euro in Z 1, zweimal 500 Euro in Z 2: je 400 Euro in der zweiten Stufe.
 
@@ -116,7 +116,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 303 (12 T
 * Kodierung: Pflicht oder Befugnis = ‚besteht‘; ‚nur‘, ‚erst‘, ‚auf Antrag‘ als notwendige Bedingung = ‚ausgeschlossen‘ ohne sie; ‚bis zur Höhe‘ und ‚nicht jedoch länger‘ = ‚ausgeschlossen‘ darüber; Schweigen des Textes = ‚nicht geregelt‘. Bei `berechtigt303` (Verwalter), `befugnis303`, `befugnis307`, `entlassung307` heißt ‚besteht‘ Befugnis, sonst Pflicht.
 * Tage als `KalenderTag`, Beträge in Cent. Bestellung des Verwalters, Überweisung, vereinfachtes Verfahren, Zugänge, Termine, Anträge, Klage und Erlag sind Tatsachen; Interesse der Parteien, Unverzüglichkeit, Erforderlichkeit der Auskunft, unklare Sach- oder Rechtslage und offene Gegenleistung sind Wertungen.
 * Unmögliche Eingaben ergeben none: Zahlung vor dem Einlangen, Auszahlungstermin nicht nach der Zustellung, Leistung vor der Zustellung, ein Antrag nach § 289 auf nichts.
-* Gesetzliche Feiertage nach dem Kalender (`Grundlagen.Fristende.anerkannterFeiertag`); ob § 126 Abs 2 ZPO eine Frist des Verwalters oder des Drittschuldners verschiebt, ist offen (offener Rahmen).
+* Gesetzliche Feiertage nach dem Kalender (`Grundlagen.Fristende.anerkannterFeiertag`); die Fristen des Verwalters (§ 303 Abs 2) und des Drittschuldners (§ 304 Satz 3) betreffen Zahlungen und sind materiell gerechnet (`Fristart78.Art78.materiell`).
 
 ## Mutationstest
 
@@ -293,10 +293,10 @@ inductive Zaehlung303 where
   | mitErstemTag
   deriving DecidableEq, Repr
 
-/-- **§ 303 Abs 2 Satz 2 (Ende, eine Zählweise):** Das Ende der drei Tage ab Einlangen des Betrags: über `Saeumnis55a.fristEnde56` (Verschiebung nach § 126 Abs 2 ZPO über § 78 EO offen, `Bewilligung7.rahmen7`), mit drei Tagen nach `Zaehlung303.ohneErstenTag` und zwei nach `Zaehlung303.mitErstemTag`.
+/-- **§ 303 Abs 2 Satz 2 (Ende, eine Zählweise):** Das Ende der drei Tage ab Einlangen des Betrags: über `Saeumnis55a.fristEnde56` (Zahlung an den Verpflichteten, materielle Frist (`Fristart78.Art78.materiell`): Ein Ende an einem Samstag, Sonntag oder Feiertag rückt auf den nächsten Werktag, am Karfreitag bleibt das offen), mit drei Tagen nach `Zaehlung303.ohneErstenTag` und zwei nach `Zaehlung303.mitErstemTag`.
     * @key p303/abs2/satz2 -/
 def zahlungsfristEnde303 (z : Zaehlung303) (k : Fristkalender) (einlangen : KalenderTag) : Ende :=
-  Saeumnis55a.fristEnde56 .ungeklaert k einlangen (match z with
+  Saeumnis55a.fristEnde56 .materiell k einlangen (match z with
     | .ohneErstenTag => 3
     | .mitErstemTag => 2)
 
@@ -344,10 +344,10 @@ inductive Lesart304 where
   | nachSperre
   deriving DecidableEq, Repr
 
-/-- **§ 304 Satz 3 (Ende, eine Lesart):** Bis wann darf der Drittschuldner längstens zuwarten? Acht Wochen (56 Tage) ab der Zustellung (`Lesart304.abZustellung`) oder ab dem Ende der vier Wochen (insgesamt 84 Tage, `Lesart304.nachSperre`); Wochen nach § 125 Abs 2 ZPO über § 78 EO, Verschiebung offen (`Saeumnis55a.fristEnde56`).
+/-- **§ 304 Satz 3 (Ende, eine Lesart):** Bis wann darf der Drittschuldner längstens zuwarten? Acht Wochen (56 Tage) ab der Zustellung (`Lesart304.abZustellung`) oder ab dem Ende der vier Wochen (insgesamt 84 Tage, `Lesart304.nachSperre`); Wochen nach § 125 Abs 2 ZPO über § 78 EO (`Saeumnis55a.fristEnde56`). Bis dahin hat der Drittschuldner zu leisten: materielle Frist (`Fristart78.Art78.materiell`): Ein Ende an einem Samstag, Sonntag oder Feiertag rückt auf den nächsten Werktag, am Karfreitag bleibt das offen.
     * @key p304/t1/satz3 -/
 def zuwartenEnde304 (l : Lesart304) (k : Fristkalender) (zustellung : KalenderTag) : Ende :=
-  Saeumnis55a.fristEnde56 .ungeklaert k zustellung (match l with
+  Saeumnis55a.fristEnde56 .materiell k zustellung (match l with
     | .abZustellung => 56
     | .nachSperre => 84)
 
@@ -553,9 +553,9 @@ theorem interesse303_abs3 (w : Wertung) (bs : List Bezug292) (as : List Antrag29
     interesse303 w true false bs as = .nein := by
   cases w <;> simp [interesse303, interesseNach303, h1, h2, Wertung.und]
 
-/-- **§ 303 Abs 2 Satz 2, Fristende an einem Feiertag:** Einlangen am Samstag, 5. Dezember 2026: ohne den ersten Tag rechnerisch am 8. Dezember (Feiertag), mit § 126 Abs 2 ZPO am 9.; mit dem ersten Tag am 7. Zahlung am 7.: rechtzeitig; am 8. und 9.: offen; am 10.: verspätet; nicht unverzüglich: verspätet; vor dem Einlangen unmöglich. -/
+/-- **§ 303 Abs 2 Satz 2, Fristende an einem Feiertag:** Einlangen am Samstag, 5. Dezember 2026: ohne den ersten Tag rechnerisch am 8. Dezember (Feiertag), verschoben auf den 9.; mit dem ersten Tag am 7. Zahlung am 7.: rechtzeitig; am 8. und 9.: nach der Zählweise offen; am 10.: verspätet; nicht unverzüglich: verspätet; vor dem Einlangen unmöglich. -/
 theorem zahlung303_feiertag :
-    zahlungsfristEnde303 .ohneErstenTag (argKalender .offen) (kt 2026 12 5) = .offen (tagNr 2026 12 8) (tagNr 2026 12 9) ∧
+    zahlungsfristEnde303 .ohneErstenTag (argKalender .offen) (kt 2026 12 5) = .am (tagNr 2026 12 9) ∧
     zahlungsfristEnde303 .mitErstemTag (argKalender .offen) (kt 2026 12 5) = .am (tagNr 2026 12 7) ∧
     zahlungRechtzeitig303 (argKalender .offen) (kt 2026 12 5) (kt 2026 12 7) .ja = some .ja ∧
     zahlungRechtzeitig303 (argKalender .offen) (kt 2026 12 5) (kt 2026 12 8) .ja = some .offen ∧
@@ -563,6 +563,14 @@ theorem zahlung303_feiertag :
     zahlungRechtzeitig303 (argKalender .offen) (kt 2026 12 5) (kt 2026 12 10) .ja = some .nein ∧
     zahlungRechtzeitig303 (argKalender .offen) (kt 2026 12 5) (kt 2026 12 5) .nein = some .nein ∧
     zahlungRechtzeitig303 (argKalender .offen) (kt 2026 12 5) (kt 2026 12 4) .ja = none := by
+  decide +kernel
+
+/-- **§ 303 Abs 2 Satz 2, Fristende am Werktag und am Karfreitag:** Einlangen am Montag, 14. Dezember 2026: Ende am 17. (ohne den ersten Tag) oder am 16. (mit ihm). Einlangen am Dienstag, 31. März 2026: ohne den ersten Tag rechnerisch am Karfreitag, 3. April, offen bis Dienstag, 7. April; Zahlung am 8. verspätet. -/
+theorem zahlung303_werktag_karfreitag :
+    zahlungsfristEnde303 .ohneErstenTag (argKalender .offen) (kt 2026 12 14) = .am (tagNr 2026 12 17) ∧
+    zahlungsfristEnde303 .mitErstemTag (argKalender .offen) (kt 2026 12 14) = .am (tagNr 2026 12 16) ∧
+    zahlungsfristEnde303 .ohneErstenTag (argKalender .offen) (kt 2026 3 31) = .offen (tagNr 2026 4 3) (tagNr 2026 4 7) ∧
+    zahlungRechtzeitig303 (argKalender .offen) (kt 2026 3 31) (kt 2026 4 8) .ja = some .nein := by
   decide +kernel
 
 /-- **§ 303 Abs 2 Satz 2 und 3 (Beispiele):** Verständigung und Zahlung nur nach Gebrauch der Befugnis, die Zahlung erst mit Einlangen; Auskunft nur an einen bestellten Verwalter. -/
@@ -584,11 +592,11 @@ theorem sperre304_grenzen :
     bekanntgabe304 true = .besteht ∧ bekanntgabe304 false = .nichtGeregelt := by
   decide +kernel
 
-/-- **§ 304 Satz 3, Fristende an einem Feiertag:** Zustellung am 13. Oktober 2026: acht Wochen enden rechnerisch am 8. Dezember (Feiertag), mit Verschiebung am 9.; ab dem Ende der Sperre (Lesart) am 5. Jänner 2027. Termin am 20. Dezember 2026: Leistung am 7. 12. gedeckt; am 9. 12. offen; am 21. 12. nach Lesart nicht geregelt (nach dem Termin) bzw. ausgeschlossen, zusammen offen; Termin am 30. 11.: Leistung am 1. 12. nicht geregelt. Eine Leistung am Tag der Zustellung (13. 10.) oder sonst während der Sperre des Satzes 1 (bis 9. 11., am 10. 11. offen nach Zählweise) ist kein Zuwarten: nicht geregelt, wie `sperre304` sie sperrt; ab 11. 11. gedeckt. Ohne vereinfachtes Verfahren nicht geregelt; Termin am Tag der Zustellung unmöglich. -/
+/-- **§ 304 Satz 3, Fristende an einem Feiertag:** Zustellung am 13. Oktober 2026: acht Wochen fallen auf den 8. Dezember (Feiertag) und enden am 9.; ab dem Ende der Sperre (Lesart) am 5. Jänner 2027. Termin am 20. Dezember 2026: Leistung am 7. und am 9. 12. gedeckt; am 21. 12. nach Lesart nicht geregelt (nach dem Termin) bzw. ausgeschlossen, zusammen offen; Termin am 30. 11.: Leistung am 1. 12. nicht geregelt. Eine Leistung am Tag der Zustellung (13. 10.) oder sonst während der Sperre des Satzes 1 (bis 9. 11., am 10. 11. offen nach Zählweise) ist kein Zuwarten: nicht geregelt, wie `sperre304` sie sperrt; ab 11. 11. gedeckt. Ohne vereinfachtes Verfahren nicht geregelt; Termin am Tag der Zustellung unmöglich. -/
 theorem zuwarten304_feiertag :
-    zuwartenEnde304 .abZustellung (argKalender .offen) (kt 2026 10 13) = .offen (tagNr 2026 12 8) (tagNr 2026 12 9) ∧
+    zuwartenEnde304 .abZustellung (argKalender .offen) (kt 2026 10 13) = .am (tagNr 2026 12 9) ∧
     zuwarten304 (argKalender .offen) true (kt 2026 10 13) (kt 2026 12 20) (kt 2026 12 7) = some .besteht ∧
-    zuwarten304 (argKalender .offen) true (kt 2026 10 13) (kt 2026 12 20) (kt 2026 12 9) = some .offen ∧
+    zuwarten304 (argKalender .offen) true (kt 2026 10 13) (kt 2026 12 20) (kt 2026 12 9) = some .besteht ∧
     zuwartenNach304 .abZustellung (argKalender .offen) true (kt 2026 10 13) (kt 2026 12 20) (kt 2026 12 21) = some .ausgeschlossen ∧
     zuwartenNach304 .nachSperre (argKalender .offen) true (kt 2026 10 13) (kt 2026 12 20) (kt 2026 12 21) = some .nichtGeregelt ∧
     zuwarten304 (argKalender .offen) true (kt 2026 10 13) (kt 2026 12 20) (kt 2026 12 21) = some .offen ∧
@@ -602,6 +610,12 @@ theorem zuwarten304_feiertag :
     zuwarten304 (argKalender .offen) true (kt 2026 10 13) (kt 2026 12 20) (kt 2026 11 10) = some .offen ∧
     zuwarten304 (argKalender .offen) true (kt 2026 10 13) (kt 2026 12 20) (kt 2026 11 11) = some .besteht ∧
     zuwartenEnde304 .nachSperre (argKalender .offen) (kt 2026 10 13) = .am (tagNr 2027 1 5) := by
+  decide +kernel
+
+/-- **§ 304 Satz 3, Fristende am Werktag und am Karfreitag:** Zustellung am 20. Oktober 2026: acht Wochen enden am Dienstag, 15. Dezember. Zustellung am 6. Februar 2026: rechnerisch am Karfreitag, 3. April, offen bis Dienstag, 7. April. -/
+theorem zuwarten304_werktag_karfreitag :
+    zuwartenEnde304 .abZustellung (argKalender .offen) (kt 2026 10 20) = .am (tagNr 2026 12 15) ∧
+    zuwartenEnde304 .abZustellung (argKalender .offen) (kt 2026 2 6) = .offen (tagNr 2026 4 3) (tagNr 2026 4 7) := by
   decide +kernel
 
 /-- **§ 305 (Beispiele):** Privater Drittschuldner: überwiesen ab der Zustellung des Beschlusses. Juristische Person des öffentlichen Rechts: Zustellung an das Liquidierungsorgan allein bewirkt die Überweisung nicht, die an die anweisende Stelle schon (§ 297 über Abs 2); Rang nach `Umfang299.rangzeit300` ab diesem Tag. -/
