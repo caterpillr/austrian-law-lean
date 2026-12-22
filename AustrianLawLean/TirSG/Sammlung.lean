@@ -1,0 +1,186 @@
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# Tiroler Sammlungsgesetz 1977: Bewilligungspflicht, Voraussetzungen, Verbote und Strafen (§§ 1 bis 4, 6, 10 TirSG)
+
+Keine Rechtsauskunft. Siehe README.
+
+Fassung: RIS, Landesrecht Tirol, Fassung vom 22. Dezember 2026 (abgefragt über die Programmierschnittstelle), CC BY 4.0.
+Sammlungsgesetz 1977, LGBl. Nr. 40/1977, zuletzt geändert durch LGBl. Nr. 26/2017 (Gesetzesnummer `20000164`).
+Dokumentnummern je Bestimmung in Klammern: § 1 (`LTI40004789`), § 2 (`LTI40004790`), § 3 (`LTI40004791`), § 4 (`LTI40004792`),
+§ 6 (`LTI40004794`), § 10 (`LTI40039684`).
+
+Zitate (wörtlich, mit […] gekürzt):
+* **§ 1 Abs 1** (`LTI40004789`): „Eine Sammlung im Sinne dieses Gesetzes ist jede an einem öffentlichen Ort oder von Haus zu Haus an
+  eine Mehrzahl von Personen gerichtete Aufforderung zur Erbringung unentgeltlicher und freiwilliger Geld- oder anderer
+  Sachleistungen für gemeinnützige oder mildtätige Zwecke.“
+* **§ 2 Abs 1 und 2** (`LTI40004790`): „Eine Sammlung darf, soweit in diesem Gesetz nicht anderes bestimmt ist, nur mit behördlicher
+  Bewilligung (Sammlungsbewilligung) veranstaltet werden. (2) Verboten sind: a) die öffentliche Ankündigung einer
+  bewilligungspflichtigen Sammlung vor dem Eintritt der Rechtskraft der Sammlungsbewilligung; b) die Veranstaltung einer Sammlung in
+  der Weise, daß beim Vertrieb von Waren auf einen damit verbundenen gemeinnützigen oder mildtätigen Zweck hingewiesen wird, es sei
+  denn, der gesamte nach Abzug der Kosten der Durchführung der Sammlung verbleibende Erlös wird diesem Zweck zugeführt.“
+* **§ 3** (`LTI40004791`): „Einer Sammlungsbewilligung bedürfen nicht: a) Sammlungen, die vom Bund, vom Land oder von einer Gemeinde
+  veranstaltet werden; […] h) Sammlungen, die von den Angehörigen eines Betriebes, einer Anstalt oder einer öffentlichen Dienststelle
+  untereinander veranstaltet werden; i) Sammlungen, die von den Bewohnern eines Hauses in Angelegenheiten dieser Personen untereinander
+  veranstaltet werden.“ (Buchstaben b bis g: Schule, Kirche, Sammelbüchsen bei Kapellen, schriftliche Aufrufe, Vereine, geschlossene
+  Veranstaltungen.)
+* **§ 4 Abs 1** (`LTI40004792`): „Ansuchen um Erteilung einer Sammlungsbewilligung müssen spätestens zwei Monate vor dem beabsichtigten
+  Beginn der Sammlung bei der zuständigen Behörde eingelangt sein.“
+* **§ 4 Abs 2** (`LTI40004792`): „Eine Sammlungsbewilligung ist zu erteilen, wenn a) das Sammlungsergebnis für gemeinnützige oder
+  mildtätige Zwecke bestimmt ist, an deren Erfüllung ein hinreichendes öffentliches Interesse besteht; b) die ordnungsgemäße
+  Durchführung der Sammlung und die bestimmungsgemäße Verwendung des Sammlungsergebnisses gewährleistet ist; c) Rücksichten auf das
+  Ansehen des Landes, den Fremdenverkehr oder die Leistungsfähigkeit der Bevölkerung nicht entgegenstehen und d) die Entlohnung […]
+  in einem angemessenen Verhältnis zum voraussichtlichen Sammlungsergebnis steht.“
+* **§ 4 Abs 4** (`LTI40004792`): „Eine Sammlungsbewilligung ist zu versagen, wenn eine der Voraussetzungen nach Abs. 2 nicht vorliegt.“
+* **§ 6** (`LTI40004794`): „Das Aufsuchen von Dienststellen und Anstalten des Bundes, des Landes, der Gemeinden, anderer Körperschaften
+  öffentlichen Rechtes und von Schulen zur Durchführung von Sammlungen ist verboten.“
+* **§ 10 Abs 1** (`LTI40039684`): „Wer a) eine Sammlung ohne die erforderliche Sammlungsbewilligung veranstaltet, […] begeht eine
+  Verwaltungsübertretung und ist hiefür von der Bezirksverwaltungsbehörde mit einer Geldstrafe bis zu 730,- Euro zu bestrafen.“
+  § 10 Abs 3: „Der Versuch ist strafbar.“
+
+## Rechtsprechung
+
+Im RIS ist zu „Sammlungsgesetz 1977“ kein Treffer in Rechtssätzen oder Entscheidungstexten der Gerichte Vwgh, Lvwg und Vfgh
+verzeichnet (Abfrage am 22. Dezember 2026). Der Name ist allgemein; die Abfrage erfasst nur Treffer mit diesem Gesetzesnamen.
+
+## Befunde
+
+* `ankuendigung_verboten_vor_rechtskraft`: Ankündigung einer bewilligungspflichtigen Sammlung vor Rechtskraft ist verboten (§ 2 Abs 2 lit a).
+* `warenhinweis_nur_mit_vollem_erloes`: Ein Hinweis beim Warenverkauf auf einen gemeinnützigen Zweck ist nur zulässig, wenn der gesamte
+  Erlös nach Abzug der Kosten dem Zweck zufließt (§ 2 Abs 2 lit b). Das ist eine Tatsache, keine Wertung.
+* `dienststelle_auch_bewilligt_nein`: Das Aufsuchen von Dienststellen und Schulen ist verboten, auch mit Bewilligung (§ 6).
+* `verspaetet_offen_nicht_ja`: Ein Ansuchen, das nicht rechtzeitig eingelangt ist, führt nicht zu „ja“. Der Text ordnet dafür keine
+  Rechtsfolge an (§ 4 Abs 1 enthält keine Versagung), deshalb ist das Ergebnis offen, außer bei feststehender Versagung nach § 4 Abs 4.
+  Schweigen des Textes ist kein „nein“.
+* `erteilung_eine_verneinung_nein`: Nach § 4 Abs 4 ist die Bewilligung bei einer nicht vorliegenden Voraussetzung zu versagen.
+
+## Nicht modelliert
+
+* § 4 Abs 1 Zwei-Monats-Frist: die Zählweise („zwei Monate vor dem beabsichtigten Beginn“, Monatsende, Wochenende, Feiertag) ist im Modell
+  nicht gerechnet; die Frist ist als Tatsache `fristEingehalten` eingesetzt. Wer die Frist rechnet, nutzt `Grundlagen/Fristende`.
+* § 2 Abs 2 lit a und b als Verbot außerhalb der Bewilligung: nur als Tatsache.
+* § 3 Abs 1 lit b bis g im Einzelnen: als Tatsache „ausgenommen“ zusammengefasst.
+* § 4 Abs 3 und 5 (Auflagen, Festsetzungen im Bescheid): nicht modelliert.
+* § 5 (Behörden und Verständigungen) und § 7 bis § 9 (Überwachung, Widerruf, Gemeinde, Bundespolizei): nicht modelliert.
+* § 10 Abs 2 (unwahre Angaben, Irreführung), Abs 4 (Verfall) und Abs 5 (Verwendung der Geldstrafen): nicht modelliert.
+* § 11 Übergangsbestimmungen (nur die §§ 6, 7 und 9 für bereits bewilligte Sammlungen): nicht modelliert.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+-- Modultabelle: §§ 2, 4, 6, 10 TirSG | `ankuendigung_verboten_vor_rechtskraft`, `erteilung_eine_verneinung_nein`, `verspaetet_offen_nicht_ja`
+
+
+namespace AustrianLawLean.TirSG.Sammlung
+
+open AustrianLawLean.Grundlagen.Wertung
+
+/-- Tatsachen über eine Sammlung. Pflichtfelder, ohne Voreinstellung. -/
+structure Sammlung where
+  /-- Aufforderung an eine Mehrzahl von Personen (§ 1 Abs 1), an öffentlichen Orten oder von Haus zu Haus -/
+  oeffentlich : Bool
+  /-- Ausnahme nach § 3 (Bund, Land, Gemeinde, Schule, Kirche, Vereine, Betriebe, Hausbewohner, schriftliche Aufrufe) -/
+  ausgenommen : Bool
+  /-- Sammlungsbewilligung liegt in Rechtskraft vor -/
+  bewilligt : Bool
+  /-- Sammlung in einer Dienststelle, Anstalt oder Schule (§ 6) -/
+  dienststelle : Bool
+  /-- öffentlich angekündigt, bevor die Bewilligung in Rechtskraft erwachsen ist (§ 2 Abs 2 lit a) -/
+  vorRechtskraftAngekuendigt : Bool
+
+/-- Verbotsfreiheit einer Sammlung nach (`ja`: dieses Gesetz steht nicht entgegen, `nein`: verboten) nach § 2, § 3 und § 6. Verbote der § 2 Abs 2 und § 6 gelten auch bei Bewilligung. -/
+def verbotFrei (s : Sammlung) : Wertung :=
+  if !s.oeffentlich || s.ausgenommen then .ja
+  else if s.dienststelle then .nein
+  else if s.vorRechtskraftAngekuendigt then .nein
+  else if s.bewilligt then .ja
+  else .nein
+
+/-- Befund `ankuendigung_verboten_vor_rechtskraft`: eine vor Rechtskraft angekündigte Sammlung ist nicht zulässig, auch wenn sie
+    später bewilligt wird. -/
+theorem ankuendigung_verboten_vor_rechtskraft (s : Sammlung) (h1 : s.oeffentlich = true) (h2 : s.ausgenommen = false)
+    (h3 : s.dienststelle = false) (h4 : s.vorRechtskraftAngekuendigt = true) :
+    verbotFrei { s with bewilligt := true } = .nein := by
+  simp [verbotFrei, h1, h2, h3, h4]
+
+/-- Befund `dienststelle_auch_bewilligt_nein`: Sammeln in einer Dienststelle ist auch mit Bewilligung nicht zulässig (§ 6). -/
+theorem dienststelle_auch_bewilligt_nein (s : Sammlung) (h1 : s.oeffentlich = true) (h2 : s.ausgenommen = false)
+    (h3 : s.dienststelle = true) : verbotFrei { s with bewilligt := true } = .nein := by
+  simp [verbotFrei, h1, h2, h3]
+
+/-- Befund: eine nicht öffentliche oder ausgenommene Sammlung braucht keine Bewilligung (§ 2 Abs 1, § 3). -/
+theorem ausnahme_ja (s : Sammlung) (h : s.ausgenommen = true) : verbotFrei s = .ja := by
+  simp [verbotFrei, h]
+
+/-- Befund: Ohne Bewilligung, ohne Ausnahme, außerhalb einer Dienststelle und ohne vorzeitige Ankündigung ist die Sammlung nicht
+    zulässig. -/
+theorem ohne_bewilligung_nein (s : Sammlung) (h1 : s.oeffentlich = true) (h2 : s.ausgenommen = false)
+    (h3 : s.dienststelle = false) (h4 : s.vorRechtskraftAngekuendigt = false) (h5 : s.bewilligt = false) :
+    verbotFrei s = .nein := by
+  simp [verbotFrei, h1, h2, h3, h4, h5]
+
+/-- § 2 Abs 2 lit b: Warenverkauf mit Hinweis auf einen gemeinnützigen Zweck ist nur zulässig, wenn der gesamte Erlös nach Abzug der
+    Kosten dem Zweck zufließt. Tatsache: `gesamterErloes`. -/
+def warenhinweisZulaessig (gesamterErloes : Bool) : Bool := gesamterErloes
+
+theorem warenhinweis_nur_mit_vollem_erloes : warenhinweisZulaessig false = false ∧ warenhinweisZulaessig true = true := by
+  decide
+
+/-- § 4 Abs 2: die vier Voraussetzungen der Erteilung. Die Zweckbestimmung (lit a, Teil ‚gemeinnützig oder mildtätig‘) ist eine
+    Tatsache; das hinreichende öffentliche Interesse, die Gewährleistung, die Rücksichten und die Angemessenheit sind Wertungen. -/
+structure Erteilung where
+  /-- lit a, Zweckbestimmung: gemeinnützig oder mildtätig -/
+  zweck : Bool
+  /-- lit a, hinreichendes öffentliches Interesse (Wertung) -/
+  interesse : Wertung := .offen
+  /-- lit b, ordnungsgemäße Durchführung und Verwendung (Wertung) -/
+  gewaehrleistung : Wertung := .offen
+  /-- lit c, Rücksichten auf Ansehen, Fremdenverkehr, Leistungsfähigkeit (Wertung) -/
+  ruecksichten : Wertung := .offen
+  /-- lit d, angemessene Entlohnung (Wertung) -/
+  entlohnung : Wertung := .offen
+
+/-- § 4 Abs 2 und Abs 4: `nein` bei fehlender Zweckbestimmung oder bei einer verneinten Wertung; sonst folgt das Ergebnis der
+    Wertungen. -/
+def Erteilung.ergebnis (e : Erteilung) : Wertung :=
+  if !e.zweck then .nein
+  else Wertung.und e.interesse (Wertung.und e.gewaehrleistung (Wertung.und e.ruecksichten e.entlohnung))
+
+/-- Befund `erteilung_eine_verneinung_nein`: Eine verneinte Voraussetzung führt zu `nein` (§ 4 Abs 4). -/
+theorem erteilung_eine_verneinung_nein : (Erteilung.mk true .nein .offen .offen .offen).ergebnis = .nein ∧
+    (Erteilung.mk false .ja .ja .ja .ja).ergebnis = .nein := by
+  decide
+
+/-- Befund: ohne Entscheidung der Wertungen bleibt die Erteilung offen. -/
+theorem erteilung_ohne_entscheidung_offen : (Erteilung.mk true .offen .offen .offen .offen).ergebnis = .offen := by
+  decide
+
+/-- § 4 Abs 1: Der Antrag muss spätestens zwei Monate vor Beginn eingelangt sein. Die Zählweise ist nicht modelliert; die Tatsache
+    `fristEingehalten` ist Eingabe. Ein verspäteter Antrag ist nie `ja`: der Text ordnet keine Versagung an, daher `offen`, außer
+    bei einem feststehenden `nein` der Voraussetzungen. -/
+def antragsErgebnis (fristEingehalten : Bool) (e : Erteilung) : Wertung :=
+  if fristEingehalten then e.ergebnis
+  else if e.ergebnis = .nein then .nein
+  else .offen
+
+/-- Befund `verspaetet_offen_nicht_ja`: Ein verspäteter Antrag mit vollständig bejahten Wertungen bleibt offen. -/
+theorem verspaetet_offen_nicht_ja : antragsErgebnis false (Erteilung.mk true .ja .ja .ja .ja) = .offen := by
+  decide
+
+/-- § 10 Abs 1: Geldstrafe bis zu 730 Euro, in ganzen Cent (Stand RIS 22. Dezember 2026). -/
+def geldstrafeMaxCent : Nat := 73000
+
+/-- Beispiel: Haussammlung in Innsbruck ohne Bewilligung. -/
+def beispielOhne : Sammlung := ⟨true, false, false, false, false⟩
+
+/-- Beispiel: Bewilligte Sammlung, deren Ankündigung vor Rechtskraft erfolgte. -/
+def beispielAngekuendigt : Sammlung := ⟨true, false, true, false, true⟩
+
+example : verbotFrei beispielOhne = .nein ∧ verbotFrei beispielAngekuendigt = .nein := by decide
+
+example : verbotFrei ⟨true, false, true, false, false⟩ = .ja := by decide
+
+example : verbotFrei ⟨false, false, false, false, false⟩ = .ja := by decide
+
+theorem geldstrafe_cent : geldstrafeMaxCent = 73000 := rfl
+
+end AustrianLawLean.TirSG.Sammlung
