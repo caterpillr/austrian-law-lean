@@ -4,6 +4,7 @@ import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Uhrzeit
 import AustrianLawLean.EO.Zustaendigkeit5b
 import AustrianLawLean.EO.Bewilligung7
+import AustrianLawLean.EO.Fristart78
 import AustrianLawLean.EO.Exekutionspaket19
 import AustrianLawLean.EO.Vollzug16
 import AustrianLawLean.EO.Vollzugsort25b
@@ -68,7 +69,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt (zu §§ 252a b
 * **Empfänger des Berichts über den Stand (§ 252d Abs 2):** ‚auch … zu berichten‘ nennt keine Empfänger. Ob die drei des Abs 1 oder wie § 25d nur Gericht und Gläubiger gemeint sind, sagt der Text nicht; `berichtsfrist252d` rechnet nur die Frist.
 * **‚innerhalb dieser Frist‘ (§ 252d Abs 2 Satz 2):** Endet die Frist von vier Monaten an einem freien Tag, bleibt für Mitteilung oder Vorlage am nächsten Werktag offen, ob sie in der Frist lagen; das Ende reicht dann von vier bis sechs Monaten (`berichtsfrist252d_feiertag`).
 * **Welcher Tag ‚vor Ablauf von sechs Monaten‘ (§ 252e Abs 1):** Die Fassung bis 30. 6. 2021 stellte auf das Stellen des Antrags ab, die geltende sagt ‚ist … nur zu bewilligen‘. Lesart als Eingabe (`Lesart252e`, `bewilligung252e_beispiele`).
-* **Ende der sechs Monate am freien Tag (§ 252e Abs 1 und Abs 2 Satz 2):** ob verschoben wird, sagt der Text nicht: offener Rahmen (`sechsMonate252e`).
+* **Ende der sechs Monate am freien Tag (§ 252e Abs 1 und Abs 2 Satz 2):** Ob verschoben wird, sagt der Text nicht. Die sechs Monate sind eine Sperre, bis zu ihrem Ende muss niemand handeln; das Modell rechnet einen bloßen Zeitablauf ohne Verschiebung (`sechsMonate252e`; Lesart, Gegenlesart § 126 Abs 2 ZPO, siehe `Fristart78`).
 * **Wartezeit und Verwalter (§ 252e Abs 2 Satz 2, § 249b Abs 3):** Ob ‚erst sechs Monate nach‘ eine Sperrfrist ist, die der Verwalter nicht einzuhalten hat, sagt der Text nicht (`Fahrnis249.Sperre249`, `vollzug252e_beispiele`).
 * **Fall des Satzes 3 (§ 252e Abs 2 Satz 3):** Der Satz nennt nur die laufende Sperrfrist des § 49, nicht den Fall des Abs 2 (Versuch in einem anderen Verfahren); seine Stellung im Abs 2 kann ihn darauf beschränken. Lesart als Eingabe (`Bezug252e`, `uebersendung252e_lesarten`).
 * **‚zu bewilligen‘ (§ 252e Abs 2 Satz 1):** heißt nur, dass § 252e nicht entgegensteht; die übrigen Voraussetzungen der Bewilligung bleiben.
@@ -79,7 +80,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt (zu §§ 252a b
 * **§ 252b wie § 48 (`weitereVersuche252b_wie_48`):** Für alle Zahlen von Versuchen ab eins zählt § 252b wie § 48 Abs 1 Satz 3.
 * **§ 252e Abs 3 mit § 20 Abs 2 (`ergebnislos252e_mit_20`):** Für alle Kapitale bis 10 000 Euro öffnet der ergebnislose Fahrnisvollzug das erweiterte Paket; ein Vollzug, der pfändbare Gegenstände fand, schließt es aus.
 * **Berichte (`bericht252d_neben_25d`, `berichtsfrist252d_wie_25d`, `berichtsfrist252d_feiertag`, `ueberschreiten252d_beispiele`):** § 252d Abs 1 nennt den Verpflichteten als Empfänger, die Fassung bis 30. 6. 2021 und § 25d für Hindernisse nicht. Für alle Kalender und Tage ist der erste Bericht über den Stand ohne Mitteilung und Vorlage so fällig wie nach § 25d. Auftrag am 8. 8. 2026: Ende am Feiertag 8. 12. oder am 9. 12.; mit Mitteilung und Vorlage am 8. 2. 2027. Der Verwalter darf die Fristen überschreiten.
-* **Sperre von sechs Monaten (`bewilligung252e_beispiele`, `vollzug252e_beispiele`):** Versuch am 8. 6. 2026: sechs Monate enden am Feiertag 8. 12. oder am 9. 12. Antrag am 7. 12., entschieden am 10. 12.: die Lesarten weichen ab. Im anderen Verfahren ist zu bewilligen, aber erst nach den sechs Monaten zu vollziehen, außer ein früherer Versuch ist erfolgversprechend.
+* **Sperre von sechs Monaten (`bewilligung252e_beispiele`, `vollzug252e_beispiele`):** Versuch am 8. 6. 2026: sechs Monate enden am Feiertag 8. 12. und rücken nicht. Antrag am 7. 12., entschieden am 10. 12.: die Lesarten weichen ab. Im anderen Verfahren ist zu bewilligen, aber erst nach den sechs Monaten zu vollziehen, außer ein früherer Versuch ist erfolgversprechend.
 * **Übersendung (`uebersendung252e_neben_49`, `uebersendung252e_lesarten`):** Ob Satz 3 nur im Fall des Abs 2 gilt, ist Wortlautfrage (`Bezug252e`); die Lesarten weichen für alle Eingaben genau dann ab, wenn der Versuch nicht in einem anderen Verfahren stattfand und die Sperrfrist läuft (`offen`). § 252e Abs 2 Satz 3 verlangt nur die laufende Sperrfrist des § 49 (bis zum Jahrestag der Abgabe), § 49 Abs 2 (`Vermoegensverzeichnis47.uebersendung49`) zusätzlich die Voraussetzungen des § 47.
 
 **Annahmen:**
@@ -91,9 +92,9 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt (zu §§ 252a b
 
 ## Mutationstest
 
-Werkzeug `tools/mutiere.py` mit `-j 1`, Verzeichnis `~/scratch/mut/eo/Vollzug252a`. Erster Lauf: 111 Mutanten, 82 gültig, 71 getötet, 11 überlebt, 29 ungültig. Vier Überlebende betrafen den Tag selbst (‚≤‘ statt ‚<‘ in `berichtsfrist252d`, `bewilligungNach252e`, `vollzugNach252e`, `uebersendung252e`); getötet mit Fällen am Tag des Erhalts, des Versuchs und der Abgabe. Zweiter, voller Lauf: 111 Mutanten, 82 gültig, 75 getötet, 7 überlebt, 29 ungültig. Die sieben Überlebenden sind gleichwertig: vertauschte Glieder des Kleene-‚und‘ und ‚oder‘ (`erfolgversprechend252c`, `ergebnislos252e`, `erfolgversprechend252e`, `anlass252d`, `berichtsfrist252d`) und vertauschte Lesarten in `Zustaendigkeit5b.beide5b` (`bewilligung252e`, `vollzug252e`).
+Werkzeug `tools/mutiere.py` mit `-j 1`. Erster Lauf: 111 Mutanten, 82 gültig, 71 getötet, 11 überlebt, 29 ungültig. Vier Überlebende betrafen den Tag selbst (‚≤‘ statt ‚<‘ in `berichtsfrist252d`, `bewilligungNach252e`, `vollzugNach252e`, `uebersendung252e`); getötet mit Fällen am Tag des Erhalts, des Versuchs und der Abgabe. Zweiter, voller Lauf: 111 Mutanten, 82 gültig, 75 getötet, 7 überlebt, 29 ungültig. Die sieben Überlebenden sind gleichwertig: vertauschte Glieder des Kleene-‚und‘ und ‚oder‘ (`erfolgversprechend252c`, `ergebnislos252e`, `erfolgversprechend252e`, `anlass252d`, `berichtsfrist252d`) und vertauschte Lesarten in `Zustaendigkeit5b.beide5b` (`bewilligung252e`, `vollzug252e`).
 
-Handmutanten (Kopien unter `~/scratch/eo/tmp-A13/hm/`) für die Definitionen ohne gültigen Werkzeug-Mutanten (`bedacht252a`, `vollzuege252c`, `bericht252d`, `verstaendigung252e`): 5 Mutanten, alle getötet; eine unveränderte Kopie übersetzt fehlerfrei. Der Satz ohne brechenden Werkzeug-Mutanten (`bedacht252a_neben_30`) betrifft `bedacht252a` (von Hand getötet) und `Mitwirkung27a.vollzugszeit30`. Nachlauf nach dem Review zu PR #1223 (Option `--def` für `uebersendungNach252e` und `uebersendung252e`, Verzeichnis `~/scratch/mut/eo/Vollzug252ar`): zwei Überlebende des ersten Nachlaufs (vertauschte Lesarten) getötet mit den Lesarten einzeln in `uebersendung252e_neben_49`; zweiter Nachlauf 21 Mutanten, 16 gültig, 15 getötet, 1 überlebt, 5 ungültig. Der Überlebende ist gleichwertig (negiertes ‚anderes Verfahren‘ in der Lesart des Wortlauts, die es nicht liest).
+Handmutanten für die Definitionen ohne gültigen Werkzeug-Mutanten (`bedacht252a`, `vollzuege252c`, `bericht252d`, `verstaendigung252e`): 5 Mutanten, alle getötet; eine unveränderte Kopie übersetzt fehlerfrei. Der Satz ohne brechenden Werkzeug-Mutanten (`bedacht252a_neben_30`) betrifft `bedacht252a` (von Hand getötet) und `Mitwirkung27a.vollzugszeit30`. Nachlauf nach dem Review zu PR #1223 (Option `--def` für `uebersendungNach252e` und `uebersendung252e`): zwei Überlebende des ersten Nachlaufs (vertauschte Lesarten) getötet mit den Lesarten einzeln in `uebersendung252e_neben_49`; zweiter Nachlauf 21 Mutanten, 16 gültig, 15 getötet, 1 überlebt, 5 ungültig. Der Überlebende ist gleichwertig (negiertes ‚anderes Verfahren‘ in der Lesart des Wortlauts, die es nicht liest).
 
 ## Nicht modelliert
 
@@ -216,10 +217,10 @@ def ueberschreiten252d (v : Vollzieher249b) : Ausgang :=
 
 /-! ## Neuerlicher Vollzug nach ergebnislosem Versuch (§ 252e Abs 1 und 2) -/
 
-/-- **§ 252e Abs 1 und Abs 2 Satz 2:** Ende der sechs Monate nach dem ergebnislosen Vollzugsversuch (`Datum.plusMonate`; ob ein Ende am freien Tag verschoben wird, sagt der Text nicht: offener Rahmen wie `Bewilligung7.rahmen7`).
+/-- **§ 252e Abs 1 und Abs 2 Satz 2:** Ende der sechs Monate nach dem ergebnislosen Vollzugsversuch (`Datum.plusMonate`); eine Sperre, die an einem freien Tag nicht rückt (Lesart, `Fristart78.Art78.zeitablauf`).
     * @key p252e/abs1 -/
 def sechsMonate252e (k : Fristkalender) (versuch : KalenderTag) : Ende :=
-  Bewilligung7.rahmen7 .keine .zpo126 k (Datum.plusMonate versuch.val 6).toTag
+  Fristart78.ende78 .zeitablauf k (Datum.plusMonate versuch.val 6).toTag
 
 /-- Welcher Tag ‚vor Ablauf von sechs Monaten‘ liegen muss (§ 252e Abs 1). -/
 inductive Lesart252e where
@@ -403,7 +404,7 @@ theorem ueberschreiten252d_beispiele :
     ueberschreiten252d (.organ .gerichtsvollzieher .nein .nein) = .ausgeschlossen ∧ ueberschreiten252d (.verwalter .nein) = .besteht ∧
     ueberschreiten252d (.organ .keinGerichtsbediensteter .nein .nein) = .nichtGeregelt := by decide
 
-/-- **§ 252e Abs 1 (Lesarten und Grenze):** Ergebnisloser Versuch am 8. Juni 2026; sechs Monate enden am Feiertag 8. Dezember oder am 9. Dezember. Antrag am 7. Dezember ohne Glaubhaftmachung: nur nach dem Antragstag ausgeschlossen; entschieden am 10. Dezember nach dem Entscheidungstag nicht (zusammen `offen`). Antrag und Entscheidung am 7. Dezember: ausgeschlossen, mit Glaubhaftmachung nicht. Am 9. Dezember `offen`. Antrag am Tag des Versuchs: ausgeschlossen. Bei einem Unternehmen oder einem Versuch in einem anderen Verfahren sagt Abs 1 nichts oder ist zu bewilligen. -/
+/-- **§ 252e Abs 1 (Lesarten und Grenze):** Ergebnisloser Versuch am 8. Juni 2026; sechs Monate enden am Feiertag 8. Dezember und rücken nicht. Antrag am 7. Dezember ohne Glaubhaftmachung: nur nach dem Antragstag ausgeschlossen; entschieden am 10. Dezember nach dem Entscheidungstag nicht (zusammen `offen`). Antrag und Entscheidung am 7. Dezember: ausgeschlossen, mit Glaubhaftmachung nicht. Am 8. Dezember noch ausgeschlossen, ab 9. Dezember nicht mehr. Antrag am Tag des Versuchs: ausgeschlossen. Bei einem Unternehmen oder einem Versuch in einem anderen Verfahren sagt Abs 1 nichts oder ist zu bewilligen. -/
 theorem bewilligung252e_beispiele :
     bewilligungNach252e .antragstag (argKalender .offen) false (some ⟨kt 2026 6 8, false⟩) (kt 2026 12 7) (kt 2026 12 10) .nein =
       some .ausgeschlossen ∧
@@ -412,7 +413,8 @@ theorem bewilligung252e_beispiele :
     bewilligung252e (argKalender .offen) false (some ⟨kt 2026 6 8, false⟩) (kt 2026 12 7) (kt 2026 12 10) .nein = some .offen ∧
     bewilligung252e (argKalender .offen) false (some ⟨kt 2026 6 8, false⟩) (kt 2026 12 7) (kt 2026 12 7) .nein = some .ausgeschlossen ∧
     bewilligung252e (argKalender .offen) false (some ⟨kt 2026 6 8, false⟩) (kt 2026 12 7) (kt 2026 12 7) .ja = some .nichtGeregelt ∧
-    bewilligung252e (argKalender .offen) false (some ⟨kt 2026 6 8, false⟩) (kt 2026 12 9) (kt 2026 12 9) .nein = some .offen ∧
+    bewilligung252e (argKalender .offen) false (some ⟨kt 2026 6 8, false⟩) (kt 2026 12 8) (kt 2026 12 8) .nein = some .ausgeschlossen ∧
+    bewilligung252e (argKalender .offen) false (some ⟨kt 2026 6 8, false⟩) (kt 2026 12 9) (kt 2026 12 9) .nein = some .nichtGeregelt ∧
     bewilligung252e (argKalender .offen) false (some ⟨kt 2026 6 8, false⟩) (kt 2026 12 10) (kt 2026 12 10) .nein = some .nichtGeregelt ∧
     bewilligung252e (argKalender .offen) true (some ⟨kt 2026 6 8, false⟩) (kt 2026 12 7) (kt 2026 12 7) .nein = some .nichtGeregelt ∧
     bewilligung252e (argKalender .offen) false (some ⟨kt 2026 6 8, true⟩) (kt 2026 12 7) (kt 2026 12 7) .nein = some .besteht ∧
@@ -422,15 +424,17 @@ theorem bewilligung252e_beispiele :
     bewilligung252e (argKalender .offen) false (some ⟨kt 2026 6 8, false⟩) (kt 2026 12 7) (kt 2026 12 6) .nein = none := by
   decide +kernel
 
-/-- **§ 252e Abs 2 Satz 2 und 4 mit § 249b:** Versuch in einem anderen Verfahren am 8. Juni 2026. Der Gerichtsvollzieher darf am 7. Dezember ohne erfolgversprechenden früheren Versuch nicht vollziehen (der Gläubiger ist zu verständigen), mit schon; ab 10. Dezember darf er. Beim Verwalter hängt es davon ab, ob die Wartezeit eine Sperrfrist ist (`offen`). Am Tag des Versuchs selbst ausgeschlossen. Im selben Verfahren sagt Satz 2 nichts; Tag vor dem Versuch: `none`. -/
+/-- **§ 252e Abs 2 Satz 2 und 4 mit § 249b:** Versuch in einem anderen Verfahren am 8. Juni 2026. Der Gerichtsvollzieher darf am 7. Dezember ohne erfolgversprechenden früheren Versuch nicht vollziehen (der Gläubiger ist zu verständigen), mit schon; am Feiertag 8. Dezember noch nicht, ab 9. Dezember darf er. Beim Verwalter hängt es davon ab, ob die Wartezeit eine Sperrfrist ist (`offen`). Am Tag des Versuchs selbst ausgeschlossen. Im selben Verfahren sagt Satz 2 nichts; Tag vor dem Versuch: `none`. -/
 theorem vollzug252e_beispiele :
     vollzug252e (.organ .gerichtsvollzieher .nein .nein) (argKalender .offen) false (some ⟨kt 2026 6 8, true⟩) (kt 2026 12 7) .nein =
       some .ausgeschlossen ∧
     verstaendigung252e .ausgeschlossen = .besteht ∧ verstaendigung252e .offen = .offen ∧ verstaendigung252e .nichtGeregelt = .nichtGeregelt ∧
     vollzug252e (.organ .gerichtsvollzieher .nein .nein) (argKalender .offen) false (some ⟨kt 2026 6 8, true⟩) (kt 2026 12 7) .ja =
       some .nichtGeregelt ∧
+    vollzug252e (.organ .gerichtsvollzieher .nein .nein) (argKalender .offen) false (some ⟨kt 2026 6 8, true⟩) (kt 2026 12 8) .nein =
+      some .ausgeschlossen ∧
     vollzug252e (.organ .gerichtsvollzieher .nein .nein) (argKalender .offen) false (some ⟨kt 2026 6 8, true⟩) (kt 2026 12 9) .nein =
-      some .offen ∧
+      some .nichtGeregelt ∧
     vollzug252e (.organ .gerichtsvollzieher .nein .nein) (argKalender .offen) false (some ⟨kt 2026 6 8, true⟩) (kt 2026 12 10) .nein =
       some .nichtGeregelt ∧
     vollzugNach252e .sperrfrist (.verwalter .nein) (argKalender .offen) false (some ⟨kt 2026 6 8, true⟩) (kt 2026 12 7) .nein =

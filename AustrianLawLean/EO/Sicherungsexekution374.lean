@@ -1,5 +1,6 @@
 import AustrianLawLean.EO.Sicherstellung370
 import AustrianLawLean.EO.Saeumnis55a
+import AustrianLawLean.EO.Fristart78
 import AustrianLawLean.EO.Vermoegensrecht326
 import AustrianLawLean.EO.Unternehmen341
 import AustrianLawLean.EO.Ueberweisung303
@@ -14,7 +15,7 @@ Welche Exekutionshandlungen zur Sicherung bewilligt werden können (§ 374), wel
 
 Fassung: RIS, geltende Fassung vom 22. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 374 (`NOR40233887`), § 375 (`NOR40233888`), § 376 (`NOR40233889`), § 377 (`NOR40233890`).
 
-Zitierte Normen außerhalb der Fassung: EO § 16 Abs 3 (`NOR40233530`, in `Vollzug16`, über `Vollzug16.begonnen16`), §§ 4 (`NOR40233491`, in `Zustaendigkeit3`, über `Zustaendigkeit3.oertlichZustaendig4`), 5b (`NOR40233499`, in `Zustaendigkeit5b`, über `Zustaendigkeit5b.gerichte5b`), § 55a (`NOR40034052`, in `Saeumnis55a`, über `Saeumnis55a.behauptung374_55a`), § 303 (`NOR40233824`, in `Ueberweisung303`, Typ `Ueberweisung303.Art303`) und § 341 (`NOR40233861`, in `Unternehmen341`, über `Unternehmen341.art341`); ZPO (Gesetzesnummer 10001699) § 126 Abs 2 (`NOR40138482`, über `Regel.zpo126`).
+Zitierte Normen außerhalb der Fassung: EO § 16 Abs 3 (`NOR40233530`, in `Vollzug16`, über `Vollzug16.begonnen16`), §§ 4 (`NOR40233491`, in `Zustaendigkeit3`, über `Zustaendigkeit3.oertlichZustaendig4`), 5b (`NOR40233499`, in `Zustaendigkeit5b`, über `Zustaendigkeit5b.gerichte5b`), § 55a (`NOR40034052`, in `Saeumnis55a`, über `Saeumnis55a.behauptung374_55a`), § 303 (`NOR40233824`, in `Ueberweisung303`, Typ `Ueberweisung303.Art303`) und § 341 (`NOR40233861`, in `Unternehmen341`, über `Unternehmen341.art341`); ZPO (Gesetzesnummer 10001699) § 126 Abs 2 (`NOR40138482`, über `Fristart78.ende78`).
 
 Zitate:
 * **§ 374 EO:**
@@ -164,7 +165,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 374 (40 T
 * **Gesellschaftsverhältnis (§ 374 Abs 1):** Ob es unter die ausgenommenen Gesellschaftsanteile fällt: offen (`mittel374`).
 * **Amtsbestätigung (§ 375 Abs 1 Satz 2):** Der Klammerausdruck nennt § 371 Z 1, Z 3 und § 371a; für §§ 370, 372 und § 371 Z 2 ist keine verlangt (Annahme, weil es dort nichts zu bestätigen gibt).
 * **‚vor oder nach Beginn des Vollzuges‘ (§ 377 Abs 3):** Am Tag des Beginns gilt der Vollzug schon als begonnen (`Vollzug16.begonnen16`).
-* **‚erst nach Ablauf von 14 Tagen‘ (§ 377 Abs 4):** Eine Sperre der Ausfolgung, keine Frist für eine Handlung. Ob § 126 Abs 2 ZPO (über § 78 EO) ihr Ende an einem freien Tag verschiebt, sagt der Text nicht: `ausfolgung377` gibt zwischen dem rechnerischen und dem verschobenen Ende offen. Sie zählt den Tag der Rechtskraft nicht mit (§ 125 Abs 1 ZPO, Annahme).
+* **‚erst nach Ablauf von 14 Tagen‘ (§ 377 Abs 4):** Ob das Ende an einem freien Tag rückt, ist ungeklärt: `ausfolgung377` gibt zwischen dem rechnerischen und dem nach § 126 Abs 2 ZPO (über § 78 EO) verschobenen Ende offen (`Fristart78.Art78.ungeklaert`). Für eine Sperre ohne Verschiebung spricht der Wortlaut („darf … erst nach Ablauf“). OGH 6 Ob 594/92 (29. 10. 1992, `JJT_19921029_OGH0002_0060OB00594_9200000_000`) sagt zur gleichen Frist des § 400, die Einordnung als »materiellrechtliche Ausschlußfrist« oder als »verfahrensrechtliche Frist« sei dort »nicht entscheidend«; zum freien Endtag sagt er nichts, zu § 377 Abs 4 ist es eine Übertragung. In beiden Deutungen rückte das Ende. `ausfolgung377` zählt den Tag der Rechtskraft nicht mit (§ 125 Abs 1 ZPO, Annahme).
 
 ## Befunde
 
@@ -207,7 +208,7 @@ namespace AustrianLawLean.EO.Sicherungsexekution374
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender Regel Ende kalender2026 argKalender)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
-open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
+open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn ausschlussWenn)
 open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
 open AustrianLawLean.EO.Zustaendigkeit5b (Sicht5b beide5b Unbeweglich5b gerichte5b)
 open AustrianLawLean.EO.Zustaendigkeit3 (Vermoegen4 oertlichZustaendig4)
@@ -616,7 +617,7 @@ def einvernehmung377 : Antrag377 → Ausgang
   | .anderer => .nichtGeregelt
   | _ => .besteht
 
-/-- **§ 377 Abs 4:** Darf die Sicherheit nach § 371a am Tag `tag` dem Gläubiger ausgefolgt werden? Betrifft die Stattgebung eines Antrags auf Unterlassung des Vollzugs oder auf Aufhebung ‚aus den im § 376 Abs. 1 Z 1 oder 3 bezeichneten Gründen‘. ‚erst nach Ablauf von 14 Tagen seit Eintritt der Rechtskraft‘: vorher (auch ohne Rechtskraft) `ausgeschlossen`, danach steht Abs 4 nicht entgegen (nicht geregelt). Fällt der 14. Tag auf einen freien Tag, ist bis zum nächsten Werktag nach § 126 Abs 2 ZPO (`Regel.zpo126`) offen, ob die Sperre noch gilt. Andere Gründe (auch Z 4) und andere Anträge: nicht geregelt.
+/-- **§ 377 Abs 4:** Darf die Sicherheit nach § 371a am Tag `tag` dem Gläubiger ausgefolgt werden? Betrifft die Stattgebung eines Antrags auf Unterlassung des Vollzugs oder auf Aufhebung ‚aus den im § 376 Abs. 1 Z 1 oder 3 bezeichneten Gründen‘. ‚erst nach Ablauf von 14 Tagen seit Eintritt der Rechtskraft‘: vorher (auch ohne Rechtskraft) `ausgeschlossen`, danach steht Abs 4 nicht entgegen (nicht geregelt). Fällt der 14. Tag auf einen freien Tag, ist bis zum nächsten Werktag nach § 126 Abs 2 ZPO offen, ob die Sperre noch gilt (`Fristart78.Art78.ungeklaert`). Andere Gründe (auch Z 4) und andere Anträge: nicht geregelt.
     * @key p377/abs4 -/
 def ausfolgung377 (k : Fristkalender) (a : Antrag377) (g : Grund376) (rechtskraft : Option KalenderTag) (tag : KalenderTag) : Ausgang :=
   let grund := match g with
@@ -626,10 +627,7 @@ def ausfolgung377 (k : Fristkalender) (a : Antrag377) (g : Grund376) (rechtskraf
   if (a = .unterlassung || a = .aufhebung) && grund then
     match rechtskraft with
     | none => .ausgeschlossen
-    | some r =>
-      if tag.val.toTag ≤ r.val.toTag + 14 then .ausgeschlossen
-      else if (Regel.zpo126.ende k (r.val.toTag + 14)).rechtzeitig tag.val.toTag = .nein then .nichtGeregelt
-      else .offen
+    | some r => ausschlussWenn ((Fristart78.ende78 .ungeklaert k (r.val.toTag + 14)).rechtzeitig tag.val.toTag)
   else .nichtGeregelt
 
 /-! ## Sätze -/

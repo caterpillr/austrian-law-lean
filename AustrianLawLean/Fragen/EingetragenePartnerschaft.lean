@@ -72,15 +72,24 @@ theorem frage_kind_wohnung :
   decide
 
 open EPG.Aufteilung in
-/-- **Frage:** Unsere eingetragene Partnerschaft ist seit dem 15. März 2027 rechtskräftig aufgelöst. Ich beantrage
-    am 20. April 2028 die Aufteilung unseres Gebrauchsvermögens und der Ersparnisse. Ist mein Anspruch dann
+/-- **Frage:** Unsere eingetragene Partnerschaft ist seit dem 15. März 2027 rechtskräftig aufgelöst. Mein Antrag auf
+    Aufteilung unseres Gebrauchsvermögens und der Ersparnisse langt am 20. April 2028 bei Gericht ein. Ist mein Anspruch dann
     erloschen?
-    **Antwort:** Ja, im Modell: Der Anspruch erlischt, wenn er nicht binnen einem Jahr nach Eintritt der Rechtskraft
+    **Antwort:** Ja, im Modell, wenn die Frist nicht gehemmt oder unterbrochen war: Der Anspruch erlischt, wenn er nicht binnen einem Jahr nach Eintritt der Rechtskraft
     durch Vertrag oder Vergleich anerkannt oder gerichtlich geltend gemacht wird (§ 38 EPG); das Jahr endet im
-    Modell am 15. März 2028 (Lesart für das Fristende). Am 15. März 2028 wäre der Antrag noch rechtzeitig gewesen. -/
+    Modell am 15. März 2028. An diesem Tag wäre der Antrag noch rechtzeitig gewesen. Er muss bis dahin bei Gericht
+    eingelangt sein, die Aufgabe bei der Post reicht nicht. Endet das Jahr an einem Samstag, Sonntag oder Feiertag, genügt
+    noch der nächste Werktag; an einem Karfreitag ist das offen. Haben Vergleichsverhandlungen die Frist gehemmt oder
+    war sie unterbrochen, kann der Anspruch noch bestehen; im Modell ist das dann offen. Zum EPG ist dazu keine Entscheidung
+    gefunden, die Regeln stammen aus dem EheG mit dem gleichen Wortlaut: die zur Post aus OGH 4 Ob 285/04x (dort nicht
+    tragend), die zum freien Tag aus § 903 ABGB, für den Sonntag entschieden in OGH 2 Ob 636/90, die zur Hemmung aus OGH
+    RS0034613. -/
 theorem frage_aufteilung_frist :
-    anspruchBleibt ⟨2027, 3, 15⟩ ⟨2028, 4, 20⟩ true = false ∧
-    anspruchBleibt ⟨2027, 3, 15⟩ ⟨2028, 3, 15⟩ true = true := by
-  decide
+    anspruchBleibt Grundlagen.Fristende.argKalender ⟨2027, 3, 15⟩ ⟨2028, 4, 20⟩ true false = .nein ∧
+    anspruchBleibt Grundlagen.Fristende.argKalender ⟨2027, 3, 15⟩ ⟨2028, 4, 20⟩ true true = .offen ∧
+    anspruchBleibt Grundlagen.Fristende.argKalender ⟨2027, 3, 15⟩ ⟨2028, 3, 15⟩ true false = .ja ∧
+    anspruchBleibt Grundlagen.Fristende.argKalender ⟨2025, 12, 8⟩ ⟨2026, 12, 9⟩ true false = .ja ∧
+    anspruchBleibt Grundlagen.Fristende.argKalender ⟨2025, 4, 3⟩ ⟨2026, 4, 7⟩ true false = .offen := by
+  decide +kernel
 
 end AustrianLawLean.Fragen.EingetragenePartnerschaft
