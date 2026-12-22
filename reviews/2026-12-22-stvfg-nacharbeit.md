@@ -145,3 +145,10 @@ Die blinde Nachrechnung stimmt bei den Fragen zur Wartefrist, zum Ablauf, zur L�
 überein. Zur frühen Erneuerung und zur Altverfügung am 1. August 2026 ließ sie ‚offen, eher nein‘; das Modell sagt Nein. Sie kannte
 die Materialien nicht, die beide Punkte im Sinn des Modells beantworten (ErläutRV 525 d.B., ‚Zu Z 4 (§ 8a)‘ und ‚Zu Z 8 (§ 14)‘).
 
+
+## Schlussprüfung, 22. 12. 2026
+
+Gesetzestext, Definitionen und Satzaussagen sind nochmals Satz für Satz verglichen, ohne neuen Fund der Klasse 1 oder 2. Eine
+Ergänzung (Klasse 3): `Wirksamkeit` begründete das offene Fristende an einem freien Tag nur mit RS0017550. Der Dateikopf nennt jetzt auch
+die Rechtsprechung zu allen materiellen Fristen des Privatrechts (`Grundlagen.Fristende`), die für den nächsten Werktag spricht, und das
+Beispiel der Materialien, das dagegen steht.
