@@ -754,6 +754,162 @@
       "dateien": [
         "AustrianLawLean/WEG/SchlussUebergang.lean"
       ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "Art. 10 §",
+      "nummer": "2",
+      "dokumentnummer": "NOR40047081",
+      "hash": "sha256:cfe1d6d7886004e325a904e1de6e3107316d39d62479b831157e5dc22063d8ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/UebergangArtikel2003und2010.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "Art.",
+      "nummer": "39",
+      "dokumentnummer": "NOR40125469",
+      "hash": "sha256:dc03dcdcc338e5e0f8a6757a55bd46cd94190085c3c2b0d9d4d2cf1bf9ce2325",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/UebergangArtikel2003und2010.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "58g",
+      "dokumentnummer": "NOR40240626",
+      "hash": "sha256:506c233bc4e03e4b20d5da1f30551eba5c8757ae8b7a557d8bb02050baa2da4b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/UebergangNovelle2022.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR40080407",
+      "hash": "sha256:677ab96fe05d33adff5ebdfb4bf3fadc862289c5f917b5f81db88b5ec554c87d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/UebergangNovellen2006bis2012.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "58a",
+      "dokumentnummer": "NOR40105111",
+      "hash": "sha256:ad0a8f60091fd513116b07a4ad91733a369ed33337cd4c54f249e5d1b4746702",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/UebergangNovellen2006bis2012.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "58b",
+      "dokumentnummer": "NOR40138441",
+      "hash": "sha256:d4a10ca1264b3b7dbe51ad94ce208a21b857347a80e193cac606bd8d1c4abed5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/UebergangNovellen2006bis2012.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "58c",
+      "dokumentnummer": "NOR40167132",
+      "hash": "sha256:f891d327e48967933830db4cb65b16c78d97bc9cfd4bc1f2a78ad45127c124e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/UebergangNovellen2015bis2024.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "58d",
+      "dokumentnummer": "NOR40173261",
+      "hash": "sha256:d948ae66c7235177de35fbf8655cb7f6b0bef72768643b692b69158743b3c4a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/UebergangNovellen2015bis2024.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "58e",
+      "dokumentnummer": "NOR40205008",
+      "hash": "sha256:d12f4ff02f16325968454ba10372819d1723e6bb8cfce9e795f46ae93dcfad62",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/UebergangNovellen2015bis2024.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "58f",
+      "dokumentnummer": "NOR40225244",
+      "hash": "sha256:a0021ebcc24934e102af6aa7478fc276838c2e7fc2fef546a30739a1a3aa4c3d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/UebergangNovellen2015bis2024.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "58h",
+      "dokumentnummer": "NOR40263404",
+      "hash": "sha256:658b7362c05ccf7a10592c842dc4792282d181be4a85527f057c43cfcc0fd21a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/UebergangNovellen2015bis2024.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR40080408",
+      "hash": "sha256:f832d054c6a486719607bf7c9b46c938414b304ca7bbd404206ab4939336180d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WEG/UebergangNovellen2015bis2024.lean"
+      ]
     }
   ],
   "judikatur": [
