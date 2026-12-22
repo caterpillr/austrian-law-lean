@@ -29,7 +29,8 @@ Nicht abgefragt. Keine Rechtsprechungssätze in diesem Modul.
 
 **Annahmen:** (1) Zeitpunkte sind ganze Monate; fünf Jahre sind 60 Monate, ein Anlass genau 60 Monate nach dem ersten liegt
 noch im Zeitraum (Lesart). (2) Die Person verfügt über ein Befähigungszeugnis für Schiffsführer, und jeder übergebene Monat ist
-ein Anlass nach § 125 Abs 2. Die früheren Anlässe sind vollständig und zeitlich geordnet; sonst `ungueltig`.
+ein Anlass nach § 125 Abs 2. Die früheren Anlässe sind vollständig (nicht geprüft) und zeitlich geordnet; eine falsche Reihenfolge
+ergibt `ungueltig`.
 
 ## Nicht modelliert
 
@@ -65,6 +66,13 @@ def schifferausweisFremde : Aufenthalt → Nat
 /-- Ausgewiesen (entfaltet nur das Minimum): nie über fünf Jahre. -/
 theorem schifferausweis_hoechstens_fuenf_jahre (a : Aufenthalt) : schifferausweisFremde a ≤ 60 := by
   cases a <;> simp [schifferausweisFremde] <;> omega
+
+/-- Ausgewiesen: nie über die Dauer der Aufenthaltsberechtigung. -/
+theorem schifferausweis_hoechstens_aufenthalt (m : Nat) : schifferausweisFremde (.befristet m) ≤ m := by
+  simp only [schifferausweisFremde]; omega
+
+/-- Beispiel zum Satz. -/
+example : schifferausweisFremde (.befristet 36) ≤ 36 := schifferausweis_hoechstens_aufenthalt 36
 
 /-- Beispiele auf beiden Seiten der Grenze. -/
 example : schifferausweisFremde (.befristet 36) = 36 ∧ schifferausweisFremde (.befristet 60) = 60 ∧

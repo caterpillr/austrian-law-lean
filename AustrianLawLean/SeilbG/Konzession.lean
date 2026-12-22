@@ -57,7 +57,7 @@ sind als Schwellen gelesen, die noch eingehalten werden, wenn sie genau erreicht
   modelliert; ebenso die Betriebspflicht (§ 25 Abs 2 zweiter Teil), die Konzessionsentziehung nach § 27 Z 1 und 3.
 * Der Verlängerungszeitraum nach § 28 Abs 3 Satz 1 („im Einzelfall unter Berücksichtigung der öffentlichen Interessen“)
   und die Verlängerung bis zur Entscheidung nach § 28 Abs 3 Satz 3.
-* Die Fälligkeit nach der SeilGV (BGBl. II Nr. 224/2024): § 4 Abs 2 (Verlängerung der Konzession um mehr als 30 Jahre,
+* Die Fälligkeit nach der SeilGV (BGBl. II Nr. 224/2024): § 4 Abs 2 (verlängerte Konzession, um höchstens oder mehr als 30 Jahre,
   grundlegende Erneuerung, Wiederaufstellung, nicht öffentliche Seilbahnen) und § 4 Abs 3 (Übergangsfristen für
   bestehende Seilbahnen, 3 bis 7 Jahre nach Inkrafttreten je nach Erteilungsdatum der Betriebsbewilligung).
 * Die Fälligkeit nach § 4 Abs 4 bis 6 SeilGV (Ersatztag, Fristerstreckung, Verlängerung bis zur Bestätigung) und die nach altem
@@ -66,7 +66,7 @@ sind als Schwellen gelesen, die noch eingehalten werden, wenn sie genau erreicht
   nur zitiert), § 28 Abs 2 (öffentliches Interesse an der Verlängerung) und § 49a Abs 4 bis 7 (Durchführung, Folgen der
   versäumten Frist).
 * Die Änderung des Generalrevisions-Zeitpunkts nach einer grundlegenden Erneuerung (§ 49a Abs 3) sowie die
-  Ausnahmen für Schlepplifte (§ 49a Abs 1) und vor dem 3. Mai 2004 in Betrieb genommene Seilbahnen (§ 49a Abs 8).
+  Ausnahmen für vor dem 3. Mai 2004 in Betrieb genommene Seilbahnen (§ 49a Abs 8).
 * Die wiederkehrenden Überprüfungen nach § 49 (fünfjährige Zeitabstände) und die Abtragung (§ 52).
 
 Keine Rechtsauskunft. Siehe README.
@@ -218,23 +218,23 @@ example : entscheidungSpaetVerlaengert true .rechtzeitig 100 99 .ja = .nichtNach
     entscheidungSpaetVerlaengert false .rechtzeitig 100 99 .nein = .offen := by decide
 
 /-- Grundfrist der k-ten Generalrevision (k = 0 die erste) nach § 49a Abs 2 SeilbG, ab der erstmaligen
-Betriebsbewilligung `bewilligung` in Monaten. Nicht die Fälligkeit nach § 4 SeilGV. Ohne die Verordnung nach § 49a Abs 8
-kein Wert (`none`, nicht ‚keine Frist‘). -/
-def generalrevisionGrundfrist (inKraft : Bool) (bewilligung k : Nat) : Option Nat :=
-  if inKraft then some (bewilligung + 480 + 360 * k) else none
+Betriebsbewilligung `bewilligung` in Monaten. Nicht die Fälligkeit nach § 4 SeilGV. Kein Wert (`none`) für Schlepplifte,
+die § 49a Abs 1 ausnimmt, und ohne die Verordnung nach § 49a Abs 8 (frühere Rechtslage, nicht modelliert). -/
+def generalrevisionGrundfrist (inKraft schlepplift : Bool) (bewilligung k : Nat) : Option Nat :=
+  if inKraft && !schlepplift then some (bewilligung + 480 + 360 * k) else none
 
 /-- Beispiele: erste und zweite Generalrevision, und ohne Verordnung kein Wert. -/
-example : generalrevisionGrundfrist true 0 0 = some 480 ∧ generalrevisionGrundfrist true 0 1 = some 840 ∧
-    generalrevisionGrundfrist false 0 0 = none := by decide
+example : generalrevisionGrundfrist true false 0 0 = some 480 ∧ generalrevisionGrundfrist true false 0 1 = some 840 ∧
+    generalrevisionGrundfrist false false 0 0 = none ∧ generalrevisionGrundfrist true true 0 0 = none := by decide
 
 /-- Ausgewiesen (entfaltet nur die Definition): Die Grundfristen folgen im Abstand von 30 Jahren. -/
 theorem generalrevision_frist_abstand (bewilligung k : Nat) :
-    generalrevisionGrundfrist true bewilligung (k + 1) = some (bewilligung + 480 + 360 * k + 360) := by
+    generalrevisionGrundfrist true false bewilligung (k + 1) = some (bewilligung + 480 + 360 * k + 360) := by
   have h : bewilligung + 480 + 360 * (k + 1) = bewilligung + 480 + 360 * k + 360 := by omega
   rw [← h]
   rfl
 
 /-- Beispiel zum Satz. -/
-example : generalrevisionGrundfrist true 12 1 = some 852 := generalrevision_frist_abstand 12 0
+example : generalrevisionGrundfrist true false 12 1 = some 852 := generalrevision_frist_abstand 12 0
 
 end AustrianLawLean.SeilbG.Konzession

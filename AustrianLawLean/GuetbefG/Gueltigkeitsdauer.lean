@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Wertung
 # Gültigkeitsdauer und Nachweisfristen im Güterbeförderungsgesetz 1995 (GütbefG)
 
 Fassung: RIS, Gesamtfassung des Güterbeförderungsgesetzes 1995 (Gesetzesnummer 10007643), Stand 21. Dezember 2026.
-Dokumentnummern aus der Titelsuche des RIS (`NOR…`): § 5 `NOR40278984`, § 7a `NOR40270527`, § 7b `NOR40147544`,
+Dokumentnummern aus der Titelsuche des RIS (`NOR…`): § 5 `NOR40278984`, § 7a `NOR40270527`, § 7b `NOR40147544`, § 26 `NOR40270545`,
 Kopf § 0 `NOR11007775` (BGBl. Nr. 593/1995). CC BY 4.0, Quelle: Rechtsinformationssystem des Bundes (RIS).
 
 Zitate (Wortlaut RIS):
@@ -13,7 +13,7 @@ Zitate (Wortlaut RIS):
 * **§ 5 Abs 1a Satz 2:** „Überprüfungen im Rahmen der Erteilung einer Gemeinschaftslizenz gemäß Art. 6 in Verbindung mit Art. 4 der Verordnung (EG) Nr. 1072/09 gelten als Überprüfung der Voraussetzungen gemäß Abs. 1 Z 1 bis 4.“
 * **§ 7a Abs 5:** „die Gewerbeberechtigung gemäß § 85 GewO 1994 endigt oder“ (Z 1; oder die Konzession wird nach Z 2 entzogen: dann ist die Lizenz abzugeben)
 * **§ 7b Abs 2:** „Die Fahrerbescheinigung wird für die Dauer von fünf Jahren ausgestellt.“
-* **§ 26 Abs 12:** „Vor dem Inkrafttreten dieses Bundesgesetzes in der Fassung des Bundesgesetzes BGBl. I Nr. 41/2025 ausgestellte Gemeinschaftslizenzen behalten ihr Gültigkeitsdatum.“
+* **§ 26 Abs 12:** Vor der Novelle BGBl. I Nr. 41/2025 ‚ausgestellte Gemeinschaftslizenzen‘ „behalten ihr Gültigkeitsdatum“.
 
 § 5 Abs 1a, § 7a Abs 2 und § 26 Abs 12 in der Fassung von BGBl. I Nr. 41/2025 sind nach § 28 Abs 8 mit Ablauf des Tages der
 Kundmachung dieses Gesetzes in Kraft getreten.
@@ -35,7 +35,8 @@ abgefragt**, nicht „keine“. Keine Rechtsprechungssätze in diesem Modul.
   mehr; bei der Fahrerbescheinigung der 59. und der 60.
 * **Nachweis alle zehn Jahre:** Ab Erteilung der Konzession nach 120, 240, … Monaten. Eine Überprüfung bei Erteilung einer
   Gemeinschaftslizenz gilt nach § 5 Abs 1a Satz 2 als Überprüfung; ob sie den fälligen Nachweis ersetzt, sagt der Text nicht
-  (offen).
+  (offen). Satz 2 nennt nur Abs 1 Z 1 bis 4: Die Abstellplätze, die Abs 1 für die Konzession nach § 1 Abs 1 Z 1 überdies
+  verlangt, sind auch dann nachzuweisen.
 
 **Annahmen:** (1) Zeitpunkte sind ganze Monate; ‚zehn Jahre‘ sind 120 Monate, ‚fünf Jahre‘ 60. (2) Die Befristung endet am
 Jahrestag (Lesart; das Gesetz sagt dazu nichts).
@@ -141,11 +142,13 @@ theorem nachweis_abstand (erteilt n : Nat) : nachweisFaellig erteilt (n + 1) = n
 example : nachweisFaellig 12 0 = 132 ∧ nachweisFaellig 12 1 = nachweisFaellig 12 0 + 120 :=
   ⟨by decide, nachweis_abstand 12 0⟩
 
-/-- Ist der fällige Nachweis noch zu erbringen? Ohne Überprüfung im Lizenzverfahren ja (§ 5 Abs 1a Satz 1). Hat eine solche
-stattgefunden (§ 5 Abs 1a Satz 2), sagt der Text nicht, ob sie diesen Nachweis ersetzt: offen. -/
-def nachweisNoetig (ueberprueftImLizenzverfahren : Bool) : Wertung :=
-  if ueberprueftImLizenzverfahren then .offen else .ja
+/-- Ist der fällige Nachweis noch zu erbringen? Ohne Überprüfung im Lizenzverfahren ja (§ 5 Abs 1a Satz 1), ebenso, wenn
+Abstellplätze nachzuweisen sind (Konzession nach § 1 Abs 1 Z 1; Satz 2 erfasst nur Abs 1 Z 1 bis 4). Sonst sagt der Text
+nicht, ob die Überprüfung (§ 5 Abs 1a Satz 2) diesen Nachweis ersetzt: offen. -/
+def nachweisNoetig (ueberprueftImLizenzverfahren abstellplaetzeErforderlich : Bool) : Wertung :=
+  if ueberprueftImLizenzverfahren && !abstellplaetzeErforderlich then .offen else .ja
 
-example : nachweisNoetig false = .ja ∧ nachweisNoetig true = .offen := by decide
+example : nachweisNoetig false false = .ja ∧ nachweisNoetig true false = .offen ∧
+    nachweisNoetig true true = .ja := by decide
 
 end AustrianLawLean.GuetbefG.Gueltigkeitsdauer
