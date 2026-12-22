@@ -56,7 +56,7 @@ Nicht übernommen:
 **Wortlautfragen:**
 * „binnen drei Kalenderjahren ab Legung der Abrechnung“: Jahrestag oder drei volle Kalenderjahre; ohne Lesart nur bei Übereinstimmung entschieden (`kalenderjahre_lesarten`).
 * Abs 3 Satz 2 verlängert „jeweils um ein Kalenderjahr“; gerechnet sind zwölf Monate ab dem Fristende.
-* Abs 3b gibt den Maßstab (Übersteigen des ortsüblichen Preises) selbst. `WohnungseigentumPreis.offenkundigUnangemessen` führt zu § 15a Abs 2 daneben die ältere Lesart der Eklatanz (RS0110802) und antwortet ohne Lesart offen; hier ist der Maßstab des Abs 3b gewählt.
+* Abs 3b gibt den Maßstab (Übersteigen des ortsüblichen Preises) selbst; `WohnungseigentumPreis.offenkundigUnangemessen` rechnet ihn auch zu § 15a Abs 2.
 
 ## Befunde
 
@@ -85,7 +85,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Fristende (Ende Fristkalender Regel argKalender)
 open AustrianLawLean.MRG.Verfahren (endeZpoOderZivil)
-open AustrianLawLean.WGG.WohnungseigentumPreis (LesartOffenkundig offenkundigUnangemessen)
+open AustrianLawLean.WGG.WohnungseigentumPreis (offenkundigUnangemessen)
 open AustrianLawLean.WGG.Entgelt (geltendmachungMonate verjaehrungMonate)
 open AustrianLawLean.WGG.Jahresabrechnung (Abrechnungsart)
 
@@ -264,7 +264,7 @@ def fixpreisMitVerpflichtungen (f : Fixpreisfall) (fixpreisCent bewertbareVerpfl
 def offenkundigUnangemessen18 (f : Fixpreisfall) (fixpreisCent ortsueblichCent investitionsAbzugCent bewertbareVerpflichtungenCent : Nat)
     : Wertung :=
   offenkundigUnangemessen (fixpreisMitVerpflichtungen f fixpreisCent bewertbareVerpflichtungenCent)
-    (some (ortsueblichCent - investitionsAbzugCent)) .offen (some .ortsueblich)
+    (some (ortsueblichCent - investitionsAbzugCent))
 
 /-! ## § 18 Abs 4 und 5: Einwendungen gegen das Entgelt, Rückforderung -/
 

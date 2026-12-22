@@ -82,9 +82,9 @@ Issue #65, teilweise (Stand 9. 12. 2026): Die Normgeschichte
 Übergangsbestimmung § 39 Abs 27 WGG (NOR40268886) sagt für Baulichkeiten, die vor dem 1. Juli 2000 bezogen wurden: bis
 31. Dezember 2000 Rückzahlung „im Ausmaß gemäß § 17 Abs. 4 in der bis 30. Juni 2000 geltenden Fassung“, „ab dem 1. Jänner 2001
 vermindert um eine Abschreibung von 1 vH pro Jahr“ (nicht modelliert). Eine OGH-Entscheidung zur Zählung von Teiljahren in der
-geltenden Fassung wurde nicht gefunden. Abgefragt: Justiz, Suchworte „Finanzierungsbeitrag“ (12 Rechtssätze, keiner zur
-Zählweise), „Abschreibung“ mit Norm WGG § 17, „Benützungsbewilligung Abschreibung“, „Finanzierungsbeitrag Monate
-Abschreibung“; Bvwg „Finanzierungsbeitrag Abschreibung“ (ein Treffer, nicht gelesen). Beide Rechnungen am Beispiel 14 000 Euro,
+geltenden Fassung wurde nicht gefunden. Abgefragt: Justiz, Suchworte ‚Finanzierungsbeitrag‘ (12 Rechtssätze, keiner zur
+Zählweise), ‚Abschreibung‘ mit Norm WGG § 17, ‚Benützungsbewilligung Abschreibung‘, ‚Finanzierungsbeitrag Monate
+Abschreibung‘; Bvwg ‚Finanzierungsbeitrag Abschreibung‘ (ein Treffer, nicht gelesen). Beide Rechnungen am Beispiel 14 000 Euro,
 17 Jahre 11 Monate stehen unten (Jahre: 2380 Euro, Monate: 2508,33 Euro Abschreibung).
 (2) Cent; Abschreibung abgerundet, die Rückzahlung also zugunsten der Bauvereinigung höchstens einen Cent
 zu niedrig. (3) Der Beitrag gilt als gleichbleibend (keine Aufwertung; die Wertsicherung nach § 17
@@ -99,7 +99,7 @@ Abs 4 Satz 2 und § 13 Abs 2 in älteren Fassungen ist nicht Teil des geltenden 
   (RS0134344), mehrere Mieter und Erben, die Rückzahlung bei Eintritt (§ 14 MRG, RS0116682, RS0116683).
 * Die Übergangsregel § 39 Abs 27 WGG für vor dem 1. Juli 2000 bezogene Baulichkeiten (Altbetrag mit 2 vH und Aufwertung bis
   31. 12. 2000, danach 1 vH; dazu LG Wr. Neustadt 18 R 132/15p, Rechtssatz RWN0000020, 19. 4. 2016, ECLI:AT:LG00239:2016:RWN0000020:
-  zum 31. 12. 2000 ist eine „Bilanz“ zu erstellen, der Betrag „wird in Folge einer 1%-igen Abwertung unterzogen“; Landesgericht, nicht
+  zum 31. 12. 2000 ist eine »Bilanz« zu erstellen, der Betrag »wird in Folge einer 1%-igen Abwertung unterzogen«; Landesgericht, nicht
   bindend). `abschreibung` gilt nur für die reine 1-vH-Rechnung, also für Fälle ohne diese Übergangsregel.
 * Tage: Fristen als ganze Tage seit Räumung, ohne Samstag, Sonntag, Feiertag (§ 903 ABGB).
 
