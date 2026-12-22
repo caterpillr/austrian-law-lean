@@ -74,7 +74,7 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 79 (1 Tre
 ## Spannungen
 
 **Wortlautfragen ohne Rechtsprechung** (nicht als Spannung geführt):
-* § 79 Abs 1: Eine Verschiebung des Fälligkeitstags bei Samstag, Sonntag oder Feiertag regelt der Text nicht; das Modell verschiebt nicht.
+* § 79 Abs 1: Der Termin ist hier ohne Verschiebung gerechnet; nach § 210 Abs 3 BAO gilt bei Fälligkeit an einem Samstag, Sonntag, gesetzlichen Feiertag, Karfreitag oder 24. Dezember der nächste andere Tag.
 * § 79 Abs 2 Satz 1 sagt „nach dem 15. Jänner bis zum 15. Februar“; für Auszahlungen bis zum 15. Jänner gilt nach dem Text Abs 1; das Modell gibt dann `none`.
 * § 80 Abs 1 Satz 1: „nicht ordnungsmäßig abführt“ ist Voraussetzung des Verlangens; das Modell nimmt das Verlangen des Finanzamts als Tatsache.
 * § 81: „für die Dauer von mehr als einem Monat“: ob der letzte Tag mitzählt, sagt der Text nicht; das Modell zählt beide Tage mit (`betriebsstaette_beispiele`). Der Verweis auf § 29 Abs 2 BAO („gilt entsprechend“) ist nicht modelliert.
@@ -129,8 +129,8 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 /-! ## Abfuhr (§ 79) -/
 
 /-- Der 15. Tag nach Ablauf des Kalendermonats `monat` (1 bis 12) im Jahr `jahr`: der 15. des Folgemonats (bei
-    Dezember: der 15. Jänner des Folgejahres). Eine Verschiebung bei Samstag, Sonntag oder Feiertag regelt der
-    Text nicht und ist nicht modelliert. -/
+    Dezember: der 15. Jänner des Folgejahres). Hier ohne Verschiebung gerechnet; nach § 210 Abs 3 BAO gilt bei
+    Fälligkeit an einem Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember der nächste andere Tag. -/
 def fuenfzehnterDesFolgemonats (jahr monat : Nat) : Datum := ⟨jahr + monat / 12, monat % 12 + 1, 15⟩
 
 /-- @key p79/abs1/satz1

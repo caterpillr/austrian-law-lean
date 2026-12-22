@@ -80,7 +80,7 @@ verzeichnet ist; ob es Rechtsprechung gibt, die die Bestimmung anders zitiert, i
 * **Form (`erklaerungsform`):** Amtliches Formular oder elektronische Übermittlung (Abs 1).
 * **Meldefrist (`meldungRechtzeitig`):** Der gleiche Tag des Folgemonats ist noch rechtzeitig, der folgende Tag nicht.
 * **Sperren beim Familienbonus Plus (`fbpSperre`):** Ohne Familienbeihilfenanspruch gesperrt (Z 2); nach dem Monat des 18. Geburtstags nur mit neuer Erklärung (Z 4); bei Berücksichtigung „zur Gänze“ nach dem Monat, in dem die Voraussetzungen nach § 33 Abs 3a
-  Z 2 lit a oder Z 3 lit a vorliegen, nur mit neuer Erklärung (Z 5). Der Monat selbst ist noch nicht gesperrt (`fbp_sperre_grenzen`).
+  Z 2 lit a oder Z 3 lit a vorliegen, nur mit neuer Erklärung (Z 5; Lesart: Satz 2 ordnet nur die neuerliche Vorlage an; das Modell liest das als Sperre, bis sie erfolgt ist, weil die Vorlage sonst ohne Wirkung bliebe). Der Monat selbst ist noch nicht gesperrt (`fbp_sperre_grenzen`).
 * **Änderung der Höhe (`aenderungWirksamAb`):** Bei gleichbleibenden Verhältnissen wirkt die Erklärung erst ab dem 1. Jänner des Folgejahres.
 * **Haftung (`haftungBeschraenkt`, `haftungsobergrenzeCent`):** Die Beschränkung nach Abs 7 greift nur bei nicht offensichtlich unrichtiger Erklärung; die Obergrenze ist der aus den bekannten Verhältnissen zu wenig berechnete Betrag.
 * **Nicht-Leerheit:** `beispiel_pflichtangaben`, `beispiel_haftung` und `beispiel_fbp` rechnen Fälle durch.
@@ -316,7 +316,7 @@ inductive Sperre where
 
 /-- § 129 Abs 6 Z 2, 4 und 5: Der Arbeitgeber darf den Familienbonus Plus nicht für Zeiträume berücksichtigen, für die kein Anspruch auf Familienbeihilfe besteht (Z 2); nur bis zu dem Monat, in dem das Kind das 18. Lebensjahr
     vollendet (Z 4 Satz 1), danach nur mit neuer Erklärung samt Nachweisen (Z 4 Satz 2); bei Berücksichtigung zur Gänze nur bis zu dem Monat, in dem die Voraussetzungen nach § 33 Abs 3a Z 2 lit a oder Z 3 lit a vorliegen
-    (`voraussetzungsMonat`), danach wieder nur mit neuer Erklärung (Z 5).
+    (`voraussetzungsMonat`), danach wieder nur mit neuer Erklärung (Z 5; Lesart: Satz 2 ordnet nur die neuerliche Vorlage an, das Modell liest ihn als Sperre bis dahin).
     @key p129/abs6/z2
     @key p129/abs6/z4/satz1
     @key p129/abs6/z4/satz2
