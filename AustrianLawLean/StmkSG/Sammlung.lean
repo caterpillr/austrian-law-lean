@@ -42,29 +42,35 @@ folgt daher aus § 1 in Verbindung mit § 10 Abs 1 (Übertretung des § 1).
 ## Rechtsprechung
 
 Im RIS (Rechtssätze und Entscheidungstexte, Gerichte Vwgh, Vfgh, Lvwg) ist zu „Steiermärkisches Sammlungsgesetz“ kein Treffer
-verzeichnet (Abfrage am 22. Dezember 2026). Nicht abgefragt: Justiz (ohne Bezug zu Landesgesetzen erwartet).
+verzeichnet (Abfrage am 22. Dezember 2026).
+
+Nachsuche am 22. Dezember 2026 (Suchwort ‚Sammlungsgesetz‘, nur Rechtssätze): Justiz ohne Treffer; VfGH 4. 10. 1967, G 5, 6/67
+(ECLI:AT:VFGH:1967:G5.1967), und VwGH 28. 11. 1967, 1411/66 (ECLI:AT:VWGH:1967:1966001411.X01), betreffen das niederösterreichische
+Sammlungsgesetz 1951 (Kompetenz beim Aufruf zum Warenkauf), keines der hier modellierten Gesetze. Entscheidungstexte nicht durchsucht.
 
 ## Befunde
 
-* `zulaessig_ohne_bewilligung_nein`: Eine öffentliche, nicht ausgenommene Sammlung ohne Bewilligung ist nicht zulässig.
-* `ausnahme_ja`: Eine ausgenommene Sammlung braucht keine Bewilligung (§ 3 Z 1 bis 7).
+* `verbotFrei_ohne_bewilligung_nein`: Eine öffentliche, nicht ausgenommene Sammlung ohne Bewilligung ist nicht zulässig.
+* `ausnahme_ja`: Auf eine ausgenommene Sammlung findet das Gesetz keine Anwendung (§ 3 Z 1 bis 7), also auch nicht § 7 und § 6.
 * `dienststelle_verboten_auch_bewilligt`: Eine öffentliche Sammlung in einer Dienststelle ist auch mit Bewilligung verboten (§ 7).
   Das ist eine feste Regel des Gesetzes, keine Wertung.
 * `sammler_unter_zwoelf_unzulaessig`: Wer noch nicht zwölf Jahre alt ist, darf nicht als Sammler eingesetzt werden (§ 5 Abs 4).
 * `sammler_unter_achtzehn_nur_strasse_tags`: Zwischen zwölf und siebzehn Jahren nur bei Straßensammlungen am Tag.
-* `erteilung_offen`: Ob die Bewilligung nach § 4 erteilt werden darf, hängt an drei Wertungen (Bedürfnis, Kostenverhältnis,
-  Gewähr). Sind sie offen, bleibt das Ergebnis offen; ein einziges „nein“ genügt für „nein“.
+* `eine_verneinung_genuegt`, `fehlender_zweck_nein`: § 4 sagt „nur dann … wenn“. Fehlt der Zweck oder die vorgelegte
+  Kostenaufstellung oder ist eine Wertung verneint, wird nicht bewilligt; `ja` heißt nur „Voraussetzungen erfüllt“, nicht „muss
+  bewilligt werden“.
 
 ## Nicht modelliert
 
 * § 2 Abs 2 und 3 (Begriff des Spendensammelns beim Feilbieten): nur der Umriss, kein Tatbestand.
-* § 4 lit b: Die Angemessenheit der Kosten ist eine Wertung (als Feld `kostenVerhaeltnis` vorhanden, nicht ausgerechnet).
+* § 4 lit b: Die Angemessenheit der Kosten ist eine Wertung (Feld `kostenVerhaeltnis`), nicht ausgerechnet.
 * § 5 Abs 1 bis 3 und 5 (Formen der Sammlung, Auflagen, Sammellisten mit Nummern, Sammelbüchsen): nicht modelliert.
 * § 8 (Einsicht, Rechnungslegung, Widerruf der Bewilligung) und § 9 (Zuständigkeit Landesregierung, Bezirksverwaltungsbehörde,
   Bürgermeister, Kundmachung): nicht modelliert.
 * § 10 Abs 2 (Irreführung der Spender) und Abs 3 (Versuch, Verfall, Verwendung der Geldstrafen): nicht modelliert.
-* § 11 und § 12 (Inkrafttreten, Übergangsrecht): nicht modelliert; die Fassungen 2002, 2005, 2013 und 2025 sind hier nicht
-  nachvollzogen.
+* § 10a (Übergangsbestimmung zur Novelle LGBl. Nr. 78/2005: Zuständigkeit und Instanzenzug anhängiger Verfahren), § 10b
+  (Bezeichnungen), § 11 (Inkrafttreten; nach Abs 3 gelten für beim Inkrafttreten 1964 schon bewilligte Sammlungen nur die §§ 7
+  und 8) und § 12 (Inkrafttreten der Novellen): nicht modelliert. Die Module bilden die Fassung vom 22. Dezember 2026 ab.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -86,8 +92,8 @@ structure Sammlung where
   /-- die Sammlung findet in einer Dienststelle, Anstalt, einem Betrieb des Bundes, des Landes, einer Gemeinde oder einer Schule statt (§ 7) -/
   dienststelle : Bool
 
-/-- Verbotsfreiheit einer Sammlung nach (`ja`: dieses Gesetz steht nicht entgegen, `nein`: verboten) nach § 1, § 3 und § 7. Der Fall „nein“ entsteht aus festen Tatsachen; eine Wertung
-    kommt hier nicht vor. § 7 gilt auch bei Bewilligung. -/
+/-- Verbotsfreiheit einer Sammlung (`ja`: § 1, § 3 und § 7 stehen nicht entgegen, `nein`: verboten). Der Fall ‚nein‘ entsteht aus
+    festen Tatsachen; eine Wertung kommt hier nicht vor. § 7 gilt auch bei Bewilligung. -/
 def verbotFrei (s : Sammlung) : Wertung :=
   if !s.oeffentlich || s.ausgenommen then .ja
   else if s.dienststelle then .nein
@@ -103,9 +109,9 @@ def uebertretungOhneBewilligung (s : Sammlung) : Bool :=
 def verbotenInDienststelle (s : Sammlung) : Bool :=
   s.oeffentlich && s.dienststelle
 
-/-- Befund `zulaessig_ohne_bewilligung_nein`: Ohne Ausnahme, ohne Bewilligung und außerhalb einer Dienststelle ist die
+/-- Befund `verbotFrei_ohne_bewilligung_nein`: Ohne Ausnahme, ohne Bewilligung und außerhalb einer Dienststelle ist die
     öffentliche Sammlung nicht zulässig (`nein`), egal welche Wertung der Erteilung anhängt. -/
-theorem zulaessig_ohne_bewilligung_nein (s : Sammlung) (h1 : s.oeffentlich = true) (h2 : s.ausgenommen = false)
+theorem verbotFrei_ohne_bewilligung_nein (s : Sammlung) (h1 : s.oeffentlich = true) (h2 : s.ausgenommen = false)
     (h3 : s.bewilligt = false) (h4 : s.dienststelle = false) : verbotFrei s = .nein := by
   simp [verbotFrei, h1, h2, h3, h4]
 
@@ -137,12 +143,6 @@ example : verbotFrei beispielStrasseOhne = .nein ∧ uebertretungOhneBewilligung
   decide
 
 example : verbotFrei beispielBetriebsinterne = .ja := by decide
-
-/-- Befund (Grenzen des Ergebnisses): Ohne Bewilligung bleibt eine Sammlung ohne Dienststellenbezug nicht „offen“: die
-    Ausgänge sind nur `ja` oder `nein`, weil § 1 keine Wertung kennt. -/
-theorem verbotFrei_nie_offen (s : Sammlung) : verbotFrei s ≠ .offen := by
-  unfold verbotFrei
-  split <;> (try split) <;> (try split) <;> simp
 
 /-! ## Sammler (§ 5 Abs 4) -/
 
@@ -184,6 +184,10 @@ example : sammlerAltersOk 15 true true = true ∧ sammlerAltersOk 15 false true 
     solange der Aufrufer sie nicht entscheidet: das hinreichende öffentliche Bedürfnis (lit a), die Angemessenheit der Kosten
     (lit b) und die Gewähr (lit c). -/
 structure Erteilung where
+  /-- lit a: das Ergebnis ist zur Förderung kultureller, gemeinnütziger oder wohltätiger Zwecke bestimmt (Tatsache) -/
+  zweck : Bool
+  /-- lit b: der Veranstalter hat eine Aufstellung über die mutmaßlichen Sammlungskosten vorgelegt (Tatsache) -/
+  aufstellungVorgelegt : Bool
   /-- lit a: hinreichendes öffentliches Bedürfnis (unbestimmter Rechtsbegriff) -/
   bedarf : Wertung := .offen
   /-- lit b: Kosten in angemessenem Verhältnis zum Sammlungsergebnis -/
@@ -191,31 +195,50 @@ structure Erteilung where
   /-- lit c: Gewähr für ordnungsgemäße Durchführung und Verwendung -/
   gewaehr : Wertung := .offen
 
-/-- § 4 Satz 1: Die Bewilligung ist nur zu erteilen, wenn alle drei Voraussetzungen vorliegen. Ein `nein` bei einer genügt. -/
+/-- § 4: „Öffentliche Sammlungen sind nur dann zu bewilligen, wenn“ lit a bis c vorliegen. Fehlt eine Tatsache oder ist eine Wertung
+    verneint, ist das Ergebnis `nein`; `ja` heißt nur ‚Voraussetzungen erfüllt‘. -/
 def Erteilung.ergebnis (e : Erteilung) : Wertung :=
-  Wertung.und e.bedarf (Wertung.und e.kostenVerhaeltnis e.gewaehr)
+  if !e.zweck || !e.aufstellungVorgelegt then .nein
+  else Wertung.und e.bedarf (Wertung.und e.kostenVerhaeltnis e.gewaehr)
 
 /-- Befund: ohne Entscheidung der Wertungen bleibt die Erteilung offen (nicht „ja“). -/
-theorem erteilung_ohne_entscheidung_offen : (Erteilung.mk .offen .offen .offen).ergebnis = .offen := by
+theorem erteilung_ohne_entscheidung_offen : (Erteilung.mk true true .offen .offen .offen).ergebnis = .offen := by
   decide
 
-/-- Befund: eine einzige verneinte Voraussetzung entscheidet die Erteilung, auch wenn die anderen offen sind. -/
-theorem eine_verneinung_genuegt : (Erteilung.mk .nein .offen .offen).ergebnis = .nein ∧
-    (Erteilung.mk .offen .nein .offen).ergebnis = .nein ∧ (Erteilung.mk .offen .offen .nein).ergebnis = .nein := by
+/-- Befund `eine_verneinung_genuegt`: eine einzige verneinte Wertung entscheidet, auch wenn die anderen offen sind. -/
+theorem eine_verneinung_genuegt : (Erteilung.mk true true .nein .offen .offen).ergebnis = .nein ∧
+    (Erteilung.mk true true .offen .nein .offen).ergebnis = .nein ∧ (Erteilung.mk true true .offen .offen .nein).ergebnis = .nein := by
   decide
 
-/-- Befund: alle drei bejaht ergeben `ja`; ein Offen bleibt offen. -/
-theorem alle_bejaht_ja : (Erteilung.mk .ja .ja .ja).ergebnis = .ja ∧ (Erteilung.mk .ja .offen .ja).ergebnis = .offen := by
+/-- Befund `fehlender_zweck_nein`: ohne den Zweck oder ohne Kostenaufstellung wird nicht bewilligt, gleich wie die Wertungen
+    ausfallen. -/
+theorem fehlender_zweck_nein (e : Erteilung) (h : e.zweck = false ∨ e.aufstellungVorgelegt = false) : e.ergebnis = .nein := by
+  unfold Erteilung.ergebnis
+  rcases h with h | h <;> simp [h]
+
+example : (Erteilung.mk false true .ja .ja .ja).ergebnis = .nein :=
+  fehlender_zweck_nein _ (Or.inl rfl)
+
+/-- Befund: alles bejaht ergibt `ja`; ein Offen bleibt offen. -/
+theorem alle_bejaht_ja : (Erteilung.mk true true .ja .ja .ja).ergebnis = .ja ∧
+    (Erteilung.mk true true .ja .offen .ja).ergebnis = .offen := by
   decide
 
 /-! ## Ankündigung, Strafen -/
 
-/-- § 6: vor Erteilung der Bewilligung darf eine Sammlung nicht öffentlich angekündigt werden. -/
-def ankuendigungZulaessig (bewilligt angekuendigt : Bool) : Bool :=
-  !angekuendigt || bewilligt
+/-- § 6: vor Erteilung der Bewilligung darf eine Sammlung nicht öffentlich angekündigt werden. Auf ausgenommene Sammlungen findet
+    das Gesetz keine Anwendung (§ 3), und ohne öffentliche Aufforderung liegt keine Sammlung im Sinne des § 2 vor. -/
+def ankuendigungZulaessig (s : Sammlung) (angekuendigt : Bool) : Bool :=
+  !angekuendigt || !s.oeffentlich || s.ausgenommen || s.bewilligt
 
-theorem ankuendigung_vor_bewilligung_verboten : ankuendigungZulaessig false true = false ∧
-    ankuendigungZulaessig true true = true ∧ ankuendigungZulaessig false false = true := by
+/-- Befund `ankuendigung_vor_bewilligung_verboten`: eine nicht ausgenommene öffentliche Sammlung ohne Bewilligung darf nicht
+    öffentlich angekündigt werden. -/
+theorem ankuendigung_vor_bewilligung_verboten (s : Sammlung) (h1 : s.oeffentlich = true) (h2 : s.ausgenommen = false)
+    (h3 : s.bewilligt = false) : ankuendigungZulaessig s true = false := by
+  simp [ankuendigungZulaessig, h1, h2, h3]
+
+example : ankuendigungZulaessig beispielStrasseOhne true = false ∧ ankuendigungZulaessig beispielStrasseOhne false = true ∧
+    ankuendigungZulaessig ⟨true, true, false, false⟩ true = true := by
   decide
 
 /-- § 10 Abs 1: Geldstrafe bis zu 218 Euro, in ganzen Cent. Die Strafe ist in der Fassung LGBl. Nr. 18/2002 festgesetzt und

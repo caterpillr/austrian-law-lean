@@ -1,7 +1,7 @@
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Salzburger Sammlungsgesetz 1969: Bewilligung, Anzeige, Zuständigkeit, Festspielsperre und Strafen (§§ 1 bis 10 SbgSG)
+# Salzburger Sammlungsgesetz 1969: Bewilligung, Anzeige, Zuständigkeit, Sperren, Verbote und Strafen (§§ 1 bis 10 SbgSG)
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -9,7 +9,7 @@ Fassung: RIS, Landesrecht Salzburg, Fassung vom 22. Dezember 2026 (abgefragt üb
 Salzburger Sammlungsgesetz 1969, LGBl. Nr. 107/1969, zuletzt geändert durch LGBl. Nr. 46/2001 (Gesetzesnummer `10000178`).
 Die Bestimmungen stehen im RIS in Fassungen je Paragraph; die Fassung nach der Wiederverlautbarung 1969 gilt mit den Änderungen
 LGBl. Nr. 13/1979, 16/1999 und 46/2001 (§ 11). Dokumentnummern: § 1 (`LSB12002052`), § 2 (`LSB12002053`), § 3 (`LSB12014003`),
-§ 4 (`LSB12002055`), § 6 (`LSB12002057`), § 7 (`LSB12002058`), § 8 (`LSB12002059`), § 10 (`LSB40002350`, Fassung LGBl. Nr. 46/2001).
+§ 4 (`LSB12002055`), § 5 (`LSB12002056`), § 6 (`LSB12002057`), § 7 (`LSB12002058`), § 8 (`LSB12002059`), § 10 (`LSB40002350`, Fassung LGBl. Nr. 46/2001), § 11 (`LSB40002351`, Inkrafttreten).
 
 Zitate (wörtlich, mit […] gekürzt):
 * **§ 1** (`LSB12002052`): „Öffentliche Sammlungen sind nur zu wohltätigen, gemeinnützigen oder kulturellen Zwecken und nur dann
@@ -25,7 +25,13 @@ Zitate (wörtlich, mit […] gekürzt):
   das Gebiet der Gemeinde hinausreicht, b) die Bezirksverwaltungsbehörde, wenn der Bereich nicht über einen politischen Bezirk
   hinausreicht, ohne dass der Tatbestand der lit. a gegeben ist, c) die Landesregierung, wenn sich der Bereich über einen
   politischen Bezirk hinaus erstreckt.
+* **§ 5** (`LSB12002056`): „Einer behördlichen Bewilligung bedürfen Sammlungen nicht, wenn sie in Versammlungen, die auf
+  namentlich geladene Gäste beschränkt sind, unter diesen vorgenommen werden.“
 * **§ 6 Abs 3** (`LSB12002057`): „Das Sammeln unter Berufung auf eine Befürwortung amtlicher Empfehlungen ist unzulässig.“
+* **§ 7 Abs 1** (`LSB12002058`): „Während der Dauer einer von der Bundes- oder der Landesregierung oder einer
+  Bezirksverwaltungsbehörde angeordneten Sammlung dürfen in dem für die Sammlung bestimmten Sammelgebiet keine öffentlichen
+  Sammlungen bewilligt oder abgehalten werden.“ Abs 3: Die Landesregierung kann auch für andere öffentliche Veranstaltungen die
+  Bewilligung oder Abhaltung ausschließen.
 * **§ 7 Abs 2** (`LSB12002058`): „Während der Dauer der Salzburger Festspiele dürfen in der Stadt Salzburg keine öffentlichen
   Sammlungen bewilligt oder abgehalten werden.“ § 7 Abs 4 (ebenda): Ausnahme durch die Landesregierung über Ansuchen; „Der Bescheid
   ersetzt eine Bewilligung gemäß § 4.“
@@ -38,38 +44,41 @@ Zitate (wörtlich, mit […] gekürzt):
 ## Rechtsprechung
 
 Im RIS ist zu „Salzburger Sammlungsgesetz 1969“ kein Treffer in Rechtssätzen oder Entscheidungstexten der Gerichte Vwgh, Lvwg und
-Vfgh verzeichnet (Abfrage am 22. Dezember 2026). Justiz wurde nicht mit dieser Norm abgefragt, da kein Zivilrechtsbezug erwartet wird.
+Vfgh verzeichnet (Abfrage am 22. Dezember 2026).
+
+Nachsuche am 22. Dezember 2026 (Suchwort ‚Sammlungsgesetz‘, nur Rechtssätze): Justiz ohne Treffer; VfGH 4. 10. 1967, G 5, 6/67
+(ECLI:AT:VFGH:1967:G5.1967), und VwGH 28. 11. 1967, 1411/66 (ECLI:AT:VWGH:1967:1966001411.X01), betreffen das niederösterreichische
+Sammlungsgesetz 1951 (Kompetenz beim Aufruf zum Warenkauf), keines der hier modellierten Gesetze. Entscheidungstexte nicht durchsucht.
 
 ## Befunde
 
-* `anzeige_grenze_vierzehn`: Die Anzeige nach § 3 Abs 2 ist rechtzeitig, wenn sie mindestens vierzehn Tage vor Beginn erfolgt. Die
-  Rechnung in Tagen ist eine Lesart: der Text sagt „zwei Wochen“, nicht „vierzehn Tage“. Die Zählweise am Wochenende oder Feiertag ist
-  offen (keine Fristverschiebung modelliert).
-* `bewilligung_ohne_glaubhaftmachung_nein`: Ohne glaubhaft gemachtes Erfordernis (§ 4 Abs 2) gibt es kein „ja“, auch wenn das Ermessen
-  günstig wäre. Das Modell führt das Ermessen als Wertung, nicht als Tatsache.
-* `festspielsperre_ohne_ausnahme_nein`: In der Stadt Salzburg während der Festspiele ist eine öffentliche Sammlung ohne Bescheid nach
-  § 7 Abs 4 unzulässig, auch wenn sie sonst bewilligt wäre.
-* `zustaendigkeit_gemeinde_nur_mit_ortsinteresse`: Die Behörde folgt dem Bereich der Sammlung (§ 4 Abs 3); der Bürgermeister nur bei reinem Gemeindebezug mit Ortsinteresse.
-* `ausnahme_ja`: Eine Sammlung nach § 3 Abs 1 braucht keine Bewilligung nach § 4.
+* `anzeige_grenze_vierzehn`: § 3 Abs 2 verlangt die Anzeige zwei Wochen vor Beginn. Gezählt werden vierzehn Tage (Lesart). Fällt
+  der so bestimmte letzte Tag auf einen Samstag, Sonntag oder Feiertag, lässt das Modell die Tage bis zum nächsten Werktag offen:
+  der Text ordnet für eine Frist, die zurückgerechnet wird, keine Verschiebung an (§ 33 Abs 2 AVG verschiebt nur Fristenden).
+* `bewilligung_ohne_glaubhaftmachung_nein`: Ist das Erfordernis des § 1 nicht glaubhaft gemacht (§ 4 Abs 2), gibt das Modell
+  `nein`. Lesart: der Text ordnet keine Versagung an, erlaubt die Sammlung aber nur bei diesem Erfordernis (§ 1).
+* `sperre_ohne_ausnahme_nein`: Während einer angeordneten Sammlung im Sammelgebiet und während der Festspiele in der Stadt Salzburg
+  ist eine öffentliche Sammlung ohne Bescheid nach § 7 Abs 4 verboten, auch mit Bewilligung. Der Bescheid ersetzt die Bewilligung.
+* `aufsuchen_auch_bewilligt_nein`, `ausschluss_auch_bewilligt_nein`: Das Aufsuchen von Schulen, Ämtern, Behörden und Betriebsstätten
+  (§ 8 Abs 3) und eine Sammlung entgegen einem Ausschluss nach § 7 Abs 3 sind auch mit Bewilligung verboten.
+* `geschlossener_kreis_folgt_paragraph1`: Ohne Bewilligung nach § 5 bleibt § 1 als Grenze; ob die Sammlung dann erlaubt ist, hängt
+  an dieser Wertung.
+* `ausnahme_ja`: Auf eine Sammlung nach § 3 Abs 1 findet das Gesetz keine Anwendung.
 
 ## Nicht modelliert
 
-* § 1 (Angewiesenheit auf öffentliche Sammlungen) ist als Wertung bei der Bewilligung nicht eingesetzt; kein Feld für die Angewiesenheit.
-* § 2 Abs 3 (Ausnahmen vom Begriff des öffentlichen Sammelns, Zeitungsaufrufe, Vereinsaufforderungen): nur als Tatsache aufgenommen.
-* § 3 Abs 1 Z 1 bis 6 im Einzelnen: als Tatsache „ausgenommen“ zusammengefasst; die Einzeltatbestände (etwa Z 5 Rettungsorganisationen
-  nach dem Salzburger Rettungsgesetz) sind nicht ausgerechnet.
-* § 5 (Sammlungen ohne Bewilligung im geschlossenen Kreis), § 6 Abs 1 und 2 (Formen, Gebiet, Tage) und § 9 (Abrechnung, Belege):
-  nicht modelliert.
-* § 7 Abs 1 und 3 (Sperre bei behördlich angeordneter Sammlung, Ausschluss anderer Veranstaltungen): nicht modelliert.
-* § 8 Abs 1 und 2 (Ausweise, Vorkehrungen) und § 10 Abs 1 Subsidiarität zum Landes-Polizeistrafgesetz: als Tatsache, nicht als Recht
-  des Landes-Polizeistrafgesetzes.
-* § 6 Abs 3 (Befürwortung amtlicher Empfehlungen) und § 8 Abs 3 (Aufsuchen von Schulen, Ämtern, Betriebsstätten): zitiert, aber nicht als
-  Verbotstatbestand modelliert. Eine Sammlung, die dagegen verstößt, erscheint im Modell als zulässig, solange die übrigen Tatsachen passen.
-* § 11 (Inkrafttreten einzelner Änderungen 1979, 1999 und 2002; im RIS als Bestimmung nicht eindeutig abrufbar): nicht modelliert.
+* § 1 bei bewilligten Sammlungen: die Behörde hat ihn bei der Bewilligung geprüft; das Modell prüft ihn dort nicht noch einmal.
+* § 2 Abs 3 (Zeitungsaufrufe, Vereinsaufforderungen, Betriebsangehörige): in der Tatsache `oeffentlich` enthalten.
+* § 3 Abs 1 Z 1 bis 6 im Einzelnen: als Tatsache `ausgenommen` zusammengefasst.
+* § 6 (Formen, Gebiet, Tage; Abs 3 Sammeln unter Berufung auf amtliche Empfehlungen): nicht modelliert. Eine Sammlung, die gegen
+  Abs 3 verstößt, erscheint im Modell als zulässig.
+* § 8 Abs 1 und 2 (Ausweise, Vorkehrungen), § 9 (Abrechnung, Belege) und § 10 Abs 1 (Verfall, Arrest, Vorrang des § 3b des
+  Landes-Polizeistrafgesetzes), Abs 2 (Versuch): nicht modelliert.
+* § 11 (Inkrafttreten der Änderungen 1979, 1999 und 2002): nicht modelliert; das Modul bildet die Fassung vom 22. Dezember 2026 ab.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 1, 3 Abs 2, 4, 7, 10 SbgSG | `anzeige_grenze_vierzehn`, `festspielsperre_ohne_ausnahme_nein`, `bewilligung_folgt_ermessen`
+-- Modultabelle: §§ 1, 3, 4, 5, 7, 8 Abs 3, 10 SbgSG | `anzeige_grenze_vierzehn`, `sperre_ohne_ausnahme_nein`, `aufsuchen_auch_bewilligt_nein`
 
 
 namespace AustrianLawLean.SbgSG.Sammlung
@@ -89,19 +98,30 @@ structure Sammlung where
   oeffentlich : Bool
   /-- Ausnahme nach § 3 Abs 1 Z 1 bis 6 (Landesregierung, Schulen, Parteien, Kirchen, Rettungsorganisationen, Wanderzirkus) -/
   ausgenommen : Bool
-  /-- Bewilligungsbescheid nach § 4 liegt vor (bzw. Bescheid nach § 7 Abs 4) -/
+  /-- Bewilligungsbescheid nach § 4 liegt vor -/
   bewilligt : Bool
-  /-- Tatsache: Sammlung in der Stadt Salzburg während der Festspiele (§ 7 Abs 2) -/
-  festspielSperre : Bool
+  /-- angeordnete Sammlung läuft und dies ist ihr Sammelgebiet (§ 7 Abs 1), oder Stadt Salzburg während der Festspiele (Abs 2) -/
+  sperre : Bool
   /-- Ausnahme-Bescheid der Landesregierung nach § 7 Abs 4 liegt vor -/
-  festspielAusnahme : Bool
+  sperreAusnahme : Bool
+  /-- die Landesregierung hat für diese Zeit und diesen Ort Sammlungen ausgeschlossen (§ 7 Abs 3) -/
+  ausgeschlossen : Bool
+  /-- zum Sammeln werden Schulen, Ämter, Behörden, ihre Anstalten oder Betriebs- und Arbeitsstätten aufgesucht (§ 8 Abs 3) -/
+  aufsuchen : Bool
+  /-- in einer auf namentlich geladene Gäste beschränkten Versammlung unter diesen (§ 5) -/
+  geschlossenerKreis : Bool
+  /-- § 1: wohltätiger, gemeinnütziger oder kultureller Zweck, der auf öffentliche Sammlungen angewiesen ist (Wertung) -/
+  paragraph1 : Wertung := .offen
 
-/-- Verbotsfreiheit einer Sammlung nach (`ja`: dieses Gesetz steht nicht entgegen, `nein`: verboten) nach § 1, § 3, § 4 und § 7. Die Festspielsperre gilt auch bei Bewilligung, solange kein Bescheid nach
-    § 7 Abs 4 vorliegt. Eine Wertung kommt hier nicht vor. -/
+/-- Verbotsfreiheit einer Sammlung (`ja`: die §§ 1, 3, 4, 5, 7 und 8 Abs 3 stehen nicht entgegen, `nein`: verboten). § 3 nimmt aus
+    dem ganzen Gesetz aus. Die Verbote der §§ 7 und 8 Abs 3 gelten auch bei Bewilligung. Der Bescheid nach § 7 Abs 4 hebt nur die
+    Sperre nach Abs 1 und 2 auf und ersetzt dann die Bewilligung. Im geschlossenen Kreis braucht es keine Bewilligung (§ 5); dort
+    entscheidet § 1. -/
 def verbotFrei (s : Sammlung) : Wertung :=
   if !s.oeffentlich || s.ausgenommen then .ja
-  else if s.festspielSperre && !s.festspielAusnahme then .nein
-  else if s.bewilligt || s.festspielAusnahme then .ja
+  else if s.aufsuchen || s.ausgeschlossen || (s.sperre && !s.sperreAusnahme) then .nein
+  else if s.bewilligt || (s.sperre && s.sperreAusnahme) then .ja
+  else if s.geschlossenerKreis then s.paragraph1
   else .nein
 
 /-- Die Zuständigkeit nach § 4 Abs 3 (Bereich der Sammlung und Zweck). `bereichGemeinde` und `bereichBezirk` sind Tatsachen
@@ -121,11 +141,18 @@ theorem zustaendigkeit_gemeinde_nur_mit_ortsinteresse :
 theorem ueber_bezirk_landesregierung (o : Bool) : zustaendigkeit false false o = .landesregierung := by
   simp [zustaendigkeit]
 
-/-- § 3 Abs 2: Anzeige „zwei Wochen vor ihrem Beginn“, hier in Tagen gezählt (Lesart). -/
-def anzeigeRechtzeitig (tageVorBeginn : Nat) : Bool := 14 ≤ tageVorBeginn
+/-- § 3 Abs 2: Anzeige „zwei Wochen vor ihrem Beginn“, in Tagen gezählt (Lesart: 14). `verschiebung` ist die Zahl der Tage vom
+    letzten so bestimmten Tag bis zum nächsten Werktag (0, wenn er selbst ein Werktag ist); in diesem Bereich ist offen, ob die
+    Anzeige noch genügt. -/
+def anzeigeRechtzeitig (tageVorBeginn verschiebung : Nat) : Wertung :=
+  if 14 ≤ tageVorBeginn then .ja
+  else if 14 ≤ tageVorBeginn + verschiebung then .offen
+  else .nein
 
-/-- Befund `anzeige_grenze_vierzehn`: der letzte nicht mehr rechtzeitige Tag ist 13, der erste rechtzeitige 14. -/
-theorem anzeige_grenze_vierzehn : anzeigeRechtzeitig 13 = false ∧ anzeigeRechtzeitig 14 = true := by
+/-- Befund `anzeige_grenze_vierzehn`: 14 Tage genügen, 13 an einem Werktag nicht; fällt der 14. Tag auf einen Sonntag
+    (`verschiebung` 1), ist der 13. offen. -/
+theorem anzeige_grenze_vierzehn : anzeigeRechtzeitig 14 0 = .ja ∧ anzeigeRechtzeitig 13 0 = .nein ∧
+    anzeigeRechtzeitig 13 1 = .offen ∧ anzeigeRechtzeitig 12 1 = .nein := by
   decide
 
 /-- § 4 Abs 1 und 2: ohne glaubhaft gemachtes Erfordernis kein `ja`; das Ermessen ist eine Wertung. -/
@@ -143,31 +170,48 @@ theorem bewilligung_folgt_ermessen : bewilligungErgebnis true .offen = .offen �
 /-- § 10 Abs 1: Geldstrafe bis zu 220 Euro, in ganzen Cent (Stand RIS 22. Dezember 2026). -/
 def geldstrafeMaxCent : Nat := 22000
 
-/-- Beispiel: eine Straßensammlung in Salzburg ohne Bewilligung (keine Ausnahme, keine Festspielsperre). -/
-def beispielOhne : Sammlung := ⟨true, false, false, false, false⟩
+/-- Beispiel: eine Straßensammlung in Salzburg ohne Bewilligung. -/
+def beispielOhne : Sammlung := ⟨true, false, false, false, false, false, false, false, .offen⟩
 
-/-- Beispiel: Sammlung in der Stadt Salzburg während der Festspiele, auch mit Bewilligung, ohne Bescheid nach § 7 Abs 4. -/
-def beispielFestspiele : Sammlung := ⟨true, false, true, true, false⟩
+/-- Beispiel: bewilligte Sammlung in der Stadt Salzburg während der Festspiele ohne Bescheid nach § 7 Abs 4. -/
+def beispielFestspiele : Sammlung := ⟨true, false, true, true, false, false, false, false, .offen⟩
 
 example : verbotFrei beispielOhne = .nein ∧ verbotFrei beispielFestspiele = .nein := by decide
 
-example : verbotFrei { beispielFestspiele with festspielAusnahme := true } = .ja := by decide
+example : verbotFrei { beispielFestspiele with sperreAusnahme := true, bewilligt := false } = .ja := by decide
 
-/-- Befund `festspielsperre_ohne_ausnahme_nein`: Eine öffentliche Sammlung während der Festspiele in der Stadt ist ohne Bescheid
-    nach § 7 Abs 4 nicht zulässig, auch mit Bewilligung. -/
-theorem festspielsperre_ohne_ausnahme_nein (s : Sammlung) (h1 : s.oeffentlich = true) (h2 : s.ausgenommen = false)
-    (h3 : s.festspielSperre = true) (h4 : s.festspielAusnahme = false) : verbotFrei s = .nein := by
+/-- Befund `sperre_ohne_ausnahme_nein`: Während einer Sperre nach § 7 Abs 1 oder 2 ist eine öffentliche Sammlung ohne Bescheid nach
+    Abs 4 verboten, auch mit Bewilligung. -/
+theorem sperre_ohne_ausnahme_nein (s : Sammlung) (h1 : s.oeffentlich = true) (h2 : s.ausgenommen = false)
+    (h3 : s.sperre = true) (h4 : s.sperreAusnahme = false) : verbotFrei s = .nein := by
   simp [verbotFrei, h1, h2, h3, h4]
 
-/-- Befund `ausnahme_ja`: Eine Sammlung nach § 3 Abs 1 braucht keine Bewilligung und ist nicht durch § 7 gesperrt. -/
+/-- Befund `aufsuchen_auch_bewilligt_nein`: Das Aufsuchen nach § 8 Abs 3 ist auch mit Bewilligung verboten. -/
+theorem aufsuchen_auch_bewilligt_nein (s : Sammlung) (h1 : s.oeffentlich = true) (h2 : s.ausgenommen = false)
+    (h3 : s.aufsuchen = true) : verbotFrei s = .nein := by
+  simp [verbotFrei, h1, h2, h3]
+
+example : verbotFrei { beispielOhne with bewilligt := true, aufsuchen := true } = .nein :=
+  aufsuchen_auch_bewilligt_nein _ rfl rfl rfl
+
+/-- Befund `ausschluss_auch_bewilligt_nein`: Ein Ausschluss nach § 7 Abs 3 gilt trotz Bewilligung und trotz Bescheid nach Abs 4. -/
+theorem ausschluss_auch_bewilligt_nein (s : Sammlung) (h1 : s.oeffentlich = true) (h2 : s.ausgenommen = false)
+    (h3 : s.ausgeschlossen = true) : verbotFrei s = .nein := by
+  simp [verbotFrei, h1, h2, h3]
+
+example : verbotFrei { beispielFestspiele with sperreAusnahme := true, ausgeschlossen := true } = .nein :=
+  ausschluss_auch_bewilligt_nein _ rfl rfl rfl
+
+/-- Befund `geschlossener_kreis_folgt_paragraph1`: Unter namentlich geladenen Gästen braucht es ohne Sperre und ohne Aufsuchen
+    keine Bewilligung; das Ergebnis ist die Wertung des § 1. -/
+theorem geschlossener_kreis_folgt_paragraph1 (w : Wertung) :
+    verbotFrei { beispielOhne with geschlossenerKreis := true, paragraph1 := w } = w := by
+  cases w <;> decide
+
+/-- Befund `ausnahme_ja`: Auf eine Sammlung nach § 3 Abs 1 findet das Gesetz keine Anwendung. -/
 theorem ausnahme_ja (s : Sammlung) (h : s.ausgenommen = true) : verbotFrei s = .ja := by
   simp [verbotFrei, h]
 
-/-- Befund: Die Ausgänge sind nur `ja` oder `nein`; das Gesetz kennt in § 3 bis § 7 keine offene Wertung im Ergebnis. -/
-theorem verbotFrei_nie_offen (s : Sammlung) : verbotFrei s ≠ .offen := by
-  unfold verbotFrei
-  split <;> (try split) <;> (try split) <;> simp
-
-theorem geldstrafe_cent : geldstrafeMaxCent = 22000 := rfl
+example : verbotFrei { beispielFestspiele with ausgenommen := true } = .ja := ausnahme_ja _ rfl
 
 end AustrianLawLean.SbgSG.Sammlung

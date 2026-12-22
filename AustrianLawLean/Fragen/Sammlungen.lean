@@ -35,26 +35,29 @@ theorem frage_stmk_sammler_fuenfzehn : AustrianLawLean.StmkSG.Sammlung.sammlerAl
     Bewilligung. Reicht das?
     **Antwort:** Nein, solange kein Bescheid der Landesregierung nach § 7 Abs 4 vorliegt. Während der Festspiele darf in der Stadt
     keine öffentliche Sammlung bewilligt oder abgehalten werden (§ 7 Abs 2). -/
-theorem frage_sbg_festspiele : AustrianLawLean.SbgSG.Sammlung.verbotFrei ⟨true, false, true, true, false⟩ = .nein := by
+theorem frage_sbg_festspiele : AustrianLawLean.SbgSG.Sammlung.verbotFrei ⟨true, false, true, true, false, false, false, false, .offen⟩ = .nein := by
   decide
 
 /-- **Frage:** Ich will eine Sammlung nach § 3 Abs 2 in Salzburg 13 Tage vor Beginn anzeigen. Ist das rechtzeitig?
-    **Antwort:** Nein. Die Anzeige muss zwei Wochen vor Beginn erfolgen; das Modell zählt 14 Tage (Lesart), 13 Tage reichen nicht. -/
-theorem frage_sbg_anzeige : AustrianLawLean.SbgSG.Sammlung.anzeigeRechtzeitig 13 = false := by
+    **Antwort:** Nein, wenn der 14. Tag vor Beginn ein Werktag war: die Anzeige muss zwei Wochen vor Beginn erfolgen (das Modell
+    zählt 14 Tage, Lesart). War er ein Sonntag, lässt das Modell die Antwort offen. -/
+theorem frage_sbg_anzeige : AustrianLawLean.SbgSG.Sammlung.anzeigeRechtzeitig 13 0 = .nein ∧
+    AustrianLawLean.SbgSG.Sammlung.anzeigeRechtzeitig 13 1 = .offen := by
   decide
 
 /-! ## Tirol -/
 
 /-- **Frage:** Ich habe in Innsbruck eine Sammlung öffentlich angekündigt, bevor die Bewilligung rechtskräftig war, und bekomme sie
     danach. Ist die Sammlung dann in Ordnung?
-    **Antwort:** Nein, die Ankündigung vor Rechtskraft war verboten (§ 2 Abs 2 lit a). Das ist ein Verstoß gegen die Handlung der
-    Ankündigung; die später bewilligte Sammlung selbst ist nach der Bewilligung nicht unzulässig. -/
-theorem frage_tir_ankuendigung : AustrianLawLean.TirSG.Sammlung.ankuendigungVerboten ⟨true, false, true, false, true⟩ = true := by
+    **Antwort:** Nein, nicht alles: die Ankündigung vor Rechtskraft war verboten (§ 2 Abs 2 lit a). Die später bewilligte Sammlung
+    selbst wird dadurch im Modell nicht unzulässig. -/
+theorem frage_tir_ankuendigung : AustrianLawLean.TirSG.Sammlung.ankuendigungVerboten ⟨true, false, true, false, true⟩ = true ∧
+    AustrianLawLean.TirSG.Sammlung.verbotFrei ⟨true, false, true, false, true⟩ = .ja := by
   decide
 
 /-- **Frage:** Ich verkaufe Lose und schreibe dazu, dass ein Teil des Erlöses für einen gemeinnützigen Zweck ist. Darf ich das?
     **Antwort:** Nein, wenn nicht der gesamte Erlös nach Abzug der Kosten dem Zweck zufließt (§ 2 Abs 2 lit b). -/
-theorem frage_tir_warenhinweis : AustrianLawLean.TirSG.Sammlung.warenhinweisZulaessig false = false := by
+theorem frage_tir_warenhinweis : AustrianLawLean.TirSG.Sammlung.warenhinweisZulaessig true false = false := by
   decide
 
 /-! ## Kärnten -/
@@ -67,21 +70,21 @@ theorem frage_ktn_verein : AustrianLawLean.KtnSG.Sammlung.verbotFrei ⟨false, .
   decide
 
 /-- **Frage:** Ich will in Kärnten eine Sammlung beantragen, und der Beginn ist 27 Tage nach Antragstellung. Reicht die Frist?
-    **Antwort:** Nein. Der Antrag muss spätestens vier Wochen vor Beginn eingebracht werden (§ 3 Abs 1); das Modell zählt 28 Tage
-    (Lesart). -/
-theorem frage_ktn_antragsfrist : AustrianLawLean.KtnSG.Sammlung.antragRechtzeitig 27 = false := by
+    **Antwort:** Nein, wenn der 28. Tag vor Beginn ein Werktag war: der Antrag muss spätestens vier Wochen vor Beginn eingebracht
+    werden (§ 3 Abs 1; das Modell zählt 28 Tage, Lesart). -/
+theorem frage_ktn_antragsfrist : AustrianLawLean.KtnSG.Sammlung.antragRechtzeitig 27 0 = .nein := by
   decide
 
 /-! ## Wien -/
 
 /-- **Frage:** Ich habe in Wien eine Bewilligung für eine Straßensammlung, aber die Abrechnung meiner letzten Sammlung hat der Magistrat
     noch nicht zur Kenntnis genommen. Ist meine Sammlung in Ordnung?
-    **Antwort:** Nein, die Bewilligung hätte vor Kenntnisnahme der Abrechnung nicht erteilt werden dürfen (§ 6 Abs 3). Ob die Bewilligung
+    **Antwort:** Nein, nicht in Ordnung ist die Erteilung: die Bewilligung hätte vor Kenntnisnahme der Abrechnung nicht erteilt werden dürfen (§ 6 Abs 3). Ob die Bewilligung
     deshalb unwirksam ist, regelt der Text nicht. -/
 theorem frage_wien_abrechnung : AustrianLawLean.WrSG.Sammlung.bewilligungRechtswidrig ⟨true, false, true, .strasse, false⟩ = true := by
   decide
 
-/-- **Frage:** Ein Sammelbuch bei bekannten Wohltätern: Muss ich dafür vor der Sammlung die Abrechnung der letzten Sammlung vorlegen?
+/-- **Frage:** Ein Sammelbuch bei bekannten Wohltätern: Muss ich dafür vor der Bewilligung die Abrechnung der letzten Sammlung vorlegen?
     **Antwort:** Nein, diese Form ist von der Abrechnungsbedingung des § 6 Abs 3 nicht erfasst; mit Bewilligung ist sie verbotsfrei. -/
 theorem frage_wien_sammelbuch : AustrianLawLean.WrSG.Sammlung.verbotFrei ⟨true, false, true, .bekannteWohltaeter, false⟩ = .ja := by
   decide

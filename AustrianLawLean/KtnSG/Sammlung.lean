@@ -43,6 +43,10 @@ Zitate (wörtlich, mit […] gekürzt):
 Im RIS ist zu „Kärntner Sammlungsgesetz“ kein Treffer in Rechtssätzen oder Entscheidungstexten der Gerichte Vwgh, Lvwg und Vfgh
 verzeichnet (Abfrage am 22. Dezember 2026).
 
+Nachsuche am 22. Dezember 2026 (Suchwort ‚Sammlungsgesetz‘, nur Rechtssätze): Justiz ohne Treffer; VfGH 4. 10. 1967, G 5, 6/67
+(ECLI:AT:VFGH:1967:G5.1967), und VwGH 28. 11. 1967, 1411/66 (ECLI:AT:VWGH:1967:1966001411.X01), betreffen das niederösterreichische
+Sammlungsgesetz 1951 (Kompetenz beim Aufruf zum Warenkauf), keines der hier modellierten Gesetze. Entscheidungstexte nicht durchsucht.
+
 ## Befunde
 
 * `erwerb_nicht_geregelt`: Für Sammlungen mit erwerbswirtschaftlicher Tätigkeit oder mit Bundeszuständigkeit regelt das Gesetz
@@ -50,23 +54,23 @@ verzeichnet (Abfrage am 22. Dezember 2026).
 * Die Eigenschaft einer Vereinsaufforderung als Sammlung (§ 1 Abs 4) ist eine Wertung und kein Umkehrschluss aus Abs 3. Im Modell ein
   Eingabefeld mit Voreinstellung `offen` (`verein_offen_nicht_nein`).
 * `ohne_bewilligung_nein`: Eine Sammlung im Sinne des Abs 3 ohne Ausnahme und ohne Bewilligung ist verboten (§ 1 Abs 1, § 9 Abs 1 lit a).
-* `antrag_vier_wochen_grenze`: Der Antrag ist rechtzeitig, wenn er mindestens 28 Tage vor Beginn eingebracht wird (Lesart „vier Wochen“
-  als 28 Tage; Verschiebung nach Grundlagen/Fristende nicht gerechnet).
+* `antrag_vier_wochen_grenze`: „spätestens vier Wochen vor“ Beginn, gezählt als 28 Tage (Lesart). Fällt der 28. Tag auf einen
+  Samstag, Sonntag oder Feiertag, lässt das Modell die Tage bis zum nächsten Werktag offen: für eine zurückgerechnete Frist ordnet
+  der Text keine Verschiebung an.
 * `fehlender_zweck_nein`: Die Bewilligung ist zu erteilen, wenn die Voraussetzungen des § 3 Abs 2 vorliegen (ja); fehlt eine, ist sie
   nach § 3 Abs 5 zu versagen (nein), sobald die Voraussetzung feststeht. Solange eine Wertung offen ist, bleibt das Ergebnis offen.
-* `rechnung_acht_wochen_grenze`: Die Rechnungslegung ist rechtzeitig bis zum 56. Tag nach Abschluss (Lesart, wie oben).
+* `rechnung_acht_wochen_grenze`: Die Rechnungslegung ist rechtzeitig bis zum 56. Tag nach Abschluss. Endet die Frist an einem
+  Samstag, Sonntag oder Feiertag, sind die Tage bis zum nächsten Werktag offen (Lesart: ob § 33 Abs 2 AVG für diese Pflicht gilt,
+  sagt das Gesetz nicht).
 
 ## Nicht modelliert
 
-* § 1 Abs 3 zweiter Fall (Ankauf von Gegenständen oder Bestellung von Waren für gemeinnützige Zwecke): nicht modelliert.
 * § 2 lit b, c, e bis m (Schule, Kirche, Vereine, Betriebe, Parteien, Festabzeichen, Feuerwehr, Rotes Kreuz) im Einzelnen: als Tatsache
   „ausgenommen“ zusammengefasst.
 * § 3 Abs 3 bis 7 (Auflagen, Festsetzungen im Bescheid, Begriffe gemeinnützig und wohltätig, Abs 6 und 7): nicht ausgerechnet.
 * § 4 (Ausweise, Sammellisten, Kennzeichnung vor Beginn) und § 5 (Behörden, Verständigungen): nicht modelliert.
-* § 6 Abs 2 und 3 (Einsicht, Aberkennung der Bewilligung): nicht modelliert.
+* § 6 Abs 2 und 3 (Einsicht, Aberkennung der Bewilligung), § 10 (überholt) und § 11 (Inkrafttreten): nicht modelliert.
 * § 7 bis § 8 (Gemeinde, Bundespolizei) und § 9 Abs 2 bis 4 (Irreführung, Versuch, Verfall): nicht modelliert.
-* Die Fristen des § 3 Abs 1 und § 6 Abs 1 sind als Zählweise in Tagen gesetzt, nicht nach dem Fristende des Verfahrensrechts gerechnet.
-
 Keine Rechtsauskunft. Siehe README.
 -/
 -- Modultabelle: §§ 1, 2, 3, 6, 9 K-SG | `erwerb_nicht_geregelt`, `antrag_vier_wochen_grenze`, `rechnung_acht_wochen_grenze`
@@ -79,7 +83,8 @@ open AustrianLawLean.Grundlagen.Wertung
 /-- Tatsachen über eine Sammlung nach dem K-SG. Pflichtfelder ohne Voreinstellung; die Eigenschaft als Sammlung nach § 1 Abs 4
     (Vereinsaufforderung) ist eine Wertung mit Voreinstellung `offen`. -/
 structure Sammlung where
-  /-- Aufforderung an eine Mehrzahl von Personen zu Sach- und Geldleistungen (§ 1 Abs 3) -/
+  /-- Aufforderung an eine Mehrzahl von Personen, unentgeltliche und freiwillige Sach- und Geldleistungen zu erbringen oder für
+      gemeinnützige oder wohltätige Zwecke Gegenstände anzukaufen oder Waren zu bestellen (§ 1 Abs 3) -/
   aufforderung : Bool
   /-- Vereinsaufforderung als Sammlung (§ 1 Abs 4), Wertung -/
   vereinsAufforderung : Wertung := .offen
@@ -140,17 +145,27 @@ example : verbotFrei ⟨false, .offen, false, false, false⟩ = .offen := by dec
 
 /-! ## Antrag und Rechnungslegung (§ 3 Abs 1, § 6 Abs 1) -/
 
-/-- § 3 Abs 1: Antrag „spätestens vier Wochen vor dem beabsichtigten Beginn“, in Tagen gezählt (Lesart: 28 Tage). -/
-def antragRechtzeitig (tageVorBeginn : Nat) : Bool := 28 ≤ tageVorBeginn
+/-- § 3 Abs 1: Antrag „spätestens vier Wochen vor dem beabsichtigten Beginn“, in Tagen gezählt (Lesart: 28). `verschiebung` ist
+    die Zahl der Tage vom 28. Tag vor Beginn bis zum nächsten Werktag (0 an einem Werktag). -/
+def antragRechtzeitig (tageVorBeginn verschiebung : Nat) : Wertung :=
+  if 28 ≤ tageVorBeginn then .ja
+  else if 28 ≤ tageVorBeginn + verschiebung then .offen
+  else .nein
 
-/-- Befund `antrag_vier_wochen_grenze`: der letzte Tag, der noch passt, ist der 28. vor Beginn; 27 nicht mehr. -/
-theorem antrag_vier_wochen_grenze : antragRechtzeitig 27 = false ∧ antragRechtzeitig 28 = true := by decide
+/-- Befund `antrag_vier_wochen_grenze`. -/
+theorem antrag_vier_wochen_grenze : antragRechtzeitig 28 0 = .ja ∧ antragRechtzeitig 27 0 = .nein ∧
+    antragRechtzeitig 27 1 = .offen ∧ antragRechtzeitig 26 1 = .nein := by decide
 
-/-- § 6 Abs 1: Rechnungslegung spätestens acht Wochen nach Abschluss, in Tagen gezählt (Lesart: 56 Tage). -/
-def rechnungRechtzeitig (tageNachAbschluss : Nat) : Bool := tageNachAbschluss ≤ 56
+/-- § 6 Abs 1: Rechnungslegung „spätestens acht Wochen nach Abschluss“, in Tagen 56. `verschiebung` ist die Zahl der Tage vom
+    56. Tag bis zum nächsten Werktag. -/
+def rechnungRechtzeitig (tageNachAbschluss verschiebung : Nat) : Wertung :=
+  if tageNachAbschluss ≤ 56 then .ja
+  else if tageNachAbschluss ≤ 56 + verschiebung then .offen
+  else .nein
 
-/-- Befund `rechnung_acht_wochen_grenze`: der 56. Tag passt noch, der 57. nicht mehr (Lesart). -/
-theorem rechnung_acht_wochen_grenze : rechnungRechtzeitig 56 = true ∧ rechnungRechtzeitig 57 = false := by decide
+/-- Befund `rechnung_acht_wochen_grenze`. -/
+theorem rechnung_acht_wochen_grenze : rechnungRechtzeitig 56 0 = .ja ∧ rechnungRechtzeitig 57 0 = .nein ∧
+    rechnungRechtzeitig 57 1 = .offen ∧ rechnungRechtzeitig 58 1 = .nein := by decide
 
 /-! ## Erteilung (§ 3 Abs 2) -/
 
@@ -161,21 +176,24 @@ structure Erteilung where
   zweck : Bool
   /-- lit b: Verlässlichkeit des Bewerbers und ordnungsgemäße Verwendung (Wertung) -/
   verlaesslich : Wertung := .offen
-  /-- lit c: Entlohnung in angemessenem Verhältnis (Wertung) -/
+  /-- lit c: ist eine Entlohnung vorgesehen? (Tatsache) -/
+  entlohnungVorgesehen : Bool
+  /-- lit c: die vorgesehene Entlohnung ist angemessen (Wertung) -/
   entlohnung : Wertung := .offen
 
 /-- § 3 Abs 2 „ist zu erteilen, wenn“ und Abs 5 „ist zu versagen, wenn eine der Voraussetzungen nach Abs 2 nicht vorliegt“:
     `ja` nur, wenn alle Voraussetzungen bejaht sind; `nein`, wenn eine feststeht (verneint); sonst `offen`. -/
 def Erteilung.ergebnis (e : Erteilung) : Wertung :=
-  if e.zweck = false ∨ e.verlaesslich = .nein ∨ e.entlohnung = .nein then .nein
-  else if e.verlaesslich = .ja ∧ e.entlohnung = .ja then .ja
-  else .offen
+  if !e.zweck then .nein
+  else Wertung.und e.verlaesslich (if e.entlohnungVorgesehen then e.entlohnung else .ja)
 
 /-- Befund `fehlender_zweck_nein`: Fehlt die Zweckbestimmung, ist die Bewilligung zu versagen (§ 3 Abs 5), also `nein`. -/
-theorem fehlender_zweck_nein : (Erteilung.mk false .ja .ja).ergebnis = .nein := by decide
+theorem fehlender_zweck_nein : (Erteilung.mk false .ja false .ja).ergebnis = .nein := by decide
 
-/-- Befund: alle Voraussetzungen bejaht ergeben `ja`. -/
-theorem alle_ja_erteilt : (Erteilung.mk true .ja .ja).ergebnis = .ja := by decide
+/-- Befund: alle Voraussetzungen bejaht ergeben `ja`; ohne vorgesehene Entlohnung zählt lit c nicht; eine verneinte Wertung
+    ergibt `nein`, eine offene bleibt offen. -/
+theorem alle_ja_erteilt : (Erteilung.mk true .ja true .ja).ergebnis = .ja ∧ (Erteilung.mk true .ja false .nein).ergebnis = .ja ∧
+    (Erteilung.mk true .ja true .nein).ergebnis = .nein ∧ (Erteilung.mk true .offen false .offen).ergebnis = .offen := by decide
 
 /-! ## Strafe (§ 9 Abs 1) -/
 

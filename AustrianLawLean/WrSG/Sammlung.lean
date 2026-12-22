@@ -44,28 +44,34 @@ Zitate (wörtlich, mit […] gekürzt):
 Im RIS ist zu „Wiener Sammlungsgesetz“ kein Treffer in Rechtssätzen oder Entscheidungstexten der Gerichte Vwgh, Lvwg und Vfgh
 verzeichnet (Abfrage am 22. Dezember 2026).
 
+Nachsuche am 22. Dezember 2026 (Suchwort ‚Sammlungsgesetz‘, nur Rechtssätze): Justiz ohne Treffer; VfGH 4. 10. 1967, G 5, 6/67
+(ECLI:AT:VFGH:1967:G5.1967), und VwGH 28. 11. 1967, 1411/66 (ECLI:AT:VWGH:1967:1966001411.X01), betreffen das niederösterreichische
+Sammlungsgesetz 1951 (Kompetenz beim Aufruf zum Warenkauf), keines der hier modellierten Gesetze. Entscheidungstexte nicht durchsucht.
+
 ## Befunde
 
 * `ohne_bewilligung_nein`: Eine öffentliche Sammlung ohne Bewilligung und ohne Ausnahme nach § 7 ist verboten (§ 2 Abs 1, § 8 Abs 1 Z 1).
 * `abrechnung_vor_bewilligung_rechtswidrig`: Bei den Formen des § 3 Abs 1 Z 1, 2 und 4 darf die Bewilligung vor Kenntnisnahme der
   Abrechnung nicht erteilt werden (§ 6 Abs 3). Eine trotzdem vorhandene Bewilligung ist ein Widerspruch zu § 6 Abs 3; was daraus für
   ihre Wirksamkeit folgt, sagt der Text nicht. Das gilt nicht für Z 3 (Sammelbücher bei bekannten Wohltätern) und Z 5 (Sammelbüchsen).
-* `zwei_monate_nicht_gerechnet`: Die Antragsfrist „spätestens zwei Monate vor“ (§ 2 Abs 1) und die Abrechnungsfrist „drei Monate
-  nach“ (§ 6 Abs 1) sind im Modell nicht gerechnet; die Eingaben sind Tatsachen.
-* `bewilligung_offen_bei_wertung`: Ob die Bewilligung erteilt werden darf (§ 2 Abs 2 und 3), ist eine Wertung; ohne Entscheidung bleibt
-  sie offen.
-* `ankuendigung_vor_bewilligung_verboten`: Vor Erteilung der Bewilligung darf keine öffentliche Ankündigung erfolgen (§ 2 Abs 4).
+* `bewilligung_offen_bei_wertung`: Fehlt das Bedürfnis oder die Gewähr, darf nicht bewilligt werden (§ 2 Abs 2, „darf nur …
+  wenn“); `ja` heißt nur, dass nichts entgegensteht. Bei einem Versagungsgrund nach Abs 3 ist zu versagen oder mit Bedingungen zu
+  erteilen; welches von beiden, bleibt offen. Die Fristen „zwei Monate vor“ (§ 2 Abs 1) und „drei Monate nach“ (§ 6 Abs 1) sind
+  nicht gerechnet.
+* `ankuendigung_vor_bewilligung_verboten`: Vor Erteilung der Bewilligung darf eine bewilligungspflichtige Sammlung nicht öffentlich
+  angekündigt werden (§ 2 Abs 4).
 
 ## Nicht modelliert
 
-* § 1 Abs 2 zur Gewerbeordnung: die Abgrenzung zur bundesgesetzlichen Materie ist als Tatsache `gewerberechtlich` eingesetzt, nicht
-  geprüft.
+* § 1 Abs 2 letzter Halbsatz (Vorbehalt bundesgesetzlich zu regelnder Angelegenheiten, etwa der Gewerbeordnung): nicht geprüft;
+  er steckt in der Tatsache `oeffentlich`.
 * § 3 Abs 2 (Höchstzahl je Kalenderjahr durch Verordnung der Landesregierung): nicht modelliert.
 * § 4 (Form, Entlohnung, Aufteilungsplan, Zustimmung des Magistrats) und § 5 (Legitimationen, Sammelbüchsen, Muster): nicht modelliert.
 * § 6 Abs 2 und 4 (Einsicht, Zurückweisung bei früheren Verstößen): nicht modelliert.
 * § 8 Abs 1 Z 2 bis 6 und Abs 2 (Teilnahme, Versuch durch unwahre Angaben, Vereinsbeitrittsaufforderung als Sammlung, Irreführung):
   nicht modelliert, nur die Strafhöhe ist eingesetzt.
-* § 9 (Eigener Wirkungsbereich der Gemeinde) und § 10 (Außerkrafttreten des Sammlungsgesetzes 1934 für Wien): nicht modelliert.
+* § 9 (Eigener Wirkungsbereich der Gemeinde) und § 10 (Inkrafttreten; Außerkrafttreten des Sammlungsgesetzes 1934 für Wien): nicht modelliert. Übergangsbestimmungen für
+  ältere Sammlungen enthält die geltende Fassung nicht.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -140,13 +146,29 @@ theorem abrechnung_nur_drei_formen : abrechnungVerlangt .strasse = true ∧ abre
 theorem mit_abrechnung_frei : verbotFrei ⟨true, false, true, .gastOderMesse, true⟩ = .ja := by
   decide
 
-/-- § 2 Abs 2 und 3: Erteilung nur bei hinreichendem Bedürfnis und Gewähr; Versagungsgründe des Abs 3 als eigene Wertung. -/
+/-- § 2 Abs 2 und 3: „darf nur erteilt werden, wenn“ Bedürfnis und Gewähr vorliegen. Liegt ein Versagungsgrund nach Abs 3 vor
+    (oder ist das offen), ist zu versagen oder unter Bedingungen zu erteilen: Ergebnis `offen`, außer Abs 2 schließt schon aus. -/
 def erteilungErgebnis (bedarf gewaehr versagungsgrund : Wertung) : Wertung :=
-  Wertung.und (Wertung.und bedarf gewaehr) (Wertung.nicht versagungsgrund)
+  Wertung.und (Wertung.und bedarf gewaehr) (if versagungsgrund = .nein then .ja else .offen)
 
-/-- Befund `bewilligung_offen_bei_wertung`: ohne Entscheidung bleibt die Erteilung offen; ein Versagungsgrund entscheidet `nein`. -/
+/-- Befund `bewilligung_offen_bei_wertung`: ohne Entscheidung bleibt die Erteilung offen; ein Versagungsgrund allein gibt nicht
+    `nein`, weil unter Bedingungen erteilt werden kann; fehlendes Bedürfnis gibt `nein`. -/
 theorem bewilligung_offen_bei_wertung : erteilungErgebnis .offen .offen .offen = .offen ∧
-    erteilungErgebnis .ja .ja .ja = .nein ∧ erteilungErgebnis .ja .ja .nein = .ja := by
+    erteilungErgebnis .ja .ja .ja = .offen ∧ erteilungErgebnis .ja .ja .nein = .ja ∧
+    erteilungErgebnis .nein .ja .ja = .nein := by
+  decide
+
+/-- § 2 Abs 4: Vor Erteilung der Bewilligung darf eine Sammlung nicht öffentlich angekündigt werden. -/
+def ankuendigungZulaessig (s : Sammlung) (angekuendigt : Bool) : Bool :=
+  !angekuendigt || !s.oeffentlich || s.ausgenommen || s.bewilligt
+
+/-- Befund `ankuendigung_vor_bewilligung_verboten`. -/
+theorem ankuendigung_vor_bewilligung_verboten (s : Sammlung) (h1 : s.oeffentlich = true) (h2 : s.ausgenommen = false)
+    (h3 : s.bewilligt = false) : ankuendigungZulaessig s true = false := by
+  simp [ankuendigungZulaessig, h1, h2, h3]
+
+example : ankuendigungZulaessig ⟨true, false, false, .haus, true⟩ true = false ∧
+    ankuendigungZulaessig ⟨true, true, false, .haus, true⟩ true = true := by
   decide
 
 /-- § 8 Abs 1: Geldstrafe bis zu 2 100 Euro, in ganzen Cent (Stand RIS 22. Dezember 2026). -/

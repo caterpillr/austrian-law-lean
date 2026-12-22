@@ -42,6 +42,10 @@ Im RIS ist zu „Sammlungsgesetz“ (Landesrecht Vorarlberg) kein Treffer in Rec
 Lvwg und Vfgh verzeichnet (Abfrage am 22. Dezember 2026). Der Name „Sammlungsgesetz“ ist allgemein; die Abfrage ist nicht
 gesondert nach dem Land gefiltert.
 
+Nachsuche am 22. Dezember 2026 (Suchwort ‚Sammlungsgesetz‘, nur Rechtssätze): Justiz ohne Treffer; VfGH 4. 10. 1967, G 5, 6/67
+(ECLI:AT:VFGH:1967:G5.1967), und VwGH 28. 11. 1967, 1411/66 (ECLI:AT:VWGH:1967:1966001411.X01), betreffen das niederösterreichische
+Sammlungsgesetz 1951 (Kompetenz beim Aufruf zum Warenkauf), keines der hier modellierten Gesetze. Entscheidungstexte nicht durchsucht.
+
 ## Befunde
 
 * `ohne_bewilligung_verboten`: Eine öffentliche Sammlung ohne Bewilligung und ohne Ausnahme nach § 3 ist verboten (§ 1 Abs 1, § 9 Abs 1 lit a).
@@ -50,7 +54,8 @@ gesondert nach dem Land gefiltert.
 * `erteilung_nur_bei_allen_ja`: Die Erteilung ist eine Kann-Vorschrift („kann erteilt werden, wenn“). `ja` im Modell heißt nur, dass
   alle drei Voraussetzungen bejaht sind; eine Pflicht zur Erteilung entsteht daraus nicht. Die Befugnis, trotz erfüllter
   Voraussetzungen nicht zu erteilen, ist nicht ausgerechnet.
-* `ankuendigung_vor_bewilligung_verboten`: Vor der Bewilligung ist die öffentliche Ankündigung unzulässig (§ 4 Abs 2).
+* `ankuendigung_vor_bewilligung_verboten`: Vor der Bewilligung ist die öffentliche Ankündigung einer bewilligungspflichtigen
+  Sammlung unzulässig (§ 4 Abs 2).
 * `mindestalter_vierzehn`: Die Bewilligung hat die Vorgabe „mindestens das 14. Lebensjahr vollendet“ zu enthalten (§ 5 Abs 2 lit c).
   Die Funktion bildet nur den Vergleich der Altersjahre ab; was ein Sammler unter vierzehn ohne Bewilligung darf, ist nicht geregelt.
 
@@ -59,7 +64,7 @@ gesondert nach dem Land gefiltert.
 * § 2 lit a und b im Einzelnen (Begriffe „Verpflichtung“, „unmittelbare Einwirkung“): als Tatsache „öffentlich“ zusammengefasst.
 * § 3 Abs 1 lit a bis h im Einzelnen (lit e Betriebe, lit f Hausbewohner, lit h Spenden für öffentliche Veranstaltungen): als Tatsache
   „ausgenommen“ zusammengefasst; der Wortlaut des lit h ist im Modell nicht ausgewertet.
-* § 3 Abs 2 und § 4 Abs 3 (Ausnahmen im Einzelfall, Zuständigkeit): nicht modelliert.
+* § 3 Abs 2 (die Bestimmungen über das Betteln bleiben unberührt): nicht modelliert.
 * § 5 Abs 1 bis 4 (Zuständigkeit Bürgermeister oder Landesregierung, Ausweise, Verständigungen, Auflagen): nicht modelliert.
 * § 6 (Rechenschaft), § 7 (Einsicht, Verwaltung durch Verwalter) und § 8 (eigener Wirkungsbereich): nicht modelliert.
 * § 9 Abs 1 lit b bis d, Abs 3 (Versuch), Abs 4 Satz 2 (Geldstrafe an Stelle des Verfalls): nicht modelliert.
@@ -131,6 +136,20 @@ def Erteilung.ergebnis (e : Erteilung) : Wertung :=
 /-- Befund `erteilung_nur_bei_allen_ja`: Eine verneinte Voraussetzung ergibt `nein`; offene bleiben offen. -/
 theorem erteilung_nur_bei_allen_ja : (Erteilung.mk .nein .ja .ja).ergebnis = .nein ∧
     (Erteilung.mk .ja .offen .ja).ergebnis = .offen ∧ (Erteilung.mk .ja .ja .ja).ergebnis = .ja := by
+  decide
+
+/-- § 4 Abs 2: Vor Erteilung der Bewilligung ist die öffentliche Ankündigung unzulässig. Für nicht bewilligungspflichtige
+    Sammlungen gilt das nicht. -/
+def ankuendigungZulaessig (s : Sammlung) (angekuendigt : Bool) : Bool :=
+  !angekuendigt || !bewilligungspflichtig s || s.bewilligt
+
+/-- Befund `ankuendigung_vor_bewilligung_verboten`. -/
+theorem ankuendigung_vor_bewilligung_verboten (s : Sammlung) (h : bewilligungspflichtig s = true) (hb : s.bewilligt = false) :
+    ankuendigungZulaessig s true = false := by
+  simp [ankuendigungZulaessig, h, hb]
+
+example : ankuendigungZulaessig ⟨true, false, true, false, false⟩ true = false ∧
+    ankuendigungZulaessig ⟨true, true, true, false, false⟩ true = true := by
   decide
 
 /-- § 5 Abs 2 lit c: Die Bewilligung muss die Vorgabe „mindestens das 14. Lebensjahr vollendet“ enthalten. Vollendete Jahre

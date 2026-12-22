@@ -43,12 +43,19 @@ Zitate (wörtlich, mit […] gekürzt):
 Im RIS ist zu „Sammlungsgesetz 1977“ kein Treffer in Rechtssätzen oder Entscheidungstexten der Gerichte Vwgh, Lvwg und Vfgh
 verzeichnet (Abfrage am 22. Dezember 2026). Der Name ist allgemein; die Abfrage erfasst nur Treffer mit diesem Gesetzesnamen.
 
+Nachsuche am 22. Dezember 2026 (Suchwort ‚Sammlungsgesetz‘, nur Rechtssätze): Justiz ohne Treffer; VfGH 4. 10. 1967, G 5, 6/67
+(ECLI:AT:VFGH:1967:G5.1967), und VwGH 28. 11. 1967, 1411/66 (ECLI:AT:VWGH:1967:1966001411.X01), betreffen das niederösterreichische
+Sammlungsgesetz 1951 (Kompetenz beim Aufruf zum Warenkauf), keines der hier modellierten Gesetze. Entscheidungstexte nicht durchsucht.
+
 ## Befunde
 
 * `ankuendigung_verboten_vor_rechtskraft`: Die Ankündigung vor Rechtskraft ist verboten (§ 2 Abs 2 lit a); das trifft die Handlung, nicht die später bewilligte Sammlung.
 * `warenhinweis_nur_mit_vollem_erloes`: Ein Hinweis beim Warenverkauf auf einen gemeinnützigen Zweck ist nur zulässig, wenn der gesamte
-  Erlös nach Abzug der Kosten dem Zweck zufließt (§ 2 Abs 2 lit b). Das ist eine Tatsache, keine Wertung.
-* `dienststelle_auch_bewilligt_nein`: Das Aufsuchen von Dienststellen und Schulen zur Durchführung ist verboten, auch mit Bewilligung und auch bei Ausnahme (§ 6 gilt für jede Sammlung).
+  Erlös nach Abzug der Kosten dem Zweck zufließt (§ 2 Abs 2 lit b); ohne Hinweis greift das Verbot nicht.
+* `dienststelle_auch_bewilligt_nein`: Das Aufsuchen von Dienststellen, Anstalten und Schulen zur Durchführung ist auch mit
+  Bewilligung verboten (§ 6).
+* `dienststelle_ausgenommen_offen`: Ob § 6 auch Sammlungen erfasst, die § 3 ausnimmt (etwa unter den Angehörigen der Dienststelle,
+  die sie nicht „aufsuchen“), sagt der Text nicht ausdrücklich. § 3 befreit nur von der Bewilligung. Das Modell lässt es offen.
 * `verspaetet_offen_nicht_ja`: Ein Ansuchen, das nicht rechtzeitig eingelangt ist, führt nicht zu „ja“. Der Text ordnet dafür keine
   Rechtsfolge an (§ 4 Abs 1 enthält keine Versagung), deshalb ist das Ergebnis offen, außer bei feststehender Versagung nach § 4 Abs 4.
   Schweigen des Textes ist kein „nein“.
@@ -58,12 +65,13 @@ verzeichnet (Abfrage am 22. Dezember 2026). Der Name ist allgemein; die Abfrage 
 
 * § 4 Abs 1 Zwei-Monats-Frist: die Zählweise („zwei Monate vor dem beabsichtigten Beginn“, Monatsende, Wochenende, Feiertag) ist im Modell
   nicht gerechnet; die Frist ist als Tatsache `fristEingehalten` eingesetzt. Wer die Frist rechnet, nutzt `Grundlagen/Fristende`.
-* § 2 Abs 2 lit a und b als Verbot außerhalb der Bewilligung: nur als Tatsache.
-* § 3 Abs 1 lit b bis g im Einzelnen: als Tatsache „ausgenommen“ zusammengefasst.
+* § 2 Abs 2 lit a und b: eigene Funktionen für die Handlungen, nicht Teil von `verbotFrei`.
+* § 3 lit a bis i im Einzelnen: als Tatsache „ausgenommen“ zusammengefasst.
 * § 4 Abs 3 und 5 (Auflagen, Festsetzungen im Bescheid): nicht modelliert.
 * § 5 (Behörden und Verständigungen) und § 7 bis § 9 (Überwachung, Widerruf, Gemeinde, Bundespolizei): nicht modelliert.
 * § 10 Abs 2 (unwahre Angaben, Irreführung), Abs 4 (Verfall) und Abs 5 (Verwendung der Geldstrafen): nicht modelliert.
-* § 11 Übergangsbestimmungen (nur die §§ 6, 7 und 9 für bereits bewilligte Sammlungen): nicht modelliert.
+* § 11 Übergangsbestimmungen (für beim Inkrafttreten am 1. Oktober 1977 schon bewilligte Sammlungen gelten nur die §§ 6, 7 und 9)
+  und § 12 (Inkrafttreten): nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -76,20 +84,22 @@ open AustrianLawLean.Grundlagen.Wertung
 
 /-- Tatsachen über eine Sammlung. Pflichtfelder, ohne Voreinstellung. -/
 structure Sammlung where
-  /-- Aufforderung an eine Mehrzahl von Personen (§ 1 Abs 1), an öffentlichen Orten oder von Haus zu Haus -/
+  /-- Sammlung nach § 1 Abs 1: Aufforderung an eine Mehrzahl von Personen an einem öffentlichen Ort oder von Haus zu Haus zu
+      unentgeltlichen, freiwilligen Leistungen für gemeinnützige oder mildtätige Zwecke -/
   oeffentlich : Bool
   /-- Ausnahme nach § 3 (Bund, Land, Gemeinde, Schule, Kirche, Vereine, Betriebe, Hausbewohner, schriftliche Aufrufe) -/
   ausgenommen : Bool
   /-- Sammlungsbewilligung liegt in Rechtskraft vor -/
   bewilligt : Bool
-  /-- Sammlung in einer Dienststelle, Anstalt oder Schule (§ 6) -/
+  /-- zur Durchführung wird eine Dienststelle, Anstalt oder Schule aufgesucht bzw. dort gesammelt (§ 6) -/
   dienststelle : Bool
   /-- öffentlich angekündigt, bevor die Bewilligung in Rechtskraft erwachsen ist (§ 2 Abs 2 lit a) -/
   vorRechtskraftAngekuendigt : Bool
 
-/-- Verbotsfreiheit einer Sammlung nach (`ja`: dieses Gesetz steht nicht entgegen, `nein`: verboten) nach § 2, § 3 und § 6. Verbote der § 2 Abs 2 und § 6 gelten auch bei Bewilligung. -/
+/-- Verbotsfreiheit einer Sammlung (`ja`: § 2 Abs 1, § 3 und § 6 stehen nicht entgegen, `nein`: verboten). § 6 gilt auch bei
+    Bewilligung; ob er ausgenommene oder nicht unter § 1 fallende Sammlungen erfasst, bleibt offen. -/
 def verbotFrei (s : Sammlung) : Wertung :=
-  if s.dienststelle then .nein
+  if s.dienststelle then (if !s.oeffentlich || s.ausgenommen then .offen else .nein)
   else if !s.oeffentlich || s.ausgenommen then .ja
   else if s.bewilligt then .ja
   else .nein
@@ -104,11 +114,19 @@ theorem ankuendigung_verboten_vor_rechtskraft (s : Sammlung) (h1 : s.oeffentlich
     (h4 : s.vorRechtskraftAngekuendigt = true) : ankuendigungVerboten s = true := by
   simp [ankuendigungVerboten, h1, h2, h4]
 
-/-- Befund `dienststelle_auch_bewilligt_nein`: Das Aufsuchen von Dienststellen zur Durchführung ist verboten, auch mit Bewilligung
-    und auch bei Ausnahme (§ 6 gilt für jede Sammlung). -/
-theorem dienststelle_auch_bewilligt_nein (s : Sammlung) (h3 : s.dienststelle = true) :
-    verbotFrei { s with bewilligt := true } = .nein := by
-  simp [verbotFrei, h3]
+/-- Befund `dienststelle_auch_bewilligt_nein`: Das Aufsuchen von Dienststellen zur Durchführung einer bewilligungspflichtigen
+    Sammlung ist auch mit Bewilligung verboten. -/
+theorem dienststelle_auch_bewilligt_nein (s : Sammlung) (h1 : s.oeffentlich = true) (h2 : s.ausgenommen = false)
+    (h3 : s.dienststelle = true) : verbotFrei { s with bewilligt := true } = .nein := by
+  simp [verbotFrei, h1, h2, h3]
+
+/-- Befund `dienststelle_ausgenommen_offen`: Für eine nach § 3 ausgenommene Sammlung in einer Dienststelle oder Schule ist das
+    Ergebnis offen. -/
+theorem dienststelle_ausgenommen_offen (s : Sammlung) (h1 : s.ausgenommen = true) (h2 : s.dienststelle = true) :
+    verbotFrei s = .offen := by
+  simp [verbotFrei, h1, h2]
+
+example : verbotFrei ⟨true, true, false, true, false⟩ = .offen := dienststelle_ausgenommen_offen _ rfl rfl
 
 /-- Befund: eine nicht öffentliche oder ausgenommene Sammlung braucht keine Bewilligung (§ 2 Abs 1, § 3), sofern sie nicht in einer
     Dienststelle stattfindet (§ 6). -/
@@ -120,11 +138,13 @@ theorem ohne_bewilligung_nein (s : Sammlung) (h1 : s.oeffentlich = true) (h2 : s
     (h3 : s.dienststelle = false) (h5 : s.bewilligt = false) :
     verbotFrei s = .nein := by
   simp [verbotFrei, h1, h2, h3, h5]
-/-- § 2 Abs 2 lit b: Warenverkauf mit Hinweis auf einen gemeinnützigen Zweck ist nur zulässig, wenn der gesamte Erlös nach Abzug der
-    Kosten dem Zweck zufließt. Tatsache: `gesamterErloes`. -/
-def warenhinweisZulaessig (gesamterErloes : Bool) : Bool := gesamterErloes
+/-- § 2 Abs 2 lit b: beim Vertrieb von Waren auf einen gemeinnützigen oder mildtätigen Zweck hinzuweisen, ist verboten, es sei
+    denn, der gesamte nach Abzug der Kosten verbleibende Erlös wird diesem Zweck zugeführt. -/
+def warenhinweisZulaessig (hinweis gesamterErloes : Bool) : Bool := !hinweis || gesamterErloes
 
-theorem warenhinweis_nur_mit_vollem_erloes : warenhinweisZulaessig false = false ∧ warenhinweisZulaessig true = true := by
+/-- Befund `warenhinweis_nur_mit_vollem_erloes`. -/
+theorem warenhinweis_nur_mit_vollem_erloes : warenhinweisZulaessig true false = false ∧ warenhinweisZulaessig true true = true ∧
+    warenhinweisZulaessig false false = true := by
   decide
 
 /-- § 4 Abs 2: die vier Voraussetzungen der Erteilung. Die Zweckbestimmung (lit a, Teil ‚gemeinnützig oder mildtätig‘) ist eine
@@ -138,23 +158,32 @@ structure Erteilung where
   gewaehrleistung : Wertung := .offen
   /-- lit c, Rücksichten auf Ansehen, Fremdenverkehr, Leistungsfähigkeit (Wertung) -/
   ruecksichten : Wertung := .offen
-  /-- lit d, angemessene Entlohnung (Wertung) -/
+  /-- lit d: ist eine Entlohnung vorgesehen? (Tatsache) -/
+  entlohnungVorgesehen : Bool
+  /-- lit d: die vorgesehene Entlohnung steht in angemessenem Verhältnis (Wertung) -/
   entlohnung : Wertung := .offen
 
 /-- § 4 Abs 2 und Abs 4: `nein` bei fehlender Zweckbestimmung oder bei einer verneinten Wertung; sonst folgt das Ergebnis der
     Wertungen. -/
 def Erteilung.ergebnis (e : Erteilung) : Wertung :=
   if !e.zweck then .nein
-  else Wertung.und e.interesse (Wertung.und e.gewaehrleistung (Wertung.und e.ruecksichten e.entlohnung))
+  else Wertung.und e.interesse (Wertung.und e.gewaehrleistung
+    (Wertung.und e.ruecksichten (if e.entlohnungVorgesehen then e.entlohnung else .ja)))
 
 /-- Befund `erteilung_eine_verneinung_nein`: Eine verneinte Voraussetzung führt zu `nein` (§ 4 Abs 4). -/
-theorem erteilung_eine_verneinung_nein : (Erteilung.mk true .nein .offen .offen .offen).ergebnis = .nein ∧
-    (Erteilung.mk false .ja .ja .ja .ja).ergebnis = .nein := by
+theorem erteilung_eine_verneinung_nein : (Erteilung.mk true .nein .offen .offen false .offen).ergebnis = .nein ∧
+    (Erteilung.mk false .ja .ja .ja false .ja).ergebnis = .nein ∧
+    (Erteilung.mk true .ja .ja .ja true .nein).ergebnis = .nein := by
   decide
 
 /-- Befund: ohne Entscheidung der Wertungen bleibt die Erteilung offen. -/
-theorem erteilung_ohne_entscheidung_offen : (Erteilung.mk true .offen .offen .offen .offen).ergebnis = .offen := by
+theorem erteilung_ohne_entscheidung_offen : (Erteilung.mk true .offen .offen .offen true .offen).ergebnis = .offen := by
   decide
+
+/-- Befund `ohne_entlohnung_zaehlt_lit_d_nicht`: Ist keine Entlohnung vorgesehen, hindert die offene oder verneinte Wertung zur
+    Angemessenheit nicht (§ 4 Abs 2 lit d „falls eine solche vorgesehen ist“). -/
+theorem ohne_entlohnung_zaehlt_lit_d_nicht (w : Wertung) : (Erteilung.mk true .ja .ja .ja false w).ergebnis = .ja := by
+  cases w <;> decide
 
 /-- § 4 Abs 1: Der Antrag muss spätestens zwei Monate vor Beginn eingelangt sein. Die Zählweise ist nicht modelliert; die Tatsache
     `fristEingehalten` ist Eingabe. Ein verspäteter Antrag ist nie `ja`: der Text ordnet keine Versagung an, daher `offen`, außer
@@ -165,7 +194,7 @@ def antragsErgebnis (fristEingehalten : Bool) (e : Erteilung) : Wertung :=
   else .offen
 
 /-- Befund `verspaetet_offen_nicht_ja`: Ein verspäteter Antrag mit vollständig bejahten Wertungen bleibt offen. -/
-theorem verspaetet_offen_nicht_ja : antragsErgebnis false (Erteilung.mk true .ja .ja .ja .ja) = .offen := by
+theorem verspaetet_offen_nicht_ja : antragsErgebnis false (Erteilung.mk true .ja .ja .ja true .ja) = .offen := by
   decide
 
 /-- § 10 Abs 1: Geldstrafe bis zu 730 Euro, in ganzen Cent (Stand RIS 22. Dezember 2026). -/
