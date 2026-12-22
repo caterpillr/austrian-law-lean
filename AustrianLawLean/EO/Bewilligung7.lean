@@ -234,7 +234,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 7 (514 Treffer), § 8 (42 T
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **Am Fälligkeitstag selbst (§ 7 Abs 2 Satz 1):** Ob die Fälligkeit am Fälligkeitstag schon ‚eingetreten‘ ist oder erst mit seinem Ablauf, sagt der Text nicht: `offen` (`faelligkeitEingetreten7`). Am letzten Tag der Leistungsfrist ist sie nicht abgelaufen (`ausgeschlossen`).
-* **Freie Tage (§ 7 Abs 2 Satz 1):** Ob sich ein Fälligkeitstag oder das Ende einer Leistungsfrist an einem Samstag, Sonntag oder Feiertag verschiebt, sagt § 7 nicht. Das Modell rechnet die Leistungsfrist als materielle Frist (Belege in `Fristart78`). OGH 7 Ob 157/07z entscheidet das nicht: Er nennt die Leistungsfrist des § 409 ZPO nur als Beispiel zu einer Frage, die er offen lässt, und verweist auf zwei Ansichten der Lehre (materiell-rechtlich, oder materiell-rechtlich und prozessual zugleich). Ihr Ende rückt nach § 903 Satz 3 ABGB mit Art 5 EuFrÜb, am Karfreitag bleibt das offen (`Regel.zivilrecht`). Der vereinbarte Fälligkeitstag bleibt im offenen Rahmen bis § 903 ABGB (`rahmen7`), weil die Vereinbarung anderes bestimmen kann. Bekannter Widerspruch: § 7 Abs 2 Satz 1 erfasst Urteile und andere Exekutionstitel gemeinsam, für Urteile mit Frist nach § 409 ZPO rechnet `ZPO.Urteilsinhalt404.leistungsfristEndeOffen` aber derzeit noch nach § 126 ZPO. Der Unterschied zeigt sich nur bei einem Ende am Karfreitag; die Angleichung ist offen (Issue #1176).
+* **Freie Tage (§ 7 Abs 2 Satz 1):** Ob sich ein Fälligkeitstag oder das Ende einer Leistungsfrist an einem Samstag, Sonntag oder Feiertag verschiebt, sagt § 7 nicht. Das Modell rechnet die Leistungsfrist als materielle Frist (Belege in `Fristart78`). OGH 7 Ob 157/07z entscheidet das nicht: Er nennt die Leistungsfrist des § 409 ZPO nur als Beispiel zu einer Frage, die er offen lässt, und verweist auf zwei Ansichten der Lehre (materiell-rechtlich, oder materiell-rechtlich und prozessual zugleich). Ihr Ende rückt nach § 903 Satz 3 ABGB mit Art 5 EuFrÜb, am Karfreitag bleibt das offen (`Regel.zivilrecht`). Der vereinbarte Fälligkeitstag bleibt im offenen Rahmen bis § 903 ABGB (`rahmen7`), weil die Vereinbarung anderes bestimmen kann. Für Urteile mit Frist nach § 409 ZPO rechnet `ZPO.Urteilsinhalt404.leistungsfristEndeOffen` ebenso (`zeitpunkt7_409_wie_frist`); die Gegenlesart nach § 126 Abs 2 ZPO steht dort.
 * **Genau 10 % (§ 8 Abs 3 Satz 3):** ‚nicht übersteigen‘: eine Änderung um genau 10 % bleibt unberücksichtigt (`anspruch8_schwelle`).
 * **Gewünschte Leistung nicht angegeben (§ 12 Abs 1 Satz 2):** Ordnungsvorschrift ohne Rechtsfolge im Text (‚nicht geregelt‘, `wahlschuld12`).
 * **‚solange‘ (§ 12 Abs 2) und ‚sobald‘ (§ 13):** als Grenze und frühester Zeitpunkt gelesen (siehe Annahmen).
@@ -244,7 +244,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 7 (514 Treffer), § 8 (42 T
 Das Modul `Bewilligung7` bildet §§ 7, 8, 8a, 9, 10, 12, 13, 14 und 15 in Definitionen und Sätzen ab; alle Sätze sind vollständig bewiesen.
 
 * **Fristende am Feiertag (`zeitpunkt7_feiertag`, `faelligkeit7_beispiele`):** Leistungsfrist bis Dienstag, 8. 12. 2026: Bewilligung am 8. und 9. 12. `ausgeschlossen`, ab 10. 12. ‚nicht geregelt‘; Ende am Freitag, 25. 12.: Frist bis Montag, 28. 12. Fällig am Sonntag, 6. 12.: am 6. und 7. 12. `offen`. Eine Bewilligung vor Beginn der Frist ist zu früh.
-* **Abgleich mit `ZPO.Urteilsinhalt404` (`zeitpunkt7_409`):** Leistungsfrist von 14 Tagen ab Wirksamkeit am 24. 11. 2026: die beiden Lesarten des § 409 ergeben den 7. oder den 9. 12.; die Bewilligung ist am 7. 12. `ausgeschlossen`, am 9. 12. `offen`, ab 10. 12. ‚nicht geregelt‘.
+* **Abgleich mit `ZPO.Urteilsinhalt404` (`zeitpunkt7_409`):** Leistungsfrist von 14 Tagen ab Wirksamkeit am 24. 11. 2026: die beiden Lesarten des § 409 ergeben den 7. oder den 9. 12.; die Bewilligung ist am 7. 12. `ausgeschlossen`, am 9. 12. `offen`, ab 10. 12. ‚nicht geregelt‘. Nach einem Rechtsmittel rechnet § 7 die Frist des § 409 für jeden Kalender wie jede andere Frist ab der Rechtskraft (`zeitpunkt7_409_wie_frist`).
 * **Abgleich mit `ZPO.Raeumungsfrist573` (`zeitpunkt7_wie_573`):** Für alle Fristenden und Tage schließt § 7 Abs 2 Satz 1 genau dort aus, wo § 573 Abs 3 ZPO ausschließt, und ist genau dort `offen`; wo § 573 die Bewilligung gibt, sagt § 7 nichts.
 * **Abgleich mit `UGB.Zahlungsverzug` (`zinsen8a_wie_456UGB`):** Ein Titel über Verzugszinsen von 9,2 Prozentpunkten über dem Basiszinssatz fällt für alle Basiszinssätze unter § 8a und ergibt denselben Zinssatz wie § 456 UGB.
 * **Lesarten eines Zinstitels (`zinsen8a_lesarten`, RS0130051):** ‚8 % über dem Basiszinssatz‘ bei 3 %: 11 % (Prozentpunkte, § 8a) oder 3,24 % (erhöhter Basiszinssatz, § 8a sagt nichts).
@@ -290,7 +290,7 @@ Nicht abgebildet sind die Verfahren über die Aufhebung der Bestätigung (Zwisch
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 7, 8, 8a, 9, 10, 12, 13, 14, 15 EO, OGH RS0001596, RS0000267, RS0001384, RS0001489, RS0000541, RS0000592 | `zeitpunkt7_feiertag`, `zeitpunkt7_wie_573`, `anspruch8_schwelle`, `zinsen8a_wie_456UGB`, `urteil10_sichten`, `gemeinde15_sichten`
+-- Modultabelle: §§ 7, 8, 8a, 9, 10, 12, 13, 14, 15 EO, OGH RS0001596, RS0000267, RS0001384, RS0001489, RS0000541, RS0000592 | `zeitpunkt7_feiertag`, `zeitpunkt7_409_wie_frist`, `zeitpunkt7_wie_573`, `anspruch8_schwelle`, `zinsen8a_wie_456UGB`, `urteil10_sichten`, `gemeinde15_sichten`
 
 namespace AustrianLawLean.EO.Bewilligung7
 
@@ -878,12 +878,17 @@ theorem faelligkeit7_beispiele :
     zeitpunkt7 kalender2026 (.faelligAm (kt 2026 12 6)) (kt 2026 12 8) = some .nichtGeregelt ∧
     zeitpunkt7 kalender2026 .sofort (kt 2026 12 8) = some .nichtGeregelt := by decide
 
-/-- **§ 7 Abs 2 mit § 409 ZPO:** Urteil wirksam am 24. 11. 2026, kein Rechtsmittel, 14 Tage: Die Frist endet nach den Lesarten des § 409 am 7. 12. (Wirksamkeitstag zählt mit) oder am 9. 12. (zählt nicht; Feiertag am 8. 12. nach § 126 ZPO verschoben): am 7. 12. `ausgeschlossen`, am 9. 12. `offen`, ab 10. 12. ‚nicht geregelt‘. Rechtskraft vor der Wirksamkeit: `none`. -/
+/-- **§ 7 Abs 2 mit § 409 ZPO:** Urteil wirksam am 24. 11. 2026, kein Rechtsmittel, 14 Tage: Die Frist endet nach den Lesarten des § 409 am 7. 12. (Wirksamkeitstag zählt mit) oder am 9. 12. (zählt nicht; rechnerisch am 8. 12., einem Feiertag): am 7. 12. `ausgeschlossen`, am 9. 12. `offen`, ab 10. 12. ‚nicht geregelt‘. Rechtskraft vor der Wirksamkeit: `none`. -/
 theorem zeitpunkt7_409 :
     zeitpunkt7 kalender2026 (.frist409 true (kt 2026 11 24) (kt 2026 11 24) 14) (kt 2026 12 7) = some .ausgeschlossen ∧
     zeitpunkt7 kalender2026 (.frist409 true (kt 2026 11 24) (kt 2026 11 24) 14) (kt 2026 12 9) = some .offen ∧
     zeitpunkt7 kalender2026 (.frist409 true (kt 2026 11 24) (kt 2026 11 24) 14) (kt 2026 12 10) = some .nichtGeregelt ∧
     zeitpunkt7 kalender2026 (.frist409 false (kt 2026 11 24) (kt 2026 11 20) 14) (kt 2026 12 10) = none := by decide
+
+/-- **§ 7 Abs 2 mit § 409 ZPO, nach einem Rechtsmittel:** Die Leistungsfrist des Urteils rechnet wie jede andere Frist ab dem Tag der Rechtskraft (`Termin7.fristAb`), für jeden Kalender, jede Dauer und jeden Tag. § 7 Abs 2 Satz 1 behandelt Urteile und andere Exekutionstitel damit gleich. -/
+theorem zeitpunkt7_409_wie_frist (k : Fristkalender) (w r tag : KalenderTag) (n : Nat) (h : ¬ r.val.toTag < w.val.toTag) :
+    zeitpunkt7 k (.frist409 false w r n) tag = zeitpunkt7 k (.fristAb r n) tag := by
+  simp only [zeitpunkt7, eingetreten7, ite_eq_right h, ZPO.Urteilsinhalt404.leistungsfristEndeOffen_rechtsmittel]
 
 /-- **Abgleich mit `ZPO.Raeumungsfrist573` (für alle Fristenden und Tage):** Bei rechtskräftigem Titel ist die Bewilligung nach § 7 Abs 2 Satz 1 genau dann `ausgeschlossen` oder `offen`, wenn sie es nach § 573 Abs 3 ZPO ist; wo § 573 sie gibt (`besteht`), sagt § 7 nichts. -/
 theorem zeitpunkt7_wie_573 (e : Ende) (tag : Tag) :

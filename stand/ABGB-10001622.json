@@ -240,6 +240,7 @@
         "AustrianLawLean/ABGB/VerjaehrungHemmung.lean",
         "AustrianLawLean/AStG/Verfahren.lean",
         "AustrianLawLean/BauRG/Bestellung.lean",
+        "AustrianLawLean/BgldLBG/Fristen.lean",
         "AustrianLawLean/EAVG/Vorlage.lean",
         "AustrianLawLean/EO/Fristart78.lean",
         "AustrianLawLean/Faelle/BewerbungBetriebBeendigung.lean",
@@ -251,12 +252,14 @@
         "AustrianLawLean/GlBG/Fristen.lean",
         "AustrianLawLean/Grundlagen/Lebensalter.lean",
         "AustrianLawLean/MedienG/Gegendarstellung.lean",
+        "AustrianLawLean/OoeLBG/Fristen.lean",
+        "AustrianLawLean/StmkLBG/Fristen.lean",
         "AustrianLawLean/UmgrStG/Gesellschaftsrecht.lean",
         "AustrianLawLean/VerG/Mitgliedschaft.lean",
-        "AustrianLawLean/ZustG/Uebersendung.lean",
-        "AustrianLawLean/StmkLBG/Fristen.lean",
-        "AustrianLawLean/OoeLBG/Fristen.lean",
-        "AustrianLawLean/BgldLBG/Fristen.lean"
+        "AustrianLawLean/ZPO/Bestandverfahren568.lean",
+        "AustrianLawLean/ZPO/Raeumungsfrist573.lean",
+        "AustrianLawLean/ZPO/Urteilsinhalt404.lean",
+        "AustrianLawLean/ZustG/Uebersendung.lean"
       ]
     },
     {
