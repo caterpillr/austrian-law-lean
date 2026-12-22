@@ -8381,7 +8381,430 @@
       "dateien": [
         "AustrianLawLean/EO/Uebergang502.lean"
       ],
-      "notiz": "Z 1 (§ 74b) modelliert; Z 2 (§ 474 Abs 1) zitiert, nicht modelliert"
+      "notiz": "Z 1 (§ 74b) und Z 2 (§ 474 Abs 1) modelliert in Uebergang502"
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "454",
+      "dokumentnummer": "NOR40233984",
+      "hash": "sha256:c54168d9798088fd977c1df6cefda6e6625eb698d02c30e09f0ecd8c11894faa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Vollzugsgebuehr454.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "455",
+      "dokumentnummer": "NOR40233985",
+      "hash": "sha256:5aff1a2c0c7745ab816cf2f9419fd14c836e9aafc03e683260f89a4a436c0ea9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Vollzugsgebuehr454.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "456",
+      "dokumentnummer": "NOR40233986",
+      "hash": "sha256:e8867988f51b46673a9eda1dcb31ad8c2f8bd5362b944a8a6f0d91357fc7dae2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Vollzugsgebuehr454.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "457",
+      "dokumentnummer": "NOR40256419",
+      "hash": "sha256:0afa39f20b6e48f03e04732dd6f6b93171b232dc6d89b000dd1039e043fd0d73",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Verguetung457.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "458",
+      "dokumentnummer": "NOR40233988",
+      "hash": "sha256:bcd314244ffda0af4d7da16d5ef0ea06765c92181b7e3f222d21123179dc8487",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Verguetung457.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "459",
+      "dokumentnummer": "NOR40256420",
+      "hash": "sha256:40293a73ed7a48003234176aeef94c69b6f1ad1006cd8d85f3d373401493d06c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Verguetung457.lean"
+      ],
+      "historisch": [
+        "NOR40233989"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "460",
+      "dokumentnummer": "NOR40233990",
+      "hash": "sha256:e7143386a6922d5ff3ab7ad37fe2e04a44f394aa671af1dbc4d001ce2078cf6c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Verguetung457.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "461",
+      "dokumentnummer": "NOR40256421",
+      "hash": "sha256:85fa4b3d206ff2b6f436e1b266e3b6ee6c7788c659250f4cc7490f274baf1f3a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Zahlung462.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "462",
+      "dokumentnummer": "NOR40256422",
+      "hash": "sha256:b178ecc508b0b05e09eb3e82654041f40aa035c72739823e67942f604bf697ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Zahlung462.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "463",
+      "dokumentnummer": "NOR40233993",
+      "hash": "sha256:f5d92435ba969a3dbe61fe551b482385c298e260c3ae1f844651fbaf343d64e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Zahlung462.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "464",
+      "dokumentnummer": "NOR40256423",
+      "hash": "sha256:8b65a1f941f2eff051d7b8f548bbc30ba8bc19910b88b79f872ee94833895989",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Handlungsverguetung464.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "465",
+      "dokumentnummer": "NOR40256424",
+      "hash": "sha256:dfad5b549e002d4b8a331b8448de842265194ba2155778b953fce6aa37de55be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Handlungsverguetung464.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "466",
+      "dokumentnummer": "NOR40256425",
+      "hash": "sha256:1b85ea5e4e88771ecf1ef4e8070c0aca6f445de72c30db8c97ac1ba9054f318a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Handlungsverguetung464.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "467",
+      "dokumentnummer": "NOR40256426",
+      "hash": "sha256:2b70d5b5eafbd30e5cdfb37b853c47a44e7d7eecc9b90db0cf0f1f761867c274",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Handlungsverguetung464.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "468",
+      "dokumentnummer": "NOR40256427",
+      "hash": "sha256:3547e9c9e7e01080cc49a64dcf61ba7767d0702db34bb2c73943d6ccc1fe7046",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Handlungsverguetung464.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "469",
+      "dokumentnummer": "NOR40256428",
+      "hash": "sha256:a8a63587d08f71e7704b217c92fd957d9506a70551ee4c35bd35d74d63f3db08",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Handlungsverguetung464.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "470",
+      "dokumentnummer": "NOR40256429",
+      "hash": "sha256:3fe9d4f4225f034970a79614d1a98110e8f4763dab201d81a79b923c93e48f33",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Handlungsverguetung464.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "471",
+      "dokumentnummer": "NOR40256430",
+      "hash": "sha256:002a2cf0e636670b8474549dcd85202856b5dae18f9d74bf3b93b8934895ec2b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Handlungsverguetung464.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "472",
+      "dokumentnummer": "NOR40256431",
+      "hash": "sha256:98eb8514f9e8abbe9cc7fbb859c49b29e55df595b591e000704ab23a8e7c14fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Handlungsverguetung464.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "473",
+      "dokumentnummer": "NOR40256432",
+      "hash": "sha256:4ff0a8b0d808065eba4b500cfc21a9c01ce251d1b2c8b9d0d4f57299d47708aa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Handlungsverguetung464.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "474",
+      "dokumentnummer": "NOR40279796",
+      "hash": "sha256:a8c13d0557ed47d009a62f612f8c1c20cb9fd88e412549f3ce74cffb05937a00",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Vollzugsgebiete474.lean"
+      ],
+      "historisch": [
+        "NOR40234004",
+        "NOR40256433"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "475",
+      "dokumentnummer": "NOR40234005",
+      "hash": "sha256:e124ba39e74098c7b8ae082a088e1089daf830f6c6325d80eb9bbbabd4c3524a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Vollzugsgebiete474.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "476",
+      "dokumentnummer": "NOR40234006",
+      "hash": "sha256:8237cb8d03cc1be78146d94c4eb77b7f42606f6619463822fd68a02eb23ffa5d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Vollzugsgebiete474.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "477",
+      "dokumentnummer": "NOR40234007",
+      "hash": "sha256:659689f5668fdebb61af828b8d4950ac282e06c90fad48af3eec78e7f6e23473",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Vollzugsgebiete474.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "478",
+      "dokumentnummer": "NOR40234008",
+      "hash": "sha256:5f202bf84eb53c126d66f4ede1f83f8009a13e004bd1e6f4244117ef33e6d752",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Vollzugsgebiete474.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "479",
+      "dokumentnummer": "NOR40234009",
+      "hash": "sha256:b3231220b39c37c7442bfc417074617c6ee4129ce45dfd75ac4169e2d9f129a0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Vollzugsgebiete474.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "480",
+      "dokumentnummer": "NOR40234010",
+      "hash": "sha256:5feb198799f5a073be177baff8cf5b72e84db277031f824b67056dc7df79c40d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Vollzugsgebiete474.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "481",
+      "dokumentnummer": "NOR40234011",
+      "hash": "sha256:a6a0caa6acc847f8e16fae8409efea1018b5472e9665683bdcb57cff597fe8e1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Vollzugsgebiete474.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "482",
+      "dokumentnummer": "NOR40234012",
+      "hash": "sha256:6ab172427530021ddebcec273e1037a13fe02a82b921d880d2c0c558467d4184",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Vollzugsgebiete474.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "483",
+      "dokumentnummer": "NOR40234013",
+      "hash": "sha256:1277fccc4a89389fb46ff548002984a9684be2c3828b54cf74e64f1d3f36c41c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Verguetung457.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "483a",
+      "dokumentnummer": "NOR40237143",
+      "hash": "sha256:c36ac478c4710300975cf657c526c6762456d21fa2ed5dfa287069c4ce196590",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Vollzugsgebiete474.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "505",
+      "dokumentnummer": "NOR40256434",
+      "hash": "sha256:0820ef82e182a9b1d88f979faffb2a1d5e0d09c87b14c93f4fed9e73f6c27dae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Zahlung462.lean"
+      ]
     }
   ],
   "judikatur": [
