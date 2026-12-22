@@ -77,7 +77,7 @@ Verwaltungsgerichtshof, „HG §59“ beim Verfassungsgerichtshof: jeweils 0 Tre
   nicht hinter sich oder mindestens 16 ECTS, so ist das Erlöschen „nein“, auch wenn offen ist, ob eine Behinderung
   nach § 3 BGStG vorliegt.
 * **Mehr Leistung hilft immer (`erloeschenMindest_monoton_ects`).**
-* **Aufgehobene Prüfung, kein Erlöschen (`z3_aufgehoben_kein_erloeschen`):** Wurde die negativ beurteilte letzte
+* **Aufgehobene Prüfung, kein Erlöschen (`z3_aufgehoben_kein_erloeschen`, ausgewiesen):** Wurde die negativ beurteilte letzte
   Wiederholung nach § 44 Abs 1 aufgehoben, tritt Z 3 nicht ein, und der Antrag darf vier Wochen nach der
   Bekanntgabe gestellt werden (`beispiel_aufhebungsfrist`).
 * **Die Meldung der Fortsetzung zählt erst mit dem Eingang der Beiträge

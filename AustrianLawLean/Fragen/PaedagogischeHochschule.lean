@@ -14,8 +14,8 @@ Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.Fragen.PaedagogischeHochschule
 
 open HG.Fristen in
-/-- **Frage:** Ich habe mich für ein Sommersemester 2027 an der Pädagogischen Hochschule für ein Bachelorstudium
-    bewerben wollen. Mein Ergebnis im Aufnahmeverfahren eines anderen Studiums habe ich erst am 3. Februar 2027
+/-- **Frage:** Ich möchte im Sommersemester 2027 ein Bachelorstudium an der Pädagogischen Hochschule
+    beginnen. Mein Ergebnis im Aufnahmeverfahren eines anderen Studiums habe ich erst am 3. Februar 2027
     bekommen (nicht bestanden). Darf ich am 10. Februar 2027 noch zugelassen werden? **Antwort:**
     Ja, und zwar bis längstens 31. März 2027: Die allgemeine Zulassungsfrist für Bachelorstudien
     endete am 5. Februar 2027, aber nach § 51 Abs 3 Z 1 HG darf die Zulassung bis längstens 31. März erfolgen, wenn

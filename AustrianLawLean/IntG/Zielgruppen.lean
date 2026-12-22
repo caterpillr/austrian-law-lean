@@ -2,11 +2,12 @@ import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Integrationsgesetz: Wer bekommt Deutsch- und Wertekurse, wer ist zur Mitwirkung verpflichtet (§§ 3 bis 6, 16a, 28 Abs 1 IntG)
+# Integrationsgesetz: Wer bekommt Deutsch- und Wertekurse, wer ist zur Mitwirkung verpflichtet (§§ 3 bis 6, 16a, 16c Abs 2, 28 Abs 1 IntG)
 
 Fassung: RIS, geltende Fassung am 13. Dezember 2026, CC BY 4.0. Integrationsgesetz (IntG, BGBl. I Nr. 68/2017,
 Gesetzesnummer 20009891): § 3 (`NOR40244535`), § 4 (`NOR40244536`), § 5 (`NOR40244537`), § 6 (`NOR40214329`),
 § 16a (`NOR40244544`), § 28 (`NOR40214347`). Alle Zitate im RIS gelesen.
+§ 16c und § 27 Abs 7 sind in der Gesamtfassung des RIS gelesen und unten nur sinngemäß wiedergegeben.
 
 Zitate:
 * **§ 3 IntG:** „Dieses Bundesgesetz regelt in den Bereichen Sprachförderung und Orientierung die Integration folgender
@@ -34,6 +35,9 @@ Zitate:
 * **§ 28 Abs 1 IntG:** „Auf Personen, denen der Status des Asylberechtigten gemäß § 3 AsylG 2005 oder subsidiär
   Schutzberechtigten gemäß § 8 AsylG 2005 vor dem 1. Jänner 2015 zuerkannt wurde, sind die §§ 4, 5 und 6 dieses Bundesgesetzes
   nicht anzuwenden.“
+* **§ 16c Abs 1 und 2 IntG** (sinngemäß): Abs 1 nennt Asylberechtigte, subsidiär Schutzberechtigte und Drittstaatsangehörige
+  (§ 3 Z 1 bis 3), die Sozialhilfe für Lebensunterhalt und Wohnbedarf in Anspruch nehmen; auf sie ist § 28 Abs 1 nach Abs 2 nicht
+  anzuwenden. In Kraft seit 1. Juni 2019 (§ 27 Abs 7); das Modell gilt für spätere Stichtage und prüft das Datum nicht (Annahme).
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -46,7 +50,7 @@ und gleichlautend **Ra 2025/10/0147**, 18. 3. 2026, `ECLI:AT:VWGH:2026:RA2025100
 * `ECLI:AT:VWGH:2023:RA2022100012.L01`: »§ 16c Abs. 1 IntG 2017 führt hinsichtlich der dort genannten Personengruppen während des aufrechten Bezugs von Leistungen der Sozialhilfe, die an die Bereitschaft zum Einsatz der eigenen Arbeitskraft geknüpft sind, eine Pflicht ‚zur vollständigen Teilnahme, zur gehörigen Mitwirkung und zum Abschluss eines Werte- und Orientierungskurses gemäß § 5 bzw. § 16a‘ IntG 2017 an, ohne - wie etwa § 6 Abs. 1 IntG 2017 - auf eine gleichlautende Verpflichtung in Ansehung der in § 4 IntG 2017 geregelten Deutschkurse Bezug zu nehmen.«
 * `ECLI:AT:VWGH:2023:RA2022100012.L01`: »Eine Frist zur Absolvierung dieser Prüfung sieht diese Bestimmung nicht vor.«
 
-Das Modell enthält § 16c nicht (siehe „Nicht modelliert“); der Rechtssatz stützt hier nur die Abgrenzung, dass § 6 Abs 1 die Teilnahmepflicht auch für die Deutschkurse nach § 4
+Die Pflichten nach § 16c Abs 1 enthält das Modell nicht (siehe ‚Nicht modelliert‘), wohl aber Abs 2 (`anwendbar4bis6`); der Rechtssatz stützt hier nur die Abgrenzung, dass § 6 Abs 1 die Teilnahmepflicht auch für die Deutschkurse nach § 4
 anordnet (`mitwirkungspflichtParagraph6`). Zu §§ 3 und 28 IntG wurde nicht eigens abgefragt (Stand der Suche: § 28 offen). Zu §§ 9 und 10 siehe `IntG.Vereinbarung`.
 
 ## Befunde
@@ -80,7 +84,7 @@ Keine eigene festgestellt (nur Wortlaut ohne Rechtssatz).
 * § 28 Abs 7: Für Personen mit Mindestsicherung oder Grundversorgung werden Deutschkurse nach § 4 Abs 1 nur bis zum Niveau A1 zur Verfügung
   gestellt; das Modell beantwortet nur, ob Deutschkurse zur Verfügung zu stellen sind, nicht bis zu welchem Niveau.
 * Ob aus der Pflicht der Bundesministerin, Kurse „zur Verfügung zu stellen“, ein Anspruch der Person folgt.
-* § 16c IntG (Pflichten der Personen nach § 3 bei Bezug von Sozialhilfe mit Arbeitsbereitschaft, B1-Integrationsprüfung; VwGH Ra 2022/10/0012, Ra 2025/10/0147).
+* § 16c Abs 1 IntG (Pflichten der Personen nach § 3 Z 1 bis 3 bei Bezug von Sozialhilfe mit Arbeitsbereitschaft, B1-Integrationsprüfung; VwGH Ra 2022/10/0012, Ra 2025/10/0147).
 * Die Anrechnung der Kurse als Maßnahme nach § 12 Abs 5 AlVG (§ 4 Abs 3, § 5 Abs 2, § 16a Abs 2) und die Sanktion bei
   Arbeitslosenversicherungsleistungen (§ 6 Abs 2 mit § 10 AlVG).
 * Ob jemand „Asylberechtigter“, „subsidiär Schutzberechtigte“, „rechtmäßig niedergelassen“ oder Vertriebener im Sinn des
@@ -92,7 +96,7 @@ Keine eigene festgestellt (nur Wortlaut ohne Rechtssatz).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 3 bis 6, 16a, 28 Abs 1 Integrationsgesetz | `vertriebene_nur_deutschkurs`, `drittstaat_wertekurs_nur_mit_sozialhilfe`, `alter_grenze_beidseitig`, `alter_bleibt`, `altfall_ohne_deutschkurs_und_pflicht`, `altfall_mit_sozialhilfe`, `ohne_statusdatum_offen`, `mitwirkung_setzt_erklaerung_voraus`
+-- Modultabelle: §§ 3 bis 6, 16a, 16c Abs 2, 28 Abs 1 Integrationsgesetz | `vertriebene_nur_deutschkurs`, `drittstaat_wertekurs_nur_mit_sozialhilfe`, `alter_grenze_beidseitig`, `alter_bleibt`, `altfall_ohne_deutschkurs_und_pflicht`, `altfall_mit_sozialhilfe`, `ohne_statusdatum_offen`, `mitwirkung_setzt_erklaerung_voraus`
 
 namespace AustrianLawLean.IntG.Zielgruppen
 
@@ -268,9 +272,9 @@ theorem alter_grenze_beidseitig :
     deutschkursParagraph4 beispielAsyl ⟨2005, 5, 31⟩ = .nein ∧ deutschkursParagraph4 beispielAsyl ⟨2005, 6, 1⟩ = .ja := by
   decide
 
-/-- **Satz (Altfälle, § 28 Abs 1, § 5 Abs 1a):** Beispielperson mit Status vom 31. 12. 2014: kein Deutschkurs, keine
-    Mitwirkungspflicht und keine Erklärung; der Werte- und Orientierungskurs nur wegen § 5 Abs 1a, wenn Sozialhilfe mit
-    Arbeitsbereitschaft bezogen wird. Mit Status vom 1. 1. 2015 (erster Tag der Anwendbarkeit) gelten Deutschkurs, Wertekurs, Mitwirkungspflicht (bei zumutbaren Kursen) und Erklärungspflicht. -/
+/-- **Satz (Altfälle, § 28 Abs 1):** Beispielperson mit Status vom 31. 12. 2014, die keine Sozialhilfe bezieht: kein
+    Deutschkurs, kein Werte- und Orientierungskurs, keine Mitwirkungspflicht und keine Erklärung (mit Sozialhilfe:
+    `altfall_mit_sozialhilfe`). Mit Status vom 1. 1. 2015 (erster Tag der Anwendbarkeit) gelten Deutschkurs, Wertekurs, Mitwirkungspflicht (bei zumutbaren Kursen) und Erklärungspflicht. -/
 theorem altfall_ohne_deutschkurs_und_pflicht :
     deutschkursParagraph4 beispielAltfall ⟨2026, 12, 13⟩ = .nein ∧ mitwirkungspflichtParagraph6 beispielAltfall ⟨2026, 12, 13⟩ .ja = .nein ∧
     erklaerungspflichtParagraph6 beispielAltfall = .nein ∧ wertekursParagraph5und16a beispielAltfall ⟨2026, 12, 13⟩ = .nein ∧

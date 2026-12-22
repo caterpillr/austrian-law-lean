@@ -26,8 +26,8 @@ Person C (geboren am 1. 6. 1996) ist als Vertriebene in Österreich aufenthaltsb
   nach dem ihr die Erfüllung nicht zugemutet werden kann, wäre sie ausgenommen (§ 9 Abs 5 Z 2); ohne Gutachten hilft die Behauptung nicht
   (`person_a_gutachten`). Ein Nachweis der Prüfung beendet den Verzug (`person_a_nachweis`).
 * **Person B (Altfall, § 28 Abs 1):** Weil sein Status vor dem 1. 1. 2015 zuerkannt wurde, sind die §§ 4 bis 6 nicht anzuwenden: kein Deutschkurs
-  nach § 4, keine Pflicht nach § 6. Ein Werte- und Orientierungskurs wäre ihm nur beim Bezug von Sozialhilfe mit Arbeitsbereitschaft zur
-  Verfügung zu stellen (§ 5 Abs 1a, `person_b_altfall`).
+  nach § 4, kein Wertekurs nach § 5, keine Pflicht nach § 6. Bezöge er Sozialhilfe, wäre § 28 Abs 1 auf ihn nicht anzuwenden (§ 16c Abs 2), und
+  die §§ 4 bis 6 gälten auch für ihn (`person_b_altfall`).
 * **Person C (Vertriebene):** § 4 nennt sie für Deutschkurse, § 5 nicht für Werte- und Orientierungskurse, § 6 nicht für die Pflicht
   (`person_c_deutschkurs_ohne_pflicht`).
 
@@ -99,12 +99,15 @@ theorem person_a_nachweis :
     { personA with nachweis := { nachweisKein with oeifNachweis := true } }.verzug ⟨2026, 12, 13⟩ = .nein := by
   decide +kernel
 
-/-- Teil 6: Person B (Altfall) hat keinen Deutschkurs, keine Pflichten nach den §§ 4 bis 6; mit Sozialhilfe und Arbeitsbereitschaft bekäme er den Werte- und
-    Orientierungskurs. -/
+/-- Teil 6: Person B (Altfall) hat keinen Deutschkurs, keinen Wertekurs und keine Pflichten nach den §§ 4 bis 6; mit Sozialhilfe
+    ist § 28 Abs 1 nicht anzuwenden (§ 16c Abs 2), dann gelten Deutschkurs, Wertekurs und (bei zumutbaren Kursen) die Mitwirkungspflicht. -/
 theorem person_b_altfall :
     deutschkursParagraph4 personB ⟨2026, 12, 13⟩ = .nein ∧ mitwirkungspflichtParagraph6 personB ⟨2026, 12, 13⟩ .ja = .nein ∧ erklaerungspflichtParagraph6 personB = .nein ∧
     wertekursParagraph5und16a personB ⟨2026, 12, 13⟩ = .nein ∧
-    wertekursParagraph5und16a { personB with sozialhilfeMitArbeitsbereitschaft := true } ⟨2026, 12, 13⟩ = .ja := by
+    wertekursParagraph5und16a { personB with sozialhilfeMitArbeitsbereitschaft := true } ⟨2026, 12, 13⟩ = .ja ∧
+    deutschkursParagraph4 { personB with sozialhilfe := true } ⟨2026, 12, 13⟩ = .ja ∧
+    wertekursParagraph5und16a { personB with sozialhilfe := true } ⟨2026, 12, 13⟩ = .ja ∧
+    mitwirkungspflichtParagraph6 { personB with sozialhilfe := true } ⟨2026, 12, 13⟩ .ja = .ja := by
   decide
 
 /-- Teil 7: Person C hat Deutschkurse, aber keinen Wertekurs nach § 5 und keine Pflicht. -/

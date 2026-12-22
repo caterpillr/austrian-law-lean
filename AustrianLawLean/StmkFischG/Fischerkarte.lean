@@ -441,7 +441,7 @@ def voraussetzungenAbs3 (erstmalig pruefungBestanden eignungNachgewiesen : Bool)
 /-- § 10 Z 2 („für die Dauer von bis zu 3 Jahren gerechnet ab Rechtskraft des Strafbescheides“): Steht der Grund der Z 2 am `stichtag` entgegen?
     `bestraft`: wiederholt rechtskräftig bestraft (Wertung); `rechtskraft`: Rechtskraft des letzten Strafbescheides (Lesart); `dauerMonate`: die von der
     Behörde bemessene Dauer, `none`, wenn nicht bekannt. Nach drei Jahren nie; innerhalb ohne bekannte Dauer höchstens `offen`. Der letzte Tag der
-    Dauer zählt noch mit (Lesart). Das Ergebnis ist die Eingabe `z2` von `verweigern`. -/
+    Dauer zählt noch mit (Lesart). Setzt voraus, dass der `stichtag` nicht vor der Rechtskraft liegt (nicht geprüft). Das Ergebnis ist die Eingabe `z2` von `verweigern`. -/
 def sperreZ2 (bestraft : Wertung) (rechtskraft stichtag : Datum) (dauerMonate : Option Nat) : Wertung :=
   match dauerMonate with
   | some d => Wertung.und bestraft (Wertung.ofBool (Datum.le stichtag (Datum.plusMonate rechtskraft (min d 36))))

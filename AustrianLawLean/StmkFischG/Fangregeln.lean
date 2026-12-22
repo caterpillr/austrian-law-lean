@@ -67,7 +67,7 @@ zitiert.
   16. 3. nicht, am 15. 9. nicht, am 16. 9. wieder geschont.
 * **Entnahme (`entnahme_kein_verbot_gdw`):** Nach der Verordnung ist die Entnahme genau dann nicht verboten, wenn das Tier nicht in
   der Schonzeit gefangen wurde und die Mindestfanglänge erreicht (für Arten mit Mindestfanglänge).
-* **Verfall muss ausgesprochen werden (`verfall_auszusprechen`):** § 26a
+* **Verfall muss ausgesprochen werden (Wortlaut, `verfallAuszusprechen` bildet ihn nur ab):** § 26a
   Abs 1 schreibt vor, dass die Behörde den Verfall ausspricht, wenn einer der drei Fälle vorliegt (Wortlaut „ist … auszusprechen“).
 
 ## Nicht modelliert
@@ -85,7 +85,7 @@ zitiert.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 12, 26, 26a Stmk. FischG 2000, Schonzeiten-Verordnung LGBl. Nr. 81/2000 | `entnahme_kein_verbot_gdw`, `schonzeit_grenzen`, `bachforelle_schonzeit_gdw`, `salmoniden_schonzeit_gleich`, `regenbogenforelle_schonzeit_nur_fruehjahr`, `verfall_auszusprechen`
+-- Modultabelle: §§ 12, 26, 26a Stmk. FischG 2000, Schonzeiten-Verordnung LGBl. Nr. 81/2000 | `entnahme_kein_verbot_gdw`, `schonzeit_grenzen`, `bachforelle_schonzeit_gdw`, `salmoniden_schonzeit_gleich`, `regenbogenforelle_schonzeit_nur_fruehjahr`
 
 namespace AustrianLawLean.StmkFischG.Fangregeln
 
@@ -259,8 +259,8 @@ theorem schonzeit_grenzen :
     geschont .bachforelle ⟨12, 31⟩ = true ∧ geschont .bachforelle ⟨1, 1⟩ = true := by
   decide
 
-/-- **Satz (Schonzeit über den Jahreswechsel):** Die Salmoniden-Schonzeit `16. 9.` bis `15. 3.` gilt für alle Tage im
-    Jahr genau dann, wenn der Tag bis 15. 3. oder ab 16. 9. liegt (für alle Tagesmarken). -/
+/-- **Satz (Schonzeit über den Jahreswechsel):** Die Salmoniden-Schonzeit `16. 9.` bis `15. 3.` gilt an einem
+    Tag genau dann, wenn er bis 15. 3. oder ab 16. 9. liegt (für alle Tagesmarken). -/
 theorem bachforelle_schonzeit_gdw (t : Tagesmarke) :
     geschont .bachforelle t = true ↔ t.zahl ≤ 315 ∨ 916 ≤ t.zahl := by
   have h1 : (⟨9, 16⟩ : Tagesmarke).zahl = 916 := rfl

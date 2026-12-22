@@ -67,7 +67,7 @@ eingegeben. `imStudium = true` kennzeichnet die nach Abs 4 anrechenbaren Zeiten,
 (7) Die Eignung der Praxis (§ 6 Abs 1, „geeignet“) wird nicht geprüft: In `praxis` stehen nur geeignete Zeiten.
 (8) `fachpraxisMonate` sind nach § 6 Abs 1 zählende, bereits verhältnismäßig angerechnete Monate aus `praxis`; diese
 Beziehung prüft das Modell nicht.
-(8) § 4 Abs 1 sagt, wem zu verleihen ist; für andere Personen gibt das Modell `offen`.
+(9) § 4 Abs 1 sagt, wem zu verleihen ist; für andere Personen gibt das Modell `offen`.
 
 ## Nicht modelliert
 
@@ -190,7 +190,8 @@ inductive Insolvenz where
   | mangelsVermoegen (am : Datum)
   deriving Repr
 
-/-- „Innerhalb der letzten drei Jahre“: vor dem dritten Jahrestag `ja`, am Jahrestag `offen`, danach `nein`. -/
+/-- „Innerhalb der letzten drei Jahre“: vor dem dritten Jahrestag `ja`, am Jahrestag `offen`, danach `nein`. Setzt voraus,
+    dass `am` nicht nach `heute` liegt (nicht geprüft). -/
 def innerhalbDreiJahre (am heute : Datum) : Grundlagen.Wertung.Wertung :=
   if Datum.lt heute (Datum.plusJahre am 3) then .ja
   else if Datum.le heute (Datum.plusJahre am 3) then .offen else .nein

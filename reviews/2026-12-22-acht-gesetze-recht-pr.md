@@ -116,7 +116,7 @@ antwortet `nichtBefugt`; `site/befunde.md` nennt als Ausnahme nur die Dienstleis
 
 | Fund | Erledigung |
 | --- | --- |
-| 1.1 IntG § 16c Abs 2 | Behoben: Eingabe `sozialhilfe`, `anwendbar4bis6` berücksichtigt den Bezug; Satz `altfall_mit_sozialhilfe` ersetzt den bisherigen Satz. |
+| 1.1 IntG § 16c Abs 2 | Behoben: Eingabe `sozialhilfe`, `anwendbar4bis6` berücksichtigt den Bezug; Satz `altfall_mit_sozialhilfe` ersetzt den bisherigen Satz. Bei der Schlussprüfung nachgezogen: Kopf, Modultabelle und der Fall `Faelle/Integrationspflicht.lean` nannten § 16c Abs 2 noch nicht; das Inkrafttreten (1. 6. 2019) ist als Annahme genannt. |
 | 1.2 Kärnten, Tatzeit | Behoben: Eingabe `tatNachNovelle`; laufendes Urteil wegen einer alten Tat ergibt `offen` (`ktn_alte_tat_offen`), Abschnitt „Übergang“. Ein Datum wird nicht gerechnet. |
 | 1.3 HG § 80 Abs 20 Z 6 | Behoben: Eingabe `zulassungAbWs2022` in `erloeschenStichtag`, Satz `vor_ws2022_kein_erloeschen`; Frage und Befund ergänzt. |
 | 2.1 IntG vor 1. 10. 2017 | Behoben: Verzug höchstens `offen` (`verzug_vor_2017_offen`). |
@@ -124,3 +124,5 @@ antwortet `nichtBefugt`; `site/befunde.md` nennt als Ausnahme nur die Dienstleis
 | 2.3 HG § 51 Abs 2 | Als Annahme im Kopf genannt, Funktion unverändert. |
 | 2.4 TÄG § 5 Abs 3 | Behoben: Eingabe `ausnahmeAbs3`, Ergebnis `nichtModelliert`. |
 | Klasse 3 | Fragen, „Zwei Wahlzahlen“, ZTG-Nummerierung und § 117 Abs 5, § 28a Abs 1 Stmk. FischG ergänzt. |
+
+Eine Schlussprüfung hat die Behebungen zu 1.1 bis 1.3, 2.1 und 2.4 gegen den Wortlaut in der Gesamtfassung gelesen und keinen Widerspruch gefunden.

@@ -73,7 +73,7 @@ Abgefragt am 13. 12. 2026 beim VwGH (`ris.py judikatur "IntG §23" --gericht Vwg
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 23 Integrationsgesetz, VwGH Ro 2019/22/0002, Ra 2023/01/0120 | `kein_verzug_kein_tatbestand`, `anrechnung_offen`, `verjaehrung_beginnt_mit_nachholung`, `dauerdelikt_beispiel`, `vom_fristende_verjaehrt`
+-- Modultabelle: § 23 Integrationsgesetz, VwGH Ro 2019/22/0002, Ra 2023/01/0120 | `kein_verzug_kein_tatbestand`, `anrechnung_offen`, `dauerdelikt_beispiel`, `vom_fristende_verjaehrt`
 
 namespace AustrianLawLean.IntG.Strafen
 

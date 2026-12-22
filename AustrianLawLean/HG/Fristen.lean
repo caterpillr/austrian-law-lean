@@ -52,7 +52,7 @@ jeweils 0 Treffer. Das Modell setzt nur den Wortlaut um.
   dem Ende der Nachfrist liegt nur dann ein benannter Ausnahmefall vor, wenn eine der drei Ziffern des Abs 3 erfüllt
   ist; sonst ist das Ergebnis „offen“, nicht „nein“, weil das Rektorat weitere Ausnahmefälle festlegen kann
   (`zulassungMoeglich_ohne_ausnahme_offen`). Erst nach dem Ende der Nachfrist samt Verschiebung auf den
-  nächsten Werktag steht „nein“ (`nach_nachfrist_nein`); an einem freien Stichtag bleibt es bis dahin „offen“. Das gilt
+  nächsten Werktag steht „nein“ (`nach_nachfrist_nein`, ausgewiesen); an einem freien Stichtag bleibt es bis dahin „offen“. Das gilt
   ohne abweichende Regelung des Rektorats für die allgemeine Zulassungsfrist nach § 51 Abs 2 (Annahme).
 
 ## Lesarten
@@ -78,7 +78,7 @@ jeweils 0 Treffer. Das Modell setzt nur den Wortlaut um.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 51, 55, 63a HG | `nachfrist_winter_acht_wochen`, `nachfrist_sommer_tage`, `erloeschen_folgetag_nachfrist`, `zulassungMoeglich_ohne_ausnahme_offen`, `nach_nachfrist_nein`
+-- Modultabelle: §§ 51, 55, 63a HG | `nachfrist_winter_acht_wochen`, `nachfrist_sommer_tage`, `erloeschen_folgetag_nachfrist`, `zulassungMoeglich_ohne_ausnahme_offen`
 
 namespace AustrianLawLean.HG.Fristen
 

@@ -25,7 +25,7 @@ die den Ausschluss dieser drei Länder auslegt. Die Modelle dieser Datei sind de
 * **‚Übersteigend‘ ist strikt (`unbedingt_grenze`, `bedingt_grenze`, `paragraph304_grenze`):** Eine unbedingte Strafe von genau
   sechs Monaten schließt nicht aus, eine von sechs Monaten und einem Tag schon; bei der bedingt nachgesehenen Strafe ist die
   Grenze ein Jahr, bei Verurteilungen wegen §§ 304 bis 307b StGB sechs Monate ohne Rücksicht auf die Nachsicht.
-* **Teilbedingte Strafen entscheidet der Wortlaut nicht (`teilbedingt_offen`, `teilbedingt_kurz`):** Die Sätze nennen nur
+* **Teilbedingte Strafen entscheidet der Wortlaut nicht (`teilbedingt_offen_gdw`, Beispiele `teilbedingt_offen`, `teilbedingt_kurz`):** Die Sätze nennen nur
   nicht bedingt und bedingt nachgesehene Strafen. Bis sechs Monate Gesamtdauer ist keine Grenze erreichbar (nein), wegen
   §§ 304 bis 307b StGB über sechs Monate greift Z 3 (ja), darüber hinaus ist das Ergebnis `offen`.
 * **Die Wirkung ist befristet (`beispiel_frist_beendet`):** Ein Urteil wirkt nur, solange der Ausschluss für dieses Urteil
@@ -55,7 +55,7 @@ und Kärnten § 18 Abs 1: nach § 22 Abs 1 NRWO).
 
 -/
 
--- Modultabelle: § 37 LTWO Salzburg, § 4 TLWO, § 39 K-LTWO: Ausschluss von der Wählbarkeit nach Verurteilung | `unbedingt_grenze`, `teilbedingt_offen`
+-- Modultabelle: § 37 LTWO Salzburg, § 4 TLWO, § 39 K-LTWO: Ausschluss von der Wählbarkeit nach Verurteilung | `unbedingt_grenze`, `teilbedingt_offen_gdw`
 
 namespace AustrianLawLean.LTWO
 
@@ -135,6 +135,15 @@ theorem teilbedingt_offen :
 
 /-- Teilbedingt bis sechs Monate: keine Grenze ist erreichbar. -/
 theorem teilbedingt_kurz : schliesstAus (strafe .teilbedingt 6) = .nein := by decide
+
+/-- **Satz (wann ein Urteil offen ist):** Ein einzelnes Urteil ist genau dann `offen`, wenn die Strafe teilbedingt ist, sechs
+Monate übersteigt und nicht wegen §§ 304 bis 307b StGB verhängt wurde. -/
+theorem teilbedingt_offen_gdw (v : Verurteilung) :
+    schliesstAus v = .offen ↔
+      v.nachsicht = .teilbedingt ∧ v.dauer.uebersteigt 6 = true ∧ v.korruption = false := by
+  obtain ⟨d, n, k⟩ := v
+  cases n <;> cases k <;> cases h6 : d.uebersteigt 6 <;> cases h12 : d.uebersteigt 12 <;>
+    simp [schliesstAus, ofBool, h6, h12]
 
 /-- Zwei unbedingte Strafen zu je vier Monaten werden nicht zusammengezählt (Lesart, Annahme 2). -/
 theorem zwei_urteile_nicht_zusammen :

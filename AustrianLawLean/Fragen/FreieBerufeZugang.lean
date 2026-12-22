@@ -26,7 +26,7 @@ theorem frage_ohne_eintragung_nein :
 
 open AustrianLawLean.TAeG.Berufsberechtigung in
 /-- **Frage:** Meine Deutschkenntnisse reichen für den Alltag, aber ob sie für den Tierarztberuf „ausreichend“ sind, ist
-    unklar. Werde ich in die Tierärzteliste eingetragen? **Antwort:** Offen. „Ausreichende Kenntnis der deutschen
+    unklar. Alle anderen Erfordernisse erfülle ich. Werde ich in die Tierärzteliste eingetragen? **Antwort:** Offen. „Ausreichende Kenntnis der deutschen
     Sprache“ ist eine Wertung (§ 6 Abs 1 Z 3 TÄG), das Modell entscheidet sie nicht. -/
 theorem frage_deutsch_offen :
     eintragungErfordernisse { tierarztin with eingetragen := false } .offen = .offen := by

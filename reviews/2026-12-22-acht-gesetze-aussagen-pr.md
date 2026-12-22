@@ -78,9 +78,9 @@ Fragen und die Aussagen der beiden Fälle decken sich, abgesehen von 3.3, mit de
 | --- | --- |
 | 1.1 „Drei Wahlzahlen“ | Behoben: „Zwei Wahlzahlen“. |
 | 2.1 Kostenersatz | Behoben: „Ohne Höchstsatz“ ergänzt. |
-| 3.1 entfaltende Sätze | `sprachzertifikat_allein_besteht_nicht` und `ktn_ohne_hauptwohnsitz_kein_wahlrecht` als ausgewiesen markiert, letzterer aus der Modultabelle genommen. Die übrigen stehen weiter in Befunden, als ausgewiesen benannt oder als Beschreibung der Modellregel. |
-| 3.2 Allaussagen aus Beispielen | ZTG-Befund auf das Beispiel beschränkt. „59 bis 62 Tage“ und die teilbedingten Strafen bleiben offen. |
-| 3.3 TÄG | § 5 Abs 3 jetzt Eingabe und im Befund genannt. |
-| 3.4 unmögliche Eingaben | Offen gelassen (Eingaben sind Tatsachen; keine Plausibilitätsprüfung). |
-| 3.5 `kostenbeteiligung` ohne Beispiel für `offen` | Offen gelassen. |
-| 3.6 ZTG-Nummerierung | Behoben. |
+| 3.1 entfaltende Sätze | `sprachzertifikat_allein_besteht_nicht` und `ktn_ohne_hauptwohnsitz_kein_wahlrecht` als ausgewiesen markiert, letzterer aus der Modultabelle genommen. Die übrigen stehen weiter in Befunden, als ausgewiesen benannt oder als Beschreibung der Modellregel. Bei der Schlussprüfung: `hoechstausmass_zusammen`, `verfall_auszusprechen`, `sprachzertifikat_allein_besteht_nicht`, `nach_nachfrist_nein` und `verjaehrung_beginnt_mit_nachholung` aus der Modultabelle genommen, die Befunde dazu als Wortlaut, Beispiel oder ausgewiesen gekennzeichnet. |
+| 3.2 Allaussagen aus Beispielen | ZTG-Befund auf das Beispiel beschränkt. „59 bis 62 Tage“ verweist jetzt auf den Satz `Grundlagen.Datum.monate_laenge`; für die teilbedingten Strafen gibt es den Allsatz `teilbedingt_offen_gdw`. |
+| 3.3 TÄG | § 5 Abs 3 jetzt Eingabe und im Befund genannt. Die Frage zu den Deutschkenntnissen nennt jetzt, dass alle anderen Erfordernisse erfüllt sind. |
+| 3.4 unmögliche Eingaben | Keine Plausibilitätsprüfung; bei `sperreZ2` und `innerhalbDreiJahre` steht die Voraussetzung jetzt im Doc-Kommentar. |
+| 3.5 `kostenbeteiligung` ohne Beispiel für `offen` | Behoben: Beispiel in `kostenbeteiligung_grenzen`. |
+| 3.6 ZTG-Nummerierung | Behoben (die doppelte Nummer 8 bei der Schlussprüfung). |

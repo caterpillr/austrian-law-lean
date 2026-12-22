@@ -45,9 +45,9 @@ Abgefragt (`ris.py judikatur`, 13. 12. 2026): „HG 2005 §56“ und „HG 2005 
 
 ## Befunde
 
-* **Die Höchstausmaße des Abs 4 Z 6 sind zusammen schärfer als einzeln (`hoechstausmass_zusammen`):** Für sich
+* **Die Höchstausmaße des Abs 4 Z 6 sind zusammen schärfer als einzeln (`beispiel_hoechstausmass`):** Für sich
   dürfen 60 ECTS aus BHS/AHS-Prüfungen und 60 ECTS aus Kompetenzen anerkannt werden, zusammen nur 90; 60 und 60 sind
-  also nicht zulässig, 60 und 30 sowie 30 und 60 schon (`beispiel_hoechstausmass`).
+  also nicht zulässig, 60 und 30 sowie 30 und 60 schon.
 * **Die pauschale Anerkennung des Abs 3a kommt zusätzlich (`beispiel_pauschal_zusaetzlich`):** Sie wird nicht auf das
   Höchstausmaß von 90 ECTS des Abs 4 Z 6 angerechnet; wer eine mindestens dreijährige facheinschlägige Berufspraxis
   hat, kann im Bachelorstudium bis zu 90 ECTS pauschal und daneben bis zu 90 ECTS nach Abs 4 Z 6 anerkannt
@@ -58,8 +58,8 @@ Abgefragt (`ris.py judikatur`, 13. 12. 2026): „HG 2005 §56“ und „HG 2005 
   Hochschule ablegt, ohne dass das Curriculum es vorsieht und ohne vorherige Genehmigung wegen Nichtmöglichkeit an der eigenen Hochschule, kann sie sich nicht
   anerkennen lassen.
 * **Die Entscheidungsfrist endet nie vor dem rechnerischen Ende der zwei Monate (`entscheidungsfrist_nicht_frueher`):**
-  Zwei Monate sind 59 bis 62 Tage (Beispiele `beispiel_zwei_monate`, allgemein folgt es aus den 28 bis 31 Tagen je Monat,
-  `Grundlagen/Datum.lean`).
+  Zwei Monate sind 59 bis 62 Tage (Beispiele `beispiel_zwei_monate`; allgemein für Daten ab 2000:
+  `Grundlagen.Datum.monate_laenge`).
 
 ## Lesarten
 
@@ -86,7 +86,7 @@ Abgefragt (`ris.py judikatur`, 13. 12. 2026): „HG 2005 §56“ und „HG 2005 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 52 Abs 8, 56 HG | `hoechstausmass_zusammen`, `hoechstausmass_monoton`, `pauschalHoechstmass_monoton`, `entscheidungsfrist_nicht_frueher`
+-- Modultabelle: §§ 52 Abs 8, 56 HG | `hoechstausmass_monoton`, `pauschalHoechstmass_monoton`, `entscheidungsfrist_nicht_frueher`
 
 namespace AustrianLawLean.HG.Anerkennung
 

@@ -123,7 +123,7 @@ des § 23 (Dauerdelikt, Verjährung) steht in `IntG.Strafen`.
 ## Befunde
 
 * **Ein Sprachzertifikat reicht nicht:** Wer die Prüfung nur in Sprache besteht, hat die Integrationsprüfung nicht bestanden
-  (`sprachzertifikat_allein_besteht_nicht`); ohne ÖIF-Nachweis und ohne einen der anderen Wege ist das Modul 1 nicht erfüllt
+  (`sprachzertifikat_allein_besteht_nicht`, ausgewiesen); ohne ÖIF-Nachweis und ohne einen der anderen Wege ist das Modul 1 nicht erfüllt
   (`modul1_ohne_nachweis_nicht_erfuellt`).
 * **Frist:** Zwei Jahre ab erstmaliger Erteilung (24 Monate). Zwei Punkte sind offen und als solche gerechnet: ob das Fristende an einem
   freien Tag auf den nächsten Werktag rückt, und ob ein Bescheid über mehr als zwölf Monate Verlängerung nur mit zwölf oder wie erlassen wirkt
@@ -170,7 +170,7 @@ selbst (Ra 2020/22/0027).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 7, 9 bis 12, 14 Integrationsgesetz, VwGH Ra 2026/01/0063, Ra 2020/21/0185, Ra 2020/22/0027, Ra 2020/19/0447 | `frist_offen_dazwischen`, `verzug_beispiele`, `ohne_bescheid_keine_wirkung`, `sprachzertifikat_allein_besteht_nicht`, `modul2_beinhaltet_modul1`, `modul2_ausnahme_impliziert_modul1_ausnahme`, `kein_verzug_vor_fristende`, `kostenbeteiligung_grenzen`
+-- Modultabelle: §§ 7, 9 bis 12, 14 Integrationsgesetz, VwGH Ra 2026/01/0063, Ra 2020/21/0185, Ra 2020/22/0027, Ra 2020/19/0447 | `frist_offen_dazwischen`, `verzug_beispiele`, `ohne_bescheid_keine_wirkung`, `modul2_beinhaltet_modul1`, `modul2_ausnahme_impliziert_modul1_ausnahme`, `kein_verzug_vor_fristende`, `kostenbeteiligung_grenzen`
 
 namespace AustrianLawLean.IntG.Vereinbarung
 
@@ -744,7 +744,8 @@ theorem erstattung_hoechstsatz (k h : Nat) :
 
 /-- **Satz (Grenzen der Kostenbeteiligung beidseitig, § 14 Abs 2):** 75 von 100 Einheiten genügen, 74 nicht; 3 von 4 genügen, 2 nicht.
     Die Prüfung am letzten Tag der Frist (erfüllungspflichtig seit 1. 3. 2025: 1. 9. 2026) zählt, am Tag danach nicht; eine Hemmung um
-    zwölf Monate verschiebt das Ende auf den 1. 9. 2027. Außerhalb des Kreises der Familienangehörigen oder ohne Prüfung gibt es nichts. -/
+    zwölf Monate verschiebt das Ende auf den 1. 9. 2027. Fällt das Ende auf einen Sonntag (28. 2. 2027), ist eine Prüfung am Montag
+    danach `offen`. Außerhalb des Kreises der Familienangehörigen oder ohne Prüfung gibt es nichts. -/
 theorem kostenbeteiligung_grenzen :
     teilnahmeAusreichend 75 100 = true ∧ teilnahmeAusreichend 74 100 = false ∧
     teilnahmeAusreichend 3 4 = true ∧ teilnahmeAusreichend 2 4 = false ∧ teilnahmeAusreichend 0 0 = false ∧
@@ -755,7 +756,8 @@ theorem kostenbeteiligung_grenzen :
     kostenbeteiligung true 75 100 (some ⟨2027, 9, 2⟩) ⟨2025, 3, 1⟩ 12 = .nein ∧
     kostenbeteiligung false 100 100 (some ⟨2025, 6, 1⟩) ⟨2025, 3, 1⟩ 0 = .nein ∧
     kostenbeteiligung true 100 100 none ⟨2025, 3, 1⟩ 0 = .nein ∧
-    kostenbeteiligung true 74 100 (some ⟨2025, 6, 1⟩) ⟨2025, 3, 1⟩ 0 = .nein := by
+    kostenbeteiligung true 74 100 (some ⟨2025, 6, 1⟩) ⟨2025, 3, 1⟩ 0 = .nein ∧
+    kostenbeteiligung true 80 100 (some ⟨2027, 3, 1⟩) ⟨2025, 8, 28⟩ 0 = .offen := by
   decide +kernel
 
 /-- Rechenbeispiele zu § 14: Kosten 40 000 Cent: 20 000 Cent; 10 001 Cent: 5 000 Cent (abgerundet); mit Höchstsatz 15 000 Cent
