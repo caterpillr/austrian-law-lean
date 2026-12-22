@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.UGB.OGAufloesung
+import AustrianLawLean.Grundlagen.DatumZurueck
 
 /-!
 # Fristrechnung im Dritten Buch: rückwärts und vorwärts (Hilfsmodul zu §§ 192, 193, 202, 209, 211 UGB)
@@ -69,6 +70,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.UGB.RechnungslegungFristen
 
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.DatumZurueck (monateZurueck)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristfunktion Ende argKalender vorangehenderWerktag)
 
@@ -104,10 +106,7 @@ def fruehesterTagRechnerisch (e : Datum) (monate : Nat) : Nat := fruehesterTagSu
 /-- Das Datum `n` Monate vor `d`: der Tag mit derselben Zahl; fehlt er im Zielmonat, der letzte Tag dieses Monats. Das ist § 902 Abs 2 ABGB spiegelbildlich, wie es
     RS0116194 anwendet (31. 8. minus sechs Monate ist der 28. 2.). Das ist die zweite Lesart des Rückrechnens an der Klemmgrenze (siehe `fruehesterTag`). -/
 def monateFrueher (d : Datum) (n : Nat) : Datum :=
-  let gm := d.jahr * 12 + (d.monat - 1) - n
-  let j := gm / 12
-  let m := gm % 12 + 1
-  ⟨j, m, min d.tag (Datum.tageImMonat j m)⟩
+  monateZurueck d n
 
 /-- Der früheste Tag, der bei einer um `monate` zurückgerechneten Frist („höchstens `monate` Monate vor dem Ereignis“) noch zählt, mit zwei Unsicherheiten:
     (1) an der Klemmgrenze die frühere Lesart der spiegelbildlichen Rechnung nach RS0116194 (`monateFrueher`: 31. 8. minus sechs Monate ist der 28. 2.) gegen die Vorwärtsrechnung von `OGAufloesung`
