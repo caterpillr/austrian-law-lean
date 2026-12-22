@@ -89,6 +89,21 @@ Nach dem Review: geänderte Module und direkte Aufrufer mit `--wfail`; `check_so
 `test_rechtsprechung.py`, `test_pruefungen_formular.py`, `hash_gate.py` OK. Kein Gate, kein Vollbau; die Webseite
 wurde nicht gebaut (Seitenzusammenbau nur mit Attrappe für das fehlende Markdown-Paket geprüft, kein Link-Check).
 
+## Entscheidungsbaum (Nachtrag)
+
+`WrBO/DiagrammKurzzeitvermietung.lean`, Seite `diagramme/kurzzeitvermietung.html`. Der Teil zur Bauordnung ist ein
+Lean-Wert; `baum_wie_erlaubnis` zeigt allgemein, dass seine Auswertung gleich `erlaubnis` ist, auch bei unbekannten
+Angaben. Gegenüber dem Auftrag:
+
+* Die drei Bedingungen der lit b stehen in einem Kasten, ebenso die fünf Voraussetzungen der Ausnahme (Kleene-‚und‘:
+  ein feststehendes Nein entscheidet trotz Unbekanntem; nacheinander gestellte Fragen gäben dort ‚offen‘).
+* Zusätzliche Frage nach dem Stichtag 10. November 2026, weil `erlaubnis` davor nicht entscheidet.
+* Die Fragen ‚Wien?‘ und ‚Zustimmung im Haus?‘ sind von Hand gesetzt und nicht bewiesen.
+* Die Norm steht in der letzten Zeile des Kastens, nicht kleiner: Der Diagramm-Export kennt nur eine Schriftgröße.
+
+Mutation (`-j 1`): 46 Mutanten, 18 gültig, 18 getötet, nach Ergänzen von `kurzzeit_pfeile` und `kasten_litB`;
+die 28 ungültigen brechen schon eine Definition. Fragetexte sind nur beim Kasten zu lit b durch einen Satz gehalten.
+
 ## Befunde und Erledigung
 
 Review: [2026-12-22-pruefung-wohnungseigentumsvertrag-review.md](2026-12-22-pruefung-wohnungseigentumsvertrag-review.md).

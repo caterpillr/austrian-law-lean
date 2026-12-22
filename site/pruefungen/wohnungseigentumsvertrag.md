@@ -13,7 +13,7 @@ Geprüft werden die Begründung des Wohnungseigentums (§§ 2, 3, 5 WEG), Klause
 
 ### Kurzzeitvermietung: zwei Ebenen
 
-Zuerst das Haus (WEG), dann die Stadt (Bauordnung für Wien). Die Klausel im Vertrag wirkt nur im Haus. Sie erlaubt nichts, was die Bauordnung verbietet.
+Zuerst das Haus (WEG), dann die Stadt (Bauordnung für Wien). Die Klausel im Vertrag wirkt nur im Haus. Sie erlaubt nichts, was die Bauordnung verbietet. Als Bild: [Entscheidungsbaum zur Kurzzeitvermietung](kurzzeitvermietung-diagramm.md).
 
 | | Im Haus (WEG) | Bauordnung für Wien |
 |---|---|---|

@@ -2877,6 +2877,7 @@
 | [`WrBaumSchG/Bewilligung.lean`](AustrianLawLean/WrBaumSchG/Bewilligung.lean) | §§ 4 bis 7, 9, 11a Wiener Baumschutzgesetz | `ersatz_angefangene_15`, `ersatz_z4_wie_gemeindeabg`, `einheitssatz_wechsel`, `anspruch_monoton` |
 | [`WrBaumSchG/Schutz.lean`](AustrianLawLean/WrBaumSchG/Schutz.lean) | §§ 1, 3 Wiener Baumschutzgesetz | `schutz_grenze`, `zu_klein_nie_offen`, `umfang_monoton`, `geschuetzt_monoton` |
 | [`WrBaumSchG/Strafen.lean`](AustrianLawLean/WrBaumSchG/Strafen.lean) | § 13 Wiener Baumschutzgesetz | `gericht_grenze`, `zulaessig_schwer_grenzen`, `schwer_hoeher` |
+| [`WrBO/DiagrammKurzzeitvermietung.lean`](AustrianLawLean/WrBO/DiagrammKurzzeitvermietung.lean) | Entscheidungsbaum zur kurzfristigen Vermietung einer Wohnung in Wien als Diagramm | `baum_wie_erlaubnis`, `jede_antwort_hat_pfeil` |
 | [`WrBO/KurzfristigeVermietung.lean`](AustrianLawLean/WrBO/KurzfristigeVermietung.lean) | §§ 7a, 119 Abs 2a, 129 Abs 1a BO für Wien, VwGH Ra 2025/05/0007 | `lit_b_in_der_wohnzone_offen`, `vertragsklausel_ersetzt_zustimmung_nicht` |
 | [`WrBO/Querschnitt.lean`](AustrianLawLean/WrBO/Querschnitt.lean) | §§ 60, 62, 62a BO für Wien (Gartenhaus, Pool, PV, Carport, Einfriedung vollständig) | `gartenhaus_randfaelle`, `gartenhaus_frei_monoton`, `pool_frei_nur_wenn`, `pv_bis_15kw_ausserhalb_schutzgebiet_frei`, `nie_anzeige_oder_mitteilung` |
 | [`WrBuG/Ausschank.lean`](AustrianLawLean/WrBuG/Ausschank.lean) | §§ 2 bis 5, 7, 11 WrBuG, VO Ausschankzeit § 1 | `zeit_grenzen`, `anmeldung_grenze`, `rechtzeitig_schliesst_frist`, `beginn_zulaessig_grenzen` |

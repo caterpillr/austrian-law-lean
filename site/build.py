@@ -189,6 +189,7 @@ DIAGRAMM_SEITEN = [
     ("site/stufenbau.md", "diagramme/stufenbau.html"),
     ("site/zpo-diagramme.md", "diagramme/zpo.html"),
     ("site/stpo-diagramme.md", "diagramme/stpo.html"),
+    ("site/kurzzeitvermietung-diagramm.md", "diagramme/kurzzeitvermietung.html"),
 ]
 # Unterseiten unter „Verwandte Projekte“ (je Projekt oder Gruppe eine Seite): (Quelle, Ausgabe). Navigation „Verwandte Projekte“.
 VERWANDTE_SEITEN = [
@@ -1385,6 +1386,10 @@ def md_zu_html(text: str, toc: bool = False, basis: str = "", seite: str = "",
 DOC = re.compile(r"/--(.*?)-/", re.S)
 
 
+# Fragen, zu denen es ein Bild gibt: Name des Satzes -> (Seite, Linktext). Docstrings können keine Links tragen (sie stehen auch in der API).
+FRAGE_BILDER = {"airbnb_eigentumswohnung": ("diagramme/kurzzeitvermietung.html", "Als Entscheidungsbaum ansehen")}
+
+
 def fragen_html(hat_docs: bool, datei: Path | None = None, basis: str = "") -> str:
     """Alle Fragen einer Lean-Datei (Standard: Fragen.lean) als HTML, mit Zwischenüberschriften."""
     return "\n".join((f"<h3>{html.escape(a['titel'])}</h3>\n" if a["titel"] else "") + a["html"]
@@ -1433,11 +1438,15 @@ def fragen_abschnitte(hat_docs: bool, datei: Path | None = None, basis: str = ""
             if hat_docs and name:
                 api = (f' <a class="api" href="{basis}docs/{modul}.html#{ns}.'
                        f'{html.escape(name.group(1))}">API</a>')
+            bild = ""
+            if name and name.group(1) in FRAGE_BILDER:
+                seite, linktext = FRAGE_BILDER[name.group(1)]
+                bild = f'<p class="a"><a href="{basis}{seite}">{html.escape(linktext)}</a></p>'
             hilfen_ausgeben()
             abschnitte[-1]["anzahl"] += 1
             aus.append(
                 f'<div class="frage {art}"><p class="f"><b>Frage.</b> {kursiv(frage)}</p>'
-                f'<p class="a"><b>Antwort.</b> {kursiv(antwort)}</p>'
+                f'<p class="a"><b>Antwort.</b> {kursiv(antwort)}</p>{bild}'
                 f'<div class="satz"><p class="satz-titel">Als Lean-Satz{api}</p>{lean_html(code)}'
                 f"</div></div>")
         else:
