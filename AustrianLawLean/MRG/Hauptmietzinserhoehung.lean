@@ -94,7 +94,7 @@ mehreren Paragraphen), die das Modell nicht abbildet.
 * § 17 Abs 3 Satz 2 spricht von der „Baubewilligung nach dem 1. Jänner 1985“; ob ein Bescheid am 1. Jänner 1985 selbst
   genügt, folgt aus „nach“: er genügt nicht (`grundlage_grenzfaelle`).
 * § 18 Abs 5 Z 1 nennt 0,66 Euro und verweist auf die Valorisierung nach § 16 Abs 6; die Anmerkung nennt die späteren Beträge
-  (zuletzt 1,12 Euro ab 1. Juli 2023). Das Modell nimmt die Grenze als Parameter.
+  (im RIS zuletzt 1,12 Euro ab 1. Juli 2023; seit 1. April 2026 1,13 Euro nach der Verlautbarung der Statistik Austria). Das Modell nimmt die Grenze als Parameter.
 
 ## Befunde
 

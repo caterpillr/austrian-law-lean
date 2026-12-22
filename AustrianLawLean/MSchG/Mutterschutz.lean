@@ -79,6 +79,17 @@ früher hier genannten Abfragen (`"MSchG §10"` u. a.) lieferten nur das Markens
 * Zum Kündigungsschutz (§ 10) und zum Entlassungsschutz (§ 12) siehe `MSchG/Entlassungsschutz`; die dort
   gelesenen Rechtssätze zu § 10 Abs 1 bis 3 gelten auch für `kuendigung`.
 
+## Spannungen
+
+### Nachweis der Schwangerschaft: nach dem Wortlaut gleichzeitig, nach dem Rechtssatz nicht notwendig gleichzeitig
+**Art:** Einschränkung
+
+**Wortlaut:** § 10 Abs 2 Satz 3 MSchG: „Wendet die Dienstnehmerin die Schwangerschaft beziehungsweise Entbindung innerhalb der Fünftagefrist ein, so hat sie gleichzeitig durch eine Bestätigung des Arztes die Schwangerschaft oder die Vermutung der Schwangerschaft nachzuweisen oder die Geburtsurkunde des Kindes vorzuweisen.“ (`NOR40178133`)
+
+**Rechtsprechung:** OGH RS0111397 (9ObA303/98v, ECLI:AT:OGH0002:1998:RS0111397): »Die Bekanntgabe der Schwangerschaft besteht daher aus zwei Schritten, deren kumulative Erfüllung ein Erfordernis für den Eintritt des Kündigungsschutzes nach § 10 Abs 2 MSchG ist, wobei beide Schritte nicht gleichzeitig gesetzt werden müssen.«
+
+**Modell:** Den Nachweis prüft das Modell nicht; `kuendigung` entscheidet allein nach der Mitteilung. Der Unterschied ist in `Fragen.Mutterschutz.frage_entlassung` genannt.
+
 ## Befunde
 
 * **Kündigung in der Schwangerschaft (`kuendigung_schwangere_unwirksam`,
