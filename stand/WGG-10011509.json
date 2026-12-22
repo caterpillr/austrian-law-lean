@@ -603,8 +603,7 @@
       "dateien": [
         "AustrianLawLean/WGG/EndabrechnungEinwendungen.lean",
         "AustrianLawLean/WGG/WohnungseigentumPreis.lean"
-      ],
-      "notiz": "Nur Abs 3b als Maßstab für § 15a Abs 2; § 18 selbst folgt mit Paket 3"
+      ]
     },
     {
       "kurz": "WGG",
