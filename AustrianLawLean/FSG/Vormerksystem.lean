@@ -1,8 +1,15 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
+
 /-!
 # Vormerksystem (§§ 30a, 30b FSG; § 7 Abs 3 Z 14 und 15 FSG)
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026. FSG § 30a (`NOR40277414`), § 30b
-(`NOR40277351`), § 7 (`NOR40236370`), § 4 (`NOR40277333`).
+Fassung: RIS, geltende Fassung am 22. Dezember 2026. FSG (Gesetzesnummer `10012723`): § 30a (`NOR40277414`),
+§ 30b (`NOR40277351`), § 7 (`NOR40236370`), § 4 (`NOR40277333`), § 41 (`NOR40277419`), § 43 (`NOR40277420`).
+
+Fassung: ABGB (Gesetzesnummer `10001622`): § 902 (`NOR12018626`).
+
+Fassung: AVG (Gesetzesnummer `10005768`): § 32 (`NOR12063019`).
 
 Zitate:
 * **§ 30a Abs 1 Satz 1 FSG:** „Hat ein Kraftfahrzeuglenker eines der in Abs. 2 angeführten Delikte
@@ -41,53 +48,193 @@ Zitate:
   rechtskräftig bestraft wird, obwohl gegenüber ihm zuvor bereits einmal aufgrund eines zu
   berücksichtigenden Deliktes eine besondere Maßnahme gemäß § 30b Abs. 1 angeordnet worden ist oder
   gemäß § 30b Abs. 2 von der Anordnung einer besonderen Maßnahme Abstand genommen wurde.“
+* **§ 41 Abs 10 Satz 1 FSG:** „Die Verlängerung des Zeitraumes auf drei Jahre bei Begehung eines zweiten
+  Vormerkdeliktes gilt erst für Delikte, die ab dem 1. März 2011 begangen wurden.“ Satz 2: „Vormerkdelikte,
+  die mit 1. März 2011 nach der bis dahin geltenden Rechtslage nicht mehr zu berücksichtigen sind (§ 30a
+  Abs. 4), sind auch weiterhin nicht mehr zu berücksichtigen, selbst wenn die Begehung dieser Delikte mit
+  1. März 2011 nicht länger als drei Jahre zurückliegt.“
+* **§ 43 Abs 14 Satz 2 FSG:** „Bestrafungen aufgrund von Delikten, die vor dem 1. Juli 2005 begangen
+  wurden, aber nach dem 1. Juli 2005 rechtskräftig werden, sind im Rahmen des Vormerksystems nicht zu
+  berücksichtigen.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+## Lesarten (der Text sagt dazu nichts Ausdrückliches)
+
+* **Jahrestag.** Ob ein Delikt, das auf den zweiten (dritten) Jahrestag des ersten fällt, noch „innerhalb von zwei Jahren“
+  (drei Jahren) begangen wurde, sagt § 30a Abs 4 nicht. Für ‚ja‘ spricht die allgemeine Zählung von Jahresfristen:
+  § 902 Abs 2 ABGB („Das Ende einer nach Wochen, Monaten oder Jahren bestimmten Frist fällt auf denjenigen Tag der
+  letzten Woche oder des letzten Monats, welcher nach seiner Benennung oder Zahl dem Tage des Ereignisses entspricht, mit
+  dem der Lauf der Frist beginnt“) und § 32 Abs 2 AVG (nach Jahren bestimmte Fristen „enden mit dem Ablauf desjenigen
+  Tages der letzten Woche oder des letzten Monats, der durch seine Benennung oder Zahl dem Tag entspricht, an dem die
+  Frist begonnen hat“). Dagegen: § 30a Abs 4 beschreibt den Zeitraum, in dem Delikte begangen wurden, keine Frist, binnen
+  der jemand etwas tun muss. Eine Entscheidung dazu fand sich nicht, also bleibt der Jahrestag `offen` (`binnenW`:
+  `Lesart.bisJahrestag` bejaht, `Lesart.vorJahrestag` verneint).
+* **Beginn des Zeitraums** ist das frühere von zwei Delikten (`paare`); § 30a Abs 4 sagt das nicht ausdrücklich. Eine
+  Lesart, die ab dem zweiten Delikt neu zählt, ist nicht modelliert.
+* **Übergang 2011 (§ 41 Abs 10).** Welche der Delikte „ab dem 1. März 2011 begangen“ sein müssen, sagt Satz 1 nicht.
+  Liegt das erste Delikt ab dem 1. März 2011, gilt die Verlängerung; liegt auch das dritte davor, gilt sie nicht (bis
+  dahin galten nur zwei Jahre); war das erste Delikt am 1. März 2011 schon älter als zwei Jahre, zählt es nach Satz 2
+  nicht mehr; sonst ist sie `offen` (`verlaengerung`).
+* **Delikte vor dem 1. Juli 2005** zählen nicht (`erfasst`). § 43 Abs 14 Satz 2 sagt das für Delikte, deren Bestrafung nach
+  dem 1. Juli 2005 rechtskräftig wird; dass auch früher rechtskräftig gewordene nicht zählen, ist Anwendung (das
+  Vormerksystem trat erst an diesem Tag in Kraft, § 43 Abs 14 Satz 1).
+* **Kalender.** Der Jahrestag wird mit `Datum.plusJahre` gebildet (der 29. Februar wird im Nicht-Schaltjahr zum
+  28. Februar; dass die Klemmregel des § 902 Abs 2 ABGB hier gilt, ist eine Lesart). Ein Jahrestag an einem freien Tag
+  wird nicht verschoben: Es ist kein Fristende, sondern der Zeitraum, in dem Delikte liegen (Lesart).
+
 ## Rechtsprechung
 
-Keine eigene; das Modell setzt nur den Wortlaut um. Für die Entziehung, die aus § 7 Abs 3 Z 14 oder
-15 folgt, gilt die allgemeine Regel des § 25 FSG (nicht modelliert).
+Abfrage im RIS (Webseite, Stichtag 18. Dezember 2026): VwGH, Norm „FSG § 30a“, Rechtssätze und Entscheidungstexte,
+18 Treffer. Gelesen sind die Normzeilen und die Rechtssätze von Ro 2017/11/0010, Ro 2015/11/0012, 2009/11/0087,
+2012/11/0014 und 2013/11/0101; kein gelesener Rechtssatz äußert sich zur Rechnung von „innerhalb von zwei Jahren“
+(Jahrestag, Beginn, Tatzeitpunkt). Nicht gelesen sind die Entscheidungstexte und die Beschlüsse Ra 2018/02/0001,
+Ra 2015/11/0069 und Ra 2015/11/0055. Das Modell setzt deshalb nur den Wortlaut um. Für die Entziehung, die aus § 7 Abs 3
+Z 14 oder 15 folgt, gilt die allgemeine Regel des § 25 FSG (nicht modelliert).
 
 ## Befunde
 
-* **Drei Delikte, drei Jahre (`fenster_verlaengert_sich`):** Delikte im Monat 0 und 23 und ein drittes
-  im Monat 35 ergeben eine bestimmte Tatsache nach § 7 Abs 3 Z 14 (das zweite Delikt innerhalb von
-  zwei Jahren verlängert das Fenster auf drei Jahre). Liegt das zweite Delikt im Monat 25, also nach
-  zwei Jahren, gibt es mit dem dritten im Monat 35 „nur“ eine besondere Maßnahme (Monat 25 und 35
-  sind zwei Delikte binnen zwei Jahren). Kommt das dritte Delikt erst im Monat 37, ist das Fenster
-  von drei Jahren vorbei; weil aber wegen des Delikts im Monat 23 schon eine besondere Maßnahme
-  angeordnet wurde, ist es eine bestimmte Tatsache nach § 7 Abs 3 Z 15.
-* **Nachschulung verdrängt die besondere Maßnahme (`nachschulung_verdraengt_massnahme`):** Wird
-  wegen desselben Vorfalls in der Probezeit eine Nachschulung nach § 4 Abs 3 FSG angeordnet, wird
-  von der besonderen Maßnahme Abstand genommen (§ 30b Abs 2 Z 2). Das zählt aber für Z 15.
-* **Mehr Vormerkungen nie milder (`fruehere_vormerkung_nie_milder`):** Eine zusätzliche frühere
-  Vormerkung macht die Folge eines neuen Delikts nie milder.
+* **Drei Delikte, drei Jahre (`fenster_verlaengert_sich`):** Delikte am 15. Jänner 2027 und 15. Dezember 2028 und ein
+  drittes am 15. Dezember 2029 ergeben eine bestimmte Tatsache nach § 7 Abs 3 Z 14 (das zweite Delikt innerhalb von zwei
+  Jahren verlängert den Zeitraum auf drei Jahre). Liegt das zweite erst am 20. Februar 2029, gibt es mit dem dritten „nur“
+  eine besondere Maßnahme.
+* **Am Jahrestag offen (`binnenW_offen_gdw`).**
+* **Nachschulung verdrängt die besondere Maßnahme (`nachschulung_verdraengt_massnahme`):** Wird wegen desselben Vorfalls
+  eine Nachschulung nach § 4 Abs 3 FSG angeordnet, wird von der besonderen Maßnahme Abstand genommen (§ 30b Abs 2 Z 2).
+  Das zählt aber für Z 15.
+* **Mehr Vormerkungen nie milder (`fruehere_vormerkung_nie_milder`):** Eine zusätzliche frühere Vormerkung macht weder
+  die untere noch die obere Grenze der Folge milder.
 
-**Annahmen:** (1) Zeitpunkte sind ganze Monate seit einem beliebigen Bezugspunkt; „innerhalb von
-zwei (drei) Jahren“ heißt im Modell „höchstens 24 (36) Monate später“. Die tagesgenaue
-Fristberechnung ist nicht modelliert. (2) Die Liste der früheren Vormerkungen enthält nur solche,
-die noch zu berücksichtigen sind (nach einer Entziehung nach Z 14 oder 15 sind die zugrunde
-liegenden Vormerkungen nach § 30a Abs 4 Satz 3 nicht mehr zu berücksichtigen); ob schon eine
-Maßnahme angeordnet oder davon Abstand genommen wurde, ist ein Parameter.
+**Annahmen:** Die Liste der früheren Vormerkungen enthält nur solche, die noch zu berücksichtigen sind (nach einer
+Entziehung nach Z 14 oder 15 sind die zugrunde liegenden Vormerkungen nach § 30a Abs 4 Satz 3 nicht mehr zu
+berücksichtigen); ob schon eine Maßnahme angeordnet oder davon Abstand genommen wurde, ist eine Eingabe. „Begangen“ ist
+der Kalendertag des Delikts (§ 30a Abs 1: die Eintragung „gilt ab dem Zeitpunkt der Deliktsetzung“).
 
 ## Nicht modelliert
 
-* Welche Delikte vorzumerken sind (die Liste in § 30a Abs 2 ist zitiert, aber der Aufrufer
-  entscheidet, ob eine Vormerkung vorliegt), Rechtskraft und Eintragung (§ 30a Abs 1 Satz 3 bis 5),
-  Löschung (§ 30a Abs 5).
-* Welche besondere Maßnahme die Behörde wählt (§ 30b Abs 3, Ermessen), die Entziehung bei
-  Nichtbefolgung (§ 30b Abs 5) und die Verlängerung der Entziehungsdauer nach § 25 Abs 3 Satz 2 FSG.
+* Welche Delikte vorzumerken sind (die Liste in § 30a Abs 2 ist zitiert, aber der Aufrufer entscheidet, ob eine
+  Vormerkung vorliegt), Rechtskraft und Eintragung (§ 30a Abs 1 Satz 3 bis 5), Löschung (§ 30a Abs 5), § 30a Abs 4
+  Satz 3 und 4.
+* Die Fenster für § 25 Abs 3 Satz 2 FSG.
+* Welche besondere Maßnahme die Behörde wählt (§ 30b Abs 3, Ermessen), die Entziehung bei Nichtbefolgung (§ 30b Abs 5)
+  und die Verlängerung der Entziehungsdauer nach § 25 Abs 3 Satz 2 FSG.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 30a, 30b FSG, § 7 Abs 3 Z 14 und 15 FSG | `fenster_verlaengert_sich`, `nachschulung_verdraengt_massnahme`, `fruehere_vormerkung_nie_milder`
+-- Modultabelle: §§ 30a, 30b FSG, § 7 Abs 3 Z 14 und 15 FSG, § 41 Abs 10 und § 43 Abs 14 FSG (Zeiträume in Kalendertagen) | `binnenW_offen_gdw`, `fenster_verlaengert_sich`, `nachschulung_verdraengt_massnahme`, `fruehere_vormerkung_nie_milder`
 
 namespace AustrianLawLean.FSG.Vormerksystem
 
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Wertung.Wertung
+
+/-! ## Der Zeitraum in Kalendertagen (§ 30a Abs 4 Satz 1 und 2) -/
+
+/-- Lesarten des Jahrestags in § 30a Abs 4 („innerhalb von zwei Jahren“, Satz 2: „drei Jahre“). -/
+inductive Lesart where
+  /-- Der Jahrestag zählt noch zum Zeitraum. -/
+  | bisJahrestag
+  /-- Der Zeitraum endet mit dem Vortag des Jahrestags. -/
+  | vorJahrestag
+  deriving DecidableEq, Repr
+
+/-- § 30a Abs 4 Satz 1: Das Delikt `b` liegt nicht vor `a` und innerhalb von `n` Jahren nach `a`, in der gewählten Lesart des Jahrestags. -/
+def binnen (l : Lesart) (n : Nat) (a b : Datum) : Bool :=
+  Datum.le a b &&
+    match l with
+    | .bisJahrestag => Datum.le b (Datum.plusJahre a n)
+    | .vorJahrestag => Datum.lt b (Datum.plusJahre a n)
+
+/-- Beide Lesarten zusammen: `ja`, wenn beide bejahen, `nein`, wenn beide verneinen, sonst `offen`. -/
+def binnenW (n : Nat) (a b : Datum) : Wertung :=
+  if binnen .vorJahrestag n a b then ja
+  else if binnen .bisJahrestag n a b then offen
+  else nein
+
+/-- Hilfssatz: Aus `lt` folgt `le`. -/
+theorem lt_le (a b : Datum) (h : Datum.lt a b = true) : Datum.le a b = true := by
+  simp only [Datum.lt, Datum.le, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at h ⊢
+  omega
+
+/-- **Genau am Jahrestag ist das Fenster offen:** `binnenW` ist genau dann `offen`, wenn das zweite Delikt nicht vor dem ersten
+    liegt und genau auf dessen Jahrestag fällt (mit der Klemmregel für den 29. Februar, einer Lesart: `klemmung_unterschied`). -/
+theorem binnenW_offen_gdw (n : Nat) (a b : Datum) :
+    binnenW n a b = offen ↔ Datum.le a b = true ∧ b = Datum.plusJahre a n := by
+  unfold binnenW binnen
+  constructor
+  · intro h
+    by_cases h1 : (Datum.le a b && Datum.lt b (Datum.plusJahre a n)) = true
+    · simp [h1] at h
+    · by_cases h2 : (Datum.le a b && Datum.le b (Datum.plusJahre a n)) = true
+      · simp only [Bool.and_eq_true] at h1 h2
+        refine ⟨h2.1, ?_⟩
+        have hl : Datum.lt b (Datum.plusJahre a n) = false := by
+          cases hh : Datum.lt b (Datum.plusJahre a n)
+          · rfl
+          · exact absurd ⟨h2.1, hh⟩ h1
+        have hle := h2.2
+        generalize Datum.plusJahre a n = p at hl hle ⊢
+        obtain ⟨bj, bm, bt⟩ := b
+        obtain ⟨pj, pm, pt⟩ := p
+        simp only [Datum.lt, Datum.le] at hl hle
+        simp only [Datum.mk.injEq]
+        revert hl hle
+        simp only [Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq, Bool.or_eq_false_iff,
+          Bool.and_eq_false_iff, decide_eq_false_iff_not, beq_eq_false_iff_ne, ne_eq]
+        omega
+      · simp [h1, h2] at h
+  · rintro ⟨h1, rfl⟩
+    have hl : Datum.lt (Datum.plusJahre a n) (Datum.plusJahre a n) = false := by
+      simp [Datum.lt]
+    have hle : Datum.le (Datum.plusJahre a n) (Datum.plusJahre a n) = true := by
+      simp [Datum.le]
+    simp [h1, hl, hle]
+
+/-- Nach dem Jahrestag liegt das Delikt in keiner Lesart mehr im Zeitraum. -/
+theorem binnenW_nein_nach (n : Nat) (a b : Datum) (h : Datum.lt (Datum.plusJahre a n) b = true) : binnenW n a b = nein := by
+  have h1 := Datum.le_eq_false_of_lt b (Datum.plusJahre a n) h
+  have h2 : Datum.lt b (Datum.plusJahre a n) = false := Datum.lt_eq_false_of_le _ _ (lt_le _ _ h)
+  simp [binnenW, binnen, h1, h2]
+
+/-- **29. Februar, Klemmregel** (eine Lesart, `plusJahre`): Der zweite Jahrestag des 29. 2. 2028 ist der 28. 2. 2030 (offen), der
+    1. 3. 2030 ist `nein`. -/
+theorem klemmung_unterschied :
+    binnenW 2 ⟨2028, 2, 29⟩ ⟨2030, 2, 28⟩ = offen ∧ binnenW 2 ⟨2028, 2, 29⟩ ⟨2030, 3, 1⟩ = nein ∧
+    binnenW 3 ⟨2028, 2, 29⟩ ⟨2031, 2, 28⟩ = offen := by decide
+
+/-- Der Jahrestag ist offen, der Tag davor `ja`, der Tag danach `nein`; ein Delikt vor dem ersten ist nie im Zeitraum. -/
+example :
+    binnenW 2 ⟨2027, 1, 15⟩ ⟨2029, 1, 14⟩ = ja ∧ binnenW 2 ⟨2027, 1, 15⟩ ⟨2029, 1, 15⟩ = offen ∧
+    binnenW 2 ⟨2027, 1, 15⟩ ⟨2029, 1, 16⟩ = nein ∧ binnenW 2 ⟨2027, 1, 15⟩ ⟨2027, 1, 14⟩ = nein := by
+  decide
+
+/-! ## Geltung (§ 41 Abs 10, § 43 Abs 14) -/
+
+/-- § 43 Abs 14: ab diesem Tag begangene Delikte zählen. -/
+def erfasstAb : Datum := ⟨2005, 7, 1⟩
+
+/-- § 41 Abs 10: Die Verlängerung auf drei Jahre gilt erst für Delikte ab diesem Tag. -/
+def dreiJahreAb : Datum := ⟨2011, 3, 1⟩
+
+/-- § 43 Abs 14: Das Delikt ist nicht vor dem 1. Juli 2005 begangen (Anwendung, siehe Kopf). -/
+def erfasst (d : Datum) : Bool := Datum.le erfasstAb d
+
+/-- § 41 Abs 10: Gilt für das erste Delikt `a` und das dritte `c` die Verlängerung auf drei Jahre? `ja` ab dem 1. März 2011 begangen;
+    `nein`, wenn auch `c` davor liegt, oder wenn die zwei Jahre ab `a` am 1. März 2011 schon vorbei waren (Satz 2); sonst `offen`. -/
+def verlaengerung (a c : Datum) : Wertung :=
+  if Datum.le dreiJahreAb a then ja
+  else if Datum.lt c dreiJahreAb then nein
+  else if Datum.lt (Datum.plusJahre a 2) dreiJahreAb then nein
+  else offen
+
+/-! ## Register und Folge -/
+
 /-- Folge eines neuen Vormerkdelikts. -/
 inductive Folge where
+  /-- Das Delikt liegt vor dem 1. Juli 2005: kein Vormerkdelikt (§ 43 Abs 14). -/
+  | nichtErfasst
   /-- Nur die Eintragung der Vormerkung (§ 30a Abs 1). -/
   | nurVormerkung
   /-- Von der besonderen Maßnahme wird nach § 30b Abs 2 Z 2 oder 3 Abstand genommen (Nachschulung
@@ -100,20 +247,29 @@ inductive Folge where
   | bestimmteTatsacheZ15
   /-- Bestimmte Tatsache nach § 7 Abs 3 Z 14: Verkehrsunzuverlässigkeit, Entziehung (§ 25 FSG). -/
   | bestimmteTatsacheZ14
+  /-- Die Lesarten (Jahrestag, Übergang 2011) ergeben verschiedene Folgen. -/
+  | offen
   deriving DecidableEq, Repr
 
-/-- Rang einer Folge, zum Vergleichen. Abstand und Maßnahme zählen gleich. -/
+/-- `Folge` ist ein flacher Ergebnistyp mit dem Offen-Ausgang `Folge.offen`. -/
+instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Folge :=
+  Grundlagen.WertungSchnittstelle.Verfeinerbar.flach Folge.offen
+
+/-- Rang einer bestimmten Folge, zum Vergleichen. Abstand und Maßnahme zählen gleich. (`offen` hat keinen eigenen Rang; die Sätze
+    vergleichen `unten` und `oben`, die nie offen sind.) -/
 def Folge.rang : Folge → Nat
+  | .nichtErfasst => 0
   | .nurVormerkung => 0
   | .abstandVonMassnahme => 1
   | .besondereMassnahme => 1
   | .bestimmteTatsacheZ15 => 2
   | .bestimmteTatsacheZ14 => 3
+  | .offen => 0
 
 /-- Das neue Vormerkdelikt. -/
 structure NeuesDelikt where
-  /-- Monat der Begehung. -/
-  monat : Nat
+  /-- Tag der Begehung. -/
+  datum : Datum
   /-- § 30a Abs 3, § 30b Abs 1 Z 1: zwei oder mehrere Vormerkdelikte in Tateinheit. -/
   mehrereInTateinheit : Bool := false
   /-- § 30b Abs 2 Z 2: Nachschulung nach § 4 Abs 3 FSG wird angeordnet. -/
@@ -124,26 +280,34 @@ structure NeuesDelikt where
 
 /-- Das Führerscheinregister des Lenkers. -/
 structure Register where
-  /-- Monate der früheren, noch zu berücksichtigenden Vormerkdelikte. -/
-  fruehere : List Nat := []
+  /-- Tage der früheren, noch zu berücksichtigenden Vormerkdelikte. -/
+  fruehere : List Datum := []
   /-- § 7 Abs 3 Z 15: Wegen eines zu berücksichtigenden Delikts wurde bereits eine besondere
       Maßnahme angeordnet oder davon Abstand genommen. -/
   massnahmeBereits : Bool := false
   deriving DecidableEq, Repr
 
 /-- Alle Paare aus zwei verschiedenen Listeneinträgen, jeweils (früher, später). -/
-def paare : List Nat → List (Nat × Nat)
+def paare : List Datum → List (Datum × Datum)
   | [] => []
-  | x :: xs => xs.map (fun y => (min x y, max x y)) ++ paare xs
+  | x :: xs => xs.map (fun y => if Datum.le x y then (x, y) else (y, x)) ++ paare xs
 
-/-- § 7 Abs 3 Z 14 mit § 30a Abs 4: Zwei frühere Vormerkdelikte, das zweite höchstens zwei Jahre
-    nach dem ersten, und das neue höchstens drei Jahre nach dem ersten. -/
-def dritteImFenster (r : Register) (t : Nat) : Bool :=
-  (paare r.fruehere).any fun p => p.2 ≤ p.1 + 24 && p.2 ≤ t && t ≤ p.1 + 36
+/-- ‚Mindestens eines‘ über eine Liste von Wertungen (Kleene). -/
+def irgendeine (l : List Wertung) : Wertung := l.foldr oder nein
 
-/-- § 30b Abs 1 Z 2 mit § 30a Abs 4: ein früheres Vormerkdelikt höchstens zwei Jahre vor dem neuen. -/
-def zweiteImFenster (r : Register) (t : Nat) : Bool :=
-  r.fruehere.any fun p => p ≤ t && t ≤ p + 24
+/-- § 7 Abs 3 Z 14 mit § 30a Abs 4 für zwei frühere Delikte `a`, `b` und das neue `c`: `b` binnen zwei Jahren nach `a` und `c` nicht vor `b`; `c` binnen zwei
+    Jahren nach `a`, oder die Verlängerung gilt (§ 41 Abs 10) und `c` liegt binnen drei Jahren. `a` muss erfasst sein. -/
+def z14W (a b c : Datum) : Wertung :=
+  und (ofBool (erfasst a && Datum.le b c))
+    (und (binnenW 2 a b) (oder (binnenW 2 a c) (und (verlaengerung a c) (binnenW 3 a c))))
+
+/-- § 7 Abs 3 Z 14: Gibt es zwei frühere Vormerkdelikte, mit denen `z14W` zutrifft? -/
+def dritteW (r : Register) (t : Datum) : Wertung :=
+  irgendeine ((paare r.fruehere).map fun p => z14W p.1 p.2 t)
+
+/-- § 30b Abs 1 Z 2 mit § 30a Abs 4: ein früheres Vormerkdelikt binnen zwei Jahren vor dem neuen. -/
+def zweiteW (r : Register) (t : Datum) : Wertung :=
+  irgendeine (r.fruehere.map fun p => und (ofBool (erfasst p)) (binnenW 2 p t))
 
 /-- Folge aus den einzelnen Bedingungen, in der Reihenfolge des Gesetzes: Z 14 und Z 15 gehen der
     besonderen Maßnahme vor (§ 30b Abs 2 Z 1); Nachschulung oder begleitende Maßnahme führen zum
@@ -155,69 +319,141 @@ def folgeAus (z14 z15 tateinheit zweite abstand : Bool) : Folge :=
     if abstand then .abstandVonMassnahme else .besondereMassnahme
   else .nurVormerkung
 
-/-- Folge eines neuen Vormerkdelikts nach §§ 30a, 30b und § 7 Abs 3 Z 14 und 15 FSG. -/
-def folge (r : Register) (d : NeuesDelikt) : Folge :=
-  folgeAus (dritteImFenster r d.monat) r.massnahmeBereits d.mehrereInTateinheit
-    (zweiteImFenster r d.monat) (d.nachschulungAngeordnet || d.begleitendeMassnahme)
+/-- `folgeAus` mit offenen Wertungen: die strengste und die weiteste Entscheidung; gehen sie gleich aus, steht die Folge fest, sonst
+    ist sie offen. -/
+def folgeW (z14 : Wertung) (z15 tateinheit : Bool) (zweite : Wertung) (abstand : Bool) : Folge :=
+  let u := folgeAus (decide (z14 = ja)) z15 tateinheit (decide (zweite = ja)) abstand
+  let o := folgeAus (decide (z14 ≠ nein)) z15 tateinheit (decide (zweite ≠ nein)) abstand
+  if u = o then u else .offen
 
-/-- Beispiele: das erste Delikt ist nur eine Vormerkung; zwei in Tateinheit führen sofort zu einer
-    besonderen Maßnahme; das zweite binnen zwei Jahren ebenso; das dritte binnen zwei Jahren ist eine
-    bestimmte Tatsache nach § 7 Abs 3 Z 14. -/
+/-- Untere Grenze der Folge (jede offene Frage verneint). -/
+def unten (r : Register) (d : NeuesDelikt) : Folge :=
+  folgeAus (decide (dritteW r d.datum = ja)) r.massnahmeBereits d.mehrereInTateinheit
+    (decide (zweiteW r d.datum = ja)) (d.nachschulungAngeordnet || d.begleitendeMassnahme)
+
+/-- Obere Grenze der Folge (jede offene Frage bejaht). -/
+def oben (r : Register) (d : NeuesDelikt) : Folge :=
+  folgeAus (decide (dritteW r d.datum ≠ nein)) r.massnahmeBereits d.mehrereInTateinheit
+    (decide (zweiteW r d.datum ≠ nein)) (d.nachschulungAngeordnet || d.begleitendeMassnahme)
+
+/-- Folge eines neuen Vormerkdelikts nach §§ 30a, 30b, 41 Abs 10, 43 Abs 14 und § 7 Abs 3 Z 14 und 15 FSG. -/
+def folge (r : Register) (d : NeuesDelikt) : Folge :=
+  if erfasst d.datum then
+    folgeW (dritteW r d.datum) r.massnahmeBereits d.mehrereInTateinheit (zweiteW r d.datum)
+      (d.nachschulungAngeordnet || d.begleitendeMassnahme)
+  else .nichtErfasst
+
+/-- Steht eine bestimmte Tatsache nach § 7 Abs 3 Z 14 oder 15 fest? Die Antwort auf die Verkehrsunzuverlässigkeit kann feststehen,
+    auch wenn `folge` offen ist (offen, ob Z 14 oder Z 15). -/
+def bestimmteTatsacheW (r : Register) (d : NeuesDelikt) : Wertung :=
+  und (ofBool (erfasst d.datum)) (oder (dritteW r d.datum) (ofBool r.massnahmeBereits))
+
+/-- Beispiele: das erste Delikt ist nur eine Vormerkung; zwei in Tateinheit führen sofort zu einer besonderen Maßnahme; das zweite
+    binnen zwei Jahren ebenso, am Jahrestag ist es offen; das dritte binnen zwei Jahren ist eine bestimmte Tatsache nach § 7 Abs 3 Z 14. -/
 example :
-    folge {} { monat := 0 } = .nurVormerkung ∧
-    folge {} { monat := 0, mehrereInTateinheit := true } = .besondereMassnahme ∧
-    folge { fruehere := [0] } { monat := 20 } = .besondereMassnahme ∧
-    folge { fruehere := [0] } { monat := 30 } = .nurVormerkung ∧
-    folge { fruehere := [0, 10] } { monat := 20 } = .bestimmteTatsacheZ14 ∧
-    folge { fruehere := [0], massnahmeBereits := true } { monat := 20 } = .bestimmteTatsacheZ15 := by
+    folge {} { datum := ⟨2027, 1, 15⟩ } = .nurVormerkung ∧
+    folge {} { datum := ⟨2027, 1, 15⟩, mehrereInTateinheit := true } = .besondereMassnahme ∧
+    folge { fruehere := [⟨2027, 1, 15⟩] } { datum := ⟨2028, 9, 15⟩ } = .besondereMassnahme ∧
+    folge { fruehere := [⟨2027, 1, 15⟩] } { datum := ⟨2029, 1, 15⟩ } = .offen ∧
+    folge { fruehere := [⟨2027, 1, 15⟩] } { datum := ⟨2029, 7, 15⟩ } = .nurVormerkung ∧
+    folge { fruehere := [⟨2027, 1, 15⟩, ⟨2027, 11, 15⟩] } { datum := ⟨2028, 9, 15⟩ } = .bestimmteTatsacheZ14 ∧
+    folge { fruehere := [⟨2027, 1, 15⟩], massnahmeBereits := true } { datum := ⟨2028, 9, 15⟩ } = .bestimmteTatsacheZ15 := by
+  decide
+
+/-- **Übergang (§ 41 Abs 10, § 43 Abs 14), beide Grenztage:** Ein erstes Delikt am 1. März 2011 verlängert, am 28. Februar 2011 ist
+    das offen; liegen alle drei Delikte davor oder war das erste am 1. März 2011 älter als zwei Jahre, gibt es keine Verlängerung.
+    Delikte am 30. Juni 2005 zählen nicht, ab dem 1. Juli 2005 schon. -/
+theorem uebergang_grenztage :
+    z14W ⟨2011, 3, 1⟩ ⟨2012, 6, 1⟩ ⟨2013, 6, 1⟩ = ja ∧ z14W ⟨2011, 2, 28⟩ ⟨2012, 6, 1⟩ ⟨2013, 6, 1⟩ = offen ∧
+    z14W ⟨2008, 1, 1⟩ ⟨2009, 6, 1⟩ ⟨2010, 6, 1⟩ = nein ∧ z14W ⟨2009, 1, 1⟩ ⟨2010, 1, 1⟩ ⟨2011, 6, 1⟩ = nein ∧
+    z14W ⟨2005, 6, 30⟩ ⟨2005, 7, 1⟩ ⟨2005, 8, 1⟩ = nein ∧ z14W ⟨2005, 7, 1⟩ ⟨2005, 8, 1⟩ ⟨2005, 9, 1⟩ = ja ∧
+    folge {} { datum := ⟨2005, 6, 30⟩ } = .nichtErfasst ∧ folge {} { datum := ⟨2005, 7, 1⟩ } = .nurVormerkung := by
   decide
 
 /-- Befund: Das zweite Delikt innerhalb von zwei Jahren verlängert das Fenster auf drei Jahre. -/
 theorem fenster_verlaengert_sich :
-    folge { fruehere := [0, 23] } { monat := 35 } = .bestimmteTatsacheZ14 ∧
-    folge { fruehere := [0, 25] } { monat := 35 } = .besondereMassnahme ∧
-    folge { fruehere := [0, 23], massnahmeBereits := true } { monat := 37 }
+    folge { fruehere := [⟨2027, 1, 15⟩, ⟨2028, 12, 15⟩] } { datum := ⟨2029, 12, 15⟩ } = .bestimmteTatsacheZ14 ∧
+    folge { fruehere := [⟨2027, 1, 15⟩, ⟨2029, 2, 20⟩] } { datum := ⟨2029, 12, 15⟩ } = .besondereMassnahme ∧
+    folge { fruehere := [⟨2027, 1, 15⟩, ⟨2028, 12, 15⟩], massnahmeBereits := true } { datum := ⟨2030, 2, 20⟩ }
       = .bestimmteTatsacheZ15 ∧
-    folge { fruehere := [0, 23] } { monat := 48 } = .nurVormerkung := by
+    folge { fruehere := [⟨2027, 1, 15⟩, ⟨2028, 12, 15⟩] } { datum := ⟨2031, 1, 15⟩ } = .nurVormerkung := by
   decide
 
 /-- Befund (§ 30b Abs 2 Z 2): Wird wegen des neuen Delikts eine Nachschulung nach § 4 Abs 3 FSG
     angeordnet (Probeführerschein), so wird von der besonderen Maßnahme Abstand genommen; beim
     nächsten Vormerkdelikt zählt das für § 7 Abs 3 Z 15. -/
-theorem nachschulung_verdraengt_massnahme (r : Register) (d : NeuesDelikt)
-    (h14 : dritteImFenster r d.monat = false) (h15 : r.massnahmeBereits = false)
-    (hz : zweiteImFenster r d.monat = true) (hn : d.nachschulungAngeordnet = true) :
+theorem nachschulung_verdraengt_massnahme (r : Register) (d : NeuesDelikt) (he : erfasst d.datum = true)
+    (h14 : dritteW r d.datum = nein) (h15 : r.massnahmeBereits = false) (hz : zweiteW r d.datum = ja)
+    (hn : d.nachschulungAngeordnet = true) :
     folge r d = .abstandVonMassnahme := by
-  simp [folge, folgeAus, h14, h15, hz, hn]
+  cases ht : d.mehrereInTateinheit <;> simp [folge, folgeW, folgeAus, he, h14, h15, hz, hn, ht]
 
 set_option synthInstance.maxSize 1024 in
-/-- Hilfssatz: Werden Bedingungen nur zusätzlich erfüllt, sinkt der Rang nie (er steigt oder bleibt
-    gleich). -/
-private theorem folgeAus_monoton : ∀ a b c d a' d' e : Bool,
+/-- Hilfssatz: Werden Bedingungen nur zusätzlich erfüllt, sinkt der Rang nie (er steigt oder bleibt gleich). -/
+theorem folgeAus_monoton : ∀ a b c d a' d' e : Bool,
     (a = true → a' = true) → (d = true → d' = true) →
     (folgeAus a b c d e).rang ≤ (folgeAus a' b c d' e).rang := by
   decide
 
-private theorem any_cons_mono {α : Type} (f : α → Bool) (x : α) (xs : List α) :
-    xs.any f = true → (x :: xs).any f = true := by
-  intro h
-  simp only [List.any_cons, h, Bool.or_true]
+/-- Hilfssatz: Mehr Glieder machen `irgendeine` nie kleiner. -/
+theorem irgendeine_mehr (l l' : List Wertung) :
+    (irgendeine l = ja → irgendeine (l' ++ l) = ja) ∧ (irgendeine l ≠ nein → irgendeine (l' ++ l) ≠ nein) := by
+  induction l' with
+  | nil => simp
+  | cons x xs ih =>
+    have h : irgendeine (x :: xs ++ l) = oder x (irgendeine (xs ++ l)) := rfl
+    rw [h]
+    refine ⟨fun hj => ?_, fun hn => ?_⟩
+    · rw [ih.1 hj]; cases x <;> rfl
+    · have := ih.2 hn
+      revert this
+      cases x <;> cases irgendeine (xs ++ l) <;> simp [oder]
 
-private theorem any_append_mono {α : Type} (f : α → Bool) (ys xs : List α) :
-    xs.any f = true → (ys ++ xs).any f = true := by
-  intro h
-  simp only [List.any_append, h, Bool.or_true]
+/-- Befund: Eine zusätzliche frühere Vormerkung macht weder die untere noch die obere Grenze der Folge milder. -/
+theorem fruehere_vormerkung_nie_milder (r : Register) (p : Datum) (d : NeuesDelikt) :
+    (unten r d).rang ≤ (unten { r with fruehere := p :: r.fruehere } d).rang ∧
+    (oben r d).rang ≤ (oben { r with fruehere := p :: r.fruehere } d).rang := by
+  have h14 : dritteW { r with fruehere := p :: r.fruehere } d.datum
+      = irgendeine (((r.fruehere.map fun y => if Datum.le p y then (p, y) else (y, p)).map fun q => z14W q.1 q.2 d.datum) ++
+          (paare r.fruehere).map fun q => z14W q.1 q.2 d.datum) := by
+    simp only [dritteW, paare, List.map_append]
+  have h2 : zweiteW { r with fruehere := p :: r.fruehere } d.datum
+      = irgendeine ([und (ofBool (erfasst p)) (binnenW 2 p d.datum)] ++
+          r.fruehere.map fun q => und (ofBool (erfasst q)) (binnenW 2 q d.datum)) := rfl
+  have m1 := irgendeine_mehr ((paare r.fruehere).map fun q => z14W q.1 q.2 d.datum)
+    ((r.fruehere.map fun y => if Datum.le p y then (p, y) else (y, p)).map fun q => z14W q.1 q.2 d.datum)
+  have m2 := irgendeine_mehr (r.fruehere.map fun q => und (ofBool (erfasst q)) (binnenW 2 q d.datum))
+    [und (ofBool (erfasst p)) (binnenW 2 p d.datum)]
+  rw [← h14, ← dritteW] at m1
+  rw [← h2, ← zweiteW] at m2
+  constructor
+  · apply folgeAus_monoton
+    · simp only [decide_eq_true_eq]; exact m1.1
+    · simp only [decide_eq_true_eq]; exact m2.1
+  · apply folgeAus_monoton
+    · simp only [decide_eq_true_eq]; exact m1.2
+    · simp only [decide_eq_true_eq]; exact m2.2
 
-/-- Befund: Eine zusätzliche frühere Vormerkung macht die Folge eines neuen Delikts nie milder. -/
-theorem fruehere_vormerkung_nie_milder (r : Register) (p : Nat) (d : NeuesDelikt) :
-    (folge r d).rang ≤ (folge { r with fruehere := p :: r.fruehere } d).rang := by
-  unfold folge
-  apply folgeAus_monoton
-  · intro h
-    simp only [dritteImFenster, paare] at h ⊢
-    exact any_append_mono _ _ _ h
-  · intro h
-    simp only [zweiteImFenster] at h ⊢
-    exact any_cons_mono _ _ _ h
+/-- **Monotonie:** Entscheidet man die offene Frage nach Z 14, verfeinert sich die Folge. -/
+theorem folgeW_monoton_z14 (z15 tateinheit : Bool) (zweite : Wertung) (abstand : Bool) :
+    Grundlagen.WertungSchnittstelle.Monoton (fun w : Wertung => folgeW w z15 tateinheit zweite abstand) := by
+  intro a a' h
+  have h : a = offen ∨ a = a' := h
+  show folgeW a z15 tateinheit zweite abstand = Folge.offen ∨
+    folgeW a z15 tateinheit zweite abstand = folgeW a' z15 tateinheit zweite abstand
+  rcases h with rfl | rfl
+  · cases z15 <;> cases tateinheit <;> cases zweite <;> cases abstand <;> cases a' <;> decide
+  · exact Or.inr rfl
+
+/-- **Monotonie:** Dasselbe für die offene Frage nach der zweiten Vormerkung. -/
+theorem folgeW_monoton_zweite (z14 : Wertung) (z15 tateinheit abstand : Bool) :
+    Grundlagen.WertungSchnittstelle.Monoton (fun w : Wertung => folgeW z14 z15 tateinheit w abstand) := by
+  intro a a' h
+  have h : a = offen ∨ a = a' := h
+  show folgeW z14 z15 tateinheit a abstand = Folge.offen ∨
+    folgeW z14 z15 tateinheit a abstand = folgeW z14 z15 tateinheit a' abstand
+  rcases h with rfl | rfl
+  · cases z15 <;> cases tateinheit <;> cases z14 <;> cases abstand <;> cases a' <;> decide
+  · exact Or.inr rfl
 
 end AustrianLawLean.FSG.Vormerksystem

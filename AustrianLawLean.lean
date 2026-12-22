@@ -1618,7 +1618,6 @@ import AustrianLawLean.Fragen.Verwaltungsverfahren
 import AustrianLawLean.Fragen.VolksanwaltschaftAllaussagen
 import AustrianLawLean.Fragen.Volksbegehren
 import AustrianLawLean.Fragen.Vormerkungen
-import AustrianLawLean.Fragen.VormerkungenTage
 import AustrianLawLean.Fragen.VwGGAufwandersatzAllaussagen
 import AustrianLawLean.Fragen.Waehlerevidenz
 import AustrianLawLean.Fragen.Waffen
@@ -1660,7 +1659,6 @@ import AustrianLawLean.FSG.Pruefung
 import AustrianLawLean.FSG.PruefungAllaussagen
 import AustrianLawLean.FSG.Vormerksystem
 import AustrianLawLean.FSG.VormerksystemAllaussagen
-import AustrianLawLean.FSG.VormerksystemFenster
 import AustrianLawLean.FSGGV.Eignung
 import AustrianLawLean.FSGGV.Sehen
 import AustrianLawLean.FSGGV.SehenAllgemein

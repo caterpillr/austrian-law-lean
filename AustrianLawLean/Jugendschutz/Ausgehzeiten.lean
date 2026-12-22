@@ -40,15 +40,11 @@ Ausgehzeiten (nicht nur ein Vergleich mit Wien).
 Ländern die Grenzen der erlaubten Zeit selbst dazugehören (`Uhrzeit.zwischen`): 23:00 Uhr und 5:00
 Uhr sind für Unter-14-Jährige erlaubt, 23:01 Uhr nicht (`grenze_standard`). Die Gesetze formulieren
 verschieden: Wien, Burgenland, Niederösterreich, Steiermark und Oberösterreich beschreiben die
-erlaubte Zeit („von … Uhr bis … Uhr“; dort liegt „Grenzminute erlaubt“ nahe), Kärnten, Salzburg, Tirol
-und Vorarlberg die verbotene Zeit (dort liegt „Grenzminute verboten“ näher). Die einheitliche Lesart
-„Grenzminute erlaubt“ geht also in vier Ländern gegen den näherliegenden Wortlaut und dient der
-Vergleichbarkeit (Wortlautfrage ohne eigenen Rechtssatz, nicht als Spannung geführt). Die Sätze dieses
-Moduls gelten für diese einheitliche Lesart. Wird die Grenzminute in allen Ländern gleich als
-verboten gelesen, ist zu erwarten, dass Ordnung und Monotonie bleiben (nicht bewiesen). Wird sie länderweise nach der Fassung
-gelesen (erlaubt in den fünf, verboten in den vier Ländern), zerfällt die Standardgruppe an den
-Grenzminuten (23:00, 1:00, 5:00) in zwei Gruppen, und `standard_gleich`, `laender_gleich_gdw` und
-`ooe_strenger_als_standard` gelten dann nur für die übrigen Minuten; das beweist dieses Modul nicht; `Jugendschutz.AusgehzeitenGrenzminute` beweist für die länderweise Lesart den Zerfall der Standardgruppe (`fassung_standard_gleich_gdw`) und `ooe_strenger_als_standard_fassung`, nicht `laender_gleich_gdw`.
+erlaubte Zeit („von … Uhr bis … Uhr“), Kärnten, Salzburg, Tirol und Vorarlberg die verbotene. Aus dieser Formulierung folgt nichts darüber,
+ob die Grenzminuten selbst dazugehören (Tirols ‚zwischen‘ spricht eher dagegen, dass 23:00 Uhr zur Sperrzeit gehört). Die Sätze dieses
+Moduls gelten für die einheitliche Lesart „Grenzminute erlaubt“; sie dient der Vergleichbarkeit (Wortlautfrage ohne eigenen Rechtssatz, nicht
+als Spannung geführt). `Jugendschutz.AusgehzeitenGrenzminute` führt Anfang und Ende der Sperrzeit als getrennte Lesarten: außerhalb der
+Grenzminuten ist das Ergebnis in jeder Lesart dasselbe.
 
 ## Welche Sätze die Zahlen sichern
 

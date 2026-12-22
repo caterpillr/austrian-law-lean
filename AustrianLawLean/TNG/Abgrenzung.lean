@@ -69,7 +69,9 @@ Monate und 14 Tage zu. Für jedes gültige Abschlussdatum ab 2000 endet die
 KSchG-Frist dann mindestens 273 Tage nach dem Ende der TNG-Frist, wenn das Vertragsdokument spätestens am Abschlusstag übergeben wurde und die
 Informationen nie nachgereicht werden (bei späterer Übergabe beginnt die TNG-Frist später; sie kann dann sogar nach der KSchG-Frist
 enden, `beispiel_spaete_uebergabe`). Satz: `ohne_information_kschg_laenger`, im Tagesmodell und vor jeder Verschiebung über
-freie Tage; 273 wird erreicht (`beispiel_abstand_273`). Ob die Vertragsunterlagen eine Urkunde im Sinn des § 3 Abs 1 KSchG sind, ist eine Tatsache des Einzelfalls und geht als
+freie Tage; 273 wird erreicht (`beispiel_abstand_273`). Die 273 Tage gelten nur unter der Lesart `kumulativ`: Fehlt auch das
+Rücktrittsformular, kann die TNG-Frist nach der anderen Lesart (`getrennt`, ein Jahr und 14 Tage) so lang sein wie die KSchG-Frist oder länger
+(`beispiel_ohne_formblatt_offen`); `gesamtende` rechnet deshalb beide TNG-Enden. Ob die Vertragsunterlagen eine Urkunde im Sinn des § 3 Abs 1 KSchG sind, ist eine Tatsache des Einzelfalls und geht als
 Parameter ein.
 
 ## Rechnung (Lesarten)
@@ -103,6 +105,10 @@ Parameter ein.
 
 **Wortlaut:** § 3 Abs 1 Satz 4 KSchG (`NOR40204682`): „Ist die Ausfolgung einer solchen Urkunde unterblieben, so steht dem Verbraucher
 das Rücktrittsrecht für eine Frist von zwölf Monaten und 14 Tagen ab Vertragsabschluss beziehungsweise Warenlieferung zu;“
+
+**Formblatt:** Die Formblätter in den Anhängen der Richtlinie sagen: ‚Über das Widerrufsrecht hinaus können nationale vertragsrechtliche
+Bestimmungen dem Verbraucher zusätzliche Rechte verleihen, z. B. das Recht, den Vertrag im Falle einer unterlassenen Information zu beenden.‘
+Das spricht neben Art 1 Abs 2 dafür, dass ein solches Recht möglich ist; ob § 3 KSchG eines ist, sagt es nicht.
 
 **Richtlinie:** 2008/122/EG (CELEX 32008L0122, `eu-text-v1` sha256:3cd898c14a5283171f791bd91a87e287e116a2b47d5607896d32c1e1cf6003ad,
 abgerufen am 22. 12. 2026), Erwägungsgrund 3: bestimmte Aspekte sollen ‚in vollem Umfang harmonisiert werden. Die Mitgliedstaaten
@@ -322,13 +328,13 @@ inductive Ausgang where
 instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Ausgang :=
   Grundlagen.WertungSchnittstelle.Verfeinerbar.flach Ausgang.offen
 
-/-- Letzter Tag der Rücktrittserklärung. `tngEnde`: Ende nach §§ 8, 9 TNG; `kschg`: Ende nach § 3 Abs 1 KSchG, wenn dieses Recht
+/-- Letzter Tag der Rücktrittserklärung bei einem bestimmten TNG-Ende. `tngEnde`: Ende nach §§ 8, 9 TNG; `kschg`: Ende nach § 3 Abs 1 KSchG, wenn dieses Recht
     besteht (`none`: besteht nicht). `kschgVerdraengt`: Verdrängt das TNG als das speziellere Gesetz das Recht nach § 3 KSchG?
     (Wertung, kein Wortlaut und keine Entscheidung im RIS; `ja`: nur das TNG-Ende, `nein`: das spätere der beiden Enden.)
     Bei `offen` steht das Ende fest, wenn das KSchG-Ende nicht nach dem TNG-Ende liegt, sonst bleibt es offen. Verglichen werden die
     Enden vor jeder Verschiebung über freie Tage. Dass das Ende nie vor dem TNG-Ende liegt, folgt aus dem Fortbestand der Rechte
     nach §§ 8, 9 TNG neben § 3 KSchG, nicht aus § 1 Abs 2 TNG (der betrifft nachteilige Vereinbarungen). -/
-def gesamtende (kschgVerdraengt : Wertung.Wertung) (tngEnde : Nat) (kschg : Option Nat) : Ausgang :=
+def gesamtendeAm (kschgVerdraengt : Wertung.Wertung) (tngEnde : Nat) (kschg : Option Nat) : Ausgang :=
   match kschg with
   | none => .am tngEnde
   | some k =>
@@ -337,63 +343,114 @@ def gesamtende (kschgVerdraengt : Wertung.Wertung) (tngEnde : Nat) (kschg : Opti
     | .nein => .am (max tngEnde k)
     | .offen => if k ≤ tngEnde then .am tngEnde else .offen
 
-/-- **Satz (feststehend schlägt offen, ausgewiesen: entfaltet `gesamtende`):** Liegt das KSchG-Ende nicht nach dem TNG-Ende (oder besteht das Recht nicht), steht das
+/-- **Satz (feststehend schlägt offen, ausgewiesen: entfaltet `gesamtendeAm`):** Liegt das KSchG-Ende nicht nach dem TNG-Ende (oder besteht das Recht nicht), steht das
     Ende fest, wie auch die Wertung steht. -/
-theorem feststehend_schlaegt_offen (w : Wertung.Wertung) (t : Nat) (kschg : Option Nat)
-    (h : ∀ k, kschg = some k → k ≤ t) : gesamtende w t kschg = .am t := by
+theorem feststehendAm_schlaegt_offen (w : Wertung.Wertung) (t : Nat) (kschg : Option Nat)
+    (h : ∀ k, kschg = some k → k ≤ t) : gesamtendeAm w t kschg = .am t := by
   cases kschg with
   | none => rfl
   | some k =>
     have hk := h k rfl
-    cases w <;> simp [gesamtende, hk, Nat.max_eq_left]
+    cases w <;> simp [gesamtendeAm, hk, Nat.max_eq_left]
 
-/-- **Satz (wann offen, ausgewiesen: entfaltet `gesamtende`):** Das Ende ist offen genau dann, wenn die Wertung offen ist, das KSchG-Recht besteht und sein Ende nach
+/-- **Satz (wann offen, ausgewiesen: entfaltet `gesamtendeAm`):** Das Ende ist offen genau dann, wenn die Wertung offen ist, das KSchG-Recht besteht und sein Ende nach
     dem TNG-Ende liegt. -/
-theorem gesamtende_offen_gdw (w : Wertung.Wertung) (t : Nat) (kschg : Option Nat) :
-    gesamtende w t kschg = .offen ↔ w = .offen ∧ ∃ k, kschg = some k ∧ t < k := by
+theorem gesamtendeAm_offen_gdw (w : Wertung.Wertung) (t : Nat) (kschg : Option Nat) :
+    gesamtendeAm w t kschg = .offen ↔ w = .offen ∧ ∃ k, kschg = some k ∧ t < k := by
   cases kschg with
-  | none => simp [gesamtende]
-  | some k => cases w <;> by_cases hk : k ≤ t <;> simp [gesamtende, hk] <;> omega
+  | none => simp [gesamtendeAm]
+  | some k => cases w <;> by_cases hk : k ≤ t <;> simp [gesamtendeAm, hk] <;> omega
 
-/-- **Satz (nie vor dem TNG-Ende, ausgewiesen: entfaltet `gesamtende`):** Welche Wertung auch gilt, das Ergebnis liegt nie vor
+/-- **Satz (nie vor dem TNG-Ende, ausgewiesen: entfaltet `gesamtendeAm`):** Welche Wertung auch gilt, das Ergebnis liegt nie vor
     `tngEnde`. -/
-theorem gesamtende_nie_vor_tng (w : Wertung.Wertung) (t : Nat) (kschg : Option Nat) (e : Nat)
-    (h : gesamtende w t kschg = .am e) : t ≤ e := by
+theorem gesamtendeAm_nie_vor_tng (w : Wertung.Wertung) (t : Nat) (kschg : Option Nat) (e : Nat)
+    (h : gesamtendeAm w t kschg = .am e) : t ≤ e := by
   cases kschg with
-  | none => simp [gesamtende] at h; omega
-  | some k => cases w <;> by_cases hk : k ≤ t <;> simp_all [gesamtende] <;> omega
+  | none => simp [gesamtendeAm] at h; omega
+  | some k => cases w <;> by_cases hk : k ≤ t <;> simp_all [gesamtendeAm] <;> omega
 
 /-- **Satz (Monotonie):** Entscheidet man die offene Frage, verfeinert sich das Ergebnis. -/
-theorem gesamtende_monoton (t : Nat) (kschg : Option Nat) :
-    Grundlagen.WertungSchnittstelle.Monoton (fun w : Wertung.Wertung => gesamtende w t kschg) := by
+theorem gesamtendeAm_monoton (t : Nat) (kschg : Option Nat) :
+    Grundlagen.WertungSchnittstelle.Monoton (fun w : Wertung.Wertung => gesamtendeAm w t kschg) := by
   intro a a' h
-  show gesamtende a t kschg = Ausgang.offen ∨ gesamtende a t kschg = gesamtende a' t kschg
+  show gesamtendeAm a t kschg = Ausgang.offen ∨ gesamtendeAm a t kschg = gesamtendeAm a' t kschg
   have h : a = Wertung.Wertung.offen ∨ a = a' := h
   rcases h with h | h
   · subst h
     cases kschg with
-    | none => cases a' <;> simp [gesamtende]
-    | some k => cases a' <;> by_cases hk : k ≤ t <;> simp [gesamtende, hk]
+    | none => cases a' <;> simp [gesamtendeAm]
+    | some k => cases a' <;> by_cases hk : k ≤ t <;> simp [gesamtendeAm, hk]
   · subst h; exact Or.inr rfl
 
 /-- **Satz (Exaktheit):** Ist das Ende offen, gibt es zwei Entscheidungen der Wertung mit verschiedenen bestimmten Enden (`ja`:
     das TNG-Ende, `nein`: das spätere KSchG-Ende). Offen ist das Ende also nur, weil die Frage wirklich etwas ändert. -/
-theorem gesamtende_exakt (t : Nat) (kschg : Option Nat) :
-    Grundlagen.WertungSchnittstelle.Exakt (fun w : Wertung.Wertung => gesamtende w t kschg) := by
+theorem gesamtendeAm_exakt (t : Nat) (kschg : Option Nat) :
+    Grundlagen.WertungSchnittstelle.Exakt (fun w : Wertung.Wertung => gesamtendeAm w t kschg) := by
   intro a ha
-  have ho : gesamtende a t kschg = .offen := by
+  have ho : gesamtendeAm a t kschg = .offen := by
     exact Classical.byContradiction fun hne => ha hne
-  obtain ⟨hw, k, hk, htk⟩ := (gesamtende_offen_gdw a t kschg).1 ho
+  obtain ⟨hw, k, hk, htk⟩ := (gesamtendeAm_offen_gdw a t kschg).1 ho
   subst hw
   refine ⟨.ja, .nein, Or.inl rfl, Or.inl rfl, ?_, ?_, ?_⟩
-  · show gesamtende .ja t kschg ≠ Ausgang.offen
-    subst hk; simp [gesamtende]
-  · show gesamtende .nein t kschg ≠ Ausgang.offen
-    subst hk; simp [gesamtende]
-  · show ¬ (gesamtende .ja t kschg = Ausgang.offen ∨ gesamtende .ja t kschg = gesamtende .nein t kschg)
+  · show gesamtendeAm .ja t kschg ≠ Ausgang.offen
+    subst hk; simp [gesamtendeAm]
+  · show gesamtendeAm .nein t kschg ≠ Ausgang.offen
+    subst hk; simp [gesamtendeAm]
+  · show ¬ (gesamtendeAm .ja t kschg = Ausgang.offen ∨ gesamtendeAm .ja t kschg = gesamtendeAm .nein t kschg)
     subst hk
-    simp [gesamtende]
+    simp [gesamtendeAm]
     omega
+
+/-- Letzter Tag der Rücktrittserklärung mit dem TNG-Ende aus `TNG.Ruecktritt.fristende`: Ist dieses offen (`kumulativ` gegen `getrennt`,
+    wenn Informationen und Rücktrittsformular fehlen), werden beide Enden gerechnet; stimmen die Ergebnisse überein, steht das Ende fest,
+    sonst ist es offen. -/
+def gesamtende (kschgVerdraengt : Wertung.Wertung) (tng : TNG.Ruecktritt.Fristende) (kschg : Option Nat) : Ausgang :=
+  match tng with
+  | .am t => gesamtendeAm kschgVerdraengt t kschg
+  | .offen k g =>
+    if gesamtendeAm kschgVerdraengt k kschg = gesamtendeAm kschgVerdraengt g kschg then gesamtendeAm kschgVerdraengt k kschg
+    else .offen
+
+/-- **Satz (nie vor dem TNG-Ende):** Ein feststehendes Ergebnis liegt nie vor dem TNG-Ende; bei offenem TNG-Ende vor keinem der beiden Enden. -/
+theorem gesamtende_nie_vor_tng (w : Wertung.Wertung) (tng : TNG.Ruecktritt.Fristende) (kschg : Option Nat) (e : Nat)
+    (h : gesamtende w tng kschg = .am e) :
+    match tng with
+    | .am t => t ≤ e
+    | .offen k g => k ≤ e ∧ g ≤ e := by
+  cases tng with
+  | am t => exact gesamtendeAm_nie_vor_tng w t kschg e h
+  | offen k g =>
+    simp only [gesamtende] at h
+    by_cases hh : gesamtendeAm w k kschg = gesamtendeAm w g kschg
+    · rw [ite_eq_left hh] at h
+      exact ⟨gesamtendeAm_nie_vor_tng w k kschg e h, gesamtendeAm_nie_vor_tng w g kschg e (hh ▸ h)⟩
+    · rw [ite_eq_right hh] at h
+      exact absurd h (by simp)
+
+/-- **Satz (Monotonie):** Entscheidet man die offene Frage nach der Verdrängung, verfeinert sich das Ergebnis. -/
+theorem gesamtende_monoton (tng : TNG.Ruecktritt.Fristende) (kschg : Option Nat) :
+    Grundlagen.WertungSchnittstelle.Monoton (fun w : Wertung.Wertung => gesamtende w tng kschg) := by
+  intro a a' h
+  show gesamtende a tng kschg = Ausgang.offen ∨ gesamtende a tng kschg = gesamtende a' tng kschg
+  cases tng with
+  | am t => exact gesamtendeAm_monoton t kschg a a' h
+  | offen k g =>
+    simp only [gesamtende]
+    by_cases hh : gesamtendeAm a k kschg = gesamtendeAm a g kschg
+    · rw [ite_eq_left hh]
+      have h1 : gesamtendeAm a k kschg = Ausgang.offen ∨ gesamtendeAm a k kschg = gesamtendeAm a' k kschg :=
+        gesamtendeAm_monoton k kschg a a' h
+      have h2 : gesamtendeAm a g kschg = Ausgang.offen ∨ gesamtendeAm a g kschg = gesamtendeAm a' g kschg :=
+        gesamtendeAm_monoton g kschg a a' h
+      rcases h1 with h1 | h1
+      · exact Or.inl h1
+      · rcases h2 with h2 | h2
+        · exact Or.inl (hh.trans h2)
+        · have : gesamtendeAm a' k kschg = gesamtendeAm a' g kschg := h1.symm.trans (hh.trans h2)
+          rw [ite_eq_left this]
+          exact Or.inr h1
+    · rw [ite_eq_right hh]
+      exact Or.inl rfl
 
 /-! ## Beide Schritte zusammen -/
 
@@ -402,7 +459,7 @@ theorem gesamtende_exakt (t : Nat) (kschg : Option Nat) :
     verdrängt; ‚zählt nicht‘ ist damit ‚Recht besteht nicht oder ist verdrängt‘. Außerhalb des TNG sagt die Funktion nichts
     (`none`: kein TNG-Ende, und das Ende allein nach dem KSchG ist nicht Gegenstand dieses Moduls). -/
 def endeFuerVertrag (v : Begriffe.Vertrag) (g : KSchG.Ruecktritt.Geschaeft) (faggSonst versVG : Bool)
-    (rl kschgVerdraengt : Wertung.Wertung) (tngEnde k : Nat) : Option Ausgang :=
+    (rl kschgVerdraengt : Wertung.Wertung) (tngEnde : TNG.Ruecktritt.Fristende) (k : Nat) : Option Ausgang :=
   if tngRuecktrittsrecht v then
     some (gesamtende (Wertung.Wertung.oder (Wertung.Wertung.nicht (kschgRecht v g faggSonst versVG rl)) kschgVerdraengt)
       tngEnde (some k))
@@ -441,14 +498,29 @@ example :
     Begriffe.imAnwendungsbereich v = true ∧ faggAusgenommen v .offen = .offen ∧ unterFagg v true .nein = .ja ∧
     kschgRecht v hotelVerkauf true false .ja = .ja := by decide
 
+/-- Fehlen am 1. März 2027 die Informationen **und** das Rücktrittsformular, sind die TNG-Enden 15. Juni 2027 (`kumulativ`) und 15. März 2028
+    (`getrennt`). Das KSchG-Ende (Tagesmodell) ist der 14. März 2028. Auch wenn das TNG § 3 KSchG nicht verdrängt, bleibt das Ende daher offen. -/
+def ohneFormblatt : TNG.Ruecktritt.Fristlage :=
+  { abschluss := ⟨2027, 3, 1⟩, dokument := ⟨2027, 3, 1⟩, informationen := none, ruecktrittsformular := none }
+
+theorem beispiel_ohne_formblatt_offen :
+    TNG.Ruecktritt.fristende ohneFormblatt.lage
+      = .offen (⟨2027, 6, 15⟩ : Datum).toTag (⟨2028, 3, 15⟩ : Datum).toTag ∧
+    kschgEnde ohneFormblatt none = (⟨2028, 3, 14⟩ : Datum).toTag ∧
+    gesamtende .nein (TNG.Ruecktritt.fristende ohneFormblatt.lage) (some (kschgEnde ohneFormblatt none)) = .offen ∧
+    gesamtende .ja (TNG.Ruecktritt.fristende ohneFormblatt.lage) (some (kschgEnde ohneFormblatt none)) = .offen ∧
+    gesamtende .nein (.am 1) (some 2) = .am 2 := by decide
+
 /-- Hotelverkauf ohne Informationen: Verdrängt das TNG nicht, gilt das KSchG-Ende; in den Geschäftsräumen (kein Recht nach
     § 3 KSchG) steht das TNG-Ende auch bei offener Verdrängung fest. -/
 example :
-    let t := TNG.Ruecktritt.endeKumulativ ohneInformationen.lage
+    let t := TNG.Ruecktritt.fristende ohneInformationen.lage
+    let e := TNG.Ruecktritt.endeKumulativ ohneInformationen.lage
     let k := kschgEnde ohneInformationen none
+    t = .am e ∧
     endeFuerVertrag zehnJahre hotelVerkauf true false .offen .nein t k = some (.am k) ∧
     endeFuerVertrag zehnJahre hotelVerkauf true false .offen .offen t k = some .offen ∧
-    endeFuerVertrag zehnJahre { hotelVerkauf with ort := .geschaeftsraeume } true false .offen .offen t k = some (.am t) ∧
+    endeFuerVertrag zehnJahre { hotelVerkauf with ort := .geschaeftsraeume } true false .offen .offen t k = some (.am e) ∧
     endeFuerVertrag Begriffe.jahresvertrag hotelVerkauf true false .nein .nein t k = none := by decide
 
 /-- Im Beispiel `ohneInformationen` (Informationen nie erhalten, keine Urkunde nach § 3 Abs 1 KSchG): Das Ende nach dem TNG ist
@@ -456,11 +528,11 @@ example :
     das Ende offen; wird die Frage entschieden, steht es fest. Hat der Verbraucher eine Urkunde mit Belehrung am Abschlusstag
     erhalten, liegt das KSchG-Ende nicht nach dem TNG-Ende, und das Ende steht auch bei offener Frage fest. -/
 example :
-    let t := TNG.Ruecktritt.endeKumulativ ohneInformationen.lage
+    let t := TNG.Ruecktritt.fristende ohneInformationen.lage
     let k := kschgEnde ohneInformationen none
     gesamtende .offen t (some k) = .offen ∧
     gesamtende .ja t (some k) = .am (ohneInformationen.abschluss.toTag + 106) ∧
     gesamtende .nein t (some k) = .am (ohneInformationen.abschluss.toTag + 379) ∧
-    gesamtende .offen t (some (kschgEnde ohneInformationen (some ⟨2028, 6, 1⟩))) = .am t := by decide
+    gesamtende .offen t (some (kschgEnde ohneInformationen (some ⟨2028, 6, 1⟩))) = .am (ohneInformationen.abschluss.toTag + 106) := by decide
 
 end AustrianLawLean.TNG.Abgrenzung

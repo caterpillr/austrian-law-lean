@@ -102,12 +102,13 @@ open TNG.Abgrenzung in
 /-- **Frage:** Derselbe Kauf, geschlossen am 1. Juni 2028. Ich habe am selben Tag das Vertragsdokument und das
     Rücktrittsformular bekommen, die vorgeschriebenen Informationen (samt Formblatt nach § 5 Abs 2 TNG) aber nie, und auch keine
     Urkunde mit Belehrung nach dem KSchG. Wie lange kann ich zurücktreten?
-    **Antwort:** Offen. Nach dem TNG (§ 9 Abs 1) endet die Frist bei diesem Mangel nach drei Monaten und 14 Tagen, hier am
-    15. September 2028; nach § 3 Abs 1 KSchG wären es zwölf Monate und 14 Tage (15. Juni 2029), wenn dieses Recht neben dem TNG
-    besteht. Ob das TNG oder die Richtlinie es verdrängt, ist nicht entschieden. -/
+    **Antwort:** Sicher ist nur der 15. September 2028: Bis dahin absenden. Ob danach noch etwas geht, ist offen. Nach dem TNG (§ 9 Abs 1)
+    endet die Frist bei diesem Mangel nach drei Monaten und 14 Tagen, also am 15. September 2028; nach § 3 Abs 1 KSchG wären es zwölf
+    Monate und 14 Tage (15. Juni 2029), wenn dieses Recht neben dem TNG besteht, und ob das TNG oder die Richtlinie es verdrängt, ist nicht
+    entschieden. Beide Tage sind vor einer Verschiebung über freie Tage gerechnet (beide sind Freitage). -/
 theorem frage_frist_ohne_informationen :
     endeFuerVertrag zehnJahre hotelVerkauf true false .offen .offen
-        (TNG.Ruecktritt.endeKumulativ ohneInformationen.lage) (kschgEnde ohneInformationen none) = some .offen ∧
+        (TNG.Ruecktritt.fristende ohneInformationen.lage) (kschgEnde ohneInformationen none) = some .offen ∧
     TNG.Ruecktritt.endeKumulativ ohneInformationen.lage = (⟨2028, 9, 15⟩ : Grundlagen.Datum).toTag ∧
     kschgEnde ohneInformationen none = (⟨2029, 6, 15⟩ : Grundlagen.Datum).toTag := by decide
 
