@@ -1,3 +1,5 @@
+import AustrianLawLean.StmkLBG.Fristen
+
 /-!
 # Oö. Leichenbestattungsgesetz 1985 (OoeLBG): Bestattungszeitraum
 
@@ -18,10 +20,16 @@ anatomisches Universitätsinstitut oder mit Bewilligung der Bürgermeisterin bzw
   (`stunden < 96`). Diese Lesart der Grenzen ist die nächstliegende; der Wortlaut sagt zum Zeitpunkt auf die Minute nichts.
 * **Kühlung verlängert die obere Grenze (Lesart):** Der zweite Satz wird als Ersatz der Obergrenze 96 Stunden durch zehn
   Tage (240 Stunden) gelesen, nicht als zusätzliche Möglichkeit neben der 96-Stunden-Regel. Die Untergrenze von 48 Stunden
-  gilt in beiden Fällen (`erlaubt`).
+  gilt in beiden Fällen (`erlaubt`). Nach dem Wortlaut kommt es darauf an, ob geeignete Kühl- oder
+  Konservierungsmöglichkeiten „vorhanden“ sind, nicht darauf, ob sie benützt wurden; die Eingabe `kuehlung` meint das.
+* **Zehn Tage (Lesart und offene Enden):** `erlaubt` liest „zehn Tage“ als 240 Stunden. Zählt man nach § 902 Abs 1 ABGB in
+  Kalendertagen (der Todestag zählt nicht), ist auch der ganze zehnte Tag noch gedeckt; ob dann ein Ende auf einem Sonntag oder
+  Feiertag nach § 903 Satz 3 ABGB rückt, ist ebenfalls offen. `obergrenzeMitKuehlungW` hält das fest: `ja` bis zum neunten Tag,
+  `offen` bis zum (verschobenen) zehnten, `nein` danach (nur die Obergrenze des Regelfalls).
 * **Ausnahmen (nicht modelliert):** Die Abgabe an ein anatomisches Universitätsinstitut und die Bewilligung der Bürgermeisterin
   bzw. des Bürgermeisters (Wertung, Auflagen) machen eine spätere Bestattung zulässig. Das Modell sagt deshalb nur, ob die
-  Bestattung im **Regelfall** zulässig ist; `false` heißt „nicht im Regelfall“, nicht „verboten“.
+  Bestattung im **Regelfall** zulässig ist; `false` heißt „nicht im Regelfall“. Die Ausnahmen des Satzes 3 betreffen nur eine
+  „spätere“ Bestattung, nicht die Untergrenze von 48 Stunden.
 
 ## Rechtsprechung
 
@@ -31,7 +39,8 @@ Keine Entscheidung gefunden: Abfrage am 13. 12. 2026 bei Vwgh, Lvwg, Vfgh und Ju
 
 * **Vor 48 Stunden nie im Regelfall (`vor_48_nie`, `untergrenze`):** Für jede Kühlung ist jede Stunde unter 48 unzulässig, die Stunde 48 zulässig.
 * **Ohne Kühlung endet der Zeitraum mit der Stunde 96 (`obergrenze_ohne_kuehlung`, für alle Stunden `ab_96_ohne_kuehlung_nie`), mit
-  Kühlung mit der Stunde 240 (`obergrenze_mit_kuehlung`, `ab_240_nie`).** „Kühlung“ steht im Modell auch für die Konservierungsmöglichkeiten des Wortlauts.
+  Kühlung mit der Stunde 240 (`obergrenze_mit_kuehlung`, `ab_240_nie`).** „Kühlung“ steht im Modell für vorhandene Kühl- oder Konservierungsmöglichkeiten.
+* **Am zehnten Kalendertag ist es offen (`zehnter_tag_offen`).**
 * **Kühlung macht nie weniger zulässig (`kuehlung_verlaengert`):** Jede Stunde, die ohne Kühlung zulässig ist, ist es mit
   Kühlung ebenso.
 
@@ -44,15 +53,36 @@ Keine Entscheidung gefunden: Abfrage am 13. 12. 2026 bei Vwgh, Lvwg, Vfgh und Ju
   `StmkLBG/Angehoerige.lean` und `KtnBStG/Angehoerige.lean`). Ebenso nicht die Bestattungsart (§ 17).
 -/
 
--- Modultabelle: § 15 Abs 1 OoeLBG (Oberösterreich) | `untergrenze`, `obergrenze_mit_kuehlung`, `kuehlung_verlaengert`
+-- Modultabelle: § 15 Abs 1 OoeLBG (Oberösterreich) | `untergrenze`, `obergrenze_mit_kuehlung`, `kuehlung_verlaengert`, `zehnter_tag_offen`
 
 namespace AustrianLawLean.OoeLBG.Fristen
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender Regel argKalender)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- § 15 Abs 1 OoeLBG im Regelfall: mindestens 48 Stunden nach dem Tod, und vor Ablauf von 96 Stunden
 bzw. mit geeigneter Kühlung (der Wortlaut nennt „Kühl- oder Konservierungsmöglichkeiten“; `kuehlung` steht für beide)
 vor Ablauf von zehn Tagen (240 Stunden) (Lesart, siehe Kopf). -/
 def erlaubt (kuehlung : Bool) (stunden : Nat) : Bool :=
   decide (48 ≤ stunden) && decide (stunden < (if kuehlung then 240 else 96))
+
+/-- § 15 Abs 1 Satz 2 OoeLBG in Kalendertagen, wenn Kühl- oder Konservierungsmöglichkeiten vorhanden sind, nur die
+Obergrenze: `ja` bis zum neunten Tag nach dem Todestag, `offen` bis zum zehnten Tag, den die Regel `r` verschieben kann,
+`nein` danach und vor dem Todestag (Lesart, siehe Kopf; die 48 Stunden prüft `erlaubt`). -/
+def obergrenzeMitKuehlungW (k : Fristkalender) (r : Regel) (tod bestattung : Datum) : Wertung :=
+  StmkLBG.Fristen.hoechstfristW k r tod.toTag (tod.toTag + 9) (tod.toTag + 10) bestattung.toTag
+
+/-- Tod am 1. Dezember 2026, ohne Verschiebungsregel: am 10. Dezember `ja`, am 11. (zehnter Tag) `offen`, am 12. `nein`. -/
+theorem zehnter_tag_offen :
+    obergrenzeMitKuehlungW (argKalender .offen) .keine ⟨2026, 12, 1⟩ ⟨2026, 12, 10⟩ = .ja ∧
+    obergrenzeMitKuehlungW (argKalender .offen) .keine ⟨2026, 12, 1⟩ ⟨2026, 12, 11⟩ = .offen ∧
+    obergrenzeMitKuehlungW (argKalender .offen) .keine ⟨2026, 12, 1⟩ ⟨2026, 12, 12⟩ = .nein := by decide +kernel
+
+/-- Tod am 17. Dezember 2026, der zehnte Tag ist Sonntag, der 27.: mit der Regel des § 903 Satz 3 ABGB ist auch der Montag
+noch `offen`, erst der Dienstag `nein`. -/
+example : obergrenzeMitKuehlungW (argKalender .offen) .abgb903 ⟨2026, 12, 17⟩ ⟨2026, 12, 28⟩ = .offen ∧
+    obergrenzeMitKuehlungW (argKalender .offen) .abgb903 ⟨2026, 12, 17⟩ ⟨2026, 12, 29⟩ = .nein := by decide +kernel
 
 /-- Vor 48 Stunden ist die Bestattung nie im Regelfall zulässig, mit und ohne Kühlung (für alle Stunden unter 48;
 ausgewiesen: Entfaltung der Definition `erlaubt`). -/

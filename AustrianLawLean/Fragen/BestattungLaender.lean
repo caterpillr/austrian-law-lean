@@ -23,17 +23,20 @@ theorem frage_stmk_vierzehnter_tag :
     AustrianLawLean.StmkLBG.Fristen.erlaubt true ⟨2026, 12, 13⟩ ⟨2026, 12, 27⟩ = true := by
   decide
 
-/-- **Frage:** Wie vorige Frage, aber die Bestattung ist erst am 28. Dezember 2026 vorgesehen. Ist das noch zulässig?
-**Antwort:** Nein, am 15. Tag nach dem Tod ist die Frist des § 23 StLBG abgelaufen; ein längerer Aufschub setzt
-Wertungen voraus, die das Modell nicht trifft. -/
+/-- **Frage:** Wie vorige Frage, aber die Bestattung ist erst am Montag, dem 28. Dezember 2026, vorgesehen. Ist die Frist
+des § 23 Satz 1 StLBG noch gewahrt?
+**Antwort:** Offen. Der 14. Tag ist ein Sonntag; ob das Fristende dann nach § 903 Satz 3 ABGB auf den Montag rückt, sagt
+das Gesetz nicht. Ein längerer Aufschub nach Satz 2 ist nicht modelliert. -/
 theorem frage_stmk_fuenfzehnter_tag :
-    AustrianLawLean.StmkLBG.Fristen.erlaubt true ⟨2026, 12, 13⟩ ⟨2026, 12, 28⟩ = false := by
-  decide
+    AustrianLawLean.StmkLBG.Fristen.rechtzeitigW (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) .abgb903
+      ⟨2026, 12, 13⟩ ⟨2026, 12, 28⟩ = .offen := by
+  decide +kernel
 
 open AustrianLawLean.StmkLBG.Angehoerige in
 /-- **Frage:** Gehen in der Steiermark die volljährigen Kinder den Eltern vor, wenn weder eine Ehegattin oder ein Ehegatte
 noch eine eingetragene Partnerin oder ein eingetragener Partner lebt, aber Kinder und Eltern da sind und sich die
-Berechtigten einig sind?
+Berechtigten über die Bestattungsart nicht streiten? Eine ausdrückliche Willenserklärung der verstorbenen Person liegt nicht
+vor, und ihr Wille ist auch sonst nicht eindeutig erkennbar.
 **Antwort:** Ja, nach § 17 Abs 1 StLBG bestimmen die volljährigen Kinder Art und Ort, die Eltern kommen erst danach. -/
 theorem frage_stmk_kinder_vor_eltern :
     bestimmung (fun g => g == .volljaehrigeKinder || g == .eltern) true = .gruppe .volljaehrigeKinder := by
@@ -52,8 +55,9 @@ theorem frage_ooe_vor_48_stunden :
     AustrianLawLean.OoeLBG.Fristen.erlaubt false 40 = false := by
   decide
 
-/-- **Frage:** In Oberösterreich wurde die Leiche gekühlt. Darf sie nach acht Tagen (192 Stunden) bestattet werden?
-**Antwort:** Ja, mit geeigneter Kühlung läuft die Frist erst mit dem zehnten Tag ab (§ 15 Abs 1 OöLBG, Lesart). -/
+/-- **Frage:** In Oberösterreich ist eine geeignete Kühlmöglichkeit vorhanden. Darf die Leiche nach acht Tagen (192 Stunden)
+bestattet werden?
+**Antwort:** Ja, dann ist „vor Ablauf von zehn Tagen“ nach dem Eintritt des Todes zu bestatten (§ 15 Abs 1 OöLBG). -/
 theorem frage_ooe_kuehlung_acht_tage :
     AustrianLawLean.OoeLBG.Fristen.erlaubt true 192 = true := by
   decide
@@ -65,17 +69,27 @@ theorem frage_ktn_vor_36_stunden :
   decide
 
 open AustrianLawLean.KtnBStG.Angehoerige in
-/-- **Frage:** In Kärnten leben die Ehegattin und volljährige Nachkommen. Muss die Ehegattin für die Bestattung sorgen?
+/-- **Frage:** In Kärnten leben die Ehegattin, die mit dem Verstorbenen in aufrechter Ehe gelebt hat, und volljährige Nachkommen. Muss die Ehegattin für die Bestattung sorgen?
 **Antwort:** Ja, nach § 14 Abs 3 K-BStG hat der Ehegatte oder die eingetragene Partnerin bzw. der eingetragene Partner
 die Verpflichtung vor den volljährigen Nachkommen. -/
 theorem frage_ktn_ehegattin_vor_kindern :
-    obsorge (fun s => s == .ehegatteOderPartner || s == .volljaehrigeNachkommen) =
+    obsorge (fun s => s == .ehegatteOderPartner || s == .volljaehrigeNachkommen) false false =
       .stufe .ehegatteOderPartner := by
+  decide
+
+open AustrianLawLean.KtnBStG.Angehoerige in
+/-- **Frage:** In Kärnten hinterlässt jemand ein zehnjähriges Kind und eine Lebensgefährtin im gemeinsamen Haushalt, sonst
+niemanden. Obliegt die Bestattung der Lebensgefährtin?
+**Antwort:** Offen. Das Kind ist Angehöriger (§ 14 Abs 3), und der Haushalt kommt nur in Ermangelung von Angehörigen zum Zug
+(Abs 2); wer für das minderjährige Kind sorgt, reiht das Gesetz nicht. -/
+theorem frage_ktn_minderjaehriges_kind :
+    obsorge (fun s => s == .haushalt) true false = .nichtGeregelt := by
   decide
 
 /-- **Frage:** Im Burgenland wird der Tote 20 Stunden nach dem Tod von der Totenbeschauerin untersucht. Darf die Bestattung
 30 Stunden nach dem Tod stattfinden?
-**Antwort:** Nein: § 19 Abs 1 BgldLBG rechnet die 24 Stunden ab der Totenbeschau, hier sind es erst 10 Stunden. -/
+**Antwort:** Nein, nicht im Regelfall: § 19 Abs 1 BgldLBG rechnet die 24 Stunden ab der Totenbeschau, hier sind es erst
+10 Stunden. Ausnahmen kann die Bürgermeisterin oder der Bürgermeister bewilligen (Abs 2). -/
 theorem frage_bgld_ab_totenbeschau :
     AustrianLawLean.BgldLBG.Fristen.erlaubtAbTotenbeschau 20 30 = false := by
   decide

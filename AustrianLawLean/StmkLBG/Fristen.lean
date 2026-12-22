@@ -1,4 +1,4 @@
-import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Steiermärkisches Leichenbestattungsgesetz 2010 (StLBG): Bestattungsfrist
@@ -21,11 +21,18 @@ Leiche gewährleistet ist. […]“
   Die Frist läuft dann mit dem Ende des 14. Tages nach dem Todestag ab; am 14. Tag ist die Bestattung noch
   rechtzeitig, am 15. nicht mehr (`rechtzeitig_plusTage`). Eine Lesart, die schon den 14. Tag ausschließt, wäre
   eine andere Rechnung; der Wortlaut entscheidet die Frage nicht, und die Uhrzeit des Todes bleibt außer Betracht.
+* **Sonntag und Feiertag (offene Lesart):** **§ 903 Satz 3 ABGB** (`NOR12018627`): „Fällt der für die Abgabe einer
+  Erklärung oder für eine Leistung bestimmte letzte Tag auf einen Sonntag oder anerkannten Feiertag, so tritt an dessen
+  Stelle, vorbehaltlich gegenteiliger Vereinbarung, der nächstfolgende Werktag.“ Ob das für die Bestattungsfrist gilt,
+  sagen weder § 23 StLBG noch § 903 ABGB. `rechtzeitig` rechnet ohne Verschiebung; `rechtzeitigW` rechnet beide Enden und
+  gibt dazwischen `offen`. Welche Verschiebung in Betracht kommt, ist ein Parameter (`Regel`).
 * **Totenbeschauschein (Tatsache):** Die Bestattung setzt das Vorliegen des Totenbeschauscheins voraus. Das Modell
   übernimmt das als Eingabe (`scheinVorliegt`), ohne Vorgabe.
-* **Aufschub (nicht modelliert):** Ein längerer Aufschub über den 14. Tag hinaus ist nach dem zweiten Satz nur bei
-  fehlenden sanitätspolizeilichen Bedenken oder bei geeigneter Konservierung zulässig; beides ist eine Wertung und
-  wird nicht modelliert. Ebenso nicht die Anzeige des Aufschubs an die Gemeinde.
+* **Aufschub (nicht modelliert):** Ein längerer Aufschub ist nach dem zweiten Satz „nur zulässig, wenn
+  sanitätspolizeiliche Bedenken nicht dagegenstehen bzw. wenn durch geeignete Konservierungsmaßnahmen eine ausreichende
+  Verzögerung des Zerfalles der Leiche gewährleistet ist“. Ob „bzw.“ eine der beiden Bedingungen genügen lässt oder beide
+  verlangt, ist offen; beide sind Wertungen und werden nicht modelliert, ebenso nicht die Anzeige des Aufschubs an die
+  Gemeinde. `false` und `nein` heißen hier deshalb nur „nicht nach Satz 1“.
 
 ## Rechtsprechung
 
@@ -38,6 +45,8 @@ Keine Entscheidung gefunden: Abfrage am 13. 12. 2026 bei Vwgh, Lvwg, Vfgh und Ju
 * **Frühere Bestattung bleibt zulässig, wenn die Frist gewahrt ist (`erlaubt_fruehere_bestattung`):** Hat der Schein
   vorgelegen und ist die Bestattung an einem Tag nach dem Tod und rechtzeitig, so ist jeder Tag zwischen Tod und
   Bestattung ebenfalls zulässig (sofern der Schein dann auch vorliegt).
+* **Am Sonntag am Ende kommt es auf § 903 ABGB an (`sonntag_offen`):** Beim Tod am 13. Dezember 2026 ist der 14. Tag ein
+  Sonntag; für den Montag danach gibt `rechtzeitigW` mit der Regel des § 903 Satz 3 `offen`, für den Dienstag `nein`.
 * **Ohne Schein nie zulässig (`ohne_schein_nie`).**
 
 ## Nicht modelliert
@@ -46,16 +55,59 @@ Keine Entscheidung gefunden: Abfrage am 13. 12. 2026 bei Vwgh, Lvwg, Vfgh und Ju
   `StmkLBG/Angehoerige.lean`), Obduktion und Anatomie (§§ 12 ff., 17 Abs 2).
 -/
 
--- Modultabelle: § 23 StLBG (Steiermark), § 902 ABGB | `rechtzeitig_plusTage`, `erlaubt_fruehere_bestattung`, `ohne_schein_nie`
+-- Modultabelle: § 23 StLBG (Steiermark), §§ 902, 903 ABGB | `rechtzeitig_plusTage`, `sonntag_offen`, `erlaubt_fruehere_bestattung`, `ohne_schein_nie`
 
 namespace AustrianLawLean.StmkLBG.Fristen
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender Regel Ende argKalender)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.AVG.Fristen (Tag)
 
 /-- § 23 StLBG, Lesart: Die Bestattung an dem Tag `bestattung` ist nach dem Tod am Tag `tod` rechtzeitig, wenn
 sie nicht vor dem Todestag liegt und spätestens am 14. Tag nach dem Todestag erfolgt (der Todestag zählt nicht mit). -/
 def rechtzeitig (tod bestattung : Datum) : Bool :=
   decide (tod.toTag ≤ bestattung.toTag) && decide (bestattung.toTag ≤ tod.toTag + 14)
+
+/-- Eine Höchstfrist mit zwei offenen Enden: bis zum Tag `sicher` `ja`, nach dem Ende, das die Regel `r` aus dem Tag
+`letzter` macht, `nein`, dazwischen `offen`. Vor dem Ereignistag `ab` immer `nein`. Baustein auch für Oberösterreich und das
+Burgenland. -/
+def hoechstfristW (k : Fristkalender) (r : Regel) (ab sicher letzter tag : Tag) : Wertung :=
+  if tag < ab then .nein else (Ende.aus sicher (r.ende k letzter).spaet).rechtzeitig tag
+
+/-- § 23 Satz 1 StLBG mit der offenen Frage, ob ein Ende auf einem freien Tag nach der Regel `r` rückt (Lesart, siehe Kopf):
+`ja` bis zum 14. Tag, `offen` bis zum verschobenen Ende, `nein` danach und vor dem Todestag. -/
+def rechtzeitigW (k : Fristkalender) (r : Regel) (tod bestattung : Datum) : Wertung :=
+  hoechstfristW k r tod.toTag (tod.toTag + 14) (tod.toTag + 14) bestattung.toTag
+
+/-- Ohne Verschiebungsregel (`Regel.keine`) gibt `rechtzeitigW` für jeden Kalender genau die Antwort von `rechtzeitig`. -/
+theorem rechtzeitigW_keine (k : Fristkalender) (tod bestattung : Datum) :
+    rechtzeitigW k .keine tod bestattung = Wertung.ofBool (rechtzeitig tod bestattung) := by
+  have h : (Regel.keine.ende k (tod.toTag + 14)).spaet = tod.toTag + 14 := by
+    have hv : ∀ b, Regel.keine.verschiebe k b (tod.toTag + 14) = tod.toTag + 14 := by
+      intro b
+      unfold Regel.verschiebe
+      generalize AustrianLawLean.AVG.Fristen.maxVerschiebung = n
+      cases n <;> rfl
+    unfold Regel.ende
+    cases k.karfreitagNotifiziert <;> simp [hv, Ende.aus, Ende.spaet]
+  unfold rechtzeitigW hoechstfristW rechtzeitig
+  rw [h]
+  by_cases h1 : bestattung.toTag < tod.toTag
+  · have h2 : ¬ tod.toTag ≤ bestattung.toTag := by omega
+    simp [h1, h2, Wertung.ofBool]
+  · have h2 : tod.toTag ≤ bestattung.toTag := by omega
+    simp [h1, h2, Ende.aus, Ende.rechtzeitig]
+
+/-- Beispiel zu `rechtzeitigW_keine`. -/
+example : rechtzeitigW (argKalender .offen) .keine ⟨2026, 12, 13⟩ ⟨2026, 12, 28⟩ = .nein := by decide +kernel
+
+/-- Tod am 13. Dezember 2026, der 14. Tag ist Sonntag, der 27. Dezember: an ihm `ja`, am Montag `offen`, am Dienstag `nein`
+(Regel des § 903 Satz 3 ABGB). -/
+theorem sonntag_offen :
+    rechtzeitigW (argKalender .offen) .abgb903 ⟨2026, 12, 13⟩ ⟨2026, 12, 27⟩ = .ja ∧
+    rechtzeitigW (argKalender .offen) .abgb903 ⟨2026, 12, 13⟩ ⟨2026, 12, 28⟩ = .offen ∧
+    rechtzeitigW (argKalender .offen) .abgb903 ⟨2026, 12, 13⟩ ⟨2026, 12, 29⟩ = .nein := by decide +kernel
 
 /-- § 23 Satz 1 StLBG: Die Bestattung ist zulässig, wenn der Totenbeschauschein vorliegt (`scheinVorliegt`, Tatsache)
 und die Frist des § 23 Satz 1 gewahrt ist (Lesart, `rechtzeitig`). Ein Aufschub über die Frist hinaus ist nicht

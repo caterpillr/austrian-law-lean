@@ -21,14 +21,16 @@ zuzuführen.“
 * **Eltern und Haushaltsperson als eigene Stufen (Lesart):** Der Wortlaut verbindet beide mit „bzw.“ („den Eltern der/des
   Verstorbenen bzw. einer sonstigen … Person“). Das Modell liest „in dieser Reihenfolge“ so, dass die Haushaltsperson nach den
   Eltern kommt; denkbar ist auch, beide als gleichrangig zu lesen. Das Modell entscheidet das nicht aus einer Quelle.
-* **Erdbestattung als Auffangregel:** Ist keine Gruppe vorhanden oder können sich die Berechtigten nicht einigen, ist die Leiche
+* **Erdbestattung als Auffangregel:** Ist keine Gruppe vorhanden oder gibt es über die Bestattungsart keine Einigung, ist die Leiche
   der Erdbestattung zuzuführen (`Bestimmung.erdbestattungKraftGesetzes`). Das ist eine gesetzlich festgelegte Art, keine
   Bestimmung durch eine Person.
 * **Tatsachen als Eingabe:** Welche Gruppen vorhanden sind und ob eine Einigung besteht, sind Pflichtangaben (keine Vorgabe).
 * **Wer sich einigen muss (Lesart):** Der Wortlaut sagt „können sich diese über die Bestattungsart nicht einigen“, ohne
   festzulegen, ob „diese“ alle genannten Personen oder nur die Berechtigten der ersten vorhandenen Gruppe meint. Das Modell
   nimmt die Einigung als eine Eingabe (`einig`) und entscheidet diese Frage nicht. Die Einigung betrifft nach dem Wortlaut
-  nur die Bestattungsart; die Auffangregel legt nur die Art fest (Erdbestattung), nicht den Ort.
+  nur die Bestattungsart; die Auffangregel legt nur die Art fest (Erdbestattung), nicht den Ort. Deshalb heißt `einig = true`
+  „kein Streit über die Art“: Wer sich nur über den Ort streitet, ist in diesem Sinn einig. `einig = false` setzt mindestens
+  zwei Personen voraus, die sich über die Art nicht einigen; das Modell zählt keine Personen.
 
 ## Rechtsprechung
 
@@ -37,12 +39,12 @@ Keine Entscheidung gefunden: Abfrage am 13. 12. 2026 bei Vwgh, Lvwg, Vfgh und Ju
 ## Befunde
 
 * **Der Ehegatte geht den Kindern vor (`ehegatte_vor_kindern`):** Ist eine Ehegattin bzw. ein Ehegatte oder eine eingetragene
-  Partnerin bzw. ein eingetragener Partner vorhanden und sind sich die Berechtigten einig, bestimmt diese Person Art und Ort,
-  gleichgültig, wer sonst da ist (ohne Einigung gilt die Erdbestattung, `uneinig_erdbestattung`).
+  Partnerin bzw. ein eingetragener Partner vorhanden und gibt es keinen Streit über die Bestattungsart, bestimmt diese Person,
+  gleichgültig, wer sonst da ist (bei Uneinigkeit über die Art gilt die Erdbestattung, `uneinig_erdbestattung`).
 * **Eltern nur ohne Vorrang (`eltern_nur_ohne_vorrang`, Notwendigkeit):** Bestimmen die Eltern, sind weder Ehegatte noch
   volljährige Kinder da. Umgekehrt gilt: Sind weder Ehegatte noch Kinder da, sind Eltern da und die Berechtigten einig, bestimmen die Eltern
   (`eltern_ohne_vorrang_bestimmen`, hinreichend).
-* **Ohne Berechtigten und ohne Einigung ist die Erdbestattung die Regel (`keiner_da_erdbestattung`, `uneinig_erdbestattung`).**
+* **Ohne Berechtigten oder ohne Einigung über die Art ist die Erdbestattung die Regel (`keiner_da_erdbestattung`, `uneinig_erdbestattung`).**
 * **Die Reihenfolge gilt nur ohne erkennbaren Willen (Wortlaut):** Der erste Satz des Abs 1 (Wille der oder des Verstorbenen)
   geht vor. Das Modell beantwortet deshalb nur die Frage, wer nach dem Abs 1 zweiter Satz zu bestimmen hat.
 
@@ -53,6 +55,7 @@ Keine Entscheidung gefunden: Abfrage am 13. 12. 2026 bei Vwgh, Lvwg, Vfgh und Ju
 
 * Der Wille der oder des Verstorbenen (Abs 1 Satz 1; die Reihenfolge gilt nach Satz 2 nur, wenn keine ausdrückliche Willenserklärung vorliegt und der Wille auch sonst nicht eindeutig erkennbar ist) und die Anatomie (Abs 2, 72 Stunden).
 * Die Reihenfolge innerhalb der volljährigen Kinder („dem Alter nach“). Für die Eltern und die Haushaltsperson nennt der Wortlaut keine Reihung.
+* Ein Streit nur über den Bestattungsort: Die Auffangregel des letzten Satzes nennt ihn nicht.
 * Die Haushaltsgemeinschaft „bis zu ihrem Tode“ als Tatsache (als vorhanden angegeben).
 -/
 
@@ -82,15 +85,16 @@ def rangfolge : List Gruppe :=
 def ersteVorhandene (vorhanden : Gruppe → Bool) : Option Gruppe :=
   rangfolge.find? vorhanden
 
-/-- § 17 Abs 1 StLBG: Die erste vorhandene Gruppe bestimmt Art und Ort, sofern sie sich einigt; sonst
-(keine Gruppe oder keine Einigung) die Erdbestattung. `einig` ist eine Tatsache (Pflichtangabe). -/
+/-- § 17 Abs 1 StLBG: Die erste vorhandene Gruppe bestimmt Art und Ort, sofern es über die Bestattungsart keine Uneinigkeit
+gibt; sonst (keine Gruppe oder Uneinigkeit) die Erdbestattung. `einig` ist eine Tatsache (Pflichtangabe) und betrifft nur die
+Art; wessen Einigung nötig ist („diese“), bleibt der Eingabe überlassen (Lesart, siehe Kopf). -/
 def bestimmung (vorhanden : Gruppe → Bool) (einig : Bool) : Bestimmung :=
   match ersteVorhandene vorhanden with
   | some g => if einig then .gruppe g else .erdbestattungKraftGesetzes
   | none => .erdbestattungKraftGesetzes
 
 /-- Ist eine Ehegattin bzw. ein Ehegatte oder eine eingetragene Partnerin bzw. ein eingetragener Partner vorhanden und
-einig, bestimmt sie oder er (§ 17 Abs 1 Satz 2, die erste Gruppe). -/
+kein Streit über die Art, bestimmt sie oder er (§ 17 Abs 1 Satz 2, die erste Gruppe). -/
 theorem ehegatte_vor_kindern (vorhanden : Gruppe → Bool) (h : vorhanden .ehegatteOderPartner = true) :
     bestimmung vorhanden true = .gruppe .ehegatteOderPartner := by
   simp [bestimmung, ersteVorhandene, rangfolge, h]
@@ -115,7 +119,7 @@ theorem keiner_da_erdbestattung (vorhanden : Gruppe → Bool)
     bestimmung vorhanden einig = .erdbestattungKraftGesetzes := by
   simp [bestimmung, ersteVorhandene, rangfolge, h]
 
-/-- Ohne Einigung greift die Erdbestattung, auch wenn eine Gruppe vorhanden ist. -/
+/-- Ohne Einigung über die Art greift die Erdbestattung, auch wenn eine Gruppe vorhanden ist. -/
 theorem uneinig_erdbestattung (vorhanden : Gruppe → Bool) (g : Gruppe)
     (hg : ersteVorhandene vorhanden = some g) :
     bestimmung vorhanden false = .erdbestattungKraftGesetzes := by
@@ -125,9 +129,11 @@ theorem uneinig_erdbestattung (vorhanden : Gruppe → Bool) (g : Gruppe)
 example : bestimmung (fun g => g == .volljaehrigeKinder || g == .eltern) true =
     .gruppe .volljaehrigeKinder := by decide
 
-/-- Beispiel: Nur die Ehegattin ist da und einig: sie bestimmt; ohne Einigung gilt die Erdbestattung. -/
-example : bestimmung (fun g => g == .ehegatteOderPartner) true = .gruppe .ehegatteOderPartner ∧
-    bestimmung (fun g => g == .ehegatteOderPartner) false = .erdbestattungKraftGesetzes := by decide
+/-- Beispiel: Nur die Ehegattin ist da: sie bestimmt. -/
+example : bestimmung (fun g => g == .ehegatteOderPartner) true = .gruppe .ehegatteOderPartner := by decide
+
+/-- Beispiel: Volljährige Kinder sind sich über die Art nicht einig: Erdbestattung. -/
+example : bestimmung (fun g => g == .volljaehrigeKinder) false = .erdbestattungKraftGesetzes := by decide
 
 /-- Beispiel: Nur die Eltern sind da und einig: die Eltern bestimmen. -/
 example : bestimmung (fun g => g == .eltern) true = .gruppe .eltern := by decide

@@ -22,8 +22,9 @@ Keine Entscheidung gefunden: Abfrage am 13. 12. 2026 bei Vwgh, Lvwg, Vfgh und Ju
 ## Befunde
 
 * **Die Untergrenze ist scharf (`untergrenze`):** Die Stunde 35 ist nicht zulässig, die Stunde 36 ist es.
-* **Keine Obergrenze im Gesetz (`keine_obergrenze`):** Ab der Stunde 36 ist der früheste Zeitpunkt nie verletzt. Ob eine späte
-  Bestattung nach anderen Vorschriften unzulässig ist, sagt der Satz nicht. Im Vergleich: `OoeLBG/Fristen.lean` setzt eine
+* **Keine in Stunden oder Tagen bestimmte Obergrenze in § 14 Abs 1 (`keine_obergrenze`):** Ab der Stunde 36 ist die
+  Untergrenze nie verletzt. Eine späte Bestattung kann dennoch unzulässig sein, etwa weil sie nach demselben Absatz „sanitäre
+  Interessen“ verletzt; das beurteilt das Modell nicht. Im Vergleich: `OoeLBG/Fristen.lean` setzt eine
   Obergrenze (96 Stunden), `BgldLBG/Fristen.lean` eine von acht Tagen nach der Totenbeschau.
 
 ## Nicht modelliert
@@ -44,8 +45,8 @@ def fruehestensZulaessig (stunden : Nat) : Bool :=
 theorem untergrenze : fruehestensZulaessig 35 = false ∧ fruehestensZulaessig 36 = true := by
   decide
 
-/-- Keine Obergrenze: jede Stunde ab 36 ist nach § 14 Abs 1 nicht ausgeschlossen (Lesart, siehe Kopf; ausgewiesen: Entfaltung der
-Definition `fruehestensZulaessig`, die Aussage liegt im Weglassen einer Obergrenze). -/
+/-- Jede Stunde ab 36 wahrt die Untergrenze des § 14 Abs 1. Über „sanitäre Interessen“ sagt das nichts (ausgewiesen: Entfaltung der
+Definition `fruehestensZulaessig`). -/
 theorem keine_obergrenze (stunden : Nat) (h : 36 ≤ stunden) :
     fruehestensZulaessig stunden = true := by
   unfold fruehestensZulaessig
