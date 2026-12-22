@@ -129,3 +129,7 @@ Unter dieser Bedeutung sind alle `nein` richtig und kein Verbot: Abs 3 ermächti
 Offene Fragen: a) nur das Redundanzargument in die Spannung von `AlVG.Altersteilzeit82`; b) siehe Befund 3; c) Satz in Hundertstel Prozent, `CORRECTIONS.md`; d) Befund 4; e) Befund 5.
 
 NOR40280221 (§ 22 ab 2027) und NOR40269908 (§ 42 ab 2027) am selben Tag abgerufen: Die Korridorausnahme fehlt in Abs 1, Abs 3 erfasst auch die Erfüllung der Anspruchsvoraussetzungen (im Kopf ergänzt); § 42 Abs 1 nennt 7,65 vH (‚weiter‘ berichtigt, auch in `stand/`).
+
+## Gate
+
+22. 12. 2026, Stand 1826a48c: alle 18 Prüfungen grün, Negativkontrollen 31 von 31 abgelehnt.
