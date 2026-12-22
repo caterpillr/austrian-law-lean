@@ -1748,6 +1748,7 @@ FRAGEN_GRUPPE = {
     "Entschaedigungen": 1,  # AustrianLawLean/Fragen/Entschaedigungen.lean
     "Tanzschulen": 5,  # AustrianLawLean/Fragen/Tanzschulen.lean
     "FeuerwehrLaender": 6,  # AustrianLawLean/Fragen/FeuerwehrLaender.lean
+    "FeuerwehrVierLaender": 6,  # AustrianLawLean/Fragen/FeuerwehrVierLaender.lean
     "GemeindeVertragsbedienstete": 2,  # AustrianLawLean/Fragen/GemeindeVertragsbedienstete.lean
     "Todeserklaerung": 1,  # AustrianLawLean/Fragen/Todeserklaerung.lean
     "Verschollenheitsfristen": 1,  # AustrianLawLean/Fragen/Verschollenheitsfristen.lean

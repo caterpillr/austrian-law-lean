@@ -1,0 +1,37 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20001154",
+  "indizes": [
+    "18 Feuerpolizei und Feuerwehr"
+  ],
+  "normen": [
+    {
+      "kurz": "Sbg. FwG 2018",
+      "gesetzesnummer": "20001154",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LSB40020766",
+      "hash": "sha256:186c157437269cb0d35ace61b3fd125f6ca8a4285aaefe4e77901f9eb2424a74",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/SbgFwG/Dienstpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. FwG 2018",
+      "gesetzesnummer": "20001154",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LSB40020768",
+      "hash": "sha256:379ee6a79928d837b4a23ef202a86b8f438099aa8749cc6479fdfdda0a807594",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/SbgFwG/Dienstpflicht.lean"
+      ]
+    }
+  ]
+}

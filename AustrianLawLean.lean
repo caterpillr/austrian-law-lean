@@ -553,6 +553,7 @@ import AustrianLawLean.BFAVG.Privatleben
 import AustrianLawLean.BFAVG.Schubhaftkontrolle
 import AustrianLawLean.BgldBauG.Querschnitt
 import AustrianLawLean.BgldBuG.Ausschank
+import AustrianLawLean.BgldFwG.Dienstpflicht
 import AustrianLawLean.BgldGO.Gemeinderat
 import AustrianLawLean.BgldJagdG.Jagdkarte
 import AustrianLawLean.BgldJSchG.Querschnitt
@@ -1391,6 +1392,7 @@ import AustrianLawLean.Fragen.Familie
 import AustrianLawLean.Fragen.Familienzeitbonus
 import AustrianLawLean.Fragen.FamilieUndEhe
 import AustrianLawLean.Fragen.FeuerwehrLaender
+import AustrianLawLean.Fragen.FeuerwehrVierLaender
 import AustrianLawLean.Fragen.Finanzstrafrecht
 import AustrianLawLean.Fragen.Fischerei
 import AustrianLawLean.Fragen.FischereiLaender
@@ -2423,6 +2425,7 @@ import AustrianLawLean.SbgBauPolG.Querschnitt
 import AustrianLawLean.SbgCampG.Begriff
 import AustrianLawLean.SbgCampG.Stellplatz
 import AustrianLawLean.SbgFischG.Fischkarte
+import AustrianLawLean.SbgFwG.Dienstpflicht
 import AustrianLawLean.SbgGO.Gemeinderat
 import AustrianLawLean.SbgGVBG.Dienstverhaeltnis
 import AustrianLawLean.SbgGVG.Genehmigung
@@ -2849,6 +2852,7 @@ import AustrianLawLean.TilgG.Anschluss
 import AustrianLawLean.TilgG.Auskunft
 import AustrianLawLean.TilgG.Tilgungsfrist
 import AustrianLawLean.TirFischG.Fischkarte
+import AustrianLawLean.TirFwG.Dienstpflicht
 import AustrianLawLean.TirGO.Gemeinderat
 import AustrianLawLean.TirGVBG.Dienstverhaeltnis
 import AustrianLawLean.TirHPG.Anwendungsbereich
@@ -3351,6 +3355,7 @@ import AustrianLawLean.WrBO.KurzfristigeVermietung
 import AustrianLawLean.WrBO.Querschnitt
 import AustrianLawLean.WrBuG.Ausschank
 import AustrianLawLean.WrFischG.Fischkarte
+import AustrianLawLean.WrFwG.Dienstpflicht
 import AustrianLawLean.WRG.Anlagen
 import AustrianLawLean.WRG.Benutzung
 import AustrianLawLean.WRG.Bewilligung

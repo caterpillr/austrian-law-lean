@@ -1,0 +1,23 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000067",
+  "indizes": [
+    "10/20 Brand- und Katastrophenschutz, Energierecht"
+  ],
+  "normen": [
+    {
+      "kurz": "W-FWG",
+      "gesetzesnummer": "20000067",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LWI40012570",
+      "hash": "sha256:0fa9c0fdbcad91d4535c4c340d845f8ac9401db0c7dc6f10b7fd04da9c471834",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WrFwG/Dienstpflicht.lean"
+      ]
+    }
+  ]
+}

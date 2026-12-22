@@ -1,0 +1,23 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20001250",
+  "indizes": [
+    "4400 Feuerwehr"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld. FwG 2019",
+      "gesetzesnummer": "20001250",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LBG40021940",
+      "hash": "sha256:5e7fbdca4f48f264f27c7b7ea44aa9296190f1b9268a21b2d38bb76c43964f29",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/BgldFwG/Dienstpflicht.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000132",
+  "indizes": [
+    "4400 Feuerwehr"
+  ],
+  "normen": [
+    {
+      "kurz": "LFG 2001",
+      "gesetzesnummer": "20000132",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LTI40048029",
+      "hash": "sha256:ce50c8f003da2c39af39ce5b70d5f87dfeac86a354b402558b9242d5c890d04e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/TirFwG/Dienstpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "LFG 2001",
+      "gesetzesnummer": "20000132",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LTI40048036",
+      "hash": "sha256:81534ee84e4c8944c11baaaf518a3600a2856525a66918d3e8c5704731eaa284",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/TirFwG/Dienstpflicht.lean"
+      ]
+    }
+  ]
+}
