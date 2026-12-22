@@ -67,17 +67,25 @@ Nicht übernommen:
 * Ob die 5 vH des Abs 5 Z 2 vom bisherigen Anteil gerechnet sind oder Prozentpunkte meinen, sagt der Text nicht; das Modell rechnet relativ.
 * Abs 4 nennt nur die Bauvereinigung als Antragstellerin, ohne andere auszuschließen.
 
+## Übergangsrecht (§ 39, `NOR40268886`)
+
+* **§ 39 Abs 8 Z 1 WGG** (vor Inkrafttreten des WGG bezogene oder benützungsbewilligte Baulichkeiten): „auf Miet- und sonstige Nutzungsverträge über Wohnungen und Geschäftsräume finden § 14 Abs. 1 Z 1, 2 und 8 und § 16 Abs. 1 über die Verhältnismäßigkeit nach Nutzflächen keine Anwendung;“
+* **§ 39 Abs 25 WGG** (Hausbesorger):
+  * § 39 Abs 25 Satz 1: „Solange auf Grund eines vor dem 1. Juli 2000 eingegangenen und nach dem 30. Juni 2000 weiter aufrechten Dienstverhältnisses nach dem Hausbesorgergesetz eine Wohnung des Hauses als Hausbesorgerdienstwohnung benützt wird, zählt diese Wohnung zu den allgemeinen Teilen des Hauses im Sinne des § 14a Abs. 2 Z 1 und des § 16 Abs. 7 vierter Satz und hat die Nutzfläche dieser Wohnung im Sinn des § 16 Abs. 1 außer Betracht zu bleiben.“
+  * § 39 Abs 25 Satz 2: „Die diesbezüglich durch die Beendigung des Dienstverhältnisses eintretende Änderung ist erst ab der dieser Beendigung nachfolgenden Abrechnungsperiode wirksam.“
+
 ## Befunde
 
 * **Kein Anteil für Ungeeignetes (`anteile_im_musterhaus`):** Nur gegebene oder geeignete Gegenstände zählen in die Bezugsfläche.
-* **Abschließende Wege (`vereinbarung_merkmale`, `gerichtsweg_grenzen`):** Abweichung nur durch Vereinbarung aller oder durch Gericht für den Nutzwertschlüssel.
+* **Wege des Abs 5 (`vereinbarung_merkmale`, `gerichtsweg_grenzen`):** Nach Abs 5 kann von den Schlüsseln der Abs 1 und 3 durch Vereinbarung aller oder, für den Nutzwertschlüssel, durch das Gericht abgewichen werden. Abs 6 (Nutzungsmöglichkeiten) und Abs 7 (Verbrauch, zwei Drittel) sind eigene Wege und von `abweichungWirksam` nicht erfasst.
+* **Altbauten und Hausbesorgerwohnung (`hausbesorgerwohnung_grenzen`):** § 39 Abs 8 Z 1 und Abs 25.
 * **Zwei Drittel (`abs7_grenzen`):** nach der Zahl der Gegenstände, wie § 17 Abs 1a MRG.
 
 **Annahmen:** Flächen in Hundertstel Quadratmetern bzw. Quadratzentimetern, Beträge in Cent, abgerundet. Das Fristende des Abs 5 Z 2 rückt nach der Verfahrens- oder Zivilrechtsregel (offen bei Divergenz); der Ausgangstag (Rechtskraft oder tatsächliche Änderung) ist Eingabe.
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 119 Mutanten, 106 gültig, 103 getötet, 3 überlebt, 13 ungültig. Überlebt sind gleichwertige Mutationen (Vergleich bei Gleichheit ohne Differenz, Reihenfolge von Und). Sätze über die Funktionen des MRG-Moduls brechen nicht an Mutanten dieses Moduls. Die drei Definitionen ohne gültigen Mutanten mit eigenen Mutanten geprüft (getötet).
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 145 Mutanten, 132 gültig, 129 getötet, 3 überlebt, 13 ungültig. Überlebt sind gleichwertige Mutationen (Vergleich bei Gleichheit ohne Differenz, Reihenfolge von Und). Sätze über die Funktionen des MRG-Moduls brechen nicht an Mutanten dieses Moduls. Die drei Definitionen ohne gültigen Mutanten mit eigenen Mutanten geprüft (getötet).
 
 ## Nicht modelliert
 
@@ -86,7 +94,7 @@ Nicht übernommen:
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 16 WGG, OGH RS0131747, RS0069885, RS0132142, RS0125523, RS0105705, RS0113520 | `anteile_im_musterhaus`, `allgemeiner_anteil_nie_ueber`, `grundlage_grenzen`, `vereinbarung_merkmale`, `gerichtsweg_grenzen`, `abs7_grenzen`
+-- Modultabelle: § 16 WGG, OGH RS0131747, RS0069885, RS0132142, RS0125523, RS0105705, RS0113520 | `anteile_im_musterhaus`, `hausbesorgerwohnung_grenzen`, `allgemeiner_anteil_nie_ueber`, `grundlage_grenzen`, `vereinbarung_merkmale`, `gerichtsweg_grenzen`, `abs7_grenzen`
 
 namespace AustrianLawLean.WGG.Nutzflaechenschluessel
 
@@ -104,21 +112,35 @@ open AustrianLawLean.MRG.Hauptmietzinserhoehung (Raumart zaehltZurNutzflaeche ko
 structure Gegenstand where
   flaeche : Nat
   gegebenOderGeeignet : Bool
+  /-- Wird in der Abrechnungsperiode als Hausbesorgerdienstwohnung im Sinn des § 39 Abs 25 behandelt (`hausbesorgerwohnungAllgemein`). -/
+  hausbesorgerwohnung : Bool
   deriving Repr
 
-/-- § 16 Abs 1: die Bezugsfläche: alle in Bestand oder sonstige Nutzung gegebenen oder hiezu geeigneten Gegenstände.
+/-- § 39 Abs 25: Zählt die Wohnung in der Abrechnungsperiode, die am periodenBeginn beginnt, zu den allgemeinen Teilen? Nur wenn sie als
+    Hausbesorgerdienstwohnung benützt wird, das Dienstverhältnis vor dem 1. Juli 2000 einging und nach dem 30. Juni 2000 aufrecht war; nach
+    der Beendigung erst ab der folgenden Abrechnungsperiode nicht mehr (Satz 2). ende = none: noch aufrecht. -/
+def hausbesorgerwohnungAllgemein (beginn : Datum) (ende : Option Datum) (periodenBeginn : Datum) (alsDienstwohnungBenuetzt : Bool) : Bool :=
+  alsDienstwohnungBenuetzt && Datum.lt beginn ⟨2000, 7, 1⟩ && match ende with
+    | none => true
+    | some t => Datum.le ⟨2000, 7, 1⟩ t && Datum.le periodenBeginn t
+
+/-- § 16 Abs 1: die Bezugsfläche: alle in Bestand oder sonstige Nutzung gegebenen oder hiezu geeigneten Gegenstände, ohne die
+    Hausbesorgerdienstwohnung des § 39 Abs 25.
 
     @key p16/abs1 -/
 def gesamtNutzflaeche (l : List Gegenstand) : Nat :=
-  ((l.filter Gegenstand.gegebenOderGeeignet).map Gegenstand.flaeche).sum
+  ((l.filter fun g => g.gegebenOderGeeignet && !g.hausbesorgerwohnung).map Gegenstand.flaeche).sum
 
 /-- § 16 Abs 1: der Kostenanteil eines Gegenstandes in Cent, gerechnet wie in § 17 Abs 1 MRG (`MRG.Hauptmietzinserhoehung.kostenanteil`,
-    abgerundet); ein abweichender Schlüssel ist in § 16 Abs 5 bis 7 gesondert geprüft. Ein nicht einzubeziehender Gegenstand hat keinen
-    Anteil (none).
+    abgerundet); ein abweichender Schlüssel ist in § 16 Abs 5 bis 7 gesondert geprüft. Ein nicht einzubeziehender Gegenstand und die
+    Hausbesorgerdienstwohnung haben keinen Anteil (none); ebenso bei Altbauten (§ 39 Abs 8 Z 1), wo die Verhältnismäßigkeit nach Nutzflächen
+    für Miet- und Nutzungsverträge über Wohnungen und Geschäftsräume nicht gilt (altbau; was dort gilt, ist nicht gerechnet).
 
     @key p16/abs1 -/
-def anteil (g : Gegenstand) (alle : List Gegenstand) (gesamtkostenCent : Nat) : Option Nat :=
-  if g.gegebenOderGeeignet then kostenanteil g.flaeche (gesamtNutzflaeche alle) gesamtkostenCent false else none
+def anteil (g : Gegenstand) (alle : List Gegenstand) (gesamtkostenCent : Nat) (altbau : Bool) : Option Nat :=
+  if !altbau && g.gegebenOderGeeignet && !g.hausbesorgerwohnung then
+    kostenanteil g.flaeche (gesamtNutzflaeche alle) gesamtkostenCent false
+  else none
 
 /-! ## § 16 Abs 2: Nutzfläche -/
 
@@ -268,7 +290,8 @@ inductive Weg where
 def mindestensFuenfProzent (alt neu : Nat) : Bool :=
   0 < alt && 100 * (if alt ≤ neu then neu - alt else alt - neu) ≥ 5 * alt
 
-/-- § 16 Abs 5: Darf von den Schlüsseln der Abs 1 und 3 abgewichen werden?
+/-- § 16 Abs 5: Ist eine Abweichung von den Schlüsseln der Abs 1 und 3 nach Abs 5 wirksam? Nur Abs 5: Abs 6 und Abs 7 sind eigene Wege
+    (`nutzungsschluesselDurchVereinbarung`, `verbrauchsschluessel`); `sonstiger` heißt: kein Weg des Abs 5.
 
     @key p16/abs5/satz1 p16/abs5/z2/satz1 -/
 def abweichungWirksam : Weg → Bool
@@ -333,10 +356,10 @@ def heizmassstab (art : Kostenart) (waermeversorgungVonRaeumen : Bool) (heizKgAn
   | .betriebskostenart | .gemeinschaftsanlage | .sonstige => .nichtErfasst
 
 /-- RS0132142: Eine Befreiung von Liftkosten wegen fehlender Nutzungsmöglichkeit gibt es im WGG nur im Rahmen einer Vereinbarung nach
-    Abs 5. -/
-def liftkostenbefreiung (v : Option Vereinbarung) : Bool :=
+    Abs 5 (siehtBefreiungVor: ob die Vereinbarung die Befreiung vorsieht). -/
+def liftkostenbefreiung (v : Option Vereinbarung) (siehtBefreiungVor : Bool) : Bool :=
   match v with
-  | some v => vereinbarungWirksam v
+  | some v => vereinbarungWirksam v && siehtBefreiungVor
   | none => false
 
 /-! ## § 16 Abs 7: Verbrauchsabhängige Aufteilung -/
@@ -373,8 +396,8 @@ def rechnerischZulaessig (erfasst : Bool) (bemuehungenZumutbar standDerTechnik :
     (`Nutzflaechenschluessel.anteil`); der Anteil eines einbezogenen Gegenstands übersteigt den Betrag nie.
 
     @key p16/abs7/satz4 -/
-theorem allgemeiner_anteil_nie_ueber (g : Gegenstand) (alle : List Gegenstand) (cent a : Nat)
-    (h : anteil g alle cent = some a) (hg : 0 < gesamtNutzflaeche alle) (hn : g.flaeche ≤ gesamtNutzflaeche alle) : a ≤ cent := by
+theorem allgemeiner_anteil_nie_ueber (g : Gegenstand) (alle : List Gegenstand) (cent a : Nat) (altbau : Bool)
+    (h : anteil g alle cent altbau = some a) (hg : 0 < gesamtNutzflaeche alle) (hn : g.flaeche ≤ gesamtNutzflaeche alle) : a ≤ cent := by
   unfold anteil at h
   split at h
   · exact AustrianLawLean.MRG.Hauptmietzinserhoehung.kostenanteil_nie_ueber_gesamt _ _ _ _ hg hn h
@@ -390,13 +413,28 @@ theorem abrechnungsperiode_zwoelf (monate : Nat) : abrechnungsperiodeZulaessig m
 /-! ## Sätze -/
 
 /-- Ein Haus mit 80 m² (gegeben), 40 m² (geeignet) und einem Lager ohne Eignung: Anteile 2 : 1. -/
-def musterHaus : List Gegenstand := [⟨8000, true⟩, ⟨4000, true⟩, ⟨2000, false⟩]
+def musterHaus : List Gegenstand := [⟨8000, true, false⟩, ⟨4000, true, false⟩, ⟨2000, false, false⟩]
 
 /-- Nur gegebene oder geeignete Flächen zählen; der ungeeignete Gegenstand hat keinen Anteil. -/
 theorem anteile_im_musterhaus :
-    gesamtNutzflaeche musterHaus = 12000 ∧ anteil ⟨8000, true⟩ musterHaus 90000 = some 60000 ∧
-    anteil ⟨4000, true⟩ musterHaus 90000 = some 30000 ∧ anteil ⟨2000, false⟩ musterHaus 90000 = none ∧
-    anteil ⟨8000, true⟩ [] 90000 = none := by decide
+    gesamtNutzflaeche musterHaus = 12000 ∧ anteil ⟨8000, true, false⟩ musterHaus 90000 false = some 60000 ∧
+    anteil ⟨4000, true, false⟩ musterHaus 90000 false = some 30000 ∧ anteil ⟨2000, false, false⟩ musterHaus 90000 false = none ∧
+    anteil ⟨8000, true, false⟩ [] 90000 false = none ∧ anteil ⟨8000, true, false⟩ musterHaus 90000 true = none := by decide
+
+/-- § 39 Abs 25: Die Dienstwohnung zählt weder zur Bezugsfläche noch hat sie einen Anteil; Dienstbeginn am 30. Juni 2000 erfasst, am 1. Juli
+    nicht; nach Beendigung in der Periode noch, in der nächsten nicht. -/
+theorem hausbesorgerwohnung_grenzen :
+    gesamtNutzflaeche (⟨5000, true, true⟩ :: musterHaus) = 12000 ∧
+    anteil ⟨5000, true, true⟩ (⟨5000, true, true⟩ :: musterHaus) 90000 false = none ∧
+    anteil ⟨8000, true, false⟩ (⟨5000, true, true⟩ :: musterHaus) 90000 false = some 60000 ∧
+    hausbesorgerwohnungAllgemein ⟨2000, 6, 30⟩ none ⟨2026, 1, 1⟩ true = true ∧
+    hausbesorgerwohnungAllgemein ⟨2000, 7, 1⟩ none ⟨2026, 1, 1⟩ true = false ∧
+    hausbesorgerwohnungAllgemein ⟨1990, 1, 1⟩ none ⟨2026, 1, 1⟩ false = false ∧
+    hausbesorgerwohnungAllgemein ⟨1990, 1, 1⟩ (some ⟨2026, 3, 1⟩) ⟨2026, 1, 1⟩ true = true ∧
+    hausbesorgerwohnungAllgemein ⟨1990, 1, 1⟩ (some ⟨2025, 12, 31⟩) ⟨2026, 1, 1⟩ true = false ∧
+    hausbesorgerwohnungAllgemein ⟨1990, 1, 1⟩ (some ⟨2026, 1, 1⟩) ⟨2026, 1, 1⟩ true = true ∧
+    hausbesorgerwohnungAllgemein ⟨1990, 1, 1⟩ (some ⟨2000, 6, 30⟩) ⟨2000, 1, 1⟩ true = false ∧
+    hausbesorgerwohnungAllgemein ⟨1990, 1, 1⟩ (some ⟨2000, 7, 1⟩) ⟨2000, 1, 1⟩ true = true := by decide
 
 /-- Was zählt: Wohnräume und Loggia ja; offener Balkon, Keller, Zubehörfähiges und Abstellplatz nicht. -/
 theorem nutzflaeche_merkmale :
@@ -434,8 +472,9 @@ theorem vereinbarung_merkmale :
     abweichungWirksam (.vereinbarung { musterVereinbarung with alleWohnungseigentuemerZugestimmt := false, schluesselFuerWohnungseigentuemerMassgeblich := false }) = true ∧
     abweichungWirksam (.vereinbarung { musterVereinbarung with summenvereinbarung := true }) = false ∧
     abweichungWirksam (.vereinbarung { musterVereinbarung with summenvereinbarung := true, jedeEnthaeltGanzenSchluessel := true }) = true ∧
-    liftkostenbefreiung (some musterVereinbarung) = true ∧ liftkostenbefreiung none = false ∧
-    liftkostenbefreiung (some { musterVereinbarung with schriftlich := false }) = false := by decide
+    liftkostenbefreiung (some musterVereinbarung) true = true ∧ liftkostenbefreiung (some musterVereinbarung) false = false ∧
+    liftkostenbefreiung none true = false ∧
+    liftkostenbefreiung (some { musterVereinbarung with schriftlich := false }) true = false := by decide
 
 /-- Gerichtsweg: Antrag, Anteil nach Abs 3, Anlass und 5 vH (von 1000 auf 1050 oder 950, nicht 1049) sind nötig; sonst kein Weg. -/
 theorem gerichtsweg_grenzen :

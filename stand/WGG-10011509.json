@@ -47,6 +47,10 @@
         "AustrianLawLean/WGG/Entgelt.lean",
         "AustrianLawLean/WGG/Eigentum.lean",
         "AustrianLawLean/Faelle/Genossenschaftswohnung.lean"
+      ],
+      "historisch": [
+        "NOR40105113",
+        "NOR40177656"
       ]
     },
     {
@@ -75,6 +79,9 @@
       "dateien": [
         "AustrianLawLean/WGG/Eigentum.lean",
         "AustrianLawLean/Faelle/Genossenschaftswohnung.lean"
+      ],
+      "historisch": [
+        "NOR40026144"
       ]
     },
     {
@@ -105,6 +112,9 @@
       "dateien": [
         "AustrianLawLean/WGG/Eigentum.lean",
         "AustrianLawLean/Faelle/Genossenschaftswohnung.lean"
+      ],
+      "historisch": [
+        "NOR40080557"
       ]
     },
     {
@@ -381,6 +391,9 @@
       "hash_stand": "2026-12-22",
       "dateien": [
         "AustrianLawLean/WGG/ErhaltungVerbesserung.lean"
+      ],
+      "historisch": [
+        "NOR40008344"
       ]
     },
     {
@@ -460,6 +473,9 @@
       "dateien": [
         "AustrianLawLean/WGG/Eigentum.lean",
         "AustrianLawLean/WGG/WohnungseigentumPreis.lean"
+      ],
+      "historisch": [
+        "NOR40080558"
       ]
     },
     {
@@ -499,6 +515,9 @@
       "hash_stand": "2026-12-22",
       "dateien": [
         "AustrianLawLean/WGG/VorkaufsrechtDifferenzbetrag.lean"
+      ],
+      "historisch": [
+        "NOR40177556"
       ]
     },
     {
@@ -525,6 +544,9 @@
       "hash_stand": "2026-12-22",
       "dateien": [
         "AustrianLawLean/WGG/MietzinsNachEigentumsuebertragung.lean"
+      ],
+      "historisch": [
+        "NOR40216898"
       ]
     },
     {
@@ -589,7 +611,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
-        "AustrianLawLean/WGG/EndabrechnungEinwendungen.lean"
+        "AustrianLawLean/WGG/EndabrechnungEinwendungen.lean",
+        "AustrianLawLean/WGG/WohnungseigentumPreis.lean"
       ]
     },
     {
