@@ -24,6 +24,10 @@ Keine. Das Kopfdokument enthält nur Titel, Fundstellen und Vermerke.
 
 * **Genannte Novellen (`kopf_beispiel`):** 1977, 1990, 2010, 2012.
 
+## Mutationstest
+
+`tools/mutiere.py`, `-j 1`, 22. Dezember 2026. Das ganze Modul: 26 Mutanten, 26 gültig, 26 getötet.
+
 ## Nicht modelliert
 
 * § 0: Der Kopf enthält keine Rechtsfolge, die zu rechnen wäre. Modelliert sind nur die Daten und Novellen; die Materialien sind

@@ -96,6 +96,10 @@ sonstigen Randbereich noch eine Abgabe oder Gebühr an diese Vorschriften anknü
   liegt danach (folgt aus der Definition von `dauerZulaessig`). Ob das Baurecht an diesem Tag selbst noch besteht, ist offen
   (Lesart zum Endtag).
 
+## Mutationstest
+
+`tools/mutiere.py`, `-j 1`, 22. Dezember 2026. Die geänderte Definition (`beguenstigung19Erstreckt`): 9 Mutanten, 9 gültig, 9 getötet. Die übrigen (Stand des Pakets): keine Überlebenden. `massgebendesEnde_hoechstes` hat keinen brechenden Mutanten (entfaltet `dauerZulaessig`).
+
 ## Nicht modelliert
 
 * Die „allgemeinen Vorschriften der Gebührengesetze“ für den Gesamtwert der Liegenschaft (der Gesamtwert ist eine Eingabe in

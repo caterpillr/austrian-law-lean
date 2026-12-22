@@ -134,3 +134,19 @@ Wortlaut-Zitate und Hashes (Gate); Vorfassungen am RIS (§§ 1 bis 13 alt), auch
 ## Zusammenfassung
 
 Klasse 1: 2 · Klasse 2: 7 · Klasse 3: 1 · Klasse 4: 3 (zusammen 13).
+
+## Behebung
+
+1. Behoben: wirksam ab dem späteren von Vereinbarungstag und 1. 7. 1990.
+2. Behoben: Bodenwertklausel, festgestellter Parteiwille und unwirksame Goldklausel als Eingaben (RS0101790, RS0052447, RS0052441); Beweislast nach RS0052448.
+3. Behoben: die Rechtssätze und G 171/99 gelesen und eingeordnet, Spannung zu RS0052444; die Höhe (RS0052446) bleibt ungerechnet.
+4. Behoben: bis 1. 7. 1991 ja, 2. 7. nein.
+5. Behoben: Wahrung nach Abs 7 als Eingabe und Tag der Beurteilung.
+6. Behoben: eine Funktion `erloschenDurchZeit`, am Endtag offen; `dauerZulaessig` ist eine `Wertung`.
+7. Behoben: `Option`, abhängig vom Antrag (§ 21) und mit Untergrenze 15. 6. 1912. Abweichend: keine Grenze 1990, denn die Stammfassung (`NOR12023184`) hat denselben Zustellsatz.
+8. Behoben: vor dem 1. 7. 1990 `none`.
+9. Behoben: `loeschungWirktGegenueber` mit dem Löschungstag des belastenden Rechts.
+10. Behoben: `einlageGleichzeitig` und `novellen_geordnet` gestrichen, § 19 auf die Erstreckung gekürzt.
+11. Behoben: `reviews/2026-12-22-baurg-paket-1.md`.
+12. Behoben: VwGH (33 Treffer), VfGH G 35/2026 und G 121/2026, RS0115597, RS0033332, RS0033344 eingeordnet.
+13. Behoben: Fragen (`frage_alter_index`), `site/befunde.md` und der Kommentar zu `zulaessig` sagen beides ausdrücklich.

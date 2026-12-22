@@ -144,6 +144,10 @@ Rechtssätze zu §§ 1 Abs 3, 3, 4 und 5 Abs 2 (alle 39 Treffer der Abfrage „B
   an § 2 (Eigentümer) und an der alten Fassung des § 3 Abs 2 (keine Wertsicherung); liegen Vertrag und Eintragung auf
   verschiedenen Seiten des Stichtags, gilt ein Ergebnis nur bei Übereinstimmung beider Fassungen.
 
+## Mutationstest
+
+`tools/mutiere.py`, `-j 1`, 22. Dezember 2026. Nach der Behebung der Review-Befunde die geänderten Definitionen (`erloschenDurchZeit`, `dauerZulaessig`, `maengel`, `tatsachenOk`, `zulaessigIn`): 35 Mutanten, 28 gültig, 28 getötet, 7 ungültig. Die übrigen Definitionen (Stand des Pakets): keine Überlebenden. Ohne brechenden Mutanten: `zulaessig_regime` und `verfall_mono` (Struktureigenschaften).
+
 ## Nicht modelliert
 
 * Was die §§ 5 Abs 1 und Abs 2 Sätze 2 bis 4, 6, 6a, 8, 10 bis 12 regeln, steht in `BauRG/Rechtsstellung.lean`; § 13 Satz 1 und § 21 in

@@ -73,6 +73,10 @@ Abfragen im RIS (Justiz) am 22. 12. 2026 je Paragraph, dazu „BauRG“ (VwGH, 3
 * **Vorzeitige Löschung mit Pfandgläubigern (`loeschung_beispiele`, `loeschung_wirkung_beispiele`):** Ohne ihre Zustimmung nur mit der Beschränkung; ihnen gegenüber wirkt sie erst mit der Löschung ihres Rechts.
 * **Exekution (`uebernahme_beispiele`):** Bei Versteigerung zugunsten bevorrechteter Abgaben übernimmt der Ersteher das Baurecht ohne Anrechnung, sonst nach den Regeln für Dienstbarkeiten (`EO.Lasten200.ohneAnrechnung200`).
 
+## Mutationstest
+
+`tools/mutiere.py`, `-j 1`, 22. Dezember 2026. Die geänderten Definitionen (`wohnungseigentumsgesetz`, `loeschungWirktGegenueber`): 16 Mutanten, 14 gültig, 14 getötet, 2 ungültig. Die übrigen (Stand des Pakets): ein Überlebender, `darfNichtVorgehen` mit vertauschten Argumenten von `Wertung.oder` (gleichwertig).
+
 ## Nicht modelliert
 
 * @nicht-modelliert p6/abs3: ‚Die für Gebäude geltenden Vorschriften‘ sind ein offener Verweis auf alle Gebäudevorschriften ohne Ziel und eigene Rechenregel.

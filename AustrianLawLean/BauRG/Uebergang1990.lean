@@ -55,6 +55,10 @@ Volltextsuche „BauRGNov“ in den Rechtssätzen (Justiz, 14 Treffer), Entschei
 * **Alte Wertsicherung wird wirksam (`wertsicherung1990_beispiele`):** Ein vor dem 1. Juli 1990 vereinbarter Index ist ab diesem Tag wirksam, vorher nicht und nie vor seiner Vereinbarung; die Bindung an den Grundwert bleibt unwirksam.
 * **Die Erhöhung des Bauzinses ist längst erloschen (`frist7_beispiele`, `erhoehung_beispiele`):** Wer sie nicht bis 1. Juli 1991 anerkennen ließ oder einklagte, hat keinen Anspruch mehr.
 
+## Mutationstest
+
+`tools/mutiere.py`, `-j 1`, 22. Dezember 2026. Die geänderten Definitionen (`wertsicherungWirksam`, `anspruchGewahrt`, `erhoehungVerlangbar`): 32 Mutanten, 32 gültig, 32 getötet.
+
 ## Nicht modelliert
 
 * @nicht-modelliert art3/abs8: Vollziehungsklausel (in `BauRG/Regime.lean` ebenso).

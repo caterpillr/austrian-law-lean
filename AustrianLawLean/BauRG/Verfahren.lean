@@ -32,6 +32,10 @@ Abfragen „BauRG §13“, „BauRG §20“ und „BauRG §21“ (Justiz, 22. 12
 * **Die Bescheinigungen müssen zu keinem Anspruch und zu keinem Alter versagen (`unterlagen_beispiele`):** Eine fehlende, eine zu alte oder eine Bescheinigung mit Vorzugsansprüchen genügt, und die Unterlagen entsprechen nicht.
 * **Die Zustellung wechselt mit dem Abfertigungstag (`zustellart_grenze`):** Ab 1. Mai 2011 mit Zustellnachweis, auch an Ersatzempfänger. Einen Aufforderungsbeschluss gibt es nur im bisherigen Verfahren (Antrag bis 30. April 2012).
 
+## Mutationstest
+
+`tools/mutiere.py`, `-j 1`, 22. Dezember 2026. Die geänderte Definition (`zustellart13`): 18 Mutanten, 16 gültig, 16 getötet, 2 ungültig. Die übrigen (Stand des Pakets): zwei Überlebende, `unterlagenEntsprechen` mit vertauschten Argumenten von `Wertung.und` (gleichwertig).
+
 ## Nicht modelliert
 
 * @nicht-modelliert p20/t1: Vollziehungsklausel ohne Rechtsfolge für Private.
