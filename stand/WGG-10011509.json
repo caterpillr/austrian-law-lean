@@ -75,6 +75,9 @@
       "dateien": [
         "AustrianLawLean/WGG/Eigentum.lean",
         "AustrianLawLean/Faelle/Genossenschaftswohnung.lean"
+      ],
+      "historisch": [
+        "NOR40026144"
       ]
     },
     {
@@ -105,6 +108,9 @@
       "dateien": [
         "AustrianLawLean/WGG/Eigentum.lean",
         "AustrianLawLean/Faelle/Genossenschaftswohnung.lean"
+      ],
+      "historisch": [
+        "NOR40080557"
       ]
     },
     {
@@ -161,9 +167,14 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/WGG/Finanzierungsbeitrag.lean"
+        "AustrianLawLean/Faelle/Genossenschaftswohnung.lean",
+        "AustrianLawLean/Fragen/Genossenschaftswohnung.lean",
+        "AustrianLawLean/WGG/Eigentum.lean",
+        "AustrianLawLean/WGG/Finanzierungsbeitrag.lean",
+        "AustrianLawLean/WGG/WohnungseigentumPreis.lean",
+        "AustrianLawLean/WGG/ZustimmungSitzverlegung.lean"
       ],
-      "notiz": "Übergangsbestimmungen; Abs 27 (Rückzahlung bei vor dem 1. 7. 2000 bezogenen Baulichkeiten) zitiert, nicht modelliert (Issue #65)"
+      "notiz": "Übergangsbestimmungen; Abs 37 Satz 1 bis 3 (Vertragszeitpunkt, WGG.Eigentum) modelliert; Abs 36 Satz 2 und Abs 25 genannt; Abs 27 (Rückzahlung bei vor dem 1. 7. 2000 bezogenen Baulichkeiten) zitiert, nicht modelliert (Issue #65)"
     },
     {
       "kurz": "WGG",
@@ -174,9 +185,11 @@
       "hash": "sha256:21aa6849c3c6a520aea7be190baefa3f52dca83d16a5a131e4d228151f3fbdc3",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
-      "notiz": "nur Abs 3 Eingang zitiert (grundsätzlich unbefristete Vergabe, Issue #62), nicht modelliert",
+      "notiz": "Abs 3 Eingang zitiert (grundsätzlich unbefristete Vergabe, Issue #62), nicht modelliert; Abs 4 bis 6 als Personenkreis für § 15f modelliert (WGG.Eigentum)",
       "dateien": [
-        "AustrianLawLean/WGG/Mietrecht.lean"
+        "AustrianLawLean/WGG/Eigentum.lean",
+        "AustrianLawLean/WGG/Mietrecht.lean",
+        "AustrianLawLean/WGG/WohnungseigentumPreis.lean"
       ]
     },
     {
@@ -323,6 +336,183 @@
       "dateien": [
         "AustrianLawLean/WGG/Gewinnverteilung.lean"
       ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40208437",
+      "hash": "sha256:12a3ad7b68531f05ef145c0414a97ec538b49efa97c6f9e829ba0e8c1a1d7dbf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/AufloesungAufsichtsrat.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR12148578",
+      "hash": "sha256:fd102c15f108a183314aea28f14012e26abf32325c7a9076e1090b4b14bd6d9e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/AufloesungAufsichtsrat.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "14c",
+      "dokumentnummer": "NOR40216875",
+      "hash": "sha256:70e3aeb153d437cd54b83590b3217512557129d0cfc16e990e972263211e87b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/Durchsetzung14c.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "14a",
+      "dokumentnummer": "NOR40216874",
+      "hash": "sha256:e47d47db9f9b3a5bf777513cccddd0d61cc6a91d544344be3e3cff59a5e0e43c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/ErhaltungVerbesserung.lean"
+      ],
+      "historisch": [
+        "NOR40008344"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "14b",
+      "dokumentnummer": "NOR40177538",
+      "hash": "sha256:e9b7e1773e7ce5578c8e38b654e63233aa72bb8a4a9d8a7e6ba2a5dc87e9a50e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/ErhaltungVerbesserung.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "14e",
+      "dokumentnummer": "NOR40080554",
+      "hash": "sha256:6f0d5641838ed98515cc2fabe06bfbe590ebddfc787de4d9a49d4f158e29b77b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/WohnungseigentumPreis.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "14f",
+      "dokumentnummer": "NOR40080555",
+      "hash": "sha256:d3911304f179981c16eff7da818a1c25df76ca89eb106ba111e48a6317576297",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/WohnungseigentumPreis.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40080556",
+      "hash": "sha256:8a825cbe4581a70f14bb6fbbc585221cfaadd7cf5a0b6a7a3422b050d69f22da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/WohnungseigentumPreis.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "15a",
+      "dokumentnummer": "NOR40026142",
+      "hash": "sha256:7f2ad24d464d0233fe9fa61aeacad83deb3589cd8b2c7428c595ad882adf6206",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/WohnungseigentumPreis.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "15f",
+      "dokumentnummer": "NOR40216880",
+      "hash": "sha256:0555c527b02ebc4c87bf594aa00936eec5e575b43d9b31060019087aac8025b8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/Eigentum.lean",
+        "AustrianLawLean/WGG/WohnungseigentumPreis.lean"
+      ],
+      "historisch": [
+        "NOR40080558"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "10a",
+      "dokumentnummer": "NOR40244829",
+      "hash": "sha256:8c52d63228d081a03ddeefd5237910408201be04b6611e0d883f855a42f19183",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/ZustimmungSitzverlegung.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "10b",
+      "dokumentnummer": "NOR40216871",
+      "hash": "sha256:e75d80b9551d2eb082cc7d56a9429ffcd2a2c4cd1960ceaba29a458b9feffa5c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/ZustimmungSitzverlegung.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40177543",
+      "hash": "sha256:e77b817b21b8b11cfbcbecf44f6015a6f579edef64bdcb8bb23239ddc2757656",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/WohnungseigentumPreis.lean"
+      ],
+      "notiz": "Nur Abs 3b als Maßstab für § 15a Abs 2; § 18 selbst folgt mit Paket 3"
     }
   ],
   "judikatur": [
