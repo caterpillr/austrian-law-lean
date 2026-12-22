@@ -1,4 +1,4 @@
-import AustrianLawLean.Grundlagen.Lebensalter
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Landtagswahl: Ausschluss von der Wählbarkeit wegen gerichtlicher Verurteilung (gemeinsam für drei Länder)
@@ -10,9 +10,9 @@ Dokumentnummern (Gesamtfassung vom 21. 12. 2026): Salzburg, Landtagswahlordnung 
 `LSB40027533`; Tirol, Landtagswahlordnung 2017 `20000686`, § 4 Abs 3 und 4 `LTI40055492`; Kärnten, K-LTWO
 `20000022`, § 39 Abs 1 `LKT40018439`.
 
-Zitate (wörtlich, Salzburg § 37 Abs 1, Satz 2 bis 4):
+Zitate (wörtlich, Salzburg § 37 Abs 1, Satz 2 und 3):
 * „Nicht wählbar ist, wer durch ein inländisches Gericht wegen einer oder mehrerer mit Vorsatz begangener und von Amts wegen zu verfolgender gerichtlich strafbarer Handlungen rechtskräftig zu einer nicht bedingt nachgesehenen sechs Monate übersteigenden Freiheitsstrafe oder zu einer bedingt nachgesehenen ein Jahr übersteigenden Freiheitsstrafe verurteilt wurde. Der Ausschluss von der Wählbarkeit endet nach sechs Monaten.“
-* Salzburg § 37 Abs 2 Z 3 (wortgleich in Tirol § 4 Abs 3 lit c und Kärnten § 39 Abs 1): „zu einer sechs Monate übersteigenden Freiheitsstrafe verurteilt wurde, sofern diese Verurteilung auch oder ausschließlich wegen §§ 304 bis 307b StGB erfolgt ist.“
+* Salzburg § 37 Abs 2 Z 3 (wortgleich in Kärnten § 39 Abs 1 Z 3; Tirol § 4 Abs 3 lit c schreibt ‚des Strafgesetzbuches‘ statt ‚StGB‘): „zu einer sechs Monate übersteigenden Freiheitsstrafe verurteilt wurde, sofern diese Verurteilung auch oder ausschließlich wegen §§ 304 bis 307b StGB erfolgt ist.“
 * Tirol § 4 Abs 4 Satz 1 und 2 (Fristbeginn): „Der Ausschluss nach Abs. 3 endet nach sechs Monaten. Diese Frist beginnt, sobald die Strafe vollstreckt ist und die mit Freiheitsentziehung verbundenen vorbeugenden Maßnahmen vollzogen oder weggefallen sind.“
 
 ## Rechtsprechung
@@ -22,91 +22,142 @@ die den Ausschluss dieser drei Länder auslegt. Die Modelle dieser Datei sind de
 
 ## Befunde
 
-* **Die Grenze liegt bei mehr als sechs Monaten (`unbedingt_grenze`, `bedingt_grenze`):** Eine unbedingte Strafe von genau sechs Monaten
-  schließt nicht aus, eine von sieben Monaten schon; bei der bedingten Strafe ist die Grenze ein Jahr, also zwölf Monate.
-* **Die Wirkung ist befristet (`beispiel_frist_beendet`):** Ein Urteil, das nach dem Wortlaut ausschließt, wirkt nur,
-  solange der Ausschluss für dieses Urteil noch nicht beendet ist. Ob das der Fall ist, hängt an Tatsachen (Vollzug,
-  Vorhaft, Sechs-Monats-Frist); das Modell nimmt sie je Urteil als Eingabe.
+* **„Übersteigend“ ist strikt (`unbedingt_grenze`, `bedingt_grenze`, `paragraph304_grenze`):** Eine unbedingte Strafe von genau
+  sechs Monaten schließt nicht aus, eine von sechs Monaten und einem Tag schon; bei der bedingt nachgesehenen Strafe ist die
+  Grenze ein Jahr, bei Verurteilungen wegen §§ 304 bis 307b StGB sechs Monate ohne Rücksicht auf die Nachsicht.
+* **Teilbedingte Strafen entscheidet der Wortlaut nicht (`teilbedingt_offen`, `teilbedingt_kurz`):** Die Sätze nennen nur
+  nicht bedingt und bedingt nachgesehene Strafen. Bis sechs Monate Gesamtdauer ist keine Grenze erreichbar (nein), wegen
+  §§ 304 bis 307b StGB über sechs Monate greift Z 3 (ja), darüber hinaus ist das Ergebnis `offen`.
+* **Die Wirkung ist befristet (`beispiel_frist_beendet`):** Ein Urteil wirkt nur, solange der Ausschluss für dieses Urteil
+  noch nicht beendet ist. Ob das der Fall ist, hängt an Tatsachen (Vollzug, Vorhaft, Sechs-Monats-Frist); das Modell nimmt
+  sie je Urteil als Eingabe.
 
 ## Annahmen (Lesarten)
 
 (1) Die Eingabe enthält nur Verurteilungen, die die Merkmale des Satzes erfüllen: durch ein inländisches Gericht,
 mit Vorsatz begangen, von Amts wegen zu verfolgen, rechtskräftig. Diese Merkmale sind Tatsachen des Einzelfalls; das
 Modell prüft sie nicht. Eine fahrlässige Tat, eine Privatanklage oder ein ausländisches Urteil darf nicht als
-Eingabe kommen. (2) Jede Verurteilung wird für sich an den Grenzen gemessen; mehrere werden nicht zusammengezählt,
-weil der Wortlaut eine Freiheitsstrafe je Verurteilung nennt. (3) Die Dauer ist in ganzen Monaten eingegeben. Der
-Wortlaut „übersteigend“ meint eine Strafe, die länger als sechs (bzw. zwölf) Monate ist; eine Strafe von sechs
-Monaten und einem Tag kann das Modell mit ganzen Monaten nicht ausdrücken (siehe Nicht modelliert). (4) Ob der
-Ausschluss für ein Urteil am Tag der Wahl noch läuft, ist je Urteil eine Tatsache (Paar mit dem Wahrheitswert).
+Eingabe kommen. (2) Jede Verurteilung wird für sich an den Grenzen gemessen; mehrere Freiheitsstrafen werden nicht
+zusammengezählt. Der Wortlaut nennt „einer oder mehrerer“ Handlungen, die zu einer Freiheitsstrafe führen; die Lesart
+ist hier gewählt (`zwei_urteile_nicht_zusammen` zeigt den Unterschied). (3) Die Dauer wird so eingegeben, wie das Urteil
+sie ausspricht: volle Monate und zusätzliche Tage (`Dauer`, höchstens 30 Tage). (4) Ob der Ausschluss für ein Urteil am
+Tag der Wahl noch läuft, ist je Urteil eine Tatsache (Paar mit dem Wahrheitswert).
 
 ## Nicht modelliert
 
-Die Sechs-Monats-Frist im Einzelnen (Beginn mit der Vollstreckung, Fristrechnung über Fristende), die Anrechnung der
-Vorhaft, der Widerruf der bedingten Nachsicht (Tirol § 4 Abs 4 letzter Satz), die Rechtsfolgen nach anderen Gesetzen
-(Salzburg § 37 Abs 2 Satz 1, Kärnten § 39 Abs 2 Satz 1 und 2), der Ausschluss vom Wahlrecht (§ 22 Abs 1 NRWO, Tirol § 4 Abs 1).
+Die Sechs-Monats-Frist im Einzelnen (Beginn, Fristrechnung), die Anrechnung der Vorhaft, der Widerruf der bedingten
+Nachsicht (Tirol § 4 Abs 4 letzter Satz, Kärnten § 39 Abs 2 Satz 2), welcher Teil einer teilbedingten Strafe (§ 43a
+StGB) an den Grenzen zu messen ist, und der Ausschluss vom Wahlrecht (Salzburg § 22: nach § 446a StPO; Tirol § 4 Abs 1
+und Kärnten § 18 Abs 1: nach § 22 Abs 1 NRWO).
 
 -/
 
+-- Modultabelle: § 37 LTWO Salzburg, § 4 TLWO, § 39 K-LTWO: Ausschluss von der Wählbarkeit nach Verurteilung | `unbedingt_grenze`, `teilbedingt_offen`
+
 namespace AustrianLawLean.LTWO
 
-/-- Eine gerichtliche Verurteilung, wie die drei Wählbarkeitsnormen sie unterscheiden (Tatsache, Dauer in Monaten). -/
-inductive Verurteilung where
-  /-- Nicht bedingt nachgesehene Freiheitsstrafe von `monate` Monaten. -/
-  | unbedingt (monate : Nat)
-  /-- Bedingt nachgesehene Freiheitsstrafe von `monate` Monaten. -/
-  | bedingt (monate : Nat)
-  /-- Freiheitsstrafe von `monate` Monaten wegen §§ 304 bis 307b StGB (ohne Rücksicht auf die Nachsicht). -/
-  | paragraph304bis307b (monate : Nat)
+open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
+
+/-- Dauer, wie das Urteil sie ausspricht: volle Monate und zusätzliche Tage. -/
+structure Dauer where
+  /-- Volle Monate. -/
+  monate : Nat
+  /-- Tage über die vollen Monate hinaus. -/
+  tage : Fin 31
+
+/-- Ist die Dauer länger als `n` Monate („übersteigend“)? -/
+def Dauer.uebersteigt (d : Dauer) (n : Nat) : Bool :=
+  decide (n < d.monate) || (decide (d.monate = n) && decide (0 < d.tage.val))
+
+/-- Nachsicht der Freiheitsstrafe. -/
+inductive Nachsicht where
+  | unbedingt
+  | bedingt
+  /-- Teil bedingt nachgesehen (§ 43a StGB); die Wahlordnungen nennen den Fall nicht. -/
+  | teilbedingt
   deriving DecidableEq, Repr
 
-/-- Schließt eine einzelne Verurteilung von der Wählbarkeit aus? Salzburg § 37 Abs 1 Satz 2 und Abs 2 Z 1 bis 3,
-Tirol § 4 Abs 3 lit a bis c, Kärnten § 39 Abs 1 Satz 2 und Z 1 bis 3: unbedingt mehr als sechs Monate, bedingt mehr als
-ein Jahr, oder mehr als sechs Monate wegen §§ 304 bis 307b StGB. -/
-def schliesstAus : Verurteilung → Bool
-  | .unbedingt m => decide (6 < m)
-  | .bedingt m => decide (12 < m)
-  | .paragraph304bis307b m => decide (6 < m)
+/-- Eine gerichtliche Verurteilung zu einer Freiheitsstrafe (Tatsachen). -/
+structure Verurteilung where
+  /-- Gesamtdauer der Freiheitsstrafe. -/
+  dauer : Dauer
+  /-- Nachsicht. -/
+  nachsicht : Nachsicht
+  /-- Erfolgte die Verurteilung auch oder ausschließlich wegen §§ 304 bis 307b StGB? -/
+  korruption : Bool
+
+/-- Schließt eine Verurteilung von der Wählbarkeit aus? Salzburg § 37 Abs 1 Satz 2 und Abs 2 Z 1 bis 3, Tirol § 4 Abs 3
+lit a bis c, Kärnten § 39 Abs 1 Satz 2 und Z 1 bis 3: unbedingt mehr als sechs Monate, bedingt mehr als ein Jahr, oder
+mehr als sechs Monate wegen §§ 304 bis 307b StGB. Teilbedingt über sechs Monate ohne diesen Tatbezug: `offen`. -/
+def schliesstAus (v : Verurteilung) : Wertung :=
+  if v.korruption && v.dauer.uebersteigt 6 then .ja
+  else match v.nachsicht with
+    | .unbedingt => ofBool (v.dauer.uebersteigt 6)
+    | .bedingt => ofBool (v.dauer.uebersteigt 12)
+    | .teilbedingt => if v.dauer.uebersteigt 6 then .offen else .nein
 
 /-- Ist die Wählbarkeit durch die Urteile ausgeschlossen? Jedes Urteil ist ein Paar aus der Verurteilung und der
-Tatsache, dass sein Ausschluss am Tag der Wahl noch läuft (Vollzug oder Sechs-Monats-Frist, für dieses Urteil). Ein
-Urteil schließt aus, wenn es nach `schliesstAus` ausschließt und sein Ausschluss noch läuft. -/
-def wahlbarkeitsAusschluss (urteile : List (Verurteilung × Bool)) : Bool :=
-  urteile.any (fun u => schliesstAus u.1 && u.2)
+Tatsache, dass sein Ausschluss am Tag der Wahl noch läuft (Vollzug oder Sechs-Monats-Frist, für dieses Urteil). Die
+laufenden Urteile werden nach Kleene mit „oder“ verbunden. -/
+def wahlbarkeitsAusschluss : List (Verurteilung × Bool) → Wertung
+  | [] => .nein
+  | u :: rest => oder (if u.2 then schliesstAus u.1 else .nein) (wahlbarkeitsAusschluss rest)
 
-/-- Grenze unbedingt: sechs Monate schließen nicht aus, sieben Monate schon. -/
-theorem unbedingt_grenze : schliesstAus (.unbedingt 6) = false ∧ schliesstAus (.unbedingt 7) = true := by
-  decide
+/-- Verurteilung zu `m` Monaten und `t` Tagen, nicht wegen §§ 304 bis 307b StGB. -/
+def strafe (n : Nachsicht) (m : Nat) (t : Fin 31 := 0) : Verurteilung := ⟨⟨m, t⟩, n, false⟩
 
-/-- Grenze bedingt: zwölf Monate schließen nicht aus, dreizehn schon. -/
-theorem bedingt_grenze : schliesstAus (.bedingt 12) = false ∧ schliesstAus (.bedingt 13) = true := by
-  decide
+/-- Wie `strafe`, aber wegen §§ 304 bis 307b StGB. -/
+def korruptionsStrafe (n : Nachsicht) (m : Nat) (t : Fin 31 := 0) : Verurteilung := ⟨⟨m, t⟩, n, true⟩
 
-/-- Grenze §§ 304 bis 307b StGB: sechs Monate schließen nicht aus, sieben schon. -/
+/-- Grenze unbedingt: sechs Monate schließen nicht aus, sechs Monate und ein Tag schon. -/
+theorem unbedingt_grenze :
+    schliesstAus (strafe .unbedingt 6) = .nein ∧ schliesstAus (strafe .unbedingt 6 1) = .ja := by decide
+
+/-- Grenze bedingt: zwölf Monate schließen nicht aus, zwölf Monate und ein Tag schon. -/
+theorem bedingt_grenze :
+    schliesstAus (strafe .bedingt 12) = .nein ∧ schliesstAus (strafe .bedingt 12 1) = .ja := by decide
+
+/-- Grenze §§ 304 bis 307b StGB, auch bei bedingter Nachsicht. -/
 theorem paragraph304_grenze :
-    schliesstAus (.paragraph304bis307b 6) = false ∧ schliesstAus (.paragraph304bis307b 7) = true := by
+    schliesstAus (korruptionsStrafe .bedingt 6) = .nein ∧ schliesstAus (korruptionsStrafe .bedingt 6 1) = .ja := by
   decide
 
-/-- Bedingte Nachsicht hebt die Grenze an: sieben bedingt verhängte Monate schließen nicht aus. -/
-theorem bedingt_sieben_kein_ausschluss : schliesstAus (.bedingt 7) = false := by decide
+/-- Teilbedingt über sechs Monate, ohne §§ 304 bis 307b: der Wortlaut entscheidet nicht. -/
+theorem teilbedingt_offen :
+    schliesstAus (strafe .teilbedingt 6 1) = .offen ∧ schliesstAus (strafe .teilbedingt 24) = .offen ∧
+      schliesstAus (korruptionsStrafe .teilbedingt 7) = .ja := by decide
 
-/-- Mehr Monate schaden nie (unbedingte Strafe). Beispiel: `unbedingt 7` schließt aus, also auch `unbedingt 8`. -/
-theorem unbedingt_mono (m m' : Nat) (h : m ≤ m') (hm : schliesstAus (.unbedingt m) = true) :
-    schliesstAus (.unbedingt m') = true := by
-  simp only [schliesstAus, decide_eq_true_eq] at hm ⊢
+/-- Teilbedingt bis sechs Monate: keine Grenze ist erreichbar. -/
+theorem teilbedingt_kurz : schliesstAus (strafe .teilbedingt 6) = .nein := by decide
+
+/-- Zwei unbedingte Strafen zu je vier Monaten werden nicht zusammengezählt (Lesart, Annahme 2). -/
+theorem zwei_urteile_nicht_zusammen :
+    wahlbarkeitsAusschluss [(strafe .unbedingt 4, true), (strafe .unbedingt 4, true)] = .nein ∧
+      schliesstAus (strafe .unbedingt 8) = .ja := by decide
+
+/-- Länger schadet nie (unbedingte Strafe, volle Monate). -/
+theorem unbedingt_mono (m m' : Nat) (t : Fin 31) (h : m ≤ m') (hm : schliesstAus (strafe .unbedingt m t) = .ja) :
+    schliesstAus (strafe .unbedingt m' t) = .ja := by
+  have key : ∀ k, schliesstAus (strafe .unbedingt k t) = .ja ↔ (6 < k ∨ (k = 6 ∧ 0 < t.val)) := by
+    intro k
+    have hk : schliesstAus (strafe .unbedingt k t) = ofBool (Dauer.uebersteigt ⟨k, t⟩ 6) := by
+      simp [schliesstAus, strafe]
+    have hb : ∀ b, ofBool b = .ja ↔ b = true := by decide
+    rw [hk, hb]
+    simp [Dauer.uebersteigt]
+  rw [key] at hm ⊢
   omega
 
-/-- Beispiel: sieben unbedingte Monate, Sechs-Monats-Frist läuft noch, also ausgeschlossen. -/
-theorem beispiel_ausgeschlossen : wahlbarkeitsAusschluss [(.unbedingt 7, true)] = true := by decide
+/-- Beispiel: sieben unbedingte Monate, der Ausschluss läuft noch. -/
+theorem beispiel_ausgeschlossen : wahlbarkeitsAusschluss [(strafe .unbedingt 7, true)] = .ja := by decide
 
-/-- Gegenbeispiel: sieben Monate, aber die Frist ist für dieses Urteil beendet, also nicht ausgeschlossen. -/
-theorem beispiel_frist_beendet : wahlbarkeitsAusschluss [(.unbedingt 7, false)] = false := by decide
+/-- Gegenbeispiel: sieben Monate, aber der Ausschluss ist für dieses Urteil beendet. -/
+theorem beispiel_frist_beendet : wahlbarkeitsAusschluss [(strafe .unbedingt 7, false)] = .nein := by decide
 
-/-- Gegenbeispiel: sechs unbedingte Monate führen auch bei laufender Frist nicht zum Ausschluss. -/
-theorem beispiel_sechs_monate_frei : wahlbarkeitsAusschluss [(.unbedingt 6, true)] = false := by decide
-
-/-- Ein altes, beendetes Urteil stört nicht, ein frisches schon: ein Urteil je Eintrag. -/
-theorem beispiel_altes_urteil_frisches_urteil :
-    wahlbarkeitsAusschluss [(.unbedingt 7, false), (.unbedingt 2, true)] = false ∧
-      wahlbarkeitsAusschluss [(.unbedingt 7, true), (.unbedingt 2, false)] = true := by decide
+/-- Ein altes, beendetes Urteil stört nicht; ein sicheres Ausschlussurteil entscheidet auch neben einem offenen. -/
+theorem beispiel_mehrere_urteile :
+    wahlbarkeitsAusschluss [(strafe .unbedingt 7, false), (strafe .unbedingt 2, true)] = .nein ∧
+      wahlbarkeitsAusschluss [(strafe .teilbedingt 8, true), (strafe .unbedingt 7, true)] = .ja ∧
+      wahlbarkeitsAusschluss [(strafe .teilbedingt 8, true), (strafe .unbedingt 2, true)] = .offen := by decide
 
 end AustrianLawLean.LTWO
