@@ -1332,18 +1332,6 @@
     },
     {
       "gesichtet": [],
-      "norm": "Grundverkehrsgesetz (Landesrecht, Suchworte)",
-      "gericht": "Vwgh",
-      "dateien": [
-        "AustrianLawLean/OoeGVG/Genehmigung.lean",
-        "AustrianLawLean/BglGVG/Genehmigung.lean",
-        "AustrianLawLean/NoeGVG/Genehmigung.lean",
-        "AustrianLawLean/KGVG/Genehmigung.lean"
-      ],
-      "notiz": "Abfrage am 14. 12. 2026: ein Treffer, Tirol; kein Treffer zu den vier Gesetzen"
-    },
-    {
-      "gesichtet": [],
       "norm": "Grundverkehr Freizeitwohnsitz (Suchworte)",
       "gericht": "Lvwg",
       "dateien": [
@@ -1510,30 +1498,48 @@
     },
     {
       "gesichtet": [],
-      "norm": "Grundverkehrsgesetz (Salzburg)",
+      "norm": "GVG Slbg 2023",
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/SbgGVG/Genehmigung.lean"
       ],
-      "notiz": "Abfrage ohne Treffer"
+      "notiz": "9 Treffer (22. 12. 2026); gelesen Ra 2025/11/0051, Ro 2025/11/0014, Ra 2023/11/0074; OGH 0, VfGH 0"
     },
     {
       "gesichtet": [],
-      "norm": "Grundverkehrsgesetz (Steiermark)",
-      "gericht": "Vwgh",
+      "norm": "GVG Slbg 2023",
+      "gericht": "Lvwg",
       "dateien": [
-        "AustrianLawLean/StmkGVG/Genehmigung.lean"
+        "AustrianLawLean/SbgGVG/Genehmigung.lean"
       ],
-      "notiz": "Abfrage ohne Treffer; bei Lvwg eine Entscheidung zu § 17 Abs 5 (Verwaltungsabgabe), nicht zu den modellierten Bestimmungen"
+      "notiz": "5 Treffer (22. 12. 2026); gelesen Rechtssätze zu 405-1/1338/1/19-2025 und 405-1/1252/1/12-2025"
     },
     {
       "gesichtet": [],
-      "norm": "Grundverkehrsgesetz (Vorarlberg)",
+      "norm": "GVG Vlbg 2004",
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/VGVG/Genehmigung.lean"
       ],
-      "notiz": "Abfrage ohne Treffer"
+      "notiz": "68 Treffer (22. 12. 2026); gelesen u. a. 2005/02/0211, 2006/02/0060, Ra 2024/11/0141, Ra 2022/11/0023, Ra 2020/11/0210; Rest nur als Liste; OGH 0"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GVG Vlbg 2004",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/VGVG/Genehmigung.lean"
+      ],
+      "notiz": "80 Treffer (22. 12. 2026), nur als Liste"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GVG Vlbg 2004",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/VGVG/Genehmigung.lean"
+      ],
+      "notiz": "2 Treffer: G 159/04 (Rechtssatz gelesen), G 2/07 (Zurückweisung, nur als Liste)"
     }
   ]
 }

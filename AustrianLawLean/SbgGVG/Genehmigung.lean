@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Pflichtschablone
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -5,7 +6,7 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, Salzburger Grundverkehrsgesetz 2023, Gesetzesnummer 20001397, Fassung vom 20. Dezember 2026 (CC BY 4.0).
+Fassung: RIS, Salzburger Grundverkehrsgesetz 2023, Gesetzesnummer 20001397, Fassung vom 22. Dezember 2026 (CC BY 4.0).
 Dokumentnummern: § 1 (`LSB40029588`), § 7 (`LSB40029593`), § 8 (`LSB40029594`), § 9 (`LSB40029595`).
 Die RIS-Fassungen der §§ 7 bis 9 sind nach der RIS-Angabe ab 1. September 2025 gültig (`ab 2025-09-01`).
 
@@ -21,9 +22,25 @@ Zitate (wörtlich, RIS):
 
 ## Rechtsprechung
 
-Abgefragt im RIS: Judikatur ‚Grundverkehrsgesetz‘ und ‚Grundverkehr‘ bei Vwgh (0 Treffer, Stand 20. 12. 2026);
-Lvwg, Vfgh und OGH nicht abgefragt. Keine Entscheidung zu §§ 7 bis 9 S.GVG gefunden. Die Abfrage ist nicht erschöpfend: nur die
-Vwgh-Suche mit den genannten Suchbegriffen wurde gemacht.
+Abgefragt im RIS mit dem Kurztitel ‚GVG Slbg 2023‘ (22. Dezember 2026) bei VwGH (9 Treffer), VfGH (0), Lvwg (5) und OGH (0),
+dazu Volltextsuche ‚Grundverkehrsgesetz Salzburg‘ bei allen vier. Gelesen wurden die nachstehenden Entscheidungen; die übrigen
+Treffer nur als Liste.
+
+* VwGH 30. 6. 2026, Ra 2025/11/0051 (ECLI:AT:VWGH:2026:RA2025110051.L01): Land- oder forstwirtschaftlich sind nach § 2 Abs 1
+  Z 1 lit a Grundstücke, die überwiegend so genutzt werden oder überwiegend einer solchen Nutzung dienen (Eingabe
+  `landForstlich`).
+* VwGH 3. 9. 2026, Ro 2025/11/0014 (ECLI:AT:VWGH:2026:RO2025110014.J01, zu § 16 Abs 1 Z 2): Die Novelle LGBl. Nr. 75/2025 gilt
+  nach § 73 Abs 1 ab 1. September 2025 ohne Übergangsregel.
+* LVwG Salzburg 30. 10. 2025, 405-1/1338/1/19-2025 (ECLI:AT:LVWGSA:2025:405.1.1338.1.19.2025, zu § 9 Abs 1 Z 1 lit d,
+  bloße Kapitalanlage; nur Rechtssätze gelesen): Ob eine bloße Kapitalanlage vorliegt, ist aus der Sicht des Erwerbers
+  zu beurteilen.
+
+## Unionsrecht
+
+Zum Vorarlberger Grundverkehrsgesetz hat der EuGH (23. 9. 2003, C-452/01, Ospelt) die Genehmigungspflicht beim Erwerb
+landwirtschaftlicher Grundstücke grundsätzlich zugelassen, aber nicht die Versagung in jedem Fall fehlender
+Selbstbewirtschaftung. Das Modell prüft die Vereinbarkeit mit Unionsrecht nicht; Ergebnisse zu § 9 Abs 1 Z 7 und zum
+Eintrittsrecht stehen unter diesem Vorbehalt.
 
 ## Befunde
 
@@ -71,10 +88,11 @@ Kein Befund, nur Entfaltung der Definitionen: `gehemmt_ohne_zustimmung`, `erteil
   Eintrittsrechts): nicht modelliert.
 * § 29 Abs 1 (Kumulationsprinzip: die Zustimmung nach einem Abschnitt darf nicht erteilt werden, wenn die nach einem
   anderen zu versagen wäre): nicht modelliert.
-* Übergangsrecht (§§ 71 bis 73, gelesen): Das Gesetz gilt seit 1. März 2023 (§ 71 Abs 1). Nach § 72 Abs 2 ist das
-  Grundverkehrsgesetz 2001 weiter anzuwenden, vor allem auf öffentlich beurkundete frühere Rechtsgeschäfte und auf damals
-  anhängige Verfahren. § 73 (LGBl Nr 75/2025, in Kraft seit 1. September 2025) enthält keine Übergangsregel zu §§ 7 bis 9.
-  Das Modell rechnet die genannte Fassung und sagt nichts über ältere Rechtsgeschäfte.
+* Übergangsrecht (§§ 71 bis 73, gelesen): Die genannte Fassung der §§ 7 bis 9 gilt ab dem 1. September 2025 (LGBl Nr 75/2025).
+  Das Gesetz gilt seit 1. März 2023 (§ 71 Abs 1); nach § 72 Abs 2 ist das Grundverkehrsgesetz 2001 weiter anzuwenden, vor
+  allem auf öffentlich beurkundete frühere Rechtsgeschäfte und auf damals anhängige Verfahren. Zur Fassung vor dem
+  1. September 2025 enthält § 73 keine Übergangsregel. Das Modell rechnet die genannte Fassung und hat für ältere Lagen keine
+  Eingabe.
 -/
 -- Modultabelle: §§ 7 bis 9 S.GVG (Zustimmungspflicht, Voraussetzungen, Versagungsgründe) | `versagt_gdw`, `nicht_ueberwindbar_bleibt`
 
@@ -82,6 +100,7 @@ namespace AustrianLawLean.SbgGVG.Genehmigung
 
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.Grundlagen.Pflichtschablone (oderListe oderListe_eq_ja)
 
 /-- Art des Rechtsgeschäfts (§ 7 Abs 1 Z 1, Z 2, Z 4; die übrigen Fälle sind nicht modelliert). -/
 inductive Art where
@@ -172,7 +191,7 @@ def Grund.ueberwindbar : Grund → Bool
   | _ => true
 
 /-- Die Liste enthält jeden Grund. -/
-theorem alle_vollstaendig (g : Grund) : g ∈ alleGruende := by
+theorem sbg_alle_gruende_vollstaendig (g : Grund) : g ∈ alleGruende := by
   cases g <;> decide
 
 /-- Die Beurteilungen nach §§ 8 und 9. Jede Wertung steht für ein Merkmal; die Voreinstellung ist nur `offen`. -/
@@ -218,29 +237,15 @@ def liegtVor (p : Pruefung) : Grund → Wertung
 def schlaegtDurch (p : Pruefung) (g : Grund) : Wertung :=
   und (liegtVor p g) (nicht (if g.ueberwindbar then p.oeffInteresseUeberwiegt g else nein))
 
-/-- Kleene-Oder über eine Liste. -/
-def einer : List Wertung → Wertung
-  | [] => nein
-  | a :: l => oder a (einer l)
-
 /-- Die Zustimmung ist zu versagen (§ 9): einer der Gründe schlägt durch. -/
 def versagt (p : Pruefung) : Wertung :=
-  einer (alleGruende.map (schlaegtDurch p))
+  oderListe (alleGruende.map (schlaegtDurch p))
 
 /-- Sind die notwendigen Voraussetzungen der §§ 8 und 9 erfüllt? `ja` heißt nicht, dass die Zustimmung erteilt ist. -/
 def voraussetzungenErfuellt (p : Pruefung) : Wertung :=
   und (oder p.zielNichtWidersprochen p.oeffInteresseZiele) (nicht (versagt p))
 
 /-! ## Sätze -/
-
-/-- Das Kleene-Oder über eine Liste ist genau dann `ja`, wenn ein Glied `ja` ist. -/
-theorem einer_ja_gdw (l : List Wertung) : einer l = ja ↔ ja ∈ l := by
-  induction l with
-  | nil => simp [einer]
-  | cons a l ih =>
-    have h : oder a (einer l) = ja ↔ a = ja ∨ einer l = ja := by
-      cases a <;> cases einer l <;> simp [oder]
-    simp only [einer, h, ih, List.mem_cons, eq_comm (a := a)]
 
 /-- **Genau dann zu versagen,** wenn ein Grund vorliegt, der nicht überwindbar ist oder bei dem das Überwiegen des
     öffentlichen Interesses verneint ist. -/
@@ -251,8 +256,8 @@ theorem versagt_gdw (p : Pruefung) :
     intro g
     unfold schlaegtDurch
     cases hu : g.ueberwindbar <;> cases liegtVor p g <;> cases p.oeffInteresseUeberwiegt g <;> simp [und, nicht]
-  rw [versagt, einer_ja_gdw, List.mem_map]
-  exact ⟨fun ⟨g, _, hg⟩ => ⟨g, (h g).1 hg⟩, fun ⟨g, hg⟩ => ⟨g, alle_vollstaendig g, (h g).2 hg⟩⟩
+  rw [versagt, oderListe_eq_ja, List.mem_map]
+  exact ⟨fun ⟨g, _, hg⟩ => ⟨g, (h g).1 hg⟩, fun ⟨g, hg⟩ => ⟨g, sbg_alle_gruende_vollstaendig g, (h g).2 hg⟩⟩
 
 /-- **Nicht überwindbar bleibt:** Ein Grund außerhalb des § 9 Abs 2 führt zur Versagung, gleichgültig, was zum
     öffentlichen Interesse festgestellt ist. -/

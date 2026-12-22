@@ -132,6 +132,20 @@
       "dateien": [
         "AustrianLawLean/VGVG/Genehmigung.lean"
       ]
+    },
+    {
+      "kurz": "Vbg GVG",
+      "gesetzesnummer": "20000597",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "15a",
+      "dokumentnummer": "LVB40042433",
+      "hash": "sha256:85f0b18799318acbca6df1d87ead6c19d37c30f13a3ad9f8ce9ab6e97370ea10",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/VGVG/Genehmigung.lean"
+      ]
     }
   ]
 }

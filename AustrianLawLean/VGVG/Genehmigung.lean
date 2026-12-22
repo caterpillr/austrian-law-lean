@@ -6,9 +6,9 @@ import AustrianLawLean.Grundlagen.Lesarten
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, Grundverkehrsgesetz (Vorarlberg), Gesetzesnummer 20000597, Fassung vom 20. Dezember 2026 (CC BY 4.0).
+Fassung: RIS, Grundverkehrsgesetz (Vorarlberg), Gesetzesnummer 20000597, Fassung vom 22. Dezember 2026 (CC BY 4.0).
 Dokumentnummern: § 1 (`LVB40037545`), § 2 (`LVB40037546`), § 3 (`LVB40042426`), § 4 (`LVB40037547`), § 5 (`LVB40042427`), § 6 (`LVB40037549`),
-§ 7 (`LVB40037550`), § 8 (`LVB40037551`), § 9 (`LVB40037552`). Fassungsanmerkungen: LGBl. Nr. 39/2011, 5/2019, 4/2022.
+§ 7 (`LVB40037550`), § 8 (`LVB40037551`), § 9 (`LVB40037552`), § 15a (`LVB40042433`). Fassungsanmerkungen: LGBl. Nr. 39/2011, 5/2019, 4/2022.
 
 Zitate (wörtlich, RIS):
 * **§ 3 Abs 1 (Einleitung):** „Soweit sich dies aus dem Recht der Europäischen Union ergibt, gelten die Regelungen über den
@@ -45,28 +45,57 @@ Zitate (wörtlich, RIS):
   beeinträchtigt werden“; lit d: „ein kulturelles, volkswirtschaftliches oder soziales Interesse am Rechtserwerb durch den
   Ausländer besteht“
 * **§ 8 Abs 2:** „Der Abs. 1 ist nicht anzuwenden, soweit staatsvertragliche Verpflichtungen entgegenstehen.“
+* **§ 6 Abs 1 lit c zweiter Halbsatz (Auszug):** „im Hinblick auf einen der genannten Zwecke, der innerhalb von sieben Jahren
+  realisiert werden soll, bedarf es keiner Interessensabwägung“
+* **§ 8 Abs 1 lit b (Auszug):** „der § 15a Abs. 1 und 2, 4 zweiter und dritter Satz, 5 und 6 gilt sinngemäß“
+* **§ 15a Abs 4 dritter Satz (Auszug):** „Die Bestätigung ist auch zu versagen, wenn der Rechtserwerber bereits Eigentümer oder
+  sonst Berechtigter im Sinne von § 6a Abs. 1 an unbebauten Baugrundstücken, die als Bauflächen gewidmet sind, in einem
+  fünf ha übersteigenden Ausmaß ist oder durch den Erwerb wird“
 
 ## Rechtsprechung
 
-Abgefragt im RIS: Judikatur ‚Grundverkehr‘ bei Vwgh (0 Treffer, Stand 20. 12. 2026); Lvwg, Vfgh und OGH nicht abgefragt.
-Keine Entscheidung zu §§ 3 bis 9 VGVG gefunden.
+Abgefragt im RIS mit dem Kurztitel ‚GVG Vlbg 2004‘ (22. Dezember 2026) bei VwGH (68 Treffer), VfGH (2), Lvwg (80) und OGH (0),
+dazu Volltextsuche ‚Grundverkehrsgesetz Vorarlberg‘ bei allen vier. Gelesen wurden die nachstehenden Entscheidungen; die
+übrigen Treffer nur als Liste.
+
+* VwGH 25. 11. 2005, 2005/02/0211 (ECLI:AT:VWGH:2005:2005020211.X01), ebenso VwGH 31. 3. 2006, 2006/02/0060
+  (ECLI:AT:VWGH:2006:2006020060.X01): § 6 Abs 1 lit a ist eine Generalklausel; »für den Fall, dass - etwa bei Rechtserwerben
+  zu anderen Zwecken als der Landwirtschaft - ein solches allgemeines Interesse nicht in Frage kommt, wird jedoch eine
+  'Widerspruchslösung' normiert«. Die Gründe des Abs 2 wirken in beiden Fällen.
+* VwGH 25. 11. 2005, 2005/02/0211 (ECLI:AT:VWGH:2005:2005020211.X03): Der VfGH (G 159/04) sieht eine verfassungskonforme Auslegung
+  darin, dass die Selbstbewirtschaftung nicht alleiniges und entscheidendes Genehmigungskriterium ist.
+* VwGH 16. 12. 2025, Ra 2024/11/0141 (ECLI:AT:VWGH:2025:RA2024110141.L03): Nach dem Urteil Ospelt (EuGH C-452/01) wurde durch
+  LGBl. Nr. 28/2004 beim Versagungsgrund des § 6 Abs 2 lit d die Selbstbewirtschaftung durch die auf Dauer gesicherte
+  Bewirtschaftung durch einen Landwirt ersetzt.
+* VwGH 22. 4. 2024, Ra 2022/11/0023 (ECLI:AT:VWGH:2024:RA2022110023.L02): Eine Umwidmung für Wohnbau in 15 bis 20 Jahren
+  erfüllt den Zweck der lit c nicht.
+* VwGH 29. 6. 2023, Ra 2020/11/0210 (ECLI:AT:VWGH:2023:RA2020110210.L02): lit c ist eine eigene Genehmigungsvoraussetzung und für jede
+  Teilfläche zu prüfen.
+
+## Unionsrecht
+
+EuGH 23. 9. 2003, C-452/01 (Ospelt, Volltext gelesen) zum VGVG: Die Kapitalverkehrsfreiheit (Art 73b ff EG) steht einer
+vorherigen Genehmigung des Erwerbs landwirtschaftlicher Grundstücke nicht entgegen, wohl aber dem, dass die Genehmigung in
+jedem Fall versagt wird, in dem der Erwerber die Grundstücke nicht selbst im Rahmen eines Betriebs mit Wohnsitz dort
+bewirtschaftet. Ob das Ergebnis des Modells in einem Einzelfall mit Unionsrecht vereinbar ist, prüft es nicht; vor allem
+`ja` oder `nein` zu § 6 Abs 1 lit a (Selbstbewirtschaftung) steht unter diesem Vorbehalt.
 
 ## Befunde
 
 * `beispiel_ausnahme9` und `beispiel_gleichgestellt`: Die Fälle des § 9 Abs 1 (Familie; unbebaute Grundstücke bis 300 m² bei
   bewilligter Teilung) nehmen die Genehmigungspflicht weg; die Gleichstellung nach § 3 nimmt nur die Pflicht für Ausländer
   nach § 7 weg, die nach § 4 bleibt.
-* `litA_ohne_ausnahme_einig`: Steht fest, dass ein Betrieb mit Wohnsitz in Frage kommt, führen beide Lesarten der lit a zum
-  selben Ergebnis; sie gehen nur beim Ausnahmeteil auseinander (`beispiel_litA_abhaengig`).
+* `litA_ohne_ausnahme`: Kommt ein solches allgemeines Interesse in Frage, verlangt lit a das Interesse am Bauernstand, die
+  Selbstbewirtschaftung und den Wohnsitz im Betrieb.
+* `beispiel_litA_abhaengig`: Kommt es nicht in Frage, genügt, dass der Erwerb dem mittleren und kleinen Grundbesitz nicht
+  widerspricht, auch ohne Interesse am Bauernstand.
 * `pfand_offen_gdw`: Beim Pfandrecht hängt der Tatbestand des § 7 Abs 1 lit f genau dann an der Lesart, wenn von den beiden Merkmalen
   (Kreditinstitut oder Versicherung; nur Vormerkung) genau eines zutrifft. Das betrifft etwa das Kreditinstitut, das
   sein Pfandrecht einverleiben lässt.
-* Die Voraussetzungen des § 6 (`voraussetzung6`) sind ohne den zweiten Teil der lit c gerechnet; für Land und Gemeinde ist
-  ein `nein` daraus nicht verlässlich.
-* `fuenf_jahre_grenze`: § 7 Abs 1 lit e erfasst einen Erwerb vor weniger als fünf Jahren: vier vollendete Jahre ja, fünf
+* `vbg_fuenf_jahre_grenze`: § 7 Abs 1 lit e erfasst einen Erwerb vor weniger als fünf Jahren: vier vollendete Jahre ja, fünf
   nein.
 
-Kein Befund, nur Entfaltung der Definitionen: `ausschluss_gdw`, `ausschluss_macht_nein`, `gleichgestellt_frei`,
+Kein Befund, nur Entfaltung der Definitionen: `vbg_ausschluss_gdw`, `ausschluss_macht_nein`, `gleichgestellt_frei`,
 `auslaender8_vertrag`, `auslaender8_ja_gdw`.
 
 ## Lesarten
@@ -74,8 +103,10 @@ Kein Befund, nur Entfaltung der Definitionen: `ausschluss_gdw`, `ausschluss_mach
 * **Offen gelassen (§ 7 Abs 1 lit f):** „sofern Gläubiger nicht ein Kreditinstitut … ist oder nicht nur die Vormerkung …
   stattfindet“. Nach dem Satzbau besteht die Pflicht, wenn eine der beiden Verneinungen zutrifft; nach der anderen Lesart
   ist schon ausgenommen, wer eines der beiden Merkmale erfüllt. Weichen sie ab, ist das Ergebnis `offen`.
-* **Offen gelassen (§ 6 Abs 1 lit a):** Ob „oder, soweit ein solches nicht in Frage kommt“ nur die Bewirtschaftung und den
-  Wohnsitz ersetzt (das Interesse am Bauernstand bleibt nötig) oder den ganzen ersten Teil. Weichen beide ab: `offen`.
+* **Annahme (§ 6 Abs 1 lit a):** Nach der zitierten VwGH-Rechtsprechung ersetzt „oder, soweit ein solches nicht in Frage
+  kommt“ den ganzen ersten Teil; ‚kommt nicht in Frage‘ meint, dass ein solches allgemeines Interesse nicht in Frage kommt.
+* **Lesart (§ 8 Abs 1 lit b mit § 15a):** Die fünf-ha-Grenze gilt nach dem Wortlaut auch bei den Ausnahmen des § 6a Abs 2
+  nicht anders, weil lit b diese nicht nennt.
 * **Annahme (Rechtserwerb unter Lebenden):** Die Ergebnisse gelten nicht für Erwerbe von Todes wegen; nach § 9 Abs 2 sind
   solche durch andere als nächste Angehörige zu genehmigen, außer bei Umgehung.
 * **Annahme (§ 6 Abs 1 lit a bis c als Alternativen):** Für landwirtschaftliche Grundstücke gelten lit a oder lit c, für
@@ -91,26 +122,26 @@ Kein Befund, nur Entfaltung der Definitionen: `ausschluss_gdw`, `ausschluss_mach
 * § 4 Abs 1 lit f (Rechte an juristischen Personen) und die Verordnung nach Abs 2 selbst (nur als Tatsache
   `verordnungPacht`).
 * § 5 (Bekanntmachung, Mitteilung des Landwirts, Fristen): nicht modelliert.
-* § 6 Abs 1 lit c zweiter Teil (Land, Gemeinde, Bodenpolitik ohne Interessenabwägung): nicht modelliert. Ein Grundstück,
-  das zugleich land- und forstwirtschaftlich ist, ist nicht modelliert.
+* Ein Grundstück, das zugleich land- und forstwirtschaftlich ist, ist nicht modelliert.
 * § 7 Abs 2 (Notare, Firmenbuch): nicht modelliert.
-* § 8 Abs 1 lit b mit § 15a: nur als Tatsache ‚Erklärung beigelegt‘. § 8 Abs 2 „soweit“: ein teilweises Entgegenstehen
-  eines Staatsvertrags ist nicht modelliert.
+* § 15a Abs 1 und 2 (Inhalt und Unterlagen der Erklärung) als Wertung `erklaerungEntspricht`; Abs 5 als Wertung
+  `ausnahmeAbs5`; Abs 6 (Information der Gemeinde) nicht. § 8 Abs 2 „soweit“: ein teilweises Entgegenstehen eines
+  Staatsvertrags ist nicht modelliert.
 * § 6a (Erklärungspflicht bei unbebauten Baugrundstücken) und §§ 10 bis 32 (Auflagen, Behörden, Verfahren, Versteigerung,
   Erbschaft, Grundbuch, Strafen): nicht modelliert, auch nicht § 27 (ohne Genehmigung darf das Rechtsgeschäft nicht
   durchgeführt werden; mit der Versagung wird es rückwirkend unwirksam).
-* Übergangsrecht (§§ 33, 34 und 36, gelesen): Vor dem 1. Jänner 1994 abgeschlossene, damals genehmigungsfreie
-  Rechtsgeschäfte unterliegen dem Gesetz nicht (§ 33 Abs 1); für die Erklärungspflicht bei Baugrundstücken gilt die Fassung
-  LGBl.Nr. 5/2019 nur für spätere Erwerbe (§ 34 Abs 2). Das Modell rechnet die genannte Fassung und sagt nichts über ältere
-  Rechtsgeschäfte.
+* Übergangsrecht (§§ 33, 34 und 36, gelesen): Die genannte Fassung gilt für Verträge ab dem 1. Juli 2022 (Inkrafttreten der
+  Novelle LGBl. Nr. 4/2022, § 36). Vor dem 1. Jänner 1994 abgeschlossene, damals genehmigungsfreie Rechtsgeschäfte
+  unterliegen dem Gesetz nicht (§ 33 Abs 1); für die Erklärungspflicht bei Baugrundstücken gilt die Fassung LGBl.Nr. 5/2019 nur
+  für spätere Erwerbe (§ 34 Abs 2). Das Modell hat dafür keine Eingabe und sagt nichts über ältere Rechtsgeschäfte.
 -/
--- Modultabelle: §§ 3, 4, 6 bis 9 VGVG (Genehmigungspflicht, Voraussetzungen, Ausländer) | `pfand_offen_gdw`, `litA_ohne_ausnahme_einig`
+-- Modultabelle: §§ 3, 4, 6 bis 9 VGVG (Genehmigungspflicht, Voraussetzungen, Ausländer) | `pfand_offen_gdw`, `litA_ohne_ausnahme`
 
 namespace AustrianLawLean.VGVG.Genehmigung
 
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
-open AustrianLawLean.Grundlagen.Lesarten (zusammen sichtBool)
+open AustrianLawLean.Grundlagen.Lesarten (sichtBool)
 
 /-- Art des Rechts an einem Grundstück (§ 4 Abs 1 lit a bis e, Abs 2; lit f ist nicht modelliert). -/
 inductive Recht4 where
@@ -235,6 +266,9 @@ structure Pruefung where
   zweckOeffentlich : Wertung := offen
   /-- lit c: das Interesse an der bisherigen Nutzung überwiegt das an der neuen Verwendung. -/
   bisherigeNutzungUeberwiegt : Wertung := offen
+  /-- lit c zweiter Halbsatz: Erwerb durch Land, Gemeinde, Gemeindeverband oder eine solche Unternehmung mit aktiver
+      Bodenpolitik für einen Zweck der lit c, der innerhalb von sieben Jahren realisiert werden soll. -/
+  bodenpolitikBinnen7Jahren : Wertung
   /-- Abs 2 lit a: Entzug aus der Nutzung ohne wichtigen Grund. -/
   entzug : Wertung := offen
   /-- Abs 2 lit b: Gegenleistung erheblich über dem ortsüblichen Preis. -/
@@ -265,18 +299,16 @@ inductive GrundArt where
   | forstwirtschaftlich
   deriving DecidableEq, Repr
 
-/-- § 6 Abs 1 lit a in beiden Lesarten (`offen`, wenn sie abweichen). -/
+/-- § 6 Abs 1 lit a: Interesse am Bauernstand mit Selbstbewirtschaftung und Wohnsitz im Betrieb, oder, soweit ein solches
+    allgemeines Interesse nicht in Frage kommt, kein Widerspruch zum mittleren und kleinen Grundbesitz. -/
 def litA (p : Pruefung) : Wertung :=
-  zusammen
-    (und p.bauernstandInteresse
-      (oder (und p.selbstBewirtschaftet p.wohnsitzImBetrieb) (und p.kommtNichtInFrage p.nichtWiderspruchGesund)))
-    (oder (und p.bauernstandInteresse (und p.selbstBewirtschaftet p.wohnsitzImBetrieb))
-      (und p.kommtNichtInFrage p.nichtWiderspruchGesund))
+  oder (und p.bauernstandInteresse (und p.selbstBewirtschaftet p.wohnsitzImBetrieb))
+    (und p.kommtNichtInFrage p.nichtWiderspruchGesund)
 
-/-- § 6 Abs 1: lit a oder lit c (landwirtschaftlich), lit b oder lit c (forstwirtschaftlich). Ohne den zweiten Teil der
-    lit c (Land, Gemeinde: keine Interessenabwägung), für solche Erwerber ist ein `nein` nicht verlässlich. -/
+/-- § 6 Abs 1: lit a oder lit c (landwirtschaftlich), lit b oder lit c (forstwirtschaftlich). Bei lit c entfällt die
+    Abwägung für die Bodenpolitik-Erwerber des zweiten Halbsatzes. -/
 def grundVoraussetzung (art : GrundArt) (p : Pruefung) : Wertung :=
-  let c := und p.zweckOeffentlich (nicht p.bisherigeNutzungUeberwiegt)
+  let c := und p.zweckOeffentlich (oder p.bodenpolitikBinnen7Jahren (nicht p.bisherigeNutzungUeberwiegt))
   match art with
   | .landwirtschaftlich => oder (litA p) c
   | .forstwirtschaftlich => oder (und p.forstInteresse p.volkswirtschaftInteresse) c
@@ -287,12 +319,42 @@ def voraussetzung6 (art : GrundArt) (zuFerienzwecken : Bool) (p : Pruefung) : We
   und (und (grundVoraussetzung art p) (nicht (ausschluss p)))
     (if zuFerienzwecken then p.ferienNutzungZulaessig else ja)
 
+/-- Art des Grundstücks beim Erwerb durch einen Ausländer (§ 8 Abs 1 lit a und b). -/
+inductive Grundstueck8 where
+  /-- Land- oder forstwirtschaftlich: § 6 muss erfüllt sein (lit a). -/
+  | landForstlich
+  /-- Unbebautes, als Baufläche gewidmetes Grundstück: Erklärung nach § 15a (lit b). -/
+  | unbebautesBauland
+  /-- Anderes. -/
+  | anderes
+  deriving DecidableEq, Repr
+
+/-- Die Tatsachen zur Erklärung nach § 15a; nur bei unbebautem Bauland von Bedeutung. -/
+structure Bauland where
+  /-- § 8 Abs 1 lit b: dem Antrag liegt eine Erklärung nach § 15a Abs 1 bei. -/
+  erklaerungBeigelegt : Bool
+  /-- § 15a Abs 4 zweiter Satz: die Erklärung entspricht dem Gesetz und die Unterlagen sind vorgelegt. -/
+  erklaerungEntspricht : Wertung
+  /-- § 15a Abs 4 dritter Satz: unbebaute Bauflächen nach dem Erwerb in Quadratmetern (mit Stiftungen und Fonds). -/
+  baulandNachErwerbM2 : Nat
+  /-- § 15a Abs 5: Erwerb durch Land, Gemeinde, Bauvereinigung, Bauträger oder für einen Betriebsstandort. -/
+  ausnahmeAbs5 : Wertung
+
+/-- § 8 Abs 1 lit b mit § 15a Abs 4 und 5: Erklärung beigelegt und dem Gesetz entsprechend, und höchstens 5 ha unbebaute
+    Bauflächen, außer bei Abs 5. -/
+def baulandOk (b : Bauland) : Wertung :=
+  und (ofBool b.erklaerungBeigelegt)
+    (und b.erklaerungEntspricht (oder (ofBool (decide (b.baulandNachErwerbM2 ≤ 50000))) b.ausnahmeAbs5))
+
 /-- Voraussetzungen des § 8 Abs 1 für den Erwerb durch einen Ausländer. Bei Gleichstellung (§ 3) gelten die Regeln über den
     Ausländergrunderwerb nicht, und soweit Staatsverträge entgegenstehen (§ 8 Abs 2), ist Abs 1 nicht anzuwenden (`none`). -/
-def auslaender8 (gleichgestellt staatsvertrag : Wertung) (landForstlich unbebautesBauland erklaerungBeigelegt : Bool)
+def auslaender8 (gleichgestellt staatsvertrag : Wertung) (grundstueck : Grundstueck8) (bauland : Bauland)
     (vor6 staatspolitischUnbeeintraechtigt interesseAmErwerb : Wertung) : Option Wertung :=
-  let v := und (und (if landForstlich then vor6 else ja) (ofBool (!unbebautesBauland || erklaerungBeigelegt)))
-    (und staatspolitischUnbeeintraechtigt interesseAmErwerb)
+  let a := match grundstueck with
+    | .landForstlich => vor6
+    | .unbebautesBauland => baulandOk bauland
+    | .anderes => ja
+  let v := und a (und staatspolitischUnbeeintraechtigt interesseAmErwerb)
   match oder gleichgestellt staatsvertrag with
   | .ja => none
   | .nein => some v
@@ -301,7 +363,7 @@ def auslaender8 (gleichgestellt staatsvertrag : Wertung) (landForstlich unbebaut
 /-! ## Sätze -/
 
 /-- Der Ausschluss steht genau dann fest, wenn einer der Fälle lit a bis g feststeht (ausgewiesen). -/
-theorem ausschluss_gdw (p : Pruefung) :
+theorem vbg_ausschluss_gdw (p : Pruefung) :
     ausschluss p = ja ↔ p.entzug = ja ∨ p.ueberhoehterPreis = ja ∨ p.grossgrundOderJagd = ja ∨
       p.bewirtschaftungNichtGesichert = ja ∨ p.agrarverfahren = ja ∨ p.umgehung = ja ∨ p.landwirtVorrang = ja := by
   have h : ∀ a b : Wertung, oder a b = ja ↔ a = ja ∨ b = ja := by
@@ -315,14 +377,23 @@ theorem ausschluss_macht_nein (art : GrundArt) (ferien : Bool) (p : Pruefung) (h
   rw [h]
   cases grundVoraussetzung art p <;> cases (if ferien then p.ferienNutzungZulaessig else ja) <;> rfl
 
-/-- Steht fest, dass „ein solches“ in Frage kommt, führen beide Lesarten der lit a zum selben Ergebnis: Es zählen das
-    Interesse am Bauernstand, die Selbstbewirtschaftung und der Wohnsitz im Betrieb. -/
-theorem litA_ohne_ausnahme_einig (p : Pruefung) (h : p.kommtNichtInFrage = nein) :
+/-- Steht fest, dass ein solches allgemeines Interesse in Frage kommt, zählen das Interesse am Bauernstand, die
+    Selbstbewirtschaftung und der Wohnsitz im Betrieb. -/
+theorem litA_ohne_ausnahme (p : Pruefung) (h : p.kommtNichtInFrage = nein) :
     litA p = und p.bauernstandInteresse (und p.selbstBewirtschaftet p.wohnsitzImBetrieb) := by
   unfold litA
   rw [h]
   cases p.bauernstandInteresse <;> cases p.selbstBewirtschaftet <;> cases p.wohnsitzImBetrieb <;>
     cases p.nichtWiderspruchGesund <;> rfl
+
+/-- **Widerspruchslösung** (Rechtsprechungssatz): Kommt ein solches allgemeines Interesse nicht in Frage und widerspricht der
+    Erwerb dem Grundbesitz nicht, ist lit a erfüllt, gleichgültig was sonst feststeht. VwGH 2005/02/0211
+    (ECLI:AT:VWGH:2005:2005020211.X01). -/
+theorem litA_widerspruchsloesung (p : Pruefung) (h : p.kommtNichtInFrage = ja) (hn : p.nichtWiderspruchGesund = ja) :
+    litA p = ja := by
+  unfold litA
+  rw [h, hn]
+  cases und p.bauernstandInteresse (und p.selbstBewirtschaftet p.wohnsitzImBetrieb) <;> rfl
 
 /-- **Pfandrecht:** Der Tatbestand ist `offen` genau dann, wenn genau eines der beiden Merkmale zutrifft. -/
 theorem pfand_offen_gdw (a : Auslaender) (h : a.recht = .pfandrecht) :
@@ -339,15 +410,17 @@ theorem gleichgestellt_frei (a : Auslaender) (h : a.gleichgestellt = ja) : ausla
   cases auslaenderTatbestand a <;> cases nicht (ausnahme9 (decide (a.recht = .eigentum)) a.ausnahme) <;> rfl
 
 /-- Staatsvertrag: § 8 Abs 1 ist nicht anzuwenden (ausgewiesen). -/
-theorem auslaender8_vertrag (g : Wertung) (l b e : Bool) (v s i : Wertung) : auslaender8 g ja l b e v s i = none := by
+theorem auslaender8_vertrag (g : Wertung) (gr : Grundstueck8) (bl : Bauland) (v s i : Wertung) :
+    auslaender8 g ja gr bl v s i = none := by
   cases g <;> rfl
 
 /-- Ohne Gleichstellung und Staatsvertrag sind die Voraussetzungen genau dann erfüllt, wenn lit a bis d erfüllt sind
     (ausgewiesen). -/
-theorem auslaender8_ja_gdw (l b e : Bool) (v s i : Wertung) :
-    auslaender8 nein nein l b e v s i = some ja ↔
-      (l = true → v = ja) ∧ (b = true → e = true) ∧ s = ja ∧ i = ja := by
-  cases l <;> cases b <;> cases e <;> cases v <;> cases s <;> cases i <;> decide
+theorem auslaender8_ja_gdw (gr : Grundstueck8) (bl : Bauland) (v s i : Wertung) :
+    auslaender8 nein nein gr bl v s i = some ja ↔
+      (gr = .landForstlich → v = ja) ∧ (gr = .unbebautesBauland → baulandOk bl = ja) ∧ s = ja ∧ i = ja := by
+  cases gr <;> cases v <;> cases s <;> cases i <;> cases h : baulandOk bl <;>
+    simp [auslaender8, h, und, oder]
 
 /-! ## Nicht-Leerheit: Beispiele auf beiden Seiten -/
 
@@ -382,12 +455,18 @@ theorem beispiel_pfand :
     auslaenderPflicht { pfandBank with glaeubigerKiOderVersicherung := false } = ja ∧
     auslaenderPflicht { pfandBank with nurVormerkung := true } = nein := by decide
 
+/-- § 9 Abs 1 lit l nimmt nur das Eigentum aus, auch beim Erwerb durch Ausländer. -/
+theorem beispiel_lit_l_auslaender :
+    let a := { pfandBank with recht := .eigentum,
+                              ausnahme := { keineAusnahme with flaecheM2 := 300, teilungBewilligt := true } }
+    auslaenderPflicht a = nein ∧ auslaenderPflicht { a with recht := .baurecht } = ja := by decide
+
 /-- Beteiligung mit Grundvermögen, Erwerb vor vier vollendeten Jahren. -/
 def beteiligung4 : Auslaender :=
   { pfandBank with recht := .beteiligung, fuehrtZuUeberwiegend := true, grundvermoegenVorarlberg := true,
                    jahreSeitErwerb := 4 }
 
-theorem fuenf_jahre_grenze :
+theorem vbg_fuenf_jahre_grenze :
     auslaenderPflicht beteiligung4 = ja ∧ auslaenderPflicht { beteiligung4 with jahreSeitErwerb := 5 } = nein ∧
     auslaenderPflicht { beteiligung4 with grundvermoegenVorarlberg := false } = nein := by decide
 
@@ -406,7 +485,7 @@ def beispielLandwirt : Pruefung :=
     nichtWiderspruchGesund := ja, forstInteresse := ja, volkswirtschaftInteresse := ja, zweckOeffentlich := nein,
     bisherigeNutzungUeberwiegt := nein, entzug := nein, ueberhoehterPreis := nein, grossgrundOderJagd := nein,
     bewirtschaftungNichtGesichert := nein, agrarverfahren := nein, umgehung := nein, landwirtVorrang := nein,
-    ferienNutzungZulaessig := nein }
+    ferienNutzungZulaessig := nein, bodenpolitikBinnen7Jahren := nein }
 
 theorem beispiel_landwirt_erfuellt : voraussetzung6 .landwirtschaftlich false beispielLandwirt = ja := by decide
 
@@ -426,15 +505,32 @@ theorem beispiel_litC :
 
 theorem beispiel_ferien : voraussetzung6 .landwirtschaftlich true beispielLandwirt = nein := by decide
 
-/-- Ohne Interesse am Bauernstand, aber mit dem Ausnahmeteil: die Lesarten gehen auseinander. -/
+/-- Ohne Interesse am Bauernstand, aber mit dem Ausnahmeteil: nach der Widerspruchslösung erfüllt. -/
 theorem beispiel_litA_abhaengig :
-    litA { beispielLandwirt with bauernstandInteresse := nein, kommtNichtInFrage := ja } = offen := by decide
+    litA { beispielLandwirt with bauernstandInteresse := nein, kommtNichtInFrage := ja } = ja ∧
+    litA { beispielLandwirt with bauernstandInteresse := nein } = nein := by decide
+
+/-- Bodenpolitik-Erwerb binnen sieben Jahren: die Interessenabwägung entfällt. -/
+theorem beispiel_bodenpolitik :
+    let p := { beispielLandwirt with bauernstandInteresse := nein, zweckOeffentlich := ja,
+                                     bisherigeNutzungUeberwiegt := ja }
+    voraussetzung6 .landwirtschaftlich false p = nein ∧
+    voraussetzung6 .landwirtschaftlich false { p with bodenpolitikBinnen7Jahren := ja } = ja := by decide
+
+/-- Erklärung beigelegt, 4 ha unbebaute Bauflächen nach dem Erwerb. -/
+def baulandMuster : Bauland :=
+  { erklaerungBeigelegt := true, erklaerungEntspricht := ja, baulandNachErwerbM2 := 40000, ausnahmeAbs5 := nein }
 
 theorem beispiel_ausl8 :
-    auslaender8 nein nein true false false ja ja ja = some ja ∧
-    auslaender8 nein nein false true false ja ja ja = some nein ∧
-    auslaender8 nein offen true false false ja ja ja = some offen ∧
-    auslaender8 ja nein true false false ja ja ja = none := by decide
+    auslaender8 nein nein .landForstlich baulandMuster ja ja ja = some ja ∧
+    auslaender8 nein nein .unbebautesBauland baulandMuster nein ja ja = some ja ∧
+    auslaender8 nein nein .unbebautesBauland { baulandMuster with erklaerungBeigelegt := false } ja ja ja = some nein ∧
+    auslaender8 nein nein .unbebautesBauland { baulandMuster with baulandNachErwerbM2 := 50000 } ja ja ja = some ja ∧
+    auslaender8 nein nein .unbebautesBauland { baulandMuster with baulandNachErwerbM2 := 50001 } ja ja ja = some nein ∧
+    auslaender8 nein nein .unbebautesBauland
+      { baulandMuster with baulandNachErwerbM2 := 50001, ausnahmeAbs5 := ja } ja ja ja = some ja ∧
+    auslaender8 nein offen .landForstlich baulandMuster ja ja ja = some offen ∧
+    auslaender8 ja nein .landForstlich baulandMuster ja ja ja = none := by decide
 
 /-- § 3 nimmt die Pflicht nach § 7 weg. -/
 theorem beispiel_gleichgestellt : auslaenderPflicht { pfandBank with gleichgestellt := ja } = nein :=
@@ -444,8 +540,9 @@ theorem beispiel_gleichgestellt : auslaenderPflicht { pfandBank with gleichgeste
 
 example : auslaenderPflicht { pfandBank with ausnahme := { keineAusnahme with familie := true } } = nein := by decide
 example : auslaenderTatbestand pfandBank = offen := (pfand_offen_gdw _ rfl).2 (by decide)
-example : auslaender8 nein ja true false false ja ja ja = none := auslaender8_vertrag _ _ _ _ _ _ _
-example := litA_ohne_ausnahme_einig beispielLandwirt rfl
+example : auslaender8 nein ja .landForstlich baulandMuster ja ja ja = none := auslaender8_vertrag _ _ _ _ _ _
+example := litA_ohne_ausnahme beispielLandwirt rfl
+example := litA_widerspruchsloesung { beispielLandwirt with kommtNichtInFrage := ja } rfl rfl
 example : voraussetzung6 .landwirtschaftlich false { beispielLandwirt with entzug := offen } = offen := by decide
 example : auslaenderPflicht { pfandBank with recht := .baurecht } = ja ∧
     genehmigungspflicht4 .baurecht true false keineAusnahme = ja ∧
