@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Datum
 # Steiermärkische Gemeindewahlordnung 2009: Gemeindewahlvorschlag, Frist und Unterstützung (§ 42 GWO Stmk)
 
 Fassung: RIS, Fassung vom 18. Dezember 2026, CC BY 4.0. Gemeindewahlordnung 2009 –
-GWO Stmk (Gesetzesnummer `20000769`). Dokumentnummer (NOR) von § 42: `LST40031843`; § 95 aus der Gesamtfassung (Dokumentnummer nicht abgerufen).
+GWO Stmk (Gesetzesnummer `20000769`). Dokumentnummer (NOR) von § 42: `LST40031843`; § 95 `LST40017395`.
 
 Zitate:
 * **§ 42 Abs 1 GWO Stmk (Satz 1):** „Eine wahlwerbende Partei hat ihren Wahlvorschlag spätestens am 37. Tag vor dem Wahltag bis 13
@@ -13,18 +13,17 @@ Zitate:
   fünf, in Gemeinden mit 1.001 bis 3.000 Einwohnerinnen/Einwohnern von mindestens zehn, in Gemeinden mit 3.001 bis 5.000
   Einwohnerinnen/Einwohnern von mindestens 15 und in Gemeinden mit über 5.000 Einwohnerinnen/Einwohnern von mindestens 20 Personen,
   die am Stichtag in der Gemeinde als wahlberechtigt in der Wählerevidenz eingetragen waren, unterstützt sein.“
-
-* **§ 95 Abs 1 GWO Stmk (in eigenen Worten, nicht wörtlich):** Sonntage, Feiertage, Samstage und der Karfreitag hemmen Beginn und
-  Lauf keiner Frist; endet eine Frist an einem Samstag, Sonntag oder Feiertag, so haben die Wahlbehörden dafür zu sorgen, dass die
-  befristete Handlung sie auch an diesem Tag erreicht. Das Ende wird nicht verlegt.
+* **§ 95 Abs 1 GWO Stmk:** „Der Beginn und Lauf einer in diesem Gesetz vorgesehenen Frist wird durch Sonntage oder gesetzliche
+  Feiertage nicht behindert. Das Gleiche gilt für Samstage und den Karfreitag. Fällt das Ende einer Frist auf einen Samstag, auf
+  einen Sonntag oder einen gesetzlichen Feiertag, so haben die mit dem Wahlverfahren befassten Behörden entsprechend
+  vorzusorgen, dass ihnen die befristeten Handlungen auch an diesen Tagen zur Kenntnis gelangen können.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Am 15. Dezember 2026 im RIS beim VwGH mit den Normbezeichnungen „Gemeindewahlordnung“ und „Gemeinderatswahl“ abgefragt: keine
-Treffer. Das RIS führt Landesgesetze in Rechtssätzen unter Kurzbezeichnungen; mit diesen und beim VfGH wurde **nicht** gesucht.
-Die Modelle dieser Datei beruhen daher nur auf dem Gesetzeswortlaut und den genannten Lesarten.
+Am 22. Dezember 2026 im RIS beim VwGH und beim VfGH mit der Normbezeichnung „GdWO Stmk 2009“ abgefragt (VwGH auch mit „GWO Stmk
+2009“): keine Treffer. Die Modelle dieser Datei beruhen daher nur auf dem Gesetzeswortlaut und den genannten Lesarten.
 
 ## Befunde
 
@@ -49,6 +48,10 @@ Die Pflicht zur Verbesserung bei offensichtlichen Mängeln (§ 42 Abs 1 Sätze 2
 (§ 44), die Überprüfung durch die Gemeindewahlbehörde (§ 45), Ergänzungsvorschläge (§ 46), die Ausnahme der Landeshauptstadt Graz
 (§ 1), die nach § 42 Abs 1 nicht anzuwendende Regel über schriftliche Anbringen (§ 94), der Fall ohne gültigen Wahlvorschlag
 (§ 42 Abs 6) und § 95 Abs 2 (Postenlauf). Das Modell bildet die Fassung vom 18. Dezember 2026 ab.
+
+Außerdem nicht modelliert: Wahlbehörden, Wählerverzeichnis, Wahlkarten, Wahlhandlung, Stimmenermittlung, Anfechtung und alle übrigen hier nicht genannten
+Paragraphen. Dass der Wahltag ein Sonntag oder gesetzlicher Feiertag ist (§ 2 Z 6), wird nicht geprüft; § 96b erlaubt bei
+außerordentlichen Verhältnissen abweichende Termine durch Verordnung; Übergang: § 98.
 
 Keine Rechtsauskunft. Siehe README.
 -/

@@ -26,7 +26,7 @@ Zitate:
 * **§ 17 Abs 2 GWO Bgld:** „Ein Wohnsitz im Sinne dieses Gesetzes ist auch an dem Ort begründet, an dem sich die Person in der
   erweislichen oder aus den Umständen hervorgehenden Absicht niedergelassen hat, diesen zu einem Mittelpunkt ihrer
   wirtschaftlichen, beruflichen, familiären oder gesellschaftlichen Lebensverhältnisse zu machen, wobei zumindest zwei dieser
-  Kriterien erfüllt sein müssen.“
+  Kriterien erfüllt sein müssen. Dabei genügt es, daß der Ort nur bis auf weiteres zu diesem Mittelpunkt frei gewählt worden ist.“
 * **§ 17 Abs 3 GWO Bgld:** „Ein Wohnsitz gilt jedenfalls dann nicht als begründet, wenn 1. der Aufenthalt a) bloß der Erholung
   oder Wiederherstellung der Gesundheit dient, b) lediglich zu Urlaubszwecken gewählt wurde oder c) aus anderen Gründen
   offensichtlich nur vorübergehend ist; oder 2. die Person in der Gemeinde nach melderechtlichen Vorschriften nicht gemeldet ist.“
@@ -55,9 +55,20 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Am 15. Dezember 2026 im RIS beim VwGH mit den Normbezeichnungen „Gemeindewahlordnung“ und „Gemeinderatswahl“ abgefragt: keine
-Treffer. Das RIS führt Landesgesetze in Rechtssätzen unter Kurzbezeichnungen; mit diesen und beim VfGH wurde **nicht** gesucht.
-Die Modelle dieser Datei beruhen daher nur auf dem Gesetzeswortlaut und den genannten Lesarten.
+Am 22. Dezember 2026 im RIS mit der Normbezeichnung „GdWO Bgld 1992“ abgefragt: beim VwGH vier Treffer (zwei Entscheidungen),
+beim VfGH 30 Trefferzeilen (Entscheidungstexte und Rechtssätze). Vom VfGH wurden vier Rechtssätze gelesen, keine Volltexte; die übrigen Treffer sind **nicht** gelesen. Zum
+Wohnsitz:
+
+* VfGH 1. 3. 1999, B 2515/97 (ECLI:AT:VFGH:1999:B2515.1997): keine Bedenken gegen die Wohnsitzregelung des § 17 Abs 2; es genügt
+  einer von mehreren möglichen Mittelpunkten, auf ein überwiegendes oder ausschließliches Vorliegen der Kriterien kommt es nicht
+  an.
+* VfGH 26. 9. 2008, B 123/08 (ECLI:AT:VFGH:2008:B123.2008): es genügt eine Unterkunftnahme mit der Absicht, dort
+  einen Anknüpfungspunkt von Lebensbeziehungen zu haben (ECLI:AT:VFGH:2008:B123.2008: »bis auf weiteres«); das kann auf mehrere
+  Wohnsitze zutreffen.
+
+Beide Rechtssätze (1999, 2008) nennen die Bedingung von mindestens zwei Lebensbereichen nicht; das Modell folgt dafür dem
+Wortlaut. Zum Wahlalter am Tag nach der Wahl und zum Zusammentreffen von § 17 Abs 1 und Abs 3
+enthalten die gelesenen Rechtssätze nichts.
 
 ## Befunde
 

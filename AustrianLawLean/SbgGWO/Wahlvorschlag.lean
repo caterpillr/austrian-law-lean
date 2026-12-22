@@ -5,8 +5,7 @@ import AustrianLawLean.Grundlagen.Datum
 
 Fassung: RIS, Fassung vom 18. Dezember 2026, CC BY 4.0. Salzburger
 Gemeindewahlordnung 1998 – GWO 1998, LGBl. Nr. 117/1998, zuletzt geändert durch LGBl. Nr. 70/2024 (Gesetzesnummer `10001108`).
-Dokumentnummer (NOR) von § 37: `LSB40027476`; § 88 aus der Gesamtfassung (Dokumentnummer nicht
-abgerufen).
+Dokumentnummer (NOR) von § 37: `LSB40027476`; § 88 `LSB12013734`.
 
 Zitate:
 * **§ 37 Abs 1 SGWO (Satz 1):** „Vereinigungen von Wahlberechtigten, die sich an der Wahlwerbung beteiligen (Wählergruppen), haben
@@ -16,18 +15,17 @@ Zitate:
   Gemeindevertretung oder b) nach dem Tag der Wahlausschreibung von wenigstens einer solchen Zahl von Wahlberechtigten in der
   Gemeinde, die 1% der Einwohnerzahl der Gemeinde nach der dem Stichtag letztvorangegangenen Volkszählung entspricht. Zumindest
   müssen aber zehn Wahlberechtigte in der Gemeinde den Wahlvorschlag unterzeichnet haben.“
-
-* **§ 88 Abs 1 SGWO (in eigenen Worten, nicht wörtlich):** Samstage, Sonntage, andere öffentliche Ruhetage und der Karfreitag
-  hemmen Beginn und Lauf keiner Frist; endet eine Frist an einem solchen Tag, so haben die Wahlbehörden dafür zu sorgen, dass die
-  befristete Handlung sie auch an diesem Tag erreicht. Das Ende wird nicht verlegt.
+* **§ 88 Abs 1 SGWO:** „Der Beginn und Lauf einer in diesem Gesetz vorgesehenen Frist wird durch Samstage, Sonntage, andere
+  öffentliche Ruhetage oder den Karfreitag nicht behindert. Falls das Ende einer Frist auf einen solchen Tag fällt, haben die
+  mit dem Wahlverfahren befaßten Behörden entsprechend vorzusorgen, daß ihnen die befristeten Handlungen auch an diesen Tagen
+  zur Kenntnis gelangen können.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Am 15. Dezember 2026 im RIS beim VwGH mit den Normbezeichnungen „Gemeindewahlordnung“ und „Gemeinderatswahl“ abgefragt: keine
-Treffer. Das RIS führt Landesgesetze in Rechtssätzen unter Kurzbezeichnungen; mit diesen und beim VfGH wurde **nicht** gesucht.
-Die Modelle dieser Datei beruhen daher nur auf dem Gesetzeswortlaut und den genannten Lesarten.
+Am 22. Dezember 2026 im RIS beim VwGH mit den Normbezeichnungen „GdWO Slbg 1998“ und „GdWO Sbg 1998“ abgefragt, beim VfGH mit
+der ersten: keine Treffer. Die Modelle dieser Datei beruhen daher nur auf dem Gesetzeswortlaut und den genannten Lesarten.
 
 ## Befunde
 
@@ -52,6 +50,9 @@ Die Uhrzeit 13 Uhr, Inhalt und Zustimmungserklärungen (§ 37 Abs 3 bis 5), die 
 wenn kein gültiger Vorschlag eingebracht wurde (§ 37 Abs 6 und 7), die Bedingung für den Bürgermeister-Vorschlag (§ 37 Abs 1
 Satz 4), die Parteibezeichnungen (§ 38), § 88 Abs 2 (Postlauf). § 1: nicht für die Landeshauptstadt Salzburg. Das Modell bildet
 die Fassung vom 18. Dezember 2026 ab.
+
+Außerdem nicht modelliert: Wahlbehörden, Wählerverzeichnis, Wahlkarten, Wahlhandlung, Stimmenermittlung, Anfechtung und alle übrigen hier nicht genannten
+Paragraphen.
 
 Keine Rechtsauskunft. Siehe README.
 -/

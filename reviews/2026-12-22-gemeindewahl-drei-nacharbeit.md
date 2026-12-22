@@ -65,3 +65,15 @@ Staffeln §§ 5 SGWO, 3 GWO Stmk, 31 Abs 3 GWO Bgld, 42 Abs 2 GWO Stmk; 1-%-Rege
 | F5 | Die vier Fragen nennen ihre tragenden Annahmen. |
 | F6 | `fristEnde_nie_frueher` spricht über `fristEnde`, `frist_werktag_unverschoben` zeigt den Werktag, Docstring in Salzburg berichtigt. Teilbedingte Strafen über 18 Monaten bleiben `offen`: Ob Z 1 und 2 auf die Teile angewandt werden, sagt der Text nicht. |
 | Gate-Hinweis | Importe, Modultabelle und `stand/` kommen mit dem Integrationscommit. |
+
+## Nachtrag: Wortlaut und Rechtsprechung (22. Dezember 2026)
+
+Ein weiterer KI-Agent prüfte die ergänzten Zitate zu §§ 106, 88 und 95 und die neuen Abschnitte „Rechtsprechung“ gegen die
+gespeicherten RIS-Seiten. Kein Fund der Klasse 1; kein gelesener Rechtssatz widerspricht einer Definition oder Lesart.
+
+| Klasse | Fund | Erledigung |
+|---|---|---|
+| 2 | `BgldGWO/Wahlvorschlag.lean`: „dort nicht entschieden“ klang nach der ganzen Suche | auf die vier gelesenen Rechtssätze beschränkt |
+| 3 | `BgldGWO/Wahlrecht.lean`: „zu früheren Jahren ergangen“ deutete eine alte Fassung an | ersetzt durch die Jahre der Rechtssätze |
+| 3 | `BgldGWO/Wahlrecht.lean`: Zitat zu § 17 Abs 2 ohne Satz 2 | Satz 2 ergänzt |
+| 4 | `BgldGWO/Wahlrecht.lean`: wörtliche Stelle nicht in der Zeile der ECLI | umgestellt |

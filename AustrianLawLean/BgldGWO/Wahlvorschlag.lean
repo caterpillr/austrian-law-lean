@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Fristende
 # Burgenländische Gemeindewahlordnung 1992: Stichtag, Frist und Unterschriften der Wahlvorschläge (§§ 3, 31 GWO Bgld)
 
 Fassung: RIS, Fassung vom 18. Dezember 2026, CC BY 4.0. Gemeindewahlordnung 1992 –
-GWO Bgld (Gesetzesnummer `10000304`). Dokumentnummern (NOR): § 3 `LBG40018466`, § 31 `LBG40027753`, § 106 (Dokumentnummer nicht abgerufen; Wortlaut aus der Gesamtfassung).
+GWO Bgld (Gesetzesnummer `10000304`). Dokumentnummern (NOR): § 3 `LBG40018466`, § 31 `LBG40027753`, § 106 `LBG12004473`.
 
 Zitate:
 * **§ 3 Abs 2 Z 2 GWO Bgld:** „den Stichtag; dieser muß mindestens zwölf Wochen vor dem Wahltag liegen. Er darf aber nicht vor dem
@@ -15,17 +15,19 @@ Zitate:
   501 bis 1000 Wahlberechtigten von wenigstens 10, in Gemeinden von 1001 bis 2000 Wahlberechtigten von wenigstens 15, in Gemeinden
   von 2001 bis 3000 Wahlberechtigten von wenigstens 20 und in Gemeinden von mehr als 3000 Wahlberechtigten von wenigstens 30
   Wahlberechtigten unterzeichnet sein.“
-
-* **§ 106 Abs 1 GWO Bgld (in eigenen Worten, nicht wörtlich):** Samstage, Sonntage, Feiertage und der Karfreitag hemmen Beginn und
-  Lauf keiner Frist dieses Gesetzes; endet eine Frist an einem solchen Tag, so ist der nächste Werktag ihr letzter Tag.
+* **§ 106 Abs 1 GWO Bgld:** „Der Beginn und der Lauf einer in diesem Gesetz vorgesehenen Frist wird durch Samstage, Sonntage,
+  Feiertage oder den Karfreitag nicht behindert. Fällt das Ende der Frist auf einen solchen Tag, ist der nächste Werktag als
+  letzter Tag der Frist anzusehen.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Am 15. Dezember 2026 im RIS beim VwGH mit den Normbezeichnungen „Gemeindewahlordnung“ und „Gemeinderatswahl“ abgefragt: keine
-Treffer. Das RIS führt Landesgesetze in Rechtssätzen unter Kurzbezeichnungen; mit diesen und beim VfGH wurde **nicht** gesucht.
-Die Modelle dieser Datei beruhen daher nur auf dem Gesetzeswortlaut und den genannten Lesarten.
+Am 22. Dezember 2026 im RIS mit der Normbezeichnung „GdWO Bgld 1992“ abgefragt: beim VwGH vier Treffer (zwei Entscheidungen),
+beim VfGH 30 Trefferzeilen (Entscheidungstexte und Rechtssätze). Vom VfGH wurden vier Rechtssätze gelesen (keiner zu § 106), keine Volltexte; die übrigen Treffer sind
+**nicht** gelesen. Die vier gelesenen
+Rechtssätze entscheiden nicht, ob § 106 Abs 1 eine vom Wahltag zurückgerechnete Frist verschiebt. Die Modelle
+dieser Datei beruhen daher auf dem Gesetzeswortlaut und den genannten Lesarten.
 
 ## Befunde
 
@@ -49,6 +51,9 @@ Die öffentliche Aufforderung (§ 31 Abs 1), Inhalt und Zustimmungserklärungen 
 wenn kein gültiger Vorschlag vorliegt (§ 31 Abs 6), Wahltag und engere Wahl (§ 3 Abs 2 Z 1 und 3), § 106 Abs 2 und 3 (Verweis auf
 § 32 AVG, Postenlauf), die Verlautbarung (§ 3 Abs 4). Übergangsrecht: § 110 Abs 3 (Wiederholung von Wahlverfahren von vor 1992);
 das Modell bildet nur die Fassung vom 18. Dezember 2026 ab.
+
+Außerdem nicht modelliert: Wahlbehörden, Wählerverzeichnis, Wahlkarten, Wahlhandlung, Stimmenermittlung, Anfechtung und alle übrigen hier nicht genannten
+Paragraphen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
