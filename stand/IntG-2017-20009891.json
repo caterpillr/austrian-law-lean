@@ -1,0 +1,226 @@
+{
+  "gesetzesnummer": "20009891",
+  "indizes": [
+    "41/02 Staatsbürgerschaft, Pass- und Melderecht, Fremdenrecht, Asylrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "IntG 2017",
+      "gesetzesnummer": "20009891",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40244535",
+      "hash": "sha256:0270da4ff45a52cd553af3a25b9f60299b2f76e9d264a25ff049e287b6198924",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/IntG/Zielgruppen.lean",
+        "AustrianLawLean/Faelle/Integrationspflicht.lean"
+      ]
+    },
+    {
+      "kurz": "IntG 2017",
+      "gesetzesnummer": "20009891",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40244536",
+      "hash": "sha256:de3095ff92ffc5e067fe528c3ca0b29c5ff8f25d971bfa73d8467adaf518b375",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/IntG/Zielgruppen.lean",
+        "AustrianLawLean/Faelle/Integrationspflicht.lean"
+      ]
+    },
+    {
+      "kurz": "IntG 2017",
+      "gesetzesnummer": "20009891",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40244537",
+      "hash": "sha256:0c8558d365f07b08f26c377ce12258531790498a6b0bc698cfe5458192d51c83",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/IntG/Zielgruppen.lean",
+        "AustrianLawLean/Faelle/Integrationspflicht.lean"
+      ]
+    },
+    {
+      "kurz": "IntG 2017",
+      "gesetzesnummer": "20009891",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40214329",
+      "hash": "sha256:466e94f228525b829b2cd941572e75f102b9eba762d592857d53c73343fa9c38",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/IntG/Zielgruppen.lean",
+        "AustrianLawLean/Faelle/Integrationspflicht.lean"
+      ]
+    },
+    {
+      "kurz": "IntG 2017",
+      "gesetzesnummer": "20009891",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40244538",
+      "hash": "sha256:ec6b520c3e66f582c06677f4410e3d98c86792fe26c5e97c692e6f59ce8475c1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/IntG/Vereinbarung.lean"
+      ]
+    },
+    {
+      "kurz": "IntG 2017",
+      "gesetzesnummer": "20009891",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40223172",
+      "hash": "sha256:819ea37629abad02f7580c6425caf121bedaf2e04fa7696305527de3322be8cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/IntG/Vereinbarung.lean",
+        "AustrianLawLean/Faelle/Integrationspflicht.lean"
+      ]
+    },
+    {
+      "kurz": "IntG 2017",
+      "gesetzesnummer": "20009891",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40214333",
+      "hash": "sha256:80954265384dca72cad11c8e58a4b4e682d30f03819d992ed0ffd7fc0ad7ed15",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/IntG/Vereinbarung.lean"
+      ]
+    },
+    {
+      "kurz": "IntG 2017",
+      "gesetzesnummer": "20009891",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40244540",
+      "hash": "sha256:0d6ab3e5d12c26efec59e6849c3709487e578a53f39e5674e821c5d0c08bd36d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/IntG/Vereinbarung.lean"
+      ]
+    },
+    {
+      "kurz": "IntG 2017",
+      "gesetzesnummer": "20009891",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40244541",
+      "hash": "sha256:a66b2c60ff0c3f6a7dff336c61c0117de607e89e817dc829b52d048243a05a65",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/IntG/Vereinbarung.lean"
+      ]
+    },
+    {
+      "kurz": "IntG 2017",
+      "gesetzesnummer": "20009891",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40244542",
+      "hash": "sha256:67d583587847a85b3f2edfc2498dc1b6974cff0ae1b062759baaadeaa202bacd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/IntG/Vereinbarung.lean"
+      ]
+    },
+    {
+      "kurz": "IntG 2017",
+      "gesetzesnummer": "20009891",
+      "art": "§",
+      "nummer": "16a",
+      "dokumentnummer": "NOR40244544",
+      "hash": "sha256:c056cae71ad5412dee1eb068277c965fb6ba621daf5efa649d6b27e32e6ff39b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/IntG/Zielgruppen.lean"
+      ]
+    },
+    {
+      "kurz": "IntG 2017",
+      "gesetzesnummer": "20009891",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40223173",
+      "hash": "sha256:179517c7bb33802f4cf6bf3a28cb371653a5cd238d83022dd18e5b4ca6046b23",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/IntG/Strafen.lean",
+        "AustrianLawLean/Faelle/Integrationspflicht.lean"
+      ]
+    },
+    {
+      "kurz": "IntG 2017",
+      "gesetzesnummer": "20009891",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40214347",
+      "hash": "sha256:1613098ebdc760afff8a0df71ea1722a0cb7d849849d67e0ddc0b573e5822806",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/IntG/Zielgruppen.lean",
+        "AustrianLawLean/Faelle/Integrationspflicht.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "IntG 2017 §9",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IntG/Vereinbarung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IntG 2017 §10",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IntG/Vereinbarung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IntG 2017 §23",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IntG/Strafen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IntG 2017 §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IntG/Zielgruppen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IntG 2017 §14",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IntG/Vereinbarung.lean"
+      ]
+    }
+  ]
+}
