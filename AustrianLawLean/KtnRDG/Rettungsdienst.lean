@@ -3,7 +3,7 @@
 
 Fassung: RIS, Landesrecht Kärnten, Fassung vom 22. Dezember 2026 (abgefragt am 22. Dezember 2026), CC BY 4.0.
 Kärntner Rettungsdienstgesetz – K-RDG, LGBl. Nr. 96/1992, zuletzt geändert durch LGBl. Nr. 63/2024 (Gesetzesnummer `10000150`).
-Dokumentnummern (NOR): § 5 `LKT40010106`, § 9 `LKT40019796`, § 9a `LKT40019797`, § 9b `LKT40019795`, § 12 `LKT12002250`.
+Dokumentnummern (Landesnummern, NOR): § 5 `LKT40010106`, § 9 `LKT40019796`, § 9a `LKT40019797`, § 9b `LKT40019795`, § 12 `LKT12002250`.
 
 Zitate:
 * **§ 5 Abs 2 lit c K-RDG (Auszug):** „[…] gegen die Verläßlichkeit ihrer Vertreter keine Bedenken bestehen; Verläßlichkeit ist
@@ -38,23 +38,27 @@ Abgefragt am 22. Dezember 2026 im RIS mit der Norm „Rettungsdienstgesetz“: J
 
 ## Befunde
 
-* **Die Verurteilung schließt die Verlässlichkeit nur bei mehr als zwölf Monaten Freiheitsstrafe aus, und zwar bei Vorsatz
-  (`verlaesslichkeit_grenze`):** Zwölf Monate genügen nicht, dreizehn Monate schon; eine fahrlässige Tat schließt nicht aus.
-  „Mehr als einjährig“ ist hier als mehr als zwölf Monate gezählt (Lesart; Tage werden nicht umgerechnet).
+* **Die Regel nennt einen hinreichenden Ausschlussgrund (`verlaesslichkeit_grenze`):** Eine Verurteilung durch ein inländisches Gericht zu
+  mehr als zwölf Monaten Freiheitsstrafe, mit Vorsatz, gegen eine vertretungsberechtigte Person schließt die Verlässlichkeit jedenfalls aus;
+  zwölf Monate erfüllen die Regel nicht, dreizehn schon (`verlaesslichkeit_grenze`). Ob die Verlässlichkeit ohne diesen Grund gegeben ist,
+  sagt der Wortlaut nicht; das Modell lässt das offen. „Mehr als einjährig“ ist als mehr als zwölf Monate gezählt (Lesart; Tage werden nicht
+  umgerechnet).
 * **Mehrere kurze Verurteilungen addieren sich nicht (`zwei_kurze_nicht_ausgeschlossen`):** Die Regel fragt nach einer Verurteilung
   zu mehr als einem Jahr. Dass zwei Verurteilungen zu je sieben Monaten zusammen mehr ergeben, sagt der Text nicht; das Modell rechnet
   sie nicht zusammen (Lesart, die der Wortlaut „einer oder mehrerer … zu einer … verurteilt“ nahelegt, aber nicht ausspricht).
 * **Der Rettungsbeitrag besteht aus zwei Stammbeträgen (`stammbetrag_summe`):** Vorhaltungsbeitrag 3,60 Euro und Verteilungsbeitrag
-  7,86 Euro, zusammen 11,46 Euro je Einwohner. Diese Stammbeträge sind der Wortlaut; die jährlich gültigen Beträge folgen der
-  Valorisierung nach § 9 Abs 4 und stehen nicht im Gesetz. Das Modell rechnet deshalb mit dem Stammbetrag als Eingabe.
+  7,86 Euro, zusammen 11,46 Euro je Einwohner. Diese Stammbeträge sind der Wortlaut; die jährlich gültigen Beträge folgen der Valorisierung
+  nach § 9 Abs 4 und stehen nicht im Gesetz. Das Modell führt die Stammbeträge als Konstanten des Wortlauts; die valorisierten Beträge sind
+  nicht gemodelt.
 * **Die Verteilung des Verteilungsbeitrags ist vollständig aufgeteilt (`verteilung_summe`, `besondere_summe`):** 87 und 13 v.H. ergeben
   100; die besonderen Dienste erhalten 59,5, 38,5, 1 und 1 v.H., also ebenfalls 100 v.H. des eigenen Anteils. Das gilt im Modell in
   Promille, damit alles ganzzahlig bleibt.
-* **Die Gemeinde trägt die Hälfte der Kosten, das Land den Rest (`gemeindeanteil_halb`):** Für geraden Cent-Betrag entspricht der
-  Gemeindeanteil genau der Hälfte; bei ungeradem Betrag bleibt der Rundungsfall offen (Lesart).
-* **Die Geldstrafe hat nur eine Obergrenze (`geldstrafe_hoechstens`):** „bis zu 2180 Euro“ ist eine Grenze, keine Untergrenze.
+* **Die Gemeinden tragen zusammen die Hälfte der Kosten, das Land den Rest (`gemeindeanteil_nicht_mehr_als_land`):** Für geraden
+  Cent-Betrag ist der Gemeindeanteil genau die Hälfte (`gemeindeanteil_gerade`); den Anteil einzelner Gemeinden bestimmt die gewichtete
+  Volkszahl, nicht modelliert. Bei ungeradem Betrag ist die Rundung nicht geregelt (Lesart).
+* **Die Geldstrafe ist nur nach oben begrenzt (`geldstrafe_hoechstens`):** „bis zu 2180 Euro“ ist eine Grenze, keine feste
+  Strafe. Eine Untergrenze nennt die Vorschrift nicht; das allgemeine Mindestmaß des Verwaltungsstrafrechts ist nicht modelliert.
   Ersatzfreiheitsstrafen sind ausdrücklich nicht vorgesehen; das Modell führt das als `none`, nicht als Null.
-
 ## Nicht modelliert
 
 * **§ 5 Abs 1 bis 2a, 3 bis 12 (Anerkennung, Rettungskonkurrenz, Flugrettungs- und Bereichsbeauftragter, Anerkennungen per Gesetz):** Nur der
@@ -63,8 +67,8 @@ Abgefragt am 22. Dezember 2026 im RIS mit der Norm „Rettungsdienstgesetz“: J
 * **§ 6, § 7 (Pflichten und Entschädigung für Schäden bei Einsätzen):** Der Anspruch hängt an Schadenersatzansprüchen gegen Dritte und an
   einer Wertung („angemessen“); nicht modelliert.
 * **§ 9 Abs 2 bis 4 (Vorschüsse, Valorisierung nach Verbraucherpreisindex und Kollektivvertrag):** Die Valorisierung ist Verordnung; siehe oben.
-* **§ 9 Abs 5 Z 1 und Abs 7 (Förderung nach Kilometern, Personen und Einsätzen):** Aufteilung innerhalb des allgemeinen Dienstes ist eine
-  Wertung nach drei Parametern; nicht modelliert.
+* **§ 9 Abs 5 Z 1 (Vorhaltungsbeitrag für den 24-Stunden-Dienst) und Abs 7 (Aufteilung nach gefahrenen Kilometern, Personen und Einsätzen):**
+  Die Aufteilung innerhalb des allgemeinen Dienstes ist eine Wertung nach drei Parametern; nicht modelliert.
 * **§ 9a Abs 2 bis 5 und § 9b Abs 2 bis 5 (gewichtete Volkszahl, Finanzkraftfaktor, Vorschüsse):** Die Aufteilung auf die Gemeinden ist
   eine Rechenregel mit Bezug auf das FAG 2024; nicht modelliert. Nur der 50-Prozent-Satz ist gemodelt.
 * **§ 10 (Aufsicht, Rechnungslegung bis 30. Juni):** Nur Organisationspflichten; keine Rechtsfolge im Modell.
@@ -79,36 +83,51 @@ Abgefragt am 22. Dezember 2026 im RIS mit der Norm „Rettungsdienstgesetz“: J
 
 namespace AustrianLawLean.KtnRDG.Rettungsdienst
 
-/-- Eine gerichtliche Verurteilung einer vertretungsberechtigten Person (§ 5 Abs 2 lit c K-RDG): Vorsatz und Dauer der
-Freiheitsstrafe in Monaten (Lesart: „mehr als einjährig“ = mehr als zwölf Monate). Beide Angaben sind Tatsachen ohne Voreinstellung. -/
+/-- Eine gerichtliche Verurteilung (§ 5 Abs 2 lit c K-RDG). Die Felder sind Tatsachen ohne Voreinstellung: Vorsatz, Dauer der
+Freiheitsstrafe in Monaten (Lesart: ‚mehr als einjährig‘ = mehr als zwölf Monate), Verurteilung durch ein inländisches Gericht und
+Vertretungsberechtigung nach den Satzungen. -/
 structure Verurteilung where
   vorsatz : Bool
   freiheitsstrafeMonate : Nat
+  inlaendischesGericht : Bool
+  vertretungsberechtigt : Bool
+
+/-- Beispiel: eine Verurteilung durch ein inländisches Gericht einer vertretungsberechtigten Person. -/
+def beispielVerurteilung (vorsatz : Bool) (monate : Nat) : Verurteilung :=
+  { vorsatz := vorsatz, freiheitsstrafeMonate := monate, inlaendischesGericht := true, vertretungsberechtigt := true }
 
 /-- § 5 Abs 2 lit c K-RDG: „Verläßlichkeit ist jedenfalls dann ausgeschlossen, wenn […] durch ein inländisches Gericht wegen einer oder
-mehrerer mit Vorsatz begangener strafbarer Handlungen zu einer mehr als einjährigen Freiheitsstrafe verurteilt wurde.“ Jede einzelne
-Verurteilung wird für sich betrachtet; mehrere werden nicht zusammengerechnet (Lesart). -/
+mehrerer mit Vorsatz begangener strafbarer Handlungen zu einer mehr als einjährigen Freiheitsstrafe verurteilt wurde […]“.
+Die Regel nennt einen hinreichenden Grund: Sie sagt, wann die Verlässlichkeit jedenfalls ausgeschlossen ist, nicht, wann sie gegeben
+ist; ist sie nicht erfüllt, bleibt die Verlässlichkeit nach dem Wortlaut offen (Wertung, nicht modelliert). Jede einzelne Verurteilung wird
+für sich betrachtet; mehrere werden nicht zusammengerechnet (Lesart). -/
 def verlaesslichkeitJedenfallsAusgeschlossen (vs : List Verurteilung) : Bool :=
-  vs.any (fun v => v.vorsatz && 12 < v.freiheitsstrafeMonate)
+  vs.any (fun v => v.vertretungsberechtigt && v.inlaendischesGericht && v.vorsatz && 12 < v.freiheitsstrafeMonate)
 
-/-- Grenze: zwölf Monate mit Vorsatz schließen nicht aus, dreizehn schon. -/
+/-- Grenze: zwölf Monate mit Vorsatz erfüllen die Regel nicht, dreizehn schon. -/
 theorem verlaesslichkeit_grenze :
-    verlaesslichkeitJedenfallsAusgeschlossen [⟨true, 12⟩] = false ∧
-      verlaesslichkeitJedenfallsAusgeschlossen [⟨true, 13⟩] = true := by decide
+    verlaesslichkeitJedenfallsAusgeschlossen [beispielVerurteilung true 12] = false ∧
+      verlaesslichkeitJedenfallsAusgeschlossen [beispielVerurteilung true 13] = true := by decide
 
-/-- Ohne Vorsatz schließt eine lange Freiheitsstrafe nicht aus (die Regel verlangt Vorsatz). -/
-theorem fahrlaessig_nicht_ausgeschlossen :
-    verlaesslichkeitJedenfallsAusgeschlossen [⟨false, 24⟩] = false := by decide
+/-- Ohne Vorsatz greift die Regel nicht (sie verlangt Vorsatz). -/
+theorem fahrlaessig_nicht_jedenfalls_ausgeschlossen :
+    verlaesslichkeitJedenfallsAusgeschlossen [beispielVerurteilung false 24] = false := by decide
 
-/-- Zwei Verurteilungen zu je sieben Monaten schließen nach dem Modell nicht aus (keine Zusammenrechnung, Lesart). -/
+/-- Zwei Verurteilungen zu je sieben Monaten erfüllen die Regel nach dem Modell nicht (keine Zusammenrechnung, Lesart). -/
 theorem zwei_kurze_nicht_ausgeschlossen :
-    verlaesslichkeitJedenfallsAusgeschlossen [⟨true, 7⟩, ⟨true, 7⟩] = false := by decide
+    verlaesslichkeitJedenfallsAusgeschlossen [beispielVerurteilung true 7, beispielVerurteilung true 7] = false := by decide
 
 /-- Satz: Der Ausschluss gilt, sobald eine einzelne Verurteilung die Bedingung erfüllt, egal wo sie in der Liste steht. -/
 theorem ausschluss_durch_eine_verurteilung (vs : List Verurteilung) (v : Verurteilung)
-    (h : v.vorsatz = true) (hm : 12 < v.freiheitsstrafeMonate) :
+    (hv : v.vertretungsberechtigt = true) (hi : v.inlaendischesGericht = true) (h : v.vorsatz = true)
+    (hm : 12 < v.freiheitsstrafeMonate) :
     verlaesslichkeitJedenfallsAusgeschlossen (v :: vs) = true := by
-  simp [verlaesslichkeitJedenfallsAusgeschlossen, h, hm]
+  simp [verlaesslichkeitJedenfallsAusgeschlossen, hv, hi, h, hm]
+
+/-- Nicht-Leerheit: eine Verurteilung durch ein ausländisches Gericht schließt nach der Regel nicht aus (der Text verlangt ein
+inländisches Gericht). -/
+theorem auslaendisches_gericht_nicht_ausgeschlossen :
+    verlaesslichkeitJedenfallsAusgeschlossen [{ beispielVerurteilung true 24 with inlaendischesGericht := false }] = false := by decide
 
 /-- § 9 Abs 1 K-RDG: Stammbetrag je Einwohner in Cent, Vorhaltungsbeitrag 3,60 Euro (360 Cent) und Verteilungsbeitrag 7,86 Euro (786 Cent).
 Die jährlich gültigen Beträge nach § 9 Abs 4 stehen in einer Verordnung und sind nicht gemodelt. -/
@@ -138,13 +157,14 @@ def besondereAufteilung : List Nat := [595, 385, 10, 10]
 /-- Satz: Die Aufteilung der besonderen Dienste ergibt 1 000 ‰ ihres Anteils. -/
 theorem besondere_summe : besondereAufteilung.foldl (· + ·) 0 = 1000 := by decide
 
-/-- § 9a Abs 1 und § 9b Abs 1 K-RDG: Die Gemeinden erstatten 50 v.H. der Kosten (in Cent). Bei ungeradem Betrag wird abgerundet;
-die Rundung ist nicht im Gesetz geregelt (Lesart). -/
+/-- § 9a Abs 1 und § 9b Abs 1 K-RDG: Die Gemeinden erstatten zusammen 50 v.H. der Kosten (in Cent); den Anteil jeder einzelnen Gemeinde
+bestimmt die gewichtete Volkszahl (§ 9a Abs 2, nicht modelliert). Bei ungeradem Betrag wird abgerundet; die Rundung ist nicht im Gesetz
+geregelt (Lesart). -/
 def gemeindeanteilCent (kostenCent : Nat) : Nat :=
   kostenCent / 2
 
-/-- Die Gemeinde trägt nie mehr als das Land (gemeinsam ergeben beide Teile die Kosten). -/
-theorem gemeindeanteil_halb (k : Nat) :
+/-- Der Gemeindeanteil ist nie größer als der Restanteil des Landes (beide Teile ergeben die Kosten). -/
+theorem gemeindeanteil_nicht_mehr_als_land (k : Nat) :
     gemeindeanteilCent k ≤ k - gemeindeanteilCent k := by
   unfold gemeindeanteilCent
   omega
@@ -157,17 +177,16 @@ theorem gemeindeanteil_gerade (k : Nat) (h : k % 2 = 0) : 2 * gemeindeanteilCent
 /-- Beispiel: 1 000,00 Euro Kosten ergeben 500,00 Euro für die Gemeinde. -/
 example : gemeindeanteilCent 100000 = 50000 := by decide
 
-/-- § 12 Abs 2 K-RDG: Geldstrafe bis 2 180 Euro, in Cent 218 000 (nur eine Obergrenze). -/
+/-- § 12 Abs 2 K-RDG: Geldstrafe bis 2 180 Euro, in Cent 218 000 (nur eine Obergrenze; eine Untergrenze nennt die Vorschrift nicht). -/
 def geldstrafeMaxCent : Nat := 218000
 
-/-- Die Geldstrafe ist nach oben begrenzt; eine Untergrenze gibt es nicht. -/
+/-- Die Geldstrafe ist nach oben begrenzt. -/
 def geldstrafeHoechstens (cent : Nat) : Bool :=
   cent ≤ geldstrafeMaxCent
 
-/-- Grenze der Obergrenze: 218 000 Cent zulässig, 218 001 nicht; auch Null ist zulässig. -/
+/-- Grenze der Obergrenze: 218 000 Cent zulässig, 218 001 nicht. -/
 theorem geldstrafe_hoechstens :
-    geldstrafeHoechstens 218000 = true ∧ geldstrafeHoechstens 218001 = false ∧
-      geldstrafeHoechstens 0 = true := by decide
+    geldstrafeHoechstens 218000 = true ∧ geldstrafeHoechstens 218001 = false := by decide
 
 /-- § 12 Abs 2 K-RDG: „Ersatzfreiheitsstrafen sind nicht vorgesehen.“ Das Modell führt das als `none` (keine Ersatzfreiheitsstrafe),
 nicht als Null Tage. -/
