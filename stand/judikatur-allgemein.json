@@ -1507,6 +1507,22 @@
         "AustrianLawLean/WrLBG/Bestattung.lean"
       ],
       "notiz": "keine Treffer zu §§ 18, 19, 27, 28, 30"
+    },
+    {
+      "gesichtet": [],
+      "norm": "SterbeverfügungsG §8",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StVfG/Errichtung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SterbeverfügungsG §10",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StVfG/Wirksamkeit.lean"
+      ]
     }
   ]
 }

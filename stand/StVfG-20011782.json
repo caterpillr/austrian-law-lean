@@ -1,0 +1,124 @@
+{
+  "gesetzesnummer": "20011782",
+  "normen": [
+    {
+      "kurz": "StVfG",
+      "gesetzesnummer": "20011782",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40279539",
+      "hash": "sha256:2b6d496a072c9d42b6142b64a1eee73691d66fd4e9d7b50ecde2998c243dbe13",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/StVfG/Errichtung.lean"
+      ]
+    },
+    {
+      "kurz": "StVfG",
+      "gesetzesnummer": "20011782",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40240921",
+      "hash": "sha256:0ad56cbcf217367deedb74f4601c331fc93027f75d301d40c94c0fc644ae2da2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "notiz": "nur Z 8 zitiert",
+      "dateien": [
+        "AustrianLawLean/StVfG/Errichtung.lean"
+      ]
+    },
+    {
+      "kurz": "StVfG",
+      "gesetzesnummer": "20011782",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40279540",
+      "hash": "sha256:407c331eca1bf499ece0505889cf08d4c70a6ee4d919530ee811c2fda9374937",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/StVfG/Errichtung.lean"
+      ]
+    },
+    {
+      "kurz": "StVfG",
+      "gesetzesnummer": "20011782",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40240925",
+      "hash": "sha256:9a26cbc2c97a7e60452e8bf025296244f43b334da40872cfad6ebf8919bf02c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "notiz": "Abs 1 und Auszug Abs 2 zitiert",
+      "dateien": [
+        "AustrianLawLean/StVfG/Errichtung.lean",
+        "AustrianLawLean/Fragen/Sterbeverfuegung.lean"
+      ]
+    },
+    {
+      "kurz": "StVfG",
+      "gesetzesnummer": "20011782",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40279541",
+      "hash": "sha256:f476c8a58cf7c512e56fba4e04c200b8b5a3451344e219ca211e092f60d6444b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "historisch": [
+        "NOR40240926"
+      ],
+      "notiz": "Abs 1 zitiert; Altfassung NOR40240926 (bis 2026-07-29) als Vergleich",
+      "dateien": [
+        "AustrianLawLean/StVfG/Errichtung.lean"
+      ]
+    },
+    {
+      "kurz": "StVfG",
+      "gesetzesnummer": "20011782",
+      "art": "§",
+      "nummer": "8a",
+      "dokumentnummer": "NOR40279545",
+      "hash": "sha256:03c5119efb6afd840a7926dc7f98de13e8b52a234757f9663706ffd63afcaba7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "notiz": "Abs 1 und Auszug Abs 2 zitiert",
+      "dateien": [
+        "AustrianLawLean/StVfG/Wirksamkeit.lean"
+      ]
+    },
+    {
+      "kurz": "StVfG",
+      "gesetzesnummer": "20011782",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40279543",
+      "hash": "sha256:824b5c4a6ede873f9eac9fa33a0926bd75b791b5e76542f315744e851d8886cd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "historisch": [
+        "NOR40240928",
+        "NOR40267600"
+      ],
+      "notiz": "Abs 2 zitiert; Stammfassung NOR40240928 und Fassung nach VfGH G 229/2023 NOR40267600 als Vergleich",
+      "dateien": [
+        "AustrianLawLean/StVfG/Wirksamkeit.lean"
+      ]
+    },
+    {
+      "kurz": "StVfG",
+      "gesetzesnummer": "20011782",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40279544",
+      "hash": "sha256:75a1d09c565a7c19d04e9fa37a9bba6e8ea276668f58ff084d30741c6fbd8e8f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "notiz": "Abs 2 (Auszug) zitiert",
+      "dateien": [
+        "AustrianLawLean/StVfG/Errichtung.lean",
+        "AustrianLawLean/StVfG/Wirksamkeit.lean"
+      ]
+    }
+  ]
+}
