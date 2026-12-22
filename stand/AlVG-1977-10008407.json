@@ -411,6 +411,10 @@
       "dateien": [
         "AustrianLawLean/AlVG/Pensionsleistungen.lean",
         "AustrianLawLean/AlVG/PensionsleistungenAllaussagen.lean"
+      ],
+      "notiz": "NOR40280221 (ab 2027-01-01, BGBl. I Nr. 62/2026): Korridorausnahme in Abs 1 entfällt (Übergang § 80 Abs 20), Abs 3 neu; im Modell die Fassung bis 2026-12-31.",
+      "bekannt": [
+        "NOR40280221"
       ]
     },
     {
@@ -695,6 +699,10 @@
       "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/AlVG/KrankenversicherungLeistungsbezug.lean"
+      ],
+      "notiz": "NOR40269908 (ab 2027-01-01): Abs 1 nennt weiter 7,65 vH; im Modell die Fassung bis 2026-12-31.",
+      "bekannt": [
+        "NOR40269908"
       ]
     },
     {
