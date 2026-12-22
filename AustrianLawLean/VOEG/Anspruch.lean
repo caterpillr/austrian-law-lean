@@ -25,22 +25,27 @@ Fassung: RIS, Fassung vom 20. Dezember 2026, CC BY 4.0. Verkehrsopfer-Entschädi
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Annahmen (Lesarten):
-* **Tatsachen sind Eingaben ohne Voreinstellung.** Inlandsbezug, Versicherungspflicht, Ziffern 1 bis 5 und das Risiko-Inland des
-  Abs 3 sind Pflichtfelder.
+* **Tatsachen und Wertungen sind Eingaben ohne Voreinstellung,** je Merkmal eine. Wertungen sind die Haftungsbefreiung nach § 6
+  EKHG (Z 3), ‚vorsätzlich‘ und ‚rechtswidrig‘ (Z 4) und das Wissen (Abs 5). Die Versicherungspflicht ist `ja`, `nein` oder
+  `unbekannt` (Abs 4).
+* **Nur § 4 Abs 1, 3 und 4.** `fallNachAbs1W` sagt nur, ob einer dieser Wege zutrifft. `nein` heißt nicht, dass es keine
+  Entschädigung gibt: §§ 5, 6, 8, 8a und 9 regeln weitere Fälle, die hier nicht geprüft werden.
 * **Der Eingangssatz des Abs 1 gilt für Z 1 bis 5 (Lesart), mit zwei Erweiterungen:** Z 1 mit Risiko-Inland (Abs 3) und Z 2 bei
   nicht ermittelbarer Versicherungspflicht (Abs 4). Die Ausnahmen aus Abs 3 und 4 sind nur für die genannten Ziffern gefasst.
-* **Wissen und Mitfahrt** (Abs 5) sind Tatsachen beziehungsweise Wertungen; das Wissen um „die Voraussetzungen“ ist als Wissen um
-  Z 1 oder Z 3 gefasst, nicht als allgemeines Wissen über das Fahrzeug.
+* **Wissen und Mitfahrt** (Abs 5): Die Mitfahrt mit Willen ist eine Tatsache, das Wissen eine Wertung. Das Wissen um ‚die
+  Voraussetzungen‘ ist als Wissen um Z 1 oder Z 3 gefasst, nicht als allgemeines Wissen über das Fahrzeug.
 
 ## Befunde
 
 * **Der Inlandsbezug ist nicht die einzige Tür (`abs3_risiko_inland`, `abs4_unbekannt`):** Z 1 greift auch bei einem Schaden im Ausland,
   wenn das Risiko als im Inland belegen gilt; Z 2 greift auch, wenn die Versicherungspflicht nicht ermittelbar ist.
-* **Ohne eine der Ziffern kein Fall (`fall_braucht_ziffer`):** Trifft keine Ziffer zu, ist der Fall nicht gegeben.
+* **Ohne eine der Ziffern kein Fall nach § 4 Abs 1, 3, 4 (`kein_fall_nach_abs1_ohne_ziffer`):** Über die übrigen Fallgruppen sagt
+  das nichts.
 * **Der Mitfahrer verliert den Anspruch nur bei Wissen über Z 1 oder Z 3 (`mitfahrer_nur_z1_z3`, ausgewiesen):** Die Ziffern 2, 4 und 5
   schließen den Mitfahrer nach § 4 Abs 5 nicht aus.
-* **Feststehend schlägt offen beim Mitfahrer (`mitfahrer_wissen_fehlt`):** Steht das Wissen nicht fest (Wertung nein), ist der Ausschluss
-  nein, auch wenn die Voraussetzungen zutreffen.
+* **Feststehend schlägt offen beim Mitfahrer (`mitfahrer_wissen_fehlt`, ausgewiesen):** Steht fest, dass er nicht wusste (Wertung
+  `nein`), ist der Ausschluss `nein`, auch wenn die Voraussetzungen zutreffen. Ohne Mitfahrt mit Willen gilt dasselbe bei
+  offenem Wissen (`mitfahrer_ohne_willen`, ausgewiesen).
 
 ## Nicht modelliert
 
@@ -55,101 +60,166 @@ Annahmen (Lesarten):
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 4 Abs 1, 3, 4 und 5 VOEG | `abs3_risiko_inland`, `abs4_unbekannt`, `fall_braucht_ziffer`, `mitfahrer_nur_z1_z3`, `mitfahrer_wissen_fehlt`
+-- Modultabelle: § 4 Abs 1, 3, 4 und 5 VOEG | `abs3_risiko_inland`, `abs4_unbekannt`, `kein_fall_nach_abs1_ohne_ziffer`
 
 namespace AustrianLawLean.VOEG.Anspruch
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 
-/-- Tatsachen des § 4 Abs 1, 3 und 4 VOEG. Alle Felder sind Pflichtangaben ohne Voreinstellung. -/
+/-- Ob das Fahrzeug nach den kraftfahrrechtlichen Bestimmungen versicherungspflichtig ist; `unbekannt`: es kann nicht
+ermittelt werden (§ 4 Abs 4). -/
+inductive Pflicht where
+  | ja
+  | nein
+  | unbekannt
+  deriving DecidableEq, Repr
+
+/-- Tatsachen und Wertungen des § 4 Abs 1, 3 und 4 VOEG. Alle Felder sind Pflichtangaben ohne Voreinstellung. -/
 structure Unfall where
   /-- Schaden im Inland (Eingangssatz des Abs 1). -/
   imInland : Bool
-  /-- Das Fahrzeug ist nach den kraftfahrrechtlichen Bestimmungen versicherungspflichtig (Eingangssatz des Abs 1). -/
-  versicherungspflichtig : Bool
-  /-- Abs 4: Es kann nicht ermittelt werden, ob das Fahrzeug versicherungspflichtig war. -/
-  versicherungspflichtUnbekannt : Bool
-  /-- Abs 3: Der Schaden ist nicht im Inland verursacht, das Risiko gilt aber als im Inland belegen. -/
+  /-- Der Schaden wurde durch ein Fahrzeug verursacht (Eingangssatz des Abs 1). -/
+  durchFahrzeug : Bool
+  /-- Versicherungspflicht des Fahrzeugs (Eingangssatz des Abs 1, Abs 4). -/
+  pflicht : Pflicht
+  /-- Abs 3: Das Risiko gilt als im Inland belegen. -/
   risikoImInland : Bool
   /-- § 4 Abs 1 Z 1: trotz bestehender Versicherungspflicht kein Versicherungsvertrag. -/
   keinVertrag : Bool
   /-- § 4 Abs 1 Z 2: eine zivilrechtlich haftpflichtige Person konnte nicht ermittelt werden. -/
   nichtErmittelt : Bool
-  /-- § 4 Abs 1 Z 3: ohne Willen des Halters benützt, und der Halter ist nach § 6 EKHG befreit. -/
-  ohneWillen : Bool
-  /-- § 4 Abs 1 Z 4: der Haftpflichtversicherer ist nicht zur Deckung verpflichtet, weil der Schädiger vorsätzlich und rechtswidrig
-  den Eintritt herbeiführte. -/
-  vorsatz : Bool
+  /-- § 4 Abs 1 Z 3: ohne Willen des Halters benützt. -/
+  ohneWillenBenuetzt : Bool
+  /-- § 4 Abs 1 Z 3: Der Halter ist nach § 6 EKHG von der Haftung befreit (Wertung). -/
+  halterBefreit : Wertung
+  /-- § 4 Abs 1 Z 4: Der Haftpflichtversicherer ist aus diesem Grund nicht zur Deckung verpflichtet. -/
+  keineDeckungspflicht : Bool
+  /-- § 4 Abs 1 Z 4: Der Eintritt wurde vorsätzlich herbeigeführt (Wertung). -/
+  vorsaetzlich : Wertung
+  /-- § 4 Abs 1 Z 4: Der Eintritt wurde rechtswidrig herbeigeführt (Wertung). -/
+  rechtswidrig : Wertung
   /-- § 4 Abs 1 Z 5: Versicherungsvertrag ruhend gestellt nach Hinterlegung nach § 52 KFG 1967. -/
   ruhend : Bool
 
-/-- § 4 Abs 1, 3 und 4 VOEG: Liegt ein Entschädigungsfall vor? Die drei Wege: der Regelfall (Inland, Versicherungspflicht und eine
-der Ziffern 1, 2 oder 3 bis 5), das Risiko-Inland für Z 1 (Abs 3) und die unbekannte Versicherungspflicht für Z 2 (Abs 4). -/
-def entschaedigungsfall (u : Unfall) : Bool :=
-  (u.imInland && u.versicherungspflichtig && (u.keinVertrag || u.ohneWillen || u.vorsatz || u.ruhend))
-  || (u.imInland && u.nichtErmittelt && (u.versicherungspflichtig || u.versicherungspflichtUnbekannt))
-  || (u.risikoImInland && u.keinVertrag)
+/-- § 4 Abs 1 Z 3 als Wertung. -/
+def z3W (u : Unfall) : Wertung :=
+  und (ofBool u.ohneWillenBenuetzt) u.halterBefreit
 
-/-- § 4 Abs 5 VOEG als Wertung: „ja“, wenn die Person mit Willen mitfuhr und wusste, dass Z 1 oder Z 3 zutrafen. `wusste` ist die
-Wertung über das Wissen; Z 1 oder Z 3 kommen aus `u`. -/
+/-- § 4 Abs 1 Z 4 als Wertung. -/
+def z4W (u : Unfall) : Wertung :=
+  und (ofBool u.keineDeckungspflicht) (und u.vorsaetzlich u.rechtswidrig)
+
+/-- § 4 Abs 1, 3 und 4 VOEG: Trifft einer dieser Wege zu? Der Regelfall (Inland, Fahrzeug, Versicherungspflicht und eine der
+Z 1, 3, 4, 5), Z 2 (auch bei unbekannter Versicherungspflicht, Abs 4) und das Risiko-Inland für Z 1 im Ausland (Abs 3). -/
+def fallNachAbs1W (u : Unfall) : Wertung :=
+  oder (und (ofBool (u.imInland && u.durchFahrzeug && (u.pflicht == .ja)))
+      (oder (ofBool (u.keinVertrag || u.ruhend)) (oder (z3W u) (z4W u))))
+    (oder (ofBool (u.imInland && u.durchFahrzeug && u.nichtErmittelt && (u.pflicht != .nein)))
+      (ofBool (!u.imInland && u.durchFahrzeug && u.risikoImInland && u.keinVertrag)))
+
+/-- § 4 Abs 5 VOEG als Wertung: `ja`, wenn die Person mit Willen mitfuhr und wusste, dass Z 1 oder Z 3 zutrafen. `wusste` ist die
+Wertung über das Wissen. -/
 def mitfahrerAusschlussW (u : Unfall) (mitWillen : Bool) (wusste : Wertung) : Wertung :=
-  und (ofBool mitWillen) (und wusste (ofBool (u.keinVertrag || u.ohneWillen)))
+  und (ofBool mitWillen) (und wusste (oder (ofBool u.keinVertrag) (z3W u)))
 
-/-- **Satz (Abs 3, Risiko-Inland):** Z 1 mit Risiko-Inland ist ein Fall, auch wenn der Schaden im Ausland entstand. -/
-theorem abs3_risiko_inland (u : Unfall) (h1 : u.risikoImInland = true) (h2 : u.keinVertrag = true) :
-    entschaedigungsfall u = true := by
-  unfold entschaedigungsfall
-  simp [h1, h2]
+/-- **Satz (Abs 3, Risiko-Inland):** Z 1 mit Risiko-Inland trifft zu, auch wenn der Schaden im Ausland entstand. -/
+theorem abs3_risiko_inland (u : Unfall) (h0 : u.imInland = false) (hf : u.durchFahrzeug = true)
+    (h1 : u.risikoImInland = true) (h2 : u.keinVertrag = true) : fallNachAbs1W u = ja := by
+  unfold fallNachAbs1W z3W z4W
+  rw [h0, hf, h1, h2]
+  cases u.ohneWillenBenuetzt <;> cases u.halterBefreit <;> cases u.keineDeckungspflicht <;> cases u.vorsaetzlich <;>
+    cases u.rechtswidrig <;> cases u.ruhend <;> cases u.nichtErmittelt <;> rfl
 
-/-- **Satz (Abs 4, unbekannte Versicherungspflicht):** Z 2 im Inland ist ein Fall, auch wenn nicht feststeht, ob das Fahrzeug
-versicherungspflichtig war. -/
-theorem abs4_unbekannt (u : Unfall) (h1 : u.imInland = true) (h2 : u.nichtErmittelt = true)
-    (h3 : u.versicherungspflichtUnbekannt = true) : entschaedigungsfall u = true := by
-  unfold entschaedigungsfall
-  simp [h1, h2, h3]
+/-- **Satz (Abs 4, unbekannte Versicherungspflicht):** Z 2 im Inland trifft zu, auch wenn nicht ermittelt werden kann, ob das
+Fahrzeug versicherungspflichtig war. -/
+theorem abs4_unbekannt (u : Unfall) (h1 : u.imInland = true) (hf : u.durchFahrzeug = true)
+    (h2 : u.nichtErmittelt = true) (h3 : u.pflicht = .unbekannt) : fallNachAbs1W u = ja := by
+  unfold fallNachAbs1W z3W z4W
+  rw [h1, hf, h2, h3]
+  cases u.keinVertrag <;> cases u.ruhend <;> cases u.ohneWillenBenuetzt <;> cases u.halterBefreit <;> cases u.keineDeckungspflicht <;> cases u.vorsaetzlich <;>
+    cases u.rechtswidrig <;> rfl
 
-/-- **Satz (Ohne Ziffer kein Fall):** Trifft keine der Ziffern zu und gibt es kein Risiko-Inland, ist der Fall nicht gegeben. -/
-theorem fall_braucht_ziffer (u : Unfall) (h1 : u.keinVertrag = false) (h2 : u.nichtErmittelt = false)
-    (h3 : u.ohneWillen = false) (h4 : u.vorsatz = false) (h5 : u.ruhend = false) (h6 : u.risikoImInland = false) :
-    entschaedigungsfall u = false := by
-  unfold entschaedigungsfall
-  simp [h1, h2, h3, h4, h5, h6]
+/-- **Satz (ohne Ziffer kein Fall nach diesen Absätzen):** Trifft keine Ziffer zu, ist kein Weg des § 4 Abs 1, 3, 4 gegeben.
+Über §§ 5, 6, 8, 8a und 9 sagt das nichts. -/
+theorem kein_fall_nach_abs1_ohne_ziffer (u : Unfall) (h1 : u.keinVertrag = false) (h2 : u.nichtErmittelt = false)
+    (h3 : u.ohneWillenBenuetzt = false) (h4 : u.keineDeckungspflicht = false) (h5 : u.ruhend = false) :
+    fallNachAbs1W u = nein := by
+  unfold fallNachAbs1W z3W z4W
+  rw [h1, h2, h3, h4, h5]
+  cases u.halterBefreit <;> cases u.vorsaetzlich <;> cases u.rechtswidrig <;> cases u.imInland <;>
+    cases u.durchFahrzeug <;> cases u.risikoImInland <;> cases u.pflicht <;> rfl
 
-/-- **Satz (Mitfahrer nur bei Z 1 oder Z 3, ausgewiesen):** Liegen weder Z 1 noch Z 3 vor, schließt Abs 5 den Mitfahrer nicht aus. -/
+/-- **Satz (Mitfahrer nur bei Z 1 oder Z 3, ausgewiesen):** Liegen weder Z 1 noch Z 3 vor, schließt Abs 5 nicht aus. -/
 theorem mitfahrer_nur_z1_z3 (u : Unfall) (mitWillen : Bool) (w : Wertung)
-    (h1 : u.keinVertrag = false) (h3 : u.ohneWillen = false) :
+    (h1 : u.keinVertrag = false) (h3 : u.ohneWillenBenuetzt = false) :
     mitfahrerAusschlussW u mitWillen w = nein := by
-  cases mitWillen <;> cases w <;> simp [mitfahrerAusschlussW, und, ofBool, h1, h3]
+  cases mitWillen <;> cases w <;> simp [mitfahrerAusschlussW, z3W, und, oder, ofBool, h1, h3]
 
-/-- **Satz (Feststehend schlägt offen):** Steht das Wissen nicht fest („nein“), ist der Ausschluss nicht gegeben, auch wenn Z 1 zutrifft. -/
+/-- **Satz (kein Wissen, ausgewiesen):** Steht fest, dass die Person nicht wusste, ist sie nach Abs 5 nicht ausgeschlossen. -/
 theorem mitfahrer_wissen_fehlt (u : Unfall) (mitWillen : Bool) :
     mitfahrerAusschlussW u mitWillen nein = nein := by
   cases mitWillen <;> simp [mitfahrerAusschlussW, und, ofBool]
 
+/-- **Satz (nicht mit Willen befördert, ausgewiesen):** Dann schließt Abs 5 nicht aus, auch bei offenem Wissen. -/
+theorem mitfahrer_ohne_willen (u : Unfall) (w : Wertung) : mitfahrerAusschlussW u false w = nein := by
+  simp [mitfahrerAusschlussW, und, ofBool]
+
 /-- Beispiel: ein Unfall im Inland mit einem Fahrzeug ohne Versicherungsvertrag (Z 1). -/
 def beispielOhneVertrag : Unfall :=
-  { imInland := true, versicherungspflichtig := true, versicherungspflichtUnbekannt := false, risikoImInland := false,
-    keinVertrag := true, nichtErmittelt := false, ohneWillen := false, vorsatz := false, ruhend := false }
+  { imInland := true, durchFahrzeug := true, pflicht := .ja, risikoImInland := false, keinVertrag := true,
+    nichtErmittelt := false, ohneWillenBenuetzt := false, halterBefreit := nein, keineDeckungspflicht := false,
+    vorsaetzlich := nein, rechtswidrig := nein, ruhend := false }
 
-/-- **Beispiel (Fall):** Ein Unfall ohne Versicherungsvertrag im Inland ist ein Entschädigungsfall. -/
-example : entschaedigungsfall beispielOhneVertrag = true := by
+/-- **Beispiel (Fall):** Ein Unfall ohne Versicherungsvertrag im Inland. -/
+example : fallNachAbs1W beispielOhneVertrag = ja := by
   decide
 
-/-- **Beispiel (kein Fall):** Derselbe Schaden im Ausland ohne Risiko-Inland ist kein Fall. -/
-example : entschaedigungsfall { beispielOhneVertrag with imInland := false } = false := by
+/-- **Beispiel (Ausland):** Ohne Risiko-Inland trifft § 4 Abs 1, 3, 4 nicht zu; § 8 (Auslandsunfälle) ist damit nicht geprüft. -/
+example : fallNachAbs1W { beispielOhneVertrag with imInland := false } = nein := by
   decide
 
-/-- **Beispiel (Abs 3):** Derselbe Schaden im Ausland, das Risiko gilt als im Inland belegen: ein Fall nach Z 1. -/
-example : entschaedigungsfall { beispielOhneVertrag with imInland := false, risikoImInland := true } = true := by
+/-- **Beispiel (Abs 3, angewandt):** Im Ausland, das Risiko gilt als im Inland belegen. -/
+example : fallNachAbs1W { beispielOhneVertrag with imInland := false, risikoImInland := true } = ja :=
+  abs3_risiko_inland _ rfl rfl rfl rfl
+
+/-- **Beispiel (Abs 4, angewandt):** Haftpflichtiger nicht ermittelt, Versicherungspflicht unbekannt. -/
+example : fallNachAbs1W { beispielOhneVertrag with keinVertrag := false, nichtErmittelt := true, pflicht := .unbekannt } = ja :=
+  abs4_unbekannt _ rfl rfl rfl rfl
+
+/-- **Beispiel (Z 3, Haftungsbefreiung offen):** Ohne Willen benützt, § 6 EKHG nicht geklärt. -/
+example : fallNachAbs1W { beispielOhneVertrag with keinVertrag := false, ohneWillenBenuetzt := true, halterBefreit := offen } =
+    offen := by
   decide
 
-/-- **Beispiel (Mitfahrer ausgeschlossen):** Mit Willen mitgefahren, Wissen steht fest, Z 1 zutreffend: ausgeschlossen (ja). -/
+/-- **Beispiel (Z 4):** Vorsätzlich und rechtswidrig; fehlt die Rechtswidrigkeit, trifft Z 4 nicht zu. -/
+example : fallNachAbs1W { beispielOhneVertrag with keinVertrag := false, keineDeckungspflicht := true, vorsaetzlich := ja, rechtswidrig := ja } = ja ∧
+    fallNachAbs1W { beispielOhneVertrag with keinVertrag := false, keineDeckungspflicht := true, vorsaetzlich := ja, rechtswidrig := nein } = nein := by
+  decide
+
+/-- **Beispiel (keine Versicherungspflicht):** Dann gilt der Regelfall nicht. -/
+example : fallNachAbs1W { beispielOhneVertrag with pflicht := .nein } = nein := by
+  decide
+
+/-- **Beispiel (nicht durch ein Fahrzeug):** Dann gilt keiner der Wege. -/
+example : fallNachAbs1W { beispielOhneVertrag with durchFahrzeug := false } = nein := by
+  decide
+
+/-- **Beispiel (Mitfahrer ausgeschlossen):** Mit Willen mitgefahren, Wissen steht fest, Z 1 zutreffend. -/
 example : mitfahrerAusschlussW beispielOhneVertrag true ja = ja := by
   decide
 
-/-- **Beispiel (Mitfahrer, Z 2 allein):** Fällt nur Z 2 zu, schließt das Wissen um Z 1 oder Z 3 den Mitfahrer nicht aus (nein). -/
+/-- **Beispiel (Mitfahrer, Z 2 allein):** Das Wissen um Z 2 schließt nicht aus. -/
 example : mitfahrerAusschlussW { beispielOhneVertrag with keinVertrag := false, nichtErmittelt := true } true ja = nein := by
   decide
+
+/-! ## Die allgemeinen Sätze an einem Unfall -/
+
+example : fallNachAbs1W { beispielOhneVertrag with keinVertrag := false } = nein :=
+  kein_fall_nach_abs1_ohne_ziffer _ rfl rfl rfl rfl rfl
+example : mitfahrerAusschlussW { beispielOhneVertrag with keinVertrag := false } true offen = nein :=
+  mitfahrer_nur_z1_z3 _ _ _ rfl rfl
+example : mitfahrerAusschlussW beispielOhneVertrag true nein = nein := mitfahrer_wissen_fehlt _ _
+example : mitfahrerAusschlussW beispielOhneVertrag false offen = nein := mitfahrer_ohne_willen _ _
 
 end AustrianLawLean.VOEG.Anspruch
