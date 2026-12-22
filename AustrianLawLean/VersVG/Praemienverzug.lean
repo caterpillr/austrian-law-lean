@@ -144,7 +144,7 @@ Monatsfristen rechnen wie `AVG.Fristen.plusMonate`.
 * Das Versicherungsverhältnis nach Kündigung im Einzelnen, Teilzahlungen, Mahnspesen, Zahlungsort und
   Zahlungsart, Prämienzahlung durch Dritte, Sonderregeln für die Lebensversicherung.
 * Hemmung und Unterbrechung der Dreimonatsfrist: Nach RS0080566 liegt in der unterlassenen Klage eine stillschweigende Rücktrittserklärung; ob die Regeln über
-  Verjährungs- und Präklusivfristen (8 Ob 129/08s, `Grundlagen.MaterielleFrist`) darauf passen, ist nicht geprüft. `ruecktrittFiktion` unterstellt, dass keine behauptet ist.
+  Verjährungs- und Präklusivfristen (8 Ob 129/08s, `Grundlagen.MaterielleFrist`) darauf passen, ist nicht geprüft. `ruecktrittFiktion` unterstellt, dass keine behauptet ist. Ebenso unterstellt es, dass eine rechtzeitige Klage gehörig fortgesetzt wurde.
 
 Keine Rechtsauskunft. Siehe README.
 -/

@@ -49,7 +49,7 @@ Abfragen am 14. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §936"` (337 T
 
 ## Nicht modelliert
 
-* § 936: Die Einordnung als Vorvertrag, Option oder Hauptvertrag (RS0019140, RS0115633, RS0017974, RS0031487, RS0017217, RS0019117), die Rechtsfolge (Abschluss des Hauptvertrags, RS0019079), Reugeld (RS0017717), Schriftform bei Vorverträgen zu Wohnungseigentum, die Umstandsklausel bei Unterhaltsvergleichen (alle zehn Treffer der ersten Abfrage), die Clausula rebus sic stantibus im Einzelnen (RS0019195, RS0016413).
+* § 936: Die Einordnung als Vorvertrag, Option oder Hauptvertrag (RS0019140, RS0115633, RS0017974, RS0031487, RS0017217, RS0019117), die Rechtsfolge (Abschluss des Hauptvertrags, RS0019079), Reugeld (RS0017717), Schriftform bei Vorverträgen zu Wohnungseigentum, die Umstandsklausel bei Unterhaltsvergleichen (alle zehn Treffer der ersten Abfrage), die Clausula rebus sic stantibus im Einzelnen (RS0019195, RS0016413). Ob eine rechtzeitige Klage auch gehörig fortgesetzt wurde (§ 1497 ABGB, bei Präklusivfristen analog); `gewahrt` setzt es voraus.
 * § 937: Der Verzicht im Einzelfall, Schuldbekenntnisse (RS0014027), AGB-Kontrolle (RS0117756), Gutbuchungen (RS0122227).
 
 Keine Rechtsauskunft. Siehe README.

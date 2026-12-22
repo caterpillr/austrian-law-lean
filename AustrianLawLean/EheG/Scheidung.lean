@@ -57,7 +57,8 @@ der Scheidung; es wird hier nicht modelliert. Eine Rechtsprechung, die die Vorau
 
 Zu den Fristen des § 57 (Abfrage 22. 12. 2026, Justiz, Rechtssätze und Entscheidungstexte):
 * **OGH RS0057228**: »Die Fristen des § 57 EheG sind materiellrechtliche Ausschlussfristen, auf die § 1 des G vom 02.07.1947, BGBl 1947/193 Anwendung findet.«
-  Darum gelten für ihr Ende § 903 Satz 3 ABGB und Art 5 EuFrÜb, wie für alle materiellen Fristen des Privatrechts (1 Ob 55/13i,
+  Der Rechtssatz ordnet die Anwendung jenes Gesetzes von 1947 an; zum Endtag sagt er nichts. Hier trägt nur
+  die Einordnung als materiellrechtlich: Darum gelten für ihr Ende § 903 Satz 3 ABGB und Art 5 EuFrÜb, wie für alle materiellen Fristen des Privatrechts (1 Ob 55/13i,
   7 Ob 157/07z, `Grundlagen.Fristende`). Eine Entscheidung zu einem freien Endtag gerade bei § 57 fand sich nicht; die
   Verschiebung ist eine Folgerung.
 * **OGH 7 Ob 21/19t** (24. 4. 2019, `JJT_20190424_OGH0002_0070OB00021_19T0000_000`): »Nach ständiger Rechtsprechung handelt es sich bei der Frist des § 57 EheG nicht um eine Verjährungsfrist, sondern um eine materiell-rechtliche Ausschlussfrist. Die Anwendung des § 1497 ABGB kommt daher aufgrund der Fassung der §§ 57, 59 EheG, die nur auf die Klagserhebung abstellen, nicht in Betracht (1 Ob 301/00x mwN).«

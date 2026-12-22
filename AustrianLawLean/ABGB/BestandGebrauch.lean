@@ -72,6 +72,7 @@ Abfragen am 14. 12. 2026, jeweils Justiz und mit Text: `ris.py judikatur "ABGB �
 * § 1098: Die Unterbestandgabe im Einzelnen (RS0010367, RS0062380), bauliche Veränderungen (RS0020707), die Nutzung nach dem Vertragszweck (RS0020522), formularmäßige Verbote (RS0126573) und die Mitbenützung von Zubehör (RS0020922).
 * § 1110: Die Vermutung bei fehlendem Inventar; sie verweist auf § 518 ABGB (Fruchtnießung) und ist nicht modelliert.
 * § 1111: Der Beweis des Verschuldens und die Beweislast (§ 1298; RS0020652), die Abgrenzung der normalen Abnützung (RS0020773), die Rückstellung selbst (RS0020755, RS0020800), die Anwendung der Verjährungsregeln (RS0020733).
+* §§ 1097, 1111: Ob eine rechtzeitige Klage auch gehörig fortgesetzt wurde (§ 1497 ABGB, bei Präklusivfristen analog); `gewahrt` setzt es voraus.
 
 Keine Rechtsauskunft. Siehe README.
 -/

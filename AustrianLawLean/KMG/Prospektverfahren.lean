@@ -68,7 +68,7 @@ Der Rücktritt nach § 21 Abs 1 setzt voraus, dass das Angebot prospektpflichtig
 ## Nicht modelliert
 
 * Der Inhalt der Prüfung (Vollständigkeit, Verständlichkeit, Kohärenz), die Ablehnung der Billigung (§ 7 Abs 4), die Unterbrechung der Frist beim Nachtrag bis zur Beistellung von Unterlagen (§ 6 Abs 1 Fassung bis 2026), Ausschlussgründe und Versicherungspflicht der Prospektkontrollore (§ 7 Abs 4 bis 6, 2026).
-* Die Strafbestimmungen (§ 10: Geldstrafe bis 100 000 Euro), die Prospekthaftung im Einzelnen (Haftungsträger, Verschulden, Kausalität, § 22 Abs 1 bis 2, 5, 8 bis 12), Übergangsrecht für Prospekte, die vor 2027 kontrolliert wurden; die frühere fünfjährige Frist des § 11 Abs 7 KMG für Ansprüche, die vor dem 10. August 2005 entstanden sind (RS0129095); der Beginn der zehn Jahre bei Daueremissionen (8 Ob 26/16f; das Ende des Angebots ist eine Eingabe).
+* Die Strafbestimmungen (§ 10: Geldstrafe bis 100 000 Euro), die Prospekthaftung im Einzelnen (Haftungsträger, Verschulden, Kausalität, § 22 Abs 1 bis 2, 5, 8 bis 12), Übergangsrecht für Prospekte, die vor 2027 kontrolliert wurden; die frühere fünfjährige Frist des § 11 Abs 7 KMG für Ansprüche, die vor dem 10. August 2005 entstanden sind (RS0129095); der Beginn der zehn Jahre bei Daueremissionen (8 Ob 26/16f; das Ende des Angebots ist eine Eingabe); ob eine rechtzeitige Klage auch gehörig fortgesetzt wurde (§ 1497 ABGB, bei Präklusivfristen analog; `ja` in `rechtzeitigGeltendGemacht` setzt es voraus).
 * Die Veröffentlichungswege (§ 8 Abs 3), die Meldestelle (§ 23) und Sonderbestimmungen für Immobilien (§ 9).
 
 Keine Rechtsauskunft. Siehe README.

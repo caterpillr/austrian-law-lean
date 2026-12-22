@@ -73,13 +73,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Materialien
 
 **ErläutRV 485 BlgNR XXIV. GP (Regierungsvorlage zum EPG), zu § 15 EPG** (www.parlament.gv.at, Dokument fnameorig_172332.html),
-gelesen am 9. Dezember 2026, zu Abs 3: „Nach Abs. 3 soll jeder Teil wegen tiefgreifender unheilbarer Zerrüttung der
+gelesen am 9. Dezember 2026, zu Abs 3: ‚Nach Abs. 3 soll jeder Teil wegen tiefgreifender unheilbarer Zerrüttung der
 Lebensgemeinschaft deren Auflösung begehren können, wenn die häusliche Gemeinschaft seit drei Jahren aufgehoben ist.
 Um sowohl den Forderungen jener Interessenvertretungen, die ein liberales Auflösungsrecht befürworten, als auch jenen
 Stimmen, die dem Element der Dauer mehr Gewicht beimessen wollen, entgegenzukommen, wird vorgeschlagen, dass einem
 solchen Begehren anders als im Eherecht bereits nach dreijähriger Auflösung der häuslichen Gemeinschaft jedenfalls
-stattzugeben ist. § 55 Abs. 3 EheG soll also nicht übernommen werden.“ Zu Abs 4 sagen die Materialien nur: „Abs. 4
-sieht im Sinne des Gleichheitsgrundsatzes ein Korrektiv vor.“ Der Wortlaut des Abs 4 Satz 1 beschränkt die
+stattzugeben ist. § 55 Abs. 3 EheG soll also nicht übernommen werden.‘ Zu Abs 4 sagen die Materialien nur: ‚Abs. 4
+sieht im Sinne des Gleichheitsgrundsatzes ein Korrektiv vor.‘ Der Wortlaut des Abs 4 Satz 1 beschränkt die
 Härteklausel auf „die Fälle des Abs. 2“. § 43 Abs 1 EPG (`NOR40233249`, „Sinngemäß anwendbares Bundesrecht“) nennt § 55 EheG
 nicht (Z 27 erfasst nur „die gemeinsamen Kinder betreffenden ehe- und kindschaftsrechtlichen Bestimmungen“; § 55a EheG
 kommt nur in einer Aufzählung von Verfahren vor). Issue #168 gelöst: Wortlaut und Materialien
@@ -97,8 +97,14 @@ geschlechtlichen) Person kann jedoch einen Auflösungsgrund im Sinne des § 15 E
 Abs 1 EPG nur um eine demonstrative (arg: „insbesondere“) Aufzählung handelt und eine umfassende
 Vertrauensbeziehung im Sinne des § 8 Abs 2 EPG wohl auch die Treue gegenüber dem Vertragspartner beinhaltet.«
 Rechtsprechung zu den Fristen der §§ 14 und 16 wurde im RIS nicht gefunden (auch nicht im Volltext der Entscheidungen, Suche
-22. 12. 2026). Das Modell überträgt darum die Rechtsprechung zu § 57 EheG (materiellrechtliche Ausschlussfrist, OGH RS0057228, 7 Ob
-21/19t, siehe `EheG.Scheidung`) wegen des gleichen Wortlauts auf § 16 Abs 2 und auf die Klagefrist des § 14 Abs 4: eine Folgerung.
+22. 12. 2026). Das Modell zieht darum zwei Folgerungen:
+* **§ 16 Abs 2** entspricht im Wortlaut § 57 EheG. Das Modell überträgt die Rechtsprechung dazu (materiellrechtliche Ausschlussfrist, OGH
+  RS0057228, 7 Ob 21/19t, siehe `EheG.Scheidung`).
+* **§ 14 Abs 4** entspricht nicht § 57, sondern § 40 Abs 1 und 2 EheG, der die Aufhebungsklage ebenso auf ein Jahr befristet; nach den
+  Materialien fasst § 14 ‚die Regelungen über die Aufhebung wegen Mängeln bei der Begründung‘ zusammen (ErläutRV 485 BlgNR XXIV. GP, zu § 14).
+  Die Frist des § 40 EheG nennt OGH RS0056328 eine »Ausschlußfrist«. Sie begrenzt das Recht selbst, die Auflösung zu verlangen, und nicht
+  einen Schritt in einem Verfahren; das Modell behandelt sie darum als materiellrechtlich. Eine Entscheidung zu einem freien Endtag fand sich
+  auch zu § 40 EheG nicht (Suche 22. 12. 2026, Justiz, Volltext ‚§ 40 EheG‘ mit Werktag, Sonntag, Samstag).
 
 ## Befunde
 
@@ -108,9 +114,9 @@ Rechtsprechung zu den Fristen der §§ 14 und 16 wurde im RIS nicht gefunden (au
   dazwischen die Abweisung bei erwarteter Wiederherstellung und die Härteklausel. Im Modell zeigt das
   `anders_als_eheg`: Nach vierzig Monaten weist das EheG-Modell das Begehren bei erwarteter Wiederherstellung
   ab, das EPG-Modell gibt statt. Der Wortlaut des § 15 Abs 3 EPG kennt keine Abweisungsgründe; die Härteklausel des Abs 4 gilt nur für „die Fälle des Abs. 2“,
-  und die Materialien (ErläutRV 485 BlgNR XXIV. GP, siehe Materialien) sagen ausdrücklich, dass § 55 Abs. 3 EheG „nicht übernommen“ werden soll und
-  dem Begehren „anders als im Eherecht bereits nach dreijähriger Auflösung der häuslichen Gemeinschaft jedenfalls
-  stattzugeben ist“ (Issue #168 gelöst; Rechtsprechung zu Abs 3 gibt es nicht).
+  und die Materialien (ErläutRV 485 BlgNR XXIV. GP, siehe Materialien) sagen ausdrücklich, dass § 55 Abs. 3 EheG ‚nicht übernommen‘ werden soll und
+  dem Begehren ‚anders als im Eherecht bereits nach dreijähriger Auflösung der häuslichen Gemeinschaft jedenfalls
+  stattzugeben ist‘ (Issue #168 gelöst; Rechtsprechung zu Abs 3 gibt es nicht).
 * **Einvernehmen wie bei der Ehe, ohne Kinderteil (`einvernehmlich_iff`, `aufloesung_iff_eheg_ohne_kinder`):**
   Die einvernehmliche Auflösung braucht ein halbes Jahr aufgehobene Lebensgemeinschaft, Zugeständnis und
   Einvernehmen und die schriftliche Vereinbarung über Unterhalt und vermögensrechtliche Ansprüche. Im

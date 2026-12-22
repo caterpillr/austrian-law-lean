@@ -20,6 +20,12 @@ Nach »nunmehr einhelliger Auffassung finden die für Verjährungsfristen gelten
 auf den zumeist gleichen Gesetzeszweck grundsätzlich auch auf alle Präklusivfristen zumindest analog Anwendung«; ebenso
 RS0034507 für einzelne Ausschlussfristen. Ist eine Hemmung oder Unterbrechung behauptet, ist eine sonst abgelaufene Frist `offen`.
 
+**Rechtsprechung zur Verschiebung einer gesetzlichen Klagefrist:** OGH 6 Ob 575/94 (19. 5. 1994, `JJT_19940519_OGH0002_0060OB00575_9400000_000`)
+zu § 569 ZPO mit § 1114 ABGB, einer »materiellrechtlichen 14-Tage-Frist«: Das Ende fiel auf Sonntag, den 28. Juni 1992, die Räumungsklage langte
+am Montag ein und war rechtzeitig, weil § 903 Satz 3 ABGB »mangels abweichender sondergesetzlicher Vorschrift auch auf gesetzliche Fristen
+anzuwenden ist«. Entschieden ist damit nur der Sonntag; zu Samstag, Feiertag, Karfreitag und Art 5 EuFrÜb sagt die Entscheidung nichts
+(dazu `Grundlagen.Fristende`).
+
 **Annahme:** Auch vor 2000 gab es keine längere Folge freier Tage als nach dem heutigen Feiertagskalender.
 
 Keine Rechtsauskunft. Siehe README.
@@ -44,13 +50,18 @@ def inFrist (k : Fristkalender) (ende tag : Datum) : Wertung :=
   else if ende.jahr < 2000 then (if Datum.le tag (spaetestens ende) then .offen else .nein)
   else (Regel.zivilrecht.ende k ende.toTag).rechtzeitig tag.toTag
 
+/-- Ein Ergebnis `nein`, das unter einem Vorbehalt steht (`vorbehalt`, etwa eine behauptete Hemmung), wird `offen`; `ja` und `offen`
+    bleiben. -/
+def neinWirdOffen (w : Wertung) (vorbehalt : Bool) : Wertung :=
+  match w with
+  | .nein => if vorbehalt then .offen else .nein
+  | w => w
+
 /-- Wie `inFrist`, mit einer behaupteten Hemmung oder Unterbrechung (`hemmungBehauptet`; § 1497 ABGB gilt analog auch für
     Präklusivfristen, siehe Kopf): Was sonst abgelaufen wäre (`nein`), ist dann `offen`. Ob sie vorliegt und wie lange sie
     wirkt, rechnet das Modell nicht. -/
 def inFristMitHemmung (k : Fristkalender) (ende tag : Datum) (hemmungBehauptet : Bool) : Wertung :=
-  match inFrist k ende tag with
-  | .nein => if hemmungBehauptet then .offen else .nein
-  | w => w
+  neinWirdOffen (inFrist k ende tag) hemmungBehauptet
 
 /-- Liegt `tag` in der Frist, wenn **nicht geklärt** ist, ob das Ende an einem freien Tag rückt? Bis zum rechnerischen Ende
     `ja`, bis zum spätesten Ende der Verschiebung `offen`, danach `nein`. -/
@@ -79,15 +90,15 @@ theorem vor_2000_hoechstens_vier_tage_offen (k : Fristkalender) (ende tag : Datu
 
 /-- Ohne behauptete Hemmung rechnet `inFristMitHemmung` wie `inFrist`. -/
 theorem ohne_hemmung (k : Fristkalender) (ende tag : Datum) : inFristMitHemmung k ende tag false = inFrist k ende tag := by
-  cases h : inFrist k ende tag <;> simp [inFristMitHemmung, h]
+  cases h : inFrist k ende tag <;> simp [inFristMitHemmung, neinWirdOffen, h]
 
 /-- Ist eine Hemmung oder Unterbrechung behauptet, ist die Frist im Modell nie abgelaufen. -/
 theorem mit_hemmung_nie_abgelaufen (k : Fristkalender) (ende tag : Datum) : inFristMitHemmung k ende tag true ≠ .nein := by
-  cases h : inFrist k ende tag <;> simp [inFristMitHemmung, h]
+  cases h : inFrist k ende tag <;> simp [inFristMitHemmung, neinWirdOffen, h]
 
 /-- Bis zum rechnerischen Ende ist jede Handlung in der Frist, auch wenn eine Hemmung behauptet ist. -/
 theorem bis_zum_ende_mit_hemmung (k : Fristkalender) (ende tag : Datum) (b : Bool) (h : Datum.le tag ende = true) :
-    inFristMitHemmung k ende tag b = .ja := by simp [inFristMitHemmung, bis_zum_ende_in_frist k ende tag h]
+    inFristMitHemmung k ende tag b = .ja := by simp [inFristMitHemmung, neinWirdOffen, bis_zum_ende_in_frist k ende tag h]
 
 /-- Beispiele: Ende am Sonntag, 9. Mai 2027. Am Montag `ja`, am Dienstag `nein`, mit behaupteter Hemmung `offen`; ist die
     Verschiebung nicht geklärt, am Sonntag `ja`, am Montag `offen`, am Dienstag `nein`. -/
