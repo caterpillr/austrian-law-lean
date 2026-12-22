@@ -1,3 +1,5 @@
+import AustrianLawLean.Grundlagen.Datum
+
 /-!
 # Katastrophenfonds: Entgeltfortzahlung für ehrenamtliche Einsatzkräfte (§ 3 Z 3 lit b KatFG 1996)
 
@@ -28,9 +30,9 @@ des Landes an den Dienstgeber.
 
 ## Lesarten
 
-* **Lesart 1 („insgesamt mehr als 100 Personen“):** Das Modell zählt die Personen über den ganzen durchgehenden Zeitraum zusammen, nicht gleichzeitig. Der Wortlaut sagt „insgesamt“; dass nicht gleichzeitig gemeint ist, ist eine Lesart.
+* **Lesart 1 („insgesamt mehr als 100 Personen“):** Das Modell zählt die Personen über den ganzen durchgehenden Zeitraum zusammen, nicht gleichzeitig. Der Wortlaut sagt „insgesamt“; dass nicht gleichzeitig gemeint ist, ist eine Lesart (`lesart_insgesamt_unterscheidet`, `gleichzeitig_impliziert_insgesamt`).
 * **Lesart 2 (Pauschale nur bei acht Stunden):** Der Wortlaut nennt die Pauschale „pro im Einsatz befindlichen Dienstnehmer und Tag“ im Anschluss an Dienstnehmer, die „zumindest acht Stunden durchgehend eingesetzt waren“. Das Modell zahlt
-  die Pauschale nur für einen Einsatztag, an dem die acht Stunden erreicht sind (`zuschussfaehig`); dass dieselbe Voraussetzung auch für die Pauschale je Tag gilt, ist eine Lesart.
+  die Pauschale nur für einen Einsatztag, an dem die acht Stunden erreicht sind (`zuschussfaehig`); dass dieselbe Voraussetzung auch für die Pauschale je Tag gilt, ist eine Lesart (`lesart_eigene_dauer_unterscheidet`).
 * **Lesart 3 (Fonds als Grenze nicht Anspruch):** Dass die Fondsmittel „pauschal 200 Euro“ betragen, sagt nach dem Modell nur, was das Land vom Fonds erhält; ob der Dienstgeber 200 Euro oder mehr bekommt, regelt das Gesetz nicht.
 
 ## Befunde
@@ -43,7 +45,8 @@ des Landes an den Dienstgeber.
 ## Nicht modelliert
 
 * Die Abgeltung des Landes an den Dienstgeber (Höhe, Antrag, Frist), die Regeln der Länder über anerkannte Einsatzorganisationen, die Evaluierung nach § 7 Abs 2i und die Frage, was ein Bergrettungseinsatz ist.
-* Die Anwendung nur auf Schadensereignisse ab 1. September 2019 (§ 7 Abs 2i): Das Datum ist hier keine Eingabe.
+* Die Fassung vor dem 1. September 2019 (§ 7 Abs 2i): `zuschussfaehigAm` gibt für frühere Schadensereignisse `none`;
+  `zuschussfaehig` und `zuschussCent` setzen ein Ereignis ab diesem Tag voraus.
 * Teilzeiten unter acht Stunden und Unterbrechungen: „durchgehend“ ist eine Eingabe, die der Aufrufer festlegt.
 
 Keine Rechtsauskunft. Siehe README.
@@ -52,6 +55,8 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: § 3 Z 3 lit b KatFG 1996 | `zuschuss_append`, `grenze_acht_stunden`, `oeffentlicher_dienstgeber_kein_zuschuss`
 
 namespace AustrianLawLean.KatFG.Einsatzkraefte
+
+open AustrianLawLean.Grundlagen
 
 /-- Die Art des Einsatzes nach § 3 Z 3 lit b: Großschadensereignis, Bergrettungseinsatz oder ein anderer Einsatz. -/
 inductive Einsatzart where
@@ -159,5 +164,41 @@ theorem ohne_anerkennung_kein_zuschuss (t : Einsatztag) (h : t.anerkannteOrganis
 theorem beispiel_zuschuss :
     zuschussCent [beispielTag, beispielTag, { beispielTag with eigeneDauerMinuten := 420 },
       { art := .bergrettung, lage := ⟨0, 0⟩, eigeneDauerMinuten := 600, anerkannteOrganisation := true, dienstgeber := .privat }] = 60000 := by decide
+
+/-! ## Die Lesarten an Beispielen und § 7 Abs 2i -/
+
+/-- Gegenlesart zu Lesart 1: Es müssen mehr als 100 Personen **gleichzeitig** im Einsatz sein (`hoechstGleichzeitig`). -/
+def istGrossschadensereignisGleichzeitig (dauerMinuten hoechstGleichzeitig : Nat) : Bool :=
+  480 ≤ dauerMinuten && 100 < hoechstGleichzeitig
+
+/-- **Satz (Lesart 1 ist die weitere):** Da gleichzeitig nie mehr Personen im Einsatz sind als insgesamt, ist jedes
+    Großschadensereignis der Gegenlesart auch eines nach dem Modell. -/
+theorem gleichzeitig_impliziert_insgesamt (l : Schadenslage) (g : Nat) (hg : g ≤ l.personenInsgesamt)
+    (h : istGrossschadensereignisGleichzeitig l.dauerMinuten g = true) : istGrossschadensereignis l = true := by
+  simp only [istGrossschadensereignisGleichzeitig, istGrossschadensereignis, Bool.and_eq_true, decide_eq_true_eq] at *
+  omega
+
+/-- **Lesart 1, Unterschied am Beispiel:** 101 Personen insgesamt, nie mehr als 60 gleichzeitig. -/
+theorem lesart_insgesamt_unterscheidet :
+    istGrossschadensereignis ⟨480, 101⟩ = true ∧ istGrossschadensereignisGleichzeitig 480 60 = false := by decide
+
+/-- Gegenlesart zu Lesart 2: Die acht Stunden beschreiben nur den Anlass; die Pauschale gäbe es für jeden Einsatztag eines
+    anerkannten Dienstnehmers beim Ereignis, gleich wie lange er selbst im Einsatz war. -/
+def zuschussfaehigOhneEigeneDauer (t : Einsatztag) : Bool :=
+  zuschussfaehig { t with eigeneDauerMinuten := 480 }
+
+/-- **Lesart 2, Unterschied am Beispiel:** Bei 420 Minuten eigenem Einsatz zahlt das Modell nicht, die Gegenlesart schon. -/
+theorem lesart_eigene_dauer_unterscheidet :
+    zuschussfaehig { beispielTag with eigeneDauerMinuten := 420 } = false ∧
+    zuschussfaehigOhneEigeneDauer { beispielTag with eigeneDauerMinuten := 420 } = true := by decide
+
+/-- § 7 Abs 2i: Die geltende lit b ist erstmals auf Schadensereignisse ab 1. September 2019 anzuwenden. `none` für frühere
+    Ereignisse: die frühere Fassung ist nicht modelliert. -/
+def zuschussfaehigAm (ereignis : Datum) (t : Einsatztag) : Option Bool :=
+  if Datum.lt ereignis ⟨2019, 9, 1⟩ then none else some (zuschussfaehig t)
+
+/-- Grenze (§ 7 Abs 2i): am 31. 8. 2019 keine Aussage, ab dem 1. 9. 2019 wie `zuschussfaehig`. -/
+theorem abs2i_grenze :
+    zuschussfaehigAm ⟨2019, 8, 31⟩ beispielTag = none ∧ zuschussfaehigAm ⟨2019, 9, 1⟩ beispielTag = some true := by decide
 
 end AustrianLawLean.KatFG.Einsatzkraefte

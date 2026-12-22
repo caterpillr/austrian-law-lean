@@ -9,6 +9,8 @@ Journalistengesetz (JournG), StGBl. Nr. 88/1920, Gesetzesnummer 10008068. Fassun
 § 10 (`NOR12092362`), § 14 (`NOR12092366`). Die Stellen gelten in diesen Fassungen seit 1. 9. 1999 (§ 1), 1. 1. 1984 (§ 3)
 bzw. 29. 2. 1920 (§§ 4, 10, 14), laut den „ab“-Daten der RIS-Liste.
 
+Fassung: RIS, geltende Fassung am 22. Dezember 2026, Insolvenzordnung (IO), Gesetzesnummer 10001736: § 25 (`NOR40236896`).
+
 Zitate:
 * **§ 1 Abs 1 JournG:** „Die Vorschriften dieses Gesetzes gelten für alle mit der Verfassung des Textes oder mit der Zeichnung
   von Bildern betrauten Mitarbeiter einer Zeitungsunternehmung, die mit festen Bezügen angestellt sind und diese Tätigkeit nicht
@@ -23,6 +25,8 @@ Zitate:
   Einführung einer Pflegefreistellung, BGBl. Nr. 390.“
 * **§ 4 JournG:** „Die Kündigungsfrist muß mindestens drei Monate betragen und erhöht sich nach fünfjähriger ununterbrochener
   Dauer des Arbeitsverhältnisses mit jedem Jahre um einen Monat bis zum Höchstausmaß von einem Jahr.“
+* **§ 25 Abs 1 IO** (Insolvenzordnung, `NOR40236896`, Fassung am 22. Dezember 2026, aus Satz 2 Schlussteil): „vom Insolvenzverwalter unter Einhaltung der gesetzlichen, kollektivvertraglichen oder der zulässigerweise vereinbarten kürzeren
+  Kündigungsfrist unter Bedachtnahme auf die gesetzlichen Kündigungsbeschränkungen gelöst werden.“
 * **§ 10 JournG:** „Wird die Zeitungsunternehmung aufgelassen, so kann dem Redakteur nur unter Einhaltung einer Kündigungsfrist
   von mindestens sechs Monaten gekündigt werden, wenn nicht gemäß § 4 oder zufolge Vertrages eine längere Kündigungsfrist
   einzuhalten ist.“
@@ -72,7 +76,19 @@ Abgefragt bei der Justiz: `ris.py judikatur "JournG §1"` (11 Treffer, 10 gezeig
   Fachschriften und Werbeschriften keine Anwendung; **RS0111275** (OGH 9 ObA 229/98m): Es findet auf periodische Schriften Anwendung,
   die sich vorwiegend mit dem aktuellen Tagesgeschehen befassen. Beide gehören zur Tatsache `zeitungsunternehmung` (Aufrufer).
 
+Zu § 25 IO abgefragt am 22. Dezember 2026 (`ris.py judikatur "IO §25" --gericht Justiz`); zum JournG darunter keine Entscheidung gefunden.
+* **RS0120259** (OGH 8 ObS 16/04t u. a., `ECLI:AT:OGH0002:2005:RS0120259`): Auch der Austritt nach § 25 Abs 1 begründet einen Anspruch auf
+  Kündigungsentschädigung »unter Beachtung der vereinbarten längeren Kündigungsfrist«. Die längere Frist zählt also für den Anspruch des
+  Arbeitnehmers beim Austritt, den das Modell nicht rechnet; sie ist nicht die Frist, die der Verwalter nach `fristInsolvenzverwalter`
+  einhalten muss (**Anwendung** des Wortlauts).
+
 ## Befunde
+
+* **Der Insolvenzverwalter ist an eine längere vereinbarte Frist nicht gebunden** (`laengere_vereinbarung_bindet_verwalter_nicht`,
+  `insolvenzverwalter_beispiel`, nach der Lesart aus „vereinbarten kürzeren“ in § 25 Abs 1 IO): Bei drei Dienstjahren und sechs
+  vereinbarten Monaten sind es für ihn drei.
+* **Von der Zählung des § 4 hängt die Frist genau zwischen dem fünften und dem vierzehnten vollendeten Jahr ab**
+  (`feststehend_none_gdw`).
 
 * **Die gesetzliche Kündigungsfrist des § 4 wächst (nach der Lesart des Modells) um höchstens einen Monat pro Dienstjahr und ist nie kürzer als drei, nie länger als
   zwölf Monate** (eine längere Vereinbarung bleibt möglich, `massgeblicheFrist`; die Zählung ist eine Lesart, siehe oben)
@@ -93,7 +109,9 @@ Abgefragt bei der Justiz: `ris.py judikatur "JournG §1"` (11 Treffer, 10 gezeig
 * Der Kündigungstermin: § 4 JournG nennt keinen; nach RS0112496 gilt bei Auflassung § 20 Abs 2 AngG (Termin zum Quartal oder
   Monatsletzten); er ist nicht Gegenstand dieses Pakets. Auch Beginn und Ende der Frist werden nicht berechnet.
 * Der Bezug der Redakteure während der Kündigungsfrist und der Verweis des § 3 auf das Urlaubsrecht von 1976 (dazu `UrlG`).
-* Die Kündigung im Konkurs: Sonderregeln der Insolvenzordnung (etwa die Sonderkündigung durch den Masseverwalter nach § 25 IO) sind nicht nachgelesen und nicht modelliert; RS0063083 sagt nur, dass die Konkurseröffnung keine Auflassung im Sinn des § 10 ist.
+* Von § 25 IO ist nur die Frist des Verwalters modelliert (`fristInsolvenzverwalter`), nicht die Zeiträume der Z 1 bis 3, der Austritt, die
+  Abs 1a bis 4 und der Schadenersatz; `fristNachAnlass` rechnet die Fristen außerhalb dieses Sonderrechts. RS0063083 sagt nur, dass die
+  Konkurseröffnung keine Auflassung im Sinn des § 10 ist.
 * Die Wertung, wann eine Tätigkeit bloß Nebenbeschäftigung ist, wann eine Unternehmung eine Zeitungsunternehmung ist, und die
   Auslegung von „sinngemäß“ in Abs 2.
 * § 2 JournG (schriftliche Bescheinigung des Arbeitsvertrags, Inhalt Z 1 bis 5) und § 15 (Anwendung auf Altverträge).
@@ -103,7 +121,7 @@ Abgefragt bei der Justiz: `ris.py judikatur "JournG §1"` (11 Treffer, 10 gezeig
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 3, 4, 10, 14 JournG, OGH RS0063083, RS0112496 | `kuendigungsfrist_grenzen`, `kuendigungsfrist_monoton`, `urlaub_grenze_zehn_jahre`, `konkurs_keine_auflassung`
+-- Modultabelle: §§ 1, 3, 4, 10, 14 JournG, § 25 Abs 1 IO, OGH RS0063083, RS0112496 | `kuendigungsfrist_grenzen`, `kuendigungsfrist_monoton`, `urlaub_grenze_zehn_jahre`, `konkurs_keine_auflassung`, `laengere_vereinbarung_bindet_verwalter_nicht`
 
 namespace AustrianLawLean.JournG.Kuendigung
 
@@ -247,6 +265,27 @@ theorem lesarten_hoechstens_ein_monat (j : Nat) :
     kuendigungsfristMonateSpaet j ≤ kuendigungsfristMonate j ∧ kuendigungsfristMonate j ≤ kuendigungsfristMonateSpaet j + 1 := by
   unfold kuendigungsfristMonate kuendigungsfristMonateSpaet; split <;> split <;> omega
 
+/-- § 4: Die Frist in Monaten, soweit sie von der Zählung nicht abhängt: `some`, wenn beide Zählungen gleich ausgehen, sonst `none`
+    (der Wortlaut entscheidet die Zählung nicht). -/
+def kuendigungsfristFeststehend (jahre : Nat) : Option Nat :=
+  if kuendigungsfristMonate jahre = kuendigungsfristMonateSpaet jahre then some (kuendigungsfristMonate jahre) else none
+
+/-- **Satz (wann die Zählung entscheidet):** Die Frist steht genau dann nicht fest, wenn mindestens fünf und weniger als vierzehn Jahre
+    vollendet sind. -/
+theorem feststehend_none_gdw (j : Nat) : kuendigungsfristFeststehend j = none ↔ 5 ≤ j ∧ j < 14 := by
+  unfold kuendigungsfristFeststehend
+  have h : kuendigungsfristMonate j = kuendigungsfristMonateSpaet j ↔ ¬ (5 ≤ j ∧ j < 14) := by
+    unfold kuendigungsfristMonate kuendigungsfristMonateSpaet; split <;> split <;> omega
+  by_cases e : kuendigungsfristMonate j = kuendigungsfristMonateSpaet j
+  · simp [e, h.1 e]
+  · have : 5 ≤ j ∧ j < 14 := Decidable.byContradiction fun n => e (h.2 n)
+    simp [e, this]
+
+/-- An den Rändern: nach vier Jahren drei Monate, nach fünf und dreizehn Jahren nicht feststehend, nach vierzehn zwölf. -/
+theorem feststehend_beispiele :
+    kuendigungsfristFeststehend 4 = some 3 ∧ kuendigungsfristFeststehend 5 = none ∧ kuendigungsfristFeststehend 13 = none ∧
+    kuendigungsfristFeststehend 14 = some 12 := by decide
+
 /-! ## § 10 und § 14: Auflassung und Unabdingbarkeit -/
 
 /-- § 14 JournG (Günstigkeit, **Lesart**; das Modell unterscheidet nicht, wer kündigt: es gibt die Frist des Arbeitgebers
@@ -296,7 +335,7 @@ inductive Anlass where
   deriving DecidableEq, Repr
 
 /-- Kündigungsfrist des Arbeitgebers in Monaten: bei `auflassung` § 10, sonst § 4 samt Vereinbarung (§ 14). Bei `konkurseroeffnung` rechnet das Modell nur, dass § 10 nicht gilt (RS0063083);
-    ob für die Kündigung im Konkurs Sonderregeln gelten (etwa § 25 IO, nicht nachgelesen), ist nicht modelliert. -/
+    für die Lösung durch den Insolvenzverwalter nach § 25 Abs 1 IO siehe `fristInsolvenzverwalter`. -/
 def fristNachAnlass (a : Anlass) (vereinbart jahre : Nat) : Nat :=
   match a with
   | .auflassung => kuendigungsfristAuflassung vereinbart jahre
@@ -308,6 +347,45 @@ def fristNachAnlass (a : Anlass) (vereinbart jahre : Nat) : Nat :=
     nicht die Mindestfrist des § 10 (bei Auflassung sechs Monate). Der Satz sagt nichts über Sonderregeln des Insolvenzrechts. -/
 theorem konkurs_keine_auflassung :
     fristNachAnlass .konkurseroeffnung 0 3 = 3 ∧ fristNachAnlass .auflassung 0 3 = 6 := by decide
+
+/-! ## Kündigung durch den Insolvenzverwalter (§ 25 Abs 1 IO) -/
+
+/-- § 25 Abs 1 IO: Kündigungsfrist in Monaten, die der Insolvenzverwalter einzuhalten hat, wenn er ein angetretenes Arbeitsverhältnis
+    in einem der Zeiträume der Z 1 bis 3 löst: „unter Einhaltung der gesetzlichen, kollektivvertraglichen oder der zulässigerweise
+    vereinbarten kürzeren Kündigungsfrist“. Gesetzlich ist die Frist des § 4 JournG (Zählung wie `kuendigungsfristMonate`), eine längere
+    kollektivvertragliche geht vor; eine vereinbarte Frist zählt nur, wenn sie kürzer ist, und nie unter der gesetzlichen (§ 14 JournG).
+    Eine **längere** vereinbarte Frist bindet den Verwalter nicht (**Lesart** aus „kürzeren“). Ob der Fall unter § 25 Abs 1 IO fällt
+    (angetreten, Zeitraum), stellt der Aufrufer fest. -/
+def fristInsolvenzverwalter (kollektiv vereinbart : Option Nat) (jahre : Nat) : Nat :=
+  let gesetzlich := kuendigungsfristMonate jahre
+  let basis := max gesetzlich (kollektiv.getD 0)
+  match vereinbart with
+  | none => basis
+  | some v => if v < basis then max v gesetzlich else basis
+
+/-- **Satz:** Die Frist des Verwalters liegt nie unter der gesetzlichen und nie über der längeren von gesetzlicher und
+    kollektivvertraglicher. -/
+theorem insolvenzverwalter_grenzen (k v : Option Nat) (j : Nat) :
+    kuendigungsfristMonate j ≤ fristInsolvenzverwalter k v j ∧
+    fristInsolvenzverwalter k v j ≤ max (kuendigungsfristMonate j) (k.getD 0) := by
+  unfold fristInsolvenzverwalter
+  cases v with
+  | none => dsimp only; omega
+  | some v => dsimp only; split <;> omega
+
+/-- **Satz (längere Vereinbarung wirkt nicht):** Ohne Kollektivvertrag hat der Verwalter bei jeder Vereinbarung, die nicht kürzer als die
+    gesetzliche Frist ist, genau die gesetzliche Frist einzuhalten. -/
+theorem laengere_vereinbarung_bindet_verwalter_nicht (v j : Nat) (h : kuendigungsfristMonate j ≤ v) :
+    fristInsolvenzverwalter none (some v) j = kuendigungsfristMonate j := by
+  unfold fristInsolvenzverwalter
+  have : ¬ v < kuendigungsfristMonate j := by omega
+  simp [this]
+
+/-- Beispiel: drei Dienstjahre, sechs Monate vereinbart: außerhalb des § 25 Abs 1 IO sechs Monate, für den Verwalter drei; mit vier Monaten
+    im Kollektivvertrag vier. -/
+theorem insolvenzverwalter_beispiel :
+    fristNachAnlass .sonstiger 6 3 = 6 ∧ fristInsolvenzverwalter none (some 6) 3 = 3 ∧
+    fristInsolvenzverwalter (some 4) (some 6) 3 = 4 := by decide
 
 /-- Die Frist bei Konkurseröffnung ist nie länger als bei Auflassung (für alle Eingaben). -/
 theorem konkurs_hoechstens_auflassung (v j : Nat) :

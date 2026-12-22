@@ -257,13 +257,16 @@ theorem einspruch_vor_ende_rechtzeitig (w : Wertung) (zustellung erhoben : Datum
 /-! ## Gründe des Einspruchs (§ 14 Abs 1, § 20 Abs 1) -/
 
 /-- § 14 Abs 1 Satz 1: Ein Buchberechtigter kann gegen die lastenfreie Abschreibung Einspruch erheben, wenn er behauptet, dass eine der
-    Voraussetzungen des § 13 Abs 4 nicht gegeben ist, **und** er der lastenfreien Abschreibung nicht zugestimmt hat. -/
-def einspruch14Statthaft (behauptetFehlen zugestimmt : Bool) : Bool := behauptetFehlen && !zugestimmt
+    Voraussetzungen des § 13 Abs 4 nicht gegeben ist, **und** er der lastenfreien Abschreibung nicht zugestimmt hat. Die Behauptung ist
+    Tatsache; ob eine Zustimmung vorliegt, ist eine `Wertung` (eine Erklärung kann auszulegen sein). -/
+def einspruch14Statthaft (behauptetFehlen : Bool) (zugestimmt : Wertung) : Wertung :=
+  Wertung.und (Wertung.ofBool behauptetFehlen) (Wertung.nicht zugestimmt)
 
-/-- § 14 Abs 1 Satz 1: Alle vier Ausgänge. Ohne Behauptung oder nach Zustimmung ist der Einspruch nicht statthaft. -/
+/-- § 14 Abs 1 Satz 1: Alle Ausgänge. Ohne Behauptung oder nach Zustimmung ist der Einspruch nicht statthaft; ist die Zustimmung strittig,
+    bleibt es offen. -/
 theorem einspruch14_ausgaenge :
-    einspruch14Statthaft true false = true ∧ einspruch14Statthaft true true = false ∧
-    einspruch14Statthaft false false = false ∧ einspruch14Statthaft false true = false := by decide
+    einspruch14Statthaft true .nein = .ja ∧ einspruch14Statthaft true .ja = .nein ∧ einspruch14Statthaft true .offen = .offen ∧
+    einspruch14Statthaft false .nein = .nein ∧ einspruch14Statthaft false .offen = .nein := by decide
 
 /-- Ein behaupteter Grund eines Einspruchs nach § 20 Abs 1 Satz 1. -/
 inductive Einspruchsgrund where
