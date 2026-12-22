@@ -14,8 +14,8 @@ Z 3 nicht ‚pro‘ wie bei Z 2 lit a) und **Z 4** (die Zuschläge der Stufen li
 Zählung zusammengerechnet, also 12, 21, 27, 30 …; nur für alleinerziehende Personen, nie für Paare). Die Gegenlesart zu Z 4 zeigt ein `example`
 bei `alleinerziehend_gegen_paar` (die zu Z 3 wird nicht gezeigt). Dass der Anteil ‚je Person‘ der Prozentsatz geteilt durch die Zahl der volljährigen
 leistungsberechtigten Personen ist, folgt aus § 12 Abs 4 Satz 1 (gleichmäßige Aufteilung der Summe nach Abs 2 Z 2; hier nur auf die Zahl der
-Erwachsenen bezogen, ohne die Frage, wer ‚leistungsberechtigt‘ ist). Die Deckelung nach § 13 Abs 1 (175 v. H. des Richtsatzes je
-Haushaltsgemeinschaft für die volljährigen Personen) ist nicht modelliert; bei drei und mehr Erwachsenen (185 v. H. und mehr) greift sie, soweit keine Ausnahme des § 13 gilt.
+Erwachsenen bezogen, ohne die Frage, wer ‚leistungsberechtigt‘ ist). Die Deckelung nach § 13 Abs 1 (`LKT40018062`, Stand 22. Dezember 2026: 175 v. H. des Richtsatzes je
+Haushaltsgemeinschaft für die Geldleistungen der volljährigen Personen) ist nicht modelliert; bei drei und mehr Erwachsenen (185 v. H. und mehr) greift sie, soweit keine Ausnahme des § 13 gilt.
 
 ## Rechtsprechung
 
@@ -47,7 +47,7 @@ Wie im Grundmodul (Richtsatz, Zuschläge Z 5 bis 7, Deckelung, Haushaltsgemeinsc
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 12 K-SHG 2021 (Allaussagen) | `pro_kopf_nicht_steigend`, `alleinerziehend_gegen_paar`, `summe_zerlegung`
+-- Modultabelle: § 12 K-SHG 2021 (Allaussagen) | `pro_kopf_nicht_steigend`, `alleinerziehend_gegen_paar`, `pro_kopf_ab_zwei_streng`
 
 namespace AustrianLawLean.KtnSHG.LebensunterhaltAllaussagen
 

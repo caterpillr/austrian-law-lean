@@ -316,7 +316,8 @@ theorem bekanntmachung_freier_tag :
     **Lesart:** Die vier Wochen (28 Tage ab dem Beginn einschließlich, also die Tage des Beginns bis zum 31. Dezember; anders als
     bei den Fristen mit Ereignis, bei denen der Tag des Ereignisses nicht mitzählt) sind im laufenden Kalenderjahr abzuschließen; der
     Wortlaut „spätestens vor Ablauf des laufenden Kalenderjahres mindestens vier Wochen lang“ lässt auch die Lesart zu, dass
-    nur der Beginn vor Jahresende liegen muss. „Spätestens“ nennt nur eine Obergrenze: Ein früherer Beginn (auch im Vorjahr) ist immer rechtzeitig.
+    nur der Beginn vor Jahresende liegen muss. „Spätestens“ nennt nur eine Obergrenze: Ein früherer Beginn (auch im Vorjahr) ist immer rechtzeitig (**Lesart:** eine Grenze nach unten wäre ein Umkehrschluss). Geprüft wird nur
+    der Beginn, nicht der Inhalt der Vorausschau (Angaben für das folgende Jahr).
     @key 10011324/p11a/abs3 -/
 def vorausschauRechtzeitig (jahr : Nat) (beginn : Datum) : Bool :=
   beginn.toTag + 27 ≤ (Datum.toTag ⟨jahr, 12, 31⟩)

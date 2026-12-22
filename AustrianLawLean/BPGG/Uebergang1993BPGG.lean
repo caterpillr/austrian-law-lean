@@ -54,7 +54,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 38 (11 Tr
 * § 38, OGH **RS0061704** (`ECLI:AT:OGH0002:1995:RS0061704`, 10ObS93/95; 10ObS2418/96b; 10ObS453/97h; 10ObS165/16m; 2017-01-24): »Aus den Übergangsbestimmungen der §§ 38 Abs 1 und 39 Abs 1 BPGG ergibt sich, dass den davon betroffenen Personen ab 1.7.1993 anstelle des als rechtskräftig eingestellt geltenden Hilflosenzuschusses ein Pflegegeld in Höhe der Stufe 2 als rechtskräftig zuerkannt gilt.«
   * Einordnung: Aus § 38 Abs 1 und § 39 Abs 1 folgt: Ab 1. Juli 1993 gilt anstelle des als eingestellt geltenden Hilflosenzuschusses die Stufe 2 als zuerkannt. Das Modell folgt dem (`bisherigeLeistungEingestellt` ab 1. Juli 1993, `ueberleitung`).
 * § 38, OGH **RS0061577** (`ECLI:AT:OGH0002:1995:RS0061577`, 10ObS93/95; 10ObS2418/96b; 1996-11-26): »Bei Gewährung eines Pflegegeldes nach § 38 Abs 1 BPGG bedarf es aus Gründen der Verwaltungsentlastung und Raschheit grundsätzlich keiner Prüfung des konkreten Einzelfalles.«
-  * Einordnung: Keine Prüfung des konkreten Einzelfalls bei der Gewährung nach § 38 Abs 1. Das Modell hat dafür keinen Parameter zum Pflegebedarf (`ueberleitung` fragt nur Rechtsgrundlage, Rechtskraft und Personenkreis).
+  * Einordnung: Keine Prüfung des konkreten Einzelfalls bei der Gewährung nach § 38 Abs 1. Das Modell hat dafür keinen Parameter zum Pflegebedarf (`ueberleitung` fragt nur Rechtsgrundlage, Rechtskraft, Personenkreis und Anhängigkeit am 1. Juli 1993).
 * § 38, OGH **RS0061700** (`ECLI:AT:OGH0002:1995:RS0061700`, 10ObS93/95; 10ObS2418/96b; 1996-11-26): »Für die Überleitung rechtskräftiger Leistungstitel gemäß § 38 Abs 1 BPGG ist kein Bescheid erforderlich.«
   * Einordnung: Für die Überleitung ist kein Bescheid erforderlich. `ueberleitung` hat deshalb keinen Bescheid-Parameter.
 * § 38, OGH **RS0106706** (`ECLI:AT:OGH0002:1996:RS0106706`, 10ObS2351/96z; 1996-10-22): »Es besteht keine Norm, die pflegebezogene Leistungen nach Landesrecht auf Bundespflegegeld überleitet. (Hier: Der Kläger bezog zum maßgeblichen Stichtag 30.6.1993 eine Erwerbsunfähigkeitspension nach dem BSVG und eine Blindenbeihilfe nach dem Salzburger BlindenbeihilfenG 1966).«
@@ -82,7 +82,7 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung festgestellt (für �
 
 ## Befunde
 
-* **Überleitung zur Stufe 2 mit beidseitigen Grenzen (`ueberleitung_stufe2`, `ueberleitung_grenzen`):** Die Zuerkennung muss am 30. Juni 1993 rechtskräftig gewesen sein; eine Rechtskraft am 1. Juli 1993 erfasst § 38 Abs 1 nicht. Ausschließlich landesgesetzliche Leistungen sind nicht erfasst (RS0106706, RS0106367).
+* **Überleitung zur Stufe 2 mit beidseitigen Grenzen (`ueberleitung_stufe2`, `ueberleitung_grenzen`):** Für § 38 Abs 1 Satz 1 muss die Zuerkennung am 30. Juni 1993 rechtskräftig gewesen sein. Über § 43 Abs 2 Satz 1 („gelten sinngemäß“, **Lesart**) erfasst das Modell auch eine später rechtskräftige Zuerkennung in einem am 1. Juli 1993 anhängigen Verfahren; bei Rechtskraft am 1. Juli 1993 oder unbekannter Anhängigkeit bleibt es offen, ein erst danach eingeleitetes Verfahren ist nicht erfasst. Ausschließlich landesgesetzliche Leistungen sind nicht erfasst (RS0106706, RS0106367).
 * **Fiktion nur bei erfolgter Überleitung (`gilt_als_zuerkannt`):** Stufe 2 gilt nur dann als zuerkannt, wenn die Überleitung erfolgt ist; bei ‚nicht erfasst‘ und bei offenem Personenkreis folgt daraus nichts.
 * **Anrechnung nach § 39 Abs 2 nie über dem Pflegegeld (`anrechnung_summe`):** Der angerechnete Betrag ist höchstens das Pflegegeld, und Rest plus angerechneter Betrag ergibt das Pflegegeld. Für Zeiträume bis 30. Juni 1993 wird nichts angerechnet (`anrechnung_beispiele`). Was bei einer höheren Auszahlung als dem Pflegegeld mit dem Überschuss geschieht, sagt § 39 Abs 2 nicht.
 * **Erhöhungsantrag (`erhoehung_grenzen`):** Der 31. Dezember 1993 ist noch erfasst, der 1. Jänner 1994 nicht; der Beginn liegt nie vor dem 1. Juli 1993.
@@ -96,6 +96,7 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung festgestellt (für �
 * **Antragsfristen (`antragRechtzeitig`):** Die Stichtage der §§ 38 bis 43 (30. Juni 1994, 31. Dezember 1993) fallen auf Werktage; der Baustein für Anträge mit Fristverschiebung (§ 33 Abs 2 AVG, ASVG-Zweig offen, § 24 BPGG) wird von den Modulen zu §§ 48c und 48g verwendet.
 
 * **Rechtskraft am Stichtag (§ 43 Abs 1 und 2):** ‚Am 1. Juli 1993 noch nicht rechtskräftig abgeschlossen‘ lässt offen, ob ein Verfahren, das am 1. Juli selbst rechtskräftig wird, noch erfasst ist. Das Modell entscheidet nicht und liefert `offen` (`rechtskraft_am_stichtag_offen`).
+* **‚Sinngemäß‘ (§ 43 Abs 2 Satz 1):** Das Modell liest, dass in einem am 1. Juli 1993 anhängigen Verfahren eine danach rechtskräftige Zuerkennung bei bejahtem Personenkreis mit Wirkung vom 1. Juli 1993 in die Stufe 2 übergeleitet wird. Der Wortlaut sagt nicht, wie § 38 Abs 1 Satz 1 sinngemäß anzuwenden ist; § 38 Abs 2 ist nicht modelliert. Die Anhängigkeit am 1. Juli 1993 ist Eingabe.
 * **‚Mit 30. Juni 1993 eingestellt‘ (§ 39 Abs 1):** Das Modell liest, dass die Leistung am 30. Juni noch besteht und ab 1. Juli als eingestellt gilt. Der Wortlaut sagt ‚mit 30. Juni‘, § 38 Abs 1 sagt ‚zum 30. Juni 1993 rechtskräftig zuerkannt‘, und RS0061704 spricht von einem Pflegegeld ‚ab 1.7.1993‘ anstelle der eingestellten Leistung.
 * **‚kann ... geleistet werden‘ (§ 40 Abs 1):** Das Modell bestimmt nur den frühestmöglichen Beginn und lässt offen, ob damit ein Ermessen eingeräumt ist; das Ergebnis `Beginn.ab` ist kein Anspruch.
 * **Überschuss bei der Anrechnung (§ 39 Abs 2):** Der Satz nennt keine Obergrenze; das Modell deckelt die Anrechnung mit dem Pflegegeld (kein negatives Pflegegeld) und sagt nichts zum Überschuss.
@@ -111,6 +112,7 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung festgestellt (für �
 `tools/mutiere.py` (16. Dezember 2026, dieses Modul, ein gemeinsamer Lauf nach der Überarbeitung): 129 Mutanten, 114 gültig, 112 getötet, 2 überlebt, 15 ungültig (Fehler in einer Definition).
 * Sätze ohne brechenden Mutanten: keine (0 von 21). Definitionen ohne Killer: keine. Definition ohne gültigen Mutanten: `ohneNeueUntersuchung` (Umweg über eine Wertung, jeder Mutant ist ein Typfehler). Nicht mutiert (`--ohne`): `beispielKalender` (Kalender für die Beispiele).
 * Überlebende (beide gleichwertig): `spaeter` mit `≤` statt `<` liefert bei gleichen Tagen denselben Tag; die Vertauschung der Argumente von `spaeter` in `hoeheresPflegegeldAb` ändert nichts, weil `spaeter` symmetrisch ist.
+* Nachlauf am 22. Dezember 2026 nur für die geänderten Definitionen `ueberleitung`, `stufe2Nach`, `offenWenn` (gegen die Sätze dieses Moduls): 16 Mutanten, 12 gültig, 12 getötet, 0 überlebt, 4 ungültig. Die Zahlen oben gelten für den Stand davor.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -237,32 +239,53 @@ structure Altleistung where
   rechtskraeftigAm : Datum
   /-- Ob die Person zum anspruchsberechtigten Personenkreis des § 3 zählt (Wertung). -/
   zaehltZumPersonenkreis : Wertung
+  /-- Ob das Verfahren über die Zuerkennung am 1. Juli 1993 schon anhängig war; `none`: unbekannt. Nur bei Rechtskraft nach dem 1. Juli 1993 von Bedeutung (§ 43 Abs 2 Satz 1). -/
+  anhaengigAm1Juli : Option Bool
   deriving DecidableEq, Repr
 
 /-- Das Ergebnis der Überleitung. -/
 inductive Ueberleitung where
   /-- Pflegegeld in Höhe der Stufe 2, von Amts wegen, ab diesem Tag. -/
   | stufe2Ab (tag : Datum)
-  /-- Von § 38 Abs 1 nicht erfasst (Landesrecht, Rechtskraft erst nach dem 30. Juni 1993); was dann gilt, regelt die Norm nicht. -/
+  /-- Von § 38 Abs 1 nicht erfasst, auch nicht sinngemäß (Landesrecht, Personenkreis verneint, Verfahren am 1. Juli 1993 nicht anhängig); was dann gilt, regeln diese Normen nicht. -/
   | nichtErfasst
-  /-- Hängt vom Personenkreis ab (Wertung offen). -/
+  /-- Hängt vom Personenkreis, von der Anhängigkeit am 1. Juli 1993 oder von der Lesart zur Rechtskraft am 1. Juli 1993 ab. -/
   | offen
   deriving DecidableEq, Repr
 
-/-- **§ 38 Abs 1 Satz 1:** Wem zum 30. Juni 1993 eine bisherige pflegebezogene Leistung nach den Normen des § 3 rechtskräftig zuerkannt ist und wer zum Personenkreis
-des § 3 zählt, dem ist von Amts wegen mit Wirkung vom 1. Juli 1993 Pflegegeld in Höhe der Stufe 2 zu gewähren. Ausschließlich landesgesetzliche Leistungen sind nicht
-erfasst (RS0106706, RS0106367); eine erst nach dem 30. Juni 1993 rechtskräftige Zuerkennung erfasst Satz 1 ebenso nicht (die sinngemäße Geltung
-in am 1. Juli 1993 offenen Verfahren nach § 43 Abs 2 Satz 1 zweiter Halbsatz bildet die Funktion nicht ab). Ein Bescheid ist nicht erforderlich (RS0061700), die
-Überleitung hat darum keinen Bescheid-Parameter.
+/-- Die Rechtsfolge des § 38 Abs 1 Satz 1 nach dem Personenkreis: bejaht Stufe 2 mit Wirkung vom 1. Juli 1993, verneint nicht erfasst, offen offen.
 @key p38/abs1/satz1 -/
+def stufe2Nach (personenkreis : Wertung) : Ueberleitung :=
+  match personenkreis with
+  | .ja => .stufe2Ab beginnNeuesRecht
+  | .nein => .nichtErfasst
+  | .offen => .offen
+
+/-- Die Lesart ist offen, außer der Personenkreis ist schon verneint. -/
+def offenWenn (personenkreis : Wertung) : Ueberleitung :=
+  match personenkreis with
+  | .nein => .nichtErfasst
+  | .ja => .offen
+  | .offen => .offen
+
+/-- **§ 38 Abs 1 Satz 1 und § 43 Abs 2 Satz 1:** Wem zum 30. Juni 1993 eine bisherige pflegebezogene Leistung nach den Normen des § 3 rechtskräftig zuerkannt ist und wer zum
+Personenkreis des § 3 zählt, dem ist von Amts wegen mit Wirkung vom 1. Juli 1993 Pflegegeld in Höhe der Stufe 2 zu gewähren. In am 1. Juli 1993 noch nicht rechtskräftig
+abgeschlossenen Verfahren gilt § 38 Abs 1 erster Satz „sinngemäß“ (§ 43 Abs 2 Satz 1). **Lesart:** Wird die Zuerkennung in einem am 1. Juli 1993 anhängigen Verfahren erst
+danach rechtskräftig, folgt bei bejahtem Personenkreis ebenfalls die Stufe 2 mit Wirkung vom 1. Juli 1993; war das Verfahren an diesem Tag nicht anhängig (erst danach
+eingeleitet), ist die Leistung nicht erfasst. Fällt die Rechtskraft auf den 1. Juli 1993 selbst oder ist die Anhängigkeit unbekannt, bleibt es ‚offen‘ (sofern der Personenkreis
+nicht verneint ist). Ausschließlich landesgesetzliche Leistungen sind nicht erfasst (RS0106706, RS0106367). § 38 Abs 2 (Zusammentreffen) ist nicht modelliert. Ein Bescheid
+ist nicht erforderlich (RS0061700), die Überleitung hat darum keinen Bescheid-Parameter.
+@key p38/abs1/satz1
+@key p43/abs2/satz1 -/
 def ueberleitung (l : Altleistung) : Ueberleitung :=
   if l.grundlage = .ausschliesslichLandesrecht then .nichtErfasst
-  else if Datum.lt letzterTagAltesRecht l.rechtskraeftigAm then .nichtErfasst
   else
-    match l.zaehltZumPersonenkreis with
-    | .ja => .stufe2Ab beginnNeuesRecht
-    | .nein => .nichtErfasst
-    | .offen => .offen
+    match verfahrensstand beginnNeuesRecht (some l.rechtskraeftigAm), l.anhaengigAm1Juli with
+    | .abgeschlossenVorStichtag, _ => stufe2Nach l.zaehltZumPersonenkreis
+    | .amStichtagOffen, _ => offenWenn l.zaehltZumPersonenkreis
+    | .nichtAbgeschlossen, some true => stufe2Nach l.zaehltZumPersonenkreis
+    | .nichtAbgeschlossen, some false => .nichtErfasst
+    | .nichtAbgeschlossen, none => offenWenn l.zaehltZumPersonenkreis
 
 /-- **§ 38 Abs 1 Satz 2:** Den Personen gilt ein Pflegegeld der Stufe 2 als rechtskräftig zuerkannt (Fiktion; RS0061678, RS0061704: an die Stelle des als eingestellt
 geltenden Hilflosenzuschusses tritt ab 1. Juli 1993 die Stufe 2).
@@ -415,17 +438,29 @@ theorem verfahrensrecht_grenzen :
     verfahrensrecht (some ⟨1993, 7, 1⟩) (some ⟨1993, 6, 1⟩) = .offen ∧
     verfahrensrecht none none = .bpgg ∧ verfahrensrecht (some ⟨1993, 7, 1⟩) none = .offen := by decide
 
-/-- § 38 Abs 1: Überleitung zur Stufe 2 mit Wirkung vom 1. Juli 1993. -/
+/-- § 38 Abs 1: Überleitung zur Stufe 2 mit Wirkung vom 1. Juli 1993 bei Rechtskraft bis 30. Juni 1993; die Anhängigkeit ist dann ohne Bedeutung. -/
 theorem ueberleitung_stufe2 :
-    ueberleitung ⟨.normenDesParagraph3, ⟨1993, 6, 30⟩, .ja⟩ = .stufe2Ab beginnNeuesRecht ∧
-    ueberleitung ⟨.normenDesParagraph3, ⟨1990, 1, 1⟩, .ja⟩ = .stufe2Ab beginnNeuesRecht := by decide
+    ueberleitung ⟨.normenDesParagraph3, ⟨1993, 6, 30⟩, .ja, some false⟩ = .stufe2Ab beginnNeuesRecht ∧
+    ueberleitung ⟨.normenDesParagraph3, ⟨1990, 1, 1⟩, .ja, none⟩ = .stufe2Ab beginnNeuesRecht := by decide
 
-/-- § 38 Abs 1 Satz 1, Grenzfälle: Rechtskraft einen Tag nach dem Stichtag, ausschließlich Landesrecht (RS0106706, RS0106367), Personenkreis verneint oder offen. -/
+/-- § 38 Abs 1 Satz 1, Grenzfälle: ausschließlich Landesrecht (RS0106706, RS0106367), Personenkreis verneint oder offen. -/
 theorem ueberleitung_grenzen :
-    ueberleitung ⟨.normenDesParagraph3, ⟨1993, 7, 1⟩, .ja⟩ = .nichtErfasst ∧
-    ueberleitung ⟨.ausschliesslichLandesrecht, ⟨1993, 6, 30⟩, .ja⟩ = .nichtErfasst ∧
-    ueberleitung ⟨.normenDesParagraph3, ⟨1993, 6, 30⟩, .nein⟩ = .nichtErfasst ∧
-    ueberleitung ⟨.normenDesParagraph3, ⟨1993, 6, 30⟩, .offen⟩ = .offen := by decide
+    ueberleitung ⟨.ausschliesslichLandesrecht, ⟨1993, 6, 30⟩, .ja, some true⟩ = .nichtErfasst ∧
+    ueberleitung ⟨.normenDesParagraph3, ⟨1993, 6, 30⟩, .nein, some true⟩ = .nichtErfasst ∧
+    ueberleitung ⟨.normenDesParagraph3, ⟨1993, 6, 30⟩, .offen, some false⟩ = .offen := by decide
+
+/-- § 43 Abs 2 Satz 1 (Lesart): Rechtskraft am 1. Juli 1993 selbst ist offen; danach entscheidet die Anhängigkeit am 1. Juli 1993 (anhängig: Stufe 2, nicht anhängig: nicht erfasst,
+unbekannt: offen); ein verneinter Personenkreis und Landesrecht bleiben nicht erfasst. -/
+theorem ueberleitung_spaet_grenzen :
+    ueberleitung ⟨.normenDesParagraph3, ⟨1993, 7, 1⟩, .ja, some true⟩ = .offen ∧
+    ueberleitung ⟨.normenDesParagraph3, ⟨1993, 7, 1⟩, .ja, some false⟩ = .offen ∧
+    ueberleitung ⟨.normenDesParagraph3, ⟨1993, 7, 1⟩, .nein, some true⟩ = .nichtErfasst ∧
+    ueberleitung ⟨.normenDesParagraph3, ⟨1993, 7, 2⟩, .ja, some true⟩ = .stufe2Ab beginnNeuesRecht ∧
+    ueberleitung ⟨.normenDesParagraph3, ⟨1993, 7, 2⟩, .ja, some false⟩ = .nichtErfasst ∧
+    ueberleitung ⟨.normenDesParagraph3, ⟨1993, 7, 2⟩, .ja, none⟩ = .offen ∧
+    ueberleitung ⟨.normenDesParagraph3, ⟨1993, 7, 2⟩, .nein, none⟩ = .nichtErfasst ∧
+    ueberleitung ⟨.normenDesParagraph3, ⟨1993, 7, 2⟩, .offen, some true⟩ = .offen ∧
+    ueberleitung ⟨.ausschliesslichLandesrecht, ⟨1993, 7, 2⟩, .ja, some true⟩ = .nichtErfasst := by decide
 
 /-- § 38 Abs 1 Satz 2: Nur bei erfolgter Überleitung gilt Stufe 2 als zuerkannt; bei ‚nicht erfasst‘ und ‚offen‘ gilt nichts als zuerkannt. -/
 theorem gilt_als_zuerkannt :

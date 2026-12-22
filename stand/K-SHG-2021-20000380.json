@@ -33,6 +33,23 @@
         "AustrianLawLean/KtnSHG/Lebensunterhalt.lean",
         "AustrianLawLean/KtnSHG/LebensunterhaltAllaussagen.lean"
       ]
+    },
+    {
+      "kurz": "K-SHG 2021",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000380",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LKT40018062",
+      "hash": "sha256:bb743de209f4481ac626d11f47111a8e738b06996f1d849d36ee4789b44149c1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/Fragen/SozialhilfeKaernten.lean",
+        "AustrianLawLean/Fragen/SozialhilfeLaender3.lean",
+        "AustrianLawLean/KtnSHG/Lebensunterhalt.lean",
+        "AustrianLawLean/KtnSHG/LebensunterhaltAllaussagen.lean"
+      ]
     }
   ]
 }

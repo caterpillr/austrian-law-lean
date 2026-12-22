@@ -555,6 +555,7 @@ theorem frist_weit_zu_spaet :
     einem freien Tag nach der Regel `r`). `offen` nur, wenn das Ende auf einen Karfreitag fällt und dessen Notifikation offen ist.
     **Lesart:** Die Frist läuft ab der (eingeschriebenen) Mahnung; der Wortlaut („trotz einer [...] Mahnung [...] länger als
     drei Monate im Rückstande bleibt“) nennt den Beginn nicht ausdrücklich; die Lesart ab Fälligkeit rechnet `rueckstandUeberFristW`.
+    **Lesart:** „länger als“ ist hier als Handlungsfrist eingeordnet (die Zahlung ist vor Ablauf zu leisten), darum rückt ein Ende an einem freien Tag; ein reiner Zeitablauf würde nicht rücken.
     @key 10011324/p6/abs2/litd, 10011324/p12/abs2/lita -/
 def rueckstandUeberFrist (r : Fristende.Regel) (k : Fristende.Fristkalender) (mahnung stichtag : Datum) (monate : Nat) : Wertung :=
   Wertung.nicht ((fristEndeAb r k mahnung monate).rechtzeitig stichtag.toTag)
@@ -681,7 +682,7 @@ inductive UnterpachtGrund where
 /-- § 12 Abs 4: Das Verhalten am Tag `verhalten` kann bei lit b und c nicht mehr herangezogen werden (`ja`), wenn bei einer
     Kündigung am Stichtag mehr als ein halbes Jahr verstrichen ist: Der Stichtag liegt nach dem Ende der Frist von sechs Monaten
     (`fristEndeAb`; die Kündigung ist die Handlung vor Ablauf, darum rückt ein Ende an einem freien Tag nach der Regel `r`; Lesart wie
-    in `rueckstandUeberFrist`). Bei den anderen Gründen gilt Abs 4 nicht (`nein`: nicht nach Abs 4 verfristet).
+    in `rueckstandUeberFrist`: „mehr als ein halbes Jahr verstrichen“ ist als Handlungsfrist für die Kündigung eingeordnet, nicht als reiner Zeitablauf). Bei den anderen Gründen gilt Abs 4 nicht (‚nein‘: nicht nach Abs 4 verfristet).
     @key 10011324/p12/abs4 -/
 def verhaltenVerfristet (g : UnterpachtGrund) (r : Fristende.Regel) (k : Fristende.Fristkalender) (verhalten stichtag : Datum) :
     Wertung :=

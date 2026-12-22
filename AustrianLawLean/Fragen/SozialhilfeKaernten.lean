@@ -13,7 +13,7 @@ open AustrianLawLean.KtnSHG.Lebensunterhalt AustrianLawLean.KtnSHG.Lebensunterha
 
 /-- **Frage:** Wir sind drei Erwachsene in einem Haushalt. Bekommt jeder von uns weniger als ein Paar je Person?
     **Antwort:** Ja, im Modell (alle drei leistungsberechtigt; Lesart: 70 v. H. für die ersten zwei, 45 v. H. ab der dritten Person; ohne Kinder, ohne Rundung): je Person
-    gut 61 statt 70 v. H. des Richtsatzes. Allgemein gilt das bei jeder weiteren Person ab der zweiten (`pro_kopf_ab_zwei_streng`). Annahme: ohne Deckelung nach § 13 Abs 1; bei drei Erwachsenen (185 v. H.) liegt die Summe über der Grenze von 175 v. H., die Leistungen nach § 12 wären also zu kürzen, soweit keine Ausnahme des § 13 greift. Der Anteil je Person folgt aus § 12 Abs 4. -/
+    gut 61 statt 70 v. H. des Richtsatzes. Allgemein gilt das bei jeder weiteren Person ab der zweiten (`pro_kopf_ab_zwei_streng`). Das ist der Anteil vor § 13: Bei drei Erwachsenen (185 v. H.) liegt die Summe über der Grenze von 175 v. H. (§ 13 Abs 1, `LKT40018062`, Stand 22. Dezember 2026), die Geldleistungen sind anteilig zu kürzen, soweit keine Ausnahme greift; dann sind es gut 58 v. H. je Person, ebenfalls weniger als 70. Der Anteil je Person folgt aus § 12 Abs 4. -/
 theorem frage_drei_erwachsene_je_person :
     haushaltErwachsenPct 3 * 2 < haushaltErwachsenPct 2 * 3 :=
   pro_kopf_ab_zwei_streng 2 (by decide)
@@ -28,7 +28,7 @@ theorem frage_alleinerziehend_acht_kinder :
 
 /-- **Frage:** Der Richtsatz beträgt 1 000 Euro. Geht die Rechnung nach § 12 Abs 2 für drei Erwachsene ohne Rest auf?
     **Antwort:** Ja, bei einem Richtsatz in vollen Euro: 1 850 Euro (`summe_voller_euro`); das Gesetz regelt keine Rundung (Lesart: nach unten),
-    sie spielt hier nicht. Annahme: ohne Deckelung nach § 13 Abs 1 (175 v. H.), die bei drei Erwachsenen greift. -/
+    sie spielt hier nicht. Das ist die Summe nach § 12 Abs 2; sind es Geldleistungen ohne Ausnahme nach § 13, werden sie bei drei Erwachsenen nach § 13 Abs 1 (`LKT40018062`, Stand 22. Dezember 2026) auf 175 v. H. gekürzt, also auf 1 750 Euro (die Kürzung ist nicht modelliert). -/
 theorem frage_rundung_voller_euro :
     summe 100000 (haushaltErwachsenPct 3) = 185000 ∧ 100000 * haushaltErwachsenPct 3 % 100 = 0 :=
   by decide

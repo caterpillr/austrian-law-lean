@@ -50,12 +50,12 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung festgestellt.
 
 ## Befunde
 
-* **Der Übergang kann nie mehr nehmen, als nachzuzahlen ist** (ausgewiesen: `uebergang14a_le_nachzuzahlen`, `uebergang14a_laesst_dem_bezieher` ist ausgewiesen: Folgerung im Modell, § 14a sagt nichts über den Rest der Nachzahlung). Annahme: Die Geltendmachung ist eine Tatsache
+* **Der Übergang kann nie mehr nehmen, als nachzuzahlen ist** (ausgewiesen: `uebergang14a_le_nachzuzahlen`). Annahme: Die Geltendmachung ist eine Tatsache
   (Parameter), der Entscheidungsträger macht den Übergang geltend; die Rechtzeitigkeit prüft `geltendmachungRechtzeitig`.
 * **Im Modell (Lesart Abzug des Zuerkannten) ist der Mindestvorschuss nach § 18a bei Stufe 4 und höher null** (`mindestvorschuss_2026_ab_stufe_4`): Unter der Lesart des Ausgangsmoduls (das zuerkannte Pflegegeld wird vom Mindestbetrag abgezogen) ist der Mindestvorschuss dann null, weil das
-  zuerkannte Pflegegeld den Betrag der Stufe 4 schon erreicht. Damit läuft der Halbsatz „Vorschüsse mindestens in Höhe des Pflegegeldes der Stufe 4“ (§ 18a Abs 3) für Stufe 4 bis 7 leer; das ist ein Hinweis, dass die Lesart fraglich ist (Vorschuss als Erhöhung statt Aufstockung bis zum Mindestbetrag). Die Gegenlesart ist hier nicht modelliert; das Gesetz entscheidet nicht. Das gilt für die Beträge 2026; für andere Jahre verlangt der Satz `mindestvorschuss_gdw_null` die Prüfung `Betrag ≤ Zuerkanntes + Anrechenbares`.
+  zuerkannte Pflegegeld den Betrag der Stufe 4 schon erreicht. Für Stufe 4 bis 7 ergibt sich aus dem Halbsatz „Vorschüsse mindestens in Höhe des Pflegegeldes der Stufe 4“ (§ 18a Abs 3) unter dieser Lesart kein zusätzlicher Mindestbetrag; er wirkt bei zuerkannter Stufe 3. Die Gegenlesart ist hier nicht modelliert; das Gesetz sagt nicht, wie das Zuerkannte zu berücksichtigen ist. Das gilt für die Beträge 2026; für andere Jahre verlangt der Satz `mindestvorschuss_gdw_null` die Prüfung `Betrag ≤ Zuerkanntes + Anrechenbares`.
 * **Die Lücke zwischen Vorschuss und Auszahlung ist höchstens ein Monat** (`vorschuss_le_auszahlung`, `auszahlung_le_vorschuss_plus_eins`): Beginnt die Karenz nicht nach dem Antragsmonat (`auszahlung_gdw_vorschuss_plus_eins`), bekommt der Antragsmonat nur den Vorschuss, nicht die geänderte Auszahlung; beginnt sie später, beide erst ab Karenzbeginn.
-* **Ein Antrag in der Rangordnung schließt `offen` und Nachlass aus** (`berechtigte_antrag_im_rang`). `offen` heißt im Modell, dass nur Personen der Z 2 oder bloß Beteiligte beantragt haben, ohne berechtigt zu sein; das Ausgangsmodul entscheidet diesen Fall nicht (für bloß Beteiligte bei vorliegendem Überwiegen liegt nach dem Wortlaut Abs 2, Nachlass, nahe; nicht modelliert), und der Satz zeigt, dass diese Lücke nie entsteht, sobald ein
+* **Ein Antrag in der Rangordnung schließt ‚offen‘ und Nachlass aus** (`berechtigte_antrag_im_rang`). ‚offen‘ heißt im Modell, dass nur eine Person nach Z 2 (oder, ohne geklärtes Überwiegen, eine weitere als pflegend bezeichnete Person) beantragt hat, ohne berechtigt zu sein; das Ausgangsmodul entscheidet diesen Fall nicht (ein bloß Beteiligter bei vorliegendem Überwiegen führt dagegen zum Nachlass, Abs 2), und der Satz zeigt, dass diese Lücke nie entsteht, sobald ein
   Rangberechtigter beantragt.
 * **§ 18a Abs 3 Satz 4 und 5 regeln die Überzahlung durch Vorschuss nicht** (`restNachVorschuss` rechnet nie unter null; ob § 11 BPGG, Rückforderung, einen überzahlten Vorschuss erfasst, ist nicht geprüft): Ist der Vorschuss höher als das gebührende Pflegegeld, sagt § 18a Abs 3 Satz 4 und 5 nichts über die Rückforderung des Überschusses; der Satz `rest_nach_vorschuss_gdw` gilt deshalb nur für nicht überzahlte Vorschüsse (Voraussetzung `vorschuss ≤ gebuehrend`).
 
@@ -69,7 +69,7 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung festgestellt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 14a, 16, 18a, 19 BPGG (Allaussagen zu `BPGG/AnspruchsuebergangNachlass.lean`) | `uebergang14a_le_nachzuzahlen`, `mindestvorschuss_2026_ab_stufe_4`, `berechtigte_antrag_im_rang`
+-- Modultabelle: §§ 14a, 16, 18a, 19 BPGG (Allaussagen zu `BPGG/AnspruchsuebergangNachlass.lean`) | `rechtzeitig_binnen_28_tagen`, `mindestvorschuss_2026_ab_stufe_4`, `berechtigte_antrag_im_rang`
 
 namespace AustrianLawLean.BPGG.AnspruchsuebergangNachlassAllaussagen
 
@@ -105,12 +105,7 @@ theorem uebergang14a_mono (g : Bool) {m m' n n' : Nat} (hm : m ≤ m') (hn : n �
   unfold uebergang14a
   split <;> omega
 
-/-- Ausgewiesen (Folgerung aus `uebergang14a_le_nachzuzahlen`; § 14a sagt nichts über den Rest): Übergang und die um ihn gekürzte Nachzahlung ergeben genau die Nachzahlung. -/
-theorem uebergang14a_laesst_dem_bezieher (g : Bool) (m n : Nat) : (n - uebergang14a g m n) + uebergang14a g m n = n := by
-  have := uebergang14a_le_nachzuzahlen g m n
-  omega
-
-example : uebergang14a true 9000 8000 ≤ 8000 ∧ (8000 - uebergang14a true 9000 8000) + uebergang14a true 9000 8000 = 8000 ∧
+example : uebergang14a true 9000 8000 ≤ 8000 ∧
     uebergang14a true 5000 0 = 0 ∧ uebergang14a false 5000 8000 = 0 := by
   decide
 
@@ -381,16 +376,17 @@ theorem berechtigte_nachlass_ohne_antrag (ps : List Person) (h : ∀ p ∈ ps, p
     apply List.filter_eq_nil_iff.mpr
     intro p hp
     simp [h p (bezugsberechtigte_sub ps p hp)]
-  have hany : ps.any (fun p => p.antragBinnenSechsMonaten && (p.kamUeberwiegendAuf || p.beteiligt)) = false := by
+  have hany : ps.any (fun p => p.antragBinnenSechsMonaten && (p.kamUeberwiegendAuf || (p.natuerlich && p.pflegteUeberwiegendOhneEntgelt))) = false := by
     simp only [List.any_eq_false]
     intro p hp
     simp [h p hp]
   simp [berechtigte, hf, hany]
 
-/-- Beispiele zu den Sätzen: Z 1 mit Antrag verdrängt Z 2 mit Antrag; Antrag eines Beteiligten ohne Antrag des Z-1-Pflegers ist `offen`; kein Antrag ist Nachlass. -/
+/-- Beispiele zu den Sätzen: Z 1 mit Antrag verdrängt Z 2 mit Antrag; Antrag eines bloß Beteiligten ohne Antrag des Z-1-Pflegers ist Nachlass, Antrag der Z-2-Person ohne Antrag des Z-1-Pflegers ‚offen‘; kein Antrag ist Nachlass. -/
 example :
     berechtigte [person 1 true true false true true, person 2 true false true true true] = .personen [1] ∧
-    berechtigte [person 1 true true false true false, person 2 true false false true true] = .offen ∧
+    berechtigte [person 1 true true false true false, person 2 true false false true true] = .nachlass ∧
+    berechtigte [person 1 true true false true false, person 2 true false true true true] = .offen ∧
     berechtigte [person 1 true true false true false, person 2 true false true true false] = .nachlass := by
   decide
 
@@ -401,7 +397,6 @@ example := uebergang14a_le_nachzuzahlen true 9000 8000
 example := uebergang14a_ohne_geltendmachung 9000 8000
 example := (uebergang14a_gdw_null true 0 8000).2 (Or.inr (Or.inl rfl))
 example := uebergang14a_mono true (m := 5000) (m' := 9000) (n := 4000) (n' := 8000) (by decide) (by decide)
-example := uebergang14a_laesst_dem_bezieher true 9000 8000
 example := uebergangSchadenersatz_le_ersatz 20000 59260
 example := uebergangSchadenersatz_le_pflegegeld 100000 59260
 example := uebergangSchadenersatz_mono (e := 20000) (e' := 100000) (p := 19000) (p' := 59260) (by decide) (by decide)
@@ -436,7 +431,7 @@ example := berechtigte_personen_nicht_leer [person 1 true true false true true] 
 example := berechtigte_personen_gehoeren_zur_liste [person 1 true true false true true] [1] (by decide) 1 (by decide)
 example := berechtigte_z1_vorrang [person 1 true true false true true, person 2 true false true true true] _ rfl rfl
 example := berechtigte_antrag_im_rang [person 1 true true false true true] ⟨person 1 true true false true true, by decide, rfl⟩
-example := berechtigte_offen_ohne_rangantrag [person 1 true true false true false, person 2 true false false true true] (by decide)
+example := berechtigte_offen_ohne_rangantrag [person 1 true true false true false, person 2 true false true true true] (by decide)
 example := berechtigte_nachlass_ohne_antrag [person 1 true true false true false] (by decide)
 
 end AustrianLawLean.BPGG.AnspruchsuebergangNachlassAllaussagen

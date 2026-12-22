@@ -20,12 +20,13 @@ allgemein; hier stehen Aussagen **für alle Tage, Verfahrensstände und Beträge
   (`nichtErfasst_ohne_materielles_recht`); ist es erfasst, gilt das bisherige materielle Recht genau für die Zeit vor dem Stichtag (`erfasst_materielles_recht_gdw`), und die
   Rechtskraft am Stichtag selbst macht beide Absätze offen (`stichtag_offen_beide`). Wo die Verfahrensvorschriften des BPGG gelten, kann die erste Entscheidung nie vor dem
   Stichtag liegen (`bpgg_verfahren_nicht_vor_stichtag`).
-* **Überleitung in die Stufe 2 nur unter allen Voraussetzungen** (§ 38 Abs 1 Satz 1): `ueberleitung_stufe2_gdw` (Rechtsgrundlage nach § 3, Rechtskraft spätestens am
-  30. Juni 1993 und Personenkreis bejaht, und dann immer mit Wirkung vom 1. Juli 1993); `ueberleitung_landesrecht_nie` und `ueberleitung_spaet_nie` (Feststehendes schlägt
-  Offenes: auch bei offenem Personenkreis erfasst § 38 Abs 1 Satz 1 sie nicht; zu § 43 Abs 2 siehe ‚Nicht modelliert‘; Annahme: Die Leistung ist am 30. Juni 1993 noch zuerkannt); `ueberleitung_offen_gdw`; `giltAlsZuerkannt_gdw` (Stufe 2 gilt als zuerkannt genau bei erfolgter Überleitung).
+* **Überleitung in die Stufe 2 nur unter allen Voraussetzungen** (§ 38 Abs 1 Satz 1, § 43 Abs 2 Satz 1, Lesart ‚sinngemäß‘): `ueberleitung_stufe2_gdw` (Rechtsgrundlage nach § 3, Personenkreis
+  bejaht und Rechtskraft vor dem 1. Juli 1993 oder später in einem an diesem Tag anhängigen Verfahren, dann immer mit Wirkung vom 1. Juli 1993); `ueberleitung_landesrecht_nie` (Feststehendes
+  schlägt Offenes: auch bei offenem Personenkreis nicht erfasst); `ueberleitung_spaet_nicht_anhaengig` (ein erst danach eingeleitetes Verfahren ist nicht erfasst); `ueberleitung_offen_gdw`
+  (Annahme: Die Leistung ist am 30. Juni 1993 noch zuerkannt); `giltAlsZuerkannt_gdw` (Stufe 2 gilt als zuerkannt genau bei erfolgter Überleitung).
 * **Anrechnung nach § 39 Abs 2 für jeden Betrag:** Für Zeiträume bis einschließlich 30. Juni 1993 rechnet das Modell nichts an (`anrechnung_vor_stichtag`; § 39 Abs 2 schweigt dazu, die Null ist die Lesart des Modells); eine höhere
   Auszahlung lässt es nie steigen (`nach_anrechnung_antitone`); ohne Auszahlung bleibt es unverändert (`anrechnung_ohne_auszahlung`); für Zeiträume nach dem 30. Juni 1993 wird es genau dann null, wenn die bisherige
-  Leistung das Pflegegeld erreicht (`nach_anrechnung_null_gdw`). Die Deckelung mit dem Pflegegeld ist eine Lesart der Modelldefinition (Kopf von `BPGG/Uebergang1993BPGG.lean`, Überschuss
+  Leistung das Pflegegeld erreicht (`nach_anrechnung_null_gdw_bpgg`). Die Deckelung mit dem Pflegegeld ist eine Lesart der Modelldefinition (Kopf von `BPGG/Uebergang1993BPGG.lean`, Überschuss
   der Anrechnung), keine Aussage des Satzes.
 * **Beginn des höheren Pflegegeldes nach § 40 Abs 1:** Der frühestmögliche Beginn liegt nie vor dem 1. Juli 1993 und nie vor dem Tag, an dem die Voraussetzungen vorliegen
   (`erhoehung_beginn_nie_frueher`); er ist genau einer der beiden Tage (`spaeter_eq_einer`), `spaeter` ist symmetrisch (`spaeter_symmetrisch_bpgg`). Bei Antrag nach dem 31. Dezember 1993 oder ohne
@@ -49,9 +50,9 @@ Alle Befunde gelten für das Modell und seine Annahmen aus `BPGG/Uebergang1993BP
 * **Die Rechtskraft am 1. Juli 1993 selbst lässt für jeden Zeitpunkt davor das materielle Recht offen** (`stichtag_offen_beide`, `bisherige_bestimmungen_offen_gdw`): Das Modell entscheidet die Lesart
   ‚am 1. Juli 1993 noch nicht abgeschlossen‘ nicht; bei `bisherigeBestimmungen` tritt `offen` in keinem anderen Fall auf (das Verfahrensrecht ist hier für beliebige erste Entscheidung offen, auch für Eingaben, die § 43 Abs 1 Satz 2 anders regeln könnte). Der Unterschied zwischen den Lesarten ist ein
   Satz des Moduls (`rechtskraft_am_stichtag_offen` in `BPGG/Uebergang1993BPGG.lean`: ein Tag später angeordnet, ein Tag früher nicht angeordnet).
-* **Feststehendes schlägt Offenes bei der Überleitung** (`ueberleitung_landesrecht_nie`, `ueberleitung_spaet_nie`): Ist die Leistung ausschließlich landesrechtlich oder erst nach dem 30. Juni 1993
-  rechtskräftig zuerkannt, erfasst § 38 Abs 1 Satz 1 sie nicht, auch wenn die Zugehörigkeit zum Personenkreis offen ist (`nichtErfasst`, nicht ‚verneint‘). Für eine spätere Rechtskraft
-  in einem am 1. Juli 1993 offenen Verfahren sagt das nichts über die sinngemäße Geltung nach § 43 Abs 2 (siehe ‚Nicht modelliert‘).
+* **Feststehendes schlägt Offenes beim Landesrecht** (`ueberleitung_landesrecht_nie`): Ist die Leistung ausschließlich landesrechtlich, ist sie nicht übergeleitet, auch wenn die
+  Zugehörigkeit zum Personenkreis offen ist (‚nicht erfasst‘, nicht ‚verneint‘). Für eine spätere Rechtskraft gilt das nicht: Dort entscheidet über die Lesart ‚sinngemäß‘ (§ 43 Abs 2
+  Satz 1) die Anhängigkeit am 1. Juli 1993.
 * **Mehr bisherige Leistung bringt nie mehr Pflegegeld** (`nach_anrechnung_antitone`); für Zeiträume bis 30. Juni 1993 rechnet das Modell nichts an (`anrechnung_vor_stichtag`, Lesart). Annahme: Das
   Modell deckelt die Anrechnung mit dem Pflegegeld; der Satz selbst nennt keine Obergrenze; ein Satz über eine andere Lesart fehlt.
 * **Das höhere Pflegegeld nach § 40 Abs 1 kann frühestens ab dem 1. Juli 1993 beginnen** (`erhoehung_beginn_nie_frueher`), gleich wann die Voraussetzungen vorlagen. Das Ergebnis ist der frühestmögliche Beginn, kein Anspruch.
@@ -59,14 +60,13 @@ Alle Befunde gelten für das Modell und seine Annahmen aus `BPGG/Uebergang1993BP
 ## Nicht modelliert
 
 * Alles, was in `BPGG/Uebergang1993BPGG.lean` unter »Nicht modelliert« steht (§ 38 Abs 2, die Normen des § 3 in der bis 30. Juni 1993 geltenden Fassung, die übrigen Übergangsbestimmungen §§ 44 bis 48g).
-* § 43 Abs 2 Satz 1 zweiter Halbsatz (NOR12110290): „§ 38 Abs. 1 erster Satz und Abs. 2 gelten sinngemäß“. In Verfahren, die am 1. Juli 1993 noch nicht rechtskräftig abgeschlossen waren,
-  kann darum auch eine später rechtskräftige Zuerkennung in die Stufe 2 überzuleiten sein; `ueberleitung` bildet nur § 38 Abs 1 Satz 1 ab.
+* § 38 Abs 2 in der sinngemäßen Geltung nach § 43 Abs 2 Satz 1 (NOR12110290); `ueberleitung` bildet nur die sinngemäße Geltung von § 38 Abs 1 erster Satz ab (Lesart im Kopf von `BPGG/Uebergang1993BPGG.lean`).
 * Ob die Überleitung auch ohne Bescheid wirkt, ob ‚kann‘ in § 40 Abs 1 ein Ermessen meint, und der Überschuss der Anrechnung; das Modell lässt es offen (siehe oben).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 38 bis 43 BPGG (Allaussagen zu `BPGG/Uebergang1993BPGG.lean`) | `stichtag_offen_beide`, `nach_anrechnung_antitone`, `erhoehung_beginn_nie_frueher`
+-- Modultabelle: §§ 38 bis 43 BPGG (Allaussagen zu `BPGG/Uebergang1993BPGG.lean`) | `bpgg_verfahren_nicht_vor_stichtag`, `erhoehung_beginn_nie_frueher`, `antrag_bis_ende_rechtzeitig`
 
 namespace AustrianLawLean.BPGG.Uebergang1993BPGGAllaussagen
 
@@ -214,35 +214,51 @@ example :
 
 /-! ## § 38: Überleitung in die Stufe 2 -/
 
-/-- **Überleitung genau unter allen Voraussetzungen (§ 38 Abs 1 Satz 1):** Die Stufe 2 mit Wirkung von einem Tag `t` gibt es genau dann, wenn die Leistung auf den Normen des § 3
-beruht, ihre Zuerkennung spätestens am 30. Juni 1993 rechtskräftig wurde, der Personenkreis bejaht ist, und dann ist `t` der 1. Juli 1993. -/
+/-- **Überleitung genau unter allen Voraussetzungen (§ 38 Abs 1 Satz 1, § 43 Abs 2 Satz 1, Lesart ‚sinngemäß‘):** Die Stufe 2 mit Wirkung von einem Tag `t` gibt es genau dann, wenn
+die Leistung auf den Normen des § 3 beruht, der Personenkreis bejaht ist, die Zuerkennung vor dem 1. Juli 1993 rechtskräftig wurde oder danach in einem an diesem Tag anhängigen
+Verfahren, und dann ist `t` der 1. Juli 1993. -/
 theorem ueberleitung_stufe2_gdw (l : Altleistung) (t : Datum) :
     ueberleitung l = .stufe2Ab t ↔
-      t = beginnNeuesRecht ∧ l.grundlage = .normenDesParagraph3 ∧ Datum.lt letzterTagAltesRecht l.rechtskraeftigAm = false ∧
-        l.zaehltZumPersonenkreis = .ja := by
-  obtain ⟨g, r, z⟩ := l
-  cases g <;> cases z <;> by_cases hr : Datum.lt letzterTagAltesRecht r = true <;>
-    simp [ueberleitung, hr, eq_comm (a := t)]
+      t = beginnNeuesRecht ∧ l.grundlage = .normenDesParagraph3 ∧ l.zaehltZumPersonenkreis = .ja ∧
+        (Datum.lt l.rechtskraeftigAm beginnNeuesRecht = true ∨
+          (Datum.lt l.rechtskraeftigAm beginnNeuesRecht = false ∧ l.rechtskraeftigAm ≠ beginnNeuesRecht ∧ l.anhaengigAm1Juli = some true)) := by
+  obtain ⟨g, r, z, h⟩ := l
+  by_cases h2 : r = beginnNeuesRecht
+  · subst h2
+    cases g <;> cases z <;> simp [ueberleitung, verfahrensstand, lt_irrefl', offenWenn]
+  by_cases h1 : Datum.lt r beginnNeuesRecht = true
+  · cases g <;> cases z <;> simp [ueberleitung, verfahrensstand, h1, stufe2Nach, eq_comm (a := t)]
+  · rw [Bool.not_eq_true] at h1
+    cases g <;> cases z <;> rcases h with _ | _ | _ <;> simp [ueberleitung, verfahrensstand, h1, h2, stufe2Nach, offenWenn, eq_comm (a := t)]
 
 /-- **Landesrecht ist nie übergeleitet, auch bei offenem Personenkreis (Feststehendes schlägt Offenes):** Ist die Leistung ausschließlich landesrechtlich, ist
-`nichtErfasst` das Ergebnis, ohne Rücksicht auf Rechtskraft und Personenkreis (RS0106706, RS0106367 stehen im Kopf von `BPGG/Uebergang1993BPGG.lean`). -/
-theorem ueberleitung_landesrecht_nie (r : Datum) (z : Wertung) :
-    ueberleitung ⟨.ausschliesslichLandesrecht, r, z⟩ = .nichtErfasst := by
+‚nicht erfasst‘ das Ergebnis, ohne Rücksicht auf Rechtskraft, Personenkreis und Anhängigkeit (RS0106706, RS0106367 stehen im Kopf von `BPGG/Uebergang1993BPGG.lean`). -/
+theorem ueberleitung_landesrecht_nie (r : Datum) (z : Wertung) (h : Option Bool) :
+    ueberleitung ⟨.ausschliesslichLandesrecht, r, z, h⟩ = .nichtErfasst := by
   simp [ueberleitung]
 
-/-- **Eine nach dem 30. Juni 1993 rechtskräftige Zuerkennung erfasst § 38 Abs 1 Satz 1 nie, auch bei offenem Personenkreis (Feststehendes schlägt Offenes).** Die sinngemäße Geltung
-in am 1. Juli 1993 offenen Verfahren (§ 43 Abs 2 Satz 1 zweiter Halbsatz) bildet die Funktion nicht ab. -/
-theorem ueberleitung_spaet_nie (g : Rechtsgrundlage) (r : Datum) (z : Wertung) (h : Datum.lt letzterTagAltesRecht r = true) :
-    ueberleitung ⟨g, r, z⟩ = .nichtErfasst := by
-  cases g <;> simp [ueberleitung, h]
+/-- **Rechtskraft nach dem 1. Juli 1993 in einem an diesem Tag nicht anhängigen Verfahren:** nicht erfasst, gleich welcher Personenkreis. -/
+theorem ueberleitung_spaet_nicht_anhaengig (g : Rechtsgrundlage) (r : Datum) (z : Wertung) (h1 : Datum.lt r beginnNeuesRecht = false)
+    (h2 : r ≠ beginnNeuesRecht) : ueberleitung ⟨g, r, z, some false⟩ = .nichtErfasst := by
+  cases g <;> simp [ueberleitung, verfahrensstand, h1, h2]
 
-/-- **Offen genau dann, wenn nur der Personenkreis offen ist:** `offen` tritt nur auf, wenn Rechtsgrundlage und Rechtskraft die Überleitung zulassen und allein die
-Zugehörigkeit zum Personenkreis offen ist. -/
+/-- **Offen genau dann, wenn etwas Ungeklärtes entscheidet:** Die Rechtsgrundlage nach § 3 liegt vor, der Personenkreis ist nicht verneint, und entweder ist er bei Rechtskraft vor dem
+1. Juli 1993 offen, oder die Rechtskraft fällt auf den 1. Juli 1993, oder bei späterer Rechtskraft ist die Anhängigkeit unbekannt oder das Verfahren anhängig und der Personenkreis offen. -/
 theorem ueberleitung_offen_gdw (l : Altleistung) :
     ueberleitung l = .offen ↔
-      l.grundlage = .normenDesParagraph3 ∧ Datum.lt letzterTagAltesRecht l.rechtskraeftigAm = false ∧ l.zaehltZumPersonenkreis = .offen := by
-  obtain ⟨g, r, z⟩ := l
-  cases g <;> cases z <;> by_cases hr : Datum.lt letzterTagAltesRecht r = true <;> simp [ueberleitung, hr]
+      l.grundlage = .normenDesParagraph3 ∧ l.zaehltZumPersonenkreis ≠ .nein ∧
+        (l.rechtskraeftigAm = beginnNeuesRecht ∨
+          (Datum.lt l.rechtskraeftigAm beginnNeuesRecht = true ∧ l.zaehltZumPersonenkreis = .offen) ∨
+          (Datum.lt l.rechtskraeftigAm beginnNeuesRecht = false ∧
+            (l.anhaengigAm1Juli = none ∨ (l.anhaengigAm1Juli = some true ∧ l.zaehltZumPersonenkreis = .offen)))) := by
+  obtain ⟨g, r, z, h⟩ := l
+  by_cases h2 : r = beginnNeuesRecht
+  · subst h2
+    cases g <;> cases z <;> simp [ueberleitung, verfahrensstand, lt_irrefl', offenWenn]
+  by_cases h1 : Datum.lt r beginnNeuesRecht = true
+  · cases g <;> cases z <;> simp [ueberleitung, verfahrensstand, h1, h2, stufe2Nach]
+  · rw [Bool.not_eq_true] at h1
+    cases g <;> cases z <;> rcases h with _ | _ | _ <;> simp [ueberleitung, verfahrensstand, h1, h2, stufe2Nach, offenWenn]
 
 /-- **Stufe 2 gilt als zuerkannt genau bei erfolgter Überleitung (§ 38 Abs 1 Satz 2):** Für jede Leistung gilt die Fiktion genau dann, wenn die Überleitung eintritt; bei
 `nichtErfasst` und `offen` gilt nichts als zuerkannt (`none`, nicht ‚keine Stufe‘). -/
@@ -255,13 +271,14 @@ theorem giltAlsZuerkannt_gdw (l : Altleistung) :
   | nichtErfasst => simp [giltAlsZuerkannt]
   | offen => simp [giltAlsZuerkannt]
 
-/-- **Beispiel zu `ueberleitung_stufe2_gdw`:** Rechtskraft am 30. Juni 1993 mit Personenkreis bejaht: Stufe 2 ab 1. Juli 1993; am 1. Juli 1993 nicht; Landesrecht mit offenem Personenkreis nicht;
-Bundesrecht mit offenem Personenkreis offen. -/
+/-- **Beispiel zu `ueberleitung_stufe2_gdw`:** Rechtskraft am 30. Juni 1993 mit Personenkreis bejaht: Stufe 2 ab 1. Juli 1993; am 1. Juli 1993 offen; später in einem anhängigen Verfahren Stufe 2,
+sonst nicht; Landesrecht mit offenem Personenkreis nicht. -/
 example :
-    ueberleitung ⟨.normenDesParagraph3, ⟨1993, 6, 30⟩, .ja⟩ = .stufe2Ab ⟨1993, 7, 1⟩ ∧
-    ueberleitung ⟨.normenDesParagraph3, ⟨1993, 7, 1⟩, .offen⟩ = .nichtErfasst ∧
-    ueberleitung ⟨.ausschliesslichLandesrecht, ⟨1993, 6, 30⟩, .offen⟩ = .nichtErfasst ∧
-    ueberleitung ⟨.normenDesParagraph3, ⟨1993, 6, 30⟩, .offen⟩ = .offen := by
+    ueberleitung ⟨.normenDesParagraph3, ⟨1993, 6, 30⟩, .ja, none⟩ = .stufe2Ab ⟨1993, 7, 1⟩ ∧
+    ueberleitung ⟨.normenDesParagraph3, ⟨1993, 7, 1⟩, .offen, some true⟩ = .offen ∧
+    ueberleitung ⟨.normenDesParagraph3, ⟨1994, 1, 1⟩, .ja, some true⟩ = .stufe2Ab ⟨1993, 7, 1⟩ ∧
+    ueberleitung ⟨.normenDesParagraph3, ⟨1994, 1, 1⟩, .ja, some false⟩ = .nichtErfasst ∧
+    ueberleitung ⟨.ausschliesslichLandesrecht, ⟨1993, 6, 30⟩, .offen, none⟩ = .nichtErfasst := by
   decide
 
 /-- **§ 38 Abs 1 Satz 3 für jeden Antragstag:** Die Ausnahme von § 25 Abs 2 ist angeordnet genau bei einem Erhöhungsantrag zum übergeleiteten Pflegegeld, eingebracht bis einschließlich
@@ -297,12 +314,12 @@ theorem nach_anrechnung_antitone (t : Datum) (a a' p : Nat) (h : a ≤ a') :
 
 /-- **§ 39 Abs 2, wann nichts mehr bleibt:** Für einen Zeitraum nach dem 30. Juni 1993 ist das Pflegegeld nach der Anrechnung genau dann null, wenn die bisherige Leistung das
 Pflegegeld erreicht oder übersteigt (oder das Pflegegeld selbst null ist; Lesart der Deckelung wie im Modul). -/
-theorem nach_anrechnung_null_gdw (t : Datum) (a p : Nat) (h : Datum.lt letzterTagAltesRecht t = true) :
+theorem nach_anrechnung_null_gdw_bpgg (t : Datum) (a p : Nat) (h : Datum.lt letzterTagAltesRecht t = true) :
     pflegegeldNachAnrechnung t a p = 0 ↔ p ≤ a := by
   simp [pflegegeldNachAnrechnung, angerechneterBetrag, h]
   omega
 
-/-- **Beispiel zu `nach_anrechnung_null_gdw` und `nach_anrechnung_antitone`:** 20 000 Cent Pflegegeld bei 19 999 Cent bisheriger Leistung: 1 Cent bleibt; bei 20 000 Cent: nichts. -/
+/-- **Beispiel zu `nach_anrechnung_null_gdw_bpgg` und `nach_anrechnung_antitone`:** 20 000 Cent Pflegegeld bei 19 999 Cent bisheriger Leistung: 1 Cent bleibt; bei 20 000 Cent: nichts. -/
 example :
     pflegegeldNachAnrechnung ⟨1993, 7, 1⟩ 19999 20000 = 1 ∧ pflegegeldNachAnrechnung ⟨1993, 7, 1⟩ 20000 20000 = 0 := by
   decide
@@ -407,17 +424,17 @@ example := nichtErfasst_ohne_materielles_recht (some letzterTagAltesRecht) none 
 example := erfasst_materielles_recht_gdw none (some ⟨1993, 6, 30⟩) (Or.inl (by decide)) letzterTagAltesRecht
 example := stichtag_offen_beide none letzterTagAltesRecht (by decide)
 example := bpgg_verfahren_nicht_vor_stichtag none ⟨1993, 7, 1⟩ (by decide)
-example := (ueberleitung_stufe2_gdw ⟨.normenDesParagraph3, ⟨1993, 6, 30⟩, .ja⟩ beginnNeuesRecht).2 ⟨rfl, rfl, by decide, rfl⟩
-example := ueberleitung_landesrecht_nie ⟨1993, 6, 30⟩ .offen
-example := ueberleitung_spaet_nie .normenDesParagraph3 ⟨1993, 7, 1⟩ .offen (by decide)
-example := (ueberleitung_offen_gdw ⟨.normenDesParagraph3, ⟨1993, 6, 30⟩, .offen⟩).2 ⟨rfl, by decide, rfl⟩
-example := (giltAlsZuerkannt_gdw ⟨.normenDesParagraph3, ⟨1993, 6, 30⟩, .ja⟩).2 (by decide)
+example := (ueberleitung_stufe2_gdw ⟨.normenDesParagraph3, ⟨1993, 6, 30⟩, .ja, none⟩ beginnNeuesRecht).2 ⟨rfl, rfl, rfl, Or.inl (by decide)⟩
+example := ueberleitung_landesrecht_nie ⟨1993, 6, 30⟩ .offen none
+example := ueberleitung_spaet_nicht_anhaengig .normenDesParagraph3 ⟨1993, 7, 2⟩ .offen (by decide) (by decide)
+example := (ueberleitung_offen_gdw ⟨.normenDesParagraph3, ⟨1993, 6, 30⟩, .offen, none⟩).2 ⟨rfl, by decide, Or.inr (Or.inl ⟨by decide, rfl⟩)⟩
+example := (giltAlsZuerkannt_gdw ⟨.normenDesParagraph3, ⟨1993, 6, 30⟩, .ja, none⟩).2 (by decide)
 example := (abs25_gdw true ⟨1994, 6, 30⟩).2 ⟨rfl, by decide⟩
 example := (einstellung_gdw beginnNeuesRecht).2 (by decide)
 example := anrechnung_vor_stichtag letzterTagAltesRecht 5000 20000 (by decide)
 example := anrechnung_ohne_auszahlung beginnNeuesRecht 20000
 example := nach_anrechnung_antitone beginnNeuesRecht 5000 19999 20000 (by decide)
-example := (nach_anrechnung_null_gdw beginnNeuesRecht 20000 20000 (by decide)).2 (by decide)
+example := (nach_anrechnung_null_gdw_bpgg beginnNeuesRecht 20000 20000 (by decide)).2 (by decide)
 example := (rueckersatz_altes_recht_gdw letzterTagAltesRecht).2 (by decide)
 example := (anspruchsuebergang_gdw true beginnNeuesRecht).2 ⟨rfl, by decide⟩
 example := spaeter_eq_einer ⟨1993, 7, 1⟩ ⟨1993, 8, 15⟩

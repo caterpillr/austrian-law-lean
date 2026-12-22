@@ -49,7 +49,7 @@ Abgefragt (17. 12. 2026, RIS): `judikatur "K-SHG 2021 §12"` beim `Vwgh` und bei
 
 * Der Richtsatz selbst (Betrag, Anpassung nach § 108f ASVG).
 * Zuschläge für ältere Personen (Z 5), für Personen mit Behindertenpass (Z 6), für Maßnahmen des AMS (Z 7), die Deckelung
-  nach § 13 und die Kürzungen nach § 11.
+  nach § 13 (`LKT40018062`, Stand 22. Dezember 2026: 175 v. H. für die Geldleistungen der Volljährigen je Haushaltsgemeinschaft) und die Kürzungen nach § 11.
 * Die Zuordnung zur Haushaltsgemeinschaft (§ 2 K-SHG) und die Unterscheidung „alleinstehend“ bei einer Person in einer
   Haushaltsgemeinschaft; das Modell nimmt die Zahl der Erwachsenen und Minderjährigen als gegeben an.
 * Der Abzug bei Wohnbeihilfe (Abs 5 Satz 2) und die stationäre Abdeckung (Abs 6).
