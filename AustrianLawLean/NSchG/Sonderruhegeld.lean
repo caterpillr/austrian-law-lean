@@ -44,27 +44,28 @@ Abgefragt (RIS, Justiz, 13. 12. 2026): `NSchG ArtX` (ein Rechtssatz); Vwgh: kein
 * **Jede Zahl auf beiden Seiten (`anspruch_grenzen`):** Männer mit 57, Frauen mit 52 Jahren haben den Altersanspruch, mit 56
   bzw. 51 nicht; 180 Beitragsmonate in den letzten 360 Kalendermonaten genügen, 179 nicht; insgesamt 240 Beitragsmonate genügen,
   239 nicht; ein Erwerbseinkommen genau in Höhe der Grenze schadet nicht, ein Cent mehr schon.
-* **Mehr Alter, mehr Beitragsmonate, weniger Einkommen: der Anspruch bleibt (`anspruch_monoton`):** Für jede Lage gilt: Hat jemand
-  Anspruch, so hat auch jeder mit gleichem Geschlecht, gleicher Einkommensgrenze und gleicher Erwerbstätigkeit Anspruch, der älter
-  ist, mindestens so viele Beitragsmonate hat und höchstens so viel verdient.
-* **Frauen nie schlechter (`frau_nie_schlechter`):** Hat ein Mann nach dem Modell Anspruch, hat bei gleichen Daten eine Frau
-  ihn auch (die Altersgrenze der Frau liegt fünf Jahre niedriger).
-* **Die Fristen sind getrennt: zwei Wege zur Wartezeit (`wartezeit_zwei_wege`):** Wer in den letzten 360 Kalendermonaten nur
-  100 Beitragsmonate hat, aber insgesamt 240, erfüllt Z 1 über den zweiten Weg; wer 180 in den letzten 360 hat, aber insgesamt
-  nur 180, über den ersten.
-* **Kein Anspruch ohne Mangelmeldung (`anspruch_gdw_keine_maengel`):** `anspruch` ist genau dann wahr, wenn `maengel` leer ist;
-  jeder fehlende Punkt (Alter, Wartezeit, Erwerbstätigkeit) kommt einzeln heraus (`maengel_einzeln`, `maengel_alle_drei`).
-* **Vorfrage verboten (`leistungssache_ohne_feststellung`):** Im Leistungsverfahren darf nicht als Vorfrage entschieden
-  werden, ob Nachtschwerarbeit vorliegt; ohne rechtskräftige Feststellung beantragt der Träger das Verfahren und
-  unterbricht das eigene (`Schritt.beantragenUndUnterbrechen`).
+* **Mehr Alter, mehr Beitragsmonate, weniger Einkommen: der Anspruch nach Abs 1 bleibt (`anspruch_monoton`):** Für jede Lage gilt:
+  Hat jemand im Modell Anspruch nach Abs 1 (ohne Abs 4), so hat auch jeder mit gleichem Geschlecht, gleicher Einkommensgrenze und
+  gleicher Erwerbstätigkeit Anspruch, der älter ist, mindestens so viele Beitragsmonate hat und höchstens so viel verdient.
+* **Frauen nie schlechter (`frau_nie_schlechter`):** Hat ein Mann nach Abs 1 Anspruch, hat bei gleichen Daten eine Frau ihn
+  nach dem Wortlaut auch (die Altersgrenze der Frau liegt fünf Jahre niedriger).
+* **Zwei Wege zur Wartezeit (`wartezeit_zwei_wege`):** Wer in den letzten 360 Kalendermonaten nur 100 Beitragsmonate hat, aber
+  insgesamt 240, erfüllt Z 1 über den zweiten Weg; wer 180 in den letzten 360 hat, aber insgesamt nur 180, über den ersten.
+* **Mängel:** `anspruch` ist genau dann wahr, wenn `maengel` leer ist (ausgewiesen: `anspruch_gdw_keine_maengel`); zum Beispiel
+  meldet `maengel` jeden der drei Punkte einzeln (`maengel_einzeln`, `maengel_alle_drei`).
+* **Vorfrage (ausgewiesen, `leistungssache_ohne_feststellung`):** Ohne rechtskräftige Feststellung beantragt der Träger das
+  Feststellungsverfahren und unterbricht das eigene (Art. XII Abs. 3). Was bei vorliegender Feststellung gilt, sagt Abs 3 nicht.
 
 ## Nicht modelliert
 
 * **Der Stichtag und das Alter am Stichtag:** Art. X Abs. 1 spricht vom Anspruch „nach Vollendung“ des Lebensjahres und
   vom „Stichtag“ (§ 223 ASVG, nicht gelesen). Das Modell vergleicht das Alter in Jahren am Stichtag, den der Aufrufer wählt.
-* **Beitragsmonate:** Welche Monate Beitragsmonate im Sinne der §§ 225 und 226 ASVG sind, nicht gelesen; die Eingabe
-  zählt Monate, für die der Beitrag nach Art. XI Abs. 3 entrichtet wurde. Art. XIII Abs. 6, 8, 11 und 13 (Monate vor Beginn
-  der Beitragspflicht) sind nicht modelliert.
+* **Beitragsmonate:** Welche Monate Beitragsmonate im Sinne der §§ 225 und 226 ASVG sind, nicht gelesen. Die Eingaben zählen die
+  Monate, die als Beitragsmonate im Sinne des Art. XI Abs. 3 gelten; dazu gehören nach den Übergangsbestimmungen auch Monate
+  ohne entrichteten Beitrag: vor dem 1. Juli 1981 (Art. XIII Abs. 6), bei den 1993 neu Einbezogenen vor dem 1. Jänner 1993
+  (Abs. 8), bei Feuerwehr vor dem 1. November 2012 (Abs. 13), und bei Gleichstellung durch Kollektivvertrag nach freiwilliger
+  Beitragsleistung (Abs. 11). Diese Zuordnung trifft der Aufrufer, das Modell prüft sie nicht.
+* **Anträge vor dem 1. Oktober 1981** (Art. XIV Abs. 3): erledigt, nicht modelliert.
 * **Höhe des Sonderruhegeldes** (Abs 3: in Höhe der Invaliditätspension) und die Berechnung der Invaliditätspension nach
   ASVG.
 * **Erwerbstätigkeit:** Die Grenze des nach § 5 Abs. 2 lit. c ASVG jeweils in Betracht kommenden Monatseinkommens ist ein Parameter
@@ -77,7 +78,7 @@ Abgefragt (RIS, Justiz, 13. 12. 2026): `NSchG ArtX` (ein Rechtssatz); Vwgh: kein
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Art. X, XII NSchG | `anspruch_monoton`, `frau_nie_schlechter`, `anspruch_grenzen`
+-- Modultabelle: Art. X, XII NSchG | `anspruch_monoton`, `anspruch_grenzen`
 
 namespace AustrianLawLean.NSchG.Sonderruhegeld
 
@@ -94,9 +95,9 @@ structure Lage where
   geschlecht : Geschlecht
   /-- Vollendete Lebensjahre (Art. X Abs. 1: nach Vollendung des 57. bzw. 52. Lebensjahres). -/
   alterJahre : Nat
-  /-- Beitragsmonate mit Nachtschwerarbeits-Beitrag innerhalb der 360 Kalendermonate vor dem Stichtag (Z 1 erster Weg). -/
+  /-- Beitragsmonate im Sinne des Art. XI Abs. 3 (auch die nach Art. XIII Abs. 6, 8, 11, 13 gleichgestellten) innerhalb der 360 Kalendermonate vor dem Stichtag (Z 1 erster Weg). -/
   beitragsmonate360 : Nat
-  /-- Beitragsmonate mit Nachtschwerarbeits-Beitrag vor dem Stichtag insgesamt (Z 1 zweiter Weg). -/
+  /-- Solche Beitragsmonate vor dem Stichtag insgesamt (Z 1 zweiter Weg). -/
   beitragsmonateGesamt : Nat
   /-- Wird am Stichtag eine selbständige oder unselbständige Erwerbstätigkeit ausgeübt (Z 2)? -/
   erwerbstaetig : Bool
@@ -142,7 +143,7 @@ def maengel (l : Lage) : List Mangel :=
 def anspruch (l : Lage) : Bool := alterErreicht l && wartezeitErfuellt l && erwerbsfrei l
 
 /-- **Satz (Anspruch genau ohne Mängel, `anspruch_gdw_keine_maengel`):** `anspruch` ist genau dann wahr, wenn keine Mangelmeldung
-    vorliegt. -/
+    vorliegt (ausgewiesen: folgt aus den Definitionen). -/
 theorem anspruch_gdw_keine_maengel (l : Lage) : anspruch l = true ↔ maengel l = [] := by
   unfold anspruch maengel
   cases alterErreicht l <;> cases wartezeitErfuellt l <;> cases erwerbsfrei l <;> simp
@@ -155,6 +156,13 @@ theorem anspruch_iff (l : Lage) :
       (l.erwerbstaetig = false ∨ l.einkommenCent ≤ l.grenzeCent)) := by
   unfold anspruch alterErreicht wartezeitErfuellt erwerbsfrei
   cases l.erwerbstaetig <;> simp [and_assoc]
+
+/-- Eine Lage ist möglich, wenn in den 360 Kalendermonaten höchstens 360 Beitragsmonate liegen und diese in der Gesamtzahl
+    enthalten sind. -/
+def Lage.moeglich (l : Lage) : Bool := l.beitragsmonate360 ≤ 360 && l.beitragsmonate360 ≤ l.beitragsmonateGesamt
+
+/-- `anspruch` mit Prüfung der Eingaben: `none` bei einer unmöglichen Lage. -/
+def anspruchGeprueft (l : Lage) : Option Bool := if l.moeglich then some (anspruch l) else none
 
 /-- Eine Beispiellage: Mann, 57 Jahre, 180 Beitragsmonate in den letzten 360 Kalendermonaten, 200 insgesamt, nicht
     erwerbstätig, Grenze 551,10 Euro (Beispielwert, nicht aus dem RIS gelesen). -/
@@ -176,6 +184,14 @@ theorem anspruch_grenzen :
     anspruch { beispielMann with geschlecht := .frau, alterJahre := 51 } = false ∧
     anspruch { beispielMann with erwerbstaetig := true, einkommenCent := 55110 } = true ∧
     anspruch { beispielMann with erwerbstaetig := true, einkommenCent := 55111 } = false := by decide
+
+/-- **Beispiele (unmögliche Eingaben, `anspruchGeprueft_grenzen`):** 361 Monate in 360 Kalendermonaten oder weniger Monate
+    insgesamt als in den 360 liefern kein Ergebnis; 360 in 360 schon. -/
+theorem anspruchGeprueft_grenzen :
+    anspruchGeprueft { beispielMann with beitragsmonate360 := 361, beitragsmonateGesamt := 361 } = none ∧
+    anspruchGeprueft { beispielMann with beitragsmonate360 := 201, beitragsmonateGesamt := 200 } = none ∧
+    anspruchGeprueft { beispielMann with beitragsmonate360 := 360, beitragsmonateGesamt := 360 } = some true ∧
+    anspruchGeprueft { beispielMann with alterJahre := 56 } = some false := by decide
 
 /-- **Beispiel (zwei Wege zur Wartezeit, `wartezeit_zwei_wege`):** 100 Beitragsmonate in den 360, aber 240 insgesamt:
     erfüllt über den zweiten Weg; 180 in den 360 und nur 180 insgesamt: erfüllt über den ersten; 179 und 239 nicht. -/
@@ -211,7 +227,7 @@ theorem anspruch_monoton {l l' : Lage} (hg : l'.geschlecht = l.geschlecht) (hgr 
   cases l.erwerbstaetig <;> simp <;> omega
 
 /-- **Satz (Frauen nie schlechter, `frau_nie_schlechter`):** Hat ein Mann mit diesen Daten Anspruch, so hat eine Frau mit
-    denselben Daten ihn auch. -/
+    denselben Daten ihn auch (nach dem Wortlaut von Art. X Abs. 1; die Anhebung der Frauen-Altersgrenzen ist nicht geprüft). -/
 theorem frau_nie_schlechter (l : Lage) (h : l.geschlecht = .mann) (h' : anspruch l = true) :
     anspruch { l with geschlecht := .frau } = true := by
   rw [anspruch_iff] at h' ⊢
@@ -223,8 +239,9 @@ theorem frau_nie_schlechter (l : Lage) (h : l.geschlecht = .mann) (h' : anspruch
 
 /-- Der Schritt des Versicherungsträgers oder Gerichts im Leistungsverfahren (Art. XII Abs. 3). -/
 inductive Schritt where
-  /-- Es liegt eine rechtskräftige Feststellung vor; im Leistungsverfahren kann entschieden werden. -/
-  | entscheiden
+  /-- Es liegt eine rechtskräftige Feststellung vor: Art. XII Abs. 3 ordnet dann weder Antrag noch Unterbrechung an (dass der
+      Träger an die Feststellung gebunden ist, sagt der Satz nicht ausdrücklich). -/
+  | feststellungLiegtVor
   /-- Es liegt keine rechtskräftige Feststellung vor: Einleitung des Verfahrens beim Krankenversicherungsträger beantragen und
       das eigene Verfahren unterbrechen. -/
   | beantragenUndUnterbrechen
@@ -234,11 +251,11 @@ inductive Schritt where
     Liegt keine rechtskräftige Feststellung des Krankenversicherungsträgers (Art. VII Abs. 5, Art. XII Abs. 1) vor, ist die
     Einleitung des Feststellungsverfahrens zu beantragen und das eigene Verfahren auszusetzen. -/
 def leistungssache (feststellungRechtskraeftig : Bool) : Schritt :=
-  if feststellungRechtskraeftig then .entscheiden else .beantragenUndUnterbrechen
+  if feststellungRechtskraeftig then .feststellungLiegtVor else .beantragenUndUnterbrechen
 
 /-- **Beispiele (beide Ausgänge, `leistungssache_ohne_feststellung`):** Ohne rechtskräftige Feststellung wird beantragt und
-    unterbrochen, mit ihr entschieden (ausgewiesen: folgt aus der Definition). -/
+    unterbrochen, mit ihr liegt die Feststellung vor (ausgewiesen: folgt aus der Definition). -/
 theorem leistungssache_ohne_feststellung :
-    leistungssache false = .beantragenUndUnterbrechen ∧ leistungssache true = .entscheiden := by decide
+    leistungssache false = .beantragenUndUnterbrechen ∧ leistungssache true = .feststellungLiegtVor := by decide
 
 end AustrianLawLean.NSchG.Sonderruhegeld

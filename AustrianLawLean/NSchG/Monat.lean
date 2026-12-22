@@ -1,3 +1,5 @@
+import AustrianLawLean.Grundlagen.Wertung
+
 /-!
 # Nachtschwerarbeitsgesetz: Nachtschwerarbeitsmonat, Beitrag und Bundesersatz (Art. XI NSchG)
 
@@ -52,41 +54,39 @@ Abgefragt (RIS, Justiz und Vwgh, 13. 12. 2026): `NSchG ArtXI`; Treffer nur bei J
 
 * **OGH RS0153231** (10ObS60/26k, 20. 10. 2026; `ECLI:AT:OGH0002:2026:RS0153231`): »Bei der Ermittlung von Schwerarbeitsmonaten
   iSd § 1 Abs 1 Z 1 SchwerarbeitsV ist Art XI Abs 6 NSchG nicht analog heranzuziehen.« Der Rechtssatz betrifft die
-  Schwerarbeitsmonate der Schwerarbeitsverordnung, nicht den Nachtschwerarbeitsmonat des Art. XI Abs. 6; er verbietet,
-  die Zusammenrechnung der Monate (12 in zwei, 18 in drei, 36 in sechs Monaten) auf die Schwerarbeitsmonate zu übertragen.
-  Das Modul wendet Abs 6 daher nur auf den Nachtschwerarbeitsmonat an (Quelle der Abgrenzung, kein eigener Satz).
+  Schwerarbeitsmonate der Schwerarbeitsverordnung, nicht den Nachtschwerarbeitsmonat des Art. XI Abs. 6. Das Modell wendet
+  Abs 6 nur auf den Nachtschwerarbeitsmonat an (Abgrenzung, kein eigener Satz).
 
 ## Befunde
 
 * **Jede Zahl auf beiden Seiten (`nsm_grenzen`):** Sechs Nachtschwerarbeitstage im Kalendermonat genügen, fünf allein nicht;
   fünf und sieben im Vormonat (zusammen zwölf) genügen, fünf und sechs nicht; 18 Tage in drei Monaten genügen, 17 nicht; 36
-  Tage in sechs Monaten genügen als eigene Regel nur bei Durchrechnung von mehr als drei Monaten; ohne Durchrechnung bleiben nur
-  die anderen Regeln (`nsm_sechs_monate_braucht_durchrechnung`: Beispiel, in dem die Zwölf-Tage- und die Achtzehn-Tage-Regel nicht
-  greifen; greift eine von ihnen, ist der Monat auch ohne Durchrechnung einer, siehe `nsm_monoton`).
+  Tage in sechs Monaten genügen als eigene Regel nur bei Durchrechnung von mehr als drei Monaten
+  (`nsm_sechs_monate_braucht_durchrechnung`).
 * **Mehr Tage zählen nie weniger (`nsm_monoton`):** Für jede Verteilung der Nachtschwerarbeitstage und jede Durchrechnung gilt:
-  Wird in einem der sechs Monate ein Tag mehr geleistet, bleibt ein Nachtschwerarbeitsmonat einer.
+  Wird in keinem der sechs Monate weniger geleistet, bleibt ein Nachtschwerarbeitsmonat einer.
+* **„bzw.“: zwei Lesarten (`nachtschwerarbeitsmonatW`, `nsm_lesarten_ohne_durchrechnung_gleich`):** Ohne Durchrechnung über mehr als
+  drei Monate stimmen sie überein. Bei Durchrechnung kann die Antwort davon abhängen, ob die Zwölf- und die Achtzehn-Tage-Regel
+  auch dann gelten (`nsm_lesarten_abweichung`); das Modell sagt dann `offen`.
 * **Wortlaut: Auch ein Monat ohne einen Nachtschwerarbeitstag kann zählen (`nsm_null_tage_wortlaut`, Lesart):** Nach dem
   Wortlaut von Abs 6 Satz 1 zweiter Teil genügt für einen Monat mit weniger als sechs Tagen, auch mit null, dass „in diesem
   Kalendermonat und in dem unmittelbar vorangegangenen Kalendermonat“ zusammen wenigstens zwölf Tage Nachtschwerarbeit
   erbracht wurden. Das Modell folgt dem Wortlaut; eine Entscheidung dazu wurde nicht gefunden (Abfrage `NSchG ArtXI`).
-* **Der Beitrag von 2 vH ist exakt gerechnet (`beitrag_zwei_vh_beispiel`):** Das Modell gibt den Beitrag in Hundertstelcent
-  an (`beitragHundertstelCent`), um keine Rundung zu erfinden; die Rundung eines Beitrags auf Cent steht im Gesetz nicht.
-  Er ist in der Summe aus Beitragsgrundlage und Sonderzahlungen linear (`beitrag_linear`) und fällt nur im
-  Nachtschwerarbeitsmonat an (`beitragMonat_ohne_nsm`).
-* **Kein Zugriff der Verordnung in vielen Jahren (`abs5_anwendbar_jahre`):** Art. XIII Abs. 12 sperrt die Verordnung nach
-  Art. XI Abs. 5 in den Jahren 1997 bis 2011, 2017 und 2020 bis 2025; frei sind 1981 bis 1996, 2012 bis 2016, 2018, 2019 und ab
-  2026. Der Beitragssatz stand im Gesetz auf 2 vH; ob eine Verordnung nach Abs 5 ihn in einem freien Jahr geändert hat,
-  wurde nicht gesucht (siehe „Nicht modelliert“); das Modell nimmt den Satz als Parameter mit dem
-  Grundwert 2 (`satzGesetz`).
-* **Der Bundesersatz ist nach oben gedeckelt (`ersatz_hoechstens_110`):** Ersetzt werden die Aufwendungen (Sonderruhegeld,
-  Krankenversicherungsbeitrag der Empfänger, Gesundheitsvorsorge), nie mehr als 110 vH des Aufwands für Sonderruhegeld.
-* **Verweis ins Leere: Meldefrist nach Art. VIII Abs. 2 lit. b (`meldefrist_nicht_bestimmbar`):** Art. VIII Abs. 2 lit. b
-  verweist auf „die im § 33 Abs. 1 des Allgemeinen Sozialversicherungsgesetzes festgesetzte Frist von drei Tagen“. § 33 Abs. 1
-  ASVG kennt in der Fassung vom 13. Dezember 2026 diese Frist nicht (Anmeldung „vor Arbeitsantritt“, Abmeldung „binnen sieben
-  Tagen nach dem Ende der Pflichtversicherung“), und auch in den Fassungen vom 1. Juni 2013 (`NOR40088141`) und 1. Jänner 2018
-  (`NOR40181329`) steht dort keine Frist von drei Tagen (gelesen am 13. 12. 2026, `ris.py` mit `--datum`). Das Modell sagt deshalb nicht, bis wann die Meldung zu erstatten ist
-  (`Meldefrist.nichtBestimmbar`); eine Frist von drei Tagen nach Monatsende wird nicht erfunden. Ob sich aus dem Verweis auf
-  § 33 ASVG als Ganzes eine andere Frist ergibt, hat die Abfrage nicht ergeben.
+* **Beitrag nach dem gesetzlichen Satz von 2 vH (`beitrag_zwei_vh_beispiel`):** Das Modell gibt den Beitrag in Hundertstelcent an
+  (`beitragHundertstelCent`), um keine Rundung zu erfinden; die Rundung eines Beitrags auf Cent steht im Gesetz nicht. Art. XI
+  Abs. 3 begründet ihn „für jeden Nachtschwerarbeitsmonat“; zu anderen Monaten sagt Abs 3 nichts (`beitragMonat` liefert dort
+  `none`, ausgewiesen).
+* **Jahre ohne Anpassung durch Verordnung (`abs5_gesperrt_jahre`):** Art. XIII Abs. 12 schließt Art. XI Abs. 5 in den Jahren 1997
+  bis 2011, 2017 und 2020 bis 2025 aus (Beispiele an den Grenzen). Ob eine Verordnung den Satz in einem anderen Jahr geändert
+  hat, wurde nicht gesucht; das Modell nimmt den Satz als Parameter mit dem Grundwert 2 (`satzGesetz`).
+* **Ersatz des Bundes (`ersatz_voll_gdw`, `ersatz_mindestens_sonderruhegeld`):** Alle Aufwendungen werden genau dann ersetzt, wenn
+  sie 110 vH des Aufwands für Sonderruhegeld nicht übersteigen; soweit die Aufwendungen den Sonderruhegeldaufwand enthalten,
+  wird dieser immer ganz ersetzt.
+* **Meldefrist nach Art. VIII Abs. 2 lit. b (kein Lean-Satz):** Die Bestimmung verweist auf „die im § 33 Abs. 1 des Allgemeinen
+  Sozialversicherungsgesetzes festgesetzte Frist von drei Tagen“. In den gelesenen Fassungen des § 33 Abs. 1 ASVG
+  (`NOR40088141`, `NOR40181329`, `NOR40269755`) steht keine Frist von drei Tagen (gelesen am 13. 12. 2026). Ältere Fassungen,
+  auch die zur Zeit der Erlassung des Art. VIII, die Fassungen 2019 bis zur letzten und Übergangsbestimmungen des ASVG sind
+  nicht geprüft. Das Modell nennt deshalb keine Frist.
 
 ## Nicht modelliert
 
@@ -94,9 +94,11 @@ Abgefragt (RIS, Justiz und Vwgh, 13. 12. 2026): `NSchG ArtXI`; Treffer nur bei J
   ist und wie Schichten über Mitternacht zählen, bestimmt der Aufrufer (Ergebnis von `Begriffe.nachtschwerarbeit` je Tag).
 * **Pflichtversicherung in der Pensionsversicherung** (Abs 6 Satz 1): Eingabe `pflichtversichert`; ihr Fortbestehen
   bei Arbeitsunterbrechungen (Abs 6 Satz 2) ist nicht geprüft.
-* **Die Lesart „bzw.“:** Die drei Zusammenrechnungen (zwölf in zwei, 18 in drei Monaten, 36 in sechs Monaten bei
-  Durchrechnung) sind im Modell Alternativen (Lesart); dass die erste und zweite nicht von der Durchrechnung abhängen, ist
-  eine Lesart des Satzbaus. Eine Entscheidung dazu wurde nicht gefunden.
+* **Zeitliche Geltung:** Art. XI Abs. 6 in dieser Fassung gilt nach Art. XIV Abs. 7 (`NOR40151928`) seit 1. Jänner 2013; frühere
+  Monate sind nicht modelliert. Die freiwillige Beitragsleistung nach Art. XIII Abs. 11 und die Gleichstellung früherer
+  Beitragsmonate (Art. XIII Abs. 6, 8, 13) sind nicht modelliert.
+* **Meldungen:** Die Frist der laufenden Meldung (Art. VIII Abs. 2 lit. b, siehe Befunde) und die Erstmeldungen nach Art. XIII
+  Abs. 5 und 9 (bis 31. Oktober 1981 bzw. 30. April 1993, erledigt).
 * **Allgemeine Beitragsgrundlage und Höchstbeitragsgrundlage:** Der Beitrag wird von der Grundlage gerechnet, die der Aufrufer
   angibt; ob und wie das Gesetz die Grundlage nach oben begrenzt (ASVG), ist nicht gelesen. Die Verordnung nach Art. XI Abs. 5
   und deren Wirkung (Beginn mit dem ersten Beitragszeitraum des folgenden Geschäftsjahres) sind nicht modelliert.
@@ -105,9 +107,11 @@ Abgefragt (RIS, Justiz und Vwgh, 13. 12. 2026): `NSchG ArtXI`; Treffer nur bei J
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Art. VIII, XI, XIII Abs 12 NSchG, OGH RS0153231 | `nsm_monoton`, `nsm_grenzen`, `ersatz_hoechstens_110`, `meldefrist_nicht_bestimmbar`
+-- Modultabelle: Art. XI, XIII Abs 12 NSchG, OGH RS0153231 | `nsm_monoton`, `nsm_grenzen`, `nsm_lesarten_abweichung`, `ersatz_voll_gdw`
 
 namespace AustrianLawLean.NSchG.Monat
+
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-! ## Art. XI Abs. 6: Nachtschwerarbeitsmonat -/
 
@@ -133,15 +137,17 @@ structure Tage where
     er in diesem und dem vorangegangenen Monat wenigstens an zwölf, in diesem und den zwei vorangegangenen an 18 Tagen oder
     (nur bei Durchrechnung der Normalarbeitszeit über mehr als drei Monate) in diesem und den fünf vorangegangenen an 36 Tagen
     Nachtschwerarbeit erbracht hat (Satz 1 zweiter Teil). `randausfall`: Die sechs Tage werden nur deshalb nicht erreicht, weil
-    die Arbeit nicht am Ersten begonnen oder am Letzten geendet hat (Satz 3); dann liegt ein Nachtschwerarbeitsmonat vor. -/
+    die Arbeit nicht am Ersten begonnen oder am Letzten geendet hat (Satz 3); dann liegt ein Nachtschwerarbeitsmonat vor. Ob
+    das „nur deswegen“ zutrifft, beurteilt der Aufrufer. Ohne einen einzigen Nachtschwerarbeitstag im Monat wirkt `randausfall`
+    nicht (Lesart: „diese Arbeit“ muss im Monat begonnen oder geendet haben). -/
 def nachtschwerarbeitsmonat (pflichtversichert durchrechnungUeberDreiMonate randausfall : Bool) (t : Tage) : Bool :=
   pflichtversichert &&
-    (6 ≤ t.t0 || randausfall || 12 ≤ t.t0 + t.t1 || 18 ≤ t.t0 + t.t1 + t.t2 ||
+    (6 ≤ t.t0 || (randausfall && 0 < t.t0) || 12 ≤ t.t0 + t.t1 || 18 ≤ t.t0 + t.t1 + t.t2 ||
       (durchrechnungUeberDreiMonate && 36 ≤ t.t0 + t.t1 + t.t2 + t.t3 + t.t4 + t.t5))
 
 /-- **Beispiele (Grenzen auf beiden Seiten, `nsm_grenzen`):** 6 Tage genügen, 5 nicht; 5 und 7 (zusammen 12) genügen, 5 und
     6 nicht; 5, 6 und 7 (zusammen 18) genügen, 5, 6 und 6 (17) nicht; ohne Pflichtversicherung nie; mit `randausfall` genügen auch
-    5 Tage. -/
+    5 Tage, ohne einen einzigen Tag im Monat hilft `randausfall` nicht. -/
 theorem nsm_grenzen :
     nachtschwerarbeitsmonat true false false ⟨6, 0, 0, 0, 0, 0⟩ = true ∧
     nachtschwerarbeitsmonat true false false ⟨5, 0, 0, 0, 0, 0⟩ = false ∧
@@ -150,7 +156,8 @@ theorem nsm_grenzen :
     nachtschwerarbeitsmonat true false false ⟨5, 6, 7, 0, 0, 0⟩ = true ∧
     nachtschwerarbeitsmonat true false false ⟨5, 6, 6, 0, 0, 0⟩ = false ∧
     nachtschwerarbeitsmonat false false false ⟨6, 0, 0, 0, 0, 0⟩ = false ∧
-    nachtschwerarbeitsmonat true false true ⟨5, 0, 0, 0, 0, 0⟩ = true := by decide
+    nachtschwerarbeitsmonat true false true ⟨5, 0, 0, 0, 0, 0⟩ = true ∧
+    nachtschwerarbeitsmonat true false true ⟨0, 0, 0, 0, 0, 0⟩ = false := by decide
 
 /-- **Beispiele (36 Tage nur bei Durchrechnung, `nsm_sechs_monate_braucht_durchrechnung`):** Mit 5, 5, 5, 7, 7 und 7 Tagen
     (zusammen 36; die Zwölf-Tage- und die Achtzehn-Tage-Regel greifen nicht) ist der Monat bei Durchrechnung über mehr als
@@ -173,6 +180,36 @@ theorem nsm_monoton (p d r : Bool) {t t' : Tage} (h0 : t.t0 ≤ t'.t0) (h1 : t.t
   unfold nachtschwerarbeitsmonat
   cases p <;> cases d <;> cases r <;> simp <;> omega
 
+/-- Die zweite Lesart von „bzw.“: Bei Durchrechnung über mehr als drei Monate tritt die 36-Tage-Regel an die Stelle der
+    Zwölf- und der Achtzehn-Tage-Regel; ohne sie gelten die beiden. -/
+def nachtschwerarbeitsmonatJeModell (pflichtversichert durchrechnungUeberDreiMonate randausfall : Bool) (t : Tage) : Bool :=
+  pflichtversichert &&
+    (6 ≤ t.t0 || (randausfall && 0 < t.t0) ||
+      (if durchrechnungUeberDreiMonate then 36 ≤ t.t0 + t.t1 + t.t2 + t.t3 + t.t4 + t.t5
+       else 12 ≤ t.t0 + t.t1 || 18 ≤ t.t0 + t.t1 + t.t2))
+
+/-- Art. XI Abs. 6 über beide Lesarten von „bzw.“: `ja`, wenn beide es sagen, `nein`, wenn keine es sagt, sonst `offen`. -/
+def nachtschwerarbeitsmonatW (pflichtversichert durchrechnungUeberDreiMonate randausfall : Bool) (t : Tage) : Wertung :=
+  if nachtschwerarbeitsmonat pflichtversichert durchrechnungUeberDreiMonate randausfall t =
+      nachtschwerarbeitsmonatJeModell pflichtversichert durchrechnungUeberDreiMonate randausfall t then
+    Wertung.ofBool (nachtschwerarbeitsmonat pflichtversichert durchrechnungUeberDreiMonate randausfall t)
+  else .offen
+
+/-- **Satz (`nsm_lesarten_ohne_durchrechnung_gleich`):** Ohne Durchrechnung über mehr als drei Monate ist die Antwort nie offen
+    und gleich der ersten Lesart. -/
+theorem nsm_lesarten_ohne_durchrechnung_gleich (p r : Bool) (t : Tage) :
+    nachtschwerarbeitsmonatW p false r t = Wertung.ofBool (nachtschwerarbeitsmonat p false r t) := by
+  have h : nachtschwerarbeitsmonatJeModell p false r t = nachtschwerarbeitsmonat p false r t := by
+    simp [nachtschwerarbeitsmonatJeModell, nachtschwerarbeitsmonat, Bool.or_assoc]
+  simp [nachtschwerarbeitsmonatW, h]
+
+/-- **Beispiele (`nsm_lesarten_abweichung`):** Mit 5 Tagen im Monat und 7 im Vormonat ist bei Durchrechnung die Antwort offen;
+    mit 6 Tagen im Monat `ja`, mit 5 und 6 `nein`. -/
+theorem nsm_lesarten_abweichung :
+    nachtschwerarbeitsmonatW true true false ⟨5, 7, 0, 0, 0, 0⟩ = .offen ∧
+    nachtschwerarbeitsmonatW true true false ⟨6, 0, 0, 0, 0, 0⟩ = .ja ∧
+    nachtschwerarbeitsmonatW true true false ⟨5, 6, 0, 0, 0, 0⟩ = .nein := by decide
+
 /-! ## Art. XI Abs. 3: Nachtschwerarbeits-Beitrag -/
 
 /-- Art. XI Abs. 3: Der Beitragssatz des Gesetzes, 2 vH. -/
@@ -181,12 +218,13 @@ def satzGesetz : Nat := 2
 /-- **Art. XI Abs. 3 (exakt, in Hundertstelcent):** Der Nachtschwerarbeits-Beitrag beträgt `satz` vH der allgemeinen
     Beitragsgrundlage in der Pensionsversicherung (`grundlageCent`, in Cent) und ist „auch von den Sonderzahlungen“ zu
     entrichten (`sonderzahlungCent`). Das Ergebnis ist in Hundertstel eines Cent angegeben (Beitrag in Cent mal 100), damit
-    keine Rundung nötig ist, die das Gesetz nicht vorgibt. -/
+    keine Rundung nötig ist, die das Gesetz nicht vorgibt. Annahme: Der Satz ist ganzzahlig in vH. -/
 def beitragHundertstelCent (satz grundlageCent sonderzahlungCent : Nat) : Nat := satz * (grundlageCent + sonderzahlungCent)
 
-/-- **Art. XI Abs. 3:** Der Beitrag fällt „für jeden Nachtschwerarbeitsmonat“ an, sonst nicht. -/
-def beitragMonat (nsm : Bool) (satz grundlageCent sonderzahlungCent : Nat) : Nat :=
-  if nsm then beitragHundertstelCent satz grundlageCent sonderzahlungCent else 0
+/-- **Art. XI Abs. 3:** Der Beitrag fällt „für jeden Nachtschwerarbeitsmonat“ an. Zu anderen Monaten sagt Abs 3 nichts
+    (`none`, nicht null). -/
+def beitragMonat (nsm : Bool) (satz grundlageCent sonderzahlungCent : Nat) : Option Nat :=
+  if nsm then some (beitragHundertstelCent satz grundlageCent sonderzahlungCent) else none
 
 /-- **Satz (Linearität, `beitrag_linear`):** Der Beitrag von der Summe aus Grundlage und Sonderzahlung ist die Summe der
     Beiträge von beiden (ausgewiesen: folgt aus der Definition und zeigt, dass die Sonderzahlungen den gleichen Satz
@@ -196,9 +234,6 @@ theorem beitrag_linear (satz g s : Nat) :
   unfold beitragHundertstelCent
   rw [Nat.add_zero, Nat.zero_add, Nat.mul_add]
 
-/-- **Satz (nur im Nachtschwerarbeitsmonat, `beitragMonat_ohne_nsm`):** Ohne Nachtschwerarbeitsmonat ist der Beitrag null. -/
-theorem beitragMonat_ohne_nsm (satz g s : Nat) : beitragMonat false satz g s = 0 := rfl
-
 /-- **Satz (monoton in der Grundlage, `beitrag_monoton`):** Eine höhere Beitragsgrundlage ergibt nie einen niedrigeren
     Beitrag. -/
 theorem beitrag_monoton (satz : Nat) {g g' s s' : Nat} (hg : g ≤ g') (hs : s ≤ s') :
@@ -207,25 +242,27 @@ theorem beitrag_monoton (satz : Nat) {g g' s s' : Nat} (hg : g ≤ g') (hs : s �
   exact Nat.mul_le_mul_left _ (Nat.add_le_add hg hs)
 
 /-- **Beispiel (2 vH von 3.000 Euro und 1.000 Euro Sonderzahlung, `beitrag_zwei_vh_beispiel`):** Grundlage 300.000 Cent,
-    Sonderzahlung 100.000 Cent: 800.000 Hundertstelcent, das sind 8.000 Cent oder 80 Euro; ohne Nachtschwerarbeitsmonat 0. -/
+    Sonderzahlung 100.000 Cent: 800.000 Hundertstelcent, das sind 8.000 Cent oder 80 Euro; für einen anderen Monat sagt Abs 3
+    nichts. -/
 theorem beitrag_zwei_vh_beispiel :
-    beitragMonat true satzGesetz 300000 100000 = 800000 ∧ beitragMonat true satzGesetz 300000 100000 / 100 = 8000 ∧
-    beitragMonat false satzGesetz 300000 100000 = 0 := by decide
+    beitragMonat true satzGesetz 300000 100000 = some 800000 ∧ beitragHundertstelCent satzGesetz 300000 100000 / 100 = 8000 ∧
+    beitragMonat false satzGesetz 300000 100000 = none := by decide
 
 /-! ## Art. XI Abs. 5 und Art. XIII Abs. 12: Anpassung des Satzes -/
 
-/-- **Art. XIII Abs. 12:** In welchen Kalenderjahren kann der Satz nach Art. XI Abs. 5 durch Verordnung angepasst werden?
-    „Art. XI Abs. 5 ist in den Kalenderjahren 1997 bis 2011 und in den Kalenderjahren 2017 sowie 2020 bis 2025 nicht
-    anzuwenden.“ -/
-def abs5Anwendbar (jahr : Nat) : Bool :=
-  !((1997 ≤ jahr && jahr ≤ 2011) || jahr == 2017 || (2020 ≤ jahr && jahr ≤ 2025))
+/-- **Art. XIII Abs. 12:** „Art. XI Abs. 5 ist in den Kalenderjahren 1997 bis 2011 und in den Kalenderjahren 2017 sowie 2020 bis
+    2025 nicht anzuwenden.“ Ist `jahr` ein solches Kalenderjahr? Das Modell liest es als das Jahr, für das der Satz geändert
+    würde (Lesart; Abs 5 knüpft die Wirkung an das folgende Geschäftsjahr). `false` sagt nur, dass Abs 12 das Jahr nicht nennt.
+    Die Funktion wird von keiner Beitragsrechnung gelesen. -/
+def abs5Gesperrt (jahr : Nat) : Bool :=
+  (1997 ≤ jahr && jahr ≤ 2011) || jahr == 2017 || (2020 ≤ jahr && jahr ≤ 2025)
 
-/-- **Beispiele (Grenzen der Sperrjahre, `abs5_anwendbar_jahre`):** 1996 und 2012 bis 2016 sowie 2018, 2019 und 2026 sind
-    frei, 1997, 2011, 2017, 2020 und 2025 gesperrt. -/
-theorem abs5_anwendbar_jahre :
-    abs5Anwendbar 1996 = true ∧ abs5Anwendbar 1997 = false ∧ abs5Anwendbar 2011 = false ∧ abs5Anwendbar 2012 = true ∧
-    abs5Anwendbar 2016 = true ∧ abs5Anwendbar 2017 = false ∧ abs5Anwendbar 2018 = true ∧ abs5Anwendbar 2019 = true ∧
-    abs5Anwendbar 2020 = false ∧ abs5Anwendbar 2025 = false ∧ abs5Anwendbar 2026 = true := by decide
+/-- **Beispiele (Grenzen der Sperrjahre, `abs5_gesperrt_jahre`):** 1997, 2011, 2017, 2020 und 2025 sind genannt, 1996, 2012,
+    2016, 2018, 2019 und 2026 nicht. -/
+theorem abs5_gesperrt_jahre :
+    abs5Gesperrt 1996 = false ∧ abs5Gesperrt 1997 = true ∧ abs5Gesperrt 2011 = true ∧ abs5Gesperrt 2012 = false ∧
+    abs5Gesperrt 2016 = false ∧ abs5Gesperrt 2017 = true ∧ abs5Gesperrt 2018 = false ∧ abs5Gesperrt 2019 = false ∧
+    abs5Gesperrt 2020 = true ∧ abs5Gesperrt 2025 = true ∧ abs5Gesperrt 2026 = false := by decide
 
 /-- **Art. XI Abs. 5 Satz 2:** „Änderungen dieses Hundertsatzes um weniger als fünf Prozentpunkte bleiben hiebei außer
     Betracht.“ Ob ein errechneter neuer Satz `neu` gegenüber dem geltenden `alt` beachtet wird (Lesart: Unterschied in
@@ -245,33 +282,29 @@ theorem aenderung_grenzen :
     Sonderruhegeld“ (`sonderruhegeldCent`). Ergebnis in Hundertstelcent (Cent mal 100), die Obergrenze ohne Rundung. -/
 def ersatzHundertstelCent (gesamtCent sonderruhegeldCent : Nat) : Nat := min (100 * gesamtCent) (110 * sonderruhegeldCent)
 
-/-- **Satz (Deckel, `ersatz_hoechstens_110`):** Für jede Aufwendung und jeden Aufwand für Sonderruhegeld ist der Ersatz höchstens
-    110 vH des Aufwands für Sonderruhegeld und höchstens die gesamten Aufwendungen. -/
-theorem ersatz_hoechstens_110 (g s : Nat) :
-    ersatzHundertstelCent g s ≤ 110 * s ∧ ersatzHundertstelCent g s ≤ 100 * g :=
-  ⟨Nat.min_le_right _ _, Nat.min_le_left _ _⟩
+/-- **Satz (voller Ersatz, `ersatz_voll_gdw`):** Die Aufwendungen werden genau dann ganz ersetzt, wenn sie 110 vH des Aufwands
+    für Sonderruhegeld nicht übersteigen. -/
+theorem ersatz_voll_gdw (g s : Nat) : ersatzHundertstelCent g s = 100 * g ↔ 100 * g ≤ 110 * s := by
+  unfold ersatzHundertstelCent
+  omega
+
+/-- **Beispiel:** Genau 110 vH werden noch ganz ersetzt. -/
+example : ersatzHundertstelCent 1100000 1000000 = 100 * 1100000 :=
+  (ersatz_voll_gdw 1100000 1000000).2 (by decide)
+
+/-- **Satz (`ersatz_mindestens_sonderruhegeld`):** Enthalten die Aufwendungen den Aufwand für Sonderruhegeld (Abs 2 Satz 1,
+    `s ≤ g`), wird dieser immer ganz ersetzt. -/
+theorem ersatz_mindestens_sonderruhegeld (g s : Nat) (h : s ≤ g) : 100 * s ≤ ersatzHundertstelCent g s := by
+  unfold ersatzHundertstelCent
+  omega
+
+/-- **Beispiel:** 1.000.000 Cent Sonderruhegeld in 1.500.000 Cent Aufwendungen. -/
+example : 100 * 1000000 ≤ ersatzHundertstelCent 1500000 1000000 :=
+  ersatz_mindestens_sonderruhegeld 1500000 1000000 (by decide)
 
 /-- **Beispiele (Deckel wirkt und wirkt nicht, `ersatz_beispiele`):** Sonderruhegeld 1.000.000 Cent, Gesamtaufwand 1.150.000 Cent:
     Ersatz höchstens 1.100.000 Cent (110.000.000 Hundertstelcent); bei Gesamtaufwand 1.050.000 Cent werden alle ersetzt. -/
 theorem ersatz_beispiele :
     ersatzHundertstelCent 1150000 1000000 = 110000000 ∧ ersatzHundertstelCent 1050000 1000000 = 105000000 := by decide
-
-/-! ## Art. VIII Abs. 2 lit. b: Meldefrist -/
-
-/-- Ergebnis der Frage nach der Meldefrist des Art. VIII Abs. 2 lit. b: Der Verweis auf „die im § 33 Abs. 1 des Allgemeinen
-    Sozialversicherungsgesetzes festgesetzte Frist von drei Tagen“ geht ins Leere (siehe Dateikopf). -/
-inductive Meldefrist where
-  /-- Die Frist lässt sich aus dem Wortlaut nicht bestimmen; das Modell erfindet keine. -/
-  | nichtBestimmbar
-  deriving DecidableEq, Repr
-
-/-- **Art. VIII Abs. 2 lit. b:** Die Meldefrist für die Nachtschwerarbeit des Kalendermonats ist nicht bestimmbar, solange
-    der Verweis auf § 33 Abs. 1 ASVG keine Frist von drei Tagen findet. Gilt für jeden Monat (die Eingabe `monat` ändert
-    nichts). Ausgewiesen als Befund, nicht als Entscheidung der Frage. -/
-def meldefrist (_monat : Nat) : Meldefrist := .nichtBestimmbar
-
-/-- **Satz (Befund, `meldefrist_nicht_bestimmbar`):** Für jeden Kalendermonat ist die Meldefrist nicht bestimmbar
-    (ausgewiesen: folgt aus der Definition). -/
-theorem meldefrist_nicht_bestimmbar (m : Nat) : meldefrist m = .nichtBestimmbar := rfl
 
 end AustrianLawLean.NSchG.Monat

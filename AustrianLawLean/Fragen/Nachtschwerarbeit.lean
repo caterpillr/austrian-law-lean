@@ -24,15 +24,20 @@ theorem frage_nachtarbeit_sechs_stunden :
   decide +kernel
 
 open NSchG.Begriffe in
-/-- **Frage:** Ich arbeite in einem Tiefkühllager bei minus 21 Grad, überwiegend im Kühlraum, in der Nachtschicht von 22 bis 6 Uhr.
-    Ist das Nachtschwerarbeit? **Antwort:** Nein, jedenfalls nicht nach der Temperatur: Der Kühlraum muss „niedriger als –21
-    Grad Celsius“ haben (Art. VII Abs. 2 Z 3), bei genau –21 Grad ist die Temperatur nicht erfüllt, bei –22 Grad schon. Ein
-    „ständiger Wechsel“ zwischen Kühlraum und Arbeitsräumen, hier nicht angegeben, wäre eine andere Möglichkeit; ob er auch ohne
-    die Temperatur unter –21 Grad genügt, ist im Wortlaut nicht eindeutig (zwei Lesarten im Modell). -/
+/-- **Frage:** Ich arbeite überwiegend in einem begehbaren Kühlraum mit genau minus 21 Grad, ohne ständigen Wechsel in andere
+    Räume. Ist damit die Kühlraum-Bedingung (Art. VII Abs. 2 Z 3) erfüllt? **Antwort:** Nein. Die Temperatur muss „niedriger als –21
+    Grad Celsius“ sein; bei –21,1 Grad wäre die Bedingung erfüllt. Über die anderen Belastungen ist damit nichts gesagt. -/
 theorem frage_kuehlraum_grenze :
-    kuehlraumTemperaturZ3 (-21) = false ∧ kuehlraumTemperaturZ3 (-22) = true ∧
-    kuehlraumEng true (kuehlraumTemperaturZ3 (-21)) false = false ∧
-    kuehlraumWeit true (kuehlraumTemperaturZ3 (-21)) false = false := by
+    kuehlraumZ3 true (kuehlraumTemperaturZ3 (-210)) false = .nein ∧
+    kuehlraumZ3 true (kuehlraumTemperaturZ3 (-211)) false = .ja := by
+  decide
+
+open NSchG.Begriffe in
+/-- **Frage:** Ich wechsle ständig zwischen Kühlräumen mit minus 10 Grad und anderen Arbeitsräumen. Ist damit die
+    Kühlraum-Bedingung erfüllt? **Antwort:** Offen. Ob „solchen Kühlräumen“ die Temperatur unter –21 Grad voraussetzt, sagt der
+    Wortlaut nicht eindeutig, und eine Entscheidung dazu wurde nicht gefunden. -/
+theorem frage_kuehlraum_wechsel :
+    kuehlraumZ3 false (kuehlraumTemperaturZ3 (-100)) true = .offen := by
   decide
 
 /-! ## Nachtschwerarbeitsmonate und Beitrag -/
@@ -50,19 +55,12 @@ theorem frage_nachtschwerarbeitsmonat :
   decide
 
 open NSchG.Monat in
-/-- **Frage:** Mein Dienstgeber muss für mich einen Nachtschwerarbeits-Beitrag leisten. Wie hoch ist er bei einer allgemeinen
-    Beitragsgrundlage von 3.000 Euro und einer Sonderzahlung von 1.000 Euro in einem Nachtschwerarbeitsmonat?
-    **Antwort:** 80 Euro: 2 vH von 4.000 Euro (Art. XI Abs. 3; der Beitrag ist auch von den Sonderzahlungen zu entrichten).
-    Ob der Satz im betreffenden Jahr 2 vH beträgt oder durch Verordnung (Art. XI Abs. 5) geändert wurde, ist nicht geprüft. -/
+/-- **Frage:** Beträgt der Nachtschwerarbeits-Beitrag für einen Nachtschwerarbeitsmonat mit einer allgemeinen Beitragsgrundlage
+    von 3.000 Euro und einer Sonderzahlung von 1.000 Euro 80 Euro? **Antwort:** Offen. Nach dem Satz des Gesetzes (2 vH, Art. XI
+    Abs. 3, auch von den Sonderzahlungen) sind es 80 Euro. Ob eine Verordnung nach Art. XI Abs. 5 den Satz geändert hat, ist
+    nicht ermittelt. -/
 theorem frage_nachtschwerarbeitsbeitrag :
-    beitragMonat true satzGesetz 300000 100000 / 100 = 8000 := by
-  decide
-
-open NSchG.Monat in
-/-- **Frage:** Bis wann muss mein Dienstgeber meine Nachtschwerarbeit des vergangenen Monats melden, drei Tage nach Monatsende?
-    **Antwort:** Offen. Art. VIII Abs. 2 lit. b verweist auf „die im § 33 Abs. 1 des Allgemeinen Sozialversicherungsgesetzes
-    festgesetzte Frist von drei Tagen“, die dort in der heutigen Fassung nicht (mehr) steht; das Modell nennt keine Frist. -/
-theorem frage_meldefrist : meldefrist 12 = .nichtBestimmbar := by
+    beitragMonat true satzGesetz 300000 100000 = some (8000 * 100) := by
   decide
 
 /-! ## Sonderruhegeld -/
@@ -72,7 +70,8 @@ open NSchG.Sonderruhegeld in
     und gehe keiner Erwerbstätigkeit nach. Habe ich Anspruch auf Sonderruhegeld? Und wenn ich 51 bin, oder nur 179 solche
     Monate hätte? **Antwort:** Ja, mit 52 Jahren und 180 Monaten (die Hälfte von 360): Alter und Wartezeit sind erfüllt
     (Art. X Abs. 1). Nein mit 51 Jahren, und nein mit 179 Monaten, wenn auch insgesamt weniger als 240 Beitragsmonate vorliegen.
-    Ein Mann braucht 57 Jahre. -/
+    Ein Mann braucht 57 Jahre: mit 56 nein, mit 57 ja. Die Altersgrenzen sind die des Wortlauts von Art. X Abs. 1; ob die
+    Anhebung der Frauen-Altersgrenzen sie betrifft, ist nicht geprüft. -/
 theorem frage_sonderruhegeld_frau :
     anspruch { geschlecht := .frau, alterJahre := 52, beitragsmonate360 := 180, beitragsmonateGesamt := 180,
                erwerbstaetig := false, einkommenCent := 0, grenzeCent := 55110 } = true ∧
@@ -81,7 +80,9 @@ theorem frage_sonderruhegeld_frau :
     anspruch { geschlecht := .frau, alterJahre := 52, beitragsmonate360 := 179, beitragsmonateGesamt := 179,
                erwerbstaetig := false, einkommenCent := 0, grenzeCent := 55110 } = false ∧
     anspruch { geschlecht := .mann, alterJahre := 56, beitragsmonate360 := 180, beitragsmonateGesamt := 180,
-               erwerbstaetig := false, einkommenCent := 0, grenzeCent := 55110 } = false := by
+               erwerbstaetig := false, einkommenCent := 0, grenzeCent := 55110 } = false ∧
+    anspruch { geschlecht := .mann, alterJahre := 57, beitragsmonate360 := 180, beitragsmonateGesamt := 180,
+               erwerbstaetig := false, einkommenCent := 0, grenzeCent := 55110 } = true := by
   decide
 
 end AustrianLawLean.Fragen.Nachtschwerarbeit
