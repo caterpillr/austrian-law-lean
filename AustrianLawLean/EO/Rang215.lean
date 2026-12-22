@@ -130,7 +130,7 @@ Das Modul `Rang215` bildet §§ 215 bis 218 EO in Definitionen und Sätzen ab; a
 * **Zuweisung höchstens Anspruch, Summe höchstens Masse (`verteilung216_hoechstens`):** Für alle Rundungen, Massen und Ordnungen übersteigen Zuweisungen und Rest zusammen nie die Verteilungsmasse, und kein Anspruch erhält mehr als seinen Gesamtbetrag samt Nebengebühren. Reicht die Masse für alle, wird sie genau aufgeteilt (`verteilung216_genau`).
 * **Nebengebühren vor dem Kapital (`aufteilung216_grenzen`):** Für alle Ansprüche und Zuweisungen; deckt sich mit OGH RS0003228.
 * **§ 218 Abs 1 gleich lautend mit § 125 Abs 2 Satz 1, § 217 Abs 2 mit § 126 Satz 2:** Die Rechnung läuft über `Verteilung122.stufen124`, `Verteilung122.tilgungNach125` und `Verteilung122.rest126`; die Grenze je Anspruch liefert `Verteilung122.stufen124_je` (mit EO Paket 11 dorthin verschoben).
-* **§ 215 Z 1 mit §§ 197 und 198 (`erhoehung215_wie_197`, `erhoehung215_feiertag`):** Für alle Eingaben gehört ein Erhöhungsbetrag genau mit dem Ausgang von `Ueberbot195.entkraeftung197` zur Masse, unter dem höchsten Überbot nicht nach Z 1; gehört er dazu, weist `Ueberbot195.zulassung198` sämtliche Überbote zurück. Mitteilung am 5. 12. 2026, Erhöhung am Feiertag 8. 12.: Teil der Masse, am 9. 12. `offen`.
+* **§ 215 Z 1 mit §§ 197 und 198 (`erhoehung215_wie_197`, `erhoehung215_feiertag`):** Für alle Eingaben gehört ein Erhöhungsbetrag genau mit dem Ausgang von `Ueberbot195.entkraeftung197` zur Masse, unter dem höchsten Überbot nicht nach Z 1; gehört er dazu, weist `Ueberbot195.zulassung198` sämtliche Überbote zurück. Mitteilung am 5. 12. 2026, Erhöhung am Feiertag 8. 12. oder am 9. 12.: Teil der Masse, am 10. 12. nicht.
 * **Kein gemeinsamer Betrag mit `Protokoll193`:** § 193 Abs 2 verteilt die Erträgnisse der Zwangsverwaltung vor dem Zuschlag nach §§ 122 bis 128, nicht aus der Verteilungsmasse; § 215 Z 2 nennt nur die einstweilige Verwaltung (§ 191 Z 4, `Verwaltung188.verwendung191`).
 * **Obergrenze nur aus möglichen Beträgen (`masse215_obergrenze`, `masse215_rahmen`):** Für alle Eingaben ändert ein Betrag, der in keiner Sicht zur Masse gehört oder dort `offen` ist, weder Unter- noch Obergrenze; die Untergrenze ist nie größer als die Obergrenze.
 * **§ 215 Z 3 mit § 206 (`vadium215_grenzen`):** Für alle Beträge fällt nie mehr als die Haftung in die Masse; der Rest ist nach § 206 Abs 2 Satz 3 hereinzubringen.
@@ -500,10 +500,10 @@ theorem erhoehung215_wie_197 (k : Fristkalender) (m : Option Ueberbot195.Mitteil
     simp [Ueberbot195.entkraeftung197, Ueberbot195.entkraeftungNach197, hb, beide5b]
   · simp [hz, Ueberbot195.zulassung198]
 
-/-- **§ 215 Z 1 mit § 197 (Beispiel, Feiertag):** Mitteilung des letzten Überbots am 5. 12. 2026, Erhöhung auf das höchste Überbot von 125 000 Euro: am 8. 12. (Feiertag) Teil der Masse, am 9. 12. `offen`, am 10. 12. nicht nach Z 1. In `masse215` zählt die Erhöhung am 9. 12. nur in die Obergrenze. -/
+/-- **§ 215 Z 1 mit § 197 (Beispiel, Feiertag):** Mitteilung des letzten Überbots am 5. 12. 2026, Erhöhung auf das höchste Überbot von 125 000 Euro: am 8. 12. (Feiertag) und am 9. 12. Teil der Masse, am 10. 12. nicht nach Z 1. In `masse215` zählt eine offene Erhöhung nur in die Obergrenze. -/
 theorem erhoehung215_feiertag :
     bestandteil215 (.erhoehung (Ueberbot195.entkraeftung197 kalender2026 (some (Ueberbot195.mitteilungBsp197 true)) (kt 2026 12 8) 12500000 12500000)) = .besteht ∧
-    bestandteil215 (.erhoehung (Ueberbot195.entkraeftung197 kalender2026 (some (Ueberbot195.mitteilungBsp197 true)) (kt 2026 12 9) 12500000 12500000)) = .offen ∧
+    bestandteil215 (.erhoehung (Ueberbot195.entkraeftung197 kalender2026 (some (Ueberbot195.mitteilungBsp197 true)) (kt 2026 12 9) 12500000 12500000)) = .besteht ∧
     bestandteil215 (.erhoehung (Ueberbot195.entkraeftung197 kalender2026 (some (Ueberbot195.mitteilungBsp197 true)) (kt 2026 12 10) 12500000 12500000)) = .nichtGeregelt ∧
     masse215 [(.meistbot, 10000000), (.erhoehung .offen, 2500000)] = (10000000, 12500000) := by
   decide +kernel

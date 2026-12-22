@@ -316,7 +316,7 @@ def hinweis281 : Anlass281 → Ausgang
 def versaeumt281 (k : Fristkalender) (zustellung tag : KalenderTag) (abgeholt kostenGezahlt : Bool) : Option Ausgang :=
   if tag.val.toTag < zustellung.val.toTag then none
   else if abgeholt && kostenGezahlt then some .nichtGeregelt
-  else some (folgeWenn (Bewilligung7.fristAbgelaufen7 (Saeumnis55a.fristEnde56 k zustellung 14) tag.val.toTag))
+  else some (folgeWenn (Bewilligung7.fristAbgelaufen7 (Saeumnis55a.fristEnde56 .ungeklaert k zustellung 14) tag.val.toTag))
 
 /-- **§ 281 Abs 1 Satz 2:** Sind die Gegenstände dem Verpflichteten auszufolgen? ‚wenn er der Auktionshalle oder dem Versteigerungshaus die entstandenen Kosten zahlt‘ (Kosten und Gezahltes in Cent): `besteht`; sonst sagt Satz 2 nichts (kein ‚nur‘). An anderen Orten ‚nicht geregelt‘. Unmöglich (`none`): mehr gezahlt als die Kosten.
     * @key p281/abs1/satz2 -/
@@ -357,7 +357,7 @@ def verwahrungNach281 (l : Lesart281) (k : Fristkalender) (zustellung tag : Kale
     let tage := match l with
       | .abAufforderung => 28
       | .abFristende => 42
-    some (folgeWenn (Bewilligung7.fristAbgelaufen7 (Saeumnis55a.fristEnde56 k zustellung tage) tag.val.toTag))
+    some (folgeWenn (Bewilligung7.fristAbgelaufen7 (Saeumnis55a.fristEnde56 .ungeklaert k zustellung tage) tag.val.toTag))
 
 /-- **§ 281 Abs 3 (beide Lesarten):** gleich, dann dieser Ausgang; sonst `offen`; `none` wie dort.
     * @key p281/abs3 -/
@@ -396,7 +396,7 @@ def zahlungNach281a (l : Lesart281a) (k : Fristkalender) (o : Ort274) (versendun
         let beginn := match l with
           | .abBekanntgabe => bekanntgabe
           | .abVerstaendigung => verstaendigung
-        some (folgeWenn (Bewilligung7.fristAbgelaufen7 (Saeumnis55a.fristEnde56 k beginn 14) tag.val.toTag))
+        some (folgeWenn (Bewilligung7.fristAbgelaufen7 (Saeumnis55a.fristEnde56 .ungeklaert k beginn 14) tag.val.toTag))
     | _ => some .nichtGeregelt
 
 /-- **§ 281a Abs 1 Satz 2 zweiter Halbsatz (beide Lesarten):** gleich, dann dieser Ausgang; sonst `offen`; `none` wie dort.
@@ -449,7 +449,7 @@ def abholung281a (k : Fristkalender) (o : Ort274) (ausgeschlossen selbstabholung
   else match o with
     | .internet _ =>
       if !(ausgeschlossen || selbstabholung) || abgeholt then some .nichtGeregelt
-      else some (folgeWenn (Bewilligung7.fristAbgelaufen7 (Saeumnis55a.fristEnde56 k verstaendigung 14) tag.val.toTag))
+      else some (folgeWenn (Bewilligung7.fristAbgelaufen7 (Saeumnis55a.fristEnde56 .ungeklaert k verstaendigung 14) tag.val.toTag))
     | _ => some .nichtGeregelt
 
 /-! ## Säumiger Ersteher im Internet (§ 281b) -/

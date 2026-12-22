@@ -809,6 +809,7 @@ import AustrianLawLean.EO.Fahrnis249
 import AustrianLawLean.EO.Forderungen289
 import AustrianLawLean.EO.Freibetrag291a
 import AustrianLawLean.EO.Freihandverkauf335
+import AustrianLawLean.EO.Fristart78
 import AustrianLawLean.EO.Geldsicherung379
 import AustrianLawLean.EO.Gemeinschaft351
 import AustrianLawLean.EO.Gemeinschaftsversteigerung352a
