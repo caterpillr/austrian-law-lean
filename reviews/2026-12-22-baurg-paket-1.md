@@ -91,3 +91,7 @@ Nur Module und Antworten, die schon auf `main` waren. Vorlage für `CORRECTIONS.
 * Entscheidungen der Landesverwaltungsgerichte.
 * Gegenprobe gegen Offenes Recht.
 * Kein Gate und kein Vollbau (Vorgabe zur VM-Last); nur die geänderten Module und `Fragen/Baurecht`.
+
+## Gate
+
+Gemeinsames Gate für BTVG und BauRG auf `44291443` (22. 12. 2026, enthält PR #1255): alle Prüfungen grün; die Negativkontrollen entfielen, weil kein Prüfcode geändert ist.
