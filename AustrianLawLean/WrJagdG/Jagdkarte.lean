@@ -39,8 +39,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Keine abgefragt. Landesrecht zur Jagdkarte hat im VfGH-Bestand keinen Treffer (`ris.py judikatur "Jagdgesetz"
---gericht Vfgh`, 0 Treffer am 14. 12. 2026). Eine Abfrage beim Verwaltungsgericht Wien ist nicht erfolgt.
+Abgefragt am 22. Dezember 2026 beim VwGH (Normen `JagdG Wr §53` und `JagdG Wr 1948 §53`, Suchworte ‚Jagdkarte Wien‘): zwei Treffer,
+87/03/0038 und 87/03/0041 (beide 17. 6. 1987). Gelesen ist nur der Rechtssatz zu 87/03/0038 (RIS `JWR_1987030038_19870617X01`); er
+betrifft die Gegenstandslosigkeit der Beschwerde nach Ablauf des Jagdjahres und keine Voraussetzung dieses Moduls. Eine Abfrage beim
+Verwaltungsgericht Wien ist nicht erfolgt.
 
 ## Befunde
 

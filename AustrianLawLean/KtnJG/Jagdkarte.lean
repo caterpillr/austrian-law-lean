@@ -38,8 +38,17 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Keine abgefragt. Landesrecht zur Jagdkarte hat im VfGH-Bestand keinen Treffer (`ris.py judikatur "Jagdgesetz"
---gericht Vfgh`, 0 Treffer am 14. 12. 2026). Eine Abfrage beim Landesverwaltungsgericht Kärnten ist nicht erfolgt.
+Abgefragt am 22. Dezember 2026 beim VwGH (Normen `JagdG Krnt 2000 §37` und `§38`, `JagdG Krnt 1978 §37`, Suchworte
+‚Jagdkarte Kärnten‘). Die Trefferlisten sind nicht vollständig ausgewertet. Gelesen:
+
+* VwGH 26. 4. 2011, 2011/03/0067 (RIS `JWR_2011030067_20110426X01`; die Seite nennt keine ECLI): Ist eine waffenrechtliche Urkunde
+  nach § 25 Abs 3 WaffG 1996 rechtskräftig entzogen, ist der Ausschließungsgrund des § 38 Abs 1 lit j verwirklicht, ohne eigene
+  Prüfung der Verläßlichkeit. Im Modell ist lit j Teil der Tatsache `ausgeschlossenNach38`.
+* VwGH 20. 9. 2022, Ra 2021/03/0157 (ECLI:AT:VWGH:2022:RA2021030157.L01 und L02), zu § 37 Abs 7: Für die Gleichwertigkeit einer
+  Ausbildung oder ausländischen Prüfung zählt der heutige Stand. Das Modell nimmt das Ergebnis als Tatsache `eignungUndKenntnisse`.
+
+Zur Frage, ob die Prognose des § 37 Abs 4 lit b auch beim Verstoß gegen die Weidgerechtigkeit nötig ist, ist keine Entscheidung
+gelesen. Eine Abfrage beim Landesverwaltungsgericht Kärnten ist nicht erfolgt.
 
 ## Befunde
 

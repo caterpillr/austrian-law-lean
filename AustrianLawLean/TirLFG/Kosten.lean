@@ -27,7 +27,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 13. Dezember 2026: `ris.py judikatur "LFG 2001 §26" --gericht Vwgh` und `--gericht Justiz` (je 0 Treffer) und `ris.py judikatur --suchworte "Feuerwehrgesetz Kostenersatz Elementarereignis" --gericht Vwgh` (0 Treffer). Ein Rechtssatz zu §§ 23, 26 oder 28 LFG 2001 wurde nicht gefunden. Dieses Modul trifft keine Rechtsprechungsaussage.
+Abgefragt am 13. Dezember 2026: `ris.py judikatur "LFG 2001 §26" --gericht Vwgh` und `--gericht Justiz` (je 0 Treffer) und `ris.py judikatur --suchworte "Feuerwehrgesetz Kostenersatz Elementarereignis" --gericht Vwgh` (0 Treffer). Ein Rechtssatz zu §§ 23, 26 oder 28 LFG 2001 wurde nicht gefunden. Dieses Modul trifft keine Rechtsprechungsaussage. Am 22. Dezember 2026 zusätzlich beim OGH (Rechtssätze) mit den Suchworten ‚Feuerwehr Kostenersatz‘ und ‚Feuerwehreinsatz Kosten‘ gesucht: keine Treffer.
 
 ## Befunde
 

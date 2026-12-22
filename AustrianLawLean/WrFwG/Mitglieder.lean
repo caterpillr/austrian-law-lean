@@ -29,7 +29,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 13. Dezember 2026: `ris.py judikatur "W-FWG §5" --gericht Vwgh` (0 Treffer) und `ris.py judikatur --suchworte "Feuerwehrgesetz Aufnahme Mitglied" --gericht Vwgh` (0 Treffer). Ein Rechtssatz zu § 5 Abs 4, § 8 Abs 2 oder § 12 W-FWG wurde nicht gefunden; die Abkürzung, unter der das RIS die Norm führt, kann abweichen. Eine Rechtsprechungsaussage trifft dieses Modul deshalb nicht.
+Abgefragt am 13. Dezember 2026: `ris.py judikatur "W-FWG §5" --gericht Vwgh` (0 Treffer) und `ris.py judikatur --suchworte "Feuerwehrgesetz Aufnahme Mitglied" --gericht Vwgh` (0 Treffer). Ein Rechtssatz zu § 5 Abs 4, § 8 Abs 2 oder § 12 W-FWG wurde nicht gefunden; die Abkürzung, unter der das RIS die Norm führt, kann abweichen. Eine Rechtsprechungsaussage trifft dieses Modul deshalb nicht. Am 22. Dezember 2026 zusätzlich beim VwGH mit den Suchworten ‚Freiwillige Feuerwehr Mitglied Ausschluss‘ und ‚Freiwillige Feuerwehr Aufnahme‘ gesucht: keine Treffer.
 
 ## Befunde
 

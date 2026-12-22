@@ -42,8 +42,15 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Keine. Landesrecht zu Jagdkarten ist im VfGH-Bestand über `ris.py judikatur "Jagdgesetz"
---gericht Vfgh` ohne Treffer (Stand 14. 12. 2026).
+Abgefragt am 22. Dezember 2026 beim VwGH (Normen `JagdG Slbg 1993 §44` und `§48`, Suchworte ‚Jagdkarte Salzburg‘); zu § 48 kein Treffer
+zur Norm. Die Trefferlisten sind nicht vollständig ausgewertet. Gelesen:
+
+* VwGH 3. 2. 2021, Ra 2020/03/0128 (ECLI:AT:VWGH:2021:RA2020030128.L01) und VwGH 18. 6. 2024, Ra 2023/03/0081
+  (ECLI:AT:VWGH:2024:RA2023030081.L01), beide zu § 44 Abs 1 Z 4: Für die Prognose ist das bisherige Verhalten heranzuziehen; nach
+  Ra 2023/03/0081 kann auch ein einmaliger schwerer Verstoß sie rechtfertigen. Das Modell gibt Z 4 als `Wertung` vor und entscheidet
+  sie nicht.
+
+Zur Verbindung ‚oder‘ in § 44 Abs 1 Z 1 ist keine Entscheidung gelesen; die Lesarten bleiben offen.
 
 ## Befunde
 
