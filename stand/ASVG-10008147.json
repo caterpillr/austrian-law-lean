@@ -780,7 +780,11 @@
       "dateien": [
         "AustrianLawLean/NSchG/Monat.lean"
       ],
-      "notiz": "nur Abs 1 zitiert (Verweis aus Art. VIII NSchG)"
+      "notiz": "nur Abs 1 zitiert (Verweis aus Art. VIII NSchG)",
+      "historisch": [
+        "NOR40088141",
+        "NOR40181329"
+      ]
     }
   ],
   "judikatur": [
