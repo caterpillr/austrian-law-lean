@@ -110,6 +110,8 @@ Rechtsprechung gefunden.
 
 ## Nicht modelliert
 
+* §§ 14 bis 17 (Leichentransport), § 26 (Aufsicht), §§ 37 bis 40 (Rechtsmittel, Sprache, Inkrafttreten, Vollziehung und
+  Übergangsbestimmungen).
 * § 18 Abs 4 (Auflagen und Aufträge des Magistrats, Gesundheitsgefahr), die Versagung nach Abs 1 Satz 3 und das
   Untersagen nach Abs 2 Satz 4 (die Ausübung des Untersagungsrechts: Parameter `untersagtAm`).
 * § 19 Abs 1 und 2 (Bestattungspflicht für Gebeine, Körperteile; Ausnahmen) und Abs 3 (Bestattung nur in Anlagen; für die

@@ -49,6 +49,9 @@ Annahmen (Lesarten):
 
 ## Nicht modelliert
 
+* §§ 1 bis 3 (Zweck, Fachverband als Verpflichteter, Anspruchsberechtigte: nur wer in einem Entschädigungsfall einen Personen-
+  oder Sachschaden erlitten hat); dass ein solcher Schaden vorliegt, ist vorausgesetzt. §§ 11 bis 18 (Pflichten des
+  Fachverbands, Hinweispflichten, Forderungsübergang, Finanzierung und Erstattung, Schlussbestimmungen).
 * § 4 Abs 2 (Leistungen so zu erbringen, als ob ein Anspruch und eine Versicherung bestünden): Regel für die Zahlung, nicht für die Fallauswahl.
 * § 5 und § 8a (Insolvenz des Versicherers, Entschädigungsstellen anderer EWR-Staaten), § 6 (nicht versicherungspflichtige Fahrzeuge),
   § 8 (Auslandsunfälle), § 9: eigene Fallgruppen, hier nicht.

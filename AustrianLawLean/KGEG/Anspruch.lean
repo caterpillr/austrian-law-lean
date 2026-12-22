@@ -40,6 +40,8 @@ Annahmen (Lesarten):
 
 ## Nicht modelliert
 
+* Aus dem übrigen Gesetz: §§ 8 und 9 (Auszahlung), § 10 (Steuer- und Gebührenfreiheit), §§ 13 und 14 (Kostenersatz,
+  Verfahren), §§ 16 bis 20 und 22 (Bescheide, Datenverarbeitung, Mitwirkung, Wirkungsbereich, Verweisungen, Vollziehung).
 * Der Antrag (§ 15 Abs 1 Satz 1: Leistungen sind durch Antrag geltend zu machen) und der Nachweis der Voraussetzungen durch Unterlagen
   (§ 15 Abs 1 Satz 3), die Mitwirkungspflicht (§ 15 Abs 3, 4).
 * Die Beurteilung nach dem Opferfürsorgegesetz (Z 3): Ob die politische Verfolgung im Sinne des OFG vorlag, ist eine Eingabe.

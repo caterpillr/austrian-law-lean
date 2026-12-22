@@ -64,6 +64,8 @@ Annahmen (Lesarten):
 
 ## Nicht modelliert
 
+* Aus dem übrigen Gesetz auch: § 6 (Information des Geschädigten), §§ 11 bis 14 (Rückersatzbescheid und Klage dagegen,
+  Sachverhaltsfeststellung, Gebührenfreiheit), § 16 (Strafbestimmung), § 18 (Vollziehung).
 * Die Billigkeit bei Personenschäden (§ 2 Abs 2 Satz 2 zweiter Halbsatz): Wie hoch der Betrag nach Billigkeit ist, bleibt offen.
 * Der Schmerzengeldausschluss als Betrag: Das Modell führt Schmerzengeld nicht.
 * Die Herkunft der Deckung (Versicherung oder Hilfeleistung nach dem VOG) wird nicht getrennt; es gibt nur die Summe `gedecktCent`.
