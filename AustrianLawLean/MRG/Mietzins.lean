@@ -707,14 +707,14 @@ theorem geltendmachung_uebergang_2000 :
   decide +kernel
 
 /-- **Fassung 1994, bei Befristung:** Vereinbarung am 10. Juni 1994, die drei Jahre enden am 10. Juni 1997. Endete das Mietverhältnis am 28. Februar
-    1997, kommt die Verlängerung bis zum 10. Dezember 1997 in Betracht: Der Antrag am 10. November ist `offen`, auch wenn die Befristung nicht
-    bekannt ist, am 15. Dezember verspätet. Endete es am 1. März 1997, gilt die Fassung 1997, die Frist ist am 10. November abgelaufen. -/
+    1997, kommt die Verlängerung bis zum 10. Dezember 1997 in Betracht: Der Antrag an diesem Tag ist `offen`, auch wenn die Befristung nicht
+    bekannt ist, am 15. Dezember verspätet. Endete es am 1. März 1997, gilt die Fassung 1997, die Frist ist am 10. Dezember abgelaufen. -/
 theorem geltendmachung_fassung_1994 :
-    geltendmachungRechtzeitig (argKalender .offen) (some true) ⟨1994, 6, 10⟩ (.am ⟨1997, 2, 28⟩) ⟨1997, 11, 10⟩ false = .offen ∧
-    geltendmachungRechtzeitig (argKalender .offen) none ⟨1994, 6, 10⟩ (.am ⟨1997, 2, 28⟩) ⟨1997, 11, 10⟩ false = .offen ∧
+    geltendmachungRechtzeitig (argKalender .offen) (some true) ⟨1994, 6, 10⟩ (.am ⟨1997, 2, 28⟩) ⟨1997, 12, 10⟩ false = .offen ∧
+    geltendmachungRechtzeitig (argKalender .offen) none ⟨1994, 6, 10⟩ (.am ⟨1997, 2, 28⟩) ⟨1997, 12, 10⟩ false = .offen ∧
     geltendmachungRechtzeitig (argKalender .offen) (some true) ⟨1994, 6, 10⟩ (.am ⟨1997, 2, 28⟩) ⟨1997, 12, 15⟩ false = .nein ∧
-    geltendmachungRechtzeitig (argKalender .offen) (some true) ⟨1994, 6, 10⟩ (.am ⟨1997, 3, 1⟩) ⟨1997, 11, 10⟩ false = .nein ∧
-    geltendmachungRechtzeitig (argKalender .offen) none ⟨1994, 6, 10⟩ (.am ⟨1997, 3, 1⟩) ⟨1997, 11, 10⟩ false = .nein := by
+    geltendmachungRechtzeitig (argKalender .offen) (some true) ⟨1994, 6, 10⟩ (.am ⟨1997, 3, 1⟩) ⟨1997, 12, 10⟩ false = .nein ∧
+    geltendmachungRechtzeitig (argKalender .offen) none ⟨1994, 6, 10⟩ (.am ⟨1997, 3, 1⟩) ⟨1997, 12, 10⟩ false = .nein := by
   decide +kernel
 
 /-- Abschlag nach Umwandlung: bleibt ohne Ausweisung, entfällt mit Ausweisung; Befristung ohne

@@ -107,7 +107,7 @@ Gefunden mit einer Suche nach `Nat`-Eingaben, deren Name Monate oder Jahre nennt
 
 ## Prüfungen
 
-Stand vor den Änderungen nach dem Review (Commit 62198b28). Build und Mutation der danach geänderten Module stehen noch aus.
+Die Tabelle gilt für den Stand vor dem Review (Commit 62198b28). Danach neu geprüft, nach dem Merge von main (dbedd9b7): Build der geänderten Module und ihrer direkten Aufrufer (24 Module, `--wfail`) grün. `mutiere.py` für die nach dem Review geänderten Definitionen in GSpG, PHG und MRG: 97 Mutanten, 88 gültig, alle getötet. `check_sources.sh --ohne-tests` in Ordnung. Gate, voller Build und Link-Check sind nicht gelaufen.
 
 | Prüfung | Ergebnis |
 |---|---|
