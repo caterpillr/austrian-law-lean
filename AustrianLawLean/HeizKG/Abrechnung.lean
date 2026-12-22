@@ -80,6 +80,10 @@ Abfrage `ris.py judikatur "HeizKG" --gericht Justiz` (32 Treffer, die ersten zeh
   der Anspruch auf Abrechnung der Heizkosten und Warmwasserkosten nach § 17 Abs 1 HeizKG gegen sie zu
   richten, weil sie dadurch zum Wärmeabgeber geworden und dessen Verbindlichkeiten, darunter die
   Rechnungslegungsverpflichtung, eingegangen ist.« Im Modell: `Rolle`, `istAdressat`.
+* **OGH 5 Ob 39/18y** (10. 4. 2018, im Volltext gelesen; Rechtssatz RS0132061 in `HeizKG/Verfahren`): Nach § 20 Abs 3 WEG 2002 trifft
+  »entgegen der vom Rekursgericht zitierten früheren Rechtsprechung (5 Ob 307/98b = immolex 1999/89) – nunmehr auch den Verwalter
+  im Anwendungsbereich des HeizKG die persönliche Abrechnungspflicht, die sich inhaltlich nach den Regelungen des HeizKG
+  richtet.« RS0111294 gilt daher nur für den Anspruch nach § 17 Abs 1 HeizKG selbst.
 
 ## Befunde
 
@@ -102,8 +106,9 @@ Abfrage `ris.py judikatur "HeizKG" --gericht Justiz` (32 Treffer, die ersten zeh
   Abrechnung nicht gehörig gelegt, gibt es keine Genehmigung.
 * **Wechsel mitten in der Periode (`wechselanteile_summe_le`):** Gleich hohe Monatsanteile für den
   scheidenden und den neuen Abnehmer ergeben zusammen nie mehr als den Betrag.
-* **Verwalter ist nicht der Abgeber (`verwalter_nie_adressat`):** Nach RS0111294 richtet sich der
-  Abrechnungsanspruch nie gegen den Verwalter; nach RS0111295 gegen die Eigentümergemeinschaft nur, wenn
+* **Verwalter nur gegenüber Wohnungseigentümern (`verwalter_adressat_gdw`):** Nach RS0111294 richtet sich der
+  Anspruch nach § 17 HeizKG nicht gegen den Verwalter. Den Wohnungseigentümern hat er aber nach § 20 Abs 3 WEG 2002
+  selbst abzurechnen (5 Ob 39/18y); nach RS0111295 gegen die Eigentümergemeinschaft nur, wenn
   sie selbst Wärme übernimmt und im eigenen Namen weitergibt.
 * **Kleine Berichtigungen dürfen warten (`berichtigung_beispiele`):** Weicht kein Abnehmer um mehr als 5 vH
   ab, kann der Abgeber bis zur nächsten Abrechnung warten (bei genau 5 vH ja, bei 6 vH nein).
@@ -140,7 +145,7 @@ Abweichung (der Wortlaut nennt ihn nur als Voraussetzung).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 16, 17, 19 bis 24 HeizKG, OGH RS0107091, RS0111294, RS0111295 | `periode_beispiele`, `ablesung_beispiele`, `massgebliche_abrechnung_hoechstens_frist`, `wechselanteile_summe_le`, `verwalter_nie_adressat`, `rechtzeitige_einwendung_verhindert`, `berichtigung_ohne_abweichung`
+-- Modultabelle: §§ 16, 17, 19 bis 24 HeizKG, OGH RS0107091, RS0111294, RS0111295 | `periode_beispiele`, `ablesung_beispiele`, `massgebliche_abrechnung_hoechstens_frist`, `wechselanteile_summe_le`, `verwalter_adressat_gdw`, `rechtzeitige_einwendung_verhindert`, `berichtigung_ohne_abweichung`
 
 namespace AustrianLawLean.HeizKG.Abrechnung
 
@@ -305,17 +310,19 @@ inductive Rolle where
   | eigentuemergemeinschaft
   deriving DecidableEq, Repr
 
-/-- RS0111294 und RS0111295: Adressat des Anspruchs auf Abrechnung nach § 17 Abs 1, § 20 ist der
-    Abgeber; der Verwalter nie; die Eigentümergemeinschaft nur, wenn sie Wärme übernimmt und im eigenen
-    Namen weitergibt (`gemeinschaftIstAbgeber`). -/
-def istAdressat (r : Rolle) (gemeinschaftIstAbgeber : Bool) : Bool :=
+/-- RS0111294, RS0111295 und 5 Ob 39/18y: Von wem kann die Abrechnung der Heizkosten verlangt werden? Vom Abgeber
+    (§ 17 Abs 1, § 20); von der Eigentümergemeinschaft, wenn sie Wärme übernimmt und im eigenen Namen weitergibt
+    (`gemeinschaftIstAbgeber`); vom Verwalter nur, wenn ein Wohnungseigentümer sie verlangt (`vonWohnungseigentuemer`,
+    § 20 Abs 3 WEG 2002). -/
+def istAdressat (r : Rolle) (gemeinschaftIstAbgeber vonWohnungseigentuemer : Bool) : Bool :=
   match r with
   | .abgeber => true
-  | .verwalter => false
+  | .verwalter => vonWohnungseigentuemer
   | .eigentuemergemeinschaft => gemeinschaftIstAbgeber
 
-/-- Der Verwalter ist nie Adressat des Abrechnungsanspruchs (RS0111294). -/
-theorem verwalter_nie_adressat (b : Bool) : istAdressat .verwalter b = false := rfl
+/-- Der Verwalter ist genau dann Adressat, wenn ein Wohnungseigentümer die Abrechnung verlangt, gleichgültig, ob die
+    Gemeinschaft selbst Abgeber ist (RS0111294, § 20 Abs 3 WEG 2002 mit 5 Ob 39/18y). -/
+theorem verwalter_adressat_gdw (g w : Bool) : istAdressat .verwalter g w = true ↔ w = true := Iff.rfl
 
 /-- Periode 1. Jänner bis 31. Dezember 2026: Die Frist endet am 30. Juni 2027; Auflagebeginn am 30. Juni ist
     rechtzeitig, am 1. Juli nicht, vor dem Ende der Periode (am 1. Dezember) offen. Periode bis 31. Dezember 2028:
@@ -337,10 +344,10 @@ theorem rechtzeitig_und_abgrenzung_grenzen :
     rechtzeitig (argKalender .offen) ⟨2026, 12, 31⟩ ⟨2026, 12, 31⟩ = .offen ∧
     rechnungsabgrenzung ⟨2021, 1, 1⟩ ⟨2021, 12, 31⟩ true .nein = .offen := by decide
 
-/-- Adressaten: Abgeber ja, Verwalter nein, Eigentümergemeinschaft nur als Abgeber. -/
+/-- Adressaten: Abgeber ja, Verwalter nur für Wohnungseigentümer, Eigentümergemeinschaft nur als Abgeber. -/
 theorem adressat_beispiele :
-    istAdressat .abgeber false = true ∧ istAdressat .verwalter true = false ∧
-    istAdressat .eigentuemergemeinschaft true = true ∧ istAdressat .eigentuemergemeinschaft false = false := by
+    istAdressat .abgeber false false = true ∧ istAdressat .verwalter true false = false ∧ istAdressat .verwalter false true = true ∧
+    istAdressat .eigentuemergemeinschaft true false = true ∧ istAdressat .eigentuemergemeinschaft false true = false := by
   decide
 
 /-! ## Überschüsse, Fehlbeträge, Nachforderung (§ 21) -/

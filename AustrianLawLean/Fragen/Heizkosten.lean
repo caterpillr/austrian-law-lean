@@ -1,3 +1,4 @@
+import AustrianLawLean.HeizKG.Verfahren
 import AustrianLawLean.HeizKG.Aufteilung
 import AustrianLawLean.HeizKG.Abrechnung
 import AustrianLawLean.HeizKG.Verhaeltnis
@@ -70,16 +71,18 @@ theorem frage_einwendung :
   decide
 
 open HeizKG.Abrechnung in
-/-- **Frage:** Die Hausverwaltung legt keine Heizkostenabrechnung. Kann ich beim Gericht beantragen, dass die
-    Hausverwaltung dazu verhalten wird?
-    **Antwort:** Nein, nach der Rechtsprechung des OGH trifft die Pflicht zur Abrechnung nur den Abgeber
-    (RS0111294), nicht den Verwalter; ist die Eigentümergemeinschaft selbst Abgeber (sie übernimmt Wärme
-    und gibt sie im eigenen Namen weiter), richtet sich der Antrag gegen sie (RS0111295). In Gemeinden mit
-    Schlichtungsstelle ist zuerst diese anzurufen (§ 25 Abs 2 HeizKG mit § 39 MRG). Im Wohnungseigentum kann die
-    Abrechnung nach § 20 Abs 3 WEG 2002 auch unmittelbar vom Verwalter verlangt werden (RS0132061, ohne vorherige
-    Schlichtungsstelle); das rechnet `istAdressat` nicht. -/
+/-- **Frage:** Die Hausverwaltung legt keine Heizkostenabrechnung. Kann ich gegen die Hausverwaltung vorgehen?
+    **Antwort:** Als Wohnungseigentümer ja: Der Verwalter muss den Wohnungseigentümern die Heizkosten selbst abrechnen
+    (§ 20 Abs 3 WEG 2002, OGH 5 Ob 39/18y), und der Antrag geht gleich an das Gericht, auch wo es eine Schlichtungsstelle
+    gibt (RS0132061). Sonst nein: Nach dem HeizKG trifft die Pflicht nur den Abgeber der Wärme (RS0111294). Ist die
+    Eigentümergemeinschaft selbst Abgeber (sie übernimmt Wärme und gibt sie im eigenen Namen weiter), kann der Antrag
+    auch gegen sie gerichtet werden (RS0111295); dafür ist in Gemeinden mit Schlichtungsstelle zuerst diese anzurufen
+    (§ 25 Abs 2 HeizKG mit § 39 MRG). -/
 theorem frage_verwalter :
-    istAdressat .verwalter true = false ∧ istAdressat .eigentuemergemeinschaft true = true := by
+    istAdressat .verwalter true true = true ∧ istAdressat .verwalter true false = false ∧
+    istAdressat .eigentuemergemeinschaft true true = true ∧
+    HeizKG.Verfahren.kompetenz (.ausAbs1 .legung) "Leopoldstadt" true false true = some (.bezirksgericht "Leopoldstadt") ∧
+    HeizKG.Verfahren.kompetenz (.ausAbs1 .legung) "Leopoldstadt" true false false = some .schlichtungsstelle := by
   decide
 
 end AustrianLawLean.Fragen.Heizkosten

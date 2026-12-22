@@ -44,6 +44,7 @@ Kein `sorry`, `axiom`, `native_decide`, `#exit`, `debug.` oder `implemented_by`.
 | `Ausstattung.unwirtschaftlich`, Entscheidung vor 5. 6. 2021 und Messkosten über Energiekosten | `.ja` | sonstige Wertung | § 5 Abs 4 |
 | Fristen und `genehmigung`, deren Ende am Karfreitag hängt | Ja oder Nein | `offen` | § 903 ABGB, Art 5 EuFrÜb |
 | `genehmigung` ohne wirksame Einwendung vor Fristablauf | `.genehmigt` | `.nochOffen` (Stichtag ist Eingabe) | § 24 |
+| `Abrechnung.istAdressat`, `Fragen`, `frage_verwalter`: Wohnungseigentümer gegen die Hausverwaltung | nein | ja (Antrag direkt bei Gericht) | § 20 Abs 3 WEG 2002, OGH 5 Ob 39/18y, RS0132061 |
 | `Verhaeltnis.kostenregime` im Altfall ohne Vereinbarung | HeizKG | Regime des Rechtsverhältnisses, offen bleibt offen | § 29 Abs 7 |
 
 ## Die Liste ‚Vorhandene Module, die etwas nicht beachten‘ aus Paket 1
