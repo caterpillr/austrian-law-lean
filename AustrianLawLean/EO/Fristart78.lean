@@ -64,6 +64,8 @@ Die mit diesem Baustein umgestellten Definitionen (22. Dezember 2026, `-j 1`): I
 
 Nachlauf nach dem Review: 58 Handmutanten, alle getötet. 43 tauschen in den Verfahrensfristen `verfahren` gegen `materiell`; bis auf einen bricht sie ein Beispiel mit Ende am Karfreitag (`…_karfreitag`). In `Bestellung99.einstellung101` (Beseitigbarkeit offen) sind beide Arten am Ergebnis nicht zu unterscheiden, dort bricht nur der Beweis eines allgemeinen Satzes. 10 tauschen in `Lasten200.fristEnde201` und `Unpfaendbar250.erklaerungsfrist251a` (beide `materiell`) gegen `verfahren` und `ungeklaert`. 5 ändern die Länge der Fristen der §§ 54b, 54d und 288 um einen Tag. `tools/mutiere.py --def` für `fristEnde201`, `erklaerungsfrist251a`, `sperre288`, `vorlagefristEnde54` und `aufforderungsfristEnde54b`: 41 Mutanten, 32 gültig, 32 getötet, 9 ungültig.
 
+Zeitabläufe und die offenen Fristen der §§ 377, 400 und 476 (22. Dezember 2026, `-j 1`): 72 Handmutanten, alle getötet; sie tauschen in 15 Definitionen die Art gegen jede der drei anderen und ändern die Länge um eins (in `vergangen71a` nur die Art, die Länge ist dort Eingabe). `tools/mutiere.py --def` für dieselben Definitionen: 67 Mutanten, 52 gültig, 52 getötet, 15 ungültig.
+
 Zu den materiellen Fristen (Teil b) stehen die Zahlen im Bericht `reviews/2026-12-22-eo-fristen-freie-tage.md`.
 
 ## Nicht modelliert

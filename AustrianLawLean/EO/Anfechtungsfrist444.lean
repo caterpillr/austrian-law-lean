@@ -79,7 +79,7 @@ entspricht dem § 11 Abs 3 AnfO (`NOR12023217`).
 
 ## Mutationstest
 
-`tools/mutiere.py` (22. Dezember 2026), nach der Umstellung auf OGH 7 Ob 718/87 für die sechs geänderten Definitionen (`bisEnde444`, `vollstreckbarkeit444`, `mitteilungWirksam444`, `hemmungGilt444`, `inHemmung444`, `innerhalb444`): 49 Mutanten, 43 gültig, alle getötet, 6 ungültig. Zwei Handmutanten zur Regel in `bisEnde444` (§ 126 Abs 2 ZPO, keine Verschiebung) getötet, beide durch `freier_tag_444`. Die übrigen Definitionen sind unverändert und im ersten Lauf geprüft; dort überlebte nur ein gleichwertiger Mutant in `klageErfuellt444` (vertauschte Argumente der kommutativen Verknüpfung). Von Hand getötet: `ende444`, `zustellungWieKlage444`, `mitteilungWirkt444`. Nach dem Review: `rueckgerechnet444` 11 Mutanten, alle gültig und getötet.
+`tools/mutiere.py` (22. Dezember 2026), nach der Umstellung auf OGH 7 Ob 718/87 für die sechs geänderten Definitionen (`bisEnde444`, `vollstreckbarkeit444`, `mitteilungWirksam444`, `hemmungGilt444`, `inHemmung444`, `innerhalb444`): 49 Mutanten, 43 gültig, alle getötet, 6 ungültig. Zwei Handmutanten zur Regel in `bisEnde444` (§ 126 Abs 2 ZPO, keine Verschiebung) getötet, beide durch `freier_tag_444`. Die übrigen Definitionen sind unverändert und im ersten Lauf geprüft; dort überlebte nur ein gleichwertiger Mutant in `klageErfuellt444` (vertauschte Argumente der kommutativen Verknüpfung). Von Hand getötet: `ende444`, `zustellungWieKlage444`, `mitteilungWirkt444`. Nach dem Review: `rueckgerechnet444` 11 Mutanten, alle gültig und getötet. Nach der Änderung für ein Ende vor 2000: `bisEnde444` 8 Mutanten, 7 gültig, 7 getötet, 1 ungültig; vier Handmutanten zur Grenze (1999, 2001, `nein` statt offen, ohne Grenze) getötet.
 
 ## Nicht modelliert
 

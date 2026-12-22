@@ -64,7 +64,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text: § 382i (0 Treffer). Die Abfra
 
 ## Mutationstest
 
-`tools/mutiere.py`: 25 Mutanten, 20 gültig, 20 getötet, 0 überlebt, 5 ungültig (Fehler in einer Definition). Handmutanten (6 von 6 getötet) für die sechs Definitionen ohne gültigen Mutanten (`sofortZuVollziehen382i`, `mitnahme382i`, `einvernahme382i`, `verweisungStreitigerWeg382i`, `sicherheitsbehoerden382i`, `dritterAbschnitt382i`); sie brechen auch die drei Sätze, die kein Werkzeugmutant bricht.
+`tools/mutiere.py`: 25 Mutanten, 20 gültig, 20 getötet, 0 überlebt, 5 ungültig (Fehler in einer Definition). Handmutanten (6 von 6 getötet) für die sechs Definitionen ohne gültigen Mutanten (`sofortZuVollziehen382i`, `mitnahme382i`, `einvernahme382i`, `verweisungStreitigerWeg382i`, `sicherheitsbehoerden382i`, `dritterAbschnitt382i`); sie brechen auch die drei Sätze, die kein Werkzeugmutant bricht. Nachlauf nach der Umstellung auf `Fristart78` (`abholfrist382i`, `abholungRechtzeitig382i`, `-j 1`): 7 Mutanten, 4 gültig, 4 getötet, 3 ungültig; fünf Handmutanten (Art und Länge der Frist) getötet.
 
 ## Nicht modelliert
 

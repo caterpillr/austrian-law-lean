@@ -172,3 +172,91 @@ Prüfungen: Die sechs geänderten Module und ihre direkten Aufrufer (44 Module) 
 ## Gate
 
 Volles Gate am 22. 12. 2026 auf 2d075973 (main bis ddee7386, zusammen mit PR #1252 und der Prüfung Wohnungseigentumsvertrag): alle 18 Prüfungen grün, samt Negativkontrollen.
+
+# Teil (c): Zeitabläufe der EO, § 95 EheG und § 38 EPG
+
+Branch `eo-fristen-c`. Zeiten, bis zu deren Ende niemand handeln muss, rücken an einem freien Tag nicht mehr. Die Jahresfrist für den Aufteilungsantrag nach Scheidung oder Auflösung rückt jetzt. Kein Mensch hat die rechtliche Richtigkeit geprüft.
+
+## Zeitabläufe: Ende am rechnerischen Tag
+
+| § | Wirkung | Modell |
+|---|---|---|
+| 18 Abs 3 | Fortsetzung nach sechs Monaten Ruhen | `Vollzug16.ruhensfristEnde18` |
+| 45a Abs 1 Satz 2 | Fortsetzung nach drei Monaten | `Zahlungsvereinbarung45a.wartefristEnde45a` |
+| 71a Abs 2b Z 1, Abs 3 | Löschung aus der Ediktsdatei | `Ediktsdatei71.vergangen71a` |
+| 148 Z 2 (damit §§ 243, 282 Abs 1) | Sperre für eine neue Versteigerung | `Einstellung148.sperrEnde148` |
+| 158 Abs 2 | Fortsetzung nach einem Jahr | `Aufschiebung153.jahresEnde158` |
+| 252e | Sperre nach ergebnislosem Vollzug | `Vollzug252a.sechsMonate252e` |
+| 264a | Höchstdauer des Innehaltens | `Verkauf264.ende264a` |
+| 273 Abs 1 | Mindestabstand zum Termin | `Verwertung269.eingehaltenNach273` |
+| 275a Abs 2 | Höchstdauer des Innehaltens | `Verkaufsverwahrung274f.zeitraum275a` |
+| 277 Abs 3 Z 4 | Höchstdauer der Bietfrist | `Durchfuehrung276.bietfrist277` |
+| 336 Abs 3 | Sperre für den Rücktritt des Verkäufers | `Eigentumsvorbehalt336.ende336` |
+| 476 Abs 1 | Dauer der Auflage | `Vollzugsgebiete474.auflageende476` |
+
+Das ist eine Lesart (Art 5 EuFrÜb verlangt eine Handlung vor Ablauf der Frist). Die Gegenlesart nach § 126 Abs 2 ZPO und der Umfang der Suche stehen im Kopf von `Fristart78`. Eine Entscheidung zur EO ist nicht gefunden.
+
+## Offen geblieben
+
+* **§§ 377 Abs 4, 400:** OGH 6 Ob 594/92 lässt zu § 400 offen, ob die Frist materiell oder verfahrensrechtlich ist, und sagt zum freien Endtag nichts. Der Wortlaut und RS0005689 sprechen für eine reine Sperre. Beide Seiten stehen im Kopf, die Ergebnisse sind unverändert.
+* **§ 261 Abs 5:** ebenso, als eigene Annahme gekennzeichnet.
+* **§ 476 Abs 2 (Stellungnahme):** eigene Definition `stellungnahmeEnde476`. Eine Stellungnahme am letzten Tag der Auflage ist jedenfalls rechtzeitig (`stellungnahme476_bis_auflageende`).
+* **§ 382i Abs 1 Z 2:** Die zwei Tage treffen das Vollstreckungsorgan. Bisher rückten sie fest, jetzt ist das wie bei §§ 25 Abs 3, 25d und 252d offen.
+* **§ 71a:** Der Monatstag selbst bleibt offen. `uebrige71a_wie_119ZPO` gilt nur noch, wenn der Monatstag nicht rückt; `uebrige71a_anders_als_119ZPO` zeigt den Unterschied am Feiertag. Mit Teil (d) neu ansehen.
+
+## § 444 vor 2000
+
+Die Tageszählung beginnt am 1. 1. 2000. Endet die Anfechtungsfrist rechnerisch vorher, ist jetzt jeder Tag danach `offen`. Bisher war das nächste Kalenderjahr fest verspätet, falsch etwa bei Ende am Sonntag, 31. 12. 1995, und Klage am 2. 1. 1996.
+
+## § 95 EheG und § 38 EPG
+
+Im Volltext gelesen:
+
+| Entscheidung | Aussage | Trägt |
+|---|---|---|
+| OGH 2 Ob 636/90 (30. 1. 1991) | Präklusivfrist, nach §§ 902, 903 ABGB zu berechnen; Ende am Sonntag, 22. 1. 1989, Ablauf erst am 23. 1. 1989 | `EheG.Aufteilung.inJahresfrist95`; nur den Sonntag |
+| OGH 4 Ob 285/04x (14. 3. 2005) | materiellrechtlich; gewahrt durch Antragstellung bei Gericht, die Postaufgabe reicht nicht | Eingabe `tag` ist der Tag des Einlangens |
+| OGH 1 Ob 536/92 (19. 2. 1992) | materiellrechtliche Ausschlussfrist; Vergleichsverhandlungen | Hemmung nicht modelliert |
+| OGH 1 Ob 46/13s (11. 4. 2013) | Ausgleichszahlung kann im laufenden Verfahren auch nach dem Jahr verlangt werden | nicht modelliert, im Kopf genannt |
+
+* `EheG.Aufteilung` rechnete in ganzen Monaten und gibt jetzt eine Wertung aus Rechtskraft, Tag und Kalender. `EPG.Aufteilung` und § 382j Abs 4 EO verwenden dieselbe Rechnung; `monateSeit382j` ist entfallen.
+* **Nachgebildeter Fall:** `jahresfrist_sonntag_nachgebildet` rechnet mit 2016/2017, weil die Tageszählung 1989 nicht abdeckt. Name und Beschreibung sagen zuerst, dass die Daten übertragen sind, dann die echten.
+* Endet das Jahr vor 2000, ist jeder spätere Tag `offen`, nie ein falsches Ja oder Nein (`jahresfrist_vor_2000`).
+* **§ 38 EPG** ist eine Folgerung aus dem gleichen Wortlaut. Suche in der Justiz am 22. 12. 2026 (Rechtssätze und Entscheidungstexte): nichts gefunden. Die Folgerung steht im Modul und in der Antwort von `frage_aufteilung_frist`.
+
+## Im Review ansehen
+
+* **§ 95 EheG, Samstag und Feiertag:** Entschieden ist nur der Sonntag.
+* **§ 382j Abs 4:** Am Werktag nach einem freien Tag jetzt ‚nicht geregelt‘ statt `offen`; am Karfreitag weiter `offen`.
+* **§ 282 Abs 1:** Das Beispiel zu den zwei Sichten (Antrag oder Beschluss maßgebend) liegt jetzt auf dem 8. und 9. 12., weil am 9. 12. beide Sichten frei geben.
+
+## Weitere Fristen außerhalb der EO (nur Liste, nicht geändert)
+
+Fristen für eine Handlung, deren Ende im Modell an einem freien Tag nicht rückt. Gefunden mit einer Textsuche im Code; nicht vollständig und rechtlich nicht geprüft.
+
+| Norm | Modell | Rechnet mit |
+|---|---|---|
+| § 57 EheG (sechs Monate, zehn Jahre) | `EheG.Scheidung.verschuldensklageZulaessig` | Monatszahl |
+| § 14 Abs 4 EPG (ein Jahr) | `EPG.Aufloesung.klagefristEnde` | Tag gleicher Benennung |
+| § 16 Abs 2 EPG (sechs Monate, zehn Jahre) | `EPG.Aufloesung.verschuldensklageRechtzeitig` | Tag gleicher Benennung |
+| § 201 Abs 1 Z 1 ABGB (ein Jahr) | `ABGB.AdoptionEnde` | Monatszahl |
+| § 412 ABGB (ein Jahr) | `ABGB.ZuwachsNatuerlich.fristEnde412` | Tag gleicher Benennung |
+| § 936 Satz 2 ABGB (ein Jahr) | `ABGB.Vorvertrag.recht936` | Tag gleicher Benennung |
+| § 1097 Satz 2, § 1111 Satz 2 ABGB (sechs Monate, ein Jahr) | `ABGB.BestandGebrauch.fristende1097`, `fristende1111` | Tag gleicher Benennung |
+| Art. 4 § 11 Z 1 BGBl. I Nr. 58/2004 (ein Jahr) | `ABGB.UebergangAbstammung2005.rechtzeitig` | Tag gleicher Benennung |
+| § 10 Abs 5, § 12a Abs 2 und 8 MRG (sechs Monate, ein Jahr) | `MRG.VeraenderungErsatz` | Tag gleicher Benennung |
+| § 16 Abs 8 MRG (drei Jahre, sechs Monate) | `MRG.Mietzins.ueberpruefungRechtzeitig` | Monatszahl |
+| § 13 PHG (zehn Jahre) | `PHG.Haftung.erloschen` | Monatszahl |
+| § 22 Abs 7 KMG (zehn Jahre) | `KMG.Prospektverfahren.rechtzeitigGeltendGemacht` | Tag gleicher Benennung |
+| § 25 Abs 3 GSpG (drei Jahre) | `GSpG.Spielbank.klagefristGewahrt` | Monatszahl |
+| § 38 Abs 1 Satz 2 VersVG (drei Monate) | `VersVG.Praemienverzug.ruecktrittFiktion` | Tag gleicher Benennung |
+
+## Prüfungen
+
+Beim Schreiben kein Gate, kein Vollbau; `LEAN_NUM_THREADS=2`, Mutation `-j 1`.
+
+* `lake build --wfail` für die geänderten Module und alle, die direkt oder mittelbar von ihnen abhängen (138 Module): OK.
+* Handmutanten: 102, alle getötet. 72 zu den Zeitabläufen und den Fristen der §§ 377, 400 und 476 (Art getauscht, Länge um eins geändert), 5 zu § 382i, 4 zu § 444, 4 zu § 382j, 15 zu § 95 EheG, 2 zu § 38 EPG.
+* `mutiere.py --def` für die geänderten Definitionen (19 Module): 104 Mutanten, 80 gültig, 80 getötet, 24 ungültig.
+* `stellen.py --streng`, `hinweise.py`, `zitate.py --offline` für die geänderten Module, `check_sources.sh --ohne-tests` und `module_erzeugen.py --pruefen`: OK. `zitate.py` prüft offline nur Dokumente im Zwischenspeicher.
+* Link-Prüfung: nicht gelaufen, sie braucht den Vollbau.
