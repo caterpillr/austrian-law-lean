@@ -297,7 +297,7 @@ inductive Lesart249 where
   | nachEinspruchsfrist
   deriving DecidableEq, Repr
 
-/-- **§ 249 Abs 3 Satz 1 (je Lesart):** Darf an dem Tag eine Vollzugshandlung vorgenommen werden? Nur im vereinfachten Bewilligungsverfahren (Tatsache; sonst sagt Satz 1 nichts). ‚frühestens 14 Tage nach Zustellung der Bewilligung‘ ist eine notwendige Bedingung: ohne Zustellung `ausgeschlossen`. Nach der Lesart ab dem 14. Tag ist der Tag Zustellung plus 14 der erste erlaubte; nach der Lesart der Einspruchsfrist erst der Tag nach deren Ende (`Bewilligungsverfahren54b.einspruchsfristEnde54c`, offener Rahmen bei einem freien Tag).
+/-- **§ 249 Abs 3 Satz 1 (je Lesart):** Darf an dem Tag eine Vollzugshandlung vorgenommen werden? Nur im vereinfachten Bewilligungsverfahren (Tatsache; sonst sagt Satz 1 nichts). ‚frühestens 14 Tage nach Zustellung der Bewilligung‘ ist eine notwendige Bedingung: ohne Zustellung `ausgeschlossen`. Nach der Lesart ab dem 14. Tag ist der Tag Zustellung plus 14 der erste erlaubte; nach der Lesart der Einspruchsfrist erst der Tag nach deren Ende (`Bewilligungsverfahren54b.einspruchsfristEnde54c`, ein Ende an einem freien Tag rückt nach § 126 Abs 2 ZPO).
     * @key p249/abs3/satz1 -/
 def vollzugshandlungNach249 (l : Lesart249) (k : Fristkalender) (vereinfacht : Bool) (zustellung : Option KalenderTag) (tag : KalenderTag) :
     Ausgang :=
@@ -510,10 +510,8 @@ theorem verzeichnis249_beispiele :
 theorem einspruchsfrist249_bis_vierzehn (k : Fristkalender) (z tag : KalenderTag) (h : tag.val.toTag ≤ z.val.toTag + 14) :
     (Bewilligungsverfahren54b.einspruchsfristEnde54c k z).rechtzeitig tag.val.toTag = .ja := by
   apply Grundlagen.Fristende.rechtzeitig_ja_wenn_le_frueh
-  have h1 := Grundlagen.Fristende.ende_frueh_nie_frueher .keine k (z.val.toTag + 14)
   have h2 := Grundlagen.Fristende.ende_frueh_nie_frueher .zpo126 k (z.val.toTag + 14)
-  simp only [Bewilligungsverfahren54b.einspruchsfristEnde54c, Bewilligung7.rahmen7, Grundlagen.Fristende.aus_frueh]
-  exact Nat.le_min.mpr ⟨Nat.le_trans h h1, Nat.le_trans h h2⟩
+  exact Nat.le_trans h h2
 
 /-- **§ 249 Abs 3 Satz 1 (für alle Kalender und Zustellungen):** Am Zustelltag ist jede Vollzugshandlung ausgeschlossen, obwohl der Vollzugsauftrag auch im vereinfachten Verfahren sofort zu erteilen ist (`Vollstreckungsorgan24.vollzugsauftrag25`). Am Tag Zustellung plus 14 weichen die Lesarten immer ab: ab dem 14. Tag erlaubt, nach der Einspruchsfrist noch `ausgeschlossen` (zusammen `offen`). -/
 theorem vollzugshandlung249_zustelltag (k : Fristkalender) (z : KalenderTag) :
@@ -538,12 +536,12 @@ theorem vollzugshandlung249_wie_54c (k : Fristkalender) (z tag : KalenderTag) (h
   have hn : ¬ tag.val.toTag < z.val.toTag := by omega
   simp [vollzugshandlungNach249, Bewilligungsverfahren54b.rechtzeitig54c, hn]
 
-/-- **§ 249 Abs 3 Satz 1 (Feiertag):** Zustellung am 24. November 2026; der Tag Zustellung plus 14 ist der Feiertag 8. Dezember, die Einspruchsfrist endet am 8. oder (§ 126 Abs 2 ZPO) am 9. Dezember. Am 7. Dezember ausgeschlossen, am 8. und 9. Dezember `offen`, ab 10. Dezember erlaubt. Ohne vereinfachtes Verfahren sagt Satz 1 nichts, ohne Zustellung ausgeschlossen. -/
+/-- **§ 249 Abs 3 Satz 1 (Feiertag):** Zustellung am 24. November 2026; der Tag Zustellung plus 14 ist der Feiertag 8. Dezember, die Einspruchsfrist endet nach § 126 Abs 2 ZPO am 9. Dezember. Am 7. Dezember ausgeschlossen, am 8. und 9. Dezember `offen` (die Lesarten weichen ab), ab 10. Dezember erlaubt. Ohne vereinfachtes Verfahren sagt Satz 1 nichts, ohne Zustellung ausgeschlossen. -/
 theorem vollzugshandlung249_feiertag :
     vollzugshandlung249 (argKalender .offen) true (some (kt 2026 11 24)) (kt 2026 12 7) = .ausgeschlossen ∧
     vollzugshandlungNach249 .abVierzehntemTag (argKalender .offen) true (some (kt 2026 11 24)) (kt 2026 12 8) = .nichtGeregelt ∧
     vollzugshandlungNach249 .nachEinspruchsfrist (argKalender .offen) true (some (kt 2026 11 24)) (kt 2026 12 8) = .ausgeschlossen ∧
-    vollzugshandlungNach249 .nachEinspruchsfrist (argKalender .offen) true (some (kt 2026 11 24)) (kt 2026 12 9) = .offen ∧
+    vollzugshandlungNach249 .nachEinspruchsfrist (argKalender .offen) true (some (kt 2026 11 24)) (kt 2026 12 9) = .ausgeschlossen ∧
     vollzugshandlung249 (argKalender .offen) true (some (kt 2026 11 24)) (kt 2026 12 8) = .offen ∧
     vollzugshandlung249 (argKalender .offen) true (some (kt 2026 11 24)) (kt 2026 12 9) = .offen ∧
     vollzugshandlung249 (argKalender .offen) true (some (kt 2026 11 24)) (kt 2026 12 10) = .nichtGeregelt ∧

@@ -1,11 +1,12 @@
 import AustrianLawLean.EO.Verwaltung188
 import AustrianLawLean.EO.Rekurs65
 import AustrianLawLean.EO.Edikt167
+import AustrianLawLean.EO.Fristart78
 
 /-!
 # Widerspruch, Erteilung, Versagung, Rekurs und Aufhebung des Zuschlags (§§ 182, 183, 184, 185, 186, 187, 187a EO)
 
-Das Modul erfasst die Belehrung und Befragung nach dem Schluss der Versteigerung und die Erklärungen, auf die Bedacht zu nehmen ist (§ 182); die Erteilung des Zuschlags, die Zustellung binnen acht Tagen (über `Saeumnis55a.fristEnde56`), den Vorbehalt nach den Grundverkehrsgesetzen (als `Verwaltung188.Zuschlag190`, wie § 190 Abs 2), die Ausfertigung, die Bekanntmachung mit dem Verweis auf §§ 168 und 170 Abs 3 (über `Edikt167.pflicht168` und `Edikt167.beilage170`) und die Anmerkung (§ 183); die abschließenden Widerspruchsgründe mit der Monatsfrist der Z 1 (§ 184); die Entscheidung über den Widerspruch und die Bindung an die Anbote (über `Termin177.meistbot177`, § 185); die Versagung, ihre Heilung und ihre Anmerkung mit der Rückbeziehung (über `GBG.Rangordnung`, § 186); den Rekurs gegen Erteilung und Versagung, die Frist von 14 Tagen für den Abwesenden und die Frist des Anwesenden nach § 521 ZPO (über `Rekurs65.rekursRechtzeitig65`, § 187); und die Aufhebung des Zuschlags auf Antrag des Verpflichteten mit ihren Fristen (über `Saeumnis55a.fristEnde56` und `Bewilligung7.rahmen7`) neben § 189 Abs 1 (`Verwaltung188.anfechtung189`, § 187a). Was nur die Liegenschaft nennt, gilt für Anteil, Superädifikat und Baurecht über `Versteigerung133.liegenschaft238`.
+Das Modul erfasst die Belehrung und Befragung nach dem Schluss der Versteigerung und die Erklärungen, auf die Bedacht zu nehmen ist (§ 182); die Erteilung des Zuschlags, die Zustellung binnen acht Tagen (über `Saeumnis55a.fristEnde56`), den Vorbehalt nach den Grundverkehrsgesetzen (als `Verwaltung188.Zuschlag190`, wie § 190 Abs 2), die Ausfertigung, die Bekanntmachung mit dem Verweis auf §§ 168 und 170 Abs 3 (über `Edikt167.pflicht168` und `Edikt167.beilage170`) und die Anmerkung (§ 183); die abschließenden Widerspruchsgründe mit der Monatsfrist der Z 1 (§ 184); die Entscheidung über den Widerspruch und die Bindung an die Anbote (über `Termin177.meistbot177`, § 185); die Versagung, ihre Heilung und ihre Anmerkung mit der Rückbeziehung (über `GBG.Rangordnung`, § 186); den Rekurs gegen Erteilung und Versagung, die Frist von 14 Tagen für den Abwesenden und die Frist des Anwesenden nach § 521 ZPO (über `Rekurs65.rekursRechtzeitig65`, § 187); und die Aufhebung des Zuschlags auf Antrag des Verpflichteten mit ihren Fristen (über `Saeumnis55a.fristEnde56` und `Fristart78.ende78`) neben § 189 Abs 1 (`Verwaltung188.anfechtung189`, § 187a). Was nur die Liegenschaft nennt, gilt für Anteil, Superädifikat und Baurecht über `Versteigerung133.liegenschaft238`.
 
 Fassung: RIS, geltende Fassung vom 20. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 182 (`NOR40237089`), § 183 (`NOR40237090`), § 184 (`NOR40234075`), § 185 (`NOR40237091`), § 186 (`NOR40237092`), § 187 (`NOR40237093`), § 187a (`NOR40163864`).
 
@@ -192,7 +193,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text, unter der geltenden Nummer, er
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **‚nicht einmal einen Monat‘ (§ 184 Abs 1 Z 1):** Am Tag, der dem Tag der Aufnahme im Folgemonat entspricht, sagt der Text nicht, ob der Monat voll ist: `offen` (`z1Mangel184_grenze`). Die Monatsfrist ist ein Abstand zwischen zwei Ereignissen, keine Handlungsfrist; sie verschiebt sich nicht.
-* **Acht Tage (§ 183 Abs 1 Satz 2, Abs 3 Satz 1, § 185 Abs 3):** Ordnungsfristen des Gerichts; das Modell rechnet sie wie § 56 Abs 3 mit offenem Rahmen und nennt keine Folge der Überschreitung (`achtTage183`).
+* **Acht Tage (§ 183 Abs 1 Satz 2, Abs 3 Satz 1, § 185 Abs 3):** Ordnungsfristen des Gerichts; ob ein Ende an einem freien Tag rückt, bleibt offen (`Fristart78`, ungeklärte Art); das Modell nennt keine Folge der Überschreitung (`achtTage183`).
 * **Aufschiebung nach § 187a Abs 1:** ‚aufzuheben und bis zur Entscheidung darüber das Exekutionsverfahren aufzuschieben, wenn‘: das Modell knüpft beides an dieselben Voraussetzungen (`aufhebung187a`).
 * **Vier Wochen (§ 187a Abs 4):** als 28 Tage ab dem späteren der Tage von Zustellung und Rechtskraft; beide Fristen müssen gewahrt sein (`frist187a_feiertag`).
 * **‚die im § 180 bezeichneten Urkunden‘ (§ 186 Abs 2 Satz 2, Verweis ins Leere):** Der geltende § 180 (`NOR40233699`) nennt seit BGBl. I Nr. 86/2021 keine Urkunden; den Nachweis der Vertretungsbefugnis durch öffentliche Urkunden oder öffentlich beglaubigte Vollmacht regelte § 180 Abs 2 Satz 1 der Fassung vom 30. Juni 2021 (`NOR40009551`). Lesart als Eingabe (`Lesart186`: Verweis auf die früheren Urkunden oder ins Leere), beide gerechnet (`versagung186_beispiele`); der Mangel des Vadiums bleibt nach beiden heilbar (`versagung186_vadium_beseitigt`).
@@ -212,8 +213,8 @@ Das Modul `Zuschlag182` bildet §§ 182 bis 187a EO in Definitionen und Sätzen 
 * **§ 185 Abs 2 (`fortgang185_nie_beide`):** Wiederaufnahme und neuer Termin bestehen nie zugleich; gebunden ist nur das nicht entkräftete Anbot (`fortgang185_beispiele`).
 * **§ 186 Abs 2 Satz 2 (`versagung186_vadium_beseitigt`):** Für alle Mängel, Lesarten und Sichten führt ein vor der Entscheidung beseitigter Vadiummangel nie zur Versagung.
 * **§ 187 Abs 1 Satz 1 (`rekurs187_nur`):** Für alle Gründe und Sichten: wer nicht anwesend, nicht nach § 171 zu verständigen und nicht Ersteher ist, kann den Zuschlag nicht anfechten.
-* **§ 187 Abs 1 Satz 4, Feiertag (`rekurs187_beispiele`):** Termin am 24. 11. 2026, 14 Tage bis zum Feiertag 8. 12., offen bis 9. 12.; danach absolut ausgeschlossen (RS0003220).
-* **§ 187a Abs 4, Feiertag (`frist187a_feiertag`):** Termin am 8. 9. 2026; die drei Monate enden am Feiertag 8. 12., offen bis 9. 12., und begrenzen die später beginnenden vier Wochen.
+* **§ 187 Abs 1 Satz 4, Feiertag (`rekurs187_beispiele`):** Termin am 24. 11. 2026, 14 Tage bis zum Feiertag 8. 12., verschoben auf den 9. 12.; danach absolut ausgeschlossen (RS0003220).
+* **§ 187a Abs 4, Feiertag (`frist187a_feiertag`):** Termin am 8. 9. 2026; die drei Monate enden am Feiertag 8. 12., verschoben auf den 9. 12., und begrenzen die später beginnenden vier Wochen.
 * **§ 187a neben § 189 Abs 1 (`aufhebung187a_neben_189`):** § 189 Abs 1 schließt die Anfechtung des rechtskräftigen Zuschlags wegen Aufhebung des Titels aus; § 187a Abs 2 erlaubt die Aufhebung schon bei geltend gemachter Nichtigkeit des Titels (besondere Regel). § 187a Abs 3 schließt für alle Eingaben aus (`aufhebung187a_abs3`).
 
 **Annahmen:**
@@ -221,7 +222,7 @@ Das Modul `Zuschlag182` bildet §§ 182 bis 187a EO in Definitionen und Sätzen 
 * **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`); nach einem Beitritt kommt es auf den Antrag des führenden betreibenden Gläubigers an (§ 502 Abs 5). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Rechtsfolge = `besteht`; ‚kann‘ = Befugnis (`besteht`); ‚nur‘, ‚kein Bedacht‘, ‚nicht zu versagen‘, ‚nicht berechtigt‘, ‚nicht aufzuheben‘ und ‚keine Rückabwicklung‘ = `ausgeschlossen`; Schweigen des Textes = ‚nicht geregelt‘.
 * Beträge in Cent. Anwesenheit, Widerspruch, Termin, Zustellung, Rechtskraft, Erscheinen, Beseitigung, Grundverkehr, Antrag, Aufhebung und Zeitpunkte des Einlangens sind Tatsachen; Begründetheit, Zulässigkeit des Anbots, eigenes Recht, Beeinträchtigung, Wirksamkeitsvoraussetzung, die Voraussetzungen des § 187a und die Erforderlichkeit weiterer Verfügungen sind Wertungen.
-* Tage als `KalenderTag`. Fristberechnung: der Tag des Termins bzw. des Fristbeginns zählt nicht; Verschiebung offen zwischen keiner und § 126 Abs 2 ZPO; die Frist des anwesenden Rekurrenten über `Rekurs65.rekursRechtzeitig65` (Rechtsprechungs-Sicht, ohne Antrag auf Beigebung eines Rechtsanwalts).
+* Tage als `KalenderTag`. Fristberechnung: der Tag des Termins bzw. des Fristbeginns zählt nicht; ein Ende an einem freien Tag rückt bei den Verfahrensfristen (§§ 187 und 187a) nach § 126 Abs 2 ZPO über § 78 Abs 1 EO (`Fristart78.ende78`), bei den acht Tagen des Gerichts bleibt das offen; die Frist des anwesenden Rekurrenten über `Rekurs65.rekursRechtzeitig65` (Rechtsprechungs-Sicht, ohne Antrag auf Beigebung eines Rechtsanwalts).
 * Unmögliche Eingaben ergeben `none`: Termin vor der Aufnahme des Edikts (`z1Mangel184`), Tag vor dem Termin (`achtTage183`), ungültige Folge von Geboten (`bindung185`), Zustellung oder Rechtskraft vor dem Termin (`frist187a`).
 
 ## Mutationstest
@@ -400,7 +401,7 @@ def zustellung183 (g : Gegenstand97) : Empfaenger183 → Ausgang
 /-- **§ 183 Abs 1 Satz 2, Abs 3 Satz 1, § 185 Abs 3 (Fristende, offener Rahmen):** ‚innerhalb acht Tagen nach dem Versteigerungstermin‘: der Tag des Termins zählt nicht (§ 125 ZPO über § 78 EO); ein Ende an einem freien Tag zwischen keiner Verschiebung und § 126 Abs 2 ZPO (`Saeumnis55a.fristEnde56`).
     * @key p183/abs1/satz2 -/
 def achtTageEnde183 (k : Fristkalender) (termin : KalenderTag) : Ende :=
-  Saeumnis55a.fristEnde56 k termin 8
+  Saeumnis55a.fristEnde56 .ungeklaert k termin 8
 
 /-- **§ 183 Abs 1 Satz 2, Abs 3 Satz 1, § 185 Abs 3:** Ist die Handlung des Gerichts (Zustellung, Bekanntmachung) am Tag innerhalb der acht Tage? Bis zum Fristende `ja`, im offenen Rahmen `offen`, danach `nein`. Ein Tag vor dem Termin ist unmöglich: `none`.
     * @key p183/abs1/satz2 -/
@@ -641,14 +642,14 @@ inductive Rekursgrund187 where
   | anderer
   deriving DecidableEq, Repr
 
-/-- **§ 187 Abs 1 Satz 4 (Fristende, offener Rahmen):** ‚innerhalb einer Frist von 14 Tagen nach dem Versteigerungstermin‘: der Tag des Termins zählt nicht; ein Ende an einem freien Tag zwischen keiner Verschiebung und § 126 Abs 2 ZPO (`Saeumnis55a.fristEnde56`).
+/-- **§ 187 Abs 1 Satz 4 (Fristende):** ‚innerhalb einer Frist von 14 Tagen nach dem Versteigerungstermin‘: der Tag des Termins zählt nicht; ein Ende an einem freien Tag rückt nach § 126 Abs 2 ZPO (`Saeumnis55a.fristEnde56`).
     * @key p187/abs1/satz4 -/
 def fristEnde187 (k : Fristkalender) (termin : KalenderTag) : Ende :=
-  Saeumnis55a.fristEnde56 k termin 14
+  Saeumnis55a.fristEnde56 .verfahren k termin 14
 
 /-- **§ 187 Abs 1 und 2 (je Sicht):** Kann der Rekurrent den Zuschlagsbeschluss mit dem Rekurs aus dem Grund anfechten (Befugnis, nicht die Frist des § 65)?
 Abs 2: der als Ersteher Bezeichnete, wenn ihm der Zuschlag nicht oder nicht so zu erteilen war: `besteht`.
-Satz 4: ein nach § 171 Satz 1 zu Verständigender, der nicht anwesend war, kann den Mangel der Z 3 binnen 14 Tagen nach dem Termin (`fristEnde187`, am Tag der Einbringung) geltend machen: bis zum Fristende `besteht`, im offenen Rahmen `offen`, danach `ausgeschlossen` (die Frist gilt ‚absolut‘, OGH RS0003220). Nach der **Rechtsprechung** nur, wer selbst nicht verständigt wurde (OGH RS0003174: sonst `ausgeschlossen`).
+Satz 4: ein nach § 171 Satz 1 zu Verständigender, der nicht anwesend war, kann den Mangel der Z 3 binnen 14 Tagen nach dem Termin (`fristEnde187`, am Tag der Einbringung) geltend machen: bis zum Fristende `besteht`, danach `ausgeschlossen` (die Frist gilt ‚absolut‘, OGH RS0003220). Nach der **Rechtsprechung** nur, wer selbst nicht verständigt wurde (OGH RS0003174: sonst `ausgeschlossen`).
 Satz 1: sonst ‚nur‘, wer anwesend und zu befragen war (sonst `ausgeschlossen`). Satz 3: einen Mangel nach § 184 ‚nur‘, wenn er deswegen erfolglos widersprochen hat (sonst `ausgeschlossen`). Satz 2: aus einem Mangel nach § 184, der Aktenwidrigkeit und dem anderen Grundstück `besteht`; einen anderen Grund nennt der **Wortlaut** nicht (‚nicht geregelt‘), nach der **Rechtsprechung** kann der Rekurs ‚nur in folgenden drei Fällen erhoben werden‘ (OGH RS0003206, RS0003269: `ausgeschlossen`).
     * @key p187/abs1/satz1
     * @key p187/abs1/satz2
@@ -737,16 +738,16 @@ structure Aufhebung187a where
   schonGeltend : Wertung
   deriving DecidableEq, Repr
 
-/-- **§ 187a Abs 4 Satz 1 und 2 (Fristende, offener Rahmen):** ‚binnen vier Wochen ab dem Tag, an dem der Beschluss über die Erteilung des Zuschlags der verpflichteten Partei wirksam zugestellt wurde‘, ‚jedenfalls nicht vor Rechtskraft des Zuschlags‘: Beginn am späteren der beiden Tage, vier Wochen als 28 Tage, der Tag des Beginns zählt nicht (`Saeumnis55a.fristEnde56`).
+/-- **§ 187a Abs 4 Satz 1 und 2 (Fristende):** ‚binnen vier Wochen ab dem Tag, an dem der Beschluss über die Erteilung des Zuschlags der verpflichteten Partei wirksam zugestellt wurde‘, ‚jedenfalls nicht vor Rechtskraft des Zuschlags‘: Beginn am späteren der beiden Tage, vier Wochen als 28 Tage, der Tag des Beginns zählt nicht (`Saeumnis55a.fristEnde56`).
     * @key p187a/abs4/satz1
     * @key p187a/abs4/satz2 -/
 def wochenEnde187a (k : Fristkalender) (zustellung rechtskraft : KalenderTag) : Ende :=
-  Saeumnis55a.fristEnde56 k (if zustellung.val.toTag < rechtskraft.val.toTag then rechtskraft else zustellung) 28
+  Saeumnis55a.fristEnde56 .verfahren k (if zustellung.val.toTag < rechtskraft.val.toTag then rechtskraft else zustellung) 28
 
-/-- **§ 187a Abs 4 Satz 3 (Fristende, offener Rahmen):** ‚längstens binnen drei Monaten nach dem Versteigerungstermin‘ (`Datum.plusMonate`); Verschiebung offen zwischen keiner und § 126 Abs 2 ZPO (`Bewilligung7.rahmen7`).
+/-- **§ 187a Abs 4 Satz 3 (Fristende):** ‚längstens binnen drei Monaten nach dem Versteigerungstermin‘ (`Datum.plusMonate`); ein Ende an einem freien Tag rückt nach § 126 Abs 2 ZPO (`Fristart78.ende78`, Verfahrensfrist).
     * @key p187a/abs4/satz3 -/
 def monateEnde187a (k : Fristkalender) (termin : KalenderTag) : Ende :=
-  Bewilligung7.rahmen7 .keine .zpo126 k (Datum.plusMonate termin.val 3).toTag
+  Fristart78.ende78 .verfahren k (Datum.plusMonate termin.val 3).toTag
 
 /-- **§ 187a Abs 4 Satz 1 bis 3:** Ist der Aufhebungsantrag am Tag der Einbringung rechtzeitig? Beide Fristen (`wochenEnde187a`, `monateEnde187a`) müssen gewahrt sein (Kleene-‚und‘). Eine Zustellung oder eine Rechtskraft vor dem Termin ist unmöglich: `none`.
     * @key p187a/abs4/satz1
@@ -956,7 +957,7 @@ def rekurrent187 : Rekurrent187 :=
 def abwesend187 : Rekurrent187 :=
   { anwesend := false, zuBefragen := false, widersprochen := [], zuVerstaendigen171 := true, nichtVerstaendigt := true, ersteher := false }
 
-/-- **§ 187 Abs 1 und 2:** Wegen Z 4 widersprochen: Rekurs aus Z 4, nicht aus Z 6; Aktenwidrigkeit: ja; ein anderer Grund oder ein Umstand außerhalb des § 184: nach dem Wortlaut nichts, nach der Rechtsprechung ausgeschlossen (`offen`); Z 1 ohne Widerspruch: ausgeschlossen. Nicht anwesend: nur Z 3. Termin am 24. 11. 2026: 14 Tage bis zum Feiertag 8. 12., offen bis 9. 12., am 10. 12. ausgeschlossen. Der Ersteher kann rügen, dass ihm nicht zuzuschlagen war; ein anderer Anwesender nach dem Wortlaut nicht geregelt, nach der Rechtsprechung nicht. -/
+/-- **§ 187 Abs 1 und 2:** Wegen Z 4 widersprochen: Rekurs aus Z 4, nicht aus Z 6; Aktenwidrigkeit: ja; ein anderer Grund oder ein Umstand außerhalb des § 184: nach dem Wortlaut nichts, nach der Rechtsprechung ausgeschlossen (`offen`); Z 1 ohne Widerspruch: ausgeschlossen. Nicht anwesend: nur Z 3. Termin am 24. 11. 2026: 14 Tage bis zum Feiertag 8. 12., verschoben auf den 9. 12., am 10. 12. ausgeschlossen. Der Ersteher kann rügen, dass ihm nicht zuzuschlagen war; ein anderer Anwesender nach dem Wortlaut nicht geregelt, nach der Rechtsprechung nicht. -/
 theorem rekurs187_beispiele :
     rekurs187 kalender2026 (kt 2026 11 24) (kt 2026 12 1) rekurrent187 (.mangel .z4) = .besteht ∧
     rekurs187 kalender2026 (kt 2026 11 24) (kt 2026 12 1) rekurrent187 (.mangel .z6) = .ausgeschlossen ∧
@@ -970,7 +971,7 @@ theorem rekurs187_beispiele :
     rekurs187 kalender2026 (kt 2026 11 24) (kt 2026 12 1) rekurrent187 (.mangel .z1) = .ausgeschlossen ∧
     rekurs187 kalender2026 (kt 2026 11 24) (kt 2026 12 1) abwesend187 .aktenwidrig = .ausgeschlossen ∧
     rekurs187 kalender2026 (kt 2026 11 24) (kt 2026 12 8) abwesend187 (.mangel .z3) = .besteht ∧
-    rekurs187 kalender2026 (kt 2026 11 24) (kt 2026 12 9) abwesend187 (.mangel .z3) = .offen ∧
+    rekurs187 kalender2026 (kt 2026 11 24) (kt 2026 12 9) abwesend187 (.mangel .z3) = .besteht ∧
     rekurs187 kalender2026 (kt 2026 11 24) (kt 2026 12 10) abwesend187 (.mangel .z3) = .ausgeschlossen ∧
     rekurs187 kalender2026 (kt 2026 11 24) (kt 2026 12 1) { abwesend187 with ersteher := true } .nichtZuErteilen = .besteht ∧
     rekurs187 kalender2026 (kt 2026 11 24) (kt 2026 12 1) rekurrent187 (.mangel .z3) = .ausgeschlossen := by
@@ -1005,17 +1006,30 @@ theorem versagungsrekurs187_beispiele :
     kenntnis187 .rekursberechtigt = .nichtGeregelt ∧ kenntnis187 .sonstiger = .nichtGeregelt ∧
     verfuegung187 .ja = .besteht ∧ verfuegung187 .nein = .nichtGeregelt := by decide
 
-/-- **§ 187a Abs 4, Fristende auf einem Feiertag:** Termin am Dienstag, 8. 9. 2026; Zustellung am 15. 9., Rechtskraft am 1. 10.: vier Wochen ab 1. 10. bis 29. 10. Rechtskraft erst am 20. 11.: die vier Wochen liefen bis 18. 12., aber drei Monate nach dem Termin enden am Feiertag 8. 12., offen bis 9. 12.: am 8. 12. rechtzeitig, am 9. 12. `offen`, am 10. 12. verspätet. Zustellung und Rechtskraft am Tag des Termins (rechnerisch): vier Wochen bis 6. 10. Zustellung vor dem Termin `none`. -/
+/-- **§ 187a Abs 4, Fristende auf einem Feiertag:** Termin am Dienstag, 8. 9. 2026; Zustellung am 15. 9., Rechtskraft am 1. 10.: vier Wochen ab 1. 10. bis 29. 10. Rechtskraft erst am 20. 11.: die vier Wochen liefen bis 18. 12., aber drei Monate nach dem Termin enden am Feiertag 8. 12., verschoben auf den 9. 12.: am 8. und 9. 12. rechtzeitig, am 10. 12. verspätet. Zustellung und Rechtskraft am Tag des Termins (rechnerisch): vier Wochen bis 6. 10. Zustellung vor dem Termin `none`. -/
 theorem frist187a_feiertag :
-    monateEnde187a kalender2026 (kt 2026 9 8) = .offen (kt 2026 12 8).val.toTag (kt 2026 12 9).val.toTag ∧
+    monateEnde187a kalender2026 (kt 2026 9 8) = .am (kt 2026 12 9).val.toTag ∧
     frist187a kalender2026 (kt 2026 9 8) (kt 2026 9 15) (kt 2026 10 1) (kt 2026 10 29) = some .ja ∧
     frist187a kalender2026 (kt 2026 9 8) (kt 2026 9 15) (kt 2026 10 1) (kt 2026 10 30) = some .nein ∧
     frist187a kalender2026 (kt 2026 9 8) (kt 2026 9 15) (kt 2026 11 20) (kt 2026 12 8) = some .ja ∧
-    frist187a kalender2026 (kt 2026 9 8) (kt 2026 9 15) (kt 2026 11 20) (kt 2026 12 9) = some .offen ∧
+    frist187a kalender2026 (kt 2026 9 8) (kt 2026 9 15) (kt 2026 11 20) (kt 2026 12 9) = some .ja ∧
     frist187a kalender2026 (kt 2026 9 8) (kt 2026 9 15) (kt 2026 11 20) (kt 2026 12 10) = some .nein ∧
     frist187a kalender2026 (kt 2026 9 8) (kt 2026 9 8) (kt 2026 9 8) (kt 2026 10 6) = some .ja ∧
     frist187a kalender2026 (kt 2026 9 8) (kt 2026 9 8) (kt 2026 9 8) (kt 2026 10 7) = some .nein ∧
     frist187a kalender2026 (kt 2026 9 8) (kt 2026 9 7) (kt 2026 10 1) (kt 2026 10 2) = none := by
+  decide +kernel
+
+/-- **§ 187 Abs 1 Satz 4 und § 187a Abs 4 (Fristende):** Termin am Mittwoch, 25. 11. 2026: vierzehn Tage enden am Mittwoch, 9. 12. Zustellung und Rechtskraft am 10. 11.: vier Wochen enden rechnerisch am Feiertag 8. 12. und rücken auf den 9. 12. -/
+theorem fristen187_187a_grenze :
+    fristEnde187 kalender2026 (kt 2026 11 25) = .am (kt 2026 12 9).val.toTag ∧
+    wochenEnde187a kalender2026 (kt 2026 11 10) (kt 2026 11 10) = .am (kt 2026 12 9).val.toTag := by
+  decide +kernel
+
+/-- **§ 187 Abs 1 Satz 4 und § 187a Abs 4, Ende am Karfreitag:** Termin am 20. 3. 2026 (14 Tage), Zustellung und Rechtskraft am 6. 3. 2026 (vier Wochen) oder Termin am 3. 1. 2026 (drei Monate): rechnerisches Ende am Karfreitag, 3. 4. 2026, als Verfahrensfrist bis Dienstag, 7. 4. (§ 126 Abs 2 ZPO); eine materielle Frist bliebe hier offen. -/
+theorem fristen187_187a_karfreitag :
+    fristEnde187 kalender2026 (kt 2026 3 20) = .am (kt 2026 4 7).val.toTag ∧
+    wochenEnde187a kalender2026 (kt 2026 3 6) (kt 2026 3 6) = .am (kt 2026 4 7).val.toTag ∧
+    monateEnde187a kalender2026 (kt 2026 1 3) = .am (kt 2026 4 7).val.toTag := by
   decide +kernel
 
 /-- Voraussetzungen im Beispiel: Vertretungsmangel und Wohnbedürfnis gegeben, Forderung erfüllt (Wertung), keine Nichtigkeitsklage, Vertretungsmangel nicht schon geltend zu machen. -/

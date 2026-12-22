@@ -193,7 +193,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 140 (28 Treffer; nur die er
 * **Öffnen mit § 26 und § 26a (`zeugen141_beispiele`):** Beim erlaubten Öffnen ohne Anwesende sind zwei Zeugen beizuziehen und ist der Gläubiger zum Kostenvorschuss aufzufordern; gerechnet sind von dem sinngemäßen Verweis § 26 Abs 1 Satz 3 und § 26a Abs 2 Satz 1, bei der Besichtigung nach § 176 Abs 3 Satz 2 rechnet `EO.Edikt167` mit denselben Funktionen (`Edikt167.zeugen176`, `Edikt167.vorschuss176`).
 * **Zwei Jahre (`unterbleiben142_grenzen`, `zubehoer142_beispiele`, `folge142_beispiele`):** Stichtag 15. 12. 2024: Entscheidung am 15. 12. 2026 innerhalb, am 16. 12. nicht; Stichtag 29. 2. 2024: bis 28. 2. 2026.
 * **Umfang (`ermitteln143_beispiele`):** Geht eine Last von Rechts wegen über, ist nur der Wert mit der Last zu ermitteln.
-* **Fristen (`erklaerung144_feiertag`, `ergaenzung145_grenzen`, `rechtzeitig146_feiertag`):** Fristende am Feiertag 8. 12. 2026: am 9. 12. `offen` (§ 126 Abs 2 ZPO), ab 10. 12. abgelaufen.
+* **Fristen (`erklaerung144_feiertag`, `ergaenzung145_grenzen`, `rechtzeitig146_feiertag`):** Rechnerisches Ende am Feiertag 8. 12. 2026: am 9. 12. noch rechtzeitig (§ 126 Abs 2 ZPO), ab 10. 12. abgelaufen.
 * **Beschreibung des Zubehörs, nachgezogen mit EO Paket 13 (`schritt140_beispiele`, `schritt140_wie_253`, `schritt140_wie_254_257`):** § 140 Abs 3 Satz 2 rechnet über `Pfaendung253` (§ 253 `NOR40237113`, § 254 `NOR12038132`, § 257 `NOR40237115`): Ist das Zubehör sicher zu beschreiben, macht der Sachverständige für alle Angaben dieselben Angaben wie im Pfändungsprotokoll und legt es vor; das Gericht merkt nur bereits gepfändetes Zubehör an. Ist die Zubehöreigenschaft offen, werden die Pflichten `offen`. Nicht gerechnet sind § 253 Abs 1 Satz 3 (Pfändungsmarken), Abs 3 (Rechte Dritter) und Abs 4 (Verständigung, Ablichtung): ob sie bei der Beschreibung durch den Sachverständigen ‚sinngemäß‘ passen, lässt der Text offen.
 * **Versteigerungsbedingungen (`festlegung146_taxativ`, `festlegung146_beispiele`):** Bei offenkundigem höherem Erlös in den Fällen der Z 1 bis 3a auch ohne Antrag; Z 4 und 5 nie von Amts wegen und nie ohne Zustimmung.
 
@@ -201,7 +201,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 140 (28 Treffer; nur die er
 
 * **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`); nach einem Beitritt kommt es auf den Antrag des führenden betreibenden Gläubigers an (§ 502 Abs 5). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung wie `EO.Versteigerung133`: Pflicht, Befugnis oder Rechtsfolge = `besteht`; ausdrücklich verneint (‚nur‘, ‚entfällt‘, ‚erforderlich‘ fehlt) = `ausgeschlossen`; Norm schweigt = ‚nicht geregelt‘.
-* Tage als `KalenderTag`; die Fristen des § 144 und des § 146 Abs 2 wie § 56 (Tag der Zustellung oder Bekanntgabe zählt nicht, Ende an einem freien Tag zwischen keiner Verschiebung und § 126 Abs 2 ZPO offen).
+* Tage als `KalenderTag`; die Fristen des § 144 und des § 146 Abs 2 wie § 56 (Tag der Zustellung oder Bekanntgabe zählt nicht, ein Ende an einem freien Tag rückt nach § 126 Abs 2 ZPO über § 78 Abs 1 EO, `Fristart78.ende78`).
 
 ## Mutationstest
 
@@ -514,18 +514,18 @@ def ermitteln143 (g : Gegenstand97) (uebergehend vorzugspfandrecht wirtschaftlic
 
 /-! ## Bekanntgabe des Schätzwerts und Ergänzung (§§ 144 und 145) -/
 
-/-- **§ 144 Abs 2:** Ist die Erklärung des aus einer Dienstbarkeit der leitungsgebundenen Energieversorgung Berechtigten wirksam abgegeben? ‚binnen 14 Tagen ab Zustellung des Schätzgutachtens‘: Ende und Säumnis wie `Saeumnis55a.fristVersaeumt56` (Tag der Zustellung zählt nicht, § 126 Abs 2 ZPO offen); rechtzeitig `besteht`, am offenen Ende `offen`. Eine verspätete Erklärung: Abs 2 sagt nichts (kein ‚nur‘). Ohne eine solche Dienstbarkeit sagt Abs 2 nichts; beim Anteil, beim Superädifikat und beim Baurecht über § 238 (`Versteigerung133.liegenschaft238`). Erklärung vor der Zustellung: `none`.
+/-- **§ 144 Abs 2:** Ist die Erklärung des aus einer Dienstbarkeit der leitungsgebundenen Energieversorgung Berechtigten wirksam abgegeben? ‚binnen 14 Tagen ab Zustellung des Schätzgutachtens‘: Ende und Säumnis wie `Saeumnis55a.fristVersaeumt56` (Tag der Zustellung zählt nicht, Verschiebung nach § 126 Abs 2 ZPO); rechtzeitig `besteht`. Eine verspätete Erklärung: Abs 2 sagt nichts (kein ‚nur‘). Ohne eine solche Dienstbarkeit sagt Abs 2 nichts; beim Anteil, beim Superädifikat und beim Baurecht über § 238 (`Versteigerung133.liegenschaft238`). Erklärung vor der Zustellung: `none`.
     * @key p144/abs2 -/
 def erklaerung144 (g : Gegenstand97) (energiedienstbarkeit : Bool) (k : Fristkalender) (zustellung erklaert : KalenderTag) :
     Option Ausgang :=
   if !energiedienstbarkeit then some .nichtGeregelt
-  else (Saeumnis55a.fristVersaeumt56 k zustellung 14 (some erklaert) erklaert).map fun versaeumt =>
+  else (Saeumnis55a.fristVersaeumt56 .verfahren k zustellung 14 (some erklaert) erklaert).map fun versaeumt =>
     liegenschaft238 g (folgeWenn (Wertung.nicht versaeumt))
 
 /-- **§ 145:** Hat das Exekutionsgericht am Tag die nötigen Ergänzungen, Richtigstellungen und Verbesserungen des Gutachtens von Amts wegen zu veranlassen? ‚Spätestens nach Ablauf der Frist zur Erstattung von Einwendungen‘ (§ 144 Abs 1 Satz 2; Zustellung der Aufforderung und festgesetzte Länge in Tagen; Ablauf wie `Saeumnis55a.fristVersaeumt56`): ist die Frist abgelaufen und sind Ergänzungen nötig (Wertung), `besteht`; vorher darf das Gericht schon handeln, muss es aber nicht (nicht geregelt). Frist von null Tagen: `none`.
     * @key p145/t1 -/
 def ergaenzung145 (k : Fristkalender) (zustellung : KalenderTag) (tage : Nat) (tag : KalenderTag) (noetig : Wertung) : Option Ausgang :=
-  (Saeumnis55a.fristVersaeumt56 k zustellung tage none tag).map fun abgelaufen => folgeWenn (Wertung.und abgelaufen noetig)
+  (Saeumnis55a.fristVersaeumt56 .verfahren k zustellung tage none tag).map fun abgelaufen => folgeWenn (Wertung.und abgelaufen noetig)
 
 /-! ## Änderung der Versteigerungsbedingungen (§ 146) -/
 
@@ -591,15 +591,15 @@ def einvernahme146 (g : Gegenstand97) : Person141 → Ausgang
 def zustellung146 (ediktUnverzueglich : Wertung) : Ausgang :=
   folgeWenn ediktUnverzueglich
 
-/-- **§ 146 Abs 2:** Ist der Antrag am Tag seiner Stellung rechtzeitig? Z 1, 3 und 3a: ‚spätestens innerhalb der zum Erlag des Kostenvorschusses für die Schätzung offen stehenden Frist‘ (§ 136 Abs 2 Satz 1: Zustellung des Auftrags, Länge in Tagen; Ende wie `Saeumnis55a.fristEnde56`). Z 2, 4 und 5: ‚längstens bis 14 Tage nach Bekanntgabe des Schätzwerts‘ (Ende ebenso, ab der Bekanntgabe). `ja` bis zum Ende, am offenen Ende `offen`, danach `nein`. Andere Änderung oder Frist von null Tagen: `none`.
+/-- **§ 146 Abs 2:** Ist der Antrag am Tag seiner Stellung rechtzeitig? Z 1, 3 und 3a: ‚spätestens innerhalb der zum Erlag des Kostenvorschusses für die Schätzung offen stehenden Frist‘ (§ 136 Abs 2 Satz 1: Zustellung des Auftrags, Länge in Tagen; Ende wie `Saeumnis55a.fristEnde56`). Z 2, 4 und 5: ‚längstens bis 14 Tage nach Bekanntgabe des Schätzwerts‘ (Ende ebenso, ab der Bekanntgabe). `ja` bis zum Ende, danach `nein`. Andere Änderung oder Frist von null Tagen: `none`.
     * @key p146/abs2 -/
 def rechtzeitig146 (z : Z146) (k : Fristkalender) (vorschussauftrag : KalenderTag) (vorschussTage : Nat) (bekanntgabe antrag : KalenderTag) :
     Option Wertung :=
   match z with
   | .z1 | .z3 | .z3a =>
     if vorschussTage = 0 then none
-    else some ((Saeumnis55a.fristEnde56 k vorschussauftrag vorschussTage).rechtzeitig antrag.val.toTag)
-  | .z2 | .z4 | .z5 => some ((Saeumnis55a.fristEnde56 k bekanntgabe 14).rechtzeitig antrag.val.toTag)
+    else some ((Saeumnis55a.fristEnde56 .verfahren k vorschussauftrag vorschussTage).rechtzeitig antrag.val.toTag)
+  | .z2 | .z4 | .z5 => some ((Saeumnis55a.fristEnde56 .verfahren k bekanntgabe 14).rechtzeitig antrag.val.toTag)
   | .andere => none
 
 /-! ## Zubehör (§ 147) -/
@@ -830,19 +830,24 @@ theorem ermitteln143_beispiele :
     ermitteln143 .superaedifikat false false false .nein .mitLasten = .offen ∧
     ermitteln143 .superaedifikat true false false .nein .ohneLasten = .offen := by decide
 
-/-- **§ 144 Abs 2, Fristende auf einem Feiertag:** Schätzgutachten zugestellt am Dienstag, 24. 11. 2026: die 14 Tage enden am Feiertag 8. 12. oder (§ 126 Abs 2 ZPO) am 9. 12. Erklärung am 8. 12. wirksam, am 9. 12. `offen`, am 10. 12. sagt Abs 2 nichts; vor der Zustellung `none`; ohne Energiedienstbarkeit nicht geregelt; beim Baurecht `offen` (§ 238). -/
+/-- **§ 144 Abs 2, Fristende auf einem Feiertag:** Schätzgutachten zugestellt am Dienstag, 24. 11. 2026: die 14 Tage enden rechnerisch am Feiertag 8. 12., nach § 126 Abs 2 ZPO am 9. 12. Erklärung am 8. und 9. 12. wirksam, am 10. 12. sagt Abs 2 nichts; vor der Zustellung `none`; ohne Energiedienstbarkeit nicht geregelt; beim Baurecht `offen` (§ 238). -/
 theorem erklaerung144_feiertag :
     erklaerung144 .liegenschaft true (argKalender .offen) (kt 2026 11 24) (kt 2026 12 8) = some .besteht ∧
-    erklaerung144 .liegenschaft true (argKalender .offen) (kt 2026 11 24) (kt 2026 12 9) = some .offen ∧
+    erklaerung144 .liegenschaft true (argKalender .offen) (kt 2026 11 24) (kt 2026 12 9) = some .besteht ∧
     erklaerung144 .liegenschaft true (argKalender .offen) (kt 2026 11 24) (kt 2026 12 10) = some .nichtGeregelt ∧
     erklaerung144 .liegenschaft true (argKalender .offen) (kt 2026 11 24) (kt 2026 11 23) = none ∧
     erklaerung144 .liegenschaft false (argKalender .offen) (kt 2026 11 24) (kt 2026 12 10) = some .nichtGeregelt ∧
     erklaerung144 .baurecht true (argKalender .offen) (kt 2026 11 24) (kt 2026 12 8) = some .offen := by decide +kernel
 
-/-- **§ 145:** Aufforderung zugestellt am 24. 11. 2026, Einwendungsfrist 14 Tage (Ende am Feiertag 8. 12. oder am 9. 12.): Ergänzung nötig, am 8. 12. noch keine Pflicht, am 9. 12. `offen`, ab 10. 12. Pflicht; nicht nötig: nicht geregelt; Frist von null Tagen `none`. -/
+/-- **§ 144 Abs 2, Ende an einem Werktag:** Schätzgutachten zugestellt am Mittwoch, 25. 11. 2026: Erklärung am 9. 12. wirksam, am 10. 12. sagt Abs 2 nichts. Bindet die Länge der Frist. -/
+theorem erklaerung144_werktag :
+    erklaerung144 .liegenschaft true (argKalender .offen) (kt 2026 11 25) (kt 2026 12 9) = some .besteht ∧
+    erklaerung144 .liegenschaft true (argKalender .offen) (kt 2026 11 25) (kt 2026 12 10) = some .nichtGeregelt := by decide +kernel
+
+/-- **§ 145:** Aufforderung zugestellt am 24. 11. 2026, Einwendungsfrist 14 Tage (Feiertag 8. 12., verschoben auf den 9. 12.): Ergänzung nötig, am 8. und 9. 12. noch keine Pflicht, ab 10. 12. Pflicht; nicht nötig: nicht geregelt; Frist von null Tagen `none`. -/
 theorem ergaenzung145_grenzen :
     ergaenzung145 (argKalender .offen) (kt 2026 11 24) 14 (kt 2026 12 8) .ja = some .nichtGeregelt ∧
-    ergaenzung145 (argKalender .offen) (kt 2026 11 24) 14 (kt 2026 12 9) .ja = some .offen ∧
+    ergaenzung145 (argKalender .offen) (kt 2026 11 24) 14 (kt 2026 12 9) .ja = some .nichtGeregelt ∧
     ergaenzung145 (argKalender .offen) (kt 2026 11 24) 14 (kt 2026 12 10) .ja = some .besteht ∧
     ergaenzung145 (argKalender .offen) (kt 2026 11 24) 14 (kt 2026 12 10) .offen = some .offen ∧
     ergaenzung145 (argKalender .offen) (kt 2026 11 24) 14 (kt 2026 12 10) .nein = some .nichtGeregelt ∧
@@ -863,20 +868,33 @@ theorem festlegung146_beispiele :
     festlegung146 .z5 .ja .nein .nein .nein = .ausgeschlossen ∧ festlegung146 .z5 .ja .nein .nein .offen = .nichtGeregelt ∧
     festlegung146 .z5 .ja .nein .nein .ja = .nichtGeregelt := by decide
 
-/-- **§ 146 Abs 2, Fristende auf einem Feiertag:** Auftrag zum Kostenvorschuss zugestellt am 10. 11. 2026, Frist 28 Tage (Ende am Feiertag 8. 12. oder am 9. 12.): Antrag nach Z 1 am 8. 12. rechtzeitig, am 9. 12. `offen`, am 10. 12. verspätet. Schätzwert bekannt gegeben am 24. 11.: Antrag nach Z 5 am 9. 12. `offen`, am 7. 12. rechtzeitig. Auftrag am 1. 11., Ende am Sonntag 29. 11. oder am 30. 11.: Antrag nach Z 3 am 30. 11. `offen`, am 1. 12. verspätet. Ein rechtzeitiger Antrag nach Z 1 mit höherem Erlös führt zur Festlegung. Andere Änderung und Frist von null Tagen: `none`. -/
+/-- **§ 146 Abs 2, Fristende auf einem Feiertag:** Auftrag zum Kostenvorschuss zugestellt am 10. 11. 2026, Frist 28 Tage (Feiertag 8. 12., verschoben auf den 9. 12.): Antrag nach Z 1 am 8. und 9. 12. rechtzeitig, am 10. 12. verspätet. Schätzwert bekannt gegeben am 24. 11.: Antrag nach Z 5 am 7. und 9. 12. rechtzeitig. Auftrag am 1. 11., Ende am Sonntag, 29. 11., verschoben auf den 30. 11.: Antrag nach Z 3 am 30. 11. rechtzeitig, am 1. 12. verspätet. Ein rechtzeitiger Antrag nach Z 1 mit höherem Erlös führt zur Festlegung. Andere Änderung und Frist von null Tagen: `none`. -/
 theorem rechtzeitig146_feiertag :
     rechtzeitig146 .z1 (argKalender .offen) (kt 2026 11 10) 28 (kt 2026 11 24) (kt 2026 12 8) = some .ja ∧
-    rechtzeitig146 .z1 (argKalender .offen) (kt 2026 11 10) 28 (kt 2026 11 24) (kt 2026 12 9) = some .offen ∧
+    rechtzeitig146 .z1 (argKalender .offen) (kt 2026 11 10) 28 (kt 2026 11 24) (kt 2026 12 9) = some .ja ∧
     rechtzeitig146 .z3a (argKalender .offen) (kt 2026 11 10) 28 (kt 2026 11 24) (kt 2026 12 10) = some .nein ∧
-    rechtzeitig146 .z5 (argKalender .offen) (kt 2026 11 10) 28 (kt 2026 11 24) (kt 2026 12 9) = some .offen ∧
+    rechtzeitig146 .z5 (argKalender .offen) (kt 2026 11 10) 28 (kt 2026 11 24) (kt 2026 12 9) = some .ja ∧
     rechtzeitig146 .z2 (argKalender .offen) (kt 2026 11 10) 28 (kt 2026 11 24) (kt 2026 12 7) = some .ja ∧
     rechtzeitig146 .z4 (argKalender .offen) (kt 2026 11 1) 28 (kt 2026 11 24) (kt 2026 12 10) = some .nein ∧
-    rechtzeitig146 .z3 (argKalender .offen) (kt 2026 11 1) 28 (kt 2026 11 24) (kt 2026 11 30) = some .offen ∧
+    rechtzeitig146 .z3 (argKalender .offen) (kt 2026 11 1) 28 (kt 2026 11 24) (kt 2026 11 30) = some .ja ∧
     rechtzeitig146 .z3 (argKalender .offen) (kt 2026 11 1) 28 (kt 2026 11 24) (kt 2026 12 1) = some .nein ∧
     ((rechtzeitig146 .z1 (argKalender .offen) (kt 2026 11 10) 28 (kt 2026 11 24) (kt 2026 12 8)).map
       fun r => festlegung146 .z1 r .nein .ja .nein) = some .besteht ∧
     rechtzeitig146 .andere (argKalender .offen) (kt 2026 11 10) 28 (kt 2026 11 24) (kt 2026 12 8) = none ∧
     rechtzeitig146 .z1 (argKalender .offen) (kt 2026 11 10) 0 (kt 2026 11 24) (kt 2026 12 8) = none := by decide +kernel
+
+/-- **§ 146 Abs 2, Ende an einem Werktag:** Schätzwert bekannt gegeben am Mittwoch, 25. 11. 2026: Antrag nach Z 5 am 9. 12. rechtzeitig, am 10. 12. verspätet. Bindet die Länge der Frist. -/
+theorem rechtzeitig146_werktag :
+    rechtzeitig146 .z5 (argKalender .offen) (kt 2026 11 10) 28 (kt 2026 11 25) (kt 2026 12 9) = some .ja ∧
+    rechtzeitig146 .z5 (argKalender .offen) (kt 2026 11 10) 28 (kt 2026 11 25) (kt 2026 12 10) = some .nein := by decide +kernel
+
+/-- **§§ 144 Abs 2, 145 und 146 Abs 2, Ende am Karfreitag:** Beginn am 20. 3. 2026 (14 Tage), Vorschussauftrag am 6. 3. 2026 (28 Tage): rechnerisches Ende am Karfreitag, 3. 4. 2026, als Verfahrensfrist bis Dienstag, 7. 4. (§ 126 Abs 2 ZPO); eine materielle Frist bliebe hier offen. -/
+theorem fristen144_146_karfreitag :
+    erklaerung144 .liegenschaft true (argKalender .offen) (kt 2026 3 20) (kt 2026 4 7) = some .besteht ∧
+    ergaenzung145 (argKalender .offen) (kt 2026 3 20) 14 (kt 2026 4 7) .ja = some .nichtGeregelt ∧
+    rechtzeitig146 .z1 (argKalender .offen) (kt 2026 3 6) 28 (kt 2026 3 10) (kt 2026 4 7) = some .ja ∧
+    rechtzeitig146 .z5 (argKalender .offen) (kt 2026 3 2) 28 (kt 2026 3 20) (kt 2026 4 7) = some .ja := by
+  decide +kernel
 
 /-- **§ 146 Abs 1 Satz 1 und Schlussteil:** Einvernahme von Verpflichtetem, Gläubiger und dinglich Berechtigten (beim Anteil `offen`); die Zustellung des Beschlusses kann bei unverzüglicher Zustellung des Edikts unterbleiben. -/
 theorem einvernahme146_beispiele :

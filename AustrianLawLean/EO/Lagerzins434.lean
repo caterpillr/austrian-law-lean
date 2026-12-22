@@ -164,7 +164,7 @@ def empfaengerZahlt434 (k : Fristkalender) (zustellung tag : KalenderTag) (abhol
   else if abholtag.any (fun a => decide (a.val.toTag < zustellung.val.toTag)) then none
   else if tag.val.toTag < zustellung.val.toTag + 15 then some .nichtGeregelt
   else if abholtag.any (fun a => decide (a.val.toTag < tag.val.toTag)) then some .nichtGeregelt
-  else some (folgeWenn (Bewilligung7.fristAbgelaufen7 (Saeumnis55a.fristEnde56 k zustellung 14) (abholtag.getD tag).val.toTag))
+  else some (folgeWenn (Bewilligung7.fristAbgelaufen7 (Saeumnis55a.fristEnde56 .ungeklaert k zustellung 14) (abholtag.getD tag).val.toTag))
 
 /-! ## Vorschreibung und Einbringung (§ 434 Abs 3) -/
 

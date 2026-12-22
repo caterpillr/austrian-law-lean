@@ -452,7 +452,7 @@ def fortsetzung150 (b : Betroffen150) (g : Grund150) (wirktGegenAlle : Wertung) 
     * @key p151/abs1
     * @key p152/abs1 -/
 def fristEnde151 (k : Fristkalender) (rechtskraft : KalenderTag) : Ende :=
-  Saeumnis55a.fristEnde56 k rechtskraft 14
+  Saeumnis55a.fristEnde56 .ungeklaert k rechtskraft 14
 
 /-- Wie weit das Versteigerungsverfahren eingestellt ist (§ 151 Abs 1 und 2). -/
 inductive Umfang151 where

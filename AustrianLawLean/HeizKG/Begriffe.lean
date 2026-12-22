@@ -1,4 +1,5 @@
 import AustrianLawLean.HeizKG.Aufteilung
+import AustrianLawLean.HeizKG.Uebergang
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
 
@@ -30,7 +31,7 @@ Zitate:
   * § 2 Z 10: „sonstige Kosten des Betriebes alle übrigen Kosten des Betriebes, zu denen die Kosten für die Betreuung und Wartung einschließlich des Ersatzes von Verschleißteilen – insbesondere von Vorrichtungen zur Erfassung (Messung) der Verbrauchsanteile – und die angemessenen Kosten der Abrechnung, nicht aber der Aufwand für die Errichtung, die Finanzierung, die Erhaltung oder Verbesserung der gemeinsamen Versorgungsanlage zählen;“
   * § 2 Z 11: „Verbrauchsanteile die auf die einzelnen Nutzungsobjekte entfallenden Anteile an der gesamten Heizungs-, Warmwasser- oder Kälteversorgung;“
   * § 2 Z 12: „Stand der Technik den auf den einschlägigen wissenschaftlichen Erkenntnissen beruhenden Entwicklungsstand fortschrittlicher technologischer Verfahren, Einrichtungen und Betriebsweisen, deren Funktionstüchtigkeit erprobt und erwiesen ist; bei der Bestimmung des Standes der Technik sind insbesondere vergleichbare Verfahren, Einrichtungen oder Betriebsweisen heranzuziehen.“
-* **Anwendungszeitpunkte (§ 29 HeizKG, hier nur umschrieben, Paket 2):** Abs 1c: Z 5 und 6 in der Fassung BGBl. I Nr. 71/2002
+* **Anwendungszeitpunkte (§ 29 HeizKG, gerechnet in `HeizKG.Uebergang`):** Abs 1c: Z 5 und 6 in der Fassung BGBl. I Nr. 71/2002
   gelten erst für Abrechnungsperioden, die nach dem 30. Juni 2002 beginnen. Abs 10: Auf die Versorgungskosten einer Periode, die vor dem
   31. Dezember 2021 begonnen hat, findet das Gesetz insoweit Anwendung, als die letzten angewendeten
   Aufteilungsgrundsätze als vereinbart gelten.
@@ -62,7 +63,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, je erste zehn Treffer: § 1 (2
 * **Finanzierung ist keine Versorgungskost (`errichtung_nie_versorgungskost`).**
 
 **Annahmen:**
-1. Maßgeblich für die neue Rechtslage der Kostenbegriffe ist der Beginn der Abrechnungsperiode am oder nach dem 31. Dezember 2021 (§ 29 Abs 10). Für frühere Perioden sagen die Funktionen nichts (`none`); die Vorfassungen und § 29 gehören zu Paket 2.
+1. Maßgeblich für die neue Rechtslage der Kostenbegriffe ist der Beginn der Abrechnungsperiode am oder nach dem 31. Dezember 2021 (§ 29 Abs 10). Für frühere Perioden sagen die Funktionen nichts (`none`); die Vorfassungen und § 29 rechnet `HeizKG.Uebergang`.
 2. Die Begriffe Nutzungsobjekt und versorgbare Nutzfläche gelten nach § 29 Abs 1c erst für Perioden, die nach dem 30. Juni 2002 beginnen. Für Wärme ist der Inhalt seither gleich (Vorfassung `NOR40030018` spricht von der „beheizbaren“ Nutzfläche). Kälte kommt erst mit der geltenden Fassung dazu; für Kälte verlangt das Modell daher eine Periode ab dem 31. Dezember 2021.
 
 **Mutation** (`tools/mutiere.py`, 22. Dezember 2026, Stand nach dem Review): `kostenklasse` und `inkrafttreten2021` (geändert) 17 gültige Mutanten, alle getötet.
@@ -87,18 +88,9 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.HeizKG.Aufteilung
 
-/-! ## Stichtage -/
+/-! ## Stichtage (§ 29, aus `HeizKG.Uebergang`) -/
 
-/-- § 29 Abs 10: Die Abrechnungsperiode, die am oder nach dem 31. Dezember 2021 begonnen hat, unterliegt der
-    geltenden Fassung ohne Einschränkung. -/
-def neuePeriode (beginn : Datum) : Bool := Datum.le ⟨2021, 12, 31⟩ beginn
-
-/-- § 29 Abs 1e: Mit Ablauf des Kundmachungstages von BGBl. I Nr. 101/2021 (4. Juni 2021) tritt die geltende
-    Fassung in Kraft, also am 5. Juni 2021 (gemeinsame Konstante für die §§ 5, 7, 8, 10 und 11 dieses Pakets). -/
-def inkrafttreten2021 : Datum := ⟨2021, 6, 5⟩
-
-/-- § 29 Abs 1c: § 2 Z 5 und 6 gelten erst für Perioden, die nach dem 30. Juni 2002 beginnen. -/
-def periodeNachJuni2002 (beginn : Datum) : Bool := Datum.lt ⟨2002, 6, 30⟩ beginn
+export AustrianLawLean.HeizKG.Uebergang (neuePeriode inkrafttreten2021 periodeNachJuni2002)
 
 /-- Grenztage: 30. und 31. Dezember 2021, 30. Juni und 1. Juli 2002. -/
 theorem heizkg_stichtage_grenzen :

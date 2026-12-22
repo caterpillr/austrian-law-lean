@@ -80,9 +80,9 @@ Zum geltenden Text der §§ 83 bis 84 gibt es unter den gelesenen Treffern keine
 
 Alle Sätze sind vollständig bewiesen.
 
-* **Rechnungsjahr (`rechnungsjahr83_beispiele`, `pflicht83_lesarten`, `frist83_lesarten`):** Bezugstag 10. April 2025: das erste Rechnungsjahr endet am 30. April 2026, das zweite am 30. April 2027. Bezugstag 29. Februar 2028: am 28. Februar 2029, das vierte am 29. Februar 2032. Bestellung am 10. April, Zustellung am 5. Mai 2025: nach der Lesart der Bestellung endet das erste Rechnungsjahr am 30. April 2026, nach der der Zustellung am 31. Mai 2026 (Frist bis Sonntag, 14. Juni, Rahmen bis 15. Juni); dazwischen sind Pflicht und Säumnis `offen`.
+* **Rechnungsjahr (`rechnungsjahr83_beispiele`, `pflicht83_lesarten`, `frist83_lesarten`):** Bezugstag 10. April 2025: das erste Rechnungsjahr endet am 30. April 2026, das zweite am 30. April 2027. Bezugstag 29. Februar 2028: am 28. Februar 2029, das vierte am 29. Februar 2032. Bestellung am 10. April, Zustellung am 5. Mai 2025: nach der Lesart der Bestellung endet das erste Rechnungsjahr am 30. April 2026, nach der der Zustellung am 31. Mai 2026 (Frist bis Sonntag, 14. Juni, verschoben auf den 15. Juni); dazwischen sind Pflicht und Säumnis `offen`.
 * **Satz 3 folgt aus Satz 2 (`kuerzer83_vor_rechnungsjahr`):** Hat die Verwaltung kürzer als ein Jahr gedauert, endet sie vor dem Ende jedes Rechnungsjahres (für alle Bezugstage ab 2000, also nach beiden Lesarten). Das erste Rechnungsjahr dauert mindestens ein Jahr; Satz 3 betrifft also Rechnungsjahre, die ohnehin nicht abgeschlossen sind, und stellt klar, dass dann nach Schluss zu berichten ist.
-* **Pflicht und Frist (`pflicht83_beispiele`, `frist83_feiertag`, `saeumig83_beispiele`):** Das erste Rechnungsjahr endet am 30. April 2026; der 14. Tag danach ist Christi Himmelfahrt (14. Mai), das Ende liegt im offenen Rahmen bis 15. Mai; am 16. Mai ist der Verwalter ohne Rechnung säumig. Endet es am 31. Oktober 2026, fällt der 14. Tag auf einen Samstag: Rahmen bis Montag, 16. November. Eine Rechnung ohne die nötigen Belege oder vor dem Abschluss beendet die Säumnis nicht.
+* **Pflicht und Frist (`pflicht83_beispiele`, `frist83_feiertag`, `saeumig83_beispiele`):** Das erste Rechnungsjahr endet am 30. April 2026; der 14. Tag danach ist Christi Himmelfahrt (14. Mai), das Ende rückt auf den 15. Mai; am 16. Mai ist der Verwalter ohne Rechnung säumig. Endet es am 31. Oktober 2026, fällt der 14. Tag auf einen Samstag: Ende am Montag, 16. November. Eine Rechnung ohne die nötigen Belege oder vor dem Abschluss beendet die Säumnis nicht.
 * **Zwangsverwalter (`pflichtArt83_zwangsverwalter`, `ueberwachung84_beispiele`):** Über § 79 Abs 4 gilt die Berichtspflicht für den Zwangsverwalter wie für den Verwalter, wenn das Gesetz nichts anderes anordnet (für alle Eingaben); ebenso im Beispiel die Überwachung.
 * **Anerkennung und § 56 (`anerkennung83a_wie_56`):** Die Anerkennung der Rechnung rechnet für die Aufgeforderten genau wie die Zustimmung des Säumigen nach § 56 (für alle Eingaben), die Lesart wie § 56 wie dessen Rechtsprechungssicht.
 * **Rechnung und Entlohnung (`aeusserung83a_wie_82c`, `rekurs83b_ohne_einwendungen`):** Zur Rechnung äußern können sich der Verpflichtete und der betreibende Gläubiger, dieselben Personen, die vor der Entscheidung über die Entlohnung einzuvernehmen sind (§ 82c Abs 2), über die nach § 82c Abs 2 gemeinsam mit der Rechnung entschieden wird. Eine aufgeforderte Person ohne Einwendungen kann die Entscheidung über die Rechnung nicht anfechten (für jede Sicht und Lesart); wer nach § 83a als anerkennend gilt, dem steht der Rekurs gegen die Rechnung nicht zu (`rekurs83b_nach_83a`, für alle Eingaben).
@@ -222,18 +222,18 @@ def abschluss83 (b : Verwalter79.Bezug80b) (v : Verwalter79.Verwalter79) (zustel
   | .rechnungsjahr n => (bezugstag83 b v zustellung).map (fun t => rechnungsjahrEnde83 t n)
   | .schluss => schluss
 
-/-- **§ 83 Abs 1 Satz 1 (eine Lesart des Bezugstags):** Das Ende der Frist ‚innerhalb von 14 Tagen nach Abschluss‘: über `Saeumnis55a.fristEnde56` (der Tag des Abschlusses zählt nicht; ob das Ende von einem Samstag, Sonntag oder Feiertag verschoben wird, ist ein offener Rahmen).
+/-- **§ 83 Abs 1 Satz 1 (eine Lesart des Bezugstags):** Das Ende der Frist ‚innerhalb von 14 Tagen nach Abschluss‘: über `Saeumnis55a.fristEnde56` (der Tag des Abschlusses zählt nicht; ein Ende an einem Samstag, Sonntag oder Feiertag rückt nach § 126 Abs 2 ZPO über § 78 EO, Verfahrensfrist).
     * @key p83/abs1/satz1 -/
 def fristEnde83 (k : Fristkalender) (b : Verwalter79.Bezug80b) (v : Verwalter79.Verwalter79) (zustellung : KalenderTag)
     (schluss : Option KalenderTag) (a : Anlass83) : Option Ende :=
-  (abschluss83 b v zustellung schluss a).map (fun t => Saeumnis55a.fristEnde56 k t 14)
+  (abschluss83 b v zustellung schluss a).map (fun t => Saeumnis55a.fristEnde56 .verfahren k t 14)
 
 /-- **§ 83 Abs 2:** Ist Rechnung gelegt? ‚mittels Überreichung einer mit den nötigen Belegen versehenen Rechnung‘: überreicht (Tatsache) und mit den nötigen Belegen versehen (Wertung); nicht überreicht: `nein`.
     * @key p83/abs2 -/
 def rechnungslegung83 (ueberreicht : Bool) (noetigeBelege : Wertung) : Wertung :=
   if ueberreicht then noetigeBelege else .nein
 
-/-- **§ 83 Abs 1 und 2 (für § 83c Abs 1, eine Lesart des Bezugstags):** Ist der Verwalter am Prüftag mit der Rechnungslegung säumig? Nur wenn die Pflicht besteht (`pflicht83`): die Rechnung ist nicht zwischen dem Abschluss und dem Prüftag überreicht (Tag der Überreichung, keiner: nicht überreicht) und mit den nötigen Belegen versehen (`rechnungslegung83`), und die Frist ist abgelaufen (`fristEnde83`; im offenen Rahmen `offen`). Besteht die Pflicht nicht, `nein`; unmögliche Eingaben `none`.
+/-- **§ 83 Abs 1 und 2 (für § 83c Abs 1, eine Lesart des Bezugstags):** Ist der Verwalter am Prüftag mit der Rechnungslegung säumig? Nur wenn die Pflicht besteht (`pflicht83`): die Rechnung ist nicht zwischen dem Abschluss und dem Prüftag überreicht (Tag der Überreichung, keiner: nicht überreicht) und mit den nötigen Belegen versehen (`rechnungslegung83`), und die Frist ist abgelaufen (`fristEnde83`). Besteht die Pflicht nicht, `nein`; unmögliche Eingaben `none`.
     * @key p83/abs1/satz1
     * @key p83/abs2 -/
 def saeumig83 (k : Fristkalender) (b : Verwalter79.Bezug80b) (v : Verwalter79.Verwalter79) (zustellung : KalenderTag)
@@ -247,7 +247,7 @@ def saeumig83 (k : Fristkalender) (b : Verwalter79.Bezug80b) (v : Verwalter79.Ve
         if t.val.toTag ≤ g.val.toTag ∧ g.val.toTag ≤ heute.val.toTag then Wertung.nicht (rechnungslegung83 true noetigeBelege)
         else .ja
       | none => .ja
-    some (Wertung.und nichtGelegt (Wertung.nicht ((Saeumnis55a.fristEnde56 k t 14).rechtzeitig heute.val.toTag)))
+    some (Wertung.und nichtGelegt (Wertung.nicht ((Saeumnis55a.fristEnde56 .verfahren k t 14).rechtzeitig heute.val.toTag)))
   | _, _ => some .nein
 
 /-- **§ 83 Abs 1 und 2 (beide Lesarten des Bezugstags):** gleich, dann diese Wertung; sonst `offen`.
@@ -285,10 +285,10 @@ def gelegenheit83a (p : Person83a) : Ausgang :=
   | .sonstige => .nichtGeregelt
   | _ => .besteht
 
-/-- **§ 83a Satz 1:** Das Ende der ‚bestimmten Frist‘ (in Tagen) ab der Zustellung der Aufforderung (`Saeumnis55a.fristEnde56`, offener Rahmen). Eine Frist von null Tagen ist keine bestimmte Frist: `none`.
+/-- **§ 83a Satz 1:** Das Ende der ‚bestimmten Frist‘ (in Tagen) ab der Zustellung der Aufforderung (`Saeumnis55a.fristEnde56`, Verfahrensfrist). Eine Frist von null Tagen ist keine bestimmte Frist: `none`.
     * @key p83a/t1/satz1 -/
 def aeusserungsfrist83a (k : Fristkalender) (zustellung : KalenderTag) (tage : Nat) : Option Ende :=
-  if tage = 0 then none else some (Saeumnis55a.fristEnde56 k zustellung tage)
+  if tage = 0 then none else some (Saeumnis55a.fristEnde56 .verfahren k zustellung tage)
 
 /-- **§ 83a Satz 2:** Kann das Gericht eine Tagsatzung anberaumen? ‚Über Einwendungen‘: sind Einwendungen erhoben (Tatsache), `besteht` (Befugnis); sonst sagt Satz 2 nichts.
     * @key p83a/t1/satz2 -/
@@ -317,7 +317,7 @@ def anerkennung83a (l : Lesart83a) (k : Fristkalender) (p : Person83a) (zustellu
   match p, zustellung with
   | .sonstige, _ => some .nichtGeregelt
   | _, none => some .nichtGeregelt
-  | _, some z => (Saeumnis55a.fristVersaeumt56 k z tage einwendung heute).map fun versaeumt =>
+  | _, some z => (Saeumnis55a.fristVersaeumt56 .verfahren k z tage einwendung heute).map fun versaeumt =>
     match l with
     | .wortlaut => folgeWenn versaeumt
     | .wie56 => if angekuendigt then folgeWenn versaeumt else .ausgeschlossen
@@ -647,23 +647,44 @@ theorem pflicht83_lesarten :
     pflichtBeide83 verwalterApril (kt 2025 4 9) false none (.rechnungsjahr 0) = none := by
   decide
 
-/-- **§ 83 Abs 1 Satz 1 (Fristende an einem Feiertag und an einem Samstag):** Das erste Rechnungsjahr endet am 30. April 2026; 14 Tage danach ist der 14. Mai 2026, Christi Himmelfahrt: das Ende liegt im offenen Rahmen zwischen dem 14. und dem 15. Mai. Am 14. Mai ist der Verwalter nicht säumig, am 15. offen, am 16. säumig. Endet es am 31. Oktober 2026, fällt der 14. Tag auf Samstag, den 14. November: Rahmen bis Montag, den 16. November. -/
+/-- **§ 83 Abs 1 Satz 1 (Fristende an einem Feiertag und an einem Samstag):** Das erste Rechnungsjahr endet am 30. April 2026; 14 Tage danach ist der 14. Mai 2026, Christi Himmelfahrt: das Ende rückt auf den 15. Mai. Am 14. und 15. Mai ist der Verwalter nicht säumig, am 16. säumig. Endet es am 31. Oktober 2026, fällt der 14. Tag auf Samstag, den 14. November: Ende am Montag, dem 16. November. -/
 theorem frist83_feiertag :
     fristEnde83 kalender2026 .bestellung verwalterApril (kt 2025 4 14) none (.rechnungsjahr 0) =
-      some (.offen (kt 2026 5 14).val.toTag (kt 2026 5 15).val.toTag) ∧
+      some (.am (kt 2026 5 15).val.toTag) ∧
     fristEnde83 kalender2026 .bestellung verwalterOktober (kt 2025 10 20) none (.rechnungsjahr 0) =
-      some (.offen (kt 2026 11 14).val.toTag (kt 2026 11 16).val.toTag) ∧
+      some (.am (kt 2026 11 16).val.toTag) ∧
     saeumig83 kalender2026 .bestellung verwalterApril (kt 2025 4 14) false none (.rechnungsjahr 0) none .ja (kt 2026 5 14) = some .nein ∧
-    saeumig83 kalender2026 .bestellung verwalterApril (kt 2025 4 14) false none (.rechnungsjahr 0) none .ja (kt 2026 5 15) = some .offen ∧
+    saeumig83 kalender2026 .bestellung verwalterApril (kt 2025 4 14) false none (.rechnungsjahr 0) none .ja (kt 2026 5 15) = some .nein ∧
     saeumig83 kalender2026 .bestellung verwalterApril (kt 2025 4 14) false none (.rechnungsjahr 0) none .ja (kt 2026 5 16) = some .ja ∧
-    saeumig83 kalender2026 .bestellung verwalterOktober (kt 2025 10 20) false none (.rechnungsjahr 0) none .ja (kt 2026 11 16) = some .offen ∧
+    saeumig83 kalender2026 .bestellung verwalterOktober (kt 2025 10 20) false none (.rechnungsjahr 0) none .ja (kt 2026 11 16) = some .nein ∧
     saeumig83 kalender2026 .bestellung verwalterOktober (kt 2025 10 20) false none (.rechnungsjahr 0) none .ja (kt 2026 11 17) = some .ja := by
   decide
 
-/-- **§ 83 Abs 1 Satz 1 (beide Lesarten des Bezugstags; Bestellung am 10. April 2025, Zustellung am 5. Mai 2025):** Nach der Lesart der Zustellung endet das erste Rechnungsjahr am Sonntag, 31. Mai 2026, die Frist am Sonntag, 14. Juni (Rahmen bis Montag, 15. Juni). Ohne Rechnung ist der Verwalter am 20. Mai nach der Lesart der Bestellung säumig, nach der der Zustellung nicht (beide: `offen`); am 16. Juni nach beiden. -/
+/-- **§ 83 Abs 1 Satz 1, Ende an einem Werktag:** Bestellung am 10. Juni 2025: das erste Rechnungsjahr endet am 30. Juni 2026, die Frist am Dienstag, 14. Juli; säumig ab 15. Juli. Bindet die Länge der Frist. -/
+theorem frist83_werktag :
+    fristEnde83 kalender2026 .bestellung ⟨.natuerlichePerson, kt 2025 6 10⟩ (kt 2025 6 12) none (.rechnungsjahr 0) =
+      some (.am (kt 2026 7 14).val.toTag) ∧
+    saeumig83 kalender2026 .bestellung ⟨.natuerlichePerson, kt 2025 6 10⟩ (kt 2025 6 12) false none (.rechnungsjahr 0) none .ja (kt 2026 7 14) = some .nein ∧
+    saeumig83 kalender2026 .bestellung ⟨.natuerlichePerson, kt 2025 6 10⟩ (kt 2025 6 12) false none (.rechnungsjahr 0) none .ja (kt 2026 7 15) = some .ja := by
+  decide
+
+/-- **§ 83a Satz 1, Ende an einem Feiertag:** Aufforderung zugestellt am 24. 11. 2026, bestimmte Frist von 14 Tagen: Das Ende rückt vom Feiertag 8. 12. auf den 9. 12. -/
+theorem aeusserungsfrist83a_feiertag :
+    aeusserungsfrist83a kalender2026 (kt 2026 11 24) 14 = some (.am (kt 2026 12 9).val.toTag) := by
+  decide
+
+/-- **§ 83 Abs 1 und § 83a, Ende am Karfreitag:** Schluss der Verwaltung oder Zustellung der Aufforderung am 20. 3. 2026: vierzehn Tage enden rechnerisch am Karfreitag, 3. 4. 2026, als Verfahrensfrist bis Dienstag, 7. 4. (§ 126 Abs 2 ZPO); eine materielle Frist bliebe hier offen. Am 7. 4. ist der Verwalter nicht säumig und die Rechnung nicht anerkannt. -/
+theorem fristen83_83a_karfreitag :
+    fristEnde83 kalender2026 .bestellung verwalterApril (kt 2025 4 14) (some (kt 2026 3 20)) .schluss = some (.am (kt 2026 4 7).val.toTag) ∧
+    saeumig83 kalender2026 .bestellung verwalterApril (kt 2025 4 14) false (some (kt 2026 3 20)) .schluss none .ja (kt 2026 4 7) = some .nein ∧
+    aeusserungsfrist83a kalender2026 (kt 2026 3 20) 14 = some (.am (kt 2026 4 7).val.toTag) ∧
+    anerkennung83a .wortlaut kalender2026 .verpflichteter (some (kt 2026 3 20)) 14 none false (kt 2026 4 7) = some .nichtGeregelt := by
+  decide +kernel
+
+/-- **§ 83 Abs 1 Satz 1 (beide Lesarten des Bezugstags; Bestellung am 10. April 2025, Zustellung am 5. Mai 2025):** Nach der Lesart der Zustellung endet das erste Rechnungsjahr am Sonntag, 31. Mai 2026, die Frist rechnerisch am Sonntag, 14. Juni, verschoben auf Montag, 15. Juni. Ohne Rechnung ist der Verwalter am 20. Mai nach der Lesart der Bestellung säumig, nach der der Zustellung nicht (beide: `offen`); am 16. Juni nach beiden. -/
 theorem frist83_lesarten :
     fristEnde83 kalender2026 .zustellung verwalterApril (kt 2025 5 5) none (.rechnungsjahr 0) =
-      some (.offen (kt 2026 6 14).val.toTag (kt 2026 6 15).val.toTag) ∧
+      some (.am (kt 2026 6 15).val.toTag) ∧
     saeumig83 kalender2026 .bestellung verwalterApril (kt 2025 5 5) false none (.rechnungsjahr 0) none .ja (kt 2026 5 20) = some .ja ∧
     saeumig83 kalender2026 .zustellung verwalterApril (kt 2025 5 5) false none (.rechnungsjahr 0) none .ja (kt 2026 5 20) = some .nein ∧
     saeumigBeide83 kalender2026 verwalterApril (kt 2025 5 5) false none (.rechnungsjahr 0) none .ja (kt 2026 5 20) = some .offen ∧
@@ -702,7 +723,7 @@ theorem pflichtArt83_zwangsverwalter (b : Verwalter79.Bezug80b) (v : Verwalter79
 theorem anerkennung83a_wie_56 (l : Lesart83a) (k : Fristkalender) (p : Person83a) (hp : p ≠ .sonstige) (z : KalenderTag) (tage : Nat)
     (e : Option KalenderTag) (ang : Bool) (heute : KalenderTag) :
     anerkennung83a l k p (some z) tage e ang heute =
-      (Saeumnis55a.fristVersaeumt56 k z tage e heute).map
+      (Saeumnis55a.fristVersaeumt56 .verfahren k z tage e heute).map
         (fun w => Saeumnis55a.zustimmung56 (sicht83a l) .antragEinerPartei true w false ang) := by
   cases p with
   | sonstige => exact absurd rfl hp
@@ -747,13 +768,13 @@ theorem rekurs83b_ohne_einwendungen (s : Sicht5b) (kreis : Kreis83b) (l : Lesart
 theorem rekurs83b_nach_83a (s : Sicht5b) (kreis : Kreis83b) (l : Lesart83b) (k : Fristkalender) (p : Person83a) (z : KalenderTag)
     (tage : Nat) (e : Option KalenderTag) (ang : Bool) (heute : KalenderTag) (a b r : Wertung)
     (h : anerkennung83a .wortlaut k p (some z) tage e ang heute = some .besteht) :
-    (Saeumnis55a.fristVersaeumt56 k z tage e heute).map (fun w => rekurs83b s kreis l .rechnung .aufgefordert w a b r) =
+    (Saeumnis55a.fristVersaeumt56 .verfahren k z tage e heute).map (fun w => rekurs83b s kreis l .rechnung .aufgefordert w a b r) =
       some .ausgeschlossen := by
   cases p with
   | sonstige => simp [anerkennung83a] at h
   | verpflichteter | betreibenderGlaeubiger =>
     simp only [anerkennung83a] at h
-    cases hf : Saeumnis55a.fristVersaeumt56 k z tage e heute with
+    cases hf : Saeumnis55a.fristVersaeumt56 .verfahren k z tage e heute with
     | none => simp [hf] at h
     | some w =>
       rw [hf] at h
@@ -783,9 +804,9 @@ theorem rekurs83b_beispiele :
 
 /-- **§ 83b Abs 2 mit § 83a (Aufforderung am 4. Mai 2026 zugestellt, Frist 14 Tage, Entscheidung am 1. Juni):** Einwendungen erst am 20. Mai zählen nicht: wie die Anerkennung nach § 83a ist der Rekurs gegen die Rechnung ausgeschlossen. Einwendungen am 10. Mai: der Rekurs ist zulässig. -/
 theorem rekurs83b_verspaetet :
-    (Saeumnis55a.fristVersaeumt56 kalender2026 (kt 2026 5 4) 14 (some (kt 2026 5 20)) (kt 2026 6 1)).map
+    (Saeumnis55a.fristVersaeumt56 .verfahren kalender2026 (kt 2026 5 4) 14 (some (kt 2026 5 20)) (kt 2026 6 1)).map
       (fun w => rekursBeide83b .wortlaut .rechnung .aufgefordert w .nein .ja .ja) = some .ausgeschlossen ∧
-    (Saeumnis55a.fristVersaeumt56 kalender2026 (kt 2026 5 4) 14 (some (kt 2026 5 10)) (kt 2026 6 1)).map
+    (Saeumnis55a.fristVersaeumt56 .verfahren kalender2026 (kt 2026 5 4) 14 (some (kt 2026 5 10)) (kt 2026 6 1)).map
       (fun w => rekursBeide83b .wortlaut .rechnung .aufgefordert w .nein .ja .ja) = some .besteht := by
   decide
 
@@ -799,7 +820,7 @@ theorem genehmigung83b_beispiele :
 theorem verhalten83c_mit_83 :
     (saeumig83 kalender2026 .bestellung verwalterApril (kt 2025 4 14) false none (.rechnungsjahr 0) none .ja (kt 2026 5 16)).map verhalten83c = some .besteht ∧
     (saeumig83 kalender2026 .bestellung verwalterApril (kt 2025 4 14) false none (.rechnungsjahr 0) none .ja (kt 2026 5 16)).map geldstrafe84 = some .besteht ∧
-    (saeumig83 kalender2026 .bestellung verwalterApril (kt 2025 4 14) false none (.rechnungsjahr 0) none .ja (kt 2026 5 15)).map verhalten83c = some .offen ∧
+    (saeumig83 kalender2026 .bestellung verwalterApril (kt 2025 4 14) false none (.rechnungsjahr 0) none .ja (kt 2026 5 15)).map verhalten83c = some .nichtGeregelt ∧
     (saeumig83 kalender2026 .bestellung verwalterApril (kt 2025 4 14) false none (.rechnungsjahr 0) none .ja (kt 2026 5 14)).map verhalten83c =
       some .nichtGeregelt := by
   decide

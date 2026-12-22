@@ -170,7 +170,7 @@ def ersatz336 (z : Zahler336) (verlangt : Bool) (notwendig : Wertung) (betrag : 
 /-- **§ 336 Abs 3 (Ende der 14 Tage):** ‚binnen 14 Tagen nach Erhalt des Leistungsverbots‘: Der Tag des Erhalts zählt nicht mit (§ 125 Abs 1 ZPO über § 78 EO, § 902 Abs 1 ABGB), das Ende ist der 14. Tag danach und liegt in der Frist (`Saeumnis55a.fristEnde56`). Ob ein Ende an einem Samstag, Sonntag oder Feiertag verschoben wird (bloßer Zeitablauf oder Frist mit Verschiebung nach § 126 Abs 2 ZPO über § 78 EO), sagt der Text nicht: offener Rahmen (`Bewilligung7.rahmen7`).
     * @key p336/abs3 -/
 def ende336 (k : Fristkalender) (erhalt : KalenderTag) : Ende :=
-  Saeumnis55a.fristEnde56 k erhalt 14
+  Saeumnis55a.fristEnde56 .ungeklaert k erhalt 14
 
 /-- **§ 336 Abs 3:** Erklärt der Vorbehaltsverkäufer den Rücktritt am Tag ‚binnen 14 Tagen nach Erhalt des Leistungsverbots‘? Vor dem Erhalt nein; vom Tag des Erhalts bis zum Ende (`ende336`) ja, im offenen Rahmen an einem freien Tag offen, danach nein.
     * @key p336/abs3 -/

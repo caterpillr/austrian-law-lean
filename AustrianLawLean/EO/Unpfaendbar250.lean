@@ -112,6 +112,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text: § 250 (5 Treffer), § 251 (96
 * **Rahmen und Fassung (§ 250 Abs 1 Z 9, § 251 Abs 1 Z 2):** ‚mit Ausnahme‘ nimmt sie aus der Ziffer; ob eine andere Ziffer (etwa Z 1) sie erfasst, entscheidet deren Wertung (‚nicht geregelt‘ hier).
 * **Unpfändbarkeit offen (§ 251a Abs 1):** Ist offen, ob die Sache unpfändbar ist, bleibt die vorläufige Pfändung `offen`.
 * **‚unterbrochen‘ (§ 251a Abs 4):** Im Zivilprozess beginnt eine unterbrochene Frist neu (§ 163 Abs 1 Satz 2 ZPO); ob § 251a das meint oder nur den Rest weiterlaufen lässt, ist Lesart (`Lesart251a`, `erloschen251a_lesarten`). ‚innerhalb der Frist‘ prüft das Modell am rechnerischen Ende ohne Verschiebung (Annahme).
+* **Frist zur Erklärung (§ 251a Abs 3):** Der Text sagt nicht, wem gegenüber sich der Gläubiger bereit erklären muss, und knüpft an das Versäumen das Erlöschen des Pfandrechts. Das Modell rechnet die Frist materiell (`Fristart78.Art78.materiell`); offen bleibt damit nur ein Ende am Karfreitag (`erklaerungsfrist251a_karfreitag`). Gegenlesart: Erklärung an Gericht oder Vollstreckungsorgan, dann § 126 Abs 2 ZPO, auch am Karfreitag fest.
 * **Termin der Überlassung (§ 251a Abs 3):** Am Termin selbst ist das Pfandrecht noch nicht erloschen, erst danach (`erloschen251a_anwesend`).
 * **Anteil, Superädifikat und Baurecht (§ 252 Abs 1):** Abs 1 nennt nur die Liegenschaft; ob er für Anteil, Superädifikat und Baurecht gilt, sagt er nicht: `offen` (`abgesondert252_wie_131`).
 
@@ -122,7 +123,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text: § 250 (5 Treffer), § 251 (96
 * **Bargeld (`bargeld250_beispiele`, `bargeld250_existenzminimum`, `bargeld250_hoechstens`):** Für alle Beträge und Tage ist nie mehr als das vorgefundene Bargeld unpfändbar. Freibetrag 2026 bei 2 500 Euro Monatsbezug: 1 665,60 Euro; Pfändung elf Tage vor dem Termin: 591,01 Euro.
 * **§ 250 Abs 2 wie § 20 Abs 4 und § 39 Abs 1 Z 8 (`nichtZuPfaenden250_wie_20_und_39`):** Für alle Erträge und Kosten gilt bei geringem Wert dieselbe Grenze wie für die Überlassung und die Einstellung; Grenze bei 150,00 und 150,01 Euro in `nichtZuPfaenden250_grenze`.
 * **Einstellung (`entzogen251_wortlaut_enger`):** Für alle Wertungen ist, was nach dem Wortlaut entzogen ist, es auch nach der Rechtsprechung.
-* **Austauschpfändung (`vorlaeufig251a_beispiele`, `erloschen251a_feiertag`, `erloschen251a_anwesend`, `erklaerungsfrist251a_neu_nicht_frueher`):** Zustellung der Verständigung am 24. 11. 2026: am Feiertag 8. 12. nicht erloschen, am 9. 12. `offen`, ab 10. 12. erloschen. Für alle Kalender, Zustellungen und Beschwerden endet die neu beginnende Frist nie früher als die Restfrist.
+* **Austauschpfändung (`vorlaeufig251a_beispiele`, `erloschen251a_feiertag`, `erloschen251a_anwesend`, `erklaerungsfrist251a_neu_nicht_frueher`):** Zustellung der Verständigung am 24. 11. 2026: rechnerisches Ende am Feiertag 8. 12.; am 8. und 9. 12. nicht erloschen, ab 10. 12. erloschen. Für alle Kalender, Zustellungen und Beschwerden endet die neu beginnende Frist nie früher als die Restfrist.
 * **Zubehör wie § 140 Abs 3 (`zubehoer252_wie_140`):** Für alle Verbindungen, Miteigentum und Anmerkungen rechnet `zubehoer252` wie `Schaetzung140.zubehoer140`. Beide rufen `ABGB.SachenBeweglichkeit.istZugehoerMit294` mit dem Miteigentümer als Eingabe (RS0003780, nachgezogen mit EO Paket 13 auch im ABGB-Modul und in `Schaetzung140`); die frühere Abweichung (`ja` gegen `offen` beim Miteigentümer) ist behoben.
 * **Zubehör (`zubehoer252_beispiele`, `fortdauer252_beispiele`, `abgesondert252_beispiele`, `abgesondert252_wie_131`):** Die Sache eines Miteigentümers der Liegenschaft ist nach RS0003780 Zubehör; ohne diese Eingabe bliebe sie nach `ABGB.SachenBeweglichkeit.istZugehoer294` `offen`. Für alle Gegenstände und Wertungen rechnet § 252 Abs 1 auf der Liegenschaft wie `Zwangsverwaltung97.liegenschaft131` mit offener abweichender Bestimmung.
 
@@ -373,21 +374,21 @@ inductive Lesart251a where
   | rest
   deriving DecidableEq, Repr
 
-/-- **§ 251a Abs 3 und 4 (je Lesart):** Wann endet die Frist von 14 Tagen ab Zustellung der Verständigung? Ohne Vollzugsbeschwerde wie `Saeumnis55a.fristEnde56` (offener Rahmen bei einem freien Tag). Mit einer Vollzugsbeschwerde gegen den mitgeteilten Wert (Tag der Erhebung und Tag der Rechtskraft der Entscheidung), erhoben bis zum rechnerischen Ende: ab der Rechtskraft neu 14 Tage oder der Rest. Danach erhoben: wie ohne Beschwerde. Erhebung vor der Zustellung oder Rechtskraft vor der Erhebung: `none`.
+/-- **§ 251a Abs 3 und 4 (je Lesart):** Wann endet die Frist von 14 Tagen ab Zustellung der Verständigung? Ohne Vollzugsbeschwerde wie `Saeumnis55a.fristEnde56` (materiell: ein Ende an einem Samstag, Sonntag oder Feiertag rückt nach § 903 Satz 3 ABGB mit Art 5 EuFrÜb, am Karfreitag ist das offen; Lesart, siehe Modulkopf). Mit einer Vollzugsbeschwerde gegen den mitgeteilten Wert (Tag der Erhebung und Tag der Rechtskraft der Entscheidung), erhoben bis zum rechnerischen Ende: ab der Rechtskraft neu 14 Tage oder der Rest. Danach erhoben: wie ohne Beschwerde. Erhebung vor der Zustellung oder Rechtskraft vor der Erhebung: `none`.
     * @key p251a/abs3
     * @key p251a/abs4 -/
 def erklaerungsfrist251a (l : Lesart251a) (k : Fristkalender) (zustellung : KalenderTag) (beschwerde : Option (KalenderTag × KalenderTag)) :
     Option Ende :=
   match beschwerde with
-  | none => some (Saeumnis55a.fristEnde56 k zustellung 14)
+  | none => some (Saeumnis55a.fristEnde56 .materiell k zustellung 14)
   | some (erhoben, rechtskraft) =>
     let z := zustellung.val.toTag
     let e := erhoben.val.toTag
     if e < z || rechtskraft.val.toTag < e then none
-    else if z + 14 < e then some (Saeumnis55a.fristEnde56 k zustellung 14)
+    else if z + 14 < e then some (Saeumnis55a.fristEnde56 .materiell k zustellung 14)
     else match l with
-      | .neu => some (Saeumnis55a.fristEnde56 k rechtskraft 14)
-      | .rest => some (Saeumnis55a.fristEnde56 k rechtskraft (z + 14 - e))
+      | .neu => some (Saeumnis55a.fristEnde56 .materiell k rechtskraft 14)
+      | .rest => some (Saeumnis55a.fristEnde56 .materiell k rechtskraft (z + 14 - e))
 
 /-- **§ 251a Abs 3 (je Lesart des Abs 4):** Ist das Pfandrecht an der vorläufig gepfändeten Sache am Tag erloschen? War der Gläubiger bei der Pfändung anwesend (Tatsache), musste er sich bei dieser bereit erklären (Tatsache). Sonst binnen der Frist (`erklaerungsfrist251a`): erklärt bis zum Tag, ob rechtzeitig; noch nicht erklärt, ob die Frist abgelaufen ist; ohne Zustellung läuft keine Frist. Ferner erlischt es, wenn der Termin des Vollstreckungsorgans vor dem Tag liegt und er das Ersatzstück oder den Betrag nicht überlassen hat (Tatsachen). Erlöschen: `besteht`; sonst ‚nicht geregelt‘. Unmögliche Beschwerdetage: `none`.
     * @key p251a/abs3 -/
@@ -625,17 +626,34 @@ theorem vorlaeufig251a_beispiele :
     mitteilung251a true .verstaendigung = .besteht ∧ mitteilung251a true .ersatzwert = .besteht ∧
     mitteilung251a true .sonstige = .nichtGeregelt ∧ mitteilung251a false .verstaendigung = .nichtGeregelt := by decide
 
-/-- **§ 251a Abs 3 (Feiertag):** Verständigung zugestellt am 24. November 2026, keine Erklärung: das rechnerische Ende ist der Feiertag 8. Dezember. Am 8. Dezember nicht erloschen, am 9. Dezember `offen` (§ 126 Abs 2 ZPO), ab 10. Dezember erloschen. Eine Erklärung am 9. Dezember bleibt `offen`, eine am 7. Dezember hält das Pfandrecht. -/
+/-- **§ 251a Abs 3 (Feiertag):** Verständigung zugestellt am 24. November 2026, keine Erklärung: das rechnerische Ende ist der Feiertag 8. Dezember. Am 8. und 9. Dezember nicht erloschen (Art 5 EuFrÜb), ab 10. Dezember erloschen. Eine Erklärung am 7. oder 9. Dezember hält das Pfandrecht. -/
 theorem erloschen251a_feiertag :
     erloschen251a (argKalender .offen) false false (some (kt 2026 11 24)) none none none false (kt 2026 12 8) = some .nichtGeregelt ∧
-    erloschen251a (argKalender .offen) false false (some (kt 2026 11 24)) none none none false (kt 2026 12 9) = some .offen ∧
+    erloschen251a (argKalender .offen) false false (some (kt 2026 11 24)) none none none false (kt 2026 12 9) = some .nichtGeregelt ∧
     erloschen251a (argKalender .offen) false false (some (kt 2026 11 24)) none none none false (kt 2026 12 10) = some .besteht ∧
     erloschen251a (argKalender .offen) false false (some (kt 2026 11 24)) none (some (kt 2026 12 9)) none false (kt 2026 12 20) =
-      some .offen ∧
+      some .nichtGeregelt ∧
     erloschen251a (argKalender .offen) false false (some (kt 2026 11 24)) none (some (kt 2026 12 7)) none false (kt 2026 12 20) =
       some .nichtGeregelt ∧
     erloschen251a (argKalender .offen) false false (some (kt 2026 11 24)) none (some (kt 2026 12 21)) none false (kt 2026 12 20) =
       some .besteht := by decide +kernel
+
+/-- **§ 251a Abs 3 und 4 (Fristende):** Zustellung am Mittwoch, 25. 11. 2026, ohne Beschwerde: Ende am Mittwoch, 9. 12. Zustellung am 24. 11., Beschwerde erst am 9. 12. (nach dem rechnerischen Ende): Es bleibt bei der ersten Frist, die vom Feiertag 8. 12. auf den 9. 12. rückt. Zustellung am 2. 11., Beschwerde am 10. 11.: die neue Frist ab Rechtskraft am 24. 11. und der Rest von sechs Tagen ab Rechtskraft am 2. 12. rücken ebenso. -/
+theorem erklaerungsfrist251a_grenze :
+    erklaerungsfrist251a .neu (argKalender .offen) (kt 2026 11 2) (some (kt 2026 11 10, kt 2026 11 24)) = some (.am (kt 2026 12 9).val.toTag) ∧
+    erklaerungsfrist251a .rest (argKalender .offen) (kt 2026 11 2) (some (kt 2026 11 10, kt 2026 12 2)) = some (.am (kt 2026 12 9).val.toTag) ∧
+    erklaerungsfrist251a .neu (argKalender .offen) (kt 2026 11 25) none = some (.am (kt 2026 12 9).val.toTag) ∧
+    erklaerungsfrist251a .neu (argKalender .offen) (kt 2026 11 24) (some (kt 2026 12 9, kt 2026 12 20)) = some (.am (kt 2026 12 9).val.toTag) := by decide +kernel
+
+/-- **§ 251a Abs 3 und 4, Ende am Karfreitag:** Zustellung am 20. 3. 2026 ohne Beschwerde oder mit einer erst nach der Frist erhobenen; Rechtskraft am 20. 3. (neue Frist) oder am 26. 3. (Rest von acht Tagen): rechnerisches Ende am Karfreitag, 3. 4. 2026. Die Frist ist materiell gerechnet, das Ende am 3. oder am 7. 4.; ohne Erklärung ist das Erlöschen am 7. 4. `offen`, am 8. 4. `besteht`. -/
+theorem erklaerungsfrist251a_karfreitag :
+    erklaerungsfrist251a .neu (argKalender .offen) (kt 2026 3 20) none = some (.offen (kt 2026 4 3).val.toTag (kt 2026 4 7).val.toTag) ∧
+    erklaerungsfrist251a .neu (argKalender .offen) (kt 2026 3 20) (some (kt 2026 4 8, kt 2026 4 20)) = some (.offen (kt 2026 4 3).val.toTag (kt 2026 4 7).val.toTag) ∧
+    erklaerungsfrist251a .neu (argKalender .offen) (kt 2026 3 9) (some (kt 2026 3 15, kt 2026 3 20)) = some (.offen (kt 2026 4 3).val.toTag (kt 2026 4 7).val.toTag) ∧
+    erklaerungsfrist251a .rest (argKalender .offen) (kt 2026 3 9) (some (kt 2026 3 15, kt 2026 3 26)) = some (.offen (kt 2026 4 3).val.toTag (kt 2026 4 7).val.toTag) ∧
+    erloschen251a (argKalender .offen) false false (some (kt 2026 3 20)) none none none false (kt 2026 4 7) = some .offen ∧
+    erloschen251a (argKalender .offen) false false (some (kt 2026 3 20)) none none none false (kt 2026 4 8) = some .besteht := by
+  decide +kernel
 
 /-- **§ 251a Abs 3 (anwesend, Termin, ohne Zustellung):** War der Gläubiger bei der Pfändung anwesend und nicht bereit, ist das Pfandrecht erloschen; war er bereit, erst wenn der Termin ohne Überlassung verstrichen ist (am Termin selbst noch nicht). Ohne Zustellung läuft keine Frist. -/
 theorem erloschen251a_anwesend :
@@ -650,9 +668,9 @@ theorem erloschen251a_anwesend :
 /-- **§ 251a Abs 4 (Lesarten):** Zustellung am 2. November 2026, Vollzugsbeschwerde am 10. November, rechtskräftig entschieden am 1. Dezember. Neu: die Frist endet am 15. Dezember; Rest (sechs Tage): am 7. Dezember. Am 10. Dezember ohne Erklärung nach der ersten Lesart nicht erloschen, nach der zweiten erloschen (zusammen `offen`). Beschwerde nach dem rechnerischen Ende (am 17. November): keine Unterbrechung. Beschwerde vor der Zustellung: `none`. -/
 theorem erloschen251a_lesarten :
     erklaerungsfrist251a .neu (argKalender .offen) (kt 2026 11 2) (some (kt 2026 11 10, kt 2026 12 1)) =
-      some (Saeumnis55a.fristEnde56 (argKalender .offen) (kt 2026 12 1) 14) ∧
+      some (Saeumnis55a.fristEnde56 .materiell (argKalender .offen) (kt 2026 12 1) 14) ∧
     erklaerungsfrist251a .rest (argKalender .offen) (kt 2026 11 2) (some (kt 2026 11 10, kt 2026 12 1)) =
-      some (Saeumnis55a.fristEnde56 (argKalender .offen) (kt 2026 12 1) 6) ∧
+      some (Saeumnis55a.fristEnde56 .materiell (argKalender .offen) (kt 2026 12 1) 6) ∧
     erloschenNach251a .neu (argKalender .offen) false false (some (kt 2026 11 2)) (some (kt 2026 11 10, kt 2026 12 1)) none none false
       (kt 2026 12 10) = some .nichtGeregelt ∧
     erloschenNach251a .rest (argKalender .offen) false false (some (kt 2026 11 2)) (some (kt 2026 11 10, kt 2026 12 1)) none none false
@@ -664,11 +682,11 @@ theorem erloschen251a_lesarten :
     erloschen251a (argKalender .offen) false false (some (kt 2026 11 2)) (some (kt 2026 11 10, kt 2026 12 1)) none none false
       (kt 2026 12 7) = some .nichtGeregelt ∧
     erklaerungsfrist251a .neu (argKalender .offen) (kt 2026 11 2) (some (kt 2026 11 17, kt 2026 12 1)) =
-      some (Saeumnis55a.fristEnde56 (argKalender .offen) (kt 2026 11 2) 14) ∧
+      some (Saeumnis55a.fristEnde56 .materiell (argKalender .offen) (kt 2026 11 2) 14) ∧
     erklaerungsfrist251a .neu (argKalender .offen) (kt 2026 11 2) (some (kt 2026 11 16, kt 2026 12 1)) =
-      some (Saeumnis55a.fristEnde56 (argKalender .offen) (kt 2026 12 1) 14) ∧
+      some (Saeumnis55a.fristEnde56 .materiell (argKalender .offen) (kt 2026 12 1) 14) ∧
     erklaerungsfrist251a .rest (argKalender .offen) (kt 2026 11 2) (some (kt 2026 11 16, kt 2026 12 1)) =
-      some (Saeumnis55a.fristEnde56 (argKalender .offen) (kt 2026 12 1) 0) ∧
+      some (Saeumnis55a.fristEnde56 .materiell (argKalender .offen) (kt 2026 12 1) 0) ∧
     erklaerungsfrist251a .neu (argKalender .offen) (kt 2026 11 2) (some (kt 2026 11 1, kt 2026 12 1)) = none ∧
     erklaerungsfrist251a .neu (argKalender .offen) (kt 2026 11 2) (some (kt 2026 11 10, kt 2026 11 9)) = none := by decide +kernel
 
@@ -687,14 +705,11 @@ theorem erklaerungsfrist251a_neu_nicht_frueher (k : Fristkalender) (z : Kalender
         subst h1; subst h2; exact Nat.le_refl _
       · simp only [c1, c2, ite_false, Bool.false_eq_true, Option.some.injEq] at h1 h2
         subst h1; subst h2
-        simp only [Saeumnis55a.fristEnde56, Bewilligung7.rahmen7, Grundlagen.Fristende.aus_frueh]
+        simp only [Saeumnis55a.fristEnde56, Fristart78.ende78]
         have hez : z.val.toTag ≤ e.val.toTag := by simp at c1; omega
         have hle : r.val.toTag + (z.val.toTag + 14 - e.val.toTag) ≤ r.val.toTag + 14 := by omega
-        have m1 := (Grundlagen.Fristende.ende_mono .keine k (r.val.toTag + (z.val.toTag + 14 - e.val.toTag)) (r.val.toTag + 14)
+        exact (Grundlagen.Fristende.ende_mono Grundlagen.Fristende.Regel.zivilrecht k (r.val.toTag + (z.val.toTag + 14 - e.val.toTag)) (r.val.toTag + 14)
           hle).1
-        have m2 := (Grundlagen.Fristende.ende_mono .zpo126 k (r.val.toTag + (z.val.toTag + 14 - e.val.toTag)) (r.val.toTag + 14)
-          hle).1
-        exact Nat.le_min.mpr ⟨Nat.le_trans (Nat.min_le_left _ _) m1, Nat.le_trans (Nat.min_le_right _ _) m2⟩
 
 /-- **§ 252 mit RS0003780:** Eine Maschine, die dem Betrieb auf der Liegenschaft gewidmet ist und dem Liegenschaftseigentümer gehört, ist Zubehör; gehört sie einem Miteigentümer der Liegenschaft, ebenso (ohne RS0003780 bliebe es `offen`); mit Anmerkung nach § 297a ABGB nicht. Ein Zuwachs (Bestandteil) ist nach dem Wortlaut Zugehör, nach der Rechtsprechung nicht (`offen`). -/
 theorem zubehoer252_beispiele :
