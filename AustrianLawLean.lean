@@ -1110,6 +1110,7 @@ import AustrianLawLean.Faelle.Geruest
 import AustrianLawLean.Faelle.Gewaehrleistung
 import AustrianLawLean.Faelle.GroberUndankUndEnterbung
 import AustrianLawLean.Faelle.Grundstuecksabtrennung
+import AustrianLawLean.Faelle.Grundstueckserwerb
 import AustrianLawLean.Faelle.Handyvertrag
 import AustrianLawLean.Faelle.HausdurchsuchungMitHandy
 import AustrianLawLean.Faelle.Heimarbeit
@@ -1406,6 +1407,7 @@ import AustrianLawLean.Fragen.GmbHGruendung
 import AustrianLawLean.Fragen.Grundrechte
 import AustrianLawLean.Fragen.Grundsteuer
 import AustrianLawLean.Fragen.Grundstuecksteilung
+import AustrianLawLean.Fragen.Grundverkehr
 import AustrianLawLean.Fragen.Grundverkehr4
 import AustrianLawLean.Fragen.HaltenParkenAllgemein
 import AustrianLawLean.Fragen.Hausbesorger
@@ -2739,6 +2741,9 @@ import AustrianLawLean.TEG.Todeszeitpunkt
 import AustrianLawLean.TEG.Verfahren
 import AustrianLawLean.TEG.Verschollenheit
 import AustrianLawLean.TEG.VerschollenheitAllaussagen
+import AustrianLawLean.TGVG.Erwerber
+import AustrianLawLean.TGVG.Fristen
+import AustrianLawLean.TGVG.Pflichten
 import AustrianLawLean.TilgG.Anschluss
 import AustrianLawLean.TilgG.Auskunft
 import AustrianLawLean.TilgG.Tilgungsfrist

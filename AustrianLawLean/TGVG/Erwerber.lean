@@ -96,6 +96,8 @@ EWR-Staat gegründet, auch die Freiheit nach Abs 2 (Abs 2 spricht von der jurist
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 2 Abs 7, § 3 TGVG, VwGH Ra 2024/11/0163, VfGH G 216/2018, G 299/2018 | `eu_buerger_ist_auslaender_aber_gleichgestellt`, `eu_verband_beteiligung_egal`, `eu_und_inland_ungleich`
+
 namespace AustrianLawLean.TGVG.Erwerber
 
 open AustrianLawLean.Grundlagen.Wertung

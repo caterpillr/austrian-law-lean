@@ -1463,6 +1463,40 @@
         "AustrianLawLean/AGesVG/Vollziehung.lean"
       ],
       "notiz": "RIS-Kürzel Anti-GesichtsverhüllungsG (AGesVG, Gesetzesnummer 20009892); am 21. 12. 2026 abgefragt (Rechtssätze, `tools/rechtsprechung.py norm`); unter dem Kürzel AGesVG findet das RIS nichts"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GVG Tir 1996 §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TGVG/Erwerber.lean",
+        "AustrianLawLean/TGVG/Pflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GVG Tir 1996 §12",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/TGVG/Erwerber.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GVG Tir 1996 §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TGVG/Pflichten.lean",
+        "AustrianLawLean/TGVG/Fristen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GVG Tir 1996 §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TGVG/Pflichten.lean"
+      ]
     }
   ]
 }
