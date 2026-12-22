@@ -28,7 +28,9 @@ Annahmen (Lesarten):
 * **Reihenfolge der Abzüge (Lesart).** Der Text sagt nicht, ob zuerst die Deckung vom Schaden abgezogen wird und dann die Quote gilt
   (Modell, `ersatzAnteil`), oder ob die Quote auf den Schaden angewandt und danach die Deckung abgezogen wird (`ersatzQuoteZuerst`).
   Beispiel: Schaden 1 000 Euro, gedeckt 600 Euro, Anteil 50 %: das Modell gibt 200 Euro, die andere Lesart 0 Euro
-  (`reihenfolge_beispiel`).
+  (`reihenfolge_beispiel`). Denkbar ist auch eine dritte Lesart (die Quote als Obergrenze des ungedeckten Schadens,
+  `min (Schaden − Deckung) (Quote · Schaden)`, im Beispiel 400 Euro); sie ist nicht modelliert und nicht an Rechtsprechung
+  geprüft.
 * **‚Schaden‘ ohne Schmerzengeld.** Der Betrag ist der ersatzfähige Schaden ohne Schmerzengeld; das Schmerzengeld schließt § 2 Abs 1
   Satz 2 aus, und es ist nicht in die Zahl eingerechnet.
 * **Verschulden:** Ein bestimmbares Verhältnis ist eine Prozentzahl; ist es nicht bestimmbar, gilt die Hälfte. Eine Prozentzahl über
@@ -40,22 +42,23 @@ Annahmen (Lesarten):
   sind nicht eingegeben.
 * **Schadensart:** § 2 Abs 1 nennt Körperverletzung und Beschädigung einer körperlichen Sache. Zu einem anderen Schaden sagt der
   Abs 1 nichts; das Modell gibt `nichtGeregelt` (`sonstig`), nicht ‚kein Anspruch‘.
-* **Feststehend schlägt offen.** Steht fest, dass nichts zu ersetzen ist (Schaden ganz gedeckt; Sachschaden, den der Geschädigte
-  ganz selbst trägt, oder überwiegendes Interesse bei einer Sache), wartet das Ergebnis nicht auf offene Wertungen. Es sagt dann
+* **Feststehend schlägt offen.** Steht fest, dass nichts zu ersetzen ist (Schaden ganz gedeckt; der Geschädigte trägt ihn ganz
+  und es ist eine Sache oder das überwiegende Interesse steht nicht fest entgegen, weil es verneint ist; oder überwiegendes
+  Interesse bei einer Sache), wartet das Ergebnis nicht auf offene Wertungen. Es sagt dann
   nicht, ob die übrigen Voraussetzungen erfüllt wären.
 
 ## Befunde
 
 * **Der Ersatz ist nie größer als der ungedeckte Schaden (`ersatz_hoechstens_ungedeckt`):** Gilt für die Hilfsfunktion `ersatzAnteil`
   in Hundertstel-Cent; die Deckung kann den Schaden ganz tragen, dann bleibt null.
-* **Ein höherer Anteil des Geschädigten senkt den Ersatz nie (`ersatz_fallend`):** Ebenfalls für `ersatzAnteil`.
+* **Ein höherer Anteil des Geschädigten erhöht den Ersatz nie (`ersatz_fallend`):** Ebenfalls für `ersatzAnteil`.
 * **Die Hälfte für nicht bestimmbares Verschulden ist die Prozentzahl 50 (`nichtBestimmbar_ist_halb`, ausgewiesen):** Der Text sagt
   „zur Hälfte“; das Modell setzt diesen Wert ein, der Satz zeigt nur die Definition.
 * **Überwiegendes Interesse trennt Sach- und Personenschaden (`sachschaden_ueberwiegend_ausgeschlossen`):** Bei Sachschaden entfällt der
   Anspruch; bei Körperverletzung wird nach Billigkeit entschieden, das Modell gibt dafür keinen Betrag, sondern `nachBilligkeit`.
   Bei Körperverletzung zeigt das `koerper_ueberwiegend_billigkeit`.
-* **Offen bleibt offen (`offen_bleibt`):** Ist das überwiegende Interesse offen und ein ungedeckter Schaden zu ersetzen, bleibt
-  das Ergebnis offen.
+* **Offen bleibt offen (`offen_bleibt`):** Stehen die Voraussetzungen fest, geht es um Körper oder Sache und bleibt ein
+  Rest, so ist das Ergebnis bei offenem überwiegendem Interesse offen.
 * **Der Ausschluss bei Sachschäden wartet nicht auf § 1 (`sache_interesse_schlaegt_offen`):** Steht das überwiegende Interesse fest,
   gibt es für die Sache nichts, auch wenn eine Voraussetzung des § 1 offen ist.
 
@@ -104,7 +107,7 @@ inductive Schadensart where
   | koerper
   /-- Beschädigung einer körperlichen Sache. -/
   | sache
-  /-- Weder Körper noch körperliche Sache: kein Anspruch nach § 2 Abs 1. -/
+  /-- Weder Körper noch körperliche Sache: dazu sagt § 2 Abs 1 nichts. -/
   | sonstig
   deriving DecidableEq, Repr
 
@@ -178,10 +181,11 @@ def anspruchW (s : Schaden) : Wertung :=
       (und (ofBool s.zwangImBundesVollzug) (und s.unmittelbar (nicht s.rechtswidrigAusgeloest))))
     (nicht s.fremderStaatAusgeschlossen)
 
-/-- Feststehend nichts zu ersetzen (§ 2 Abs 1: nur der ungedeckte Schaden; § 2 Abs 2 Satz 1: bei einer Sache auch, wenn der
-Geschädigte den ganzen Schaden trägt; bei Körperverletzung bleibt die Billigkeit des Satzes 2 unberührt). -/
+/-- Feststehend nichts zu ersetzen (§ 2 Abs 1: nur der ungedeckte Schaden; § 2 Abs 2 Satz 1: auch, wenn der Geschädigte den
+ganzen Schaden trägt, außer bei Körperverletzung, solange eine Billigkeitsentscheidung nach Satz 2 in Betracht kommt). -/
 def keinRest (s : Schaden) : Bool :=
-  decide (s.betragCent ≤ s.gedecktCent) || (s.schadensart == .sache && ersatzHundertstel s == 0)
+  decide (s.betragCent ≤ s.gedecktCent) ||
+    (ersatzHundertstel s == 0 && (s.schadensart == .sache || s.ueberwiegendesInteresse == nein))
 
 /-- Die Prüfung: erst die Eingabe, dann ein feststehender Mangel nach § 1 oder § 2 Abs 3, dann die Schadensart, dann was
 feststeht (nichts Ungedecktes; Sache im überwiegenden Interesse), dann die offenen Voraussetzungen, dann Interesse und Höhe. -/
@@ -202,7 +206,7 @@ theorem ersatz_hoechstens_ungedeckt (b g a : Nat) :
     ersatzAnteil b g a ≤ (b - g) * 100 :=
   Nat.mul_le_mul_left _ (by omega)
 
-/-- **Satz (Anteil des Geschädigten senkt den Ersatz nie):** Trägt er mehr, bekommt er nicht mehr. -/
+/-- **Satz (Anteil des Geschädigten erhöht den Ersatz nie):** Trägt er mehr, bekommt er nicht mehr. -/
 theorem ersatz_fallend (b g : Nat) {p q : Nat} (hpq : p ≤ q) :
     ersatzAnteil b g q ≤ ersatzAnteil b g p :=
   Nat.mul_le_mul_left _ (by omega)
@@ -230,7 +234,8 @@ theorem koerper_ueberwiegend_billigkeit (s : Schaden) (hg : gueltig s = true)
     (hi : s.ueberwiegendesInteresse = ja) : ergebnis s = .nachBilligkeit := by
   simp [ergebnis, hg, hA, hs, hr, hi]
 
-/-- **Satz (Offen bleibt offen):** Ist das überwiegende Interesse offen, bleibt das Ergebnis offen. -/
+/-- **Satz (Offen bleibt offen):** Stehen die Voraussetzungen fest, geht es um Körper oder Sache und bleibt ein Rest, so ist das
+Ergebnis bei offenem überwiegendem Interesse offen. -/
 theorem offen_bleibt (s : Schaden) (hg : gueltig s = true) (hA : anspruchW s = ja)
     (hs : s.schadensart ≠ .sonstig) (hr : keinRest s = false)
     (hi : s.ueberwiegendesInteresse = offen) : ergebnis s = .offen := by
@@ -275,6 +280,11 @@ example : ergebnis { beispielSachschaden with schadensart := .koerper, gedecktCe
 
 /-- **Beispiel (Sache, Geschädigter trägt alles):** Kein Rest, obwohl das Interesse offen ist. -/
 example : ergebnis { beispielSachschaden with verschulden := .anteil 100, ueberwiegendesInteresse := offen } = .keinRest := by
+  decide
+
+/-- **Beispiel (Körperverletzung, Geschädigter trägt alles, kein überwiegendes Interesse):** Kein Rest, auch wenn § 1 offen ist. -/
+example : ergebnis { beispielSachschaden with schadensart := .koerper, verschulden := .anteil 100, massnahmeWaffGG := offen } =
+    .keinRest := by
   decide
 
 /-- **Beispiel (anderer Schaden):** Dazu sagt § 2 Abs 1 nichts. -/

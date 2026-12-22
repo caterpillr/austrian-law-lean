@@ -25,16 +25,18 @@ Annahmen (Lesarten):
 * **§ 2 ist eine Wertung.** Ob das Verhalten „mit den Gedanken und Zielen eines freien, demokratischen Österreich unvereinbar“ war,
   entscheidet das Modell nicht. Es nimmt den Ausgang als Eingabe (`ja`, `nein`, `offen`). Ein Ausschluss, der feststeht, wirkt also
   wie ein Ausschluss; ist er offen, bleibt das Ergebnis offen.
-* **Die Gründe der Z 3** (‚aus den in Z 2 angeführten Gründen‘) sind dasselbe Feld `gruende` wie bei Z 2.
+* **Die Gründe der Z 3** (‚aus den in Z 2 angeführten Gründen‘) sind ein eigenes Feld `gruendeZ3`, weil es um eine andere
+  Festnahme gehen kann.
 
 ## Befunde
 
 * **Ohne Staatsbürgerschaft gibt es keinen Anspruch, auch wenn § 2 offen ist (`ausland_feststehend`):** Die Staatsbürgerschaft
   steht fest; dann entscheidet der Personenkreis, bevor die offene Wertung des § 2 zählt. Feststehend schlägt offen.
 * **Ein feststehender Ausschluss nach § 2 ergibt ‚ausgeschlossen‘, ein offener ‚offen‘ (`ausschluss_ja_ausgeschlossen`):** Wer die Wertung ‚ja‘ hat, bekommt ‚ausgeschlossen‘;
-  wer ‚offen‘ hat, bekommt ‚offen‘ (`ausschluss_offen_offen`), und nicht ‚betrag‘.
-* **Z 2 allein genügt für den Personenkreis (`ein_grund_genuegt`, ausgewiesen):** Ist die Staatsbürgerschaft gegeben und eine Festnahme nach Z 2
-  belegt, ist der Personenkreis erfüllt; das gilt unabhängig von Z 1 und Z 3 (die drei Wege sind alternativ).
+  wer ‚offen‘ hat und zum Personenkreis gehört, bekommt ‚offen‘
+  (`ausschluss_offen_offen`), und nicht ‚betrag‘.
+* **Z 2 allein genügt für den Personenkreis (`ein_grund_genuegt`, ausgewiesen):** Sind die Staatsbürgerschaft, die Festnahme nach
+  Z 2 und deren Gründe gegeben, ist der Personenkreis erfüllt, gleich was zu Z 1 und Z 3 eingegeben ist.
 
 ## Nicht modelliert
 
@@ -64,20 +66,22 @@ structure Lebenslauf where
   /-- § 1 Z 2: im Verlauf des Zweiten Weltkrieges oder während der Besetzung Österreichs von einer ausländischen Macht
   festgenommen und angehalten. -/
   festgenommenZ2 : Bool
-  /-- § 1 Z 2 und Z 3: aus politischen oder militärischen Gründen (Wertung). -/
+  /-- § 1 Z 2: Diese Festnahme erfolgte aus politischen oder militärischen Gründen (Wertung). -/
   gruende : Wertung
   /-- § 1 Z 3: auf Grund politischer oder drohender politischer Verfolgung im Sinne des Opferfürsorgegesetzes außerhalb der
   Republik (Wertung). -/
   verfolgtImAusland : Wertung
   /-- § 1 Z 3: von einer ausländischen Macht festgenommen und nach Beginn des Zweiten Weltkrieges angehalten. -/
   festgenommenZ3 : Bool
+  /-- § 1 Z 3: Diese Festnahme erfolgte ‚aus den in Z 2 angeführten Gründen‘ (Wertung, je Festnahme eigens). -/
+  gruendeZ3 : Wertung
 
 /-- § 1 KGEG: Personenkreis. Staatsbürgerschaft und mindestens einer der drei Wege (Z 1, Z 2, Z 3). -/
 def personenkreisW (l : Lebenslauf) : Wertung :=
   und (ofBool l.oesterreicherin)
     (oder (ofBool l.kriegsgefangenschaft)
       (oder (und (ofBool l.festgenommenZ2) l.gruende)
-        (und l.verfolgtImAusland (und (ofBool l.festgenommenZ3) l.gruende))))
+        (und l.verfolgtImAusland (und (ofBool l.festgenommenZ3) l.gruendeZ3))))
 
 /-- §§ 1, 2 KGEG: Ist der Anspruch gegeben? ‚nein‘ steht fest, wenn der Personenkreis fehlt; sonst entscheidet auch der
 Ausschluss nach § 2 (`ausschluss`), der als Wertung eingegeben wird. -/
@@ -108,7 +112,7 @@ def leistungsErgebnis (l : Lebenslauf) (ausschluss : Wertung) (monate : Nat) : E
 /-- Beispiel: Ein Kriegsgefangener mit österreichischer Staatsbürgerschaft, ohne Ausschluss. -/
 def beispielKriegsgefangener : Lebenslauf :=
   { oesterreicherin := true, kriegsgefangenschaft := true, festgenommenZ2 := false, gruende := nein,
-    verfolgtImAusland := nein, festgenommenZ3 := false }
+    verfolgtImAusland := nein, festgenommenZ3 := false, gruendeZ3 := nein }
 
 /-- **Satz (Staatsbürgerschaft feststehend, Ausschluss offen):** Ohne österreichische Staatsbürgerschaft ist der Anspruch
 ausgeschlossen, auch wenn der Ausschluss nach § 2 offen ist. -/
@@ -140,8 +144,8 @@ example : leistungsErgebnis { beispielKriegsgefangener with kriegsgefangenschaft
   decide
 
 /-- **Beispiel (Z 3):** Verfolgt im Ausland und aus denselben Gründen angehalten; ohne die Gründe kein Personenkreis. -/
-example : personenkreisW { beispielKriegsgefangener with kriegsgefangenschaft := false, verfolgtImAusland := ja, festgenommenZ3 := true, gruende := ja } = ja ∧
-    personenkreisW { beispielKriegsgefangener with kriegsgefangenschaft := false, verfolgtImAusland := ja, festgenommenZ3 := true, gruende := nein } = nein := by
+example : personenkreisW { beispielKriegsgefangener with kriegsgefangenschaft := false, verfolgtImAusland := ja, festgenommenZ3 := true, gruendeZ3 := ja } = ja ∧
+    personenkreisW { beispielKriegsgefangener with kriegsgefangenschaft := false, verfolgtImAusland := ja, festgenommenZ3 := true, gruendeZ3 := nein } = nein := by
   decide
 
 /-- **Beispiel (Ergebnis mit Betrag):** Kriegsgefangener, 24 Monate, Ausschluss ‚nein‘: 26,00 Euro im Monat. -/

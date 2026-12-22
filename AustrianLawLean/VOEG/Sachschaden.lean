@@ -38,15 +38,17 @@ Annahmen (Lesarten):
 ## Befunde
 
 * **Sachschaden bei Z 2 ohne Tod oder schwere Verletzung gibt es nicht (`z2_ohne_tod_nie`):** Das Ergebnis ist `nichtZuErsetzen`,
-  nicht ‚0 Euro‘ (ausgewiesen). Ist die schwere Körperverletzung offen und niemand getötet, ist das Ergebnis `offen`
-  (`z2_verletzung_offen`, ausgewiesen).
+  nicht ‚0 Euro‘ (ausgewiesen). Ist die schwere Körperverletzung offen, niemand getötet und der Schaden über 220 Euro, ist das
+  Ergebnis `offen` (`z2_verletzung_offen`, ausgewiesen).
 * **Die Grenze liegt bei 220 Euro (`selbstbehalt_grenze`):** 220,00 Euro ergeben bei Z 3 nichts, 220,01 Euro einen Cent.
 * **Bis 220 Euro gibt es bei Z 3 und Z 4 nichts (`selbstbehalt_null`):** Für jeden Betrag bis 22 000 Cent ist der Ersatz null.
 * **Der Gurt-Ausschluss schlägt die Kausalität (`gurt_ausschluss_vor_kausalitaet`):** Steht ein Ausschluss fest, ist der Anspruch
-  ‚nein‘, auch wenn die Kausalität offen ist. Ein offener Ausschluss macht den Anspruch offen, nicht ‚ja‘ (`gurt_ausschluss_offen`).
+  ‚nein‘, auch wenn die Kausalität offen ist. Bei verwendetem Gurt und bejahter
+  Kausalität macht ein offener Ausschluss den Anspruch offen (`gurt_ausschluss_offen`).
 
 ## Nicht modelliert
 
+* § 7 betrifft nur Personenschäden. Ob ein Personenschaden vorliegt, ist eine Annahme des Aufrufers, keine Eingabe.
 * Die Höhe von Personenschäden: § 4 Abs 6 betrifft nur Sachschäden; der Betrag eines Personenschadens ist nicht modelliert.
   Auch der Umfang ‚soweit‘ des § 7 Abs 1 (Schaden, der ohne Gurt nur weniger schwer gewesen wäre) wird nicht beziffert.
 * Der Anspruch bei grob fahrlässiger Pflichtverletzung nach § 10 Abs 2 (Umfang des Schadens): nicht modelliert.
@@ -96,15 +98,17 @@ def sachersatzCent (f : Fall) (getoetet : Bool) (schwerVerletzt : Wertung) (betr
   | .z2 => match oder (ofBool getoetet) schwerVerletzt with
     | ja => .betrag (betragCent - selbstbehaltCent)
     | nein => .nichtZuErsetzen
-    | offen => .offen
+    | offen => if betragCent ≤ selbstbehaltCent then .betrag 0 else .offen
 
 /-- **Satz (Z 2 ohne Tod und ohne schwere Verletzung, ausgewiesen):** Dann gibt es keinen Sachschadenersatz. -/
 theorem z2_ohne_tod_nie (b : Nat) : sachersatzCent .z2 false nein b = .nichtZuErsetzen := by
   rfl
 
-/-- **Satz (Z 2, Verletzung offen, ausgewiesen):** Niemand getötet, schwere Körperverletzung offen: offen. -/
-theorem z2_verletzung_offen (b : Nat) : sachersatzCent .z2 false offen b = .offen := by
-  rfl
+/-- **Satz (Z 2, Verletzung offen, ausgewiesen):** Niemand getötet, schwere Körperverletzung offen, Schaden über 220 Euro: offen.
+Bis 220 Euro steht in jedem Fall nichts zu. -/
+theorem z2_verletzung_offen (b : Nat) (h : selbstbehaltCent < b) : sachersatzCent .z2 false offen b = .offen := by
+  have h' : ¬ b ≤ selbstbehaltCent := by omega
+  simp [sachersatzCent, oder, ofBool, h']
 
 /-- **Satz (Selbstbehalt nach unten, Z 3):** Der Ersatz ist nie größer als der Schaden. -/
 theorem selbstbehalt_nie_mehr_z3 (b x : Nat) (h : sachersatzCent .z3 false nein b = .betrag x) : x ≤ b := by
@@ -221,7 +225,10 @@ example : sachersatzCent .z2 true nein 50000 = .betrag 28000 ∧ sachersatzCent 
 
 /-- **Beispiel (Z 2, Verletzung offen):** Das Ergebnis bleibt offen. -/
 example : sachersatzCent .z2 false offen 50000 = .offen :=
-  z2_verletzung_offen 50000
+  z2_verletzung_offen 50000 (by decide)
+
+example : sachersatzCent .z2 false offen 22000 = .betrag 0 := by
+  decide
 
 /-! ## Die allgemeinen Sätze an Beträgen -/
 

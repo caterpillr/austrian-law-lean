@@ -102,6 +102,14 @@ structure Unfall where
   /-- § 4 Abs 1 Z 5: Versicherungsvertrag ruhend gestellt nach Hinterlegung nach § 52 KFG 1967. -/
   ruhend : Bool
 
+/-- § 4 Abs 1 Z 1 als Wertung: ‚trotz bestehender Versicherungspflicht‘ kein Vertrag. Ist die Pflicht nicht ermittelbar, bleibt
+die Ziffer offen; ohne Pflicht trifft sie nicht zu. -/
+def z1W (u : Unfall) : Wertung :=
+  und (ofBool u.keinVertrag) (match u.pflicht with
+    | .ja => .ja
+    | .nein => .nein
+    | .unbekannt => .offen)
+
 /-- § 4 Abs 1 Z 3 als Wertung. -/
 def z3W (u : Unfall) : Wertung :=
   und (ofBool u.ohneWillenBenuetzt) u.halterBefreit
@@ -116,18 +124,18 @@ def fallNachAbs1W (u : Unfall) : Wertung :=
   oder (und (ofBool (u.imInland && u.durchFahrzeug && (u.pflicht == .ja)))
       (oder (ofBool (u.keinVertrag || u.ruhend)) (oder (z3W u) (z4W u))))
     (oder (ofBool (u.imInland && u.durchFahrzeug && u.nichtErmittelt && (u.pflicht != .nein)))
-      (ofBool (!u.imInland && u.durchFahrzeug && u.risikoImInland && u.keinVertrag)))
+      (und (ofBool (!u.imInland && u.durchFahrzeug && u.risikoImInland)) (z1W u)))
 
 /-- § 4 Abs 5 VOEG als Wertung: `ja`, wenn die Person mit Willen mitfuhr und wusste, dass Z 1 oder Z 3 zutrafen. `wusste` ist die
 Wertung über das Wissen. -/
 def mitfahrerAusschlussW (u : Unfall) (mitWillen : Bool) (wusste : Wertung) : Wertung :=
-  und (ofBool mitWillen) (und wusste (oder (ofBool u.keinVertrag) (z3W u)))
+  und (ofBool mitWillen) (und wusste (oder (z1W u) (z3W u)))
 
 /-- **Satz (Abs 3, Risiko-Inland):** Z 1 mit Risiko-Inland trifft zu, auch wenn der Schaden im Ausland entstand. -/
 theorem abs3_risiko_inland (u : Unfall) (h0 : u.imInland = false) (hf : u.durchFahrzeug = true)
-    (h1 : u.risikoImInland = true) (h2 : u.keinVertrag = true) : fallNachAbs1W u = ja := by
-  unfold fallNachAbs1W z3W z4W
-  rw [h0, hf, h1, h2]
+    (h1 : u.risikoImInland = true) (h2 : u.keinVertrag = true) (hp : u.pflicht = .ja) : fallNachAbs1W u = ja := by
+  unfold fallNachAbs1W z1W z3W z4W
+  rw [h0, hf, h1, h2, hp]
   cases u.ohneWillenBenuetzt <;> cases u.halterBefreit <;> cases u.keineDeckungspflicht <;> cases u.vorsaetzlich <;>
     cases u.rechtswidrig <;> cases u.ruhend <;> cases u.nichtErmittelt <;> rfl
 
@@ -135,7 +143,7 @@ theorem abs3_risiko_inland (u : Unfall) (h0 : u.imInland = false) (hf : u.durchF
 Fahrzeug versicherungspflichtig war. -/
 theorem abs4_unbekannt (u : Unfall) (h1 : u.imInland = true) (hf : u.durchFahrzeug = true)
     (h2 : u.nichtErmittelt = true) (h3 : u.pflicht = .unbekannt) : fallNachAbs1W u = ja := by
-  unfold fallNachAbs1W z3W z4W
+  unfold fallNachAbs1W z1W z3W z4W
   rw [h1, hf, h2, h3]
   cases u.keinVertrag <;> cases u.ruhend <;> cases u.ohneWillenBenuetzt <;> cases u.halterBefreit <;> cases u.keineDeckungspflicht <;> cases u.vorsaetzlich <;>
     cases u.rechtswidrig <;> rfl
@@ -145,7 +153,7 @@ theorem abs4_unbekannt (u : Unfall) (h1 : u.imInland = true) (hf : u.durchFahrze
 theorem kein_fall_nach_abs1_ohne_ziffer (u : Unfall) (h1 : u.keinVertrag = false) (h2 : u.nichtErmittelt = false)
     (h3 : u.ohneWillenBenuetzt = false) (h4 : u.keineDeckungspflicht = false) (h5 : u.ruhend = false) :
     fallNachAbs1W u = nein := by
-  unfold fallNachAbs1W z3W z4W
+  unfold fallNachAbs1W z1W z3W z4W
   rw [h1, h2, h3, h4, h5]
   cases u.halterBefreit <;> cases u.vorsaetzlich <;> cases u.rechtswidrig <;> cases u.imInland <;>
     cases u.durchFahrzeug <;> cases u.risikoImInland <;> cases u.pflicht <;> rfl
@@ -154,7 +162,7 @@ theorem kein_fall_nach_abs1_ohne_ziffer (u : Unfall) (h1 : u.keinVertrag = false
 theorem mitfahrer_nur_z1_z3 (u : Unfall) (mitWillen : Bool) (w : Wertung)
     (h1 : u.keinVertrag = false) (h3 : u.ohneWillenBenuetzt = false) :
     mitfahrerAusschlussW u mitWillen w = nein := by
-  cases mitWillen <;> cases w <;> simp [mitfahrerAusschlussW, z3W, und, oder, ofBool, h1, h3]
+  cases mitWillen <;> cases w <;> simp [mitfahrerAusschlussW, z1W, z3W, und, oder, ofBool, h1, h3]
 
 /-- **Satz (kein Wissen, ausgewiesen):** Steht fest, dass die Person nicht wusste, ist sie nach Abs 5 nicht ausgeschlossen. -/
 theorem mitfahrer_wissen_fehlt (u : Unfall) (mitWillen : Bool) :
@@ -181,7 +189,7 @@ example : fallNachAbs1W { beispielOhneVertrag with imInland := false } = nein :=
 
 /-- **Beispiel (Abs 3, angewandt):** Im Ausland, das Risiko gilt als im Inland belegen. -/
 example : fallNachAbs1W { beispielOhneVertrag with imInland := false, risikoImInland := true } = ja :=
-  abs3_risiko_inland _ rfl rfl rfl rfl
+  abs3_risiko_inland _ rfl rfl rfl rfl rfl
 
 /-- **Beispiel (Abs 4, angewandt):** Haftpflichtiger nicht ermittelt, Versicherungspflicht unbekannt. -/
 example : fallNachAbs1W { beispielOhneVertrag with keinVertrag := false, nichtErmittelt := true, pflicht := .unbekannt } = ja :=
@@ -195,6 +203,13 @@ example : fallNachAbs1W { beispielOhneVertrag with keinVertrag := false, ohneWil
 /-- **Beispiel (Z 4):** Vorsätzlich und rechtswidrig; fehlt die Rechtswidrigkeit, trifft Z 4 nicht zu. -/
 example : fallNachAbs1W { beispielOhneVertrag with keinVertrag := false, keineDeckungspflicht := true, vorsaetzlich := ja, rechtswidrig := ja } = ja ∧
     fallNachAbs1W { beispielOhneVertrag with keinVertrag := false, keineDeckungspflicht := true, vorsaetzlich := ja, rechtswidrig := nein } = nein := by
+  decide
+
+/-- **Beispiel (Abs 3 ohne Versicherungspflicht):** Ohne Pflicht trifft Z 1 nicht zu, auch beim Mitfahrer; ist die Pflicht
+unbekannt, bleibt es offen. -/
+example : fallNachAbs1W { beispielOhneVertrag with imInland := false, risikoImInland := true, pflicht := .nein } = nein ∧
+    mitfahrerAusschlussW { beispielOhneVertrag with pflicht := .nein } true ja = nein ∧
+    mitfahrerAusschlussW { beispielOhneVertrag with pflicht := .unbekannt } true ja = offen := by
   decide
 
 /-- **Beispiel (keine Versicherungspflicht):** Dann gilt der Regelfall nicht. -/
