@@ -55,15 +55,13 @@ def lageA : Anspruch.Lage where
   freiheitsentzug := true
   bindend := false
   verdacht := true
-  inlaendischesGericht := true
-  ausgang := .freispruch
+  inlaendischeEntscheidung := true
+  ausgang := .freispruchOhneVerdachtslage
   neuentscheidung := .keine
   ermaechtigungZurueck := false
   zurechnungsunfaehig := false
   gesetzesaenderung := false
-  diversion := false
-  freispruchOhneVerdachtslage := true
-  verletzungArt5OderPersFrBVG := false
+  haftzeit := .untersuchungshaft
 
 /-- Die Verjährung: Kenntnis und Rechtskraft am 15. September 2026, Festnahme am 2. März 2026, Aufforderung am 1. Oktober 2026, Antwort am 10. November 2026. -/
 def verjaehrungA : Verfahren.Verjaehrung where
@@ -77,7 +75,7 @@ def verjaehrungA : Verfahren.Verjaehrung where
 
 /-- **Satz (Anspruch aus ungerechtfertigter Haft):** Mit Freispruch nach Untersuchungshaft besteht der Anspruch dem Grunde nach; die Verdachtslage ist nicht berücksichtigbar, das Mitverschulden prüfbar. -/
 theorem anspruch_ungerechtfertigt :
-    Anspruch.pruefeAb ⟨2026, 3, 2⟩ lageA .ungerechtfertigt = some (.anspruch ⟨true, false, true⟩) := by decide
+    Anspruch.pruefeAb ⟨2026, 3, 2⟩ lageA .ungerechtfertigt = some (.anspruch ⟨true, .nein, .ja⟩) := by decide
 
 /-- **Satz (gesetzwidrige Haft bleibt offen, der Anspruch steht trotzdem fest):** Die Wertung „gesetzwidrig“ ist offen; der Anspruch aus Z 2 steht fest. -/
 theorem gesetzwidrig_bleibt_offen :
@@ -89,29 +87,29 @@ theorem art7_offen :
 
 /-- **Satz (Ermessen ohne Verdachtslage):** Das Gericht darf die Verdachtslage nicht berücksichtigen, ein Mitverschulden schon. -/
 theorem ermessen_ohne_verdachtslage :
-    (Anspruch.minderung lageA .ungerechtfertigt).verdachtslageBeachtlich = false ∧
-    (Anspruch.minderung lageA .ungerechtfertigt).mitverschuldenBeachtlich = true := by decide
+    (Anspruch.minderung lageA .ungerechtfertigt).verdachtslageBeachtlich = .nein ∧
+    (Anspruch.minderung lageA .ungerechtfertigt).mitverschuldenBeachtlich = .ja := by decide
 
 /-- **Satz (Rahmen):** 120 Tage Freiheitsentzug, 20 angerechnet: 100 Tage, 2 000,00 bis 5 000,00 Euro. -/
-theorem rahmen_fall : Hoehe.rahmen 120 20 = (200000, 500000) := by decide
+theorem rahmen_fall : Hoehe.rahmen ⟨2026, 3, 2⟩ 120 20 = some (200000, 500000) := by decide
 
 /-- **Satz (Grenzen des Rahmens vor Minderung, beidseitig):** 1 999,99 Euro darunter, 2 000,00 und 5 000,00 Euro darin, 5 000,01 Euro darüber. -/
 theorem betrag_grenzen :
-    Hoehe.imRahmenVorMinderung 199999 120 20 = false ∧ Hoehe.imRahmenVorMinderung 200000 120 20 = true ∧
-    Hoehe.imRahmenVorMinderung 500000 120 20 = true ∧ Hoehe.imRahmenVorMinderung 500001 120 20 = false := by decide
+    Hoehe.imRahmenVorMinderung 199999 ⟨2026, 3, 2⟩ 120 20 = some false ∧ Hoehe.imRahmenVorMinderung 200000 ⟨2026, 3, 2⟩ 120 20 = some true ∧
+    Hoehe.imRahmenVorMinderung 500000 ⟨2026, 3, 2⟩ 120 20 = some true ∧ Hoehe.imRahmenVorMinderung 500001 ⟨2026, 3, 2⟩ 120 20 = some false := by decide
 
 /-- **Satz (Verjährung, beidseitig):** Mit der Hemmung von 40 Tagen endet die Klagefrist am 25. Oktober 2029; am 26. Oktober 2029 ist der Anspruch verjährt. Ohne Aufforderung endete sie
     erst am Montag, 17. September 2029 (der 15. ist ein Samstag). -/
 theorem verjaehrung_fall :
-    Verfahren.klagefrist verjaehrungA .art5 (argKalender .offen) = .am (tagNr 2029 10 25) ∧
-    Verfahren.beispielVerjaehrt verjaehrungA (tagNr 2029 10 25) = .nein ∧
-    Verfahren.beispielVerjaehrt verjaehrungA (tagNr 2029 10 26) = .ja ∧
-    Verfahren.beispielVerjaehrt { verjaehrungA with aufforderung := none, antwort := none } (tagNr 2029 9 17) = .nein ∧
-    Verfahren.beispielVerjaehrt { verjaehrungA with aufforderung := none, antwort := none } (tagNr 2029 9 18) = .ja := by decide +kernel
+    Verfahren.klagefrist verjaehrungA .art5 (argKalender .offen) = some (.am (tagNr 2029 10 25)) ∧
+    Verfahren.beispielVerjaehrt verjaehrungA (tagNr 2029 10 25) = some .nein ∧
+    Verfahren.beispielVerjaehrt verjaehrungA (tagNr 2029 10 26) = some .ja ∧
+    Verfahren.beispielVerjaehrt { verjaehrungA with aufforderung := none, antwort := none } (tagNr 2029 9 17) = some .nein ∧
+    Verfahren.beispielVerjaehrt { verjaehrungA with aufforderung := none, antwort := none } (tagNr 2029 9 18) = some .ja := by decide +kernel
 
 /-- **Satz (Variante: Zurechnungsunfähigkeit):** Wurde A nur deshalb nicht verfolgt, weil sie zurechnungsunfähig war, ist die Haftung für die ungerechtfertigte Haft nach § 3 Abs 1 Z 3 ausgeschlossen. -/
 theorem zurechnungsunfaehig_ausgeschlossen :
-    Anspruch.pruefeArt { lageA with zurechnungsunfaehig := true } .ungerechtfertigt = .ausgeschlossen .zurechnungsunfaehig := by decide
+    Anspruch.pruefeArt { lageA with ausgang := .ausserVerfolgung, zurechnungsunfaehig := true } .ungerechtfertigt = .ausgeschlossen .zurechnungsunfaehig := by decide
 
 /-- **Variante (Kostenersatz, § 9 Abs 2):** Hätte A nach einer deutlichen Aufforderung erst nach Ablauf der drei Monate geklagt und den Anspruch nicht erst im Streit geltend gemacht,
     stünde dem Bund auch bei Anerkenntnis kein Kostenersatz zu. -/
