@@ -65,6 +65,9 @@ theorem beginn_fallunterscheidung (a : Antrag) :
       · have h3' : beiVerspaetungZuErbringen a.leistung = false := by simpa using h3
         exact Or.inr (Or.inr (Or.inr ⟨h1', h2', h3', by simp [beginn, h1', h2', h3']⟩))
 
+-- Anwendung auf konkrete Werte:
+example := beginn_fallunterscheidung { leistung := .heilfuersorge, monatEreignis := 0, monatAntrag := 40, monatVoraussetzungen := 0 }
+
 /-- Beispiel zu `beginn_fallunterscheidung`: Alle vier Zweige kommen vor (Verletzung im Monat 0). Fristgerecht
     (Monat 20), Abs 1a (Pauschale, Antrag Monat 50, Strafverfahren Monat 20 beendet), verspätet mit Satz 2
     (Heilfürsorge, Monat 50), verspätet ohne Regel (Bestattungskosten, Monat 50). -/
@@ -83,6 +86,9 @@ theorem fristgerecht_antragsmonat_gleichgueltig (l : Leistung) (e vor f1 f2 : Na
     beginn { leistung := l, monatEreignis := e, monatAntrag := f2, monatVoraussetzungen := vor } := by
   simp [beginn, binnenDreiJahren, h1, h2]
 
+-- Anwendung auf konkrete Werte:
+example := fristgerecht_antragsmonat_gleichgueltig .heilfuersorge 0 0 10 36 (by decide) (by decide)
+
 /-- Beispiel zu `fristgerecht_antragsmonat_gleichgueltig`: Verdienstentgang, Verletzung im Monat 0, Voraussetzungen
     im Monat 5; Antrag im Monat 1 und im Monat 36 beginnen beide im Monat 5. -/
 example :
@@ -97,6 +103,10 @@ theorem verspaetet_beginn_nach_antrag (a : Antrag) (hf : binnenDreiJahren a.mona
     beginn a = .abMonat (a.monatAntrag + 1) := by
   simp [beginn, hf, h1a, hl]
 
+-- Anwendung auf konkrete Werte:
+example : beginn { leistung := .heilfuersorge, monatEreignis := 0, monatAntrag := 40, monatVoraussetzungen := 0 } = .abMonat 41 :=
+  verspaetet_beginn_nach_antrag { leistung := .heilfuersorge, monatEreignis := 0, monatAntrag := 40, monatVoraussetzungen := 0 } (by decide) (by decide) (by decide)
+
 /-- **Satz (für alle Anträge, Abs 1 Satz 2):** Von zwei verspäteten Anträgen zur selben Leistung der Satz-2-Liste
     (ohne Abs 1a) beginnt der spätere nie früher als der frühere. -/
 theorem verspaetet_beginn_monoton (l : Leistung) (hl : beiVerspaetungZuErbringen l = true) (e vor s1 s2 : Nat)
@@ -109,6 +119,9 @@ theorem verspaetet_beginn_monoton (l : Leistung) (hl : beiVerspaetungZuErbringen
   · simp [beginn, binnenDreiJahren, n1, abs1aErfuellt, hl]
   · simp [beginn, binnenDreiJahren, n2, abs1aErfuellt, hl]
 
+-- Anwendung auf konkrete Werte:
+example := verspaetet_beginn_monoton .heilfuersorge (by decide) 0 0 40 50 (by decide) (by decide)
+
 /-- Beispiel zu `verspaetet_beginn_monoton`: Heilfürsorge, Verletzung im Monat 0: Antrag im Monat 40 beginnt im Monat 41,
     Antrag im Monat 60 im Monat 61. -/
 example :
@@ -120,11 +133,17 @@ example :
 theorem abs1a_nur_pauschale (a : Antrag) (h : abs1aErfuellt a = true) : a.leistung = .pauschalentschaedigung := by
   cases hl : a.leistung <;> simp_all [abs1aErfuellt]
 
+-- Anwendung auf konkrete Werte:
+example := abs1a_nur_pauschale { leistung := .pauschalentschaedigung, monatEreignis := 0, monatAntrag := 40, monatVoraussetzungen := 0, minderjaehrigBeiTat := true, monatEndeStrafverfahren := some 20, schwereBestaetigt := true } (by decide)
+
 /-- **Satz (für alle Anträge):** Abs 1a und die Satz-2-Liste überschneiden sich im Modell nie: Ist Abs 1a erfüllt, gehört die
     Leistung nicht zu den Leistungen, die bei verspätetem Antrag nach Satz 2 zu erbringen sind. -/
 theorem abs1a_konkurriert_nicht_mit_satz2 (a : Antrag) (h : abs1aErfuellt a = true) :
     beiVerspaetungZuErbringen a.leistung = false := by
   rw [abs1a_nur_pauschale a h]; rfl
+
+-- Anwendung auf konkrete Werte:
+example := abs1a_konkurriert_nicht_mit_satz2 { leistung := .pauschalentschaedigung, monatEreignis := 0, monatAntrag := 40, monatVoraussetzungen := 0, minderjaehrigBeiTat := true, monatEndeStrafverfahren := some 20, schwereBestaetigt := true } (by decide)
 
 /-- Beispiel zu `abs1a_nur_pauschale` und `abs1a_konkurriert_nicht_mit_satz2`: Ein Antrag nach Abs 1a ist eine Pauschale, die nicht in der Satz-2-Liste steht. -/
 example :
@@ -141,6 +160,9 @@ theorem abs1a_grenze (e v : Nat) :
     abs1aErfuellt { leistung := .pauschalentschaedigung, monatEreignis := 0, monatAntrag := e + 37, monatVoraussetzungen := v,
                     minderjaehrigBeiTat := true, monatEndeStrafverfahren := some e, schwereBestaetigt := true } = false := by
   simp [abs1aErfuellt]
+
+-- Anwendung auf konkrete Werte:
+example := abs1a_grenze 0 0
 
 /-- Beispiel zu `abs1a_grenze`: Strafverfahren im Monat 30 beendet; Antrag im Monat 66 rechtzeitig, im Monat 67 nicht. -/
 example :
@@ -161,6 +183,10 @@ theorem nichtGeregelt_gdw (a : Antrag) :
   · simp [h, h1, h2]
   · simp [h, h1, h2, h3]
   · simp [h, h1, h2, h3]
+
+-- Anwendung auf konkrete Werte:
+example : beginn { leistung := .bestattungskosten, monatEreignis := 0, monatAntrag := 37, monatVoraussetzungen := 0 } = .nichtGeregelt :=
+  (nichtGeregelt_gdw _).2 (by decide)
 
 /-- Beispiel zu `nichtGeregelt_gdw`: Bestattungskosten und Pauschale nach drei Jahren sind `nichtGeregelt`, Pflegezulage nicht. -/
 example :

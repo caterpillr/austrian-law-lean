@@ -83,6 +83,9 @@ theorem unternehmung_ja_gdw (u : Beteiligung) :
   cases t <;> cases w <;> by_cases h : 5000 ≤ b <;>
     simp [h, Wertung.ofBool, Wertung.oder]
 
+-- Anwendung auf konkrete Werte:
+example : unternehmungPruefbar ⟨5000, false, .offen⟩ = .ja := (unternehmung_ja_gdw _).2 (Or.inl (by decide))
+
 /-- **Satz (genau wann `nein`):** `nein` gibt es nur, wenn die Beteiligung unter 5000 Basispunkten liegt, nicht betrieben wird und die
     Beherrschung `nein` ist. -/
 theorem unternehmung_nein_gdw (u : Beteiligung) :
@@ -91,6 +94,9 @@ theorem unternehmung_nein_gdw (u : Beteiligung) :
   unfold unternehmungPruefbar
   cases t <;> cases w <;> by_cases h : 5000 ≤ b <;>
     simp [h, Wertung.ofBool, Wertung.oder] <;> omega
+
+-- Anwendung auf konkrete Werte:
+example : unternehmungPruefbar ⟨4999, false, .nein⟩ = .nein := (unternehmung_nein_gdw _).2 ⟨by decide, rfl, rfl⟩
 
 /-- **Satz (Monotonie in der Beteiligung):** Wer bei weniger Beteiligung prüfbar ist (`ja`), ist es bei mehr auch. -/
 theorem unternehmung_mono_beteiligung (b b' : Nat) (t : Bool) (w : Wertung) (h : b ≤ b')
@@ -102,10 +108,16 @@ theorem unternehmung_mono_beteiligung (b b' : Nat) (t : Bool) (w : Wertung) (h :
   · exact Or.inr (Or.inl h1)
   · exact Or.inr (Or.inr h1)
 
+-- Anwendung auf konkrete Werte:
+example : unternehmungPruefbar ⟨6000, false, .nein⟩ = .ja := unternehmung_mono_beteiligung 5000 6000 false .nein (by decide) (by decide)
+
 /-- **Satz (Beherrschung genügt):** Steht fest, dass die Unternehmung beherrscht wird, ist sie prüfbar, bei jeder Beteiligung. -/
 theorem unternehmung_beherrscht_ja (b : Nat) (t : Bool) :
     unternehmungPruefbar ⟨b, t, .ja⟩ = .ja := by
   rw [unternehmung_ja_gdw]; simp
+
+-- Anwendung auf konkrete Werte:
+example : unternehmungPruefbar ⟨100, false, .ja⟩ = .ja := unternehmung_beherrscht_ja 100 false
 
 /-- **Satz (Verfeinerung der Beherrschung):** Wird eine offene Beherrschung entschieden, ändert das ein feststehendes Ergebnis nicht: Ist
     die Prüfbarkeit bei offener Beherrschung schon `ja` oder `nein`, bleibt sie es bei `ja` und `nein` (Monotonie im Sinn von `⊑`). -/
@@ -113,6 +125,9 @@ theorem unternehmung_beherrschung_verfeinert (b : Nat) (t : Bool) (w w' : Wertun
     unternehmungPruefbar ⟨b, t, w⟩ ⊑ unternehmungPruefbar ⟨b, t, w'⟩ := by
   unfold unternehmungPruefbar
   exact Wertung.oder_mono (Wertung.verfeinert_refl _) h
+
+-- Anwendung auf konkrete Werte:
+example := unternehmung_beherrschung_verfeinert 100 false .offen .offen (by decide)
 
 /-- **Beispiel:** Bei 4999 Basispunkten ist die Prüfbarkeit mit offener Beherrschung `offen`, mit `ja` `ja`, mit `nein` `nein`; bei 5000 Basispunkten in jedem Fall `ja`. -/
 example :
@@ -125,6 +140,9 @@ example :
 theorem gemeinde_zugang_gdw (e : Nat) : gemeindeZugang e = .unmittelbar ↔ 10000 ≤ e := by
   unfold gemeindeZugang; split <;> simp_all
 
+-- Anwendung auf konkrete Werte:
+example : gemeindeZugang 10000 = .unmittelbar := (gemeinde_zugang_gdw 10000).2 (by decide)
+
 /-- **Satz (Ersuchen, nur unter der Grenze):** Ein Ersuchen oder Beschluss nach Art 127a Abs 7 und 8 ist nur `ja`, wenn die Gemeinde weniger
     als 10 000 Einwohner hat, höchstens ein Ersuchen im Jahr gestellt wurde und die Entwicklung auffällig ist. -/
 theorem ersuchen_ja_voraussetzungen (e n : Nat) (w : Wertung) (h : ersuchenZulaessig e n w = .ja) :
@@ -136,11 +154,17 @@ theorem ersuchen_ja_voraussetzungen (e n : Nat) (w : Wertung) (h : ersuchenZulae
     · simp at h
     · refine ⟨by omega, by omega, h⟩
 
+-- Anwendung auf konkrete Werte:
+example : 9999 < 10000 ∧ 1 < 2 ∧ Wertung.ja = .ja := ersuchen_ja_voraussetzungen 9999 1 .ja (by decide)
+
 /-- **Satz (Ersuchen ab der Grenze):** Ab 10 000 Einwohnern gibt es keinen Weg nach Art 127a Abs 7 und 8 (Anwendungsbereich „weniger als 10 000“; `nein` heißt hier nur das, kein
     eigenes Verbot), gleich wie viele Ersuchen im Jahr gestellt
     wurden und wie die Entwicklung ausgeht. -/
 theorem ersuchen_ab_grenze_nein (e n : Nat) (w : Wertung) (h : 10000 ≤ e) : ersuchenZulaessig e n w = .nein := by
   unfold ersuchenZulaessig; simp [h]
+
+-- Anwendung auf konkrete Werte:
+example : ersuchenZulaessig 10000 0 .ja = .nein := ersuchen_ab_grenze_nein _ _ _ (by decide)
 
 /-- **Satz (zwei Wege schließen sich aus):** Ist der Zugang unmittelbar (`gemeindeZugang e = .unmittelbar`), ist das Ersuchen `nein`: Beide Wege
     sind im Modell nie zugleich eröffnet. Die Gegenrichtung (unter der Grenze ist der Ersuchensweg eröffnet) gilt nicht allgemein: Sie hängt an
@@ -149,10 +173,16 @@ theorem zugang_und_ersuchen_getrennt (e n : Nat) (w : Wertung) (h : gemeindeZuga
     ersuchenZulaessig e n w = .nein :=
   ersuchen_ab_grenze_nein e n w ((gemeinde_zugang_gdw e).1 h)
 
+-- Anwendung auf konkrete Werte:
+example : ersuchenZulaessig 20000 0 .ja = .nein := zugang_und_ersuchen_getrennt _ _ _ (by decide)
+
 /-- **Satz (zwei Ersuchen im Jahr):** Ist `n ≥ 2` (die Zahl dessen, was für den jeweiligen Weg schon gestellt wurde, so zählt `ersuchenZulaessig`), ist
     ein weiteres im Modell `nein`; ob Ersuchen (Abs 7) und Anträge (Abs 8) zusammen zählen, lässt der Text offen. -/
 theorem ersuchen_zwei_im_jahr_nein (e n : Nat) (w : Wertung) (h : 2 ≤ n) : ersuchenZulaessig e n w = .nein := by
   unfold ersuchenZulaessig; split <;> simp [*] <;> omega
+
+-- Anwendung auf konkrete Werte:
+example : ersuchenZulaessig 5000 2 .ja = .nein := ersuchen_zwei_im_jahr_nein _ _ _ (by decide)
 
 /-- **Satz (Schweigen ist nicht „nein“, Gemeinde unter der Grenze):** Unter 10 000 Einwohnern sagt Art 127a Abs 3 über Unternehmungen
     nichts: Das Ergebnis ist `offen`, nie `nein`. -/
@@ -161,11 +191,17 @@ theorem gemeinde_unternehmung_nie_nein_klein (e : Nat) (u : Beteiligung) (h : e 
   unfold gemeindeUnternehmungPruefbar gemeindeZugang
   simp [Nat.not_le.2 h]
 
+-- Anwendung auf konkrete Werte:
+example : gemeindeUnternehmungPruefbar 9999 ⟨0, false, .nein⟩ = .offen := gemeinde_unternehmung_nie_nein_klein _ _ (by decide)
+
 /-- **Satz (ab der Grenze gilt die allgemeine Regel):** Ab 10 000 Einwohnern ist die Prüfbarkeit der Unternehmungen die des Art 126b Abs 2. -/
 theorem gemeinde_unternehmung_ab_grenze (e : Nat) (u : Beteiligung) (h : 10000 ≤ e) :
     gemeindeUnternehmungPruefbar e u = unternehmungPruefbar u := by
   unfold gemeindeUnternehmungPruefbar gemeindeZugang
   simp [h]
+
+-- Anwendung auf konkrete Werte:
+example := gemeinde_unternehmung_ab_grenze 10000 ⟨6000, false, .nein⟩ (by decide)
 
 /-- **Satz (Gemeindegebarung nie `nein`):** Die Prüfpflicht der Gemeindegebarung ist für jede Einwohnerzahl und jede Tatsachenlage `ja` oder
     `offen`; der Text verneint sie nirgends. -/
@@ -173,16 +209,25 @@ theorem gemeinde_gebarung_nie_nein (e : Nat) (a b c : Bool) : gemeindeGebarungPr
   unfold gemeindeGebarungPruefpflicht gebarungPruefpflicht
   split <;> (try split) <;> simp
 
+-- Anwendung auf konkrete Werte:
+example : gemeindeGebarungPruefpflicht 5000 false false false ≠ .nein := gemeinde_gebarung_nie_nein _ _ _ _
+
 /-- **Satz (Körperschaften nie `nein`):** Die Befugnis nach Art 126b Abs 3, 127 Abs 4 und 127a Abs 4 ist `ja` oder `offen`, nie `nein`. -/
 theorem koerperschaft_nie_nein (e : Option Nat) (m : Bool) : koerperschaftBefugt e m ≠ .nein := by
   unfold koerperschaftBefugt
   split <;> (try split) <;> (try split) <;> simp
+
+-- Anwendung auf konkrete Werte:
+example : koerperschaftBefugt (some 5000) true ≠ .nein := koerperschaft_nie_nein _ _
 
 /-- **Satz (Körperschaften genau wann `ja`):** `ja` genau bei Mitteln der Gebietskörperschaft, und bei einer Gemeinde nur ab 10 000 Einwohnern. -/
 theorem koerperschaft_ja_gdw (e : Option Nat) (m : Bool) :
     koerperschaftBefugt e m = .ja ↔ (m = true ∧ ∀ n, e = some n → 10000 ≤ n) := by
   unfold koerperschaftBefugt
   cases e <;> cases m <;> simp <;> split <;> simp_all
+
+-- Anwendung auf konkrete Werte:
+example : koerperschaftBefugt none true = .ja := (koerperschaft_ja_gdw none true).2 ⟨rfl, fun _ h => by cases h⟩
 
 /-! ## Landesrechnungshof (Art 127c) -/
 
@@ -197,9 +242,15 @@ theorem lvg_z2_z3_genau_eine (e : Nat) :
   · right; have : 10000 ≤ e := by omega
     simp [h, this]
 
+-- Anwendung auf konkrete Werte:
+example := lvg_z2_z3_genau_eine 10000
+
 /-- **Satz (ohne Landesrechnungshof nie):** Ohne eingerichteten Landesrechnungshof ermächtigt Art 127c keine Ziffer. -/
 theorem lvg_ohne_lrh_nein (r : LrhRegelung) (e : Nat) : lvgErmaechtigt false r e = .nein := by
   simp [lvgErmaechtigt]
+
+-- Anwendung auf konkrete Werte:
+example : lvgErmaechtigt false .z1 5000 = .nein := lvg_ohne_lrh_nein _ _
 
 /-! ## Besondere Akte (Art 126b Abs 4, 127 Abs 7) -/
 
@@ -209,6 +260,9 @@ theorem verlangen_anzahl_gdw (mitglieder anzahl : Nat) :
     verlangenAnzahlZulaessig mitglieder anzahl = true ↔ anzahl ≤ mitglieder / 3 := by
   simp only [verlangenAnzahlZulaessig, decide_eq_true_eq]
   omega
+
+-- Anwendung auf konkrete Werte:
+example : verlangenAnzahlZulaessig 36 12 = true := (verlangen_anzahl_gdw 36 12).2 (by decide)
 
 /-- **Beispiel:** Bei 37 Mitgliedern ist 12 die größte zulässige Anzahl (ein Drittel sind 12,33), bei 39 sind es 13. -/
 example : (37 / 3 = 12) ∧ verlangenAnzahlZulaessig 37 12 = true ∧ verlangenAnzahlZulaessig 37 13 = false ∧
@@ -229,11 +283,18 @@ theorem besonderer_akt_land_mono (b : Bool) (v v' f : Nat) (r : Bool) (h : v ≤
         omega
       · simp at hja
 
+-- Anwendung auf konkrete Werte:
+example : besondererAktLand false 13 12 true = .ja :=
+  besonderer_akt_land_mono false 12 13 12 true (by decide) (by decide)
+
 /-- **Satz (Bund: `nein` nur ohne jedes Verlangen):** Der Ausgang `nein` steht für „weder Beschluss noch Ersuchen noch Verlangen“. -/
 theorem besonderer_akt_bund_nein_gdw (b : Bool) (n : Nat) (r : Bool) :
     besondererAktBund b n r = .nein ↔ (b = false ∧ r = false ∧ n = 0) := by
   unfold besondererAktBund
   cases b <;> cases r <;> by_cases h : n = 0 <;> simp [h]
+
+-- Anwendung auf konkrete Werte:
+example : besondererAktBund false 0 false = .nein := (besonderer_akt_bund_nein_gdw _ _ _).2 ⟨rfl, rfl, rfl⟩
 
 /-! ## Fristen (Art 126d Abs 1, 127 Abs 5) -/
 
@@ -251,6 +312,9 @@ theorem bericht_rechtzeitig_gdw (jahr : Nat) (v : Datum) (hm : v.monat ≤ 12) (
       simp [h, this, ht]
   · simp [Nat.not_le.2 h, Nat.not_lt.2 (Nat.le_of_lt h), Nat.ne_of_gt h]
 
+-- Anwendung auf konkrete Werte:
+example : berichtRechtzeitig 2025 ⟨2025, 12, 31⟩ = true := (bericht_rechtzeitig_gdw 2025 _ (by decide) (by decide)).2 (by decide)
+
 /-- **Beispiel:** Für 2026: 31. Dezember 2026 und 1. März 2026 rechtzeitig, 1. Jänner 2027 nicht. -/
 example : berichtRechtzeitig 2026 ⟨2026, 12, 31⟩ = true ∧ berichtRechtzeitig 2026 ⟨2026, 3, 1⟩ = true ∧
     berichtRechtzeitig 2026 ⟨2027, 1, 1⟩ = false := by decide +kernel
@@ -262,6 +326,10 @@ theorem mitteilung_rechtzeitig_frueher (bek m m' : Datum) (hle : Datum.le m' m =
   unfold mitteilungRechtzeitig at h ⊢
   simp only [Datum.le, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at h hle ⊢
   omega
+
+-- Anwendung auf konkrete Werte:
+example : mitteilungRechtzeitig ⟨2025, 1, 10⟩ ⟨2025, 2, 1⟩ = true :=
+  mitteilung_rechtzeitig_frueher _ ⟨2025, 3, 1⟩ _ (by decide) (by decide)
 
 /-- **Beispiel:** Bekanntgabe am 15. März 2026: Eingang am 15. Mai 2026 (früher als das Fristende 15. Juni 2026) ist rechtzeitig, wie die
     Mitteilung am Fristende selbst. -/
@@ -280,5 +348,8 @@ theorem veroeffentlichung_gdw (v w : Datum) :
     have : Datum.lt v v = false := by simp [Datum.lt]
     simp [this]
   · by_cases h1 : Datum.lt v w = true <;> simp [h1, h2]
+
+-- Anwendung auf konkrete Werte:
+example : veroeffentlichungNachVorlage ⟨2025, 1, 1⟩ ⟨2025, 1, 2⟩ = .ja := (veroeffentlichung_gdw _ _).1.2 (by decide)
 
 end AustrianLawLean.BVG.RechnungshofPruefung

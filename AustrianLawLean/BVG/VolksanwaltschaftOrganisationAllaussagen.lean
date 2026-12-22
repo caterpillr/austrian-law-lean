@@ -62,6 +62,9 @@ theorem staerker_gegenrichtung (a b : Partei) : staerkerAls a b = Wertung.nicht 
     by_cases h3 : b.stimmen < a.stimmen <;> by_cases h4 : a.stimmen < b.stimmen <;>
     first | (simp [staerkerAls, Wertung.Wertung.nicht, h1, h2, h3, h4]; done) | (exfalso; omega)
 
+-- Anwendung auf konkrete Werte:
+example := staerker_gegenrichtung ⟨1, 50, 900⟩ ⟨2, 40, 800⟩
+
 /-- **Satz (offen genau bei völligem Gleichstand):** `staerkerAls a b = .offen` genau dann, wenn Mandate und Stimmen übereinstimmen. -/
 theorem staerker_offen_gdw (a b : Partei) :
     staerkerAls a b = .offen ↔ a.mandate = b.mandate ∧ a.stimmen = b.stimmen := by
@@ -69,12 +72,19 @@ theorem staerker_offen_gdw (a b : Partei) :
   repeat' split
   all_goals first | (simp; omega) | simp
 
+-- Anwendung auf konkrete Werte:
+example : staerkerAls ⟨1, 50, 900⟩ ⟨2, 50, 900⟩ = .offen := (staerker_offen_gdw _ _).2 ⟨rfl, rfl⟩
+
 /-- **Satz (Fortsetzung):** Ist `a` stärker als `b` und `b` stärker als `c`, ist `a` stärker als `c`. -/
 theorem staerker_trans (a b c : Partei) (h1 : staerkerAls a b = .ja) (h2 : staerkerAls b c = .ja) :
     staerkerAls a c = .ja := by
   unfold staerkerAls at h1 h2 ⊢
   repeat' (first | split at h1 | split at h2 | split)
   all_goals first | rfl | contradiction | (exfalso; omega)
+
+-- Anwendung auf konkrete Werte:
+example : staerkerAls ⟨1, 50, 900⟩ ⟨3, 30, 700⟩ = .ja :=
+  staerker_trans _ ⟨2, 40, 800⟩ _ (by decide) (by decide)
 
 /-! ## Namhaftmachung (Art 148g Abs 2 Satz 2, Abs 4 Satz 1) -/
 
@@ -93,11 +103,18 @@ theorem hoechstens_drei_parteien_alle_berechtigt (p : Partei) (andere : List Par
     · rfl
     · omega
 
+-- Anwendung auf konkrete Werte:
+example : unterDenDreiStaerksten ⟨3, 10, 100⟩ [⟨1, 50, 900⟩, ⟨2, 40, 800⟩] = .ja :=
+  hoechstens_drei_parteien_alle_berechtigt _ _ (by decide)
+
 /-- **Satz:** Die Pflicht, ein neues Mitglied namhaft zu machen (`ja`), trifft höchstens eine Partei. Trägt Art 148g Abs 4 Satz 1 („jene im Nationalrat vertretene Partei, die dieses Mitglied namhaft gemacht hat“). -/
 theorem nachfolge_hoechstens_eine_partei (m p q : Nat) (v w : Bool)
     (hp : nachfolgeNamhaftmachung m p v = .ja) (hq : nachfolgeNamhaftmachung m q w = .ja) : p = q := by
   unfold nachfolgeNamhaftmachung at hp hq
   split at hp <;> split at hq <;> simp_all
+
+-- Anwendung auf konkrete Werte:
+example : 1 = 1 := nachfolge_hoechstens_eine_partei 1 1 1 true true (by decide) (by decide)
 
 /-- Beispiel zu `nachfolge_hoechstens_eine_partei`: Partei 1 hat das Mitglied namhaft gemacht; nur für sie ist das Ergebnis `ja`. -/
 example : nachfolgeNamhaftmachung 1 1 true = .ja ∧ nachfolgeNamhaftmachung 1 2 true ≠ .ja ∧ nachfolgeNamhaftmachung 1 3 true ≠ .ja := by
@@ -119,16 +136,25 @@ theorem beschlussfaehig_gdw (n anwesend : Nat) :
   simp only [decide_eq_true_eq]
   omega
 
+-- Anwendung auf konkrete Werte:
+example : gesamtvorschlagBeschlussfaehig 28 14 = true := (beschlussfaehig_gdw 28 14).2 (by decide)
+
 /-- **Satz (monoton):** Wer bei `a` Anwesenden beschlussfähig ist, ist es auch bei mehr Anwesenden. -/
 theorem beschlussfaehig_mono (n a b : Nat) (hab : a ≤ b) (h : gesamtvorschlagBeschlussfaehig n a = true) :
     gesamtvorschlagBeschlussfaehig n b = true := by
   rw [beschlussfaehig_gdw] at *
   omega
 
+-- Anwendung auf konkrete Werte:
+example : gesamtvorschlagBeschlussfaehig 28 20 = true := beschlussfaehig_mono 28 14 20 (by decide) (by decide)
+
 /-- Randfälle der Eingabe (im Text nicht geregelt): ein Hauptausschuss ohne Mitglieder ist mit niemandem Anwesenden beschlussfähig, ebenso bei mehr Anwesenden als Mitgliedern. -/
 theorem beschlussfaehig_null_mitglieder :
     gesamtvorschlagBeschlussfaehig 0 0 = true ∧ gesamtvorschlagBeschlussfaehig 3 5 = true := by
   decide
+
+-- Anwendung auf konkrete Werte:
+example : gesamtvorschlagBeschlussfaehig 0 0 = true := beschlussfaehig_null_mitglieder.1
 
 /-- Beispiel zu `beschlussfaehig_gdw`: bei 30 Mitgliedern 15 Anwesende, bei 31 Mitgliedern 16 (aufgerundet). -/
 example : (30 + 1) / 2 = 15 ∧ (31 + 1) / 2 = 16 ∧
@@ -142,6 +168,9 @@ theorem einstimmig_gdw (imAmt zustimmende : Nat) :
   unfold einstimmig
   simp
 
+-- Anwendung auf konkrete Werte:
+example : einstimmig 3 3 = true := (einstimmig_gdw 3 3).2 ⟨by decide, rfl⟩
+
 /-- Beispiel zu `einstimmig_gdw`: bei drei Mitgliedern fehlt mit jeder fehlenden Stimme die Einstimmigkeit. -/
 example : einstimmig 3 3 = true ∧ einstimmig 3 2 = false ∧ einstimmig 3 1 = false := by decide
 
@@ -152,12 +181,18 @@ theorem vorsitz_wechselt_jaehrlich (j : Nat) : vorsitzRang (j + 1) ≠ vorsitzRa
   unfold vorsitzRang sollMitglieder
   omega
 
+-- Anwendung auf konkrete Werte:
+example : vorsitzRang 3 ≠ vorsitzRang 2 := vorsitz_wechselt_jaehrlich 2
+
 /-- **Satz:** In drei aufeinanderfolgenden Jahren `j`, `j + 1`, `j + 2` sind die drei Ränge paarweise verschieden und der Rang von `j` ist kleiner als drei (also kommen die Ränge 0, 1, 2 je einmal dran; Rang steht für Person wie bei `vorsitz_wechselt_jaehrlich`). Trägt Art 148g Abs 3 Satz 1 (Reihenfolge der Mandatsstärke) und Abs 1 Satz 2 (drei Mitglieder). -/
 theorem vorsitz_drei_jahre_verschieden (j : Nat) :
     vorsitzRang j ≠ vorsitzRang (j + 1) ∧ vorsitzRang (j + 1) ≠ vorsitzRang (j + 2) ∧ vorsitzRang j ≠ vorsitzRang (j + 2) ∧
     vorsitzRang j < sollMitglieder := by
   unfold vorsitzRang sollMitglieder
   omega
+
+-- Anwendung auf konkrete Werte:
+example : vorsitzRang 4 < sollMitglieder := (vorsitz_drei_jahre_verschieden 4).2.2.2
 
 /-- Beispiel zu `vorsitz_drei_jahre_verschieden`: im vierten bis sechsten Jahr der Periode (j = 3) wieder 0, 1, 2. -/
 example : vorsitzRang 3 = 0 ∧ vorsitzRang 4 = 1 ∧ vorsitzRang 5 = 2 := by decide
@@ -172,12 +207,18 @@ theorem plusJahre_sechs_gueltig (d : Datum) (hd : d.gueltig = true) (h2000 : 200
   simp only
   omega
 
+-- Anwendung auf konkrete Werte:
+example := plusJahre_sechs_gueltig ⟨2024, 1, 1⟩ (by decide) (by decide)
+
 /-- **Satz (Länge der Periode):** Die Funktionsperiode (Beginn bis zum Jahrestag) ist für jedes gültige Datum ab 2000 zwischen 2190 und 2192 Tage lang. -/
 theorem periodenlaenge_schranken (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
     d.toTag + 2190 ≤ (Datum.plusJahre d 6).toTag ∧ (Datum.plusJahre d 6).toTag ≤ d.toTag + 2192 := by
   have h := Datum.jahre_laenge d 6 hd h2000 (by omega)
   simp only [Datum.jahreUntergrenze, Datum.jahreObergrenze] at h
   omega
+
+-- Anwendung auf konkrete Werte:
+example := periodenlaenge_schranken ⟨2024, 1, 1⟩ (by decide) (by decide)
 
 /-- Beispiele zu `periodenlaenge_schranken`, alle drei Längen: Beginn 24. 10. 2024 (Schalttag 2028): 2191; Beginn 1. 3. 2027 (Schalttage 2028 und 2032): 2192;
     Beginn 1. 3. 2097 (2100 ist kein Schaltjahr): 2190. -/
@@ -208,6 +249,9 @@ theorem le_gdw_toTagVolksanwaltschaft (a b : Datum) (ha : a.gueltig = true) (hb 
       omega
     · exact hl
 
+-- Anwendung auf konkrete Werte:
+example := le_gdw_toTagVolksanwaltschaft ⟨2024, 1, 1⟩ ⟨2025, 1, 1⟩ (by decide) (by decide) (by decide) (by decide)
+
 /-- **Satz (genau):** `inFunktionsperiode d heute` gilt genau dann, wenn die Tageszahl von `heute` nicht vor der des Beginns liegt und vor der des
     Jahrestags (sechs Jahre später). Trägt Art 148g Abs 1 Satz 3 („Die Funktionsperiode beträgt sechs Jahre“); der Jahrestag gehört nicht mehr dazu
     (Annahme 4 des Moduls `VolksanwaltschaftOrganisation`). -/
@@ -225,12 +269,18 @@ theorem funktionsperiode_gdw_tage (d heute : Datum) (hd : d.gueltig = true) (hh 
   · intro h
     exact Datum.lt_of_toTag_lt heute _ hh hg hj h
 
+-- Anwendung auf konkrete Werte:
+example := funktionsperiode_gdw_tage ⟨2024, 1, 1⟩ ⟨2025, 1, 1⟩ (by decide) (by decide) (by decide) (by decide)
+
 /-- **Satz:** Der Beginn gehört zur Funktionsperiode (für jedes gültige Datum ab 2000). -/
 theorem beginn_gehoert_dazu (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
     inFunktionsperiode d d = true := by
   rw [funktionsperiode_gdw_tage d d hd hd h2000 h2000]
   have := periodenlaenge_schranken d hd h2000
   omega
+
+-- Anwendung auf konkrete Werte:
+example : inFunktionsperiode ⟨2024, 1, 1⟩ ⟨2024, 1, 1⟩ = true := beginn_gehoert_dazu _ (by decide) (by decide)
 
 /-- **Satz:** Der Jahrestag des Beginns (sechs Jahre später) gehört nicht mehr zur Funktionsperiode. -/
 theorem jahrestag_gehoert_nicht_mehr (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
@@ -242,6 +292,9 @@ theorem jahrestag_gehoert_nicht_mehr (d : Datum) (hd : d.gueltig = true) (h2000 
   · rw [hx] at h
     have := h.1 rfl
     omega
+
+-- Anwendung auf konkrete Werte:
+example : inFunktionsperiode ⟨2024, 1, 1⟩ (Datum.plusJahre ⟨2024, 1, 1⟩ 6) = false := jahrestag_gehoert_nicht_mehr _ (by decide) (by decide)
 
 /-- Beispiel zu `beginn_gehoert_dazu` und `jahrestag_gehoert_nicht_mehr` mit dem Beginn am 29. 2. 2024: Der Jahrestag fällt in 2030 auf den 28. 2. (Klemmregel
     `Datum.plusJahre`); an diesem Tag ist die Periode zu Ende, am Tag davor nicht. -/
@@ -257,10 +310,16 @@ theorem neuwahl_verlaengert_nicht (beginn neuwahl : Datum) (h : neuwahl.toTag �
   unfold restdauerTage
   omega
 
+-- Anwendung auf konkrete Werte:
+example := neuwahl_verlaengert_nicht ⟨2024, 1, 1⟩ ⟨2025, 1, 1⟩ (by decide)
+
 /-- **Satz (ausgewiesen: entfaltet `restdauerTage`):** Je später die Neuwahl, desto kürzer die Restdauer (nie länger als bei einer Neuwahl am Beginn). -/
 theorem restdauer_antiton (beginn n1 n2 : Datum) (h : n1.toTag ≤ n2.toTag) :
     restdauerTage beginn n2 ≤ restdauerTage beginn n1 := by
   unfold restdauerTage
   omega
+
+-- Anwendung auf konkrete Werte:
+example : restdauerTage ⟨2024, 1, 1⟩ ⟨2026, 1, 1⟩ ≤ restdauerTage ⟨2024, 1, 1⟩ ⟨2025, 1, 1⟩ := restdauer_antiton _ _ _ (by decide)
 
 end AustrianLawLean.BVG.VolksanwaltschaftOrganisation

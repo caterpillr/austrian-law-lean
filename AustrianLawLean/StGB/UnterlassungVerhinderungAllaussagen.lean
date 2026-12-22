@@ -53,18 +53,33 @@ open AustrianLawLean.StGB.Ehre (Strafrahmen)
 /-- Ausgewiesen (Fallunterscheidung über `und`): Ein feststehendes `nein` links schlägt alles. -/
 theorem unterlassung_und_nein_links (b : Wertung) : und .nein b = .nein := by cases b <;> rfl
 
+-- Anwendung auf konkrete Werte:
+example : und .nein .offen = .nein := unterlassung_und_nein_links .offen
+
 /-- Ausgewiesen (Fallunterscheidung über `und`): Ein feststehendes `nein` rechts schlägt alles. -/
 theorem unterlassung_und_nein_rechts (a : Wertung) : und a .nein = .nein := by cases a <;> rfl
+
+-- Anwendung auf konkrete Werte:
+example : und .offen .nein = .nein := unterlassung_und_nein_rechts .offen
 
 /-- Ausgewiesen: `und` ist genau dann `nein`, wenn eine Seite `nein` ist. -/
 theorem unterlassung_und_eq_nein (a b : Wertung) : und a b = .nein ↔ (a = .nein ∨ b = .nein) := by
   cases a <;> cases b <;> simp [und]
 
+-- Anwendung auf konkrete Werte:
+example : und .offen .nein = .nein := (unterlassung_und_eq_nein _ _).2 (Or.inr rfl)
+
 /-- Ausgewiesen (Fallunterscheidung über `oder`): Ein feststehendes `ja` links entscheidet. -/
 theorem unterlassung_oder_ja_links (b : Wertung) : oder .ja b = .ja := by cases b <;> rfl
 
+-- Anwendung auf konkrete Werte:
+example : oder .ja .offen = .ja := unterlassung_oder_ja_links .offen
+
 /-- Ausgewiesen (Fallunterscheidung über `oder`): Ein feststehendes `ja` rechts entscheidet. -/
 theorem unterlassung_oder_ja_rechts (a : Wertung) : oder a .ja = .ja := by cases a <;> rfl
+
+-- Anwendung auf konkrete Werte:
+example : oder .offen .ja = .ja := unterlassung_oder_ja_rechts .offen
 
 /-! ### Strafrahmen mit Deckel -/
 
@@ -73,6 +88,9 @@ theorem unterlassung_oder_ja_rechts (a : Wertung) : oder a .ja = .ja := by cases
 theorem strafeZulaessig_gdw (t m : Nat) : strafeZulaessig t m = true ↔ (m ≤ 24 ∧ m ≤ t) := by
   simp [strafeZulaessig, rahmen286Gedeckelt, Strafrahmen.zulaessig]
   omega
+
+-- Anwendung auf konkrete Werte:
+example : strafeZulaessig 36 24 = true := (strafeZulaessig_gdw 36 24).2 (by decide)
 
 /-- Beispiel zu `strafeZulaessig_gdw`: Tat mit 18 Monaten: 18 zulässig, 19 nicht; Tat mit 60 Monaten: 24 zulässig, 25 nicht. -/
 theorem strafeZulaessig_gdw_beispiel :
@@ -83,10 +101,16 @@ theorem strafeZulaessig_gdw_beispiel :
 theorem strafe_nie_strenger_als_tat (t m : Nat) (h : strafeZulaessig t m = true) : m ≤ t ∧ m ≤ 24 :=
   ⟨((strafeZulaessig_gdw t m).1 h).2, ((strafeZulaessig_gdw t m).1 h).1⟩
 
+-- Anwendung auf konkrete Werte:
+example : 18 ≤ 36 ∧ 18 ≤ 24 := strafe_nie_strenger_als_tat 36 18 (by decide)
+
 /-- **Satz (§ 287 Abs 1 Satz 1 und 2, für alle Eingaben):** im Rahmen mit Deckel genau dann, wenn höchstens 36 Monate und höchstens die Obergrenze `t` der Rauschtat (ausgewiesen als Entfaltung von `rauschStrafeZulaessig`). -/
 theorem rauschStrafeZulaessig_gdw (t m : Nat) : rauschStrafeZulaessig t m = true ↔ (m ≤ 36 ∧ m ≤ t) := by
   simp [rauschStrafeZulaessig, rahmen287Gedeckelt, Strafrahmen.zulaessig]
   omega
+
+-- Anwendung auf konkrete Werte:
+example : rauschStrafeZulaessig 60 36 = true := (rauschStrafeZulaessig_gdw 60 36).2 (by decide)
 
 /-- Beispiel zu `rauschStrafeZulaessig_gdw`: Rauschtat mit 12 Monaten: 12 zulässig, 13 nicht; Rauschtat mit 120 Monaten: 36 zulässig, 37 nicht. -/
 theorem rauschStrafeZulaessig_gdw_beispiel :
@@ -98,6 +122,9 @@ theorem rauschStrafeZulaessig_gdw_beispiel :
 theorem rauschstrafe_nie_strenger_als_tat (t m : Nat) (h : rauschStrafeZulaessig t m = true) : m ≤ t ∧ m ≤ 36 :=
   ⟨((rauschStrafeZulaessig_gdw t m).1 h).2, ((rauschStrafeZulaessig_gdw t m).1 h).1⟩
 
+-- Anwendung auf konkrete Werte:
+example : 30 ≤ 60 ∧ 30 ≤ 36 := rauschstrafe_nie_strenger_als_tat 60 30 (by decide)
+
 /-- **Satz (Deckel nur bis zur Satz-1-Grenze, § 286):** Die Obergrenze des Ergebnisrahmens ist für jede Tat das Minimum aus 24 und `t`; sie erreicht 24 genau ab `t = 24`
     (ausgewiesen als Entfaltung von `rahmen286Gedeckelt`; keine Monotonie bewiesen). -/
 theorem rahmen286Gedeckelt_bis (t : Nat) :
@@ -106,6 +133,9 @@ theorem rahmen286Gedeckelt_bis (t : Nat) :
   simp [rahmen286Gedeckelt]
   omega
 
+-- Anwendung auf konkrete Werte:
+example : (rahmen286Gedeckelt 18).bisMonaten = min 24 18 := (rahmen286Gedeckelt_bis 18).1
+
 /-! ### Die Schwelle ‚ein Jahr übersteigend‘ -/
 
 /-- **Satz (Schwelle, für alle Obergrenzen):** `uebersteigtEinJahr h` gilt genau dann, wenn `h` mindestens 13 Monate beträgt (Annahme von `StGB.UnterlassungVerhinderung`: `h` ist die Obergrenze des Strafrahmens der Tat). Ausgewiesen als Entfaltung von
@@ -113,6 +143,9 @@ theorem rahmen286Gedeckelt_bis (t : Nat) :
 theorem uebersteigtEinJahr_gdw (h : Nat) : uebersteigtEinJahr h = true ↔ 13 ≤ h := by
   simp [uebersteigtEinJahr]
   omega
+
+-- Anwendung auf konkrete Werte:
+example : uebersteigtEinJahr 13 = true := (uebersteigtEinJahr_gdw 13).2 (by decide)
 
 /-- **Satz (bis zwölf Monate nie § 286, für jede Belegung):** Beträgt die Obergrenze der nicht verhinderten Tat höchstens zwölf Monate, ist der Tatbestand des § 286 nicht erfüllt
     und das Ergebnis `keinTatbestand`, **gleich wie alle Wertungen belegt sind** (unter der Annahme des Ausgangsmoduls: Schwelle über die Obergrenze des Strafrahmens der Tat) (auch offen oder bejaht, auch bei bejahtem Ausschlussgrund des Abs 2: feststehend schlägt offen).
@@ -132,6 +165,10 @@ theorem unterlassen_bis_zwoelf_kein_tatbestand (u : Unterlassen) (h : u.tatHoech
   unfold Unterlassen.beurteile
   rw [ht]
   rfl
+
+-- Anwendung auf konkrete Werte:
+example : (musterUnterlassen 12).beurteile = .keinTatbestand :=
+  (unterlassen_bis_zwoelf_kein_tatbestand (musterUnterlassen 12) (by decide)).2
 
 /-- Beispiel zu `unterlassen_bis_zwoelf_kein_tatbestand`: Alle Merkmale bejaht und alle Ausschlussgründe verneint, Obergrenze zwölf Monate: kein Tatbestand; dreizehn: erfüllt. -/
 theorem unterlassen_bis_zwoelf_beispiel :
@@ -155,6 +192,10 @@ theorem unterlassen_ab_dreizehn_muster (m : Nat) :
     simp [h, Unterlassen.beurteile, Unterlassen.tatbestand, Unterlassen.ausschluss, musterUnterlassen, hs,
       auswerten, ofBool, und, oder]
 
+-- Anwendung auf konkrete Werte:
+example : (musterUnterlassen 36).beurteile = if 12 < 36 then .tatbestandErfuellt ⟨0, min 24 36, none⟩ else .keinTatbestand :=
+  unterlassen_ab_dreizehn_muster 36
+
 /-! ### Feststehend schlägt offen -/
 
 /-- **Satz (§ 286: ein verneintes Merkmal genügt, für jede Belegung der übrigen):** Verneint der Aufrufer eines der fünf Wertungsmerkmale des Tatbestands (Vorsatz, strafbare Handlung, Unterlassen, physisch-reale Möglichkeit,
@@ -170,6 +211,10 @@ theorem unterlassen_nein_schlaegt_offen (u : Unterlassen)
   unfold Unterlassen.beurteile
   rw [ht]
   rfl
+
+-- Anwendung auf konkrete Werte:
+example : ({ tatHoechststrafeMonate := 60, unterlassen := .nein } : Unterlassen).beurteile = .keinTatbestand :=
+  (unterlassen_nein_schlaegt_offen _ (Or.inr (Or.inr (Or.inl rfl)))).2
 
 /-- Beispiel zu `unterlassen_nein_schlaegt_offen`: Der Vorsatz ist verneint, alles andere offen (Voreinstellung): kein Tatbestand, nicht ‚offen‘. -/
 theorem unterlassen_nein_beispiel :
@@ -187,6 +232,10 @@ theorem unterlassen_ausschluss_hebt_auf (u : Unterlassen) (hz : u.tatbestand ≠
   rw [ha]
   generalize u.tatbestand = t at hz
   cases t <;> simp_all [auswerten]
+
+-- Anwendung auf konkrete Werte:
+example : ({ musterUnterlassen 60 with abs2Z1 := .ja } : Unterlassen).beurteile = .nichtZuBestrafen :=
+  unterlassen_ausschluss_hebt_auf _ (by decide) (Or.inl rfl)
 
 /-- Beispiel zu `unterlassen_ausschluss_hebt_auf`: Seelsorger-Mitteilung (Z 2) bejaht, übrige Merkmale offen, Obergrenze der Tat 13 Monate: nicht zu bestrafen. -/
 theorem unterlassen_ausschluss_beispiel :
@@ -208,6 +257,10 @@ theorem unterlassen_erfuellt_rahmen (u : Unterlassen) (r : Strafrahmen) (h : u.b
     all_goals first | (injection h with h; exact h.symm) | (cases h)
   refine ⟨hr, h13, ?_, ?_⟩ <;> rw [hr] <;> simp [rahmen286Gedeckelt] <;> omega
 
+-- Anwendung auf konkrete Werte:
+example : (⟨0, 24, none⟩ : Strafrahmen).bisMonaten ≤ 24 :=
+  (unterlassen_erfuellt_rahmen (musterUnterlassen 60) ⟨0, 24, none⟩ (by decide)).2.2.2
+
 /-- Beispiel zu `unterlassen_erfuellt_rahmen`: Obergrenze der Tat 60 Monate: Rahmen bis 24. -/
 theorem unterlassen_erfuellt_rahmen_beispiel :
     (musterUnterlassen 60).beurteile = .tatbestandErfuellt ⟨0, 24, none⟩ := by
@@ -227,6 +280,10 @@ theorem rausch_nein_schlaegt_offen (v : Volltrunkenheit)
   rw [ht]
   rfl
 
+-- Anwendung auf konkrete Werte:
+example : ({ rauschtatHoechststrafeMonate := 60, versetztSichInRausch := .nein } : Volltrunkenheit).beurteile = .keinTatbestand :=
+  (rausch_nein_schlaegt_offen _ (Or.inl rfl)).2
+
 /-- Beispiel zu `rausch_nein_schlaegt_offen`: Der Rausch schließt die Zurechnungsfähigkeit nicht aus (verneint), alles andere offen: kein Tatbestand. -/
 theorem rausch_nein_beispiel :
     ({ rauschtatHoechststrafeMonate := 12, rauschSchliesstZurechnungsfaehigkeitAus := .nein } : Volltrunkenheit).beurteile = .keinTatbestand := by
@@ -237,6 +294,10 @@ theorem rausch_nein_beispiel :
 theorem rausch_nie_nichtZuBestrafen (v : Volltrunkenheit) : v.beurteile ≠ .nichtZuBestrafen := by
   unfold Volltrunkenheit.beurteile auswerten
   cases v.tatbestand <;> simp
+
+-- Anwendung auf konkrete Werte:
+example : ({ rauschtatHoechststrafeMonate := 60 } : Volltrunkenheit).beurteile ≠ .nichtZuBestrafen :=
+  rausch_nie_nichtZuBestrafen _
 
 /-- **Satz (§ 287: Rahmen im Ergebnis, für jede Eingabe):** Ist der Tatbestand erfüllt, ist der Rahmen im Ergebnis der gedeckelte Rahmen der Rauschtat, mit Obergrenze höchstens 36 Monate. -/
 theorem rausch_erfuellt_rahmen (v : Volltrunkenheit) (r : Strafrahmen) (h : v.beurteile = .tatbestandErfuellt r) :
@@ -249,6 +310,9 @@ theorem rausch_erfuellt_rahmen (v : Volltrunkenheit) (r : Strafrahmen) (h : v.be
   rw [hr]
   simp [rahmen287Gedeckelt]
   omega
+
+-- Anwendung auf konkrete Werte:
+example := rausch_erfuellt_rahmen { rauschtatHoechststrafeMonate := 60, versetztSichInRausch := .ja, ueberwiegendBerauschung := .ja, rauschSchliesstZurechnungsfaehigkeitAus := .ja, rauschtatVerbrechenOderVergehen := .ja } (rahmen287Gedeckelt 60) (by decide)
 
 /-! ### Indiz der Blutalkoholkonzentration -/
 
@@ -264,6 +328,9 @@ theorem indiz_gdw (n : Nat) :
     · simp [h1, h2]; omega
     · simp [h1, h2]; omega
 
+-- Anwendung auf konkrete Werte:
+example : indiz 30 = .indiziert := (indiz_gdw 30).1.2 (by decide)
+
 /-- Rang einer Indizstufe (für die Ordnung): kein Indiz 0, nur in besonderen Fällen 1, indiziert 2. -/
 def Indiz.rang : Indiz → Nat
   | .keinIndiz => 0
@@ -276,6 +343,9 @@ theorem indiz_monoton (a b : Nat) (h : a ≤ b) : (indiz a).rang ≤ (indiz b).r
   by_cases ha1 : 30 ≤ a <;> by_cases ha2 : 25 ≤ a <;> by_cases hb1 : 30 ≤ b <;> by_cases hb2 : 25 ≤ b <;>
     simp [ha1, ha2, hb1, hb2, Indiz.rang] <;> omega
 
+-- Anwendung auf konkrete Werte:
+example : (indiz 24).rang ≤ (indiz 31).rang := indiz_monoton 24 31 (by decide)
+
 /-- Beispiel zu `indiz_monoton`: 2,4, 2,5, 3,0 Promille steigen von keinem Indiz über ‚nur in besonderen Fällen‘ zu ‚indiziert‘. -/
 theorem indiz_monoton_beispiel :
     (indiz 24).rang = 0 ∧ (indiz 25).rang = 1 ∧ (indiz 30).rang = 2 := by
@@ -285,5 +355,8 @@ theorem indiz_monoton_beispiel :
 theorem anzahlVergehen_hoechstens_eins (n : Nat) : anzahlVergehen n ≤ 1 ∧ (anzahlVergehen n = 1 ↔ 1 ≤ n) := by
   simp [anzahlVergehen]
   omega
+
+-- Anwendung auf konkrete Werte:
+example : anzahlVergehen 3 ≤ 1 := (anzahlVergehen_hoechstens_eins 3).1
 
 end AustrianLawLean.StGB.UnterlassungVerhinderung

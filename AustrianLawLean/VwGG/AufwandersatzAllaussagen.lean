@@ -67,6 +67,11 @@ theorem massgeblicherAusgang_idempotent (a : Ausgang) (nachVorlage aoRevision vo
       = massgeblicherAusgang a nachVorlage aoRevision vorverfahren := by
   cases a <;> cases nachVorlage <;> cases aoRevision <;> cases vorverfahren <;> decide
 
+-- Anwendung auf konkrete Werte:
+example : massgeblicherAusgang (massgeblicherAusgang .zurueckziehung true false false) true false false
+    = massgeblicherAusgang .zurueckziehung true false false :=
+  massgeblicherAusgang_idempotent .zurueckziehung true false false
+
 /-- **Satz (§ 47 Abs 2 Z 1, § 50):** Der Revisionswerber hat genau dann einen Anspruch, wenn Abs 4 nicht eingreift und das Erkenntnis ganz oder teilweise aufgehoben wurde oder der Verwaltungsgerichtshof in der Sache selbst entschieden hat.
     Eine Zurückweisung oder Zurückziehung gibt ihm nie einen Anspruch, auch nicht nach der Vorlage (§ 51 stellt sie der Abweisung gleich). -/
 theorem revisionswerber_anspruch_gdw (a : Ausgang) (nachVorlage aoRevision vorverfahren art133 : Bool) :
@@ -74,11 +79,19 @@ theorem revisionswerber_anspruch_gdw (a : Ausgang) (nachVorlage aoRevision vorve
       (art133 = false ∧ (a = .aufhebung ∨ a = .teilaufhebung ∨ a = .sachentscheidung)) := by
   cases a <;> cases nachVorlage <;> cases aoRevision <;> cases vorverfahren <;> cases art133 <;> decide
 
+-- Anwendung auf konkrete Werte:
+example : anspruchNach47bis51 .revisionswerber .aufhebung false false false false = .besteht :=
+  (revisionswerber_anspruch_gdw .aufhebung false false false false).2 ⟨rfl, Or.inl rfl⟩
+
 /-- **Satz (§ 47 Abs 2 Z 2, Abs 4, §§ 50, 51):** Der Rechtsträger hat genau dann einen Anspruch, wenn Abs 4 nicht eingreift und die Revision abgewiesen wurde oder nach § 51 als abgewiesen gilt. -/
 theorem traeger_anspruch_gdw (a : Ausgang) (nachVorlage aoRevision vorverfahren art133 : Bool) :
     anspruchNach47bis51 .parteiNachParagraph21 a nachVorlage aoRevision vorverfahren art133 = .besteht ↔
       (art133 = false ∧ (a = .abweisung ∨ ((a = .zurueckweisung ∨ a = .zurueckziehung) ∧ ((aoRevision = false ∧ nachVorlage = true) ∨ (aoRevision = true ∧ vorverfahren = true))))) := by
   cases a <;> cases nachVorlage <;> cases aoRevision <;> cases vorverfahren <;> cases art133 <;> decide
+
+-- Anwendung auf konkrete Werte:
+example : anspruchNach47bis51 .parteiNachParagraph21 .abweisung false false false false = .besteht :=
+  (traeger_anspruch_gdw .abweisung false false false false).2 ⟨rfl, Or.inl rfl⟩
 
 /-- **Satz (§ 47 Abs 3, Abs 4, §§ 50, 51):** Ein Mitbeteiligter hat genau dann einen Anspruch, wenn die Revision abgewiesen wurde oder nach § 51 als abgewiesen gilt; die Art-133-Eingabe ändert daran nichts (Abs 4 nennt die Mitbeteiligten nicht). -/
 theorem mitbeteiligter_anspruch_gdw (a : Ausgang) (nachVorlage aoRevision vorverfahren art133 : Bool) :
@@ -86,11 +99,19 @@ theorem mitbeteiligter_anspruch_gdw (a : Ausgang) (nachVorlage aoRevision vorver
       (a = .abweisung ∨ ((a = .zurueckweisung ∨ a = .zurueckziehung) ∧ ((aoRevision = false ∧ nachVorlage = true) ∨ (aoRevision = true ∧ vorverfahren = true)))) := by
   cases a <;> cases nachVorlage <;> cases aoRevision <;> cases vorverfahren <;> cases art133 <;> decide
 
+-- Anwendung auf konkrete Werte:
+example : anspruchNach47bis51 .mitbeteiligter .zurueckweisung false true true false = .besteht :=
+  (mitbeteiligter_anspruch_gdw .zurueckweisung false true true false).2 (Or.inr ⟨Or.inl rfl, Or.inr ⟨rfl, rfl⟩⟩)
+
 /-- **Satz (Rechtsträger und Mitbeteiligter zusammen; ausgewiesen: folgt aus den beiden Äquivalenzen darüber, wird hier eigens bewiesen):** Greift Abs 4 nicht ein, hat der Rechtsträger genau dann einen Anspruch, wenn ihn der Mitbeteiligte hat (für jeden Ausgang). -/
 theorem traeger_gdw_mitbeteiligter_ohne_art133 (a : Ausgang) (nachVorlage aoRevision vorverfahren : Bool) :
     anspruchNach47bis51 .parteiNachParagraph21 a nachVorlage aoRevision vorverfahren false = .besteht ↔
       anspruchNach47bis51 .mitbeteiligter a nachVorlage aoRevision vorverfahren false = .besteht := by
   cases a <;> cases nachVorlage <;> cases aoRevision <;> cases vorverfahren <;> decide
+
+-- Anwendung auf konkrete Werte:
+example : anspruchNach47bis51 .mitbeteiligter .abweisung false false false false = .besteht :=
+  (traeger_gdw_mitbeteiligter_ohne_art133 .abweisung false false false).1 (by decide)
 
 /-- **Satz (getrennte Seiten):** Revisionswerber und Rechtsträger haben nie zugleich einen Anspruch, für keinen Ausgang, keine Gleichstellung und beide Werte der Art-133-Eingabe. -/
 theorem revisionswerber_und_traeger_nie_beide (a : Ausgang) (nachVorlage aoRevision vorverfahren art133 : Bool) :
@@ -98,16 +119,30 @@ theorem revisionswerber_und_traeger_nie_beide (a : Ausgang) (nachVorlage aoRevis
        anspruchNach47bis51 .parteiNachParagraph21 a nachVorlage aoRevision vorverfahren art133 = .besteht) := by
   cases a <;> cases nachVorlage <;> cases aoRevision <;> cases vorverfahren <;> cases art133 <;> decide
 
+-- Anwendung auf konkrete Werte:
+example : ¬ (anspruchNach47bis51 .revisionswerber .abweisung false false false false = .besteht ∧
+    anspruchNach47bis51 .parteiNachParagraph21 .abweisung false false false false = .besteht) :=
+  revisionswerber_und_traeger_nie_beide .abweisung false false false false
+
 /-- **Satz (getrennte Seiten):** Revisionswerber und Mitbeteiligter haben nie zugleich einen Anspruch. -/
 theorem revisionswerber_und_mitbeteiligter_nie_beide (a : Ausgang) (nachVorlage aoRevision vorverfahren art133 : Bool) :
     ¬ (anspruchNach47bis51 .revisionswerber a nachVorlage aoRevision vorverfahren art133 = .besteht ∧
        anspruchNach47bis51 .mitbeteiligter a nachVorlage aoRevision vorverfahren art133 = .besteht) := by
   cases a <;> cases nachVorlage <;> cases aoRevision <;> cases vorverfahren <;> cases art133 <;> decide
 
+-- Anwendung auf konkrete Werte:
+example : ¬ (anspruchNach47bis51 .revisionswerber .aufhebung false false false false = .besteht ∧
+    anspruchNach47bis51 .mitbeteiligter .aufhebung false false false false = .besteht) :=
+  revisionswerber_und_mitbeteiligter_nie_beide .aufhebung false false false false
+
 /-- **Satz (Abs 4):** `ausgeschlossen` kommt genau dann vor, wenn die Art-133-Eingabe gesetzt ist und die Partei nicht Mitbeteiligter ist (für jeden Ausgang). -/
 theorem anspruch_ausgeschlossen_gdw (p : Partei) (a : Ausgang) (nachVorlage aoRevision vorverfahren art133 : Bool) :
     anspruchNach47bis51 p a nachVorlage aoRevision vorverfahren art133 = .ausgeschlossen ↔ (art133 = true ∧ p ≠ .mitbeteiligter) := by
   cases p <;> cases a <;> cases nachVorlage <;> cases aoRevision <;> cases vorverfahren <;> cases art133 <;> decide
+
+-- Anwendung auf konkrete Werte:
+example : anspruchNach47bis51 .revisionswerber .aufhebung false false false true = .ausgeschlossen :=
+  (anspruch_ausgeschlossen_gdw .revisionswerber .aufhebung false false false true).2 ⟨rfl, by decide⟩
 
 /-- **Beispiel (Nicht-Leerheit der Sätze):** Nach der Vorlage zurückgezogene Revision: Rechtsträger und Mitbeteiligter haben Anspruch, der Revisionswerber nicht; fällt der Fall unter Art 133 Abs 6 Z 2 B-VG, entfällt der des Rechtsträgers. -/
 example :
@@ -123,30 +158,53 @@ example :
 theorem ersatzfaehig_reisekosten_immer (p : Partei) (b : Bool) : ersatzfaehig p .reisekosten b = true := by
   cases p <;> cases b <;> decide
 
+-- Anwendung auf konkrete Werte:
+example : ersatzfaehig .revisionswerber .reisekosten false = true := ersatzfaehig_reisekosten_immer _ _
+
 /-- **Satz (§ 48 Abs 2 Z 1 und Z 3, ausgewiesen: folgt durch Entfalten):** Die Partei nach § 21 Abs 1 Z 2 hat Schriftsatz- und Verhandlungsaufwand ohne die Bedingung der Vertretung durch einen Berufsvertreter. -/
 theorem ersatzfaehig_paragraph21_ohne_bedingung (k : Kostenart) (b : Bool) (hk : k ≠ .gebuehrenUndBarauslagen) :
     ersatzfaehig .parteiNachParagraph21 k b = true := by
   cases k <;> cases b <;> simp_all [ersatzfaehig]
+
+-- Anwendung auf konkrete Werte:
+example : ersatzfaehig .parteiNachParagraph21 .schriftsatzaufwand false = true :=
+  ersatzfaehig_paragraph21_ohne_bedingung _ _ (by decide)
 
 /-- **Satz (§ 48 Abs 1 Z 1, Abs 3 Z 1, Abs 2):** Gebühren und Barauslagen sind für jede Partei außer der Partei nach § 21 Abs 1 Z 2 ersatzfähig, unabhängig von der Vertretung. -/
 theorem ersatzfaehig_gebuehren_nur_nicht_paragraph21 (p : Partei) (b : Bool) :
     ersatzfaehig p .gebuehrenUndBarauslagen b = true ↔ p ≠ .parteiNachParagraph21 := by
   cases p <;> cases b <;> decide
 
+-- Anwendung auf konkrete Werte:
+example : ersatzfaehig .mitbeteiligter .gebuehrenUndBarauslagen false = true :=
+  (ersatzfaehig_gebuehren_nur_nicht_paragraph21 _ _).2 (by decide)
+
 /-- **Satz (§ 48 Abs 1 Z 2 und Z 4, Abs 3 Z 2 und Z 4):** Schriftsatz- und Verhandlungsaufwand von Revisionswerber und Mitbeteiligtem sind genau bei Vertretung durch einen Berufsvertreter ersatzfähig. -/
 theorem ersatzfaehig_aufwand_gleich_berufsvertreter (p : Partei) (k : Kostenart) (b : Bool) (hp : p ≠ .parteiNachParagraph21)
     (hk : k = .schriftsatzaufwand ∨ k = .verhandlungsaufwand) : ersatzfaehig p k b = b := by
   cases p <;> cases b <;> rcases hk with rfl | rfl <;> simp_all [ersatzfaehig]
+
+-- Anwendung auf konkrete Werte:
+example : ersatzfaehig .revisionswerber .schriftsatzaufwand false = false :=
+  ersatzfaehig_aufwand_gleich_berufsvertreter _ _ _ (by decide) (Or.inl rfl)
 
 /-- **Satz (§ 49 Abs 5 Satz 3, ausgewiesen: folgt durch Entfalten):** Für die Partei nach § 21 Abs 1 Z 2 hängen die maßgebenden Verhältnisse nicht davon ab, ob ein Berufsvertreter teilgenommen hat. -/
 theorem massgebendeVerhaeltnisse_paragraph21_unabhaengig_vom_berufsvertreter (v : Bool) (b b' : Bool) :
     massgebendeVerhaeltnisse .parteiNachParagraph21 b v = massgebendeVerhaeltnisse .parteiNachParagraph21 b' v := by
   simp [massgebendeVerhaeltnisse]
 
+-- Anwendung auf konkrete Werte:
+example : massgebendeVerhaeltnisse .parteiNachParagraph21 true false = massgebendeVerhaeltnisse .parteiNachParagraph21 false false :=
+  massgebendeVerhaeltnisse_paragraph21_unabhaengig_vom_berufsvertreter false true false
+
 /-- **Satz (§ 49 Abs 5 Satz 1, ausgewiesen: folgt durch Entfalten):** Für Revisionswerber und Mitbeteiligten hängen die maßgebenden Verhältnisse nicht von der Vertretung nach § 23 Abs 3 ab (diese betrifft nur die Fälle des § 48 Abs 2). -/
 theorem massgebendeVerhaeltnisse_ohne_paragraph21_unabhaengig_von_23 (p : Partei) (hp : p ≠ .parteiNachParagraph21) (b v v' : Bool) :
     massgebendeVerhaeltnisse p b v = massgebendeVerhaeltnisse p b v' := by
   cases p <;> simp_all [massgebendeVerhaeltnisse]
+
+-- Anwendung auf konkrete Werte:
+example : massgebendeVerhaeltnisse .revisionswerber true true = massgebendeVerhaeltnisse .revisionswerber true false :=
+  massgebendeVerhaeltnisse_ohne_paragraph21_unabhaengig_von_23 _ (by decide) true true false
 
 /-- **Beispiel:** Beide Seiten der Sätze: Reisekosten ohne Berufsvertreter, Schriftsatzaufwand ohne Berufsvertreter nur für die Partei nach § 21. -/
 example :
@@ -162,12 +220,19 @@ theorem pauschaleBehoerdeZulaessig_gdw_halbe (b r : Nat) : pauschaleBehoerdeZula
   simp only [decide_eq_true_eq]
   omega
 
+-- Anwendung auf konkrete Werte:
+example : pauschaleBehoerdeZulaessig 500 1000 = true := (pauschaleBehoerdeZulaessig_gdw_halbe 500 1000).2 (by decide)
+
 /-- **Satz:** Ist eine Pauschale der Behörde zulässig, so auch jede kleinere. -/
 theorem pauschaleBehoerdeZulaessig_anti (b b' r : Nat) (h : b' ≤ b) (hb : pauschaleBehoerdeZulaessig b r = true) :
     pauschaleBehoerdeZulaessig b' r = true := by
   unfold pauschaleBehoerdeZulaessig at *
   simp only [decide_eq_true_eq] at *
   omega
+
+-- Anwendung auf konkrete Werte:
+example : pauschaleBehoerdeZulaessig 400 1000 = true :=
+  pauschaleBehoerdeZulaessig_anti 500 400 1000 (by decide) (by decide)
 
 /-- **Beispiel (beide Seiten bei ungeradem Betrag):** Bei 999 Cent sind 499 zulässig, 500 nicht. -/
 example : pauschaleBehoerdeZulaessig 499 999 = true ∧ pauschaleBehoerdeZulaessig 500 999 = false := by decide
@@ -176,21 +241,36 @@ example : pauschaleBehoerdeZulaessig 499 999 = true ∧ pauschaleBehoerdeZulaess
 theorem fahrkostenErsatz_le_tarif (t e : Nat) : fahrkostenErsatz t e ≤ t := by
   unfold fahrkostenErsatz; omega
 
+-- Anwendung auf konkrete Werte:
+example : fahrkostenErsatz 1000 300 ≤ 1000 := fahrkostenErsatz_le_tarif 1000 300
+
 /-- **Satz:** Ein höherer Tarif ergibt bei gleicher Ermäßigung nie weniger Ersatz. -/
 theorem fahrkostenErsatz_mono_tarif (t t' e : Nat) (h : t ≤ t') : fahrkostenErsatz t e ≤ fahrkostenErsatz t' e := by
   unfold fahrkostenErsatz; omega
+
+-- Anwendung auf konkrete Werte:
+example : fahrkostenErsatz 1000 300 ≤ fahrkostenErsatz 2000 300 := fahrkostenErsatz_mono_tarif 1000 2000 300 (by decide)
 
 /-- **Satz:** Eine höhere Ermäßigung ergibt bei gleichem Tarif nie mehr Ersatz. -/
 theorem fahrkostenErsatz_anti_ermaessigung (t e e' : Nat) (h : e ≤ e') : fahrkostenErsatz t e' ≤ fahrkostenErsatz t e := by
   unfold fahrkostenErsatz; omega
 
+-- Anwendung auf konkrete Werte:
+example : fahrkostenErsatz 1000 500 ≤ fahrkostenErsatz 1000 300 := fahrkostenErsatz_anti_ermaessigung 1000 300 500 (by decide)
+
 /-- **Satz (Grenze beidseitig):** Der Ersatz ist genau dann null, wenn die Ermäßigung den Tarif erreicht; der Fall „ein Cent weniger“ steht in `fahrkostenErsatz_ein_cent`. -/
 theorem fahrkostenErsatz_null_gdw (t e : Nat) : fahrkostenErsatz t e = 0 ↔ t ≤ e := by
   unfold fahrkostenErsatz; omega
 
+-- Anwendung auf konkrete Werte:
+example : fahrkostenErsatz 1000 1000 = 0 := (fahrkostenErsatz_null_gdw 1000 1000).2 (by decide)
+
 /-- **Satz (Grenze, ein Cent unter dem Tarif):** Liegt die Ermäßigung einen Cent unter dem Tarif, bleibt genau ein Cent Ersatz. -/
 theorem fahrkostenErsatz_ein_cent (t e : Nat) (h : e + 1 = t) : fahrkostenErsatz t e = 1 := by
   unfold fahrkostenErsatz; omega
+
+-- Anwendung auf konkrete Werte:
+example : fahrkostenErsatz 1000 999 = 1 := fahrkostenErsatz_ein_cent 1000 999 rfl
 
 /-- **Beispiel:** Beide Seiten der Grenze bei 1000 Cent Tarif. -/
 example : fahrkostenErsatz 1000 1000 = 0 ∧ fahrkostenErsatz 1000 999 = 1 := by decide
@@ -199,9 +279,15 @@ example : fahrkostenErsatz 1000 1000 = 0 ∧ fahrkostenErsatz 1000 999 = 1 := by
 theorem aufenthaltskostenErsatz_offen_gdw (w : Wertung) (pauschale : Nat) : aufenthaltskostenErsatz w pauschale = none ↔ w = .offen := by
   cases w <;> simp [aufenthaltskostenErsatz]
 
+-- Anwendung auf konkrete Werte:
+example : aufenthaltskostenErsatz .offen 5000 = none := (aufenthaltskostenErsatz_offen_gdw .offen 5000).2 rfl
+
 /-- **Satz (Schranke):** Ist ein Ergebnis da (Notwendigkeit entschieden), ist der Ersatz höchstens die Pauschale. -/
 theorem aufenthaltskostenErsatz_le_pauschale (w : Wertung) (pauschale x : Nat) (h : aufenthaltskostenErsatz w pauschale = some x) : x ≤ pauschale := by
   cases w <;> simp [aufenthaltskostenErsatz] at h <;> omega
+
+-- Anwendung auf konkrete Werte:
+example : 5000 ≤ 5000 := aufenthaltskostenErsatz_le_pauschale .ja 5000 5000 (by decide)
 
 /-! ## Mehrere Mitbeteiligte (§ 49 Abs 6) -/
 
@@ -213,15 +299,24 @@ theorem gleicheTeile_zerlegung (betrag n q r : Nat) (h : gleicheTeile betrag n =
     obtain ⟨rfl, rfl⟩ := h
     exact ⟨Nat.div_add_mod betrag n, Nat.mod_lt _ (Nat.pos_of_ne_zero hn)⟩
 
+-- Anwendung auf konkrete Werte:
+example : 3 * 333 + 1 = 1000 ∧ 1 < 3 := gleicheTeile_zerlegung 1000 3 333 1 (by decide)
+
 /-- **Satz:** Es gibt genau dann kein Ergebnis, wenn es keinen Mitbeteiligten gibt. -/
 theorem gleicheTeile_none_gdw (betrag n : Nat) : gleicheTeile betrag n = none ↔ n = 0 := by
   unfold gleicheTeile
   by_cases hn : n = 0 <;> simp [hn]
 
+-- Anwendung auf konkrete Werte:
+example : gleicheTeile 1000 0 = none := (gleicheTeile_none_gdw 1000 0).2 rfl
+
 /-- **Satz (Schärfe des Rests):** Bei `n` Mitbeteiligten kann jeder Rest von 0 bis `n − 1` auftreten; der Text sagt nicht, wer ihn erhält (Wortlautfrage, bleibt offen). -/
 theorem gleicheTeile_rest_scharf (n r : Nat) (h : r < n) : gleicheTeile r n = some (0, r) := by
   have hn : n ≠ 0 := by omega
   simp [gleicheTeile, hn, Nat.div_eq_of_lt h, Nat.mod_eq_of_lt h]
+
+-- Anwendung auf konkrete Werte:
+example : gleicheTeile 2 3 = some (0, 2) := gleicheTeile_rest_scharf 3 2 (by decide)
 
 /-- **Beispiel:** Bei drei Mitbeteiligten und 1000 Cent bleibt ein Cent, bei 1001 zwei, bei 1002 keiner. -/
 example : gleicheTeile 1000 3 = some (333, 1) ∧ gleicheTeile 1001 3 = some (333, 2) ∧ gleicheTeile 1002 3 = some (334, 0) := by decide
@@ -230,6 +325,9 @@ example : gleicheTeile 1000 3 = some (333, 1) ∧ gleicheTeile 1001 3 = some (33
 theorem innenanteil_getD (z e s : Nat) : (innenanteil z e s).getD 0 = z * e / s := by
   unfold innenanteil
   by_cases hs : s = 0 <;> simp [hs]
+
+-- Anwendung auf konkrete Werte:
+example : (innenanteil 1000 1 3).getD 0 = 1000 * 1 / 3 := innenanteil_getD 1000 1 3
 
 /-- **Satz (§ 49 Abs 6 Satz 6):** Der Anteil eines Mitbeteiligten übersteigt die Zahlung nicht, wenn sein Betrag die Summe nicht übersteigt. -/
 theorem innenanteil_le_zahlung (z e s x : Nat) (hs : e ≤ s) (h : innenanteil z e s = some x) : x ≤ z := by
@@ -241,6 +339,9 @@ theorem innenanteil_le_zahlung (z e s x : Nat) (hs : e ≤ s) (h : innenanteil z
   apply Nat.div_le_of_le_mul
   rw [Nat.mul_comm s z]
   exact Nat.mul_le_mul_left z hs
+
+-- Anwendung auf konkrete Werte:
+example : 333 ≤ 1000 := innenanteil_le_zahlung 1000 1 3 333 (by decide) (by decide)
 
 /-- **Satz:** Ein höherer eigener Betrag ergibt bei gleicher Summe nie einen kleineren Anteil. -/
 theorem innenanteil_mono (z e e' s x x' : Nat) (hee : e ≤ e') (h : innenanteil z e s = some x) (h' : innenanteil z e' s = some x') : x ≤ x' := by
@@ -254,6 +355,9 @@ theorem innenanteil_mono (z e e' s x x' : Nat) (hee : e ≤ e') (h : innenanteil
     simpa using this
   subst hx hx'
   exact Nat.div_le_div_right (Nat.mul_le_mul_left z hee)
+
+-- Anwendung auf konkrete Werte:
+example : 333 ≤ 666 := innenanteil_mono 1000 1 2 3 333 666 (by decide) (by decide) (by decide)
 
 /-- Hilfssatz: Die Summe der abgerundeten Teile mal `s` übersteigt die Summe der Teile nicht. -/
 private theorem summe_div_mul_le (s : Nat) (l : List Nat) : (l.map (· / s)).sum * s ≤ l.sum := by
@@ -289,6 +393,9 @@ theorem innenanteile_summe_le (z : Nat) (es : List Nat) :
     rw [summe_mal_vwgg] at h1
     exact Nat.le_of_mul_le_mul_right h1 (Nat.pos_of_ne_zero hs)
 
+-- Anwendung auf konkrete Werte:
+example : ([1, 2].map (fun e => (innenanteil 1000 e [1, 2].sum).getD 0)).sum ≤ 1000 := innenanteile_summe_le 1000 [1, 2]
+
 /-- **Satz (zwei Mitbeteiligte, scharf):** Bei zwei Mitbeteiligten mit Beträgen `a` und `b` (Summe `s > 0`) gehen durch die Abrundung höchstens ein Cent verloren. -/
 theorem innenanteile_zwei_verlust_hoechstens_ein_cent (z a b : Nat) (hs : 0 < a + b) :
     z ≤ z * a / (a + b) + z * b / (a + b) + 1 := by
@@ -301,6 +408,10 @@ theorem innenanteile_zwei_verlust_hoechstens_ein_cent (z a b : Nat) (hs : 0 < a 
   have h6 : (a + b) * (z * a / (a + b) + z * b / (a + b) + 2) ≤ (a + b) * z := Nat.mul_le_mul_left _ (by omega)
   rw [Nat.mul_add, Nat.mul_add] at h6
   omega
+
+-- Anwendung auf konkrete Werte:
+example : 1000 ≤ 1000 * 1 / (1 + 2) + 1000 * 2 / (1 + 2) + 1 :=
+  innenanteile_zwei_verlust_hoechstens_ein_cent 1000 1 2 (by decide)
 
 /-- **Beispiel (beide Enden, mit `innenanteil`):** Zwei gleiche Beträge, Zahlung 1 Cent: beide Anteile 0, ein Cent geht verloren; Zahlung 2 Cent: je 1, nichts geht verloren. -/
 theorem innenanteile_zwei_verlust_beispiele :
@@ -358,6 +469,9 @@ theorem weitesteEntfernung_max (l : List Nat) (m : Nat) (h : weitesteEntfernung 
       · exact h2
       · exact h1 e he
 
+-- Anwendung auf konkrete Werte:
+example : 9 ∈ [4, 9, 2] ∧ ∀ e ∈ [4, 9, 2], e ≤ 9 := weitesteEntfernung_max [4, 9, 2] 9 (by decide)
+
 /-- **Satz:** Es gibt genau dann eine größte Entfernung, wenn es Mitbeteiligte gibt. -/
 theorem weitesteEntfernung_isSome_gdw (l : List Nat) : (weitesteEntfernung l).isSome = true ↔ l ≠ [] := by
   cases l with
@@ -365,6 +479,9 @@ theorem weitesteEntfernung_isSome_gdw (l : List Nat) : (weitesteEntfernung l).is
   | cons x t =>
     rw [weitesteEntfernung_cons]
     simp
+
+-- Anwendung auf konkrete Werte:
+example : (weitesteEntfernung [4]).isSome = true := (weitesteEntfernung_isSome_gdw [4]).2 (by decide)
 
 /-- **Beispiel:** Die Sätze an einer Liste mit mehreren Stellen für das Maximum (auch gleich große Entfernungen). -/
 example : weitesteEntfernung [120, 340, 80, 340] = some 340 ∧ weitesteEntfernung [] = none := by decide

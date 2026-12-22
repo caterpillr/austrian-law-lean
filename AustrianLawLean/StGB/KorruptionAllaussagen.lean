@@ -72,11 +72,17 @@ theorem rahmen_bis3000 (s : Staffel) (w : Nat) (h : w ≤ grenze3000) : rahmenNa
   repeat' split
   all_goals first | rfl | (exfalso; omega)
 
+-- Anwendung auf konkrete Werte:
+example : rahmenNachWert staffelPflichtwidrig 200000 = staffelPflichtwidrig.basis := rahmen_bis3000 _ _ (by decide)
+
 /-- Über 3.000 und bis einschließlich 50.000 Euro gilt für jeden Wert die zweite Stufe (ausgewiesen als Entfaltung von `rahmenNachWert`). -/
 theorem rahmen_stufe2 (s : Staffel) (w : Nat) (h1 : grenze3000 < w) (h2 : w ≤ grenze50000) : rahmenNachWert s w = s.ueber3000 := by
   unfold rahmenNachWert grenze3000 grenze50000 grenze300000 at *
   repeat' split
   all_goals first | rfl | (exfalso; omega)
+
+-- Anwendung auf konkrete Werte:
+example : rahmenNachWert staffelPflichtwidrig 400000 = staffelPflichtwidrig.ueber3000 := rahmen_stufe2 _ _ (by decide) (by decide)
 
 /-- Über 50.000 und bis einschließlich 300.000 Euro gilt für jeden Wert die dritte Stufe (ausgewiesen als Entfaltung von `rahmenNachWert`). -/
 theorem rahmen_stufe3 (s : Staffel) (w : Nat) (h1 : grenze50000 < w) (h2 : w ≤ grenze300000) : rahmenNachWert s w = s.ueber50000 := by
@@ -84,11 +90,17 @@ theorem rahmen_stufe3 (s : Staffel) (w : Nat) (h1 : grenze50000 < w) (h2 : w ≤
   repeat' split
   all_goals first | rfl | (exfalso; omega)
 
+-- Anwendung auf konkrete Werte:
+example : rahmenNachWert staffelPflichtwidrig 6000000 = staffelPflichtwidrig.ueber50000 := rahmen_stufe3 _ _ (by decide) (by decide)
+
 /-- Über 300.000 Euro gilt für jeden Wert die vierte Stufe, wo es sie gibt, sonst bleibt es bei der dritten (ausgewiesen als Entfaltung von `rahmenNachWert`). -/
 theorem rahmen_stufe4 (s : Staffel) (w : Nat) (h : grenze300000 < w) : rahmenNachWert s w = s.ueber300000.getD s.ueber50000 := by
   unfold rahmenNachWert grenze3000 grenze50000 grenze300000 at *
   repeat' split
   all_goals first | rfl | (exfalso; omega)
+
+-- Anwendung auf konkrete Werte:
+example : rahmenNachWert staffelPflichtwidrig 40000000 = staffelPflichtwidrig.ueber300000.getD staffelPflichtwidrig.ueber50000 := rahmen_stufe4 _ _ (by decide)
 
 /-- Eine Staffel ist geordnet, wenn jede Stufe nicht milder ist als die vorige (Modellannahme; für die drei Staffeln des Moduls `StGB.Korruption` entschieden). -/
 def geordnet (s : Staffel) : Prop :=
@@ -99,6 +111,9 @@ def geordnet (s : Staffel) : Prop :=
 theorem staffeln_geordnet :
     geordnet staffelPflichtwidrig ∧ geordnet staffelPflichtgemaess ∧ geordnet staffelIntervention := by
   refine ⟨?_, ?_, ?_⟩ <;> simp [geordnet, nichtMilder, staffelPflichtwidrig, staffelPflichtgemaess, staffelIntervention]
+
+-- Anwendung auf konkrete Werte:
+example : geordnet staffelIntervention := staffeln_geordnet.2.2
 
 /-- **Satz (Monotonie für jede geordnete Staffel):** Bei geordneter Staffel ist der Rahmen bei einem höheren Wert nicht milder. Bricht, wenn eine Grenze in
     `rahmenNachWert` (`StGB.Korruption`) in die falsche Richtung verschoben oder eine Stufe vertauscht wird. -/
@@ -122,6 +137,10 @@ theorem rahmen_monoton (s : Staffel) (hs : geordnet s) (a b : Nat) (hab : a ≤ 
     | skip
   all_goals (unfold grenze3000 grenze50000 grenze300000 at *; omega)
 
+-- Anwendung auf konkrete Werte:
+example : nichtMilder (rahmenNachWert staffelPflichtwidrig 400000) (rahmenNachWert staffelPflichtwidrig 200000) :=
+  rahmen_monoton _ staffeln_geordnet.1 200000 400000 (by decide)
+
 /-- **Satz:** Bei der Staffel für pflichtwidrige Amtsführung (§ 304 Abs 2, § 307 Abs 2) ist der Rahmen bei einem höheren Wert (in Cent) nicht milder. Beispiel: das `example` unter dem Satz. -/
 theorem rahmen_monoton_pflichtwidrig (a b : Nat) (h : a ≤ b) :
     nichtMilder (rahmenNachWert staffelPflichtwidrig b) (rahmenNachWert staffelPflichtwidrig a) :=
@@ -132,10 +151,18 @@ theorem rahmen_monoton_pflichtgemaess (a b : Nat) (h : a ≤ b) :
     nichtMilder (rahmenNachWert staffelPflichtgemaess b) (rahmenNachWert staffelPflichtgemaess a) :=
   rahmen_monoton _ staffeln_geordnet.2.1 a b h
 
+-- Anwendung auf konkrete Werte:
+example : nichtMilder (rahmenNachWert staffelPflichtgemaess 400000) (rahmenNachWert staffelPflichtgemaess 200000) :=
+  rahmen_monoton_pflichtgemaess 200000 400000 (by decide)
+
 /-- **Satz:** dasselbe für die Staffel der Verbotenen Intervention und der Unternehmensbestechung (§ 308 Abs 3, § 309 Abs 3). -/
 theorem rahmen_monoton_intervention (a b : Nat) (h : a ≤ b) :
     nichtMilder (rahmenNachWert staffelIntervention b) (rahmenNachWert staffelIntervention a) :=
   rahmen_monoton _ staffeln_geordnet.2.2 a b h
+
+-- Anwendung auf konkrete Werte:
+example : nichtMilder (rahmenNachWert staffelIntervention 400000) (rahmenNachWert staffelIntervention 200000) :=
+  rahmen_monoton_intervention 200000 400000 (by decide)
 
 /-- Beispiel zu `rahmen_monoton_pflichtwidrig`: 2.000 Euro (0 bis 36 Monate) gegen 60.000 Euro (12 bis 120 Monate). -/
 example : nichtMilder (rahmenNachWert staffelPflichtwidrig 6000000) (rahmenNachWert staffelPflichtwidrig 200000) :=
@@ -150,6 +177,10 @@ theorem rahmen_wechsel_pflichtwidrig (w : Nat) :
   repeat' split
   all_goals simp_all <;> omega
 
+-- Anwendung auf konkrete Werte:
+example : rahmenNachWert staffelPflichtwidrig (grenze3000 + 1) ≠ rahmenNachWert staffelPflichtwidrig grenze3000 :=
+  (rahmen_wechsel_pflichtwidrig grenze3000).2 (Or.inl rfl)
+
 /-- **Satz (genau an den Grenzen):** dasselbe für die Staffel bei pflichtgemäßer Amtsführung. -/
 theorem rahmen_wechsel_pflichtgemaess (w : Nat) :
     rahmenNachWert staffelPflichtgemaess (w + 1) ≠ rahmenNachWert staffelPflichtgemaess w ↔
@@ -158,6 +189,10 @@ theorem rahmen_wechsel_pflichtgemaess (w : Nat) :
   repeat' split
   all_goals simp_all <;> omega
 
+-- Anwendung auf konkrete Werte:
+example : rahmenNachWert staffelPflichtgemaess (grenze50000 + 1) ≠ rahmenNachWert staffelPflichtgemaess grenze50000 :=
+  (rahmen_wechsel_pflichtgemaess grenze50000).2 (Or.inr (Or.inl rfl))
+
 /-- **Satz (genau an den Grenzen):** Die Staffel der Verbotenen Intervention hat keine Stufe über 300.000 Euro: Der Rahmen wechselt nur bei 3.000 und 50.000 Euro. -/
 theorem rahmen_wechsel_intervention (w : Nat) :
     rahmenNachWert staffelIntervention (w + 1) ≠ rahmenNachWert staffelIntervention w ↔
@@ -165,6 +200,10 @@ theorem rahmen_wechsel_intervention (w : Nat) :
   unfold rahmenNachWert grenze3000 grenze50000 grenze300000 staffelIntervention
   repeat' split
   all_goals simp_all <;> omega
+
+-- Anwendung auf konkrete Werte:
+example : rahmenNachWert staffelIntervention (grenze3000 + 1) ≠ rahmenNachWert staffelIntervention grenze3000 :=
+  (rahmen_wechsel_intervention grenze3000).2 (Or.inl rfl)
 
 /-- Beispiel zu den Wechselsätzen (Werte in Cent): von 300.000 auf 300.001 Cent wechselt der Rahmen (pflichtwidrig), von 300.001 auf 300.002 nicht; bei der Intervention nicht bei 300.000 Euro. -/
 example :
@@ -181,12 +220,19 @@ theorem pflichtwidrig_nicht_milder (w : Nat) :
   repeat' split
   all_goals simp
 
+-- Anwendung auf konkrete Werte:
+example : nichtMilder (rahmenNachWert staffelPflichtwidrig 400000) (rahmenNachWert staffelPflichtgemaess 400000) := pflichtwidrig_nicht_milder 400000
+
 /-- **Satz (Konsistenz der Staffeln, kein Gesetzessatz):** Bei jedem Wert ist die Drohung bei pflichtgemäßer Amtsführung nicht milder als bei Verbotener Intervention. -/
 theorem pflichtgemaess_nicht_milder_als_intervention (w : Nat) :
     nichtMilder (rahmenNachWert staffelPflichtgemaess w) (rahmenNachWert staffelIntervention w) := by
   unfold rahmenNachWert grenze3000 grenze50000 grenze300000 staffelPflichtgemaess staffelIntervention nichtMilder
   repeat' split
   all_goals simp
+
+-- Anwendung auf konkrete Werte:
+example : nichtMilder (rahmenNachWert staffelPflichtgemaess 400000) (rahmenNachWert staffelIntervention 400000) :=
+  pflichtgemaess_nicht_milder_als_intervention 400000
 
 /-- Beispiel zu `pflichtwidrig_nicht_milder`: Bei 300.001 Euro Wert (Cent: 30000100) sind es 12 bis 180 Monate gegen 12 bis 120 Monate. -/
 example : rahmenNachWert staffelPflichtwidrig 30000100 = ⟨12, 180⟩ ∧ rahmenNachWert staffelPflichtgemaess 30000100 = ⟨12, 120⟩ := by decide
@@ -210,11 +256,17 @@ theorem gesamtwert_cons (v : Nat) (vs : List Nat) : gesamtwert (v :: vs) = v + g
   simp only [List.foldl_cons, Nat.zero_add]
   exact foldl_add_anfang vs v
 
+-- Anwendung auf konkrete Werte:
+example : gesamtwert [200000, 200000] = 200000 + gesamtwert [200000] := gesamtwert_cons 200000 [200000]
+
 /-- **Satz:** Der Gesamtwert zweier Aufzählungen ist die Summe ihrer Gesamtwerte (damit ist auch die Reihenfolge zweier Blöcke gleichgültig). -/
 theorem gesamtwert_append (xs ys : List Nat) : gesamtwert (xs ++ ys) = gesamtwert xs + gesamtwert ys := by
   induction xs with
   | nil => simp [gesamtwert]
   | cons x xs ih => rw [List.cons_append, gesamtwert_cons, gesamtwert_cons, ih]; omega
+
+-- Anwendung auf konkrete Werte:
+example : gesamtwert ([1, 2] ++ [3]) = gesamtwert [1, 2] + gesamtwert [3] := gesamtwert_append [1, 2] [3]
 
 /-- **Satz:** Ein weiterer Vorteil aus demselben Anlass macht den Rahmen der pflichtwidrigen Staffel nie milder (für jeden Vorteil und jede Liste bisheriger Vorteile).
     Der Beweis nutzt `gesamtwert_cons`; nähme `gesamtwert` das Minimum statt der Summe, wäre die Aussage falsch. -/
@@ -222,6 +274,10 @@ theorem rahmen_mit_weiterem_vorteil (v : Nat) (vs : List Nat) :
     nichtMilder (rahmenNachWert staffelPflichtwidrig (gesamtwert (v :: vs))) (rahmenNachWert staffelPflichtwidrig (gesamtwert vs)) := by
   apply rahmen_monoton_pflichtwidrig
   rw [gesamtwert_cons]; omega
+
+-- Anwendung auf konkrete Werte:
+example : nichtMilder (rahmenNachWert staffelPflichtwidrig (gesamtwert [200000, 200000])) (rahmenNachWert staffelPflichtwidrig (gesamtwert [200000])) :=
+  rahmen_mit_weiterem_vorteil 200000 [200000]
 
 /-- Beispiel: Zwei Vorteile zu je 2.000 Euro (200.000 Cent) liegen einzeln unter 3.000 Euro, zusammen darüber; die Summe ist 4.000 Euro und die Reihenfolge gleichgültig. -/
 example :
@@ -251,10 +307,16 @@ theorem alle_nein_gdw (ws : List Wertung) : alle ws = nein ↔ nein ∈ ws := by
   unfold alle
   rw [foldl_und_nein]; simp
 
+-- Anwendung auf konkrete Werte:
+example : alle [.offen, .nein] = .nein := (alle_nein_gdw _).2 (by decide)
+
 /-- **Satz:** `alle ws` ist genau dann `ja`, wenn alle Wertungen `ja` sind. -/
 theorem alle_ja_gdw (ws : List Wertung) : alle ws = ja ↔ ∀ w ∈ ws, w = ja := by
   unfold alle
   rw [foldl_und_ja]; simp
+
+-- Anwendung auf konkrete Werte:
+example : alle [.ja, .ja] = .ja := (alle_ja_gdw _).2 (by decide)
 
 /-- Beispiel: ein `nein` mitten unter offenen Wertungen entscheidet; eine einzige offene verhindert `ja`. -/
 example : alle [offen, nein, offen] = nein ∧ alle [ja, offen, ja] ≠ ja ∧ alle [ja, ja, ja] = ja := by decide
@@ -265,6 +327,9 @@ example : alle [offen, nein, offen] = nein ∧ alle [ja, offen, ja] ≠ ja ∧ a
 theorem ergebnis_nein (ws : List Wertung) (h : nein ∈ ws) (r : Rahmen) : ergebnis (alle ws) r = .keinTatbestand := by
   rw [(alle_nein_gdw ws).mpr h]; rfl
 
+-- Anwendung auf konkrete Werte:
+example : ergebnis (alle [.offen, .nein]) ⟨0, 1⟩ = .keinTatbestand := ergebnis_nein _ (by decide) _
+
 /-- **Satz (Feststehend schlägt offen, § 304):** Steht eine der Voraussetzungen Eigenschaft des Täters, Vorteil, Pflichtwidrigkeit oder Zusammenhang als `nein` fest, ist das
     Ergebnis `keinTatbestand`, auch wenn alle anderen Wertungen offen sind. Bricht, wenn in `beurteile304` die Verknüpfung `alle` durch eine ersetzt wird, bei der `offen` vorgeht. -/
 theorem beurteile304_nein_schlaegt_offen (b : Bestechlichkeit)
@@ -273,11 +338,19 @@ theorem beurteile304_nein_schlaegt_offen (b : Bestechlichkeit)
   apply ergebnis_nein
   rcases h with h | h | h | h <;> simp [h]
 
+-- Anwendung auf konkrete Werte:
+example : beurteile304 { taeter := .amtstraeger, handlung := .fordern, vorteil := .nein, stellungErlangt := false, nurUnionsAmtstraeger := false, wertCent := 0 } = .keinTatbestand :=
+  beurteile304_nein_schlaegt_offen _ (Or.inr (Or.inl rfl))
+
 /-- **Satz:** Ist die Tat nach § 304 strafbar, dann mit genau dem Rahmen, den die Staffel für den Wert des Vorteils (in Cent) vorsieht. -/
 theorem beurteile304_strafbar_rahmen (b : Bestechlichkeit) (r : Rahmen) (h : beurteile304 b = .strafbar r) :
     r = rahmenNachWert staffelPflichtwidrig b.wertCent := by
   unfold beurteile304 ergebnis at h
   split at h <;> simp_all
+
+-- Anwendung auf konkrete Werte:
+example : rahmenNachWert staffelPflichtwidrig 400000 = rahmenNachWert staffelPflichtwidrig ({ taeter := .amtstraeger, eigenschaft := .ja, handlung := .fordern, vorteil := .ja, pflichtwidrig := .ja, zusammenhang := .ja, stellungErlangt := false, nurUnionsAmtstraeger := false, wertCent := 400000 } : Bestechlichkeit).wertCent :=
+  beurteile304_strafbar_rahmen { taeter := .amtstraeger, eigenschaft := .ja, handlung := .fordern, vorteil := .ja, pflichtwidrig := .ja, zusammenhang := .ja, stellungErlangt := false, nurUnionsAmtstraeger := false, wertCent := 400000 } _ (by decide)
 
 /-- **Satz:** Zwei Sachverhalte nach § 304, beide strafbar (sie müssen sich nicht nur im Wert unterscheiden; der Satz braucht nur beide Ergebnisse): bei höherem Wert ist der Rahmen nicht milder. -/
 theorem beurteile304_wert_monoton (b b' : Bestechlichkeit) (r r' : Rahmen)
@@ -285,6 +358,10 @@ theorem beurteile304_wert_monoton (b b' : Bestechlichkeit) (r r' : Rahmen)
     nichtMilder r' r := by
   rw [beurteile304_strafbar_rahmen b r hb, beurteile304_strafbar_rahmen b' r' hb']
   exact rahmen_monoton_pflichtwidrig _ _ hw
+
+-- Anwendung auf konkrete Werte:
+example : nichtMilder (rahmenNachWert staffelPflichtwidrig 400000) (rahmenNachWert staffelPflichtwidrig 400000) :=
+  beurteile304_wert_monoton { taeter := .amtstraeger, eigenschaft := .ja, handlung := .fordern, vorteil := .ja, pflichtwidrig := .ja, zusammenhang := .ja, stellungErlangt := false, nurUnionsAmtstraeger := false, wertCent := 400000 } { taeter := .amtstraeger, eigenschaft := .ja, handlung := .fordern, vorteil := .ja, pflichtwidrig := .ja, zusammenhang := .ja, stellungErlangt := false, nurUnionsAmtstraeger := false, wertCent := 400000 } _ _ (by decide) (by decide) (by decide)
 
 /-- Beispiel zu den Sätzen über § 304: `muster304` (1.000 Euro) ist strafbar mit 0 bis 36 Monaten; mit `vorteil := .nein` ist es kein Tatbestand, auch wenn der Zusammenhang offen ist. -/
 example :
