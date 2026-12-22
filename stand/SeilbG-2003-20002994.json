@@ -1,0 +1,98 @@
+{
+  "gesetzesnummer": "20002994",
+  "normen": [
+    {
+      "kurz": "SeilbG 2003",
+      "gesetzesnummer": "20002994",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR30003262",
+      "ohne_normtext": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Konzession.lean"
+      ],
+      "notiz": "Kopf (§ 0) des Gesetzes, nur für die Fassungsangabe"
+    },
+    {
+      "kurz": "SeilbG 2003",
+      "gesetzesnummer": "20002994",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40209219",
+      "hash": "sha256:81536687f5284a5ba9c127fef0e50f073a40cfca1060714767b972f5da00f3bd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Konzession.lean"
+      ],
+      "notiz": "zitiert, nicht modelliert (Regelwert der Konzessionsdauer)"
+    },
+    {
+      "kurz": "SeilbG 2003",
+      "gesetzesnummer": "20002994",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40209220",
+      "hash": "sha256:c338f1a54f5851a9592f881a79c531e48a24a4a6005ec8618a0086a88d58031d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Konzession.lean"
+      ],
+      "notiz": "zitiert, nicht modelliert (Erlöschen)"
+    },
+    {
+      "kurz": "SeilbG 2003",
+      "gesetzesnummer": "20002994",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40209221",
+      "hash": "sha256:dece220954588064eb1df9d8fc958b5029fd52087c257c6fb50afa79c63b23af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Konzession.lean"
+      ]
+    },
+    {
+      "kurz": "SeilbG 2003",
+      "gesetzesnummer": "20002994",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40209291",
+      "hash": "sha256:2fec97bfb7728f0691e73bd5e60b7e748225610ceb9faf9dd2e5174e182477a5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Konzession.lean"
+      ]
+    },
+    {
+      "kurz": "SeilbG 2003",
+      "gesetzesnummer": "20002994",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40209233",
+      "hash": "sha256:6e593020c39964c7d4a4595b13806972b439a6bc666c553e661019990257e755",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Konzession.lean"
+      ],
+      "notiz": "zitiert, nicht modelliert (Baufrist)"
+    },
+    {
+      "kurz": "SeilbG 2003",
+      "gesetzesnummer": "20002994",
+      "art": "§",
+      "nummer": "49a",
+      "dokumentnummer": "NOR40209295",
+      "hash": "sha256:ef1c5a75fdca07f722835bae7a6b34e48c5da1acd035cd8737e453d27fa8180d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Konzession.lean"
+      ]
+    }
+  ]
+}

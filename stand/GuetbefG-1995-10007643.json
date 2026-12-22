@@ -1,0 +1,70 @@
+{
+  "gesetzesnummer": "10007643",
+  "normen": [
+    {
+      "kurz": "GütbefG 1995",
+      "gesetzesnummer": "10007643",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR11007775",
+      "ohne_normtext": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/GuetbefG/Gueltigkeitsdauer.lean"
+      ],
+      "notiz": "Kopf (§ 0), nur für die Fassungsangabe"
+    },
+    {
+      "kurz": "GütbefG 1995",
+      "gesetzesnummer": "10007643",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40278984",
+      "hash": "sha256:ed83acb2db0fccf0bad40bd5734c6efe466cbd838f642e2fe9f5671c54ed023f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/GuetbefG/Gueltigkeitsdauer.lean"
+      ]
+    },
+    {
+      "kurz": "GütbefG 1995",
+      "gesetzesnummer": "10007643",
+      "art": "§",
+      "nummer": "7a",
+      "dokumentnummer": "NOR40270527",
+      "hash": "sha256:3ba926f247fd8bc2db200a3cf01948bbd56316591b83ed41f1934463f2b6205b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/GuetbefG/Gueltigkeitsdauer.lean"
+      ]
+    },
+    {
+      "kurz": "GütbefG 1995",
+      "gesetzesnummer": "10007643",
+      "art": "§",
+      "nummer": "7b",
+      "dokumentnummer": "NOR40147544",
+      "hash": "sha256:9cc99511399aa89bb47fbfd8abf5c379a72beef59880416a334b943dcd73c69e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/GuetbefG/Gueltigkeitsdauer.lean"
+      ]
+    },
+    {
+      "kurz": "GütbefG 1995",
+      "gesetzesnummer": "10007643",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40270545",
+      "hash": "sha256:a7c0fa6731cec08f25deb702ad5c1e056f13854bc28f125e0e4c0129703ec7ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/GuetbefG/Gueltigkeitsdauer.lean"
+      ],
+      "notiz": "Abs 12 (alte Gemeinschaftslizenzen)"
+    }
+  ]
+}
