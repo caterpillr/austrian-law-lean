@@ -171,4 +171,14 @@ example :
     abloeseRueckforderbar .zivilrecht (Fristende.argKalender .ja) ⟨2027, 5, 10⟩ ⟨2028, 5, 11⟩ = .nein := by
   decide
 
+/-! ## Anwendungen der allgemeinen Sätze auf Daten -/
+
+example := rueckforderbar_frueher .zivilrecht beispielKalender ⟨2027, 5, 10⟩ ⟨2028, 1, 1⟩ ⟨2028, 5, 10⟩ 1 (by decide) (by decide)
+example := verspaetet_spaeter .zivilrecht beispielKalender ⟨2027, 5, 10⟩ ⟨2028, 5, 11⟩ ⟨2029, 1, 1⟩ 1 (by decide) (by decide)
+example := rueckforderbar_spaetere_leistung .zivilrecht beispielKalender ⟨2027, 2, 28⟩ ⟨2027, 3, 1⟩ ⟨2028, 2, 28⟩ 1 (by decide) (by decide) (by decide) (by decide) (by decide)
+example := rueckforderbar_bis_rechnerisches_ende .keine beispielKalender ⟨2027, 5, 10⟩ ⟨2028, 5, 10⟩ 1 (by decide)
+example := verspaetet_nach_verschiebung .keine beispielKalender ⟨2027, 5, 10⟩ ⟨2028, 5, 25⟩ 1 (by decide)
+example := abgb903_ja_zivilrecht_ja beispielKalender ⟨2028, 6, 10⟩ ⟨2029, 6, 11⟩ 1 (by decide)
+example := entschieden_nie_offen .zivilrecht (Fristende.argKalender .ja) ⟨2027, 5, 10⟩ ⟨2028, 5, 10⟩ 1 (by decide)
+
 end AustrianLawLean.KlGG.PachtzinsAllaussagen

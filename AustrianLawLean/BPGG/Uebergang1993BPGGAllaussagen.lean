@@ -8,11 +8,11 @@ Fassung: wie `BPGG/Uebergang1993BPGG.lean` (RIS, geltende Fassung vom 16. Dezemb
 **nur Sätze** hinzu und ändert keine Definition. `BPGG/Uebergang1993BPGG.lean` prüft die Stichtagsgrenzen an einzelnen Tagen rund um den 1. Juli 1993 und beweist `anrechnung_summe`
 allgemein; hier stehen Aussagen **für alle Tage, Verfahrensstände und Beträge**.
 
-## Was bewiesen ist (Aussagen mit `∀`; Beispiele stehen bei den Sätzen)
+## Was bewiesen ist (Aussagen mit `∀`; Beispiele stehen bei den Sätzen und am Ende des Moduls)
 
 * **Verfahrensstand am Stichtag für jeden Abschlusstag** (§ 43 Abs 1 Satz 1, Abs 2 Satz 1): `verfahrensstand_abgeschlossen_gdw`, `verfahrensstand_am_stichtag_gdw` und
   `verfahrensstand_nichtabgeschlossen_gdw` ordnen jeden Abschlusstag genau einem der drei Stände zu; ohne Abschluss ist das Verfahren nie abgeschlossen. Alle drei sind
-  **ausgewiesen** (sie schreiben die Fallunterscheidung von `verfahrensstand` um); Schlüsselsatz ist `stichtag_offen_beide`.
+  **ausgewiesen** (sie schreiben die Fallunterscheidung von `verfahrensstand` um).
 * **Bisheriges Recht gilt für jeden Zeitpunkt nur vor dem Stichtag** (§ 43 Abs 2 Satz 1): `bisherige_bestimmungen_gdw` (angeordnet genau dann, wenn der Zeitpunkt vor dem
   Stichtag liegt und das Verfahren am Stichtag nicht abgeschlossen war), `bisherige_bestimmungen_ab_stichtag` (ab dem Stichtag nie angeordnet, gleich welcher Stand),
   `bisherige_bestimmungen_offen_gdw` (offen nur bei Rechtskraft am Stichtag selbst und Zeitpunkt davor).
@@ -30,7 +30,7 @@ allgemein; hier stehen Aussagen **für alle Tage, Verfahrensstände und Beträge
 * **Beginn des höheren Pflegegeldes nach § 40 Abs 1:** Der frühestmögliche Beginn liegt nie vor dem 1. Juli 1993 und nie vor dem Tag, an dem die Voraussetzungen vorliegen
   (`erhoehung_beginn_nie_frueher`); er ist genau einer der beiden Tage (`spaeter_eq_einer`), `spaeter` ist symmetrisch (`spaeter_symmetrisch_bpgg`). Bei Antrag nach dem 31. Dezember 1993 oder ohne
   Bezug bestimmt die Norm keinen Beginn (`erhoehung_antrag_zu_spaet`, `erhoehung_ohne_bezug`).
-* **Hinweis zur Art der Sätze:** Sofern nicht anders vermerkt, entfalten die Sätze zu den §§ 38 bis 42 (`ueberleitung_*`, `giltAlsZuerkannt_gdw`, `abs25_gdw`, `einstellung_gdw`, `anrechnung_*`, `erhoehung_antrag_zu_spaet`, `erhoehung_ohne_bezug`) die Fallunterscheidung der Definition für beliebige Tage und Beträge (**ausgewiesen**); sie sind keine Schlüsselsätze. Tage werden ohne Fristverschiebung verglichen (Stichtage, keine Fristen im Sinn des AVG).
+* **Hinweis zur Art der Sätze:** Sofern nicht anders vermerkt, entfalten die Sätze zu den §§ 38 bis 43 (`bisherige_bestimmungen_*`, `erfasst_materielles_recht_gdw`, `nichtErfasst_ohne_materielles_recht`, `stichtag_offen_beide`, `ueberleitung_*`, `giltAlsZuerkannt_gdw`, `abs25_gdw`, `einstellung_gdw`, `anrechnung_*`, `erhoehung_antrag_zu_spaet`, `erhoehung_ohne_bezug`) die Fallunterscheidung der Definition für beliebige Tage und Beträge (**ausgewiesen**); sie sind keine Schlüsselsätze. Tage werden ohne Fristverschiebung verglichen (Stichtage, keine Fristen im Sinn des AVG).
 * **Weitere Stichtagsnormen für jeden Tag:** `rueckersatz_altes_recht_gdw` (§ 41: bisheriges Recht genau für Bezugstage vor dem 1. Juli 1993), `einstellung_gdw` (§ 39 Abs 1),
   `anspruchsuebergang_gdw` (§ 42) und `abs25_gdw` (§ 38 Abs 1 Satz 3: Anträge bis einschließlich 30. Juni 1994).
 * **Antragsfrist:** Wer bis zum Stichtag der Norm antragt, ist in jedem Verfahrensrecht rechtzeitig (`antrag_bis_ende_rechtzeitig`); im ASVG-Zweig ist danach für jeden Kalender
@@ -340,7 +340,7 @@ private theorem le_spaeter_rechts (a b : Datum) : Datum.le b (spaeter a b) = tru
       decide_eq_true_eq, decide_eq_false_iff_not, beq_iff_eq, beq_eq_false_iff_ne] at h' ⊢
     omega
 
-/-- **`spaeter` ist symmetrisch** (für beliebige Tage; macht den Überlebenden ‚Argumente vertauscht‘ in `hoeheresPflegegeldAb` gleichwertig). -/
+/-- **`spaeter` ist symmetrisch** (für beliebige Tage). -/
 theorem spaeter_symmetrisch_bpgg (a b : Datum) : spaeter a b = spaeter b a := by
   obtain ⟨ja, ma, ta⟩ := a
   obtain ⟨jb, mb, tb⟩ := b
@@ -391,5 +391,38 @@ theorem antrag_bis_ende_rechtzeitig (v : AustrianLawLean.BPGG.Entscheidungstraeg
 theorem asvg_antrag_nach_ende_offen (k : AustrianLawLean.AVG.Fristen.Kalender) (ende antrag : Datum) (h : Datum.le antrag ende = false) :
     antragRechtzeitig .asvg k ende antrag = none := by
   simp [antragRechtzeitig, h, antragsfristEnde, AustrianLawLean.BPGG.Entscheidungstraeger.nachVerfahren]
+
+/-! ## Anwendungen der allgemeinen Sätze auf Daten -/
+
+example := (verfahrensstand_abgeschlossen_gdw beginnNeuesRecht (some letzterTagAltesRecht)).2 ⟨_, rfl, by decide⟩
+example := (verfahrensstand_am_stichtag_gdw beginnNeuesRecht (some beginnNeuesRecht)).2 rfl
+example := (verfahrensstand_nichtabgeschlossen_gdw beginnNeuesRecht none).2 (Or.inl rfl)
+example := (bisherige_bestimmungen_gdw beginnNeuesRecht none letzterTagAltesRecht).2 ⟨by decide, Or.inl rfl⟩
+example := bisherige_bestimmungen_ab_stichtag beginnNeuesRecht none beginnNeuesRecht (by decide)
+example := (bisherige_bestimmungen_offen_gdw beginnNeuesRecht (some beginnNeuesRecht) letzterTagAltesRecht).2 ⟨by decide, rfl⟩
+example := nichtErfasst_ohne_materielles_recht (some letzterTagAltesRecht) none (by decide) letzterTagAltesRecht
+example := erfasst_materielles_recht_gdw none (some ⟨1993, 6, 30⟩) (Or.inl (by decide)) letzterTagAltesRecht
+example := stichtag_offen_beide none letzterTagAltesRecht (by decide)
+example := bpgg_verfahren_nicht_vor_stichtag none ⟨1993, 7, 1⟩ (by decide)
+example := (ueberleitung_stufe2_gdw ⟨.normenDesParagraph3, ⟨1993, 6, 30⟩, .ja⟩ beginnNeuesRecht).2 ⟨rfl, rfl, by decide, rfl⟩
+example := ueberleitung_landesrecht_nie ⟨1993, 6, 30⟩ .offen
+example := ueberleitung_spaet_nie .normenDesParagraph3 ⟨1993, 7, 1⟩ .offen (by decide)
+example := (ueberleitung_offen_gdw ⟨.normenDesParagraph3, ⟨1993, 6, 30⟩, .offen⟩).2 ⟨rfl, by decide, rfl⟩
+example := (giltAlsZuerkannt_gdw ⟨.normenDesParagraph3, ⟨1993, 6, 30⟩, .ja⟩).2 (by decide)
+example := (abs25_gdw true ⟨1994, 6, 30⟩).2 ⟨rfl, by decide⟩
+example := (einstellung_gdw beginnNeuesRecht).2 (by decide)
+example := anrechnung_vor_stichtag letzterTagAltesRecht 5000 20000 (by decide)
+example := anrechnung_ohne_auszahlung beginnNeuesRecht 20000
+example := nach_anrechnung_antitone beginnNeuesRecht 5000 19999 20000 (by decide)
+example := (nach_anrechnung_null_gdw beginnNeuesRecht 20000 20000 (by decide)).2 (by decide)
+example := (rueckersatz_altes_recht_gdw letzterTagAltesRecht).2 (by decide)
+example := (anspruchsuebergang_gdw true beginnNeuesRecht).2 ⟨rfl, by decide⟩
+example := spaeter_eq_einer ⟨1993, 7, 1⟩ ⟨1993, 8, 15⟩
+example := spaeter_symmetrisch_bpgg ⟨1993, 7, 1⟩ ⟨1993, 8, 15⟩
+example := erhoehung_beginn_nie_frueher true ⟨1993, 12, 31⟩ ⟨1993, 5, 1⟩ ⟨1993, 7, 1⟩ (by decide)
+example := erhoehung_antrag_zu_spaet true ⟨1994, 1, 1⟩ ⟨1993, 5, 1⟩ (by decide)
+example := erhoehung_ohne_bezug ⟨1993, 12, 31⟩ ⟨1993, 5, 1⟩
+example := antrag_bis_ende_rechtzeitig .asvg AustrianLawLean.AVG.Fristen.kalender2026 ⟨1994, 6, 30⟩ ⟨1994, 6, 30⟩ (by decide)
+example := asvg_antrag_nach_ende_offen AustrianLawLean.AVG.Fristen.kalender2026 ⟨1994, 6, 30⟩ ⟨1994, 7, 1⟩ (by decide)
 
 end AustrianLawLean.BPGG.Uebergang1993BPGGAllaussagen

@@ -6,8 +6,8 @@ import AustrianLawLean.BPGG.AnspruchsuebergangNachlass
 Fassung: wie `BPGG/AnspruchsuebergangNachlass.lean` (RIS, geltende Fassung vom 16. Dezember 2026; BPGG, Gesetzesnummer `10008859`: § 14a `NOR40130112`,
 § 16 `NOR40205188`, § 17 `NOR40154074`, § 18a `NOR40277592`, § 19 `NOR12107014`; die Wortlaute stehen im Kopf von `BPGG/AnspruchsuebergangNachlass.lean`).
 Dieses Modul fügt **nur Sätze** hinzu und ändert keine Definition. Das Ausgangsmodul prüft seine Rechenregeln an einzelnen Werten (die Sätze heißen dort `…_beispiele`) und
-beweist allgemein nur `anrechnung_und_rest`; hier stehen Aussagen **für alle Beträge, Monate und Personenlisten**. Jeder Satz hat darunter ein `example` mit
-Zahlen oder einer Personenliste.
+beweist allgemein nur `anrechnung_und_rest`; hier stehen Aussagen **für alle Beträge, Monate und Personenlisten**. Am Ende des Moduls wendet
+je ein `example` die allgemeinen Sätze auf Zahlen oder Personenlisten an.
 
 ## Was bewiesen ist (Aussagen mit `∀`)
 
@@ -24,20 +24,21 @@ Zahlen oder einer Personenliste.
   Tag (`antragEnde_ge`).
 * **§ 18a, Monate:** Auszahlung beginnt nie vor dem Monat nach dem Antrag und nie vor dem Beginn der Karenz (`auszahlungAbMonat_ge_antrag`, `auszahlungAbMonat_ge_beginn`); der Vorschuss
   beginnt nie später als die Auszahlung und höchstens einen Monat früher (`vorschuss_le_auszahlung`, `auszahlung_le_vorschuss_plus_eins`), und zwar genau dann einen Monat früher,
-  wenn der Antrag nicht vor dem Beginn der Karenz gestellt wurde (`auszahlung_gdw_vorschuss_plus_eins`).
+  wenn die Karenz nicht in einem späteren Monat als der Antrag beginnt (`auszahlung_gdw_vorschuss_plus_eins`).
 * **§ 18a, Vorschuss:** Zusammen mit Zuerkanntem und anrechenbaren Leistungen deckt der Mindestvorschuss im Modell (Lesart Abzug) immer den Betrag, den das Gesetz nennt (Stufe 4 bei zuerkannter Stufe 3 bis 7,
   sonst Stufe 3; `mindestvorschuss_deckt`), ist null genau dann, wenn schon das Zuerkannte und Anrechenbare ihn deckt (`mindestvorschuss_gdw_null`), und steigt nie, wenn mehr zuerkannt oder angerechnet
-  wird (`mindestvorschuss_anti_zuerkannt`, `mindestvorschuss_anti_anrechenbar`). Mit den Beträgen 2026 und der Lesart des Ausgangsmoduls (Abzug des Zuerkannten) gibt es bei zuerkannter Stufe 4 bis 7 nie einen Vorschuss, gleich welche
-  anrechenbare Leistung (`mindestvorschuss_2026_ab_stufe_4`), und bei Stufe 3 höchstens den Unterschied zur Stufe 4 (`mindestvorschuss_2026_stufe_3`). Der Rest nach dem Vorschuss
-  (`restNachVorschuss`): Rest und Vorschuss ergeben mindestens das Gebührende, bei nicht überzahltem Vorschuss genau (`rest_nach_vorschuss_gdw`).
+  wird (`mindestvorschuss_anti_zuerkannt`, `mindestvorschuss_anti_anrechenbar`). Mit den Beträgen 2026 und der Lesart des Ausgangsmoduls (Abzug des Zuerkannten) gibt es bei zuerkannter Stufe 4 bis 7 einen **Mindest**vorschuss von null, gleich welche
+  anrechenbare Leistung (`mindestvorschuss_2026_ab_stufe_4`), und bei Stufe 3 einen Mindestvorschuss von höchstens dem Unterschied zur Stufe 4 (`mindestvorschuss_2026_stufe_3`); über einen höheren Vorschuss (§ 18a Abs 3: ‚mindestens‘) sagt das Modell nichts. Der Rest nach dem Vorschuss
+  (`restNachVorschuss`): Rest und Vorschuss ergeben mindestens das Gebührende, bei nicht überzahltem Vorschuss genau (`rest_nach_vorschuss_le`, `rest_nach_vorschuss_gdw`).
 * **§ 19, Rangordnung beim Tod, für jede Personenliste:** Wer allein überwiegend ohne Entgelt gepflegt hat (natürliche Person, Z 1) und rechtzeitig beantragt, ist allein berechtigt, gleich welche
-  anderen Personen mit oder ohne Antrag in der Liste stehen (`berechtigte_z1_vorrang`). Ein rechtzeitiger Antrag eines Rangberechtigten führt immer zu Personen, nie zu Nachlass oder
+  anderen Personen mit oder ohne Antrag in der Liste stehen (`berechtigte_z1_vorrang`; ohne den Vorrang der Personen in Familienhospizkarenz nach § 18a Abs 5, der nicht modelliert ist). Ein rechtzeitiger Antrag eines Rangberechtigten führt immer zu Personen, nie zu Nachlass oder
   `offen` (`berechtigte_antrag_im_rang`); `offen` gibt es nur, wenn kein Rangberechtigter beantragt hat (`berechtigte_offen_ohne_rangantrag`); ohne jeden Antrag fällt immer der Nachlass an
   (`berechtigte_nachlass_ohne_antrag`). Die berechtigten Personen stehen in der Liste, haben beantragt und gehören zur Rangordnung, und es sind nie null Personen
   (`berechtigte_personen_gehoeren_zur_liste`, `berechtigte_personen_nicht_leer`).
 
 Alle Sätze sind Aussagen über das Modell (Rechnung in Cent, Monatszähler, Tageszahlen); die Lesarten des Ausgangsmoduls (Abzug des Zuerkannten beim Vorschuss, Fristbeginn bei § 16 Abs 4,
-Obergrenze der Anrechnung) bleiben dort ausgewiesen. Sätze, die nur eine Definition umschreiben, sind als **ausgewiesen** bezeichnet (`auszahlungNachParagraph18a_gdw`, `auszahlungsart_gdw_uebrige`).
+Obergrenze der Anrechnung) bleiben dort ausgewiesen. Sätze, die nur eine Definition umschreiben, sind **ausgewiesen**: `uebergang14a_*`, `uebergangSchadenersatz_*`, `angerechneterErsatz_le`, `auszahlungAbMonat_ge_*`, `vorschussAbMonat_ge`,
+`mindestvorschuss_eq`, `_deckt`, `_gdw_null`, `_anti_*`, `rest_nach_vorschuss_*`, `auszahlungNachParagraph18a_gdw` und `auszahlungsart_gdw_uebrige`.
 
 ## Rechtsprechung
 
@@ -49,9 +50,9 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung festgestellt.
 
 ## Befunde
 
-* **Der Übergang kann nie mehr nehmen, als nachzuzahlen ist** (`uebergang14a_le_nachzuzahlen`, `uebergang14a_laesst_dem_bezieher` ist ausgewiesen: Folgerung im Modell, § 14a sagt nichts über den Rest der Nachzahlung). Annahme: Die Geltendmachung ist eine Tatsache
+* **Der Übergang kann nie mehr nehmen, als nachzuzahlen ist** (ausgewiesen: `uebergang14a_le_nachzuzahlen`, `uebergang14a_laesst_dem_bezieher` ist ausgewiesen: Folgerung im Modell, § 14a sagt nichts über den Rest der Nachzahlung). Annahme: Die Geltendmachung ist eine Tatsache
   (Parameter), der Entscheidungsträger macht den Übergang geltend; die Rechtzeitigkeit prüft `geltendmachungRechtzeitig`.
-* **Im Modell (Lesart Abzug des Zuerkannten) kommt bei Stufe 4 und höher kein Vorschuss nach § 18a vor** (`mindestvorschuss_2026_ab_stufe_4`): Unter der Lesart des Ausgangsmoduls (das zuerkannte Pflegegeld wird vom Mindestbetrag abgezogen) ist der Mindestvorschuss dann null, weil das
+* **Im Modell (Lesart Abzug des Zuerkannten) ist der Mindestvorschuss nach § 18a bei Stufe 4 und höher null** (`mindestvorschuss_2026_ab_stufe_4`): Unter der Lesart des Ausgangsmoduls (das zuerkannte Pflegegeld wird vom Mindestbetrag abgezogen) ist der Mindestvorschuss dann null, weil das
   zuerkannte Pflegegeld den Betrag der Stufe 4 schon erreicht. Damit läuft der Halbsatz „Vorschüsse mindestens in Höhe des Pflegegeldes der Stufe 4“ (§ 18a Abs 3) für Stufe 4 bis 7 leer; das ist ein Hinweis, dass die Lesart fraglich ist (Vorschuss als Erhöhung statt Aufstockung bis zum Mindestbetrag). Die Gegenlesart ist hier nicht modelliert; das Gesetz entscheidet nicht. Das gilt für die Beträge 2026; für andere Jahre verlangt der Satz `mindestvorschuss_gdw_null` die Prüfung `Betrag ≤ Zuerkanntes + Anrechenbares`.
 * **Die Lücke zwischen Vorschuss und Auszahlung ist höchstens ein Monat** (`vorschuss_le_auszahlung`, `auszahlung_le_vorschuss_plus_eins`): Beginnt die Karenz nicht nach dem Antragsmonat (`auszahlung_gdw_vorschuss_plus_eins`), bekommt der Antragsmonat nur den Vorschuss, nicht die geänderte Auszahlung; beginnt sie später, beide erst ab Karenzbeginn.
 * **Ein Antrag in der Rangordnung schließt `offen` und Nachlass aus** (`berechtigte_antrag_im_rang`). `offen` heißt im Modell, dass nur nachrangige Personen beantragt haben; dort schweigt § 19 (Ausgangsmodul, Annahmen), und der Satz zeigt, dass diese Lücke nie entsteht, sobald ein
@@ -237,7 +238,7 @@ theorem vorschuss_le_auszahlung (a b : Nat) : vorschussAbMonat a b ≤ auszahlun
 theorem auszahlung_le_vorschuss_plus_eins (a b : Nat) : auszahlungAbMonat a b ≤ vorschussAbMonat a b + 1 := by
   unfold vorschussAbMonat auszahlungAbMonat; omega
 
-/-- Einen Monat früher beginnt der Vorschuss genau dann, wenn der Antrag nicht vor dem Beginn der Karenz gestellt wurde. -/
+/-- Einen Monat früher beginnt der Vorschuss genau dann, wenn die Karenz nicht in einem späteren Monat als der Antrag beginnt. -/
 theorem auszahlung_gdw_vorschuss_plus_eins (a b : Nat) : auszahlungAbMonat a b = vorschussAbMonat a b + 1 ↔ b ≤ a := by
   unfold vorschussAbMonat auszahlungAbMonat; omega
 
@@ -393,5 +394,50 @@ example :
     berechtigte [person 1 true true false true false, person 2 true false false true true] = .offen ∧
     berechtigte [person 1 true true false true false, person 2 true false true true false] = .nachlass := by
   decide
+
+/-! ## Anwendungen der allgemeinen Sätze auf Daten -/
+
+example := uebergang14a_le_minderung true 9000 8000
+example := uebergang14a_le_nachzuzahlen true 9000 8000
+example := uebergang14a_ohne_geltendmachung 9000 8000
+example := (uebergang14a_gdw_null true 0 8000).2 (Or.inr (Or.inl rfl))
+example := uebergang14a_mono true (m := 5000) (m' := 9000) (n := 4000) (n' := 8000) (by decide) (by decide)
+example := uebergang14a_laesst_dem_bezieher true 9000 8000
+example := uebergangSchadenersatz_le_ersatz 20000 59260
+example := uebergangSchadenersatz_le_pflegegeld 100000 59260
+example := uebergangSchadenersatz_mono (e := 20000) (e' := 100000) (p := 19000) (p' := 59260) (by decide) (by decide)
+example := uebergangSchadenersatz_bei_erhoehung 100000 59260 88850
+example := angerechneterErsatz_le 70000 59260
+example := (rest_gdw_null 70000 59260).2 (by decide)
+example := rest_anti (e := 10000) (e' := 70000) 59260 (by decide)
+example := rest_le_pflegegeld 10000 100000 59260
+example := geltendmachungEnde_ge kalender2026 (tagNr 2026 12 2) _ rfl
+example := rechtzeitig_binnen_28_tagen kalender2026 (tagNr 2026 12 2) (tagNr 2026 12 2 + 20) (Nat.add_le_add_left (by decide) _)
+example := rechtzeitig_anti kalender2026 (tagNr 2026 12 2) (a := tagNr 2026 12 2) (a' := tagNr 2026 12 2 + 28) (Nat.le_add_right _ _) (rechtzeitig_binnen_28_tagen _ _ _ (Nat.le_refl _))
+example := rechtzeitig_asvg_offen kalender2026 (tagNr 2026 12 2) (tagNr 2026 12 2)
+example := antragEnde_ge kalender2026 ⟨2025, 11, 14⟩ _ rfl
+example := auszahlungAbMonat_ge_antrag 3 5
+example := auszahlungAbMonat_ge_beginn 3 5
+example := vorschussAbMonat_ge 3 5
+example := vorschuss_le_auszahlung 3 5
+example := auszahlung_le_vorschuss_plus_eins 3 5
+example := (auszahlung_gdw_vorschuss_plus_eins 3 2).2 (by decide)
+example := mindestvorschuss_eq betraege2026 .s3 29000 0
+example := mindestvorschuss_deckt betraege2026 .s3 29000 0
+example := mindestvorschuss_gdw_null betraege2026 .s3 29000 0
+example := mindestvorschuss_anti_zuerkannt betraege2026 .s3 (z := 1000) (z' := 2000) 0 (by decide)
+example := mindestvorschuss_anti_anrechenbar betraege2026 .s3 1000 (a := 0) (a' := 500) (by decide)
+example := mindestvorschuss_2026_ab_stufe_4 .s5 (by decide) 5000
+example := mindestvorschuss_2026_stufe_3 10000
+example := rest_nach_vorschuss_le 59260 20000
+example := (rest_nach_vorschuss_gdw 59260 20000).2 (by decide)
+example := (auszahlungNachParagraph18a_gdw ⟨true, true, false⟩).2 ⟨rfl, rfl, rfl⟩
+example := (auszahlungsart_gdw_uebrige .uebrige).2 rfl
+example := berechtigte_personen_nicht_leer [person 1 true true false true true] [1] (by decide)
+example := berechtigte_personen_gehoeren_zur_liste [person 1 true true false true true] [1] (by decide) 1 (by decide)
+example := berechtigte_z1_vorrang [person 1 true true false true true, person 2 true false true true true] _ rfl rfl
+example := berechtigte_antrag_im_rang [person 1 true true false true true] ⟨person 1 true true false true true, by decide, rfl⟩
+example := berechtigte_offen_ohne_rangantrag [person 1 true true false true false, person 2 true false false true true] (by decide)
+example := berechtigte_nachlass_ohne_antrag [person 1 true true false true false] (by decide)
 
 end AustrianLawLean.BPGG.AnspruchsuebergangNachlassAllaussagen

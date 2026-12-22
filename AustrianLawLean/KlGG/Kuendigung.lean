@@ -608,8 +608,8 @@ theorem rueckstand_samstag :
   decide
 
 /-- **§ 12 Abs 2 lit a gegen § 6 Abs 2 lit d:** Dauert der Rückstand eines Generalpächters länger als drei Monate, dann bei
-    gleicher Mahnung der eines Unterpächters erst recht länger als einen Monat; die Umkehrung gilt nicht. Hier als Beispiel für den Gegensatz (der
-    Satz für jedes Datum ist nicht bewiesen). -/
+    gleicher Mahnung der eines Unterpächters erst recht länger als einen Monat; die Umkehrung gilt nicht. Hier als Beispiel für den Gegensatz (für
+    jedes Datum: `KlGG.FristenAllaussagen.generalpaechter_ja_dann_unterpaechter_ja`). -/
 theorem rueckstandsfrist_beispiele :
     generalpaechterRueckstandUeberFrist .zivilrecht beispielKalender ⟨2027, 1, 15⟩ ⟨2027, 4, 16⟩ = .ja ∧
     unterpaechterRueckstandUeberFrist .zivilrecht beispielKalender ⟨2027, 1, 15⟩ ⟨2027, 4, 16⟩ = .ja ∧

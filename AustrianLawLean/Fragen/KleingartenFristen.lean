@@ -28,9 +28,9 @@ theorem frage_rueckstand_monate :
   ⟨fun r k m s hd h2 h => generalpaechter_ja_dann_unterpaechter_ja r k m s hd h2 h, rueckstand_umkehrung_gilt_nicht⟩
 
 /-- **Frage:** Ich habe vor zwei Jahren eine überhöhte Ablöse gezahlt. Kann ich sie noch zurückfordern?
-    **Antwort:** Nein, die Frist beträgt nach § 11 Abs 5 KlGG ein Jahr. Einen überhöhten Unterpachtzins aus einer Zahlung am selben Tag
+    **Antwort:** Im Modell nein (Jahre nach § 902 ABGB, Verschiebung nach Art 5 EuFrÜb als Lesart): die Frist beträgt nach § 11 Abs 5 KlGG ein Jahr. Einen überhöhten Unterpachtzins aus einer Zahlung am selben Tag
     könnte man im Modell noch zurückfordern (drei Jahre, § 11 Abs 6 KlGG; ohne Hemmung): Leistung am 10. Mai 2027, Stichtag 10. Mai 2029. Im Modell
-    endet bei gleichem Leistungstag die Jahresfrist nie nach der Dreijahresfrist (`abloese_ja_dann_pachtzins_ja`); Ablöse und Pachtzins bleiben
+    endet bei gleichem, gültigem Leistungstag ab 2000 die Jahresfrist nie nach der Dreijahresfrist (`abloese_ja_dann_pachtzins_ja`); Ablöse und Pachtzins bleiben
     getrennte Ansprüche. -/
 theorem frage_abloese_pachtzins :
     abloeseRueckforderbar .zivilrecht KlGG.Pachtzins.beispielKalender ⟨2027, 5, 10⟩ ⟨2029, 5, 10⟩ = .nein ∧

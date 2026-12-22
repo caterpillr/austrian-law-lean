@@ -33,7 +33,7 @@ Abgefragt (17. 12. 2026, RIS): `judikatur "K-SHG 2021 §12"` beim `Vwgh` und bei
   den Übergang von eins auf zwei gilt die Lesart der Z 2). Die Aussage gilt für diese Prozentsätze, nicht für die ganze Summe mit
   minderjährigen Personen (`summe_steigt` zeigt die Summe bei gleichem Richtsatz). **Je Person weniger
   (`pro_kopf_drei_gegen_zwei`):** Nur ein Zahlenbeispiel für den Übergang von zwei auf drei Erwachsene (185 v. H. auf drei, 140 v. H. auf
-  zwei); eine allgemeine Aussage über alle Personenzahlen ist nicht bewiesen.
+  zwei); für alle Personenzahlen beweist es `KtnSHG.LebensunterhaltAllaussagen.pro_kopf_nicht_steigend`.
 * **Die Werte der Stufen sind einzeln festgelegt (`prozent_werte`):** 0, 70, 140, 185 v. H. für null bis drei Erwachsene, 0, 12, 21, 27 v. H.
   Zuschlag für null bis drei minderjährige Personen bei Alleinerziehenden.
 * **Der Wohnbedarf ist ein Viertel der Summe (`wohnbedarf_hoechstens_viertel`, `wohnbedarf_viertel`):** Die Summe nach Abs 2

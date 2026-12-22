@@ -4,15 +4,15 @@ import AustrianLawLean.KtnSHG.Lebensunterhalt
 # K-SHG 2021 § 12: Allaussagen zu Pro-Kopf-Anteil, Stufenformel und Alleinerziehenden-Zuschlag
 
 Ergänzt `AustrianLawLean.KtnSHG.Lebensunterhalt`. Dort steht der Pro-Kopf-Vergleich nur als Zahlenbeispiel
-(`pro_kopf_drei_gegen_zwei`, dort als ‚nicht bewiesen‘ vermerkt); hier gilt er für jede Personenzahl. Keine Definition des
+(`pro_kopf_drei_gegen_zwei`); hier gilt er für jede Personenzahl. Keine Definition des
 Grundmoduls wird geändert.
 
 Fassung: wie im Grundmodul, K-SHG 2021 (Gesetzesnummer 20000380), § 12 (`LKT40019897`, Fassung ab 1. Jänner 2025). Der Wortlaut der
 Z 1 bis 4 steht im Kopf des Grundmoduls. Drei Rechenwege sind Lesarten des Wortlauts: **Z 2 lit a und b** (je 70 v. H. für die ersten zwei,
 45 v. H. ab der dritten volljährigen Person; im Grundmodul als Lesart gekennzeichnet), **Z 3** (21 v. H. je minderjähriger Person; der Text sagt bei
 Z 3 nicht ‚pro‘ wie bei Z 2 lit a) und **Z 4** (die Zuschläge der Stufen lit a bis d werden für die Kinder in der Reihenfolge ihrer
-Zählung zusammengerechnet, also 12, 21, 27, 30 …; nur für alleinerziehende Personen, nie für Paare). Die Gegenlesart von Z 3 und Z 4 zeigt
-`gegenlesart_zuschlag_nur_letzte_stufe`. Dass der Anteil ‚je Person‘ der Prozentsatz geteilt durch die Zahl der volljährigen
+Zählung zusammengerechnet, also 12, 21, 27, 30 …; nur für alleinerziehende Personen, nie für Paare). Die Gegenlesart von Z 3 und Z 4 zeigt ein `example`
+bei `alleinerziehend_gegen_paar` (Gegenlesart zu Z 3 wird nicht gezeigt). Dass der Anteil ‚je Person‘ der Prozentsatz geteilt durch die Zahl der volljährigen
 leistungsberechtigten Personen ist, folgt aus § 12 Abs 4 Satz 1 (gleichmäßige Aufteilung der Summe nach Abs 2 Z 2; hier nur auf die Zahl der
 Erwachsenen bezogen, ohne die Frage, wer ‚leistungsberechtigt‘ ist). Die Deckelung nach § 13 Abs 1 (175 v. H. des Richtsatzes je
 Haushaltsgemeinschaft für die volljährigen Personen) ist nicht modelliert; bei drei und mehr Erwachsenen (185 v. H. und mehr) greift sie.
@@ -28,7 +28,7 @@ Keine; das Grundmodul nennt die Abfrage vom 17. 12. 2026 (0 Treffer beim Vwgh un
   (gleich; der Übergang von der alleinstehenden Person der Z 1 mit 100 v. H. zum Paar gehört nicht dazu), ab zwei Personen sinkt er streng (zwei auf drei: 70 auf 61,7 v. H.). Gilt für die Prozentstufen der Z 2 nach der Lesart
   des Grundmoduls, ohne minderjährige Personen und ohne Rundung. Die Ungleichung ist ganzzahlig über Kreuzmultiplikation ausgedrückt. Ohne Deckelung nach § 13: ab drei Erwachsenen (185 v. H.) liegt die Summe über der Grenze von 175 v. H.
 * **Hilfssatz (ausgewiesen, nur Entfaltung der Definition; `haushalt_ab_zwei`):** Ab zwei volljährigen Personen sind es `45 · n + 50` v. H.
-* **Zuwachs je Kind bei Alleinerziehenden (`alleinerziehend_zuwachs`, `zuwachs_grenzen`):** Jedes weitere Kind erhöht den Prozentsatz um
+* **Zuwachs je Kind bei Alleinerziehenden (ausgewiesen als Entfaltung: `alleinerziehend_zuwachs`, `zuwachs_grenzen`):** Jedes weitere Kind erhöht den Prozentsatz um
   21 v. H. (Z 3) plus die Stufe der Z 4 (12, 9, 6, danach 3 v. H.), also um 33, 30, 27, danach 24 v. H.; der Zuwachs liegt immer zwischen
   24 und 33 v. H. und steigt nie, wenn ein Kind dazukommt (`zuwachs_nicht_steigend`; er sinkt von 33 auf 30, 27, 24 und bleibt dann gleich).
 * **Folge der Lesart, kein Wortlaut (`alleinerziehend_gegen_paar`):** Eine alleinerziehende Person mit `k` Kindern erhält höchstens so
@@ -36,8 +36,8 @@ Keine; das Grundmodul nennt die Abfrage vom 17. 12. 2026 (0 Treffer beim Vwgh un
   Prozentsatz der Alleinerziehenden darüber (Zuschlag 42 v. H. gegen den Unterschied von 40 v. H. zwischen 140 und 100). Das Gesetz vergleicht beide
   Haushaltstypen nicht (die Zuschläge der Z 4 gibt es nur für Alleinerziehende, nicht für Paare); der Satz zeigt nur, wo die Rechenwege der Z 1 bis 4 sich im Modell kreuzen. Nicht modelliert: Deckelung nach § 13.
 * **Rundung (`summe_abgerundet`, `summe_zerlegung`):** Die Summe in Cent ist abgerundet und weicht um weniger als einen Cent vom exakten
-  Wert ab. Setzt man die Summe aus Teilsummen zusammen (Erwachsene, Kinder), ist das Ergebnis höchstens um einen Cent kleiner als die Summe
-  der Gesamtrechnung. Das Gesetz sagt nichts zur Rundung; für Richtsätze in vollen Euro geht die Rechnung ohne Rest auf
+  Wert ab. Setzt man die Summe aus Teilsummen zusammen (Erwachsene, Kinder), ist das Ergebnis aus zwei Teilsummen höchstens um einen Cent
+  kleiner als die Summe der Gesamtrechnung (ausgewiesen: Rechenregel der Abrundung). Das Gesetz sagt nichts zur Rundung; für Richtsätze in vollen Euro geht die Rechnung ohne Rest auf
   (`summe_voller_euro`), und Teilsummen ergeben dann genau die Gesamtsumme (`summe_zerlegung_voller_euro`). Lesart: Rundung nach unten.
 
 ## Nicht modelliert
@@ -175,5 +175,19 @@ theorem summe_zerlegung_voller_euro (r a b : Nat) (h : r % 100 = 0) :
 
 /-- Beispiel zu `summe_voller_euro`: 1 000 Euro Richtsatz (100 000 Cent) und 185 v. H. sind 185 000 Cent. -/
 example : summe 100000 185 = 1000 * 185 := by decide
+
+/-! ## Anwendungen der allgemeinen Sätze auf Daten -/
+
+example := haushalt_ab_zwei 4 (by decide)
+example := pro_kopf_nicht_steigend 5 (by decide)
+example := pro_kopf_ab_zwei_streng 2 (by decide)
+example := alleinerziehend_zuwachs 3
+example := zuwachs_grenzen 3
+example := zuwachs_nicht_steigend 2
+example := (alleinerziehend_gegen_paar 7).2 (by decide)
+example := summe_abgerundet 101 50
+example := summe_zerlegung 101 50 50
+example := summe_voller_euro 100000 185 (by decide)
+example := summe_zerlegung_voller_euro 100000 140 45 (by decide)
 
 end AustrianLawLean.KtnSHG.LebensunterhaltAllaussagen
