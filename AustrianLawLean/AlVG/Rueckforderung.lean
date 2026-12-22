@@ -48,7 +48,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Normen „AlVG §24“ und „AlVG §25“ (der Vorschlag des Vorbereitungswerkzeugs fand nichts und wurde ersetzt): § 24 (0 Treffer, das heißt nur: unter dieser Norm ist im RIS nichts verzeichnet), § 25 (4 Treffer). Nicht abgefragt: VwGH und VfGH (zu § 25 wäre die VwGH-Rechtsprechung die wichtigere Quelle).
+Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Normen „AlVG §24“ und „AlVG §25“ (der Vorschlag des Vorbereitungswerkzeugs fand nichts und wurde ersetzt): § 24 (0 Treffer, das heißt nur: unter dieser Norm ist im RIS nichts verzeichnet), § 25 (4 Treffer). VwGH-Abfrage zu „AlVG §25“ am 22. Dezember 2026, nur für das Verschulden der Tatbestände des Abs 1 Satz 1 ausgewertet (die übrigen Treffer nicht); VfGH nicht abgefragt.
 * **RS0050739** (`ECLI:AT:OGH0002:1990:RS0050739`, 10ObS329/90; 10ObS333/90; 10ObS68/99v; 10ObS90/11z; 2011-11-08), zu § 25 Abs 1: »Der dritte Rückforderungstatbestand des § 25 Abs 1 ALVG ist nur dann erfüllt, wenn dem Leistungsempfänger bei einer ihm nach den Umständen des Einzelfalls zumutbaren Aufmerksamkeit auffallen mußte, daß die Leistung nicht oder nicht in dieser Höhe gebührte, wobei weder der Grad der pflichtgemäßen Aufmerksamkeit überspannt (arg […]) noch - ganz allgemein - überdurchschnittliche geistige Fähigkeiten verlangt werden dürfen (arg […]). (Hier: Rückzahlungspflicht nach dem SUG verneint).« Das Modell führt das Erkennenmüssen als Wertung (`Rueckforderung.Tatbestaende.erkennenMusste`), die nur bei feststehendem Anderen offen bleiben darf.
 * **RS0075208** (`ECLI:AT:OGH0002:1995:RS0075208`, 8ObA233/95; 10ObS70/99p; 1999-05-04), zu § 25 Abs 1: »Kommt es mangels Verständigung nicht zur Legalzession, besteht gemäß § 25 Abs 1 ALVG eine Rückzahlungspflicht des Arbeitslosengeldempfängers.« Die Verständigung des Arbeitgebers ist im Modul `AlVG.Ruhen` Voraussetzung des Übergangs; die Rückzahlungspflicht ist eine Folge von Abs 1 (kein eigenes Merkmal).
 * **RS0045570** (`ECLI:AT:OGH0002:1993:RS0045570`, 9ObA155/93 (9ObA156/93); 1993-09-08), zu § 25: »Für den öffentlich - rechtlichen Anspruch auf Rückerstattung des zu Unrecht empfangenen Arbeitslosengeldes ist der Rechtsweg nicht zulässig.« Zuständigkeitsfrage des Rechtswegs; nicht modelliert (gelesen).
@@ -56,8 +56,18 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Normen „Al
 
 ## Spannungen
 
+### Unwahre Angaben und Verschweigung verlangen zumindest bedingten Vorsatz
+**Art:** Ergänzung
+
+**Wortlaut:** § 25 Abs 1 Satz 1 AlVG: „wenn er den Bezug durch unwahre Angaben oder durch Verschweigung maßgebender Tatsachen herbeigeführt hat“ (`NOR40280222`)
+
+**Rechtsprechung:** VwGH 20. 8. 2025, Ra 2025/08/0044 (Stammrechtssatz wie VwGH 19. 5. 2022, Ra 2020/08/0177), ECLI:AT:VWGH:2025:RA2025080044.L01: »die ersten beiden Tatbestände bei Vorliegen eines bedingten Vorsatzes verwirklicht werden«
+
+**Modell:** `Rueckforderung.Tatbestaende.unwahreAngaben` ist eine feststehende Tatsache des Aufrufers; `true` meint unwahre Angaben oder Verschweigung mit zumindest bedingtem Vorsatz. Das Modell prüft den Vorsatz nicht als eigenes Merkmal.
+
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * § 24 Abs 2 Satz 5 und § 25 Abs 6 Satz 4: Die Frist verlängert sich, wenn die Nachweise nicht vor Ablauf von drei Jahren vorgelegt werden (können), „bis längstens drei Monate nach dem Vorliegen der Nachweise“. Wie weit die Verlängerung im Einzelnen reicht, sagt der Text nicht; das Modell lässt den Bereich zwischen dem Ende der drei Jahre und dem Ende der drei Monate offen (`Rueckforderung.zulaessig_beispiele`).
+* § 25 Abs 3: „vorsätzlich oder aus grober Fahrlässigkeit unterlassen oder falsche Angaben gemacht“ lässt nach dem Satzbau offen, ob das Verschulden auch für die falschen Angaben verlangt ist. Das Modell trennt beide Eingaben: unterlassene Anzeige ohne Verschulden ist `nein`, falsche Angaben ohne Vorsatz und ohne grobe Fahrlässigkeit sind `offen` (`Rueckforderung.dritte_beispiele`).
 * § 24 Abs 1 Satz 3 und 4: Das Begehren und die Vier-Wochen-Frist zur Bescheiderlassung sind Verfahrensfristen. Das Modell wendet § 33 Abs 2 AVG an (fällt das Fristende auf einen Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember, endet die Frist am nächsten Werktag), weil das AlVG nichts Abweichendes bestimmt und § 24 Abs 1 von einem Bescheid im Verfahren der Behörde spricht (`Rueckforderung.begehren_beispiele`, `Rueckforderung.ausser_kraft_beispiele`). Dass § 33 Abs 2 AVG auch für diese Frist gilt, ist eine Annahme aus dem Zusammenhang, kein Rechtssatz.
 * § 24 Abs 2 Satz 3 bis 5 und § 25 Abs 6: Die Dreijahresfristen und die Dreimonatsfrist nach dem Vorliegen der Nachweise sind Fristen, vor deren Ablauf die Behörde handeln muss. Ob ein Ende an einem Samstag, Sonntag oder Feiertag auf den nächsten Werktag rückt (§ 33 Abs 2 AVG), sagt der Text nicht, und Rechtsprechung dazu ist nicht abgefragt. Das Modell rechnet beide Lesarten: bis zum rechnerischen Ende ist die Maßnahme zulässig, am Tag des verschobenen Endes und davor offen, danach nicht mehr (`Rueckforderung.zulaessig_beispiele`, `Rueckforderung.zurueck_beispiele`).
 * § 24 Abs 2 Satz 3: „nach Ablauf von drei Jahren nach dem jeweiligen Anspruchs- oder Leistungszeitraum“: Das Modell lässt die Frist am Tag gleichen Datums drei Jahre nach dem Ende des Zeitraums enden.
@@ -77,7 +87,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Normen „Al
 
 ## Mutationstest
 
-Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den Definitionen): 90 Mutanten, 83 gültig, 83 getötet, 0 überlebt, 7 ungültig (Fehler in einer Definition). Sätze ohne brechenden Mutanten: keine. Definitionen ohne Killer: keine. Definitionen ohne gültigen Mutanten: sonderbeitragsGrundlage; gezielt von Hand mutiert (Anspruchslohn statt Kollektivvertragslohn, null statt Anspruchslohn): beide getötet.
+Geprüft am 22. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den Definitionen): 94 Mutanten, 87 gültig, 87 getötet, 0 überlebt, 7 ungültig (Fehler in einer Definition). Sätze ohne brechenden Mutanten: keine. Definitionen ohne Killer: keine. Definitionen ohne gültigen Mutanten: sonderbeitragsGrundlage; gezielt von Hand mutiert (Anspruchslohn statt Kollektivvertragslohn, null statt Anspruchslohn): beide getötet.
 
 ## Nicht modelliert
 
@@ -184,7 +194,7 @@ def nichtLaengerAlsDreiJahreZurueck (tag zeitpunkt : Datum) : Wertung :=
 
 /-- Die Tatbestände des Abs 1, die zur Rückforderung führen. -/
 structure Tatbestaende where
-  /-- Satz 1: Der Bezug wurde durch unwahre Angaben oder Verschweigung maßgebender Tatsachen herbeigeführt. -/
+  /-- Satz 1: Der Bezug wurde durch unwahre Angaben oder Verschweigung maßgebender Tatsachen herbeigeführt. Nach VwGH Ra 2025/08/0044 setzt das zumindest bedingten Vorsatz voraus (siehe ‚Spannungen‘); `true` meint diese Tatsache samt Vorsatz. -/
   unwahreAngaben : Bool
   /-- Satz 1: Der Empfänger musste erkennen, dass die Leistung nicht oder nicht in dieser Höhe gebührte (Wertung; RS0050739). -/
   erkennenMusste : Wertung
@@ -238,10 +248,15 @@ def sonderbeitragsGrundlage (kollektivvertragslohn : Option Nat) (anspruchslohn 
   | none => anspruchslohn
 
 /-- Abs 3: Eine dritte Person kann zum Ersatz verpflichtet werden, wenn sie eine ihr obliegende Anzeige vorsätzlich oder aus grober Fahrlässigkeit unterlassen oder falsche
-    Angaben gemacht und dadurch einen unberechtigten Bezug verursacht hat. Das Ergebnis ist die Möglichkeit (der Text sagt „kann“).
+    Angaben gemacht und dadurch einen unberechtigten Bezug verursacht hat. Das Ergebnis ist die Möglichkeit (der Text sagt „kann“). Ohne verursachten Bezug `nein`; bei Vorsatz oder grober
+    Fahrlässigkeit `ja`, wenn die Anzeige unterlassen oder eine falsche Angabe gemacht wurde. Ohne Verschulden ist die unterlassene Anzeige `nein`; falsche Angaben sind `offen`, weil der
+    Satzbau nicht sagt, ob das Verschulden auch für sie verlangt ist. `vorsatz` und `grobeFahrlaessigkeit` betreffen die jeweilige Handlung.
     @key art2p25/abs3 -/
-def drittePersonErsatzMoeglich (anzeigeUnterlassenOderFalsch vorsatz grobeFahrlaessigkeit bezugVerursacht : Bool) : Bool :=
-  anzeigeUnterlassenOderFalsch && (vorsatz || grobeFahrlaessigkeit) && bezugVerursacht
+def drittePersonErsatzMoeglich (anzeigeUnterlassen falscheAngaben vorsatz grobeFahrlaessigkeit bezugVerursacht : Bool) : Wertung :=
+  if !bezugVerursacht then .nein
+  else if vorsatz || grobeFahrlaessigkeit then Wertung.ofBool (anzeigeUnterlassen || falscheAngaben)
+  else if falscheAngaben then .offen
+  else .nein
 
 /-- Abs 4 Satz 1 und Abs 7 Satz 1: Rückforderungen können auf zu erbringende Leistungen aufgerechnet werden, wenn dem Leistungsbezieher die Hälfte des
     Leistungsbezuges freibleibt; das gilt auch für unberechtigt bezogene Beihilfen. Der höchstens aufrechenbare Betrag (Cent).
@@ -349,11 +364,14 @@ theorem sonderbeitrag_beispiele :
     sonderbeitragsHoehe true false 3 3 = some 12 ∧ sonderbeitragsHoehe true true 3 3 = none ∧ sonderbeitragsHoehe false false 3 3 = none ∧
     sonderbeitragsGrundlage (some 2000) 1800 = 2000 ∧ sonderbeitragsGrundlage none 1800 = 1800 := by decide
 
-/-- Befund: Die dritte Person: Anzeige unterlassen oder falsch, Vorsatz oder grobe Fahrlässigkeit, Bezug verursacht. -/
+/-- Befund: Die dritte Person: Anzeige unterlassen oder falsche Angaben, Verschulden, Bezug verursacht; falsche Angaben ohne Verschulden bleiben offen. -/
 theorem dritte_beispiele :
-    drittePersonErsatzMoeglich true true false true = true ∧ drittePersonErsatzMoeglich true false true true = true ∧
-    drittePersonErsatzMoeglich true false false true = false ∧ drittePersonErsatzMoeglich false true true true = false ∧
-    drittePersonErsatzMoeglich true true true false = false := by decide
+    drittePersonErsatzMoeglich true false true false true = .ja ∧ drittePersonErsatzMoeglich true false false true true = .ja ∧
+    drittePersonErsatzMoeglich false true true false true = .ja ∧ drittePersonErsatzMoeglich false true false true true = .ja ∧
+    drittePersonErsatzMoeglich true false false false true = .nein ∧ drittePersonErsatzMoeglich false true false false true = .offen ∧
+    drittePersonErsatzMoeglich true true false false true = .offen ∧ drittePersonErsatzMoeglich false false true true true = .nein ∧
+    drittePersonErsatzMoeglich false false false false true = .nein ∧ drittePersonErsatzMoeglich true true true true false = .nein ∧
+    drittePersonErsatzMoeglich false true false false false = .nein := by decide
 
 /-- Befund: Aufrechenbar ist höchstens die Hälfte der Leistung; der Rest bleibt frei. -/
 theorem aufrechnung_beispiele :

@@ -63,8 +63,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Normen „Al
 * § 23 Abs 1: „kann ... gewährt werden“ ist Ermessen; das Modell gibt nur die Möglichkeit als Wertung zurück (`Pensionsleistungen.vorschuss_moeglich_beispiele`).
 * § 23 Abs 5 Satz 2: „entsprechend zu vermindern“: Das Modell vermindert auf die zu erwartende Leistung, wenn sie niedriger ist (`Pensionsleistungen.hoehe_beispiele`).
 * § 23 Abs 5 Satz 3: Die 14-Tage-Frist für den Antrag ist eine Frist für eine Handlung der Partei. Ob § 33 Abs 2 AVG (Verfahrensfrist) oder Art 5 EuFrÜb (materiellrechtliche Frist) gilt, sagt das AlVG nicht; nach VwGH 95/18/0786 hängt es davon ab, ob die Frist verfahrens- oder materiellrechtlich ist (nur aus der Anmerkung in `Grundlagen.Fristende` übernommen, die Entscheidung selbst nicht gelesen). Das Modell rechnet beide Regeln und gibt `offen`, wo sie auseinandergehen (24. Dezember, Karfreitag); bei einem Ende an einem Samstag, Sonntag oder Feiertag rücken beide auf den nächsten Werktag (`Pensionsleistungen.rueckwirkend_beispiele`).
-* § 23 Abs 7: Der festgelegte Prozentsatz (§ 42 Abs 1 und 5) liegt außerhalb dieses Pakets und ist Eingabe; eine Rundung nennt der Text nicht, das Ergebnis ist ein Bruch (`Pensionsleistungen.erstattung_beispiele`).
-* § 23 Abs 6: „in der Höhe der von der regionalen Geschäftsstelle gewährten Leistung, mit Ausnahme der Krankenversicherungsbeiträge“: Das Modell zieht die Krankenversicherungsbeiträge von der gewährten Leistung ab (`Pensionsleistungen.uebergang_beispiele`).
+* § 23 Abs 7: Der festgelegte Prozentsatz (§ 42 Abs 1 und 5) liegt außerhalb dieses Pakets und ist Eingabe in Hundertstel Prozent (765 = 7,65 vH); eine Rundung nennt der Text nicht, das Ergebnis ist ein Bruch (`Pensionsleistungen.erstattung_beispiele`).
+* § 23 Abs 6: „in der Höhe der von der regionalen Geschäftsstelle gewährten Leistung, mit Ausnahme der Krankenversicherungsbeiträge“: **Lesart:** Die Eingabe `gewaehrtEinschliesslichBeitraege` ist das Gewährte einschließlich der Krankenversicherungsbeiträge, die das Modell davon abzieht; wer die ausbezahlte Leistung ohne Beiträge eingibt, gibt die Beiträge mit null ein (`Pensionsleistungen.uebergang_beispiele`).
 
 ## Befunde
 
@@ -78,7 +78,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Normen „Al
 
 ## Mutationstest
 
-Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den Definitionen): 75 Mutanten, 74 gültig, 73 getötet, 1 überlebt, 1 ungültig (Fehler in einer Definition). Sätze ohne brechenden Mutanten: keine. Definitionen ohne Killer: keine. Überlebender (1), gleichwertig: vertauschte Argumente einer Kleene-Disjunktion in beendigungBegruenstigt. Die Kleene-Verknüpfungen der Wertungen sind nach ihrer Tabelle (Grundlagen/Wertung.lean) in beiden Argumenten vertauschbar.
+Geprüft am 16. Dezember 2026 und erneut am 22. Dezember 2026 (Sätze in Hundertstel Prozent, umbenannte Eingaben; gleiche Zahlen) mit tools/mutiere.py (feste Mutationsarten in den Definitionen): 75 Mutanten, 74 gültig, 73 getötet, 1 überlebt, 1 ungültig (Fehler in einer Definition). Sätze ohne brechenden Mutanten: keine. Definitionen ohne Killer: keine. Überlebender (1), gleichwertig: vertauschte Argumente einer Kleene-Disjunktion in beendigungBegruenstigt. Die Kleene-Verknüpfungen der Wertungen sind nach ihrer Tabelle (Grundlagen/Wertung.lean) in beiden Argumenten vertauschbar.
 
 ## Nicht modelliert
 
@@ -216,17 +216,18 @@ def rueckwirkendAbStichtag (bestaetigung antrag : Datum) : Wertung :=
   rechtzeitigAvgOderArt5 (Datum.plusTage bestaetigung 14) antrag
 
 /-- Abs 6: Der Anspruch auf die Leistung des Sozialversicherungsträgers geht für denselben Zeitraum in der Höhe der gewährten Leistung (ohne Krankenversicherungs-
-    beiträge) auf den Bund über, sobald der Übergang geltend gemacht wird, aber nur bis zur Höhe der nachzuzahlenden Beträge (Legalzession).
+    beiträge) auf den Bund über, sobald der Übergang geltend gemacht wird, aber nur bis zur Höhe der nachzuzahlenden Beträge (Legalzession). `gewaehrtEinschliesslichBeitraege`
+    ist das Gewährte einschließlich der Krankenversicherungsbeiträge (Lesart der Eingabe); die Beiträge werden davon abgezogen.
     @key art2p23/abs6/satz1, art2p23/abs6/satz2, art2p22/abs2/satz3 -/
-def uebergang (geltendGemacht : Bool) (gewaehrt krankenversicherungsbeitraege nachzuzahlen : Nat) : Nat :=
-  if geltendGemacht then min (gewaehrt - krankenversicherungsbeitraege) nachzuzahlen else 0
+def uebergang (geltendGemacht : Bool) (gewaehrtEinschliesslichBeitraege krankenversicherungsbeitraege nachzuzahlen : Nat) : Nat :=
+  if geltendGemacht then min (gewaehrtEinschliesslichBeitraege - krankenversicherungsbeitraege) nachzuzahlen else 0
 
 /-- Abs 7: Die Träger der Krankenversicherung erstatten die aus der Arbeitslosenversicherung geleisteten Krankenversicherungsbeiträge mit dem festgelegten
     Prozentsatz von den Beträgen, die die Pensionsversicherungsträger nach Abs 6 rückerstattet haben. Das Ergebnis ist ein Bruch (Zähler, Nenner), weil der Text
-    keine Rundung nennt; Beträge sind Cent und der Satz ein Prozentsatz.
+    keine Rundung nennt; Beträge sind Cent und der Satz steht in Hundertstel Prozent (765 = 7,65 vH).
     @key art2p23/abs7 -/
-def erstattungKrankenversicherung (rueckerstattet satzProzent : Nat) : Nat × Nat :=
-  (rueckerstattet * satzProzent, 100)
+def erstattungKrankenversicherung (rueckerstattet satzHundertstelProzent : Nat) : Nat × Nat :=
+  (rueckerstattet * satzHundertstelProzent, 10000)
 
 /-- Abs 8: Wird die Leistung nicht zuerkannt, gilt der Vorschuss als Arbeitslosengeld oder Notstandshilfe.
     @key art2p23/abs8 -/
@@ -340,8 +341,8 @@ theorem rueckwirkend_beispiele :
 
 /-- Befund: Die Erstattung ist der Prozentsatz der rückerstatteten Beträge, ohne Rundung als Bruch. -/
 theorem erstattung_beispiele :
-    erstattungKrankenversicherung 10000 7 = (70000, 100) ∧ erstattungKrankenversicherung 0 7 = (0, 100) ∧
-    erstattungKrankenversicherung 10000 0 = (0, 100) := by decide
+    erstattungKrankenversicherung 10000 765 = (7650000, 10000) ∧ erstattungKrankenversicherung 0 765 = (0, 10000) ∧
+    erstattungKrankenversicherung 10000 0 = (0, 10000) := by decide
 
 /-- Befund: Der Übergang: nur nach Geltendmachung, ohne Krankenversicherungsbeiträge, höchstens in Höhe der Nachzahlung. -/
 theorem uebergang_beispiele :
@@ -350,8 +351,9 @@ theorem uebergang_beispiele :
     uebergang true 500 5000 10000 = 0 := by decide
 
 /-- Befund: Der Übergang überschreitet weder die Nachzahlung noch die gewährte Leistung. -/
-theorem uebergang_hoechstens (g : Bool) (gewaehrt kv nachzuzahlen : Nat) :
-    uebergang g gewaehrt kv nachzuzahlen ≤ nachzuzahlen ∧ uebergang g gewaehrt kv nachzuzahlen ≤ gewaehrt := by
+theorem uebergang_hoechstens (g : Bool) (gewaehrtEinschliesslichBeitraege kv nachzuzahlen : Nat) :
+    uebergang g gewaehrtEinschliesslichBeitraege kv nachzuzahlen ≤ nachzuzahlen ∧
+    uebergang g gewaehrtEinschliesslichBeitraege kv nachzuzahlen ≤ gewaehrtEinschliesslichBeitraege := by
   unfold uebergang
   split <;> omega
 
