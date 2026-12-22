@@ -211,14 +211,6 @@ def entgeltregelnGelten : Lage → Bool
   | .sonstNachtraeglichWE => true
   | .eigentumsuebergang => true
 
-/-- Gilt der Richtwertmietzins (§§ 15a bis 16a MRG)? Z 1 lit a: nein; sonst entscheidet das Modell
-    nicht (`none`).
-
-    @key p20/abs1/z1/satz1 -/
-def richtwertMietzinsAnwendbar : Lage → Option Bool
-  | .eigentumBauvereinigung => some false
-  | _ => none
-
 /-- Mindestbefristungsdauer nach § 20 Abs 1 Z 1 lit c in Monaten: „drei Jahre“ (Wortlaut des WGG). -/
 def mindestbefristungMonate : Nat := 36
 
@@ -378,6 +370,16 @@ def mrgGeltung (lage : Lage) (ausnahme : Option Ausnahme) (b : MrgBestimmung) : 
       if b = .p12bis14 ∧ ausnahme.isSome then .giltNicht else mrgNachLitAB b
   | .wohnungseigentumBauvereinigung | .eigentumsuebergang => mrgNachLitAB b
   | _ => .offen
+
+/-- Gilt der Richtwertmietzins (§§ 15a bis 16a MRG)? Abgeleitet aus `mrgGeltung`: in den Lagen Z 1, Z 2 und Z 3 nein (lit a), in den
+    Lagen Z 2a und Z 2b nicht entschieden (`none`). Die Ausnahmen nach lit c betreffen nur die §§ 12 bis 14 MRG.
+
+    @key p20/abs1/z1/satz1 -/
+def richtwertMietzinsAnwendbar (lage : Lage) : Option Bool :=
+  match mrgGeltung lage none .p15abis16a with
+  | .gilt => some true
+  | .giltNicht => some false
+  | _ => none
 
 theorem mrg_geltung_beispiele :
     mrgGeltung .eigentumBauvereinigung none .p16b = .gilt ∧ mrgGeltung .eigentumBauvereinigung none .p17bis18b = .giltNicht ∧
@@ -539,7 +541,10 @@ theorem ersatz_nach_laufzeit (a : Nat) (art : Aufwand) (j : Nat) (h : art.jahre 
 example : entgeltregelnGelten .eigentumBauvereinigung = true ∧ entgeltregelnGelten .eigentumZugunstenMieter = false ∧
     entgeltregelnGelten .eigentumsuebergang = true ∧
     richtwertMietzinsAnwendbar .eigentumBauvereinigung = some false ∧
-    richtwertMietzinsAnwendbar .eigentumsuebergang = none := by decide
+    richtwertMietzinsAnwendbar .wohnungseigentumBauvereinigung = some false ∧
+    richtwertMietzinsAnwendbar .eigentumsuebergang = some false ∧
+    richtwertMietzinsAnwendbar .eigentumZugunstenMieter = none ∧
+    richtwertMietzinsAnwendbar .sonstNachtraeglichWE = none := by decide
 
 /-- Befristung: 24 Monate ohne Ausnahme unzulässig, 36 und 48 Monate offen (Wortlaut WGG gegen MRG), 60
     zulässig; bei Sanierung (dd) 6 Monate zulässig; im Beherbergungsbetrieb (aa) mindestens zwei
