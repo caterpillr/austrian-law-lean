@@ -76,7 +76,7 @@ Rechtssätze im Wortlaut:
 * **‚die dem Gericht … mitgeteilt hat‘ (§ 274g):** Ob der Relativsatz nur die Vollstreckungsbehörde betrifft oder auch die Abgabenbehörde und das Amt für Betrugsbekämpfung, ist Lesart (`Lesart274g`). Für die erste spricht die Einzahl ‚hat‘ und § 286a Abs 4 Satz 1, der denselben Relativsatz nur der Vollstreckungsbehörde anfügt, während § 286a Abs 3 die Abgabenbehörde ohne ihn lädt. Nach beiden Lesarten gleich, wenn die Behörde das Pfandrecht mitgeteilt hat (`verstaendigung274g_mitgeteilt`).
 * **‚Gegenständen nach § 274 Abs. 2‘ (§ 275 Abs 5 Satz 1):** Bis 2008 verwies Abs 5 auf § 274 Abs 1, der damals die Gegenstände des Versteigerungshauses nannte; heute nennt § 274 Abs 2 in Z 1 die Gegenstände für Justiz-Auktion.at und in Z 2 die für das Versteigerungshaus. Ob der Experte des Hauses auch für die Gegenstände der Z 1 bestimmt werden darf, ist Lesart (`Lesart275`); `experte275_lesarten`.
 * **‚Wohnungseinrichtungsstücke und sonstige Gegenstände minderen und allgemein bekannten Werts‘ (§ 275 Abs 5 Satz 2):** Ob Wohnungseinrichtungsstücke immer oder nur bei minderem und allgemein bekanntem Wert vom Vollstreckungsorgan zu schätzen sind, ist Lesart (`LesartWohnung275`).
-* **‚drei Tage‘ (§ 275a Abs 2):** Der Tag, an dem innegehalten wird, zählt nicht; ob ein Ende an einem Samstag, Sonntag oder Feiertag sich verschiebt, lässt der Text offen (`zeitraum275a`, offener Rahmen).
+* **‚drei Tage‘ (§ 275a Abs 2):** Der Tag, an dem innegehalten wird, zählt nicht; ob ein Ende an einem Samstag, Sonntag oder Feiertag sich verschiebt, lässt der Text offen (`zeitraum275a`; Argumente in `Fristart78`).
 
 ## Befunde
 
@@ -101,7 +101,7 @@ Das Modul `Verkaufsverwahrung274f` bildet §§ 274f, 274g, 275 und 275a EO in De
 
 ## Mutationstest
 
-Werkzeug `tools/mutiere.py` mit `-j 1`, Verzeichnis `~/scratch/mut/eo/Verkaufsverwahrung274f`: 80 Mutanten, 68 gültig, 63 getötet, 5 überlebt, 12 ungültig (Fehler in einer Definition). Alle fünf Überlebenden sind gleichwertig:
+Werkzeug `tools/mutiere.py` mit `-j 1`: 80 Mutanten, 68 gültig, 63 getötet, 5 überlebt, 12 ungültig (Fehler in einer Definition). Alle fünf Überlebenden sind gleichwertig:
 
 * `schaden274f` mit vertauschter Beschädigung und Vernichtung: `Versteigerungsort274.schritt274e` verknüpft Fehlen und Mängel mit ‚oder‘.
 * `zulaessig275` und `organ275` mit vertauschten Lesarten: `beide5b` ist symmetrisch.

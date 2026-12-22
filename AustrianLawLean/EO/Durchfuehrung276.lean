@@ -62,7 +62,7 @@ Keine: zu §§ 276 bis 277a verzeichnet das RIS keine Rechtsprechung.
 
 * **‚durch einen Versteigerer, das Vollstreckungsorgan oder durch den Leiter der Auktionshalle‘ (§ 276 Abs 1):** Wer von den dreien im Internet versteigert, regelt Abs 1 nicht; über Justiz-Auktion.at ist nach § 274 Abs 2 Schlussteil Satz 1 kein Versteigerer zu bestellen (`versteigerer276_justiz`).
 * **‚anzunehmen‘ (§ 277 Abs 2):** Der Vergleich der Beträge ist Rechnung, die Annahme Wertung; reicht der erwartete Erlös rechnerisch nicht, ist nichts anzunehmen (`vorerst277_grenze`).
-* **‚sieben Tage nicht unter- und vier Wochen nicht überschreiten‘ (§ 277 Abs 3 Z 4):** Gezählt wird vom Beginn der Versteigerung im Internet (Annahme); der Beginntag zählt nicht. Ob sich das Ende der vier Wochen an einem freien Tag verschiebt, lässt der Text offen (offener Rahmen, `bietfrist277_feiertag`).
+* **‚sieben Tage nicht unter- und vier Wochen nicht überschreiten‘ (§ 277 Abs 3 Z 4):** Gezählt wird vom Beginn der Versteigerung im Internet (Annahme); der Beginntag zählt nicht. Ob sich das Ende der vier Wochen an einem freien Tag verschiebt, lässt der Text offen (`bietfrist277_feiertag`; Argumente in `Fristart78`).
 * **‚um ein Viertel übersteigt‘ (§ 277a Satz 1):** genau oder mindestens fünf Viertel des Schätzwerts, wie in § 271 (`Verwertung269.Lesart271`).
 * **‚Solange kein Gebot abgegeben wurde‘ (§ 277a Satz 1):** kein ‚nur‘; nach dem ersten Gebot sagt Satz 1 nichts (‚nicht geregelt‘), wie `Verwertung269.sofortkauf271` nach Beginn der Versteigerung.
 
@@ -87,7 +87,7 @@ Das Modul `Durchfuehrung276` bildet §§ 276, 277 und 277a EO in Definitionen un
 
 ## Mutationstest
 
-Werkzeug `tools/mutiere.py` mit `-j 1`, Verzeichnis `~/scratch/mut/eo/Durchfuehrung276`. Erster Lauf: 72 Mutanten, 66 gültig, 58 getötet, 8 überlebt, 6 ungültig (Fehler in einer Definition). Sieben Überlebende waren echt: sechs Listenmutanten in `angaben277` (eine Ziffer fehlt oder steht doppelt) und `bietfrist277` mit ‚höchstens‘ statt ‚vor‘ dem Beginn für `none`; seither prüfen `fehlend277_beispiele` die volle Liste im Internet ohne Angaben und `bietfrist277_feiertag` ein Ende am Tag des Beginns. Nachlauf `--def angaben277 --def bietfrist277`: 25 Mutanten, 22 gültig, 22 getötet, 0 überlebt, 3 ungültig. Gleichwertig bleibt `vorerst277` mit vertauschten Nebengebühren und Kosten: `reicht277` addiert beide.
+Werkzeug `tools/mutiere.py` mit `-j 1`. Erster Lauf: 72 Mutanten, 66 gültig, 58 getötet, 8 überlebt, 6 ungültig (Fehler in einer Definition). Sieben Überlebende waren echt: sechs Listenmutanten in `angaben277` (eine Ziffer fehlt oder steht doppelt) und `bietfrist277` mit ‚höchstens‘ statt ‚vor‘ dem Beginn für `none`; seither prüfen `fehlend277_beispiele` die volle Liste im Internet ohne Angaben und `bietfrist277_feiertag` ein Ende am Tag des Beginns. Nachlauf `--def angaben277 --def bietfrist277`: 25 Mutanten, 22 gültig, 22 getötet, 0 überlebt, 3 ungültig. Gleichwertig bleibt `vorerst277` mit vertauschten Nebengebühren und Kosten: `reicht277` addiert beide.
 
 Ohne gültigen Mutanten des Werkzeugs: `weise276`, `vadium276`, `anwendung279_277`, `hoechstgebot277`, `gebot277`, `ausschluss277a`; ihre Fälle prüfen die Beispielsätze.
 

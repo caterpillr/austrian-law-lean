@@ -66,7 +66,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text: § 382k (0 Treffer). Die Recht
 
 * **Übergangsrecht:** §§ 378 bis 402 gelten in der geltenden Fassung nur, wenn der Antrag auf die einstweilige Verfügung nach dem 30. Juni 2021 bei Gericht eingelangt ist (§ 502 Abs 7 EO, `Uebergang502`). `auftrag382kNach`, `auftrag382k`, `faellig382kNach` und `faellig382k` prüfen das, die übrigen Funktionen setzen es voraus. Für ältere Anträge gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: ‚hat … aufzutragen‘ = Pflicht; ‚auf Antrag‘ = notwendig; die übrigen Voraussetzungen ohne ‚nur‘: fehlt eine, ‚nicht geregelt‘ (beim Untermietverhältnis nach RS0132650 ‚ausgeschlossen‘). ‚Bescheinigt‘ die Pflichtverletzung: Wertung.
-* Die Fläche steht in Hundertstel Quadratmetern, Beträge in Cent je Monat bzw. je Quadratmeter. Die valorisierten Beträge des § 45 sind eine Eingabe (`Satz45`); die Beispiele verwenden `betraegeAb2023`, ob später eine Anpassung kundgemacht ist, wurde nicht geprüft.
+* Die Fläche steht in Hundertstel Quadratmetern, Beträge in Cent je Monat bzw. je Quadratmeter. Die valorisierten Beträge des § 45 sind eine Eingabe (`Satz45`); die Beispiele verwenden `betraegeAb2026` (seit 1. April 2026, Verlautbarung der Statistik Austria, nicht im RIS-Text).
 * Der Vergleich des Satzes 2 (‚unter‘) ist streng; bei Geschäftsräumlichkeiten unter der Schwelle des § 45 Abs 2 sind es zwei Drittel des nach § 16 Abs 1 und 9 MRG zulässigen Betrags (Eingabe).
 * Der Umsatzsteuersatz ist Eingabe (das UStG ist nicht gelesen).
 
@@ -93,7 +93,7 @@ open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
 open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
 open AustrianLawLean.EO.Zustaendigkeit5b (Sicht5b beide5b)
 open AustrianLawLean.MRG.Anwendungsbereich (Objekt Bereich bereich nach)
-open AustrianLawLean.MRG.BestimmungenBestehendeMietvertraege (Satz45 betraegeAb2023)
+open AustrianLawLean.MRG.BestimmungenBestehendeMietvertraege (Satz45 betraegeAb2026)
 open AustrianLawLean.MRG.Mietzins (Kategorie)
 open AustrianLawLean.MRG.Kuendigung (Grund)
 open AustrianLawLean.EO.Uebergang502 (verfuegung502 alterAntrag502)
@@ -279,21 +279,22 @@ theorem auftrag382k_beispiele :
     auftrag382k musterNeubau382k true true (some (kt 2026 3 2)) (.kuendigung .z1) .ja = .offen ∧
     auftrag382k musterNeubau382k false true (some (kt 2026 3 2)) (.kuendigung .z1) .ja = .nichtGeregelt := by decide
 
-/-- **§ 382k Abs 2 Satz 1 (Beispiele, Beträge ab 2023):** Kategorie B, 70 m²: 156,10 Euro. Kategorie D nicht brauchbar: 1,12 je m². Geschäftsraum mit zulässigem Zins von 3 Euro (unter der Schwelle 4,47): zwei Drittel; mit 4,47 die Tabelle. Rundung weicht ab; ohne Fläche kein Betrag. -/
+/-- **§ 382k Abs 2 Satz 1 (Beispiele, Beträge ab 1. April 2026):** Kategorie B, 70 m²: 157,50 Euro. Kategorie D nicht brauchbar: 1,13 je m². Geschäftsraum mit zulässigem Zins von 3 Euro (unter der Schwelle 4,51): zwei Drittel; mit 4,51 die Tabelle. Rundung weicht ab; ohne Fläche kein Betrag. -/
 theorem betrag45_382k_beispiele :
-    betrag45_382k .abwaerts betraegeAb2023 false .b true 0 7000 = some 15610 ∧
-    betrag45_382k .abwaerts betraegeAb2023 false .d false 0 1000 = some 1120 ∧
-    betrag45_382k .abwaerts betraegeAb2023 false .d true 0 1000 = some 1490 ∧
-    betrag45_382k .abwaerts betraegeAb2023 true .a true 300 1000 = some 2000 ∧
-    betrag45_382k .abwaerts betraegeAb2023 true .a true 446 1000 = some 2973 ∧
-    betrag45_382k .kaufmaennisch betraegeAb2023 true .a true 446 1000 = some 2973 ∧
-    betrag45_382k .abwaerts betraegeAb2023 true .a true 447 1000 = some 2960 ∧
-    betrag45_382k .abwaerts betraegeAb2023 false .a true 100 1000 = some 2960 ∧
-    betrag45_382k .abwaerts betraegeAb2023 false .b true 0 1 = some 2 ∧
-    betrag45_382k .kaufmaennisch betraegeAb2023 false .b true 0 1 = some 2 ∧
-    betrag45_382k .abwaerts betraegeAb2023 false .c true 0 50 = some 74 ∧
-    betrag45_382k .kaufmaennisch betraegeAb2023 false .c true 0 50 = some 75 ∧
-    betrag45_382k .abwaerts betraegeAb2023 true .a true 447 0 = none := by decide
+    betrag45_382k .abwaerts betraegeAb2026 false .b true 0 7000 = some 15750 ∧
+    betrag45_382k .abwaerts betraegeAb2026 false .d false 0 1000 = some 1130 ∧
+    betrag45_382k .abwaerts betraegeAb2026 false .d true 0 1000 = some 1500 ∧
+    betrag45_382k .abwaerts betraegeAb2026 true .a true 300 1000 = some 2000 ∧
+    betrag45_382k .abwaerts betraegeAb2026 true .a true 446 1000 = some 2973 ∧
+    betrag45_382k .kaufmaennisch betraegeAb2026 true .a true 446 1000 = some 2973 ∧
+    betrag45_382k .abwaerts betraegeAb2026 true .a true 450 1000 = some 3000 ∧
+    betrag45_382k .abwaerts betraegeAb2026 true .a true 451 1000 = some 2990 ∧
+    betrag45_382k .abwaerts betraegeAb2026 false .a true 100 1000 = some 2990 ∧
+    betrag45_382k .abwaerts betraegeAb2026 false .b true 0 1 = some 2 ∧
+    betrag45_382k .kaufmaennisch betraegeAb2026 false .b true 0 1 = some 2 ∧
+    betrag45_382k .abwaerts betraegeAb2026 false .c true 0 51 = some 76 ∧
+    betrag45_382k .kaufmaennisch betraegeAb2026 false .c true 0 51 = some 77 ∧
+    betrag45_382k .abwaerts betraegeAb2026 true .a true 451 0 = none := by decide
 
 /-- **§ 382k Abs 2 Satz 2 (Vereinbarung unter dem Betrag, für alle Werte):** Dann ist sie zugrunde zu legen; die Lesarten unterscheiden sich um den Teilbetrag. -/
 theorem mietzins382k_unter (b v t : Nat) (h : v < b) :

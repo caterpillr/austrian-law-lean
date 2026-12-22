@@ -29,7 +29,7 @@ open GKTG.Tarif GKTG.Amtshandlungen in
     das ganze Verfahren durch. Wird seine Gebühr nach dem Saldo berechnet, also null? **Antwort:** Nein. Nach § 3 Abs 1 GKTG
     wird vom Vermögen „ohne Abzug von Schulden“ ausgegangen; die Gebühr nach § 13 Abs 1 beträgt 1 394,30 Euro, als gäbe es
     keine Schulden. Ist das Vermögen schwer belastet und wäre die Gebühr für einen Zahlungspflichtigen eine besondere Härte,
-    kann das Gericht sie nach § 6 für ihn bis auf die Hälfte herabsetzen (bei mir als einzigem Erben bis auf 697,20 Euro, die
+    hat sie das Gericht nach § 6 für ihn auf Antrag oder von amtswegen niedriger festzusetzen, höchstens bis auf die Hälfte (bei mir als einzigem Erben bis auf 697,20 Euro, die
     aufgerundete Hälfte, *wenn* beide Wertungen, schwere Belastung und besondere Härte, zu bejahen sind); ob das zutrifft, sind
     Wertungen. -/
 theorem frage_ueberschuldet :
@@ -48,8 +48,8 @@ open GKTG.Amtshandlungen in
     kannte; den Notar trifft kein Verschulden, kein Hof. Zahlen wir für die Nachtragsabhandlung nur den Unterschied der
     Gebühr für 105 000 und 100 000 Euro, also 55,40 Euro? **Antwort:** Nein. Bemessungsgrundlage ist nach § 12 Abs 1 GKTG
     allein das neu hervorgekommene Vermögen: 585,50 Euro. Die „Differenzmethode“ ist nach dem LG Klagenfurt (RKL0000125)
-    seit der Novelle BGBl I Nr. 111/2007 nicht mehr gedeckt; eine Entscheidung des OGH dazu ist nicht bekannt. Hätte der Notar das Sparbuch übersehen
-    müssen, dürften dem Erben nach dem LG Eisenstadt (RES0000064, zu einer Liegenschaft) keine Mehrkosten entstehen. -/
+    seit der Novelle BGBl I Nr. 111/2007 nicht mehr gedeckt; eine Entscheidung des OGH dazu ist nicht bekannt. Wäre dem Notar vorzuwerfen, das Sparbuch
+    übersehen zu haben, dürften dem Erben nach dem LG Eisenstadt (RES0000064, zu einer Liegenschaft) keine Mehrkosten entstehen. -/
 theorem frage_nachtrag :
     nachtrag .vo2023 false 10000000 500000 = 58550 ∧ differenzmethode .vo2023 10000000 500000 = 5540 := by decide
 
@@ -79,8 +79,9 @@ open GKTG.Tarif in
 /-- **Frage:** Kann die tarifmäßige Gebühr für das ganze Verlassenschaftsverfahren nach § 13 Abs 1 GKTG (Beträge seit
     1. 5. 2023) je über 30 275,20 Euro steigen, wie groß das Vermögen auch ist? **Antwort:** Nein, höchstens 30 275,20 Euro,
     erreicht schon über 3 627 590 Euro (die Höchstgrenze der Bemessungsgrundlage liegt bei 3 633 640 Euro). Das gilt für den
-    Tarif: Bei einer ungewöhnlich aufwendigen Amtshandlung kann das Gericht die Gebühr auf Antrag des Notars nach § 5 Abs 1
-    bis zum Doppelten erhöhen, und zu ungewöhnlichen Zeiten kommen Zuschläge nach § 5 Abs 2 und § 21 dazu. -/
+    Tarif: Bei einer ungewöhnlich aufwendigen Amtshandlung ist die Gebühr auf Antrag des Notars nach § 5 Abs 1 höher
+    festzusetzen, höchstens auf das Doppelte, und für Amtshandlungen zu ungewöhnlichen Zeiten im Zug des Verfahrens kommt
+    unter den Voraussetzungen des § 5 Abs 2 der Zuschlag nach § 21 dazu. -/
 theorem frage_hoechstgebuehr (b : Nat) : gebuehr13 .vo2023 b ≤ 3027520 := by
   have h := gebuehr13_monoton .vo2023 (Nat.le_max_left b obergrenze13)
   rw [gebuehr13_ab_obergrenze .vo2023 (Nat.le_max_right b obergrenze13)] at h

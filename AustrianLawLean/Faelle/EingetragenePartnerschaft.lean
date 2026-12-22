@@ -60,7 +60,9 @@ Aufteilung bekommt Lena Sachen im Wert von 30 000 Euro, Mira Sachen im Wert von 
   34 000 Euro an Lena (§ 37 Abs 1).
 * **Frist der Aufteilung (Frage 7, `aufteilungsfrist`):** Das Jahr nach der Rechtskraft am 15. Jänner 2029 endet im
   Modell am 15. Jänner 2030; der Antrag am 10. Dezember 2029 wahrt den Anspruch, der am 20. Jänner 2030 kommt zu spät
-  (§ 38).
+  (§ 38). Maßgebend ist der Tag, an dem der Antrag bei Gericht einlangt. Der 15. Jänner 2030 ist ein Dienstag; an einem
+  Samstag, Sonntag oder Feiertag würde noch der nächste Werktag genügen (beides Folgerung aus § 95 EheG, siehe `EPG.Aufteilung`).
+  Eine Hemmung, etwa durch Vergleichsverhandlungen, ist im Fall nicht behauptet; dann wäre das Ergebnis am 20. Jänner offen.
 
 ## Verwendete Normen
 
@@ -137,9 +139,9 @@ theorem ausgleich :
 set_option maxRecDepth 100000 in
 /-- Frage 7: Rechtskraft am 15. Jänner 2029. -/
 theorem aufteilungsfrist :
-    Aufteilung.anspruchBleibt ⟨2029, 1, 15⟩ ⟨2029, 12, 10⟩ true = true ∧
-    Aufteilung.anspruchBleibt ⟨2029, 1, 15⟩ ⟨2030, 1, 15⟩ true = true ∧
-    Aufteilung.anspruchBleibt ⟨2029, 1, 15⟩ ⟨2030, 1, 20⟩ true = false := by
-  decide
+    Aufteilung.anspruchBleibt Grundlagen.Fristende.argKalender ⟨2029, 1, 15⟩ ⟨2029, 12, 10⟩ true false = .ja ∧
+    Aufteilung.anspruchBleibt Grundlagen.Fristende.argKalender ⟨2029, 1, 15⟩ ⟨2030, 1, 15⟩ true false = .ja ∧
+    Aufteilung.anspruchBleibt Grundlagen.Fristende.argKalender ⟨2029, 1, 15⟩ ⟨2030, 1, 20⟩ true false = .nein := by
+  decide +kernel
 
 end AustrianLawLean.Faelle.EingetragenePartnerschaft

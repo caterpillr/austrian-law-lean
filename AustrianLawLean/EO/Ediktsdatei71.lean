@@ -2,18 +2,17 @@ import AustrianLawLean.ZPO.Revisionszulaessigkeit502
 import AustrianLawLean.ZPO.UebergangRegel
 import AustrianLawLean.ZPO.ZustellungOeffentlichKurator
 import AustrianLawLean.ZPO.Akten218
-import AustrianLawLean.ZPO.Bevollmaechtigte34
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.EO.Zustaendigkeit5b
-import AustrianLawLean.EO.Bewilligung7
+import AustrianLawLean.EO.Fristart78
 import AustrianLawLean.EO.Zahlungsunfaehigkeit49a
 import AustrianLawLean.EO.Bewilligungsverfahren54b
 
 /-!
 # Ediktsdatei, Mitteilungen bei einer Exekutionshandlung und Akteneinsicht (§§ 71, 71a, 72, 73 EO)
 
-Das Modul erfasst die öffentliche Bekanntmachung durch Aufnahme in die Ediktsdatei und die zusätzliche Bekanntmachung von Versteigerungsedikten (§ 71), die Löschung der Daten in der Ediktsdatei (§ 71a: Termine und Fristen, Kuratoren, Zwangsverwaltung, offenkundige Zahlungsunfähigkeit, übrige Daten), die Form der Aufforderungen und Mitteilungen bei einer Exekutionshandlung (§ 72) und die Akteneinsicht (§ 73). Der Weg der Bekanntmachung wird mit `ZPO.ZustellungOeffentlichKurator.bekanntmachungsweg` (§ 115 ZPO) und die Zeitungseinschaltung mit `ZPO.ZustellungOeffentlichKurator.zeitungseinschaltungAnordnbar` (§ 117 Abs 2 ZPO) abgeglichen, die Löschung der Kuratorbestellung und der übrigen Daten mit `ZPO.ZustellungOeffentlichKurator.ediktZuLoeschen` und `ZPO.ZustellungOeffentlichKurator.mitteilungZuLoeschen` (§ 119 ZPO, gleicher Wortlaut), die Abweisung des Insolvenzantrags mit `EO.Zahlungsunfaehigkeit49a.gruende49a` und die Akteneinsicht mit `ZPO.Akten218.einsichtParteien` und `ZPO.Akten218.einsichtDritte` (§ 219 ZPO). Fristenden rechnen über `Bewilligung7.rahmen7`, die Sichten über `Zustaendigkeit5b.Sicht5b`.
+Das Modul erfasst die öffentliche Bekanntmachung durch Aufnahme in die Ediktsdatei und die zusätzliche Bekanntmachung von Versteigerungsedikten (§ 71), die Löschung der Daten in der Ediktsdatei (§ 71a: Termine und Fristen, Kuratoren, Zwangsverwaltung, offenkundige Zahlungsunfähigkeit, übrige Daten), die Form der Aufforderungen und Mitteilungen bei einer Exekutionshandlung (§ 72) und die Akteneinsicht (§ 73). Der Weg der Bekanntmachung wird mit `ZPO.ZustellungOeffentlichKurator.bekanntmachungsweg` (§ 115 ZPO) und die Zeitungseinschaltung mit `ZPO.ZustellungOeffentlichKurator.zeitungseinschaltungAnordnbar` (§ 117 Abs 2 ZPO) abgeglichen, die Löschung der Kuratorbestellung und der übrigen Daten mit `ZPO.ZustellungOeffentlichKurator.ediktZuLoeschen` und `ZPO.ZustellungOeffentlichKurator.mitteilungZuLoeschen` (§ 119 ZPO, gleicher Wortlaut), die Abweisung des Insolvenzantrags mit `EO.Zahlungsunfaehigkeit49a.gruende49a` und die Akteneinsicht mit `ZPO.Akten218.einsichtParteien` und `ZPO.Akten218.einsichtDritte` (§ 219 ZPO). Fristenden rechnen über `Fristart78.ende78`, die Sichten über `Zustaendigkeit5b.Sicht5b`.
 
 Fassung: RIS, geltende Fassung vom 20. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 71 (`NOR40233589`), § 71a (`NOR40233590`), § 72 (`NOR40237084`), § 73 (`NOR40237085`).
 
@@ -80,7 +79,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 71 (8 Treffer), § 71a (0 T
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **‚nach Aufnahme in die Ediktsdatei‘ (§ 71a Abs 2b Z 3):** Ob der Antrag oder die Abweisung nach der Aufnahme liegen muss, sagt der Text nicht. Liegt die Abweisung vor der Aufnahme, ist Z 3 nicht erfüllt; liegen Antrag und Abweisung nach dem Tag der Aufnahme, ist sie erfüllt; dazwischen `offen` (`z3_71a`, `z3_71a_beispiele`).
-* **‚seit der Aufnahme … vergangen‘ (§ 71a Abs 2b Z 1, Abs 3):** Am Tag, der durch seine Zahl der Aufnahme entspricht, ist offen, ob die Frist schon vergangen ist, und ob § 126 Abs 2 ZPO über § 78 EO ein Ende an einem Samstag, Sonntag oder Feiertag verschiebt, sagt der Text nicht: `offen` vom Tag gleicher Zahl bis zum verschobenen Ende (`vergangen71a`). So rechnet auch der gleichlautende § 119 Abs 2 ZPO (`uebrige71a_wie_119ZPO`).
+* **‚seit der Aufnahme … vergangen‘ (§ 71a Abs 2b Z 1, Abs 3):** Am Tag, der durch seine Zahl der Aufnahme entspricht, ist offen, ob die Zeit schon vergangen ist (`vergangen71a`); am Tag danach ist sie vergangen. Die Löschung wartet nur auf den Zeitablauf, bis dahin muss niemand handeln; deshalb rückt das Ende an einem freien Tag nicht (Lesart, Gegenlesart § 126 Abs 2 ZPO, siehe `Fristart78`). Der gleichlautende § 119 Abs 2 ZPO ist noch mit offener Verschiebung gerechnet; bis zu seiner Umstellung stimmen beide nur überein, wenn der Monatstag nicht auf einen freien Tag fällt (`uebrige71a_wie_119ZPO`, `uebrige71a_anders_als_119ZPO`).
 * **‚falls nicht im gegenwärtigen Gesetz etwas anderes bestimmt ist‘ (§ 72):** Der Vorbehalt steht in Abs 1; ob er auch die schriftliche Zustellung nach Abs 2 und den Vermerk betrifft, sagt der Text nicht. Das Modell gibt bei anderer Bestimmung für beide Absätze ‚nicht geregelt‘ (`form72`, `vermerk72`).
 * **‚insoweit‘ (§ 73 Satz 2):** Die Einsicht Dritter ist eine Befugnis des Gerichts (‚kann … gestattet werden‘). ‚insoweit‘ steht ohne ‚nur‘: Mit glaubhaftem rechtlichem Interesse `besteht` die Befugnis, ohne es sagt § 73 nichts (‚nicht geregelt‘, kein Umkehrschluss). Ob dann § 219 Abs 2 ZPO über § 78 EO ergänzt (mit Zustimmung beider Parteien Einsicht, ohne sie nicht), sagt der Text nicht; § 219 Abs 2 ZPO entscheidet diese Fälle je nach der Zustimmung (`einsicht73_dritter_wie_219`).
 
@@ -90,8 +89,8 @@ Das Modul `Ediktsdatei71` bildet §§ 71, 71a, 72 und 73 in Definitionen und Sä
 
 * **Weg gegen § 115 ZPO (`bekanntmachung71_gegen_115ZPO`):** Für alle Wege und Eingaben weicht § 71 von § 115 Satz 2 ZPO (`ZPO.ZustellungOeffentlichKurator.bekanntmachungsweg`) genau dann ab, wenn ein Versteigerungsedikt auf Verfügung des Gerichts auch in Zeitungen oder sonst bekannt gemacht wird.
 * **Zeitung ohne Kostenschranke (`verfuegung71_gegen_117ZPO`):** Für jede Wertung ist die Befugnis nach § 71 Abs 2 die des § 117 Abs 2 Satz 2 ZPO ohne zu großen Kostenaufwand; bei zu großem Kostenaufwand trägt § 117 die Einschaltung nicht, § 71 schon.
-* **Übrige Daten wie § 119 Abs 2 ZPO (`uebrige71a_wie_119ZPO`, `uebrige71a_feiertag`):** Für alle Kalender, Aufnahme- und Stichtage rechnet § 71a Abs 3 wie `ZPO.ZustellungOeffentlichKurator.mitteilungZuLoeschen` ohne längere Bekanntmachungsdauer. Aufnahme am 8. 11. 2026: Monatstag am Feiertag 8. 12.; am 8. und 9. 12. `offen`, ab 10. 12. zu löschen.
-* **Zwei Jahre (`z1_71a_samstag`):** Aufnahme am 12. 12. 2024: Der Tag gleicher Zahl, 12. 12. 2026, ist ein Samstag; bis Montag, 14. 12., `offen`, ab 15. 12. zu löschen, auch von Amts wegen.
+* **Übrige Daten und § 119 Abs 2 ZPO (`uebrige71a_wie_119ZPO`, `uebrige71a_anders_als_119ZPO`, `uebrige71a_feiertag`):** Fällt der Monatstag nicht auf einen freien Tag, rechnet § 71a Abs 3 für alle Kalender, Aufnahme- und Stichtage wie `ZPO.ZustellungOeffentlichKurator.mitteilungZuLoeschen` ohne längere Bekanntmachungsdauer. Aufnahme am 8. 11. 2026: Monatstag am Feiertag 8. 12.; am 8. 12. `offen`, ab 9. 12. zu löschen. § 119 Abs 2 ZPO ist im Modell am 9. 12. noch `offen`.
+* **Zwei Jahre (`z1_71a_samstag`):** Aufnahme am 12. 12. 2024: Der Tag gleicher Zahl, 12. 12. 2026, ist ein Samstag; an ihm `offen`, ab Sonntag, 13. 12., zu löschen, auch von Amts wegen.
 * **Abweisung des Insolvenzantrags (`z3_71a_gegen_49a`):** Für alle Tage: Eine Abweisung mangels kostendeckenden Vermögens erfüllt Z 3 nicht, ist aber ein Grund der Fortsetzung nach § 49a Abs 3 Z 2 (`EO.Zahlungsunfaehigkeit49a.gruende49a`).
 * **Löschung nach Fristende (`loeschung71a1_feiertag`):** Einspruchsfrist nach § 54c Abs 2 ab Zustellung am 24. 11. 2026: rechnerisches Ende am Feiertag 8. 12., verschoben auf den 9. 12. (`EO.Bewilligungsverfahren54b.einspruchsfristEnde54c`); am 8. und 9. 12. noch nicht zu löschen, ab 10. 12. zu löschen.
 * **Akteneinsicht wie § 219 ZPO (`einsicht73_wie_219`, `einsicht73_dritter_wie_219`, `einsicht73_sichten`):** Für alle Sichten und Wertungen rechnet die Einsicht der Parteien in sonstige Aktenstücke wie `ZPO.Akten218.einsichtParteien`. Wo § 73 Satz 2 die Einsicht eines Dritten regelt, rechnet er wie `ZPO.Akten218.einsichtDritte` ohne Zustimmung und ohne entgegenstehende Interessen; wo er nichts sagt (kein glaubhaftes Interesse), schließt § 219 Abs 2 ZPO die Einsicht ohne Zustimmung aus und gibt sie mit Zustimmung beider Parteien. Die Sichten weichen nur bei ausdrücklich entzogenen Aktenstücken ab.
@@ -105,7 +104,7 @@ Das Modul `Ediktsdatei71` bildet §§ 71, 71a, 72 und 73 in Definitionen und Sä
 
 ## Mutationstest
 
-Nachlauf nach dem Review (geänderte Definitionen `einsicht73`, `einsichtBeide73`, `kurator71a` und `bekanntmachung71` mit dem neuen `bekanntmachung71_gegen_115ZPO`; `tools/mutiere.py` mit `-j 1`): 11 Mutanten, 10 gültig, 8 getötet, 2 überlebt, 1 ungültig. Beide Überlebenden sind gleichwertig: vertauschte Argumente von `ZPO.ZustellungOeffentlichKurator.ediktZuLoeschen` in `kurator71a` (das ‚oder‘ ist kommutativ) und vertauschte Sichten in `einsichtBeide73` (`Zustaendigkeit5b.beide5b` ist symmetrisch). `einsicht73` hat keinen gültigen Werkzeug-Mutanten; Handmutanten (Kopien unter `~/scratch/eo/tmp-Ediktsdatei71/hm5/`): Dritter wieder als notwendige Bedingung, Dritter immer befugt, Partei nur mit Interesse, Ausnahmen ‚nicht geregelt‘ statt `offen`, entzogenes Aktenstück nach der Rechtsprechung `offen`: 5 Mutanten, alle getötet (`einsicht73_beispiele`, `einsicht73_wie_219`, `einsicht73_dritter_wie_219`).
+Nachlauf nach dem Review (geänderte Definitionen `einsicht73`, `einsichtBeide73`, `kurator71a` und `bekanntmachung71` mit dem neuen `bekanntmachung71_gegen_115ZPO`; `tools/mutiere.py` mit `-j 1`): 11 Mutanten, 10 gültig, 8 getötet, 2 überlebt, 1 ungültig. Beide Überlebenden sind gleichwertig: vertauschte Argumente von `ZPO.ZustellungOeffentlichKurator.ediktZuLoeschen` in `kurator71a` (das ‚oder‘ ist kommutativ) und vertauschte Sichten in `einsichtBeide73` (`Zustaendigkeit5b.beide5b` ist symmetrisch). `einsicht73` hat keinen gültigen Werkzeug-Mutanten; Handmutanten: Dritter wieder als notwendige Bedingung, Dritter immer befugt, Partei nur mit Interesse, Ausnahmen ‚nicht geregelt‘ statt `offen`, entzogenes Aktenstück nach der Rechtsprechung `offen`: 5 Mutanten, alle getötet (`einsicht73_beispiele`, `einsicht73_wie_219`, `einsicht73_dritter_wie_219`).
 
 Zweiter Lauf (voll, nach dem neuen Glied in `z1_71a_samstag`; `tools/mutiere.py` mit `-j 1`): 59 Mutanten, 51 gültig, 49 getötet, 2 überlebt, 8 ungültig.
 
@@ -113,7 +112,7 @@ Erster Lauf (`-j 1`): 59 Mutanten, 51 gültig, 48 getötet, 3 überlebt, 8 ungü
 
 Gleichwertig und deshalb überlebend (2): vertauschte Glieder des Kleene-‚oder‘ in `zahlungsunfaehigkeit71a` (kommutativ) und vertauschte Sichten in `einsichtBeide73` (`Zustaendigkeit5b.beide5b` ist symmetrisch).
 
-Handmutanten (Kopien unter `~/scratch/eo/tmp-Ediktsdatei71/hm/`) für die Definitionen ohne gültigen Werkzeug-Mutanten (`loeschung71a1`, `entziehung73`, `auskunft73`), die Definition ohne Killer (`einsichtBeide73`) und die Sätze ohne brechenden Werkzeug-Mutanten: 13 Mutanten, 12 getötet (`loeschung71a1_beispiele`, `loeschung71a1_feiertag`, `entziehung73_beispiele`, `auskunft73_sichten`, `einsicht73_wie_219`, `einsicht73_dritter_wie_219`, `einsicht73_sichten`), 1 überlebt, gleichwertig: `einsichtBeide73` nur mit der Wortlaut-Sicht. Beim ausdrücklich entzogenen Aktenstück gibt der Wortlaut `offen`, die Rechtsprechung `ausgeschlossen`; `beide5b` ergibt dann stets den Wortlaut, sonst sind beide Sichten gleich (`einsicht73_sichten`). `rahmen71a_spaet` spricht nur über `Bewilligung7.rahmen7` und `ZPO.Bevollmaechtigte34.tagesfristEnde`; Mutanten dieses Moduls können ihn nicht brechen.
+Handmutanten für die Definitionen ohne gültigen Werkzeug-Mutanten (`loeschung71a1`, `entziehung73`, `auskunft73`), die Definition ohne Killer (`einsichtBeide73`) und die Sätze ohne brechenden Werkzeug-Mutanten: 13 Mutanten, 12 getötet (`loeschung71a1_beispiele`, `loeschung71a1_feiertag`, `entziehung73_beispiele`, `auskunft73_sichten`, `einsicht73_wie_219`, `einsicht73_dritter_wie_219`, `einsicht73_sichten`), 1 überlebt, gleichwertig: `einsichtBeide73` nur mit der Wortlaut-Sicht. Beim ausdrücklich entzogenen Aktenstück gibt der Wortlaut `offen`, die Rechtsprechung `ausgeschlossen`; `beide5b` ergibt dann stets den Wortlaut, sonst sind beide Sichten gleich (`einsicht73_sichten`).
 
 ## Nicht modelliert
 
@@ -124,7 +123,7 @@ Nicht abgebildet sind die Rechtsfolgen von Fehlern bei der Kundmachung (RS000215
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 71, 71a, 72, 73 EO, OGH RS0126769, LG Leoben RLE0000032 | `bekanntmachung71_gegen_115ZPO`, `uebrige71a_wie_119ZPO`, `z1_71a_samstag`, `z3_71a_gegen_49a`, `einsicht73_sichten`
+-- Modultabelle: §§ 71, 71a, 72, 73 EO, OGH RS0126769, LG Leoben RLE0000032 | `bekanntmachung71_gegen_115ZPO`, `uebrige71a_wie_119ZPO`, `uebrige71a_anders_als_119ZPO`, `z1_71a_samstag`, `z3_71a_gegen_49a`, `einsicht73_sichten`
 
 namespace AustrianLawLean.EO.Ediktsdatei71
 
@@ -181,12 +180,12 @@ def kurator71a (andersBestimmt rechtskraeftigEnthoben kuratelErloschen : Bool) :
 def zwangsverwaltung71a (hauptRechtskraeftigEingestellt : Bool) (beigetreteneRechtskraeftigEingestellt : List Bool) : Ausgang :=
   if hauptRechtskraeftigEingestellt && beigetreteneRechtskraeftigEingestellt.all id then .besteht else .nichtGeregelt
 
-/-- **§ 71a Abs 2b Z 1 und Abs 3 (Zeitablauf):** Ist am Tag `heute` die Zeit bis zum Tag `stichtag` (dem Tag, der durch seine Zahl der Aufnahme entspricht) ‚vergangen‘? Vor dem Stichtag `nein`. Am Stichtag ist offen, ob die Zeit schon vergangen ist, und ob ein Ende an einem freien Tag nach § 126 Abs 2 ZPO verschoben wird, sagt der Text nicht: vom Stichtag bis zum spätesten Ende (`Bewilligung7.rahmen7`) `offen`, danach `ja`.
+/-- **§ 71a Abs 2b Z 1 und Abs 3 (Zeitablauf):** Ist am Tag `heute` die Zeit bis zum Tag `stichtag` (dem Tag, der durch seine Zahl der Aufnahme entspricht) ‚vergangen‘? Vor dem Stichtag `nein`. Am Stichtag `offen`, ob die Zeit schon vergangen ist, danach `ja`. Ein Stichtag an einem freien Tag rückt nicht (Lesart, `Fristart78.Art78.zeitablauf`). Der gleichlautende § 119 Abs 2 ZPO rechnet die Verschiebung noch offen; er folgt mit den Fristen der ZPO.
     * @key p71a/abs2b/z1
     * @key p71a/abs3 -/
 def vergangen71a (k : Fristkalender) (stichtag heute : Tag) : Wertung :=
   if heute < stichtag then .nein
-  else if heute ≤ (Bewilligung7.rahmen7 .keine .zpo126 k stichtag).spaet then .offen
+  else if heute ≤ (Fristart78.ende78 .zeitablauf k stichtag).spaet then .offen
   else .ja
 
 /-- **§ 71a Abs 2b Z 1:** Sind am Tag `heute` seit der Aufnahme in die Ediktsdatei (Tag `aufnahme`) zwei Jahre vergangen (`Datum.plusJahre`, `vergangen71a`)? Vor der Aufnahme: `none`.
@@ -219,7 +218,7 @@ def zahlungsunfaehigkeit71a (a : Anstoss71a) (z1 bescheinigt z3 : Wertung) : Aus
   | .antrag => folgeWenn (Wertung.oder z1 (Wertung.oder bescheinigt z3))
   | .vonAmtsWegen => folgeWenn z1
 
-/-- **§ 71a Abs 3:** Sind die übrigen Daten am Tag `heute` zu löschen? Wenn seit der Aufnahme in die Ediktsdatei (Tag `aufnahme`) ein Monat vergangen ist (`ZPO.ZustellungOeffentlichKurator.monatstag`, `vergangen71a`): `besteht`; am Monatstag bis zum verschobenen Ende `offen`; vorher ‚nicht geregelt‘. Vor der Aufnahme: `none`.
+/-- **§ 71a Abs 3:** Sind die übrigen Daten am Tag `heute` zu löschen? Wenn seit der Aufnahme in die Ediktsdatei (Tag `aufnahme`) ein Monat vergangen ist (`ZPO.ZustellungOeffentlichKurator.monatstag`, `vergangen71a`): `besteht`; am Monatstag selbst `offen`; vorher ‚nicht geregelt‘. Vor der Aufnahme: `none`.
     * @key p71a/abs3 -/
 def uebrige71a (k : Fristkalender) (aufnahme heute : KalenderTag) : Option Ausgang :=
   if heute.val.toTag < aufnahme.val.toTag then none
@@ -353,12 +352,12 @@ theorem zwangsverwaltung71a_beispiele :
     zwangsverwaltung71a true [true, false] = .nichtGeregelt ∧ zwangsverwaltung71a false [true] = .nichtGeregelt := by
   decide
 
-/-- Aufnahme am 12. 12. 2024: Der Tag gleicher Zahl, 12. 12. 2026, ist ein Samstag; vom 12. bis Montag, 14. 12., `offen`, ab 15. 12. vergangen; am Tag der Aufnahme `nein`, vor der Aufnahme `none`. -/
+/-- Aufnahme am 12. 12. 2024: Der Tag gleicher Zahl, 12. 12. 2026, ist ein Samstag; am 12. 12. `offen`, ab Sonntag, 13. 12., vergangen; am Tag der Aufnahme `nein`, vor der Aufnahme `none`. -/
 theorem z1_71a_samstag :
     z1_71a argKalender (kt 2024 12 12) (kt 2026 12 11) = some .nein ∧
     z1_71a argKalender (kt 2024 12 12) (kt 2026 12 12) = some .offen ∧
-    z1_71a argKalender (kt 2024 12 12) (kt 2026 12 14) = some .offen ∧
-    z1_71a argKalender (kt 2024 12 12) (kt 2026 12 15) = some .ja ∧
+    z1_71a argKalender (kt 2024 12 12) (kt 2026 12 13) = some .ja ∧
+    z1_71a argKalender (kt 2024 12 12) (kt 2026 12 14) = some .ja ∧
     z1_71a argKalender (kt 2024 12 12) (kt 2024 12 12) = some .nein ∧
     z1_71a argKalender (kt 2024 12 12) (kt 2024 12 11) = none := by
   decide +kernel
@@ -388,41 +387,30 @@ theorem zahlungsunfaehigkeit71a_beispiele :
     zahlungsunfaehigkeit71a .vonAmtsWegen .nein .ja .ja = .nichtGeregelt := by
   decide
 
-/-- Das späteste Ende des offenen Rahmens ohne Rechenfrist ist das Ende nach § 126 Abs 2 ZPO (`ZPO.Bevollmaechtigte34.tagesfristEnde` mit null Tagen). -/
-theorem rahmen71a_spaet (k : Fristkalender) (t : Tag) :
-    (Bewilligung7.rahmen7 .keine .zpo126 k t).spaet = ZPO.Bevollmaechtigte34.tagesfristEnde k t 0 := by
-  have hz := ZPO.Bevollmaechtigte34.tagesfristEnde_ist_zpo126_ende k t 0
-  have hle := Grundlagen.Fristende.verschiebe_nie_frueher .zpo126 k false t
-  have hk : ∀ b, Regel.keine.verschiebe k b t = t := by
-    intro b
-    unfold Regel.verschiebe
-    exact Grundlagen.Fristende.verschiebeP_werktag_bleibt _ _ _ rfl
-  have hkeine : Regel.keine.ende k t = .am t := by
-    unfold Regel.ende
-    cases k.karfreitagNotifiziert <;> simp [hk, Ende.aus]
-  simp only [Nat.add_zero] at hz
-  have hs : ZPO.Bevollmaechtigte34.tagesfristEnde k t 0 = Regel.zpo126.verschiebe k false t := by
-    simp [ZPO.Bevollmaechtigte34.tagesfristEnde]
-  rw [hs] at hz ⊢
-  simp only [Bewilligung7.rahmen7, hkeine, hz, Ende.frueh, Ende.spaet, Ende.aus]
-  rw [Nat.max_eq_right hle, Nat.min_eq_left hle]
-  by_cases hc : t = Regel.zpo126.verschiebe k false t
-  · rw [ite_eq_left_of_eq_true _ _ (eq_true hc)]; exact hc
-  · rw [ite_eq_right_of_eq_false _ _ (eq_false hc)]
-
-/-- Für alle Kalender, Aufnahme- und Stichtage rechnet § 71a Abs 3 wie § 119 Abs 2 ZPO ohne längere Bekanntmachungsdauer (gleicher Wortlaut). -/
-theorem uebrige71a_wie_119ZPO (k : Fristkalender) (a h : KalenderTag) (hn : ¬ h.val.toTag < a.val.toTag) :
+/-- **§ 71a Abs 3 wie § 119 Abs 2 ZPO (gleicher Wortlaut), wenn der Monatstag nicht auf einen freien Tag fällt** (`hw`: er rückt nach § 126 Abs 2 ZPO nicht): Dann rechnen beide für alle Kalender, Aufnahme- und Stichtage gleich, ohne längere Bekanntmachungsdauer. An einem freien Tag weichen sie ab (`uebrige71a_anders_als_119ZPO`), solange § 119 ZPO die Verschiebung offen lässt. -/
+theorem uebrige71a_wie_119ZPO (k : Fristkalender) (a h : KalenderTag) (hn : ¬ h.val.toTag < a.val.toTag)
+    (hw : ZPO.ZustellungOeffentlichKurator.monatstagVerschoben k a.val.toTag = ZPO.ZustellungOeffentlichKurator.monatstag a.val.toTag) :
     uebrige71a k a h =
       some (ZPO.ZustellungOeffentlichKurator.mitteilungZuLoeschen k a.val.toTag h.val.toTag false) := by
-  simp only [uebrige71a, hn, ite_false, vergangen71a, rahmen71a_spaet, ZPO.ZustellungOeffentlichKurator.mitteilungZuLoeschen,
-    ZPO.ZustellungOeffentlichKurator.monatstagVerschoben]
-  split <;> (try split) <;> rfl
+  simp only [uebrige71a, hn, ite_false, vergangen71a, Fristart78.zeitablauf_rechnerisch, Ende.spaet,
+    ZPO.ZustellungOeffentlichKurator.mitteilungZuLoeschen, hw]
+  by_cases h1 : h.val.toTag < ZPO.ZustellungOeffentlichKurator.monatstag a.val.toTag
+  · simp [h1, folgeWenn]
+  · by_cases h2 : h.val.toTag ≤ ZPO.ZustellungOeffentlichKurator.monatstag a.val.toTag <;> simp [h1, h2, folgeWenn]
 
-/-- Aufnahme am 8. 11. 2026: Der Monatstag 8. 12. ist ein Feiertag; am 7. 12. nicht zu löschen, am 8. und 9. 12. `offen`, ab 10. 12. zu löschen; vor der Aufnahme `none`. -/
+/-- **§ 71a Abs 3 anders als § 119 Abs 2 ZPO am freien Tag:** Aufnahme am 8. 11. 2026, Monatstag am Feiertag 8. 12.: Am 9. 12. ist nach § 71a zu löschen, § 119 ZPO ist im Modell noch `offen`; am 8. 12. sind beide `offen`, am 10. 12. ist nach beiden zu löschen. -/
+theorem uebrige71a_anders_als_119ZPO :
+    uebrige71a argKalender (kt 2026 11 8) (kt 2026 12 9) = some .besteht ∧
+    ZPO.ZustellungOeffentlichKurator.mitteilungZuLoeschen argKalender (tagNr 2026 11 8) (tagNr 2026 12 9) false = .offen ∧
+    ZPO.ZustellungOeffentlichKurator.mitteilungZuLoeschen argKalender (tagNr 2026 11 8) (tagNr 2026 12 8) false = .offen ∧
+    ZPO.ZustellungOeffentlichKurator.mitteilungZuLoeschen argKalender (tagNr 2026 11 8) (tagNr 2026 12 10) false = .besteht := by
+  decide +kernel
+
+/-- Aufnahme am 8. 11. 2026: Der Monatstag 8. 12. ist ein Feiertag; am 7. 12. nicht zu löschen, am 8. 12. `offen`, ab 9. 12. zu löschen; vor der Aufnahme `none`. -/
 theorem uebrige71a_feiertag :
     uebrige71a argKalender (kt 2026 11 8) (kt 2026 12 7) = some .nichtGeregelt ∧
     uebrige71a argKalender (kt 2026 11 8) (kt 2026 12 8) = some .offen ∧
-    uebrige71a argKalender (kt 2026 11 8) (kt 2026 12 9) = some .offen ∧
+    uebrige71a argKalender (kt 2026 11 8) (kt 2026 12 9) = some .besteht ∧
     uebrige71a argKalender (kt 2026 11 8) (kt 2026 12 10) = some .besteht ∧
     uebrige71a argKalender (kt 2026 11 8) (kt 2026 11 7) = none := by
   decide +kernel

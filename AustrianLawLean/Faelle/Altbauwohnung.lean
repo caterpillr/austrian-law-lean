@@ -58,10 +58,9 @@ MRG § 1 (`NOR40105099`), § 15a (`NOR40268862`), § 16 (`NOR40273694`), § 27 (
 
 ## Nicht modelliert
 
-* Der Richtwert am 1. April 2026 steht nicht im RIS. Der Fall rechnet ihn nach § 5 Abs 2 RichtWG aus dem
-  Wert von 2023 mit der angenommenen Indexveränderung 2025 von 3,6 Prozent (keine amtliche Zahl); wegen
-  des Deckels von einem Prozent ergibt das 6,74 Euro. Die amtliche Verlautbarung der Statistik Österreich
-  ist nicht abgefragt.
+* Der Richtwert Wien am 1. April 2026 steht nicht im RIS; nach der Verlautbarung der Statistik Austria sind es 6,74 Euro
+  (`RichtWG.Richtwert.richtwertAb2026`, abgerufen am 22. Dezember 2026). Die Indexveränderung 2025 von 3,6 Prozent, mit der
+  der Fall die Wertsicherung rechnet, ist angenommen (keine amtliche Zahl).
 * Die zeitanteilige erste Valorisierung und die Übergangsregel für Verträge vor 2026 (§ 4 Abs 2 MieWeG)
   werden nicht gerechnet; mögliche Anpassungen am 1. April 2024 und 2025 bleiben außen vor.
 * Gesetzliche Zinsen, Verfahren bei der Schlichtungsstelle oder dem Bezirksgericht (§ 37 MRG), der Beginn
@@ -132,13 +131,13 @@ theorem mia_abloese :
     475,65 Euro ist unwirksam), nicht auf die vereinbarten 650 Euro. Bei 3,6 Prozent Indexveränderung 2025
     ergibt die Halbierung über drei Prozent 3,3 Prozent und der Deckel für 2025 ein Prozent: 475,65 Euro
     werden auf 480,41 Euro erhöht (Anwendung; die vertraglichen Termine des Falls sind nicht gerechnet).
-    Der Richtwert Wien am 1. April 2026 ergibt sich nach dem Gesetz aus 6,67 Euro mit höchstens einem
-    Prozent als 6,74 Euro (`richtwertNeu`, angenommene Indexveränderung 3,6 Prozent); der Höchstzins
+    Der Richtwert Wien ist seit 1. April 2026 6,74 Euro (Verlautbarung der Statistik Austria, `richtwertAb2026`;
+    ebenso ergibt es `richtwertNeu` mit angenommenen 3,6 Prozent); der Höchstzins
     beträgt dann 478,80 Euro, und nach § 16 Abs 9 MRG gilt der erhöhte Zins nur bis dahin (480,41 Euro
     werden auf 478,80 Euro gekappt). -/
 theorem mia_wertsicherung :
     halbierung 360 = 330 ∧ wirksameVeraenderung 2025 360 true = 100 ∧
-    valorisiere 47565 100 = 48041 ∧ richtwertNeu 667 2026 360 = 674 ∧
+    valorisiere 47565 100 = 48041 ∧ richtwertNeu 667 2026 360 = 674 ∧ richtwertAb2026 .wien = 674 ∧
     hoechstzins .a true 6000 674 zuschlaege {} true = 47880 ∧
     wirksamerZins 48041 47880 = 47880 ∧ wirksamerZins 47565 47565 = 47565 := by
   decide
