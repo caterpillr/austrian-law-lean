@@ -18,8 +18,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Annahmen (Lesarten):
 * **Dauer in vollen Monaten.** Der Text unterscheidet Monate, Jahre und Stufen von Monaten; die Eingabe ist daher die Zahl der
-  vollen Monate der Gefangenschaft. Ob ein Tag mehr einen Monat „angebrochen“ macht, sagt der Text nicht und ist nicht modelliert.
-* **Unter drei Monaten** nennt § 4 Abs 1 keinen Betrag. Das Modell gibt `none` („nicht geregelt“), nie `0`.
+  vollen Monate der Gefangenschaft. Ob ein angebrochener Monat zählt, sagt der Text nicht und ist nicht modelliert.
+* **Unter drei Monaten** nennt § 4 Abs 1 keinen Betrag. Das Modell gibt `none` (‚nicht geregelt‘), nie `0`.
 * **Zeitraum des § 5:** Monatsnummern laufen fortlaufend (Jahr · 12 + Monat). Der Monat der Antragstellung und der Monat des Todes
   zählen mit.
 
@@ -29,10 +29,9 @@ Annahmen (Lesarten):
   48, 71, 72 Monaten die Beträge der jeweiligen Stufe; der letzte Monat vor einer Stufe hat noch die untere Stufe.
 * **Mit längerer Dauer sinkt der Monatsbetrag nie (`monatsbetrag_monoton`):** Ist die Gefangenschaft nicht kürzer, ist der
   Monatsbetrag nicht niedriger. Das gilt zwischen den Stufen, nicht über die Grenze von drei Monaten hinweg, weil dort der Text schweigt.
-* **Der Jahresbetrag ist zwölfmal der Monatsbetrag (`jahresbetrag_beispiel`):** Bei sechs Jahren Gefangenschaft (72 Monate) sind
-  das 516 Euro im Jahr, nicht 430 Euro. Die Monatsleistung gilt also nicht für ein Jahr, sondern wird zwölfmal gezahlt.
 * **Bezug genau von Antragsmonat bis zum Sterbemonat (`bezug_genau`):** Für jeden Monat gilt: Die Leistung gebührt genau dann, wenn er
-  nicht vor dem Antragsmonat und nicht nach dem Sterbemonat liegt. Zahlenbeispiele zeigen die Randfälle (`bezug_grenzen`).
+  nicht vor dem Antragsmonat und nicht nach dem Sterbemonat liegt; ohne Sterbemonat ab dem Antragsmonat (`bezug_lebend`,
+  ausgewiesen). Zahlenbeispiele zeigen die Randfälle (`bezug_grenzen`).
 
 ## Nicht modelliert
 
@@ -47,13 +46,13 @@ Annahmen (Lesarten):
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 4 Abs 1, § 5 KGEG | `stufen_grenzen`, `monatsbetrag_monoton`, `jahresbetrag_beispiel`, `bezug_genau`
+-- Modultabelle: § 4 Abs 1, § 5 KGEG | `stufen_grenzen`, `monatsbetrag_monoton`, `bezug_genau`
 
 namespace AustrianLawLean.KGEG.Hoehe
 
 /-- § 4 Abs 1 KGEG: monatlicher Betrag in Cent nach der Dauer der Gefangenschaft in vollen Monaten. Die Stufen liegen bei
 drei, zwei Jahren (24 Monate), vier Jahren (48 Monate) und sechs Jahren (72 Monate). `none`: unter drei Monaten nennt der
-Text keinen Betrag („nicht geregelt“). -/
+Text keinen Betrag (‚nicht geregelt‘). -/
 def monatsbetragCent (monate : Nat) : Option Nat :=
   if 72 ≤ monate then some 4300
   else if 48 ≤ monate then some 3400
@@ -101,6 +100,10 @@ theorem bezug_genau (a m : Nat) (t : Nat) :
     gebuehrtIm a (some t) m = true ↔ a ≤ m ∧ m ≤ t := by
   simp [gebuehrtIm]
 
+/-- **Satz (Bezug ohne Sterbemonat, ausgewiesen):** Dann gebührt die Leistung ab dem Antragsmonat. -/
+theorem bezug_lebend (a m : Nat) : gebuehrtIm a none m = true ↔ a ≤ m := by
+  simp [gebuehrtIm]
+
 /-- **Beispiel (Randfälle des Bezugs):** Antrag im Monat 100, Tod im Monat 105: der Monat davor und der Monat danach nicht, die beiden
 Randmonate ja. -/
 theorem bezug_grenzen :
@@ -111,5 +114,11 @@ theorem bezug_grenzen :
 /-- **Beispiel (lebt noch):** Ohne Sterbemonat gebührt die Leistung ab dem Antragsmonat weiter. -/
 example : gebuehrtIm 100 none 1000 = true := by
   decide
+
+/-! ## Die allgemeinen Sätze an Monaten -/
+
+example : (1750 : Nat) ≤ 3400 := monatsbetrag_monoton (a := 3) (b := 48) (by decide) (by decide) (by decide)
+example : gebuehrtIm 100 (some 105) 103 = true := (bezug_genau 100 103 105).mpr (by decide)
+example : gebuehrtIm 100 none 101 = true := (bezug_lebend 100 101).mpr (by decide)
 
 end AustrianLawLean.KGEG.Hoehe

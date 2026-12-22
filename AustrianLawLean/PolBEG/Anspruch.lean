@@ -4,7 +4,8 @@ import AustrianLawLean.Grundlagen.Wertung
 # Polizeibefugnis-Entschädigung: Ersatzpflicht, Schadloshaltung, Mitverschulden (§§ 1, 2 PolBEG)
 
 Fassung: RIS, Fassung vom 20. Dezember 2026, CC BY 4.0. Polizeibefugnis-Entschädigungsgesetz (PolBEG), Gesetzesnummer 10000978:
-§ 1 (`NOR12012592`, seit 1. 1. 1989), § 2 (`NOR12015837`, Abs 2 in der Fassung BGBl. Nr. 201/1996, seit 1. 7. 1996). Zitate:
+§ 1 (`NOR12012592`, seit 1. 1. 1989), § 2 (`NOR12015837`, Abs 2 in der Fassung BGBl. Nr. 201/1996, seit 1. 7. 1996), § 15
+(`NOR12012606`). Zitate:
 
 * **§ 1:** „Der Bund hat nach Maßgabe der folgenden Bestimmungen Ersatz für Schäden zu leisten, die von einem Organ des öffentlichen
   Sicherheitsdienstes bei der Ausübung von Zwangsbefugnissen durch die im Waffengebrauchsgesetz 1969 genannten Maßnahmen unmittelbar
@@ -28,14 +29,20 @@ Annahmen (Lesarten):
   (Modell, `ersatzAnteil`), oder ob die Quote auf den Schaden angewandt und danach die Deckung abgezogen wird (`ersatzQuoteZuerst`).
   Beispiel: Schaden 1 000 Euro, gedeckt 600 Euro, Anteil 50 %: das Modell gibt 200 Euro, die andere Lesart 0 Euro
   (`reihenfolge_beispiel`).
-* **„Schaden“ ohne Schmerzengeld.** Der Betrag ist der ersatzfähige Schaden ohne Schmerzengeld; das Schmerzengeld schließt § 2 Abs 1
+* **‚Schaden‘ ohne Schmerzengeld.** Der Betrag ist der ersatzfähige Schaden ohne Schmerzengeld; das Schmerzengeld schließt § 2 Abs 1
   Satz 2 aus, und es ist nicht in die Zahl eingerechnet.
 * **Verschulden:** Ein bestimmbares Verhältnis ist eine Prozentzahl; ist es nicht bestimmbar, gilt die Hälfte. Eine Prozentzahl über
   100 ist eine unmögliche Eingabe und ergibt `eingabeUnmoeglich`, kein Ergebnis.
-* **Wertungen:** „überwiegendes Interesse“, „unmittelbar“, „durch rechtswidriges Verhalten ausgelöst“ und die Ausschlussregel für
-  fremde Staaten (§ 2 Abs 3, nach Verordnung) sind `Wertung`-Eingaben ohne Voreinstellung.
-* **Schadensart:** § 2 Abs 1 nennt Körperverletzung und Beschädigung einer körperlichen Sache. Ein anderer Schaden fällt nicht unter
-  § 2 Abs 1 (`sonstig`, kein Anspruch nach diesem Gesetz).
+* **Wertungen:** die im Waffengebrauchsgesetz 1969 genannten Maßnahmen, ‚überwiegendes Interesse‘, ‚unmittelbar‘, ‚durch
+  rechtswidriges Verhalten ausgelöst‘ und die Ausschlussregel für fremde Staaten (§ 2 Abs 3, nach Verordnung) sind
+  `Wertung`-Eingaben ohne Voreinstellung. Ob der Handelnde Organ des öffentlichen Sicherheitsdienstes war, ist eine Tatsache.
+* **Nur der I. Abschnitt (§ 1).** Die Fälle des § 15 (Strafvollzugsbedienstete, Zollwache) haben eigene Organe und Maßnahmen und
+  sind nicht eingegeben.
+* **Schadensart:** § 2 Abs 1 nennt Körperverletzung und Beschädigung einer körperlichen Sache. Zu einem anderen Schaden sagt der
+  Abs 1 nichts; das Modell gibt `nichtGeregelt` (`sonstig`), nicht ‚kein Anspruch‘.
+* **Feststehend schlägt offen.** Steht fest, dass nichts zu ersetzen ist (Schaden ganz gedeckt; Sachschaden, den der Geschädigte
+  ganz selbst trägt, oder überwiegendes Interesse bei einer Sache), wartet das Ergebnis nicht auf offene Wertungen. Es sagt dann
+  nicht, ob die übrigen Voraussetzungen erfüllt wären.
 
 ## Befunde
 
@@ -46,7 +53,11 @@ Annahmen (Lesarten):
   „zur Hälfte“; das Modell setzt diesen Wert ein, der Satz zeigt nur die Definition.
 * **Überwiegendes Interesse trennt Sach- und Personenschaden (`sachschaden_ueberwiegend_ausgeschlossen`):** Bei Sachschaden entfällt der
   Anspruch; bei Körperverletzung wird nach Billigkeit entschieden, das Modell gibt dafür keinen Betrag, sondern `nachBilligkeit`.
-* **Offen bleibt offen (`offen_bleibt`):** Ist das überwiegende Interesse offen, bleibt das Ergebnis offen.
+  Bei Körperverletzung zeigt das `koerper_ueberwiegend_billigkeit`.
+* **Offen bleibt offen (`offen_bleibt`):** Ist das überwiegende Interesse offen und ein ungedeckter Schaden zu ersetzen, bleibt
+  das Ergebnis offen.
+* **Der Ausschluss bei Sachschäden wartet nicht auf § 1 (`sache_interesse_schlaegt_offen`):** Steht das überwiegende Interesse fest,
+  gibt es für die Sache nichts, auch wenn eine Voraussetzung des § 1 offen ist.
 
 ## Nicht modelliert
 
@@ -54,13 +65,17 @@ Annahmen (Lesarten):
 * Der Schmerzengeldausschluss als Betrag: Das Modell führt Schmerzengeld nicht.
 * Die Herkunft der Deckung (Versicherung oder Hilfeleistung nach dem VOG) wird nicht getrennt; es gibt nur die Summe `gedecktCent`.
 * § 2 Abs 3: Die Verordnung nach § 7 AHG ist nicht eingelesen; ihr Ausgang ist die Wertung `fremderStaatAusgeschlossen`.
-* § 1 im Einzelnen (Waffengebrauchsgesetz 1969, Maßnahmen): nur als Wertungen und Tatsache eingegeben.
-* Die Ersatzpflicht bei Zwang im Strafvollzug und im Zollbereich (§ 15).
+* Welche Maßnahmen das Waffengebrauchsgesetz 1969 nennt (§ 1): nur als Wertung eingegeben.
+* Die Ersatzpflicht bei Zwang im Strafvollzug und im Zollbereich (§ 15), samt ihrem Ausschluss in § 15 Abs 2.
+* § 3 (Anspruchsübergang auf den Bund, Rückersatz der Organe), § 4 (Mitteilung von Versicherungsansprüchen, Rückersatz) und
+  § 17 Abs 1 (nur für Zwangsausübung ab dem 1. 1. 1989).
+* § 5 (Verjährung). `ersatz` heißt nur, dass die modellierten Voraussetzungen erfüllt sind, nicht, dass der Anspruch noch
+  durchsetzbar ist.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 2 PolBEG | `ersatz_hoechstens_ungedeckt`, `ersatz_fallend`, `reihenfolge_beispiel`, `sachschaden_ueberwiegend_ausgeschlossen`
+-- Modultabelle: §§ 1, 2 PolBEG | `ersatz_hoechstens_ungedeckt`, `ersatz_fallend`, `reihenfolge_beispiel`, `sachschaden_ueberwiegend_ausgeschlossen`, `sache_interesse_schlaegt_offen`
 
 namespace AustrianLawLean.PolBEG.Anspruch
 
@@ -95,6 +110,10 @@ inductive Schadensart where
 
 /-- Tatsachen und Wertungen eines Schadensfalls. Beträge in Cent. Alle Felder sind Pflichtangaben ohne Voreinstellung. -/
 structure Schaden where
+  /-- § 1: Der Schaden stammt von einem Organ des öffentlichen Sicherheitsdienstes (Tatsache). -/
+  organSicherheitsdienst : Bool
+  /-- § 1: Ausübung von Zwangsbefugnissen durch eine im Waffengebrauchsgesetz 1969 genannte Maßnahme (Wertung). -/
+  massnahmeWaffGG : Wertung
   /-- § 1: Zwang im Vollziehungsbereich des Bundes ausgeübt (Tatsache). -/
   zwangImBundesVollzug : Bool
   /-- § 1: Der Schaden ist unmittelbar durch die Maßnahme verursacht worden (Wertung). -/
@@ -136,8 +155,13 @@ def ersatzHundertstel (s : Schaden) : Nat :=
 inductive Ergebnis where
   /-- Ersatz in Hundertstel-Cent (siehe `ersatzHundertstel`). -/
   | ersatz (hundertstel : Nat)
-  /-- Kein Anspruch nach § 1 oder § 2 Abs 1 und 3 (feststehend oder durch eine Wertung „ja“). -/
+  /-- Eine Voraussetzung nach § 1 oder ein Ausschluss nach § 2 Abs 3 steht gegen den Anspruch. -/
   | keinAnspruch
+  /-- Weder Körper noch körperliche Sache: dazu sagt § 2 Abs 1 nichts. -/
+  | nichtGeregelt
+  /-- Es bleibt feststehend nichts zu ersetzen (Schaden gedeckt, oder Sache, deren Schaden der Geschädigte ganz trägt); die
+  übrigen Voraussetzungen sind damit nicht beurteilt. -/
+  | keinRest
   /-- Sachschaden, Maßnahme im überwiegenden Interesse: der Ersatzanspruch steht nicht zu (§ 2 Abs 2 Satz 2). -/
   | sachschadenAusgeschlossen
   /-- Körperverletzung, Maßnahme im überwiegenden Interesse: Ersatz nach Billigkeit (nicht modelliert). -/
@@ -148,23 +172,30 @@ inductive Ergebnis where
   | eingabeUnmoeglich
   deriving DecidableEq, Repr
 
-/-- Anspruchsvoraussetzungen nach § 1 und § 2 Abs 1 und 3: „ja“ wenn alle erfüllt sind, „nein“ wenn eine feststeht. -/
+/-- Anspruchsvoraussetzungen nach § 1 und § 2 Abs 3: ‚ja‘ wenn alle erfüllt sind, ‚nein‘ wenn eine feststeht. -/
 def anspruchW (s : Schaden) : Wertung :=
-  und (ofBool (s.schadensart != .sonstig))
-    (und (und (ofBool s.zwangImBundesVollzug) (und s.unmittelbar (nicht s.rechtswidrigAusgeloest)))
-      (nicht s.fremderStaatAusgeschlossen))
+  und (und (und (ofBool s.organSicherheitsdienst) s.massnahmeWaffGG)
+      (und (ofBool s.zwangImBundesVollzug) (und s.unmittelbar (nicht s.rechtswidrigAusgeloest))))
+    (nicht s.fremderStaatAusgeschlossen)
 
-/-- Die Prüfung: erst die Eingabe, dann die Anspruchsvoraussetzungen (ein feststehender Mangel schlägt offen), dann das
-überwiegende Interesse, dann die Höhe. -/
+/-- Feststehend nichts zu ersetzen (§ 2 Abs 1: nur der ungedeckte Schaden; § 2 Abs 2 Satz 1: bei einer Sache auch, wenn der
+Geschädigte den ganzen Schaden trägt; bei Körperverletzung bleibt die Billigkeit des Satzes 2 unberührt). -/
+def keinRest (s : Schaden) : Bool :=
+  decide (s.betragCent ≤ s.gedecktCent) || (s.schadensart == .sache && ersatzHundertstel s == 0)
+
+/-- Die Prüfung: erst die Eingabe, dann ein feststehender Mangel nach § 1 oder § 2 Abs 3, dann die Schadensart, dann was
+feststeht (nichts Ungedecktes; Sache im überwiegenden Interesse), dann die offenen Voraussetzungen, dann Interesse und Höhe. -/
 def ergebnis (s : Schaden) : Ergebnis :=
   if gueltig s = false then .eingabeUnmoeglich
-  else match anspruchW s with
-    | nein => .keinAnspruch
+  else if anspruchW s = nein then .keinAnspruch
+  else if s.schadensart = .sonstig then .nichtGeregelt
+  else if keinRest s = true then .keinRest
+  else if s.schadensart = .sache ∧ s.ueberwiegendesInteresse = ja then .sachschadenAusgeschlossen
+  else if anspruchW s = offen then .offen
+  else match s.ueberwiegendesInteresse with
+    | ja => .nachBilligkeit
     | offen => .offen
-    | ja => match s.ueberwiegendesInteresse with
-      | ja => if s.schadensart = .koerper then .nachBilligkeit else .sachschadenAusgeschlossen
-      | offen => .offen
-      | nein => .ersatz (ersatzHundertstel s)
+    | nein => .ersatz (ersatzHundertstel s)
 
 /-- **Satz (Obergrenze):** Der Ersatz ist nie größer als der ungedeckte Schaden, in Hundertstel-Cent. -/
 theorem ersatz_hoechstens_ungedeckt (b g a : Nat) :
@@ -179,34 +210,46 @@ theorem ersatz_fallend (b g : Nat) {p q : Nat} (hpq : p ≤ q) :
 /-- Die Hälfte für nicht bestimmbares Verschulden (ausgewiesen: die Definition selbst). -/
 theorem nichtBestimmbar_ist_halb : tragAnteil .nichtBestimmbar = 50 := rfl
 
-/-- **Satz (Sachschaden im überwiegenden Interesse):** Sachschaden, Interesse bejaht, Anspruch steht fest: kein Ersatz. -/
+/-- **Satz (Sachschaden im überwiegenden Interesse):** Sachschaden mit ungedecktem Rest, Interesse bejaht, § 1 nicht
+ausgeschlossen: kein Ersatz. -/
 theorem sachschaden_ueberwiegend_ausgeschlossen (s : Schaden) (hg : gueltig s = true)
-    (hA : anspruchW s = ja) (hs : s.schadensart = .sache) (hi : s.ueberwiegendesInteresse = ja) :
-    ergebnis s = .sachschadenAusgeschlossen := by
-  unfold ergebnis
-  simp [hg, hA, hi, hs]
+    (hA : anspruchW s ≠ nein) (hs : s.schadensart = .sache) (hr : keinRest s = false)
+    (hi : s.ueberwiegendesInteresse = ja) : ergebnis s = .sachschadenAusgeschlossen := by
+  simp [ergebnis, hg, hA, hs, hr, hi]
+
+/-- **Satz (feststehender Ausschluss schlägt offene Voraussetzung):** Auch wenn § 1 noch offen ist, gibt es für die Sache im
+überwiegenden Interesse nichts. -/
+theorem sache_interesse_schlaegt_offen (s : Schaden) (hg : gueltig s = true)
+    (hA : anspruchW s = offen) (hs : s.schadensart = .sache) (hr : keinRest s = false)
+    (hi : s.ueberwiegendesInteresse = ja) : ergebnis s = .sachschadenAusgeschlossen :=
+  sachschaden_ueberwiegend_ausgeschlossen s hg (by simp [hA]) hs hr hi
+
+/-- **Satz (Körperverletzung im überwiegenden Interesse):** Steht der Anspruch fest, entscheidet die Billigkeit. -/
+theorem koerper_ueberwiegend_billigkeit (s : Schaden) (hg : gueltig s = true)
+    (hA : anspruchW s = ja) (hs : s.schadensart = .koerper) (hr : keinRest s = false)
+    (hi : s.ueberwiegendesInteresse = ja) : ergebnis s = .nachBilligkeit := by
+  simp [ergebnis, hg, hA, hs, hr, hi]
 
 /-- **Satz (Offen bleibt offen):** Ist das überwiegende Interesse offen, bleibt das Ergebnis offen. -/
 theorem offen_bleibt (s : Schaden) (hg : gueltig s = true) (hA : anspruchW s = ja)
+    (hs : s.schadensart ≠ .sonstig) (hr : keinRest s = false)
     (hi : s.ueberwiegendesInteresse = offen) : ergebnis s = .offen := by
-  unfold ergebnis
-  simp [hg, hA, hi]
+  simp [ergebnis, hg, hA, hs, hr, hi]
 
-/-- **Satz (feststehender Mangel schlägt offen):** Fehlt der Anspruch nach § 1 (Bundesvollzug) und ist das Interesse offen, bleibt es
-bei „kein Anspruch“. -/
+/-- **Satz (feststehender Mangel schlägt offen):** Ohne Zwang im Vollziehungsbereich des Bundes bleibt es bei ‚kein Anspruch‘,
+gleich was offen ist. -/
 theorem kein_bundeszwang_schlaegt_offen (s : Schaden) (hg : gueltig s = true)
     (hz : s.zwangImBundesVollzug = false) : ergebnis s = .keinAnspruch := by
   have hA : anspruchW s = nein := by
     unfold anspruchW
     rw [hz]
-    cases s.schadensart != .sonstig <;> cases s.unmittelbar <;> cases s.rechtswidrigAusgeloest <;>
-      cases s.fremderStaatAusgeschlossen <;> rfl
-  unfold ergebnis
-  simp [hg, hA]
+    cases s.organSicherheitsdienst <;> cases s.massnahmeWaffGG <;> cases s.unmittelbar <;>
+      cases s.rechtswidrigAusgeloest <;> cases s.fremderStaatAusgeschlossen <;> rfl
+  simp [ergebnis, hg, hA]
 
 /-- Beispielschaden: 1 000 Euro, ohne Deckung, ohne Verschulden, Sachschaden, Zwang des Bundes, keine Wertung gegen den Anspruch. -/
 def beispielSachschaden : Schaden :=
-  { zwangImBundesVollzug := true, unmittelbar := ja, rechtswidrigAusgeloest := nein, fremderStaatAusgeschlossen := nein,
+  { organSicherheitsdienst := true, massnahmeWaffGG := ja, zwangImBundesVollzug := true, unmittelbar := ja, rechtswidrigAusgeloest := nein, fremderStaatAusgeschlossen := nein,
     schadensart := .sache, betragCent := 100000, gedecktCent := 0, verschulden := .keines, ueberwiegendesInteresse := nein }
 
 /-- **Beispiel (Sachschaden, 1 000 Euro, kein Verschulden):** 10 000 000 Hundertstel-Cent. -/
@@ -225,8 +268,34 @@ example : ergebnis { beispielSachschaden with verschulden := .nichtBestimmbar } 
 example : ergebnis { beispielSachschaden with verschulden := .anteil 150 } = .eingabeUnmoeglich := by
   decide
 
-/-- **Beispiel (Versicherung deckt alles, Körperverletzung):** Keine Restforderung, Ersatz null. -/
-example : ergebnis { beispielSachschaden with schadensart := .koerper, gedecktCent := 100000 } = .ersatz 0 := by
+/-- **Beispiel (Versicherung deckt alles, Körperverletzung):** Keine Restforderung, auch wenn § 1 noch offen ist. -/
+example : ergebnis { beispielSachschaden with schadensart := .koerper, gedecktCent := 100000, unmittelbar := offen } =
+    .keinRest := by
+  decide
+
+/-- **Beispiel (Sache, Geschädigter trägt alles):** Kein Rest, obwohl das Interesse offen ist. -/
+example : ergebnis { beispielSachschaden with verschulden := .anteil 100, ueberwiegendesInteresse := offen } = .keinRest := by
+  decide
+
+/-- **Beispiel (anderer Schaden):** Dazu sagt § 2 Abs 1 nichts. -/
+example : ergebnis { beispielSachschaden with schadensart := .sonstig } = .nichtGeregelt := by
+  decide
+
+/-- **Beispiel (kein Organ des öffentlichen Sicherheitsdienstes):** Kein Anspruch. -/
+example : ergebnis { beispielSachschaden with organSicherheitsdienst := false } = .keinAnspruch := by
+  decide
+
+/-- **Beispiel (Maßnahme offen):** Ob eine Maßnahme des Waffengebrauchsgesetzes vorlag, ist offen. -/
+example : ergebnis { beispielSachschaden with massnahmeWaffGG := offen } = .offen := by
+  decide
+
+/-- **Beispiel (Sachschaden im Interesse, § 1 offen):** Der Ausschluss steht trotzdem fest. -/
+example : ergebnis { beispielSachschaden with massnahmeWaffGG := offen, ueberwiegendesInteresse := ja } =
+    .sachschadenAusgeschlossen := by
+  decide
+
+/-- **Beispiel (offenes Interesse):** Sachschaden mit Rest, Interesse offen. -/
+example : ergebnis { beispielSachschaden with ueberwiegendesInteresse := offen } = .offen := by
   decide
 
 /-- **Beispiel (Körperverletzung im überwiegenden Interesse):** Nach Billigkeit, nicht modelliert. -/
@@ -246,5 +315,20 @@ Hundertstel-Cent; die andere Lesart (Quote zuerst) gibt 0. -/
 theorem reihenfolge_beispiel :
     ersatzAnteil 100000 60000 50 = 2000000 ∧ ersatzQuoteZuerst 100000 60000 50 = 0 := by
   decide
+
+/-! ## Die allgemeinen Sätze an Zahlen -/
+
+example : ersatzAnteil 100000 60000 30 ≤ (100000 - 60000) * 100 := ersatz_hoechstens_ungedeckt _ _ _
+example : ersatzAnteil 100000 0 50 ≤ ersatzAnteil 100000 0 30 := ersatz_fallend _ _ (by decide)
+example : ergebnis { beispielSachschaden with ueberwiegendesInteresse := ja } = .sachschadenAusgeschlossen :=
+  sachschaden_ueberwiegend_ausgeschlossen _ (by decide) (by decide) rfl (by decide) rfl
+example : ergebnis { beispielSachschaden with massnahmeWaffGG := offen, ueberwiegendesInteresse := ja } = .sachschadenAusgeschlossen :=
+  sache_interesse_schlaegt_offen _ (by decide) (by decide) rfl (by decide) rfl
+example : ergebnis { beispielSachschaden with schadensart := .koerper, ueberwiegendesInteresse := ja } = .nachBilligkeit :=
+  koerper_ueberwiegend_billigkeit _ (by decide) (by decide) rfl (by decide) rfl
+example : ergebnis { beispielSachschaden with ueberwiegendesInteresse := offen } = .offen :=
+  offen_bleibt _ (by decide) (by decide) (by decide) (by decide) rfl
+example : ergebnis { beispielSachschaden with zwangImBundesVollzug := false, massnahmeWaffGG := offen } = .keinAnspruch :=
+  kein_bundeszwang_schlaegt_offen _ (by decide) rfl
 
 end AustrianLawLean.PolBEG.Anspruch
