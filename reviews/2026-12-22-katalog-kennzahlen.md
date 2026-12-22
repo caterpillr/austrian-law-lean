@@ -18,9 +18,9 @@ Eine Funktion, `tools/katalog.py` `kennzahlen`; Bild, Kartendaten (das Skript im
 |---|---:|---:|---:|
 | vorher (ein Anteil) | 13 934 | 269 513 | 5,17 % |
 | alle Bestimmungen | 13 934 | 269 513 | 5,17 % |
-| Regelungsgehalt | 13 891 | 211 283 | 6,57 % |
+| Regelungsgehalt | 13 891 | 211 287 | 6,57 % |
 
-Abgezogen: 57 303 Bestimmungen aus Staatsverträgen und Geltungsbereich, 927 aus Katalogen, 0 aus Vordrucken. 43 Bestimmungen im
+Abgezogen: 57 299 Bestimmungen aus Staatsverträgen und Geltungsbereich, 927 aus Katalogen, 0 aus Vordrucken. 43 Bestimmungen im
 Modell liegen in nicht mitgezählten Verträgen. (Stand vor der Review-Behebung: 13 882 von 211 274, 57 312 abgezogen.)
 
 ## Datei `site/katalog.json`
@@ -47,9 +47,9 @@ Modell liegen in nicht mitgezählten Verträgen. (Stand vor der Review-Behebung:
 * Kein Gate, kein Astro-Bau, keine Sicht im Browser; kein Renderer für das Bild (Vergleich nur rechnerisch).
 * Katalog-Anteile auf der Karte stehen im Tooltip und in der Detailzeile, ohne Schraffur.
 * Aufteilung je Anlage bei den offenen Einträgen; Prüfungsaufgaben in den Ausbildungsordnungen; Landesrecht.
-* Staatsvertrag von Wien: Nach dem RIS-Text im lokalen Zwischenspeicher sind außer Art 7 (Z 2 bis 4) auch Art 4, 8, 9 und 10
-  als „Verfassungsbestimmung“ (BVG BGBl. Nr. 59/1964) bezeichnet (Art 10 nicht im Einzelnen gelesen). Im Ziel steht nach der
-  Vorgabe nur Art 7; ob die anderen dazukommen, ist zu entscheiden. Im Modell steht keiner davon.
+* Staatsvertrag von Wien: Im Ziel stehen alle Artikel, die das RIS als „Verfassungsbestimmung“ (Art. II Z 3 BVG BGBl. Nr. 59/1964)
+  bezeichnet: Art 4 (`NOR12005174`), Art 7 Z 2 bis 4 (`NOR12005177`), Art 8 (`NOR12005178`), Art 9 (`NOR12005179`) und Art 10
+  (`NOR12005180`). Im Modell steht davon nur Art 7. Texte am 22. 12. 2026 im RIS gelesen.
 * Fristenberechnungs-Übereinkommen, ADR samt Sondervereinbarungen und Pariser Verbandsübereinkunft: eigenes späteres Vorhaben.
 * Stundentafeln in den Lehrplan-Anlagen sind noch nicht formalisiert und nicht je Anlage geprüft (Stichproben).
 * `site/umfang.svg` (README) ist eine eingecheckte Momentaufnahme und wird nicht gegen `stand/` geprüft (sonst schlüge jeder
@@ -63,7 +63,7 @@ Review: `reviews/2026-12-22-katalog-kennzahlen-review.md`. Alle Befunde nachgepr
 | 1 | „Vordrucke“ als abgezogen genannt, obwohl 0 | Texte in Bild, Karte und Seite aus den Zahlen; offene Fälle in einem Satz: zählen voll |
 | 2 | Stundentafeln in Katalog-Anlagen verschwiegen | Feld `rahmen_offen`, Satz auf der Seite und in DEVELOPMENT.md; Zählung je Bestimmung bleibt |
 | 3 | nur ein Eintrag je Gesetz, Anlagen-Prüfung zu grob | mehrere Einträge, Summe höchstens die Dokumentzahl, Bezeichnung nicht doppelt; `anlagen` grenzt ein |
-| 4 | Verfassungsrang in Verträgen fiel aus dem Ziel | St. Germain Art 62–69 und StV Wien Art 7 mit Dokumentnummern und Beleg; § 0 (Wien) zählt nicht |
+| 4 | Verfassungsrang in Verträgen fiel aus dem Ziel | St. Germain Art 62–69 und StV Wien Art 4, 7–10 mit Dokumentnummern und Beleg; § 0 (Wien) zählt nicht |
 | 5 | Tests blieben bei Löschen grün | Mindestmenge, Summen gegen die Datei, Verträge im Ziel; acht Gegenproben |
 | 6 | fehlende Negativfälle, Seite ungetestet | Negativfälle ergänzt; Text der Seite nach `katalog.seite` (testbar) |
 | 7 | eingechecktes Bild veraltet | Webseite zeichnet das Bild beim Bau neu; README-Datei bleibt Momentaufnahme (siehe offen) |

@@ -41,7 +41,7 @@ TEILVERTRAG = {"kreis": "Bund", "gesetzesnummer": "3", "titel": "Abkommen", "anz
 # Was die Datei mindestens führen muss. Die Werte sind Untergrenzen der von Hand gepflegten Liste (keine Zahlen, die sich täglich ändern).
 EMRK = {"10000308", "10000309", "10000465", "10000793", "10000970", "20003941"}
 ST_GERMAIN = {"NOR12000955", "NOR12000956", "NOR12000957", "NOR12000958", "NOR12000959", "NOR40034348", "NOR12000961", "NOR40034440"}
-WIEN = {"NOR12005177"}
+WIEN = {"NOR12005174", "NOR12005177", "NOR12005178", "NOR12005179", "NOR12005180"}
 NICHT_IM_ZIEL = {"10000765", "10011448", "10002271"}   # Fristenberechnungs-Übereinkommen, ADR, Pariser Verbandsübereinkunft
 MINDEST = {"dokumentliste": (31, 500), "schaetzung": (190, 370)}   # Grundlage → (Vorschriften, Bestimmungen), eingestuft
 BERUFSSCHULE = ("20009625", 200)
