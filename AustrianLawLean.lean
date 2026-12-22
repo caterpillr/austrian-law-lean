@@ -1585,6 +1585,7 @@ import AustrianLawLean.Fragen.SozialhilfeLaender3
 import AustrianLawLean.Fragen.Sozialversicherung
 import AustrianLawLean.Fragen.Staatsbuergerschaft
 import AustrianLawLean.Fragen.StartUpBeteiligung
+import AustrianLawLean.Fragen.Sterbeverfuegung
 import AustrianLawLean.Fragen.Strafprozess
 import AustrianLawLean.Fragen.Strafvollzug
 import AustrianLawLean.Fragen.Strassen
@@ -1834,6 +1835,7 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.DatumJahre
 import AustrianLawLean.Grundlagen.DatumJahreObergrenze
 import AustrianLawLean.Grundlagen.DatumJahreUntergrenze
+import AustrianLawLean.Grundlagen.DatumOrdnung
 import AustrianLawLean.Grundlagen.DatumZurueck
 import AustrianLawLean.Grundlagen.Diagramm
 import AustrianLawLean.Grundlagen.DiagrammLinks
@@ -2810,6 +2812,8 @@ import AustrianLawLean.StudFG.Studienwechsel
 import AustrianLawLean.StudHG.Heimbetrieb
 import AustrianLawLean.StudHG.Verlaengerung
 import AustrianLawLean.StudHG.Vertrag
+import AustrianLawLean.StVfG.Errichtung
+import AustrianLawLean.StVfG.Wirksamkeit
 import AustrianLawLean.StVG.Arbeitsverguetung
 import AustrianLawLean.StVG.Ausgang
 import AustrianLawLean.StVG.BedingteEntlassung
