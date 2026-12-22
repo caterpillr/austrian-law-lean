@@ -53,6 +53,7 @@ Jahrestag (Lesart; das Gesetz sagt dazu nichts).
 * Die Gestaltung der Dokumente und die Seriennummern (§ 7a Abs 3).
 * Übergang und frühere Fassungen des § 5 Abs 1a (nicht geprüft): Bei alten Konzessionen kann ein so errechneter Termin vor
   dem Inkrafttreten der Regel liegen.
+* Anwendungsbereich, Konzessionspflicht und Umfang der Konzession (§§ 1 bis 4).
 
 Keine Rechtsauskunft. Siehe README.
 -/

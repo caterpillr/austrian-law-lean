@@ -41,6 +41,7 @@ ergibt `ungueltig`.
 * Die sinngemäße Geltung für ausländische und alte Befähigungsausweise (§ 126 Abs 6, § 156 Abs 4).
 * Die zweimalige Verlängerung des Schifferausweises (§ 10 Abs 3 Satz 2) und die Befristung bei österreichischen
   Staatsbürgern nach dem Reisepass (§ 10 Abs 2), die Ausstellung nach § 10 Abs 1, 4 und 5.
+* Geltungsbereich und Begriffsbestimmungen (§§ 1 und 2); Übergangsbestimmungen zu §§ 10 und 125 sind nicht geprüft.
 
 Keine Rechtsauskunft. Siehe README.
 -/

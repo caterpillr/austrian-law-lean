@@ -69,6 +69,8 @@ sind als Schwellen gelesen, die noch eingehalten werden, wenn sie genau erreicht
 * Die Änderung des Generalrevisions-Zeitpunkts nach einer grundlegenden Erneuerung (§ 49a Abs 3) sowie die
   Ausnahmen für vor dem 3. Mai 2004 in Betrieb genommene Seilbahnen (§ 49a Abs 8).
 * Die wiederkehrenden Überprüfungen nach § 49 (fünfjährige Zeitabstände) und die Abtragung (§ 52).
+* Anwendungsbereich und Begriffsbestimmungen (§§ 1 bis 3, darunter in § 2 die Schlepplifte): Was eine Seilbahn oder ein
+  Schlepplift ist, ist Eingabe.
 
 Keine Rechtsauskunft. Siehe README.
 -/
