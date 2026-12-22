@@ -89,7 +89,7 @@ Keine Spannung mit Rechtsprechung: Zu §§ 81a, 82a, 82b und 82c ist nichts verz
 * **‚nur einmal‘ (§ 82 Abs 3):** Ob der Mindestbetrag einmal für beide Tätigkeiten zusammen gilt oder der Tätigkeit als Verwalter zugeordnet wird, sagt der Text nicht: Lesart als Eingabe (`Lesart82`, `auchZwangsverwalter82_lesarten`, `auchZwangsverwalter82_einmal`).
 * **Mindestbetrag und Minderung (§ 82 Abs 1 Satz 2 mit § 82b):** Ob die Minderung auch unter 500 Euro führen kann, sagt der Text nicht: Lesart als Eingabe (`Lesart82b`, `zuspruch82_beispiele`). Das Modell liest ‚in der Regel‘ mit §§ 82a und 82b: ist keine Abweichung geboten, ist die Regelentlohnung zuzusprechen; über einen anderen Betrag sagt der Text dann nichts (‚nicht geregelt‘, kein Umkehrschluss, `zuspruch82_ohne_umstaende`). Ein höherer Betrag hängt nur an der Erhöhung nach § 82a, ein niedrigerer nur an der Verminderung nach § 82b; ist sie geboten, bleibt die Bemessung Ermessen (`offen`), wo der Betrag nicht von vornherein ausscheidet (`zuspruch82_richtung`).
 * **‚zugleich mit der Rechnungslegung‘ (§ 82c Abs 1):** Wann der Anspruch geltend gemacht wurde, ist Tatsache (`Geltendmachung82c`). Abs 1 ist eine Pflicht des Verwalters (`pflicht82c`); eine Folge ihrer Versäumung nennt § 82c nicht. Die Pflicht des Gerichts zur gemeinsamen Entscheidung (Abs 2 Satz 1) hängt nicht an ihr und gilt auch für einen später, vor der Entscheidung über die Rechnung geltend gemachten Anspruch; danach oder ohne Geltendmachung sagt § 82c nichts (`gemeinsam82c`, `gemeinsam82c_ohne_zugleich`).
-* **Frist der Rekursbeantwortung (§ 82c Abs 2 Satz 3):** offener Rahmen zwischen rechnerischem Ende und dem Ende nach § 126 Abs 2 ZPO (`rekurs82c_feiertag`), wie in `Verwalter79.antrag80c`.
+* **Frist der Rekursbeantwortung (§ 82c Abs 2 Satz 3):** Ein Ende an einem freien Tag rückt nach § 126 Abs 2 ZPO über § 78 Abs 1 EO (Verfahrensfrist, `Fristart78.ende78`; `rekurs82c_feiertag`), wie in `Verwalter79.antrag80c`.
 
 ## Befunde
 
@@ -107,7 +107,7 @@ Das Modul `Taetigkeit81` bildet §§ 81 bis 82c EO in Definitionen und Sätzen a
 * **Rundung (`regelCent82_grenzen`, `zuspruch82_rundung`):** Bemessungsgrundlage 10 000,01 Euro: Staffel 1 500,0015 Euro; 1 500,00 Euro sind abgerundet und kaufmännisch die Regel, aufgerundet eine Verminderung ohne Ausschluss.
 * **Auslagen für Dritte (`auslagen82_beispiele`):** ohne Zustimmung des Gerichts ausgeschlossen; mit ihr oder beim Sachverständigen zur Schätzung sagt Abs 4 nichts (notwendige Bedingung).
 * **Geltendmachung (`gemeinsam82c_ohne_zugleich`):** Für alle Zeitpunkte erfüllt nur die Geltendmachung zugleich mit der Rechnungslegung die Pflicht des Verwalters; das Gericht entscheidet gemeinsam auch über einen später, vor der Entscheidung über die Rechnung geltend gemachten Anspruch.
-* **Rekurs (`rekurs82c_feiertag`, `rekurs82c_zustelltag`, `zweiseitig82c_mit_65`, `kostenersatz82c_gegen_78`):** Rekurs zugestellt am 24. 11. 2026: Beantwortung am 8. 12. rechtzeitig, am 9. 12. `offen`, am 10. 12. verspätet. § 82c ordnet die Zweiseitigkeit an, die § 65 Abs 3 Z 3 zulässt (`Rekurs65.zweiseitig65`); für alle Ausgänge der ZPO schließt § 82c Abs 2 Satz 4 den Kostenersatz aus, den § 78 (`Kosten74.sinngemaess78`) sonst weitergäbe.
+* **Rekurs (`rekurs82c_feiertag`, `rekurs82c_zustelltag`, `zweiseitig82c_mit_65`, `kostenersatz82c_gegen_78`):** Rekurs zugestellt am 24. 11. 2026: Beantwortung am 8. und 9. 12. rechtzeitig, am 10. 12. verspätet. § 82c ordnet die Zweiseitigkeit an, die § 65 Abs 3 Z 3 zulässt (`Rekurs65.zweiseitig65`); für alle Ausgänge der ZPO schließt § 82c Abs 2 Satz 4 den Kostenersatz aus, den § 78 (`Kosten74.sinngemaess78`) sonst weitergäbe.
 
 **Annahmen:**
 
@@ -573,13 +573,13 @@ inductive Schritt82c where
   | kostenersatz
   deriving DecidableEq, Repr
 
-/-- **§ 82c Abs 2 Satz 2 bis 4:** Zustellung der Rekursschrift: `besteht`. Rekursbeantwortung ‚binnen 14 Tagen ab Zustellung des Rekurses‘ (Tag der Zustellung und der Einbringung; Ende über `Saeumnis55a.fristEnde56`, Zustelltag zählt nicht, § 126 Abs 2 ZPO offen): rechtzeitig `besteht`, danach `ausgeschlossen`, im offenen Rahmen `offen`. ‚Ein Kostenersatz findet im Rekursverfahren nicht statt‘: `ausgeschlossen`.
+/-- **§ 82c Abs 2 Satz 2 bis 4:** Zustellung der Rekursschrift: `besteht`. Rekursbeantwortung ‚binnen 14 Tagen ab Zustellung des Rekurses‘ (Tag der Zustellung und der Einbringung; Ende über `Saeumnis55a.fristEnde56`, Zustelltag zählt nicht, Verschiebung nach § 126 Abs 2 ZPO): rechtzeitig `besteht`, danach `ausgeschlossen`. ‚Ein Kostenersatz findet im Rekursverfahren nicht statt‘: `ausgeschlossen`.
     * @key p82c/abs2/satz2
     * @key p82c/abs2/satz3
     * @key p82c/abs2/satz4 -/
 def rekurs82c (k : Fristkalender) (zustellung einbringung : KalenderTag) : Schritt82c → Ausgang
   | .zustellung => .besteht
-  | .beantwortung => befugnis ((Saeumnis55a.fristEnde56 k zustellung 14).rechtzeitig einbringung.val.toTag)
+  | .beantwortung => befugnis ((Saeumnis55a.fristEnde56 .verfahren k zustellung 14).rechtzeitig einbringung.val.toTag)
   | .kostenersatz => .ausgeschlossen
 
 /-! ## Sätze -/
@@ -827,16 +827,21 @@ theorem zuspruch82_richtung (l : Lesart82b) (r : Rundung82) (b betrag : Nat) (e 
         · simp at h
         · split at h <;> simp_all
 
-/-- **§ 82c (Fristende am Feiertag):** Rekurs zugestellt am 24. November 2026: Rekursbeantwortung am Tag der Zustellung und am 8. Dezember rechtzeitig, am 9. Dezember `offen` (§ 126 Abs 2 ZPO), am 10. Dezember verspätet. Die Rekursschrift ist zuzustellen; Kostenersatz ausgeschlossen. Gläubiger und Verpflichteter sind einzuvernehmen. -/
+/-- **§ 82c (Fristende am Feiertag):** Rekurs zugestellt am 24. November 2026: Rekursbeantwortung am Tag der Zustellung sowie am 8. und 9. Dezember rechtzeitig (§ 126 Abs 2 ZPO), am 10. Dezember verspätet. Die Rekursschrift ist zuzustellen; Kostenersatz ausgeschlossen. Gläubiger und Verpflichteter sind einzuvernehmen. -/
 theorem rekurs82c_feiertag :
     rekurs82c (argKalender .offen) (kt 2026 11 24) (kt 2026 11 24) .beantwortung = .besteht ∧
     rekurs82c (argKalender .offen) (kt 2026 11 24) (kt 2026 12 8) .beantwortung = .besteht ∧
-    rekurs82c (argKalender .offen) (kt 2026 11 24) (kt 2026 12 9) .beantwortung = .offen ∧
+    rekurs82c (argKalender .offen) (kt 2026 11 24) (kt 2026 12 9) .beantwortung = .besteht ∧
     rekurs82c (argKalender .offen) (kt 2026 11 24) (kt 2026 12 10) .beantwortung = .ausgeschlossen ∧
     rekurs82c (argKalender .offen) (kt 2026 11 24) (kt 2026 12 10) .zustellung = .besteht ∧
     rekurs82c (argKalender .offen) (kt 2026 11 24) (kt 2026 12 10) .kostenersatz = .ausgeschlossen ∧
     einvernahme82c .betreibenderGlaeubiger = .besteht ∧ einvernahme82c .verpflichteter = .besteht ∧
     einvernahme82c .anderer = .nichtGeregelt := by decide +kernel
+
+/-- **§ 82c Abs 2 Satz 3, Ende an einem Werktag:** Rekurs zugestellt am Mittwoch, 25. 11. 2026: Beantwortung am 9. 12. rechtzeitig, am 10. 12. verspätet. Bindet die Länge der Frist. -/
+theorem rekurs82c_werktag :
+    rekurs82c (argKalender .offen) (kt 2026 11 25) (kt 2026 12 9) .beantwortung = .besteht ∧
+    rekurs82c (argKalender .offen) (kt 2026 11 25) (kt 2026 12 10) .beantwortung = .ausgeschlossen := by decide +kernel
 
 /-- **§ 82c Abs 1 und Abs 2 Satz 1 (für alle Zeitpunkte):** Die Pflicht des Verwalters ist nur bei Geltendmachung zugleich mit der Rechnungslegung erfüllt. Das Gericht hat dennoch über jeden Anspruch gemeinsam mit der Rechnung zu entscheiden, der vor dieser Entscheidung geltend gemacht ist, auch über einen später geltend gemachten; über einen erst nach ihr oder nie geltend gemachten sagt § 82c nichts. -/
 theorem gemeinsam82c_ohne_zugleich (g : Geltendmachung82c) :

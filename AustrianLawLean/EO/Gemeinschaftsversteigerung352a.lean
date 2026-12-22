@@ -93,7 +93,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 352a (1 T
 
 * **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht, Befugnis oder Zulässigkeit = ‚besteht‘; ausdrückliche Verneinung (‚bedarf es nicht‘, ‚unzulässig‘, ‚keinesfalls‘, ‚von der Akteneinsicht ausgenommen‘) = ‚ausgeschlossen‘; ‚wenn‘ ohne ‚nur‘ und Schweigen = ‚nicht geregelt‘.
-* Fristen: Der Tag des Ereignisses zählt nicht; ein Ende an einem Samstag, Sonntag oder Feiertag liegt zwischen keiner Verschiebung und § 126 Abs 2 ZPO (offener Rahmen wie `Bewilligung7.rahmen7`). Vier und acht Wochen sind 28 und 56 Tage; die Frist für schriftliche Anbote läuft ab der Bekanntgabe in der Tagsatzung (§ 352b Z 3 Satz 2).
+* Fristen: Der Tag des Ereignisses zählt nicht; ein Ende an einem Samstag, Sonntag oder Feiertag rückt nach § 126 Abs 2 ZPO über § 78 Abs 1 EO (Verfahrensfristen, `Fristart78.ende78`). Vier und acht Wochen sind 28 und 56 Tage; die Frist für schriftliche Anbote läuft ab der Bekanntgabe in der Tagsatzung (§ 352b Z 3 Satz 2).
 * Ob ein Anbot am Tag der Aufgabe oder des Einlangens ‚an das Gericht gerichtet‘ ist, sagt § 352b nicht: Eingabe ist der für die Frist maßgebliche Tag.
 * Zustimmungen, Einigung, Tagsatzung, eigenhändige Öffnung und verschlossenes Kuvert sind Tatsachen; Unerlaubtheit einer Bedingung ist eine Wertung ohne Voreinstellung. Die Einigung auf den Ausrufpreis ist die aller Miteigentümer.
 * Der Vorrang des § 352b Z 2 vor § 85 Abs 4 setzt voraus, dass § 85 Abs 4 für die Versteigerung der Liegenschaft gilt.
@@ -147,12 +147,12 @@ inductive Vorlage352a where
   | anderer
   deriving DecidableEq, Repr
 
-/-- **§ 352a Abs 1 Satz 1 (Fristende):** ‚innerhalb von 14 Tagen nach Zustellung der Exekutionsbewilligung‘: der Tag der Zustellung zählt nicht; ein Ende an einem freien Tag liegt im offenen Rahmen von `Saeumnis55a.fristEnde56`.
+/-- **§ 352a Abs 1 Satz 1 (Fristende):** ‚innerhalb von 14 Tagen nach Zustellung der Exekutionsbewilligung‘: der Tag der Zustellung zählt nicht; ein Ende an einem freien Tag rückt nach § 126 Abs 2 ZPO (`Saeumnis55a.fristEnde56`).
     * @key p352a/abs1/satz1 -/
 def fristEnde352a (k : Fristkalender) (zustellung : KalenderTag) : Ende :=
-  Saeumnis55a.fristEnde56 k zustellung 14
+  Saeumnis55a.fristEnde56 .verfahren k zustellung 14
 
-/-- **§ 352a Abs 1 Satz 1:** Können abweichende Versteigerungsbedingungen vorgelegt werden? Die betreibende Partei mit dem Exekutionsantrag: besteht; später sagt Satz 1 nichts. Die verpflichtete Partei bis zum Ende der Frist (`fristEnde352a`): besteht; danach ist sie von der Handlung ausgeschlossen (§ 144 ZPO über § 78 EO, `ZPO.VersaeumungWiedereinsetzung.ausschlussVonDerHandlung`), im offenen Rahmen offen; vor der Zustellung sagt Satz 1 nichts. Andere nennt er nicht.
+/-- **§ 352a Abs 1 Satz 1:** Können abweichende Versteigerungsbedingungen vorgelegt werden? Die betreibende Partei mit dem Exekutionsantrag: besteht; später sagt Satz 1 nichts. Die verpflichtete Partei bis zum Ende der Frist (`fristEnde352a`): besteht; danach ist sie von der Handlung ausgeschlossen (§ 144 ZPO über § 78 EO, `ZPO.VersaeumungWiedereinsetzung.ausschlussVonDerHandlung`); vor der Zustellung sagt Satz 1 nichts. Andere nennt er nicht.
     * @key p352a/abs1/satz1 -/
 def vorlage352a (k : Fristkalender) : Vorlage352a → Ausgang
   | .betreibender mit => if mit then .besteht else .nichtGeregelt
@@ -324,10 +324,10 @@ def bietverbot352b (p : Person85) : Ausgang :=
 def frist352b (gebote : List Nat) (fristTage : Nat) : Ausgang :=
   if gebote.isEmpty && decide (28 ≤ fristTage) && decide (fristTage ≤ 56) then .besteht else .nichtGeregelt
 
-/-- **§ 352b Z 3 Satz 1 (Fristende):** Das Ende der gesetzten Frist ab der Bekanntgabe in der Tagsatzung (der Tag zählt nicht); ein Ende an einem freien Tag im offenen Rahmen von `Saeumnis55a.fristEnde56`.
+/-- **§ 352b Z 3 Satz 1 (Fristende):** Das Ende der gesetzten Frist ab der Bekanntgabe in der Tagsatzung (der Tag zählt nicht); ein Ende an einem freien Tag rückt nach § 126 Abs 2 ZPO (`Saeumnis55a.fristEnde56`).
     * @key p352b/z3/satz1 -/
 def fristEnde352b (k : Fristkalender) (bekanntgabe : KalenderTag) (fristTage : Nat) : Ende :=
-  Saeumnis55a.fristEnde56 k bekanntgabe fristTage
+  Saeumnis55a.fristEnde56 .verfahren k bekanntgabe fristTage
 
 /-- Wie die Frist mitgeteilt wird (§ 352b Z 3 Satz 2). -/
 inductive Bekanntgabe352b where
@@ -377,7 +377,7 @@ def form352b (a : Anbot352b) : Wertung :=
 def einsicht352b (vomRichterGeoeffnet : Bool) (allgemein : Ausgang) : Ausgang :=
   if vomRichterGeoeffnet then allgemein else .ausgeschlossen
 
-/-- **§ 352b Z 4 Satz 4 (Öffnung):** Hat der Richter die Kuverts an dem Tag zu öffnen? ‚nach Ablauf der Frist, keinesfalls jedoch vor diesem Zeitpunkt‘: vor dem Ende ausgeschlossen, im offenen Rahmen offen, danach durch den Richter eigenhändig in einer öffentlichen Tagsatzung (Tatsachen): besteht. Eine andere Art der Öffnung sieht der Satz nicht vor. Wie rasch ‚unverzüglich‘ ist, rechnet das Modell nicht.
+/-- **§ 352b Z 4 Satz 4 (Öffnung):** Hat der Richter die Kuverts an dem Tag zu öffnen? ‚nach Ablauf der Frist, keinesfalls jedoch vor diesem Zeitpunkt‘: bis zum Ende ausgeschlossen (bei einem offenen Ende dazwischen offen), danach durch den Richter eigenhändig in einer öffentlichen Tagsatzung (Tatsachen): besteht. Eine andere Art der Öffnung sieht der Satz nicht vor. Wie rasch ‚unverzüglich‘ ist, rechnet das Modell nicht.
     * @key p352b/z4/satz4 -/
 def oeffnung352b (fristEnde : Ende) (tag : KalenderTag) (richterEigenhaendig oeffentlicheTagsatzung : Bool) : Ausgang :=
   match fristEnde.rechtzeitig tag.val.toTag with
@@ -400,10 +400,10 @@ def aufforderung352b (w : Wertgrundlage352a) (fristEnde : Ende) (eigenes : Anbot
   else if z eigenes = .ja && andere.all (fun a => z a = .nein || decide (a.betrag < eigenes.betrag)) then .besteht
   else .offen
 
-/-- **§ 352b Z 4 Satz 4 (Erlagsfrist):** ‚zum Erlag des Vadiums binnen 14 Tagen‘ ab der Aufforderung (der Tag zählt nicht); Ende an einem freien Tag im offenen Rahmen von `Saeumnis55a.fristEnde56`.
+/-- **§ 352b Z 4 Satz 4 (Erlagsfrist):** ‚zum Erlag des Vadiums binnen 14 Tagen‘ ab der Aufforderung (der Tag zählt nicht); ein Ende an einem freien Tag rückt nach § 126 Abs 2 ZPO (`Saeumnis55a.fristEnde56`).
     * @key p352b/z4/satz4 -/
 def erlagEnde352b (k : Fristkalender) (aufforderung : KalenderTag) : Ende :=
-  Saeumnis55a.fristEnde56 k aufforderung 14
+  Saeumnis55a.fristEnde56 .verfahren k aufforderung 14
 
 /-- **§ 352b Z 4 Satz 5:** Ist dem Bieter der Zuschlag zu erteilen? Ist er der Aufgeforderte (Ausgang von `aufforderung352b`) und hat er das Vadium rechtzeitig (`erlagEnde352b`) und in der Höhe des § 179 vom Schätzwert oder Ausrufpreis (`Termin177.erlagGenuegt180`) erlegt (Tag und Sicherheit): besteht. Verspätet, zu wenig oder nichts erlegt: Satz 5 sagt nichts. Bieter, die nach § 179 Abs 2 kein Vadium zu erlegen haben: Satz 5 setzt einen Erlag voraus, daher offen.
     * @key p352b/z4/satz5 -/
@@ -428,10 +428,10 @@ def anfechtung352b (s : Sicht5b) (inTagsatzungErteilt : Bool) : Ausgang :=
 
 /-! ## Sätze -/
 
-/-- **§ 352a Abs 1 Satz 1, Frist am Feiertag:** Zustellung am 24. 11. 2026: vierzehn Tage bis zum Feiertag 8. 12.; Vorlage am 8. 12. besteht, am 9. 12. offen, am 10. 12. ausgeschlossen. Zustellung am 30. 11.: Ende am Montag, 14. 12., am 15. 12. ausgeschlossen. Die betreibende Partei mit dem Antrag. -/
+/-- **§ 352a Abs 1 Satz 1, Frist am Feiertag:** Zustellung am 24. 11. 2026: vierzehn Tage bis zum Feiertag 8. 12., verschoben auf den 9. 12.; Vorlage am 8. und 9. 12. besteht, am 10. 12. ausgeschlossen. Zustellung am 30. 11.: Ende am Montag, 14. 12., am 15. 12. ausgeschlossen. Die betreibende Partei mit dem Antrag. -/
 theorem vorlage352a_feiertag :
     vorlage352a kalender2026 (.verpflichteter (kt 2026 11 24) (kt 2026 12 8)) = .besteht ∧
-    vorlage352a kalender2026 (.verpflichteter (kt 2026 11 24) (kt 2026 12 9)) = .offen ∧
+    vorlage352a kalender2026 (.verpflichteter (kt 2026 11 24) (kt 2026 12 9)) = .besteht ∧
     vorlage352a kalender2026 (.verpflichteter (kt 2026 11 24) (kt 2026 12 10)) = .ausgeschlossen ∧
     vorlage352a kalender2026 (.verpflichteter (kt 2026 11 30) (kt 2026 12 14)) = .besteht ∧
     vorlage352a kalender2026 (.verpflichteter (kt 2026 11 30) (kt 2026 12 15)) = .ausgeschlossen ∧
@@ -517,11 +517,11 @@ theorem termin352b_beispiele :
     bietverbot352b .vertreterDesVerpflichteten = .offen ∧ bietverbot352b .schaetzer = .ausgeschlossen ∧
     bietverbot352b .sonstige = .nichtGeregelt := by decide +kernel
 
-/-- **§ 352b Z 3 (Beispiele):** Kein Bietanbot: Frist von 28 bis 56 Tagen; 27 oder 57 Tage verfehlen die Vorgabe. Vier Wochen ab 28. 11. 2026 enden am 26. 12. (Feiertag, Samstag): offen bis 28. 12. Bekanntgabe in der Tagsatzung und in der Ediktsdatei, in Zeitungen nur auf Verfügung; Inhalt nach § 168, Grundriss nach § 170 Abs 3 nur bei Gebäuden. -/
+/-- **§ 352b Z 3 (Beispiele):** Kein Bietanbot: Frist von 28 bis 56 Tagen; 27 oder 57 Tage verfehlen die Vorgabe. Vier Wochen ab 28. 11. 2026 enden rechnerisch am 26. 12. (Feiertag, Samstag), verschoben auf Montag, 28. 12. Bekanntgabe in der Tagsatzung und in der Ediktsdatei, in Zeitungen nur auf Verfügung; Inhalt nach § 168, Grundriss nach § 170 Abs 3 nur bei Gebäuden. -/
 theorem frist352b_beispiele :
     frist352b [] 28 = .besteht ∧ frist352b [] 56 = .besteht ∧ frist352b [] 27 = .nichtGeregelt ∧ frist352b [] 57 = .nichtGeregelt ∧
     frist352b [100] 28 = .nichtGeregelt ∧
-    fristEnde352b kalender2026 (kt 2026 11 28) 28 = .offen (kt 2026 12 26).val.toTag (kt 2026 12 28).val.toTag ∧
+    fristEnde352b kalender2026 (kt 2026 11 28) 28 = .am (kt 2026 12 28).val.toTag ∧
     fristEnde352b kalender2026 (kt 2026 9 7) 56 = .am (kt 2026 11 2).val.toTag ∧
     bekanntgabe352b true .tagsatzung = .besteht ∧ bekanntgabe352b true (.oeffentlich .ediktsdatei false) = .besteht ∧
     bekanntgabe352b true (.oeffentlich .zeitung false) = Edikt167.bekanntmachung170 .zeitung false ∧
@@ -543,7 +543,7 @@ theorem aufforderung352b_beispiele :
     oeffnung352b (fristEnde352b kalender2026 (kt 2026 9 7) 56) (kt 2026 11 3) true true = .besteht ∧
     oeffnung352b (fristEnde352b kalender2026 (kt 2026 9 7) 56) (kt 2026 11 3) false true = .nichtGeregelt ∧
     oeffnung352b (fristEnde352b kalender2026 (kt 2026 9 7) 56) (kt 2026 11 3) true false = .nichtGeregelt ∧
-    oeffnung352b (fristEnde352b kalender2026 (kt 2026 11 28) 28) (kt 2026 12 28) true true = .offen ∧
+    oeffnung352b (fristEnde352b kalender2026 (kt 2026 11 28) 28) (kt 2026 12 28) true true = .ausgeschlossen ∧
     einsicht352b false .besteht = .ausgeschlossen ∧ einsicht352b true .besteht = .besteht ∧
     aufforderung352b (.schaetzwert 30000000) (.am (kt 2026 11 2).val.toTag) (anbotBsp352b 1 25000000 2 true)
       [anbotBsp352b 2 24000000 2 true, anbotBsp352b 3 26000000 3 true] = .besteht ∧
@@ -573,10 +573,10 @@ theorem aufforderung352b_hoechstens_einer (w : Wertgrundlage352a) (e : Ende) (a 
   unfold aufforderung352b
   rcases hz with ⟨ha, hb | hb⟩ <;> simp [ha, hb]
 
-/-- **§ 352b Z 4 Satz 4 und 5 (Beispiele), Schätzwert 300 000 Euro, Aufforderung am 24. 11. 2026:** Vadium von 30 000 Euro bis zum Feiertag 8. 12.: Zuschlag; am 9. 12. offen, am 10. 12. nicht; zu wenig oder nichts erlegt nicht; ein befreiter Bieter offen; ohne Aufforderung nichts. Spannung (OGH RS0125446): der Auftrag in der Tagsatzung ist nicht abgesondert anfechtbar. -/
+/-- **§ 352b Z 4 Satz 4 und 5 (Beispiele), Schätzwert 300 000 Euro, Aufforderung am 24. 11. 2026:** Vadium von 30 000 Euro am Feiertag 8. 12. oder am 9. 12.: Zuschlag; am 10. 12. nicht; zu wenig oder nichts erlegt nicht; ein befreiter Bieter offen; ohne Aufforderung nichts. Spannung (OGH RS0125446): der Auftrag in der Tagsatzung ist nicht abgesondert anfechtbar. -/
 theorem zuschlag352b_feiertag :
     zuschlag352b (.schaetzwert 30000000) .besteht kalender2026 (kt 2026 11 24) .sonstiger (some (kt 2026 12 8, .sparurkunde .einfach 3000000)) = .besteht ∧
-    zuschlag352b (.ausrufpreis 30000000) .besteht kalender2026 (kt 2026 11 24) .sonstiger (some (kt 2026 12 9, .sparurkunde .einfach 3000000)) = .offen ∧
+    zuschlag352b (.ausrufpreis 30000000) .besteht kalender2026 (kt 2026 11 24) .sonstiger (some (kt 2026 12 9, .sparurkunde .einfach 3000000)) = .besteht ∧
     zuschlag352b (.schaetzwert 30000000) .besteht kalender2026 (kt 2026 11 24) .sonstiger (some (kt 2026 12 10, .sparurkunde .einfach 3000000)) = .nichtGeregelt ∧
     zuschlag352b (.schaetzwert 30000000) .besteht kalender2026 (kt 2026 11 24) .sonstiger (some (kt 2026 12 8, .sparurkunde .einfach 2999999)) = .nichtGeregelt ∧
     zuschlag352b (.schaetzwert 30000000) .besteht kalender2026 (kt 2026 11 24) .sonstiger none = .nichtGeregelt ∧
@@ -586,5 +586,10 @@ theorem zuschlag352b_feiertag :
     zuschlag352b (.schaetzwert 30000000) .nichtGeregelt kalender2026 (kt 2026 11 24) .sonstiger (some (kt 2026 12 8, .sparurkunde .einfach 3000000)) = .nichtGeregelt ∧
     anfechtung352b .rechtsprechung true = .ausgeschlossen ∧ anfechtung352b .rechtsprechung false = .nichtGeregelt ∧
     anfechtung352b .wortlaut true = .nichtGeregelt := by decide +kernel
+
+/-- **§ 352b Z 4 Satz 4, Ende an einem Werktag:** Aufforderung am Mittwoch, 25. 11. 2026: vierzehn Tage enden am Mittwoch, 9. 12. Bindet die Länge der Frist. -/
+theorem erlag352b_werktag :
+    erlagEnde352b kalender2026 (kt 2026 11 25) = .am (kt 2026 12 9).val.toTag := by
+  decide
 
 end AustrianLawLean.EO.Gemeinschaftsversteigerung352a

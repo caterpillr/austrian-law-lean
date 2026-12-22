@@ -14,11 +14,12 @@ import AustrianLawLean.EO.Antraege50
 import AustrianLawLean.EO.Saeumnis55a
 import AustrianLawLean.ZPO.FristenFestsetzung
 import AustrianLawLean.ZPO.Beweisregeln266
+import AustrianLawLean.EO.Fristart78
 
 /-!
 # Vereinfachtes Bewilligungsverfahren, Einspruch, Ausdehnung und Verfahrensgrundsätze (§§ 54b, 54c, 54d, 54e, 54f, 55 EO)
 
-Das Modul erfasst die Voraussetzungen des vereinfachten Bewilligungsverfahrens (§ 54b Abs 1 Z 1 bis 5: Exekution wegen Geldforderungen auf das bewegliche Vermögen, Kapital bis 50 000 Euro, keine anderen Urkunden, Herkunft des Titels, keine Bescheinigung der Entziehung) und seine Regeln (Abs 2: Angaben, keine Ausfertigung, Entscheidung nur auf Grund der Angaben, Aufforderung bei Bedenken), den Einspruch des Verpflichteten mit seinen Gründen, seiner Frist und seiner Wirkung auf den Vollzug (§ 54c), den Auftrag zur Vorlage des Titels (§ 54d), die Einstellung und Einschränkung (§ 54e), die Ausdehnung auf weitere Exekutionsmittel (§ 54f) und die Verfahrensgrundsätze des § 55 (ohne mündliche Verhandlung, Form der Einvernehmung, Vertrauensperson, Beweislast, amtswegige Erhebungen). Die Exekutionsmittel rechnen über `Exekutionspaket19.Exekutionsart19` und `Exekutionspaket19.Antrag19`, die Herkunft des Titels über `Exekutionstitel1.Ort2` und `Antraege50.auslaendisch54` (wie § 54 Abs 3), die Urkunden und die Bestätigung über `Antraege50.urkunde54` und `Antraege50.ohneBestaetigung54`, die Angaben nach § 7 Abs 1 über `Bewilligung7.Bestimmtheit7`, die Urkunden nach § 7 Abs 2 über `Bewilligung7.urkundenbeweis7`, die Fristen über `Bewilligung7.rahmen7` und den Beginn nach § 124 ZPO über `ZPO.FristenFestsetzung.fristbeginn`, die Bescheinigung nach § 55 Abs 3 über `ZPO.Beweisregeln266`, die Einschränkung über `Einstellung39.massnahme41`, der neuerliche Vollzug über `Vollzug16.neuerlicherVollzug16`; die Sichten über `Zustaendigkeit5b.Sicht5b`.
+Das Modul erfasst die Voraussetzungen des vereinfachten Bewilligungsverfahrens (§ 54b Abs 1 Z 1 bis 5: Exekution wegen Geldforderungen auf das bewegliche Vermögen, Kapital bis 50 000 Euro, keine anderen Urkunden, Herkunft des Titels, keine Bescheinigung der Entziehung) und seine Regeln (Abs 2: Angaben, keine Ausfertigung, Entscheidung nur auf Grund der Angaben, Aufforderung bei Bedenken), den Einspruch des Verpflichteten mit seinen Gründen, seiner Frist und seiner Wirkung auf den Vollzug (§ 54c), den Auftrag zur Vorlage des Titels (§ 54d), die Einstellung und Einschränkung (§ 54e), die Ausdehnung auf weitere Exekutionsmittel (§ 54f) und die Verfahrensgrundsätze des § 55 (ohne mündliche Verhandlung, Form der Einvernehmung, Vertrauensperson, Beweislast, amtswegige Erhebungen). Die Exekutionsmittel rechnen über `Exekutionspaket19.Exekutionsart19` und `Exekutionspaket19.Antrag19`, die Herkunft des Titels über `Exekutionstitel1.Ort2` und `Antraege50.auslaendisch54` (wie § 54 Abs 3), die Urkunden und die Bestätigung über `Antraege50.urkunde54` und `Antraege50.ohneBestaetigung54`, die Angaben nach § 7 Abs 1 über `Bewilligung7.Bestimmtheit7`, die Urkunden nach § 7 Abs 2 über `Bewilligung7.urkundenbeweis7`, die Fristen über `Fristart78.ende78` und den Beginn nach § 124 ZPO über `ZPO.FristenFestsetzung.fristbeginn`, die Bescheinigung nach § 55 Abs 3 über `ZPO.Beweisregeln266`, die Einschränkung über `Einstellung39.massnahme41`, der neuerliche Vollzug über `Vollzug16.neuerlicherVollzug16`; die Sichten über `Zustaendigkeit5b.Sicht5b`.
 
 Fassung: RIS, geltende Fassung vom 20. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 54b (`NOR40233572`), § 54c (`NOR40234037`), § 54d (`NOR12038088`), § 54e (`NOR40066137`), § 54f (`NOR40233608`), § 55 (`NOR40237075`).
 
@@ -208,7 +209,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 54b (12 Treffer), § 54c (1
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **Gemischter Antrag (§ 54b Abs 1 Z 1):** Beantragt der Gläubiger Exekution auf bewegliches und unbewegliches Vermögen, sagt der Text nicht, ob er Exekution ‚auf das bewegliche Vermögen beantragt‘: `offen`. Ebenso beim Exekutionspaket, wenn der Gläubiger etwas anderes beantragt (`z1_54b_beispiele`).
-* **Fristen des § 54b Abs 2 Z 3 Satz 2, § 54c Abs 2 und § 54d Abs 1:** Ob ein Ende an einem Samstag, Sonntag, Feiertag oder Karfreitag nach § 126 Abs 2 ZPO verschoben wird (über § 78 Abs 1 EO sinngemäß), sagt die EO nicht: offener Rahmen `Bewilligung7.rahmen7` zwischen keiner Verschiebung und § 126 ZPO; eine Hemmung nach § 222 ZPO gibt es nicht (§ 78 Abs 2 Z 3 EO; `einspruchsfrist54c_spaet_wie_126`). Wann die fünf Tage des § 54b Abs 2 Z 3 Satz 2 beginnen, sagt § 54b nicht; das rechnet § 124 ZPO über § 78 Abs 1 EO (Zustellung der Aufforderung an den Gläubiger, `beginn54b`), mit demselben Ende wie § 54d Abs 1 (`aufforderungsfrist54b_wie_54d`, `aufforderungsfrist54b_feiertag`). Die Rekursfrist (`Rekurs65.rekursfristEnde65`) und die Widerspruchsfrist nach §§ 358 und 397 (`Unterlassung355.widerspruchRechtzeitig358`) rechnen dagegen fest mit § 126 Abs 2 ZPO. Einen Grund für diesen Unterschied haben wir im Text nicht gefunden: § 78 Abs 1 EO verweist für alle auf die ZPO, und OGH 3 Ob 60/84 (13. Juni 1984, im Volltext gelesen, `JJT_19840613_OGH0002_0030OB00060_8400000_000`) wendet § 126 Abs 2 ZPO nach § 78 EO im Exekutionsverfahren an, dort auf die Rekursfrist. Der offene Rahmen hier ist also vorsichtiger als dort; ob er bleibt, ist noch zu klären. Erstreckung und Wiedereinsetzung schließt § 58 aus (`fristen54b_mit_58`).
+* **Fristen des § 54b Abs 2 Z 3 Satz 2, § 54c Abs 2 und § 54d Abs 1:** Die EO sagt zum Ende an einem Samstag, Sonntag, Feiertag oder Karfreitag nichts; über § 78 Abs 1 EO rückt es nach § 126 Abs 2 ZPO auf den nächsten Werktag (Verfahrensfristen, Belege in `Fristart78`); eine Hemmung nach § 222 ZPO gibt es nicht (§ 78 Abs 2 Z 3 EO; `einspruchsfrist54c_wie_126`). Wann die fünf Tage des § 54b Abs 2 Z 3 Satz 2 beginnen, sagt § 54b nicht; das rechnet § 124 ZPO über § 78 Abs 1 EO (Zustellung der Aufforderung an den Gläubiger, `beginn54b`), mit demselben Ende wie § 54d Abs 1 (`aufforderungsfrist54b_wie_54d`, `aufforderungsfrist54b_feiertag`). Die Rekursfrist (`Rekurs65.rekursfristEnde65`) und die Widerspruchsfrist nach §§ 358 und 397 (`Unterlassung355.widerspruchRechtzeitig358`) rechnen ebenso. Erstreckung und Wiedereinsetzung schließt § 58 aus (`fristen54b_mit_58`).
 * **Einspruch vor der Zustellung (§ 54c Abs 2):** Der Verpflichtete kann von der Bewilligung vor ihrer Zustellung erfahren, etwa über den Drittschuldner. Ob ein Einspruch vor dem Beginn der Frist schon rechtzeitig ist, sagt der Text nicht: `offen` (`rechtzeitig54c`), ebenso ein anderer Rechtsbehelf nach Abs 1 Satz 3 (`alsEinspruch54c`).
 * **Kosten allein Gegenstand (§ 54b Abs 1 Z 2):** ‚nur dann zu berücksichtigen, wenn sie allein Gegenstand … sind‘ nennt eine notwendige Bedingung; dass sie dann mit ihrem Betrag zählen, ist eine Lesart. Bis 50 000 Euro ist Z 2 so oder so erfüllt, darüber `offen` (`z2_54b`, `kapital54b_grenze`).
 * **Vollstreckbarerklärung als ‚andere Urkunde‘ (§ 54b Abs 1 Z 3 und 4):** § 54 Abs 3 Satz 1 verlangt beim ausländischen Titel ‚auch die Vollstreckbarerklärung samt Bestätigung der Rechtskraft‘. Wörtlich sind das Urkunden neben dem Titel; dann wäre Z 3 für jeden ausländischen Titel verfehlt und die dritte Gruppe der Z 4 liefe leer (`z3_54b_lesarten`). Beide Lesarten (`LesartZ3_54b`, `vereinfachtBeide54b`), zusammen `offen` für den für vollstreckbar erklärten ausländischen Titel (`vereinfacht54b_beispiele`).
@@ -223,7 +224,7 @@ Das Modul `Bewilligungsverfahren54b` bildet §§ 54b bis 55 in Definitionen und 
 * **Voraussetzungen (`vereinfacht54b_beispiele`, `kapital54b_grenze`, `z3_54b_und_7`, `z3_54b_lesarten`, `z4_54b_nach_2`, `z4_54b_wie_54`):** Kapital 50 000 Euro: vereinfachtes Verfahren, um einen Cent mehr nicht (‚nicht geregelt‘); Kosten zählen neben Kapital nicht, allein über der Grenze `offen`. Für alle Lesarten, Termine und Wertungen: Verlangt § 7 Abs 2 Satz 2 Urkunden (`Bewilligung7.urkundenbeweis7` nicht ‚nicht geregelt‘), ist Z 3 nicht erfüllt. Ein Titel nach § 2 Abs 2 (ohne gesonderte Vollstreckbarerklärung) erfüllt Z 4 für jeden Akt. Für alle Orte und Titel verlangt Z 4 die Vollstreckbarerklärung genau dort, wo § 54 Abs 3 sie anzuschließen verlangt (`Antraege50.urkunde54`).
 * **Unterhalt (`vereinfacht54b_unterhalt`):** Rückstand 1 000 Euro, laufender Unterhalt mit 20 000 Euro Jahresleistung: vereinfacht, weil nur die fälligen Ansprüche maßgebend sind (RWZ0000023 erging zur früheren Fassung).
 * **Angaben (`angaben54b_und_7`, `angaben54b_beispiele`):** Für alle Angaben und Titel: Hat der Antrag sie vollständig, besteht auch nach § 7 Abs 1 kein Ausschluss (`Bewilligung7.bestimmt7`); fehlt eine, ist die Bewilligung nach § 7 Abs 1 ausgeschlossen. Den Tag der Bestätigung braucht es nicht bei Titeln, für die § 54 Abs 3 Satz 2 keine Bestätigung verlangt (`Antraege50.ohneBestaetigung54`).
-* **Einspruch und Fristen (`rechtzeitig54c_feiertag`, `einspruchsfrist54c_spaet_wie_126`, `aufforderungsfrist54b_wie_54d`, `fristen54b_mit_58`, `z1_54e_feiertag`):** Zustellung am 24. 11. 2026: Einspruch am Dienstag, 8. 12. (Feiertag) rechtzeitig, am 9. 12. `offen`, am 10. 12. verspätet, am Vortag der Zustellung `offen`. Die Frist der Aufforderung nach § 54b Abs 2 Z 3 beginnt nach § 124 ZPO mit ihrer Zustellung und endet wie die des Vorlageauftrags. Die Fristen der §§ 54b bis 54d sind nach § 58 Abs 1 unerstreckbar; gegen ihre Versäumung gibt es nach § 58 Abs 2 keine Wiedereinsetzung. Für alle Kalender und Tage ist das späteste Ende das Ende nach § 126 ZPO ohne Hemmung (`ZPO.Fristberechnung125.notfristEndeImVerfahren`). Vorlageauftrag am 3. 12.: Vorlage am 8. 12. rechtzeitig, am 9. 12. `offen`, am 10. 12. Einstellung nach Z 1.
+* **Einspruch und Fristen (`rechtzeitig54c_feiertag`, `einspruchsfrist54c_wie_126`, `aufforderungsfrist54b_wie_54d`, `fristen54b_mit_58`, `z1_54e_feiertag`):** Zustellung am 24. 11. 2026: Einspruch am Dienstag, 8. 12. (Feiertag) und am 9. 12. rechtzeitig, am 10. 12. verspätet, am Vortag der Zustellung `offen`. Die Frist der Aufforderung nach § 54b Abs 2 Z 3 beginnt nach § 124 ZPO mit ihrer Zustellung und endet wie die des Vorlageauftrags. Die Fristen der §§ 54b bis 54d sind nach § 58 Abs 1 unerstreckbar; gegen ihre Versäumung gibt es nach § 58 Abs 2 keine Wiedereinsetzung. Für alle Kalender und Tage ist das Ende der Einspruchsfrist das nach § 126 ZPO ohne Hemmung (`ZPO.Fristberechnung125.notfristEndeImVerfahren`). Vorlageauftrag am 3. 12.: Vorlage am 8. und 9. 12. rechtzeitig, am 10. 12. Einstellung nach Z 1.
 * **Ablauf (`ablauf54c_54e`):** Rechtzeitiger Einspruch mit tauglichem Grund, Vorlageauftrag, keine Vorlage bis 10. 12.: Einstellung `besteht`; Vorlage einer übereinstimmenden Ausfertigung am 7. 12.: ‚nicht geregelt‘.
 * **Einschränkung (`massnahme54e_zugUmZug`):** Teilgrund: nach dem Wortlaut Einschränkung wie § 41 Abs 1, bei verschwiegener Zug-um-Zug-Verpflichtung nach der Rechtsprechung Einstellung.
 * **Ausdehnung (`ausdehnung54f_nie_beide`, `neuerlicherVollzug54f_und_16`):** Für alle Eingaben besteht nie in derselben Sicht zugleich die Ausdehnung und der neuerliche Vollzug. Der Ausdehnungsantrag für ein bewilligtes Mittel ist ein Antrag auf neuerlichen Vollzug ohne die Bedingungen von RS0000599 (`Vollzug16.neuerlicherVollzug16`), die für einen neuen Exekutionsantrag gelten.
@@ -262,7 +263,7 @@ Nicht abgebildet sind die Kosten (RWZ0000054, RGZ0000101), die Ergänzung der Be
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 54b, 54c, 54d, 54e, 54f, 55 EO, OGH RS0121802, RS0118934, RS0016150, RS0000035 | `vereinfacht54b_unterhalt`, `z3_54b_und_7`, `einspruchsfrist54c_spaet_wie_126`, `ablauf54c_54e`, `nichtGedeckt54e_und_39`, `ausdehnung54f_nie_beide`
+-- Modultabelle: §§ 54b, 54c, 54d, 54e, 54f, 55 EO, OGH RS0121802, RS0118934, RS0016150, RS0000035 | `vereinfacht54b_unterhalt`, `z3_54b_und_7`, `einspruchsfrist54c_wie_126`, `ablauf54c_54e`, `nichtGedeckt54e_und_39`, `ausdehnung54f_nie_beide`
 
 namespace AustrianLawLean.EO.Bewilligungsverfahren54b
 
@@ -420,11 +421,11 @@ def vorgelegterTitel54b (s : Sicht5b) (abweichung : Wertung) (e : Entscheid54b) 
 def aufforderung54b (bedenkenAusAngaben bedenkenAusGerichtsbekanntem : Wertung) : Ausgang :=
   folgeWenn (Wertung.oder bedenkenAusAngaben bedenkenAusGerichtsbekanntem)
 
-/-- **§ 54d Abs 1:** Das Ende der fünf Tage ab der Zustellung des Vorlageauftrags (‚Diese Frist beginnt mit Zustellung des Vorlageauftrags‘). Der Tag der Zustellung zählt nicht mit; ein Ende an einem freien Tag liegt im offenen Rahmen zwischen keiner Verschiebung und § 126 Abs 2 ZPO (`Bewilligung7.rahmen7`).
+/-- **§ 54d Abs 1:** Das Ende der fünf Tage ab der Zustellung des Vorlageauftrags (‚Diese Frist beginnt mit Zustellung des Vorlageauftrags‘). Der Tag der Zustellung zählt nicht mit; ein Ende an einem freien Tag rückt nach § 126 Abs 2 ZPO (Verfahrensfrist, `Fristart78.ende78`).
     * @key p54d/abs1/satz1
     * @key p54d/abs1/satz2 -/
 def vorlagefristEnde54 (k : Fristkalender) (zustellung : KalenderTag) : Ende :=
-  Bewilligung7.rahmen7 .keine .zpo126 k (zustellung.val.toTag + 5)
+  Fristart78.ende78 .verfahren k (zustellung.val.toTag + 5)
 
 /-- **§ 54b Abs 2 Z 3 Satz 2 mit § 124 ZPO (über § 78 Abs 1 EO):** Mit welchem Tag beginnen die fünf Tage der Aufforderung? Satz 2 sagt es nicht. Die Dauer bestimmt das Gesetz, angeordnet wird die Frist aber durch die Aufforderung des Gerichts; für ihren Beginn gilt § 124 ZPO sinngemäß (`ZPO.FristenFestsetzung.fristbeginn`): ‚mit Zustellung des die Frist anordnenden Beschlusses an die Partei, welcher die Frist zugute kommt‘, hier die Zustellung der Aufforderung an den Gläubiger (die schriftliche Aufforderung bedarf der Zustellung; kein bei der Festsetzung bestimmter anderer Beginn), nicht der Tag, an dem das Gericht sie erlassen hat (`erlassen`). Ist zugestellt, gibt `fristbeginn` den Tag der Zustellung; der Ersatzwert von `Option.getD` wird nie gebraucht.
     * @key p54b/abs2/z3/satz2 -/
@@ -433,11 +434,11 @@ def beginn54b (erlassen zustellung : KalenderTag) : Tag :=
     { andererBeginn := none, zustellungErforderlich := true, zugestelltAm := some zustellung.val.toTag,
       verkuendetAm := erlassen.val.toTag }).getD erlassen.val.toTag
 
-/-- **§ 54b Abs 2 Z 3 Satz 2:** Das Ende der fünf Tage ab dem Beginn nach § 124 ZPO (`beginn54b`); der Tag des Beginns zählt nicht mit; Rahmen wie `vorlagefristEnde54`. Zustellung vor dem Erlassen der Aufforderung ist unmöglich (`none`).
+/-- **§ 54b Abs 2 Z 3 Satz 2:** Das Ende der fünf Tage ab dem Beginn nach § 124 ZPO (`beginn54b`); der Tag des Beginns zählt nicht mit; Verschiebung wie `vorlagefristEnde54`. Zustellung vor dem Erlassen der Aufforderung ist unmöglich (`none`).
     * @key p54b/abs2/z3/satz2 -/
 def aufforderungsfristEnde54b (k : Fristkalender) (erlassen zustellung : KalenderTag) : Option Ende :=
   if zustellung.val.toTag < erlassen.val.toTag then none
-  else some (Bewilligung7.rahmen7 .keine .zpo126 k (beginn54b erlassen zustellung + 5))
+  else some (Fristart78.ende78 .verfahren k (beginn54b erlassen zustellung + 5))
 
 /-! ## Einspruch (§ 54c) -/
 
@@ -475,11 +476,11 @@ def einspruch54c (vereinfacht verpflichteter : Bool) (g : Grund54c) : Ausgang :=
     | .offen => .offen
   else .nichtGeregelt
 
-/-- **§ 54c Abs 2:** Das Ende der Einspruchsfrist: 14 Tage ab Zustellung der schriftlichen Ausfertigung des Bewilligungsbeschlusses an den Verpflichteten (der Tag der Zustellung zählt nicht mit). Ein Ende an einem freien Tag liegt im offenen Rahmen zwischen keiner Verschiebung und § 126 Abs 2 ZPO (`Bewilligung7.rahmen7`); keine Hemmung nach § 222 ZPO (§ 78 Abs 2 Z 3 EO).
+/-- **§ 54c Abs 2:** Das Ende der Einspruchsfrist: 14 Tage ab Zustellung der schriftlichen Ausfertigung des Bewilligungsbeschlusses an den Verpflichteten (der Tag der Zustellung zählt nicht mit). Ein Ende an einem freien Tag rückt nach § 126 Abs 2 ZPO (Verfahrensfrist, `Fristart78.ende78`); keine Hemmung nach § 222 ZPO (§ 78 Abs 2 Z 3 EO).
     * @key p54c/abs2/satz1
     * @key p54c/abs2/satz2 -/
 def einspruchsfristEnde54c (k : Fristkalender) (zustellung : KalenderTag) : Ende :=
-  Bewilligung7.rahmen7 .keine .zpo126 k (zustellung.val.toTag + 14)
+  Fristart78.ende78 .verfahren k (zustellung.val.toTag + 14)
 
 /-- **§ 54c Abs 2:** Ist der am Tag `einbringung` erhobene Einspruch rechtzeitig? Vom Tag der Zustellung bis zum frühesten Ende `ja`, nach dem spätesten `nein`, dazwischen `offen`. Vor der Zustellung an den Verpflichteten ist der Einspruch möglich (er kann von der Bewilligung früher erfahren, etwa über den Drittschuldner); ob er vor dem Beginn der Frist schon zulässig ist, sagt der Text nicht: `offen`.
     * @key p54c/abs2/satz1
@@ -547,7 +548,7 @@ def nachgekommen54e (s : Sicht5b) : Form54d → Wertung
     | .wortlaut => .nein
     | .rechtsprechung => .offen
 
-/-- **§ 54e Abs 1 Z 1 (je Sicht):** Ist der Gläubiger dem Vorlageauftrag am Tag `stichtag` ‚nicht rechtzeitig‘ nachgekommen? Er ist nachgekommen, wenn er bis zum Stichtag innerhalb der Frist (`vorlagefristEnde54`) eine Ausfertigung vorgelegt hat (`nachgekommen54e`); sonst ist Z 1 erfüllt, sobald die Frist am Stichtag abgelaufen ist (am letzten Tag noch nicht; im offenen Rahmen `offen`). Eine Vorlage nach dem Stichtag zählt am Stichtag nicht. Stichtag oder Vorlage vor der Zustellung des Auftrags: `none`.
+/-- **§ 54e Abs 1 Z 1 (je Sicht):** Ist der Gläubiger dem Vorlageauftrag am Tag `stichtag` ‚nicht rechtzeitig‘ nachgekommen? Er ist nachgekommen, wenn er bis zum Stichtag innerhalb der Frist (`vorlagefristEnde54`) eine Ausfertigung vorgelegt hat (`nachgekommen54e`); sonst ist Z 1 erfüllt, sobald die Frist am Stichtag abgelaufen ist (am letzten Tag noch nicht). Eine Vorlage nach dem Stichtag zählt am Stichtag nicht. Stichtag oder Vorlage vor der Zustellung des Auftrags: `none`.
     * @key p54e/abs1/z1 -/
 def z1_54e (s : Sicht5b) (k : Fristkalender) (zustellung : KalenderTag) (vorlage : Option (KalenderTag × Form54d)) (stichtag : KalenderTag) :
     Option Wertung :=
@@ -857,11 +858,11 @@ theorem aufforderungsfrist54b_wie_54d (k : Fristkalender) (e z : KalenderTag) (h
   have hn : ¬ z.val.toTag < e.val.toTag := Nat.not_lt.mpr h
   simp [beginn54b, aufforderungsfristEnde54b, vorlagefristEnde54, ZPO.FristenFestsetzung.fristbeginn, hn]
 
-/-- **§ 54b Abs 2 Z 3 Satz 2, Feiertag:** Aufforderung erlassen am Montag, 30. 11. 2026, zugestellt am Donnerstag, 3. 12.: Beginn am 3. 12. (nicht am 30. 11.), rechnerisches Ende Dienstag, 8. 12. (Feiertag): am 8. 12. rechtzeitig, am 9. 12. `offen`, am 10. 12. verspätet. Zustellung vor dem Erlassen: `none`. -/
+/-- **§ 54b Abs 2 Z 3 Satz 2, Feiertag:** Aufforderung erlassen am Montag, 30. 11. 2026, zugestellt am Donnerstag, 3. 12.: Beginn am 3. 12. (nicht am 30. 11.), rechnerisches Ende Dienstag, 8. 12. (Feiertag): am 8. und 9. 12. rechtzeitig, am 10. 12. verspätet. Zustellung vor dem Erlassen: `none`. -/
 theorem aufforderungsfrist54b_feiertag :
     beginn54b (kt 2026 11 30) (kt 2026 12 3) = (kt 2026 12 3).val.toTag ∧
     (aufforderungsfristEnde54b kalender2026 (kt 2026 11 30) (kt 2026 12 3)).map (fun e => e.rechtzeitig (kt 2026 12 8).val.toTag) = some .ja ∧
-    (aufforderungsfristEnde54b kalender2026 (kt 2026 11 30) (kt 2026 12 3)).map (fun e => e.rechtzeitig (kt 2026 12 9).val.toTag) = some .offen ∧
+    (aufforderungsfristEnde54b kalender2026 (kt 2026 11 30) (kt 2026 12 3)).map (fun e => e.rechtzeitig (kt 2026 12 9).val.toTag) = some .ja ∧
     (aufforderungsfristEnde54b kalender2026 (kt 2026 11 30) (kt 2026 12 3)).map (fun e => e.rechtzeitig (kt 2026 12 10).val.toTag) = some .nein ∧
     aufforderungsfristEnde54b kalender2026 (kt 2026 12 3) (kt 2026 11 30) = none := by decide
 
@@ -872,43 +873,35 @@ theorem einspruch54c_beispiele :
     einspruch54c true true .nachtraeglicheAenderung = .offen ∧
     einspruch54c false true .titelFehlt = .nichtGeregelt ∧ einspruch54c true false .titelFehlt = .nichtGeregelt := by decide
 
-/-- **§ 54c Abs 2, Feiertag:** Zustellung am Dienstag, 24. 11. 2026; das rechnerische Ende ist Dienstag, 8. 12. (Feiertag). Einspruch am Tag der Zustellung und am 8. 12. `ja`, am 9. 12. `offen` (Rahmen bis § 126 ZPO), am 10. 12. `nein`; am Vortag der Zustellung (vor dem Beginn der Frist) `offen`. Ein anderer Rechtsbehelf mit den Mängeln am 8. 12. ist als Einspruch zu behandeln, am 10. 12. nicht, am Vortag der Zustellung `offen`, ohne die Mängel nie. -/
+/-- **§ 54c Abs 2, Feiertag:** Zustellung am Dienstag, 24. 11. 2026; das rechnerische Ende ist Dienstag, 8. 12. (Feiertag). Einspruch am Tag der Zustellung, am 8. 12. und am 9. 12. (§ 126 Abs 2 ZPO) `ja`, am 10. 12. `nein`; am Vortag der Zustellung (vor dem Beginn der Frist) `offen`. Ein anderer Rechtsbehelf mit den Mängeln am 8. oder 9. 12. ist als Einspruch zu behandeln, am 10. 12. nicht, am Vortag der Zustellung `offen`, ohne die Mängel nie. -/
 theorem rechtzeitig54c_feiertag :
     rechtzeitig54c kalender2026 (kt 2026 11 24) (kt 2026 11 24) = .ja ∧
     rechtzeitig54c kalender2026 (kt 2026 11 24) (kt 2026 12 8) = .ja ∧
-    rechtzeitig54c kalender2026 (kt 2026 11 24) (kt 2026 12 9) = .offen ∧
+    rechtzeitig54c kalender2026 (kt 2026 11 24) (kt 2026 12 9) = .ja ∧
     rechtzeitig54c kalender2026 (kt 2026 11 24) (kt 2026 12 10) = .nein ∧
     rechtzeitig54c kalender2026 (kt 2026 11 24) (kt 2026 11 23) = .offen ∧
     alsEinspruch54c kalender2026 (kt 2026 11 24) (kt 2026 12 8) true = .besteht ∧
     alsEinspruch54c kalender2026 (kt 2026 11 24) (kt 2026 12 10) true = .nichtGeregelt ∧
-    alsEinspruch54c kalender2026 (kt 2026 11 24) (kt 2026 12 9) true = .offen ∧
+    alsEinspruch54c kalender2026 (kt 2026 11 24) (kt 2026 12 9) true = .besteht ∧
     alsEinspruch54c kalender2026 (kt 2026 11 24) (kt 2026 11 23) true = .offen ∧
     alsEinspruch54c kalender2026 (kt 2026 11 24) (kt 2026 12 8) false = .nichtGeregelt := by decide
 
-/-- **§ 54c Abs 2 mit § 126 ZPO und § 78 Abs 2 Z 3 EO (für alle Kalender und Tage):** Das späteste Ende der Einspruchsfrist ist das Ende nach § 126 Abs 2 ZPO ohne Hemmung nach § 222 ZPO (`ZPO.Fristberechnung125.notfristEndeImVerfahren` außerhalb eines Rechtsmittelverfahrens); der Rahmen ist derselbe wie `ZPO.Bevollmaechtigte34.tagesfristEndeOffen`. -/
-theorem einspruchsfrist54c_spaet_wie_126 (k : Fristkalender) (z : KalenderTag) (a : ZPO.Fristberechnung125.Verfahrensart222) (g : Bool) :
-    einspruchsfristEnde54c k z = ZPO.Bevollmaechtigte34.tagesfristEndeOffen k z.val.toTag 14 ∧
-    (einspruchsfristEnde54c k z).spaet = (ZPO.Fristberechnung125.notfristEndeImVerfahren k .anderes a g z.val.toTag 14).spaet := by
-  have h1 : einspruchsfristEnde54c k z = ZPO.Bevollmaechtigte34.tagesfristEndeOffen k z.val.toTag 14 :=
-    Mitwirkung27a.rahmen7_wie_tagesfrist27a k z.val.toTag 14
-  refine ⟨h1, ?_⟩
-  rw [h1]
-  have h2 := ZPO.Bevollmaechtigte34.tagesfristEnde_ist_zpo126_ende k z.val.toTag 14
-  have haus : ∀ f s : Tag, (Ende.aus f s).spaet = s := by
-    intro f s; unfold Ende.aus; split <;> simp_all [Ende.spaet]
-  simp only [ZPO.Bevollmaechtigte34.tagesfristEndeOffen, haus, ZPO.Fristberechnung125.notfristEndeImVerfahren,
-    ZPO.Fristberechnung125.hemmung222]
-  simp [h2, Ende.spaet]
+/-- **§ 54c Abs 2 mit § 126 ZPO und § 78 Abs 2 Z 3 EO (für alle Kalender und Tage):** Die Einspruchsfrist endet nach § 126 Abs 2 ZPO ohne Hemmung nach § 222 ZPO (`ZPO.Fristberechnung125.notfristEndeImVerfahren` außerhalb eines Rechtsmittelverfahrens). -/
+theorem einspruchsfrist54c_wie_126 (k : Fristkalender) (z : KalenderTag) (a : ZPO.Fristberechnung125.Verfahrensart222) (g : Bool) :
+    einspruchsfristEnde54c k z = ZPO.Fristberechnung125.notfristEndeImVerfahren k .anderes a g z.val.toTag 14 := by
+  have h := ZPO.Bevollmaechtigte34.tagesfristEnde_ist_zpo126_ende k z.val.toTag 14
+  unfold einspruchsfristEnde54c Fristart78.ende78
+  simp [h, ZPO.Fristberechnung125.notfristEndeImVerfahren, ZPO.Fristberechnung125.hemmung222]
 
-/-- **§§ 54b bis 54d mit § 58 Abs 1 und 2 (für alle Wiedereinsetzungsanträge):** Die fünf Tage der Aufforderung (§ 54b Abs 2 Z 3 Satz 2), die 14 Tage des Einspruchs (§ 54c Abs 2) und die fünf Tage des Vorlageauftrags (§ 54d Abs 1) sind ‚im gegenwärtigen Gesetz bestimmte Fristen‘, für die §§ 54b bis 54d nichts anderes anordnen: unerstreckbar (`Saeumnis55a.erstreckung58`). Gegen ihre Versäumung gibt es keine Wiedereinsetzung (`wiedereinsetzung54b`): Einspruch am 10. 12. nach Zustellung am 24. 11. 2026 (verspätet) und Vorlage nach dem Vorlageauftrag vom 3. 12. bis zum 10. 12. nicht nachgeholt: `ausgeschlossen`; Einspruch am 9. 12. (Rahmen offen): `offen`; am 8. 12.: nichts versäumt. -/
+/-- **§§ 54b bis 54d mit § 58 Abs 1 und 2 (für alle Wiedereinsetzungsanträge):** Die fünf Tage der Aufforderung (§ 54b Abs 2 Z 3 Satz 2), die 14 Tage des Einspruchs (§ 54c Abs 2) und die fünf Tage des Vorlageauftrags (§ 54d Abs 1) sind ‚im gegenwärtigen Gesetz bestimmte Fristen‘, für die §§ 54b bis 54d nichts anderes anordnen: unerstreckbar (`Saeumnis55a.erstreckung58`). Gegen ihre Versäumung gibt es keine Wiedereinsetzung (`wiedereinsetzung54b`): Einspruch am 10. 12. nach Zustellung am 24. 11. 2026 (verspätet) und Vorlage nach dem Vorlageauftrag vom 3. 12. bis zum 10. 12. nicht nachgeholt: `ausgeschlossen`; Einspruch am 8. oder 9. 12.: nichts versäumt. -/
 theorem fristen54b_mit_58 (a : ZPO.VersaeumungWiedereinsetzung.Wiedereinsetzungsantrag) :
     Saeumnis55a.erstreckung58 true false = .ausgeschlossen ∧
     wiedereinsetzung54b (Wertung.nicht (rechtzeitig54c kalender2026 (kt 2026 11 24) (kt 2026 12 10))) a = .ausgeschlossen ∧
-    wiedereinsetzung54b (Wertung.nicht (rechtzeitig54c kalender2026 (kt 2026 11 24) (kt 2026 12 9))) a = .offen ∧
+    wiedereinsetzung54b (Wertung.nicht (rechtzeitig54c kalender2026 (kt 2026 11 24) (kt 2026 12 9))) a = .nichtGeregelt ∧
     wiedereinsetzung54b (Wertung.nicht (rechtzeitig54c kalender2026 (kt 2026 11 24) (kt 2026 12 8))) a = .nichtGeregelt ∧
     (z1_54e .wortlaut kalender2026 (kt 2026 12 3) none (kt 2026 12 10)).map (fun z => wiedereinsetzung54b z a) = some .ausgeschlossen := by
   have h10 : rechtzeitig54c kalender2026 (kt 2026 11 24) (kt 2026 12 10) = .nein := by decide
-  have h9 : rechtzeitig54c kalender2026 (kt 2026 11 24) (kt 2026 12 9) = .offen := by decide
+  have h9 : rechtzeitig54c kalender2026 (kt 2026 11 24) (kt 2026 12 9) = .ja := by decide
   have h8 : rechtzeitig54c kalender2026 (kt 2026 11 24) (kt 2026 12 8) = .ja := by decide
   have hz : z1_54e .wortlaut kalender2026 (kt 2026 12 3) none (kt 2026 12 10) = some .ja := by decide
   rw [h10, h9, h8, hz]
@@ -928,14 +921,14 @@ theorem pruefung54d_sichten :
     pruefung54d .rechtsprechung .nein true .andereArt = .offen ∧ pruefung54d .wortlaut .nein false .andereArt = .offen ∧
     pruefung54d .wortlaut .offen false .andereArt = .offen := by decide
 
-/-- **§ 54e Abs 1 Z 1, Feiertag:** Zustellung des Vorlageauftrags am Donnerstag, 3. 12. 2026; das rechnerische Ende ist Dienstag, 8. 12. (Feiertag). Vorlage einer Ausfertigung am Tag der Zustellung oder am 8. 12.: `nein`; am 9. 12. `offen`; am 10. 12. `ja`. Ohne Vorlage am Stichtag 8. 12. `nein` (die Frist läuft), am 9. 12. `offen`, am 10. 12. `ja`. Vorlage am 11. 12., Stichtag 10. 12.: zählt noch nicht (`ja`). Stichtag am Tag der Zustellung ohne Vorlage: `nein`. Stichtag oder Vorlage vor der Zustellung: `none`. -/
+/-- **§ 54e Abs 1 Z 1, Feiertag:** Zustellung des Vorlageauftrags am Donnerstag, 3. 12. 2026; das rechnerische Ende ist Dienstag, 8. 12. (Feiertag). Vorlage einer Ausfertigung am Tag der Zustellung oder am 8. oder 9. 12.: `nein`; am 10. 12. `ja`. Ohne Vorlage am Stichtag 8. oder 9. 12. `nein` (die Frist läuft), am 10. 12. `ja`. Vorlage am 11. 12., Stichtag 10. 12.: zählt noch nicht (`ja`). Stichtag am Tag der Zustellung ohne Vorlage: `nein`. Stichtag oder Vorlage vor der Zustellung: `none`. -/
 theorem z1_54e_feiertag :
     z1_54e .wortlaut kalender2026 (kt 2026 12 3) (some (kt 2026 12 3, .ausfertigung)) (kt 2026 12 15) = some .nein ∧
     z1_54e .wortlaut kalender2026 (kt 2026 12 3) (some (kt 2026 12 8, .ausfertigung)) (kt 2026 12 15) = some .nein ∧
-    z1_54e .wortlaut kalender2026 (kt 2026 12 3) (some (kt 2026 12 9, .ausfertigung)) (kt 2026 12 15) = some .offen ∧
+    z1_54e .wortlaut kalender2026 (kt 2026 12 3) (some (kt 2026 12 9, .ausfertigung)) (kt 2026 12 15) = some .nein ∧
     z1_54e .wortlaut kalender2026 (kt 2026 12 3) (some (kt 2026 12 10, .ausfertigung)) (kt 2026 12 15) = some .ja ∧
     z1_54e .wortlaut kalender2026 (kt 2026 12 3) none (kt 2026 12 8) = some .nein ∧
-    z1_54e .wortlaut kalender2026 (kt 2026 12 3) none (kt 2026 12 9) = some .offen ∧
+    z1_54e .wortlaut kalender2026 (kt 2026 12 3) none (kt 2026 12 9) = some .nein ∧
     z1_54e .wortlaut kalender2026 (kt 2026 12 3) none (kt 2026 12 10) = some .ja ∧
     z1_54e .wortlaut kalender2026 (kt 2026 12 3) (some (kt 2026 12 11, .ausfertigung)) (kt 2026 12 10) = some .ja ∧
     z1_54e .wortlaut kalender2026 (kt 2026 12 3) none (kt 2026 12 3) = some .nein ∧

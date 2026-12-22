@@ -312,7 +312,7 @@ def auftrag301 (andersBeantragt verwalterBestellt ermittelt : Bool) : Ausgang :=
 /-- **§ 301 Abs 1 Satz 1 (Frist):** ‚binnen vier Wochen‘ ab der Zustellung des Auftrags; der Zustelltag zählt nicht (§ 125 ZPO), Ende am gleichnamigen Wochentag. Ob ein Ende an einem freien Tag nach § 126 Abs 2 ZPO verschoben wird, ist offen (Erklärung eines Dritten, keine Prozesshandlung): offener Rahmen nach `Saeumnis55a.fristEnde56`; das frühe Ende ist das der Wochenfrist nach `ZPO.Fristberechnung125.wochenfristEnde` (`erklaerungsfrist301_woche`).
     * @key p301/abs1/satz1 -/
 def erklaerungsfristEnde301 (k : Fristkalender) (zustellung : KalenderTag) : Ende :=
-  Saeumnis55a.fristEnde56 k zustellung 28
+  Saeumnis55a.fristEnde56 .ungeklaert k zustellung 28
 
 /-- **§ 301 Abs 1 Satz 1 (rechtzeitig):** Ist die am Abgabetag abgegebene Erklärung rechtzeitig? Nach dem Ende `erklaerungsfristEnde301` (im offenen Rahmen `offen`); eine Abgabe vor der Zustellung ist unmöglich (`none`).
     * @key p301/abs1/satz1 -/
@@ -701,7 +701,7 @@ theorem erklaerungsfrist301_woche (k : Fristkalender) (z : KalenderTag) :
       cases AVG.Fristen.maxVerschiebung <;> simp [Grundlagen.Fristende.verschiebeP, Grundlagen.Fristende.Regel.frei]
     unfold Grundlagen.Fristende.Regel.ende; cases k.karfreitagNotifiziert <;> simp [h0, Ende.aus]
   have hle := Grundlagen.Fristende.ende_frueh_nie_frueher .zpo126 k (z.val.toTag + 28)
-  unfold erklaerungsfristEnde301 Saeumnis55a.fristEnde56 Bewilligung7.rahmen7
+  unfold erklaerungsfristEnde301 Saeumnis55a.fristEnde56 Fristart78.ende78 Bewilligung7.rahmen7
   rw [Grundlagen.Fristende.aus_frueh, hk]
   have ha : (Ende.am (z.val.toTag + 28)).frueh = z.val.toTag + 28 := rfl
   rw [ha, Nat.min_eq_left hle]

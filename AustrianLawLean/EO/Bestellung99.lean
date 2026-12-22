@@ -80,7 +80,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 99 (16 Treffer, nur die ers
 * **‚§ 130 sinngemäß‘ (§ 99c Satz 3):** Statt der Rechtskraft des Einstellungsbeschlusses gilt die des Aufschiebungsbeschlusses (Tatsache); ‚Im Übrigen‘ greift erst nach Satz 2, deshalb keine Löschung der Anmerkung, obwohl § 130 sie verlangt (`folge99c_beispiele`). Im Übrigen rechnet `folge130` wie das Original `Einstellung128.einstellungsfolge130` (Superädifikat ohne bücherliche Anmerkung, Anweisung zur Verständigung nur bei nach § 110 Aufgeforderten, Herausgabe nur bei einem Restbetrag).
 * **Neubestellung nach der Enthebung (§ 99c Satz 3):** Ob nach der Enthebung wegen der Aufschiebung § 80c Abs 4 Satz 1 über § 79 Abs 4 eine Neubestellung verlangt oder § 99c ‚anderes‘ anordnet, sagt der Text nicht: Lesart als Eingabe (`Lesart99c`, `neubestellung99c_lesarten`).
 * **Eigener Verwalter vor der Ernennung (§ 100 Abs 1):** Abs 1 verlangt den Auftrag an den zu ernennenden Verwalter, schließt aber nicht ausdrücklich aus, für den anderen Gläubiger einen eigenen zu bestellen (‚nicht geregelt‘, `beitritt100`); ausdrücklich ausgeschlossen ist das erst nach der Ernennung (Abs 2).
-* **‚fruchtloser Ablauf‘ (§ 101 Satz 2 und 3):** Ein Dartun nach dem Ende der Frist macht den Ablauf nach dem Modell nicht fruchtbar (wie `Saeumnis55a.fristVersaeumt56`); das Ende bleibt zwischen dem rechnerischen Ende und dem Ende nach § 126 Abs 2 ZPO offen. Satz 3 nennt ‚der Frist‘ ohne eigenen Auftrag; das Modell liest sie als die Frist des Satzes 1 und rechnet sie wie in Satz 2 (`einstellung101`, `einstellung101_wie_abweisung101`).
+* **‚fruchtloser Ablauf‘ (§ 101 Satz 2 und 3):** Ein Dartun nach dem Ende der Frist macht den Ablauf nach dem Modell nicht fruchtbar (wie `Saeumnis55a.fristVersaeumt56`); ein Ende an einem freien Tag rückt nach § 126 Abs 2 ZPO über § 78 Abs 1 EO (Verfahrensfrist, `Fristart78.ende78`). Satz 3 nennt ‚der Frist‘ ohne eigenen Auftrag; das Modell liest sie als die Frist des Satzes 1 und rechnet sie wie in Satz 2 (`einstellung101`, `einstellung101_wie_abweisung101`).
 
 ## Befunde
 
@@ -94,7 +94,7 @@ Das Modul `Bestellung99` bildet §§ 99 bis 101 EO in Definitionen und Sätzen a
 * **Aufschiebung nach § 99b (`aufschiebung99b_grenze`, `aufschiebung99b_existenzminimum`, `aufschiebung99b_monoton`):** Forderung 10 000 Euro samt 500 Euro: 10 500 Euro voraussichtlich pfändbar genügen, ein Cent weniger nicht. Mit 3 000 Euro Monatsgrundlage ohne Unterhaltspflicht sind 14 212,80 Euro im Jahr pfändbar (`Existenzminimum.pfaendbar`), mit einer Unterhaltspflicht reicht derselbe Bezug für 14 212,80 Euro nicht. Für alle Beträge gilt: Wer bei einem Betrag aufzuschieben hat, auch bei jedem höheren.
 * **§ 99c und § 43 (`folge99c_und_43`, `folge99c_beispiele`):** Bei der Aufschiebung nach § 45a werden vollzogene Akte aufgehoben, wo § 43 Abs 1 sie bestehen ließe; der Ausschluss der Löschung (Satz 2) geht der Löschung nach § 130 vor (die Folge liest die übrigen Tatsachen nicht).
 * **Beitritt (`bestellungMitBeitritt100_vorrang`, `bestellungMitBeitritt100_beispiel`):** Für alle Eingaben ist nach der Ernennung eines Verwalters kein neuer zu bestellen, auch mit Erlag des Vorschusses; sonst gilt `bestellung99`.
-* **Undurchführbarkeit (`abweisung101_feiertag`, `einstellung101_feiertag`, `einstellung101_nach_ablauf`, `einstellung101_wie_abweisung101`):** Auftrag zugestellt am 24. 11. 2026, 14 Tage: Abweisung am 8. 12. (Feiertag) nicht, am 9. 12. `offen`, ab 10. 12. Einstellung nach Satz 3 mit derselben Frist: am 10. 12., nicht beseitigbar sofort (`einstellung101_feiertag`). Für alle Wertungen der Beseitigbarkeit ist nach fruchtlosem Ablauf einzustellen (`einstellung101_nach_ablauf`), und für alle Eingaben fällt die Einstellung auf denselben Tag wie die Abweisung (`einstellung101_wie_abweisung101`).
+* **Undurchführbarkeit (`abweisung101_feiertag`, `einstellung101_feiertag`, `einstellung101_nach_ablauf`, `einstellung101_wie_abweisung101`):** Auftrag zugestellt am 24. 11. 2026, 14 Tage: Abweisung am 8. 12. (Feiertag) und am 9. 12. nicht, ab 10. 12. Einstellung nach Satz 3 mit derselben Frist: am 10. 12., nicht beseitigbar sofort (`einstellung101_feiertag`). Für alle Wertungen der Beseitigbarkeit ist nach fruchtlosem Ablauf einzustellen (`einstellung101_nach_ablauf`), und für alle Eingaben fällt die Einstellung auf denselben Tag wie die Abweisung (`einstellung101_wie_abweisung101`).
 
 **Annahmen:**
 
@@ -422,11 +422,11 @@ def auftrag101 (g : Zustaendigkeit5b.Gerichte) (antragBei : Nat) (undurchfuehrba
   if antragBei = g.vollzug then .nichtGeregelt
   else folgeWenn (Wertung.und undurchfuehrbar beseitigbar)
 
-/-- **§ 101 Satz 2:** Ist der Exekutionsantrag am Tag abzuweisen? ‚Nach fruchtlosem Ablauf dieser Frist‘: Wurde nach Satz 1 aufgetragen (`auftrag101`), dann nach dem Ablauf der Frist ohne Dartun innerhalb der Frist. Die Frist läuft ab der Zustellung des Auftrags; ihr Ende und die Säumnis rechnen wie `Saeumnis55a.fristVersaeumt56` (Tage als Eingabe, Zustelltag zählt nicht, § 126 Abs 2 ZPO offen; ein Dartun nach dem Ende macht den Ablauf nicht fruchtbar). Frist von null Tagen oder Dartun vor der Zustellung: `none`.
+/-- **§ 101 Satz 2:** Ist der Exekutionsantrag am Tag abzuweisen? ‚Nach fruchtlosem Ablauf dieser Frist‘: Wurde nach Satz 1 aufgetragen (`auftrag101`), dann nach dem Ablauf der Frist ohne Dartun innerhalb der Frist. Die Frist läuft ab der Zustellung des Auftrags; ihr Ende und die Säumnis rechnen wie `Saeumnis55a.fristVersaeumt56` (Tage als Eingabe, Zustelltag zählt nicht, Verschiebung nach § 126 Abs 2 ZPO; ein Dartun nach dem Ende macht den Ablauf nicht fruchtbar). Frist von null Tagen oder Dartun vor der Zustellung: `none`.
     * @key p101/t1/satz2 -/
 def abweisung101 (g : Zustaendigkeit5b.Gerichte) (antragBei : Nat) (undurchfuehrbar beseitigbar : Wertung) (k : Fristkalender)
     (zustellung : KalenderTag) (tage : Nat) (dargetan : Option KalenderTag) (tag : KalenderTag) : Option Ausgang :=
-  (Saeumnis55a.fristVersaeumt56 k zustellung tage dargetan tag).map fun fruchtlos =>
+  (Saeumnis55a.fristVersaeumt56 .verfahren k zustellung tage dargetan tag).map fun fruchtlos =>
     match auftrag101 g antragBei undurchfuehrbar beseitigbar with
     | .besteht => folgeWenn fruchtlos
     | .offen => if fruchtlos = .nein then .nichtGeregelt else .offen
@@ -439,8 +439,8 @@ def einstellung101 (erstAusVollzugsstand : Bool) (beseitigbar : Wertung) (k : Fr
   if !erstAusVollzugsstand then some .nichtGeregelt
   else match beseitigbar with
     | .nein => some .besteht
-    | .ja => (Saeumnis55a.fristVersaeumt56 k zustellung tage dargetan tag).map folgeWenn
-    | .offen => (Saeumnis55a.fristVersaeumt56 k zustellung tage dargetan tag).map fun fruchtlos =>
+    | .ja => (Saeumnis55a.fristVersaeumt56 .verfahren k zustellung tage dargetan tag).map folgeWenn
+    | .offen => (Saeumnis55a.fristVersaeumt56 .verfahren k zustellung tage dargetan tag).map fun fruchtlos =>
         if fruchtlos = .ja then .besteht else .offen
 
 /-! ## Sätze -/
@@ -627,15 +627,15 @@ theorem auftrag101_beispiele :
     auftrag101 ⟨1, 2⟩ 1 .ja .offen = .offen ∧ auftrag101 ⟨1, 2⟩ 1 .nein .ja = .nichtGeregelt ∧
     auftrag101 ⟨1, 2⟩ 2 .ja .ja = .nichtGeregelt := by decide
 
-/-- **§ 101 Satz 2, Fristende auf einem Feiertag:** Auftrag zugestellt am Dienstag, 24. 11. 2026, Frist 14 Tage: Ende am Feiertag 8. 12. oder (§ 126 Abs 2 ZPO) am 9. 12. Ohne Dartun: Abweisung am 8. 12. ‚nicht geregelt‘, am 9. 12. `offen`, am 10. 12. `besteht`; am Tag der Zustellung ‚nicht geregelt‘. Dartun am 8. 12.: keine Abweisung; am 9. 12. `offen`; am 10. 12. zu spät. Beim Vollzugsgericht beantragt ‚nicht geregelt‘; Frist null Tage oder Dartun vor der Zustellung `none`. -/
+/-- **§ 101 Satz 2, Fristende auf einem Feiertag:** Auftrag zugestellt am Dienstag, 24. 11. 2026, Frist 14 Tage: rechnerisches Ende am Feiertag 8. 12., nach § 126 Abs 2 ZPO am 9. 12. Ohne Dartun: Abweisung am 8. und 9. 12. ‚nicht geregelt‘, am 10. 12. `besteht`; am Tag der Zustellung ‚nicht geregelt‘. Dartun am 8. oder 9. 12.: keine Abweisung; am 10. 12. zu spät. Beim Vollzugsgericht beantragt ‚nicht geregelt‘; Frist null Tage oder Dartun vor der Zustellung `none`. -/
 theorem abweisung101_feiertag :
-    Saeumnis55a.fristEnde56 (argKalender .offen) (kt 2026 11 24) 14 = .offen (tagNr 2026 12 8) (tagNr 2026 12 9) ∧
+    Saeumnis55a.fristEnde56 .verfahren (argKalender .offen) (kt 2026 11 24) 14 = .am (tagNr 2026 12 9) ∧
     abweisung101 ⟨1, 2⟩ 1 .ja .ja (argKalender .offen) (kt 2026 11 24) 14 none (kt 2026 12 8) = some .nichtGeregelt ∧
-    abweisung101 ⟨1, 2⟩ 1 .ja .ja (argKalender .offen) (kt 2026 11 24) 14 none (kt 2026 12 9) = some .offen ∧
+    abweisung101 ⟨1, 2⟩ 1 .ja .ja (argKalender .offen) (kt 2026 11 24) 14 none (kt 2026 12 9) = some .nichtGeregelt ∧
     abweisung101 ⟨1, 2⟩ 1 .ja .ja (argKalender .offen) (kt 2026 11 24) 14 none (kt 2026 12 10) = some .besteht ∧
     abweisung101 ⟨1, 2⟩ 1 .ja .ja (argKalender .offen) (kt 2026 11 24) 14 none (kt 2026 11 24) = some .nichtGeregelt ∧
     abweisung101 ⟨1, 2⟩ 1 .ja .ja (argKalender .offen) (kt 2026 11 24) 14 (some (kt 2026 12 8)) (kt 2026 12 15) = some .nichtGeregelt ∧
-    abweisung101 ⟨1, 2⟩ 1 .ja .ja (argKalender .offen) (kt 2026 11 24) 14 (some (kt 2026 12 9)) (kt 2026 12 15) = some .offen ∧
+    abweisung101 ⟨1, 2⟩ 1 .ja .ja (argKalender .offen) (kt 2026 11 24) 14 (some (kt 2026 12 9)) (kt 2026 12 15) = some .nichtGeregelt ∧
     abweisung101 ⟨1, 2⟩ 1 .ja .ja (argKalender .offen) (kt 2026 11 24) 14 (some (kt 2026 12 10)) (kt 2026 12 15) = some .besteht ∧
     abweisung101 ⟨1, 2⟩ 2 .ja .ja (argKalender .offen) (kt 2026 11 24) 14 none (kt 2026 12 15) = some .nichtGeregelt ∧
     abweisung101 ⟨1, 2⟩ 1 .ja .offen (argKalender .offen) (kt 2026 11 24) 14 none (kt 2026 12 15) = some .offen ∧
@@ -644,11 +644,11 @@ theorem abweisung101_feiertag :
     abweisung101 ⟨1, 2⟩ 1 .ja .ja (argKalender .offen) (kt 2026 11 24) 14 (some (kt 2026 11 23)) (kt 2026 12 15) = none := by
   decide +kernel
 
-/-- **§ 101 Satz 3, Fristende auf einem Feiertag:** Hindernis erst beim Vollzug, Auftrag zugestellt am 24. 11. 2026, Frist 14 Tage (Ende 8. 12. oder 9. 12.). Nicht beseitigbar: am Tag der Zustellung schon einzustellen (‚sofort‘). Beseitigbar, ohne Dartun: am 8. 12. ‚nicht geregelt‘, am 9. 12. `offen`, am 10. 12. `besteht`; Dartun am 8. 12.: ‚nicht geregelt‘. Beseitigbarkeit offen: am 10. 12. `besteht`, am 1. 12. `offen`. Hindernis schon bei der Bewilligung ‚nicht geregelt‘. Frist null Tage `none`, außer beim nicht beseitigbaren Hindernis. -/
+/-- **§ 101 Satz 3, Fristende auf einem Feiertag:** Hindernis erst beim Vollzug, Auftrag zugestellt am 24. 11. 2026, Frist 14 Tage (Ende am 9. 12.). Nicht beseitigbar: am Tag der Zustellung schon einzustellen (‚sofort‘). Beseitigbar, ohne Dartun: am 8. und 9. 12. ‚nicht geregelt‘, am 10. 12. `besteht`; Dartun am 8. 12.: ‚nicht geregelt‘. Beseitigbarkeit offen: am 10. 12. `besteht`, am 1. 12. `offen`. Hindernis schon bei der Bewilligung ‚nicht geregelt‘. Frist null Tage `none`, außer beim nicht beseitigbaren Hindernis. -/
 theorem einstellung101_feiertag :
     einstellung101 true .nein (argKalender .offen) (kt 2026 11 24) 14 none (kt 2026 11 24) = some .besteht ∧
     einstellung101 true .ja (argKalender .offen) (kt 2026 11 24) 14 none (kt 2026 12 8) = some .nichtGeregelt ∧
-    einstellung101 true .ja (argKalender .offen) (kt 2026 11 24) 14 none (kt 2026 12 9) = some .offen ∧
+    einstellung101 true .ja (argKalender .offen) (kt 2026 11 24) 14 none (kt 2026 12 9) = some .nichtGeregelt ∧
     einstellung101 true .ja (argKalender .offen) (kt 2026 11 24) 14 none (kt 2026 12 10) = some .besteht ∧
     einstellung101 true .ja (argKalender .offen) (kt 2026 11 24) 14 (some (kt 2026 12 8)) (kt 2026 12 15) = some .nichtGeregelt ∧
     einstellung101 true .offen (argKalender .offen) (kt 2026 11 24) 14 none (kt 2026 12 10) = some .besteht ∧
@@ -660,7 +660,7 @@ theorem einstellung101_feiertag :
 
 /-- **Satz (§ 101 Satz 3, für alle Wertungen und Fristen):** Ist die Frist am Tag fruchtlos abgelaufen (`Saeumnis55a.fristVersaeumt56` gibt `ja`), ist die Zwangsverwaltung bei einem Hindernis aus dem Vollzugsstand einzustellen, ob es beseitigt werden kann oder nicht. -/
 theorem einstellung101_nach_ablauf (b : Wertung) (k : Fristkalender) (z : KalenderTag) (t : Nat) (d : Option KalenderTag)
-    (tag : KalenderTag) (h : Saeumnis55a.fristVersaeumt56 k z t d tag = some .ja) :
+    (tag : KalenderTag) (h : Saeumnis55a.fristVersaeumt56 .verfahren k z t d tag = some .ja) :
     einstellung101 true b k z t d tag = some .besteht := by
   cases b <;> simp [einstellung101, h, folgeWenn]
 

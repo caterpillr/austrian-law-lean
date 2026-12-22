@@ -10,12 +10,13 @@ import AustrianLawLean.ZPO.Verhandlungsoeffentlichkeit171
 import AustrianLawLean.ZPO.Verhandlungsprotokoll207
 import AustrianLawLean.EO.Zustaendigkeit5b
 import AustrianLawLean.EO.Bewilligung7
+import AustrianLawLean.EO.Fristart78
 import AustrianLawLean.EO.Antraege50
 
 /-!
 # Grundbuchsstand, Säumnis, Fristen und Verhandlung (§§ 55a, 56, 57, 58, 59, 59a EO)
 
-Das Modul erfasst die amtswegige Erhebung des Grundbuchsstands (§ 55a), die Folgen des Nichterscheinens und der Fristversäumung mit der als Zustimmung geltenden Säumnis (§ 56), die Präklusion und die Verständigung von der Erstreckung (§ 57), die Unerstreckbarkeit der Fristen, den Ausschluss der Wiedereinsetzung und den Fristbeginn bei Zustimmung (§ 58), die nicht öffentliche Verhandlung und das Protokoll (§ 59) sowie die Verhandlung mit Wort- und Bildübertragung (§ 59a). Fristen rechnen über `Grundlagen.Fristende` und `Bewilligung7.rahmen7`; Säumnis, Wiedereinsetzung, Fristverlängerung, Öffentlichkeit, Protokoll und Videotagsatzung werden mit den ZPO-Modulen abgeglichen.
+Das Modul erfasst die amtswegige Erhebung des Grundbuchsstands (§ 55a), die Folgen des Nichterscheinens und der Fristversäumung mit der als Zustimmung geltenden Säumnis (§ 56), die Präklusion und die Verständigung von der Erstreckung (§ 57), die Unerstreckbarkeit der Fristen, den Ausschluss der Wiedereinsetzung und den Fristbeginn bei Zustimmung (§ 58), die nicht öffentliche Verhandlung und das Protokoll (§ 59) sowie die Verhandlung mit Wort- und Bildübertragung (§ 59a). Fristen rechnen über `Grundlagen.Fristende` und `Fristart78.ende78`; Säumnis, Wiedereinsetzung, Fristverlängerung, Öffentlichkeit, Protokoll und Videotagsatzung werden mit den ZPO-Modulen abgeglichen.
 
 Fassung: RIS, geltende Fassung vom 20. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 55a (`NOR40034052`), § 56 (`NOR40237076`), § 57 (`NOR40233577`), § 58 (`NOR40237077`), § 59 (`NOR40237078`), § 59a (`NOR40254173`).
 
@@ -139,22 +140,22 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 55a (6 Treffer, alle gelese
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **Bedeutung bei Satz 2 (§ 55a):** Satz 2 nennt keine eigene Voraussetzung. Ob die Bedeutung für eine Entscheidung (Satz 1) auch für die Einsicht in die Kartei gilt, ist eine Lesart (`Lesart55a`, `erhebungNach55a`): bedingt wie Satz 1 oder nach dem Wortlaut unbedingt. `erhebung55a` rechnet beide und gibt `offen`, wo sie abweichen (Bedeutung verneint oder offen, `erhebung55a_lesarten`); bei Bedeutung sind sie für alle Objekte und Quellen gleich (`erhebung55a_lesarten_gleich`). Für Superädifikate nennt § 55a nur die Kartei, für verbücherte Liegenschaften nur das Grundbuch; die jeweils andere Quelle ist ‚nicht geregelt‘.
-* **Fristende an einem freien Tag (§ 56 Abs 3):** Ob § 126 Abs 2 ZPO über § 78 EO das Ende einer vom Gericht gesetzten Äußerungsfrist verschiebt, sagt § 56 nicht: `offen` zwischen beiden Enden (`fristEnde56`, `fristVersaeumt56_feiertag`); der Rahmen ist derselbe wie bei `ZPO.Bevollmaechtigte34.tagesfristEndeOffen` (`fristEnde56_wie_34ZPO`).
+* **Fristende an einem freien Tag (§ 56 Abs 3):** Das Ende einer vom Gericht gesetzten Äußerungsfrist verschiebt § 126 Abs 2 ZPO über § 78 EO (Verfahrensfrist, `Fristart78`; `fristEnde56`, `fristVersaeumt56_feiertag`), wie bei `ZPO.Bevollmaechtigte34.tagesfristEnde` (`fristEnde56_wie_34ZPO`).
 * **Zustimmung nach Ablauf der Äußerungsfrist (§ 58 Abs 3):** Langt die Zustimmung erst nach dem frühesten Ende der Äußerungsfrist ein, sagt der Text nicht, ob noch die Zustimmung oder schon der Ablauf maßgebend ist: `offen` zwischen beiden (`beginn58`, `beginn58_beispiele`).
 * **Zählweise der drei Tage (§ 59a Satz 3):** ‚mindestens drei Tage vor‘ kann den Abstand der Tage meinen (spätestens drei Tage vor dem Tag der Verhandlung) oder drei volle Tage dazwischen (spätestens vier Tage davor). Beides ist Lesart (`Zaehlung59a`, `bekanntgabeEnde59a`, `anwesenheitNach59a`); `anwesenheit59a` rechnet beide und gibt `offen`, wo sie abweichen. Ob ein freier Tag das Ende auf den vorangehenden Werktag vorverlegt, sagt der Text auch nicht: `offen` dazwischen (`anwesenheit59a_feiertag`). Der Satz endet in der RIS-Fassung ohne Schlusspunkt.
 * **Voraussetzungen der Wort- und Bildübertragung (§ 59a Satz 1):** § 132a Abs 1 Satz 2 ZPO sagt ‚Voraussetzung ist‘, § 59a nur ‚sofern‘, ohne ‚nur‘. Ob die Voraussetzungen abschließend sind (fehlt eine, ist die Befugnis ausgeschlossen, wie in `ZPO.TagsatzungAnberaumung.videotagsatzungMoeglich`) oder nur hinreichend (fehlt eine, sagt Satz 1 nichts), ist eine Lesart (`Lesart59a`, `videoNach59a`). `video59a` rechnet beide und gibt bei fehlender Voraussetzung `offen` (`video59a_lesarten`). Nur in der Lesart ‚abschließend‘ stimmt § 59a ohne Widerspruch mit § 132a ZPO überein (`video59a_wie_132a`).
 
 ## Befunde
 
-* **Fristrahmen wie in der ZPO (`fristEnde56_wie_34ZPO`):** Für alle Kalender, Zustelltage und Fristlängen ist das Ende der Äußerungsfrist des § 56 Abs 3 derselbe offene Rahmen wie `ZPO.Bevollmaechtigte34.tagesfristEndeOffen`.
-* **Feiertag (`fristVersaeumt56_feiertag`):** Zustellung am 24. 11. 2026, 14 Tage: Ende am Feiertag 8. 12. oder am 9. 12.; am 8. 12. nicht versäumt, am 9. 12. `offen`, ab 10. 12. versäumt; eine Äußerung am 15. 12. hebt die Säumnis nicht auf (RS0002096).
+* **Fristrahmen wie in der ZPO (`fristEnde56_wie_34ZPO`):** Für alle Kalender, Zustelltage und Fristlängen ist das Ende der Äußerungsfrist des § 56 Abs 3 das von `ZPO.Bevollmaechtigte34.tagesfristEnde`.
+* **Feiertag (`fristVersaeumt56_feiertag`):** Zustellung am 24. 11. 2026, 14 Tage: Der 8. 12. ist ein Feiertag, die Frist endet am 9. 12.; am 9. 12. nicht versäumt, ab 10. 12. versäumt; eine Äußerung am 15. 12. hebt die Säumnis nicht auf (RS0002096).
 * **Ankündigung wie Androhung (`ankuendigung56_wie_145ZPO`):** Für jede Grundlage mit Antrag oder Vorgehen ist § 56 Abs 2 Satz 2 ein im Gesetz besonders bezeichneter Fall der Androhung nach § 145 ZPO (`ZPO.VersaeumungWiedereinsetzung.androhungErforderlich`).
 * **Sichten zur Zustimmung (`zustimmung56_sichten`, `zustimmung56_angekuendigt`):** Ohne Ankündigung weichen Wortlaut und Rechtsprechung ab (`offen`), mit Ankündigung für alle Eingaben nicht.
 * **Präklusion gegen Nachholung (`praeklusion57_gegen_145ZPO`):** Für alle Tage bis zum Schluss der Verhandlung erlaubt § 145 Abs 2 ZPO die Nachholung (`ZPO.VersaeumungWiedereinsetzung.nachholungMoeglich`), § 57 Abs 1 nicht.
 * **Keine Verständigung (`verstaendigung57_gegen_139ZPO`):** Für jeden der vier Zwecke des § 57 Abs 2 sind die säumigen Personen nicht zu verständigen, nach § 139 ZPO (`ZPO.TagsatzungErstreckung.verstaendigungPflicht`) alle Geladenen.
 * **Unerstreckbar wie eine Notfrist (`erstreckung58_gegen_128ZPO`):** Die gesetzliche Frist der EO rechnet wie eine Notfrist nach `ZPO.FristenFestsetzung.gerichtlicheVerlaengerung`, nicht wie eine gesetzliche Frist der ZPO.
 * **Wiedereinsetzung (`wiedereinsetzung58_allgemein`, `wiedereinsetzung58_sichten`):** Für alle Anträge: im Exekutionsverfahren ausgeschlossen, im Prozess genau § 146 ZPO; bei der Vollstreckbarerklärung weichen die Sichten ab.
-* **Fristbeginn (`beginn58_beispiele`):** Zustimmung vor dem frühesten Ende der Äußerungsfrist: ihr Tag; keine Zustimmung: das Ende der Äußerungsfrist (offen 8. oder 9. 12.).
+* **Fristbeginn (`beginn58_beispiele`):** Zustimmung vor dem frühesten Ende der Äußerungsfrist: ihr Tag; keine Zustimmung: das Ende der Äußerungsfrist (9. 12.); Zustimmung danach: `offen`.
 * **Öffentlichkeit (`oeffentlich59_gegen_171ZPO`):** Die Verhandlung im Exekutionsverfahren ist nicht öffentlich, die vor dem erkennenden Gericht nach § 171 ZPO öffentlich.
 * **Grundbuchsstand (`erhebung55a_lesarten`, `erhebung55a_lesarten_gleich`, `vollzugAblehnen55a_sichten`, `behauptungBeide374_55a_offen`):** Die Lesarten des Satzes 2 weichen nur ab, wenn die Bedeutung für eine Entscheidung verneint oder offen ist. Die Rechtssätze RS0129430 und RS0126778 gehen über § 55a hinaus; mit dem Wortlaut zusammen `offen`.
 * **Protokoll (`protokoll59_wie_207ZPO`, `unterschrift59_gegen_212ZPO`):** Für Richter und Schriftführer dieselbe Protokollpflicht wie nach § 207 ZPO; die Unterschrift der Parteien, die die ZPO beim Vergleich verlangt, schließt § 59 Abs 4 aus (‚nur‘), ebenso die eines nicht beigezogenen Schriftführers.
@@ -197,6 +198,7 @@ open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn ausschlussWenn)
 open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
 open AustrianLawLean.EO.Zustaendigkeit5b (Sicht5b beide5b Unbeweglich5b)
+open AustrianLawLean.EO.Fristart78 (Art78)
 open AustrianLawLean.EO.Antraege50 (Verfahren50)
 
 /-! ## Grundbuchsstand (§ 55a) -/
@@ -275,21 +277,21 @@ def behauptungBeide374_55a (verbotAusGrundbuchBekannt : Wertung) : Ausgang :=
 
 /-! ## Säumnis und Zustimmung (§ 56) -/
 
-/-- **§ 56 Abs 3 (Ende der Frist, offener Rahmen):** Ende einer vom Gericht für eine schriftliche Erklärung oder Äußerung gesetzten Frist von `tage` Tagen ab der Zustellung: der Zustelltag zählt nicht (§ 125 ZPO über § 78 EO); ein Ende an einem freien Tag liegt zwischen keiner Verschiebung und § 126 Abs 2 ZPO (`Bewilligung7.rahmen7`).
+/-- **§ 56 Abs 3 (Ende einer Tagesfrist, je Art):** Ende einer Frist von `tage` Tagen ab der Zustellung; der Zustelltag zählt nicht (§ 125 ZPO über § 78 EO). Ob ein Ende an einem freien Tag rückt, sagt die Art `a` (`Fristart78.ende78`). Die vom Gericht für eine schriftliche Erklärung oder Äußerung gesetzte Frist des § 56 Abs 3 ist eine Verfahrensfrist (`Art78.verfahren`); andere Module rechnen mit dieser Funktion ihre eigenen Tagesfristen und wählen die Art selbst.
     * @key p56/abs3 -/
-def fristEnde56 (k : Fristkalender) (zustellung : KalenderTag) (tage : Nat) : Ende :=
-  Bewilligung7.rahmen7 .keine .zpo126 k (zustellung.val.toTag + tage)
+def fristEnde56 (a : Art78) (k : Fristkalender) (zustellung : KalenderTag) (tage : Nat) : Ende :=
+  Fristart78.ende78 a k (zustellung.val.toTag + tage)
 
-/-- **§ 56 Abs 3:** Ist die Frist zur Äußerung am Tag `tag` versäumt? Geäußert an oder vor `tag`: ob verspätet (OGH RS0002096: ‚Die mit dem fruchtlosen Ablauf der Äußerungsfrist eingetretenen Säumnisfolgen werden durch eine verspätete Stellungnahme nicht aufgehoben‘); sonst, ob die Frist am Tag `tag` abgelaufen ist. Frist von null Tagen oder Äußerung vor der Zustellung: `none`.
+/-- **§ 56 Abs 3:** Ist die Frist zur Äußerung am Tag `tag` versäumt? Geäußert an oder vor `tag`: ob verspätet (OGH RS0002096: ‚Die mit dem fruchtlosen Ablauf der Äußerungsfrist eingetretenen Säumnisfolgen werden durch eine verspätete Stellungnahme nicht aufgehoben‘); sonst, ob die Frist am Tag `tag` abgelaufen ist. Die Art der Frist ist Eingabe wie bei `fristEnde56`; für § 56 Abs 3 `Art78.verfahren`. Frist von null Tagen oder Äußerung vor der Zustellung: `none`.
     * @key p56/abs3 -/
-def fristVersaeumt56 (k : Fristkalender) (zustellung : KalenderTag) (tage : Nat) (aeusserung : Option KalenderTag) (tag : KalenderTag) :
+def fristVersaeumt56 (a : Art78) (k : Fristkalender) (zustellung : KalenderTag) (tage : Nat) (aeusserung : Option KalenderTag) (tag : KalenderTag) :
     Option Wertung :=
-  let ende := fristEnde56 k zustellung tage
+  let ende := fristEnde56 a k zustellung tage
   if tage = 0 then none
   else match aeusserung with
-    | some a =>
-      if a.val.toTag < zustellung.val.toTag then none
-      else if a.val.toTag ≤ tag.val.toTag then some (Wertung.nicht (ende.rechtzeitig a.val.toTag))
+    | some g =>
+      if g.val.toTag < zustellung.val.toTag then none
+      else if g.val.toTag ≤ tag.val.toTag then some (Wertung.nicht (ende.rechtzeitig g.val.toTag))
       else some (Wertung.nicht (ende.rechtzeitig tag.val.toTag))
     | none => some (Wertung.nicht (ende.rechtzeitig tag.val.toTag))
 
@@ -612,41 +614,29 @@ theorem behauptung374_55a_sichten :
 theorem behauptungBeide374_55a_offen (w : Wertung) : behauptungBeide374_55a w = .offen := by
   cases w <;> rfl
 
-/-- **§ 56 Abs 3 wie `ZPO.Bevollmaechtigte34.tagesfristEndeOffen` (für alle Kalender, Zustelltage und Fristen):** Der offene Rahmen des § 56 Abs 3 ist derselbe wie der des Bausteins für Tagesfristen, bei denen offen ist, ob § 126 Abs 2 ZPO greift. -/
+/-- **§ 56 Abs 3 wie `ZPO.Bevollmaechtigte34.tagesfristEnde` (für alle Kalender, Zustelltage und Fristen):** Die Frist zur Äußerung endet wie eine Tagesfrist der ZPO; an einem freien Tag am nächsten Werktag (§ 126 Abs 2 ZPO). -/
 theorem fristEnde56_wie_34ZPO (k : Fristkalender) (z : KalenderTag) (n : Nat) :
-    fristEnde56 k z n = ZPO.Bevollmaechtigte34.tagesfristEndeOffen k z.val.toTag n := by
-  have hz := ZPO.Bevollmaechtigte34.tagesfristEnde_ist_zpo126_ende k z.val.toTag n
-  have hle := Grundlagen.Fristende.verschiebe_nie_frueher .zpo126 k false (z.val.toTag + n)
-  have hk : ∀ b, Regel.keine.verschiebe k b (z.val.toTag + n) = z.val.toTag + n := by
-    intro b
-    unfold Regel.verschiebe
-    exact Grundlagen.Fristende.verschiebeP_werktag_bleibt _ _ _ rfl
-  have hkeine : Regel.keine.ende k (z.val.toTag + n) = .am (z.val.toTag + n) := by
-    unfold Regel.ende
-    cases k.karfreitagNotifiziert <;> simp [hk, Ende.aus]
-  simp only [fristEnde56, Bewilligung7.rahmen7, hkeine, hz, Ende.frueh, Ende.spaet,
-    ZPO.Bevollmaechtigte34.tagesfristEndeOffen, ZPO.Bevollmaechtigte34.tagesfristRechnerisch]
-  unfold ZPO.Bevollmaechtigte34.tagesfristEnde
-  rw [Nat.min_eq_left hle, Nat.max_eq_right hle]
+    fristEnde56 .verfahren k z n = .am (ZPO.Bevollmaechtigte34.tagesfristEnde k z.val.toTag n) :=
+  ZPO.Bevollmaechtigte34.tagesfristEnde_ist_zpo126_ende k z.val.toTag n
 
-/-- **§ 56 Abs 3, Fristende an einem Feiertag:** Zustellung am 24. November 2026, Frist 14 Tage: rechnerisches Ende am 8. Dezember (Feiertag), mit § 126 Abs 2 ZPO am 9. Dezember; dazwischen offen. Eine Äußerung am 15. Dezember ist verspätet und hebt die Säumnis nicht auf (OGH RS0002096); vor der Zustellung oder bei einer Frist von null Tagen: `none`. -/
+/-- **§ 56 Abs 3, Fristende an einem Feiertag:** Zustellung am 24. November 2026, Frist 14 Tage: rechnerisches Ende am 8. Dezember (Feiertag), nach § 126 Abs 2 ZPO am 9. Dezember. Eine Äußerung am 9. Dezember ist rechtzeitig, die Versäumung steht erst ab dem 10. Dezember fest. Eine Äußerung am 15. Dezember ist verspätet und hebt die Säumnis nicht auf (OGH RS0002096); vor der Zustellung oder bei einer Frist von null Tagen: `none`. -/
 theorem fristVersaeumt56_feiertag :
-    fristEnde56 (argKalender .offen) (kt 2026 11 24) 14 = .offen (tagNr 2026 12 8) (tagNr 2026 12 9) ∧
-    fristVersaeumt56 (argKalender .offen) (kt 2026 11 24) 14 none (kt 2026 12 8) = some .nein ∧
-    fristVersaeumt56 (argKalender .offen) (kt 2026 11 24) 14 none (kt 2026 12 9) = some .offen ∧
-    fristVersaeumt56 (argKalender .offen) (kt 2026 11 24) 14 none (kt 2026 12 10) = some .ja ∧
-    fristVersaeumt56 (argKalender .offen) (kt 2026 11 24) 14 (some (kt 2026 12 7)) (kt 2026 12 20) = some .nein ∧
-    fristVersaeumt56 (argKalender .offen) (kt 2026 11 24) 14 (some (kt 2026 12 9)) (kt 2026 12 20) = some .offen ∧
-    fristVersaeumt56 (argKalender .offen) (kt 2026 11 24) 14 (some (kt 2026 12 15)) (kt 2026 12 20) = some .ja ∧
-    fristVersaeumt56 (argKalender .offen) (kt 2026 11 24) 14 (some (kt 2026 12 15)) (kt 2026 12 9) = some .offen ∧
-    fristVersaeumt56 (argKalender .offen) (kt 2026 11 24) 14 (some (kt 2026 11 24)) (kt 2026 12 20) = some .nein ∧
-    fristVersaeumt56 (argKalender .offen) (kt 2026 11 24) 14 (some (kt 2026 11 23)) (kt 2026 12 20) = none ∧
-    fristVersaeumt56 (argKalender .offen) (kt 2026 11 24) 0 none (kt 2026 12 20) = none := by decide +kernel
+    fristEnde56 .verfahren (argKalender .offen) (kt 2026 11 24) 14 = .am (tagNr 2026 12 9) ∧
+    fristVersaeumt56 .verfahren (argKalender .offen) (kt 2026 11 24) 14 none (kt 2026 12 8) = some .nein ∧
+    fristVersaeumt56 .verfahren (argKalender .offen) (kt 2026 11 24) 14 none (kt 2026 12 9) = some .nein ∧
+    fristVersaeumt56 .verfahren (argKalender .offen) (kt 2026 11 24) 14 none (kt 2026 12 10) = some .ja ∧
+    fristVersaeumt56 .verfahren (argKalender .offen) (kt 2026 11 24) 14 (some (kt 2026 12 7)) (kt 2026 12 20) = some .nein ∧
+    fristVersaeumt56 .verfahren (argKalender .offen) (kt 2026 11 24) 14 (some (kt 2026 12 9)) (kt 2026 12 20) = some .nein ∧
+    fristVersaeumt56 .verfahren (argKalender .offen) (kt 2026 11 24) 14 (some (kt 2026 12 15)) (kt 2026 12 20) = some .ja ∧
+    fristVersaeumt56 .verfahren (argKalender .offen) (kt 2026 11 24) 14 (some (kt 2026 12 15)) (kt 2026 12 9) = some .nein ∧
+    fristVersaeumt56 .verfahren (argKalender .offen) (kt 2026 11 24) 14 (some (kt 2026 11 24)) (kt 2026 12 20) = some .nein ∧
+    fristVersaeumt56 .verfahren (argKalender .offen) (kt 2026 11 24) 14 (some (kt 2026 11 23)) (kt 2026 12 20) = none ∧
+    fristVersaeumt56 .verfahren (argKalender .offen) (kt 2026 11 24) 0 none (kt 2026 12 20) = none := by decide +kernel
 
 /-- **§ 56 Abs 1 und 3:** Versäumt die gehörig geladene oder aufgeforderte Person, hindert das den Fortgang nicht; ohne gehörige Ladung sagt Abs 1 nichts. -/
 theorem hindernis56_beispiele :
-    ((fristVersaeumt56 (argKalender .offen) (kt 2026 11 24) 14 none (kt 2026 12 10)).map (hindernis56 true)) = some .ausgeschlossen ∧
-    ((fristVersaeumt56 (argKalender .offen) (kt 2026 11 24) 14 none (kt 2026 12 9)).map (hindernis56 true)) = some .offen ∧
+    ((fristVersaeumt56 .verfahren (argKalender .offen) (kt 2026 11 24) 14 none (kt 2026 12 10)).map (hindernis56 true)) = some .ausgeschlossen ∧
+    ((fristVersaeumt56 .verfahren (argKalender .offen) (kt 2026 11 24) 14 none (kt 2026 12 9)).map (hindernis56 true)) = some .nichtGeregelt ∧
     hindernis56 true .nein = .nichtGeregelt ∧ hindernis56 false .ja = .nichtGeregelt := by decide +kernel
 
 /-- **§ 56 Abs 2 mit § 145 ZPO (für alle Grundlagen mit Antrag oder Vorgehen):** Die Ankündigung des § 56 Abs 2 Satz 2 ist ein im Gesetz besonders bezeichneter Fall der Androhung (`ZPO.VersaeumungWiedereinsetzung.androhungErforderlich`); ohne Grundlage sagt Satz 2 nichts. -/
@@ -716,15 +706,16 @@ theorem wiedereinsetzung58_sichten :
       { ZPO.VersaeumungWiedereinsetzung.musterAntrag with ausschliesslichAufBereitsUnzureichendeUmstaendeGestuetzt := true } = .ausgeschlossen := by
   decide
 
-/-- **§ 58 Abs 3:** Antrag am 1. Dezember 2026, Äußerungsfrist wie in `fristVersaeumt56_feiertag` (offen 8. oder 9. Dezember). Zustimmung am 4. Dezember: Beginn an diesem Tag; ohne Zustimmung: Ablauf der Äußerungsfrist; Zustimmung am 9. Dezember: offen zwischen Ablauf und Zustimmung; ohne Folge auch bei Zustimmung: Einlangen des Antrags; Zustimmung am Tag des Antrags: dieser Tag; Zustimmung vor dem Antrag: `none`. -/
+/-- **§ 58 Abs 3:** Antrag am 1. Dezember 2026, Äußerungsfrist wie in `fristVersaeumt56_feiertag` (Ende am 9. Dezember). Zustimmung am 4. Dezember: Beginn an diesem Tag; ohne Zustimmung: Ablauf der Äußerungsfrist; Zustimmung am 9. Dezember: Beginn am 9. Dezember; Zustimmung erst am 15. Dezember: offen zwischen Ablauf und Zustimmung; ohne Folge auch bei Zustimmung: Einlangen des Antrags; Zustimmung am Tag des Antrags: dieser Tag; Zustimmung vor dem Antrag: `none`. -/
 theorem beginn58_beispiele :
-    beginn58 (kt 2026 12 1) true (some (kt 2026 12 4)) (fristEnde56 (argKalender .offen) (kt 2026 11 24) 14) = some (.am (tagNr 2026 12 4)) ∧
-    beginn58 (kt 2026 12 1) true none (fristEnde56 (argKalender .offen) (kt 2026 11 24) 14) = some (.offen (tagNr 2026 12 8) (tagNr 2026 12 9)) ∧
-    beginn58 (kt 2026 12 1) true (some (kt 2026 12 9)) (fristEnde56 (argKalender .offen) (kt 2026 11 24) 14) = some (.offen (tagNr 2026 12 8) (tagNr 2026 12 9)) ∧
-    beginn58 (kt 2026 12 1) false (some (kt 2026 12 4)) (fristEnde56 (argKalender .offen) (kt 2026 11 24) 14) = some (.am (tagNr 2026 12 1)) ∧
-    beginn58 (kt 2026 12 1) false none (fristEnde56 (argKalender .offen) (kt 2026 11 24) 14) = some (.am (tagNr 2026 12 1)) ∧
-    beginn58 (kt 2026 12 1) true (some (kt 2026 12 1)) (fristEnde56 (argKalender .offen) (kt 2026 11 24) 14) = some (.am (tagNr 2026 12 1)) ∧
-    beginn58 (kt 2026 12 1) true (some (kt 2026 11 30)) (fristEnde56 (argKalender .offen) (kt 2026 11 24) 14) = none := by decide +kernel
+    beginn58 (kt 2026 12 1) true (some (kt 2026 12 4)) (fristEnde56 .verfahren (argKalender .offen) (kt 2026 11 24) 14) = some (.am (tagNr 2026 12 4)) ∧
+    beginn58 (kt 2026 12 1) true none (fristEnde56 .verfahren (argKalender .offen) (kt 2026 11 24) 14) = some (.am (tagNr 2026 12 9)) ∧
+    beginn58 (kt 2026 12 1) true (some (kt 2026 12 9)) (fristEnde56 .verfahren (argKalender .offen) (kt 2026 11 24) 14) = some (.am (tagNr 2026 12 9)) ∧
+    beginn58 (kt 2026 12 1) true (some (kt 2026 12 15)) (fristEnde56 .verfahren (argKalender .offen) (kt 2026 11 24) 14) = some (.offen (tagNr 2026 12 9) (tagNr 2026 12 15)) ∧
+    beginn58 (kt 2026 12 1) false (some (kt 2026 12 4)) (fristEnde56 .verfahren (argKalender .offen) (kt 2026 11 24) 14) = some (.am (tagNr 2026 12 1)) ∧
+    beginn58 (kt 2026 12 1) false none (fristEnde56 .verfahren (argKalender .offen) (kt 2026 11 24) 14) = some (.am (tagNr 2026 12 1)) ∧
+    beginn58 (kt 2026 12 1) true (some (kt 2026 12 1)) (fristEnde56 .verfahren (argKalender .offen) (kt 2026 11 24) 14) = some (.am (tagNr 2026 12 1)) ∧
+    beginn58 (kt 2026 12 1) true (some (kt 2026 11 30)) (fristEnde56 .verfahren (argKalender .offen) (kt 2026 11 24) 14) = none := by decide +kernel
 
 /-- **§ 59 Abs 1 gegen § 171 ZPO:** Die Verhandlung im Exekutionsverfahren ist nicht öffentlich, die vor dem erkennenden Gericht nach der ZPO öffentlich; im Prozess nach der ZPO gilt § 171 ZPO. -/
 theorem oeffentlich59_gegen_171ZPO :

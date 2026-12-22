@@ -93,7 +93,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 79 (68 Treffer, nur die ers
 
 **Rechtsprechung:** LG für ZRS Wien RWZ0000225, 46R25/22z, 2022-04-20 (Gericht zweiter Instanz): »Wurde das erweiterte Exekutionspaket bewilligt und kein Kostenvorschuss erlegt, ist die Exekution auf das einfache Exekutionspaket einzuschränken.«
 
-**Modell:** `umfang79` rechnet beide Sichten über `Exekutionspaket19.umfangNachVorschuss20`: Nach dem Wortlaut nennt § 79 keine Folge des fehlenden Vorschusses für den Umfang; nach der Rechtsprechung ist ohne Vorschuss auf das einfache Paket einzuschränken. Dass die Einschränkung mit dem Ablauf der Vorschussfrist wirkt (im offenen Rahmen des § 126 Abs 2 ZPO `offen`) und ein späterer Erlag sie beendet, ist Folgerung, nicht Inhalt des Rechtssatzes (`umfang79_feiertag`, `umfang79_erlegt_gleich`). Dieselbe Spannung führt `Exekutionspaket19` zu § 20.
+**Modell:** `umfang79` rechnet beide Sichten über `Exekutionspaket19.umfangNachVorschuss20`: Nach dem Wortlaut nennt § 79 keine Folge des fehlenden Vorschusses für den Umfang; nach der Rechtsprechung ist ohne Vorschuss auf das einfache Paket einzuschränken. Dass die Einschränkung mit dem Ablauf der Vorschussfrist wirkt und ein späterer Erlag sie beendet, ist Folgerung, nicht Inhalt des Rechtssatzes (`umfang79_feiertag`, `umfang79_erlegt_gleich`). Dieselbe Spannung führt `Exekutionspaket19` zu § 20.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
@@ -102,7 +102,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 79 (68 Treffer, nur die ers
 * **‚Erfüllt keine … oder ist keine bereit‘ (§ 80a Abs 3):** Ob die beiden Fälle getrennt zu lesen sind (eine Listenperson erfüllt nicht, eine andere ist nicht bereit: keiner der Fälle) oder zusammen (keine geeignete und bereite Listenperson), sagt der Text nicht: Lesart als Eingabe (`Lesart80a`, `ausserhalbListe80a_lesarten`).
 * **‚vor der Verwaltung‘ (§ 80b Abs 2 Z 1 und 2):** Ob die fünf und drei Jahre ab der Bestellung oder ab der Zustellung des Bestellungsbeschlusses zurückzurechnen sind, sagt der Text nicht: Lesart als Eingabe (`Bezug80b`, `bekanntgabe80b_lesarten`). Endet das Mandat genau am Jahrestag, bleibt offen, ob es ‚innerhalb‘ der Jahre liegt (`bekanntgabe80b_grenzen`).
 * **‚nahe Angehörige (§ 32 IO)‘ (§ 80b):** Der Begriff ist Wertung; § 32 IO ist im Projekt nicht als Funktion modelliert.
-* **Stattgabe des Enthebungsantrags (§ 80c Abs 1):** Abs 1 regelt Antragsrecht, Frist und Begründung, nicht, wann dem rechtzeitigen Antrag stattzugeben ist; das Modell rechnet nur die Rechtzeitigkeit (`antrag80c`). Die Begründungspflicht nennt keine Folge (`begruendung80c`). Das Fristende bleibt zwischen dem rechnerischen Ende und dem Ende nach § 126 Abs 2 ZPO offen (`antrag80c_feiertag`).
+* **Stattgabe des Enthebungsantrags (§ 80c Abs 1):** Abs 1 regelt Antragsrecht, Frist und Begründung, nicht, wann dem rechtzeitigen Antrag stattzugeben ist; das Modell rechnet nur die Rechtzeitigkeit (`antrag80c`). Die Begründungspflicht nennt keine Folge (`begruendung80c`). Ein Fristende an einem freien Tag rückt nach § 126 Abs 2 ZPO über § 78 Abs 1 EO (Verfahrensfrist, `Fristart78.ende78`; `antrag80c_feiertag`).
 * **Neubestellung (§ 80c Abs 4):** Ob für den neuen Verwalter wieder ein Kostenvorschuss nach § 79 Abs 1 Satz 2 zu erlegen ist, sagt Abs 4 nicht; `neubestellung80c` rechnet nur die Pflicht zur Bestellung.
 * **Akteneinsicht (§ 80d Abs 2):** Ob Abs 2 nur für die verbundenen Verfahren des Abs 1 gilt oder allgemein, sagt der Text nicht: Lesart als Eingabe (`Lesart80d`, `einsicht80d_lesarten`).
 
@@ -111,14 +111,14 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 79 (68 Treffer, nur die ers
 Das Modul `Verwalter79` bildet §§ 79 bis 80d EO in Definitionen und Sätzen ab; alle Sätze sind vollständig bewiesen.
 
 * **Bestellung mit § 20 (`bestellung79_beispiele`, `bestellung79_mit_20`):** Für alle Anträge und Vorschüsse ist ein Verwalter genau dann zu bestellen, wenn das erweiterte Exekutionspaket beantragt (`Exekutionspaket19.verwalter20`) und der Vorschuss erlegt ist; sonst ist die Bestellung ausgeschlossen.
-* **Vorschussfrist und Umfang (`vorschussfrist79_grenze`, `umfang79_feiertag`, `umfang79_erlegt_gleich`):** 27 Tage sind zu kurz, 28 genügen. Auftrag zugestellt am 10. 11. 2026, 28 Tage: Ende am Feiertag 8. 12. oder am 9. 12.; ohne Erlag erfasst das Paket ein Kontoguthaben nach der Rechtsprechung am 8. 12. noch, am 9. 12. `offen`, ab 10. 12. nicht mehr. Mit rechtzeitigem Erlag rechnen beide Sichten für alle Eingaben gleich.
+* **Vorschussfrist und Umfang (`vorschussfrist79_grenze`, `umfang79_feiertag`, `umfang79_erlegt_gleich`):** 27 Tage sind zu kurz, 28 genügen. Auftrag zugestellt am 10. 11. 2026, 28 Tage: rechnerisches Ende am Feiertag 8. 12., verschoben auf den 9. 12.; ohne Erlag erfasst das Paket ein Kontoguthaben nach der Rechtsprechung am 8. und 9. 12. noch, ab 10. 12. nicht mehr. Mit rechtzeitigem Erlag rechnen beide Sichten für alle Eingaben gleich.
 * **Rekurs (`rekurs79_bestellung`, `rekurs79_beispiele`):** Für alle Sichten und Wertungen ist der Rekurs gegen die Bestellung und gegen die Bestellung eines anderen Verwalters ausgeschlossen; gegen die Enthebung gilt § 65 (`Rekurs65.rekurs65`).
 * **Zwangsverwalter (`fuerArt79_umfang`):** Für alle Wertungen und Ausgänge rechnet § 79 Abs 4 wie § 78 Abs 1 (`Kosten74.sinngemaess78`): die Rechtsfolge gilt, wenn nichts anderes angeordnet ist.
 * **Person (`bestellbar80_verbote`, `bestellbar80_beispiele`):** Für alle Personen schließen Abhängigkeit vom Verpflichteten, nahe Angehörigkeit und Konkurrenz die Bestellung aus.
 * **Auswahl (`besserGeeignet80a_beispiele`, `ausserhalbListe80a_lesarten`, `keineAusListe80a_getrennt_zusammen`):** Für alle Listen lässt das getrennte Lesen des Abs 3 nie mehr Auswahl außerhalb der Liste zu als das gemeinsame.
 * **Verbundene Verfahren (`enthebung80a_gdw_ausgeschlossen`, `verbunden80a_beispiele`, `enthebung80c_beispiele`):** Für alle verbundenen Verfahren ist der bestellte Verwalter genau dann nach § 80a Abs 4 zu entheben, wenn er nicht bestellt werden dürfte; das wirkt in § 80c Abs 2 wie ein wichtiger Grund.
 * **Bekanntgabe (`bekanntgabe80b_grenzen`, `bekanntgabe80b_z1_grenzen`, `bekanntgabe80b_lesarten`, `mitteilung80b_beispiele`):** Bestellung am 1. 7. 2026: Beratung des Verpflichteten bis 2. 7. 2021 bekanntzugeben, bis 1. 7. 2021 `offen`, bis 30. 6. 2021 nicht; mit Zustellung am 3. 7. 2026 weichen die Lesarten des Bezugstags ab.
-* **Enthebungsantrag (`antrag80c_feiertag`, `antrag80c_zustelltag`, `zustelltag_rechtzeitig79`):** Zustellung am 24. 11. 2026: Antrag am 8. 12. rechtzeitig, am 9. 12. `offen`, am 10. 12. verspätet; für alle Kalender und Tage ist der Antrag am Zustelltag rechtzeitig.
+* **Enthebungsantrag (`antrag80c_feiertag`, `antrag80c_zustelltag`, `zustelltag_rechtzeitig79`):** Zustellung am 24. 11. 2026: Antrag am 8. und 9. 12. rechtzeitig, am 10. 12. verspätet; für alle Kalender und Tage ist der Antrag am Zustelltag rechtzeitig.
 * **Einvernehmung und Neubestellung (`einvernehmung80c_beispiele`, `neubestellung80c_beispiele`).**
 * **Informationen (`information80d_mit_19`, `einsicht80d_lesarten`):** Für alle Arten und Wertungen ist neben einem einfachen Paket nur über dessen Arten Auskunft zu geben (`Exekutionspaket19.erfasst19`), zwischen zwei erweiterten Paketen über alle Arten des beweglichen Vermögens.
 
@@ -207,7 +207,7 @@ def bestellung79 (vorgesehen : Ausgang) (vorschussErlegt : Bool) : Ausgang :=
 def vorschussfrist79 (tage : Nat) : Ausgang :=
   if tage < 28 then .ausgeschlossen else .besteht
 
-/-- **§ 79 Abs 1 Satz 2 und Abs 2 mit § 20 (je Sicht):** Erfasst das bewilligte erweiterte Exekutionspaket an einem Tag eine Exekutionsart? Der Auftrag zum Erlag (Frist in Tagen ab der Zustellung des Auftrags, Ende über `Saeumnis55a.fristEnde56`, offener Rahmen) und der Tag des Erlags (keiner: `none`). Nach dem **Wortlaut** nennt § 79 keine Folge des fehlenden Vorschusses für den Umfang: wie bewilligt (`Exekutionspaket19.umfangNachVorschuss20`). Nach der **Rechtsprechung** (LG für ZRS Wien RWZ0000225, zweite Instanz) ist ohne Vorschuss auf das einfache Paket einzuschränken; **Folgerung** (nicht im Rechtssatz): ab dem Ablauf der Frist, im offenen Rahmen `offen`, vorher und nach einem Erlag wie mit Vorschuss.
+/-- **§ 79 Abs 1 Satz 2 und Abs 2 mit § 20 (je Sicht):** Erfasst das bewilligte erweiterte Exekutionspaket an einem Tag eine Exekutionsart? Der Auftrag zum Erlag (Frist in Tagen ab der Zustellung des Auftrags, Ende über `Saeumnis55a.fristEnde56`) und der Tag des Erlags (keiner: `none`). Nach dem **Wortlaut** nennt § 79 keine Folge des fehlenden Vorschusses für den Umfang: wie bewilligt (`Exekutionspaket19.umfangNachVorschuss20`). Nach der **Rechtsprechung** (LG für ZRS Wien RWZ0000225, zweite Instanz) ist ohne Vorschuss auf das einfache Paket einzuschränken; **Folgerung** (nicht im Rechtssatz): ab dem Ablauf der Frist, vorher und nach einem Erlag wie mit Vorschuss.
     * @key p79/abs2 -/
 def umfang79 (s : Sicht5b) (k : Fristkalender) (zustellung : KalenderTag) (tage : Nat) (erlag : Option KalenderTag) (tag : KalenderTag)
     (art : Exekutionsart19) : Ausgang :=
@@ -215,7 +215,7 @@ def umfang79 (s : Sicht5b) (k : Fristkalender) (zustellung : KalenderTag) (tage 
     | some e => decide (e.val.toTag ≤ tag.val.toTag)
     | none => false
   if erlegt then Exekutionspaket19.umfangNachVorschuss20 s true art
-  else match Wertung.nicht ((Saeumnis55a.fristEnde56 k zustellung tage).rechtzeitig tag.val.toTag) with
+  else match Wertung.nicht ((Saeumnis55a.fristEnde56 .verfahren k zustellung tage).rechtzeitig tag.val.toTag) with
     | .ja => Exekutionspaket19.umfangNachVorschuss20 s false art
     | .nein => Exekutionspaket19.umfangNachVorschuss20 s true art
     | .offen => beide5b (Exekutionspaket19.umfangNachVorschuss20 s false art) (Exekutionspaket19.umfangNachVorschuss20 s true art)
@@ -534,12 +534,12 @@ inductive Antragsteller80c where
   | sonstiger
   deriving DecidableEq, Repr
 
-/-- **§ 80c Abs 1 Satz 1:** Kann der Antragsteller die Enthebung nach Abs 1 beantragen? Betreibender Gläubiger und Verpflichteter ‚innerhalb von 14 Tagen nach Zustellung des Beschlusses über die Bestellung‘ (Tag der Zustellung, Tag der Einbringung des Antrags): rechtzeitig `besteht`, nach dem Ende `ausgeschlossen` (Frist der Befugnis), im offenen Rahmen `offen` (`Saeumnis55a.fristEnde56`, Zustelltag zählt nicht, § 126 Abs 2 ZPO offen). Ein Antrag vor der Zustellung ist rechtzeitig. Andere Antragsteller: Abs 1 sagt nichts (Abs 2 bleibt).
+/-- **§ 80c Abs 1 Satz 1:** Kann der Antragsteller die Enthebung nach Abs 1 beantragen? Betreibender Gläubiger und Verpflichteter ‚innerhalb von 14 Tagen nach Zustellung des Beschlusses über die Bestellung‘ (Tag der Zustellung, Tag der Einbringung des Antrags): rechtzeitig `besteht`, nach dem Ende `ausgeschlossen` (Frist der Befugnis; `Saeumnis55a.fristEnde56`, Zustelltag zählt nicht, Verschiebung nach § 126 Abs 2 ZPO). Ein Antrag vor der Zustellung ist rechtzeitig. Andere Antragsteller: Abs 1 sagt nichts (Abs 2 bleibt).
     * @key p80c/abs1/satz1 -/
 def antrag80c (k : Fristkalender) (a : Antragsteller80c) (zustellung einbringung : KalenderTag) : Ausgang :=
   match a with
   | .sonstiger => .nichtGeregelt
-  | _ => befugnis ((Saeumnis55a.fristEnde56 k zustellung 14).rechtzeitig einbringung.val.toTag)
+  | _ => befugnis ((Saeumnis55a.fristEnde56 .verfahren k zustellung 14).rechtzeitig einbringung.val.toTag)
 
 /-- **§ 80c Abs 1 Satz 2:** Ist der Enthebungsantrag zu begründen? Der Antrag nach Abs 1 (betreibender Gläubiger oder Verpflichteter): `besteht`; eine Folge des Fehlens nennt der Satz nicht. Für den Antrag eines anderen nach Abs 2 sagt Satz 2 nichts.
     * @key p80c/abs1/satz2 -/
@@ -640,10 +640,10 @@ theorem bestellung79_mit_20 (a : Antrag19) (erlegt : Bool) :
 /-- **§ 79 Abs 2 (Grenze):** 27 Tage sind zu kurz, 28 Tage (vier Wochen) genügen. -/
 theorem vorschussfrist79_grenze : vorschussfrist79 27 = .ausgeschlossen ∧ vorschussfrist79 28 = .besteht := by decide
 
-/-- **§ 79 Abs 2 mit RWZ0000225 (Fristende am Feiertag):** Auftrag zugestellt am 10. November 2026, Frist 28 Tage: rechnerisches Ende am 8. Dezember (Feiertag), mit § 126 Abs 2 ZPO am 9. Dezember. Ohne Erlag erfasst das erweiterte Paket ein Kontoguthaben nach der Rechtsprechung am 8. Dezember noch, am 9. Dezember `offen`, ab 10. Dezember nicht mehr; nach dem Wortlaut stets; ein Erlag am 9. Dezember hält den Umfang; die Fahrnis bleibt erfasst. -/
+/-- **§ 79 Abs 2 mit RWZ0000225 (Fristende am Feiertag):** Auftrag zugestellt am 10. November 2026, Frist 28 Tage: rechnerisches Ende am 8. Dezember (Feiertag), mit § 126 Abs 2 ZPO am 9. Dezember. Ohne Erlag erfasst das erweiterte Paket ein Kontoguthaben nach der Rechtsprechung am 8. und 9. Dezember noch, ab 10. Dezember nicht mehr; nach dem Wortlaut stets; ein Erlag am 9. Dezember hält den Umfang; die Fahrnis bleibt erfasst. -/
 theorem umfang79_feiertag :
     umfang79 .rechtsprechung (argKalender .offen) (kt 2026 11 10) 28 none (kt 2026 12 8) .anderesBeweglich = .besteht ∧
-    umfang79 .rechtsprechung (argKalender .offen) (kt 2026 11 10) 28 none (kt 2026 12 9) .anderesBeweglich = .offen ∧
+    umfang79 .rechtsprechung (argKalender .offen) (kt 2026 11 10) 28 none (kt 2026 12 9) .anderesBeweglich = .besteht ∧
     umfang79 .rechtsprechung (argKalender .offen) (kt 2026 11 10) 28 none (kt 2026 12 10) .anderesBeweglich = .nichtGeregelt ∧
     umfang79 .wortlaut (argKalender .offen) (kt 2026 11 10) 28 none (kt 2026 12 10) .anderesBeweglich = .besteht ∧
     umfang79 .rechtsprechung (argKalender .offen) (kt 2026 11 10) 28 (some (kt 2026 12 9)) (kt 2026 12 10) .anderesBeweglich = .besteht ∧
@@ -800,27 +800,28 @@ theorem bekanntgabe80b_z1_grenzen :
 theorem mitteilung80b_beispiele :
     mitteilung80b true false = .besteht ∧ mitteilung80b true true = .nichtGeregelt ∧ mitteilung80b false false = .nichtGeregelt := by decide
 
-/-- **§ 80c Abs 1 Satz 1 (Fristende am Feiertag):** Bestellungsbeschluss zugestellt am 24. November 2026: rechnerisches Ende am 8. Dezember (Feiertag), mit § 126 Abs 2 ZPO am 9. Dezember. Antrag am Tag der Zustellung und am 8. Dezember rechtzeitig, am 9. Dezember `offen`, am 10. Dezember ausgeschlossen; ein Antrag eines anderen ist nach Abs 1 nicht geregelt. -/
+/-- **§ 80c Abs 1 Satz 1 (Fristende am Feiertag):** Bestellungsbeschluss zugestellt am 24. November 2026: rechnerisches Ende am 8. Dezember (Feiertag), mit § 126 Abs 2 ZPO am 9. Dezember. Antrag am Tag der Zustellung sowie am 8. und 9. Dezember rechtzeitig, am 10. Dezember ausgeschlossen; ein Antrag eines anderen ist nach Abs 1 nicht geregelt. -/
 theorem antrag80c_feiertag :
     antrag80c (argKalender .offen) .verpflichteter (kt 2026 11 24) (kt 2026 11 24) = .besteht ∧
     antrag80c (argKalender .offen) .betreibenderGlaeubiger (kt 2026 11 24) (kt 2026 12 8) = .besteht ∧
-    antrag80c (argKalender .offen) .verpflichteter (kt 2026 11 24) (kt 2026 12 9) = .offen ∧
+    antrag80c (argKalender .offen) .verpflichteter (kt 2026 11 24) (kt 2026 12 9) = .besteht ∧
     antrag80c (argKalender .offen) .verpflichteter (kt 2026 11 24) (kt 2026 12 10) = .ausgeschlossen ∧
     antrag80c (argKalender .offen) .sonstiger (kt 2026 11 24) (kt 2026 11 25) = .nichtGeregelt ∧
     begruendung80c .verpflichteter = .besteht ∧ begruendung80c .sonstiger = .nichtGeregelt := by decide +kernel
 
-/-- **Fristen ab Zustellung (für alle Kalender, Zustelltage und Fristen):** Eine Handlung am Tag der Zustellung ist im offenen Rahmen des § 56 Abs 3 (`Saeumnis55a.fristEnde56`) stets rechtzeitig.
+/-- **§ 80c Abs 1 Satz 1, Ende an einem Werktag:** Beschluss zugestellt am Mittwoch, 25. 11. 2026: Antrag am 9. 12. rechtzeitig, am 10. 12. ausgeschlossen. Bindet die Länge der Frist. -/
+theorem antrag80c_werktag :
+    antrag80c (argKalender .offen) .verpflichteter (kt 2026 11 25) (kt 2026 12 9) = .besteht ∧
+    antrag80c (argKalender .offen) .verpflichteter (kt 2026 11 25) (kt 2026 12 10) = .ausgeschlossen := by decide +kernel
+
+/-- **Fristen ab Zustellung (für alle Kalender, Zustelltage und Fristen):** Eine Handlung am Tag der Zustellung ist bei einer Verfahrensfrist (`Saeumnis55a.fristEnde56`) stets rechtzeitig.
     * Keine Stelle des Gesetzes; Baustein für § 80c Abs 1 und § 82c Abs 2 Satz 3. -/
 theorem zustelltag_rechtzeitig79 (k : Fristkalender) (z : KalenderTag) (n : Nat) :
-    (Saeumnis55a.fristEnde56 k z n).rechtzeitig z.val.toTag = .ja := by
-  have h1 := Grundlagen.Fristende.ende_frueh_nie_frueher .keine k (z.val.toTag + n)
+    (Saeumnis55a.fristEnde56 .verfahren k z n).rechtzeitig z.val.toTag = .ja := by
   have h2 := Grundlagen.Fristende.ende_frueh_nie_frueher .zpo126 k (z.val.toTag + n)
-  have hf : (Saeumnis55a.fristEnde56 k z n).frueh = min (Grundlagen.Fristende.Regel.keine.ende k (z.val.toTag + n)).frueh
-      (Grundlagen.Fristende.Regel.zpo126.ende k (z.val.toTag + n)).frueh := by
-    simp only [Saeumnis55a.fristEnde56, Bewilligung7.rahmen7, Grundlagen.Fristende.aus_frueh]
-  have hle : z.val.toTag ≤ (Saeumnis55a.fristEnde56 k z n).frueh := by
-    rw [hf]; exact Nat.le_min.mpr ⟨Nat.le_trans (Nat.le_add_right _ n) h1, Nat.le_trans (Nat.le_add_right _ n) h2⟩
-  generalize Saeumnis55a.fristEnde56 k z n = e at hle ⊢
+  have hle : z.val.toTag ≤ (Saeumnis55a.fristEnde56 .verfahren k z n).frueh :=
+    Nat.le_trans (Nat.le_add_right _ n) h2
+  generalize Saeumnis55a.fristEnde56 .verfahren k z n = e at hle ⊢
   cases e <;> simp_all [Ende.rechtzeitig, Ende.frueh, Wertung.ofBool]
 
 /-- **§ 80c Abs 1 Satz 1 (für alle Kalender, Tage und Antragsteller des Abs 1):** Ein Enthebungsantrag am Tag der Zustellung ist rechtzeitig. -/

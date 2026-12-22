@@ -133,7 +133,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 205 (1 Tr
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **‚jedoch‘ (§ 205 Abs 3 Satz 2):** Ob ein säumiger Ersteher ohne die Sicherheitsleistung mitbieten darf, sagt der Satz nicht ausdrücklich; `bieten205` nimmt die Lesart als Eingabe (`Lesart205`: Erlag als Bedingung der Zulassung oder nur als Pflicht), `bieten205_lesarten` zeigt, wo sie abweichen. Die Art der Sicherheit folgt § 179 Abs 1 über die entsprechende Anwendung (Wertung, ob eine Abweichung geboten ist).
-* **Säumnis ohne Erlag (§ 205 Abs 1):** Ohne Erlag ist der Ersteher mit dem Ablauf der Frist säumig, im offenen Rahmen der Verschiebung `offen` (`saeumig205`). ‚ordnungsgemäß‘ ist eine Wertung.
+* **Säumnis ohne Erlag (§ 205 Abs 1):** Ohne Erlag ist der Ersteher mit dem Ablauf der Frist säumig (`saeumig205`). ‚ordnungsgemäß‘ ist eine Wertung.
 * **Rekursfrist (§ 205 Abs 2 Satz 1):** 14 Tage nach § 65 mit § 521 Abs 1 ZPO, Verschiebung nach § 126 Abs 2 ZPO wie `Rekurs65.rekursfristEnde65`; ein Antrag auf Beigebung eines Rechtsanwalts ist nicht berücksichtigt.
 * **Vorbehaltener Zuschlag (§ 207 Abs 1 Satz 2 bis 4):** Satz 2 nennt nur die Gefahr; das Modell lässt auch Früchte, Lasten, Abgaben und Verzinsung mit dem vorbehaltenen Zuschlag übergehen (‚Von diesem Tage an‘ verweist auf den Tag des Satzes 1; `uebergang207_vorbehalten_wie_erteilt`).
 * **Zinsen (§ 206 Abs 2 Satz 2):** Beginn der Verzinsung offen (Zahl der Tage als Eingabe); Jahr zu 365 Tagen und Rundung als Lesart wie `Lasten200.zinsen201`.
@@ -146,7 +146,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 205 (1 Tr
 
 Das Modul `Wiederversteigerung205` bildet §§ 205 bis 208 EO in Definitionen und Sätzen ab; alle Sätze sind vollständig bewiesen.
 
-* **§ 205 Abs 1, Feiertag (`wiederversteigerung205_feiertag`):** Frist des § 201 ab Rechtskraft des Zuschlags am 8. 10. 2026 bis zum Feiertag 8. 12., offen bis 9. 12.; ohne Erlag am 10. 12. Wiederversteigerung.
+* **§ 205 Abs 1, Feiertag (`wiederversteigerung205_feiertag`):** Frist des § 201 ab Rechtskraft des Zuschlags am 8. 10. 2026 bis zum Feiertag 8. 12., verschoben auf den 9. 12.; ohne Erlag am 10. 12. Wiederversteigerung.
 * **§ 205 Abs 1 mit § 201 (`saeumig205_wie_201`):** Für alle Kalender, Tage und Grundverkehrsfälle ist ein ordnungsgemäßer Erlag genau dann säumig, wenn er nach `Lasten200.rechtzeitig201` nicht rechtzeitig ist.
 * **§ 205 Abs 1, Erfolgshaftung (`wiederversteigerung205_nicht_nach_erlag`):** Für alle Fristen: rechtzeitiger und ordnungsgemäßer Erlag schließt die Wiederversteigerung aus; ein Verschulden wird nicht gelesen.
 * **§ 205 Abs 2 Satz 1, Feiertag (`unterbleiben205_feiertag`):** Zustellung am 24. 11. 2026, Rekursfrist bis 9. 12. (8. 12. Feiertag).
@@ -162,7 +162,7 @@ Das Modul `Wiederversteigerung205` bildet §§ 205 bis 208 EO in Definitionen un
 * **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`); nach einem Beitritt kommt es auf den Antrag des führenden betreibenden Gläubigers an (§ 502 Abs 5). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Rechtsfolge = `besteht`; ‚kann‘ = Befugnis (`besteht`); ‚keinen Anspruch‘ = `ausgeschlossen`; ‚erst nach‘ = vorher `ausgeschlossen`; Schweigen des Textes = ‚nicht geregelt‘. ‚auf Antrag oder von Amts wegen‘: der Antrag ist keine Eingabe.
 * Beträge in Cent. Erlag, Rechtskraft, Grundverkehr, Erfüllung der Versteigerungsbedingungen, Saumsal als Grund der Wiederversteigerung, Wegfall des Zuschlags und Räumungskosten sind Tatsachen; Ordnungsmäßigkeit, Verursachung sonstiger Schäden, Nötigkeit der Verwertung und Abweichung bei entsprechender Anwendung sind Wertungen.
-* Tage als `KalenderTag`. Die Frist des § 201 (zwei Monate, `Datum.plusMonate`, Klemmregel am Monatsende, Verschiebung offen zwischen keiner und § 126 Abs 2 ZPO) aus `Lasten200.fristEnde201`; die Rekursfrist über `Rekurs65.rekursfristEnde65`.
+* Tage als `KalenderTag`. Die Frist des § 201 (zwei Monate, `Datum.plusMonate`, Klemmregel am Monatsende, Verschiebung nach § 126 Abs 2 ZPO) aus `Lasten200.fristEnde201`; die Rekursfrist über `Rekurs65.rekursfristEnde65`.
 * Unmögliche Eingaben ergeben `none`: geringstes Gebot null (`bieten205`), Meistbot null und ein erstes Meistbot unter dem geringsten Gebot (`ausfall206`).
 
 ## Mutationstest
@@ -205,7 +205,7 @@ open AustrianLawLean.EO.Lasten200 (Rundung201 Antragsteller202)
 
 /-! ## Wiederversteigerung (§ 205) -/
 
-/-- **§ 205 Abs 1 (Säumnis):** Ist das Meistbot am Tag nicht ‚rechtzeitig und ordnungsgemäß berichtigt‘? Eingaben: das Ende der Frist für den Erlag (ein `Ende`, etwa die zwei Monate des § 201 Abs 1), der Tag des vollständigen Erlags (keiner: noch nicht erlegt) und die Wertung, ob der Erlag ordnungsgemäß ist. Bis zum Tag erlegt: säumig, wenn der Erlag nicht rechtzeitig (`Ende.rechtzeitig` am Tag des Erlags) oder nicht ordnungsgemäß ist (Kleene-‚und‘, verneint). Am Tag noch nicht erlegt: säumig, sobald die Frist am Tag abgelaufen ist (im offenen Rahmen `offen`); die Ordnungsmäßigkeit liest dieser Zweig nicht. Ein Verschulden liest die Rechnung nicht (OGH RS0105088: ‚Erfolgshaftung‘).
+/-- **§ 205 Abs 1 (Säumnis):** Ist das Meistbot am Tag nicht ‚rechtzeitig und ordnungsgemäß berichtigt‘? Eingaben: das Ende der Frist für den Erlag (ein `Ende`, etwa die zwei Monate des § 201 Abs 1), der Tag des vollständigen Erlags (keiner: noch nicht erlegt) und die Wertung, ob der Erlag ordnungsgemäß ist. Bis zum Tag erlegt: säumig, wenn der Erlag nicht rechtzeitig (`Ende.rechtzeitig` am Tag des Erlags) oder nicht ordnungsgemäß ist (Kleene-‚und‘, verneint). Am Tag noch nicht erlegt: säumig, sobald die Frist am Tag abgelaufen ist (bei einem offenen Ende dazwischen `offen`); die Ordnungsmäßigkeit liest dieser Zweig nicht. Ein Verschulden liest die Rechnung nicht (OGH RS0105088: ‚Erfolgshaftung‘).
     * @key p205/abs1 -/
 def saeumig205 (frist : Ende) (erlag : Option KalenderTag) (ordnungsgemaess : Wertung) (tag : KalenderTag) : Wertung :=
   match erlag with
@@ -459,20 +459,20 @@ def schritt208 (wegfall : Option Wegfall192) : Schritt208 → Ausgang
 
 /-! ## Sätze -/
 
-/-- Musterfrist für den Erlag: die zwei Monate des § 201 Abs 1 ab der Rechtskraft des Zuschlags am 8. 10. 2026 (`Lasten200.fristEnde201`), Ende am Dienstag, 8. 12. 2026 (Feiertag), im offenen Rahmen bis 9. 12. -/
+/-- Musterfrist für den Erlag: die zwei Monate des § 201 Abs 1 ab der Rechtskraft des Zuschlags am 8. 10. 2026 (`Lasten200.fristEnde201`), rechnerisches Ende am Dienstag, 8. 12. 2026 (Feiertag), verschoben auf den 9. 12. -/
 def frist205 : Ende :=
   Lasten200.fristEnde201 kalender2026 (kt 2026 10 8)
 
-/-- **§ 205 Abs 1, Fristende auf einem Feiertag:** Frist bis 8. 12. 2026 (Feiertag), offen bis 9. 12. Nicht erlegt: am 8. 12. nicht säumig (Abs 1 sagt nichts), am 9. 12. `offen`, am 10. 12. Wiederversteigerung. Am 7. 12. ordnungsgemäß erlegt: nicht säumig, auch später; nicht ordnungsgemäß: säumig; Ordnungsmäßigkeit offen: `offen`. Erlegt am 9. 12.: `offen`; am 10. 12.: säumig. Ein Erlag nach dem Tag zählt am Tag noch nicht. -/
+/-- **§ 205 Abs 1, Fristende auf einem Feiertag:** Frist bis 8. 12. 2026 (Feiertag), verschoben auf den 9. 12. Nicht erlegt: am 8. und 9. 12. nicht säumig (Abs 1 sagt nichts), am 10. 12. Wiederversteigerung. Am 7. 12. ordnungsgemäß erlegt: nicht säumig, auch später; nicht ordnungsgemäß: säumig; Ordnungsmäßigkeit offen: `offen`. Erlegt am 9. 12.: nicht säumig; am 10. 12.: säumig. Ein Erlag nach dem Tag zählt am Tag noch nicht. -/
 theorem wiederversteigerung205_feiertag :
-    frist205 = .offen (kt 2026 12 8).val.toTag (kt 2026 12 9).val.toTag ∧
+    frist205 = .am (kt 2026 12 9).val.toTag ∧
     wiederversteigerung205 frist205 none .ja (kt 2026 12 8) = .nichtGeregelt ∧
-    wiederversteigerung205 frist205 none .ja (kt 2026 12 9) = .offen ∧
+    wiederversteigerung205 frist205 none .ja (kt 2026 12 9) = .nichtGeregelt ∧
     wiederversteigerung205 frist205 none .ja (kt 2026 12 10) = .besteht ∧
     wiederversteigerung205 frist205 (some (kt 2026 12 7)) .ja (kt 2026 12 20) = .nichtGeregelt ∧
     wiederversteigerung205 frist205 (some (kt 2026 12 7)) .nein (kt 2026 12 20) = .besteht ∧
     wiederversteigerung205 frist205 (some (kt 2026 12 7)) .offen (kt 2026 12 20) = .offen ∧
-    wiederversteigerung205 frist205 (some (kt 2026 12 9)) .ja (kt 2026 12 20) = .offen ∧
+    wiederversteigerung205 frist205 (some (kt 2026 12 9)) .ja (kt 2026 12 20) = .nichtGeregelt ∧
     wiederversteigerung205 frist205 (some (kt 2026 12 10)) .ja (kt 2026 12 20) = .besteht ∧
     wiederversteigerung205 frist205 (some (kt 2026 12 20)) .ja (kt 2026 12 8) = .nichtGeregelt := by
   decide +kernel

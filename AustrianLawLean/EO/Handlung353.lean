@@ -366,7 +366,7 @@ structure Androhung354 where
 /-- **§ 354 Abs 2 Satz 2 (‚Nach fruchtlosem Ablauf der … Frist‘):** Ist die Frist an diesem Tag fruchtlos abgelaufen? Das Ende der richterlichen Frist rechnet `Saeumnis55a.fristEnde56` (Tage ab der Zustellung, § 125 ZPO über § 78 EO; Verschiebung an freien Tagen im offenen Rahmen). Bis zum Ende ‚nein‘; nach dem Ende ohne Vornahme ‚ja‘. Wurde die Handlung in der Frist vorgenommen (Tag; none: gar nicht), ‚nein‘; wurde sie erst danach vorgenommen, sagt Satz 2 nicht, ob das Zwangsmittel noch zu vollziehen ist, obwohl es nach Abs 1 ‚zur Vornahme der Handlung‘ anhalten soll: ‚offen‘. Eine Frist von null Tagen ist keine (none).
     * @key p354/abs2/satz2 -/
 def fruchtlos354 (k : Fristkalender) (a : Androhung354) (vornahme : Option KalenderTag) (tag : KalenderTag) : Option Wertung :=
-  let ende := Saeumnis55a.fristEnde56 k a.zustellung a.fristTage
+  let ende := Saeumnis55a.fristEnde56 .ungeklaert k a.zustellung a.fristTage
   if a.fristTage = 0 then none
   else
     let abgelaufen := Wertung.nicht (ende.rechtzeitig tag.val.toTag)

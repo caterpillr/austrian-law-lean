@@ -4,6 +4,7 @@ import AustrianLawLean.EO.Kosten74
 import AustrianLawLean.EO.Wirkung102
 import AustrianLawLean.ABGB.Kuratel
 import AustrianLawLean.ZPO.Streitgenossenschaft
+import AustrianLawLean.EO.Fristart78
 
 /-!
 # Verteilungsbeschluss, Widerspruch und Rekurs (§§ 229 bis 234 EO)
@@ -154,7 +155,7 @@ Rechtssätze im Wortlaut:
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **‚Abwesenheitskurator nach § 277 ABGB‘ (§ 230 Abs 1 Satz 1):** Ob nur die Art des Kurators oder auch die Voraussetzungen des § 277 Abs 1 ABGB gemeint sind, ist Lesart (`Lesart230`); die Lesarten weichen ab, wenn ein anderer Vertreter möglich ist (`kurator230_lesarten`).
-* **‚binnen fünf Jahren‘ (§ 230 Abs 1 Satz 3) und ‚binnen einem Monat‘ (§ 231 Abs 2 Satz 1):** Ob ein Ende an einem freien Tag verschoben wird, sagt die EO nicht; offener Rahmen über `Bewilligung7.rahmen7` wie in `Einstellung128.ausweisfristEnde128` (`nachtrag230_feiertag`, `ausfuehrung231_feiertag`). Die in `Saeumnis55a` angeführten Entscheidungen des LG Feldkirch (RFE0000023: prozessuale Notfrist) sind Gerichte zweiter Instanz und hier nicht als Sicht gerechnet.
+* **‚binnen fünf Jahren‘ (§ 230 Abs 1 Satz 3) und ‚binnen einem Monat‘ (§ 231 Abs 2 Satz 1):** Ob ein Ende an einem freien Tag verschoben wird, sagen die Absätze nicht selbst; die Bekanntgabe und der Ausweis sind Handlungen gegenüber dem Gericht im laufenden Verfahren, § 126 Abs 2 ZPO gilt über § 78 Abs 1 EO (Verfahrensfristen, `Fristart78.ende78`, wie in `Einstellung128.ausweisfristEnde128`) (`nachtrag230_feiertag`, `ausfuehrung231_feiertag`). Die in `Saeumnis55a` angeführten Entscheidungen des LG Feldkirch (RFE0000023: prozessuale Notfrist) sind Gerichte zweiter Instanz und hier nicht als Sicht gerechnet.
 * **‚im Umfange des … zustehenden Widerspruchsrechtes‘ (§ 234 Abs 1):** Ob das Recht genügt oder der Widerspruch auch erhoben sein muss, ist Lesart (`Lesart234`); RS0003095 setzt mit ‚entgegen dem Wortlaut‘ die zweite voraus. Die Lesarten weichen nur ohne erhobenen Widerspruch ab (`rekurs234_lesarten`).
 * **‚nach Ermessen des Gerichtes erhebliche Schwierigkeiten‘ (§ 233 Abs 2 Satz 1):** Wertung; ohne sie ist zuzuweisen, mit ihr neu zu verteilen (`bestimmung233_beispiele`).
 
@@ -167,14 +168,14 @@ Das Modul `Verteilungsbeschluss229` bildet §§ 229 bis 234 EO in Definitionen u
 * **Neuverteilung des streitigen Teils (`zuweisung233_hoechstens`):** Für alle Eingaben verteilt `zuweisung233` mit dem Rest nie mehr als den betroffenen Teil der Masse (§ 233 Abs 2 Satz 2), aus `Verteilung122.stufen124_erhaltung`.
 * **§ 234 und § 213 (`rekurs234_wie_213`, `rekurs234_lesarten`):** Für alle Eingaben: ohne Widerspruchsrecht nach § 213 kein Rekurs nach dem Wortlaut; die Lesarten weichen nur ohne erhobenen Widerspruch ab.
 * **§ 230 Abs 3 und § 174 Abs 3 (`kurator230_verfahren`):** Ist nur der Meistbotsverteilungsbeschluss rechtskräftig, löscht § 174 Abs 3 die Daten, § 230 Abs 3 erst nach der Nachtragsverteilung.
-* **Fristen an Feiertagen (`nachtrag230_feiertag`, `ausfuehrung231_feiertag`, `rekursfrist234_feiertag`):** Rechtskraft am 8. 12. 2021: die fünf Jahre enden am Feiertag 8. 12. 2026 oder am 9. 12.; Zustellung am 26. 11. 2026: die Monatsfrist endet am Samstag 26. 12. oder am 28. 12.; Rekurs nach Zustellung am 11. oder 12. 12. 2026: bis 28. 12.
+* **Fristen an Feiertagen (`nachtrag230_feiertag`, `ausfuehrung231_feiertag`, `rekursfrist234_feiertag`):** Rechtskraft am 8. 12. 2021: die fünf Jahre enden am Feiertag 8. 12. 2026, verschoben auf den 9. 12.; Zustellung am 26. 11. 2026: die Monatsfrist endet am Samstag 26. 12., verschoben auf den 28. 12.; Rekurs nach Zustellung am 11. oder 12. 12. 2026: bis 28. 12.
 
 **Annahmen:**
 
 * **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`); nach einem Beitritt kommt es auf den Antrag des führenden betreibenden Gläubigers an (§ 502 Abs 5). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Rechtsfolge = `besteht`; ‚kann nicht‘, ‚sind … nicht beizuziehen‘, ‚wird weder … verwirkt‘ = `ausgeschlossen`; ‚nur im Umfange‘ = außerhalb des Umfangs `ausgeschlossen`; ‚können‘ = Befugnis (`besteht`); Schweigen des Textes = ‚nicht geregelt‘.
 * Beträge in Cent. Ladung, Anlage von Beträgen, Rechtskraft, Bekanntgabe, Ausweis, Antrag, Erscheinen, Widerspruch, Anfechtung, Befriedigung, Gesetzwidrigkeit sind Tatsachen; streitige Tatumstände, Schwierigkeiten, Benachteiligung, anderer Vertreter und Gefährdung sind Wertungen; das Widerspruchsrecht nach § 213 ist Eingabe (Ausgang).
-* Tage als `KalenderTag`; Monats- und Jahresfristen über `Grundlagen.Datum.plusMonate` und `plusJahre` mit offenem Rahmen (`Bewilligung7.rahmen7`), die Rekursfrist über `Rekurs65.rekursfristEnde65`.
+* Tage als `KalenderTag`; Monats- und Jahresfristen über `Grundlagen.Datum.plusMonate` und `plusJahre` mit Verschiebung nach § 126 Abs 2 ZPO (`Fristart78.ende78`), die Rekursfrist über `Rekurs65.rekursfristEnde65`.
 * Unmögliche Eingaben ergeben `none` nur dort, wo `Verteilung209.verteilung214` sie so nennt (`beschluss229`).
 
 ## Mutationstest
@@ -314,12 +315,12 @@ def berichtigung230 (unbekannterAufenthalt : Bool) : Berichtigung230 → Ausgang
   | .uebernahme => if unbekannterAufenthalt then .ausgeschlossen else .nichtGeregelt
   | .barzahlung => if unbekannterAufenthalt then .besteht else .nichtGeregelt
 
-/-- **§ 230 Abs 1 Satz 3 (Fristende):** Bis wann muss der Kurator den Gläubiger oder dessen Rechtsnachfolger bekannt geben? ‚binnen fünf Jahren ab Rechtskraft des Meistbotverteilungsbeschlusses‘ (Jahre nach `Grundlagen.Datum.plusJahre`); ein Ende an einem freien Tag liegt zwischen keiner Verschiebung und § 126 Abs 2 ZPO (`Bewilligung7.rahmen7`, offener Rahmen).
+/-- **§ 230 Abs 1 Satz 3 (Fristende):** Bis wann muss der Kurator den Gläubiger oder dessen Rechtsnachfolger bekannt geben? ‚binnen fünf Jahren ab Rechtskraft des Meistbotverteilungsbeschlusses‘ (Jahre nach `Grundlagen.Datum.plusJahre`); ein Ende an einem freien Tag rückt nach § 126 Abs 2 ZPO über § 78 Abs 1 EO (`Fristart78.ende78`, Verfahrensfrist).
     * @key p230/abs1/satz3 -/
 def nachtragsfristEnde230 (k : Fristkalender) (rechtskraft : KalenderTag) : Ende :=
-  Bewilligung7.rahmen7 .keine .zpo126 k (Datum.plusJahre rechtskraft.val 5).toTag
+  Fristart78.ende78 .verfahren k (Datum.plusJahre rechtskraft.val 5).toTag
 
-/-- **§ 230 Abs 1 Satz 3:** Ist der Betrag am Tag in einer Nachtragsverteilung an die Gläubiger zu verteilen? Hat der Kurator den Gläubiger oder Rechtsnachfolger nicht binnen der Frist (`nachtragsfristEnde230`) bekannt gegeben (Tag der Bekanntgabe, keine: `none`; eine Bekanntgabe nach dem Ende wahrt die Frist nicht): `besteht`; vor dem Ablauf oder nach rechtzeitiger Bekanntgabe sagt der Satz nichts; am offenen Ende `offen`.
+/-- **§ 230 Abs 1 Satz 3:** Ist der Betrag am Tag in einer Nachtragsverteilung an die Gläubiger zu verteilen? Hat der Kurator den Gläubiger oder Rechtsnachfolger nicht binnen der Frist (`nachtragsfristEnde230`) bekannt gegeben (Tag der Bekanntgabe, keine: `none`; eine Bekanntgabe nach dem Ende wahrt die Frist nicht): `besteht`; vor dem Ablauf oder nach rechtzeitiger Bekanntgabe sagt der Satz nichts.
     * @key p230/abs1/satz3 -/
 def nachtrag230 (k : Fristkalender) (rechtskraft : KalenderTag) (bekanntgabe : Option KalenderTag) (tag : KalenderTag) : Ausgang :=
   let ende := nachtragsfristEnde230 k rechtskraft
@@ -424,12 +425,12 @@ def verwiesen231 (seite : Seite231) : Ausgang :=
 def vorlaeufig231 (verwiesen : Bool) : Ausgang :=
   if verwiesen then .besteht else .nichtGeregelt
 
-/-- **§ 231 Abs 2 Satz 1 (Fristende):** Bis wann muss sich der Verwiesene ausweisen, dass er das Streitverfahren anhängig gemacht hat? ‚binnen einem Monat nach Zustellung des Verteilungsbeschlusses‘: gleich lautend mit dem Verweis in § 128 Abs 4 Satz 1, gerechnet über `Einstellung128.ausweisfristEnde128` (offener Rahmen an freien Tagen).
+/-- **§ 231 Abs 2 Satz 1 (Fristende):** Bis wann muss sich der Verwiesene ausweisen, dass er das Streitverfahren anhängig gemacht hat? ‚binnen einem Monat nach Zustellung des Verteilungsbeschlusses‘: gleich lautend mit dem Verweis in § 128 Abs 4 Satz 1, gerechnet über `Einstellung128.ausweisfristEnde128` (Verschiebung nach § 126 Abs 2 ZPO).
     * @key p231/abs2/satz1 -/
 def ausweisfristEnde231 (k : Fristkalender) (zustellung : KalenderTag) : Ende :=
   Einstellung128.ausweisfristEnde128 k zustellung
 
-/-- **§ 231 Abs 2 Satz 1:** Ist der Verteilungsbeschluss am Tag ohne Rücksicht auf den Widerspruch auszuführen? Gleich lautend mit dem Verweis in § 128 Abs 4 Satz 1: `Einstellung128.ausfuehrung128` (ohne rechtzeitigen Ausweis auf Antrag eines betroffenen Berechtigten `besteht`, am offenen Ende `offen`).
+/-- **§ 231 Abs 2 Satz 1:** Ist der Verteilungsbeschluss am Tag ohne Rücksicht auf den Widerspruch auszuführen? Gleich lautend mit dem Verweis in § 128 Abs 4 Satz 1: `Einstellung128.ausfuehrung128` (ohne rechtzeitigen Ausweis auf Antrag eines betroffenen Berechtigten `besteht`).
     * @key p231/abs2/satz1 -/
 def ausfuehrung231 (k : Fristkalender) (zustellung : KalenderTag) (ausweis : Option KalenderTag) (antrag : Bool) (tag : KalenderTag) :
     Ausgang :=
@@ -635,11 +636,11 @@ theorem berichtigung230_beispiele :
     berichtigung230 true .uebernahme = .ausgeschlossen ∧ berichtigung230 true .barzahlung = .besteht ∧
     berichtigung230 false .uebernahme = .nichtGeregelt ∧ berichtigung230 false .barzahlung = .nichtGeregelt := by decide
 
-/-- **§ 230 Abs 1 Satz 3, Fristende auf einem Feiertag:** Verteilungsbeschluss rechtskräftig am 8. 12. 2021: die fünf Jahre enden am Feiertag 8. 12. 2026 oder am 9. 12. Ohne Bekanntgabe ist am 8. 12. noch nicht nachzuverteilen (‚nicht geregelt‘), am 9. 12. `offen`, am 10. 12. nachzuverteilen; eine Bekanntgabe am 7. 12. wahrt die Frist, eine am 10. 12. nicht. -/
+/-- **§ 230 Abs 1 Satz 3, Fristende auf einem Feiertag:** Verteilungsbeschluss rechtskräftig am 8. 12. 2021: die fünf Jahre enden am Feiertag 8. 12. 2026, verschoben auf den 9. 12. Ohne Bekanntgabe ist am 8. und 9. 12. noch nicht nachzuverteilen (‚nicht geregelt‘), am 10. 12. nachzuverteilen; eine Bekanntgabe am 7. 12. wahrt die Frist, eine am 10. 12. nicht. -/
 theorem nachtrag230_feiertag :
-    nachtragsfristEnde230 (argKalender .offen) (kt 2021 12 8) = .offen (kt 2026 12 8).val.toTag (kt 2026 12 9).val.toTag ∧
+    nachtragsfristEnde230 (argKalender .offen) (kt 2021 12 8) = .am (kt 2026 12 9).val.toTag ∧
     nachtrag230 (argKalender .offen) (kt 2021 12 8) none (kt 2026 12 8) = .nichtGeregelt ∧
-    nachtrag230 (argKalender .offen) (kt 2021 12 8) none (kt 2026 12 9) = .offen ∧
+    nachtrag230 (argKalender .offen) (kt 2021 12 8) none (kt 2026 12 9) = .nichtGeregelt ∧
     nachtrag230 (argKalender .offen) (kt 2021 12 8) none (kt 2026 12 10) = .besteht ∧
     nachtrag230 (argKalender .offen) (kt 2021 12 8) (some (kt 2026 12 7)) (kt 2027 1 15) = .nichtGeregelt ∧
     nachtrag230 (argKalender .offen) (kt 2021 12 8) (some (kt 2026 12 10)) (kt 2027 1 15) = .besteht := by
@@ -680,14 +681,14 @@ theorem verweisung231_beispiele :
     verwirkung231 true true false = .ausgeschlossen ∧ verwirkung231 true false true = .ausgeschlossen ∧
     verwirkung231 true false false = .nichtGeregelt ∧ verwirkung231 false true true = .nichtGeregelt := by decide
 
-/-- **§ 231 Abs 2 Satz 1, Fristende an einem Samstag und Feiertag:** Verteilungsbeschluss zugestellt am 26. 11. 2026: die Monatsfrist endet am Samstag 26. 12. (Stefanitag) oder erst am Montag 28. 12. Ohne Ausweis auf Antrag: am 26. 12. noch nicht auszuführen, am 28. 12. `offen`, am 29. 12. ohne Rücksicht auf den Widerspruch auszuführen; Ausweis am 24. 12.: nicht; Ausweis erst am 28. 12.: `offen`; ohne Antrag nichts. -/
+/-- **§ 231 Abs 2 Satz 1, Fristende an einem Samstag und Feiertag:** Verteilungsbeschluss zugestellt am 26. 11. 2026: die Monatsfrist endet rechnerisch am Samstag 26. 12. (Stefanitag), verschoben auf Montag 28. 12. Ohne Ausweis auf Antrag: am 26. und 28. 12. noch nicht auszuführen, am 29. 12. ohne Rücksicht auf den Widerspruch auszuführen; Ausweis am 24. oder 28. 12.: nicht; ohne Antrag nichts. -/
 theorem ausfuehrung231_feiertag :
-    ausweisfristEnde231 (argKalender .offen) (kt 2026 11 26) = .offen (kt 2026 12 26).val.toTag (kt 2026 12 28).val.toTag ∧
+    ausweisfristEnde231 (argKalender .offen) (kt 2026 11 26) = .am (kt 2026 12 28).val.toTag ∧
     ausfuehrung231 (argKalender .offen) (kt 2026 11 26) none true (kt 2026 12 26) = .nichtGeregelt ∧
-    ausfuehrung231 (argKalender .offen) (kt 2026 11 26) none true (kt 2026 12 28) = .offen ∧
+    ausfuehrung231 (argKalender .offen) (kt 2026 11 26) none true (kt 2026 12 28) = .nichtGeregelt ∧
     ausfuehrung231 (argKalender .offen) (kt 2026 11 26) none true (kt 2026 12 29) = .besteht ∧
     ausfuehrung231 (argKalender .offen) (kt 2026 11 26) (some (kt 2026 12 24)) true (kt 2026 12 29) = .nichtGeregelt ∧
-    ausfuehrung231 (argKalender .offen) (kt 2026 11 26) (some (kt 2026 12 28)) true (kt 2026 12 29) = .offen ∧
+    ausfuehrung231 (argKalender .offen) (kt 2026 11 26) (some (kt 2026 12 28)) true (kt 2026 12 29) = .nichtGeregelt ∧
     ausfuehrung231 (argKalender .offen) (kt 2026 11 26) none false (kt 2026 12 29) = .nichtGeregelt := by
   decide +kernel
 

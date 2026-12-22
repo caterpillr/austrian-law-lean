@@ -139,7 +139,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 282b (0 T
 * **‚Der Versteigerer‘ (§ 282b Abs 1) und ‚dem Versteigerungshaus‘ (Abs 2):** Ob jeder Absatz nur die genannte Person oder beide trifft: Lesart `Lesart282b` (`pflicht282b_beispiele`).
 * **‚innerhalb der im § 74 Abs. 2 festgesetzten Frist‘ (§ 288 Satz 2 und 3):** Ob die Frist beim Freihandverkauf ab dem Verkauf oder wie in § 74 Abs 2 ab der Beendigung läuft: Lesart `Lesart288` (`sperre288_feiertag`); die Sperre des Satzes 3 gilt in jeder Lesart (`sperre288_bis_ende`).
 * **‚bis zum Versteigerungstermin‘ (§ 283 Abs 2):** Zinsen, die am Tag des Termins anfallen, zählen mit (Annahme in `zinsen283`).
-* **‚längstens binnen 14 Tagen‘ (§ 286a Abs 5 Satz 3):** Der Beginn ist nicht genannt; er ist Eingabe von `verwendung286a` (naheliegend das Einlangen der Anfrage bei Gericht).
+* **‚längstens binnen 14 Tagen‘ (§ 286a Abs 5 Satz 3):** Der Beginn ist nicht genannt; er ist Eingabe von `verwendung286a` (naheliegend das Einlangen der Anfrage bei Gericht). Die Frist trifft das Gericht; ob ihr Ende an einem freien Tag rückt, bleibt offen. Die Äußerung nach Abs 3 Satz 3 ist dagegen eine Handlung gegenüber dem Gericht (Verfahrensfrist, `Fristart78`).
 * **‚hindern eine Berücksichtigung‘ (§ 285 Abs 3 Satz 6):** Bezogen auf die Berücksichtigung nach Satz 5 (auf Grund einer bewilligten Versteigerung), nicht auf rechtzeitig angemeldete Ansprüche (`betragNach285`, `betrag285_hindernis`).
 * **‚den Erlös abzüglich seiner Kosten‘ (§ 282b Abs 1 Satz 2):** Übersteigen die Kosten den Erlös, ist nichts zu überweisen (`betrag282b_grenzen`); ob der Versteigerer den Rest verlangen kann, sagt § 282b nicht.
 
@@ -237,7 +237,7 @@ def betrag282b (erloes kosten : Nat) : Nat :=
 /-- **§ 282b Abs 1 Satz 2 (Frist):** Bis wann ist zu überweisen? ‚binnen vier Wochen nach Versteigerung oder Verkauf‘: 28 Tage, der Tag der Versteigerung zählt nicht; ein Ende an einem freien Tag liegt im offenen Rahmen (über `Saeumnis55a.fristEnde56`).
     * @key p282b/abs1/satz2 -/
 def fristEnde282b (k : Fristkalender) (versteigerung : KalenderTag) : Ende :=
-  Saeumnis55a.fristEnde56 k versteigerung 28
+  Saeumnis55a.fristEnde56 .ungeklaert k versteigerung 28
 
 /-- **§ 282b Abs 1 Satz 3:** Sind für die Zahlung an einem Tag gesetzliche Verzugszinsen zu zahlen? Nach dem Ende der Frist (`fristEnde282b`) `besteht`, im offenen Rahmen `offen`, sonst sagt Satz 3 nichts. Eine Zahlung vor der Versteigerung ist unmöglich: `none`. Die Höhe der Zinsen ist nicht modelliert.
     * @key p282b/abs1/satz3 -/
@@ -496,11 +496,11 @@ def register286a (mitgeteilt gerichtlichesPfandrecht : Bool) : Ausgang × Ausgan
 def anfrage286a (w : Weg285) : Ausgang :=
   if w = .uebergabe283 then .besteht else .nichtGeregelt
 
-/-- **§ 286a Abs 3 Satz 3:** Kann der Erlös am Tag ausgefolgt werden? ‚Falls binnen 14 Tagen nach Zustellung eine Äußerung nicht einlangt‘: über `Saeumnis55a.fristVersaeumt56` (14 Tage ab der Zustellung der Anfrage, Tag der Äußerung, falls eine einlangt): ist die Frist fruchtlos abgelaufen, `besteht`; vorher oder nach rechtzeitiger Äußerung sagt Satz 3 nichts (kein ‚erst‘); im offenen Rahmen `offen`. Eine Äußerung vor der Zustellung: `none`.
+/-- **§ 286a Abs 3 Satz 3:** Kann der Erlös am Tag ausgefolgt werden? ‚Falls binnen 14 Tagen nach Zustellung eine Äußerung nicht einlangt‘: über `Saeumnis55a.fristVersaeumt56` (14 Tage ab der Zustellung der Anfrage, Tag der Äußerung, falls eine einlangt): ist die Frist fruchtlos abgelaufen, `besteht`; vorher oder nach rechtzeitiger Äußerung sagt Satz 3 nichts (kein ‚erst‘). Eine Äußerung vor der Zustellung: `none`.
     * @key p286a/abs3/satz3 -/
 def ausfolgung286a (k : Fristkalender) (zustellung : KalenderTag) (aeusserung : Option KalenderTag) (tag : KalenderTag) :
     Option Ausgang :=
-  (Saeumnis55a.fristVersaeumt56 k zustellung 14 aeusserung tag).map folgeWenn
+  (Saeumnis55a.fristVersaeumt56 .verfahren k zustellung 14 aeusserung tag).map folgeWenn
 
 /-- **§ 286a Abs 3 Satz 4 und Abs 4 Satz 2:** Ist ein abgabenbehördliches oder Verwaltungspfandrecht bei der Verteilung zu berücksichtigen? ‚nur auf Anmelden‘ (notwendige Bedingung): nicht angemeldet `ausgeschlossen`, angemeldet ‚nicht geregelt‘ (die Berücksichtigung selbst folgt aus Abs 1 und § 285).
     * @key p286a/abs3/satz4
@@ -519,7 +519,7 @@ def erlag286a (gerichtlichesPfandrecht : Bool) : Ausgang :=
     * @key p286a/abs5/satz4 -/
 def verwendung286a (k : Fristkalender) (anfrage : KalenderTag) (antwort : Option KalenderTag) (tag : KalenderTag) :
     Option Ausgang :=
-  (Saeumnis55a.fristVersaeumt56 k anfrage 14 antwort tag).map folgeWenn
+  (Saeumnis55a.fristVersaeumt56 .ungeklaert k anfrage 14 antwort tag).map folgeWenn
 
 /-! ## Ausfolgung des Erlöses (§ 287) -/
 
@@ -566,10 +566,10 @@ def ersatz288 (l : Lesart288) (k : Fristkalender) (verkauf beendigung : Kalender
       | .offen => .offen
       | _ => .nichtGeregelt) verlangt p
 
-/-- **§ 288 Satz 3 (je Lesart):** Darf dem Verpflichteten am Tag etwas vom Erlös ausgefolgt werden? ‚Vor Ablauf dieser Frist … nichts‘ (28 Tage ab dem Beginn nach der Lesart, über `Saeumnis55a.fristEnde56` wie in `Kosten74.erloschen74`): bis zum Ende `ausgeschlossen`, im offenen Rahmen `offen`, danach sagt Satz 3 nichts (§ 283 Abs 4 gilt).
+/-- **§ 288 Satz 3 (je Lesart):** Darf dem Verpflichteten am Tag etwas vom Erlös ausgefolgt werden? ‚Vor Ablauf dieser Frist … nichts‘ (28 Tage ab dem Beginn nach der Lesart, über `Saeumnis55a.fristEnde56` wie in `Kosten74.erloschen74`): bis zum Ende `ausgeschlossen`, danach sagt Satz 3 nichts (§ 283 Abs 4 gilt).
     * @key p288/t1/satz3 -/
 def sperre288 (l : Lesart288) (k : Fristkalender) (verkauf beendigung tag : KalenderTag) : Ausgang :=
-  ausschlussWenn ((Saeumnis55a.fristEnde56 k (beginn288 l verkauf beendigung) 28).rechtzeitig tag.val.toTag)
+  ausschlussWenn ((Saeumnis55a.fristEnde56 .verfahren k (beginn288 l verkauf beendigung) 28).rechtzeitig tag.val.toTag)
 
 /-! ## Sätze -/
 
@@ -798,10 +798,10 @@ theorem register286a_beispiele :
     erlag286a true = .besteht ∧ erlag286a false = .nichtGeregelt := by
   decide
 
-/-- **§ 286a Abs 3 Satz 3 und Abs 5 Satz 4 (Fristende auf einem Feiertag):** Zustellung der Anfrage am 24. 11. 2026: die 14 Tage enden rechnerisch am Feiertag 8. 12.; am 8. 12. darf noch nicht nach Satz 3 ausgefolgt werden (nicht geregelt), am 9. 12. offen, ab 10. 12. ja; nach einer Äußerung am 7. 12. nicht nach Satz 3. Ebenso für die Verwendung durch die Behörde nach Abs 5 (am 8. 12. nicht geregelt, am 9. 12. offen, am 10. 12. ja); eine Antwort vor der Anfrage: `none`. -/
+/-- **§ 286a Abs 3 Satz 3 und Abs 5 Satz 4 (Fristende auf einem Feiertag):** Zustellung der Anfrage am 24. 11. 2026: die 14 Tage enden rechnerisch am Feiertag 8. 12., verschoben auf den 9. 12.; am 8. und 9. 12. darf noch nicht nach Satz 3 ausgefolgt werden (nicht geregelt), ab 10. 12. ja; nach einer Äußerung am 7. 12. nicht nach Satz 3. Bei der Verwendung durch die Behörde nach Abs 5 bleibt das Ende offen (am 8. 12. nicht geregelt, am 9. 12. offen, am 10. 12. ja); eine Antwort vor der Anfrage: `none`. -/
 theorem ausfolgung286a_feiertag :
     ausfolgung286a kalender2026 (kt 2026 11 24) none (kt 2026 12 8) = some .nichtGeregelt ∧
-    ausfolgung286a kalender2026 (kt 2026 11 24) none (kt 2026 12 9) = some .offen ∧
+    ausfolgung286a kalender2026 (kt 2026 11 24) none (kt 2026 12 9) = some .nichtGeregelt ∧
     ausfolgung286a kalender2026 (kt 2026 11 24) none (kt 2026 12 10) = some .besteht ∧
     ausfolgung286a kalender2026 (kt 2026 11 24) (some (kt 2026 12 7)) (kt 2026 12 20) = some .nichtGeregelt ∧
     ausfolgung286a kalender2026 (kt 2026 11 24) (some (kt 2026 12 15)) (kt 2026 12 20) = some .besteht ∧
@@ -810,6 +810,12 @@ theorem ausfolgung286a_feiertag :
     verwendung286a kalender2026 (kt 2026 11 24) none (kt 2026 12 10) = some .besteht ∧
     verwendung286a kalender2026 (kt 2026 11 24) (some (kt 2026 12 1)) (kt 2026 12 10) = some .nichtGeregelt ∧
     verwendung286a kalender2026 (kt 2026 11 24) (some (kt 2026 11 23)) (kt 2026 12 10) = none := by
+  decide
+
+/-- **§ 286a Abs 3 Satz 3, Ende an einem Werktag:** Zustellung am Mittwoch, 25. 11. 2026: vierzehn Tage enden am Mittwoch, 9. 12.; ab 10. 12. kann ausgefolgt werden. Bindet die Länge der Frist. -/
+theorem ausfolgung286a_werktag :
+    ausfolgung286a kalender2026 (kt 2026 11 25) none (kt 2026 12 9) = some .nichtGeregelt ∧
+    ausfolgung286a kalender2026 (kt 2026 11 25) none (kt 2026 12 10) = some .besteht := by
   decide
 
 /-- **§ 287 (Beispiele):** Angabe im Verteilungsbeschluss, außer die Verfügungen werden gesondert getroffen; Ausfolgung nach Rechtskraft, davor offen. -/
@@ -828,18 +834,16 @@ theorem verweis288_beispiele :
 theorem sperre288_bis_ende (l : Lesart288) (k : Fristkalender) (verkauf beendigung tag : KalenderTag)
     (h : tag.val.toTag ≤ (beginn288 l verkauf beendigung).val.toTag + 28) :
     sperre288 l k verkauf beendigung tag = .ausgeschlossen := by
-  unfold sperre288 Saeumnis55a.fristEnde56 Bewilligung7.rahmen7
-  have h1 := Grundlagen.Fristende.ende_frueh_nie_frueher .keine k ((beginn288 l verkauf beendigung).val.toTag + 28)
+  unfold sperre288 Saeumnis55a.fristEnde56 Fristart78.ende78
   have h2 := Grundlagen.Fristende.ende_frueh_nie_frueher .zpo126 k ((beginn288 l verkauf beendigung).val.toTag + 28)
   rw [Grundlagen.Fristende.rechtzeitig_ja_wenn_le_frueh]
   · rfl
-  · rw [Grundlagen.Fristende.aus_frueh]
-    exact Nat.le_min.2 ⟨Nat.le_trans h h1, Nat.le_trans h h2⟩
+  · exact Nat.le_trans h h2
 
-/-- **§ 288 Satz 2 und 3 (Fristende auf einem Feiertag, je Lesart):** Verkauf aus freier Hand am 10. 11. 2026, Beendigung am 30. 11.: ab dem Verkauf endet die Frist am Feiertag 8. 12.; am 8. 12. gesperrt, am 9. 12. offen, am 10. 12. frei; ab der Beendigung am 10. 12. noch gesperrt. Ein am 10. 12. ohne Antrag verlangter Ersatz: ab dem Verkauf erloschen (ausgeschlossen), ab der Beendigung nach § 74 zu ersetzen. -/
+/-- **§ 288 Satz 2 und 3 (Fristende auf einem Feiertag, je Lesart):** Verkauf aus freier Hand am 10. 11. 2026, Beendigung am 30. 11.: ab dem Verkauf endet die Frist am Feiertag 8. 12., verschoben auf den 9. 12.; am 8. und 9. 12. gesperrt, am 10. 12. frei; ab der Beendigung am 10. 12. noch gesperrt. Ein am 10. 12. ohne Antrag verlangter Ersatz: ab dem Verkauf erloschen (ausgeschlossen), ab der Beendigung nach § 74 zu ersetzen. -/
 theorem sperre288_feiertag :
     sperre288 .verkauf kalender2026 (kt 2026 11 10) (kt 2026 11 30) (kt 2026 12 8) = .ausgeschlossen ∧
-    sperre288 .verkauf kalender2026 (kt 2026 11 10) (kt 2026 11 30) (kt 2026 12 9) = .offen ∧
+    sperre288 .verkauf kalender2026 (kt 2026 11 10) (kt 2026 11 30) (kt 2026 12 9) = .ausgeschlossen ∧
     sperre288 .verkauf kalender2026 (kt 2026 11 10) (kt 2026 11 30) (kt 2026 12 10) = .nichtGeregelt ∧
     sperre288 .beendigung kalender2026 (kt 2026 11 10) (kt 2026 11 30) (kt 2026 12 10) = .ausgeschlossen ∧
     ersatz288 .verkauf kalender2026 (kt 2026 11 10) (kt 2026 11 30) none (kt 2026 12 10) true

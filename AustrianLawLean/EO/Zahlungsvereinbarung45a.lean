@@ -1,10 +1,11 @@
 import AustrianLawLean.EO.Einstellung39
+import AustrianLawLean.EO.Fristart78
 
 
 /-!
 # Zahlungsvereinbarung und Innehalten des Vollstreckungsorgans (§§ 45a, 46 EO)
 
-Das Modul erfasst die Aufschiebung bei einer Zahlungsvereinbarung (§ 45a Abs 1 Satz 1: auf Antrag oder mit Zustimmung des betreibenden Gläubigers, ohne Sicherheitsleistung), die Sperre der Fortsetzung für drei Monate ab Einlangen des Aufschiebungsantrags (Satz 2), die Einstellung, wenn die Fortsetzung nicht binnen zwei Jahren beantragt wird (Satz 3, je Lesart zum Beginn), die Entscheidung einer Behörde über die Zahlungsfrist für Forderungen der Gebietskörperschaften mit der Wirkung einer Zahlungsvereinbarung (Abs 2 Satz 1, mit § 40 Abs 1 Satz 4), ihre Fortsetzung und Einstellung (Abs 2 Satz 2 und 3) sowie das Innehalten des Vollstreckungsorgans nach § 46. Die Sichten Wortlaut und Rechtsprechung rechnen über `Zustaendigkeit5b.Sicht5b` und `Zustaendigkeit5b.beide5b`, die offenen Fristenden über `Bewilligung7.rahmen7`, der Zeitpunkt des § 46 über `Einwendungen35.nachTag35`, der Abgleich mit § 40 über `Einstellung39.einstellung40`.
+Das Modul erfasst die Aufschiebung bei einer Zahlungsvereinbarung (§ 45a Abs 1 Satz 1: auf Antrag oder mit Zustimmung des betreibenden Gläubigers, ohne Sicherheitsleistung), die Sperre der Fortsetzung für drei Monate ab Einlangen des Aufschiebungsantrags (Satz 2), die Einstellung, wenn die Fortsetzung nicht binnen zwei Jahren beantragt wird (Satz 3, je Lesart zum Beginn), die Entscheidung einer Behörde über die Zahlungsfrist für Forderungen der Gebietskörperschaften mit der Wirkung einer Zahlungsvereinbarung (Abs 2 Satz 1, mit § 40 Abs 1 Satz 4), ihre Fortsetzung und Einstellung (Abs 2 Satz 2 und 3) sowie das Innehalten des Vollstreckungsorgans nach § 46. Die Sichten Wortlaut und Rechtsprechung rechnen über `Zustaendigkeit5b.Sicht5b` und `Zustaendigkeit5b.beide5b`, die Fristenden über `Fristart78.ende78` und `Bewilligung7.rahmen7`, der Zeitpunkt des § 46 über `Einwendungen35.nachTag35`, der Abgleich mit § 40 über `Einstellung39.einstellung40`.
 
 Fassung: RIS, geltende Fassung vom 20. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 45a (`NOR40233558`), § 46 (`NOR40041560`).
 
@@ -69,7 +70,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 45a (7 Treffer, alle gelese
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **Beginn der zwei Jahre (§ 45a Abs 1 Satz 3):** Satz 3 nennt keinen Beginn. Ab dem Einlangen des Aufschiebungsantrags (wie Satz 2) oder ab dem Beschluss über die Aufschiebung: `Lesart45a`, ohne Voreinstellung; `einstellungBeide45a` gibt `offen`, wo die Lesarten abweichen (`einstellung45a_lesarten`).
-* **Ende der Fristen an freien Tagen (§ 45a Abs 1 Satz 2 und 3, Abs 2 Satz 2 und 3):** Ob sich das Ende an einem Samstag, Sonntag oder Feiertag verschiebt, sagt § 45a nicht. Das Modell rechnet einen offenen Rahmen zwischen keiner Verschiebung und § 126 Abs 2 ZPO (`wartefristEnde45a`, `zweiJahreEnde45a`, `einstellungNachBehoerde45a`), für die behördliche Zahlungsfrist bis § 33 Abs 2 AVG (`fortsetzungNachBehoerde45a`).
+* **Ende der Fristen an freien Tagen (§ 45a Abs 1 Satz 2 und 3, Abs 2 Satz 2 und 3):** Ob sich das Ende an einem Samstag, Sonntag oder Feiertag verschiebt, sagt § 45a nicht. Die Fristen für den Fortsetzungsantrag (Abs 1 Satz 3, Abs 2 Satz 3) sind Verfahrensfristen und rücken nach § 126 Abs 2 ZPO über § 78 EO (`Fristart78`; `zweiJahreEnde45a`, `einstellungNachBehoerde45a`). Offen bleibt die Wartefrist von drei Monaten (`wartefristEnde45a`, zwischen keiner Verschiebung und § 126 Abs 2 ZPO) und die behördliche Zahlungsfrist (`fortsetzungNachBehoerde45a`, bis § 33 Abs 2 AVG). Rückt schon die Zahlungsfrist, verschiebt das den Beginn des Jahres nach Abs 2 Satz 3; das Modell rechnet ab dem eingegebenen Tag.
 * **‚nach Erlassung des Exekutionstitels‘ (§ 46):** Eine Befriedigung am Tag der Erlassung ist weder sicher davor noch danach (`offen`, `Einwendungen35.nachTag35`). Bei gerichtlichen Entscheidungen weicht der Zeitpunkt von § 40 Abs 1 ab, der auf den Zeitpunkt des § 35 Abs 1 abstellt (`befriedigung46_und_40`).
 * **‚die Wirkung einer Zahlungsvereinbarung nach Abs. 1‘ (§ 45a Abs 2 Satz 1):** Ob auch die Sperre der drei Monate (Abs 1 Satz 2) und die zwei Jahre (Abs 1 Satz 3) gelten, sagt der Text nicht; Abs 2 Satz 2 und 3 regeln Fortsetzung und Einstellung eigens (Annahme unten).
 
@@ -80,7 +81,7 @@ Das Modul `Zahlungsvereinbarung45a` bildet §§ 45a und 46 in Definitionen und S
 * **Aufschiebung (`aufschiebung45a_sichten`, `sicherheitsleistung45a_beispiele`):** Geldforderung, Antrag oder Zustimmung des Gläubigers und Zahlungsvereinbarung: `besteht`, ohne Sicherheitsleistung (`ausgeschlossen`); ohne Antrag und Zustimmung oder ohne Vereinbarung ‚nicht geregelt‘. Räumungsexekution: Wortlaut ‚nicht geregelt‘, Rechtsprechung zweiter Instanz `besteht`, beide `offen`.
 * **Drei Monate mit Feiertag (`fortsetzung45a_feiertag`, `fortsetzung45a_grenze`):** Einlangen am 8. 9. 2026: Die drei Monate enden am Dienstag, 8. 12. 2026 (Feiertag; nach § 126 ZPO am 9. 12.). Fortsetzung am 8. 12. `ausgeschlossen`, am 9. 12. `offen`, ab 10. 12. ‚nicht geregelt‘. Einlangen am 10. 9. 2026: am 10. 12. `ausgeschlossen`, am 11. 12. ‚nicht geregelt‘.
 * **Zwei Jahre je Lesart (`einstellung45a_lesarten`):** Einlangen am 8. 12. 2024, Beschluss am 10. 12. 2024, kein Fortsetzungsantrag: am 10. 12. 2026 ab Einlangen `besteht`, ab Beschluss ‚nicht geregelt‘ (beide `offen`); am 11. 12. 2026 beide `besteht`. Ein Antrag am 10. 12. 2026 ist nur ab Beschluss rechtzeitig.
-* **Entscheidung einer Behörde (`behoerde45a_beispiele`, `fortsetzungNachBehoerde45a_beispiele`, `einstellungNachBehoerde45a_feiertag`):** Die Verlängerung der Zahlungsfrist für eine Forderung einer Gebietskörperschaft wirkt wie eine Zahlungsvereinbarung; dieselbe Stundung führt nach § 40 nicht zur Einstellung (§ 40 Abs 1 Satz 4, `Einstellung39.einstellung40`). Zahlungsfrist bis Donnerstag, 24. 12. 2026: Fortsetzung vom 25. bis 28. 12. `offen`, ab 29. 12. `besteht`; nach Terminverlust am 1. 12. ab dem 2. 12. Zahlungsfrist bis 8. 12. 2025: Einstellung ohne Antrag am 10. 12. 2026 `besteht`, am 9. 12. `offen`.
+* **Entscheidung einer Behörde (`behoerde45a_beispiele`, `fortsetzungNachBehoerde45a_beispiele`, `einstellungNachBehoerde45a_feiertag`):** Die Verlängerung der Zahlungsfrist für eine Forderung einer Gebietskörperschaft wirkt wie eine Zahlungsvereinbarung; dieselbe Stundung führt nach § 40 nicht zur Einstellung (§ 40 Abs 1 Satz 4, `Einstellung39.einstellung40`). Zahlungsfrist bis Donnerstag, 24. 12. 2026: Fortsetzung vom 25. bis 28. 12. `offen`, ab 29. 12. `besteht`; nach Terminverlust am 1. 12. ab dem 2. 12. Zahlungsfrist bis 8. 12. 2025: Einstellung ohne Antrag erst am 10. 12. 2026 (`besteht`), am 9. 12. noch nicht.
 * **Entscheidungen bis Juli 2017 (`behoerde45a_uebergang`):** § 45a Abs 2 gilt nur für Entscheidungen nach dem 31. Juli 2017. Für ältere sagt § 45a nichts: keine Aufschiebung, Fortsetzung oder Einstellung nach Abs 2 (‚nicht geregelt‘).
 * **Nur Entscheidungen nach Satz 1 (`behoerde45a_tatbestand`):** Fortsetzung und Einstellung nach Abs 2 setzen eine Entscheidung im Sinn des Satz 1 voraus. Bei einer anderen sagt Abs 2 nichts.
 * **Innehalten (`innehalten46_sichten`, `befriedigung46_wie_40`, `befriedigung46_und_40`):** Für Titel, die keine gerichtliche Entscheidung sind, rechnet die Befriedigung ‚nach Erlassung‘ (§ 46) für alle Tage wie ‚nach Entstehung‘ (§ 40 Abs 1). Bei einem Urteil vom 1. 6. 2026 nach Schluss der Verhandlung am 15. 5. und Zahlung am 20. 5. ist die Einstellung nach § 40 zu bewilligen, das Vollstreckungsorgan darf aber nicht innehalten.
@@ -188,15 +189,15 @@ inductive Lesart45a where
   | abBeschluss
   deriving DecidableEq, Repr
 
-/-- **§ 45a Abs 1 Satz 3 (Ende der zwei Jahre, je Lesart):** Zwei Jahre ab dem Beginn nach `Lesart45a` (`Datum.plusJahre`); die Verschiebung an freien Tagen ist offen wie bei Satz 2 (`Bewilligung7.rahmen7`).
+/-- **§ 45a Abs 1 Satz 3 (Ende der zwei Jahre, je Lesart):** Zwei Jahre ab dem Beginn nach `Lesart45a` (`Datum.plusJahre`); ein Ende an einem freien Tag rückt nach § 126 Abs 2 ZPO (Verfahrensfrist, `Fristart78.ende78`).
     * @key p45a/abs1/satz3 -/
 def zweiJahreEnde45a (l : Lesart45a) (k : Fristkalender) (einlangen beschluss : KalenderTag) : Ende :=
   let beginn : KalenderTag := match l with
     | .abEinlangen => einlangen
     | .abBeschluss => beschluss
-  Bewilligung7.rahmen7 .keine .zpo126 k (Datum.plusJahre beginn.val 2).toTag
+  Fristart78.ende78 .verfahren k (Datum.plusJahre beginn.val 2).toTag
 
-/-- **§ 45a Abs 1 Satz 3 (je Lesart):** Ist die Exekution am Tag `tag` einzustellen, weil die Fortsetzung nicht innerhalb von zwei Jahren beantragt wurde? `antrag`: Tag des Fortsetzungsantrags (`none`: keiner). Einzustellen (`besteht`), wenn die Frist am Tag `tag` abgelaufen ist und kein rechtzeitiger Antrag vorliegt; sonst ‚nicht geregelt‘; im offenen Rahmen `offen`. Beschluss vor dem Einlangen des Antrags oder Fortsetzungsantrag vor dem Einlangen (unmöglich): `none`.
+/-- **§ 45a Abs 1 Satz 3 (je Lesart):** Ist die Exekution am Tag `tag` einzustellen, weil die Fortsetzung nicht innerhalb von zwei Jahren beantragt wurde? `antrag`: Tag des Fortsetzungsantrags (`none`: keiner). Einzustellen (`besteht`), wenn die Frist am Tag `tag` abgelaufen ist und kein rechtzeitiger Antrag vorliegt; sonst ‚nicht geregelt‘. Beschluss vor dem Einlangen des Antrags oder Fortsetzungsantrag vor dem Einlangen (unmöglich): `none`.
     * @key p45a/abs1/satz3 -/
 def einstellung45a (l : Lesart45a) (k : Fristkalender) (einlangen beschluss : KalenderTag) (antrag : Option KalenderTag)
     (tag : KalenderTag) : Option Ausgang :=
@@ -254,12 +255,12 @@ def fortsetzungNachBehoerde45a (k : Fristkalender) (ergangen : KalenderTag) (beh
     | some t => nachTag35 t tag
   folgeWenn (Wertung.und (wirkung45a ergangen behoerde gebietskoerperschaft e) (Wertung.oder abgelaufen verlust))
 
-/-- **§ 45a Abs 2 Satz 3:** Ist die Exekution am Tag `tag` einzustellen, weil die Fortsetzung nicht innerhalb von einem Jahr nach Ablauf der Zahlungsfrist beantragt wurde? Ein Jahr ab dem Ende der Zahlungsfrist (`Datum.plusJahre`, offener Rahmen wie Abs 1 Satz 3); ein Antrag vor dem Ablauf (etwa nach Terminverlust) ist rechtzeitig. Einzustellen (`besteht`), wenn die Frist abgelaufen ist und kein rechtzeitiger Antrag vorliegt; sonst ‚nicht geregelt‘, auch wenn die Entscheidung nicht unter Satz 1 fällt oder bis zum 31. Juli 2017 ergangen ist (`wirkung45a`).
+/-- **§ 45a Abs 2 Satz 3:** Ist die Exekution am Tag `tag` einzustellen, weil die Fortsetzung nicht innerhalb von einem Jahr nach Ablauf der Zahlungsfrist beantragt wurde? Ein Jahr ab dem Ende der Zahlungsfrist (`Datum.plusJahre`, Verschiebung wie Abs 1 Satz 3); ein Antrag vor dem Ablauf (etwa nach Terminverlust) ist rechtzeitig. Einzustellen (`besteht`), wenn die Frist abgelaufen ist und kein rechtzeitiger Antrag vorliegt; sonst ‚nicht geregelt‘, auch wenn die Entscheidung nicht unter Satz 1 fällt oder bis zum 31. Juli 2017 ergangen ist (`wirkung45a`).
     * @key p45a/abs2/satz3 -/
 def einstellungNachBehoerde45a (k : Fristkalender) (ergangen : KalenderTag) (behoerde gebietskoerperschaft : Bool) (e : Entscheidung45a)
     (zahlungsfristEnde : KalenderTag) (antrag : Option KalenderTag)
     (tag : KalenderTag) : Ausgang :=
-  let ende := Bewilligung7.rahmen7 .keine .zpo126 k (Datum.plusJahre zahlungsfristEnde.val 1).toTag
+  let ende := Fristart78.ende78 .verfahren k (Datum.plusJahre zahlungsfristEnde.val 1).toTag
   let rechtzeitig : Wertung := match antrag with
     | none => .nein
     | some a => ende.rechtzeitig a.val.toTag
@@ -346,10 +347,10 @@ theorem fortsetzung45a_grenze :
     fortsetzung45a kalender2026 (kt 2026 9 10) (kt 2026 12 10) = some .ausgeschlossen ∧
     fortsetzung45a kalender2026 (kt 2026 9 10) (kt 2026 12 11) = some .nichtGeregelt := by decide
 
-/-- **§ 45a Abs 1 Satz 3 (je Lesart, Feiertag):** Einlangen am 8. 12. 2024, Beschluss am 10. 12. 2024, kein Fortsetzungsantrag. Ab Einlangen enden die zwei Jahre am 8. 12. 2026 (Feiertag, Rahmen bis 9. 12.), ab Beschluss am 10. 12. 2026. Am 9. 12. 2026: `offen` bzw. ‚nicht geregelt‘; am 10. 12.: `besteht` bzw. ‚nicht geregelt‘ (beide `offen`); am 11. 12.: beide `besteht`. Antrag am 1. 12. 2026: keine Einstellung. Antrag am 10. 12. 2026: ab Einlangen verspätet, ab Beschluss rechtzeitig. Beschluss oder Antrag vor dem Einlangen: `none`; Beschluss am Tag des Einlangens: zulässig (am 11. 12. 2026 `besteht`); Antrag am Tag des Einlangens: rechtzeitig. -/
+/-- **§ 45a Abs 1 Satz 3 (je Lesart, Feiertag):** Einlangen am 8. 12. 2024, Beschluss am 10. 12. 2024, kein Fortsetzungsantrag. Ab Einlangen enden die zwei Jahre am 8. 12. 2026 (Feiertag, verschoben auf den 9. 12.), ab Beschluss am 10. 12. 2026. Am 9. 12. 2026: beide ‚nicht geregelt‘; am 10. 12.: `besteht` bzw. ‚nicht geregelt‘ (beide `offen`); am 11. 12.: beide `besteht`. Antrag am 1. 12. 2026: keine Einstellung. Antrag am 10. 12. 2026: ab Einlangen verspätet, ab Beschluss rechtzeitig. Beschluss oder Antrag vor dem Einlangen: `none`; Beschluss am Tag des Einlangens: zulässig (am 11. 12. 2026 `besteht`); Antrag am Tag des Einlangens: rechtzeitig. -/
 theorem einstellung45a_lesarten :
     einstellung45a .abEinlangen kalender2026 (kt 2024 12 8) (kt 2024 12 10) none (kt 2026 12 8) = some .nichtGeregelt ∧
-    einstellung45a .abEinlangen kalender2026 (kt 2024 12 8) (kt 2024 12 10) none (kt 2026 12 9) = some .offen ∧
+    einstellung45a .abEinlangen kalender2026 (kt 2024 12 8) (kt 2024 12 10) none (kt 2026 12 9) = some .nichtGeregelt ∧
     einstellung45a .abBeschluss kalender2026 (kt 2024 12 8) (kt 2024 12 10) none (kt 2026 12 9) = some .nichtGeregelt ∧
     einstellung45a .abEinlangen kalender2026 (kt 2024 12 8) (kt 2024 12 10) none (kt 2026 12 10) = some .besteht ∧
     einstellung45a .abBeschluss kalender2026 (kt 2024 12 8) (kt 2024 12 10) none (kt 2026 12 10) = some .nichtGeregelt ∧
@@ -400,10 +401,10 @@ theorem fortsetzungNachBehoerde45a_beispiele :
     fortsetzungNachBehoerde45a kalender2026 (kt 2026 7 1) true true .fristverlaengerung (kt 2026 12 24) (some (kt 2026 12 1)) (kt 2026 12 2) = .besteht ∧
     fortsetzungNachBehoerde45a kalender2026 (kt 2026 7 1) true true .fristverlaengerung (kt 2026 12 24) (some (kt 2026 12 1)) (kt 2026 11 30) = .nichtGeregelt := by decide
 
-/-- **§ 45a Abs 2 Satz 3, Feiertag:** Zahlungsfrist bis 8. 12. 2025; das Jahr endet am 8. 12. 2026 (Feiertag, Rahmen bis 9. 12.). Ohne Antrag: am 8. 12. ‚nicht geregelt‘, am 9. 12. `offen`, am 10. 12. `besteht`. Antrag am 1. 12. 2026 oder schon nach Terminverlust am 1. 11. 2025: keine Einstellung. -/
+/-- **§ 45a Abs 2 Satz 3, Feiertag:** Zahlungsfrist bis 8. 12. 2025; das Jahr endet am 8. 12. 2026 (Feiertag, verschoben auf den 9. 12.). Ohne Antrag: am 8. und 9. 12. ‚nicht geregelt‘, am 10. 12. `besteht`. Antrag am 1. 12. 2026 oder schon nach Terminverlust am 1. 11. 2025: keine Einstellung. -/
 theorem einstellungNachBehoerde45a_feiertag :
     einstellungNachBehoerde45a kalender2026 (kt 2025 7 1) true true .fristverlaengerung (kt 2025 12 8) none (kt 2026 12 8) = .nichtGeregelt ∧
-    einstellungNachBehoerde45a kalender2026 (kt 2025 7 1) true true .fristverlaengerung (kt 2025 12 8) none (kt 2026 12 9) = .offen ∧
+    einstellungNachBehoerde45a kalender2026 (kt 2025 7 1) true true .fristverlaengerung (kt 2025 12 8) none (kt 2026 12 9) = .nichtGeregelt ∧
     einstellungNachBehoerde45a kalender2026 (kt 2025 7 1) true true .fristverlaengerung (kt 2025 12 8) none (kt 2026 12 10) = .besteht ∧
     einstellungNachBehoerde45a kalender2026 (kt 2025 7 1) true true .fristverlaengerung (kt 2025 12 8) (some (kt 2026 12 1)) (kt 2026 12 10) = .nichtGeregelt ∧
     einstellungNachBehoerde45a kalender2026 (kt 2025 7 1) true true .fristverlaengerung (kt 2025 12 8) (some (kt 2025 11 1)) (kt 2026 12 10) = .nichtGeregelt ∧

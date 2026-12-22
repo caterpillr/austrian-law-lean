@@ -1,4 +1,5 @@
 import AustrianLawLean.EO.Mitwirkung27a
+import AustrianLawLean.EO.Fristart78
 
 /-!
 # Vollzugsort, Auskunft, Bericht, Durchsuchung, Öffnen von Türen und Umfang der Exekution (§§ 25b, 25c, 25d, 26, 26a, 27 EO)
@@ -97,7 +98,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 25b (1 Tr
 
 * **§ 26a neben § 26 (Abs 1 Satz 1):** Ob § 26a die Gründe für das Öffnen von Haus- und Wohnungstüren abschließend nennt oder neben § 26 Abs 1 Satz 2 tritt, sagt der Text nicht. `Lesart26a` führt beide Lesarten, `oeffnungTuer26a` gibt ohne Grund `offen`; mit Grund stimmen beide überein (`oeffnung26a_lesarten`).
 * **6:00 Uhr und Samstag (§ 26a Abs 1 Z 1):** wie § 30 Abs 2 über `Mitwirkung27a.sperrzeit30`; ein Versuch um 6:00 Uhr gibt `offen` (`oeffnung26a_feiertag`).
-* **Verschiebung der vier Monate (§ 25d):** Ob die Frist des Organs an einem Samstag, Sonntag oder Feiertag nach § 126 Abs 2 ZPO über § 78 Abs 1 EO endet, sagt der Text nicht; beide Enden (`berichtsfristEnde25d`, `berichtsfrist25d_feiertag`). Ebenso die Frist für den Kostenvorschuss (§ 26a Abs 2 Satz 2), deren Länge das Gesetz nicht nennt (Eingabe).
+* **Verschiebung der vier Monate (§ 25d):** Ob die Frist des Organs an einem Samstag, Sonntag oder Feiertag nach § 126 Abs 2 ZPO über § 78 Abs 1 EO endet, sagt der Text nicht; beide Enden (`berichtsfristEnde25d`, `berichtsfrist25d_feiertag`). Die Frist für den Kostenvorschuss (§ 26a Abs 2 Satz 2), deren Länge das Gesetz nicht nennt (Eingabe), ist eine Verfahrensfrist (`Fristart78`): Ein Ende an einem freien Tag rückt auf den nächsten Werktag.
 * **Mehr als zwei Zeugen (§ 26 Abs 1 Satz 3):** ob ‚zwei‘ auch mehr zulässt, ist offen (`zeugenGenuegen26`).
 * **Schlosstausch bei Zimmertüren und Behältnissen (§ 26 Abs 1 Satz 2):** Die Bedingung des jederzeit behebbaren Schlüssels nennt der Text nur für Haus- und Wohnungstüren; das Modell nimmt den Schlosstausch sonst als Art des Öffnens an (`oeffnen26`).
 * **Versperrt (§ 26a Abs 1):** ‚Verschlossene‘ (Satz 1) und ‚versperrt sind‘ (Z 3) sind gleich gelesen; ist die Tür jetzt nicht versperrt, gibt § 26a in keiner Ziffer etwas (‚nicht geregelt‘, `oeffnung26a_nur_versperrt`).
@@ -111,7 +112,7 @@ Das Modul `Vollzugsort25b` bildet §§ 25b bis 27 in Definitionen und Sätzen ab
 * **Frist des § 25d am 8. Dezember (`berichtsfrist25d_feiertag`):** Auftrag erhalten am 8. 8. 2026: Ende am Feiertag 8. 12. 2026 oder verschoben am 9. 12.; Bericht am 8. 12. `ja`, am 9. 12. `offen`, am 10. 12. `nein`. Auftrag am 9. 9. 2026: Ende am Samstag, 9. 1. 2027, verschoben auf Montag, 11. 1. 2027.
 * **§ 26a Abs 1 Z 1 am 8. Dezember (`oeffnung26a_feiertag`):** Ein versperrter Versuch am Feiertag öffnet die Tür, einer am Montag, 7. 12., 10:00 Uhr nicht (`offen` zwischen den Lesarten), einer um 23:00 Uhr schon.
 * **Lesarten (`oeffnung26a_lesarten`):** Für alle Lagen ist die Öffnung nach der einen Lesart genau dann zulässig, wenn nach der anderen.
-* **Arbeitskräfte (`arbeitskraefte26a_grenze`):** Aufforderung am 24. 11. 2026 mit 14 Tagen: Bekanntgabe am 8. 12. `besteht`, am 9. 12. `offen`, am 10. 12. ‚nicht geregelt‘.
+* **Arbeitskräfte (`arbeitskraefte26a_grenze`):** Aufforderung am 24. 11. 2026 mit 14 Tagen: Die Frist endet am 9. 12.; Bekanntgabe am 8. und 9. 12. `besteht`, am 10. 12. ‚nicht geregelt‘.
 * **Zuständigkeit (`ausserhalbDurch25b_nach24`, `ausserhalbDurch25b_beispiele`):** Für alle Eingaben besteht die Befugnis des § 25b Abs 3 nur für eine Person, die nach § 24 Abs 1 als Vollstreckungsorgan einschreitet, und nur außerhalb ihres Gebiets oder Sprengels; bei weniger als zwei Gerichtsvollziehern gibt es keine Gebiete nach § 24 Abs 2.
 * **Nur verschlossene Türen (`oeffnung26a_nur_versperrt`):** Für alle Lagen mit nicht versperrter Tür gibt § 26a weder Befugnis noch Ausschluss.
 * **Kosten (`kosten26a_beispiele`, `kosten26a_einziger`):** Verhältnis der Forderungen auf den Cent; ein einziger Gläubiger trägt für alle Beträge genau alles.
@@ -457,11 +458,11 @@ def vorschuss26a (oeffnung : Ausgang) : Ausgang :=
   | .offen => .offen
   | _ => .nichtGeregelt
 
-/-- **§ 26a Abs 2 Satz 2:** Der Gläubiger ‚kann auch die zur Öffnung erforderlichen Arbeitskräfte bereitstellen, wenn er dies während der zum Erlag des Kostenvorschusses offen stehenden Frist bekannt gibt‘. Die Frist setzt das Vollstreckungsorgan in Tagen ab der Aufforderung (Eingabe); Ende im offenen Rahmen `Bewilligung7.rahmen7` zwischen keiner Verschiebung und `Regel.zpo126` (Verschiebung nach § 126 Abs 2 ZPO offen; gleich `ZPO.Bevollmaechtigte34.tagesfristEndeOffen`, `Mitwirkung27a.rahmen7_wie_tagesfrist27a`). Bekanntgabe in der Frist `besteht`, danach ‚nicht geregelt‘ (‚kann … wenn‘), im offenen Rahmen `offen`. Frist von null Tagen oder Bekanntgabe vor der Aufforderung: `none`.
+/-- **§ 26a Abs 2 Satz 2:** Der Gläubiger ‚kann auch die zur Öffnung erforderlichen Arbeitskräfte bereitstellen, wenn er dies während der zum Erlag des Kostenvorschusses offen stehenden Frist bekannt gibt‘. Die Frist setzt das Vollstreckungsorgan in Tagen ab der Aufforderung (Eingabe); ein Ende an einem freien Tag rückt nach § 126 Abs 2 ZPO (Verfahrensfrist, `Fristart78.ende78`). Bekanntgabe in der Frist `besteht`, danach ‚nicht geregelt‘ (‚kann … wenn‘). Frist von null Tagen oder Bekanntgabe vor der Aufforderung: `none`.
     * @key p26a/abs2/satz2 -/
 def arbeitskraefte26a (k : Fristkalender) (aufforderung : KalenderTag) (fristTage : Nat) (bekanntgabe : KalenderTag) : Option Ausgang :=
   if fristTage = 0 ∨ Datum.lt bekanntgabe.val aufforderung.val then none
-  else some (folgeWenn ((Bewilligung7.rahmen7 .keine .zpo126 k (aufforderung.val.toTag + fristTage)).rechtzeitig bekanntgabe.val.toTag))
+  else some (folgeWenn ((Fristart78.ende78 .verfahren k (aufforderung.val.toTag + fristTage)).rechtzeitig bekanntgabe.val.toTag))
 
 /-- **§ 26 Abs 1 Satz 2, § 26a Abs 2 Satz 2 und OGH RS0000672:** Wer darf die Öffnung ausführen lassen? Die Bestellung eines Schlossers ‚kommt nicht dem betreibenden Gläubiger, sondern dem Gerichtsvollzieher zu‘ (RS0000672, Amtsgeschäft): Bestellung durch das Vollstreckungsorgan `besteht`, durch den Gläubiger `ausgeschlossen`. Arbeitskräfte des Gläubigers nach § 26a Abs 2 Satz 2 wie `arbeitskraefte26a` (als Eingabe `bereitstellung`).
     * @key p26/abs1/satz2
@@ -683,10 +684,10 @@ theorem oeffnung26a_nur_versperrt (k : Fristkalender) (l : Lage26a) (h : l.jetzt
   unfold oeffnungTuer26a oeffnungNach26a
   cases grund26a k l <;> simp [h, beide5b]
 
-/-- **Grenze (§ 26a Abs 2 Satz 2):** Aufforderung am 24. 11. 2026 mit 14 Tagen: Ende am Feiertag 8. 12. 2026, verschoben am 9. 12. Bekanntgabe am 8. 12. `besteht`, am 9. 12. `offen`, am 10. 12. ‚nicht geregelt‘; am Tag der Aufforderung `besteht`; davor oder bei null Tagen `none`. Vorschuss nur bei zulässiger Öffnung. -/
+/-- **Grenze (§ 26a Abs 2 Satz 2):** Aufforderung am 24. 11. 2026 mit 14 Tagen: Ende am Feiertag 8. 12. 2026, verschoben am 9. 12. Bekanntgabe am 8. und 9. 12. `besteht`, am 10. 12. ‚nicht geregelt‘; am Tag der Aufforderung `besteht`; davor oder bei null Tagen `none`. Vorschuss nur bei zulässiger Öffnung. -/
 theorem arbeitskraefte26a_grenze :
     arbeitskraefte26a (argKalender .offen) (kt 2026 11 24) 14 (kt 2026 12 8) = some .besteht ∧
-    arbeitskraefte26a (argKalender .offen) (kt 2026 11 24) 14 (kt 2026 12 9) = some .offen ∧
+    arbeitskraefte26a (argKalender .offen) (kt 2026 11 24) 14 (kt 2026 12 9) = some .besteht ∧
     arbeitskraefte26a (argKalender .offen) (kt 2026 11 24) 14 (kt 2026 12 10) = some .nichtGeregelt ∧
     arbeitskraefte26a (argKalender .offen) (kt 2026 11 24) 14 (kt 2026 11 24) = some .besteht ∧
     arbeitskraefte26a (argKalender .offen) (kt 2026 11 24) 14 (kt 2026 11 23) = none ∧
