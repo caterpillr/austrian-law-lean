@@ -147,7 +147,10 @@ Wegfall. (4) Eigene Einkünfte werden nach § 231 Abs 3 ABGB (Modul `ABGB.Unterh
 Geldanteil ist Parameter, 1000 Promille ist volle Anrechnung. Wie das Gericht die teilweise Versagung
 im Einzelnen bemisst, ist nicht entschieden. (5) § 22 Abs 4: Ob ein letzter Tag am Samstag, Sonntag oder
 Feiertag auf den nächsten Werktag rückt, ist nicht entschieden. Dafür spricht § 903 Satz 3 ABGB (`NOR12018627`), der auch
-für gesetzliche Fristen gilt (OGH 6 Ob 575/94, siehe `Grundlagen.MaterielleFrist`); dagegen der Zweck, dass der
+für gesetzliche Fristen gilt (OGH 6 Ob 575/94, siehe `Grundlagen.MaterielleFrist`), und Art 5 des Europäischen Übereinkommens über die
+Berechnung von Fristen (`NOR12010626`), der jede Frist verlängert, „vor deren Ablauf eine Handlung vorzunehmen ist“ (RS0060996). Das reicht
+nicht für `ja`: § 22 Abs 4 nennt keine Handlung, die Ersatzpflicht „erlischt drei Jahre nach Auszahlung“. Dass der Antrag in der Frist zugekommen
+sein muss, folgert erst der OGH aus dem Zweck; ob damit auch Art 5 gilt, hat er dort nicht gesagt. Dagegen spricht der Zweck, dass der
 Ersatzpflichtige höchstens drei Jahre im Ungewissen sein soll (3 Ob 584/85). Das Modell gibt an diesen Tagen `offen`.
 Ist eine Hemmung oder Unterbrechung behauptet, ist das Ergebnis nach dem Ende ebenfalls `offen`.
 

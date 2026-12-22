@@ -25,6 +25,7 @@
         "AustrianLawLean/MedienG/Gegendarstellung.lean",
         "AustrianLawLean/PStG/Anzeige.lean",
         "AustrianLawLean/TNG/Ruecktritt.lean",
+        "AustrianLawLean/UVG/Hoehe.lean",
         "AustrianLawLean/WaffG/Waffenverbot.lean"
       ],
       "notiz": "Europäisches Übereinkommen über die Berechnung von Fristen, BGBl. Nr. 254/1983; Art 5 zitiert"

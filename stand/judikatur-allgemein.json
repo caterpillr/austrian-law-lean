@@ -1540,6 +1540,22 @@
         "AustrianLawLean/VGVG/Genehmigung.lean"
       ],
       "notiz": "2 Treffer: G 159/04 (Rechtssatz gelesen), G 2/07 (Zurückweisung, nur als Liste)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "SterbeverfügungsG §8",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StVfG/Errichtung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SterbeverfügungsG §10",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StVfG/Wirksamkeit.lean"
+      ]
     }
   ]
 }
