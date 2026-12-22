@@ -393,11 +393,12 @@
         "NOR40154956"
       ],
       "dateien": [
+        "AustrianLawLean/EO/Rechtshandlung438.lean",
         "AustrianLawLean/EPG/Aufloesung.lean",
         "AustrianLawLean/EPG/Aufteilung.lean",
         "AustrianLawLean/PKG/Abfindung.lean"
       ],
-      "notiz": "nur Abs 1 Z 27 zitiert (Issue #165); NOR40154956 = Fassung ab 1. 8. 2013 (AdRÄG 2013), gleicher Wortlaut; für das PKG nur die Aufzählung in Abs 1 durchsucht (PKG nicht genannt; Issue #326)"
+      "notiz": "nur Abs 1 Z 27 zitiert (Issue #165), für § 438 EO auch Z 1 und Z 8; NOR40154956 = Fassung ab 1. 8. 2013 (AdRÄG 2013), gleicher Wortlaut; für das PKG nur die Aufzählung in Abs 1 durchsucht (PKG nicht genannt; Issue #326)"
     }
   ],
   "judikatur": [
