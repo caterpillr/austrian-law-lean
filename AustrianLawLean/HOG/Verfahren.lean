@@ -4,7 +4,7 @@ import AustrianLawLean.HOG.Rente
 /-!
 # Antrag, Beginn, Mitwirkung, Anzeige und Ersatz (§§ 5, 7, 8, 9, 19a bis 19f HOG)
 
-Fassung: RIS, Heimopferrentengesetz (Gesetzesnummer 20009898), Abfrage vom 22. Dezember 2026.
+Fassung: RIS, Heimopferrentengesetz (Gesetzesnummer `20009898`), Abfrage vom 22. Dezember 2026.
 § 5 (`NOR40206248`), § 7 (`NOR40193696`), § 8 (`NOR40206249`), § 9 (`NOR40193698`), § 19a (`NOR40198276`), § 19c (`NOR40209788`), § 19d (`NOR40218034`), § 19e (`NOR40227592`), § 19f (`NOR40239089`), § 15 (`NOR40278014`),
 § 19b (`NOR40250787`), § 20 (`NOR40278015`); BGBl. I Nr. 12/2023 kundgemacht am 24. Februar 2023. Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
