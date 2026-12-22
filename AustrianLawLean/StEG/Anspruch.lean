@@ -8,7 +8,7 @@ Fassung: RIS, geltende Fassung am 13. Dezember 2026, CC BY 4.0. Strafrechtliches
 (BGBl. I Nr. 125/2004, Gesetzesnummer 20003749): § 1 (`NOR40057724`), § 2 (`NOR40124551`), § 3 (`NOR40124552`),
 § 4 (`NOR40057727`), § 10 (`NOR40057733`), § 13 (`NOR40124554`), § 14 (`NOR40124555`). Keine kundgemachte künftige Fassung gefunden (Abfrage der Paragraphenliste mit
 Fassungsdatum 13. Dezember 2026). § 2 Abs 1 Z 2, § 3 Abs 1 Z 3 bis 5 und Abs 2 gelten in der Fassung des Budgetbegleitgesetzes 2011 für
-Freiheitsentzug, der nach dem 31. Dezember 2010 begonnen hat (§ 13 Abs 3, § 14 Abs 3). `pruefeArt` und `pruefe` gelten für solche Sachverhalte; `pruefeAb` gibt für einen früheren Beginn `none` (ältere Rechtslage nicht modelliert).
+Freiheitsentzug, der nach dem 31. Dezember 2010 begonnen hat (§ 13 Abs 3, § 14 Abs 3). `pruefeArt` und `pruefe` gelten für solche Sachverhalte; `pruefeAb` gibt für einen früheren Beginn `none` (ältere Rechtslage nicht modelliert; für die gesetzwidrige Haft, die die Änderung 2011 nicht betrifft, liegt die Grenze beim 1. Jänner 2005).
 
 Zitate:
 * **§ 1 Abs 1:** „Der Bund haftet nach den Bestimmungen dieses Bundesgesetzes für den Schaden, den eine Person durch den Entzug der persönlichen Freiheit zum Zweck der Strafrechtspflege oder durch eine strafgerichtliche Verurteilung erlitten hat.“
@@ -24,7 +24,7 @@ Zitate:
 ## Rechtsprechung
 
 Abfrage `ris.py judikatur "StEG 2005 §2"`, `§3`, `§4` (Justiz): zu § 4 kein Treffer (0 Treffer, nur diese Norm abgefragt), zu § 2 und § 3 die Rechtssätze unten (im RIS gelesen).
-* **OGH RS0122965** (ECLI:AT:OGH0002:2007:RS0122965): »Eine Haft ist ungerechtfertigt iSd § 2 Abs 1 Z 2 StEG 2005, wenn der Straftäter von dem Vorwurf, der Anlass zu seiner Verhaftung gegeben hatte, endgültig ‚losgelöst‘ wurde, auch wenn formell kein Freispruch oder ein ‚Außer Verfolgung-Setzen‘ erfolgte, sondern eine Verurteilung wegen einer (wenngleich strafrechtlich als Einheit anzusehenden) Tat, die aber keinen Anlass zur Verhängung einer Haft gegeben hätte.« Dieser Rechtssatz erging zur Fassung vor dem Budgetbegleitgesetz 2011 (ohne „in Ansehung dieser Handlung“); der OGH hat ihn für die geltende Fassung nicht fortgeführt (siehe `## Spannungen`). Das Modell führt dafür den Ausgang `Ausgang.endgueltigLosgeloest`, der nach der geltenden Fassung keine ungerechtfertigte Haft ergibt (Satz `losgeloest_nicht_ungerechtfertigt`).
+* **OGH RS0122965** (ECLI:AT:OGH0002:2007:RS0122965): »Eine Haft ist ungerechtfertigt iSd § 2 Abs 1 Z 2 StEG 2005, wenn der Straftäter von dem Vorwurf, der Anlass zu seiner Verhaftung gegeben hatte, endgültig ‚losgelöst‘ wurde, auch wenn formell kein Freispruch oder ein ‚Außer Verfolgung-Setzen‘ erfolgte, sondern eine Verurteilung wegen einer (wenngleich strafrechtlich als Einheit anzusehenden) Tat, die aber keinen Anlass zur Verhängung einer Haft gegeben hätte.« Dieser Rechtssatz erging zur Fassung vor dem Budgetbegleitgesetz 2011 (ohne „in Ansehung dieser Handlung“); 1 Ob 116/17s ist davon für die geltende Fassung abgewichen (siehe `## Spannungen`). Das Modell führt dafür den Ausgang `Ausgang.endgueltigLosgeloest`, der nach der geltenden Fassung keine ungerechtfertigte Haft ergibt (Satz `losgeloest_nicht_ungerechtfertigt`).
 * **OGH RS0131057** (ECLI:AT:OGH0002:2016:RS0131057): »Die Abweisung eines Antrags auf Anordnung der Unterbringung in einer Anstalt für geistig abnorme Rechtsbrecher nach § 21 Abs 1 StGB ist als Freispruch iSd § 2 Abs 1 Z 2 StEG 2005 anzusehen.« Das Modell führt dafür den Ausgang `Ausgang.unterbringungAbgewiesen`.
 * **OGH RS0131058** (ECLI:AT:OGH0002:2016:RS0131058): Bei Verneinung der Anlasstat durch die Geschworenen und Abweisung des Unterbringungsantrags »ist eine solche Abweisung bei Anwendung des § 3 Abs 2 StEG einem Freispruch gemäß § 259 Z 3 StPO gleichzuhalten, sodass der Tatverdacht nicht berücksichtigt werden darf.« Das Feld `Lage.freispruchOhneVerdachtslage` ist so zu füllen.
 * **OGH RS0123973** (ECLI:AT:OGH0002:2008:RS0123973): »Die Bestimmung des § 3 Abs 2 2. Satz StEG 2005, wonach die Verdachtslage im Fall eines Freispruchs nach § 259 Z 3 StPO 1975 nicht berücksichtigt werden kann, ist auf den Fall eines Freispruchs nach § 336 StPO 1975 analog anzuwenden.« (Analogie des OGH, gleiches Feld.)
@@ -57,8 +57,8 @@ Abfrage `ris.py judikatur "StEG 2005 §2"`, `§3`, `§4` (Justiz): zu § 4 kein 
 
 ## Befunde
 
-* **Ein Anspruch setzt voraus, dass kein Ausschluss greift (`anspruch_ohne_ausschluss`, `wiederaufnahme_anspruch_ohne_ausschluss`):** Bei ungerechtfertigter Haft nach § 3 Abs 1 Z 2, 3 und 5, bei der Wiederaufnahme nach Z 4 und 5; die Merkmale der jeweils anderen Art wirken nicht (`ausschluss_nur_in_seiner_art`). Die Anrechnung der Z 1 wirkt auf die Tage und steht in `StEG.Hoehe`.
-* **Die Abweisung eines Unterbringungsantrags zählt wie ein Freispruch (`unterbringung_abgewiesen_anspruch`, RS0131057):** Der Wortlaut des § 2 Abs 1 Z 2 nennt diesen Ausgang nicht.
+* **Ein Anspruch setzt voraus, dass kein Ausschluss der Z 2 bis 5 greift (`anspruch_ohne_ausschluss`, `wiederaufnahme_anspruch_ohne_ausschluss`):** Bei ungerechtfertigter Haft nach § 3 Abs 1 Z 2, 3 und 5, bei der Wiederaufnahme nach Z 4 und 5; die Merkmale der jeweils anderen Art wirken nicht (`ausschluss_nur_in_seiner_art`). Die Anrechnung der Z 1 wirkt auf die Tage und steht in `StEG.Hoehe`.
+* **Die Abweisung eines Unterbringungsantrags zählt wie ein Freispruch (`unterbringung_abgewiesen_ungerechtfertigt`, RS0131057; Ausschlüsse bleiben zu prüfen):** Der Wortlaut des § 2 Abs 1 Z 2 nennt diesen Ausgang nicht.
 * **Der Offen-Ausgang (`pruefeArt_offen_gdw`):** Offen ist nur die gesetzwidrige Haft, und nur wenn inländische Stelle und Freiheitsentzug feststehen, keine bindende Entscheidung vorliegt und die Wertung offen ist.
 * **Grenzen des Befunds:** Alles gilt unter den Annahmen der Tatsachenfelder (Sachverhalt wie festgestellt, Freiheitsentzug nach dem 31. Dezember 2010).
 
@@ -68,12 +68,12 @@ Abfrage `ris.py judikatur "StEG 2005 §2"`, `§3`, `§4` (Justiz): zu § 4 kein 
 * Die Höhe der Minderung nach § 3 Abs 2 und § 4 Abs 1 (Ermessen des Gerichts), der Einzelfall des Mitverschuldens (Z 1 bis 3).
 * Mehrere Taten mit Teilfreispruch (1 Ob 116/17s: Der Anspruch kann entfallen, wenn die Haft allein wegen der Taten verhängt worden wäre, wegen derer verurteilt wurde); `Ausgang` kennt nur eine Handlung.
 * Der Anspruch nach Art 7 PersFrBVG (`PersFrBVG.Genugtuung`) und das Amtshaftungsgesetz (§ 1 Abs 2 StEG: „bleiben unberührt“); die Ersatzpflicht für Kosten des Strafverfahrens, die Ersatzfähigkeit des Vermögensschadens im Einzelnen (§ 5 Abs 1).
-* Die Rechtslage für einen Freiheitsentzug, der vor dem 1. Jänner 2011 begonnen hat (§ 14 Abs 1 bis 3; `pruefeAb` gibt `none`).
+* Die Rechtslage für einen Freiheitsentzug, der vor dem 1. Jänner 2011 begonnen hat (§ 14 Abs 1 bis 3; `pruefeAb` gibt `none`; für die gesetzwidrige Haft ab 2005 nicht).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1 bis 4, 10, 14 Abs 3 StEG; OGH RS0122965, RS0131057, RS0131058, RS0123973 | `anspruch_ohne_ausschluss`, `unterbringung_abgewiesen_anspruch`, `pruefeArt_offen_gdw`
+-- Modultabelle: §§ 1 bis 4, 10, 14 Abs 3 StEG; OGH RS0122965, RS0131057, RS0131058, RS0123973 | `anspruch_ohne_ausschluss`, `unterbringung_abgewiesen_ungerechtfertigt`, `pruefeArt_offen_gdw`
 
 namespace AustrianLawLean.StEG.Anspruch
 
@@ -249,10 +249,11 @@ def pruefeArt (l : Lage) (a : Haftart) : ArtErgebnis :=
 def pruefe (l : Lage) : List (Haftart × ArtErgebnis) :=
   [.gesetzwidrig, .ungerechtfertigt, .wiederaufnahme].map fun a => (a, pruefeArt l a)
 
-/-- § 14 Abs 3: `pruefeArt` nur für einen Freiheitsentzug, der nach dem 31. Dezember 2010 begonnen hat (`beginn`); sonst `none` (die ältere Rechtslage ist nicht modelliert,
-    das ist weder Anspruch noch kein Anspruch). -/
+/-- § 14 Abs 1 bis 3: `pruefeArt` nur, wenn der Freiheitsentzug (`beginn`) nach dem 31. Dezember 2010 begonnen hat; die gesetzwidrige Haft, die die Änderung 2011 nicht betrifft, schon bei Beginn nach dem
+    31. Dezember 2004. Sonst `none` (die ältere Rechtslage ist nicht modelliert, das ist weder Anspruch noch kein Anspruch). -/
 def pruefeAb (beginn : AustrianLawLean.AVG.Fristen.Datum) (l : Lage) (a : Haftart) : Option ArtErgebnis :=
-  if AustrianLawLean.AVG.Fristen.tagNr 2010 12 31 < beginn.toTag then some (pruefeArt l a) else none
+  let stichtag := if a = .gesetzwidrig then AustrianLawLean.AVG.Fristen.tagNr 2004 12 31 else AustrianLawLean.AVG.Fristen.tagNr 2010 12 31
+  if stichtag < beginn.toTag then some (pruefeArt l a) else none
 
 /-- Steht ein Anspruch dem Grunde nach in mindestens einem Fall fest? (`Festgestellt`: `false` heißt nicht „kein Anspruch“, auch `offen` ergibt `false`.) -/
 def anspruchFestgestellt (l : Lage) : Bool :=
@@ -452,8 +453,8 @@ theorem beispiel_mehrere_faelle :
     anspruchFestgestellt l = true ∧ anspruchFestgestellt muster = false := by decide
 
 /-- **Satz (Rechtsprechung, OGH RS0131057, ECLI:AT:OGH0002:2016:RS0131057):** Die Abweisung des Antrags auf Unterbringung nach § 21 Abs 1 StGB ergibt nach Untersuchungshaft wegen Verdachts
-    den Anspruch wegen ungerechtfertigter Haft, obwohl § 2 Abs 1 Z 2 nur Freispruch und Außerverfolgungsetzung nennt. -/
-theorem unterbringung_abgewiesen_anspruch (l : Lage) (h : l.ausgang = .unterbringungAbgewiesen) (hf : l.freiheitsentzug = true) (hv : l.verdacht = true)
+    eine ungerechtfertigte Haft (die Ausschlüsse des § 3 bleiben zu prüfen), obwohl § 2 Abs 1 Z 2 nur Freispruch und Außerverfolgungsetzung nennt. -/
+theorem unterbringung_abgewiesen_ungerechtfertigt (l : Lage) (h : l.ausgang = .unterbringungAbgewiesen) (hf : l.freiheitsentzug = true) (hv : l.verdacht = true)
     (hg : l.inlaendischesGericht = true) : ungerechtfertigt l = true := by
   simp [ungerechtfertigt, h, hf, hv, hg]
 
@@ -489,6 +490,7 @@ theorem beispiel_mitverschulden_grenzen :
 /-- **Beispiel (§ 14 Abs 3, beide Seiten):** Beginnt der Freiheitsentzug am 31. Dezember 2010, sagt das Modell nichts (`none`), am 1. Jänner 2011 prüft es. -/
 theorem beispiel_uebergang :
     pruefeAb ⟨2010, 12, 31⟩ { muster with ausgang := .freispruch } .ungerechtfertigt = none ∧
-    pruefeAb ⟨2011, 1, 1⟩ { muster with ausgang := .freispruch } .ungerechtfertigt = some (.anspruch ⟨true, true, true⟩) := by decide
+    pruefeAb ⟨2011, 1, 1⟩ { muster with ausgang := .freispruch } .ungerechtfertigt = some (.anspruch ⟨true, true, true⟩) ∧
+    pruefeAb ⟨2004, 12, 31⟩ muster .gesetzwidrig = none ∧ pruefeAb ⟨2005, 1, 1⟩ muster .gesetzwidrig = some .offen := by decide
 
 end AustrianLawLean.StEG.Anspruch

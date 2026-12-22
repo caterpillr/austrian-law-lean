@@ -4,7 +4,7 @@ import AustrianLawLean.StEG.Verfahren
 import AustrianLawLean.PersFrBVG.Genugtuung
 
 /-!
-# Fall 6.24: Haftentschädigung nach Freispruch (fiktiver Fall)
+# Fall 6.25: Haftentschädigung nach Freispruch (fiktiver Fall)
 
 **Dieser Fall ist erfunden.** Personen, Orte und Ereignisse sind nicht echt, und es gibt keine Aktenzahl und keinen Beschluss dazu. Er zeigt nur, wie `StEG.Anspruch` (§§ 2, 3, 4 StEG), `StEG.Hoehe` (§ 5 Abs 2 StEG) und `StEG.Verfahren` (§§ 8, 9 StEG) an einem Sachverhalt zusammenspielen, und wie sich der Anspruch aus dem StEG von dem aus Art 7 PersFrBVG (`PersFrBVG.Genugtuung`) unterscheidet.
 
@@ -39,7 +39,7 @@ Judikatur: OGH RS0126070 (Antwort beendet die Hemmung nur, wenn eindeutig), RS01
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Fall 6.24: Haftentschädigung nach Freispruch, Anrechnung, Verjährung (fiktiver Fall; StEG, PersFrBVG) | `anspruch_ungerechtfertigt`, `verjaehrung_fall`
+-- Modultabelle: Fall 6.25: Haftentschädigung nach Freispruch, Anrechnung, Verjährung (fiktiver Fall; StEG, PersFrBVG) | `anspruch_ungerechtfertigt`, `verjaehrung_fall`
 
 namespace AustrianLawLean.Faelle.Haftentschaedigung
 
@@ -109,7 +109,7 @@ theorem verjaehrung_fall :
     Verfahren.beispielVerjaehrt { verjaehrungA with aufforderung := none, antwort := none } (tagNr 2029 9 17) = .nein ∧
     Verfahren.beispielVerjaehrt { verjaehrungA with aufforderung := none, antwort := none } (tagNr 2029 9 18) = .ja := by decide +kernel
 
-/-- **Satz (Variante: Zurechnungsunfähigkeit):** Wurde A nur deshalb nicht verfolgt, weil sie zurechnungsunfähig war, ist die Haftung nach § 3 Abs 1 Z 3 ausgeschlossen. -/
+/-- **Satz (Variante: Zurechnungsunfähigkeit):** Wurde A nur deshalb nicht verfolgt, weil sie zurechnungsunfähig war, ist die Haftung für die ungerechtfertigte Haft nach § 3 Abs 1 Z 3 ausgeschlossen. -/
 theorem zurechnungsunfaehig_ausgeschlossen :
     Anspruch.pruefeArt { lageA with zurechnungsunfaehig := true } .ungerechtfertigt = .ausgeschlossen .zurechnungsunfaehig := by decide
 
