@@ -79,48 +79,57 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt am 13. 12. 2026 (`ris.py judikatur "GebAG §18"` beim OGH: ein Rechtssatz des LG St. Pölten, RSP0000012, zu den Kosten eines
 Stellvertreters, der nach § 42 ZPO beurteilt; `"GebAG 1975 §19"` beim VwGH, 41 Treffer, die ersten zehn gelesen, darunter die Rechtssätze zu § 18 unten):
 
-* **VwGH Ra 2019/16/0081 (8. 3. 2022, `ECLI:AT:VWGH:2022:RA2019160081.L01`):** „§ 18 GebAG 1975 räumt einem selbständig Erwerbstätigen, der durch
+* **VwGH Ra 2019/16/0081 (8. 3. 2022, `ECLI:AT:VWGH:2022:RA2019160081.L01`):** »§ 18 GebAG 1975 räumt einem selbständig Erwerbstätigen, der durch
   die Befolgung seiner Zeugenpflicht einen Vermögensnachteil erleidet, grundsätzlich ein Wahlrecht zwischen der Pauschalentschädigung nach § 18
   Abs. 1 Z 1 GebAG 1975 und dem Ersatz des tatsächlich entgangenen Einkommens nach § 18 Abs. 1 Z 2 lit. b leg. cit. ein [...]. Letzterer setzt
-  aber voraus, dass der Zeuge für die Verhinderungszeit einen (höheren) konkreten Vermögensschaden bescheinigen kann [...].“ Der Rechtssatz spricht das Wahlrecht nur für den selbständig Erwerbstätigen aus. Das Modell (`Zeitwahl`) kennt diese Unterscheidung nicht und lässt die Wahl
-  für jeden Zeugen zu; für den Unselbständigen (Z 2 lit a) ist das eine **Analogie** (Lesart).
-* **VwGH 2007/17/0124 (14. 12. 2011, `ECLI:AT:VWGH:2011:2007170124.X01`):** „Nur das tatsächlich entgangene, nicht ein nach Durchschnittssätzen
-  zu berechnendes Einkommen ist zu ersetzen“ (Normenfeld des Rechtssatzes: § 18 Abs 1 Z 2 lit a, sein Wortlaut spricht von „Einkommen“, das § 18 Abs 1 Z 2 lit b nennt). Das Modell nimmt den bescheinigten Betrag als Eingabe (`konkreterSchaden`).
+  aber voraus, dass der Zeuge für die Verhinderungszeit einen (höheren) konkreten Vermögensschaden bescheinigen kann [...].« Der Rechtssatz spricht das Wahlrecht nur für den selbständig Erwerbstätigen aus. Das Modell (`Zeitwahl`) kennt diese Unterscheidung nicht; für den
+  Unselbständigen (Z 2 lit a) ist die Anwendung eine **Analogie** (Lesart). Verlangt der Zeuge einen bescheinigten Betrag unter der Pauschale, gibt das Modell
+  `offen` (`zeit`): Der Wortlaut („anstatt der Entschädigung nach Z 1“) verlangt keinen höheren Betrag, der Rechtssatz spricht vom »(höheren)«.
+* **VwGH 2007/17/0124 (14. 12. 2011, `ECLI:AT:VWGH:2011:2007170124.X01`):** »Nur das tatsächlich entgangene, nicht ein nach Durchschnittssätzen
+  zu berechnendes Einkommen ist zu ersetzen« (Normenfeld des Rechtssatzes: § 18 Abs 1 Z 2 lit a, sein Wortlaut spricht von »Einkommen«, das § 18 Abs 1 Z 2 lit b nennt). Das Modell nimmt den bescheinigten Betrag als Eingabe (`konkreterSchaden`).
 * **VwGH 2010/17/0097 (10. 1. 2011, `ECLI:AT:VWGH:2011:2010170097.X01`):** unter einem Stellvertreter nach § 18 Abs 1 Z 2 lit c sei eine Person zu
   verstehen, die den Zeugen während der Zeit seiner Abwesenheit von seinem Betrieb, seinem Unternehmen, seiner Kanzlei etc. vertritt; der Zeuge habe
-  nicht nur die Tatsache der Stellvertretung und die Höhe der Kosten zu bescheinigen, „sondern auch die Notwendigkeit der Stellvertretung“. Das
+  nicht nur die Tatsache der Stellvertretung und die Höhe der Kosten zu bescheinigen, »sondern auch die Notwendigkeit der Stellvertretung«. Das
   Modell führt die Stellvertreterkosten wie den konkreten Schaden als bescheinigten Betrag (Notwendigkeit nicht modelliert).
 
 ## Befunde
 
-* **Drei Beträge, ein Rechenweg (`aufwertung_stimmt`):** Die geltenden Beträge der §§ 12, 14, 15 und 18 (Anmerkungen im RIS) ergeben sich genau, wenn
-  man den Grundbetrag des Gesetzes zweimal aufwertet, mit 17 vH (Verordnung BGBl. II Nr. 134/2007) und dann mit 45 vH (Verordnung BGBl. II Nr. 430/2023),
-  und jeweils nach § 20 Abs 3 kaufmännisch auf volle 10 Cent rundet (`aufgewertet`). Der Satz prüft den Rechenweg an den sechs Posten (fünf verschiedene Beträge, Mittag- und Abendessen sind gleich hoch); die Werte selbst
-  stehen als Zahlen im Modell (`Stufe`, `betrag`), sie sind nicht aus dem Rechenweg abgeleitet. Die Anmerkungen im RIS nennen den Zuschlag
-  für diese Beträge; dass die Verordnung auf die Beträge der Anlage rundet, ist eine **Lesart** (Rundung nach § 20 Abs 3).
+* **Drei Beträge, ein Rechenweg (Prüfung der Konstanten, `aufwertung_stimmt`):** Die Beträge ab 2007 und ab 2024 (Anmerkungen im RIS) ergeben sich, wenn
+  man den Grundbetrag des Gesetzes mit 17 vH (Verordnung BGBl. II Nr. 134/2007) und dann mit 45 vH (BGBl. II Nr. 430/2023) aufwertet und jeweils auf volle
+  10 Cent rundet (`aufgewertet`). Das prüft die sechs Posten (fünf verschiedene Beträge) an den Zahlen des Modells, es ist kein Allsatz.
+* **Jeder Gebührenbetrag ist auf volle 10 Cent gerundet (§ 20 Abs 3, `runde10`):** Das Modell rundet jeden einzelnen Betrag (**Lesart**: „Die Gebührenbeträge“
+  könnte auch nur die Gesamtgebühr meinen; `rundung_je_betrag` zeigt, dass beides um 10 Cent auseinanderliegen kann).
 * **Begonnene Stunde (`begonneneStunden_spec`):** Für jede Dauer von mindestens einer Minute ist die Zahl der Stunden, für die § 18 Abs 1 Z 1 entschädigt,
   die kleinste Zahl `n` mit Dauer ≤ 60 · `n`: Genau 60 Minuten sind eine Stunde, 61 Minuten zwei (`pauschale_grenze`).
-* **Nächtigung nie unter dem Pauschbetrag und nie über dem Dreifachen (`nachtigung_zwischen`):** Bei unvermeidlicher Nächtigung ohne Anspruch auf Schlafwagen oder Kabine: wird die Nachtunterkunft bescheinigt teurer, steigt der
-  Ersatz bis zum Dreifachen des Pauschbetrags und nicht darüber (`nachtigung_grenzen`).
-* **Ein Zeuge, der die Aussage verweigert, verliert den Anspruch nur, wenn die Verweigerung ungerechtfertigt ist (`anspruch`):** Ob sie das ist, ist eine
-  **Wertung** (Voreinstellung offen, nicht entschieden); feststehende Ausschlüsse (Privatankläger, nicht vernommen) gehen vor (`anspruch_privatankl_nein`).
-* **Fahrtkosten mit offener Wertung als Spanne (`fahrtkosten`):** Ob ein Massenbeförderungsmittel nicht benützbar und der Fußweg unzumutbar ist (§ 9 Abs 1
-  Z 1), ist eine Wertung; der Ersatz liegt dann zwischen dem Fahrpreis des Massenmittels und den tatsächlichen Kosten (`fahrtkosten_spanne`).
+* **Konkreter Schaden unter der Pauschale (`zeit`):** Ob er anstelle der Pauschale verlangt werden kann, lässt das Modell offen (Wortlaut gegen VwGH Ra 2019/16/0081 »(höheren)«).
+* **Nächtigung zwischen Pauschbetrag und Dreifachem (`nachtigung_zwischen`):** Ist die Nächtigung unvermeidlich (wegen der Nachtzeit immer, § 15 Abs 1 Satz 2,
+  `nachtzeit_unvermeidlich`) und besteht kein Anspruch auf Schlafwagen oder Kabine, liegt der Ersatz zwischen dem Pauschbetrag und seinem Dreifachen
+  (`nachtigung_grenzen`); sonst ist sie eine **Wertung**, der Betrag dann eine Spanne.
+* **Anspruch dem Grunde nach (`anspruch`):** Wer die Aussage verweigert, verliert den Anspruch nur, wenn die Verweigerung ungerechtfertigt ist (**Wertung**,
+  Voreinstellung offen). Wer weder vernommen noch ohne sein Verschulden an der Vernehmung gehindert wurde, für den sagt § 4 Abs 1 nichts: Das Modell gibt
+  `offen`, nicht „nein“ (`anspruch_schweigen_offen`). Privat- und Subsidiarankläger haben nie Anspruch (`anspruch_privatankl_nein`).
+* **Fahrtkosten anderer Beförderungsmittel als Spanne (`fahrtkosten`):** Die Voraussetzungen der Z 1, 3 und 4 sind **Wertungen**; solange offen, liegt der Ersatz
+  zwischen dem Fahrpreis des Massenmittels und den tatsächlichen Kosten (`fahrtkosten_spanne`).
 
 **Annahmen:** (1) Geld in Cent, Zeit in ganzen Minuten seit Mitternacht (`Grundlagen.Uhrzeit`; „von 22 Uhr bis 6 Uhr“ schließt nach der Regel dieses
 Moduls beide Grenzen ein, das Gesetz sagt es nicht). (2) „Vor 7 Uhr“, „nach 14 Uhr“, „nach 19 Uhr“ sind strenge Vergleiche mit der vollen Stunde
 (Lesart). (3) Reise und Rückreise liegen am selben Tag. (4) Die Stufe der Beträge hängt vom Beginn der Tätigkeit ab (Verordnung § 2 Abs 2, `stufeAm`).
+(5) Die Rundung des § 20 Abs 3 wirkt auf jeden einzelnen Betrag (Lesart). (6) § 9 Abs 1 Z 1 liest „nicht zur Verfügung steht oder … nicht benützt werden kann und
+… zu Fuß nicht zumutbar“ als (nicht vorhanden oder nicht benützbar) und unzumutbar. (7) „Die Gebühr … nicht höher“ (§ 9 Abs 1 Z 2) vergleicht die ganze Gebühr,
+nicht nur den Fahrpreis; sie ist darum eine eigene Eingabe.
 
 ## Nicht modelliert
 
 * § 4 Abs 1 Satz 2 und Abs 2 (Rechtshilfegericht, Zustellort), § 5 (Vorschuss), § 6 (Reisekosten im Einzelnen, Heimreise in der Pause, Nebenkosten
-  Ausland), § 8, §§ 10 und 11 (Flugzeug, Schlafwagen), § 12 Abs 1 Z 1 und 2, Abs 2 und 3 (Voraussetzungen des Kilometergeldes, Viertelstunden,
-  Höhenunterschiede), § 13, § 16 (nur die Obergrenzen), Begleitpersonen (§ 2 Abs 2), Reisegebühr des öffentlich Bediensteten nach den Reisegebührenvorschriften
+  Ausland), § 8, §§ 10 und 11 (Flugzeug, Schlafwagen), § 12 Abs 1 Z 1 und 2, Abs 2 und 3 (Voraussetzungen des Kilometergeldes: nur Rechnung bei Vorliegen, Viertelstunden,
+  Höhenunterschiede), § 13, § 16 (Begründung der Mehrauslagen im Einzelnen), Begleitpersonen (§ 2 Abs 2), Reisegebühr des öffentlich Bediensteten nach den Reisegebührenvorschriften
   (§ 3 Abs 2 Satz 1, § 9 Abs 2 Satz 2 für das eigene Kraftfahrzeug), die Sachverständigen, Dolmetscher und Laienrichter (II. bis IV. Abschnitt außer Zeugen).
 * Beträge vor dem 1. 1. 2002 (Schilling) und die Zwischenstufen vor dem 1. 7. 2007 (Verordnungen 1979 bis 1997).
 
 Keine Rechtsauskunft. Siehe README.
 -/
+
+-- Modultabelle: §§ 2 bis 4, 9, 12, 14 bis 18, 20 Abs 3 GebAG und Zuschlagsverordnungen 2007 und 2023 | `anspruch_schweigen_offen`, `nachtigung_zwischen`, `fahrtkosten_spanne`, `begonneneStunden_spec`
 
 namespace AustrianLawLean.GebAG.Zeuge
 
@@ -194,6 +203,24 @@ def stufeAm (t : Tag) : Option Stufe :=
     (halbe Zehner nach oben). -/
 def aufgewertet (b p : Nat) : Nat := (b * (100 + p) + 500) / 1000 * 10
 
+/-- **§ 20 Abs 3:** ein Betrag in Cent kaufmännisch auf volle 10 Cent (halbe Zehner nach oben). Das Modell wendet das auf jeden einzelnen
+    Gebührenbetrag an (Lesart, Annahme 5). -/
+def runde10 (c : Nat) : Nat := (c + 5) / 10 * 10
+
+/-- Die Grenzen der Rundung: 4 Cent ab, 5 Cent auf. -/
+theorem runde10_grenzen : runde10 1804 = 1800 ∧ runde10 1805 = 1810 ∧ runde10 30005 = 30010 := by decide
+
+/-- Die Rundung hält Ordnung und liegt nie mehr als 5 Cent vom Betrag. -/
+theorem runde10_mono (a b : Nat) (h : a ≤ b) : runde10 a ≤ runde10 b := by
+  unfold runde10; omega
+
+/-- Ein Betrag, der schon auf volle 10 Cent lautet, bleibt. -/
+theorem runde10_fest (c : Nat) (h : c % 10 = 0) : runde10 c = c := by
+  unfold runde10; omega
+
+/-- **Die Lesart „je Betrag“ ist nicht dasselbe wie „auf die Summe“:** Zwei Beträge von je 18,05 Euro ergeben einzeln gerundet 36,20, gemeinsam 36,10. -/
+theorem rundung_je_betrag : runde10 1805 + runde10 1805 = 3620 ∧ runde10 (1805 + 1805) = 3610 := by decide
+
 /-- **Der Rechenweg stimmt** (Anwendung von § 20 Abs 3 auf die Verordnungen): Jeder geltende Wert ab 2007 ist der mit 17 vH aufgewertete Grundbetrag, jeder
     Wert ab 2024 der davon mit 45 vH aufgewertete Betrag. Das prüft die Zahlen des Modells am Rechenweg (kein Beweis für alle Eingaben). -/
 theorem aufwertung_stimmt :
@@ -237,22 +264,29 @@ structure Lage where
   unterbliebenOhneVerschulden : Bool
   /-- § 2 Abs 3 Z 2: Subsidiarankläger oder Privatankläger im Strafverfahren. -/
   anklaeger : Bool
-  /-- § 2 Abs 3 Z 1: Der Zeuge hat die Aussage **ungerechtfertigt** verweigert (Wertung). -/
+  /-- § 2 Abs 3 Z 1: Der Zeuge hat die Aussage verweigert (Tatsache). -/
+  aussageVerweigert : Bool
+  /-- § 2 Abs 3 Z 1: Die Verweigerung war **ungerechtfertigt** (Wertung; nur maßgeblich, wenn verweigert wurde). -/
   verweigerungUngerechtfertigt : Wertung := .offen
 
-/-- Steht aus den Tatsachen fest, dass ein Anspruch dem Grunde nach ausscheidet (Person ist kein Zeuge, Ankläger, weder vernommen noch ohne
-    Verschulden an der Vernehmung gehindert)? -/
+/-- Steht aus den Tatsachen fest, dass nach diesem Abschnitt **kein** Anspruch besteht (§ 2 Abs 1: kein Zeuge; § 2 Abs 3 Z 2: Ankläger)? -/
 def ausschlussFeststehend (l : Lage) : Bool :=
-  l.rolle != .zeuge || l.anklaeger || !(l.vernommen || (l.geladen && l.gekommen && l.unterbliebenOhneVerschulden))
+  l.rolle != .zeuge || l.anklaeger
 
-/-- **Anspruch dem Grunde nach** (§ 2 Abs 1 und 3, § 4 Abs 1 Satz 1 und 2): `ja`, `nein` oder `offen`, solange die Wertung „ungerechtfertigt verweigert“ nicht
-    entschieden ist. Feststehende Ausschlüsse gehen vor (Feststehend schlägt offen). Ein „nein“ heißt nur: kein Anspruch nach diesem Abschnitt. -/
+/-- Liegt eine der drei Lagen des § 4 Abs 1 Satz 1 und 2 vor, in denen der Anspruch ausdrücklich zusteht: vernommen (mit oder ohne Ladung), oder auf Ladung
+    gekommen und die Vernehmung ohne sein Verschulden unterblieben? Zu allen anderen Lagen sagt der Satz nichts. -/
+def fallDesAbs4 (l : Lage) : Bool :=
+  l.vernommen || (l.geladen && l.gekommen && l.unterbliebenOhneVerschulden)
+
+/-- **Anspruch dem Grunde nach** (§ 2 Abs 1 und 3, § 4 Abs 1 Satz 1 und 2): `nein` bei feststehendem Ausschluss und bei ungerechtfertigter Verweigerung;
+    `ja` in den Lagen des § 4 Abs 1; `offen`, solange die Wertung zur Verweigerung nicht entschieden ist oder § 4 Abs 1 für die Lage nichts sagt
+    (Schweigen ist nicht „nein“). -/
 def anspruch (l : Lage) : Wertung :=
   if ausschlussFeststehend l then .nein
-  else match l.verweigerungUngerechtfertigt with
-    | .ja => .nein
-    | .nein => .ja
-    | .offen => .offen
+  else
+    Wertung.und
+      (if l.aussageVerweigert then l.verweigerungUngerechtfertigt.nicht else .ja)
+      (if fallDesAbs4 l then .ja else .offen)
 
 /-- Ein feststehender Ausschluss gibt „nein“, gleich wie die Wertung zur Verweigerung ausgeht. -/
 theorem anspruch_ausschluss_nein (l : Lage) (h : ausschlussFeststehend l = true) : anspruch l = .nein := by
@@ -262,37 +296,40 @@ theorem anspruch_ausschluss_nein (l : Lage) (h : ausschlussFeststehend l = true)
 theorem anspruch_privatankl_nein (l : Lage) (h : l.anklaeger = true) : anspruch l = .nein := by
   apply anspruch_ausschluss_nein; simp [ausschlussFeststehend, h]
 
-/-- Ist die Wertung zur Verweigerung entschieden und steht kein Ausschluss fest, ist der Anspruch entschieden. -/
-theorem anspruch_entschieden (l : Lage) (h : l.verweigerungUngerechtfertigt ≠ .offen) : anspruch l ≠ .offen := by
-  unfold anspruch
-  split
-  · simp
-  · cases hv : l.verweigerungUngerechtfertigt <;> simp_all
+/-- **Schweigen ist nicht „nein“:** Ohne Ausschluss und außerhalb der Lagen des § 4 Abs 1 (und ohne ungerechtfertigte Verweigerung) ist der Anspruch offen. -/
+theorem anspruch_schweigen_offen (l : Lage) (h : ausschlussFeststehend l = false) (hf : fallDesAbs4 l = false) (hv : l.aussageVerweigert = false) :
+    anspruch l = .offen := by
+  simp [anspruch, h, hf, hv, Wertung.und]
 
-/-- Offen ist der Anspruch genau dann, wenn kein Ausschluss feststeht und die Wertung offen ist. -/
-theorem anspruch_offen_gdw (l : Lage) :
-    anspruch l = .offen ↔ (ausschlussFeststehend l = false ∧ l.verweigerungUngerechtfertigt = .offen) := by
-  unfold anspruch
-  by_cases h : ausschlussFeststehend l = true
-  · simp [h]
-  · simp only [h]
-    cases hv : l.verweigerungUngerechtfertigt <;> simp
+/-- Ohne Verweigerung kommt es auf die Wertung dazu nicht an. -/
+theorem anspruch_ohne_verweigerung (l : Lage) (w : Wertung) (hv : l.aussageVerweigert = false) :
+    anspruch { l with verweigerungUngerechtfertigt := w } = anspruch l := by
+  unfold anspruch ausschlussFeststehend fallDesAbs4; simp [hv]
 
-/-- Ein vorgeladener Zeuge, der vernommen wurde und nichts verweigert hat. -/
+/-- `ja` gibt es nur ohne Ausschluss, in einer Lage des § 4 Abs 1 und ohne ungerechtfertigte Verweigerung. -/
+theorem anspruch_ja_gdw (l : Lage) :
+    anspruch l = .ja ↔ (ausschlussFeststehend l = false ∧ fallDesAbs4 l = true ∧
+      (l.aussageVerweigert = false ∨ l.verweigerungUngerechtfertigt = .nein)) := by
+  unfold anspruch
+  cases h : ausschlussFeststehend l <;> cases hf : fallDesAbs4 l <;> cases hv : l.aussageVerweigert <;>
+    cases hw : l.verweigerungUngerechtfertigt <;> simp [Wertung.und, Wertung.nicht]
+
+/-- Ein geladener Zeuge, der vernommen wurde und nichts verweigert hat. -/
 def musterZeuge : Lage :=
   { rolle := .zeuge, geladen := true, gekommen := true, vernommen := true, unterbliebenOhneVerschulden := false,
-    anklaeger := false, verweigerungUngerechtfertigt := .nein }
+    anklaeger := false, aussageVerweigert := false }
 
-/-- Alle Ausgänge von `anspruch`: `ja` (Muster), `nein` (Ankläger; Verweigerung ungerechtfertigt; nicht vernommen), `offen`. Ein geladener, gekommener,
-    aber ohne Verschulden nicht vernommener Zeuge hat den Anspruch (§ 4 Abs 1 Satz 2). -/
+/-- Alle Ausgänge von `anspruch`: `ja` (Muster; ohne Verschulden nicht vernommen), `nein` (Ankläger; Verweigerung ungerechtfertigt; Sachverständiger),
+    `offen` (Wertung offen; mit Verschulden oder ohne Ladung nicht vernommen: § 4 Abs 1 sagt nichts). -/
 theorem anspruch_beispiele :
     anspruch musterZeuge = .ja ∧
     anspruch { musterZeuge with anklaeger := true } = .nein ∧
-    anspruch { musterZeuge with verweigerungUngerechtfertigt := .ja } = .nein ∧
-    anspruch { musterZeuge with verweigerungUngerechtfertigt := .offen } = .offen ∧
+    anspruch { musterZeuge with aussageVerweigert := true, verweigerungUngerechtfertigt := .ja } = .nein ∧
+    anspruch { musterZeuge with aussageVerweigert := true, verweigerungUngerechtfertigt := .nein } = .ja ∧
+    anspruch { musterZeuge with aussageVerweigert := true } = .offen ∧
     anspruch { musterZeuge with vernommen := false, unterbliebenOhneVerschulden := true } = .ja ∧
-    anspruch { musterZeuge with vernommen := false, unterbliebenOhneVerschulden := false } = .nein ∧
-    anspruch { musterZeuge with vernommen := false, geladen := false, gekommen := true, unterbliebenOhneVerschulden := true } = .nein ∧
+    anspruch { musterZeuge with vernommen := false, unterbliebenOhneVerschulden := false } = .offen ∧
+    anspruch { musterZeuge with vernommen := false, geladen := false, unterbliebenOhneVerschulden := true } = .offen ∧
     anspruch { musterZeuge with rolle := .sachverstaendiger } = .nein := by
   decide
 
@@ -329,8 +366,8 @@ structure ZeitLage where
 inductive KeineZeit where
   /-- § 3 Abs 2 Satz 2. -/
   | oeffentlichDienstlich
-  /-- § 3 Abs 1 Z 2: kein bescheinigter Vermögensnachteil. -/
-  | keinNachteil
+  /-- § 3 Abs 1 Z 2 und § 18 Abs 2: Ein Vermögensnachteil ist nicht bescheinigt. -/
+  | nachteilNichtBescheinigt
   /-- § 18 Abs 1 Z 2 und Abs 2: konkreter Schaden verlangt, aber nicht bescheinigt. -/
   | schadenNichtBescheinigt
   deriving DecidableEq, Repr
@@ -341,24 +378,29 @@ inductive Zeitentschaedigung where
   | pauschale (cent : Nat)
   /-- § 18 Abs 1 Z 2: bescheinigter Schaden, Betrag in Cent. -/
   | konkret (cent : Nat)
+  /-- Der bescheinigte Betrag liegt unter der Pauschale: Ob er anstelle der Pauschale gebührt, ist offen (Wortlaut „anstatt“ gegen VwGH Ra 2019/16/0081
+      »(höheren)«). -/
+  | offen (konkretCent pauschaleCent : Nat)
   /-- Keine Entschädigung. -/
   | keine (grund : KeineZeit)
   deriving DecidableEq, Repr
 
 /-- **Entschädigung für Zeitversäumnis** der Stufe `s` (§ 3 Abs 1 Z 2, Abs 2 Satz 2, § 18). Der öffentlich Bedienstete hat keinen Anspruch; ohne bescheinigten Nachteil
-    keiner; sonst Pauschale je begonnene Stunde oder der bescheinigte Schaden. Dass ein Zeuge den konkreten Schaden auch wählen darf, wenn er niedriger ist als die
-    Pauschale, ist nicht ausgeschlossen (der Rechtssatz sagt „(höheren)“: er setzt den Beleg eines höheren Schadens für den Selbständigen voraus; Lesart). -/
+    keiner; sonst Pauschale je begonnene Stunde oder der bescheinigte Schaden (auf volle 10 Cent, § 20 Abs 3). Liegt der verlangte bescheinigte Schaden unter der
+    Pauschale, ist das Ergebnis `offen` (Lesartenstreit, siehe Kopf). -/
 def zeit (s : Stufe) (l : ZeitLage) : Zeitentschaedigung :=
   if l.oeffentlichDienstlich then .keine .oeffentlichDienstlich
-  else if !l.nachteilBescheinigt then .keine .keinNachteil
-  else match l.wahl with
-    | .pauschale => .pauschale (begonneneStunden l.minuten * betrag s .zeit)
+  else if !l.nachteilBescheinigt then .keine .nachteilNichtBescheinigt
+  else
+    let p := runde10 (begonneneStunden l.minuten * betrag s .zeit)
+    match l.wahl with
+    | .pauschale => .pauschale p
     | .konkret =>
       match l.konkreterSchaden with
-      | some c => .konkret c
+      | some c => if runde10 c < p then .offen (runde10 c) p else .konkret (runde10 c)
       | none => .keine .schadenNichtBescheinigt
 
-/-- Die Pauschale wächst mit der Dauer (jede weitere Minute kostet nie weniger), ohne Zugriff auf die Stufe. -/
+/-- Das Produkt aus begonnenen Stunden und Stundensatz wächst mit der Dauer (für jede Stufe). -/
 theorem pauschale_monoton (s : Stufe) (a b : Nat) (h : a ≤ b) :
     begonneneStunden a * betrag s .zeit ≤ begonneneStunden b * betrag s .zeit := by
   apply Nat.mul_le_mul_right
@@ -373,11 +415,15 @@ theorem pauschale_grenze :
 theorem zeit_beispiel_pauschale :
     zeit .ab2024 ⟨181, true, false, none, .pauschale⟩ = .pauschale 8240 := by decide
 
-/-- Alle Ausgänge von `zeit`: Pauschale, konkreter Schaden, und jeder der drei Gründe, nichts zu erhalten. -/
+/-- Alle Ausgänge von `zeit`: Pauschale, konkreter Schaden (auch genau in Höhe der Pauschale), offen unter der Pauschale, und jeder der drei Gründe,
+    nichts zu erhalten. Zwei Stunden ab 2024 sind 41,20 Euro. -/
 theorem zeit_beispiele :
     zeit .ab2024 ⟨120, true, false, some 9000, .konkret⟩ = .konkret 9000 ∧
+    zeit .ab2024 ⟨120, true, false, some 4120, .konkret⟩ = .konkret 4120 ∧
+    zeit .ab2024 ⟨120, true, false, some 4110, .konkret⟩ = .offen 4110 4120 ∧
+    zeit .ab2024 ⟨120, true, false, some 9005, .konkret⟩ = .konkret 9010 ∧
     zeit .ab2024 ⟨120, true, false, none, .konkret⟩ = .keine .schadenNichtBescheinigt ∧
-    zeit .ab2024 ⟨120, false, false, none, .pauschale⟩ = .keine .keinNachteil ∧
+    zeit .ab2024 ⟨120, false, false, none, .pauschale⟩ = .keine .nachteilNichtBescheinigt ∧
     zeit .ab2024 ⟨120, true, true, none, .pauschale⟩ = .keine .oeffentlichDienstlich := by
   decide
 
@@ -410,7 +456,7 @@ theorem verpflegung_grenzen :
 /-- Beispiel (Stufe 2024): Wer um 6:30 aufbricht und um 20:00 heimkommt, erhält Frühstück, Mittag- und Abendessen: 5,80 + 12,30 + 12,30 = 30,40 Euro. -/
 theorem verpflegung_beispiel : verpflegung .ab2024 (6 * 60 + 30) (20 * 60) = 3040 := by decide
 
-/-- Eine längere Reise erhält nie weniger (der Antritt später ausgeschlossen): Bei gleichem Antritt wächst die Verpflegung mit dem Ende der Reise. -/
+/-- Bei gleichem Antritt wächst die Verpflegung mit dem Ende der Reise. -/
 theorem verpflegung_mono_ende (s : Stufe) (antritt a b : Nat) (h : a ≤ b) :
     verpflegung s antritt a ≤ verpflegung s antritt b := by
   unfold verpflegung mittagGebuehrt abendGebuehrt
@@ -432,61 +478,105 @@ theorem verpflegung_mono_ende (s : Stufe) (antritt a b : Nat) (h : a ≤ b) :
     `Uhrzeit.zwischen`; Lesart). -/
 def nachtzeit (t : Uhrzeit) : Bool := Uhrzeit.zwischen (Uhrzeit.um 22 0) (Uhrzeit.um 6 0) t
 
-/-- **Ersatz für die Nächtigung** (§ 15): ohne unvermeidliche Nächtigung oder mit Anspruch auf Schlafwagen oder Kabine nichts; sonst der Pauschbetrag
-    (§ 15 Abs 1), bei bescheinigten höheren Kosten `k` diese, höchstens das Dreifache (Abs 2). -/
-def nachtigung (s : Stufe) (unvermeidlich schlafwagenAnspruch : Bool) (bescheinigteKosten : Option Nat) : Nat :=
-  if unvermeidlich && !schlafwagenAnspruch then
-    match bescheinigteKosten with
+/-- § 15 Abs 1: Ist die Nächtigung **unvermeidlich**? Müsste die Reise zur Nachtzeit angetreten oder beendet werden (`reisezeiten`: die Uhrzeiten, zu denen
+    sie angetreten oder beendet werden müsste), ist sie es nach Satz 2 jedenfalls; sonst entscheidet die **Wertung** `sonst`. -/
+def unvermeidlich (reisezeiten : List Uhrzeit) (sonst : Wertung) : Wertung :=
+  if reisezeiten.any nachtzeit then .ja else sonst
+
+/-- **§ 15 Abs 1 Satz 2:** Eine Reisezeit in der Nachtzeit macht die Nächtigung unvermeidlich, was auch die übrige Wertung sagt. -/
+theorem nachtzeit_unvermeidlich (z : List Uhrzeit) (w : Wertung) (h : z.any nachtzeit = true) : unvermeidlich z w = .ja := by
+  simp [unvermeidlich, h]
+
+/-- Der Betrag für eine unvermeidliche Nächtigung (§ 15 Abs 1 und 2): der Pauschbetrag, bei bescheinigten höheren Kosten diese, höchstens das Dreifache,
+    auf volle 10 Cent (§ 20 Abs 3). -/
+def nachtBetrag (s : Stufe) (bescheinigteKosten : Option Nat) : Nat :=
+  runde10 (match bescheinigteKosten with
     | none => betrag s .nacht
-    | some k => max (betrag s .nacht) (min k (3 * betrag s .nacht))
-  else 0
+    | some k => max (betrag s .nacht) (min k (3 * betrag s .nacht)))
 
-/-- **Nie unter dem Pauschbetrag, nie über dem Dreifachen:** Bei unvermeidlicher Nächtigung ohne Schlafwagenanspruch liegt der Ersatz zwischen dem Pauschbetrag und dem
-    Dreifachen, wie hoch die bescheinigten Kosten auch sind. -/
+/-- **Ersatz für die Nächtigung** (§ 15) als Spanne `(mindestens, höchstens)`: mit Anspruch auf Schlafwagen oder Kabine nichts; sonst je nach `unvermeidlich`
+    der Betrag, nichts oder beides möglich. -/
+def nachtigung (s : Stufe) (unvermeidlichW : Wertung) (schlafwagenAnspruch : Bool) (bescheinigteKosten : Option Nat) : Nat × Nat :=
+  if schlafwagenAnspruch then (0, 0)
+  else match unvermeidlichW with
+    | .ja => (nachtBetrag s bescheinigteKosten, nachtBetrag s bescheinigteKosten)
+    | .nein => (0, 0)
+    | .offen => (0, nachtBetrag s bescheinigteKosten)
+
+/-- **Nie unter dem Pauschbetrag, nie über dem Dreifachen** (§ 15 Abs 1 und 2), wie hoch die bescheinigten Kosten auch sind; das Modell rundet
+    die Grenzen mit, die Stufenbeträge lauten schon auf volle 10 Cent. -/
 theorem nachtigung_zwischen (s : Stufe) (k : Option Nat) :
-    betrag s .nacht ≤ nachtigung s true false k ∧ nachtigung s true false k ≤ 3 * betrag s .nacht := by
-  unfold nachtigung
+    betrag s .nacht ≤ nachtBetrag s k ∧ nachtBetrag s k ≤ 3 * betrag s .nacht := by
+  have h1 : betrag s .nacht % 10 = 0 := by cases s <;> decide
+  have h3 : (3 * betrag s .nacht) % 10 = 0 := by omega
+  have lo := runde10_fest _ h1
+  have hi := runde10_fest _ h3
   cases k with
-  | none => simp; omega
-  | some k => simp; omega
+  | none => simp only [nachtBetrag]; omega
+  | some k =>
+    simp only [nachtBetrag]
+    have a := runde10_mono (betrag s .nacht) (max (betrag s .nacht) (min k (3 * betrag s .nacht))) (by omega)
+    have b := runde10_mono (max (betrag s .nacht) (min k (3 * betrag s .nacht))) (3 * betrag s .nacht) (by omega)
+    omega
 
-/-- **Grenzen der Nächtigung (Stufe 2024, Pauschbetrag 18 Euro):** bescheinigt 17,99 Euro: 18 Euro; 18,01: 18,01; 54,00: 54,00; 54,01: 54,00 (höchstens das Dreifache). -/
+/-- **Grenzen der Nächtigung (Stufe 2024, Pauschbetrag 18 Euro):** bescheinigt 17,99: 18; 18,01: 18,00 und 18,05: 18,10 (§ 20 Abs 3); 54,00 und 54,01: 54,00
+    (höchstens das Dreifache). Mit Schlafwagenanspruch oder ohne Unvermeidlichkeit nichts; bei offener Wertung die Spanne. -/
 theorem nachtigung_grenzen :
-    nachtigung .ab2024 true false (some 1799) = 1800 ∧ nachtigung .ab2024 true false (some 1801) = 1801 ∧
-    nachtigung .ab2024 true false (some 5400) = 5400 ∧ nachtigung .ab2024 true false (some 5401) = 5400 ∧
-    nachtigung .ab2024 true true (some 5400) = 0 ∧ nachtigung .ab2024 false false none = 0 := by
+    nachtigung .ab2024 .ja false (some 1799) = (1800, 1800) ∧ nachtigung .ab2024 .ja false (some 1801) = (1800, 1800) ∧
+    nachtigung .ab2024 .ja false (some 1805) = (1810, 1810) ∧
+    nachtigung .ab2024 .ja false (some 5400) = (5400, 5400) ∧ nachtigung .ab2024 .ja false (some 5401) = (5400, 5400) ∧
+    nachtigung .ab2024 .ja true (some 5400) = (0, 0) ∧ nachtigung .ab2024 .nein false none = (0, 0) ∧
+    nachtigung .ab2024 .offen false none = (0, 1800) := by
   decide
 
-/-- Die Nachtzeit an den Grenzen: 22:00 und 5:59 ja, 21:59 und 6:01 nein (6:00 ja nach der Regel `Uhrzeit.zwischen`, Lesart). -/
+/-- Die Nachtzeit an den Grenzen: 22:00 und 5:59 ja, 21:59 und 6:01 nein (6:00 ja nach der Regel `Uhrzeit.zwischen`, Lesart). Eine Heimreise um 22:00
+    macht die Nächtigung unvermeidlich, eine um 21:59 allein nicht. -/
 theorem nachtzeit_grenzen :
     nachtzeit (Uhrzeit.um 22 0) = true ∧ nachtzeit (Uhrzeit.um 21 59) = false ∧
-    nachtzeit (Uhrzeit.um 5 59) = true ∧ nachtzeit (Uhrzeit.um 6 0) = true ∧ nachtzeit (Uhrzeit.um 6 1) = false := by
+    nachtzeit (Uhrzeit.um 5 59) = true ∧ nachtzeit (Uhrzeit.um 6 0) = true ∧ nachtzeit (Uhrzeit.um 6 1) = false ∧
+    unvermeidlich [Uhrzeit.um 22 0] .nein = .ja ∧ unvermeidlich [Uhrzeit.um 21 59] .nein = .nein := by
   decide
 
-/-- **Obergrenze der Mehrauslagen eines Zeugen aus dem Ausland für die Verpflegung** (§ 16): das Dreifache der Beträge des § 14 (Frühstück, Mittag-, Abendessen). -/
-def auslandGrenzeVerpflegung (s : Stufe) : Nat := 3 * (betrag s .fruehstueck + betrag s .mittag + betrag s .abend)
+/-- **§ 16** (Zeuge aus dem Ausland): Die Höchstgrenze je Posten ist das Dreifache der Beträge des § 14 und das Sechsfache des Betrags des § 15 Abs 1;
+    für die übrigen Posten nennt § 16 nichts (`none`). -/
+def auslandGrenze (s : Stufe) : Posten → Option Nat
+  | .fruehstueck => some (3 * betrag s .fruehstueck)
+  | .mittag => some (3 * betrag s .mittag)
+  | .abend => some (3 * betrag s .abend)
+  | .nacht => some (6 * betrag s .nacht)
+  | .kilometer => none
+  | .zeit => none
 
-/-- **Obergrenze für die Nächtigung** (§ 16): das Sechsfache des Betrags des § 15 Abs 1. -/
-def auslandGrenzeNacht (s : Stufe) : Nat := 6 * betrag s .nacht
+/-- **§ 16:** Beweist der aus dem Ausland geladene Zeuge höhere Beträge (`bewiesen`) und bescheinigt er, dass sie seinen Lebensverhältnissen entsprechen
+    (`bescheinigt`), gebühren die höheren Kosten `kosten`, höchstens die Grenze je Posten, sonst der Betrag der §§ 14 und 15 (auf volle 10 Cent).
+    `none` für Posten, die § 16 nicht nennt. -/
+def auslandBetrag (s : Stufe) (p : Posten) (bewiesen bescheinigt : Bool) (kosten : Nat) : Option Nat :=
+  (auslandGrenze s p).map fun g =>
+    if bewiesen && bescheinigt then runde10 (max (betrag s p) (min kosten g)) else betrag s p
 
-/-- Beispiel (Stufe 2024): 3 · (5,80 + 12,30 + 12,30) = 91,20 Euro und 6 · 18 = 108 Euro. -/
-theorem ausland_grenzen_beispiel : auslandGrenzeVerpflegung .ab2024 = 9120 ∧ auslandGrenzeNacht .ab2024 = 10800 := by decide
+/-- Beispiel (Stufe 2024): Frühstück höchstens 17,40, Nächtigung höchstens 108 Euro; ohne Beweis oder Bescheinigung bleibt es beim Betrag der §§ 14, 15. -/
+theorem ausland_grenzen_beispiel :
+    auslandBetrag .ab2024 .fruehstueck true true 2000 = some 1740 ∧ auslandBetrag .ab2024 .nacht true true 20000 = some 10800 ∧
+    auslandBetrag .ab2024 .nacht true true 5000 = some 5000 ∧ auslandBetrag .ab2024 .nacht true false 5000 = some 1800 ∧
+    auslandBetrag .ab2024 .nacht false true 5000 = some 1800 ∧ auslandBetrag .ab2024 .nacht true true 1000 = some 1800 ∧
+    auslandBetrag .ab2024 .zeit true true 5000 = none := by
+  decide
 
 /-! ## Kilometergeld (§ 12 Abs 1) -/
 
 /-- **Kilometergeld** (§ 12 Abs 1 Einleitung) für `meter` zu Fuß zurückgelegte Meter, wenn die Voraussetzungen der Z 1 oder 2 vorliegen: „ab dem zweiten Kilometer […]
     für jeden angefangenen Kilometer“. **Lesart:** Der erste Kilometer wird nicht vergütet, jeder weitere angefangene Kilometer mit dem Betrag. -/
-def kilometergeld (s : Stufe) (meter : Nat) : Nat := ((meter + 999) / 1000 - 1) * betrag s .kilometer
+def kilometergeldBeiVoraussetzungen (s : Stufe) (meter : Nat) : Nat := ((meter + 999) / 1000 - 1) * betrag s .kilometer
 
 /-- Grenzen des Kilometergeldes (Stufe 2024, 1 Euro je Kilometer): bis 1000 m nichts, 1001 m einen Euro, 2000 m einen, 2001 m zwei Euro. -/
-theorem kilometergeld_grenzen :
-    kilometergeld .ab2024 0 = 0 ∧ kilometergeld .ab2024 1000 = 0 ∧ kilometergeld .ab2024 1001 = 100 ∧
-    kilometergeld .ab2024 2000 = 100 ∧ kilometergeld .ab2024 2001 = 200 := by
+theorem kilometergeldBeiVoraussetzungen_grenzen :
+    kilometergeldBeiVoraussetzungen .ab2024 0 = 0 ∧ kilometergeldBeiVoraussetzungen .ab2024 1000 = 0 ∧ kilometergeldBeiVoraussetzungen .ab2024 1001 = 100 ∧
+    kilometergeldBeiVoraussetzungen .ab2024 2000 = 100 ∧ kilometergeldBeiVoraussetzungen .ab2024 2001 = 200 := by
   decide
 
 /-- Das Kilometergeld wächst mit der Strecke. -/
-theorem kilometergeld_mono (s : Stufe) (a b : Nat) (h : a ≤ b) : kilometergeld s a ≤ kilometergeld s b := by
-  unfold kilometergeld
+theorem kilometergeldBeiVoraussetzungen_mono (s : Stufe) (a b : Nat) (h : a ≤ b) : kilometergeldBeiVoraussetzungen s a ≤ kilometergeldBeiVoraussetzungen s b := by
+  unfold kilometergeldBeiVoraussetzungen
   apply Nat.mul_le_mul_right
   omega
 
@@ -503,49 +593,62 @@ theorem fahrpreis_beispiele :
 
 /-- Die Lage bei Benützung eines Beförderungsmittels, das kein Massenbeförderungsmittel ist (§ 9 Abs 1). -/
 structure AnderesMittel where
-  /-- Z 1: Kein Massenbeförderungsmittel benützbar **und** der Fußweg nicht zumutbar (Wertung). -/
-  z1 : Wertung := .offen
-  /-- Z 2: Die Gebühr ist beim anderen Mittel nicht höher (Pflicht, Tatsache). -/
-  z2 : Bool
-  /-- Z 3: Sofortige Vernehmung erforderlich, mit Massenmittel nicht rechtzeitig (Tatsache; der Wortlaut verlangt hier keine gerichtliche Bestätigung). -/
-  z3 : Bool
-  /-- Z 4: Körperliches Gebrechen. -/
-  z4 : Bool
+  /-- Z 1: Ein Massenbeförderungsmittel steht nicht zur Verfügung (Tatsache). -/
+  keinMassenmittel : Bool
+  /-- Z 1: Es kann nach der Lage der Verhältnisse nicht benützt werden (Wertung). -/
+  nichtBenuetzbar : Wertung := .offen
+  /-- Z 1: Die Zurücklegung der Wegstrecke zu Fuß ist nicht zumutbar (Wertung). -/
+  fussNichtZumutbar : Wertung := .offen
+  /-- Z 2: Die ganze Gebühr ist beim anderen Mittel nicht höher als beim Massenmittel (Tatsache; sie umfasst mehr als den Fahrpreis, etwa die Zeitversäumnis). -/
+  gebuehrNichtHoeher : Bool
+  /-- Z 3: Die Rechtssache erfordert die sofortige Vernehmung und mit dem Massenmittel käme er nicht mehr rechtzeitig (Wertung). -/
+  zuSpaetMitMassenmittel : Wertung := .offen
+  /-- Z 4: Wegen eines körperlichen Gebrechens ist das Massenmittel nicht zumutbar (Wertung). -/
+  gebrechenUnzumutbar : Wertung := .offen
   /-- Die tatsächlichen, angemessenen Kosten des anderen Mittels (Cent, § 9 Abs 2 Satz 1; bei Eigennutzung des Kfz gilt Satz 2, nicht modelliert). -/
   tatsaechlich : Nat
   /-- Was ein Massenbeförderungsmittel gekostet hätte (§ 9 Abs 3; Cent). -/
   massen : Nat
 
-/-- Der Ersatz als Spanne `(mindestens, höchstens)` in Cent: Sie fällt zusammen, wenn feststeht. Steht Z 2, 3 oder 4 fest, gebühren die tatsächlichen Kosten (Feststehend
-    schlägt offen); sonst nach Z 1: `ja` tatsächliche Kosten, `nein` die Kosten des Massenmittels (§ 9 Abs 3), `offen` beides möglich. -/
+/-- Liegt eine der Ziffern 1 bis 4 des § 9 Abs 1 vor? Die Kleene-Verknüpfung lässt Feststehendes vorgehen. -/
+def andereMittelErlaubt (a : AnderesMittel) : Wertung :=
+  Wertung.oder
+    (Wertung.und (Wertung.oder (Wertung.ofBool a.keinMassenmittel) a.nichtBenuetzbar) a.fussNichtZumutbar)
+    (Wertung.oder (Wertung.ofBool a.gebuehrNichtHoeher) (Wertung.oder a.zuSpaetMitMassenmittel a.gebrechenUnzumutbar))
+
+/-- Der Ersatz als Spanne `(mindestens, höchstens)` in Cent (§ 9 Abs 1 und 3, auf volle 10 Cent): `ja` die tatsächlichen Kosten, `nein` die Kosten des
+    Massenmittels, `offen` beides möglich. -/
 def fahrtkosten (a : AnderesMittel) : Nat × Nat :=
-  if a.z2 || a.z3 || a.z4 then (a.tatsaechlich, a.tatsaechlich)
-  else match a.z1 with
-    | .ja => (a.tatsaechlich, a.tatsaechlich)
-    | .nein => (a.massen, a.massen)
-    | .offen => (min a.massen a.tatsaechlich, max a.massen a.tatsaechlich)
+  let t := runde10 a.tatsaechlich
+  let m := runde10 a.massen
+  match andereMittelErlaubt a with
+  | .ja => (t, t)
+  | .nein => (m, m)
+  | .offen => (min m t, max m t)
 
-/-- Die Spanne ist nie leer (mindestens ≤ höchstens), und jeder Ausgang liegt zwischen den beiden Beträgen. -/
+/-- Die Spanne ist nie leer (mindestens ≤ höchstens) und liegt zwischen den beiden gerundeten Beträgen. -/
 theorem fahrtkosten_spanne (a : AnderesMittel) :
-    (fahrtkosten a).1 ≤ (fahrtkosten a).2 ∧ min a.massen a.tatsaechlich ≤ (fahrtkosten a).1 ∧
-    (fahrtkosten a).2 ≤ max a.massen a.tatsaechlich := by
+    (fahrtkosten a).1 ≤ (fahrtkosten a).2 ∧ min (runde10 a.massen) (runde10 a.tatsaechlich) ≤ (fahrtkosten a).1 ∧
+    (fahrtkosten a).2 ≤ max (runde10 a.massen) (runde10 a.tatsaechlich) := by
   unfold fahrtkosten
-  split
-  · simp; omega
-  · cases a.z1 <;> simp <;> omega
+  cases andereMittelErlaubt a <;> simp <;> omega
 
-/-- Ist Z 2, 3 oder 4 gegeben, kommt es auf die Wertung der Z 1 nicht an. -/
-theorem fahrtkosten_fest (a : AnderesMittel) (w : Wertung) (h : (a.z2 || a.z3 || a.z4) = true) :
-    fahrtkosten { a with z1 := w } = (a.tatsaechlich, a.tatsaechlich) := by
-  simp [fahrtkosten, h]
+/-- Steht Z 2 fest, kommt es auf die übrigen Wertungen nicht an (Feststehend schlägt offen). -/
+theorem fahrtkosten_fest (a : AnderesMittel) (h : a.gebuehrNichtHoeher = true) :
+    fahrtkosten a = (runde10 a.tatsaechlich, runde10 a.tatsaechlich) := by
+  have : andereMittelErlaubt a = .ja := by
+    unfold andereMittelErlaubt
+    cases h1 : Wertung.und (Wertung.oder (Wertung.ofBool a.keinMassenmittel) a.nichtBenuetzbar) a.fussNichtZumutbar <;>
+      simp [h, Wertung.ofBool, Wertung.oder]
+  simp [fahrtkosten, this]
 
-/-- Beispiel: Taxi für 30 Euro statt Bahn für 12 Euro, nichts bescheinigt: offen zwischen 12 und 30 Euro; ist Z 1 bejaht, 30 Euro, verneint, 12 Euro; mit Gebrechen
-    (Z 4) 30 Euro unabhängig von Z 1. -/
+/-- Beispiel: Taxi für 30 Euro statt Bahn für 12 Euro: offen zwischen 12 und 30 Euro, solange nichts entschieden ist; steht fest, dass zu Fuß unzumutbar und das
+    Massenmittel nicht benützbar ist, 30 Euro; sind Z 1, 3 und 4 verneint und die Gebühr höher, 12 Euro; bei einem Gebrechen (Z 4) 30 Euro. -/
 theorem fahrtkosten_beispiele :
-    fahrtkosten ⟨.offen, false, false, false, 3000, 1200⟩ = (1200, 3000) ∧
-    fahrtkosten ⟨.ja, false, false, false, 3000, 1200⟩ = (3000, 3000) ∧
-    fahrtkosten ⟨.nein, false, false, false, 3000, 1200⟩ = (1200, 1200) ∧
-    fahrtkosten ⟨.nein, false, false, true, 3000, 1200⟩ = (3000, 3000) := by
+    fahrtkosten ⟨false, .offen, .offen, false, .offen, .offen, 3000, 1200⟩ = (1200, 3000) ∧
+    fahrtkosten ⟨false, .ja, .ja, false, .nein, .nein, 3000, 1200⟩ = (3000, 3000) ∧
+    fahrtkosten ⟨false, .nein, .offen, false, .nein, .nein, 3000, 1200⟩ = (1200, 1200) ∧
+    fahrtkosten ⟨false, .nein, .nein, false, .nein, .ja, 3000, 1200⟩ = (3000, 3000) := by
   decide
 
 end AustrianLawLean.GebAG.Zeuge

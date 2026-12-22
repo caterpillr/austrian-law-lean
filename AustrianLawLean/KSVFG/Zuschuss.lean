@@ -77,13 +77,15 @@ Eingabe; ihre Berechnung steht in `GSVG.Beitrag` und `ASVG.Unfallversicherungsbe
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 18, 22a Abs 6 und 23 K-SVFG mit Verordnung BGBl. II Nr. 372/2017 | `summe_verteilung`, `spaetere_nur_rest`, `rueckzahlung_obergrenze_le`
+
 namespace AustrianLawLean.KSVFG.Zuschuss
 
 /-- § 18 Abs 1: Der Beitragszuschuss beträgt 1 722 Euro jährlich (Grundbetrag des Gesetzes, in Cent). -/
 def grundbetrag : Nat := 172200
 
 /-- § 18 Abs 2 mit § 1 der Verordnung BGBl. II Nr. 446/2012 in der Fassung BGBl. II Nr. 372/2017, in Kraft seit 1. Jänner 2018:
-    der geltende Jahresbetrag 1 896 Euro in Cent (Lesart: keine spätere Verordnung gefunden). -/
+    der geltende Jahresbetrag 1 896 Euro in Cent (Lesart: keine spätere Verordnung gefunden); er gilt erst ab 2018, frühere Jahre sind nicht modelliert. -/
 def jahresbetrag : Nat := 189600
 
 /-- § 18 Abs 3 (Lesart): der anteilige Betrag für `monate` volle Kalendermonate mit Anspruch, ein Zwölftel je Monat. -/
@@ -130,7 +132,7 @@ theorem summe_verteilung (zuschuss pv kv uv : Nat) :
   omega
 
 /-- § 18 Abs 4 Z 1: Die Pensionsversicherung geht vor: Ihr Anteil ist das Kleinere aus dem Zuschuss und den Beiträgen zur
-    Pensionsversicherung, gleich wie hoch die übrigen Beiträge sind. -/
+    Pensionsversicherung, gleich wie hoch die übrigen Beiträge sind. Ausgewiesen: folgt aus der Definition von `verteile`. -/
 theorem pv_vorrang (zuschuss pv kv uv : Nat) : (verteile zuschuss pv kv uv).pv = min zuschuss pv := by
   rfl
 

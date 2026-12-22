@@ -38,13 +38,25 @@ theorem frage_obergrenze :
 
 open KSVFG.Anspruch in
 /-- **Frage:** Ich verdiene als Autorin zusätzlich mit Lesungen und Workshops im selben Kunstbereich viel mehr als
-    6 613,20 Euro, aber nichts mit dem Schreiben selbst. Genügt das für die Mindesteinkünfte?
-    **Antwort:** Nein: Einnahmen aus selbständigen künstlerischen Nebentätigkeiten zählen nur bis zur Hälfte der Untergrenze
-    (3 306,60 Euro, § 17 Abs 5 Z 3 K-SVFG); allein erreichen sie die Untergrenze eines vollen Kalenderjahres nie. -/
+    6 613,20 Euro, aber nichts mit dem Schreiben selbst. Genügt das für die Mindesteinkünfte eines vollen Jahres?
+    **Antwort:** Nein, für sich allein nicht: Einnahmen aus selbständigen künstlerischen Nebentätigkeiten zählen nur bis zur
+    Hälfte der Untergrenze (3 306,60 Euro, § 17 Abs 5 Z 3 K-SVFG). Durchrechnung über drei Jahre oder der Entfall nach Abs 8
+    können die Voraussetzung trotzdem erfüllen. -/
 theorem frage_nebentaetigkeit (n : Nat) :
     untergrenzeErreicht geringfuegigkeit2026
       { beispiel with kuenstlerisch := 0, nebentaetigkeit := n } = false :=
-  nebentaetigkeit_allein_reicht_nie _ (by decide) _ rfl rfl rfl rfl
+  nebentaetigkeit_allein_volljahr _ (by decide) _ rfl rfl rfl rfl
+
+open KSVFG.Anspruch in
+/-- **Frage:** Ich habe die Tätigkeit erst im Juli begonnen und bisher nur Workshops im Kunstbereich gegeben (3 306,60 Euro).
+    Reicht das?
+    **Antwort:** Ja, nach der Lesart des Modells: Bei sechs Monaten beträgt die Untergrenze 3 306,60 Euro, und der Deckel für
+    Nebentätigkeiten bleibt die Hälfte des unverkürzten Jahresbetrags (§ 17 Abs 5 Z 3 und Abs 9 K-SVFG; das Gesetz sagt zur
+    Berechnung nichts). -/
+theorem frage_nebentaetigkeit_halbjahr :
+    untergrenzeErreicht geringfuegigkeit2026
+      { beispiel with kuenstlerisch := 0, nebentaetigkeit := 330660, monate := 6 } = true :=
+  nebentaetigkeit_allein_halbjahr _ _ (by decide) (by decide)
 
 /-! ## Höhe und Rückzahlung -/
 
@@ -60,7 +72,7 @@ theorem frage_zuschuss_hoehe :
   ⟨verteilung_beispiel.2.1, verteilung_beispiel.1⟩
 
 open KSVFG.Zuschuss in
-/-- **Frage:** Ich habe meine künstlerische Tätigkeit 2026 im vollen Jahr ausgeübt, sie aber drei Monate lang ruhend gemeldet.
+/-- **Frage:** Ich habe 2026 neun Monate künstlerisch gearbeitet und für drei volle Kalendermonate das Ruhen gemeldet.
     Bekomme ich für das ganze Jahr den vollen Zuschuss von 1 896 Euro?
     **Antwort:** Nein: Für volle Kalendermonate des Ruhens besteht kein Anspruch (§ 22a Abs 6 K-SVFG); im Modell gebühren neun
     Zwölftel, 1 422 Euro (die aliquote Kürzung nach § 18 Abs 3 ist als ein Zwölftel je Monat gelesen). -/

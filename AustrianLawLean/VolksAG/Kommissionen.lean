@@ -55,23 +55,23 @@ Abgefragt am 13. 12. 2026: `ris.py judikatur "VolksanwaltschaftsG §1"` beim VwG
 `"B-VG Art148a"` beim VwGH (20 Treffer, davon die ersten 20 gelesen).
 
 * **VwGH Ro 2018/03/0009, 26. 6. 2019** (`ECLI:AT:VWGH:2019:RO2018030009.J22`), zur Fassung vor BGBl. I Nr. 56/2021 (Abs 4 und Abs 6 des
-  § 12 trugen schon dieselben Nummern; § 12 Abs 1 Satz 4 und § 1 Abs 2 Z 6 gab es noch nicht in der heutigen Form): „Die Abberufung eines Kommissionsmitgliedes ist nicht nur an einen Beschluss der Volksanwaltschaft geknüpft, wozu
+  § 12 trugen schon dieselben Nummern; § 12 Abs 1 Satz 4 und § 1 Abs 2 Z 6 gab es noch nicht in der heutigen Form): »Die Abberufung eines Kommissionsmitgliedes ist nicht nur an einen Beschluss der Volksanwaltschaft geknüpft, wozu
   eine kollegiale Beschlussfassung (mit Stimmenmehrheit) erforderlich ist (vgl. § 1 Abs. 1 und 2 VolksanwaltschaftsG 1982), sondern auch
-  an das Vorliegen gesetzlich normierter Abberufungsgründe“. Der Teil „gesetzlich normierte Abberufungsgründe“ geht über den Wortlaut des
-  § 12 Abs 4 hinaus, der nur sagt, die Volksanwaltschaft „kann“ aus den drei Gründen abberufen (Rechtsprechungssatz, im Modell
-  fortgeschrieben: `abberufung_braucht_kollegium_und_grund`; ob er nach der Novelle von 2021 unverändert gilt, ist nicht entschieden);
+  an das Vorliegen gesetzlich normierter Abberufungsgründe«. Der Teil »gesetzlich normierte Abberufungsgründe« geht über den Wortlaut des
+  § 12 Abs 4 hinaus, der nur sagt, die Volksanwaltschaft »kann« aus den drei Gründen abberufen (Rechtsprechungssatz, im Modell
+  getrennt vom Wortlaut geführt: `abberufungNachRechtssatz`; ob er nach der Novelle von 2021 unverändert gilt, ist nicht entschieden);
   der Kollegialbeschluss steht seit der Novelle ausdrücklich im Gesetz (§ 1 Abs 2 Z 6).
-  Dieselbe Entscheidung (`…J22`): „Zudem verfügen Kommissionsmitglieder über ein subjektiv-öffentliches Recht, nur bei Vorliegen der in
-  § 12 Abs. 4 VolksanwaltschaftsG 1982 gesetzlich normierten Voraussetzungen abberufen zu werden“. Dazu **VwGH Ra 2020/03/0003, 25. 2. 2020**
-  (`ECLI:AT:VWGH:2020:RA2020030003.L02`, ebenfalls zur Fassung vor 2021): Wer von einer Abberufung rechtlich betroffen ist, muss „die
+  Dieselbe Entscheidung (`…J22`): »Zudem verfügen Kommissionsmitglieder über ein subjektiv-öffentliches Recht, nur bei Vorliegen der in
+  § 12 Abs. 4 VolksanwaltschaftsG 1982 gesetzlich normierten Voraussetzungen abberufen zu werden«. Dazu **VwGH Ra 2020/03/0003, 25. 2. 2020**
+  (`ECLI:AT:VWGH:2020:RA2020030003.L02`, ebenfalls zur Fassung vor 2021): Wer von einer Abberufung rechtlich betroffen ist, muss »die
   Möglichkeit haben, über die Frage der Abberufung eine letztlich von den Gerichtshöfen des öffentlichen Rechts überprüfbare Entscheidung
-  zu erwirken“ (Rechtsschutz, nicht modelliert).
-* **VwGH Ro 2018/03/0009, 26. 6. 2019** (`ECLI:AT:VWGH:2019:RO2018030009.J15`): „Die Einsetzung der Kommissionen zur Besorgung der
+  zu erwirken« (Rechtsschutz, nicht modelliert).
+* **VwGH Ro 2018/03/0009, 26. 6. 2019** (`ECLI:AT:VWGH:2019:RO2018030009.J15`): »Die Einsetzung der Kommissionen zur Besorgung der
   Aufgaben nach Art. 148a Abs. 3 B-VG durch die Volksanwaltschaft verlangt die Bestellung von mindestens 42 Kommissionsmitgliedern, um die
-  gesetzlich vorgesehene Anzahl von mindestens sechs Kommissionen zu bilden (vgl. § 12 Abs. 1 VolksanwaltschaftsG 1982).“ Das bestätigt
+  gesetzlich vorgesehene Anzahl von mindestens sechs Kommissionen zu bilden (vgl. § 12 Abs. 1 VolksanwaltschaftsG 1982).« Das bestätigt
   den Wortlaut (Quelle, kein eigener Rechtsprechungssatz des Modells).
 * **VfGH E7/2020, 24. 2. 2020** (`ECLI:AT:VFGH:2020:E7.2020`, zur Fassung vor 2021): Das Kollegium der Volksanwaltschaft handelte bei der
-  Abberufung eines Kommissionsmitglieds „als Verwaltungsorgan des Bundes“; ihm fehlte die Legitimation zur Beschwerde an den VfGH (nicht
+  Abberufung eines Kommissionsmitglieds »als Verwaltungsorgan des Bundes«; ihm fehlte die Legitimation zur Beschwerde an den VfGH (nicht
   modelliert).
 
 ## Spannungen
@@ -83,11 +83,11 @@ Abgefragt am 13. 12. 2026: `ris.py judikatur "VolksanwaltschaftsG §1"` beim VwG
 insbesondere die Bestellung und die Abberufung der Mitglieder der Kommissionen, sind der Gesetzgebung zuzurechnen.“ (`NOR40231531`, ab
 26. 3. 2021).
 
-**Rechtsprechung:** VwGH Ro 2018/03/0009, 26. 6. 2019 (`…J28`): „Das Kollegium der Volksanwaltschaft wird diesbezüglich als (oberstes)
+**Rechtsprechung:** VwGH Ro 2018/03/0009, 26. 6. 2019 (`…J28`): »Das Kollegium der Volksanwaltschaft wird diesbezüglich als (oberstes)
 Verwaltungsorgan tätig und hat in Ausübung der Befugnisse nach Art. 148h Abs. 3 B-VG einen Bescheid über die Abberufung der Revisionswerberin
-als Kommissionsmitglied zu erlassen.“
+als Kommissionsmitglied zu erlassen.«
 
-**Modell:** Das Modell rechnet nur die Voraussetzungen der Abberufung (`abberufung`), nicht ihre Rechtsnatur und nicht den Rechtsschutz.
+**Modell:** Das Modell rechnet nur die Voraussetzungen der Abberufung (`abberufung` nach dem Wortlaut, `abberufungNachRechtssatz`), nicht ihre Rechtsnatur und nicht den Rechtsschutz.
 Die Rechtssätze zur Bescheidqualität und zum Rechtsschutz (VwGH 2019, 2020; VfGH E7/2020) betreffen die Fassung vor dem Gesetz von 2021
 und sind hier nicht übernommen; ob der Rechtssatz, die Abberufung setze das Vorliegen der gesetzlich normierten Gründe voraus, danach fortgilt, ist nicht entschieden.
 
@@ -95,12 +95,11 @@ und sind hier nicht übernommen; ob der Rechtssatz, die Abberufung setze das Vor
 
 * Die 42 Mitglieder verlangt das Gesetz für alle Kommissionen zusammen, nicht je Kommission; sechs Kommissionen mit je sieben und sieben
   Kommissionen mit je sechs Mitgliedern genügen (`kommissionen_beispiele`; Wortlaut des § 12 Abs 1 Satz 2).
-* Ohne Kollegialbeschluss (§ 1 Abs 2 Z 6) oder ohne einen der drei Gründe ist die Abberufung nie zulässig, auch wenn die übrigen
-  Voraussetzungen vorliegen (`abberufung_braucht_kollegium_und_grund`; Gründe: VwGH Ro 2018/03/0009, zur Fassung vor 2021); ein feststehender Mangel (kein Beschluss, nicht schriftlich
-  begründet) schlägt offene Wertungen (`abberufung_mangel_schlaegt_offen`), sonst hängt das Ergebnis allein an den Gründen; der
-  Offen-Ausgang ist exakt (`abberufung_monoton`, `abberufung_exakt`).
+* Ohne Kollegialbeschluss (§ 1 Abs 2 Z 6) oder ohne schriftliche Begründung ist die Abberufung nicht zulässig; mit beidem und einem der drei Gründe ist sie
+  zulässig. Ohne Grund sagt der Wortlaut („kann … 1. … 2. … 3.“) nicht ausdrücklich nein: Das Modell gibt `offen` (`abberufung`); nach dem Rechtssatz VwGH
+  Ro 2018/03/0009 zur Fassung vor 2021 wäre sie unzulässig (`abberufungNachRechtssatz`, `wortlaut_und_rechtssatz`).
 * Bei Stimmengleichheit in einer Kommission oder im Menschenrechtsbeirat entscheidet die Leiterin bzw. der Vorsitzende, sonst die
-  Mehrheit; es gibt nie einen Beschluss ohne Ausgang (`stichentscheid_immer_entschieden`, `stichentscheid_wirkt_nur_bei_gleichstand`).
+  Mehrheit (`stichentscheid_regel`, `stichentscheid_wirkt_nur_bei_gleichstand`).
 * Der Menschenrechtsbeirat hat 14 bindende Vorschläge der Ministerien und Organisationen für seine 14 weiteren Mitglieder; erklärt ein
   Land die Volksanwaltschaft für zuständig, kommen zwei Mitglieder, ein Vorschlag einer Organisation und einer der Länder, dazu
   (`vorschlaege_gleich_weitere_mitglieder`). Mit dem Vorsitz, dem Stellvertreter und den Ersatzmitgliedern sind es 30 bzw. 34 Personen
@@ -126,6 +125,8 @@ und sind hier nicht übernommen; ob der Rechtssatz, die Abberufung setze das Vor
 
 Keine Rechtsauskunft. Siehe README.
 -/
+
+-- Modultabelle: §§ 12, 15 und 16 VAG | `stichentscheid_regel`, `wortlaut_und_rechtssatz`, `beirat_mindestens_acht`
 
 namespace AustrianLawLean.VolksAG.Kommissionen
 
@@ -154,56 +155,64 @@ theorem mindestzahl_unabhaengig_von_kommissionen (k m : Nat) :
 
 /-! ## Abberufung eines Kommissionsmitglieds (§ 12 Abs 4 VAG) -/
 
-/-- § 12 Abs 4 VAG mit § 1 Abs 2 Z 6 VAG und VwGH Ro 2018/03/0009 (`ECLI:AT:VWGH:2019:RO2018030009.J22`, zur Fassung vor 2021): Die
-    Abberufung eines Kommissionsmitglieds ist zulässig, wenn die Volksanwaltschaft (1) kollegial beschlossen hat (§ 1 Abs 2 Z 6 VAG), (2) schriftlich und begründet abberuft (Abs 4
-    Satz 1) und (3) einer der Gründe vorliegt: Z 1 Wunsch des Mitglieds (Tatsache), Z 2 gesundheitliche Verfassung (Wertung), Z 3 grobe
-    Pflichtverletzung, dauernde Vernachlässigung oder bedenkliche Tätigkeit (Wertung). Feststehende Mängel (1, 2) schlagen offene
-    Gründe: Fehlt eine Voraussetzung, ist das Ergebnis `nein`, nie `offen`. Die Gründe stehen als Wertungspaar (Z 2, Z 3). -/
-def abberufung (kollegialBeschlossen schriftlichBegruendet wunsch : Bool) (gruende : Wertung × Wertung) : Wertung :=
-  Wertung.und (Wertung.ofBool (kollegialBeschlossen && schriftlichBegruendet))
-    (Wertung.oder (Wertung.ofBool wunsch) (Wertung.oder gruende.1 gruende.2))
+/-- Die vier Gründe des § 12 Abs 4 als Wertungen: Z 2 gesundheitliche Verfassung, Z 3 grobe Pflichtverletzung, dauernde Vernachlässigung,
+    Tätigkeit mit Zweifeln an der unabhängigen Ausübung (Z 1, der Wunsch des Mitglieds, ist eine Tatsache). -/
+abbrev Gruende := Wertung × Wertung × Wertung × Wertung
 
-/-- Wortlaut (Kollegialbeschluss, schriftlich und begründet) und Rechtsprechungssatz zu den Gründen (VwGH Ro 2018/03/0009, `…J22`, zur
-    Fassung vor 2021): Ohne Kollegialbeschluss oder ohne schriftliche Begründung ist die Abberufung
-    nicht zulässig (`nein`), für alle Wertungen der Gründe Z 2 und Z 3 und alle Angaben zum Wunsch; ebenso, wenn der Wunsch fehlt und
-    beide Gründe verneint sind. -/
-theorem abberufung_braucht_kollegium_und_grund (s b w : Bool) (g : Wertung × Wertung) :
-    (abberufung false b w g = .nein ∧ abberufung s false w g = .nein) ∧
-    (abberufung s b false (.nein, .nein) = .nein) := by
-  refine ⟨⟨?_, ?_⟩, ?_⟩ <;> cases s <;> cases b <;> cases w <;> simp [abberufung, Wertung.und, Wertung.oder, Wertung.ofBool]
+/-- Liegt ein Grund des § 12 Abs 4 vor? -/
+def grundVorhanden (wunsch : Bool) (g : Gruende) : Wertung :=
+  Wertung.oder (Wertung.ofBool wunsch) (Wertung.oder g.1 (Wertung.oder g.2.1 (Wertung.oder g.2.2.1 g.2.2.2)))
 
-/-- Feststehend schlägt offen: Ein feststehender Mangel macht die Abberufung zu `nein`, auch wenn die Gründe offen sind. -/
-theorem abberufung_mangel_schlaegt_offen (s b w : Bool) (h : (s && b) = false) :
-    abberufung s b w (.offen, .offen) = .nein := by
-  simp [abberufung, h, Wertung.und, Wertung.ofBool]
+/-- Die Formalia: kollegialer Beschluss (§ 1 Abs 2 Z 6 VAG, `Kollegium.beschluss`) und schriftliche, begründete Abberufung (§ 12 Abs 4). -/
+def formalia (kollegialbeschluss : Ausgang) (schriftlichBegruendet : Bool) : Bool :=
+  decide (kollegialbeschluss = .angenommen) && schriftlichBegruendet
 
-/-- Sind die Voraussetzungen erfüllt und der Wunsch des Mitglieds gegeben, ist die Abberufung zulässig, gleich wie die Wertungen der
-    anderen Gründe ausgehen (§ 12 Abs 4 Z 1). -/
-theorem abberufung_auf_wunsch (g : Wertung × Wertung) : abberufung true true true g = .ja := by
-  simp [abberufung, Wertung.und, Wertung.oder, Wertung.ofBool]
+/-- § 12 Abs 4 VAG nach dem **Wortlaut** („kann … abberufen, 1. … 2. … 3.“): Fehlen die Formalia, `nein`; liegt ein Grund vor, `ja`; liegt keiner
+    vor, sagt der Wortlaut nicht ausdrücklich „nur dann“: `offen`. -/
+def abberufung (kollegialbeschluss : Ausgang) (schriftlichBegruendet wunsch : Bool) (g : Gruende) : Wertung :=
+  Wertung.und (Wertung.ofBool (formalia kollegialbeschluss schriftlichBegruendet)) (Wertung.oder (grundVorhanden wunsch g) .offen)
 
-/-- Monotonie: Wird eine Wertung der Gründe entschieden, entscheidet sich das Ergebnis nur im Sinn der Verfeinerung. -/
-theorem abberufung_monoton (s b w : Bool) : Monoton (abberufung s b w) := by
-  intro a a' h
-  unfold abberufung
-  exact Wertung.und_mono (Wertung.verfeinert_refl _)
-    (Wertung.oder_mono (Wertung.verfeinert_refl _) (Wertung.oder_mono h.1 h.2))
+/-- **Rechtsprechungssatz** (VwGH Ro 2018/03/0009, `ECLI:AT:VWGH:2019:RO2018030009.J22`, zur Fassung vor 2021): Die Abberufung ist auch (`ECLI:AT:VWGH:2019:RO2018030009.J22`) an das Vorliegen der
+    gesetzlich normierten Abberufungsgründe geknüpft. -/
+def abberufungNachRechtssatz (kollegialbeschluss : Ausgang) (schriftlichBegruendet wunsch : Bool) (g : Gruende) : Wertung :=
+  Wertung.und (Wertung.ofBool (formalia kollegialbeschluss schriftlichBegruendet)) (grundVorhanden wunsch g)
 
-/-- Exaktheit: Ist das Ergebnis offen, gibt es zwei Entscheidungen der Gründe mit verschiedenen Ergebnissen. -/
-theorem abberufung_exakt (s b w : Bool) : Exakt (abberufung s b w) := by
-  have h : abberufung s b w =
-      fun g => Wertung.und (Wertung.ofBool (s && b)) (Wertung.oder (Wertung.ofBool w) (Wertung.oder g.1 g.2)) := rfl
-  rw [h]
-  exact Exakt.ofBool_und _ (Exakt.ofBool_oder w oder_exakt)
+/-- Feststehend schlägt offen: Fehlt der Beschluss oder die schriftliche Begründung, ist die Abberufung nach beiden Lesarten `nein`, was auch
+    die Gründe ergeben. -/
+theorem abberufung_mangel_schlaegt_offen (a : Ausgang) (b w : Bool) (g : Gruende) (h : formalia a b = false) :
+    abberufung a b w g = .nein ∧ abberufungNachRechtssatz a b w g = .nein := by
+  constructor
+  · unfold abberufung; rw [h]; cases Wertung.oder (grundVorhanden w g) .offen <;> rfl
+  · unfold abberufungNachRechtssatz; rw [h]; cases grundVorhanden w g <;> rfl
 
-/-- Beispiele: Beschluss und Begründung vorhanden, Gesundheit bejaht: zulässig; beide Gründe offen: offen; beide verneint: nein;
-    fehlender Beschluss bei bejahtem Grund: nein. -/
-theorem abberufung_beispiele :
-    abberufung true true false (.ja, .nein) = .ja ∧
-    abberufung true true false (.offen, .offen) = .offen ∧
-    abberufung true true false (.nein, .nein) = .nein ∧
-    abberufung false true false (.ja, .nein) = .nein := by
+/-- Die beiden Lesarten unterscheiden sich nur ohne Grund: Ist ein Grund sicher gegeben, sagen beide `ja`; sind alle verneint, sagt der
+    Wortlaut `offen` und der Rechtssatz `nein`. -/
+theorem wortlaut_und_rechtssatz :
+    abberufung .angenommen true false (.ja, .nein, .nein, .nein) = .ja ∧
+    abberufungNachRechtssatz .angenommen true false (.ja, .nein, .nein, .nein) = .ja ∧
+    abberufung .angenommen true false (.nein, .nein, .nein, .nein) = .offen ∧
+    abberufungNachRechtssatz .angenommen true false (.nein, .nein, .nein, .nein) = .nein ∧
+    abberufung .angenommen true true (.nein, .nein, .nein, .nein) = .ja ∧
+    abberufung .abgelehnt true true (.ja, .ja, .ja, .ja) = .nein ∧
+    abberufung .angenommen false true (.ja, .ja, .ja, .ja) = .nein := by
   decide
+
+/-- Monotonie des Rechtssatzes: Wird eine Wertung der Gründe entschieden, entscheidet sich das Ergebnis nur im Sinn der Verfeinerung. -/
+theorem abberufungNachRechtssatz_monoton (a : Ausgang) (b w : Bool) : Monoton (abberufungNachRechtssatz a b w) := by
+  intro x y h
+  unfold abberufungNachRechtssatz grundVorhanden
+  exact Wertung.und_mono (Wertung.verfeinert_refl _)
+    (Wertung.oder_mono (Wertung.verfeinert_refl _)
+      (Wertung.oder_mono h.1 (Wertung.oder_mono h.2.1 (Wertung.oder_mono h.2.2.1 h.2.2.2))))
+
+/-- Monotonie der Wortlaut-Lesart. -/
+theorem abberufung_monoton (a : Ausgang) (b w : Bool) : Monoton (abberufung a b w) := by
+  intro x y h
+  unfold abberufung grundVorhanden
+  exact Wertung.und_mono (Wertung.verfeinert_refl _)
+    (Wertung.oder_mono (Wertung.oder_mono (Wertung.verfeinert_refl _)
+      (Wertung.oder_mono h.1 (Wertung.oder_mono h.2.1 (Wertung.oder_mono h.2.2.1 h.2.2.2))))
+      (Wertung.verfeinert_refl _))
 
 /-! ## Beschlüsse mit Stichentscheid (§ 12 Abs 7, § 16 Abs 1 VAG) -/
 
@@ -216,12 +225,14 @@ def mehrheit (ja nein : Nat) : Bool := decide (nein < ja)
 def angenommen (ja nein : Nat) (stichstimmeJa : Bool) : Bool :=
   if ja = nein then stichstimmeJa else mehrheit ja nein
 
-/-- Es gibt keinen Beschluss ohne Ausgang: Bei jeder Stimmenverteilung ist der Antrag angenommen oder nicht (Ja, Nein oder
-    Gleichstand mit Stichentscheid). Ausgewiesen: folgt aus dem Aufbau; der Satz hält fest, dass der Stichentscheid die einzige
-    Auflösung des Gleichstands ist (`stichentscheid_wirkt_nur_bei_gleichstand`). -/
-theorem stichentscheid_immer_entschieden (ja nein : Nat) (st : Bool) :
-    angenommen ja nein st = true ∨ angenommen ja nein st = false := by
-  cases h : angenommen ja nein st <;> simp
+/-- § 12 Abs 7 und § 16 Abs 1: mehr Ja: angenommen; mehr Nein: nicht angenommen; Gleichstand: die Stichstimme. -/
+theorem stichentscheid_regel (ja nein : Nat) (st : Bool) :
+    (nein < ja → angenommen ja nein st = true) ∧ (ja < nein → angenommen ja nein st = false) ∧
+    (ja = nein → angenommen ja nein st = st) := by
+  refine ⟨fun h => ?_, fun h => ?_, fun h => ?_⟩
+  · simp [angenommen, mehrheit, Nat.ne_of_gt h, h]
+  · simp [angenommen, mehrheit, Nat.ne_of_lt h, Nat.not_lt.mpr (Nat.le_of_lt h)]
+  · simp [angenommen, h]
 
 /-- Der Stichentscheid wirkt nur bei Stimmengleichheit: Bei ungleichen Stimmen kommt es auf ihn nicht an. -/
 theorem stichentscheid_wirkt_nur_bei_gleichstand (ja nein : Nat) (h : ja ≠ nein) (a b : Bool) :

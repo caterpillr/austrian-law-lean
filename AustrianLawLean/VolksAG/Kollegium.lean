@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
 import AustrianLawLean.AVG.Fristen
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Volksanwaltschaft: Kollegium, Vorsitz, Wahl und Empfehlungsfrist (Art 148g B-VG, §§ 1, 6 VAG)
@@ -50,9 +51,9 @@ anwendbar.
 Abgefragt am 13. 12. 2026: `ris.py judikatur "VolksanwaltschaftsG §1"` beim VwGH (4 Treffer) und beim VfGH (1 Treffer), `"B-VG Art148g"` beim
 VfGH (1 Treffer) und VwGH (1 Treffer), `"VAG §12"` ohne Treffer, `"VolksanwaltschaftsG 1982 §6"` beim VfGH ohne Treffer.
 
-* **VwGH Ro 2018/03/0009, 26. 6. 2019** (`ECLI:AT:VWGH:2019:RO2018030009.J02`): „Bei der Volksanwaltschaft handelt es sich um ein
+* **VwGH Ro 2018/03/0009, 26. 6. 2019** (`ECLI:AT:VWGH:2019:RO2018030009.J02`): »Bei der Volksanwaltschaft handelt es sich um ein
   Hilfsorgan des Nationalrates zur Kontrolle der Verwaltung (VfGH 11.3.1998, G 152/96, VfSlg. 15.127/1998). Ihre Tätigkeit wird somit der
-  gesetzgebenden Staatsfunktion zugeordnet.“ Das erklärt, warum die Volksanwaltschaft ein vom Nationalrat gewähltes Kollegium ist; das
+  gesetzgebenden Staatsfunktion zugeordnet.« Das erklärt, warum die Volksanwaltschaft ein vom Nationalrat gewähltes Kollegium ist; das
   Modell rechnet damit nichts. Quelle für die Einordnung, kein Rechtsprechungssatz des Modells.
 * **VwGH Ro 2018/03/0009, 26. 6. 2019** (`ECLI:AT:VWGH:2019:RO2018030009.J22`) zur kollegialen Beschlussfassung: siehe
   `VolksAG/Kommissionen.lean` (Abberufung eines Kommissionsmitgliedes).
@@ -70,26 +71,21 @@ VfGH (1 Treffer) und VwGH (1 Treffer), `"VAG §12"` ohne Treffer, `"Volksanwalts
 * Das Vorschlagsrecht der „drei mandatsstärksten Parteien“ hat bei weniger als vier Parteien jede Partei
   (`vorschlagsrecht_bei_hoechstens_drei_parteien`); bei gleicher Mandatszahl gibt die Stimmenzahl den Ausschlag
   (`mandatsgleichheit_stimmen_entscheiden`).
-* Ein feststehender Ausschluss (Mandat im Landtag, Regierungsamt, anderer Beruf) macht die Eignung zu „nein“, auch wenn die Kenntnisse
-  offen sind (`ausschluss_schlaegt_offen`); sind alle Ausschlüsse ausgeräumt, hängt das Ergebnis allein an den Kenntnissen
-  (`eignung_haengt_an_kenntnissen`), und der Offen-Ausgang ist exakt (`eignung_exakt`).
-* Die Frist von acht Wochen endet nach § 32 Abs 2 AVG am gleichen Wochentag; fällt das Ende auf einen freien Tag, verschiebt sie
-  § 33 Abs 2 AVG (`empfehlungsfrist_avg_verschiebt`; sie verkürzt nie: `empfehlungsfrist_avg_nie_frueher`). Ob das AVG hier gilt, ist eine
-  Lesart (`empfehlungsfrist_beispiel`).
+* Wer nicht zum Nationalrat wählbar ist oder während der Amtstätigkeit eine Unvereinbarkeit hat (Mandat, Regierungsamt, anderer Beruf), ist nicht geeignet, auch
+  wenn die Kenntnisse offen sind (`ausschluss_schlaegt_offen`); vor Amtsantritt hindert ein Mandat die Eignung nicht (Satz 2 spricht von der Amtstätigkeit);
+  sonst hängt das Ergebnis allein an den Kenntnissen (`eignung_haengt_an_kenntnissen`), der Offen-Ausgang ist exakt (`eignung_exakt`).
+* Ob „eine mehr als einmalige Wiederwahl“ alle späteren Wiederwahlen meint oder nur die unmittelbar folgende, ist offen (`wiederwahlZulaessig`): Ja nur bei
+  noch keiner Wiederwahl, Nein nach einer unmittelbaren, sonst offen.
+* Die Frist von acht Wochen (§ 6 VAG) ist bis zum 56. Tag nach Zugang gewahrt; ob § 33 Abs 2 AVG sie an freien Tagen verlängert, ist offen
+  (`empfehlungsfrist_beispiel`).
 
 ## Spannungen
 
-### Fristberechnung der Empfehlungsfrist des § 6 VAG: Rohfrist oder AVG
-**Art:** Ergänzung
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-**Wortlaut:** § 6 VAG „innerhalb einer Frist von acht Wochen“ (`NOR12010195`); § 5 Abs 1 VAG erklärt die §§ 32 und 33 AVG „auf das
-Verfahren vor der Volksanwaltschaft“ für sinngemäß anwendbar (`NOR40278017`).
-
-**Rechtsprechung:** Keine Entscheidung gefunden (Abfrage siehe oben).
-
-**Modell:** Beide Lesarten sind gerechnet, `empfehlungsfristEnde` ohne und `empfehlungsfristEndeAvg` mit § 33 Abs 2 AVG; sie fallen
-auseinander, wenn der achtwöchige Endtag frei ist (`empfehlungsfrist_beispiel`). Die Frist läuft für das angesprochene Organ und nicht
-im „Verfahren vor der Volksanwaltschaft“ im engeren Sinn; ob § 5 Abs 1 VAG sie erfasst, ist nicht belegt.
+* **Fristberechnung des § 6 VAG:** „innerhalb einer Frist von acht Wochen“ (`NOR12010195`); § 5 Abs 1 VAG erklärt die §§ 32 und 33 AVG „auf das Verfahren vor der
+  Volksanwaltschaft“ für sinngemäß anwendbar (`NOR40278017`). Die Frist läuft für das angesprochene Organ, nicht im Verfahren vor der Volksanwaltschaft im
+  engeren Sinn; ob § 5 Abs 1 VAG sie erfasst, ist nicht belegt. Das Modell rechnet beide Enden und gibt dazwischen `offen`.
 
 ## Nicht modelliert
 
@@ -101,21 +97,22 @@ im „Verfahren vor der Volksanwaltschaft“ im engeren Sinn; ob § 5 Abs 1 VAG 
 * Die Angelobung vor dem Bundespräsidenten, der Gesamtvorschlag selbst (Zahl der Hauptausschussmitglieder, Wahl durch den Nationalrat),
   Art 148g Abs 4 (vorzeitiges Ausscheiden, Neuwahl für den Rest der Funktionsperiode) und Abs 6 (Verantwortlichkeit nach Art 142);
   § 2 VAG (unverzügliche Anzeige des vorzeitigen Ausscheidens an den Präsidenten des Nationalrates).
-* Gleiche Mandats- und Stimmenzahl zweier Parteien: Das Gesetz regelt es nicht; im Modell haben dann beide das Recht
-  (`hatVorschlagsrecht`), das Modell entscheidet nicht, wer „stärker“ ist.
-* Ob die Wiederwahl nur die unmittelbar folgende Funktionsperiode meint oder alle späteren auch (Art 148g Abs 1 Satz 4): Das Modell
-  zählt alle Wiederwahlen (Lesart, `wiederwahlZulaessig`).
+* Gleiche Mandats- und Stimmenzahl zweier Parteien: Das Gesetz regelt es nicht; liegen sie an der Grenze zum dritten Platz, ist das Vorschlagsrecht
+  offen (`hatVorschlagsrecht`).
 * § 6 Satz 2 VAG (Fristverlängerung auf begründetes Ersuchen) und Satz 3 (Mitteilung an den Beschwerdeführer); Art 148c B-VG
   (Empfehlungen, Fristsetzungsanträge) im Übrigen; die Jahresberichte (§ 3).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 148g B-VG, §§ 1 und 6 VAG | `drei_mitglieder_zwei_genuegen`, `jedes_mitglied_zweimal_vorsitz`, `ausschluss_schlaegt_offen`, `wiederwahl_hoechstens_zwoelf`
+
 namespace AustrianLawLean.VolksAG.Kollegium
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.WertungSchnittstelle
-open AustrianLawLean.AVG.Fristen
+open AustrianLawLean.AVG.Fristen (Tag tagNr)
+open AustrianLawLean.Grundlagen.Fristende
 
 /-! ## Kollegiale Beschlussfassung (§ 1 Abs 1 VAG) -/
 
@@ -223,17 +220,23 @@ theorem jedes_mitglied_zweimal_vorsitz :
 theorem vorsitz_beispiel :
     (List.range funktionsperiodeJahre).map (vorsitz 0) = [0, 1, 2, 0, 1, 2] := by decide
 
-/-- Art 148g Abs 1 Satz 4 B-VG: „Eine mehr als einmalige Wiederwahl […] ist unzulässig.“ Lesart: Wer schon einmal wiedergewählt
-    wurde, kann nicht noch einmal wiedergewählt werden; gezählt werden alle Wiederwahlen. -/
-def wiederwahlZulaessig (bisherigeWiederwahlen : Nat) : Bool := decide (bisherigeWiederwahlen < 1)
+/-- Art 148g Abs 1 Satz 4 B-VG: „Eine mehr als einmalige Wiederwahl […] ist unzulässig.“ Ob noch einmal wiedergewählt werden darf, nach der Zahl der
+    Wiederwahlen insgesamt (`gesamt`) und der unmittelbar aufeinanderfolgenden (`unmittelbar`): `ja`, wenn noch keine Wiederwahl erfolgt ist;
+    `nein` nach einer unmittelbaren; sonst (eine Wiederwahl, aber nicht unmittelbar) lässt der Wortlaut beide Lesarten zu: `offen`. -/
+def wiederwahlZulaessig (gesamt unmittelbar : Nat) : Wertung :=
+  if gesamt = 0 then .ja else if 1 ≤ unmittelbar then .nein else .offen
 
-/-- Mit höchstens einer Wiederwahl dauert das Amt höchstens zwei Funktionsperioden, also zwölf Jahre (Lesart wie oben). -/
-theorem hoechstens_zwoelf_jahre (wiederwahlen : Nat) (h : wiederwahlen ≤ 1) :
-    (wiederwahlen + 1) * funktionsperiodeJahre ≤ 12 := by
-  unfold funktionsperiodeJahre; omega
+/-- Ist eine Wiederwahl sicher zulässig, führt sie höchstens zum zweiten Amt, also zu zwölf Jahren. -/
+theorem wiederwahl_hoechstens_zwoelf (g u : Nat) (h : wiederwahlZulaessig g u = .ja) :
+    (g + 2) * funktionsperiodeJahre ≤ 12 := by
+  unfold wiederwahlZulaessig at h
+  split at h
+  · next hg => subst hg; decide
+  · split at h <;> cases h
 
-/-- Beispiele: Erstmals gewählte können einmal wiedergewählt werden, danach nicht mehr. -/
-theorem wiederwahl_grenze : wiederwahlZulaessig 0 = true ∧ wiederwahlZulaessig 1 = false := by decide
+/-- Beispiele: erstmals Gewählte ja; nach einer unmittelbaren Wiederwahl nein; nach einer früheren, unterbrochenen offen. -/
+theorem wiederwahl_grenze :
+    wiederwahlZulaessig 0 0 = .ja ∧ wiederwahlZulaessig 1 1 = .nein ∧ wiederwahlZulaessig 1 0 = .offen := by decide
 
 /-! ## Gesamtvorschlag des Hauptausschusses (Art 148g Abs 2 B-VG) -/
 
@@ -258,10 +261,13 @@ structure Partei where
 def staerker (q p : Partei) : Bool :=
   decide (p.mandate < q.mandate ∨ (p.mandate = q.mandate ∧ p.stimmen < q.stimmen))
 
-/-- Art 148g Abs 2 Satz 2 B-VG: `p` gehört zu den „drei mandatsstärksten Parteien“ der Liste `alle`, wenn weniger als drei Parteien
-    stärker sind. Bei völligem Gleichstand in Mandaten und Stimmen haben beide das Recht (das Gesetz regelt es nicht). -/
-def hatVorschlagsrecht (p : Partei) (alle : List Partei) : Bool :=
-  decide ((alle.filter (fun q => staerker q p)).length < 3)
+/-- Art 148g Abs 2 Satz 2 B-VG: Gehört `p` (ein Eintrag der Liste `alle`) zu den „drei mandatsstärksten Parteien“? `nein`, wenn drei oder mehr
+    Parteien stärker sind; `ja`, wenn höchstens drei Parteien (mit `p`) nicht schwächer sind; sonst, bei Gleichstand in Mandaten und Stimmen an
+    der Grenze, `offen` (das Gesetz regelt ihn nicht). -/
+def hatVorschlagsrecht (p : Partei) (alle : List Partei) : Wertung :=
+  if 3 ≤ (alle.filter (fun q => staerker q p)).length then .nein
+  else if (alle.filter (fun q => !staerker p q)).length ≤ 3 then .ja
+  else .offen
 
 /-- Keine Partei ist stärker als sie selbst. -/
 theorem staerker_irreflexiv (p : Partei) : staerker p p = false := by
@@ -269,12 +275,13 @@ theorem staerker_irreflexiv (p : Partei) : staerker p p = false := by
 
 /-- Bei höchstens drei Parteien im Nationalrat hat jede Partei das Vorschlagsrecht (für alle Listen). -/
 theorem vorschlagsrecht_bei_hoechstens_drei_parteien (p : Partei) (alle : List Partei)
-    (hp : p ∈ alle) (h3 : alle.length ≤ 3) : hatVorschlagsrecht p alle = true := by
+    (hp : p ∈ alle) (h3 : alle.length ≤ 3) : hatVorschlagsrecht p alle = .ja := by
   unfold hatVorschlagsrecht
   have hlt : (alle.filter (fun q => staerker q p)).length < alle.length := by
     rw [List.length_filter_lt_length_iff_exists]
     exact ⟨p, hp, by simp [staerker_irreflexiv]⟩
-  exact decide_eq_true (by omega)
+  have hle : (alle.filter (fun q => !staerker p q)).length ≤ alle.length := List.length_filter_le _ _
+  rw [ite_eq_right (by omega), ite_eq_left (by omega)]
 
 /-- Bei Mandatsgleichheit gibt die Stimmenzahl den Ausschlag (Art 148g Abs 2 Satz 3 B-VG): Mit gleich vielen Mandaten ist die Partei
     mit mehr Stimmen stärker, nie umgekehrt. -/
@@ -282,15 +289,16 @@ theorem mandatsgleichheit_stimmen_entscheiden (p q : Partei) (hm : p.mandate = q
     staerker p q = true ∧ staerker q p = false := by
   unfold staerker; simp [hm]; omega
 
-/-- Beispiel: Vier Parteien mit 50, 40, 30 und 30 Mandaten; die beiden mit 30 Mandaten stehen an dritter Stelle, die Stimmen
-    entscheiden (die Partei mit 700 000 Stimmen bekommt das Vorschlagsrecht, die mit 650 000 nicht). -/
+/-- Beispiel: Vier Parteien mit 50, 40, 30 und 30 Mandaten; die Stimmen entscheiden zwischen den beiden mit 30 Mandaten (700 000 gegen
+    650 000). Haben sie auch gleich viele Stimmen, ist ihr Vorschlagsrecht offen. -/
 theorem vorschlagsrecht_beispiel :
     let a : Partei := ⟨50, 1000000⟩
     let b : Partei := ⟨40, 900000⟩
     let c : Partei := ⟨30, 700000⟩
     let d : Partei := ⟨30, 650000⟩
-    hatVorschlagsrecht a [a, b, c, d] = true ∧ hatVorschlagsrecht b [a, b, c, d] = true ∧
-    hatVorschlagsrecht c [a, b, c, d] = true ∧ hatVorschlagsrecht d [a, b, c, d] = false := by
+    hatVorschlagsrecht a [a, b, c, d] = .ja ∧ hatVorschlagsrecht b [a, b, c, d] = .ja ∧
+    hatVorschlagsrecht c [a, b, c, d] = .ja ∧ hatVorschlagsrecht d [a, b, c, d] = .nein ∧
+    hatVorschlagsrecht c [a, b, c, c] = .offen ∧ hatVorschlagsrecht a [a, b, c, c] = .ja := by
   decide
 
 /-! ## Eignung der Mitglieder (Art 148g Abs 5 B-VG) -/
@@ -305,15 +313,18 @@ structure Kandidat where
   mitgliedRegierung : Bool
   /-- Übt einen anderen Beruf aus (Satz 2). -/
   uebtAnderenBerufAus : Bool
+  /-- Wird die Frage für die Zeit der Amtstätigkeit gestellt (nur dort gilt Satz 2) oder vor dem Amtsantritt? -/
+  waehrendAmtstaetigkeit : Bool
   /-- Kenntnisse der Organisation und Funktionsweise der Verwaltung und auf dem Gebiet der Menschenrechte (Satz 1): unbestimmter
       Rechtsbegriff, Wertung; Voreinstellung `offen`. -/
   kenntnisse : Wertung := .offen
   deriving Repr
 
-/-- Feststehender Ausschluss aus den Tatsachen: nicht wählbar oder eine der Unvereinbarkeiten des Satzes 2 (Lesart: Die
-    Unvereinbarkeiten müssen bis zum Amtsantritt ausgeräumt sein, denn Satz 2 spricht von der „Amtstätigkeit“). -/
+/-- Feststehender Ausschluss aus den Tatsachen: nicht zum Nationalrat wählbar (Satz 1), oder während der Amtstätigkeit eine der
+    Unvereinbarkeiten des Satzes 2. -/
 def ausgeschlossen (k : Kandidat) : Bool :=
-  !k.waehlbarZumNationalrat || k.gehoertVertretungskoerperOderEP || k.mitgliedRegierung || k.uebtAnderenBerufAus
+  !k.waehlbarZumNationalrat ||
+    (k.waehrendAmtstaetigkeit && (k.gehoertVertretungskoerperOderEP || k.mitgliedRegierung || k.uebtAnderenBerufAus))
 
 /-- Art 148g Abs 5 B-VG: Eignung für das Amt. Ein feststehender Ausschluss ergibt `nein`, sonst entscheidet die Wertung der Kenntnisse
     (`ja`, `nein` oder `offen`). -/
@@ -346,57 +357,43 @@ theorem eignung_exakt (k : Kandidat) : Exakt (eignungBei k) := by
   rw [h]
   exact Exakt.ofBool_und _ exakt_wertung
 
-/-- Beispiele: Wer wählbar ist, kein Mandat, kein Regierungsamt und keinen Beruf hat, ist bei bejahten Kenntnissen geeignet, bei offenen
-    offen, bei verneinten nicht; wer weiterhin Landtagsabgeordneter ist, ist nicht geeignet, auch bei offenen Kenntnissen. -/
+/-- Beispiele: ohne Unvereinbarkeit bei bejahten Kenntnissen geeignet, bei offenen offen, bei verneinten nicht; ein Landtagsmandat schließt in
+    der Amtstätigkeit aus, vor dem Amtsantritt nicht. -/
 theorem eignung_beispiele :
-    eignung ⟨true, false, false, false, .ja⟩ = .ja ∧
-    eignung ⟨true, false, false, false, .offen⟩ = .offen ∧
-    eignung ⟨true, false, false, false, .nein⟩ = .nein ∧
-    eignung ⟨true, true, false, false, .offen⟩ = .nein := by
+    eignung ⟨true, false, false, false, true, .ja⟩ = .ja ∧
+    eignung ⟨true, false, false, false, true, .offen⟩ = .offen ∧
+    eignung ⟨true, false, false, false, true, .nein⟩ = .nein ∧
+    eignung ⟨true, true, false, false, true, .offen⟩ = .nein ∧
+    eignung ⟨true, true, false, false, false, .ja⟩ = .ja ∧
+    eignung ⟨false, false, false, false, false, .ja⟩ = .nein := by
   decide
 
 /-! ## Empfehlungsfrist (§ 6 VAG) -/
 
-/-- § 6 Satz 1 VAG: Das angesprochene Organ muss „innerhalb einer Frist von acht Wochen“ entsprechen und mitteilen oder begründen.
-    Rohfrist: Ende am Tag `zugang + 56` (Lesart: Fristbeginn ist der Zugang der Empfehlung, der Tag des Zugangs zählt nicht mit, die
-    Frist endet am gleichen Wochentag, ohne Verschiebung). -/
-def empfehlungsfristEnde (zugang : Tag) : Tag := zugang + 7 * 8
+/-- § 6 Satz 1 VAG: Das angesprochene Organ muss „innerhalb einer Frist von acht Wochen“ entsprechen und mitteilen oder begründen. Rechnerisches
+    Ende am Tag `zugang + 56` (Lesart: die Frist beginnt mit dem Zugang der Empfehlung, der Tag des Zugangs zählt nicht mit, gleicher
+    Wochentag). Ob § 33 Abs 2 AVG über § 5 Abs 1 VAG ein Ende an einem freien Tag verschiebt, ist offen: Das Ende liegt zwischen dem
+    rechnerischen und dem verschobenen Tag. -/
+def empfehlungsfristEnde (k : Fristkalender) (zugang : Tag) : Ende :=
+  Ende.aus (zugang + 7 * 8) (Regel.avg33.ende k (zugang + 7 * 8)).spaet
 
-/-- Wie `empfehlungsfristEnde`, aber mit § 33 Abs 2 AVG über § 5 Abs 1 VAG (Lesart, siehe `## Spannungen`): Fällt das Ende auf einen freien
-    Tag des Kalenders, endet die Frist am nächsten Tag, der keiner der genannten Tage ist. -/
-def empfehlungsfristEndeAvg (k : Kalender) (zugang : Tag) : Tag := fristEndeWochen k zugang 8
+/-- Ist die Mitteilung oder Begründung am Tag `tag` rechtzeitig? (§ 6 VAG; die Verlängerung nach Satz 2 ist nicht modelliert.) -/
+def empfehlungRechtzeitig (k : Fristkalender) (zugang tag : Tag) : Wertung :=
+  (empfehlungsfristEnde k zugang).rechtzeitig tag
 
-/-- Die AVG-Lesart verkürzt die Frist nie gegenüber der Rohfrist (sie kann sie verlängern, siehe `empfehlungsfrist_avg_verschiebt`). -/
-theorem empfehlungsfrist_avg_nie_frueher (k : Kalender) (zugang : Tag) :
-    empfehlungsfristEnde zugang ≤ empfehlungsfristEndeAvg k zugang := by
-  unfold empfehlungsfristEnde empfehlungsfristEndeAvg fristEndeWochen
-  exact verschiebe_nie_frueher k maxVerschiebung (zugang + 7 * 8)
+/-- Bis zum rechnerischen Ende ist die Mitteilung immer rechtzeitig. -/
+theorem empfehlung_bis_rechnerisch (k : Fristkalender) (zugang tag : Tag) (h : tag ≤ zugang + 7 * 8) :
+    empfehlungRechtzeitig k zugang tag = .ja := by
+  unfold empfehlungRechtzeitig empfehlungsfristEnde Ende.aus
+  split <;> simp [Ende.rechtzeitig, Wertung.ofBool, h]
 
-/-- Fällt der achtwöchige Endtag auf einen freien Tag des Kalenders, endet die Frist nach der AVG-Lesart später als die Rohfrist. -/
-theorem empfehlungsfrist_avg_verschiebt (k : Kalender) (zugang : Tag) (h : frei k (zugang + 7 * 8) = true) :
-    empfehlungsfristEnde zugang < empfehlungsfristEndeAvg k zugang := by
-  unfold empfehlungsfristEnde empfehlungsfristEndeAvg fristEndeWochen
-  have h14 : verschiebe k maxVerschiebung (zugang + 7 * 8) = verschiebe k 13 (zugang + 7 * 8 + 1) := by
-    show verschiebe k (13 + 1) (zugang + 7 * 8) = _
-    simp [verschiebe, h]
-  rw [h14]
-  exact Nat.lt_of_lt_of_le (Nat.lt_succ_self _) (verschiebe_nie_frueher k 13 (zugang + 7 * 8 + 1))
-
-/-- Ist der achtwöchige Endtag kein freier Tag, fallen beide Lesarten zusammen. -/
-theorem empfehlungsfrist_gleich_bei_werktag (k : Kalender) (zugang : Tag) (h : frei k (zugang + 7 * 8) = false) :
-    empfehlungsfristEndeAvg k zugang = empfehlungsfristEnde zugang := by
-  unfold empfehlungsfristEndeAvg empfehlungsfristEnde fristEndeWochen
-  unfold maxVerschiebung
-  simp [verschiebe, h]
-
-/-- Beispiel (Kalender 2026): Zugang am Dienstag, dem 13. Oktober 2026; acht Wochen später ist der 8. Dezember 2026 (Feiertag), die
-    Rohfrist endet am 8., die Frist mit § 33 Abs 2 AVG am Mittwoch, dem 9. Dezember 2026. Zugang am 14. Oktober (Mittwoch): beide
-    Lesarten enden am 9. Dezember. -/
+/-- Beispiel (Kalender 2026): Zugang am Dienstag, 13. Oktober 2026: Der 56. Tag ist der 8. Dezember (Feiertag). Am 8. rechtzeitig, am 9. offen
+    (ob das AVG die Frist verlängert), am 10. verspätet. Zugang am 14. Oktober: Ende am Mittwoch, 9. Dezember, kein freier Tag. -/
 theorem empfehlungsfrist_beispiel :
-    empfehlungsfristEnde (tagNr 2026 10 13) = tagNr 2026 12 8 ∧
-    empfehlungsfristEndeAvg kalender2026 (tagNr 2026 10 13) = tagNr 2026 12 9 ∧
-    empfehlungsfristEnde (tagNr 2026 10 14) = tagNr 2026 12 9 ∧
-    empfehlungsfristEndeAvg kalender2026 (tagNr 2026 10 14) = tagNr 2026 12 9 := by
+    empfehlungRechtzeitig kalender2026 (tagNr 2026 10 13) (tagNr 2026 12 8) = .ja ∧
+    empfehlungRechtzeitig kalender2026 (tagNr 2026 10 13) (tagNr 2026 12 9) = .offen ∧
+    empfehlungRechtzeitig kalender2026 (tagNr 2026 10 13) (tagNr 2026 12 10) = .nein ∧
+    empfehlungsfristEnde kalender2026 (tagNr 2026 10 14) = .am (tagNr 2026 12 9) := by
   decide
 
 end AustrianLawLean.VolksAG.Kollegium
