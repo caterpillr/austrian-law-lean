@@ -50,7 +50,9 @@ Nicht übernommen:
 ## Spannungen
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
-* § 21 Abs 2: ‚nach Ablauf von drei Jahren‘ kann auf die Erklärung oder auf das Ende bezogen werden; das Modell führt beide Lesarten.
+* § 21 Abs 2: ‚nach Ablauf von drei Jahren‘ kann auf die Erklärung oder auf das Ende bezogen werden; das Modell führt beide Lesarten. Lesart zur
+  Zählung: Der Beginn ist der erste Vertragstag; die drei Jahre enden mit Ablauf des Vortags des dritten Jahrestags, bei Beginn am 29. 2. mit
+  Ablauf des 28. 2. (vgl. § 902 Abs 2 ABGB).
 * § 21 Abs 1 und 2: ‚unter Einhaltung einer Frist von drei Monaten zum Ende‘ ist zurückberechnet; liegt der letzte Tag auf einem freien Tag, ist offen.
 
 ## Befunde
@@ -61,11 +63,11 @@ Nicht übernommen:
 * **Richtige Unterschrift (`Verwaltervertrag.loeschung_beispiele`).**
 * **Stillschweigend verlängert (`Verwaltervertrag.verlaengerung_beispiele`).**
 
-**Annahmen:** Das Ende der Abrechnungsperiode (§ 34 Abs 2) ist Eingabe; der letzte Zugang am Monatsende ist der Monatsletzte drei Monate davor. Mehr als dreijährig heißt mehr als 36 Monate.
+**Annahmen:** Der Vertragsbeginn ist der erste Vertragstag. Das Ende der Abrechnungsperiode (§ 34 Abs 2) ist Eingabe; der letzte Zugang am Monatsende ist der Monatsletzte drei Monate davor. Mehr als dreijährig heißt mehr als 36 Monate.
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 86 Mutanten, 79 gültig, 78 getötet, 1 überlebt, 7 ungültig. Der Überlebende vertauscht die Operanden von ‚und‘ (gleichwertig). Die Prüfung der Kündigungsfrist hat keinen gültigen Werkzeug-Mutanten, ein von Hand gesetzter Mutant bricht.
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 89 Mutanten, 80 gültig, 79 getötet, 1 überlebt, 9 ungültig. Der Überlebende vertauscht die Operanden von ‚und‘ (gleichwertig). Die Prüfung der Kündigungsfrist hat keinen gültigen Werkzeug-Mutanten, ein von Hand gesetzter Mutant bricht.
 
 ## Nicht modelliert
 
@@ -194,21 +196,44 @@ inductive Dreijahresbezug where
   | offen
   deriving DecidableEq, Repr
 
-/-- Beide Lesarten; fallen sie zusammen, steht das Ergebnis fest. -/
+/-- Der letzte Tag der drei Jahre, wenn `beginn` der erste Vertragstag ist (Lesart, vgl. § 902 Abs 2 ABGB): der Vortag des dritten Jahrestags; fehlt
+    der Tag im Zieljahr (29. 2.), dessen Monatsletzter. -/
+def letzterTagDerDreiJahre (beginn : Datum) : Datum :=
+  let j := Datum.plusJahre beginn 3
+  if j.tag = beginn.tag then Datum.vortag j else j
+
+/-- Beginn 1. 1. 2024: letzter Tag 31. 12. 2026; 15. 3.: 14. 3.; 29. 2. 2024 und 1. 3. 2024: 28. 2. 2027; 1. 3. 2025: 29. 2. 2028. -/
+theorem letzter_tag_der_drei_jahre_beispiele :
+    letzterTagDerDreiJahre ⟨2024, 1, 1⟩ = ⟨2026, 12, 31⟩ ∧ letzterTagDerDreiJahre ⟨2024, 3, 15⟩ = ⟨2027, 3, 14⟩ ∧
+    letzterTagDerDreiJahre ⟨2024, 2, 29⟩ = ⟨2027, 2, 28⟩ ∧ letzterTagDerDreiJahre ⟨2024, 3, 1⟩ = ⟨2027, 2, 28⟩ ∧
+    letzterTagDerDreiJahre ⟨2025, 3, 1⟩ = ⟨2028, 2, 29⟩ := by decide
+
+/-- Beide Lesarten; fallen sie zusammen, steht das Ergebnis fest. Die Erklärung muss nach dem letzten Tag der drei Jahre liegen, das Periodenende
+    darf auf ihn fallen. -/
 def dreiJahreUm (b : Dreijahresbezug) (beginn erklaerung periodenEnde : Datum) : Wertung :=
-  let e := Datum.lt (Datum.plusJahre beginn 3) erklaerung
-  let w := Datum.lt (Datum.plusJahre beginn 3) periodenEnde
+  let e := Datum.lt (letzterTagDerDreiJahre beginn) erklaerung
+  let w := Datum.le (letzterTagDerDreiJahre beginn) periodenEnde
   match b with
   | .erklaerung => Wertung.ofBool e
   | .wirkung => Wertung.ofBool w
   | .offen => if e && w then .ja else if !e && !w then .nein else .offen
 
-/-- Am Jahrestag sind die drei Jahre noch nicht um, am Tag danach schon (Erklärung wie Periodenende). -/
+/-- Beginn 1. 1. 2024: Zum 31. 12. 2026 kann gekündigt werden, zum 30. 12. 2026 nicht; erklärt werden kann ab 1. 1. 2027. Ebenso bei Beginn mitten
+    im Monat (15. 3. 2024) und am 29. 2. 2024. -/
 theorem drei_jahre_grenze :
-    dreiJahreUm .erklaerung ⟨2023, 1, 1⟩ ⟨2026, 1, 1⟩ ⟨2027, 12, 31⟩ = .nein ∧
-    dreiJahreUm .erklaerung ⟨2023, 1, 1⟩ ⟨2026, 1, 2⟩ ⟨2027, 12, 31⟩ = .ja ∧
-    dreiJahreUm .wirkung ⟨2023, 12, 31⟩ ⟨2026, 9, 1⟩ ⟨2026, 12, 31⟩ = .nein ∧
-    dreiJahreUm .wirkung ⟨2023, 12, 30⟩ ⟨2026, 9, 1⟩ ⟨2026, 12, 31⟩ = .ja := by decide +kernel
+    dreiJahreUm .wirkung ⟨2024, 1, 1⟩ ⟨2026, 9, 30⟩ ⟨2026, 12, 31⟩ = .ja ∧
+    dreiJahreUm .wirkung ⟨2024, 1, 1⟩ ⟨2026, 9, 30⟩ ⟨2026, 12, 30⟩ = .nein ∧
+    dreiJahreUm .erklaerung ⟨2024, 1, 1⟩ ⟨2026, 12, 31⟩ ⟨2027, 12, 31⟩ = .nein ∧
+    dreiJahreUm .erklaerung ⟨2024, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2027, 12, 31⟩ = .ja ∧
+    dreiJahreUm .wirkung ⟨2024, 3, 15⟩ ⟨2026, 9, 1⟩ ⟨2027, 3, 14⟩ = .ja ∧
+    dreiJahreUm .wirkung ⟨2024, 3, 15⟩ ⟨2026, 9, 1⟩ ⟨2027, 3, 13⟩ = .nein ∧
+    dreiJahreUm .wirkung ⟨2024, 2, 29⟩ ⟨2026, 9, 1⟩ ⟨2027, 2, 28⟩ = .ja ∧
+    dreiJahreUm .wirkung ⟨2024, 2, 29⟩ ⟨2026, 9, 1⟩ ⟨2027, 2, 27⟩ = .nein ∧
+    dreiJahreUm .erklaerung ⟨2024, 2, 29⟩ ⟨2027, 2, 28⟩ ⟨2027, 12, 31⟩ = .nein ∧
+    dreiJahreUm .erklaerung ⟨2024, 2, 29⟩ ⟨2027, 3, 1⟩ ⟨2027, 12, 31⟩ = .ja ∧
+    dreiJahreUm .offen ⟨2024, 1, 1⟩ ⟨2026, 9, 30⟩ ⟨2026, 12, 31⟩ = .offen ∧
+    dreiJahreUm .offen ⟨2024, 1, 1⟩ ⟨2026, 9, 30⟩ ⟨2026, 12, 30⟩ = .nein ∧
+    dreiJahreUm .offen ⟨2024, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2027, 12, 31⟩ = .ja := by decide +kernel
 
 /-- Ergebnis der ordentlichen Kündigung. -/
 inductive Kuendigung21 where
@@ -235,12 +260,15 @@ def ordentlicheKuendigung (k : Fristkalender) (b : Dreijahresbezug) (l : Laufzei
   | .bestimmt beginn dauer =>
     if 36 < dauer then aus (Wertung.und f (dreiJahreUm b beginn zugang periodenEnde)) else .nichtGeregelt
 
-/-- Unbefristet: nur die Frist; befristet auf 60 Monate seit 1. 1. 2024: Erklärung im Jahr 2026 zu früh für die Erklärungslesart, aber das
-    Periodenende 31. 12. 2026 liegt vor dem Jahrestag 1. 1. 2027; im Jahr 2027 wirksam; 36 Monate: nicht geregelt. -/
+/-- Unbefristet: nur die Frist. Befristet auf 60 Monate seit 1. 1. 2024, Erklärung am 30. 9. 2026: für die Erklärungslesart zu früh, für die
+    Wirkungslesart fällt das Periodenende 31. 12. 2026 auf den letzten Tag der drei Jahre (offen), der 30. 12. 2026 liegt davor. 36 Monate: nicht
+    geregelt. -/
 theorem kuendigung_beispiele :
     ordentlicheKuendigung kalender2026 .offen .unbestimmt ⟨2026, 9, 30⟩ ⟨2026, 12, 31⟩ = .wirksam ∧
     ordentlicheKuendigung kalender2026 .offen .unbestimmt ⟨2026, 10, 1⟩ ⟨2026, 12, 31⟩ = .nichtWirksam ∧
-    ordentlicheKuendigung kalender2026 .offen (.bestimmt ⟨2024, 1, 1⟩ 60) ⟨2026, 9, 30⟩ ⟨2026, 12, 31⟩ = .nichtWirksam ∧
+    ordentlicheKuendigung kalender2026 .offen (.bestimmt ⟨2024, 1, 1⟩ 60) ⟨2026, 9, 30⟩ ⟨2026, 12, 31⟩ = .offen ∧
+    ordentlicheKuendigung kalender2026 .wirkung (.bestimmt ⟨2024, 1, 1⟩ 60) ⟨2026, 9, 30⟩ ⟨2026, 12, 31⟩ = .wirksam ∧
+    ordentlicheKuendigung kalender2026 .offen (.bestimmt ⟨2024, 1, 1⟩ 60) ⟨2026, 9, 30⟩ ⟨2026, 12, 30⟩ = .nichtWirksam ∧
     ordentlicheKuendigung kalender2026 .offen (.bestimmt ⟨2023, 1, 1⟩ 60) ⟨2026, 9, 30⟩ ⟨2026, 12, 31⟩ = .wirksam ∧
     ordentlicheKuendigung kalender2026 .offen (.bestimmt ⟨2023, 12, 15⟩ 60) ⟨2026, 9, 30⟩ ⟨2026, 12, 31⟩ = .offen ∧
     ordentlicheKuendigung kalender2026 .erklaerung (.bestimmt ⟨2023, 12, 15⟩ 60) ⟨2026, 9, 30⟩ ⟨2026, 12, 31⟩ = .nichtWirksam ∧
