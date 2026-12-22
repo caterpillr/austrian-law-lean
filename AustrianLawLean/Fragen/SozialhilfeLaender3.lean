@@ -82,11 +82,14 @@ theorem frage_ktn_subsidiaer :
 open AustrianLawLean.KtnSHG.Lebensunterhalt in
 /-- **Frage:** Ich wohne mit einer erwachsenen Person und einem minderjährigen Kind zusammen, bei einem Richtsatz von 1 000 Euro. Wie
     hoch ist die Summe der Leistungen? Steigt sie, wenn eine dritte Erwachsene einzieht?
-    **Antwort:** Die Summe beträgt 1 610 Euro (zwei Erwachsene 1 400 Euro, das Kind 210 Euro). Mit einer dritten Erwachsenen (Annahme: alle drei sind leistungsberechtigt, Z 2 lit b) steigt
-    sie auf 2 060 Euro (drei Erwachsene 1 850 Euro, das Kind 210 Euro). Ja, sie steigt (§ 12 Abs 2 Z 2 K-SHG, Lesart der Z 2 lit b). -/
+    **Antwort:** Die Summe beträgt 1 610 Euro (zwei Erwachsene 1 400 Euro, das Kind 210 Euro). Mit einer dritten Erwachsenen (Annahme: alle drei sind leistungsberechtigt, Z 2 lit b) ergibt
+    § 12 Abs 2 zwar 2 060 Euro (drei Erwachsene 1 850 Euro, das Kind 210 Euro), die Geldleistungen der Volljährigen sind aber nach § 13 Abs 1 K-SHG (`LKT40018062`, Stand 22. Dezember 2026) je
+    Haushaltsgemeinschaft mit 175 v. H. (1 750 Euro) begrenzt; es bleiben 1 960 Euro (Annahmen: alles Geldleistungen, keine Ausnahme nach § 13 Abs 1 oder 2; die Deckelung rechnet das Modell
+    nur in dieser Frage, nicht in einer Definition). Ja, sie steigt auch nach der Kürzung (§ 12 Abs 2 Z 2 K-SHG, Lesart der Z 2 lit b). -/
 theorem frage_ktn_haushalt :
     summe 100000 (haushaltErwachsenPct 2 + minderjaehrigPct 1) = 161000 ∧
     summe 100000 (haushaltErwachsenPct 3 + minderjaehrigPct 1) = 206000 ∧
+    min (summe 100000 (haushaltErwachsenPct 3)) (summe 100000 175) + summe 100000 (minderjaehrigPct 1) = 196000 ∧
     summe 100000 (haushaltErwachsenPct 3) = 185000 ∧
     summe 100000 (haushaltErwachsenPct 3) > summe 100000 (haushaltErwachsenPct 2) := by
   decide
