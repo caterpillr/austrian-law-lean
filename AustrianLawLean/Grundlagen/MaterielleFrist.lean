@@ -15,12 +15,17 @@ Wochenende. Eine Rechnung über alle Tage der Jahre 2000 bis 2399 (Kalender des 
 ergeben; der Satz `verschiebung_hoechstens_vier_tage` prüft das Jahr 2026. Die ersten vier Tage nach einem Ende
 vor 2000 sind darum `offen`, danach ist die Frist abgelaufen (`nein`).
 
+**Hemmung und Unterbrechung (`inFristMitHemmung`):** OGH 8 Ob 129/08s (27. 1. 2009, `JJT_20090127_OGH0002_0080OB00129_08S0000_000`, zu § 1097 ABGB):
+Nach »nunmehr einhelliger Auffassung finden die für Verjährungsfristen geltenden Regelungen über die Hemmung und Unterbrechung im Hinblick
+auf den zumeist gleichen Gesetzeszweck grundsätzlich auch auf alle Präklusivfristen zumindest analog Anwendung«; ebenso
+RS0034507 für einzelne Ausschlussfristen. Ist eine Hemmung oder Unterbrechung behauptet, ist eine sonst abgelaufene Frist `offen`.
+
 **Annahme:** Auch vor 2000 gab es keine längere Folge freier Tage als nach dem heutigen Feiertagskalender.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Materielle Frist mit Kalenderdaten (§ 903 ABGB, Art 5 EuFrÜb); vor 2000 ist die Verschiebung höchstens vier Tage lang offen | `verschiebung_hoechstens_vier_tage`, `nach_verschiebung_abgelaufen`, `vor_2000_hoechstens_vier_tage_offen`
+-- Modultabelle: Materielle Frist mit Kalenderdaten (§ 903 ABGB, Art 5 EuFrÜb); vor 2000 ist die Verschiebung höchstens vier Tage lang offen | `verschiebung_hoechstens_vier_tage`, `nach_verschiebung_abgelaufen`, `vor_2000_hoechstens_vier_tage_offen`, `mit_hemmung_nie_abgelaufen`
 
 namespace AustrianLawLean.Grundlagen.MaterielleFrist
 
@@ -39,6 +44,22 @@ def inFrist (k : Fristkalender) (ende tag : Datum) : Wertung :=
   else if ende.jahr < 2000 then (if Datum.le tag (spaetestens ende) then .offen else .nein)
   else (Regel.zivilrecht.ende k ende.toTag).rechtzeitig tag.toTag
 
+/-- Wie `inFrist`, mit einer behaupteten Hemmung oder Unterbrechung (`hemmungBehauptet`; § 1497 ABGB gilt analog auch für
+    Präklusivfristen, siehe Kopf): Was sonst abgelaufen wäre (`nein`), ist dann `offen`. Ob sie vorliegt und wie lange sie
+    wirkt, rechnet das Modell nicht. -/
+def inFristMitHemmung (k : Fristkalender) (ende tag : Datum) (hemmungBehauptet : Bool) : Wertung :=
+  match inFrist k ende tag with
+  | .nein => if hemmungBehauptet then .offen else .nein
+  | w => w
+
+/-- Liegt `tag` in der Frist, wenn **nicht geklärt** ist, ob das Ende an einem freien Tag rückt? Bis zum rechnerischen Ende
+    `ja`, bis zum spätesten Ende der Verschiebung `offen`, danach `nein`. -/
+def inFristVerschiebungOffen (k : Fristkalender) (ende tag : Datum) : Wertung :=
+  if Datum.le tag ende then .ja
+  else match inFrist k ende tag with
+    | .nein => .nein
+    | _ => .offen
+
 /-- Bis zum rechnerischen Ende ist jede Handlung in der Frist, für jeden Kalender und jedes Jahr. -/
 theorem bis_zum_ende_in_frist (k : Fristkalender) (ende tag : Datum) (h : Datum.le tag ende = true) :
     inFrist k ende tag = .ja := by simp [inFrist, h]
@@ -55,6 +76,30 @@ theorem vor_2000_hoechstens_vier_tage_offen (k : Fristkalender) (ende tag : Datu
     (hr : Datum.lt ende tag = true) :
     inFrist k ende tag = if Datum.le tag (spaetestens ende) then .offen else .nein := by
   simp [inFrist, Datum.le_eq_false_of_lt _ _ hr, h2000]
+
+/-- Ohne behauptete Hemmung rechnet `inFristMitHemmung` wie `inFrist`. -/
+theorem ohne_hemmung (k : Fristkalender) (ende tag : Datum) : inFristMitHemmung k ende tag false = inFrist k ende tag := by
+  cases h : inFrist k ende tag <;> simp [inFristMitHemmung, h]
+
+/-- Ist eine Hemmung oder Unterbrechung behauptet, ist die Frist im Modell nie abgelaufen. -/
+theorem mit_hemmung_nie_abgelaufen (k : Fristkalender) (ende tag : Datum) : inFristMitHemmung k ende tag true ≠ .nein := by
+  cases h : inFrist k ende tag <;> simp [inFristMitHemmung, h]
+
+/-- Bis zum rechnerischen Ende ist jede Handlung in der Frist, auch wenn eine Hemmung behauptet ist. -/
+theorem bis_zum_ende_mit_hemmung (k : Fristkalender) (ende tag : Datum) (b : Bool) (h : Datum.le tag ende = true) :
+    inFristMitHemmung k ende tag b = .ja := by simp [inFristMitHemmung, bis_zum_ende_in_frist k ende tag h]
+
+/-- Beispiele: Ende am Sonntag, 9. Mai 2027. Am Montag `ja`, am Dienstag `nein`, mit behaupteter Hemmung `offen`; ist die
+    Verschiebung nicht geklärt, am Sonntag `ja`, am Montag `offen`, am Dienstag `nein`. -/
+theorem hemmung_und_offene_verschiebung :
+    inFristMitHemmung (argKalender .offen) ⟨2027, 5, 9⟩ ⟨2027, 5, 10⟩ false = .ja ∧
+    inFristMitHemmung (argKalender .offen) ⟨2027, 5, 9⟩ ⟨2027, 5, 10⟩ true = .ja ∧
+    inFristMitHemmung (argKalender .offen) ⟨2027, 5, 9⟩ ⟨2027, 5, 11⟩ false = .nein ∧
+    inFristMitHemmung (argKalender .offen) ⟨2027, 5, 9⟩ ⟨2027, 5, 11⟩ true = .offen ∧
+    inFristVerschiebungOffen (argKalender .offen) ⟨2027, 5, 9⟩ ⟨2027, 5, 9⟩ = .ja ∧
+    inFristVerschiebungOffen (argKalender .offen) ⟨2027, 5, 9⟩ ⟨2027, 5, 10⟩ = .offen ∧
+    inFristVerschiebungOffen (argKalender .offen) ⟨2027, 5, 9⟩ ⟨2027, 5, 11⟩ = .nein := by
+  decide +kernel
 
 /-- Im Jahr 2026 verschiebt sich kein Ende um mehr als vier Tage; vom Karfreitag, 3. April, sind es genau vier. -/
 theorem verschiebung_hoechstens_vier_tage :

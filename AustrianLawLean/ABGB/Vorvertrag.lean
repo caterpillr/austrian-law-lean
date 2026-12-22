@@ -1,5 +1,4 @@
-import AustrianLawLean.Grundlagen.Wertung
-import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.MaterielleFrist
 
 /-!
 # Vorvertrag und Verzicht auf Einwendungen (§§ 936, 937 ABGB)
@@ -17,6 +16,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abfragen am 14. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §936"` (337 Treffer, die ersten zehn mit Text gelesen; sie betreffen fast alle die Umstandsklausel bei Unterhaltsvergleichen und sind nicht modelliert), dazu `ris.py judikatur "ABGB §936" --suchworte Vorvertrag` (55 Treffer, die ersten zwanzig mit Text gelesen), `"ABGB §937"` (6 Treffer, alle gelesen). Nicht abgefragt: die übrigen Treffer zu § 936, VwGH und VfGH.
 * **§ 936, OGH RS0019160** (`ECLI:AT:OGH0002:1975:RS0019160`, 6 Entscheidungen, zuletzt 2016): »Vorvertrag ist die Verabredung, künftig einen Vertrag mit bestimmten Zeitpunkt schließen zu wollen.« **RS0018034** (`ECLI:AT:OGH0002:1957:RS0018034`, 7 Entscheidungen, zuletzt 2019): Ein Vorvertrag müsse so bestimmt sein, dass er jederzeit als Hauptvertrag verbindlich wäre; er müsse alle wesentlichen Vertragsbestimmungen des Hauptvertrages schon enthalten. **RS0019096** (`ECLI:AT:OGH0002:1976:RS0019096`, 2 Entscheidungen, zuletzt 2014): ebenso, der Vorvertrag müsse so bestimmt sein, dass er auch als Hauptvertrag verbindlich wäre. Das Modell führt die Bestimmtheit der Zeit und der wesentlichen Stücke als Wertungen (`zeitBestimmt`, `stueckeBestimmt`).
 * **§ 936, OGH RS0018780** (`ECLI:AT:OGH0002:1957:RS0018780`, 9 Entscheidungen, zuletzt 2025): »Auf die Vollziehung eines Vorvertrages muß längstens in einem Jahr nach dem bedungenen Zeitpunkt gedrungen werden, widrigenfalls das Recht erloschen ist.« Das gibt den Wortlaut des Satzes 2 wieder.
+* **§ 936, OGH 3 Ob 17/19z** (26. 4. 2019, `JJT_20190426_OGH0002_0030OB00017_19Z0000_000`, Abfrage 22. 12. 2026): Gedrungen werden müsse »durch eine – hier nicht behauptete – Klage auf Abschluss des Hauptvertrags (6 Ob 591/76 = SZ 49/160 = RS0018780 [T1]«, eine Aufforderung genügt also nicht. »Die Jahresfrist beginnt mit dem für den Abschluss des Hauptvertrags in Aussicht genommenen Zeitpunkt zu laufen (RS0018812)«. Der Wortlaut („gedrungen“) lässt das offen; das Modell nimmt den Tag der Klage (`gedrungenAm`). Nach **RS0018817** ist das Jahr eine Präklusivfrist.
 * **§ 936, OGH RS0019079** (`ECLI:AT:OGH0002:1969:RS0019079`, 13 Entscheidungen, zuletzt 2019): Bei Vorliegen eines Vorvertrages könne nur der Abschluss des Hauptvertrages und nicht unmittelbar Erfüllung begehrt werden. **RS0017974** (`ECLI:AT:OGH0002:1994:RS0017974`, 10 Entscheidungen, zuletzt 2019) und **RS0031487** (`ECLI:AT:OGH0002:1990:RS0031487`, 10 Entscheidungen, zuletzt 2019): Liegt eine Einigung über Ware und Preis vor, sei bei Konsensualverträgen im Zweifel kein Vorvertrag anzunehmen. **RS0017217** (`ECLI:AT:OGH0002:1954:RS0017217`): mündliche Einigung über Kaufgegenstand und Preis begründe schon einen perfekten Kaufvertrag, nicht erst einen Vorvertrag. Die drei Sätze betreffen die Einordnung und die Rechtsfolge und sind nicht modelliert.
 * **§ 936, OGH RS0019195** (`ECLI:AT:OGH0002:1949:RS0019195`, 16 Entscheidungen, zuletzt 2023): Für einen Optionsvertrag gelte ebenso wie für einen Vorvertrag die clausula rebus sic stantibus. **RS0016413** (`ECLI:AT:OGH0002:1991:RS0016413`, 5 Entscheidungen, zuletzt 2022): Die Bindung an die bloß faktische Vertrauenslage könne nicht stärker sein als die Bindung an einen Vorvertrag; der Vertragsabschluss könne daher auch bei Wegfall einer bloß bei einer Partei bestehenden Zweckvorstellung im Sinn des § 936 sanktionslos verweigert werden. Das entspricht dem Teil des Satzes 1 über die veränderten Umstände (`umstaende936`); die Reichweite im Einzelnen ist nicht modelliert.
 * **§ 936, OGH RS0019140** (`ECLI:AT:OGH0002:1968:RS0019140`, 25 Entscheidungen, zuletzt 2024) und **RS0115633** (`ECLI:AT:OGH0002:2001:RS0115633`): Abgrenzung des Vorvertrags von der Option. **RS0017717** (`ECLI:AT:OGH0002:1968:RS0017717`, 3 Entscheidungen, zuletzt 2016): »Reugeld kann auch bei einem Vorvertrag bedungen werden.« Nicht modelliert.
@@ -36,17 +36,16 @@ Abfragen am 14. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §936"` (337 T
 **Modell:** Der Wortlaut nennt nur Einwendungen gegen die Gültigkeit eines Vertrages; die Rechtsprechung wendet § 937 auch auf den unbestimmten Verzicht auf die Einwendungen des Bürgen und auf den Verzicht auf ein Recht an. Beide Lesarten sind als `LesartVerzicht937` geführt; sie weichen nur bei diesen beiden Gegenständen ab (`lesarten_verzicht_weichen_nur_ab`, `verzicht_beispiele`). Ob die Rechtssätze über die beiden genannten Gegenstände hinaus reichen, sagen sie nicht.
 
 **Wortlautfragen ohne Rechtssatz** (nicht als Spannung geführt):
-* § 936 Satz 2 sagt, auf die Vollziehung müsse „gedrungen“ werden. Was als Dringen gilt (Klage oder auch eine außergerichtliche Aufforderung), sagen die gelesenen Rechtssätze nicht. Das Modell nimmt den Tag des Dringens als Eingabe (Parameter gedrungenAm).
 * § 936 Satz 2 nennt die Frist „in einem Jahre nach dem bedungenen Zeitpuncte“. Das Modell lässt sie am gleichnamigen Tag des folgenden Jahres enden (`plusJahre`, Annahme 4) und rechnet das Dringen am letzten Tag noch als rechtzeitig.
 * § 936 Satz 1 verlangt, dass „sowohl die Zeit der Abschließung, als die wesentlichen Stücke“ bestimmt sind. RS0018034 geht weiter (alle wesentlichen Bestimmungen des Hauptvertrags); das Modell hält beides als Bestimmtheit der wesentlichen Stücke.
 
 ## Befunde
 
 * **§ 936 Satz 1: Die Verabredung eines künftigen Vertrages ist nur verbindlich, wenn Zeit der Abschließung und wesentliche Stücke bestimmt sind und die Umstände inzwischen nicht so verändert wurden, dass der Zweck vereitelt oder das Zutrauen verloren wird (`verbindlich_gdw`, `unbestimmt_nicht_verbindlich`, `umstaende_veraendert_nicht_verbindlich`, `verbindlich_beispiele`).**
-* **§ 936 Satz 2: Auf die Vollziehung muss längstens in einem Jahr nach dem bedungenen Zeitpunkt gedrungen werden, sonst ist das Recht erloschen (`dringen_am_letzten_tag`, `dringen_zu_spaet`, `ohne_dringen_nach_frist`, `ohne_dringen_in_frist`, `frist_beispiele`).**
+* **§ 936 Satz 2: Auf die Vollziehung muss längstens in einem Jahr nach dem bedungenen Zeitpunkt gedrungen werden, sonst ist das Recht erloschen (`dringen_am_letzten_tag`, `dringen_zu_spaet`, `ohne_dringen_nach_frist`, `ohne_dringen_in_frist`, `frist_beispiele`, `frist_freie_tage`).**
 * **§ 937: Allgemeine, unbestimmte Verzichtleistungen auf Einwendungen gegen die Gültigkeit eines Vertrages sind ohne Wirkung; ein bestimmter Verzicht nicht (`allgemeiner_verzicht_wirkungslos`, `bestimmter_verzicht_nicht_erfasst`, `lesarten_verzicht_weichen_nur_ab`, `verzicht_beispiele`).**
 
-**Annahmen:** (1) Ob die Zeit der Abschließung und die wesentlichen Stücke bestimmt sind, ob der Zweck vereitelt oder das Zutrauen verloren wurde, ob der Verzicht allgemein und unbestimmt ist, sind Wertungen (`ja`, `nein`, `offen`). (2) Der bedungene Zeitpunkt, der Tag des Dringens und der Stichtag sind gültige Kalendertage und Eingaben. (3) Der Gegenstand des Verzichts (Einwendung gegen die Gültigkeit, Einwendung des Bürgen, Recht) ist eine Eingabe. (4) Die Jahresfrist endet am gleichnamigen Tag des Folgejahres (bei fehlendem Tag am Monatsletzten); der Fristablauf an einem Samstag, Sonntag oder Feiertag ist nicht modelliert (siehe `Grundlagen.Fristende`). (5) `nichtErfasst` heißt nur: Die Vorschrift trifft keine Aussage.
+**Annahmen:** (1) Ob die Zeit der Abschließung und die wesentlichen Stücke bestimmt sind, ob der Zweck vereitelt oder das Zutrauen verloren wurde, ob der Verzicht allgemein und unbestimmt ist, sind Wertungen (`ja`, `nein`, `offen`). (2) Der bedungene Zeitpunkt, der Tag des Dringens und der Stichtag sind gültige Kalendertage und Eingaben. (3) Der Gegenstand des Verzichts (Einwendung gegen die Gültigkeit, Einwendung des Bürgen, Recht) ist eine Eingabe. (4) Die Jahresfrist endet am gleichnamigen Tag des Folgejahres (bei fehlendem Tag am Monatsletzten); fällt es auf einen Samstag, Sonntag oder Feiertag, genügt nach § 903 Satz 3 ABGB und Art 5 EuFrÜb der nächste Werktag, am Karfreitag ist das offen (`Grundlagen.MaterielleFrist`; eine Entscheidung gerade zu § 936 fand sich nicht, Suche 22. 12. 2026, Justiz, Volltext). Ob eine Hemmung oder Unterbrechung vorliegt, ist eine Behauptung der Eingabe; sie macht das Ergebnis nach der Frist `offen` (8 Ob 129/08s, siehe `Grundlagen.MaterielleFrist`). (5) `nichtErfasst` heißt nur: Die Vorschrift trifft keine Aussage.
 
 ## Nicht modelliert
 
@@ -62,6 +61,8 @@ namespace AustrianLawLean.ABGB.Vorvertrag
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender Regel argKalender)
+open AustrianLawLean.Grundlagen.MaterielleFrist (inFrist inFristMitHemmung bis_zum_ende_mit_hemmung ohne_hemmung)
 
 /-! ## Verbindlichkeit (§ 936 Satz 1) -/
 
@@ -100,42 +101,66 @@ inductive Recht where
   | gewahrt
   /-- Die Frist läuft noch. -/
   | frist
+  /-- Ob die Frist gewahrt ist oder noch läuft, ist nicht geklärt (Ende am Karfreitag, behauptete Hemmung oder Unterbrechung). -/
+  | offen
   /-- Das Recht ist erloschen. -/
   | erloschen
   deriving DecidableEq, Repr
 
-/-- § 936 Satz 2: Auf die Vollziehung muss längstens in einem Jahr nach dem bedungenen Zeitpunkt gedrungen werden; sonst ist das Recht erloschen. `gedrungenAm`: der Tag des Dringens, falls vorhanden; `stichtag`: der Tag der Betrachtung. Der Fristablauftag gehört noch zur Frist. -/
-def recht936 (bedungen stichtag : Datum) (gedrungenAm : Option Datum) : Recht :=
+/-- § 936 Satz 2: Auf die Vollziehung muss längstens in einem Jahr nach dem bedungenen Zeitpunkt gedrungen werden; sonst ist das Recht erloschen. `gedrungenAm`: der Tag, an dem die Klage auf Abschluss des Hauptvertrags bei Gericht einlangte (3 Ob 17/19z), falls vorhanden; `stichtag`: der Tag der Betrachtung. Der Fristablauftag gehört noch zur Frist; ist er ein Samstag, Sonntag oder Feiertag, genügt der nächste Werktag, am Karfreitag ist das `offen` (Annahme 4). `hemmungBehauptet`: Ist eine Hemmung oder Unterbrechung behauptet, ist nach der Frist `offen`, was sonst erloschen wäre. -/
+def recht936 (k : Fristkalender) (bedungen stichtag : Datum) (gedrungenAm : Option Datum) (hemmungBehauptet : Bool) : Recht :=
   let ende := Datum.plusJahre bedungen 1
   match gedrungenAm with
-  | some g => if Datum.le g ende then .gewahrt else .erloschen
-  | none => if Datum.le stichtag ende then .frist else .erloschen
+  | some g =>
+    match inFristMitHemmung k ende g hemmungBehauptet with
+    | .ja => .gewahrt
+    | .offen => .offen
+    | .nein => .erloschen
+  | none =>
+    match inFristMitHemmung k ende stichtag hemmungBehauptet with
+    | .ja => .frist
+    | .offen => .offen
+    | .nein => .erloschen
 
 /-- **Befund (§ 936 Satz 2):** Wird am letzten Tag der Jahresfrist gedrungen, ist das Recht gewahrt. -/
-theorem dringen_am_letzten_tag (b s : Datum) : recht936 b s (some (Datum.plusJahre b 1)) = .gewahrt := by
-  have h : Datum.le (Datum.plusJahre b 1) (Datum.plusJahre b 1) = true := by
-    simp [Datum.le]
-  simp [recht936, h]
+theorem dringen_am_letzten_tag (k : Fristkalender) (b s : Datum) (h : Bool) :
+    recht936 k b s (some (Datum.plusJahre b 1)) h = .gewahrt := by
+  simp [recht936, bis_zum_ende_mit_hemmung k (Datum.plusJahre b 1) (Datum.plusJahre b 1) h (by simp [Datum.le])]
 
-/-- **Befund (§ 936 Satz 2):** Wird erst nach dem letzten Tag gedrungen, ist das Recht erloschen. -/
-theorem dringen_zu_spaet (b s g : Datum) (h : Datum.lt (Datum.plusJahre b 1) g = true) : recht936 b s (some g) = .erloschen := by
-  have h' : Datum.le g (Datum.plusJahre b 1) = false := Datum.le_eq_false_of_lt g _ h
-  simp [recht936, h']
+/-- **Befund (§ 936 Satz 2):** Wird erst nach der Frist gedrungen (auch nach dem nächsten Werktag, wenn das Ende auf einen freien Tag fiel), ist das Recht erloschen. -/
+theorem dringen_zu_spaet (k : Fristkalender) (b s g : Datum) (h : inFrist k (Datum.plusJahre b 1) g = .nein) :
+    recht936 k b s (some g) false = .erloschen := by
+  simp [recht936, ohne_hemmung, h]
 
 /-- **Befund (§ 936 Satz 2):** Ohne Dringen ist das Recht nach Ablauf der Jahresfrist erloschen. -/
-theorem ohne_dringen_nach_frist (b s : Datum) (h : Datum.lt (Datum.plusJahre b 1) s = true) : recht936 b s none = .erloschen := by
-  have h' : Datum.le s (Datum.plusJahre b 1) = false := Datum.le_eq_false_of_lt s _ h
-  simp [recht936, h']
+theorem ohne_dringen_nach_frist (k : Fristkalender) (b s : Datum) (h : inFrist k (Datum.plusJahre b 1) s = .nein) :
+    recht936 k b s none false = .erloschen := by
+  simp [recht936, ohne_hemmung, h]
 
 /-- **Befund (§ 936 Satz 2):** Ohne Dringen läuft die Frist bis zum letzten Tag noch. -/
-theorem ohne_dringen_in_frist (b s : Datum) (h : Datum.le s (Datum.plusJahre b 1) = true) : recht936 b s none = .frist := by
-  simp [recht936, h]
+theorem ohne_dringen_in_frist (k : Fristkalender) (b s : Datum) (m : Bool) (h : Datum.le s (Datum.plusJahre b 1) = true) :
+    recht936 k b s none m = .frist := by
+  simp [recht936, bis_zum_ende_mit_hemmung k _ _ m h]
 
-/-- Beispiele (Grenzen): bedungener Zeitpunkt 15. 3. 2027: Dringen am 15. 3. 2028 gewahrt, am 16. 3. 2028 erloschen; ohne Dringen am 15. 3. 2028 noch Frist, am 16. 3. 2028 erloschen; bedungen 29. 2. 2028: Ende 28. 2. 2029 (Annahme 4). -/
+/-- Beispiele (Grenzen): bedungener Zeitpunkt 15. 3. 2027, Ende am Mittwoch: Klage am 15. 3. 2028 gewahrt, am 16. 3. 2028 erloschen, mit behaupteter Hemmung offen; ohne Klage am 15. 3. 2028 noch Frist, am 16. 3. 2028 erloschen; bedungen 29. 2. 2028: Ende 28. 2. 2029 (Annahme 4). -/
 theorem frist_beispiele :
-    recht936 ⟨2027, 3, 15⟩ ⟨2028, 1, 1⟩ (some ⟨2028, 3, 15⟩) = .gewahrt ∧ recht936 ⟨2027, 3, 15⟩ ⟨2028, 1, 1⟩ (some ⟨2028, 3, 16⟩) = .erloschen ∧
-    recht936 ⟨2027, 3, 15⟩ ⟨2028, 3, 15⟩ none = .frist ∧ recht936 ⟨2027, 3, 15⟩ ⟨2028, 3, 16⟩ none = .erloschen ∧
-    recht936 ⟨2028, 2, 29⟩ ⟨2029, 2, 28⟩ none = .frist ∧ recht936 ⟨2028, 2, 29⟩ ⟨2029, 3, 1⟩ none = .erloschen := by
+    recht936 (argKalender .offen) ⟨2027, 3, 15⟩ ⟨2028, 1, 1⟩ (some ⟨2028, 3, 15⟩) false = .gewahrt ∧
+    recht936 (argKalender .offen) ⟨2027, 3, 15⟩ ⟨2028, 1, 1⟩ (some ⟨2028, 3, 16⟩) false = .erloschen ∧
+    recht936 (argKalender .offen) ⟨2027, 3, 15⟩ ⟨2028, 1, 1⟩ (some ⟨2028, 3, 16⟩) true = .offen ∧
+    recht936 (argKalender .offen) ⟨2027, 3, 15⟩ ⟨2028, 3, 15⟩ none false = .frist ∧
+    recht936 (argKalender .offen) ⟨2027, 3, 15⟩ ⟨2028, 3, 16⟩ none false = .erloschen ∧
+    recht936 (argKalender .offen) ⟨2028, 2, 29⟩ ⟨2029, 2, 28⟩ none false = .frist ∧
+    recht936 (argKalender .offen) ⟨2028, 2, 29⟩ ⟨2029, 3, 1⟩ none false = .erloschen := by
+  decide +kernel
+
+/-- Beispiele (freier Endtag): bedungen 18. 3. 2027, Ende am Samstag, 18. 3. 2028: Klage am Montag, 20. 3., gewahrt, am 21. erloschen; ohne Klage läuft die Frist am Montag noch. Bedungen 14. 4. 2027, Ende am Karfreitag, 14. 4. 2028: am Dienstag nach Ostern offen (mit und ohne Klage), am Mittwoch erloschen. -/
+theorem frist_freie_tage :
+    recht936 (argKalender .offen) ⟨2027, 3, 18⟩ ⟨2028, 6, 1⟩ (some ⟨2028, 3, 20⟩) false = .gewahrt ∧
+    recht936 (argKalender .offen) ⟨2027, 3, 18⟩ ⟨2028, 6, 1⟩ (some ⟨2028, 3, 21⟩) false = .erloschen ∧
+    recht936 (argKalender .offen) ⟨2027, 3, 18⟩ ⟨2028, 3, 20⟩ none false = .frist ∧
+    recht936 (argKalender .offen) ⟨2027, 4, 14⟩ ⟨2028, 6, 1⟩ (some ⟨2028, 4, 18⟩) false = .offen ∧
+    recht936 (argKalender .offen) ⟨2027, 4, 14⟩ ⟨2028, 4, 18⟩ none false = .offen ∧
+    recht936 (argKalender .offen) ⟨2027, 4, 14⟩ ⟨2028, 4, 19⟩ none false = .erloschen := by
   decide +kernel
 
 /-! ## Verzicht auf Einwendungen (§ 937) -/

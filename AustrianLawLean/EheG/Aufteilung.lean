@@ -275,9 +275,7 @@ def jahresEnde95 (rechtskraft : Datum) : Datum := rechtskraft.plusJahre 1
     Vergleichsverhandlungen, OGH 1 Ob 536/92)? Dann ist nach dem Ende `offen`, was sonst `nein` wäre; die Dauer rechnet das
     Modell nicht. -/
 def inJahresfrist95 (k : Fristkalender) (rechtskraft tag : Datum) (hemmungBehauptet : Bool) : Wertung :=
-  match Grundlagen.MaterielleFrist.inFrist k (jahresEnde95 rechtskraft) tag with
-  | .nein => if hemmungBehauptet then .offen else .nein
-  | w => w
+  Grundlagen.MaterielleFrist.inFristMitHemmung k (jahresEnde95 rechtskraft) tag hemmungBehauptet
 
 /-- **§ 95 EheG:** Bleibt der Anspruch bestehen? Nur, wenn er binnen einem Jahr nach Eintritt der Rechtskraft durch Vertrag oder
     Vergleich anerkannt oder gerichtlich geltend gemacht wird (`inJahresfrist95`). `tag`: der Tag der Anerkennung oder der Tag,
@@ -293,18 +291,18 @@ theorem aufteilung_nach_einem_jahr_erloschen (k : Fristkalender) (r t : Datum) (
     (h2000 : 2000 ≤ (jahresEnde95 r).jahr) (hr : Datum.lt (jahresEnde95 r) t = true)
     (hs : (Regel.zivilrecht.ende k (jahresEnde95 r).toTag).spaet < t.toTag) :
     anspruchBleibt k r t b false = .nein := by
-  cases b <;> simp [anspruchBleibt, inJahresfrist95, Grundlagen.MaterielleFrist.nach_verschiebung_abgelaufen k _ t h2000 hr hs]
+  cases b <;> simp [anspruchBleibt, inJahresfrist95, Grundlagen.MaterielleFrist.inFristMitHemmung, Grundlagen.MaterielleFrist.nach_verschiebung_abgelaufen k _ t h2000 hr hs]
 
 /-- Befund (§ 1497 ABGB analog, OGH RS0034613): Ist eine Hemmung oder Unterbrechung behauptet, sagt das Modell bei einem
     anerkannten oder geltend gemachten Anspruch nie, er sei erloschen, für jeden Kalender und jeden Tag. -/
 theorem hemmung_behauptet_nie_erloschen (k : Fristkalender) (r t : Datum) : anspruchBleibt k r t true true ≠ .nein := by
-  cases h : Grundlagen.MaterielleFrist.inFrist k (jahresEnde95 r) t <;> simp [anspruchBleibt, inJahresfrist95, h]
+  cases h : Grundlagen.MaterielleFrist.inFrist k (jahresEnde95 r) t <;> simp [anspruchBleibt, inJahresfrist95, Grundlagen.MaterielleFrist.inFristMitHemmung, h]
 
 /-- Befund: Bis zum rechnerischen Ende wahrt jede Anerkennung oder Geltendmachung den Anspruch, für jeden Kalender und jedes
     Jahr. -/
 theorem bis_zum_jahrestag_gewahrt (k : Fristkalender) (r t : Datum) (b : Bool) (h : Datum.le t (jahresEnde95 r) = true) :
     anspruchBleibt k r t true b = .ja := by
-  simp [anspruchBleibt, inJahresfrist95, Grundlagen.MaterielleFrist.bis_zum_ende_in_frist k _ t h]
+  simp [anspruchBleibt, inJahresfrist95, Grundlagen.MaterielleFrist.inFristMitHemmung, Grundlagen.MaterielleFrist.bis_zum_ende_in_frist k _ t h]
 
 /-- **Ende an einem Sonntag, der Fall aus OGH 2 Ob 636/90 auf andere Jahre übertragen:** Gerechnet sind die Rechtskraft am
     22. Jänner 2016 und das Ende am Sonntag, 22. Jänner 2017, nicht die Daten der Entscheidung. Dort trat die Rechtskraft am

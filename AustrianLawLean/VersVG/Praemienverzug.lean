@@ -1,4 +1,5 @@
 import AustrianLawLean.AVG.Fristen
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Prämienverzug: Erst- und Folgeprämie (§§ 38, 39 VersVG)
@@ -71,7 +72,7 @@ Abfrage `ris.py judikatur "VersVG §39" --gericht Justiz` (75 Treffer, die erste
   die Entscheidungen seit 2 Ob 15/65 und auch 4 Ob 546/92 als ‚gegenteilig‘, und RS0017550 wendet § 903 letzter Satz auch auf Verjährungsfristen an
   (`Grundlagen.Fristende`). Eine Entscheidung, die das ausdrücklich für § 38 VersVG sagt, fand sich nicht; dass das Fristende der Dreimonatsfrist auf den **nächsten** Werktag rückt, ist eine Folgerung (Analogie zu den
   Verjährungsfristen des ABGB), keine entschiedene Frage. Das Modell
-  rechnet das Ende ohne diese Anpassung (`plusMonate faelligkeit 3`), siehe „Nicht modelliert“.
+  folgt dieser Folgerung (`ruecktrittFiktion`); am Karfreitag ist das Ende `offen`.
 * **RS0038785** (OGH, 3 Ob 503/58 vom 12. März 1959, SZ 32/35; zu § 38 Abs 1): »Fordert der Versicherer
   nach Ablauf der im § 38 Abs 1 VersVG vorgesehenen Frist die Prämie gerichtlich oder außergerichtlich
   und nimmt er die Zahlung des Versicherungsnehmers an, so kann er sich unbeschadet einer allfälligen
@@ -112,6 +113,8 @@ Abfrage `ris.py judikatur "VersVG §39" --gericht Justiz` (75 Treffer, die erste
   der Rechtsfolgen löst weder Leistungsfreiheit noch Kündigung aus (`folge_unwirksame_frist_folgenlos`).
 * **Rechtzeitig gezahlt, nichts passiert:** Wer die Prämie vor dem Versicherungsfall zahlt, bleibt
   gedeckt (`erst_gezahlt_deckung`, `folge_gezahlt_deckung`).
+* **Rücktrittsfiktion:** Endet die Dreimonatsfrist für die Klage an einem Samstag, Sonntag oder Feiertag, genügt die Klage am
+  nächsten Werktag (`fiktion_freie_tage`, Folgerung); eine rechtzeitig gezahlte Prämie löst sie nie aus (`fiktion_nicht_bei_gezahlter_praemie`).
 * **Nachholen rettet nur, wenn der Versicherungsfall noch nicht eingetreten ist**
   (`nachholen_nach_versicherungsfall_wirkungslos`).
 
@@ -140,8 +143,8 @@ Monatsfristen rechnen wie `AVG.Fristen.plusMonate`.
   Rücktrittsrecht am Tag nach Fristablauf verlangt (Modellannahme, nicht Wortlaut).
 * Das Versicherungsverhältnis nach Kündigung im Einzelnen, Teilzahlungen, Mahnspesen, Zahlungsort und
   Zahlungsart, Prämienzahlung durch Dritte, Sonderregeln für die Lebensversicherung.
-* Die Anpassung des Fristendes der Dreimonatsfrist an Sonn- und Feiertage: Als Folgerung (keine Entscheidung zu § 38 VersVG) rückt das Ende auf den nächsten Werktag
-  (RS0017550 zu Verjährungsfristen, Art 5 EuFrÜb, `Grundlagen.Fristende`; die ältere Linie RS0017546, die § 38 Abs 1 VersVG betraf, führt das RIS als ‚gegenteilig‘ überholt).
+* Hemmung und Unterbrechung der Dreimonatsfrist: Nach RS0080566 liegt in der unterlassenen Klage eine stillschweigende Rücktrittserklärung; ob die Regeln über
+  Verjährungs- und Präklusivfristen (8 Ob 129/08s, `Grundlagen.MaterielleFrist`) darauf passen, ist nicht geprüft. `ruecktrittFiktion` unterstellt, dass keine behauptet ist.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -151,6 +154,8 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.VersVG.Praemienverzug
 
 open AVG.Fristen
+open Grundlagen.Wertung (Wertung)
+open Grundlagen.Fristende (Fristkalender Regel argKalender ende_frueh_nie_frueher ende_frueh_le_spaet)
 
 /-! ## Erst- oder einmalige Prämie (§ 38) -/
 
@@ -188,14 +193,21 @@ def ruecktrittsrecht (e : Erstpraemie) (heute : Tag) : Bool :=
     Abs 1 Satz 1 mit dem Hinweis nach Abs 3 muss dann bestanden haben (`ruecktrittsrecht`, also Frist
     nach Abs 1 abgelaufen und Prämie noch offen). Eine vor Ablauf der drei Monate gezahlte Prämie
     löst die Fiktion daher nicht aus. Das Verschulden des Versicherungsnehmers (Abs 1 Satz 1) ist wie
-    dort nicht modelliert. -/
-def ruecktrittFiktion (e : Erstpraemie) (faelligkeit : Datum) (klage : Option Tag) (heute : Tag) :
-    Bool :=
-  let ende := (plusMonate faelligkeit 3).toTag
+    dort nicht modelliert. `ende` ist der letzte Tag der drei Monate. -/
+def fiktionBeiEnde (e : Erstpraemie) (ende : Tag) (klage : Option Tag) (heute : Tag) : Bool :=
   ruecktrittsrecht e (ende + 1) &&
     (match klage with
      | none => decide (ende < heute)
      | some k => decide (ende < k))
+
+/-- **§ 38 Abs 1 Satz 2 VersVG mit §§ 902, 903 ABGB:** Gilt es als Rücktritt, dass die Prämie nicht binnen dreier Monate ab dem
+    Fälligkeitstag eingeklagt wurde (`fiktionBeiEnde`)? Fällt das Ende der drei Monate auf einen Samstag, Sonntag oder Feiertag,
+    genügt die Klage am nächsten Werktag. Das ist eine Folgerung aus RS0017550 (Verjährungsfristen); die ältere Entscheidung zu
+    § 38 selbst (RS0017546) ist überholt. Ist das Ende nicht geklärt (Karfreitag) und kommt es darauf an, ist die Antwort `offen`. -/
+def ruecktrittFiktion (k : Fristkalender) (e : Erstpraemie) (faelligkeit : Datum) (klage : Option Tag) (heute : Tag) : Wertung :=
+  let ende := Regel.zivilrecht.ende k (plusMonate faelligkeit 3).toTag
+  let frueh := fiktionBeiEnde e ende.frueh klage heute
+  if frueh = fiktionBeiEnde e ende.spaet klage heute then .ofBool frueh else .offen
 
 /-- § 38 Abs 2 mit Abs 3: Der Versicherer ist leistungsfrei, wenn der Versicherungsfall am Tag `vf`
     nach Ablauf der Frist eintritt, die Prämie dann noch nicht gezahlt ist, der Hinweis erteilt wurde
@@ -276,13 +288,13 @@ example :
     am 2. April 2026 zu spät. -/
 example :
     let e : Erstpraemie := { abschluss := 0, aufforderung := 0, hingewiesen := true }
-    ruecktrittFiktion e ⟨2026, 1, 1⟩ (some (tagNr 2026 4 1)) 0 = false ∧
-    ruecktrittFiktion e ⟨2026, 1, 1⟩ (some (tagNr 2026 4 2)) 0 = true ∧
-    ruecktrittFiktion e ⟨2026, 1, 1⟩ none (tagNr 2026 6 1) = true ∧
+    ruecktrittFiktion (argKalender .offen) e ⟨2026, 1, 1⟩ (some (tagNr 2026 4 1)) 0 = .nein ∧
+    ruecktrittFiktion (argKalender .offen) e ⟨2026, 1, 1⟩ (some (tagNr 2026 4 2)) 0 = .ja ∧
+    ruecktrittFiktion (argKalender .offen) e ⟨2026, 1, 1⟩ none (tagNr 2026 6 1) = .ja ∧
     -- Prämie schon gezahlt: kein Anspruch, keine Fiktion
-    ruecktrittFiktion { e with gezahltAm := some 5 } ⟨2026, 1, 1⟩ none (tagNr 2026 6 1) = false ∧
-    ruecktrittFiktion { e with hingewiesen := false } ⟨2026, 1, 1⟩ none (tagNr 2026 6 1) = false := by
-  decide
+    ruecktrittFiktion (argKalender .offen) { e with gezahltAm := some 5 } ⟨2026, 1, 1⟩ none (tagNr 2026 6 1) = .nein ∧
+    ruecktrittFiktion (argKalender .offen) { e with hingewiesen := false } ⟨2026, 1, 1⟩ none (tagNr 2026 6 1) = .nein := by
+  decide +kernel
 
 /-- Beispiel (Grenze der Lesart, Issue #25): Wird die Erstprämie erst nach Ablauf der drei Monate gezahlt
     (hier am 10. April 2026, ohne dass das Modell eine Aufforderung oder Annahme kennt), bleibt die
@@ -293,19 +305,37 @@ example :
     nach 3 Ob 503/58, SZ 32/35). -/
 example :
     let e : Erstpraemie := { abschluss := 0, aufforderung := 0, hingewiesen := true }
-    ruecktrittFiktion { e with gezahltAm := some (tagNr 2026 4 10) } ⟨2026, 1, 1⟩ none (tagNr 2026 6 1) = true ∧
-    ruecktrittFiktion { e with gezahltAm := some (tagNr 2026 4 2) } ⟨2026, 1, 1⟩ none (tagNr 2026 6 1) = false ∧
-    ruecktrittFiktion { e with gezahltAm := some (tagNr 2026 4 1) } ⟨2026, 1, 1⟩ none (tagNr 2026 6 1) = false := by
-  decide
+    ruecktrittFiktion (argKalender .offen) { e with gezahltAm := some (tagNr 2026 4 10) } ⟨2026, 1, 1⟩ none (tagNr 2026 6 1) = .ja ∧
+    ruecktrittFiktion (argKalender .offen) { e with gezahltAm := some (tagNr 2026 4 2) } ⟨2026, 1, 1⟩ none (tagNr 2026 6 1) = .nein ∧
+    ruecktrittFiktion (argKalender .offen) { e with gezahltAm := some (tagNr 2026 4 1) } ⟨2026, 1, 1⟩ none (tagNr 2026 6 1) = .nein := by
+  decide +kernel
+
+/-- Beispiel (freier Endtag): Fälligkeit 9. Februar 2027, Ende am Sonntag, 9. Mai 2027: Die Klage am Montag verhindert die Fiktion, am
+    Dienstag nicht mehr; ohne Klage tritt sie am Montag noch nicht ein, am Dienstag schon. Fälligkeit 26. Dezember 2026, Ende am
+    Karfreitag, 26. März 2027: Klage am Dienstag nach Ostern `offen`, am Mittwoch zu spät. -/
+theorem fiktion_freie_tage :
+    let e : Erstpraemie := { abschluss := 0, aufforderung := 0, hingewiesen := true }
+    ruecktrittFiktion (argKalender .offen) e ⟨2027, 2, 9⟩ (some (tagNr 2027 5 10)) (tagNr 2027 6 1) = .nein ∧
+    ruecktrittFiktion (argKalender .offen) e ⟨2027, 2, 9⟩ (some (tagNr 2027 5 11)) (tagNr 2027 6 1) = .ja ∧
+    ruecktrittFiktion (argKalender .offen) e ⟨2027, 2, 9⟩ none (tagNr 2027 5 10) = .nein ∧
+    ruecktrittFiktion (argKalender .offen) e ⟨2027, 2, 9⟩ none (tagNr 2027 5 11) = .ja ∧
+    ruecktrittFiktion (argKalender .offen) e ⟨2026, 12, 26⟩ (some (tagNr 2027 3 30)) (tagNr 2027 6 1) = .offen ∧
+    ruecktrittFiktion (argKalender .offen) e ⟨2026, 12, 26⟩ (some (tagNr 2027 3 31)) (tagNr 2027 6 1) = .ja := by
+  decide +kernel
 
 /-- Befund (§ 38 Abs 1 Satz 2): Wer die Prämie vor Ablauf der drei Monate gezahlt hat, gilt nicht als
-    zurückgetreten. -/
-theorem fiktion_nicht_bei_gezahlter_praemie (e : Erstpraemie) (z : Tag) (f : Datum) (k : Option Tag)
+    zurückgetreten, wohin auch immer das Ende an einem freien Tag rückt. -/
+theorem fiktion_nicht_bei_gezahlter_praemie (kal : Fristkalender) (e : Erstpraemie) (z : Tag) (f : Datum) (k : Option Tag)
     (h : Tag) (hz : e.gezahltAm = some z) (hle : z ≤ (plusMonate f 3).toTag + 1) :
-    ruecktrittFiktion e f k h = false := by
-  have : e.offenAm ((plusMonate f 3).toTag + 1) = false := by
-    simp [Erstpraemie.offenAm, hz, Nat.not_lt.2 hle]
-  simp [ruecktrittFiktion, ruecktrittsrecht, this]
+    ruecktrittFiktion kal e f k h = .nein := by
+  have hf := ende_frueh_nie_frueher Regel.zivilrecht kal (plusMonate f 3).toTag
+  have hs := ende_frueh_le_spaet Regel.zivilrecht kal (plusMonate f 3).toTag
+  have key : ∀ t, (plusMonate f 3).toTag ≤ t → fiktionBeiEnde e t k h = false := by
+    intro t ht
+    have : e.offenAm (t + 1) = false := by
+      simp [Erstpraemie.offenAm, hz, Nat.not_lt.2 (Nat.le_trans hle (Nat.add_le_add_right ht 1))]
+    simp [fiktionBeiEnde, ruecktrittsrecht, this]
+  simp [ruecktrittFiktion, key _ hf, key _ (Nat.le_trans hf hs), Wertung.ofBool]
 
 /-- Beispiel Folgeprämie: Frist zugegangen am Tag 200, 14 Tage, schriftlich mit Rechtsfolgen; 13 Tage
     wären unwirksam. Der Versicherungsfall am Tag 220 ist leistungsfrei, Kündigung möglich; das

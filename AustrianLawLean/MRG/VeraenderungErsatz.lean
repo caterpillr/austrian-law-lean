@@ -1,5 +1,4 @@
-import AustrianLawLean.Grundlagen.Wertung
-import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.MaterielleFrist
 
 /-!
 # Veränderung, Ersatz, Untervermietung, Unternehmensübergang, Wohnungstausch, Mietzins (§§ 9, 10, 11, 12a, 13, 15 MRG)
@@ -123,6 +122,8 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 9 (79 Tre
 * § 12a, OGH **RS0069560** (`ECLI:AT:OGH0002:1994:RS0069560`, 1Ob591/93; 5Ob2041/96z; 5Ob12/96; 5Ob2267/96k; 7Ob2255/96k; 4Ob2357/96p; 7Ob169/97x; 1Ob2388/96z; 5Ob7/98k; 1Ob226/98m; 5Ob320/98i; 8Ob228/98g; 5Ob267/98w; 6Ob273/99m; 5Ob271/01s; 5Ob161/04v; 7Ob248/04b; 6Ob88/06v; 6Ob15/07k; 3Ob78/07b; 1Ob180/07p; 5Ob127/08z; 5Ob198/09t; 1Ob73/10g; 7Ob155/13i; 10Ob79/15p; 5Ob155/18g; 5Ob173/20g; 5Ob156/25i; 2025-10-30): »Die Adjektiva "rechtlich" und "wirtschaftlich" bilden ein unzertrennliches Begriffspaar; die entscheidende Änderung muss also kumulativ die rechtlichen und die wirtschaftlichen Einflussmöglichkeiten betreffen. Eine bloße rechtliche Änderung, mit der eine wirtschaftliche nicht einhergeht, führt nicht zur Mietzinsanhebung. Dies hat auch für die Einzelrechtsnachfolge zu gelten.«
 * § 12a, OGH **RS0069558** (`ECLI:AT:OGH0002:1994:RS0069558`, 1Ob591/93; 5Ob2041/96z; 5Ob12/96; 5Ob2267/96k; 7Ob2255/96k; 4Ob2357/96p; 7Ob169/97x; 5Ob7/98k; 1Ob226/98m; 5Ob288/98h; 5Ob323/98f; 5Ob320/98i; 5Ob141/99t; 5Ob239/99d; 3Ob114/00m; 5Ob35/02m; 5Ob271/01s; 5Ob76/02s; 5Ob262/02v; 5Ob21/04f; 5Ob161/04v; 6Ob15/07k; 3Ob78/07b; 1Ob180/07p; 1Ob235/07a; 5Ob127/08z; 5Ob198/09t; 9Ob53/11a; 5Ob155/18g; 5Ob173/20g; 5Ob156/25i; 2025-10-30): »Eine entscheidende Änderung tritt noch nicht bei einem bloßen Organwechsel - etwa der Bestellung eines neuen Geschäftsführers - jedenfalls aber bei Veräußerung der Anteilsmehrheit ein. Abgestellt wird auf den "Machtwechsel" in der Gesellschaft oder juristischen Person.«
 * § 12a, OGH **RS0125715** (`ECLI:AT:OGH0002:2010:RS0125715`, 5Ob198/09t; 9Ob53/11a; 5Ob91/12m; 5Ob196/13d; 10Ob79/15p; 5Ob127/17p; 5Ob164/18f; 5Ob173/18d; 5Ob173/20g; 5Ob156/25i; 2025-10-30): »In der jüngeren als gefestigt anzusehenden Rechtsprechung des Obersten Gerichtshofs wird nunmehr übereinstimmend die Ansicht vertreten, dass ein Kippen der Mehrheitsverhältnisse den Machtwechsel zwar indiziert, die konkreten Auswirkungen aber jeweils im Einzelfall zu prüfen sind. Ergibt eine solche Prüfung, dass trotz Änderung der rechtlichen Verhältnisse keine wirtschaftliche Änderung eintritt, weil am Ende eines Vorgangs unveränderte Machtverhältnisse stehen, ist kein Anhebungsrecht bewirkt.«
+* § 12a, OGH **5 Ob 79/02g** (11. 6. 2002, `JJT_20020611_OGH0002_0050OB00079_02G0000_000`): »Demnach kommt es zu einer Unterbrechung der Präklusivfrist des § 12a Abs 2 MRG, wenn derjenige, welcher sich auf dieselbe berufen will, vor dem Ablauf dieser Frist entweder ausdrücklich oder stillschweigend das Recht des anderen anerkannt hat (§ 1497 ABGB).« Für § 16 Abs 8 MRG gilt dasselbe: Die Entscheidung zieht dort »die für Verjährungsbestimmungen geltenden Vorschriften analog« heran.
+* § 16 Abs 8 (über § 12a Abs 2 Satz 3), OGH **5 Ob 147/98y** (9. 6. 1998, `JJT_19980609_OGH0002_0050OB00147_98Y0000_000`): Das EuFrÜb gilt unmittelbar für die Dreijahresfrist.
 * § 13, OGH **RS0069633** (`ECLI:AT:OGH0002:1988:RS0069633`, 5Ob60/88; 1988-09-27): »§ 13 Abs 1 MRG erfordert das Vorhandensein eines Wohnungsbedarfs bei beiden Tauschpartnern.«
 * § 15, OGH **RS0069848** (`ECLI:AT:OGH0002:1985:RS0069848`, 2Ob568/85; 4Ob542/87; 4Ob549/90; 5Ob285/98t; 2Ob63/08s; 5Ob121/11x; 7Ob75/12y; 10Ob14/13a; 5Ob218/14s; 5Ob216/23k; 3Ob15/26s; 2026-03-25): »Bei einer echten Pauschalmietzinsvereinbarung, bei der unabhängig von der tatsächlichen Höhe der Betriebskosten und öffentlichen Abgaben ein Globalbetrag zu entrichten ist, lässt die Vereinbarung eine gesonderte Einhebung der Betriebskosten aber nicht zu.«
 * § 15, OGH **RS0117160** (`ECLI:AT:OGH0002:2002:RS0117160`, 5Ob175/02z; 5Ob220/02t; 5Ob205/05s; 5Ob70/10w; 5Ob153/18p; 2018-12-13): »Bei Pauschalmietzinsvereinbarungen beginnt die Präklusivfrist des § 16 Abs 8 MRG erst mit rechtskräftiger Aufspaltung des Pauschalmietzinses.«
@@ -147,7 +148,9 @@ Altfassungen, Zurechnung zu anderen Normen) betreffen, die das Modell nicht abbi
 ## Befunde
 
 * **Zustimmungsfiktion (§ 9 Abs 1 Satz 2):** Die Ablehnung am letzten Tag der zwei Monate wirkt, einen Tag später nicht mehr
-  (`ablehnung_grenzfall`); ohne Ablehnung gilt die Zustimmung erst nach dem letzten Tag (`schweigen_grenzfall`).
+  (`ablehnung_grenzfall`); ohne Ablehnung gilt die Zustimmung erst nach dem letzten Tag (`schweigen_grenzfall`). Ist der letzte
+  Tag frei, zählt der nächste Werktag (`zustimmung_freie_tage`; ebenso `anzeigefrist_freie_tage`, `namhaftmachung_freie_tage`,
+  `begehren_freie_tage`).
 * **Das Fehlen einer einzigen Voraussetzung genügt (§ 9 Abs 1 Satz 3, RS0069551):** `ohne_kostentragung_verweigerbar`,
   `gefahr_schlaegt_offen`; die Fälle des Abs 2 machen Z 2 jedenfalls zu `ja` (`abs2_macht_z2_ja`).
 * **Ersatz nach § 10:** Abschreibung ein Zehntel (Anlagen, Fußboden), Förderlaufzeit oder ein Zwanzigstel je vollendetes Jahr
@@ -170,6 +173,10 @@ Altfassungen, Zurechnung zu anderen Normen) betreffen, die das Modell nicht abbi
 
 * Zählweise der Fristen mit `Datum.plusTage`, `Datum.plusMonate` und `Datum.plusJahre` (Klemmregel am Monatsende);
   eine Frist „binnen“ endet am letzten Tag der Zählung, an dem eine Handlung noch rechtzeitig ist.
+* Fällt das Ende einer Frist für eine Erklärung oder einen Antrag (§ 9 Abs 1, § 10 Abs 4 und 5, § 12a Abs 2) auf einen Samstag,
+  Sonntag oder Feiertag, genügt der nächste Werktag (§ 903 Satz 3 ABGB, Art 5 EuFrÜb, `Grundlagen.MaterielleFrist`); am
+  Karfreitag ist das `offen`. Entschieden ist die Anwendung des EuFrÜb für die drei Jahre des § 16 Abs 8 (5 Ob 147/98y); für die
+  übrigen Fristen dieses Moduls fand sich keine Entscheidung (Suche 22. 12. 2026, Justiz, Volltext), es ist eine Folgerung.
 * Rundung der Abschreibung und der Umsatzsteuer auf den Cent abwärts, der Wortlaut sagt dazu nichts.
 * Wertungen (wichtiges Interesse, Zumutbarkeit, wichtige Gründe, Wohnbedürfnis) sind Eingaben mit Voreinstellung `offen`.
 * Der Steuersatz der Umsatzsteuer ist ein Parameter und kommt nicht aus dem MRG.
@@ -197,6 +204,8 @@ namespace AustrianLawLean.MRG.VeraenderungErsatz
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
+open AustrianLawLean.Grundlagen.MaterielleFrist (inFrist inFristMitHemmung inFristVerschiebungOffen)
 
 /-- Alle Wertungen einer Liste zugleich („und“ nach Kleene, leere Liste `ja`). -/
 def alle (l : List Wertung) : Wertung := l.foldr Wertung.und .ja
@@ -227,23 +236,39 @@ theorem alle_ja (l : List Wertung) (h : ∀ x ∈ l, x = Wertung.ja) : alle l = 
     als erteilt, wenn der Vermieter nicht innerhalb von zwei Monaten nach Zugang der Anzeige ablehnt.
     `ablehnung` ist der Zugang der Ablehnung beim Hauptmieter, `stichtag` der Tag der Prüfung. `ja`: die
     Zustimmung gilt als erteilt; `nein`: der Vermieter hat rechtzeitig abgelehnt; `offen`: die Frist läuft
-    noch und der Vermieter hat nicht abgelehnt.
+    noch und der Vermieter hat nicht abgelehnt, oder das Ende ist nicht geklärt (Karfreitag). Fällt das Ende auf
+    einen Samstag, Sonntag oder Feiertag, genügt die Ablehnung am nächsten Werktag. Eine Hemmung ist nicht vorgesehen.
     @key p9/abs1/satz1-2 -/
-def zustimmungFingiert (anzeige : Datum) (ablehnung : Option Datum) (stichtag : Datum) : Wertung :=
+def zustimmungFingiert (k : Fristkalender) (anzeige : Datum) (ablehnung : Option Datum) (stichtag : Datum) : Wertung :=
   match ablehnung with
-  | some a => if Datum.le a (Datum.plusMonate anzeige 2) then .nein else .ja
-  | none => if Datum.lt (Datum.plusMonate anzeige 2) stichtag then .ja else .offen
+  | some a => (inFrist k (Datum.plusMonate anzeige 2) a).nicht
+  | none =>
+    match inFrist k (Datum.plusMonate anzeige 2) stichtag with
+    | .nein => .ja
+    | _ => .offen
 
 /-- **Satz (Grenzfall):** Die Ablehnung am letzten Tag der Zweimonatsfrist ist rechtzeitig, einen Tag später
     nicht mehr. -/
 theorem ablehnung_grenzfall :
-    zustimmungFingiert ⟨2026, 3, 15⟩ (some ⟨2026, 5, 15⟩) ⟨2026, 6, 1⟩ = .nein ∧
-    zustimmungFingiert ⟨2026, 3, 15⟩ (some ⟨2026, 5, 16⟩) ⟨2026, 6, 1⟩ = .ja := by decide +kernel
+    zustimmungFingiert (argKalender .offen) ⟨2026, 3, 15⟩ (some ⟨2026, 5, 15⟩) ⟨2026, 6, 1⟩ = .nein ∧
+    zustimmungFingiert (argKalender .offen) ⟨2026, 3, 15⟩ (some ⟨2026, 5, 16⟩) ⟨2026, 6, 1⟩ = .ja := by decide +kernel
 
 /-- **Satz:** Ohne Ablehnung gilt die Zustimmung erst nach Ablauf der Frist; am letzten Tag ist es noch offen. -/
 theorem schweigen_grenzfall :
-    zustimmungFingiert ⟨2026, 3, 15⟩ none ⟨2026, 5, 15⟩ = .offen ∧
-    zustimmungFingiert ⟨2026, 3, 15⟩ none ⟨2026, 5, 16⟩ = .ja := by decide +kernel
+    zustimmungFingiert (argKalender .offen) ⟨2026, 3, 15⟩ none ⟨2026, 5, 15⟩ = .offen ∧
+    zustimmungFingiert (argKalender .offen) ⟨2026, 3, 15⟩ none ⟨2026, 5, 16⟩ = .ja := by decide +kernel
+
+/-- **Satz (freier Endtag):** Anzeige am 9. März 2027, Ende am Sonntag, 9. Mai: Die Ablehnung am Montag ist rechtzeitig, am
+    Dienstag nicht; ohne Ablehnung gilt die Zustimmung erst am Dienstag. Anzeige am 26. Jänner 2027, Ende am Karfreitag, 26. März:
+    Am Dienstag nach Ostern ist es mit und ohne Ablehnung offen, am Mittwoch gilt die Zustimmung. -/
+theorem zustimmung_freie_tage :
+    zustimmungFingiert (argKalender .offen) ⟨2027, 3, 9⟩ (some ⟨2027, 5, 10⟩) ⟨2027, 6, 1⟩ = .nein ∧
+    zustimmungFingiert (argKalender .offen) ⟨2027, 3, 9⟩ (some ⟨2027, 5, 11⟩) ⟨2027, 6, 1⟩ = .ja ∧
+    zustimmungFingiert (argKalender .offen) ⟨2027, 3, 9⟩ none ⟨2027, 5, 10⟩ = .offen ∧
+    zustimmungFingiert (argKalender .offen) ⟨2027, 3, 9⟩ none ⟨2027, 5, 11⟩ = .ja ∧
+    zustimmungFingiert (argKalender .offen) ⟨2027, 1, 26⟩ (some ⟨2027, 3, 30⟩) ⟨2027, 6, 1⟩ = .offen ∧
+    zustimmungFingiert (argKalender .offen) ⟨2027, 1, 26⟩ none ⟨2027, 3, 30⟩ = .offen ∧
+    zustimmungFingiert (argKalender .offen) ⟨2027, 1, 26⟩ none ⟨2027, 3, 31⟩ = .ja := by decide +kernel
 
 /-- Die Voraussetzungen, bei deren Vorliegen der Vermieter Zustimmung und Antragstellung bei der Baubehörde
     nicht verweigern kann (§ 9 Abs 1 Satz 3 Z 1 bis 7 MRG). -/
@@ -409,7 +434,7 @@ inductive Beendigung
   | uebrige (rechtskraft : Datum) (zurueckstellung : Option Datum)
   deriving DecidableEq, Repr
 
-/-- Letzter Tag der Anzeige des Ersatzanspruchs: 14 Tage (Z 1 und Z 2) bzw. zwei Monate ab Rechtskraft des
+/-- Rechnerisch letzter Tag der Anzeige des Ersatzanspruchs: 14 Tage (Z 1 und Z 2) bzw. zwei Monate ab Rechtskraft des
     Räumungstitels, bei früherer Zurückstellung spätestens mit der Zurückstellung (Z 3).
     @key p10/abs4/satz1 p10/abs4/z1 p10/abs4/z2 p10/abs4/z3 -/
 def anzeigefristEnde : Beendigung → Datum
@@ -418,20 +443,44 @@ def anzeigefristEnde : Beendigung → Datum
   | .uebrige r none => Datum.plusMonate r 2
   | .uebrige r (some z) => if Datum.le z (Datum.plusMonate r 2) then z else Datum.plusMonate r 2
 
-/-- Ist die Anzeige rechtzeitig (am letzten Tag der Frist noch)? -/
-def anzeigeRechtzeitig (b : Beendigung) (anzeige : Datum) : Bool := Datum.le anzeige (anzeigefristEnde b)
+/-- Ist die Anzeige rechtzeitig (am letzten Tag der Frist noch)? Fällt das Ende auf einen Samstag, Sonntag oder Feiertag, genügt
+    der nächste Werktag, am Karfreitag ist das `offen`. Bei Z 3 rückt so nur das Ende der zwei Monate; die Zurückstellung ist keine
+    Frist, sie bleibt an ihrem Tag die Grenze. `hemmungBehauptet`: Ist eine Hemmung oder Unterbrechung behauptet, ist nach der Frist
+    `offen`, was sonst `nein` wäre; ob sie hier gilt, ist nicht entschieden (keine Entscheidung gefunden). -/
+def anzeigeRechtzeitig (k : Fristkalender) (b : Beendigung) (anzeige : Datum) (hemmungBehauptet : Bool) : Wertung :=
+  match b with
+  | .uebrige r (some z) =>
+    (inFristMitHemmung k (Datum.plusMonate r 2) anzeige hemmungBehauptet).und (.ofBool (Datum.le anzeige z))
+  | b => inFristMitHemmung k (anzeigefristEnde b) anzeige hemmungBehauptet
 
-/-- **Satz (Grenzfälle):** 14 Tage nach der Auflösungsvereinbarung ist die Anzeige noch rechtzeitig, am
-    15. Tag nicht; bei Zurückstellung vor Ablauf der zwei Monate endet die Frist mit der Zurückstellung. -/
+/-- **Satz (Grenzfälle):** 14 Tage nach der Auflösungsvereinbarung vom 3. März 2026 (Dienstag, 17. März) ist die Anzeige noch
+    rechtzeitig, am 15. Tag nicht, mit behaupteter Hemmung offen; bei Zurückstellung vor Ablauf der zwei Monate endet die Frist mit
+    der Zurückstellung. -/
 theorem anzeigefrist_grenzfaelle :
-    anzeigeRechtzeitig (.einvernehmlich ⟨2026, 3, 1⟩) ⟨2026, 3, 15⟩ = true ∧
-    anzeigeRechtzeitig (.einvernehmlich ⟨2026, 3, 1⟩) ⟨2026, 3, 16⟩ = false ∧
-    anzeigeRechtzeitig (.uebrige ⟨2026, 3, 1⟩ none) ⟨2026, 5, 1⟩ = true ∧
-    anzeigeRechtzeitig (.uebrige ⟨2026, 3, 1⟩ none) ⟨2026, 5, 2⟩ = false ∧
-    anzeigeRechtzeitig (.uebrige ⟨2026, 3, 1⟩ (some ⟨2026, 4, 10⟩)) ⟨2026, 4, 10⟩ = true ∧
-    anzeigeRechtzeitig (.uebrige ⟨2026, 3, 1⟩ (some ⟨2026, 4, 10⟩)) ⟨2026, 4, 11⟩ = false := by decide +kernel
+    anzeigeRechtzeitig (argKalender .offen) (.einvernehmlich ⟨2026, 3, 3⟩) ⟨2026, 3, 17⟩ false = .ja ∧
+    anzeigeRechtzeitig (argKalender .offen) (.einvernehmlich ⟨2026, 3, 3⟩) ⟨2026, 3, 18⟩ false = .nein ∧
+    anzeigeRechtzeitig (argKalender .offen) (.kuendigungDurchHauptmieter ⟨2026, 3, 3⟩) ⟨2026, 3, 18⟩ true = .offen ∧
+    anzeigeRechtzeitig (argKalender .offen) (.uebrige ⟨2026, 3, 1⟩ (some ⟨2026, 4, 10⟩)) ⟨2026, 4, 10⟩ false = .ja ∧
+    anzeigeRechtzeitig (argKalender .offen) (.uebrige ⟨2026, 3, 1⟩ (some ⟨2026, 4, 10⟩)) ⟨2026, 4, 11⟩ false = .nein ∧
+    anzeigeRechtzeitig (argKalender .offen) (.uebrige ⟨2026, 3, 1⟩ (some ⟨2026, 4, 10⟩)) ⟨2026, 4, 11⟩ true = .nein := by decide +kernel
 
-/-- **Satz:** Bei Zurückstellung endet die Frist am Tag der Zurückstellung oder nach den zwei Monaten, einen
+/-- **Satz (freier Endtag):** 14 Tage nach dem 1. März 2026 ist Sonntag, der 15. März: am Montag rechtzeitig, am Dienstag nicht. Zwei
+    Monate nach dem 1. März 2026 ist der 1. Mai (Freitag, Feiertag): am Montag, 4. Mai, rechtzeitig, am Dienstag nicht; wurde am
+    Sonntag, 3. Mai, zurückgestellt, ist die Anzeige am Montag zu spät. Eine Zurückstellung erst am
+    1. Juni verlängert die zwei Monate nicht. 14 Tage nach dem 12. März 2027 ist der Karfreitag: am
+    Dienstag nach Ostern offen. -/
+theorem anzeigefrist_freie_tage :
+    anzeigeRechtzeitig (argKalender .offen) (.einvernehmlich ⟨2026, 3, 1⟩) ⟨2026, 3, 16⟩ false = .ja ∧
+    anzeigeRechtzeitig (argKalender .offen) (.einvernehmlich ⟨2026, 3, 1⟩) ⟨2026, 3, 17⟩ false = .nein ∧
+    anzeigeRechtzeitig (argKalender .offen) (.uebrige ⟨2026, 3, 1⟩ none) ⟨2026, 5, 4⟩ false = .ja ∧
+    anzeigeRechtzeitig (argKalender .offen) (.uebrige ⟨2026, 3, 1⟩ none) ⟨2026, 5, 5⟩ false = .nein ∧
+    anzeigeRechtzeitig (argKalender .offen) (.uebrige ⟨2026, 3, 1⟩ (some ⟨2026, 5, 3⟩)) ⟨2026, 5, 3⟩ false = .ja ∧
+    anzeigeRechtzeitig (argKalender .offen) (.uebrige ⟨2026, 3, 1⟩ (some ⟨2026, 5, 3⟩)) ⟨2026, 5, 4⟩ false = .nein ∧
+    anzeigeRechtzeitig (argKalender .offen) (.uebrige ⟨2026, 3, 1⟩ (some ⟨2026, 6, 1⟩)) ⟨2026, 5, 5⟩ false = .nein ∧
+    anzeigeRechtzeitig (argKalender .offen) (.uebrige ⟨2026, 3, 1⟩ (some ⟨2026, 6, 1⟩)) ⟨2026, 5, 5⟩ true = .offen ∧
+    anzeigeRechtzeitig (argKalender .offen) (.kuendigungDurchHauptmieter ⟨2027, 3, 12⟩) ⟨2027, 3, 30⟩ false = .offen := by decide +kernel
+
+/-- **Satz:** Bei Zurückstellung endet die Frist rechnerisch am Tag der Zurückstellung oder nach den zwei Monaten, einen
     anderen Endtag gibt es nicht. -/
 theorem frist_nie_nach_zurueckstellung (r z : Datum) :
     anzeigefristEnde (.uebrige r (some z)) = z ∨ anzeigefristEnde (.uebrige r (some z)) = Datum.plusMonate r 2 := by
@@ -462,20 +511,30 @@ theorem mangel_unverbessert_verlust :
 
 /-- Gerichtliche Geltendmachung (Abs 5): nur wenn der Hauptmieter innerhalb von sechs Monaten nach der
     Zurückstellung einen zur Befriedigung bereiten Mieter namhaft macht (Z 1) oder sobald der Vermieter den
-    Mietgegenstand sonst vermietet oder verwertet (Z 2).
+    Mietgegenstand sonst vermietet oder verwertet (Z 2). Fällt das Ende der sechs Monate auf einen Samstag, Sonntag
+    oder Feiertag, genügt der nächste Werktag, am Karfreitag ist das `offen` (Folgerung). `hemmungBehauptet`: Ist eine Hemmung
+    oder Unterbrechung behauptet, ist nach der Frist `offen`; ob sie hier gilt, ist nicht entschieden.
     @key p10/abs5/satz1 p10/abs5/z1 p10/abs5/z2 -/
-def gerichtlichGeltendMachbar (zurueckstellung : Datum) (namhaftmachung : Option Datum)
-    (vermieterVermietetOderVerwertet : Bool) : Bool :=
+def gerichtlichGeltendMachbar (k : Fristkalender) (zurueckstellung : Datum) (namhaftmachung : Option Datum)
+    (vermieterVermietetOderVerwertet hemmungBehauptet : Bool) : Wertung :=
   (match namhaftmachung with
-   | some d => Datum.le d (Datum.plusMonate zurueckstellung 6)
-   | none => false) || vermieterVermietetOderVerwertet
+   | some d => inFristMitHemmung k (Datum.plusMonate zurueckstellung 6) d hemmungBehauptet
+   | none => .nein).oder (.ofBool vermieterVermietetOderVerwertet)
 
 /-- **Satz (Grenzfälle):** Die Namhaftmachung am letzten Tag der sechs Monate genügt, einen Tag später nur,
     wenn der Vermieter inzwischen vermietet hat. -/
 theorem namhaftmachung_grenzfall :
-    gerichtlichGeltendMachbar ⟨2026, 1, 31⟩ (some ⟨2026, 7, 31⟩) false = true ∧
-    gerichtlichGeltendMachbar ⟨2026, 1, 31⟩ (some ⟨2026, 8, 1⟩) false = false ∧
-    gerichtlichGeltendMachbar ⟨2026, 1, 31⟩ (some ⟨2026, 8, 1⟩) true = true := by decide +kernel
+    gerichtlichGeltendMachbar (argKalender .offen) ⟨2026, 1, 31⟩ (some ⟨2026, 7, 31⟩) false false = .ja ∧
+    gerichtlichGeltendMachbar (argKalender .offen) ⟨2026, 1, 31⟩ (some ⟨2026, 8, 1⟩) false false = .nein ∧
+    gerichtlichGeltendMachbar (argKalender .offen) ⟨2026, 1, 31⟩ (some ⟨2026, 8, 1⟩) false true = .offen ∧
+    gerichtlichGeltendMachbar (argKalender .offen) ⟨2026, 1, 31⟩ (some ⟨2026, 8, 1⟩) true false = .ja := by decide +kernel
+
+/-- **Satz (freier Endtag):** Zurückstellung am 9. November 2026, Ende am Sonntag, 9. Mai 2027: Namhaftmachung am Montag genügt, am
+    Dienstag nicht. Zurückstellung am 26. September 2026, Ende am Karfreitag, 26. März 2027: am Dienstag nach Ostern offen. -/
+theorem namhaftmachung_freie_tage :
+    gerichtlichGeltendMachbar (argKalender .offen) ⟨2026, 11, 9⟩ (some ⟨2027, 5, 10⟩) false false = .ja ∧
+    gerichtlichGeltendMachbar (argKalender .offen) ⟨2026, 11, 9⟩ (some ⟨2027, 5, 11⟩) false false = .nein ∧
+    gerichtlichGeltendMachbar (argKalender .offen) ⟨2026, 9, 26⟩ (some ⟨2027, 3, 30⟩) false false = .offen := by decide +kernel
 
 /-- Ausweis als Ausgabe (Abs 6 Satz 3): Verlangt der Vermieter vom neuen Mieter keinen Ersatz, darf er den an
     den früheren Mieter geleisteten Betrag insoweit als Ausgabe ausweisen, als er unter Annahme einer
@@ -625,19 +684,30 @@ theorem anhebung_grenzfaelle :
     anhebungsGrenze 400 500 700 false = 500 ∧ anhebungsGrenze 400 500 700 true = 700 := by decide
 
 /-- Das Anhebungsbegehren ist rechtzeitig, wenn es spätestens sechs Monate nach der Anzeige gestellt wird
-    (Abs 2 Satz 1). Die Frist beginnt nur mit der Anzeige: ohne Anzeige läuft sie nicht (OGH RS0113457).
+    (Abs 2 Satz 1). Die Frist beginnt nur mit der Anzeige: ohne Anzeige läuft sie nicht (OGH RS0113457). Fällt das Ende auf
+    einen Samstag, Sonntag oder Feiertag, genügt der nächste Werktag, am Karfreitag ist das `offen` (Folgerung).
+    `hemmungBehauptet`: Hemmung oder Unterbrechung gelten für diese Präklusivfrist analog (OGH 5 Ob 79/02g zu § 1497 ABGB); ist
+    eine behauptet, ist nach der Frist `offen`, was sonst `nein` wäre.
     @key p12a/abs2/satz1 -/
-def anhebungsbegehrenRechtzeitig (anzeige : Option Datum) (begehren : Datum) : Bool :=
+def anhebungsbegehrenRechtzeitig (k : Fristkalender) (anzeige : Option Datum) (begehren : Datum) (hemmungBehauptet : Bool) : Wertung :=
   match anzeige with
-  | none => true
-  | some a => Datum.le begehren (Datum.plusMonate a 6)
+  | none => .ja
+  | some a => inFristMitHemmung k (Datum.plusMonate a 6) begehren hemmungBehauptet
 
 /-- **Satz (Grenzfälle):** Das Begehren am letzten Tag der sechs Monate ist rechtzeitig, am Tag danach nicht;
     ohne Anzeige läuft die Frist nicht. -/
 theorem begehren_grenzfall :
-    anhebungsbegehrenRechtzeitig (some ⟨2026, 1, 31⟩) ⟨2026, 7, 31⟩ = true ∧
-    anhebungsbegehrenRechtzeitig (some ⟨2026, 1, 31⟩) ⟨2026, 8, 1⟩ = false ∧
-    anhebungsbegehrenRechtzeitig none ⟨2030, 1, 1⟩ = true := by decide +kernel
+    anhebungsbegehrenRechtzeitig (argKalender .offen) (some ⟨2026, 1, 31⟩) ⟨2026, 7, 31⟩ false = .ja ∧
+    anhebungsbegehrenRechtzeitig (argKalender .offen) (some ⟨2026, 1, 31⟩) ⟨2026, 8, 1⟩ false = .nein ∧
+    anhebungsbegehrenRechtzeitig (argKalender .offen) (some ⟨2026, 1, 31⟩) ⟨2026, 8, 1⟩ true = .offen ∧
+    anhebungsbegehrenRechtzeitig (argKalender .offen) none ⟨2030, 1, 1⟩ false = .ja := by decide +kernel
+
+/-- **Satz (freier Endtag):** Anzeige am 9. November 2026, Ende am Sonntag, 9. Mai 2027: das Begehren am Montag ist rechtzeitig, am
+    Dienstag nicht. Anzeige am 26. September 2026, Ende am Karfreitag, 26. März 2027: am Dienstag nach Ostern offen. -/
+theorem begehren_freie_tage :
+    anhebungsbegehrenRechtzeitig (argKalender .offen) (some ⟨2026, 11, 9⟩) ⟨2027, 5, 10⟩ false = .ja ∧
+    anhebungsbegehrenRechtzeitig (argKalender .offen) (some ⟨2026, 11, 9⟩) ⟨2027, 5, 11⟩ false = .nein ∧
+    anhebungsbegehrenRechtzeitig (argKalender .offen) (some ⟨2026, 9, 26⟩) ⟨2027, 3, 30⟩ false = .offen := by decide +kernel
 
 /-- Entscheidende Änderung der Einflussmöglichkeiten bei einer juristischen Person (Abs 3 Satz 1): rechtlich
     und wirtschaftlich zugleich (OGH RS0069560: »unzertrennliches Begriffspaar«).
@@ -707,13 +777,23 @@ theorem anhebung_verpachtung_faelle :
 /-- Abs 2 Satz 3: Eine sich aus der Anhebung ergebende Unwirksamkeit des Hauptmietzinses ist innerhalb der in § 16 Abs 8
     genannten Fristen ab dem Anhebungsbegehren geltend zu machen. Modelliert ist nur die Dreijahresfrist des § 16 Abs 8
     Satz 2 (`MRG.Mietzins`), die hier ab dem Anhebungsbegehren läuft; die Sonderfristen des § 16 Abs 8 sind nicht
-    berechnet.
+    berechnet. Fällt das Ende auf einen Samstag, Sonntag oder Feiertag, genügt der nächste Werktag, am Karfreitag ist das
+    `offen`; für die drei Jahre des § 16 Abs 8 stützt der OGH das auf das EuFrÜb (5 Ob 147/98y). `hemmungBehauptet`: wie bei
+    `anhebungsbegehrenRechtzeitig` (5 Ob 79/02g, auch zu § 16 Abs 8).
     @key p12a/abs2/satz3 -/
-def unwirksamkeitRechtzeitig (anhebungsbegehren geltendgemacht : Datum) : Bool :=
-  Datum.le geltendgemacht (Datum.plusJahre anhebungsbegehren 3)
+def unwirksamkeitRechtzeitig (k : Fristkalender) (anhebungsbegehren geltendgemacht : Datum) (hemmungBehauptet : Bool) : Wertung :=
+  inFristMitHemmung k (Datum.plusJahre anhebungsbegehren 3) geltendgemacht hemmungBehauptet
 
+/-- **Satz (Grenzfälle):** Begehren am 1. März 2026: am Donnerstag, 1. März 2029, rechtzeitig, am 2. nicht, mit behaupteter Hemmung
+    offen. Begehren am 9. Mai 2024, Ende am Sonntag, 9. Mai 2027: am Montag rechtzeitig, am Dienstag nicht. Begehren am 26. März
+    2024, Ende am Karfreitag, 26. März 2027: am Dienstag nach Ostern offen. -/
 theorem unwirksamkeit_grenzfall :
-    unwirksamkeitRechtzeitig ⟨2026, 3, 1⟩ ⟨2029, 3, 1⟩ = true ∧ unwirksamkeitRechtzeitig ⟨2026, 3, 1⟩ ⟨2029, 3, 2⟩ = false := by
+    unwirksamkeitRechtzeitig (argKalender .offen) ⟨2026, 3, 1⟩ ⟨2029, 3, 1⟩ false = .ja ∧
+    unwirksamkeitRechtzeitig (argKalender .offen) ⟨2026, 3, 1⟩ ⟨2029, 3, 2⟩ false = .nein ∧
+    unwirksamkeitRechtzeitig (argKalender .offen) ⟨2026, 3, 1⟩ ⟨2029, 3, 2⟩ true = .offen ∧
+    unwirksamkeitRechtzeitig (argKalender .offen) ⟨2024, 5, 9⟩ ⟨2027, 5, 10⟩ false = .ja ∧
+    unwirksamkeitRechtzeitig (argKalender .offen) ⟨2024, 5, 9⟩ ⟨2027, 5, 11⟩ false = .nein ∧
+    unwirksamkeitRechtzeitig (argKalender .offen) ⟨2024, 3, 26⟩ ⟨2027, 3, 30⟩ false = .offen := by
   decide +kernel
 
 /-- Abs 3 Satz 3: Besteht bei Überlegung aller Umstände kein vernünftiger Grund zu zweifeln, dass ein Rechtsgeschäft
@@ -749,15 +829,20 @@ theorem ersatz_rundung_abwaerts :
 
 /-- Die Entscheidung über die Höhe des zulässigen Hauptmietzinses auf Antrag des Hauptmieters ist gegenüber
     dem Vermieter nur rechtswirksam, wenn das Unternehmen innerhalb eines Jahres ab Rechtskraft veräußert
-    oder verpachtet wird (Abs 8 Satz 2).
+    oder verpachtet wird (Abs 8 Satz 2). Das Jahr ist eine Bedingung der Bindung, keine Frist für eine Erklärung oder Klage. Ob es an
+    einem freien Endtag bis zum nächsten Werktag reicht, ist nicht entschieden; diese Tage sind `offen`.
     @key p12a/abs8/satz2 -/
-def entscheidungGegenVermieterWirksam (rechtskraft veraeusserungOderVerpachtung : Datum) : Bool :=
-  Datum.le veraeusserungOderVerpachtung (Datum.plusJahre rechtskraft 1)
+def entscheidungGegenVermieterWirksam (k : Fristkalender) (rechtskraft veraeusserungOderVerpachtung : Datum) : Wertung :=
+  inFristVerschiebungOffen k (Datum.plusJahre rechtskraft 1) veraeusserungOderVerpachtung
 
-/-- **Satz (Grenzfall):** Genau ein Jahr nach Rechtskraft ist noch wirksam, einen Tag später nicht. -/
+/-- **Satz (Grenzfall):** Genau ein Jahr nach Rechtskraft (Montag, 1. März 2027) ist noch wirksam, einen Tag später nicht. Endet das
+    Jahr am Sonntag, 9. Mai 2027, ist der Montag offen, der Dienstag zu spät. -/
 theorem entscheidung_jahresfrist_grenzfall :
-    entscheidungGegenVermieterWirksam ⟨2026, 3, 1⟩ ⟨2027, 3, 1⟩ = true ∧
-    entscheidungGegenVermieterWirksam ⟨2026, 3, 1⟩ ⟨2027, 3, 2⟩ = false := by decide +kernel
+    entscheidungGegenVermieterWirksam (argKalender .offen) ⟨2026, 3, 1⟩ ⟨2027, 3, 1⟩ = .ja ∧
+    entscheidungGegenVermieterWirksam (argKalender .offen) ⟨2026, 3, 1⟩ ⟨2027, 3, 2⟩ = .nein ∧
+    entscheidungGegenVermieterWirksam (argKalender .offen) ⟨2026, 5, 9⟩ ⟨2027, 5, 9⟩ = .ja ∧
+    entscheidungGegenVermieterWirksam (argKalender .offen) ⟨2026, 5, 9⟩ ⟨2027, 5, 10⟩ = .offen ∧
+    entscheidungGegenVermieterWirksam (argKalender .offen) ⟨2026, 5, 9⟩ ⟨2027, 5, 11⟩ = .nein := by decide +kernel
 
 /-! ## § 13: Wohnungstausch -/
 
@@ -951,7 +1036,7 @@ theorem anzeigefrist_vierzehn_tage :
     anzeigefristEnde (.einvernehmlich ⟨2026, 3, 1⟩) = ⟨2026, 3, 15⟩ := by decide +kernel
 
 theorem geltend_machbar_ohne_namhaftmachung :
-    gerichtlichGeltendMachbar ⟨2026, 3, 1⟩ none false = false ∧ gerichtlichGeltendMachbar ⟨2026, 3, 1⟩ none true = true := by
+    gerichtlichGeltendMachbar (argKalender .offen) ⟨2026, 3, 1⟩ none false false = .nein ∧ gerichtlichGeltendMachbar (argKalender .offen) ⟨2026, 3, 1⟩ none true false = .ja := by
   decide +kernel
 
 theorem wichtiger_grund_alternativen :

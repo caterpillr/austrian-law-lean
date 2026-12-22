@@ -96,8 +96,9 @@ Tatbestand des Ehebruchs nicht ausdrücklich. Geschlechtsverkehr mit einer ander
 geschlechtlichen) Person kann jedoch einen Auflösungsgrund im Sinne des § 15 EPG darstellen, weil es sich in § 15
 Abs 1 EPG nur um eine demonstrative (arg: „insbesondere“) Aufzählung handelt und eine umfassende
 Vertrauensbeziehung im Sinne des § 8 Abs 2 EPG wohl auch die Treue gegenüber dem Vertragspartner beinhaltet.«
-Rechtsprechung zu den Fristen der §§ 14 und 16 wurde im RIS nicht gefunden; die Rechtsprechung zu den
-gleichlautenden Fristen des § 57 EheG wurde nicht auf das EPG übertragen.
+Rechtsprechung zu den Fristen der §§ 14 und 16 wurde im RIS nicht gefunden (auch nicht im Volltext der Entscheidungen, Suche
+22. 12. 2026). Das Modell überträgt darum die Rechtsprechung zu § 57 EheG (materiellrechtliche Ausschlussfrist, OGH RS0057228, 7 Ob
+21/19t, siehe `EheG.Scheidung`) wegen des gleichen Wortlauts auf § 16 Abs 2 und auf die Klagefrist des § 14 Abs 4: eine Folgerung.
 
 ## Befunde
 
@@ -123,7 +124,7 @@ gleichlautenden Fristen des § 57 EheG wurde nicht auf das EPG übertragen.
 * **Zehn Jahre sind die absolute Grenze (`verschuldensklage_nach_zehn_jahren_nie`):** Auch wenn die Frist ruht,
   weil die häusliche Gemeinschaft aufgehoben ist, ist die Verschuldensklage zehn Jahre nach Eintritt des
   Auflösungsgrundes nicht mehr zulässig (§ 16 Abs 2).
-* **Willensmangel mit Jahresfrist (`willensmangel_beispiele`):** Die Klage nach § 14 ist nur binnen eines Jahres
+* **Willensmangel mit Jahresfrist (`willensmangel_beispiele`, `willensmangel_freie_tage`):** Die Klage nach § 14 ist nur binnen eines Jahres
   ab dem im Gesetz bezeichneten Zeitpunkt möglich; die Fortsetzung der Partnerschaft nach Wegfall des Mangels
   schließt die Auflösung aus (`fortsetzung_schliesst_aus`), das Verlangen wegen Irrtums über Umstände (Z 4) auch,
   wenn es sittlich nicht gerechtfertigt ist (`sittlich_nur_bei_umstandsirrtum`).
@@ -135,7 +136,8 @@ gleichlautenden Fristen des § 57 EheG wurde nicht auf das EPG übertragen.
 `36 ≤ Monate`, „seit mindestens einem halben Jahr“ `6 ≤ Monate` (genau, siehe `EheG.Scheidung`). (2) Die Fristen
 der §§ 14 und 16 enden nach **Lesart** mit dem Tag des letzten Monats (Jahres), der dem Tag des Fristbeginns
 entspricht (wie § 902 Abs 2 ABGB, `Grundlagen.Datum.plusMonate` und `plusJahre`, Klemmung am Monatsende); das EPG
-ordnet das nicht an, Rechtsprechung dazu wurde nicht gefunden. Bei der Zehnjahresgrenze („verstrichen“) ist
+ordnet das nicht an, Rechtsprechung dazu wurde nicht gefunden. Fällt dieser Tag auf einen Samstag, Sonntag oder Feiertag, genügt die
+Klage am nächsten Werktag (§ 903 Satz 3 ABGB, Art 5 EuFrÜb, `Grundlagen.MaterielleFrist`), am Karfreitag ist das `offen`. Bei der Zehnjahresgrenze („verstrichen“) ist
 ebenfalls der Tag gleicher Benennung noch zulässig (Lesart). (3) Der Stillstand der Sechsmonatsfrist nach § 16
 Abs 2 Satz 3 verschiebt das Fristende um die Tage der aufgehobenen häuslichen Gemeinschaft (Lesart); die
 Aufforderung nach Satz 4 lässt die Frist vom Empfang an ohne Stillstand laufen (Lesart). (4) Schwere
@@ -162,7 +164,8 @@ Untreue im Einzelfall eine schwere Verfehlung und die Zerrüttung schuldhaft ist
 
 * Die Auflösung nach § 15 Abs 2 (psychische Krankheit, ansteckende Krankheit) und Abs 4 (sittliche
   Rechtfertigung bei außergewöhnlicher Härte), das Nachschieben von Gründen nach Fristablauf (§ 16 Abs 3), die
-  Hemmung bei unabwendbarem Zufall und fehlender Vertretung (§ 14 Abs 5, § 16 Abs 2 Satz 6), Verzeihung
+  Dauer einer Hemmung bei unabwendbarem Zufall und fehlender Vertretung (§ 14 Abs 5, § 16 Abs 2 Satz 6; nur als Behauptung
+  geführt, `hemmungBehauptet`), Verzeihung
   (§ 16 Abs 1) als Wertung, das gerichtliche Verfahren.
 * Der Schuldausspruch bei Willensmängeln und Zerrüttung (§ 18) und die Folgen des Schuldausspruchs im Einzelnen
   (Unterhalt: `EPG.Unterhalt`).
@@ -176,6 +179,8 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.EPG.Aufloesung
 
 open Grundlagen
+open Grundlagen.Wertung (Wertung)
+open Grundlagen.Fristende (Fristkalender Regel argKalender)
 
 /-! ## Wer die Auflösung begehren kann (§ 13 Abs 2) -/
 
@@ -246,11 +251,13 @@ inductive Erfolg where
   /-- Ausgeschlossen, weil das Verlangen im Fall der Z 4 sittlich nicht gerechtfertigt erscheint
       (Abs 2 Z 3). -/
   | ausgeschlossenSittlich
+  /-- Ob die Klage noch in der Jahresfrist liegt, ist nicht geklärt (Ende am Karfreitag, behauptete Hemmung nach Abs 5). -/
+  | offen
   /-- Die Klage ist nicht binnen eines Jahres erhoben worden (Abs 4). -/
   | verfristet
   deriving DecidableEq, Repr
 
-/-- § 14 Abs 4 EPG (Lesart für das Fristende, siehe Annahmen): Letzter Tag der Jahresfrist, die mit dem
+/-- § 14 Abs 4 EPG (Lesart für das Fristende, siehe Annahmen): Rechnerisches Ende der Jahresfrist, die mit dem
     Zeitpunkt `beginn` beginnt (Z 1: Bekanntwerden der Begründung beim gesetzlichen Vertreter oder Erlangen
     der Partnerschaftsfähigkeit; Z 2 bis 5: Entdeckung des Irrtums oder der Täuschung; Z 6: Ende der
     Zwangslage). -/
@@ -259,35 +266,51 @@ def klagefristEnde (beginn : Datum) : Datum := beginn.plusMonate 12
 /-- § 14 Abs 2 Z 1 und 3, Abs 4 EPG. Die Prüfreihenfolge (Ausschluss vor Verfristung) legt das Modell fest.
     `fortsetzungGezeigt`: der Partner hat nach Wegfall des Mangels zu erkennen gegeben, dass er die
     Partnerschaft dennoch fortsetzen will; `sittlichNichtGerechtfertigt`: im Fall der Z 4 erscheint das
-    Verlangen sittlich nicht gerechtfertigt; `beginn`: Fristbeginn; `klage`: Tag der Klageerhebung. -/
-def willensmangel (g : Willensmangel) (fortsetzungGezeigt sittlichNichtGerechtfertigt : Bool)
-    (beginn klage : Datum) : Erfolg :=
+    Verlangen sittlich nicht gerechtfertigt; `beginn`: Fristbeginn; `klage`: Tag, an dem die Klage bei
+    Gericht einlangt. Fällt das Ende auf einen Samstag, Sonntag oder Feiertag, genügt der nächste Werktag, am Karfreitag ist das
+    offen (`Grundlagen.MaterielleFrist`). `hemmungBehauptet`: Wird behauptet, dass ein unabwendbarer Zufall die Frist gehemmt hat
+    oder dass sie mangels gesetzlichen Vertreters später endet (Abs 5)? Dann ist nach dem Jahr `offen` statt `verfristet`. -/
+def willensmangel (k : Fristkalender) (g : Willensmangel) (fortsetzungGezeigt sittlichNichtGerechtfertigt : Bool)
+    (beginn klage : Datum) (hemmungBehauptet : Bool) : Erfolg :=
   if fortsetzungGezeigt then .ausgeschlossenFortsetzung
   else if g == .umstandsIrrtum && sittlichNichtGerechtfertigt then .ausgeschlossenSittlich
-  else if Datum.le klage (klagefristEnde beginn) then .moeglich
-  else .verfristet
+  else match MaterielleFrist.inFristMitHemmung k (klagefristEnde beginn) klage hemmungBehauptet with
+    | .ja => .moeglich
+    | .offen => .offen
+    | .nein => .verfristet
 
 /-- Befund: Hat der Partner die Fortsetzung zu erkennen gegeben, ist die Auflösung ausgeschlossen, wann
     immer die Klage erhoben wird (ausgewiesen: entfaltet `willensmangel`). -/
-theorem fortsetzung_schliesst_aus (g : Willensmangel) (s : Bool) (b k : Datum) :
-    willensmangel g true s b k = .ausgeschlossenFortsetzung := by
+theorem fortsetzung_schliesst_aus (k : Fristkalender) (g : Willensmangel) (s : Bool) (b t : Datum) (h : Bool) :
+    willensmangel k g true s b t h = .ausgeschlossenFortsetzung := by
   simp [willensmangel]
 
 /-- Befund: Die sittliche Rechtfertigung (Abs 2 Z 3) spielt nur beim Irrtum über Umstände (Z 4) eine Rolle. -/
-theorem sittlich_nur_bei_umstandsirrtum (g : Willensmangel) (f : Bool) (b k : Datum)
+theorem sittlich_nur_bei_umstandsirrtum (k : Fristkalender) (g : Willensmangel) (f : Bool) (b t : Datum) (m : Bool)
     (h : g ≠ .umstandsIrrtum) :
-    willensmangel g f true b k = willensmangel g f false b k := by
+    willensmangel k g f true b t m = willensmangel k g f false b t m := by
   cases g <;> simp_all [willensmangel]
 
-/-- Beispiele: Entdeckung der Täuschung am 15. März 2027; Klage am 15. März 2028 noch rechtzeitig, am
-    16. März 2028 verfristet; Ausschluss durch Fortsetzung und durch Sittenwidrigkeit bei Z 4. -/
+/-- Beispiele: Entdeckung der Täuschung am 15. März 2027; Klage am Mittwoch, 15. März 2028, noch rechtzeitig, am 16. März
+    verfristet, mit behaupteter Hemmung offen; Ausschluss durch Fortsetzung und durch Sittenwidrigkeit bei Z 4. -/
 theorem willensmangel_beispiele :
-    willensmangel .taeuschung false false ⟨2027, 3, 15⟩ ⟨2028, 3, 15⟩ = .moeglich ∧
-    willensmangel .taeuschung false false ⟨2027, 3, 15⟩ ⟨2028, 3, 16⟩ = .verfristet ∧
-    willensmangel .drohung true false ⟨2027, 3, 15⟩ ⟨2027, 4, 1⟩ = .ausgeschlossenFortsetzung ∧
-    willensmangel .umstandsIrrtum false true ⟨2027, 3, 15⟩ ⟨2027, 4, 1⟩ = .ausgeschlossenSittlich ∧
-    willensmangel .personIrrtum false true ⟨2027, 3, 15⟩ ⟨2027, 4, 1⟩ = .moeglich := by
-  decide
+    willensmangel (argKalender .offen) .taeuschung false false ⟨2027, 3, 15⟩ ⟨2028, 3, 15⟩ false = .moeglich ∧
+    willensmangel (argKalender .offen) .taeuschung false false ⟨2027, 3, 15⟩ ⟨2028, 3, 16⟩ false = .verfristet ∧
+    willensmangel (argKalender .offen) .taeuschung false false ⟨2027, 3, 15⟩ ⟨2028, 3, 16⟩ true = .offen ∧
+    willensmangel (argKalender .offen) .drohung true false ⟨2027, 3, 15⟩ ⟨2027, 4, 1⟩ false = .ausgeschlossenFortsetzung ∧
+    willensmangel (argKalender .offen) .umstandsIrrtum false true ⟨2027, 3, 15⟩ ⟨2027, 4, 1⟩ false = .ausgeschlossenSittlich ∧
+    willensmangel (argKalender .offen) .personIrrtum false true ⟨2027, 3, 15⟩ ⟨2027, 4, 1⟩ false = .moeglich := by
+  decide +kernel
+
+/-- Beispiele zum freien Endtag: Entdeckung am 18. März 2027, Ende am Samstag, 18. März 2028: am Montag, 20. März, noch möglich, am
+    21. verfristet. Entdeckung am 14. April 2027, Ende am Karfreitag, 14. April 2028: am Dienstag nach Ostern offen, am Mittwoch
+    verfristet. -/
+theorem willensmangel_freie_tage :
+    willensmangel (argKalender .offen) .taeuschung false false ⟨2027, 3, 18⟩ ⟨2028, 3, 20⟩ false = .moeglich ∧
+    willensmangel (argKalender .offen) .taeuschung false false ⟨2027, 3, 18⟩ ⟨2028, 3, 21⟩ false = .verfristet ∧
+    willensmangel (argKalender .offen) .taeuschung false false ⟨2027, 4, 14⟩ ⟨2028, 4, 18⟩ false = .offen ∧
+    willensmangel (argKalender .offen) .taeuschung false false ⟨2027, 4, 14⟩ ⟨2028, 4, 19⟩ false = .verfristet := by
+  decide +kernel
 
 /-! ## Auflösung wegen Verschuldens oder Zerrüttung (§ 15) -/
 
@@ -413,46 +436,38 @@ example :
 
 /-! ## Fristen der Verschuldensklage (§ 16 Abs 2) -/
 
-/-- § 16 Abs 2 EPG (Lesart, siehe Annahmen): Letzter Tag der Sechsmonatsfrist. `kenntnis`: Tag der Kenntnis
-    des Auflösungsgrundes; `stillstandTage`: Tage seit der Kenntnis, in denen die häusliche Gemeinschaft
-    aufgehoben war (die Frist läuft in dieser Zeit nicht); `aufforderung`: Tag des Empfangs einer Aufforderung
-    des schuldigen Partners, die Gemeinschaft herzustellen oder zu klagen (dann läuft die Frist von diesem Tag
-    an). -/
-def sechsMonateEnde (kenntnis : Datum) (stillstandTage : Nat) (aufforderung : Option Datum) : Datum :=
-  match aufforderung with
-  | some d => d.plusMonate 6
-  | none => (kenntnis.plusMonate 6).plusTage stillstandTage
+/-- **§ 16 Abs 2 EPG:** Ist die Verschuldensklage, am Tag `klage` bei Gericht eingelangt, noch rechtzeitig? Der Text entspricht
+    § 57 Abs 1 und 2 EheG, darum rechnet hier dieselbe Definition (`EheG.Scheidung.verschuldensklageZulaessig`, Folgerung): sechs Monate
+    ab `kenntnis`, verlängert um die Tage der aufgehobenen häuslichen Gemeinschaft (`stillstandTage`) oder ab dem Empfang der
+    `aufforderung`, und höchstens zehn Jahre ab dem `eintritt` des Auflösungsgrundes. Ein Ende an einem freien Tag rückt auf den
+    nächsten Werktag, am Karfreitag ist das `offen`. `hemmungBehauptet`: Hemmung der Sechsmonatsfrist nach § 14 Abs 5 (letzter Satz des
+    § 16 Abs 2). -/
+def verschuldensklageRechtzeitig (k : Fristkalender) (kenntnis : Datum) (stillstandTage : Nat) (aufforderung : Option Datum)
+    (eintritt klage : Datum) (hemmungBehauptet : Bool) : Wertung :=
+  EheG.Scheidung.verschuldensklageZulaessig k kenntnis stillstandTage aufforderung eintritt klage hemmungBehauptet
 
-/-- § 16 Abs 2 letzter Satz (Lesart, siehe Annahmen): Letzter Tag, an dem die Verschuldensklage noch
-    zulässig ist, wenn seit dem Eintritt des Auflösungsgrundes zehn Jahre verstreichen. -/
-def zehnJahreEnde (eintritt : Datum) : Datum := eintritt.plusJahre 10
+/-- Befund (§ 16 Abs 2): Zehn Jahre nach Eintritt des Auflösungsgrundes (und einer Verschiebung an einem freien Tag) ist die
+    Verschuldensklage nie mehr zulässig, wie lange die Frist auch ruht, ob aufgefordert wurde und ob eine Hemmung behauptet ist. -/
+theorem verschuldensklage_nach_zehn_jahren_nie (k : Fristkalender) (n : Datum) (s : Nat) (a : Option Datum) (e t : Datum) (b : Bool)
+    (h2000 : 2000 ≤ (e.plusJahre 10).jahr) (hr : Datum.lt (e.plusJahre 10) t = true)
+    (hs : (Regel.zivilrecht.ende k (e.plusJahre 10).toTag).spaet < t.toTag) :
+    verschuldensklageRechtzeitig k n s a e t b = .nein :=
+  EheG.Scheidung.verschuldensklage_nach_zehn_jahren_nie k n s a e t b h2000 hr hs
 
-/-- § 16 Abs 2 EPG: Ist die Verschuldensklage, am Tag `klage` erhoben, noch rechtzeitig? `eintritt`: Tag des
-    Eintritts des Auflösungsgrundes. -/
-def verschuldensklageRechtzeitig (kenntnis : Datum) (stillstandTage : Nat) (aufforderung : Option Datum)
-    (eintritt klage : Datum) : Bool :=
-  Datum.le klage (sechsMonateEnde kenntnis stillstandTage aufforderung) &&
-    Datum.le klage (zehnJahreEnde eintritt)
-
-/-- Befund (§ 16 Abs 2): Zehn Jahre nach Eintritt des Auflösungsgrundes ist die Verschuldensklage nie mehr
-    zulässig, wie lange die Frist auch ruht und ob aufgefordert wurde. -/
-theorem verschuldensklage_nach_zehn_jahren_nie (k : Datum) (s : Nat) (a : Option Datum) (e d : Datum)
-    (h : Datum.lt (zehnJahreEnde e) d = true) : verschuldensklageRechtzeitig k s a e d = false := by
-  simp [verschuldensklageRechtzeitig, Datum.le_eq_false_of_lt _ _ h]
-
-set_option maxRecDepth 100000 in
-/-- Beispiele: Kenntnis am 10. Jänner 2027, Fristende (ohne Stillstand) 10. Juli 2027; 40 Tage Stillstand
-    schieben es auf den 19. August 2027; mit Aufforderung am 1. Februar 2028 läuft die Frist bis 1. August
-    2028; zehn Jahre nach dem Eintritt am 5. Mai 2017 ist am 5. Mai 2027 Schluss. -/
+/-- Beispiele: Kenntnis am 12. Jänner 2027: Klage am Montag, 12. Juli, `ja`, am 13. `nein`. Kenntnis am 10. Jänner, Ende am Samstag,
+    10. Juli: am Montag, 12. Juli, `ja`, am 13. `nein`, mit behaupteter Hemmung `offen`. Aufforderung am 1. Februar 2028: bis 1. August
+    2028. Eintritt am 5. Mai 2017: am 5. Mai 2027 `ja`, am 7. Mai `nein`, obwohl die Sechsmonatsfrist noch ruht. -/
 theorem fristen_beispiele :
-    sechsMonateEnde ⟨2027, 1, 10⟩ 0 none = ⟨2027, 7, 10⟩ ∧
-    sechsMonateEnde ⟨2027, 1, 10⟩ 40 none = ⟨2027, 8, 19⟩ ∧
-    sechsMonateEnde ⟨2027, 1, 10⟩ 400 (some ⟨2028, 2, 1⟩) = ⟨2028, 8, 1⟩ ∧
-    verschuldensklageRechtzeitig ⟨2027, 1, 10⟩ 0 none ⟨2027, 1, 1⟩ ⟨2027, 7, 10⟩ = true ∧
-    verschuldensklageRechtzeitig ⟨2027, 1, 10⟩ 0 none ⟨2027, 1, 1⟩ ⟨2027, 7, 11⟩ = false ∧
-    verschuldensklageRechtzeitig ⟨2027, 1, 10⟩ 400 none ⟨2017, 5, 5⟩ ⟨2027, 5, 5⟩ = true ∧
-    verschuldensklageRechtzeitig ⟨2027, 1, 10⟩ 400 none ⟨2017, 5, 5⟩ ⟨2027, 5, 6⟩ = false := by
-  decide
+    verschuldensklageRechtzeitig (argKalender .offen) ⟨2027, 1, 12⟩ 0 none ⟨2027, 1, 1⟩ ⟨2027, 7, 12⟩ false = .ja ∧
+    verschuldensklageRechtzeitig (argKalender .offen) ⟨2027, 1, 12⟩ 0 none ⟨2027, 1, 1⟩ ⟨2027, 7, 13⟩ false = .nein ∧
+    verschuldensklageRechtzeitig (argKalender .offen) ⟨2027, 1, 10⟩ 0 none ⟨2027, 1, 1⟩ ⟨2027, 7, 12⟩ false = .ja ∧
+    verschuldensklageRechtzeitig (argKalender .offen) ⟨2027, 1, 10⟩ 0 none ⟨2027, 1, 1⟩ ⟨2027, 7, 13⟩ false = .nein ∧
+    verschuldensklageRechtzeitig (argKalender .offen) ⟨2027, 1, 10⟩ 0 none ⟨2027, 1, 1⟩ ⟨2027, 7, 13⟩ true = .offen ∧
+    verschuldensklageRechtzeitig (argKalender .offen) ⟨2027, 1, 10⟩ 400 (some ⟨2028, 2, 1⟩) ⟨2027, 1, 1⟩ ⟨2028, 8, 1⟩ false = .ja ∧
+    verschuldensklageRechtzeitig (argKalender .offen) ⟨2027, 1, 10⟩ 400 (some ⟨2028, 2, 1⟩) ⟨2027, 1, 1⟩ ⟨2028, 8, 2⟩ false = .nein ∧
+    verschuldensklageRechtzeitig (argKalender .offen) ⟨2027, 1, 10⟩ 400 none ⟨2017, 5, 5⟩ ⟨2027, 5, 5⟩ false = .ja ∧
+    verschuldensklageRechtzeitig (argKalender .offen) ⟨2027, 1, 10⟩ 400 none ⟨2017, 5, 5⟩ ⟨2027, 5, 7⟩ false = .nein := by
+  decide +kernel
 
 /-! ## Schuldausspruch (§ 17) -/
 

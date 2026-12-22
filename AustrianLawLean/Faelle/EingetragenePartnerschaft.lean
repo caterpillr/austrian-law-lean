@@ -42,7 +42,8 @@ Aufteilung bekommt Lena Sachen im Wert von 30 000 Euro, Mira Sachen im Wert von 
   verwandt, nicht verheiratet; Form und Behörde sind gewahrt: zulässig. Am 12. Februar 2027 gilt die Fassung des § 5
   seit 1. August 2025 (§ 45 Abs 5). Beide behalten ihren Namen (§ 7 EPG).
 * **Frist der Verschuldensklage (Frage 2, `klagefrist`):** Die Sechsmonatsfrist ab Kenntnis (10. Jänner 2028) endet
-  im Modell am 10. Juli 2028; die Klage am 3. Juli ist rechtzeitig, am 11. Juli wäre sie verfristet. Die
+  im Modell am 10. Juli 2028, einem Montag; die Klage am 3. Juli ist rechtzeitig, am 11. Juli wäre sie verfristet (eine
+  Hemmung ist nicht behauptet). Die
   Zehnjahresgrenze ab Eintritt des Grundes (1. Dezember 2027) hindert nicht. Die häusliche Gemeinschaft besteht, die
   Frist ruht also nicht.
 * **Untreue und Schuldausspruch (Frage 3, `einordnung_und_urteil`):** Untreue nennt der Wortlaut des § 15 Abs 1
@@ -101,10 +102,10 @@ theorem begruendung :
 set_option maxRecDepth 100000 in
 /-- Frage 2: Kenntnis 10. Jänner 2028, Eintritt 1. Dezember 2027, ohne Stillstand und Aufforderung. -/
 theorem klagefrist :
-    Aufloesung.verschuldensklageRechtzeitig ⟨2028, 1, 10⟩ 0 none ⟨2027, 12, 1⟩ ⟨2028, 7, 3⟩ = true ∧
-    Aufloesung.verschuldensklageRechtzeitig ⟨2028, 1, 10⟩ 0 none ⟨2027, 12, 1⟩ ⟨2028, 7, 10⟩ = true ∧
-    Aufloesung.verschuldensklageRechtzeitig ⟨2028, 1, 10⟩ 0 none ⟨2027, 12, 1⟩ ⟨2028, 7, 11⟩ = false := by
-  decide
+    Aufloesung.verschuldensklageRechtzeitig (Grundlagen.Fristende.argKalender .offen) ⟨2028, 1, 10⟩ 0 none ⟨2027, 12, 1⟩ ⟨2028, 7, 3⟩ false = .ja ∧
+    Aufloesung.verschuldensklageRechtzeitig (Grundlagen.Fristende.argKalender .offen) ⟨2028, 1, 10⟩ 0 none ⟨2027, 12, 1⟩ ⟨2028, 7, 10⟩ false = .ja ∧
+    Aufloesung.verschuldensklageRechtzeitig (Grundlagen.Fristende.argKalender .offen) ⟨2028, 1, 10⟩ 0 none ⟨2027, 12, 1⟩ ⟨2028, 7, 11⟩ false = .nein := by
+  decide +kernel
 
 /-- Frage 3: Einordnung der Untreue und Schuldausspruch ohne Mitschuld der klagenden Partei. -/
 theorem einordnung_und_urteil :
