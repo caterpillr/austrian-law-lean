@@ -852,6 +852,8 @@ class TestLand(unittest.TestCase):
             haupt = next(s["md"] for s in self.seiten if s["rel_url"] == z["rel_url"])
             self.assertIn(f"Abfrage={gs.LAND_KREIS[land]}&Gesetzesnummer={nr}", haupt)
         self.assertNotIn("Dokumente/Bundesnormen/L", "".join(s["md"] for s in self.seiten))
+        # jedes Kürzel eines Landesgesetzes hat eine Seite (beim Bund regelt das `test_tabelle_aller_gesetze`)
+        self.assertEqual([(z["kreis"], z["kurz"]) for z in self.zahlen["alle"] if z["kreis"] != "Bund" and not z["detail"]], [])
 
     def test_land_tags_nur_aus_zitierenden_modulen(self) -> None:
         """Ein Tag eines anderen Landes mit derselben Gesetzesnummer zählt nicht: nur die Module aus `dateien` der Norm."""
@@ -890,6 +892,9 @@ class TestLand(unittest.TestCase):
         self.assertEqual(gg.ohne_bezeichnung(u, "§ 1"), "Errichtung")
         self.assertEqual(gg.ohne_bezeichnung("§ 1 | Widmung", "§ 1"), "Widmung")
         self.assertEqual(gg.ohne_bezeichnung("§ 1a Widmung", "§ 1"), "§ 1a Widmung")
+        self.assertEqual(gg.ohne_bezeichnung("Kostenbeitrag | § 45a", "§ 45a"), "Kostenbeitrag")
+        self.assertEqual(gg.ohne_bezeichnung("§36 | Wahlkosten", "§ 36"), "Wahlkosten")
+        self.assertEqual(gg.ohne_bezeichnung("§ 1. | Mindeststandards", "Art. 1 § 1"), "Mindeststandards")
         self.assertEqual(gg.ohne_bezeichnung("Artikel 14 | Landtagsklubs", "Art. 14"), "Landtagsklubs")
         self.assertEqual(gg.ohne_bezeichnung("Artikel 14", "Art. 14"), "")   # als Gliederung eines Landesgesetzes entfällt sie
         self.assertEqual(gg.doc_url("LKT40015697"), "https://ogd.ris.bka.gv.at/Dokumente/Landesnormen/LKT40015697/LKT40015697.xml")

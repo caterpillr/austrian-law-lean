@@ -204,12 +204,22 @@ def _ist_einheit(text: str) -> bool:
 
 
 def ohne_bezeichnung(ueberschrift: str, nr: str) -> str:
-    """Landesrecht wiederholt die Bezeichnung in der Überschrift („§ 1 Errichtung“); die Tabelle führt sie in eigener Spalte."""
-    muster = re.escape(nr)
+    """Landesrecht wiederholt die Bezeichnung in der Überschrift („§ 1 Errichtung“, „Kostenbeitrag | § 45a“); die Tabelle führt sie in
+    eigener Spalte. Jeder mit „ | “ verbundene Teil verliert sie am Anfang, ein dann leerer Teil entfällt."""
+    if not nr:
+        return ueberschrift
+    muster = re.escape(nr).replace("§\\ ", "§ ?")
     if nr.startswith("Art. "):
         muster = r"(?:Art\.?|Artikel) " + re.escape(nr[5:])
-    m = re.match(muster + r"(?![\w(])\.?", ueberschrift) if nr else None
-    return ueberschrift[m.end():].lstrip(" .:|–-") if m else ueberschrift
+        if p := re.search(r" § ?(\w+)$", nr):   # „Art. 1 § 2“: die Überschrift nennt nur den Paragraphen
+            muster = rf"(?:{muster}|§ ?{p.group(1)})"
+    teile = []
+    for t in ueberschrift.split(" | "):
+        m = re.match(muster + r"(?![\w(])\.?", t)
+        t = t[m.end():].lstrip(" .:|–-") if m else t
+        if t:
+            teile.append(t)
+    return " | ".join(teile)
 
 
 def liste_holen(gesetzesnummer: str, datum: str, land: str | None = None) -> list[dict]:
