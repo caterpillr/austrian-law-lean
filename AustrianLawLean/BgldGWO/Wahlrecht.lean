@@ -56,8 +56,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Am 22. Dezember 2026 im RIS mit der Normbezeichnung „GdWO Bgld 1992“ abgefragt: beim VwGH vier Treffer (zwei Entscheidungen),
-beim VfGH 30 Trefferzeilen (Entscheidungstexte und Rechtssätze). Vom VfGH wurden vier Rechtssätze gelesen, keine Volltexte; die übrigen Treffer sind **nicht** gelesen. Zum
-Wohnsitz:
+beim VfGH 30 Trefferzeilen (Entscheidungstexte und Rechtssätze). Vom VfGH sind einzelne Rechtssätze und die Volltexte
+B 2515/97 und B 123/08 gelesen; die übrigen Treffer sind **nicht** gelesen. Zum Wohnsitz:
 
 * VfGH 1. 3. 1999, B 2515/97 (ECLI:AT:VFGH:1999:B2515.1997): keine Bedenken gegen die Wohnsitzregelung des § 17 Abs 2; es genügt
   einer von mehreren möglichen Mittelpunkten, auf ein überwiegendes oder ausschließliches Vorliegen der Kriterien kommt es nicht
@@ -66,9 +66,11 @@ Wohnsitz:
   einen Anknüpfungspunkt von Lebensbeziehungen zu haben (ECLI:AT:VFGH:2008:B123.2008: »bis auf weiteres«); das kann auf mehrere
   Wohnsitze zutreffen.
 
-Beide Rechtssätze (1999, 2008) nennen die Bedingung von mindestens zwei Lebensbereichen nicht; das Modell folgt dafür dem
-Wortlaut. Zum Wahlalter am Tag nach der Wahl und zum Zusammentreffen von § 17 Abs 1 und Abs 3
-enthalten die gelesenen Rechtssätze nichts.
+Beide Entscheidungen ergingen zu früheren Fassungen des § 17. Ihre Rechtssätze nennen die Bedingung von mindestens zwei
+Lebensbereichen nicht; die Volltexte geben sie beim Wortlaut wieder, entscheiden aber nicht über sie. Das Modell folgt
+dafür dem Wortlaut. VfGH 25. 6. 1997, G 287/97 (ECLI:AT:VFGH:1997:G287.1997), hat § 17 in der Fassung LGBl. Nr. 9/1996 als
+verfassungswidrig beurteilt (Unterschied nach dem Land des Hauptwohnsitzes); das betrifft nicht den heutigen Wortlaut. Zum
+Wahlalter am Tag nach der Wahl und zum Zusammentreffen von § 17 Abs 1 und Abs 3 enthalten die gelesenen Stellen nichts.
 
 ## Befunde
 

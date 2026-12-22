@@ -24,9 +24,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Am 22. Dezember 2026 im RIS mit der Normbezeichnung „GdWO Bgld 1992“ abgefragt: beim VwGH vier Treffer (zwei Entscheidungen),
-beim VfGH 30 Trefferzeilen (Entscheidungstexte und Rechtssätze). Vom VfGH wurden vier Rechtssätze gelesen (keiner zu § 106), keine Volltexte; die übrigen Treffer sind
-**nicht** gelesen. Die vier gelesenen
-Rechtssätze entscheiden nicht, ob § 106 Abs 1 eine vom Wahltag zurückgerechnete Frist verschiebt. Die Modelle
+beim VfGH 30 Trefferzeilen (Entscheidungstexte und Rechtssätze). Vom VfGH sind einzelne Rechtssätze und zwei Volltexte zum
+Wohnsitz (§ 17) gelesen; die übrigen Treffer sind **nicht** gelesen. Die gelesenen Stellen entscheiden nicht, ob § 106 Abs 1
+eine vom Wahltag zurückgerechnete Frist verschiebt. Die Modelle
 dieser Datei beruhen daher auf dem Gesetzeswortlaut und den genannten Lesarten.
 
 ## Befunde
