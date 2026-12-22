@@ -16,11 +16,15 @@ Wegwerf-Kopie des Repos (git clone --shared nach /tmp, ändert das Repo nicht).
   Erzeugung und von vor der Aufteilung des Stands, mit Konflikt (Treiber meldet die von Hand gepflegte Tabelle,
   `stand.json` gelöscht gegen geändert) und ohne: Die Zeile eines neuen Moduls ohne Kopfzeile landet in seinem Kopf,
   die Norm des alten Branches im Stand, der Stand von main bleibt.
-Aufruf: `python3 verify/test_integrieren.py` (etwa 30 bis 60 Sekunden).
+Jedes Szenario hat seine eigene Kopie; sie laufen auf bis zu vier Prozessen (`tools/parallel.py`, `PRUEFUNG_PROZESSE=1` schaltet
+das ab), die Ausgabe steht immer in derselben Reihenfolge.
+Aufruf: `python3 verify/test_integrieren.py` (etwa 30 Sekunden, mit einem Prozess rund 90).
 """
 
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import shutil
 import subprocess
@@ -30,6 +34,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
+import parallel  # noqa: E402
 import stand_daten  # noqa: E402
 fehler = 0
 
@@ -80,7 +85,7 @@ def klon(d: Path, treiber: bool) -> Path:
     """Wegwerf-Kopie des Repos mit den Werkzeugen aus dem Arbeitsverzeichnis, Branch `main`."""
     repo = d / "repo"
     sh(ROOT, "git", "clone", "-q", "--shared", "--no-checkout", str(ROOT), str(repo))
-    sh(repo, "git", "checkout", "-q", "-b", "main", "HEAD")
+    sh(repo, "git", "checkout", "-q", "-B", "main", "HEAD")   # -B: `git clone` legt main an, wenn ROOT auf main steht
     for f in ("tools/integrieren.py", "tools/grundrechte_karte.py", "tools/saetze.py", "tools/merge_stand.py",
               "tools/git_einrichten.sh", "tools/stand_daten.py", "tools/module_erzeugen.py", ".gitattributes"):
         shutil.copy(ROOT / f, repo / f)
@@ -297,7 +302,7 @@ def _alter_zweig(repo: Path, name: str, basis: str, modul: str, nor: str) -> str
     return neu
 
 
-def alte_zweige_beide_richtungen() -> None:
+def alter_zweig_richtung(i: int) -> None:
     """Branch von vor der Erzeugung (und vor der Aufteilung des Stands) in beiden Richtungen: alter Branch in main
     (MERGE_HEAD alt) und main in den alten Branch (HEAD alt, so geht das PR-Verfahren; PR #1110/#1111). Mit Konflikt
     (Treiber meldet die von Hand gepflegte Tabelle, stand.json gelöscht gegen geändert) und ohne Konflikt (Merge geht
@@ -309,45 +314,45 @@ def alte_zweige_beide_richtungen() -> None:
         return
     faelle = [("aufteilung-in-main", vor_aufteilung, False, True), ("main-in-aufteilung", vor_aufteilung, True, True),
               ("erzeugung-in-main", vor_erzeugung, False, False), ("main-in-erzeugung", vor_erzeugung, True, False)]
-    for i, (name, basis, umgekehrt, mit_konflikt) in enumerate(faelle):
-        d = Path(tempfile.mkdtemp(prefix="integrieren-richtung-"))
-        try:
-            repo = klon(d, True)
-            modul, nor = f"AltZweig{i}", f"NOR9999007{i}"
-            neu = _alter_zweig(repo, name, basis, modul, nor)
-            attr = Path(sh(repo, "git", "rev-parse", "--git-common-dir").stdout.strip())
-            attr = (attr if attr.is_absolute() else repo / attr) / "info" / "attributes"
-            if not mit_konflikt:   # Merge ohne Konflikt wie mit einer älteren Kopie des Treibers
-                attr.write_text(attr.read_text(encoding="utf-8") + "site/module.md merge=union\n", encoding="utf-8")
-            sh(repo, "git", "checkout", "-q", name if umgekehrt else "main")
-            r = sh(repo, "git", "merge", "--no-ff", "-q", "--no-edit", "main" if umgekehrt else name, ok=False)
-            pruefe((r.returncode != 0) == mit_konflikt, f"{name}: Merge {'mit' if mit_konflikt else 'ohne'} Konflikt erwartet: "
-                   f"{r.stdout[-300:]}{r.stderr[-300:]}")
-            if mit_konflikt:
-                pruefe("von Hand gepflegte Tabelle" in r.stderr, f"{name}: Treiber meldet die alte Tabelle: {r.stderr[-400:]}")
-            r = sh(repo, "python3", "tools/integrieren.py", "--nach-merge", ok=False)
-            pruefe(r.returncode == 0, f"{name}: --nach-merge: {r.stdout}{r.stderr}")
-            pruefe(sh(repo, "git", "diff", "--name-only", "--diff-filter=U").stdout.split() == [], f"{name}: alles gelöst")
-            sh(repo, "git", "commit", "-q", "--no-edit", *([] if mit_konflikt else ["--amend"]))
-            kopf = (repo / "AustrianLawLean" / "ABGB" / f"{modul}.lean").read_text(encoding="utf-8")
-            pruefe(f"-- Modultabelle: § 9977 ABGB | `{name}_satz`" in kopf, f"{name}: Zeile des neuen Moduls im Kopf")
-            pruefe(f"vier Rechtssätze ({name})" in (repo / "AustrianLawLean/ABGB/Eigentum.lean").read_text(encoding="utf-8"),
-                   f"{name}: geänderte Zeile im Kopf")
-            pruefe(f"Ein Satz aus {name}." in (repo / "site" / "module-text.md").read_text(encoding="utf-8"), f"{name}: Fließtext")
-            pruefe(neu in (repo / "site" / "module.md").read_text(encoding="utf-8"), f"{name}: Zeile in der Tabelle")
-            r = sh(repo, "python3", "tools/module_erzeugen.py", "--pruefen", ok=False)
-            pruefe(r.returncode == 0, f"{name}: erzeugte Dateien aktuell: {r.stdout[-400:]}")
-            pruefe(not (repo / stand_daten.ALT).exists() and stand_daten.pruefen(repo) == [],
-                   f"{name}: stand/ in Ordnung, kein stand.json: {stand_daten.pruefen(repo)[:3]}")
-            s = stand_daten.laden(repo)
-            hauptlinie = stand_daten.laden_rev("main", repo) if umgekehrt else stand_daten.laden_rev("HEAD^1", repo)
-            pruefe(any(n.get("dokumentnummer") == nor for n in s["normen"]), f"{name}: Norm des alten Zweigs im Stand")
-            pruefe(len(s["normen"]) == len(hauptlinie["normen"]) + 1, f"{name}: Stand von main bleibt "
-                   f"({len(s['normen'])} gegen {len(hauptlinie['normen'])} + 1)")
-            pruefe(sh(repo, "git", "status", "--porcelain").stdout.strip() == "", f"{name}: alles committet")
-        finally:
-            shutil.rmtree(d, ignore_errors=True)
-    print("alte Zweige in beiden Richtungen, mit und ohne Konflikt: Zeilen in den Modulköpfen, Stand nachgemergt")
+    name, basis, umgekehrt, mit_konflikt = faelle[i]
+    d = Path(tempfile.mkdtemp(prefix="integrieren-richtung-"))
+    try:
+        repo = klon(d, True)
+        modul, nor = f"AltZweig{i}", f"NOR9999007{i}"
+        neu = _alter_zweig(repo, name, basis, modul, nor)
+        attr = Path(sh(repo, "git", "rev-parse", "--git-common-dir").stdout.strip())
+        attr = (attr if attr.is_absolute() else repo / attr) / "info" / "attributes"
+        if not mit_konflikt:   # Merge ohne Konflikt wie mit einer älteren Kopie des Treibers
+            attr.write_text(attr.read_text(encoding="utf-8") + "site/module.md merge=union\n", encoding="utf-8")
+        sh(repo, "git", "checkout", "-q", name if umgekehrt else "main")
+        r = sh(repo, "git", "merge", "--no-ff", "-q", "--no-edit", "main" if umgekehrt else name, ok=False)
+        pruefe((r.returncode != 0) == mit_konflikt, f"{name}: Merge {'mit' if mit_konflikt else 'ohne'} Konflikt erwartet: "
+               f"{r.stdout[-300:]}{r.stderr[-300:]}")
+        if mit_konflikt:
+            pruefe("von Hand gepflegte Tabelle" in r.stderr, f"{name}: Treiber meldet die alte Tabelle: {r.stderr[-400:]}")
+        r = sh(repo, "python3", "tools/integrieren.py", "--nach-merge", ok=False)
+        pruefe(r.returncode == 0, f"{name}: --nach-merge: {r.stdout}{r.stderr}")
+        pruefe(sh(repo, "git", "diff", "--name-only", "--diff-filter=U").stdout.split() == [], f"{name}: alles gelöst")
+        sh(repo, "git", "commit", "-q", "--no-edit", *([] if mit_konflikt else ["--amend"]))
+        kopf = (repo / "AustrianLawLean" / "ABGB" / f"{modul}.lean").read_text(encoding="utf-8")
+        pruefe(f"-- Modultabelle: § 9977 ABGB | `{name}_satz`" in kopf, f"{name}: Zeile des neuen Moduls im Kopf")
+        pruefe(f"vier Rechtssätze ({name})" in (repo / "AustrianLawLean/ABGB/Eigentum.lean").read_text(encoding="utf-8"),
+               f"{name}: geänderte Zeile im Kopf")
+        pruefe(f"Ein Satz aus {name}." in (repo / "site" / "module-text.md").read_text(encoding="utf-8"), f"{name}: Fließtext")
+        pruefe(neu in (repo / "site" / "module.md").read_text(encoding="utf-8"), f"{name}: Zeile in der Tabelle")
+        r = sh(repo, "python3", "tools/module_erzeugen.py", "--pruefen", ok=False)
+        pruefe(r.returncode == 0, f"{name}: erzeugte Dateien aktuell: {r.stdout[-400:]}")
+        pruefe(not (repo / stand_daten.ALT).exists() and stand_daten.pruefen(repo) == [],
+               f"{name}: stand/ in Ordnung, kein stand.json: {stand_daten.pruefen(repo)[:3]}")
+        s = stand_daten.laden(repo)
+        hauptlinie = stand_daten.laden_rev("main", repo) if umgekehrt else stand_daten.laden_rev("HEAD^1", repo)
+        pruefe(any(n.get("dokumentnummer") == nor for n in s["normen"]), f"{name}: Norm des alten Zweigs im Stand")
+        pruefe(len(s["normen"]) == len(hauptlinie["normen"]) + 1, f"{name}: Stand von main bleibt "
+               f"({len(s['normen'])} gegen {len(hauptlinie['normen'])} + 1)")
+        pruefe(sh(repo, "git", "status", "--porcelain").stdout.strip() == "", f"{name}: alles committet")
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+    print(f"alter Zweig {name}, {'mit' if mit_konflikt else 'ohne'} Konflikt: Zeile im Modulkopf, Stand nachgemergt")
 
 
 def gleich_bezeichnet() -> None:
@@ -413,15 +418,50 @@ def gleich_bezeichnet() -> None:
     pruefe(r.returncode == 2 and "Traceback" not in r.stderr, f"unbekannte Option: {r.returncode} {r.stderr[-300:]}")
 
 
-gleich_bezeichnet()
+# Die Szenarien, jedes in seiner eigenen Kopie des Repos, in der Reihenfolge der Ausgabe
+SZENARIEN = {
+    "1 lauf 9001 9002": lambda: lauf(["9001", "9002"]),
+    "2 lauf 9002 9001": lambda: lauf(["9002", "9001"]),
+    "3 lauf mit Treiber": lambda: lauf(["9001", "9002"], treiber=True),
+    "4 Treiberfälle": treiber_faelle,
+    "5 alter Branch": alter_branch,
+    "6 Richtung 0": lambda: alter_zweig_richtung(0),
+    "7 Richtung 1": lambda: alter_zweig_richtung(1),
+    "8 Richtung 2": lambda: alter_zweig_richtung(2),
+    "9 Richtung 3": lambda: alter_zweig_richtung(3),
+}
 
-a = lauf(["9001", "9002"])
-b = lauf(["9002", "9001"])
-pruefe(a == b, "Ergebnis hängt von der Reihenfolge ab")
-c = lauf(["9001", "9002"], treiber=True)
-treiber_faelle()
-alter_branch()
-alte_zweige_beide_richtungen()
-pruefe(c[0] == a[0], "mit Merge-Treiber: andere Einträge im Stand als ohne")
-print("OK: integrieren" if fehler == 0 else f"{fehler} Fehler")
-sys.exit(1 if fehler else 0)
+
+def szenarien(gruppe: list[str]) -> list[tuple[str, tuple]]:
+    """Für `parallel.verteilen`: je Szenario (Ergebnis, Zahl der Fehler, Ausgabe). Ein Abbruch (`sh`) zählt als Fehler."""
+    global fehler
+    aus = []
+    for name in gruppe:
+        fehler, text, wert = 0, io.StringIO(), None
+        with contextlib.redirect_stdout(text):
+            try:
+                wert = SZENARIEN[name]()
+            except (Exception, SystemExit) as e:
+                pruefe(False, f"{name}: abgebrochen: {type(e).__name__}: {e}")
+        aus.append((name, (wert, fehler, text.getvalue())))
+    return aus
+
+
+def main() -> int:
+    global fehler
+    gleich_bezeichnet()
+    erg = parallel.verteilen(szenarien, SZENARIEN)
+    pruefe(list(erg) == list(SZENARIEN), f"nicht alle Szenarien gelaufen: {list(erg)}")
+    for _, n, text in erg.values():
+        print(text, end="")
+        fehler += n
+    a, b, c = (erg[k][0] for k in list(SZENARIEN)[:3])
+    if a and b and c:
+        pruefe(a == b, "Ergebnis hängt von der Reihenfolge ab")
+        pruefe(c[0] == a[0], "mit Merge-Treiber: andere Einträge im Stand als ohne")
+    print("OK: integrieren" if fehler == 0 else f"{fehler} Fehler")
+    return 1 if fehler else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
