@@ -39,4 +39,8 @@ Geänderte Module samt Aufrufern mit `--wfail` gebaut; `module_erzeugen.py --pru
 `zitate_gate.py`, `hinweise.py --nur-fehler`, `stellen.py --streng`, `kernlogik.py`, `hash_gate.py`, `test_ris.py`, `test_gesetze.py`
 und `gesetze_gliederung.py pruefen` (ohne Hinweis zu den vier Gesetzen) ohne Fehler.
 Beim letzten Lauf meldete `hinweise.py` einen Fehler außerhalb dieses PR (`BTVG/Ratenplan.lean`, Angaben zu RS0135237).
-Nicht gelaufen: Gate, Vollbau, `Axioms.lean`, Snapshots, Webseitenbau.
+Beim Schreiben ohne Gate, Vollbau und Webseitenbau; das Gate steht am Ende.
+
+## Gate
+
+Volles Gate am 22. 12. 2026 auf 68b7f559 (main bis e9af8790 eingemischt): alle 18 Prüfungen grün, samt Negativkontrollen.
