@@ -3026,6 +3026,7 @@ import AustrianLawLean.WEG.Eigentuemergemeinschaft
 import AustrianLawLean.WEG.Eigentuemervertreter
 import AustrianLawLean.WEG.Erloeschen
 import AustrianLawLean.WEG.ErtraegnisseAbrechnung
+import AustrianLawLean.WEG.FortsetzungBaufuehrungInsolvenz
 import AustrianLawLean.WEG.Frist
 import AustrianLawLean.WEG.KlageEinverleibung
 import AustrianLawLean.WEG.MietverhaeltnisEinverleibung
@@ -3033,9 +3034,13 @@ import AustrianLawLean.WEG.Minderheit
 import AustrianLawLean.WEG.MindestanteilBindung
 import AustrianLawLean.WEG.NutzflaecheNutzwert
 import AustrianLawLean.WEG.Partnerschaft
+import AustrianLawLean.WEG.SchlussUebergang
+import AustrianLawLean.WEG.UebergehenWohnungseigentum
 import AustrianLawLean.WEG.UnwirksameVereinbarungen
+import AustrianLawLean.WEG.VerfahrenGebuehren
 import AustrianLawLean.WEG.Verwaltervertrag
 import AustrianLawLean.WEG.Verwaltung
+import AustrianLawLean.WEG.VorlaeufigesWohnungseigentum
 import AustrianLawLean.WEG.Vorzugspfandrecht
 import AustrianLawLean.WerbeAbgG.Abgabe
 import AustrianLawLean.WettbG.Anmeldegebuehr
