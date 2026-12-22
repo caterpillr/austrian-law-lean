@@ -128,3 +128,7 @@ Das Review fand ein falsches Ergebnis: § 25 Abs 3 GSpG rechnete die drei Jahre 
 * § 13 PHG: frühere Fassung als Verjährung mit Eingabe der Hemmung; § 19 und die Richtlinie (EU) 2024/2853 aufgenommen.
 * § 1489 ABGB: Der mit dem Monatsmodell gestrichene Satz zur späteren Kenntnis gilt jetzt im Kalendermodell (`spaetere_kenntnis_nie_frueher`).
 * `site/befunde.md`: zwei Verweise auf gestrichene Sätze umgestellt.
+
+## Gate
+
+Volles Gate am 22. 12. 2026 auf 52487caf: alle Prüfungen grün; Negativkontrollen übersprungen, weil kein Prüfcode geändert ist.
