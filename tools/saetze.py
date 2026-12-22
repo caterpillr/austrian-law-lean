@@ -27,7 +27,6 @@ Satzgrenzen sind Punkt, Frage- und Ausrufezeichen vor einem neuen Wort, nicht ab
 from __future__ import annotations
 
 import argparse
-import glob
 import html
 import json
 import os
@@ -82,11 +81,33 @@ def stand() -> dict:
     return _STAND
 
 
+_NOR_INDEX: tuple[dict, int, dict[str, dict], dict[str, dict]] | None = None
+
+
+def _nor_index() -> tuple[dict[str, dict], dict[str, dict]]:
+    """Dokumentnummer → erster Eintrag, und Dokumentnummer einer älteren Fassung → erster Eintrag, der sie führt (je Stand einmal
+    gebaut; `norm_zu_nor` wird je Tag und Paragraph tausendfach gerufen)."""
+    global _NOR_INDEX
+    s = stand()
+    # Der Stand selbst steht im Schlüssel (Vergleich mit `is`), nicht `id(s)`: Eine `id` kann nach dem Freigeben neu vergeben werden.
+    if _NOR_INDEX is None or _NOR_INDEX[0] is not s or _NOR_INDEX[1] != len(s["normen"]):
+        aktuell: dict[str, dict] = {}
+        hist: dict[str, dict] = {}
+        for n in s["normen"]:
+            if (dn := n.get("dokumentnummer")) is not None:
+                aktuell.setdefault(dn, n)
+            for h in n.get("historisch", []):
+                hist.setdefault(h, n)
+        _NOR_INDEX = (s, len(s["normen"]), aktuell, hist)
+    return _NOR_INDEX[2], _NOR_INDEX[3]
+
+
 def norm_zu_nor(nor: str, historisch: bool = True) -> dict | None:
     """Eintrag in stand.json zur Dokumentnummer; mit `historisch` auch der Eintrag, der sie als ältere Fassung führt."""
-    n = next((n for n in stand()["normen"] if n.get("dokumentnummer") == nor), None)
+    aktuell, hist = _nor_index()
+    n = aktuell.get(nor)
     if n is None and historisch:
-        n = next((n for n in stand()["normen"] if nor in n.get("historisch", [])), None)
+        n = hist.get(nor)
     return n
 
 
@@ -626,18 +647,42 @@ def _suche(name: str) -> Path | None:
 
 
 _GF_PFAD: dict[str, Path] = {}
+_GF_LISTEN: dict[str, tuple[int, list[str]]] = {}
+_GF_MTIME_SCHONFRIST_NS = 2_000_000_000
+
+
+def _gf_dateien(d: Path) -> list[str]:
+    """Namen aller Gesamtfassungen `GF_*.html` in `d`, sortiert. Ein Durchlauf des Verzeichnisses (rund 17 000 Dateien) je Lauf;
+    ändert sich der Änderungszeitpunkt des Verzeichnisses (eine Fassung wurde geholt), wird neu gelesen. Die Zeitstempel der
+    Dateisysteme sind grob: Ist der Änderungszeitpunkt jünger als `_GF_MTIME_SCHONFRIST_NS`, kann im selben Zeitschritt noch eine
+    Datei hinzukommen, ohne dass er sich ändert; dann wird die Liste nicht gemerkt (nächster Aufruf liest neu)."""
+    try:
+        mtime = os.stat(d).st_mtime_ns
+    except OSError:
+        return []
+    alt = _GF_LISTEN.get(str(d))
+    if alt is None or alt[0] != mtime:
+        with os.scandir(d) as it:
+            namen = sorted(e.name for e in it if e.name.startswith("GF_") and e.name.endswith(".html"))
+        if time.time_ns() - mtime < _GF_MTIME_SCHONFRIST_NS:
+            _GF_LISTEN.pop(str(d), None)
+            return namen
+        alt = _GF_LISTEN[str(d)] = (mtime, namen)
+    return alt[1]
 
 
 def _gf(gesnr: str) -> Path | None:
     """Neueste gespeicherte Gesamtfassung des Gesetzes im Zwischenspeicher. Treffer werden je Lauf gemerkt: Das Durchsuchen
     der Verzeichnisse (je rund 17 000 Dateien) bei jedem Aufruf kostete `tools/stellen.py` Minuten. Fehlschläge werden
-    nicht gemerkt, damit eine im Lauf geholte Fassung gefunden wird."""
+    nicht gemerkt, damit eine im Lauf geholte Fassung gefunden wird; das Verzeichnis wird dafür nur neu gelesen, wenn sich sein
+    Änderungszeitpunkt ändert."""
     if gesnr in _GF_PFAD:
         return _GF_PFAD[gesnr]
+    kopf = f"GF_{gesnr}_"
     for d in cache_verzeichnisse():
-        f = sorted(glob.glob(str(d / f"GF_{gesnr}_*.html")))
+        f = [n for n in _gf_dateien(d) if n.startswith(kopf)]
         if f:
-            _GF_PFAD[gesnr] = Path(f[-1])
+            _GF_PFAD[gesnr] = d / f[-1]
             return _GF_PFAD[gesnr]
     return None
 
@@ -803,7 +848,8 @@ def rohtext(nor: str, ueberschriften: bool = True) -> str | None:
         if e and e.get("gesetzesnummer"):
             # nur gleich bezeichnete Blöcke (kein „§ 8“ → „Art. 1 § 8“ wie in gf_treffer): die Menge der offline
             # prüfbaren Zitate bleibt dieselbe wie vor Paket 28 (Ratsche in verify/zitate_gate.py)
-            treffer = [f for b, f in gf_bloecke(e["gesetzesnummer"]) if b == norm_pid(e)]
+            ziel = norm_pid(e)
+            treffer = [f for b, f in gf_bloecke(e["gesetzesnummer"]) if b == ziel]
             frag = treffer[0] if len(treffer) == 1 else None
     if frag is None:
         return None

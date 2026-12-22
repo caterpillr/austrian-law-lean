@@ -12,6 +12,7 @@ dass die Nummern der Instanzen Bestimmungen ihres Gesetzes sind; und dass Karte,
 from __future__ import annotations
 
 import json
+import os
 import re
 import shutil
 import sys
@@ -149,6 +150,19 @@ class Echt(unittest.TestCase):
         (`.ris-cache/gruppen/<Gesetzesnummer>_<Stichtag>.json`, auch der des Haupt-Checkouts), gegen deren Nummern."""
         umfang = {(e["kreis"], e["gesetzesnummer"]): e["dokumente"] for e in UMFANG["gesetze"]}
         geprueft = 0
+        verzeichnisse: dict[Path, dict[str, list[Path]]] = {}   # je Zwischenspeicher: Namen der Dateien `<vorn>JJJJ-MM-TT.json` nach `vorn`
+
+        def andere_staende(ordner: Path, vorn: str) -> list[Path]:
+            """Wie `sorted((ordner / UNTER).glob(f"{vorn}????-??-??.json"))`, aber das Verzeichnis (tausende Dateien) nur einmal lesen."""
+            if ordner not in verzeichnisse:
+                nach_vorn: dict[str, list[Path]] = {}
+                unter = ordner / gruppen_formal.UNTER
+                for n in sorted(os.listdir(unter)) if unter.is_dir() else []:
+                    if re.fullmatch(r".{4}-.{2}-.{2}\.json", n[-15:]) and len(n) > 15 and not n.startswith("."):
+                        nach_vorn.setdefault(n[:-15], []).append(unter / n)
+                verzeichnisse[ordner] = nach_vorn
+            return verzeichnisse[ordner].get(vorn, [])
+
         for i in self.liste:
             self.assertLessEqual(len(i.dokumente), umfang[(i.kreis, i.gesetzesnummer)] + 2, f"{i.gruppe} {i.gesetzesnummer}: mehr Nummern als Dokumente")
             # Landesrecht liegt unter `land_<Land>_<Nummer>_…` (`Quelle.bestimmungen(…, land=…)`), Bundesrecht unter `<Nummer>_…`
@@ -162,7 +176,7 @@ class Echt(unittest.TestCase):
             # unter `<Name ohne Stichtag>_<Datum>.json`; ihre Nummern gehören ebenfalls zum Gesetz.
             vorn = name[: -len(f"{gruppen_formal.STICHTAG}.json")]
             for ordner in zwischenspeicher.leseverzeichnisse(ROOT):
-                for andere in sorted((ordner / gruppen_formal.UNTER).glob(f"{vorn}????-??-??.json")):
+                for andere in andere_staende(ordner, vorn):
                     ids |= {d["Data"]["Metadaten"]["Technisch"]["ID"] for d in json.loads(andere.read_text(encoding="utf-8"))}
             self.assertEqual(sorted(i.dokumente - ids), [], f"{i.gruppe} {i.gesetzesnummer}: Nummer ist kein Dokument des Gesetzes")
             geprueft += 1
@@ -189,15 +203,20 @@ class Echt(unittest.TestCase):
         self.assertEqual([i for i in self.liste if i.kreis is None], [], "jede Instanz steht in site/umfang.json")
         ge.je_gesetz(self.liste)  # wirft bei einer doppelten Vorschrift
         gruppen = {g["id"]: g for g in gg.laden(ROOT)}
+        pruefer = {gid: gg.pruefer(g["regel"]) for gid, g in gruppen.items()}
+        erster: dict[tuple, dict] = {}   # der erste Eintrag je (Kreis, Gesetzesnummer), wie `next(...)` ihn fände
+        for x in UMFANG["gesetze"]:
+            erster.setdefault((x["kreis"], x["gesetzesnummer"]), x)
         for i in self.liste:
-            e = next(x for x in UMFANG["gesetze"] if x["kreis"] == i.kreis and x["gesetzesnummer"] == i.gesetzesnummer)
-            self.assertTrue(gg.passt(gruppen[i.gruppe]["regel"], e), f"{i.gruppe}: {e['titel']}")
+            e = erster[(i.kreis, i.gesetzesnummer)]
+            self.assertTrue(pruefer[i.gruppe](e), f"{i.gruppe}: {e['titel']}")
 
     def test_instanzen_sind_alle_mitglieder(self) -> None:
         """Eine formal erfasste Gruppe hat zu jedem Eintrag in `site/umfang.json` eine Instanz (sonst zählt ein Teil nicht)."""
         gruppen = {g["id"]: g for g in gg.laden(ROOT)}
         for gid in ge.dateien():
-            soll = {(e["kreis"], e["gesetzesnummer"]) for e in UMFANG["gesetze"] if gg.passt(gruppen[gid]["regel"], e)}
+            passt_zu = gg.pruefer(gruppen[gid]["regel"])
+            soll = {(e["kreis"], e["gesetzesnummer"]) for e in UMFANG["gesetze"] if passt_zu(e)}
             ist = {(i.kreis, i.gesetzesnummer) for i in self.liste if i.gruppe == gid}
             self.assertEqual(ist - soll, set(), f"{gid}: Instanz ohne Eintrag in der Gruppe")
             # Die Daten sind vom 16. 12. 2026, der Umfang vom 9. 12. 2026: Mitglieder ohne Instanz kann es nur geben, wenn der Umfang jünger ist.
@@ -280,15 +299,26 @@ class Ausgabe(unittest.TestCase):
         stand = {"normen": [norm("1", "NOR1", "ABC")]}
         gruppen = [inst("g", "1", "NOR1", "NOR2"), inst("g", "2", "NOR5", "NOR6")]
         svg = uk.zeichnen(umfang_klein(), stand, gruppen)
-        self.assertIn("Im Modell: 4 von 17 Bestimmungen", svg)
+        self.assertIn("Anteil an allen Bestimmungen: 4 von 17", svg)
+        self.assertIn("Anteil am Regelungsgehalt (Ziel): 4 von 17", svg)
         self.assertIn("(23,53 %)", svg)
         self.assertIn("in 2 von 4 Gesetzen", svg)
         self.assertIn("Darunter 3 Bestimmungen in 2 Vorschriften formal erfasster Gruppen", svg)
         self.assertEqual(svg.count('class="m q"'), 1, "gestrichelt nur, wo alles über die Gruppe zählt (Nr. 2), nicht bei Nr. 1 mit stand/")
         self.assertIn('class="m"', svg)
         ohne = uk.zeichnen(umfang_klein(), stand, [])
-        self.assertIn("Im Modell: 1 von 17 Bestimmungen", ohne)
+        self.assertIn("Anteil an allen Bestimmungen: 1 von 17", ohne)
         self.assertNotIn('class="m q"', ohne)
+
+    def test_svg_winzige_gruppen_kaesten(self) -> None:
+        """Kleine Gruppen-Kästen ohne Titel stehen je Farbe in einem `<path>`, nicht je Kasten in einem `<rect>`."""
+        gesetze = [gesetz("0", 100000)] + [gesetz(str(i), 2) for i in range(1, 21)]
+        gruppen = [inst("g", str(i), "NOR1", "NOR2") for i in range(1, 21)]
+        svg = uk.zeichnen({"stand": "2026-12-09", "gesetze": gesetze}, {"normen": []}, gruppen)
+        pfade = re.findall(r'<path class="m q" fill="(#[0-9a-f]{6})" d="([^"]+)"/>', svg)
+        self.assertEqual(len(pfade), 1, "alle gleich gefärbt")
+        self.assertEqual(pfade[0][1].count("M"), 20, "jeder Kasten ein Teilpfad")
+        self.assertNotRegex(svg, r'<rect class="m q"[^>]*/>')
 
     def test_svg_texte_laufen_nicht_ueber_die_breite(self) -> None:
         """Jede Textzeile des Bildes muss in die Breite passen; geschätzt mit einer breiten Schrift (0,58 em je Zeichen; echte Zeichen

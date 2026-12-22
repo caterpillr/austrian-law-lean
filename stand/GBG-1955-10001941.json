@@ -129,6 +129,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/EO/Willenserklaerung367.lean",
         "AustrianLawLean/GBG/Eintragung.lean",
         "AustrianLawLean/Pruefungen/Wohnungskaufvertrag.lean"
       ],
@@ -241,6 +242,32 @@
       "hash_stand": "2026-12-20",
       "dateien": [
         "AustrianLawLean/EO/Versteigerung133.lean"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR12025537",
+      "hash": "sha256:2c191c36af595ed5ef76ac1b2f2174d563cb367a71856ad882d142e1b172b42e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Buechereintragung350.lean"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR12025538",
+      "hash": "sha256:fbeecc1e238b3af8cdbc9559be169cb35d39bbc40fbae6efe55d6a413813b13a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/EO/Buechereintragung350.lean"
       ]
     }
   ],

@@ -32,6 +32,7 @@ Exit-Code 0, wenn alles gefunden wurde, sonst 1.
 
 from __future__ import annotations
 
+import functools
 import json
 import re
 import sys
@@ -103,6 +104,16 @@ def richtlinien_texte(datei: Path, src: str, quellen_dir: Path | None = None) ->
         pass
 
     texte: list[str] = []
+    for eid, dateien, wortlaute in _register(basis):
+        if (dateien & kandidaten) or (eid and eid in src):
+            texte += wortlaute
+    return texte
+
+
+def _register(basis: Path) -> list[tuple[str, frozenset[str], list[str]]]:
+    """Je Eintrag der Register unter `basis` (Dateien in der Reihenfolge ihrer Namen, ohne `gruppen.json`): Register-ID
+    (leer, wenn es keine Zeichenkette gibt), Dateien und die Wortlaute (`wortlaut`, `wortlaut_ausschnitte`)."""
+    aus: list[tuple[str, frozenset[str], list[str]]] = []
     for reg_pfad in sorted(basis.glob("*.json")):
         if reg_pfad.name == "gruppen.json":
             continue
@@ -116,18 +127,30 @@ def richtlinien_texte(datei: Path, src: str, quellen_dir: Path | None = None) ->
             if not isinstance(e, dict):
                 continue
             eid = e.get("id")
-            dateien = set(e.get("dateien") or [])
-            if not ((dateien & kandidaten) or (isinstance(eid, str) and eid and eid in src)):
-                continue
+            wortlaute: list[str] = []
             wortlaut = e.get("wortlaut")
             if isinstance(wortlaut, str) and wortlaut.strip():
-                texte.append(wortlaut)
+                wortlaute.append(wortlaut)
             ausschnitte = e.get("wortlaut_ausschnitte")
             if isinstance(ausschnitte, list):
                 for a in ausschnitte:
                     if isinstance(a, str) and a.strip():
-                        texte.append(a)
-    return texte
+                        wortlaute.append(a)
+            aus.append((eid if isinstance(eid, str) else "", frozenset(e.get("dateien") or []), wortlaute))
+    return aus
+
+
+def merken() -> None:
+    """Für Läufe über viele Dateien (`verify/zitate_gate.py`): Texte aus dem Zwischenspeicher und die Richtlinienregister nur
+    einmal je Prozess lesen. Nicht für Tests, die Dateien zwischen zwei Aufrufen ändern.
+
+    Achtung: Der Aufruf ersetzt `_offline_text` und `_register` im aufrufenden Prozess dauerhaft durch zwischengespeicherte
+    Fassungen (auch ein gespeichertes „kein Text“). Er gehört in den Worker eines Prozess-Pools; läuft die Arbeit im eigenen
+    Prozess (`PRUEFUNG_PROZESSE=1`), sieht jeder spätere Aufruf in diesem Prozess den Stand von jetzt (Tests: Originale sichern
+    und zurücksetzen, siehe verify/test_zitate_gate.py)."""
+    global _offline_text, _register
+    _offline_text = functools.cache(_offline_text)
+    _register = functools.cache(_register)
 
 
 _JUDIKATUR_ID_RE = re.compile(

@@ -1,0 +1,51 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "10000288",
+  "indizes": [
+    "05 Organisation der Gemeindeverwaltung"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "LOO40025958",
+      "hash": "sha256:09ef98d5791149ed746a6d97c6455e4e934173a61f6071f205d07859646dd3f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Gemeinderat.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "LOO12003761",
+      "hash": "sha256:3ff4c5bf5308d006d2612da752307e6a696763aec4356d33b5049813c0cd643b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Gemeinderat.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "LOO40019338",
+      "hash": "sha256:ee84665fcbc71a0e7e77512a1ff3077f833bdc318710a012f7062008d149375f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Gemeinderat.lean"
+      ]
+    }
+  ]
+}

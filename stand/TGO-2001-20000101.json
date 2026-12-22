@@ -26,6 +26,48 @@
         "LTI40046600",
         "LTI40046663"
       ]
+    },
+    {
+      "kurz": "TGO 2001",
+      "gesetzesnummer": "20000101",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LTI40033543",
+      "hash": "sha256:17052cf3165e64f21e91f67d9fdc1ce7db4d7b038c76212bee34e4f033cdb354",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/TirGO/Gemeinderat.lean"
+      ]
+    },
+    {
+      "kurz": "TGO 2001",
+      "gesetzesnummer": "20000101",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "LTI40017009",
+      "hash": "sha256:2761634927a3f17af5ff24e501ea7c26ae68a46485e8a9be09d4bc367d34b068",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/TirGO/Gemeinderat.lean"
+      ]
+    },
+    {
+      "kurz": "TGO 2001",
+      "gesetzesnummer": "20000101",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "LTI40017010",
+      "hash": "sha256:35060ba9849c84027bf0977b163e0149edffad0fbacd841ab0dd34f078cfa218",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/TirGO/Gemeinderat.lean"
+      ]
     }
   ]
 }

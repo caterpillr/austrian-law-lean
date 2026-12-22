@@ -1,0 +1,35 @@
+digraph "Verweise zwischen den Hauptstücken der StPO" {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Verweise zwischen den Hauptstücken der StPO"; labelloc=t; fontname="Helvetica";
+  "h3" [label="3. Hauptstück\nBeschuldigter und Verteidiger\n§§ 48 bis 64", URL="gesetze/stpo.html", tooltip="3. Hauptstück Beschuldigter und Verteidiger §§ 48 bis 64", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250146/NOR40250146.html", fillcolor="#f2f2f2"];
+  "h4" [label="4. Hauptstück\nOpfer und ihre Rechte\n§§ 65 bis 73", URL="gesetze/stpo.html", tooltip="4. Hauptstück Opfer und ihre Rechte §§ 65 bis 73", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40181026/NOR40181026.html", fillcolor="#f2f2f2"];
+  "h5" [label="5. Hauptstück\nGemeinsame Bestimmungen\n§§ 74 bis 90", URL="gesetze/stpo.html", tooltip="5. Hauptstück Gemeinsame Bestimmungen §§ 74 bis 90", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40202485/NOR40202485.html", fillcolor="#f2f2f2"];
+  "h6" [label="6. Hauptstück\nAllgemeines\n§§ 91 bis 97", URL="gesetze/stpo.html", tooltip="6. Hauptstück Allgemeines §§ 91 bis 97", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40267168/NOR40267168.html", fillcolor="#f2f2f2"];
+  "h7" [label="7. Hauptstück\nAufgaben und Befugnisse der\nKriminalpolizei, der\nStaatsanwaltschaft und des\nGerichts\n§§ 98 bis 108", URL="gesetze/stpo.html", tooltip="7. Hauptstück Aufgaben und Befugnisse der Kriminalpolizei, der Staatsanwaltschaft und des Gerichts §§ 98 bis 108", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40050557/NOR40050557.html", fillcolor="#f2f2f2"];
+  "h8" [label="8. Hauptstück\nErmittlungsmaßnahmen und\nBeweisaufnahme\n§§ 109 bis 166", URL="gesetze/stpo.html", tooltip="8. Hauptstück Ermittlungsmaßnahmen und Beweisaufnahme §§ 109 bis 166", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40267173/NOR40267173.html", fillcolor="#f2f2f2"];
+  "h9" [label="9. Hauptstück\nFahndung, Festnahme und\nUntersuchungshaft\n§§ 167 bis 189", URL="gesetze/stpo.html", tooltip="9. Hauptstück Fahndung, Festnahme und Untersuchungshaft §§ 167 bis 189", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40050626/NOR40050626.html", fillcolor="#f2f2f2"];
+  "h12" [label="12. Hauptstück\nDie Anklage\n§§ 210 bis 215", URL="gesetze/stpo.html", tooltip="12. Hauptstück Die Anklage §§ 210 bis 215", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40092952/NOR40092952.html", fillcolor="#f2f2f2"];
+  "h14" [label="14. Hauptstück\nHauptverhandlung vor dem\nLandesgericht als\nSchöffengericht und Rechtsmittel\ngegen dessen Urteile\n§§ 228 bis 296a", URL="gesetze/stpo.html", tooltip="14. Hauptstück Hauptverhandlung vor dem Landesgericht als Schöffengericht und Rechtsmittel gegen dessen Urteile §§ 228 bis 296a", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40092958/NOR40092958.html", fillcolor="#f2f2f2"];
+  "h15" [label="15. Hauptstück\nHauptverhandlung vor dem\nLandesgericht als\nGeschworenengericht und\nRechtsmittel gegen dessen\nUrteile\n§§ 297 bis 351", URL="gesetze/stpo.html", tooltip="15. Hauptstück Hauptverhandlung vor dem Landesgericht als Geschworenengericht und Rechtsmittel gegen dessen Urteile §§ 297 bis 351", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40093291/NOR40093291.html", fillcolor="#f2f2f2"];
+  "h21" [label="21. Hauptstück\nVerfahren bei vorbeugenden\nMaßnahmen und beim Verfall, beim\nerweiterten Verfall, bei der\nEinziehung und bei der\nAusschließung vom Wahlrecht\n§§ 429 bis 446a", URL="gesetze/stpo.html", tooltip="21. Hauptstück Verfahren bei vorbeugenden Maßnahmen und beim Verfall, beim erweiterten Verfall, bei der Einziehung und bei der Ausschließung vom Wahlrecht §§ 429 bis 446a", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250151/NOR40250151.html", fillcolor="#f2f2f2"];
+  "h22" [label="22. Hauptstück\nVerfahren vor dem Bezirksgericht\n§§ 447 bis 480", URL="gesetze/stpo.html", tooltip="22. Hauptstück Verfahren vor dem Bezirksgericht §§ 447 bis 480", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40093559/NOR40093559.html", fillcolor="#f2f2f2"];
+  "h23" [label="23. Hauptstück\nVerfahren vor dem Landesgericht\nals Einzelrichter\n§§ 483 bis 490", URL="gesetze/stpo.html", tooltip="23. Hauptstück Verfahren vor dem Landesgericht als Einzelrichter §§ 483 bis 490", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40093583/NOR40093583.html", fillcolor="#f2f2f2"];
+  "h3" -> "h8" [label="10×"];
+  "h4" -> "h3" [label="11×"];
+  "h4" -> "h8" [label="8×"];
+  "h5" -> "h8" [label="15×"];
+  "h6" -> "h14" [label="8×"];
+  "h8" -> "h3" [label="9×"];
+  "h8" -> "h6" [label="9×"];
+  "h8" -> "h7" [label="19×"];
+  "h8" -> "h21" [label="10×"];
+  "h14" -> "h8" [label="21×"];
+  "h15" -> "h8" [label="8×"];
+  "h15" -> "h14" [label="70×"];
+  "h21" -> "h9" [label="12×"];
+  "h21" -> "h12" [label="10×"];
+  "h22" -> "h14" [label="26×"];
+  "h23" -> "h22" [label="14×"];
+}

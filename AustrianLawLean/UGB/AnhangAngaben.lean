@@ -124,6 +124,8 @@ Keine: Es gibt keine Rechtsprechung zu diesen Paragraphen.
 
 Überlebende Mutanten, die nur die Argumente von `Wertung.und` oder `Wertung.oder` vertauschen (`umsatzAufgliederungErforderlich`, `beteiligungsangabenUnterbleiben`), sind gleichwertig: die Kleene-Verknüpfungen sind kommutativ. Das Werkzeug bricht `anhang_erlaeuterung` und `anhang_durchreichen` mit keinem Mutanten, weil die geprüften Definitionen (`zusatzangabenEntfallen`, `reihenfolgeBilanzposten`, `erlaeuterungGenuegt`, `gesondertAnzugeben`) keinen gültigen Werkzeugmutanten haben; die Handmutanten unten brechen beide Sätze (`anhang_erlaeuterung`: `zusatzangabenEntfallen`, `reihenfolgeBilanzposten`; `anhang_durchreichen`: `erlaeuterungGenuegt`, `gesondertAnzugeben`); `anhang_monoton` ist eine Aussage für alle Eingaben.
 
+Nachtrag 22. Dezember 2026 (geändert: `umsatzAufgliederungErforderlich`): nur diese erneut mutiert, 3 Mutanten, 3 gültig, 2 getötet, 1 überlebt (vertauschte Argumente von `Wertung.und`, gleichwertig).
+
 Für Definitionen ohne gültigen Werkzeugmutanten wurde je ein Mutant von Hand gebildet und geprüft, dass ein Satz bricht: `zusatzangabenEntfallen` (ohne die Prüfung der Größenklasse), `erlaeuterungGenuegt` (immer `Wertung.ja`; dafür `anhang_durchreichen`), `reihenfolgeBilanzposten` (immer `true`), `gesondertAnzugeben` (um die umgewandelten Bezüge erhöht), `anzugebendeMitglieder` (Filter nach „ausgeschieden“ statt „tätig“), `beziehungenEinzelheitenUnterbleiben` (Wertung verneint).
 
 Keine Rechtsauskunft. Siehe README.
@@ -274,10 +276,12 @@ def anzugebendeMitglieder (mitglieder : List (Nat × Bool × Bool)) : List Nat :
 /-! ## § 240 -/
 
 /-- Satz 1 und 2: Große Gesellschaften geben die Umsatzerlöse nach Tätigkeitsbereichen und Märkten gegliedert an, soweit sich diese erheblich unterscheiden. Die Aufgliederung entfällt, soweit sie geeignet ist, dem Unternehmen einen erheblichen Nachteil
-    zuzufügen; dann ist die Anwendung der Ausnahme im Anhang zu erwähnen (`ausnahmeErwaehnen`).
+    zuzufügen (bei feststehendem Nachteil `ausgeschlossen`: das Gesetz befreit ausdrücklich); dann ist die Anwendung der Ausnahme im Anhang zu erwähnen (`ausnahmeErwaehnen`).
     @key 10001702/p240/t1/satz1, 10001702/p240/t1/satz2 -/
 def umsatzAufgliederungErforderlich (k : Klasse) (erheblichVerschieden erheblicherNachteil : Wertung) : Regelungslage :=
-  if k = .gross then wennDann (Wertung.und erheblichVerschieden (Wertung.nicht erheblicherNachteil)) else .nichtGeregelt
+  if k ≠ .gross then .nichtGeregelt
+  else if erheblicherNachteil = .ja then .ausgeschlossen
+  else wennDann (Wertung.und erheblichVerschieden (Wertung.nicht erheblicherNachteil))
 
 /-- Satz 2 Halbsatz 2: Wird die Ausnahme angewandt, ist das im Anhang zu erwähnen.
     @key 10001702/p240/t1/satz2 -/
@@ -357,7 +361,9 @@ theorem anhang_organe :
 
 /-- § 240: Aufgliederung nur bei großen Gesellschaften, bei erheblichem Unterschied und ohne erheblichen Nachteil; Erwähnung der Ausnahme. -/
 theorem anhang_umsatz :
-    umsatzAufgliederungErforderlich .gross .ja .nein = .besteht ∧ umsatzAufgliederungErforderlich .gross .ja .ja = .nichtGeregelt ∧
+    umsatzAufgliederungErforderlich .gross .ja .nein = .besteht ∧ umsatzAufgliederungErforderlich .gross .ja .ja = .ausgeschlossen ∧
+    umsatzAufgliederungErforderlich .gross .nein .ja = .ausgeschlossen ∧ umsatzAufgliederungErforderlich .gross .offen .ja = .ausgeschlossen ∧
+    umsatzAufgliederungErforderlich .mittel .ja .ja = .nichtGeregelt ∧
     umsatzAufgliederungErforderlich .gross .nein .nein = .nichtGeregelt ∧ umsatzAufgliederungErforderlich .mittel .ja .nein = .nichtGeregelt ∧
     umsatzAufgliederungErforderlich .gross .offen .nein = .offen ∧ umsatzAufgliederungErforderlich .gross .ja .offen = .offen ∧
     ausnahmeErwaehnen true = .besteht ∧ ausnahmeErwaehnen false = .nichtGeregelt := by decide

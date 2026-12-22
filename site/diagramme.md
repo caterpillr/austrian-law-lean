@@ -17,4 +17,8 @@ Wie alles hier ist es **keine Rechtsauskunft** (siehe [Haftungsausschluss](index
     <b>Zivilprozess (ZPO)</b>
     <span>Gang eines Verfahrens erster Instanz mit Fristen, Mahnverfahren, Berufung und Revision, Wiedereinsetzung und die Verweise zwischen den Modulen; jeder Knoten ein Link auf Lean-Deklaration und Gesetzestext.</span>
   </a>
+  <a class="entry-card" href="diagramme/stpo.html">
+    <b>Strafprozess (StPO)</b>
+    <span>Gang eines Strafverfahrens mit Fristen, zuständiges Gericht, Untersuchungshaft, Rechtsmittel und die Verweise zwischen den Hauptstücken; jeder Knoten ein Link.</span>
+  </a>
 </div>

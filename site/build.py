@@ -188,6 +188,7 @@ DIAGRAMM_SEITEN = [
     ("site/dot.md", "diagramme/ablaeufe.html"),
     ("site/stufenbau.md", "diagramme/stufenbau.html"),
     ("site/zpo-diagramme.md", "diagramme/zpo.html"),
+    ("site/stpo-diagramme.md", "diagramme/stpo.html"),
 ]
 # Unterseiten unter „Verwandte Projekte“ (je Projekt oder Gruppe eine Seite): (Quelle, Ausgabe). Navigation „Verwandte Projekte“.
 VERWANDTE_SEITEN = [
@@ -707,12 +708,24 @@ def norm_name(n: dict) -> str:
     return f"{n['kurz']} {art} {n['nummer']}"
 
 
+@functools.cache
+def _normen_je_datei() -> dict[str, list[int]]:
+    """Datei → Stellen der Normen in `stand_normen()`, die sie zitieren (aufsteigend; `befund_normen` wird je Befund gerufen)."""
+    je_datei: dict[str, list[int]] = {}
+    for i, n in enumerate(stand_normen()):
+        for d in set(n.get("dateien", [])):
+            je_datei.setdefault(d, []).append(i)
+    return je_datei
+
+
 def befund_normen(dateien: list[str], text: str) -> tuple[list[dict], bool]:
     """Die Normen aus `stand.json`, die eine der Dateien zitiert und die der Text nennt (Paragraph oder Artikel; nennt der Text
     ein Gesetzeskürzel, nur die Normen dieses Gesetzes). Nennt der Text keine davon, alle Normen der Dateien; der zweite Wert
     sagt, ob die Auswahl aus dem Text stammt."""
     stellen = zitierte_stellen(text)
-    alle = [n for n in stand_normen() if any(d in n.get("dateien", []) for d in dateien) and n.get("dokumentnummer")]
+    je_datei = _normen_je_datei()
+    stellen_der_normen = sorted({i for d in dateien for i in je_datei.get(d, [])})   # Reihenfolge wie in stand_normen()
+    alle = [n for n in (stand_normen()[i] for i in stellen_der_normen) if n.get("dokumentnummer")]
     genannt = [n for n in alle if ("Art" if n.get("art", "§").startswith("Art") else "§", n["nummer"]) in stellen]
     mit_kuerzel = [n for n in genannt if re.search(rf"(?<![\w-]){re.escape(n['kurz'].split()[0])}(?![\w-])", text)]
     if mit_kuerzel:
@@ -1163,12 +1176,14 @@ def modul_aus_datei(datei: str) -> str:
     return datei.removesuffix(".lean").replace("/", ".") if datei.endswith(".lean") else ""
 
 
-def importe_aus_datei(datei: str) -> set[str]:
-    """Die Module der Bibliothek, die eine Lean-Datei importiert (für Fälle, Praxisfälle, Prüfungen, Fragen)."""
+@functools.cache
+def importe_aus_datei(datei: str) -> frozenset[str]:
+    """Die Module der Bibliothek, die eine Lean-Datei importiert (für Fälle, Praxisfälle, Prüfungen, Fragen). Je Datei einmal gelesen
+    (die Aufrufer fragen für jeden Absatz einer Seite)."""
     pfad = ROOT / datei
     if not datei.endswith(".lean") or not pfad.exists():
-        return set()
-    return set(re.findall(r"^import (AustrianLawLean\.\S+)", pfad.read_text(encoding="utf-8"), flags=re.M))
+        return frozenset()
+    return frozenset(re.findall(r"^import (AustrianLawLean\.\S+)", pfad.read_text(encoding="utf-8"), flags=re.M))
 
 
 PRE_NAME = re.compile(r'<span class="(?:n|nf|nn|nc|na|nv)">([^<]+)</span>'
@@ -1518,6 +1533,7 @@ def sortier_schluessel(titel: str) -> tuple:
 # deren Seite. Die Gruppen sind dieselben wie bei den Fällen.
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
+    "OGAnmeldungBeteiligung": 5, "OGGesellschafterpflichtenAllaussagen": 5, "OGGeschaeftsfuehrungAllaussagen": 5, "OGGewinn": 5, "UmlaufvermoegenAllaussagen": 5, "AnhangAngabenAllaussagen": 5, "Konzernabschluss": 5, "AssoziierteAllaussagen": 5,
     "Mediation": 4, "Grundstuecksteilung": 3, "Journalisten": 2, "Katastrophenfonds": 5,
     # Fragen.lean (Abschnitte)
     "Wahlrecht": 7, "Eigentum": 4, "Verfassungsgesetze": 7, "Jugendschutz": 2, "Einkommensteuer": 5,
@@ -1547,7 +1563,7 @@ FRAGEN_GRUPPE = {
     "BeitragsgrundlageAllaussagen": 2,  # AustrianLawLean/Fragen/BeitragsgrundlageAllaussagen.lean
     "Hinterbliebenenrenten": 2,  # AustrianLawLean/Fragen/Hinterbliebenenrenten.lean
     # AustrianLawLean/Fragen/<Datei>.lean
-    "Staatsbuergerschaft": 7, "Meldepflicht": 7, "Dienstrecht": 2, "Strafvollzug": 6, "Rechtsberufe": 7, "Gelegenheitsverkehr": 6, "Beamtengehalt": 2, "Beamtenversicherung": 2, "Bauen": 3, "BauenZaunPv": 3, "Kleingarten": 3, "Datenschutz": 7, "Testament": 1, "Notargebuehren": 1, "Studentenheim": 3, "Arbeitsvertragscheck": 2, "Unionsrecht": 7, "Stufenbau": 7, "Abgabenarten": 5, "Einfuhrabgaben": 5, "Flugabgabe": 5, "Kraftstoff": 5, "Kfzsteuern": 5, "KfzsteuernAllaussagen": 5, "Energieabgaben": 5, "Genussmittelsteuern": 5, "Biersteuer": 5, "Gluecksspielabgaben": 5, "GemischterZweck": 4, "Mietvertragscheck": 3, "Kundgebung": 7, "KennzeichenMiete": 6, "Verjaehrungsfristen": 4, "FahrlaessigeToetung": 6, "ErbeUndStiften": 1, "Koerperverletzung": 6, "Mutterschutz": 1, "Bemessung": 2, "Zulassung": 6, "Pickerl": 6, "Drohnen": 6, "Vermoegen": 3, "Wegzug": 5, "Wertpapiere": 5, "Denkmalschutz": 3, "Volksbegehren": 7, "Bundespraesidentenwahl": 7, "Waehlerevidenz": 7, "Europawahl": 7, "FundUndVerjaehrung": 4, "Adoption": 1, "Unfallversicherung": 2, "Krankenversicherung": 2, "Maut": 6, "Amtshaftung": 7, "Produkthaftung": 4, "Zahlungsdienste": 4, "BankenEinlagen": 4, "Verbrechensopfer": 6, "Gluecksspiel": 6, "Organspende": 1, "Asyl": 7, "Arbeitnehmerschutz": 2, "Oeffnungszeiten": 5, "Basiskonto": 4, "Wehrpflicht": 7, "Informationsfreiheit": 7, "Genossenschaftswohnung": 3, "Schenkung": 1, "Kindergarten": 2, "Kinderbildung": 2, "Hausbesorger": 2, "Heimarbeit": 2, "Schlechtwetter": 2, "WienerKindergarten": 2, "Grundsteuer": 3, "Kfzversicherung": 4, "Tilgung": 6, "Namensrecht": 1, "EingetragenePartnerschaft": 1, "Unterhaltsvorschuss": 1, "Weiterbildung": 2, "Freiwilligendienst": 2, "Dienstleistungsscheck": 2, "Behinderung": 2, "Behindertenpass": 2, "GlBG": 2, "AVRAG": 2, "Finanzstrafrecht": 5, "Abgabenverfahren": 5, "Reisepass": 7, "Jagd": 4, "Pflege": 2, "Pflegegeld": 2, "AutoAbgaben": 6, "Telekom": 4, "Heizkosten": 3, "Energieausweis": 3, "Energiegemeinschaften": 3, "Parteienfinanzierung": 7, "ParteienMeldung": 7, "ParteienSpendenGrenzen": 7, "Krypto": 5, "Suchtmittel": 6, "ORFBeitrag": 7, "Konsumentenschutz": 4, "KuendigungDauerschuld": 4, "Gewaehrleistung": 4, "Urlaub": 2, "Fischerei": 4, "Waffen": 6, "Strom": 3, "Verband": 5, "Leiharbeit": 2, "Hunde": 6, "HundefuehrenNoe": 6, "Sozialhilfe": 2, "WMGZeitreihe": 2, "WMGMindeststandards": 2, "Wohnbaufoerderungsbeitrag": 3, "Aufenthalt": 7, "AuslBGPunkte": 7, "Lohnsteuer": 2, "Absetzbetraege": 2, "Wettbewerb": 5, "Kartellrecht": 5, "Kapitalmarkt": 5, "VersicherungReise": 4, "Zivilprozess": 7, "Urheberrecht": 7, "Gewaltschutz": 6, "Strafprozess": 6, "Schoeffen": 6, "Erwachsenenschutz": 1, "Familie": 1, "KinderbetreuungsgeldAllaussagen": 1, "Gesellschaften": 5, "Gewerbe": 5, "GmbH": 5, "GmbHGruendung": 5, "GleichbehandlungRahmen": 2, "Digitales": 7, "Landesverfassungen": 7, "Freiheit": 7, "FairesVerfahren": 7, "Meinung": 7, "VersammlungUndVerein": 7, "WohnungUndGeheimnis": 7, "FamilieUndEhe": 7, "GlaubeUndBildung": 7, "Kopftuchverbot": 7, "Minderheitenrechte": 7, "EigentumErwerbFreizuegigkeit": 7, "Campingplatz": 3, "JugendschutzLaender": 2, "JugendschutzAusgehzeiten": 2, "OoeJugendschutzAllaussagen": 2, "Kleingartengesetz": 3, "ElternKindPass": 1, "SozialhilfeLaender": 2, "SozialhilfeLaender3": 2, "WohnbaufoerderungVier": 3, "Kinderzuschlag": 2, "Altersteilzeitgeld": 2, "PraemienAllaussagen": 5, "Lebensalter": 1, "VersicherungBeendigung": 4,
+    "Staatsbuergerschaft": 7, "Meldepflicht": 7, "Dienstrecht": 2, "Strafvollzug": 6, "Rechtsberufe": 7, "Gelegenheitsverkehr": 6, "Beamtengehalt": 2, "Beamtenversicherung": 2, "Bauen": 3, "BauenZaunPv": 3, "Kleingarten": 3, "Datenschutz": 7, "Testament": 1, "Notargebuehren": 1, "Studentenheim": 3, "Arbeitsvertragscheck": 2, "Unionsrecht": 7, "Stufenbau": 7, "Abgabenarten": 5, "Einfuhrabgaben": 5, "Flugabgabe": 5, "Kraftstoff": 5, "Kfzsteuern": 5, "KfzsteuernAllaussagen": 5, "Energieabgaben": 5, "Genussmittelsteuern": 5, "Biersteuer": 5, "Gluecksspielabgaben": 5, "GemischterZweck": 4, "Mietvertragscheck": 3, "Kundgebung": 7, "KennzeichenMiete": 6, "Verjaehrungsfristen": 4, "FahrlaessigeToetung": 6, "ErbeUndStiften": 1, "Koerperverletzung": 6, "Mutterschutz": 1, "Bemessung": 2, "Zulassung": 6, "Pickerl": 6, "Drohnen": 6, "Vermoegen": 3, "Wegzug": 5, "Wertpapiere": 5, "Denkmalschutz": 3, "Volksbegehren": 7, "Bundespraesidentenwahl": 7, "Waehlerevidenz": 7, "Europawahl": 7, "FundUndVerjaehrung": 4, "Adoption": 1, "Unfallversicherung": 2, "Krankenversicherung": 2, "Maut": 6, "Amtshaftung": 7, "Produkthaftung": 4, "Zahlungsdienste": 4, "BankenEinlagen": 4, "Verbrechensopfer": 6, "Gluecksspiel": 6, "Organspende": 1, "Asyl": 7, "Arbeitnehmerschutz": 2, "Oeffnungszeiten": 5, "Basiskonto": 4, "Wehrpflicht": 7, "Informationsfreiheit": 7, "Genossenschaftswohnung": 3, "Schenkung": 1, "Kindergarten": 2, "Kinderbildung": 2, "Hausbesorger": 2, "Heimarbeit": 2, "Schlechtwetter": 2, "WienerKindergarten": 2, "Grundsteuer": 3, "Kfzversicherung": 4, "Tilgung": 6, "Namensrecht": 1, "EingetragenePartnerschaft": 1, "Unterhaltsvorschuss": 1, "Weiterbildung": 2, "Freiwilligendienst": 2, "Dienstleistungsscheck": 2, "Behinderung": 2, "Behindertenpass": 2, "GlBG": 2, "AVRAG": 2, "Finanzstrafrecht": 5, "Abgabenverfahren": 5, "Reisepass": 7, "Jagd": 4, "Pflege": 2, "Pflegegeld": 2, "AutoAbgaben": 6, "Telekom": 4, "Heizkosten": 3, "Energieausweis": 3, "Energiegemeinschaften": 3, "Parteienfinanzierung": 7, "ParteienMeldung": 7, "ParteienSpendenGrenzen": 7, "LandesParteienfoerderung": 7, "Krypto": 5, "Suchtmittel": 6, "ORFBeitrag": 7, "Konsumentenschutz": 4, "KuendigungDauerschuld": 4, "Gewaehrleistung": 4, "Urlaub": 2, "Fischerei": 4, "Waffen": 6, "Strom": 3, "Verband": 5, "Leiharbeit": 2, "Hunde": 6, "HundefuehrenNoe": 6, "Sozialhilfe": 2, "WMGZeitreihe": 2, "WMGMindeststandards": 2, "Wohnbaufoerderungsbeitrag": 3, "Aufenthalt": 7, "AuslBGPunkte": 7, "Lohnsteuer": 2, "Absetzbetraege": 2, "Wettbewerb": 5, "Kartellrecht": 5, "Kapitalmarkt": 5, "VersicherungReise": 4, "Zivilprozess": 7, "Urheberrecht": 7, "Gewaltschutz": 6, "Strafprozess": 6, "Schoeffen": 6, "Erwachsenenschutz": 1, "Familie": 1, "KinderbetreuungsgeldAllaussagen": 1, "Gesellschaften": 5, "Gewerbe": 5, "GmbH": 5, "GmbHGruendung": 5, "GleichbehandlungRahmen": 2, "Digitales": 7, "Landesverfassungen": 7, "Freiheit": 7, "FairesVerfahren": 7, "Meinung": 7, "VersammlungUndVerein": 7, "WohnungUndGeheimnis": 7, "FamilieUndEhe": 7, "GlaubeUndBildung": 7, "Kopftuchverbot": 7, "Minderheitenrechte": 7, "EigentumErwerbFreizuegigkeit": 7, "Campingplatz": 3, "JugendschutzLaender": 2, "JugendschutzAusgehzeiten": 2, "OoeJugendschutzAllaussagen": 2, "Kleingartengesetz": 3, "ElternKindPass": 1, "SozialhilfeLaender": 2, "SozialhilfeLaender3": 2, "WohnbaufoerderungVier": 3, "Kinderzuschlag": 2, "Altersteilzeitgeld": 2, "PraemienAllaussagen": 5, "Lebensalter": 1, "VersicherungBeendigung": 4,
     "Umgruendung": 5, "Patientenrechte": 1, "Fremdenpolizei": 7, "Dienstnehmerhaftung": 2, "Unterbringung": 1, "Arzneimittel": 1, "Grundrechte": 7, "Immobiliengesellschaft": 5, "Insolvenz": 5, "Krankenstand": 2, "Miete": 3, "Betriebsrat": 2, "Betriebsratsschutz": 2, "Kuendigungsverfahren": 2, "Betriebsratswahl": 2, "Betriebsvereinbarung": 2,
     "Nachbarn": 3, "Fahrgastrechte": 4, "WasserWald": 4, "Abfall": 4, "Raumordnung": 3, "Schadenersatz": 4, "Schulden": 4, "Schule": 2, "Sozialbeitraege": 2, "Bauernbeitraege": 2, "Arbeitslosenversicherung": 2, "Kammerumlagen": 5, "Sozialversicherung": 2, "Studium": 2, "Fachhochschule": 2, "Schischulen": 2, "OehBeitrag": 2, "Schuelerbeihilfe": 2, "Berufsreifepruefung": 2, "BerufsreifepruefungAnerkennung": 2, "Zeitkarte": 4, "BauenGrenzen": 3, "Gesundheitsberufe": 1,
     "Unternehmenssteuern": 5, "Erdgasabgabe": 5, "KommunalsteuerAllaussagen": 5, "Unternehmensabgaben": 5, "Bundesgebuehren": 5, "Tourismusabgaben": 5, "Vergnuegungssteuer": 5, "Kohleabgabe": 5, "Gemeindeabgaben1": 5, "Gemeindeabgaben2": 5, "Gemeindegrundabgabe": 5, "Landesabgaben1": 5, "Landesabgaben2": 5, "Sonderabgaben": 5, "Windkraftabgabe": 5, "Naturabgaben": 5, "Verwaltungsabgaben": 5, "Jagdabgaben": 5, "Landesumlagen": 5, "Abschluss1": 5, "Abschluss2": 5, "Verwaltungsverfahren": 6, "Wohnungseigentum": 3, "Wohnungskauf": 3, "LandarbeitsG": 2, "Urlaubskarenz": 2, "Personenstand": 1, "Schulorganisation": 2, "Schulversuche": 2, "Lebensmittel": 4, "Lehrerdienstrecht": 2, "Pensionskasse": 2, "Nationalrat": 7, "Freiberufler": 2, "FsvgBeitragAllaussagen": 2, "Abgabenexekution": 5, "Eisenbahn": 6, "PensionskasseErtrag": 2, "EisenbahnkreuzungAllgemein": 6, "Paketsteuer": 5, "Umweltinformation": 7,
@@ -1877,23 +1893,38 @@ def einstieg(hat_docs: bool, hat_leanviz: bool) -> str:
 SATZ_RE = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected)\s+)*(?:theorem|lemma)\s", re.M)
 
 
-def kennzahlen() -> str:
-    stand = stand_gesamt()
-    normen = stand.get("normen", [])
-    gesetze = {(n.get("land"), n["kurz"]) for n in normen}
+@functools.cache
+def _lean_module_und_saetze() -> tuple[int, int]:
+    """(Zahl der Lean-Module, Zahl der bewiesenen Sätze): `kennzahlen` wird für jede Seite mit der Kennzahl gerufen (je Lauf 24-mal),
+    die rund 3 000 Dateien müssen dafür nur einmal gelesen werden."""
     lean_dateien = list((ROOT / "AustrianLawLean").rglob("*.lean"))
-    saetze = sum(len(SATZ_RE.findall(f.read_text(encoding="utf-8"))) for f in lean_dateien)
+    return len(lean_dateien), sum(len(SATZ_RE.findall(f.read_text(encoding="utf-8"))) for f in lean_dateien)
+
+
+@functools.cache
+def _gesetze_zahl() -> int:
+    return len({(n.get("land"), n["kurz"]) for n in stand_normen()})
+
+
+def kennzahlen() -> str:
+    normen = stand_normen()   # gleiche Daten wie `stand_gesamt()["normen"]`, nur nicht für jede Seite neu geladen
+    module_zahl, saetze = _lean_module_und_saetze()
     praxisfaelle = len(list((ROOT / "AustrianLawLean" / "Praxisfaelle").glob("*.lean")))
     return (
-        f"{len(lean_dateien)} Lean-Module, {len(normen)} Bestimmungen aus "
-        f"{len(gesetze)} Gesetzen und Verordnungen sowie {saetze} bewiesene Sätze, "
+        f"{module_zahl} Lean-Module, {len(normen)} Bestimmungen aus "
+        f"{_gesetze_zahl()} Gesetzen und Verordnungen sowie {saetze} bewiesene Sätze, "
         f"darunter {praxisfaelle} Praxisfälle (entschiedene Fälle, im Modell nachgerechnet); in der Übersicht "
         f"[Steuern und Abgaben](steuern.html) stehen {steuern_kennzahl_text(steuern_laden())}"
     )
 
 
+@functools.cache
+def _stand_datum() -> str:
+    return stand_gesamt()["stand"]
+
+
 def rechtsstand() -> str:
-    stand = datetime.date.fromisoformat(stand_gesamt()["stand"])
+    stand = datetime.date.fromisoformat(_stand_datum())
     monate = ["Jänner", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September",
               "Oktober", "November", "Dezember"]
     return f"{stand.day}. {monate[stand.month - 1]} {stand.year}"
@@ -2332,6 +2363,16 @@ def umfang_karte_block() -> str:
     return einschub({"umfangKarte": {"daten": "umfang-karte.json"}})
 
 
+def kataloge_block() -> str:
+    """`<!-- KATALOGE -->` auf karte.html: beide Anteile und die Tabellen aus `site/katalog.json` (tools/katalog.py, `seite`)."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import katalog as kt
+    import umfang_karte
+    gesetze = json.loads((ROOT / "site" / "umfang.json").read_text(encoding="utf-8"))["gesetze"]
+    daten = kt.laden()
+    dk = umfang_karte.Deckung(stand_gesamt(), {(g["kreis"], g["gesetzesnummer"]) for g in gesetze})
+    return kt.seite(kt.kennzahlen(gesetze, dk.anzahl, daten, dk.dokumente), daten, gesetze)
+
 
 # --- Seite „Abläufe als Diagramme“ (AP 200): DOT-Texte und Lean-Auszüge aus den Dateien -----------
 
@@ -2449,12 +2490,23 @@ def zpo_ohne_verweis() -> str:
     return f"<p>{'; '.join(links)}.</p>" if links else "<p>Keine.</p>"
 
 
+def stpo_ohne_verweis() -> str:
+    """Die Abschnitte der StPO, die im Diagramm `stpo-verweise` nicht vorkommen: Daten aus `StPO/DiagrammVerweiseDaten.lean`, gezeichnete Knoten aus `site/dot/stpo-verweise.dot`."""
+    daten = (ROOT / "AustrianLawLean" / "StPO" / "DiagrammVerweiseDaten.lean").read_text(encoding="utf-8")
+    abschnitte = re.findall(r'\{ name := "([a-z0-9]+)", beschriftung := "([^"]*)"', daten)
+    gezeichnet = set(re.findall(r'^\s*"([a-z0-9]+)" \[label=', (ROOT / "site" / "dot" / "stpo-verweise.dot").read_text(encoding="utf-8"), flags=re.M))
+    namen = [html.escape(b.replace("\\n", " ")) for n, b in abschnitte if n not in gezeichnet]
+    return f"<p>{'; '.join(namen)}.</p>" if namen else "<p>Keine.</p>"
+
+
 def dot_platzhalter(text: str) -> str:
     """Ersetzt `<!-- DOT:name -->` durch den DOT-Text, `<!-- SVG:name|Beschreibung -->` durch das eingebettete SVG
     (`svg_inline`) und `<!-- LEAN:Datei#namen -->` durch den Lean-Auszug."""
     text = re.sub(r"<!-- DOT:([^ ]+) -->", lambda m: dot_text(m.group(1)), text)
     text = re.sub(r"<!-- SVG:([a-z0-9-]+)\|(.*?) -->", lambda m: svg_inline(m.group(1), m.group(2)), text)
     text = text.replace("<!-- ZPO_OHNE_VERWEIS -->", zpo_ohne_verweis())
+    if "<!-- STPO_OHNE_VERWEIS -->" in text:
+        text = text.replace("<!-- STPO_OHNE_VERWEIS -->", stpo_ohne_verweis())
     return re.sub(r"<!-- LEAN:([^ ]+) -->", lambda m: lean_auszug(m.group(1)), text)
 
 
@@ -2470,8 +2522,10 @@ def statisch_kopieren(ziel: Path) -> None:
     import stand_daten
     (ziel / "stand.json").write_text(stand_daten.formatieren(stand_daten.laden(ROOT)), encoding="utf-8")
     shutil.copy(ROOT / "protocol.txt", ziel / "protocol.txt")
-    if (ROOT / "site" / "umfang.svg").exists():
-        shutil.copy(ROOT / "site" / "umfang.svg", ziel / "umfang.svg")
+    if (ROOT / "site" / "umfang.json").exists():  # das Bild frisch zeichnen, damit es dieselben Zahlen führt wie die Seite
+        import umfang_karte
+        umfang = json.loads((ROOT / "site" / "umfang.json").read_text(encoding="utf-8"))
+        (ziel / "umfang.svg").write_text(umfang_karte.zeichnen(umfang, stand_daten.laden(ROOT)), encoding="utf-8")
     if (ROOT / "site" / "dot").is_dir():  # Diagramme der Seite dot.html (tools/dot_export.sh)
         shutil.copytree(ROOT / "site" / "dot", ziel / "dot", dirs_exist_ok=True)
     # Weiterleitung für bisherige Links auf dot.html
@@ -2669,6 +2723,7 @@ def main() -> None:
             "STEUERN_LAENDER": lambda: steuern_laender(steuer_zeilen),
             "AUSPROBIEREN_BEISPIELE": lambda: ausprobieren_tabelle(ausprobieren_liste),
             "UMFANG_KARTE": umfang_karte_block,
+            "KATALOGE": kataloge_block,
             **{f"GRUNDRECHTE_{name}": block for name, block in grundrechte_bloecke.items()},
         }
         for name, erzeugen in platzhalter.items():  # nur erzeugen, wo der Platzhalter steht (jeder setzt Einschübe)

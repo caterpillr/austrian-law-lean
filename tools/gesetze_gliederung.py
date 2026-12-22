@@ -34,6 +34,7 @@ Quelle: RIS, https://www.ris.bka.gv.at, CC BY 4.0. Nur Standardbibliothek.
 from __future__ import annotations
 
 import argparse
+import functools
 import json
 import re
 import sys
@@ -314,6 +315,14 @@ def laden(kurz: str, verzeichnis: Path = AUSGABE, land: str | None = None) -> di
     return d
 
 
+@functools.lru_cache(maxsize=2)
+def _json_aus_bytes(roh: bytes):
+    """JSON aus dem Inhalt einer Datei, der letzte Inhalt bleibt im Speicher (`site/umfang.json` ist fast 3 MB und wird für jedes der
+    rund 370 Gesetze in `pruefe` gebraucht). Zwischengespeichert nach Inhalt, nicht nach Zeitstempel: ändert sich die Datei, wird neu gelesen.
+    Der Aufrufer ändert das Ergebnis nicht."""
+    return json.loads(roh.decode("utf-8"))
+
+
 def pruefe(kurz: str, verzeichnis: Path = AUSGABE, umfang: Path | None = ROOT / "site" / "umfang.json",
            land: str | None = None) -> list[str]:
     """Fehlerliste der Datei eines Gesetzes (leer = in Ordnung)."""
@@ -347,7 +356,7 @@ def pruefe(kurz: str, verzeichnis: Path = AUSGABE, umfang: Path | None = ROOT / 
         if not e["nr"]:
             fehler.append(f"{kurz} {e['nor']}: Bezeichnung (§ oder Artikel) fehlt")
     if umfang is not None and umfang.exists():
-        u = json.loads(umfang.read_text(encoding="utf-8"))
+        u = _json_aus_bytes(umfang.read_bytes())
         soll = next((g["dokumente"] for g in u["gesetze"]
                      if g["kreis"] == (land or "Bund") and g["gesetzesnummer"] == nummer), None)
         # Die Zählung der Karte (site/umfang.json) und die Liste können an verschiedenen Tagen geholt sein;

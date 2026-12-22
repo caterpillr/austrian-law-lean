@@ -180,7 +180,7 @@ Nachlauf nach dem Review (Lesart des ‚jedoch‘ in § 205 Abs 3 Satz 2 als Ein
 
 ## Nicht modelliert
 
-* @nicht-modelliert p207/abs2/satz2: Der Vollzug der Übergabe nach § 349 (Räumungsexekution) ist nicht modelliert; Satz 2 verweist nur auf das Verfahren.
+* @nicht-modelliert p207/abs2/satz2: Satz 2 verweist nur auf das Verfahren nach § 349 (Räumungsexekution); dieses rechnet `Raeumung349.vollzug349`, das Modul hier ruft es nicht auf.
 * @nicht-modelliert p208/abs4: Die landesgesetzlichen Sondervorschriften der Grundverkehrsgesetze sind nicht modelliert; Abs 4 verweist nur auf sie.
 
 Keine Rechtsauskunft. Siehe README.

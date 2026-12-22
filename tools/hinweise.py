@@ -29,6 +29,7 @@ Kategorien (Ausgabe `Datei:Zeile: [Kategorie] Text`):
 from __future__ import annotations
 
 import argparse
+import functools
 import re
 import sys
 from pathlib import Path
@@ -108,12 +109,18 @@ MODULKONTEXT_VOR = re.compile(r"(?:Modul|Moduls|Modulen|Module|siehe|steht in|st
 MODULKONTEXT_NACH = re.compile(r"^\W{0,3}(?:desselben Pakets|\(nur im Text|des Pakets)")
 
 
+@functools.cache
+def _verzeichnisse() -> set[str]:
+    """Namen der Verzeichnisse unter AustrianLawLean/ (einmal je Lauf, nicht je Datei)."""
+    return {p.name for p in LEAN.iterdir() if p.is_dir()}
+
+
 def modulverweise(src: str, idx: Index) -> tuple[list[tuple[int, str]], list[tuple[int, str]]]:
     """(sichere Fehler, Hinweise): unbekannte Namen in Code-Schrift, die wie Modul- oder Typnamen aussehen. Sicher ist
     ein Treffer, wenn der Name als Modul gemeint ist (`ABGB.Xyz` mit vorhandenem Verzeichnis `ABGB`, oder „Modul“,
     „siehe“, „steht in“ davor, „desselben Pakets“ danach); sonst nur ein Hinweis (Gesetzeskürzel, Feldnamen des RIS …)."""
     sicher, hinweis = [], []
-    verzeichnisse = {p.name for p in LEAN.iterdir() if p.is_dir()}
+    verzeichnisse = _verzeichnisse()
     for start, k in _kommentare(src):
         for m in MODULARTIG.finditer(k):
             n = m.group(1)
@@ -195,6 +202,31 @@ ID = re.compile(
 )
 
 
+_ENTSCHEIDUNG: dict[tuple[str, int], tuple[dict, object]] = {}
+
+
+def _je_entscheidung(art: str, e: dict, berechne) -> object:
+    """Pro gespeicherter Entscheidung und Art einmal je Lauf berechnet (die Rechtssätze kommen in vielen Modulen vor). Der Eintrag
+    bleibt im Wörterbuch, damit seine `id()` nicht neu vergeben wird."""
+    z = _ENTSCHEIDUNG.get((art, id(e)))
+    if z is None:
+        z = _ENTSCHEIDUNG[(art, id(e))] = (e, berechne(e))
+    return z[1]
+
+
+def _text_norm(e: dict) -> str:
+    return _je_entscheidung("norm", e, lambda x: zitate.norm(rechtsprechung.volltext(x)))  # type: ignore[return-value]
+
+
+def _text_dicht(e: dict) -> str:
+    return _je_entscheidung("dicht", e, lambda x: rechtsprechung.volltext(x).replace(" ", "").lower())  # type: ignore[return-value]
+
+
+def _kette(e: dict) -> set[str]:
+    """Kette der Geschäftszahlen (auch „11Os62/92 (11Os63/92)“)."""
+    return _je_entscheidung("kette", e, lambda x: {_gz(g) for g in GZ.findall(" ; ".join(x.get("geschaeftszahl", [])))})  # type: ignore[return-value]
+
+
 def rechtssatz_zitate(src: str) -> tuple[list[tuple[int, str]], int, int]:
     """(Meldungen, geprüft, nicht prüfbar) für Zitate in »…«."""
     idx = rechtsprechung.index()
@@ -225,7 +257,7 @@ def rechtssatz_zitate(src: str) -> tuple[list[tuple[int, str]], int, int]:
             nicht += 1
             continue
         geprueft += 1
-        text = zitate.norm(rechtsprechung.volltext(e))
+        text = _text_norm(e)
         stuecke = [x for x in re.split(r"\[…\]|\[\.\.\.\]|…|\.\.\.|(?<!\w)\w*\[[^\[\]…]{1,30}\]", zitat)
                    if len(x.strip()) > 12]  # `[ist]`: Einfügung des Moduls wie `[…]
         schlecht = [x for x in stuecke if zitate.norm(x).strip(" .,;") not in text]
@@ -239,6 +271,7 @@ GZ = re.compile(r"\b\d+\s?(?:Ob[AaSs]?|Os|Fsc|Fss|Nc|Nd|Ns|Bkd|Ds|Präs)\s?\d+/\
 # Satzende vor einer neuen Entscheidung: Geschäftszahlen danach gehören nicht mehr zur RS-Nummer davor.
 SATZENDE = re.compile(r"\.\s+(?=(?:OGH|VwGH|VfGH|EuGH|OLG|LG|BVwG)\b)")
 LISTE = re.compile(r"\s*(?:,|;|und|sowie)\s*(?:OGH\s+)?")
+RS_NUMMER = re.compile(r"(?<!:)\bRS\d{7}\b")
 DATUM_TEXT = re.compile(r"\b(\d{1,2})\.\s?(\d{1,2})\.\s?(\d{4})\b|\b(\d{4})-(\d\d)-(\d\d)\b")
 
 
@@ -253,7 +286,9 @@ def rechtssatz_angaben(src: str) -> tuple[list[tuple[int, str]], list[tuple[int,
     idx = rechtsprechung.index()
     fehler, hinw = [], []
     for zeile_nr, zeile in enumerate(src.split("\n"), 1):
-        treffer = list(re.finditer(r"(?<!:)\bRS\d{7}\b", zeile))   # nicht die RS-Nummer in der ECLI
+        if "RS" not in zeile:
+            continue
+        treffer = list(RS_NUMMER.finditer(zeile))   # nicht die RS-Nummer in der ECLI
         for i, m in enumerate(treffer):
             e = idx.get(m.group(0))
             if not e or e.get("dokumenttyp") != "Rechtssatz":
@@ -265,10 +300,10 @@ def rechtssatz_angaben(src: str) -> tuple[list[tuple[int, str]], list[tuple[int,
             for ecli in re.findall(r"ECLI:AT:[A-Z0-9]+:\d{4}:(?:RS\d{7})", seg):
                 if ecli.endswith(m.group(0)) and e.get("ecli") and ecli != e["ecli"]:
                     fehler.append((zeile_nr, f"{m.group(0)}: {ecli} angegeben, gespeichert ist {e['ecli']}"))
-            kette = {_gz(x) for x in GZ.findall(" ; ".join(e.get("geschaeftszahl", [])))}   # auch „11Os62/92 (11Os63/92)“
+            kette = _kette(e)
+            text = _text_dicht(e)
             # „RS1, RS2, 10 ObS 1/20a“: Geschäftszahlen nach einer Liste von RS-Nummern gehören nicht zur letzten
             liste = i > 0 and LISTE.fullmatch(zeile[treffer[i - 1].end():m.start()]) and re.match(r"\s*[,;]", seg)
-            text = rechtsprechung.volltext(e).replace(" ", "").lower()
             for gz in ([] if liste else GZ.findall(seg)):
                 if gz.replace(" ", "").lower() in text:   # der Rechtssatz nennt die Entscheidung selbst („8 ObA 250/95 ist vereinzelt geblieben“)
                     continue

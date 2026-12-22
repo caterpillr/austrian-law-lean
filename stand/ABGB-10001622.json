@@ -7460,7 +7460,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
-        "AustrianLawLean/ABGB/BestandAufhebung.lean"
+        "AustrianLawLean/ABGB/BestandAufhebung.lean",
+        "AustrianLawLean/EO/Zwangsverwaltung332.lean"
       ]
     },
     {
@@ -10377,7 +10378,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/ABGB/SchuldUebernahme.lean"
+        "AustrianLawLean/ABGB/SchuldUebernahme.lean",
+        "AustrianLawLean/EO/Gemeinschaftsversteigerung352a.lean"
       ]
     },
     {
@@ -14244,7 +14246,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/ABGB/UebergabeArten.lean"
+        "AustrianLawLean/ABGB/UebergabeArten.lean",
+        "AustrianLawLean/EO/Herausgabe346.lean"
       ]
     },
     {

@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Datum
 
 Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, Konsumentenschutzgesetz (KSchG, Gesetzesnummer `10002462`): § 32 (`NOR40245467`), § 32a (`NOR40245469`).
 Verweise: §§ 5a, 7a, 11, 12, 25a bis 25c, 26d KSchG (modelliert in `KSchG.Informationspflichten`, `KSchG.Verzug`, `KSchG.Sicherungsverbote`, `KSchG.Interzession`, `KSchG.Werkleistungen`);
-§ 6 KSchG und § 879 Abs 3 ABGB (Klauselkontrolle, `KSchG.Klauseln`); §§ 355 ff und § 359 Abs 1 EO (Unterlassungsexekution; Wortlaut hier nicht gelesen); Verordnung (EU) 2017/2394.
+§ 6 KSchG und § 879 Abs 3 ABGB (Klauselkontrolle, `KSchG.Klauseln`); §§ 355 ff und § 359 Abs 1 EO (Unterlassungsexekution; modelliert in `EO.Unterlassung355`, der Höchstbetrag in `EO.Unterlassung355.hoechstbetrag359`); Verordnung (EU) 2017/2394.
 
 Zitate:
 * **§ 32 KSchG:**
@@ -77,11 +77,11 @@ Keine Rechtsprechung gelesen, daher keine Spannung zwischen Wortlaut und Rechtsp
   Die Umsatzgrenze wächst mit dem Umsatz (`umsatzgrenze_mono`).
 * **Verjährungsbeginn (§ 32 Abs 3): der früheste eingetretene Zeitpunkt; ohne Ereignis kein Beginn (`verjaehrungsbeginn_ohne_ereignis`, `verjaehrungsbeginn_frueher`).**
 * **Bemessung (§ 32 Abs 4, § 32a Abs 1): Immer zu berücksichtigen sind Art, Schwere, Umfang und Dauer, Schadensminderung und frühere Verstöße; finanzielle Vorteile und Sanktionen in anderen Mitgliedstaaten nur, wenn die Daten verfügbar sind (`bemessung_immer`, `bemessung_nur_bei_daten`).**
-* **Unterlassungsexekution (§ 32a): Die umsatzbezogene Grenze gilt nur in den Fällen des Abs 1 und im Sanktionsverfahren; sonst bleibt die Grenze des § 359 Abs 1 EO (Eingabe, nicht gelesen); außerhalb des Abs 1 sagt § 32a nichts (`ausserhalb_abs1_keine_regel`, `grenze32a_umsatz`).**
+* **Unterlassungsexekution (§ 32a): Die umsatzbezogene Grenze gilt nur in den Fällen des Abs 1 und im Sanktionsverfahren; sonst bleibt die Grenze des § 359 Abs 1 EO (Eingabe; 100 000 Euro je Antrag nach `EO.Unterlassung355.hoechstbetrag359`); außerhalb des Abs 1 sagt § 32a nichts (`ausserhalb_abs1_keine_regel`, `grenze32a_umsatz`).**
 * **Nicht-Leerheit:** `beispiele_uebertretung` erreicht alle drei Ausgänge der Verwaltungsübertretung.
 
 **Annahmen:** (1) Beträge in Cent; 1 450 Euro sind 145 000 Cent, zwei Millionen Euro 200 000 000 Cent; 4 % werden abgerundet. (2) „Das Doppelte“ in § 32 Abs 2 ist das Doppelte der Grundgrenze (Abs 1). (3) Der Jahresumsatz ist der in den betroffenen Mitgliedstaaten
-(Abs 5 Satz 2) und wird als Eingabe übergeben; fehlt die Angabe, ist er `none`. (4) Die Grenze des § 359 Abs 1 EO ist Eingabe, ihr Wert ist hier nicht gelesen.
+(Abs 5 Satz 2) und wird als Eingabe übergeben; fehlt die Angabe, ist er `none`. (4) Die Grenze des § 359 Abs 1 EO ist Eingabe; ihr Wert (100 000 Euro je Antrag) steht in `EO.Unterlassung355.hoechstbetrag359`.
 
 ## Nicht modelliert
 

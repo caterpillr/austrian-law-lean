@@ -37,7 +37,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt, weil keine Rec
 **Wortlautfragen** (nicht als Spannung geführt):
 * Abs 1 Satz 2 nennt die Erneuerung des Strafverfahrens nicht (anders als die gleich lautende Regel in Art. 12). Eine Aufhebung aus diesem Grund fällt nach dem Wortlaut nicht unter den zweiten Satz; das Modell lässt dann den ersten Satz stehen, eine Lesart, die der Text nahelegt, aber nicht ausdrücklich sagt.
 * Abs 5 sagt „bis zum Inkrafttreten“: Das Modell liest das als Tage vor dem Tag des Inkrafttretens; am Tag des Inkrafttretens sagt es nichts.
-* Abs 6 sagt „kann nur durch eine neue Verurteilung aufgehoben werden, die entweder … oder …“ und nennt damit eine notwendige Bedingung. Das Modell liest die beiden Bedingungen zugleich als hinreichend (ist eine erfüllt, ist die Beschränkung aufgehoben); der Text sagt es nicht ausdrücklich.
+* Abs 6 sagt „kann nur durch eine neue Verurteilung aufgehoben werden, die entweder … oder …“ und nennt damit nur eine notwendige Bedingung. Das Modell verneint die Aufhebung, wenn die Bedingung sicher fehlt, und lässt sie sonst offen; dass eine erfüllte Bedingung allein schon aufhebt, sagt der Text nicht.
 * Der Artikel nennt den Tag des Inkrafttretens nicht; Abs 2, 3 und 7 setzen den 1. März 1988 als frühesten Wirksamkeitstag. Das Modell nimmt das Inkrafttreten in Abs 1, 4 und 5 als Parameter und setzt es nicht gleich dem 1. März 1988.
 * Abs 4 Satz 3 sagt „Dieses Gericht“; nächstliegend ist das nach Satz 2 „nunmehr zuständige“ Gericht. Das Modell folgt dem.
 * Abs 7 Satz 2 nennt „Art. XIX Abs. 2 und 3“ und „Art. XIX Abs. 4“ des Änderungsgesetzes; was dort steht, ist im Dokument nicht enthalten. Das Modell führt die Grundlagen als Aufzählung.
@@ -46,15 +46,15 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt, weil keine Rec
 ## Befunde
 
 * **Urteilsregel (`urteilsregel`):** Wie in Art. 12, aber mit vier Gründen (`gruendeOhneErneuerung`); die Erneuerung führt nicht zum Günstigkeitsvergleich (`erneuerung_nicht_genannt`).
-* **Zuständigkeit des Feststellungsgerichts (`feststellungsgericht`):** Wer untergebracht ist, dessen Voraussetzungen vom Vollzugsgericht festzustellen; sonst vom erkennenden Gericht. Stehen die Voraussetzungen nicht fest, ist das Ergebnis offen; steht ihr Fortbestehen fest, ist Satz 1 nicht einschlägig (`none`).
+* **Zuständigkeit des Feststellungsgerichts (`feststellungsgericht`):** Ist die Unterbringung angeordnet und entfallen ihre Voraussetzungen, stellt das bei Untergebrachten das Vollzugsgericht fest, sonst das erkennende Gericht. Steht das Entfallen nicht fest, ist das Ergebnis offen; ohne Anordnung oder bei bejahtem Fortbestand ist Satz 1 nicht einschlägig.
 * **Fristen (`vollzugsgerichtRechtzeitig`, `erkennendesGerichtRechtzeitig`):** Das Vollzugsgericht muss die Feststellung so treffen, dass sie spätestens am 1. März 1988 wirksam wird; der Wirksamkeitstag am 1. März 1988 genügt, der 2. März nicht.
-* **Entlassungsentscheidung (`entlassungsentscheidungZulaessig`):** Frühestens am Tag nach der Kundmachung zu treffen, frühestens mit 1. März 1988 wirksam; beide Grenzen einzeln (`entlassung_grenzen`).
+* **Entlassungsentscheidung (`entlassungStehtNichtEntgegen`):** Frühestens am Tag nach der Kundmachung zu treffen, frühestens mit 1. März 1988 wirksam; beide Grenzen einzeln (`entlassung_grenzen`). Das Ergebnis heißt nur, dass Abs 3 nicht entgegensteht; § 46 StGB wird nicht geprüft.
 * **Zuständigkeit bei anhängigen Verfahren (`zustaendigesGericht`):** Bisheriges Gericht bleibt, wenn die Anklage eingebracht ist; sonst und nach Aufhebung aus den vier Gründen das nunmehr zuständige Gericht.
-* **Verordnungen (`fruehesterBeginn`, `verordnungInKraftZulaessig`):** Drei Grenzen: 1. März 1988, 1. Jänner 1989 (Art. XIX Abs. 2 und 3), 1. Jänner 1990 (Art. XIX Abs. 4); in der Reihenfolge nicht fallend (`beginn_geordnet`).
-* **Strafregister (`beschraenkungAufgehoben`):** Eine eingetretene Beschränkung hebt nur eine neue Verurteilung auf (ohne neue Verurteilung: bleibt); mit neuer Verurteilung genügt eine der beiden Bedingungen; die Wertung ist in beiden monoton (`aufhebung_monoton`).
+* **Verordnungen (`fruehesterBeginn`, `verordnungErlassStehtNichtEntgegen`, `verordnungInKraftStehtNichtEntgegen`):** Abs 7 steht dem Erlass oder dem Inkrafttreten nicht entgegen (mehr sagt das Ergebnis nicht). Drei Grenzen: 1. März 1988, 1. Jänner 1989 (Art. XIX Abs. 2 und 3), 1. Jänner 1990 (Art. XIX Abs. 4); in der Reihenfolge nicht fallend (`beginn_geordnet`).
+* **Strafregister (`beschraenkungAufgehoben`):** Eine eingetretene Beschränkung kann nur eine neue Verurteilung aufheben: ohne neue Verurteilung oder wenn beide Bedingungen verneint sind, bleibt sie; sonst ist die Aufhebung offen (nie bejaht); die Wertung ist in beiden Bedingungen monoton (`aufhebung_monoton`).
 * **Verweisungen (`neueBestimmung`):** Eine Bestimmung ohne Ersatz ergibt `none`, nicht „entfallen“ (Abs 8 Satz 2). Abs 8 Satz 1 (dynamische Verweisung) ist nicht modelliert.
 
-**Annahmen:** (1) Das Inkrafttreten (Abs 1, 4, 5) ist Parameter. (2) „Vor dem Inkrafttreten“ heißt vor dem Tag des Inkrafttretens. (3) Die Tatsache, ob jemand untergebracht ist, ist eine Eingabe; ob die Voraussetzungen „entfallen“ sind, eine Wertung. (4) Die „Beschränkung der Auskunft“ und ihre Zulässigkeit nach neuem Recht sind Wertungen (der Artikel enthält die Regeln der Beschränkung nicht).
+**Annahmen:** (1) Das Inkrafttreten (Abs 1, 4, 5) ist Parameter. (2) „Vor dem Inkrafttreten“ heißt vor dem Tag des Inkrafttretens. (3) Ob die Unterbringung angeordnet ist und ob jemand untergebracht ist, sind Eingaben; ob die Voraussetzungen „entfallen“ sind, eine Wertung. (4) Die „Beschränkung der Auskunft“ und ihre Zulässigkeit nach neuem Recht sind Wertungen (der Artikel enthält die Regeln der Beschränkung nicht).
 
 ## Nicht modelliert
 
@@ -92,14 +92,28 @@ inductive Feststellungsgericht where
   | erkennendesGericht
   deriving DecidableEq, Repr
 
-/-- Art 20 Abs 2 Satz 1: Entfallen die Unterbringungsvoraussetzungen nach § 23 StGB in der neuen Fassung (`entfallen`, eine Wertung), stellt das
-    während der Unterbringung (`untergebracht`) das Vollzugsgericht fest, sonst das erkennende Gericht. Steht das Entfallen nicht fest,
-    ist das Ergebnis `none`; entfallen die Voraussetzungen nicht, ist die Bestimmung nicht einschlägig (`none`).
+/-- Das Ergebnis zu Abs 2 Satz 1. -/
+inductive Feststellung where
+  /-- Die Feststellung trifft das genannte Gericht. -/
+  | zustaendig (gericht : Feststellungsgericht)
+  /-- Satz 1 ist nicht einschlägig. -/
+  | nichtEinschlaegig
+  /-- Ob die Voraussetzungen entfallen sind, steht nicht fest. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- Art 20 Abs 2 Satz 1: Bei Personen, deren Unterbringung in einer Anstalt für gefährliche Rückfallstäter angeordnet worden ist (angeordnet):
+    Entfallen die Voraussetzungen nach § 23 StGB in der neuen Fassung (`entfallen`, eine Wertung), stellt das während der Unterbringung
+    (`untergebracht`) das Vollzugsgericht fest, sonst das erkennende Gericht. Steht das Entfallen nicht fest, ist das Ergebnis offen;
+    ohne Anordnung oder wenn die Voraussetzungen nicht entfallen, ist der Satz nicht einschlägig.
     @key art20/abs2/satz1 -/
-def feststellungsgericht (entfallen : Wertung) (untergebracht : Bool) : Option Feststellungsgericht :=
-  match entfallen with
-  | .ja => if untergebracht then some .vollzugsgericht else some .erkennendesGericht
-  | _ => none
+def feststellungsgericht (angeordnet : Bool) (entfallen : Wertung) (untergebracht : Bool) : Feststellung :=
+  if angeordnet then
+    match entfallen with
+    | .ja => .zustaendig (if untergebracht then .vollzugsgericht else .erkennendesGericht)
+    | .nein => .nichtEinschlaegig
+    | .offen => .offen
+  else .nichtEinschlaegig
 
 /-- Art 20 Abs 2 Satz 2, erster Teil: Das Vollzugsgericht trifft die Feststellung so rechtzeitig, dass sie mit dem 1. März 1988 wirksam
     werden kann; `wirksamAb` ist der Tag, an dem die Feststellung frühestens wirksam würde.
@@ -113,9 +127,10 @@ def vollzugsgerichtRechtzeitig (wirksamAb : Datum) : Bool := Datum.le wirksamAb 
 def erkennendesGerichtRechtzeitig (feststellung pruefung : Datum) : Bool := Datum.le feststellung pruefung
 
 /-- Art 20 Abs 3: Eine Entscheidung über die bedingte Entlassung nach § 46 StGB neuer Fassung kann ab dem Tag nach der Kundmachung
-    getroffen werden (`kundmachung`), wird aber frühestens mit 1. März 1988 wirksam.
+    getroffen werden (`kundmachung`), wird aber frühestens mit 1. März 1988 wirksam. Das Ergebnis heißt nur, dass Abs 3 nicht
+    entgegensteht; ob die Entlassung nach § 46 StGB zulässig ist, wird nicht geprüft.
     @key art20/abs3 -/
-def entlassungsentscheidungZulaessig (kundmachung entscheidung wirksam : Datum) : Bool :=
+def entlassungStehtNichtEntgegen (kundmachung entscheidung wirksam : Datum) : Bool :=
   Datum.le (Datum.folgetag kundmachung) entscheidung && Datum.le stichtag wirksam
 
 /-- Das Gericht, bei dem ein anhängiges Verfahren nach Abs 4 liegt. -/
@@ -154,14 +169,16 @@ def ersetzungsausdruck (heute inkraft : Datum) : Option Datum :=
 /-- Art 20 Abs 6: Eine nach früherem Recht eingetretene Beschränkung der Auskunft aus dem Strafregister kann nur durch eine neue Verurteilung
     aufgehoben werden, die selbst nicht der Beschränkung unterliegt (`selbstUnbeschraenkt`) oder im Zusammenhalt mit den früheren
     Verurteilungen die Zahl und das Ausmaß so vermehrt, dass eine Beschränkung nicht mehr zulässig ist (`gesamtUnzulaessig`).
-    Ohne neue Verurteilung bleibt die Beschränkung (`nein`: nicht aufgehoben); sonst gilt „oder“ der beiden Wertungen.
+    Das ist eine notwendige Bedingung („nur“, „kann“): Ohne neue Verurteilung oder wenn beide Bedingungen verneint sind, bleibt die
+    Beschränkung (`nein`: nicht aufgehoben); sonst ist die Aufhebung offen, nie bejaht.
     @key art20/abs6 -/
 def beschraenkungAufgehoben (neueVerurteilung : Bool) (selbstUnbeschraenkt gesamtUnzulaessig : Wertung) : Wertung :=
-  if neueVerurteilung then Wertung.oder selbstUnbeschraenkt gesamtUnzulaessig else .nein
+  if neueVerurteilung && Wertung.oder selbstUnbeschraenkt gesamtUnzulaessig != .nein then .offen else .nein
 
-/-- Art 20 Abs 7 Satz 1: Verordnungen auf Grund des Änderungsgesetzes können ab dem Tag nach der Kundmachung erlassen werden.
+/-- Art 20 Abs 7 Satz 1: Verordnungen auf Grund des Änderungsgesetzes können ab dem Tag nach der Kundmachung erlassen werden. Das Ergebnis
+    heißt nur, dass Satz 1 dem Erlass nicht entgegensteht.
     @key art20/abs7/satz1 -/
-def verordnungErlassbar (kundmachung erlassen : Datum) : Bool := Datum.le (Datum.folgetag kundmachung) erlassen
+def verordnungErlassStehtNichtEntgegen (kundmachung erlassen : Datum) : Bool := Datum.le (Datum.folgetag kundmachung) erlassen
 
 /-- Die Bestimmungen, auf die sich eine Verordnung nach Abs 7 Satz 2 gründet. -/
 inductive Grundlage where
@@ -181,8 +198,9 @@ def fruehesterBeginn : Grundlage → Datum
   | .artXIXAbs2und3 => ⟨1989, 1, 1⟩
   | .artXIXAbs4 => ⟨1990, 1, 1⟩
 
-/-- Art 20 Abs 7 Satz 2: Eine Verordnung darf mit dem Tag `inKraft` frühestens am frühesten Tag ihrer Grundlage in Kraft treten. -/
-def verordnungInKraftZulaessig (g : Grundlage) (inKraft : Datum) : Bool := Datum.le (fruehesterBeginn g) inKraft
+/-- Art 20 Abs 7 Satz 2: Eine Verordnung darf mit dem Tag `inKraft` frühestens am frühesten Tag ihrer Grundlage in Kraft treten. Das
+    Ergebnis heißt nur, dass Satz 2 nicht entgegensteht. -/
+def verordnungInKraftStehtNichtEntgegen (g : Grundlage) (inKraft : Datum) : Bool := Datum.le (fruehesterBeginn g) inKraft
 
 /-- Art 20 Abs 8 Satz 2: Wird in anderen Bundesgesetzen auf eine Bestimmung (`alt`, Nummer) verwiesen, an deren Stelle neue treten, ist die
     Verweisung auf die entsprechende neue Bestimmung zu beziehen. `ersetzung` ist die Zuordnung alt zu neu; ohne Eintrag sagt Abs 8
@@ -203,12 +221,14 @@ theorem erneuerung_nicht_genannt :
     urteilsregel stichtag (some ⟨1988, 3, 1⟩) (some .bestehend) = none := by
   decide
 
-/-- **Satz (Feststellungsgericht):** Entfallen die Voraussetzungen: Vollzugsgericht bei Untergebrachten, sonst das erkennende Gericht; offen
-    bei offenem Entfallen, nicht einschlägig bei bejahtem Fortbestand. -/
+/-- **Satz (Feststellungsgericht):** Bei angeordneter Unterbringung und entfallenen Voraussetzungen: Vollzugsgericht bei Untergebrachten, sonst
+    das erkennende Gericht; offen bei offenem Entfallen; nicht einschlägig bei bejahtem Fortbestand oder ohne Anordnung. -/
 theorem feststellungsgericht_faelle :
-    feststellungsgericht .ja true = some .vollzugsgericht ∧ feststellungsgericht .ja false = some .erkennendesGericht ∧
-    feststellungsgericht .offen true = none ∧ feststellungsgericht .offen false = none ∧
-    feststellungsgericht .nein true = none ∧ feststellungsgericht .nein false = none := by
+    feststellungsgericht true .ja true = .zustaendig .vollzugsgericht ∧
+    feststellungsgericht true .ja false = .zustaendig .erkennendesGericht ∧
+    feststellungsgericht true .offen true = .offen ∧ feststellungsgericht true .offen false = .offen ∧
+    feststellungsgericht true .nein true = .nichtEinschlaegig ∧ feststellungsgericht true .nein false = .nichtEinschlaegig ∧
+    feststellungsgericht false .ja true = .nichtEinschlaegig ∧ feststellungsgericht false .offen false = .nichtEinschlaegig := by
   decide
 
 /-- **Satz (Fristen Abs 2 Satz 2):** Wirksamkeit am 1. März 1988: rechtzeitig; am 2. März 1988: nicht; erkennendes Gericht am Tag der
@@ -223,9 +243,9 @@ theorem fristen_grenzen :
 /-- **Satz (Grenzen Abs 3):** Kundmachung am 31. Dezember 1987: Entscheidung am Folgetag (1. Jänner 1988) zulässig, am Kundmachungstag nicht;
     Wirksamkeit am 1. März 1988 zulässig, am 29. Februar nicht. -/
 theorem entlassung_grenzen :
-    entlassungsentscheidungZulaessig ⟨1987, 12, 31⟩ ⟨1988, 1, 1⟩ ⟨1988, 3, 1⟩ = true ∧
-    entlassungsentscheidungZulaessig ⟨1987, 12, 31⟩ ⟨1987, 12, 31⟩ ⟨1988, 3, 1⟩ = false ∧
-    entlassungsentscheidungZulaessig ⟨1987, 12, 31⟩ ⟨1988, 1, 1⟩ ⟨1988, 2, 29⟩ = false := by
+    entlassungStehtNichtEntgegen ⟨1987, 12, 31⟩ ⟨1988, 1, 1⟩ ⟨1988, 3, 1⟩ = true ∧
+    entlassungStehtNichtEntgegen ⟨1987, 12, 31⟩ ⟨1987, 12, 31⟩ ⟨1988, 3, 1⟩ = false ∧
+    entlassungStehtNichtEntgegen ⟨1987, 12, 31⟩ ⟨1988, 1, 1⟩ ⟨1988, 2, 29⟩ = false := by
   decide
 
 /-- **Satz (Zuständigkeit Abs 4):** Anklage eingebracht: das bisherige Gericht bleibt, es sei denn, das Urteil wird nach dem Inkrafttreten
@@ -250,13 +270,13 @@ theorem artIII_grenzen :
     (Datum.gueltig ⟨1988, 2, 29⟩) = true := by
   decide
 
-/-- **Satz (Strafregister, Abs 6):** Ohne neue Verurteilung bleibt die Beschränkung; mit neuer Verurteilung genügt eine der beiden
-    Bedingungen; sind beide verneint, bleibt sie; fehlt eine Angabe, ist es offen. -/
+/-- **Satz (Strafregister, Abs 6):** Ohne neue Verurteilung bleibt die Beschränkung, ebenso wenn beide Bedingungen verneint sind; ist sonst
+    eine Bedingung nicht verneint, ist die Aufhebung offen. -/
 theorem beschraenkung_faelle :
     beschraenkungAufgehoben false .ja .ja = .nein ∧
-    beschraenkungAufgehoben true .ja .nein = .ja ∧ beschraenkungAufgehoben true .nein .ja = .ja ∧
+    beschraenkungAufgehoben true .ja .nein = .offen ∧ beschraenkungAufgehoben true .nein .ja = .offen ∧
     beschraenkungAufgehoben true .nein .nein = .nein ∧
-    beschraenkungAufgehoben true .nein .offen = .offen ∧ beschraenkungAufgehoben true .offen .ja = .ja := by
+    beschraenkungAufgehoben true .nein .offen = .offen ∧ beschraenkungAufgehoben true .offen .ja = .offen := by
   decide
 
 /-- **Satz (Gleichwertigkeit der Bedingungen, Abs 6):** Die beiden Bedingungen sind gleichberechtigt („entweder … oder“ nennt zwei
@@ -278,14 +298,14 @@ theorem aufhebung_monoton (n : Bool) :
 
 /-- **Satz (Verordnungen, Abs 7):** Erlass am Folgetag der Kundmachung zulässig, am Kundmachungstag nicht. -/
 theorem erlass_grenzen :
-    verordnungErlassbar ⟨1987, 12, 31⟩ ⟨1988, 1, 1⟩ = true ∧ verordnungErlassbar ⟨1987, 12, 31⟩ ⟨1987, 12, 31⟩ = false := by
+    verordnungErlassStehtNichtEntgegen ⟨1987, 12, 31⟩ ⟨1988, 1, 1⟩ = true ∧ verordnungErlassStehtNichtEntgegen ⟨1987, 12, 31⟩ ⟨1987, 12, 31⟩ = false := by
   decide
 
 /-- **Satz (Beginn der Verordnungen):** Je Grundlage der früheste Tag, beidseitig: ein Tag davor unzulässig, am Tag zulässig. -/
 theorem beginn_grenzen :
-    verordnungInKraftZulaessig .sonstige ⟨1988, 3, 1⟩ = true ∧ verordnungInKraftZulaessig .sonstige ⟨1988, 2, 29⟩ = false ∧
-    verordnungInKraftZulaessig .artXIXAbs2und3 ⟨1989, 1, 1⟩ = true ∧ verordnungInKraftZulaessig .artXIXAbs2und3 ⟨1988, 12, 31⟩ = false ∧
-    verordnungInKraftZulaessig .artXIXAbs4 ⟨1990, 1, 1⟩ = true ∧ verordnungInKraftZulaessig .artXIXAbs4 ⟨1989, 12, 31⟩ = false := by
+    verordnungInKraftStehtNichtEntgegen .sonstige ⟨1988, 3, 1⟩ = true ∧ verordnungInKraftStehtNichtEntgegen .sonstige ⟨1988, 2, 29⟩ = false ∧
+    verordnungInKraftStehtNichtEntgegen .artXIXAbs2und3 ⟨1989, 1, 1⟩ = true ∧ verordnungInKraftStehtNichtEntgegen .artXIXAbs2und3 ⟨1988, 12, 31⟩ = false ∧
+    verordnungInKraftStehtNichtEntgegen .artXIXAbs4 ⟨1990, 1, 1⟩ = true ∧ verordnungInKraftStehtNichtEntgegen .artXIXAbs4 ⟨1989, 12, 31⟩ = false := by
   decide
 
 /-- **Satz (Reihenfolge der Beginne):** Der frühste Beginn wächst von den sonstigen Grundlagen über Art. XIX Abs. 2 und 3 zu Art. XIX Abs. 4. -/
