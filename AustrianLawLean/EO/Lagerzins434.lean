@@ -48,12 +48,12 @@ Das Modul `Lagerzins434` bildet §§ 433 und 434 EO in Definitionen und Sätzen 
 
 * Ein Tag der Lagerung zählt, wenn er zwischen dem ersten und dem letzten Tag (Eingaben) liegt, beide mitgerechnet.
 * Bei Verwahrung nach § 259 beginnt die Monatszählung mit dem ersten Verwahrungstag.
-* ‚Nicht rechtzeitig weggebracht‘ (Z 2) ist eine Wertung; § 434 nennt dort keine Frist.
+* ‚Nicht rechtzeitig weggebracht‘ (Z 2) ist eine Wertung; § 434 nennt dort keine Frist. Das Ende nennen Z 2 und Z 3 nicht: Weil der Lagerzins ‚für die Lagerung‘ zu entrichten ist (Abs 1 Satz 1), läuft er bis zum Tag, an dem die Sache weggebracht oder abgeholt wird, dieser mitgerechnet.
 * Das Vorschreiben und Einbringen nach dem GEG rechnet das Modul nicht.
 
 ## Mutationstest
 
-`tools/mutiere.py` (22. Dezember 2026): 110 Mutanten, 84 gültig, 84 getötet, 0 überlebt, 26 ungültig. Von Hand mutiert (keine gültigen Werkzeugmutanten): `glaeubigerZahlt434`; getötet.
+`tools/mutiere.py` (22. Dezember 2026, nach dem Review): 115 Mutanten, 87 gültig, 87 getötet, 0 überlebt, 28 ungültig. Von Hand mutiert (keine gültigen Werkzeugmutanten): `glaeubigerZahlt434`; getötet. Drei Handmutanten zum Tag des Wegbringens in `ersteherZahlt434`: getötet.
 
 ## Nicht modelliert
 
@@ -145,12 +145,14 @@ def glaeubigerZahlt434 (verwahrung : Ausgang) : Ausgang :=
   | .offen => .offen
   | _ => .nichtGeregelt
 
-/-- **§ 434 Abs 2 Z 2:** Ist der Ersteher oder Käufer für diesen Tag verpflichtet? Wenn er die Sachen nicht rechtzeitig weggebracht hat (Wertung), ‚beginnend mit dem zweiten Tag nach der Versteigerung oder dem Verkauf‘; davor ‚nicht geregelt‘. Ein Tag vor dem Verkauf: `none`.
+/-- **§ 434 Abs 2 Z 2:** Ist der Ersteher oder Käufer für diesen Tag verpflichtet? Wenn er die Sachen nicht rechtzeitig weggebracht hat (Wertung), ‚beginnend mit dem zweiten Tag nach der Versteigerung oder dem Verkauf‘ bis zum Tag des Wegbringens (`none`: noch nicht weggebracht); davor und danach ‚nicht geregelt‘. Ein Tag oder ein Wegbringen vor dem Verkauf: `none`.
     * @key p434/abs2/satz1
     * @key p434/abs2/z2 -/
-def ersteherZahlt434 (verkauf tag : KalenderTag) (rechtzeitigWeggebracht : Wertung) : Option Ausgang :=
+def ersteherZahlt434 (verkauf tag : KalenderTag) (weggebracht : Option KalenderTag) (rechtzeitigWeggebracht : Wertung) : Option Ausgang :=
   if tag.val.toTag < verkauf.val.toTag then none
+  else if weggebracht.any (fun w => decide (w.val.toTag < verkauf.val.toTag)) then none
   else if tag.val.toTag < verkauf.val.toTag + 2 then some .nichtGeregelt
+  else if weggebracht.any (fun w => decide (w.val.toTag < tag.val.toTag)) then some .nichtGeregelt
   else some (folgeWenn (Wertung.nicht rechtzeitigWeggebracht))
 
 /-- **§ 434 Abs 2 Z 3:** Ist der Verpflichtete oder ein sonstiger Empfangsberechtigter für diesen Tag verpflichtet? Wenn er die Sache nicht innerhalb von 14 Tagen nach Zustellung der Aufforderung abgeholt hat (Abholtag, `none`: nicht abgeholt; Frist wie bei § 281, an freien Tagen offen), ‚beginnend mit dem fünfzehnten Tag nach Zustellung‘ bis zum Abholtag; sonst ‚nicht geregelt‘. Ein Tag oder Abholtag vor der Zustellung: `none`.
@@ -224,12 +226,23 @@ theorem zahler434_beispiele :
     glaeubigerZahlt434 (Verwahrung258.verwahrung259 true .ja false false) = .besteht ∧
     glaeubigerZahlt434 .offen = .offen ∧ glaeubigerZahlt434 .nichtGeregelt = .nichtGeregelt ∧
     glaeubigerZahlt434 .ausgeschlossen = .nichtGeregelt ∧
-    ersteherZahlt434 (kt 2026 12 7) (kt 2026 12 8) .nein = some .nichtGeregelt ∧
-    ersteherZahlt434 (kt 2026 12 7) (kt 2026 12 9) .nein = some .besteht ∧
-    ersteherZahlt434 (kt 2026 12 7) (kt 2026 12 9) .ja = some .nichtGeregelt ∧
-    ersteherZahlt434 (kt 2026 12 7) (kt 2026 12 9) .offen = some .offen ∧
-    ersteherZahlt434 (kt 2026 12 7) (kt 2026 12 7) .nein = some .nichtGeregelt ∧
-    ersteherZahlt434 (kt 2026 12 7) (kt 2026 12 6) .nein = none := by decide +kernel
+    ersteherZahlt434 (kt 2026 12 7) (kt 2026 12 8) none .nein = some .nichtGeregelt ∧
+    ersteherZahlt434 (kt 2026 12 7) (kt 2026 12 9) none .nein = some .besteht ∧
+    ersteherZahlt434 (kt 2026 12 7) (kt 2026 12 9) none .ja = some .nichtGeregelt ∧
+    ersteherZahlt434 (kt 2026 12 7) (kt 2026 12 9) none .offen = some .offen ∧
+    ersteherZahlt434 (kt 2026 12 7) (kt 2026 12 7) none .nein = some .nichtGeregelt ∧
+    ersteherZahlt434 (kt 2026 12 7) (kt 2026 12 6) none .nein = none := by decide +kernel
+
+/-- **§ 434 Abs 2 Z 2 (Tag des Wegbringens):** Verkauf am 7. Dezember 2026, zu spät weggebracht am 14.: Der Lagerzins läuft am 13. und am 14., ab dem 15. nicht mehr. Wer schon am 8. wegbringt, zahlt für keinen Tag; ein Wegbringen vor dem Verkauf ist unmöglich, am Tag des Verkaufs möglich. -/
+theorem ersteherZahlt434_wegbringen :
+    ersteherZahlt434 (kt 2026 12 7) (kt 2026 12 13) (some (kt 2026 12 14)) .nein = some .besteht ∧
+    ersteherZahlt434 (kt 2026 12 7) (kt 2026 12 14) (some (kt 2026 12 14)) .nein = some .besteht ∧
+    ersteherZahlt434 (kt 2026 12 7) (kt 2026 12 15) (some (kt 2026 12 14)) .nein = some .nichtGeregelt ∧
+    ersteherZahlt434 (kt 2026 12 7) (kt 2026 12 15) (some (kt 2026 12 14)) .offen = some .nichtGeregelt ∧
+    ersteherZahlt434 (kt 2026 12 7) (kt 2026 12 8) (some (kt 2026 12 14)) .nein = some .nichtGeregelt ∧
+    ersteherZahlt434 (kt 2026 12 7) (kt 2026 12 9) (some (kt 2026 12 8)) .nein = some .nichtGeregelt ∧
+    ersteherZahlt434 (kt 2026 12 7) (kt 2026 12 9) (some (kt 2026 12 7)) .nein = some .nichtGeregelt ∧
+    ersteherZahlt434 (kt 2026 12 7) (kt 2026 12 9) (some (kt 2026 12 6)) .nein = none := by decide +kernel
 
 /-- **§ 434 Abs 2 Z 3 (Grenzen):** Aufforderung am 1. Dezember 2026: ab dem 16. Dezember (fünfzehnter Tag) zahlt, wer nicht abgeholt hat; wer am 15. abholt, nie; wer am 20. abholt, vom 16. bis zum 20. -/
 theorem empfaengerZahlt434_grenzen :

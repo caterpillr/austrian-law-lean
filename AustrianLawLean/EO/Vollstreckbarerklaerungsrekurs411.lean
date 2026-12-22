@@ -84,13 +84,13 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, erste 10 Treffer: heutige Zäh
 
 ## Befunde
 
-* Die längere Frist von acht Wochen gibt es nur für den Antragsgegner: für seinen Rekurs an die zweite Instanz gegen eine Stattgabe und für seine Beantwortung des Rekurses gegen eine Abweisung, je nur ohne inländischen Wohnsitz oder Sitz und bei erster Beteiligung (`rekursfristTage411_acht`).
+* Die längere Frist von acht Wochen gibt es nur für den Antragsgegner: für seinen Rekurs an die zweite Instanz gegen eine Stattgabe und für seine Beantwortung des Rekurses an die zweite Instanz gegen eine Abweisung, je nur ohne inländischen Wohnsitz oder Sitz und bei erster Beteiligung (`rekursfristTage411_acht`, `beantwortungsfristTage411_acht`).
 
 **Annahmen:** Ob der Antragsgegner einen Wohnsitz oder Sitz im Inland hat, ob der Schriftsatz die erste Möglichkeit der Beteiligung ist, die Zustellung, die Rechtskraft im Ursprungsstaat und die Aktenkundigkeit sind Eingaben.
 
 ## Mutationstest
 
-`python3 tools/mutiere.py` (-j 1): 93 Mutanten, 88 gültig, 85 getötet, 3 überlebt, 5 ungültig (Fehler in einer Definition). Alle Überlebenden sind gleichwertig: In `fristEnde411` werden Zustellungstag und Zahl der Tage addiert (vertauschbar); in `sicherheitBeide411` werden zweimal Rechtskraft oder Antrag bei der selbständigen Lesart verneint, die beides nicht liest. Handmutanten (3, alle getötet) für `fristEnde411` (ein Tag mehr, keine Verschiebung) und `revisionsrekurs411` (ohne die Ausnahme).
+`python3 tools/mutiere.py` (-j 2, nach dem Review): 98 Mutanten, 93 gültig, 90 getötet, 3 überlebt, 5 ungültig (Fehler in einer Definition). Alle Überlebenden sind gleichwertig: In `fristEnde411` werden Zustellungstag und Zahl der Tage addiert (vertauschbar); in `sicherheitBeide411` werden zweimal Rechtskraft oder Antrag bei der selbständigen Lesart verneint, die beides nicht liest. Handmutanten (4, alle getötet) für `fristEnde411` (ein Tag mehr, keine Verschiebung), `revisionsrekurs411` (ohne die Ausnahme) und `beantwortungsfristTage411` (ohne die Instanz).
 
 ## Nicht modelliert
 
@@ -155,11 +155,11 @@ def zweiseitig411 (s : Sicht5b) (ueberVollstreckbarerklaerung : Bool) (e : Entsc
 def rekursfristTage411 (i : Instanz411) (e : Erfolg411) (r : Rekurrent411) (sitzImInland ersteBeteiligung : Bool) : Nat :=
   if i == .zweite && r == .antragsgegner && e != .ganzAbgewiesen && !sitzImInland && ersteBeteiligung then 56 else 28
 
-/-- **§ 411 Abs 2 Z 1 Satz 2 und Abs 3:** Die Frist für die Rekursbeantwortung in Tagen: vier Wochen, auch wenn der Rekurs acht hatte. Beantwortet der Antragsgegner den Rekurs des Antragstellers an die zweite Instanz gegen eine (teilweise) Abweisung, gelten acht Wochen unter denselben zwei Bedingungen.
+/-- **§ 411 Abs 2 Z 1 Satz 2 und Abs 3:** Die Frist für die Rekursbeantwortung in Tagen: vier Wochen, auch wenn der Rekurs acht hatte. Beantwortet der Antragsgegner den Rekurs des Antragstellers an die zweite Instanz gegen eine (teilweise) Abweisung, gelten acht Wochen unter denselben zwei Bedingungen. Für die Beantwortung eines Revisionsrekurses bleibt es wie bei der Rekursfrist bei vier Wochen: Abs 3 verweist auf die Regel des Abs 2, die nur für das Gericht zweiter Instanz gilt.
     * @key p411/abs2/z1/satz2
     * @key p411/abs3 -/
-def beantwortungsfristTage411 (e : Erfolg411) (rekurrent : Rekurrent411) (sitzImInland ersteBeteiligung : Bool) : Nat :=
-  if rekurrent == .antragsteller && e != .ganzStattgegeben && !sitzImInland && ersteBeteiligung then 56 else 28
+def beantwortungsfristTage411 (i : Instanz411) (e : Erfolg411) (rekurrent : Rekurrent411) (sitzImInland ersteBeteiligung : Bool) : Nat :=
+  if i == .zweite && rekurrent == .antragsteller && e != .ganzStattgegeben && !sitzImInland && ersteBeteiligung then 56 else 28
 
 /-- **Zu § 411 (OGH RS0105495):** Gilt die vierwöchige Frist für beide Aussprüche, wenn Vollstreckbarerklärung und Exekutionsbewilligung gemeinsam ausgefertigt sind? Ja; hätte die Erklärung allein acht Wochen, `offen`; ohne gemeinsame Ausfertigung ‚nicht geregelt‘.
     * @key p411/abs1 -/
@@ -180,9 +180,9 @@ def rekursRechtzeitig411 (k : Fristkalender) (i : Instanz411) (e : Erfolg411) (r
 
 /-- **§ 411 Abs 1 bis 3:** Ist die Rekursbeantwortung rechtzeitig? Die Frist nach `beantwortungsfristTage411`, ab Zustellung der Rekursschrift.
     * @key p411/abs3 -/
-def beantwortungRechtzeitig411 (k : Fristkalender) (e : Erfolg411) (rekurrent : Rekurrent411) (sitzImInland ersteBeteiligung : Bool)
+def beantwortungRechtzeitig411 (k : Fristkalender) (i : Instanz411) (e : Erfolg411) (rekurrent : Rekurrent411) (sitzImInland ersteBeteiligung : Bool)
     (zustellungRekursschrift einbringung : KalenderTag) (a : Antrag464) : Ausgang :=
-  rechtzeitigNachFrist k .rekurs ZPO.Fristberechnung125.Notfristlage.ohneHemmung (beantwortungsfristTage411 e rekurrent sitzImInland ersteBeteiligung)
+  rechtzeitigNachFrist k .rekurs ZPO.Fristberechnung125.Notfristlage.ohneHemmung (beantwortungsfristTage411 i e rekurrent sitzImInland ersteBeteiligung)
     zustellungRekursschrift.val.toTag einbringung.val.toTag a
 
 /-! ## Neuerungen (Abs 2 Z 2 und Abs 3) -/
@@ -300,9 +300,14 @@ theorem rekursfristTage411_beispiele :
     rekursfristTage411 .dritte .ganzStattgegeben .antragsgegner false true = 28 := by decide
 
 theorem beantwortungsfristTage411_beispiele :
-    beantwortungsfristTage411 .ganzAbgewiesen .antragsteller false true = 56 ∧ beantwortungsfristTage411 .teilweise .antragsteller false true = 56 ∧
-    beantwortungsfristTage411 .ganzStattgegeben .antragsteller false true = 28 ∧ beantwortungsfristTage411 .ganzStattgegeben .antragsgegner false true = 28 ∧
-    beantwortungsfristTage411 .ganzAbgewiesen .antragsteller true true = 28 ∧ beantwortungsfristTage411 .ganzAbgewiesen .antragsteller false false = 28 := by decide
+    beantwortungsfristTage411 .zweite .ganzAbgewiesen .antragsteller false true = 56 ∧ beantwortungsfristTage411 .zweite .teilweise .antragsteller false true = 56 ∧
+    beantwortungsfristTage411 .zweite .ganzStattgegeben .antragsteller false true = 28 ∧ beantwortungsfristTage411 .zweite .ganzStattgegeben .antragsgegner false true = 28 ∧
+    beantwortungsfristTage411 .zweite .ganzAbgewiesen .antragsteller true true = 28 ∧ beantwortungsfristTage411 .zweite .ganzAbgewiesen .antragsteller false false = 28 := by decide
+
+/-- Acht Wochen für die Beantwortung gibt es nur an die zweite Instanz gegen den Rekurs des Antragstellers bei einer (teilweisen) Abweisung, ohne inländischen Sitz und bei erster Beteiligung. -/
+theorem beantwortungsfristTage411_acht (n : Instanz411) (e : Erfolg411) (r : Rekurrent411) (i b : Bool) :
+    beantwortungsfristTage411 n e r i b = 56 ↔ n = .zweite ∧ r = .antragsteller ∧ e ≠ .ganzStattgegeben ∧ i = false ∧ b = true := by
+  cases n <;> cases e <;> cases r <;> cases i <;> cases b <;> decide
 
 theorem gemeinsameRekursfrist411_beispiele :
     gemeinsameRekursfrist411 true 28 = .besteht ∧ gemeinsameRekursfrist411 true 56 = .offen ∧ gemeinsameRekursfrist411 false 28 = .nichtGeregelt := by decide
@@ -320,8 +325,9 @@ theorem rekursRechtzeitig411_beispiele :
     rekursRechtzeitig411 kalender2026 .zweite .ganzStattgegeben .antragsgegner false true (kt 2026 3 7) (kt 2026 3 6) .keiner = .nichtGeregelt := by decide
 
 theorem beantwortungRechtzeitig411_beispiele :
-    beantwortungRechtzeitig411 kalender2026 .ganzAbgewiesen .antragsteller false true (kt 2026 3 7) (kt 2026 5 4) .keiner = .besteht ∧
-    beantwortungRechtzeitig411 kalender2026 .ganzStattgegeben .antragsgegner false true (kt 2026 3 7) (kt 2026 5 4) .keiner = .ausgeschlossen := by decide
+    beantwortungRechtzeitig411 kalender2026 .zweite .ganzAbgewiesen .antragsteller false true (kt 2026 3 7) (kt 2026 5 4) .keiner = .besteht ∧
+    beantwortungRechtzeitig411 kalender2026 .dritte .ganzAbgewiesen .antragsteller false true (kt 2026 3 7) (kt 2026 5 4) .keiner = .ausgeschlossen ∧
+    beantwortungRechtzeitig411 kalender2026 .zweite .ganzStattgegeben .antragsgegner false true (kt 2026 3 7) (kt 2026 5 4) .keiner = .ausgeschlossen := by decide
 
 theorem neuerung411_beispiele :
     neuerung411 .wortlaut .zweite .rekursAntragsgegner true = .besteht ∧ neuerung411 .rechtsprechung .zweite .beantwortungAntragsgegner true = .besteht ∧

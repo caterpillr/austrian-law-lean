@@ -92,12 +92,11 @@ Das Modul `Datenabfrage427` bildet §§ 427 bis 431 EO in Definitionen und Sätz
 
 ## Mutationstest
 
-`tools/mutiere.py` (22. Dezember 2026): 132 Mutanten, 116 gültig, 114 getötet, 2 überlebt, 16 ungültig. Die Überlebenden vertauschen Argumente einer kommutativen Verknüpfung (`einsicht427`, `protokollEinsicht430`) und sind gleichwertig. Von Hand mutiert (keine gültigen Werkzeugmutanten): `befugt427`, `schuldnereinsicht427`, `berechtigt427`, `gewaehrung428`, `ortDienstleistung428`, `protokoll429`, `sicherstellung430`, `berichtJaehrlich430`, `verstaendigung430`, `massnahmen430`, `uebertretung431`; alle getötet.
+`tools/mutiere.py` (22. Dezember 2026, nach dem Review): 132 Mutanten, 116 gültig, 114 getötet, 2 überlebt, 16 ungültig. Die Überlebenden vertauschen Argumente einer kommutativen Verknüpfung (`einsicht427`, `protokollEinsicht430`) und sind gleichwertig. Von Hand mutiert (keine gültigen Werkzeugmutanten): `befugt427`, `schuldnereinsicht427`, `berechtigt427`, `gewaehrung428`, `ortDienstleistung428`, `protokoll429`, `sicherstellung430`, `berichtJaehrlich430`, `verstaendigung430`, `massnahmen430`, `kontrollbericht430`, `uebertretung431`; alle getötet.
 
 ## Nicht modelliert
 
 Nicht abgebildet sind die Verrechnungsstellen und ihre Technik, die Höhe der Entgelte, die Verordnungen, die IO-Fragen zur Zahlungsunfähigkeit (RW0001071), die Ausführung der Kontrollen und die Disziplinarfolgen.
-* @nicht-modelliert p430/abs6: Veröffentlichung eines jährlichen Kontrollberichts durch das Ministerium: keine Voraussetzung, Frist oder Rechtsfolge, die ein Modell rechnen könnte.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -421,7 +420,7 @@ def verstaendigung430 (untersagt : Ausgang) (e : Empfaenger430) : Ausgang :=
   | _, .offen => .offen
   | _, _ => .nichtGeregelt
 
-/-- Wer die Einsicht in die Protokolle ersucht (§ 430 Abs 3). -/
+/-- Eine Stelle, die in die Protokolle einsehen kann (§ 430 Abs 3), auch für den Kontrollbericht (Abs 6). -/
 inductive Ersuchender430 where
   | ministerium
   | gericht
@@ -455,6 +454,12 @@ def massnahmen430 (v : Verstoss431) (erforderlich : Wertung) : Ausgang :=
   match v with
   | .andere => .nichtGeregelt
   | _ => folgeWenn erforderlich
+
+/-- **§ 430 Abs 6:** Hat die Stelle jährlich einen Kontrollbericht zu veröffentlichen? Das Ministerium (‚veröffentlicht einen jährlichen Kontrollbericht‘ als Pflicht gelesen, wie der jährliche Bericht nach Abs 1 Satz 3); zu anderen sagt Abs 6 nichts.
+    * @key p430/abs6 -/
+def kontrollbericht430 : Ersuchender430 → Ausgang
+  | .ministerium => .besteht
+  | _ => .nichtGeregelt
 
 /-! ## Strafbestimmung (§ 431) -/
 
@@ -632,6 +637,11 @@ theorem einsicht430_beispiele :
     protokollEinsicht430 .gericht true .offen = .offen ∧ protokollEinsicht430 .andere true .ja = .nichtGeregelt ∧
     auskunft430 [1] [2] 1 = .besteht ∧ auskunft430 [1] [2] 2 = .besteht ∧ auskunft430 [1] [2] 3 = .nichtGeregelt := by
   decide
+
+/-- **§ 430 Abs 6:** Den Kontrollbericht veröffentlicht nur das Ministerium; die Kammern berichten jährlich an dieses (Abs 1 Satz 3). -/
+theorem kontrollbericht430_beispiele :
+    kontrollbericht430 .ministerium = .besteht ∧ kontrollbericht430 .rechtsanwaltskammer = .nichtGeregelt ∧
+    kontrollbericht430 .gericht = .nichtGeregelt ∧ kontrollbericht430 .andere = .nichtGeregelt := by decide
 
 /-- **§ 430 Abs 2 und § 431 Abs 1 (Abweichung):** § 429 Abs 2 führt zur Untersagung, ist aber keine Verwaltungsübertretung; § 428 erfasst weder die Untersagung noch die Strafe, wohl aber § 430 Abs 5. -/
 theorem untersagung430_und_431 :

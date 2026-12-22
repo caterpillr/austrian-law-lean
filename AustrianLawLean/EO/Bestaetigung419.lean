@@ -7,7 +7,7 @@ Wer eine für die Vollstreckung im Ausland erforderliche Bestätigung über die 
 
 Fassung: RIS, geltende Fassung vom 22. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 419 (`NOR40233942`).
 
-Zitierte Normen außerhalb der Fassung: EO § 1 (`NOR40237063`, frühere Fassung `NOR40233488` vom 10. Juli 2021), § 7 Abs 3 (`NOR40233494`, über `aufhebung7`, `zustellung7` und `stelle7`); NO §§ 4, 119 und 146 (im Projekt nicht modelliert).
+Zitierte Normen außerhalb der Fassung: EO § 1 (`NOR40237063`, frühere Fassung `NOR40233488` vom 10. Juli 2021), § 7 Abs 3 (`NOR40233494`, über `aufhebung7`, `zustellung7` und `stelle7`); NO §§ 4, 119 und 146 (im Projekt nicht modelliert); ZPO § 606 Abs 6 (`NOR40072292`, in `ZPO.Schiedsspruch603`, nur Hinweis).
 
 Zitate:
 * **§ 419 EO:**
@@ -30,13 +30,13 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text: § 419 (0 Treffer). Das heißt
 Keine.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
-* § 419 nennt die Titel des § 1 Z 1 bis 9, 10 bis 15 und 17, nicht die der Z 16 (Schiedssprüche und Schiedsvergleiche) und Z 18 (Beschlüsse im Restrukturierungsverfahren): 'nicht geregelt' (`stelle419_nicht_genannt`). Z 18 fehlt in § 1 in der Fassung vom 10. Juli 2021 (dort als aufgehoben vermerkt) und steht in der geltenden Fassung nach BGBl. I Nr. 147/2021; § 419 in der Fassung `NOR40233942` stammt aus BGBl. I Nr. 86/2021 (Folgerung: die Ziffer kam später).
+* § 419 nennt die Titel des § 1 Z 1 bis 9, 10 bis 15 und 17, nicht die der Z 16 (Schiedssprüche und Schiedsvergleiche) und Z 18 (Beschlüsse im Restrukturierungsverfahren): 'nicht geregelt' (`stelle419_nicht_genannt`). Für Schiedssprüche nennt § 606 Abs 6 ZPO den Bestätigenden: Der Vorsitzende, bei Verhinderung ein anderer Schiedsrichter, bestätigt auf Verlangen einer Partei Rechtskraft und Vollstreckbarkeit (`ZPO.Schiedsspruch603`); für Schiedsvergleiche sagt dieser Absatz nichts. Z 18 fehlt in § 1 in der Fassung vom 10. Juli 2021 (dort als aufgehoben vermerkt) und steht in der geltenden Fassung nach BGBl. I Nr. 147/2021; § 419 in der Fassung `NOR40233942` stammt aus BGBl. I Nr. 86/2021 (Folgerung: die Ziffer kam später).
 * Abs 2 sagt, welcher Stelle Erteilung, Aufhebung und Berichtigung obliegen; ob dabei auch § 7 Abs 3 gilt, sagt Abs 1 Satz 2 nur für ‚solche‘ Bestätigungen der Z 1 bis 9.
 * Abs 1 nennt ‚auf Antrag‘ nur für das Gericht; ob und wann die Stellen der Abs 2 und 3 erteilen müssen, sagt der Text nicht.
 
 ## Befunde
 
-* Für die Titel nach § 1 Z 16 und Z 18 nennt § 419 keine Stelle, und nur für sie (`stelle419_nicht_genannt`).
+* Für die Titel nach § 1 Z 16 und Z 18 nennt § 419 keine Stelle, und nur für sie (`stelle419_nicht_genannt`); für Schiedssprüche bestätigt nach § 606 Abs 6 ZPO der Vorsitzende.
 * Beim Notariatsakt trennt sich die Zuständigkeit: Erteilung und Berichtigung beim Notar (im Verhinderungsfall beim Amtsträger), Aufhebung beim Gericht (`stelle419_notar`).
 
 **Annahmen:**

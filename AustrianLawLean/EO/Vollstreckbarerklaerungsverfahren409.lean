@@ -108,13 +108,14 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, erste 10 Treffer: heutige Zäh
 
 ## Befunde
 
+* § 413 Satz 2 (‚nie mehr Wirkung als im Ursprungsstaat‘) gilt auch, solange die Vollstreckbarerklärung nicht rechtskräftig ist; so RS0117940 für die Exekutionsbewilligung (`wirkung413_nie_mehr`).
 * Der Verweis auf die §§ 18 und 19 in § 409 Z 2 geht nach heutigem Wortlaut ins Leere; im wörtlichen Fall ist außerhalb Wiens für ein Gericht, bei dem der Verpflichtete weder Wohnsitz noch Sitz hat, nichts geregelt (`zustaendig409_verweis_leer`).
 
 **Annahmen:** Die Lage (Wohnsitz oder Sitz, Wien, Vermögen), die Rechtskraft, die Vorgänge im Ursprungsstaat und die Vorfrage, ob der Akt vermögensrechtlich und vollstreckbar ist, sind Eingaben. Am Tag der Rechtskraft selbst ist ‚nach Rechtskraft‘ offen.
 
 ## Mutationstest
 
-`python3 tools/mutiere.py` (-j 1): 83 Mutanten, 68 gültig, 64 getötet, 4 überlebt, 15 ungültig (Fehler in einer Definition). Die vier Überlebenden sind gleichwertig: Vertauschungen von Argumenten symmetrischer Verknüpfungen (`beide5b` über die zwei Lesarten; `Wertung.und` in `wirkung413` und `merkmale415`; die Gründe nach § 408 Z 2 und Z 3, die `versagung408` mit ‚oder‘ verbindet). Handmutanten (10, alle getötet; zwei davon nach dem letzten Umbau: `aufExekution414` ohne die Sicht, `bewilligung412` ohne `bedarf403`) für `verfahren410` und `aufExekution414`, für die das Werkzeug keinen gültigen Mutanten erzeugt, und für `feststellung415` und `zustaendig409`.
+`python3 tools/mutiere.py` (-j 2, nach dem Review): 81 Mutanten, 67 gültig, 63 getötet, 4 überlebt, 14 ungültig (Fehler in einer Definition). Die vier Überlebenden sind gleichwertig: Vertauschungen von Argumenten symmetrischer Verknüpfungen (`beide5b` über die zwei Lesarten; `Wertung.und` in `wirkung413` und `merkmale415`; die Gründe nach § 408 Z 2 und Z 3, die `versagung408` mit ‚oder‘ verbindet). Handmutanten (14, alle getötet, davon vier nach dem Review für `wirkung413` und `hoechstbetrag413`; zwei davon nach dem letzten Umbau: `aufExekution414` ohne die Sicht, `bewilligung412` ohne `bedarf403`) für `verfahren410` und `aufExekution414`, für die das Werkzeug keinen gültigen Mutanten erzeugt, und für `feststellung415` und `zustaendig409`.
 
 ## Nicht modelliert
 
@@ -276,20 +277,25 @@ def innehalten412 (schritt : Schritt412) (rechtskraeftigEntschieden : Bool) : Au
 
 /-! ## Wirkung (§ 413) -/
 
-/-- **§ 413:** Hat der ausländische Titel diese Wirkung? Nach Rechtskraft der Vollstreckbarerklärung wie ein inländischer, ‚aber nie mehr‘ als im Ursprungsstaat: beides nötig. Vor der Rechtskraft sagt § 413 nichts.
+/-- **§ 413:** Hat der ausländische Titel diese Wirkung? Nach Rechtskraft der Vollstreckbarerklärung wie ein inländischer, ‚aber nie mehr‘ als im Ursprungsstaat: beides nötig. Satz 2 (‚nie mehr‘) ist nicht an die Rechtskraft gebunden: Kommt dem Titel die Wirkung im Ursprungsstaat nicht zu, ist sie auch vorher ausgeschlossen, etwa bei einer Exekution nach § 412. Im Übrigen sagt § 413 vor der Rechtskraft nichts.
     * @key p413/t1/satz1
     * @key p413/t1/satz2 -/
 def wirkung413 (erklaerungRechtskraeftig : Bool) (wirkungEinesInlaendischen wirkungImUrsprungsstaat : Wertung) : Ausgang :=
-  if !erklaerungRechtskraeftig then .nichtGeregelt
+  if !erklaerungRechtskraeftig then
+    match wirkungImUrsprungsstaat with
+    | .nein => .ausgeschlossen
+    | .offen => .offen
+    | .ja => .nichtGeregelt
   else match Wertung.und wirkungEinesInlaendischen wirkungImUrsprungsstaat with
     | .ja => .besteht
     | .nein => .ausgeschlossen
     | .offen => .offen
 
-/-- **§ 413 Satz 2:** Der Betrag, bis zu dem vollstreckt werden kann: höchstens der eines inländischen Titels und der im Ursprungsstaat. Vor der Rechtskraft `none`.
+/-- **§ 413:** Die Obergrenze des Betrags, bis zu dem vollstreckt werden kann: immer der Betrag im Ursprungsstaat (Satz 2, ‚nie mehr‘), nach der Rechtskraft auch der eines inländischen Titels (Satz 1).
+    * @key p413/t1/satz1
     * @key p413/t1/satz2 -/
-def hoechstbetrag413 (erklaerungRechtskraeftig : Bool) (inlaendisch ursprungsstaat : Nat) : Option Nat :=
-  if erklaerungRechtskraeftig then some (min inlaendisch ursprungsstaat) else none
+def hoechstbetrag413 (erklaerungRechtskraeftig : Bool) (inlaendisch ursprungsstaat : Nat) : Nat :=
+  if erklaerungRechtskraeftig then min inlaendisch ursprungsstaat else ursprungsstaat
 
 /-- **§ 413 mit OGH RS0133408:** Sperrt die erklärte Entscheidung ein neues Verfahren? Nach Rechtskraft für die betroffenen Zeiträume (Verfahrenshindernis der entschiedenen Sache).
     * @key p413/t1/satz1 -/
@@ -448,10 +454,19 @@ theorem innehalten412_beispiele :
 
 theorem wirkung413_beispiele :
     wirkung413 true .ja .ja = .besteht ∧ wirkung413 true .ja .nein = .ausgeschlossen ∧ wirkung413 true .nein .ja = .ausgeschlossen ∧
-    wirkung413 true .ja .offen = .offen ∧ wirkung413 false .ja .ja = .nichtGeregelt := by decide
+    wirkung413 true .ja .offen = .offen ∧ wirkung413 false .ja .ja = .nichtGeregelt ∧
+    wirkung413 false .nein .ja = .nichtGeregelt ∧ wirkung413 false .ja .nein = .ausgeschlossen ∧ wirkung413 false .ja .offen = .offen := by decide
+
+/-- **§ 413 Satz 2:** Was der Titel im Ursprungsstaat nicht bewirkt, bewirkt er im Inland nie, vor und nach der Rechtskraft der Vollstreckbarerklärung. -/
+theorem wirkung413_nie_mehr (r : Bool) (w : Wertung) : wirkung413 r w .nein = .ausgeschlossen := by
+  cases r <;> cases w <;> decide
 
 theorem hoechstbetrag413_beispiele :
-    hoechstbetrag413 true 100 70 = some 70 ∧ hoechstbetrag413 true 50 70 = some 50 ∧ hoechstbetrag413 false 100 70 = none := by decide
+    hoechstbetrag413 true 100 70 = 70 ∧ hoechstbetrag413 true 50 70 = 50 ∧ hoechstbetrag413 false 100 70 = 70 ∧ hoechstbetrag413 false 50 70 = 70 := by decide
+
+/-- **§ 413 Satz 2:** Die Obergrenze liegt nie über dem Betrag im Ursprungsstaat. -/
+theorem hoechstbetrag413_nie_mehr (r : Bool) (i u : Nat) : hoechstbetrag413 r i u ≤ u := by
+  unfold hoechstbetrag413; split <;> omega
 
 theorem rechtskraftSperre413_beispiele :
     rechtskraftSperre413 true true = .besteht ∧ rechtskraftSperre413 true false = .nichtGeregelt ∧

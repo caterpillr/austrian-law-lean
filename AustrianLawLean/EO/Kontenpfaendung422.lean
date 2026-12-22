@@ -61,7 +61,7 @@ Keine.
 
 ## Mutationstest
 
-Lauf am 22. Dezember 2026 (`-j 1`, Verzeichnis `~/scratch/mut/eo/Kontenpfaendung422/`): 70 Mutanten, 54 gültig, 52 getötet, 2 überlebt, 16 ungültig. Beide Überlebenden sind gleichwertig: in `beschlussInhalt424` das vertauschte dreiwertige ‚und‘; in `belehrung424` die andere Wertung an `aufnahmePflicht47`, die Belehrung und Einsicht nicht liest. Ohne gültigen Werkzeug-Mutanten: `evAnwendbar422`, `mitteilung422`, `uebersetzung423`, `organPflicht424`, `haftVorfuehrung424`, `ordnungsstrafe424`; `belehrung424` hatte keinen Killer. Dafür 12 Hand-Mutanten, alle getötet, und nach dem letzten Umbau drei weitere, ebenfalls getötet (`evAnwendbar422` ohne Verneinung, `pfandrecht422` ohne die Schranke für den nicht auf den Betrag lautenden Titel, `beschlussInhalt424` mit Umkehrschluss); unter den ersten zwölf einer, der in `pfandrecht422` die Schranke vor der Zustellung streicht (bricht `pfandrecht422_stand294`). `keineOrte423` ist ein Füllwert, den `zustaendig387` bei anhängigem Verfahren nicht liest (kein Mutant).
+Lauf am 22. Dezember 2026, nach dem Review (`-j 2`, Verzeichnis `~/scratch/mut/eo/Kontenpfaendung422/`): 70 Mutanten, 54 gültig, 52 getötet, 2 überlebt, 16 ungültig. Beide Überlebenden sind gleichwertig: in `beschlussInhalt424` das vertauschte dreiwertige ‚und‘; in `belehrung424` die andere Wertung an `aufnahmePflicht47`, die Belehrung und Einsicht nicht liest. Ohne gültigen Werkzeug-Mutanten: `evAnwendbar422`, `mitteilung422`, `uebersetzung423`, `organPflicht424`, `haftVorfuehrung424`, `ordnungsstrafe424`; `belehrung424` hatte keinen Killer. Dafür 12 Hand-Mutanten, alle getötet, und nach dem letzten Umbau drei weitere, ebenfalls getötet (`evAnwendbar422` ohne Verneinung, `pfandrecht422` ohne die Schranke für den nicht auf den Betrag lautenden Titel, `beschlussInhalt424` mit Umkehrschluss); unter den ersten zwölf einer, der in `pfandrecht422` die Schranke vor der Zustellung streicht (bricht `pfandrecht422_stand294`). `keineOrte423` ist ein Füllwert, den `zustaendig387` bei anhängigem Verfahren nicht liest (kein Mutant). Nach dem Review ein weiterer Handmutant, getötet: in `zustaendig423` Wien auch für die Vollstreckung eines inländischen Beschlusses bei Prozess im Ausland.
 
 ## Nicht modelliert
 
@@ -355,7 +355,12 @@ theorem zustaendig423_beispiele :
     zustaendig423 (.vollstreckung true) (.exekutionAnhaengig 4) 1 4 = .besteht ∧
     zustaendig423 (.vollstreckung false) (.exekutionAnhaengig 4) 1 4 = .ausgeschlossen ∧
     zustaendig423 (.vollstreckung false) (.prozessAnhaengig 4) 1 1 = .besteht ∧
-    zustaendig423 .erlangung .prozessImAusland 1 1 = .nichtGeregelt := by decide
+    zustaendig423 .erlangung .prozessImAusland 1 1 = .nichtGeregelt ∧
+    zustaendig423 .rechtsbehelf .prozessImAusland 1 1 = .nichtGeregelt ∧
+    zustaendig423 (.vollstreckung true) .prozessImAusland 1 1 = .nichtGeregelt ∧
+    zustaendig423 (.vollstreckung true) .prozessImAusland 1 3 = .nichtGeregelt ∧
+    zustaendig423 (.vollstreckung false) .prozessImAusland 1 1 = .besteht ∧
+    zustaendig423 (.vollstreckung false) .prozessImAusland 1 3 = .ausgeschlossen := by decide
 
 theorem zustellung423_beispiele :
     zustellung423 1 1 = .besteht ∧ zustellung423 1 3 = .nichtGeregelt ∧ uebersetzung423 .ja = .besteht ∧
