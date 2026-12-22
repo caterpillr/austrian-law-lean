@@ -1,0 +1,50 @@
+{
+  "gesetzesnummer": "20012669",
+  "indizes": [
+    "93/01 Eisenbahn"
+  ],
+  "normen": [
+    {
+      "kurz": "SeilGV",
+      "gesetzesnummer": "20012669",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40264833",
+      "hash": "sha256:538ff5f5f2ec4355c3c3ba81feff7197fc980266c6685271ececa298502d9144",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Konzession.lean"
+      ],
+      "notiz": "Fälligkeit, Abs 2 und 3"
+    },
+    {
+      "kurz": "SeilGV",
+      "gesetzesnummer": "20012669",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40264845",
+      "hash": "sha256:552179b0f0240d6c4fa74c4632c54deb5c52f71d7be502d384cc4de23def292d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Konzession.lean"
+      ],
+      "notiz": "anhängige Verfahren, genannt"
+    },
+    {
+      "kurz": "SeilGV",
+      "gesetzesnummer": "20012669",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40264848",
+      "hash": "sha256:f21717ca5c11f8d06cfa2f3ca779ca2fdf07a967cc26d839b585b74705c89b3d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Konzession.lean"
+      ],
+      "notiz": "Inkrafttreten"
+    }
+  ]
+}

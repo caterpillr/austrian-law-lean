@@ -404,5 +404,8 @@
   {"kurz": "HG", "gesetzesnummer": "20004626", "titel": "Hochschulgesetz 2005"},
   {"kurz": "IntG", "gesetzesnummer": "20009891", "titel": "Integrationsgesetz"},
   {"kurz": "TÄG", "gesetzesnummer": "20011642", "titel": "Tierärztegesetz"},
-  {"kurz": "ZTG 2019", "gesetzesnummer": "20010625", "titel": "Ziviltechnikergesetz 2019"}
+  {"kurz": "ZTG 2019", "gesetzesnummer": "20010625", "titel": "Ziviltechnikergesetz 2019"},
+  {"kurz": "SeilbG 2003", "gesetzesnummer": "20002994", "titel": "Seilbahngesetz 2003"},
+  {"kurz": "GütbefG 1995", "gesetzesnummer": "10007643", "titel": "Güterbeförderungsgesetz 1995"},
+  {"kurz": "SchFG", "gesetzesnummer": "10012703", "titel": "Schifffahrtsgesetz"}
 ]}

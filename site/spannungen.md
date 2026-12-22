@@ -17,5 +17,6 @@ ein Satz in Lean an einem Beispiel, dass Wortlaut und Rechtsprechung dort versch
 technische Gewinn des Formalisierens: Der Unterschied ist kein Eindruck, sondern bewiesen.
 
 Die Einträge stehen im Kopf des jeweiligen Lean-Moduls (Abschnitt „Spannungen“) und werden beim Bauen der
-Seite gesammelt, nach Hauptthema geordnet; jede Spannung hat eine eigene Seite. Hinweise auf weitere Stellen sind willkommen, gerne als
+Seite gesammelt: je Thema eine Liste nach Gesetzen, bei Gesetzen mit vielen Einträgen je Teil des Gesetzes eine eigene;
+jede Spannung hat eine eigene Seite. Hinweise auf weitere Stellen sind willkommen, gerne als
 [Issue auf GitHub](https://github.com/haraldschilly/austrian-law-lean/issues).
