@@ -11,6 +11,8 @@
 > Daten nach (Abschnitte 17 bis 19). U5 (Umschalten von `docs.yml`) ist umgesetzt (Abschnitt 20): Veröffentlicht wird der Bau mit Astro.
 > **U6 ist erledigt (Abschnitt 21):** Der alte Bau mit HTML aus Python ist entfernt (Entscheidung Harald: „astro only“, kein Zurück;
 > Fehler der Astro-Seite werden einzeln behoben). Links, Anker und Seitengröße werden am Bau mit Astro (`web/dist`) geprüft.
+> **Eigene Domain:** Die Seite liegt unter <https://lean-hat-recht.at/> in der Wurzel (`base: '/'`). Wo unten der Pfad
+> `/austrian-law-lean/` oder die Adresse `dev.harald.schil.ly` steht, ist der Stand vor dem Umzug beschrieben.
 
 ## 0. Kurzfassung
 

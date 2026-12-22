@@ -55,3 +55,14 @@ Betroffen ist nur `Faelle/EingetragenePartnerschaft.lean` (`klagefrist`). Das En
 | `MRG/Mietzins` (§ 16 Abs 8 MRG) | nicht angerührt, wie vereinbart; 5 Ob 147/98y und 5 Ob 79/02g gelten dort unmittelbar. |
 
 ## Prüfungen
+
+| Prüfung | Ergebnis |
+|---|---|
+| Build der geänderten und aller davon abhängigen Module, `--wfail`, nach dem Merge von main | grün |
+| `mutiere.py`, geänderte Definitionen | 148 Mutanten, 117 gültig, 31 ungültig. 115 im ersten Lauf getötet; die zwei überlebenden (§ 10 Abs 4 Z 3 MRG) tötet ein ergänztes Beispiel. |
+| Mutanten von Hand | 37, alle getötet |
+| `stellen.py --streng` auf die geänderten Module | 0 Fehler |
+| `hinweise.py` | 0 Fehler, 3 Hinweise zu unverändertem Text |
+| `zitate.py`, online | alle Zitate gefunden, außer drei aus den Materialien in `EPG/Aufloesung`. Sie standen schon vorher dort und liegen nicht im RIS. |
+| `check_sources.sh --ohne-tests`, `module_erzeugen.py --pruefen` | in Ordnung |
+| Gate, voller Build | nicht gelaufen |

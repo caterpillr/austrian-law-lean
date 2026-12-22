@@ -18,7 +18,7 @@ from pathlib import Path
 import aufgaben
 from aufgaben import REPO
 
-STAND_URL = "https://dev.harald.schil.ly/austrian-law-lean/mitarbeit.json"
+STAND_URL = "https://lean-hat-recht.at/mitarbeit.json"
 DATEI = Path(__file__).resolve().parents[1] / "site" / "mitarbeit.json"
 # Redaktionelle Beispiele. Neue Konten erscheinen auch ohne eigenen Kurztext.
 BEISPIELE = {

@@ -47,7 +47,7 @@ dem veröffentlichten Stand Aufgaben, Ansagen, verlinkte PRs, angenommene Beitr�
 geändert haben. So verschwinden auch abgelaufene Reservierungen ohne neuen Kommentar. Bei einem
 Abfragefehler bleibt die bisherige Veröffentlichung bestehen. Der Zeitplan und der Bau können sich
 verzögern. Prüfe deshalb die Verfügbarkeit auf GitHub, auch wenn du eine Aufgabe direkt aus der
-[Aufgabenliste](https://dev.harald.schil.ly/austrian-law-lean/mitmachen.html#aufgabenliste) auswählst.
+[Aufgabenliste](https://lean-hat-recht.at/mitmachen.html#aufgabenliste) auswählst.
 
 Der Workflow schreibt keine Commits. Für den lokalen Offline-Bau liegt ein Beispielstand in
 `site/mitarbeit.json`. Mit angemeldeter GitHub CLI aktualisiert `python3 tools/beitraege.py --aktualisieren`
