@@ -1,0 +1,85 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "10000389",
+  "indizes": [
+    "20 Förderungs- und Fondswesen"
+  ],
+  "normen": [
+    {
+      "kurz": "Sbg. PFG",
+      "gesetzesnummer": "10000389",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB40000341",
+      "hash": "sha256:5f6ddc9891c22db00b311a127b23a00291b7c9303a1f8bbcec32e662e2bd8891",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/SbgPFG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. PFG",
+      "gesetzesnummer": "10000389",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LSB40030175",
+      "hash": "sha256:462e16d2b5fdd873d12cb9120d96c2adb6c7a62d28698999d0b0ee8c50b76837",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/SbgPFG/Foerderung.lean"
+      ],
+      "bekannt": [
+        "LSB40030177"
+      ],
+      "notiz": "LSB40030175 in Kraft bis 31. 12. 2026; ab 1. 1. 2027 LSB40030177 (Abs 1 bis 3 wortgleich, Abs 4 Wertsicherung wieder anwendbar)."
+    },
+    {
+      "kurz": "Sbg. PFG",
+      "gesetzesnummer": "10000389",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LSB40027340",
+      "hash": "sha256:ccb85c7542a067a14a6013ed0657b49a1bd584f10454820c410274afcee5cbf0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/Fragen/LandesParteienfoerderung.lean",
+        "AustrianLawLean/SbgPFG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. PFG",
+      "gesetzesnummer": "10000389",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LSB40017480",
+      "hash": "sha256:e95adfd306dd6a48c6c49957796b7ba3663b48ec47f67551ab34f6cfee668f29",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/Fragen/LandesParteienfoerderung.lean",
+        "AustrianLawLean/SbgPFG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. PFG",
+      "gesetzesnummer": "10000389",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LSB40030174",
+      "hash": "sha256:d94ef3eb2e11c7f6d07d5b51fa8b25a2a5ea120f66c022d33b75c481949bc814",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/SbgPFG/Foerderung.lean"
+      ]
+    }
+  ]
+}
