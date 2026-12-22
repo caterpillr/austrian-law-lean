@@ -76,13 +76,15 @@ Abgefragt am 22. Dezember 2026, Justiz, mit der Norm in der Form ‚EO ArtXXXIV�
 
 ## Spannungen und Lesarten
 
-* **§ 74 Abs 4 (Art. VIII Abs 3 gegen Abs 2):** Nach Abs 2 gilt § 74 in der neuen Fassung nur, wenn der Exekutionsantrag nach dem 30. September 1995 angebracht wurde. Abs 3 nimmt ‚auch‘ Kostenbestimmungsbeschlüsse aus der Zeit vor dem 1. Oktober 1995 auf. Für einen späteren Beschluss in einem alten Verfahren passt nur Abs 2 dem Wortlaut nach (alte Fassung), das ‚auch‘ in Abs 3 setzt aber voraus, dass für spätere Beschlüsse die neue Fassung gilt: `offen` (`kostenbestimmung8`).
+* **§ 74 Abs 4 (Art. VIII Abs 3 und Abs 2):** Nach Abs 2 gilt § 74 in der neuen Fassung nur, wenn der Exekutionsantrag nach dem 30. September 1995 angebracht wurde. Nach Abs 3 ist § 74 Abs 4 ‚auch‘ auf Kostenbestimmungsbeschlüsse aus der Zeit vor dem 1. Oktober 1995 anzuwenden. Lesart des Modells: Abs 3 ist die speziellere Regel. Gilt die neue Fassung schon für frühere Beschlüsse, dann erst recht für spätere im selben alten Verfahren (Größenschluss aus ‚auch‘): immer `ja` (`Altfall1991.kostenbestimmungsbeschluss`). Gegenlesart, nicht gerechnet: Für einen späteren Beschluss in einem alten Verfahren bleibt es nach dem Wortlaut des Abs 2 bei der alten Fassung.
+* **Antrag nach Abs 2 (Art. XXXIV Abs 6):** Anträge nach §§ 292, 292a, 292b und 292k sind ‚zusammen mit einem Antrag nach Abs. 2‘ möglich. Ob damit Art. XXXIV Abs 2 oder § 291c Abs 2 gemeint ist, sagt der Text nicht ausdrücklich; ob ein solcher Antrag vorliegt, ist Eingabe.
 * **Welche Zählung:** Die genannten Paragraphen sind die der jeweiligen Novelle. Viele tragen heute andere Zahlen oder einen anderen Inhalt; das Modul übersetzt sie nicht.
 
 ## Befunde
 
 * **Fälligkeit genügt (`faelligkeit34_genuegt`):** Für Leistungen, die ab dem 1. März 1992 fällig werden, gilt die EO-Novelle 1991, auch wenn der Exekutionsantrag älter ist. Die Exekutionsbewilligung wird aber nur auf Antrag angepasst (`aenderung34`).
 * **§ 382e geteilt (`wohnung7_geteilt`):** Im selben am 1. Jänner 2000 anhängigen Verfahren ohne Entscheidung erster Instanz gelten Abs 1, 2 und 4 des § 382e neu, Abs 3 nicht.
+* **Alte Fassung bis Ende 1995 (`weitergeltung34`):** In einem Verfahren von 1993 gilt die EO-Novelle 1991, für §§ 10a, 54 Abs 1, 372 Abs 2 und 389 aber noch die alte Fassung.
 * **Titel nach dem früheren § 10a (`altTitel34_vor1996`, `altTitel34_beispiele`):** Bis Ende 1995 ohne Weiteres vollstreckbar, danach nur noch, wenn das Verfahren über die ergänzende Entscheidung am 1. Jänner 1996 schon anhängig war, und nur bis zu deren Rechtskraft.
 * **Drei Monate nach § 308a (`ende10p3_wie_308a`):** Für Überweisung und Fälligkeit ab dem Jahr 2000 ergibt Art. X § 3 dasselbe wie § 308a Abs 1 Z 2 (die Tageszählung des Projekts beginnt dort).
 * **Für heutige Verfahren erledigt (`exekutionsantrag1991_nach_502`):** Ein Exekutionsantrag nach dem 30. Juni 2021 erfüllt jede Regel dieses Moduls, die an den Exekutionsantrag anknüpft.
@@ -92,15 +94,18 @@ Abgefragt am 22. Dezember 2026, Justiz, mit der Norm in der Form ‚EO ArtXXXIV�
 **Annahmen:**
 
 * Das Ergebnis `ja` heißt nur, dass diese Übergangsregel die genannte Fassung zur Anwendung bringt. Ob eine spätere Fassung sie abgelöst hat, ist nicht gerechnet (Beispiel in `Uebergang484`). `nein` heißt nur, dass die geänderte Fassung nicht anzuwenden ist; was früher galt, ist nicht gerechnet.
-* Eingabe sind die Tatsachen des einzelnen Anwendungsfalls mit ihrem Tag. Fehlt das Ereignis, an das die Regel anknüpft, ist das Ergebnis `offen`. Genügt eines von mehreren Ereignissen, zählt jedes.
+* Eingabe sind die Tatsachen des einzelnen Anwendungsfalls mit ihrem Tag. Ist keines der Ereignisse genannt, an die die Regel anknüpft, ist das Ergebnis `offen`; ist eines genannt, gelten die übrigen als nicht nach dem Stichtag eingetreten. Genügt eines von mehreren Ereignissen, zählt jedes.
+* Dasselbe gilt für das Inkrafttreten: `true` heißt, dass die Geltung an diesem Tag schon begonnen hat. Spätere Änderungen oder Aufhebungen sind nicht geprüft.
 * ‚ab dem 1. Juli 1992 angeordnet‘ und ‚nach dem 30. Juni 1992 angeordnet‘ sind derselbe Stichtag. Wer nach diesem Tag ein Inventar anordnet, tut es in einem dann anhängigen Verfahren.
 * Ein Verfahren über die ergänzende Entscheidung, das am 1. Jänner 1996 eingeleitet wurde, ist an diesem Tag anhängig. Am Tag der Rechtskraft selbst ist das Ergebnis `offen`.
 * Eine überwiesene Forderung ist auch gepfändet (Art. X § 3); der Tag der Pfändung ist deshalb keine Eingabe.
+* Art. III verweist auf § 293 ‚in der Fassung des Artikels I, Z 4, dieses Gesetzes‘. Diese alte Fassung ist nicht gelesen; gerechnet ist die Wirkung nach dem geltenden § 293 (`Kontenschutz292i.wirkung293`).
+* Art. X § 3 regelt nur Forderungen, die vor dem 1. Jänner 1995 gepfändet, überwiesen und fällig wurden. Für spätere rechnet `beginn10p3` wie der geltende § 308a Abs 1 Z 2 (das spätere von Überweisung und Fälligkeit); ob § 308a in der Fassung von 1994 gleich zählte, ist nicht gelesen.
 * Die EO-Novelle 1991 wurde am 6. Dezember 1991 kundgemacht (BGBl. Nr. 628/1991, nach dem RIS).
 
 ## Mutationstest
 
-`tools/mutiere.py` mit `-j 1` (22. Dezember 2026): 216 Mutanten, 204 gültig, 202 getötet, 2 überlebt, 12 ungültig. Die beiden Überlebenden lagen in `altfall1991` (`nein` statt `offen`); `altfall1991_nur_bescheid` prüft jetzt den genauen Wert, danach lief `altfall1991` neu (3 gültig, 3 getötet). Dazu fünf Handmutanten, auch für die Definitionen ohne gültigen Werkzeug-Mutanten (darunter `anwendbar1991`), alle getötet.
+`tools/mutiere.py` mit `-j 1` (22. Dezember 2026): 216 Mutanten, 204 gültig, 202 getötet, 2 überlebt, 12 ungültig. Die beiden Überlebenden lagen in `altfall1991` (`nein` statt `offen`); ein Satz prüft jetzt den genauen Wert (`altfall1991_werte`). Dazu fünf Handmutanten, auch für die Definitionen ohne gültigen Werkzeug-Mutanten (darunter `anwendbar1991`), alle getötet. Nachlauf nach dem Review über die geänderten Definitionen (`stichtag1991`, `altfall1991`, `moeglichAb34`, `vorab`, `verordnungVorab`, `verordnung34`, `aenderung34`): 116 Mutanten, 114 gültig, 114 getötet, 0 überlebt, 2 ungültig.
 
 ## Nicht modelliert
 
@@ -146,10 +151,13 @@ inductive Regel1991 where
   /-- Art. IV Abs 2 lit b (BGBl. Nr. 150/1992): Artikel II im Verlassenschaftsverfahren.
     * @key art4/abs2/litb -/
   | lbg1992litb
-  /-- Art. XXXIV Abs 1 Satz 2 und Abs 2 Satz 1 (BGBl. Nr. 628/1991): EO-Novelle 1991, allgemein. Es genügt der Exekutionsantrag oder die Fälligkeit der Leistung nach dem Stichtag.
+  /-- Art. XXXIV Abs 1 Satz 2 und Abs 2 Satz 1 (BGBl. Nr. 628/1991): EO-Novelle 1991, allgemein, ohne die Bestimmungen in `nov1991abs4`. Es genügt der Exekutionsantrag oder die Fälligkeit der Leistung nach dem Stichtag.
     * @key art34/abs1/satz2
     * @key art34/abs2/satz1 -/
   | nov1991abs2
+  /-- Art. XXXIV Abs 4 Satz 1: §§ 10a, 54 Abs 1, 372 Abs 2 und 389: Vor dem 1. Jänner 1996 beantragte Exekutionen folgen weiter der alten Fassung, auch wenn `nov1991abs2` für die übrige Novelle `ja` ergibt.
+    * @key art34/abs4/satz1 -/
+  | nov1991abs4
   /-- Art. XXXIV Abs 5: § 301 Abs 3.
     * @key art34/abs5 -/
   | nov1991abs5
@@ -175,7 +183,7 @@ inductive Regel1991 where
   /-- Art. VIII Abs 1 Satz 2 (BGBl. Nr. 519/1995): §§ 31, 39, 42, 79 bis 86a, 370, 379 und 381.
     * @key art8/abs1/satz2 -/
   | nov1995abs1
-  /-- Art. VIII Abs 2 Satz 2: §§ 4 bis 6, 20, 45, 47, 54, 54b bis 54g, 66, 69, 70, 73 bis 75, 88 und andere.
+  /-- Art. VIII Abs 2 Satz 2: §§ 4 bis 6, 20, 45, 47, 54, 54b bis 54g, 66, 69, 70, 73 bis 75, 88 und andere, ohne § 45 Abs 3 (`nov1995abs7`) und § 74 Abs 4 (`Altfall1991.kostenbestimmungsbeschluss`).
     * @key art8/abs2/satz2 -/
   | nov1995abs2
   /-- Art. VIII Abs 5 Satz 2 und Abs 6: die übrigen Bestimmungen. Für Vollzüge, Versteigerungen und Verkäufe siehe `nov1995abs6`.
@@ -208,8 +216,9 @@ def stichtag1991 : Regel1991 → Stichtag484
   | .lbg1992lita => ⟨[.schaetzungsanordnung], ⟨1992, 6, 30⟩⟩
   | .lbg1992litb => ⟨[.inventaranordnung], ⟨1992, 6, 30⟩⟩
   | .nov1991abs2 => ⟨[.exekutionsantrag, .faelligkeit], ⟨1992, 2, 29⟩⟩
+  | .nov1991abs4 => ⟨[.exekutionsantrag], ⟨1995, 12, 31⟩⟩
   | .nov1991abs5 => ⟨[.verhandlungsschluss], ⟨1992, 2, 29⟩⟩
-  | .nov1991abs7 => ⟨[.drittschuldnererklaerung], ⟨1992, 2, 29⟩⟩
+  | .nov1991abs7 => ⟨[.drittschuldnererklaerungAbgegeben], ⟨1992, 2, 29⟩⟩
   | .nov1991abs8 => ⟨[.faelligkeit], ⟨1992, 2, 29⟩⟩
   | .nov1991abs9 => ⟨[.beschluss47], ⟨1992, 2, 29⟩⟩
   | .nov1991abs10 => ⟨[.vollzugshandlung], ⟨1992, 2, 29⟩⟩
@@ -261,7 +270,7 @@ def ersterTag1991 : Inkraft1991 → Datum
   | .nov1995juli => ⟨1996, 7, 1⟩
   | .ehe1999 => ⟨2000, 1, 1⟩
 
-/-- Ist die Änderung an diesem Tag schon in Kraft?
+/-- Ist die Änderung an diesem Tag schon in Kraft getreten? Ob sie an diesem Tag noch gilt, ist nicht gerechnet.
     * Keine eigene Stelle; Baustein. -/
 def inKraft1991 (i : Inkraft1991) (tag : KalenderTag) : Bool := !Datum.lt tag.val (ersterTag1991 i)
 
@@ -275,19 +284,23 @@ inductive Altfall1991 where
   | wirksameAufkuendigung
   /-- Art. VII Z 3 (BGBl. I Nr. 125/1999): ein am 1. Jänner 2000 noch nicht rechtskräftig abgeschlossenes Verfahren über eine auf § 47 oder § 48 Ehegesetz gestützte Scheidungsklage. -/
   | scheidungsklage
+  /-- Art. VIII Abs 3 (BGBl. Nr. 519/1995): ein Kostenbestimmungsbeschluss (§ 74 Abs 4), der vor dem 1. Oktober 1995 erlassen wurde; nach der Lesart im Kopf auch ein späterer in einem alten Verfahren. -/
+  | kostenbestimmungsbeschluss
   deriving DecidableEq, Repr
 
-/-- Ist die geänderte Fassung auf den Altfall anzuwenden? Auf den Bescheid des Versicherungsträgers ja, auf die Aufkündigung und die Scheidungsklage nein.
+/-- Ist die geänderte Fassung auf den Altfall anzuwenden? Auf den Bescheid des Versicherungsträgers und den Kostenbestimmungsbeschluss ja, auf die Aufkündigung und die Scheidungsklage nein.
     * @key art10p2@NOR12160303/t1/satz1
     * @key art10p2@NOR12160303/z18
     * @key art17p2/abs5/satz1
-    * @key art7/z3 -/
+    * @key art7/z3
+    * @key art8/abs3/satz1 -/
 def altfall1991 : Altfall1991 → Wertung
   | .versicherungsbescheid => .ja
   | .wirksameAufkuendigung => .nein
   | .scheidungsklage => .nein
+  | .kostenbestimmungsbeschluss => .ja
 
-/-- **Art. III (zu § 293):** Wirkung eines Rechtsgeschäfts über eine Forderung, die eine noch bestehende andere Vorschrift der Exekution wegen Geldforderungen entzieht oder nur beschränkt unterwirft (Tatsache): wie nach § 293 (`Kontenschutz292i.wirkung293`). Gibt es keine solche Vorschrift, sagt Art. III nichts.
+/-- **Art. III (zu § 293):** Wirkung eines Rechtsgeschäfts über eine Forderung, die eine noch bestehende andere Vorschrift der Exekution wegen Geldforderungen entzieht oder nur beschränkt unterwirft (Tatsache): wie nach § 293 (`Kontenschutz292i.wirkung293`). Gibt es keine solche Vorschrift, sagt Art. III nichts. Gerechnet ist der geltende § 293 (Annahme im Kopf).
     * @key art3@NOR12160153/t1 -/
 def wirkungArt3 (andereVorschriftBeschraenkt : Bool) (g : Geschaeft293) : Ausgang :=
   if andereVorschriftBeschraenkt then wirkung293 g else .nichtGeregelt
@@ -339,25 +352,28 @@ def altTitel34 (exekutionsantrag : KalenderTag) (verfahren : Option Ergaenzung34
 
 /-- Was nach Art. XXXIV erst ab dem Inkrafttreten möglich ist. -/
 inductive AbInkraft34 where
-  /-- Abs 6: Anträge nach § 291c Abs 2 und 3 und, zusammen mit einem Antrag nach Abs 2, nach §§ 292, 292a, 292b und 292k. -/
+  /-- Abs 6: ein Antrag nach § 291c Abs 2 oder 3. -/
   | antrag291c
+  /-- Abs 6: ein Antrag nach §§ 292, 292a, 292b oder 292k; `mitAntragNachAbs2`: zusammen mit einem Antrag nach Abs 2 gestellt. -/
+  | antrag292 (mitAntragNachAbs2 : Bool)
   /-- Abs 4 Satz 2 Halbsatz 2: ein Verfahren zur Erwirkung der ergänzenden Entscheidung. -/
   | ergaenzungsverfahren
   deriving DecidableEq, Repr
 
-/-- **Art. XXXIV Abs 4 Satz 2 und Abs 6:** Kann der Antrag gestellt oder das Verfahren eingeleitet werden? Ab dem 1. März 1992; das Verfahren über die ergänzende Entscheidung also schon vor dem 1. Jänner 1996. Davor fehlt die Grundlage (‚nicht geregelt‘). Für beide gilt derselbe Tag.
+/-- **Art. XXXIV Abs 4 Satz 2 und Abs 6:** Kann der Antrag gestellt oder das Verfahren eingeleitet werden? Ab dem 1. März 1992; das Verfahren über die ergänzende Entscheidung also schon vor dem 1. Jänner 1996. Davor fehlt die Grundlage (‚nicht geregelt‘). Anträge nach §§ 292, 292a, 292b und 292k eröffnet Abs 6 nur zusammen mit einem Antrag nach Abs 2; für einen allein gestellten sagt er nichts (‚nicht geregelt‘).
     * @key art34/abs4/satz2
     * @key art34/abs6 -/
 def moeglichAb34 : AbInkraft34 → KalenderTag → Ausgang
   | .antrag291c, tag => if inKraft1991 .nov1991 tag then .besteht else .nichtGeregelt
+  | .antrag292 mit, tag => if mit && inKraft1991 .nov1991 tag then .besteht else .nichtGeregelt
   | .ergaenzungsverfahren, tag => if inKraft1991 .nov1991 tag then .besteht else .nichtGeregelt
 
-/-- Darf eine Maßnahme zu einem kundgemachten, noch nicht geltenden Gesetz schon getroffen werden? Ab dem Tag nach der Kundmachung.
+/-- Darf eine Maßnahme zu einem kundgemachten, noch nicht geltenden Gesetz schon getroffen werden? Ab dem Tag nach der Kundmachung. Für die Zeit davor sagt der Text nichts (‚können‘, ‚dürfen‘, kein ‚nur‘): ‚nicht geregelt‘.
     * Keine eigene Stelle; Baustein für `verordnungVorab` und `Uebergang2000.massnahme31`. -/
 def vorab (kundmachung tag : KalenderTag) : Ausgang :=
-  if Datum.lt kundmachung.val tag.val then .besteht else .ausgeschlossen
+  if Datum.lt kundmachung.val tag.val then .besteht else .nichtGeregelt
 
-/-- Darf eine Verordnung an diesem Tag erlassen werden und an jenem wirksam werden? Erlassen ab dem Tag nach der Kundmachung, wirksam frühestens mit dem Gesetz.
+/-- Darf eine Verordnung an diesem Tag erlassen werden und an jenem wirksam werden? Erlassen ab dem Tag nach der Kundmachung (`vorab`). Wirksam ‚frühestens‘ mit dem Gesetz, vorher `ausgeschlossen`.
     * Keine eigene Stelle; Baustein für `verordnung34` und `Uebergang2000.verordnung31`. -/
 def verordnungVorab (kundmachung : KalenderTag) (inkrafttreten : Datum) (erlass wirksam : KalenderTag) : Ausgang :=
   if Datum.lt wirksam.val inkrafttreten then .ausgeschlossen else vorab kundmachung erlass
@@ -374,7 +390,7 @@ def geltung290z16 (tag : KalenderTag) : Bool :=
 
 /-! ## Novellen 1994 und 1995 -/
 
-/-- **Art. X § 3 (BGBl. Nr. 624/1994):** Ab welchem Tag laufen die drei Monate nach § 308a Abs 1? Ab dem späteren von Überweisung und Fälligkeit, frühestens aber ab dem 1. Jänner 1995.
+/-- **Art. X § 3 (BGBl. Nr. 624/1994):** Ab welchem Tag laufen die drei Monate nach § 308a Abs 1? Ab dem späteren von Überweisung und Fälligkeit, frühestens aber ab dem 1. Jänner 1995. Für Forderungen, die erst ab diesem Tag überwiesen oder fällig werden, sagt Art. X § 3 nichts; dort ist § 308a gerechnet (Annahme im Kopf).
     * @key art10p3/t1 -/
 def beginn10p3 (ueberweisung faelligkeit : KalenderTag) : Datum :=
   let d := if Datum.lt ueberweisung.val faelligkeit.val then faelligkeit.val else ueberweisung.val
@@ -383,14 +399,6 @@ def beginn10p3 (ueberweisung faelligkeit : KalenderTag) : Datum :=
 /-- Der Tag, an dem die drei Monate enden (`Datum.plusMonate`).
     * Keine eigene Stelle; Baustein zu `beginn10p3`. -/
 def ende10p3 (ueberweisung faelligkeit : KalenderTag) : Datum := Datum.plusMonate (beginn10p3 ueberweisung faelligkeit) 3
-
-/-- **Art. VIII Abs 3 mit Abs 2 (BGBl. Nr. 519/1995):** Gilt § 74 Abs 4 in der neuen Fassung für den Kostenbestimmungsbeschluss? Für einen Beschluss vor dem 1. Oktober 1995 ja; für einen späteren nach Abs 2, wenn der Exekutionsantrag nach dem 30. September 1995 angebracht wurde, sonst `offen` (siehe Kopf). Ein Beschluss vor dem Exekutionsantrag ist unmöglich (`none`).
-    * @key art8/abs3/satz1 -/
-def kostenbestimmung8 (exekutionsantrag beschluss : KalenderTag) : Option Wertung :=
-  if Datum.lt beschluss.val exekutionsantrag.val then none
-  else if !inKraft1991 .nov1995oktober beschluss then some .ja
-  else if anwendbar1991 .nov1995abs2 [(.exekutionsantrag, exekutionsantrag)] = .ja then some .ja
-  else some .offen
 
 /-! ## Eherechts-Änderungsgesetz 1999 (Art. VII) -/
 
@@ -419,15 +427,15 @@ def wohnung7 (antrag : KalenderTag) (entscheidung : Option KalenderTag) : Option
 theorem grenztage1991 :
     ∀ x ∈ ([(.lbg1992lita, .schaetzungsanordnung, kt 1992 6 30, kt 1992 7 1), (.lbg1992litb, .inventaranordnung, kt 1992 6 30, kt 1992 7 1),
      (.nov1991abs2, .exekutionsantrag, kt 1992 2 29, kt 1992 3 1), (.nov1991abs2, .faelligkeit, kt 1992 2 29, kt 1992 3 1),
-     (.nov1991abs5, .verhandlungsschluss, kt 1992 2 29, kt 1992 3 1), (.nov1991abs7, .drittschuldnererklaerung, kt 1992 2 29, kt 1992 3 1),
-     (.nov1991abs8, .faelligkeit, kt 1992 2 29, kt 1992 3 1), (.nov1991abs9, .beschluss47, kt 1992 2 29, kt 1992 3 1),
-     (.nov1991abs10, .vollzugshandlung, kt 1992 2 29, kt 1992 3 1), (.asgg1994z1, .einleitenderSchriftsatz, kt 1994 12 31, kt 1995 1 1),
-     (.asgg1994z19, .unterbrechungsgrund, kt 1994 9 30, kt 1994 10 1), (.nov1995abs1, .geregelterAntrag, kt 1995 9 30, kt 1995 10 1),
-     (.nov1995abs2, .exekutionsantrag, kt 1995 9 30, kt 1995 10 1), (.nov1995abs5, .exekutionsantrag, kt 1996 6 30, kt 1996 7 1),
-     (.nov1995abs6, .exekutionsantrag, kt 1996 6 30, kt 1996 7 1), (.nov1995abs6, .vollzugsauftrag, kt 1996 6 30, kt 1996 7 1),
-     (.nov1995abs7, .geregelterAntrag, kt 1995 9 30, kt 1995 10 1), (.wgn1997z8, .einleitenderSchriftsatz, kt 1997 12 31, kt 1998 1 1),
-     (.wgn1997z14, .entscheidungZweiterInstanz, kt 1997 12 31, kt 1998 1 1), (.wgn1997z17, .vertretungsleistung, kt 1997 12 31, kt 1998 1 1),
-     (.ehe1999z6satz2, .verfuegungsantrag, kt 1999 12 31, kt 2000 1 1)] : List (Regel1991 × Ereignis484 × KalenderTag × KalenderTag)),
+     (.nov1991abs4, .exekutionsantrag, kt 1995 12 31, kt 1996 1 1), (.nov1991abs5, .verhandlungsschluss, kt 1992 2 29, kt 1992 3 1),
+     (.nov1991abs7, .drittschuldnererklaerungAbgegeben, kt 1992 2 29, kt 1992 3 1), (.nov1991abs8, .faelligkeit, kt 1992 2 29, kt 1992 3 1),
+     (.nov1991abs9, .beschluss47, kt 1992 2 29, kt 1992 3 1), (.nov1991abs10, .vollzugshandlung, kt 1992 2 29, kt 1992 3 1),
+     (.asgg1994z1, .einleitenderSchriftsatz, kt 1994 12 31, kt 1995 1 1), (.asgg1994z19, .unterbrechungsgrund, kt 1994 9 30, kt 1994 10 1),
+     (.nov1995abs1, .geregelterAntrag, kt 1995 9 30, kt 1995 10 1), (.nov1995abs2, .exekutionsantrag, kt 1995 9 30, kt 1995 10 1),
+     (.nov1995abs5, .exekutionsantrag, kt 1996 6 30, kt 1996 7 1), (.nov1995abs6, .exekutionsantrag, kt 1996 6 30, kt 1996 7 1),
+     (.nov1995abs6, .vollzugsauftrag, kt 1996 6 30, kt 1996 7 1), (.nov1995abs7, .geregelterAntrag, kt 1995 9 30, kt 1995 10 1),
+     (.wgn1997z8, .einleitenderSchriftsatz, kt 1997 12 31, kt 1998 1 1), (.wgn1997z14, .entscheidungZweiterInstanz, kt 1997 12 31, kt 1998 1 1),
+     (.wgn1997z17, .vertretungsleistung, kt 1997 12 31, kt 1998 1 1), (.ehe1999z6satz2, .verfuegungsantrag, kt 1999 12 31, kt 2000 1 1)] : List (Regel1991 × Ereignis484 × KalenderTag × KalenderTag)),
       anwendbar1991 x.1 [(x.2.1, x.2.2.1)] = .nein ∧ anwendbar1991 x.1 [(x.2.1, x.2.2.2)] = .ja := by
   decide +kernel
 
@@ -449,16 +457,23 @@ theorem faelligkeit34_genuegt (a f : KalenderTag) (h : Datum.lt ⟨1992, 2, 29�
     anwendbar1991 .nov1991abs2 [(.exekutionsantrag, a), (.faelligkeit, f)] = .ja :=
   gilt484_ein_ereignis _ _ .faelligkeit f (by decide) h (by simp)
 
-/-- **Art. XXXIV Abs 2 und Art. VIII Abs 6 (Beispiele):** Alter Antrag und alte Fälligkeit: alte Fassung. Vollzugsauftrag nach dem 30. Juni 1996 in einem Verfahren von 1995: neue Bestimmungen für den Vollzug (Abs 6), sonst nicht (Abs 5). Ohne Tatsachen `offen`. -/
+/-- **Art. XXXIV Abs 2 und Art. VIII Abs 6 (Beispiele):** Alter Antrag und alte Fälligkeit: alte Fassung. Vollzugsauftrag nach dem 30. Juni 1996 in einem Verfahren von 1995: neue Bestimmungen für den Vollzug (Abs 6), sonst nicht (Abs 5). Ohne Tatsachen `offen`; ist nur die alte Fälligkeit genannt, `nein`. -/
 theorem anwendbar1991_beispiele :
     anwendbar1991 .nov1991abs2 [(.exekutionsantrag, kt 1991 5 6), (.faelligkeit, kt 1992 2 1)] = .nein ∧
     anwendbar1991 .nov1995abs6 [(.exekutionsantrag, kt 1995 11 6), (.vollzugsauftrag, kt 1996 7 8)] = .ja ∧
     anwendbar1991 .nov1995abs5 [(.exekutionsantrag, kt 1995 11 6), (.vollzugsauftrag, kt 1996 7 8)] = .nein ∧
-    anwendbar1991 .nov1995abs5 [(.vollzugsauftrag, kt 1996 7 8)] = .offen := by decide +kernel
+    anwendbar1991 .nov1995abs5 [(.vollzugsauftrag, kt 1996 7 8)] = .offen ∧
+    anwendbar1991 .nov1991abs2 [(.faelligkeit, kt 1992 1 1)] = .nein := by decide +kernel
 
-/-- **Fälle ohne eigenen Stichtag:** Der alte Bescheid des Versicherungsträgers fällt unter die neue Fassung, die beiden anderen nicht; `offen` ist keiner. -/
-theorem altfall1991_nur_bescheid (a : Altfall1991) :
-    altfall1991 a = if a = .versicherungsbescheid then .ja else .nein := by
+/-- **Art. XXXIV Abs 4 Satz 1 mit Abs 2:** Exekutionsantrag von 1993: Die Novelle gilt, §§ 10a, 54 Abs 1, 372 Abs 2 und 389 aber noch in der alten Fassung, auch wenn die Leistung erst 1996 fällig wird. -/
+theorem weitergeltung34 :
+    anwendbar1991 .nov1991abs2 [(.exekutionsantrag, kt 1993 5 3)] = .ja ∧
+    anwendbar1991 .nov1991abs4 [(.exekutionsantrag, kt 1993 5 3)] = .nein ∧
+    anwendbar1991 .nov1991abs4 [(.exekutionsantrag, kt 1993 5 3), (.faelligkeit, kt 1996 2 1)] = .nein := by decide +kernel
+
+/-- **Fälle ohne eigenen Stichtag:** Der alte Bescheid des Versicherungsträgers und der Kostenbestimmungsbeschluss fallen unter die neue Fassung, die beiden anderen nicht; `offen` ist keiner. -/
+theorem altfall1991_werte (a : Altfall1991) :
+    altfall1991 a = if a = .versicherungsbescheid ∨ a = .kostenbestimmungsbeschluss then .ja else .nein := by
   cases a <;> decide
 
 /-- **Art. III (Beispiele):** Abtretung entgegen den Pfändungsbeschränkungen: unwirksam wie nach § 293 Abs 2; ohne andere Vorschrift sagt Art. III nichts. -/
@@ -500,11 +515,12 @@ theorem altTitel34_beispiele :
     altTitel34 (kt 1995 5 8) (some ⟨kt 1995 3 6, some (kt 1995 3 3)⟩) = none ∧
     altTitel34 (kt 1996 1 1) (some ⟨kt 1995 3 6, some (kt 1995 3 6)⟩) = some .ausgeschlossen := by decide +kernel
 
-/-- **Art. XXXIV Abs 4, 6, 15 und 16 (Grenzen):** Anträge und Ergänzungsverfahren ab dem 1. März 1992. Verordnungen: erlassen am 6. Dezember 1991 zu früh, am 7. Dezember möglich, wirksam nicht vor dem 1. März 1992. § 290 Abs 1 Z 16 vom 1. März 1992 bis zum 31. Dezember 1993. -/
+/-- **Art. XXXIV Abs 4, 6, 15 und 16 (Grenzen):** Anträge und Ergänzungsverfahren ab dem 1. März 1992. Verordnungen: erlassen am 6. Dezember 1991 ‚nicht geregelt‘, am 7. Dezember möglich, wirksam nicht vor dem 1. März 1992. Anträge nach §§ 292 ff nur zusammen mit einem Antrag nach Abs 2. § 290 Abs 1 Z 16 vom 1. März 1992 bis zum 31. Dezember 1993. -/
 theorem grenzen34 :
-    (∀ a ∈ [AbInkraft34.antrag291c, .ergaenzungsverfahren],
+    (∀ a ∈ [AbInkraft34.antrag291c, .antrag292 true, .ergaenzungsverfahren],
       moeglichAb34 a (kt 1992 2 29) = .nichtGeregelt ∧ moeglichAb34 a (kt 1992 3 1) = .besteht) ∧
-    verordnung34 (kt 1991 12 6) (kt 1992 3 1) = .ausgeschlossen ∧ verordnung34 (kt 1991 12 7) (kt 1992 3 1) = .besteht ∧
+    moeglichAb34 (.antrag292 false) (kt 1992 3 1) = .nichtGeregelt ∧
+    verordnung34 (kt 1991 12 6) (kt 1992 3 1) = .nichtGeregelt ∧ verordnung34 (kt 1991 12 7) (kt 1992 3 1) = .besteht ∧
     verordnung34 (kt 1991 12 7) (kt 1992 2 29) = .ausgeschlossen ∧
     geltung290z16 (kt 1992 2 29) = false ∧ geltung290z16 (kt 1992 3 1) = true ∧
     geltung290z16 (kt 1993 12 31) = true ∧ geltung290z16 (kt 1994 1 1) = false := by decide +kernel
@@ -533,12 +549,6 @@ theorem ende10p3_wie_308a (u f : KalenderTag) (hu : 2000 ≤ u.val.jahr) (hf : 2
       have hd := Datum.toTag_inj u.val f.val u.property f.property hu hf he
       simp [h1 _ hf, hd]
     · simp [h, hle, h1 _ hu]
-
-/-- **Art. VIII Abs 3 (Grenzen):** Altes Verfahren: Beschluss am 30. September 1995 `ja`, am 1. Oktober `offen`; neues Verfahren `ja`; Beschluss vor dem Antrag unmöglich. -/
-theorem kostenbestimmung8_grenzen :
-    kostenbestimmung8 (kt 1994 5 2) (kt 1995 9 30) = some .ja ∧ kostenbestimmung8 (kt 1994 5 2) (kt 1995 10 1) = some .offen ∧
-    kostenbestimmung8 (kt 1995 10 1) (kt 1995 10 1) = some .ja ∧ kostenbestimmung8 (kt 1995 10 2) (kt 1995 10 1) = none := by
-  decide +kernel
 
 /-- **Art. VII Z 6 (für alle Tage):** Ist der Antrag vor dem 1. Jänner 2000 eingelangt und bis dahin nicht entschieden, gelten Abs 1, 2 und 4 des § 382e neu, Abs 3 nicht. -/
 theorem wohnung7_geteilt (a : KalenderTag) (h : Datum.lt ⟨1999, 12, 31⟩ a.val = false) :

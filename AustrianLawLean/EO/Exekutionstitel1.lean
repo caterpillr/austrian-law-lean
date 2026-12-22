@@ -111,9 +111,9 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 1 (171 Treffer; nur die ers
 
 ## Befunde
 
-* **§ 1 Z 8 vor Oktober 2014 (`titel1z8_uebergang`):** Ein Erkenntnis über Verfall, Konfiskation oder Einziehung, das bis zum 30. September 2014 ergangen ist, ist kein Titel nach § 1 Z 8 (‚nicht geregelt‘), auch wenn der Exekutionsantrag erst heute gestellt wird.
 Das Modul `Exekutionstitel1` bildet §§ 1 und 2 EO in Definitionen und Sätzen ab; alle Sätze sind vollständig bewiesen.
 
+* **§ 1 Z 8 vor Oktober 2014 (`titel1z8_uebergang`):** Ein Erkenntnis über Verfall, Konfiskation oder Einziehung, das bis zum 30. September 2014 ergangen ist, ist kein Titel nach § 1 Z 8 (‚nicht geregelt‘), auch wenn der Exekutionsantrag erst heute gestellt wird.
 * **Voraussetzungen je Ziffer (`titel1_beispiele`):** Die Ziffern verlangen je nach Art Rechtskraft, Vollstreckbarkeit nach anderen Vorschriften, die Überweisung an die ordentlichen Gerichte oder das Ende eines Rechtsbehelfs. Z 11 (Bescheide der Versicherungsträger) und der Vergleich vor dem Schiedsgericht (Z 16) nennen keine Voraussetzung: im Modell stets `besteht` (`ohneVoraussetzung1`).
 * **Abgleich mit `ZPO.Mahnverfahren245` (`zahlungsbefehl1_wie_249`, `zahlungsbefehl1_feiertag`, `zahlungsbefehl1_samstag`):** Für alle Tage gilt: Ist der Einspruch nach `ZPO.Mahnverfahren245.einspruchRechtzeitig` rechtzeitig, ist der Zahlungsbefehl kein Titel nach Z 3. Zustellung am 10. 11. 2026: Die Frist endet wegen des Feiertags am 9. 12. 2026; am 9. 12. noch kein Titel, ab 10. 12. Titel.
 * **Abgleich mit `ZPO.Unterlassungsauftrag549` (`unterlassungsauftrag1_wie_549`, `unterlassungsauftrag1_und_549`):** Rechtzeitige Einwendungen nach § 549 ZPO verhindern den Titel aus diesem Grund für alle Tage; die vorläufige Vollstreckbarkeit macht ihn nach Z 2 schon mit der Zuerkennung zum Titel, während § 549 Abs 4 Satz 2 ZPO sie erst mit der Zustellung eintreten lässt.

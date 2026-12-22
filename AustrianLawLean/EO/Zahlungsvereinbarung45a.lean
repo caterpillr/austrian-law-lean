@@ -82,6 +82,7 @@ Das Modul `Zahlungsvereinbarung45a` bildet §§ 45a und 46 in Definitionen und S
 * **Zwei Jahre je Lesart (`einstellung45a_lesarten`):** Einlangen am 8. 12. 2024, Beschluss am 10. 12. 2024, kein Fortsetzungsantrag: am 10. 12. 2026 ab Einlangen `besteht`, ab Beschluss ‚nicht geregelt‘ (beide `offen`); am 11. 12. 2026 beide `besteht`. Ein Antrag am 10. 12. 2026 ist nur ab Beschluss rechtzeitig.
 * **Entscheidung einer Behörde (`behoerde45a_beispiele`, `fortsetzungNachBehoerde45a_beispiele`, `einstellungNachBehoerde45a_feiertag`):** Die Verlängerung der Zahlungsfrist für eine Forderung einer Gebietskörperschaft wirkt wie eine Zahlungsvereinbarung; dieselbe Stundung führt nach § 40 nicht zur Einstellung (§ 40 Abs 1 Satz 4, `Einstellung39.einstellung40`). Zahlungsfrist bis Donnerstag, 24. 12. 2026: Fortsetzung vom 25. bis 28. 12. `offen`, ab 29. 12. `besteht`; nach Terminverlust am 1. 12. ab dem 2. 12. Zahlungsfrist bis 8. 12. 2025: Einstellung ohne Antrag am 10. 12. 2026 `besteht`, am 9. 12. `offen`.
 * **Entscheidungen bis Juli 2017 (`behoerde45a_uebergang`):** § 45a Abs 2 gilt nur für Entscheidungen nach dem 31. Juli 2017. Für ältere sagt § 45a nichts: keine Aufschiebung, Fortsetzung oder Einstellung nach Abs 2 (‚nicht geregelt‘).
+* **Nur Entscheidungen nach Satz 1 (`behoerde45a_tatbestand`):** Fortsetzung und Einstellung nach Abs 2 setzen eine Entscheidung im Sinn des Satz 1 voraus. Bei einer anderen sagt Abs 2 nichts.
 * **Innehalten (`innehalten46_sichten`, `befriedigung46_wie_40`, `befriedigung46_und_40`):** Für Titel, die keine gerichtliche Entscheidung sind, rechnet die Befriedigung ‚nach Erlassung‘ (§ 46) für alle Tage wie ‚nach Entstehung‘ (§ 40 Abs 1). Bei einem Urteil vom 1. 6. 2026 nach Schluss der Verhandlung am 15. 5. und Zahlung am 20. 5. ist die Einstellung nach § 40 zu bewilligen, das Vollstreckungsorgan darf aber nicht innehalten.
 
 **Annahmen:**
@@ -94,7 +95,7 @@ Das Modul `Zahlungsvereinbarung45a` bildet §§ 45a und 46 in Definitionen und S
 
 ## Mutationstest
 
-Nachtrag mit EO Paket 26 (`-j 1 --def wirkung45a --def fortsetzungNachBehoerde45a --def einstellungNachBehoerde45a`): 18 Mutanten, 16 gültig, 15 getötet, 1 überlebt, 2 ungültig. Der Überlebende vertauscht nur die beiden Glieder von `Wertung.und` und ist gleichwertig.
+Nachtrag mit EO Paket 26 (`-j 1 --def wirkung45a --def fortsetzungNachBehoerde45a --def einstellungNachBehoerde45a`): 18 Mutanten, 16 gültig, 15 getötet, 1 überlebt, 2 ungültig. Der Überlebende vertauscht nur die beiden Glieder von `Wertung.und` und ist gleichwertig. Nachlauf nach dem Review, seit die beiden letzten Definitionen den Tatbestand des Satz 1 lesen: 15 Mutanten, 14 gültig, 13 getötet, 1 überlebt (derselbe), 1 ungültig.
 
 Nachlauf nach dem Review (voller Lauf, `tools/mutiere.py` mit `-j 2`): 63 Mutanten, 49 gültig, 43 getötet, 6 überlebt, 14 ungültig. Die sechs Überlebenden sind die unten als gleichwertig begründeten; die im ersten Lauf überlebenden und danach durch neue Teilsätze getöteten Mutanten sind getötet.
 
@@ -242,25 +243,27 @@ def aufschiebungDurchBehoerde45a (s : Sicht5b) (art : Exekutionsart45a) (antragD
     (ergangen : KalenderTag) (behoerde gebietskoerperschaft : Bool) (e : Entscheidung45a) : Ausgang :=
   aufschiebung45a s art antragDesGlaeubigers zustimmungDesGlaeubigers (wirkung45a ergangen behoerde gebietskoerperschaft e)
 
-/-- **§ 45a Abs 2 Satz 2:** Kann das Exekutionsverfahren am Tag `tag` fortgesetzt werden? ‚nach Ablauf der Zahlungsfrist‘ (Ende am Tag `zahlungsfristEnde`; ob es sich an einem freien Tag verschiebt, sagt der Text nicht: offener Rahmen zwischen keiner Verschiebung und § 33 Abs 2 AVG, `Bewilligung7.rahmen7`) ‚oder nach Eintritt eines Terminverlustes‘ (Tag `terminverlust`, `none`: keiner; am Tag selbst `offen`): `besteht`. Vorher sagt Satz 2 nichts (kein ‚erst‘), ebenso zu einer bis zum 31. Juli 2017 ergangenen Entscheidung (§ 499 Abs 1). Die drei Monate des Abs 1 Satz 2 gelten nicht (Annahme: sie knüpfen an das Einlangen eines Aufschiebungsantrags an, den es hier nicht gibt).
+/-- **§ 45a Abs 2 Satz 2:** Kann das Exekutionsverfahren am Tag `tag` fortgesetzt werden? ‚nach Ablauf der Zahlungsfrist‘ (Ende am Tag `zahlungsfristEnde`; ob es sich an einem freien Tag verschiebt, sagt der Text nicht: offener Rahmen zwischen keiner Verschiebung und § 33 Abs 2 AVG, `Bewilligung7.rahmen7`) ‚oder nach Eintritt eines Terminverlustes‘ (Tag `terminverlust`, `none`: keiner; am Tag selbst `offen`): `besteht`. Vorher sagt Satz 2 nichts (kein ‚erst‘), ebenso, wenn die Entscheidung nicht unter Satz 1 fällt oder bis zum 31. Juli 2017 ergangen ist (`wirkung45a`). Die drei Monate des Abs 1 Satz 2 gelten nicht (Annahme: sie knüpfen an das Einlangen eines Aufschiebungsantrags an, den es hier nicht gibt).
     * @key p45a/abs2/satz2 -/
-def fortsetzungNachBehoerde45a (k : Fristkalender) (ergangen zahlungsfristEnde : KalenderTag) (terminverlust : Option KalenderTag)
+def fortsetzungNachBehoerde45a (k : Fristkalender) (ergangen : KalenderTag) (behoerde gebietskoerperschaft : Bool) (e : Entscheidung45a)
+    (zahlungsfristEnde : KalenderTag) (terminverlust : Option KalenderTag)
     (tag : KalenderTag) : Ausgang :=
   let abgelaufen := Wertung.nicht ((Bewilligung7.rahmen7 .keine .avg33 k zahlungsfristEnde.val.toTag).rechtzeitig tag.val.toTag)
   let verlust : Wertung := match terminverlust with
     | none => .nein
     | some t => nachTag35 t tag
-  folgeWenn (Wertung.und (Einstellung39.stundung499 ergangen) (Wertung.oder abgelaufen verlust))
+  folgeWenn (Wertung.und (wirkung45a ergangen behoerde gebietskoerperschaft e) (Wertung.oder abgelaufen verlust))
 
-/-- **§ 45a Abs 2 Satz 3:** Ist die Exekution am Tag `tag` einzustellen, weil die Fortsetzung nicht innerhalb von einem Jahr nach Ablauf der Zahlungsfrist beantragt wurde? Ein Jahr ab dem Ende der Zahlungsfrist (`Datum.plusJahre`, offener Rahmen wie Abs 1 Satz 3); ein Antrag vor dem Ablauf (etwa nach Terminverlust) ist rechtzeitig. Einzustellen (`besteht`), wenn die Frist abgelaufen ist und kein rechtzeitiger Antrag vorliegt; sonst ‚nicht geregelt‘, auch bei einer bis zum 31. Juli 2017 ergangenen Entscheidung (§ 499 Abs 1).
+/-- **§ 45a Abs 2 Satz 3:** Ist die Exekution am Tag `tag` einzustellen, weil die Fortsetzung nicht innerhalb von einem Jahr nach Ablauf der Zahlungsfrist beantragt wurde? Ein Jahr ab dem Ende der Zahlungsfrist (`Datum.plusJahre`, offener Rahmen wie Abs 1 Satz 3); ein Antrag vor dem Ablauf (etwa nach Terminverlust) ist rechtzeitig. Einzustellen (`besteht`), wenn die Frist abgelaufen ist und kein rechtzeitiger Antrag vorliegt; sonst ‚nicht geregelt‘, auch wenn die Entscheidung nicht unter Satz 1 fällt oder bis zum 31. Juli 2017 ergangen ist (`wirkung45a`).
     * @key p45a/abs2/satz3 -/
-def einstellungNachBehoerde45a (k : Fristkalender) (ergangen zahlungsfristEnde : KalenderTag) (antrag : Option KalenderTag)
+def einstellungNachBehoerde45a (k : Fristkalender) (ergangen : KalenderTag) (behoerde gebietskoerperschaft : Bool) (e : Entscheidung45a)
+    (zahlungsfristEnde : KalenderTag) (antrag : Option KalenderTag)
     (tag : KalenderTag) : Ausgang :=
   let ende := Bewilligung7.rahmen7 .keine .zpo126 k (Datum.plusJahre zahlungsfristEnde.val 1).toTag
   let rechtzeitig : Wertung := match antrag with
     | none => .nein
     | some a => ende.rechtzeitig a.val.toTag
-  folgeWenn (Wertung.und (Einstellung39.stundung499 ergangen)
+  folgeWenn (Wertung.und (wirkung45a ergangen behoerde gebietskoerperschaft e)
     (Wertung.und (Wertung.nicht rechtzeitig) (Wertung.nicht (ende.rechtzeitig tag.val.toTag))))
 
 /-! ## Nachweis der Befriedigung (§ 46) -/
@@ -375,29 +378,36 @@ theorem behoerde45a_beispiele :
 theorem behoerde45a_uebergang :
     aufschiebungDurchBehoerde45a .wortlaut .geldforderung true .nein (kt 2017 7 31) true true .teilbetraege = .nichtGeregelt ∧
     aufschiebungDurchBehoerde45a .wortlaut .geldforderung true .nein (kt 2017 8 1) true true .teilbetraege = .besteht ∧
-    fortsetzungNachBehoerde45a kalender2026 (kt 2017 7 31) (kt 2018 1 31) none (kt 2026 7 1) = .nichtGeregelt ∧
-    fortsetzungNachBehoerde45a kalender2026 (kt 2017 8 1) (kt 2018 1 31) none (kt 2026 7 1) = .besteht ∧
-    einstellungNachBehoerde45a kalender2026 (kt 2017 7 31) (kt 2018 1 31) none (kt 2026 7 1) = .nichtGeregelt ∧
-    einstellungNachBehoerde45a kalender2026 (kt 2017 8 1) (kt 2018 1 31) none (kt 2026 7 1) = .besteht := by decide
+    fortsetzungNachBehoerde45a kalender2026 (kt 2017 7 31) true true .fristverlaengerung (kt 2018 1 31) none (kt 2026 7 1) = .nichtGeregelt ∧
+    fortsetzungNachBehoerde45a kalender2026 (kt 2017 8 1) true true .fristverlaengerung (kt 2018 1 31) none (kt 2026 7 1) = .besteht ∧
+    einstellungNachBehoerde45a kalender2026 (kt 2017 7 31) true true .fristverlaengerung (kt 2018 1 31) none (kt 2026 7 1) = .nichtGeregelt ∧
+    einstellungNachBehoerde45a kalender2026 (kt 2017 8 1) true true .fristverlaengerung (kt 2018 1 31) none (kt 2026 7 1) = .besteht := by decide
+
+/-- **§ 45a Abs 2 Satz 2 und 3 nur für Entscheidungen nach Satz 1:** Keine Behörde, keine Forderung einer Gebietskörperschaft oder ein anderer Inhalt: Für Fortsetzung und Einstellung sagt Abs 2 nichts, wo sie bei einer Entscheidung nach Satz 1 bestehen. -/
+theorem behoerde45a_tatbestand :
+    ∀ x ∈ [(true, true, Entscheidung45a.teilbetraege, Ausgang.besteht), (false, true, .teilbetraege, .nichtGeregelt),
+        (true, false, .teilbetraege, .nichtGeregelt), (true, true, .andere, .nichtGeregelt)],
+      fortsetzungNachBehoerde45a kalender2026 (kt 2025 7 1) x.1 x.2.1 x.2.2.1 (kt 2025 7 31) none (kt 2026 10 1) = x.2.2.2 ∧
+      einstellungNachBehoerde45a kalender2026 (kt 2025 7 1) x.1 x.2.1 x.2.2.1 (kt 2025 7 31) none (kt 2026 10 1) = x.2.2.2 := by decide
 
 /-- **§ 45a Abs 2 Satz 2, 24. Dezember:** Zahlungsfrist bis Donnerstag, 24. 12. 2026: am 24. 12. ‚nicht geregelt‘, vom 25. bis 28. 12. `offen` (Rahmen bis § 33 Abs 2 AVG), am 29. 12. `besteht`. Terminverlust am 1. 12.: am 1. 12. `offen`, am 2. 12. `besteht`. -/
 theorem fortsetzungNachBehoerde45a_beispiele :
-    fortsetzungNachBehoerde45a kalender2026 (kt 2026 7 1) (kt 2026 12 24) none (kt 2026 12 24) = .nichtGeregelt ∧
-    fortsetzungNachBehoerde45a kalender2026 (kt 2026 7 1) (kt 2026 12 24) none (kt 2026 12 25) = .offen ∧
-    fortsetzungNachBehoerde45a kalender2026 (kt 2026 7 1) (kt 2026 12 24) none (kt 2026 12 28) = .offen ∧
-    fortsetzungNachBehoerde45a kalender2026 (kt 2026 7 1) (kt 2026 12 24) none (kt 2026 12 29) = .besteht ∧
-    fortsetzungNachBehoerde45a kalender2026 (kt 2026 7 1) (kt 2026 12 24) (some (kt 2026 12 1)) (kt 2026 12 1) = .offen ∧
-    fortsetzungNachBehoerde45a kalender2026 (kt 2026 7 1) (kt 2026 12 24) (some (kt 2026 12 1)) (kt 2026 12 2) = .besteht ∧
-    fortsetzungNachBehoerde45a kalender2026 (kt 2026 7 1) (kt 2026 12 24) (some (kt 2026 12 1)) (kt 2026 11 30) = .nichtGeregelt := by decide
+    fortsetzungNachBehoerde45a kalender2026 (kt 2026 7 1) true true .fristverlaengerung (kt 2026 12 24) none (kt 2026 12 24) = .nichtGeregelt ∧
+    fortsetzungNachBehoerde45a kalender2026 (kt 2026 7 1) true true .fristverlaengerung (kt 2026 12 24) none (kt 2026 12 25) = .offen ∧
+    fortsetzungNachBehoerde45a kalender2026 (kt 2026 7 1) true true .fristverlaengerung (kt 2026 12 24) none (kt 2026 12 28) = .offen ∧
+    fortsetzungNachBehoerde45a kalender2026 (kt 2026 7 1) true true .fristverlaengerung (kt 2026 12 24) none (kt 2026 12 29) = .besteht ∧
+    fortsetzungNachBehoerde45a kalender2026 (kt 2026 7 1) true true .fristverlaengerung (kt 2026 12 24) (some (kt 2026 12 1)) (kt 2026 12 1) = .offen ∧
+    fortsetzungNachBehoerde45a kalender2026 (kt 2026 7 1) true true .fristverlaengerung (kt 2026 12 24) (some (kt 2026 12 1)) (kt 2026 12 2) = .besteht ∧
+    fortsetzungNachBehoerde45a kalender2026 (kt 2026 7 1) true true .fristverlaengerung (kt 2026 12 24) (some (kt 2026 12 1)) (kt 2026 11 30) = .nichtGeregelt := by decide
 
 /-- **§ 45a Abs 2 Satz 3, Feiertag:** Zahlungsfrist bis 8. 12. 2025; das Jahr endet am 8. 12. 2026 (Feiertag, Rahmen bis 9. 12.). Ohne Antrag: am 8. 12. ‚nicht geregelt‘, am 9. 12. `offen`, am 10. 12. `besteht`. Antrag am 1. 12. 2026 oder schon nach Terminverlust am 1. 11. 2025: keine Einstellung. -/
 theorem einstellungNachBehoerde45a_feiertag :
-    einstellungNachBehoerde45a kalender2026 (kt 2025 7 1) (kt 2025 12 8) none (kt 2026 12 8) = .nichtGeregelt ∧
-    einstellungNachBehoerde45a kalender2026 (kt 2025 7 1) (kt 2025 12 8) none (kt 2026 12 9) = .offen ∧
-    einstellungNachBehoerde45a kalender2026 (kt 2025 7 1) (kt 2025 12 8) none (kt 2026 12 10) = .besteht ∧
-    einstellungNachBehoerde45a kalender2026 (kt 2025 7 1) (kt 2025 12 8) (some (kt 2026 12 1)) (kt 2026 12 10) = .nichtGeregelt ∧
-    einstellungNachBehoerde45a kalender2026 (kt 2025 7 1) (kt 2025 12 8) (some (kt 2025 11 1)) (kt 2026 12 10) = .nichtGeregelt ∧
-    einstellungNachBehoerde45a kalender2026 (kt 2025 7 1) (kt 2025 12 8) (some (kt 2026 12 10)) (kt 2026 12 11) = .besteht := by decide
+    einstellungNachBehoerde45a kalender2026 (kt 2025 7 1) true true .fristverlaengerung (kt 2025 12 8) none (kt 2026 12 8) = .nichtGeregelt ∧
+    einstellungNachBehoerde45a kalender2026 (kt 2025 7 1) true true .fristverlaengerung (kt 2025 12 8) none (kt 2026 12 9) = .offen ∧
+    einstellungNachBehoerde45a kalender2026 (kt 2025 7 1) true true .fristverlaengerung (kt 2025 12 8) none (kt 2026 12 10) = .besteht ∧
+    einstellungNachBehoerde45a kalender2026 (kt 2025 7 1) true true .fristverlaengerung (kt 2025 12 8) (some (kt 2026 12 1)) (kt 2026 12 10) = .nichtGeregelt ∧
+    einstellungNachBehoerde45a kalender2026 (kt 2025 7 1) true true .fristverlaengerung (kt 2025 12 8) (some (kt 2025 11 1)) (kt 2026 12 10) = .nichtGeregelt ∧
+    einstellungNachBehoerde45a kalender2026 (kt 2025 7 1) true true .fristverlaengerung (kt 2025 12 8) (some (kt 2026 12 10)) (kt 2026 12 11) = .besteht := by decide
 
 /-- **§ 46 (je Sicht):** Titel erlassen am 1. 6. 2026. Befriedigung am 2. 6. nachgewiesen: ‚nicht geregelt‘ (das Innehalten ist nicht ausgeschlossen); nicht nachgewiesen oder Zahlung am 31. 5.: `ausgeschlossen`; am 1. 6.: `offen`. Einverständnis mit dem Innehalten: Wortlaut `offen`, Rechtsprechung `ausgeschlossen`. Grund nach einem anderen Gesetz: Wortlaut `ausgeschlossen`, Rechtsprechung ‚nicht geregelt‘, beide `offen`. -/
 theorem innehalten46_sichten :

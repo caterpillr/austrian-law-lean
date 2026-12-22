@@ -83,14 +83,16 @@ Abgefragt am 22. Dezember 2026, Justiz, mit der Norm in der Form ‚EO-Nov 2000 
 **Annahmen:**
 
 * Das Ergebnis `ja` heißt nur, dass diese Übergangsregel die genannte Fassung zur Anwendung bringt. Ob eine spätere Fassung sie abgelöst hat, ist nicht gerechnet (Beispiel in `Uebergang484`). `nein` heißt nur, dass die geänderte Fassung nicht anzuwenden ist; was früher galt, ist nicht gerechnet.
-* Eingabe sind die Tatsachen des einzelnen Anwendungsfalls mit ihrem Tag. Fehlt das Ereignis, an das die Regel anknüpft, ist das Ergebnis `offen`.
+* Eingabe sind die Tatsachen des einzelnen Anwendungsfalls mit ihrem Tag. Ist keines der Ereignisse genannt, an die die Regel anknüpft, ist das Ergebnis `offen`; ist eines genannt, gelten die übrigen als nicht nach dem Stichtag eingetreten.
+* Dasselbe gilt für das Inkrafttreten: `true` heißt, dass die Geltung an diesem Tag schon begonnen hat. Spätere Änderungen oder Aufhebungen sind nicht geprüft.
 * Art. 10 § 2 (BGBl. I Nr. 113/2003) und Art. 18 § 4 (BGBl. I Nr. 75/2009) nennen den Tag des Inkrafttretens nicht. Verwendet ist der Tag, den das RIS zum Dokument angibt: 1. Jänner 2005 und 1. Jänner 2010.
 * Das Außerstreit-Begleitgesetz wurde am 12. Dezember 2003 kundgemacht (BGBl. I Nr. 112/2003, nach dem RIS).
-* Der Tag, an dem die in Art. III Abs 9 genannte Verordnung (EG) in Kraft getreten ist, ist Eingabe; er ist nicht nachgeschlagen.
+* Der Tag, an dem die in Art. III Abs 9 genannte Verordnung (EG) in Kraft getreten ist, ist Eingabe. Das RIS merkt zum Dokument an: ‚Zu Abs. 9: Die Verordnung tritt mit 1.2.2002 in Kraft.‘ Der Tag ist an der Verordnung selbst nicht nachgeprüft; `inKraft82_beispiele` zeigt nur den Rechenweg.
+* Zu Art. III Abs 12 merkt das RIS an: ‚§ 292l wurde durch BGBl. I Nr. 59/2000 nicht geändert.‘ Gerechnet ist die Regel nach ihrem Text; was die Anmerkung für den Einzelfall bedeutet, ist nicht untersucht.
 
 ## Mutationstest
 
-`tools/mutiere.py` mit `-j 1` (22. Dezember 2026): 181 Mutanten, 175 gültig, 175 getötet, 0 überlebt, 6 ungültig. Dazu sieben Handmutanten, auch für die Definitionen ohne gültigen Werkzeug-Mutanten (`anwendbar2000`, `geldstrafe3`), alle getötet.
+`tools/mutiere.py` mit `-j 1` (22. Dezember 2026): 181 Mutanten, 175 gültig, 175 getötet, 0 überlebt, 6 ungültig. Dazu sieben Handmutanten, auch für die Definitionen ohne gültigen Werkzeug-Mutanten (`anwendbar2000`, `geldstrafe3`), alle getötet. Nachlauf nach dem Review (`massnahme31`, `verordnung31`): 17 Mutanten, 15 gültig, 15 getötet, 0 überlebt, 2 ungültig.
 
 ## Nicht modelliert
 
@@ -124,7 +126,7 @@ open AustrianLawLean.EO.Uebergang1991 (anwendbar1991 vorab verordnungVorab)
 
 /-! ## Regeln mit Stichtag -/
 
-/-- Die Übergangsregeln, je mit den Bestimmungen der EO, für die sie gelten (Zählung der jeweiligen Novelle). -/
+/-- Die Übergangsregeln, je mit den Bestimmungen der EO, für die sie gelten (Zählung der jeweiligen Novelle). Nur `famrecht2009` betrifft keine Bestimmung der EO. -/
 inductive Regel2000 where
   /-- Art. III Abs 1 Satz 2 (BGBl. I Nr. 59/2000): EO-Novelle 2000, allgemein.
     * @key art3@NOR40009628/abs1/satz2 -/
@@ -186,7 +188,7 @@ inductive Regel2000 where
   /-- Art. 16 Abs 9: § 253b.
     * @key art16/abs9/satz1 -/
   | budget2009abs9
-  /-- Art. 18 § 4 (BGBl. I Nr. 75/2009): Ehepakte. Der Text sagt nur ‚vor dem Inkrafttreten‘; in Kraft seit 1. Jänner 2010 nach den Angaben des RIS zum Dokument.
+  /-- Art. 18 § 4 (BGBl. I Nr. 75/2009): Ehepakte. Das betrifft keine Bestimmung der EO; das RIS führt nur den ganzen Artikel bei ihr. Der Text sagt nur ‚vor dem Inkrafttreten‘; in Kraft seit 1. Jänner 2010 nach den Angaben des RIS zum Dokument.
     * @key art18p4/t1 -/
   | famrecht2009
   deriving DecidableEq, Repr
@@ -250,7 +252,7 @@ def ersterTag2000 : Inkraft2000 → Datum
   | .euro2001 => ⟨2002, 1, 1⟩
   | .budget2009 => ⟨2009, 7, 1⟩
 
-/-- Ist die Änderung an diesem Tag schon in Kraft?
+/-- Ist die Änderung an diesem Tag schon in Kraft getreten? Ob sie an diesem Tag noch gilt, ist nicht gerechnet.
     * Keine eigene Stelle; Baustein. -/
 def inKraft2000 (i : Inkraft2000) (tag : KalenderTag) : Bool := !Datum.lt tag.val (ersterTag2000 i)
 
@@ -341,11 +343,11 @@ def ersterTag71 : Gegenstand71 → Datum
   | .kurator => ⟨2003, 1, 1⟩
   | .p272abs5 => ⟨2003, 1, 1⟩
 
-/-- Gilt die Fassung der EO-Novelle 2000 an diesem Tag (`ersterTag71`)?
+/-- Ist die Fassung der EO-Novelle 2000 an diesem Tag schon in Kraft getreten (`ersterTag71`)? Ob sie an diesem Tag noch gilt, ist nicht gerechnet.
     * Keine eigene Stelle; Baustein. -/
 def inKraft71 (g : Gegenstand71) (tag : KalenderTag) : Bool := !Datum.lt tag.val (ersterTag71 g)
 
-/-- **Art. III Abs 9:** Gilt § 82 in der Fassung der EO-Novelle 2000 an diesem Tag? Ab demselben Tag wie die Verordnung (EG) über die gerichtliche Zuständigkeit und die Anerkennung und Vollstreckung von Entscheidungen in Zivil- und Handelssachen; solange diese nicht in Kraft getreten ist, nicht.
+/-- **Art. III Abs 9:** Ist § 82 in der Fassung der EO-Novelle 2000 an diesem Tag schon in Kraft getreten? Ab demselben Tag wie die Verordnung (EG) über die gerichtliche Zuständigkeit und die Anerkennung und Vollstreckung von Entscheidungen in Zivil- und Handelssachen; solange diese nicht in Kraft getreten ist, nicht. Ob die Fassung an diesem Tag noch gilt, ist nicht gerechnet.
     * @key art3@NOR40009628/abs9 -/
 def inKraft82 (verordnungInKraft : Option KalenderTag) (tag : KalenderTag) : Bool :=
   verordnungInKraft.any fun v => !Datum.lt tag.val v.val
@@ -357,11 +359,11 @@ def inKraft82 (verordnungInKraft : Option KalenderTag) (tag : KalenderTag) : Boo
 def wohnrecht10 (eingelangt : KalenderTag) (beendet : Option KalenderTag) : Option Wertung :=
   anhaengig502 ⟨2005, 1, 1⟩ eingelangt beendet
 
-/-- **Art. XXXI Satz 1:** Darf eine organisatorische oder personelle Maßnahme an diesem Tag schon getroffen werden? Ab dem 13. Dezember 2003, dem Tag nach der Kundmachung.
+/-- **Art. XXXI Satz 1:** Darf eine organisatorische oder personelle Maßnahme an diesem Tag schon getroffen werden? Ab dem 13. Dezember 2003, dem Tag nach der Kundmachung; für die Zeit davor sagt Art. XXXI nichts.
     * @key art31/t1/satz1 -/
 def massnahme31 (tag : KalenderTag) : Ausgang := vorab (kt 2003 12 12) tag
 
-/-- **Art. XXXI:** Darf eine Verordnung an diesem Tag erlassen werden und an jenem wirksam werden? Erlassen ab dem 13. Dezember 2003, wirksam frühestens am 1. Jänner 2005.
+/-- **Art. XXXI:** Darf eine Verordnung an diesem Tag erlassen werden und an jenem wirksam werden? Erlassen ab dem 13. Dezember 2003, davor ‚nicht geregelt‘; wirksam ‚frühestens‘ am 1. Jänner 2005, vorher `ausgeschlossen`.
     * @key art31/t1/satz1
     * @key art31/t1/satz2 -/
 def verordnung31 (erlass wirksam : KalenderTag) : Ausgang :=
@@ -450,10 +452,10 @@ theorem wohnrecht10_grenzen :
     wohnrecht10 (kt 2004 3 8) (some (kt 2004 12 31)) = some .nein ∧ wohnrecht10 (kt 2004 3 8) (some (kt 2005 1 1)) = some .offen ∧
     wohnrecht10 (kt 2004 3 8) (some (kt 2005 1 2)) = some .ja ∧ wohnrecht10 (kt 2004 3 8) none = some .ja := by decide +kernel
 
-/-- **Art. XXXI (Grenzen):** Am 12. Dezember 2003 noch nichts, ab dem 13. Dezember Maßnahmen und Verordnungen; diese nicht vor dem 1. Jänner 2005 wirksam. -/
+/-- **Art. XXXI (Grenzen):** Am 12. Dezember 2003 ‚nicht geregelt‘, ab dem 13. Dezember Maßnahmen und Verordnungen; diese nicht vor dem 1. Jänner 2005 wirksam. -/
 theorem vorab31_grenzen :
-    massnahme31 (kt 2003 12 12) = .ausgeschlossen ∧ massnahme31 (kt 2003 12 13) = .besteht ∧
-    verordnung31 (kt 2003 12 12) (kt 2005 1 1) = .ausgeschlossen ∧ verordnung31 (kt 2003 12 13) (kt 2005 1 1) = .besteht ∧
+    massnahme31 (kt 2003 12 12) = .nichtGeregelt ∧ massnahme31 (kt 2003 12 13) = .besteht ∧
+    verordnung31 (kt 2003 12 12) (kt 2005 1 1) = .nichtGeregelt ∧ verordnung31 (kt 2003 12 13) (kt 2005 1 1) = .besteht ∧
     verordnung31 (kt 2003 12 13) (kt 2004 12 31) = .ausgeschlossen := by decide +kernel
 
 /-- **§ 66 (Art. 96 Z 5, Art. 16 Abs 8, dazu Art. XXXII Z 8 von 1997):** Verfahren von 2001, Entscheidung erster Instanz 2005: Die Änderungen von 1997 und 2001 gelten, die von 2009 nicht. -/

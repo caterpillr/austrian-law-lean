@@ -94,7 +94,7 @@ Abgefragt am 22. Dezember 2026, Justiz: §§ 497 bis 501, 503 und 504 (je 0 Tref
 
 **Annahmen:**
 
-* Eingabe sind die Tatsachen des einzelnen Anwendungsfalls mit ihrem Tag. Fehlt das Ereignis, an das die Regel anknüpft, ist das Ergebnis `offen`. Bei ‚oder‘ genügt ein Ereignis nach dem Stichtag.
+* Eingabe sind die Tatsachen des einzelnen Anwendungsfalls mit ihrem Tag. Ist keines der Ereignisse genannt, an die die Regel anknüpft, ist das Ergebnis `offen`; ist eines genannt, gelten die übrigen als nicht nach dem Stichtag eingetreten. Bei ‚oder‘ genügt ein Ereignis nach dem Stichtag.
 * § 503 betrifft nur die zeitliche Grenze; ob ein Auftrag zu erteilen ist, rechnet `Gewaltschutzverfahren382f`.
 * § 107a Abs 2 (§ 500 Satz 2) gilt seit 23. Mai 2019, weil das Bundesgesetz am 22. Mai 2019 kundgemacht wurde.
 * Das Ergebnis `ja` heißt nur, dass diese Übergangsregel die genannte Fassung zur Anwendung bringt. Ob eine spätere Fassung sie abgelöst hat, ist nicht gerechnet (Beispiel in `Uebergang484`).

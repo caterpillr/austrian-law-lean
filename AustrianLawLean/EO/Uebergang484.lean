@@ -100,7 +100,7 @@ Abgefragt am 22. Dezember 2026, Justiz: §§ 484 bis 496 (je 0 Treffer). Die Bes
 
 **Annahmen:**
 
-* Eingabe sind die Tatsachen des einzelnen Anwendungsfalls mit ihrem Tag. Fehlt das Ereignis, an das die Regel anknüpft, ist das Ergebnis `offen`.
+* Eingabe sind die Tatsachen des einzelnen Anwendungsfalls mit ihrem Tag. Ist keines der Ereignisse genannt, an die die Regel anknüpft, ist das Ergebnis `offen`; ist eines genannt, gelten die übrigen als nicht nach dem Stichtag eingetreten.
 * Nennt eine Regel mehrere Ereignisse mit ‚oder‘, genügt eines nach dem Stichtag.
 * ‚in diesem Zeitpunkt anhängige‘ Verfahren (§ 490 Abs 2) sind die am 1. März 2008 anhängigen (Abs 1).
 * Das Ergebnis `ja` heißt nur, dass diese Übergangsregel die genannte Fassung zur Anwendung bringt. Ob eine spätere Fassung sie abgelöst hat, ist nicht gerechnet: Für einen Antrag auf einstweilige Verfügung aus dem Jahr 2026 liefert § 489 Abs 2 `ja`, obwohl §§ 493 und 501 dieselben Bestimmungen zum Teil später neu gefasst haben.
@@ -248,6 +248,8 @@ inductive Ereignis484 where
   | drittschuldnerauftrag
   /-- Der Ehepakt wird geschlossen. -/
   | ehepakt
+  /-- Die Drittschuldnererklärung wird abgegeben. Wann sie bei Gericht einlangt, ist `drittschuldnererklaerung`. -/
+  | drittschuldnererklaerungAbgegeben
   deriving DecidableEq, Repr
 
 /-- Eine Übergangsregel: Sie knüpft an eines der Ereignisse an; bis zum genannten Tag gilt noch die alte Fassung. -/
