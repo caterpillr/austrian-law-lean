@@ -807,11 +807,13 @@ theorem einstellung282_beispiele :
     befriedigung282 .auktionshalle [50000] 5000 0 55000 true false false true = some .besteht ∧
     befriedigung282 .auktionshalle [] 5000 0 55000 true false false true = none := by decide
 
-/-- **§ 282 Abs 1 mit § 148 Z 2 (Sperre, Sichten und Feiertag):** Antrag auf Einstellung am 8. Juni 2026: das halbe Jahr endet am 8. Dezember (Feiertag). Neuer Antrag auf dieselben Gegenstände am 1. 12.: gesperrt. Neuer Antrag am 9. 12., Beschluss am 15. 12.: nach der Rechtsprechung (Beschluss) frei, nach dem Wortlaut `offen` (zusammen `offen`). Andere Gegenstände: nach der Rechtsprechung frei, nach dem Wortlaut je Lesart (`offen`). Vor der Pfändung eingestellt: nach der Rechtsprechung frei. -/
+/-- **§ 282 Abs 1 mit § 148 Z 2 (Sperre, Sichten und Feiertag):** Antrag auf Einstellung am 8. Juni 2026: das halbe Jahr endet am 8. Dezember (Feiertag) und rückt nicht. Neuer Antrag auf dieselben Gegenstände am 1. 12.: gesperrt. Neuer Antrag am 8. 12., Beschluss am 9. 12.: nach der Rechtsprechung (Beschluss) frei, nach dem Wortlaut (Antrag) gesperrt, zusammen `offen`. Neuer Antrag am 9. 12.: nach beiden frei. Andere Gegenstände: nach der Rechtsprechung frei, nach dem Wortlaut je Lesart (`offen`). Vor der Pfändung eingestellt: nach der Rechtsprechung frei. -/
 theorem sperre282_sichten :
     sperre282 kalender2026 (kt 2026 6 8) (kt 2026 12 1) (kt 2026 12 1) true true false = some .ausgeschlossen ∧
-    sperreNach282 .rechtsprechung kalender2026 (kt 2026 6 8) (kt 2026 12 9) (kt 2026 12 15) true true false = some .nichtGeregelt ∧
-    sperreNach282 .wortlaut kalender2026 (kt 2026 6 8) (kt 2026 12 9) (kt 2026 12 15) true true false = some .offen ∧
+    sperreNach282 .rechtsprechung kalender2026 (kt 2026 6 8) (kt 2026 12 8) (kt 2026 12 9) true true false = some .nichtGeregelt ∧
+    sperreNach282 .wortlaut kalender2026 (kt 2026 6 8) (kt 2026 12 8) (kt 2026 12 9) true true false = some .ausgeschlossen ∧
+    sperre282 kalender2026 (kt 2026 6 8) (kt 2026 12 8) (kt 2026 12 9) true true false = some .offen ∧
+    sperre282 kalender2026 (kt 2026 6 8) (kt 2026 12 9) (kt 2026 12 9) true true false = some .nichtGeregelt ∧
     sperreNach282 .rechtsprechung kalender2026 (kt 2026 6 8) (kt 2026 12 1) (kt 2026 12 1) true false false = some .nichtGeregelt ∧
     sperreNach282 .wortlaut kalender2026 (kt 2026 6 8) (kt 2026 12 1) (kt 2026 12 1) true false false = some .offen ∧
     sperre282 kalender2026 (kt 2026 6 8) (kt 2026 12 1) (kt 2026 12 1) true false false = some .offen ∧

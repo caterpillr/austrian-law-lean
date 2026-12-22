@@ -62,7 +62,7 @@ Keine: zu §§ 276 bis 277a verzeichnet das RIS keine Rechtsprechung.
 
 * **‚durch einen Versteigerer, das Vollstreckungsorgan oder durch den Leiter der Auktionshalle‘ (§ 276 Abs 1):** Wer von den dreien im Internet versteigert, regelt Abs 1 nicht; über Justiz-Auktion.at ist nach § 274 Abs 2 Schlussteil Satz 1 kein Versteigerer zu bestellen (`versteigerer276_justiz`).
 * **‚anzunehmen‘ (§ 277 Abs 2):** Der Vergleich der Beträge ist Rechnung, die Annahme Wertung; reicht der erwartete Erlös rechnerisch nicht, ist nichts anzunehmen (`vorerst277_grenze`).
-* **‚sieben Tage nicht unter- und vier Wochen nicht überschreiten‘ (§ 277 Abs 3 Z 4):** Gezählt wird vom Beginn der Versteigerung im Internet (Annahme); der Beginntag zählt nicht. Ob sich das Ende der vier Wochen an einem freien Tag verschiebt, lässt der Text offen (offener Rahmen, `bietfrist277_feiertag`).
+* **‚sieben Tage nicht unter- und vier Wochen nicht überschreiten‘ (§ 277 Abs 3 Z 4):** Gezählt wird vom Beginn der Versteigerung im Internet (Annahme); der Beginntag zählt nicht. Ob das Ende der vier Wochen an einem freien Tag rückt, sagt der Text nicht. Die vier Wochen sind eine Höchstdauer, die bei der Festlegung einzuplanen ist; das Modell rechnet einen bloßen Zeitablauf ohne Verschiebung (`bietfrist277_feiertag`; Lesart, Gegenlesart § 126 Abs 2 ZPO, siehe `Fristart78`).
 * **‚um ein Viertel übersteigt‘ (§ 277a Satz 1):** genau oder mindestens fünf Viertel des Schätzwerts, wie in § 271 (`Verwertung269.Lesart271`).
 * **‚Solange kein Gebot abgegeben wurde‘ (§ 277a Satz 1):** kein ‚nur‘; nach dem ersten Gebot sagt Satz 1 nichts (‚nicht geregelt‘), wie `Verwertung269.sofortkauf271` nach Beginn der Versteigerung.
 
@@ -74,7 +74,7 @@ Das Modul `Durchfuehrung276` bildet §§ 276, 277 und 277a EO in Definitionen un
 * **§ 276 Abs 3 mit § 179 (`vadium276_beispiele`):** Bei Fahrnissen braucht kein Bieter ein Vadium (keine Pflicht, ‚ausgeschlossen‘), bei Liegenschaften jeder nicht befreite Bieter.
 * **§ 276 Abs 2 mit § 277 Abs 3 (`angaben276_in_277`):** Für alle Angaben: was beim Ausbieten nach § 276 Abs 2 anzugeben ist, ist auch im Internet nach § 277 Abs 3 anzugeben.
 * **§ 277 Abs 2 (`vorerst277_grenze`):** Erlös gleich Forderungen, Nebengebühren und Kosten: es kommt auf die Annahme an; ein Cent weniger: alle Gegenstände dürfen versteigert werden.
-* **§ 277 Abs 3 Z 4 (`bietfrist277_feiertag`):** Beginn Samstag, 28. 11. 2026: sechs Tage sind zu kurz, sieben genügen; das Ende der vier Wochen fällt auf Samstag, 26. 12. (Stefanitag): bis 26. 12. ‚ja‘, 27. und 28. 12. ‚offen‘, ab 29. 12. ‚nein‘.
+* **§ 277 Abs 3 Z 4 (`bietfrist277_feiertag`):** Beginn Samstag, 28. 11. 2026: sechs Tage sind zu kurz, sieben genügen; das Ende der vier Wochen fällt auf Samstag, 26. 12. (Stefanitag): bis 26. 12. ‚ja‘, ab 27. 12. ‚nein‘.
 * **§ 277a mit § 271 (`sofortkauf277a_wie_271`):** Für alle Schätzwerte und Preise rechnet der Sofortkauf im Internet vor dem ersten Gebot und ohne Ausschluss wie § 271 vor Beginn der Versteigerung für eine Sache ohne Liebhaberwert.
 
 **Annahmen:**
@@ -251,12 +251,12 @@ def anwendung279_277 (o : Ort274) : Ausgang :=
   | .internet _ => .ausgeschlossen
   | _ => .nichtGeregelt
 
-/-- **§ 277 Abs 3 Z 4 Satz 2:** Ist die Frist bis zum Tag ende, vom Beginn der Versteigerung im Internet an gerechnet, zulässig? Mindestens sieben Tage (der Beginntag zählt nicht) und nicht mehr als vier Wochen; das Ende der vier Wochen an einem freien Tag liegt zwischen keiner Verschiebung und § 126 Abs 2 ZPO (über `Saeumnis55a.fristEnde56`): bis zum frühesten Ende `ja`, nach dem spätesten `nein`, dazwischen `offen`. Ein Ende vor dem Beginn ist unmöglich (`none`).
+/-- **§ 277 Abs 3 Z 4 Satz 2:** Ist die Frist bis zum Tag ende, vom Beginn der Versteigerung im Internet an gerechnet, zulässig? Mindestens sieben Tage (der Beginntag zählt nicht) und nicht mehr als vier Wochen; die vier Wochen sind eine Höchstdauer, die an einem freien Tag nicht rückt (`Fristart78.Art78.zeitablauf`, über `Saeumnis55a.fristEnde56`): bis zum Ende `ja`, danach `nein`. Ein Ende vor dem Beginn ist unmöglich (`none`).
     * @key p277/abs3/z4/satz2 -/
 def bietfrist277 (k : Fristkalender) (beginn ende : KalenderTag) : Option Wertung :=
   if ende.val.toTag < beginn.val.toTag then none
   else some ((Wertung.ofBool (decide (beginn.val.toTag + 7 ≤ ende.val.toTag))).und
-    ((Saeumnis55a.fristEnde56 .ungeklaert k beginn 28).rechtzeitig ende.val.toTag))
+    ((Saeumnis55a.fristEnde56 .zeitablauf k beginn 28).rechtzeitig ende.val.toTag))
 
 /-- Was der Bekanntmachung anzuschließen ist (§ 277 Abs 4). -/
 inductive Beilage277 where
@@ -384,13 +384,13 @@ theorem vorerst277_grenze :
     vorerst277 .auktionshalle false 100000 [60000, 30000] 5000 5000 .ja = .nichtGeregelt ∧
     anwendung279_277 (.internet .andere) = .ausgeschlossen ∧ anwendung279_277 .auktionshalle = .nichtGeregelt := by decide
 
-/-- **§ 277 Abs 3 Z 4 (Feiertag):** Beginn am Samstag, 28. November 2026: Ende am 4. 12. zu früh, am 5. 12. genügt es; die vier Wochen enden am Samstag, 26. Dezember (Stefanitag): bis 26. 12. `ja`, am 27. und 28. 12. `offen`, ab 29. 12. `nein`. Ende am Tag des Beginns: `nein`; ein Ende vor dem Beginn: `none`. -/
+/-- **§ 277 Abs 3 Z 4 (Feiertag):** Beginn am Samstag, 28. November 2026: Ende am 4. 12. zu früh, am 5. 12. genügt es; die vier Wochen enden am Samstag, 26. Dezember (Stefanitag): bis 26. 12. `ja`, ab 27. 12. `nein`. Ende am Tag des Beginns: `nein`; ein Ende vor dem Beginn: `none`. -/
 theorem bietfrist277_feiertag :
     bietfrist277 kalender2026 (kt 2026 11 28) (kt 2026 12 4) = some .nein ∧
     bietfrist277 kalender2026 (kt 2026 11 28) (kt 2026 12 5) = some .ja ∧
     bietfrist277 kalender2026 (kt 2026 11 28) (kt 2026 12 26) = some .ja ∧
-    bietfrist277 kalender2026 (kt 2026 11 28) (kt 2026 12 27) = some .offen ∧
-    bietfrist277 kalender2026 (kt 2026 11 28) (kt 2026 12 28) = some .offen ∧
+    bietfrist277 kalender2026 (kt 2026 11 28) (kt 2026 12 27) = some .nein ∧
+    bietfrist277 kalender2026 (kt 2026 11 28) (kt 2026 12 28) = some .nein ∧
     bietfrist277 kalender2026 (kt 2026 11 28) (kt 2026 12 29) = some .nein ∧
     bietfrist277 kalender2026 (kt 2026 11 28) (kt 2026 11 28) = some .nein ∧
     bietfrist277 kalender2026 (kt 2026 11 28) (kt 2026 11 27) = none := by decide

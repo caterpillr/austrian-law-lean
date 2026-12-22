@@ -3,11 +3,12 @@ import AustrianLawLean.ZPO.UebergangRegel
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.EO.Zustaendigkeit5b
 import AustrianLawLean.EO.Bewilligung7
+import AustrianLawLean.EO.Fristart78
 
 /-!
 # Beginn des Vollzugs, Befugnisse des Exekutionsgerichts, Ruhen und Fortsetzung (§§ 16, 17, 18 EO)
 
-Das Modul erfasst den Vollzug einer bewilligten Exekution von Amts wegen, soweit die EO nichts anderes bestimmt (§ 16 Abs 1), die Organe des Vollzugs, von denen Vollstreckungsorgane und Verwalter im Auftrag und unter Leitung des Gerichts handeln (Abs 2), den Beginn des Vollzugs mit dem Auftrag zur ersten Exekutionshandlung oder, wenn ein anderes Gericht vollzieht, mit dem Einlangen des Ersuchens (Abs 3); die Zuständigkeit des Exekutionsgerichts für die Streitigkeiten während und aus Anlass des Verfahrens und für die Durchsetzung von Mitwirkungspflichten (§ 17); die Fortsetzung einer Exekution ohne angeführte Vermögensobjekte von Amts wegen, das Ruhen, die Fortsetzung auf Antrag nach sechs Monaten oder bei glaubhaft gemachtem Vermögen und die Fortsetzung zugunsten aller betreibenden Gläubiger nur bei schon begründetem Pfandrecht (§ 18). Das Ersuchen um den Vollzug rechnet `Zustaendigkeit5b.ersuchen6a`, die offene Verschiebung des Fristendes `Bewilligung7.rahmen7` und `Bewilligung7.fristAbgelaufen7`.
+Das Modul erfasst den Vollzug einer bewilligten Exekution von Amts wegen, soweit die EO nichts anderes bestimmt (§ 16 Abs 1), die Organe des Vollzugs, von denen Vollstreckungsorgane und Verwalter im Auftrag und unter Leitung des Gerichts handeln (Abs 2), den Beginn des Vollzugs mit dem Auftrag zur ersten Exekutionshandlung oder, wenn ein anderes Gericht vollzieht, mit dem Einlangen des Ersuchens (Abs 3); die Zuständigkeit des Exekutionsgerichts für die Streitigkeiten während und aus Anlass des Verfahrens und für die Durchsetzung von Mitwirkungspflichten (§ 17); die Fortsetzung einer Exekution ohne angeführte Vermögensobjekte von Amts wegen, das Ruhen, die Fortsetzung auf Antrag nach sechs Monaten oder bei glaubhaft gemachtem Vermögen und die Fortsetzung zugunsten aller betreibenden Gläubiger nur bei schon begründetem Pfandrecht (§ 18). Das Ersuchen um den Vollzug rechnet `Zustaendigkeit5b.ersuchen6a`, das Ende der Wartezeit `Fristart78.ende78` und `Bewilligung7.fristAbgelaufen7`.
 
 Fassung: RIS, geltende Fassung vom 20. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 16 (`NOR40233530`), § 17 (`NOR40233531`), § 18 (`NOR40233532`).
 
@@ -70,7 +71,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 16 (18 Treffer), § 17 (27 
 
 * **Vor Ablauf der sechs Monate ohne Glaubhaftmachung (§ 18 Abs 3):** Satz 1 ordnet die Fortsetzung ‚nach Ablauf von sechs Monaten‘ an, Satz 2 vor Ablauf, wenn Vermögen glaubhaft gemacht ist. Ob die Fortsetzung vorher ohne Glaubhaftmachung ausgeschlossen ist (Wartefrist, Satz 2 als einzige Ausnahme) oder ob der Text dazu nur schweigt, sagt er nicht ausdrücklich (kein ‚erst‘ oder ‚nur‘). Beide Lesarten sind Eingabe (`LesartFrist18`); zusammen `offen` (`fortsetzung18`, `lesartenFrist18_abweichung`).
 * **Wofür das Ruhen gilt (§ 18 Abs 2):** ‚Das Exekutionsverfahren ruht‘ steht nach Abs 1 (Exekution ohne angeführte Vermögensobjekte). Ob Abs 2 nur diese Exekution meint oder jede Exekution zur Hereinbringung einer Geldforderung, sagt der Text nicht (`LesartBezug18`, `ruht18`).
-* **Ende der sechs Monate an einem freien Tag (§ 18 Abs 3):** ‚nach Ablauf‘ ist eine Wartefrist; ob ein Ende an einem Samstag, Sonntag oder Feiertag nach § 126 Abs 2 ZPO (über § 78 EO) verschoben wird, sagt der Text nicht: offener Rahmen zwischen keiner Verschiebung und § 126 ZPO (`ruhensfristEnde18`).
+* **Ende der sechs Monate an einem freien Tag (§ 18 Abs 3):** Ob ein Ende an einem Samstag, Sonntag oder Feiertag rückt, sagt der Text nicht. Bis zum Ende der sechs Monate muss niemand handeln, der Antrag kommt danach; das Modell rechnet einen bloßen Zeitablauf ohne Verschiebung (`ruhensfristEnde18`; Lesart, Gegenlesart § 126 Abs 2 ZPO, siehe `Fristart78`).
 * **Ende der Fortsetzung von Amts wegen (§ 18 Abs 1):** ‚so lange … bis‘ begrenzt die Pflicht; dass danach eine Fortsetzung ausgeschlossen wäre, sagt der Text nicht (‚nicht geregelt‘, `vonAmtsWegen18`).
 * **Ruhen und Fortsetzung von Amts wegen (§ 18 Abs 1 und 3):** Abs 1 sagt nicht, dass ein ruhendes Verfahren nicht von Amts wegen fortzusetzen ist; Abs 3 ordnet die Fortsetzung ‚auf Antrag‘ an. Ein Ausschluss der Fortsetzung von Amts wegen wäre ein Umkehrschluss aus Abs 3; das Modell gibt für das ruhende Verfahren nach Abs 1 ‚nicht geregelt‘ (`vonAmtsWegen18`) und rechnet die Fortsetzung auf Antrag nach Abs 3 (`fortsetzung18`).
 * **Organe des Vollzugs (§ 16 Abs 2):** Der Relativsatz ‚welche dabei im Auftrage und unter Leitung des Gerichtes handeln‘ bezieht sich im Modell auf Vollstreckungsorgane und Verwalter; für das Gericht, das unmittelbar vollzieht, sagt er nichts (`imAuftragDesGerichts16`).
@@ -82,7 +83,7 @@ Das Modul `Vollzug16` bildet §§ 16 bis 18 EO in Definitionen und Sätzen ab; a
 * **Abgleich mit `EO.Zustaendigkeit5b` (`beginn16_gericht_6a`, `beginn16_beispiele`):** Für alle Gerichte und Tage beginnt der Vollzug beim Bewilligungsgericht selbst mit dem Auftrag zur ersten Exekutionshandlung, bei einem anderen Gericht (Ersuchen nach § 6a Abs 1) mit dem Einlangen des Ersuchens. Am Tag des Beginns ist der Vollzug begonnen, am Tag davor nicht.
 * **Vorrang der anderen Bestimmung (`vonAmtsWegen16_andere`):** Bestimmt die EO anderes (etwa einen Vollzugsantrag), regelt § 16 Abs 1 den Vollzug für alle Ergebnisse der Bewilligung nicht.
 * **Fortsetzung von Amts wegen (`vonAmtsWegen18_beispiele`):** Forderung 1 000 Euro: bei 999,99 Euro eingebracht von Amts wegen fortzusetzen, bei 1 000 Euro nicht mehr; ruht das Verfahren, sagt Abs 1 nichts.
-* **Sechs Monate mit Feiertag (`fortsetzung18_feiertag`, `fortsetzung18_samstag`):** Ruhen seit Montag, 8. 6. 2026: Die sechs Monate enden rechnerisch am Feiertag 8. 12. 2026, mit Verschiebung nach § 126 ZPO am 9. 12. Fortsetzung auf Antrag am 8. 12. nach der Lesart der Wartefrist ausgeschlossen, am 9. 12. `offen`, am 10. 12. fortzusetzen. Ruhen seit 5. 6.: Ende am Samstag, 5. 12., spätestens am Montag, 7. 12.; am 8. 12. fortzusetzen.
+* **Sechs Monate mit Feiertag (`fortsetzung18_feiertag`, `fortsetzung18_samstag`):** Ruhen seit Montag, 8. 6. 2026: Die sechs Monate enden am Feiertag 8. 12. 2026. Fortsetzung auf Antrag am 8. 12. nach der Lesart der Wartefrist ausgeschlossen, ab 9. 12. fortzusetzen. Ruhen seit 5. 6.: Ende am Samstag, 5. 12.; ab Sonntag, 6. 12., fortzusetzen.
 * **Glaubhaftmachung (`fortsetzung18_glaubhaft`):** Mit glaubhaft gemachtem Vermögen ist schon am ersten Tag des Ruhens fortzusetzen; eine Entscheidung vor dem Ruhen ist unmögliche Eingabe (`none`).
 * **Fortsetzung zugunsten aller (`zugunstenAller18_beispiele`):** Ohne schon begründetes Pfandrecht `ausgeschlossen`, mit Pfandrecht wie die Fortsetzung nach Abs 3.
 
@@ -256,10 +257,10 @@ def vonAmtsWegen18 (vermoegensobjekteAngefuehrt : Bool) (forderung eingebracht :
 
 /-! ## Fortsetzung auf Antrag (§ 18 Abs 3 und 4) -/
 
-/-- **§ 18 Abs 3 (Ende der sechs Monate, offener Rahmen):** Sechs Monate ab dem Beginn des Ruhens (`Datum.plusMonate`); ein Ende an einem freien Tag liegt zwischen keiner Verschiebung und § 126 Abs 2 ZPO (`Bewilligung7.rahmen7`).
+/-- **§ 18 Abs 3 (Ende der sechs Monate):** Sechs Monate ab dem Beginn des Ruhens (`Datum.plusMonate`); eine Wartezeit, die an einem freien Tag nicht rückt (`Fristart78.Art78.zeitablauf`).
     * @key p18/abs3/satz1 -/
 def ruhensfristEnde18 (k : Fristkalender) (ruhenSeit : KalenderTag) : Ende :=
-  Bewilligung7.rahmen7 .keine .zpo126 k (Datum.plusMonate ruhenSeit.val 6).toTag
+  Fristart78.ende78 .zeitablauf k (Datum.plusMonate ruhenSeit.val 6).toTag
 
 /-- Lesart der Zeit vor Ablauf der sechs Monate ohne Glaubhaftmachung (§ 18 Abs 3; keine Voreinstellung). -/
 inductive LesartFrist18 where
@@ -402,22 +403,22 @@ theorem vonAmtsWegen18_beispiele :
     vonAmtsWegen18 true 100000 0 false .nichtGeregelt = some .nichtGeregelt ∧
     vonAmtsWegen18 false 0 0 false .nichtGeregelt = none := by decide
 
-/-- **§ 18 Abs 3, Fristende auf einem Feiertag:** Ruhen seit Montag, 8. 6. 2026; die sechs Monate enden rechnerisch am Feiertag 8. 12. 2026, nach § 126 ZPO am 9. 12. Ohne Glaubhaftmachung: am 8. 12. nach der Wartefrist ausgeschlossen, nach dem Schweigen ‚nicht geregelt‘ (beide zusammen `offen`); am 9. 12. `offen`; am 10. 12. fortzusetzen. -/
+/-- **§ 18 Abs 3, Fristende auf einem Feiertag:** Ruhen seit Montag, 8. 6. 2026; die sechs Monate enden am Feiertag 8. 12. 2026 und rücken nicht. Ohne Glaubhaftmachung: am 8. 12. nach der Wartefrist ausgeschlossen, nach dem Schweigen ‚nicht geregelt‘ (beide zusammen `offen`); am 9. und 10. 12. fortzusetzen. -/
 theorem fortsetzung18_feiertag :
-    ruhensfristEnde18 (argKalender .offen) (kt 2026 6 8) = .offen (tagNr 2026 12 8) (tagNr 2026 12 9) ∧
+    ruhensfristEnde18 (argKalender .offen) (kt 2026 6 8) = .am (tagNr 2026 12 8) ∧
     fortsetzungNach18 .wartefrist (argKalender .offen) .besteht .nein .nein (kt 2026 6 8) (kt 2026 12 8) = some .ausgeschlossen ∧
     fortsetzungNach18 .schweigen (argKalender .offen) .besteht .nein .nein (kt 2026 6 8) (kt 2026 12 8) = some .nichtGeregelt ∧
     fortsetzung18 (argKalender .offen) .besteht .nein .nein (kt 2026 6 8) (kt 2026 12 8) = some .offen ∧
-    fortsetzungNach18 .wartefrist (argKalender .offen) .besteht .nein .nein (kt 2026 6 8) (kt 2026 12 9) = some .offen ∧
+    fortsetzung18 (argKalender .offen) .besteht .nein .nein (kt 2026 6 8) (kt 2026 12 9) = some .besteht ∧
     fortsetzung18 (argKalender .offen) .besteht .nein .nein (kt 2026 6 8) (kt 2026 12 10) = some .besteht := by
   decide +kernel
 
-/-- **§ 18 Abs 3, Samstag:** Ruhen seit Freitag, 5. 6. 2026; Ende rechnerisch am Samstag, 5. 12. 2026, nach § 126 ZPO am Montag, 7. 12.: am 5. 12. nach der Wartefrist ausgeschlossen, am 6. und 7. 12. `offen`, am 8. 12. fortzusetzen. -/
+/-- **§ 18 Abs 3, Samstag:** Ruhen seit Freitag, 5. 6. 2026; Ende am Samstag, 5. 12. 2026: am 5. 12. nach der Wartefrist ausgeschlossen, am Sonntag, 6. 12., und danach fortzusetzen. -/
 theorem fortsetzung18_samstag :
-    ruhensfristEnde18 (argKalender .offen) (kt 2026 6 5) = .offen (tagNr 2026 12 5) (tagNr 2026 12 7) ∧
+    ruhensfristEnde18 (argKalender .offen) (kt 2026 6 5) = .am (tagNr 2026 12 5) ∧
     fortsetzungNach18 .wartefrist (argKalender .offen) .besteht .nein .nein (kt 2026 6 5) (kt 2026 12 5) = some .ausgeschlossen ∧
-    fortsetzungNach18 .wartefrist (argKalender .offen) .besteht .nein .nein (kt 2026 6 5) (kt 2026 12 6) = some .offen ∧
-    fortsetzungNach18 .wartefrist (argKalender .offen) .besteht .nein .nein (kt 2026 6 5) (kt 2026 12 7) = some .offen ∧
+    fortsetzungNach18 .wartefrist (argKalender .offen) .besteht .nein .nein (kt 2026 6 5) (kt 2026 12 6) = some .besteht ∧
+    fortsetzungNach18 .wartefrist (argKalender .offen) .besteht .nein .nein (kt 2026 6 5) (kt 2026 12 7) = some .besteht ∧
     fortsetzungNach18 .wartefrist (argKalender .offen) .besteht .nein .nein (kt 2026 6 5) (kt 2026 12 8) = some .besteht := by
   decide +kernel
 

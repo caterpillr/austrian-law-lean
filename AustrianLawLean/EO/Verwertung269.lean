@@ -96,7 +96,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 269 (4 Tr
 * **Z 1 und Z 2 zugleich (§ 272 Abs 1):** Ist ein Versteigerer bestellt und wird in der Auktionshalle versteigert, sagt der Text nicht, wer den Termin bestimmt: für beide offen (`bestimmt272_beispiele`).
 * **‚die Kenntnisnahme ist zu bestätigen‘ (§ 272 Abs 2 Satz 2):** Voraussetzung der Ausnahme oder eigene Pflicht: Lesart `Lesart272` (`verstaendigung272_lesarten`).
 * **‚den Zeitpunkt des Beginns der Versteigerung‘ (§ 272a Abs 4 Satz 2):** Nur der gemeinsame Beginn nach Satz 1 oder jeder Beginn: Lesart `Lesart272a` (`mitteilung272a_lesarten`).
-* **‚Zwischen … muss eine Frist von mindestens … liegen‘ (§ 273 Abs 1 Satz 1):** Ob die Versteigerung am letzten Tag der Frist stattfinden darf: Zählung `Zaehlung273` (`termin273_feiertag`, `termin273_bekanntmachung`).
+* **‚Zwischen … muss eine Frist von mindestens … liegen‘ (§ 273 Abs 1 Satz 1):** Ob die Versteigerung am letzten Tag der Frist stattfinden darf: Zählung `Zaehlung273` (`termin273_feiertag`, `termin273_bekanntmachung`). Der Mindestabstand ist keine Frist für eine Handlung; ein Ende an einem freien Tag rückt nicht (`eingehaltenNach273`; Lesart, Gegenlesart § 126 Abs 2 ZPO, siehe `Fristart78`).
 * **‚Versteigerung am Vollzugsort‘ (§ 272a Abs 2 Z 1):** gleich gelesen wie der Ort, an dem sich die Gegenstände befinden (§ 274 Abs 1 Z 4; Annahme, `Versteigerungsort274.Ort274.ortDerGegenstaende`).
 
 ## Befunde
@@ -105,7 +105,7 @@ Das Modul `Verwertung269` bildet §§ 269 bis 273 EO in Definitionen und Sätzen
 
 * **§ 269 (`eigentum269_wie_versteigerung`):** Für alle Lesarten, Eigentumslagen und Erwerbsvorgänge erwirbt der Käufer aus freier Hand genau dann Eigentum, wenn er es in der Versteigerung erwürbe.
 * **§ 269 mit OGH RS0003686 (`eigentum269_ohne_uebergabe`):** Für alle Lesarten: beim Verkauf aus freier Hand ohne Übergabe kein Eigentum (Rechtssatz zu einer früheren Fassung, im Modell der Modus nach § 380 ABGB).
-* **Fristende auf einem Feiertag (`versteigerungAntrag270_feiertag`, `termin273_feiertag`):** Vier Wochen ab 10. 11. 2026 und drei Wochen ab 17. 11. 2026 enden am Feiertag 8. 12. oder am 9. 12.; am 9. 12. offen, am 10. 12. abgelaufen.
+* **Fristende auf einem Feiertag (`versteigerungAntrag270_feiertag`, `termin273_feiertag`):** Die vier Wochen des § 270 ab 10. 11. 2026 enden am Feiertag 8. 12. oder am 9. 12.; am 9. 12. offen, am 10. 12. abgelaufen. Die drei Wochen des § 273 ab 17. 11. 2026 enden am 8. 12. und rücken nicht; ab 9. 12. darf versteigert werden.
 * **§ 271 (`preis271_grenzen`):** Schätzwert 100 Cent: 125 Cent in beiden Lesarten, 124 in keiner, 126 nur in der Lesart ‚mindestens‘.
 * **§ 272 Abs 2 mit § 253 Abs 4 (`verstaendigung272_mit_253`):** Für Verpflichteten und Gläubiger: wer bei der Pfändung anwesend war und Termin und Ort bestätigt erfahren hat, ist weder vom Vollzug noch vom Termin zu verständigen.
 * **§ 272a mit § 71 (`ediktsdatei272a_wie_71`):** Für alle Orte ohne Ausnahme nach Abs 5 rechnet die Bekanntmachung wie § 71 Abs 1.
@@ -116,7 +116,7 @@ Das Modul `Verwertung269` bildet §§ 269 bis 273 EO in Definitionen und Sätzen
 * Kodierung: Pflicht oder Rechtsfolge = `besteht`; ‚kann‘ = Befugnis (`besteht`); ‚muss … liegen‘ = notwendige Bedingung (fehlt sie, `ausgeschlossen`); ‚sind ausgeschlossen‘, ‚ist nicht anzuwenden‘ = `ausgeschlossen`; ‚kann unterbleiben‘ (§ 272 Abs 2, § 272a Abs 5) = `ausgeschlossen` im Sinn von: keine Pflicht, kein Verbot; Schweigen des Textes = ‚nicht geregelt‘.
 * Beträge in Cent. Beginn der Versteigerung, Verkauf, Erlag, Antrag, Ersuchen, Bestellung des Versteigerers und Verwalters, Betrauung, Bekanntgabe, Bestätigung, gemeinsamer Beginn, Abkürzung, Anzeige und wahrgenommene Mängel sind Tatsachen; Liebhaberwert, Unterliegen dem Verkauf, Mitteilungsblätter, großer Interessentenkreis, unverhältnismäßige Kosten, Erforderlichkeit, Wirksamkeit des Verkaufs, Zuständigkeit, zentrale Bedeutung der Kundmachung und ordnungsgemäße Durchführung sind Wertungen.
 * Der exekutive Verkauf ist im Sinn von `ABGB.Eigentum.Erwerb` der Titel (OGH RS0003681: kein Kaufvertrag, sondern ein Akt öffentlichen Rechts), die Übergabe der Modus (OGH RS0003686).
-* Tage als `KalenderTag`; vier Wochen als 28 Tage, drei Wochen als 21 Tage über `Saeumnis55a.fristEnde56` (Ereignistag zählt nicht, offener Rahmen an freien Tagen).
+* Tage als `KalenderTag`; vier Wochen als 28 Tage, drei Wochen als 21 Tage über `Saeumnis55a.fristEnde56` (Ereignistag zählt nicht); an freien Tagen ist das Ende der vier Wochen des § 270 Abs 2 offen, der Mindestabstand des § 273 Abs 1 rückt nicht.
 * Unmögliche Eingaben ergeben `none`: ein Schätzwert von null Cent (`preisNach271`, `sofortkauf271`), ein Tag vor dem Beginn der vier Wochen (`versteigerungAntrag270`), eine Versteigerung vor der Pfändung (`terminNach273`).
 
 ## Mutationstest
@@ -479,10 +479,10 @@ inductive Zaehlung273 where
   | volleFrist
   deriving DecidableEq, Repr
 
-/-- **§ 273 Abs 1 Satz 1 (eine Frist, je Zählung):** Liegt zwischen dem Ereignis und der Versteigerung eine Frist von mindestens so vielen Tagen? Ende der Frist über `Saeumnis55a.fristEnde56` (Ereignistag zählt nicht; Ende an einem freien Tag im offenen Rahmen); abgelaufen nach `Bewilligung7.fristAbgelaufen7` am Tag der Versteigerung (`Zaehlung273.volleFrist`) oder am Tag danach (`Zaehlung273.abstand`).
+/-- **§ 273 Abs 1 Satz 1 (eine Frist, je Zählung):** Liegt zwischen dem Ereignis und der Versteigerung eine Frist von mindestens so vielen Tagen? Ende der Frist über `Saeumnis55a.fristEnde56` (Ereignistag zählt nicht; ein Mindestabstand rückt an einem freien Tag nicht, `Fristart78.Art78.zeitablauf`); abgelaufen nach `Bewilligung7.fristAbgelaufen7` am Tag der Versteigerung (`Zaehlung273.volleFrist`) oder am Tag danach (`Zaehlung273.abstand`).
     * @key p273/abs1/satz1 -/
 def eingehaltenNach273 (z : Zaehlung273) (k : Fristkalender) (ereignis versteigerung : KalenderTag) (tage : Nat) : Wertung :=
-  let e := Saeumnis55a.fristEnde56 .ungeklaert k ereignis tage
+  let e := Saeumnis55a.fristEnde56 .zeitablauf k ereignis tage
   match z with
   | .abstand => Bewilligung7.fristAbgelaufen7 e (versteigerung.val.toTag + 1)
   | .volleFrist => Bewilligung7.fristAbgelaufen7 e versteigerung.val.toTag
@@ -705,13 +705,14 @@ theorem mitteilung272a_lesarten :
     mitteilung272a .ortDerGegenstaende true = .nichtGeregelt ∧ sammelbeginn272a .anderer = .nichtGeregelt := by
   decide
 
-/-- **§ 273 Abs 1, Fristende auf einem Feiertag:** Pfändung Dienstag, 17. 11. 2026, Bekanntmachung Freitag, 20. 11.: die drei Wochen enden am Feiertag 8. 12. oder am 9. 12., die 14 Tage am 4. 12. Versteigerung am 8. 12. nach der vollen Frist ausgeschlossen, nach dem Abstand `offen`, zusammen `offen`; am 9. 12. `offen`; am 10. 12. eingehalten. Am Tag der Pfändung ausgeschlossen, davor unmöglich. -/
+/-- **§ 273 Abs 1, Fristende auf einem Feiertag:** Pfändung Dienstag, 17. 11. 2026, Bekanntmachung Freitag, 20. 11.: die drei Wochen enden am Feiertag 8. 12. und rücken nicht, die 14 Tage am 4. 12. Versteigerung am 8. 12. nach der vollen Frist ausgeschlossen, nach dem Abstand eingehalten, zusammen `offen`; am 7. 12. in beiden Zählungen ausgeschlossen; am 9. und 10. 12. eingehalten. Am Tag der Pfändung ausgeschlossen, davor unmöglich. -/
 theorem termin273_feiertag :
     terminNach273 .volleFrist .nurWertverlust (argKalender .offen) (kt 2026 11 17) (kt 2026 11 20) (kt 2026 12 8) false .nein .nein .nein .nein = some .ausgeschlossen ∧
-    terminNach273 .abstand .nurWertverlust (argKalender .offen) (kt 2026 11 17) (kt 2026 11 20) (kt 2026 12 8) false .nein .nein .nein .nein = some .offen ∧
+    terminNach273 .abstand .nurWertverlust (argKalender .offen) (kt 2026 11 17) (kt 2026 11 20) (kt 2026 12 8) false .nein .nein .nein .nein = some .nichtGeregelt ∧
+    termin273 (argKalender .offen) (kt 2026 11 17) (kt 2026 11 20) (kt 2026 12 7) false .nein .nein .nein .nein = some .ausgeschlossen ∧
     termin273 (argKalender .offen) (kt 2026 11 17) (kt 2026 11 20) (kt 2026 12 8) false .nein .nein .nein .nein = some .offen ∧
     terminNach273 .abstand .nurWertverlust (argKalender .offen) (kt 2026 11 17) (kt 2026 11 20) (kt 2026 12 9) false .nein .nein .nein .nein = some .nichtGeregelt ∧
-    termin273 (argKalender .offen) (kt 2026 11 17) (kt 2026 11 20) (kt 2026 12 9) false .nein .nein .nein .nein = some .offen ∧
+    termin273 (argKalender .offen) (kt 2026 11 17) (kt 2026 11 20) (kt 2026 12 9) false .nein .nein .nein .nein = some .nichtGeregelt ∧
     termin273 (argKalender .offen) (kt 2026 11 17) (kt 2026 11 20) (kt 2026 12 10) false .nein .nein .nein .nein = some .nichtGeregelt ∧
     termin273 (argKalender .offen) (kt 2026 11 17) (kt 2026 11 17) (kt 2026 11 17) false .nein .nein .nein .nein = some .ausgeschlossen ∧
     termin273 (argKalender .offen) (kt 2026 11 17) (kt 2026 11 20) (kt 2026 11 16) false .nein .nein .nein .nein = none := by

@@ -118,7 +118,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text, unter der geltenden Nummer: §
 
 **Rechtsprechung:** OGH RS0003004, 3Ob27/62, 3Ob285/97a, 1997-10-15 (zum Verkaufsverfahren nach dem früheren § 200 Z 3): »Bei Fortsetzung des Verkaufsverfahrens muß die Sechsmonatsfrist im Zeitpunkt der Beschlußfassung abgelaufen sein (daß der Antrag früher gestellt wurde, schadet nicht).« Der Rechtssatz betrifft das Verkaufsverfahren; für die Liegenschaft ist er eine Analogie.
 
-**Modell:** `sperreNach148` nimmt nach dem Wortlaut den Tag des neuen Antrags, nach der Rechtsprechung den Tag der Beschlussfassung; `sperre148_feiertag` zeigt den Unterschied (Antrag am 1. 12., Beschluss am 10. 12. 2026: `offen`).
+**Modell:** `sperreNach148` nimmt nach dem Wortlaut den Tag des neuen Antrags, nach der Rechtsprechung den Tag der Beschlussfassung; `sperre148_feiertag` zeigt den Unterschied (Antrag am 1. 12., Beschluss am 10. 12. 2026: beide Sichten zusammen `offen`).
 
 ### § 150 gilt sinngemäß bei mehreren Verpflichteten
 **Art:** Analogie
@@ -161,7 +161,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text, unter der geltenden Nummer: §
 * **‚nach § 208‘ (§ 149 Satz 3, Verweisfehler):** Der geltende § 208 (`NOR40233714`) regelt die Rückerstattung der Früchte durch den Ersteher und nennt keine Frist; die Befugnisse mit Frist stehen in § 152 (früher § 208, BGBl. I Nr. 86/2021). Lesart als Eingabe (`Verweis149`, `belehrung149_lesarten`).
 * **‚eine neue Versteigerung‘ (§ 148 Z 2):** Ob nur die Versteigerung derselben Liegenschaft gesperrt ist, sagt der Text nicht: Lesart als Eingabe (`Lesart148`, `sperre148_feiertag`).
 * **Die Klammer in § 150:** Ob sie bestimmt, dass Gründe aus den genannten Bestimmungen nicht gegen alle wirken, oder nur verweist: Lesart als Eingabe (`Lesart150`, `fortsetzung150_klammer`).
-* **Ende des halben Jahres (§ 148 Z 2):** Ob sich das Ende an einem Samstag, Sonntag oder Feiertag verschiebt, sagt der Text nicht: Rahmen zwischen keiner Verschiebung und § 126 Abs 2 ZPO (`sperrEnde148`).
+* **Ende des halben Jahres (§ 148 Z 2):** Ob sich das Ende an einem Samstag, Sonntag oder Feiertag verschiebt, sagt der Text nicht. Die Sperre ist eine Wartezeit für den Gläubiger, bis zu ihrem Ende muss niemand handeln; das Modell rechnet einen bloßen Zeitablauf ohne Verschiebung (`sperrEnde148`; Lesart, Gegenlesart § 126 Abs 2 ZPO, siehe `Fristart78`).
 * **Belehrung bei der Aufschiebung (§ 149 Satz 3):** Satz 3 steht neben der Verständigung von Einstellung und Aufschiebung; Befugnisse nach § 152 entstehen nur nach der Einstellung (**Folgerung**: bei der Aufschiebung ‚nicht geregelt‘).
 * **‚bücherliche Anmerkungen‘, ‚im Grundbuch‘, ‚im öffentlichen Buch‘ (§§ 149, 151, 152):** Beim Superädifikat wird die Versteigerung im Protokoll über die pfandweise Beschreibung angemerkt (§ 137 Abs 2); die §§ 149 Satz 3, 151 und 152 sagen dazu nichts (‚nicht geregelt‘). ‚Liegenschaft‘ in § 152 wird beim Anteil und Baurecht nicht eigens gelesen: Anmerkung im öffentlichen Buch genügt.
 * **Andere Personen (§ 149 Satz 1):** Wer ‚von den Vorfällen des Versteigerungsverfahrens jeweils durch Zustellung schriftlicher Beschlussausfertigungen zu benachrichtigen‘ ist, regeln andere Bestimmungen; außer dem Wiederkaufsberechtigten (§ 136) ist es eine Tatsache.
@@ -172,7 +172,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text, unter der geltenden Nummer: §
 Das Modul `Einstellung148` bildet §§ 148 bis 152 EO in Definitionen und Sätzen ab; alle Sätze sind vollständig bewiesen.
 
 * **§ 148 Z 2 und § 39 Abs 1 Z 6 (`abstehen148_wie_39`, `einstellung148z2_wie_39`, `einstellung148z2_nach_beginn`):** Für alle Sichten, Kalender und Tage wertet § 148 Z 2 das Abstehen und das Einverständnis mit dem Innehalten wie `Einstellung39.erklaerung39`, und vor dem Beginn ist nach § 148 Z 2 einzustellen wie auf Antrag nach § 39 Abs 1 Z 6. Nach dem Beginn sagt § 148 Z 2 nichts, und nach der Rechtsprechung ist auch die Einstellung nach § 39 ausgeschlossen (OGH RS0001493).
-* **Sperre (`sperre148_feiertag`, `sperre148_am_tag`):** Antrag auf Einstellung am 8. 6. 2026; das halbe Jahr endet am Feiertag 8. 12., offen bis 9. 12. Am Tag des Antrags auf Einstellung ist eine neue Versteigerung für alle Kalender und Tage ab 2000 ausgeschlossen.
+* **Sperre (`sperre148_feiertag`, `sperre148_am_tag`):** Antrag auf Einstellung am 8. 6. 2026; das halbe Jahr endet am Feiertag 8. 12.; ab 9. 12. nicht mehr gesperrt. Am Tag des Antrags auf Einstellung ist eine neue Versteigerung für alle Kalender und Tage ab 2000 ausgeschlossen.
 * **§ 148 Z 3, Grenze (`befriedigung148_grenze`):** Forderungen 1 000 und 500 Euro, Kosten 300 Euro, Sicherstellung 200 Euro: Erlag 2 000 Euro genügt, 1 999,99 Euro nicht.
 * **§ 149 und § 130 Abs 1 (`verstaendigung149_wie_130`):** Für alle Eingaben sind Verpflichteter, betreibender Gläubiger und Verwalter von der Einstellung der Versteigerung so zu verständigen wie von der Einstellung der Zwangsverwaltung nach `Einstellung128.einstellungsfolge130` (der Verwalter erst nach der Rechtskraft).
 * **§ 149 und § 136 (`verstaendigung149_beispiele`):** Den Wiederkaufsberechtigten rechnet `Versteigerung133.zustellung136`: bei der Liegenschaft zu verständigen, beim Anteil über § 238 `offen`.
@@ -186,7 +186,7 @@ Das Modul `Einstellung148` bildet §§ 148 bis 152 EO in Definitionen und Sätze
 * **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`); nach einem Beitritt kommt es auf den Antrag des führenden betreibenden Gläubigers an (§ 502 Abs 5). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Rechtsfolge = `besteht`; ‚können … den Antrag stellen‘ = Befugnis (`besteht`); ‚nur diejenigen … zu löschen‘ = die übrigen `ausgeschlossen`; ‚kann … nicht beantragt werden‘ und ‚kann … nicht Folge gegeben werden‘ = `ausgeschlossen`; ‚steht nicht entgegen‘ = Hindernis `ausgeschlossen`; Schweigen des Textes = ‚nicht geregelt‘.
 * Beträge in Cent. Einlösung, Kostenersatz, Wirkung des Grundes gegen alle sind Wertungen; Antrag, Angebot, Beginn der Versteigerung, Benachrichtigung anderer Personen, Bestellung des Verwalters, Rechtskraft, Veräußerung und Verbot mit Rang sind Tatsachen. Ränge als Zeitpunkte des Einlangens wie `GBG.Rangordnung`.
-* Tage als `KalenderTag`. Fristberechnung: Der Tag der Rechtskraft zählt nicht; halbes Jahr = sechs Monate nach `Grundlagen.Datum.plusMonate`; Verschiebung des halben Jahres offen zwischen keiner und § 126 Abs 2 ZPO. Die Frist der §§ 151 und 152 ist nach OGH RS0002985 eine Präklusivfrist, bei der das Einlangen zählt; das Modell rechnet ihr Ende als materielle Frist (`Fristart78.Art78.materiell`, Folgerung).
+* Tage als `KalenderTag`. Fristberechnung: Der Tag der Rechtskraft zählt nicht; halbes Jahr = sechs Monate nach `Grundlagen.Datum.plusMonate`; das halbe Jahr rückt an einem freien Tag nicht (`Fristart78.Art78.zeitablauf`). Die Frist der §§ 151 und 152 ist nach OGH RS0002985 eine Präklusivfrist, bei der das Einlangen zählt; das Modell rechnet ihr Ende als materielle Frist (`Fristart78.Art78.materiell`, Folgerung).
 * Unmögliche Eingaben ergeben `none`: kein Gläubiger oder eine Forderung null (`befriedigung148`), Beschluss vor dem neuen Antrag (`sperreNach148`), Antrag vor der Rechtskraft oder Postaufgabe nach dem Einlangen (`fristgerecht152`).
 
 ## Mutationstest
@@ -198,7 +198,7 @@ Werkzeug `tools/mutiere.py` mit `-j 1`, Verzeichnis `~/scratch/mut/eo/Einstellun
 * `sperre148` mit vertauschter Forderung und Liegenschaft unter der Lesart ‚dieselbe Liegenschaft‘ (zwei Mutanten): beide müssen gleich sein. Mit verneinter Liegenschaft unter der Lesart ‚jede Versteigerung‘ (zwei Mutanten): diese Lesart liest die Liegenschaft nicht.
 * `fortsetzung150` mit einer Lesart an Stelle der anderen (drei Mutanten): wie bei `sperre148`; die bestimmende und die verweisende Lesart weichen beim Gläubiger in beiden Sichten gleich ab, beim Verpflichteten nach dem Wortlaut nie.
 
-Für `rekurs152` erzeugt das Werkzeug keinen gültigen Mutanten; `rekurs152_feiertag` und der Hilfssatz `rahmen7_frueh_ge` (liest nur `Bewilligung7.rahmen7`) bricht kein Werkzeug-Mutant. Handmutanten (Kopien unter `~/scratch/eo/tmp-Einstellung148/`): `rekurs152` mit vertauschter Zustellung und Einbringung oder stets `besteht` (zwei Mutanten) bricht `rekurs152_feiertag`.
+Für `rekurs152` erzeugt das Werkzeug keinen gültigen Mutanten; `rekurs152_feiertag` bricht kein Werkzeug-Mutant. Handmutanten (Kopien unter `~/scratch/eo/tmp-Einstellung148/`): `rekurs152` mit vertauschter Zustellung und Einbringung oder stets `besteht` (zwei Mutanten) bricht `rekurs152_feiertag`.
 
 ## Nicht modelliert
 
@@ -286,12 +286,12 @@ inductive Lesart148 where
   | jedeVersteigerung
   deriving DecidableEq, Repr
 
-/-- **§ 148 Z 2 zweiter Halbsatz (Ende des halben Jahres, offener Rahmen):** Ein halbes Jahr seit dem Antrag auf Einstellung: sechs Monate (`Datum.plusMonate`, gleicher Monatstag, sonst Monatsende); ob sich das Ende an einem Samstag, Sonntag oder Feiertag verschiebt, sagt der Text nicht: Rahmen zwischen keiner Verschiebung und § 126 Abs 2 ZPO (`Bewilligung7.rahmen7`).
+/-- **§ 148 Z 2 zweiter Halbsatz (Ende des halben Jahres):** Ein halbes Jahr seit dem Antrag auf Einstellung: sechs Monate (`Datum.plusMonate`, gleicher Monatstag, sonst Monatsende); eine Sperre, die an einem freien Tag nicht rückt (`Fristart78.Art78.zeitablauf`).
     * @key p148/z2 -/
 def sperrEnde148 (k : Fristkalender) (einstellungsantrag : KalenderTag) : Ende :=
-  Bewilligung7.rahmen7 .keine .zpo126 k (Datum.plusMonate einstellungsantrag.val 6).toTag
+  Fristart78.ende78 .zeitablauf k (Datum.plusMonate einstellungsantrag.val 6).toTag
 
-/-- **§ 148 Z 2 zweiter Halbsatz (je Sicht und Lesart):** Ist die neue Versteigerung wegen der Sperre ausgeschlossen? ‚wegen der vollstreckbaren Forderung des betreibenden Gläubigers kann vor Ablauf eines halben Jahres seit dem Antrag auf Einstellung eine neue Versteigerung nicht beantragt werden‘: Wegen derselben Forderung (Tatsache; ein weiterer Teil derselben Forderung zählt mit, OGH RS0108641) und, nach `Lesart148`, auf dieselbe Liegenschaft (Tatsache): liegt der maßgebende Tag vor dem Ablauf (`sperrEnde148`), `ausgeschlossen`; danach ‚nicht geregelt‘; im offenen Rahmen `offen`. Maßgebend ist nach dem **Wortlaut** der Tag des neuen Antrags (‚nicht beantragt werden‘), nach der **Rechtsprechung** der Tag der Beschlussfassung (OGH RS0003004, zum Verkaufsverfahren, **Analogie**). Ein neuer Antrag vor dem Antrag auf Einstellung fällt nicht unter die Sperre (‚nicht geregelt‘). Eine Beschlussfassung vor dem neuen Antrag ist unmöglich: `none`.
+/-- **§ 148 Z 2 zweiter Halbsatz (je Sicht und Lesart):** Ist die neue Versteigerung wegen der Sperre ausgeschlossen? ‚wegen der vollstreckbaren Forderung des betreibenden Gläubigers kann vor Ablauf eines halben Jahres seit dem Antrag auf Einstellung eine neue Versteigerung nicht beantragt werden‘: Wegen derselben Forderung (Tatsache; ein weiterer Teil derselben Forderung zählt mit, OGH RS0108641) und, nach `Lesart148`, auf dieselbe Liegenschaft (Tatsache): liegt der maßgebende Tag vor dem Ablauf (`sperrEnde148`), `ausgeschlossen`; danach ‚nicht geregelt‘. Maßgebend ist nach dem **Wortlaut** der Tag des neuen Antrags (‚nicht beantragt werden‘), nach der **Rechtsprechung** der Tag der Beschlussfassung (OGH RS0003004, zum Verkaufsverfahren, **Analogie**). Ein neuer Antrag vor dem Antrag auf Einstellung fällt nicht unter die Sperre (‚nicht geregelt‘). Eine Beschlussfassung vor dem neuen Antrag ist unmöglich: `none`.
     * @key p148/z2 -/
 def sperreNach148 (s : Sicht5b) (l : Lesart148) (k : Fristkalender) (einstellungsantrag neuerAntrag beschluss : KalenderTag)
     (dieselbeForderung dieselbeLiegenschaft : Bool) : Option Ausgang :=
@@ -583,14 +583,6 @@ def rekurs152 (k : Fristkalender) (zustellung einbringung : KalenderTag) (a : An
 
 /-! ## Sätze zu § 148 -/
 
-/-- Hilfssatz: Das früheste Ende des offenen Rahmens (`Bewilligung7.rahmen7` zwischen keiner Verschiebung und § 126 Abs 2 ZPO) liegt nie vor dem rechnerischen Ende. -/
-theorem rahmen7_frueh_ge (k : Fristkalender) (t : Nat) : t ≤ (Bewilligung7.rahmen7 .keine .zpo126 k t).frueh := by
-  unfold Bewilligung7.rahmen7
-  rw [AustrianLawLean.Grundlagen.Fristende.aus_frueh]
-  have h1 := AustrianLawLean.Grundlagen.Fristende.ende_frueh_nie_frueher .keine k t
-  have h2 := AustrianLawLean.Grundlagen.Fristende.ende_frueh_nie_frueher .zpo126 k t
-  exact Nat.le_min.mpr ⟨h1, h2⟩
-
 /-- **§ 148 Z 1:** Pfandgläubiger löst ein und ersetzt die Kosten, Antrag: einzustellen; ebenso der betreibende Gläubiger, der alle übrigen einlöst; Kostenersatz offen: `offen`; ohne Antrag, ohne Kostenersatz oder bei einem anderen Einlöser: ‚nicht geregelt‘. -/
 theorem einloesung148_beispiele :
     einloesung148 .pfandglaeubiger .ja .ja true = .besteht ∧
@@ -628,13 +620,13 @@ theorem einstellung148z2_sichten :
     einstellung148z2 (.erklaerung .zurueckgezogen) false = .nichtGeregelt ∧
     einstellung148z2 (.erklaerung .abgestanden) false = .besteht := by decide
 
-/-- **§ 148 Z 2 zweiter Halbsatz, Sperre mit Feiertag (Spannung zur Beschlussfassung, siehe Kopf):** Antrag auf Einstellung am 8. 6. 2026; das halbe Jahr endet am Feiertag 8. 12., offen bis 9. 12. Neuer Antrag am 1. 12. 2026, Beschluss am 10. 12.: nach dem Wortlaut ausgeschlossen, nach der Rechtsprechung (Beschlussfassung) nicht gesperrt; beide zusammen `offen`. Antrag und Beschluss am 9. 12.: `offen`; am 10. 12.: nicht gesperrt; am 8. 12.: ausgeschlossen. Andere Forderung: nicht gesperrt. Andere Liegenschaft: nach der Lesart ‚dieselbe Liegenschaft‘ nicht gesperrt, nach der Lesart ‚jede Versteigerung‘ gesperrt (`offen`), auch wenn nur der Wortlaut sperrt (Antrag am 1. 12., Beschluss am 10. 12.). Beschluss vor dem Antrag: `none`; neuer Antrag vor dem Antrag auf Einstellung: nicht gesperrt. -/
+/-- **§ 148 Z 2 zweiter Halbsatz, Sperre mit Feiertag (Spannung zur Beschlussfassung, siehe Kopf):** Antrag auf Einstellung am 8. 6. 2026; das halbe Jahr endet am Feiertag 8. 12. und rückt nicht. Neuer Antrag am 1. 12. 2026, Beschluss am 10. 12.: nach dem Wortlaut ausgeschlossen, nach der Rechtsprechung (Beschlussfassung) nicht gesperrt; beide zusammen `offen`. Antrag und Beschluss am 9. oder 10. 12.: nicht gesperrt; am 8. 12.: ausgeschlossen. Andere Forderung: nicht gesperrt. Andere Liegenschaft: nach der Lesart ‚dieselbe Liegenschaft‘ nicht gesperrt, nach der Lesart ‚jede Versteigerung‘ gesperrt (`offen`), auch wenn nur der Wortlaut sperrt (Antrag am 1. 12., Beschluss am 10. 12.). Beschluss vor dem Antrag: `none`; neuer Antrag vor dem Antrag auf Einstellung: nicht gesperrt. -/
 theorem sperre148_feiertag :
-    sperrEnde148 kalender2026 (kt 2026 6 8) = .offen (kt 2026 12 8).val.toTag (kt 2026 12 9).val.toTag ∧
+    sperrEnde148 kalender2026 (kt 2026 6 8) = .am (kt 2026 12 8).val.toTag ∧
     sperreNach148 .wortlaut .dieselbeLiegenschaft kalender2026 (kt 2026 6 8) (kt 2026 12 1) (kt 2026 12 10) true true = some .ausgeschlossen ∧
     sperreNach148 .rechtsprechung .dieselbeLiegenschaft kalender2026 (kt 2026 6 8) (kt 2026 12 1) (kt 2026 12 10) true true = some .nichtGeregelt ∧
     sperre148 kalender2026 (kt 2026 6 8) (kt 2026 12 1) (kt 2026 12 10) true true = some .offen ∧
-    sperre148 kalender2026 (kt 2026 6 8) (kt 2026 12 9) (kt 2026 12 9) true true = some .offen ∧
+    sperre148 kalender2026 (kt 2026 6 8) (kt 2026 12 9) (kt 2026 12 9) true true = some .nichtGeregelt ∧
     sperre148 kalender2026 (kt 2026 6 8) (kt 2026 12 10) (kt 2026 12 10) true true = some .nichtGeregelt ∧
     sperre148 kalender2026 (kt 2026 6 8) (kt 2026 12 8) (kt 2026 12 8) true true = some .ausgeschlossen ∧
     sperre148 kalender2026 (kt 2026 6 8) (kt 2026 12 8) (kt 2026 12 8) false true = some .nichtGeregelt ∧
@@ -653,7 +645,7 @@ theorem sperre148_am_tag (k : Fristkalender) (a : KalenderTag) (h2000 : 2000 ≤
     have := Datum.plusMonate_mono_monate a.val 0 6 a.property h2000 (by decide)
     rwa [Datum.plusMonate_null a.val a.property] at this
   have h : (sperrEnde148 k a).rechtzeitig a.val.toTag = .ja :=
-    AustrianLawLean.Grundlagen.Fristende.rechtzeitig_ja_wenn_le_frueh _ _ (Nat.le_trans hm (rahmen7_frueh_ge k _))
+    AustrianLawLean.Grundlagen.Fristende.rechtzeitig_ja_wenn_le_frueh _ _ hm
   simp [sperre148, sperreNach148, h, ausschlussWenn, beide5b]
 
 /-- **§ 148 Z 3, Grenze:** Zwei Gläubiger mit 1 000 und 500 Euro, Kosten 300 Euro bestimmt, Sicherstellung 200 Euro: Erlag 2 000 Euro genügt, 1 999,99 Euro nicht; nach dem Beginn, ohne Angebot an alle oder ohne Antrag ‚nicht geregelt‘; ohne Gläubiger oder mit einer Forderung null `none`. -/

@@ -12,7 +12,7 @@ Wann bei Pfändung des Anwartschaftsrechts des Vorbehaltskäufers das Pfandrecht
 
 Fassung: RIS, geltende Fassung vom 21. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 336 (`NOR40233856`), § 337 (`NOR40233857`), § 338 (`NOR40233858`).
 
-Zitierte Normen außerhalb der Fassung: EO § 24 (`NOR12038076`, in `Vollstreckungsorgan24`, über `Vollstreckungsorgan24.einschreiten24`), § 56 Abs 3 (`NOR40237076`, in `Saeumnis55a`, über `Saeumnis55a.fristEnde56` als Fristbaustein), § 74 Abs 1 Satz 1 (`NOR40234045`, in `Kosten74`, über `Kosten74.ersatz74`), § 259 Abs 3 Satz 1 (`NOR40237117`, in `Verwahrung258`, über `Verwahrung258.art259`), § 298 (`NOR40234160`, in `Pfaendung294`, nur im Vergleich genannt), § 307 Abs 1, 3 und 4 (`NOR40233829`, in `Ueberweisung303`, über `Ueberweisung303.befugnis307`, `Ueberweisung303.pflicht307` und `Ueberweisung303.entlassung307`), § 328 Abs 4 Satz 2 (`NOR40233848`, in `Vermoegensrecht326`, über `Vermoegensrecht326.rangfolge328` und `Vermoegensrecht326.vorrang328`); nur zitiert, ohne eigene Rechnung: EO § 327 Abs 2 (Leistungsverbot), § 329 Abs 1 (Befugnisse des Verwalters, in `Vermoegensrecht326`), § 125 Abs 1 ZPO über § 78 EO und § 902 Abs 1 ABGB (Tag des Erhalts zählt nicht mit), § 354 (Durchsetzung der Mitwirkung); § 126 Abs 2 ZPO über § 78 EO (Verschiebung des Fristendes, im offenen Rahmen von `Bewilligung7.rahmen7`).
+Zitierte Normen außerhalb der Fassung: EO § 24 (`NOR12038076`, in `Vollstreckungsorgan24`, über `Vollstreckungsorgan24.einschreiten24`), § 56 Abs 3 (`NOR40237076`, in `Saeumnis55a`, über `Saeumnis55a.fristEnde56` als Fristbaustein), § 74 Abs 1 Satz 1 (`NOR40234045`, in `Kosten74`, über `Kosten74.ersatz74`), § 259 Abs 3 Satz 1 (`NOR40237117`, in `Verwahrung258`, über `Verwahrung258.art259`), § 298 (`NOR40234160`, in `Pfaendung294`, nur im Vergleich genannt), § 307 Abs 1, 3 und 4 (`NOR40233829`, in `Ueberweisung303`, über `Ueberweisung303.befugnis307`, `Ueberweisung303.pflicht307` und `Ueberweisung303.entlassung307`), § 328 Abs 4 Satz 2 (`NOR40233848`, in `Vermoegensrecht326`, über `Vermoegensrecht326.rangfolge328` und `Vermoegensrecht326.vorrang328`); nur zitiert, ohne eigene Rechnung: EO § 327 Abs 2 (Leistungsverbot), § 329 Abs 1 (Befugnisse des Verwalters, in `Vermoegensrecht326`), § 125 Abs 1 ZPO über § 78 EO und § 902 Abs 1 ABGB (Tag des Erhalts zählt nicht mit), § 354 (Durchsetzung der Mitwirkung); § 126 Abs 2 ZPO über § 78 EO (nur als Gegenlesart, siehe `Fristart78`).
 
 Zitate:
 * **§ 336 EO:**
@@ -53,7 +53,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung: Zu § 338 gibt es keinen Tr
 
 * **‚Es hat den Rang des Pfandrechts am Anwartschaftsrecht‘ (§ 336 Abs 1 Satz 2):** Der Rang folgt dem Tag der Pfändung des Anwartschaftsrechts, auch gegenüber Pfandrechten, die zwischen Pfändung und Zahlung an der Sache begründet werden (`vorrang336_vor_entstehung`); am selben Tag sagt Satz 2 nichts über die Reihenfolge (offen).
 * **‚als weitere Exekutionskosten zu bestimmen‘ (§ 336 Abs 2 Satz 2):** Ob das eine Anordnung ‚für einzelne Fälle‘ im Sinn des § 74 Abs 1 Satz 1 ist (Ersatz ohne Verlangen und ohne Prüfung der Notwendigkeit) oder nur die Einordnung als Kosten, sagt der Text nicht: `Lesart336`, `ersatz336` gibt offen, wo die Lesarten abweichen (`ersatz336_lesarten`).
-* **‚binnen 14 Tagen nach Erhalt‘ (§ 336 Abs 3):** Der Tag des Erhalts zählt nicht mit, der 14. Tag liegt in der Frist (`unwirksam336_werktag`). Offen ist nur, ob ein Ende an einem Samstag, Sonntag oder Feiertag verschoben wird (`Bewilligung7.rahmen7` über `Saeumnis55a.fristEnde56`; `unwirksam336_feiertag`: Erhalt am 24. 11. 2026, Ende am 8. 12., offen am 9. 12.).
+* **‚binnen 14 Tagen nach Erhalt‘ (§ 336 Abs 3):** Der Tag des Erhalts zählt nicht mit, der 14. Tag liegt in der Frist (`unwirksam336_werktag`). Ob ein Ende an einem Samstag, Sonntag oder Feiertag rückt, sagt der Text nicht. Die 14 Tage sperren den Rücktritt, eine Verschiebung würde die Sperre verlängern; das Modell rechnet einen bloßen Zeitablauf ohne Verschiebung (`unwirksam336_feiertag`: Erhalt am 24. 11. 2026, Ende am Feiertag 8. 12.; Lesart, Gegenlesart § 126 Abs 2 ZPO, siehe `Fristart78`).
 * **‚auch auf Antrag des Verwalters‘ (§ 337 Abs 1 Satz 2):** Das ‚auch‘ schließt einen Antrag des Gläubigers nicht aus; ohne Antrag des Verwalters sagt Satz 2 nichts (`mitwirkung337_beispiele`).
 * **‚die zu leistende Sache‘ (§ 338 Abs 2 Satz 2):** Ob Satz 2 nur die beweglichen Sachen des Satzes 1 oder jede Sache des Abs 1 erfasst, sagt der Text nicht: `Lesart338`, bei einer unbeweglichen Sache offen (`verwahrer338_beispiele`).
 * **‚§ 307 gilt auch‘ (§ 338 Abs 2 Satz 1):** § 307 Abs 1 setzt Pfändung und Überweisung einer Geldforderung voraus; bei Ansprüchen auf Sachen gibt es keine Überweisung, die Pfändung des Anspruchs tritt an ihre Stelle (Annahme). Das Antragsrecht nach § 292g in § 307 Abs 4 betrifft nur Geldforderungen und bleibt ohne Frage (`verweis338_umfang`).
@@ -167,18 +167,18 @@ def ersatz336 (z : Zahler336) (verlangt : Bool) (notwendig : Wertung) (betrag : 
   | some a, some b => some (beide5b a b)
   | _, _ => none
 
-/-- **§ 336 Abs 3 (Ende der 14 Tage):** ‚binnen 14 Tagen nach Erhalt des Leistungsverbots‘: Der Tag des Erhalts zählt nicht mit (§ 125 Abs 1 ZPO über § 78 EO, § 902 Abs 1 ABGB), das Ende ist der 14. Tag danach und liegt in der Frist (`Saeumnis55a.fristEnde56`). Ob ein Ende an einem Samstag, Sonntag oder Feiertag verschoben wird (bloßer Zeitablauf oder Frist mit Verschiebung nach § 126 Abs 2 ZPO über § 78 EO), sagt der Text nicht: offener Rahmen (`Bewilligung7.rahmen7`).
+/-- **§ 336 Abs 3 (Ende der 14 Tage):** ‚binnen 14 Tagen nach Erhalt des Leistungsverbots‘: Der Tag des Erhalts zählt nicht mit (§ 125 Abs 1 ZPO über § 78 EO, § 902 Abs 1 ABGB), das Ende ist der 14. Tag danach und liegt in der Frist (`Saeumnis55a.fristEnde56`). Eine Sperre, die an einem freien Tag nicht rückt (`Fristart78.Art78.zeitablauf`).
     * @key p336/abs3 -/
 def ende336 (k : Fristkalender) (erhalt : KalenderTag) : Ende :=
-  Saeumnis55a.fristEnde56 .ungeklaert k erhalt 14
+  Saeumnis55a.fristEnde56 .zeitablauf k erhalt 14
 
-/-- **§ 336 Abs 3:** Erklärt der Vorbehaltsverkäufer den Rücktritt am Tag ‚binnen 14 Tagen nach Erhalt des Leistungsverbots‘? Vor dem Erhalt nein; vom Tag des Erhalts bis zum Ende (`ende336`) ja, im offenen Rahmen an einem freien Tag offen, danach nein.
+/-- **§ 336 Abs 3:** Erklärt der Vorbehaltsverkäufer den Rücktritt am Tag ‚binnen 14 Tagen nach Erhalt des Leistungsverbots‘? Vor dem Erhalt nein; vom Tag des Erhalts bis zum Ende (`ende336`) ja, danach nein.
     * @key p336/abs3 -/
 def binnen336 (k : Fristkalender) (erhalt ruecktritt : KalenderTag) : Wertung :=
   if ruecktritt.val.toTag < erhalt.val.toTag then .nein
   else (ende336 k erhalt).rechtzeitig ruecktritt.val.toTag
 
-/-- **§ 336 Abs 3:** Ist der Rücktritt des Vorbehaltsverkäufers unwirksam? Binnen 14 Tagen nach Erhalt des Leistungsverbots (`binnen336`, die Frist selbst) ‚ist unwirksam, sofern dieser nicht zur Abwendung schwerer persönlicher oder wirtschaftlicher Nachteile des Vorbehaltsverkäufers unerlässlich ist‘ (Wertung): besteht. Außerhalb der 14 Tage oder wenn der Rücktritt unerlässlich ist, sagt Abs 3 nichts (kein ‚nur‘: ob er dann wirksam ist, richtet sich nach dem Vertrag); im offenen Rahmen offen.
+/-- **§ 336 Abs 3:** Ist der Rücktritt des Vorbehaltsverkäufers unwirksam? Binnen 14 Tagen nach Erhalt des Leistungsverbots (`binnen336`, die Frist selbst) ‚ist unwirksam, sofern dieser nicht zur Abwendung schwerer persönlicher oder wirtschaftlicher Nachteile des Vorbehaltsverkäufers unerlässlich ist‘ (Wertung): besteht. Außerhalb der 14 Tage oder wenn der Rücktritt unerlässlich ist, sagt Abs 3 nichts (kein ‚nur‘: ob er dann wirksam ist, richtet sich nach dem Vertrag).
     * @key p336/abs3 -/
 def unwirksam336 (k : Fristkalender) (erhalt ruecktritt : KalenderTag) (unerlaesslich : Wertung) : Ausgang :=
   folgeWenn (Wertung.und (binnen336 k erhalt ruecktritt) (Wertung.nicht unerlaesslich))
@@ -380,12 +380,12 @@ theorem ersatz336_lesarten :
     ersatz336 .verpflichteter true .ja 500000 = some .nichtGeregelt ∧
     ersatz336 .verwalterMitGlaeubigergeld true .ja 0 = none := by decide
 
-/-- **§ 336 Abs 3 (Feiertag):** Erhalt des Leistungsverbots am 24. 11. 2026: Der 14. Tag ist der 8. 12. (Feiertag), der offene Rahmen reicht bis zum 9. 12. Ein Rücktritt am 7. und am 8. 12. ist unwirksam, am 9. 12. offen; am 10. 12. sagt Abs 3 nichts. Am Tag des Erhalts unwirksam, davor nichts. Ist der Rücktritt unerlässlich, sagt Abs 3 nichts. -/
+/-- **§ 336 Abs 3 (Feiertag):** Erhalt des Leistungsverbots am 24. 11. 2026: Der 14. Tag ist der 8. 12. (Feiertag) und rückt nicht. Ein Rücktritt am 7. und am 8. 12. ist unwirksam; am 9. und 10. 12. sagt Abs 3 nichts. Am Tag des Erhalts unwirksam, davor nichts. Ist der Rücktritt unerlässlich, sagt Abs 3 nichts. -/
 theorem unwirksam336_feiertag :
-    ende336 kalender2026 (kt 2026 11 24) = .offen (tagNr 2026 12 8) (tagNr 2026 12 9) ∧
+    ende336 kalender2026 (kt 2026 11 24) = .am (tagNr 2026 12 8) ∧
     unwirksam336 kalender2026 (kt 2026 11 24) (kt 2026 12 7) .nein = .besteht ∧
     unwirksam336 kalender2026 (kt 2026 11 24) (kt 2026 12 8) .nein = .besteht ∧
-    unwirksam336 kalender2026 (kt 2026 11 24) (kt 2026 12 9) .nein = .offen ∧
+    unwirksam336 kalender2026 (kt 2026 11 24) (kt 2026 12 9) .nein = .nichtGeregelt ∧
     unwirksam336 kalender2026 (kt 2026 11 24) (kt 2026 12 10) .nein = .nichtGeregelt ∧
     unwirksam336 kalender2026 (kt 2026 11 24) (kt 2026 11 24) .nein = .besteht ∧
     unwirksam336 kalender2026 (kt 2026 11 24) (kt 2026 11 23) .nein = .nichtGeregelt ∧

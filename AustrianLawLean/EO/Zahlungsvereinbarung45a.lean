@@ -70,7 +70,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 45a (7 Treffer, alle gelese
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **Beginn der zwei Jahre (§ 45a Abs 1 Satz 3):** Satz 3 nennt keinen Beginn. Ab dem Einlangen des Aufschiebungsantrags (wie Satz 2) oder ab dem Beschluss über die Aufschiebung: `Lesart45a`, ohne Voreinstellung; `einstellungBeide45a` gibt `offen`, wo die Lesarten abweichen (`einstellung45a_lesarten`).
-* **Ende der Fristen an freien Tagen (§ 45a Abs 1 Satz 2 und 3, Abs 2 Satz 2 und 3):** Ob sich das Ende an einem Samstag, Sonntag oder Feiertag verschiebt, sagt § 45a nicht. Die Fristen für den Fortsetzungsantrag (Abs 1 Satz 3, Abs 2 Satz 3) sind Verfahrensfristen und rücken nach § 126 Abs 2 ZPO über § 78 EO (`Fristart78`; `zweiJahreEnde45a`, `einstellungNachBehoerde45a`). Offen bleibt die Wartefrist von drei Monaten (`wartefristEnde45a`, zwischen keiner Verschiebung und § 126 Abs 2 ZPO) und die behördliche Zahlungsfrist (`fortsetzungNachBehoerde45a`, bis § 33 Abs 2 AVG). Rückt schon die Zahlungsfrist, verschiebt das den Beginn des Jahres nach Abs 2 Satz 3; das Modell rechnet ab dem eingegebenen Tag.
+* **Ende der Fristen an freien Tagen (§ 45a Abs 1 Satz 2 und 3, Abs 2 Satz 2 und 3):** Ob sich das Ende an einem Samstag, Sonntag oder Feiertag verschiebt, sagt § 45a nicht. Die Fristen für den Fortsetzungsantrag (Abs 1 Satz 3, Abs 2 Satz 3) sind Verfahrensfristen und rücken nach § 126 Abs 2 ZPO über § 78 EO (`Fristart78`; `zweiJahreEnde45a`, `einstellungNachBehoerde45a`). Die Wartefrist von drei Monaten ist ein bloßer Zeitablauf und rückt nicht (`wartefristEnde45a`; Lesart, Gegenlesart § 126 Abs 2 ZPO, siehe `Fristart78`). Offen bleibt die behördliche Zahlungsfrist (`fortsetzungNachBehoerde45a`, bis § 33 Abs 2 AVG). Rückt schon die Zahlungsfrist, verschiebt das den Beginn des Jahres nach Abs 2 Satz 3; das Modell rechnet ab dem eingegebenen Tag.
 * **‚nach Erlassung des Exekutionstitels‘ (§ 46):** Eine Befriedigung am Tag der Erlassung ist weder sicher davor noch danach (`offen`, `Einwendungen35.nachTag35`). Bei gerichtlichen Entscheidungen weicht der Zeitpunkt von § 40 Abs 1 ab, der auf den Zeitpunkt des § 35 Abs 1 abstellt (`befriedigung46_und_40`).
 * **‚die Wirkung einer Zahlungsvereinbarung nach Abs. 1‘ (§ 45a Abs 2 Satz 1):** Ob auch die Sperre der drei Monate (Abs 1 Satz 2) und die zwei Jahre (Abs 1 Satz 3) gelten, sagt der Text nicht; Abs 2 Satz 2 und 3 regeln Fortsetzung und Einstellung eigens (Annahme unten).
 
@@ -79,7 +79,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 45a (7 Treffer, alle gelese
 Das Modul `Zahlungsvereinbarung45a` bildet §§ 45a und 46 in Definitionen und Sätzen ab; alle Sätze sind vollständig bewiesen.
 
 * **Aufschiebung (`aufschiebung45a_sichten`, `sicherheitsleistung45a_beispiele`):** Geldforderung, Antrag oder Zustimmung des Gläubigers und Zahlungsvereinbarung: `besteht`, ohne Sicherheitsleistung (`ausgeschlossen`); ohne Antrag und Zustimmung oder ohne Vereinbarung ‚nicht geregelt‘. Räumungsexekution: Wortlaut ‚nicht geregelt‘, Rechtsprechung zweiter Instanz `besteht`, beide `offen`.
-* **Drei Monate mit Feiertag (`fortsetzung45a_feiertag`, `fortsetzung45a_grenze`):** Einlangen am 8. 9. 2026: Die drei Monate enden am Dienstag, 8. 12. 2026 (Feiertag; nach § 126 ZPO am 9. 12.). Fortsetzung am 8. 12. `ausgeschlossen`, am 9. 12. `offen`, ab 10. 12. ‚nicht geregelt‘. Einlangen am 10. 9. 2026: am 10. 12. `ausgeschlossen`, am 11. 12. ‚nicht geregelt‘.
+* **Drei Monate mit Feiertag (`fortsetzung45a_feiertag`, `fortsetzung45a_grenze`):** Einlangen am 8. 9. 2026: Die drei Monate enden am Dienstag, 8. 12. 2026 (Feiertag). Fortsetzung am 8. 12. `ausgeschlossen`, ab 9. 12. ‚nicht geregelt‘. Einlangen am 10. 9. 2026: am 10. 12. `ausgeschlossen`, am 11. 12. ‚nicht geregelt‘.
 * **Zwei Jahre je Lesart (`einstellung45a_lesarten`):** Einlangen am 8. 12. 2024, Beschluss am 10. 12. 2024, kein Fortsetzungsantrag: am 10. 12. 2026 ab Einlangen `besteht`, ab Beschluss ‚nicht geregelt‘ (beide `offen`); am 11. 12. 2026 beide `besteht`. Ein Antrag am 10. 12. 2026 ist nur ab Beschluss rechtzeitig.
 * **Entscheidung einer Behörde (`behoerde45a_beispiele`, `fortsetzungNachBehoerde45a_beispiele`, `einstellungNachBehoerde45a_feiertag`):** Die Verlängerung der Zahlungsfrist für eine Forderung einer Gebietskörperschaft wirkt wie eine Zahlungsvereinbarung; dieselbe Stundung führt nach § 40 nicht zur Einstellung (§ 40 Abs 1 Satz 4, `Einstellung39.einstellung40`). Zahlungsfrist bis Donnerstag, 24. 12. 2026: Fortsetzung vom 25. bis 28. 12. `offen`, ab 29. 12. `besteht`; nach Terminverlust am 1. 12. ab dem 2. 12. Zahlungsfrist bis 8. 12. 2025: Einstellung ohne Antrag erst am 10. 12. 2026 (`besteht`), am 9. 12. noch nicht.
 * **Entscheidungen bis Juli 2017 (`behoerde45a_uebergang`):** § 45a Abs 2 gilt nur für Entscheidungen nach dem 31. Juli 2017. Für ältere sagt § 45a nichts: keine Aufschiebung, Fortsetzung oder Einstellung nach Abs 2 (‚nicht geregelt‘).
@@ -170,12 +170,12 @@ def sicherheitsleistung45a (aufschiebung : Ausgang) : Ausgang :=
 
 /-! ## Fortsetzung und Einstellung (§ 45a Abs 1 Satz 2 und 3) -/
 
-/-- **§ 45a Abs 1 Satz 2 (Ende der drei Monate):** Drei Monate ab dem Einlangen des Aufschiebungsantrags bei Gericht (`Datum.plusMonate`, Klemmregel am Monatsende). ‚erst nach Ablauf‘ ist eine Wartefrist; ob sich ihr Ende an einem Samstag, Sonntag oder Feiertag verschiebt, sagt der Text nicht: offener Rahmen zwischen keiner Verschiebung und § 126 Abs 2 ZPO (`Bewilligung7.rahmen7`).
+/-- **§ 45a Abs 1 Satz 2 (Ende der drei Monate):** Drei Monate ab dem Einlangen des Aufschiebungsantrags bei Gericht (`Datum.plusMonate`, Klemmregel am Monatsende). ‚erst nach Ablauf‘ ist eine Wartezeit, bis zu deren Ende niemand handeln muss; an einem freien Tag rückt das Ende nicht (`Fristart78.Art78.zeitablauf`).
     * @key p45a/abs1/satz2 -/
 def wartefristEnde45a (k : Fristkalender) (einlangen : KalenderTag) : Ende :=
-  Bewilligung7.rahmen7 .keine .zpo126 k (Datum.plusMonate einlangen.val 3).toTag
+  Fristart78.ende78 .zeitablauf k (Datum.plusMonate einlangen.val 3).toTag
 
-/-- **§ 45a Abs 1 Satz 2:** Kann die Exekution am Tag `tag` fortgesetzt werden? ‚erst nach Ablauf von drei Monaten ab Einlangen des Aufschiebungsantrags‘ (`wartefristEnde45a`): notwendige Bedingung; vorher `ausgeschlossen`, danach ‚nicht geregelt‘, im offenen Rahmen `offen`. Fortsetzung vor dem Einlangen des Aufschiebungsantrags (unmöglich): `none`.
+/-- **§ 45a Abs 1 Satz 2:** Kann die Exekution am Tag `tag` fortgesetzt werden? ‚erst nach Ablauf von drei Monaten ab Einlangen des Aufschiebungsantrags‘ (`wartefristEnde45a`): notwendige Bedingung; vorher `ausgeschlossen`, danach ‚nicht geregelt‘. Fortsetzung vor dem Einlangen des Aufschiebungsantrags (unmöglich): `none`.
     * @key p45a/abs1/satz2 -/
 def fortsetzung45a (k : Fristkalender) (einlangen tag : KalenderTag) : Option Ausgang :=
   if tag.val.toTag < einlangen.val.toTag then none
@@ -334,11 +334,11 @@ theorem sicherheitsleistung45a_beispiele :
     sicherheitsleistung45a .nichtGeregelt = .nichtGeregelt ∧ sicherheitsleistung45a .offen = .offen ∧
     sicherheitsleistung45a .ausgeschlossen = .nichtGeregelt := by decide
 
-/-- **§ 45a Abs 1 Satz 2, Feiertag:** Einlangen am 8. 9. 2026: drei Monate enden am Dienstag, 8. 12. 2026 (Feiertag; nach § 126 ZPO am 9. 12.). Fortsetzung am Tag des Einlangens und am 8. 12. `ausgeschlossen`, am 9. 12. `offen`, ab 10. 12. ‚nicht geregelt‘; vor dem Einlangen `none`. -/
+/-- **§ 45a Abs 1 Satz 2, Feiertag:** Einlangen am 8. 9. 2026: drei Monate enden am Dienstag, 8. 12. 2026 (Feiertag). Fortsetzung am Tag des Einlangens und am 8. 12. `ausgeschlossen`, ab 9. 12. ‚nicht geregelt‘; vor dem Einlangen `none`. -/
 theorem fortsetzung45a_feiertag :
     fortsetzung45a kalender2026 (kt 2026 9 8) (kt 2026 9 8) = some .ausgeschlossen ∧
     fortsetzung45a kalender2026 (kt 2026 9 8) (kt 2026 12 8) = some .ausgeschlossen ∧
-    fortsetzung45a kalender2026 (kt 2026 9 8) (kt 2026 12 9) = some .offen ∧
+    fortsetzung45a kalender2026 (kt 2026 9 8) (kt 2026 12 9) = some .nichtGeregelt ∧
     fortsetzung45a kalender2026 (kt 2026 9 8) (kt 2026 12 10) = some .nichtGeregelt ∧
     fortsetzung45a kalender2026 (kt 2026 9 8) (kt 2026 9 7) = none := by decide
 

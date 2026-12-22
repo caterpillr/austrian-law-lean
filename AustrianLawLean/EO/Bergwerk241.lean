@@ -454,12 +454,12 @@ theorem sperre243_nur_ohne_bergwerk (b : Bool) (k : Fristkalender) (e n s : Kale
   cases b <;> cases h : Einstellung148.sperre148 k e n s df dl <;>
     simp [sperre243, h, erforderlich243, erforderlichNach243, beide5b]
 
-/-- **§ 243 mit § 148 Z 2, Fristende am Feiertag:** Antrag auf Einstellung am 8. 6. 2026; das halbe Jahr endet am Dienstag, 8. 12. 2026 (Feiertag; Rahmen bis 9. 12.). Neuer Antrag wegen derselben Forderung am 9. 12.: bei einer Liegenschaft `offen`, beim Bergwerk nichts entgegen; am 1. 12.: bei der Liegenschaft ausgeschlossen, beim Bergwerk nicht. -/
+/-- **§ 243 mit § 148 Z 2, Fristende am Feiertag:** Antrag auf Einstellung am 8. 6. 2026; das halbe Jahr endet am Dienstag, 8. 12. 2026 (Feiertag), und rückt nicht (`Einstellung148.sperrEnde148`). Neuer Antrag wegen derselben Forderung am 8. 12.: bei einer Liegenschaft ausgeschlossen, beim Bergwerk nicht; am 9. 12. steht auch bei der Liegenschaft nichts entgegen. -/
 theorem sperre243_feiertag :
-    sperre243 false kalender2026 (kt 2026 6 8) (kt 2026 12 9) (kt 2026 12 9) true true = some .offen ∧
-    sperre243 true kalender2026 (kt 2026 6 8) (kt 2026 12 9) (kt 2026 12 9) true true = some .nichtGeregelt ∧
-    sperre243 false kalender2026 (kt 2026 6 8) (kt 2026 12 1) (kt 2026 12 1) true true = some .ausgeschlossen ∧
-    sperre243 true kalender2026 (kt 2026 6 8) (kt 2026 12 1) (kt 2026 12 1) true true = some .nichtGeregelt := by
+    sperre243 false kalender2026 (kt 2026 6 8) (kt 2026 12 8) (kt 2026 12 8) true true = some .ausgeschlossen ∧
+    sperre243 true kalender2026 (kt 2026 6 8) (kt 2026 12 8) (kt 2026 12 8) true true = some .nichtGeregelt ∧
+    sperre243 false kalender2026 (kt 2026 6 8) (kt 2026 12 9) (kt 2026 12 9) true true = some .nichtGeregelt ∧
+    sperre243 true kalender2026 (kt 2026 6 8) (kt 2026 12 9) (kt 2026 12 9) true true = some .nichtGeregelt := by
   decide +kernel
 
 /-- **§ 243 mit § 188 Abs 4 (für alle Eingaben):** Ohne Bergwerk gilt `Verwaltung188.weitererTermin188` unverändert; beim Bergwerk zählt ein Antrag nach dem Termin wie ein Antrag am Tag des Termins. -/

@@ -11,7 +11,7 @@ Wer die Kosten der einstweiligen Verfügung vorläufig trägt und wonach sie ers
 
 Fassung: RIS, geltende Fassung vom 22. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 393 (`NOR40233911`), § 394 (`NOR40237139`), § 400 (`NOR40233939`).
 
-Zitierte Normen außerhalb der Fassung: EO § 371a (`NOR40233886`, über `Verfuegungsantrag389.vollzug390`), § 377 Abs 4 (`NOR40233890`, in `Sicherungsexekution374`, über `Sicherungsexekution374.ausfolgung377`); ZPO (Gesetzesnummer `10001699`) § 41 (über `ZPO.Kostenersatz41.anspruch41`) und § 126 Abs 2 (`NOR40138482`, über `Regel.zpo126`); ABGB § 1489 (über `ABGB.VerjaehrungSchadenersatz`).
+Zitierte Normen außerhalb der Fassung: EO § 371a (`NOR40233886`, über `Verfuegungsantrag389.vollzug390`), § 377 Abs 4 (`NOR40233890`, in `Sicherungsexekution374`, über `Sicherungsexekution374.ausfolgung377`); ZPO (Gesetzesnummer `10001699`) § 41 (über `ZPO.Kostenersatz41.anspruch41`) und § 126 Abs 2 (`NOR40138482`, über `Fristart78.ende78`); ABGB § 1489 (über `ABGB.VerjaehrungSchadenersatz`).
 
 Zitate:
 * **§ 393 EO:**
@@ -122,7 +122,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 393 (17 T
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **‚erst nach Ablauf von vierzehn Tagen‘ (§ 400):** Eine Sperre der Ausfolgung, keine Frist für eine Handlung; ob § 126 Abs 2 ZPO (über § 78 EO) das Ende verschiebt, sagt der Text nicht: zwischen rechnerischem und verschobenem Ende offen (wie `Sicherungsexekution374.ausfolgung377` zu § 377 Abs 4). Ohne Rechtskraft des Aufhebungsbeschlusses darf nicht ausgefolgt werden.
+* **‚erst nach Ablauf von vierzehn Tagen‘ (§ 400):** Ob das Ende an einem freien Tag rückt, ist ungeklärt: zwischen dem rechnerischen und dem nach § 126 Abs 2 ZPO (über § 78 EO) verschobenen Ende offen (`Fristart78.Art78.ungeklaert`, wie `Sicherungsexekution374.ausfolgung377` zu § 377 Abs 4). OGH 6 Ob 594/92 (29. 10. 1992, `JJT_19921029_OGH0002_0060OB00594_9200000_000`) lässt die Einordnung dahinstehen: Es sei »nicht entscheidend, ob die in dieser Gesetzesstelle angeordnete Frist als eine materiellrechtliche Ausschlußfrist gedeutet oder als verfahrensrechtliche Frist gesehen wird«; zum freien Endtag sagt er nichts. In beiden Deutungen rückte das Ende. Dagegen, also für eine bloße Sperre ohne Verschiebung, sprechen der Wortlaut („darf ihr erst nach Ablauf“) und RS0005689, wonach der Ersatzanspruch nicht mit den 14 Tagen verfällt. Ohne Rechtskraft des Aufhebungsbeschlusses darf nicht ausgefolgt werden.
 * **Verschulden (§ 394):** Der Text nennt kein Verschulden; die Haftung ist darum ohne Verschuldenseingabe gerechnet (Folgerung; im Unterschied zu § 376 Abs 2 Satz 2 für die Sicherungsexekution aus einem Versäumungsurteil).
 
 ## Befunde
@@ -163,7 +163,7 @@ namespace AustrianLawLean.EO.Verfuegungskosten393
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender Regel Ende kalender2026)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
-open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn kombiniere)
+open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn ausschlussWenn kombiniere)
 open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
 open AustrianLawLean.ZPO.Kostenersatz41 (Seite Berechtigter anspruch41)
 open AustrianLawLean.EO.Zustaendigkeit5b (Sicht5b)
@@ -313,15 +313,12 @@ def antragRechtzeitig394 (reinerKostenersatz : Bool) (f : Fall) (tag : KalenderT
 
 /-! ## Ausfolgung der Sicherheit (§ 400) -/
 
-/-- **§ 400:** Darf die Sicherheit (§§ 390 und 398) der gefährdeten Partei am Tag `tag` ausgefolgt werden? Erst nach Ablauf von 14 Tagen seit Rechtskraft des Aufhebungsbeschlusses (ohne Rechtskraft oder bis dahin `ausgeschlossen`); nach dem Ende auch nach § 126 Abs 2 ZPO nicht mehr geregelt (diese Sperre greift nicht); dazwischen offen. Der Tag der Rechtskraft zählt nicht mit (§ 125 Abs 1 ZPO).
+/-- **§ 400:** Darf die Sicherheit (§§ 390 und 398) der gefährdeten Partei am Tag `tag` ausgefolgt werden? Erst nach Ablauf von 14 Tagen seit Rechtskraft des Aufhebungsbeschlusses (ohne Rechtskraft oder bis dahin `ausgeschlossen`); nach dem Ende auch nach § 126 Abs 2 ZPO nicht mehr geregelt (diese Sperre greift nicht); dazwischen offen (`Fristart78.Art78.ungeklaert`). Der Tag der Rechtskraft zählt nicht mit (§ 125 Abs 1 ZPO).
     * @key 10001700/p400/t1 -/
 def ausfolgung400 (k : Fristkalender) (rechtskraft : Option KalenderTag) (tag : KalenderTag) : Ausgang :=
   match rechtskraft with
   | none => .ausgeschlossen
-  | some r =>
-    if tag.val.toTag ≤ r.val.toTag + 14 then .ausgeschlossen
-    else if (Regel.zpo126.ende k (r.val.toTag + 14)).rechtzeitig tag.val.toTag = .nein then .nichtGeregelt
-    else .offen
+  | some r => ausschlussWenn ((Fristart78.ende78 .ungeklaert k (r.val.toTag + 14)).rechtzeitig tag.val.toTag)
 
 /-- Wie weit der Ersatzanspruch des Gegners gediehen ist (für OGH RS0005653). -/
 inductive Ersatzstand400 where
