@@ -27,9 +27,14 @@ Zitate (Wortlaut RIS):
 
 ## Rechtsprechung
 
-Abgefragt: VwGH, Norm „SeilbG“ (RIS-Liste, zwanzig Treffer, alle im Sachgebiet „93 Eisenbahn“). Volltexte zu den
-Rechtssätzen zu den Fristen wurden nicht gelesen; daher **keine Rechtsprechungssätze in diesem Modul**. Die Liste
-nennt u. a. Ra 2025/03/0060 (27. 6. 2025) und Ra 2019/03/0154 (25. 2. 2020); ob sie Fristen betreffen, ist ungeprüft.
+Abgefragt am 22. Dezember 2026 beim VwGH: die Rechtssätze zur Norm ‚SeilbG‘ (zwanzig Treffer, alle gelesen). Keiner
+betrifft die hier modellierten Fristen der §§ 27 Z 2, 28 Abs 1, 3 und 4 oder 49a. Entscheidungstexte wurden dazu nicht
+durchsucht. Andere Gerichte: nicht abgefragt. **Keine Rechtsprechungssätze in diesem Modul.**
+
+Zum Verlängerungsverfahren nach § 28 gibt es eine Entscheidung, die die Parteistellung betrifft, keine Frist, und nicht
+modelliert ist (VwGH 21. 1. 2019, Ra 2018/03/0118):
+
+* ECLI:AT:VWGH:2019:RA2018030118.L02: »Aus § 40 SeilbG 2003, der eine Parteistellung von Eigentümern betroffener Liegenschaften oder daran dinglich Berechtigter lediglich für das seilbahnrechtliche Bauverfahren vorsieht, kann nicht abgeleitet werden, dass dem Eigentümer einer betroffenen Liegenschaft Parteistellung in einem Konzessionsverlängerungsverfahren betreffend die in Rede stehende Seilbahn zukäme.«
 
 ## Befunde
 

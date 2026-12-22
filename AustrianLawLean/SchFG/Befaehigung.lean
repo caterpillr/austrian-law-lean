@@ -14,7 +14,10 @@ Zitate (Wortlaut RIS):
 
 ## Rechtsprechung
 
-Nicht abgefragt. Keine Rechtsprechungssätze in diesem Modul.
+Abgefragt am 22. Dezember 2026 beim VwGH: Rechtssätze und Entscheidungstexte zur Norm ‚SchFG‘ § 125 (keine Treffer) und zu
+den Wörtern ‚Schifffahrtsgesetz‘ und ‚Befähigungszeugnis‘ (keine Treffer); zur Norm ‚SchFG‘ 16 Rechtssätze (alle gelesen,
+keiner nennt § 10 oder § 125) und 10 Entscheidungstexte (nur die Liste; alle zu Entscheidungen aus diesen Rechtssätzen).
+Andere Gerichte, auch die Landesverwaltungsgerichte: nicht abgefragt. **Keine Rechtsprechungssätze in diesem Modul.**
 
 ## Befunde
 

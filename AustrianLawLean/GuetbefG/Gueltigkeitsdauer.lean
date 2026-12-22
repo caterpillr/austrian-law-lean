@@ -20,10 +20,13 @@ Kundmachung dieses Gesetzes in Kraft getreten.
 
 ## Rechtsprechung
 
-Gesucht am 21. Dezember 2026, keine Entscheidung gelesen: Die Liste des VwGH zum Suchwort ‚Güterbeförderungsgesetz‘ ist groß
-(501 Treffer, nur die erste Seite angesehen); ob eine davon die hier modellierten Fristen betrifft, ist ungeprüft. Die Suche in
-der Justiz (Norm ‚GütbefG‘) ergab keine Treffer, doch die Suchform war nicht geklärt. Deshalb gilt: **nicht geprüft**, nicht
-‚keine‘. Keine Rechtsprechungssätze in diesem Modul.
+Abgefragt am 22. Dezember 2026 beim VwGH: Rechtssätze zur Norm ‚GütbefG‘ § 5 (65 Treffer, gelesen die der zehn neuesten
+Entscheidungen), § 7a (keine Treffer), § 7b (ein Treffer, zur Fahrtunterbrechung) und § 26 (vier Treffer, zu
+Übergangsfragen früherer Fassungen); Entscheidungstexte zu den Suchwörtern ‚Gemeinschaftslizenz‘ (95 Treffer) und
+‚Fahrerbescheinigung‘ (41 Treffer), davon nur ein Teil der neuesten angesehen. Im Gelesenen steht nichts zur
+Gültigkeitsdauer, zur Befristung, zur Abgabepflicht oder zum Nachweis alle zehn Jahre. Die übrigen Treffer sind nicht
+gelesen. Eine Suche in der Justiz am 21. Dezember 2026 ergab keine Treffer, doch die Suchform war nicht geklärt. Andere
+Gerichte: nicht abgefragt. **Keine Rechtsprechungssätze in diesem Modul.**
 
 ## Befunde
 
