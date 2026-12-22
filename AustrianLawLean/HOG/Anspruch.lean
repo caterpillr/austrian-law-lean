@@ -62,10 +62,10 @@ Keine Rechtsauskunft. Siehe README.
 ## Nicht modelliert
 
 * Die Anrechnung eines VOG-Ersatzes und die Neubemessung (§ 2 Abs 1 Satz 2), die Steuer- und
-  Sozialversicherungsfreiheit (§ 2 Abs 1 Satz 4 und 5), Rückforderungen (§ 9) und Zuständigkeiten (§§ 3, 4).
-  Siehe `HOG/Rente.lean` für Betrag und Ruhen.
-* Die Mitwirkungspflicht und die Folgen ihrer Verweigerung (§ 5 Abs 4 und 5) sowie der Beginn der Leistung
-  nach § 5 Abs 1 Satz 2 und 3 (Antragsmonat; nicht modelliert, auch nicht in `HOG/Rente.lean`).
+  Sozialversicherungsfreiheit (§ 2 Abs 1 Satz 4 und 5), Zuständigkeiten (§§ 3, 4).
+  Siehe `HOG/Rente.lean` für Betrag und Ruhen, `HOG/Verfahren.lean` für Rückforderungen (§ 9).
+* Die Folgen verweigerter Mitwirkung (§ 5 Abs 4 und 5) und der Beginn der Leistung (§ 5 Abs 1) stehen in
+  `HOG/Verfahren.lean`, nicht in diesem Modul.
 * Welche Einrichtungen „vergleichbar“ oder „entsprechend“ sind (§ 1 Abs 1 und 4), prüft das Modell nicht: Der Aufrufer
   wählt `Ort.vergleichbar`, wenn er die Einrichtung dazu zählt; `Ort.sonstige` ist eine Einrichtung, die nicht dazugehört.
 * Die Tatsachenfrage „wahrscheinlich gemacht“ (Abs 2 und 4) ist ein Eingabefeld, keine Beweiswürdigung.
