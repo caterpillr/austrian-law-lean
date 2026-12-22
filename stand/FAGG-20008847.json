@@ -57,7 +57,8 @@
       "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/Aenderungen.lean",
-        "AustrianLawLean/FAGG/OnlineRuecktritt.lean"
+        "AustrianLawLean/FAGG/OnlineRuecktritt.lean",
+        "AustrianLawLean/TNG/Abgrenzung.lean"
       ]
     },
     {
