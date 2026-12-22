@@ -178,6 +178,151 @@
       "dateien": [
         "AustrianLawLean/WGG/Mietrecht.lean"
       ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40177526",
+      "hash": "sha256:8f340e50e27f000e4970d4468f8501504918915bedbae46da5162c8c389db199",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/AnerkennungAufbau.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40216867",
+      "hash": "sha256:621e9d1e888e102a945cfef57824120cb5e7250cd5165c949042a5a16db6401f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/AnerkennungAufbau.lean"
+      ],
+      "notiz": "Hash aus der Gesamtfassung (Art. 1 § 2; --hash-nachtragen ordnet ihn wegen Art. 10 § 2 nicht zu), gleich dem Dokument NOR40216867"
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40177527",
+      "hash": "sha256:739490f2302f4089408be381151a6cb6c361f7b91d282d8b9f2502bd2ddb826d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/AnerkennungAufbau.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12148570",
+      "hash": "sha256:a96c3abd76d7030731a810809783e100ff138d598bca35954545334782d791f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/AnerkennungAufbau.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40244827",
+      "hash": "sha256:c6a79189903569c30fbe0287e50a348f775ef7a3f0a75dc7f5ece0abf1cc2f37",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/AnerkennungAufbau.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40177528",
+      "hash": "sha256:26598d3d42b0f47bd936c44a6557c7b9d9b7db79831d206a5f321fab5b348f66",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/AnerkennungAufbau.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40216868",
+      "hash": "sha256:830ffd673a01fe63d756f7f4748e72e4cacaf9414d25e49e875c06b11d01d175",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/Bautaetigkeit.lean",
+        "AustrianLawLean/WGG/Geschaeftskreis.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40177530",
+      "hash": "sha256:21c0004999fefcc040a75d082c25599d412ab17a752825fc385d9a3394f27ddb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/EinflussOrgane.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "9a",
+      "dokumentnummer": "NOR40244828",
+      "hash": "sha256:c16511552c650bd88d7bfbee9132262ca57ee74da4eb3dd72c62cd185bd6311b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/EinflussOrgane.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "9b",
+      "dokumentnummer": "NOR40177532",
+      "hash": "sha256:b9eea65a08faa28505281fb1ef37a208b7f12833304bcdc27d1734179f61fa55",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/EinflussOrgane.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40177533",
+      "hash": "sha256:ceaf1eec55265a10bd31da05112eb15faac66bf68f0584e45570f2e7d5443a87",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/Gewinnverteilung.lean"
+      ]
     }
   ],
   "judikatur": [
