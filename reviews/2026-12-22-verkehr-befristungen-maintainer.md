@@ -65,3 +65,7 @@ gleichwertig zum Original:
 * Revision gegen LVwG-2026/15/0885-5: Ausgang unbekannt.
 * Verordnung nach § 121 Abs 3 SeilbG nicht gesucht.
 * Axiomprüfung und Gate stehen noch aus.
+
+## Gate
+
+Volles Gate am 22. 12. 2026 auf a0e20921 (main bis b64f29c5, zusammen mit PR #1261): alle 18 Prüfungen grün, samt Negativkontrollen.
