@@ -29,7 +29,7 @@ EIGENE_GRENZE: dict[str, int] = {
     # ist mit U6 entfallen, für karte.html gilt die harte Grenze wie für jede Seite.
 }
 UEBERSPRINGEN = ("docs", "leanviz")
-OHNE_HINWEIS = ("spannungen.html", "karte.html",
+OHNE_HINWEIS = ("karte.html",
                 "pruefungen/arbeitsvertragscheck.html", "pruefungen/mietvertragscheck.html")  # Listen und gewollt volle Beispiele (#922)
 # Modultabellen je Gesetz und Thema, Tabellen der Abgaben je Gruppe, je Gruppe kleiner Gesetze eine Tabelle aller Einträge
 # (gesetze/gruppen/, tools/gesetzesgruppen.py; geteilt nach Thema, nie nach Länge), Sachgebiete (gesetze/sachgebiet/, #1122)
