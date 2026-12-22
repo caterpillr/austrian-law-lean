@@ -39,15 +39,16 @@ Entscheidung zu einer Wahlzahl-Lesart dieser Länder. Die Modelle dieser Datei s
 
 (1) Salzburg und Kärnten: „in jedem Fall erhöhen“ als `S / M + 1`, also auch bei aufgehender Division.
 (2) Tirol: „um 0,5 vermehrte Zahl der Mandate“ als `2 S / (2 M + 1)`, aufgerundet. (3) Sperrklausel als `5 G ≤ 100 p`
-(mindestens 5 Prozent). (4) Die Mandatszahl eines Wahlkreises ist eine Eingabe, nicht aus der Volkszählung berechnet. Bei
-unmöglichen Eingaben (keine Mandate, Wahlzahl null, keine gültigen Stimmen, Partei mit mehr Stimmen als gesamt) ist das
-Ergebnis `none`.
+(mindestens 5 Prozent). (4) Die Mandatszahl eines Wahlkreises ist eine Eingabe, nicht aus der Volkszählung berechnet. Ohne
+Mandate geben die Wahlzahlen `none`, bei Wahlzahl null gibt `sitze` `none`, ohne gültige Stimmen oder mit mehr Parteistimmen
+als gesamt gibt `huerdeErfuellt` `none`. `sitze` kennt die Gesamtstimmen nicht und prüft sie nicht; bei null Stimmen ist die
+Salzburger und Kärntner Wahlzahl nach dem Wortlaut 1.
 
 ## Nicht modelliert
 
 Die Verteilung der Mandate auf die Wahlkreise (Verhältniszahl, Dezimalreste; Salzburg § 2, Kärnten § 2b, Tirol Wahlkreis-Mandate),
 das zweite Ermittlungsverfahren (Salzburg § 93 Abs 3: Divisorreihe; Tirol § 68 Abs 4, 5; Kärnten § 82a Abs 3, Restmandate in
-Wahlkreisverbänden), die Bewerberzuweisung (Salzburg § 94, Vorzugsstimmen), die Pflicht zu einem Bezirks- und
+Wahlkreisverbänden), die Bewerberzuweisung (Salzburg § 88, Vorzugsstimmen), die Pflicht zu einem Bezirks- und
 Landeswahlvorschlag (Salzburg § 92 Abs 1 Eingang).
 
 -/
