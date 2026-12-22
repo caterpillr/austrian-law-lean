@@ -104,8 +104,8 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 43 (34 Tr
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * § 46a Abs 4 nennt drei Voraussetzungen in Z 1 bis 3; ob sie kumulativ gelten oder Z 2 und 3 alternativ, sagt der Satzbau nicht eindeutig. Das Modell liest Z 1 und (Z 2 oder Z 3) (`abs4_grenzen`); die Lesart ist Annahme.
-* **§ 45 Abs 2 gegen die Voraussetzung des Abs 1 (offen).** Abs 2 erlaubt die Anhebung »abweichend von Abs. 1« nur auf zwei Drittel des zulässigen Betrags. Lesart: Abs 2 ersetzt den ganzen Abs 1, auch die
-  Voraussetzung, dass der bisherige Zins unter dem Betrag liegt. Gegenlesart: »nur« begrenzt nur das Ziel der Anhebung, die Voraussetzung des Abs 1 bleibt. Die Lesarten gehen auseinander, wenn der bisherige Zins unter zwei
+* **§ 45 Abs 2 gegen die Voraussetzung des Abs 1 (offen).** Abs 2 erlaubt die Anhebung „abweichend von Abs. 1“ nur auf zwei Drittel des zulässigen Betrags. Lesart: Abs 2 ersetzt den ganzen Abs 1, auch die
+  Voraussetzung, dass der bisherige Zins unter dem Betrag liegt. Gegenlesart: „nur“ begrenzt nur das Ziel der Anhebung, die Voraussetzung des Abs 1 bleibt. Die Lesarten gehen auseinander, wenn der bisherige Zins unter zwei
   Dritteln des zulässigen Betrags, aber nicht unter dem Betrag der Kategorie A liegt; dort gibt `anhebung45Geschaeft` `.offenAbs1Voraussetzung` (`abs2_voraussetzung_abs1_offen` im Modul der Allaussagen). Kein Rechtssatz dazu gelesen.
 * § 46b Satz 3 rundet Beträge, die einen halben Cent nicht übersteigen, ab (`runde_abweichung`). Das gilt nur für die Berechnung nach den §§ 46 und 46a. Die Abrundung in `Mietzins.monatsbetrag` ist dagegen eine Modellkonvention ohne eigene Rechtsgrundlage im Text und betrifft Beträge nach § 16; beide Rechnungen werden hier nicht zusammengeführt (`runde` und `angehobenerMonatszins` sind mit keinem Anhebungsergebnis verbunden).
 * § 45 Abs 3 Satz 2 spricht von »diesem Zeitpunkt«; das Modell liest den Zinstermin, zu dem die Anhebung begehrt wird (`hauptstueck_ab_begehren_grenzen`). Die Fristen nach § 45 Abs 1 Satz 4, § 46 Abs 2 Satz 6 und § 46a Abs 6 Satz 2 rechnet das Modell in vollen Monaten ab dem Begehren (`ueberpruefung_nach_anhebung_grenzen`); wie die Monate zu zählen sind, sagt der Text nicht.
@@ -259,7 +259,7 @@ def anhebung45 (s : Satz45) (abschluss : Datum) (geschaeftsraum : Bool) (k : Kat
     2,64 Euro (`Satz45.schwelle`), kann der Vermieter „abweichend von Abs. 1“ nur auf zwei Drittel des zulässigen Betrags anheben. Satz 3: Der letzte Satz des
     Abs 1 (Abbruch) gilt entsprechend. Ist der zulässige Betrag nicht niedriger als die Schwelle, bleibt es bei Abs 1 (`anhebung45`).
     Liegt der bisherige Zins unter zwei Dritteln, aber nicht unter dem Betrag der Kategorie A, ist der Ausgang offen: **Lesart** (Abs 2 ersetzt auch die Voraussetzung des Abs 1) gibt die Anhebung, die **Gegenlesart**
-    (»nur« begrenzt nur das Ziel) gibt sie nicht (`.offenAbs1Voraussetzung`). -/
+    („nur“ begrenzt nur das Ziel) gibt sie nicht (`.offenAbs1Voraussetzung`). -/
 def anhebung45Geschaeft (s : Satz45) (abschluss : Datum) (zulaessig bisher : Nat) (abbruch : Bool) : Anhebung45 :=
   if !(vor abschluss maerz1994) then .nichtErfasst
   else if abbruch then .abbruchHindert

@@ -89,7 +89,9 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/FPG/Rueckkehr.lean",
-        "AustrianLawLean/FPG/Ausreisefrist.lean"
+        "AustrianLawLean/FPG/Ausreisefrist.lean",
+        "AustrianLawLean/IntG/Vereinbarung.lean",
+        "AustrianLawLean/Fragen/Integration.lean"
       ],
       "notiz": "Rückkehrentscheidung, Abs 1 bis 5 und Abs 8 (Durchsetzbarkeit)"
     },
