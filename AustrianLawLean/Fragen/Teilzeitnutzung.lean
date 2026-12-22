@@ -86,29 +86,28 @@ theorem frage_ferienwohnung_ein_jahr :
     imAnwendungsbereich { jahresvertrag with letzterTag := ⟨2028, 12, 31⟩ } = true := by decide
 
 open TNG.Abgrenzung in
-/-- **Frage:** Ich habe bei einer Verkaufsveranstaltung im Urlaubshotel einen Timesharing-Vertrag über zehn Jahre
-    unterschrieben (nicht in den Geschäftsräumen des Verkäufers). Gilt für meinen Rücktritt das Fern- und
-    Auswärtsgeschäfte-Gesetz?
+/-- **Frage:** Ich habe bei einer Verkaufsveranstaltung im Urlaubshotel, zu der mich der Verkäufer eingeladen hat, nach
+    Verkaufsgesprächen einen Timesharing-Vertrag über zehn Jahre um 15.000 Euro unterschrieben (nicht in den Geschäftsräumen
+    des Verkäufers, kein Versicherungsvertrag). Gilt für meinen Rücktritt das Fern- und Auswärtsgeschäfte-Gesetz?
     **Antwort:** Nein, nach § 1 Abs 2 Z 9 FAGG gilt das FAGG nicht für Verträge im Geltungsbereich der Richtlinie 2008/122/EG;
     als solcher gilt im Modell ein Vertrag im Anwendungsbereich des TNG 2011 (*Anwendung*). Es gilt das Rücktrittsrecht nach
-    § 8 Abs 1 TNG. Nach dem Wortlaut schließt § 3 Abs 3 Z 4 KSchG (nur FAGG und VersVG) das Rücktrittsrecht nach § 3 KSchG
-    bei einem solchen Vertrag nicht aus; ob das TNG es verdrängt, ist im Modell offen (keine Entscheidung im RIS gefunden). -/
+    § 8 Abs 1 TNG. Nach dem österreichischen Wortlaut schließt § 3 Abs 3 Z 4 KSchG (nur FAGG und VersVG) das Rücktrittsrecht
+    nach § 3 KSchG nicht aus; ob das TNG oder die Richtlinie es verdrängt, ist im Modell offen. -/
 theorem frage_verkaufsveranstaltung_urlaub :
-    unterFagg zehnJahre true = false ∧ tngRuecktrittsrecht zehnJahre = true ∧
-    KSchG.Ruecktritt.hatRuecktrittsrecht (kschgGeschaeft zehnJahre hotelVerkauf true false) = true := by decide
+    unterFagg zehnJahre true .offen = .nein ∧ tngRuecktrittsrecht zehnJahre = true ∧
+    kschgRecht zehnJahre hotelVerkauf true false .offen = .ja := by decide
 
 open TNG.Abgrenzung in
-/-- **Frage:** Ich habe nie die gesetzlich vorgeschriebenen Informationen zum Timesharing erhalten, bekam aber das
-    Rücktrittsformular. Der Vertrag wurde am 1. März 2027 bei einer Verkaufsveranstaltung geschlossen, eine Urkunde mit
-    Belehrung nach dem KSchG bekam ich nie; das Vertragsdokument samt Formblatt habe ich am Abschlusstag bekommen. Wie lange kann ich zurücktreten?
-    **Antwort:** Offen. Nach dem TNG (§ 9 Abs 1) endet die Frist bei diesem Mangel nach drei Monaten und 14 Tagen, im Modell
-    106 Tage nach dem Abschluss; nach § 3 Abs 1 KSchG wären es zwölf Monate und 14 Tage (im Modell 379 Tage), wenn das Recht
-    nach dem KSchG neben dem TNG besteht. Ob das TNG es verdrängt, ist nicht entschieden: Das Ende bleibt zwischen dem
-    106. und dem 379. Tag offen. -/
+/-- **Frage:** Derselbe Kauf, geschlossen am 1. Juni 2028. Ich habe am selben Tag das Vertragsdokument und das
+    Rücktrittsformular bekommen, die vorgeschriebenen Informationen (samt Formblatt nach § 5 Abs 2 TNG) aber nie, und auch keine
+    Urkunde mit Belehrung nach dem KSchG. Wie lange kann ich zurücktreten?
+    **Antwort:** Offen. Nach dem TNG (§ 9 Abs 1) endet die Frist bei diesem Mangel nach drei Monaten und 14 Tagen, hier am
+    15. September 2028; nach § 3 Abs 1 KSchG wären es zwölf Monate und 14 Tage (15. Juni 2029), wenn dieses Recht neben dem TNG
+    besteht. Ob das TNG oder die Richtlinie es verdrängt, ist nicht entschieden. -/
 theorem frage_frist_ohne_informationen :
-    gesamtende .offen (TNG.Ruecktritt.endeKumulativ ohneInformationen.lage) (some (kschgEnde ohneInformationen none)) =
-      .offen ∧
-    TNG.Ruecktritt.endeKumulativ ohneInformationen.lage = ohneInformationen.abschluss.toTag + 106 ∧
-    kschgEnde ohneInformationen none = ohneInformationen.abschluss.toTag + 379 := by decide
+    endeFuerVertrag zehnJahre hotelVerkauf true false .offen .offen
+        (TNG.Ruecktritt.endeKumulativ ohneInformationen.lage) (kschgEnde ohneInformationen none) = .offen ∧
+    TNG.Ruecktritt.endeKumulativ ohneInformationen.lage = (⟨2028, 9, 15⟩ : Grundlagen.Datum).toTag ∧
+    kschgEnde ohneInformationen none = (⟨2029, 6, 15⟩ : Grundlagen.Datum).toTag := by decide
 
 end AustrianLawLean.Fragen.Teilzeitnutzung
