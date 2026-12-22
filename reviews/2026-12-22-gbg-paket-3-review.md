@@ -194,3 +194,7 @@ Alle Befunde am Normtext geprüft (RIS, BGBl. I Nr. 112/2003 Art XXXII § 1 und 
 * B15: behoben: Übergangsvorschriften 2005 und 2009 in Modulköpfen und Paketbericht angeführt.
 * B16: behoben: `Urkundennachweis` über `neuesRecht`; Docstrings nennen Abs 6 Z 1 und 2; Kopfsatz auf die Stichtage der Novellen eingeschränkt.
 * B17: behoben: gewöhnlicher Weg zuerst, Annahmen (Pfandrecht, heutiger Betrag) genannt.
+
+## Gate
+
+Volles Gate am 22. 12. 2026 auf 4b62ec52: alle Prüfungen grün; Negativkontrollen übersprungen, weil kein Prüfcode geändert ist.
