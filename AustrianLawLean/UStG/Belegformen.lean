@@ -256,7 +256,7 @@ def ticket (f : Fahrschein) : Fahrausweis :=
     (`Rechnung.ordnungsgemaess`), nicht diese Funktion. -/
 def selbstabrechnung (u : Rechnung.Umstaende) (r : Rechnung.Rechnung)
     (abnehmer berechtigt einig bezeichnet zugeleitet : Bool) (steuer bestritten : Nat) : Abrechnung :=
-  if u.kleinunternehmer || u.reverseChargeEu || u.reverseCharge || !abnehmer ||
+  if u.kleinunternehmer || Rechnung.schuldetEmpfaenger u || !abnehmer ||
       !(r.steuerbetrag || Rechnung.kleinbetrag u r) then .nichtAnwendbar
   else if decide (r.gesamtbetrag ≤ steuer) || steuer == 0 then .unplausibel
   else gutschrift berechtigt einig (bezeichnet && Rechnung.ordnungsgemaess u r) zugeleitet steuer bestritten
