@@ -36,3 +36,18 @@ Eine weitere frische Gegenprüfung (Claude) verglich die neuen Angaben in den Mo
 | 3 | 3 | alle sieben VOEG-Rechtssätze liegen vor der geltenden Fassung | so formuliert |
 | 4 | 3 | `KGEG/Anspruch.lean`: RS0117915 nennt keinen Zeitpunkt | ‚aufrechte Staatsbürgerschaft, nicht bloß eine frühere‘ |
 | 5 | 3/4 | `klage_vor_ablauf_olg` entfaltet nur die Definition | als ausgewiesen gekennzeichnet, aus der Modultabelle entfernt |
+
+## Nachtrag: Schlussdurchsicht (22. 12. 2026)
+
+Alle Satzaussagen gegen ihre Docstrings, die Entscheidungsfunktionen gegen den Gesetzestext, die Rechtsprechungsangaben gegen die
+gespeicherten RIS-Seiten und die Übergangsbestimmungen jedes Gesetzes gelesen (Claude). Kein falsches Ergebnis im Modell gefunden.
+
+* **Übergangsrecht:** KGEG §§ 21, 21a, 23 (genannt, abgelaufen); PolBEG § 17 Abs 1 (genannt); VOEG § 19 Abs 1 und 2 (Unfälle vor dem
+  1. 7. 2007) und Wr. LBG § 40 Abs 2 bis 4 (alte Bewilligungen) fehlten in den Modulköpfen und stehen jetzt unter „Nicht modelliert“.
+* **Fristende:** § 19 Abs 6 Wr. LBG verschiebt nach dem Text; bei §§ 18 und 25a Wr. LBG ist die Verschiebung offen; bei der Höchstdauer
+  des § 10 Abs 1 Wr. LBG war die fehlende Verschiebung nicht genannt, jetzt als Lesart. § 9 Abs 1 Z 2 PolBEG ist eine Wartefrist.
+* **PolBEG § 9 Abs 1:** Das OLG Wien (14 R 110/25m) prüfte den Fristablauf am Schluss der Verhandlung, das Modell am Klagetag. Im Kopf und in der
+  Frage genannt; ob eine verfrühte Klage später zulässig wird, ist nicht modelliert.
+* **PolBEG § 1:** OLG Wien 14 R 12/25z zum gewaltsamen Öffnen von Türen war gelesen, aber nicht genannt; ergänzt.
+* **Fragen:** Staatsbürgerschaft in der Gegenwart (RS0117915), Gutachten vor der Zuerkennung (§ 8 Abs 2 PolBEG: ‚zuerkannt werden soll‘).
+* **Befund** zum PolBEG neu gefasst: Der frühere nannte mit dem Selbstbehalt eine bloße Rechnung.

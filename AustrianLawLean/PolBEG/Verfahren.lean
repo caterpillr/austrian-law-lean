@@ -28,6 +28,8 @@ Annahmen (Lesarten):
 * **Ob die Aufzählung in § 9 Abs 1 abschließend ist, bleibt Eingabe.** Der Text sagt ‚können … geltend gemacht werden 1. … oder
   2.‘ und nicht ‚nur‘. Trifft keiner der beiden Wege zu, ist die Antwort ‚nein‘ nur, wenn der Aufrufer die Aufzählung als
   abschließend wertet, sonst `offen` (`klage_lesarten`).
+* **Klagetag:** Das Modell prüft den Tag, an dem geklagt wird. Ob eine verfrühte Klage zulässig wird, wenn Bescheid oder Fristablauf
+  bis zum Schluss der Verhandlung eintreten (darauf stellte OLG Wien 14 R 110/25m ab), ist nicht modelliert.
 * **Einlangen:** Der Aufrufer gibt den Tag ein, an dem der Antrag beim Bundesminister als eingebracht gilt, also auch nach der
   Fiktion des § 7 Abs 2.
 * **Verzicht ist nicht eingegeben.** Ob ein Verzicht nach dem Bescheid nur den Weg über den Bescheid (Z 1) oder die Klage insgesamt
@@ -50,6 +52,7 @@ Abgefragt am 22. 12. 2026 (RIS-Web, Justiz): Normsuche ‚PolBEG §9‘ ohne Tre
 * OLG Wien 14 R 110/25m vom 6. 11. 2025 (ECLI:AT:OLG0009:2025:01400R00110.25M.1106.000), zweite Instanz, tragend: Ein Antrag war
   gestellt, ein Bescheid noch nicht erlassen und die drei Monate nicht abgelaufen; die Zurückweisung der Klage wegen Unzulässigkeit
   des Rechtswegs wurde bestätigt. Das Gericht: »Bevor diese Voraussetzungen erfüllt sind, ist der ordentliche Rechtsweg unzulässig.«
+  Es prüfte den Ablauf der drei Monate am Tag des Schlusses der Verhandlung erster Instanz, nicht am Tag der Klage.
 * OLG Wien 14 R 47/25x vom 2. 5. 2025 (ECLI:AT:OLG0009:2025:01400R00047.25X.0502.000), zweite Instanz, beiläufig: dieselbe Aussage als
   Darstellung des Verfahrens; entschieden wurde eine Klage auf Auszahlung eines bereits zuerkannten Betrags.
 

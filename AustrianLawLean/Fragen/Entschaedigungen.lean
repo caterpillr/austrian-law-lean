@@ -16,7 +16,7 @@ namespace AustrianLawLean.Fragen.Entschaedigungen
 /-! ## Entschädigungen des Bundes -/
 
 open AustrianLawLean.KGEG.Anspruch in
-/-- **Frage:** Ich war als Österreicherin zwei Jahre in Kriegsgefangenschaft, habe keinen Ausschluss nach § 2 KGEG und einen Antrag
+/-- **Frage:** Ich bin Österreicherin und war zwei Jahre in Kriegsgefangenschaft, habe keinen Ausschluss nach § 2 KGEG und einen Antrag
 gestellt. Bekomme ich monatlich 26 Euro?
     **Antwort:** Ja, 26,00 Euro im Monat (§ 4 Abs 1 KGEG, Stufe ‚mindestens zwei Jahre‘), zwölfmal jährlich. -/
 theorem frage_kgeg_zwei_jahre : leistungsErgebnis beispielKriegsgefangener .nein 24 = .betrag 2600 := by
@@ -29,8 +29,8 @@ theorem frage_kgeg_zwei_monate : leistungsErgebnis beispielKriegsgefangener .nei
   decide
 
 open AustrianLawLean.PolBEG.Verfahren in
-/-- **Frage:** Die Polizei hat mir bei einer Zwangsmaßnahme eine Schadloshaltung von 2 500 Euro zuerkannt. Muss das Innenministerium ein
-Gutachten der Finanzprokuratur einholen?
+/-- **Frage:** Das Innenministerium will mir nach einer polizeilichen Zwangsmaßnahme eine Schadloshaltung von 2 500 Euro zuerkennen. Muss es
+vorher ein Gutachten der Finanzprokuratur einholen?
     **Antwort:** Ja, weil der Betrag 2 180 Euro übersteigt (§ 8 Abs 2 PolBEG). -/
 theorem frage_polbeg_gutachten : gutachtenNoetig 250000 = true := by
   decide
@@ -40,7 +40,8 @@ open AustrianLawLean.PolBEG.Verfahren in
 4. 5. 2026 schon gegen den Bund klagen?
     **Antwort:** Nein, nach dem OLG Wien (14 R 110/25m, 6. 11. 2025, zweite Instanz): Ohne Bescheid ist der Rechtsweg bis zum Ablauf
     der drei Monate unzulässig. Der Wortlaut des § 9 Abs 1 PolBEG sagt allein nicht ‚nur‘; liest man ihn ohne diese Rechtsprechung,
-    bleibt es offen. -/
+    bleibt es offen. Das Gericht stellte auf den Schluss der Verhandlung ab; ob eine verfrühte Klage zulässig wird, wenn die drei
+    Monate während des Verfahrens ablaufen, sagt das Modell nicht. -/
 theorem frage_polbeg_klage :
     klageOhneVerzichtW false ⟨2026, 3, 2⟩ ⟨2026, 5, 4⟩ .ja = .nein ∧
     klageOhneVerzichtW false ⟨2026, 3, 2⟩ ⟨2026, 5, 4⟩ .offen = .offen := by

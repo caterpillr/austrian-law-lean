@@ -69,7 +69,10 @@ Entscheidungen. Keine davon ist ein Rechtssatz oder betrifft § 2 Abs 2.
 
 * OLG Wien 14 R 12/25z vom 14. 2. 2025 (ECLI:AT:OLG0009:2025:01400R00012.25Z.0214.000), zweite Instanz: Für die Haftung nach dem PolBEG
   ist der Vollzugsbereich entscheidend, in dem das Organ bei der Zwangsausübung tätig war, nicht, ob es organisatorisch dem Bund
-  zuzurechnen ist. Das stimmt mit den getrennten Eingaben `organSicherheitsdienst` und `zwangImBundesVollzug` überein.
+  zuzurechnen ist. Das stimmt mit den getrennten Eingaben `organSicherheitsdienst` und `zwangImBundesVollzug` überein. Außerdem: »Das
+  gewaltsame Öffnen von Türen ist damit mitumfasst« (das Gericht beruft sich auf die Gesetzesmaterialien, wonach § 1 die Ausübung
+  unmittelbaren physischen Zwangs erfasst und nicht nur den Waffengebrauch im engeren Sinn; die Materialien selbst sind hier nicht
+  gelesen). Bei einer aufgebrochenen Tür spricht das für `massnahmeWaffGG` = `ja`; die Wertung bleibt beim Aufrufer.
 * OGH 1 Ob 129/02f vom 25. 6. 2002 (ECLI:AT:OGH0002:2002:0010OB00129.02F.0625.000): nennt § 2 in Verbindung mit §§ 7, 9, 10 PolBEG
   unter den Tatbeständen einer Gefährdungshaftung, die neben der Amtshaftung stehen. Zu den Voraussetzungen des § 1 sagt er nichts
   Eigenes; die Konkurrenz (§ 10) ist nicht modelliert.

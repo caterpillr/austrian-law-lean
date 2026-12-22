@@ -75,6 +75,8 @@ nicht gelesen. Alle sieben sind vor der geltenden Fassung des § 4 (seit 23. 12.
 * Die Fristen (drei Monate nach § 5 Abs 6, vier Wochen nach § 8 Abs 3) und das Verfahren nach § 5 Abs 6 bis 9.
 * § 4 Abs 6 (Sachschäden) und § 7 (Gurten- und Helmpflicht): siehe `Sachschaden`.
 * Die Pflichten des Geschädigten nach § 10 (Meldung, Mitwirkung, Schadenminderung).
+* § 19 Abs 1 und 2: Das Gesetz gilt für Schadensfälle nach dem 30. 6. 2007; für ältere gilt das Bundesgesetz über den erweiterten
+  Schutz der Verkehrsopfer, BGBl. Nr. 322/1977, weiter. Das Modell fragt nicht nach dem Unfalltag.
 * Die Anwendung der Ziffer 5 und der Fassung 2023 auf ältere Anträge (§ 19 Abs 6): Das Modell rechnet mit der geltenden Fassung.
 
 Keine Rechtsauskunft. Siehe README.

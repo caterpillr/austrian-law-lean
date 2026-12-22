@@ -62,7 +62,9 @@ Handlung vorliegt, wer: 1. den Vorschriften betreffend die Anzeigepflicht eines 
 * **§ 2 Abs 6 und die Ausnahme des § 1 Abs 5 Z 2:** Der Wortlaut des Abs 6 nimmt Fehlgeburten unter 120 mm nicht aus;
   das Modell folgt dem Wortlaut. Ob die Anzeige dort noch sinnvoll ist (es gibt keine Totenbeschau), sagt das Gesetz nicht.
 * **Vier Wochen** (§ 10 Abs 1) sind 28 Tage; ob der Tag der Unterbringung mitzählt, sagt das Gesetz nicht. `dauerZulaessig`
-  zählt gegebene Tage; `unterbringungBis` rechnet aus dem Datum beide Zählweisen und lässt den Tag dazwischen offen.
+  zählt gegebene Tage; `unterbringungBis` rechnet aus dem Datum beide Zählweisen und lässt den Tag dazwischen offen. Es ist die
+  Höchstdauer eines Zustands, keine Frist für eine Handlung: Eine Verschiebung auf den nächsten Werktag nennt das Gesetz hier (anders
+  als in § 19 Abs 6) nicht, das Modell rechnet sie nicht (*Lesart*).
 * **Lebenszeichen und Gewicht** sind Tatsachen des Aufrufers (Pflichtfelder); die Feststellung trifft die Ärztin oder der Arzt.
 
 ## Rechtsprechung
@@ -83,7 +85,7 @@ wurde zu §§ 1, 2 und 10 keine Rechtsprechung gefunden.
 
 * Ohne jedes Lebenszeichen trennen 500 Gramm die Totgeburt von der Fehlgeburt (`einordnung_gewichtsgrenze`); 120 mm
   Scheitelsteißlänge trennen nur die Fehlgeburt mit Totenbeschau von der ohne (`einordnung_laengengrenze`). Atmung und ein
-  anderes Lebenszeichen zusammen ergeben bei jedem Gewicht ein lebendgeborenes Kind (`lebenszeichen_keine_totgeburt`);
+  anderes Lebenszeichen zusammen schließen bei jedem Gewicht Tot- und Fehlgeburt aus (`lebenszeichen_keine_totgeburt`);
   liegt nur eines von beiden vor, ist der Wortlaut ab 500 Gramm offen (`einordnung_offen_gdw`).
 * Die Anzeigepflicht nach § 2 Abs 2 und 3 trifft in der Funktion `anzeigegruppe` höchstens eine Gruppe (Definition); bewiesen ist, dass
   die Familie allen späteren Gruppen vorgeht (`anzeigegruppe_erste`), die Mitbewohner nur ohne Familie zum Zug kommen
@@ -187,8 +189,8 @@ def vonTotenbeschauAusgenommen : Einordnung → Bool
   | .fehlgeburtOhneBeschau => true
   | _ => false
 
-/-- § 1 Abs 3 und 4: Atmung und ein anderes Lebenszeichen machen jede Leibesfrucht zu einem lebendgeborenen Kind, gleich
-    wie leicht (nach beiden Lesarten). -/
+/-- § 1 Abs 3 und 4: Atmung und ein anderes Lebenszeichen zusammen schließen Tot- und Fehlgeburt aus, gleich wie leicht die
+    Leibesfrucht ist (nach beiden Lesarten). -/
 theorem lebenszeichen_keine_totgeburt (l : Leibesfrucht) (ha : l.atmung = true) (hb : l.anderesLebenszeichen = true) :
     einordnung l = .keineTotOderFehlgeburt := by
   simp [einordnung, ha, hb]

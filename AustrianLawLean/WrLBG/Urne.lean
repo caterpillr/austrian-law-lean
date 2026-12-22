@@ -118,6 +118,8 @@ Bewilligung“); das Modell übernimmt sie nicht. Abgefragt (ris.py, mit RIS-Gat
   „symbolisch“) eine Wertung ist; ohne Rechenregel keine eigene Funktion.
 * Beisetzung in einer Bestattungsanlage außerhalb von Erdgrabstellen und vorgesehenen Bereichen (etwa Urnennischen, § 20):
   `Ort` kennt sie nicht.
+* § 40 Abs 2 bis 4 (Übergang: Bewilligungen nach dem Gesetz von 1970 bleiben bestehen und gelten als Bewilligungen nach diesem
+  Gesetz; anhängige Verfahren; bestehende Privatbegräbnisstätten nach § 24a): Ob eine alte Bewilligung vorliegt, wird nicht gefragt.
 * Wer „nahe Angehörige“ ist, steht in `WrLBG.Bestattung.naherAngehoeriger`.
 
 Keine Rechtsauskunft. Siehe README.
