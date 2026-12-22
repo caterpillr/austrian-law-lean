@@ -139,6 +139,19 @@
       "dateien": [
         "AustrianLawLean/GKTG/Amtshandlungen.lean"
       ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40243696",
+      "hash": "sha256:beab41fe9c842fa77d44c49bb4b81bc7a80e813485d2f7490942c114562a1460",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Vollzugsgebuehr454.lean"
+      ]
     }
   ],
   "judikatur": [
