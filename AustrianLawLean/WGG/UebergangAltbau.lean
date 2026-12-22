@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.WGG.Wiedervermietung
+import AustrianLawLean.WGG.Inkrafttreten
 
 /-!
 # Übergangsrecht für Altbauten (§ 39 Abs 8 bis 12 und 18 WGG)
@@ -40,6 +41,8 @@ VwGH und VfGH nicht abgefragt.
 
 **Wortlautfragen ohne Entscheidung im Gelesenen:**
 * Abs 8 Satz 1 und Abs 11 nennen das ‚Inkrafttreten der Bestimmungen dieses Bundesgesetzes‘ ohne Tag. Art 4 Abs 1 Z 1 lässt das Gesetz am 31. März 1979, die §§ 13, 14, 15, 18, 19, 21 und 22 aber erst am 1. Jänner 1980 in Kraft treten. `altbau` rechnet beide Lesarten und antwortet nur, wenn sie übereinstimmen.
+* Für Abs 8 spricht Abs 11 (‚nach dem 31. Dezember 1979‘) systematisch für den 1. Jänner 1980: Sonst bliebe zwischen den beiden
+  Tagen eine Lücke, in der weder Abs 8 Satz 1 noch Abs 11 greift. Der Wortlaut sagt das nicht; `altbau` bleibt dort offen.
 * Abs 9 Satz 1 und 2 sind im RIS-Text nach ‚§ 13 Abs. 5‘ durch einen Punkt getrennt; gelesen wird ein Satz (Modul `WGG.Wiedervermietung`).
 
 ## Befunde
@@ -56,6 +59,10 @@ VwGH und VfGH nicht abgefragt.
 * @nicht-modelliert p39/abs18/z6/satz1: Verordnungsauftrag an die Länder; die Länderverordnungen sind nicht gelesen.
 * @nicht-modelliert p39/abs18/z6/satz2: Vorgabe für den Inhalt der Länderverordnung (Wohnungsbedarf, Haushaltsgröße, Einkommen); die Wertung liegt bei der Verordnung.
 
+## Mutationstest
+
+Nach der Behebung der Review-Befunde (22. Dezember 2026, `tools/mutiere.py -j 1`, nur die geänderten Definitionen): 6 gültig, 2 getötet, 4 überlebt, gleichwertig (andere Paragraphennummer oder Schalter Art II mit demselben Inkrafttretenstag).
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -69,10 +76,10 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 /-! ## Abs 8, 11 und 12: Altbau -/
 
 /-- Die beiden Lesarten für den Tag des ‚Inkrafttretens der Bestimmungen dieses Bundesgesetzes‘ (Art 4 Abs 1 Z 1). -/
-def stichtagStammfassung : Datum := ⟨1979, 3, 31⟩
+def stichtagStammfassung : Datum := AustrianLawLean.WGG.Inkrafttreten.stammfassungBeginn 39 false
 
 /-- Die Lesart des Inkrafttretens der §§ 13 ff. -/
-def stichtagEntgeltregeln : Datum := ⟨1980, 1, 1⟩
+def stichtagEntgeltregeln : Datum := AustrianLawLean.WGG.Inkrafttreten.stammfassungBeginn 13 false
 
 /-- Abs 12: erstmaliger Bezug ist der erste Bezug durch einen hiezu berechtigten Vertragspartner. `bezuege`: Tage mit der Angabe,
     ob der Beziehende berechtigt war. `none`: kein berechtigter Bezug bekannt.

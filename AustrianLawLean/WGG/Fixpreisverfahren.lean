@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.WGG.Eigentum
 import AustrianLawLean.WGG.UebergangStichtage
 
@@ -49,6 +50,10 @@ VwGH und VfGH nicht abgefragt.
 
 * @nicht-modelliert p15d/abs1: Ermächtigung, einen Fixpreis zu vereinbaren (‚kann‘); die Bedachtnahme auf § 23 ist eine Wertung, das Preisband nach § 23 Abs 4b und 4c rechnet `WGG.GrundsaetzeFixpreisband`.
 
+## Mutationstest
+
+Nach der Behebung der Review-Befunde (22. Dezember 2026, `tools/mutiere.py -j 1`, nur die geänderten Definitionen): 22 gültig, 22 getötet.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -59,6 +64,7 @@ namespace AustrianLawLean.WGG.Fixpreisverfahren
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.WGG.AnwendungSchlussbestimmung (Massgabe)
+open AustrianLawLean.Grundlagen.Fristende (Regel argKalender)
 
 /-- § 15d Abs 2 mit § 39 Abs 21b: Hat das Gericht den Preis festzusetzen? Einwendungen binnen sechs Monaten nach dem schriftlichen
     Angebot und festgestellte offenkundige Unangemessenheit; nicht, wenn die alten Preisbestimmungen an die Stelle des § 15d
@@ -66,9 +72,11 @@ open AustrianLawLean.WGG.AnwendungSchlussbestimmung (Massgabe)
 
     @key p15d/abs2 -/
 def gerichtHatFestzusetzen (antragAlt : Option Datum) (monateSeitAngebot : Nat) (offenkundigUnangemessen : Wertung) : Wertung :=
+  let nach15d := Wertung.und (Wertung.ofBool (WGG.Eigentum.einwendungRechtzeitig monateSeitAngebot)) offenkundigUnangemessen
   match WGG.UebergangStichtage.preisregel21b antragAlt with
   | .bisherig => .nein
-  | _ => Wertung.und (Wertung.ofBool (WGG.Eigentum.einwendungRechtzeitig monateSeitAngebot)) offenkundigUnangemessen
+  | .offen => if nach15d = .nein then .nein else .offen
+  | _ => nach15d
 
 /-- § 15d Abs 3: Der maßgebliche Preis: der gerichtliche, wenn er festzusetzen ist, sonst der angebotene; unklar (`none`), solange
     das offen ist.
@@ -95,20 +103,6 @@ inductive Erklaerung3 where
   | zumGerichtlichenPreis
   deriving DecidableEq, Repr
 
-/-- § 15e Abs 3: Ist die Erklärung wirksam? Binnen sechs Monaten, schriftlich, mit Übernahme aller Verpflichtungen nach § 15b
-    Abs 1 lit d; beim Erwerb zum gerichtlichen Preis muss er festgesetzt sein.
-
-    @key p15e/abs3/satz1 p15e/abs3/lita p15e/abs3/litb -/
-def erklaerungWirksam (inhalt : Erklaerung3) (monate : Nat) (schriftlich uebernahme gerichtlicherPreisFestgesetzt : Bool) : Wertung :=
-  Wertung.ofBool (WGG.Eigentum.erklaerungRechtzeitig monate && schriftlich && uebernahme &&
-    (inhalt == .angebotAnnehmen || gerichtlicherPreisFestgesetzt))
-
-/-- § 15e Abs 3 letzter Teil: Wird der Erklärende Wohnungseigentumsbewerber? Mit Erfüllung der Zahlungsverpflichtungen.
-
-    @key p15e/abs3/litb -/
-def wohnungseigentumsbewerber (erklaerung : Wertung) (zahlungErfuellt : Bool) : Wertung :=
-  Wertung.und erklaerung (Wertung.ofBool zahlungErfuellt)
-
 /-- § 15e Abs 3a: Das Ende der Fristen nach Abs 3: ohne rechtzeitige Einwendungen das reguläre Ende, sonst frühestens drei
     Monate nach der rechtskräftigen Entscheidung (`none`: noch nicht rechtskräftig).
 
@@ -119,6 +113,27 @@ def fristEnde3a (regulaeresEnde : Datum) (einwendungRechtzeitig : Bool) (rechtsk
       let spaeter := Datum.plusMonate r 3
       if Datum.lt regulaeresEnde spaeter then spaeter else regulaeresEnde)
   else some regulaeresEnde
+
+/-- § 15e Abs 3: Ist die Erklärung wirksam? Schriftlich, mit Übernahme aller Verpflichtungen nach § 15b Abs 1 lit d, beim Erwerb
+    zum gerichtlichen Preis nach dessen Festsetzung, und rechtzeitig: bis zum Fristende aus `fristEnde3a` (ein freier letzter Tag
+    rückt nach § 903 Satz 3 ABGB, `Regel.zivilrecht`), sodass beide Funktionen nie auseinanderlaufen. Steht wegen fehlender
+    Rechtskraft kein Ende fest, ist eine Erklärung bis zum regulären Ende rechtzeitig (Abs 3a verlängert nur), eine spätere offen.
+    `regulaeresEnde`: das Ende der sechs Monate, Eingabe.
+
+    @key p15e/abs3/satz1 p15e/abs3/lita p15e/abs3/litb -/
+def erklaerungWirksam (inhalt : Erklaerung3) (erklaertAm regulaeresEnde : Datum) (einwendungRechtzeitig : Bool)
+    (rechtskraft : Option Datum) (schriftlich uebernahme gerichtlicherPreisFestgesetzt : Bool) : Wertung :=
+  if schriftlich && uebernahme && (inhalt == .angebotAnnehmen || gerichtlicherPreisFestgesetzt) then
+    match fristEnde3a regulaeresEnde einwendungRechtzeitig rechtskraft with
+    | some e => (Regel.zivilrecht.ende (argKalender .offen) e.toTag).rechtzeitig erklaertAm.toTag
+    | none => if Datum.le erklaertAm regulaeresEnde then .ja else .offen
+  else .nein
+
+/-- § 15e Abs 3 letzter Teil: Wird der Erklärende Wohnungseigentumsbewerber? Mit Erfüllung der Zahlungsverpflichtungen.
+
+    @key p15e/abs3/litb -/
+def wohnungseigentumsbewerber (erklaerung : Wertung) (zahlungErfuellt : Bool) : Wertung :=
+  Wertung.und erklaerung (Wertung.ofBool zahlungErfuellt)
 
 /-- § 15e Abs 4: § 37 Abs 1 WEG 2002 ist nicht anzuwenden, wenn die Übertragung nach § 15e erfolgt.
 
@@ -131,12 +146,13 @@ def weg37Abs1Anwendbar (uebertragungNach15e : Bool) : Wertung := if uebertragung
 theorem preis_faelle :
     gerichtHatFestzusetzen none 6 .ja = .ja ∧ gerichtHatFestzusetzen none 7 .ja = .nein ∧
     gerichtHatFestzusetzen none 3 .nein = .nein ∧ gerichtHatFestzusetzen none 3 .offen = .offen ∧
-    gerichtHatFestzusetzen (some ⟨2002, 7, 1⟩) 3 .ja = .ja ∧ massgeblicherPreis .ja 100 80 = some 80 ∧
-    massgeblicherPreis .nein 100 80 = some 100 ∧ massgeblicherPreis .offen 100 80 = none := by decide
+    gerichtHatFestzusetzen (some ⟨2002, 7, 2⟩) 3 .ja = .ja ∧ gerichtHatFestzusetzen (some ⟨2002, 7, 1⟩) 3 .ja = .offen ∧
+    gerichtHatFestzusetzen (some ⟨2002, 7, 1⟩) 7 .ja = .nein ∧ massgeblicherPreis .ja 100 80 = some 80 ∧
+    massgeblicherPreis .nein 100 80 = some 100 ∧ massgeblicherPreis .offen 100 80 = none := by decide +kernel
 
 /-- § 39 Abs 21b: Wer auf Einladung bis 30. Juni 2002 nach der Fassung 2001 beantragt hat, ist von § 15d ausgenommen. -/
 theorem altantrag_ohne_preisfestsetzung :
-    gerichtHatFestzusetzen (some ⟨2002, 6, 30⟩) 3 .ja = .nein := by decide
+    gerichtHatFestzusetzen (some ⟨2002, 6, 30⟩) 3 .ja = .nein := by decide +kernel
 
 /-- § 15e Abs 2: Jede Voraussetzung ist nötig. -/
 theorem abs2_faelle :
@@ -144,13 +160,22 @@ theorem abs2_faelle :
     gerichtOhneAngebot true true true false = .nein ∧ gerichtOhneAngebot true false false false = .nein ∧
     gerichtOhneAngebot true false true true = .nein := by decide
 
-/-- § 15e Abs 3: sechs Monate, Schriftform, Übernahme; lit b braucht den festgesetzten Preis. -/
+/-- § 15e Abs 3 und 3a: Frist (der 31. Mai 2026 ist ein Sonntag), Schriftform, Übernahme; lit b braucht den festgesetzten Preis;
+    mit Einwendungen läuft die Frist bis drei Monate nach der Rechtskraft. -/
 theorem abs3_faelle :
-    erklaerungWirksam .angebotAnnehmen 6 true true false = .ja ∧ erklaerungWirksam .angebotAnnehmen 7 true true false = .nein ∧
-    erklaerungWirksam .angebotAnnehmen 1 false true false = .nein ∧ erklaerungWirksam .angebotAnnehmen 1 true false false = .nein ∧
-    erklaerungWirksam .zumGerichtlichenPreis 1 true true false = .nein ∧ erklaerungWirksam .zumGerichtlichenPreis 1 true true true = .ja ∧
+    erklaerungWirksam .angebotAnnehmen ⟨2026, 6, 1⟩ ⟨2026, 5, 31⟩ false none true true false = .ja ∧
+    erklaerungWirksam .angebotAnnehmen ⟨2026, 6, 2⟩ ⟨2026, 5, 31⟩ false none true true false = .nein ∧
+    erklaerungWirksam .angebotAnnehmen ⟨2026, 4, 7⟩ ⟨2026, 4, 3⟩ false none true true false = .offen ∧
+    erklaerungWirksam .angebotAnnehmen ⟨2026, 3, 2⟩ ⟨2026, 6, 1⟩ false none false true false = .nein ∧
+    erklaerungWirksam .angebotAnnehmen ⟨2026, 3, 2⟩ ⟨2026, 6, 1⟩ false none true false false = .nein ∧
+    erklaerungWirksam .zumGerichtlichenPreis ⟨2026, 3, 2⟩ ⟨2026, 6, 1⟩ false none true true false = .nein ∧
+    erklaerungWirksam .zumGerichtlichenPreis ⟨2026, 3, 2⟩ ⟨2026, 6, 1⟩ false none true true true = .ja ∧
+    erklaerungWirksam .angebotAnnehmen ⟨2026, 8, 3⟩ ⟨2026, 6, 1⟩ true (some ⟨2026, 5, 4⟩) true true false = .ja ∧
+    erklaerungWirksam .angebotAnnehmen ⟨2026, 8, 5⟩ ⟨2026, 6, 1⟩ true (some ⟨2026, 5, 4⟩) true true false = .nein ∧
+    erklaerungWirksam .angebotAnnehmen ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ true none true true false = .ja ∧
+    erklaerungWirksam .angebotAnnehmen ⟨2027, 1, 4⟩ ⟨2026, 6, 1⟩ true none true true false = .offen ∧
     wohnungseigentumsbewerber .ja true = .ja ∧ wohnungseigentumsbewerber .ja false = .nein ∧
-    wohnungseigentumsbewerber .nein true = .nein := by decide
+    wohnungseigentumsbewerber .nein true = .nein := by decide +kernel
 
 /-- § 15e Abs 3a: mit Einwendungen frühestens drei Monate nach Rechtskraft; ein späteres reguläres Ende bleibt. -/
 theorem fristende3a_faelle :

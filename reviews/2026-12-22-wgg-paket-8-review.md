@@ -169,3 +169,29 @@ RIS: zwei Abrufe (§ 13 und § 14d, Fassung 31. 12. 2015), mit Pause. Worktree u
 ## Zahl je Klasse
 
 Klasse 1: 5. Klasse 2: 7. Klasse 3: 3. Klasse 4: 4. Summe 19.
+
+## Behebung
+
+Alle 19 Befunde am Normtext nachgeprüft; alle tragen.
+
+1. `verwaltungsvereinigung3` rechnet beide Stichtage der Stammfassung (`Inkrafttreten.stammfassungBeginn`); wo sie auseinandergehen oder die Mitteilung vor dem Inkrafttreten liegt: offen.
+2. Neue Funktion `UebergangBestand.fristBis` über `Regel.zivilrecht.ende`; ob § 903 Satz 3 ABGB trägt, ist bei Abs 3, 3a, 21b, 31 lit a und 36 Satz 2 Lesart (verschobene Tage offen). Baubeginn (Abs 36 Satz 2) und Abs 21c rücken nicht. Für Fristen vor 2000 gilt der Kalender `GmbHG.Uebergang1980.kalender1980`, weil `Datum.toTag` erst ab 2000 zählt.
+3. `erklaerungWirksam` nimmt das Fristende aus `fristEnde3a`; ohne Rechtskraft nach dem regulären Ende offen.
+4. Eine Regimefunktion `Finanzierungsbeitrag.regime17`, alle fünf Funktionen fragen sie; vor 1955 mit Bezug vor dem 1. 7. 2000 offen (Abs 27 weicht nur von § 17 Abs 1 ab).
+5. `Eigentum.litAStand` fragt `anspruch21a` (nach `Eigentum` verschoben); ohne die Angaben offen, wo Abs 21a in Betracht kommt.
+6. Bezugstag ist Pflichteingabe; unbekannt: offen bzw. `none`; Abs 27: `Anspruch.nachAbs27`, `rueckzahlung27` mit derselben Regimefunktion.
+7. `Entgelt`, `Nutzflaechenschluessel`, `BezirksgerichtsVerfahren22` nehmen die `Wertung` aus `UebergangAltbau.altbau`.
+8. Tags abs36/satz4 und abs38 an `VorkaufsrechtDifferenzbetrag`; abs29 an neuer Funktion `Mietrecht.neueFristenAnwendbar29`.
+9. `schlussabrechnungRechtzeitig31` rechnet die Frist bis 30. 6. 2007.
+10. `verfahren36`: früher eingebracht und noch offen ergibt offen; beide Lesarten in den Spannungen.
+11. Im Kopf von `Finanzierungsbeitrag` als nicht modelliert genannt.
+12. `par7Abs3Z6aWeiter6b` sagt ohne die Voraussetzungen offen.
+13. Parameter `Bestimmung31` und Satz `anwendbar31_fuer_alle` gestrichen.
+14. `rueckerstattung33` nimmt den Verwendungstag.
+15. Grenztag-Sätze geändert.
+16. RS0133453 vollständig zitiert.
+17. Spannung zu Abs 32 berichtigt; Abs 11 als systematisches Argument in `UebergangAltbau`.
+18. Paketbericht berichtigt.
+19. Vorbehalte in `site/befunde.md` und den Fragen.
+
+Zusatzfrage 6: Im Kopf von `Wohnungsvergabe` steht, dass der Vorrang des § 8 Abs 4 nicht an `bevorzugungZulaessig` angeschlossen ist.

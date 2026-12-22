@@ -148,6 +148,8 @@ Rücklage (§ 39 Abs 3 Satz 3, `ruecklageHoechst`).
 
 `tools/mutiere.py -j 1`, 22. Dezember 2026, nur die nach dem Review geänderten Definitionen (`ruecklageHoechst`, `ruecklageZulaessig`, `evbRueckerstattungFaellig`, `evbTabelle2026`, `EvbGrenzen.stand2026`): 96 gültig, 94 getötet, 2 überlebt (gleichwertig: ein anderer Tag im selben Jahr ändert den Vergleich mit dem 31. Dezember 1993 nicht).
 
+Nach der Behebung der Review-Befunde (22. Dezember 2026, `tools/mutiere.py -j 1`, nur die geänderten Definitionen): 3 gültig, 3 getötet.
+
 ## Nicht modelliert
 
 * In anderen Modulen: Herstellungs- und Grundkosten (§ 13 Abs 2, 3, 7, 8: `WGG.Herstellungskosten`), Wertsicherung der Beträge
@@ -482,18 +484,19 @@ def ziffer1Betrag (abnuetzungCent : Nat) (tilgungCent : Option Nat) : Nat := til
 def fixpreisGrundlageZulaessig (fall15cLitaZ1 : Bool) : Wertung := if fall15cLitaZ1 then .ja else .offen
 
 /-- § 39 Abs 8 Z 1: Auf Miet- und Nutzungsverträge über Wohnungen und Geschäftsräume in Baulichkeiten, die vor dem Inkrafttreten
-    erstmalig bezogen oder benützungsbewilligt wurden (`altbau`), finden § 14 Abs 1 Z 1, 2 und 8 keine Anwendung.
+    erstmalig bezogen oder benützungsbewilligt wurden, finden § 14 Abs 1 Z 1, 2 und 8 keine Anwendung. `altbau`: das Ergebnis von
+    `WGG.UebergangAltbau.altbau`; ist es offen, bleibt auch die Anwendung offen.
 
     @key p39/abs8/z1 -/
-def abs1Z1Z2Z8Anwendbar (mietOderNutzungsvertragWohnenOderGeschaeft altbau : Bool) : Wertung :=
-  if mietOderNutzungsvertragWohnenOderGeschaeft && altbau then .nein else .ja
+def abs1Z1Z2Z8Anwendbar (mietOderNutzungsvertragWohnenOderGeschaeft : Bool) (altbau : Wertung) : Wertung :=
+  if mietOderNutzungsvertragWohnenOderGeschaeft then Wertung.nicht altbau else .ja
 
 theorem entgeltgrundlagen_beispiele :
     bekanntgabePflichtErfuellt true true true = .ja ∧ bekanntgabePflichtErfuellt true false true = .nein ∧
     bekanntgabePflichtErfuellt false false false = .offen ∧ mitBeitraegenGemindert 1000 300 = 700 ∧
     ziffer1Betrag 100 none = 100 ∧ ziffer1Betrag 100 (some 150) = 150 ∧ fixpreisGrundlageZulaessig true = .ja ∧
-    fixpreisGrundlageZulaessig false = .offen ∧ abs1Z1Z2Z8Anwendbar true true = .nein ∧ abs1Z1Z2Z8Anwendbar true false = .ja ∧
-    abs1Z1Z2Z8Anwendbar false true = .ja := by decide
+    fixpreisGrundlageZulaessig false = .offen ∧ abs1Z1Z2Z8Anwendbar true .ja = .nein ∧ abs1Z1Z2Z8Anwendbar true .nein = .ja ∧
+    abs1Z1Z2Z8Anwendbar true .offen = .offen ∧ abs1Z1Z2Z8Anwendbar false .ja = .ja := by decide
 
 /-! ## Beispiele (Nicht-Leerheit) -/
 

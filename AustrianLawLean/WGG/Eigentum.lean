@@ -79,6 +79,10 @@ Die Anrechnung von 60 vH steht in der Vorfassung vor 2016 (`NOR40105113`) nicht 
 * **§ 15e Abs 1** (`NOR40080557`, ab 1. Oktober 2006): „in den Fällen a) des § 15c lit. a Z 1 nach Ablauf von zehn, höchstens aber fünfzehn Jahren nach erstmaligem Bezug der Baulichkeit (eines nachträglich errichteten weiteren Miet- oder Nutzungsgegenstandes), b) des § 15c lit. a Z 2 nach zehn-, höchstens aber fünfzehnjähriger Dauer seines Miet- oder sonstigen Nutzungsvertrages“. Keine Zahl der Anträge genannt.
 * **§ 15f** (`NOR40080558`, ab 1. Oktober 2006) hatte einen anderen Inhalt: „Erfolgt keine fristgerechte Erklärung gemäß § 15e Abs. 3, tritt anstelle eines Anspruchs gemäß § 15c ein Vorkaufsrecht für weitere fünf Jahre nach Ablauf der Frist“. Eine Beschränkung auf einen Personenkreis gab es darin nicht.
 
+**§ 39 Abs 21a WGG** (`NOR40268886`):
+* § 39 Abs 21a Satz 1: „Der Mieter oder sonstige Nutzungsberechtigte einer nach dem 31. Dezember 1993 aus öffentlichen Mitteln geförderten Wohnung (Geschäftsraum) erwirbt einen Anspruch auf nachträgliche Übertragung in das Wohnungseigentum gemäß § 15c lit. a Z 1, wenn die Bauvereinigung die auf seine Wohnung (Geschäftsraum) im Zeitpunkt des Bezugs der Baulichkeit entfallenden Grundkosten zum überwiegenden Teil innerhalb der ersten drei Jahre ab erstmaligen Bezug neben dem Entgelt eingehoben hat.“
+* § 39 Abs 21a Satz 2: „Bei einer nach dem 31. August 1999 bis zum 30. Juni 2000 aus öffentlichen Mitteln geförderten Wohnung beträgt diese Frist fünf statt drei Jahre; überdies darf die Bauvereinigung für einen Übertragungsanspruch verhindernde Stundungen bei sonstiger Rückzahlungspflicht während der ersten fünf Jahre dem Mieter oder sonstigen Nutzungsberechtigten keine Zinsen verrechnen.“
+
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
@@ -116,6 +120,9 @@ Abgefragt: `ris.py judikatur "WGG §15c"` (Justiz). Nur was im Wortlaut steht:
   40 m² (Geschäftsräume ohne diese Grenze), aufrechte Förderung beim Vertragsabschluss und ein Einmalbetrag über 50 Euro je
   Quadratmeter nach dem 30. Juni 2000 aus einem der beiden Anlässe; dazu der Personenkreis (`ausser_kreis_kein_litA`) und die
   Grenze von 30 Jahren.
+* **Die Grundkosten neben dem Entgelt tragen den Anspruch auch ohne die Schwelle (`abs21a_anspruch`):** Nach § 39 Abs 21a genügt bei
+  Förderung nach dem 31. Dezember 1993, dass die Grundkosten zum überwiegenden Teil in der Frist eingehoben sind. Ohne diese Angabe
+  ist das Ergebnis offen, wo sie etwas ändern könnte.
 * **Lit b ersetzt Voraussetzung c (`bauberechtigte_litB`):** Wer nur Bauberechtigte ist, kann nach § 15b Abs 1 lit c nicht
   übertragen, außer im Fall des § 15c lit b (Abs 3). Die Erleichterung gilt nur für den Anspruch aus dem Angebot, nicht für den aus
   lit a (`bauberechtigte_nur_litB`).
@@ -135,9 +142,15 @@ wird als am 1. August 2019 noch aufrecht behandelt. (6) Für ältere Verträge g
 (§ 39 Abs 37 Satz 3 nennt nur den Einleitungssatz). (7) Die Antragsfenster der Vorfassung verlangen die aufrechte Förderung, weil sie
 die Fälle des § 15c lit a meinen.
 
+**Spannung zu § 39 Abs 21a:** Der Absatz nennt den Anspruch ‚gemäß § 15c lit. a Z 1‘, aber nicht, ob die übrigen Voraussetzungen des
+lit a (40 m², Förderung, 30 Jahre) auch für ihn gelten; Abs 21 verweist auf die §§ 15b bis f. Fehlt eine davon, ist das Ergebnis
+offen; § 15b und der Personenkreis (§ 15f) gelten. Keine Entscheidung dazu gelesen.
+
 ## Mutationstest
 
 `tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 182 Mutanten, 175 gültig, 175 getötet, 0 überlebt, 7 ungültig.
+
+Nach der Behebung der Review-Befunde (22. Dezember 2026, `tools/mutiere.py -j 1`, nur die geänderten Definitionen): 105 gültig, 104 getötet, 1 überlebt (gleichwertig: vertauschte Argumente von `Wertung.oder`).
 
 ## Nicht modelliert
 
@@ -278,15 +291,76 @@ def litA (schwelleCent : Nat) (o : Objekt) (monateSeitErstbezug : Nat) : Bool :=
 def litAVorfassung (schwelleCent : Nat) (o : Objekt) : Bool :=
   o.oeffentlichGefoerdert && o.foerderungAufrechtHeute && schwelleCent < o.einmalbetragCentJeM2 && o.anlass != .sonstiger
 
-/-- § 15c lit a nach dem Vertragszeitpunkt, mit § 15f Abs 1 für neue Verträge. Vor dem 1. Jänner 2002 (Beginn der gelesenen
-    Vorfassung) ist offen.
+/-! ## § 39 Abs 21a: Grundkosten neben dem Entgelt -/
 
-    @key p39/abs37/satz3 -/
-def litAStand (vertragsabschluss : Datum) (schwelleCent : Nat) (o : Objekt) (monateSeitErstbezug : Nat) (imKreis : Wertung) : Wertung :=
+/-- § 39 Abs 21a: Zahl der Jahre ab erstmaligem Bezug, in denen die Grundkosten überwiegend eingehoben sein müssen: drei, bei
+    Förderung nach dem 31. August 1999 bis 30. Juni 2000 fünf; bei Förderung bis 31. Dezember 1993 ist der Absatz nicht
+    anwendbar (`none`).
+
+    @key p39/abs21a/satz1 p39/abs21a/satz2 -/
+def frist21aJahre (gefoerdertAm : Datum) : Option Nat :=
+  if Datum.le gefoerdertAm ⟨1993, 12, 31⟩ then none
+  else if Datum.lt ⟨1999, 8, 31⟩ gefoerdertAm && Datum.le gefoerdertAm ⟨2000, 6, 30⟩ then some 5
+  else some 3
+
+/-- § 39 Abs 21a Satz 1: Erwirbt der Mieter den Anspruch nach § 15c lit a Z 1? Ja, wenn die Bauvereinigung mehr als die Hälfte der auf die
+    Wohnung entfallenden Grundkosten innerhalb der Frist neben dem Entgelt eingehoben hat. Sonst sagt der Absatz nichts (offen).
+
+    @key p39/abs21a/satz1 -/
+def anspruch21a (gefoerdertAm : Datum) (grundkostenCent inFristEingehobenCent : Nat) : Wertung :=
+  if (frist21aJahre gefoerdertAm).isSome && decide (grundkostenCent < 2 * inFristEingehobenCent) then .ja else .offen
+
+/-- § 39 Abs 21a Satz 2 zweiter Halbsatz: Darf für die verhindernde Stundung innerhalb der ersten fünf Jahre Zins verrechnet werden?
+    Bei Förderung in der Zeit des Satz 2 nein; sonst sagt der Halbsatz nichts.
+
+    @key p39/abs21a/satz2 -/
+def stundungsZinsen21a (gefoerdertAm : Datum) : Wertung :=
+  if frist21aJahre gefoerdertAm = some 5 then .nein else .offen
+
+/-- Trägt § 39 Abs 21a den Anspruch? `ja`: die Grundkosten sind überwiegend eingehoben; `nein`: der Absatz gibt nichts (nicht gefördert,
+    Förderung bis 31. Dezember 1993 oder nicht überwiegend eingehoben); `offen`: die Förderung oder die Beträge sind nicht angegeben.
+    `grundkosten`: (auf die Wohnung entfallende Grundkosten, davon innerhalb der Frist neben dem Entgelt eingehoben), in Cent. -/
+def stand21a (o : Objekt) (gefoerdertAm : Option Datum) (grundkosten : Option (Nat × Nat)) : Wertung :=
+  if !o.oeffentlichGefoerdert then .nein
+  else match gefoerdertAm with
+    | none => .offen
+    | some d =>
+      if (frist21aJahre d).isNone then .nein
+      else match grundkosten with
+        | none => .offen
+        | some (g, e) => if anspruch21a d g e = .ja then .ja else .nein
+
+/-- § 15c lit a nach dem Vertragszeitpunkt, mit § 15f Abs 1 für neue Verträge. Vor dem 1. Jänner 2002 (Beginn der gelesenen
+    Vorfassung) ist offen. -/
+def litAStand15c (vertragsabschluss : Datum) (schwelleCent : Nat) (o : Objekt) (monateSeitErstbezug : Nat) (imKreis : Wertung) : Wertung :=
   if nachInkrafttreten2019 vertragsabschluss then
     if litA schwelleCent o monateSeitErstbezug then imKreis else .nein
   else if Datum.lt vertragsabschluss ⟨2002, 1, 1⟩ then .offen
   else Wertung.ofBool (litAVorfassung schwelleCent o)
+
+/-- Was lit a ergibt, wenn § 39 Abs 21a greift: Einmalbetrag und Anlass des § 15c lit a sind dann nicht zu prüfen. Fehlt eine andere
+    Voraussetzung des lit a (Förderung, 40 m², 30 Jahre; bei der Vorfassung aufrechte Förderung), sagt kein Text, ob sie auch hier gilt
+    (offen); der Personenkreis des § 15f gilt für jeden Anspruch nach lit a. -/
+def litAMit21a (vertragsabschluss : Datum) (o : Objekt) (monateSeitErstbezug : Nat) (imKreis : Wertung) : Wertung :=
+  if nachInkrafttreten2019 vertragsabschluss then
+    if decide (monateSeitErstbezug ≤ 360) && o.oeffentlichGefoerdert && (o.geschaeftsraum || decide (40 < o.nutzflaecheM2)) &&
+        o.foerderungBeiAbschluss then imKreis
+    else if imKreis = .nein then .nein else .offen
+  else if Datum.lt vertragsabschluss ⟨2002, 1, 1⟩ then .offen
+  else if o.oeffentlichGefoerdert && o.foerderungAufrechtHeute then .ja else .offen
+
+/-- § 15c lit a mit § 39 Abs 21a: Trägt Abs 21a, genügt eines der beiden Ergebnisse; ist offen, ob er trägt, bleibt es nur dort beim
+    Ergebnis des § 15c, wo Abs 21a daran nichts ändern kann (Lesart: Abs 21a gibt einen Anspruch und nimmt keinen).
+
+    @key p39/abs37/satz3 -/
+def litAStand (vertragsabschluss : Datum) (schwelleCent : Nat) (o : Objekt) (monateSeitErstbezug : Nat) (imKreis : Wertung)
+    (gefoerdertAm : Option Datum) (grundkosten : Option (Nat × Nat)) : Wertung :=
+  let r := litAStand15c vertragsabschluss schwelleCent o monateSeitErstbezug imKreis
+  let r21 := Wertung.oder r (litAMit21a vertragsabschluss o monateSeitErstbezug imKreis)
+  match stand21a o gefoerdertAm grundkosten with
+  | .nein => r
+  | .ja => r21
+  | .offen => if r21 = r then r else .offen
 
 /-- § 15c: die Ansprüche getrennt nach lit a und lit b. `nein` heißt nicht, dass die Übertragung verboten ist; die Bauvereinigung kann
     nach § 15b freiwillig übertragen. -/
@@ -302,9 +376,10 @@ structure Anspruch where
     offen).
 
     @key p15c/litb/satz1 -/
-def anspruch (vertragsabschluss : Datum) (u : Uebertragung) (o : Objekt) (angebot : Bool) (imKreis : Wertung) : Anspruch :=
+def anspruch (vertragsabschluss : Datum) (u : Uebertragung) (o : Objekt) (angebot : Bool) (imKreis : Wertung)
+    (gefoerdertAm : Option Datum) (grundkosten : Option (Nat × Nat)) : Anspruch :=
   { litA := if voraussetzungen15b u false false
-            then litAStand vertragsabschluss schwelleEinmalbetragCent o u.monateSeitErstbezug imKreis else .nein
+            then litAStand vertragsabschluss schwelleEinmalbetragCent o u.monateSeitErstbezug imKreis gefoerdertAm grundkosten else .nein
     litB := if angebot && voraussetzungen15b u false true then
               if nachInkrafttreten2019 vertragsabschluss && o.oeffentlichGefoerdert && o.foerderungAufrechtHeute && imKreis != .ja
               then .offen else .ja
@@ -380,7 +455,7 @@ def erklaerungRechtzeitig (monate : Nat) : Bool := monate ≤ 6
     verbrauchten Erhaltungs- und Verbesserungsbeiträge (Cent, abgerundet), bei Antrag nach § 15e oder Angebot nach § 15c lit b ab
     1. Jänner 2016; für frühere gibt die Funktion nichts an (none).
 
-    @key p39/abs34 p39/abs36/satz4 p39/abs38 -/
+    @key p39/abs34 -/
 def evbAnrechnung (antragOderAngebot : Datum) (nichtVerbrauchtCent : Nat) : Option Nat :=
   if Datum.le ⟨2016, 1, 1⟩ antragOderAngebot then some (nichtVerbrauchtCent * 60 / 100) else none
 
@@ -464,22 +539,27 @@ theorem bauberechtigte_litB (u : Uebertragung) (h : u.nurBauberechtigt = true) :
 
 /-- Die Erleichterung des Abs 3 hilft nur dem Anspruch aus dem Angebot: Ist die Bauvereinigung bloß Bauberechtigte, gibt es nie einen
     Anspruch nach lit a, auch nicht mit Angebot. -/
-theorem bauberechtigte_nur_litB (d : Datum) (u : Uebertragung) (o : Objekt) (a : Bool) (w : Wertung)
-    (h : u.nurBauberechtigt = true) : (anspruch d u o a w).litA = .nein := by
+theorem bauberechtigte_nur_litB (d : Datum) (u : Uebertragung) (o : Objekt) (a : Bool) (w : Wertung) (g : Option Datum)
+    (k : Option (Nat × Nat)) (h : u.nurBauberechtigt = true) : (anspruch d u o a w g k).litA = .nein := by
   simp [anspruch, voraussetzungen15b, h]
 
 /-- Außerhalb des Kreises gibt es bei neuen Verträgen nie einen Anspruch nach lit a. -/
-theorem ausser_kreis_kein_litA (d : Datum) (hd : nachInkrafttreten2019 d = true) (u : Uebertragung) (o : Objekt) (a : Bool) :
-    (anspruch d u o a .nein).litA = .nein := by
-  simp only [anspruch, litAStand, ite_eq_left hd]
+theorem ausser_kreis_kein_litA (d : Datum) (hd : nachInkrafttreten2019 d = true) (u : Uebertragung) (o : Objekt) (a : Bool)
+    (g : Option Datum) (k : Option (Nat × Nat)) : (anspruch d u o a .nein g k).litA = .nein := by
+  have h15 : litAStand15c d schwelleEinmalbetragCent o u.monateSeitErstbezug .nein = .nein := by
+    simp only [litAStand15c, ite_eq_left hd]; split <;> rfl
+  have h21 : litAMit21a d o u.monateSeitErstbezug .nein = .nein := by
+    simp only [litAMit21a, ite_eq_left hd]; split <;> simp
+  simp only [anspruch]
   split
-  · split <;> rfl
+  · simp only [litAStand, h15, h21]
+    cases stand21a o g k <;> simp [Wertung.oder]
   · rfl
 
 /-- Bei älteren Verträgen spielt der Personenkreis keine Rolle (§ 39 Abs 37 Satz 2). -/
 theorem altvertrag_ohne_personenkreis (d : Datum) (hd : nachInkrafttreten2019 d = false) (u : Uebertragung) (o : Objekt) (a : Bool)
-    (w w' : Wertung) : anspruch d u o a w = anspruch d u o a w' := by
-  simp [anspruch, litAStand, hd]
+    (w w' : Wertung) (g : Option Datum) (k : Option (Nat × Nat)) : anspruch d u o a w g k = anspruch d u o a w' g k := by
+  simp [anspruch, litAStand, litAStand15c, litAMit21a, hd]
 
 /-! ## Beispiele (Nicht-Leerheit) -/
 
@@ -505,28 +585,63 @@ def beispielUebertragung : Uebertragung where
     ohne Voraussetzung nach § 15b nichts; außerhalb des Kreises kein lit a, das Angebot bei aufrechter Förderung offen. -/
 theorem anspruch_beispiele :
     let d : Datum := ⟨2019, 8, 1⟩
-    anspruch d beispielUebertragung beispielObjekt false .ja = ⟨.ja, .nein⟩ ∧
-    anspruch d beispielUebertragung beispielObjekt true .ja = ⟨.ja, .ja⟩ ∧
-    anspruch d { beispielUebertragung with monateSeitErstbezug := 420 } beispielObjekt false .ja = ⟨.nein, .nein⟩ ∧
-    anspruch d { beispielUebertragung with monateSeitErstbezug := 420 } beispielObjekt true .ja = ⟨.nein, .ja⟩ ∧
-    anspruch d { beispielUebertragung with preisAngemessen := false } beispielObjekt true .ja = ⟨.nein, .nein⟩ ∧
-    anspruch d beispielUebertragung beispielObjekt true .nein = ⟨.nein, .offen⟩ ∧
-    anspruch d beispielUebertragung beispielObjekt true .offen = ⟨.offen, .offen⟩ ∧
-    anspruch d beispielUebertragung { beispielObjekt with foerderungAufrechtHeute := false } true .nein = ⟨.nein, .ja⟩ ∧
-    anspruch d beispielUebertragung { beispielObjekt with oeffentlichGefoerdert := false } true .nein = ⟨.nein, .ja⟩ := by
+    anspruch d beispielUebertragung beispielObjekt false .ja (some ⟨2008, 1, 1⟩) (some (1000, 0)) = ⟨.ja, .nein⟩ ∧
+    anspruch d beispielUebertragung beispielObjekt true .ja (some ⟨2008, 1, 1⟩) (some (1000, 0)) = ⟨.ja, .ja⟩ ∧
+    anspruch d { beispielUebertragung with monateSeitErstbezug := 420 } beispielObjekt false .ja (some ⟨2008, 1, 1⟩) (some (1000, 0)) = ⟨.nein, .nein⟩ ∧
+    anspruch d { beispielUebertragung with monateSeitErstbezug := 420 } beispielObjekt true .ja (some ⟨2008, 1, 1⟩) (some (1000, 0)) = ⟨.nein, .ja⟩ ∧
+    anspruch d { beispielUebertragung with preisAngemessen := false } beispielObjekt true .ja (some ⟨2008, 1, 1⟩) (some (1000, 0)) = ⟨.nein, .nein⟩ ∧
+    anspruch d beispielUebertragung beispielObjekt true .nein (some ⟨2008, 1, 1⟩) (some (1000, 0)) = ⟨.nein, .offen⟩ ∧
+    anspruch d beispielUebertragung beispielObjekt true .offen (some ⟨2008, 1, 1⟩) (some (1000, 0)) = ⟨.offen, .offen⟩ ∧
+    anspruch d beispielUebertragung { beispielObjekt with foerderungAufrechtHeute := false } true .nein (some ⟨2008, 1, 1⟩) (some (1000, 0)) = ⟨.nein, .ja⟩ ∧
+    anspruch d beispielUebertragung { beispielObjekt with oeffentlichGefoerdert := false } true .nein (some ⟨2008, 1, 1⟩) (some (1000, 0)) = ⟨.nein, .ja⟩ := by
   decide +kernel
 
 /-- Ältere Verträge: keine Grenze von 30 Jahren und keine von 40 m², aber Förderung heute aufrecht; Grenztage 2002 und 2019. -/
 theorem anspruch_altvertrag_beispiele :
     let spaet := { beispielUebertragung with monateSeitErstbezug := 420 }
     let klein := { beispielObjekt with nutzflaecheM2 := 38 }
-    anspruch ⟨2019, 7, 31⟩ spaet klein false .nein = ⟨.ja, .nein⟩ ∧
-    anspruch ⟨2019, 8, 1⟩ spaet klein false .ja = ⟨.nein, .nein⟩ ∧
-    anspruch ⟨2010, 1, 1⟩ spaet { beispielObjekt with foerderungAufrechtHeute := false } false .ja = ⟨.nein, .nein⟩ ∧
-    anspruch ⟨2010, 1, 1⟩ spaet { beispielObjekt with foerderungBeiAbschluss := false } false .ja = ⟨.ja, .nein⟩ ∧
-    anspruch ⟨2002, 1, 1⟩ spaet beispielObjekt false .ja = ⟨.ja, .nein⟩ ∧
-    anspruch ⟨2001, 12, 31⟩ spaet beispielObjekt false .ja = ⟨.offen, .nein⟩ ∧
-    anspruch ⟨2010, 1, 1⟩ spaet beispielObjekt true .nein = ⟨.ja, .ja⟩ := by decide +kernel
+    anspruch ⟨2019, 7, 31⟩ spaet klein false .nein (some ⟨2008, 1, 1⟩) (some (1000, 0)) = ⟨.ja, .nein⟩ ∧
+    anspruch ⟨2019, 8, 1⟩ spaet klein false .ja (some ⟨2008, 1, 1⟩) (some (1000, 0)) = ⟨.nein, .nein⟩ ∧
+    anspruch ⟨2010, 1, 1⟩ spaet { beispielObjekt with foerderungAufrechtHeute := false } false .ja (some ⟨2008, 1, 1⟩) (some (1000, 0)) = ⟨.nein, .nein⟩ ∧
+    anspruch ⟨2010, 1, 1⟩ spaet { beispielObjekt with foerderungBeiAbschluss := false } false .ja (some ⟨2008, 1, 1⟩) (some (1000, 0)) = ⟨.ja, .nein⟩ ∧
+    anspruch ⟨2002, 1, 1⟩ spaet beispielObjekt false .ja (some ⟨2008, 1, 1⟩) (some (1000, 0)) = ⟨.ja, .nein⟩ ∧
+    anspruch ⟨2001, 12, 31⟩ spaet beispielObjekt false .ja (some ⟨2008, 1, 1⟩) (some (1000, 0)) = ⟨.offen, .nein⟩ ∧
+    anspruch ⟨2010, 1, 1⟩ spaet beispielObjekt true .nein (some ⟨2008, 1, 1⟩) (some (1000, 0)) = ⟨.ja, .ja⟩ := by decide +kernel
+
+/-- § 39 Abs 21a: Ein Einmalbetrag unter der Schwelle schadet nicht, wenn die Grundkosten überwiegend eingehoben sind; ohne die
+    Angaben ist es offen, nur bei Förderung bis 31. Dezember 1993 nein. Fehlt eine andere Voraussetzung des lit a, ist offen, ob sie
+    auch hier gilt; der Personenkreis gilt. Die Fristen und die Hälfte als Grenze. -/
+theorem abs21a_anspruch :
+    let d : Datum := ⟨2019, 8, 1⟩
+    let o := { beispielObjekt with einmalbetragCentJeM2 := 100 }
+    let u := beispielUebertragung
+    let lit := fun o k f g => (anspruch d u o false k f g).litA
+    lit o .ja (some ⟨1995, 1, 1⟩) (some (1000, 501)) = .ja ∧ lit o .ja (some ⟨1995, 1, 1⟩) (some (1000, 500)) = .nein ∧
+    lit o .ja (some ⟨1993, 12, 31⟩) (some (1000, 1000)) = .nein ∧ lit o .ja (some ⟨1993, 12, 31⟩) none = .nein ∧
+    lit o .ja (some ⟨1995, 1, 1⟩) none = .offen ∧ lit o .ja none none = .offen ∧
+    lit o .nein (some ⟨1995, 1, 1⟩) (some (1000, 501)) = .nein ∧ lit o .offen (some ⟨1995, 1, 1⟩) (some (1000, 501)) = .offen ∧
+    lit { o with nutzflaecheM2 := 38 } .ja (some ⟨1995, 1, 1⟩) (some (1000, 501)) = .offen ∧
+    lit { o with oeffentlichGefoerdert := false } .ja (some ⟨1995, 1, 1⟩) (some (1000, 501)) = .nein ∧
+    lit beispielObjekt .ja none none = .ja ∧
+    (anspruch ⟨2010, 1, 1⟩ u o false .ja (some ⟨1995, 1, 1⟩) (some (1000, 501))).litA = .ja ∧
+    (anspruch ⟨2010, 1, 1⟩ u { o with foerderungAufrechtHeute := false } false .ja (some ⟨1995, 1, 1⟩) (some (1000, 501))).litA = .offen ∧
+    (anspruch ⟨2001, 1, 1⟩ u o false .ja (some ⟨1995, 1, 1⟩) (some (1000, 501))).litA = .offen ∧
+    frist21aJahre ⟨1993, 12, 31⟩ = none ∧ frist21aJahre ⟨1994, 1, 1⟩ = some 3 ∧ frist21aJahre ⟨1999, 8, 31⟩ = some 3 ∧
+    frist21aJahre ⟨1999, 9, 1⟩ = some 5 ∧ frist21aJahre ⟨2000, 6, 30⟩ = some 5 ∧ frist21aJahre ⟨2000, 7, 1⟩ = some 3 ∧
+    anspruch21a ⟨1995, 1, 1⟩ 1000 501 = .ja ∧ anspruch21a ⟨1995, 1, 1⟩ 1000 500 = .offen ∧
+    anspruch21a ⟨1993, 1, 1⟩ 1000 1000 = .offen ∧ stundungsZinsen21a ⟨1999, 9, 1⟩ = .nein ∧
+    stundungsZinsen21a ⟨1995, 1, 1⟩ = .offen := by decide +kernel
+
+/-- § 39 Abs 21a mit den Grenzen des lit a: bis zum 360. Monat (danach offen); vor dem 1. Jänner 2002 offen. -/
+theorem abs21a_grenzen :
+    let o := { beispielObjekt with einmalbetragCentJeM2 := 100 }
+    let lit := fun v m => (anspruch v { beispielUebertragung with monateSeitErstbezug := m } o false .ja (some ⟨1995, 1, 1⟩)
+      (some (1000, 501))).litA
+    lit ⟨2019, 8, 1⟩ 360 = .ja ∧ lit ⟨2019, 8, 1⟩ 361 = .offen ∧ lit ⟨2002, 1, 1⟩ 204 = .ja ∧
+    lit ⟨2001, 12, 31⟩ 204 = .offen ∧
+    (let flaeche := fun n => (anspruch ⟨2019, 8, 1⟩ beispielUebertragung { o with nutzflaecheM2 := n } false .ja
+        (some ⟨1995, 1, 1⟩) (some (1000, 501))).litA
+     flaeche 40 = .offen ∧ flaeche 41 = .ja) := by decide +kernel
 
 /-- Grenzen: 41 m² genügen, ein Cent über 50 Euro genügt (in der Vorfassung nicht genau 50 Euro); `anspruch` rechnet mit der
     Nominalschwelle; das Angebot braucht die Voraussetzungen des § 15b; die Fenster der Vorfassung für sich. -/
@@ -535,8 +650,8 @@ theorem grenzen_beispiele :
     litA schwelleEinmalbetragCent { beispielObjekt with einmalbetragCentJeM2 := 5001 } 204 = true ∧
     litAVorfassung schwelleEinmalbetragCent { beispielObjekt with einmalbetragCentJeM2 := 5000 } = false ∧
     litAVorfassung schwelleEinmalbetragCent { beispielObjekt with einmalbetragCentJeM2 := 5001 } = true ∧
-    (anspruch ⟨2019, 8, 1⟩ beispielUebertragung { beispielObjekt with einmalbetragCentJeM2 := 6000 } false .ja).litA = .ja ∧
-    (anspruch ⟨2019, 8, 1⟩ { beispielUebertragung with monateSeitErstbezug := 60 } beispielObjekt true .ja).litB = .nein ∧
+    (anspruch ⟨2019, 8, 1⟩ beispielUebertragung { beispielObjekt with einmalbetragCentJeM2 := 6000 } false .ja (some ⟨2008, 1, 1⟩) (some (1000, 0))).litA = .ja ∧
+    (anspruch ⟨2019, 8, 1⟩ { beispielUebertragung with monateSeitErstbezug := 60 } beispielObjekt true .ja (some ⟨2008, 1, 1⟩) (some (1000, 0))).litB = .nein ∧
     imAltenFenster .spaetereUeberlassungGrundkosten 15 0 = true ∧ imAltenFenster .spaetereUeberlassungGrundkosten 16 0 = false ∧
     imAltenFenster .sonstiger 12 150 = false ∧
     antragZulaessig ⟨2006, 9, 30⟩ .spaetereUeberlassungGrundkosten true 11 150 0 = .offen := by decide +kernel
@@ -554,8 +669,8 @@ theorem personenkreis15f_beispiele :
     imPersonenkreis { beispielPerson with aufenthaltSeit := none, gleichgestellt := some .ewr } ⟨2026, 1, 1⟩ = true := by decide +kernel
 
 /-- Bloß Bauberechtigte mit Angebot: nur lit b, obwohl die Voraussetzungen der lit a sonst erfüllt wären. -/
-example : anspruch ⟨2019, 8, 1⟩ { beispielUebertragung with nurBauberechtigt := true } beispielObjekt true .ja = ⟨.nein, .ja⟩ ∧
-    anspruch ⟨2019, 8, 1⟩ { beispielUebertragung with nurBauberechtigt := true } beispielObjekt false .ja = ⟨.nein, .nein⟩ := by
+example : anspruch ⟨2019, 8, 1⟩ { beispielUebertragung with nurBauberechtigt := true } beispielObjekt true .ja (some ⟨2008, 1, 1⟩) (some (1000, 0)) = ⟨.nein, .ja⟩ ∧
+    anspruch ⟨2019, 8, 1⟩ { beispielUebertragung with nurBauberechtigt := true } beispielObjekt false .ja (some ⟨2008, 1, 1⟩) (some (1000, 0)) = ⟨.nein, .nein⟩ := by
   decide +kernel
 
 /-- Fehlende Voraussetzungen der lit a: 40 m² (nicht mehr als 40), Einmalbetrag genau 50 Euro (nicht

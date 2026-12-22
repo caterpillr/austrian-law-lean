@@ -40,6 +40,8 @@ RIS Justiz, Abfrage „WGG §8“ (7 Treffer, alle gelesen): RS0083869, RS008366
 * **Die Aufzählung des Abs 2 ist die einzige Ausnahme vom Beschränkungsverbot (`abs2_faelle`):** Andere Beschränkungen sind unzulässig, die Genossenschaftsbindung nur bei einer Genossenschaft.
 * **Gewaltschutzopfer dürfen bevorzugt werden, ohne die objektiven Gesichtspunkte (`vergabe_faelle`).**
 * **Das Prüfungszeugnis entfällt nur mit amtsärztlichem Gutachten oder nach dem 60. Geburtstag (`abs6_faelle`).** Ob jemand zum vorrangigen Personenkreis gehört, rechnet `WGG.Eigentum.imPersonenkreis` mit dem Ergebnis des Abs 6 als Eingabe.
+  Der Vorrang des Abs 4 (‚auszurichten‘) ist nicht an `bevorzugungZulaessig` angeschlossen: Die Funktion rechnet nur die Bevorzugung
+  nach Abs 3 Satz 2, und welche Folge der Vorrang für die einzelne Vergabe hat, sagt Abs 4 nicht.
 
 **Annahmen:** (1) ‚Angemessene‘ Finanzierungshilfen und objektive Gesichtspunkte sind Wertungen. (2) Die Vergaberegeln des Landesförderungsrechts sind nicht gerechnet.
 

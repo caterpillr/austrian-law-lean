@@ -3,6 +3,7 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.WGG.AnwendungSchlussbestimmung
 import AustrianLawLean.WGG.Entgelt
 import AustrianLawLean.WGG.Finanzierungsbeitrag
+import AustrianLawLean.WGG.UebergangBestand
 
 /-!
 # Stichtagsregeln des § 39 WGG ab der Novelle 2002 und davor (Abs 21 bis 40)
@@ -39,7 +40,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 RIS Justiz, Abfrage „WGG §39“ (31 Treffer, die ersten 10 gelesen; die Entscheidungen zum Altbau stehen in `WGG.UebergangAltbau`):
-* **OGH RS0133453** (`ECLI:AT:OGH0002:2021:RS0133453`): »Gemäß § 39 Abs 33 Satz 2 WGG iVm § 14d Abs 4 WGG idF BGBl I Nr 157/2015 hat die Bauvereinigung alle bis zum 30. 6. 2016 eingehobenen und nicht verbrauchten Erhaltungs- und Verbesserungsbeiträge, auch jene der Grundstufe, unverzüglich zuzüglich der gesetzlichen Verzinsung (§ 1000 ABGB) zurückzuerstatten« (`rueckerstattung33`).
+* **OGH RS0133453** (`ECLI:AT:OGH0002:2021:RS0133453`): »Gemäß § 39 Abs 33 Satz 2 WGG iVm § 14d Abs 4 WGG idF BGBl I Nr 157/2015 hat die Bauvereinigung alle bis zum 30. 6. 2016 eingehobenen und nicht verbrauchten Erhaltungs- und Verbesserungsbeiträge, auch jene der Grundstufe, unverzüglich zuzüglich der gesetzlichen Verzinsung (§ 1000 ABGB) zurückzuerstatten, wenn sie diese nicht innerhalb einer Frist von 20 Kalenderjahren ab deren Einhebung zur Finanzierung einer Erhaltungs- oder Verbesserungsarbeit verwendet hat oder verwendet.« (`rueckerstattung33`).
 * **LG Wiener Neustadt RWN0000020** (`ECLI:AT:LG00239:2016:RWN0000020`, Landesgericht, nicht bindend): »zum 31.12.2000 eine "Bilanz" zu erstellen« (Abs 27; `rueckzahlung27` rechnet ab dem Betrag zum 31. Dezember 2000).
 * **OGH RS0119648** (`ECLI:AT:OGH0002:2004:RS0119648`): »Grundsätzlich gilt die in § 15c lit b nF WGG enthaltene Neuregelung über den Anspruch auf Übertragung in das Wohnungseigentum auf Grund eines verbindlichen Angebots der Bauvereinigung (also auf rechtsgeschäftlicher Basis) seit dem 1. 1. 2002« (zu Abs 21).
 * Nicht zu diesen Absätzen oder zum früheren Recht und darum nicht modelliert: RS0083274, RS0108936, RS0083878 (Rechtslage vor dem 2. WÄG bzw. Gesetz von 1940), RS0128168 (§ 23 Abs 2).
@@ -49,9 +50,19 @@ VwGH und VfGH nicht abgefragt.
 ## Spannungen
 
 **Wortlautfragen ohne Entscheidung im Gelesenen:**
-* Abs 32 lässt die am 31. Dezember 2015 geltenden Wertsicherungsregeln ab 1. Jänner 2016 außer Anwendung; die neuen beginnen nach Art 4 Abs 1q erst am 1. Juli 2016 (`WGG.Inkrafttreten`). Für die Zeit dazwischen sagt keine der beiden Stellen, was gilt.
-* Abs 36 Satz 3 sagt ‚ab deren Inkrafttreten bereits anhängig gemachten‘. Gelesen wird: alle am 1. August 2019 anhängigen und alle später anhängig gemachten.
-* Abs 36 Satz 2 sagt ‚binnen drei Monaten‘; ob der 1. November 2019 noch dazugehört, ist offen gehalten.
+* Abs 32 schaltet ab 1. Jänner 2016 nur die am 31. Dezember 2015 geltende Wertsicherung ab; die neuen Fassungen der §§ 13 Abs 6,
+  14 Abs 7a, 14d Abs 2 und 39 Abs 18 beginnen nach Art 4 Abs 1q am 1. Juli 2016 (`WGG.Inkrafttreten`). Daraus folgt, dass bis dahin
+  die alten Beträge ohne weitere Anpassung gelten (Folgerung, keine Entscheidung gelesen; die Kundmachung BGBl. I Nr. 157/2015 ist
+  nicht gelesen).
+* Abs 36 Satz 3 sagt ‚ab deren Inkrafttreten bereits anhängig gemachten‘. Lesart A: nur die ab 1. August 2019 anhängig
+  gemachten (‚bereits‘ läuft dann leer). Lesart B: ab diesem Tag auch die schon anhängigen. Später eingebrachte sind nach beiden
+  erfasst, schon anhängige sind offen.
+* Abs 36 Satz 2 sagt ‚binnen drei Monaten‘; ob der 1. November 2019 noch dazugehört und ob dieser Feiertag die Anzeige nach § 903
+  Satz 3 ABGB auf den 4. November verschiebt, ist offen gehalten.
+* Abs 21b (‚spätestens bis 30. Juni 2002‘, Sonntag) und Abs 31 lit a (‚bis zum 30. Juni 2007‘, Samstag) nennen feste
+  Kalendertage. § 903 Satz 3 ABGB verschiebt den letzten Tag einer Frist; ob er auch hier gilt, ist eine Lesart: an den
+  verschobenen Tagen offen. Abs 21c und Abs 36 Satz 2 zum Baubeginn knüpfen an eine Tatsache bis zu einem Tag, dort rückt
+  nichts.
 * Abs 27 lit b sagt nicht, ob Teiljahre zählen; gerechnet sind vollendete Jahre wie in `WGG.Finanzierungsbeitrag`.
 
 ## Befunde
@@ -60,28 +71,33 @@ VwGH und VfGH nicht abgefragt.
 * **Die Novellen 2023 und 2025 gelten für Valorisierungen nach ihrem Inkrafttreten auch gegen Verträge (`valorisierung3940_faelle`).**
 * **Ein Rücklagenbeitrag zählt in der Schlussabrechnung zu den verwendeten Beträgen (`abrechnung31_lit_b`):** Das ist eine Lesart von ‚zu berücksichtigen‘.
 
-**Annahmen:** (1) Die Inkrafttretenstage der Novellen sind die in `WGG.Inkrafttreten` und `WGG.VorkaufsrechtDifferenzbetrag` verwendeten (BGBl. I Nr. 85/2019: 1. August 2019). (2) Beträge in Cent, Salden als ganze Zahlen mit Vorzeichen. (3) Die alte Berechnung des § 17 Abs 4 vor dem 1. Juli 2000 ist Eingabe.
+**Annahmen:** (1) Die Inkrafttretenstage der Novellen sind die in `WGG.Inkrafttreten` und `WGG.VorkaufsrechtDifferenzbetrag` verwendeten (BGBl. I Nr. 85/2019: 1. August 2019). (2) Beträge in Cent, Salden als ganze Zahlen mit Vorzeichen. (3) Die alte Berechnung des § 17 Abs 4 vor dem 1. Juli 2000 ist Eingabe. (4) Der Antrag nach Abs 21b ist der auf Einladung gestellte; die in der Einladung gesetzte Frist gilt als gewahrt.
 
 ## Nicht modelliert
 
 * @nicht-modelliert p39/abs23/satz2: RIS-Anmerkung, dass Abs 24 aufgehoben ist.
 * @nicht-modelliert p39/abs28: Buchmäßige Darstellung der Rückzahlungsverpflichtungen des Abs 27 im Jahresabschluss (Bilanzausweis ohne Rechenregel).
 
+## Mutationstest
+
+Nach der Behebung der Review-Befunde (22. Dezember 2026, `tools/mutiere.py -j 1`, nur die geänderten Definitionen): 87 gültig, 83 getötet, 4 überlebt, gleichwertig (rechnerisches Ende auf dem Nachbartag mit demselben verschobenen Ende).
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 39 Abs 21 bis 40 WGG, OGH RS0133453, RS0119648, LG RWN0000020 | `rueckzahlung27_grenzen`, `fassung7Abs7_tage`, `abrechnung31_lit_b`, `valorisierung3940_faelle`
+-- Modultabelle: § 39 Abs 21 bis 40 WGG, OGH RS0133453, RS0119648, LG RWN0000020 | `rueckzahlung27_grenzen`, `schlussabrechnung31_frist`, `abrechnung31_lit_b`, `valorisierung3940_faelle`
 
 namespace AustrianLawLean.WGG.UebergangStichtage
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.WGG.AnwendungSchlussbestimmung (Massgabe anhaengigAm)
+open AustrianLawLean.WGG.UebergangBestand (fristBis)
 
 /-- Der Tag, an dem die Novelle BGBl. I Nr. 85/2019 in Kraft trat (RIS-Metadaten, wie in `WGG.Eigentum`). -/
 def inkrafttreten2019 : Datum := ⟨2019, 8, 1⟩
 
-/-! ## Abs 21 bis 21c: nachträgliche Übertragung -/
+/-! ## Abs 21 bis 21c: nachträgliche Übertragung (Abs 21a in `WGG.Eigentum`) -/
 
 /-- Abs 21: §§ 15b bis 15f gelten für nachträgliche Übertragungen nach dem 31. Dezember 2001; zu früheren sagt der Absatz nichts.
 
@@ -89,38 +105,19 @@ def inkrafttreten2019 : Datum := ⟨2019, 8, 1⟩
 def paragrafen15Gelten21 (uebertragung : Datum) : Massgabe :=
   if Datum.lt ⟨2001, 12, 31⟩ uebertragung then .neu else .nichtGeregelt
 
-/-- Abs 21a: Zahl der Jahre ab erstmaligem Bezug, in denen die Grundkosten überwiegend eingehoben sein müssen: drei, bei
-    Förderung nach dem 31. August 1999 bis 30. Juni 2000 fünf; bei Förderung bis 31. Dezember 1993 ist der Absatz nicht
-    anwendbar (`none`).
-
-    @key p39/abs21a/satz1 p39/abs21a/satz2 -/
-def frist21aJahre (gefoerdertAm : Datum) : Option Nat :=
-  if Datum.le gefoerdertAm ⟨1993, 12, 31⟩ then none
-  else if Datum.lt ⟨1999, 8, 31⟩ gefoerdertAm && Datum.le gefoerdertAm ⟨2000, 6, 30⟩ then some 5
-  else some 3
-
-/-- Abs 21a Satz 1: Erwirbt der Mieter den Anspruch nach § 15c lit a Z 1? Ja, wenn die Bauvereinigung mehr als die Hälfte der auf die
-    Wohnung entfallenden Grundkosten innerhalb der Frist neben dem Entgelt eingehoben hat. Sonst sagt der Absatz nichts (offen;
-    die Ansprüche nach § 15c bleiben in `WGG.Eigentum`).
-
-    @key p39/abs21a/satz1 -/
-def anspruch21a (gefoerdertAm : Datum) (grundkostenCent inFristEingehobenCent : Nat) : Wertung :=
-  if (frist21aJahre gefoerdertAm).isSome && decide (grundkostenCent < 2 * inFristEingehobenCent) then .ja else .offen
-
-/-- Abs 21a Satz 2 zweiter Halbsatz: Darf für die verhindernde Stundung innerhalb der ersten fünf Jahre Zins verrechnet werden?
-    Bei Förderung in der Zeit des Satz 2 nein; sonst sagt der Halbsatz nichts.
-
-    @key p39/abs21a/satz2 -/
-def stundungsZinsen21a (gefoerdertAm : Datum) : Wertung :=
-  if frist21aJahre gefoerdertAm = some 5 then .nein else .offen
-
-/-- Abs 21b: Wurde auf Einladung bis 30. Juni 2002 ein Antrag nach § 15c Abs 1 idF BGBl. I Nr. 47/2001 gestellt, gelten die
-    alten Preisbestimmungen anstelle des § 15d (`bisherig`); sonst sagt der Absatz nichts. `antrag = none`: kein solcher Antrag.
+/-- Abs 21b: Wurde auf Einladung bis 30. Juni 2002 fristgerecht ein Antrag nach § 15c Abs 1 idF BGBl. I Nr. 47/2001 gestellt, gelten
+    die alten Preisbestimmungen anstelle des § 15d (`bisherig`); sonst sagt der Absatz nichts. `antrag`: der Tag des auf Einladung
+    gestellten Antrags, die kürzere Frist der Einladung gilt als gewahrt; `none`: kein solcher Antrag. Der 30. Juni 2002 ist ein
+    Sonntag; ob ein fester Kalendertag nach § 903 Satz 3 ABGB rückt, ist eine Lesart (am 1. Juli 2002 offen).
 
     @key p39/abs21b -/
 def preisregel21b (antrag : Option Datum) : Massgabe :=
   match antrag with
-  | some t => if Datum.le t ⟨2002, 6, 30⟩ then .bisherig else .nichtGeregelt
+  | some t =>
+    match fristBis ⟨2002, 7, 1⟩ ⟨2002, 6, 30⟩ t with
+    | .ja => .bisherig
+    | .offen => .offen
+    | .nein => .nichtGeregelt
   | none => .nichtGeregelt
 
 /-- Abs 21c: Bei Einladung bis 30. Juni 2002 gilt § 7 Abs 3 Z 6a idF 2001 weiter.
@@ -153,36 +150,31 @@ def jahreSeit2001 (aufloesung : Datum) : Nat := aufloesung.jahr - 2001
 
 /-- Abs 27: Rückzahlung in Cent bei Auflösung in einer vor dem 1. Juli 2000 bezogenen Baulichkeit. `betragAlt` ist der nach
     § 17 Abs 4 in der bis 30. Juni 2000 geltenden Fassung zum 31. Dezember 2000 (bei früherer Auflösung: zur Auflösung)
-    berechnete Betrag. Ab 1. Jänner 2001 1 vH je vollendetem Jahr weniger (`WGG.Finanzierungsbeitrag`). Bei Bezug ab 1. Juli
-    2000 gilt Abs 27 nicht (`none`; dann gilt § 17 Abs 1 und 4).
+    berechnete Betrag. Ab 1. Jänner 2001 1 vH je vollendetem Jahr weniger. Welches Recht gilt, entscheidet
+    `WGG.Finanzierungsbeitrag.regime17`; `none`, wenn Abs 27 nicht gilt oder das offen ist.
 
     @key p39/abs27/satz1 p39/abs27/lita p39/abs27/litb -/
-def rueckzahlung27 (bezug aufloesung : Datum) (betragAltCent : Nat) : Option Nat :=
-  if Datum.lt bezug ⟨2000, 7, 1⟩ then some (WGG.Finanzierungsbeitrag.rueckzahlung betragAltCent (jahreSeit2001 aufloesung))
-  else none
+def rueckzahlung27 (bewilligungsjahr : Nat) (bezug : Option Datum) (aufloesung : Datum) (betragAltCent : Nat) : Option Nat :=
+  match WGG.Finanzierungsbeitrag.regime17 bewilligungsjahr bezug with
+  | .abs27 => some (WGG.Finanzierungsbeitrag.restNachAbschreibung betragAltCent (jahreSeit2001 aufloesung))
+  | _ => none
 
 /-! ## Abs 31: vor 2007 begründetes Wohnungseigentum -/
 
-/-- Die Bestimmungen, die lit a ab 1. Jänner 2007 anwendet. -/
-inductive Bestimmung31 where
-  | par14Abs2b
-  | par14dAbs1a
-  | par14e
-  | par14f
-  | par19a
-  | par19c
-  | par19d
-  deriving DecidableEq, Repr
+/-- Abs 31 lit a erster Halbsatz: Ist die Schlussabrechnung für die Zeit bis 31. Dezember 2006 rechtzeitig gelegt (‚spätestens
+    bis zum 30. Juni 2007‘)? Der Tag ist ein Samstag; ob der feste Kalendertag nach § 903 Satz 3 ABGB rückt, ist eine Lesart (am
+    1. und 2. Juli 2007 offen). `none`: Wohnungseigentum nicht vor 2007 begründet, der Absatz verlangt nichts.
 
-/-- Abs 31 lit a: Ab wann gelten die genannten Bestimmungen für vor dem 1. Jänner 2007 begründetes Wohnungseigentum? Ab diesem
-    Tag; davor und für später begründetes ordnet lit a nichts an.
+    @key p39/abs31/lita -/
+def schlussabrechnungRechtzeitig31 (begruendung gelegt : Datum) : Option Wertung :=
+  if Datum.lt begruendung ⟨2007, 1, 1⟩ then some (fristBis ⟨2007, 7, 1⟩ ⟨2007, 6, 30⟩ gelegt) else none
+
+/-- Abs 31 lit a zweiter Halbsatz: Ab wann gelten § 14 Abs 2b, § 14d Abs 1a, §§ 14e, 14f, 19a, 19c und 19d für vor dem 1. Jänner
+    2007 begründetes Wohnungseigentum? Ab diesem Tag; davor und für später begründetes ordnet lit a nichts an.
 
     @key p39/abs31/satz1 p39/abs31/lita -/
-def anwendbar31 (begruendung tag : Datum) (_ : Bestimmung31) : Massgabe :=
+def anwendbar31 (begruendung tag : Datum) : Massgabe :=
   if Datum.lt begruendung ⟨2007, 1, 1⟩ && Datum.le ⟨2007, 1, 1⟩ tag then .neu else .nichtGeregelt
-
-/-- Die Zeitgrenzen der lit a gelten für jede genannte Bestimmung gleich. -/
-theorem anwendbar31_fuer_alle (b : Bestimmung31) (d t : Datum) : anwendbar31 d t b = anwendbar31 d t .par14Abs2b := rfl
 
 /-- Abs 31 lit b erster Halbsatz (Lesart): Zu den in der Schlussabrechnung zu berücksichtigenden Erhaltungs- und
     Verbesserungsbeiträgen zählen die bisher geleisteten Rücklagenbeiträge im Sinn des § 14d Abs 1a: der nicht verbrauchte Rest in
@@ -210,15 +202,16 @@ def betraege2016Weiter33 (negativsaldo2015 : Bool) (tag : Datum) : Wertung :=
   else if negativsaldo2015 && Datum.lt ⟨2016, 6, 30⟩ tag then .ja
   else .offen
 
-/-- Abs 33 Satz 2: Für am 30. Juni 2016 nicht verbrauchte Beiträge gilt § 14d Abs 4 idF 157/2015: fällig nach den Regeln von
-    `WGG.Entgelt.evbRueckerstattungFaellig` (auch die Grundstufe, RS0133453). Für später eingehobene oder schon verbrauchte sagt
+/-- Abs 33 Satz 2: Für am 30. Juni 2016 nicht verbrauchte Beiträge gilt § 14d Abs 4 idF 157/2015: zurückzuerstatten, wenn nicht
+    binnen 20 Kalenderjahren ab der Einhebung verwendet (`WGG.Entgelt.evbRueckerstattungFaellig`, auch die Grundstufe, RS0133453).
+    `verwendetAm`: der Tag der Verwendung, `none`: nicht verwendet. Für später eingehobene oder bis 30. Juni 2016 verbrauchte sagt
     der Satz nichts (`none`).
 
     @key p39/abs33/satz2 -/
-def rueckerstattung33 (einhebung : Datum) (verbrauchtBis30062016 : Bool) (heuteJahr : Nat) (verwendet wieDezember1993 : Bool) :
-    Option Bool :=
-  if Datum.le einhebung ⟨2016, 6, 30⟩ && !verbrauchtBis30062016 then
-    some (WGG.Entgelt.evbRueckerstattungFaellig einhebung.jahr heuteJahr verwendet wieDezember1993)
+def rueckerstattung33 (einhebung : Datum) (verwendetAm : Option Datum) (heuteJahr : Nat) (wieDezember1993 : Bool) : Option Bool :=
+  if Datum.le einhebung ⟨2016, 6, 30⟩ && !verwendetAm.any (fun v => Datum.le v ⟨2016, 6, 30⟩) then
+    some (WGG.Entgelt.evbRueckerstattungFaellig einhebung.jahr heuteJahr
+      (verwendetAm.any (fun v => decide (v.jahr < einhebung.jahr + 20))) wieDezember1993)
   else none
 
 /-! ## Abs 35: Umstellung der Rücklage für Kostendeckung -/
@@ -250,7 +243,9 @@ def umstellung35 (saldoCent : Int) (bewertungsreserveCent fehlbetraegeCent : Nat
 
 /-- Abs 36 Satz 2: Ist § 10a Abs 1 lit d idF 2019 ausnahmsweise nicht anzuwenden? Mehr als drei Objekte in einer noch nicht
     fertiggestellten Baulichkeit, bestehende schriftliche Vorverträge oder pönalisierte Kaufanbote beim Inkrafttreten, Anzeige
-    binnen drei Monaten (bis 31. Oktober 2019 sicher, 1. November 2019 offen) und Baubeginn bis 31. Dezember 2020.
+    binnen drei Monaten und Baubeginn bis 31. Dezember 2020. Die drei Monate enden rechnerisch am 1. November 2019 (Feiertag,
+    Freitag): bis 31. Oktober ja, 1. bis 4. November offen (Zählung und Verschiebung nach § 903 Satz 3 ABGB als Lesart), danach
+    nein. Der Baubeginn ist keine Erklärung und rückt nicht.
 
     @key p39/abs36/satz2 -/
 def ausnahme10aGreift36 (objekte : Nat) (fertiggestellt vorvertraegeBeiInkrafttreten : Bool) (angezeigt baubeginn : Option Datum) :
@@ -259,19 +254,19 @@ def ausnahme10aGreift36 (objekte : Nat) (fertiggestellt vorvertraegeBeiInkrafttr
     Wertung.und
       (match angezeigt with
         | none => .nein
-        | some a => if Datum.lt a ⟨2019, 11, 1⟩ then .ja else if a = ⟨2019, 11, 1⟩ then .offen else .nein)
+        | some a => fristBis ⟨2019, 11, 1⟩ ⟨2019, 11, 1⟩ a)
       (match baubeginn with
         | none => .offen
         | some b => Wertung.ofBool (Datum.le b ⟨2020, 12, 31⟩))
   else .nein
 
-/-- Abs 36 Satz 3: § 14 Abs 2 und § 14d Abs 5 idF 2019 in Verfahren: ab dem 1. August 2019 anhängig gemachte und solche, die
-    an diesem Tag anhängig waren.
+/-- Abs 36 Satz 3: § 14 Abs 2 und § 14d Abs 5 idF 2019 in Verfahren: ab dem 1. August 2019 anhängig gemachte jedenfalls. Für
+    früher eingebrachte, an diesem Tag noch offene lässt der Wortlaut beides zu (offen); vorher erledigte erfasst er nicht.
 
     @key p39/abs36/satz3 -/
 def verfahren36 (anhaengigGemacht : Datum) (erledigt : Option Datum) : Massgabe :=
   if Datum.le inkrafttreten2019 anhaengigGemacht then .neu
-  else WGG.AnwendungSchlussbestimmung.wennAnhaengig (anhaengigAm anhaengigGemacht erledigt inkrafttreten2019) .neu
+  else WGG.AnwendungSchlussbestimmung.wennAnhaengig (anhaengigAm anhaengigGemacht erledigt inkrafttreten2019) .offen
 
 /-! ## Abs 39 und 40: Valorisierungen -/
 
@@ -287,20 +282,16 @@ def valorisierung3940 (kundmachung : Option Datum) (valorisierung : Datum) : Mas
 
 /-! ## Sätze -/
 
-/-- Abs 21 und 21a: Grenztage, Fristen und die Hälfte als Grenze. -/
+/-- Abs 21: Grenztag. -/
 theorem abs21_faelle :
-    paragrafen15Gelten21 ⟨2001, 12, 31⟩ = .nichtGeregelt ∧ paragrafen15Gelten21 ⟨2002, 1, 1⟩ = .neu ∧
-    frist21aJahre ⟨1993, 12, 31⟩ = none ∧ frist21aJahre ⟨1994, 1, 1⟩ = some 3 ∧ frist21aJahre ⟨1999, 8, 31⟩ = some 3 ∧
-    frist21aJahre ⟨1999, 9, 1⟩ = some 5 ∧ frist21aJahre ⟨2000, 6, 30⟩ = some 5 ∧ frist21aJahre ⟨2000, 7, 1⟩ = some 3 ∧
-    anspruch21a ⟨1995, 1, 1⟩ 1000 501 = .ja ∧ anspruch21a ⟨1995, 1, 1⟩ 1000 500 = .offen ∧
-    anspruch21a ⟨1993, 1, 1⟩ 1000 1000 = .offen ∧ stundungsZinsen21a ⟨1999, 9, 1⟩ = .nein ∧
-    stundungsZinsen21a ⟨1995, 1, 1⟩ = .offen := by decide +kernel
+    paragrafen15Gelten21 ⟨2001, 12, 31⟩ = .nichtGeregelt ∧ paragrafen15Gelten21 ⟨2002, 1, 1⟩ = .neu := by decide
 
-/-- Abs 21b und 21c: Grenztag 30. Juni 2002. -/
+/-- Abs 21b und 21c: Grenztage; der 30. Juni 2002 ist ein Sonntag. -/
 theorem abs21bc_grenzen :
-    preisregel21b (some ⟨2002, 6, 30⟩) = .bisherig ∧ preisregel21b (some ⟨2002, 7, 1⟩) = .nichtGeregelt ∧
+    preisregel21b (some ⟨2002, 6, 30⟩) = .bisherig ∧ preisregel21b (some ⟨2002, 7, 1⟩) = .offen ∧
+    preisregel21b (some ⟨2002, 7, 2⟩) = .nichtGeregelt ∧
     preisregel21b none = .nichtGeregelt ∧ par7Abs3Z6aAlt21c ⟨2002, 6, 30⟩ = .ja ∧ par7Abs3Z6aAlt21c ⟨2002, 7, 1⟩ = .offen := by
-  decide
+  decide +kernel
 
 /-- Abs 23 und 36 Satz 1: ein Geschäftsjahr, das am 1. Jänner beginnt, hat die jeweils neuere Fassung. -/
 theorem fassung7Abs7_tage :
@@ -308,18 +299,28 @@ theorem fassung7Abs7_tage :
     fassung7Abs7 ⟨2018, 12, 31⟩ = .idF1999 ∧ fassung7Abs7 ⟨2019, 1, 1⟩ = .idF2019 := by decide
 
 /-- Abs 27: Bezug am 30. Juni 2000, Auflösung 2000 (alter Betrag), 2001 (noch ohne Abschreibung), 2002 (1 vH), 2026 (25 vH). Bei
-    Bezug am 1. Juli 2000 gilt die Regel nicht. -/
+    Bezug am 1. Juli 2000, unbekanntem Bezug und bei Bewilligung vor 1955 rechnet die Regel nicht. -/
 theorem rueckzahlung27_grenzen :
-    rueckzahlung27 ⟨2000, 6, 30⟩ ⟨2000, 12, 31⟩ 100000 = some 100000 ∧
-    rueckzahlung27 ⟨2000, 6, 30⟩ ⟨2001, 12, 31⟩ 100000 = some 100000 ∧
-    rueckzahlung27 ⟨2000, 6, 30⟩ ⟨2002, 1, 1⟩ 100000 = some 99000 ∧
-    rueckzahlung27 ⟨1980, 1, 1⟩ ⟨2026, 6, 1⟩ 100000 = some 75000 ∧
-    rueckzahlung27 ⟨2000, 7, 1⟩ ⟨2026, 6, 1⟩ 100000 = none := by decide +kernel
+    rueckzahlung27 1990 (some ⟨2000, 6, 30⟩) ⟨2000, 12, 31⟩ 100000 = some 100000 ∧
+    rueckzahlung27 1990 (some ⟨2000, 6, 30⟩) ⟨2001, 12, 31⟩ 100000 = some 100000 ∧
+    rueckzahlung27 1990 (some ⟨2000, 6, 30⟩) ⟨2002, 1, 1⟩ 100000 = some 99000 ∧
+    rueckzahlung27 1978 (some ⟨1980, 1, 1⟩) ⟨2026, 6, 1⟩ 100000 = some 75000 ∧
+    rueckzahlung27 1990 (some ⟨2000, 7, 1⟩) ⟨2026, 6, 1⟩ 100000 = none ∧
+    rueckzahlung27 1990 none ⟨2026, 6, 1⟩ 100000 = none ∧
+    rueckzahlung27 1954 (some ⟨1954, 6, 1⟩) ⟨2026, 6, 1⟩ 100000 = none := by decide +kernel
 
 /-- Abs 31 lit a: nur für vor 2007 begründetes Wohnungseigentum und ab 1. Jänner 2007. -/
 theorem anwendbar31_grenzen :
-    anwendbar31 ⟨2006, 12, 31⟩ ⟨2007, 1, 1⟩ .par19a = .neu ∧ anwendbar31 ⟨2006, 12, 31⟩ ⟨2006, 12, 31⟩ .par19a = .nichtGeregelt ∧
-    anwendbar31 ⟨2007, 1, 1⟩ ⟨2008, 1, 1⟩ .par19a = .nichtGeregelt := by decide
+    anwendbar31 ⟨2006, 12, 31⟩ ⟨2007, 1, 1⟩ = .neu ∧ anwendbar31 ⟨2006, 12, 31⟩ ⟨2006, 12, 31⟩ = .nichtGeregelt ∧
+    anwendbar31 ⟨2007, 1, 1⟩ ⟨2008, 1, 1⟩ = .nichtGeregelt := by decide
+
+/-- Abs 31 lit a: die Schlussabrechnung bis 30. Juni 2007 (Samstag). -/
+theorem schlussabrechnung31_frist :
+    schlussabrechnungRechtzeitig31 ⟨2006, 12, 31⟩ ⟨2007, 6, 30⟩ = some .ja ∧
+    schlussabrechnungRechtzeitig31 ⟨2006, 12, 31⟩ ⟨2007, 7, 1⟩ = some .offen ∧
+    schlussabrechnungRechtzeitig31 ⟨2006, 12, 31⟩ ⟨2007, 7, 2⟩ = some .offen ∧
+    schlussabrechnungRechtzeitig31 ⟨2006, 12, 31⟩ ⟨2007, 7, 3⟩ = some .nein ∧
+    schlussabrechnungRechtzeitig31 ⟨2007, 1, 1⟩ ⟨2007, 6, 1⟩ = none := by decide +kernel
 
 /-- Abs 31 lit b: Der Rücklagenbeitrag mindert den Rest. -/
 theorem abrechnung31_lit_b :
@@ -335,12 +336,16 @@ theorem abs32_33_grenzen :
     betraege2016Weiter33 true ⟨2018, 12, 31⟩ = .ja ∧ betraege2016Weiter33 true ⟨2019, 1, 1⟩ = .nein ∧
     betraege2016Weiter33 false ⟨2017, 1, 1⟩ = .offen ∧ betraege2016Weiter33 false ⟨2019, 1, 1⟩ = .nein := by decide
 
-/-- Abs 33 Satz 2: nur bis 30. Juni 2016 eingehoben und nicht verbraucht. -/
+/-- Abs 33 Satz 2: nur bis 30. Juni 2016 eingehoben und nicht bis dahin verwendet; nach 20 Kalenderjahren zurückzuerstatten, wenn
+    die Verwendung ausblieb oder zu spät kam. -/
 theorem abs33_rueckerstattung :
-    rueckerstattung33 ⟨2005, 5, 1⟩ false 2025 false false = some true ∧
-    rueckerstattung33 ⟨2005, 5, 1⟩ false 2024 false false = some false ∧
-    rueckerstattung33 ⟨2005, 5, 1⟩ true 2025 false false = none ∧ rueckerstattung33 ⟨2016, 7, 1⟩ false 2040 false false = none ∧
-    rueckerstattung33 ⟨2016, 6, 30⟩ false 2040 false false = some true := by decide +kernel
+    rueckerstattung33 ⟨2005, 5, 1⟩ none 2025 false = some true ∧ rueckerstattung33 ⟨2005, 5, 1⟩ none 2024 false = some false ∧
+    rueckerstattung33 ⟨2005, 5, 1⟩ (some ⟨2016, 6, 30⟩) 2025 false = none ∧
+    rueckerstattung33 ⟨2005, 5, 1⟩ (some ⟨2016, 7, 1⟩) 2025 false = some false ∧
+    rueckerstattung33 ⟨2005, 5, 1⟩ (some ⟨2024, 12, 31⟩) 2030 false = some false ∧
+    rueckerstattung33 ⟨2005, 5, 1⟩ (some ⟨2025, 1, 1⟩) 2030 false = some true ∧
+    rueckerstattung33 ⟨2016, 7, 1⟩ none 2040 false = none ∧ rueckerstattung33 ⟨2016, 6, 30⟩ none 2040 false = some true := by
+  decide +kernel
 
 /-- Abs 35: positiver Saldo in die Rücklage, Bewertungsreserve dazu, negativer Rest gegen die freien Rücklagen, Fehlbeträge ebenso. -/
 theorem abs35_umstellung :
@@ -357,13 +362,14 @@ theorem abs36_ausnahme10a :
     ausnahme10aGreift36 4 false false (some ⟨2019, 9, 1⟩) (some ⟨2020, 1, 1⟩) = .nein ∧
     ausnahme10aGreift36 4 false true none (some ⟨2020, 1, 1⟩) = .nein ∧
     ausnahme10aGreift36 4 false true (some ⟨2019, 11, 1⟩) (some ⟨2020, 1, 1⟩) = .offen ∧
-    ausnahme10aGreift36 4 false true (some ⟨2019, 11, 2⟩) (some ⟨2020, 1, 1⟩) = .nein ∧
+    ausnahme10aGreift36 4 false true (some ⟨2019, 11, 4⟩) (some ⟨2020, 1, 1⟩) = .offen ∧
+    ausnahme10aGreift36 4 false true (some ⟨2019, 11, 5⟩) (some ⟨2020, 1, 1⟩) = .nein ∧
     ausnahme10aGreift36 4 false true (some ⟨2019, 9, 1⟩) (some ⟨2021, 1, 1⟩) = .nein ∧
     ausnahme10aGreift36 4 false true (some ⟨2019, 9, 1⟩) none = .offen := by decide +kernel
 
 /-- Abs 36 Satz 3: vor, an und nach dem 1. August 2019 anhängige Verfahren. -/
 theorem abs36_verfahren :
-    verfahren36 ⟨2019, 8, 1⟩ none = .neu ∧ verfahren36 ⟨2018, 1, 1⟩ none = .neu ∧
+    verfahren36 ⟨2019, 8, 1⟩ none = .neu ∧ verfahren36 ⟨2018, 1, 1⟩ none = .offen ∧
     verfahren36 ⟨2018, 1, 1⟩ (some ⟨2019, 7, 31⟩) = .nichtGeregelt ∧
     verfahren36 ⟨2018, 1, 1⟩ (some ⟨2019, 8, 1⟩) = .offen ∧ verfahren36 ⟨2019, 8, 1⟩ (some ⟨2019, 8, 1⟩) = .neu := by decide +kernel
 

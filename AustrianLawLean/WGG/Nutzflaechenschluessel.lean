@@ -87,6 +87,8 @@ Nicht übernommen:
 
 `tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 145 Mutanten, 132 gültig, 129 getötet, 3 überlebt, 13 ungültig. Überlebt sind gleichwertige Mutationen (Vergleich bei Gleichheit ohne Differenz, Reihenfolge von Und). Sätze über die Funktionen des MRG-Moduls brechen nicht an Mutanten dieses Moduls. Die drei Definitionen ohne gültigen Mutanten mit eigenen Mutanten geprüft (getötet).
 
+Nach der Behebung der Review-Befunde (22. Dezember 2026, `tools/mutiere.py -j 1`, nur die geänderten Definitionen): 6 gültig, 6 getötet.
+
 **Übergangsrecht (Annahmen):**
 * § 16 Abs 5a: Abrechnungsperiode beginnt nach dem 31. Dezember 1997 (Art 4 Abs 1b, 1l).
 * § 16 Abs 2: Die Fassung gilt, wenn die Entscheidung erster Instanz nicht bis 31. Dezember 1999 ergangen ist (Art 9 Z 6); heute
@@ -141,11 +143,12 @@ def gesamtNutzflaeche (l : List Gegenstand) : Nat :=
 /-- § 16 Abs 1: der Kostenanteil eines Gegenstandes in Cent, gerechnet wie in § 17 Abs 1 MRG (`MRG.Hauptmietzinserhoehung.kostenanteil`,
     abgerundet); ein abweichender Schlüssel ist in § 16 Abs 5 bis 7 gesondert geprüft. Ein nicht einzubeziehender Gegenstand und die
     Hausbesorgerdienstwohnung haben keinen Anteil (none); ebenso bei Altbauten (§ 39 Abs 8 Z 1), wo die Verhältnismäßigkeit nach Nutzflächen
-    für Miet- und Nutzungsverträge über Wohnungen und Geschäftsräume nicht gilt (altbau; was dort gilt, ist nicht gerechnet).
+    für Miet- und Nutzungsverträge über Wohnungen und Geschäftsräume nicht gilt (was dort gilt, ist nicht gerechnet). `altbau`: das
+    Ergebnis von `WGG.UebergangAltbau.altbau`; gerechnet wird nur bei nein, bei offen ist kein Anteil ausgewiesen (none).
 
     @key p16@NOR40030013/abs1 -/
-def anteil (g : Gegenstand) (alle : List Gegenstand) (gesamtkostenCent : Nat) (altbau : Bool) : Option Nat :=
-  if !altbau && g.gegebenOderGeeignet && !g.hausbesorgerwohnung then
+def anteil (g : Gegenstand) (alle : List Gegenstand) (gesamtkostenCent : Nat) (altbau : Wertung) : Option Nat :=
+  if altbau == .nein && g.gegebenOderGeeignet && !g.hausbesorgerwohnung then
     kostenanteil g.flaeche (gesamtNutzflaeche alle) gesamtkostenCent false
   else none
 
@@ -408,7 +411,7 @@ def rechnerischZulaessig (erfasst : Bool) (bemuehungenZumutbar standDerTechnik :
     (`Nutzflaechenschluessel.anteil`); der Anteil eines einbezogenen Gegenstands übersteigt den Betrag nie.
 
     @key p16@NOR40030013/abs7/satz4 -/
-theorem allgemeiner_anteil_nie_ueber (g : Gegenstand) (alle : List Gegenstand) (cent a : Nat) (altbau : Bool)
+theorem allgemeiner_anteil_nie_ueber (g : Gegenstand) (alle : List Gegenstand) (cent a : Nat) (altbau : Wertung)
     (h : anteil g alle cent altbau = some a) (hg : 0 < gesamtNutzflaeche alle) (hn : g.flaeche ≤ gesamtNutzflaeche alle) : a ≤ cent := by
   unfold anteil at h
   split at h
@@ -429,16 +432,17 @@ def musterHaus : List Gegenstand := [⟨8000, true, false⟩, ⟨4000, true, fal
 
 /-- Nur gegebene oder geeignete Flächen zählen; der ungeeignete Gegenstand hat keinen Anteil. -/
 theorem anteile_im_musterhaus :
-    gesamtNutzflaeche musterHaus = 12000 ∧ anteil ⟨8000, true, false⟩ musterHaus 90000 false = some 60000 ∧
-    anteil ⟨4000, true, false⟩ musterHaus 90000 false = some 30000 ∧ anteil ⟨2000, false, false⟩ musterHaus 90000 false = none ∧
-    anteil ⟨8000, true, false⟩ [] 90000 false = none ∧ anteil ⟨8000, true, false⟩ musterHaus 90000 true = none := by decide
+    gesamtNutzflaeche musterHaus = 12000 ∧ anteil ⟨8000, true, false⟩ musterHaus 90000 .nein = some 60000 ∧
+    anteil ⟨4000, true, false⟩ musterHaus 90000 .nein = some 30000 ∧ anteil ⟨2000, false, false⟩ musterHaus 90000 .nein = none ∧
+    anteil ⟨8000, true, false⟩ [] 90000 .nein = none ∧ anteil ⟨8000, true, false⟩ musterHaus 90000 .ja = none ∧
+    anteil ⟨8000, true, false⟩ musterHaus 90000 .offen = none := by decide
 
 /-- § 39 Abs 25: Die Dienstwohnung zählt weder zur Bezugsfläche noch hat sie einen Anteil; Dienstbeginn am 30. Juni 2000 erfasst, am 1. Juli
     nicht; nach Beendigung in der Periode noch, in der nächsten nicht. -/
 theorem hausbesorgerwohnung_grenzen :
     gesamtNutzflaeche (⟨5000, true, true⟩ :: musterHaus) = 12000 ∧
-    anteil ⟨5000, true, true⟩ (⟨5000, true, true⟩ :: musterHaus) 90000 false = none ∧
-    anteil ⟨8000, true, false⟩ (⟨5000, true, true⟩ :: musterHaus) 90000 false = some 60000 ∧
+    anteil ⟨5000, true, true⟩ (⟨5000, true, true⟩ :: musterHaus) 90000 .nein = none ∧
+    anteil ⟨8000, true, false⟩ (⟨5000, true, true⟩ :: musterHaus) 90000 .nein = some 60000 ∧
     hausbesorgerwohnungAllgemein ⟨2000, 6, 30⟩ none ⟨2026, 1, 1⟩ true = true ∧
     hausbesorgerwohnungAllgemein ⟨2000, 7, 1⟩ none ⟨2026, 1, 1⟩ true = false ∧
     hausbesorgerwohnungAllgemein ⟨1990, 1, 1⟩ none ⟨2026, 1, 1⟩ false = false ∧

@@ -1,5 +1,7 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.GmbHG.Uebergang1980
 import AustrianLawLean.WGG.AnwendungSchlussbestimmung
 import AustrianLawLean.WGG.AnerkennungAufbau
 
@@ -38,7 +40,11 @@ RIS Justiz, Abfrage „WGG §39“: unter den ersten 10 der 31 Treffer keiner zu
 
 **Wortlautfragen ohne Entscheidung im Gelesenen:**
 * Abs 16 nennt das Inkrafttreten ohne Tag; § 22 trat erst am 1. Jänner 1980 in Kraft. `verfahren16` rechnet beide Tage.
-* Abs 3a sagt ‚innerhalb eines Zeitraumes von zwei Jahren ab Inkrafttreten‘; ob der 1. August 2021 noch dazugehört, ist nach der Fristberechnung offen gehalten. Gleiches gilt für die fünf Jahre des Abs 3 am 31. März 1984 und 1. April 1984.
+* Abs 3 und 3a sagen ‚innerhalb eines Zeitraumes von … nach (ab) Inkrafttreten‘. Ob der rechnerische letzte Tag dazugehört und ob ein
+  freier letzter Tag hier nach § 903 Satz 3 ABGB bzw. Art 5 EuFrÜb rückt, ist eine Lesart (Mitteilung an die Landesregierung): vom
+  rechnerischen bis zum verschobenen Ende offen. Abs 3: je nach Inkrafttretenstag 31. März bis 2. April 1984 oder 1. bis
+  2. Jänner 1985, und dazwischen, weil die Lesarten auseinandergehen; Abs 3a: 1. und 2. August 2021.
+* Abs 3 rechnet die Zahl der Wohnungen ‚im Zeitpunkt des Inkrafttretens‘; ob sie an beiden Tagen gleich war, sagt die Eingabe nicht.
 
 ## Befunde
 
@@ -55,6 +61,10 @@ RIS Justiz, Abfrage „WGG §39“: unter den ersten 10 der 31 Treffer keiner zu
 * @nicht-modelliert p39/abs5: Überleitung der alten Prüfungsverbände in die Revisionsverbände mit Anpassungsfrist von einem Jahr ab 1979; abgelaufen.
 * @nicht-modelliert p39/abs6d: Nachweis fehlender Berechtigungen bis 31. März 2002; die Frist ist abgelaufen.
 
+## Mutationstest
+
+Nach der Behebung der Review-Befunde (22. Dezember 2026, `tools/mutiere.py -j 1`, nur die geänderten Definitionen): 75 gültig, 54 getötet, 21 überlebt, alle gleichwertig (andere Paragraphennummern und der Schalter Art II mit demselben Inkrafttretenstag, rechnerische Enden mit demselben verschobenen Ende, Jahresgrenze 2000 ohne Fristende in diesem Jahr, Karfreitagsannahme mit demselben Ergebnis, vertauschte Argumente von `Wertung.und`).
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -66,6 +76,9 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.WGG.AnwendungSchlussbestimmung (Massgabe anhaengigAm)
 open AustrianLawLean.WGG.AnerkennungAufbau (Rechtsform genossenschafterzahl6)
+open AustrianLawLean.WGG.Inkrafttreten (stammfassungBeginn)
+open AustrianLawLean.Grundlagen.Fristende (Regel argKalender)
+open AustrianLawLean.GmbHG.Uebergang1980 (tag1980 kalender1980)
 
 /-! ## Abs 1, 6 und 7: Anerkennung kraft Gesetzes -/
 
@@ -104,10 +117,31 @@ def mindestzahlErfuellt (altvereinigung anerkannt31121993 : Bool) (zahl : Nat) :
   else if anerkannt31121993 then .offen
   else Wertung.ofBool (genossenschafterzahl6 zahl)
 
+/-! ## Fristen mit Verschiebung am freien Tag -/
+
+/-- Ist eine Handlung am Tag `tag` rechtzeitig, wenn die Frist frühestens vor `sicherVor` und rechnerisch am Tag `rechnerisch` endet?
+    Vor `sicherVor` ja. Danach entscheidet die Verschiebung eines freien Endtags (Art 5 EuFrÜb, § 903 Satz 3 ABGB, `Regel.zivilrecht`):
+    nach dem verschobenen Ende nein, bis dahin offen, weil entweder die Zählung des letzten Tages oder die Verschiebung bei dieser Frist
+    nicht entschieden ist (Lesart). Ab 2000 bleibt der Karfreitag wie in `Grundlagen.Fristende` offen; davor gilt der Kalender
+    `GmbHG.Uebergang1980.kalender1980`, weil die Tageszählung `Datum.toTag` erst ab 2000 gilt. -/
+def fristBis (sicherVor rechnerisch tag : Datum) : Wertung :=
+  if Datum.lt tag sicherVor then .ja
+  else
+    let ergebnis :=
+      if rechnerisch.jahr < 2000 then (Regel.zivilrecht.ende kalender1980 (tag1980 rechnerisch)).rechtzeitig (tag1980 tag)
+      else (Regel.zivilrecht.ende (argKalender .offen) rechnerisch.toTag).rechtzeitig tag.toTag
+    if ergebnis = .nein then .nein else .offen
+
 /-! ## Abs 3 und 3a: Verwaltungsvereinigungen -/
 
+/-- Abs 3 Satz 1 bei einer Lesart des Inkrafttretens: Mitteilung vorher offen, sonst binnen fünf Jahren ab diesem Tag. -/
+def mitteilungBinnen3 (inkrafttreten mitteilung : Datum) : Wertung :=
+  if Datum.lt mitteilung inkrafttreten then .offen
+  else fristBis (Datum.plusJahre inkrafttreten 5) (Datum.plusJahre inkrafttreten 5) mitteilung
+
 /-- Abs 3 Satz 1: Gilt die Altvereinigung als Verwaltungsvereinigung? Weniger als 2000 verwaltete Wohnungen bei Inkrafttreten und
-    die schriftliche Mitteilung innerhalb von fünf Jahren (bis 30. März 1984; am 31. März und 1. April 1984 offen).
+    die schriftliche Mitteilung innerhalb von fünf Jahren. Das Inkrafttreten hat zwei Lesarten (31. März 1979, 1. Jänner 1980,
+    `WGG.Inkrafttreten.stammfassungBeginn`); wo sie verschieden antworten, ist es offen.
 
     @key p39/abs3/satz1 -/
 def verwaltungsvereinigung3 (altvereinigung : Bool) (wohnungenBeiInkrafttreten : Nat) (mitteilung : Option Datum) : Wertung :=
@@ -115,13 +149,14 @@ def verwaltungsvereinigung3 (altvereinigung : Bool) (wohnungenBeiInkrafttreten :
     match mitteilung with
     | none => .nein
     | some t =>
-      if Datum.lt t ⟨1984, 3, 31⟩ then .ja
-      else if Datum.le t ⟨1984, 4, 1⟩ then .offen
-      else .nein
+      if mitteilungBinnen3 (stammfassungBeginn 39 false) t = mitteilungBinnen3 (stammfassungBeginn 13 false) t then
+        mitteilungBinnen3 (stammfassungBeginn 39 false) t
+      else .offen
   else .nein
 
 /-- Abs 3a: Eine gemeinnützige Bauvereinigung mit weniger als 2000 Wohnungen am 31. Dezember 2018, die binnen zwei Jahren ab
-    1. August 2019 schriftlich mitteilt, keine Bautätigkeit mehr zu entfalten.
+    1. August 2019 schriftlich mitteilt, keine Bautätigkeit mehr zu entfalten. Das rechnerische Ende, der 1. August 2021, ist ein
+    Sonntag: an ihm und am 2. August offen.
 
     @key p39/abs3a -/
 def verwaltungsvereinigung3a (gemeinnuetzig : Bool) (wohnungen2018 : Nat) (mitteilung : Option Datum) : Wertung :=
@@ -130,9 +165,7 @@ def verwaltungsvereinigung3a (gemeinnuetzig : Bool) (wohnungen2018 : Nat) (mitte
     | none => .nein
     | some t =>
       if Datum.lt t ⟨2019, 8, 1⟩ then .offen
-      else if Datum.lt t ⟨2021, 8, 1⟩ then .ja
-      else if t = ⟨2021, 8, 1⟩ then .offen
-      else .nein
+      else fristBis ⟨2021, 8, 1⟩ ⟨2021, 8, 1⟩ t
   else .nein
 
 /-- Bestimmungen, die Abs 3 Satz 2 unterscheidet. -/
@@ -174,10 +207,12 @@ def anwendung3S2 : Bestimmung3 → Anwendung3
 
 /-! ## Abs 6b bis 6f: Bauvereinigungen nach Abs 6a -/
 
-/-- Abs 6b: § 7 Abs 3 Z 6a gilt für Bauvereinigungen nach Abs 6a sinngemäß weiter bei Baulichkeiten des § 20 Abs 1 Z 3.
+/-- Abs 6b: § 7 Abs 3 Z 6a gilt für Bauvereinigungen nach Abs 6a sinngemäß weiter bei Baulichkeiten des § 20 Abs 1 Z 3. Für andere
+    Fälle ordnet der Absatz nichts an (offen).
 
     @key p39/abs6b -/
-def par7Abs3Z6aWeiter6b (abs6a unterliegt20Abs1Z3 : Wertung) : Wertung := Wertung.und abs6a unterliegt20Abs1Z3
+def par7Abs3Z6aWeiter6b (abs6a unterliegt20Abs1Z3 : Wertung) : Wertung :=
+  if Wertung.und abs6a unterliegt20Abs1Z3 = .ja then .ja else .offen
 
 /-- Abs 6c: § 23 Abs 2 (und nur insoweit die §§ 27 bis 29) gelten für eine Bauvereinigung nach Abs 6a nur für Geschäftsjahre, die
     vor dem 1. April 2001 enden.
@@ -250,8 +285,9 @@ def verfahren16Am (stichtag eingebracht : Datum) (erledigt : Option Datum) : Mas
 
     @key p39/abs16 -/
 def verfahren16 (eingebracht : Datum) (erledigt : Option Datum) : Massgabe :=
-  if verfahren16Am ⟨1979, 3, 31⟩ eingebracht erledigt = verfahren16Am ⟨1980, 1, 1⟩ eingebracht erledigt then
-    verfahren16Am ⟨1979, 3, 31⟩ eingebracht erledigt
+  if verfahren16Am (stammfassungBeginn 39 false) eingebracht erledigt =
+      verfahren16Am (stammfassungBeginn 13 false) eingebracht erledigt then
+    verfahren16Am (stammfassungBeginn 39 false) eingebracht erledigt
   else .offen
 
 /-! ## Abs 20: Fassung des § 6 -/
@@ -293,11 +329,15 @@ theorem abs1_mindestzahl :
 /-- Abs 3 und 3a, Grenztage und Grenzzahl. -/
 theorem abs3_fristen :
     verwaltungsvereinigung3 true 1999 (some ⟨1984, 3, 30⟩) = .ja ∧ verwaltungsvereinigung3 true 1999 (some ⟨1984, 3, 31⟩) = .offen ∧
-    verwaltungsvereinigung3 true 1999 (some ⟨1984, 4, 1⟩) = .offen ∧ verwaltungsvereinigung3a true 1999 (some ⟨2019, 8, 1⟩) = .ja ∧
-    verwaltungsvereinigung3 true 1999 (some ⟨1984, 4, 2⟩) = .nein ∧ verwaltungsvereinigung3 true 2000 (some ⟨1980, 1, 1⟩) = .nein ∧
+    verwaltungsvereinigung3 true 1999 (some ⟨1984, 4, 2⟩) = .offen ∧ verwaltungsvereinigung3 true 1999 (some ⟨1984, 6, 1⟩) = .offen ∧
+    verwaltungsvereinigung3 true 1999 (some ⟨1985, 1, 2⟩) = .offen ∧ verwaltungsvereinigung3 true 1999 (some ⟨1985, 1, 3⟩) = .nein ∧
+    verwaltungsvereinigung3 true 1999 (some ⟨1979, 3, 30⟩) = .offen ∧ verwaltungsvereinigung3 true 1999 (some ⟨1979, 12, 31⟩) = .offen ∧
+    verwaltungsvereinigung3 true 1999 (some ⟨1980, 1, 1⟩) = .ja ∧ verwaltungsvereinigung3a true 1999 (some ⟨2019, 8, 1⟩) = .ja ∧
+    verwaltungsvereinigung3 true 2000 (some ⟨1980, 1, 1⟩) = .nein ∧
     verwaltungsvereinigung3 false 100 (some ⟨1980, 1, 1⟩) = .nein ∧ verwaltungsvereinigung3 true 100 none = .nein ∧
     verwaltungsvereinigung3a true 1999 (some ⟨2021, 7, 31⟩) = .ja ∧ verwaltungsvereinigung3a true 1999 (some ⟨2021, 8, 1⟩) = .offen ∧
-    verwaltungsvereinigung3a true 1999 (some ⟨2021, 8, 2⟩) = .nein ∧ verwaltungsvereinigung3a true 2000 (some ⟨2020, 1, 1⟩) = .nein ∧
+    verwaltungsvereinigung3a true 1999 (some ⟨2021, 8, 2⟩) = .offen ∧
+    verwaltungsvereinigung3a true 1999 (some ⟨2021, 8, 3⟩) = .nein ∧ verwaltungsvereinigung3a true 2000 (some ⟨2020, 1, 1⟩) = .nein ∧
     verwaltungsvereinigung3a false 100 (some ⟨2020, 1, 1⟩) = .nein ∧ verwaltungsvereinigung3a true 100 (some ⟨2019, 7, 31⟩) = .offen ∧
     verwaltungsvereinigung3a true 100 none = .nein := by decide +kernel
 
@@ -311,7 +351,7 @@ theorem abs3_bestimmungen :
 
 /-- Abs 6b bis 6f. -/
 theorem abs6_faelle :
-    par7Abs3Z6aWeiter6b .ja .ja = .ja ∧ par7Abs3Z6aWeiter6b .ja .nein = .nein ∧ par7Abs3Z6aWeiter6b .nein .ja = .nein ∧
+    par7Abs3Z6aWeiter6b .ja .ja = .ja ∧ par7Abs3Z6aWeiter6b .ja .nein = .offen ∧ par7Abs3Z6aWeiter6b .nein .ja = .offen ∧
     rechnungslegung6cGilt ⟨2001, 3, 31⟩ = true ∧ rechnungslegung6cGilt ⟨2001, 4, 1⟩ = false ∧
     darfVerbandAngehoeren true false = .ja ∧ darfVerbandAngehoeren false true = .ja ∧
     darfVerbandAngehoeren false false = .offen := by decide
