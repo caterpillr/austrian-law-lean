@@ -985,6 +985,124 @@
       "dateien": [
         "AustrianLawLean/WGG/BezeichnungAufhebung.lean"
       ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "Art.",
+      "nummer": "4",
+      "dokumentnummer": "NOR40268887",
+      "hash": "sha256:8fff9fb195a30931d0176ff429677ffb2739face76d7bc7b6e5e2f6dae65267c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/AnwendungSchlussbestimmung.lean",
+        "AustrianLawLean/WGG/Inkrafttreten.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "Art.",
+      "nummer": "4",
+      "dokumentnummer": "NOR12162005",
+      "hash": "sha256:75a7cf08e6cf523d8d51a023c7afff17d45c6b8827cb54026fa1cbbc09b58c17",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/UebergangNovellen.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "Art.",
+      "nummer": "2",
+      "dokumentnummer": "NOR12162009",
+      "hash": "sha256:a20f93b47384549b651ad3fbd7565d6ce1bf28561776108656c5e183b5192046",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/UebergangNovellen.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "Art.",
+      "nummer": "5",
+      "dokumentnummer": "NOR12162007",
+      "hash": "sha256:5ab703118c5892b738a8a16885e6d22bd75637b894996f6633b9f6297c3730d1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/UebergangNovellen.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "Art.",
+      "nummer": "6",
+      "dokumentnummer": "NOR12162010",
+      "hash": "sha256:0c9efb4cf7abd81d90c551636ab854e8a8b11b7e0c49eb7fd5dfe3f0cd5a7bc6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/UebergangNovellen.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "Art.",
+      "nummer": "9",
+      "dokumentnummer": "NOR12162013",
+      "hash": "sha256:5665c71057f108c146b8e355ef71dc9e585d8e7b0f9c14ae8d5de9f590cc7c38",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/UebergangNovellen.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "Art. 10 §",
+      "nummer": "2",
+      "dokumentnummer": "NOR40048043",
+      "hash": "sha256:ba26f57a59953b2183c21531d8f2b2a4d80c36b7a22baf9b27061590e2be57ba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/UebergangNovellen.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "Art.",
+      "nummer": "32",
+      "dokumentnummer": "NOR12162012",
+      "hash": "sha256:d61a315fce47ba71c0265cbfb776a111ad77c3499b9c2a31412db039f86dac66",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/UebergangNovellen.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "Art.",
+      "nummer": "79",
+      "dokumentnummer": "NOR40218117",
+      "hash": "sha256:8b1cbc01f3e95ce2cb387dde19462c4d09f0641d85f1c5701f483e0f32316d24",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/UebergangNovellen.lean"
+      ]
     }
   ],
   "judikatur": [
