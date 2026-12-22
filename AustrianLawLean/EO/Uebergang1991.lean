@@ -455,8 +455,9 @@ theorem anwendbar1991_beispiele :
     anwendbar1991 .nov1995abs5 [(.exekutionsantrag, kt 1995 11 6), (.vollzugsauftrag, kt 1996 7 8)] = .nein ∧
     anwendbar1991 .nov1995abs5 [(.vollzugsauftrag, kt 1996 7 8)] = .offen := by decide +kernel
 
-/-- **Fälle ohne eigenen Stichtag:** Nur der alte Bescheid des Versicherungsträgers fällt unter die neue Fassung. -/
-theorem altfall1991_nur_bescheid (a : Altfall1991) : altfall1991 a = .ja ↔ a = .versicherungsbescheid := by
+/-- **Fälle ohne eigenen Stichtag:** Der alte Bescheid des Versicherungsträgers fällt unter die neue Fassung, die beiden anderen nicht; `offen` ist keiner. -/
+theorem altfall1991_nur_bescheid (a : Altfall1991) :
+    altfall1991 a = if a = .versicherungsbescheid then .ja else .nein := by
   cases a <;> decide
 
 /-- **Art. III (Beispiele):** Abtretung entgegen den Pfändungsbeschränkungen: unwirksam wie nach § 293 Abs 2; ohne andere Vorschrift sagt Art. III nichts. -/
