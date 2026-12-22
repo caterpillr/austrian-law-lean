@@ -46,7 +46,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, erste 10 Treffer: §§ 454, 45
 * **Neuvollzug nach der Drittschuldnererklärung ist gebührenfrei (`neuvollzug454_249a`):** Das gilt für alle Werte der übrigen Merkmale, auch wenn ein früherer Vollzug ergebnislos war.
 * **Nur die höhere Gebühr (`gebuehr455_nie_mehr_als_20`):** Für jede Kombination von Exekutionsmitteln auf das bewegliche Vermögen zur Hereinbringung einer Geldforderung sind höchstens 20 Euro zu zahlen. Für das unbewegliche Vermögen und für Herausgabe und Räumung gilt das nicht: Zwangsverwaltung und Zwangsversteigerung in einem Antrag kosten 40 Euro (`gebuehr455_beispiele`).
 * **Exekutionspakete (`paket455_beispiele`):** Das einfache Paket (§ 19 Abs 2) kostet 7,50 Euro, das erweiterte (§ 20) 20 Euro, weil es auch die Exekution auf Vermögensrechte umfasst.
-* **Gebührenbefreiter Gläubiger (`verpflichteter456_genau`):** Der Verpflichtete zahlt nur dann nicht, wenn der Antrag abgewiesen wird, die Kosten nach § 75 dem Gläubiger zur Last fallen oder nach § 39 Abs 1 Z 1 oder 9 eingestellt wird.
+* **Gebührenbefreiter Gläubiger (`pflicht454_befreiung`, `pflicht454_nie_beide`, `verpflichteter456_genau`):** Er zahlt nicht; ob er befreit ist, ist eine Wertung, dieselbe Eingabe für beide Seiten. Nach dem Modell zahlen nie beide zugleich. Der Verpflichtete zahlt nur dann nicht, wenn der Antrag abgewiesen wird, die Kosten nach § 75 dem Gläubiger zur Last fallen oder nach § 39 Abs 1 Z 1 oder 9 eingestellt wird.
 
 ## Modellumfang
 
@@ -58,7 +58,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, erste 10 Treffer: §§ 454, 45
 
 ## Mutationstest
 
-`tools/mutiere.py` (22. Dezember 2026): 144 Mutanten, 127 gültig, 126 getötet, 1 überlebt, 17 ungültig. Der Überlebende ist gleichwertig: In `paket455` stehen Papiere nach § 321 statt der beweglichen Sachen, beide kosten 7,50 Euro. `weitererAntrag454` hat keinen gültigen Werkzeug-Mutanten; drei Handmutanten sind getötet.
+`tools/mutiere.py` (22. Dezember 2026): 144 Mutanten, 127 gültig, 126 getötet, 1 überlebt, 17 ungültig. Der Überlebende ist gleichwertig: In `paket455` stehen Papiere nach § 321 statt der beweglichen Sachen, beide kosten 7,50 Euro. `weitererAntrag454` hat keinen gültigen Werkzeug-Mutanten; drei Handmutanten sind getötet. Nach dem Review nur `befreiung456` und `pflicht454`: 12 Mutanten, 3 gültig, 3 getötet, 0 überlebt, 9 ungültig; fünf Handmutanten an `befreiung456`, getötet.
 
 ## Nicht modelliert
 
@@ -68,7 +68,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, erste 10 Treffer: §§ 454, 45
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 454 bis 456 EO | `pflicht454_je_mittel`, `pflicht454_uebergang`, `neuvollzug454_249a`, `gebuehr455_nie_mehr_als_20`, `paket455_beispiele`, `verpflichteter456_genau`
+-- Modultabelle: §§ 454 bis 456 EO | `pflicht454_je_mittel`, `pflicht454_uebergang`, `neuvollzug454_249a`, `gebuehr455_nie_mehr_als_20`, `paket455_beispiele`, `pflicht454_nie_beide`, `verpflichteter456_genau`
 
 namespace AustrianLawLean.EO.Vollzugsgebuehr454
 
@@ -176,18 +176,28 @@ def weitererAntrag454 : Mittel455 → Ausgang
   | .papiere321 => .offen
   | _ => .nichtGeregelt
 
-/-- **§ 454 Abs 1 mit § 502 Abs 9:** Hat der betreibende Gläubiger für den Vorgang die Vollzugsgebühr zu entrichten? Mit dem Exekutionsantrag für jedes Mittel, für das § 455 einen Betrag nennt; mit dem Antrag auf Neuvollzug oder neuerliche Versteigerung nur für das, was `weitererAntrag454` ergibt. Anwendbar, wenn der Exekutionsantrag oder der Antrag auf Neuvollzug nach dem 30. Juni 2021 eingelangt ist. Zeitlich unmöglich: `none`.
-    * @key 10001700/p454/abs1 -/
-def pflicht454 (v : Vorgang454) (m : Mittel455) : Option Ausgang :=
+/-- **§ 456 Abs 1 Z 3:** Die Gebührenpflicht des Gläubigers unter Beachtung einer Gebührenfreiheit nach §§ 8 bis 10, 12, 13 oder 21 GGG (Wertung): befreit `ausgeschlossen`, ungeklärt `offen`. Besteht schon sonst keine Pflicht, bleibt es dabei.
+    * @key 10001700/p456/abs1/z3 -/
+def befreiung456 (glaeubigerBefreit : Wertung) (pflicht : Ausgang) : Ausgang :=
+  if pflicht = .nichtGeregelt then .nichtGeregelt
+  else match glaeubigerBefreit with
+    | .nein => pflicht
+    | .ja => .ausgeschlossen
+    | .offen => if pflicht = .ausgeschlossen then .ausgeschlossen else .offen
+
+/-- **§ 454 Abs 1 mit § 502 Abs 9:** Hat der betreibende Gläubiger für den Vorgang die Vollzugsgebühr zu entrichten? Mit dem Exekutionsantrag für jedes Mittel, für das § 455 einen Betrag nennt; mit dem Antrag auf Neuvollzug oder neuerliche Versteigerung nur für das, was `weitererAntrag454` ergibt. Anwendbar, wenn der Exekutionsantrag oder der Antrag auf Neuvollzug nach dem 30. Juni 2021 eingelangt ist. Ist der Gläubiger von den Gebühren befreit (§ 456 Abs 1 Z 3, dieselbe Eingabe wie in `verpflichteter456`), entfällt seine Pflicht (`ausgeschlossen`); ist die Befreiung ungeklärt, `offen`. Zeitlich unmöglich: `none`.
+    * @key 10001700/p454/abs1
+    * @key 10001700/p456/abs1/z3 -/
+def pflicht454 (v : Vorgang454) (m : Mittel455) (glaeubigerBefreit : Wertung) : Option Ausgang :=
   if !moeglich454 v then none
-  else some (match v with
+  else some (befreiung456 glaeubigerBefreit (match v with
     | .exekutionsantrag e => nach502 (.vollzugsgebuehr e none) (if (gebuehr455 m).isSome then .besteht else .nichtGeregelt)
     | .neuvollzug e n ist => nach502 (.vollzugsgebuehr e (some n))
         (match ist with
           | .ja => weitererAntrag454 m
           | .nein => .nichtGeregelt
           | .offen => if weitererAntrag454 m = .nichtGeregelt then .nichtGeregelt else .offen)
-    | .neuerlicheVersteigerung e _ => nach502 (.vollzugsgebuehr e none) (weitererAntrag454 m))
+    | .neuerlicheVersteigerung e _ => nach502 (.vollzugsgebuehr e none) (weitererAntrag454 m)))
 
 /-- Wie der Antrag eingebracht wird (§ 454 Abs 1 und 2). -/
 inductive Einbringung454 where
@@ -296,28 +306,28 @@ theorem neuvollzug454_mit_249a :
 
 /-- **§ 454 Abs 1 (für alle Exekutionsmittel):** Mit dem Exekutionsantrag vom 1. Juli 2021 oder später genau dann, wenn § 455 einen Betrag nennt; mit dem Neuvollzug und der neuerlichen Versteigerung bei beweglichen Sachen, bei Papieren offen, sonst nicht geregelt. -/
 theorem pflicht454_je_mittel (m : Mittel455) :
-    (pflicht454 (.exekutionsantrag (kt 2021 7 1)) m = some .besteht ↔ m ≠ .andere) ∧
-    pflicht454 (.neuvollzug (kt 2026 1 7) (kt 2026 3 2) .ja) m = some (weitererAntrag454 m) ∧
-    pflicht454 (.neuerlicheVersteigerung (kt 2026 1 7) (kt 2026 3 2)) m = some (weitererAntrag454 m) ∧
+    (pflicht454 (.exekutionsantrag (kt 2021 7 1)) m .nein = some .besteht ↔ m ≠ .andere) ∧
+    pflicht454 (.neuvollzug (kt 2026 1 7) (kt 2026 3 2) .ja) m .nein = some (weitererAntrag454 m) ∧
+    pflicht454 (.neuerlicheVersteigerung (kt 2026 1 7) (kt 2026 3 2)) m .nein = some (weitererAntrag454 m) ∧
     (weitererAntrag454 m = .besteht ↔ m = .beweglicheSachen) ∧ (weitererAntrag454 m = .offen ↔ m = .papiere321) := by
   cases m <;> decide
 
 /-- **§ 454 mit § 502 Abs 9 (bewegliche Sachen):** Exekutionsantrag vom 30. Juni 2021: nicht geregelt. Mit Antrag auf Neuvollzug vom 1. Juli 2021 besteht die Pflicht, vom 30. Juni 2021 nicht. Ein späterer Antrag auf neuerliche Versteigerung im alten Verfahren ist nicht erfasst. Weiterer Antrag vor dem Exekutionsantrag unmöglich, am selben Tag möglich. -/
 theorem pflicht454_uebergang :
-    pflicht454 (.exekutionsantrag (kt 2021 6 30)) .beweglicheSachen = some .nichtGeregelt ∧
-    pflicht454 (.neuvollzug (kt 2021 6 1) (kt 2021 7 1) .ja) .beweglicheSachen = some .besteht ∧
-    pflicht454 (.neuvollzug (kt 2021 6 1) (kt 2021 6 30) .ja) .beweglicheSachen = some .nichtGeregelt ∧
-    pflicht454 (.neuerlicheVersteigerung (kt 2021 6 1) (kt 2026 3 2)) .beweglicheSachen = some .nichtGeregelt ∧
-    pflicht454 (.neuvollzug (kt 2026 3 2) (kt 2026 3 1) .ja) .beweglicheSachen = none ∧
-    pflicht454 (.neuerlicheVersteigerung (kt 2026 3 2) (kt 2026 3 1)) .beweglicheSachen = none ∧
-    pflicht454 (.neuvollzug (kt 2026 3 2) (kt 2026 3 2) .ja) .beweglicheSachen = some .besteht ∧
-    pflicht454 (.neuerlicheVersteigerung (kt 2026 3 2) (kt 2026 3 2)) .beweglicheSachen = some .besteht := by decide
+    pflicht454 (.exekutionsantrag (kt 2021 6 30)) .beweglicheSachen .nein = some .nichtGeregelt ∧
+    pflicht454 (.neuvollzug (kt 2021 6 1) (kt 2021 7 1) .ja) .beweglicheSachen .nein = some .besteht ∧
+    pflicht454 (.neuvollzug (kt 2021 6 1) (kt 2021 6 30) .ja) .beweglicheSachen .nein = some .nichtGeregelt ∧
+    pflicht454 (.neuerlicheVersteigerung (kt 2021 6 1) (kt 2026 3 2)) .beweglicheSachen .nein = some .nichtGeregelt ∧
+    pflicht454 (.neuvollzug (kt 2026 3 2) (kt 2026 3 1) .ja) .beweglicheSachen .nein = none ∧
+    pflicht454 (.neuerlicheVersteigerung (kt 2026 3 2) (kt 2026 3 1)) .beweglicheSachen .nein = none ∧
+    pflicht454 (.neuvollzug (kt 2026 3 2) (kt 2026 3 2) .ja) .beweglicheSachen .nein = some .besteht ∧
+    pflicht454 (.neuerlicheVersteigerung (kt 2026 3 2) (kt 2026 3 2)) .beweglicheSachen .nein = some .besteht := by decide
 
 /-- **§ 454 Abs 1 und 3:** Kein Neuvollzug: nicht geregelt; ungeklärt: offen bei beweglichen Sachen, bei Vermögensrechten nicht geregelt. -/
 theorem pflicht454_wertung :
-    pflicht454 (.neuvollzug (kt 2026 1 7) (kt 2026 3 2) .nein) .beweglicheSachen = some .nichtGeregelt ∧
-    pflicht454 (.neuvollzug (kt 2026 1 7) (kt 2026 3 2) .offen) .beweglicheSachen = some .offen ∧
-    pflicht454 (.neuvollzug (kt 2026 1 7) (kt 2026 3 2) .offen) .vermoegensrechte = some .nichtGeregelt := by decide
+    pflicht454 (.neuvollzug (kt 2026 1 7) (kt 2026 3 2) .nein) .beweglicheSachen .nein = some .nichtGeregelt ∧
+    pflicht454 (.neuvollzug (kt 2026 1 7) (kt 2026 3 2) .offen) .beweglicheSachen .nein = some .offen ∧
+    pflicht454 (.neuvollzug (kt 2026 1 7) (kt 2026 3 2) .offen) .vermoegensrechte .nein = some .nichtGeregelt := by decide
 
 /-- **§ 454 Abs 2:** Niederschrift vom 2. bis 3. März 2026: zu entrichten am 2. März. Ende vor Beginn unmöglich. -/
 theorem entrichtung454_beispiele :
@@ -346,6 +356,33 @@ theorem verpflichteter456_beispiele :
     verpflichteter456 .offen true none .nichtGeregelt = .ausgeschlossen ∧ verpflichteter456 .ja false (some .z9) .nichtGeregelt = .ausgeschlossen ∧
     verpflichteter456 .ja false (some .z1) .nichtGeregelt = .ausgeschlossen ∧ verpflichteter456 .ja false (some .z8) .nichtGeregelt = .besteht ∧
     verpflichteter456 .ja false none .offen = .offen := by decide
+
+/-- **§ 454 mit § 456 Abs 1 Z 3 (Befreiung):** Exekutionsantrag auf bewegliche Sachen: nicht befreit zahlt der Gläubiger, befreit nicht, ungeklärt offen. Im alten Verfahren und ohne Betrag nach § 455 bleibt es auch dann bei nicht geregelt. -/
+theorem pflicht454_befreiung :
+    pflicht454 (.exekutionsantrag (kt 2026 3 2)) .beweglicheSachen .nein = some .besteht ∧
+    pflicht454 (.exekutionsantrag (kt 2026 3 2)) .beweglicheSachen .ja = some .ausgeschlossen ∧
+    pflicht454 (.exekutionsantrag (kt 2026 3 2)) .beweglicheSachen .offen = some .offen ∧
+    pflicht454 (.neuvollzug (kt 2026 1 7) (kt 2026 3 2) .ja) .papiere321 .ja = some .ausgeschlossen ∧
+    pflicht454 (.exekutionsantrag (kt 2021 6 30)) .beweglicheSachen .ja = some .nichtGeregelt ∧
+    pflicht454 (.exekutionsantrag (kt 2026 3 2)) .andere .ja = some .nichtGeregelt := by decide
+
+/-- Wo schon sonst keine Pflicht besteht, ändert die Befreiung nichts, ob sie feststeht oder nicht. -/
+theorem befreiung456_ohne_pflicht (b : Wertung) :
+    befreiung456 b .ausgeschlossen = .ausgeschlossen ∧ befreiung456 b .nichtGeregelt = .nichtGeregelt := by cases b <;> decide
+
+/-- Eine Pflicht bleibt nur bestehen, wenn der Gläubiger nicht befreit ist. -/
+theorem befreiung456_nur_ohne (b : Wertung) (p : Ausgang) (h : befreiung456 b p = .besteht) : b = .nein := by
+  cases b <;> cases p <;> revert h <;> decide
+
+/-- **§ 454 mit § 21 Abs 1 und 3 GGG (für alle Fälle und jede Befreiung):** Nach dem Modell zahlen nie beide zugleich: Besteht die Pflicht des Gläubigers, besteht die des Verpflichteten nach § 21 GGG nicht. -/
+theorem pflicht454_nie_beide (v : Vorgang454) (m : Mittel455) (b : Wertung) (ab : Bool) (g : Option Grund39) (k : Ausgang)
+    (h : pflicht454 v m b = some .besteht) : verpflichteter456 b ab g k = .nichtGeregelt := by
+  have hb : b = .nein := by
+    unfold pflicht454 at h
+    split at h
+    · simp at h
+    · exact befreiung456_nur_ohne b _ (Option.some.inj h)
+  subst hb; rfl
 
 /-- **§ 21 Abs 1 GGG mit § 75 EO:** Wird nach einer Klage nach § 36 eingestellt, fallen die Kosten dem Gläubiger zur Last; der Verpflichtete zahlt die Gebühr des befreiten Gläubigers nicht. -/
 theorem verpflichteter456_mit_75 :

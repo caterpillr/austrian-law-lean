@@ -47,7 +47,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, erste 10 Treffer: §§ 457 bis
 * **Nur einmal bei ‚nicht nach § 33 verbundenen Verfahren‘ (§ 458 Satz 2):** Nach dem Wortlaut wird eine Handlung für zwei verbundene Verfahren zweimal vergütet, für zwei nicht verbundene nur einmal. Das ‚nicht‘ überrascht; ob es so gemeint ist, sagt der Text nicht. Das Modell folgt dem Wortlaut.
 * **‚und‘ in § 458 Satz 2:** Es kann zwei Fälle aufzählen (einheitliches Verwertungsverfahren; nicht verbundene Verfahren) oder beides zugleich verlangen. Beide Lesarten werden gerechnet (`Lesart458`); wo sie abweichen, ist der Betrag offen (`betrag458_beispiele`).
 * **Nachgewiesene Zahlungen (§ 459 Abs 2 Schlussteil Satz 2 gegen § 462 Abs 1):** Zahlungen, die der Verpflichtete dem Gerichtsvollzieher nur nachweist (etwa an den Gläubiger), sind ‚zu berücksichtigen‘. § 462 Abs 1 stellt aber nur auf den an den Gerichtsvollzieher gezahlten oder von ihm weggenommenen Betrag ab. Der Schlussteil passte zur Vergütung für den Nachweis der Zahlung (Z 3 der Fassung bis 31. 12. 2023), die es nicht mehr gibt. Beide Lesarten werden gerechnet (`Lesart459`, `nachweis459_beispiele`).
-* **Unterbliebene Pfändung und Zahlung (§ 459 Abs 1 gegen § 462 Abs 3):** § 459 Abs 2 nennt die Vergütung nach § 466 Abs 2 nicht; dann gälte der höchste Betrag. § 462 Abs 3 zieht dagegen die 2 Euro von der Sockelvergütung ab, was nur Sinn hat, wenn sie daneben zustehen. Offen (`unterblieben459_offen`).
+* **Unterbliebene Pfändung und Zahlung (§ 459 Abs 1 gegen § 462 Abs 3):** § 462 Abs 3 zieht die 2 Euro des § 466 Abs 2 von der Sockelvergütung ab. Das hat nur Sinn, wenn sie daneben zustehen; so rechnet das Modell (Lesart, `unterblieben459`, `gesamt459`). Gegenlesart: § 459 Abs 2 nennt die Vergütung nach § 466 Abs 2 nicht unter denen, die nebeneinander zustehen; dann bliebe nach Abs 1 nur der höchste Betrag, und der Gerichtsvollzieher erhielte für die Zahlung weniger als ohne den erfolglosen Versuch. Sind in derselben Einheit ein Versuch erfolglos und ein anderer erfolgreich und wird gezahlt, sagt der Text nicht, ob der Sockel zu kürzen ist: `offen` (`gesamt459_unterblieben`).
 * **Andere Handlungen neben Pfändung, Zahlung und Verwertung (§ 459 Abs 1 und 2):** Ist eine andere Handlung (etwa die Einführung eines Verwalters) höher vergütet als jede der drei, die nebeneinander zustehen, sagt der Text nicht, ob sie nur die höchste der drei verdrängt oder alle. Offen (`gesamt459_beispiele`).
 * **Letzter Tag des Monats (§ 457 Abs 3 Satz 2):** Der Anspruch entsteht ‚mit Ende des Monats‘. Ob er am letzten Tag schon besteht, ist offen, weil die Stunde keine Eingabe ist.
 
@@ -55,7 +55,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, erste 10 Treffer: §§ 457 bis
 
 * **Verteilung des Erhaltenen (`verteilung457_summe`, `verteilung457_vorrang`):** Für alle Beträge ergeben Vergütung, Zahlung an den Gläubiger und Rest genau das Erhaltene. Der Gläubiger erhält erst etwas, wenn die Vergütung ganz gedeckt ist.
 * **Vollzahlung beim selben Versuch (`gesamt459_vollzahlung`):** Zahlt der Verpflichtete beim Pfändungsversuch die ganze Forderung, stehen Pfändung und Zahlung nicht nebeneinander zu; es bleibt der höhere der beiden Beträge.
-* **Folge des § 462 Abs 3 (`unterblieben459_voll`):** Stehen beide Beträge nebeneinander zu, erhält der Gerichtsvollzieher ab 10 Euro genau so viel, wie er ohne den vorherigen erfolglosen Versuch für die Zahlung erhielte.
+* **Folge des § 462 Abs 3 (`unterblieben459_voll`):** Der Gerichtsvollzieher erhält ab 10 Euro genau so viel, wie er ohne den vorherigen erfolglosen Versuch für die Zahlung erhielte.
 * **Zurückzuzahlen ist nur der Überschuss (`rueckzahlung460_genau`).**
 
 ## Modellumfang
@@ -68,7 +68,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, erste 10 Treffer: §§ 457 bis
 
 ## Mutationstest
 
-`tools/mutiere.py` (22. Dezember 2026): 105 Mutanten, 96 gültig, 94 getötet, 2 überlebt, 9 ungültig. Beide Überlebenden sind gleichwertig: `beide462` ist symmetrisch (`zahlung459`); und in `unterblieben459` ändert ein Minus statt des Plus nichts, weil die Vergütung für die Zahlung entweder 0 ist oder über 2 Euro liegt.
+`tools/mutiere.py` (22. Dezember 2026, vor dem Review): 105 Mutanten, 96 gültig, 94 getötet, 2 überlebt, 9 ungültig. Ein Überlebender betrifft den heutigen Text und ist gleichwertig: `beide462` ist symmetrisch (`zahlung459`). Nach dem Review nur `gesamt459` und `unterblieben459`: 49 Mutanten, 45 gültig, 45 getötet (einer erst durch ein ergänztes Beispiel), 0 überlebt, 4 ungültig.
 
 ## Nicht modelliert
 
@@ -78,7 +78,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, erste 10 Treffer: §§ 457 bis
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 457 bis 460, 483 EO | `verteilung457_vorrang`, `entstehung457_beispiele`, `betrag458_beispiele`, `gesamt459_vollzahlung`, `unterblieben459_voll`, `nachweis459_beispiele`
+-- Modultabelle: §§ 457 bis 460, 483 EO | `verteilung457_vorrang`, `entstehung457_beispiele`, `betrag458_beispiele`, `gesamt459_vollzahlung`, `unterblieben459_voll`, `gesamt459_wie_unterblieben459`, `nachweis459_beispiele`
 
 namespace AustrianLawLean.EO.Verguetung457
 
@@ -208,9 +208,10 @@ def hoechster459 : List Nat → Nat
   | [] => 0
   | b :: rest => max b (hoechster459 rest)
 
-/-- **§ 459 Abs 1 und 2 Satz 1, Abs 3:** Die Vergütung einer Einheit (Verfahren oder neuer Vollzugsauftrag). Eingaben sind je der höchste Betrag (`hoechster459`) für Pfändung, Zahlung, Verwertung und alle anderen Handlungen.
+/-- **§ 459 Abs 1 und 2 Satz 1, Abs 3:** Die Vergütung einer Einheit (Verfahren oder neuer Vollzugsauftrag). Eingaben sind je der höchste Betrag (`hoechster459`) für die erfolgte Pfändung (§ 466 Abs 1), die Zahlung (`Zahlung462.verguetung462`), die Verwertung (§ 463) und alle anderen Handlungen, dazu, ob eine Pfändung mangels pfändbarer Gegenstände unterblieben ist (§ 466 Abs 2). Die 2 Euro dafür gehören nicht zu den anderen Handlungen; die Zahlung ist dann mit gekürztem Sockel einzugeben.
     * Pfändung, Zahlung und Verwertung stehen nebeneinander zu. Die Pfändung nicht, wenn beim gleichen Vollzugsversuch die gesamte Forderung gezahlt wurde; dann zählt sie zu den anderen Handlungen.
     * Andere Handlungen gehen im höchsten Betrag auf. Sind sie höher als jede der drei und stehen von diesen mehr als eine zu, ist das Ergebnis offen.
+    * Unterbliebene Pfändung: Hat der Verpflichtete gezahlt, stehen die 2 Euro neben der Zahlung zu (§ 462 Abs 3, wie `unterblieben459`); sonst zählen sie wie eine andere Handlung. Ist in derselben Einheit auch eine Pfändung erfolgt und gezahlt worden, ist das Ergebnis offen.
     * Vermögensverzeichnisse kommen immer dazu (`verzeichnisse461`).
     * Vor dem 1. Jänner 2024 ‚nicht geregelt‘ (§ 505 Abs 2). Vollzahlung ohne Vergütung für die Zahlung ist unmöglich (`none`), weil schon der Abschlussbonus zusteht.
     * @key p459/abs1
@@ -220,23 +221,26 @@ def hoechster459 : List Nat → Nat
     * @key p459/abs2/z3
     * @key p459/abs2/s1/satz1
     * @key p459/abs3 -/
-def gesamt459 (tag : KalenderTag) (pfaendung : Nat) (vollzahlungBeimSelbenVersuch : Bool) (zahlung verwertung andere anzahlVerzeichnisse : Nat) :
+def gesamt459 (tag : KalenderTag) (pfaendung : Nat) (unterblieben vollzahlungBeimSelbenVersuch : Bool) (zahlung verwertung andere anzahlVerzeichnisse : Nat) :
     Option Betrag462 :=
   if vollzahlungBeimSelbenVersuch && zahlung == 0 then none
   else if !anwendbar505 (.inkraft tag) then some .nichtGeregelt
+  else if unterblieben && zahlung != 0 && pfaendung != 0 then some .offen
   else
+    let u := if unterblieben then 200 else 0
+    let daneben := if zahlung = 0 then 0 else u
     let p := if vollzahlungBeimSelbenVersuch then 0 else pfaendung
-    let a := if vollzahlungBeimSelbenVersuch then max pfaendung andere else andere
-    let summe := p + zahlung + verwertung
-    let hoechste := max p (max zahlung verwertung)
+    let a := max andere (max (if vollzahlungBeimSelbenVersuch then pfaendung else 0) (if zahlung = 0 then u else 0))
+    let summe := p + daneben + zahlung + verwertung
+    let hoechste := max p (max daneben (max zahlung verwertung))
     if a ≤ hoechste then some (.cent (summe + verzeichnisse461 anzahlVerzeichnisse))
     else if summe = hoechste then some (.cent (a + verzeichnisse461 anzahlVerzeichnisse))
     else some .offen
 
-/-- **§ 459 Abs 1 gegen § 462 Abs 3:** Die Pfändung ist mangels pfändbarer Gegenstände unterblieben (2 Euro, § 466 Abs 2) und der Verpflichtete hat gezahlt. Stehen beide Beträge nebeneinander zu (so § 462 Abs 3) oder nur der höhere (so § 459 Abs 1)? Weichen die Ergebnisse ab, offen. Eingabe wie bei `Zahlung462.verguetung462`, mit gekürztem Sockel.
+/-- **§ 462 Abs 3 mit § 459 Abs 1 und § 466 Abs 2:** Die Pfändung ist mangels pfändbarer Gegenstände unterblieben (2 Euro) und der Verpflichtete hat gezahlt: beide Beträge nebeneinander, die Zahlung mit gekürztem Sockel. Lesart: § 462 Abs 3 zieht genau diese 2 Euro vom Sockel ab, was nur Sinn hat, wenn sie daneben zustehen. Eingabe wie bei `Zahlung462.verguetung462`.
     * @key p459/abs1 -/
 def unterblieben459 (erhalten forderung : Nat) : Option Betrag462 :=
-  (verguetung462 true erhalten forderung).map fun z => beide462 (.cent (200 + z)) (.cent (max 200 z))
+  (verguetung462 true erhalten forderung).map fun z => .cent (200 + z)
 
 /-- Zwei Lesarten zu Zahlungen, die dem Gerichtsvollzieher nur nachgewiesen werden (§ 459 Abs 2 Schlussteil Satz 2). -/
 inductive Lesart459 where
@@ -329,17 +333,25 @@ theorem hoechster459_mindestens (l : List Nat) (b : Nat) (h : b ∈ l) : b ≤ h
     · omega
     · have := ih h; omega
 
-/-- **§ 459 Abs 1 bis 3:** Pfändung 7,50 Euro, Zahlung 16 Euro, Verwertung 26 Euro stehen nebeneinander zu (49,50 Euro). Eine Zustellung (2 Euro) geht darin auf, ein Vermögensverzeichnis kommt dazu. Eine andere Handlung mit 30 Euro neben Pfändung und Zahlung: offen; neben einer Pfändung allein der höhere Betrag. Grenze des § 505 Abs 2. -/
+/-- **§ 459 Abs 1 bis 3:** Pfändung 7,50 Euro, Zahlung 16 Euro, Verwertung 26 Euro stehen nebeneinander zu (49,50 Euro). Eine Zustellung (2 Euro) geht darin auf, ein Vermögensverzeichnis kommt dazu. Eine andere Handlung mit 30 Euro neben Pfändung und Zahlung: offen; neben einer Pfändung allein der höhere Betrag. Grenze des § 505 Abs 2. Ohne Handlung nichts. -/
 theorem gesamt459_beispiele :
-    gesamt459 (kt 2026 3 2) 750 false 1600 2600 0 0 = some (.cent 4950) ∧
-    gesamt459 (kt 2026 3 2) 750 false 1600 2600 200 1 = some (.cent 5350) ∧
-    gesamt459 (kt 2026 3 2) 750 false 1600 0 3000 0 = some .offen ∧
-    gesamt459 (kt 2026 3 2) 750 false 0 0 2500 1 = some (.cent 2900) ∧
-    gesamt459 (kt 2024 1 1) 750 false 0 0 0 0 = some (.cent 750) ∧ gesamt459 (kt 2023 12 31) 750 false 0 0 0 0 = some .nichtGeregelt := by decide
+    gesamt459 (kt 2026 3 2) 750 false false 1600 2600 0 0 = some (.cent 4950) ∧
+    gesamt459 (kt 2026 3 2) 750 false false 1600 2600 200 1 = some (.cent 5350) ∧
+    gesamt459 (kt 2026 3 2) 750 false false 1600 0 3000 0 = some .offen ∧
+    gesamt459 (kt 2026 3 2) 750 false false 0 0 2500 1 = some (.cent 2900) ∧
+    gesamt459 (kt 2024 1 1) 750 false false 0 0 0 0 = some (.cent 750) ∧ gesamt459 (kt 2023 12 31) 750 false false 0 0 0 0 = some .nichtGeregelt ∧
+    gesamt459 (kt 2026 3 2) 0 false false 0 0 0 0 = some (.cent 0) := by decide
+
+/-- **§ 459 mit § 466 Abs 2 (unterbliebene Pfändung):** Zahlung 14 Euro mit gekürztem Sockel: 16 Euro, auch neben einer Zustellung (2 Euro). Ohne Zahlung nur die 2 Euro oder die höher vergütete andere Handlung. Eine andere Handlung mit 15 Euro, mehr als jeder der beiden Beträge: offen. Mit späterer Verwertung (26 Euro) 42 Euro. Unterbliebene und erfolgte Pfändung: ohne Zahlung nur die 7,50 Euro, mit Zahlung offen. -/
+theorem gesamt459_unterblieben :
+    gesamt459 (kt 2026 3 2) 0 true false 1400 0 0 0 = some (.cent 1600) ∧ gesamt459 (kt 2026 3 2) 0 true false 1400 0 200 0 = some (.cent 1600) ∧
+    gesamt459 (kt 2026 3 2) 0 true false 0 0 0 0 = some (.cent 200) ∧ gesamt459 (kt 2026 3 2) 0 true false 0 0 750 1 = some (.cent 1150) ∧
+    gesamt459 (kt 2026 3 2) 0 true false 1400 0 1500 0 = some .offen ∧ gesamt459 (kt 2026 3 2) 0 true false 1400 2600 0 0 = some (.cent 4200) ∧
+    gesamt459 (kt 2026 3 2) 750 true false 0 0 0 0 = some (.cent 750) ∧ gesamt459 (kt 2026 3 2) 750 true false 1400 0 0 0 = some .offen := by decide
 
 /-- **§ 459 Abs 2 Z 1 (für alle Beträge):** Wird beim gleichen Vollzugsversuch die gesamte Forderung gezahlt und ist sonst nichts geschehen, bleibt der höhere der beiden Beträge für Pfändung und Zahlung. Ohne Vergütung für die Zahlung unmöglich. -/
 theorem gesamt459_vollzahlung (p z : Nat) (hz : 0 < z) :
-    gesamt459 (kt 2026 3 2) p true z 0 0 0 = some (.cent (max p z)) ∧ gesamt459 (kt 2026 3 2) p true 0 0 0 0 = none := by
+    gesamt459 (kt 2026 3 2) p false true z 0 0 0 = some (.cent (max p z)) ∧ gesamt459 (kt 2026 3 2) p false true 0 0 0 0 = none := by
   have h : anwendbar505 (.inkraft (kt 2026 3 2)) = true := by decide
   have h0 : (z == 0) = false := by simp; omega
   constructor
@@ -350,31 +362,31 @@ theorem gesamt459_vollzahlung (p z : Nat) (hz : 0 < z) :
       simp [h1, Nat.max_eq_left h2]
   · simp [gesamt459]
 
-/-- **§ 459 Abs 1 gegen § 462 Abs 3 (für alle möglichen Zahlungen ab 10 Euro):** Das Ergebnis ist immer offen. -/
-theorem unterblieben459_offen (e f z : Nat) (he : 1000 ≤ e) (h : verguetung462 true e f = some z) : unterblieben459 e f = some .offen := by
-  have h3 : 300 ≤ z := by
-    unfold verguetung462 at h
-    split at h
-    · simp at h
-    · simp only [Option.some.injEq] at h
-      have : sockel462 true e = 300 := by unfold sockel462; split <;> simp_all; omega
-      omega
-  simp only [unterblieben459, h, Option.map_some, beide462, Betrag462.cent.injEq]
-  rw [ite_eq_right (by omega)]
-
-/-- **§ 459 Abs 1 gegen § 462 Abs 3 unter 10 Euro:** Eine Teilzahlung von 9,99 Euro bringt keine eigene Vergütung; es bleibt nach beiden Bestimmungen bei den 2 Euro. -/
-theorem unterblieben459_unter_10 : unterblieben459 999 100000 = some (.cent 200) := by decide
-
-/-- **§ 462 Abs 3 (für alle möglichen Zahlungen ab 10 Euro):** Stehen die 2 Euro daneben zu, ist die Summe gleich der Vergütung für die Zahlung ohne unterbliebene Pfändung. -/
-theorem unterblieben459_voll (e f z : Nat) (he : 1000 ≤ e) (h : verguetung462 true e f = some z) : verguetung462 false e f = some (200 + z) := by
+/-- **§ 462 Abs 3 (für alle möglichen Zahlungen ab 10 Euro):** Die 2 Euro und die Vergütung mit gekürztem Sockel ergeben zusammen genau die Vergütung für die Zahlung ohne unterbliebene Pfändung. -/
+theorem unterblieben459_voll (e f z : Nat) (he : 1000 ≤ e) (h : verguetung462 false e f = some z) : unterblieben459 e f = some (.cent z) := by
   have := Zahlung462.sockel462_ergaenzt_466 e he
+  unfold unterblieben459
   unfold verguetung462 at h ⊢
   split at h
   · simp at h
   · rename_i h1
     rw [ite_eq_right h1]
-    simp only [Option.some.injEq] at h ⊢
+    simp only [Option.some.injEq] at h
+    simp only [Option.map_some, Option.some.injEq, Betrag462.cent.injEq]
     omega
+
+/-- **§ 462 Abs 3 unter 10 Euro:** Eine Teilzahlung von 9,99 Euro bringt keine eigene Vergütung; es bleibt bei den 2 Euro. -/
+theorem unterblieben459_unter_10 : unterblieben459 999 100000 = some (.cent 200) := by decide
+
+/-- **§ 459 mit § 462 Abs 3 (für alle Tage seit 2024, Zahlungen und Forderungen):** Ist in der Einheit sonst nichts geschehen, ergeben `gesamt459` und `unterblieben459` dasselbe. Bei Vollzahlung im selben Versuch gilt das auch, sobald die Zahlung eine Vergütung bringt. -/
+theorem gesamt459_wie_unterblieben459 (t : KalenderTag) (ht : anwendbar505 (.inkraft t) = true) (e f z : Nat) (v : Bool)
+    (hv : v = false ∨ z ≠ 0) (h : verguetung462 true e f = some z) :
+    gesamt459 t 0 true v z 0 0 0 = unterblieben459 e f := by
+  have hz : (v && z == 0) = false := by rcases hv with hv | hv <;> simp [hv]
+  simp only [unterblieben459, h, Option.map_some, gesamt459, hz, ht, verzeichnisse461]
+  by_cases h0 : z = 0
+  · subst h0; cases v <;> simp
+  · cases v <;> simp [h0] <;> omega
 
 /-- **§ 459 Abs 2 Schlussteil:** Forderung 1 000 Euro, 500 Euro an den Gerichtsvollzieher gezahlt. Weitere 40 Euro nachgewiesen ändern nichts; 100 Euro nachgewiesen: offen (18 oder 16 Euro). Zusammen mehr als die Forderung: unmöglich. -/
 theorem nachweis459_beispiele :

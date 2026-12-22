@@ -56,8 +56,8 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, erste 10 Treffer: §§ 464 bis
 
 ## Spannungen und Lesarten
 
-* **Zwangsverwaltung eines Superädifikats oder Baurechts (§ 464):** § 455 nennt neben der Liegenschaft das Superädifikat und das Baurecht, § 464 nur die ‚Liegenschaft‘. Ob die Vergütung auch dort zusteht, ist offen, wie in `Zwangsverwaltung97.liegenschaft131`.
-* **Übergabe und Schätzung (§ 465 Z 2 und 3):** Der Einleitungssatz nennt Liegenschaft, Superädifikat und Baurecht, Z 2 und 3 sprechen nur von der ‚Liegenschaft‘. Für die beiden anderen Gegenstände ist das Ergebnis offen, bei Z 1 (einstweiliger Verwalter) steht die Vergütung nach dem Einleitungssatz zu (`liegenschaft465_beispiele`).
+* **Zwangsverwaltung eines Superädifikats oder Baurechts (§ 464):** § 455 nennt neben der Liegenschaft das Superädifikat und das Baurecht, § 464 nur die ‚Liegenschaft‘. Nach § 131 gelten die Bestimmungen über die Zwangsverwaltung von Liegenschaften auch für Anteile, Superädifikate und Baurechte, ‚soweit das Gesetz nichts anderes bestimmt‘. Ob § 464 im Sechsten Teil zu diesen Bestimmungen gehört und ob das Gesetz dadurch, dass § 455 alle drei nennt und § 464 nur eine, anderes bestimmt, sagt der Text nicht: offen (`Zwangsverwaltung97.liegenschaft131`).
+* **Übergabe und Schätzung (§ 465 Z 2 und 3):** Der Einleitungssatz nennt Liegenschaft, Superädifikat und Baurecht, Z 2 und 3 sprechen nur von der ‚Liegenschaft‘. Die Verweisregel für die Zwangsversteigerung ist § 238, ebenfalls ‚soweit das Gesetz nichts anderes bestimmt‘. Weil § 465 selbst im Einleitungssatz alle drei nennt und in Z 2 und 3 nicht mehr, kann er anderes bestimmen. Für die beiden anderen Gegenstände ist das Ergebnis daher offen (`Versteigerung133.liegenschaft238`), bei Z 1 (einstweiliger Verwalter) steht die Vergütung nach dem Einleitungssatz zu (`liegenschaft465_beispiele`).
 * **Frist des § 249 Abs 3 ohne vereinfachtes Bewilligungsverfahren (§ 466 Abs 3):** Die 50 Cent setzen Handlungen ‚nach Ablauf der Frist des § 249 Abs. 3‘ voraus. Diese Frist gibt es nur im vereinfachten Bewilligungsverfahren. Ob die Vergütung sonst sofort oder nie zusteht, sagt der Text nicht: offen (`nachFrist466`).
 
 ## Befunde
@@ -77,7 +77,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, erste 10 Treffer: §§ 464 bis
 
 ## Mutationstest
 
-`tools/mutiere.py` (22. Dezember 2026): 98 Mutanten, 88 gültig, 88 getötet, 0 überlebt, 10 ungültig. `verguetung464` hat keinen gültigen Werkzeug-Mutanten; ein Handmutant ohne Stichtag bricht `verguetung464_stichtag`.
+`tools/mutiere.py` (22. Dezember 2026): 98 Mutanten, 88 gültig, 88 getötet, 0 überlebt, 10 ungültig. `verguetung464` hat keinen gültigen Werkzeug-Mutanten; ein Handmutant ohne Stichtag bricht `verguetung464_stichtag`. Nach dem Review nur `liegenschaft465`: 11 Mutanten, 9 gültig, 9 getötet, 0 überlebt, 2 ungültig.
 
 ## Nicht modelliert
 
@@ -96,7 +96,7 @@ open AustrianLawLean.Grundlagen.Fristende (Fristkalender kalender2026)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
 open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
-open AustrianLawLean.EO.Zwangsverwaltung97 (Gegenstand97)
+open AustrianLawLean.EO.Zwangsverwaltung97 (Gegenstand97 liegenschaft131)
 open AustrianLawLean.EO.Versteigerung133 (liegenschaft238)
 open AustrianLawLean.EO.Fahrnis249 (vollzugshandlung249)
 open AustrianLawLean.EO.Zahlung462 (Betrag462 betragWenn462 nach505)
@@ -115,7 +115,7 @@ inductive Handlung465 where
   | schaetzung
   deriving DecidableEq, Repr
 
-/-- **§§ 464 und 465:** 25 Euro für jede der vier Handlungen bei einer Liegenschaft. Bei einem Superädifikat oder Baurecht steht die Vergütung für den einstweiligen Verwalter zu (Einleitungssatz des § 465); sonst, und bei einem Liegenschaftsanteil immer, entscheidet `Versteigerung133.liegenschaft238` (offen).
+/-- **§§ 464 und 465:** 25 Euro für jede der vier Handlungen bei einer Liegenschaft. Bei einem Superädifikat oder Baurecht steht die Vergütung für den einstweiligen Verwalter zu (Einleitungssatz des § 465); sonst, und bei einem Liegenschaftsanteil immer, entscheidet die Verweisregel: für § 464 § 131 (`Zwangsverwaltung97.liegenschaft131`), für § 465 § 238 (`Versteigerung133.liegenschaft238`). Beide führen hier zu `offen`.
     * @key p464/t1
     * @key p465/t1/satz1
     * @key p465/z1
@@ -125,6 +125,7 @@ def liegenschaft465 (h : Handlung465) (g : Gegenstand97) : Betrag462 :=
   match h, g with
   | .einstweiligerVerwalter, .superaedifikat => .cent 2500
   | .einstweiligerVerwalter, .baurecht => .cent 2500
+  | .verwalter464, g => betragWenn462 (liegenschaft131 .offen g .besteht) 2500
   | _, g => betragWenn462 (liegenschaft238 g .besteht) 2500
 
 /-! ## Bewegliche Sachen und Vermögensrechte (§§ 466 und 467) -/
