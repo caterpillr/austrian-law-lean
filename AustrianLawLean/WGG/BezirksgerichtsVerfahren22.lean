@@ -96,6 +96,13 @@ Nicht übernommen:
 
 `tools/mutiere.py`, `-j 2`, 22. Dezember 2026 (nach der Behebung der Review-Befunde): 214 Mutanten, 198 gültig, 196 getötet, 2 überlebt, 16 ungültig. Überlebt sind gleichwertige Mutationen: vertauschte Argumente einer Und-Verknüpfung (`teilnahmeGewaehrt22`) und die Verneinung des unerheblichen Umstands (`zustellungTrotzBeschaedigung22`). Für `angabeRechtzeitig22` ohne gültigen Mutanten und für `beschaedigung22_ohne_einfluss` je ein eigener Mutant, getötet.
 
+**Übergangsrecht (Annahmen):**
+* § 22 Abs 3: Abrechnungsperiode nach dem 31. Dezember 1997 (Art 4 Abs 1b).
+* § 22 Abs 4 Z 2: Verfahren nach dem 28. Februar 1997 anhängig (Art 4 Abs 1c).
+* § 22 Abs 1: Das Verfahren ist nicht zum jeweiligen Stichtag anhängig gewesen (Art 4 Abs 1r: Z 1, 3, 4, 6, 6c, 7, 8, 10, 11a am
+  31. Dezember 2015, Z 11 am 30. Juni 2016; Art 32 Z 14 zu Entscheidungen zweiter Instanz nach dem 31. Dezember 1997; Art 10 § 2);
+  ältere anhängige Verfahren sind nicht gerechnet.
+
 ## Nicht modelliert
 
 * Die in Abs 4 genannten Bestimmungen der §§ 37 bis 40 MRG selbst; welche Stellen genannt sind, liefert `genanntInAbs4`.
@@ -316,6 +323,8 @@ def vorschussHaelften22 (betragCent : Nat) : Option (Nat × Nat) :=
 /-- § 22 Abs 3: Gilt der Verteilungsschlüssel für die Betriebskosten nach § 32 Abs 1 zweiter Satz WEG 2002 auch für die Miteigentümer, haben sie
     in den Angelegenheiten der Z 7 die Rechte und Pflichten nach Abs 4 wie ein Mieter.
 
+    Annahme (Übergangsrecht): Abrechnungsperiode beginnt nach dem 31. Dezember 1997 (Art 4 Abs 1b).
+
     @key p22/abs3 -/
 def miteigentuemerWieMieter22 (schluesselGiltFuerMiteigentuemer : Bool) (a : Angelegenheit22) : Wertung :=
   if schluesselGiltFuerMiteigentuemer && a == .z7 then .ja else .offen
@@ -369,6 +378,8 @@ def teilnahmeGewaehrt22 (vonMieternGegenBv : Bool) (beruehrbar : Wertung) (sachv
   else .offen
 
 /-- § 22 Abs 4 Z 2: Parteistellung anderer Mieter im Verfahren der Bauvereinigung gegen Mieter.
+
+    Annahme (Übergangsrecht): Verfahren nach dem 28. Februar 1997 anhängig gemacht (Art 4 Abs 1c).
 
     @key p22/abs4/z2 -/
 def parteistellungAndere22 (vonBvGegenMieter : Bool) (beruehrbar : Wertung) : Wertung :=

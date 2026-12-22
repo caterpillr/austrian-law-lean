@@ -87,6 +87,11 @@ Nicht übernommen:
 
 `tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 145 Mutanten, 132 gültig, 129 getötet, 3 überlebt, 13 ungültig. Überlebt sind gleichwertige Mutationen (Vergleich bei Gleichheit ohne Differenz, Reihenfolge von Und). Sätze über die Funktionen des MRG-Moduls brechen nicht an Mutanten dieses Moduls. Die drei Definitionen ohne gültigen Mutanten mit eigenen Mutanten geprüft (getötet).
 
+**Übergangsrecht (Annahmen):**
+* § 16 Abs 5a: Abrechnungsperiode beginnt nach dem 31. Dezember 1997 (Art 4 Abs 1b, 1l).
+* § 16 Abs 2: Die Fassung gilt, wenn die Entscheidung erster Instanz nicht bis 31. Dezember 1999 ergangen ist (Art 9 Z 6); heute
+  ohne Bedeutung, nicht geprüft.
+
 ## Nicht modelliert
 
 * Das Verfahren nach § 22, die Berechnung der Nutzwerte nach §§ 8 bis 10 WEG (siehe `WEG.NutzflaecheNutzwert`).
@@ -267,11 +272,16 @@ structure Vereinbarung where
 
 /-- § 16 Abs 5a: Braucht die Vereinbarung auch die Zustimmung aller Wohnungseigentümer?
 
+    Annahme (Übergangsrecht): Abrechnungsperiode beginnt nach dem 31. Dezember 1997 (Art 4 Abs 1b; § 16 Abs 5a idF 2002 ab 1. Juli
+    2002, Abs 1l).
+
     @key p16/abs5a -/
 def zustimmungEigentuemerNoetig (v : Vereinbarung) : Bool :=
   v.wohnungseigentumBesteht && v.nachWohnungseigentumsbegruendung && v.schluesselFuerWohnungseigentuemerMassgeblich
 
 /-- § 16 Abs 5 Z 1 mit Abs 5a: wirksame Abweichung durch Vereinbarung.
+
+    Annahme (Übergangsrecht): wie bei `zustimmungEigentuemerNoetig` (Abrechnungsperiode nach dem 31. Dezember 1997).
 
     @key p16/abs5/satz1 p16/abs5/z1 -/
 def vereinbarungWirksam (v : Vereinbarung) : Bool :=

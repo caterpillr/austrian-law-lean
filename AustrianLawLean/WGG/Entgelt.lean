@@ -1,8 +1,10 @@
+import AustrianLawLean.Grundlagen.Wertung
+
 /-!
 # Entgelt der gemeinnützigen Bauvereinigung (§§ 13, 14, 14d WGG)
 
 Fassung: RIS, geltende Fassung am 5. Dezember 2026, CC BY 4.0. Wohnungsgemeinnützigkeitsgesetz (WGG,
-Gesetzesnummer 10011509): § 13 (`NOR40268883`), § 14 (`NOR40268884`), § 14d (`NOR40268885`). Eine
+Gesetzesnummer `10011509`): § 13 (`NOR40268883`), § 14 (`NOR40268884`), § 14d (`NOR40268885`). Eine
 künftige Fassung ist im RIS nicht verzeichnet (abgefragt mit `--datum 2028-06-01` für § 14d).
 
 Zitate:
@@ -101,6 +103,11 @@ Abgefragt: `ris.py judikatur "WGG §14"` und `"WGG §14d"` (Justiz). Nur was im 
   zurückzuerstatten, wenn sie diese nicht innerhalb einer Frist von 20 Kalenderjahren ab deren
   Einhebung zur Finanzierung einer Erhaltungs- oder Verbesserungsarbeit verwendet hat oder verwendet.«
   (Übergangsfall des § 39 Abs 33 WGG; die Frist läuft je Einhebung.)
+* Zu § 14 außerdem gelesen (Abfrage am 22. Dezember 2026, 86 Treffer, erste 10): **RS0118032**, **RS0118034**, **RS0125920**
+  (Angemessenheit der Fremdmittelzinsen), **RS0105720** (Betrieb gemeinschaftlicher Anlagen umfasst die Betreuung), **RS0020422**
+  (Finanzierungsbeiträge als Mietzinsvorauszahlung, `mitBeitraegenGemindert`), **RS0034039** (Verzicht des Vermieters wirkt nur
+  zwischen den Parteien), **RS0134531** (kein Mieterrecht auf Unterlassung von Erhaltungsarbeiten), **RS0108535** (Bauaufsicht),
+  **RS0133478** (TWFG, nicht übernommen).
 
 ## Befunde
 
@@ -131,24 +138,24 @@ Abgefragt: `ris.py judikatur "WGG §14"` und `"WGG §14d"` (Justiz). Nur was im 
 
 **Annahmen:** (1) Geld in Cent, Flächen in ganzen Quadratmetern (Bruchteile nicht modelliert).
 (2) „Jahre seit Erstbezug“ sind vollendete Jahre; das „n-te Jahr“ des Gesetzes ist das Jahr nach `n - 1` vollendeten Jahren (§ 14d Abs 2, ErläutRV 895 BlgNR XXV. GP). Der Stichtag „genau fünf Jahre“ ohne einen weiteren Tag ist nicht eigens modelliert. (3) Ganzzahlige Division rundet ab; die Höchstbeträge
-sind damit höchstens einen Cent zu niedrig.
+sind damit höchstens einen Cent zu niedrig. (4) § 13 Abs 4a und 4b gelten nur für Mietverträge nach dem 31. Dezember 2015
+(Art 4 Abs 1q, siehe `WGG.AnwendungSchlussbestimmung`). (5) Die Verweise des § 20 auf das MRG stehen in `WGG.Mietrecht`.
 
 ## Nicht modelliert
 
-* Die Berechnung des „erforderlichen“ Entgelts selbst (Herstellungskosten nach § 13 Abs 2, Grundkosten,
-  Verteilung nach § 16, Entgeltrichtlinienverordnung nach § 13 Abs 3, Fixpreis, Zeiträume nach Abs 2a):
-  `erforderlich` ist Parameter. Ebenso die Angemessenheit der Fremdmittelzinsen (Z 2) und die Ermittlung
-  des Verwaltungskostenbetrags (Z 6, § 23).
-* Die Berechnung der Valorisierung selbst (nur die veröffentlichten Beträge für 2026 sind eingetragen), die Erhöhung des Erhaltungs- und Verbesserungsbeitrags durch
-  Gerichts- oder Gemeindeentscheid (§ 14 Abs 2 bis 5) und die Vereinbarung nach Abs 2b, der Abzug von
-  Mieterbeiträgen (§ 14 Abs 1 Satz 3), die Verwendungsregeln für Mehrerträge (§ 14 Abs 7 und 9), das
-  Entgelt nach § 13 Abs 4 bis 6 für Wohnungen mit begünstigter Rückzahlung oder Kategorie A/B, die Frist
-  des § 13 Abs 4b Satz 2 (Beginn), die Verzinsung der Rückerstattung nach § 14d Abs 4.
+* In anderen Modulen: Herstellungs- und Grundkosten (§ 13 Abs 2, 3, 7, 8: `WGG.Herstellungskosten`), Wertsicherung der Beträge
+  (`WGG.Wertsicherung`), Wiedervermietung (§ 13 Abs 4 bis 6: `WGG.Wiedervermietung`), Erhöhung des Beitrags (§ 14 Abs 2 bis 5:
+  `WGG.EvbErhoehung`), Verwendung von Mehrerträgen (§ 14 Abs 5a bis 9: `WGG.Entgeltverwendung`), § 14d Abs 1, 1a, 3 bis 5
+  (`WGG.EvbPflicht`), § 13 Abs 2a ff. und die Verteilung nach § 16 (`WGG.Nutzflaechenschluessel`).
+* Die Angemessenheit der Fremdmittelzinsen (Z 2) und die Höhe des Verwaltungskostenbetrags (Z 6, § 23): Eingaben.
+
+@nicht-modelliert p14/abs1/satz1: Verweis auf die Verteilungsbestimmungen des § 16 (siehe `WGG.Nutzflaechenschluessel`) und
+Ausschluss des § 6 Abs 1 Z 5 KSchG; keine eigene prüfbare Voraussetzung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 13, 14, 14d WGG, OGH RS0118036, RS0133453 | `kostendeckung_angemessen_iff`, `evbSatz_mono`, `evbSatz_le_hoechst`, `evb_elftes_jahr`, `evb_tabelle_nah_an_formel`, `eigenzins_mono`, `auslauf_deckel_iff`, `unwirksam_iff`
+-- Modultabelle: §§ 13, 14, 14d WGG, OGH RS0118036, RS0133453 | `kostendeckung_angemessen_iff`, `evbSatz_mono`, `evbSatz_le_hoechst`, `evb_elftes_jahr`, `evb_tabelle_nah_an_formel`, `eigenzins_mono`, `auslauf_deckel_iff`, `unwirksam_iff`, `entgeltgrundlagen_beispiele`
 
 namespace AustrianLawLean.WGG.Entgelt
 
@@ -165,7 +172,9 @@ inductive Kostendeckung where
   deriving DecidableEq, Repr
 
 /-- § 13 Abs 1: Das Entgelt darf „nicht höher, aber auch nicht niedriger“ sein als der erforderliche
-    Betrag. `erforderlich` (Bewirtschaftung, Verwaltung, Rücklagen) ist Parameter. -/
+    Betrag. `erforderlich` (Bewirtschaftung, Verwaltung, Rücklagen) ist Parameter.
+
+    @key p13/abs1 -/
 def pruefeKostendeckung (entgelt erforderlich : Nat) : Kostendeckung :=
   if erforderlich < entgelt then .zuHoch
   else if entgelt < erforderlich then .zuNiedrig
@@ -180,7 +189,9 @@ theorem kostendeckung_angemessen_iff (e r : Nat) :
 /-! ## § 14 Abs 1: Bestandteile des Entgelts -/
 
 /-- Die Bestandteile des Entgelts nach § 14 Abs 1 Z 1 bis 8, in Cent je Monat (ohne Umsatzsteuer,
-    Z 9). -/
+    Z 9).
+
+    @key p14/abs1/satz4 p14/abs1/z2 p14/abs1/z4 p14/abs1/z5 p14/abs1/z6 p14/abs1/z7 -/
 structure Bestandteile where
   /-- Z 1: Absetzung für Abnützung oder Tilgung. -/
   abnuetzung : Nat := 0
@@ -208,7 +219,11 @@ def Bestandteile.summeZ1bis5 (b : Bestandteile) : Nat :=
 def Bestandteile.summeZ1bis3 (b : Bestandteile) : Nat :=
   b.abnuetzung + b.fremdzins + b.eigenzins
 
-/-- § 14 Abs 1 Z 8: Höchstbetrag der Rücklagen, 2 vH der Beträge aus Z 1 bis 5. -/
+/-- § 14 Abs 1 Z 8: Höchstbetrag der Rücklagen, 2 vH der Beträge aus Z 1 bis 5.
+
+    Bei Baulichkeiten nach § 39 Abs 8 ist Z 8 nicht anwendbar (`abs1Z1Z2Z8Anwendbar`).
+
+    @key p14/abs1/z8 -/
 def ruecklageHoechst (b : Bestandteile) : Nat := b.summeZ1bis5 * 2 / 100
 
 /-- § 14 Abs 1 Z 8: Ist die Rücklage im Rahmen von 2 vH? -/
@@ -219,7 +234,11 @@ theorem ruecklage_zulaessig_iff (b : Bestandteile) :
   unfold ruecklageZulaessig ruecklageHoechst
   exact decide_eq_true_iff
 
-/-- § 14 Abs 1 Z 9: Entgelt samt Umsatzsteuer (`ustProzent` ist Parameter, ganzzahlig abgerundet). -/
+/-- § 14 Abs 1 Z 9: Entgelt samt Umsatzsteuer (`ustProzent` ist Parameter, ganzzahlig abgerundet).
+
+    Die Entlastung der verrechneten Aufwendungen um die Vorsteuer ist in den Eingabebeträgen vorausgesetzt.
+
+    @key p14/abs1/z9 -/
 def Bestandteile.gesamt (b : Bestandteile) (ustProzent : Nat) : Nat :=
   let netto := b.summeZ1bis5 + b.verwaltung + b.betriebskosten + b.ruecklage
   netto + netto * ustProzent / 100
@@ -235,7 +254,9 @@ theorem gesamt_ge_netto (b : Bestandteile) (u : Nat) :
 /-- § 14 Abs 1 Z 3: Höchstsatz der Eigenmittelverzinsung in Hundertstel Prozent (350 = 3,5 vH). Der
     Parameter ist der Periodenschnitt der Sekundärmarktrendite aller Bundesanleihen des vorangegangenen
     Kalenderjahres, ebenfalls in Hundertstel Prozent. Der Hundertsatz „erhöht sich in dem Ausmaß, in dem
-    der um einen Prozentpunkt verminderte Periodenschnitt“ ihn übersteigt, höchstens auf 500. -/
+    der um einen Prozentpunkt verminderte Periodenschnitt“ ihn übersteigt, höchstens auf 500.
+
+    @key p14/abs1/z3 -/
 def eigenzinsHoechstBp (rendite : Nat) : Nat :=
   min 500 (max 350 (rendite - 100))
 
@@ -266,7 +287,9 @@ structure EvbGrenzen where
     Monat, `jahre` = vollendete Jahre seit dem Erstbezug. Satz 1: Im 1. bis 5. Jahr (bis zu vier
     vollendeten Jahren) der Ausgangsbetrag. Satz 2: „Ab dem sechsten Jahr und für jedes weitere Jahr“ 12 vH
     des Ausgangsbetrags mehr; das 6. Jahr beginnt nach fünf vollendeten Jahren, im `n`-ten Jahr gelten
-    `n - 5` Zuschläge, also `jahre - 4`. Satz 3: höchstens der Höchstbetrag. -/
+    `n - 5` Zuschläge, also `jahre - 4`. Satz 3: höchstens der Höchstbetrag.
+
+    @key p14d/abs2/satz1 p14d/abs2/satz2 p14d/abs2/satz3 -/
 def evbSatz (g : EvbGrenzen) (jahre : Nat) : Nat :=
   min g.hoechstCent (g.ausgangCent * (100 + 12 * (jahre - 4)) / 100)
 
@@ -314,7 +337,9 @@ def evbZulaessig (g : EvbGrenzen) (jahre flaecheM2 verlangt : Nat) : Bool :=
 
 /-- § 14d Abs 4 und RS0133453: Fristablauf nach 20 Kalenderjahren ab der Einhebung. Modellannahme: das
     Einhebungsjahr zählt als erstes Jahr, die Rückerstattung ist ab `einhebung + 20` fällig, wenn der
-    Betrag bis dahin nicht verwendet wurde. -/
+    Betrag bis dahin nicht verwendet wurde.
+
+    @key p14d/abs4/satz1 -/
 def evbRueckerstattungFaellig (einhebungsjahr heute : Nat) (verwendet : Bool) : Bool :=
   !verwendet && einhebungsjahr + 20 ≤ heute
 
@@ -333,7 +358,9 @@ def deckelAuslaufCent2026 : Nat := 212
     Monat nicht übersteigen. Die Verzinsung von Eigenmitteln für Grundstückskosten ist nicht
     eingerechnet (Satz 9: „kann zusätzlich verrechnet werden“). Vor der vollständigen Tilgung gilt
     Abs 7a nicht (`none`: der Deckel ist dann weder eingehalten noch verletzt, das Entgelt richtet sich
-    nach den übrigen Regeln). -/
+    nach den übrigen Regeln).
+
+    @key p14/abs7a/satz1 p14/abs7a/satz9 -/
 def auslaufDeckelEingehalten (deckelCent : Nat) (ausfinanziert : Bool) (flaecheM2 : Nat)
     (b : Bestandteile) : Option Bool :=
   if ausfinanziert then some (decide (b.summeZ1bis3 ≤ deckelCent * flaecheM2)) else none
@@ -346,7 +373,12 @@ theorem auslauf_deckel_iff (d : Nat) (f : Nat) (b : Bestandteile) :
 
 /-- § 13 Abs 4a: Höchstzulässiges Entgelt (Cent) nach Abs 4 bei befristetem Vertrag: 25 vH weniger.
     Nach Umwandlung in einen unbefristeten Vertrag gilt die Verminderung nicht mehr, sofern sie im
-    Vertrag ziffernmäßig ausgewiesen wurde (Satz 2). -/
+    Vertrag ziffernmäßig ausgewiesen wurde (Satz 2).
+
+    Annahme: Mietvertrag nach dem 31. Dezember 2015 geschlossen (Art 4 Abs 1q); für ältere Verträge gilt die Neuregelung nicht,
+    den Vertragstag prüft `WGG.AnwendungSchlussbestimmung.befristeterHoechstbetrag1q`.
+
+    @key p13/abs4a -/
 def hoechstNachBefristung (abs4 : Nat) (befristet umgewandelt ausgewiesen : Bool) : Nat :=
   if befristet && !(umgewandelt && ausgewiesen) then abs4 * 75 / 100 else abs4
 
@@ -358,7 +390,12 @@ theorem befristet_nach_umwandlung (h : Nat) :
   simp [hoechstNachBefristung]
 
 /-- § 13 Abs 4b Satz 1: unwirksam ist die Vereinbarung nur insoweit, als sie den Höchstbetrag
-    überschreitet. -/
+    überschreitet.
+
+    Annahme: Mietvertrag nach dem 31. Dezember 2015 geschlossen (Art 4 Abs 1q); für ältere Verträge gilt die Neuregelung nicht,
+    den Vertragstag prüft `WGG.AnwendungSchlussbestimmung.befristeterHoechstbetrag1q`.
+
+    @key p13/abs4b/satz1 -/
 def unwirksamerTeil (vereinbart hoechst : Nat) : Nat := vereinbart - hoechst
 
 theorem unwirksam_iff (v h : Nat) : unwirksamerTeil v h = 0 ↔ v ≤ h := by
@@ -370,18 +407,69 @@ theorem wirksamer_teil_le (v h : Nat) : v - unwirksamerTeil v h ≤ h := by
 
 /-- § 13 Abs 4b Satz 2 und 3: Dauer der Frist zur Geltendmachung in Monaten ab Fristbeginn (Beginn nicht
     modelliert). Befristet: mindestens bis sechs Monate nach Auflösung oder Umwandlung
-    (`monateBisAufloesung`, vom selben Beginn gerechnet). -/
+    (`monateBisAufloesung`, vom selben Beginn gerechnet).
+
+    Annahme: Mietvertrag nach dem 31. Dezember 2015 geschlossen (Art 4 Abs 1q); für ältere Verträge gilt die Neuregelung nicht,
+    den Vertragstag prüft `WGG.AnwendungSchlussbestimmung.befristeterHoechstbetrag1q`.
+
+    @key p13/abs4b/satz2 p13/abs4b/satz3 -/
 def geltendmachungMonate (befristet : Bool) (monateBisAufloesung : Nat) : Nat :=
   if befristet then max 36 (monateBisAufloesung + 6) else 36
 
 /-- Verjährungsfrist in Monaten: bei befristeten Verhältnissen zehn Jahre, sonst nicht geregelt
-    (`none`). -/
+    (`none`).
+
+    Annahme: Mietvertrag nach dem 31. Dezember 2015 geschlossen (Art 4 Abs 1q); für ältere Verträge gilt die Neuregelung nicht,
+    den Vertragstag prüft `WGG.AnwendungSchlussbestimmung.befristeterHoechstbetrag1q`.
+
+    @key p13/abs4b/satz3 -/
 def verjaehrungMonate (befristet : Bool) : Option Nat :=
   if befristet then some 120 else none
 
 theorem befristet_frist_nie_kuerzer (m : Nat) :
     36 ≤ geltendmachungMonate true m ∧ m + 6 ≤ geltendmachungMonate true m := by
   unfold geltendmachungMonate; simp; omega
+
+/-! ## § 14 Abs 1 Sätze 2 und 3, Z 1, Abs 1a und § 39 Abs 8 Z 1 -/
+
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+
+/-- § 14 Abs 1 Satz 2: Ändern sich die Berechnungsgrundlagen, ändert sich das Entgelt; die maßgeblichen Grundlagen sind bei der
+    nächstfolgenden Vorschreibung schriftlich bekanntzugeben. Ohne Änderung sagt der Satz nichts.
+
+    @key p14/abs1/satz2 -/
+def bekanntgabePflichtErfuellt (grundlagenGeaendert schriftlich beiNaechsterVorschreibung : Bool) : Wertung :=
+  if grundlagenGeaendert then Wertung.ofBool (schriftlich && beiNaechsterVorschreibung) else .offen
+
+/-- § 14 Abs 1 Satz 3: Beiträge des Mieters zur Finanzierung sind betragsmindernd zu berücksichtigen (`anteilCent`: der auf den
+    Zeitraum entfallende Teil, RS0020422).
+
+    @key p14/abs1/satz3 -/
+def mitBeitraegenGemindert (berechnetCent anteilCent : Nat) : Nat := berechnetCent - anteilCent
+
+/-- § 14 Abs 1 Z 1: Weicht die Tilgung der Fremdmittel von der Absetzung für Abnützung ab, ist die Tilgung anzurechnen (`none`:
+    keine Tilgung).
+
+    @key p14/abs1/z1 -/
+def ziffer1Betrag (abnuetzungCent : Nat) (tilgungCent : Option Nat) : Nat := tilgungCent.getD abnuetzungCent
+
+/-- § 14 Abs 1a: Fixpreisgrundlage für Beiträge und die Beträge nach Z 1 bis 4 und 8 nur in den Fällen des § 15c lit a Z 1
+    ausdrücklich erlaubt; sonst sagt der Absatz nichts.
+
+    @key p14/abs1a -/
+def fixpreisGrundlageZulaessig (fall15cLitaZ1 : Bool) : Wertung := if fall15cLitaZ1 then .ja else .offen
+
+/-- § 39 Abs 8 Z 1: Auf Miet- und Nutzungsverträge über Wohnungen und Geschäftsräume in Baulichkeiten, die vor dem Inkrafttreten
+    erstmalig bezogen oder benützungsbewilligt wurden (`altbau`), finden § 14 Abs 1 Z 1, 2 und 8 keine Anwendung. -/
+def abs1Z1Z2Z8Anwendbar (mietOderNutzungsvertragWohnenOderGeschaeft altbau : Bool) : Wertung :=
+  if mietOderNutzungsvertragWohnenOderGeschaeft && altbau then .nein else .ja
+
+theorem entgeltgrundlagen_beispiele :
+    bekanntgabePflichtErfuellt true true true = .ja ∧ bekanntgabePflichtErfuellt true false true = .nein ∧
+    bekanntgabePflichtErfuellt false false false = .offen ∧ mitBeitraegenGemindert 1000 300 = 700 ∧
+    ziffer1Betrag 100 none = 100 ∧ ziffer1Betrag 100 (some 150) = 150 ∧ fixpreisGrundlageZulaessig true = .ja ∧
+    fixpreisGrundlageZulaessig false = .offen ∧ abs1Z1Z2Z8Anwendbar true true = .nein ∧ abs1Z1Z2Z8Anwendbar true false = .ja ∧
+    abs1Z1Z2Z8Anwendbar false true = .ja := by decide
 
 /-! ## Beispiele (Nicht-Leerheit) -/
 
@@ -454,5 +542,19 @@ example : geltendmachungMonate false 0 = 36 ∧ geltendmachungMonate true 24 = 3
 example : evbRueckerstattungFaellig 2005 2026 false = true ∧
     evbRueckerstattungFaellig 2005 2026 true = false ∧
     evbRueckerstattungFaellig 2010 2026 false = false := by decide
+
+/-- Summen der Ziffern, Umsatzsteuer und Eigenmittelzins mit unterscheidbaren Werten. -/
+theorem summen_beispiele :
+    Bestandteile.summeZ1bis5 { abnuetzung := 10000, fremdzins := 2000, eigenzins := 300, bauzins := 40, evb := 5 } = 12345 ∧
+    Bestandteile.summeZ1bis3 { abnuetzung := 10000, fremdzins := 2000, eigenzins := 300, bauzins := 40 } = 12300 ∧
+    Bestandteile.gesamt { abnuetzung := 1000000 } 10 = 1100000 ∧ eigenzinsHoechstJahr 100000000 200 = 3500000 := by decide
+
+/-- Grenzwerte: die Frist von zwanzig Jahren und die Deckel nach vollständiger Tilgung, beidseitig. -/
+theorem entgelt_grenzwerte :
+    evbRueckerstattungFaellig 2006 2026 false = true ∧ evbRueckerstattungFaellig 2007 2026 false = false ∧
+    auslaufDeckelEingehalten deckelAuslaufCent true 100 { abnuetzung := 17500 } = some true ∧
+    auslaufDeckelEingehalten deckelAuslaufCent true 100 { abnuetzung := 17501 } = some false ∧
+    auslaufDeckelEingehalten deckelAuslaufCent2026 true 100 { abnuetzung := 21200 } = some true ∧
+    auslaufDeckelEingehalten deckelAuslaufCent2026 true 100 { abnuetzung := 21201 } = some false := by decide
 
 end AustrianLawLean.WGG.Entgelt

@@ -130,7 +130,8 @@ theorem berger_kauf :
   decide +kernel
 
 /-- Nach dem Kauf (Z 2a) gelten die Entgeltregeln des WGG bei einer Vermietung durch die Bergers nicht;
-    vor dem Kauf (Z 1) gilt kein Richtwertmietzins. -/
+    vor dem Kauf (Z 1) gilt kein Richtwertmietzins. Annahme (Übergangsrecht): Z 2a idF BGBl. I Nr. 88/2022, also eine Entscheidung
+    nach deren Kundmachung (Art 4 Abs 1v); hier 2026. -/
 theorem berger_nach_kauf :
     Mietrecht.entgeltregelnGelten .eigentumZugunstenMieter = false ∧
     Mietrecht.entgeltregelnGelten .eigentumBauvereinigung = true ∧
