@@ -59,3 +59,7 @@ Anteil über 100 Prozent, eintägige Schonzeit) bleiben als Überlebende nur gle
 * `HG.erloeschenStichtag`: 4 statt 5 Semester bei `erloeschenMindest 4` (die Bedingung ist ‚mindestens vier‘); Tausch im Zweig,
   in dem beide Summen dasselbe Ergebnis geben.
 * `mustPerson` (Salzburg, Tirol): Auslandsfelder ohne Wirkung bei Hauptwohnsitz im Land.
+
+## Gate
+
+Volles Gate am 22. 12. 2026 auf cd7b48fd (main bis f3ad859b eingemischt): alle 18 Prüfungen grün, samt Negativkontrollen.
