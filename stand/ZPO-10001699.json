@@ -47,6 +47,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/EO/Sicherstellung370.lean",
         "AustrianLawLean/Faelle/Werklohnklage.lean",
         "AustrianLawLean/ZPO/Verfahrensgang.lean",
         "AustrianLawLean/ZPO/Zahlungsbefehl244.lean"
@@ -345,6 +346,7 @@
         "AustrianLawLean/EO/Gewaltschutz.lean",
         "AustrianLawLean/EO/Haft360.lean",
         "AustrianLawLean/EO/Handlung353.lean",
+        "AustrianLawLean/EO/Sicherungsexekution374.lean",
         "AustrianLawLean/EO/Ueberweisung303.lean",
         "AustrianLawLean/EO/Unterlassung355.lean",
         "AustrianLawLean/EO/Verkauf264.lean",
@@ -6322,6 +6324,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-19",
       "dateien": [
+        "AustrianLawLean/EO/Sicherstellung370.lean",
         "AustrianLawLean/ZPO/Revisionserhebung505.lean"
       ]
     },
@@ -6959,6 +6962,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-19",
       "dateien": [
+        "AustrianLawLean/EO/Sicherstellung370.lean",
         "AustrianLawLean/ZPO/Wechselmandat555.lean"
       ]
     },

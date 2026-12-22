@@ -103,7 +103,7 @@ Abfrage: `ris.py judikatur "EO §382b"` und `"EO §382c"` (Justiz; je 10 Treffer
   Handlung vor Fristablauf sähe auch Art 5 des Europäischen Übereinkommens über die Berechnung von
   Fristen, BGBl. Nr. 254/1983, die Verschiebung vor). Die Gleichsetzung mit dem Betretungsverbot
   (ohne Verschiebung) ist demnach nur für das rechnerische Ende richtig. Die 14-Tage-Frist bis zur
-  ersten Beratung (§ 382f Abs 4 Satz 2) ist hier nicht modelliert.
+  ersten Beratung (§ 382f Abs 4 Satz 2) rechnet `Gewaltschutzverfahren382f.erstberatung382f`.
 
   **Issue #16, teilweise (Stand 9. 12. 2026):** Die Materialien zu Abs 4 (Erläuterungen, 1102 der
   Beilagen XXVII. GP, www.parlament.gv.at/dokument/XXVII/I/1102/fnameorig_1002362.html, Zu Z 1 und 2
