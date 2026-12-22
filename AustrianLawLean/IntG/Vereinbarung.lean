@@ -140,7 +140,7 @@ des § 23 (Dauerdelikt, Verjährung) steht in `IntG.Strafen`.
   (`kein_verzug_vor_fristende`, `kein_verzug_ohne_pflichttitel`, `kein_verzug_mit_nachweis`); sonst hängt sie an den Wertungen (`verzug_beispiele`).
 * **Schwellen beidseitig:** 5 Jahre Pflichtschule, 4 Jahre ausländische Sekundarschule mit Deutschunterricht, 2 Jahre Inskription
   und 32 ECTS (`modul2_schwellen`), 75 % der Kurseinheiten und 18 Monate (`kostenbeteiligung_grenzen`).
-* **Kostenersatz:** 50 % der Kosten, ganzzahlig in Cent abgerundet (Lesart), nie mehr als die Hälfte und nie weniger als die Hälfte
+* **Kostenersatz:** Ohne Höchstsatz 50 % der Kosten, ganzzahlig in Cent abgerundet (Lesart), nie mehr als die Hälfte und nie weniger als die Hälfte
   minus einen halben Cent (`erstattung_halb`).
 
 ## Spannungen
@@ -360,7 +360,7 @@ def Pruefung.bestanden (p : Pruefung) : Bool := p.sprache && p.werte
 def wiederholungZulaessig (bisher : Pruefung) (nurEinzelnerInhalt : Bool) : Wertung :=
   if nurEinzelnerInhalt then .nein else if bisher.bestanden then .offen else .ja
 
-/-- **Satz (Sprachzertifikat allein genügt nicht, VwGH Ra 2020/21/0185 `…L04`, Ra 2024/22/0102 `…L01`):** Ohne Wissen über die Werte
+/-- **Satz (ausgewiesen; Sprachzertifikat allein genügt nicht, VwGH Ra 2020/21/0185 `…L04`, Ra 2024/22/0102 `…L01`):** Ohne Wissen über die Werte
     ist die Prüfung nicht bestanden, einerlei wie gut die Sprache ist. Die Umkehrung (bestanden heißt beides) steht in `bestanden_gdw`. -/
 theorem sprachzertifikat_allein_besteht_nicht (p : Pruefung) (h : p.werte = false) : p.bestanden = false := by
   simp [Pruefung.bestanden, h]
@@ -645,10 +645,12 @@ def Modul1Fall.ausgenommen (f : Modul1Fall) : Wertung :=
 
 /-- § 9 Abs 1, 2, 4, 5: Ist die Person am `stichtag` mit dem Modul 1 säumig? Der Titel muss erfasst, die Frist abgelaufen, die Person
     nicht ausgenommen und das Modul nicht erfüllt sein. Ein feststehendes „nein“ (Frist läuft, Titel nicht erfasst, Modul erfüllt)
-    schlägt offene Wertungen. -/
+    schlägt offene Wertungen.  Bei einer Erteilung vor dem 1. 10. 2017 (§ 27: erst dann traten die §§ 7 bis 16 in Kraft) ist der
+    Verzug höchstens `offen`, weil früheres Recht maßgeblich sein kann (`verzug_vor_2017_offen`). -/
 def Modul1Fall.verzug (f : Modul1Fall) (stichtag : Datum) : Wertung :=
   und (ofBool (modul1Titel f.erstTitel))
-    (und (f.fristWeg stichtag) (und (nicht f.ausgenommen) (nicht (modul1Erfuellt f.nachweis))))
+    (und (f.fristWeg stichtag) (und (nicht f.ausgenommen) (und (nicht (modul1Erfuellt f.nachweis))
+      (if Datum.lt f.erteilung ⟨2017, 10, 1⟩ then .offen else .ja))))
 
 /-- Muster: Eine Erwachsene (geboren am 1. 6. 1990), Niederlassungsbewilligung erteilt am 1. 3. 2024, ohne Nachweis, ohne Gutachten,
     ohne Erklärung, ohne Verlängerung. -/
@@ -656,6 +658,13 @@ def fallMuster : Modul1Fall :=
   { erstTitel := .niederlassungsbewilligung, erteilung := ⟨2024, 3, 1⟩, angerechnet := 0, verlaengerungen := [],
     geburt := ⟨1990, 6, 1⟩, nachweis := nachweisKein,
     gesundheit := { gutachten := false, unzumutbar := .nein, dauerhaft := .nein }, kurzerAufenthaltErklaert := false }
+
+/-- **Satz (Erteilung vor dem 1. 10. 2017):** Für die Muster-Erwachsene mit Erteilung am 30. 9. 2017 ist der Verzug `offen`,
+    mit Erteilung am 1. 10. 2017 `ja`. -/
+theorem verzug_vor_2017_offen :
+    { fallMuster with erteilung := ⟨2017, 9, 30⟩ }.verzug ⟨2026, 3, 3⟩ = .offen ∧
+    { fallMuster with erteilung := ⟨2017, 10, 1⟩ }.verzug ⟨2026, 3, 3⟩ = .ja := by
+  decide +kernel
 
 /-- **Satz (kein Verzug vor Fristende, § 9 Abs 2):** Läuft die Frist am Stichtag noch, ist die Person nicht säumig (`nein`), wie die
     Wertungen auch ausgehen. -/

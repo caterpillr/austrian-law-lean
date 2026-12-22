@@ -45,9 +45,9 @@ theorem frage_eintragung_drei_wochen :
 
 open AustrianLawLean.ZTG.Befugnis in
 /-- **Frage:** Ich habe mein Studium abgeschlossen und arbeite seit vier Jahren in Teilzeit mit der halben Normalarbeitszeit.
-    Reicht das für die Befugnis? **Antwort:** Die Praxis muss drei Jahre umfassen (§ 6 Abs 1 ZTG). Eine Teilzeit von 50 Prozent
+    Reicht das für die Befugnis? **Antwort:** Nein, schon die Praxis reicht nicht. Sie muss drei Jahre umfassen (§ 6 Abs 1 ZTG). Eine Teilzeit von 50 Prozent
     wird verhältnismäßig angerechnet: Vier Jahre zu 50 Prozent sind nur zwei Jahre, also nicht genug. Mit 72 Monaten zu
-    50 Prozent (sechs Jahre) ist die Praxis erfüllt. -/
+    50 Prozent (sechs Jahre) ist die Praxis erfüllt; die übrigen Voraussetzungen des § 6 kommen dazu. -/
 theorem frage_teilzeit_sechs_jahre :
     praxisErfuellt [⟨72, 50, false, true⟩] = .ja ∧ praxisErfuellt [⟨48, 50, false, true⟩] = .nein := by
   decide

@@ -67,9 +67,11 @@ eingegeben. `imStudium = true` kennzeichnet die nach Abs 4 anrechenbaren Zeiten,
 (7) Die Eignung der Praxis (§ 6 Abs 1, „geeignet“) wird nicht geprüft: In `praxis` stehen nur geeignete Zeiten.
 (8) `fachpraxisMonate` sind nach § 6 Abs 1 zählende, bereits verhältnismäßig angerechnete Monate aus `praxis`; diese
 Beziehung prüft das Modell nicht.
-(7) § 4 Abs 1 sagt, wem zu verleihen ist; für andere Personen gibt das Modell `offen`.
+(8) § 4 Abs 1 sagt, wem zu verleihen ist; für andere Personen gibt das Modell `offen`.
 
 ## Nicht modelliert
+
+* Die Übergangsregel des § 117 Abs 5 (Zulassung zur Prüfung nach dem Ziviltechnikergesetz 1957).
 
 * Die Staatsangehörigkeit im Einzelnen (§ 4 Abs 1 Z 2 bis 4, Abs 2).
 * Die Fachgebiete des Studiums (§ 5 Abs 2), die Nostrifizierung (§ 5 Abs 3) und die Berufsqualifikationen (§ 5 Abs 4).

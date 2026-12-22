@@ -101,6 +101,8 @@ Treffer (VwGH 10. 3. 1977, 1661/76) betrifft das Fischereigesetz 1964 und das Wa
 
 ## Nicht modelliert
 
+* Die Weitergeltung früher ausgestellter ermäßigter Karten (§ 28a Abs 1).
+
 * Die Verordnungen zu § 9 (Inhalt und Form der Karte, Prüfungszulassung, Prüfungsgebühr) und die Anpassungsverordnung
   nach § 9 Abs 5a; § 9 Abs 5 Satz 3 (Meldepflicht bei Änderung der Ermäßigungsvoraussetzungen), Abs 6 (Verwendung des
   Abgabenertrags), § 9 Abs 3a (Registerabfragen), § 9b und § 9c (digitale Form, Duplikat), § 10a (Entziehung: dieselben

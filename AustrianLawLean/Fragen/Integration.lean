@@ -21,9 +21,9 @@ open IntG.Zielgruppen in
     Status wurde nach dem 1. 1. 2015 zuerkannt). -/
 theorem frage_asyl_sohn_14 :
     deutschkursParagraph4 { gruppe := .asylberechtigt, geburt := ⟨2012, 6, 1⟩, statusZuerkannt := some ⟨2020, 5, 1⟩,
-                             sozialhilfeMitArbeitsbereitschaft := false } ⟨2026, 12, 13⟩ = .nein ∧
+                             sozialhilfeMitArbeitsbereitschaft := false, sozialhilfe := false } ⟨2026, 12, 13⟩ = .nein ∧
     deutschkursParagraph4 { gruppe := .asylberechtigt, geburt := ⟨2012, 6, 1⟩, statusZuerkannt := some ⟨2020, 5, 1⟩,
-                             sozialhilfeMitArbeitsbereitschaft := false } ⟨2027, 6, 1⟩ = .ja := by
+                             sozialhilfeMitArbeitsbereitschaft := false, sozialhilfe := false } ⟨2027, 6, 1⟩ = .ja := by
   decide
 
 /-! ## Integrationsvereinbarung -/

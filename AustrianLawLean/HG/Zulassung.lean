@@ -66,6 +66,8 @@ Abfragen siehe `HG/Fristen.lean`). Das Modell setzt nur den Wortlaut um.
 
 ## Nicht modelliert
 
+* Die zusätzlichen Voraussetzungen der Masterstudien (§ 52a).
+
 * Die allgemeine und die besondere Universitätsreife selbst (Zulassungsverfahren, Aufnahme- und Eignungsverfahren,
   § 52 Abs 3 Verordnungen), der Nachweis der Deutschkenntnisse (Abs 9) und die Ergänzungsprüfung.
 * Die Abgangsbescheinigung (Abs 4), die befristete Zulassung (Abs 5) und die Nichtigerklärung weiterer
@@ -107,8 +109,8 @@ structure Bewerbung where
   eignung : Wertung
   deriving DecidableEq, Repr
 
-/-- § 52 Abs 1 und 2 HG: Setzt die Zulassung voraus, was das Gesetz verlangt? `ja` = alle Voraussetzungen
-    erfüllt, `nein` = mindestens eine fehlt feststehend, `offen` = keine fehlt feststehend, aber eine Wertung
+/-- § 52 Abs 1 und 2 HG für Bachelorstudien: Setzt die Zulassung voraus, was diese Absätze verlangen? `ja` = alle
+    Voraussetzungen der Abs 1 und 2 erfüllt (für Masterstudien verlangt § 52a mehr, nicht modelliert), `nein` = mindestens eine fehlt feststehend, `offen` = keine fehlt feststehend, aber eine Wertung
     ist offen. Die Eignung zählt nur bei Studien nach Abs 2. -/
 def voraussetzungen (b : Bewerbung) : Wertung :=
   und (und (ofBool b.allgemeineReifeLiegtVor) (ofBool b.besondereReifeLiegtVor))

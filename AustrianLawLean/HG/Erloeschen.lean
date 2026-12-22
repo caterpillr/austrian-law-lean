@@ -68,7 +68,7 @@ Verwaltungsgerichtshof, „HG §59“ beim Verfassungsgerichtshof: jeweils 0 Tre
 
 ## Befunde
 
-* **Hochschule und Universität rechnen die Mindeststudienleistung gleich
+* **Hochschule und Universität rechnen (für ab WS 2022/23 Zugelassene) die Mindeststudienleistung gleich
   (`erloeschenMindest_wie_ug`):** Für jede Zahl von Semestern und ECTS-Punkten und jede entschiedene Angabe zur
   Behinderung kommt die Entscheidungsfunktion zu § 63a HG zum selben Ergebnis wie die zu § 59a UG
   (`UG.Studium.erlischt`). Nicht verglichen sind die Frist, die Zählung der Anerkennungen und das Übergangsrecht des UG
@@ -168,7 +168,8 @@ def anrechenbareEcts (s : Semesterart) (j : Nat) (ls : List Leistung) : Nat :=
 
 /-- § 59 Abs 1 Z 2a mit § 63a Abs 1, 3 und 5 HG: Erlischt die Zulassung wegen der Mindeststudienleistung? Vier
     zählende Semester sind vorbei, weniger als 16 ECTS sind erbracht und die Person hat keine Behinderung nach
-    § 3 BGStG (Wertung). -/
+    § 3 BGStG (Wertung). Setzt voraus, dass die Person ab dem Wintersemester 2022/23 zugelassen wurde (§ 80 Abs 20
+    Z 6, geprüft in `erloeschenStichtag`). -/
 def erloeschenMindest (semester ects : Nat) (behinderung : Wertung) : Wertung :=
   und (ofBool (decide (4 ≤ semester ∧ ects < mindestEcts))) (nicht behinderung)
 
@@ -230,12 +231,21 @@ def anrechenbareEctsVerschoben (s : Semesterart) (j : Nat) (ls : List Leistung) 
       (!l.anerkannt || l.waehrendDerSemester)).map Leistung.ects).foldl (· + ·) 0
 
 /-- § 59 Abs 1 Z 2a, § 63a Abs 1, 2, 3 und 5 HG aus den einzelnen Leistungen: Ergibt die Rechnung mit und ohne
-    Verschiebung des Stichtags dasselbe, steht das Ergebnis fest, sonst ist es `offen`. -/
-def erloeschenStichtag (s : Semesterart) (j semester : Nat) (ls : List Leistung) (behinderung : Wertung) : Wertung :=
-  if erloeschenMindest semester (anrechenbareEcts s j ls) behinderung
+    Verschiebung des Stichtags dasselbe, steht das Ergebnis fest, sonst ist es `offen`. § 63a und § 59 Abs 1 Z 2a gelten
+    nur für die ab dem Wintersemester 2022/23 zu einem Bachelorstudium Zugelassenen (§ 80 Abs 20 Z 6,
+    `zulassungAbWs2022`); für früher Zugelassene ist das Ergebnis `nein`. -/
+def erloeschenStichtag (zulassungAbWs2022 : Bool) (s : Semesterart) (j semester : Nat) (ls : List Leistung)
+    (behinderung : Wertung) : Wertung :=
+  if !zulassungAbWs2022 then .nein
+  else if erloeschenMindest semester (anrechenbareEcts s j ls) behinderung
       = erloeschenMindest semester (anrechenbareEctsVerschoben s j ls) behinderung then
     erloeschenMindest semester (anrechenbareEcts s j ls) behinderung
   else .offen
+
+/-- **Satz (§ 80 Abs 20 Z 6):** Wer vor dem Wintersemester 2022/23 zugelassen wurde, verliert die Zulassung nicht wegen der
+    Mindeststudienleistung. -/
+theorem vor_ws2022_kein_erloeschen (s : Semesterart) (j n : Nat) (ls : List Leistung) (b : Wertung) :
+    erloeschenStichtag false s j n ls b = .nein := rfl
 
 /-- **Satz (Monotonie):** Steht bei `e` ECTS fest, dass die Zulassung nicht erlischt, dann erst recht bei mehr ECTS. -/
 theorem erloeschenMindest_monoton_nein (n e e' : Nat) (b : Wertung) (h : e ≤ e')
@@ -252,9 +262,9 @@ theorem erloeschenMindest_monoton_nein (n e e' : Nat) (b : Wertung) (h : e ≤ e
 /-- Beispiele zum Stichtag am Samstag, 31. Oktober 2026: 6 ECTS vom Sonntag, 1. November, lassen das Erlöschen offen; 6 ECTS
     vom 3. November nicht; eine während der Semester erbrachte, anerkannte Leistung zählt. -/
 theorem beispiel_stichtag :
-    erloeschenStichtag .winter 2026 4 [⟨10, ⟨2026, 6, 1⟩, false, true⟩, ⟨6, ⟨2026, 11, 1⟩, false, true⟩] .nein = .offen ∧
-    erloeschenStichtag .winter 2026 4 [⟨10, ⟨2026, 6, 1⟩, false, true⟩, ⟨6, ⟨2026, 11, 3⟩, false, true⟩] .nein = .ja ∧
-    erloeschenStichtag .winter 2026 4 [⟨10, ⟨2026, 6, 1⟩, false, true⟩, ⟨6, ⟨2026, 6, 1⟩, true, true⟩] .nein = .nein ∧
+    erloeschenStichtag true .winter 2026 4 [⟨10, ⟨2026, 6, 1⟩, false, true⟩, ⟨6, ⟨2026, 11, 1⟩, false, true⟩] .nein = .offen ∧
+    erloeschenStichtag true .winter 2026 4 [⟨10, ⟨2026, 6, 1⟩, false, true⟩, ⟨6, ⟨2026, 11, 3⟩, false, true⟩] .nein = .ja ∧
+    erloeschenStichtag true .winter 2026 4 [⟨10, ⟨2026, 6, 1⟩, false, true⟩, ⟨6, ⟨2026, 6, 1⟩, true, true⟩] .nein = .nein ∧
     anrechenbareEcts .winter 2026 [⟨10, ⟨2026, 6, 1⟩, false, true⟩, ⟨6, ⟨2026, 6, 1⟩, true, true⟩] = 16 := by
   decide +kernel
 

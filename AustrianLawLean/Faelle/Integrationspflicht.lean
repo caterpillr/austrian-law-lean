@@ -57,11 +57,11 @@ def personA : Modul1Fall := fallMuster
 
 /-- Person B: Asylberechtigter, Status am 31. 12. 2014. -/
 def personB : Person :=
-  { gruppe := .asylberechtigt, geburt := ⟨1985, 6, 1⟩, statusZuerkannt := some ⟨2014, 12, 31⟩, sozialhilfeMitArbeitsbereitschaft := false }
+  { gruppe := .asylberechtigt, geburt := ⟨1985, 6, 1⟩, statusZuerkannt := some ⟨2014, 12, 31⟩, sozialhilfeMitArbeitsbereitschaft := false, sozialhilfe := false }
 
 /-- Person C: Vertriebene. -/
 def personC : Person :=
-  { gruppe := .vertriebener, geburt := ⟨1996, 6, 1⟩, statusZuerkannt := none, sozialhilfeMitArbeitsbereitschaft := false }
+  { gruppe := .vertriebener, geburt := ⟨1996, 6, 1⟩, statusZuerkannt := none, sozialhilfeMitArbeitsbereitschaft := false, sozialhilfe := false }
 
 /-- Teil 1: Das rechnerische Fristende ist Sonntag, 1. 3. 2026: am 1. 3. nicht säumig, am 2. 3. offen, am 3. 3. säumig. -/
 theorem person_a_verzug :

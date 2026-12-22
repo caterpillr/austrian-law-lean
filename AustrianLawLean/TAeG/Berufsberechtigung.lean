@@ -72,8 +72,8 @@ Befugnis bis zum rechtskräftigen Bescheid fortbesteht.
 * Das Verfahren der Kammer (§§ 8, 9 Abs 1 bis 3, 9 Abs 7 und 8, Bescheid, Beschwerde) und die Bescheinigung nach § 9 Abs 7.
 * Die Berufsqualifikationen nach § 6 Abs 2 Z 1 und Abs 3 (EWR, Richtlinie 2005/36/EG) und der partielle Berufszugang nach
   § 6 Abs 3a im Einzelnen.
-* Die grenzüberschreitende Dienstleistung nach § 7 (samt Bestätigung nach § 9 Abs 5) und die Ausnahmen des § 5 Abs 3. Für eine
-  Dienstleistung sagt das Modell „nicht modelliert“.
+* Die grenzüberschreitende Dienstleistung nach § 7 (samt Bestätigung nach § 9 Abs 5) und die Voraussetzungen der Ausnahmen des § 5 Abs 3 im Einzelnen. Für eine
+  Dienstleistung und eine Ausnahme nach § 5 Abs 3 sagt das Modell „nicht modelliert“.
 * Die Inhalte der Strafregisterbescheinigung (§ 6 Abs 2 Z 2), die Drei-Monats-Regel für die Bescheinigungen (§ 6 Abs 4) und die
   Verordnung über den Sprachnachweis (§ 6 Abs 5).
 
@@ -94,6 +94,9 @@ structure Bewerber where
   berufssitzInland : Bool
   /-- § 5 Abs 1 Z 1 zweiter Fall: grenzüberschreitende Tätigkeit im Rahmen der Dienstleistungsfreiheit (§ 7). -/
   dienstleistung : Bool
+  /-- § 5 Abs 3: im Herkunftsstaat berechtigt und ausschließlich als Universitätspersonal der Veterinärmedizinischen
+  Universität Wien oder in einem internationalen Austauschprogramm tätig (von Abs 1 ausgenommen). -/
+  ausnahmeAbs3 : Bool
   /-- § 6 Abs 1 Z 1: Handlungsfähigkeit in allen Belangen im Hinblick auf die Berufsausübung. -/
   handlungsfaehig : Bool
   /-- § 6 Abs 1 Z 2: rechtmäßiger Aufenthalt im Bundesgebiet mit dem Recht auf Erwerbstätigkeit. -/
@@ -143,7 +146,8 @@ def eintragungErfordernisse (b : Bewerber) (w : Grundlagen.Wertung.Wertung) : Gr
     Dienstleistung nach § 7 wird vor Eintragung und Ausweis abgezweigt (§ 9 Abs 2 nimmt § 7 Abs 1 vom Ausweis aus) und ist
     nicht modelliert. -/
 def ergebnis (b : Bewerber) (w : Grundlagen.Wertung.Wertung) : Ergebnis :=
-  if b.erloschen || b.ruht then .nichtBefugt
+  if b.ausnahmeAbs3 then .nichtModelliert
+  else if b.erloschen || b.ruht then .nichtBefugt
   else if !b.berufssitzInland && b.dienstleistung then .nichtModelliert
   else if !b.eingetragen || !b.ausweisErhalten || !b.berufssitzInland then .nichtBefugt
   else match eintragungErfordernisse b w with
@@ -159,15 +163,16 @@ def befugtW : Ergebnis → Grundlagen.Wertung.Wertung
 
 /-- Befund (§ 5 Abs 1 Z 2): Außerhalb der Dienstleistung ist ohne Eintragung die Befugnis nicht gegeben, egal wie die Sprachkenntnis zu werten ist. -/
 theorem ohne_eintragung_nicht_befugt (b : Bewerber) (h : b.eingetragen = false)
-    (hs : b.berufssitzInland = true ∨ b.dienstleistung = false) (w : Grundlagen.Wertung.Wertung) : ergebnis b w = .nichtBefugt := by
-  rcases hs with hs | hs <;> simp [ergebnis, h, hs]
+    (hs : b.berufssitzInland = true ∨ b.dienstleistung = false) (ha : b.ausnahmeAbs3 = false)
+    (w : Grundlagen.Wertung.Wertung) : ergebnis b w = .nichtBefugt := by
+  rcases hs with hs | hs <;> simp [ergebnis, h, hs, ha]
 
 /-- Befund (§ 10 Abs 1 Z 1 und Abs 2): Wer eingetragen ist, Ausweis und inländischen Berufssitz hat und wessen Befugnis weder
     erloschen ist noch ruht, ist auch bei fehlendem Erfordernis befugt, bis der Bescheid ergeht. -/
 theorem wegfall_erst_mit_bescheid (b : Bewerber) (h1 : b.eingetragen = true) (h2 : b.ausweisErhalten = true)
-    (h3 : b.erloschen = false) (h4 : b.ruht = false) (h5 : b.berufssitzInland = true)
+    (h3 : b.erloschen = false) (h4 : b.ruht = false) (h5 : b.berufssitzInland = true) (h6 : b.ausnahmeAbs3 = false)
     (w : Grundlagen.Wertung.Wertung) : befugtW (ergebnis b w) = .ja := by
-  cases hc : eintragungErfordernisse b w <;> simp [ergebnis, befugtW, hc, h1, h2, h3, h4, h5]
+  cases hc : eintragungErfordernisse b w <;> simp [ergebnis, befugtW, hc, h1, h2, h3, h4, h5, h6]
 
 /-- Befund (§ 6 Abs 1 Z 3): Die Eintragungsfrage ist nur bei offener Sprachkenntnis offen. -/
 theorem eintragung_offen_nur_bei_offener_wertung (b : Bewerber) (w : Grundlagen.Wertung.Wertung)
@@ -180,24 +185,26 @@ theorem ergebnis_monoton (b : Bewerber) : Monoton (fun w => ergebnis b w) := by
   intro v v' h
   obtain hv | hv : v = .offen ∨ v = v' := h
   · subst hv
+    by_cases h0 : b.ausnahmeAbs3 = true
+    · exact Or.inr (by simp only [ergebnis, ite_eq_left h0])
     by_cases h1 : (b.erloschen || b.ruht) = true
-    · exact Or.inr (by simp only [ergebnis, ite_eq_left h1])
+    · exact Or.inr (by simp only [ergebnis, ite_eq_right h0, ite_eq_left h1])
     by_cases h2 : (!b.berufssitzInland && b.dienstleistung) = true
-    · exact Or.inr (by simp only [ergebnis, ite_eq_right h1, ite_eq_left h2])
+    · exact Or.inr (by simp only [ergebnis, ite_eq_right h0, ite_eq_right h1, ite_eq_left h2])
     by_cases h3 : (!b.eingetragen || !b.ausweisErhalten || !b.berufssitzInland) = true
-    · exact Or.inr (by simp only [ergebnis, ite_eq_right h1, ite_eq_right h2, ite_eq_left h3])
+    · exact Or.inr (by simp only [ergebnis, ite_eq_right h0, ite_eq_right h1, ite_eq_right h2, ite_eq_left h3])
     cases h4 : tatsachenErfuellt b
     · exact Or.inr (by simp [ergebnis, eintragungErfordernisse, h4])
     · exact Or.inl (show ergebnis b .offen = .befugtErfordernisOffen by
-        simp only [ergebnis, ite_eq_right h1, ite_eq_right h2, ite_eq_right h3, eintragungErfordernisse, h4, ite_true])
+        simp only [ergebnis, ite_eq_right h0, ite_eq_right h1, ite_eq_right h2, ite_eq_right h3, eintragungErfordernisse, h4, ite_true])
   · subst hv
     exact Or.inr rfl
 
 /-- Satz: Bei erfüllten Tatsachen und ohne Hindernis führen `ja` und `nein` zu verschiedenen Ausgängen. -/
 theorem ergebnis_verschieden_ja_nein (b : Bewerber) (h : tatsachenErfuellt b = true) (e : b.eingetragen = true)
-    (a : b.ausweisErhalten = true) (x : b.erloschen = false) (r : b.ruht = false) (s : b.berufssitzInland = true) :
+    (a : b.ausweisErhalten = true) (x : b.erloschen = false) (r : b.ruht = false) (s : b.berufssitzInland = true) (ha : b.ausnahmeAbs3 = false) :
     ergebnis b .ja ≠ ergebnis b .nein := by
-  simp [ergebnis, eintragungErfordernisse, h, e, a, x, r, s]
+  simp [ergebnis, eintragungErfordernisse, h, e, a, x, r, s, ha]
 
 /-! ## Fristen (§ 9 Abs 4 und Abs 6) -/
 
@@ -244,7 +251,7 @@ theorem niederlassung_grenze :
 
 /-- Eine Tierärztin mit allen Tatsachen, eingetragen, mit Ausweis. -/
 def tierarztin : Bewerber :=
-  { berufssitzInland := true, dienstleistung := false, handlungsfaehig := true, aufenthaltMitErwerb := true,
+  { berufssitzInland := true, dienstleistung := false, ausnahmeAbs3 := false, handlungsfaehig := true, aufenthaltMitErwerb := true,
     studium := true, nachweisVertrauenswuerdigkeit := true, eingetragen := true, ausweisErhalten := true,
     erloschen := false, ruht := false }
 
@@ -257,6 +264,7 @@ example :
     ergebnis { tierarztin with ausweisErhalten := false } .ja = .nichtBefugt ∧
     ergebnis { tierarztin with erloschen := true } .ja = .nichtBefugt ∧
     ergebnis { tierarztin with ruht := true } .ja = .nichtBefugt ∧
+    ergebnis { tierarztin with ausnahmeAbs3 := true, eingetragen := false } .ja = .nichtModelliert ∧
     ergebnis { tierarztin with berufssitzInland := false } .ja = .nichtBefugt ∧
     ergebnis { tierarztin with berufssitzInland := false, dienstleistung := true } .ja = .nichtModelliert ∧
     ergebnis

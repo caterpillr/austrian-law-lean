@@ -40,6 +40,11 @@ ob der Stichtag oder der Wahltag zählt (`wohnsitzWaehlbar`, `ktn_zuzug_offen`).
 Ausschluss von der Wählbarkeit nennt § 39 keinen Zeitpunkt; das Modell vergleicht Stichtag und Wahltag
 (`ktn_ausschluss_endet_vor_wahl_offen`).
 
+## Übergang
+
+Art. XV Abs 2 LGBl 25/2017: Auf bis zum Inkrafttreten von Art. V Z 6 begangene Vorsatztaten ist § 39 in der Fassung LGBl
+85/2013 anzuwenden. Diese Fassung liegt nicht vor; ein laufendes Urteil wegen einer solchen Tat ergibt `offen`.
+
 ## Nicht modelliert
 
 Der Widerruf der Nachsicht (§ 39 Abs 2 Satz 2), wann Rechtsfolgen entfallen (§ 39 Abs 2 Satz 1, Eingabe), der Stichtag (§ 1 Abs 2, nicht gelesen), die Wählerevidenz (§§ 21 ff), das Begehren auf Aufnahme ins Wählerverzeichnis, wenn der Ausschluss vom Wahlrecht nach dem Stichtag endet (§ 18 Abs 2), die Wahlkarte (§§ 36 ff), die Unterstützungserklärungen
@@ -47,7 +52,7 @@ für Kreiswahlvorschläge (§ 40 Abs 2), der Hauptwohnsitz im Einzelnen (Art 6 B
 
 -/
 
--- Modultabelle: §§ 17, 39 Kärntner Landtagswahlordnung: Wahlrecht und Wählbarkeit | `ktn_ohne_hauptwohnsitz_kein_wahlrecht`, `ktn_zuzug_offen`
+-- Modultabelle: §§ 17, 39 Kärntner Landtagswahlordnung: Wahlrecht und Wählbarkeit | `ktn_zuzug_offen`, `ktn_alte_tat_offen`
 
 namespace AustrianLawLean.KtnLWO
 
@@ -65,6 +70,9 @@ structure Urteil where
   laeuftAmWahltag : Bool
   /-- Eintritt der Rechtsfolgen nach anderen Gesetzen ausgeschlossen, erloschen oder nachgesehen (§ 39 Abs 2 Satz 1). -/
   rechtsfolgenEntfallen : Bool
+  /-- Tat nach dem Tag des Inkrafttretens des Art. V Z 6 LGBl 25/2017 begangen? Sonst gilt nach Art. XV Abs 2 die
+  Fassung LGBl 85/2013, die das Modell nicht kennt. -/
+  tatNachNovelle : Bool
 
 /-- § 39 Abs 2 Satz 1: Entfallen die Rechtsfolgen, schließt das Urteil auch nicht von der Wählbarkeit aus. -/
 def urteilsListe (laeuft : Urteil → Bool) (urteile : List Urteil) : List (Verurteilung × Bool) :=
@@ -72,8 +80,13 @@ def urteilsListe (laeuft : Urteil → Bool) (urteile : List Urteil) : List (Veru
 
 /-- § 39 nennt für den Ausschluss keinen Zeitpunkt: Stichtag und Wahltag sind zwei Lesarten. -/
 def ausschluss (urteile : List Urteil) : Wertung :=
-  lesarten (wahlbarkeitsAusschluss (urteilsListe (·.laeuftAmStichtag) urteile))
-    (wahlbarkeitsAusschluss (urteilsListe (·.laeuftAmWahltag) urteile))
+  lesarten (amTag (·.laeuftAmStichtag)) (amTag (·.laeuftAmWahltag))
+where
+  /-- Ausschluss an einem der beiden Zeitpunkte: neue Taten nach § 39, ein laufendes Urteil wegen einer alten Tat
+  (Art. XV Abs 2) ist `offen`. -/
+  amTag (laeuft : Urteil → Bool) : Wertung :=
+    oder (wahlbarkeitsAusschluss (urteilsListe laeuft (urteile.filter (·.tatNachNovelle))))
+      (if urteile.any (fun u => !u.tatNachNovelle && laeuft u && !u.rechtsfolgenEntfallen) then .offen else .nein)
 
 /-- Tatsachen über eine Person. Alle Felder sind Pflicht; es gibt keine stillen Voreinstellungen. -/
 structure Person where
@@ -121,7 +134,7 @@ theorem ktn_wahlalter_am_wahltag :
     Datum.vollendetAmAnfang ⟨2010, 3, 15⟩ ⟨2026, 3, 15⟩ 16 = true ∧
       Datum.vollendetAmAnfang ⟨2010, 3, 15⟩ ⟨2026, 3, 14⟩ 16 = false := by decide
 
-/-- Ohne Hauptwohnsitz in Kärnten am Stichtag ist niemand wahlberechtigt. -/
+/-- (Ausgewiesen) Ohne Hauptwohnsitz in Kärnten am Stichtag ist niemand wahlberechtigt. -/
 theorem ktn_ohne_hauptwohnsitz_kein_wahlrecht (p : Person) (wahltag : Datum) (h : p.hauptwohnsitzKaernten = false) :
     wahlberechtigt p wahltag = false := by
   simp [wahlberechtigt, h]
@@ -151,7 +164,7 @@ theorem ktn_wahlalter_gegenlesart :
 
 /-- Person mit einem Urteil, dessen Ausschluss noch läuft. -/
 def verurteiltPerson (u : Verurteilung) : Person :=
-  { mustPerson with urteile := [⟨u, true, true, false⟩] }
+  { mustPerson with urteile := [⟨u, true, true, false, true⟩] }
 
 /-- Sechs Monate und ein Tag unbedingt machen bei laufendem Ausschluss unwählbar, sechs Monate nicht; teilbedingt
 bleibt offen. -/
@@ -161,6 +174,10 @@ theorem ktn_ausschluss_beispiel :
       waehlbar (verurteiltPerson (strafe .teilbedingt 8)) ⟨2026, 3, 15⟩ = .offen := by
   decide
 
+/-- Tat vor der Novelle (Art. XV Abs 2 LGBl 25/2017): offen, auch wenn die Strafe nach neuem Recht nicht ausschlösse. -/
+theorem ktn_alte_tat_offen :
+    waehlbar { mustPerson with urteile := [⟨strafe .unbedingt 2, true, true, false, false⟩] } ⟨2026, 3, 15⟩ = .offen := by decide
+
 /-- Zuzug oder Wegzug zwischen Stichtag und Wahltag: offen. -/
 theorem ktn_zuzug_offen :
     waehlbar { mustPerson with hauptwohnsitzKaernten := false } ⟨2026, 3, 15⟩ = .offen ∧
@@ -168,10 +185,10 @@ theorem ktn_zuzug_offen :
 
 /-- Entfallen die Rechtsfolgen (§ 39 Abs 2 Satz 1), ist die Person trotz der Strafe wählbar. -/
 theorem ktn_rechtsfolgen_entfallen :
-    waehlbar { mustPerson with urteile := [⟨strafe .unbedingt 8, true, true, true⟩] } ⟨2026, 3, 15⟩ = .ja := by decide
+    waehlbar { mustPerson with urteile := [⟨strafe .unbedingt 8, true, true, true, true⟩] } ⟨2026, 3, 15⟩ = .ja := by decide
 /-- Endet der Ausschluss zwischen Stichtag und Wahltag, hängt die Wählbarkeit an der Lesart: offen. -/
 theorem ktn_ausschluss_endet_vor_wahl_offen :
-    waehlbar { mustPerson with urteile := [⟨strafe .unbedingt 8, true, false, false⟩] } ⟨2026, 3, 15⟩ = .offen := by decide
+    waehlbar { mustPerson with urteile := [⟨strafe .unbedingt 8, true, false, false, true⟩] } ⟨2026, 3, 15⟩ = .offen := by decide
 /-- Am Tag vor dem 16. Geburtstag nicht wahlberechtigt, am Geburtstag schon; am Tag vor dem 18. nicht wählbar. -/
 theorem ktn_wahlalter_entscheidung :
     wahlberechtigt mustPerson ⟨2016, 5, 31⟩ = false ∧ wahlberechtigt mustPerson ⟨2016, 6, 1⟩ = true ∧

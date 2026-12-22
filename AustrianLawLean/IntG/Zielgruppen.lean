@@ -58,9 +58,9 @@ anordnet (`mitwirkungspflichtParagraph6`). Zu §§ 3 und 28 IntG wurde nicht eig
   Bestimmung nicht; ob Kurse sonst angeboten werden, sagt sie nicht.
 * **Alter 15:** Im Beispiel am Tag vor dem 15. Geburtstag noch nicht, am Geburtstag ja (`alter_grenze_beidseitig`, Lesart zur Vollendung);
   mit späterem Stichtag geht es nicht verloren (`alter_bleibt`).
-* **Altfälle:** Wer vor dem 1. Jänner 2015 Asyl oder subsidiären Schutz bekam, fällt nach § 28 Abs 1 nicht unter §§ 4 bis 6
-  (`altfall_ohne_deutschkurs_und_pflicht`), der Werte- und Orientierungskurs ist ihm beim Bezug von Sozialhilfe mit Arbeitsbereitschaft
-  trotzdem zur Verfügung zu stellen (§ 5 Abs 1a, `altfall_wertekurs_mit_sozialhilfe`).
+* **Altfälle:** Wer vor dem 1. Jänner 2015 Asyl oder subsidiären Schutz bekam und keine Sozialhilfe bezieht, fällt nach
+  § 28 Abs 1 nicht unter §§ 4 bis 6 (`altfall_ohne_deutschkurs_und_pflicht`). Beim Bezug von Sozialhilfe ist § 28 Abs 1
+  nach § 16c Abs 2 nicht anzuwenden (`altfall_mit_sozialhilfe`).
 * **Ohne Statusdatum offen:** Fehlt bei einer Person der Gruppen 1 und 2 das Datum der Zuerkennung, ist die Anwendbarkeit der
   §§ 4 bis 6 offen, nicht „ja“ (`ohne_statusdatum_offen`); ein feststehendes „nein“ (zu jung, falsche Gruppe) schlägt das Offene
   (`zu_jung_trotz_offen_nein`).
@@ -92,7 +92,7 @@ Keine eigene festgestellt (nur Wortlaut ohne Rechtssatz).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 3 bis 6, 16a, 28 Abs 1 Integrationsgesetz | `vertriebene_nur_deutschkurs`, `drittstaat_wertekurs_nur_mit_sozialhilfe`, `alter_grenze_beidseitig`, `alter_bleibt`, `altfall_ohne_deutschkurs_und_pflicht`, `altfall_wertekurs_mit_sozialhilfe`, `ohne_statusdatum_offen`, `mitwirkung_setzt_erklaerung_voraus`
+-- Modultabelle: §§ 3 bis 6, 16a, 28 Abs 1 Integrationsgesetz | `vertriebene_nur_deutschkurs`, `drittstaat_wertekurs_nur_mit_sozialhilfe`, `alter_grenze_beidseitig`, `alter_bleibt`, `altfall_ohne_deutschkurs_und_pflicht`, `altfall_mit_sozialhilfe`, `ohne_statusdatum_offen`, `mitwirkung_setzt_erklaerung_voraus`
 
 namespace AustrianLawLean.IntG.Zielgruppen
 
@@ -149,12 +149,19 @@ structure Person where
   /-- Bezieht Leistungen nach dem Sozialhilfe-Grundsatzgesetz, die an die Bereitschaft zum Einsatz der eigenen
       Arbeitskraft geknüpft sind (§ 5 Abs 1a, § 16a Abs 1). -/
   sozialhilfeMitArbeitsbereitschaft : Bool
+  /-- Bezieht Leistungen der Sozialhilfe zur Unterstützung des allgemeinen Lebensunterhalts und zur Befriedigung des
+      Wohnbedarfs, mit oder ohne Knüpfung an die Arbeitsbereitschaft (§ 16c Abs 1). -/
+  sozialhilfe : Bool
+
+/-- § 16c Abs 1: Gehört die Person zu den Beziehern von Sozialhilfe? Ein Bezug mit Arbeitsbereitschaft ist auch ein Bezug. -/
+def Person.beziehtSozialhilfe (p : Person) : Bool := p.sozialhilfe || p.sozialhilfeMitArbeitsbereitschaft
 
 /-- § 28 Abs 1: Sind die §§ 4, 5 und 6 auf die Person anwendbar? Für Asylberechtigte und subsidiär Schutzberechtigte
     hängt das vom Tag der Zuerkennung ab (vor dem 1. 1. 2015: nein); ist er nicht bekannt, bleibt es `offen`. Für die
-    anderen Gruppen nimmt § 28 Abs 1 nichts aus (`ja`). -/
+    anderen Gruppen nimmt § 28 Abs 1 nichts aus (`ja`). Auf Bezieher von Sozialhilfe ist § 28 Abs 1 nach § 16c Abs 2
+    nicht anzuwenden (`ja`). Die Fassungsgeschichte vor § 16c ist nicht modelliert (Stichtage der Beispiele: 2026). -/
 def anwendbar4bis6 (p : Person) : Wertung :=
-  if p.gruppe.asylOderSubsidiaer then
+  if p.gruppe.asylOderSubsidiaer && !p.beziehtSozialhilfe then
     match p.statusZuerkannt with
     | some d => ofBool (!statusVor2015 d)
     | none => .offen
@@ -194,22 +201,22 @@ def erklaerungspflichtParagraph6 (p : Person) : Wertung :=
 /-- Beispielperson: Asylberechtigte, geboren am 1. 6. 1990, Status zuerkannt am 10. 3. 2016, ohne Sozialhilfe. -/
 def beispielAsyl : Person :=
   { gruppe := .asylberechtigt, geburt := ⟨1990, 6, 1⟩, statusZuerkannt := some ⟨2016, 3, 10⟩,
-    sozialhilfeMitArbeitsbereitschaft := false }
+    sozialhilfeMitArbeitsbereitschaft := false, sozialhilfe := false }
 
 /-- Beispielperson: Vertriebener, geboren am 1. 6. 1990. -/
 def beispielVertriebener : Person :=
   { gruppe := .vertriebener, geburt := ⟨1990, 6, 1⟩, statusZuerkannt := none,
-    sozialhilfeMitArbeitsbereitschaft := false }
+    sozialhilfeMitArbeitsbereitschaft := false, sozialhilfe := false }
 
 /-- Beispielperson: niedergelassener Drittstaatsangehöriger, geboren am 1. 6. 1990, mit Sozialhilfe und Arbeitsbereitschaft. -/
 def beispielDrittstaat : Person :=
   { gruppe := .niedergelassenerDrittstaatsangehoeriger, geburt := ⟨1990, 6, 1⟩, statusZuerkannt := none,
-    sozialhilfeMitArbeitsbereitschaft := true }
+    sozialhilfeMitArbeitsbereitschaft := true, sozialhilfe := true }
 
 /-- Beispielperson: Asylberechtigter mit Status vom 31. 12. 2014 (Altfall), geboren am 1. 6. 1990. -/
 def beispielAltfall : Person :=
   { gruppe := .asylberechtigt, geburt := ⟨1990, 6, 1⟩, statusZuerkannt := some ⟨2014, 12, 31⟩,
-    sozialhilfeMitArbeitsbereitschaft := false }
+    sozialhilfeMitArbeitsbereitschaft := false, sozialhilfe := false }
 
 /-- Beispielperson: subsidiär Schutzberechtigte, geboren am 1. 6. 1990, Status zuerkannt am 10. 3. 2016. -/
 def beispielSubsidiaer : Person :=
@@ -221,7 +228,7 @@ def beispielSubsidiaer : Person :=
 theorem vertriebene_nur_deutschkurs (p : Person) (h : p.gruppe = .vertriebener) (st : Datum) (z : Wertung) :
     wertekursParagraph5und16a p st = .nein ∧ mitwirkungspflichtParagraph6 p st z = .nein ∧ erklaerungspflichtParagraph6 p = .nein ∧
       (kursAlter p.geburt st = true → deutschkursParagraph4 p st = .ja) := by
-  obtain ⟨g, gb, sz, sh⟩ := p
+  obtain ⟨g, gb, sz, sh, sb⟩ := p
   simp only at h
   subst h
   refine ⟨rfl, rfl, rfl, fun hk => ?_⟩
@@ -234,7 +241,7 @@ theorem drittstaat_wertekurs_nur_mit_sozialhilfe (p : Person) (h : p.gruppe = .n
     (st : Datum) (z : Wertung) :
     deutschkursParagraph4 p st = .nein ∧ mitwirkungspflichtParagraph6 p st z = .nein ∧ erklaerungspflichtParagraph6 p = .nein ∧
       (wertekursParagraph5und16a p st = .ja ↔ p.sozialhilfeMitArbeitsbereitschaft = true) := by
-  obtain ⟨g, gb, sz, sh⟩ := p
+  obtain ⟨g, gb, sz, sh, sb⟩ := p
   simp only at h
   subst h
   refine ⟨?_, rfl, rfl, ?_⟩
@@ -273,13 +280,14 @@ theorem altfall_ohne_deutschkurs_und_pflicht :
     erklaerungspflichtParagraph6 { beispielAltfall with statusZuerkannt := some ⟨2015, 1, 1⟩ } = .ja := by
   decide
 
-/-- **Satz (Altfall mit Sozialhilfe, § 5 Abs 1a „ungeachtet des § 28 Abs. 1“):** Derselbe Altfall bekommt den Werte- und
-    Orientierungskurs, wenn er Sozialhilfe mit Arbeitsbereitschaft bezieht; Deutschkurs, Mitwirkungspflicht und Erklärungspflicht bleiben ausgeschlossen. -/
-theorem altfall_wertekurs_mit_sozialhilfe :
-    wertekursParagraph5und16a { beispielAltfall with sozialhilfeMitArbeitsbereitschaft := true } ⟨2026, 12, 13⟩ = .ja ∧
-    deutschkursParagraph4 { beispielAltfall with sozialhilfeMitArbeitsbereitschaft := true } ⟨2026, 12, 13⟩ = .nein ∧
-    mitwirkungspflichtParagraph6 { beispielAltfall with sozialhilfeMitArbeitsbereitschaft := true } ⟨2026, 12, 13⟩ .ja = .nein ∧
-    erklaerungspflichtParagraph6 { beispielAltfall with sozialhilfeMitArbeitsbereitschaft := true } = .nein := by
+/-- **Satz (Altfall mit Sozialhilfe, § 16c Abs 2, § 5 Abs 1a):** Bezieht derselbe Altfall Sozialhilfe, ist § 28 Abs 1 auf
+    ihn nicht anzuwenden: Deutschkurs, Wertekurs, Mitwirkungspflicht (bei zumutbaren Kursen) und Erklärungspflicht sind `ja`,
+    auch wenn die Sozialhilfe nicht an die Arbeitsbereitschaft geknüpft ist. -/
+theorem altfall_mit_sozialhilfe :
+    wertekursParagraph5und16a { beispielAltfall with sozialhilfe := true } ⟨2026, 12, 13⟩ = .ja ∧
+    deutschkursParagraph4 { beispielAltfall with sozialhilfe := true } ⟨2026, 12, 13⟩ = .ja ∧
+    mitwirkungspflichtParagraph6 { beispielAltfall with sozialhilfe := true } ⟨2026, 12, 13⟩ .ja = .ja ∧
+    erklaerungspflichtParagraph6 { beispielAltfall with sozialhilfe := true } = .ja := by
   decide
 
 /-- **Satz (Statusdatum unbekannt):** Für Asylberechtigte ohne bekanntes Datum der Zuerkennung ist die Anwendbarkeit der
