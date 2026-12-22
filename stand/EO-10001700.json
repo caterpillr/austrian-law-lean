@@ -8136,6 +8136,216 @@
       "dateien": [
         "AustrianLawLean/EO/Lagerzins434.lean"
       ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "438",
+      "dokumentnummer": "NOR40233968",
+      "hash": "sha256:b246bf673195fbe761182cc372c548a717d846c03c9263327fc9592669ac59a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Anfechtungsgruende439.lean",
+        "AustrianLawLean/EO/Rechtshandlung438.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "439",
+      "dokumentnummer": "NOR40233969",
+      "hash": "sha256:d2ce58f78056d8707afd780047e3608664308303998c6e16bee7ddda512a4977",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Anfechtungsgruende439.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "440",
+      "dokumentnummer": "NOR40233970",
+      "hash": "sha256:f27a099232ca622141ad6af9b84494d98b033785ea7060e9c0c0a644ff5d4aad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Anfechtungsgruende439.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "441",
+      "dokumentnummer": "NOR40233971",
+      "hash": "sha256:849f7cb506bd66a7bae308897e9d681302f45b6a0cbc246d83444e1b67cb054f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Anfechtungsgruende439.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "442",
+      "dokumentnummer": "NOR40233972",
+      "hash": "sha256:d281944d79e5232b2f4d7def82be60ba40f2802acb9aa8a12f30cb105c9c484e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Anfechtungsgruende439.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "444",
+      "dokumentnummer": "NOR40233974",
+      "hash": "sha256:05d86d06eb3731e392bd7c55cd7e0cfee0eb21ec5e7b405a19b48e638f499edf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Anfechtungsfrist444.lean",
+        "AustrianLawLean/EO/Anfechtungsgruende439.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "447",
+      "dokumentnummer": "NOR40233977",
+      "hash": "sha256:889e2243aca4513bdefa145408e3b43817379019d13a4e85174b8fe53c182573",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Anfechtungsfolgen447.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "448",
+      "dokumentnummer": "NOR40233978",
+      "hash": "sha256:f3d5cde8f0ad2212ee6dc63fb55240c7b52e00955c862d0479ac57137821218a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Anfechtungsfolgen447.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "449",
+      "dokumentnummer": "NOR40233979",
+      "hash": "sha256:a3ade3edc8e4a7b7c7a443628695d4a5365768212f3cce880478d4965a61ffc1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Anfechtungsfolgen447.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "450",
+      "dokumentnummer": "NOR40233980",
+      "hash": "sha256:0e5c1c7ef2425548cbdb15b5ff57bd882d93561f3270a4bc58a1b5c6f5052192",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Anfechtungsfolgen447.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "451",
+      "dokumentnummer": "NOR40233981",
+      "hash": "sha256:4ada62f2e3dccd7744bf3df7991c9f3af7393a8fb5919958bdff72a16185a9a5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Anfechtungsfolgen447.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "452",
+      "dokumentnummer": "NOR40233982",
+      "hash": "sha256:4148a91884b4afc8c085ab6b3fde61ddb4d60bc0b461b4150423f3262ba4a8b8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Anfechtungsfolgen447.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "443",
+      "dokumentnummer": "NOR40233973",
+      "hash": "sha256:9df24b61dd62e5b9df5169fc98062137aebd3f9ae54126979b1dc6783871c7ea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Anfechtungsbefugnis443.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "445",
+      "dokumentnummer": "NOR40233975",
+      "hash": "sha256:afe94fe0a02791ef69b320f84a825fc45c8aacc98bf9caf09bf6131a7c4d435d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Anfechtungsbefugnis443.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "446",
+      "dokumentnummer": "NOR40233976",
+      "hash": "sha256:f849d60edb76022a3c4b7aaee827e67ed50239eedb94cf6993b5712b4c04ce70",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Anfechtungsbefugnis443.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "453",
+      "dokumentnummer": "NOR40233983",
+      "hash": "sha256:1c4c1ce1052aa64589a7c61f5c005c22541eae268c64d9df1a380fcec7f2673a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Anfechtungsbefugnis443.lean"
+      ]
     }
   ],
   "judikatur": [
