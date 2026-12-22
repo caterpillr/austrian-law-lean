@@ -60,7 +60,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, erste 10 Treffer: §§ 461, 46
 
 **Annahmen:**
 
-* **Übergangsrecht (§ 502 Abs 9, § 505 Abs 3):** Gerechnet werden die Beträge, die seit 1. Jänner 2024 gelten. Tritt der vergütungsauslösende Sachverhalt früher ein, ist das Ergebnis ‚nicht geregelt‘ (`nach505`); die früheren Beträge sind nicht modelliert. Damit ist auch die Grenze des § 502 Abs 9 (Amtshandlung nach dem 30. Juni 2021) eingehalten (`nach505_nach_502`).
+* **Übergangsrecht (§ 502 Abs 9, § 505 Abs 3):** Gerechnet werden die Beträge, die seit 1. Jänner 2024 gelten. Tritt der vergütungsauslösende Sachverhalt früher ein, ist das Ergebnis ‚nicht geregelt‘ (`nach505`); die früheren Beträge sind nicht modelliert. Damit ist auch die Grenze des § 502 Abs 9 (Amtshandlung nach dem 30. Juni 2021) eingehalten (`nach505_nach_502`). `verwertung463` und `verzeichnisse461` kennen keinen Tag: Sie setzen einen Sachverhalt nach dem 31. Dezember 2023 voraus; sonst gilt auch für sie `nach505`.
 * ‚insgesamt 10 Euro … erhalten‘ und ‚Erreichen des Schwellenwerts‘ heißt: mindestens dieser Betrag.
 * Unter 10 Euro gibt es keine Sockelvergütung; der Betrag ist dann 0, nicht ungeregelt. Der Abschlussbonus kann trotzdem zustehen.
 * Die hereinzubringende Forderung ist die gesamte, wie sie bei der letzten Zahlung besteht (mit Zinsen und Kosten).
