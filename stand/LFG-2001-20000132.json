@@ -1,0 +1,132 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000132",
+  "indizes": [
+    "4400 Feuerwehr"
+  ],
+  "normen": [
+    {
+      "kurz": "LFG 2001",
+      "land": "Tirol",
+      "gesetzesnummer": "20000132",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LTI40048026",
+      "hash": "sha256:b51ae023c1f0be00f982b0d72f8f003954a3e6feae87888642ce8e4408d62ddf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/TirLFG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "LFG 2001",
+      "land": "Tirol",
+      "gesetzesnummer": "20000132",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LTI40048028",
+      "hash": "sha256:b4b411bceedbcbf23579121e7fb42e410af8047e2937c6b05c42a65fdf44c4be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/TirLFG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "LFG 2001",
+      "land": "Tirol",
+      "gesetzesnummer": "20000132",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LTI40048029",
+      "hash": "sha256:ce50c8f003da2c39af39ce5b70d5f87dfeac86a354b402558b9242d5c890d04e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/TirLFG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "LFG 2001",
+      "land": "Tirol",
+      "gesetzesnummer": "20000132",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LTI40048030",
+      "hash": "sha256:33398707f314e0cf459d0a27a63af7dc93caab9c5ed92fc4d65247c33257bc0c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/TirLFG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "LFG 2001",
+      "land": "Tirol",
+      "gesetzesnummer": "20000132",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LTI40048036",
+      "hash": "sha256:81534ee84e4c8944c11baaaf518a3600a2856525a66918d3e8c5704731eaa284",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/TirLFG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "LFG 2001",
+      "land": "Tirol",
+      "gesetzesnummer": "20000132",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LTI40048041",
+      "hash": "sha256:9fa46e9666f139f3102bc38faa2dcaa01646f9a7ce3f8c776ffeb70aab603a03",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/TirLFG/Kosten.lean"
+      ]
+    },
+    {
+      "kurz": "LFG 2001",
+      "land": "Tirol",
+      "gesetzesnummer": "20000132",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LTI40048044",
+      "hash": "sha256:5e8363ec88ef05d345634f14ddc0f68463fdcf6e6b18e5b288df16a9b2dd5bcc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/TirLFG/Kosten.lean"
+      ]
+    },
+    {
+      "kurz": "LFG 2001",
+      "land": "Tirol",
+      "gesetzesnummer": "20000132",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LTI40048045",
+      "hash": "sha256:3263b1306adffae5230b8707d1e503f093a1d061216edeeb6df417dec02c4226",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/TirLFG/Kosten.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "LFG 2001 §26",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TirLFG/Mitglieder.lean",
+        "AustrianLawLean/TirLFG/Kosten.lean"
+      ]
+    }
+  ]
+}
