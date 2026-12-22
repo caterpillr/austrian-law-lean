@@ -162,6 +162,7 @@ Nicht abgebildet sind das Rechtsmittelrecht (Mangelhaftigkeit statt unrichtiger 
 ## Mutationstest
 
 Prüfung mit `tools/mutiere.py` (18. Dezember 2026, `-j 2`; nach dem Review neu gelaufen am 18. Dezember 2026): 64 Mutanten, 60 gültig, 59 getötet, 1 überlebt, 4 ungültig (Fehler in einer Definition; zählen nicht).
+* **Nach der Umstellung der Leistungsfrist (22. Dezember 2026, `-j 1`, Issue #1176; die übrigen Zahlen sind der Stand davor):** `fristBezugstag`, `leistungsfristEndeNach409`, `leistungsfristEnde`, `leistungsfristEndeOffen`: 15 Mutanten, 14 gültig, alle getötet, 1 ungültig.
 * **Sätze ohne brechenden Mutanten (2 von 21):** `erledigungspflicht_beispiele`, `rechtskraft_von_amts_wegen`. Jeder ist durch mindestens einen Handmutanten gebrochen (Handmutanten der Definitionen ohne gültigen Mutanten oder gezielte Mutanten, siehe unten).
 * **Definitionen ohne Killer (0):** – (der einzige gleichwertige Mutant von `leistungsfristEnde` überlebt, siehe Überlebende; die übrigen Mutanten werden getötet).
 * **Definitionen ohne gültigen Mutanten (8):** `urteilMussErledigen`, `bedingteEntscheidungZulaessig`, `hauptsacheDurchAntragAufhaltbar`, `leistungsfristZuBestimmen`, `ausspruchAnfechtbar`, `ablehnungDesAusspruchsAnfechtbar`, `exekutionAufAbfindungsleistung`, `rechtskraftZuBeruecksichtigen`. Dafür Handmutanten (Konstruktoren `Ausgang`, Wertungen, Bool-Literale tauschen; `befugnis` und `Ausgang.ausWertung`, `Wertung.und` und `Wertung.oder` gegeneinander tauschen, `Wertung.nicht` und `!` weglassen): 12 gebildet, 12 gültig, 12 getötet, 0 überlebt.

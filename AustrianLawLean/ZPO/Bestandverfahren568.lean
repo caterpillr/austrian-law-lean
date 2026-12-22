@@ -126,6 +126,8 @@ Das Modul `Bestandverfahren568` bildet §§ 568 bis 572 in Definitionen und Sät
 
 **Nachlauf nach dem Review (19. Dezember 2026, Befund 1, `tools/mutiere.py` mit `--def erneuerungsfristEndeNach569 --def erneuerungsfristEnde569`, Verzeichnis `~/scratch/mut/z15-fix/`):** 27 Mutanten, 23 gültig, 23 getötet, 0 überlebt, 4 ungültig; der Satz `erneuerung569_samstagsende` bricht die Mutanten, die den Rahmen vertauschen oder den Samstag fest verschieben.
 
+**Nach der Umstellung auf die materielle Frist (22. Dezember 2026, `-j 1`, Issue #1176; die übrigen Zahlen sind der Stand davor):** `erneuerungsfristEndeNach569`, `erneuerungsfristEnde569`: 22 Mutanten, 19 gültig, alle getötet, 3 ungültig.
+
 Definitionen ohne gültigen Werkzeug-Mutanten (`vorbereitendeTagsatzung571`, `zurueckweisungVerspaeteterEinwendungen571`): 7 Handmutanten, alle gültig und getötet. Alle 4 Sätze brechen Mutanten.
 
 ## Nicht modelliert

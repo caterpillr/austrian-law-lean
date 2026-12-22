@@ -279,6 +279,8 @@ Handmutanten für die Definitionen ohne gültigen Werkzeug-Mutanten (`fristAbgel
 
 Nachlauf nach dem Review (`-j 1 --def nachweisErforderlich8 --def zugUmZug8 --def schluessel8 --def abs4Titel7 --def stelle7 --def ohneKalender7`): 13 Mutanten, 12 gültig, 10 getötet, 2 überlebt, 1 ungültig. `zugUmZug8` mit vertauschten Argumenten von `kombiniere` ist gleichwertig (symmetrisch); `schluessel8` mit dem gesetzlichen Schlüssel statt dem Verbraucherpreisindex ist danach durch `wertsicherung8_beispiele` getötet. Handmutanten (Kopien unter `~/scratch/eo/fix1/hand/`), alle getötet: `nachweisErforderlich8` bei § 350 nach der Rechtsprechung und bei § 367 auf `ausgeschlossen` (`zugUmZug8_sichten`), `abs4Titel7` ohne Rückstandsausweis oder ohne Zahlungsauftrag über Abgaben (`stelle7_sichten`), `ohneKalender7` mit der Frist nach § 409 ZPO (`urkundenbeweis7_beispiele`).
 
+**Nach der Angleichung der Frist des § 409 ZPO (22. Dezember 2026, `-j 1`, Issue #1176; die übrigen Zahlen sind der Stand davor):** `eingetreten7`: 17 Mutanten, 10 gültig, alle getötet, 7 ungültig.
+
 ## Nicht modelliert
 
 * @nicht-modelliert p7/abs5/satz2: Anmerkung des RIS zum aufgehobenen Abs 6 (BGBl. I Nr. 86/2021); kein Normtext.
