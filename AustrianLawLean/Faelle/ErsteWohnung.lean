@@ -135,7 +135,7 @@ theorem lena_provision_besteht :
     Pfandrecht mit Einverleibung (`dinglich`), ohne sie nur ein persönliches Recht. -/
 theorem lena_eigentum :
     Kauf.stand kauf ⟨true, false⟩ = .nurAnspruch ∧ Kauf.stand kauf ⟨true, true⟩ = .eigentuemer ∧
-    Eintragung.einverleibbar Eintragung.musterUrkunde = true ∧
+    Eintragung.einverleibbar Eintragung.musterUrkunde Eintragung.musterDatum = true ∧
     Eintragung.wirkung (some .einverleibung) = .unbedingterErwerb ∧
     Pfandrecht.stand hypothek = .dinglich ∧
     Pfandrecht.stand { hypothek with modus := false } = .nurPersoenlich := by

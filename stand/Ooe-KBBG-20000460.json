@@ -1,0 +1,208 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20000460",
+  "indizes": [
+    "31 Kindergärten, Horte, Schülerheime"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. KBBG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000460",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LOO40024979",
+      "hash": "sha256:f3500b71f2be7fe9b5d82931e797ae5b2bc9df9f0d50092e4e590c9ef4412378",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/OoeKBBG/Betrieb.lean"
+      ],
+      "historisch": [
+        "LOO40024234"
+      ]
+    },
+    {
+      "kurz": "Oö. KBBG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000460",
+      "art": "§",
+      "nummer": "3a",
+      "dokumentnummer": "LOO40019756",
+      "hash": "sha256:f3e117908bb939c5d943cc202c5b4fae33bc1f2abbddc18c03af4aaac098b887",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/OoeKBBG/Kindergartenpflicht.lean"
+      ],
+      "historisch": [
+        "LOO40018166"
+      ]
+    },
+    {
+      "kurz": "Oö. KBBG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000460",
+      "art": "§",
+      "nummer": "3b",
+      "dokumentnummer": "LOO40024235",
+      "hash": "sha256:8a3e22b1d869d34935fb69b52d6f3612667b1015e3ffb567da7d36c1ebd36cb9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/OoeKBBG/Kindergartenpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. KBBG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000460",
+      "art": "§",
+      "nummer": "3c",
+      "dokumentnummer": "LOO40019758",
+      "hash": "sha256:32ea97be0551ef4390641f8aae10fcfdd21e2c23dde7954a5376c72a4e82e24b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/OoeKBBG/Kindergartenpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. KBBG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000460",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LOO40024980",
+      "hash": "sha256:a930794299deb18a9c43f82e5f49bad2db6bf3d54f4f6005e5a17beb6d6dd3a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/OoeKBBG/Gruppen.lean"
+      ],
+      "notiz": "Tabelle und Abs 4 bis 8; Übergangsrecht Art III Abs 5 LGBl 56/2023 (LOO40024232) und Art II Abs 4 LGBl 45/2024 (LOO40024978) im Kopf",
+      "bekannt": [
+        "LOO40026859"
+      ]
+    },
+    {
+      "kurz": "Oö. KBBG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000460",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LOO40024240",
+      "hash": "sha256:694fc2bb94739ae96d66475d65a608ed970aca5c88d71f07a38ab9cce803832b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/OoeKBBG/Betrieb.lean",
+        "AustrianLawLean/OoeKBBG/Kindergartenpflicht.lean"
+      ],
+      "historisch": [
+        "LOO40019761"
+      ]
+    },
+    {
+      "kurz": "Oö. KBBG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000460",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LOO40024241",
+      "hash": "sha256:ec68bafdd78069ff7d917b35016673200a670766e12a334b6e277e3f10989f53",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/OoeKBBG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. KBBG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000460",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LOO40027115",
+      "hash": "sha256:50c540938255d1670949a4621bafb97b074f00a4db4401f43c562de68958b84a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/OoeKBBG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. KBBG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000460",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LOO40024985",
+      "hash": "sha256:4b46ac195b337cc5ce655ae5b30f12641f8f34fa24d7e6aa1cc10d5fbd7e5d9f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/OoeKBBG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. KBBG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000460",
+      "art": "Art.",
+      "nummer": "2",
+      "dokumentnummer": "LOO40024978",
+      "hash": "sha256:95ff880c8049f14ca13ad1534ab01fc5573cab54c1a0cbe387383471d6dc9e5e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/OoeKBBG/Betrieb.lean",
+        "AustrianLawLean/OoeKBBG/Gruppen.lean"
+      ],
+      "notiz": "Artikel II zur Novelle LGBl 45/2024, Abs 4 (Übergang Platzteilung)"
+    },
+    {
+      "kurz": "Oö. KBBG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000460",
+      "art": "Art.",
+      "nummer": "3",
+      "dokumentnummer": "LOO40024232",
+      "hash": "sha256:4a4b04e4f367bcefa107b8982da34435f5092724c46ac6d38a352321e0d73329",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/OoeKBBG/Betrieb.lean",
+        "AustrianLawLean/OoeKBBG/Gruppen.lean"
+      ],
+      "notiz": "Artikel III zur Novelle LGBl 56/2023, Abs 5 (Übergang Höchstzahl); gelesen auch der gleich bezeichnete Artikel III zur Novelle LGBl 59/2010, LOO40018173 (Abs 7 und 8: Bewilligungen gelten weiter; kein eigener Eintrag, weil gleiche Artikelnummer im Landesrecht nicht doppelt geführt wird)"
+    },
+    {
+      "kurz": "Oö. KBBG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000460",
+      "art": "Art.",
+      "nummer": "12",
+      "dokumentnummer": "LOO40019914",
+      "hash": "sha256:5e4a4b062413f986bce14475fa540709768c4ea08affe7416aea7280b6fd11a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/OoeKBBG/Betrieb.lean"
+      ],
+      "notiz": "Artikel XII zur Novelle LGBl 47/2019 (Inkrafttreten 1. 9. 2019, Bildungsdirektion)"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "Oö. KBBG",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/OoeKBBG/Kindergartenpflicht.lean",
+        "AustrianLawLean/OoeKBBG/Gruppen.lean",
+        "AustrianLawLean/OoeKBBG/Betrieb.lean"
+      ]
+    }
+  ]
+}

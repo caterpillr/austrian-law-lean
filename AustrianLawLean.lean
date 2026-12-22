@@ -1176,6 +1176,7 @@ import AustrianLawLean.Faelle.Namensrecht
 import AustrianLawLean.Faelle.Nationalrat
 import AustrianLawLean.Faelle.Nebenberuflich
 import AustrianLawLean.Faelle.Neubauwohnung
+import AustrianLawLean.Faelle.OoeKindergartenplatz
 import AustrianLawLean.Faelle.OrfBeitragWG
 import AustrianLawLean.Faelle.Papamonat
 import AustrianLawLean.Faelle.ParkenSchutzweg
@@ -1536,6 +1537,7 @@ import AustrianLawLean.Fragen.OGGeschaeftsfuehrungAllaussagen
 import AustrianLawLean.Fragen.OGGesellschafterpflichtenAllaussagen
 import AustrianLawLean.Fragen.OGGewinn
 import AustrianLawLean.Fragen.OoeJugendschutzAllaussagen
+import AustrianLawLean.Fragen.OoeKinderbetreuung
 import AustrianLawLean.Fragen.ORFBeitrag
 import AustrianLawLean.Fragen.Organspende
 import AustrianLawLean.Fragen.PaedagogischeHochschule
@@ -1684,8 +1686,20 @@ import AustrianLawLean.FSVG.Beitrag
 import AustrianLawLean.FSVG.BeitragAllaussagen
 import AustrianLawLean.FSVG.Einkauf
 import AustrianLawLean.FSVG.Pflichtversicherung
+import AustrianLawLean.GBG.Anmerkung
 import AustrianLawLean.GBG.Eintragung
+import AustrianLawLean.GBG.Eintragungsgegenstand
+import AustrianLawLean.GBG.Gesetzeskopf
+import AustrianLawLean.GBG.Hauptbuch
+import AustrianLawLean.GBG.Hypothek
+import AustrianLawLean.GBG.Nebenrang
 import AustrianLawLean.GBG.Rangordnung
+import AustrianLawLean.GBG.Rechtfertigung
+import AustrianLawLean.GBG.Urkundennachweis
+import AustrianLawLean.GBG.Vormann
+import AustrianLawLean.GBG.Vormerkung
+import AustrianLawLean.GBG.Vormerkungsfolgen
+import AustrianLawLean.GBG.Vorrang
 import AustrianLawLean.GebG.Eingaben
 import AustrianLawLean.GebG.Mietvertrag
 import AustrianLawLean.GebG.Reisedokumente
@@ -2263,6 +2277,9 @@ import AustrianLawLean.OoeJagdG.Jagdkarte
 import AustrianLawLean.OoeJagdG.Wild
 import AustrianLawLean.OoeJSchG.Querschnitt
 import AustrianLawLean.OoeJSchG.QuerschnittAllaussagen
+import AustrianLawLean.OoeKBBG.Betrieb
+import AustrianLawLean.OoeKBBG.Gruppen
+import AustrianLawLean.OoeKBBG.Kindergartenpflicht
 import AustrianLawLean.OoeLBG.Fristen
 import AustrianLawLean.OoePolStG.Strafrahmen
 import AustrianLawLean.OoeSHG.Anspruch

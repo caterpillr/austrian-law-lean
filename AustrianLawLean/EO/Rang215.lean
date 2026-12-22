@@ -1,6 +1,7 @@
 import AustrianLawLean.EO.Wiederversteigerung205
 import AustrianLawLean.EO.Verteilung122
 import AustrianLawLean.EO.Ueberbot195
+import AustrianLawLean.GBG.Nebenrang
 
 /-!
 # Verteilungsmasse und Rangordnung bei der Meistbotsverteilung (§§ 215 bis 218 EO)
@@ -64,6 +65,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 215 (16 T
 * § 217, OGH **RS0003308** (`ECLI:AT:OGH0002:1974:RS0003308`, 3Ob145/74; 3Ob92/80 (3Ob93/80); 1Ob222/13y; 2014-02-27): »Die Hyperocha kann (als bedingte Forderung) bereits nach dem Zuschlag rechtswirksam gepfändet werden.« Einordnung: Betrifft die Pfändung des Rests; nicht modelliert.
 * § 217, OGH **RS0003314** (`ECLI:AT:OGH0002:1980:RS0003314`, 3Ob92/80 (3Ob93/80); 3Ob85/87; 3Ob103/89; 3Ob101/06h; 1Ob222/13y; 2014-02-27): »Der Anspruch des Verpflichteten auf die ihm bei Erfüllung der Versteigerungsbedingungen nach Berichtigung der Ansprüche aller Vorberechtigten zufallende Hyperocha entsteht erst mit der Erteilung des Zuschlages, ist also vor diesem Zeitpunkt nicht existent.« Einordnung: Deckt sich mit Abs 2 (Rest nach allen Ansprüchen, `Verteilung122.rest126`); der Zeitpunkt ist nicht modelliert.
 * § 217, OGH **RS0003317** (`ECLI:AT:OGH0002:1974:RS0003317`, 3Ob145/74; 3Ob34/84; 4Ob502/85; 3Ob143/07m; 3Ob156/13g; 2014-02-19): »Bei Pfändung der dem Verpflichteten zustehender Hyperocha kommt dem Exekutionsgericht als zur Durchführung des Verteilungsverfahrens und als für die Verwahrung des Meistbots zuständigem Verwahrschaftsgericht nach § 310 Geo die Stellung eines Drittschuldners zu.« Einordnung: Nicht modelliert.
+* § 216, OGH **RS0060602** und **RS0003420** (zu §§ 14, 17 GBG, Wortlaut in `GBG.Nebenrang`): Vertragliche Zinsen ohne Pfandrecht nach § 14 GBG haben den Kapitalrang nicht; bei der Höchstbetragshypothek gibt es kein eigenes Zinsenpfandrecht. Gerechnet in `prioritaetNach216` über `GBG.Nebenrang.zinsPfandrechtBegruendet`.
 * § 217, OGH **RS0003456** (`ECLI:AT:OGH0002:1974:RS0003456`, 3Ob100/74 (3Ob101/74); 8Ob49/89; 4Ob163/98v; 3Ob316/02w; 5Ob10/09w; 2009-03-24): »Bei einer Höchstbetragshypothek genießen die nicht länger als 3 Jahre rückständigen Zinsen und die länger als 3 Jahre rückständigen Zinsen den gleichen Rang.« Einordnung: Über den Wortlaut hinaus (siehe Spannungen), gerechnet in `prioritaetNach216` und `zinsenNach217`.
 * § 217, OGH **RS0115423** (`ECLI:AT:OGH0002:2001:RS0115423`, 8Ob271/00m; 2001-06-11): »Dient das bücherliche Pfandrecht der Besicherung eines eigenkapitalersetzenden Darlehens kommen vorrangige Pfandgläubiger nicht gemäß § 217 Abs 1 Z 2 EO zum Zug, weil kein Fall des § 470 ABGB vorliegt.« Einordnung: Sonderfall des Eigenkapitalersatzes; nicht modelliert.
 * § 217, OGH **RS0003584** (`ECLI:AT:OGH0002:1982:RS0003584`, 3Ob79/82; 3Ob63/82; 3Ob54/99h; 1999-10-20): »Exekutionsrechtlich ist die Nebengebührensicherstellung einer zulässige Erweiterung der gesetzlichen Pfandhaftung der Liegenschaft nach § 216 Abs 2 EO« Einordnung: Nebengebührensicherstellung; nicht modelliert (die Nebengebühren sind Eingabe).
@@ -157,6 +159,8 @@ Werkzeug `tools/mutiere.py` mit `-j 1`, Verzeichnis `~/scratch/mut/eo/Rang215`. 
 * `zinsen217` mit verneinter Höchstbetragshypothek und `aufteilung218` mit verneintem Berechtigten, je in der Wortlaut-Sicht: der Wortlaut liest sie nicht.
 
 Nachlauf nach dem Review (Obergrenze über `moeglich215`), nur `--def moeglich215 --def masse215`: 5 Mutanten, 3 gültig, 1 getötet, 2 überlebt, 2 ungültig. Die zwei Überlebenden (`&&` statt `||` in `moeglich215`) sind gleichwertig: die Sichten weichen nur bei den Zinsen ab, wo die Rechtsprechung nie `besteht` oder `offen` gibt. Für `masse215` ohne gültigen Werkzeug-Mutanten drei Handmutanten (alte Obergrenze über `bestandteil215`, Untergrenze über `moeglich215`, Obergrenze nur nach dem Wortlaut): alle getötet.
+
+Nachlauf mit den Zinsen ohne Pfandrecht (`GBG.Nebenrang`), nur `--def prioritaetNach216`: 11 Mutanten, alle gültig und getötet.
 
 Nachlauf mit EO Paket 11 (Anbindung an § 197), nur `--def bestandteilNach215`: 1 Mutant, 1 gültig, 1 getötet; drei Handmutanten des neuen Zweigs (Erhöhung immer Teil der Masse, `offen` als `besteht`, ‚nicht geregelt‘ als `ausgeschlossen`) getötet.
 
@@ -308,24 +312,36 @@ def abgabe216 (st : Stelle216) (faellig zuschlag : KalenderTag) (pfandrecht vorz
 def weg216 (faellig zuschlag : KalenderTag) : Wertung :=
   rueckstand216 5 faellig zuschlag
 
+/-- Welche wiederkehrende Leistung (§ 216 Abs 2 Satz 1). -/
+inductive Leistungsart216 where
+  /-- Zinsen: aus Gesetz oder Vertrag (`GBG.Nebenrang.Zinsgrund`), mit der Angabe, ob der Zinsfuß eingetragen ist. -/
+  | zinsen (grund : GBG.Nebenrang.Zinsgrund) (zinsfussEingetragen : Bool)
+  /-- Renten, Unterhaltsgelder und andere wiederkehrende Zahlungen. -/
+  | andere
+  deriving DecidableEq, Repr
+
 /-- Eine Nebengebühr nach § 216 Abs 2. -/
 inductive Neben216 where
   /-- Prozess- und Exekutionskosten; die Felder sagen, ob sie gerichtlich bestimmt und durch die Geltendmachung eines Anspruchs der Z 2 bis 4 entstanden sind. -/
   | kosten (bestimmt geltendmachung : Bool)
-  /-- Zinsen, Renten, Unterhaltsgelder oder sonstige wiederkehrende Leistung aus Vertrag oder Gesetz, fällig am Tag; das zweite Feld sagt, ob das Kapital durch eine Höchstbetragshypothek gesichert ist. -/
-  | leistung (faellig : KalenderTag) (hoechstbetrag : Bool)
+  /-- Zinsen, Renten, Unterhaltsgelder oder sonstige wiederkehrende Leistung aus Vertrag oder Gesetz, fällig am Tag; das zweite Feld sagt, ob das Kapital durch eine Höchstbetragshypothek gesichert ist, das dritte, ob es Zinsen sind (mit Grund und Eintragung des Zinsfußes). -/
+  | leistung (faellig : KalenderTag) (hoechstbetrag : Bool) (art : Leistungsart216)
   /-- Ein Anspruch aus einem Vertrag für den Fall der vorzeitigen Rückzahlung einer bücherlich sichergestellten Forderung. -/
   | vorzeitig
   deriving DecidableEq, Repr
 
-/-- **§ 216 Abs 2 Satz 1 und 2 (je Sicht):** Genießt die Nebengebühr gleiche Priorität mit dem Kapital oder Bezugsrecht (Zuschlag am Tag)? Gerichtlich bestimmte Kosten der Geltendmachung eines Anspruchs der Z 2 bis 4 und Ansprüche wegen vorzeitiger Rückzahlung: `besteht`. Wiederkehrende Leistungen nach dem **Wortlaut**, wenn sie ‚nicht länger als drei Jahre vor dem Tag der Erteilung des Zuschlages rückständig‘ sind (`rueckstand216`). Nach der **Rechtsprechung** haben bei einer Höchstbetragshypothek auch die älteren Zinsen den gleichen Rang (OGH RS0003456: `besteht` für jede vor dem Zuschlag fällige Leistung). Sonst sagt Abs 2 nichts.
+/-- **§ 216 Abs 2 Satz 1 und 2 (je Sicht):** Genießt die Nebengebühr gleiche Priorität mit dem Kapital oder Bezugsrecht (Zuschlag am Tag)? Gerichtlich bestimmte Kosten der Geltendmachung eines Anspruchs der Z 2 bis 4 und Ansprüche wegen vorzeitiger Rückzahlung: `besteht`. Wiederkehrende Leistungen nach dem **Wortlaut**, wenn sie ‚nicht länger als drei Jahre vor dem Tag der Erteilung des Zuschlages rückständig‘ sind (`rueckstand216`). Nach der **Rechtsprechung** haben bei einer Höchstbetragshypothek auch die älteren Zinsen den gleichen Rang (OGH RS0003456: `besteht` für jede vor dem Zuschlag fällige Leistung). Vertragliche Zinsen ohne eingetragenen Zinsfuß und ohne Höchstbetragshypothek haben kein Pfandrecht (§ 14 Abs 1 GBG, OGH RS0060602) und darum nicht diesen Rang (`GBG.Nebenrang.zinsPfandrechtBegruendet`): `ausgeschlossen`. Sonst sagt Abs 2 nichts.
     * @key p216/abs2/satz1
     * @key p216/abs2/satz2 -/
 def prioritaetNach216 (s : Sicht5b) (zuschlag : KalenderTag) : Neben216 → Ausgang
   | .kosten b g => if b && g then .besteht else .nichtGeregelt
   | .vorzeitig => .besteht
-  | .leistung f h =>
-    if s = .rechtsprechung && h && f.val.toTag < zuschlag.val.toTag then .besteht
+  | .leistung f h art =>
+    let pfand := match art with
+      | .zinsen g e => GBG.Nebenrang.zinsPfandrechtBegruendet g e h
+      | .andere => true
+    if !pfand then .ausgeschlossen
+    else if s = .rechtsprechung && h && f.val.toTag < zuschlag.val.toTag then .besteht
     else folgeWenn (rueckstand216 3 f zuschlag)
 
 /-- **§ 216 Abs 2 Satz 1 und 2 (beide Sichten):** gleich, dann dieser Ausgang; sonst `offen`.
@@ -569,11 +585,11 @@ theorem weg216_grenze :
 
 /-- **§ 216 Abs 2 und § 217 Abs 1 Z 2 (Beispiele):** Zuschlag am 8. 12. 2026. Zinsen fällig am 1. 6. 2022: nach § 216 Abs 2 gleiche Priorität mit dem Kapital. Fällig am 1. 6. 2023 bei Höchstbetragshypothek: nach dem Wortlaut älter als drei Jahre (§ 217 Abs 1 Z 2), nach der Rechtsprechung im Rang des Kapitals (beide zusammen `offen`). Ohne Höchstbetragshypothek, mit Pfandrecht, nicht verjährt: § 217 Abs 1 Z 2; verjährt: nach der Rechtsprechung nicht. Nicht älter und Verjährung offen: § 217 sagt nichts. Fällig am Tag des Zuschlags: auch bei Höchstbetragshypothek keine Nebengebühr des § 216 Abs 2. Kosten der Geltendmachung, gerichtlich bestimmt: gleiche Priorität. Spannungen nach OGH RS0003456 und RS0003297. -/
 theorem prioritaet216_wortlaut_und_rechtsprechung :
-    prioritaet216 (kt 2026 12 8) (.leistung (kt 2024 6 1) false) = .besteht ∧
-    prioritaet216 (kt 2026 12 8) (.leistung (kt 2023 6 1) false) = .nichtGeregelt ∧
-    prioritaetNach216 .wortlaut (kt 2026 12 8) (.leistung (kt 2023 6 1) true) = .nichtGeregelt ∧
-    prioritaetNach216 .rechtsprechung (kt 2026 12 8) (.leistung (kt 2023 6 1) true) = .besteht ∧
-    prioritaet216 (kt 2026 12 8) (.leistung (kt 2023 6 1) true) = .offen ∧
+    prioritaet216 (kt 2026 12 8) (.leistung (kt 2024 6 1) false .andere) = .besteht ∧
+    prioritaet216 (kt 2026 12 8) (.leistung (kt 2023 6 1) false .andere) = .nichtGeregelt ∧
+    prioritaetNach216 .wortlaut (kt 2026 12 8) (.leistung (kt 2023 6 1) true .andere) = .nichtGeregelt ∧
+    prioritaetNach216 .rechtsprechung (kt 2026 12 8) (.leistung (kt 2023 6 1) true .andere) = .besteht ∧
+    prioritaet216 (kt 2026 12 8) (.leistung (kt 2023 6 1) true .andere) = .offen ∧
     zinsen217 (kt 2023 6 1) (kt 2026 12 8) false .ja .nein = .besteht ∧
     zinsen217 (kt 2023 6 1) (kt 2026 12 8) true .ja .nein = .offen ∧
     zinsenNach217 .rechtsprechung (kt 2023 6 1) (kt 2026 12 8) false .ja .ja = .ausgeschlossen ∧
@@ -581,16 +597,28 @@ theorem prioritaet216_wortlaut_und_rechtsprechung :
     zinsen217 (kt 2023 6 1) (kt 2026 12 8) false .ja .offen = .offen ∧
     zinsen217 (kt 2024 6 1) (kt 2026 12 8) false .ja .nein = .nichtGeregelt ∧
     zinsen217 (kt 2024 6 1) (kt 2026 12 8) false .ja .offen = .nichtGeregelt ∧
-    prioritaetNach216 .rechtsprechung (kt 2026 12 8) (.leistung (kt 2026 12 8) true) = .nichtGeregelt ∧
+    prioritaetNach216 .rechtsprechung (kt 2026 12 8) (.leistung (kt 2026 12 8) true .andere) = .nichtGeregelt ∧
     prioritaet216 (kt 2026 12 8) (.kosten true true) = .besteht ∧
     prioritaet216 (kt 2026 12 8) (.kosten false true) = .nichtGeregelt ∧
-    prioritaet216 (kt 2026 12 8) .vorzeitig = .besteht := by
+    prioritaet216 (kt 2026 12 8) .vorzeitig = .besteht ∧
+    prioritaet216 (kt 2026 12 8) (.leistung (kt 2024 6 1) false (.zinsen .vertrag false)) = .ausgeschlossen ∧
+    prioritaet216 (kt 2026 12 8) (.leistung (kt 2024 6 1) false (.zinsen .vertrag true)) = .besteht ∧
+    prioritaet216 (kt 2026 12 8) (.leistung (kt 2024 6 1) false (.zinsen .gesetz false)) = .besteht ∧
+    prioritaet216 (kt 2026 12 8) (.leistung (kt 2024 6 1) true (.zinsen .vertrag false)) = .besteht := by
   decide +kernel
 
 /-- **§ 216 Abs 2 und § 217 Abs 1 Z 2 (für alle Tage und Wertungen, Wortlaut):** Eine wiederkehrende Leistung hat nie sicher zugleich die Priorität des Kapitals und die Stelle des § 217 Abs 1 Z 2. -/
-theorem prioritaet216_nie_217 (f z : KalenderTag) (p v : Wertung) :
-    ¬ (prioritaetNach216 .wortlaut z (.leistung f false) = .besteht ∧ zinsenNach217 .wortlaut f z false p v = .besteht) := by
-  simp only [prioritaetNach216, zinsenNach217, rueckstand216, aelter217]
+theorem prioritaet216_nie_217 (f z : KalenderTag) (p v : Wertung) (a : Leistungsart216) :
+    ¬ (prioritaetNach216 .wortlaut z (.leistung f false a) = .besteht ∧ zinsenNach217 .wortlaut f z false p v = .besteht) := by
+  intro ⟨h216, h217⟩
+  have h : folgeWenn (rueckstand216 3 f z) = .besteht := by
+    cases a with
+    | andere => simpa [prioritaetNach216] using h216
+    | zinsen g e =>
+      cases hp : GBG.Nebenrang.zinsPfandrechtBegruendet g e false <;> simp [prioritaetNach216, hp] at h216
+      exact h216
+  revert h h217
+  simp only [zinsenNach217, rueckstand216, aelter217]
   cases p <;> cases hi : Verwalter79.innerhalb80b 3 f z <;>
     by_cases hz : z.val.toTag ≤ f.val.toTag <;> simp [hz, Wertung.und, Wertung.nicht, folgeWenn]
 
