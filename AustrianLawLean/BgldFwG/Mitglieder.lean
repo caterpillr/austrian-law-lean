@@ -116,9 +116,18 @@ structure Werber where
 /-- § 41 Abs 3 Z 3: Mindestalter 16 (vollendet). -/
 def aktivalterErfuellt (geburt stichtag : Datum) : Bool := Datum.vollendetAmAnfang geburt stichtag 16
 
-/-- § 41 Abs 2 und 3: Darf die Person am `stichtag` in den Aktivstand aufgenommen werden? Minderjährige nur mit Zustimmung; Z 1 bis 5 mit der Kleene-Verknüpfung verbunden; die Nichtvorlage der verlangten Bescheinigung steht einer Verurteilung gleich (Abs 10 Satz 3). -/
+/-- Der letzte Tag des Monats, in dem `d` liegt. -/
+def monatsletzter (d : Datum) : Datum := ⟨d.jahr, d.monat, Datum.tageImMonat d.jahr d.monat⟩
+
+/-- § 41 Abs 5: Übertritt in den Reservestand „mit Ablauf des der Vollendung des 70. Lebensjahres folgenden Monats“. **Lesart:** am letzten Tag des Monats, der auf den Monat des 70. Geburtstags folgt. -/
+def reserveUebertritt (geburt : Datum) : Datum :=
+  let g := Datum.geburtstag geburt 70
+  monatsletzter (Datum.plusMonate ⟨g.jahr, g.monat, 1⟩ 1)
+
+/-- § 41 Abs 2 und 3: Darf die Person am `stichtag` in den Aktivstand aufgenommen werden? Minderjährige nur mit Zustimmung; Z 1 bis 5 mit der Kleene-Verknüpfung verbunden; die Nichtvorlage der verlangten Bescheinigung steht einer Verurteilung gleich (Abs 10 Satz 3).
+    Ein Höchstalter nennt Abs 3 nicht; nach dem Übertrittstag des Abs 5 (`reserveUebertritt`) bleibt eine sonst zulässige Aufnahme `offen`, weil aktive Mitglieder dann in den Reservestand übertreten und das Gesetz zu einer Neuaufnahme schweigt. -/
 def aufnahme (w : Werber) (stichtag : Datum) : Wertung :=
-  Wertung.und (Wertung.ofBool !w.schonMitgliedAnderswo)
+  Wertung.und (if Datum.le stichtag (reserveUebertritt w.geburt) then .ja else .offen) <| Wertung.und (Wertung.ofBool !w.schonMitgliedAnderswo)
     (Wertung.und w.tauglich
       (Wertung.und (Wertung.ofBool (aktivalterErfuellt w.geburt stichtag))
         (Wertung.und (Wertung.ofBool w.wohnsitzStandortOderAngrenzend)
@@ -171,6 +180,13 @@ theorem aktivalter_grenzen :
     aktivalterErfuellt ⟨2010, 6, 15⟩ ⟨2026, 6, 14⟩ = false ∧ aktivalterErfuellt ⟨2010, 6, 15⟩ ⟨2026, 6, 15⟩ = true := by
   decide
 
+/-- Beispiel (beide Seiten des Übertritts in den Reservestand, § 41 Abs 5): Geboren am 15. April 1956 ist eine sonst zulässige Aufnahme am 31. Mai 2026 `ja`, am 1. Juni 2026 `offen`; ohne Wohnsitz bleibt es auch dann `nein`. -/
+theorem aufnahme_nach_reservealter :
+    aufnahme ⟨⟨1956, 4, 15⟩, false, true, [], false, false, .ja⟩ ⟨2026, 5, 31⟩ = Wertung.ja ∧
+    aufnahme ⟨⟨1956, 4, 15⟩, false, true, [], false, false, .ja⟩ ⟨2026, 6, 1⟩ = Wertung.offen ∧
+    aufnahme ⟨⟨1956, 4, 15⟩, false, false, [], false, false, .ja⟩ ⟨2026, 6, 1⟩ = Wertung.nein := by
+  decide
+
 /-- § 24 Abs 1: Der Antrag auf Errichtung braucht mindestens zehn Personen, die die Voraussetzungen des § 41 Abs 3 erfüllen. -/
 def antragsberechtigt (personenMitVoraussetzungen : Nat) : Bool := decide (10 ≤ personenMitVoraussetzungen)
 
@@ -181,14 +197,6 @@ theorem antrag_grenze : antragsberechtigt 9 = false ∧ antragsberechtigt 10 = t
 
 /-- § 41 Abs 4 Satz 2: Spätester Tag des Übertritts aus der Feuerwehrjugend in den Aktivstand: der 1. Jänner des Jahres nach dem 16. Geburtstag. -/
 def jugendUebertrittSpaetestens (geburt : Datum) : Datum := ⟨(Datum.geburtstag geburt 16).jahr + 1, 1, 1⟩
-
-/-- Der letzte Tag des Monats, in dem `d` liegt. -/
-def monatsletzter (d : Datum) : Datum := ⟨d.jahr, d.monat, Datum.tageImMonat d.jahr d.monat⟩
-
-/-- § 41 Abs 5: Übertritt in den Reservestand „mit Ablauf des der Vollendung des 70. Lebensjahres folgenden Monats“. **Lesart:** am letzten Tag des Monats, der auf den Monat des 70. Geburtstags folgt. -/
-def reserveUebertritt (geburt : Datum) : Datum :=
-  let g := Datum.geburtstag geburt 70
-  monatsletzter (Datum.plusMonate ⟨g.jahr, g.monat, 1⟩ 1)
 
 /-- § 41 Abs 8: „Der Austritt eines Feuerwehrmitglieds ist mit Ende jedes Monats möglich.“ **Lesart:** Der Austritt wirkt am letzten Tag des Monats der Erklärung. -/
 def austrittWirksam (erklaerung : Datum) : Datum := monatsletzter erklaerung

@@ -232,8 +232,7 @@ theorem ausschluss_beispiele :
 /-! ## § 8 Abs 2: Funktionsdauer -/
 
 /-- § 8 Abs 2: Kommandantinnen, Kommandanten und deren Stellvertretungen sind „jeweils für fünf Jahre zu bestellen“. **Lesart:** Der letzte
-    Tag der Funktion ist der Tag vor dem fünften Jahrestag der Bestellung (der Tag der Bestellung zählt mit, wie bei Dauerzuständen
-    nach VwGH 95/08/0240, Rechtssatz X02, analog angewendet). -/
+    Tag der Funktion ist der Tag vor dem fünften Jahrestag der Bestellung (der Tag der Bestellung zählt mit). -/
 def funktionLetzterTag (bestellung : Datum) : Datum := Datum.vortag (Datum.plusJahre bestellung 5)
 
 /-- Beispiel: Wer am 1. März 2026 bestellt wird, ist bis 28. Februar 2031 im Amt; wer am 29. Februar 2024 bestellt wird (Schaltjahr),

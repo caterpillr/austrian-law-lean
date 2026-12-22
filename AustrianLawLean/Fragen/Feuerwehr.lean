@@ -29,7 +29,7 @@ theorem frage_wien_zustimmung :
 
 open WrFwG.Mitglieder in
 /-- **Frage:** Ich bin am 10. März 1976 geboren. Kann ich mich am 10. März 2026, meinem 50. Geburtstag, noch bei einer Wiener Freiwilligen Feuerwehr melden?
-    **Antwort:** Offen nach dem Wortlaut; nach der im Modell gewählten Lesart ja („Höchstalter von 50 Jahren“ heißt: das 51. Lebensjahr ist noch nicht vollendet); zu alt wären Sie dann erst am 10. März 2027, dem 51. Geburtstag, nicht mehr. Der Wortlaut des § 5 Abs 4 W-FWG nennt den Tag nicht,
+    **Antwort:** Offen nach dem Wortlaut; nach der im Modell gewählten Lesart ja („Höchstalter von 50 Jahren“ heißt: das 51. Lebensjahr ist noch nicht vollendet); zu alt wären Sie dann erst ab dem 10. März 2027, Ihrem 51. Geburtstag. Der Wortlaut des § 5 Abs 4 W-FWG nennt den Tag nicht,
     nach der engeren Lesart wären Sie am 50. Geburtstag schon zu alt. -/
 theorem frage_wien_hoechstalter :
     aufnahmealterErfuellt ⟨1976, 3, 10⟩ ⟨2026, 3, 10⟩ = true ∧ aufnahmealterErfuellt ⟨1976, 3, 10⟩ ⟨2027, 3, 10⟩ = false := by

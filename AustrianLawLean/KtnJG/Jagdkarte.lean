@@ -73,13 +73,15 @@ Die andere Lesart steht in `keinesfallsNichtVerlaesslichEng`; sie ändert das Er
 
 * § 37 Abs 2 bis 3 (Zuständigkeit, Ausstellungsarten, Ausländer nach § 18 Abs 2), § 37 Abs 6 (Jagdprüfung im Einzelnen, nur
   als Tatsache `eignungUndKenntnisse`), § 38 Abs 2 (eidesstattliche Erklärung) und Abs 3 (Zuständigkeit).
+* § 37 Abs 7 (gleichgestellte Ausbildungen und Prüfungen): Der Aufrufer stellt fest, ob einer der Fälle vorliegt, und gibt ihn in `eignungUndKenntnisse`
+  ein. § 37 Abs 5a (Nachweis auch für den Staat des Hauptwohnsitzes), Abs 8 (Beizjagd), Abs 9 und 10 (Zulassung zur Prüfung, Verordnung).
 * § 38a (Gültigkeit der Karte nur mit Beitragsnachweis), § 38b und § 40a (Beiträge und deren Höhe), § 39 (Entziehung).
 * § 38 Abs 1 lit a (allgemeiner Verweis auf die Voraussetzungen des § 37 Abs 1), weil er in `verlaesslich` und den
   Tatsachen steckt.
 * Die Beschränkung des § 37 Abs 4 lit a auf Verbrechen gegen Leib, Leben oder fremdes Vermögen sowie Suchtmittel- und
   Wilderer-Delikte ist im Feld `litA` als Tatsache eingegeben, nicht geprüft. Der Verweis auf § 37 Abs 4 lit b gilt für
   Verwaltungsübertretungen, nicht nur für gerichtliche Verurteilungen (das Feld `litBSchwer` ist eine Bestrafung).
-* Übergangsrecht (Anlage 1): Vor dem Inkrafttreten ausgestellte Jagdkarten gelten bis zu ihrem Ablauf weiter; das Modell beurteilt nur neue Anträge.
+* Übergangsrecht (Anlage 1): Vor dem Inkrafttreten des Kärntner Jagdgesetzes 1978 ausgestellte Jagdkarten gelten bis zu ihrem Ablauf weiter, und nach § 37 K-JG in einer früheren Fassung ausgestellte gelten als Jagdkarten der neuen Fassung; das Modell beurteilt nur neue Anträge.
   Das Absehen von der Jagdprüfung (Art. I zu § 101 Abs 3) ist nur als Tatsache `pruefungAbzusehen` eingegeben; seine Voraussetzungen und der
   Zehnjahreszeitraum werden nicht geprüft.
 * § 36 Abs 3: Die Karte Minderjähriger berechtigt nur zum Jagen in Begleitung und nicht zur Teilnahme an Treib- und Riegeljagden. Beim Gast setzt
@@ -103,10 +105,11 @@ structure Bewerber where
   lebensjahre : Nat
   /-- Zustimmung des gesetzlichen Vertreters liegt vor, wenn er 16 oder 17 Jahre alt ist (§ 38 Abs 1 lit c). -/
   zustimmungGesetzlicherVertreter : Bool
-  /-- Jagdliche Eignung und Kenntnisse des Kärntner Jagd- und Naturschutzrechts durch die Jagdprüfung (§ 37 Abs 1 und 6). -/
+  /-- Jagdliche Eignung und Kenntnisse des Kärntner Jagd- und Naturschutzrechts nachgewiesen: durch die Jagdprüfung (§ 37 Abs 1 und 6)
+      oder eine gleichgestellte Ausbildung oder Prüfung (§ 37 Abs 7). -/
   eignungUndKenntnisse : Bool
-  /-- Von der Jagdprüfung ist abzusehen (Übergangsrecht Art. I zu § 101 Abs 3: in den zehn Jahren, gerechnet vom Inkrafttreten
-      des K-JG, eine in Kärnten gültige Jahresjagdkarte nach § 35 Abs 1 lit c zweiter Satz Jagdgesetz 1961 besessen). Das
+  /-- Von der Jagdprüfung ist abzusehen (Übergangsrecht Art. I zu § 101 Abs 3: in den letzten zehn Jahren vor dem
+      Inkrafttreten des Kärntner Jagdgesetzes 1978 eine in Kärnten gültige Jahresjagdkarte nach § 35 Abs 1 lit c zweiter Satz Jagdgesetz 1961 besessen). Das
       Merkmal stellt der Aufrufer fest. -/
   pruefungAbzusehen : Bool
   /-- Grundkenntnisse der Ersten Hilfe (§ 37 Abs 1). -/
@@ -205,7 +208,7 @@ theorem offene_verlaesslichkeit_offen :
   decide
 
 /-- Übergangsrecht Art. I zu § 101 Abs 3: Ist von der Jagdprüfung abzusehen, scheitert die Karte nicht an ihr; ohne diesen
-    Fall und ohne Prüfung ist sie zu verweigern. -/
+    Fall und ohne Nachweis der Eignung (Prüfung oder § 37 Abs 7) ist sie zu verweigern. -/
 theorem pruefung_abzusehen :
     jagdkarte { beispielBewerber 50 false ja with eignungUndKenntnisse := false, pruefungAbzusehen := true } = ja ∧
     jagdkarte { beispielBewerber 50 false ja with eignungUndKenntnisse := false } = nein := by
