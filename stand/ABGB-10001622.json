@@ -62,6 +62,7 @@
         "AustrianLawLean/EheG/Ehefaehigkeit.lean",
         "AustrianLawLean/Faelle/Lehrling.lean",
         "AustrianLawLean/GSchG/Berufung.lean",
+        "AustrianLawLean/IntG/Vereinbarung.lean",
         "AustrianLawLean/NOeFischG/Fischerkarte.lean",
         "AustrianLawLean/WrJSchG/Begriffe.lean"
       ]

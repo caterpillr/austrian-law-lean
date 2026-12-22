@@ -1,0 +1,116 @@
+{
+  "gesetzesnummer": "20004626",
+  "indizes": [
+    "72/02 Studienrecht allgemein"
+  ],
+  "normen": [
+    {
+      "kurz": "HG",
+      "gesetzesnummer": "20004626",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40232442",
+      "hash": "sha256:63ec50a4240a4b90cd82a73ea1ef0e5c2cb11cf8083dc486620886aabf193285",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/HG/Erloeschen.lean"
+      ]
+    },
+    {
+      "kurz": "HG",
+      "gesetzesnummer": "20004626",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40232429",
+      "hash": "sha256:f34a248cc8477f127dfe43cc75de8b67d5bbf7375cfc92d9ae54b88fdac27d8d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/HG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "HG",
+      "gesetzesnummer": "20004626",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40261651",
+      "hash": "sha256:6e521514c23c107790a2e2c7f72e5ef8391f1902a96b7329781afbeb81c05458",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/HG/Zulassung.lean",
+        "AustrianLawLean/HG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "HG",
+      "gesetzesnummer": "20004626",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR40270677",
+      "hash": "sha256:aa9416a9ab286b6321add2dceb76786c399931cc6144b22bdf9d8cc1adabb0b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/HG/Fristen.lean",
+        "AustrianLawLean/HG/Erloeschen.lean"
+      ]
+    },
+    {
+      "kurz": "HG",
+      "gesetzesnummer": "20004626",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "NOR40282029",
+      "hash": "sha256:d5248cbb893fcb3676832b3b75b56ba6cbe17781721e854379dc6afe8fb31b37",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/HG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "HG",
+      "gesetzesnummer": "20004626",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR40282030",
+      "hash": "sha256:da989010026d1711ba4a17dda83b4a36f6a461c70bc4b13949182261cec97c6f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/HG/Erloeschen.lean",
+        "AustrianLawLean/HG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "HG",
+      "gesetzesnummer": "20004626",
+      "art": "§",
+      "nummer": "63a",
+      "dokumentnummer": "NOR40261656",
+      "hash": "sha256:f4f61890e4a7f0118658d7537fd6643c3dab1db33772b5064593b4082e992065",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/HG/Fristen.lean",
+        "AustrianLawLean/HG/Erloeschen.lean"
+      ]
+    },
+    {
+      "kurz": "HG",
+      "gesetzesnummer": "20004626",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40237271",
+      "hash": "sha256:4a3defe4b779db304ede401ad007f5ff03c79e2d369429fcb1315cfc0aac6e6a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/HG/Erloeschen.lean"
+      ]
+    }
+  ]
+}

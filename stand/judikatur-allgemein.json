@@ -1463,6 +1463,14 @@
         "AustrianLawLean/AGesVG/Vollziehung.lean"
       ],
       "notiz": "RIS-Kürzel Anti-GesichtsverhüllungsG (AGesVG, Gesetzesnummer 20009892); am 21. 12. 2026 abgefragt (Rechtssätze, `tools/rechtsprechung.py norm`); unter dem Kürzel AGesVG findet das RIS nichts"
+    },
+    {
+      "gesichtet": [],
+      "norm": "FischereiG Stmk 2000 §9",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StmkFischG/Fischerkarte.lean"
+      ]
     }
   ]
 }
