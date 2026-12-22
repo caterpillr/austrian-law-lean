@@ -1855,7 +1855,11 @@ import AustrianLawLean.HeimAufG.Gericht
 import AustrianLawLean.Heimrecht.Rueckfrist
 import AustrianLawLean.HeizKG.Abrechnung
 import AustrianLawLean.HeizKG.Aufteilung
+import AustrianLawLean.HeizKG.Ausstattung
+import AustrianLawLean.HeizKG.Begriffe
+import AustrianLawLean.HeizKG.Erfassung
 import AustrianLawLean.HeizKG.Verhaeltnis
+import AustrianLawLean.HeizKG.WechselGrundbuch
 import AustrianLawLean.HGG.Bezuege
 import AustrianLawLean.HGG.Familienunterhalt
 import AustrianLawLean.HOG.Anspruch
