@@ -36,14 +36,20 @@ theorem frage_ohne_hinweis : ablehnung true .ja .nein false = .hinweisFehlt := b
 **Antwort:** Nein. Die vier Wochen enden am Dienstag, dem 29. Dezember 2026 (§ 8 HOG). -/
 theorem frage_anzeige : anzeigeRechtzeitig ⟨2026, 12, 1⟩ ⟨2026, 12, 30⟩ = .nein := by decide +kernel
 
-/-- **Frage:** Eine Person hat eine Leistung zu Unrecht bezogen, ohne bewusst falsche Angaben, und musste das auch nicht
-erkennen. Muss sie nach § 9 HOG ersetzen?
+/-- **Frage:** Eine Person hat eine Leistung zu Unrecht bezogen. Weder sie noch ein Vertreter hat bewusst Falsches
+angegeben oder Wesentliches verschwiegen, und weder sie noch ein Vertreter musste den Fehler erkennen. Muss sie nach
+§ 9 HOG ersetzen?
 **Antwort:** Nein, nicht nach § 9 Satz 1; weitere Regeln des Entscheidungsträgers zum Ersatz bildet das Modell nicht ab. -/
 theorem frage_gutglaeubig : ersatz true false .nein = some .nein := ersatz_nur_erkennen .nein
 
 /-- **Frage:** Ein Antrag wurde wegen eines Rechtsirrtums zu Unrecht abgelehnt. Muss nach § 7 Abs 3 HOG rückwirkend der
 gesetzliche Zustand hergestellt werden?
 **Antwort:** Offen. § 7 Abs 3 nennt nur den Irrtum über den Sachverhalt und das offenkundige Versehen. -/
-theorem frage_rechtsirrtum : herstellen .nein .nein = .offen := by decide
+theorem frage_rechtsirrtum : herstellen .nein .nein ⟨2020, 3, 1⟩ = .offen := rfl
+
+/-- **Frage:** Wie hoch war die Heimopferrente im Jahr 2022?
+**Antwort:** Im Modell 347,40 € im Monat (vor einer Anrechnung nach § 2 Abs 1): 300 €, jährlich mit den Faktoren der
+§§ 19a und 19c bis 19f angepasst und jeweils gerundet. -/
+theorem frage_betrag_2022 : betragCent 2022 = some 34740 := betraege_2018_bis_2022.2.2.2.2.2.1
 
 end AustrianLawLean.Fragen.HeimopferVerfahren
