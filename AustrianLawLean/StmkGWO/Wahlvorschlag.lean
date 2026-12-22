@@ -3,8 +3,8 @@ import AustrianLawLean.Grundlagen.Datum
 /-!
 # Steiermärkische Gemeindewahlordnung 2009: Gemeindewahlvorschlag, Frist und Unterstützung (§ 42 GWO Stmk)
 
-Fassung: RIS, Fassung vom 15. Dezember 2026 (abgefragt über die Programmierschnittstelle), CC BY 4.0. Gemeindewahlordnung 2009 –
-GWO Stmk (Gesetzesnummer `20000769`). Dokumentnummer (NOR) von § 42: `LST40031843`.
+Fassung: RIS, Fassung vom 18. Dezember 2026, CC BY 4.0. Gemeindewahlordnung 2009 –
+GWO Stmk (Gesetzesnummer `20000769`). Dokumentnummer (NOR) von § 42: `LST40031843`; § 95 aus der Gesamtfassung (Dokumentnummer nicht abgerufen).
 
 Zitate:
 * **§ 42 Abs 1 GWO Stmk (Satz 1):** „Eine wahlwerbende Partei hat ihren Wahlvorschlag spätestens am 37. Tag vor dem Wahltag bis 13
@@ -14,19 +14,27 @@ Zitate:
   Einwohnerinnen/Einwohnern von mindestens 15 und in Gemeinden mit über 5.000 Einwohnerinnen/Einwohnern von mindestens 20 Personen,
   die am Stichtag in der Gemeinde als wahlberechtigt in der Wählerevidenz eingetragen waren, unterstützt sein.“
 
+* **§ 95 Abs 1 GWO Stmk (in eigenen Worten, nicht wörtlich):** Sonntage, Feiertage, Samstage und der Karfreitag hemmen Beginn und
+  Lauf keiner Frist; endet eine Frist an einem Samstag, Sonntag oder Feiertag, so haben die Wahlbehörden dafür zu sorgen, dass die
+  befristete Handlung sie auch an diesem Tag erreicht. Das Ende wird nicht verlegt.
+
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 15. Dezember 2026 im RIS, Höchstgericht VwGH, mit den Normen „Gemeindewahlordnung“ und „Gemeinderatswahl“: keine Treffer. Zu § 42 ist daher keine Entscheidung gefunden; die Modelle dieser Datei sind der Gesetzeswortlaut.
+Am 15. Dezember 2026 im RIS beim VwGH mit den Normbezeichnungen „Gemeindewahlordnung“ und „Gemeinderatswahl“ abgefragt: keine
+Treffer. Das RIS führt Landesgesetze in Rechtssätzen unter Kurzbezeichnungen; mit diesen und beim VfGH wurde **nicht** gesucht.
+Die Modelle dieser Datei beruhen daher nur auf dem Gesetzeswortlaut und den genannten Lesarten.
 
 ## Befunde
 
+* **Die Frist rückt nicht (`frist_karfreitag`):** § 95 Abs 1 verlegt das Ende nicht; für die Wahl am 2. Mai 2027 bleibt der
+  Karfreitag, 26. März, der letzte Tag.
 * **Die Frist endet 37 Tage vor dem Wahltag (`frist_grenze`, `einbringung_grenzen`):** Für die Wahl am 14. März 2027 ist der letzte
   Tag der 5. Februar 2027; der Fristtag selbst hat wie im Burgenland eine offene Uhrzeit (13 Uhr).
 * **Die Unterstützung ist eine Stufenregel nach Einwohnern (`unterstuetzung_grenzen`):** 5, 10, 15 oder 20 Personen; die Stufen
   wechseln bei 1 000, 3 000 und 5 000 Einwohnern, jeweils mit dem kleineren Wert bis zur Grenze.
-* **Stufen steigen nie (`unterstuetzung_monoton`):** Mehr Einwohner verlangen nie weniger Unterstützende.
+* **Die Stufen sinken nie (`unterstuetzung_monoton`):** Mehr Einwohner verlangen nie weniger Unterstützende.
 
 ## Annahmen (Lesarten)
 
@@ -39,10 +47,13 @@ Abgefragt am 15. Dezember 2026 im RIS, Höchstgericht VwGH, mit den Normen „Ge
 Die Pflicht zur Verbesserung bei offensichtlichen Mängeln (§ 42 Abs 1 Sätze 2 bis 4), die Form der Unterstützungserklärungen
 (Muster Anlage 3, eigenhändige Unterschrift), der Inhalt des Wahlvorschlags (§ 42 Abs 3), die zustellungsbevollmächtigte Person
 (§ 44), die Überprüfung durch die Gemeindewahlbehörde (§ 45), Ergänzungsvorschläge (§ 46), die Ausnahme der Landeshauptstadt Graz
-(§ 1 und § 4) und die Wahl mit Wahlvorschlägen nach § 94 (nicht angewendet).
+(§ 1), die nach § 42 Abs 1 nicht anzuwendende Regel über schriftliche Anbringen (§ 94), der Fall ohne gültigen Wahlvorschlag
+(§ 42 Abs 6) und § 95 Abs 2 (Postenlauf). Das Modell bildet die Fassung vom 18. Dezember 2026 ab.
 
 Keine Rechtsauskunft. Siehe README.
 -/
+
+-- Modultabelle: §§ 42, 95 GWO Stmk (Frist 37 Tage, Unterstützungserklärungen) | `unterstuetzung_monoton`, `unterstuetzung_grenzen`, `frist_karfreitag`
 
 namespace AustrianLawLean.StmkGWO.Wahlvorschlag
 
@@ -100,6 +111,12 @@ theorem einbringung_grenzen :
     einbringung ⟨2027, 3, 14⟩ ⟨2027, 2, 4⟩ = .rechtzeitig ∧
     einbringung ⟨2027, 3, 14⟩ ⟨2027, 2, 5⟩ = .amFristtagUhrzeitOffen ∧
     einbringung ⟨2027, 3, 14⟩ ⟨2027, 2, 6⟩ = .verspaetet := by
+  decide +kernel
+
+/-- **Satz (Kein Verschieben, § 95 Abs 1):** Für die Wahl am 2. Mai 2027 ist der Karfreitag (26. März) der letzte Tag, und am
+    Dienstag nach Ostern ist es zu spät. -/
+theorem frist_karfreitag :
+    fristEnde ⟨2027, 5, 2⟩ = ⟨2027, 3, 26⟩ ∧ einbringung ⟨2027, 5, 2⟩ ⟨2027, 3, 30⟩ = .verspaetet := by
   decide +kernel
 
 /-! ## Beispiele (Nicht-Leerheit) -/

@@ -3,9 +3,10 @@ import AustrianLawLean.Grundlagen.Datum
 /-!
 # Salzburger Gemeindewahlordnung 1998: Einbringung der Wahlvorschläge und Unterschriften (§ 37 SGWO)
 
-Fassung: RIS, Fassung vom 15. Dezember 2026 (abgefragt über die Programmierschnittstelle), CC BY 4.0. Salzburger
+Fassung: RIS, Fassung vom 18. Dezember 2026, CC BY 4.0. Salzburger
 Gemeindewahlordnung 1998 – GWO 1998, LGBl. Nr. 117/1998, zuletzt geändert durch LGBl. Nr. 70/2024 (Gesetzesnummer `10001108`).
-Dokumentnummer (NOR) von § 37: `LSB40027476`.
+Dokumentnummer (NOR) von § 37: `LSB40027476`; § 88 aus der Gesamtfassung (Dokumentnummer nicht
+abgerufen).
 
 Zitate:
 * **§ 37 Abs 1 SGWO (Satz 1):** „Vereinigungen von Wahlberechtigten, die sich an der Wahlwerbung beteiligen (Wählergruppen), haben
@@ -16,40 +17,46 @@ Zitate:
   Gemeinde, die 1% der Einwohnerzahl der Gemeinde nach der dem Stichtag letztvorangegangenen Volkszählung entspricht. Zumindest
   müssen aber zehn Wahlberechtigte in der Gemeinde den Wahlvorschlag unterzeichnet haben.“
 
+* **§ 88 Abs 1 SGWO (in eigenen Worten, nicht wörtlich):** Samstage, Sonntage, andere öffentliche Ruhetage und der Karfreitag
+  hemmen Beginn und Lauf keiner Frist; endet eine Frist an einem solchen Tag, so haben die Wahlbehörden dafür zu sorgen, dass die
+  befristete Handlung sie auch an diesem Tag erreicht. Das Ende wird nicht verlegt.
+
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 15. Dezember 2026 im RIS, Höchstgericht VwGH, mit den Normen „Gemeindewahlordnung“ und „Gemeinderatswahl“: keine Treffer. Zu § 37 ist daher keine Entscheidung gefunden; die Modelle dieser Datei sind der Gesetzeswortlaut.
+Am 15. Dezember 2026 im RIS beim VwGH mit den Normbezeichnungen „Gemeindewahlordnung“ und „Gemeinderatswahl“ abgefragt: keine
+Treffer. Das RIS führt Landesgesetze in Rechtssätzen unter Kurzbezeichnungen; mit diesen und beim VfGH wurde **nicht** gesucht.
+Die Modelle dieser Datei beruhen daher nur auf dem Gesetzeswortlaut und den genannten Lesarten.
 
 ## Befunde
 
-* **Die Frist endet 55 Tage vor dem Wahltag (`frist_grenze`, `einbringung_grenzen`):** Am 17. Januar 2027 eingebracht ist der
-  Wahlvorschlag für die Wahl am 14. März 2027 rechtzeitig, am 19. Januar verspätet; am 18. Januar hängt es von der Uhrzeit (13 Uhr) ab, die nicht modelliert ist. Der Fristtag selbst ist offen: die Uhrzeit (13:00 Uhr) ist im Modell nicht erfasst, daher gibt es einen
-  eigenen Ausgang `amFristtagUhrzeitOffen`.
-* **Die Unterschriften steigen mit der Einwohnerzahl, aber nie unter zehn (`erforderlich_monoton`, `erforderlich_grenzen`):** Bei
-  1 % von 1 000 Einwohnern sind zehn Unterschriften nötig, bei 1 001 Einwohnern elf (Aufrundung, Annahme (3)).
-* **Ein Mitglied der Gemeindevertretung genügt allein (`unterzeichnet_mitglied`):** Lit a verlangt keine Zahl; lit b zählt nur
-  Unterschriften, die nach der Wahlausschreibung geleistet wurden (Tatsache, die der Aufrufer angibt).
+* **Die Frist endet 55 Tage vor dem Wahltag und rückt nicht (`frist_ostermontag`):** § 88 Abs 1 verlegt das Ende nicht, die
+  Behörden müssen den Empfang sicherstellen. Für die Wahl am 23. Mai 2027 bleibt der Ostermontag, 29. März, der letzte Tag. Die
+  Uhrzeit (13 Uhr) ist nicht erfasst.
+* **Unterschriften (`erforderlich_gdw`, `aufgerundet_oder_abgerundet`):** Die verlangte Zahl ist die kleinste, die mindestens zehn
+  und mindestens 1 % der Einwohnerzahl ist. Abrunden ergäbe genau dann eine andere Zahl, wenn die Gemeinde mehr als 1 000
+  Einwohner hat und die Zahl nicht durch 100 teilbar ist.
+* **Ein Mitglied der Gemeindevertretung genügt nach der hier gewählten Lesart allein (`mitglied_lesarten`).**
 
 ## Annahmen (Lesarten)
 
-(1) „vom Stichtag“ ist einschließlich des Stichtags gemeint; davor ist die Einbringung ausgeschlossen (`vorStichtag`). (2) Der
-55. Tag vor dem Wahltag ist der Fristtag; das Modell zählt Tage als Kalendertage (`Datum.toTag`, `Datum.ofTag`). (3) „1% der
-Einwohnerzahl … entspricht“ (lit b): Die Zahl der Unterschriften ist die kleinste ganze Zahl, die mindestens 1 % entspricht,
-also aufgerundet (`(E + 99) / 100`); die Regel „zumindest zehn“ gilt als Untergrenze. Der Wortlaut sagt nicht ausdrücklich, ob
-abgerundet oder aufgerundet wird; die Aufrundung ist die Lesart, die „wenigstens“ wörtlich nimmt. (4) Die Einwohnerzahl
-(nach der letztvorangegangenen Volkszählung) ist eine Tatsache, die der Aufrufer angibt.
+(1) „vom Stichtag“ schließt den Stichtag ein. (2) Der 55. Tag zählt in Kalendertagen. (3) „wenigstens … 1% … entspricht“: aufgerundet.
+(4) „Zumindest müssen aber zehn Wahlberechtigte“ gehört zu lit b (der Satz steht dort); es gilt nicht für die Unterschrift eines
+Mitglieds nach lit a. Die Gegenlesart (zehn auch dann) steht als `unterzeichnetGegenlesart`. (5) Die Einwohnerzahl ist eine
+Tatsache.
 
 ## Nicht modelliert
 
-Die Uhrzeit 13:00 Uhr (Ausgang `amFristtagUhrzeitOffen`), die Form der Wahlvorschläge und die Bezeichnung der Wählergruppe
-(§§ 37 bis 40 und die Anlagen), die Prüfung der Unterschriften (Wählerverzeichnis) und das Verfahren nach dem Ablauf der Frist,
-die Wahlbewerbung des Bürgermeisters (§ 37 Abs 1 Satz 4: nur mit einem Wahlvorschlag für die Gemeindevertretung), die
-Wahlvorschläge für die Gemeinde Salzburg (§ 1: ausgenommen) und die Unterscheidung der Parteibezeichnungen (§ 38).
+Die Uhrzeit 13 Uhr, Inhalt und Zustimmungserklärungen (§ 37 Abs 3 bis 5), die Nachfrist für Mitglieder der Gemeindevertretung,
+wenn kein gültiger Vorschlag eingebracht wurde (§ 37 Abs 6 und 7), die Bedingung für den Bürgermeister-Vorschlag (§ 37 Abs 1
+Satz 4), die Parteibezeichnungen (§ 38), § 88 Abs 2 (Postlauf). § 1: nicht für die Landeshauptstadt Salzburg. Das Modell bildet
+die Fassung vom 18. Dezember 2026 ab.
 
 Keine Rechtsauskunft. Siehe README.
 -/
+
+-- Modultabelle: §§ 37, 88 SGWO (Einbringung 55 Tage vor der Wahl, Unterschriften) | `erforderlich_gdw`, `aufgerundet_oder_abgerundet`, `frist_ostermontag`
 
 namespace AustrianLawLean.SbgGWO.Wahlvorschlag
 
@@ -87,6 +94,14 @@ def unterschriftenErforderlich (einwohner : Nat) : Nat :=
 def unterzeichnet (mitgliedUnterschrieben : Bool) (unterschriftenNachAusschreibung einwohner : Nat) : Bool :=
   mitgliedUnterschrieben || decide (unterschriftenErforderlich einwohner ≤ unterschriftenNachAusschreibung)
 
+/-- Gegenlesart zu Lesart 4: zehn Unterschriften sind auch neben einem Mitglied nötig. -/
+def unterzeichnetGegenlesart (mitgliedUnterschrieben : Bool) (unterschriften einwohner : Nat) : Bool :=
+  (mitgliedUnterschrieben && decide (10 ≤ unterschriften)) || decide (unterschriftenErforderlich einwohner ≤ unterschriften)
+
+/-- Gegenlesart zu Lesart 3: 1 % abgerundet, mindestens zehn. -/
+def unterschriftenAbgerundet (einwohner : Nat) : Nat :=
+  max 10 (einwohner / 100)
+
 /-! ## Sätze -/
 
 /-- **Satz (Unterschriften, § 37 Abs 2 lit b):** Mehr Einwohner verlangen nie weniger Unterschriften. -/
@@ -102,11 +117,31 @@ theorem erforderlich_grenzen :
     unterschriftenErforderlich 1101 = 12 := by
   decide
 
+/-- **Satz (Aufrundung, § 37 Abs 2 lit b):** Für jede Einwohnerzahl genügen `n` Unterschriften genau dann, wenn `n` mindestens
+    zehn ist und hundertmal `n` die Einwohnerzahl erreicht. -/
+theorem erforderlich_gdw (einwohner n : Nat) :
+    unterschriftenErforderlich einwohner ≤ n ↔ 10 ≤ n ∧ einwohner ≤ 100 * n := by
+  unfold unterschriftenErforderlich
+  omega
+
+/-- **Satz (Wo die Rundung zählt):** Auf- und Abrunden unterscheiden sich genau über 1 000 Einwohnern, wenn die Zahl nicht durch
+    100 teilbar ist. -/
+theorem aufgerundet_oder_abgerundet (einwohner : Nat) :
+    unterschriftenAbgerundet einwohner < unterschriftenErforderlich einwohner ↔ 1000 < einwohner ∧ einwohner % 100 ≠ 0 := by
+  unfold unterschriftenAbgerundet unterschriftenErforderlich
+  omega
+
+/-- **Satz (Die beiden Lesarten zum Mitglied):** Ohne weitere Unterschrift gehen sie auseinander. -/
+theorem mitglied_lesarten (einwohner : Nat) :
+    unterzeichnet true 0 einwohner = true ∧ unterzeichnetGegenlesart true 0 einwohner = false := by
+  have h : ¬ unterschriftenErforderlich einwohner ≤ 0 := by rw [erforderlich_gdw]; omega
+  simp [unterzeichnet, unterzeichnetGegenlesart, h]
+
 /-- **Satz (Frist, § 37 Abs 1 Satz 1):** Für die Wahl am 14. März 2027 endet die Frist am 18. Januar 2027 (55 Kalendertage vorher). -/
 theorem frist_grenze : fristEnde ⟨2027, 3, 14⟩ = ⟨2027, 1, 18⟩ := by
   decide +kernel
 
-/-- **Satz (Einbringung an den Grenzen, § 37 Abs 1 Satz 1):** Der letzte Tag, der noch rechtzeitig ist, ist der Tag vor dem
+/-- **Satz (Einbringung an den Grenzen, § 37 Abs 1 Satz 1):** Sicher rechtzeitig ist zuletzt der Tag vor dem
     Fristtag; am Fristtag selbst ist die Uhrzeit offen; danach ist es verspätet; vor dem Stichtag ist es unzulässig. -/
 theorem einbringung_grenzen :
     einbringung ⟨2027, 1, 1⟩ ⟨2027, 3, 14⟩ ⟨2026, 12, 31⟩ = .vorStichtag ∧
@@ -116,14 +151,19 @@ theorem einbringung_grenzen :
     einbringung ⟨2027, 1, 1⟩ ⟨2027, 3, 14⟩ ⟨2027, 1, 19⟩ = .verspaetet := by
   decide +kernel
 
-/-- **Satz (Mitglied genügt, § 37 Abs 2 lit a):** Ein Mitglied der Gemeindevertretung macht die Zahl der Unterschriften
-    entbehrlich, auch bei null Wahlberechtigten. -/
-theorem unterzeichnet_mitglied (einwohner : Nat) : unterzeichnet true 0 einwohner = true := by
-  unfold unterzeichnet
-  simp
+/-- **Satz (Kein Verschieben, § 88 Abs 1):** Für die Wahl am 23. Mai 2027 ist der Ostermontag (29. März) der letzte Tag, und am
+    Dienstag danach ist es zu spät. -/
+theorem frist_ostermontag :
+    fristEnde ⟨2027, 5, 23⟩ = ⟨2027, 3, 29⟩ ∧
+    einbringung ⟨2027, 3, 1⟩ ⟨2027, 5, 23⟩ ⟨2027, 3, 30⟩ = .verspaetet := by
+  decide +kernel
 
 /-! ## Beispiele (Nicht-Leerheit) -/
 
+example : unterschriftenErforderlich 1001 ≤ 11 := (erforderlich_gdw 1001 11).mpr ⟨by omega, by omega⟩
+example : unterschriftenAbgerundet 1001 < unterschriftenErforderlich 1001 :=
+  (aufgerundet_oder_abgerundet 1001).mpr ⟨by omega, by omega⟩
+example : unterzeichnetGegenlesart true 0 500 = false := (mitglied_lesarten 500).2
 example : unterzeichnet false 9 1000 = false := by decide
 example : unterzeichnet false 10 1000 = true := by decide
 example : unterzeichnet false 10 1001 = false := by decide
