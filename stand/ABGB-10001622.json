@@ -218,7 +218,9 @@
         "AustrianLawLean/StmkLBG/Fristen.lean",
         "AustrianLawLean/VerG/Mitgliedschaft.lean",
         "AustrianLawLean/ZivMediatG/Eintragung.lean",
-        "AustrianLawLean/ZivMediatG/Pflichten.lean"
+        "AustrianLawLean/ZivMediatG/Pflichten.lean",
+        "AustrianLawLean/OoeLBG/Fristen.lean",
+        "AustrianLawLean/BgldLBG/Fristen.lean"
       ],
       "notiz": "Abs 1 zitiert"
     },
@@ -235,6 +237,7 @@
         "AustrianLawLean/ABGB/Verjaehrung.lean",
         "AustrianLawLean/ABGB/VerjaehrungHemmung.lean",
         "AustrianLawLean/AStG/Verfahren.lean",
+        "AustrianLawLean/BauRG/Bestellung.lean",
         "AustrianLawLean/EAVG/Vorlage.lean",
         "AustrianLawLean/EO/Fristart78.lean",
         "AustrianLawLean/Faelle/BewerbungBetriebBeendigung.lean",
@@ -248,7 +251,10 @@
         "AustrianLawLean/MedienG/Gegendarstellung.lean",
         "AustrianLawLean/UmgrStG/Gesellschaftsrecht.lean",
         "AustrianLawLean/VerG/Mitgliedschaft.lean",
-        "AustrianLawLean/ZustG/Uebersendung.lean"
+        "AustrianLawLean/ZustG/Uebersendung.lean",
+        "AustrianLawLean/StmkLBG/Fristen.lean",
+        "AustrianLawLean/OoeLBG/Fristen.lean",
+        "AustrianLawLean/BgldLBG/Fristen.lean"
       ]
     },
     {

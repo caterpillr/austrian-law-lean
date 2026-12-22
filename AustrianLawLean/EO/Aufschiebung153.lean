@@ -113,7 +113,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text, unter der geltenden Nummer: §
 * **Antrag vor der Verständigung (§ 156 Abs 1):** Die Frist läuft ‚nach Verständigung‘; ein früherer Antrag ist nach dem Text nicht ausgeschlossen (`frist156` gibt ‚nicht geregelt‘).
 * **Wer beantragt (§ 153 Satz 2):** ‚nur auf Antrag‘ nennt den Antragsteller nicht; `aufschiebung153` liest nur, ob ein Antrag vorliegt.
 * **Nach der Klärung (§ 154):** ‚bis zur rechtskräftigen Klärung dieser Frage‘; was danach gilt, sagt § 154 nicht (`aufschiebung154` gibt ‚nicht geregelt‘).
-* **Ende des Jahres (§ 158 Abs 2):** Ob sich das Ende an einem Samstag, Sonntag oder Feiertag verschiebt, sagt der Text nicht: Rahmen zwischen keiner Verschiebung und § 126 Abs 2 ZPO (`jahresEnde158`, `fortsetzung158_feiertag`).
+* **Ende des Jahres (§ 158 Abs 2):** Ob sich das Ende an einem Samstag, Sonntag oder Feiertag verschiebt, sagt der Text nicht. Das Jahr ist wie die drei Monate des § 45a Abs 1 Satz 2 eine Wartezeit; das Modell rechnet einen bloßen Zeitablauf ohne Verschiebung (`jahresEnde158`, `fortsetzung158_feiertag`; Lesart, Gegenlesart § 126 Abs 2 ZPO, siehe `Fristart78`).
 * **‚Liegenschaft‘ (§§ 154, 155):** Ob die Bestimmungen bei einem Liegenschaftsanteil, Superädifikat oder Baurecht gelten, sagen sie nicht selbst; § 238 erstreckt sie, ‚soweit das Gesetz nichts anderes bestimmt‘: wie im Modul `Versteigerung133` über `Versteigerung133.liegenschaft238` mit offener Wertung (`liegenschaft154_155_beispiele`).
 * **Vorbehalt im zweiten Fall (§ 153 Satz 1):** ‚vorbehaltlich der Anwendung des §§ 14, 27 Abs. 1 und § 41 Abs. 2‘ steht vor beiden Fällen; das Modul wendet den Vorbehalt auf beide an (wie § 99b für den ersten).
 
@@ -129,26 +129,26 @@ Das Modul `Aufschiebung153` bildet §§ 153 bis 158 EO in Definitionen und Sätz
 * **§ 157 und § 45a (`aufschiebung157_wie_45a`):** Liegen Antrag und Entscheidung vor dem Beginn, rechnet § 157 für alle Eingaben wie `Zahlungsvereinbarung45a.aufschiebungBeide45a` bei einer Geldforderung.
 * **§ 158 neben § 45 Abs 3 (`vernehmung158_und_45`):** Der betreibende Gläubiger ist nach § 158 stets zu vernehmen, auch wenn der Antrag offenkundig unberechtigt ist; nach § 45 Abs 3 wäre dann nichts geregelt.
 * **§ 158 Abs 1 und 3 (`sicherheitsleistung158_nie`, `kosten158_nie`):** Für alle Eingaben: wird nach § 158 aufgeschoben, ist keine Sicherheitsleistung aufzuerlegen; Kostenersatz ist in beide Richtungen ausgeschlossen, als Sonderregel in `Kosten74.ersatz74`.
-* **§ 158 Abs 2, Feiertag (`fortsetzung158_feiertag`):** Einlangen am 8. 12. 2025; das Jahr endet am Feiertag 8. 12. 2026, offen bis 9. 12.; fortzusetzen am 10. 12.
+* **§ 158 Abs 2, Feiertag (`fortsetzung158_feiertag`):** Einlangen am 8. 12. 2025; das Jahr endet am Feiertag 8. 12. 2026; fortzusetzen ab 9. 12.
 
 **Annahmen:**
 
 * **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`); nach einem Beitritt kommt es auf den Antrag des führenden betreibenden Gläubigers an (§ 502 Abs 5). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Rechtsfolge = `besteht`; ‚kann‘ = Befugnis (`besteht` bei der Frage nach der Befugnis); ‚nur auf Antrag‘ und ‚bei sonstigem Ausschluss‘ = notwendige Bedingung (fehlt sie, `ausgeschlossen`); ‚möglich bis‘ = danach `ausgeschlossen`; ‚keinen Kostenersatz‘ = `ausgeschlossen`; Schweigen des Textes = ‚nicht geregelt‘.
 * Beträge in Cent. Pfändbarer Betrag im Jahr, Erträgnisse, Auslagen, Jahresleistung, Forderung samt Nebengebühren und die vorgehenden Ansprüche sind Eingaben (Prognosen); die Deckung durch gepfändete Objekte, die Vergeblichkeit der Kosten, die Merkmale des § 158 und der Wegfall seiner Voraussetzungen sind Wertungen. `Ertraege113.ueberschuss121` zieht die Auslagen mit natürlicher Subtraktion ab: übersteigen sie die Erträgnisse, ist der Überschuss null.
-* Tage als `KalenderTag`. Verständigung, Antrag, Schätzung, Einlangen, Beginn der Versteigerung und Rechtskraft der Klärung sind Tatsachen. Fristberechnung: Der Tag der Verständigung zählt nicht; die Antragsfrist des § 156 rückt nach § 126 Abs 2 ZPO über § 78 EO (Verfahrensfrist, `Fristart78`); beim Jahr des § 158 Abs 2 ist die Verschiebung offen.
+* Tage als `KalenderTag`. Verständigung, Antrag, Schätzung, Einlangen, Beginn der Versteigerung und Rechtskraft der Klärung sind Tatsachen. Fristberechnung: Der Tag der Verständigung zählt nicht; die Antragsfrist des § 156 rückt nach § 126 Abs 2 ZPO über § 78 EO (Verfahrensfrist, `Fristart78`); das Jahr des § 158 Abs 2 rückt nicht (bloßer Zeitablauf).
 * Unmögliche Eingaben ergeben `none`: Forderung null bei der Exekution auf wiederkehrende Geldforderungen (`aufschiebung153` über `Bestellung99.aufschiebung99b`), Jahresleistung oder Forderung null (`deckung155`), eine Entscheidung vor dem Beginn auf einen Antrag danach (`aufschiebungNach157`), ein Tag vor dem Einlangen (`fortsetzung158`).
 
 ## Mutationstest
 
-Werkzeug `tools/mutiere.py` mit `-j 1`, Verzeichnis `~/scratch/mut/eo/Aufschiebung153`: 119 Mutanten, 90 gültig, 85 getötet, 5 überlebt, 29 ungültig (Typfehler im Mutanten, etwa `Option`-Ersetzungen; kein paralleler Build). Alle fünf Überlebenden sind gleichwertig:
+Werkzeug `tools/mutiere.py` mit `-j 1`: 119 Mutanten, 90 gültig, 85 getötet, 5 überlebt, 29 ungültig (Typfehler im Mutanten, etwa `Option`-Ersetzungen; kein paralleler Build). Alle fünf Überlebenden sind gleichwertig:
 
 * `anordnung155` mit verneintem Verzicht in der Rechtsprechungs-Sicht: diese Sicht liest den Verzicht nicht (OGH RS0002958).
 * `aufschiebung157` mit vertauschten Lesarten: `beide5b` ist symmetrisch.
 * `aufschiebung158` mit vertauschten Argumenten von `Wertung.oder` und `Wertung.und`: beide sind symmetrisch.
 * `kosten158` mit verneintem Verlangen: die Sonderregel `ausgeschlossen` geht in `Kosten74.ersatz74` dem Verlangen vor.
 
-Für `vernehmung158` erzeugt das Werkzeug keinen gültigen Mutanten, `kosten158` hat nur den gleichwertigen; die Sätze `vernehmung158_und_45` und `kosten158_nie` bricht kein Werkzeug-Mutant. Handmutanten (Kopien unter `~/scratch/eo/tmp-Aufschiebung153/`): `kosten158` mit ‚nicht geregelt‘ statt `ausgeschlossen` in jeder Richtung (zwei Mutanten) bricht `kosten158_nie`; `vernehmung158` mit ‚nicht geregelt‘ für den Gläubiger oder `besteht` für andere (zwei Mutanten) bricht `vernehmung158_und_45`.
+Für `vernehmung158` erzeugt das Werkzeug keinen gültigen Mutanten, `kosten158` hat nur den gleichwertigen; die Sätze `vernehmung158_und_45` und `kosten158_nie` bricht kein Werkzeug-Mutant. Handmutanten: `kosten158` mit ‚nicht geregelt‘ statt `ausgeschlossen` in jeder Richtung (zwei Mutanten) bricht `kosten158_nie`; `vernehmung158` mit ‚nicht geregelt‘ für den Gläubiger oder `besteht` für andere (zwei Mutanten) bricht `vernehmung158_und_45`.
 
 Nachlauf nach dem Review (Forderung null nur noch im Fall der wiederkehrenden Forderungen über `Bestellung99.aufschiebung99b`), `--def aufschiebung153`, `-j 1`: 10 Mutanten, 9 gültig, 9 getötet, 0 überlebt, 1 ungültig.
 
@@ -408,12 +408,12 @@ def vernehmung158 : Person158 → Ausgang
   | .betreibenderGlaeubiger => .besteht
   | _ => .nichtGeregelt
 
-/-- **§ 158 Abs 2 (Ende des Jahres, offener Rahmen):** Ein Jahr ab dem Einlangen des Aufschiebungsantrags (`Datum.plusJahre`, gleicher Tag des Folgejahres, beim 29. Februar das Monatsende); ob sich das Ende an einem Samstag, Sonntag oder Feiertag verschiebt, sagt der Text nicht: Rahmen zwischen keiner Verschiebung und § 126 Abs 2 ZPO wie bei § 45a Abs 1 Satz 2 (`Bewilligung7.rahmen7`).
+/-- **§ 158 Abs 2 (Ende des Jahres):** Ein Jahr ab dem Einlangen des Aufschiebungsantrags (`Datum.plusJahre`, gleicher Tag des Folgejahres, beim 29. Februar das Monatsende); eine Wartezeit wie bei § 45a Abs 1 Satz 2, die an einem freien Tag nicht rückt (Lesart, `Fristart78.Art78.zeitablauf`).
     * @key p158/abs2 -/
 def jahresEnde158 (k : Fristkalender) (einlangen : KalenderTag) : Ende :=
-  Bewilligung7.rahmen7 .keine .zpo126 k (Datum.plusJahre einlangen.val 1).toTag
+  Fristart78.ende78 .zeitablauf k (Datum.plusJahre einlangen.val 1).toTag
 
-/-- **§ 158 Abs 2:** Ist das Verfahren am Tag fortzusetzen? ‚auf Antrag des betreibenden Gläubigers‘ (Tatsache) ‚nach Ablauf eines Jahres ab Einlangen des Aufschiebungsantrags‘ (`jahresEnde158`) ‚oder dann, wenn die Voraussetzungen des Abs. 1 nicht mehr gegeben sind‘ (Wertung): Pflicht (`besteht`); ohne Antrag oder vor dem Ablauf bei fortbestehenden Voraussetzungen sagt Abs 2 nichts; im offenen Rahmen `offen`. Ein Tag vor dem Einlangen des Aufschiebungsantrags ist unmöglich: `none`.
+/-- **§ 158 Abs 2:** Ist das Verfahren am Tag fortzusetzen? ‚auf Antrag des betreibenden Gläubigers‘ (Tatsache) ‚nach Ablauf eines Jahres ab Einlangen des Aufschiebungsantrags‘ (`jahresEnde158`) ‚oder dann, wenn die Voraussetzungen des Abs. 1 nicht mehr gegeben sind‘ (Wertung): Pflicht (`besteht`); ohne Antrag oder vor dem Ablauf bei fortbestehenden Voraussetzungen sagt Abs 2 nichts. Ein Tag vor dem Einlangen des Aufschiebungsantrags ist unmöglich: `none`.
     * @key p158/abs2 -/
 def fortsetzung158 (k : Fristkalender) (einlangen tag : KalenderTag) (antragDesGlaeubigers : Bool) (voraussetzungenWeggefallen : Wertung) :
     Option Ausgang :=
@@ -622,11 +622,11 @@ theorem vernehmung158_und_45 :
     Aufschiebung42.einvernehmung45 false false false .nein = .besteht ∧
     vernehmung158 .verpflichteter = .nichtGeregelt ∧ vernehmung158 .sonstiger = .nichtGeregelt := by decide
 
-/-- **§ 158 Abs 2, Jahresende auf einem Feiertag:** Aufschiebungsantrag eingelangt am Montag, 8. 12. 2025; das Jahr endet am Feiertag 8. 12. 2026, offen bis 9. 12. Auf Antrag des Gläubigers bei fortbestehenden Voraussetzungen: am 8. 12. 2026 ‚nicht geregelt‘, am 9. 12. `offen`, am 10. 12. fortzusetzen; ohne Antrag ‚nicht geregelt‘; fallen die Voraussetzungen weg, schon am Tag des Einlangens fortzusetzen; ein Tag davor `none`. -/
+/-- **§ 158 Abs 2, Jahresende auf einem Feiertag:** Aufschiebungsantrag eingelangt am Montag, 8. 12. 2025; das Jahr endet am Feiertag 8. 12. 2026 und rückt nicht. Auf Antrag des Gläubigers bei fortbestehenden Voraussetzungen: am 8. 12. 2026 ‚nicht geregelt‘, am 9. und 10. 12. fortzusetzen; ohne Antrag ‚nicht geregelt‘; fallen die Voraussetzungen weg, schon am Tag des Einlangens fortzusetzen; ein Tag davor `none`. -/
 theorem fortsetzung158_feiertag :
-    jahresEnde158 kalender2026 (kt 2025 12 8) = .offen (kt 2026 12 8).val.toTag (kt 2026 12 9).val.toTag ∧
+    jahresEnde158 kalender2026 (kt 2025 12 8) = .am (kt 2026 12 8).val.toTag ∧
     fortsetzung158 kalender2026 (kt 2025 12 8) (kt 2026 12 8) true .nein = some .nichtGeregelt ∧
-    fortsetzung158 kalender2026 (kt 2025 12 8) (kt 2026 12 9) true .nein = some .offen ∧
+    fortsetzung158 kalender2026 (kt 2025 12 8) (kt 2026 12 9) true .nein = some .besteht ∧
     fortsetzung158 kalender2026 (kt 2025 12 8) (kt 2026 12 10) true .nein = some .besteht ∧
     fortsetzung158 kalender2026 (kt 2025 12 8) (kt 2026 12 10) false .nein = some .nichtGeregelt ∧
     fortsetzung158 kalender2026 (kt 2025 12 8) (kt 2025 12 8) true .ja = some .besteht ∧

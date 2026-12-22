@@ -34,7 +34,17 @@ Abgefragt am 22. Dezember 2026 im RIS (Justiz), Rechtssätze und Entscheidungste
 ### Ein bloßer Zeitablauf rückt nicht
 **Art:** Analogie
 **Stellen:** § 78 Abs 1 EO, Art 5 EuFrÜb
-**Modell:** Art 5 des Übereinkommens spricht von einer Frist, „vor deren Ablauf eine Handlung vorzunehmen ist“. Sperren, Mindestabstände und Höchstdauern sind keine solchen Fristen; das Modell lässt ihr Ende stehen (`Art78.zeitablauf`). Anders eine Höchstdauer, bis zu deren Ende jemand leisten muss: Nach § 304 Satz 3 darf der Drittschuldner höchstens acht Wochen zuwarten, dann hat er zu leisten; das ist eine Leistungsfrist (`Art78.materiell`). Das ist eine Lesart ohne Entscheidung zur EO. Gegenlesart: § 126 Abs 2 ZPO nennt nur „das Ende einer Frist“ und unterscheidet nicht danach, ob bis dahin jemand handeln muss; dann rückte auch dieses Ende.
+**Modell:** Art 5 des Übereinkommens spricht von einer Frist, „vor deren Ablauf eine Handlung vorzunehmen ist“. Sperren, Wartezeiten und Mindestabstände sind keine solchen Fristen; das Modell lässt ihr Ende stehen (`Art78.zeitablauf`). So rechnen die Wartezeiten und Sperren der §§ 18 Abs 3, 45a Abs 1 Satz 2, 148 Z 2, 158 Abs 2, 252e und 336 Abs 3, die Löschung nach § 71a, der Mindestabstand des § 273 Abs 1 und die Auflage nach § 476 Abs 1. Anders eine Höchstdauer, bis zu deren Ende jemand leisten muss: Nach § 304 Satz 3 darf der Drittschuldner höchstens acht Wochen zuwarten, dann hat er zu leisten; das ist eine Leistungsfrist (`Art78.materiell`). Dass ein bloßer Zeitablauf nicht rückt, ist unsere Lesart; eine Entscheidung zur EO ist nicht gefunden (RIS Justiz, 22. Dezember 2026, 15 Abfragen in Rechtssätzen und Entscheidungstexten: Sperrfrist, Wartefrist, §§ 45a, 200 Z 3 aF, 207 aF, 261 Abs 5, 273, 377 Abs 4 und 400 EO, § 903 ABGB, § 126 ZPO). Gegenlesart: § 126 Abs 2 ZPO nennt nur „das Ende einer Frist“ und unterscheidet nicht danach, ob bis dahin jemand handeln muss; dann rückte auch dieses Ende auf den nächsten Werktag.
+
+### Drei Höchstdauern bleiben offen
+**Art:** Analogie
+**Stellen:** § 264a EO, § 275a Abs 2 EO, § 277 Abs 3 Z 4 EO, § 304 EO
+**Modell:** Auch diese Zeiten begrenzen nur eine Dauer, an ihnen hängt aber eine Handlung. Nach §§ 264a und 275a Abs 2 darf das Organ eine Zeit lang innehalten und hat danach den Verkauf anzuordnen oder zu versteigern. Das gleicht § 304 Satz 3, wo der Drittschuldner nach dem Zuwarten zu leisten hat; dort rückt das Ende. Dagegen spricht, dass hier nur das Zuwarten begrenzt ist und bis zu seinem Ende niemand handeln muss. Bei § 277 Abs 3 Z 4 fallen die Gebote in die Zeit, sie sind Handlungen vor ihrem Ablauf. Dagegen spricht, dass der Text die Dauer begrenzt, die das Organ vorher festlegt; es kann ein Ende an einem Werktag wählen. Text und Rechtsprechung entscheiden das nicht, das Modell lässt das Ende an einem freien Tag offen (`Art78.ungeklaert`).
+
+### Drei Sperren der Ausfolgung bleiben offen
+**Art:** Höchstgericht
+**Stellen:** § 261 Abs 5 EO, § 377 Abs 4 EO, § 400 EO, OGH 6 Ob 594/92
+**Modell:** Nach dem Wortlaut sind auch das Sperren („darf … erst nach Ablauf“). OGH 6 Ob 594/92 (29. 10. 1992, `JJT_19921029_OGH0002_0060OB00594_9200000_000`) lässt aber zu § 400 dahinstehen, ob die Frist »als eine materiellrechtliche Ausschlußfrist gedeutet oder als verfahrensrechtliche Frist gesehen wird«; zum freien Endtag sagt er nichts. In beiden Deutungen rückte das Ende. Das Modell lässt §§ 377 Abs 4 und 400 deshalb offen (`Art78.ungeklaert`). § 261 Abs 5 behandelt es gleich; das ist eine eigene Annahme ohne Entscheidung: Nach Satz 2 ist auf die Frist aufmerksam zu machen, sie dient also einer Handlung, dem Antrag auf Aufschiebung.
 
 ## Befunde
 
@@ -53,11 +63,13 @@ Abgefragt am 22. Dezember 2026 im RIS (Justiz), Rechtssätze und Entscheidungste
 
 ## Mutationstest
 
-`tools/mutiere.py` erzeugt für `ende78` nur drei ungültige Mutanten. Handmutanten (Kopien unter `~/scratch/eo/tmp-Fristart78/hand/`): jeder der vier Zweige mit der Regel eines anderen oder mit dem rechnerischen Ende, 8 Mutanten, alle getötet.
+`tools/mutiere.py` erzeugt für `ende78` nur drei ungültige Mutanten. Handmutanten: jeder der vier Zweige mit der Regel eines anderen oder mit dem rechnerischen Ende, 8 Mutanten, alle getötet.
 
 Die mit diesem Baustein umgestellten Definitionen (22. Dezember 2026, `-j 1`): In jeder die Art `verfahren` einzeln gegen `ungeklaert` getauscht, 48 Handmutanten, alle getötet (jede umgestellte Frist hat ein Beispiel mit freiem Endtag). `tools/mutiere.py` mit `--def` in 24 Modulen: 257 Mutanten, 180 gültig, 171 getötet, 9 überlebt, 77 ungültig. Kein Überlebender ändert ein Ergebnis: in `Aufschiebung42.wiederaufnahmeOhneSicherheit44` und `Kosten74.erloschen74` (dort zweimal) und in `Zuschlag182.wochenEnde187a` ‚<‘ gegen ‚≤‘ (bei gleichem Tag dasselbe Ergebnis); in `Schaetzung140.ergaenzung145` und `Freihandverkauf335.uebergabe335` vertauschte Glieder des Kleene-‚und‘ (kommutativ); in `Verwalter79.umfang79` dreimal der Zweig für ein offenes Ende (bei einer Verfahrensfrist nicht erreichbar).
 
 Nachlauf nach dem Review: 58 Handmutanten, alle getötet. 43 tauschen in den Verfahrensfristen `verfahren` gegen `materiell`; bis auf einen bricht sie ein Beispiel mit Ende am Karfreitag (`…_karfreitag`). In `Bestellung99.einstellung101` (Beseitigbarkeit offen) sind beide Arten am Ergebnis nicht zu unterscheiden, dort bricht nur der Beweis eines allgemeinen Satzes. 10 tauschen in `Lasten200.fristEnde201` und `Unpfaendbar250.erklaerungsfrist251a` (beide `materiell`) gegen `verfahren` und `ungeklaert`. 5 ändern die Länge der Fristen der §§ 54b, 54d und 288 um einen Tag. `tools/mutiere.py --def` für `fristEnde201`, `erklaerungsfrist251a`, `sperre288`, `vorlagefristEnde54` und `aufforderungsfristEnde54b`: 41 Mutanten, 32 gültig, 32 getötet, 9 ungültig.
+
+Zeitabläufe und die offenen Fristen der §§ 377, 400 und 476 (22. Dezember 2026, `-j 1`): 72 Handmutanten, alle getötet; sie tauschen in 15 Definitionen die Art gegen jede der drei anderen und ändern die Länge um eins (in `vergangen71a` nur die Art, die Länge ist dort Eingabe). `tools/mutiere.py --def` für dieselben Definitionen: 67 Mutanten, 52 gültig, 52 getötet, 15 ungültig. Nach dem Review sind die Höchstdauern der §§ 264a, 275a Abs 2 und 277 Abs 3 Z 4 wieder `ungeklaert`; für diese drei neu gelaufen: 15 Handmutanten, alle getötet, und 19 Mutanten des Werkzeugs, 13 gültig, 13 getötet, 6 ungültig.
 
 Zu den materiellen Fristen (Teil b) stehen die Zahlen im Bericht `reviews/2026-12-22-eo-fristen-freie-tage.md`.
 
@@ -85,7 +97,7 @@ inductive Art78 where
   | verfahren
   /-- Handlung gegenüber anderen, Zahlung an andere als das Gericht, Abholung, oder streitige Einordnung (so die Zahlung an das Gericht nach §§ 201, 235 und 282b): § 903 Satz 3 ABGB mit Art 5 EuFrÜb. -/
   | materiell
-  /-- Bloßer Zeitablauf (Sperre, Mindestabstand, Höchstdauer ohne geschuldete Handlung): keine Verschiebung. -/
+  /-- Bloßer Zeitablauf (Sperre, Wartezeit, Mindestabstand): keine Verschiebung; Lesart, siehe Kopf. -/
   | zeitablauf
   /-- Weder Text noch Rechtsprechung sagen, welche Regel gilt: offener Rahmen. -/
   | ungeklaert

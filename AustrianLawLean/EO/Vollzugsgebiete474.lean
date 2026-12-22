@@ -1,5 +1,5 @@
 import AustrianLawLean.EO.Zahlung462
-import AustrianLawLean.EO.Bewilligung7
+import AustrianLawLean.EO.Fristart78
 
 /-!
 # Fahrtkosten und Vollzugsgebiete der Gerichtsvollzieher (§§ 474 bis 482 und 483a EO)
@@ -63,7 +63,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, erste 10 Treffer: §§ 474 bis
 ## Spannungen und Lesarten
 
 * **Welcher Fahrtkostensatz nach dem 29. Juli 2026 (§ 506 Z 2 gegen § 505 Abs 1):** Die Sätze der Novelle 2023 gelten nach § 505 Abs 1, wenn der Vollzugsauftrag nach dem 31. Dezember 2023 erteilt wird. § 506 Z 2 sagt für die neuen Sätze nur, wann sie in Kraft treten, nicht für welche Aufträge. Liegt der Auftrag vor dem 30. Juli 2026 und die Amtshandlung danach, ist der Betrag offen (`fahrtkosten474_fassungen`).
-* **Ende der Auflage (§ 476):** Der Entwurf ist drei Wochen aufzulegen; das ist eine Dauer. Die Stellungnahme ist ‚innerhalb der Auflagefrist‘ abzugeben; das ist eine Handlung. Fällt der letzte Tag auf einen Samstag, Sonntag oder Feiertag, sagt der Text nicht, ob sich das Ende verschiebt. Zwischen beiden Tagen ist das Ergebnis offen (`stellungnahme476_grenzen`).
+* **Ende der Auflage (§ 476):** Der Entwurf ist drei Wochen aufzulegen; das ist eine Dauer, die an einem freien Tag nicht rückt (`auflageende476`; Lesart, siehe `Fristart78`). Die Stellungnahme ist ‚innerhalb der Auflagefrist‘ abzugeben; das ist eine Handlung. Fällt der letzte Tag auf einen Samstag, Sonntag oder Feiertag, sagt der Text nicht, ob sie noch am nächsten Werktag rechtzeitig ist; dazwischen ist das Ergebnis offen (`stellungnahmeEnde476`, `stellungnahme476_grenzen`). Bis zum letzten Tag der Auflage ist sie jedenfalls rechtzeitig (`stellungnahme476_bis_auflageende`).
 * **Wofür der Fahrtkostenersatz zusteht (§ 474 Abs 1):** Der Text nennt einen Betrag, aber nicht, ob er je Weg, je Vollzug oder je Verfahren gebührt; § 459 Abs 1 (höchster Betrag) spricht nur von der Vergütung. Für mehrere Verfahren gilt § 458 (`Verguetung457.betrag458`).
 
 ## Befunde
@@ -92,7 +92,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, erste 10 Treffer: §§ 474 bis
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 474 bis 482, 483a EO | `fahrtkosten474_fassungen`, `fahrtkosten474_auftrag`, `satz474_steigt`, `stellungnahme476_grenzen`, `anteil480_summe`, `zuschlag480_teil`
+-- Modultabelle: §§ 474 bis 482, 483a EO | `fahrtkosten474_fassungen`, `fahrtkosten474_auftrag`, `satz474_steigt`, `stellungnahme476_grenzen`, `stellungnahme476_bis_auflageende`, `anteil480_summe`, `zuschlag480_teil`
 
 namespace AustrianLawLean.EO.Vollzugsgebiete474
 
@@ -251,9 +251,13 @@ def recht475 : Recht475 → Ausgang
   | .einsichtBediensteter => .besteht
   | .einsichtPartei => .nichtGeregelt
 
-/-- **§ 476 Abs 1:** Das Ende der Auflage: drei Wochen ab dem Tag, an dem der Entwurf aufgelegt wird. Als Dauer das rechnerische Ende, für die Stellungnahme als Handlung allenfalls verschoben (`Bewilligung7.rahmen7`).
+/-- **§ 476 Abs 1:** Das Ende der Auflage: drei Wochen ab dem Tag, an dem der Entwurf aufgelegt wird. Eine Dauer, die an einem freien Tag nicht rückt (Lesart, `Fristart78.Art78.zeitablauf`).
     * @key p476/abs1 -/
-def auflageende476 (k : Fristkalender) (auflage : KalenderTag) : Ende := Bewilligung7.rahmen7 .keine .zpo126 k (auflage.val.toTag + 21)
+def auflageende476 (k : Fristkalender) (auflage : KalenderTag) : Ende := Fristart78.ende78 .zeitablauf k (auflage.val.toTag + 21)
+
+/-- **§ 476 Abs 2 Satz 1:** Das Ende der Frist für die Stellungnahme ‚innerhalb der Auflagefrist‘: drei Wochen wie die Auflage. Ob sie an einem freien Tag rückt, sagt der Text nicht: offen zwischen dem letzten Tag der Auflage und dem Ende nach § 126 Abs 2 ZPO (`Fristart78.Art78.ungeklaert`).
+    * @key p476/abs2/satz1 -/
+def stellungnahmeEnde476 (k : Fristkalender) (auflage : KalenderTag) : Ende := Fristart78.ende78 .ungeklaert k (auflage.val.toTag + 21)
 
 /-- Was aufgelegt ist, und bei einer Änderung, ob die Stellungnahme die Änderungen betrifft (§§ 476, 478). -/
 inductive Auflage476 where
@@ -270,7 +274,7 @@ inductive Auflage476 where
 def stellungnahme476 (k : Fristkalender) (a : Auflage476) (auflage tag : KalenderTag) : Option Ausgang :=
   if Datum.lt tag.val auflage.val then none
   else if a = .aenderung false then some .ausgeschlossen
-  else some (folgeWenn ((auflageende476 k auflage).rechtzeitig tag.val.toTag))
+  else some (folgeWenn ((stellungnahmeEnde476 k auflage).rechtzeitig tag.val.toTag))
 
 /-- **§§ 476 Abs 2 Satz 2, 478 Satz 1 und 479 Satz 2:** Sind §§ 475 bis 477 einzuhalten (Entwurf auflegen, auf die Stellungnahme hinweisen, Plan auflegen)? Beim neuen Plan und bei der Überprüfung ja; bei einer sonstigen Änderung, wenn sie nicht bloß geringfügig ist (Wertung).
     * @key p476/abs2/satz2
@@ -418,13 +422,25 @@ theorem recht475_beispiele :
     recht475 .betrauung = .ausgeschlossen ∧ recht475 .bestimmterGerichtsvollzieher = .ausgeschlossen ∧ recht475 .einsichtEntwurf = .besteht ∧
     recht475 .einsichtBediensteter = .besteht ∧ recht475 .einsichtPartei = .nichtGeregelt := by decide
 
-/-- **§ 476:** Entwurf am Samstag, 5. Dezember 2026 aufgelegt: Die drei Wochen enden am Samstag, 26. Dezember (Feiertag). Bis dahin rechtzeitig, bis Montag, 28. Dezember offen, am 29. verspätet. Vor der Auflage unmöglich, am ersten Tag rechtzeitig. -/
+/-- **§ 476:** Entwurf am Samstag, 5. Dezember 2026 aufgelegt: Die Auflage endet am Samstag, 26. Dezember (Feiertag). Bis dahin ist die Stellungnahme rechtzeitig, bis Montag, 28. Dezember offen, am 29. verspätet. Vor der Auflage unmöglich, am ersten Tag rechtzeitig. -/
 theorem stellungnahme476_grenzen :
+    auflageende476 kalender2026 (kt 2026 12 5) = .am (kt 2026 12 26).val.toTag ∧
+    stellungnahmeEnde476 kalender2026 (kt 2026 12 5) = .offen (kt 2026 12 26).val.toTag (kt 2026 12 28).val.toTag ∧
     stellungnahme476 kalender2026 .gesamterPlan (kt 2026 12 5) (kt 2026 12 4) = none ∧
     stellungnahme476 kalender2026 .gesamterPlan (kt 2026 12 5) (kt 2026 12 5) = some .besteht ∧
     stellungnahme476 kalender2026 .gesamterPlan (kt 2026 12 5) (kt 2026 12 26) = some .besteht ∧
     stellungnahme476 kalender2026 .gesamterPlan (kt 2026 12 5) (kt 2026 12 28) = some .offen ∧
     stellungnahme476 kalender2026 .gesamterPlan (kt 2026 12 5) (kt 2026 12 29) = some .nichtGeregelt := by decide
+
+/-- **§ 476 Abs 1 und 2 (jeder Kalender, jede Auflage):** Eine Stellungnahme zum gesamten Entwurf, die ab dem Beginn und bis zum letzten Tag der Auflage abgegeben wird, ist rechtzeitig, auch wenn dieser Tag frei ist. -/
+theorem stellungnahme476_bis_auflageende (k : Fristkalender) (auflage tag : KalenderTag)
+    (hv : Datum.lt tag.val auflage.val = false) (hb : tag.val.toTag ≤ (auflageende476 k auflage).spaet) :
+    stellungnahme476 k .gesamterPlan auflage tag = some .besteht := by
+  have hf : (stellungnahmeEnde476 k auflage).frueh = auflage.val.toTag + 21 :=
+    Ende.am.inj (Fristart78.ungeklaert_zwischen k (auflage.val.toTag + 21)).1
+  have hr : (stellungnahmeEnde476 k auflage).rechtzeitig tag.val.toTag = .ja :=
+    AustrianLawLean.Grundlagen.Fristende.rechtzeitig_ja_wenn_le_frueh _ _ (by rw [hf]; exact hb)
+  simp [stellungnahme476, hv, hr, folgeWenn]
 
 /-- **§ 476 ohne Wochenende:** Entwurf am Dienstag, 1. September 2026: am 22. September rechtzeitig, am 23. verspätet. -/
 theorem stellungnahme476_werktag :
