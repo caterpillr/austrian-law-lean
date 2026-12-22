@@ -242,7 +242,7 @@ def abzug (b : Bezug) : Ergebnis :=
   else if b.unternehmerAnteil < 10 then .nichtAbziehbar .nichtFuerUnternehmen
   else if b.ausgabenNichtAbzugsfaehig then .nichtAbziehbar .keineAbzugsfaehigenAusgaben
   else if b.fahrzeug = .pkw then .nichtAbziehbar .personenkraftwagen
-  else if b.umstaende.reverseCharge then .abziehbar (b.steuer * min b.unternehmerAnteil 100 / 100)
+  else if Rechnung.schuldetInland b.umstaende then .abziehbar (b.steuer * min b.unternehmerAnteil 100 / 100)
   else if !ordnungsgemaess b.umstaende b.rechnung then .nichtAbziehbar .rechnungMangelhaft
   else if zahlungNoetig b && !b.gezahlt then .nichtAbziehbar .zahlungFehlt
   else .abziehbar (b.steuer * min b.unternehmerAnteil 100 / 100)
@@ -251,7 +251,7 @@ def abzug (b : Bezug) : Ergebnis :=
 
 /-- Wer abzieht, hat eine ordnungsgemäße Rechnung, oder es ist Reverse Charge. -/
 theorem abzug_braucht_rechnung (b : Bezug) (x : Nat) (h : abzug b = .abziehbar x) :
-    ordnungsgemaess b.umstaende b.rechnung = true ∨ b.umstaende.reverseCharge = true := by
+    ordnungsgemaess b.umstaende b.rechnung = true ∨ Rechnung.schuldetInland b.umstaende = true := by
   unfold abzug at h
   repeat' (split at h)
   all_goals simp_all
@@ -279,7 +279,7 @@ theorem abzug_ist_anteil (b : Bezug) (x : Nat) (h : abzug b = .abziehbar x) :
     ausgewiesener und bezahlter Steuer. Anwendung des Rechtssatzes VwGH Ra 2026/13/0071 auf § 12 Abs 1
     Z 1 lit a: „formal mangelhafte Rechnung“. -/
 theorem kein_abzug_ohne_leistungsdatum (b : Bezug) (hd : b.rechnung.leistungsdatum = false)
-    (hr : b.umstaende.reverseCharge = false) (x : Nat) : abzug b ≠ .abziehbar x := by
+    (hr : Rechnung.schuldetInland b.umstaende = false) (x : Nat) : abzug b ≠ .abziehbar x := by
   intro h
   rcases abzug_braucht_rechnung b x h with h1 | h1
   · have := leistungsdatum_pflicht b.umstaende b.rechnung hd
@@ -310,7 +310,7 @@ theorem unter_zehn_prozent (b : Bezug) (h : b.unternehmerAnteil < 10) (x : Nat) 
 theorem reverse_charge_neutral (s : Nat) :
     abzug { rechnung := { gesamtbetrag := 0 }, umstaende := { reverseCharge := true }, steuer := s } =
       .abziehbar s := by
-  simp [abzug]
+  simp [abzug, Rechnung.schuldetInland]
 
 /-! ## Raten nach ausgeführter Leistung (UStR 2000 Rz 1819)
 

@@ -123,7 +123,8 @@ Für die hier geprüfte Abgrenzung ist kein direkt tragender Rechtssatz belegt. 
 
 ## Nicht modelliert
 
-* Umstellung aller bestehenden Aufrufer (Issue #1045), vollständige Kleinunternehmerprüfung (`Ausgang.kleinunternehmerGesondert`) und automatische Warenklassifikation.
+* Die Ausschlüsse der vereinfachten Rechnung kennt auch `UStG.Rechnung` (`Umstaende.sonderfall`); dieses Modul
+  wählt den Weg weiter über `Kontext.voll`. Ferner: vollständige Kleinunternehmerprüfung (`Ausgang.kleinunternehmerGesondert`) und automatische Warenklassifikation.
 -/
 -- Modultabelle: Rechnungsmerkmale und Steuersatzwechsel | `satz2_braucht_auslandsunternehmer`, `abs1c_braucht_erfassung`, `vereinfachung_ausgeschlossen`, `litA_ohne_lesart_offen`, `litA_nein_vereinfacht`, `litA_ja_vollpruefung`, `keinAbzugAusland`, `betriebsstaette_ohne_inland_unmoeglich`, `schuldner_empfaenger_nur_unter_bedingung`, `vor_stichtag_gilt_alternative`, `nur_ausschliesslich_viereinhalbNeun`, `anlage3_ausschliesslich_viereinhalbNeun`
 

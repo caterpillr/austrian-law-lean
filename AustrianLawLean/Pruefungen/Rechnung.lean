@@ -53,14 +53,11 @@ Die Spalte „Kleinbetrag“: „ja“ heißt, die Angabe bleibt bei einer Rechn
 und das Ausstellungsdatum); „ja (Lesart)“ bei Reverse Charge ist die Lesart des Moduls `UStG.Rechnung` (Abs 6
 nimmt Abs 1a nicht aus; Rechtsprechung dazu nicht abgefragt).
 
-**Lesart zu Abs 6 letzter Satz:** Der Wortlaut lautet: „Besteht nach Abs. 1 eine Verpflichtung zur
-Rechnungsausstellung für im übrigen Gemeinschaftsgebiet ausgeführte Lieferungen und sonstige Leistungen, ist eine
-vereinfachte Rechnungsausstellung ausgeschlossen.“ Das Modul `UStG.Rechnung` schließt die Kleinbetragsrechnung nur
-bei Leistungen im übrigen Gemeinschaftsgebiet **mit Steuerschuld des Empfängers** aus (`reverseChargeEu`); der
-Wortlaut sagt das nicht, und die im Modul `UStG.Rechnung` zitierte Richtlinie des BMF nennt weitere Fälle (innergemeinschaftliche Lieferungen,
-Versandhandel, Dreiecksgeschäfte; Verwaltungspraxis ohne Bindungswirkung). Die Checkliste
-und die Berichte gelten daher nur für Rechnungen im Inland; für Leistungen im übrigen Gemeinschaftsgebiet ist die
-Prüfung nicht vollständig modelliert.
+**Grenze zu Abs 6 letzter Satz:** Das Modul `UStG.Rechnung` schließt die Kleinbetragsrechnung bei Leistungen im
+übrigen Gemeinschaftsgebiet (`reverseChargeEu`) und in den Sonderfällen aus (`Umstaende.sonderfall`: § 19 Abs 1
+zweiter Satz und Abs 1c, § 11 Abs 1 Z 2a, Art 11 Abs 5 des Anhangs). Die Checkliste und die Berichte rechnen keinen
+Sonderfall durch; die besonderen Angaben der innergemeinschaftlichen Lieferung und des Dreiecksgeschäfts
+(Art 11 und 25 des Anhangs) stehen nicht in der Checkliste.
 
 **Lesart zu Abs 1a Satz 2:** Er sagt, die Vorschrift über den gesonderten Steuerausweis sei „nicht anzuwenden“. Das
 Modell macht daraus die Pflichtangabe kein gesonderter Steuerausweis (`steuerAusgewiesenTrotzReverseCharge`); die
@@ -743,6 +740,19 @@ def schriftstueckArtText : UGB.Geschaeftsbriefe.Art → String
   | .bestellschein => "Bestellschein"
   | .webseite => "Webseite"
 
+/-- Der Sonderfall des Ausschlusses der vereinfachten Rechnung im Text der Rechnung. -/
+def sonderfallText : Sonderfall → String
+  | .keiner => "keiner"
+  | .paragraf19Abs1Satz2 => "Leistung nach § 19 Abs 1 zweiter Satz"
+  | .paragraf19Abs1c => "Lieferung nach § 19 Abs 1c"
+  | .innergemeinschaftlicheLieferung => "innergemeinschaftliche Lieferung"
+  | .neuesFahrzeug => "innergemeinschaftliche Lieferung eines neuen Fahrzeugs"
+  | .versandhandel => "innergemeinschaftlicher Versandhandel"
+  | .dreiecksgeschaeft => "Dreiecksgeschäft"
+  | .einfuhrVersandhandelLitA auch =>
+    "Einfuhr-Versandhandel lit a, Schlussteil " ++ (if auch then "angewendet" else "nicht angewendet")
+  | .einfuhrVersandhandelLitB => "Einfuhr-Versandhandel lit b"
+
 /-- Die Prüfstufe der Rechnung im Text, abgeleitet mit derselben Funktion `kleinbetrag` wie in `ustgTeil`. -/
 def stufenText (u : Umstaende) (r : Rechnung) : String :=
   if kleinbetrag u r then "Kleinbetragsrechnung (Abs 6)" else "volle Rechnung (Abs 1 Z 3, Abs 1a)"
@@ -814,7 +824,7 @@ def formularText (titel : String) (b : Bezug) (d : UgbDaten) : String :=
      s!"Belegdaten (§ 11 Abs 1 Z 3 lit g, h): {vorh r.nummer "fortlaufende Nummer vorhanden" "fortlaufende Nummer fehlt"}; {vorh r.ausstellungsdatum "Ausstellungsdatum vorhanden" "Ausstellungsdatum fehlt"}.",
      s!"Leistung (§ 11 Abs 1 Z 3 lit c, d): {vorh r.leistungsbeschreibung "Menge und Bezeichnung vorhanden" "Leistungsbeschreibung fehlt"}; {vorh r.leistungsdatum "Leistungsdatum vorhanden" "Leistungsdatum fehlt"}.",
      s!"Beträge (§ 11 Abs 1 Z 3 lit e, f): Gesamtbetrag {euro r.gesamtbetrag}, Steuer (für den Vorsteuerabzug) {euro b.steuer}; {vorh r.entgelt "Entgelt ausgewiesen" "Entgelt fehlt"}; {vorh r.steuersatz "Steuersatz ausgewiesen" "Steuersatz fehlt"}; {vorh r.steuerbetrag "Steuerbetrag gesondert ausgewiesen" "kein gesonderter Steuerbetrag"}; {vorh r.hinweisSteuerschuldnerschaft "Hinweis auf Steuerschuldnerschaft des Empfängers vorhanden" "kein Hinweis auf Steuerschuldnerschaft des Empfängers"}.",
-     s!"Umstände: Leistender im Inland ({vorh u.leistenderInland "ja" "nein"}), an Unternehmer ({vorh u.anUnternehmer "ja" "nein"}), Vorsteuerabzugsrecht des Leistenden ({vorh u.vorsteuerabzugsrecht "ja" "nein"}), Kleinunternehmer ({vorh u.kleinunternehmer "ja" "nein"}), Reverse Charge ({vorh u.reverseCharge "ja" "nein"}), Reverse Charge EU ({vorh u.reverseChargeEu "ja" "nein"}).",
+     s!"Umstände: Leistender im Inland ({vorh u.leistenderInland "ja" "nein"}), an Unternehmer ({vorh u.anUnternehmer "ja" "nein"}), Vorsteuerabzugsrecht des Leistenden ({vorh u.vorsteuerabzugsrecht "ja" "nein"}), Kleinunternehmer ({vorh u.kleinunternehmer "ja" "nein"}), Reverse Charge ({vorh u.reverseCharge "ja" "nein"}), Reverse Charge EU ({vorh u.reverseChargeEu "ja" "nein"}), Sonderfall nach § 11 Abs 6 ({sonderfallText u.sonderfall}).",
      s!"Vorsteuer (§ 12 UStG): Leistung im Inland ({vorh b.imInland "ja" "nein"}), Steuer nach dem UStG tatsächlich geschuldet ({vorh b.steuerTatsaechlichGeschuldet "ja" "nein"}), Anteil der unternehmerischen Zwecke {b.unternehmerAnteil} %, überwiegend nicht abzugsfähige Ausgaben ({vorh b.ausgabenNichtAbzugsfaehig "ja" "nein"}), Fahrzeug: {fahrzeugText b.fahrzeug}, Istbesteuerung ({vorh b.istbesteuerer "ja" "nein"}), Zahlung geleistet ({vorh b.gezahlt "ja" "nein"}), Überrechnung nach § 215 Abs 4 BAO ({vorh b.ueberrechnung "ja" "nein"}), Vorjahresumsätze {euro b.vorjahresumsatz}.",
      s!"Unternehmer (§ 14 UGB): {rechtsformText un.rechtsform}, im Firmenbuch eingetragen ({vorh un.eingetragen "ja" "nein"}), in Liquidation ({vorh un.inLiquidation "ja" "nein"}), {vollhafterText}, {nameText}, ausländische Zweigniederlassung ({vorh un.zweigniederlassungAuslaendisch "ja" "nein"}), {einlagenText}.",
      s!"Schriftstück (§ 14 UGB): {schriftstueckArtText sc.art}, an bestimmten Empfänger ({wertungText sc.anBestimmtenEmpfaenger}), Vordruck ({wertungText sc.vordruck}), Kapitalangaben ({vorh sc.kapitalAngegeben "ja" "nein"}).",
