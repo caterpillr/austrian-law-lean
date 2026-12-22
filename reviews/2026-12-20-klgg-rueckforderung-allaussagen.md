@@ -1,6 +1,6 @@
 # Review KlGG Rückforderungsfristen, Allaussagen (20. 12. 2026)
 
-Geprüft: `AustrianLawLean/KlGG/PachtzinsAllaussagen.lean` und `AustrianLawLean/Fragen/KleingartenRueckforderung.lean` (Branch `fleet/klgg-rueckforderung-allaussagen`, ein Commit, keine Definition in `KlGG/Pachtzins.lean` geändert). Quelle: `.ris-cache/` (NOR12146550, NOR12146556, NOR12018626); kein RIS-Zugriff.
+Geprüft: `AustrianLawLean/KlGG/PachtzinsAllaussagen.lean` und `AustrianLawLean/Fragen/KleingartenRueckforderung.lean` (keine Definition in `KlGG/Pachtzins.lean` geändert). Quelle: `.ris-cache/` (NOR12146550, NOR12146556, NOR12018626); kein RIS-Zugriff.
 
 ## Ergebnis
 
