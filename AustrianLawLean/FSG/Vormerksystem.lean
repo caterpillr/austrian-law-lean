@@ -370,6 +370,43 @@ theorem uebergang_grenztage :
     folge {} { datum := ⟨2005, 6, 30⟩ } = .nichtErfasst ∧ folge {} { datum := ⟨2005, 7, 1⟩ } = .nurVormerkung := by
   decide
 
+/-- **§ 41 Abs 10, Grenztage der Verlängerung:** Liegt auch das dritte Delikt vor dem 1. März 2011, gibt es keine; am 1. März 2011
+    selbst ist sie bei einem früheren ersten Delikt offen. Ebenso offen, wenn die zwei Jahre ab dem ersten Delikt am 1. März 2011
+    enden oder später; enden sie vorher, gibt es keine. -/
+theorem verlaengerung_grenztage :
+    verlaengerung ⟨2010, 1, 1⟩ ⟨2010, 6, 1⟩ = nein ∧ verlaengerung ⟨2010, 1, 1⟩ ⟨2011, 2, 28⟩ = nein ∧
+    verlaengerung ⟨2010, 1, 1⟩ ⟨2011, 3, 1⟩ = offen ∧ verlaengerung ⟨2009, 3, 1⟩ ⟨2011, 3, 1⟩ = offen ∧
+    verlaengerung ⟨2009, 2, 28⟩ ⟨2011, 3, 1⟩ = nein ∧ verlaengerung ⟨2009, 6, 1⟩ ⟨2011, 6, 1⟩ = offen := by
+  decide
+
+/-- Die Ränge ordnen die Folgen: nichts und Vormerkung unter der Maßnahme (oder dem Abstand davon), diese unter Z 15, Z 15 unter
+    Z 14. `offen` und `nichtErfasst` zählen wie die bloße Vormerkung. -/
+theorem rang_ordnung :
+    [Folge.nichtErfasst, .nurVormerkung, .offen, .abstandVonMassnahme, .besondereMassnahme, .bestimmteTatsacheZ15,
+      .bestimmteTatsacheZ14].map Folge.rang = [0, 0, 0, 1, 1, 2, 3] := by
+  decide
+
+/-- **§ 30b Abs 2 Z 2 und 3:** Die Nachschulung allein genügt für den Abstand, die begleitende Maßnahme allein ebenso, in der
+    unteren und der oberen Grenze. -/
+theorem abstand_je_fuer_sich :
+    let r : Register := { fruehere := [⟨2027, 1, 15⟩] }
+    let n : NeuesDelikt := { datum := ⟨2028, 1, 15⟩, nachschulungAngeordnet := true }
+    let b : NeuesDelikt := { datum := ⟨2028, 1, 15⟩, begleitendeMassnahme := true }
+    unten r n = .abstandVonMassnahme ∧ oben r n = .abstandVonMassnahme ∧
+    unten r b = .abstandVonMassnahme ∧ oben r b = .abstandVonMassnahme := by
+  decide
+
+/-- **Bestimmte Tatsache (§ 7 Abs 3 Z 14 oder 15):** Sie steht fest beim dritten Delikt und, auch beim bloßen zweiten, wenn schon
+    eine Maßnahme angeordnet war; beim zweiten ohne sie nicht; am Jahrestag ist sie offen; vor dem 1. Juli 2005 nie. -/
+theorem bestimmteTatsache_faelle :
+    let d : NeuesDelikt := { datum := ⟨2028, 9, 15⟩ }
+    bestimmteTatsacheW { fruehere := [⟨2027, 1, 15⟩, ⟨2027, 11, 15⟩] } d = ja ∧
+    bestimmteTatsacheW { fruehere := [⟨2027, 1, 15⟩], massnahmeBereits := true } d = ja ∧
+    bestimmteTatsacheW { fruehere := [⟨2027, 1, 15⟩] } d = nein ∧
+    bestimmteTatsacheW { fruehere := [⟨2027, 1, 15⟩, ⟨2027, 11, 15⟩] } { datum := ⟨2030, 1, 15⟩ } = offen ∧
+    bestimmteTatsacheW { massnahmeBereits := true } { datum := ⟨2005, 6, 30⟩ } = nein := by
+  decide
+
 /-- Befund: Das zweite Delikt innerhalb von zwei Jahren verlängert das Fenster auf drei Jahre. -/
 theorem fenster_verlaengert_sich :
     folge { fruehere := [⟨2027, 1, 15⟩, ⟨2028, 12, 15⟩] } { datum := ⟨2029, 12, 15⟩ } = .bestimmteTatsacheZ14 ∧

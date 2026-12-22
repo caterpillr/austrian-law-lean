@@ -194,6 +194,13 @@ theorem z9_schliesst_fagg_aus (v : Begriffe.Vertrag) (h : Begriffe.imAnwendungsb
     (rl : Wertung.Wertung) : unterFagg v b rl = .nein := by
   cases b <;> simp [unterFagg, faggAusgenommen, h, hr] <;> rfl
 
+/-- **Satz (§ 3 Abs 3 Z 4 KSchG, Versicherungsverträge):** Unterliegt der Vertrag dem VersVG, besteht das Recht nach § 3 KSchG nicht. -/
+theorem versvg_schliesst_kschg_aus (v : Begriffe.Vertrag) (g : KSchG.Ruecktritt.Geschaeft) (b : Bool) (rl : Wertung.Wertung) :
+    kschgRecht v g b true rl = .nein := by
+  have h : ∀ x y : Wertung.Wertung, Wertung.Wertung.und x (Wertung.Wertung.nicht (Wertung.Wertung.oder y (.ofBool true))) = .nein := by
+    intro x y; cases x <;> cases y <;> rfl
+  exact h _ _
+
 /-- **Satz (§ 3 Abs 3 Z 4 KSchG):** Für einen TNG-Vertrag, der kein Versicherungsvertrag ist, ändert die Z 4 nichts: Das Recht
     nach § 3 KSchG besteht genau dann, wenn es ohne die Z 4 bestünde, wie auch immer `faggSonst` und `rl` stehen. Das TNG ist in
     Z 4 nicht genannt, und das FAGG gilt wegen Z 9 nicht. -/
@@ -510,6 +517,15 @@ theorem beispiel_ohne_formblatt_offen :
     gesamtende .nein (TNG.Ruecktritt.fristende ohneFormblatt.lage) (some (kschgEnde ohneFormblatt none)) = .offen ∧
     gesamtende .ja (TNG.Ruecktritt.fristende ohneFormblatt.lage) (some (kschgEnde ohneFormblatt none)) = .offen ∧
     gesamtende .nein (.am 1) (some 2) = .am 2 := by decide
+
+/-- Ein Nutzungsvergünstigungsvertrag, den die Richtlinie sicher nicht erfasst: Ob das FAGG gilt und damit § 3 KSchG ausscheidet,
+    hängt an seinen übrigen Voraussetzungen (`faggSonst`). Sind sie erfüllt, bleibt das TNG-Ende allein; sonst zählt das spätere
+    KSchG-Ende, wenn es feststeht. -/
+theorem endeFuerVertrag_haengt_am_fagg :
+    let v : Begriffe.Vertrag := { zehnJahre with art := .nutzungsverguenstigung }
+    endeFuerVertrag v hotelVerkauf true false .nein .nein (.am 1) 2 = some (.am 1) ∧
+    endeFuerVertrag v hotelVerkauf false false .nein .nein (.am 1) 2 = some (.am 2) := by
+  decide
 
 /-- Hotelverkauf ohne Informationen: Verdrängt das TNG nicht, gilt das KSchG-Ende; in den Geschäftsräumen (kein Recht nach
     § 3 KSchG) steht das TNG-Ende auch bei offener Verdrängung fest. -/
