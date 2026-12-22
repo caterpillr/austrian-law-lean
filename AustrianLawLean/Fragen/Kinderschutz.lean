@@ -51,7 +51,7 @@ open BKJHG.Mitteilung in
 /-- **Frage:** An unserer Schule berichtet ein Kind von Schlägen zu Hause, den Verdacht halten wir für begründet; ob die Gefährdung
     anders verhindert werden kann, haben wir noch nicht entschieden. Müssen wir nach § 37 B-KJHG 2013 mitteilen? **Antwort:** Offen
     nach § 37: Die Pflicht hängt an der Wertung, ob die Gefährdung ‚anders nicht verhindert werden kann‘, und das Modell entscheidet sie
-    nicht. Das heißt nicht zuwarten: Bei solchen Anzeichen nicht zuwarten, im Zweifel an den Kinder- und Jugendhilfeträger wenden; das
+    nicht. ‚Offen‘ ist kein Grund zu warten: Bei solchen Anzeichen nicht zuwarten, im Zweifel an den Kinder- und Jugendhilfeträger wenden; das
     Modell entscheidet nur die Pflicht, nicht, was ratsam oder erlaubt ist. Daneben ist § 48 Abs 2 SchUG zu prüfen (nächste Frage).
     Bei akuter Gefahr Polizei 133. -/
 theorem frage_elterngespraech :
