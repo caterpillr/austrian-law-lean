@@ -19,8 +19,11 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abfrage `ris.py judikatur "Bergsportführergesetz"` bei Lvwg, Vwgh und Justiz (Rechtssätze und Entscheidungstexte): 0 Treffer. Kein
-Rechtssatz in diesem Modul (22. 12. 2026).
+Im RIS (Suche bei Lvwg und Vwgh, Rechtssätze und Entscheidungstexte, gelesen am 22. 12. 2026) wurde zum Salzburger
+Bergsportführergesetz (S.BFG, LGBl Nr 24/2011) keine Entscheidung zu § 13 gefunden. Die Treffer zum Wort
+„Bergsportführergesetz“ betreffen Tiroler Recht oder andere Fragen. OGH 29. 4. 2003, 4 Ob 82/03t, erging zum früheren
+Salzburger Bergführergesetz und wird nicht auf das geltende Gesetz übertragen. Bei Justiz wurde nach dem Wort
+‚Bergsportführergesetz‘ nicht gesucht. Kein Rechtssatz in diesem Modul.
 
 ## Befunde
 

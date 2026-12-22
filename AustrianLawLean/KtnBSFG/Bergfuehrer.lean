@@ -22,8 +22,10 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abfrage `ris.py judikatur "Berg- und Schiführergesetz"` bei Lvwg und Vwgh (Rechtssätze und Entscheidungstexte): 0 Treffer. Kein
-Rechtssatz in diesem Modul (22. 12. 2026).
+Im RIS (Suche bei Lvwg und Vwgh, Rechtssätze und Entscheidungstexte, gelesen am 22. 12. 2026) wurde zum Kärntner Berg- und
+Schiführergesetz keine Entscheidung zu §§ 4 und 5 gefunden. VwGH 25. 11. 2025, Ra 2023/04/0268
+(ECLI:AT:VWGH:2025:RA2023040268.L00), erwähnt die Anerkennung eines Bergsportführers in einem datenschutzrechtlichen Verfahren.
+Bei Justiz wurde nach diesem Gesetz nicht gesucht. Kein Rechtssatz in diesem Modul.
 
 ## Befunde
 

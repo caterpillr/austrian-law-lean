@@ -24,8 +24,16 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abfrage `ris.py judikatur "Bergführergesetz"` bei Lvwg, Vwgh und Justiz (Rechtssätze und Entscheidungstexte): 0 Treffer. Kein
-Rechtssatz in diesem Modul (22. 12. 2026).
+Im RIS (Seiten der Suche, gelesen am 22. 12. 2026) gibt es zum Vorarlberger Bergführergesetz Entscheidungen, aber keine
+der gelesenen betrifft § 4 (Voraussetzungen der Konzession):
+
+* LVwG Vorarlberg 27. 1. 2025, LVwG-1-1062/2024-R22 (ECLI:AT:LVWGVO:2025:LVwG.1.1062.2024.R22): zur Strafbestimmung des § 46
+  Abs 1 lit a (nicht modelliert).
+* VwGH 20. 12. 2024, Ra 2024/08/0138 (ECLI:AT:VWGH:2024:RA2024080138.L00): sozialversicherungsrechtliche Einordnung der
+  Tätigkeit eines Schluchtenführers, mit Bemerkungen zu §§ 13 und 14 (nicht modelliert).
+* OGH 10. 2. 2004, 1 Ob 56/03x: erwähnt das Gesetz im Zusammenhang mit Canyoning (nicht § 4).
+
+Kein Rechtssatz in diesem Modul.
 
 ## Befunde
 
