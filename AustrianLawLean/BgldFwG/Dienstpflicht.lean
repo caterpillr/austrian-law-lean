@@ -49,13 +49,13 @@ Keine Entscheidung des VwGH oder LVwG Bgld zu § 41 Abs 3 bis 5 in der RIS-Suche
 ## Befunde
 
 * **Aktiver Dienst ab 16 (`bgl_grenze_16`):** Mit 15 Jahren ist das Alter für den aktiven Dienst nicht erreicht, mit 16 erreicht.
-* **Feuerwehrjugend bis 15 (`bgl_jugend_bis_15`):** Die Aufnahme in die Feuerwehrjugend ist vor Vollendung des 16. Lebensjahres möglich
+* **Feuerwehrjugend bis 15 (`bgl_jugend_oder_aktiv`):** Die Aufnahme in die Feuerwehrjugend ist vor Vollendung des 16. Lebensjahres möglich
   (Abs 4); mit 16 nicht mehr. Die beiden Altersbereiche schließen einander aus und lassen keine Lücke.
 * **Übertritt zum 1. Jänner (`bgl_uebertritt`):** Wer das 16. Lebensjahr im Jahr 2026 vollendet, tritt am 1. Jänner 2027 spätestens in den Aktivstand über; am 31. Dezember 2026 noch nicht.
 * **Reserve nach dem Monat (`bgl_reserve_mai_2026`):** Geburt im März 1956: die 70-Jahr-Vollendung ist im März 2026, der folgende Monat April 2026; in den Reservestand tritt die Person ab Mai 2026 über. Im April 2026 ist sie noch aktiv.
 -/
 
--- Modultabelle: § 41 Abs 3 bis 5 Bgld. Feuerwehrgesetz 2019 (Altersgrenzen: aktiver Dienst ab 16, Feuerwehrjugend bis 15, Reserve nach dem 70. Lebensjahr) | `bgl_grenze_16`, `bgl_jugend_bis_15`, `bgl_uebertritt`, `bgl_reserve_mai_2026`
+-- Modultabelle: § 41 Abs 3 bis 5 Bgld. Feuerwehrgesetz 2019 (Altersgrenzen: aktiver Dienst ab 16, Feuerwehrjugend bis 15, Reserve nach dem 70. Lebensjahr) | `bgl_grenze_16`, `bgl_jugend_oder_aktiv`, `bgl_uebertritt`, `bgl_reserve_mai_2026`
 
 namespace AustrianLawLean.BgldFwG.Dienstpflicht
 
