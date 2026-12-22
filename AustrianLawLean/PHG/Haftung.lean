@@ -84,9 +84,9 @@ Abgefragt mit `ris.py` und `--datum 2027-01-01` und `--datum 2030-01-01`: Das RI
 alle anderen Paragraphen dieselben Dokumentnummern wie am 5. Dezember 2026, das Gesetz hat 23
 Bestimmungen, die letzte Änderung ist BGBl. Nr. 95/1993. Eine Umsetzung der neuen Produkthaftungs-
 richtlinie (Software als Produkt) ist im RIS **nicht kundgemacht** (Stand 22. 12. 2026), obwohl die Umsetzungsfrist am 9. Dezember 2026
-abgelaufen ist (Art 22 Abs 1). Das Modell bildet nur die bestehende Fassung ab. Die neue Richtlinie gilt für Produkte, die „nach dem 9.
-Dezember 2026 in Verkehr gebracht oder in Betrieb genommen werden“ (Art 2 Abs 1). Ihre Ausschlussfrist beträgt zehn Jahre, aber 25 Jahre,
-wenn die geschädigte Person „aufgrund der Latenzzeit einer Körperverletzung“ nicht innerhalb von zehn Jahren ein Verfahren einleiten konnte
+abgelaufen ist (Art 22 Abs 1). Das Modell bildet nur die bestehende Fassung ab. Die neue Richtlinie gilt für Produkte, die ‚nach dem 9.
+Dezember 2026 in Verkehr gebracht oder in Betrieb genommen werden‘ (Art 2 Abs 1). Ihre Ausschlussfrist beträgt zehn Jahre, aber 25 Jahre,
+wenn die geschädigte Person ‚aufgrund der Latenzzeit einer Körperverletzung‘ nicht innerhalb von zehn Jahren ein Verfahren einleiten konnte
 (Art 17). Welche Regel das österreichische Recht für solche Produkte treffen wird, steht nicht fest: Nach den zehn Jahren sagt `erloschen`
 für sie `offen` (`richtlinie_2024_offen`).
 
@@ -393,7 +393,7 @@ structure Sachverhalt where
   nachweisTeilprodukt : Bool := false
   deriving DecidableEq, Repr
 
-/-- Ergebnis der Prüfung. „Keine Haftung nach dem PHG“ heißt nicht „kein Ersatz“: andere
+/-- Ergebnis der Prüfung. ‚Keine Haftung nach dem PHG‘ heißt nicht ‚kein Ersatz‘: andere
     Anspruchsgrundlagen bleiben nach § 15 Abs 1 unberührt. -/
 inductive Ergebnis where
   /-- Keine bewegliche körperliche Sache (§ 4). -/
