@@ -27,7 +27,7 @@ Annahmen (Lesarten):
     Verschiebung und nach § 33 Abs 2 AVG gerechnet, ist das Ende offen, wo beide auseinandergehen (`untersagungsEndeOffen`).
     Die Anzeigefristen sind zurückberechnet (`Heimrecht/Rueckfrist`).
 (3) § 23 Abs 2 nennt zwei Gründe. Der RIS-Text zeigt die Verbindung der beiden Gründe nicht; das Modell rechnet beide Lesarten
-    („oder“ und „und“) und stellt den Unterschied fest. Das ist eine Wortlautfrage ohne eigenen Rechtssatz, keine Entscheidung.
+    (‚oder‘ und ‚und‘) und stellt den Unterschied fest. Das ist eine Wortlautfrage ohne eigenen Rechtssatz, keine Entscheidung.
 (4) Das Ergebnis einer Anzeige ist nach § 22 Abs 7 ausdrücklich eine Erlaubnis („darf der Betrieb … weitergeführt werden“). Vor
     Ablauf der Frist ohne Erklärung sagt der Text nichts; das ist `nichtGeregelt`, nie „verboten“ und nie „erlaubt“. Abs 7 nennt
     die Aufnahme, die Erweiterung, die wesentliche Einschränkung und die sonstige wesentliche Änderung, nicht die Einstellung
@@ -195,11 +195,11 @@ theorem erklaerung_und_untersagung_offen (e : Ende) (d tag : Nat) (h : d ≤ tag
 /-! ## Die beiden Lesarten des § 23 Abs 2 (Annahme 3) -/
 
 /-- `verlaesslich` meint „der neue Heimträger oder die für ihn handelnde Person“ (Z 1).
-    Lesart „oder“: Der Wechsel ist zu untersagen, wenn der neue Träger nicht verlässlich ist oder kein Recht am Heim hat. -/
+    Lesart ‚oder‘: Der Wechsel ist zu untersagen, wenn der neue Träger nicht verlässlich ist oder kein Recht am Heim hat. -/
 def traegerwechselUntersagenOder (verlaesslich eigentumsrecht : Wertung) : Wertung :=
   oder (nicht verlaesslich) (nicht eigentumsrecht)
 
-/-- Lesart „und“: Die Pflicht zur Untersagung besteht erst, wenn beides zutrifft. -/
+/-- Lesart ‚und‘: Die Pflicht zur Untersagung besteht erst, wenn beides zutrifft. -/
 def traegerwechselUntersagenUnd (verlaesslich eigentumsrecht : Wertung) : Wertung :=
   und (nicht verlaesslich) (nicht eigentumsrecht)
 
@@ -210,8 +210,8 @@ def traegerwechselUntersagen (verlaesslich eigentumsrecht : Wertung) : Wertung :
     traegerwechselUntersagenOder verlaesslich eigentumsrecht
   else .offen
 
-/-- **Die Lesarten unterscheiden sich:** Ist der neue Träger nicht verlässlich, hat aber ein Recht am Heim, untersagt die „oder“-Lesart
-    und die „und“-Lesart nicht. Der Text entscheidet das nicht; das Modell zeigt nur den Unterschied. -/
+/-- **Die Lesarten unterscheiden sich:** Ist der neue Träger nicht verlässlich, hat aber ein Recht am Heim, untersagt die ‚oder‘-Lesart
+    und die ‚und‘-Lesart nicht. Der Text entscheidet das nicht; das Modell zeigt nur den Unterschied. -/
 theorem traegerwechsel_lesarten :
     traegerwechselUntersagenOder .nein .ja = .ja ∧ traegerwechselUntersagenUnd .nein .ja = .nein ∧
       traegerwechselUntersagen .nein .ja = .offen ∧ traegerwechselUntersagen .ja .ja = .nein ∧
