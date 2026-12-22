@@ -104,7 +104,7 @@ Das Modul `Ediktsdatei71` bildet §§ 71, 71a, 72 und 73 in Definitionen und Sä
 
 ## Mutationstest
 
-Nachlauf nach dem Review (geänderte Definitionen `einsicht73`, `einsichtBeide73`, `kurator71a` und `bekanntmachung71` mit dem neuen `bekanntmachung71_gegen_115ZPO`; `tools/mutiere.py` mit `-j 1`): 11 Mutanten, 10 gültig, 8 getötet, 2 überlebt, 1 ungültig. Beide Überlebenden sind gleichwertig: vertauschte Argumente von `ZPO.ZustellungOeffentlichKurator.ediktZuLoeschen` in `kurator71a` (das ‚oder‘ ist kommutativ) und vertauschte Sichten in `einsichtBeide73` (`Zustaendigkeit5b.beide5b` ist symmetrisch). `einsicht73` hat keinen gültigen Werkzeug-Mutanten; Handmutanten (Kopien unter `~/scratch/eo/tmp-Ediktsdatei71/hm5/`): Dritter wieder als notwendige Bedingung, Dritter immer befugt, Partei nur mit Interesse, Ausnahmen ‚nicht geregelt‘ statt `offen`, entzogenes Aktenstück nach der Rechtsprechung `offen`: 5 Mutanten, alle getötet (`einsicht73_beispiele`, `einsicht73_wie_219`, `einsicht73_dritter_wie_219`).
+Nachlauf nach dem Review (geänderte Definitionen `einsicht73`, `einsichtBeide73`, `kurator71a` und `bekanntmachung71` mit dem neuen `bekanntmachung71_gegen_115ZPO`; `tools/mutiere.py` mit `-j 1`): 11 Mutanten, 10 gültig, 8 getötet, 2 überlebt, 1 ungültig. Beide Überlebenden sind gleichwertig: vertauschte Argumente von `ZPO.ZustellungOeffentlichKurator.ediktZuLoeschen` in `kurator71a` (das ‚oder‘ ist kommutativ) und vertauschte Sichten in `einsichtBeide73` (`Zustaendigkeit5b.beide5b` ist symmetrisch). `einsicht73` hat keinen gültigen Werkzeug-Mutanten; Handmutanten: Dritter wieder als notwendige Bedingung, Dritter immer befugt, Partei nur mit Interesse, Ausnahmen ‚nicht geregelt‘ statt `offen`, entzogenes Aktenstück nach der Rechtsprechung `offen`: 5 Mutanten, alle getötet (`einsicht73_beispiele`, `einsicht73_wie_219`, `einsicht73_dritter_wie_219`).
 
 Zweiter Lauf (voll, nach dem neuen Glied in `z1_71a_samstag`; `tools/mutiere.py` mit `-j 1`): 59 Mutanten, 51 gültig, 49 getötet, 2 überlebt, 8 ungültig.
 
@@ -112,7 +112,7 @@ Erster Lauf (`-j 1`): 59 Mutanten, 51 gültig, 48 getötet, 3 überlebt, 8 ungü
 
 Gleichwertig und deshalb überlebend (2): vertauschte Glieder des Kleene-‚oder‘ in `zahlungsunfaehigkeit71a` (kommutativ) und vertauschte Sichten in `einsichtBeide73` (`Zustaendigkeit5b.beide5b` ist symmetrisch).
 
-Handmutanten (Kopien unter `~/scratch/eo/tmp-Ediktsdatei71/hm/`) für die Definitionen ohne gültigen Werkzeug-Mutanten (`loeschung71a1`, `entziehung73`, `auskunft73`), die Definition ohne Killer (`einsichtBeide73`) und die Sätze ohne brechenden Werkzeug-Mutanten: 13 Mutanten, 12 getötet (`loeschung71a1_beispiele`, `loeschung71a1_feiertag`, `entziehung73_beispiele`, `auskunft73_sichten`, `einsicht73_wie_219`, `einsicht73_dritter_wie_219`, `einsicht73_sichten`), 1 überlebt, gleichwertig: `einsichtBeide73` nur mit der Wortlaut-Sicht. Beim ausdrücklich entzogenen Aktenstück gibt der Wortlaut `offen`, die Rechtsprechung `ausgeschlossen`; `beide5b` ergibt dann stets den Wortlaut, sonst sind beide Sichten gleich (`einsicht73_sichten`).
+Handmutanten für die Definitionen ohne gültigen Werkzeug-Mutanten (`loeschung71a1`, `entziehung73`, `auskunft73`), die Definition ohne Killer (`einsichtBeide73`) und die Sätze ohne brechenden Werkzeug-Mutanten: 13 Mutanten, 12 getötet (`loeschung71a1_beispiele`, `loeschung71a1_feiertag`, `entziehung73_beispiele`, `auskunft73_sichten`, `einsicht73_wie_219`, `einsicht73_dritter_wie_219`, `einsicht73_sichten`), 1 überlebt, gleichwertig: `einsichtBeide73` nur mit der Wortlaut-Sicht. Beim ausdrücklich entzogenen Aktenstück gibt der Wortlaut `offen`, die Rechtsprechung `ausgeschlossen`; `beide5b` ergibt dann stets den Wortlaut, sonst sind beide Sichten gleich (`einsicht73_sichten`).
 
 ## Nicht modelliert
 
@@ -180,7 +180,7 @@ def kurator71a (andersBestimmt rechtskraeftigEnthoben kuratelErloschen : Bool) :
 def zwangsverwaltung71a (hauptRechtskraeftigEingestellt : Bool) (beigetreteneRechtskraeftigEingestellt : List Bool) : Ausgang :=
   if hauptRechtskraeftigEingestellt && beigetreteneRechtskraeftigEingestellt.all id then .besteht else .nichtGeregelt
 
-/-- **§ 71a Abs 2b Z 1 und Abs 3 (Zeitablauf):** Ist am Tag `heute` die Zeit bis zum Tag `stichtag` (dem Tag, der durch seine Zahl der Aufnahme entspricht) ‚vergangen‘? Vor dem Stichtag `nein`. Am Stichtag `offen`, ob die Zeit schon vergangen ist, danach `ja`. Ein Stichtag an einem freien Tag rückt nicht (`Fristart78.Art78.zeitablauf`). Der gleichlautende § 119 Abs 2 ZPO rechnet die Verschiebung noch offen; er folgt mit den Fristen der ZPO.
+/-- **§ 71a Abs 2b Z 1 und Abs 3 (Zeitablauf):** Ist am Tag `heute` die Zeit bis zum Tag `stichtag` (dem Tag, der durch seine Zahl der Aufnahme entspricht) ‚vergangen‘? Vor dem Stichtag `nein`. Am Stichtag `offen`, ob die Zeit schon vergangen ist, danach `ja`. Ein Stichtag an einem freien Tag rückt nicht (Lesart, `Fristart78.Art78.zeitablauf`). Der gleichlautende § 119 Abs 2 ZPO rechnet die Verschiebung noch offen; er folgt mit den Fristen der ZPO.
     * @key p71a/abs2b/z1
     * @key p71a/abs3 -/
 def vergangen71a (k : Fristkalender) (stichtag heute : Tag) : Wertung :=

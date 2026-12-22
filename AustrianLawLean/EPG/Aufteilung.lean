@@ -54,7 +54,8 @@ Zu § 38 am 22. Dezember 2026 in der Justiz nichts gefunden: gesucht nach der No
 ‚§ 38 EPG‘ (beides) und in den Entscheidungstexten nach der eingetragenen Partnerschaft zusammen mit § 95 EheG oder mit
 Aufteilungsantrag, je 0 Treffer. Kommentare sind nicht eingesehen. Das Modell rechnet die Jahresfrist deshalb wie die des
 § 95 EheG, den der OGH kennt (`EheG.Aufteilung.inJahresfrist95`, OGH 2 Ob 636/90 und 4 Ob 285/04x): **Das ist eine
-Folgerung aus dem gleichen Wortlaut**, keine Entscheidung zum EPG.
+Folgerung aus dem gleichen Wortlaut**, keine Entscheidung zum EPG. Dasselbe gilt für die Hemmung oder Unterbrechung nach § 1497
+ABGB (zu § 95 EheG OGH RS0034613): Ist sie behauptet, ist das Ergebnis nach dem Jahr offen.
 
 ## Befunde
 
@@ -247,33 +248,37 @@ example :
     Vertrag oder Vergleich anerkannt oder gerichtlich geltend gemacht worden; `tag`: Tag der Anerkennung oder Tag, an dem
     der Antrag bei Gericht einlangt (die Postaufgabe reicht nicht). Das Jahr ab Eintritt der Rechtskraft der Auflösung rechnet
     wie bei § 95 EheG (`EheG.Aufteilung.anspruchBleibt`): Ein Ende an einem Samstag, Sonntag oder Feiertag rückt auf den nächsten
-    Werktag, am Karfreitag bleibt das `offen`. Das ist eine Folgerung aus dem gleichen Wortlaut; eine Entscheidung zu
+    Werktag, am Karfreitag bleibt das `offen`. Ist eine Hemmung oder Unterbrechung behauptet (`hemmungBehauptet`),
+    ist das Ergebnis nach dem Jahr `offen`. Das ist eine Folgerung aus dem gleichen Wortlaut; eine Entscheidung zu
     § 38 EPG ist nicht gefunden. -/
-def anspruchBleibt (k : Fristkalender) (rechtskraft tag : Datum) (anerkanntOderGeltendGemacht : Bool) : Wertung :=
-  EheG.Aufteilung.anspruchBleibt k rechtskraft tag anerkanntOderGeltendGemacht
+def anspruchBleibt (k : Fristkalender) (rechtskraft tag : Datum) (anerkanntOderGeltendGemacht hemmungBehauptet : Bool) :
+    Wertung :=
+  EheG.Aufteilung.anspruchBleibt k rechtskraft tag anerkanntOderGeltendGemacht hemmungBehauptet
 
-/-- Befund: Nach Ablauf der Jahresfrist (rechnerisches Ende und spätestes Ende der Verschiebung) bleibt der Anspruch nie
-    bestehen, wie auch immer er später anerkannt oder geltend gemacht wird; das Jahr endet 2000 oder später. -/
+/-- Befund: Nach Ablauf der Jahresfrist (rechnerisches Ende und spätestes Ende der Verschiebung) bleibt der Anspruch ohne
+    behauptete Hemmung oder Unterbrechung nie bestehen, wie auch immer er später anerkannt oder geltend gemacht wird; das Jahr endet 2000 oder später. -/
 theorem nach_einem_jahr_erloschen (k : Fristkalender) (r t : Datum) (b : Bool)
     (h2000 : 2000 ≤ (EheG.Aufteilung.jahresEnde95 r).jahr) (hr : Datum.lt (EheG.Aufteilung.jahresEnde95 r) t = true)
     (hs : (Regel.zivilrecht.ende k (EheG.Aufteilung.jahresEnde95 r).toTag).spaet < t.toTag) :
-    anspruchBleibt k r t b = .nein :=
+    anspruchBleibt k r t b false = .nein :=
   EheG.Aufteilung.aufteilung_nach_einem_jahr_erloschen k r t b h2000 hr hs
 
 /-- Beispiele: Rechtskraft am 15. März 2027; geltend gemacht am 15. März 2028 noch rechtzeitig, am
     16. März 2028 erloschen; ohne Anerkennung oder Geltendmachung bleibt nichts. -/
 theorem anspruch_beispiele :
-    anspruchBleibt argKalender ⟨2027, 3, 15⟩ ⟨2028, 3, 15⟩ true = .ja ∧
-    anspruchBleibt argKalender ⟨2027, 3, 15⟩ ⟨2028, 3, 16⟩ true = .nein ∧
-    anspruchBleibt argKalender ⟨2027, 3, 15⟩ ⟨2027, 6, 1⟩ false = .nein := by
+    anspruchBleibt argKalender ⟨2027, 3, 15⟩ ⟨2028, 3, 15⟩ true false = .ja ∧
+    anspruchBleibt argKalender ⟨2027, 3, 15⟩ ⟨2028, 3, 16⟩ true false = .nein ∧
+    anspruchBleibt argKalender ⟨2027, 3, 15⟩ ⟨2027, 6, 1⟩ false false = .nein := by
   decide +kernel
 
 /-- **Ende an einem freien Tag (Folgerung aus § 95 EheG):** Rechtskraft am 8. Dezember 2025: Das Jahr endet am Feiertag, 8. Dezember
-    2026; am 9. `ja`, am 10. `nein`. Ende am Karfreitag, 3. April 2026: am 7. April `offen`. -/
+    2026; am 9. `ja`, am 10. `nein`. Ende am Karfreitag, 3. April 2026: am 7. April `offen`. Am 10. Dezember 2026
+    mit behaupteter Hemmung `offen`. -/
 theorem anspruch_freie_tage :
-    anspruchBleibt argKalender ⟨2025, 12, 8⟩ ⟨2026, 12, 9⟩ true = .ja ∧
-    anspruchBleibt argKalender ⟨2025, 12, 8⟩ ⟨2026, 12, 10⟩ true = .nein ∧
-    anspruchBleibt argKalender ⟨2025, 4, 3⟩ ⟨2026, 4, 7⟩ true = .offen := by
+    anspruchBleibt argKalender ⟨2025, 12, 8⟩ ⟨2026, 12, 9⟩ true false = .ja ∧
+    anspruchBleibt argKalender ⟨2025, 12, 8⟩ ⟨2026, 12, 10⟩ true false = .nein ∧
+    anspruchBleibt argKalender ⟨2025, 12, 8⟩ ⟨2026, 12, 10⟩ true true = .offen ∧
+    anspruchBleibt argKalender ⟨2025, 4, 3⟩ ⟨2026, 4, 7⟩ true false = .offen := by
   decide +kernel
 
 end AustrianLawLean.EPG.Aufteilung

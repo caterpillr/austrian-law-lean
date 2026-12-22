@@ -141,14 +141,14 @@ Das Modul `Aufschiebung153` bildet §§ 153 bis 158 EO in Definitionen und Sätz
 
 ## Mutationstest
 
-Werkzeug `tools/mutiere.py` mit `-j 1`, Verzeichnis `~/scratch/mut/eo/Aufschiebung153`: 119 Mutanten, 90 gültig, 85 getötet, 5 überlebt, 29 ungültig (Typfehler im Mutanten, etwa `Option`-Ersetzungen; kein paralleler Build). Alle fünf Überlebenden sind gleichwertig:
+Werkzeug `tools/mutiere.py` mit `-j 1`: 119 Mutanten, 90 gültig, 85 getötet, 5 überlebt, 29 ungültig (Typfehler im Mutanten, etwa `Option`-Ersetzungen; kein paralleler Build). Alle fünf Überlebenden sind gleichwertig:
 
 * `anordnung155` mit verneintem Verzicht in der Rechtsprechungs-Sicht: diese Sicht liest den Verzicht nicht (OGH RS0002958).
 * `aufschiebung157` mit vertauschten Lesarten: `beide5b` ist symmetrisch.
 * `aufschiebung158` mit vertauschten Argumenten von `Wertung.oder` und `Wertung.und`: beide sind symmetrisch.
 * `kosten158` mit verneintem Verlangen: die Sonderregel `ausgeschlossen` geht in `Kosten74.ersatz74` dem Verlangen vor.
 
-Für `vernehmung158` erzeugt das Werkzeug keinen gültigen Mutanten, `kosten158` hat nur den gleichwertigen; die Sätze `vernehmung158_und_45` und `kosten158_nie` bricht kein Werkzeug-Mutant. Handmutanten (Kopien unter `~/scratch/eo/tmp-Aufschiebung153/`): `kosten158` mit ‚nicht geregelt‘ statt `ausgeschlossen` in jeder Richtung (zwei Mutanten) bricht `kosten158_nie`; `vernehmung158` mit ‚nicht geregelt‘ für den Gläubiger oder `besteht` für andere (zwei Mutanten) bricht `vernehmung158_und_45`.
+Für `vernehmung158` erzeugt das Werkzeug keinen gültigen Mutanten, `kosten158` hat nur den gleichwertigen; die Sätze `vernehmung158_und_45` und `kosten158_nie` bricht kein Werkzeug-Mutant. Handmutanten: `kosten158` mit ‚nicht geregelt‘ statt `ausgeschlossen` in jeder Richtung (zwei Mutanten) bricht `kosten158_nie`; `vernehmung158` mit ‚nicht geregelt‘ für den Gläubiger oder `besteht` für andere (zwei Mutanten) bricht `vernehmung158_und_45`.
 
 Nachlauf nach dem Review (Forderung null nur noch im Fall der wiederkehrenden Forderungen über `Bestellung99.aufschiebung99b`), `--def aufschiebung153`, `-j 1`: 10 Mutanten, 9 gültig, 9 getötet, 0 überlebt, 1 ungültig.
 
@@ -408,7 +408,7 @@ def vernehmung158 : Person158 → Ausgang
   | .betreibenderGlaeubiger => .besteht
   | _ => .nichtGeregelt
 
-/-- **§ 158 Abs 2 (Ende des Jahres):** Ein Jahr ab dem Einlangen des Aufschiebungsantrags (`Datum.plusJahre`, gleicher Tag des Folgejahres, beim 29. Februar das Monatsende); eine Wartezeit wie bei § 45a Abs 1 Satz 2, die an einem freien Tag nicht rückt (`Fristart78.Art78.zeitablauf`).
+/-- **§ 158 Abs 2 (Ende des Jahres):** Ein Jahr ab dem Einlangen des Aufschiebungsantrags (`Datum.plusJahre`, gleicher Tag des Folgejahres, beim 29. Februar das Monatsende); eine Wartezeit wie bei § 45a Abs 1 Satz 2, die an einem freien Tag nicht rückt (Lesart, `Fristart78.Art78.zeitablauf`).
     * @key p158/abs2 -/
 def jahresEnde158 (k : Fristkalender) (einlangen : KalenderTag) : Ende :=
   Fristart78.ende78 .zeitablauf k (Datum.plusJahre einlangen.val 1).toTag

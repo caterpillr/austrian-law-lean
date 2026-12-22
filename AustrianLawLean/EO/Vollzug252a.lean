@@ -92,9 +92,9 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt (zu §§ 252a b
 
 ## Mutationstest
 
-Werkzeug `tools/mutiere.py` mit `-j 1`, Verzeichnis `~/scratch/mut/eo/Vollzug252a`. Erster Lauf: 111 Mutanten, 82 gültig, 71 getötet, 11 überlebt, 29 ungültig. Vier Überlebende betrafen den Tag selbst (‚≤‘ statt ‚<‘ in `berichtsfrist252d`, `bewilligungNach252e`, `vollzugNach252e`, `uebersendung252e`); getötet mit Fällen am Tag des Erhalts, des Versuchs und der Abgabe. Zweiter, voller Lauf: 111 Mutanten, 82 gültig, 75 getötet, 7 überlebt, 29 ungültig. Die sieben Überlebenden sind gleichwertig: vertauschte Glieder des Kleene-‚und‘ und ‚oder‘ (`erfolgversprechend252c`, `ergebnislos252e`, `erfolgversprechend252e`, `anlass252d`, `berichtsfrist252d`) und vertauschte Lesarten in `Zustaendigkeit5b.beide5b` (`bewilligung252e`, `vollzug252e`).
+Werkzeug `tools/mutiere.py` mit `-j 1`. Erster Lauf: 111 Mutanten, 82 gültig, 71 getötet, 11 überlebt, 29 ungültig. Vier Überlebende betrafen den Tag selbst (‚≤‘ statt ‚<‘ in `berichtsfrist252d`, `bewilligungNach252e`, `vollzugNach252e`, `uebersendung252e`); getötet mit Fällen am Tag des Erhalts, des Versuchs und der Abgabe. Zweiter, voller Lauf: 111 Mutanten, 82 gültig, 75 getötet, 7 überlebt, 29 ungültig. Die sieben Überlebenden sind gleichwertig: vertauschte Glieder des Kleene-‚und‘ und ‚oder‘ (`erfolgversprechend252c`, `ergebnislos252e`, `erfolgversprechend252e`, `anlass252d`, `berichtsfrist252d`) und vertauschte Lesarten in `Zustaendigkeit5b.beide5b` (`bewilligung252e`, `vollzug252e`).
 
-Handmutanten (Kopien unter `~/scratch/eo/tmp-A13/hm/`) für die Definitionen ohne gültigen Werkzeug-Mutanten (`bedacht252a`, `vollzuege252c`, `bericht252d`, `verstaendigung252e`): 5 Mutanten, alle getötet; eine unveränderte Kopie übersetzt fehlerfrei. Der Satz ohne brechenden Werkzeug-Mutanten (`bedacht252a_neben_30`) betrifft `bedacht252a` (von Hand getötet) und `Mitwirkung27a.vollzugszeit30`. Nachlauf nach dem Review zu PR #1223 (Option `--def` für `uebersendungNach252e` und `uebersendung252e`, Verzeichnis `~/scratch/mut/eo/Vollzug252ar`): zwei Überlebende des ersten Nachlaufs (vertauschte Lesarten) getötet mit den Lesarten einzeln in `uebersendung252e_neben_49`; zweiter Nachlauf 21 Mutanten, 16 gültig, 15 getötet, 1 überlebt, 5 ungültig. Der Überlebende ist gleichwertig (negiertes ‚anderes Verfahren‘ in der Lesart des Wortlauts, die es nicht liest).
+Handmutanten für die Definitionen ohne gültigen Werkzeug-Mutanten (`bedacht252a`, `vollzuege252c`, `bericht252d`, `verstaendigung252e`): 5 Mutanten, alle getötet; eine unveränderte Kopie übersetzt fehlerfrei. Der Satz ohne brechenden Werkzeug-Mutanten (`bedacht252a_neben_30`) betrifft `bedacht252a` (von Hand getötet) und `Mitwirkung27a.vollzugszeit30`. Nachlauf nach dem Review zu PR #1223 (Option `--def` für `uebersendungNach252e` und `uebersendung252e`): zwei Überlebende des ersten Nachlaufs (vertauschte Lesarten) getötet mit den Lesarten einzeln in `uebersendung252e_neben_49`; zweiter Nachlauf 21 Mutanten, 16 gültig, 15 getötet, 1 überlebt, 5 ungültig. Der Überlebende ist gleichwertig (negiertes ‚anderes Verfahren‘ in der Lesart des Wortlauts, die es nicht liest).
 
 ## Nicht modelliert
 
@@ -217,7 +217,7 @@ def ueberschreiten252d (v : Vollzieher249b) : Ausgang :=
 
 /-! ## Neuerlicher Vollzug nach ergebnislosem Versuch (§ 252e Abs 1 und 2) -/
 
-/-- **§ 252e Abs 1 und Abs 2 Satz 2:** Ende der sechs Monate nach dem ergebnislosen Vollzugsversuch (`Datum.plusMonate`); eine Sperre, die an einem freien Tag nicht rückt (`Fristart78.Art78.zeitablauf`).
+/-- **§ 252e Abs 1 und Abs 2 Satz 2:** Ende der sechs Monate nach dem ergebnislosen Vollzugsversuch (`Datum.plusMonate`); eine Sperre, die an einem freien Tag nicht rückt (Lesart, `Fristart78.Art78.zeitablauf`).
     * @key p252e/abs1 -/
 def sechsMonate252e (k : Fristkalender) (versuch : KalenderTag) : Ende :=
   Fristart78.ende78 .zeitablauf k (Datum.plusMonate versuch.val 6).toTag
