@@ -45,10 +45,10 @@ verzeichnet (Abfrage am 22. Dezember 2026). Der Name ist allgemein; die Abfrage 
 
 ## Befunde
 
-* `ankuendigung_verboten_vor_rechtskraft`: Ankündigung einer bewilligungspflichtigen Sammlung vor Rechtskraft ist verboten (§ 2 Abs 2 lit a).
+* `ankuendigung_verboten_vor_rechtskraft`: Die Ankündigung vor Rechtskraft ist verboten (§ 2 Abs 2 lit a); das trifft die Handlung, nicht die später bewilligte Sammlung.
 * `warenhinweis_nur_mit_vollem_erloes`: Ein Hinweis beim Warenverkauf auf einen gemeinnützigen Zweck ist nur zulässig, wenn der gesamte
   Erlös nach Abzug der Kosten dem Zweck zufließt (§ 2 Abs 2 lit b). Das ist eine Tatsache, keine Wertung.
-* `dienststelle_auch_bewilligt_nein`: Das Aufsuchen von Dienststellen und Schulen ist verboten, auch mit Bewilligung (§ 6).
+* `dienststelle_auch_bewilligt_nein`: Das Aufsuchen von Dienststellen und Schulen zur Durchführung ist verboten, auch mit Bewilligung und auch bei Ausnahme (§ 6 gilt für jede Sammlung).
 * `verspaetet_offen_nicht_ja`: Ein Ansuchen, das nicht rechtzeitig eingelangt ist, führt nicht zu „ja“. Der Text ordnet dafür keine
   Rechtsfolge an (§ 4 Abs 1 enthält keine Versagung), deshalb ist das Ergebnis offen, außer bei feststehender Versagung nach § 4 Abs 4.
   Schweigen des Textes ist kein „nein“.
@@ -89,35 +89,37 @@ structure Sammlung where
 
 /-- Verbotsfreiheit einer Sammlung nach (`ja`: dieses Gesetz steht nicht entgegen, `nein`: verboten) nach § 2, § 3 und § 6. Verbote der § 2 Abs 2 und § 6 gelten auch bei Bewilligung. -/
 def verbotFrei (s : Sammlung) : Wertung :=
-  if !s.oeffentlich || s.ausgenommen then .ja
-  else if s.dienststelle then .nein
-  else if s.vorRechtskraftAngekuendigt then .nein
+  if s.dienststelle then .nein
+  else if !s.oeffentlich || s.ausgenommen then .ja
   else if s.bewilligt then .ja
   else .nein
 
-/-- Befund `ankuendigung_verboten_vor_rechtskraft`: eine vor Rechtskraft angekündigte Sammlung ist nicht zulässig, auch wenn sie
-    später bewilligt wird. -/
+/-- § 2 Abs 2 lit a: die öffentliche Ankündigung einer bewilligungspflichtigen Sammlung vor Rechtskraft ist ein eigenes Verbot
+    der Handlung „Ankündigung“. Es macht die spätere Sammlung nicht unzulässig. -/
+def ankuendigungVerboten (s : Sammlung) : Bool :=
+  s.oeffentlich && !s.ausgenommen && s.vorRechtskraftAngekuendigt
+/-- Befund `ankuendigung_verboten_vor_rechtskraft`: die Ankündigung vor Rechtskraft ist verboten; das ist die Handlung, nicht die
+    spätere Sammlung. -/
 theorem ankuendigung_verboten_vor_rechtskraft (s : Sammlung) (h1 : s.oeffentlich = true) (h2 : s.ausgenommen = false)
-    (h3 : s.dienststelle = false) (h4 : s.vorRechtskraftAngekuendigt = true) :
+    (h4 : s.vorRechtskraftAngekuendigt = true) : ankuendigungVerboten s = true := by
+  simp [ankuendigungVerboten, h1, h2, h4]
+
+/-- Befund `dienststelle_auch_bewilligt_nein`: Das Aufsuchen von Dienststellen zur Durchführung ist verboten, auch mit Bewilligung
+    und auch bei Ausnahme (§ 6 gilt für jede Sammlung). -/
+theorem dienststelle_auch_bewilligt_nein (s : Sammlung) (h3 : s.dienststelle = true) :
     verbotFrei { s with bewilligt := true } = .nein := by
-  simp [verbotFrei, h1, h2, h3, h4]
+  simp [verbotFrei, h3]
 
-/-- Befund `dienststelle_auch_bewilligt_nein`: Sammeln in einer Dienststelle ist auch mit Bewilligung nicht zulässig (§ 6). -/
-theorem dienststelle_auch_bewilligt_nein (s : Sammlung) (h1 : s.oeffentlich = true) (h2 : s.ausgenommen = false)
-    (h3 : s.dienststelle = true) : verbotFrei { s with bewilligt := true } = .nein := by
-  simp [verbotFrei, h1, h2, h3]
+/-- Befund: eine nicht öffentliche oder ausgenommene Sammlung braucht keine Bewilligung (§ 2 Abs 1, § 3), sofern sie nicht in einer
+    Dienststelle stattfindet (§ 6). -/
+theorem ausnahme_ja (s : Sammlung) (h : s.ausgenommen = true) (hd : s.dienststelle = false) : verbotFrei s = .ja := by
+  simp [verbotFrei, h, hd]
 
-/-- Befund: eine nicht öffentliche oder ausgenommene Sammlung braucht keine Bewilligung (§ 2 Abs 1, § 3). -/
-theorem ausnahme_ja (s : Sammlung) (h : s.ausgenommen = true) : verbotFrei s = .ja := by
-  simp [verbotFrei, h]
-
-/-- Befund: Ohne Bewilligung, ohne Ausnahme, außerhalb einer Dienststelle und ohne vorzeitige Ankündigung ist die Sammlung nicht
-    zulässig. -/
+/-- Befund: Ohne Bewilligung, ohne Ausnahme und außerhalb einer Dienststelle ist die Sammlung nicht zulässig. -/
 theorem ohne_bewilligung_nein (s : Sammlung) (h1 : s.oeffentlich = true) (h2 : s.ausgenommen = false)
-    (h3 : s.dienststelle = false) (h4 : s.vorRechtskraftAngekuendigt = false) (h5 : s.bewilligt = false) :
+    (h3 : s.dienststelle = false) (h5 : s.bewilligt = false) :
     verbotFrei s = .nein := by
-  simp [verbotFrei, h1, h2, h3, h4, h5]
-
+  simp [verbotFrei, h1, h2, h3, h5]
 /-- § 2 Abs 2 lit b: Warenverkauf mit Hinweis auf einen gemeinnützigen Zweck ist nur zulässig, wenn der gesamte Erlös nach Abzug der
     Kosten dem Zweck zufließt. Tatsache: `gesamterErloes`. -/
 def warenhinweisZulaessig (gesamterErloes : Bool) : Bool := gesamterErloes
@@ -175,7 +177,7 @@ def beispielOhne : Sammlung := ⟨true, false, false, false, false⟩
 /-- Beispiel: Bewilligte Sammlung, deren Ankündigung vor Rechtskraft erfolgte. -/
 def beispielAngekuendigt : Sammlung := ⟨true, false, true, false, true⟩
 
-example : verbotFrei beispielOhne = .nein ∧ verbotFrei beispielAngekuendigt = .nein := by decide
+example : verbotFrei beispielOhne = .nein ∧ ankuendigungVerboten beispielAngekuendigt = true := by decide
 
 example : verbotFrei ⟨true, false, true, false, false⟩ = .ja := by decide
 

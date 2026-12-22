@@ -47,9 +47,9 @@ theorem frage_sbg_anzeige : AustrianLawLean.SbgSG.Sammlung.anzeigeRechtzeitig 13
 
 /-- **Frage:** Ich habe in Innsbruck eine Sammlung öffentlich angekündigt, bevor die Bewilligung rechtskräftig war, und bekomme sie
     danach. Ist die Sammlung dann in Ordnung?
-    **Antwort:** Nein. Die öffentliche Ankündigung vor Rechtskraft ist nach § 2 Abs 2 lit a verboten, die spätere Bewilligung heilt
-    das nicht (das Modell prüft nur den Zustand der Tatsachen). -/
-theorem frage_tir_ankuendigung : AustrianLawLean.TirSG.Sammlung.verbotFrei ⟨true, false, true, false, true⟩ = .nein := by
+    **Antwort:** Nein, die Ankündigung vor Rechtskraft war verboten (§ 2 Abs 2 lit a). Das ist ein Verstoß gegen die Handlung der
+    Ankündigung; die später bewilligte Sammlung selbst ist nach der Bewilligung nicht unzulässig. -/
+theorem frage_tir_ankuendigung : AustrianLawLean.TirSG.Sammlung.ankuendigungVerboten ⟨true, false, true, false, true⟩ = true := by
   decide
 
 /-- **Frage:** Ich verkaufe Lose und schreibe dazu, dass ein Teil des Erlöses für einen gemeinnützigen Zweck ist. Darf ich das?
@@ -76,8 +76,9 @@ theorem frage_ktn_antragsfrist : AustrianLawLean.KtnSG.Sammlung.antragRechtzeiti
 
 /-- **Frage:** Ich habe in Wien eine Bewilligung für eine Straßensammlung, aber die Abrechnung meiner letzten Sammlung hat der Magistrat
     noch nicht zur Kenntnis genommen. Ist meine Sammlung in Ordnung?
-    **Antwort:** Nein. Bei Straßensammlungen darf die Bewilligung vor Kenntnisnahme der Abrechnung nicht erteilt werden (§ 6 Abs 3). -/
-theorem frage_wien_abrechnung : AustrianLawLean.WrSG.Sammlung.verbotFrei ⟨true, false, true, .strasse, false⟩ = .nein := by
+    **Antwort:** Nein, die Bewilligung hätte vor Kenntnisnahme der Abrechnung nicht erteilt werden dürfen (§ 6 Abs 3). Ob die Bewilligung
+    deshalb unwirksam ist, regelt der Text nicht. -/
+theorem frage_wien_abrechnung : AustrianLawLean.WrSG.Sammlung.bewilligungRechtswidrig ⟨true, false, true, .strasse, false⟩ = true := by
   decide
 
 /-- **Frage:** Ein Sammelbuch bei bekannten Wohltätern: Muss ich dafür vor der Sammlung die Abrechnung der letzten Sammlung vorlegen?

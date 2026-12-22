@@ -47,9 +47,9 @@ gesondert nach dem Land gefiltert.
 * `ohne_bewilligung_verboten`: Eine öffentliche Sammlung ohne Bewilligung und ohne Ausnahme nach § 3 ist verboten (§ 1 Abs 1, § 9 Abs 1 lit a).
 * `auslandsbezug_bewilligungspflichtig`: Auch eine Sammlung außerhalb des Landes braucht die Bewilligung, wenn sie vom Land aus
   veranlasst und geleitet wird (§ 1 Abs 2). Die Tatsache ‚vom Land aus veranlasst und geleitet‘ ist Eingabe.
-* `erteilung_nur_bei_allen_ja`: Die Erteilung ist eine Kann-Vorschrift („kann erteilt werden, wenn“). Die Voraussetzungen sind
-  notwendig, aber der Text schreibt keine Erteilung bei Erfüllung vor (Ermessen); deshalb ist das Ergebnis bei vollständig bejahten
-  Wertungen nur „offen“ bzw. eine Befugnis, kein `ja` als Pflicht.
+* `erteilung_nur_bei_allen_ja`: Die Erteilung ist eine Kann-Vorschrift („kann erteilt werden, wenn“). `ja` im Modell heißt nur, dass
+  alle drei Voraussetzungen bejaht sind; eine Pflicht zur Erteilung entsteht daraus nicht. Die Befugnis, trotz erfüllter
+  Voraussetzungen nicht zu erteilen, ist nicht ausgerechnet.
 * `ankuendigung_vor_bewilligung_verboten`: Vor der Bewilligung ist die öffentliche Ankündigung unzulässig (§ 4 Abs 2).
 * `mindestalter_vierzehn`: Die Bewilligung hat die Vorgabe „mindestens das 14. Lebensjahr vollendet“ zu enthalten (§ 5 Abs 2 lit c).
   Die Funktion bildet nur den Vergleich der Altersjahre ab; was ein Sammler unter vierzehn ohne Bewilligung darf, ist nicht geregelt.
