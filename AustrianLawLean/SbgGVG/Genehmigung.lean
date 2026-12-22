@@ -32,20 +32,23 @@ Vwgh-Suche mit den genannten Suchbegriffen wurde gemacht.
 * `versagt_gdw`: Die Zustimmung ist genau dann zu versagen, wenn ein Grund vorliegt, der entweder nicht überwindbar ist oder
   für den das Überwiegen des öffentlichen Interesses verneint ist. Das Überwiegen wird je Grund beurteilt
   (`beispiel_oi_nur_ein_grund`: Es kann den Großgrundbesitz überwiegen und die Agrarstruktur nicht).
-* `versagt_schliesst_voraussetzungen_aus`: Steht fest, dass zu versagen ist (ein Grund liegt vor und ist nicht nach § 9 Abs 2
-  unanwendbar), sind die Voraussetzungen der §§ 8 und 9 nicht erfüllt. Umgekehrt ist ihr Vorliegen noch keine erteilte Zustimmung.
-* `gehemmt_ohne_zustimmung` (ausgewiesen, entfaltet die Definition): Braucht das Geschäft die Zustimmung und ist sie nicht erteilt, fehlt ihm die volle Wirksamkeit,
-  gleichgültig, ob die Behörde sie noch prüft (§ 7 Abs 1).
+* `eintrittsrecht_offen_gdw`: Bei höchstens 0,1 ha hängt das Eintrittsrecht (§ 9 Abs 1 Z 8) am Satzbau der lit a, wenn das
+  Grundstück rein landwirtschaftlich ist und die übrigen Merkmale feststehen; das Ergebnis bleibt dann offen. Bei anderen
+  Grundstücken scheidet der Grund aus.
 * Die Flächengrenze der Bestandgabe und der sonstigen Nutzungsrechte (§ 7 Abs 1 Z 4 lit a): mehr als 5 000 m² lösen die
   Pflicht aus, 5 000 m² nicht (`beispiel_bestand_unten`, `beispiel_bestand_oben`).
+
+Kein Befund, nur Entfaltung der Definitionen: `gehemmt_ohne_zustimmung`, `erteilt_nicht_gehemmt`,
+`versagt_schliesst_voraussetzungen_aus`.
 
 ## Lesarten
 
 * **Annahme zu § 9 Abs 1:** Die Wertung zu jedem Grund meint den Grund samt seinen eigenen Ausnahmen (Arrondierung und
   Österreichische Bundesforste in Z 1 lit a, untergeordneter Teil in Z 1 lit c, Erwerbe durch Ehegatten oder Miteigentümer
   in Z 4). Das Modell zerlegt nur Z 2 (Restteile und Interesse an der Erhaltung) und Z 8 (Eintrittsrecht).
-* **Lesart zu § 9 Abs 1 Z 8 lit a:** Die Fläche von mehr als 0,1 ha wird für landwirtschaftliche wie für land- und
-  forstwirtschaftliche Grundstücke verlangt. Der Wortlaut lässt auch zu, sie nur auf die zweite Gruppe zu beziehen.
+* **Offen gelassen (§ 9 Abs 1 Z 8 lit a):** „an landwirtschaftlichen Grundstücken oder an land- und forstwirtschaftlichen
+  Grundstücken mit einer Fläche von mehr als 0,1 ha“: Die Fläche kann sich auf beide Gruppen beziehen oder nur auf die
+  zweite. Bei einem rein landwirtschaftlichen Grundstück bis 0,1 ha ist das Merkmal deshalb `offen` (`eintrittFlaeche`).
 * **Annahme zu § 8 Abs 1:** „darf nur erteilt werden, wenn“ nennt notwendige Voraussetzungen. „und kein Versagungsgrund
   gemäß § 9 vorliegt“ wirkt wegen § 9 Abs 1 für beide Fälle (lit a und lit b).
 
@@ -64,8 +67,8 @@ Vwgh-Suche mit den genannten Suchbegriffen wurde gemacht.
 * § 7 Abs 2 Z 1 lit b bis e und Z 2 bis 17 (weitere Ausnahmen): zusammen eine Eingabe (`andereAusnahme`), ihre
   Voraussetzungen sind nicht zerlegt.
 * § 8 Abs 2 (kein Widerspruch zu den Zielen) und Abs 3, § 9 Abs 3 (Belegpflichten): nicht modelliert.
-* § 10 (Bewirtschaftungsverpflichtung), § 11 ff. (Baugrundstücke), §§ 30 ff. und § 32 (Verfahren, Eintrittsrecht): nicht
-  gelesen.
+* § 10 (Bewirtschaftungsverpflichtung), § 11 ff. (Baugrundstücke), §§ 30 ff. und § 32 (Verfahren, Ausübung des
+  Eintrittsrechts): nicht modelliert.
 * § 29 Abs 1 (Kumulationsprinzip: die Zustimmung nach einem Abschnitt darf nicht erteilt werden, wenn die nach einem
   anderen zu versagen wäre): nicht modelliert.
 * Übergangsrecht (§§ 71 bis 73, gelesen): Das Gesetz gilt seit 1. März 2023 (§ 71 Abs 1). Nach § 72 Abs 2 ist das
@@ -190,16 +193,23 @@ structure Pruefung where
   erwerberNichtLandwirt : Wertung := offen
   /-- § 9 Abs 1 Z 8: Fläche in Quadratmetern (mehr als 0,1 ha). -/
   eintrittFlaecheM2 : Nat
+  /-- § 9 Abs 1 Z 8 lit a, erste Gruppe: rein landwirtschaftliches Grundstück (weder gemischt noch forstwirtschaftlich). -/
+  reinLandwirtschaftlich : Bool
   /-- § 9 Abs 1 Z 8: ein Landwirt ist bereit und im Stande (lit b: ein Land- oder Forstwirt), zu gleichen Bedingungen nach § 32 zu erwerben. -/
   landwirtBereit : Wertung := offen
   /-- § 9 Abs 1 Z 8 letzter Satz: der Erwerb durch den Rechtserwerber entspricht besser den Zielen oder Schutzzwecken. -/
   besondereUmstaende : Wertung := offen
 
+/-- Flächenmerkmal des § 9 Abs 1 Z 8: über 0,1 ha erfüllt; darunter bei rein landwirtschaftlichen Grundstücken `offen`
+    (zwei Lesarten der lit a), sonst nicht erfüllt. -/
+def eintrittFlaeche (p : Pruefung) : Wertung :=
+  if p.eintrittFlaecheM2 > 1000 then ja else if p.reinLandwirtschaftlich then offen else nein
+
 /-- Ob ein Grund des § 9 Abs 1 vorliegt. Z 2 und Z 8 werden aus ihren Merkmalen gebildet, die übrigen sind die Wertung. -/
 def liegtVor (p : Pruefung) : Grund → Wertung
   | .restteile => und p.restteileReichenNicht p.erhaltungImInteresse
   | .eintrittsrecht =>
-      und (und (und p.erwerberNichtLandwirt (ofBool (decide (p.eintrittFlaecheM2 > 1000)))) p.landwirtBereit)
+      und (und (und p.erwerberNichtLandwirt (eintrittFlaeche p)) p.landwirtBereit)
         (nicht p.besondereUmstaende)
   | g => p.befund g
 
@@ -250,7 +260,16 @@ theorem nicht_ueberwindbar_bleibt (p : Pruefung) (g : Grund) (hu : g.ueberwindba
     versagt p = ja :=
   (versagt_gdw p).2 ⟨g, hv, Or.inl hu⟩
 
-/-- Steht fest, dass zu versagen ist, sind die Voraussetzungen nicht erfüllt. -/
+/-- **Eintrittsrecht bis 0,1 ha:** Stehen die übrigen Merkmale der Z 8 fest, ist der Grund genau dann offen, wenn das
+    Grundstück rein landwirtschaftlich ist (zwei Lesarten der lit a). -/
+theorem eintrittsrecht_offen_gdw (p : Pruefung) (hf : p.eintrittFlaecheM2 ≤ 1000) (hn : p.erwerberNichtLandwirt = ja)
+    (hb : p.landwirtBereit = ja) (hu : p.besondereUmstaende = nein) :
+    liegtVor p .eintrittsrecht = offen ↔ p.reinLandwirtschaftlich = true := by
+  have h : ¬ p.eintrittFlaecheM2 > 1000 := by omega
+  simp only [liegtVor, eintrittFlaeche, hn, hb, hu, ite_eq_right h]
+  cases p.reinLandwirtschaftlich <;> decide
+
+/-- Steht fest, dass zu versagen ist, sind die Voraussetzungen nicht erfüllt (ausgewiesen). -/
 theorem versagt_schliesst_voraussetzungen_aus (p : Pruefung) (h : versagt p = ja) : voraussetzungenErfuellt p = nein := by
   unfold voraussetzungenErfuellt
   rw [h]
@@ -273,7 +292,7 @@ theorem erteilt_nicht_gehemmt (g : Geschaeft) : wirksamkeitGehemmt g true = nein
 def muster : Pruefung :=
   { zielNichtWidersprochen := ja, oeffInteresseZiele := nein, befund := fun _ => nein,
     oeffInteresseUeberwiegt := fun _ => nein, restteileReichenNicht := nein, erhaltungImInteresse := nein,
-    erwerberNichtLandwirt := nein, eintrittFlaecheM2 := 6000, landwirtBereit := nein, besondereUmstaende := nein }
+    erwerberNichtLandwirt := nein, eintrittFlaecheM2 := 6000, reinLandwirtschaftlich := false, landwirtBereit := nein, besondereUmstaende := nein }
 
 /-- Großgrundbesitz und nachteilige Agrarstruktur; das öffentliche Interesse überwiegt nur beim Großgrundbesitz. -/
 def beispielZweiGruende : Pruefung :=
@@ -296,11 +315,19 @@ theorem beispiel_z7_bleibt :
     versagt { muster with befund := fun _ => ja, oeffInteresseUeberwiegt := fun _ => ja } = ja :=
   nicht_ueberwindbar_bleibt _ .bewirtschaftung rfl rfl
 
-/-- Z 8: erst über 1 000 m² (0,1 ha). -/
+/-- Z 8 bei gemischten Grundstücken: erst über 1 000 m² (0,1 ha). -/
 theorem beispiel_eintrittsrecht :
     liegtVor { muster with erwerberNichtLandwirt := ja, landwirtBereit := ja, eintrittFlaecheM2 := 1001 } .eintrittsrecht = ja ∧
     liegtVor { muster with erwerberNichtLandwirt := ja, landwirtBereit := ja, eintrittFlaecheM2 := 1000 } .eintrittsrecht = nein := by
   decide
+
+/-- Z 8 bei rein landwirtschaftlichen Grundstücken: 1 000 m² offen (Lesarten), 1 001 m² ja. -/
+theorem beispiel_eintrittsrecht_landwirtschaftlich :
+    liegtVor { muster with erwerberNichtLandwirt := ja, landwirtBereit := ja, eintrittFlaecheM2 := 1000,
+                           reinLandwirtschaftlich := true } .eintrittsrecht = offen ∧
+    liegtVor { muster with erwerberNichtLandwirt := ja, landwirtBereit := ja, eintrittFlaecheM2 := 1001,
+                           reinLandwirtschaftlich := true } .eintrittsrecht = ja :=
+  ⟨(eintrittsrecht_offen_gdw _ (by decide) rfl rfl rfl).2 rfl, by decide⟩
 
 /-- Z 2 braucht beide Merkmale. -/
 theorem beispiel_restteile :

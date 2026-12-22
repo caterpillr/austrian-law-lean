@@ -45,16 +45,16 @@ und VfGH nicht abgefragt.
 
 ## Befunde
 
-* `verpachtung_pflicht_gdw` (ausgewiesen): Die Verpachtung ist genau dann nach dem Tatbestand genehmigungspflichtig, wenn das Grundstück
-  land- oder forstwirtschaftlich ist, mehr als 20 000 m² hat und die Pacht länger als 20 Jahre
-  dauert (`beispiel_pacht_grenzen`: genau 2 ha oder genau 20 Jahre genügen nicht).
-* `freistellung_schliesst_pflicht_aus` (ausgewiesen): Jeder der Fälle des § 6 Abs 1 Z 1, 2, 4 und 7 schließt die Genehmigungspflicht aus.
-* `versagung_geht_vor` (ausgewiesen): Steht ein Grund des § 10 fest, ist zu versagen, was immer zu § 8 gilt.
-* `pachtfall_traegt` (ausgewiesen): Sind die Merkmale des § 8 Abs 4 festgestellt und liegt kein Grund des § 10 vor, ist zu
-  genehmigen, ohne dass Abs 1 geprüft sein muss.
-* `genehmigung_nicht_geregelt` (ausgewiesen): Liegen weder Abs 1 noch die Merkmale des Abs 4 vor und steht kein Grund des
-  § 10 fest, gibt das Modell kein Ergebnis (`none`).
-* `z1_ohne_landwirt_nein` (ausgewiesen): Wer nicht Landwirt ist, erfüllt Z 1 nie.
+* `verpachtung_pflicht_im_geltungsbereich`: Bei der Verpachtung ändern weder die Verwandtschaft der Parteien (Lesart zu § 6
+  Abs 1 Z 5) noch die Kleinflächenausnahme (Z 7) etwas: Genehmigungspflichtig ist sie genau dann, wenn das Grundstück land-
+  oder forstwirtschaftlich ist, mehr als 2 ha hat, die Pacht mehr als 20 Jahre dauert und kein Fall der Z 1, 2 oder 4
+  vorliegt. Die Ausnahme bis 3 000 m² kann wegen der Schwelle von 2 ha nie greifen.
+* `nichtlandwirt_nur_ohne_interessenten`: Wer nicht Landwirt ist, bekommt die Genehmigung nach § 8 nur, wenn sich im
+  Kundmachungsverfahren kein Landwirt meldet (Abs 1 Z 2) oder der Pachtfall des Abs 4 vorliegt. Das passt zu § 8a Abs 3,
+  der die Versagung bei einem geeigneten Interessenten eigens anordnet. §§ 9 und 11 sind nicht modelliert.
+
+Kein Befund, nur Entfaltung der Definitionen: `verpachtung_pflicht_gdw`, `freistellung_schliesst_pflicht_aus`,
+`versagung_geht_vor`, `pachtfall_traegt`, `genehmigung_nicht_geregelt`, `z1_ohne_landwirt_nein`.
 
 ## Lesarten
 
@@ -86,12 +86,16 @@ und VfGH nicht abgefragt.
   wenn sich eine Landwirtin mit Nachweis meldet; das Modell gibt dann `none`, weil weder § 8 Abs 1 Z 1 noch Z 2 vorliegt.
 * § 9 (Genehmigung ohne Prüfung nach § 8, etwa für gewerbliche Zwecke oder Bauland) und § 11 (Unabwendbarkeit der
   Veräußerung): nicht modelliert; `none` heißt hier nicht, dass nicht zu genehmigen wäre.
+* § 29 (zivilrechtliche Wirkung: ohne Genehmigung darf das Rechtsgeschäft nicht durchgeführt werden, mit der Versagung wird
+  es rückwirkend unwirksam) und § 31: nicht modelliert. Welche Folge ein nach § 7 Abs 1 verspäteter Antrag hat, sagt das
+  Modell nicht; ein `nein` von `antragsfrist` heißt nur, dass die Frist versäumt ist.
+* §§ 12 bis 57 im Übrigen (Baugrundstücke, Ausländer, Grundbuch, Versteigerung, Erbschaft, Behörden): nicht modelliert.
 * § 10 Z 1 bis 7: eine gemeinsame Wertung `versagung10`, nicht zerlegt.
 * Übergangsrecht (§§ 58 bis 58f, gelesen): Für Rechtsgeschäfte vor dem 1. Jänner 1994 und vor den Novellen
   LGBl. Nr. 44/2009 und 81/2010 sowie für bei späteren Novellen anhängige Verfahren (zuletzt LGBl. Nr. 79/2023, in Kraft
   seit 27. Juli 2023) gilt früheres Recht. Das Modell rechnet die genannte Fassung und sagt darüber nichts.
 -/
--- Modultabelle: §§ 4 bis 8 und 10 StGVG (Genehmigungspflicht, Ausnahmen, Voraussetzungen, Versagung) | `verpachtung_pflicht_gdw`, `freistellung_schliesst_pflicht_aus`
+-- Modultabelle: §§ 4 bis 8 und 10 StGVG (Genehmigungspflicht, Ausnahmen, Voraussetzungen, Versagung) | `verpachtung_pflicht_im_geltungsbereich`, `nichtlandwirt_nur_ohne_interessenten`
 
 namespace AustrianLawLean.StmkGVG.Genehmigung
 
@@ -267,7 +271,7 @@ def antragsfrist (vertrag einbringung : Datum) : Wertung :=
 
 /-! ## Sätze -/
 
-/-- **Pacht:** genau dann nach dem Tatbestand genehmigungspflichtig, wenn alle drei Voraussetzungen vorliegen. -/
+/-- Pacht: genau dann nach dem Tatbestand genehmigungspflichtig, wenn alle drei Voraussetzungen vorliegen (ausgewiesen). -/
 theorem verpachtung_pflicht_gdw (g : Geschaeft) (h : g.art = .verpachtung) :
     genehmigungspflichtTatbestand g = ja ↔
       g.landForstlich = true ∧ 20000 < g.flaecheM2 ∧ g.pachtdauer.mehrAls20Jahre = ja := by
@@ -277,7 +281,32 @@ theorem verpachtung_pflicht_gdw (g : Geschaeft) (h : g.art = .verpachtung) :
   cases g.landForstlich <;> cases g.pachtdauer.mehrAls20Jahre <;>
     by_cases hf : 20000 < g.flaecheM2 <;> simp [und, ofBool, hf]
 
-/-- Die aus Tatsachen entschiedenen Ausnahmen schließen die Pflicht aus. -/
+/-- **Pacht im Geltungsbereich:** Weder Verwandtschaft (Lesart zu § 6 Abs 1 Z 5) noch Kleinfläche (Z 7) ändern die Pflicht;
+    es zählen nur der Tatbestand des § 5 Abs 1 Z 4 und die Fälle der Z 1, 2 und 4. -/
+theorem verpachtung_pflicht_im_geltungsbereich (g : Geschaeft) (h : g.art = .verpachtung)
+    (hg : (g.imGeltungsbereich && g.inlaenderOderGleichgestellt) = true) :
+    genehmigungspflicht g = some ja ↔
+      (g.landForstlich = true ∧ 20000 < g.flaecheM2 ∧ g.pachtdauer.mehrAls20Jahre = ja) ∧
+        g.verwaltungOderVerkehr = false ∧ g.bodenreform = false ∧ g.trennstueckOderAnlage = false := by
+  have hf : familienausnahme g = nein := by
+    unfold familienausnahme
+    rw [h]
+    split <;> rfl
+  rw [← verpachtung_pflicht_gdw g h]
+  unfold genehmigungspflicht
+  simp only [hg, ite_true, hf, Option.some.injEq]
+  by_cases hk : g.flaecheM2 + g.vorerwerbeM2 ≤ 3000
+  · have ht : genehmigungspflichtTatbestand g ≠ ja := by
+      intro hj
+      have := ((verpachtung_pflicht_gdw g h).1 hj).2.1
+      omega
+    revert ht
+    cases genehmigungspflichtTatbestand g <;> cases ofBool (!freistellung g) <;> simp [und, nicht]
+  · simp only [freistellung, kleinflaechenausnahme, hk]
+    cases genehmigungspflichtTatbestand g <;> cases g.verwaltungOderVerkehr <;> cases g.bodenreform <;>
+      cases g.trennstueckOderAnlage <;> decide
+
+/-- Die aus Tatsachen entschiedenen Ausnahmen schließen die Pflicht aus (ausgewiesen). -/
 theorem freistellung_schliesst_pflicht_aus (g : Geschaeft) (h : freistellung g = true)
     (hg : (g.imGeltungsbereich && g.inlaenderOderGleichgestellt) = true) : genehmigungspflicht g = some nein := by
   unfold genehmigungspflicht
@@ -309,6 +338,16 @@ theorem z1_ohne_landwirt_nein (p : Pruefung) (h : p.landwirt = nein) : abs1Z1 p 
   unfold abs1Z1
   rw [h]
   rfl
+
+/-- **Nichtlandwirt:** Nach § 8 ist nur zu genehmigen, wenn sich kein Landwirt meldet (Abs 1 Z 2) oder der Pachtfall des
+    Abs 4 vorliegt. -/
+theorem nichtlandwirt_nur_ohne_interessenten (p : Pruefung) (h : p.landwirt = nein) (hg : genehmigung p = some ja) :
+    p.keinLandwirtMeldet = ja ∨ pachtfall p = ja := by
+  revert hg
+  unfold genehmigung abs1 abs1Z2
+  rw [z1_ohne_landwirt_nein p h]
+  cases p.versagung10 <;> cases p.keinLandwirtMeldet <;> cases p.grundbesitzNichtWidersprochen <;>
+    cases p.ordnungsgemaess <;> cases pachtfall p <;> simp [und, oder]
 
 /-! ## Nicht-Leerheit: Beispiele auf beiden Seiten -/
 
@@ -418,6 +457,10 @@ example : genehmigungspflichtTatbestand beispielPachtGrenze ≠ ja := by
   rw [Ne, verpachtung_pflicht_gdw _ rfl]; decide
 example : genehmigungspflicht { beispielKauf with verwaltungOderVerkehr := true } = some nein :=
   freistellung_schliesst_pflicht_aus _ (by decide) (by decide)
+example : genehmigungspflicht beispielVerpachtungVerwandt = some ja :=
+  (verpachtung_pflicht_im_geltungsbereich _ rfl rfl).2 (by decide)
+example : pachtVorlage.keinLandwirtMeldet = ja ∨ pachtfall pachtVorlage = ja :=
+  nichtlandwirt_nur_ohne_interessenten _ rfl beispiel_pachtausnahme
 example : genehmigung { muster with versagung10 := ja } = some nein := versagung_geht_vor _ rfl
 example : abs1Z1 { muster with landwirt := nein } = nein := z1_ohne_landwirt_nein _ rfl
 example : genehmigungspflicht { beispielKauf with art := .bauwerk } = some ja ∧

@@ -42,15 +42,15 @@ def pacht21Jahre : Geschaeft :=
 
 open AustrianLawLean.StmkGVG.Genehmigung in
 /-- **Frage:** Ich verpachte in der Steiermark 3 Hektar Ackerland für 21 Jahre an eine fremde Person. Brauche ich eine
-    Genehmigung? (Angenommen: Vertrag unter Lebenden, ich bin Inländerin, keine ausgenommene
-    Katastralgemeinde, kein Fall des § 6.)
+    Genehmigung? (Angenommen: Vertrag unter Lebenden, die Pächterin ist Inländerin oder gleichgestellt (§ 4), keine
+    ausgenommene Katastralgemeinde, kein Fall des § 6.)
     **Antwort:** Ja, bei mehr als 2 ha und mehr als 20 Jahren (§ 5 Abs 1 Z 4 StGVG). -/
 theorem frage_stmk_pacht : genehmigungspflicht pacht21Jahre = some ja := by decide
 
 open AustrianLawLean.StmkGVG.Genehmigung in
 /-- **Frage:** Ich verpachte in der Steiermark genau 2 Hektar für genau 20 Jahre. Brauche ich eine Genehmigung nach § 5
-    Abs 1 Z 4? (Angenommen: Vertrag unter Lebenden, ich bin Inländerin, keine ausgenommene
-    Katastralgemeinde.)
+    Abs 1 Z 4? (Angenommen: Vertrag unter Lebenden, die Pächterin ist Inländerin oder gleichgestellt (§ 4), keine
+    ausgenommene Katastralgemeinde.)
     **Antwort:** Nein. Genau 20 000 m² und genau 20 Jahre sind nicht „mehr als“. -/
 theorem frage_stmk_pacht_grenze : genehmigungspflicht beispielPachtGrenze = some nein := by decide
 

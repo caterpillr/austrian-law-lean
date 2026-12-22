@@ -53,22 +53,21 @@ Keine Entscheidung zu §§ 3 bis 9 VGVG gefunden.
 
 ## Befunde
 
-* `beispiel_ausnahme9` und `gleichgestellt_frei`: Die Fälle des § 9 Abs 1 (Familie; unbebaute Grundstücke bis 300 m² bei
+* `beispiel_ausnahme9` und `beispiel_gleichgestellt`: Die Fälle des § 9 Abs 1 (Familie; unbebaute Grundstücke bis 300 m² bei
   bewilligter Teilung) nehmen die Genehmigungspflicht weg; die Gleichstellung nach § 3 nimmt nur die Pflicht für Ausländer
   nach § 7 weg, die nach § 4 bleibt.
-* `ausschluss_gdw` und `ausschluss_macht_nein` (beide ausgewiesen): Jeder festgestellte Fall des § 6 Abs 2 lit a bis g macht die
-  Voraussetzungen des § 6 `nein`, was immer zu Abs 1 festgestellt ist.
 * `litA_ohne_ausnahme_einig`: Steht fest, dass ein Betrieb mit Wohnsitz in Frage kommt, führen beide Lesarten der lit a zum
   selben Ergebnis; sie gehen nur beim Ausnahmeteil auseinander (`beispiel_litA_abhaengig`).
 * `pfand_offen_gdw`: Beim Pfandrecht hängt der Tatbestand des § 7 Abs 1 lit f genau dann an der Lesart, wenn von den beiden Merkmalen
   (Kreditinstitut oder Versicherung; nur Vormerkung) genau eines zutrifft. Das betrifft etwa das Kreditinstitut, das
   sein Pfandrecht einverleiben lässt.
-* `auslaender8_ja_gdw` (ausgewiesen): Ohne Gleichstellung und ohne Staatsvertrag sind die Voraussetzungen des § 8 Abs 1 genau dann erfüllt, wenn alle vier
-  literae erfüllt sind, soweit sie den Fall betreffen.
 * Die Voraussetzungen des § 6 (`voraussetzung6`) sind ohne den zweiten Teil der lit c gerechnet; für Land und Gemeinde ist
   ein `nein` daraus nicht verlässlich.
 * `fuenf_jahre_grenze`: § 7 Abs 1 lit e erfasst einen Erwerb vor weniger als fünf Jahren: vier vollendete Jahre ja, fünf
   nein.
+
+Kein Befund, nur Entfaltung der Definitionen: `ausschluss_gdw`, `ausschluss_macht_nein`, `gleichgestellt_frei`,
+`auslaender8_vertrag`, `auslaender8_ja_gdw`.
 
 ## Lesarten
 
@@ -97,13 +96,15 @@ Keine Entscheidung zu §§ 3 bis 9 VGVG gefunden.
 * § 7 Abs 2 (Notare, Firmenbuch): nicht modelliert.
 * § 8 Abs 1 lit b mit § 15a: nur als Tatsache „Erklärung beigelegt“. § 8 Abs 2 „soweit“: ein teilweises Entgegenstehen
   eines Staatsvertrags ist nicht modelliert.
-* §§ 15a und 32: nicht gelesen.
+* § 6a (Erklärungspflicht bei unbebauten Baugrundstücken) und §§ 10 bis 32 (Auflagen, Behörden, Verfahren, Versteigerung,
+  Erbschaft, Grundbuch, Strafen): nicht modelliert, auch nicht § 27 (ohne Genehmigung darf das Rechtsgeschäft nicht
+  durchgeführt werden; mit der Versagung wird es rückwirkend unwirksam).
 * Übergangsrecht (§§ 33, 34 und 36, gelesen): Vor dem 1. Jänner 1994 abgeschlossene, damals genehmigungsfreie
   Rechtsgeschäfte unterliegen dem Gesetz nicht (§ 33 Abs 1); für die Erklärungspflicht bei Baugrundstücken gilt die Fassung
   LGBl.Nr. 5/2019 nur für spätere Erwerbe (§ 34 Abs 2). Das Modell rechnet die genannte Fassung und sagt nichts über ältere
   Rechtsgeschäfte.
 -/
--- Modultabelle: §§ 3, 4, 6 bis 9 VGVG (Genehmigungspflicht, Voraussetzungen, Ausländer) | `ausschluss_gdw`, `pfand_offen_gdw`, `auslaender8_ja_gdw`
+-- Modultabelle: §§ 3, 4, 6 bis 9 VGVG (Genehmigungspflicht, Voraussetzungen, Ausländer) | `pfand_offen_gdw`, `litA_ohne_ausnahme_einig`
 
 namespace AustrianLawLean.VGVG.Genehmigung
 
@@ -299,7 +300,7 @@ def auslaender8 (gleichgestellt staatsvertrag : Wertung) (landForstlich unbebaut
 
 /-! ## Sätze -/
 
-/-- Der Ausschluss steht genau dann fest, wenn einer der Fälle lit a bis g feststeht. -/
+/-- Der Ausschluss steht genau dann fest, wenn einer der Fälle lit a bis g feststeht (ausgewiesen). -/
 theorem ausschluss_gdw (p : Pruefung) :
     ausschluss p = ja ↔ p.entzug = ja ∨ p.ueberhoehterPreis = ja ∨ p.grossgrundOderJagd = ja ∨
       p.bewirtschaftungNichtGesichert = ja ∨ p.agrarverfahren = ja ∨ p.umgehung = ja ∨ p.landwirtVorrang = ja := by
@@ -314,10 +315,10 @@ theorem ausschluss_macht_nein (art : GrundArt) (ferien : Bool) (p : Pruefung) (h
   rw [h]
   cases grundVoraussetzung art p <;> cases (if ferien then p.ferienNutzungZulaessig else ja) <;> rfl
 
-/-- Steht fest, dass „ein solches“ in Frage kommt, sind beide Lesarten der lit a gleich. -/
+/-- Steht fest, dass „ein solches“ in Frage kommt, führen beide Lesarten der lit a zum selben Ergebnis: Es zählen das
+    Interesse am Bauernstand, die Selbstbewirtschaftung und der Wohnsitz im Betrieb. -/
 theorem litA_ohne_ausnahme_einig (p : Pruefung) (h : p.kommtNichtInFrage = nein) :
-    litA p = zusammen (und p.bauernstandInteresse (und p.selbstBewirtschaftet p.wohnsitzImBetrieb))
-      (und p.bauernstandInteresse (und p.selbstBewirtschaftet p.wohnsitzImBetrieb)) := by
+    litA p = und p.bauernstandInteresse (und p.selbstBewirtschaftet p.wohnsitzImBetrieb) := by
   unfold litA
   rw [h]
   cases p.bauernstandInteresse <;> cases p.selbstBewirtschaftet <;> cases p.wohnsitzImBetrieb <;>
@@ -341,7 +342,8 @@ theorem gleichgestellt_frei (a : Auslaender) (h : a.gleichgestellt = ja) : ausla
 theorem auslaender8_vertrag (g : Wertung) (l b e : Bool) (v s i : Wertung) : auslaender8 g ja l b e v s i = none := by
   cases g <;> rfl
 
-/-- **Ohne Gleichstellung und Staatsvertrag** sind die Voraussetzungen genau dann erfüllt, wenn lit a bis d erfüllt sind. -/
+/-- Ohne Gleichstellung und Staatsvertrag sind die Voraussetzungen genau dann erfüllt, wenn lit a bis d erfüllt sind
+    (ausgewiesen). -/
 theorem auslaender8_ja_gdw (l b e : Bool) (v s i : Wertung) :
     auslaender8 nein nein l b e v s i = some ja ↔
       (l = true → v = ja) ∧ (b = true → e = true) ∧ s = ja ∧ i = ja := by
@@ -434,10 +436,13 @@ theorem beispiel_ausl8 :
     auslaender8 nein offen true false false ja ja ja = some offen ∧
     auslaender8 ja nein true false false ja ja ja = none := by decide
 
+/-- § 3 nimmt die Pflicht nach § 7 weg. -/
+theorem beispiel_gleichgestellt : auslaenderPflicht { pfandBank with gleichgestellt := ja } = nein :=
+  gleichgestellt_frei _ rfl
+
 /-! ## Weitere Grenzfälle und Anwendungen -/
 
 example : auslaenderPflicht { pfandBank with ausnahme := { keineAusnahme with familie := true } } = nein := by decide
-example : auslaenderPflicht { pfandBank with gleichgestellt := ja } = nein := gleichgestellt_frei _ rfl
 example : auslaenderTatbestand pfandBank = offen := (pfand_offen_gdw _ rfl).2 (by decide)
 example : auslaender8 nein ja true false false ja ja ja = none := auslaender8_vertrag _ _ _ _ _ _ _
 example := litA_ohne_ausnahme_einig beispielLandwirt rfl

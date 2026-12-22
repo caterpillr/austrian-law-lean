@@ -69,3 +69,13 @@ Geprüft: die drei Module, `Fragen/GrundverkehrDrei.lean` und der Eintrag in `si
 | 2 | `versagt_schliesst_voraussetzungen_aus`: Prosa sprach von einem vorliegenden statt einem durchschlagenden Grund | Befund und Docstring berichtigt |
 | 3 | VGVG: Befund zu `auslaender8_ja_gdw` ohne Gleichstellung; § 9 und § 3 bei Ausländern ohne Beispiel; StGVG: unbewiesener Nachsatz zu `z1_ohne_landwirt_nein` | Befund ergänzt, Beispiele ergänzt, Nachsatz als Lesart geführt |
 | 4 | Sätze ohne anwendendes Beispiel, nie erreichte Ausgänge, Kennzeichnung als ausgewiesen, Land und Gemeinde bei § 6, Wortwahl | Beispiele ergänzt, Befunde gekennzeichnet und eingeschränkt |
+
+## Nachtrag: abschließende Durchsicht (22. 12. 2026)
+
+| Fund | Getan |
+|---|---|
+| `SbgGVG/Genehmigung.lean`: § 9 Abs 1 Z 8 lit a war auf eine Lesart der Fläche festgelegt, ohne Satz zum Unterschied | bei rein landwirtschaftlichen Grundstücken bis 0,1 ha `offen` (`eintrittFlaeche`, `eintrittsrecht_offen_gdw`, `beispiel_eintrittsrecht_landwirtschaftlich`) |
+| `StmkGVG/Genehmigung.lean`: alle Befunde und die Schlüsselsätze der Modultabelle entfalteten nur Definitionen | zwei Befunde mit eigenem Beweis (`verpachtung_pflicht_im_geltungsbereich`, `nichtlandwirt_nur_ohne_interessenten`), die übrigen Sätze ausgewiesen und aus den Befunden genommen |
+| `VGVG/Genehmigung.lean`: `ausschluss_gdw` und `auslaender8_ja_gdw` als Befund und Schlüsselsatz; `litA_ohne_ausnahme_einig` umständlich formuliert | ausgewiesen und aus Befunden und Modultabelle genommen; Satz nennt das Ergebnis selbst |
+| `Fragen/GrundverkehrDrei.lean`: Annahme zur Staatsangehörigkeit betraf die Verpächterin; § 4 StGVG stellt auf die Person ab, die das Recht erwirbt | Annahme betrifft die Pächterin |
+| §§ 6a, 10 bis 32 VGVG und §§ 29, 31 StGVG fehlten unter ‚Nicht modelliert‘ | ergänzt, mit der zivilrechtlichen Wirkung |
