@@ -349,6 +349,8 @@
         "AustrianLawLean/EO/Sicherungsexekution374.lean",
         "AustrianLawLean/EO/Ueberweisung303.lean",
         "AustrianLawLean/EO/Unterlassung355.lean",
+        "AustrianLawLean/EO/Verfuegungsbewilligung391.lean",
+        "AustrianLawLean/EO/Verfuegungskosten393.lean",
         "AustrianLawLean/EO/Verkauf264.lean",
         "AustrianLawLean/EO/Verwalter308.lean",
         "AustrianLawLean/EO/Verwertung269.lean",
@@ -1194,6 +1196,7 @@
       "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/EO/Pfaendung294.lean",
+        "AustrianLawLean/EO/Verfuegungsbewilligung391.lean",
         "AustrianLawLean/EO/Verwalter308.lean",
         "AustrianLawLean/ZPO/Zustellungsbevollmaechtigter.lean"
       ]
@@ -6520,6 +6523,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-19",
       "dateien": [
+        "AustrianLawLean/EO/Verfuegungsrekurs402.lean",
         "AustrianLawLean/ZPO/Rekurs514.lean"
       ]
     },
@@ -6546,6 +6550,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-19",
       "dateien": [
+        "AustrianLawLean/EO/Verfuegungsrekurs402.lean",
         "AustrianLawLean/ZPO/Rekursverfahren521.lean"
       ]
     },
@@ -6637,6 +6642,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-19",
       "dateien": [
+        "AustrianLawLean/EO/Verfuegungsrekurs402.lean",
         "AustrianLawLean/ZPO/Revisionsrekurs526.lean"
       ]
     },

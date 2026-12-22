@@ -14,6 +14,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/EO/Mietzins382k.lean",
         "AustrianLawLean/Faelle/Altbauwohnung.lean",
         "AustrianLawLean/Fragen/Miete.lean",
         "AustrianLawLean/Fragen/Mietvertragscheck.lean",
@@ -65,6 +66,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/EO/Mietzins382k.lean",
         "AustrianLawLean/Faelle/Mietshaus.lean",
         "AustrianLawLean/Fragen/Mietvertragscheck.lean",
         "AustrianLawLean/GrStG/Steuer.lean",
@@ -105,6 +107,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/EO/Mietzins382k.lean",
         "AustrianLawLean/Fragen/Mietvertragscheck.lean",
         "AustrianLawLean/MRG/Kuendigung.lean",
         "AustrianLawLean/MRG/Mietvertrag.lean",
@@ -658,6 +661,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/EO/Mietzins382k.lean",
         "AustrianLawLean/MRG/VeraenderungErsatz.lean"
       ]
     },
@@ -697,6 +701,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/EO/Verfuegungsantrag389.lean",
         "AustrianLawLean/MRG/Verfahren.lean"
       ]
     },
@@ -932,6 +937,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/EO/Mietzins382k.lean",
         "AustrianLawLean/MRG/BestimmungenBestehendeMietvertraege.lean"
       ]
     },

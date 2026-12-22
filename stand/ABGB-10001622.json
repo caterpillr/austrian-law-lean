@@ -7463,6 +7463,7 @@
       "hash_stand": "2026-12-14",
       "dateien": [
         "AustrianLawLean/ABGB/BestandAufhebung.lean",
+        "AustrianLawLean/EO/Mietzins382k.lean",
         "AustrianLawLean/EO/Zwangsverwaltung332.lean"
       ]
     },
@@ -11909,7 +11910,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/ABGB/EhegattenVertretung.lean"
+        "AustrianLawLean/ABGB/EhegattenVertretung.lean",
+        "AustrianLawLean/EO/Ehewohnung382j.lean"
       ]
     },
     {
