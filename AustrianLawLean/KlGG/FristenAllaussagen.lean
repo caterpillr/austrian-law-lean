@@ -87,10 +87,19 @@ theorem rueckstand_nein_mono_monate (r : Fristende.Regel) (k : Fristende.Fristka
   have hn' := rechtzeitig_ja_mono_ende _ _ stichtag.toTag (fristEndeAb_mono_monate r k mahnung n n' hd h2000 h).1 hn
   unfold rueckstandUeberFrist; rw [hn']; rfl
 
+/-- Beispiele zu `fristEndeAb_mono_monate`, `rueckstand_ja_mono_monate` und `rueckstand_nein_mono_monate` mit der Mahnung vom 15. Jänner 2027. -/
+example : (fristEndeAb .zivilrecht Pachtzins.beispielKalender ⟨2027, 1, 15⟩ 1).frueh ≤
+    (fristEndeAb .zivilrecht Pachtzins.beispielKalender ⟨2027, 1, 15⟩ 3).frueh :=
+  (fristEndeAb_mono_monate _ _ _ 1 3 (by decide) (by decide) (by decide)).1
+example : rueckstandUeberFrist .zivilrecht Pachtzins.beispielKalender ⟨2027, 1, 15⟩ ⟨2027, 4, 16⟩ 2 = .ja :=
+  rueckstand_ja_mono_monate _ _ _ _ 2 3 (by decide) (by decide) (by decide) (by decide)
+example : rueckstandUeberFrist .zivilrecht Pachtzins.beispielKalender ⟨2027, 1, 15⟩ ⟨2027, 2, 15⟩ 3 = .nein :=
+  rueckstand_nein_mono_monate _ _ _ _ 1 3 (by decide) (by decide) (by decide) (by decide)
+
 /-- **§ 6 Abs 2 lit d gegen § 12 Abs 2 lit a, für jedes Datum:** Dauert der Rückstand eines Generalpächters nach der Mahnung länger als
     drei Monate (`ja`), dann bei gleicher Mahnung der eines Unterpächters länger als einen Monat. Die Umkehrung gilt nicht
     (`rueckstand_umkehrung_gilt_nicht`). Gilt für jede Verschiebungsregel; die Lesart zum Fristbeginn (ab der Mahnung) ist die von
-    `rueckstandUeberFrist`. Ergänzt den Beispielsatz `rueckstandsfrist_beispiele` aus `KlGG/Kuendigung.lean` (er bleibt unverändert) durch den
+    `rueckstandUeberFrist`. Ergänzt den Beispielsatz `rueckstandsfrist_beispiele` aus `KlGG/Kuendigung.lean` durch den
     Allsatz. -/
 theorem generalpaechter_ja_dann_unterpaechter_ja (r : Fristende.Regel) (k : Fristende.Fristkalender) (mahnung stichtag : Datum)
     (hd : mahnung.gueltig = true) (h2000 : 2000 ≤ mahnung.jahr)
