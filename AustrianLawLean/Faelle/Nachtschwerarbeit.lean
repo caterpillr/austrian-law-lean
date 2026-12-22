@@ -23,17 +23,19 @@ Anspruch auf das Sonderruhegeld?
 
 * **Nachtschwerarbeit durch die Temperatur (`fall_nachtschwerarbeit`).** Die Schicht hat acht Nachtstunden, die
   Arbeitsbereitschaft fällt nicht erheblich an: Nachtarbeit. Bei minus 24 Grad ist die Raumtemperatur „niedriger als –21 Grad“
-  (Z 3), bei überwiegendem Aufenthalt im Kühlraum also Nachtschwerarbeit (in der engen wie in der weiten Lesart). Bleiben alle
+  (Z 3), bei überwiegendem Aufenthalt im Kühlraum also Nachtschwerarbeit; schon die enge Lesart trägt das (`kuehlraumZ3`). Bleiben alle
   Belastungen offen, ist das Ergebnis offen, steht die Schichtlänge unter sechs Stunden, steht Nein fest.
 * **Nachtschwerarbeitsmonate nach der Zwölf-Tage-Regel (`fall_monate`).** Jänner (9 Tage) und März (8 Tage) haben mindestens
   sechs Tage. Februar hat nur 4 Tage, zählt aber, weil Jänner und Februar zusammen 13 Tage haben (zwölf genügen). Auch der
   April mit nur 5 Tagen zählt, weil März und April zusammen 13 Tage haben. Hätte sie im März nur 5 Tage gearbeitet, wäre der
   April kein Nachtschwerarbeitsmonat: 5 und 5 sind 10, mit dem Februar 14, und die Achtzehn-Tage-Regel ist nicht erreicht.
 * **Beitrag (`fall_beitrag`).** Im April, einem Nachtschwerarbeitsmonat, beträgt der Beitrag 2 vH von 3.200 Euro,
-  das sind 64 Euro (ohne Sonderzahlung). Das gilt unter der Annahme, dass im Jahr keine Verordnung nach Art. XI Abs. 5 den Satz
+  das sind 64 Euro (ohne Sonderzahlung); dass der April ein solcher Monat ist, rechnet der Satz aus den Tagen. Das gilt unter der Annahme, dass im Jahr keine Verordnung nach Art. XI Abs. 5 den Satz
   von 2 vH geändert hat; eine solche Verordnung wurde nicht gesucht.
 * **Sonderruhegeld (`fall_sonderruhegeld`).** Mit 52 Jahren, 200 Beitragsmonaten in den letzten 360 Kalendermonaten (mehr als
-  die Hälfte, also 180 und mehr) und ohne Erwerbstätigkeit hat sie dem Grunde nach Anspruch; mit 51 Jahren nicht.
+  die Hälfte, also 180 und mehr) und ohne Erwerbstätigkeit hat sie nach dem Wortlaut von Art. X Abs. 1 dem Grunde nach Anspruch;
+  mit 51 Jahren nicht. Die Einkommensgrenze (551,10 Euro) ist ein nicht aus dem RIS gelesener Beispielwert und wird hier nicht
+  gebraucht.
 
 ## Verwendete Normen
 
@@ -63,7 +65,7 @@ def nachtarbeitSchicht : Wertung := nachtarbeit (22 * 60) 480 .nein
 
 /-- Die Belastungen: Z 3 (Kühlraum) aus Temperatur und überwiegendem Aufenthalt, alle anderen offen. -/
 def belastungen : Belastungen :=
-  { z3Kuehlraum := Wertung.ofBool (kuehlraumEng true (kuehlraumTemperaturZ3 (-24)) false) }
+  { z3Kuehlraum := kuehlraumZ3 true (kuehlraumTemperaturZ3 (-240)) false }
 
 /-- **Satz (Nachtschwerarbeit, alle Ausgänge):** Die Schicht ist Nachtschwerarbeit; bei einer Schicht unter sechs Stunden steht
     Nein fest (auch mit der Kühlraum-Belastung); ohne eine entschiedene Belastung wäre das Ergebnis offen. -/
@@ -84,9 +86,11 @@ theorem fall_monate :
     nachtschwerarbeitsmonat true false false ⟨5, 5, 4, 9, 0, 0⟩ = false := by
   decide
 
-/-- **Satz (Beitrag im April):** 2 vH von 3.200 Euro sind 64 Euro (6.400 Cent, 640.000 Hundertstelcent), ohne Sonderzahlung. -/
+/-- **Satz (Beitrag im April):** Aus den Tagen folgt, dass der April ein Nachtschwerarbeitsmonat ist; 2 vH von 3.200 Euro sind 64
+    Euro (6.400 Cent, 640.000 Hundertstelcent), ohne Sonderzahlung. -/
 theorem fall_beitrag :
-    beitragMonat true satzGesetz 320000 0 = 640000 ∧ beitragMonat true satzGesetz 320000 0 / 100 = 6400 := by
+    beitragMonat (nachtschwerarbeitsmonat true false false ⟨5, 8, 4, 9, 0, 0⟩) satzGesetz 320000 0 = some 640000 ∧
+    beitragHundertstelCent satzGesetz 320000 0 / 100 = 6400 := by
   decide
 
 /-- **Satz (Sonderruhegeld):** Mit 52 Jahren Anspruch dem Grunde nach, mit 51 nicht. -/
