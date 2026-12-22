@@ -47,6 +47,23 @@ Annahmen (Lesarten):
   `nein`), ist der Ausschluss `nein`, auch wenn die Voraussetzungen zutreffen. Ohne Mitfahrt mit Willen gilt dasselbe bei
   offenem Wissen (`mitfahrer_ohne_willen`, ausgewiesen).
 
+## Rechtsprechung
+
+OGH-Rechtssätze zu § 4 VOEG, abgefragt am 22. 12. 2026 (RIS-Web, Justiz, ‚VOEG §4‘: sieben Rechtssätze). Die Entscheidungstexte sind
+nicht gelesen. Mehrere Sätze sind zu früheren Fassungen oder zum VerkOG ergangen; § 4 ist seit 23. 12. 2023 neu gefasst.
+
+* RS0128775 (ECLI:AT:OGH0002:2013:RS0128775): Die §§ 4 und 5 VOEG umschreiben die früheren Entschädigungstatbestände des § 2 VerkOG;
+  der Fachverband hat in den aufgezählten Fällen, darunter vorsätzliche Schädigung, Personen- und Sachschäden zu ersetzen.
+* RS0126190 (ECLI:AT:OGH0002:2010:RS0126190): »Es besteht kein Zweifel daran, dass der Fachverband nicht nur für Ansprüche aus einem vom Gegner verschuldeten Unfall, sondern auch für auf das EKHG gestützte Schadenersatzforderungen einzustehen hat.« Das Modell verlangt kein Verschulden.
+* RS0126188 (ECLI:AT:OGH0002:2010:RS0126188): Auch für die Haftung nach § 4 Abs 1 Z 2 müssen adäquat verursachte Schäden vorliegen.
+  Die Verursachung ist im Modell die Eingabe `durchFahrzeug`.
+* RS0080553 (ECLI:AT:OGH0002:1983:RS0080553, zu § 152 VersVG): Der Ausschluss wegen vorsätzlicher Herbeiführung durch den
+  mitversicherten Lenker erstreckt sich nicht auf den Halter. Ob der Versicherer zur Deckung nicht verpflichtet ist, bleibt daher eine
+  eigene Eingabe (`keineDeckungspflicht`) neben `vorsaetzlich` und `rechtswidrig`.
+* RS0122848, RS0122849 (ECLI:AT:OGH0002:2007:RS0122848, ECLI:AT:OGH0002:2007:RS0122849) und RS0128776
+  (ECLI:AT:OGH0002:2013:RS0128776) betreffen die Passivlegitimation, die Vorleistung bei strittiger Deckung und die Einwendungen nach
+  § 4 Abs 2; das ist nicht modelliert.
+
 ## Nicht modelliert
 
 * §§ 1 bis 3 (Zweck, Fachverband als Verpflichteter, Anspruchsberechtigte: nur wer in einem Entschädigungsfall einen Personen-

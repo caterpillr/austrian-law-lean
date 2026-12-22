@@ -39,7 +39,8 @@ open AustrianLawLean.PolBEG.Verfahren in
 /-- **Frage:** Ich habe meinen Antrag am 2. 3. 2026 beim Innenministerium eingebracht, es gibt noch keinen Bescheid. Kann ich am
 4. 5. 2026 schon gegen den Bund klagen?
     **Antwort:** Offen. Die drei Monate sind noch nicht abgelaufen; ob es neben Bescheid und Zeitablauf noch andere Wege gibt, sagt
-    § 9 Abs 1 PolBEG nicht ausdrücklich. Liest man die Aufzählung als abschließend, ist die Antwort Nein. -/
+    § 9 Abs 1 PolBEG nicht ausdrücklich. Liest man die Aufzählung als abschließend, ist die Antwort Nein; so stellt es das OLG Wien
+    (14 R 47/25x, 2. 5. 2025, zweite Instanz, beiläufig) dar. -/
 theorem frage_polbeg_klage :
     klageOhneVerzichtW false ⟨2026, 3, 2⟩ ⟨2026, 5, 4⟩ .offen = .offen ∧
     klageOhneVerzichtW false ⟨2026, 3, 2⟩ ⟨2026, 5, 4⟩ .ja = .nein := by

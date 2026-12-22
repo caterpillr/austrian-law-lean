@@ -43,6 +43,14 @@ Annahmen (Lesarten):
   nach dem Fristende fest, für jeden Antragstag und Klagetag. Mit Bescheid braucht es keine Wartezeit (`klage_bescheid`,
   ausgewiesen); das sagt nichts über Verjährung oder Verzicht.
 
+## Rechtsprechung
+
+Abgefragt am 22. 12. 2026 (RIS-Web, Justiz): Normsuche ‚PolBEG §9‘ ohne Treffer, Wortsuche ‚PolBEG‘ sechs Entscheidungen.
+
+* OLG Wien 14 R 47/25x vom 2. 5. 2025 (ECLI:AT:OLG0009:2025:01400R00047.25X.0502.000), zweite Instanz: »Die klagsweise Geltendmachung ist gemäß § 9 Abs 1 PolBEG erst nach Erlassung eines Bescheids oder nach Ablauf dreier Monate nach Einlangen eines Antrags beim BMI möglich. Bevor diese Voraussetzungen erfüllt sind, ist der Rechtsweg unzulässig.« Das entspricht der abschließenden Lesart
+  (`abschliessend` = `ja`). Die Aussage steht dort als Darstellung des Verfahrens; entschieden wurde eine Klage auf Auszahlung eines
+  bereits zuerkannten Betrags. Ein Höchstgericht wurde dazu nicht gefunden; die Eingabe bleibt beim Aufrufer.
+
 ## Nicht modelliert
 
 * Der Verzicht nach dem Bescheid (§ 9 Abs 1 ‚soweit … verzichtet‘): offen, siehe Annahmen.
@@ -58,7 +66,7 @@ Annahmen (Lesarten):
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 8 Abs 2, 9 Abs 1 PolBEG | `gutachten_grenze`, `gutachten_hundertstel_grenze`, `gutachten_einheiten`, `klage_lesarten`
+-- Modultabelle: §§ 8 Abs 2, 9 Abs 1 PolBEG | `gutachten_grenze`, `gutachten_hundertstel_grenze`, `gutachten_einheiten`, `klage_lesarten`, `klage_vor_ablauf_olg`
 
 namespace AustrianLawLean.PolBEG.Verfahren
 
@@ -118,6 +126,17 @@ theorem klage_lesarten :
     klageOhneVerzichtW false ⟨2026, 1, 15⟩ ⟨2026, 4, 15⟩ .offen = .offen ∧
     klageOhneVerzichtW false ⟨2026, 1, 15⟩ ⟨2026, 4, 16⟩ .offen = .ja := by
   decide
+
+/-- **Rechtsprechungssatz (OLG Wien 14 R 47/25x vom 2. 5. 2025, ECLI:AT:OLG0009:2025:01400R00047.25X.0502.000; zweite Instanz,
+beiläufig):** Ohne Bescheid und bis zum Ablauf dreier Monate ist der Rechtsweg unzulässig. Das ist die abschließende Lesart, die der
+Wortlaut allein nicht ausspricht; für jeden Antragstag und jeden Klagetag bis zum Fristende. -/
+theorem klage_vor_ablauf_olg (e k : Datum) (h : Datum.lt (Datum.plusMonate e 3) k = false) :
+    klageOhneVerzichtW false e k .ja = .nein := by
+  simp [klageOhneVerzichtW, dreiMonateAbgelaufen, h]
+
+/-- **Beispiel (angewandt):** Antrag am 2. 3. 2026, Klage am 4. 5. 2026 ohne Bescheid. -/
+example : klageOhneVerzichtW false ⟨2026, 3, 2⟩ ⟨2026, 5, 4⟩ .ja = .nein :=
+  klage_vor_ablauf_olg _ _ (by decide)
 
 /-- **Beispiel (angewandt):** Antrag am 2. 3. 2026, Klage am 3. 6. 2026. -/
 example : klageOhneVerzichtW false ⟨2026, 3, 2⟩ ⟨2026, 6, 3⟩ .offen = .ja :=

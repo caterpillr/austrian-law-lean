@@ -34,6 +34,10 @@ Annahmen (Lesarten):
   nicht vor dem Antragsmonat und nicht nach dem Sterbemonat liegt; ohne Sterbemonat ab dem Antragsmonat (`bezug_lebend`,
   ausgewiesen). Zahlenbeispiele zeigen die Randfälle (`bezug_grenzen`).
 
+## Rechtsprechung
+
+Abgefragt am 22. 12. 2026 (RIS-Web): Justiz und VwGH zu ‚KGEG §4‘ keine Treffer.
+
 ## Nicht modelliert
 
 * § 4 Abs 2: Die Leistung gilt nicht als Einkommen bei Ausgleichszulagen. Das betrifft andere Gesetze; hier nicht geprüft.

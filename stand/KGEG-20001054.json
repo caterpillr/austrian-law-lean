@@ -56,5 +56,43 @@
         "AustrianLawLean/KGEG/Hoehe.lean"
       ]
     }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "KGEG §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KGEG/Anspruch.lean"
+      ],
+      "notiz": "Sechs Rechtssätze am 22. 12. 2026: RS0119500, RS0117915, RS0116513, RS0116324, RS0116514, RS0115954"
+    },
+    {
+      "gesichtet": [],
+      "norm": "KGEG §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KGEG/Anspruch.lean"
+      ],
+      "notiz": "keine Treffer (22. 12. 2026)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "KGEG §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KGEG/Hoehe.lean"
+      ],
+      "notiz": "keine Treffer (22. 12. 2026)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "KGEG §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KGEG/Hoehe.lean"
+      ],
+      "notiz": "keine Treffer (22. 12. 2026)"
+    }
   ]
 }

@@ -69,5 +69,34 @@
         "AustrianLawLean/PolBEG/Anspruch.lean"
       ]
     }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "PolBEG §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PolBEG/Anspruch.lean"
+      ],
+      "notiz": "Normsuche ohne Treffer (22. 12. 2026); Wortsuche PolBEG sechs Entscheidungen, siehe Modulkopf"
+    },
+    {
+      "gesichtet": [],
+      "norm": "PolBEG §2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PolBEG/Anspruch.lean"
+      ],
+      "notiz": "Normsuche ohne Treffer (22. 12. 2026); Wortsuche PolBEG sechs Entscheidungen, siehe Modulkopf"
+    },
+    {
+      "gesichtet": [],
+      "norm": "PolBEG §9",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PolBEG/Verfahren.lean"
+      ],
+      "notiz": "Normsuche ohne Treffer (22. 12. 2026); Wortsuche PolBEG sechs Entscheidungen, siehe Modulkopf"
+    }
   ]
 }

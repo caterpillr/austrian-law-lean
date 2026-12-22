@@ -44,5 +44,17 @@
         "AustrianLawLean/VOEG/Sachschaden.lean"
       ]
     }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "VOEG §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VOEG/Anspruch.lean",
+        "AustrianLawLean/VOEG/Sachschaden.lean"
+      ],
+      "notiz": "Sieben Rechtssätze gesichtet am 22. 12. 2026: RS0122849, RS0128775, RS0128776, RS0122848, RS0080553, RS0126190, RS0126188"
+    }
   ]
 }

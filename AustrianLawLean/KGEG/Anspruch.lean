@@ -38,6 +38,19 @@ Annahmen (Lesarten):
 * **Z 2 allein genügt für den Personenkreis (`ein_grund_genuegt`, ausgewiesen):** Sind die Staatsbürgerschaft, die Festnahme nach
   Z 2 und deren Gründe gegeben, ist der Personenkreis erfüllt, gleich was zu Z 1 und Z 3 eingegeben ist.
 
+## Rechtsprechung
+
+OGH-Rechtssätze zu § 1 KGEG, abgefragt am 22. 12. 2026 (RIS-Web, Justiz, ‚KGEG §1‘: sechs Rechtssätze; ‚KGEG §4‘ und VwGH zu
+§§ 1, 4: keine Treffer). Die zugehörigen Entscheidungstexte sind nicht gelesen.
+
+* RS0117915 (ECLI:AT:OGH0002:2003:RS0117915): »Ein Leistungsanspruch nach dem Kriegsgefangenenentschädigungsgesetz setzt den aufrechten Besitz der österreichischen Staatsbürgerschaft voraus.« Die Eingabe `oesterreicherin` meint daher die Staatsbürgerschaft im Zeitpunkt der Leistung.
+* RS0116513 (ECLI:AT:OGH0002:2002:RS0116513, zu § 1 idF BGBl. I Nr. 40/2002): § 1 ist eine Einschränkung auf Personen, die schon während der Gefangenschaft österreichische Staatsbürger waren, nicht zu entnehmen. Das Modell fragt danach nicht.
+* RS0116514 (ECLI:AT:OGH0002:2002:RS0116514, zu § 1 idF BGBl. I Nr. 40/2002): Erfasst sind nicht nur Festnahmen und Anhaltungen durch fremde Staaten, sondern auch durch Organisationen wie Partisanen oder Aufständische. Das gehört zu den Eingaben `festgenommenZ2` und `festgenommenZ3`.
+* RS0119500 (ECLI:AT:OGH0002:2004:RS0119500, zu § 1 idF BGBl. I Nr. 40/2002): »Das Deutsche Reich stellt keine ausländische Macht im Sinn des § 1 Z 2 KGEG dar« (Fall: vom NS-Regime deportierte Kärntner Slowenen). Auch das ist beim Eingeben zu beachten.
+* RS0116324 (ECLI:AT:OGH0002:2002:RS0116324, zu § 1 idF BGBl. I Nr. 142/2000): Zivilinternierung fiel damals nicht unter § 1; die Novelle BGBl. I Nr. 40/2002 hat das geändert. RS0115954 betrifft einen Gesetzesprüfungsantrag zu § 1 Z 1 idF BGBl. I Nr. 142/2000. Beide gelten der früheren Fassung.
+
+Keiner dieser Sätze hat eine Entsprechung als eigene Bedingung im Code: Sie bestimmen, wie die Tatsachenfelder auszufüllen sind.
+
 ## Nicht modelliert
 
 * Aus dem übrigen Gesetz: §§ 8 und 9 (Auszahlung), § 10 (Steuer- und Gebührenfreiheit), §§ 13 und 14 (Kostenersatz,
@@ -61,7 +74,7 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 
 /-- Tatsachen und Wertungen zum Personenkreis des § 1 KGEG. Alle Felder sind Pflichtangaben ohne Voreinstellung. -/
 structure Lebenslauf where
-  /-- Österreichische Staatsbürgerschaft (§ 1 Eingangssatz). -/
+  /-- Österreichische Staatsbürgerschaft (§ 1 Eingangssatz), aufrecht (RS0117915). -/
   oesterreicherin : Bool
   /-- § 1 Z 1: Kriegsgefangenschaft im Verlauf des Ersten oder Zweiten Weltkrieges. -/
   kriegsgefangenschaft : Bool

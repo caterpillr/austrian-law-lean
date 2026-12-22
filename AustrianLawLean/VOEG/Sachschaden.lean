@@ -46,6 +46,11 @@ Annahmen (Lesarten):
   ‚nein‘, auch wenn die Kausalität offen ist. Bei verwendetem Gurt und bejahter
   Kausalität macht ein offener Ausschluss den Anspruch offen (`gurt_ausschluss_offen`).
 
+## Rechtsprechung
+
+Zu § 4 Abs 6 enthält keiner der sieben Rechtssätze zu ‚VOEG §4‘ (abgefragt am 22. 12. 2026) eine Aussage; § 7 wurde nicht eigens
+abgefragt.
+
 ## Nicht modelliert
 
 * § 7 betrifft nur Personenschäden. Ob ein Personenschaden vorliegt, ist eine Annahme des Aufrufers, keine Eingabe.
