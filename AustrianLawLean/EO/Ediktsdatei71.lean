@@ -93,7 +93,7 @@ Das Modul `Ediktsdatei71` bildet §§ 71, 71a, 72 und 73 in Definitionen und Sä
 * **Übrige Daten wie § 119 Abs 2 ZPO (`uebrige71a_wie_119ZPO`, `uebrige71a_feiertag`):** Für alle Kalender, Aufnahme- und Stichtage rechnet § 71a Abs 3 wie `ZPO.ZustellungOeffentlichKurator.mitteilungZuLoeschen` ohne längere Bekanntmachungsdauer. Aufnahme am 8. 11. 2026: Monatstag am Feiertag 8. 12.; am 8. und 9. 12. `offen`, ab 10. 12. zu löschen.
 * **Zwei Jahre (`z1_71a_samstag`):** Aufnahme am 12. 12. 2024: Der Tag gleicher Zahl, 12. 12. 2026, ist ein Samstag; bis Montag, 14. 12., `offen`, ab 15. 12. zu löschen, auch von Amts wegen.
 * **Abweisung des Insolvenzantrags (`z3_71a_gegen_49a`):** Für alle Tage: Eine Abweisung mangels kostendeckenden Vermögens erfüllt Z 3 nicht, ist aber ein Grund der Fortsetzung nach § 49a Abs 3 Z 2 (`EO.Zahlungsunfaehigkeit49a.gruende49a`).
-* **Löschung nach Fristende (`loeschung71a1_feiertag`):** Einspruchsfrist nach § 54c Abs 2 ab Zustellung am 24. 11. 2026: Ende am Feiertag 8. 12. oder am 9. 12. (`EO.Bewilligungsverfahren54b.einspruchsfristEnde54c`); am 8. 12. noch nicht zu löschen, am 9. 12. `offen`, ab 10. 12. zu löschen.
+* **Löschung nach Fristende (`loeschung71a1_feiertag`):** Einspruchsfrist nach § 54c Abs 2 ab Zustellung am 24. 11. 2026: rechnerisches Ende am Feiertag 8. 12., verschoben auf den 9. 12. (`EO.Bewilligungsverfahren54b.einspruchsfristEnde54c`); am 8. und 9. 12. noch nicht zu löschen, ab 10. 12. zu löschen.
 * **Akteneinsicht wie § 219 ZPO (`einsicht73_wie_219`, `einsicht73_dritter_wie_219`, `einsicht73_sichten`):** Für alle Sichten und Wertungen rechnet die Einsicht der Parteien in sonstige Aktenstücke wie `ZPO.Akten218.einsichtParteien`. Wo § 73 Satz 2 die Einsicht eines Dritten regelt, rechnet er wie `ZPO.Akten218.einsichtDritte` ohne Zustimmung und ohne entgegenstehende Interessen; wo er nichts sagt (kein glaubhaftes Interesse), schließt § 219 Abs 2 ZPO die Einsicht ohne Zustimmung aus und gibt sie mit Zustimmung beider Parteien. Die Sichten weichen nur bei ausdrücklich entzogenen Aktenstücken ab.
 
 **Annahmen:**
@@ -166,7 +166,7 @@ def verfuegung71 (versteigerungsedikt : Bool) (offenkundigMehrKaufinteressenten 
 
 /-! ## Löschung (§ 71a) -/
 
-/-- **§ 71a Abs 1:** Ist die Tagsatzung, der Termin oder die Frist am Tag `heute` zu löschen? ‚nach dem dort vorgesehenen Termin bzw. dem Fristende‘: Das Ende `ende` ist für eine Tagsatzung oder einen Termin der Tag selbst (`Ende.am`), für eine Frist ihr Ende (etwa `EO.Bewilligungsverfahren54b.einspruchsfristEnde54c`, offener Rahmen). Nach dem spätesten Ende `besteht`, bis zum frühesten ‚nicht geregelt‘, dazwischen `offen`.
+/-- **§ 71a Abs 1:** Ist die Tagsatzung, der Termin oder die Frist am Tag `heute` zu löschen? ‚nach dem dort vorgesehenen Termin bzw. dem Fristende‘: Das Ende `ende` ist für eine Tagsatzung oder einen Termin der Tag selbst (`Ende.am`), für eine Frist ihr Ende (etwa `EO.Bewilligungsverfahren54b.einspruchsfristEnde54c`). Nach dem spätesten Ende `besteht`, bis zum frühesten ‚nicht geregelt‘, dazwischen `offen`.
     * @key p71a/abs1 -/
 def loeschung71a1 (ende : Ende) (heute : KalenderTag) : Ausgang :=
   folgeWenn (Wertung.nicht (ende.rechtzeitig heute.val.toTag))
@@ -336,10 +336,10 @@ theorem loeschung71a1_beispiele :
     loeschung71a1 (.offen (tagNr 2026 12 9) (tagNr 2026 12 11)) (kt 2026 12 10) = .offen := by
   decide +kernel
 
-/-- Einspruchsfrist nach § 54c Abs 2, Zustellung am 24. 11. 2026: Ende am Feiertag 8. 12. oder am 9. 12.; am 8. 12. nicht zu löschen, am 9. 12. `offen`, ab 10. 12. zu löschen. -/
+/-- Einspruchsfrist nach § 54c Abs 2, Zustellung am 24. 11. 2026: rechnerisches Ende am Feiertag 8. 12., verschoben auf den 9. 12.; am 8. und 9. 12. nicht zu löschen, ab 10. 12. zu löschen. -/
 theorem loeschung71a1_feiertag :
     loeschung71a1 (EO.Bewilligungsverfahren54b.einspruchsfristEnde54c argKalender (kt 2026 11 24)) (kt 2026 12 8) = .nichtGeregelt ∧
-    loeschung71a1 (EO.Bewilligungsverfahren54b.einspruchsfristEnde54c argKalender (kt 2026 11 24)) (kt 2026 12 9) = .offen ∧
+    loeschung71a1 (EO.Bewilligungsverfahren54b.einspruchsfristEnde54c argKalender (kt 2026 11 24)) (kt 2026 12 9) = .nichtGeregelt ∧
     loeschung71a1 (EO.Bewilligungsverfahren54b.einspruchsfristEnde54c argKalender (kt 2026 11 24)) (kt 2026 12 10) = .besteht := by
   decide +kernel
 

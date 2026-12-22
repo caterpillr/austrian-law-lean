@@ -141,7 +141,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 74 (102 Treffer, nur die er
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **‚binnen vier Wochen‘ ab ‚Beendigung oder Einstellung‘ (§ 74 Abs 2):** Der Tag der Beendigung zählt nicht mit (§ 125 Abs 1 ZPO über § 78 EO); ob ein Ende an einem Samstag, Sonntag oder Feiertag nach § 126 Abs 2 ZPO verschoben wird, sagt § 74 nicht: `offen` zwischen beiden Enden (`EO.Saeumnis55a.fristEnde56`, `erloschen74_feiertag`). Die Frist des § 54 Abs 2 ZPO für erst danach entstandene Kosten rechnet `ZPO.Kostenentscheidung48.ergaenzungsfristEnde` fest mit der Verschiebung; das ist eine Uneinheitlichkeit der Modelle, keine Rechtsabweichung.
+* **‚binnen vier Wochen‘ ab ‚Beendigung oder Einstellung‘ (§ 74 Abs 2):** Der Tag der Beendigung zählt nicht mit (§ 125 Abs 1 ZPO über § 78 EO); ob ein Ende an einem Samstag, Sonntag oder Feiertag verschoben wird, sagt § 74 nicht. Der Antrag auf Kostenbestimmung ist eine Prozesshandlung; das Ende rückt nach § 126 Abs 2 ZPO über § 78 Abs 1 EO auf den nächsten Werktag (Verfahrensfrist, `EO.Fristart78.ende78`, `erloschen74_feiertag`), gleich wie bei der Frist des § 54 Abs 2 ZPO für erst danach entstandene Kosten (`ZPO.Kostenentscheidung48.ergaenzungsfristEnde`).
 * **‚30 Euro‘ (§ 74a Satz 1):** Ob die Grenze für jede Barauslage oder für ihre Summe gilt, sagt der Text nicht ausdrücklich; das Modell rechnet wie RGZ0000007 (‚Freibetrag‘) mit der Summe der verzeichneten Barauslagen.
 * **‚jedem von ihnen‘ (§ 74b Abs 3):** Ob der Pauschalbetrag für jeden Minderjährigen aus seinem eigenen Gesamtbetrag oder aus dem Gesamtbetrag des Verfahrens zu rechnen ist, sagt der Text nicht: Lesart als Eingabe (`Lesart74b`, `pauschaleMehrere74b_lesarten`).
 * **Nachweis höherer Kosten (§ 74b Abs 4):** Abs 4 verweist nur auf die Pauschalbeträge nach Abs 2 und 3, nicht auf Abs 1 (‚mangels Nachweises höherer Kosten‘); ob der Träger höhere Kosten nachweisen kann, ist `offen` (`pauschal74b`).
@@ -155,7 +155,7 @@ Das Modul `Kosten74` bildet §§ 74 bis 78 in Definitionen und Sätzen ab; alle 
 
 * **Ersatz mit § 41 ZPO (`ersatz74_beispiele`, `aberkennung75_mit_54e`):** Ohne Sonderregel und auf Verlangen rechnet § 74 Abs 1 den Kostenposten mit `ZPO.Kostenersatz41.postenErsatz`; eine Aberkennung nach § 75 (für alle Sichten und Kostenposten bei der Einstellung nach § 54e) oder der Ausschluss nach § 39 Abs 5 gehen vor.
 * **Keine Zinsen nach § 54a ZPO (`zinsen74_gegen_54a`):** Für alle Tage besteht der Zinsanspruch nach § 54a ZPO auf Exekutionskosten nie; ohne Zahlung, wo ihn `ZPO.Kostenzinsen54a.verzugszinsenGeschuldet` gäbe, ist er ausgeschlossen.
-* **Erlöschen (`erloschen74_feiertag`, `erloschen74_ohne_222`, `erloschen74_unerstreckbar`):** Das Ende der vier Wochen liegt zwischen dem rechnerischen Ende und dem Ende nach § 126 Abs 2 ZPO (`EO.Saeumnis55a.fristEnde56`). Beendigung am 27. 11. 2026: rechnerisches Ende am Feiertag 25. 12.; vom 26. bis 28. 12. `offen`, ab 29. 12. erloschen; erst danach entstandene Kosten mit Fristbeginn am 27. 11. erlöschen nach § 54 Abs 2 ZPO ab 29. 12. Beendigung am 1. 7. 2026: ab 30. 7. erloschen, obwohl § 222 ZPO die Frist bis 1. 9. verlängerte. Für alle Kalender, Beendigungstage und Tage nach dem Ende nach § 126 Abs 2 ZPO ist der Anspruch ohne Antrag erloschen; die Frist ist nach § 58 Abs 1 unerstreckbar, eine Wiedereinsetzung im Exekutionsverfahren ausgeschlossen.
+* **Erlöschen (`erloschen74_feiertag`, `erloschen74_ohne_222`, `erloschen74_unerstreckbar`):** Die vier Wochen enden nach § 126 Abs 2 ZPO (`EO.Saeumnis55a.fristEnde56`). Beendigung am 27. 11. 2026: rechnerisches Ende am Feiertag 25. 12., verschoben auf Montag, 28. 12.; ab 29. 12. erloschen; erst danach entstandene Kosten mit Fristbeginn am 27. 11. erlöschen nach § 54 Abs 2 ZPO ebenso ab 29. 12. Beendigung am 1. 7. 2026: ab 30. 7. erloschen, obwohl § 222 ZPO die Frist bis 1. 9. verlängerte. Für alle Kalender, Beendigungstage und Tage nach dem Ende nach § 126 Abs 2 ZPO ist der Anspruch ohne Antrag erloschen; die Frist ist nach § 58 Abs 1 unerstreckbar, eine Wiedereinsetzung im Exekutionsverfahren ausgeschlossen.
 * **Vollstreckbarkeit (`vollstreckbar74_gegen_63a`):** Für alle Lesarten und Tage ab der Erlassung ist ein Kostenbestimmungsbeschluss vollstreckbar; ein am selben Tag erlassener Ersatzbeschluss nach § 63a Abs 2 Satz 3 (`EO.Bewilligung63.exekution63a`) ist es genau dann ebenso, wenn er rechtskräftig ist, vorher in keiner Lesart.
 * **Barauslagen (`belegpflicht74a_sichten`, `aufforderung74a_wie_54b`, `einspruch74a_gegen_54c`):** Ohne Verlangen des Verpflichteten ist die Aufforderung wie nach § 54b Abs 2 Z 3 zu erlassen; mit keinem Grund des § 54c Abs 1 Satz 2 kann der Verpflichtete Einspruch gegen Barauslagen erheben.
 * **Pauschalbetrag (`pauschale74b_grenzen`, `gesamt74b_gegen_54b`, `pauschaleMehrere74b_lesarten`, `betrag74b_wie_63a`):** 5 000 Euro: 100 Euro; 5 000,01 bis 6 000 Euro: 120 Euro; ab 24 000,01 Euro: 500 Euro. Die künftigen Leistungen zählen mit ihrem Jahresbetrag, anders als in § 54b Abs 1 Z 2. Zwei Kinder mit je 3 000 Euro: 200 Euro (je Kind) oder 240 Euro (gemeinsam). ‚mangels Nachweises höherer Kosten‘ rechnet für alle Nachweise wie § 63a Abs 2 Satz 2 und Abs 3 Satz 2.
@@ -246,7 +246,7 @@ inductive Entstehung74 where
   | danach (beginn : KalenderTag)
   deriving DecidableEq
 
-/-- **§ 74 Abs 2:** Ist der Anspruch auf Ersatz am Tag `tag` erloschen? Rechtskräftig zuerkannte Kosten (`zuerkannt`): Abs 2 sagt nichts. Sonst maßgebend ist der Tag des Antrags auf Bestimmung (`antrag`, wenn bis `tag` gestellt), sonst `tag`. Bis zur Beendigung entstandene Kosten: Die vier Wochen (28 Tage) laufen ab der Beendigung oder Einstellung (Tag `beendigung`, zählt nicht mit, § 125 Abs 1 ZPO über § 78); ob ein Ende an einem freien Tag nach § 126 Abs 2 ZPO verschoben wird, sagt § 74 nicht, das Ende liegt im offenen Rahmen der gemeinsamen Tagesfrist `EO.Saeumnis55a.fristEnde56` (`Bewilligung7.rahmen7` zwischen keiner Verschiebung und § 126 Abs 2 ZPO); keine Hemmung nach § 222 ZPO (§ 78 Abs 2 Z 3). Nach dem spätesten Ende erloschen (`besteht`), bis zum frühesten nicht, dazwischen `offen`. Erst danach entstandene: ‚so gilt § 54 Abs. 2 ZPO‘ (`ZPO.Kostenentscheidung48.ergaenzungRechtzeitig`): nach dem Ende dieser Frist erloschen. Vor der Beendigung: ‚nicht geregelt‘. Fristbeginn nach § 54 Abs 2 vor der Beendigung: `none`.
+/-- **§ 74 Abs 2:** Ist der Anspruch auf Ersatz am Tag `tag` erloschen? Rechtskräftig zuerkannte Kosten (`zuerkannt`): Abs 2 sagt nichts. Sonst maßgebend ist der Tag des Antrags auf Bestimmung (`antrag`, wenn bis `tag` gestellt), sonst `tag`. Bis zur Beendigung entstandene Kosten: Die vier Wochen (28 Tage) laufen ab der Beendigung oder Einstellung (Tag `beendigung`, zählt nicht mit, § 125 Abs 1 ZPO über § 78); ein Ende an einem freien Tag rückt nach § 126 Abs 2 ZPO über § 78 Abs 1 (`EO.Saeumnis55a.fristEnde56`, Verfahrensfrist); keine Hemmung nach § 222 ZPO (§ 78 Abs 2 Z 3). Nach dem Ende erloschen (`besteht`), bis dahin nicht. Erst danach entstandene: ‚so gilt § 54 Abs. 2 ZPO‘ (`ZPO.Kostenentscheidung48.ergaenzungRechtzeitig`): nach dem Ende dieser Frist erloschen. Vor der Beendigung: ‚nicht geregelt‘. Fristbeginn nach § 54 Abs 2 vor der Beendigung: `none`.
     * @key p74/abs2/satz1
     * @key p74/abs2/satz2
     * @key p74/abs2/satz3 -/
@@ -258,7 +258,7 @@ def erloschen74 (k : Fristkalender) (zuerkannt : Bool) (beendigung : KalenderTag
   match e with
   | .bisBeendigung =>
     if zuerkannt || tag.val.toTag < beendigung.val.toTag then some .nichtGeregelt
-    else some (folgeWenn (Wertung.nicht ((EO.Saeumnis55a.fristEnde56 k beendigung 28).rechtzeitig stichtag)))
+    else some (folgeWenn (Wertung.nicht ((EO.Saeumnis55a.fristEnde56 .verfahren k beendigung 28).rechtzeitig stichtag)))
   | .danach beginn =>
     if beginn.val.toTag < beendigung.val.toTag then none
     else if zuerkannt || tag.val.toTag < beendigung.val.toTag then some .nichtGeregelt
@@ -314,7 +314,7 @@ inductive Grund74a where
   | sonstiger
   deriving DecidableEq
 
-/-- **§ 74a Satz 3:** Steht dem Verpflichteten der Einspruch gegen die Barauslagen mit dem Grund `g` zu? §§ 54c ff sinngemäß: binnen der Einspruchsfrist ab Zustellung (`EO.Bewilligungsverfahren54b.rechtzeitig54c`, Tage `zustellung` und `einbringung`), ‚nur‘ mit dem Grund, dass sie nicht oder nicht in der Höhe entstanden sind: `besteht` (rechtzeitig), `offen` wie dort; verspätet sagt Satz 3 nichts (Zurückweisung nach § 54c). Jeder andere Grund: `ausgeschlossen`.
+/-- **§ 74a Satz 3:** Steht dem Verpflichteten der Einspruch gegen die Barauslagen mit dem Grund `g` zu? §§ 54c ff sinngemäß: binnen der Einspruchsfrist ab Zustellung (`EO.Bewilligungsverfahren54b.rechtzeitig54c`, Tage `zustellung` und `einbringung`), ‚nur‘ mit dem Grund, dass sie nicht oder nicht in der Höhe entstanden sind: `besteht` (rechtzeitig); verspätet sagt Satz 3 nichts (Zurückweisung nach § 54c). Jeder andere Grund: `ausgeschlossen`.
     * @key p74a/t1/satz3 -/
 def einspruch74a (k : Fristkalender) (zustellung einbringung : KalenderTag) (g : Grund74a) : Ausgang :=
   match g with
@@ -552,13 +552,13 @@ theorem zinsen74_beispiele :
 
 /-! ## Sätze: § 74 Abs 2 -/
 
-/-- Beendigung am 27. 11. 2026: rechnerisches Ende am Feiertag 25. 12.; am 25. 12. nicht erloschen, vom 26. bis 28. 12. `offen`, ab 29. 12. erloschen, mit Antrag am 28. 12. `offen`, mit Antrag am 24. 12. nicht. Erst danach entstandene Kosten, Fristbeginn nach § 54 Abs 2 ZPO am 27. 11. (Beendigung am 20. 11.): am 28. 12. nicht, ab 29. 12. erloschen; Fristbeginn am Tag der Beendigung (20. 11.): am 18. 12. nicht, ab 19. 12. erloschen. Rechtskräftig zuerkannt: nicht geregelt; Fristbeginn vor der Beendigung: `none`. -/
+/-- Beendigung am 27. 11. 2026: rechnerisches Ende am Feiertag 25. 12., verschoben auf Montag, 28. 12.; bis 28. 12. nicht erloschen, ab 29. 12. erloschen, mit Antrag am 24. oder 28. 12. nicht. Erst danach entstandene Kosten, Fristbeginn nach § 54 Abs 2 ZPO am 27. 11. (Beendigung am 20. 11.): am 28. 12. nicht, ab 29. 12. erloschen; Fristbeginn am Tag der Beendigung (20. 11.): am 18. 12. nicht, ab 19. 12. erloschen. Rechtskräftig zuerkannt: nicht geregelt; Fristbeginn vor der Beendigung: `none`. -/
 theorem erloschen74_feiertag :
     erloschen74 argKalender false (kt 2026 11 27) .bisBeendigung none (kt 2026 12 25) = some .nichtGeregelt ∧
-    erloschen74 argKalender false (kt 2026 11 27) .bisBeendigung none (kt 2026 12 26) = some .offen ∧
-    erloschen74 argKalender false (kt 2026 11 27) .bisBeendigung none (kt 2026 12 28) = some .offen ∧
+    erloschen74 argKalender false (kt 2026 11 27) .bisBeendigung none (kt 2026 12 26) = some .nichtGeregelt ∧
+    erloschen74 argKalender false (kt 2026 11 27) .bisBeendigung none (kt 2026 12 28) = some .nichtGeregelt ∧
     erloschen74 argKalender false (kt 2026 11 27) .bisBeendigung none (kt 2026 12 29) = some .besteht ∧
-    erloschen74 argKalender false (kt 2026 11 27) .bisBeendigung (some (kt 2026 12 28)) (kt 2027 1 15) = some .offen ∧
+    erloschen74 argKalender false (kt 2026 11 27) .bisBeendigung (some (kt 2026 12 28)) (kt 2027 1 15) = some .nichtGeregelt ∧
     erloschen74 argKalender false (kt 2026 11 27) .bisBeendigung (some (kt 2026 12 24)) (kt 2027 1 15) = some .nichtGeregelt ∧
     erloschen74 argKalender false (kt 2026 11 27) .bisBeendigung (some (kt 2027 1 20)) (kt 2027 1 15) = some .besteht ∧
     erloschen74 argKalender true (kt 2026 11 27) .bisBeendigung none (kt 2027 1 15) = some .nichtGeregelt ∧
@@ -570,6 +570,11 @@ theorem erloschen74_feiertag :
     erloschen74 argKalender false (kt 2026 11 20) (.danach (kt 2026 11 20)) none (kt 2026 12 18) = some .nichtGeregelt ∧
     erloschen74 argKalender false (kt 2026 11 20) (.danach (kt 2026 11 20)) none (kt 2026 12 19) = some .besteht ∧
     erloschen74 argKalender false (kt 2026 11 27) (.danach (kt 2026 11 20)) none (kt 2026 12 29) = none := by
+  decide +kernel
+
+/-- **§ 74 Abs 2, Ende am Karfreitag:** Beendigung am 6. 3. 2026: die vier Wochen enden rechnerisch am Karfreitag, 3. 4. 2026, als Verfahrensfrist bis Dienstag, 7. 4. (§ 126 Abs 2 ZPO); eine materielle Frist bliebe hier offen. Ohne Antrag ist der Anspruch am 7. 4. noch nicht erloschen. -/
+theorem erloschen74_karfreitag :
+    erloschen74 argKalender false (kt 2026 3 6) .bisBeendigung none (kt 2026 4 7) = some .nichtGeregelt := by
   decide +kernel
 
 /-- Beendigung am 1. 7. 2026: Die vier Wochen enden am 29. 7.; ab 30. 7. ist der Anspruch erloschen. Die Hemmung nach § 222 ZPO verlängerte eine solche Frist bis 1. 9. 2026 (`ZPO.Fristberechnung125.hemmungsende`); § 78 Abs 2 Z 3 schließt sie aus. -/
@@ -591,28 +596,9 @@ theorem erloschen74_unerstreckbar (k : Fristkalender) (b t : KalenderTag)
     Grundlagen.Fristende.verschiebe_nie_frueher .zpo126 k false (b.val.toTag + 28)
   have hlt : b.val.toTag + 28 < t.val.toTag := Nat.lt_of_le_of_lt hle h
   have hb : ¬ t.val.toTag < b.val.toTag := Nat.not_lt.mpr (Nat.le_of_lt (Nat.lt_of_le_of_lt (Nat.le_add_right _ 28) hlt))
-  have hf : ¬ t.val.toTag ≤ b.val.toTag + 28 := Nat.not_le.mpr hlt
-  have he : EO.Saeumnis55a.fristEnde56 k b 28 = Ende.aus (b.val.toTag + 28) (ZPO.Bevollmaechtigte34.tagesfristEnde k b.val.toTag 28) := by
-    have ht : ZPO.Bevollmaechtigte34.tagesfristEnde k b.val.toTag 28 = Regel.zpo126.verschiebe k false (b.val.toTag + 28) := rfl
-    have hz := ZPO.Bevollmaechtigte34.tagesfristEnde_ist_zpo126_ende k b.val.toTag 28
-    rw [ht] at hz hle ⊢
-    have hk : ∀ c, Regel.keine.verschiebe k c (b.val.toTag + 28) = b.val.toTag + 28 := by
-      intro c
-      unfold Regel.verschiebe
-      exact Grundlagen.Fristende.verschiebeP_werktag_bleibt _ _ _ rfl
-    have hkeine : Regel.keine.ende k (b.val.toTag + 28) = .am (b.val.toTag + 28) := by
-      unfold Regel.ende
-      cases k.karfreitagNotifiziert <;> simp [hk, Ende.aus]
-    simp only [EO.Saeumnis55a.fristEnde56, Bewilligung7.rahmen7, hkeine, hz, Ende.frueh, Ende.spaet]
-    rw [Nat.max_eq_right hle, Nat.min_eq_left hle]
-  have hr : (EO.Saeumnis55a.fristEnde56 k b 28).rechtzeitig t.val.toTag = .nein := by
-    rw [he]
-    unfold Ende.aus
-    by_cases hc : b.val.toTag + 28 = ZPO.Bevollmaechtigte34.tagesfristEnde k b.val.toTag 28
-    · rw [ite_eq_left_of_eq_true _ _ (eq_true hc)]
-      simp [Ende.rechtzeitig, hf, Wertung.ofBool]
-    · rw [ite_eq_right_of_eq_false _ _ (eq_false hc)]
-      simp [Ende.rechtzeitig, hf, h]
+  have hr : (EO.Saeumnis55a.fristEnde56 .verfahren k b 28).rechtzeitig t.val.toTag = .nein := by
+    rw [EO.Saeumnis55a.fristEnde56_wie_34ZPO]
+    simp [Ende.rechtzeitig, Nat.not_le.mpr h, Wertung.ofBool]
   simp [erloschen74, hb, hr, folgeWenn, Wertung.nicht]
 
 /-! ## Sätze: § 74 Abs 3 und 4 -/
@@ -665,10 +651,10 @@ theorem einspruch74a_gegen_54c (k : Fristkalender) (z e : KalenderTag) (g : Grun
   intro h
   simp [EO.Bewilligungsverfahren54b.einspruch54c, h]
 
-/-- Zustellung am 24. 11. 2026: Einspruchsfrist bis zum Feiertag 8. 12. oder bis 9. 12.; am 8. 12. steht der Einspruch zu, am 9. 12. `offen`, am 10. 12. sagt Satz 3 nichts; mit einem anderen Grund ausgeschlossen. -/
+/-- Zustellung am 24. 11. 2026: Einspruchsfrist bis 9. 12. (der 8. 12. ist Feiertag); am 8. und 9. 12. steht der Einspruch zu, am 10. 12. sagt Satz 3 nichts; mit einem anderen Grund ausgeschlossen. -/
 theorem einspruch74a_feiertag :
     einspruch74a argKalender (kt 2026 11 24) (kt 2026 12 8) .nichtEntstanden = .besteht ∧
-    einspruch74a argKalender (kt 2026 11 24) (kt 2026 12 9) .nichtInHoehe = .offen ∧
+    einspruch74a argKalender (kt 2026 11 24) (kt 2026 12 9) .nichtInHoehe = .besteht ∧
     einspruch74a argKalender (kt 2026 11 24) (kt 2026 12 10) .nichtEntstanden = .nichtGeregelt ∧
     einspruch74a argKalender (kt 2026 11 24) (kt 2026 12 10) .nichtInHoehe = .nichtGeregelt ∧
     einspruch74a argKalender (kt 2026 11 24) (kt 2026 12 1) .sonstiger = .ausgeschlossen := by

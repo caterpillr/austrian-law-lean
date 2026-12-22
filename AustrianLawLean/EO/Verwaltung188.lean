@@ -4,11 +4,12 @@ import AustrianLawLean.EO.Aufschiebung153
 import AustrianLawLean.EO.Schaetzung140
 import AustrianLawLean.EO.Versteigerung84a
 import AustrianLawLean.EO.Zwangsverwalter106
+import AustrianLawLean.EO.Fristart78
 
 /-!
 # Versagter Zuschlag, Wirkungen des Zuschlags und einstweilige Verwaltung (§§ 188, 189, 190, 191, 192 EO)
 
-Das Modul erfasst die Folgen der rechtskräftigen Versagung des Zuschlags: die Rückgabe des Vadiums und die Aufhebung des Verbots nach § 180 Abs 3 (über `Termin177.Vadium180`, `Termin177.erlagGenuegt180` und `Termin177.verbot180`, im Anschluss an die Verwahrung nach `Termin177.verwahrung180`), den neuen Termin oder die Einstellung (mit der Fortsetzung zugunsten der übrigen Gläubiger über `Einstellung148.fortsetzungNach150`) und den weiteren Termin, wenn das geringste Gebot nicht erreicht wird, binnen zwei Jahren (über `Termin177.Termin177`, `Termin177.meistbot177` und `Bewilligung7.rahmen7`), samt Herabsetzung des geringsten Gebots (§ 188); den Bestand der Rechte des Erstehers und den Ausschluss der Gewährleistung (§ 189); den Antrag auf einstweilige Verwaltung bis zur Übergabe (§ 190); die einstweilige Verwaltung selbst mit dem Ersteher als Verwalter (über `Zwangsverwalter106.bestellbar106`), der Einflussnahme (über `Zwangsverwalter106.einvernehmung112` und `Verwalter79.antrag80c`), dem Ende und den Aufträgen nach § 130 (über `Einstellung128.einstellungsfolge130`), der Berichtigung aus den Erträgnissen (über `Ertraege113.unmittelbar120`) und deren Verwendung sowie dem anderen Verwalter (§ 191); und die Fortdauer, die Abnahme und den neuen Ersteher als Verwalter nach Wegfall des Zuschlags (§ 192). Was nur die Liegenschaft nennt, gilt für Anteil, Superädifikat und Baurecht über `Versteigerung133.liegenschaft238`.
+Das Modul erfasst die Folgen der rechtskräftigen Versagung des Zuschlags: die Rückgabe des Vadiums und die Aufhebung des Verbots nach § 180 Abs 3 (über `Termin177.Vadium180`, `Termin177.erlagGenuegt180` und `Termin177.verbot180`, im Anschluss an die Verwahrung nach `Termin177.verwahrung180`), den neuen Termin oder die Einstellung (mit der Fortsetzung zugunsten der übrigen Gläubiger über `Einstellung148.fortsetzungNach150`) und den weiteren Termin, wenn das geringste Gebot nicht erreicht wird, binnen zwei Jahren (über `Termin177.Termin177`, `Termin177.meistbot177` und `Fristart78.ende78`), samt Herabsetzung des geringsten Gebots (§ 188); den Bestand der Rechte des Erstehers und den Ausschluss der Gewährleistung (§ 189); den Antrag auf einstweilige Verwaltung bis zur Übergabe (§ 190); die einstweilige Verwaltung selbst mit dem Ersteher als Verwalter (über `Zwangsverwalter106.bestellbar106`), der Einflussnahme (über `Zwangsverwalter106.einvernehmung112` und `Verwalter79.antrag80c`), dem Ende und den Aufträgen nach § 130 (über `Einstellung128.einstellungsfolge130`), der Berichtigung aus den Erträgnissen (über `Ertraege113.unmittelbar120`) und deren Verwendung sowie dem anderen Verwalter (§ 191); und die Fortdauer, die Abnahme und den neuen Ersteher als Verwalter nach Wegfall des Zuschlags (§ 192). Was nur die Liegenschaft nennt, gilt für Anteil, Superädifikat und Baurecht über `Versteigerung133.liegenschaft238`.
 
 Fassung: RIS, geltende Fassung vom 20. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 188 (`NOR40233728`), § 189 (`NOR40234080`), § 190 (`NOR40233715`), § 191 (`NOR40233716`), § 192 (`NOR40233717`).
 
@@ -133,7 +134,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text, unter der geltenden Nummer: §
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **Beginn der zwei Jahre (§ 188 Abs 4 Satz 1):** ‚binnen zwei Jahren‘ nennt keinen Beginn; das Modell rechnet ab dem Versteigerungstermin, in dem weniger geboten wurde (Annahme), mit `Datum.plusJahre` und offenem Rahmen für die Verschiebung (`fristEnde188`, `weitererTermin188_feiertag`).
+* **Beginn der zwei Jahre (§ 188 Abs 4 Satz 1):** ‚binnen zwei Jahren‘ nennt keinen Beginn; das Modell rechnet ab dem Versteigerungstermin, in dem weniger geboten wurde (Annahme), mit `Datum.plusJahre`; ein Ende an einem freien Tag rückt nach § 126 Abs 2 ZPO über § 78 Abs 1 EO (Verfahrensfrist; `fristEnde188`, `weitererTermin188_feiertag`).
 * **Nach Ablauf der zwei Jahre (§ 188 Abs 4 Satz 1):** ‚binnen‘ ohne ‚nur‘ oder ‚bei sonstigem Ausschluss‘; ob ein späterer Antrag ausgeschlossen ist, sagt der Satz nicht (`weitererTermin188` gibt ‚nicht geregelt‘).
 * **Gesetzlich vorgeschriebener Betrag (§ 188 Abs 4 Satz 3):** Den herabgesetzten Betrag rechnet das Modell nicht; es prüft nur, ob die Herabsetzung beantragt werden kann (`herabsetzung188_gdw`).
 * **Erneuerung und Zulässigkeit (§ 188 Abs 2 und 3):** ‚zulässig‘ und ‚erneuert werden kann‘ als eine Wertung; das Modell lässt beide Absätze nie zugleich eintreten (`folge188_nie_beide`).
@@ -149,10 +150,10 @@ Das Modul `Verwaltung188` bildet §§ 188 bis 192 EO in Definitionen und Sätzen
 
 * **§ 188 Abs 1 nach § 180 (`sicherheit188_nach_verwahrung180`, `sicherheit188_wie_verbot180`):** Für alle Vadien: Mit der rechtskräftigen Versagung endet die Verwahrung nach § 180 Abs 2, das erlegte Vadium ist zurückzugeben; Aufhebung des Verbots und Löschung der Anmerkung genau dort, wo § 180 Abs 3 Satz 1 das Verbot anordnet (beim Anteil `offen`).
 * **§ 188 Abs 3 mit § 150 (`fortsetzung188_beispiele`):** Nach der bestimmenden Lesart des § 150 ist zugunsten der übrigen Gläubiger fortzusetzen, nach der verweisenden nur, wenn der Grund nicht gegen alle wirkt.
-* **§ 188 Abs 4, Feiertag (`weitererTermin188_feiertag`, `weitererTermin188_am_tag`):** Termin am 6. 5. 2025, die zwei Jahre enden am Feiertag 6. 5. 2027 (Christi Himmelfahrt), offen bis 7. 5. Für alle Kalender und Termine ab 2000 ist ein Antrag am Tag des Termins rechtzeitig.
+* **§ 188 Abs 4, Feiertag (`weitererTermin188_feiertag`, `weitererTermin188_am_tag`):** Termin am 6. 5. 2025, die zwei Jahre enden am Feiertag 6. 5. 2027 (Christi Himmelfahrt), verschoben auf den 7. 5. Für alle Kalender und Termine ab 2000 ist ein Antrag am Tag des Termins rechtzeitig.
 * **§ 188 Abs 4 Satz 3 und § 85 (`herabsetzung188_grenze`):** Ein erstes geringstes Gebot von genau dem halben Schätzwert ist nicht ‚höher‘; dieselbe Grenze wie das geringste Gebot des § 85 Abs 2 (`Versteigerung84a.geringstesHoechstens85`).
 * **§ 190 Abs 2 (`antrag190_vorbehalten_wie_erteilt`):** Für alle Eingaben steht der Zuschlag unter Vorbehalt dem erteilten gleich.
-* **§ 191 Z 2 (`einfluss191_wie_betreibender`, `einfluss191_beispiele`):** Antragsteller und nicht säumiger Ersteher, der nicht Verwalter ist, haben für alle Ausgänge dieselbe Einflussnahme wie der betreibende Gläubiger; die Frist für den Enthebungsantrag nach § 80c (24. 11. 2026, Feiertag 8. 12., offen bis 9. 12.).
+* **§ 191 Z 2 (`einfluss191_wie_betreibender`, `einfluss191_beispiele`):** Antragsteller und nicht säumiger Ersteher, der nicht Verwalter ist, haben für alle Ausgänge dieselbe Einflussnahme wie der betreibende Gläubiger; die Frist für den Enthebungsantrag nach § 80c (24. 11. 2026, Feiertag 8. 12., verschoben auf den 9. 12.).
 * **§ 191 Z 3 und § 130 (`auftrag191_wie_130`):** Für alle Anweisungen dieselben Aufträge wie nach der Einstellung der Zwangsverwaltung; bei Übergabe an den Ersteher als Verwalter ‚nicht geregelt‘.
 * **§ 191 Z 4 und § 120 (`berichtigung191_teil_von_120`, `berichtigung191_enger_als_120`):** Für alle Posten: Was nach Z 4 zu berichtigen ist, ist auch nach § 120 unmittelbar zu berichtigen; umgekehrt nicht: Rückstände vor der Anordnung und die Erhaltung (§ 120 Abs 2 Z 4) berichtigt die einstweilige Verwaltung nicht (‚nur‘).
 * **§ 191 Z 4 (`verwendung191_nie_beide`):** Für alle Tage fallen die Erträgnisse nie zugleich dem Ersteher und der Verteilungsmasse zu.
@@ -164,7 +165,7 @@ Das Modul `Verwaltung188` bildet §§ 188 bis 192 EO in Definitionen und Sätzen
 * **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`); nach einem Beitritt kommt es auf den Antrag des führenden betreibenden Gläubigers an (§ 502 Abs 5). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Rechtsfolge = `besteht`; ‚kann‘ = Befugnis (`besteht`); ‚nur solange‘ und ‚nur die Kosten … soweit‘ = außerhalb `ausgeschlossen`; ‚keinen Anspruch‘ und ‚können nicht … angefochten werden‘ = `ausgeschlossen`; ‚erst dann‘ = vorher `ausgeschlossen`; Schweigen des Textes = ‚nicht geregelt‘.
 * Beträge in Cent. Rechtskraft, Übergabe, Säumnis, Antrag, Gleichzeitigkeit, Wiederversteigerung, Grundverkehr, Ersteher als Verwalter, Aufgeforderte nach § 110 und Wegfall des Zuschlags sind Tatsachen; Erneuerbarkeit, Bedenken, andere Gründe, Abweichung bei entsprechender Anwendung und die Wertungen der Zwangsverwaltung sind Wertungen. Antrag ‚oder von Amts wegen‘ ist unerheblich und keine Eingabe.
-* Tage als `KalenderTag`. Fristberechnung: zwei Jahre ab dem Termin mit `Datum.plusJahre`, Verschiebung offen zwischen keiner und § 126 Abs 2 ZPO; die Frist des § 80c über `Verwalter79.antrag80c`.
+* Tage als `KalenderTag`. Fristberechnung: zwei Jahre ab dem Termin mit `Datum.plusJahre`, Verschiebung nach § 126 Abs 2 ZPO; die Frist des § 80c über `Verwalter79.antrag80c`.
 * Unmögliche Eingaben ergeben `none`: mehr erlassen als das Vadium (`sicherheit188`), ein unmöglicher Termin, fallende Gebote, geringstes Gebot null oder ein Antrag vor dem Termin (`weitererTermin188`), Schätzwert oder geringstes Gebot null (`herabsetzung188`), Übergabe vor dem Zuschlag (`antragNach190`), Ende der Verwaltung vor dem Beginn (`berichtigung191`).
 
 ## Mutationstest
@@ -275,12 +276,12 @@ def fortsetzung188 (rechtskraeftigVersagt : Bool) (erneuerbar wirktGegenAlle : W
 
 /-! ## Weiterer Termin, wenn das geringste Gebot nicht erreicht wird (§ 188 Abs 4) -/
 
-/-- **§ 188 Abs 4 Satz 1 (Fristende, offener Rahmen):** ‚binnen zwei Jahren‘ ab dem Versteigerungstermin (`Datum.plusJahre`, gleicher Tag zwei Jahre später, beim 29. Februar das Monatsende); ob sich das Ende an einem Samstag, Sonntag oder Feiertag verschiebt, sagt der Text nicht: Rahmen zwischen keiner Verschiebung und § 126 Abs 2 ZPO (`Bewilligung7.rahmen7`, wie `Aufschiebung153.jahresEnde158`).
+/-- **§ 188 Abs 4 Satz 1 (Fristende):** ‚binnen zwei Jahren‘ ab dem Versteigerungstermin (`Datum.plusJahre`, gleicher Tag zwei Jahre später, beim 29. Februar das Monatsende); ein Ende an einem Samstag, Sonntag oder Feiertag rückt nach § 126 Abs 2 ZPO über § 78 Abs 1 EO (Antrag an das Gericht, Verfahrensfrist, `Fristart78.ende78`).
     * @key p188/abs4/satz1 -/
 def fristEnde188 (k : Fristkalender) (termin : KalenderTag) : Ende :=
-  Bewilligung7.rahmen7 .keine .zpo126 k (Datum.plusJahre termin.val 2).toTag
+  Fristart78.ende78 .verfahren k (Datum.plusJahre termin.val 2).toTag
 
-/-- **§ 188 Abs 4 Satz 1:** Ist auf den Antrag ein weiterer Versteigerungstermin anzuberaumen? Wird im Versteigerungstermin (`Termin177.Termin177`) ‚weniger geboten, als das geringste Gebot beträgt‘ (die Bietgebote in Cent, in der Reihenfolge ihrer Abgabe; das Meistbot nach `Termin177.meistbot177` unter dem geringsten Gebot in Cent; ohne jedes Gebot ist weniger geboten), ist auf einen ‚binnen zwei Jahren zu stellenden Antrag‘ ein weiterer Termin anzuberaumen: Antrag bis zum Fristende (`fristEnde188`) `besteht`, im offenen Rahmen `offen`, danach sagt Satz 1 nichts (‚binnen‘ ohne ‚nur‘; ob der Antrag danach ausgeschlossen ist, sagt der Satz nicht). Wird das geringste Gebot erreicht, sagt Abs 4 nichts. Unmöglich (`none`): ein Termin, der nicht möglich ist (`Termin177.Termin177.moeglich`), eine ungültige Folge von Geboten (`Termin177.steigend177`), ein geringstes Gebot null oder ein Antrag vor dem Termin.
+/-- **§ 188 Abs 4 Satz 1:** Ist auf den Antrag ein weiterer Versteigerungstermin anzuberaumen? Wird im Versteigerungstermin (`Termin177.Termin177`) ‚weniger geboten, als das geringste Gebot beträgt‘ (die Bietgebote in Cent, in der Reihenfolge ihrer Abgabe; das Meistbot nach `Termin177.meistbot177` unter dem geringsten Gebot in Cent; ohne jedes Gebot ist weniger geboten), ist auf einen ‚binnen zwei Jahren zu stellenden Antrag‘ ein weiterer Termin anzuberaumen: Antrag bis zum Fristende (`fristEnde188`) `besteht`, danach sagt Satz 1 nichts (‚binnen‘ ohne ‚nur‘; ob der Antrag danach ausgeschlossen ist, sagt der Satz nicht). Wird das geringste Gebot erreicht, sagt Abs 4 nichts. Unmöglich (`none`): ein Termin, der nicht möglich ist (`Termin177.Termin177.moeglich`), eine ungültige Folge von Geboten (`Termin177.steigend177`), ein geringstes Gebot null oder ein Antrag vor dem Termin.
     * @key p188/abs4/satz1 -/
 def weitererTermin188 (k : Fristkalender) (t : Termin177) (gebote : List Nat) (geringstesGebot : Nat) (antrag : KalenderTag) :
     Option Ausgang :=
@@ -656,13 +657,18 @@ def termin188 : Termin177 :=
   { einleitung := { Versteigerung133.musterEinleitung133 with bewilligung := kt 2025 4 2, zustellungVerpflichteter := some (kt 2025 4 9) },
     tag := kt 2025 5 6 }
 
-/-- **§ 188 Abs 4 Satz 1, Fristende auf einem Feiertag:** Termin am Dienstag, 6. 5. 2025, geringstes Gebot 100 000 Euro, Meistbot 99 999,99 Euro. Zwei Jahre enden am Donnerstag, 6. 5. 2027 (Christi Himmelfahrt), offen bis Freitag, 7. 5. Antrag am Tag des Termins und am 6. 5. 2027: anzuberaumen; am 7. 5. `offen`; am 8. 5. sagt Satz 1 nichts mehr. -/
+/-- **§ 188 Abs 4 Satz 1, Fristende auf einem Feiertag:** Termin am Dienstag, 6. 5. 2025, geringstes Gebot 100 000 Euro, Meistbot 99 999,99 Euro. Zwei Jahre enden am Donnerstag, 6. 5. 2027 (Christi Himmelfahrt), verschoben auf Freitag, 7. 5. Antrag am Tag des Termins, am 6. und am 7. 5. 2027: anzuberaumen; am 8. 5. sagt Satz 1 nichts mehr. -/
 theorem weitererTermin188_feiertag :
-    fristEnde188 kalender2026 (kt 2025 5 6) = .offen (kt 2027 5 6).val.toTag (kt 2027 5 7).val.toTag ∧
+    fristEnde188 kalender2026 (kt 2025 5 6) = .am (kt 2027 5 7).val.toTag ∧
     weitererTermin188 kalender2026 termin188 [9000000, 9999999] 10000000 (kt 2025 5 6) = some .besteht ∧
     weitererTermin188 kalender2026 termin188 [9000000, 9999999] 10000000 (kt 2027 5 6) = some .besteht ∧
-    weitererTermin188 kalender2026 termin188 [9000000, 9999999] 10000000 (kt 2027 5 7) = some .offen ∧
+    weitererTermin188 kalender2026 termin188 [9000000, 9999999] 10000000 (kt 2027 5 7) = some .besteht ∧
     weitererTermin188 kalender2026 termin188 [9000000, 9999999] 10000000 (kt 2027 5 8) = some .nichtGeregelt := by
+  decide +kernel
+
+/-- **§ 188 Abs 4 Satz 1, Ende am Karfreitag:** Termin am 3. 4. 2024: zwei Jahre enden rechnerisch am Karfreitag, 3. 4. 2026, als Verfahrensfrist bis Dienstag, 7. 4. (§ 126 Abs 2 ZPO); eine materielle Frist bliebe hier offen. -/
+theorem fristEnde188_karfreitag :
+    fristEnde188 kalender2026 (kt 2024 4 3) = .am (kt 2026 4 7).val.toTag := by
   decide +kernel
 
 /-- **§ 188 Abs 4 Satz 1, Grenze:** Meistbot gleich dem geringsten Gebot: Abs 4 sagt nichts; ohne Gebot: anzuberaumen. Unmöglich (`none`): fallende Gebote, geringstes Gebot null, Antrag vor dem Termin, Termin vor der Bewilligung. -/
@@ -683,7 +689,7 @@ theorem weitererTermin188_am_tag (k : Fristkalender) (t : Termin177) (gebote : L
     have := Datum.plusMonate_mono_monate t.tag.val 0 24 t.tag.property h2000 (by decide)
     rwa [Datum.plusMonate_null t.tag.val t.tag.property] at this
   have h : (fristEnde188 k t.tag).rechtzeitig t.tag.val.toTag = .ja :=
-    AustrianLawLean.Grundlagen.Fristende.rechtzeitig_ja_wenn_le_frueh _ _ (Nat.le_trans hle (Einstellung148.rahmen7_frueh_ge k _))
+    AustrianLawLean.Grundlagen.Fristende.rechtzeitig_ja_wenn_le_frueh _ _ (Nat.le_trans hle (AustrianLawLean.Grundlagen.Fristende.ende_frueh_nie_frueher .zpo126 k _))
   have hweniger : (match meistbot177 gebote with
       | some h => decide (h < gg)
       | none => true) = true := by
@@ -786,13 +792,13 @@ theorem einfluss191_wie_betreibender (a : Ausgang) :
     einfluss191 .sonstiger a = .nichtGeregelt := by
   simp [einfluss191]
 
-/-- **§ 191 Z 2 mit § 112 Abs 2 und § 80c Abs 1:** Zustimmungsbedürftige Verfügung, Einvernahme rechtzeitig möglich: der Ersteher einzuvernehmen, als Verwalter nicht. Bestellung zugestellt am Dienstag, 24. 11. 2026: vierzehn Tage enden am Feiertag 8. 12., offen bis 9. 12.; der Enthebungsantrag des Antragstellers am 8. 12. rechtzeitig, am 9. 12. `offen`, am 10. 12. ausgeschlossen; säumiger Ersteher: nichts. -/
+/-- **§ 191 Z 2 mit § 112 Abs 2 und § 80c Abs 1:** Zustimmungsbedürftige Verfügung, Einvernahme rechtzeitig möglich: der Ersteher einzuvernehmen, als Verwalter nicht. Bestellung zugestellt am Dienstag, 24. 11. 2026: vierzehn Tage enden am Feiertag 8. 12., verschoben auf den 9. 12.; der Enthebungsantrag des Antragstellers am 8. und 9. 12. rechtzeitig, am 10. 12. ausgeschlossen; säumiger Ersteher: nichts. -/
 theorem einfluss191_beispiele :
     einvernehmung191 (.ersteher false false) .ja .ja = .besteht ∧
     einvernehmung191 (.ersteher true false) .ja .ja = .nichtGeregelt ∧
     einvernehmung191 .antragsteller .ja .offen = .offen ∧
     enthebungsantrag191 kalender2026 .antragsteller (kt 2026 11 24) (kt 2026 12 8) = .besteht ∧
-    enthebungsantrag191 kalender2026 .antragsteller (kt 2026 11 24) (kt 2026 12 9) = .offen ∧
+    enthebungsantrag191 kalender2026 .antragsteller (kt 2026 11 24) (kt 2026 12 9) = .besteht ∧
     enthebungsantrag191 kalender2026 .antragsteller (kt 2026 11 24) (kt 2026 12 10) = .ausgeschlossen ∧
     enthebungsantrag191 kalender2026 (.ersteher false true) (kt 2026 11 24) (kt 2026 12 8) = .nichtGeregelt := by
   decide +kernel

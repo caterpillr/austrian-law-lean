@@ -256,7 +256,7 @@ def anwendung279_277 (o : Ort274) : Ausgang :=
 def bietfrist277 (k : Fristkalender) (beginn ende : KalenderTag) : Option Wertung :=
   if ende.val.toTag < beginn.val.toTag then none
   else some ((Wertung.ofBool (decide (beginn.val.toTag + 7 ≤ ende.val.toTag))).und
-    ((Saeumnis55a.fristEnde56 k beginn 28).rechtzeitig ende.val.toTag))
+    ((Saeumnis55a.fristEnde56 .ungeklaert k beginn 28).rechtzeitig ende.val.toTag))
 
 /-- Was der Bekanntmachung anzuschließen ist (§ 277 Abs 4). -/
 inductive Beilage277 where

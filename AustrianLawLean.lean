@@ -809,6 +809,7 @@ import AustrianLawLean.EO.Fahrnis249
 import AustrianLawLean.EO.Forderungen289
 import AustrianLawLean.EO.Freibetrag291a
 import AustrianLawLean.EO.Freihandverkauf335
+import AustrianLawLean.EO.Fristart78
 import AustrianLawLean.EO.Geldsicherung379
 import AustrianLawLean.EO.Gemeinschaft351
 import AustrianLawLean.EO.Gemeinschaftsversteigerung352a
@@ -3184,15 +3185,20 @@ import AustrianLawLean.WGG.Eigentum
 import AustrianLawLean.WGG.EinflussOrgane
 import AustrianLawLean.WGG.EndabrechnungEinwendungen
 import AustrianLawLean.WGG.Entgelt
+import AustrianLawLean.WGG.Entgeltverwendung
 import AustrianLawLean.WGG.EntziehungAnerkennung
 import AustrianLawLean.WGG.EntziehungFolgen
 import AustrianLawLean.WGG.ErhaltungVerbesserung
+import AustrianLawLean.WGG.EvbErhoehung
+import AustrianLawLean.WGG.EvbPflicht
 import AustrianLawLean.WGG.Finanzierungsbeitrag
 import AustrianLawLean.WGG.Geschaeftskreis
 import AustrianLawLean.WGG.Gewinnverteilung
 import AustrianLawLean.WGG.GrundsaetzeFixpreisband
+import AustrianLawLean.WGG.Herstellungskosten
 import AustrianLawLean.WGG.Inkrafttreten
 import AustrianLawLean.WGG.Jahresabrechnung
+import AustrianLawLean.WGG.Kuendigungsgruende
 import AustrianLawLean.WGG.Mietrecht
 import AustrianLawLean.WGG.MietzinsNachEigentumsuebertragung
 import AustrianLawLean.WGG.Nutzflaechenschluessel
@@ -3202,6 +3208,8 @@ import AustrianLawLean.WGG.UebergangNovellen
 import AustrianLawLean.WGG.Umfinanzierung
 import AustrianLawLean.WGG.Vereinbarungsschranken
 import AustrianLawLean.WGG.VorkaufsrechtDifferenzbetrag
+import AustrianLawLean.WGG.Wertsicherung
+import AustrianLawLean.WGG.Wiedervermietung
 import AustrianLawLean.WGG.WohnungseigentumPreis
 import AustrianLawLean.WGG.ZustimmungSitzverlegung
 import AustrianLawLean.WGG.ZuverlaessigkeitBezuege

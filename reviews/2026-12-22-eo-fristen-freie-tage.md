@@ -1,0 +1,97 @@
+# Bericht: EO-Fristen mit Ende an einem freien Tag, Teil (a), 22. 12. 2026
+
+Branch `eo-fristen-a`. Bisher war bei fast allen Fristen der EO `offen`, ob ein Ende am Samstag, Sonntag, Feiertag oder Karfreitag rückt. Teil (a) legt den gemeinsamen Baustein an und rechnet die Verfahrensfristen fest. Materielle Fristen (b), Zeitabläufe (c) und die ZPO (d, #1176) folgen in eigenen PRs. Kein Mensch hat die rechtliche Richtigkeit geprüft.
+
+## Baustein `EO.Fristart78`
+
+`ende78` macht aus Art, Kalender und rechnerischem Ende das Fristende.
+
+| Art | Wann | Rechnung |
+|---|---|---|
+| `verfahren` | Handlung gegenüber dem Gericht im laufenden Verfahren | § 126 Abs 2 ZPO über § 78 Abs 1 EO: fest, auch am Karfreitag |
+| `materiell` | Handlung gegenüber anderen, Zahlung an andere als das Gericht, Abholung, streitige Einordnung (so das Meistbot, § 201) | § 903 Satz 3 ABGB mit Art 5 EuFrÜb: fest, nur am Karfreitag offen |
+| `zeitablauf` | bloßer Zeitablauf (Sperre, Mindestabstand) | keine Verschiebung (Lesart, Gegenlesart im Kopf) |
+| `ungeklaert` | weder Text noch Rechtsprechung entscheiden | offen zwischen keiner Verschiebung und § 126 Abs 2 ZPO |
+
+Sätze: Ohne Karfreitag dazwischen ergeben `verfahren` und `materiell` denselben Tag (`verfahren_wie_materiell`); `zeitablauf` ist immer das rechnerische Ende (`zeitablauf_rechnerisch`); `ungeklaert` reicht genau vom Zeitablauf bis zur Verfahrensfrist (`ungeklaert_zwischen`).
+
+`Saeumnis55a.fristEnde56` und `fristVersaeumt56` haben die Art als Eingabe ohne Voreinstellung. Jeder Aufrufer nennt sie.
+
+## Rechtsprechung
+
+Im Volltext gelesen.
+
+| Entscheidung | Aussage | Trägt |
+|---|---|---|
+| OGH 3 Ob 37/91 (24. 4. 1991) | Überbot (§ 196 EO), Ende am 1. 1. 1991, angebracht am 2. 1.: rechtzeitig nach § 126 Abs 2 ZPO mit § 78 EO | § 126 Abs 2 ZPO gilt auch für Fristen, die die EO selbst bestimmt |
+| OGH 3 Ob 60/84 (13. 6. 1984) | Rekurs gegen die zwangsweise Pfandrechtsbegründung: nach der EO zu berechnen, nicht nach dem GBG; den freien Endtag nennt der OGH dabei mit, der Fall hatte keinen | Berechnung der Frist des § 89 Abs 2 EO |
+| LG 6 R 254/08g (23. 9. 2008) | Rekursfrist im Exekutionsverfahren, auch Samstag | bestätigt die Linie (zweite Instanz) |
+| OGH 7 Ob 157/07z (26. 9. 2007) | materielle Fristen rücken nach § 903 Satz 3 ABGB und Art 5 EuFrÜb, auch am Samstag | Art `materiell` |
+| OGH 3 Ob 179/07f (27. 2. 2008) | §§ 123 bis 129 ZPO gelten nicht für die Frist des § 575 ZPO | Gegenargument, als Spannung im Baustein |
+
+**Annahme:** Den freien Endtag selbst hat der OGH nur für § 196 Abs 1 Satz 1 entschieden, für § 89 Abs 2 nur, dass nach der EO zu rechnen ist. Für die übrigen Verfahrensfristen ist die Verschiebung eine Folgerung aus dem Wortlaut des § 78 Abs 1 EO und diesen Entscheidungen.
+
+**Annahme zum Erlag:** Der Erlag bei Gericht im laufenden Verfahren gilt als Verfahrenshandlung (§§ 44 Abs 2 Z 3, 79 Abs 2, 196 Abs 1 Satz 2, 352b Z 4). Das Meistbot (§ 201 Abs 1, mit §§ 202 und 205) ist der Kaufpreis; § 201 Abs 3 knüpft an dieselbe Zahlung Zinsen, die Einordnung kann streitig sein. Es ist darum materiell gerechnet.
+
+**Suche:** RIS-Volltext der Justiz, etwa 55 Abfragen. Keine Treffer zum freien Endtag bei §§ 54c, 68, 74 Abs 2, 201, 301, 391 Abs 2 und 396. Das heißt nicht, dass es keine Entscheidung gibt; Kommentare sind nicht eingesehen.
+
+## Umgestellte Fristen
+
+| § | Modul |
+|---|---|
+| 26a Abs 2 | `Vollzugsort25b` |
+| 44 Abs 2 Z 2 und 3 | `Aufschiebung42` |
+| 45a Abs 1 Satz 3, Abs 2 Satz 3 | `Zahlungsvereinbarung45a` |
+| 54b Abs 2 Z 3, 54c, 54d (damit §§ 68, 70, 71a Abs 1, 74a, 249 Abs 3 zweite Lesart) | `Bewilligungsverfahren54b` |
+| 56 Abs 3 | `Saeumnis55a` |
+| 74 Abs 2 (damit § 288) | `Kosten74`, `Erloes282b` |
+| 79 Abs 2, 80c | `Verwalter79` |
+| 82c | `Taetigkeit81` |
+| 83, 83a | `Rechnungslegung83` |
+| 89 Abs 2 | `Pfandrecht88` |
+| 101 (damit § 137 Abs 3) | `Bestellung99` |
+| 128 Abs 4, 231 Abs 2 | `Einstellung128` |
+| 144, 145, 146 | `Schaetzung140` |
+| 156 | `Aufschiebung153` |
+| 167 Abs 1, 168 Z 10, 169 Z 4 | `Edikt167` |
+| 187, 187a | `Zuschlag182` |
+| 188 Abs 4 | `Verwaltung188` |
+| 196, 197 (damit § 215 Z 1) | `Ueberbot195` |
+| 230 | `Verteilungsbeschluss229` |
+| 286a Abs 3 | `Erloes282b` |
+| 335 Abs 3 | `Freihandverkauf335` |
+| 352a, 352b | `Gemeinschaftsversteigerung352a` |
+
+Materiell gerechnet (am Karfreitag offen):
+
+| § | Modul | Grund |
+|---|---|---|
+| 201 Abs 1, 202 Abs 1 (damit § 205) | `Lasten200` | Zahlung des Kaufpreises, streitig |
+| 251a Abs 3 | `Unpfaendbar250` | kein Adressat im Text, Folge ist das Erlöschen des Pfandrechts |
+
+Am freien Endtag und bis zum nächsten Werktag wird aus `offen` ein festes Ergebnis. An allen anderen Tagen ändert sich nichts. Im GBG-Vergleichsfall von `rekursfristEnde89` (30 Tage, § 123 GBG) gilt Art 5 EuFrÜb nach RS0060996.
+
+## Im Review ansehen
+
+* **Gegenüber dem Vorschlag dazugekommen:** §§ 101, 144, 145, 167 Abs 1 und 286a Abs 3 rechnen über `fristVersaeumt56`. Der Vorschlag nannte sie nicht. Es sind Erklärungen oder Äußerungen an das Gericht, also Verfahrensfristen.
+* **Bewusst offen geblieben:** § 292j Abs 2 (Quittung an den Verpflichteten, keine Handlung gegenüber dem Gericht; gehört zu (b)) und § 286a Abs 5 (die Frist trifft das Gericht).
+* **§ 335:** Die Antragsfrist (Abs 3) ist fest, die Verkaufsfrist des Verwalters (Abs 2) bleibt offen. Der Satz, dass beide gleich rechnen, ist ersetzt: `antragsfrist335_spaetestes_verkaufsende`.
+* **§ 89 Abs 2:** Mit einem Antrag auf Beigebung eines Rechtsanwalts bleibt das Ergebnis `offen`; darüber hat 3 Ob 60/84 nicht entschieden.
+
+## Prüfungen
+
+Beim Schreiben kein Gate, kein Vollbau; das Gate steht am Ende.
+
+* `lake build` aller Module unter `EO/` mit `--wfail`: OK (724 Jobs). Außerhalb der EO importieren 12 Module etwas aus `EO/`, sie bauen ebenfalls. Danach ist `main` mit WGG Paket 7 eingemischt; das ändert nichts unter `EO/`.
+* `stellen.py --streng` über alle geänderten Module, `hinweise.py`, `zitate.py`, `check_sources.sh --ohne-tests`, `module_erzeugen.py --pruefen`: OK
+* Handmutanten: `ende78` 8 von 8 getötet; in jeder umgestellten Definition die Art `verfahren` gegen `ungeklaert`, 48 von 48 getötet (erster Stand, §§ 201 und 251a damals noch `verfahren`).
+* Nach dem Review: 58 von 58 Handmutanten getötet. 43 Mal `verfahren` gegen `materiell`, 42 davon durch ein Beispiel mit Ende am Karfreitag; bei § 101 Satz 3 mit offener Beseitigbarkeit ist das Ergebnis in beiden Arten gleich, dort bricht nur ein Beweis. 10 Mal `materiell` gegen `verfahren` und `ungeklaert` (§§ 201, 251a), 5 Mal die Länge der Fristen der §§ 54b, 54d und 288. `mutiere.py` für die fünf geänderten oder neu gebundenen Definitionen: 41 Mutanten, 32 gültig, alle getötet.
+* Nach dem Review nur die geänderten Module mit ihren Abhängigkeiten gebaut (`--wfail`), nicht alle EO-Module.
+* `mutiere.py -j 1` für die umgestellten Definitionen (24 Module): 257 Mutanten, 180 gültig, 171 getötet, 9 überlebt, 77 ungültig. Die Überlebenden sind im Kopf von `Fristart78` erklärt.
+* Link-Prüfung: nicht vollständig gelaufen, sie braucht den Vollbau. Umbenannte Sätze kommen außerhalb älterer Berichte nicht mehr vor.
+
+Der erste Lauf zeigte eine Lücke: Seit das Ende vom Feiertag 8. 12. auf den 9. 12. rückt, unterschieden manche Beispiele 14 nicht mehr von 15 Tagen. Dafür gibt es jetzt Sätze mit einem Ende an einem Werktag (`…_werktag`, `…_grenze`), seit dem Review auch für §§ 54b, 54d und 288. Einen eigenen Satz hat nicht jede Frist: Bei §§ 54c, 89 und 168 Z 10 bindet ein allgemeiner Abgleich mit einer anderen Frist die Länge; bei Fristen in Monaten und Jahren bindet das Feiertagsbeispiel nur die Zahl der Monate oder Jahre. Ein Ende am Karfreitag, das `verfahren` von `materiell` trennt, hat jedes umgestellte Modul.
+
+## Gate
+
+Volles Gate am 22. 12. 2026 auf 69511122 (main bis f04644fd eingemischt): 17 Prüfungen grün, Negativkontrollen übersprungen (kein Prüfcode geändert).

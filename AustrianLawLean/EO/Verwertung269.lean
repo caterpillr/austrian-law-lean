@@ -241,7 +241,7 @@ def versteigerung270 (s : Sache268) (unterliegtVerkauf : Wertung) : Ausgang :=
 /-- **§ 270 Abs 2 (Ende der vier Wochen):** Vier Wochen ab dem Beginn (Tatsache; wann sie beginnen, sagt der Text nicht, siehe Annahmen), gerechnet über `Saeumnis55a.fristEnde56` mit 28 Tagen: der Beginntag zählt nicht, ein Ende an einem freien Tag liegt im offenen Rahmen.
     * @key p270/abs2 -/
 def ende270 (k : Fristkalender) (beginn : KalenderTag) : Ende :=
-  Saeumnis55a.fristEnde56 k beginn 28
+  Saeumnis55a.fristEnde56 .ungeklaert k beginn 28
 
 /-- **§ 270 Abs 2:** Ist die in § 268 Abs 1 Z 1 und 2 genannte Sache am Tag öffentlich zu versteigern? ‚auf Antrag des betreibenden Gläubigers‘ (Tatsache), ‚wenn sie nicht innerhalb von vier Wochen aus freier Hand verkauft werden‘: Ist sie bis zum Tag nicht verkauft (Tatsache) und sind die vier Wochen (`ende270`) abgelaufen (`Bewilligung7.fristAbgelaufen7`), `besteht`; im offenen Rahmen `offen`. Vorher, ohne Antrag oder nach dem Verkauf sagt Abs 2 nichts. Andere Sachen: Abs 1. Ein Tag vor dem Beginn ist unmöglich: `none`.
     * @key p270/abs2 -/
@@ -482,7 +482,7 @@ inductive Zaehlung273 where
 /-- **§ 273 Abs 1 Satz 1 (eine Frist, je Zählung):** Liegt zwischen dem Ereignis und der Versteigerung eine Frist von mindestens so vielen Tagen? Ende der Frist über `Saeumnis55a.fristEnde56` (Ereignistag zählt nicht; Ende an einem freien Tag im offenen Rahmen); abgelaufen nach `Bewilligung7.fristAbgelaufen7` am Tag der Versteigerung (`Zaehlung273.volleFrist`) oder am Tag danach (`Zaehlung273.abstand`).
     * @key p273/abs1/satz1 -/
 def eingehaltenNach273 (z : Zaehlung273) (k : Fristkalender) (ereignis versteigerung : KalenderTag) (tage : Nat) : Wertung :=
-  let e := Saeumnis55a.fristEnde56 k ereignis tage
+  let e := Saeumnis55a.fristEnde56 .ungeklaert k ereignis tage
   match z with
   | .abstand => Bewilligung7.fristAbgelaufen7 e (versteigerung.val.toTag + 1)
   | .volleFrist => Bewilligung7.fristAbgelaufen7 e versteigerung.val.toTag
