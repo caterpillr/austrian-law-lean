@@ -68,3 +68,7 @@ nicht gemacht.
 ## Behebung
 
 Commit e5010e9a, alle vier Befunde. Abweichung zu Befund 1, übernommen: Wurde der Sicherungsantrag ohne Anhörung des Gegners zurückgewiesen, bleibt der Revisionsrekurs nach RS0117002 ausgeschlossen; sonst stützt RS0097162 den Befund.
+
+## Gate
+
+22. 12. 2026, Stand a30aeb61 nach der Behebung: 17 Prüfungen grün, Negativkontrollen übersprungen (kein Prüfcode geändert).
