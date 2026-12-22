@@ -643,6 +643,162 @@
       "dateien": [
         "AustrianLawLean/WGG/AbrechnungWohnungseigentum.lean"
       ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "20a",
+      "dokumentnummer": "NOR12159405",
+      "hash": "sha256:3b60cf61aafa176d8411ab2c38eae3c474f4b0bc735ba9c9ba623f06f3203f46",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/Sanierungserwerb.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40030014",
+      "hash": "sha256:78a7dcd1c34f2316808dd7f83b5f9dd7f19b83e89ad6c8ad47f542b9534239d9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/Vereinbarungsschranken.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40244832",
+      "hash": "sha256:bc27f62d8babda0783d0bb9a726ed4ec4af8ae1ea921380b7bb37a860b6bab1a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/BezirksgerichtsVerfahren22.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40177548",
+      "hash": "sha256:7af356a5da7931e8387ff806edb476f72b2b26d0dad20d26288d88f7eb790cd2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/GrundsaetzeFixpreisband.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40216889",
+      "hash": "sha256:7f88c74c7b961e3a1fbf01798e1ec053f127991e2a06e4ac709e9e128ea41cd3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/ZuverlaessigkeitBezuege.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "24a",
+      "dokumentnummer": "NOR40244837",
+      "hash": "sha256:f516379ea6b49fbc4fae087853a2a3a3ff5d5edcda8c91bfe12f31a65a61b486",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/ZuverlaessigkeitBezuege.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40216890",
+      "hash": "sha256:c8c3584d8c9bfdb6e282996a5d2605acbc4eecaa6da3d8ddc154d59a4e1e3df1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/ZuverlaessigkeitBezuege.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40216891",
+      "hash": "sha256:fe932628ce08f7722f4dfb7a05ead2fa80c31a97de108cb7f7ee0af37b09fe20",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/ZuverlaessigkeitBezuege.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40244833",
+      "hash": "sha256:0a69f05fb0ddc32ea512b65a6f1244440e4d742254162ebf39f7627d03293491",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/PflichtenPruefung.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40177550",
+      "hash": "sha256:cfc274e6f7306368e0ac0b9ab8955c96ee267ca5c53cc891faf1d3c307da42a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/PflichtenPruefung.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR12154549",
+      "hash": "sha256:87954977dc68ea2303f5822f6b3582f2b4b4d5bd198425de138fb4ca03c04cee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/AufsichtRegierungskommissaer.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40216899",
+      "hash": "sha256:85f02e3ac1548f576cdbf445d2235f8f8bd043064176c24aef6b79233e732039",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/AufsichtRegierungskommissaer.lean"
+      ]
     }
   ],
   "judikatur": [
