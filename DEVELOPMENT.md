@@ -108,3 +108,25 @@ Keine Prüfung fällt weg; gewonnen wird nur Handarbeit. Einzelheiten in AGENTS.
   Abweichungen (meist sinngemäß wiedergegebene Rechtsprechung in „…“) steht in `verify/zitate_bestand.json` und darf nur schrumpfen.
 * **Mutationstest:** ein Werkzeug (`tools/mutiere.py`) mit festen Mutationsarten statt eigener Skripte je Review. Kriterium: Ein Mutant,
   der schon eine Definition bricht, zählt nicht als getötet.
+
+## Kataloge und Vordrucke pflegen
+
+`site/katalog.json` ist die einzige Quelle dafür, was nicht zum Regelungsgehalt zählt (Regel: AGENTS.md Abschnitt 1); sie wird von
+Hand gepflegt. Eintrag in `eintraege`: `kreis`, `gesetzesnummer`, `titel` (wie in `site/umfang.json`), `art` (`katalog` oder
+`vordruck`), `zahl` (Bestimmungen), `bezeichnung`, `begruendung` (ein Satz), `grundlage` (`dokumentliste` oder `schaetzung`),
+`status` und `geprueft` (Datum). Je Vorschrift sind mehrere Einträge möglich (z. B. Katalog und Vordruck), aber nicht zweimal
+dieselbe `bezeichnung`, und zusammen nicht mehr Bestimmungen als die Vorschrift hat. Sind nur einzelne Anlagen gemeint, nennt
+`anlagen` ihre Nummern. Abgezogen wird nur, was `status: "eingestuft"` hat; `"aufteilung offen"` zählt voll zum
+Regelungsgehalt, bis je Anlage geprüft ist. `bekannte_luecken` nennt Vorschriften mit Katalogteil, die noch ohne Zahl sind.
+
+**Stundentafeln:** Gezählt wird je Bestimmung im RIS. Eine Anlage mit Stundentafel und Lehrstoff ist eine Bestimmung und bleibt in
+der Zählung Katalog, obwohl die Stundentafel Rahmen ist und formalisiert werden soll. Das Feld `rahmen_offen`
+(`"Stundentafel"`) hält das je Eintrag fest; die Seite sagt es offen.
+
+**Staatsverträge:** `staatsvertraege_im_ziel` nennt, was trotz RIS-Typ zum Ziel zählt: ganze Verträge (EMRK samt Protokollen)
+oder mit `bestimmungen` (Dokumentnummern) und `beleg` (Dateien im Repo) nur die Bestimmungen im Verfassungsrang; Zähler und
+Nenner sind dann nur diese.
+
+Geprüft wird mit `python3 tools/katalog.py` und `python3 verify/test_katalog.py` (im Gate). Nach einer neuen Zählung
+(`tools/ris_umfang.py`) oder Änderung der Datei auch `python3 tools/umfang_karte.py` ausführen (Bild `site/umfang.svg` für die
+README; die Webseite zeichnet es beim Bau selbst).

@@ -2362,6 +2362,16 @@ def umfang_karte_block() -> str:
     return einschub({"umfangKarte": {"daten": "umfang-karte.json"}})
 
 
+def kataloge_block() -> str:
+    """`<!-- KATALOGE -->` auf karte.html: beide Anteile und die Tabellen aus `site/katalog.json` (tools/katalog.py, `seite`)."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import katalog as kt
+    import umfang_karte
+    gesetze = json.loads((ROOT / "site" / "umfang.json").read_text(encoding="utf-8"))["gesetze"]
+    daten = kt.laden()
+    dk = umfang_karte.Deckung(stand_gesamt(), {(g["kreis"], g["gesetzesnummer"]) for g in gesetze})
+    return kt.seite(kt.kennzahlen(gesetze, dk.anzahl, daten, dk.dokumente), daten, gesetze)
+
 
 # --- Seite „Abläufe als Diagramme“ (AP 200): DOT-Texte und Lean-Auszüge aus den Dateien -----------
 
@@ -2511,8 +2521,10 @@ def statisch_kopieren(ziel: Path) -> None:
     import stand_daten
     (ziel / "stand.json").write_text(stand_daten.formatieren(stand_daten.laden(ROOT)), encoding="utf-8")
     shutil.copy(ROOT / "protocol.txt", ziel / "protocol.txt")
-    if (ROOT / "site" / "umfang.svg").exists():
-        shutil.copy(ROOT / "site" / "umfang.svg", ziel / "umfang.svg")
+    if (ROOT / "site" / "umfang.json").exists():  # das Bild frisch zeichnen, damit es dieselben Zahlen führt wie die Seite
+        import umfang_karte
+        umfang = json.loads((ROOT / "site" / "umfang.json").read_text(encoding="utf-8"))
+        (ziel / "umfang.svg").write_text(umfang_karte.zeichnen(umfang, stand_daten.laden(ROOT)), encoding="utf-8")
     if (ROOT / "site" / "dot").is_dir():  # Diagramme der Seite dot.html (tools/dot_export.sh)
         shutil.copytree(ROOT / "site" / "dot", ziel / "dot", dirs_exist_ok=True)
     # Weiterleitung für bisherige Links auf dot.html
@@ -2710,6 +2722,7 @@ def main() -> None:
             "STEUERN_LAENDER": lambda: steuern_laender(steuer_zeilen),
             "AUSPROBIEREN_BEISPIELE": lambda: ausprobieren_tabelle(ausprobieren_liste),
             "UMFANG_KARTE": umfang_karte_block,
+            "KATALOGE": kataloge_block,
             **{f"GRUNDRECHTE_{name}": block for name, block in grundrechte_bloecke.items()},
         }
         for name, erzeugen in platzhalter.items():  # nur erzeugen, wo der Platzhalter steht (jeder setzt Einschübe)
