@@ -3,11 +3,11 @@ import AustrianLawLean.BauRG.Bestellung
 /-!
 # Baurechtsgesetz: Antragsunterlagen, Verfahrensfassung und Zustellung (§§ 13, 20, 21, Art. 39)
 
-Fassung: RIS, geltende Fassung vom 22. Dezember 2026, CC BY 4.0, BauRG (Gesetzesnummer `10001732`): § 13 (`NOR40138422`), § 20 (`NOR40138423`), § 21 (`NOR40138424`), Art. 39 (`NOR40125019`); frühere Fassungen § 13 (`NOR12035387`, bis 30. April 2011) und (`NOR40125018`, bis 30. April 2012).
+Fassung: RIS, geltende Fassung vom 22. Dezember 2026, CC BY 4.0, BauRG (Gesetzesnummer `10001732`): § 13 (`NOR40138422`), § 20 (`NOR40138423`), § 21 (`NOR40138424`), Art. 39 (`NOR40125019`); frühere Fassungen des § 13: (`NOR12023184`, 15. Juni 1912 bis 30. Juni 1990), (`NOR12035387`, bis 30. April 2011) und (`NOR40125018`, bis 30. April 2012).
 
 Zitate:
 * **§ 13 BauRG:** „Dem Ansuchen um Eintragung des Baurechtes sind Bescheinigungen der zur Vorschreibung und Eintreibung der von der Liegenschaft zu entrichtenden Steuern und sonstigen öffentlichen Abgaben berufenen Stellen darüber anzuschließen, dass keine Ansprüche bestehen, die ein Vorzugsrecht vor den im Grundbuch eingetragenen Pfandrechten genießen.“
-* **§ 13 BauRG in der Fassung BGBl. Nr. 258/1990** (`NOR12035387`): „Der Beschluß ist den Aufgeforderten zu eigenen Handen zuzustellen.“
+* **§ 13 BauRG in der Stammfassung und in der Fassung BGBl. Nr. 258/1990** (`NOR12023184`, `NOR12035387`): „Der Beschluß ist den Aufgeforderten zu eigenen Handen zuzustellen.“ (in beiden gleich)
 * **§ 13 BauRG in der Fassung BGBl. I Nr. 111/2010** (`NOR40125018`): „Der Beschluss ist den Aufgeforderten mit Zustellnachweis zuzustellen. Die Zustellung an einen Ersatzempfänger ist zulässig.“
 * **§ 20 BauRG:** „Mit dem Vollzuge dieses Gesetzes sind Mein Minister für öffentliche Arbeiten und Meine Minister der Justiz und der Finanzen betraut.“
 * **§ 21 BauRG:** „§ 13 in der Fassung des Bundesgesetzes BGBl. I Nr. 30/2012 tritt mit 1. Mai 2012 in Kraft und ist auf Verfahren anzuwenden, bei denen der verfahrenseinleitende Antrag nach dem 30. April 2012 gestellt wurde.“ „Die Überschrift vor § 20 tritt mit 1. Mai 2012 in Kraft.“ „§ 14 tritt mit Ablauf des 30. April 2012 außer Kraft.“
@@ -17,7 +17,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Art. 
 
 ## Rechtsprechung
 
-Abfragen „BauRG §13“, „BauRG §20“ und „BauRG §21“ (Justiz, 22. 12. 2026): je 0 Treffer; VwGH und VfGH nicht abgefragt, Art. 39 nicht abgefragt.
+Abfragen „BauRG §13“, „BauRG §20“ und „BauRG §21“ (Justiz, 22. 12. 2026): je 0 Treffer; in der VwGH-Abfrage „BauRG“ (33 Treffer,
+22. 12. 2026) keine Entscheidung zu §§ 13, 20 oder 21; Art. 39 nicht abgefragt.
 
 ## Spannungen
 
@@ -29,7 +30,7 @@ Abfragen „BauRG §13“, „BauRG §20“ und „BauRG §21“ (Justiz, 22. 12
 ## Befunde
 
 * **Die Bescheinigungen müssen zu keinem Anspruch und zu keinem Alter versagen (`unterlagen_beispiele`):** Eine fehlende, eine zu alte oder eine Bescheinigung mit Vorzugsansprüchen genügt, und die Unterlagen entsprechen nicht.
-* **Die Zustellung wechselt mit dem Abfertigungstag (`zustellart_grenze`):** Ab 1. Mai 2011 mit Zustellnachweis, auch an Ersatzempfänger.
+* **Die Zustellung wechselt mit dem Abfertigungstag (`zustellart_grenze`):** Ab 1. Mai 2011 mit Zustellnachweis, auch an Ersatzempfänger. Einen Aufforderungsbeschluss gibt es nur im bisherigen Verfahren (Antrag bis 30. April 2012).
 
 ## Nicht modelliert
 
@@ -39,7 +40,9 @@ Abfragen „BauRG §13“, „BauRG §20“ und „BauRG §21“ (Justiz, 22. 12
 * @nicht-modelliert art39/abs5/satz2: bloße Anmerkung des RIS zu Abs. 6 bis 13.
 * Das frühere Verfahren (Anmerkung im Grundbuch, Aufforderung der Abgabenorgane, § 14) für Anträge bis 30. April 2012; das Verfahren nach dem GBG.
 
-**Annahme:** Die Tage sind gültige Kalendertage.
+**Annahmen:** Die Tage sind gültige Kalendertage. ‚Zeitpunkt der Antragstellung‘ (§ 13 Satz 2) und ‚verfahrenseinleitender Antrag
+gestellt‘ (§ 21 Satz 1) sind der Tag des Einlangens beim Grundbuchsgericht (*Lesart* nach §§ 29 Abs 1, 93 GBG 1955); ein Postlauf
+zählt nicht.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -102,10 +105,12 @@ inductive Zustellart where
   deriving DecidableEq, Repr
 
 /-- Art. 39 Abs 5: Die Fassung BGBl. I Nr. 111/2010 gilt, wenn das zuzustellende Schriftstück nach dem 30. April 2011 abgefertigt
-    wird, sonst die vorige.
+    wird, sonst die vorige (wortgleich seit der Stammfassung). `antrag`: verfahrenseinleitender Antrag; `none` im neuen Verfahren
+    (§ 21 Satz 1: kein Aufforderungsbeschluss) und bei einer Abfertigung vor dem Inkrafttreten des Gesetzes am 15. Juni 1912.
     @key 10001732/art39/abs5/satz1 -/
-def zustellart13 (abgefertigt : Datum) : Zustellart :=
-  if Datum.lt ⟨2011, 4, 30⟩ abgefertigt then .mitZustellnachweis else .zuEigenenHanden
+def zustellart13 (antrag abgefertigt : Datum) : Option Zustellart :=
+  if verfahrensfassung13 antrag = .neu || Datum.lt abgefertigt ⟨1912, 6, 15⟩ then none
+  else some (if Datum.lt ⟨2011, 4, 30⟩ abgefertigt then .mitZustellnachweis else .zuEigenenHanden)
 
 /-! ## Sätze -/
 
@@ -126,8 +131,13 @@ theorem verfahren_grenze :
     p14InKraft ⟨2012, 4, 30⟩ = true ∧ p14InKraft ⟨2012, 5, 1⟩ = false ∧
     antragsunterlagen ⟨2012, 4, 30⟩ [none] = none ∧ antragsunterlagen ⟨2012, 5, 1⟩ [none] = some .nein := by decide
 
-/-- **Art. 39 Abs 5, Grenztage.** -/
+/-- **Art. 39 Abs 5, Grenztage:** im bisherigen Verfahren 30. April 2011 zu eigenen Handen, 1. Mai mit Zustellnachweis; vor dem
+    15. Juni 1912 nichts; im neuen Verfahren (Antrag ab 1. Mai 2012) kein Aufforderungsbeschluss. -/
 theorem zustellart_grenze :
-    zustellart13 ⟨2011, 4, 30⟩ = .zuEigenenHanden ∧ zustellart13 ⟨2011, 5, 1⟩ = .mitZustellnachweis := by decide
+    zustellart13 ⟨2011, 1, 1⟩ ⟨2011, 4, 30⟩ = some .zuEigenenHanden ∧
+    zustellart13 ⟨2011, 1, 1⟩ ⟨2011, 5, 1⟩ = some .mitZustellnachweis ∧
+    zustellart13 ⟨1912, 6, 15⟩ ⟨1912, 6, 15⟩ = some .zuEigenenHanden ∧ zustellart13 ⟨1912, 6, 15⟩ ⟨1912, 6, 14⟩ = none ∧
+    zustellart13 ⟨2012, 4, 30⟩ ⟨2012, 5, 2⟩ = some .mitZustellnachweis ∧ zustellart13 ⟨2012, 5, 1⟩ ⟨2012, 5, 2⟩ = none := by
+  decide
 
 end AustrianLawLean.BauRG.Verfahren

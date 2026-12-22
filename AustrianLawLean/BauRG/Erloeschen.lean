@@ -6,7 +6,9 @@ import AustrianLawLean.BauRG.Bestellung
 Fassung: RIS, geltende Fassung vom 22. Dezember 2026, CC BY 4.0, BauRG (RGBl. Nr. 86/1912, Gesetzesnummer `10001732`): § 4 (`NOR12035383`), § 7 (`NOR12023178`), § 9 (`NOR12035386`).
 § 7 gilt in dieser Form seit 1. Jänner 1978, § 9 seit 1. Juli 1990. Die frühere Fassung von § 9 (`NOR12023180`, in Kraft bis
 30. Juni 1990) hat denselben Wortlaut, nur ohne Absatzbezeichnungen (im RIS gelesen): Für ältere Baurechte gilt bei der Entschädigung
-dasselbe, ohne Unterschied nach dem Bestellungstag.
+dasselbe, ohne Unterschied nach dem Bestellungstag. Die Änderung des § 7 durch Art. X BGBl. Nr. 403/1977 (in Kraft seit 1. Jänner
+1978, Art. XVIII § 1 Abs 1) strich nur den Verweis auf § 230 ABGB (‚§ 230 und‘); eine Übergangsbestimmung zum Baurecht enthält das
+Gesetz nicht (PDF des BGBl. im RIS gelesen). Die Funktion fragt daher keinen Stichtag ab.
 
 **§ 7 BauRG** (NOR12023178): „Ein Pfandrecht an einem Baurecht ist als gesetzmäßig sicher (§ 1374 a. b. G. B.) anzusehen,
 wenn die Belastung nicht die Hälfte des Wertes des Baurechtes übersteigt und die Schuld durch die vereinbarten Annuitäten

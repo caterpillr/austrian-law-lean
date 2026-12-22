@@ -92,8 +92,9 @@ sonstigen Randbereich noch eine Abgabe oder Gebühr an diese Vorschriften anknü
 * **Jahresdurchschnitt (`durchschnitt_konstant`):** Bei gleichbleibendem Jahresbauzins ergibt der Jahresdurchschnitt über
   die Gesamtdauer genau diesen Bauzins (kein Rundungsverlust).
 * **Längste mögliche Dauer (`massgebendesEnde_hoechstes`):** Hängt die Dauer von einer schwebenden Bedingung ab und
-  nennt der Vertrag keine Höchstdauer, ist nach § 18 das Ende nach hundert Jahren anzunehmen; für jede zulässige Bestellung
-  liegt kein zulässiges Ende danach (folgt aus der Definition von `dauerZulaessig`).
+  nennt der Vertrag keine Höchstdauer, ist nach § 18 das Ende nach hundert Jahren anzunehmen; kein nicht unzulässiges Ende
+  liegt danach (folgt aus der Definition von `dauerZulaessig`). Ob das Baurecht an diesem Tag selbst noch besteht, ist offen
+  (Lesart zum Endtag).
 
 ## Nicht modelliert
 
@@ -124,6 +125,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.BauRG.Wert
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.BauRG.Bestellung
 open AustrianLawLean.BauRG.Regime
 
@@ -294,10 +296,22 @@ def massgebendesEndeRegime (r : Regime) (beginn : Datum) (a : DauerAngabe) : Opt
 
 /-- **Satz (längste mögliche Dauer; entfaltet `dauerZulaessig`):** Bei schwebender Bedingung und ohne vertragliche Höchstdauer liegt das
     nach § 18 anzunehmende Ende nicht vor dem Ende irgendeiner nach § 3 Abs 1 zulässigen Dauer derselben Fassung. -/
-theorem massgebendesEnde_hoechstes (f : Fassung) (beginn ende : Datum) (h : dauerZulaessig f beginn ende = true) :
+theorem massgebendesEnde_hoechstes (f : Fassung) (beginn ende : Datum) (h : dauerZulaessig f beginn ende ≠ .nein) :
     Datum.le ende (massgebendesEnde f beginn (.bedingt none)) = true := by
-  simp only [dauerZulaessig, Bool.and_eq_true] at h
-  exact h.2
+  show Datum.le ende (Datum.plusJahre beginn (dauerGrenzen f).2) = true
+  cases hl : Datum.lt (Datum.plusJahre beginn (dauerGrenzen f).2) ende with
+  | false =>
+    simp only [Datum.lt, Bool.or_eq_false_iff, Bool.and_eq_false_imp, decide_eq_false_iff_not, beq_iff_eq] at hl
+    simp only [Datum.le, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq]
+    omega
+  | true =>
+    refine absurd ?_ h
+    have hm : erloschenDurchZeit ende (Datum.plusJahre beginn (dauerGrenzen f).2) = .nein := by
+      simp [erloschenDurchZeit, hl]
+    unfold dauerZulaessig
+    rw [hm]
+    cases Wertung.ofBool (beginn.gueltig && ende.gueltig) <;>
+      cases erloschenDurchZeit ende (Datum.vortag (Datum.plusJahre beginn (dauerGrenzen f).1)) <;> rfl
 
 /-- **§ 18, Beispiele:** bestimmte Dauer: das Vertragsende; schwebend mit Höchstdauer: diese; schwebend ohne: hundert Jahre, vor
     1990 achtzig; bei offenem Regime ist das Ende nur bei Übereinstimmung bestimmt. -/
@@ -325,12 +339,12 @@ inductive Vorgang19 where
   | sonstiger
   deriving DecidableEq, Repr
 
-/-- § 19 Satz 1: Soweit einer gemeinnützigen Bauvereinigung (im Sinn des Gesetzes von 1910) Begünstigungen eingeräumt werden
-    (`beguenstigung`, Betrag in Cent), gelten sie sinngemäß für Erwerb und Weiterveräußerung des Baurechts und für das
-    Gebührenäquivalent. Sonst sagt § 19 nichts.
+/-- § 19 Satz 1: Erstreckt sich eine Begünstigung auf den Vorgang? `ja`, wenn einer gemeinnützigen Bauvereinigung (im Sinn des
+    Gesetzes von 1910) im Gesetzgebungsweg eine Begünstigung eingeräumt ist (`eingeraeumt`) und es um Erwerb oder Weiterveräußerung
+    des Baurechts oder um das Gebührenäquivalent geht; sonst sagt § 19 nichts (`offen`, kein Umkehrschluss).
     @key 10001732/p19/t1/satz1 -/
-def beguenstigung19 (gemeinnuetzig : Bool) (vorgang : Vorgang19) (beguenstigung : Nat) : Option Nat :=
-  if gemeinnuetzig && vorgang != .sonstiger then some beguenstigung else none
+def beguenstigung19Erstreckt (gemeinnuetzig eingeraeumt : Bool) (vorgang : Vorgang19) : Wertung :=
+  if gemeinnuetzig && eingeraeumt && vorgang != .sonstiger then .ja else .offen
 
 /-- Gebäude oder unverbautes Grundstück. -/
 inductive Gleichstellung19 where
@@ -344,11 +358,13 @@ inductive Gleichstellung19 where
 def gleichstellung19 (verbaut : Bool) : Gleichstellung19 :=
   if verbaut then .gebaeude else .unverbautesGrundstueck
 
-/-- **§ 19, Beispiele:** beide Zustände und jeder Vorgang. -/
+/-- **§ 19, Beispiele:** beide Zustände, jeder Vorgang und jede Voraussetzung. -/
 theorem gleichstellung19_beispiele :
     gleichstellung19 false = .unverbautesGrundstueck ∧ gleichstellung19 true = .gebaeude ∧
-    beguenstigung19 true .erwerbBaurecht 5 = some 5 ∧ beguenstigung19 true .weiterveraeusserungBaurecht 5 = some 5 ∧
-    beguenstigung19 true .gebuehrenaequivalent 5 = some 5 ∧ beguenstigung19 true .sonstiger 5 = none ∧
-    beguenstigung19 false .erwerbBaurecht 5 = none := by decide
+    beguenstigung19Erstreckt true true .erwerbBaurecht = .ja ∧
+    beguenstigung19Erstreckt true true .weiterveraeusserungBaurecht = .ja ∧
+    beguenstigung19Erstreckt true true .gebuehrenaequivalent = .ja ∧ beguenstigung19Erstreckt true true .sonstiger = .offen ∧
+    beguenstigung19Erstreckt false true .erwerbBaurecht = .offen ∧
+    beguenstigung19Erstreckt true false .erwerbBaurecht = .offen := by decide
 
 end AustrianLawLean.BauRG.Wert

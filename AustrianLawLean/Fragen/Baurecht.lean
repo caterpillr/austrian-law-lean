@@ -1,12 +1,15 @@
 import AustrianLawLean.BauRG.Erloeschen
 import AustrianLawLean.BauRG.Wert
 import AustrianLawLean.BauRG.Rechtsstellung
+import AustrianLawLean.BauRG.Uebergang1990
 
 /-!
 # Fragen: Baurecht
 
 Beispielfragen an die Module zum Baurechtsgesetz (`BauRG/Bestellung.lean`, `BauRG/Erloeschen.lean`, `BauRG/Rechtsstellung.lean`,
-`BauRG/Wert.lean`). Baurechte, die vor dem 1. Juli 1990 bestellt wurden, folgen bei Dauer und Bauzins der alten Fassung.
+`BauRG/Wert.lean`, `BauRG/Uebergang1990.lean`). Baurechte, die vor dem 1. Juli 1990 bestellt wurden, folgen bei der Dauer und bei
+der Zulässigkeit der Bestellung der alten Fassung. Ein damals vereinbarter Index auf den Bauzins ist seit dem 1. Juli 1990 wirksam,
+wenn er nicht am Wert von Grund und Boden hängt (Art. III Abs 2 der Novelle 1990).
 Die Antworten gelten im Modell (siehe Dateikopf der Module). Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -17,22 +20,34 @@ namespace AustrianLawLean.Fragen.Baurecht
 open BauRG.Bestellung in
 /-- **Frage:** Ich will auf einem fremden Grundstück ab dem 1. März 2027 ein Haus bauen und bekomme dafür ein Baurecht auf
     acht Jahre. Geht das?
-    **Antwort:** Nein, nach § 3 Abs 1 BauRG kann das Baurecht nicht auf weniger als zehn Jahre bestellt werden; mit Ende am
-    1. März 2037 (zehn Jahre) wäre es zulässig, ebenso mit Ende am 1. März 2127 (hundert Jahre), mit Ende am 2. März 2127 nicht
-    mehr (im Modell: das Baurecht erlischt mit Beginn des Endtages). -/
+    **Antwort:** Nein, nach § 3 Abs 1 BauRG kann das Baurecht nicht auf weniger als zehn Jahre bestellt werden. Mit Ende am
+    1. März 2037 (zehn Jahre) wäre es zulässig, mit Ende am 28. Februar 2127 (knapp hundert Jahre) auch; mit Ende am 1. März 2127
+    hängt es daran, ob das Baurecht mit Beginn oder Ablauf dieses Tages endet, das lässt das Gesetz offen; mit Ende am 2. März 2127
+    ist es zu lang. -/
 theorem frage_dauer :
-    dauerZulaessig .neu ⟨2027, 3, 1⟩ ⟨2035, 3, 1⟩ = false ∧ dauerZulaessig .neu ⟨2027, 3, 1⟩ ⟨2037, 3, 1⟩ = true ∧
-    dauerZulaessig .neu ⟨2027, 3, 1⟩ ⟨2127, 3, 1⟩ = true ∧ dauerZulaessig .neu ⟨2027, 3, 1⟩ ⟨2127, 3, 2⟩ = false := by decide
+    dauerZulaessig .neu ⟨2027, 3, 1⟩ ⟨2035, 3, 1⟩ = .nein ∧ dauerZulaessig .neu ⟨2027, 3, 1⟩ ⟨2037, 3, 1⟩ = .ja ∧
+    dauerZulaessig .neu ⟨2027, 3, 1⟩ ⟨2127, 2, 28⟩ = .ja ∧ dauerZulaessig .neu ⟨2027, 3, 1⟩ ⟨2127, 3, 1⟩ = .offen ∧
+    dauerZulaessig .neu ⟨2027, 3, 1⟩ ⟨2127, 3, 2⟩ = .nein := by decide
 
 open BauRG.Bestellung in
 /-- **Frage:** Der Bauzins in unserem Baurechtsvertrag soll jedes Jahr mit dem Wert von Grund und Boden steigen. Ist das
     erlaubt? Und wenn er an einen Verbraucherpreisindex gebunden ist?
-    **Antwort** (für Verträge ab dem 1. Juli 1990): Nein, nach § 3 Abs 2 BauRG darf das Ausmaß des Bauzinses nicht durch die Bezugnahme auf den Wert von Grund
+    **Antwort** (für Verträge ab dem 1. Juli 1990; für ältere siehe die nächste Frage): Nein, nach § 3 Abs 2 BauRG darf das Ausmaß des Bauzinses nicht durch die Bezugnahme auf den Wert von Grund
     und Boden bestimmt werden; Ja, eine Wertsicherung nach einem Index ist zulässig, wenn Ausmaß und Fälligkeit bestimmt
     sind. -/
 theorem frage_bauzins_wertsicherung :
     bauzinsZulaessig .neu (some ⟨true, true, .wertGrundstueck⟩) = false ∧
     bauzinsZulaessig .neu (some ⟨true, true, .sonstige⟩) = true := by decide
+
+open BauRG.Uebergang1990 in
+/-- **Frage:** In unserem Baurechtsvertrag von 1975 ist der Bauzins an den Verbraucherpreisindex gebunden. Gilt diese Klausel?
+    **Antwort:** Als sie vereinbart wurde, war sie nach der alten Fassung unwirksam; seit dem 1. Juli 1990 ist sie wirksam,
+    weil sie nicht am Wert von Grund und Boden hängt (Art. III Abs 2 der Novelle 1990). Schon bezahlte Beträge kann man nach
+    Abs 3 deshalb nicht zurückfordern, soweit Abs 4 nichts anderes ergibt (siehe `BauRG/Uebergang1990.lean`). -/
+theorem frage_alter_index :
+    wertsicherungWirksam ⟨1975, 2, 1⟩ .sonstige ⟨1975, 3, 1⟩ = some false ∧
+    wertsicherungWirksam ⟨1975, 2, 1⟩ .sonstige ⟨1990, 7, 1⟩ = some true ∧
+    wertsicherungWirksam ⟨1975, 2, 1⟩ .wertGrundstueck ⟨2026, 1, 1⟩ = some false := by decide
 
 open BauRG.Bestellung in
 /-- **Frage:** Im Vertrag steht, dass der Grundeigentümer das Baurecht beenden kann, wenn ich den Bauzins ein Jahr lang nicht
@@ -66,7 +81,7 @@ theorem frage_wert :
 
 /-! ## Ablauf, Kündigung und alte Baurechte -/
 
-open BauRG.Rechtsstellung in
+open BauRG.Rechtsstellung BauRG.Bestellung in
 /-- **Frage:** Was passiert mit meinem Haus, wenn das Baurecht ausläuft?
     **Antwort:** Mit dem Ende der vereinbarten Zeit fällt das Bauwerk an den Grundeigentümer (§ 9 Abs 1 BauRG); vorher ist der
     Bauberechtigte Eigentümer. Gesetzliche Pfandrechte gehen mit dem Erlöschen auf das Grundstück über. Die Entschädigung nach
@@ -92,7 +107,7 @@ open BauRG.Bestellung BauRG.Regime in
     hundert). Ab wann die neue Fassung gilt, hängt am Tag des Vertrags und der Eintragung; liegen sie auf verschiedenen Seiten des
     Stichtags, lässt das Modell es offen. -/
 theorem frage_alt :
-    regime ⟨1975, 2, 1⟩ (some ⟨1975, 3, 1⟩) = .alt ∧ dauerZulaessig .alt ⟨1975, 3, 1⟩ ⟨2025, 3, 1⟩ = true ∧
-    dauerZulaessig .alt ⟨1975, 3, 1⟩ ⟨1995, 3, 1⟩ = false ∧ dauerZulaessig .neu ⟨1975, 3, 1⟩ ⟨1995, 3, 1⟩ = true := by decide
+    regime ⟨1975, 2, 1⟩ (some ⟨1975, 3, 1⟩) = .alt ∧ dauerZulaessig .alt ⟨1975, 3, 1⟩ ⟨2025, 3, 1⟩ = .ja ∧
+    dauerZulaessig .alt ⟨1975, 3, 1⟩ ⟨1995, 3, 1⟩ = .nein ∧ dauerZulaessig .neu ⟨1975, 3, 1⟩ ⟨1995, 3, 1⟩ = .ja := by decide
 
 end AustrianLawLean.Fragen.Baurecht
