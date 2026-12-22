@@ -844,6 +844,8 @@ import AustrianLawLean.EO.Sicherungsmittel382
 import AustrianLawLean.EO.Taetigkeit81
 import AustrianLawLean.EO.Termin177
 import AustrianLawLean.EO.Ueberbot195
+import AustrianLawLean.EO.Uebergang1991
+import AustrianLawLean.EO.Uebergang2000
 import AustrianLawLean.EO.Uebergang484
 import AustrianLawLean.EO.Uebergang497
 import AustrianLawLean.EO.Uebergang502
