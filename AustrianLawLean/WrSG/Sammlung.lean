@@ -67,6 +67,7 @@ Sammlungsgesetz 1951 (Kompetenz beim Aufruf zum Warenkauf), keines der hier mode
   er steckt in der Tatsache `oeffentlich`.
 * § 3 Abs 2 (Höchstzahl je Kalenderjahr durch Verordnung der Landesregierung): nicht modelliert.
 * § 4 (Form, Entlohnung, Aufteilungsplan, Zustimmung des Magistrats) und § 5 (Legitimationen, Sammelbüchsen, Muster): nicht modelliert.
+* § 2 Abs 1 Satz 2 (Antrag zwei Monate vorher) und § 6 Abs 1 (Abrechnung binnen drei Monaten): nicht gerechnet.
 * § 6 Abs 2 und 4 (Einsicht, Zurückweisung bei früheren Verstößen): nicht modelliert.
 * § 8 Abs 1 Z 2 bis 6 und Abs 2 (Teilnahme, Versuch durch unwahre Angaben, Vereinsbeitrittsaufforderung als Sammlung, Irreführung):
   nicht modelliert, nur die Strafhöhe ist eingesetzt.
@@ -101,8 +102,9 @@ structure Sammlung where
   bewilligt : Bool
   /-- Form nach § 3 Abs 1 -/
   form : Form
-  /-- Abrechnung einer früheren Sammlung liegt vor (Kenntnisnahme durch den Magistrat, § 6 Abs 3) -/
-  abrechnungVorhanden : Bool
+  /-- es gibt eine frühere Sammlung, deren Abrechnung der Magistrat noch nicht zur Kenntnis genommen hat (§ 6 Abs 3, Lesart:
+      gemeint ist die Abrechnung einer früheren Sammlung). Ohne frühere Sammlung `false`. -/
+  abrechnungAusstehend : Bool
 
 /-- § 6 Abs 3: Bei den Formen Z 1, 2 und 4 darf die Bewilligung vor Kenntnisnahme der Abrechnung nicht erteilt werden. -/
 def abrechnungVerlangt (f : Form) : Bool :=
@@ -113,7 +115,7 @@ def abrechnungVerlangt (f : Form) : Bool :=
   | .bekannteWohltaeter => false
   | .sammelbuechse => false
 
-/-- Verbotsfreiheit nach § 2 Abs 1, § 7 und § 8: `ja`, wenn das Gesetz nicht entgegensteht; `nein`, wenn eine öffentliche Sammlung
+/-- Verbotsfreiheit nach § 2 Abs 1, § 7 und § 8 Abs 1 Z 1: `ja`, wenn das Gesetz nicht entgegensteht; `nein`, wenn eine öffentliche Sammlung
     ohne Bewilligung durchgeführt wird. § 6 Abs 3 betrifft die Erteilung, nicht die Wirksamkeit einer erteilten Bewilligung. -/
 def verbotFrei (s : Sammlung) : Wertung :=
   if !s.oeffentlich || s.ausgenommen then .ja
@@ -123,39 +125,51 @@ def verbotFrei (s : Sammlung) : Wertung :=
 /-- § 6 Abs 3: Eine Bewilligung der Formen Z 1, 2 und 4 hätte vor Kenntnisnahme der Abrechnung nicht erteilt werden dürfen. Ob sie
     deshalb unwirksam ist, regelt der Text nicht; das Modell meldet nur den Widerspruch zu § 6 Abs 3. -/
 def bewilligungRechtswidrig (s : Sammlung) : Bool :=
-  s.bewilligt && abrechnungVerlangt s.form && !s.abrechnungVorhanden
+  s.bewilligt && abrechnungVerlangt s.form && s.abrechnungAusstehend
 
 /-- Befund `ohne_bewilligung_nein`: eine öffentliche, nicht ausgenommene Sammlung ohne Bewilligung ist verboten. -/
 theorem ohne_bewilligung_nein (s : Sammlung) (h1 : s.oeffentlich = true) (h2 : s.ausgenommen = false) (h3 : s.bewilligt = false) :
     verbotFrei s = .nein := by
   simp [verbotFrei, h1, h2, h3]
 
-/-- Befund `abrechnung_vor_bewilligung_rechtswidrig`: Eine Bewilligung ohne vorherige Abrechnung ist bei Straßen-, Häuser- und
-    Gastsammlungen ein Widerspruch zu § 6 Abs 3; bei Sammelbüchern bei bekannten Wohltätern nicht. -/
-theorem abrechnung_vor_bewilligung_rechtswidrig : bewilligungRechtswidrig ⟨true, false, true, .strasse, false⟩ = true ∧
-    bewilligungRechtswidrig ⟨true, false, true, .bekannteWohltaeter, false⟩ = false := by
+/-- Befund `abrechnung_vor_bewilligung_rechtswidrig`: Bei den Formen Z 1, 2 und 4 widerspricht eine Bewilligung bei ausstehender
+    Abrechnung dem § 6 Abs 3. -/
+theorem abrechnung_vor_bewilligung_rechtswidrig (s : Sammlung) (hb : s.bewilligt = true) (hf : abrechnungVerlangt s.form = true)
+    (ha : s.abrechnungAusstehend = true) : bewilligungRechtswidrig s = true := by
+  simp [bewilligungRechtswidrig, hb, hf, ha]
+
+example : bewilligungRechtswidrig ⟨true, false, true, .strasse, true⟩ = true ∧
+    bewilligungRechtswidrig ⟨true, false, true, .strasse, false⟩ = false ∧
+    bewilligungRechtswidrig ⟨true, false, true, .bekannteWohltaeter, true⟩ = false ∧
+    verbotFrei ⟨true, false, false, .strasse, false⟩ = .nein ∧ verbotFrei ⟨true, false, true, .strasse, false⟩ = .ja := by
   decide
 
-/-- Befund: Die Abrechnungsbedingung trifft nur die Formen Z 1, 2 und 4. -/
+/-- Ausgewiesen: Die Abrechnungsbedingung trifft nur die Formen Z 1, 2 und 4. -/
 theorem abrechnung_nur_drei_formen : abrechnungVerlangt .strasse = true ∧ abrechnungVerlangt .haus = true ∧
     abrechnungVerlangt .gastOderMesse = true ∧ abrechnungVerlangt .bekannteWohltaeter = false ∧
     abrechnungVerlangt .sammelbuechse = false := by
   decide
 
-/-- Befund: Mit Abrechnung und Bewilligung ist die Sammlung verbotsfrei und ohne Widerspruch zu § 6 Abs 3. -/
-theorem mit_abrechnung_frei : verbotFrei ⟨true, false, true, .gastOderMesse, true⟩ = .ja := by
-  decide
+/-- § 2 Abs 2 und 3 und § 6 Abs 3: Bei den Formen Z 1, 2 und 4 darf bei ausstehender Abrechnung nicht erteilt werden. Sonst
+    „darf nur erteilt werden, wenn“ Bedürfnis und Gewähr vorliegen. Liegt ein Versagungsgrund nach § 2 Abs 3 vor (oder ist das
+    offen), ist zu versagen oder unter Bedingungen zu erteilen: Ergebnis `offen`, außer Abs 2 schließt schon aus. `ja` heißt nur,
+    dass aus diesen Bestimmungen nichts entgegensteht; die Zurückweisung nach § 6 Abs 4 ist nicht eingerechnet. -/
+def erteilungErgebnis (f : Form) (ausstehend : Bool) (bedarf gewaehr versagungsgrund : Wertung) : Wertung :=
+  if abrechnungVerlangt f && ausstehend then .nein
+  else Wertung.und (Wertung.und bedarf gewaehr) (if versagungsgrund = .nein then .ja else .offen)
 
-/-- § 2 Abs 2 und 3: „darf nur erteilt werden, wenn“ Bedürfnis und Gewähr vorliegen. Liegt ein Versagungsgrund nach Abs 3 vor
-    (oder ist das offen), ist zu versagen oder unter Bedingungen zu erteilen: Ergebnis `offen`, außer Abs 2 schließt schon aus. -/
-def erteilungErgebnis (bedarf gewaehr versagungsgrund : Wertung) : Wertung :=
-  Wertung.und (Wertung.und bedarf gewaehr) (if versagungsgrund = .nein then .ja else .offen)
+/-- Befund `abrechnung_sperrt_erteilung`: bei ausstehender Abrechnung wird in den Formen Z 1, 2 und 4 nicht erteilt. -/
+theorem abrechnung_sperrt_erteilung (f : Form) (hf : abrechnungVerlangt f = true) (b g v : Wertung) :
+    erteilungErgebnis f true b g v = .nein := by
+  simp [erteilungErgebnis, hf]
+
+example : erteilungErgebnis .strasse true .ja .ja .nein = .nein := abrechnung_sperrt_erteilung _ rfl _ _ _
 
 /-- Befund `bewilligung_offen_bei_wertung`: ohne Entscheidung bleibt die Erteilung offen; ein Versagungsgrund allein gibt nicht
-    `nein`, weil unter Bedingungen erteilt werden kann; fehlendes Bedürfnis gibt `nein`. -/
-theorem bewilligung_offen_bei_wertung : erteilungErgebnis .offen .offen .offen = .offen ∧
-    erteilungErgebnis .ja .ja .ja = .offen ∧ erteilungErgebnis .ja .ja .nein = .ja ∧
-    erteilungErgebnis .nein .ja .ja = .nein := by
+    `nein`, weil unter Bedingungen erteilt werden kann; fehlendes Bedürfnis oder fehlende Gewähr gibt `nein`. -/
+theorem bewilligung_offen_bei_wertung : erteilungErgebnis .strasse false .offen .offen .offen = .offen ∧
+    erteilungErgebnis .strasse false .ja .ja .ja = .offen ∧ erteilungErgebnis .strasse false .ja .ja .nein = .ja ∧
+    erteilungErgebnis .strasse false .nein .ja .ja = .nein ∧ erteilungErgebnis .strasse false .ja .nein .nein = .nein := by
   decide
 
 /-- § 2 Abs 4: Vor Erteilung der Bewilligung darf eine Sammlung nicht öffentlich angekündigt werden. -/

@@ -69,7 +69,7 @@ Sammlungsgesetz 1951 (Kompetenz beim Aufruf zum Warenkauf), keines der hier mode
 * § 3 lit a bis i im Einzelnen: als Tatsache „ausgenommen“ zusammengefasst.
 * § 4 Abs 3 und 5 (Auflagen, Festsetzungen im Bescheid): nicht modelliert.
 * § 5 (Behörden und Verständigungen) und § 7 bis § 9 (Überwachung, Widerruf, Gemeinde, Bundespolizei): nicht modelliert.
-* § 10 Abs 2 (unwahre Angaben, Irreführung), Abs 4 (Verfall) und Abs 5 (Verwendung der Geldstrafen): nicht modelliert.
+* § 10 Abs 1 lit b bis g als Strafen, Abs 2 (unwahre Angaben, Irreführung), Abs 3 (Versuch), Abs 4 (Verfall) und Abs 5 (Verwendung der Geldstrafen): nicht modelliert.
 * § 11 Übergangsbestimmungen (für beim Inkrafttreten am 1. Oktober 1977 schon bewilligte Sammlungen gelten nur die §§ 6, 7 und 9)
   und § 12 (Inkrafttreten): nicht modelliert.
 
@@ -87,11 +87,12 @@ structure Sammlung where
   /-- Sammlung nach § 1 Abs 1: Aufforderung an eine Mehrzahl von Personen an einem öffentlichen Ort oder von Haus zu Haus zu
       unentgeltlichen, freiwilligen Leistungen für gemeinnützige oder mildtätige Zwecke -/
   oeffentlich : Bool
-  /-- Ausnahme nach § 3 (Bund, Land, Gemeinde, Schule, Kirche, Vereine, Betriebe, Hausbewohner, schriftliche Aufrufe) -/
+  /-- Ausnahme nach § 3 (Bund, Land, Gemeinde, Schule, Kirche, Opferstöcke, schriftliche Aufrufe, Vereine, geschlossene Veranstaltungen, Betriebe,
+      Hausbewohner) -/
   ausgenommen : Bool
   /-- Sammlungsbewilligung liegt in Rechtskraft vor -/
   bewilligt : Bool
-  /-- zur Durchführung wird eine Dienststelle, Anstalt oder Schule aufgesucht bzw. dort gesammelt (§ 6) -/
+  /-- zur Durchführung wird eine Dienststelle, Anstalt oder Schule aufgesucht (§ 6; Dienststellen und Anstalten öffentlich-rechtlicher Träger und Schulen) -/
   dienststelle : Bool
   /-- öffentlich angekündigt, bevor die Bewilligung in Rechtskraft erwachsen ist (§ 2 Abs 2 lit a) -/
   vorRechtskraftAngekuendigt : Bool
@@ -108,11 +109,12 @@ def verbotFrei (s : Sammlung) : Wertung :=
     der Handlung „Ankündigung“. Es macht die spätere Sammlung nicht unzulässig. -/
 def ankuendigungVerboten (s : Sammlung) : Bool :=
   s.oeffentlich && !s.ausgenommen && s.vorRechtskraftAngekuendigt
-/-- Befund `ankuendigung_verboten_vor_rechtskraft`: die Ankündigung vor Rechtskraft ist verboten; das ist die Handlung, nicht die
-    spätere Sammlung. -/
+/-- Befund `ankuendigung_verboten_vor_rechtskraft`: die Ankündigung einer nicht ausgenommenen Sammlung vor Rechtskraft ist
+    verboten; die spätere, bewilligte Sammlung außerhalb einer Dienststelle steht dem Gesetz nicht entgegen. -/
 theorem ankuendigung_verboten_vor_rechtskraft (s : Sammlung) (h1 : s.oeffentlich = true) (h2 : s.ausgenommen = false)
-    (h4 : s.vorRechtskraftAngekuendigt = true) : ankuendigungVerboten s = true := by
-  simp [ankuendigungVerboten, h1, h2, h4]
+    (h3 : s.bewilligt = true) (h4 : s.vorRechtskraftAngekuendigt = true) (h5 : s.dienststelle = false) :
+    ankuendigungVerboten s = true ∧ verbotFrei s = .ja := by
+  simp [ankuendigungVerboten, verbotFrei, h1, h2, h3, h4, h5]
 
 /-- Befund `dienststelle_auch_bewilligt_nein`: Das Aufsuchen von Dienststellen zur Durchführung einer bewilligungspflichtigen
     Sammlung ist auch mit Bewilligung verboten. -/
@@ -128,7 +130,7 @@ theorem dienststelle_ausgenommen_offen (s : Sammlung) (h1 : s.ausgenommen = true
 
 example : verbotFrei ⟨true, true, false, true, false⟩ = .offen := dienststelle_ausgenommen_offen _ rfl rfl
 
-/-- Befund: eine nicht öffentliche oder ausgenommene Sammlung braucht keine Bewilligung (§ 2 Abs 1, § 3), sofern sie nicht in einer
+/-- Befund: eine ausgenommene Sammlung braucht keine Bewilligung (§ 2 Abs 1, § 3), sofern sie nicht in einer
     Dienststelle stattfindet (§ 6). -/
 theorem ausnahme_ja (s : Sammlung) (h : s.ausgenommen = true) (hd : s.dienststelle = false) : verbotFrei s = .ja := by
   simp [verbotFrei, h, hd]
@@ -170,11 +172,16 @@ def Erteilung.ergebnis (e : Erteilung) : Wertung :=
   else Wertung.und e.interesse (Wertung.und e.gewaehrleistung
     (Wertung.und e.ruecksichten (if e.entlohnungVorgesehen then e.entlohnung else .ja)))
 
-/-- Befund `erteilung_eine_verneinung_nein`: Eine verneinte Voraussetzung führt zu `nein` (§ 4 Abs 4). -/
-theorem erteilung_eine_verneinung_nein : (Erteilung.mk true .nein .offen .offen false .offen).ergebnis = .nein ∧
-    (Erteilung.mk false .ja .ja .ja false .ja).ergebnis = .nein ∧
-    (Erteilung.mk true .ja .ja .ja true .nein).ergebnis = .nein := by
-  decide
+/-- Befund `erteilung_eine_verneinung_nein`: Fehlt die Zweckbestimmung oder ist eine Voraussetzung verneint, ist das Ergebnis
+    `nein` (§ 4 Abs 4). -/
+theorem erteilung_eine_verneinung_nein (e : Erteilung)
+    (h : e.zweck = false ∨ e.interesse = .nein ∨ e.gewaehrleistung = .nein ∨ e.ruecksichten = .nein ∨
+      (e.entlohnungVorgesehen = true ∧ e.entlohnung = .nein)) : e.ergebnis = .nein := by
+  cases e with
+  | mk z i g r v l => cases z <;> cases i <;> cases g <;> cases r <;> cases v <;> cases l <;> simp_all [Erteilung.ergebnis, Wertung.und]
+
+example : (Erteilung.mk true .ja .nein .ja false .offen).ergebnis = .nein :=
+  erteilung_eine_verneinung_nein _ (Or.inr (Or.inr (Or.inl rfl)))
 
 /-- Befund: ohne Entscheidung der Wertungen bleibt die Erteilung offen. -/
 theorem erteilung_ohne_entscheidung_offen : (Erteilung.mk true .offen .offen .offen true .offen).ergebnis = .offen := by
@@ -193,9 +200,12 @@ def antragsErgebnis (fristEingehalten : Bool) (e : Erteilung) : Wertung :=
   else if e.ergebnis = .nein then .nein
   else .offen
 
-/-- Befund `verspaetet_offen_nicht_ja`: Ein verspäteter Antrag mit vollständig bejahten Wertungen bleibt offen. -/
-theorem verspaetet_offen_nicht_ja : antragsErgebnis false (Erteilung.mk true .ja .ja .ja true .ja) = .offen := by
-  decide
+/-- Befund `verspaetet_offen_nicht_ja`: Ein verspäteter Antrag führt nie zu `ja`. -/
+theorem verspaetet_offen_nicht_ja (e : Erteilung) : antragsErgebnis false e ≠ .ja := by
+  unfold antragsErgebnis
+  cases e.ergebnis <;> simp
+
+example : antragsErgebnis false (Erteilung.mk true .ja .ja .ja false .offen) = .offen := by decide
 
 /-- § 10 Abs 1: Geldstrafe bis zu 730 Euro, in ganzen Cent (Stand RIS 22. Dezember 2026). -/
 def geldstrafeMaxCent : Nat := 73000

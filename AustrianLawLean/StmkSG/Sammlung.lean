@@ -52,7 +52,7 @@ Sammlungsgesetz 1951 (Kompetenz beim Aufruf zum Warenkauf), keines der hier mode
 
 * `verbotFrei_ohne_bewilligung_nein`: Eine öffentliche, nicht ausgenommene Sammlung ohne Bewilligung ist nicht zulässig.
 * `ausnahme_ja`: Auf eine ausgenommene Sammlung findet das Gesetz keine Anwendung (§ 3 Z 1 bis 7), also auch nicht § 7 und § 6.
-* `dienststelle_verboten_auch_bewilligt`: Eine öffentliche Sammlung in einer Dienststelle ist auch mit Bewilligung verboten (§ 7).
+* `dienststelle_verboten_auch_bewilligt`: Eine nicht ausgenommene öffentliche Sammlung in einer Dienststelle ist auch mit Bewilligung verboten (§ 7).
   Das ist eine feste Regel des Gesetzes, keine Wertung.
 * `sammler_unter_zwoelf_unzulaessig`: Wer noch nicht zwölf Jahre alt ist, darf nicht als Sammler eingesetzt werden (§ 5 Abs 4).
 * `sammler_unter_achtzehn_nur_strasse_tags`: Zwischen zwölf und siebzehn Jahren nur bei Straßensammlungen am Tag.
@@ -62,12 +62,12 @@ Sammlungsgesetz 1951 (Kompetenz beim Aufruf zum Warenkauf), keines der hier mode
 
 ## Nicht modelliert
 
-* § 2 Abs 2 und 3 (Begriff des Spendensammelns beim Feilbieten): nur der Umriss, kein Tatbestand.
+* § 2 Abs 2 (Begriff der Spende) und Abs 3 (Feilbieten): in der Tatsache `oeffentlich` enthalten.
 * § 4 lit b: Die Angemessenheit der Kosten ist eine Wertung (Feld `kostenVerhaeltnis`), nicht ausgerechnet.
 * § 5 Abs 1 bis 3 und 5 (Formen der Sammlung, Auflagen, Sammellisten mit Nummern, Sammelbüchsen): nicht modelliert.
 * § 8 (Einsicht, Rechnungslegung, Widerruf der Bewilligung) und § 9 (Zuständigkeit Landesregierung, Bezirksverwaltungsbehörde,
   Bürgermeister, Kundmachung): nicht modelliert.
-* § 10 Abs 2 (Irreführung der Spender) und Abs 3 (Versuch, Verfall, Verwendung der Geldstrafen): nicht modelliert.
+* § 10 Abs 2 (Irreführung der Spender) und Abs 3 (Verwendung der Geldstrafen); in Abs 1 auch Arrest, Verfall und Kumulierung: nicht modelliert.
 * § 10a (Übergangsbestimmung zur Novelle LGBl. Nr. 78/2005: Zuständigkeit und Instanzenzug anhängiger Verfahren), § 10b
   (Bezeichnungen), § 11 (Inkrafttreten; nach Abs 3 gelten für beim Inkrafttreten 1964 schon bewilligte Sammlungen nur die §§ 7
   und 8) und § 12 (Inkrafttreten der Novellen): nicht modelliert. Die Module bilden die Fassung vom 22. Dezember 2026 ab.
@@ -83,13 +83,13 @@ open AustrianLawLean.Grundlagen.Wertung
 
 /-- Tatsachen über eine geplante oder durchgeführte Sammlung. Alle Felder sind Pflichtfelder ohne Voreinstellung. -/
 structure Sammlung where
-  /-- öffentliche Aufforderung im Sinne des § 2 Abs 1 (an eine Mehrzahl von Personen, an öffentlichen Orten oder von Haus zu Haus) -/
+  /-- öffentliche Aufforderung im Sinne des § 2 Abs 1 (an eine Mehrzahl von Personen, an öffentlichen Orten oder von Haus zu Haus; auch das Feilbieten mit Erlöshinweis, § 2 Abs 3) -/
   oeffentlich : Bool
   /-- Ausnahme nach § 3 Z 1 bis 7 trifft zu -/
   ausgenommen : Bool
   /-- Bewilligung nach § 1 und § 4 liegt vor -/
   bewilligt : Bool
-  /-- die Sammlung findet in einer Dienststelle, Anstalt, einem Betrieb des Bundes, des Landes, einer Gemeinde oder einer Schule statt (§ 7) -/
+  /-- die Sammlung findet in einer Dienststelle, Anstalt, einem Betrieb des Bundes, des Landes, einer Gemeinde, bei einer anderen öffentlich-rechtlichen Körperschaft oder in einer Schule statt (§ 7) -/
   dienststelle : Bool
 
 /-- Verbotsfreiheit einer Sammlung (`ja`: § 1, § 3 und § 7 stehen nicht entgegen, `nein`: verboten). Der Fall ‚nein‘ entsteht aus
@@ -105,28 +105,24 @@ def verbotFrei (s : Sammlung) : Wertung :=
 def uebertretungOhneBewilligung (s : Sammlung) : Bool :=
   s.oeffentlich && !s.ausgenommen && !s.bewilligt
 
-/-- § 7: öffentliche Sammlung in einer Dienststelle, Anstalt oder Schule. -/
-def verbotenInDienststelle (s : Sammlung) : Bool :=
-  s.oeffentlich && s.dienststelle
-
 /-- Befund `verbotFrei_ohne_bewilligung_nein`: Ohne Ausnahme, ohne Bewilligung und außerhalb einer Dienststelle ist die
-    öffentliche Sammlung nicht zulässig (`nein`), egal welche Wertung der Erteilung anhängt. -/
+    öffentliche Sammlung nicht zulässig (`nein`). -/
 theorem verbotFrei_ohne_bewilligung_nein (s : Sammlung) (h1 : s.oeffentlich = true) (h2 : s.ausgenommen = false)
     (h3 : s.bewilligt = false) (h4 : s.dienststelle = false) : verbotFrei s = .nein := by
   simp [verbotFrei, h1, h2, h3, h4]
 
-/-- Befund `ausnahme_ja`: Eine ausgenommene Sammlung außerhalb einer Dienststelle braucht keine Bewilligung. -/
+/-- Befund `ausnahme_ja`: Eine ausgenommene Sammlung steht dem Gesetz nicht entgegen, auch in einer Dienststelle (§ 3). -/
 theorem ausnahme_ja (s : Sammlung) (h1 : s.ausgenommen = true) :
     verbotFrei s = .ja := by
   simp [verbotFrei, h1]
 
-/-- Befund `dienststelle_verboten_auch_bewilligt`: Eine öffentliche Sammlung in einer Dienststelle ist auch mit Bewilligung
+/-- Befund `dienststelle_verboten_auch_bewilligt`: Eine nicht ausgenommene öffentliche Sammlung in einer Dienststelle ist auch mit Bewilligung
     verboten (§ 7). -/
 theorem dienststelle_verboten_auch_bewilligt (s : Sammlung) (h1 : s.oeffentlich = true) (h2 : s.ausgenommen = false)
     (h3 : s.dienststelle = true) : verbotFrei { s with bewilligt := true } = .nein := by
   simp [verbotFrei, h1, h2, h3]
 
-/-- Befund: Ohne Bewilligung ist eine Übertretung genau dann gegeben, wenn die Sammlung öffentlich und nicht ausgenommen ist.
+/-- Ausgewiesen: Ohne Bewilligung ist eine Übertretung genau dann gegeben, wenn die Sammlung öffentlich und nicht ausgenommen ist.
     Dieser Satz gilt für die Tatbestände des § 1 und § 3, nicht für die Zusatzvorschriften (§ 5, § 6, § 7). -/
 theorem uebertretung_genau_wenn (s : Sammlung) :
     uebertretungOhneBewilligung s = true ↔ (s.oeffentlich = true ∧ s.ausgenommen = false ∧ s.bewilligt = false) := by
@@ -137,7 +133,7 @@ theorem uebertretung_genau_wenn (s : Sammlung) :
 def beispielStrasseOhne : Sammlung := ⟨true, false, false, false⟩
 
 /-- Beispiel für § 3 Z 5: Sammlung unter den Beschäftigten eines Betriebs. -/
-def beispielBetriebsinterne : Sammlung := ⟨false, true, false, false⟩
+def beispielBetriebsinterne : Sammlung := ⟨true, true, false, true⟩
 
 example : verbotFrei beispielStrasseOhne = .nein ∧ uebertretungOhneBewilligung beispielStrasseOhne = true := by
   decide
@@ -218,6 +214,8 @@ theorem fehlender_zweck_nein (e : Erteilung) (h : e.zweck = false ∨ e.aufstell
 
 example : (Erteilung.mk false true .ja .ja .ja).ergebnis = .nein :=
   fehlender_zweck_nein _ (Or.inl rfl)
+
+example : verbotFrei ⟨true, false, true, true⟩ = .nein := by decide
 
 /-- Befund: alles bejaht ergibt `ja`; ein Offen bleibt offen. -/
 theorem alle_bejaht_ja : (Erteilung.mk true true .ja .ja .ja).ergebnis = .ja ∧

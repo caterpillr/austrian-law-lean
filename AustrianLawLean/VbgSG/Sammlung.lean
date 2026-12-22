@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Wertung
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Vorarlberg, Fassung vom 22. Dezember 2026 (abgefragt über die Programmierschnittstelle), CC BY 4.0.
-Sammlungsgesetz, LGBl. Nr. 48/1969, zuletzt geändert durch LGBl. Nr. 62/2013 (Gesetzesnummer `20000262`; Neukundmachung 10. Dezember 2015).
+Sammlungsgesetz, LGBl. Nr. 48/1969, zuletzt geändert durch LGBl. Nr. 62/2013 (Gesetzesnummer `20000262`).
 Dokumentnummern je Bestimmung in Klammern: § 1 (`LVB40003570`), § 2 (`LVB40003575`), § 3 (`LVB40003576`), § 4 (`LVB40003577`),
 § 5 (`LVB40003578`), § 9 (`LVB40003579`, Fassung LGBl. Nr. 58/2001 und 62/2013).
 
@@ -23,6 +23,9 @@ Zitate (wörtlich, mit […] gekürzt):
   gesetzlich anerkannten Kirche […] b) Sammlungen, die vom Bund, vom Land oder von einer Gemeinde veranstaltet werden, c) Sammlungen,
   die von Angehörigen einer Schule innerhalb des Schulgebäudes veranstaltet werden, d) […] g) Sammlungen, die durch Versenden von
   schriftlichen Aufforderungen oder durch Aufrufe auf Plakaten, in der Presse, über Film oder Rundfunk durchgeführt werden […].“
+* **§ 3 Abs 1 lit i bis k** (`LVB40003576`): „i) die übliche Anwerbung unterstützender Mitglieder durch Vereine, j) Aufforderungen zu
+  Spenden, solange sie ganz allgemein gehalten sind, also insbesondere keine näheren Angaben über die zur Entgegennahme der
+  Spenden bestimmte Stelle enthalten, k) das Betteln.“
 * **§ 4 Abs 1 und 2** (`LVB40003577`): „Die Bewilligung gemäß § 1 kann erteilt werden, wenn für die Sammlung ein hinreichendes öffentliches
   Bedürfnis vorliegt, ihre ordnungsmäßige Durchführung und die bestimmungsmäßige Verwendung ihres Ertrages gewährleistet ist und
   Rücksichten auf das Ansehen des Landes, den Tourismus, die Leistungsfähigkeit der Bevölkerung u.dgl. nicht dagegen stehen. (2) Die
@@ -38,9 +41,7 @@ Zitate (wörtlich, mit […] gekürzt):
 
 ## Rechtsprechung
 
-Im RIS ist zu „Sammlungsgesetz“ (Landesrecht Vorarlberg) kein Treffer in Rechtssätzen oder Entscheidungstexten der Gerichte Vwgh,
-Lvwg und Vfgh verzeichnet (Abfrage am 22. Dezember 2026). Der Name „Sammlungsgesetz“ ist allgemein; die Abfrage ist nicht
-gesondert nach dem Land gefiltert.
+Keine Entscheidung zu diesem Gesetz gefunden.
 
 Nachsuche am 22. Dezember 2026 (Suchwort ‚Sammlungsgesetz‘, nur Rechtssätze): Justiz ohne Treffer; VfGH 4. 10. 1967, G 5, 6/67
 (ECLI:AT:VFGH:1967:G5.1967), und VwGH 28. 11. 1967, 1411/66 (ECLI:AT:VWGH:1967:1966001411.X01), betreffen das niederösterreichische
@@ -57,17 +58,18 @@ Sammlungsgesetz 1951 (Kompetenz beim Aufruf zum Warenkauf), keines der hier mode
 * `ankuendigung_vor_bewilligung_verboten`: Vor der Bewilligung ist die öffentliche Ankündigung einer bewilligungspflichtigen
   Sammlung unzulässig (§ 4 Abs 2).
 * `mindestalter_vierzehn`: Die Bewilligung hat die Vorgabe „mindestens das 14. Lebensjahr vollendet“ zu enthalten (§ 5 Abs 2 lit c).
-  Die Funktion bildet nur den Vergleich der Altersjahre ab; was ein Sammler unter vierzehn ohne Bewilligung darf, ist nicht geregelt.
+  Die Funktion bildet nur den Vergleich der Altersjahre ab; die Regel für die Sammlerin selbst steht in der Bewilligung.
 
 ## Nicht modelliert
 
 * § 2 lit a und b im Einzelnen (Begriffe „Verpflichtung“, „unmittelbare Einwirkung“): als Tatsache „öffentlich“ zusammengefasst.
-* § 3 Abs 1 lit a bis h im Einzelnen (lit e Betriebe, lit f Hausbewohner, lit h Spenden für öffentliche Veranstaltungen): als Tatsache
-  „ausgenommen“ zusammengefasst; der Wortlaut des lit h ist im Modell nicht ausgewertet.
+* § 3 Abs 1 lit a bis k im Einzelnen (mit ihren Bedingungen, etwa Schulgebäude in lit c, Eintrittsgeld in lit h, Allgemeinheit des Aufrufs in lit j): als Tatsache
+  „ausgenommen“ zusammengefasst.
 * § 3 Abs 2 (die Bestimmungen über das Betteln bleiben unberührt): nicht modelliert.
-* § 5 Abs 1 bis 4 (Zuständigkeit Bürgermeister oder Landesregierung, Ausweise, Verständigungen, Auflagen): nicht modelliert.
+* § 5 (außer Abs 2 lit c): Zuständigkeit, Inhalt der Bewilligung, Anordnungen und Untersagung nach Abs 3 (`bewilligt` meint eine
+  aufrechte Bewilligung), Vorlage nach Abs 4: nicht modelliert.
 * § 6 (Rechenschaft), § 7 (Einsicht, Verwaltung durch Verwalter) und § 8 (eigener Wirkungsbereich): nicht modelliert.
-* § 9 Abs 1 lit b bis d, Abs 3 (Versuch), Abs 4 Satz 2 (Geldstrafe an Stelle des Verfalls): nicht modelliert.
+* § 9 Abs 1 lit b bis d, Abs 3 (Versuch), Abs 4 (Verfall und Geldstrafe an seiner Stelle): nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -83,7 +85,8 @@ structure Sammlung where
   /-- öffentliche Sammlung nach § 2 lit a oder b -/
   oeffentlich : Bool
   /-- Ausnahme nach § 3 Abs 1 (kirchlich, Bund, Land, Gemeinde, Schule, Teilnehmer, Vereinsmitglieder, Betrieb, Hausbewohner,
-      schriftlich oder über Medien, Spenden bei Veranstaltungen) -/
+      schriftlich oder über Medien, Spenden bei Veranstaltungen, Anwerbung unterstützender Mitglieder, ganz allgemein gehaltene
+      Spendenaufrufe, Betteln; § 3 Abs 1 lit a bis k) -/
   ausgenommen : Bool
   /-- im Land veranstaltet (§ 1 Abs 1) -/
   imLand : Bool
@@ -106,8 +109,8 @@ theorem ohne_bewilligung_verboten (s : Sammlung) (h : bewilligungspflichtig s = 
     verbotFrei s = .nein := by
   simp [verbotFrei, h, hb]
 
-/-- Befund `auslandsbezug_bewilligungspflichtig`: eine Sammlung außerhalb des Landes, vom Land aus veranlasst und geleitet, braucht
-    die Bewilligung; ohne diese Tatsache nicht. -/
+/-- Befund `auslandsbezug_bewilligungspflichtig`: eine öffentliche, nicht ausgenommene Sammlung außerhalb des Landes, vom Land aus
+    veranlasst und geleitet, braucht die Bewilligung (die Gegenrichtung zeigt `fremd_nicht_bewilligungspflichtig`). -/
 theorem auslandsbezug_bewilligungspflichtig (s : Sammlung) (h1 : s.oeffentlich = true) (h2 : s.ausgenommen = false)
     (h3 : s.imLand = false) (h4 : s.vomLandAusVeranlasstUndGeleitet = true) : bewilligungspflichtig s = true := by
   simp [bewilligungspflichtig, h1, h2, h3, h4]
@@ -133,8 +136,13 @@ structure Erteilung where
 def Erteilung.ergebnis (e : Erteilung) : Wertung :=
   Wertung.und e.beduerfnis (Wertung.und e.gewaehr e.ruecksichten)
 
-/-- Befund `erteilung_nur_bei_allen_ja`: Eine verneinte Voraussetzung ergibt `nein`; offene bleiben offen. -/
-theorem erteilung_nur_bei_allen_ja : (Erteilung.mk .nein .ja .ja).ergebnis = .nein ∧
+/-- Befund `erteilung_nur_bei_allen_ja`: `ja` genau dann, wenn alle drei Voraussetzungen bejaht sind. -/
+theorem erteilung_nur_bei_allen_ja (e : Erteilung) :
+    e.ergebnis = .ja ↔ e.beduerfnis = .ja ∧ e.gewaehr = .ja ∧ e.ruecksichten = .ja := by
+  cases e with
+  | mk a b c => cases a <;> cases b <;> cases c <;> decide
+
+example : (Erteilung.mk .ja .nein .ja).ergebnis = .nein ∧ (Erteilung.mk .ja .ja .nein).ergebnis = .nein ∧
     (Erteilung.mk .ja .offen .ja).ergebnis = .offen ∧ (Erteilung.mk .ja .ja .ja).ergebnis = .ja := by
   decide
 
@@ -153,7 +161,7 @@ example : ankuendigungZulaessig ⟨true, false, true, false, false⟩ true = fal
   decide
 
 /-- § 5 Abs 2 lit c: Die Bewilligung muss die Vorgabe „mindestens das 14. Lebensjahr vollendet“ enthalten. Vollendete Jahre
-    (Nat), die Vorgabe selbst ist die Eingabe. -/
+    (Nat). Ausgewiesen: die Funktion vergleicht nur das Alter. -/
 def sammlerAlterVorgabeErfuellt (alter : Nat) : Bool := 14 ≤ alter
 
 /-- Befund `mindestalter_vierzehn`: mit dreizehn Jahren ist die Vorgabe nicht erfüllt, mit vierzehn Jahren ja. -/

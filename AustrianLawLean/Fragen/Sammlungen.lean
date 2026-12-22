@@ -23,8 +23,9 @@ theorem frage_stmk_ohne_bewilligung : AustrianLawLean.StmkSG.Sammlung.verbotFrei
   decide
 
 /-- **Frage:** Mein Sohn ist 15 Jahre alt und möchte bei einer Straßensammlung am Vormittag helfen. Darf er als Sammler mitmachen?
-    **Antwort:** Ja, ab zwölf Jahren ist das in der Steiermark möglich, wenn es eine Straßensammlung am Tag ist (§ 5 Abs 4).
-    Ein Elfjähriger darf dagegen nie als Sammler eingesetzt werden. -/
+    **Antwort:** Ja, vom Alter her: ab zwölf Jahren ist das in der Steiermark möglich, wenn es eine Straßensammlung am Tag ist (§ 5 Abs 4).
+    Ein Elfjähriger darf dagegen nie als Sammler eingesetzt werden. Vertrauenswürdigkeit und Legitimation
+    (§ 5 Abs 3) sind nicht geprüft. -/
 theorem frage_stmk_sammler_fuenfzehn : AustrianLawLean.StmkSG.Sammlung.sammlerAltersOk 15 true true = true ∧
     AustrianLawLean.StmkSG.Sammlung.sammlerAltersOk 11 true true = false := by
   decide
@@ -35,7 +36,7 @@ theorem frage_stmk_sammler_fuenfzehn : AustrianLawLean.StmkSG.Sammlung.sammlerAl
     Bewilligung. Reicht das?
     **Antwort:** Nein, solange kein Bescheid der Landesregierung nach § 7 Abs 4 vorliegt. Während der Festspiele darf in der Stadt
     keine öffentliche Sammlung bewilligt oder abgehalten werden (§ 7 Abs 2). -/
-theorem frage_sbg_festspiele : AustrianLawLean.SbgSG.Sammlung.verbotFrei ⟨true, false, true, true, false, false, false, false, .offen⟩ = .nein := by
+theorem frage_sbg_festspiele : AustrianLawLean.SbgSG.Sammlung.verbotFrei ⟨true, false, true, true, false, false, false, false, false, .offen⟩ = .nein := by
   decide
 
 /-- **Frage:** Ich will eine Sammlung nach § 3 Abs 2 in Salzburg 13 Tage vor Beginn anzeigen. Ist das rechtzeitig?
@@ -48,14 +49,14 @@ theorem frage_sbg_anzeige : AustrianLawLean.SbgSG.Sammlung.anzeigeRechtzeitig 13
 /-! ## Tirol -/
 
 /-- **Frage:** Ich habe in Innsbruck eine Sammlung öffentlich angekündigt, bevor die Bewilligung rechtskräftig war, und bekomme sie
-    danach. Ist die Sammlung dann in Ordnung?
-    **Antwort:** Nein, nicht alles: die Ankündigung vor Rechtskraft war verboten (§ 2 Abs 2 lit a). Die später bewilligte Sammlung
-    selbst wird dadurch im Modell nicht unzulässig. -/
+    danach. War damit alles in Ordnung?
+    **Antwort:** Nein, die Ankündigung vor Rechtskraft war verboten (§ 2 Abs 2 lit a). Die später bewilligte Sammlung selbst steht
+    dem Gesetz im Modell nicht entgegen. -/
 theorem frage_tir_ankuendigung : AustrianLawLean.TirSG.Sammlung.ankuendigungVerboten ⟨true, false, true, false, true⟩ = true ∧
     AustrianLawLean.TirSG.Sammlung.verbotFrei ⟨true, false, true, false, true⟩ = .ja := by
   decide
 
-/-- **Frage:** Ich verkaufe Lose und schreibe dazu, dass ein Teil des Erlöses für einen gemeinnützigen Zweck ist. Darf ich das?
+/-- **Frage:** Ich verkaufe in Tirol Kerzen und schreibe dazu, dass ein Teil des Erlöses für einen gemeinnützigen Zweck ist. Darf ich das?
     **Antwort:** Nein, wenn nicht der gesamte Erlös nach Abzug der Kosten dem Zweck zufließt (§ 2 Abs 2 lit b). -/
 theorem frage_tir_warenhinweis : AustrianLawLean.TirSG.Sammlung.warenhinweisZulaessig true false = false := by
   decide
@@ -66,7 +67,7 @@ theorem frage_tir_warenhinweis : AustrianLawLean.TirSG.Sammlung.warenhinweisZula
     geht. Ist das eine Sammlung nach dem Kärntner Sammlungsgesetz?
     **Antwort:** Offen. Ob eine Vereinsaufforderung eine Sammlung ist, hängt an einer Wertung nach § 1 Abs 4; das Modell lässt sie
     offen und entscheidet nichts. -/
-theorem frage_ktn_verein : AustrianLawLean.KtnSG.Sammlung.verbotFrei ⟨false, .offen, false, false, false⟩ = .offen := by
+theorem frage_ktn_verein : AustrianLawLean.KtnSG.Sammlung.istSammlung ⟨false, .offen, false, false, false⟩ = .offen := by
   decide
 
 /-- **Frage:** Ich will in Kärnten eine Sammlung beantragen, und der Beginn ist 27 Tage nach Antragstellung. Reicht die Frist?
@@ -77,16 +78,17 @@ theorem frage_ktn_antragsfrist : AustrianLawLean.KtnSG.Sammlung.antragRechtzeiti
 
 /-! ## Wien -/
 
-/-- **Frage:** Ich habe in Wien eine Bewilligung für eine Straßensammlung, aber die Abrechnung meiner letzten Sammlung hat der Magistrat
-    noch nicht zur Kenntnis genommen. Ist meine Sammlung in Ordnung?
-    **Antwort:** Nein, nicht in Ordnung ist die Erteilung: die Bewilligung hätte vor Kenntnisnahme der Abrechnung nicht erteilt werden dürfen (§ 6 Abs 3). Ob die Bewilligung
-    deshalb unwirksam ist, regelt der Text nicht. -/
-theorem frage_wien_abrechnung : AustrianLawLean.WrSG.Sammlung.bewilligungRechtswidrig ⟨true, false, true, .strasse, false⟩ = true := by
+/-- **Frage:** Meine letzte Straßensammlung in Wien ist noch nicht abgerechnet bzw. die Abrechnung noch nicht zur Kenntnis genommen.
+    Durfte mir der Magistrat trotzdem die nächste bewilligen?
+    **Antwort:** Nein, vor Kenntnisnahme der Abrechnung darf die Bewilligung nicht erteilt werden (§ 6 Abs 3, Lesart: gemeint ist
+    die Abrechnung der früheren Sammlung). Ob eine trotzdem erteilte Bewilligung unwirksam ist, regelt der Text nicht. -/
+theorem frage_wien_abrechnung : AustrianLawLean.WrSG.Sammlung.bewilligungRechtswidrig ⟨true, false, true, .strasse, true⟩ = true := by
   decide
 
-/-- **Frage:** Ein Sammelbuch bei bekannten Wohltätern: Muss ich dafür vor der Bewilligung die Abrechnung der letzten Sammlung vorlegen?
-    **Antwort:** Nein, diese Form ist von der Abrechnungsbedingung des § 6 Abs 3 nicht erfasst; mit Bewilligung ist sie verbotsfrei. -/
-theorem frage_wien_sammelbuch : AustrianLawLean.WrSG.Sammlung.verbotFrei ⟨true, false, true, .bekannteWohltaeter, false⟩ = .ja := by
+/-- **Frage:** Ein Sammelbuch bei bekannten Wohltätern: Ist die Kenntnisnahme der letzten Abrechnung auch hier Voraussetzung der
+    Bewilligung?
+    **Antwort:** Nein, diese Form ist von § 6 Abs 3 nicht erfasst. Die Pflicht zur Rechnungslegung (§ 6 Abs 1) bleibt. -/
+theorem frage_wien_sammelbuch : AustrianLawLean.WrSG.Sammlung.abrechnungVerlangt .bekannteWohltaeter = false := by
   decide
 
 /-! ## Vorarlberg -/
@@ -95,7 +97,8 @@ theorem frage_wien_sammelbuch : AustrianLawLean.WrSG.Sammlung.verbotFrei ⟨true
     Bewilligung?
     **Antwort:** Ja, er braucht eine Bewilligung, auch wenn die Sammlung außerhalb des Landes stattfindet, sofern sie vom Land aus
     veranlasst und geleitet wird (§ 1 Abs 2). Ohne Bewilligung ist sie nicht zulässig. -/
-theorem frage_vbg_ausland : AustrianLawLean.VbgSG.Sammlung.verbotFrei ⟨true, false, false, true, false⟩ = .nein := by
+theorem frage_vbg_ausland : AustrianLawLean.VbgSG.Sammlung.bewilligungspflichtig ⟨true, false, false, true, false⟩ = true ∧
+    AustrianLawLean.VbgSG.Sammlung.verbotFrei ⟨true, false, false, true, false⟩ = .nein := by
   decide
 
 /-- **Frage:** Darf ein Dreizehnjähriger bei einer bewilligten Sammlung in Vorarlberg Geld einsammeln?

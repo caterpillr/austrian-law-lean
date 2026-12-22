@@ -57,19 +57,22 @@ Sammlungsgesetz 1951 (Kompetenz beim Aufruf zum Warenkauf), keines der hier mode
   der Text ordnet für eine Frist, die zurückgerechnet wird, keine Verschiebung an (§ 33 Abs 2 AVG verschiebt nur Fristenden).
 * `bewilligung_ohne_glaubhaftmachung_nein`: Ist das Erfordernis des § 1 nicht glaubhaft gemacht (§ 4 Abs 2), gibt das Modell
   `nein`. Lesart: der Text ordnet keine Versagung an, erlaubt die Sammlung aber nur bei diesem Erfordernis (§ 1).
-* `sperre_ohne_ausnahme_nein`: Während einer angeordneten Sammlung im Sammelgebiet und während der Festspiele in der Stadt Salzburg
+* `sperre_ohne_ausnahme_nein`: Für eine nicht ausgenommene Sammlung gilt: Während einer angeordneten Sammlung im Sammelgebiet und während der Festspiele in der Stadt Salzburg
   ist eine öffentliche Sammlung ohne Bescheid nach § 7 Abs 4 verboten, auch mit Bewilligung. Der Bescheid ersetzt die Bewilligung.
-* `aufsuchen_auch_bewilligt_nein`, `ausschluss_auch_bewilligt_nein`: Das Aufsuchen von Schulen, Ämtern, Behörden und Betriebsstätten
-  (§ 8 Abs 3) und eine Sammlung entgegen einem Ausschluss nach § 7 Abs 3 sind auch mit Bewilligung verboten.
-* `geschlossener_kreis_folgt_paragraph1`: Ohne Bewilligung nach § 5 bleibt § 1 als Grenze; ob die Sammlung dann erlaubt ist, hängt
+* `aufsuchen_auch_bewilligt_nein`, `ausschluss_auch_bewilligt_nein`: Bei nicht ausgenommenen Sammlungen sind das Aufsuchen von Schulen, Ämtern, Behörden und Betriebsstätten
+  (§ 8 Abs 3) und eine Sammlung entgegen einem Ausschluss nach § 7 Abs 3 auch mit Bewilligung verboten.
+* `geschlossener_kreis_folgt_paragraph1`: Wo § 5 von der Bewilligung befreit, bleibt § 1 als Grenze; ob die Sammlung dann erlaubt ist, hängt
   an dieser Wertung.
-* `ausnahme_ja`: Auf eine Sammlung nach § 3 Abs 1 findet das Gesetz keine Anwendung.
+* `ausnahme_ja`, `anzeige_versaeumt_nein`: Eine Sammlung nach § 3 Abs 1 steht dem Gesetz nicht entgegen, außer die Anzeige nach Abs 2
+  (Z 3 und 5, offener Personenkreis) wurde versäumt.
 
 ## Nicht modelliert
 
 * § 1 bei bewilligten Sammlungen: die Behörde hat ihn bei der Bewilligung geprüft; das Modell prüft ihn dort nicht noch einmal.
 * § 2 Abs 3 (Zeitungsaufrufe, Vereinsaufforderungen, Betriebsangehörige): in der Tatsache `oeffentlich` enthalten.
 * § 3 Abs 1 Z 1 bis 6 im Einzelnen: als Tatsache `ausgenommen` zusammengefasst.
+* § 3 Abs 2 lit a bis c (wo anzuzeigen ist): nicht modelliert.
+* § 4 Abs 3 und § 7 bei der Erteilung: `bewilligungErgebnis` prüft die Sperren des § 7 nicht.
 * § 6 (Formen, Gebiet, Tage; Abs 3 Sammeln unter Berufung auf amtliche Empfehlungen): nicht modelliert. Eine Sammlung, die gegen
   Abs 3 verstößt, erscheint im Modell als zulässig.
 * § 8 Abs 1 und 2 (Ausweise, Vorkehrungen), § 9 (Abrechnung, Belege) und § 10 Abs 1 (Verfall, Arrest, Vorrang des § 3b des
@@ -96,7 +99,7 @@ inductive Behoerde where
 structure Sammlung where
   /-- öffentliche Sammlung nach § 2 Abs 1 und 2 -/
   oeffentlich : Bool
-  /-- Ausnahme nach § 3 Abs 1 Z 1 bis 6 (Landesregierung, Schulen, Parteien, Kirchen, Rettungsorganisationen, Wanderzirkus) -/
+  /-- Ausnahme nach § 3 Abs 1 Z 1 bis 6 (Bundes- oder Landesregierung, Schulen, Parteien, Kirchen, Rettungsorganisationen, Wanderzirkus) -/
   ausgenommen : Bool
   /-- Bewilligungsbescheid nach § 4 liegt vor -/
   bewilligt : Bool
@@ -110,15 +113,19 @@ structure Sammlung where
   aufsuchen : Bool
   /-- in einer auf namentlich geladene Gäste beschränkten Versammlung unter diesen (§ 5) -/
   geschlossenerKreis : Bool
+  /-- § 3 Abs 2: eine Sammlung nach Abs 1 Z 3 oder 5 ohne beschränkten Personenkreis, die nicht rechtzeitig angezeigt wurde -/
+  anzeigeVersaeumt : Bool
   /-- § 1: wohltätiger, gemeinnütziger oder kultureller Zweck, der auf öffentliche Sammlungen angewiesen ist (Wertung) -/
   paragraph1 : Wertung := .offen
 
-/-- Verbotsfreiheit einer Sammlung (`ja`: die §§ 1, 3, 4, 5, 7 und 8 Abs 3 stehen nicht entgegen, `nein`: verboten). § 3 nimmt aus
-    dem ganzen Gesetz aus. Die Verbote der §§ 7 und 8 Abs 3 gelten auch bei Bewilligung. Der Bescheid nach § 7 Abs 4 hebt nur die
+/-- Verbotsfreiheit einer Sammlung (`ja`: die §§ 1, 3, 4, 5, 7 und 8 Abs 3 stehen nicht entgegen, `nein`: verboten). § 3 Abs 1 nimmt aus
+    dem Gesetz aus; die Anzeige nach § 3 Abs 2 bleibt für Z 3 und 5 Pflicht. Die Verbote der §§ 7 und 8 Abs 3 gelten auch bei Bewilligung. Der Bescheid nach § 7 Abs 4 hebt nur die
     Sperre nach Abs 1 und 2 auf und ersetzt dann die Bewilligung. Im geschlossenen Kreis braucht es keine Bewilligung (§ 5); dort
     entscheidet § 1. -/
 def verbotFrei (s : Sammlung) : Wertung :=
-  if !s.oeffentlich || s.ausgenommen then .ja
+  if !s.oeffentlich then .ja
+  else if s.anzeigeVersaeumt then .nein
+  else if s.ausgenommen then .ja
   else if s.aufsuchen || s.ausgeschlossen || (s.sperre && !s.sperreAusnahme) then .nein
   else if s.bewilligt || (s.sperre && s.sperreAusnahme) then .ja
   else if s.geschlossenerKreis then s.paragraph1
@@ -131,11 +138,13 @@ def zustaendigkeit (bereichGemeinde bereichBezirk ortsinteresse : Bool) : Behoer
   else if bereichBezirk then .bezirk
   else .landesregierung
 
-/-- Befund `zustaendigkeit_gemeinde_nur_mit_ortsinteresse`: Nur bei reinem Gemeindebezug mit Ortsinteresse ist der Bürgermeister zuständig. -/
-theorem zustaendigkeit_gemeinde_nur_mit_ortsinteresse :
-    (∀ b : Bool, zustaendigkeit true b false ≠ .buergermeister) ∧ zustaendigkeit true true true = .buergermeister := by
-  refine ⟨fun b => ?_, by decide⟩
-  cases b <;> decide
+/-- Befund `zustaendigkeit_gemeinde_nur_mit_ortsinteresse`: Der Bürgermeister ist genau dann zuständig, wenn der Bereich nicht über
+    die Gemeinde hinausreicht und das Interesse nur örtlich ist. -/
+theorem zustaendigkeit_gemeinde_nur_mit_ortsinteresse (g b o : Bool) :
+    zustaendigkeit g b o = .buergermeister ↔ g = true ∧ o = true := by
+  cases g <;> cases b <;> cases o <;> decide
+
+example : zustaendigkeit true true true = .buergermeister ∧ zustaendigkeit true true false = .bezirk := by decide
 
 /-- Befund: Ein Bereich über den Bezirk hinaus fällt immer an die Landesregierung. -/
 theorem ueber_bezirk_landesregierung (o : Bool) : zustaendigkeit false false o = .landesregierung := by
@@ -155,7 +164,7 @@ theorem anzeige_grenze_vierzehn : anzeigeRechtzeitig 14 0 = .ja ∧ anzeigeRecht
     anzeigeRechtzeitig 13 1 = .offen ∧ anzeigeRechtzeitig 12 1 = .nein := by
   decide
 
-/-- § 4 Abs 1 und 2: ohne glaubhaft gemachtes Erfordernis kein `ja`; das Ermessen ist eine Wertung. -/
+/-- § 4 Abs 1 und 2 (die Sperren des § 7 sind hier nicht geprüft): ohne glaubhaft gemachtes Erfordernis kein `ja`; das Ermessen ist eine Wertung. -/
 def bewilligungErgebnis (glaubhaft : Bool) (ermessen : Wertung) : Wertung :=
   if glaubhaft then ermessen else .nein
 
@@ -171,10 +180,10 @@ theorem bewilligung_folgt_ermessen : bewilligungErgebnis true .offen = .offen �
 def geldstrafeMaxCent : Nat := 22000
 
 /-- Beispiel: eine Straßensammlung in Salzburg ohne Bewilligung. -/
-def beispielOhne : Sammlung := ⟨true, false, false, false, false, false, false, false, .offen⟩
+def beispielOhne : Sammlung := ⟨true, false, false, false, false, false, false, false, false, .offen⟩
 
 /-- Beispiel: bewilligte Sammlung in der Stadt Salzburg während der Festspiele ohne Bescheid nach § 7 Abs 4. -/
-def beispielFestspiele : Sammlung := ⟨true, false, true, true, false, false, false, false, .offen⟩
+def beispielFestspiele : Sammlung := ⟨true, false, true, true, false, false, false, false, false, .offen⟩
 
 example : verbotFrei beispielOhne = .nein ∧ verbotFrei beispielFestspiele = .nein := by decide
 
@@ -208,10 +217,18 @@ theorem geschlossener_kreis_folgt_paragraph1 (w : Wertung) :
     verbotFrei { beispielOhne with geschlossenerKreis := true, paragraph1 := w } = w := by
   cases w <;> decide
 
-/-- Befund `ausnahme_ja`: Auf eine Sammlung nach § 3 Abs 1 findet das Gesetz keine Anwendung. -/
-theorem ausnahme_ja (s : Sammlung) (h : s.ausgenommen = true) : verbotFrei s = .ja := by
-  simp [verbotFrei, h]
+/-- Befund `ausnahme_ja`: Eine Sammlung nach § 3 Abs 1, bei der keine Anzeige versäumt wurde, steht dem Gesetz nicht entgegen. -/
+theorem ausnahme_ja (s : Sammlung) (h : s.ausgenommen = true) (ha : s.anzeigeVersaeumt = false) : verbotFrei s = .ja := by
+  simp [verbotFrei, h, ha]
 
-example : verbotFrei { beispielFestspiele with ausgenommen := true } = .ja := ausnahme_ja _ rfl
+example : verbotFrei { beispielFestspiele with ausgenommen := true } = .ja := ausnahme_ja _ rfl rfl
+
+/-- Befund `anzeige_versaeumt_nein`: Ist die Anzeige nach § 3 Abs 2 versäumt, hilft die Ausnahme nicht. -/
+theorem anzeige_versaeumt_nein (s : Sammlung) (h1 : s.oeffentlich = true) (h2 : s.anzeigeVersaeumt = true) :
+    verbotFrei s = .nein := by
+  simp [verbotFrei, h1, h2]
+
+example : verbotFrei { beispielOhne with ausgenommen := true, anzeigeVersaeumt := true } = .nein :=
+  anzeige_versaeumt_nein _ rfl rfl
 
 end AustrianLawLean.SbgSG.Sammlung

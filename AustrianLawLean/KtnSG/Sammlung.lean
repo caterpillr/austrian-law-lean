@@ -67,10 +67,10 @@ Sammlungsgesetz 1951 (Kompetenz beim Aufruf zum Warenkauf), keines der hier mode
 
 * § 2 lit b, c, e bis m (Schule, Kirche, Vereine, Betriebe, Parteien, Festabzeichen, Feuerwehr, Rotes Kreuz) im Einzelnen: als Tatsache
   „ausgenommen“ zusammengefasst.
-* § 3 Abs 3 bis 7 (Auflagen, Festsetzungen im Bescheid, Begriffe gemeinnützig und wohltätig, Abs 6 und 7): nicht ausgerechnet.
+* § 3 Abs 3, 4, 6 und 7 (Auflagen, Festsetzungen im Bescheid, Begriffe gemeinnützig und wohltätig): nicht ausgerechnet.
 * § 4 (Ausweise, Sammellisten, Kennzeichnung vor Beginn) und § 5 (Behörden, Verständigungen): nicht modelliert.
 * § 6 Abs 2 und 3 (Einsicht, Aberkennung der Bewilligung), § 10 (überholt) und § 11 (Inkrafttreten): nicht modelliert.
-* § 7 bis § 8 (Gemeinde, Bundespolizei) und § 9 Abs 2 bis 4 (Irreführung, Versuch, Verfall): nicht modelliert.
+* § 7 bis § 8 (Gemeinde, Bundespolizei) und § 9 Abs 1 lit b, c und e und Abs 2 bis 4 (Irreführung, Versuch, Verfall): nicht modelliert.
 Keine Rechtsauskunft. Siehe README.
 -/
 -- Modultabelle: §§ 1, 2, 3, 6, 9 K-SG | `erwerb_nicht_geregelt`, `antrag_vier_wochen_grenze`, `rechnung_acht_wochen_grenze`
@@ -90,7 +90,7 @@ structure Sammlung where
   vereinsAufforderung : Wertung := .offen
   /-- erwerbswirtschaftliche Tätigkeit oder Bundeszuständigkeit (§ 1 Abs 2) -/
   nichtVomGesetzGeregelt : Bool
-  /-- Ausnahme nach § 2 (Bund, Land, Schule, Kirche, Versand und Presse, Vereine, Teilnehmer, Betriebe, Hausbewohner, Festabzeichen,
+  /-- Ausnahme nach § 2 mit ihren Bedingungen (Bund, Land, Gemeinde, Gemeindeverband, Schule im Schulgebäude, Kirche, Versand und Presse, Vereine, Teilnehmer, Betriebe, Hausbewohner, Festabzeichen,
       Parteien, Schwarzes Kreuz, Rotes Kreuz, Feuerwehr) -/
   ausgenommen : Bool
   /-- Sammlungsbewilligung liegt vor -/
@@ -143,6 +143,8 @@ example : verbotFrei beispielOhne = .nein ∧ verbotFrei beispielVerein = .ja :=
 
 example : verbotFrei ⟨false, .offen, false, false, false⟩ = .offen := by decide
 
+example : verbotFrei ⟨true, .offen, true, false, false⟩ = .offen ∧ verbotFrei ⟨true, .offen, false, true, false⟩ = .ja := by decide
+
 /-! ## Antrag und Rechnungslegung (§ 3 Abs 1, § 6 Abs 1) -/
 
 /-- § 3 Abs 1: Antrag „spätestens vier Wochen vor dem beabsichtigten Beginn“, in Tagen gezählt (Lesart: 28). `verschiebung` ist
@@ -187,8 +189,11 @@ def Erteilung.ergebnis (e : Erteilung) : Wertung :=
   if !e.zweck then .nein
   else Wertung.und e.verlaesslich (if e.entlohnungVorgesehen then e.entlohnung else .ja)
 
-/-- Befund `fehlender_zweck_nein`: Fehlt die Zweckbestimmung, ist die Bewilligung zu versagen (§ 3 Abs 5), also `nein`. -/
-theorem fehlender_zweck_nein : (Erteilung.mk false .ja false .ja).ergebnis = .nein := by decide
+/-- Befund `fehlender_zweck_nein`: Fehlt die Zweckbestimmung, ist die Bewilligung zu versagen (§ 3 Abs 5). -/
+theorem fehlender_zweck_nein (e : Erteilung) (h : e.zweck = false) : e.ergebnis = .nein := by
+  simp [Erteilung.ergebnis, h]
+
+example : (Erteilung.mk false .ja false .ja).ergebnis = .nein := fehlender_zweck_nein _ rfl
 
 /-- Befund: alle Voraussetzungen bejaht ergeben `ja`; ohne vorgesehene Entlohnung zählt lit c nicht; eine verneinte Wertung
     ergibt `nein`, eine offene bleibt offen. -/
