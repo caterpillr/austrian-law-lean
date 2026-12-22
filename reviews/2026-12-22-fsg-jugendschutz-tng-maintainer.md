@@ -46,3 +46,7 @@ Inoffiziell, keine Rechtsauskunft.
 - Der Bericht vom 18. 12. zum Vormerkfenster beschreibt das entfallene Modul und bleibt als Zeitdokument stehen.
 
 Gate und Vollbau wurden nicht ausgeführt.
+
+## Gate
+
+Volles Gate am 22. 12. 2026 auf 4145424e (main bis a5bdc05a, zusammen mit PR #1258 und den Fehlerseiten zu §§ 391 und 409 EO): alle 18 Prüfungen grün, samt Negativkontrollen.
