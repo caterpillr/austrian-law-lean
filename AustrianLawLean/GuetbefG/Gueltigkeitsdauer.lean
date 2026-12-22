@@ -13,7 +13,7 @@ Zitate (Wortlaut RIS):
 * **§ 5 Abs 1a Satz 2:** „Überprüfungen im Rahmen der Erteilung einer Gemeinschaftslizenz gemäß Art. 6 in Verbindung mit Art. 4 der Verordnung (EG) Nr. 1072/09 gelten als Überprüfung der Voraussetzungen gemäß Abs. 1 Z 1 bis 4.“
 * **§ 7a Abs 5:** „die Gewerbeberechtigung gemäß § 85 GewO 1994 endigt oder“ (Z 1; oder die Konzession wird nach Z 2 entzogen: dann ist die Lizenz abzugeben)
 * **§ 7b Abs 2:** „Die Fahrerbescheinigung wird für die Dauer von fünf Jahren ausgestellt.“
-* **§ 26 Abs 12:** Vor der Novelle BGBl. I Nr. 41/2025 ‚ausgestellte Gemeinschaftslizenzen‘ „behalten ihr Gültigkeitsdatum“.
+* **§ 26 Abs 12:** „Vor dem Inkrafttreten dieses Bundesgesetzes in der Fassung des Bundesgesetzes BGBl. I Nr. 41/2025 ausgestellte Gemeinschaftslizenzen behalten ihr Gültigkeitsdatum.“
 
 § 5 Abs 1a, § 7a Abs 2 und § 26 Abs 12 in der Fassung von BGBl. I Nr. 41/2025 sind nach § 28 Abs 8 mit Ablauf des Tages der
 Kundmachung dieses Gesetzes in Kraft getreten.
