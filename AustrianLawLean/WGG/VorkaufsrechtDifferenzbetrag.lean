@@ -68,7 +68,7 @@ Gerechnet:
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: @@MUT_VK@@
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 113 Mutanten, 87 gültig, 87 getötet, 0 überlebt, 26 ungültig. `fristEnde` und `einwendungRechtzeitig` haben keinen gültigen Mutanten.
 
 ## Nicht modelliert
 

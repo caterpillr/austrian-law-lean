@@ -70,7 +70,7 @@ Gerechnet:
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: @@MUT_AW@@ Der Satz zur gleichen Jahresfrist vergleicht zwei fremde Funktionen.
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 58 Mutanten, 57 gültig, 56 getötet, 1 überlebt, 1 ungültig. Überlebt: 1. statt 30. Juni 2007 (beide rücken auf den 2. Juli, gleichwertig). Der Satz zur gleichen Jahresfrist vergleicht zwei fremde Funktionen.
 
 ## Nicht modelliert
 

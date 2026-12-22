@@ -63,3 +63,26 @@ Nicht gemacht.
 ## Nicht geprüft
 
 Mutationsläufe der übrigen sechs Module; die JSON-Berichte des Paket-Agenten; `zitate`, Hashes, Gate, Webseite; Volltexte der Entscheidungen (nur Rechtssätze aus dem Zwischenspeicher); VwGH/VfGH; die Vorgängerfassungen der §§ 15g–15i.
+
+## Behebung
+
+Alle 16 Befunde tragen am Normtext; je Befund eine Zeile.
+
+1. §§ 15g, 15h: Tag des Antrags oder Angebots ist Eingabe. § 15g: ab 1. 1. 2016 zehn Jahre (Vorfassung `NOR40177556` gelesen, sonst wortgleich), ab 1. 8. 2019 fünfzehn; davor nichts. § 15h: nachträglich ab 1. 8. 2019, sofort übertragen erst ab 1. 7. 2022 festgestellt (Wortlautfrage im Kopf).
+2. § 15i: nur bei Kaufvertrag ab 1. 7. 2022 (§ 39 Abs 38); davor gab es keinen § 15i.
+3. § 16: `anteil` mit `altbau` (Abs 8 Z 1), `Gegenstand.hausbesorgerwohnung` und `hausbesorgerwohnungAllgemein` (Abs 25 Satz 1 und 2).
+4. §§ 18–19d: Abs 31 lit b (zwölf statt sechs Monate, `Ereignisse.schlussabrechnungNach39Abs31`) und lit a (Frist 30. 6. 2007, `schlussabrechnungAbs31Ende`) gerechnet; Abs 8 Z 2 und 3, Abs 26 und die Anwendung der §§ 19a, 19c, 19d erst ab 2007 zitiert und als nicht gerechnet genannt.
+5. § 17b: `umfinanzierungZulaessig` nimmt die Notwendigkeit nach Abs 2; das Erhöhungsverbot gilt nur beim freiwilligen Ersatz (`teurer_nur_bei_notwendigkeit`).
+6. § 19a: Z 7 des § 21 Abs 1 MRG (Verwaltungsauslagen) gehört zu lit c.
+7. § 18 Abs 5: `rueckforderung` reicht die Prüffähigkeit durch (`verfristet_schliesst_rueckforderung_aus`).
+8. § 18 Abs 5: ohne unwirksame Vereinbarung `offen`.
+9. § 18 Abs 3: ohne Förderabrechnung bis zum Ende der fünf Jahre `ja`, danach `offen`.
+10. § 16: `liftkostenbefreiung` mit Eingabe, ob die Vereinbarung die Befreiung vorsieht.
+11. §§ 15g, 15i: `loeschungZulaessig` nimmt den geleisteten Differenzbetrag (`loeschung_nein_nicht_erloschen`).
+12. § 19a Abs 4: `abs37Abs4Anwendbar` ist `Wertung`, sonst `offen`.
+13. § 16: Befund und Docstring auf Abs 5 beschränkt.
+14. Docstring: 3. April.
+15. Modulköpfe und Paketbericht nachgezogen.
+16. Verweise in `Finanzierungsbeitrag`, `Eigentum`, `WohnungseigentumPreis`.
+
+Zusätzlich: `Eigentum.evbAnrechnung` antwortete für jeden Antrag; § 39 Abs 34 beschränkt die 60 vH auf Anträge ab 1. 1. 2016 (CORRECTIONS.md). Abs 36 Satz 3 (anhängige Verfahren) ändert das nicht.

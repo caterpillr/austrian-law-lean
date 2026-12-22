@@ -36,7 +36,7 @@ Gerechnet:
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: @@MUT_UM@@
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 25 Mutanten, 25 gültig, 25 getötet, 0 überlebt, 0 ungültig.
 
 ## Nicht modelliert
 

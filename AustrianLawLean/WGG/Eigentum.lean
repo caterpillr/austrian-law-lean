@@ -137,7 +137,7 @@ die Fälle des § 15c lit a meinen.
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: @@MUT_EI@@
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 182 Mutanten, 175 gültig, 175 getötet, 0 überlebt, 7 ungültig.
 
 ## Nicht modelliert
 

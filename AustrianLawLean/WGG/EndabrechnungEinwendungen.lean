@@ -73,7 +73,7 @@ Nicht übernommen:
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: @@MUT_EN@@ `einwendungsEnde18` mit eigenem Mutanten geprüft (getötet).
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 107 Mutanten, 85 gültig, 79 getötet, 6 überlebt, 22 ungültig. Überlebt: die Zahl der höchstens geprüften Verlängerungen (99 oder 101 statt 100) und gleichwertige Mutationen (Reihenfolge von Und, gleiche Werte bei Übereinstimmung der Lesarten, Grenztag 1. Jänner 1994 mit gleichem Ergebnis). `einwendungsEnde18` mit eigenem Mutanten geprüft (getötet).
 
 ## Nicht modelliert
 

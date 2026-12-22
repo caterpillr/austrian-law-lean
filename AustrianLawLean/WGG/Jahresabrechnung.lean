@@ -62,7 +62,7 @@ Nicht übernommen:
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: @@MUT_JA@@ Überlebt sind gleichwertige Mutationen (Reihenfolge von Und; Vergleich bei gleichem Datum). Die Sätze über `WEG.ErtraegnisseAbrechnung` und der Ausweissatz brechen nicht an Mutanten dieses Moduls; die zwei Definitionen ohne gültigen Mutanten mit eigenen Mutanten geprüft (getötet).
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 64 Mutanten, 58 gültig, 56 getötet, 2 überlebt, 6 ungültig. Überlebt sind gleichwertige Mutationen (Reihenfolge von Und; Vergleich bei gleichem Datum). Die Sätze über `WEG.ErtraegnisseAbrechnung` und der Ausweissatz brechen nicht an Mutanten dieses Moduls; die zwei Definitionen ohne gültigen Mutanten mit eigenen Mutanten geprüft (getötet).
 
 ## Nicht modelliert
 

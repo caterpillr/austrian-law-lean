@@ -44,7 +44,7 @@ Gerechnet:
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: @@MUT_MZ@@
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 43 Mutanten, 37 gültig, 36 getötet, 1 überlebt, 6 ungültig. Überlebt: die vertauschten Faktoren im Monatsbetrag (Produkt, gleichwertig).
 
 ## Nicht modelliert
 
@@ -200,6 +200,7 @@ theorem erfasst_und_zeitraum :
     anwendungsbereich { musterLage with weg := .nachtraeglichBisherigeMieter ⟨2025, 1, 1⟩ } ⟨2030, 1, 1⟩ = some .voll ∧
     anwendungsbereich { musterLage with weg := .nachtraeglichAndere } ⟨2030, 1, 1⟩ = none ∧
     anwendungsbereich { musterLage with weg := .sonstiger } ⟨2030, 1, 1⟩ = none ∧
+    erfasst { musterLage with weg := .nachtraeglichAndere } = false ∧ erfasst { musterLage with weg := .sonstiger } = false ∧
     anwendungsbereich { musterLage with oeffentlicheMittel := false } ⟨2030, 1, 1⟩ = none ∧
     unwirksamerTeil musterLage ⟨2041, 6, 2⟩ musterMiete = none ∧
     unwirksamerTeil { musterLage with oeffentlicheMittel := false } ⟨2030, 1, 1⟩ musterMiete = none ∧

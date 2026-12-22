@@ -85,7 +85,7 @@ Nicht übernommen:
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: @@MUT_NF@@ Überlebt sind gleichwertige Mutationen (Vergleich bei Gleichheit ohne Differenz, Reihenfolge von Und). Sätze über die Funktionen des MRG-Moduls brechen nicht an Mutanten dieses Moduls. Die drei Definitionen ohne gültigen Mutanten mit eigenen Mutanten geprüft (getötet).
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 145 Mutanten, 132 gültig, 129 getötet, 3 überlebt, 13 ungültig. Überlebt sind gleichwertige Mutationen (Vergleich bei Gleichheit ohne Differenz, Reihenfolge von Und). Überlebt sind gleichwertige Mutationen (Vergleich bei Gleichheit ohne Differenz, Reihenfolge von Und). Sätze über die Funktionen des MRG-Moduls brechen nicht an Mutanten dieses Moduls. Die drei Definitionen ohne gültigen Mutanten mit eigenen Mutanten geprüft (getötet).
 
 ## Nicht modelliert
 
@@ -432,6 +432,7 @@ theorem hausbesorgerwohnung_grenzen :
     hausbesorgerwohnungAllgemein ⟨1990, 1, 1⟩ none ⟨2026, 1, 1⟩ false = false ∧
     hausbesorgerwohnungAllgemein ⟨1990, 1, 1⟩ (some ⟨2026, 3, 1⟩) ⟨2026, 1, 1⟩ true = true ∧
     hausbesorgerwohnungAllgemein ⟨1990, 1, 1⟩ (some ⟨2025, 12, 31⟩) ⟨2026, 1, 1⟩ true = false ∧
+    hausbesorgerwohnungAllgemein ⟨1990, 1, 1⟩ (some ⟨2026, 1, 1⟩) ⟨2026, 1, 1⟩ true = true ∧
     hausbesorgerwohnungAllgemein ⟨1990, 1, 1⟩ (some ⟨2000, 6, 30⟩) ⟨2000, 1, 1⟩ true = false ∧
     hausbesorgerwohnungAllgemein ⟨1990, 1, 1⟩ (some ⟨2000, 7, 1⟩) ⟨2000, 1, 1⟩ true = true := by decide
 
