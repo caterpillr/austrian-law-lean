@@ -47,9 +47,9 @@ verzeichnet (Abfrage am 22. Dezember 2026).
 ## Befunde
 
 * `ohne_bewilligung_nein`: Eine öffentliche Sammlung ohne Bewilligung und ohne Ausnahme nach § 7 ist verboten (§ 2 Abs 1, § 8 Abs 1 Z 1).
-* `abrechnung_vor_bewilligung_nein`: Bei den Formen des § 3 Abs 1 Z 1, 2 und 4 (Straßen-, Häuser- und Gastsammlungen) darf die Bewilligung
-  vor Kenntnisnahme der Abrechnung nicht erteilt werden (§ 6 Abs 3). Eine trotzdem vorhandene Bewilligung ist deshalb nicht
-  verbotsfrei. Das gilt nicht für Z 3 (Sammelbücher bei bekannten Wohltätern) und Z 5 (Sammelbüchsen).
+* `abrechnung_vor_bewilligung_rechtswidrig`: Bei den Formen des § 3 Abs 1 Z 1, 2 und 4 darf die Bewilligung vor Kenntnisnahme der
+  Abrechnung nicht erteilt werden (§ 6 Abs 3). Eine trotzdem vorhandene Bewilligung ist ein Widerspruch zu § 6 Abs 3; was daraus für
+  ihre Wirksamkeit folgt, sagt der Text nicht. Das gilt nicht für Z 3 (Sammelbücher bei bekannten Wohltätern) und Z 5 (Sammelbüchsen).
 * `zwei_monate_nicht_gerechnet`: Die Antragsfrist „spätestens zwei Monate vor“ (§ 2 Abs 1) und die Abrechnungsfrist „drei Monate
   nach“ (§ 6 Abs 1) sind im Modell nicht gerechnet; die Eingaben sind Tatsachen.
 * `bewilligung_offen_bei_wertung`: Ob die Bewilligung erteilt werden darf (§ 2 Abs 2 und 3), ist eine Wertung; ohne Entscheidung bleibt
@@ -69,7 +69,7 @@ verzeichnet (Abfrage am 22. Dezember 2026).
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 1, 2, 6, 7, 8 WrSG | `abrechnung_vor_bewilligung_nein`, `bewilligung_offen_bei_wertung`, `ohne_bewilligung_nein`
+-- Modultabelle: §§ 1, 2, 6, 7, 8 WrSG | `abrechnung_vor_bewilligung_rechtswidrig`, `bewilligung_offen_bei_wertung`, `ohne_bewilligung_nein`
 
 
 namespace AustrianLawLean.WrSG.Sammlung
@@ -107,23 +107,27 @@ def abrechnungVerlangt (f : Form) : Bool :=
   | .bekannteWohltaeter => false
   | .sammelbuechse => false
 
-/-- Verbotsfreiheit nach § 2 Abs 1, § 6 Abs 3, § 7 und § 8: `ja`, wenn das Gesetz nicht entgegensteht; `nein`, wenn eine öffentliche
-    Sammlung ohne Bewilligung oder entgegen § 6 Abs 3 durchgeführt wird. -/
+/-- Verbotsfreiheit nach § 2 Abs 1, § 7 und § 8: `ja`, wenn das Gesetz nicht entgegensteht; `nein`, wenn eine öffentliche Sammlung
+    ohne Bewilligung durchgeführt wird. § 6 Abs 3 betrifft die Erteilung, nicht die Wirksamkeit einer erteilten Bewilligung. -/
 def verbotFrei (s : Sammlung) : Wertung :=
   if !s.oeffentlich || s.ausgenommen then .ja
   else if !s.bewilligt then .nein
-  else if abrechnungVerlangt s.form && !s.abrechnungVorhanden then .nein
   else .ja
+
+/-- § 6 Abs 3: Eine Bewilligung der Formen Z 1, 2 und 4 hätte vor Kenntnisnahme der Abrechnung nicht erteilt werden dürfen. Ob sie
+    deshalb unwirksam ist, regelt der Text nicht; das Modell meldet nur den Widerspruch zu § 6 Abs 3. -/
+def bewilligungRechtswidrig (s : Sammlung) : Bool :=
+  s.bewilligt && abrechnungVerlangt s.form && !s.abrechnungVorhanden
 
 /-- Befund `ohne_bewilligung_nein`: eine öffentliche, nicht ausgenommene Sammlung ohne Bewilligung ist verboten. -/
 theorem ohne_bewilligung_nein (s : Sammlung) (h1 : s.oeffentlich = true) (h2 : s.ausgenommen = false) (h3 : s.bewilligt = false) :
     verbotFrei s = .nein := by
   simp [verbotFrei, h1, h2, h3]
 
-/-- Befund `abrechnung_vor_bewilligung_nein`: Bewilligung ohne vorherige Abrechnung ist bei Straßen-, Häuser- und Gastsammlungen
-    nicht verbotsfrei, bei Sammelbüchern bei bekannten Wohltätern schon. -/
-theorem abrechnung_vor_bewilligung_nein : verbotFrei ⟨true, false, true, .strasse, false⟩ = .nein ∧
-    verbotFrei ⟨true, false, true, .bekannteWohltaeter, false⟩ = .ja := by
+/-- Befund `abrechnung_vor_bewilligung_rechtswidrig`: Eine Bewilligung ohne vorherige Abrechnung ist bei Straßen-, Häuser- und
+    Gastsammlungen ein Widerspruch zu § 6 Abs 3; bei Sammelbüchern bei bekannten Wohltätern nicht. -/
+theorem abrechnung_vor_bewilligung_rechtswidrig : bewilligungRechtswidrig ⟨true, false, true, .strasse, false⟩ = true ∧
+    bewilligungRechtswidrig ⟨true, false, true, .bekannteWohltaeter, false⟩ = false := by
   decide
 
 /-- Befund: Die Abrechnungsbedingung trifft nur die Formen Z 1, 2 und 4. -/
@@ -132,7 +136,7 @@ theorem abrechnung_nur_drei_formen : abrechnungVerlangt .strasse = true ∧ abre
     abrechnungVerlangt .sammelbuechse = false := by
   decide
 
-/-- Befund: Mit Abrechnung und Bewilligung ist die Sammlung verbotsfrei (§ 6 Abs 3 ist erfüllt). -/
+/-- Befund: Mit Abrechnung und Bewilligung ist die Sammlung verbotsfrei und ohne Widerspruch zu § 6 Abs 3. -/
 theorem mit_abrechnung_frei : verbotFrei ⟨true, false, true, .gastOderMesse, true⟩ = .ja := by
   decide
 

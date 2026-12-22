@@ -47,17 +47,18 @@ verzeichnet (Abfrage am 22. Dezember 2026).
 
 * `erwerb_nicht_geregelt`: Für Sammlungen mit erwerbswirtschaftlicher Tätigkeit oder mit Bundeszuständigkeit regelt das Gesetz
   nichts (§ 1 Abs 2). Das Ergebnis ist deshalb `offen`, nicht `ja`.
-* `verein_werbung_wertung`: Ob eine Vereinsaufforderung eine Sammlung ist (§ 1 Abs 4), ist eine Wertung und kein Umkehrschluss aus
-  Abs 3. Im Modell ein Eingabefeld mit Voreinstellung `offen`.
-* `bewilligung_ohne_bewilligung_nein`: Eine Sammlung im Sinne des Abs 3 ohne Ausnahme und ohne Bewilligung ist verboten (§ 1 Abs 1, § 9 Abs 1 lit a).
+* Die Eigenschaft einer Vereinsaufforderung als Sammlung (§ 1 Abs 4) ist eine Wertung und kein Umkehrschluss aus Abs 3. Im Modell ein
+  Eingabefeld mit Voreinstellung `offen` (`verein_offen_nicht_nein`).
+* `ohne_bewilligung_nein`: Eine Sammlung im Sinne des Abs 3 ohne Ausnahme und ohne Bewilligung ist verboten (§ 1 Abs 1, § 9 Abs 1 lit a).
 * `antrag_vier_wochen_grenze`: Der Antrag ist rechtzeitig, wenn er mindestens 28 Tage vor Beginn eingebracht wird (Lesart „vier Wochen“
   als 28 Tage; Verschiebung nach Grundlagen/Fristende nicht gerechnet).
-* `erteilung_nur_bei_allen_ja`: Die Bewilligung ist zu erteilen, wenn die Voraussetzungen des § 3 Abs 2 vorliegen (ja). Fehlt eine, sagt
-  der Text nicht „zu versagen“. Die Umkehrung ist deshalb eine Lesart und das Ergebnis `offen` (kein `nein`).
+* `fehlender_zweck_nein`: Die Bewilligung ist zu erteilen, wenn die Voraussetzungen des § 3 Abs 2 vorliegen (ja); fehlt eine, ist sie
+  nach § 3 Abs 5 zu versagen (nein), sobald die Voraussetzung feststeht. Solange eine Wertung offen ist, bleibt das Ergebnis offen.
 * `rechnung_acht_wochen_grenze`: Die Rechnungslegung ist rechtzeitig bis zum 56. Tag nach Abschluss (Lesart, wie oben).
 
 ## Nicht modelliert
 
+* § 1 Abs 3 zweiter Fall (Ankauf von Gegenständen oder Bestellung von Waren für gemeinnützige Zwecke): nicht modelliert.
 * § 2 lit b, c, e bis m (Schule, Kirche, Vereine, Betriebe, Parteien, Festabzeichen, Feuerwehr, Rotes Kreuz) im Einzelnen: als Tatsache
   „ausgenommen“ zusammengefasst.
 * § 3 Abs 3 bis 7 (Auflagen, Festsetzungen im Bescheid, Begriffe gemeinnützig und wohltätig, Abs 6 und 7): nicht ausgerechnet.
@@ -104,14 +105,14 @@ def verbotFrei (s : Sammlung) : Wertung :=
     match istSammlung s with
     | .ja => if s.bewilligt then .ja else .nein
     | .nein => .ja
-    | .offen => .offen
+    | .offen => if s.bewilligt then .ja else .offen
 
 /-- Befund `erwerb_nicht_geregelt`: Ohne Geltung des Gesetzes (§ 1 Abs 2) ist das Ergebnis `offen`, auch wenn alles andere erfüllt ist. -/
 theorem erwerb_nicht_geregelt (s : Sammlung) (h : s.nichtVomGesetzGeregelt = true) : verbotFrei s = .offen := by
   simp [verbotFrei, h]
 
-/-- Befund `bewilligung_ohne_bewilligung_nein`: Eine Sammlung nach § 1 Abs 3 ohne Ausnahme und ohne Bewilligung ist verboten. -/
-theorem bewilligung_ohne_bewilligung_nein (s : Sammlung) (h1 : s.aufforderung = true)
+/-- Befund `ohne_bewilligung_nein`: Eine Sammlung nach § 1 Abs 3 ohne Ausnahme und ohne Bewilligung ist verboten. -/
+theorem ohne_bewilligung_nein (s : Sammlung) (h1 : s.aufforderung = true)
     (h2 : s.nichtVomGesetzGeregelt = false) (h3 : s.ausgenommen = false) (h4 : s.bewilligt = false) :
     verbotFrei s = .nein := by
   simp [verbotFrei, istSammlung, h1, h2, h3, h4]
@@ -123,8 +124,9 @@ theorem ausnahme_ja (s : Sammlung) (h1 : s.nichtVomGesetzGeregelt = false) (h2 :
 
 /-- Befund: Eine Vereinsaufforderung, deren Eigenschaft als Sammlung offen ist, ergibt ohne Bewilligung `offen`, nicht `nein`. -/
 theorem verein_offen_nicht_nein (s : Sammlung) (h1 : s.aufforderung = false) (h2 : s.vereinsAufforderung = .offen)
-    (h3 : s.nichtVomGesetzGeregelt = false) (h4 : s.ausgenommen = false) : verbotFrei s = .offen := by
-  simp [verbotFrei, istSammlung, h1, h2, h3, h4]
+    (h3 : s.nichtVomGesetzGeregelt = false) (h4 : s.ausgenommen = false) (h5 : s.bewilligt = false) :
+    verbotFrei s = .offen := by
+  simp [verbotFrei, istSammlung, h1, h2, h3, h4, h5]
 
 /-- Beispiel: Straßensammlung ohne Bewilligung. -/
 def beispielOhne : Sammlung := ⟨true, .offen, false, false, false⟩
@@ -162,13 +164,15 @@ structure Erteilung where
   /-- lit c: Entlohnung in angemessenem Verhältnis (Wertung) -/
   entlohnung : Wertung := .offen
 
-/-- § 3 Abs 2 „ist zu erteilen, wenn“: `ja` nur, wenn alle Voraussetzungen vorliegen. Fehlt eine, sagt der Text keine Rechtsfolge;
-    das Ergebnis ist `offen`, nicht `nein` (der Umkehrschluss wäre eine Lesart). -/
+/-- § 3 Abs 2 „ist zu erteilen, wenn“ und Abs 5 „ist zu versagen, wenn eine der Voraussetzungen nach Abs 2 nicht vorliegt“:
+    `ja` nur, wenn alle Voraussetzungen bejaht sind; `nein`, wenn eine feststeht (verneint); sonst `offen`. -/
 def Erteilung.ergebnis (e : Erteilung) : Wertung :=
-  if e.zweck = true ∧ e.verlaesslich = .ja ∧ e.entlohnung = .ja then .ja else .offen
+  if e.zweck = false ∨ e.verlaesslich = .nein ∨ e.entlohnung = .nein then .nein
+  else if e.verlaesslich = .ja ∧ e.entlohnung = .ja then .ja
+  else .offen
 
-/-- Befund: Fehlt die Zweckbestimmung, ist das Ergebnis `offen`, nicht `nein` (Schweigen des Textes ist kein Verbot). -/
-theorem fehlender_zweck_offen : (Erteilung.mk false .ja .ja).ergebnis = .offen := by decide
+/-- Befund `fehlender_zweck_nein`: Fehlt die Zweckbestimmung, ist die Bewilligung zu versagen (§ 3 Abs 5), also `nein`. -/
+theorem fehlender_zweck_nein : (Erteilung.mk false .ja .ja).ergebnis = .nein := by decide
 
 /-- Befund: alle Voraussetzungen bejaht ergeben `ja`. -/
 theorem alle_ja_erteilt : (Erteilung.mk true .ja .ja).ergebnis = .ja := by decide

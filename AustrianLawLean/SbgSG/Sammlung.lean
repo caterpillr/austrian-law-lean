@@ -9,8 +9,7 @@ Fassung: RIS, Landesrecht Salzburg, Fassung vom 22. Dezember 2026 (abgefragt üb
 Salzburger Sammlungsgesetz 1969, LGBl. Nr. 107/1969, zuletzt geändert durch LGBl. Nr. 46/2001 (Gesetzesnummer `10000178`).
 Die Bestimmungen stehen im RIS in Fassungen je Paragraph; die Fassung nach der Wiederverlautbarung 1969 gilt mit den Änderungen
 LGBl. Nr. 13/1979, 16/1999 und 46/2001 (§ 11). Dokumentnummern: § 1 (`LSB12002052`), § 2 (`LSB12002053`), § 3 (`LSB12014003`),
-§ 4 (`LSB12002055`), § 6 (`LSB12002057`), § 7 (`LSB12002058`), § 8 (`LSB12002059`), § 10 (`LSB40002350`, Fassung LGBl. Nr. 46/2001),
-§ 11 (`LSB40002351`, Inkrafttreten).
+§ 4 (`LSB12002055`), § 6 (`LSB12002057`), § 7 (`LSB12002058`), § 8 (`LSB12002059`), § 10 (`LSB40002350`, Fassung LGBl. Nr. 46/2001).
 
 Zitate (wörtlich, mit […] gekürzt):
 * **§ 1** (`LSB12002052`): „Öffentliche Sammlungen sind nur zu wohltätigen, gemeinnützigen oder kulturellen Zwecken und nur dann
@@ -64,7 +63,9 @@ Vfgh verzeichnet (Abfrage am 22. Dezember 2026). Justiz wurde nicht mit dieser N
 * § 7 Abs 1 und 3 (Sperre bei behördlich angeordneter Sammlung, Ausschluss anderer Veranstaltungen): nicht modelliert.
 * § 8 Abs 1 und 2 (Ausweise, Vorkehrungen) und § 10 Abs 1 Subsidiarität zum Landes-Polizeistrafgesetz: als Tatsache, nicht als Recht
   des Landes-Polizeistrafgesetzes.
-* § 11 (Inkrafttreten einzelner Änderungen 1979, 1999 und 2002): nur als Hinweis.
+* § 6 Abs 3 (Befürwortung amtlicher Empfehlungen) und § 8 Abs 3 (Aufsuchen von Schulen, Ämtern, Betriebsstätten): zitiert, aber nicht als
+  Verbotstatbestand modelliert. Eine Sammlung, die dagegen verstößt, erscheint im Modell als zulässig, solange die übrigen Tatsachen passen.
+* § 11 (Inkrafttreten einzelner Änderungen 1979, 1999 und 2002; im RIS als Bestimmung nicht eindeutig abrufbar): nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -100,7 +101,7 @@ structure Sammlung where
 def verbotFrei (s : Sammlung) : Wertung :=
   if !s.oeffentlich || s.ausgenommen then .ja
   else if s.festspielSperre && !s.festspielAusnahme then .nein
-  else if s.bewilligt then .ja
+  else if s.bewilligt || s.festspielAusnahme then .ja
   else .nein
 
 /-- Die Zuständigkeit nach § 4 Abs 3 (Bereich der Sammlung und Zweck). `bereichGemeinde` und `bereichBezirk` sind Tatsachen
@@ -112,8 +113,9 @@ def zustaendigkeit (bereichGemeinde bereichBezirk ortsinteresse : Bool) : Behoer
 
 /-- Befund `zustaendigkeit_gemeinde_nur_mit_ortsinteresse`: Nur bei reinem Gemeindebezug mit Ortsinteresse ist der Bürgermeister zuständig. -/
 theorem zustaendigkeit_gemeinde_nur_mit_ortsinteresse :
-    zustaendigkeit true false false ≠ .buergermeister ∧ zustaendigkeit true true true = .buergermeister := by
-  decide
+    (∀ b : Bool, zustaendigkeit true b false ≠ .buergermeister) ∧ zustaendigkeit true true true = .buergermeister := by
+  refine ⟨fun b => ?_, by decide⟩
+  cases b <;> decide
 
 /-- Befund: Ein Bereich über den Bezirk hinaus fällt immer an die Landesregierung. -/
 theorem ueber_bezirk_landesregierung (o : Bool) : zustaendigkeit false false o = .landesregierung := by

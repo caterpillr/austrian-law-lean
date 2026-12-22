@@ -89,8 +89,8 @@ structure Sammlung where
 /-- Verbotsfreiheit einer Sammlung nach (`ja`: dieses Gesetz steht nicht entgegen, `nein`: verboten) nach § 1, § 3 und § 7. Der Fall „nein“ entsteht aus festen Tatsachen; eine Wertung
     kommt hier nicht vor. § 7 gilt auch bei Bewilligung. -/
 def verbotFrei (s : Sammlung) : Wertung :=
-  if s.oeffentlich && s.dienststelle then .nein
-  else if !s.oeffentlich || s.ausgenommen then .ja
+  if !s.oeffentlich || s.ausgenommen then .ja
+  else if s.dienststelle then .nein
   else if s.bewilligt then .ja
   else .nein
 
@@ -110,15 +110,15 @@ theorem zulaessig_ohne_bewilligung_nein (s : Sammlung) (h1 : s.oeffentlich = tru
   simp [verbotFrei, h1, h2, h3, h4]
 
 /-- Befund `ausnahme_ja`: Eine ausgenommene Sammlung außerhalb einer Dienststelle braucht keine Bewilligung. -/
-theorem ausnahme_ja (s : Sammlung) (h1 : s.ausgenommen = true) (h4 : s.dienststelle = false) :
+theorem ausnahme_ja (s : Sammlung) (h1 : s.ausgenommen = true) :
     verbotFrei s = .ja := by
-  simp [verbotFrei, h1, h4]
+  simp [verbotFrei, h1]
 
 /-- Befund `dienststelle_verboten_auch_bewilligt`: Eine öffentliche Sammlung in einer Dienststelle ist auch mit Bewilligung
     verboten (§ 7). -/
-theorem dienststelle_verboten_auch_bewilligt (s : Sammlung) (h1 : s.oeffentlich = true) (h2 : s.dienststelle = true) :
-    verbotFrei { s with bewilligt := true } = .nein := by
-  simp [verbotFrei, h1, h2]
+theorem dienststelle_verboten_auch_bewilligt (s : Sammlung) (h1 : s.oeffentlich = true) (h2 : s.ausgenommen = false)
+    (h3 : s.dienststelle = true) : verbotFrei { s with bewilligt := true } = .nein := by
+  simp [verbotFrei, h1, h2, h3]
 
 /-- Befund: Ohne Bewilligung ist eine Übertretung genau dann gegeben, wenn die Sammlung öffentlich und nicht ausgenommen ist.
     Dieser Satz gilt für die Tatbestände des § 1 und § 3, nicht für die Zusatzvorschriften (§ 5, § 6, § 7). -/
