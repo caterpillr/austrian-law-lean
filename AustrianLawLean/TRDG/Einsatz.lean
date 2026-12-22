@@ -64,7 +64,7 @@ ausgewertet.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 2 Abs 1 und 2 TRDG (Notfallrettung, qualifizierter Krankentransport; Gefahr als Wertung) | `gefahr_offen_ist_offen`, `leistung_monoton_gefahr`, `krankentransport_braucht_rettungsmittel`
+-- Modultabelle: § 2 Abs 1 und 2 TRDG (Notfallrettung, qualifizierter Krankentransport; Gefahr als Wertung) | `notfall_vorrang`, `krankentransport_nie_notfall`, `intensiv_ausnahme`
 
 namespace AustrianLawLean.TRDG.Einsatz
 

@@ -67,7 +67,7 @@ ausgewertet.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 11 Abs 1, § 18 Abs 2 TRDG (Gemeindebeitrag nach Abs 1 ohne Abs 2 und 4, Aufnahme im Jahreslauf) | `lesarten_unterscheiden_sich`, `beitrag_monoton_hauptwohnsitze`, `aliquot_unter_voll`
+-- Modultabelle: § 11 Abs 1, § 18 Abs 2 TRDG (Gemeindebeitrag nach Abs 1 ohne Abs 2 und 4, Aufnahme im Jahreslauf) | `beitrag_monoton_naechtigungen`, `beitrag_monoton_hauptwohnsitze`, `aliquot_unter_voll`
 
 namespace AustrianLawLean.TRDG.Kosten
 

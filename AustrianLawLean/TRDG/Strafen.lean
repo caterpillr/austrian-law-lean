@@ -61,7 +61,7 @@ ausgewertet.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 15, 17 TRDG (Verwaltungsübertretungen mit Versuch, Bezeichnungsschutz) | `versuch_strafbar`, `ergebnis_monoton_vollendet`, `strafe_grenze`
+-- Modultabelle: §§ 15, 17 TRDG (Verwaltungsübertretungen mit Versuch, Bezeichnungsschutz) | `strafbar_nur_bei_ja`, `versuch_wie_vollendung`, `strafe_grenze`
 
 namespace AustrianLawLean.TRDG.Strafen
 
