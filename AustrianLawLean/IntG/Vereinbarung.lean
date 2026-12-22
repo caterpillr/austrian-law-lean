@@ -409,7 +409,7 @@ def nachweisKein : Modul1Nachweis :=
     kuenstlerSparte := .nein, altNachweis := false, modul2 := .nein }
 
 /-- **Satz (kein Nachweis, kein Modul 1):** Ohne ÖIF-Nachweis, Schulabschluss, Karte, Künstlertätigkeit oder Modul 2 ist das Modul 1
-    nicht erfüllt; jeder dieser Wege erfüllt es für sich (Beispiele). -/
+    nicht erfüllt; jeder dieser Wege erfüllt es für sich (Beispiele). Auch ohne Altnachweis nach § 28 Abs 5. -/
 theorem modul1_ohne_nachweis_nicht_erfuellt :
     modul1Erfuellt nachweisKein = .nein ∧
     modul1Erfuellt { nachweisKein with oeifNachweis := true } = .ja ∧

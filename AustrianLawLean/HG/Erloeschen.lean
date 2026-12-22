@@ -81,7 +81,7 @@ Verwaltungsgerichtshof, „HG §59“ beim Verfassungsgerichtshof: jeweils 0 Tre
   Wiederholung nach § 44 Abs 1 aufgehoben, tritt Z 3 nicht ein, und der Antrag darf vier Wochen nach der
   Bekanntgabe gestellt werden (`beispiel_aufhebungsfrist`).
 * **Die Meldung der Fortsetzung zählt erst mit dem Eingang der Beiträge
-  (`rechtzeitig_gdw_beide`):** Sie ist rechtzeitig genau dann, wenn Meldung und Beiträge bis zum 31. Oktober bzw.
+  (`rechtzeitig_gdw_beide`):** Sie steht genau dann als rechtzeitig fest, wenn Meldung und Beiträge bis zum 31. Oktober bzw.
   31. März eingelangt sind (Lesart, siehe unten).
 * **Die Mitteilung ist nur für Z 3, 7 und 9 angeordnet (`mitteilungspflichtig`):** Zu Z 1, 2, 2a, 5, 6 und 8 schweigt
   § 59 Abs 3 Satz 1; das Modell sagt dort „nicht geregelt“ (`none`), nicht „keine Mitteilung“. Die oder der Studierende kann

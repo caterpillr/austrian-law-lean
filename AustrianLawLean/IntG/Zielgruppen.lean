@@ -66,7 +66,8 @@ anordnet (`mitwirkungspflichtParagraph6`). Zu §§ 3 und 28 IntG wurde nicht eig
   (`zu_jung_trotz_offen_nein`).
 * **Die Mitwirkungspflicht hängt an der Zumutbarkeit, die Erklärung nicht:** Die Pflicht zur Teilnahme gilt nur für „zumutbare“
   Kursmaßnahmen (Wertung des Aufrufers); auch bei Unzumutbarkeit bleibt die Integrationserklärung abzugeben
-  (`mitwirkung_zumutbarkeit_offen`, `mitwirkung_setzt_erklaerung_voraus`).
+  (`mitwirkung_zumutbarkeit_offen`, `mitwirkung_setzt_erklaerung_voraus`; dass die Erklärung nicht von der
+  Zumutbarkeit abhängt, zeigt schon die Signatur von `erklaerungspflichtParagraph6`).
 
 ## Spannungen
 
@@ -178,9 +179,10 @@ def wertekursParagraph5und16a (p : Person) (stichtag : Datum) : Wertung :=
 
 /-- § 6 Abs 1 Satz 1 (zweiter Teil): Ist die Person zur vollständigen Teilnahme, Mitwirkung und zum Abschluss der
     Kursmaßnahmen verpflichtet? Gilt nur für Z 1 und 2, nur wenn § 28 Abs 1 nicht ausnimmt und nur für „angebotenen und
-    zumutbaren“ Kursmaßnahmen: Die Zumutbarkeit ist eine Wertung des Aufrufers (`zumutbar`). -/
-def mitwirkungspflichtParagraph6 (p : Person) (zumutbar : Wertung) : Wertung :=
-  und (ofBool p.gruppe.asylOderSubsidiaer) (und (anwendbar4bis6 p) zumutbar)
+    zumutbaren“ Kursmaßnahmen: Die Zumutbarkeit ist eine Wertung des Aufrufers (`zumutbar`). Angeboten werden die Kurse der
+    §§ 4 und 5 erst ab 15 (`kursAlter` am `stichtag`); dass ein Kurs tatsächlich angeboten wird, ist Annahme. -/
+def mitwirkungspflichtParagraph6 (p : Person) (stichtag : Datum) (zumutbar : Wertung) : Wertung :=
+  und (ofBool (p.gruppe.asylOderSubsidiaer && kursAlter p.geburt stichtag)) (und (anwendbar4bis6 p) zumutbar)
 
 /-- § 6 Abs 1 Satz 1 (erster Teil): Muss die Person die verpflichtende Integrationserklärung abgeben? Gilt für Z 1 und
     2, wenn § 28 Abs 1 nicht ausnimmt; die Zumutbarkeit der Kurse spielt hier keine Rolle. -/
@@ -217,7 +219,7 @@ def beispielSubsidiaer : Person :=
     Orientierungskurs nach § 5 noch eine Mitwirkungs- oder Erklärungspflicht, einerlei, wie die übrigen Tatsachen liegen;
     der Deutschkurs (§ 4 Abs 1) steht ihr ab 15 zu. -/
 theorem vertriebene_nur_deutschkurs (p : Person) (h : p.gruppe = .vertriebener) (st : Datum) (z : Wertung) :
-    wertekursParagraph5und16a p st = .nein ∧ mitwirkungspflichtParagraph6 p z = .nein ∧ erklaerungspflichtParagraph6 p = .nein ∧
+    wertekursParagraph5und16a p st = .nein ∧ mitwirkungspflichtParagraph6 p st z = .nein ∧ erklaerungspflichtParagraph6 p = .nein ∧
       (kursAlter p.geburt st = true → deutschkursParagraph4 p st = .ja) := by
   obtain ⟨g, gb, sz, sh⟩ := p
   simp only at h
@@ -230,7 +232,7 @@ theorem vertriebene_nur_deutschkurs (p : Person) (h : p.gruppe = .vertriebener) 
     wenn sie Sozialhilfe mit Arbeitsbereitschaft beziehen. -/
 theorem drittstaat_wertekurs_nur_mit_sozialhilfe (p : Person) (h : p.gruppe = .niedergelassenerDrittstaatsangehoeriger)
     (st : Datum) (z : Wertung) :
-    deutschkursParagraph4 p st = .nein ∧ mitwirkungspflichtParagraph6 p z = .nein ∧ erklaerungspflichtParagraph6 p = .nein ∧
+    deutschkursParagraph4 p st = .nein ∧ mitwirkungspflichtParagraph6 p st z = .nein ∧ erklaerungspflichtParagraph6 p = .nein ∧
       (wertekursParagraph5und16a p st = .ja ↔ p.sozialhilfeMitArbeitsbereitschaft = true) := by
   obtain ⟨g, gb, sz, sh⟩ := p
   simp only at h
@@ -263,11 +265,11 @@ theorem alter_grenze_beidseitig :
     Mitwirkungspflicht und keine Erklärung; der Werte- und Orientierungskurs nur wegen § 5 Abs 1a, wenn Sozialhilfe mit
     Arbeitsbereitschaft bezogen wird. Mit Status vom 1. 1. 2015 (erster Tag der Anwendbarkeit) gelten Deutschkurs, Wertekurs, Mitwirkungspflicht (bei zumutbaren Kursen) und Erklärungspflicht. -/
 theorem altfall_ohne_deutschkurs_und_pflicht :
-    deutschkursParagraph4 beispielAltfall ⟨2026, 12, 13⟩ = .nein ∧ mitwirkungspflichtParagraph6 beispielAltfall .ja = .nein ∧
+    deutschkursParagraph4 beispielAltfall ⟨2026, 12, 13⟩ = .nein ∧ mitwirkungspflichtParagraph6 beispielAltfall ⟨2026, 12, 13⟩ .ja = .nein ∧
     erklaerungspflichtParagraph6 beispielAltfall = .nein ∧ wertekursParagraph5und16a beispielAltfall ⟨2026, 12, 13⟩ = .nein ∧
     deutschkursParagraph4 { beispielAltfall with statusZuerkannt := some ⟨2015, 1, 1⟩ } ⟨2026, 12, 13⟩ = .ja ∧
     wertekursParagraph5und16a { beispielAltfall with statusZuerkannt := some ⟨2015, 1, 1⟩ } ⟨2026, 12, 13⟩ = .ja ∧
-    mitwirkungspflichtParagraph6 { beispielAltfall with statusZuerkannt := some ⟨2015, 1, 1⟩ } .ja = .ja ∧
+    mitwirkungspflichtParagraph6 { beispielAltfall with statusZuerkannt := some ⟨2015, 1, 1⟩ } ⟨2026, 12, 13⟩ .ja = .ja ∧
     erklaerungspflichtParagraph6 { beispielAltfall with statusZuerkannt := some ⟨2015, 1, 1⟩ } = .ja := by
   decide
 
@@ -276,7 +278,7 @@ theorem altfall_ohne_deutschkurs_und_pflicht :
 theorem altfall_wertekurs_mit_sozialhilfe :
     wertekursParagraph5und16a { beispielAltfall with sozialhilfeMitArbeitsbereitschaft := true } ⟨2026, 12, 13⟩ = .ja ∧
     deutschkursParagraph4 { beispielAltfall with sozialhilfeMitArbeitsbereitschaft := true } ⟨2026, 12, 13⟩ = .nein ∧
-    mitwirkungspflichtParagraph6 { beispielAltfall with sozialhilfeMitArbeitsbereitschaft := true } .ja = .nein ∧
+    mitwirkungspflichtParagraph6 { beispielAltfall with sozialhilfeMitArbeitsbereitschaft := true } ⟨2026, 12, 13⟩ .ja = .nein ∧
     erklaerungspflichtParagraph6 { beispielAltfall with sozialhilfeMitArbeitsbereitschaft := true } = .nein := by
   decide
 
@@ -297,19 +299,20 @@ theorem zu_jung_trotz_offen_nein :
 
 /-- **Satz (Pflicht nur mit Erklärung):** Wer zur Mitwirkung verpflichtet ist (`ja`), muss auch die Integrationserklärung
     abgeben (`ja`), für jede Person und jede Wertung der Zumutbarkeit. -/
-theorem mitwirkung_setzt_erklaerung_voraus (p : Person) (z : Wertung) (h : mitwirkungspflichtParagraph6 p z = .ja) :
+theorem mitwirkung_setzt_erklaerung_voraus (p : Person) (st : Datum) (z : Wertung) (h : mitwirkungspflichtParagraph6 p st z = .ja) :
     erklaerungspflichtParagraph6 p = .ja := by
   unfold mitwirkungspflichtParagraph6 erklaerungspflichtParagraph6 at *
-  cases a : ofBool p.gruppe.asylOderSubsidiaer <;> cases b : anwendbar4bis6 p <;> cases z <;> simp_all [und]
+  cases a : p.gruppe.asylOderSubsidiaer <;> cases c : kursAlter p.geburt st <;> cases b : anwendbar4bis6 p <;> cases z <;>
+    simp_all [und, ofBool]
 
-/-- **Satz (Zumutbarkeit, § 6 Abs 1):** Für Asylberechtigte und subsidiär Schutzberechtigte, auf die § 28 Abs 1 nichts
+/-- **Satz (Zumutbarkeit, § 6 Abs 1):** Für Asylberechtigte und subsidiär Schutzberechtigte ab 15, auf die § 28 Abs 1 nichts
     ausnimmt, hängt die Mitwirkungspflicht allein an der Zumutbarkeit der Kurse: zumutbar `ja`, unzumutbar `nein`; ist die
     Zumutbarkeit nicht entschieden, ist die Pflicht `offen`, nie `ja` und nie `nein`. -/
-theorem mitwirkung_zumutbarkeit_offen (p : Person) (h : p.gruppe.asylOderSubsidiaer = true)
-    (hanw : anwendbar4bis6 p = .ja) :
-    mitwirkungspflichtParagraph6 p .offen = .offen ∧ mitwirkungspflichtParagraph6 p .nein = .nein ∧ mitwirkungspflichtParagraph6 p .ja = .ja := by
+theorem mitwirkung_zumutbarkeit_offen (p : Person) (st : Datum) (h : p.gruppe.asylOderSubsidiaer = true)
+    (halt : kursAlter p.geburt st = true) (hanw : anwendbar4bis6 p = .ja) :
+    mitwirkungspflichtParagraph6 p st .offen = .offen ∧ mitwirkungspflichtParagraph6 p st .nein = .nein ∧ mitwirkungspflichtParagraph6 p st .ja = .ja := by
   unfold mitwirkungspflichtParagraph6
-  simp [h, hanw, ofBool, und]
+  simp [h, halt, hanw, ofBool, und]
 
 /-- **Nicht-Leerheit:** Jede Gruppe hat in den Beispielen einen Anspruch, nämlich Deutschkurs (Asylberechtigte, Vertriebener),
     Wertekurs (Asylberechtigte, Drittstaatsangehöriger mit Sozialhilfe), Mitwirkungspflicht (Asylberechtigte). -/
@@ -317,9 +320,9 @@ theorem beispiele_je_gruppe :
     deutschkursParagraph4 beispielAsyl ⟨2026, 12, 13⟩ = .ja ∧ deutschkursParagraph4 beispielVertriebener ⟨2026, 12, 13⟩ = .ja ∧
     wertekursParagraph5und16a beispielAsyl ⟨2026, 12, 13⟩ = .ja ∧ wertekursParagraph5und16a beispielDrittstaat ⟨2026, 12, 13⟩ = .ja ∧
     wertekursParagraph5und16a beispielVertriebener ⟨2026, 12, 13⟩ = .nein ∧
-    mitwirkungspflichtParagraph6 beispielAsyl .ja = .ja ∧ erklaerungspflichtParagraph6 beispielAsyl = .ja ∧
+    mitwirkungspflichtParagraph6 beispielAsyl ⟨2026, 12, 13⟩ .ja = .ja ∧ erklaerungspflichtParagraph6 beispielAsyl = .ja ∧
     deutschkursParagraph4 beispielSubsidiaer ⟨2026, 12, 13⟩ = .ja ∧ wertekursParagraph5und16a beispielSubsidiaer ⟨2026, 12, 13⟩ = .ja ∧
-    mitwirkungspflichtParagraph6 beispielSubsidiaer .ja = .ja := by
+    mitwirkungspflichtParagraph6 beispielSubsidiaer ⟨2026, 12, 13⟩ .ja = .ja := by
   decide
 
 end AustrianLawLean.IntG.Zielgruppen

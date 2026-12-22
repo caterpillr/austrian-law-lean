@@ -37,6 +37,7 @@ open HG.Erloeschen in
     liegt auch nach dem nächsten Werktag (2. November); ein Eingang am 1. oder 2. November wäre `offen`. -/
 theorem frage_fortsetzung_zu_spaet :
     fortsetzungRechtzeitig .winter 2026 ⟨2026, 10, 25⟩ ⟨2026, 11, 4⟩ = .nein ∧
+    fortsetzungRechtzeitig .winter 2026 ⟨2026, 10, 25⟩ ⟨2026, 11, 1⟩ = .offen ∧
     fortsetzungRechtzeitig .winter 2026 ⟨2026, 10, 25⟩ ⟨2026, 11, 2⟩ = .offen ∧
     fortsetzungRechtzeitig .winter 2026 ⟨2026, 10, 25⟩ ⟨2026, 10, 31⟩ = .ja := by decide +kernel
 

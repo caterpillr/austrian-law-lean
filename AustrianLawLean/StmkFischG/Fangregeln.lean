@@ -295,8 +295,8 @@ example : geschont .bachforelle ⟨10, 1⟩ = true ∧ geschont .regenbogenforel
 /-- § 26a Abs 1: Muss die Behörde den Verfall von Wassertieren, Angelgeräten oder anderen Gegenständen aussprechen? Z 1:
     Fischen ohne Fischerkarte, Fischergastkarte oder Erlaubnisschein; Z 2: verbotene Fangarten, -mittel oder -vorrichtungen;
     Z 3: Verletzung der Schonvorschriften. Lesart zu `ohneKarteOderErlaubnis`: Die Person hat gar keines der drei Papiere („ohne im Besitz einer
-    Fischerkarte, einer Fischergastkarte oder eines Erlaubnisscheines zu sein“); ob schon das Fehlen eines einzelnen genügt, entscheidet der Aufrufer
-    nicht durch dieses Modell. Die Höchststrafe des § 26 Abs 3 steht in `Fischerkarte.hoechststrafeCent`. -/
+    Fischerkarte, einer Fischergastkarte oder eines Erlaubnisscheines zu sein“). Der Parameter ist nur
+    wahr, wenn keines der drei Papiere vorliegt. Die Höchststrafe des § 26 Abs 3 steht in `Fischerkarte.hoechststrafeCent`. -/
 def verfallAuszusprechen (ohneKarteOderErlaubnis verbotenesFangmittel schonvorschriftVerletzt : Bool) : Bool :=
   ohneKarteOderErlaubnis || verbotenesFangmittel || schonvorschriftVerletzt
 

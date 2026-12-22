@@ -20,7 +20,8 @@ open AustrianLawLean.TAeG.Berufsberechtigung in
     modelliert. -/
 theorem frage_ohne_eintragung_nein :
     ergebnis { tierarztin with eingetragen := false } .ja = .nichtBefugt ∧
-    ergebnis { tierarztin with eingetragen := false } .offen = .nichtBefugt := by
+    ergebnis { tierarztin with eingetragen := false } .offen = .nichtBefugt ∧
+    ergebnis { tierarztin with ausweisErhalten := false } .ja = .nichtBefugt := by
   decide
 
 open AustrianLawLean.TAeG.Berufsberechtigung in

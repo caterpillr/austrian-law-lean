@@ -50,10 +50,12 @@ theorem frage_gesundheit_modul1_modul2 :
 open IntG.Vereinbarung in
 /-- **Frage:** Ich habe ein B1-Zertifikat eines Sprachinstituts, aber nicht die Integrationsprüfung des Integrationsfonds gemacht. Erfüllt das das Modul 1?
     **Antwort:** Nein: Der Nachweis ist die Integrationsprüfung des ÖIF mit Sprach- und Werteinhalten (§ 9 Abs 4 Z 1, § 11 Abs 2; VwGH Ra 2024/22/0102); ein Sprachzertifikat
-    allein ersetzt sie nicht. Ein Schulabschluss auf Maturaniveau oder die „Rot-Weiß-Rot – Karte“ würde allerdings genügen (§ 9 Abs 4 Z 3 und 4). -/
+    allein ersetzt sie nicht. Ein Schulabschluss auf Maturaniveau oder die „Rot-Weiß-Rot – Karte“ würde allerdings genügen (§ 9 Abs 4 Z 3 und 4).
+    Vorbehalt: Ein Nachweis nach der früheren Z 2 aus dem Zertifizierungszeitraum gilt weiter (§ 28 Abs 5). -/
 theorem frage_zertifikat_reicht_nicht :
     ({ sprache := true, werte := false } : Pruefung).bestanden = false ∧ modul1Erfuellt nachweisKein = .nein ∧
-    modul1Erfuellt { nachweisKein with titel := .rwrKarte } = .ja ∧ modul1Erfuellt { nachweisKein with schulabschluss := .ja } = .ja := by
+    modul1Erfuellt { nachweisKein with titel := .rwrKarte } = .ja ∧ modul1Erfuellt { nachweisKein with schulabschluss := .ja } = .ja ∧
+    modul1Erfuellt { nachweisKein with altNachweis := true } = .ja := by
   decide
 
 open IntG.Vereinbarung in

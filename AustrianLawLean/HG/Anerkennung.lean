@@ -55,7 +55,7 @@ Abgefragt (`ris.py judikatur`, 13. 12. 2026): „HG 2005 §56“ und „HG 2005 
 * **Grenze der Berufspraxis (`pauschalHoechstmass`):** 36 Monate Berufspraxis bringen bis zu 90, 35 Monate bis zu 60
   ECTS im Bachelorstudium.
 * **Anerkennung nach unzulässiger Prüfung (`ausgeschlossenNachAbs8`):** Wer eine Prüfung an einer anderen
-  Hochschule ablegt, ohne dass das Curriculum es vorsieht und ohne vorherige Genehmigung, kann sie sich nicht
+  Hochschule ablegt, ohne dass das Curriculum es vorsieht und ohne vorherige Genehmigung wegen Nichtmöglichkeit an der eigenen Hochschule, kann sie sich nicht
   anerkennen lassen.
 * **Die Entscheidungsfrist endet nie vor dem rechnerischen Ende der zwei Monate (`entscheidungsfrist_nicht_frueher`):**
   Zwei Monate sind 59 bis 62 Tage (Beispiele `beispiel_zwei_monate`, allgemein folgt es aus den 28 bis 31 Tagen je Monat,
