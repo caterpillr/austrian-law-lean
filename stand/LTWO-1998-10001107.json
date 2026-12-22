@@ -61,6 +61,20 @@
       "dateien": [
         "AustrianLawLean/LTWO/Mandate.lean"
       ]
+    },
+    {
+      "kurz": "LTWO 1998",
+      "gesetzesnummer": "10001107",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LSB40014234",
+      "hash": "sha256:49a1191afa22e42ee177fd8a4a49df3d28eb91c389530beb4ca0b5778ac2f93f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/SbgLTWO/Wahlrecht.lean"
+      ]
     }
   ]
 }

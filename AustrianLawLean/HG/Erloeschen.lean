@@ -10,7 +10,8 @@ import AustrianLawLean.UG.Studium
 
 Fassung: RIS, geltende Fassung vom 13. Dezember 2026, Hochschulgesetz 2005 (Gesetzesnummer `20004626`,
 BGBl. I Nr. 30/2006). § 44 (`NOR40232442`, in Kraft seit 1. 10. 2021), § 55 (`NOR40270677`, seit 1. 9. 2025),
-§ 25 (`NOR40237271`), § 59 (`NOR40282030`, seit 3. 12. 2026), § 63a (`NOR40261656`, seit 1. 5. 2024).
+§ 25 (`NOR40237271`), § 59 (`NOR40282030`, seit 3. 12. 2026), § 63a (`NOR40261656`, seit 1. 5. 2024), § 80 (`NOR40282034`,
+Abs 20 Z 6).
 
 Zitate:
 * **§ 59 Abs 1 HG (Auszug):** „Die Zulassung zu einem Studium erlischt, wenn die oder der Studierende 1. sich vom
@@ -92,7 +93,9 @@ Verwaltungsgerichtshof, „HG §59“ beim Verfassungsgerichtshof: jeweils 0 Tre
 * **Die Frist für die Mindeststudienleistung (§ 63a Abs 2):** Das Gesetz nennt „im Wintersemester bis zum 31.
   Oktober und im Sommersemester bis zum 31. März“. Das Modell liest das so, dass die Frist an das Semester
   anschließt, das auf das vierte zählende Semester folgt (`nachfristEnde` aus `HG/Fristen.lean`); das entspricht dem
-  Erlöschen am 1. November bzw. 1. April nach Abs 4 und der Lesart des Moduls `UG/Studium.lean`.
+  Erlöschen am 1. November bzw. 1. April nach Abs 4 und der Lesart des Moduls `UG/Studium.lean`. `erloeschenStichtag` leitet
+  dieses Semester selbst aus dem Zulassungssemester und den Beurlaubungen ab (`nachfristSemester`), damit Stichtag und
+  Semesterzahl nicht auseinanderlaufen. Die Beurlaubung eines Semesters nach dem vierten zählenden ändert daran nichts.
 * **Wirksamkeit der Meldung der Fortsetzung (§ 55):** § 55 Abs 2 sagt nur, dass die Meldung „unwirksam“ ist, solange
   die Beiträge nicht eingelangt sind. Dass sie mit dem späteren der beiden Tage wirksam wird und dass der 31.
   Oktober bzw. 31. März dafür der letzte rechtzeitige Tag ist, ist eine Lesart (`wirksamAb`). Die Gegenlesart, nach der die
@@ -230,22 +233,72 @@ def anrechenbareEctsVerschoben (s : Semesterart) (j : Nat) (ls : List Leistung) 
   ((ls.filter fun l => Datum.le l.erbracht (Fristende.fristendeAvg33 (nachfristEnde s j)) &&
       (!l.anerkannt || l.waehrendDerSemester)).map Leistung.ects).foldl (· + ·) 0
 
-/-- § 59 Abs 1 Z 2a, § 63a Abs 1, 2, 3 und 5 HG aus den einzelnen Leistungen: Ergibt die Rechnung mit und ohne
-    Verschiebung des Stichtags dasselbe, steht das Ergebnis fest, sonst ist es `offen`. § 63a und § 59 Abs 1 Z 2a gelten
-    nur für die ab dem Wintersemester 2022/23 zu einem Bachelorstudium Zugelassenen (§ 80 Abs 20 Z 6,
-    `zulassungAbWs2022`); für früher Zugelassene ist das Ergebnis `nein`. -/
-def erloeschenStichtag (zulassungAbWs2022 : Bool) (s : Semesterart) (j semester : Nat) (ls : List Leistung)
+/-- Laufende Nummer eines Semesters: Sommersemester `j` ist `2 j`, Wintersemester `j` (ab Oktober `j`) ist `2 j + 1`. -/
+def semesterNummer : Semesterart → Nat → Nat
+  | .winter, j => 2 * j + 1
+  | .sommer, j => 2 * j
+
+/-- Das Semester zu einer laufenden Nummer. -/
+def semesterVon (n : Nat) : Semesterart × Nat := (if n % 2 = 1 then .winter else .sommer, n / 2)
+
+/-- Position (ab 0) des `n`-ten zählenden (nicht beurlaubten) Semesters in der Liste. -/
+def zaehlendePosition : Nat → List Bool → Option Nat
+  | 0, _ => none
+  | _, [] => none
+  | n + 1, b :: rest =>
+      if b then (zaehlendePosition (n + 1) rest).map (· + 1)
+      else if n = 0 then some 0 else (zaehlendePosition n rest).map (· + 1)
+
+/-- § 63a Abs 1 bis 3: Das Semester, in dessen Nachfrist die ECTS für die ersten vier zählenden Semester noch erbracht
+    werden können: das auf das vierte zählende Semester folgende. `beurlaubt` nennt die Semester ab der Zulassung in ihrer
+    Reihenfolge; `none`, solange keine vier zählenden vorbei sind. -/
+def nachfristSemester (zulArt : Semesterart) (zulJahr : Nat) (beurlaubt : List Bool) : Option (Semesterart × Nat) :=
+  (zaehlendePosition 4 beurlaubt).map fun i => semesterVon (semesterNummer zulArt zulJahr + i + 1)
+
+/-- § 80 Abs 20 Z 6: Zulassung ab dem Wintersemester 2022/23? -/
+def zulassungAbWs2022 (zulArt : Semesterart) (zulJahr : Nat) : Bool :=
+  decide (semesterNummer .winter 2022 ≤ semesterNummer zulArt zulJahr)
+
+/-- § 59 Abs 1 Z 2a, § 63a Abs 1, 2, 3 und 5 HG aus dem Zulassungssemester, den Beurlaubungen je abgelaufenem Semester und
+    den einzelnen Leistungen: Stichtag (`nachfristSemester`) und Zahl der Semester folgen aus denselben Eingaben. Ergibt die
+    Rechnung mit und ohne Verschiebung des Stichtags dasselbe, steht das Ergebnis fest, sonst ist es `offen`. § 63a gilt nur
+    für die ab dem Wintersemester 2022/23 zu einem Bachelorstudium Zugelassenen (§ 80 Abs 20 Z 6); für früher Zugelassene
+    ist das Ergebnis `nein`, ebenso solange keine vier zählenden Semester vorbei sind. -/
+def erloeschenStichtag (zulArt : Semesterart) (zulJahr : Nat) (beurlaubt : List Bool) (ls : List Leistung)
     (behinderung : Wertung) : Wertung :=
-  if !zulassungAbWs2022 then .nein
-  else if erloeschenMindest semester (anrechenbareEcts s j ls) behinderung
-      = erloeschenMindest semester (anrechenbareEctsVerschoben s j ls) behinderung then
-    erloeschenMindest semester (anrechenbareEcts s j ls) behinderung
-  else .offen
+  if !zulassungAbWs2022 zulArt zulJahr then .nein
+  else match nachfristSemester zulArt zulJahr beurlaubt with
+    | none => .nein
+    | some (s, j) =>
+      if erloeschenMindest 4 (anrechenbareEcts s j ls) behinderung
+          = erloeschenMindest 4 (anrechenbareEctsVerschoben s j ls) behinderung then
+        erloeschenMindest 4 (anrechenbareEcts s j ls) behinderung
+      else .offen
+
+/-- Grenzfälle: Ab dem Wintersemester 2022/23, nicht schon im Sommersemester 2022 (§ 80 Abs 20 Z 6). Die Nachfrist des
+    Wintersemesters 2026/27 endet an einem Samstag; in der verschobenen Lesart zählt noch die Leistung vom 2. November, eine
+    Anerkennung von außerhalb der Semester nicht. -/
+theorem grenze_zulassung_und_verschiebung :
+    zulassungAbWs2022 .winter 2022 = true ∧ zulassungAbWs2022 .sommer 2022 = false ∧
+    anrechenbareEctsVerschoben .winter 2026
+      [⟨5, ⟨2026, 11, 2⟩, false, false⟩, ⟨7, ⟨2026, 10, 1⟩, true, false⟩] = 5 ∧
+    erloeschenStichtag .winter 2024 [false, false, false] [] .nein = .nein := by decide +kernel
 
 /-- **Satz (§ 80 Abs 20 Z 6):** Wer vor dem Wintersemester 2022/23 zugelassen wurde, verliert die Zulassung nicht wegen der
     Mindeststudienleistung. -/
-theorem vor_ws2022_kein_erloeschen (s : Semesterart) (j n : Nat) (ls : List Leistung) (b : Wertung) :
-    erloeschenStichtag false s j n ls b = .nein := rfl
+theorem vor_ws2022_kein_erloeschen (a : Semesterart) (j : Nat) (l : List Bool) (ls : List Leistung) (b : Wertung)
+    (h : zulassungAbWs2022 a j = false) : erloeschenStichtag a j l ls b = .nein := by
+  simp [erloeschenStichtag, h]
+
+/-- Beispiele zum Ableiten des Stichtags: Zulassung im Wintersemester 2024/25, vier Semester ohne Beurlaubung: Nachfrist im
+    Wintersemester 2026/27 (31. Oktober 2026). Mit einem beurlaubten zweiten Semester verschiebt sie sich in das
+    Sommersemester 2027; bei drei abgelaufenen Semestern gibt es noch keine. -/
+theorem beispiel_nachfristSemester :
+    nachfristSemester .winter 2024 [false, false, false, false] = some (.winter, 2026) ∧
+    nachfristSemester .winter 2024 [false, true, false, false, false] = some (.sommer, 2027) ∧
+    nachfristSemester .sommer 2025 [false, false, false, false] = some (.sommer, 2027) ∧
+    nachfristSemester .winter 2024 [false, false, false] = none ∧
+    nachfristSemester .winter 2024 [false, false, false, false, false] = some (.winter, 2026) := by decide
 
 /-- **Satz (Monotonie):** Steht bei `e` ECTS fest, dass die Zulassung nicht erlischt, dann erst recht bei mehr ECTS. -/
 theorem erloeschenMindest_monoton_nein (n e e' : Nat) (b : Wertung) (h : e ≤ e')
@@ -259,12 +312,18 @@ theorem erloeschenMindest_monoton_nein (n e e' : Nat) (b : Wertung) (h : e ≤ e
       simp only [decide_eq_false_iff_not]; exact hd
     simp [erloeschenMindest, hd', ofBool, und]
 
-/-- Beispiele zum Stichtag am Samstag, 31. Oktober 2026: 6 ECTS vom Sonntag, 1. November, lassen das Erlöschen offen; 6 ECTS
-    vom 3. November nicht; eine während der Semester erbrachte, anerkannte Leistung zählt. -/
+/-- Beispiele zum Stichtag am Samstag, 31. Oktober 2026 (Zulassung im Wintersemester 2024/25): 6 ECTS vom Sonntag,
+    1. November, lassen das Erlöschen offen; 6 ECTS vom 3. November nicht; eine während der Semester erbrachte, anerkannte
+    Leistung zählt. Ein Semester mehr im Studium verschiebt den Stichtag nicht; später erbrachte ECTS zählen nicht. -/
 theorem beispiel_stichtag :
-    erloeschenStichtag true .winter 2026 4 [⟨10, ⟨2026, 6, 1⟩, false, true⟩, ⟨6, ⟨2026, 11, 1⟩, false, true⟩] .nein = .offen ∧
-    erloeschenStichtag true .winter 2026 4 [⟨10, ⟨2026, 6, 1⟩, false, true⟩, ⟨6, ⟨2026, 11, 3⟩, false, true⟩] .nein = .ja ∧
-    erloeschenStichtag true .winter 2026 4 [⟨10, ⟨2026, 6, 1⟩, false, true⟩, ⟨6, ⟨2026, 6, 1⟩, true, true⟩] .nein = .nein ∧
+    erloeschenStichtag .winter 2024 [false, false, false, false]
+      [⟨10, ⟨2026, 6, 1⟩, false, true⟩, ⟨6, ⟨2026, 11, 1⟩, false, true⟩] .nein = .offen ∧
+    erloeschenStichtag .winter 2024 [false, false, false, false]
+      [⟨10, ⟨2026, 6, 1⟩, false, true⟩, ⟨6, ⟨2026, 11, 3⟩, false, true⟩] .nein = .ja ∧
+    erloeschenStichtag .winter 2024 [false, false, false, false]
+      [⟨10, ⟨2026, 6, 1⟩, false, true⟩, ⟨6, ⟨2026, 6, 1⟩, true, true⟩] .nein = .nein ∧
+    erloeschenStichtag .winter 2024 [false, false, false, false, false]
+      [⟨10, ⟨2026, 6, 1⟩, false, true⟩, ⟨6, ⟨2027, 1, 15⟩, false, true⟩] .nein = .ja ∧
     anrechenbareEcts .winter 2026 [⟨10, ⟨2026, 6, 1⟩, false, true⟩, ⟨6, ⟨2026, 6, 1⟩, true, true⟩] = 16 := by
   decide +kernel
 
@@ -387,6 +446,10 @@ theorem beispiel_gruende :
     erlischt ⟨true, false, .offen, false, false, false, false, false, .keiner, false, false, false⟩ = .ja ∧
     mitteilungspflichtig .letzteWiederholung = some true ∧ mitteilungspflichtig .mindeststudienleistung = none := by
   decide
+
+/-- Z 7: Ohne Antrag nach § 43a Abs 4 ist das negativ beurteilte Praktikum ein Grund. -/
+theorem praktikum_ohne_antrag :
+    erlischt ⟨false, false, .nein, false, false, false, false, true, .keiner, false, false, false⟩ = .ja := by decide
 
 /-- § 59 Abs 1 Z 9 Halbsatz 2 HG: Zeitpunkt des Erlöschens bei Z 9: das Ende des Semesters des Ausscheidens, bei
     vorzeitiger Auflösung nach § 34 Abs 3 VBG 1948 der Zeitpunkt der Auflösung. -/

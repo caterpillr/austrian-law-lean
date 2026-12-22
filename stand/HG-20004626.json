@@ -111,6 +111,19 @@
       "dateien": [
         "AustrianLawLean/HG/Erloeschen.lean"
       ]
+    },
+    {
+      "kurz": "HG",
+      "gesetzesnummer": "20004626",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "NOR40282034",
+      "hash": "sha256:a1f0ce8714e8097f7b9096a45cd4092195c874495ce4dde56c8baafbc07ce80b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/HG/Erloeschen.lean"
+      ]
     }
   ]
 }

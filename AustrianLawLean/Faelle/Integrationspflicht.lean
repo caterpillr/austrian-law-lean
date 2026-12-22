@@ -27,14 +27,15 @@ Person C (geboren am 1. 6. 1996) ist als Vertriebene in Österreich aufenthaltsb
   (`person_a_gutachten`). Ein Nachweis der Prüfung beendet den Verzug (`person_a_nachweis`).
 * **Person B (Altfall, § 28 Abs 1):** Weil sein Status vor dem 1. 1. 2015 zuerkannt wurde, sind die §§ 4 bis 6 nicht anzuwenden: kein Deutschkurs
   nach § 4, kein Wertekurs nach § 5, keine Pflicht nach § 6. Bezöge er Sozialhilfe, wäre § 28 Abs 1 auf ihn nicht anzuwenden (§ 16c Abs 2), und
-  die §§ 4 bis 6 gälten auch für ihn (`person_b_altfall`).
+  die §§ 4 bis 6 gälten auch für ihn (`person_b_altfall`). Dann träfe ihn während eines Bezugs, der an die Arbeitsbereitschaft geknüpft ist, auch
+  die Pflicht zur B1-Integrationsprüfung des ÖIF (§ 16c Abs 1); diese Pflicht ist nicht modelliert.
 * **Person C (Vertriebene):** § 4 nennt sie für Deutschkurse, § 5 nicht für Werte- und Orientierungskurse, § 6 nicht für die Pflicht
   (`person_c_deutschkurs_ohne_pflicht`).
 
 ## Verwendete Normen
 
 RIS, Fassung vom 13. Dezember 2026, CC BY 4.0: Integrationsgesetz §§ 3 bis 6 (`NOR40244535`, `NOR40244536`, `NOR40244537`, `NOR40214329`), § 9 (`NOR40223172`), § 23
-(`NOR40223173`), § 28 (`NOR40214347`). Der Wortlaut steht in den Modulen `IntG.Zielgruppen`, `IntG.Vereinbarung` und `IntG.Strafen`.
+(`NOR40223173`), § 28 (`NOR40214347`), § 16c (`NOR40214351`). Der Wortlaut steht in den Modulen `IntG.Zielgruppen`, `IntG.Vereinbarung` und `IntG.Strafen`.
 
 ## Nicht modelliert
 

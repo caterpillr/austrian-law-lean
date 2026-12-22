@@ -9,7 +9,8 @@ import AustrianLawLean.SchPflG.Schulpflicht
 
 Fassung: RIS, geltende Fassung am 13. Dezember 2026, CC BY 4.0. Integrationsgesetz (IntG, BGBl. I Nr. 68/2017,
 Gesetzesnummer 20009891): § 7 (`NOR40244538`), § 9 (`NOR40223172`), § 10 (`NOR40214333`), § 11 (`NOR40244540`),
-§ 12 (`NOR40244541`), § 14 (`NOR40244542`). ABGB § 21 (`NOR40192976`). Alle Zitate im RIS gelesen.
+§ 12 (`NOR40244541`), § 14 (`NOR40244542`), § 27 (`NOR40214346`). ABGB § 21 (`NOR40192976`). Übergang: NAG § 81
+(`NOR40278009`, Fassung vom 22. Dezember 2026). Alle Zitate im RIS gelesen.
 
 Zitate:
 * **§ 7 Abs 2 IntG:** „Die Integrationsvereinbarung besteht aus zwei aufeinander aufbauenden Modulen: 1. das Modul 1 dient dem
@@ -82,6 +83,10 @@ Zitate:
 * **§ 21 Abs 2 ABGB:** „Minderjährige sind Personen, die das achtzehnte Lebensjahr noch nicht vollendet haben; haben sie das
   vierzehnte Lebensjahr noch nicht vollendet, so sind sie unmündig.“
 
+* **§ 81 Abs 36 NAG:** „Das Modul 1 der Integrationsvereinbarung gemäß § 9 IntG gilt als erfüllt, wenn Drittstaatsangehörige das Modul 1 der Integrationsvereinbarung gemäß § 14a in der Fassung vor dem Bundesgesetz BGBl. I Nr. 68/2017 vor dem Zeitpunkt des Inkrafttretens des Bundesgesetzes BGBl. I Nr. 68/2017 erfüllt haben oder von der Erfüllung ausgenommen waren.“
+* **§ 81 Abs 38 NAG:** „Eine Erfüllung des Moduls 1 der Integrationsvereinbarung gemäß Abs. 37 gilt als Erfüllung des Moduls 1 der Integrationsvereinbarung gemäß § 9 Abs. 4 IntG. Eine Nichterfüllung des Moduls 1 der Integrationsvereinbarung gemäß Abs. 37 gilt als Nichterfüllung des Moduls 1 der Integrationsvereinbarung gemäß § 9 IntG.“ (Abs 37: Wer am Stichtag des Inkrafttretens zum Modul 1 alt verpflichtet war und es noch nicht erfüllt hatte, erfüllt es 36 Monate lang noch nach den alten Bedingungen.)
+* **§ 81 Abs 43 NAG (Auszug):** „[…] sind mit erstmaliger Verlängerung der nunmehr als Niederlassungsbewilligung weitergeltenden Aufenthaltsbewilligung zur Erfüllung des Moduls 1 der Integrationsvereinbarung verpflichtet.“
+
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
@@ -129,6 +134,8 @@ des § 23 (Dauerdelikt, Verjährung) steht in `IntG.Strafen`.
   freien Tag auf den nächsten Werktag rückt, und ob ein Bescheid über mehr als zwölf Monate Verlängerung nur mit zwölf oder wie erlassen wirkt
   (`abgelaufen`, `frist_offen_dazwischen`). Ohne Bescheid oder nach Ablauf wirkt eine „Verlängerung“ nicht (`ohne_bescheid_keine_wirkung`,
   `nach_ablauf_keine_wirkung`).
+* **Alte Erfüllung gilt weiter (`modul1_alt_erfuellt`):** Wer das Modul 1 nach § 14a NAG alt erfüllt hat oder davon
+  ausgenommen war (§ 81 Abs 36 bis 38 NAG), dem rechnet das Modell das Modul 1 als erfüllt.
 * **Modul 2 beinhaltet Modul 1:** Wer eine Möglichkeit des Moduls 2 erfüllt, erfüllt auch das Modul 1
   (`modul2_beinhaltet_modul1`); das gilt auch für die Pflichtschulabschluss-Prüfung mit positivem Deutsch
   (`pflichtschulabschluss_traegt_modul2_und_modul1`).
@@ -152,6 +159,11 @@ selbst (Ra 2020/22/0027).
 
 * Der Inhalt der Prüfungen und Kurse (Verordnung nach § 11 Abs 3 und § 12 Abs 3), die Beurteilung der Kenntnisse im Einzelnen und die
   Zertifizierung der Kursträger (§ 16b).
+* § 81 Abs 43 NAG (Aufenthaltsbewilligungen, die nach Abs 42 Z 1, 2 und 4 bis 6 als Niederlassungstitel weitergelten): Die
+  Pflicht beginnt erst mit der erstmaligen Verlängerung. Das Modell kennt nur `erstTitel` und `erteilung`: Wer als
+  `erteilung` den Tag der ursprünglichen Aufenthaltsbewilligung eingibt, bekommt ein falsches Ergebnis; einzugeben ist der
+  Titel und der Tag der ersten Verlängerung.
+* § 81 Abs 37 NAG, soweit er nicht die Erfüllung betrifft (die Bedingungen der alten Fassung innerhalb der 36 Monate).
 * Ob jemand „erstmals“ einen Titel erhalten hat und welcher Titel der erstmals erteilte war (Tatsache als `erstTitel`/`erteilung`); die
   Verschiebung eines Fristendes an einem freien Tag ist nicht entschieden: `fristEnde` ist das rechnerische Ende, und zwischen diesem und dem
   verschobenen Ende (§ 33 Abs 2 AVG) ist die Antwort `offen` (`Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung`). Ob Art 5 EuFrÜb
@@ -164,7 +176,8 @@ selbst (Ra 2020/22/0027).
   (`Titel.rwrKarte`) und unterscheidet nicht, nach welchem Absatz des § 41 NAG sie erteilt wurde (Lesart).
 * Der Höchstsatz der Kostenbeteiligung (§ 14 Abs 3, Verordnung): als Parameter (Betrag in Cent, Lesart „Höchstsatz“ als Betragsgrenze).
 * Die Rechtsfolgen der Nichterfüllung außerhalb des Verwaltungsstrafrechts (Versagung eines Titels nach NAG, Rückkehrentscheidung
-  nach § 52 Abs 4 Z 5 FPG, Zusammenhang mit § 21a NAG).
+  nach § 52 Abs 4 Z 5 FPG, wenn das Modul 1 aus ausschließlich von der Person zu vertretenden Gründen nicht rechtzeitig
+  erfüllt wurde; Zusammenhang mit § 21a NAG).
 * Das Verfahren der Verlängerung (Antrag, Persönliche Lebensumstände) und die Kosten der Prüfung.
 
 Keine Rechtsauskunft. Siehe README.
@@ -395,18 +408,22 @@ structure Modul1Nachweis where
   altNachweis : Bool
   /-- Letzter Satz: Das Modul 2 ist erfüllt. -/
   modul2 : Wertung
+  /-- § 81 Abs 36 bis 38 NAG: Modul 1 der Integrationsvereinbarung nach § 14a NAG alt erfüllt (auch nach Abs 37 binnen
+      36 Monaten) oder davon ausgenommen (Abs 36). -/
+  altNagErfuellt : Bool
 
 /-- § 9 Abs 4: Ist das Modul 1 erfüllt? Z 1 (Nachweis, außer die Behörde hat nach Abs 6 das Gegenteil festgestellt), Z 3, Z 4
-    („Rot-Weiß-Rot – Karte“, nicht die „Karte plus“), Z 5 (Künstler mit Tätigkeit) oder das erfüllte Modul 2. Ein feststehendes
+    („Rot-Weiß-Rot – Karte“, nicht die „Karte plus“), Z 5 (Künstler mit Tätigkeit), das erfüllte Modul 2 oder die
+    Übergangsfälle des § 81 Abs 36 bis 38 NAG. Ein feststehendes
     „ja“ schlägt ein offenes Merkmal, ein feststehendes „nein“ aller Wege macht das Ergebnis „nein“, sonst „offen“. -/
 def modul1Erfuellt (n : Modul1Nachweis) : Wertung :=
-  oder (oder (ofBool ((n.oeifNachweis && !n.bescheidNichtErfuellt) || n.altNachweis)) n.schulabschluss)
+  oder (oder (ofBool ((n.oeifNachweis && !n.bescheidNichtErfuellt) || n.altNachweis || n.altNagErfuellt)) n.schulabschluss)
     (oder (ofBool (n.titel == .rwrKarte)) (oder (und (ofBool (n.titel == .nbKuenstler)) n.kuenstlerSparte) n.modul2))
 
 /-- Muster: Eine Person ohne irgendeinen Nachweis (Niederlassungsbewilligung, alles verneint). -/
 def nachweisKein : Modul1Nachweis :=
   { oeifNachweis := false, bescheidNichtErfuellt := false, schulabschluss := .nein, titel := .niederlassungsbewilligung,
-    kuenstlerSparte := .nein, altNachweis := false, modul2 := .nein }
+    kuenstlerSparte := .nein, altNachweis := false, modul2 := .nein, altNagErfuellt := false }
 
 /-- **Satz (kein Nachweis, kein Modul 1):** Ohne ÖIF-Nachweis, Schulabschluss, Karte, Künstlertätigkeit oder Modul 2 ist das Modul 1
     nicht erfüllt; jeder dieser Wege erfüllt es für sich (Beispiele). Auch ohne Altnachweis nach § 28 Abs 5. -/
@@ -423,12 +440,21 @@ theorem modul1_ohne_nachweis_nicht_erfuellt :
     modul1Erfuellt { nachweisKein with schulabschluss := .offen } = .offen := by
   decide
 
+/-- **Satz (Übergang, § 81 Abs 36 bis 38 NAG):** Wer das Modul 1 nach dem alten § 14a NAG erfüllt hat oder davon
+    ausgenommen war, hat das Modul 1, wie die übrigen Angaben auch lauten. -/
+theorem modul1_alt_erfuellt (n : Modul1Nachweis) (h : n.altNagErfuellt = true) : modul1Erfuellt n = .ja := by
+  unfold modul1Erfuellt
+  rw [h]
+  simp only [Bool.or_true, ofBool]
+  cases n.schulabschluss <;> cases (ofBool (n.titel == .rwrKarte)) <;>
+    cases (und (ofBool (n.titel == .nbKuenstler)) n.kuenstlerSparte) <;> cases n.modul2 <;> rfl
+
 /-- **Satz (Modul 2 beinhaltet Modul 1, § 9 Abs 4 letzter Satz):** Ist das Modul 2 erfüllt, ist es auch das Modul 1, für jede
     Belegung der übrigen Felder (auch gegen einen Bescheid nach Abs 6, der nur den Nachweis nach Z 1 betrifft). -/
 theorem modul2_beinhaltet_modul1 (n : Modul1Nachweis) (h : n.modul2 = .ja) : modul1Erfuellt n = .ja := by
   unfold modul1Erfuellt
   rw [h]
-  cases (ofBool ((n.oeifNachweis && !n.bescheidNichtErfuellt) || n.altNachweis)) <;> cases n.schulabschluss <;>
+  cases (ofBool ((n.oeifNachweis && !n.bescheidNichtErfuellt) || n.altNachweis || n.altNagErfuellt)) <;> cases n.schulabschluss <;>
     cases (ofBool (n.titel == .rwrKarte)) <;> cases (und (ofBool (n.titel == .nbKuenstler)) n.kuenstlerSparte) <;>
     rfl
 

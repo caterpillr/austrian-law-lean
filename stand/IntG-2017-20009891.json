@@ -179,6 +179,34 @@
         "AustrianLawLean/IntG/Zielgruppen.lean",
         "AustrianLawLean/Faelle/Integrationspflicht.lean"
       ]
+    },
+    {
+      "kurz": "IntG 2017",
+      "gesetzesnummer": "20009891",
+      "art": "§",
+      "nummer": "16c",
+      "dokumentnummer": "NOR40214351",
+      "hash": "sha256:7b9a758b5a86035371ba42912130ddb243948145f3aa082cf04cb5dff17c2064",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/IntG/Zielgruppen.lean",
+        "AustrianLawLean/Faelle/Integrationspflicht.lean"
+      ]
+    },
+    {
+      "kurz": "IntG 2017",
+      "gesetzesnummer": "20009891",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40214346",
+      "hash": "sha256:392b8268fb59ba713a622fb03f4151963e3364e0c6ef235a3461b1d385429b01",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/IntG/Zielgruppen.lean",
+        "AustrianLawLean/IntG/Vereinbarung.lean"
+      ]
     }
   ],
   "judikatur": [

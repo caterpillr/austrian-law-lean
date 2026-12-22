@@ -69,6 +69,32 @@
       "dateien": [
         "AustrianLawLean/TAeG/Berufsberechtigung.lean"
       ]
+    },
+    {
+      "kurz": "TÄG",
+      "gesetzesnummer": "20011642",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40271097",
+      "hash": "sha256:2295574bea3861302f2c40ebf382cfc8af370cdfb07ff9ebf481f13ff66a31e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/TAeG/Berufsberechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "TÄG",
+      "gesetzesnummer": "20011642",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40237564",
+      "hash": "sha256:9b9f88d9211437f3ac6b762e81158e97eaef0675c5634a00db776e092eee0fdf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/TAeG/Berufsberechtigung.lean"
+      ]
     }
   ],
   "judikatur": [

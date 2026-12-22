@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.LTWO.Ausschluss
+import AustrianLawLean.Landesverfassung.Wahlrecht
 
 /-!
 # Tiroler Landtagswahlordnung 2017: Wahlrecht (§ 2) und Wählbarkeit (§ 3)
@@ -8,12 +9,13 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht in der geltenden Fassung am 21. Dezember 2026 (Gesamtfassung), CC BY 4.0. Tiroler
 Landtagswahlordnung 2017 – TLWO 2017, LGBl. Nr. 74/2017 (Gesetzesnummer `20000686`). Dokumentnummern (NOR): § 2 `LTI40039983`,
-§ 3 `LTI40039984`, § 4 `LTI40055492`. § 2 Abs 2 steht in `LTI40039983`, § 4 Abs 1 in `LTI40055492`.
+§ 3 `LTI40039984`, § 4 `LTI40055492`, § 17 `LTI40055499`; Tiroler Landesordnung 1989 Art 17 `LTI40034467`. § 2 Abs 2 steht in `LTI40039983`, § 4 Abs 1 in `LTI40055492`.
 
 Zitate (wörtlich):
 * **§ 2 Abs 1 lit a und b:** „a) österreichische Staatsbürger, die in Tirol ihren Hauptwohnsitz haben, spätestens am Tag der Wahl das 16. Lebensjahr vollendet haben und vom Wahlrecht nicht ausgeschlossen sind, und b) österreichische Staatsbürger, die vor der Verlegung ihres Hauptwohnsitzes in das Ausland diesen in Tirol hatten, spätestens am Tag der Wahl das 16. Lebensjahr vollendet haben und vom Wahlrecht nicht ausgeschlossen sind, für die Dauer ihres Aufenthaltes im Ausland, längstens aber für zehn Jahre.“
 * **§ 2 Abs 2:** „Das Vorliegen der Voraussetzungen nach Abs. 1 ist, abgesehen vom Wahlalter, nach dem Stichtag zu beurteilen.“
 * **§ 3:** „Zum Landtag wählbar sind österreichische Staatsbürger, die in Tirol ihren Hauptwohnsitz haben, spätestens am Tag der Wahl das 18. Lebensjahr vollendet haben und von der Wählbarkeit nicht ausgeschlossen sind. Das Vorliegen dieser Voraussetzungen ist, abgesehen vom Wahlalter, nach dem Stichtag zu beurteilen.“
+* **Art 17 Abs 3 Tiroler Landesordnung 1989:** „Zum Landtag wählbar ist jeder nach Abs. 2 lit. a zum Landtag Wahlberechtigte, der spätestens am Tag der Wahl das 18. Lebensjahr vollendet hat.“ (Lit a: Landesbürger, nicht vom Wahlrecht ausgeschlossen.)
 * **§ 4 Abs 3 und 4:** Ausschluss von der Wählbarkeit, Wortlaut siehe `AustrianLawLean.LTWO.Ausschluss`. Frist: „Der Ausschluss nach Abs. 3 endet nach sechs Monaten.“
 
 ## Rechtsprechung
@@ -26,6 +28,8 @@ auslegt. Die Modelle dieser Datei sind der Gesetzeswortlaut.
 * **Auslandsfall (`tirol_auslaender_wahlberechtigt`):** Ein Auslandstiroler ist für die Dauer des Aufenthaltes im Ausland,
   längstens aber zehn Jahre, wahlberechtigt, aber nicht wählbar (§ 3 verlangt den Hauptwohnsitz in Tirol; Beispiel, der
   Allsatz ist `tir_ohne_wohnsitz_nicht_waehlbar`).
+* **Wählbar heißt wahlberechtigt (`tir_waehlbar_ja_wahlberechtigt`):** Nach Art 17 Abs 3 Landesordnung sind nur
+  Wahlberechtigte wählbar; wer vom Wahlrecht ausgeschlossen ist, ist es nicht (§ 3 TLWO nennt das nicht selbst).
 * **Die Grenze der zehn Jahre (`tir_auslandszeit_grenze`):** 120 Monate zulässig, ein Tag mehr nicht.
 * **Wahlalter am Wahltag (`tir_wahlalter_am_wahltag`, `tir_wahlalter_gegenlesart`):** Vollendung mit Beginn des Geburtstags
   (Lesart).
@@ -45,7 +49,7 @@ letzter Satz), die Vorhaft-Regel (Tatsache als Eingabe).
 
 -/
 
--- Modultabelle: §§ 2 bis 4 Tiroler Landtagswahlordnung 2017: Wahlrecht und Wählbarkeit | `tir_ohne_wohnsitz_nicht_waehlbar`
+-- Modultabelle: §§ 2 bis 4 Tiroler Landtagswahlordnung 2017, Art 17 Landesordnung: Wahlrecht und Wählbarkeit | `tir_ohne_wohnsitz_nicht_waehlbar`, `tir_waehlbar_ja_wahlberechtigt`
 
 namespace AustrianLawLean.TirLTWO
 
@@ -83,9 +87,11 @@ def wahlberechtigt (p : Person) (wahltag : Datum) : Bool :=
   p.staatsbuergerschaft && Datum.vollendetAmAnfang p.geburt wahltag 16 && !p.wahlrechtAusgeschlossen &&
     (p.hauptwohnsitzTirol || auslandWahlberechtigt p)
 
-/-- § 3 (Wählbarkeit): Staatsbürgerschaft, Hauptwohnsitz in Tirol, 18 am Tag der Wahl, und kein Ausschluss nach § 4 Abs 3. -/
+/-- § 3 (Wählbarkeit) mit Art 17 Abs 3 Landesordnung: Staatsbürgerschaft, Hauptwohnsitz in Tirol, kein Ausschluss vom
+Wahlrecht, 18 am Tag der Wahl, und kein Ausschluss nach § 4 Abs 3. -/
 def waehlbar (p : Person) (wahltag : Datum) : Wertung :=
-  if p.staatsbuergerschaft && p.hauptwohnsitzTirol && Datum.vollendetAmAnfang p.geburt wahltag 18 then
+  if p.staatsbuergerschaft && p.hauptwohnsitzTirol && Datum.vollendetAmAnfang p.geburt wahltag 18 &&
+      !p.wahlrechtAusgeschlossen then
     nicht (wahlbarkeitsAusschluss p.urteile)
   else .nein
 
@@ -143,6 +149,35 @@ theorem tir_ohne_wohnsitz_kein_wahlrecht (p : Person) (wahltag : Datum)
 theorem tir_ohne_wohnsitz_nicht_waehlbar (p : Person) (wahltag : Datum) (h1 : p.hauptwohnsitzTirol = false) :
     waehlbar p wahltag = .nein := by
   simp [waehlbar, h1]
+
+/-- **Satz (wählbar heißt wahlberechtigt):** Wer nach dem Modell wählbar ist, ist auch wahlberechtigt. -/
+theorem tir_waehlbar_ja_wahlberechtigt (p : Person) (wahltag : Datum) (h : waehlbar p wahltag = .ja) :
+    wahlberechtigt p wahltag = true := by
+  unfold waehlbar at h
+  split at h
+  · rename_i hc
+    simp only [Bool.and_eq_true] at hc
+    obtain ⟨⟨⟨hs, hw⟩, h18⟩, ha⟩ := hc
+    have h16 := Landesverfassung.Wahlrecht.vollendet_monoton p.geburt wahltag 16 18 (by omega) h18
+    simp [wahlberechtigt, hs, hw, h16, ha]
+  · simp at h
+
+/-- **Satz (Altersgrenze der Landesordnung):** Wer wählbar ist, erfüllt das passive Wahlalter des Art 17 Abs 3
+(`Landesverfassung.Wahlrecht`; dort ist nur das Alter geprüft). -/
+theorem tir_waehlbar_ja_alter_verfassung (p : Person) (wahltag : Datum) (h : waehlbar p wahltag = .ja) :
+    Landesverfassung.Wahlrecht.passivesWahlrecht .tirol p.geburt wahltag = .ja := by
+  unfold waehlbar at h
+  split at h
+  · rename_i hc
+    simp only [Bool.and_eq_true] at hc
+    simp [Landesverfassung.Wahlrecht.passivesWahlrecht, Landesverfassung.Wahlrecht.passivesWahlalter,
+      Landesverfassung.Wahlrecht.urteil, Landesverfassung.Tabelle.zelle, hc.1.2]
+  · simp at h
+
+/-- Vom Wahlrecht ausgeschlossen: weder wahlberechtigt noch wählbar. -/
+theorem tir_ausgeschlossen_nicht_waehlbar :
+    wahlberechtigt { mustPerson with wahlrechtAusgeschlossen := true } ⟨2026, 3, 15⟩ = false ∧
+      waehlbar { mustPerson with wahlrechtAusgeschlossen := true } ⟨2026, 3, 15⟩ = .nein := by decide
 
 /-- Person mit einem Urteil, dessen Ausschluss noch läuft. -/
 def verurteiltPerson (u : Verurteilung) : Person :=

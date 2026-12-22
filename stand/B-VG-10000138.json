@@ -47,7 +47,8 @@
       "dateien": [
         "AustrianLawLean/Faelle/Lehrling.lean",
         "AustrianLawLean/Landesverfassung/Wahlrecht.lean",
-        "AustrianLawLean/NRWO/Wahlrecht.lean"
+        "AustrianLawLean/NRWO/Wahlrecht.lean",
+        "AustrianLawLean/KtnLWO/Wahlrecht.lean"
       ]
     },
     {
@@ -486,7 +487,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/Landesverfassung/Wahlrecht.lean"
+        "AustrianLawLean/Landesverfassung/Wahlrecht.lean",
+        "AustrianLawLean/KtnLWO/Wahlrecht.lean"
       ],
       "notiz": "Abs 2: Landtagswahlordnungen dürfen Wahlrecht und Wählbarkeit nicht enger ziehen als die Bundesverfassung"
     },

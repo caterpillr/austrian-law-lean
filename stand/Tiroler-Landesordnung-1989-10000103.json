@@ -60,7 +60,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/Landesverfassung/Wahlrecht.lean"
+        "AustrianLawLean/Landesverfassung/Wahlrecht.lean",
+        "AustrianLawLean/TirLTWO/Wahlrecht.lean"
       ],
       "land": "Tirol",
       "notiz": "Wahlalter und Wahlperiode (geltend seit 21. 12. 2012)"

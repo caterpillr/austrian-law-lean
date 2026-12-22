@@ -75,6 +75,21 @@
       "dateien": [
         "AustrianLawLean/LTWO/Mandate.lean"
       ]
+    },
+    {
+      "kurz": "TLWO 2017",
+      "gesetzesnummer": "20000686",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LTI40055499",
+      "hash": "sha256:fc33fcf86cb0a3f16629eb50ee39c02ea8842d626adfb366f344df50db89d9eb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/TirLTWO/Wahlrecht.lean",
+        "AustrianLawLean/Fragen/Landtagswahl.lean"
+      ]
     }
   ]
 }

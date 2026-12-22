@@ -8,7 +8,7 @@ import AustrianLawLean.Grundlagen.Fristende
 
 Fassung: RIS, Tierärztegesetz (TÄG, Gesetzesnummer 20011642, BGBl. I Nr. 171/2021, zuletzt geändert durch
 BGBl. I Nr. 50/2025), geltende Fassung am 16. Dezember 2026, CC BY 4.0. Dokumentnummern: § 5 (`NOR40256772`),
-§ 6 (`NOR40243913`), § 9 (`NOR40243915`), § 10 (`NOR40237531`), § 11 (`NOR40237532`).
+§ 6 (`NOR40243913`), § 9 (`NOR40243915`), § 10 (`NOR40237531`), § 11 (`NOR40237532`), § 42 (`NOR40271097`), § 43 (`NOR40237564`).
 
 Zitate (wörtlich, Auszug):
 * **§ 5 Abs 1 TÄG:** „Der tierärztliche Beruf darf in Österreich nur ausgeübt werden, wenn 1. ein Berufssitz oder Dienstort im
@@ -36,6 +36,8 @@ Zitate (wörtlich, Auszug):
 * **§ 10 Abs 2 TÄG** (Satz 1): „Ist bei einer in die Tierärzteliste eingetragenen Person eines der allgemeinen oder besonderen
   Erfordernisse für die Berufsausübung (§ 6) nicht mehr gegeben, so ist die Befugnis zur Ausübung des tierärztlichen Berufes von der
   Kammer nach Anhören des Betroffenen durch Bescheid für erloschen zu erklären.“
+* **§ 43 Abs 1 TÄG:** „Personen, die nach den bis zum Inkrafttreten dieses Bundesgesetzes geltenden Vorschriften zur Ausübung der Veterinärmedizin berechtigt waren, behalten diese Berechtigung im bisherigen Umfang bei. Die Eintragung in die Tierärzteliste ist von Amts wegen vorzunehmen.“ (Inkrafttreten: 1. Juni 2021, § 42 Abs 1.)
+* **§ 6 Abs 4 Satz 1 TÄG:** „In den Bescheinigungen gemäß Abs. 2 Z 2 darf keine Verurteilung enthalten sein, die eine verlässliche Berufsausübung nicht erwarten lässt.“
 * **§ 11 Abs 1 TÄG:** „Die Befugnis zur Ausübung des tierärztlichen Berufes ruht auf Grund: 1. eines dauernden oder zeitweiligen
   Verzichtes der Tierärztin oder des Tierarztes oder 2. eines rechtskräftigen Erkenntnisses der Disziplinarkommission […].“
 
@@ -50,11 +52,14 @@ Bestimmungen ist im RIS nicht gefunden; die Modelle folgen dem Wortlaut.
 
 * **Ohne Eintragung keine Befugnis (`ohne_eintragung_nicht_befugt`):** Wer alle Erfordernisse erfüllt, aber noch nicht in der
   Tierärzteliste steht, darf nach § 5 Abs 1 Z 2 den Beruf nicht ausüben, gleich welche Wertung die Sprachkenntnis hat.
+  Ausgenommen davon sind die Personen des § 43 Abs 1 (vor dem 1. Juni 2021 berechtigt): Sie behalten ihre Berechtigung
+  im bisherigen Umfang; das Modell bildet sie nicht ab.
 * **Ein weggefallenes Erfordernis beendet die Befugnis nicht von selbst (`wegfall_erst_mit_bescheid`):** Wer eingetragen ist,
   verliert die Befugnis erst mit dem rechtskräftigen Bescheid (§ 10 Abs 1 Z 1 und Abs 2). Bis dahin sagt das Modell
   ‚befugt, Erlöschen ist zu erklären‘.
-* **Die Sprachkenntnis ist eine Wertung (`eintragung_offen_nur_bei_offener_wertung`):** „Ausreichende Kenntnis der deutschen
-  Sprache“ (§ 6 Abs 1 Z 3) entscheidet das Modell nicht. Für die Eintragung (§ 5 Abs 2) bleibt das Ergebnis dann offen.
+* **Zwei Wertungen (`eintragung_offen_nur_bei_offener_wertung`):** „Ausreichende Kenntnis der deutschen Sprache“
+  (§ 6 Abs 1 Z 3) und ob eine eingetragene Verurteilung eine verlässliche Berufsausübung „nicht erwarten lässt“ (§ 6 Abs 4)
+  entscheidet das Modell nicht. Für die Eintragung (§ 5 Abs 2) bleibt das Ergebnis dann offen.
 * **Offen ist monoton (`ergebnis_monoton`):** Wird die Wertung verfeinert, verfeinert sich das Ergebnis.
   `ergebnis_verschieden_ja_nein`: Bei erfüllten Tatsachen unterscheiden sich `ja` und `nein`.
 * **Fristen (§ 9 Abs 4 und 6):** Drei Wochen für die Eintragung, vier Monate für den partiellen Zugang, zwei Wochen für die
@@ -62,7 +67,7 @@ Bestimmungen ist im RIS nicht gefunden; die Modelle folgen dem Wortlaut.
   (`partiell_grenze`).
 
 **Annahmen (Lesarten):** (1) Die Tatsachen werden als feststehend eingegeben; das Modell prüft sie nicht. (2) Die Sprachkenntnis
-ist eine Wertung. (3) Der Tag des Eingangs wird nicht mitgezählt, weil § 9 Abs 4 den Fristbeginn nicht nennt; die Wochen zählen als
+und die Unbedenklichkeit von Verurteilungen sind Wertungen. (3) Der Tag des Eingangs wird nicht mitgezählt, weil § 9 Abs 4 den Fristbeginn nicht nennt; die Wochen zählen als
 21 beziehungsweise 14 Tage, die Monate wie `Datum.plusMonate`. (4) Ob die Verschiebung eines Fristendes nach § 33 Abs 2 AVG hier
 gilt, sagen die Bestimmungen nicht; beide Enden werden gerechnet. (5) Aus § 10 Abs 1 Z 1 und Abs 2 schließt das Modell, dass die
 Befugnis bis zum rechtskräftigen Bescheid fortbesteht.
@@ -74,6 +79,7 @@ Befugnis bis zum rechtskräftigen Bescheid fortbesteht.
   § 6 Abs 3a im Einzelnen.
 * Die grenzüberschreitende Dienstleistung nach § 7 (samt Bestätigung nach § 9 Abs 5) und die Voraussetzungen der Ausnahmen des § 5 Abs 3 im Einzelnen. Für eine
   Dienstleistung und eine Ausnahme nach § 5 Abs 3 sagt das Modell „nicht modelliert“.
+* Die Übergangsberechtigung des § 43 Abs 1 (Umfang der bisherigen Berechtigung, Eintragung von Amts wegen).
 * Die Inhalte der Strafregisterbescheinigung (§ 6 Abs 2 Z 2), die Drei-Monats-Regel für die Bescheinigungen (§ 6 Abs 4) und die
   Verordnung über den Sprachnachweis (§ 6 Abs 5).
 
@@ -103,8 +109,11 @@ structure Bewerber where
   aufenthaltMitErwerb : Bool
   /-- § 6 Abs 2 Z 1: Diplomstudium Veterinärmedizin (Universität Wien) oder gleichwertiger Nachweis. -/
   studium : Bool
-  /-- § 6 Abs 2 Z 2: Nachweis der Vertrauenswürdigkeit. -/
+  /-- § 6 Abs 2 Z 2: Die Bescheinigungen (Strafregister, Herkunftsstaat) sind vorgelegt. -/
   nachweisVertrauenswuerdigkeit : Bool
+  /-- § 6 Abs 4 Satz 1: In den Bescheinigungen ist keine Verurteilung, die eine verlässliche Berufsausübung nicht erwarten
+      lässt (Wertung; `ja` auch ohne jede Verurteilung). -/
+  verurteilungUnschaedlich : Wertung.Wertung
   /-- § 5 Abs 1 Z 2: Eintragung in die Tierärzteliste ist erfolgt. -/
   eingetragen : Bool
   /-- § 9 Abs 5: Der Tierärzteausweis ist erhalten. -/
@@ -122,7 +131,7 @@ inductive Ergebnis where
   /-- Befugt, aber ein Erfordernis des § 6 ist nicht (mehr) gegeben: Die Kammer hat die Befugnis für erloschen zu erklären
       (§ 10 Abs 2); bis zum rechtskräftigen Bescheid besteht sie (Lesart, § 10 Abs 1 Z 1). -/
   | befugtErloeschenZuErklaeren
-  /-- Befugt; ob ein Erfordernis fehlt (Sprachkenntnis), ist offen. -/
+  /-- Befugt; ob ein Erfordernis fehlt (Sprachkenntnis, Verurteilung), ist offen. -/
   | befugtErfordernisOffen
   /-- Nicht befugt (im Augenblick). -/
   | nichtBefugt
@@ -138,9 +147,9 @@ def tatsachenErfuellt (b : Bewerber) : Bool :=
   b.handlungsfaehig && b.aufenthaltMitErwerb && b.studium && b.nachweisVertrauenswuerdigkeit
 
 /-- § 5 Abs 2, § 6: Liegen die Erfordernisse für die Eintragung vor? Fehlt eine Tatsache, `nein`; sonst entscheidet die
-    Sprachkenntnis `w` (§ 6 Abs 1 Z 3). Gilt nicht für die Dienstleistung nach § 7 (§ 5 Abs 2 verweist dort auf § 7). -/
+    Sprachkenntnis `w` (§ 6 Abs 1 Z 3) und die Wertung zu Verurteilungen (§ 6 Abs 4). Gilt nicht für die Dienstleistung nach § 7 (§ 5 Abs 2 verweist dort auf § 7). -/
 def eintragungErfordernisse (b : Bewerber) (w : Grundlagen.Wertung.Wertung) : Grundlagen.Wertung.Wertung :=
-  if tatsachenErfuellt b then w else .nein
+  if tatsachenErfuellt b then Grundlagen.Wertung.Wertung.und w b.verurteilungUnschaedlich else .nein
 
 /-- § 5 Abs 1, § 9 Abs 5, §§ 10 und 11: Befugnis zur Ausübung. Erlöschen und Ruhen gehen vor. Die grenzüberschreitende
     Dienstleistung nach § 7 wird vor Eintragung und Ausweis abgezweigt (§ 9 Abs 2 nimmt § 7 Abs 1 vom Ausweis aus) und ist
@@ -174,11 +183,18 @@ theorem wegfall_erst_mit_bescheid (b : Bewerber) (h1 : b.eingetragen = true) (h2
     (w : Grundlagen.Wertung.Wertung) : befugtW (ergebnis b w) = .ja := by
   cases hc : eintragungErfordernisse b w <;> simp [ergebnis, befugtW, hc, h1, h2, h3, h4, h5, h6]
 
-/-- Befund (§ 6 Abs 1 Z 3): Die Eintragungsfrage ist nur bei offener Sprachkenntnis offen. -/
+/-- Befund (§ 6 Abs 1 Z 3 und Abs 4): Die Eintragungsfrage ist nur offen, wenn die Tatsachen erfüllt sind und eine der
+    beiden Wertungen offen ist. -/
 theorem eintragung_offen_nur_bei_offener_wertung (b : Bewerber) (w : Grundlagen.Wertung.Wertung)
-    (h : eintragungErfordernisse b w = .offen) : tatsachenErfuellt b = true ∧ w = .offen := by
+    (h : eintragungErfordernisse b w = .offen) :
+    tatsachenErfuellt b = true ∧ (w = .offen ∨ b.verurteilungUnschaedlich = .offen) := by
   unfold eintragungErfordernisse at h
-  cases hc : tatsachenErfuellt b <;> simp_all
+  cases hc : tatsachenErfuellt b
+  · simp [hc] at h
+  · simp only [hc, ite_true] at h
+    refine ⟨rfl, ?_⟩
+    revert h
+    cases w <;> cases b.verurteilungUnschaedlich <;> simp [Grundlagen.Wertung.Wertung.und]
 
 /-- Befund (Monotonie): Verfeinert sich die Sprachkenntnis, verfeinert sich das Ergebnis. -/
 theorem ergebnis_monoton (b : Bewerber) : Monoton (fun w => ergebnis b w) := by
@@ -195,16 +211,23 @@ theorem ergebnis_monoton (b : Bewerber) : Monoton (fun w => ergebnis b w) := by
     · exact Or.inr (by simp only [ergebnis, ite_eq_right h0, ite_eq_right h1, ite_eq_right h2, ite_eq_left h3])
     cases h4 : tatsachenErfuellt b
     · exact Or.inr (by simp [ergebnis, eintragungErfordernisse, h4])
-    · exact Or.inl (show ergebnis b .offen = .befugtErfordernisOffen by
-        simp only [ergebnis, ite_eq_right h0, ite_eq_right h1, ite_eq_right h2, ite_eq_right h3, eintragungErfordernisse, h4, ite_true])
+    · cases hu : b.verurteilungUnschaedlich
+      · exact Or.inl (show ergebnis b .offen = .befugtErfordernisOffen by
+          simp [ergebnis, h0, h1, h2, h3, eintragungErfordernisse, h4, hu, Grundlagen.Wertung.Wertung.und])
+      · exact Or.inr (by
+          have : ∀ x : Grundlagen.Wertung.Wertung, Grundlagen.Wertung.Wertung.und x .nein = .nein := fun x => by cases x <;> rfl
+          simp [ergebnis, eintragungErfordernisse, h4, hu, this])
+      · exact Or.inl (show ergebnis b .offen = .befugtErfordernisOffen by
+          simp [ergebnis, h0, h1, h2, h3, eintragungErfordernisse, h4, hu, Grundlagen.Wertung.Wertung.und])
   · subst hv
     exact Or.inr rfl
 
-/-- Satz: Bei erfüllten Tatsachen und ohne Hindernis führen `ja` und `nein` zu verschiedenen Ausgängen. -/
-theorem ergebnis_verschieden_ja_nein (b : Bewerber) (h : tatsachenErfuellt b = true) (e : b.eingetragen = true)
+/-- Satz: Bei erfüllten Tatsachen, unbedenklichen Bescheinigungen und ohne Hindernis führen `ja` und `nein` zu
+    verschiedenen Ausgängen. -/
+theorem ergebnis_verschieden_ja_nein (b : Bewerber) (h : tatsachenErfuellt b = true) (u : b.verurteilungUnschaedlich = .ja) (e : b.eingetragen = true)
     (a : b.ausweisErhalten = true) (x : b.erloschen = false) (r : b.ruht = false) (s : b.berufssitzInland = true) (ha : b.ausnahmeAbs3 = false) :
     ergebnis b .ja ≠ ergebnis b .nein := by
-  simp [ergebnis, eintragungErfordernisse, h, e, a, x, r, s, ha]
+  simp [ergebnis, eintragungErfordernisse, h, u, e, a, x, r, s, ha, Grundlagen.Wertung.Wertung.und]
 
 /-! ## Fristen (§ 9 Abs 4 und Abs 6) -/
 
@@ -252,7 +275,7 @@ theorem niederlassung_grenze :
 /-- Eine Tierärztin mit allen Tatsachen, eingetragen, mit Ausweis. -/
 def tierarztin : Bewerber :=
   { berufssitzInland := true, dienstleistung := false, ausnahmeAbs3 := false, handlungsfaehig := true, aufenthaltMitErwerb := true,
-    studium := true, nachweisVertrauenswuerdigkeit := true, eingetragen := true, ausweisErhalten := true,
+    studium := true, nachweisVertrauenswuerdigkeit := true, verurteilungUnschaedlich := .ja, eingetragen := true, ausweisErhalten := true,
     erloschen := false, ruht := false }
 
 /-- Alle Ausgänge von `ergebnis`. -/
@@ -276,6 +299,13 @@ example :
 /-- Eintragung: ohne Studium `nein`, sonst entscheidet die Sprachkenntnis. -/
 example : eintragungErfordernisse { tierarztin with studium := false } .ja = .nein ∧
     eintragungErfordernisse tierarztin .offen = .offen ∧ eintragungErfordernisse tierarztin .ja = .ja := by
+  decide
+
+/-- Verurteilung (§ 6 Abs 4): offen lässt offen, eine schädliche führt zum Erlöschensfall, wie die Sprachkenntnis auch
+    ausfällt. -/
+example : ergebnis { tierarztin with verurteilungUnschaedlich := .offen } .ja = .befugtErfordernisOffen ∧
+    ergebnis { tierarztin with verurteilungUnschaedlich := .nein } .offen = .befugtErloeschenZuErklaeren ∧
+    eintragungErfordernisse { tierarztin with verurteilungUnschaedlich := .nein, eingetragen := false } .ja = .nein := by
   decide
 
 /-- W-Sicht. -/

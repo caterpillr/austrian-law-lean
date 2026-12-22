@@ -39,11 +39,11 @@ mit Vorsatz begangen, von Amts wegen zu verfolgen, rechtskräftig. Diese Merkmal
 Modell prüft sie nicht. Eine fahrlässige Tat, eine Privatanklage oder ein ausländisches Urteil darf nicht als
 Eingabe kommen. (2) Jede Verurteilung wird für sich an den Grenzen gemessen; mehrere Freiheitsstrafen werden nicht
 zusammengezählt. Der Wortlaut nennt „einer oder mehrerer“ Handlungen, die zu einer Freiheitsstrafe führen; die Lesart
-ist hier gewählt (`zwei_urteile_nicht_zusammen` zeigt den Unterschied). (3) Die Dauer wird so eingegeben, wie das Urteil
+ist hier gewählt (`zwei_urteile_je_fuer_sich` zeigt den Unterschied). (3) Die Dauer wird so eingegeben, wie das Urteil
 sie ausspricht: volle Monate und zusätzliche Tage (`Dauer`, höchstens 30 Tage). (4) Ob der Ausschluss für ein Urteil im
-maßgeblichen Zeitpunkt besteht, ist je Urteil eine Tatsache (Paar mit dem Wahrheitswert). Tirol nennt den Stichtag (§ 3
-Satz 2); Salzburg und Kärnten nennen beim Ausschluss keinen Zeitpunkt, dort vergleicht das Modell Stichtag und Wahltag
-(`lesarten`). (5) Eine bedingte Nachsicht ist nicht widerrufen; nach einem Widerruf tritt der Ausschluss nach Tirol § 4
+maßgeblichen Zeitpunkt besteht, ist je Urteil eine Tatsache (Paar mit dem Wahrheitswert). Tirol (§ 3 Satz 2) und Kärnten
+(§ 1 Abs 2) nennen den Stichtag; Salzburg nennt beim Ausschluss keinen Zeitpunkt, dort vergleicht das Modell Stichtag und
+Wahltag (`lesarten`). (5) Eine bedingte Nachsicht ist nicht widerrufen; nach einem Widerruf tritt der Ausschluss nach Tirol § 4
 Abs 4 und Kärnten § 39 Abs 2 ein, das bildet das Modell nicht ab.
 
 ## Nicht modelliert
@@ -146,7 +146,7 @@ theorem teilbedingt_offen_gdw (v : Verurteilung) :
     simp [schliesstAus, ofBool, h6, h12]
 
 /-- Zwei unbedingte Strafen zu je vier Monaten werden nicht zusammengezählt (Lesart, Annahme 2). -/
-theorem zwei_urteile_nicht_zusammen :
+theorem zwei_urteile_je_fuer_sich :
     wahlbarkeitsAusschluss [(strafe .unbedingt 4, true), (strafe .unbedingt 4, true)] = .nein ∧
       schliesstAus (strafe .unbedingt 8) = .ja := by decide
 
@@ -174,5 +174,10 @@ theorem beispiel_mehrere_urteile :
     wahlbarkeitsAusschluss [(strafe .unbedingt 7, false), (strafe .unbedingt 2, true)] = .nein ∧
       wahlbarkeitsAusschluss [(strafe .teilbedingt 8, true), (strafe .unbedingt 7, true)] = .ja ∧
       wahlbarkeitsAusschluss [(strafe .teilbedingt 8, true), (strafe .unbedingt 2, true)] = .offen := by decide
+
+/-- Zwei Lesarten: Nur ein übereinstimmendes Ergebnis steht fest. -/
+theorem lesarten_einig_oder_offen :
+    lesarten .ja .ja = .ja ∧ lesarten .nein .nein = .nein ∧ lesarten .ja .nein = .offen ∧ lesarten .nein .ja = .offen := by
+  decide
 
 end AustrianLawLean.LTWO

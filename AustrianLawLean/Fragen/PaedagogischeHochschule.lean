@@ -47,7 +47,7 @@ open HG.Erloeschen in
     Punkten nein, auch wenn offen ist, ob eine Behinderung vorliegt. Mit 15 Punkten und offener Behinderungsfrage ist
     das Ergebnis „offen“. Wer früher zugelassen wurde, verliert die Zulassung aus diesem Grund nicht. -/
 theorem frage_mindeststudienleistung :
-    erloeschenStichtag false .winter 2026 4 [] .nein = .nein ∧
+    erloeschenStichtag .winter 2021 [false, false, false, false] [] .nein = .nein ∧
     erloeschenMindest 4 15 .nein = .ja ∧ erloeschenMindest 4 16 .nein = .nein ∧
     erloeschenMindest 4 16 .offen = .nein ∧ erloeschenMindest 4 15 .offen = .offen := by decide
 

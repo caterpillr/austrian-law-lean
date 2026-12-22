@@ -14,7 +14,7 @@ namespace AustrianLawLean.Fragen.FreieBerufeZugang
 
 open AustrianLawLean.TAeG.Berufsberechtigung in
 /-- **Frage:** Ich habe mein Veterinärmedizin-Studium in Wien abgeschlossen, alle Nachweise liegen vor, aber die Kammer hat
-    mich noch nicht in die Tierärzteliste eingetragen. Darf ich schon Tiere behandeln? **Antwort:** Nein. Ohne Eintragung
+    mich noch nicht in die Tierärzteliste eingetragen; ich war vor dem 1. Juni 2021 nicht berechtigt. Darf ich schon Tiere behandeln? **Antwort:** Nein. Ohne Eintragung
     besteht keine Befugnis (§ 5 Abs 1 Z 2 TÄG), auch dann nicht, wenn die Sprachkenntnis als Wertung nicht entschieden ist. Auch vor Erhalt des Tierärzteausweises darf der Beruf
     nicht aufgenommen werden (§ 9 Abs 5 TÄG). Ausnahmen für Universitätspersonal und Austauschprogramme (§ 5 Abs 3) sind nicht
     modelliert. -/
@@ -49,7 +49,7 @@ open AustrianLawLean.ZTG.Befugnis in
     wird verhältnismäßig angerechnet: Vier Jahre zu 50 Prozent sind nur zwei Jahre, also nicht genug. Mit 72 Monaten zu
     50 Prozent (sechs Jahre) ist die Praxis erfüllt; die übrigen Voraussetzungen des § 6 kommen dazu. -/
 theorem frage_teilzeit_sechs_jahre :
-    praxisErfuellt [⟨72, 50, false, true⟩] = .ja ∧ praxisErfuellt [⟨48, 50, false, true⟩] = .nein := by
+    praxisErfuellt [⟨72, 50, false, true, false⟩] = .ja ∧ praxisErfuellt [⟨48, 50, false, true, false⟩] = .nein := by
   decide
 
 open AustrianLawLean.ZTG.Befugnis in
@@ -57,8 +57,8 @@ open AustrianLawLean.ZTG.Befugnis in
     im Studium ganz? **Antwort:** Nein. Praxis im Masterstudium zählt höchstens zwölf Monate (§ 6 Abs 4 ZTG). Dass Praxis aus einem früheren Studienabschnitt gar nicht zählt, ist eine Lesart (Schluss aus Abs 1 und Abs 4). Mit
     24 Monaten nach dem Studium (und zwölf angerechneten Monaten aus dem Studium) reicht es, mit 23 nicht. -/
 theorem frage_studium_zwoelf_monate :
-    praxisErfuellt [⟨24, 100, true, true⟩, ⟨23, 100, false, true⟩] = .nein ∧
-    praxisErfuellt [⟨24, 100, true, true⟩, ⟨24, 100, false, true⟩] = .ja := by
+    praxisErfuellt [⟨24, 100, true, true, false⟩, ⟨23, 100, false, true, false⟩] = .nein ∧
+    praxisErfuellt [⟨24, 100, true, true, false⟩, ⟨24, 100, false, true, false⟩] = .ja := by
   decide
 
 end AustrianLawLean.Fragen.FreieBerufeZugang

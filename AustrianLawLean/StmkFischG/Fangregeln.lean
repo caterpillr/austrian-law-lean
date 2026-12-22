@@ -310,4 +310,8 @@ theorem verfall_auszusprechen (a b c : Bool) :
     Fangmittel), dessen Fang verfällt; wer alles einhält, nicht. -/
 example : verfallAuszusprechen false false true = true ∧ verfallAuszusprechen false false false = false := by decide
 
+/-- Beginn und Ende am selben Tag: Der Zeitraum enthält nur diesen Tag (beide Tage eingeschlossen). -/
+theorem eintaegige_schonzeit :
+    Schonzeit.enthaelt ⟨⟨3, 1⟩, ⟨3, 1⟩⟩ ⟨3, 1⟩ = true ∧ Schonzeit.enthaelt ⟨⟨3, 1⟩, ⟨3, 1⟩⟩ ⟨3, 2⟩ = false := by decide
+
 end AustrianLawLean.StmkFischG.Fangregeln

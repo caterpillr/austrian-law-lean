@@ -41,13 +41,17 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt: `ris.py judikatur "Ziviltechnikergesetz" --gericht Vwgh --text` (0 Treffer). Eine Rechtsprechung zu § 6 ist hier nicht zitiert; die Modelle folgen dem Wortlaut.
+Abgefragt: `ris.py judikatur "Ziviltechnikergesetz" --gericht Vwgh --text` (0 Treffer) und `"ZTG §6"` (drei Rechtssätze,
+alle zum Zolltarifgesetz, nicht zum Ziviltechnikergesetz: 1158/75, 2851/51, 96/16/0176). Eine Rechtsprechung zu § 6 ist
+hier nicht zitiert; die Modelle folgen dem Wortlaut.
 
 ## Befunde
 
 * **Drei Jahre Praxis (`praxis_drei_jahre_vollzeit`, `praxis_drei_jahre_halbe_zeit`):** Mit 36 Monaten Vollzeit erfüllt die
   Praxis das Erfordernis, mit 35 Monaten nicht. Bei halber Arbeitszeit braucht es 72 Monate.
-* **Unter der Hälfte nie ein Ja (`praxis_unter_halb_nie_ja`):** Praxis unter 50 Prozent der Normalarbeitszeit allein (beliebig viele Blöcke) erfüllt
+* **Kurzarbeit (`praxis_kurzarbeit_verhaeltnismaessig`):** § 6 Abs 5 rechnet Kurzarbeit verhältnismäßig zur geleisteten
+  Arbeitszeit an und nennt keine Untergrenze.
+* **Unter der Hälfte nie ein Ja (`praxis_unter_halb_ohne_kurzarbeit_nie_ja`):** Praxis unter 50 Prozent der Normalarbeitszeit ohne Kurzarbeit allein (beliebig viele Blöcke) erfüllt
   das Erfordernis im Modell nie sicher. Der Wortlaut nennt nur die Anrechnung „bis maximal zur Hälfte“ Unterschreitung; zu
   weniger schweigt er, daher `offen`, wenn es mit dieser Zeit reichte.
 * **Deckel für die Praxis im Masterstudium (`studium_deckel`, `studiumAnrechnung_le`):** Mehr als 12 Monate während des Studiums
@@ -67,7 +71,9 @@ eingegeben. `imStudium = true` kennzeichnet die nach Abs 4 anrechenbaren Zeiten,
 (7) Die Eignung der Praxis (§ 6 Abs 1, „geeignet“) wird nicht geprüft: In `praxis` stehen nur geeignete Zeiten.
 (8) `fachpraxisMonate` sind nach § 6 Abs 1 zählende, bereits verhältnismäßig angerechnete Monate aus `praxis`; diese
 Beziehung prüft das Modell nicht.
-(9) § 4 Abs 1 sagt, wem zu verleihen ist; für andere Personen gibt das Modell `offen`.
+(9) § 4 Abs 1 sagt, wem zu verleihen ist; für andere Personen gibt das Modell `offen`. (10) Für Kurzarbeit (§ 6 Abs 5) gilt die
+Untergrenze der Hälfte aus Abs 1 nicht: Abs 5 ordnet die verhältnismäßige Anrechnung an und nennt keine. Gegenlesart: Abs 1
+Satz 3 begrenzt auch Abs 5; dann wäre Kurzarbeit unter der Hälfte so `offen` wie andere Teilzeit.
 
 ## Nicht modelliert
 
@@ -82,27 +88,28 @@ Beziehung prüft das Modell nicht.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 4, 5, 6 ZTG 2019 (Verleihung, drei Jahre Praxis, Studiendeckel) | `praxis_drei_jahre_halbe_zeit`, `praxis_unter_halb_nie_ja`, `studium_deckel`, `verleihung_monoton`, `ausschluss_schliesst_aus`
+-- Modultabelle: §§ 4, 5, 6 ZTG 2019 (Verleihung, drei Jahre Praxis, Studiendeckel) | `praxis_drei_jahre_halbe_zeit`, `praxis_unter_halb_ohne_kurzarbeit_nie_ja`, `praxis_kurzarbeit_verhaeltnismaessig`, `studium_deckel`, `verleihung_monoton`, `ausschluss_schliesst_aus`
 
 namespace AustrianLawLean.ZTG.Befugnis
 
 open Grundlagen
 open Grundlagen.WertungSchnittstelle
 
-/-- Ein Block praktischer Betätigung. `monate` sind Kalendermonate, `anteil` die Prozent der Normalarbeitszeit (Kurzarbeit:
-    der tatsächlich geleisteten Arbeitszeit, § 6 Abs 5). `imStudium` nur für Praxis im Masterstudium oder im letzten
+/-- Ein Block praktischer Betätigung. `monate` sind Kalendermonate, `anteil` die Prozent der Normalarbeitszeit (Kurzarbeit,
+    `kurzarbeit`: der tatsächlich geleisteten Arbeitszeit, § 6 Abs 5). `imStudium` nur für Praxis im Masterstudium oder im letzten
     Abschnitt des Diplomstudiums (§ 6 Abs 4); `zaehlendeArt`: eine der Arten des § 6 Abs 1 Z 1 bis 3. -/
 structure Praxisblock where
   monate : Nat
   anteil : Nat
   imStudium : Bool
   zaehlendeArt : Bool
+  kurzarbeit : Bool
   deriving Repr
 
-/-- § 6 Abs 1 und 5, in Hundertstel-Monaten. `auchUnterHalb = false`: nur Zeit mit mindestens der halben
-    Normalarbeitszeit; `true`: auch die Zeit darunter, verhältnismäßig (dazu schweigt der Text). -/
+/-- § 6 Abs 1 und 5, in Hundertstel-Monaten. `auchUnterHalb = false`: Kurzarbeit (Abs 5, Annahme 10) und Zeit mit
+    mindestens der halben Normalarbeitszeit; `true`: auch die Zeit darunter, verhältnismäßig (dazu schweigt der Text). -/
 def Praxisblock.gewicht (auchUnterHalb : Bool) (p : Praxisblock) : Nat :=
-  if p.zaehlendeArt = true ∧ (auchUnterHalb = true ∨ 50 ≤ p.anteil) then p.monate * min p.anteil 100 else 0
+  if p.zaehlendeArt = true ∧ (auchUnterHalb = true ∨ p.kurzarbeit = true ∨ 50 ≤ p.anteil) then p.monate * min p.anteil 100 else 0
 
 /-- § 6 Abs 4 Satz 1: Praxiszeiten im Masterstudium oder im letzten Abschnitt des Diplomstudiums zählen höchstens 12 Monate
     (1 200 Hundertstel-Monate). -/
@@ -128,27 +135,28 @@ theorem studiumAnrechnung_le (u : Bool) (ps : List Praxisblock) : studiumAnrechn
 
 /-- Beispiele zu § 6 Abs 1, Vollzeit: 36 Monate genügen, 35 nicht. -/
 theorem praxis_drei_jahre_vollzeit :
-    praxisErfuellt [⟨36, 100, false, true⟩] = .ja ∧ praxisErfuellt [⟨35, 100, false, true⟩] = .nein := by
+    praxisErfuellt [⟨36, 100, false, true, false⟩] = .ja ∧ praxisErfuellt [⟨35, 100, false, true, false⟩] = .nein := by
   decide
 
 /-- Befund (§ 6 Abs 1, verhältnismäßige Anrechnung): Bei halber Arbeitszeit liegt die Grenze bei 72 Monaten; bei 71 fehlt
     ein halber Vollzeitmonat. -/
 theorem praxis_drei_jahre_halbe_zeit :
-    praxisErfuellt [⟨72, 50, false, true⟩] = .ja ∧ praxisErfuellt [⟨71, 50, false, true⟩] = .nein := by
+    praxisErfuellt [⟨72, 50, false, true, false⟩] = .ja ∧ praxisErfuellt [⟨71, 50, false, true, false⟩] = .nein := by
   decide
 
-/-- Befund (§ 6 Abs 1, Allaussage): Liegen alle Blöcke unter der halben Normalarbeitszeit, ergibt sich nie ein `ja`, wie
-    viele und wie lange sie auch sind. -/
-theorem praxis_unter_halb_nie_ja (ps : List Praxisblock) (h : ∀ p ∈ ps, p.anteil < 50) :
+/-- Befund (§ 6 Abs 1, Allaussage): Liegen alle Blöcke unter der halben Normalarbeitszeit und ist keiner Kurzarbeit, ergibt
+    sich nie ein `ja`, wie viele und wie lange sie auch sind. -/
+theorem praxis_unter_halb_ohne_kurzarbeit_nie_ja (ps : List Praxisblock) (h : ∀ p ∈ ps, p.anteil < 50 ∧ p.kurzarbeit = false) :
     praxisErfuellt ps ≠ .ja := by
-  have null : ∀ l : List Praxisblock, (∀ p ∈ l, p.anteil < 50) → (l.map (Praxisblock.gewicht false)).sum = 0 := by
+  have null : ∀ l : List Praxisblock, (∀ p ∈ l, p.anteil < 50 ∧ p.kurzarbeit = false) → (l.map (Praxisblock.gewicht false)).sum = 0 := by
     intro l
     induction l with
     | nil => intro _; rfl
     | cons p l ih =>
         intro hl
-        have hp : ¬ 50 ≤ p.anteil := Nat.not_le.mpr (hl p (List.mem_cons_self ..))
-        simp [Praxisblock.gewicht, hp, ih (fun q hq => hl q (List.mem_cons_of_mem _ hq))]
+        have hp : ¬ 50 ≤ p.anteil := Nat.not_le.mpr (hl p (List.mem_cons_self ..)).1
+        have hk : p.kurzarbeit = false := (hl p (List.mem_cons_self ..)).2
+        simp [Praxisblock.gewicht, hp, hk, ih (fun q hq => hl q (List.mem_cons_of_mem _ hq))]
   have hw : praxisGewicht false ps = 0 := by
     unfold praxisGewicht studiumAnrechnung nachStudium
     rw [null _ (fun p hp => h p (List.mem_filter.mp hp).1), null _ (fun p hp => h p (List.mem_filter.mp hp).1)]
@@ -161,19 +169,26 @@ theorem praxis_unter_halb_nie_ja (ps : List Praxisblock) (h : ∀ p ∈ ps, p.an
 
 /-- Beispiel: 120 Monate zu 49 Prozent wären verhältnismäßig mehr als drei Jahre (offen), 60 Monate nicht. -/
 theorem praxis_unter_halb_beispiel :
-    praxisErfuellt [⟨120, 49, false, true⟩] = .offen ∧ praxisErfuellt [⟨60, 49, false, true⟩] = .nein := by
+    praxisErfuellt [⟨120, 49, false, true, false⟩] = .offen ∧ praxisErfuellt [⟨60, 49, false, true, false⟩] = .nein := by
+  decide
+
+/-- Befund (§ 6 Abs 5): Kurzarbeit zählt verhältnismäßig, auch unter der Hälfte: 120 Monate zu 30 Prozent sind 36 Monate
+    (ja), 119 nicht; dieselbe Zeit ohne Kurzarbeit ist offen. -/
+theorem praxis_kurzarbeit_verhaeltnismaessig :
+    praxisErfuellt [⟨120, 30, false, true, true⟩] = .ja ∧ praxisErfuellt [⟨119, 30, false, true, true⟩] = .nein ∧
+    praxisErfuellt [⟨120, 30, false, true, false⟩] = .offen := by
   decide
 
 /-- Befund (§ 6 Abs 4): 24 Monate im Studium zählen nur 12. Mit 23 weiteren Monaten nach dem Studium fehlt die
     Praxis, mit 24 weiteren genügt es. -/
 theorem studium_deckel :
-    praxisErfuellt [⟨24, 100, true, true⟩, ⟨23, 100, false, true⟩] = .nein ∧
-    praxisErfuellt [⟨24, 100, true, true⟩, ⟨24, 100, false, true⟩] = .ja := by
+    praxisErfuellt [⟨24, 100, true, true, false⟩, ⟨23, 100, false, true, false⟩] = .nein ∧
+    praxisErfuellt [⟨24, 100, true, true, false⟩, ⟨24, 100, false, true, false⟩] = .ja := by
   decide
 
 /-- Befund (§ 6 Abs 1 Z 1 bis 3): Praxis, die nicht in einer der drei Arten geleistet wurde, zählt nicht. -/
 theorem praxis_art_zaehlt :
-    praxisErfuellt [⟨36, 100, false, false⟩] = .nein := by
+    praxisErfuellt [⟨36, 100, false, false, false⟩] = .nein := by
   decide
 
 /-! ## Verleihung (§ 4 Abs 1 und 3, § 5 Abs 1) -/
@@ -325,7 +340,7 @@ theorem verleihung_verschieden_ja_nein (b : Bewerber) (h : voraussetzungen b = .
 
 /-- Eine Architektin mit Studium, drei Jahren Vollzeitpraxis (davon zwölf Monate auf Baustellen) und bestandener Prüfung. -/
 def architektin : Bewerber :=
-  { staatsangehoerigkeit := true, studium := true, praxis := [⟨36, 100, false, true⟩],
+  { staatsangehoerigkeit := true, studium := true, praxis := [⟨36, 100, false, true, false⟩],
     fachpraxisVorgeschrieben := true, fachpraxisMonate := some 12,
     pruefungBestanden := true, handlungsunfaehig := false, insolvenz := .keine, stichtag := ⟨2026, 12, 16⟩,
     befugnisAberkannt := false, oeffentlichDienstverhaeltnis := false, verurteilung := false,
@@ -358,7 +373,7 @@ example :
 
 /-- Mit 35 Monaten Praxis nicht; Verurteilung und Disziplinarentlassung schließen aus; ohne einen Fall des § 4 Abs 1 offen. -/
 example :
-    verleihung { architektin with praxis := [⟨35, 100, false, true⟩] } .ja = .nichtVerleihbar ∧
+    verleihung { architektin with praxis := [⟨35, 100, false, true, false⟩] } .ja = .nichtVerleihbar ∧
     verleihung { architektin with verurteilung := true } .offen = .nichtVerleihbar ∧
     verleihung { architektin with disziplinarEntlassen := true } .ja = .nichtVerleihbar ∧
     verleihung { architektin with staatsangehoerigkeit := false } .ja = .offen := by
@@ -367,5 +382,10 @@ example :
 /-- W-Sicht. -/
 example : verliehenW .verleihbar = .ja ∧ verliehenW .nichtVerleihbar = .nein ∧ verliehenW .offen = .offen := by
   decide
+
+/-- Mehr als die Normalarbeitszeit zählt nicht mehr als diese. -/
+theorem gewicht_hoechstens_voll :
+    Praxisblock.gewicht false { monate := 10, anteil := 150, imStudium := false, zaehlendeArt := true, kurzarbeit := false }
+      = 1000 := by decide
 
 end AustrianLawLean.ZTG.Befugnis

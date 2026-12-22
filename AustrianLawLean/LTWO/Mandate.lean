@@ -1,3 +1,5 @@
+import AustrianLawLean.NRWO.Mandatsverteilung
+
 /-!
 # Landtagswahl: Wahlzahl und Sperrklausel (gemeinsam für Salzburg, Tirol und Kärnten)
 
@@ -38,7 +40,8 @@ Entscheidung zu einer Wahlzahl-Lesart dieser Länder. Die Modelle dieser Datei s
 ## Annahmen (Lesarten)
 
 (1) Salzburg und Kärnten: ‚in jedem Fall erhöhen‘ als `S / M + 1`, also auch bei aufgehender Division.
-(2) Tirol: „um 0,5 vermehrte Zahl der Mandate“ als `2 S / (2 M + 1)`, aufgerundet. (3) Sperrklausel als `5 G ≤ 100 p`
+(1a) Die Rechenregel von Salzburg und Kärnten ist die des § 96 Abs 7 NRWO; die Funktion
+ist `NRWO.Mandatsverteilung.wahlzahl`, die Mandate je Partei sind `regionalMandate`. (2) Tirol: „um 0,5 vermehrte Zahl der Mandate“ als `2 S / (2 M + 1)`, aufgerundet. (3) Sperrklausel als `5 G ≤ 100 p`
 (mindestens 5 Prozent). (4) Die Mandatszahl eines Wahlkreises ist eine Eingabe, nicht aus der Volkszählung berechnet. Ohne
 Mandate geben die Wahlzahlen `none`, bei Wahlzahl null gibt `sitze` `none`, ohne gültige Stimmen oder mit mehr Parteistimmen
 als gesamt gibt `huerdeErfuellt` `none`. `sitze` kennt die Gesamtstimmen nicht und prüft sie nicht; bei null Stimmen ist die
@@ -59,7 +62,7 @@ namespace AustrianLawLean.LTWO
 
 /-- Wahlzahl, Salzburg § 87 Abs 2 und Kärnten § 81 Abs 2 (‚in jedem Fall‘ erhöhen): `S / M + 1`; `none` ohne Mandate. -/
 def wahlzahlInJedemFall (stimmen mandate : Nat) : Option Nat :=
-  if mandate = 0 then none else some (stimmen / mandate + 1)
+  if mandate = 0 then none else some (NRWO.Mandatsverteilung.wahlzahl stimmen mandate)
 
 /-- Tirol § 65 Abs 1: Gesamtsumme durch die um 0,5 vermehrte Zahl der Mandate, also `S / (M + 1/2) = 2 S / (2 M + 1)`,
 Bruchzahlen aufgerundet; `none` ohne Mandate. -/
@@ -74,13 +77,13 @@ def huerdeErfuellt (grundmandat : Bool) (gueltigGesamt parteiStimmen : Nat) : Op
 
 /-- Mandate einer Partei im ersten Verfahren: so viele, wie die Wahlzahl in ihrer Summe enthalten ist. -/
 def sitze (stimmen : Nat) (wahlzahl : Option Nat) : Option Nat :=
-  wahlzahl.bind fun w => if w = 0 then none else some (stimmen / w)
+  wahlzahl.bind fun w => if w = 0 then none else some (NRWO.Mandatsverteilung.regionalMandate stimmen w)
 
 /-- Salzburg und Kärnten: Es gilt `S < M · W`, also ist `W` größer als der Anteil `S / M`. Dass die Summe aller
 Parteisitze daraus unter `M` bleibt, ist hier nicht bewiesen. -/
 theorem wahlzahlInJedemFall_gt (stimmen mandate w : Nat) (h : wahlzahlInJedemFall stimmen mandate = some w) :
     stimmen < mandate * w := by
-  unfold wahlzahlInJedemFall at h
+  unfold wahlzahlInJedemFall NRWO.Mandatsverteilung.wahlzahl at h
   split at h
   · exact absurd h (by simp)
   · rename_i hm
@@ -139,5 +142,9 @@ theorem huerde_mono (g p q : Nat) (h : p ≤ q) (hq : q ≤ g) (hh : huerdeErfue
 
 /-- Beispiel zu `huerde_mono`. -/
 example : huerdeErfuellt false 2000 150 = some true := huerde_mono 2000 100 150 (by decide) (by decide) (by decide)
+
+/-- Sperrklausel knapp verfehlt: 999 von 20 000 Stimmen sind weniger als 5 Prozent, 1 000 reichen. -/
+theorem huerde_knapp :
+    huerdeErfuellt false 20000 999 = some false ∧ huerdeErfuellt false 20000 1000 = some true := by decide
 
 end AustrianLawLean.LTWO

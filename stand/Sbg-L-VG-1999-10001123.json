@@ -135,7 +135,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/Landesverfassung/Wahlrecht.lean"
+        "AustrianLawLean/Landesverfassung/Wahlrecht.lean",
+        "AustrianLawLean/SbgLTWO/Wahlrecht.lean"
       ],
       "land": "Salzburg",
       "notiz": "Wahlalter und Wahlperiode (geltend seit 1. 12. 2022)"

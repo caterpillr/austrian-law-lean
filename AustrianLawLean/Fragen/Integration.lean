@@ -31,7 +31,8 @@ theorem frage_asyl_sohn_14 :
 open IntG.Vereinbarung in
 /-- **Frage:** Ich habe am 15. 3. 2025 erstmals eine „Niederlassungsbewilligung“ bekommen. Bis wann muss ich das Modul 1 der Integrationsvereinbarung erfüllen, und was
     ändert sich, wenn mir die Behörde auf Antrag mit Bescheid zwölf Monate gewährt?
-    **Antwort:** Bis 15. 3. 2027 (zwei Jahre, § 9 Abs 2); mit einer Verlängerung um zwölf Monate bis 15. 3. 2028. Eine Verlängerung ohne Bescheid gibt es nicht. -/
+    **Antwort:** Bis 15. 3. 2027 (zwei Jahre, § 9 Abs 2); mit einer Verlängerung um zwölf Monate bis 15. 3. 2028. Eine Verlängerung ohne Bescheid gibt es nicht.
+    Die Nichterfüllung kann auch den Aufenthaltstitel betreffen (etwa § 52 Abs 4 Z 5 FPG); das prüft das Modell nicht, dafür an eine Beratungsstelle oder die Behörde wenden. -/
 theorem frage_modul1_frist :
     fristEnde ⟨2025, 3, 15⟩ 0 [] = ⟨2027, 3, 15⟩ ∧ fristEnde ⟨2025, 3, 15⟩ 0 [⟨12, true, true⟩] = ⟨2028, 3, 15⟩ ∧
     fristEnde ⟨2025, 3, 15⟩ 0 [⟨12, false, true⟩] = ⟨2027, 3, 15⟩ := by
@@ -50,12 +51,13 @@ theorem frage_gesundheit_modul1_modul2 :
 open IntG.Vereinbarung in
 /-- **Frage:** Ich habe ein B1-Zertifikat eines Sprachinstituts, aber nicht die Integrationsprüfung des Integrationsfonds gemacht. Erfüllt das das Modul 1?
     **Antwort:** Nein: Der Nachweis ist die Integrationsprüfung des ÖIF mit Sprach- und Werteinhalten (§ 9 Abs 4 Z 1, § 11 Abs 2; VwGH Ra 2024/22/0102); ein Sprachzertifikat
-    allein ersetzt sie nicht. Ein Schulabschluss auf Maturaniveau oder die „Rot-Weiß-Rot – Karte“ würde allerdings genügen (§ 9 Abs 4 Z 3 und 4).
-    Vorbehalt: Ein Nachweis nach der früheren Z 2 aus dem Zertifizierungszeitraum gilt weiter (§ 28 Abs 5). -/
+    allein ersetzt sie nicht. Ein Schulabschluss, der der allgemeinen Universitätsreife oder dem Abschluss einer berufsbildenden mittleren Schule entspricht, oder die „Rot-Weiß-Rot – Karte“ würde allerdings genügen (§ 9 Abs 4 Z 3 und 4).
+    Vorbehalt: Ein Nachweis nach der früheren Z 2 aus dem Zertifizierungszeitraum gilt weiter (§ 28 Abs 5), und wer das
+    Modul 1 nach dem alten § 14a NAG erfüllt hat oder davon ausgenommen war, hat es (§ 81 Abs 36 bis 38 NAG). -/
 theorem frage_zertifikat_reicht_nicht :
     ({ sprache := true, werte := false } : Pruefung).bestanden = false ∧ modul1Erfuellt nachweisKein = .nein ∧
     modul1Erfuellt { nachweisKein with titel := .rwrKarte } = .ja ∧ modul1Erfuellt { nachweisKein with schulabschluss := .ja } = .ja ∧
-    modul1Erfuellt { nachweisKein with altNachweis := true } = .ja := by
+    modul1Erfuellt { nachweisKein with altNachweis := true } = .ja ∧ modul1Erfuellt { nachweisKein with altNagErfuellt := true } = .ja := by
   decide
 
 open IntG.Vereinbarung in
@@ -72,7 +74,8 @@ theorem frage_kostenbeteiligung :
 open IntG.Strafen in
 /-- **Frage:** Ich habe das Modul 1 nicht binnen zwei Jahren geschafft, ohne mich darum zu kümmern. Wie hoch ist die Geldstrafe höchstens, und ist die Sache nach zwei Jahren verjährt?
     **Antwort:** Bis zu 500 Euro (§ 23 Abs 1), im Fall der Uneinbringlichkeit bis zu zwei Wochen Freiheitsstrafe. Verjährt ist sie nicht allein durch Zeitablauf: Nach dem VwGH
-    (Ro 2019/22/0002) ist es ein Dauerdelikt, die Verfolgungsverjährung beginnt erst mit der Nachholung des Nachweises (Annahme: Die Gründe sind ausschließlich Ihnen zuzurechnen). -/
+    (Ro 2019/22/0002) ist es ein Dauerdelikt, die Verfolgungsverjährung beginnt erst mit der Nachholung des Nachweises (Annahme: Die Gründe sind ausschließlich Ihnen zuzurechnen).
+    Die Nichterfüllung kann auch den Aufenthaltstitel betreffen (etwa § 52 Abs 4 Z 5 FPG); das prüft das Modell nicht, dafür an eine Beratungsstelle oder die Behörde wenden. -/
 theorem frage_strafe_modul1 :
     abs1.bisCent = 50000 ∧ abs1.ersatzWochen = 2 ∧ tatAbs1 none = none ∧
     (tatAbs1 (some ⟨2025, 6, 1⟩)).map

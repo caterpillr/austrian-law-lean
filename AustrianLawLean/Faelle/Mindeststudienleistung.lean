@@ -12,8 +12,8 @@ Lena Berger beginnt im Wintersemester 2024/25 das Bachelorstudium für das Lehra
 Hochschule. Aus ihrer Handelsakademie lässt sie sich im ersten Semester Prüfungen im Umfang von 8 ECTS anerkennen (alle
 vor dem Studium abgelegt). In den ersten vier Semestern (Wintersemester 2024/25 bis Sommersemester 2026) legt sie
 Prüfungen im Umfang von 10 ECTS ab, die letzte am 15. Juni 2026. Im Herbst 2026 macht sie die Prüfung über 6 ECTS, die ihr
-noch fehlen würden, erst am Mittwoch, 4. November 2026. Bei den Beiträgen des Wintersemesters 2026/27 meldet sie die Fortsetzung
-am 20. Oktober 2026, die Beiträge überweist sie bis 31. Oktober 2026. Eine Behinderung nach § 3 BGStG hat sie nicht.
+noch fehlen würden, erst am Mittwoch, 4. November 2026. Die Fortsetzung für das Wintersemester 2026/27 meldet sie
+am 20. Oktober 2026; die Beiträge für dieses Semester überweist sie so, dass sie bis 31. Oktober 2026 einlangen. Eine Behinderung nach § 3 BGStG hat sie nicht.
 
 Verliert sie die Zulassung? Darf sie sich sofort wieder für dasselbe Studium zulassen lassen? Hätte ihr die Anerkennung
 von 60 ECTS aus der Handelsakademie und 40 ECTS aus Berufserfahrung geholfen? (Für die Mindeststudienleistung ohnehin nicht, weil die Handelsakademie-Prüfungen nicht in den Semestern erbracht wurden; zudem überschritte die Summe das Höchstausmaß.)

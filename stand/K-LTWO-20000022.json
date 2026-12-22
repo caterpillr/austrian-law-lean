@@ -60,6 +60,9 @@
       "dateien": [
         "AustrianLawLean/KtnLWO/Wahlrecht.lean",
         "AustrianLawLean/LTWO/Ausschluss.lean"
+      ],
+      "historisch": [
+        "LKT40009467"
       ]
     },
     {
@@ -75,6 +78,32 @@
       "dateien": [
         "AustrianLawLean/LTWO/Mandate.lean"
       ]
+    },
+    {
+      "kurz": "K-LTWO",
+      "gesetzesnummer": "20000022",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40021234",
+      "hash": "sha256:23172e1d688fc809d4197e7b230ad233d2aff87ed252f5b449b7240e7df9dbf0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/KtnLWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "K-LTWO",
+      "gesetzesnummer": "20000022",
+      "land": "Kärnten",
+      "art": "Anl.",
+      "nummer": "6",
+      "dokumentnummer": "LKT40021295",
+      "dateien": [
+        "AustrianLawLean/KtnLWO/Wahlrecht.lean"
+      ],
+      "notiz": "Art XV Abs 2 LGBl 25/2017 (Übergang zu § 39)"
     }
   ]
 }
