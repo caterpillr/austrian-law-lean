@@ -1463,6 +1463,33 @@
         "AustrianLawLean/AGesVG/Vollziehung.lean"
       ],
       "notiz": "RIS-Kürzel Anti-GesichtsverhüllungsG (AGesVG, Gesetzesnummer 20009892); am 21. 12. 2026 abgefragt (Rechtssätze, `tools/rechtsprechung.py norm`); unter dem Kürzel AGesVG findet das RIS nichts"
+    },
+    {
+      "gesichtet": [],
+      "norm": "Grundverkehrsgesetz (Salzburg)",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SbgGVG/Genehmigung.lean"
+      ],
+      "notiz": "Abfrage ohne Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "Grundverkehrsgesetz (Steiermark)",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StmkGVG/Genehmigung.lean"
+      ],
+      "notiz": "Abfrage ohne Treffer; Lvwg-Treffer nicht gelesen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "Grundverkehrsgesetz (Vorarlberg)",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VGVG/Genehmigung.lean"
+      ],
+      "notiz": "Abfrage ohne Treffer"
     }
   ]
 }
