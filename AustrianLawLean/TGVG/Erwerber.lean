@@ -45,11 +45,11 @@ Abgefragt am 13. 12. 2026 (`ris.py judikatur "GVG Tir 1996 §12" --gericht Vwgh 
   Anwendung, weil es sich bei der Ehegattin des Ausländers iSd § 2 Abs. 7 lit. a TGVG 1996 um eine österreichische Staatsbürgerin
   handelt. Es kann ihm folglich aufgrund der Richtlinie 2004/38/EG auch kein von seiner Ehegattin abgeleitetes Recht zukommen,
   aufgrund dessen er gemäß § 3 Abs. 3 TGVG 1996 beim Rechtserwerb an Grundstücken österreichischen Staatsbürgern gleichgestellt
-  wäre.« Zur Gleichstellung des drittstaatsangehörigen Ehegatten einer Österreicherin (Rechtserwerb: Wohnung) trägt das den
-  keine Aussage über andere Grundlagen: Auf die Richtlinie lässt sich die Gleichstellung nach § 3 Abs 3 dort nicht stützen. Dass sie auch
+  wäre.« Zur Gleichstellung des drittstaatsangehörigen Ehegatten einer Österreicherin (Rechtserwerb: Wohnung) sagt das nichts
+  über andere Grundlagen: Auf die Richtlinie lässt sich die Gleichstellung nach § 3 Abs 3 dort nicht stützen. Dass sie auch
   auf anderem Weg (Staatsvertrag, andere Unionsrechtsquelle) ausscheidet, sagt der Rechtssatz nicht. Das Modell führt deshalb die
   Wertung `gleichstellungSonst` als Eingabe und setzt sie auch für diesen Ehegatten nicht fest (kein eigener Satz).
-  Ebenda L03: Es bestünden „keinerlei Anhaltspunkte“ dafür, dass die Regelungen des 4. Abschnitts der Ehegattin den Kernbestand der mit dem Unionsbürgerstatus verbundenen
+  Ebenda L03: Es bestünden »keinerlei Anhaltspunkte« dafür, dass die Regelungen des 4. Abschnitts der Ehegattin den Kernbestand der mit dem Unionsbürgerstatus verbundenen
   Rechte verwehren (Einzelfall, nicht modelliert).
 * **VfGH 18. 6. 2019, G 216/2018** (ECLI:AT:VFGH:2019:G216.2018, VfSlg. 20.335; Rechtssatz im RIS gelesen): Der Gerichtsantrag auf Aufhebung der
   Wortfolge „oder deren Gesellschaftskapital oder Anteile am Vermögen […] mindestens zur Hälfte Ausländern gehören“ in § 2 Abs 7 lit b wurde abgewiesen. Der
@@ -83,8 +83,8 @@ Ausübung einer der drei Freiheiten (je eine Wertung für lit a bis c). Abs 1 ne
 Aufrufer setzt die Tatsache für ihn auf `false`; der Rechtserwerb „in Ausübung“ einer Freiheit
 ist keine Tatsache, die das Modell berechnen kann. (3) Ein Verband ohne Gründung und Sitz im Sinn des Abs 2 kann sich nur auf Abs 3 stützen.
 (4) Ein Verband mit „mindestens zur Hälfte“ ausländischer Beteiligung und Sitz im Inland gilt nach lit b als Ausländer, auch wenn die
-Ausländer EU-Bürger sind; ob Abs 2 oder 3 ihn dann gleichstellt, zeigt die Wertung `freiheit` bzw. `gleichstellungSonst` (Abs 2 spricht von
-der juristischen Person selbst, nicht von ihren Gesellschaftern).
+Ausländer EU-Bürger sind; ist er in Österreich gegründet, kommt nur `gleichstellungSonst` in Betracht (Annahme 2), ist er in einem anderen EU- oder
+EWR-Staat gegründet, auch die Freiheit nach Abs 2 (Abs 2 spricht von der juristischen Person selbst, nicht von ihren Gesellschaftern).
 
 ## Nicht modelliert
 
@@ -120,7 +120,8 @@ inductive Staatsangehoerigkeit where
 /-- Angaben zur Gleichstellung eines Verbandes (§ 3 Abs 2 und 3). -/
 structure Gleichstellungsangaben where
   /-- § 3 Abs 2 Eingangssatz: nach dem Recht eines EU- oder EWR-Staats gegründet und satzungsmäßiger Sitz, Hauptverwaltung oder
-      Hauptniederlassung in einem dieser Staaten (Tatsache). -/
+      Hauptniederlassung in einem dieser Staaten (Tatsache). Lesart (Annahme 2): für einen in Österreich gegründeten Verband mit Sitz
+      im Inland `false`, weil Abs 1 von „anderen“ Mitgliedstaaten spricht. -/
   euEwrGruendungUndSitz : Bool
   /-- § 3 Abs 2 lit a: Der Rechtserwerb erfolgt in Ausübung der Niederlassungsfreiheit (Wertung). -/
   niederlassung : Wertung := .offen

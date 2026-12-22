@@ -99,19 +99,19 @@ Verfahren und zu Art 6 EMRK), `"GVG Tir 1996 §11" --gericht Vwgh --text` (30 Tr
   Erklärungs- noch eine Genehmigungspflicht gemäß § 9 und § 12 TGVG bestehen. Die beiden in § 9 und § 12 TGVG normierten Verpflichtungen können
   jedoch auch durchaus nebeneinander bzw. gleichzeitig bestehen, d.h. ein Rechtserwerb an einem unbebauten Baugrundstück kann sowohl 
   erklärungs- als auch genehmigungspflichtig im Sinn von § 9 bzw. § 12 TGVG sein. In bestimmten Fällen können Rechtserwerbe nur gemäß § 12 TGVG genehmigungs-,
-  aber nicht gemäß § 9 iVm. § 11 TGVG erklärungspflichtig sein und selbstverständlich kann auch der umgekehrte Fall […] vorliegen.« Das ist der
-  Die vier Möglichkeiten sind im Modell
+  aber nicht gemäß § 9 iVm. § 11 TGVG erklärungspflichtig sein und selbstverständlich kann auch der umgekehrte Fall […] vorliegen.« Die vier Möglichkeiten sind im Modell
   erreichbar (`pflichten_unabhaengig`, ausgewiesen: es folgt aus der Bauart der Funktionen). Nach Ra 2024/11/0039 (ECLI …L02) sind
   die Erklärungs- und Bebauungsverpflichtung, »für die die Staatsangehörigkeit des Rechtserwerbers keine Rolle spielt«, und die
   Genehmigungspflicht des Ausländers »voneinander getrennt zu beurteilen«; deshalb nimmt `erklaerungspflicht9` keinen Erwerber als Eingabe.
-* **VwGH 27. 5. 2025, Ra 2024/11/0039** (ECLI …L04): Eine Ausnahme nach § 10 für einen späteren Rechtserwerb führt „für sich genommen“ nicht zum
+* **VwGH 27. 5. 2025, Ra 2024/11/0039** (ECLI …L04): Eine Ausnahme nach § 10 für einen späteren Rechtserwerb führt »für sich genommen« nicht zum
   Entfall einer bereits bestehenden Bebauungsverpflichtung (Folge für die Fristen: `TGVG/Fristen.lean`).
 
 ## Befunde
 
 * **Zwei Pflichten, die einander nicht ausschließen (`pflichten_unabhaengig`):** Ein Drittstaatsangehöriger, der Eigentum an einem unbebauten
-  Baugrundstück erwirbt, braucht Erklärung (§ 9) und Genehmigung (§ 12); ein Österreicher nur die Erklärung; Ausländer beim Erwerb einer
-  bestehenden Wohnung nur die Genehmigung (kein unbebautes Grundstück).
+  Baugrundstück erwirbt, ohne Gleichstellung und ohne Ausnahme, braucht Erklärung (§ 9) und Genehmigung (§ 12); ein Österreicher nur
+  die Erklärung nach § 9; derselbe Drittstaatsangehörige beim Erwerb einer bestehenden Wohnung die Genehmigung, aber keine Erklärung nach
+  § 9. In Vorbehaltsgemeinden kommt die Erklärung nach § 14a dazu.
 * **Wer eine bestehende Wohnung kauft, muss keine Bebauung versprechen**, in einer Vorbehaltsgemeinde braucht er aber die Erklärung gegen den Freizeitwohnsitz (§ 14a Abs 1 Satz 2;
   `bebaut_in_vorbehaltsgemeinde_erklaerung`).
 * **Verschwägerte in der Seitenlinie (`schwager_unterschied_5c_10b`):** § 10 lit b nennt Verschwägerte „in gerader Linie und bis zum dritten Grad
@@ -127,8 +127,8 @@ Verfahren und zu Art 6 EMRK), `"GVG Tir 1996 §11" --gericht Vwgh --text` (30 Tr
 
 **Annahmen (Lesarten):** (0) Die Konstruktoren `Ausnahme5`, `Ausnahme10` und `Ausnahme12` benennen **eine** Ausnahme, auf die sich der Erwerb stützt: Ist sie
 erfüllt, greift sie (`ja`); ist sie nicht erfüllt, bleibt das Ergebnis `offen`, weil die übrigen Ausnahmen (etwa § 5 lit b, Erbteilungsübereinkommen) nicht geprüft sind (`beruft`);
-nur `keine` (Tatsache: kein Ausnahmefall liegt vor) ergibt `nein`. (0a) § 12 Abs 1 spricht von ‚Rechtsgeschäften und Rechtsvorgängen‘: Der originäre Eigentumserwerb bei
-Baugrundstücken (`recht12Bau`) ist deshalb `offen`; bei § 4 (nur „Rechtsgeschäfte“) `nein`, die Anzeige regelt § 23a. (0b) Dauer von Bestandrechten in vollen Monaten und darüber hinausgehenden Tagen; „mehr als fünf Jahre“ sind mehr als 60 volle Monate
+nur `keine` (Tatsache: kein Ausnahmefall liegt vor) ergibt `nein`. (0a) § 12 Abs 1 spricht von ‚Rechtsgeschäften und Rechtsvorgängen‘: Der originäre Eigentumserwerb (`recht12`,
+alle Grundstücksarten) ist deshalb `offen`, bei Land- und Forstgrundstücken auch die Teilung; bei § 4 (nur „Rechtsgeschäfte“) `nein`, die Anzeige regelt § 23a. (0b) Dauer von Bestandrechten in vollen Monaten und darüber hinausgehenden Tagen; „mehr als fünf Jahre“ sind mehr als 60 volle Monate
 oder 60 und mindestens ein Tag. (0c) Sacheinlage und Widmung an eine Privatstiftung sind bei Baugrundstücken nicht eigens genannt; ob
 sie als Erwerb des Eigentums unter § 9 Abs 1 lit a oder § 12 Abs 1 lit a Z 1 fallen, führt das Modell als offen. (1) „Unterliegen“ in § 14a Abs 1 lit a bis c heißt: die Pflicht besteht nach Anwendung der Ausnahmen (§ 5, § 10, § 12 Abs 2); der
 Wortlaut lässt auch zu, auf die Pflicht vor den Ausnahmen abzustellen. (2) Der Fall des § 4 Abs 1 lit d bei **unbefristetem** Bestandrecht ist ungeregelt
@@ -136,7 +136,9 @@ Wortlaut lässt auch zu, auf die Pflicht vor den Ausnahmen abzustellen. (2) Der 
 Die Ausnahme § 5 lit d (Kleinfläche) rechnet nur die Flächengrenze und die drei Bedingungen; die Raumordnungsfrage ist Wertung. (5) § 12 Abs 1 lit b
 ordnet für Forstgrundstücke dieselben Rechte wie § 4 zu; die Teilung (§ 4 Abs 2 lit a) bleibt auf landwirtschaftliche Grundstücke beschränkt. Bei **sonstigen** Grundstücken sind
 Sacheinlage, Privatstiftung und Überlassung nach § 4 Abs 2 lit b, c und Abs 1 lit g, die von „land- oder forstwirtschaftlichen Grundstücken“ sprechen, `offen`. (6) Die Pflichtfunktionen
-(`pflicht4`, `erklaerungspflicht9`, `pflicht12`, `erklaerung14a`) setzen voraus, dass das Gesetz gilt (`gilt … = ja`, § 1 Abs 3 nicht erfüllt); sie verknüpfen `gilt` nicht. § 4 Abs 2 lit b steht in der geltenden Fassung; das RIS führt am Ende des § 4 den
+(`pflicht4`, `erklaerungspflicht9`, `pflicht12`, `erklaerung14a`) setzen voraus, dass das Gesetz gilt (`gilt … = ja`, § 1 Abs 3 nicht erfüllt); sie verknüpfen `gilt` nicht. (7) Reichweite des § 5
+(`Ausnahme5.reicht`): lit c nur Eigentum und Bestand; die Dienstbarkeit der Wohnung im Zusammenhang damit (lit b und c letzter
+Halbsatz) ist nicht modelliert (`offen`); die Fälle des § 4 Abs 2 erreicht keine Ausnahme sicher. § 4 Abs 2 lit b steht in der geltenden Fassung; das RIS führt am Ende des § 4 den
 Spruch VfGH G 11/11-6 an, der lit b in der Fassung LGBl. Nr. 85/2005 mit Ablauf des 30. Juni 2012 aufgehoben hat (die Fassungsgeschichte
 danach ist nicht geprüft).
 
@@ -144,7 +146,7 @@ danach ist nicht geprüft).
 
 * Gesellschaftsanteile (§ 4 Abs 1 lit h, § 9 Abs 1 lit f, § 12 Abs 1 lit a Z 7; Konstruktor `nichtModelliert`: Ergebnis `offen`), wegen der Frage des
   „maßgeblichen Einflusses“ (VwGH Ra 2018/11/0154: im Einzelfall).
-* Die Ausnahmen § 5 lit b (Erbteilungsübereinkommen), lit d Z 2 (wirtschaftlich unbedeutende Flächen), lit f (Wasserverbände), Abs 3 lit a und c bis h
+* Die Ausnahmen § 5 lit b (Erbteilungsübereinkommen), lit d Z 2 (wirtschaftlich unbedeutende Flächen), lit f (Wasserverbände), § 1 Abs 3 lit a und c bis h
   (Bereichsausnahmen; im Modell ein Eingabewert `bereichsausnahmeAbs3`), die Aufteilung nach § 10 lit b bis d im Einzelnen.
 * Die Genehmigungsvoraussetzungen (§§ 6, 7, 7a, 13: Interessentenregelung, öffentliches Interesse, Auflagen und Kaution), die Anzeige und das Verfahren (§§ 23 bis 25a),
   Zwangsversteigerung (§ 11 Abs 3, § 14a Abs 3 und 4), die Erklärungsinhalte (§ 11 Abs 1) und die Vorbehaltsgemeinden (§ 14) nur soweit in `TGVG/Fristen.lean`.
@@ -282,7 +284,7 @@ def recht4 (landw : Bool) : Recht → Wertung
   | .gebrauchsrecht => .ja
   | .bestand b => bestand4 b
   | .ueberlassungAndereNutzung w => w
-  | .sonstigeUeberlassung _ => .nein
+  | .sonstigeUeberlassung _ => .offen
   | .teilung => Wertung.ofBool landw
   | .sacheinlage => .ja
   | .privatstiftung => .ja
@@ -339,9 +341,26 @@ def ausnahme5 : Ausnahme5 → Wertung
   | .bundOderLand d => beruft d
   | .nichtGeprueft => .offen
 
+/-- Reicht die gewählte Ausnahme des § 5 zu diesem Recht? § 5 lit c erfasst nur den Erwerb, bei dem der Übergeber „in das Eigentum einer
+    Person überträgt oder ihr in Bestand gibt“: Eigentum und Bestand. Die übrigen modellierten Ausnahmen sprechen vom Rechtserwerb: die
+    Rechte des § 4 Abs 1. Die Fälle des § 4 Abs 2 (Teilung, Sacheinlage, Privatstiftung) erreicht im Modell keine Ausnahme sicher (Lesart):
+    die Teilung ist kein Rechtserwerb, bei den beiden anderen ist es nicht entschieden. -/
+def Ausnahme5.reicht : Ausnahme5 → Recht → Bool
+  | .angehoerige _ _, .eigentum => true
+  | .angehoerige _ _, .bestand _ => true
+  | .angehoerige _ _, _ => false
+  | _, .teilung => false
+  | _, .sacheinlage => false
+  | _, .privatstiftung => false
+  | _, _ => true
+
+/-- Greift die Ausnahme für dieses Recht? Reicht sie nicht zu ihm, steht damit nicht fest, dass keine andere greift: `offen`. -/
+def ausnahme5Fuer (r : Recht) (a : Ausnahme5) : Wertung :=
+  if a = .keine then .nein else if a.reicht r then ausnahme5 a else .offen
+
 /-- Die Genehmigungspflicht nach § 4 nach den Ausnahmen des § 5: Pflicht und keine Ausnahme. -/
 def pflicht4 (art : Grundstuecksart) (r : Recht) (a : Ausnahme5) : Wertung :=
-  Wertung.und (genehmigung4 art r) (Wertung.nicht (ausnahme5 a))
+  Wertung.und (genehmigung4 art r) (Wertung.nicht (ausnahme5Fuer r a))
 
 /-! ## § 9 und § 10: Erklärung für unbebaute Baugrundstücke -/
 
@@ -409,7 +428,7 @@ def recht12Bau : Recht → Wertung
   | .gebrauchsrecht => .ja
   | .bestand b => Wertung.ofBool (b.eingetragen || bestandUeberZehnJahre b)
   | .sonstigeUeberlassung w => w
-  | .ueberlassungAndereNutzung _ => .nein
+  | .ueberlassungAndereNutzung _ => .offen
   | .teilung => .nein
   | .sacheinlage => .offen
   | .privatstiftung => .offen
@@ -420,6 +439,8 @@ def recht12Bau : Recht → Wertung
     (Rechte im Sinn des § 4). -/
 def recht12 (art : Grundstuecksart) (r : Recht) : Wertung :=
   if r = .originaerEigentum then .offen else
+  -- Die Teilung (§ 4 Abs 2 lit a) ist kein Erwerb eines Rechts im Sinn des § 4: offen.
+  if r = .teilung ∧ (art = .landwirtschaftlich ∨ art = .forstwirtschaftlich) then .offen else
   match art with
   | .bebautesBaugrundstueck => recht12Bau r
   | .unbebautesBaugrundstueck => recht12Bau r
@@ -527,7 +548,9 @@ theorem erbe_ausnahme :
     (für jede Grundstücksart und jedes Recht). -/
 theorem ausnahme_nichtgeprueft_offen (art : Grundstuecksart) (r : Recht) :
     pflicht4 art r .nichtGeprueft = if genehmigung4 art r = .nein then .nein else .offen := by
-  unfold pflicht4 ausnahme5
+  have h : ausnahme5Fuer r .nichtGeprueft = .offen := by
+    unfold ausnahme5Fuer; cases r <;> rfl
+  unfold pflicht4; rw [h]
   cases genehmigung4 art r <;> rfl
 
 example : pflicht4 .landwirtschaftlich .eigentum .nichtGeprueft = .offen ∧
@@ -546,8 +569,18 @@ theorem ausnahmen_beispiele :
 
 /-- **Ausgewiesen.** Ohne Ausnahme (`keine`) ist die Pflicht nach § 4 gleich der Genehmigungspflicht vor den Ausnahmen (für jedes Recht und jede Grundstücksart). -/
 theorem pflicht4_ohne_ausnahme (art : Grundstuecksart) (r : Recht) : pflicht4 art r .keine = genehmigung4 art r := by
-  unfold pflicht4 ausnahme5
+  have h : ausnahme5Fuer r .keine = .nein := rfl
+  unfold pflicht4; rw [h]
   cases genehmigung4 art r <;> rfl
+
+/-- § 5: Die Ausnahme unter Angehörigen (lit c) erfasst Eigentum und Bestand, nicht das Baurecht oder die Teilung; die
+    Kleinflächen-Ausnahme (lit d) erfasst den Rechtserwerb, nicht die Teilung. -/
+theorem ausnahme_reichweite :
+    pflicht4 .landwirtschaftlich .eigentum (.angehoerige .ehegatteOderPartner true) = .nein ∧
+    pflicht4 .landwirtschaftlich .baurecht (.angehoerige .ehegatteOderPartner true) = .offen ∧
+    pflicht4 .landwirtschaftlich .teilung (.angehoerige .ehegatteOderPartner true) = .offen ∧
+    pflicht4 .landwirtschaftlich .baurecht (.kleinflaeche 300 true true .ja) = .nein ∧
+    pflicht4 .landwirtschaftlich .teilung (.kleinflaeche 300 true true .ja) = .offen := by decide
 
 /-- **Ausgewiesen (entfaltet die Definition).** § 9: Bei bebauten Grundstücken gibt es nie eine Erklärungspflicht nach § 9 (für jedes Recht und jede Ausnahme). -/
 theorem bebaut_nie_erklaerung9 (r : Recht) (a : Ausnahme10) :
