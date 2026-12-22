@@ -322,6 +322,6 @@ example : nachfolgerForderungOk 1162000 1400000 17 = true ∧ nachfolgerForderun
 /-- Preisbasis: 12 Monate ja, 13 Monate nein. Vor Baubeginn: 1000 Euro bei 3,5 vH und 2 Jahren
     kommen mit 70 Euro Zinsen zurück. -/
 example : preisbasisOk 12 = true ∧ preisbasisOk 13 = false ∧
-    rueckerstattungVorBaubeginn 100000 350 2 = 107000 := by decide
+    rueckerstattungVorBaubeginn 100000 350 2 = 107000 ∧ rueckerstattungVorBaubeginn 10000000 350 1 = 10350000 := by decide
 
 end AustrianLawLean.WGG.Finanzierungsbeitrag

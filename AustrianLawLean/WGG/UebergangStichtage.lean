@@ -158,9 +158,7 @@ def jahreSeit2001 (aufloesung : Datum) : Nat := aufloesung.jahr - 2001
 
     @key p39/abs27/satz1 p39/abs27/lita p39/abs27/litb -/
 def rueckzahlung27 (bezug aufloesung : Datum) (betragAltCent : Nat) : Option Nat :=
-  if Datum.lt bezug ⟨2000, 7, 1⟩ then
-    if Datum.le aufloesung ⟨2000, 12, 31⟩ then some betragAltCent
-    else some (WGG.Finanzierungsbeitrag.rueckzahlung betragAltCent (jahreSeit2001 aufloesung))
+  if Datum.lt bezug ⟨2000, 7, 1⟩ then some (WGG.Finanzierungsbeitrag.rueckzahlung betragAltCent (jahreSeit2001 aufloesung))
   else none
 
 /-! ## Abs 31: vor 2007 begründetes Wohnungseigentum -/
@@ -327,7 +325,8 @@ theorem anwendbar31_grenzen :
 theorem abrechnung31_lit_b :
     restNachSchlussabrechnung31 ⟨2006, 1, 1⟩ 1000 300 200 = some 500 ∧
     restNachSchlussabrechnung31 ⟨2006, 1, 1⟩ 1000 900 200 = some 0 ∧
-    restNachSchlussabrechnung31 ⟨2007, 1, 1⟩ 1000 300 200 = none := by decide
+    restNachSchlussabrechnung31 ⟨2007, 1, 1⟩ 1000 300 200 = none ∧
+    restNachSchlussabrechnung31 ⟨2006, 12, 31⟩ 1000 300 200 = some 500 := by decide
 
 /-- Abs 32 und 33: Die Grenztage der alten Regeln und der Weiterverrechnung. -/
 theorem abs32_33_grenzen :
@@ -366,7 +365,7 @@ theorem abs36_ausnahme10a :
 theorem abs36_verfahren :
     verfahren36 ⟨2019, 8, 1⟩ none = .neu ∧ verfahren36 ⟨2018, 1, 1⟩ none = .neu ∧
     verfahren36 ⟨2018, 1, 1⟩ (some ⟨2019, 7, 31⟩) = .nichtGeregelt ∧
-    verfahren36 ⟨2018, 1, 1⟩ (some ⟨2019, 8, 1⟩) = .offen := by decide +kernel
+    verfahren36 ⟨2018, 1, 1⟩ (some ⟨2019, 8, 1⟩) = .offen ∧ verfahren36 ⟨2019, 8, 1⟩ (some ⟨2019, 8, 1⟩) = .neu := by decide +kernel
 
 /-- Abs 39 und 40: Nur Valorisierungen nach der Kundmachung. -/
 theorem valorisierung3940_faelle :

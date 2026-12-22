@@ -278,7 +278,9 @@ theorem altbau_abs11 :
     bewilligungsTag ⟨some ⟨1980, 1, 1⟩, some ⟨1981, 1, 1⟩, none, .ja⟩ = some ⟨1980, 1, 1⟩ ∧
     bewilligungsTag ⟨some ⟨1982, 1, 1⟩, some ⟨1981, 1, 1⟩, none, .ja⟩ = some ⟨1981, 1, 1⟩ ∧
     bewilligungsTag ⟨none, some ⟨1981, 1, 1⟩, none, .ja⟩ = none ∧
-    altbauNachAbs11 stichtagStammfassung ⟨some ⟨1979, 12, 31⟩, some ⟨1981, 1, 1⟩, some ⟨1978, 1, 1⟩, .ja⟩ = .nein := by
+    altbauNachAbs11 stichtagStammfassung ⟨some ⟨1979, 12, 31⟩, some ⟨1981, 1, 1⟩, some ⟨1978, 1, 1⟩, .ja⟩ = .nein ∧
+    altbauNachAbs11 stichtagStammfassung ⟨some ⟨1980, 1, 1⟩, some ⟨1980, 1, 1⟩, some ⟨1978, 1, 1⟩, .ja⟩ = .ja ∧
+    altbauNachAbs11 stichtagStammfassung ⟨none, some ⟨1981, 1, 1⟩, some ⟨1978, 1, 1⟩, .ja⟩ = .offen := by
   decide +kernel
 
 /-- Abs 8: ohne Ausschluss gilt dieses Gesetz; mit Ausschluss das alte Recht, soweit der Altbau feststeht. -/

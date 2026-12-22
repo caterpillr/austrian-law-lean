@@ -293,6 +293,7 @@ theorem abs1_mindestzahl :
 /-- Abs 3 und 3a, Grenztage und Grenzzahl. -/
 theorem abs3_fristen :
     verwaltungsvereinigung3 true 1999 (some ⟨1984, 3, 30⟩) = .ja ∧ verwaltungsvereinigung3 true 1999 (some ⟨1984, 3, 31⟩) = .offen ∧
+    verwaltungsvereinigung3 true 1999 (some ⟨1984, 4, 1⟩) = .offen ∧ verwaltungsvereinigung3a true 1999 (some ⟨2019, 8, 1⟩) = .ja ∧
     verwaltungsvereinigung3 true 1999 (some ⟨1984, 4, 2⟩) = .nein ∧ verwaltungsvereinigung3 true 2000 (some ⟨1980, 1, 1⟩) = .nein ∧
     verwaltungsvereinigung3 false 100 (some ⟨1980, 1, 1⟩) = .nein ∧ verwaltungsvereinigung3 true 100 none = .nein ∧
     verwaltungsvereinigung3a true 1999 (some ⟨2021, 7, 31⟩) = .ja ∧ verwaltungsvereinigung3a true 1999 (some ⟨2021, 8, 1⟩) = .offen ∧
@@ -334,7 +335,11 @@ theorem abs16_verfahren :
     verfahren16 ⟨1979, 1, 1⟩ none = .bisherig ∧ verfahren16 ⟨1979, 1, 1⟩ (some ⟨1980, 2, 1⟩) = .bisherig ∧
     verfahren16 ⟨1979, 4, 1⟩ none = .offen ∧ verfahren16 ⟨1979, 1, 1⟩ (some ⟨1979, 6, 1⟩) = .offen ∧
     verfahren16 ⟨1980, 2, 1⟩ none = .nichtGeregelt ∧
-    verfahren16 ⟨1978, 1, 1⟩ (some ⟨1979, 1, 1⟩) = .nichtGeregelt := by decide +kernel
+    verfahren16 ⟨1978, 1, 1⟩ (some ⟨1979, 1, 1⟩) = .nichtGeregelt ∧
+    verfahren16 ⟨1979, 3, 31⟩ none = .bisherig ∧ verfahren16 ⟨1979, 12, 31⟩ none = .offen ∧
+    verfahren16 ⟨1980, 1, 1⟩ none = .offen ∧ verfahren16 ⟨1980, 1, 2⟩ none = .nichtGeregelt ∧
+    verfahren16 ⟨1978, 1, 1⟩ (some ⟨1979, 3, 30⟩) = .nichtGeregelt ∧ verfahren16 ⟨1978, 1, 1⟩ (some ⟨1979, 3, 31⟩) = .offen ∧
+    verfahren16 ⟨1978, 1, 1⟩ (some ⟨1980, 1, 1⟩) = .offen ∧ verfahren16 ⟨1978, 1, 1⟩ (some ⟨1980, 1, 2⟩) = .bisherig ∧ verfahren16 ⟨1979, 4, 1⟩ (some ⟨1979, 5, 1⟩) = .nichtGeregelt := by decide +kernel
 
 /-- Abs 20: alle Kombinationen. -/
 theorem abs20_fassungen :
