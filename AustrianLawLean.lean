@@ -1394,6 +1394,7 @@ import AustrianLawLean.Fragen.Kundgebung
 import AustrianLawLean.Fragen.LandarbeitsG
 import AustrianLawLean.Fragen.Landesabgaben1
 import AustrianLawLean.Fragen.Landesabgaben2
+import AustrianLawLean.Fragen.LandesParteienfoerderung
 import AustrianLawLean.Fragen.Landespolizeistrafrecht
 import AustrianLawLean.Fragen.LandesProstitution
 import AustrianLawLean.Fragen.Landesumlagen
@@ -1904,6 +1905,7 @@ import AustrianLawLean.KtnBuG.Ausschank
 import AustrianLawLean.KtnCPG.Bewilligung
 import AustrianLawLean.KtnFischG.Fischkarte
 import AustrianLawLean.KtnFwG.Dienstpflicht
+import AustrianLawLean.KtnPFG.Foerderung
 import AustrianLawLean.KtnProstG.Querschnitt
 import AustrianLawLean.KtnSHG.Anspruch
 import AustrianLawLean.KtnSHG.Lebensunterhalt
@@ -2216,6 +2218,7 @@ import AustrianLawLean.SbgFischG.Fischkarte
 import AustrianLawLean.SbgGO.Gemeinderat
 import AustrianLawLean.SbgGVBG.Dienstverhaeltnis
 import AustrianLawLean.SbgLBG.Fristen
+import AustrianLawLean.SbgPFG.Foerderung
 import AustrianLawLean.SbgSHG.Ersatz
 import AustrianLawLean.SbgWFG.Foerderungswerber
 import AustrianLawLean.SchaumwStG.Aufhebung
@@ -2859,6 +2862,7 @@ import AustrianLawLean.VbgFwG.Dienstpflicht
 import AustrianLawLean.VbgJagdG.Jagdkarte
 import AustrianLawLean.VbgKBBG.Besuchspflicht
 import AustrianLawLean.VbgKJG.Querschnitt
+import AustrianLawLean.VbgPFG.Foerderung
 import AustrianLawLean.VbgWBFG.Foerderungswerber
 import AustrianLawLean.VbVG.Geldbusse
 import AustrianLawLean.VbVG.Ruecktritt

@@ -13,8 +13,19 @@
 #    „Bestand kann gesenkt werden“ (kein Fehler); dann `python3 verify/kernlogik.py --aktualisieren` und die Liste mitcommitten.
 #    Dazu eine Warnung (kein Fehler) für `def … : Bool`, die eine Wertung mit `.ja`/`.nein` vergleichen, ohne
 #    `Festgestellt`/`Feststehend`/`Entschieden` im Namen. Gezählt wird in verify/kernlogik.py (Kommentare vorher entfernt).
+#
+#   verify/check_sources.sh               # alles (so läuft es im Gate)
+#   verify/check_sources.sh --ohne-tests  # ohne die Selbsttests der Werkzeuge (verify/test_*.py), nur die Prüfungen am Bestand;
+#                                         # für verify/check_negative.sh, das dieselben Prüfungen viele Male aufruft
 set -euo pipefail
+tests=1
+case "${1:-}" in
+  "") ;;
+  --ohne-tests) tests=0 ;;
+  *) echo "unbekannte Option: $1" >&2; exit 2 ;;
+esac
 fail=0
+selbsttest() { if [ "$tests" = 1 ]; then python3 "verify/$1" || fail=1; fi; }
 python3 - <<'PY' || fail=1
 import re
 import sys
@@ -184,7 +195,7 @@ sys.exit(1 if fehler else 0)
 PY
 # 7. Kernlogik-Gate (Regeln 3 und 4 im Kopf dieser Datei): verify/kernlogik.py, gleiche Fehlerausgabe und Exit-Konvention
 python3 verify/kernlogik.py || fail=1
-python3 verify/test_kernlogik.py || fail=1
+selbsttest test_kernlogik.py
 # 8. Richtlinien-Gate (offline, konzepte/bmf-richtlinien.md Abschnitt 5c): prüft quellen/richtlinien/ (Pflichtfelder,
 #    Abrufdatum nicht in der Zukunft, Alter >= 180 Tage als Warnung, status != geaendert/entfallen), Fundstellen
 #    `<Kürzel> Rz <Nr>` in Lean-Dateien gegen das Register und den Ratchet verify/richtlinien_bestand.json.
@@ -197,32 +208,32 @@ python3 verify/hash_gate.py || fail=1
 # 10. Seiten „Gesetze“ (offline, Konzept abdeckung-grosse-gesetze.md): site/gesetze/*.json (Gliederung und Überschriften aus dem RIS,
 #    tools/gesetze_gliederung.py) und die erzeugten Seiten gegen stand.json: Zahlen, jede Norm auf einer Seite, Seitengröße.
 #    Dazu die Gruppen kleiner Gesetze (tools/gesetzesgruppen.py): Regel, höchstens eine Gruppe je Eintrag, Zahlen, Orte der Karte.
-python3 verify/test_gesetze.py || fail=1
-python3 verify/test_gesetzesgruppen.py || fail=1
+selbsttest test_gesetze.py
+selbsttest test_gesetzesgruppen.py
 #    Rechtsprechung als Tabelle in der API-Dokumentation und Detailseiten rechtsprechung/ (tools/rechtsprechung_seite.py): Parser, Ersetzung, Querverweise.
-python3 verify/test_rechtsprechung.py || fail=1
+selbsttest test_rechtsprechung.py
 # 11. Freiwillige Aufgaben und Hall of Fame (offline, kein GitHub-Zugriff).
-python3 verify/test_aufgaben.py || fail=1
-python3 verify/test_beitraege.py || fail=1
+selbsttest test_aufgaben.py
+selbsttest test_beitraege.py
 # 12. Zwischenspeicher (offline): Werkzeuge schreiben im git worktree in den `.ris-cache` des Haupt-Checkouts, damit geholte
 #    RIS-Texte das Entfernen des Worktrees überleben (tools/zwischenspeicher.py). Dazu Offline-Tests für tools/zitate.py und tools/cellar.py.
-python3 verify/test_zwischenspeicher.py || fail=1
-python3 verify/test_zitate.py || fail=1
+selbsttest test_zwischenspeicher.py
+selbsttest test_zitate.py
 #    Verteilen einer Schleife über viele Dateien auf höchstens vier Prozesse (tools/parallel.py, genutzt von verify/zitate_gate.py).
-python3 verify/test_parallel.py || fail=1
-python3 verify/test_zitate_gate.py || fail=1
-python3 verify/test_saetze_cache.py || fail=1
-python3 verify/test_grundrechte_karte.py || fail=1
-python3 verify/test_cellar.py || fail=1
+selbsttest test_parallel.py
+selbsttest test_zitate_gate.py
+selbsttest test_saetze_cache.py
+selbsttest test_grundrechte_karte.py
+selbsttest test_cellar.py
 # 13. Merge-Treiber für stand/*.json (offline, Wegwerf-Repo in /tmp): Dreiwegemerge je Eintrag und Datei, Konflikte, Byte-Gleichheit
 #    (tools/merge_stand.py, eingerichtet mit tools/git_einrichten.sh).
-python3 verify/test_merge_stand.py || fail=1
+selbsttest test_merge_stand.py
 # 14. Rechtsstand je Gesetz (tools/stand_daten.py): jede Datei in stand/ im Format, jeder Eintrag in der Datei seines
 #    Gesetzes, kein altes stand.json mehr. Werkzeuge lesen und schreiben den Stand nur über tools/stand_daten.py (laden,
 #    speichern, text, laden_rev), nie stand.json direkt (Ausnahmen: Tests mit eigenen Dateien, die Webseite schreibt
 #    eine Gesamtdatei zum Herunterladen).
 python3 tools/stand_daten.py pruefen || fail=1
-python3 verify/test_stand_daten.py || fail=1
+selbsttest test_stand_daten.py
 if grep -nE '(ROOT|root|wurzel)\s*/\s*"stand\.json"|:stand\.json"|open\("stand\.json"' tools/*.py site/*.py verify/*.py verify/*.sh \
     | grep -vE '^(tools/stand_daten\.py|verify/test_[a-z_]+\.py|site/build\.py:.*ziel / "stand\.json"):'; then
   echo "stand.json direkt gelesen oder geschrieben (siehe oben): über tools/stand_daten.py gehen"
@@ -231,17 +242,19 @@ fi
 # 15. Erzeugte Dateien (tools/module_erzeugen.py): AustrianLawLean.lean importiert alle Module (alphabetisch), site/module.md
 #    ist die Tabelle aus den Zeilen „-- Modultabelle:“ der Module plus site/module-text.md; beide wie erzeugt.
 python3 tools/module_erzeugen.py --pruefen || fail=1
-python3 verify/test_module_erzeugen.py || fail=1
+selbsttest test_module_erzeugen.py
 # 16. Prüfungsseiten-Formular-Gate (#903, AGENTS.md 3a): `formularText` jeder Prüfungsseite wird aus dem Lean-Wert erzeugt (Funktion mit Wert-Parameter,
 #     Parameter im Rumpf verwendet, `#eval` mit Wert); parameterlose Altfälle gibt es nicht mehr (ALT_BESTAND ist leer, darf nicht wachsen; sonst Ausgang 1).
 python3 verify/pruefungen_formular_gate.py || fail=1
-python3 verify/test_pruefungen_formular.py || fail=1
+selbsttest test_pruefungen_formular.py
 # 17. Kleine Vorschriften formal (tools/gruppen_formal.py): die erzeugten Instanzen `AustrianLawLean/Gruppen/*Daten.lean` stimmen mit dem überein,
 #     was der Erzeuger offline aus dem Zwischenspeicher erzeugt. Ohne Zwischenspeicher (z. B. in der CI) oder ohne die Texte der Gruppen darin
 #     nur die Offline-Tests.
-python3 verify/test_gruppen_formal.py || fail=1
+selbsttest test_gruppen_formal.py
 # Zählung der Umfangskarte: Instanzen formal erfasster Gruppen zählen als im Modell (tools/gruppen_erfasst.py, tools/umfang_karte.py), nie doppelt.
-python3 verify/test_umfang_karte.py || fail=1
+selbsttest test_umfang_karte.py
+# Kataloge und Vordrucke (site/katalog.json) und die beiden Anteile (tools/katalog.py).
+selbsttest test_katalog.py
 if [ -d .ris-cache ] || [ -d "$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null)/../.ris-cache" ]; then
   # Exit 2: dem Zwischenspeicher fehlen Texte der Gruppen (lokal oft unvollständig) – dann wie ohne Zwischenspeicher übersprungen
   rc=0; python3 tools/gruppen_formal.py --pruefen > /dev/null 2>&1 || rc=$?  # set -e: Exit-Code abfangen, nicht abbrechen
@@ -255,7 +268,7 @@ else
 fi
 # 18. Diagramm „Verweise“ der Seite Zivilprozess (tools/zpo_verweise.py): `AustrianLawLean/ZPO/DiagrammVerweiseDaten.lean` stimmt mit dem überein, was der Erzeuger
 #     aus den Modultabellen der ZPO-Module und den Textverweisen der ZPO (Zwischenspeicher) erzeugt. Ohne Zwischenspeicher (Ausgang 2) nur die Offline-Tests.
-python3 verify/test_zpo_verweise.py || fail=1
+selbsttest test_zpo_verweise.py
 rc=0; python3 tools/zpo_verweise.py --pruefen > /dev/null 2>&1 || rc=$?  # set -e: Exit-Code abfangen, nicht abbrechen
 if [ "$rc" = 2 ]; then
   echo "zpo_verweise --pruefen übersprungen (kein Zwischenspeicher mit der Gesamtfassung der ZPO)"
@@ -263,12 +276,14 @@ elif [ "$rc" != 0 ]; then
   python3 tools/zpo_verweise.py --pruefen || true; fail=1
 fi
 # 19. Dasselbe für die Seite Strafprozess (tools/stpo_verweise.py, `AustrianLawLean/StPO/DiagrammVerweiseDaten.lean`).
-python3 verify/test_stpo_verweise.py || fail=1
+selbsttest test_stpo_verweise.py
 rc=0; python3 tools/stpo_verweise.py --pruefen > /dev/null 2>&1 || rc=$?
 if [ "$rc" = 2 ]; then
   echo "stpo_verweise --pruefen übersprungen (kein Zwischenspeicher mit der Gesamtfassung der StPO)"
 elif [ "$rc" != 0 ]; then
   python3 tools/stpo_verweise.py --pruefen || true; fail=1
 fi
-[ "$fail" = 0 ] && echo "OK: Quellen"
+if [ "$fail" = 0 ]; then
+  if [ "$tests" = 1 ]; then echo "OK: Quellen"; else echo "OK: Quellen (ohne Selbsttests)"; fi
+fi
 exit "$fail"
