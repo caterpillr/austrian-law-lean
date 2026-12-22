@@ -1,6 +1,10 @@
 import AustrianLawLean.ABGB.Kauf
 import AustrianLawLean.ABGB.Pfandrecht
 import AustrianLawLean.GBG.Eintragung
+import AustrianLawLean.GBG.Gesuchsverbesserung
+import AustrianLawLean.GBG.Loeschungsklage
+import AustrianLawLean.GBG.RangordnungWirkung
+import AustrianLawLean.GBG.Streitanmerkung
 import AustrianLawLean.GBG.Rechtfertigung
 import AustrianLawLean.GBG.Urkundennachweis
 import AustrianLawLean.GBG.Vormerkung
@@ -91,6 +95,47 @@ open GBG.Urkundennachweis in
 theorem vollmacht_vier_jahre_alt :
     vollmachtGenuegt true .allgemein ⟨2022, 12, 22⟩ ⟨2026, 12, 22⟩ = .nein ∧
       vollmachtGenuegt true .bestimmtesGeschaeft ⟨2022, 12, 22⟩ ⟨2026, 12, 22⟩ = .ja := by
+  decide
+
+open GBG.RangordnungWirkung in
+/-- **Frage:** Ich habe am 10. März 2026 die Rangordnung für den Verkauf meiner Wohnung bewilligt bekommen. Wie lange
+    schützt sie?
+    **Antwort:** Ein Jahr ab der Bewilligung (§ 55 GBG); der Beschluss nennt den letzten Kalendertag. Ein Gesuch am 10. März
+    2027 ist noch in der Frist, am 11. März nicht mehr. Ob ein letzter Tag, der auf ein Wochenende oder einen Feiertag fällt,
+    auf den nächsten Werktag rückt, ist für diese Frist nicht belegt und bleibt offen. Das Gesuch braucht außerdem die
+    Ausfertigung des Beschlusses (§ 56 Abs 1); sonst bleibt nur der Rang des eigenen Gesuchs. -/
+theorem rangordnung_ein_jahr :
+    gesuchInFrist55 ⟨2026, 3, 10⟩ none ⟨2027, 3, 10⟩ = .ja ∧ gesuchInFrist55 ⟨2026, 3, 10⟩ none ⟨2027, 3, 11⟩ = .nein ∧
+      rangZukommend56 true false .ja .ja = .nein := by
+  decide
+
+open GBG.Gesuchsverbesserung in
+/-- **Frage:** Meinem Grundbuchsgesuch liegt eine Urkunde nicht bei. Ist jetzt alles verloren?
+    **Antwort:** Nicht unbedingt. Fehlt eine Urkunde, ist das ein verbesserbares Formgebrechen: Das Gericht setzt eine Frist
+    von höchstens einer Woche, und wer sie einhält, gilt als beim ersten Einlangen angekommen (§ 82a Abs 1 und 2 GBG). Die
+    Urkunde muss aber damals schon in der nötigen Form bestanden haben, das Gesuch darf nicht auch sonst abzuweisen sein, und
+    bei einem Antrag auf Anmerkung der Rangordnung gibt es keine Verbesserung. Geschieht in der Frist nichts, gilt der Antrag
+    als zurückgenommen. Das Beispiel ist ein Gesuch aus 2026. -/
+theorem urkunde_fehlt :
+    verbesserungsauftrag ⟨2026, 3, 2⟩ false false (.urkundeFehlt true) = .ja ∧
+      verbesserungsauftrag ⟨2026, 3, 2⟩ false false (.urkundeFehlt false) = .nein ∧
+      verbesserungsauftrag ⟨2026, 3, 2⟩ true false (.urkundeFehlt true) = .nein ∧
+      folge82a ⟨2026, 3, 13⟩ ⟨2026, 3, 2⟩ (.verbessert ⟨2026, 3, 13⟩) = .giltAlsAmErstenEinlangen ∧
+      folgeMitHinweis ⟨2026, 3, 13⟩ ⟨2026, 3, 2⟩ true .nichts = .zurueckgenommen := by
+  decide
+
+open GBG.Loeschungsklage GBG.Streitanmerkung in
+/-- **Frage:** Jemand wurde mit einem gefälschten Kaufvertrag als Eigentümer meines Hauses eingetragen. Was kann ich tun?
+    **Antwort:** Auf Löschung klagen und gleichzeitig die Streitanmerkung beantragen (§ 61 GBG); was danach erworben wird,
+    fällt dann mit. Gegen Dritte, die schon davor gutgläubig erworben haben, läuft bei ordnungsgemäßer Verständigung eine
+    kurze Frist: Anmerkung innerhalb der Rekursfrist und Klage binnen weiterer 60 Tage (§ 63); ohne Verständigung drei Jahre
+    ab dem Gesuch um die Eintragung (§ 64). Mit einer Strafanzeige kommt die Anmerkung nach § 66 dazu. Wann die Rekursfrist
+    endet, hängt von der Zustellung ab und wird hier nicht berechnet. Holen Sie rasch Rechtsberatung. -/
+theorem faelschung_loeschen :
+    streitanmerkung61 true true true true = .ja ∧ urteilWirktGegen61 20 21 = .ja ∧
+      klagerecht63 true true ⟨2026, 3, 31⟩ (some ⟨2026, 4, 2⟩) ⟨2026, 3, 1⟩ ⟨2026, 4, 2⟩ .ja = .erloschen ∧
+      klagerecht63 true true ⟨2026, 3, 31⟩ (some ⟨2026, 4, 2⟩) ⟨2026, 3, 1⟩ ⟨2026, 4, 2⟩ .nein = .nichtVerfristetGegenSchlechtglaeubige ∧
+      anmerkung66 .ja .ja true true = .ja := by
   decide
 
 /-! ## Schenkung in der Familie -/

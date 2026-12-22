@@ -51,15 +51,16 @@ Keine eigene; das Modell setzt nur den Wortlaut um.
 
 **Annahmen:** Zeitpunkte sind ganze Zahlen (etwa Tage seit einem Bezugspunkt); ein kleinerer Wert
 ist früher. Die Frist ist der im Beschluss genannte Kalendertag (§ 55 Satz 2), also ein Parameter;
-die Berechnung „ein Jahr nach Bewilligung“ ist nicht modelliert. Die Einhaltung der übrigen Pflichten
-(Betrag nicht überschritten, Vorlage des Beschlusses) wird als erfüllt angenommen.
+die Berechnung „ein Jahr nach Bewilligung“, die Vorlage des Beschlusses und die Löschung der
+Zwischeneintragungen stehen in `GBG.RangordnungWirkung` (§§ 55 bis 57); hier wird die Einhaltung der
+übrigen Pflichten (Betrag nicht überschritten, Vorlage des Beschlusses) als erfüllt angenommen.
 
 ## Nicht modelliert
 
-Bedingungen in der Anmerkung der Verpfändung (§ 53 Abs 1 Satz 3), Anmerkung der Abtretung oder
-Löschung von Hypotheken (§ 53 Abs 2), Rangordnungserklärung (§ 53 Abs 4), Löschung nachrangiger
-Eintragungen (§ 57 Abs 1), Insolvenz (§ 56 Abs 3), Rangvorbehalt und Rangänderung (§§ 30 ff),
-Befriedigungsrang im Zwangsversteigerungsverfahren.
+Gesuch und Bedingungen (§§ 53, 54, 57a: `GBG.RangordnungGesuch`), Löschung nachrangiger
+Eintragungen (§ 57 Abs 1) und Insolvenz (§ 56 Abs 3: `GBG.RangordnungWirkung`), Löschungsrangordnung
+(§§ 58, 59: `GBG.Pfandstelle`), Rangvorbehalt und Rangänderung (§§ 30 ff), Befriedigungsrang im
+Zwangsversteigerungsverfahren.
 
 Keine Rechtsauskunft. Siehe README.
 -/
