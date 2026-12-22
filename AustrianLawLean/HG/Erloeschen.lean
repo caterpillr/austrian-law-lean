@@ -122,6 +122,8 @@ Verwaltungsgerichtshof, „HG §59“ beim Verfassungsgerichtshof: jeweils 0 Tre
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 44, 55, 59, 63a HG | `erloeschenMindest_wie_ug`, `erloeschenMindest_nein_ohne_pflicht`, `erloeschenMindest_monoton_ects`, `rechtzeitig_gdw_beide`, `aufhebungsfrist_nicht_frueher`
+
 namespace AustrianLawLean.HG.Erloeschen
 
 open AustrianLawLean.Grundlagen

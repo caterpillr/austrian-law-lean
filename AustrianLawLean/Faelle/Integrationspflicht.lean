@@ -42,6 +42,8 @@ RIS, Fassung vom 13. Dezember 2026, CC BY 4.0: Integrationsgesetz §§ 3 bis 6 (
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 7.23: Drei Personen, drei verschiedene Pflichten nach dem Integrationsgesetz | `person_a_verzug`, `person_a_dauerdelikt`, `person_a_strafbar`, `person_a_gutachten`, `person_b_altfall`, `person_c_deutschkurs_ohne_pflicht`
+
 namespace AustrianLawLean.Faelle.Integrationspflicht
 
 open AustrianLawLean.Grundlagen

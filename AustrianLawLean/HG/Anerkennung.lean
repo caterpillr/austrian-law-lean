@@ -84,6 +84,8 @@ Abgefragt (`ris.py judikatur`, 13. 12. 2026): „HG 2005 §56“ und „HG 2005 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 52 Abs 8, 56 HG | `hoechstausmass_zusammen`, `hoechstausmass_monoton`, `pauschalHoechstmass_monoton`, `entscheidungsfrist_nicht_frueher`
+
 namespace AustrianLawLean.HG.Anerkennung
 
 open AustrianLawLean.Grundlagen

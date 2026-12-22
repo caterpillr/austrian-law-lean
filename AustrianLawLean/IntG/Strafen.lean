@@ -75,6 +75,8 @@ Verfolgungsverjährung nicht bereits mit dem Ablauf der vom Gesetz zugestandenen
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 23 Integrationsgesetz, VwGH Ro 2019/22/0002, Ra 2023/01/0120 | `strafrahmen_ordnung`, `strafrahmen_grenzen`, `kein_verzug_nie_strafbar`, `verjaehrung_beginnt_mit_nachholung`, `dauerdelikt_beispiel`, `vom_fristende_verjaehrt`
+
 namespace AustrianLawLean.IntG.Strafen
 
 open AustrianLawLean.Grundlagen

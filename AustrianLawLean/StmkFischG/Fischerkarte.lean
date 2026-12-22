@@ -114,6 +114,8 @@ Treffer (VwGH 10. 3. 1977, 1661/76) betrifft das Fischereigesetz 1964 und das Wa
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 9, 10, 26, 30 Stmk. FischG 2000, VwGH 2000/03/0319 | `unter14_begleitet_ohne_karte`, `abgabe_2026_2027`, `stimmt_mit_landesabgaben`, `pruefungsumfang_teilbefreiung`, `verweigern_monoton`, `gastkarte_lesarten_unterscheiden_sich_nur_am_letzten_tag`
+
 namespace AustrianLawLean.StmkFischG.Fischerkarte
 
 open AustrianLawLean.Grundlagen

@@ -88,6 +88,8 @@ Keine eigene festgestellt (nur Wortlaut ohne Rechtssatz).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3 bis 6, 16a, 28 Abs 1 Integrationsgesetz | `vertriebene_nur_deutschkurs`, `drittstaat_wertekurs_nur_mit_sozialhilfe`, `alter_grenze_beidseitig`, `alter_bleibt`, `altfall_ohne_deutschkurs_und_pflicht`, `altfall_wertekurs_mit_sozialhilfe`, `ohne_statusdatum_offen`, `mitwirkung_nie_ohne_erklaerung`
+
 namespace AustrianLawLean.IntG.Zielgruppen
 
 open AustrianLawLean.Grundlagen
