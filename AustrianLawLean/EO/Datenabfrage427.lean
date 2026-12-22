@@ -86,6 +86,7 @@ Das Modul `Datenabfrage427` bildet §§ 427 bis 431 EO in Definitionen und Sätz
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Die Zeiträume (ein Monat, ein Jahr, zwei Jahre, zehn Jahre) sind Zeiträume, keine Fristen für Handlungen: keine Verschiebung an freien Tagen. Die Zählweise ist der Tag gleicher Zahl, fehlt er, der letzte Tag des Monats.
 * Der letzte in die Daten aufgenommene Exekutionsschritt liegt nicht vor der Bewilligung. Für ein Verfahren ganz ohne aufgenommenen Schritt sagt das Modell nichts.
 * Zwecke, Bescheinigungen, ‚geeignete Maßnahmen‘, Erforderlichkeit und gerichtliche Strafbarkeit sind Eingaben.

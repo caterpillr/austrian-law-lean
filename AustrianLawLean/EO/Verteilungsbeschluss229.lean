@@ -171,6 +171,7 @@ Das Modul `Verteilungsbeschluss229` bildet §§ 229 bis 234 EO in Definitionen u
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`); nach einem Beitritt kommt es auf den Antrag des führenden betreibenden Gläubigers an (§ 502 Abs 5). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Rechtsfolge = `besteht`; ‚kann nicht‘, ‚sind … nicht beizuziehen‘, ‚wird weder … verwirkt‘ = `ausgeschlossen`; ‚nur im Umfange‘ = außerhalb des Umfangs `ausgeschlossen`; ‚können‘ = Befugnis (`besteht`); Schweigen des Textes = ‚nicht geregelt‘.
 * Beträge in Cent. Ladung, Anlage von Beträgen, Rechtskraft, Bekanntgabe, Ausweis, Antrag, Erscheinen, Widerspruch, Anfechtung, Befriedigung, Gesetzwidrigkeit sind Tatsachen; streitige Tatumstände, Schwierigkeiten, Benachteiligung, anderer Vertreter und Gefährdung sind Wertungen; das Widerspruchsrecht nach § 213 ist Eingabe (Ausgang).
 * Tage als `KalenderTag`; Monats- und Jahresfristen über `Grundlagen.Datum.plusMonate` und `plusJahre` mit offenem Rahmen (`Bewilligung7.rahmen7`), die Rekursfrist über `Rekurs65.rekursfristEnde65`.

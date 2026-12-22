@@ -79,6 +79,7 @@ Das Modul `Durchfuehrung276` bildet §§ 276, 277 und 277a EO in Definitionen un
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Rechtsfolge = `besteht`; ‚kann‘ = Befugnis (`besteht`); ‚erst dann … wenn‘ = notwendige Bedingung (fehlt sie, `ausgeschlossen`); ‚vorerst nur diese‘ = für die anderen `ausgeschlossen`; ‚unzulässig‘ und ‚unwirksam‘ = `ausgeschlossen`; ‚brauchen kein Vadium‘ = keine Pflicht (`ausgeschlossen`); Schweigen des Textes = ‚nicht geregelt‘.
 * Beträge in Cent. Ort, Schätzung, Verwahrung, Auswahl der Gegenstände, gemachte Angaben, geprüfte Betriebstauglichkeit, Beschreibung, Zahl der Fotos, vorhandenes und angeschlossenes Gutachten, Gebote, Ausschluss und Tage sind Tatsachen; ‚größere Mengen gleichartiger Gegenstände‘, ‚gewährleistet‘, ‚anzunehmen‘ und ob ein Programm ein Sniper-Programm ist, sind Wertungen.
 * Die Betriebstauglichkeit ist nur anzugeben, wenn sie im Rahmen der Schätzung geprüft wurde.

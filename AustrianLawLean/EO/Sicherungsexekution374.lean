@@ -175,6 +175,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 374 (40 T
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * ‚kann nur … bewilligt werden‘: die genannten Mittel sind zulässig (‚besteht‘), alle anderen ausgeschlossen. ‚hat … zu unterbleiben‘, ‚hat … anzuordnen‘, ‚sind … aufzuheben‘ sind Pflichten; ‚darf erst‘ eine Sperre.
 * Beträge in Cent. ‚grobe Fahrlässigkeit‘ (§ 376 Abs 2 Satz 2) ist je für Einleitung und Fortsetzung eine Wertung; die Befreiung verlangt, dass keine vorliegt. Die ‚hinlängliche Sicherstellung‘ ist Wertung.
 * Verzinsliche Forderungen: Die Zinsen für die ganze Zeit sind Eingabe in Cent, nicht nach einer Zinsformel gerechnet, weil § 376 keine nennt.

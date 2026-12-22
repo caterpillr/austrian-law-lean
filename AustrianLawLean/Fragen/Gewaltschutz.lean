@@ -64,7 +64,7 @@ open EO.Gewaltschutz in
     EO darf längstens sechs Monate dauern, das Kontakt- und Annäherungsverbot nach § 382c EO längstens
     ein Jahr (§ 382e EO); sieben Monate nach § 382b und 13 Monate nach § 382c wären zu lang.
     **Angenommen (Tatsachen/Voreinstellungen):** `koerperlicherAngriff := true`, `antrag := true`
-    (Voreinstellung).
+    (Voreinstellung); der Antrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 7 EO).
     **Angenommen (Wertungen):** `zusammenlebenUnzumutbar := .ja`, `dringendesWohnbeduerfnis := .ja`
     (für § 382b) sowie `zusammentreffenUnzumutbar := .ja` und `schwerwiegendeInteressenGegenMittel := .nein`
     (für § 382c; `psychischBeeintraechtigend` bleibt wegen des körperlichen Angriffs `offen`). Ohne

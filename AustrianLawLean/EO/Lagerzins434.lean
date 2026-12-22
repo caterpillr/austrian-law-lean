@@ -46,6 +46,7 @@ Das Modul `Lagerzins434` bildet §§ 433 und 434 EO in Definitionen und Sätzen 
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Ein Tag der Lagerung zählt, wenn er zwischen dem ersten und dem letzten Tag (Eingaben) liegt, beide mitgerechnet.
 * Bei Verwahrung nach § 259 beginnt die Monatszählung mit dem ersten Verwahrungstag.
 * ‚Nicht rechtzeitig weggebracht‘ (Z 2) ist eine Wertung; § 434 nennt dort keine Frist. Das Ende nennen Z 2 und Z 3 nicht: Weil der Lagerzins ‚für die Lagerung‘ zu entrichten ist (Abs 1 Satz 1), läuft er bis zum Tag, an dem die Sache weggebracht oder abgeholt wird, dieser mitgerechnet.

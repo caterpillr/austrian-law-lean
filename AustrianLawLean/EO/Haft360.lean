@@ -78,6 +78,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 360 (3 Tr
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: ‚darf nur … wenn‘, ‚darf … erst dann … wenn‘, ‚muss‘ = notwendige Bedingung (sonst ausgeschlossen); ‚kann nicht‘ und ‚ist nicht … abhängig zu machen‘ = ausgeschlossen; ‚ist … zu entlassen‘, ‚ist … aufzuheben‘ = Pflicht (‚besteht‘). Bei `verhaftung360`, `person360` und `verhaengungNach361` heißt ‚besteht‘ Befugnis.
 * Eigenschaften des Haftlokals, Haftbefehl, Zustellung, Anzeige, Verständigung, Tage, Haftdauer und frühere Hafttage sind Tatsachen; Gesundheitsgefahr, Notwendigkeit und Vorsorge der Stellvertretung und Beweis sind Wertungen.
 * Monate werden nach dem Kalender ab dem Beginn gerechnet (`Handlung353.Dauer354.tageAb`), nicht als feste Zahl von Tagen; der Beginn der Haft steht bei der Verhängung als Eingabe fest.

@@ -142,6 +142,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 50 (3 Treffer, alle gelesen
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht und Befugnis = `besteht`; ‚keine Anwendung‘, ‚wirkungslos‘, ‚weder … noch … geboten‘, ‚ohne‘, ‚nicht zuzustellen‘, ‚nicht erforderlich‘ und ‚bedarf es nicht‘ = `ausgeschlossen`; ‚nur dann‘ = notwendige Bedingung (erfüllt: ‚nicht geregelt‘); der Text schweigt = ‚nicht geregelt‘.
 * Das Verfahren (Exekutionsverfahren oder Prozess nach der ZPO), ob die EO für den Fall einen Gerichtsstand anordnet, das Gericht, das Rechtsmittel, die Form, die vorgelegten Urkunden und die Titelzahl sind Tatsachen (Eingaben); Bestimmtheit des Anspruchs, vollständige Wiedergabe, wesentliche Angaben, Vollständigkeit der Angaben und die Gefahr der Rangverschiebung sind Wertungen.
 * Beträge, Zinsen und Wertsicherung prüft das Modul nur auf ihre Angabe; ihre Höhe und die Deckung durch den Titel rechnen `Bewilligung7` und das Bewilligungsverfahren.

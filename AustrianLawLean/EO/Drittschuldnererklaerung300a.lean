@@ -129,6 +129,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 300a (6 T
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Befugnis = ‚besteht‘; ‚nicht entgegen‘ = ‚ausgeschlossen‘; ‚nur … sobald‘, ‚erst … sobald‘ als notwendige Bedingung; Schweigen = ‚nicht geregelt‘. Bei `entgegen300a` heißt ‚besteht‘, dass der Vorgang der Erfassung entgegensteht.
 * Tage als `KalenderTag`, Beträge in Cent. Abtretung, Verpfändung, Anzeige, Antrag, Bestellung, Ermittlung, Zustellung, Abgabe, Erfüllung, Obsiegen, Beendigung, Überweisung, Einbehalt und Verfahrenshilfe sind Tatsachen; Reihenfolge am selben Tag, Publizität, Verschulden, Ursächlichkeit und die Voraussetzungen des § 43 Abs 2 ZPO sind Wertungen.
 * Unmögliche Eingaben ergeben none: mehr übertragen als die Forderung, Abgabe oder Stichtag vor der Zustellung des Auftrags, Verständigung oder Stichtag vor der Beendigung, null Gläubiger, ein erloschenes und nicht wieder aufgelebtes Pfandrecht (`begruendung300a`), ein Antrag nach § 289 auf nichts.

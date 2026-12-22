@@ -95,6 +95,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 387 (60 T
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Antrag auf die einstweilige Verfügung ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 7 EO, `Uebergang502`). Für ältere Anträge gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Gerichte werden wie in `JN.Zustaendigkeit` durch die Nummer ihres Sprengels bezeichnet; die Gerichtsstände sind der Stand zur Zeit der ersten Antragstellung; ‚allgemeiner Gerichtsstand in Streitsachen‘ rechnet `JN.Zustaendigkeit.allgemeineGerichtsstaende` (§ 66 JN, Wohnsitz und gewöhnlicher Aufenthalt).
 * ‚zuständig‘ = ‚besteht‘, jedes andere Gericht ‚ausgeschlossen‘.
 * Ob ein Fall dringend ist, ist Wertung.

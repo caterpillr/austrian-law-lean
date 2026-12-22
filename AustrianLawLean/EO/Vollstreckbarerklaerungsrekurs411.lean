@@ -86,6 +86,8 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, erste 10 Treffer: heutige Zäh
 
 * Die längere Frist von acht Wochen gibt es nur für den Antragsgegner: für seinen Rekurs an die zweite Instanz gegen eine Stattgabe und für seine Beantwortung des Rekurses an die zweite Instanz gegen eine Abweisung, je nur ohne inländischen Wohnsitz oder Sitz und bei erster Beteiligung (`rekursfristTage411_acht`, `beantwortungsfristTage411_acht`).
 
+**Annahme (Übergangsrecht):** Die Gesamtreform 2021 hat diese Bestimmungen im Wortlaut nicht geändert, der Stichtag des § 502 Abs 1 EO (`Uebergang502`) ändert das Ergebnis also nicht. Angenommen ist, dass der ausländische Exekutionstitel nach dem 1. Jänner 2017 für vollstreckbar erklärt wird (§ 498 Abs 10 EO).
+
 **Annahmen:** Ob der Antragsgegner einen Wohnsitz oder Sitz im Inland hat, ob der Schriftsatz die erste Möglichkeit der Beteiligung ist, die Zustellung, die Rechtskraft im Ursprungsstaat und die Aktenkundigkeit sind Eingaben.
 
 ## Mutationstest

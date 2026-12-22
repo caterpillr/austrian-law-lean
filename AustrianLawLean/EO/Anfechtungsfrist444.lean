@@ -9,7 +9,7 @@ Das Modul rechnet die Zeiträume, in denen eine anfechtbare Rechtshandlung vorge
 Anfechtung, §§ 439 und 440), als Baustein für die Anfechtungsgründe, und die Hemmung ihres Ablaufs nach § 444.
 
 **Annahme (Übergangsrecht, § 502 Abs 8 EO, `NOR40237142`):** Die Rechtshandlung liegt nach dem 30. Juni 2021; nur dann gilt § 444. Das Modul
-rechnet bloß die Zeiträume und prüft das nicht; ob die EO für die Handlung gilt, prüft `Rechtshandlung438.nachStichtag502` (in
+rechnet bloß die Zeiträume und prüft das nicht; ob die EO für die Handlung gilt, prüft `Rechtshandlung438.uebergang438` (in
 `Anfechtungsgruende439.anfechtbar439`). Für frühere Handlungen gilt § 9 AnfO.
 
 Fassung: RIS, geltende Fassung vom 22. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 444 (`NOR40233974`).

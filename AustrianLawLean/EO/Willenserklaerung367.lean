@@ -125,6 +125,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 367 (43 T
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: ‚gilt … als abgegeben‘, ‚können … geltend gemacht werden‘, ‚schließt … in sich‘ und ‚hat … zu bezeichnen‘ = ‚besteht‘; ‚erst mit‘ = notwendige Bedingung (sonst ausgeschlossen); ‚sobald‘ ist hinreichend, vorher nicht geregelt; ‚nicht berührt‘ = ausgeschlossen. Bei `abgegeben367` und `einschluss369` heißt ‚besteht‘, dass die Wirkung eintritt, bei `weg367` und `klage368` Befugnis, bei `bezeichnung369` Pflicht.
 * Tage der Rechtskraft, der Vollstreckbarkeit und der Bewirkung, Sicherstellung, Stand der Exekution, Verzicht, Gericht und Inhalt des Kostenantrags sind Tatsachen; wörtliche Anführung, Beweis der Gegenleistung und Bestand des Anspruchs sind Wertungen.
 * Am Tag des Eintritts gilt die Wirkung für den ganzen Tag.

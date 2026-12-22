@@ -189,6 +189,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text. Unter der geltenden Nummer: §
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`); nach einem Beitritt kommt es auf den Antrag des führenden betreibenden Gläubigers an (§ 502 Abs 5). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung wie `EO.Termin177`: Pflicht, Befugnis oder Rechtsfolge = `besteht`; ausdrücklich verneint (‚nur insoweit‘, ‚ohne Anspruch‘, ‚dürfen nicht‘) = `ausgeschlossen`; Norm schweigt = ‚nicht geregelt‘; ‚kann … wenn‘ ohne Umkehrschluss.
 * Beträge in Cent; Ränge im Grundbuch als Zeitpunkt des Einlangens (Zahl, wie `GBG.Rangordnung`); die Deckung einer Last nach ihrem Rang ist Eingabe (die Verteilung rechnen §§ 209 ff).
 * Eine abweichende Festlegung nach § 146 Abs 1 Z 4 (`Schaetzung140.festlegung146`) liest dieses Modul nicht; es rechnet die gesetzliche Regel.

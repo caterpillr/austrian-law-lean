@@ -1,5 +1,6 @@
 import AustrianLawLean.EO.Exekutionstitel1
 import AustrianLawLean.JN.Zustaendigkeit
+import AustrianLawLean.EO.Uebergang502
 
 /-!
 # Sachliche und örtliche Zuständigkeit des Exekutionsgerichts (§§ 3, 4, 5, 5a EO)
@@ -57,6 +58,8 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 3 (76 Treffer; nur die erst
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **‚zuerst bewilligt‘ am selben Tag (§ 5 Abs 2 und 3):** Haben zwei Gerichte die Exekution am selben Tag bewilligt, sagt der Text nicht, welches zuerst bewilligt hat; die Stunde ist nicht Eingabe: `offen` (`ueberweisung5`).
+* **Alte und neue Verfahren nebeneinander (§ 5 Abs 2 und 3, § 502 Abs 1):** Ob ein Verfahren mit Antrag bis 30. Juni 2021 bei der Zahl der Gerichte und bei ‚zuerst bewilligt‘ mitzählt, sagt der Text nicht: `offen`, wenn es darauf ankommt (`ueberweisung5_stichtag`).
+* **Mehrere Gerichte nach § 502 Abs 4:** Abs 4 spricht von ‚dem‘ zuständigen Bezirksgericht. Sind mehrere zuständig und dort Verfahren anhängig oder ist auch das bisherige zuständig: `offen` (`ueberweisungAlt502`).
 * **Mehrere neue allgemeine Gerichtsstände (§ 5a Satz 1):** Verlegt der Verpflichtete seinen Gerichtsstand und hat er danach mehrere, sagt der Text nicht, an welches Gericht zu überweisen ist: `offen` (`ueberweisung5a`).
 * **‚nur dann … wenn‘ (§ 5 Abs 3, § 5a Satz 2):** Die Eignung ist notwendige Bedingung. Die Pflicht zur Überweisung steht in § 5 Abs 3 im selben Satz (‚sind … zu überweisen‘), in § 5a in Satz 1; ist die Eignung gegeben, gilt diese Pflicht (`besteht`).
 * **Drittschuldner mit mehreren allgemeinen Gerichtsständen (§ 4 Abs 2 Satz 2):** Nach § 66 Abs 3 JN ist bei jedem dieser Gerichte ein allgemeiner Gerichtsstand begründet; die Forderung ist deshalb an jedem belegen, und jedes dieser Bezirksgerichte ist nach § 4 Abs 2 zuständig (`belegenheit4`).
@@ -72,13 +75,14 @@ Das Modul `Zustaendigkeit3` bildet §§ 3, 4, 5 und 5a EO in Definitionen und S�
 
 **Annahmen:**
 
+* **Übergangsrecht:** §§ 3 bis 5a gelten in der geltenden Fassung nur für Verfahren, in denen der Exekutionsantrag nach dem 30. Juni 2021 bei Gericht eingelangt ist (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). `ueberweisung5` und `ueberweisung5a` prüfen das, die übrigen Funktionen setzen es voraus; die Überweisung älterer Verfahren auf bewegliche Sachen rechnet `ueberweisungAlt502` (§ 502 Abs 4).
 * Kodierung: Zuständigkeit oder Pflicht zur Überweisung = `besteht`; ‚nur dann … wenn‘ nicht erfüllt oder ‚nicht umfasst‘ = `ausgeschlossen`; der Text schweigt (anderes Gericht, andere Exekutionsart, eine andere Bestimmung geht vor) = ‚nicht geregelt‘. Eine örtliche Zuständigkeit eines anderen Gerichts schließt § 4 nicht aus (kein ‚nur‘).
 * Gerichte und Sprengel sind natürliche Zahlen als Kennung des Bezirksgerichts; die allgemeinen Gerichtsstände kommen aus `JN.Zustaendigkeit.Gerichtsstandslage` (Wohnsitze und gewöhnliche Aufenthalte, nur inländische Sprengel; der Sitz einer juristischen Person nach § 75 JN ist dort nicht modelliert und wird als Wohnsitz eingegeben). Doppelte Sprengel zählen einmal.
 * Ob eine andere Bestimmung der EO vorgeht (§ 3, § 4 Abs 1), ist eine Wertung. Die Eignung nach § 5 Abs 3 und § 5a Satz 2 ist eine Wertung je Fall (die drei Zwecke zusammen). §§ 3 bis 5a enthalten keine Frist; Tage (`KalenderTag`) braucht das Modell nur für ‚zuerst bewilligt‘.
 
 ## Mutationstest
 
-`tools/mutiere.py` mit `-j 1` (voller Lauf): 46 Mutanten, 34 gültig, 34 getötet, 0 überlebt, 12 ungültig.
+`tools/mutiere.py` (22. Dezember 2026, mit Übergangsrecht, voller Lauf): 61 Mutanten, 43 gültig, 42 getötet, 1 überlebt, 18 ungültig. Der Überlebende vertauscht zwei Bedingungen in `ueberweisungAlt502`, die beide erfüllt sein müssen (gleichwertig). Fünf Handmutanten zum Übergangsrecht (`ueberweisung5`, `ueberweisung5a`, `ueberweisungAlt502`), alle getötet.
 
 Handmutanten für die Definitionen ohne gültigen Werkzeug-Mutanten (Kopien unter `~/scratch/eo/tmp-Zustaendigkeit3/`), alle getötet: `belegenheit4` mit nur den Wohnsitzen des Drittschuldners (`gerichteNach4_beispiele`, `geldforderung4_wie_66`) und ohne Sprengel für die Sache (`gerichteNach4_beispiele`, `oertlichZustaendig4_beispiele`); `gerichteNach4` mit der Belegenheit auch bei allgemeinem Gerichtsstand (`gerichteNach4_beispiele`, `abs1_vor_abs2_4`, `oertlichZustaendig4_beispiele`) und ohne das Entfernen doppelter Sprengel (`gerichteNach4_beispiele`, `abs1_vor_abs2_4`).
 
@@ -91,14 +95,16 @@ Alle Stellen der §§ 3, 4, 5 und 5a sind in Definitionen oder Sätzen zugeordne
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 3, 4, 5, 5a EO, OGH RS0135250 | `exekutionsgericht3_49_beispiel`, `abs1_vor_abs2_4`, `geldforderung4_wie_66`, `wahl5_wie_66`, `ueberweisung5_beispiele`, `verteilung5a_nie_besteht`
+-- Modultabelle: §§ 3, 4, 5, 5a EO, OGH RS0135250 | `ueberweisung5_stichtag`, `ueberweisungAlt502_beispiele`, `exekutionsgericht3_49_beispiel`, `abs1_vor_abs2_4`, `geldforderung4_wie_66`, `wahl5_wie_66`, `ueberweisung5_beispiele`, `verteilung5a_nie_besteht`
 
 namespace AustrianLawLean.EO.Zustaendigkeit3
 
+open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
 open AustrianLawLean.JN.Zustaendigkeit (Gerichtsstandslage allgemeineGerichtsstaende)
+open AustrianLawLean.EO.Uebergang502 (anwendbar502 nach502 ueberweisung502)
 
 /-! ## Sachliche Zuständigkeit (§ 3) -/
 
@@ -179,45 +185,75 @@ def wahl5 (verpflichteter : Gerichtsstandslage) (gewaehlt : Nat) : Ausgang :=
   let allg := (allgemeineGerichtsstaende verpflichteter).eraseDups
   if 2 ≤ allg.length ∧ allg.contains gewaehlt then .besteht else .nichtGeregelt
 
-/-- Die Gerichte, die unter den Verfahren (Gericht, Tag der Bewilligung) am frühesten bewilligt haben; mehrere, wenn mehrere Gerichte am selben frühesten Tag bewilligt haben.
+/-- Ein Exekutionsverfahren zur Hereinbringung einer Geldforderung auf das bewegliche Vermögen (§ 5 Abs 2 und 3). -/
+structure Verfahren5 where
+  /-- Das Gericht, bei dem es geführt wird. -/
+  gericht : Nat
+  /-- Der Tag, an dem der Exekutionsantrag eingelangt ist (§ 502 Abs 1). -/
+  eingelangt : KalenderTag
+  /-- Der Tag der Bewilligung. -/
+  bewilligt : KalenderTag
+  deriving DecidableEq, Repr
+
+/-- Die Gerichte, die unter den Verfahren am frühesten bewilligt haben; mehrere, wenn mehrere Gerichte am selben frühesten Tag bewilligt haben.
     * Keine eigene Stelle; Baustein für § 5 Abs 2 und 3 (‚das die Exekution zuerst bewilligt hat‘). -/
-def ersteGerichte5 (verfahren : List (Nat × KalenderTag)) : List Nat :=
+def ersteGerichte5 (verfahren : List Verfahren5) : List Nat :=
   match verfahren with
   | [] => []
   | v :: rest =>
-    let m := rest.foldl (fun m w => min m w.2.val.toTag) v.2.val.toTag
-    ((verfahren.filter (fun w => w.2.val.toTag == m)).map (·.1)).eraseDups
+    let m := rest.foldl (fun m w => min m w.bewilligt.val.toTag) v.bewilligt.val.toTag
+    ((verfahren.filter (fun w => w.bewilligt.val.toTag == m)).map (·.gericht)).eraseDups
 
 /-- Ist `ziel` das Gericht, das zuerst bewilligt hat? Allein `besteht`, am selben Tag mit einem anderen `offen`, sonst ‚nicht geregelt‘.
     * Keine eigene Stelle; Baustein für § 5 Abs 2 und 3. -/
-def zuerstBewilligt5 (verfahren : List (Nat × KalenderTag)) (ziel : Nat) : Ausgang :=
+def zuerstBewilligt5 (verfahren : List Verfahren5) (ziel : Nat) : Ausgang :=
   let erste := ersteGerichte5 verfahren
   if !erste.contains ziel then .nichtGeregelt
   else if erste.length = 1 then .besteht
   else .offen
 
-/-- **§ 5 Abs 2 und 3:** Sind die Verfahren zur Hereinbringung einer Geldforderung auf das bewegliche Vermögen an das Gericht `ziel` zu überweisen? `verfahren`: je Verfahren das Gericht und der Tag der Bewilligung. **Abs 2:** Hat die verpflichtete Partei im Inland einen allgemeinen Gerichtsstand, zählen die Verfahren bei Gerichten solcher Gerichtsstände; sind es mindestens zwei Gerichte, an das Gericht, das zuerst bewilligt hat (`zuerstBewilligt5`). **Abs 3:** Ohne allgemeinen Gerichtsstand im Inland zählen alle Verfahren; bei mindestens zwei Gerichten ‚nur dann‘, wenn die Überweisung geeignet ist (notwendige Bedingung: nicht geeignet `ausgeschlossen`; die Pflicht steht im selben Satz). Weniger als zwei Gerichte oder eine andere Exekutionsart: ‚nicht geregelt‘. Keine Verfahren: `none`.
+/-- **§ 5 Abs 2 und 3 (ohne Übergangsrecht):** Sind die Verfahren zur Hereinbringung einer Geldforderung auf das bewegliche Vermögen an das Gericht `ziel` zu überweisen, wenn alle Verfahren der Liste zählen? **Abs 2:** Hat die verpflichtete Partei im Inland einen allgemeinen Gerichtsstand, zählen die Verfahren bei Gerichten solcher Gerichtsstände; sind es mindestens zwei Gerichte, an das Gericht, das zuerst bewilligt hat (`zuerstBewilligt5`). **Abs 3:** Ohne allgemeinen Gerichtsstand im Inland zählen alle Verfahren; bei mindestens zwei Gerichten ‚nur dann‘, wenn die Überweisung geeignet ist (notwendige Bedingung: nicht geeignet `ausgeschlossen`; die Pflicht steht im selben Satz). Weniger als zwei Gerichte: ‚nicht geregelt‘.
     * @key p5/abs2
     * @key p5/abs3 -/
-def ueberweisung5 (art : Exekutionsart4) (verpflichteter : Gerichtsstandslage) (verfahren : List (Nat × KalenderTag))
-    (geeignet : Wertung) (ziel : Nat) : Option Ausgang :=
-  if verfahren.isEmpty then none
-  else if art ≠ .geldforderungBeweglichesVermoegen then some .nichtGeregelt
-  else
-    let allg := (allgemeineGerichtsstaende verpflichteter).eraseDups
-    if allg.isEmpty then
-      if ((verfahren.map (·.1)).eraseDups.length < 2) then some .nichtGeregelt
-      else
-        let b := zuerstBewilligt5 verfahren ziel
-        some (if b = .nichtGeregelt then .nichtGeregelt
-          else match geeignet with
-            | .nein => .ausgeschlossen
-            | .offen => .offen
-            | .ja => b)
+def ueberweisungAlle5 (verpflichteter : Gerichtsstandslage) (verfahren : List Verfahren5) (geeignet : Wertung) (ziel : Nat) : Ausgang :=
+  let allg := (allgemeineGerichtsstaende verpflichteter).eraseDups
+  if allg.isEmpty then
+    if ((verfahren.map (·.gericht)).eraseDups.length < 2) then .nichtGeregelt
     else
-      let vs := verfahren.filter (fun v => allg.contains v.1)
-      if ((vs.map (·.1)).eraseDups.length < 2) then some .nichtGeregelt
-      else some (zuerstBewilligt5 vs ziel)
+      let b := zuerstBewilligt5 verfahren ziel
+      if b = .nichtGeregelt then .nichtGeregelt
+      else match geeignet with
+        | .nein => .ausgeschlossen
+        | .offen => .offen
+        | .ja => b
+  else
+    let vs := verfahren.filter (fun v => allg.contains v.gericht)
+    if ((vs.map (·.gericht)).eraseDups.length < 2) then .nichtGeregelt
+    else zuerstBewilligt5 vs ziel
+
+/-- **§ 5 Abs 2 und 3:** Sind die Verfahren an das Gericht `ziel` zu überweisen (`ueberweisungAlle5`)? § 5 gilt nur für Verfahren, deren Exekutionsantrag nach dem 30. Juni 2021 eingelangt ist (§ 502 Abs 1 Satz 2); nur über diese sagt das Ergebnis etwas (für ältere: `ueberweisungAlt502`). Gibt es keines, ‚nicht geregelt‘. Ob ältere Verfahren bei der Zahl der Gerichte und bei ‚zuerst bewilligt‘ mitzählen, sagt der Text nicht: Kommt es darauf an, `offen`. Andere Exekutionsart: ‚nicht geregelt‘. Keine Verfahren oder eine Bewilligung vor dem Einlangen des Antrags: `none`.
+    * @key p5/abs2
+    * @key p5/abs3 -/
+def ueberweisung5 (art : Exekutionsart4) (verpflichteter : Gerichtsstandslage) (verfahren : List Verfahren5)
+    (geeignet : Wertung) (ziel : Nat) : Option Ausgang :=
+  let neue := verfahren.filter (fun v => anwendbar502 (.exekutionsantrag v.eingelangt))
+  if verfahren.isEmpty || verfahren.any (fun v => Datum.lt v.bewilligt.val v.eingelangt.val) then none
+  else if art ≠ .geldforderungBeweglichesVermoegen ∨ neue.isEmpty then some .nichtGeregelt
+  else
+    let nurNeue := ueberweisungAlle5 verpflichteter neue geeignet ziel
+    some (if nurNeue = ueberweisungAlle5 verpflichteter verfahren geeignet ziel then nurNeue else .offen)
+
+/-! ## Ältere Verfahren auf bewegliche Sachen (§ 502 Abs 4) -/
+
+/-- **§ 502 Abs 4 Satz 1 mit § 4:** Ist ein Exekutionsverfahren auf bewegliche Sachen, dessen Antrag bis 30. Juni 2021 eingelangt ist, an das Gericht `ziel` zu überweisen (`Uebergang502.ueberweisung502`)? `weiterantrag`: Antrag auf Fortsetzung oder neuerlichen Vollzug; `sprengel`: wo sich die Sachen befinden (zählt nur ohne allgemeinen Gerichtsstand im Inland, § 4 Abs 2); `anhaengig`: Gerichte, bei denen schon ein Exekutionsverfahren auf bewegliche Sachen anhängig ist. Sind mehrere solche Gerichte zuständig oder ist es auch das bisherige, sagt der Text nicht, an welches zu überweisen ist: `offen`. An das bisherige Gericht wird nicht überwiesen: ‚nicht geregelt‘.
+    * @key p502/abs4/satz1 -/
+def ueberweisungAlt502 (eingelangt : KalenderTag) (weiterantrag : Bool) (verpflichteter : Gerichtsstandslage) (sprengel : Nat)
+    (anhaengig : List Nat) (bisheriges ziel : Nat) : Ausgang :=
+  let zustaendig := gerichteNach4 verpflichteter (some (.sache sprengel))
+  let moeglich := zustaendig.filter (fun g => anhaengig.contains g || g == bisheriges)
+  if ziel = bisheriges then .nichtGeregelt
+  else ueberweisung502 eingelangt weiterantrag (anhaengig.contains ziel)
+    (if !zustaendig.contains ziel then .nichtGeregelt else if moeglich.length = 1 then .besteht else .offen)
 
 /-! ## Verlegung des allgemeinen Gerichtsstands (§ 5a) -/
 
@@ -229,13 +265,14 @@ inductive Gegenstand5a where
   | verteilungEinesErzieltenErloeses
   deriving DecidableEq, Repr
 
-/-- **§ 5a Satz 1 bis 3:** Ist nach Verlegung des allgemeinen Gerichtsstands an das Gericht `ziel` zu überweisen? `bisherigesGericht`: wo das Verfahren anhängig ist; `neu`: die Lage nach der Verlegung. Nur für die Exekution zur Hereinbringung einer Geldforderung auf das bewegliche Vermögen. Kein allgemeiner Gerichtsstand mehr im Inland, das bisherige Gericht weiter ein allgemeiner Gerichtsstand oder `ziel` keiner: ‚nicht geregelt‘. Satz 3: Das Verteilungsverfahren eines erzielten Erlöses ist ‚nicht umfasst‘ (`ausgeschlossen`). Mehrere neue allgemeine Gerichtsstände: `offen` (Wortlautfrage). Satz 2: innerhalb eines Ortes mit mehreren Sprengeln nur bei Eignung (notwendige Bedingung; die Pflicht gibt Satz 1). Sonst `besteht`.
+/-- **§ 5a Satz 1 bis 3:** Ist nach Verlegung des allgemeinen Gerichtsstands an das Gericht `ziel` zu überweisen? `bisherigesGericht`: wo das Verfahren anhängig ist; `neu`: die Lage nach der Verlegung. Nur für die Exekution zur Hereinbringung einer Geldforderung auf das bewegliche Vermögen. Kein allgemeiner Gerichtsstand mehr im Inland, das bisherige Gericht weiter ein allgemeiner Gerichtsstand oder `ziel` keiner: ‚nicht geregelt‘. Satz 3: Das Verteilungsverfahren eines erzielten Erlöses ist ‚nicht umfasst‘ (`ausgeschlossen`). Mehrere neue allgemeine Gerichtsstände: `offen` (Wortlautfrage). Satz 2: innerhalb eines Ortes mit mehreren Sprengeln nur bei Eignung (notwendige Bedingung; die Pflicht gibt Satz 1). Sonst `besteht`. Exekutionsantrag (`eingelangt`) bis 30. Juni 2021: altes Recht, ‚nicht geregelt‘ (§ 502 Abs 1).
     * @key p5a/t1/satz1
     * @key p5a/t1/satz2
     * @key p5a/t1/satz3 -/
-def ueberweisung5a (art : Exekutionsart4) (gegenstand : Gegenstand5a) (bisherigesGericht : Nat) (neu : Gerichtsstandslage)
+def ueberweisung5a (eingelangt : KalenderTag) (art : Exekutionsart4) (gegenstand : Gegenstand5a) (bisherigesGericht : Nat) (neu : Gerichtsstandslage)
     (innerhalbEinesOrtesMitMehrerenSprengeln : Bool) (geeignet : Wertung) (ziel : Nat) : Ausgang :=
   let allg := (allgemeineGerichtsstaende neu).eraseDups
+  nach502 (.exekutionsantrag eingelangt) (
   if art ≠ .geldforderungBeweglichesVermoegen then .nichtGeregelt
   else if allg.isEmpty || allg.contains bisherigesGericht || !allg.contains ziel then .nichtGeregelt
   else if gegenstand = .verteilungEinesErzieltenErloeses then .ausgeschlossen
@@ -245,7 +282,7 @@ def ueberweisung5a (art : Exekutionsart4) (gegenstand : Gegenstand5a) (bisherige
     | .nein => .ausgeschlossen
     | .offen => .offen
     | .ja => .besteht
-  else .besteht
+  else .besteht)
 
 /-! ## Sätze -/
 
@@ -337,51 +374,82 @@ theorem wahl5_wie_66 (l : Gerichtsstandslage) (g : Nat) (h : 2 ≤ (allgemeineGe
 
 /-- **§ 5 Abs 2:** Wohnsitze in 3 und 4; Bewilligung in 3 am 9. 12. 2026, in 4 am 10. 12.: an 3 zu überweisen, an 4 nicht; beide am 9. 12.: `offen`; nur ein Gericht: ‚nicht geregelt‘; ein Verfahren bei einem Gericht ohne allgemeinen Gerichtsstand zählt nicht; keine Verfahren `none`; andere Exekutionsart ‚nicht geregelt‘. -/
 theorem ueberweisung5_beispiele :
-    ueberweisung5 .geldforderungBeweglichesVermoegen { wohnsitze := [3, 4] } [(3, kt 2026 12 9), (4, kt 2026 12 10)] .nein 3 = some .besteht ∧
-    ueberweisung5 .geldforderungBeweglichesVermoegen { wohnsitze := [3, 4] } [(4, kt 2026 12 10), (3, kt 2026 12 9)] .nein 3 = some .besteht ∧
-    ueberweisung5 .geldforderungBeweglichesVermoegen { wohnsitze := [3, 4] } [(3, kt 2026 12 9), (4, kt 2026 12 10)] .nein 4 = some .nichtGeregelt ∧
-    ueberweisung5 .geldforderungBeweglichesVermoegen { wohnsitze := [3, 4] } [(3, kt 2026 12 9), (4, kt 2026 12 9)] .nein 4 = some .offen ∧
-    ueberweisung5 .geldforderungBeweglichesVermoegen { wohnsitze := [3, 4] } [(3, kt 2026 12 9), (3, kt 2026 12 10)] .nein 3 = some .nichtGeregelt ∧
-    ueberweisung5 .geldforderungBeweglichesVermoegen { wohnsitze := [3, 4] } [(7, kt 2026 12 8), (3, kt 2026 12 9), (4, kt 2026 12 10)] .nein 3 = some .besteht ∧
-    ueberweisung5 .geldforderungBeweglichesVermoegen { wohnsitze := [3, 4] } [(7, kt 2026 12 8), (3, kt 2026 12 9)] .nein 3 = some .nichtGeregelt ∧
+    ueberweisung5 .geldforderungBeweglichesVermoegen { wohnsitze := [3, 4] } [⟨3, kt 2026 11 2, kt 2026 12 9⟩, ⟨4, kt 2026 11 2, kt 2026 12 10⟩] .nein 3 = some .besteht ∧
+    ueberweisung5 .geldforderungBeweglichesVermoegen { wohnsitze := [3, 4] } [⟨4, kt 2026 11 2, kt 2026 12 10⟩, ⟨3, kt 2026 11 2, kt 2026 12 9⟩] .nein 3 = some .besteht ∧
+    ueberweisung5 .geldforderungBeweglichesVermoegen { wohnsitze := [3, 4] } [⟨3, kt 2026 11 2, kt 2026 12 9⟩, ⟨4, kt 2026 11 2, kt 2026 12 10⟩] .nein 4 = some .nichtGeregelt ∧
+    ueberweisung5 .geldforderungBeweglichesVermoegen { wohnsitze := [3, 4] } [⟨3, kt 2026 11 2, kt 2026 12 9⟩, ⟨4, kt 2026 11 2, kt 2026 12 9⟩] .nein 4 = some .offen ∧
+    ueberweisung5 .geldforderungBeweglichesVermoegen { wohnsitze := [3, 4] } [⟨3, kt 2026 11 2, kt 2026 12 9⟩, ⟨3, kt 2026 11 2, kt 2026 12 10⟩] .nein 3 = some .nichtGeregelt ∧
+    ueberweisung5 .geldforderungBeweglichesVermoegen { wohnsitze := [3, 4] } [⟨7, kt 2026 11 2, kt 2026 12 8⟩, ⟨3, kt 2026 11 2, kt 2026 12 9⟩, ⟨4, kt 2026 11 2, kt 2026 12 10⟩] .nein 3 = some .besteht ∧
+    ueberweisung5 .geldforderungBeweglichesVermoegen { wohnsitze := [3, 4] } [⟨7, kt 2026 11 2, kt 2026 12 8⟩, ⟨3, kt 2026 11 2, kt 2026 12 9⟩] .nein 3 = some .nichtGeregelt ∧
     ueberweisung5 .geldforderungBeweglichesVermoegen { wohnsitze := [3, 4] } [] .nein 3 = none ∧
-    ueberweisung5 .handlungDuldungUnterlassung { wohnsitze := [3, 4] } [(3, kt 2026 12 9), (4, kt 2026 12 10)] .nein 3 = some .nichtGeregelt := by
+    ueberweisung5 .handlungDuldungUnterlassung { wohnsitze := [3, 4] } [⟨3, kt 2026 11 2, kt 2026 12 9⟩, ⟨4, kt 2026 11 2, kt 2026 12 10⟩] .nein 3 = some .nichtGeregelt := by
+  decide +kernel
+
+/-- **Grenze des § 502 Abs 1 bei § 5:** Zwei Verfahren (Gerichte 3 und 4) mit Anträgen vom 1. Juli 2021: an das Gericht, das zuerst bewilligt hat. Beide vom 30. Juni 2021: ‚nicht geregelt‘. Nur das zuerst bewilligte alt: `offen` (zählt es mit?). Ein drittes, später bewilligtes altes Verfahren ändert nichts. Bewilligung vor dem Einlangen: `none`. -/
+theorem ueberweisung5_stichtag :
+    ueberweisung5 .geldforderungBeweglichesVermoegen { wohnsitze := [3, 4] } [⟨3, kt 2021 7 1, kt 2021 7 5⟩, ⟨4, kt 2021 7 1, kt 2021 7 6⟩] .nein 3 = some .besteht ∧
+    ueberweisung5 .geldforderungBeweglichesVermoegen { wohnsitze := [3, 4] } [⟨3, kt 2021 6 30, kt 2021 7 5⟩, ⟨4, kt 2021 6 30, kt 2021 7 6⟩] .nein 3 = some .nichtGeregelt ∧
+    ueberweisung5 .geldforderungBeweglichesVermoegen { wohnsitze := [3, 4] } [⟨3, kt 2021 6 30, kt 2021 7 5⟩, ⟨4, kt 2021 7 1, kt 2021 7 6⟩] .nein 3 = some .offen ∧
+    ueberweisung5 .geldforderungBeweglichesVermoegen { wohnsitze := [3, 4] }
+      [⟨3, kt 2021 7 1, kt 2021 7 5⟩, ⟨4, kt 2021 7 1, kt 2021 7 6⟩, ⟨4, kt 2021 6 30, kt 2021 7 7⟩] .nein 3 = some .besteht ∧
+    ueberweisung5 .geldforderungBeweglichesVermoegen { wohnsitze := [3, 4] } [⟨3, kt 2021 7 6, kt 2021 7 5⟩, ⟨4, kt 2021 7 1, kt 2021 7 6⟩] .nein 3 = none ∧
+    ueberweisung5 .geldforderungBeweglichesVermoegen { wohnsitze := [3, 4] } [⟨3, kt 2021 7 5, kt 2021 7 5⟩, ⟨4, kt 2021 7 1, kt 2021 7 6⟩] .nein 3 = some .besteht := by
+  decide +kernel
+
+/-- **§ 502 Abs 4 Satz 1:** Altes Verfahren bei Gericht 3, Verpflichteter jetzt mit Wohnsitz bei Gericht 4: bei einem Antrag auf Fortsetzung oder neuerlichen Vollzug an das Gericht 4, wenn dort schon ein Verfahren anhängig ist; sonst, ohne solchen Antrag oder mit Exekutionsantrag vom 1. Juli 2021 ‚nicht geregelt‘. Zwei zuständige Gerichte mit anhängigen Verfahren, oder auch das bisherige zuständig: `offen`. Ohne Gerichtsstand im Inland zählt der Ort der Sachen. -/
+theorem ueberweisungAlt502_beispiele :
+    ueberweisungAlt502 (kt 2021 6 30) true { wohnsitze := [4] } 3 [4] 3 4 = .besteht ∧
+    ueberweisungAlt502 (kt 2021 7 1) true { wohnsitze := [4] } 3 [4] 3 4 = .nichtGeregelt ∧
+    ueberweisungAlt502 (kt 2021 6 30) false { wohnsitze := [4] } 3 [4] 3 4 = .nichtGeregelt ∧
+    ueberweisungAlt502 (kt 2021 6 30) true { wohnsitze := [4] } 3 [] 3 4 = .nichtGeregelt ∧
+    ueberweisungAlt502 (kt 2021 6 30) true { wohnsitze := [4] } 3 [5] 3 5 = .nichtGeregelt ∧
+    ueberweisungAlt502 (kt 2021 6 30) true { wohnsitze := [4, 5] } 3 [4, 5] 3 4 = .offen ∧
+    ueberweisungAlt502 (kt 2021 6 30) true { wohnsitze := [4, 5] } 3 [4] 3 4 = .besteht ∧
+    ueberweisungAlt502 (kt 2021 6 30) true { wohnsitze := [3, 4] } 3 [4] 3 4 = .offen ∧
+    ueberweisungAlt502 (kt 2021 6 30) true { wohnsitze := [3] } 3 [3] 3 3 = .nichtGeregelt ∧
+    ueberweisungAlt502 (kt 2021 6 30) true {} 7 [7] 3 7 = .besteht := by
+  decide +kernel
+
+/-- **Grenze des § 502 Abs 1 bei § 5a:** Exekutionsantrag vom 30. Juni 2021 ‚nicht geregelt‘, vom 1. Juli 2021 Überweisung. -/
+theorem ueberweisung5a_stichtag :
+    ueberweisung5a (kt 2021 6 30) .geldforderungBeweglichesVermoegen .exekutionsverfahren 3 { wohnsitze := [4] } false .nein 4 = .nichtGeregelt ∧
+    ueberweisung5a (kt 2021 7 1) .geldforderungBeweglichesVermoegen .exekutionsverfahren 3 { wohnsitze := [4] } false .nein 4 = .besteht := by
   decide +kernel
 
 /-- **§ 5 Abs 3:** Ohne allgemeinen Gerichtsstand im Inland; Bewilligung in 7 am 9. 12. 2026 und in 8 am 10. 12.: an 7 nur bei Eignung (`besteht`), nicht geeignet `ausgeschlossen`, offen `offen`; an 8 ‚nicht geregelt‘; ein Gericht ‚nicht geregelt‘. -/
 theorem ueberweisung5_abs3 :
-    ueberweisung5 .geldforderungBeweglichesVermoegen {} [(7, kt 2026 12 9), (8, kt 2026 12 10)] .ja 7 = some .besteht ∧
-    ueberweisung5 .geldforderungBeweglichesVermoegen {} [(7, kt 2026 12 9), (8, kt 2026 12 10)] .nein 7 = some .ausgeschlossen ∧
-    ueberweisung5 .geldforderungBeweglichesVermoegen {} [(7, kt 2026 12 9), (8, kt 2026 12 10)] .offen 7 = some .offen ∧
-    ueberweisung5 .geldforderungBeweglichesVermoegen {} [(7, kt 2026 12 9), (8, kt 2026 12 10)] .nein 8 = some .nichtGeregelt ∧
-    ueberweisung5 .geldforderungBeweglichesVermoegen {} [(7, kt 2026 12 9), (8, kt 2026 12 9)] .ja 7 = some .offen ∧
-    ueberweisung5 .geldforderungBeweglichesVermoegen {} [(7, kt 2026 12 9), (7, kt 2026 12 10)] .ja 7 = some .nichtGeregelt := by
+    ueberweisung5 .geldforderungBeweglichesVermoegen {} [⟨7, kt 2026 11 2, kt 2026 12 9⟩, ⟨8, kt 2026 11 2, kt 2026 12 10⟩] .ja 7 = some .besteht ∧
+    ueberweisung5 .geldforderungBeweglichesVermoegen {} [⟨7, kt 2026 11 2, kt 2026 12 9⟩, ⟨8, kt 2026 11 2, kt 2026 12 10⟩] .nein 7 = some .ausgeschlossen ∧
+    ueberweisung5 .geldforderungBeweglichesVermoegen {} [⟨7, kt 2026 11 2, kt 2026 12 9⟩, ⟨8, kt 2026 11 2, kt 2026 12 10⟩] .offen 7 = some .offen ∧
+    ueberweisung5 .geldforderungBeweglichesVermoegen {} [⟨7, kt 2026 11 2, kt 2026 12 9⟩, ⟨8, kt 2026 11 2, kt 2026 12 10⟩] .nein 8 = some .nichtGeregelt ∧
+    ueberweisung5 .geldforderungBeweglichesVermoegen {} [⟨7, kt 2026 11 2, kt 2026 12 9⟩, ⟨8, kt 2026 11 2, kt 2026 12 9⟩] .ja 7 = some .offen ∧
+    ueberweisung5 .geldforderungBeweglichesVermoegen {} [⟨7, kt 2026 11 2, kt 2026 12 9⟩, ⟨7, kt 2026 11 2, kt 2026 12 10⟩] .ja 7 = some .nichtGeregelt := by
   decide +kernel
 
 /-- **§ 5a:** Verfahren in 3, neuer Wohnsitz in 4: an 4 `besteht`, an 5 ‚nicht geregelt‘; innerhalb eines Ortes nur bei Eignung; Verteilungsverfahren nicht umfasst; Wegzug ins Ausland, kein Wechsel oder mehrere neue Gerichtsstände; andere Exekutionsart. -/
 theorem ueberweisung5a_beispiele :
-    ueberweisung5a .geldforderungBeweglichesVermoegen .exekutionsverfahren 3 { wohnsitze := [4] } false .nein 4 = .besteht ∧
-    ueberweisung5a .geldforderungBeweglichesVermoegen .exekutionsverfahren 3 { wohnsitze := [4] } false .nein 5 = .nichtGeregelt ∧
-    ueberweisung5a .geldforderungBeweglichesVermoegen .exekutionsverfahren 3 { wohnsitze := [4] } true .ja 4 = .besteht ∧
-    ueberweisung5a .geldforderungBeweglichesVermoegen .exekutionsverfahren 3 { wohnsitze := [4] } true .nein 4 = .ausgeschlossen ∧
-    ueberweisung5a .geldforderungBeweglichesVermoegen .exekutionsverfahren 3 { wohnsitze := [4] } true .offen 4 = .offen ∧
-    ueberweisung5a .geldforderungBeweglichesVermoegen .verteilungEinesErzieltenErloeses 3 { wohnsitze := [4] } false .ja 4 = .ausgeschlossen ∧
-    ueberweisung5a .geldforderungBeweglichesVermoegen .exekutionsverfahren 3 {} false .ja 4 = .nichtGeregelt ∧
-    ueberweisung5a .geldforderungBeweglichesVermoegen .exekutionsverfahren 3 { wohnsitze := [3, 4] } false .ja 4 = .nichtGeregelt ∧
-    ueberweisung5a .geldforderungBeweglichesVermoegen .exekutionsverfahren 3 { wohnsitze := [4, 5] } false .ja 4 = .offen ∧
-    ueberweisung5a .geldforderungBeweglichesVermoegen .verteilungEinesErzieltenErloeses 3 { wohnsitze := [4, 5] } false .ja 4 = .ausgeschlossen ∧
-    ueberweisung5a .geldforderungUnbeweglichesVermoegen .exekutionsverfahren 3 { wohnsitze := [4] } false .nein 4 = .nichtGeregelt := by
+    ueberweisung5a (kt 2026 11 2) .geldforderungBeweglichesVermoegen .exekutionsverfahren 3 { wohnsitze := [4] } false .nein 4 = .besteht ∧
+    ueberweisung5a (kt 2026 11 2) .geldforderungBeweglichesVermoegen .exekutionsverfahren 3 { wohnsitze := [4] } false .nein 5 = .nichtGeregelt ∧
+    ueberweisung5a (kt 2026 11 2) .geldforderungBeweglichesVermoegen .exekutionsverfahren 3 { wohnsitze := [4] } true .ja 4 = .besteht ∧
+    ueberweisung5a (kt 2026 11 2) .geldforderungBeweglichesVermoegen .exekutionsverfahren 3 { wohnsitze := [4] } true .nein 4 = .ausgeschlossen ∧
+    ueberweisung5a (kt 2026 11 2) .geldforderungBeweglichesVermoegen .exekutionsverfahren 3 { wohnsitze := [4] } true .offen 4 = .offen ∧
+    ueberweisung5a (kt 2026 11 2) .geldforderungBeweglichesVermoegen .verteilungEinesErzieltenErloeses 3 { wohnsitze := [4] } false .ja 4 = .ausgeschlossen ∧
+    ueberweisung5a (kt 2026 11 2) .geldforderungBeweglichesVermoegen .exekutionsverfahren 3 {} false .ja 4 = .nichtGeregelt ∧
+    ueberweisung5a (kt 2026 11 2) .geldforderungBeweglichesVermoegen .exekutionsverfahren 3 { wohnsitze := [3, 4] } false .ja 4 = .nichtGeregelt ∧
+    ueberweisung5a (kt 2026 11 2) .geldforderungBeweglichesVermoegen .exekutionsverfahren 3 { wohnsitze := [4, 5] } false .ja 4 = .offen ∧
+    ueberweisung5a (kt 2026 11 2) .geldforderungBeweglichesVermoegen .verteilungEinesErzieltenErloeses 3 { wohnsitze := [4, 5] } false .ja 4 = .ausgeschlossen ∧
+    ueberweisung5a (kt 2026 11 2) .geldforderungUnbeweglichesVermoegen .exekutionsverfahren 3 { wohnsitze := [4] } false .nein 4 = .nichtGeregelt := by
   decide
 
 /-- **§ 5a Satz 3 (für alle Eingaben):** Das Verteilungsverfahren eines bereits erzielten Erlöses ist nie an das neue Gericht zu überweisen. -/
-theorem verteilung5a_nie_besteht (art : Exekutionsart4) (b : Nat) (neu : Gerichtsstandslage) (o : Bool) (w : Wertung) (z : Nat) :
-    ueberweisung5a art .verteilungEinesErzieltenErloeses b neu o w z ≠ .besteht := by
-  unfold ueberweisung5a
+theorem verteilung5a_nie_besteht (t : KalenderTag) (art : Exekutionsart4) (b : Nat) (neu : Gerichtsstandslage) (o : Bool) (w : Wertung) (z : Nat) :
+    ueberweisung5a t art .verteilungEinesErzieltenErloeses b neu o w z ≠ .besteht := by
+  unfold ueberweisung5a nach502
   by_cases h : (allgemeineGerichtsstaende neu).eraseDups.isEmpty || (allgemeineGerichtsstaende neu).eraseDups.contains b ||
       !(allgemeineGerichtsstaende neu).eraseDups.contains z
   · simp only [h, ite_true]
-    split <;> simp
+    split <;> (try split) <;> simp
   · simp only [h, Bool.false_eq_true, ite_false, ite_true]
-    split <;> simp
+    split <;> (try split) <;> simp
 
 end AustrianLawLean.EO.Zustaendigkeit3

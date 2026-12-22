@@ -97,6 +97,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung: Die gelesenen Rechtssätze 
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Befugnis = ‚besteht‘; ‚nur‘ = notwendige Bedingung; ‚nicht zulässig‘ und ‚unstatthaft‘ = ausgeschlossen. Bei `befugnisNach343` und `begleichung344` heißt ‚besteht‘ Befugnis, bei `bekanntmachung342`, `angabe342`, `firmenbuch342` und `berichtigung344` Pflicht, bei `unwirksam341` Unwirksamkeit, bei `rekursNach345` Zulässigkeit des Rekurses; bei `sperreNach342` heißt ‚ausgeschlossen‘ unzulässig.
 * Art der Verwertung, Genehmigung, Pfändung, Tage, Gegenüber, Firmenbucheintragung, Einstellung der Verfahren, Einzelobjekt, Bestellung, Zustimmung, Verwendung beim Betrieb, Art des Betrags, wiederkehrende Leistungen, Art des Beschlusses, Fragen, Verwalter, Transport sind Tatsachen; Erfassung durch das Verbot (außer Z 1 bis 5), Gewöhnlichkeit eines Geschäfts (außer Abs 2 Z 1 und 2), Bedürftigkeit nach § 112, Gebotenheit, Beschwer und Rechtsschutzinteresse sind Wertungen.
 * Der Beginn der Verwaltung ist der Tag der Bekanntmachung (§ 342 Abs 1 ‚zugleich‘).

@@ -843,6 +843,7 @@ import AustrianLawLean.EO.Sicherungsmittel382
 import AustrianLawLean.EO.Taetigkeit81
 import AustrianLawLean.EO.Termin177
 import AustrianLawLean.EO.Ueberbot195
+import AustrianLawLean.EO.Uebergang502
 import AustrianLawLean.EO.Ueberweisung303
 import AustrianLawLean.EO.Umfang299
 import AustrianLawLean.EO.Unpfaendbar250

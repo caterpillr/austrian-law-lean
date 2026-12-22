@@ -1,6 +1,7 @@
 import AustrianLawLean.EO.Sicherstellung370
 import AustrianLawLean.EO.Verfuegung378
 import AustrianLawLean.EO.Verfuegungsgericht387
+import AustrianLawLean.EO.Uebergang502
 
 /-!
 # Antrag auf einstweilige Verfügung, Bankguthaben, Sicherheitsleistung (§§ 389 bis 390 EO)
@@ -125,6 +126,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 389 (152 
 
 **Annahmen:**
 
+* **Übergangsrecht:** §§ 378 bis 402 gelten in der geltenden Fassung nur, wenn der Antrag auf die einstweilige Verfügung nach dem 30. Juni 2021 bei Gericht eingelangt ist (§ 502 Abs 7 EO, `Uebergang502`). `bewilligung390abs1` prüft das, die übrigen Funktionen setzen es voraus. Für ältere Anträge gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * ‚hat … zu bezeichnen‘ (Abs 1) und ‚sind … glaubhaft zu machen‘ sind Pflichten ohne ausdrückliche Folge; ‚hat … zu informieren‘ (§ 389a) ebenso, keine Folge bei Verletzung gerechnet.
 * Die Bescheinigung in urkundlicher Form, die Ausgleichbarkeit in Geld und die Lage der Umstände sind Wertungen oder Tatsachen als Eingabe. Beträge in Cent.
 * § 389a: ‚ein solcher Antrag‘ und ‚ein solcher Beschluss‘ (Z 2, Z 3) beziehen sich auf den Antrag und Beschluss gegen denselben Gegner für dieselbe Forderung; die VO (EU) Nr. 655/2014 selbst ist nicht gelesen.
@@ -134,6 +136,8 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 389 (152 
 `tools/mutiere.py` (22. Dezember 2026): 61 Mutanten, 58 gültig, 55 getötet, 3 überlebt, 3 ungültig (Fehler in einer Definition). Die drei Überlebenden vertauschen je zwei Argumente symmetrischer Verknüpfungen (`Wertung.und`, zweimal `zusammen378`) in `bewilligung390abs1` und sind gleichwertig.
 
 Neun Handmutanten auf einer Kopie, alle getötet: die fünf Zweige von `liegtVor389`, die beiden Zweige von `stoffsammlung389`, eine feste Sicht in `sicherheit390` (alle drei ohne gültigen Werkzeug-Mutanten), das Übergehen der Gefahr in `bewilligung390abs1` (`bewilligung390abs1_ohne_gefahr`) und ein fehlender Nachweis, der in `vollzug390` nicht sperrt (`vollzug390_ohne_nachweis`).
+
+Übergangsrecht ergänzt (22. Dezember 2026), nur `bewilligung390abs1`: 5 Mutanten, 5 gültig, 2 getötet, 3 überlebt, 0 ungültig. Überlebende gleichwertig (vertauschte Argumente symmetrischer Verknüpfungen). Ein Handmutant am Stichtag: getötet.
 
 ## Nicht modelliert
 
@@ -156,6 +160,7 @@ open AustrianLawLean.EO.Zustaendigkeit5b (Sicht5b beide5b)
 open AustrianLawLean.EO.Verfuegung378 (zusammen378)
 open AustrianLawLean.EO.Sicherstellung370 (Sicherheit371a Nachweis371a eignung371a vollzug371a)
 open AustrianLawLean.EO.Verfuegungsgericht387 (Verfuegungsart387)
+open AustrianLawLean.EO.Uebergang502 (nach502 nachStichtag502 anwendbar502)
 
 /-! ## Inhalt des Antrags (§ 389 Abs 1 und 2) -/
 
@@ -307,17 +312,17 @@ def sicherheitsfrei390 : Verfuegungsart387 → Bool
   | .unterhalt382a => true
   | _ => false
 
-/-- **§ 390 Abs 1:** Kann das Gericht die Verfügung trotz nicht ausreichender Bescheinigung des Anspruchs anordnen? Bei genügender Bescheinigung greift Abs 1 nicht. Bei den Verfügungen des Abs 4 nicht gegen Sicherheit (`ausgeschlossen`). Sonst, wenn die Nachteile durch Geld ausgleichbar sind und die Sicherheit geleistet wird (`besteht`, ohne diese Voraussetzungen nicht geregelt). Die Gefahr (Ausgang etwa nach `Geldsicherung379`) muss zusätzlich tragen: ein Ausschluss dort bleibt. Ist offen, ob die Bescheinigung reicht, gilt das gemeinsame Ergebnis beider Fälle, sonst offen.
+/-- **§ 390 Abs 1:** Kann das Gericht die Verfügung trotz nicht ausreichender Bescheinigung des Anspruchs anordnen? Bei genügender Bescheinigung greift Abs 1 nicht. Bei den Verfügungen des Abs 4 nicht gegen Sicherheit (`ausgeschlossen`). Sonst, wenn die Nachteile durch Geld ausgleichbar sind und die Sicherheit geleistet wird (`besteht`, ohne diese Voraussetzungen nicht geregelt). Die Gefahr (Ausgang etwa nach `Geldsicherung379`) muss zusätzlich tragen: ein Ausschluss dort bleibt. Ist offen, ob die Bescheinigung reicht, gilt das gemeinsame Ergebnis beider Fälle, sonst offen. Antrag bis 30. Juni 2021 eingelangt (`eingelangt`): altes Recht, ‚nicht geregelt‘ (§ 502 Abs 7).
     * @key 10001700/p390/abs1 -/
-def bewilligung390abs1 (art : Verfuegungsart387) (bescheinigungReicht ausgleichbar : Wertung) (sicherheitGeleistet : Bool)
+def bewilligung390abs1 (eingelangt : KalenderTag) (art : Verfuegungsart387) (bescheinigungReicht ausgleichbar : Wertung) (sicherheitGeleistet : Bool)
     (gefahr : Ausgang) : Ausgang :=
   let folge : Ausgang :=
     if sicherheitsfrei390 art then .ausgeschlossen
     else folgeWenn (Wertung.und ausgleichbar (Wertung.ofBool sicherheitGeleistet))
-  match bescheinigungReicht with
-  | .ja => .nichtGeregelt
-  | .nein => zusammen378 folge gefahr
-  | .offen => beide5b .nichtGeregelt (zusammen378 folge gefahr)
+  nach502 (.verfuegungsantrag eingelangt) (match bescheinigungReicht with
+    | .ja => .nichtGeregelt
+    | .nein => zusammen378 folge gefahr
+    | .offen => beide5b .nichtGeregelt (zusammen378 folge gefahr))
 
 /-- **§ 390 Abs 2 (je Sicht):** Kann das Gericht die Bewilligung trotz genügender Bescheinigungen von einer Sicherheit abhängig machen? Nicht bei den Verfügungen des Abs 4 und nicht bei Erhaltungsarbeiten nach § 3 Abs 3 Z 2 MRG (§ 37 Abs 3 Z 20 Satz 2 MRG). Sonst nach Lage der Umstände (Wertung). Nach der **Rechtsprechung** nicht, wenn die Sicherheit die berechtigte Verfügung verhindern würde (OGH RS0005706).
     * @key 10001700/p390/abs2
@@ -386,17 +391,26 @@ theorem information389a_beispiele :
     information389a true true true true false .beantragt .beimAntrag = .nichtGeregelt := by
   decide
 
+/-- **Grenze des § 502 Abs 7:** Antrag vom 30. Juni 2021 ‚nicht geregelt‘, vom 1. Juli 2021 das Ergebnis nach § 390 Abs 1 und 4. -/
+theorem bewilligung390abs1_stichtag :
+    bewilligung390abs1 (kt 2021 6 30) .geld379 .nein .ja true .besteht = .nichtGeregelt ∧
+    bewilligung390abs1 (kt 2021 7 1) .geld379 .nein .ja true .besteht = .besteht ∧
+    bewilligung390abs1 (kt 2021 6 30) .wohnung382b .nein .ja true .besteht = .nichtGeregelt ∧
+    bewilligung390abs1 (kt 2021 7 1) .wohnung382b .nein .ja true .besteht = .ausgeschlossen := by
+  decide
+
 /-- **§ 390 Abs 1 (Gefahr):** Ist die Gefahr ausgeschlossen, trägt auch die geleistete Sicherheit die Verfügung nicht. -/
-theorem bewilligung390abs1_ohne_gefahr (art : Verfuegungsart387) (a : Wertung) (g : Bool) :
-    bewilligung390abs1 art .nein a g .ausgeschlossen = .ausgeschlossen := by
-  simp [bewilligung390abs1, zusammen378]
+theorem bewilligung390abs1_ohne_gefahr (t : KalenderTag) (art : Verfuegungsart387) (a : Wertung) (g : Bool)
+    (ht : nachStichtag502 t = true) :
+    bewilligung390abs1 t art .nein a g .ausgeschlossen = .ausgeschlossen := by
+  simp [bewilligung390abs1, nach502, anwendbar502, ht, zusammen378]
 
 /-- **§ 390 Abs 4:** Bei den sicherheitsfreien Verfügungen ist die Sicherheit in keiner Sicht und Lage auferlegbar, auch nicht über Abs 1. -/
-theorem abhaengig390_abs4_ausgeschlossen (s : Sicht5b) (art : Verfuegungsart387) (m : Bool) (lage a : Wertung)
-    (v g : Bool) (gefahr : Ausgang) (h : sicherheitsfrei390 art = true) :
-    abhaengig390 s art m lage v = .ausgeschlossen ∧ bewilligung390abs1 art .nein a g gefahr = .ausgeschlossen := by
+theorem abhaengig390_abs4_ausgeschlossen (t : KalenderTag) (s : Sicht5b) (art : Verfuegungsart387) (m : Bool) (lage a : Wertung)
+    (v g : Bool) (gefahr : Ausgang) (ht : nachStichtag502 t = true) (h : sicherheitsfrei390 art = true) :
+    abhaengig390 s art m lage v = .ausgeschlossen ∧ bewilligung390abs1 t art .nein a g gefahr = .ausgeschlossen := by
   refine ⟨by simp [abhaengig390, h], ?_⟩
-  cases gefahr <;> simp [bewilligung390abs1, h, zusammen378]
+  cases gefahr <;> simp [bewilligung390abs1, nach502, anwendbar502, ht, h, zusammen378]
 
 /-- **§ 390 Abs 2 mit § 37 Abs 3 Z 20 Satz 2 MRG:** Bei Erhaltungsarbeiten gibt es keine Sicherheit nach Abs 2. -/
 theorem abhaengig390_erhaltung (s : Sicht5b) (art : Verfuegungsart387) (lage : Wertung) (v : Bool) :
@@ -405,15 +419,15 @@ theorem abhaengig390_erhaltung (s : Sicht5b) (art : Verfuegungsart387) (lage : W
 
 /-- **§ 390 Abs 1 und 2 (Beispiele):** Abs 1 nur bei nicht ausreichender Bescheinigung, mit Ausgleichbarkeit und Erlag, und tragender Gefahr; Abs 2 nach Lage der Umstände, nach der Rechtsprechung nicht gegen die berechtigte Verfügung. -/
 theorem sicherheit390_beispiele :
-    bewilligung390abs1 .geld379 .nein .ja true .besteht = .besteht ∧
-    bewilligung390abs1 .z8b .nein .ja true .besteht = .besteht ∧
-    bewilligung390abs1 .z1 .ja .ja true .besteht = .nichtGeregelt ∧
-    bewilligung390abs1 .geld379 .offen .ja true .besteht = .offen ∧
-    bewilligung390abs1 .geld379 .nein .ja false .besteht = .nichtGeregelt ∧
-    bewilligung390abs1 .geld379 .nein .nein true .besteht = .nichtGeregelt ∧
-    bewilligung390abs1 .geld379 .nein .offen true .besteht = .offen ∧
-    bewilligung390abs1 .geld379 .nein .ja true .offen = .offen ∧
-    bewilligung390abs1 .geld379 .nein .ja true .nichtGeregelt = .nichtGeregelt ∧
+    bewilligung390abs1 (kt 2026 3 2) .geld379 .nein .ja true .besteht = .besteht ∧
+    bewilligung390abs1 (kt 2026 3 2) .z8b .nein .ja true .besteht = .besteht ∧
+    bewilligung390abs1 (kt 2026 3 2) .z1 .ja .ja true .besteht = .nichtGeregelt ∧
+    bewilligung390abs1 (kt 2026 3 2) .geld379 .offen .ja true .besteht = .offen ∧
+    bewilligung390abs1 (kt 2026 3 2) .geld379 .nein .ja false .besteht = .nichtGeregelt ∧
+    bewilligung390abs1 (kt 2026 3 2) .geld379 .nein .nein true .besteht = .nichtGeregelt ∧
+    bewilligung390abs1 (kt 2026 3 2) .geld379 .nein .offen true .besteht = .offen ∧
+    bewilligung390abs1 (kt 2026 3 2) .geld379 .nein .ja true .offen = .offen ∧
+    bewilligung390abs1 (kt 2026 3 2) .geld379 .nein .ja true .nichtGeregelt = .nichtGeregelt ∧
     abhaengig390 .wortlaut .geld379 false .ja true = .besteht ∧
     abhaengig390 .rechtsprechung .geld379 false .ja true = .ausgeschlossen ∧
     abhaengig390 .rechtsprechung .geld379 false .ja false = .besteht ∧

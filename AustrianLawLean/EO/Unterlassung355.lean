@@ -179,6 +179,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 355 (286 
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Befugnis = ‚besteht‘; ‚auf Antrag‘ = notwendige Bedingung (ohne Antrag ausgeschlossen); ‚sofern nicht‘, ‚falls er nicht‘ und ‚wenn nicht‘ sind hinreichend, der Gegenfall ist nicht geregelt; ‚darf … nicht übersteigen‘ und ‚bis zur Gesamtdauer‘ = Obergrenze (darüber ausgeschlossen). Bei `strafpflicht355`, `ausmessung355`, `wiederherstellung356`, `beigabe357`, `aeusserung358` und `beschluss359` heißt ‚besteht‘ Pflicht des Gerichts, bei `strafe355`, `sicherheit355` und `widerspruchNach358` Befugnis, bei `rueckzahlung359` und `ersatz363` Zahlungspflicht; bei `mutwillensstrafe358` heißt es nur, dass der Betrag im zulässigen Rahmen liegt.
 * Tage, Anträge, Gericht, Art und Höhe der Strafe, frühere Hafttage, Inhalt der Beschlüsse, Übersendung, Vermerk, erhaltener Betrag und Nachteil sind Tatsachen; Verstoß gegen den Titel, Verschulden, widerstreitende Veränderung, Entstehung nach dem Titel, Gefahr im Verzug, notorische Äußerung, neue Tatsachen, unrichtige Angaben, zu Unrecht verhängt und mutwillig sind Wertungen.
 * ‚zugleich‘ (§ 358 Abs 1 Satz 1) heißt am Tag des Antrags.

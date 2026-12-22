@@ -136,6 +136,8 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text: § 402 (124 Treffer). Gelesen 
 * Ist die Abweisung ohne Einvernehmung bestätigt, ist der Revisionsrekurs ausgeschlossen, gleich welche Sicht; nach der Rechtsprechung auch bei Zurückweisung aus formellen Gründen (`revisionsrekurs402_abs2`).
 * Wird der Sicherungsantrag nach Einvernehmung des Gegners aus formellen Gründen zurückgewiesen und das bestätigt, ist der Revisionsrekurs nicht schon deshalb ausgeschlossen; ist das Prozesshindernis übereinstimmend verneint, ist er es nach der Rechtsprechung (`revisionsrekurs402_prozesshindernis`, `revisionsrekurs402_zurueckweisung`).
 
+**Annahme (Übergangsrecht):** Der Antrag auf die einstweilige Verfügung ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 7 EO, `Uebergang502`). Für ältere Anträge gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
+
 **Annahmen:** Die Besitzstörung im Fenster des § 528 Abs 3a ZPO wird mit dem Datum der Klage geprüft. Ein anderer Revisionsrekursausschluss als § 528 Abs 2 Z 2 und Z 6 ZPO ist hier nicht gerechnet.
 
 ## Mutationstest

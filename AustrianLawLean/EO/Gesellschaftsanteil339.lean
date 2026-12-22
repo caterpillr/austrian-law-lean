@@ -65,6 +65,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung: Zu § 339 gibt es keinen Tr
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Befugnis = ‚besteht‘; ‚nur … wenn‘ = notwendige Bedingung; ‚bedarf es nicht‘ = ausgeschlossen. Bei `verwalter339`, `glaeubigerNach339`, `schaetzung340` und `aufgriff340` heißt ‚besteht‘ Befugnis, bei `bekanntgabe340`, `einvernehmung340` und `verstaendigungNach340` Pflicht; bei `zustimmung340` heißt ‚ausgeschlossen‘, dass die Zustimmung entbehrlich ist.
 * Bestellung des Verwalters, was das gepfändete Recht erfasst, Genehmigung, Tage, Ende des Geschäftsjahrs, Vollzugsversuch, Kapitalgesellschaft, Zustimmungsvorbehalt, Art der Verwertung, Pfändung bis dahin, Börsenpreis, Einigung, Benachrichtigung, Übernahme, Zulassung des Käufers, Beträge in Cent, Aufgriffsrecht, Verständigung, Erklärung und Zahlung sind Tatsachen; Zustimmung und weitere vertragliche Voraussetzungen nach § 76 GmbHG sind Wertungen.
 * Die Mitgliedschaft in einer Genossenschaft gilt als Gesellschaftsverhältnis im Sinn des § 331 Abs 2 Z 5 (`mitGenehmigung339`).

@@ -183,6 +183,7 @@ Das Modul `Einstellung148` bildet §§ 148 bis 152 EO in Definitionen und Sätze
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`); nach einem Beitritt kommt es auf den Antrag des führenden betreibenden Gläubigers an (§ 502 Abs 5). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Rechtsfolge = `besteht`; ‚können … den Antrag stellen‘ = Befugnis (`besteht`); ‚nur diejenigen … zu löschen‘ = die übrigen `ausgeschlossen`; ‚kann … nicht beantragt werden‘ und ‚kann … nicht Folge gegeben werden‘ = `ausgeschlossen`; ‚steht nicht entgegen‘ = Hindernis `ausgeschlossen`; Schweigen des Textes = ‚nicht geregelt‘.
 * Beträge in Cent. Einlösung, Kostenersatz, Wirkung des Grundes gegen alle sind Wertungen; Antrag, Angebot, Beginn der Versteigerung, Benachrichtigung anderer Personen, Bestellung des Verwalters, Rechtskraft, Veräußerung und Verbot mit Rang sind Tatsachen. Ränge als Zeitpunkte des Einlangens wie `GBG.Rangordnung`.
 * Tage als `KalenderTag`. Fristberechnung: Der Tag der Rechtskraft zählt nicht; halbes Jahr = sechs Monate nach `Grundlagen.Datum.plusMonate`; Verschiebung offen zwischen keiner und § 126 Abs 2 ZPO.

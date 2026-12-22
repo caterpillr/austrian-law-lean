@@ -66,6 +66,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung: Zu §§ 317 und 318 gibt es
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht, Befugnis oder Rechtsfolge = ‚besteht‘; ‚auf Antrag‘ = notwendige Bedingung; ‚darf nicht‘ = ausgeschlossen; ‚kann … wenn‘ = Befugnis ohne Umkehrschluss (‚nicht geregelt‘). Bei `verwalter317` und `anordnungNach317` heißt ‚besteht‘ Befugnis, sonst Pflicht.
 * Bestellung des Verwalters, Abhängigkeit von einer Gegenleistung, Kündigung, Fristen, Tage, Überweisung, Grund des Scheiterns, Antrag, Pfandrecht, Paragraph, Beträge in Cent, Urkunden und die Umstände des § 319 Abs 1 Z 2 bis 7 außer Kompensierbarkeit und Glaubhaftmachung sind Tatsachen; Beschaffbarkeit nach § 309, Schwierigkeiten, Verzögerung, genügende Deckung, Kompensierbarkeit, Glaubhaftmachung und die Erforderlichkeit der Übertragungserklärung sind Wertungen.
 * Unmögliche Eingaben ergeben none: ein Nennwert oder Kaufpreis von null Cent und mehr erlegt als der Kaufpreis.

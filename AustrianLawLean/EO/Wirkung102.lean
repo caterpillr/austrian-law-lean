@@ -103,6 +103,7 @@ Das Modul `Wirkung102` bildet §§ 102 bis 105 EO in Definitionen und Sätzen ab
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Rechtsfolge = `besteht`; ‚kann‘ = Befugnis (`besteht`, sonst ‚nicht geregelt‘); ‚nur‘, ‚nicht mehr‘, ‚können … nicht angehalten werden‘ = `ausgeschlossen`; Schweigen des Textes = ‚nicht geregelt‘.
 * Zeitpunkte der Anmerkung, des Erwerbs, der Exekution und der Bewilligung des Beitritts sind Zeitpunkte im Maß von `GBG.Rangordnung.rang` (Nat); Tage als `KalenderTag`. Die Anmerkung im Protokoll über die pfandweise Beschreibung ist Eingabe, weil `Zwangsverwaltung97.Einleitung97` sie nicht führt.
 * Hinterlegte Urkunde, Bewilligung, rechtskräftige Einstellung, Bewilligung durch das Buchgericht und Antrag sind Tatsachen; urkundliche Bescheinigung, Unentbehrlichkeit, Gefährdung der Verwaltung und der Gesundheit sind Wertungen.

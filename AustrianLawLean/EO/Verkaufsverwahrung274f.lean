@@ -93,6 +93,7 @@ Das Modul `Verkaufsverwahrung274f` bildet §§ 274f, 274g, 275 und 275a EO in De
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Rechtsfolge = `besteht`; ‚kann‘ und ‚können‘ = Befugnis (`besteht`); ‚nur‘ = notwendige Bedingung (fehlt sie, `ausgeschlossen`); ‚ohne Beiziehung … abzuhalten‘ = `ausgeschlossen`; Schweigen des Textes = ‚nicht geregelt‘.
 * Beträge in Cent. Ort, Übernahme, Beschädigung, Vernichtung, Zuständigkeit und Mitteilung der Behörde, Begehren, Gold und Silber, Schätz- oder Bleistiftwert, Antrag, Inaussichtstellen, Erlag, Sprengel (Nummern) und Tage sind Tatsachen; ‚untunlich‘, ‚größere Mengen‘, ‚größerer Wert‘, ‚minderen‘ und ‚allgemein bekannten Werts‘, ‚ausreichend Zeit‘, ‚entsprechende‘ Sicherheitsleistung und die Gegenstände des § 274 Abs 2 Z 2 sind Wertungen.
 * Werden alle Gegenstände vom Vollstreckungsorgan geschätzt (§ 275 Abs 5 Satz 2), tritt die Pflicht des Abs 1 Satz 1 zurück (‚nicht geregelt‘, Annahme).

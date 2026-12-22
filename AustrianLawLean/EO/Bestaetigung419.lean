@@ -40,6 +40,7 @@ Keine.
 * Beim Notariatsakt trennt sich die Zuständigkeit: Erteilung und Berichtigung beim Notar (im Verhinderungsfall beim Amtsträger), Aufhebung beim Gericht (`stelle419_notar`).
 
 **Annahmen:**
+* **Übergangsrecht:** Die Gesamtreform 2021 hat im Wortlaut des § 419 nur den Verweis auf die Notariatsordnung geändert (Abs 3 Satz 1). Angenommen ist, dass die Bestätigung nach dem 30. Juni 2021 beantragt wird (Folgerung aus § 502 Abs 1 EO, `Uebergang502`, der nur Exekutionsverfahren nennt).
 * Die Ziffer des § 1 ergibt sich aus dem Konstruktor von `Exekutionstitel1.Akt1` (`ziffer419`).
 * ‚Entsprechend‘ anzuwenden heißt: `aufhebung7` gilt für die Aufhebung und die Berichtigung, mit der Wertung, ob die Bestätigung gesetzwidrig oder irrtümlich erteilt ist.
 * Die Verhinderung des Notars, die Erforderlichkeit der Bestätigung für die Vollstreckung im Ausland und die Mangelhaftigkeit sind Eingaben.

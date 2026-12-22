@@ -125,6 +125,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 177 (9 Treffer, alle gelese
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`); nach einem Beitritt kommt es auf den Antrag des führenden betreibenden Gläubigers an (§ 502 Abs 5). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung wie `EO.Versteigerung133`: Pflicht, Befugnis oder Rechtsfolge = `besteht`; ausdrücklich verneint (‚nur‘, ‚keine … zu erlegen‘, ‚nicht hindern‘, ‚bis zu‘ darüber) = `ausgeschlossen`; Norm schweigt = ‚nicht geregelt‘; ‚in der Regel‘ und ‚kann … auf Antrag‘ ohne Umkehrschluss.
 * Beträge in Cent; Ränge im Grundbuch als Zeitpunkt des Einlangens (Zahl, wie `GBG.Rangordnung`); Tage als `KalenderTag`.
 

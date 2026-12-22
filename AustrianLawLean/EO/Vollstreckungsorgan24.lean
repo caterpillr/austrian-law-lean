@@ -73,6 +73,7 @@ Das Modul `Vollstreckungsorgan24` bildet §§ 24, 25 und 25a EO in Definitionen 
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Befugnis = `besteht`; ‚erst nach‘, ‚darf nicht‘ und ‚innerhalb‘ nicht eingehalten = `ausgeschlossen`; ‚so lange … bis‘ begrenzt die Pflicht, danach ‚nicht geregelt‘; der Text schweigt = ‚nicht geregelt‘, auch für eine Aufforderung, die nicht den Merkmalen des § 25a Abs 1 entspricht (kein Umkehrschluss).
 * Die Wochen rechnen ab dem Tag des Erhalts wie § 125 Abs 2 ZPO; rechtzeitig ist eine Vollzugshandlung bis zum letzten Tag der Frist einschließlich. Beträge in Cent.
 

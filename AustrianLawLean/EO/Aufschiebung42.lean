@@ -162,6 +162,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 42 (184 Treffer), § 43 (19
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Befugnis oder Pflicht = `besteht`; ‚hat zu unterbleiben‘, ‚nur dann‘, ‚nur auf Antrag‘ und ‚nicht zu prüfen‘ = `ausgeschlossen`, wo die Voraussetzung fehlt oder die Prüfung verneint ist; der Text schweigt = ‚nicht geregelt‘.
 * Antrag, Klage, Vollzug, Erlag, Anordnungen, Zuständigkeit und Tage sind Tatsachen (Eingaben); Gefahr, Gefährdung, Aussichtslosigkeit, Unbedenklichkeit der Urkunden, Bescheinigung und offenkundige Unberechtigung sind Wertungen. Ob jemand naher Angehöriger nach § 32 IO ist, ist Eingabe (§ 32 IO ist nicht modelliert). Der Ausgleichszulagenrichtsatz ist Eingabe. Beträge in Cent, Tage als `KalenderTag`.
 

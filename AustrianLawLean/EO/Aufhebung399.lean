@@ -113,6 +113,8 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text: § 399 (80 Treffer), § 399c (
 * Die Zuständigkeit für verwahrte Sachen ist die des § 399 Abs 2 (`zustaendig401_wie399`).
 * Die Kosten der Anpassung richten sich nach § 393 Abs 2 (`kosten399c_wie393`).
 
+**Annahme (Übergangsrecht):** Der Antrag auf die einstweilige Verfügung ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 7 EO, `Uebergang502`). Für ältere Anträge gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
+
 **Annahmen:** Die Verhältnisse, deren Änderung Z 2 verlangt, und die Erforderlichkeit der Anpassung sind eigene Wertungen. Ob die Sache in Verwahrung genommen ist, ist eine Tatsache.
 
 ## Mutationstest

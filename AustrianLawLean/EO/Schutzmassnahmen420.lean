@@ -45,6 +45,7 @@ Keine.
 * Für jede Art der Verfügung nach §§ 382b bis 382d rechnet § 421 Abs 3 die Kosten wie § 393 Abs 2; für die übrigen Verfügungen kennt § 393 Abs 2 den Anspruch nicht, § 421 Abs 3 dagegen schon (`kosten421_wie_393`, `kosten421_gegen_393`).
 
 **Annahmen:**
+* **Übergangsrecht:** Die Gesamtreform 2021 hat diese Bestimmungen im Wortlaut nicht geändert, der Stichtag des § 502 Abs 1 EO (`Uebergang502`) ändert das Ergebnis also nicht. Sie gelten seit 2. Jänner 2017 (§ 498 Abs 2 EO); gefragt ist nach einem Tag danach.
 * Allgemeiner Gerichtsstand sind die Sprengel des Wohnsitzes und des gewöhnlichen Aufenthalts (§ 66 JN); der Sprengel des Bezirksgerichts Innere Stadt Wien ist Eingabe.
 * Die Gerichtsstände sind Gerichtsstände der EO und darum ausschließliche (§ 51 EO, Folgerung).
 * Die Frist des Widerspruchs beginnt mit der Zustellung des Beschlusses auf Anpassung.

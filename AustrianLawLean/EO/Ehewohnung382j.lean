@@ -58,6 +58,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text: § 382j (0 Treffer). Die Recht
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Antrag auf die einstweilige Verfügung ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 7 EO, `Uebergang502`). Für ältere Anträge gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: ‚können insbesondere‘ = Befugnis, die genannten Mittel sind Fälle, andere sagt Abs 1 nichts; ‚kann … auch wenn‘ = die Gefahr ist nicht erforderlich; ‚ist insbesondere abzusehen, wenn‘ = Pflicht im genannten Fall, sonst nichts geregelt; ‚darf nicht hinausgehen‘ = Grenze, innerhalb ‚nicht geregelt‘.
 * Vereitelung des Zwecks, Widerlegung, Deckung des Bedürfnisses und Leistbarkeit sind Wertungen; Anhängigkeit, Mietverhältnis und Daten Tatsachen.
 * § 95 EheG: der Anspruch ist binnen einem Jahr ab Rechtskraft anzuerkennen oder geltend zu machen; die Zählung ist die von `EheG.Aufteilung.anspruchBleibt` (ohne den Tag gleicher Benennung).

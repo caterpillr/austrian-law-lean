@@ -64,11 +64,15 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text: § 399a (5 Treffer), § 399b (
 * Zahlungen vor dem Wirksamwerden sind nicht zu ersetzen (`zuUnrecht399b_vorher`).
 * Die Aufrechnung geht nicht über den Ersatzanspruch oder den Beitrag hinaus (`aufrechnung399b_grenzen`).
 
+**Annahme (Übergangsrecht):** Der Antrag auf die einstweilige Verfügung ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 7 EO, `Uebergang502`). Für ältere Anträge gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
+
 **Annahmen:** 'Offenbar' ist eine eigene Wertung. Die Unterhaltsschuld in `einschraenkung399a` ist der Betrag, den die Akten oder die Bescheinigung ergeben. Geschuldet in `zuUnrecht399b` ist, was nach der Aufhebung oder Einschränkung für den Tag noch geschuldet wird.
 
 ## Mutationstest
 
 Lauf am 22. Dezember 2026 (`-j 1`, Verzeichnis `~/scratch/mut/eo/Unterhaltsaufhebung399a/`): 86 Mutanten, 72 gültig, 69 getötet, 3 überlebt, 14 ungültig (Typfehler oder Ressourcengrenze). Die drei Überlebenden sind gleichwertig: die Vertauschung der Glieder eines ‚und‘ in `einschraenkung399a` und eines ‚oder‘ in `kenntnis399b`, und in `voraussetzungFehlt399a` das Merkmal ‚bestimmt‘, das `bewilligung382aNach` nach dem Wortlaut nicht liest. Ohne brechenden Werkzeug-Mutanten waren `feststellung399a_beispiele` und `beruecksichtigen399b_beispiele`; dafür und für `wirksamAb399a_zukunft` und `wirktAm399a_ab` vier Handmutanten, dazu einer für die Minderjährigkeit in `voraussetzungFehlt399a`, alle getötet.
+
+Übergangsrecht ergänzt (22. Dezember 2026), nur `voraussetzungFehlt399a`: 12 Mutanten, 11 gültig, 7 getötet, 4 überlebt, 1 ungültig. Überlebende gleichwertig: Jahr, Monat und Tag des eingesetzten Antrags (jeder spätere Tag ergibt dasselbe) und ‚bestimmt‘ wie oben.
 
 ## Nicht modelliert
 
@@ -106,10 +110,10 @@ def einschraenkung399a (bewilligt pflicht : Nat) (aktenErgeben gegnerBescheinigt
 def einschraenkungsbetrag399a (bewilligt pflicht : Nat) : Option Nat :=
   if pflicht < bewilligt && pflicht != 0 then some (bewilligt - pflicht) else none
 
-/-- Ob nach § 382a Abs 1 (Wortlaut) eine Bewilligungsvoraussetzung fehlt: die Bewilligung aus der Minderjährigkeit und den Merkmalen des Schuldners, der Betreuung, des Titels und des Verfahrens rechnet nicht auf ‚besteht‘.
+/-- Ob nach § 382a Abs 1 (Wortlaut) eine Bewilligungsvoraussetzung fehlt: die Bewilligung aus der Minderjährigkeit und den Merkmalen des Schuldners, der Betreuung, des Titels und des Verfahrens rechnet nicht auf ‚besteht‘. Der Antrag gilt als nach dem 30. Juni 2021 eingelangt (§ 502 Abs 7; eingesetzt ist der erste Tag des neuen Rechts).
     * @key p399a/abs2/z1 -/
 def voraussetzungFehlt399a (minderjaehrig : Bool) (w : Schuldner382a) (betreutImHaushalt titel : Bool) (v : Verfahren382abs1) : Bool :=
-  bewilligung382aNach .wortlaut (if minderjaehrig then .minderjaehriger else .anderer) true true w betreutImHaushalt titel v != .besteht
+  bewilligung382aNach .wortlaut (if minderjaehrig then .minderjaehriger else .anderer) (some (kt 2021 7 1)) true w betreutImHaushalt titel v != .besteht
 
 /-- **§ 399a Abs 2:** Ist die Verfügung aufzuheben? Z 1: die Akten ergeben oder der Gegner bescheinigt, dass er nicht verpflichtet ist, oder (belegt ebenso) dass eine Bewilligungsvoraussetzung fehlt. Z 2: das Unterhaltsverfahren ist beendet. Von Amts wegen (ohne Antrag als Eingabe).
     * @key p399a/abs2/satz1

@@ -119,6 +119,7 @@ Das Modul `Vollzugsort25b` bildet §§ 25b bis 27 in Definitionen und Sätzen ab
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Befugnis = `besteht`; ausdrücklich ausgeschlossen (‚nur dann‘, ‚nicht im weiteren Umfange‘, ‚nur abzuweisen‘) = `ausgeschlossen`; ‚Norm schweigt‘ = ‚nicht geregelt‘. ‚kann … wenn‘ (§ 25c, § 26a Abs 2 Satz 2) ist eine Befugnis, keine notwendige Bedingung; ‚soweit‘ (§ 26 Abs 1 Satz 1) ebenso.
 * Tage als `KalenderTag`; die Fristen beginnen am Tag des Ereignisses (er zählt nicht mit); vier Monate über `Datum.plusMonate`. Unmögliche Eingaben (Bericht vor Erhalt, ‚früherer‘ Versuch danach, Forderung null) geben `none`.
 * Beträge in Cent (`Nat`).

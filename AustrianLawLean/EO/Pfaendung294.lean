@@ -145,6 +145,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 294 (194 
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht, Befugnis oder Rechtsfolge = ‚besteht‘; ‚nur dann … wenn‘ (§ 296) = notwendige Bedingung; ‚nicht einlassen‘ in der Rechtsprechung zu § 294 = ‚ausgeschlossen‘ (keine Abweisung); Schweigen des Textes, ‚wenn‘ ohne ‚nur‘ außerhalb = ‚nicht geregelt‘. Bei `behelf294`, `weiterleitung294`, `aufforderung294` und `antrag298` heißt ‚besteht‘ Befugnis, sonst Pflicht.
 * Tage als `KalenderTag`. Bewilligung, Verwalter, Ermittlung, Zugang des Zahlungsverbots (Empfänger, Art, Tag), Konzern, Antrag, Geburtsdatum, natürliche Person, Bekanntgabe, Verzicht, Lauf des Verfahrens, Ladung, Vollzugsversuch, Handpfand und Transport sind Tatsachen; Glaubhaftmachung, Regelmäßigkeit des Bezugs und die Eignung des Handpfands zum gerichtlichen Erlag sind Wertungen.
 * Unmögliche Eingaben ergeben `none`: eine neuerliche Anfrage vor der letzten Abfrage, eine Exekution nach § 295 vor der Bewilligung der Fahrnisexekution, eine Forderung von 0 Cent in § 47 Abs 1 Z 2 (wie `Vermoegensverzeichnis47.z2_47`).

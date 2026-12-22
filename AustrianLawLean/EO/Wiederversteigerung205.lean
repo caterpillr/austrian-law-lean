@@ -159,6 +159,7 @@ Das Modul `Wiederversteigerung205` bildet §§ 205 bis 208 EO in Definitionen un
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`); nach einem Beitritt kommt es auf den Antrag des führenden betreibenden Gläubigers an (§ 502 Abs 5). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Rechtsfolge = `besteht`; ‚kann‘ = Befugnis (`besteht`); ‚keinen Anspruch‘ = `ausgeschlossen`; ‚erst nach‘ = vorher `ausgeschlossen`; Schweigen des Textes = ‚nicht geregelt‘. ‚auf Antrag oder von Amts wegen‘: der Antrag ist keine Eingabe.
 * Beträge in Cent. Erlag, Rechtskraft, Grundverkehr, Erfüllung der Versteigerungsbedingungen, Saumsal als Grund der Wiederversteigerung, Wegfall des Zuschlags und Räumungskosten sind Tatsachen; Ordnungsmäßigkeit, Verursachung sonstiger Schäden, Nötigkeit der Verwertung und Abweichung bei entsprechender Anwendung sind Wertungen.
 * Tage als `KalenderTag`. Die Frist des § 201 (zwei Monate, `Datum.plusMonate`, Klemmregel am Monatsende, Verschiebung offen zwischen keiner und § 126 Abs 2 ZPO) aus `Lasten200.fristEnde201`; die Rekursfrist über `Rekurs65.rekursfristEnde65`.

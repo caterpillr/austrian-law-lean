@@ -177,6 +177,7 @@ Das Modul `Verteilung209` bildet §§ 209 bis 214 EO in Definitionen und Sätzen
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`); nach einem Beitritt kommt es auf den Antrag des führenden betreibenden Gläubigers an (§ 502 Abs 5). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Rechtsfolge = `besteht`; ‚bedarf es nicht‘ und ‚unstatthaft‘ = `ausgeschlossen`; Schweigen des Textes = ‚nicht geregelt‘; ‚nur‘ erlaubt den Umkehrschluss (§ 213 Abs 1 Satz 2, § 210 Abs 1 ‚nur insoweit‘).
 * Beträge in Cent. Vollständige Berichtigung, Rechtskraft des Zuschlags, Urkunden, Erscheinen, Ladung, Titel, Erkenntnis im Titel, Forderung, Saldomitteilung, Einigkeit und Unterbrechung sind Tatsachen; Rechtsbestand nach dem Grundbuch, ‚unwidersprochen‘, ‚nötig‘ und ‚erheblich‘ sind Wertungen.
 * Tage als `KalenderTag`; Fristen über `Fristfunktion.rueckwaerts` (wie `Verteilung122.anmeldefristEnde127`).

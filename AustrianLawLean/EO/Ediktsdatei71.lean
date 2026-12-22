@@ -98,6 +98,7 @@ Das Modul `Ediktsdatei71` bildet §§ 71, 71a, 72 und 73 in Definitionen und Sä
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Rechtsfolge = `besteht`; Befugnis, deren Voraussetzung erfüllt ist = `besteht`; ‚insoweit‘ ohne ‚nur‘ = keine notwendige Bedingung (‚nicht geregelt‘, wo sie fehlt); ‚dürfen … nicht‘ = `ausgeschlossen`; der Text schweigt = ‚nicht geregelt‘.
 * Tage als `KalenderTag`. Aufnahme, Antrag, Abweisung, rechtskräftige Enthebung und Einstellung, Anwesenheit, Zustellung und Verfügung des Gerichts sind Tatsachen (Eingaben); die offenkundige Wirkung auf Kaufinteressenten, die Bescheinigung, das rechtliche Interesse und das dringende Benötigen sind Wertungen.
 * Der Tag der Aufnahme zählt nicht mit (§ 125 Abs 1 ZPO über § 78 EO); die Monate und Jahre rechnen nach `Grundlagen.Datum.plusMonate` und `Grundlagen.Datum.plusJahre` (fehlt der Tag gleicher Zahl, der letzte Tag des Monats).

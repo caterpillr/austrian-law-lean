@@ -145,6 +145,7 @@ Das Modul `Dienstbarkeit224` bildet §§ 224 bis 228 EO in Definitionen und Sät
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`); nach einem Beitritt kommt es auf den Antrag des führenden betreibenden Gläubigers an (§ 502 Abs 5). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Rechtsfolge = `besteht`; ‚kann das Gericht verfügen‘, ‚darf … entnehmen‘ = Befugnis (`besteht`); ‚nur dann …, wenn‘, ‚Mit Zustimmung‘ = notwendige Bedingung; Schweigen des Textes = ‚nicht geregelt‘.
 * Beträge in Cent, Zinssätze in Basispunkten. Entstehung der Forderungen, Dauer, wiederkehrende Leistungen, Übernahme, Kasse, Zustimmungen, Vorrangseinräumung, Abgabe und die Tage der Nachweise sind Tatsachen; die Einheit von Wohnungsrecht und Ausgedinge ist Wertung. Die richterliche Bewertung (§ 225 Abs 1 Satz 1) und die Entschädigung (§ 227 Abs 1 Satz 2) sind Eingaben.
 * Tage als `KalenderTag`; die Tagsatzung ist ein Termin, keine Frist.

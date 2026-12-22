@@ -254,6 +254,7 @@ Das Modul `Bewilligung7` bildet §§ 7, 8, 8a, 9, 10, 12, 13, 14 und 15 in Defin
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht, Befugnis oder Rechtsfolge = `besteht`; ‚nur‘, ‚nicht … vor‘, ‚muss … bewiesen werden‘, ‚muss … vorausgehen‘ = notwendige Bedingung (unerfüllt `ausgeschlossen`, erfüllt ‚nicht geregelt‘); ‚Norm schweigt‘ = ‚nicht geregelt‘ (kein Umkehrschluss).
 * Tage als `KalenderTag`. Eine Frist von n Tagen ab einem Anfangspunkt endet n Tage danach (der Anfangstag zählt nicht, wie § 125 ZPO); die Leistungsfrist eines Urteils rechnet § 409 ZPO mit beiden Lesarten. Eine Bewilligung vor Beginn der Frist ist zu früh (kein `none`).
 * ‚solange‘ (§ 12 Abs 2) ist die Grenze des Wahlrechts (danach `ausgeschlossen`); ‚sobald‘ (§ 13) nennt den frühesten Zeitpunkt (vorher `ausgeschlossen`), wie in `ZPO.Raeumungsfrist573.exekutionBewilligbar573`.

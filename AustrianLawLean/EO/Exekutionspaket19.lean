@@ -84,6 +84,7 @@ Das Modul `Exekutionspaket19` bildet §§ 19 bis 22 EO in Definitionen und Sätz
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Umfang, Pflicht oder Befugnis = `besteht`; ‚setzt voraus‘, ‚ist nicht anzuwenden‘ und ‚soweit die Verfahren nicht ruhen‘ = `ausgeschlossen`, wo die Voraussetzung fehlt; der Text schweigt = ‚nicht geregelt‘. Bei `vorrang21` heißt `besteht`, dass der erste Gläubiger dem zweiten vorgeht, `ausgeschlossen`, dass der zweite vorgeht.
 * Beträge in Cent, Tage als `KalenderTag`. Ob die Fahrnisexekution im Paket ergebnislos (§ 252e Abs 3) geblieben ist, ob ein Ertrag über den Kosten zu erwarten ist (als erwarteter Ertrag und Kosten) und ob der Verpflichtete Vermögen erworben hat, sind Eingaben.
 

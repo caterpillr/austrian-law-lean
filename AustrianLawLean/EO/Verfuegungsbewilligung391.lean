@@ -162,6 +162,7 @@ Zur alten Zählung (§ 382e aF = heute § 382j): OGH RS0115045 (`ECLI:AT:OGH0002
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Antrag auf die einstweilige Verfügung ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 7 EO, `Uebergang502`). Für ältere Anträge gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * ‚hat … zu bestimmen‘, ‚ist … festzustellen‘, ‚ist … aufzuheben‘, ‚ist diejenige zu bewilligen‘ sind Pflichten (‚besteht‘); ‚außer bei‘ ist eine feste Ausnahme (‚ausgeschlossen‘ im Sinn keiner Pflicht); ‚können auf Antrag‘ verlangt den Antrag.
 * Die Klagefrist ist die vom Gericht in Tagen bestimmte Frist ab der Zustellung an die gefährdete Partei (Zustelltag nicht mitgezählt, § 125 ZPO über § 78 EO; Ende nach `Regel.zpo126`). Fristen in Wochen oder Monaten sind nicht gerechnet. Die Monatsfrist des § 396 endet am Tag gleicher Zahl des Folgemonats (`Grundlagen.Datum.plusMonate`, sonst am Monatsletzten), § 126 Abs 2 ZPO verschiebt sie zum offenen Rahmen.
 * Eignung und Beschwer in § 392 Abs 2 sind Rangzahlen, die das Gericht vergibt (höher = geeigneter bzw. beschwerender).

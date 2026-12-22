@@ -86,6 +86,7 @@ Das Modul `Beschluesse60` bildet §§ 60, 61 und 62 in Definitionen und Sätzen 
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Rechtsfolge = `besteht`; von der Rechtsprechung ausgeschlossen = `ausgeschlossen`; ‚Norm schweigt‘ = ‚nicht geregelt‘. Ein Rechtssatz zu älterer Rechtslage, dessen Fortgeltung nicht belegt ist (RS0002138), ergibt in der Sicht Rechtsprechung `offen`. Wer die Handlung vornimmt (Gericht, Vollstreckungsorgan, Verwalter), ob eine Zahlung geleistet und ob Beträge übernommen wurden, sind Tatsachen; ob die wesentlichen Vorgänge angegeben, eine Beurkundung erforderlich und eine Handlung gesetzgemäß oder auftraggemäß ist, sind Wertungen.
 * Die Vorgaben des § 60 Abs 2 nennen keine Rechtsfolge für ein mangelhaftes Protokoll; `vorgabenErfuellt60` sagt nur, ob sie erfüllt sind (keine Unwirksamkeit). Ob ein mangelhaftes Protokoll eine nicht gesetzgemäß ausgeführte Exekutionshandlung im Sinn des § 61 ist, ist Wertung der Eingabe von `weisung61`.
 

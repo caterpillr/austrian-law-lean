@@ -56,6 +56,8 @@ Abgefragt: `ris.py judikatur "EO §291a"`, Gericht `Justiz`.
   Modell (die Exekutionssperre des § 206 Abs 1 IO gilt im Abschöpfungsverfahren, die Wirkung der
   Eröffnung steht in § 10 IO).
 
+**Annahme (Übergangsrecht):** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
+
 **Annahmen:** (1) Die Personen, die Exekution wegen Unterhalts führen, zählen bei den Unterhaltsberechtigten
 nicht mit (§ 291b Abs 2 Halbsatz 2); die übrigen schon. (2) Die 75 % werden auf Cent abgerundet; das spielt nur eine Rolle, wenn 75 % eines Zehn-Cent-Betrags auf
 einen halben Cent fallen (`freibetrag291b_hoechstens_halber_cent`), im Fall (2 400 Euro, zwei Kinder, eines

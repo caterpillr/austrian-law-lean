@@ -95,6 +95,7 @@ Das Modul `Bewilligung63` bildet §§ 63, 63a, 63b und 64 in Definitionen und S�
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Rechtsfolge = `besteht`; ausdrücklich verneint oder von der Rechtsprechung ausgeschlossen = `ausgeschlossen`; ‚Norm schweigt‘ = ‚nicht geregelt‘. Ob ein Beschluss die Angaben enthält, ist Tatsache; ob der Anspruch ‚genau‘ bezeichnet ist und ob ein Zinssatz feststeht, Wertung.
 * Beträge in Cent. Ein nachgewiesener Betrag ersetzt die Pauschale, wenn er sie übersteigt (‚wenn … nicht höhere Kosten nachweist‘). Ob die Kosten dem Grunde nach zustehen, rechnen `ersatz63a` und `ersatzDritter63a`.
 * § 63 Satz 1 nennt keine Rechtsfolge für einen unvollständigen Beschluss; `inhalt63` sagt nur, ob die Angaben enthalten sind.

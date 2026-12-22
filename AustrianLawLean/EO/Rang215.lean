@@ -141,6 +141,7 @@ Das Modul `Rang215` bildet §§ 215 bis 218 EO in Definitionen und Sätzen ab; a
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`); nach einem Beitritt kommt es auf den Antrag des führenden betreibenden Gläubigers an (§ 502 Abs 5). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Rechtsfolge = `besteht`; ‚kann … begehren‘ = Befugnis (`besteht`); Schweigen des Textes = ‚nicht geregelt‘. ‚soweit letztere nicht … dem Ersteher zufallen‘ ohne ‚nur‘: ‚nicht geregelt‘.
 * Beträge in Cent. Verwaltung zugunsten der Gewiesenen, Anmeldung, Höchstbetragshypothek, relative Vorrangseinräumung, Anordnung der Zwangsverwaltung vor der Einleitung und derselbe Berechtigte sind Tatsachen; Pfandrecht, Vorzugsrecht, Erhaltung, Verjährung und verschiedene Natur sind Wertungen.
 * Die Rangordnung der bücherlichen Eintragungen (Stufen der Z 4 und des § 217 Abs 1 Z 2) ist Eingabe; die Stelle des betreibenden Gläubigers ist eine Stelle in Z 4.

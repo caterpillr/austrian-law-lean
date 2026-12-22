@@ -1,5 +1,6 @@
 import AustrianLawLean.EO.Gewaltschutz
 import AustrianLawLean.EO.Sicherungsmittel382
+import AustrianLawLean.EO.Uebergang502
 
 /-!
 # Einstweilige Verfügungen zum Schutz vor Gewalt und vor Eingriffen in die Privatsphäre (§§ 382b bis 382e EO)
@@ -141,6 +142,7 @@ Weitere Treffer unter § 382e und § 382d sind oben schon geführt (§ 382b). RS
 
 **Annahmen:**
 
+* **Übergangsrecht:** §§ 378 bis 402 gelten in der geltenden Fassung nur, wenn der Antrag auf die einstweilige Verfügung nach dem 30. Juni 2021 bei Gericht eingelangt ist (§ 502 Abs 7 EO, `Uebergang502`). `anordnung382b`, `anordnung382c` und `anordnung382dNach` prüfen das, die übrigen Funktionen setzen es voraus. Für ältere Anträge gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: ‚hat … aufzutragen‘ = Pflicht (‚besteht‘); ‚auf Antrag‘ = notwendig (ohne Antrag ‚ausgeschlossen‘); ‚wenn‘ ohne ‚nur‘ = hinreichend; ‚soweit dem nicht … zuwiderlaufen‘ = feste Ausnahme (‚ausgeschlossen‘ je Mittel); ‚kann … längstens‘ = Befugnis innerhalb der Höchstdauer, darüber ‚ausgeschlossen‘.
 * Die Dauer wird in ganzen Monaten angeordnet; der letzte Tag ist der Tag gleicher Zahl nach den Monaten (`Grundlagen.Datum.plusMonate`, so auch 7 Ob 157/07z: verkündet am 4. Dezember, drei Monate, letzter Tag 4. März). Andere Dauern (Wochen, Tage) sind nicht gerechnet.
 * Antrag, Tage, Eingriffsstand, Art des Hauptverfahrens und gemeinsame Erlassung sind Tatsachen; Verhalten (außer Angriff und Drohung), Unzumutbarkeit, Wohnbedürfnis, Interessen, Rechtswidrigkeit, Zweckgerechtheit, Zweck der Verlängerung und Wegfall der Voraussetzungen sind Wertungen.
@@ -149,6 +151,8 @@ Weitere Treffer unter § 382e und § 382d sind oben schon geführt (§ 382b). RS
 ## Mutationstest
 
 `tools/mutiere.py`: 74 Mutanten, 50 gültig, 49 getötet, 1 überlebt, 24 ungültig (Fehler in einer Definition). Überlebend und gleichwertig: in `gilt382eNach` die Vertauschung von `beide5b bis nurDauer`, denn `beide5b` ist in seinen Argumenten symmetrisch. Handmutanten (7 von 7 getötet) für die Definitionen ohne gültigen Mutanten (`genehmigung382cNach`, `mittel382d`, `ablauf382e`, `letzterTag382eNach`) und für Anspruch und Gefahr in `anordnung382dNach`. Zwei weitere an `gilt382eNach` (Verbot bis zum verschobenen Ende, Einleitung nur bis zum rechnerischen) brechen `gilt382e_nach_ende` und `gilt382e_sichten`. `le_verschiebeP382e` und `le_ende_frueh382e` brechen unter keinem Mutanten dieses Moduls: sie sind Hilfssätze über Funktionen aus `Grundlagen.Fristende`.
+
+Übergangsrecht ergänzt (22. Dezember 2026), nur `anordnung382b`, `anordnung382c`, `anordnung382dNach`: 5 Mutanten, 5 gültig, 5 getötet, 0 überlebt, 0 ungültig. Drei Handmutanten am Stichtag: getötet.
 
 ## Nicht modelliert
 
@@ -175,16 +179,17 @@ open AustrianLawLean.EO.Aufschiebung42 (ausschlussUeber44)
 open AustrianLawLean.EO.Verfuegung378 (Zeitpunkt378 Verfahren378a Gefahr381 anderer381Nach verfuegung378Nach zusammen378 musterOhneGefahr381)
 open AustrianLawLean.EO.Sicherungsmittel382 (sonstigesMittel382)
 open AustrianLawLean.EO.Gewaltschutz (Verhalten Lage kann382b kann382c Art Mittel382d Hauptsache hoechstdauerMonate dauerZulaessig verlaengerungNachZuwiderhandeln istHauptsache382b)
+open AustrianLawLean.EO.Uebergang502 (nach502 verfuegung502 alterAntrag502 nachStichtag502 anwendbar502)
 
 /-! ## Schutz vor Gewalt in Wohnungen (§ 382b) -/
 
-/-- **§ 382b (Pflicht, je Antrag):** Hat das Gericht den Antragsgegner aus Wohnung und unmittelbarer Umgebung zu weisen (Z 1) und die Rückkehr zu verbieten (Z 2)? Beides hat dieselben Voraussetzungen: ‚auf deren Antrag‘, das Verhalten, die Unzumutbarkeit des Zusammenlebens und das dringende Wohnbedürfnis (`EO.Gewaltschutz.kann382b`). Ohne Antrag ‚ausgeschlossen‘; bei ‚nein‘ einer anderen Voraussetzung sagt § 382b nichts.
+/-- **§ 382b (Pflicht, je Antrag):** Hat das Gericht den Antragsgegner aus Wohnung und unmittelbarer Umgebung zu weisen (Z 1) und die Rückkehr zu verbieten (Z 2)? Beides hat dieselben Voraussetzungen: ‚auf deren Antrag‘, das Verhalten, die Unzumutbarkeit des Zusammenlebens und das dringende Wohnbedürfnis (`EO.Gewaltschutz.kann382b`). Ohne Antrag ‚ausgeschlossen‘; bei ‚nein‘ einer anderen Voraussetzung sagt § 382b nichts. `eingelangt` ist der Tag, an dem der Antrag eingelangt ist (zählt nur, wenn einer gestellt ist); bis 30. Juni 2021 gilt altes Recht, ‚nicht geregelt‘ (§ 502 Abs 7).
     * @key p382b/t1/satz1
     * @key p382b/z1
     * @key p382b/z2
     * @key p382b/s1 -/
-def anordnung382b (l : Lage) : Ausgang :=
-  if l.antrag then folgeWenn (kann382b l) else .ausgeschlossen
+def anordnung382b (eingelangt : KalenderTag) (l : Lage) : Ausgang :=
+  if l.antrag then nach502 (.verfuegungsantrag eingelangt) (folgeWenn (kann382b l)) else .ausgeschlossen
 
 /-! ## Allgemeiner Schutz vor Gewalt (§ 382c) -/
 
@@ -198,15 +203,16 @@ inductive Ziffer382c where
   | annaeherung
   deriving DecidableEq, Repr
 
-/-- **§ 382c (Pflicht, je Mittel):** Hat das Gericht dieses Mittel anzuordnen? ‚auf deren Antrag‘: ohne Antrag ‚ausgeschlossen‘. ‚soweit dem nicht schwerwiegende Interessen des Antragsgegners zuwiderlaufen‘: gelten sie für dieses Mittel, ist es ‚ausgeschlossen‘ (OGH RS0112179). Sonst nach `EO.Gewaltschutz.kann382c` (Verhalten, Unzumutbarkeit des Zusammentreffens); ein Wohnbedürfnis verlangt § 382c nicht.
+/-- **§ 382c (Pflicht, je Mittel):** Hat das Gericht dieses Mittel anzuordnen? ‚auf deren Antrag‘: ohne Antrag ‚ausgeschlossen‘. ‚soweit dem nicht schwerwiegende Interessen des Antragsgegners zuwiderlaufen‘: gelten sie für dieses Mittel, ist es ‚ausgeschlossen‘ (OGH RS0112179). Sonst nach `EO.Gewaltschutz.kann382c` (Verhalten, Unzumutbarkeit des Zusammentreffens); ein Wohnbedürfnis verlangt § 382c nicht. `antrag` ist der Tag, an dem der Antrag eingelangt ist (`none`: kein Antrag); bis 30. Juni 2021 gilt altes Recht, ‚nicht geregelt‘ (§ 502 Abs 7).
     * @key p382c/t1/satz1
     * @key p382c/z1
     * @key p382c/z2
     * @key p382c/z3
     * @key p382c/s1 -/
-def anordnung382c (v : Verhalten) (unzumutbar : Wertung) (antrag : Bool) (interessen : Ziffer382c → Wertung) (z : Ziffer382c) : Ausgang :=
-  if !antrag || interessen z = .ja then .ausgeschlossen
-  else folgeWenn (kann382c ⟨v, .offen, unzumutbar, .offen, antrag, interessen z⟩)
+def anordnung382c (v : Verhalten) (unzumutbar : Wertung) (antrag : Option KalenderTag) (interessen : Ziffer382c → Wertung) (z : Ziffer382c) : Ausgang :=
+  verfuegung502 antrag <|
+    if antrag.isNone || interessen z = .ja then .ausgeschlossen
+    else folgeWenn (kann382c ⟨v, .offen, unzumutbar, .offen, antrag.isSome, interessen z⟩)
 
 /-- **§ 382c (OGH RS0131748, je Sicht):** Bedarf der Antrag einer pflegschaftsgerichtlichen Genehmigung? Der **Wortlaut** sagt nichts; nach der **Rechtsprechung** ‚ausgeschlossen‘ (das Erfordernis; der Rechtssatz zitiert die alte Zählung, § 382e, heute § 382c).
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 382c. -/
@@ -254,11 +260,11 @@ def mittel382d (w : Wahl382d) : Ausgang :=
   | .benannt _ => .besteht
   | .anderes z => sonstigesMittel382 z
 
-/-- **§ 382d mit §§ 378 und 381 (Befugnis, je Sicht):** Kann das Gericht dieses Mittel anordnen? Zeitpunkt, Antrag und Gefährdung laufen über `Verfuegung378.verfuegung378Nach` und `Verfuegung378.anderer381Nach` (Persönlichkeitsschutz), das Mittel über `mittel382d`; ohne Anspruch auf Unterlassung (`anspruch382d`) ‚ausgeschlossen‘.
+/-- **§ 382d mit §§ 378 und 381 (Befugnis, je Sicht):** Kann das Gericht dieses Mittel anordnen? Zeitpunkt, Antrag und Gefährdung laufen über `Verfuegung378.verfuegung378Nach` und `Verfuegung378.anderer381Nach` (Persönlichkeitsschutz), das Mittel über `mittel382d`; ohne Anspruch auf Unterlassung (`anspruch382d`) ‚ausgeschlossen‘. `antrag` ist der Tag, an dem der Antrag eingelangt ist (`none`: kein Antrag); bis 30. Juni 2021 gilt altes Recht, ‚nicht geregelt‘ (§ 502 Abs 7).
     * @key p382d/t1/satz1 -/
-def anordnung382dNach (s : Sicht5b) (z : Zeitpunkt378) (verf : Verfahren378a) (antrag : Bool) (gefahr : Gefahr381) (vorgriff anspruch : Wertung) (w : Wahl382d) : Ausgang :=
-  ausschlussUeber44 (Wertung.nicht anspruch)
-    (zusammen378 (verfuegung378Nach s z verf antrag .sicherung (anderer381Nach s .privatsphaere gefahr vorgriff)) (mittel382d w))
+def anordnung382dNach (s : Sicht5b) (z : Zeitpunkt378) (verf : Verfahren378a) (antrag : Option KalenderTag) (gefahr : Gefahr381) (vorgriff anspruch : Wertung) (w : Wahl382d) : Ausgang :=
+  verfuegung502 antrag (ausschlussUeber44 (Wertung.nicht anspruch)
+    (zusammen378 (verfuegung378Nach s z verf antrag .sicherung (anderer381Nach s .privatsphaere gefahr vorgriff)) (mittel382d w)))
 
 /-! ## Dauer (§ 382e) -/
 
@@ -366,46 +372,60 @@ def verlaengerung382e (s : Sicht5b) (k : Fristkalender) (beginn : KalenderTag) (
 
 /-! ## Sätze -/
 
-/-- **§ 382b gegen `EO.Gewaltschutz.kann382b` (für alle Lagen):** Die Anordnung besteht genau bei ‚ja‘, ist offen genau bei ‚offen‘ und ausgeschlossen genau ohne Antrag. -/
-theorem anordnung382b_wie_kann (l : Lage) :
-    (anordnung382b l = .besteht ↔ kann382b l = .ja) ∧ (anordnung382b l = .offen ↔ kann382b l = .offen) ∧
-    (anordnung382b l = .ausgeschlossen ↔ l.antrag = false) := by
+/-- **Grenze des § 502 Abs 7:** Dieselbe Lage mit Antrag vom 30. Juni 2021 ‚nicht geregelt‘ und vom 1. Juli 2021 Pflicht, bei § 382b, § 382c und (Befugnis) § 382d. Ohne Antrag bleibt § 382b ausgeschlossen, an welchem Tag auch gefragt wird. -/
+theorem anordnung382bcd_stichtag :
+    anordnung382b (kt 2021 6 30) ⟨⟨true, false, .nein⟩, .ja, .nein, .ja, true, .nein⟩ = .nichtGeregelt ∧
+    anordnung382b (kt 2021 7 1) ⟨⟨true, false, .nein⟩, .ja, .nein, .ja, true, .nein⟩ = .besteht ∧
+    anordnung382b (kt 2021 6 30) ⟨⟨true, false, .nein⟩, .ja, .nein, .ja, false, .nein⟩ = .ausgeschlossen ∧
+    anordnung382c ⟨true, false, .nein⟩ .ja (some (kt 2021 6 30)) (fun _ => .nein) .kontakt = .nichtGeregelt ∧
+    anordnung382c ⟨true, false, .nein⟩ .ja (some (kt 2021 7 1)) (fun _ => .nein) .kontakt = .besteht ∧
+    anordnung382c ⟨true, false, .nein⟩ .ja (some (kt 2021 6 30)) (fun _ => .ja) .kontakt = .nichtGeregelt ∧
+    anordnung382dNach .rechtsprechung .imRechtsstreit .streitig (some (kt 2021 6 30)) musterOhneGefahr381 .nein .ja (.benannt .annaeherung) = .nichtGeregelt ∧
+    anordnung382dNach .rechtsprechung .imRechtsstreit .streitig (some (kt 2021 7 1)) musterOhneGefahr381 .nein .ja (.benannt .annaeherung) = .besteht ∧
+    anordnung382dNach .rechtsprechung .imRechtsstreit .streitig (some (kt 2021 6 30)) musterOhneGefahr381 .nein .nein (.benannt .annaeherung) = .nichtGeregelt := by decide
+
+/-- **§ 382b gegen `EO.Gewaltschutz.kann382b` (für alle Lagen, Antrag nach dem 30. Juni 2021):** Die Anordnung besteht genau bei ‚ja‘, ist offen genau bei ‚offen‘ und ausgeschlossen genau ohne Antrag. -/
+theorem anordnung382b_wie_kann (t : KalenderTag) (l : Lage) (ht : nachStichtag502 t = true) :
+    (anordnung382b t l = .besteht ↔ kann382b l = .ja) ∧ (anordnung382b t l = .offen ↔ kann382b l = .offen) ∧
+    (anordnung382b t l = .ausgeschlossen ↔ l.antrag = false) := by
   unfold anordnung382b
   cases h : l.antrag
   · have e : kann382b l = .nein := by simp [kann382b, h, Wertung.und, Wertung.ofBool]
     simp [e]
-  · simp only [ite_true]
+  · simp only [ite_true, nach502, anwendbar502, ht]
     cases kann382b l <;> simp [folgeWenn]
 
-/-- **§ 382c gegen `EO.Gewaltschutz.kann382c` (für alle Lagen und Mittel):** Gelten die Interessen der Lage für das Mittel, besteht die Anordnung genau bei ‚ja‘ und ist offen genau bei ‚offen‘. -/
-theorem anordnung382c_wie_kann (l : Lage) (z : Ziffer382c) :
-    (anordnung382c l.verhalten l.zusammentreffenUnzumutbar l.antrag (fun _ => l.schwerwiegendeInteressenGegenMittel) z = .besteht
+/-- **§ 382c gegen `EO.Gewaltschutz.kann382c` (für alle Lagen und Mittel, Antrag nach dem 30. Juni 2021):** Gelten die Interessen der Lage für das Mittel, besteht die Anordnung genau bei ‚ja‘ und ist offen genau bei ‚offen‘. -/
+theorem anordnung382c_wie_kann (t : KalenderTag) (l : Lage) (z : Ziffer382c) (ht : nachStichtag502 t = true) :
+    (anordnung382c l.verhalten l.zusammentreffenUnzumutbar (if l.antrag then some t else none) (fun _ => l.schwerwiegendeInteressenGegenMittel) z = .besteht
       ↔ kann382c l = .ja) ∧
-    (anordnung382c l.verhalten l.zusammentreffenUnzumutbar l.antrag (fun _ => l.schwerwiegendeInteressenGegenMittel) z = .offen
+    (anordnung382c l.verhalten l.zusammentreffenUnzumutbar (if l.antrag then some t else none) (fun _ => l.schwerwiegendeInteressenGegenMittel) z = .offen
       ↔ kann382c l = .offen) := by
   have e : kann382c ⟨l.verhalten, .offen, l.zusammentreffenUnzumutbar, .offen, l.antrag, l.schwerwiegendeInteressenGegenMittel⟩ = kann382c l := rfl
-  unfold anordnung382c
+  have hs : alterAntrag502 (some t) = false := by simp [alterAntrag502, anwendbar502, ht]
+  have hn : alterAntrag502 none = false := rfl
+  unfold anordnung382c verfuegung502
   cases ha : l.antrag
   · have n : kann382c l = .nein := by simp [kann382c, ha, Wertung.und, Wertung.ofBool]
-    simp [n]
+    simp [n, hn]
   · have e' : kann382c ⟨l.verhalten, .offen, l.zusammentreffenUnzumutbar, .offen, true, l.schwerwiegendeInteressenGegenMittel⟩ = kann382c l := by
       rw [← ha]; rfl
     cases hi : l.schwerwiegendeInteressenGegenMittel
     · have n : kann382c l = .nein := by
         simp only [kann382c, ha, hi]
         cases l.verhalten.genuegt <;> cases l.zusammentreffenUnzumutbar <;> rfl
-      simp [n]
+      simp [n, hs]
     · rw [hi] at e'
-      simp only [Bool.not_true, Bool.false_or, decide_eq_true_eq, reduceCtorEq, ite_false, e']
+      simp only [ite_true, hs, Option.isNone_some, Option.isSome_some, Bool.false_eq_true, Bool.false_or, decide_eq_true_eq, reduceCtorEq, ite_false, e']
       cases kann382c l <;> simp [folgeWenn]
     · rw [hi] at e'
-      simp only [Bool.not_true, Bool.false_or, decide_eq_true_eq, reduceCtorEq, ite_false, e']
+      simp only [ite_true, hs, Option.isNone_some, Option.isSome_some, Bool.false_eq_true, Bool.false_or, decide_eq_true_eq, reduceCtorEq, ite_false, e']
       cases kann382c l <;> simp [folgeWenn]
 
-/-- **§ 382c Schlussteil (für alle Verhalten und Anträge):** Stehen dem Mittel schwerwiegende Interessen entgegen, ist es ausgeschlossen. -/
-theorem anordnung382c_interessen (v : Verhalten) (u : Wertung) (a : Bool) (i : Ziffer382c → Wertung) (z : Ziffer382c)
-    (h : i z = .ja) : anordnung382c v u a i z = .ausgeschlossen := by
-  simp [anordnung382c, h]
+/-- **§ 382c Schlussteil (für alle Verhalten und Anträge):** Stehen dem Mittel schwerwiegende Interessen entgegen, ist es ausgeschlossen (außer bei einem Antrag bis 30. Juni 2021, § 502 Abs 7). -/
+theorem anordnung382c_interessen (v : Verhalten) (u : Wertung) (a : Option KalenderTag) (i : Ziffer382c → Wertung) (z : Ziffer382c)
+    (h : i z = .ja) (ha : alterAntrag502 a = false) : anordnung382c v u a i z = .ausgeschlossen := by
+  simp [anordnung382c, verfuegung502, ha, h]
 
 /-- Interessen, die nur dem Annäherungsverbot entgegenstehen (Muster für Beispiele). -/
 def musterInteressen382c : Ziffer382c → Wertung
@@ -414,21 +434,21 @@ def musterInteressen382c : Ziffer382c → Wertung
 
 /-- **§ 382c (je Mittel, Beispiel):** Stehen nur dem Annäherungsverbot Interessen entgegen, sind Aufenthaltsverbot und Kontaktverbot anzuordnen. Ohne Antrag keines; ohne Verhalten sagt § 382c nichts; bei offener Unzumutbarkeit offen. -/
 theorem anordnung382c_je_mittel_beispiel :
-    anordnung382c ⟨false, true, .offen⟩ .ja true musterInteressen382c .aufenthalt = .besteht ∧
-    anordnung382c ⟨false, true, .offen⟩ .ja true musterInteressen382c .kontakt = .besteht ∧
-    anordnung382c ⟨false, true, .offen⟩ .ja true musterInteressen382c .annaeherung = .ausgeschlossen ∧
-    anordnung382c ⟨false, true, .offen⟩ .ja false musterInteressen382c .kontakt = .ausgeschlossen ∧
-    anordnung382c ⟨false, false, .nein⟩ .ja true musterInteressen382c .kontakt = .nichtGeregelt ∧
-    anordnung382c ⟨false, true, .offen⟩ .offen true musterInteressen382c .kontakt = .offen ∧
-    anordnung382c ⟨false, true, .offen⟩ .nein true musterInteressen382c .kontakt = .nichtGeregelt := by decide
+    anordnung382c ⟨false, true, .offen⟩ .ja (some (kt 2026 3 2)) musterInteressen382c .aufenthalt = .besteht ∧
+    anordnung382c ⟨false, true, .offen⟩ .ja (some (kt 2026 3 2)) musterInteressen382c .kontakt = .besteht ∧
+    anordnung382c ⟨false, true, .offen⟩ .ja (some (kt 2026 3 2)) musterInteressen382c .annaeherung = .ausgeschlossen ∧
+    anordnung382c ⟨false, true, .offen⟩ .ja none musterInteressen382c .kontakt = .ausgeschlossen ∧
+    anordnung382c ⟨false, false, .nein⟩ .ja (some (kt 2026 3 2)) musterInteressen382c .kontakt = .nichtGeregelt ∧
+    anordnung382c ⟨false, true, .offen⟩ .offen (some (kt 2026 3 2)) musterInteressen382c .kontakt = .offen ∧
+    anordnung382c ⟨false, true, .offen⟩ .nein (some (kt 2026 3 2)) musterInteressen382c .kontakt = .nichtGeregelt := by decide
 
 /-- **§ 382b (Beispiele):** Angriff, Unzumutbarkeit und Wohnbedürfnis: anzuordnen; ohne Antrag nicht; ohne Wohnbedürfnis oder ohne Unzumutbarkeit sagt § 382b nichts; offene Erheblichkeit der psychischen Beeinträchtigung: offen. -/
 theorem anordnung382b_beispiele :
-    anordnung382b ⟨⟨true, false, .nein⟩, .ja, .nein, .ja, true, .nein⟩ = .besteht ∧
-    anordnung382b ⟨⟨true, false, .nein⟩, .ja, .nein, .ja, false, .nein⟩ = .ausgeschlossen ∧
-    anordnung382b ⟨⟨true, false, .nein⟩, .ja, .nein, .nein, true, .nein⟩ = .nichtGeregelt ∧
-    anordnung382b ⟨⟨true, false, .nein⟩, .nein, .nein, .ja, true, .nein⟩ = .nichtGeregelt ∧
-    anordnung382b ⟨⟨false, false, .offen⟩, .ja, .nein, .ja, true, .nein⟩ = .offen := by decide
+    anordnung382b (kt 2026 3 2) ⟨⟨true, false, .nein⟩, .ja, .nein, .ja, true, .nein⟩ = .besteht ∧
+    anordnung382b (kt 2026 3 2) ⟨⟨true, false, .nein⟩, .ja, .nein, .ja, false, .nein⟩ = .ausgeschlossen ∧
+    anordnung382b (kt 2026 3 2) ⟨⟨true, false, .nein⟩, .ja, .nein, .nein, true, .nein⟩ = .nichtGeregelt ∧
+    anordnung382b (kt 2026 3 2) ⟨⟨true, false, .nein⟩, .nein, .nein, .ja, true, .nein⟩ = .nichtGeregelt ∧
+    anordnung382b (kt 2026 3 2) ⟨⟨false, false, .offen⟩, .ja, .nein, .ja, true, .nein⟩ = .offen := by decide
 
 /-- **§ 382c (Genehmigung, Sichten):** Der Wortlaut schweigt; nach der Rechtsprechung ist keine nötig. -/
 theorem genehmigung382c_sichten :
@@ -446,13 +466,14 @@ theorem mittel382d_benannt (m : Mittel382d) : mittel382d (.benannt m) = .besteht
 theorem mittel382d_andere_beispiel :
     mittel382d (.anderes .ja) = .besteht ∧ mittel382d (.anderes .nein) = .nichtGeregelt ∧ mittel382d (.anderes .offen) = .offen := by decide
 
-/-- **§ 382d mit RS0121886 (für alle Sichten, Anträge, Gefahren und Mittel):** Ohne Anspruch auf Unterlassung ist jedes Mittel ausgeschlossen. -/
-theorem anordnung382d_ohne_anspruch (s : Sicht5b) (z : Zeitpunkt378) (v : Verfahren378a) (antrag : Bool) (g : Gefahr381)
-    (vg : Wertung) (w : Wahl382d) : anordnung382dNach s z v antrag g vg .nein w = .ausgeschlossen := by
-  simp [anordnung382dNach, Wertung.nicht, ausschlussUeber44]
+/-- **§ 382d mit RS0121886 (für alle Sichten, Anträge, Gefahren und Mittel):** Ohne Anspruch auf Unterlassung ist jedes Mittel ausgeschlossen (außer bei einem Antrag bis 30. Juni 2021, § 502 Abs 7). -/
+theorem anordnung382d_ohne_anspruch (s : Sicht5b) (z : Zeitpunkt378) (v : Verfahren378a) (antrag : Option KalenderTag) (g : Gefahr381)
+    (vg : Wertung) (w : Wahl382d) (ha : alterAntrag502 antrag = false) :
+    anordnung382dNach s z v antrag g vg .nein w = .ausgeschlossen := by
+  simp [anordnung382dNach, verfuegung502, ha, Wertung.nicht, ausschlussUeber44]
 
 /-- **§ 382d mit § 381 Z 2 (OGH RS0121887, für alle Gefahren und Vorgriffe):** Nach der Rechtsprechung kommt es für die Privatsphäre auf die vorgebrachte Gefahr und auf einen Vorgriff nicht an. -/
-theorem anordnung382d_gefahr_unerheblich (z : Zeitpunkt378) (v : Verfahren378a) (antrag : Bool) (g g' : Gefahr381)
+theorem anordnung382d_gefahr_unerheblich (z : Zeitpunkt378) (v : Verfahren378a) (antrag : Option KalenderTag) (g g' : Gefahr381)
     (vg vg' a : Wertung) (w : Wahl382d) :
     anordnung382dNach .rechtsprechung z v antrag g vg a w = anordnung382dNach .rechtsprechung z v antrag g' vg' a w := by
   have f (x : Wertung) : Wertung.oder .ja x = .ja := by cases x <;> rfl
@@ -462,12 +483,12 @@ theorem anordnung382d_gefahr_unerheblich (z : Zeitpunkt378) (v : Verfahren378a) 
 
 /-- **§ 382d (Beispiele):** Auf Antrag während des Rechtsstreits mit Anspruch: ein genanntes Mittel besteht, sobald die Rechtsprechung die Gefahr als erfüllt ansieht; nach dem Wortlaut ohne vorgebrachte Gefahr ‚nicht geregelt‘. Ohne Antrag nicht, außer im Außerstreitverfahren von Amts wegen. Ein nicht zweckgerechtes anderes Mittel: nicht geregelt. -/
 theorem anordnung382d_beispiele :
-    anordnung382dNach .rechtsprechung .imRechtsstreit .streitig true musterOhneGefahr381 .nein .ja (.benannt .annaeherung) = .besteht ∧
-    anordnung382dNach .wortlaut .imRechtsstreit .streitig true musterOhneGefahr381 .nein .ja (.benannt .annaeherung) = .nichtGeregelt ∧
-    anordnung382dNach .rechtsprechung .imRechtsstreit .streitig false musterOhneGefahr381 .nein .ja (.benannt .annaeherung) = .ausgeschlossen ∧
-    anordnung382dNach .rechtsprechung .imRechtsstreit .ausserStreitAmtswegig false musterOhneGefahr381 .nein .ja (.benannt .annaeherung) = .besteht ∧
-    anordnung382dNach .rechtsprechung .imRechtsstreit .streitig true musterOhneGefahr381 .nein .ja (.anderes .nein) = .nichtGeregelt ∧
-    anordnung382dNach .rechtsprechung .imRechtsstreit .streitig true musterOhneGefahr381 .nein .offen (.benannt .annaeherung) = .offen := by decide
+    anordnung382dNach .rechtsprechung .imRechtsstreit .streitig (some (kt 2026 3 2)) musterOhneGefahr381 .nein .ja (.benannt .annaeherung) = .besteht ∧
+    anordnung382dNach .wortlaut .imRechtsstreit .streitig (some (kt 2026 3 2)) musterOhneGefahr381 .nein .ja (.benannt .annaeherung) = .nichtGeregelt ∧
+    anordnung382dNach .rechtsprechung .imRechtsstreit .streitig none musterOhneGefahr381 .nein .ja (.benannt .annaeherung) = .ausgeschlossen ∧
+    anordnung382dNach .rechtsprechung .imRechtsstreit .ausserStreitAmtswegig none musterOhneGefahr381 .nein .ja (.benannt .annaeherung) = .besteht ∧
+    anordnung382dNach .rechtsprechung .imRechtsstreit .streitig (some (kt 2026 3 2)) musterOhneGefahr381 .nein .ja (.anderes .nein) = .nichtGeregelt ∧
+    anordnung382dNach .rechtsprechung .imRechtsstreit .streitig (some (kt 2026 3 2)) musterOhneGefahr381 .nein .offen (.benannt .annaeherung) = .offen := by decide
 
 /-- **§ 382e Abs 1 und 2 gegen `EO.Gewaltschutz.dauerZulaessig` (für alle Arten und Monate):** Ohne Verlängerung besteht die Befugnis genau dann, wenn das ältere Modul die Dauer zulässt. -/
 theorem dauer382e_wie_alt (a : Art) (m : Nat) (h : m ≠ 0) :
@@ -489,7 +510,7 @@ theorem hauptsache382e_beispiele :
     hauptsache382e .allgemein true .aufteilung = .besteht ∧ hauptsache382e .allgemein true .sonstiges = .ausgeschlossen ∧
     hauptsache382e .allgemein false .scheidung = .nichtGeregelt ∧ hauptsache382e .privatsphaere true .scheidung = .nichtGeregelt := by decide
 
-/-- **7 Ob 157/07z (der entschiedene Fall):** Drei Monate ab 4. 12. 2006 enden am Sonntag, 4. 3. 2007. Der Verlängerungsantrag am Montag, 5. 3., ist nach dem Wortlaut verspätet, nach der Rechtsprechung rechtzeitig; am 6. 3. nach beiden verspätet. -/
+/-- **7 Ob 157/07z (Fristrechnung):** Die Verfügung aus 2006 und der Verlängerungsantrag aus 2007 fielen unter die frühere Fassung (heute § 382e; § 502 Abs 7), nicht unter § 382e geltender Fassung. Übertragen ist nur die Rechnung mit denselben Tagen: Drei Monate ab 4. 12. 2006 enden am Sonntag, 4. 3. 2007. Der Verlängerungsantrag am Montag, 5. 3., ist nach dem Wortlaut verspätet, nach der Rechtsprechung rechtzeitig; am 6. 3. nach beiden verspätet. -/
 theorem laeuft382e_7ob157 :
     laeuft382eNach .wortlaut argKalender (kt 2006 12 4) 3 (kt 2007 3 4) = some .ja ∧
     laeuft382eNach .wortlaut argKalender (kt 2006 12 4) 3 (kt 2007 3 5) = some .nein ∧

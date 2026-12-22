@@ -161,6 +161,7 @@ Das Modul `Verwaltung188` bildet §§ 188 bis 192 EO in Definitionen und Sätzen
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`); nach einem Beitritt kommt es auf den Antrag des führenden betreibenden Gläubigers an (§ 502 Abs 5). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Rechtsfolge = `besteht`; ‚kann‘ = Befugnis (`besteht`); ‚nur solange‘ und ‚nur die Kosten … soweit‘ = außerhalb `ausgeschlossen`; ‚keinen Anspruch‘ und ‚können nicht … angefochten werden‘ = `ausgeschlossen`; ‚erst dann‘ = vorher `ausgeschlossen`; Schweigen des Textes = ‚nicht geregelt‘.
 * Beträge in Cent. Rechtskraft, Übergabe, Säumnis, Antrag, Gleichzeitigkeit, Wiederversteigerung, Grundverkehr, Ersteher als Verwalter, Aufgeforderte nach § 110 und Wegfall des Zuschlags sind Tatsachen; Erneuerbarkeit, Bedenken, andere Gründe, Abweichung bei entsprechender Anwendung und die Wertungen der Zwangsverwaltung sind Wertungen. Antrag ‚oder von Amts wegen‘ ist unerheblich und keine Eingabe.
 * Tage als `KalenderTag`. Fristberechnung: zwei Jahre ab dem Termin mit `Datum.plusJahre`, Verschiebung offen zwischen keiner und § 126 Abs 2 ZPO; die Frist des § 80c über `Verwalter79.antrag80c`.

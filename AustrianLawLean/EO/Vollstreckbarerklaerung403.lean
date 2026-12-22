@@ -112,6 +112,8 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, erste 10 Treffer: heutige Zäh
 * Die Versagungsgründe gehen den §§ 406 und 407 vor: Liegt ein Grund vor, ist die Erklärung in allen Fällen ausgeschlossen (`stattgabe408_vorrang`).
 * Nicht vom Wortlaut des § 408 erfasste Einwände (Verjährung, Konkurs, Oppositionsgründe) sind nach der Rechtsprechung im Verfahren über die Vollstreckbarerklärung kein Versagungsgrund (`einwand408`).
 
+**Annahme (Übergangsrecht):** Im Jahr 2021 im Wortlaut geändert wurden nur § 417 (Gesamtreform, ab 1. Juli 2021) und § 407 (BGBl. I Nr. 147/2021, ab 27. Juli 2021); für sie ist angenommen, dass der Exekutionsantrag nach dem 27. Juli 2021 bei Gericht eingelangt ist (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Die übrigen gelten seit 2. Jänner 2017 (§ 498 Abs 2 EO); gefragt ist nach einem Tag danach.
+
 **Annahmen:** Die Urheber eines Akts sind entweder staatlich (mit dem Ort nach `Exekutionstitel1.Ort2`) oder eine supranationale Organisation. Ob eine Vereinbarung oder ein EU-Rechtsakt gilt und anderes bestimmt, ob Österreich der Organisation angehört, ob der Akt im Ursprungsstaat vollstreckbar ist und ob die Gegenseitigkeit verbürgt ist, sind Eingaben. Ein Antrag auf Vollstreckbarerklärung ohne Erkenntnis, Vergleich oder öffentliche Urkunde (etwa ein Schiedsspruch) fällt nicht unter § 407.
 
 ## Mutationstest

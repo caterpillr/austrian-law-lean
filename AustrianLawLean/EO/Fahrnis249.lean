@@ -94,6 +94,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text: § 249 (23 Treffer, nur die er
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Befugnis = `besteht`; ‚nur‘, ‚erst … wenn‘ und ‚frühestens‘ = notwendige Bedingung (`ausgeschlossen`, wo sie fehlt); das Schweigen des Textes = ‚nicht geregelt‘.
 * Tage als `KalenderTag`. Antrag, Zustellung, Gewahrsame, Verzicht, Erklärung, Auftrag und die Zugehörigkeit zu dieser Abteilung sind Tatsachen; besonderer Fall, Eignung, Gebotensein zur Wahrung der Interessen und abweichende Bestimmungen des Gesetzes sind Wertungen. Beträge in Cent.
 * Unmögliche Eingaben ergeben `none`: Forderung null (`z3_249a`).

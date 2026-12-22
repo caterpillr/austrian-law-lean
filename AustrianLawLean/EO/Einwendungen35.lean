@@ -147,6 +147,7 @@ Das Modul `Einwendungen35` bildet §§ 35 bis 38 in Definitionen und Sätzen ab;
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Befugnis = `besteht`, ‚nur insofern‘, ‚bei sonstigem Ausschluss‘ und ‚nicht anzuwenden‘ = `ausgeschlossen`, ‚Norm schweigt‘ = ‚nicht geregelt‘. Ob eine Tatsache den Anspruch aufhebt oder hemmt, ob ein Recht die Exekution unzulässig machen würde und ob Unions- oder Völkerrecht abweicht, sind Wertungen der Eingabe.
 * Der Bezugstag des Verzichts nach § 36 Abs 1 Z 3 ist Lesart (Tag der Bewilligung oder der Entscheidung, beide gerechnet); dass die Entscheidung nicht vor der Bewilligung liegt, wird nicht geprüft. Tage als `KalenderTag`; die Reihenfolge innerhalb eines Tages ist nicht Eingabe.
 * Für § 38 Abs 1 gilt im Übrigen die Jurisdiktionsnorm (`JN.Zustaendigkeit.sachlichZustaendig`); die Gerichtsstandsvereinbarung und die Einlassung nach § 104 JN sind über `JN.Zustaendigkeit.Gerichtsstandslage` Eingabe.

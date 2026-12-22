@@ -91,6 +91,8 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text: § 397 (31 Treffer), § 398 (1
 * Die Erhebung hemmt die Vollziehung nicht (`hemmung397_erhoben`).
 * `erhoben358` und `ordnungsgemaess397` geben für jeden Kalender, jede Zustellung, jede Einbringung und jedes Gericht dieselbe Antwort (`erhoben358_ordnungsgemaess397`).
 
+**Annahme (Übergangsrecht):** Der Antrag auf die einstweilige Verfügung ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 7 EO, `Uebergang502`). Für ältere Anträge gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
+
 **Annahmen:** Die Frist beginnt mit der Zustellung, der Zustellungstag zählt nicht mit (§ 125 Abs 1 ZPO). Eine Einbringung vor der Zustellung ist offen.
 
 ## Mutationstest

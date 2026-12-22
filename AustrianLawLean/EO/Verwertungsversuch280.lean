@@ -141,6 +141,7 @@ Das Modul `Verwertungsversuch280` bildet §§ 280, 281, 281a, 281b, 282 und 282a
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht, Befugnis oder Rechtsfolge = `besteht`; ‚ohne Verständigung‘ und ‚nur der Verpflichtete und die betreibenden Gläubiger‘ = für die anderen `ausgeschlossen`; Schweigen des Textes = ‚nicht geregelt‘. Für `versaeumt281`, `zahlungNach281a` und `abholung281a` heißt `besteht`: säumig; für `abgelaufenNach282a`: die Frist ist abgelaufen.
 * Beträge in Cent. Ort, Ausgang der Versteigerung, Zahl der Versuche, Antrag, Meldung, Tage, Zahlungen, Abholung, Versendung, Selbstabholung, Ausschluss, Pfandrecht und Art der Aufschiebung sind Tatsachen; Interesse am Erwerb, krasser Verstoß, erheblicher Aufwand und die Wertungen der §§ 150 und 158 sind Wertungen.
 * Bei Einstellung kommt der Verkauf unter dem geringsten Gebot nicht zum Zug; der Hinweis nach § 281 Abs 2 Satz 2 (`hinweis281`, getrennt von der Aufforderung `aufforderung281`) ist dann ‚nicht geregelt‘.

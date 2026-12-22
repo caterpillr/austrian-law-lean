@@ -113,6 +113,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 351 (37 T
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht, Recht oder Zuständigkeit = ‚besteht‘; ausdrückliche Verneinung (‚kein Rekurs‘, ‚nicht erforderlich‘, ‚nicht zu laden‘) = ‚ausgeschlossen‘; ‚bedarf‘, ‚soweit‘, ‚auf ihr Verlangen‘ und ‚nach mündlicher Verhandlung‘ als notwendige Bedingung; Schweigen = ‚nicht geregelt‘.
 * Titel, Einvernehmen, Verhandlung, Zustimmung und Stellung der Personen sind Tatsachen; Notwendigkeit der Barauslagen, Unverkäuflichkeit und Zusammenhang mit dem Miteigentum sind Wertungen ohne Voreinstellung.
 * Anteile sind Zähler zu einem gemeinsamen Nenner (Summe der Anteile); Beträge in Cent.

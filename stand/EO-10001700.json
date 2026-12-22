@@ -8361,9 +8361,24 @@
         "AustrianLawLean/EO/Anfechtungsfolgen447.lean",
         "AustrianLawLean/EO/Anfechtungsfrist444.lean",
         "AustrianLawLean/EO/Anfechtungsgruende439.lean",
-        "AustrianLawLean/EO/Rechtshandlung438.lean"
+        "AustrianLawLean/EO/Rechtshandlung438.lean",
+        "AustrianLawLean/EO/Uebergang502.lean"
       ],
-      "notiz": "nur Abs 8 (Anfechtung: Rechtshandlungen nach dem 30. Juni 2021) zitiert und modelliert; die übrigen Absätze folgen mit EO Paket 25"
+      "notiz": "alle Absätze zitiert; modelliert in Uebergang502 (Abs 7 zweiter Halbsatz, Aufhebung des Hofdekrets JGS Nr. 1621/1819, nicht)"
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "506",
+      "dokumentnummer": "NOR40279797",
+      "hash": "sha256:0cdf47df68b5222ea4ab6e8be6e03bc9e9e8c75c7eceb03832c23457507b7b17",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Uebergang502.lean"
+      ],
+      "notiz": "Z 1 (§ 74b) modelliert; Z 2 (§ 474 Abs 1) zitiert, nicht modelliert"
     }
   ],
   "judikatur": [

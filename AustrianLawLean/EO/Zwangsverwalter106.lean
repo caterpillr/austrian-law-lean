@@ -165,6 +165,7 @@ Das Modul `Zwangsverwalter106` bildet §§ 106, 107 und 109 bis 112 EO in Defini
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Befugnis = `besteht`; ‚muss‘, ‚ist zu bestellen‘ und ‚bedarf der Zustimmung‘ = notwendige Bedingung (fehlt sie, `ausgeschlossen`); ‚insbesondere‘ und das Schweigen des Textes = ‚nicht geregelt‘ oder `offen`; ‚kann‘ ohne ‚nur‘ schließt andere nicht aus.
 * Tage als `KalenderTag`; der Zeitpunkt eines Vertrags im Maß der Anmerkung (wie `Wirkung102`); Dauern von Mietverträgen, die ortsübliche und die voraussichtliche Dauer in Monaten (Eingaben).
 * Tatsachen: Unternehmen, Rechtsform, Zustellung, Übergabe, Ende, Aufforderung, Urkunde, Hinweis, Zahlungstag, Vorauszahlung, Anmerkung, Zustimmung, Unterlassungsklage, übertragene Verwaltung. Wertungen: die Eigenschaften der §§ 80 und 106, wirtschaftliche Bedeutung, ‚anderes angeordnet‘, dient der Nutzung, erforderlich, ordentliche Verwaltung, besondere Wichtigkeit, rechtzeitig möglich, Einkünfte, bewiesene Kenntnis.

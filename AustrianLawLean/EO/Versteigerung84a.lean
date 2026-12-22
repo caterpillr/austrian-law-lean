@@ -120,6 +120,7 @@ Alle Sätze sind vollständig bewiesen.
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht, Befugnis oder Rechtsfolge = `besteht`; ‚dürfen nicht‘, ‚nicht zuzulassen‘, ‚ausgeschlossen‘, ‚ungültig‘, ‚können nicht eingeklagt werden‘, ‚berechtigt nicht‘, ‚wird frei‘ = `ausgeschlossen`; ‚nur … wenn‘ = notwendige Bedingung; ‚sofern‘, ‚wenn‘ ohne ‚nur‘ und ‚unberührt‘ = außerhalb ‚nicht geregelt‘; der Text schweigt = ‚nicht geregelt‘. Ordnungsvorschriften ohne Folge (Abs 5 Satz 2, Abs 9 Satz 2 und 3) sind keine Bedingung.
 * ‚Soweit dieses Gesetz nichts anderes bestimmt‘ und ‚sofern nichts anderes bestimmt ist‘ sind eine Wertung (`vorbehalt84a`), gerechnet wie der Vorbehalt des § 78 (`Kosten74.anwendung78`): bestimmt die EO anderes, gilt ihre Regel (‚nicht geregelt‘).
 * Beträge in Cent. Das geringste Gebot wird ohne Rundung verglichen (das Doppelte des Gebots mit dem Schätzwert). ‚bis zu 100 000 Euro‘ und ‚bis zu 10 000 Euro‘ schließen den Betrag ein. Ein Gebot oder eine Stufe von null Cent und eine Ordnungsstrafe von null Cent sind keine Eingaben (`none`).

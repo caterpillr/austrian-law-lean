@@ -91,6 +91,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 352a (1 T
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht, Befugnis oder Zulässigkeit = ‚besteht‘; ausdrückliche Verneinung (‚bedarf es nicht‘, ‚unzulässig‘, ‚keinesfalls‘, ‚von der Akteneinsicht ausgenommen‘) = ‚ausgeschlossen‘; ‚wenn‘ ohne ‚nur‘ und Schweigen = ‚nicht geregelt‘.
 * Fristen: Der Tag des Ereignisses zählt nicht; ein Ende an einem Samstag, Sonntag oder Feiertag liegt zwischen keiner Verschiebung und § 126 Abs 2 ZPO (offener Rahmen wie `Bewilligung7.rahmen7`). Vier und acht Wochen sind 28 und 56 Tage; die Frist für schriftliche Anbote läuft ab der Bekanntgabe in der Tagsatzung (§ 352b Z 3 Satz 2).
 * Ob ein Anbot am Tag der Aufgabe oder des Einlangens ‚an das Gericht gerichtet‘ ist, sagt § 352b nicht: Eingabe ist der für die Frist maßgebliche Tag.

@@ -63,6 +63,7 @@ Das Modul `Verbindung23` bildet §§ 23 und 23a EO in Definitionen und Sätzen a
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: ‚kann … angeordnet werden‘, ‚ist befugt‘ = `besteht`; ‚nur‘, ‚wird nicht aufgehalten‘ und ‚findet ein Rekurs nicht statt‘ = `ausgeschlossen`; der Text schweigt = ‚nicht geregelt‘.
 * Ob die Exekutionsmittel gleichartig sind, eine Zusammenfassung ermöglichen und ob die Verbindung zur Vereinfachung, zur vorteilhafteren Verwertung oder zur Verminderung der Kosten geeignet ist, sind Wertungen ohne Voreinstellung. Gerichte sind wie in `JN.Zustaendigkeit` durch Nummern bezeichnet.
 

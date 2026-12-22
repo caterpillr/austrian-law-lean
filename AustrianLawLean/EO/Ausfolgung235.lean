@@ -156,6 +156,7 @@ Das Modul `Ausfolgung235` bildet §§ 235 bis 239 EO in Definitionen und Sätzen
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`); nach einem Beitritt kommt es auf den Antrag des führenden betreibenden Gläubigers an (§ 502 Abs 5). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Rechtsfolge = `besteht`; ‚kann‘ = Befugnis (`besteht`); ‚erst nach‘ = notwendige Bedingung (fehlt sie, `ausgeschlossen`); ‚findet nicht statt‘, ‚nicht zulässig‘ = `ausgeschlossen`; Schweigen des Textes = ‚nicht geregelt‘.
 * Beträge in Cent; Zinsen zu 4 % im Jahr mit 365 Tagen, Rundung als Lesart. Stattgabe, Rechtskraft, Erlag, Antrag, Ladung, gesonderte Verfügung, Einigung, Rechtsstreit, Erfüllung, Übernahme, Bewilligung und Verkündung im Termin sind Tatsachen; Empfehlung der Anlage, Notwendigkeit, Zweckmäßigkeit, Beschwer und Rechtsschutzinteresse sind Wertungen.
 * Tage als `KalenderTag`; die Erlagfrist über `Saeumnis55a.fristEnde56` ab der Zustellung des Auftrags.

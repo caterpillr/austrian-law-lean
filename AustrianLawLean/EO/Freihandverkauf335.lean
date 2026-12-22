@@ -68,6 +68,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 335 (1 Tr
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Befugnis oder Pflicht = ‚besteht‘; ‚auf Antrag‘ (Abs 1, Abs 5 Z 1 und 2) als notwendige Bedingung; ‚darf nicht unterschreiten‘ = ‚ausgeschlossen‘ darunter; Schweigen = ‚nicht geregelt‘.
 * Tage als `KalenderTag`, Beträge in Cent, Zeitpunkte des Einlangens im Grundbuch als Zahlen (kleiner ist früher, wie `GBG.Rangordnung`). Erwerb, Übernahme, Zustellung, Abschluss, Verständigung, Antrag, Bestellung, Einverleibung, Überlassung und Einstellung sind Tatsachen; ordentliche Verwaltung ist eine Wertung.
 * Die drei Monate beginnen mit dem Tag des Ereignisses und enden am Tag gleicher Zahl (`Grundlagen.Datum.plusMonate`, Klemmregel am Monatsende).

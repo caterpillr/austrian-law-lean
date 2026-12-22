@@ -112,6 +112,7 @@ Das Modul `Verwertung269` bildet §§ 269 bis 273 EO in Definitionen und Sätzen
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Rechtsfolge = `besteht`; ‚kann‘ = Befugnis (`besteht`); ‚muss … liegen‘ = notwendige Bedingung (fehlt sie, `ausgeschlossen`); ‚sind ausgeschlossen‘, ‚ist nicht anzuwenden‘ = `ausgeschlossen`; ‚kann unterbleiben‘ (§ 272 Abs 2, § 272a Abs 5) = `ausgeschlossen` im Sinn von: keine Pflicht, kein Verbot; Schweigen des Textes = ‚nicht geregelt‘.
 * Beträge in Cent. Beginn der Versteigerung, Verkauf, Erlag, Antrag, Ersuchen, Bestellung des Versteigerers und Verwalters, Betrauung, Bekanntgabe, Bestätigung, gemeinsamer Beginn, Abkürzung, Anzeige und wahrgenommene Mängel sind Tatsachen; Liebhaberwert, Unterliegen dem Verkauf, Mitteilungsblätter, großer Interessentenkreis, unverhältnismäßige Kosten, Erforderlichkeit, Wirksamkeit des Verkaufs, Zuständigkeit, zentrale Bedeutung der Kundmachung und ordnungsgemäße Durchführung sind Wertungen.
 * Der exekutive Verkauf ist im Sinn von `ABGB.Eigentum.Erwerb` der Titel (OGH RS0003681: kein Kaufvertrag, sondern ein Akt öffentlichen Rechts), die Übergabe der Modus (OGH RS0003686).

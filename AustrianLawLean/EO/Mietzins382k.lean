@@ -2,6 +2,7 @@ import AustrianLawLean.EO.Zustaendigkeit5b
 import AustrianLawLean.MRG.Anwendungsbereich
 import AustrianLawLean.MRG.BestimmungenBestehendeMietvertraege
 import AustrianLawLean.MRG.Kuendigung
+import AustrianLawLean.EO.Uebergang502
 
 /-!
 # Einstweiliger Mietzins (§ 382k EO)
@@ -63,6 +64,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text: § 382k (0 Treffer). Die Recht
 
 **Annahmen:**
 
+* **Übergangsrecht:** §§ 378 bis 402 gelten in der geltenden Fassung nur, wenn der Antrag auf die einstweilige Verfügung nach dem 30. Juni 2021 bei Gericht eingelangt ist (§ 502 Abs 7 EO, `Uebergang502`). `auftrag382kNach` und `auftrag382k` prüfen das, die übrigen Funktionen setzen es voraus. Für ältere Anträge gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: ‚hat … aufzutragen‘ = Pflicht; ‚auf Antrag‘ = notwendig; die übrigen Voraussetzungen ohne ‚nur‘: fehlt eine, ‚nicht geregelt‘ (beim Untermietverhältnis nach RS0132650 ‚ausgeschlossen‘). ‚Bescheinigt‘ die Pflichtverletzung: Wertung.
 * Die Fläche steht in Hundertstel Quadratmetern, Beträge in Cent je Monat bzw. je Quadratmeter. Die valorisierten Beträge des § 45 sind eine Eingabe (`Satz45`); die Beispiele verwenden `betraegeAb2023`, ob später eine Anpassung kundgemacht ist, wurde nicht geprüft.
 * Der Vergleich des Satzes 2 (‚unter‘) ist streng; bei Geschäftsräumlichkeiten unter der Schwelle des § 45 Abs 2 sind es zwei Drittel des nach § 16 Abs 1 und 9 MRG zulässigen Betrags (Eingabe).
@@ -71,6 +73,8 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text: § 382k (0 Treffer). Die Recht
 ## Mutationstest
 
 `tools/mutiere.py` (22. Dezember 2026): 80 Mutanten, 76 gültig, 72 getötet, 4 überlebt, 4 ungültig. Die Überlebenden sind gleichwertig: `mrgUnterliegt382k` und `auftrag382k` negieren die Zinsbildung nur in der Wortlautsicht, die sie nicht liest; die beiden übrigen vertauschen die Sichten in der symmetrischen Zusammenführung `beide5b` (`mrgUnterliegt382k`, `faellig382k`). Ein Handmutant (`faellig382k` allein nach der Rechtsprechung) bricht `faellig382k_beispiele`.
+
+Übergangsrecht ergänzt (22. Dezember 2026), nur `auftrag382kNach`, `auftrag382k`: 10 Mutanten, 7 gültig, 6 getötet, 1 überlebt, 3 ungültig. Überlebende gleichwertig (Zinsbildung in der Wortlautsicht, die sie nicht liest). Ein Handmutant am Stichtag: getötet.
 
 ## Nicht modelliert
 
@@ -92,6 +96,7 @@ open AustrianLawLean.MRG.Anwendungsbereich (Objekt Bereich bereich nach)
 open AustrianLawLean.MRG.BestimmungenBestehendeMietvertraege (Satz45 betraegeAb2023)
 open AustrianLawLean.MRG.Mietzins (Kategorie)
 open AustrianLawLean.MRG.Kuendigung (Grund)
+open AustrianLawLean.EO.Uebergang502 (verfuegung502 alterAntrag502)
 
 /-! ## Voraussetzungen (§ 382k Abs 1) -/
 
@@ -128,19 +133,20 @@ def verfahrenErfasst382k : Verfahren382k → Bool
   | .raeumung r => r
   | .keines => false
 
-/-- **§ 382k Abs 1 (Pflicht):** Ist dem Hauptmieter die Zahlung eines einstweiligen Mietzinses aufzutragen? ‚auf Antrag des Vermieters‘: ohne ihn ‚ausgeschlossen‘. Ohne Hauptmiete nach der **Rechtsprechung** (OGH RS0132650) ‚ausgeschlossen‘. Sonst müssen der MRG-Bereich (`mrgUnterliegt382k`) und eines der Verfahren vorliegen und der Vermieter die Verletzung der Zahlungspflicht bescheinigen (Wertung).
+/-- **§ 382k Abs 1 (Pflicht):** Ist dem Hauptmieter die Zahlung eines einstweiligen Mietzinses aufzutragen? ‚auf Antrag des Vermieters‘: ohne ihn ‚ausgeschlossen‘. Ohne Hauptmiete nach der **Rechtsprechung** (OGH RS0132650) ‚ausgeschlossen‘. Sonst müssen der MRG-Bereich (`mrgUnterliegt382k`) und eines der Verfahren vorliegen und der Vermieter die Verletzung der Zahlungspflicht bescheinigen (Wertung). `antrag` ist der Tag, an dem der Antrag eingelangt ist (`none`: kein Antrag); bis 30. Juni 2021 gilt altes Recht, ‚nicht geregelt‘ (§ 502 Abs 7).
     * @key 10001700/p382k/abs1 -/
-def auftrag382kNach (s : Sicht5b) (o : Objekt) (zinsbildungGesetzlich hauptmiete antrag : Bool) (v : Verfahren382k) (verletzungBescheinigt : Wertung) : Ausgang :=
-  if !antrag then .ausgeschlossen
-  else if !hauptmiete then (match s with | .wortlaut => .nichtGeregelt | .rechtsprechung => .ausgeschlossen)
-  else if !verfahrenErfasst382k v then .nichtGeregelt
-  else match mrgUnterliegt382kNach s o zinsbildungGesetzlich with
-    | .besteht => folgeWenn verletzungBescheinigt
-    | _ => .nichtGeregelt
+def auftrag382kNach (s : Sicht5b) (o : Objekt) (zinsbildungGesetzlich hauptmiete : Bool) (antrag : Option KalenderTag) (v : Verfahren382k) (verletzungBescheinigt : Wertung) : Ausgang :=
+  verfuegung502 antrag <|
+    if antrag.isNone then .ausgeschlossen
+    else if !hauptmiete then (match s with | .wortlaut => .nichtGeregelt | .rechtsprechung => .ausgeschlossen)
+    else if !verfahrenErfasst382k v then .nichtGeregelt
+    else match mrgUnterliegt382kNach s o zinsbildungGesetzlich with
+      | .besteht => folgeWenn verletzungBescheinigt
+      | _ => .nichtGeregelt
 
 /-- **§ 382k Abs 1 (beide Sichten):** gleich, dann dieser Ausgang; sonst ‚offen‘.
     * @key 10001700/p382k/abs1 -/
-def auftrag382k (o : Objekt) (zinsbildungGesetzlich hauptmiete antrag : Bool) (v : Verfahren382k) (verletzungBescheinigt : Wertung) : Ausgang :=
+def auftrag382k (o : Objekt) (zinsbildungGesetzlich hauptmiete : Bool) (antrag : Option KalenderTag) (v : Verfahren382k) (verletzungBescheinigt : Wertung) : Ausgang :=
   beide5b (auftrag382kNach .wortlaut o zinsbildungGesetzlich hauptmiete antrag v verletzungBescheinigt)
     (auftrag382kNach .rechtsprechung o zinsbildungGesetzlich hauptmiete antrag v verletzungBescheinigt)
 
@@ -247,24 +253,31 @@ theorem mrgUnterliegt382k_sichten :
     mrgUnterliegt382kNach .rechtsprechung musterNeubau382k true = .besteht ∧ mrgUnterliegt382k musterNeubau382k false = .nichtGeregelt ∧
     mrgUnterliegt382k musterWohnungseigentum382k true = .nichtGeregelt := by decide
 
+/-- **Grenze des § 502 Abs 7:** Antrag vom 30. Juni 2021 ‚nicht geregelt‘, auch bei Untermiete; vom 1. Juli 2021 das Ergebnis nach § 382k. -/
+theorem auftrag382k_stichtag :
+    auftrag382k musterObjekt382k false true (some (kt 2021 6 30)) (.kuendigung .z1) .ja = .nichtGeregelt ∧
+    auftrag382k musterObjekt382k false true (some (kt 2021 7 1)) (.kuendigung .z1) .ja = .besteht ∧
+    auftrag382kNach .rechtsprechung musterObjekt382k false false (some (kt 2021 6 30)) (.kuendigung .z1) .ja = .nichtGeregelt ∧
+    auftrag382kNach .rechtsprechung musterObjekt382k false false (some (kt 2021 7 1)) (.kuendigung .z1) .ja = .ausgeschlossen := by decide
+
 /-- **§ 382k Abs 1 (für alle Gegenstände und Verfahren):** Ohne Antrag ausgeschlossen. -/
 theorem auftrag382k_ohne_antrag (o : Objekt) (z h : Bool) (v : Verfahren382k) (w : Wertung) :
-    auftrag382k o z h false v w = .ausgeschlossen := by
+    auftrag382k o z h none v w = .ausgeschlossen := by
   rfl
 
 /-- **§ 382k Abs 1 (Beispiele):** Vollanwendung, Hauptmiete, Kündigung Z 1 oder Räumung wegen Rückstands, bescheinigte Verletzung: Pflicht; anderer Grund, andere Klage, kein Verfahren oder keine Bescheinigung: nicht geregelt. Untermiete: offen zwischen den Sichten. -/
 theorem auftrag382k_beispiele :
-    auftrag382k musterObjekt382k false true true (.kuendigung .z1) .ja = .besteht ∧
-    auftrag382k musterObjekt382k false true true (.raeumung true) .ja = .besteht ∧
-    auftrag382k musterObjekt382k false true true (.kuendigung .z3) .ja = .nichtGeregelt ∧
-    auftrag382k musterObjekt382k false true true (.raeumung false) .ja = .nichtGeregelt ∧
-    auftrag382k musterObjekt382k false true true .keines .ja = .nichtGeregelt ∧
-    auftrag382k musterObjekt382k false true true (.kuendigung .z1) .nein = .nichtGeregelt ∧
-    auftrag382k musterObjekt382k false true true (.kuendigung .z1) .offen = .offen ∧
-    auftrag382k musterObjekt382k false false true (.kuendigung .z1) .ja = .offen ∧
-    auftrag382kNach .rechtsprechung musterObjekt382k false false true (.kuendigung .z1) .ja = .ausgeschlossen ∧
-    auftrag382k musterNeubau382k true true true (.kuendigung .z1) .ja = .offen ∧
-    auftrag382k musterNeubau382k false true true (.kuendigung .z1) .ja = .nichtGeregelt := by decide
+    auftrag382k musterObjekt382k false true (some (kt 2026 3 2)) (.kuendigung .z1) .ja = .besteht ∧
+    auftrag382k musterObjekt382k false true (some (kt 2026 3 2)) (.raeumung true) .ja = .besteht ∧
+    auftrag382k musterObjekt382k false true (some (kt 2026 3 2)) (.kuendigung .z3) .ja = .nichtGeregelt ∧
+    auftrag382k musterObjekt382k false true (some (kt 2026 3 2)) (.raeumung false) .ja = .nichtGeregelt ∧
+    auftrag382k musterObjekt382k false true (some (kt 2026 3 2)) .keines .ja = .nichtGeregelt ∧
+    auftrag382k musterObjekt382k false true (some (kt 2026 3 2)) (.kuendigung .z1) .nein = .nichtGeregelt ∧
+    auftrag382k musterObjekt382k false true (some (kt 2026 3 2)) (.kuendigung .z1) .offen = .offen ∧
+    auftrag382k musterObjekt382k false false (some (kt 2026 3 2)) (.kuendigung .z1) .ja = .offen ∧
+    auftrag382kNach .rechtsprechung musterObjekt382k false false (some (kt 2026 3 2)) (.kuendigung .z1) .ja = .ausgeschlossen ∧
+    auftrag382k musterNeubau382k true true (some (kt 2026 3 2)) (.kuendigung .z1) .ja = .offen ∧
+    auftrag382k musterNeubau382k false true (some (kt 2026 3 2)) (.kuendigung .z1) .ja = .nichtGeregelt := by decide
 
 /-- **§ 382k Abs 2 Satz 1 (Beispiele, Beträge ab 2023):** Kategorie B, 70 m²: 156,10 Euro. Kategorie D nicht brauchbar: 1,12 je m². Geschäftsraum mit zulässigem Zins von 3 Euro (unter der Schwelle 4,47): zwei Drittel; mit 4,47 die Tabelle. Rundung weicht ab; ohne Fläche kein Betrag. -/
 theorem betrag45_382k_beispiele :

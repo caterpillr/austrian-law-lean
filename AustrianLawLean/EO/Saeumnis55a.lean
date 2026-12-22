@@ -163,6 +163,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 55a (6 Treffer, alle gelese
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht und Befugnis = `besteht`; ‚nicht‘, ‚nicht mehr‘, ‚unerstreckbar‘, ‚findet nicht statt‘, ‚nur vom‘, ‚mit Ausnahme‘ und ‚lediglich‘ = `ausgeschlossen`; der Text schweigt = ‚nicht geregelt‘. Lesarten (`Lesart55a`, `Lesart59a`, `Zaehlung59a`) sind Eingaben ohne Voreinstellung; die Funktionen ohne Lesart rechnen beide.
 * Ladung, Erscheinen, Äußerung, Zustimmung, Ankündigung, Versteigerungstermin, Technik, schriftliche Bekanntgabe und Tage sind Tatsachen (Eingaben, Tage als `KalenderTag`); die Bedeutung des Grundbuchsstands, die Versäumung, die Tunlichkeit und die Erforderlichkeit der Anwesenheit sind Wertungen.
 * Das Verfahren (Exekutionsverfahren oder Prozess nach der ZPO) ist Eingabe über `Antraege50.Verfahren50`; § 58 Abs 2 Halbsatz 2 und OGH RS0001878 tragen die Trennung.

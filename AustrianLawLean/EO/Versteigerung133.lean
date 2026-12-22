@@ -6,6 +6,7 @@ import AustrianLawLean.EO.Zwangsverwaltung97
 import AustrianLawLean.EO.Wirkung102
 import AustrianLawLean.EO.Bestellung99
 import AustrianLawLean.EO.Einstellung128
+import AustrianLawLean.EO.Uebergang502
 
 /-!
 # Zwangsversteigerung: Antrag, Superädifikat, Pfandrecht, Zustellung, Anmerkung, Wirkung und Beitritt (§§ 133 bis 139 EO)
@@ -217,6 +218,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 133 (54 Treffer; nur die er
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht. Beim Beitritt kommt es auf den Exekutionsantrag des führenden Gläubigers an (§ 502 Abs 5): `beitritt139` prüft das.
 * Kodierung wie `Zwangsverwaltung97`: Pflicht, Befugnis oder Rechtsfolge = `besteht`; ausdrücklich verneint (‚nicht abzuweisen‘, ‚bedarf es … nicht‘, ‚steht nicht entgegen‘, ‚nicht mehr‘) = `ausgeschlossen`; Norm schweigt = ‚nicht geregelt‘.
 * Tage als `KalenderTag`; Ränge und Zeitpunkte der Anmerkung als Zeitpunkt des Einlangens (Zahl, wie `GBG.Rangordnung`). Der Monat des § 136 Abs 2 Satz 2 nach `Grundlagen.Datum.plusMonate` (gleicher Monatstag, sonst Monatsende), der Tag der Zustellung zählt nicht.
 
@@ -228,6 +230,8 @@ Nachlauf (`liegenschaft238` über `Zwangsverwaltung97.liegenschaft131` mit der W
 
 Nachlauf nach dem Review (`bewilligung133` mit dem Gegenstand, Anteil über `liegenschaft238`; § 136 Abs 2 Satz 1 getrennt in `vorschussauftrag136` und `vorschussfrist136`, diese ab 28 Tagen ‚nicht geregelt‘), `--def` für die drei Definitionen, `-j 1`: 6 Mutanten, 4 gültig, 4 getötet, 0 überlebt, 2 ungültig (Fehler in einer Definition); für `bewilligung133` und `vorschussauftrag136` kein gültiger Werkzeug-Mutant. Handmutanten (Kopien unter `~/scratch/eo/tmp-Versteigerung133/hand-fix/`): Anteil ohne § 238, § 238 für alle Gegenstände, Anteil fest `offen`, offene Bewilligung `besteht`, sonst `besteht`, bewilligt ‚nicht geregelt‘: 6 Mutanten, alle getötet (`bewilligung133_wie_97`, `bewilligung133_beispiele`, `bewilligung133_verbot`, `vorschussfrist136_grenzen`).
 
+Übergangsrecht ergänzt (22. Dezember 2026), nur `beitrittNach139`, `beitritt139`: 9 Mutanten, 6 gültig, 4 getötet, 2 überlebt, 3 ungültig. Überlebende gleichwertig (vertauschte Argumente von `gleicherRang` und `beide5b`). Ein Handmutant am Stichtag: getötet.
+
 ## Nicht modelliert
 
 Nicht abgebildet sind die Folgen eines nicht vorgelegten Verzeichnisses und eines nicht erlegten Kostenvorschusses, der Parteiwechsel auf den Erwerber (RS0114377), die Rechte des Erstehers gegen Mieter (RS0008346, RS0002700), der Rang der Anmerkung nach § 335 Abs 3 Satz 3 und das Verhalten des Buchgerichts bei einem Hindernis (RS0002868).
@@ -237,7 +241,7 @@ Nicht abgebildet sind die Folgen eines nicht vorgelegten Verzeichnisses und eine
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 133, 134, 135, 135a, 136, 137, 138, 139 EO, OGH RS0002625, RS0001570, RS0125447, RS0126911, RS0002779, RS0002784 | `bewilligung133_wie_97`, `bewilligung133_beispiele`, `verbot133_gegen_97`, `ausschluss136_feiertag`, `wirkung138_wie_98`, `vorrang138_wie_104`, `liegenschaft238_gegen_zwangsverwaltung`, `unwirksam138_ab_anmerkung`, `beitritt139_gegen_103`
+-- Modultabelle: §§ 133, 134, 135, 135a, 136, 137, 138, 139 EO, OGH RS0002625, RS0001570, RS0125447, RS0126911, RS0002779, RS0002784 | `beitritt139_stichtag`, `bewilligung133_wie_97`, `bewilligung133_beispiele`, `verbot133_gegen_97`, `ausschluss136_feiertag`, `wirkung138_wie_98`, `vorrang138_wie_104`, `liegenschaft238_gegen_zwangsverwaltung`, `unwirksam138_ab_anmerkung`, `beitritt139_gegen_103`
 
 namespace AustrianLawLean.EO.Versteigerung133
 
@@ -628,11 +632,11 @@ inductive Folge139 where
   | dieselbenRechte
   deriving DecidableEq, Repr
 
-/-- **§ 139 Abs 1 bis 3 (je Sicht):** Was folgt, wenn einem weiteren Gläubiger die Zwangsversteigerung derselben Liegenschaft bewilligt wird (Zeitpunkt der Bewilligung im Maß der Anmerkung), solange das erste Verfahren anhängig ist (Tatsache; ‚im Gang‘ und ‚Anhängigkeit‘ gleich gelesen)? Abs 1: nach der Anmerkung ein besonderes Verfahren ‚nicht mehr‘ (`ausgeschlossen`; im selben Zeitpunkt `offen`, vorher ‚nicht geregelt‘). Abs 2 und 3: Beitritt, Lage und dieselben Rechte (`besteht`); nach dem **Wortlaut** genügt die Anhängigkeit, nach der **Rechtsprechung** ist der Beitritt eine Wirkung der Anmerkung des vorangehenden Gläubigers (OGH RS0002779: wie Abs 1 erst nach der Anmerkung). Nicht anhängig: ‚nicht geregelt‘. ‚derselben Liegenschaft‘: beim Anteil, beim Superädifikat und beim Baurecht nach dem Wortlaut über § 238 (`liegenschaft238`); beim Anteil nach der Rechtsprechung wie bei der Liegenschaft (OGH RS0002784).
+/-- **§ 139 Abs 1 bis 3 (je Sicht):** Was folgt, wenn einem weiteren Gläubiger die Zwangsversteigerung derselben Liegenschaft bewilligt wird (Zeitpunkt der Bewilligung im Maß der Anmerkung), solange das erste Verfahren anhängig ist (Tatsache; ‚im Gang‘ und ‚Anhängigkeit‘ gleich gelesen)? Abs 1: nach der Anmerkung ein besonderes Verfahren ‚nicht mehr‘ (`ausgeschlossen`; im selben Zeitpunkt `offen`, vorher ‚nicht geregelt‘). Abs 2 und 3: Beitritt, Lage und dieselben Rechte (`besteht`); nach dem **Wortlaut** genügt die Anhängigkeit, nach der **Rechtsprechung** ist der Beitritt eine Wirkung der Anmerkung des vorangehenden Gläubigers (OGH RS0002779: wie Abs 1 erst nach der Anmerkung). Nicht anhängig: ‚nicht geregelt‘. ‚derselben Liegenschaft‘: beim Anteil, beim Superädifikat und beim Baurecht nach dem Wortlaut über § 238 (`liegenschaft238`); beim Anteil nach der Rechtsprechung wie bei der Liegenschaft (OGH RS0002784). Alles nur, wenn der Exekutionsantrag des führenden betreibenden Gläubigers (`fuehrend`: Tag des Einlangens) nach dem 30. Juni 2021 eingelangt ist (§ 502 Abs 5, `Uebergang502.nach502`); sonst gilt das alte Recht: ‚nicht geregelt‘.
     * @key p139/abs1
     * @key p139/abs2
     * @key p139/abs3 -/
-def beitrittNach139 (s : Sicht5b) (e : Einleitung133) (anhaengig : Bool) (bewilligung : Nat) (f : Folge139) : Ausgang :=
+def beitrittNach139 (s : Sicht5b) (fuehrend : KalenderTag) (e : Einleitung133) (anhaengig : Bool) (bewilligung : Nat) (f : Folge139) : Ausgang :=
   let nachAnmerkung : Ausgang → Ausgang := fun r => match e.anmerkung with
     | none => .nichtGeregelt
     | some a =>
@@ -645,16 +649,16 @@ def beitrittNach139 (s : Sicht5b) (e : Einleitung133) (anhaengig : Bool) (bewill
       | .besonderesVerfahren, _ => nachAnmerkung .ausgeschlossen
       | _, .wortlaut => .besteht
       | _, .rechtsprechung => nachAnmerkung .besteht
-  match s, e.gegenstand with
-  | .rechtsprechung, .anteil _ => x
-  | _, g => liegenschaft238 g x
+  Uebergang502.nach502 (.beitritt fuehrend) (match s, e.gegenstand with
+    | .rechtsprechung, .anteil _ => x
+    | _, g => liegenschaft238 g x)
 
 /-- **§ 139 Abs 1 bis 3 (beide Sichten):** gleich, dann dieser Ausgang; sonst `offen`.
     * @key p139/abs1
     * @key p139/abs2
     * @key p139/abs3 -/
-def beitritt139 (e : Einleitung133) (anhaengig : Bool) (bewilligung : Nat) (f : Folge139) : Ausgang :=
-  beide5b (beitrittNach139 .wortlaut e anhaengig bewilligung f) (beitrittNach139 .rechtsprechung e anhaengig bewilligung f)
+def beitritt139 (fuehrend : KalenderTag) (e : Einleitung133) (anhaengig : Bool) (bewilligung : Nat) (f : Folge139) : Ausgang :=
+  beide5b (beitrittNach139 .wortlaut fuehrend e anhaengig bewilligung f) (beitrittNach139 .rechtsprechung fuehrend e anhaengig bewilligung f)
 
 /-- Wen das Exekutionsgericht vom Beitritt verständigen könnte (§ 139 Abs 4). -/
 inductive Person139 where
@@ -932,31 +936,38 @@ theorem unwirksam138_gegen_98a :
 
 /-- **Spannung (RS0002779):** Anmerkung zum Zeitpunkt 100, Verfahren anhängig. Bewilligung zum Zeitpunkt 101: kein besonderes Verfahren, Beitritt mit Lage und denselben Rechten. Bewilligung zum Zeitpunkt 99: nach dem Wortlaut Beitritt, nach der Rechtsprechung ‚nicht geregelt‘, beide zusammen `offen`; ein besonderes Verfahren ist dann nicht ausgeschlossen. Im selben Zeitpunkt `offen`. Nicht anhängig oder ohne Anmerkung (Rechtsprechung): ‚nicht geregelt‘. -/
 theorem beitritt139_beispiele :
-    beitritt139 musterEinleitung133 true 101 .besonderesVerfahren = .ausgeschlossen ∧
-    beitritt139 musterEinleitung133 true 101 .beitritt = .besteht ∧
-    beitritt139 musterEinleitung133 true 101 .lageAnnehmen = .besteht ∧
-    beitritt139 musterEinleitung133 true 101 .dieselbenRechte = .besteht ∧
-    beitrittNach139 .wortlaut musterEinleitung133 true 99 .beitritt = .besteht ∧
-    beitrittNach139 .rechtsprechung musterEinleitung133 true 99 .beitritt = .nichtGeregelt ∧
-    beitritt139 musterEinleitung133 true 99 .beitritt = .offen ∧
-    beitritt139 musterEinleitung133 true 99 .besonderesVerfahren = .nichtGeregelt ∧
-    beitritt139 musterEinleitung133 true 100 .besonderesVerfahren = .offen ∧
-    beitrittNach139 .rechtsprechung musterEinleitung133 true 100 .beitritt = .offen ∧
-    beitritt139 musterEinleitung133 false 101 .beitritt = .nichtGeregelt ∧
-    beitrittNach139 .rechtsprechung { musterEinleitung133 with anmerkung := none } true 101 .beitritt = .nichtGeregelt ∧
-    beitrittNach139 .wortlaut { musterEinleitung133 with anmerkung := none } true 101 .beitritt = .besteht := by decide
+    beitritt139 (kt 2026 11 2) musterEinleitung133 true 101 .besonderesVerfahren = .ausgeschlossen ∧
+    beitritt139 (kt 2026 11 2) musterEinleitung133 true 101 .beitritt = .besteht ∧
+    beitritt139 (kt 2026 11 2) musterEinleitung133 true 101 .lageAnnehmen = .besteht ∧
+    beitritt139 (kt 2026 11 2) musterEinleitung133 true 101 .dieselbenRechte = .besteht ∧
+    beitrittNach139 .wortlaut (kt 2026 11 2) musterEinleitung133 true 99 .beitritt = .besteht ∧
+    beitrittNach139 .rechtsprechung (kt 2026 11 2) musterEinleitung133 true 99 .beitritt = .nichtGeregelt ∧
+    beitritt139 (kt 2026 11 2) musterEinleitung133 true 99 .beitritt = .offen ∧
+    beitritt139 (kt 2026 11 2) musterEinleitung133 true 99 .besonderesVerfahren = .nichtGeregelt ∧
+    beitritt139 (kt 2026 11 2) musterEinleitung133 true 100 .besonderesVerfahren = .offen ∧
+    beitrittNach139 .rechtsprechung (kt 2026 11 2) musterEinleitung133 true 100 .beitritt = .offen ∧
+    beitritt139 (kt 2026 11 2) musterEinleitung133 false 101 .beitritt = .nichtGeregelt ∧
+    beitrittNach139 .rechtsprechung (kt 2026 11 2) { musterEinleitung133 with anmerkung := none } true 101 .beitritt = .nichtGeregelt ∧
+    beitrittNach139 .wortlaut (kt 2026 11 2) { musterEinleitung133 with anmerkung := none } true 101 .beitritt = .besteht := by decide
+
+/-- **Grenze des § 502 Abs 5:** Führender Gläubiger mit Exekutionsantrag vom 30. Juni 2021: ein Beitritt 2026 folgt noch dem alten Recht (‚nicht geregelt‘, auch zum besonderen Verfahren); mit Antrag vom 1. Juli 2021 gilt § 139. -/
+theorem beitritt139_stichtag :
+    beitritt139 (kt 2021 6 30) musterEinleitung133 true 101 .beitritt = .nichtGeregelt ∧
+    beitritt139 (kt 2021 6 30) musterEinleitung133 true 101 .besonderesVerfahren = .nichtGeregelt ∧
+    beitritt139 (kt 2021 7 1) musterEinleitung133 true 101 .beitritt = .besteht ∧
+    beitritt139 (kt 2021 7 1) musterEinleitung133 true 101 .besonderesVerfahren = .ausgeschlossen := by decide
 
 /-- **Abgleich mit `Wirkung102.weitererGlaeubiger103`:** Bewilligung zum Zeitpunkt 99, vor der Anmerkung (100): nach dem Wortlaut des § 139 tritt der Gläubiger der Versteigerung bei, der Zwangsverwaltung nach § 103 nicht (§ 103 knüpft an die Anmerkung). -/
 theorem beitritt139_gegen_103 :
-    beitrittNach139 .wortlaut musterEinleitung133 true 99 .beitritt = .besteht ∧
+    beitrittNach139 .wortlaut (kt 2026 11 2) musterEinleitung133 true 99 .beitritt = .besteht ∧
     Wirkung102.weitererGlaeubiger103 musterEinleitung133.alsZwangsverwaltung none false 99 .beitritt = .nichtGeregelt := by decide
 
 /-- **Spannung (RS0002784):** Anteil, Bewilligung zum Zeitpunkt 101 nach der Anmerkung: nach dem Wortlaut über § 238 `offen`, nach der Rechtsprechung Beitritt wie bei der Liegenschaft; beide zusammen `offen`. Baurecht nach der Rechtsprechung `offen`. -/
 theorem beitritt139_anteil :
-    beitrittNach139 .wortlaut { musterEinleitung133 with gegenstand := .anteil false } true 101 .beitritt = .offen ∧
-    beitrittNach139 .rechtsprechung { musterEinleitung133 with gegenstand := .anteil false } true 101 .beitritt = .besteht ∧
-    beitritt139 { musterEinleitung133 with gegenstand := .anteil false } true 101 .beitritt = .offen ∧
-    beitrittNach139 .rechtsprechung { musterEinleitung133 with gegenstand := .baurecht } true 101 .beitritt = .offen := by decide
+    beitrittNach139 .wortlaut (kt 2026 11 2) { musterEinleitung133 with gegenstand := .anteil false } true 101 .beitritt = .offen ∧
+    beitrittNach139 .rechtsprechung (kt 2026 11 2) { musterEinleitung133 with gegenstand := .anteil false } true 101 .beitritt = .besteht ∧
+    beitritt139 (kt 2026 11 2) { musterEinleitung133 with gegenstand := .anteil false } true 101 .beitritt = .offen ∧
+    beitrittNach139 .rechtsprechung (kt 2026 11 2) { musterEinleitung133 with gegenstand := .baurecht } true 101 .beitritt = .offen := by decide
 
 /-- **§ 139 Abs 4:** Das Exekutionsgericht verständigt bei bestehendem Beitritt den Antragsteller und den Verpflichteten, bei offenem `offen`; ohne Beitritt, ohne Exekutionsgericht und andere Personen ‚nicht geregelt‘. -/
 theorem verstaendigung139_beispiele :
@@ -964,7 +975,7 @@ theorem verstaendigung139_beispiele :
     verstaendigung139 .offen true .antragsteller = .offen ∧ verstaendigung139 .nichtGeregelt true .antragsteller = .nichtGeregelt ∧
     verstaendigung139 .ausgeschlossen true .verpflichteter = .nichtGeregelt ∧
     verstaendigung139 .besteht false .antragsteller = .nichtGeregelt ∧ verstaendigung139 .besteht true .sonstiger = .nichtGeregelt ∧
-    verstaendigung139 (beitritt139 musterEinleitung133 true 101 .beitritt) true .antragsteller = .besteht := by decide
+    verstaendigung139 (beitritt139 (kt 2026 11 2) musterEinleitung133 true 101 .beitritt) true .antragsteller = .besteht := by decide
 
 /-- **Satz (§ 238 und § 131, für alle Eingaben):** Der Verweis des § 238 rechnet wie die gemeinsame Rechnung der Zwangsverwaltung für ‚Liegenschaft‘ (`Zwangsverwaltung97.liegenschaft131`) mit offener Wertung, also wie `Einstellung128.verweis131` mit offener Wertung. Die Anordnung der bücherlichen Anmerkung (§ 137 Abs 1) rechnet wie die der Zwangsverwaltung (`Zwangsverwaltung97.anmerkung98`), der Vorrang aus dem Erlös wie der aus den Erträgnissen (`Wirkung102.vorrang104`), beide mit derselben Wertung. -/
 theorem liegenschaft238_gegen_zwangsverwaltung (g : Gegenstand97) (x : Ausgang) (b gb : Nat) (eigen : Option Nat) (z : Nat) :

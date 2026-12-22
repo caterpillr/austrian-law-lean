@@ -69,6 +69,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 49a (1 Treffer, gelesen). V
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht = `besteht`; ‚nur auf Antrag‘, ‚nur zu bewilligen, wenn‘ und ‚erst‘ = notwendige Bedingung (`ausgeschlossen`, wo sie fehlt); der Text schweigt = ‚nicht geregelt‘.
 * Vollzug, Antrag, Einvernehmung, Rechtskraft, Bekanntmachung, Eröffnung, Abweisung, Aufhebung und Tage sind Tatsachen (Eingaben); offenkundige Zahlungsunfähigkeit und Bescheinigung sind Wertungen, die Zahlungslage nach § 66 IO wie in `IO.Insolvenzgruende`. Beträge in Cent, Tage als `KalenderTag`.
 
