@@ -390,7 +390,7 @@ def gleichstellung2 (o : Ort2) (a : Akt1) : Ausgang :=
   | .auslandOhneVollstreckbarerklaerung => .besteht
   | _ => .nichtGeregelt
 
-/-- **§ 1 Satz 2 und § 2 (je Sicht):** Ist der Akt ein Exekutionstitel nach §§ 1 und 2? Im Inland `titel1`; im Ausland, wenn § 2 ihn gleichstellt (`gleichstellung2`), wie der gleichartige inländische Akt (`titel1` mit seinen Voraussetzungen), sonst ‚nicht geregelt‘ (Vollstreckbarerklärung nach §§ 403 ff EO, nicht modelliert).
+/-- **§ 1 Satz 2 und § 2 (je Sicht):** Ist der Akt ein Exekutionstitel nach §§ 1 und 2? Im Inland `titel1`; im Ausland, wenn § 2 ihn gleichstellt (`gleichstellung2`), wie der gleichartige inländische Akt (`titel1` mit seinen Voraussetzungen), sonst ‚nicht geregelt‘ (dann braucht er eine Vollstreckbarerklärung: `Vollstreckbarerklaerung403.bedarf403`).
     * @key p1/t1/satz2
     * @key p2/abs1
     * @key p2/abs2 -/

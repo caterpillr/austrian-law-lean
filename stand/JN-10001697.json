@@ -70,8 +70,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/JN/Zustaendigkeit.lean",
-        "AustrianLawLean/Faelle/Werklohnklage.lean"
+        "AustrianLawLean/EO/Kontenpfaendung422.lean",
+        "AustrianLawLean/EO/Schutzmassnahmen420.lean",
+        "AustrianLawLean/Faelle/Werklohnklage.lean",
+        "AustrianLawLean/JN/Zustaendigkeit.lean"
       ],
       "notiz": "Abs 1 und 3 zitiert"
     },
