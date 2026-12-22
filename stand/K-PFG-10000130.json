@@ -1,0 +1,65 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000130",
+  "indizes": [
+    "05 Landtag, Landesregierung"
+  ],
+  "normen": [
+    {
+      "kurz": "K-PFG",
+      "gesetzesnummer": "10000130",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40011625",
+      "hash": "sha256:ef113e3572c40214a6503ec9c721eb146391be4211221b876c6b9ff523911148",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/KtnPFG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "K-PFG",
+      "gesetzesnummer": "10000130",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT40008806",
+      "hash": "sha256:b1ff49d792d94b0f2546ee96c1e38b328aa86e698ea11ca8536ce58e4efee1f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/KtnPFG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "K-PFG",
+      "gesetzesnummer": "10000130",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40011626",
+      "hash": "sha256:bccdb472afad4cd78942873b4bd1549d0590bbf4e58f16e31999d83cbba3054b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/KtnPFG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "K-PFG",
+      "gesetzesnummer": "10000130",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40008808",
+      "hash": "sha256:4f309000457dd18cc8ef8c7348034b3b4b87654713a8551ad4e5bd46a052d02b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-21",
+      "dateien": [
+        "AustrianLawLean/KtnPFG/Foerderung.lean"
+      ]
+    }
+  ]
+}
