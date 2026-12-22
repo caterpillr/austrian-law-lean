@@ -31,8 +31,8 @@ verbotenen Zeit gehört (Wortlautfrage ohne eigenen Rechtssatz, nicht als Spannu
 * **Für jede der beiden einheitlichen Lesarten ist älter nie strenger (`erlaubteZeitG_monoton`).**
 * **Die verbotene Lesart erlaubt nie mehr als die erlaubte, und beide stimmen außer an den Grenzminuten überein
   (`verboten_le_erlaubt`, `lesarten_gleich_ausser_grenzen`):** Die Grenzminuten sind 0:00, 1:00, 5:00, 21:00, 22:00, 23:00.
-* **Die Standardgruppe bleibt bei einheitlicher Lesart eine Gruppe (`standard_gleichG`)**; Oberösterreich und Salzburg bleiben strenger
-  als sie (`ooe_strenger_als_standardG`, `salzburg_strenger_als_standardG`).
+* **Die Standardgruppe bleibt bei einheitlicher Lesart eine Gruppe (`standard_gleichG`, ausgewiesen: die sieben Länder haben in `erlaubteZeitG` einen Zweig)**; Oberösterreich und Salzburg sind
+  nie großzügiger als sie (`ooe_strenger_als_standardG`, `salzburg_strenger_als_standardG`).
 * **Nach der Fassung zerfällt die Standardgruppe (`fassung_standard_gleich_gdw`):** Zwei Länder der Standardgruppe haben in jedem Alter
   und zu jeder Uhrzeit dieselbe erlaubte Zeit genau dann, wenn sie dieselbe Lesart haben; Wien und Tirol unterscheiden sich um 23:00 Uhr
   für 13-Jährige (`wien_tirol_grenzminute`).
@@ -158,7 +158,7 @@ theorem lesarten_gleich_ausser_grenzen (land : Bundesland) (alter : Nat) (t : Uh
     cases land <;> simp [istStandard] <;> omega
   cases h1 : erlaubteZeitG .verboten land alter t <;> cases h2 : erlaubteZeitG .erlaubt land alter t <;> simp_all
 
-/-- Die Standardgruppe (alle Länder außer Oberösterreich und Salzburg) hat in jeder einheitlichen Lesart dieselbe erlaubte Zeit. -/
+/-- Die Standardgruppe (alle Länder außer Oberösterreich und Salzburg) hat in jeder einheitlichen Lesart dieselbe erlaubte Zeit (ausgewiesen: ein Zweig der Definition). -/
 theorem standard_gleichG (g : Grenzminute) (land : Bundesland) (h : istStandard land = true) (alter : Nat) (t : Uhrzeit) :
     erlaubteZeitG g land alter t = erlaubteZeitG g .wien alter t := by
   cases land <;> simp [istStandard] at h <;> rfl

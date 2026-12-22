@@ -18,8 +18,8 @@ Rechtsfolgen auslösenden Delikte innerhalb von zwei Jahren begangen wurden. Wur
   einschließlich); Lesart `vorJahrestag`: nein (der Zeitraum endet mit dem Vortag des Jahrestags). `binnenW` ist `ja`, wenn beide Lesarten bejahen, `nein`, wenn beide verneinen, sonst `offen`; das ist genau am Jahrestag der Fall
   (`binnenW_offen_gdw`). Rechtsprechung dazu: siehe „Rechtsprechung“ (Abfrage vom 18. Dezember 2026, kein Rechtssatz zur Rechnung).
 * **Beginn des Zeitraums** ist das erste Delikt. Das übernimmt dieses Modul von `FSG.Vormerksystem` (`dritteImFenster`); § 30a Abs 4 sagt es nicht ausdrücklich. Eine Lesart, die den Zeitraum von einem anderen Delikt zählt, ist nicht modelliert.
-* **Zählweise.** Der Jahrestag wird mit `Datum.plusJahre` gebildet (Klemmregel: der 29. Februar wird im Nicht-Schaltjahr zum 28. Februar). Ob die Klemmregel des § 902 Abs 2 ABGB hier gilt (Rückwärts- und Verjährungsfristen werden nicht still
-  verschoben), ist eine Lesart. Ein Zeitraum, der auf ein Wochenende oder einen Feiertag fällt, wird **nicht** verschoben (kein Verfahrensfristende, sondern der Zeitraum, in dem Delikte liegen müssen).
+* **Zählweise.** Der Jahrestag wird mit `Datum.plusJahre` gebildet (Klemmregel: der 29. Februar wird im Nicht-Schaltjahr zum 28. Februar). Ob die Klemmregel des § 902 Abs 2 ABGB hier gilt, ist eine Lesart. Ebenso eine Lesart des Moduls: Ein Jahrestag, der auf ein Wochenende oder
+  einen Feiertag fällt, wird **nicht** verschoben (kein Verfahrensfristende, sondern der Zeitraum, in dem Delikte liegen müssen).
 
 ## Was bewiesen ist
 
@@ -35,19 +35,20 @@ Die Befunde stehen unter „Was bewiesen ist“ (Vertiefung, keine neue Norm).
 
 ## Rechtsprechung
 
-Abfrage im RIS (Webseite, Stichtag 18. Dezember 2026): VwGH, Norm „FSG § 30a“, Rechtssätze und Entscheidungstexte, 18 Treffer (9 Entscheidungen). Gelesen sind die Normzeilen und die Rechtssätze von Ro 2017/11/0010, Ro 2015/11/0012, 2009/11/0087, 2012/11/0014 und 2013/11/0101; sie betreffen § 109 Abs 1 lit g KFG, den Sicherheitsabstand (§ 30a Abs 2 Z 5), den gezogenen Anhänger (Abs 2 Z 12), den Mandatsbescheid und § 30b Abs 2. Kein gelesener Rechtssatz nennt § 30a Abs 4 oder äußert sich zur Rechnung von „innerhalb von zwei Jahren“ (Jahrestag, Beginn, Tatzeitpunkt). Nicht gelesen sind die Entscheidungstexte und die Beschlüsse Ra 2018/02/0001, Ra 2015/11/0069 und Ra 2015/11/0055. Die Sätze rechnen deshalb den Wortlaut des § 30a Abs 4 nach (`FSG.Vormerksystem` nennt keine Rechtsprechung).
+Abfrage im RIS (Webseite, Stichtag 18. Dezember 2026): VwGH, Norm „FSG § 30a“, Rechtssätze und Entscheidungstexte, 18 Treffer (8 Entscheidungen; zu 2009/11/0087 und 2013/11/0101 je nur der erste Rechtssatz gespeichert gelesen). Gelesen sind die Normzeilen und die Rechtssätze von Ro 2017/11/0010, Ro 2015/11/0012, 2009/11/0087, 2012/11/0014 und 2013/11/0101; sie betreffen § 109 Abs 1 lit g KFG, den Sicherheitsabstand (§ 30a Abs 2 Z 5), den gezogenen Anhänger (Abs 2 Z 12), den Mandatsbescheid und § 30b Abs 2. Kein gelesener Rechtssatz nennt § 30a Abs 4 oder äußert sich zur Rechnung von „innerhalb von zwei Jahren“ (Jahrestag, Beginn, Tatzeitpunkt). Nicht gelesen sind die Entscheidungstexte und die Beschlüsse Ra 2018/02/0001, Ra 2015/11/0069 und Ra 2015/11/0055. Die Sätze rechnen deshalb den Wortlaut des § 30a Abs 4 nach (`FSG.Vormerksystem` nennt keine Rechtsprechung).
 
 ## Nicht modelliert
 
 * Alles, was `FSG.Vormerksystem` „Nicht modelliert“ nennt (welche Delikte, Rechtskraft, Eintragung, Löschung, Wahl der besonderen Maßnahme, Entziehungsdauer).
 * § 30a Abs 4 Satz 3 und 4 (Delikte, die einer Entziehung zugrunde lagen, zählen nicht mehr) und die Fenster für § 25 Abs 3 Satz 2 und § 30b mit Kalendertagen; nur die Z 14-Kette (zwei Delikte binnen zwei, das dritte binnen drei Jahren) ist hier in Tagen gerechnet.
 * Tateinheit (§ 30a Abs 3): zwei Delikte am selben Tag zählt `z14W` als zwei Delikte.
+* Eine Verschiebung eines auf Wochenende oder Feiertag fallenden Jahrestags (§ 903 ABGB) und das Übergangsrecht zum FSG.
 * Der Zeitpunkt der Deliktsetzung im Tagesverlauf; „begangen“ ist hier der Kalendertag (§ 30a Abs 1 Satz 4: die Eintragung „gilt ab dem Zeitpunkt der Deliktsetzung“).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 30a Abs 4 FSG (Zwei- und Dreijahresfenster in Kalendertagen) | `binnenW_offen_gdw`, `binnenW_monatsabstand`, `z14W_nicht_nein_dann_monatsmodell`, `monatsmodell_zu_grosszuegig`
+-- Modultabelle: § 30a Abs 4 FSG (Zwei- und Dreijahresfenster in Kalendertagen) | `binnenW_monatsabstand`, `z14W_nicht_nein_dann_monatsmodell`, `monatsmodell_zu_grosszuegig`
 
 namespace AustrianLawLean.FSG.VormerksystemFenster
 
@@ -263,8 +264,8 @@ example :
 /-- Der 29. Februar: Der zweite Jahrestag von 29. 2. 2024 ist (Klemmregel) der 28. 2. 2026, auch das ist offen. Der 1. 3. 2026 ist dann `nein`. -/
 example : binnenW 2 ⟨2024, 2, 29⟩ ⟨2026, 2, 28⟩ = offen ∧ binnenW 2 ⟨2024, 2, 29⟩ ⟨2026, 3, 1⟩ = nein := by decide
 
-/-- **Unterschied der Lesarten des 29. Februar** (Klemmregel des Moduls gegen ‚Rollung auf den 1. März‘): Bei der Klemmung ist der 1. 3. 2026 `nein`; rollte man den Jahrestag auf den 1. 3. 2026, wäre er der Randtag.
-    Das Modell wählt die Klemmung (`plusJahre`); dieser Satz zeigt nur, dass die Wahl das Ergebnis ändert. Dasselbe für den dritten Jahrestag (29. 2. 2024, 28. 2. 2027). -/
+/-- **29. Februar, Klemmregel des Moduls** (eine Lesart, `plusJahre`): Der 1. 3. 2026 ist `nein`, und der zweite Jahrestag ist
+    nicht der 1. März. Die andere Lesart (‚Rollung auf den 1. März‘) wird hier nicht gerechnet. Ebenso der dritte Jahrestag. -/
 theorem klemmung_unterschied :
     binnenW 2 ⟨2024, 2, 29⟩ ⟨2026, 3, 1⟩ = nein ∧ Datum.plusJahre ⟨2024, 2, 29⟩ 2 ≠ ⟨2026, 3, 1⟩ ∧
     binnenW 3 ⟨2024, 2, 29⟩ ⟨2027, 2, 28⟩ = offen := by decide

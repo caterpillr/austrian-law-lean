@@ -48,7 +48,7 @@ Moduls gelten für diese einheitliche Lesart. Wird die Grenzminute in allen Län
 verboten gelesen, ist zu erwarten, dass Ordnung und Monotonie bleiben (nicht bewiesen). Wird sie länderweise nach der Fassung
 gelesen (erlaubt in den fünf, verboten in den vier Ländern), zerfällt die Standardgruppe an den
 Grenzminuten (23:00, 1:00, 5:00) in zwei Gruppen, und `standard_gleich`, `laender_gleich_gdw` und
-`ooe_strenger_als_standard` gelten dann nur für die übrigen Minuten; das beweist dieses Modul nicht; `Jugendschutz.AusgehzeitenGrenzminute` beweist beides für die Lesart als Parameter.
+`ooe_strenger_als_standard` gelten dann nur für die übrigen Minuten; das beweist dieses Modul nicht; `Jugendschutz.AusgehzeitenGrenzminute` beweist für die länderweise Lesart den Zerfall der Standardgruppe (`fassung_standard_gleich_gdw`) und `ooe_strenger_als_standard_fassung`, nicht `laender_gleich_gdw`.
 
 ## Welche Sätze die Zahlen sichern
 

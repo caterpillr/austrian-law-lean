@@ -7,6 +7,12 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 Quelle: RIS, Fassung vom 13. Dezember 2026, CC BY 4.0.
 
+Fassung: FAGG (Gesetzesnummer `20008847`): § 1 (`NOR40279239`), § 3 (`NOR40279250`).
+
+Fassung: KSchG (Gesetzesnummer `10002462`): § 3 (`NOR40204682`).
+
+Fassung: TNG 2011 (Gesetzesnummer `20007145`): § 1 (`NOR40126614`), § 4 (`NOR40126617`).
+
 * **§ 1 Abs 2 Z 9 FAGG** (Fern- und Auswärtsgeschäfte-Gesetz, Gesetzesnummer `20008847`, Paragraph `NOR40279239`):
   „Dieses Bundesgesetz gilt – soweit in § 8 Abs. 4 nicht anderes bestimmt ist – nicht für Verträge, […] 9. die in den
   Geltungsbereich der Richtlinie 2008/122/EG über den Schutz der Verbraucher im Hinblick auf bestimmte Aspekte von
@@ -38,10 +44,12 @@ Verkauf) einen Timesharing-Vertrag. Welches Rücktrittsrecht gilt: das FAGG (Aus
 **Was der Wortlaut ergibt (Anwendung des Wortlauts, keine Entscheidung dazu im RIS):**
 
 1. Das **FAGG gilt nicht**: Ein Vertrag im Geltungsbereich der Richtlinie 2008/122/EG ist nach § 1 Abs 2 Z 9 FAGG
-   ausgenommen. Als Vertrag, der sicher in den Geltungsbereich der Richtlinie fällt, nimmt das Modell einen Vertrag im Anwendungsbereich
-   des TNG 2011 (`Begriffe.imAnwendungsbereich`; das TNG setzt die Richtlinie um, § 21 TNG, Wortlaut im Kopf von
-   `TNG/Begriffe.lean`; *Anwendung*, der Wortlaut von Z 9 verweist auf die Richtlinie, nicht auf das TNG). Für andere Verträge sagt
-   das TNG nichts darüber, ob sie unter die Richtlinie fallen: Das bleibt die Wertung `rl` des Aufrufers (`faggAusgenommen`).
+   ausgenommen. Als Vertrag im Geltungsbereich der Richtlinie nimmt das Modell einen Vertrag im Anwendungsbereich
+   des TNG 2011 (`Begriffe.imAnwendungsbereich`), außer dem Nutzungsvergünstigungsvertrag: Art 2 Abs 1 lit b der Richtlinie
+   verlangt, dass der Verbraucher ‚in erster Linie‘ das Recht auf Preisnachlässe in Bezug auf eine Unterkunft erwirbt, § 2 Abs 1
+   Z 2 TNG verlangt das nicht (das TNG setzt die Richtlinie um, § 21 TNG, Wortlaut im Kopf von
+   `TNG/Begriffe.lean`; *Anwendung*, der Wortlaut von Z 9 verweist auf die Richtlinie, nicht auf das TNG). Für den
+   Nutzungsvergünstigungsvertrag und für Verträge außerhalb des TNG bleibt das die Wertung `rl` des Aufrufers (`faggAusgenommen`).
 2. Das **TNG-Rücktrittsrecht (§ 8 Abs 1) besteht für den Vertrag in jedem Fall**, unabhängig vom Ort des Abschlusses.
 3. **§ 3 KSchG wird durch Z 4 nicht ausgeschlossen.** Z 4 nennt das FAGG und das VersVG, nicht das TNG; das FAGG gilt für den Vertrag
    nach Z 9 gerade nicht. Die Aussage, Z 4 schließe § 3 KSchG aus, soweit der Vertrag dem TNG unterliege (so die Vorrecherche im
@@ -68,7 +76,8 @@ Parameter ein.
 
 * Das KSchG rechnet in `KSchG.Ruecktritt.fristendeAb` mit 365 Tagen für „zwölf Monate“, das TNG-Modell mit Kalendermonaten
   (`Datum.plusMonate`). Die Brücke `kschgEnde` legt beide auf dieselbe Tageszahl (`Datum.toTag`); der Vertragstag ist der Tag des
-  Abschlusses. Liegt ein 29. Februar im Zeitraum, liegt `kschgEnde` einen Tag vor dem Ende im Kalender; die Untergrenze in
+  Abschlusses. Liegt ein 29. Februar im Zeitraum, kann `kschgEnde` (je nach Lesart der Reihenfolge von Monaten und Tagen) einen Tag
+  vor dem Ende im Kalender liegen; die Untergrenze in
   `ohne_information_kschg_laenger` bleibt dann richtig, `gesamtende` und `endeFuerVertrag` geben in diesem Fall als
   KSchG-Ende den Tag des 365-Tage-Modells aus.
 * Das TNG kennt das Rücktrittsrecht aus § 8 nur für Verträge im Anwendungsbereich; für andere Verträge sagt das Modul nichts
@@ -76,8 +85,8 @@ Parameter ein.
 
 ## Befunde
 
-* Z 4 KSchG sperrt das Recht nach § 3 KSchG für einen TNG-Vertrag nicht: Das FAGG gilt für ihn nach Z 9 nicht
-  (`z9_schliesst_fagg_aus`), und Z 4 nennt nur FAGG und VersVG (`z4_trifft_tng_nicht`). *Annahmen:* kein Versicherungsvertrag, und der
+* Z 4 KSchG sperrt das Recht nach § 3 KSchG für einen TNG-Vertrag (außer dem Nutzungsvergünstigungsvertrag) nicht: Das FAGG gilt für ihn nach Z 9 nicht
+  (`z9_schliesst_fagg_aus`, ausgewiesen), und Z 4 nennt nur FAGG und VersVG (`z4_trifft_tng_nicht`). *Annahmen:* kein Versicherungsvertrag, und der
   Vertrag ist im Anwendungsbereich des TNG. Das Recht besteht dann neben dem TNG-Recht, wenn auch die übrigen Voraussetzungen des § 3
   zutreffen (Verbrauchergeschäft, nicht in den Geschäftsräumen, keine Anbahnung durch den Verbraucher, Besprechungen, keine
   Bagatelle, keine Abwesenheit des Unternehmers: `kschg_und_tng_nebeneinander`). Ob das Unionsrecht dem entgegensteht, ist offen
@@ -121,8 +130,11 @@ siehe `TNG/Begriffe.lean`) betrifft die Bindungsdauer, nicht das Rücktrittsrech
 * Ob die Richtlinie 2008/122/EG dem Rücktrittsrecht nach § 3 KSchG entgegensteht (siehe `## Spannungen`).
 * Weitere Ausnahmen des § 1 Abs 2 FAGG (Z 1 bis 8, 10 bis 14) und das Fernabsatzgeschäft: `faggSonst` ist ein Parameter.
 * Das Versicherungsvertragsgesetz: `versVG` ist ein Parameter.
-* Der Zeitpunkt: Die Sätze gelten für das TNG 2011 (Verträge ab 23. Februar 2011, § 19 Abs 1 TNG); die frühere Fassung des
-  § 3 Abs 3 Z 4 KSchG ist nicht berücksichtigt (Wortlaut der geltenden Fassung: `NOR40204682`).
+* Der Zeitpunkt: Die Sätze geben die zitierten geltenden Fassungen wieder (§ 3 KSchG `NOR40204682` seit 1. Jänner 2019,
+  TNG 2011 für Verträge ab 23. Februar 2011, § 19 Abs 1 TNG). Ab wann die zitierten Bestimmungen des FAGG gelten und was für
+  ältere Verträge nach früheren Fassungen (auch des § 3 Abs 1 und 3 KSchG) gilt, ist nicht geprüft; für Abschlüsse vor dem
+  1. Jänner 2019 ist das Ergebnis keine Aussage über das damals geltende Recht. Die Voraussetzung ‚Abschlussjahr ab 2000‘ in
+  `ohne_information_kschg_laenger` ist nur eine Grenze der Datumsrechnung.
 * Der Vorbehalt des § 8 Abs 4 FAGG im Einleitungssatz des § 1 Abs 2 FAGG.
 * § 3 Abs 5 KSchG ist nicht eigens behandelt: `kschgRecht` übernimmt ihn aus `KSchG.Ruecktritt.hatRuecktrittsrecht` samt dessen
   Lesart, dass er auch bei Abgabe in den Geschäftsräumen greift.
@@ -132,6 +144,8 @@ siehe `TNG/Begriffe.lean`) betrifft die Bindungsdauer, nicht das Rücktrittsrech
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 1 Abs 2 Z 9 FAGG, § 3 KSchG, §§ 1, 4, 8, 9 TNG 2011 (keine Entscheidung gefunden) | `z4_trifft_tng_nicht`, `kschg_und_tng_nebeneinander`, `ohne_information_kschg_laenger`
+
 namespace AustrianLawLean.TNG.Abgrenzung
 
 open AustrianLawLean.Grundlagen
@@ -139,10 +153,11 @@ open AustrianLawLean.Grundlagen
 /-! ## Welches Gesetz gilt? -/
 
 /-- § 1 Abs 2 Z 9 FAGG: Fällt der Vertrag in den Geltungsbereich der Richtlinie 2008/122/EG (dann ist er vom FAGG
-    ausgenommen)? *Anwendung:* Im sachlichen Anwendungsbereich des TNG 2011 (`Begriffe.imAnwendungsbereich`) steht `ja` fest.
-    Außerhalb davon schweigt das TNG zur Richtlinie, es gilt die Wertung `rl` des Aufrufers (auch `.offen`), nie still `nein`. -/
+    ausgenommen)? *Anwendung:* Im sachlichen Anwendungsbereich des TNG 2011 (`Begriffe.imAnwendungsbereich`) steht `ja` fest,
+    außer beim Nutzungsvergünstigungsvertrag (das TNG ist dort weiter als Art 2 Abs 1 lit b der Richtlinie, ‚in erster Linie‘).
+    Sonst gilt die Wertung `rl` des Aufrufers (auch `.offen`), nie still `nein`. -/
 def faggAusgenommen (v : Begriffe.Vertrag) (rl : Wertung.Wertung) : Wertung.Wertung :=
-  if Begriffe.imAnwendungsbereich v then .ja else rl
+  if Begriffe.imAnwendungsbereich v && v.art != .nutzungsverguenstigung then .ja else rl
 
 /-- Unterliegt der Vertrag dem FAGG? `faggSonst`: Er ist ein Fernabsatz- oder Auswärtsgeschäft (§ 1 Abs 1, § 3 Z 1 und 2 FAGG)
     und keine andere Ausnahme des § 1 Abs 2 FAGG (Z 1 bis 8, 10 bis 14) trifft zu; Z 9 prüft `faggAusgenommen`. -/
@@ -162,21 +177,22 @@ def kschgRecht (v : Begriffe.Vertrag) (g : KSchG.Ruecktritt.Geschaeft) (faggSons
     (Wertung.Wertung.ofBool (KSchG.Ruecktritt.hatRuecktrittsrecht { g with unterFaggOderVersVG := false }))
     (Wertung.Wertung.nicht (Wertung.Wertung.oder (unterFagg v faggSonst rl) (Wertung.Wertung.ofBool versVG)))
 
-/-- **Satz (§ 1 Abs 2 Z 9 FAGG):** Für jeden Vertrag im Anwendungsbereich des TNG gilt das FAGG nicht, auch wenn er ein
+/-- **Satz (§ 1 Abs 2 Z 9 FAGG, ausgewiesen: entfaltet `faggAusgenommen`):** Für jeden Vertrag im Anwendungsbereich des TNG, der kein
+    Nutzungsvergünstigungsvertrag ist, gilt das FAGG nicht, auch wenn er ein
     Auswärtsgeschäft ist. -/
-theorem z9_schliesst_fagg_aus (v : Begriffe.Vertrag) (h : Begriffe.imAnwendungsbereich v = true) (b : Bool)
+theorem z9_schliesst_fagg_aus (v : Begriffe.Vertrag) (h : Begriffe.imAnwendungsbereich v = true) (hr : v.art ≠ .nutzungsverguenstigung) (b : Bool)
     (rl : Wertung.Wertung) : unterFagg v b rl = .nein := by
-  cases b <;> simp [unterFagg, faggAusgenommen, h] <;> rfl
+  cases b <;> simp [unterFagg, faggAusgenommen, h, hr] <;> rfl
 
 /-- **Satz (§ 3 Abs 3 Z 4 KSchG):** Für einen TNG-Vertrag, der kein Versicherungsvertrag ist, ändert die Z 4 nichts: Das Recht
     nach § 3 KSchG besteht genau dann, wenn es ohne die Z 4 bestünde, wie auch immer `faggSonst` und `rl` stehen. Das TNG ist in
     Z 4 nicht genannt, und das FAGG gilt wegen Z 9 nicht. -/
 theorem z4_trifft_tng_nicht (v : Begriffe.Vertrag) (g : KSchG.Ruecktritt.Geschaeft) (b : Bool) (rl : Wertung.Wertung)
-    (h : Begriffe.imAnwendungsbereich v = true) :
+    (h : Begriffe.imAnwendungsbereich v = true) (hr : v.art ≠ .nutzungsverguenstigung) :
     kschgRecht v g b false rl =
       Wertung.Wertung.ofBool (KSchG.Ruecktritt.hatRuecktrittsrecht { g with unterFaggOderVersVG := false }) := by
   unfold kschgRecht
-  rw [z9_schliesst_fagg_aus v h]
+  rw [z9_schliesst_fagg_aus v h hr]
   cases KSchG.Ruecktritt.hatRuecktrittsrecht { g with unterFaggOderVersVG := false } <;> rfl
 
 /-- **Satz (Auswärtsgeschäft im Urlaub, Wortlaut):** Für jeden Vertrag im Anwendungsbereich des TNG, den ein Verbraucher
@@ -187,12 +203,12 @@ theorem z4_trifft_tng_nicht (v : Begriffe.Vertrag) (g : KSchG.Ruecktritt.Geschae
     Verdrängung durch das TNG (*Anwendung*, siehe Kopf und `## Spannungen`). -/
 theorem kschg_und_tng_nebeneinander (v : Begriffe.Vertrag) (g : KSchG.Ruecktritt.Geschaeft) (b : Bool)
     (rl : Wertung.Wertung)
-    (h : Begriffe.imAnwendungsbereich v = true) (hv : g.verbrauchergeschaeft = true)
+    (h : Begriffe.imAnwendungsbereich v = true) (hr : v.art ≠ .nutzungsverguenstigung) (hv : g.verbrauchergeschaeft = true)
     (ho : g.ort ≠ .geschaeftsraeume) (h1 : g.verbraucherAnbahnung = false) (h2 : g.keineBesprechungen = false)
     (h3 : KSchG.Ruecktritt.bagatelle g = false) (h5 : KSchG.Ruecktritt.abwesenheitOhneDraengen g = false) :
     tngRuecktrittsrecht v = true ∧ kschgRecht v g b false rl = .ja := by
   refine ⟨h, ?_⟩
-  rw [z4_trifft_tng_nicht v g b rl h]
+  rw [z4_trifft_tng_nicht v g b rl h hr]
   have h3' : KSchG.Ruecktritt.bagatelle { g with unterFaggOderVersVG := false } = false := h3
   have h5' : KSchG.Ruecktritt.abwesenheitOhneDraengen { g with unterFaggOderVersVG := false } = false := h5
   have : KSchG.Ruecktritt.hatRuecktrittsrecht { g with unterFaggOderVersVG := false } = true := by
@@ -215,11 +231,11 @@ theorem fagg_geschaeft_kein_kschg (v : Begriffe.Vertrag) (g : KSchG.Ruecktritt.G
     Rücktrittsrecht nach § 3 KSchG aber nicht (ohne Verstoß gegen die GewO nach Abs 5). Hier unterscheidet der Ort der
     Erklärung die beiden Rechte. -/
 theorem tng_recht_ohne_kschg_in_geschaeftsraeumen (v : Begriffe.Vertrag) (g : KSchG.Ruecktritt.Geschaeft)
-    (b : Bool) (rl : Wertung.Wertung) (h : Begriffe.imAnwendungsbereich v = true) (ho : g.ort = .geschaeftsraeume)
+    (b : Bool) (rl : Wertung.Wertung) (h : Begriffe.imAnwendungsbereich v = true) (hr : v.art ≠ .nutzungsverguenstigung) (ho : g.ort = .geschaeftsraeume)
     (hg : g.gewOVerstoss = false) :
     tngRuecktrittsrecht v = true ∧ kschgRecht v g b false rl = .nein := by
   refine ⟨h, ?_⟩
-  rw [z4_trifft_tng_nicht v g b rl h]
+  rw [z4_trifft_tng_nicht v g b rl h hr]
   have : KSchG.Ruecktritt.hatRuecktrittsrecht { g with unterFaggOderVersVG := false } = false := by
     simp [KSchG.Ruecktritt.hatRuecktrittsrecht, ho, hg]
   rw [this]; rfl
@@ -413,6 +429,13 @@ example :
     kschgRecht Begriffe.jahresvertrag hotelVerkauf true false .nein = .nein ∧
     kschgRecht Begriffe.jahresvertrag hotelVerkauf true false .offen = .offen ∧
     faggAusgenommen Begriffe.jahresvertrag .ja = .ja := by decide
+
+/-- Nutzungsvergünstigungsvertrag über mehr als ein Jahr: im Anwendungsbereich des TNG, für Z 9 FAGG aber nur mit der Wertung
+    `rl`. -/
+example :
+    let v : Begriffe.Vertrag := { zehnJahre with art := .nutzungsverguenstigung }
+    Begriffe.imAnwendungsbereich v = true ∧ faggAusgenommen v .offen = .offen ∧ unterFagg v true .nein = .ja ∧
+    kschgRecht v hotelVerkauf true false .ja = .ja := by decide
 
 /-- Hotelverkauf ohne Informationen: Verdrängt das TNG nicht, gilt das KSchG-Ende; in den Geschäftsräumen (kein Recht nach
     § 3 KSchG) steht das TNG-Ende auch bei offener Verdrängung fest. -/
