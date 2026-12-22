@@ -54,12 +54,12 @@ Zu §§ 502 und 506 ist die Rechtsprechung nicht abgefragt.
 
 ## Mutationstest
 
-`tools/mutiere.py` (22. Dezember 2026): 68 Mutanten, 61 gültig, 60 getötet, 1 überlebt, 7 ungültig. Der Überlebende tauscht in `alterAntrag502` den Anknüpfungspunkt gegen den der Rechtshandlung und ist gleichwertig: Beide haben denselben Stichtag.
+`tools/mutiere.py` (22. Dezember 2026): 83 Mutanten, 66 gültig, 65 getötet, 1 überlebt, 17 ungültig. Der Überlebende tauscht in `alterAntrag502` den Anknüpfungspunkt gegen den der Rechtshandlung und ist gleichwertig: Beide haben denselben Stichtag.
 
 ## Nicht modelliert
 
-* Die Fassungen vor den Stichtagen; die Aufhebung des Hofdekrets JGS Nr. 1621/1819 (§ 502 Abs 7, zweiter Halbsatz); das Inkrafttreten des § 474 Abs 1 (§ 506 Z 2).
-* Die Übergangsbestimmungen der §§ 484 bis 501 und 503 bis 505.
+* Die Fassungen vor den Stichtagen; die Aufhebung des Hofdekrets JGS Nr. 1621/1819 (§ 502 Abs 7, zweiter Halbsatz).
+* Die übrigen Übergangsbestimmungen stehen in `Uebergang484` (§§ 484 bis 496), `Uebergang497` (§§ 497 bis 501, 503, 504) und `Zahlung462` (§ 505).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -140,17 +140,22 @@ def verfuegung502 (antrag : Option KalenderTag) (ergebnis : Ausgang) : Ausgang :
 def verbindung502 (eingelangt : KalenderTag) (beimSelbenGericht : Bool) : Bool :=
   nachStichtag502 eingelangt || beimSelbenGericht
 
-/-- **§ 502 Abs 3:** Gelten §§ 292f und 292g für das Verfahren? Für neue immer, für ältere, wenn sie am 1. Juli 2021 noch anhängig waren. Am 1. Juli 2021 beendet: `offen`. Ein Ende vor dem Einlangen des Antrags ist unmöglich (`none`).
-    * @key p502/abs3 -/
-def drittschuldner502 (eingelangt : KalenderTag) (beendet : Option KalenderTag) : Option Wertung :=
+/-- Gilt neues Recht, das auch auf die an einem bestimmten Tag anhängigen Verfahren anzuwenden ist? Für jedes Verfahren, das ab diesem Tag eingelangt oder an ihm noch anhängig ist. Endet ein älteres an diesem Tag, `offen` (die Stunde ist keine Eingabe). Ende vor dem Einlangen unmöglich (`none`).
+    * Keine eigene Stelle; Baustein für § 502 Abs 3 und für `Uebergang484.anhaengig484`. -/
+def anhaengig502 (am : Datum) (eingelangt : KalenderTag) (beendet : Option KalenderTag) : Option Wertung :=
   match beendet with
   | none => some .ja
   | some b =>
     if Datum.lt b.val eingelangt.val then none
-    else if nachStichtag502 eingelangt then some .ja
-    else if Datum.lt b.val ⟨2021, 7, 1⟩ then some .nein
-    else if b.val = ⟨2021, 7, 1⟩ then some .offen
+    else if !Datum.lt eingelangt.val am then some .ja
+    else if Datum.lt b.val am then some .nein
+    else if b.val = am then some .offen
     else some .ja
+
+/-- **§ 502 Abs 3:** Gelten §§ 292f und 292g für das Verfahren? Für neue immer, für ältere, wenn sie am 1. Juli 2021 noch anhängig waren. Am 1. Juli 2021 beendet: `offen`. Ein Ende vor dem Einlangen des Antrags ist unmöglich (`none`).
+    * @key p502/abs3 -/
+def drittschuldner502 (eingelangt : KalenderTag) (beendet : Option KalenderTag) : Option Wertung :=
+  anhaengig502 ⟨2021, 7, 1⟩ eingelangt beendet
 
 /-- **§ 502 Abs 4 Satz 1:** Ist ein älteres Exekutionsverfahren auf bewegliche Sachen an ein anderes Gericht zu überweisen? Nur bei einem Antrag auf Fortsetzung oder neuerlichen Vollzug (`weiterantrag`) und nur, wenn das andere Gericht nach den §§ 4 ff zuständig ist (`zustaendig`, Ausgang etwa nach `Zustaendigkeit3.oertlichZustaendig4`) und bei ihm schon ein solches Verfahren anhängig ist. Sonst sagt Abs 4 nichts.
     * @key p502/abs4/satz1 -/
@@ -173,8 +178,7 @@ def stichtag506 : Datum := ⟨2026, 9, 30⟩
 
 /-- **§ 506 Z 1:** Gilt § 74b für den Fall? Der Exekutionsantrag muss nach dem 30. September 2026 ‚gestellt‘ sein. `abgesendet` und `eingelangt` sind die Tage der Absendung und des Einlangens bei Gericht. Liegen beide auf derselben Seite, steht das Ergebnis fest; sonst `offen` (Lesart). Einlangen vor der Absendung ist unmöglich (`none`).
     * @key p506/t1/satz1
-    * @key p506/z1
-    * @nicht-modelliert p506/z2: Der Tag der Kundmachung ist nicht gelesen; § 474 gehört zum Vergütungsrecht der Gerichtsvollzieher (EO Paket 24). -/
+    * @key p506/z1 -/
 def anwendbar506 (abgesendet eingelangt : KalenderTag) : Option Wertung :=
   if Datum.lt eingelangt.val abgesendet.val then none
   else if Datum.lt stichtag506 abgesendet.val then some .ja
@@ -188,6 +192,10 @@ def nach506 (abgesendet eingelangt : KalenderTag) (ergebnis : Ausgang) : Option 
     | .ja => ergebnis
     | .nein => .nichtGeregelt
     | .offen => if ergebnis = .nichtGeregelt then .nichtGeregelt else .offen
+
+/-- **§ 506 Z 2:** Ist die geltende Fassung des § 474 Abs 1 (Fahrtkosten, `Vollzugsgebiete474`) an dem Tag in Kraft? BGBl. I Nr. 62/2026 wurde am 29. Juli 2026 kundgemacht (Kundmachungsdatum im RIS); der folgende Tag ist der 30. Juli 2026.
+    * @key p506/z2 -/
+def inkraft506 (tag : KalenderTag) : Bool := Datum.lt ⟨2026, 7, 29⟩ tag.val
 
 /-! ## Sätze -/
 
@@ -253,5 +261,8 @@ theorem nach506_grenze (x : Ausgang) :
     (x ≠ .nichtGeregelt → nach506 (kt 2026 9 30) (kt 2026 10 1) x = some .offen) ∧
     nach506 (kt 2026 9 30) (kt 2026 10 1) .nichtGeregelt = some .nichtGeregelt := by
   cases x <;> decide
+
+/-- **Grenze des § 506 Z 2:** Am 29. Juli 2026 (Kundmachung) noch nicht, am 30. Juli 2026 in Kraft. -/
+theorem inkraft506_grenze : inkraft506 (kt 2026 7 29) = false ∧ inkraft506 (kt 2026 7 30) = true := by decide
 
 end AustrianLawLean.EO.Uebergang502

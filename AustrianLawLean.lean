@@ -577,6 +577,7 @@ import AustrianLawLean.BPGG.Anpassung
 import AustrianLawLean.BPGG.AnrechnungRuhenRueckforderung
 import AustrianLawLean.BPGG.Anspruchsberechtigung
 import AustrianLawLean.BPGG.AnspruchsuebergangNachlass
+import AustrianLawLean.BPGG.AnspruchsuebergangNachlassAllaussagen
 import AustrianLawLean.BPGG.AusgleichBPGG
 import AustrianLawLean.BPGG.BegutachtungBescheid
 import AustrianLawLean.BPGG.Einstufung
@@ -590,6 +591,7 @@ import AustrianLawLean.BPGG.Pflegekarenzgeld
 import AustrianLawLean.BPGG.ProjekteVerweisungenBPGG
 import AustrianLawLean.BPGG.SachleistungenZuwendungen
 import AustrianLawLean.BPGG.Uebergang1993BPGG
+import AustrianLawLean.BPGG.Uebergang1993BPGGAllaussagen
 import AustrianLawLean.BPGG.UebergangAngehoerigenbonusBPGG
 import AustrianLawLean.BPGG.UebergangBis1999BPGG
 import AustrianLawLean.BPGG.UebergangLaenderBPGG
@@ -818,6 +820,7 @@ import AustrianLawLean.EO.Gewaltschutzvollzug382i
 import AustrianLawLean.EO.Haft360
 import AustrianLawLean.EO.Haft386
 import AustrianLawLean.EO.Handlung353
+import AustrianLawLean.EO.Handlungsverguetung464
 import AustrianLawLean.EO.Herausgabe346
 import AustrianLawLean.EO.Kontenpfaendung422
 import AustrianLawLean.EO.Kontenschutz292i
@@ -845,6 +848,8 @@ import AustrianLawLean.EO.Sicherungsmittel382
 import AustrianLawLean.EO.Taetigkeit81
 import AustrianLawLean.EO.Termin177
 import AustrianLawLean.EO.Ueberbot195
+import AustrianLawLean.EO.Uebergang484
+import AustrianLawLean.EO.Uebergang497
 import AustrianLawLean.EO.Uebergang502
 import AustrianLawLean.EO.Ueberweisung303
 import AustrianLawLean.EO.Umfang299
@@ -862,6 +867,7 @@ import AustrianLawLean.EO.Verfuegungsgericht387
 import AustrianLawLean.EO.Verfuegungskosten393
 import AustrianLawLean.EO.Verfuegungsrekurs402
 import AustrianLawLean.EO.Verfuegungsvollzug383
+import AustrianLawLean.EO.Verguetung457
 import AustrianLawLean.EO.Verkauf264
 import AustrianLawLean.EO.Verkaufsverwahrung274f
 import AustrianLawLean.EO.Vermoegensrecht326
@@ -886,6 +892,8 @@ import AustrianLawLean.EO.Vollstreckbarerklaerungsverfahren409
 import AustrianLawLean.EO.Vollstreckungsorgan24
 import AustrianLawLean.EO.Vollzug16
 import AustrianLawLean.EO.Vollzug252a
+import AustrianLawLean.EO.Vollzugsgebiete474
+import AustrianLawLean.EO.Vollzugsgebuehr454
 import AustrianLawLean.EO.Vollzugsort25b
 import AustrianLawLean.EO.VorlaeufigerUnterhalt382a
 import AustrianLawLean.EO.Weiterer94
@@ -894,6 +902,7 @@ import AustrianLawLean.EO.Wiederversteigerung205
 import AustrianLawLean.EO.Willenserklaerung367
 import AustrianLawLean.EO.Wirkung102
 import AustrianLawLean.EO.Zahlung309
+import AustrianLawLean.EO.Zahlung462
 import AustrianLawLean.EO.Zahlungsunfaehigkeit49a
 import AustrianLawLean.EO.Zahlungsvereinbarung45a
 import AustrianLawLean.EO.Zusammenrechnung292
@@ -1321,6 +1330,7 @@ import AustrianLawLean.Fragen.Betriebsratsschutz
 import AustrianLawLean.Fragen.Betriebsratswahl
 import AustrianLawLean.Fragen.Betriebsvereinbarung
 import AustrianLawLean.Fragen.Biersteuer
+import AustrianLawLean.Fragen.BPGGAnspruchsuebergang
 import AustrianLawLean.Fragen.Bundesgebuehren
 import AustrianLawLean.Fragen.Bundespraesidentenwahl
 import AustrianLawLean.Fragen.Buschenschank
@@ -1398,6 +1408,7 @@ import AustrianLawLean.Fragen.HaltenParkenAllgemein
 import AustrianLawLean.Fragen.Hausbesorger
 import AustrianLawLean.Fragen.Heeresgebuehren
 import AustrianLawLean.Fragen.Heimarbeit
+import AustrianLawLean.Fragen.Heime
 import AustrianLawLean.Fragen.Heimopfer
 import AustrianLawLean.Fragen.Heizkosten
 import AustrianLawLean.Fragen.Hinterbliebenenrenten
@@ -1431,7 +1442,9 @@ import AustrianLawLean.Fragen.Kindergarten
 import AustrianLawLean.Fragen.Kinderwunsch
 import AustrianLawLean.Fragen.Kinderzuschlag
 import AustrianLawLean.Fragen.Kleingarten
+import AustrianLawLean.Fragen.KleingartenFristen
 import AustrianLawLean.Fragen.Kleingartengesetz
+import AustrianLawLean.Fragen.KleingartenRueckforderung
 import AustrianLawLean.Fragen.Koerperverletzung
 import AustrianLawLean.Fragen.Kohleabgabe
 import AustrianLawLean.Fragen.KommunalsteuerAllaussagen
@@ -1504,6 +1517,7 @@ import AustrianLawLean.Fragen.PensionsleistungenAllaussagen
 import AustrianLawLean.Fragen.Personenstand
 import AustrianLawLean.Fragen.Pflege
 import AustrianLawLean.Fragen.Pflegegeld
+import AustrianLawLean.Fragen.PflegegeldUeberleitung1993
 import AustrianLawLean.Fragen.PflegekarenzVersicherung
 import AustrianLawLean.Fragen.Pflichten
 import AustrianLawLean.Fragen.Pickerl
@@ -1528,6 +1542,7 @@ import AustrianLawLean.Fragen.Schulversuche
 import AustrianLawLean.Fragen.Sonderabgaben
 import AustrianLawLean.Fragen.Sozialbeitraege
 import AustrianLawLean.Fragen.Sozialhilfe
+import AustrianLawLean.Fragen.SozialhilfeKaernten
 import AustrianLawLean.Fragen.SozialhilfeLaender
 import AustrianLawLean.Fragen.SozialhilfeLaender3
 import AustrianLawLean.Fragen.Sozialversicherung
@@ -1754,6 +1769,7 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.DatumJahre
 import AustrianLawLean.Grundlagen.DatumJahreObergrenze
 import AustrianLawLean.Grundlagen.DatumJahreUntergrenze
+import AustrianLawLean.Grundlagen.DatumZurueck
 import AustrianLawLean.Grundlagen.Diagramm
 import AustrianLawLean.Grundlagen.DiagrammLinks
 import AustrianLawLean.Grundlagen.Fristende
@@ -1834,6 +1850,7 @@ import AustrianLawLean.HeimarbG.Pflichten
 import AustrianLawLean.HeimarbG.Urlaub
 import AustrianLawLean.HeimAufG.Freiheitsbeschraenkung
 import AustrianLawLean.HeimAufG.Gericht
+import AustrianLawLean.Heimrecht.Rueckfrist
 import AustrianLawLean.HeizKG.Abrechnung
 import AustrianLawLean.HeizKG.Aufteilung
 import AustrianLawLean.HeizKG.Ausstattung
@@ -1936,8 +1953,10 @@ import AustrianLawLean.KJSG.Querschnitt
 import AustrianLawLean.KKBBG.Besuchspflicht
 import AustrianLawLean.KKBBG.Gruppen
 import AustrianLawLean.KlGG.Begriff
+import AustrianLawLean.KlGG.FristenAllaussagen
 import AustrianLawLean.KlGG.Kuendigung
 import AustrianLawLean.KlGG.Pachtzins
+import AustrianLawLean.KlGG.PachtzinsAllaussagen
 import AustrianLawLean.KMG.Prospektpflicht
 import AustrianLawLean.KMG.Prospektverfahren
 import AustrianLawLean.KohleAbgG.Abgabe
@@ -1988,10 +2007,14 @@ import AustrianLawLean.KtnBuG.Ausschank
 import AustrianLawLean.KtnCPG.Bewilligung
 import AustrianLawLean.KtnFischG.Fischkarte
 import AustrianLawLean.KtnFwG.Dienstpflicht
+import AustrianLawLean.KtnHG.Aenderungen
+import AustrianLawLean.KtnHG.Anwendungsbereich
+import AustrianLawLean.KtnHG.Bewilligung
 import AustrianLawLean.KtnPFG.Foerderung
 import AustrianLawLean.KtnProstG.Querschnitt
 import AustrianLawLean.KtnSHG.Anspruch
 import AustrianLawLean.KtnSHG.Lebensunterhalt
+import AustrianLawLean.KtnSHG.LebensunterhaltAllaussagen
 import AustrianLawLean.KtnStrG.Bauabstand
 import AustrianLawLean.KtnVAG.Anzeige
 import AustrianLawLean.KtnWBFG.Foerderungswerber
@@ -2715,6 +2738,8 @@ import AustrianLawLean.TilgG.Tilgungsfrist
 import AustrianLawLean.TirFischG.Fischkarte
 import AustrianLawLean.TirGO.Gemeinderat
 import AustrianLawLean.TirGVBG.Dienstverhaeltnis
+import AustrianLawLean.TirHPG.Anwendungsbereich
+import AustrianLawLean.TirHPG.Anzeige
 import AustrianLawLean.TirJagdG.Jagdkarte
 import AustrianLawLean.TirStrG.Bauabstand
 import AustrianLawLean.TirWFG.Foerderungswerber
@@ -3142,6 +3167,7 @@ import AustrianLawLean.WG.Wehrpflicht
 import AustrianLawLean.WGG.AbrechnungWohnungseigentum
 import AustrianLawLean.WGG.AnerkennungAufbau
 import AustrianLawLean.WGG.AnerkennungVerfahren
+import AustrianLawLean.WGG.AnwendungSchlussbestimmung
 import AustrianLawLean.WGG.AufloesungAufsichtsrat
 import AustrianLawLean.WGG.AufsichtRegierungskommissaer
 import AustrianLawLean.WGG.Bautaetigkeit
@@ -3159,12 +3185,14 @@ import AustrianLawLean.WGG.Finanzierungsbeitrag
 import AustrianLawLean.WGG.Geschaeftskreis
 import AustrianLawLean.WGG.Gewinnverteilung
 import AustrianLawLean.WGG.GrundsaetzeFixpreisband
+import AustrianLawLean.WGG.Inkrafttreten
 import AustrianLawLean.WGG.Jahresabrechnung
 import AustrianLawLean.WGG.Mietrecht
 import AustrianLawLean.WGG.MietzinsNachEigentumsuebertragung
 import AustrianLawLean.WGG.Nutzflaechenschluessel
 import AustrianLawLean.WGG.PflichtenPruefung
 import AustrianLawLean.WGG.Sanierungserwerb
+import AustrianLawLean.WGG.UebergangNovellen
 import AustrianLawLean.WGG.Umfinanzierung
 import AustrianLawLean.WGG.Vereinbarungsschranken
 import AustrianLawLean.WGG.VorkaufsrechtDifferenzbetrag
@@ -3209,6 +3237,8 @@ import AustrianLawLean.WrTHG.Leinenpflicht
 import AustrianLawLean.WrTHG.Strafen
 import AustrianLawLean.WrWettG.Bewilligung
 import AustrianLawLean.WrWettG.Spielerschutz
+import AustrianLawLean.WrWWPG.Anwendungsbereich
+import AustrianLawLean.WrWWPG.Anzeige
 import AustrianLawLean.WTBG.Berufsberechtigung
 import AustrianLawLean.WTBG.Disziplinar
 import AustrianLawLean.WWBG.Wohnbeihilfe

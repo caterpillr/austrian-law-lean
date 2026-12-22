@@ -1,0 +1,80 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000277",
+  "indizes": [
+    "60 Gesundheits- und Sozialrecht (S)",
+    "60/40 Krankenbehandlung"
+  ],
+  "normen": [
+    {
+      "kurz": "WWPG",
+      "land": "Wien",
+      "gesetzesnummer": "20000277",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40005154",
+      "hash": "sha256:5170342f4894e61ea5855699d02b2fc536ce47cf467c0f912111d74728b5e974",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WrWWPG/Anwendungsbereich.lean"
+      ]
+    },
+    {
+      "kurz": "WWPG",
+      "land": "Wien",
+      "gesetzesnummer": "20000277",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LWI40013964",
+      "hash": "sha256:b32ccb20d6c4649010c456bad4910c7aaa6bf6936f1639d02b458aabf6b95594",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WrWWPG/Anwendungsbereich.lean"
+      ]
+    },
+    {
+      "kurz": "WWPG",
+      "land": "Wien",
+      "gesetzesnummer": "20000277",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LWI40005175",
+      "hash": "sha256:fbfa04c97640efdceaee6c7dd8c4b385cc470783a6bef48992abd69d23ca9ff3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WrWWPG/Anzeige.lean"
+      ]
+    },
+    {
+      "kurz": "WWPG",
+      "land": "Wien",
+      "gesetzesnummer": "20000277",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LWI40005176",
+      "hash": "sha256:dfb616666c5ee707e252125d1fa3bfc10270d6a1a973729a17b749c18c4139d4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WrWWPG/Anzeige.lean"
+      ]
+    },
+    {
+      "kurz": "WWPG",
+      "land": "Wien",
+      "gesetzesnummer": "20000277",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LWI40005184",
+      "hash": "sha256:a1e3629a6cadafd358cc5231eb1cb74b80414ea464a730b1641ffda5d659155d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WrWWPG/Anzeige.lean"
+      ]
+    }
+  ]
+}
