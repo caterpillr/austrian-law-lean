@@ -32,8 +32,8 @@ Keine eigene. Die Sätze dieses Moduls sind Aussagen über das Modell (Rechnung 
 
 * **Die Quartalsgrenze ist genau eine Zahl** (`voranmeldungszeitraum_quartal_gdw`; ausgewiesen: Entfaltung der Definition): Für jeden Vorjahresumsatz bis einschließlich 100 000 Euro gilt das Quartal, für jeden darüber der Monat;
   Annahme: weder Monat gewählt noch abweichender Veranlagungszeitraum. Wer den Monat wählt (`wahl_fuehrt_zum_monat`) oder dessen Veranlagungszeitraum abweicht (`abweichung_fuehrt_zum_monat`), hat bei jedem Umsatz den Monat.
-* **Im Modell ändert kein Wochenende den Fälligkeitstag** (`faelligkeitstag_gueltig`: immer ein 15.); die Fälligkeit liegt für jeden Monat 1 bis 12 zwei Monate nach dem Ende des Zeitraums
-  (`faelligkeitstag_zwei_monate_spaeter`). Ob ein Samstag, Sonntag oder Feiertag die Zahlungsfrist verschiebt, regelt das Modul `Veranlagung` nicht; der Satz sagt darüber nichts.
+* **Im Modell ändert kein Wochenende den rechnerischen Fälligkeitstag** (`faelligkeitstag_gueltig`: immer ein 15.); die Fälligkeit liegt für jeden Monat 1 bis 12 zwei Monate nach dem Ende des Zeitraums
+  (`faelligkeitstag_zwei_monate_spaeter`). Hier ohne Verschiebung gerechnet; nach § 210 Abs 3 BAO verschiebt sich eine Fälligkeit an einem Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember auf den nächsten anderen Tag.
 * **Die Befreiung nach Abs 6 hängt an der Summe aus Grenze und Hilfsgeschäften** (`befreit_gdw`; ausgewiesen: Entfaltung der Definition): Die Hilfsgeschäfte erhöhen den zulässigen Gesamtumsatz um genau ihren Betrag, nicht mehr.
   Annahme: Hilfsgeschäfte sind im Gesamtumsatz enthalten (so rechnet `kleinunternehmerBefreit`).
 * **Rückwirkung auf den Einreichungstag oder den Tag nach Ablauf** (`gutschriftTag_kleinste_obere_schranke`): Im Modell wirkt die Gutschrift auf den späteren der beiden Tage, Einreichungstag und Tag nach Ablauf
@@ -42,13 +42,13 @@ Keine eigene. Die Sätze dieses Moduls sind Aussagen über das Modell (Rechnung 
 ## Nicht modelliert
 
 * Alles, was in `UStG/Veranlagung.lean` unter ‚Nicht modelliert‘ steht.
-* Eine Verschiebung des Fälligkeitstags auf einen Werktag und die Rechnung mit Fristenbausteinen (`Grundlagen/Fristende.lean`); die Sätze zur Fälligkeit gelten für das Datum des Moduls `Veranlagung`.
+* Die Verschiebung des Fälligkeitstags nach § 210 Abs 3 BAO und die Rechnung mit Fristenbausteinen (`Grundlagen/Fristende.lean`); die Sätze zur Fälligkeit gelten für das Datum des Moduls `Veranlagung`.
 * Der Zeitraum eines Quartals über mehrere Monate: `faelligkeitstag` bekommt den letzten Monat des Zeitraums als Eingabe (Auslegung des Moduls `Veranlagung`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 20, 21 UStG 1994 (Allaussagen zu Quartal, Fälligkeit, Gutschrift, Befreiung, Erstattung) | `quartal_antiton_umsatz`, `faelligkeitstag_zwei_monate_spaeter`, `befreit_gdw`
+-- Modultabelle: §§ 20, 21 UStG 1994 (Allaussagen zu Quartal, Fälligkeit, Gutschrift, Befreiung, Erstattung) | `quartal_antiton_umsatz`, `faelligkeitstag_zwei_monate_spaeter`, `befreit_antiton_umsatz`
 
 namespace AustrianLawLean.UStG.VeranlagungAllaussagen
 

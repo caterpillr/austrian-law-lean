@@ -252,10 +252,11 @@ def stichtagAuszahlung (a : Auszahlung) (zahlung : Datum) (betrifftAbgelaufenesJ
 
 /-- @key p69/abs6/z2/satz2
     Bei der quotalen Auszahlung durch den Insolvenzverwalter unterbleibt der Lohnzettel, wenn die Bezüge
-    100 Euro nicht übersteigen (genau 100 Euro unterbleibt). Bei einer anderen Auszahlung oder höheren Bezügen
-    sagt diese Bestimmung nichts (`offen`). -/
+    100 Euro nicht übersteigen (genau 100 Euro unterbleibt); bei höheren Bezügen unterbleibt er nicht (Satz 1
+    ordnet ihn an, Satz 2 nimmt nur Bezüge bis 100 Euro aus). Bei einer anderen Auszahlung sagt diese
+    Bestimmung nichts (`offen`). -/
 def lohnzettelUnterbleibt (quotalDurchInsolvenzverwalter : Bool) (bezuegeCent : Nat) : Wertung :=
-  if quotalDurchInsolvenzverwalter && bezuegeCent ≤ 10000 then .ja else .offen
+  if !quotalDurchInsolvenzverwalter then .offen else if bezuegeCent ≤ 10000 then .ja else .nein
 
 /-- @key p69/abs8/satz2
     Die Bauarbeiter-Urlaubs- und Abfertigungskasse hat die Lohnsteuer nur einzubehalten und abzuführen, wenn
@@ -452,7 +453,7 @@ theorem stichtage_beispiele :
 /-- Beträge unter den 100-Euro-Grenzen: genau 100 Euro: kein Lohnzettel (Insolvenzverwalter) und keine
     Einbehaltung; ein Cent mehr: Lohnzettel nicht mehr entbehrlich, Einbehaltung nötig. -/
 theorem hundert_euro_grenzen :
-    lohnzettelUnterbleibt true 10000 = .ja ∧ lohnzettelUnterbleibt true 10001 = .offen ∧
+    lohnzettelUnterbleibt true 10000 = .ja ∧ lohnzettelUnterbleibt true 10001 = .nein ∧
     lohnzettelUnterbleibt false 10000 = .offen ∧
     einbehaltenErforderlich 10000 = false ∧ einbehaltenErforderlich 10001 = true := by decide
 

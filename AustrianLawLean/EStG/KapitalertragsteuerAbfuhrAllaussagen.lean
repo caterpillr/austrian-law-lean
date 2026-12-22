@@ -7,8 +7,8 @@ Dieses Modul beweist Aussagen über `EStG.KapitalertragsteuerAbfuhr` für **alle
 Werte mit `decide` prüft. Es ändert keine Definition. Wortlaut, Dokumentnummer (§ 96: `NOR40254918`) und Fassungsdatum (geltende Fassung 15. Dezember 2026) stehen im Kopf von
 `EStG.KapitalertragsteuerAbfuhr`; neue wörtliche Zitate enthält dieses Modul nicht.
 
-Alle Sätze gelten für das **Modell**: Die Termine sind die rechnerischen Kalendertage des Textes (ohne Verschiebung über Samstag, Sonntag oder Feiertag; § 96 sagt dazu nichts, siehe
-‚Wortlautfragen‘ im Ausgangsmodul), und die Rundung der Jahressteuer und der Vorauszahlung nach unten ist eine Annahme des Ausgangsmoduls.
+Alle Sätze gelten für das **Modell**: Die Termine sind die rechnerischen Kalendertage des Textes, hier ohne Verschiebung gerechnet (nach § 210 Abs 3 BAO verschiebt sich eine Fälligkeit an einem
+freien Tag auf den nächsten anderen Tag), und die Rundung der Jahressteuer und der Vorauszahlung nach unten ist eine Annahme des Ausgangsmoduls.
 
 ## Rechtsprechung
 
@@ -17,7 +17,7 @@ Rechtsprechungssätze.
 
 ## Befunde
 
-* **Abfuhr nach lit d und Z 2: Der Termin hängt nur vom Monat der Einbehaltung ab, ist immer ein 15. und liegt 43 bis 76 Tage nach der Einbehaltung
+* **Abfuhr nach lit d und Z 2: Der Termin hängt nur vom Monat der Einbehaltung ab, ist immer ein 15.; der rechnerische Termin vor Verschiebung liegt 43 bis 76 Tage nach der Einbehaltung
   (`termin_litd_fuenfzehnter`, `termin_litd_tage`, `termin_litd_tage_scharf`):** Für jeden gültigen Tag ab 2000 ist der Termin der 15. des übernächsten Monats; die Schranken 43 (Einbehaltung am
   31. Jänner 2027) und 76 Tage (am 1. Dezember 2026) werden erreicht. Die Abfuhr ist also nie früher als sechs Wochen und einen Tag nach der Einbehaltung fällig.
 * **lit d ist für jeden Monat genau einen Monat später als § 101 Abs 1 (`termin_litd_ein_monat_nach_101`):** Der Satz `lit_d_einen_monat_nach_101` des Ausgangsmoduls zeigt das an zwei Monaten;
@@ -36,7 +36,7 @@ Rechtsprechungssätze.
 * **Bescheinigung (`bescheinigungspflicht_entfaellt_gdw`):** Die Pflicht entfällt genau dann, wenn beide Voraussetzungen vorliegen (alle vier Fälle der beiden Eingaben, ausgewiesen:
   das Ausgangsmodul prüft sie als `decide`-Beispiel).
 
-**Annahmen:** Beträge in ganzen Cent; Tage ab 2000 (die Tageszählung `Datum.toTag` ist ab 2000 definiert); die Termine ohne Verschiebung auf einen Werktag.
+**Annahmen:** Beträge in ganzen Cent; Tage ab 2000 (die Tageszählung `Datum.toTag` ist ab 2000 definiert); die Termine hier ohne Verschiebung gerechnet (§ 210 Abs 3 BAO).
 
 ## Mutationstest
 

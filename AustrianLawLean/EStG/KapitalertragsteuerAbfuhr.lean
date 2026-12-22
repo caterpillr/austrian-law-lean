@@ -70,7 +70,7 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
   Bestand mal durchschnittlicher Zinssatz plus um 15 % erhöhter Zinsaufwand; Steuer = 25 % davon (besonderer Steuersatz nach § 27a Abs 1 Z 1, im Modul `EStG.Kapitalertraege` zitiert).
   Das ist eine Lesart (`jahressteuerSchaetzung`), nicht der Wortlaut.
 * Abs 1 Z 3: Der „15. Februar des Folgejahres“ bezieht sich auf das Jahr der Einbehaltung; der Text sagt nur „des Folgejahres“.
-* Ob ein Samstag, Sonntag oder Feiertag als Termin den Ablauf verschiebt, sagt § 96 nicht; die Termine sind hier die Kalendertage des Textes.
+* Die Termine sind die Kalendertage des Textes, hier ohne Verschiebung gerechnet; nach § 210 Abs 3 BAO gilt bei Fälligkeit an einem Samstag, Sonntag, gesetzlichen Feiertag, Karfreitag oder 24. Dezember der nächste andere Tag.
 
 ## Befunde
 

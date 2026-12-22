@@ -107,7 +107,7 @@ Keine belegte Spannung. Offene Wortlautfragen:
 ## Befunde
 
 * **Der Voranmeldungszeitraum ist das Quartal, wenn die Umsätze des Vorjahres 100 000 Euro nicht überstiegen haben, sonst der Monat; die Wahl des Monats ist möglich (`voranmeldungszeitraum`, `quartal_grenze`).**
-* **Fälligkeit: der 15. des zweitfolgenden Kalendermonats (`faelligkeitstag`).** Verspätung nach § 108 BAO ist nicht modelliert.
+* **Fälligkeit: der 15. des zweitfolgenden Kalendermonats (`faelligkeitstag`).** Hier ohne Verschiebung gerechnet; nach § 210 Abs 3 BAO gilt bei Fälligkeit an einem Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember der nächste andere Tag (§ 21 Abs 1 Satz 5: Vorauszahlung und Überschuss sind Abgaben im Sinne der BAO).
 * **Kleinunternehmer bis 55 000 Euro ohne zu entrichtende Steuer sind von der Steuererklärung befreit (`befreit_grenze`);** Hilfsgeschäfte bleiben außer Ansatz.
 * **Wirtschaftsjahr als Veranlagungszeitraum ist ausgeschlossen bei Istbesteuerung, Quartalszeitraum und nicht monatsgenauem Wirtschaftsjahresende (`wirtschaftsjahrWahl`).**
 * **Erstattung an Gemeinschaftsunternehmer höchstens in der Höhe, in der sie im Sitzstaat abziehen könnten (`erstattungsHoechstbetrag`).**

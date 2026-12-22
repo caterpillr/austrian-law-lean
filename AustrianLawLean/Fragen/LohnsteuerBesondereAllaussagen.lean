@@ -34,10 +34,10 @@ theorem frage_krankengeld_einbehalt :
     (∀ b t : Nat, einbehaltKrankenCent b t = 0 ↔ b ≤ 3000 * t + 4) :=
   ⟨by decide, by decide, fun t => (einbehaltKranken_null_gdw (3000 * t) t).2 (by omega), einbehaltKranken_null_gdw⟩
 
-/-- **Frage:** Ich habe meine Lohnsteuerkarte meinem Arbeitgeber nicht vorgelegt, und für mich ist nach den §§ 69, 70 oder 92 EStG keine Lohnsteuerkarte auszuschreiben (Annahme der Frage). Wird mir
-nach § 75 Abs 1 EStG etwas hinzugerechnet, wenn offen ist, ob ich schuldhaft gehandelt habe?
-**Antwort:** Nein. Für Arbeitnehmer, für die nach den §§ 69, 70 und 92 keine Lohnsteuerkarten auszuschreiben sind, ist Abs 1 nach Abs 2 nicht anzuwenden, gleich ob das Verschulden feststeht oder offen ist
-und gleich welcher Lohnzahlungszeitraum vorliegt. Anders ist es bei einem Arbeitnehmer, für den eine Karte auszuschreiben wäre, und dessen Verschulden offen ist: Dann ist das Ergebnis offen. Ob § 75 und die Lohnsteuerkarte heute noch angewendet werden, führt das Ausgangsmodul als offen. -/
+/-- **Frage:** Ich habe 1992 meine Lohnsteuerkarte meinem Arbeitgeber nicht vorgelegt, und für mich war nach den §§ 69, 70 oder 92 EStG keine Lohnsteuerkarte auszuschreiben (Annahme der Frage). Durfte mir
+nach § 75 Abs 1 EStG etwas hinzugerechnet werden, wenn offen ist, ob ich schuldhaft gehandelt habe?
+**Antwort:** Nein, nach altem Recht (Bezugszeitraum bis 31. 12. 1993; was heute an dessen Stelle gilt, ist hier nicht belegt). Für Arbeitnehmer, für die nach den §§ 69, 70 und 92 keine Lohnsteuerkarten auszuschreiben sind, ist Abs 1 nach Abs 2 nicht anzuwenden, gleich ob das Verschulden feststeht oder offen ist
+und gleich welcher Lohnzahlungszeitraum vorliegt. Anders ist es bei einem Arbeitnehmer, für den eine Karte auszuschreiben wäre, und dessen Verschulden offen ist: Dann ist das Ergebnis offen. -/
 theorem frage_hinzurechnung_ausgenommen :
     (∀ (s : Wertung) (z : Zeitraum), hinzurechnung true s z = .nichtAnzuwenden) ∧
     hinzurechnung false .offen .monat = .offen :=

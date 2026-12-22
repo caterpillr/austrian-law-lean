@@ -3,8 +3,8 @@ import AustrianLawLean.EStG.KapitalertragsteuerAbfuhrAllaussagen
 /-!
 # Fragen: Abfuhr der Kapitalertragsteuer (§ 96 EStG 1988)
 
-Beispielfragen an `EStG.KapitalertragsteuerAbfuhr` und `EStG.KapitalertragsteuerAbfuhrAllaussagen`. Die Antworten gelten im Modell (Termine als Kalendertage des Textes, ohne Verschiebung
-auf einen Werktag; siehe Dateikopf der Module).
+Beispielfragen an `EStG.KapitalertragsteuerAbfuhr` und `EStG.KapitalertragsteuerAbfuhrAllaussagen`. Die Antworten gelten im Modell (Termine als Kalendertage des Textes, hier ohne Verschiebung
+gerechnet; nach § 210 Abs 3 BAO verschiebt sich eine Fälligkeit an einem Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember auf den nächsten anderen Tag).
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -23,9 +23,9 @@ theorem frage_termin_hangt_nicht_vom_tag :
   show some (Datum.plusMonate ⟨2027, 1, 15⟩ 2) = _
   decide
 
-/-- **Frage:** Bleiben der Bank nach dem Einbehalten auf Gewinne aus Wertpapierverkäufen (Z 2; ebenso lit d) immer mehr als sechs Wochen bis zum Zahlungstermin? **Antwort:** Ja, im Modell (nur Z 2 und lit d; bei lit a ist es eine Woche): mindestens 43 Tage (Einbehaltung am 31. Jänner 2027,
-    Termin 15. März 2027), höchstens 76 Tage (Einbehaltung am 1. Dezember 2026, Termin 15. Februar 2027); sechs Wochen sind 42 Tage (`termin_litd_tage`, `termin_litd_tage_scharf`). Ob der Termin bei
-    einem Samstag, Sonntag oder Feiertag später ist, sagt § 96 nicht; das Modell rechnet den Kalendertag. -/
+/-- **Frage:** Bleiben der Bank nach dem Einbehalten auf Gewinne aus Wertpapierverkäufen (Z 2; ebenso lit d) immer mehr als sechs Wochen bis zum Zahlungstermin? **Antwort:** Ja, im Modell (nur Z 2 und lit d; bei lit a ist es eine Woche): rechnerisch vor Verschiebung mindestens 43 Tage (Einbehaltung am 31. Jänner 2027,
+    Termin 15. März 2027), höchstens 76 Tage (Einbehaltung am 1. Dezember 2026, Termin 15. Februar 2027); sechs Wochen sind 42 Tage (`termin_litd_tage`, `termin_litd_tage_scharf`). Fällt der Termin
+    auf einen Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember, verschiebt er sich nach § 210 Abs 3 BAO nach hinten: Die Untergrenze bleibt, die Obergrenze gilt nur für den rechnerischen Termin. -/
 theorem frage_mehr_als_sechs_wochen (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
     ∃ t, abfuhrTermin .wertsteigerungDerivate d = some t ∧ toTag d + 42 < toTag t := by
   obtain ⟨t, ht, h1, _⟩ := termin_litd_tage d hd h2000

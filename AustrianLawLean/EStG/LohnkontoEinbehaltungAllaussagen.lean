@@ -7,7 +7,7 @@ Dieses Modul beweist Aussagen über `EStG.LohnkontoEinbehaltung` für **alle** E
 `decide` prüft. Es ändert keine Definition und fügt dem Gesetzestext nichts hinzu; Wortlaut, Dokumentnummern und Fassungsdatum (geltende Fassung vom
 15. Dezember 2026, § 76 `NOR40263371`, § 77 `NOR40274897`, § 78 `NOR40205208`) stehen im Kopf von `EStG.LohnkontoEinbehaltung`. Neue wörtliche Zitate enthält
 dieses Modul nicht. Alle Sätze gelten für das **Modell**, nicht unmittelbar für den Gesetzestext; was ein Satz über das Gesetz sagt, steht in seinem Docstring.
-Sätze, die nur eine Definition entfalten oder umstellen, sind als ‚ausgewiesen‘ gekennzeichnet (im Docstring) und tragen die Befunde nicht allein: `lohnkonto_frist_tagunabhaengig`, `neuberechnungImMonat_tagunabhaengig`, `kontrollsechstel_mono`, `aufrollung_gleich`, `abrechnungVollstaendig_gdw`, `abrechnungRechtzeitig_refl_mono`, `pflichtangaben_mem_gdw`, `lohnzahlungszeitraum_tag_gdw`, `lohnzahlungszeitraum_monat_gdw`, `lohnzahlungszeitraum_none_gdw`, `einbehaltung_ja_gdw`, `einbehaltung_dritter_ohne_wissen_offen`, `einbehaltungszeitpunkt_gdw`, `neuberechnungAbs4_wert`, `aufrollung_ueber`, `aufrollung_unter`, `vorjahresbezug_nicht_geregelt_gdw`, `aufrollung_abs10_ergibt_kontrollsechstel` (Umstellung von `aufrollung`, kein Satz über § 67), `einbehaltungszeitpunkt_wie_lohnkonto` (zwei gleiche Datumsausdrücke).
+Sätze, die nur eine Definition entfalten oder umstellen, sind als ‚ausgewiesen‘ gekennzeichnet (im Docstring) und tragen die Befunde nicht allein: `lohnkonto_frist_tagunabhaengig`, `neuberechnungImMonat_tagunabhaengig`, `kontrollsechstel_mono`, `aufrollung_gleich`, `abrechnungVollstaendig_gdw`, `abrechnungRechtzeitig_refl_mono`, `pflichtangaben_mem_gdw`, `lohnzahlungszeitraum_tag_gdw`, `lohnzahlungszeitraum_monat_gdw`, `lohnzahlungszeitraum_none_gdw`, `einbehaltung_ja_gdw`, `einbehaltung_dritter_ohne_wissen_offen`, `einbehaltungszeitpunkt_gdw`, `neuberechnungAbs4_wert`, `aufrollung_ueber`, `aufrollung_unter`, `vorjahresbezug_nicht_geregelt_gdw`, `aufrollung_abs10_ergibt_kontrollsechstel` (Umstellung von `aufrollung`, kein Satz über § 67), `einbehaltungszeitpunkt_wie_lohnkonto` (zwei gleiche Datumsausdrücke), `neuberechnungAbs4_some_gdw`, `lohnsteuer_gedeckt` (folgt daraus, dass der Rückbehalt als Rest des Fehlbetrags definiert ist; ob er tatsächlich möglich ist, sagt der Satz nicht), `lohnsteuer_genau_gedeckt_gdw`.
 
 ## Rechtsprechung
 
@@ -44,15 +44,15 @@ Eigenschaften des Modells, keine Rechtsprechungssätze.
   ein feststehendes Ergebnis bleibt; nur `offen` kann sich zu `ja` verfeinern (Verfeinerung).
 * **Zeitpunkt der Einbehaltung (`einbehaltungszeitpunkt_gdw`, `einbehaltungszeitpunkt_finanzamt`, `einbehaltungszeitpunkt_mono`, `einbehaltungszeitpunkt_wie_lohnkonto`, `einbehaltungszeitpunkt_15`):** Erst bei der Lohnabrechnung darf
   genau dann einbehalten werden, wenn regelmäßig Abschläge gezahlt werden, das Finanzamt nichts anordnet und die Abrechnung nicht nach dem 15. des Folgemonats liegt; eine frühere Abrechnung schadet nie;
-  die Frist ist dieselbe wie beim Lohnkonto (§ 76 Abs 1 Satz 1, jeweils der 15. des Folgemonats). Grenze des Modells: die 15. wird nicht verschoben, wenn sie auf einen Sonn- oder Feiertag fällt
+  die Frist ist dieselbe wie beim Lohnkonto (§ 76 Abs 1 Satz 1, jeweils der 15. des Folgemonats). Die 15. ist hier ohne Verschiebung gerechnet; nach § 108 Abs 3 BAO rückt ein Fristende an einem Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember auf den nächsten anderen Tag
   (`einbehaltungszeitpunkt_15_sonntag`, Beispiel, kein Satz über das Gesetz).
 * **Mittelmangel und Fehlbetrag (`bemessungsbetrag_hoechstens`, `bemessungsbetrag_steuer_nie_hoeher`, `fehlbetrag_eigenschaften`, `lohnsteuer_gedeckt`, `lohnsteuer_genau_gedeckt_gdw`, `zurueckzubehalten_hoechstens`):**
-  Die Bemessung nach dem tatsächlich ausgezahlten Betrag ist nie höher als die nach dem vereinbarten, und damit (für jede nicht fallende Steuerfunktion) nie die Steuer. Barlohn, Zahlung des Arbeitnehmers und Rückbehalt
-  decken die Lohnsteuer immer; sie treffen sie genau dann, wenn der Barlohn nicht darüber liegt und der Arbeitnehmer nicht mehr zahlt als den Fehlbetrag.
+  Die Bemessung nach dem tatsächlich ausgezahlten Betrag ist nie höher als die nach dem vereinbarten, und damit (für jede nicht fallende Steuerfunktion) nie die Steuer. Barlohn, Zahlung des Arbeitnehmers und der als Rest definierte Rückbehalt
+  decken rechnerisch die Lohnsteuer (ausgewiesen, folgt aus der Definition); sie treffen sie genau dann, wenn der Barlohn nicht darüber liegt und der Arbeitnehmer nicht mehr zahlt als den Fehlbetrag.
 * **Abrechnung (`abrechnungVollstaendig_gdw`, `abrechnung_mono`, `abrechnung_zusatz_schadet_nie`, `abrechnung_fehlt_eine`, `abrechnungRechtzeitig_refl_mono`):** Vollständig ist sie genau dann, wenn jede der sieben Pflichtangaben enthalten ist;
   weitere Angaben schaden nie, das Fehlen jeder einzelnen macht sie unvollständig.
 
-**Annahmen und Lesarten:** Wie im Ausgangsmodul (dessen ‚Spannungen‘ sie ausführen): Beträge in Cent; die 15. wird nicht auf einen Werktag verschoben (nicht von diesem Modul eingeführt); die Ausnahmen der Z 1 gelten nicht für Z 2;
+**Annahmen und Lesarten:** Wie im Ausgangsmodul (dessen ‚Spannungen‘ sie ausführen): Beträge in Cent; die 15. ist hier ohne Verschiebung gerechnet (§ 108 Abs 3 BAO, § 210 Abs 3 BAO); die Ausnahmen der Z 1 gelten nicht für Z 2;
 der Nebensatz ‚wenn der Arbeitgeber weiß oder wissen muss‘ (§ 78 Abs 1 Satz 2) wird nur auf Vergütungen Dritter bezogen (der Satzbau erlaubt auch den Bezug auf die ganze Aufzählung); die Angabe ‚Pauschbetrag und Kostenbeiträge‘ (§ 76 Abs 1 Strich 9) ist nur
 bei angefallenem Pauschbetrag nötig (der Text nennt keine Bedingung); für ein Jahressechstel über 25 000 Euro nennt Abs 4 keinen Betrag (`none`); `regelmaessigAbschlag` fasst ‚regelmäßig nur in ungefährer Höhe in Teilbeträgen‘ und ‚erst für den Kalendermonat eine genaue Lohnabrechnung‘ zusammen;
 § 77 Abs 5 Satz 2 wird nur auf Auszahlungen bis zum 15. Februar bezogen (Anschluss an Satz 1; der Wortlaut sagt das nicht ausdrücklich). Sätze zu Daten gelten für gültige Monate (1 bis 12), soweit sie es nennen.
@@ -65,7 +65,7 @@ bei angefallenem Pauschbetrag nötig (der Text nennt keine Bedingung); für ein 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 76, 77, 78 EStG 1988 (Allaussagen zu Lohnkonto, Aufrollen, Kontrollsechstel, Einbehaltung und Abrechnung) | `neuSteuer_hoechstens_6`, `neuSteuer_grenze30_anheben`, `neuberechnungAbs4_some_gdw`, `lohnsteuer_genau_gedeckt_gdw`
+-- Modultabelle: §§ 76, 77, 78 EStG 1988 (Allaussagen zu Lohnkonto, Aufrollen, Kontrollsechstel, Einbehaltung und Abrechnung) | `neuSteuer_hoechstens_6`, `neuSteuer_grenze30_anheben`, `neuSteuerCent_mono`, `aufrollung_jede_ausnahme_gleich`
 
 namespace AustrianLawLean.EStG.LohnkontoEinbehaltung
 
@@ -349,10 +349,10 @@ theorem aufrollung_ueber (k f n : Nat) (a : Ausnahmen) (h : k < f) :
     aufrollung k f n a = if ausnahmeVorliegt a = true then .keinePflichtNachAbs4a else .nachAbs10 (f - k) := by
   simp [aufrollung, h]
 
-/-- **Satz (weniger versteuert, Z 2; ausgewiesen):** Das Modell gibt die ganze Differenz nach Abs 1 aus, wenn überhaupt Bezüge nach Abs 10 besteuert worden sind, sonst nichts. **Grenze:** Es begrenzt
-    die Differenz nicht auf die nach Abs 10 besteuerten Bezüge; ob Z 2 (‚entsprechende sonstige Bezüge‘) das verlangt, ist offen. -/
+/-- **Satz (weniger versteuert, Z 2; ausgewiesen):** Nach Abs 1 wird die Differenz aufgerollt, höchstens aber die Summe der nach Abs 10 besteuerten Bezüge (Lesart von ‚entsprechende sonstige Bezüge‘); ohne solche Bezüge
+    nichts. -/
 theorem aufrollung_unter (k f n : Nat) (a : Ausnahmen) (h : f < k) :
-    aufrollung k f n a = if 0 < n then .nachAbs1 (k - f) else .keinePflichtNachAbs4a := by
+    aufrollung k f n a = if 0 < n then .nachAbs1 (min (k - f) n) else .keinePflichtNachAbs4a := by
   have h' : ¬ k < f := by omega
   simp [aufrollung, h', h]
 
@@ -499,8 +499,8 @@ theorem einbehaltungszeitpunkt_15 (j m : Nat) (a : Datum) (ha1 : 1 ≤ a.monat) 
   simp only [true_and]
   omega
 
-/-- **Beispiel (Grenze des Modells, kein Satz über das Gesetz):** Der 15. November 2026 ist ein Sonntag. Die Abrechnung am Montag, dem 16. November 2026, für Oktober gilt im Modell als zu spät
-    (`beiJederZahlung`); ob die 15. auf einen Werktag verschoben wird, sagt § 78 Abs 2 Satz 2 nicht (Lesart des Ausgangsmoduls, Verschiebung nicht modelliert). -/
+/-- **Beispiel (Grenze des Modells, kein Satz über das Gesetz):** Der 15. November 2026 ist ein Sonntag. Die Abrechnung am Montag, dem 16. November 2026, für Oktober gilt im Modell als zu spät,
+    weil hier ohne Verschiebung gerechnet ist; nach § 108 Abs 3 BAO ist der 16. noch rechtzeitig. -/
 theorem einbehaltungszeitpunkt_15_sonntag :
     Datum.wochentag ⟨2026, 11, 15⟩ = 6 ∧ Datum.wochentag ⟨2026, 11, 16⟩ = 0 ∧
     einbehaltungszeitpunkt 2026 10 true ⟨2026, 11, 16⟩ false = .beiJederZahlung := by
@@ -537,7 +537,8 @@ theorem zurueckzubehalten_hoechstens (f g : Nat) :
   unfold zurueckzubehaltenCent
   omega
 
-/-- **Satz (die Lohnsteuer ist immer gedeckt):** Barlohn, Zahlung des Arbeitnehmers und Rückbehalt reichen immer für die Lohnsteuer. -/
+/-- **Satz (ausgewiesen, folgt aus der Definition):** Barlohn, Zahlung des Arbeitnehmers und der als Rest des Fehlbetrags definierte Rückbehalt ergeben mindestens die Lohnsteuer. Ob der Arbeitslohn für den
+    Rückbehalt reicht und ob der Arbeitgeber zurückbehält, sagt der Satz nicht (§ 78 Abs 4 Satz 2 ist eine Pflicht, keine Gewähr). -/
 theorem lohnsteuer_gedeckt (l b g : Nat) :
     l ≤ b + g + zurueckzubehaltenCent (fehlbetragCent l b) g := by
   unfold zurueckzubehaltenCent fehlbetragCent

@@ -80,26 +80,27 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 72 (0 Tre
 
 **Wortlautfragen ohne Rechtsprechung** (nicht als Spannung geführt):
 * § 72 Abs 3 zählt vier Ziffern ohne „oder“ auf; das Modell liest sie als Alternativen (`amtswegig`). Z 1 und Z 2 verlangen die Summe über 120 000 S, Z 3 und Z 4 verlangen, dass weder ein Jahresausgleich beantragt noch eine Veranlagung durchzuführen ist; dass die Bedingung „weder … noch“ nur an Z 3 und Z 4 hängt, folgt aus dem Satzbau (bei Z 1 und 2 steht sie nicht).
-* § 72 Abs 2: Es sagt „Liegen die Voraussetzungen … von Amts wegen (Abs. 3) nicht vor“; das Modell prüft deshalb zuerst Abs 3 (`zustaendigkeit`). Wer bei veranlagten Einkünften den Jahresausgleich des Arbeitgebers (Abs 1) durchführt, sagt Abs 4 nicht (er nennt nur Abs 2 und 3); das Modell lässt den Arbeitgeber vor Abs 4 gelten.
+* § 72 Abs 2: Es sagt „Liegen die Voraussetzungen … von Amts wegen (Abs. 3) nicht vor“; das Modell prüft deshalb zuerst Abs 3 (`zustaendigkeit`); dieser Vorbehalt regelt nur Abs 2 gegen Abs 3. Abs 1 und Abs 3 sowie Abs 1 und Abs 2 haben keinen Vorbehalt füreinander: Treffen sie zusammen, weist das Modell beide aus, der Vorrang ist offen. Wer bei veranlagten Einkünften den Jahresausgleich des Arbeitgebers (Abs 1) durchführt, sagt Abs 4 nicht (er nennt nur Abs 2 und 3); das Modell lässt den Arbeitgeber vor Abs 4 gelten.
 * § 72 Abs 1 Satz 3: „bestimmte Lohnzahlungszeiträume … keinen Arbeitslohn“ ersetzt im Modell die Bedingung „ständig nur von diesem Arbeitgeber“.
 * § 73 Abs 2 Satz 2: „in zwölf gleichen Teilen“ lässt die Rundung offen; das Modell rundet ab (`monatsteil_zwoelf`).
 * § 73 Abs 3 Satz 4: „der 120 000 S übersteigende Betrag“ ist die Summe der Einkünfte nach § 72 Abs 3 Z 1 und 2 abzüglich 120 000 S; die Summe ist Eingabe.
 * § 74 Abs 5 Satz 3: „nur“ nennt eine notwendige Bedingung; das Modell gibt `offen`, wenn sie erfüllt ist, nie `ja`.
 * § 72 Abs 2 Z 1: Die zweite Alternative („vom Arbeitgeber vor Durchführung eines Jahresausgleichs ein Lohnzettel (§ 84) ausgestellt wurde“) nennt keinen Zeitpunkt im Jahr; das Modell führt dafür ein eigenes Feld (`lohnzettelVorDurchfuehrungAusgestellt`), das vom „nach Ablauf des Kalenderjahres“ des Abs 1 Satz 4 getrennt ist.
 * § 72 Abs 3 Schlussteil Satz 2: „Dies kann entfallen“ räumt ein Ermessen oder eine Befreiung ein; das Modell gibt bei Datenträgeraustausch `offen`.
-* § 74 Abs 1 Satz 1: „nach ihrer Ausschreibung oder vor der erstmaligen Auszahlung“ verbindet zwei Zeitpunkte mit „oder“; das Modell erkennt nur die Vorlage bis zur erstmaligen Auszahlung als gewiss rechtzeitig (`vorlageRechtzeitig`), alles andere bleibt offen.
+* § 74 Abs 1 Satz 1: „nach ihrer Ausschreibung oder vor der erstmaligen Auszahlung“ verbindet zwei Zeitpunkte mit „oder“; das Modell erkennt nur die Vorlage an einem Tag vor der erstmaligen Auszahlung als gewiss rechtzeitig (`vorlageRechtzeitig`), alles andere bleibt offen.
+* Die Fristen (31. Jänner, 31. März, 31. Dezember) sind hier ohne Verschiebung gerechnet; nach § 108 Abs 3 BAO rückt ein Fristende am Samstag, Sonntag, gesetzlichen Feiertag, Karfreitag oder 24. Dezember auf den nächsten anderen Tag.
 * Die Beträge sind Schilling-Beträge; ob und wie der Jahresausgleich heute angewendet wird, sagt der Text nicht.
 
 ## Befunde
 
-* **Zuständigkeit (`arbeitgeber_zustaendig_faelle`, `krankheit_karenz`, `amtswegig_summengrenze`, `amtswegig_z3_z4`, `antrag_und_veranlagung`, `antragsgrund_je_ziffer`, `nicht_geregelt_unerreichbar`, `lohnzettel_vor_durchfuehrung`):** Der Arbeitgeber führt durch, solange keine Störung vorliegt; sonst von Amts wegen (Summe über 120 000 S, Z 3 und 4 ohne Antrag und Veranlagung) oder auf Antrag; bei Veranlagung unterbleibt es.
+* **Zuständigkeit (`arbeitgeber_zustaendig_faelle`, `krankheit_karenz`, `amtswegig_summengrenze`, `amtswegig_z3_z4`, `antrag_und_veranlagung`, `antragsgrund_je_ziffer`, `nicht_geregelt_unerreichbar`, `lohnzettel_vor_durchfuehrung`):** Der Arbeitgeber führt durch, solange keine Störung vorliegt (ein Zusammentreffen mit Abs 3 oder einem Antrag nach Abs 2 wird ausgewiesen, `zusammentreffen_beispiele`); sonst von Amts wegen (Summe über 120 000 S, Z 3 und 4 ohne Antrag und Veranlagung) oder auf Antrag; bei Veranlagung unterbleibt es.
 * **Fristen und Grenzen (`antragsfrist_grenze`, `festsetzung_grenze`, `gilt_als_antrag_beispiele`, `fristende_woertlich`, `belege_frist`, `lohnzettel_abs3`):** Der Antrag gilt bis Ende des zweitfolgenden Jahres; 100 S Nachforderung bleiben noch ohne Festsetzung.
 * **Durchführung (`einbeziehen_beispiele`, `siebentel_beispiel`, `siebentel_rechenbeispiel`, `unterschiedsbetrag_beispiele`, `monatsteil_zwoelf`, `ausgleich_beispiele`):** Nur laufende Bezüge fließen ein; Kürzungen durch Finanzamt und Arbeitgeber; zwölf Monatsteile; Erstattung oder Vorschreibung, bei mehreren Bezügen begrenzt durch die Summe über 120 000 S.
-* **Lohnsteuerkarte (`vorlage_beispiele`, `austausch_beispiele`, `lohnsteuerkarte_zeitpunkte`):** Keine Vorlage in den Fällen §§ 69, 70, 92; Vorlage spätestens vor der erstmaligen Auszahlung gewiss rechtzeitig; Aufbewahrung, solange Arbeitslohn zufließt; Versteuerung nach dem Tod auf Grund der Karte; Antrag auf Austausch bis 31. März.
+* **Lohnsteuerkarte (`vorlage_beispiele`, `austausch_beispiele`, `lohnsteuerkarte_zeitpunkte`):** Keine Vorlage in den Fällen §§ 69, 70, 92; Vorlage an einem Tag vor der erstmaligen Auszahlung gewiss rechtzeitig, am selben Tag offen; Aufbewahrung, solange Arbeitslohn zufließt; Versteuerung nach dem Tod auf Grund der Karte; Antrag auf Austausch bis 31. März.
 
 **Annahmen:**
 
-Alle Beträge in ganzen Schilling, wie im Text; die Lohnsteuer des Lohnsteuertarifs (neu berechnet und einbehalten) ist Eingabe. Die Umstände (Ordnungszahl, Freibeträge, gleichzeitige Arbeitgeber, Antrag, Veranlagung) sind Tatsachen des Aufrufers. Die Zuständigkeit prüft die Reihenfolge Arbeitgeber, Veranlagung, Amts wegen, Antrag.
+Alle Beträge in ganzen Schilling, wie im Text; die Lohnsteuer des Lohnsteuertarifs (neu berechnet und einbehalten) ist Eingabe. Die Umstände (Ordnungszahl, Freibeträge, gleichzeitige Arbeitgeber, Antrag, Veranlagung) sind Tatsachen des Aufrufers. Ohne Zuständigkeit des Arbeitgebers prüft das Modell die Reihenfolge Veranlagung, Amts wegen, Antrag.
 
 ## Mutationstest
 
@@ -183,10 +184,11 @@ structure Fall where
     Arbeitslohn erhalten hat (oder wegen Krankheit oder Karenzurlaub zeitweise keinen und ohne Bezüge nach
     § 69 Abs 2 und 3), eine Lohnsteuerkarte ohne Ordnungszahl vorgelegt wurde und keine Freibeträge nach § 63
     berücksichtigt wurden; hat er nach Ablauf des Kalenderjahres schon einen Lohnzettel ausgestellt, ist es
-    unzulässig. -/
+    unzulässig. Satz 3 heilt nur Lücken beim Lohn: Wer sich darauf stützt, darf keine gleichzeitigen Bezüge
+    im Sinne des Abs 3 Z 1 haben. -/
 def arbeitgeberZustaendig (f : Fall) : Bool :=
   !f.lohnzettelNachAblaufAusgestellt && f.lohnsteuerkarteOhneOrdnungszahl && !f.freibetraegeNach63 &&
-    (f.nurDieserArbeitgeber || (f.krankheitOderKarenzOhneLohn && !f.bezuegeNach69Abs2Und3))
+    (f.nurDieserArbeitgeber || (f.krankheitOderKarenzOhneLohn && !f.bezuegeNach69Abs2Und3 && !f.gleichzeitigMehrere))
 
 /-- @key p72/abs1/satz2
     Beiträge für die freiwillige Mitgliedschaft bei Berufsverbänden (bei Einkünften, die den Anspruch auf den
@@ -235,6 +237,12 @@ inductive Zustaendigkeit where
   | arbeitgeber
   | finanzamtVonAmtsWegen
   | finanzamtAufAntrag
+  /-- Die Voraussetzungen des Abs 1 (Arbeitgeber) und des Abs 3 (von Amts wegen) liegen nebeneinander vor. Keiner
+      der beiden Absätze hat einen Vorbehalt für den anderen; ein Vorrang folgt nicht aus dem Text (offen). -/
+  | arbeitgeberUndVonAmtsWegen
+  /-- Die Voraussetzungen des Abs 1 liegen vor, und ein gestellter Antrag nach Abs 2 hat einen Grund. Abs 2 Satz 1
+      nimmt nur Abs 3 aus, nicht Abs 1; ein Vorrang folgt nicht aus dem Text (offen). -/
+  | arbeitgeberUndAufAntrag
   /-- Abs 4: Der Jahresausgleich nach Abs 2 oder 3 hat zu unterbleiben. -/
   | unterbleibt
   /-- Der Text regelt den Fall nicht. -/
@@ -242,12 +250,17 @@ inductive Zustaendigkeit where
   deriving DecidableEq, Repr
 
 /-- @key p72/abs4
-    Zuerst der Arbeitgeber (Abs 1); sonst unterbleibt der Jahresausgleich des Finanzamts, wenn die Einkünfte
-    veranlagt werden; sonst von Amts wegen (Abs 3), sonst auf Antrag (Abs 2); sonst nichts gesagt. Hat der
-    Arbeitgeber schon einen Lohnzettel ausgestellt, ist er nicht zuständig und es kommt der Antrag nach
-    Abs 2 Z 1 in Betracht. -/
+    Ist der Arbeitgeber zuständig (Abs 1) und werden die Einkünfte nicht veranlagt, wird ein Zusammentreffen mit
+    Abs 3 oder mit einem gestellten Antrag nach Abs 2 ausgewiesen; sonst gilt der Arbeitgeber. Ist er nicht
+    zuständig, unterbleibt der Jahresausgleich des Finanzamts bei Veranlagung; sonst von Amts wegen (Abs 3), sonst
+    auf Antrag (Abs 2); sonst nichts gesagt. Hat der Arbeitgeber nach Ablauf des Kalenderjahres schon einen
+    Lohnzettel ausgestellt, ist er nicht zuständig und es kommt der Antrag nach Abs 2 Z 1 in Betracht. Lesart:
+    Abs 4 nennt nur Abs 2 und 3, der Arbeitgeber bleibt daher auch bei Veranlagung zuständig. -/
 def zustaendigkeit (f : Fall) : Zustaendigkeit :=
-  if arbeitgeberZustaendig f then .arbeitgeber
+  if arbeitgeberZustaendig f then
+    if !f.veranlagt && amtswegig f then .arbeitgeberUndVonAmtsWegen
+    else if !f.veranlagt && f.antragGestellt && antragsgrund f then .arbeitgeberUndAufAntrag
+    else .arbeitgeber
   else if f.veranlagt then .unterbleibt
   else if amtswegig f then .finanzamtVonAmtsWegen
   else if antragsgrund f then .finanzamtAufAntrag
@@ -322,7 +335,9 @@ inductive Kuerzung where
 
 /-- Das Finanzamt kürzt um Werbungskosten, Sonderausgaben, außergewöhnliche Belastungen, den Landarbeiterfreibetrag
     und den Freibetrag nach § 105; der Arbeitgeber um die Pauschbeträge, die Beträge nach § 62 Abs 2 Z 1 bis 5 und
-    7 bis 9, Kirchenbeiträge und Berufsverbandsbeiträge.
+    7 bis 9, Kirchenbeiträge und Berufsverbandsbeiträge. Lesart von `unterschiedsbetrag`: Die Listen sagen, wer
+    welchen Posten berücksichtigt; das Ergebnis enthält alle. Nach dem Wortlaut könnte das Finanzamt auch nur um
+    Z 1 kürzen; dann fielen dort die Pauschbeträge weg.
     @key p73/abs2/z1/satz1, p73/abs2/z1/strich1, p73/abs2/z1/strich2, p73/abs2/z1/strich3, p73/abs2/z1/strich4, p73/abs2/z1/strich5, p73/abs2/z2/satz1, p73/abs2/z2/strich1, p73/abs2/z2/strich2, p73/abs2/z2/strich3, p73/abs2/z2/strich4 -/
 def wer (k : Kuerzung) : Stelle :=
   match k with
@@ -379,11 +394,11 @@ def lohnsteuerkarteVorzulegen (fall69 fall70 fall92 : Bool) : Wertung :=
 
 /-- @key p74/abs1/satz1
     Zeitpunkt der Vorlage: „nach ihrer Ausschreibung oder vor der erstmaligen Auszahlung von Arbeitslohn“. Wird
-    sie spätestens vor der erstmaligen Auszahlung vorgelegt, ist das gewiss rechtzeitig (`ja`); später
-    vorgelegt entscheidet die andere Alternative („nach ihrer Ausschreibung“), deren Auslegung offen ist
+    sie an einem Tag vor der erstmaligen Auszahlung vorgelegt, ist das gewiss rechtzeitig (`ja`); am selben Tag
+    (die Reihenfolge ist bei Tagesangaben unbekannt) oder später entscheidet die andere Alternative („nach ihrer Ausschreibung“), deren Auslegung offen ist
     (`offen`). -/
 def vorlageRechtzeitig (erstauszahlung vorgelegt : Datum) : Wertung :=
-  if Datum.le vorgelegt erstauszahlung then .ja else .offen
+  if Datum.lt vorgelegt erstauszahlung then .ja else .offen
 
 /-- @key p74/abs1/satz2
     Der Arbeitgeber hat die Lohnsteuerkarte und die Mitteilung aufzubewahren, solange dem Arbeitnehmer
@@ -541,7 +556,10 @@ theorem antragsgrund_je_ziffer :
 theorem nicht_geregelt_unerreichbar (f : Fall) : zustaendigkeit f ≠ .nichtGeregelt := by
   unfold zustaendigkeit
   by_cases h1 : arbeitgeberZustaendig f = true
-  · simp [h1]
+  · simp only [h1, ite_true]
+    split
+    · simp
+    · split <;> simp
   · by_cases h2 : f.veranlagt = true
     · simp [h1, h2]
     · by_cases h3 : amtswegig f = true
@@ -572,6 +590,19 @@ theorem leerer_fall_leer :
     leererFall.absetzbetragGutzuschreiben = false ∧ leererFall.lohnzettelVorDurchfuehrungAusgestellt = false :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
+/-- Zusammentreffen: Krankheit neben gleichzeitigen Bezügen trägt den Arbeitgeber nicht; neben Abs 3 Z 4 oder neben
+    einem gestellten Antrag nach Abs 2 werden beide Wege ausgewiesen; bei Veranlagung bleibt der Arbeitgeber. -/
+theorem zusammentreffen_beispiele :
+    zustaendigkeit { einArbeitgeber with nurDieserArbeitgeber := false, krankheitOderKarenzOhneLohn := true, gleichzeitigMehrere := true, summeEinkuenfteSchilling := 130000 }
+      = .finanzamtVonAmtsWegen ∧
+    zustaendigkeit { einArbeitgeber with absetzbetragZuUnrecht := true } = .arbeitgeberUndVonAmtsWegen ∧
+    zustaendigkeit { einArbeitgeber with gleichzeitigMehrere := true, summeEinkuenfteSchilling := 130000 } = .arbeitgeberUndVonAmtsWegen ∧
+    zustaendigkeit { einArbeitgeber with freibetragsbescheidOderAbzuege := true, antragGestellt := true } = .arbeitgeberUndAufAntrag ∧
+    zustaendigkeit { einArbeitgeber with freibetragsbescheidOderAbzuege := true } = .arbeitgeber ∧
+    zustaendigkeit { einArbeitgeber with antragGestellt := true } = .arbeitgeber ∧
+    zustaendigkeit { einArbeitgeber with freibetragsbescheidOderAbzuege := true, antragGestellt := true, veranlagt := true } = .arbeitgeber ∧
+    zustaendigkeit { einArbeitgeber with absetzbetragZuUnrecht := true, veranlagt := true } = .arbeitgeber := by decide
+
 /-- Abs 2 Z 1 zweite Alternative: ein im Lauf des Jahres ausgestellter Lohnzettel (nicht „nach Ablauf des
     Kalenderjahres“) lässt den Antrag zu, ohne die Zuständigkeit des Arbeitgebers nach Abs 1 zu ändern. -/
 theorem lohnzettel_vor_durchfuehrung :
@@ -593,7 +624,8 @@ theorem lohnzettel_abs3 :
 
 /-- § 74 Abs 1: Vorlage vor der erstmaligen Auszahlung; Aufbewahrung; Abs 6 nach dem Tod. -/
 theorem lohnsteuerkarte_zeitpunkte :
-    vorlageRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ = .ja ∧ vorlageRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ = .offen ∧
+    vorlageRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 2, 28⟩ = .ja ∧ vorlageRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ = .offen ∧
+    vorlageRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ = .offen ∧
     aufbewahrenErforderlich true = .ja ∧ aufbewahrenErforderlich false = .offen ∧
     versteuerungNachTodAufKarte false = .ja ∧ versteuerungNachTodAufKarte true = .offen ∧
     beiJahresausgleichDesVerstorbenen true = .ja ∧ beiJahresausgleichDesVerstorbenen false = .offen := by decide

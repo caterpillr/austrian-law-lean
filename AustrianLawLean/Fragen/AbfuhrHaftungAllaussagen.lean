@@ -3,8 +3,8 @@ import AustrianLawLean.EStG.AbfuhrHaftungAllaussagen
 /-!
 # Fragen: Abfuhr der Lohnsteuer und Haftung bei Bauleistungen (§§ 79 bis 82a EStG 1988)
 
-Beispielfragen an das Modul `EStG.AbfuhrHaftungAllaussagen`. Die Antworten gelten im Modell (Fassung vom 15. Dezember 2026; Verschiebung der Fälligkeit bei freien Tagen
-nicht modelliert; das Abrunden des Höchstbetrags ist eine Lesart). Keine Rechtsauskunft. Siehe README.
+Beispielfragen an das Modul `EStG.AbfuhrHaftungAllaussagen`. Die Antworten gelten im Modell (Fassung vom 15. Dezember 2026; Fälligkeit hier ohne Verschiebung gerechnet, nach § 210 Abs 3 BAO
+verschiebt sie sich an freien Tagen; das Abrunden des Höchstbetrags ist eine Lesart). Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.AbfuhrHaftungAllaussagen
@@ -15,7 +15,7 @@ open AustrianLawLean.EStG.AbfuhrHaftungAllaussagen
 
 /-- **Frage:** Ich zahle meinen Mitarbeitern den Lohn für den Vormonat regelmäßig am 15. des Folgemonats aus. Wird die Lohnsteuer dann je nach Auszahlungstag
 einmal früher fällig als die Auszahlung?
-**Antwort:** Nein. Im Modell (§ 79 Abs 1 Satz 2 EStG, Auszahlungsdaten ab 2000, rechnerischer Tag ohne Verschiebung bei freien Tagen) wird die Abfuhr für keine Auszahlung vor dem Tag der Auszahlung fällig,
+**Antwort:** Nein. Im Modell (§ 79 Abs 1 Satz 2 EStG, Auszahlungsdaten ab 2000, hier ohne Verschiebung gerechnet; nach § 210 Abs 3 BAO kann der Tag bei freien Tagen nur später liegen) wird die Abfuhr für keine Auszahlung vor dem Tag der Auszahlung fällig,
 auch nicht beim Vormonatsbezug: Wer am 15. Juni 2026 den Lohn für Mai zahlt, führt die Lohnsteuer für Mai spätestens am 15. Juni 2026 ab, also am selben Tag. -/
 theorem frage_abfuhr_nie_vor_auszahlung :
     (∀ (z : Datum) (f : Bool), 2000 ≤ z.jahr → 1 ≤ z.monat → z.monat ≤ 12 →

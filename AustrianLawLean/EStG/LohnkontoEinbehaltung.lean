@@ -91,7 +91,7 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 76 (1 Tre
 **Wortlautfragen ohne Rechtsprechung** (nicht als Spannung geführt):
 * § 76 Abs 1 Strich 9 („Pauschbetrag … und Kostenbeiträge“) nennt keine Bedingung; das Modell nimmt an, dass die Angabe nur nötig ist, wenn ein Pauschbetrag oder Kostenbeiträge anfallen.
 * § 77 Abs 4 Satz 1 knüpft an „das Jahressechstel 2 615 Euro“ an, Satz 3 „bis zu einem Jahressechstel von 25 000 Euro“; § 41 Abs 4 spricht von den sonstigen Bezügen (siehe `Veranlagung.neuberechnung`). Das Modell folgt dem Wortlaut des § 77 (Jahressechstel) und rechnet die Steuer von der Bemessungsgrundlage. Für ein Jahressechstel über 25 000 Euro sagt § 77 Abs 4 nichts (`none`).
-* § 77 Abs 4a Z 2: Der Text begrenzt den Differenzbetrag nicht durch die nach Abs 10 besteuerten Bezüge; das Modell tut es auch nicht. Die Ausnahmen der Z 1 gelten nach dem Wortlaut nur für Z 1; das Modell wendet sie bei Z 2 nicht an. „Wenn entsprechende sonstige Bezüge“ prüft das Modell nur daran, ob die Summe der nach Abs 10 besteuerten Bezüge größer null ist.
+* § 77 Abs 4a Z 2: Lesart: Aufgerollt wird höchstens die Summe der nach Abs 10 besteuerten Bezüge („entsprechende sonstige Bezüge“), denn nur sie stehen zum Aufrollen bereit. Die Ausnahmen der Z 1 gelten nach dem Wortlaut nur für Z 1; das Modell wendet sie bei Z 2 nicht an. Weitere Anforderungen an die Entsprechung prüft das Modell nicht.
 * § 77 Abs 3 Satz 2 und Strich 3: Der Text ist so gegliedert, dass der Satz über das Krankengeld am dritten Strich hängt; das Modell liest ihn als eigenen Satz (`aufrollenZulaessig`).
 * § 77 Abs 4 Satz 1: Die Neuberechnung ist „in dem Monat, in dem der letzte sonstige Bezug für das Kalenderjahr ausgezahlt wird“ vorgesehen; das Modell prüft den Monat (`neuberechnungImMonat`, `neuberechnungMitZeitpunktCent`) und gibt außerhalb dieses Monats `none`, weil der Text für andere Monate nichts sagt.
 * § 78 Abs 1 Satz 2: Für eine Vergütung Dritter, von der der Arbeitgeber nicht weiß und nicht wissen muss, sagt der Text nur, dass sie nicht als Lohnzahlung gilt; ob dann keine Einbehaltungspflicht besteht, sagt er nicht (`offen`).
@@ -318,7 +318,7 @@ def aufrollung (kontrollsechstel festVersteuertCent nachAbs10VersteuertCent : Na
   if kontrollsechstel < festVersteuertCent then
     (if ausnahmeVorliegt a then .keinePflichtNachAbs4a else .nachAbs10 (festVersteuertCent - kontrollsechstel))
   else if festVersteuertCent < kontrollsechstel && 0 < nachAbs10VersteuertCent then
-    .nachAbs1 (kontrollsechstel - festVersteuertCent)
+    .nachAbs1 (min (kontrollsechstel - festVersteuertCent) nachAbs10VersteuertCent)
   else .keinePflichtNachAbs4a
 
 /-- Wohin ein Bezug für das Vorjahr fällt. -/
@@ -531,7 +531,7 @@ theorem aufrollung_beispiele :
     aufrollung 100000 100000 0 keineAusnahme = .keinePflichtNachAbs4a ∧
     aufrollung 100000 99999 5000 keineAusnahme = .nachAbs1 1 ∧
     aufrollung 100000 99999 0 keineAusnahme = .keinePflichtNachAbs4a ∧
-    aufrollung 100000 80000 5000 { keineAusnahme with elternkarenz := true } = .nachAbs1 20000 := by decide
+    aufrollung 100000 80000 5000 { keineAusnahme with elternkarenz := true } = .nachAbs1 5000 := by decide
 
 /-- Vorjahresbezüge: bis 15. Februar beidseitig; mit und ohne Aufrollung; danach nicht geregelt. -/
 theorem vorjahresbezug_beispiele :

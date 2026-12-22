@@ -21,8 +21,8 @@ Was `EStG.AbfuhrHaftung` an Einzelwerten zeigt und dieses Modul für alle Eingab
   Aufteilung der Haftungsbeträge verliert keinen Cent (`aufteilung_erhaelt_betrag`) und die Verrechnung ebenso (`lohnabgaben_verrechnung_summe`).
 
 **Lesarten und Annahmen:** (0) Die Zählweise der Betriebsstätte (§ 81) rechnet beide Tage mit (`plusMonate von 1 ≤ bis`; ob der letzte Tag mitzählt, sagt der Text nicht, siehe `Spannungen` in `EStG.AbfuhrHaftung`): 1. 2. bis 1. 3. 2027 ist im Modell ‚mehr als ein Monat‘, zählte der letzte Tag nicht mit, wäre es genau ein Monat. (0b) Die Rundung der Aufteilung nach § 82a Abs 5 (80 und 20 vH) sagt der Text nicht; das Modell rundet den ASVG-Anteil ab, der Rest geht an die Lohnsteuer (beim Aufrunden wäre ihr Anteil bei 1 001 Cent 200 statt 201). (1) Das Abrunden des Höchstbetrags auf ganze Cent ist die Lesart von `EStG.AbfuhrHaftung.haftungsHoechstbetragCent` (der Text nennt keine Rundung;
-`hoechstbetrag_rundung_scharf` zeigt, wie weit sie reicht). (2) Die Datumsätze gelten für gültige Daten ab dem Jahr 2000 (Tageszählung der Grundlagen). (3) Eine Verschiebung der Fälligkeit
-bei Samstag, Sonntag oder Feiertag ist nicht modelliert (siehe `EStG.AbfuhrHaftung`); die Sätze zur Fälligkeit gelten für den rechnerischen Tag.
+`hoechstbetrag_rundung_scharf` zeigt, wie weit sie reicht). (2) Die Datumsätze gelten für gültige Daten ab dem Jahr 2000 (Tageszählung der Grundlagen). (3) Die Sätze zur Fälligkeit gelten für den rechnerischen Tag, hier ohne Verschiebung
+gerechnet; nach § 210 Abs 3 BAO verschiebt sich eine Fälligkeit an einem Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember auf den nächsten anderen Tag.
 
 Rechtsprechung: keine eigene; die Sätze betreffen den Wortlaut (die Rechtssätze zu § 82 stehen im Kopf von `EStG.AbfuhrHaftung`; zu § 82a nennt es 0 Treffer).
 
@@ -41,7 +41,7 @@ Rechtsprechung: keine eigene; die Sätze betreffen den Wortlaut (die Rechtssätz
 
 ## Nicht modelliert
 
-* § 79 Abs 1 Satz 1: Verschiebung der Fälligkeit bei Samstag, Sonntag oder Feiertag (nach dem Text nicht angeordnet; Lesart offen, bleibt im Ausgangsmodul).
+* § 79 Abs 1 Satz 1: die Verschiebung der Fälligkeit nach § 210 Abs 3 BAO; hier ohne Verschiebung gerechnet.
 * Alle übrigen Stellen der Paragraphen stehen im Ausgangsmodul `EStG.AbfuhrHaftung`; dieses Modul fügt ihnen keine hinzu.
 
 Keine Rechtsauskunft. Siehe README.

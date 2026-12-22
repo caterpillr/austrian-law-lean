@@ -13,9 +13,10 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.EStG.LohnkontoEinbehaltung
 
 /-- **Frage:** Mein Arbeitgeber zahlt mir den Lohn im Lauf des Monats in ungefähren Teilbeträgen und rechnet erst im Folgemonat genau ab. Darf er die Lohnsteuer dann erst bei der Abrechnung
-einbehalten, wenn er am 16. des Folgemonats abrechnet?
-**Antwort:** Im Modell Nein (Lesart: die 15. wird nicht auf einen Werktag verschoben), in keinem Monat des Jahres: Die Abrechnung muss bis zum 15. Tag des folgenden Kalendermonats erfolgen (§ 78 Abs 2 Satz 2), am 15. genügt es, am 16. nicht; im Dezember
-ist es der 15. Jänner des Folgejahres. Fällt der 15. auf einen Sonn- oder Feiertag (etwa der 15. 11. 2026), sagt der Text zu einer Verschiebung nichts; wie das Modell dann rechnet, zeigt `einbehaltungszeitpunkt_15_sonntag` (der 16. gilt als zu spät): offen. -/
+einbehalten, wenn er am 16. des Folgemonats abrechnet und der 15. ein Werktag ist?
+**Antwort:** Nein. Die Abrechnung muss bis zum 15. Tag des folgenden Kalendermonats erfolgen (§ 78 Abs 2 Satz 2), am 15. genügt es, am 16. nicht; im Dezember ist es der 15. Jänner des Folgejahres.
+Das Modell ist hier ohne Verschiebung gerechnet; nach § 108 Abs 3 BAO rückt ein Fristende an einem Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember auf den nächsten anderen Tag. Ist der 15. ein solcher Tag (wie
+der 15. 11. 2026, ein Sonntag), ist daher auch die Abrechnung am 16. noch rechtzeitig, obwohl `einbehaltungszeitpunkt` sie als zu spät ausgibt (`einbehaltungszeitpunkt_15_sonntag`). -/
 theorem frage_abrechnung_am_16 :
     (∀ (j m : Nat), 1 ≤ m → m ≤ 12 →
       einbehaltungszeitpunkt j m true ⟨j + m / 12, m % 12 + 1, 15⟩ false = .beiLohnabrechnungErlaubt ∧
@@ -32,8 +33,9 @@ theorem frage_abrechnung_am_16 :
       omega
 
 /-- **Frage:** Mein Lohn besteht zum großen Teil aus einem geldwerten Vorteil, der Barlohn reicht nicht für die Lohnsteuer. Kann dann im Modell ein Teil der Lohnsteuer ungedeckt bleiben?
-**Antwort:** Nein, im Modell nie: Barlohn, Zahlung des Arbeitnehmers und der vom Arbeitgeber zurückbehaltene Teil des Arbeitslohns decken die Lohnsteuer immer (`lohnsteuer_gedeckt`; § 78 Abs 4 Satz 1 und 2).
-Beispiel: Lohnsteuer 500 Euro, Barlohn 300 Euro, ohne Zahlung des Arbeitnehmers werden 200 Euro zurückbehalten. Ob ein Sachbezug tatsächlich in diesem Wert zurückbehalten werden kann, ist nicht modelliert. -/
+**Antwort:** Nein, im Modell nicht, aber nur unter der Annahme, dass der Arbeitgeber den fehlenden Teil zurückbehalten kann und das auch tut: § 78 Abs 4 Satz 2 ist eine Pflicht, keine Gewähr. Dass Barlohn,
+Zahlung des Arbeitnehmers und Rückbehalt zusammen reichen, folgt aus der Definition des Rückbehalts als Rest (`lohnsteuer_gedeckt`, ausgewiesen).
+Beispiel: Lohnsteuer 500 Euro, Barlohn 300 Euro, ohne Zahlung des Arbeitnehmers sind 200 Euro zurückzubehalten. Ob ein Sachbezug in diesem Wert zurückbehalten werden kann, ist nicht modelliert. -/
 theorem frage_sachbezug_gedeckt :
     (∀ l b g : Nat, l ≤ b + g + zurueckzubehaltenCent (fehlbetragCent l b) g) ∧
     zurueckzubehaltenCent (fehlbetragCent 50000 30000) 0 = 20000 :=
