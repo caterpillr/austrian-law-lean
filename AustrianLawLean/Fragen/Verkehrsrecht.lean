@@ -3,9 +3,9 @@ import AustrianLawLean.GuetbefG.Gueltigkeitsdauer
 import AustrianLawLean.SchFG.Befaehigung
 
 /-!
-# Fragen: Befristungen im Verkehrsrecht (Seilbahn, Güterbeförderung)
+# Fragen: Befristungen im Verkehrsrecht (Seilbahn, Güterbeförderung, Schifffahrt)
 
-Beispielfragen an die Module `SeilbG/Konzession` und `GuetbefG/Gueltigkeitsdauer`. Die Antworten gelten im Modell
+Beispielfragen an die Module `SeilbG/Konzession`, `GuetbefG/Gueltigkeitsdauer` und `SchFG/Befaehigung`. Die Antworten gelten im Modell
 (siehe Dateikopf der Module); Monate sind ganze Monate, die Gültigkeit endet am Jahrestag (Lesart). Keine
 Rechtsauskunft. Siehe README.
 -/
@@ -25,42 +25,57 @@ open AustrianLawLean.SeilbG.Konzession in
 theorem frage_seilbahn_verlaengerung_spaet : verlaengerungsAntrag 100 92 = .verspaetet := by decide
 
 open AustrianLawLean.SeilbG.Konzession in
-/-- **Frage:** Die Einstellungsfrist meines Seilbahnbetriebs endete im 10. Monat. Ich nehme den Betrieb im 13. Monat wieder auf. Droht die Entziehung der Konzession nach § 27 Z 2?
-    **Antwort:** Nein: die Wiederaufnahme liegt drei Monate nach dem Ende der Einstellungsfrist, also noch rechtzeitig (§ 27 Z 2 SeilbG). -/
-theorem frage_seilbahn_einstellung : einstellungsFolge 10 13 false = .keineEntziehung := by decide
+/-- **Frage:** Die Einstellungsfrist meines Seilbahnbetriebs endete im 10. Monat. Ich nehme den Betrieb im 13. Monat wieder auf. Muss die Konzession nach § 27 Z 2 entzogen werden?
+    **Antwort:** Nein, nicht nach Z 2: die Wiederaufnahme liegt drei Monate nach dem Ende der Einstellungsfrist. Die Gründe der Z 1 und 3 sind damit nicht geprüft. -/
+theorem frage_seilbahn_einstellung : einstellungsFolge 10 13 .keine = .keineEntziehungNachZ2 := by decide
 
 open AustrianLawLean.SeilbG.Konzession in
-/-- **Frage:** Gilt nach der gesetzlichen Grundregel des § 49a Abs 2 SeilbG für eine Seilbahn, die im Monat 0 erstmals bewilligt wurde, eine erste Generalrevision innerhalb von 40 Jahren?
-    **Antwort:** Ja, als Grundfrist des Gesetzes: 480 Monate nach der Betriebsbewilligung. Die SeilGV (BGBl. II Nr. 224/2024, § 4) setzt für bestimmte Seilbahnen andere Fälligkeiten; die Frage beantwortet das nicht. -/
-theorem frage_seilbahn_generalrevision : generalrevisionFrist true 0 0 = some 480 := by decide
+/-- **Frage:** Die Frist wurde einmal bis Monat 14 verlängert, die Einstellungsfrist endete im Monat 10. Ich nehme im Monat 15 wieder auf. Muss die Konzession entzogen werden?
+    **Antwort:** Offen: Es hängt davon ab, ob die Verlängerung die Dreimonatsfrist oder die Einstellungsfrist betraf (§ 27 Z 2 SeilbG). -/
+theorem frage_seilbahn_einstellung_verlaengert : einstellungsFolge 10 15 (.gewaehrt 14) = .offen := by decide
+
+open AustrianLawLean.SeilbG.Konzession in
+/-- **Frage:** Ist nach der Grundregel des § 49a Abs 2 SeilbG die erste Generalrevision 40 Jahre nach der erstmaligen Betriebsbewilligung die Grundfrist?
+    **Antwort:** Ja, 480 Monate, wenn die Verordnung nach § 49a Abs 8 in Kraft ist. Ob das für eine bestimmte Seilbahn die Fälligkeit ist, sagt das nicht: § 4 SeilGV setzt für viele Fälle andere Fristen. -/
+theorem frage_seilbahn_generalrevision : generalrevisionGrundfrist true 0 0 = some 480 := by decide
 
 /-! ## Gemeinschaftslizenz und Fahrerbescheinigung -/
 
 open AustrianLawLean.GuetbefG.Gueltigkeitsdauer in
-/-- **Frage:** Eine Gemeinschaftslizenz wurde im Monat 0 ausgestellt. Ist sie im 100. Monat noch gültig?
-    **Antwort:** Ja, die Gemeinschaftslizenz gilt zehn Jahre (§ 7a Abs 2 GütbefG). -/
-theorem frage_lizenz_gueltig : gueltig 0 gemeinschaftslizenzDauer 100 = true := by decide
+/-- **Frage:** Eine Gemeinschaftslizenz wurde nach der Novelle 2025 im Monat 0 ausgestellt, es besteht kein Abgabegrund. Liegt der 100. Monat noch in der Befristung?
+    **Antwort:** Ja, sie wird auf zehn Jahre ausgestellt (§ 7a Abs 2 GütbefG). -/
+theorem frage_lizenz_gueltig : lizenzStand (.nachNovelle 0) false 100 = .innerhalbDerBefristung := by decide
 
 open AustrianLawLean.GuetbefG.Gueltigkeitsdauer in
-/-- **Frage:** Eine Fahrerbescheinigung wurde im Monat 0 ausgestellt. Ist sie im 60. Monat noch gültig?
-    **Antwort:** Nein, die Fahrerbescheinigung gilt fünf Jahre (§ 7b Abs 2 GütbefG); im 60. Monat ist sie abgelaufen (Lesart am Jahrestag). -/
-theorem frage_fahrerbescheinigung_abgelaufen : gueltig 0 fahrerbescheinigungDauer 60 = false := by decide
+/-- **Frage:** Meine Gemeinschaftslizenz stammt aus der Zeit vor der Novelle 2025 und läuft laut Urkunde bis Monat 60. Gilt sie jetzt, im Monat 70, zehn Jahre?
+    **Antwort:** Nein, sie behält ihr Gültigkeitsdatum (§ 26 Abs 12 GütbefG). -/
+theorem frage_altlizenz : lizenzStand (.vorNovelle 0 (some 60)) false 70 = .ausserhalbDerBefristung := by decide
 
 open AustrianLawLean.GuetbefG.Gueltigkeitsdauer in
-/-- **Frage:** Muss der Konzessionär die Voraussetzungen des § 5 Abs 1 GütbefG nach zehn Jahren erneut nachweisen?
-    **Antwort:** Ja, der erste Nachweis ist zehn Jahre (120 Monate) nach der Erteilung fällig (§ 5 Abs 1a GütbefG). -/
-theorem frage_konzession_nachweis : nachweisFaellig 0 1 = 120 := by decide
+/-- **Frage:** Eine Fahrerbescheinigung wurde im Monat 0 ausgestellt. Liegt der 60. Monat noch in der Befristung?
+    **Antwort:** Nein, sie wird auf fünf Jahre ausgestellt (§ 7b Abs 2 GütbefG); am Jahrestag ist sie nach der Lesart des Modells abgelaufen. -/
+theorem frage_fahrerbescheinigung_abgelaufen : imBefristungszeitraum 0 fahrerbescheinigungDauer 60 = false := by decide
+
+open AustrianLawLean.GuetbefG.Gueltigkeitsdauer in
+/-- **Frage:** Im Verfahren über meine Gemeinschaftslizenz wurden die Voraussetzungen überprüft. Muss ich den fälligen Zehnjahresnachweis trotzdem erbringen?
+    **Antwort:** Offen: Die Überprüfung gilt als Überprüfung der Voraussetzungen (§ 5 Abs 1a Satz 2), ob sie den Nachweis ersetzt, sagt der Text nicht. -/
+theorem frage_konzession_nachweis : nachweisNoetig true = .offen := by decide
 
 /-! ## Schifferausweis und Befähigungszeugnis -/
 
 open AustrianLawLean.SchFG.Befaehigung in
-/-- **Frage:** Mein Befähigungszeugnis wurde nach einem ersten Vorfall im Monat 0 und einem zweiten im Monat 5 ausgesetzt. Der dritte Vorfall passiert im Monat 10. Wie lange ist es dann ausgesetzt?
-    **Antwort:** Zwei Jahre (24 Monate): es ist der zweite Wiederholungsfall innerhalb von fünf Jahren (§ 125 Abs 2 SchFG). -/
-theorem frage_befaehigung_aussetzung : aussetzungDauer [0, 5] 10 = some 24 := by decide
+/-- **Frage:** Nach Vorfällen in den Monaten 0 und 5 passiert im Monat 10 ein dritter Anlass nach § 125 Abs 2. Wird das Befähigungszeugnis für zwei Jahre ausgesetzt?
+    **Antwort:** Ja, es ist der zweite Wiederholungsfall innerhalb von fünf Jahren ab dem ersten Anlass. -/
+theorem frage_befaehigung_aussetzung : aussetzungDauer [0, 5] 10 = .monate 24 := by decide
 
 open AustrianLawLean.SchFG.Befaehigung in
-/-- **Frage:** Gilt der Schifferausweis eines Fremden mit siebenjähriger Aufenthaltsberechtigung über fünf Jahre hinaus?
-    **Antwort:** Nein, er ist höchstens auf fünf Jahre (60 Monate) befristet (§ 10 Abs 3 SchFG). -/
-theorem frage_schifferausweis_fremde : ¬ (60 < schifferausweisFremde 84) := by decide
+/-- **Frage:** Anlässe in den Monaten 0 und 70, der nächste im Monat 75. Wie lange wird ausgesetzt?
+    **Antwort:** Offen: sechs Monate oder ein Jahr, je nachdem, ob mit dem Anlass im Monat 70 ein neuer Beobachtungszeitraum begann (§ 125 Abs 2 SchFG). -/
+theorem frage_befaehigung_neubeginn : aussetzungDauer [0, 70] 75 = .offen := by decide
+
+open AustrianLawLean.SchFG.Befaehigung in
+/-- **Frage:** Gilt der Schifferausweis eines Fremden mit siebenjähriger Aufenthaltsberechtigung zunächst über fünf Jahre hinaus?
+    **Antwort:** Nein, er ist längstens auf fünf Jahre zu befristen (§ 10 Abs 3 SchFG; Verlängerungen sind hier nicht geprüft). -/
+theorem frage_schifferausweis_fremde : schifferausweisFremde (.befristet 84) = 60 := by decide
 
 end AustrianLawLean.Fragen.Verkehrsrecht
