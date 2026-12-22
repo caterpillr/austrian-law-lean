@@ -1,5 +1,6 @@
 import AustrianLawLean.ABGB.Kauf
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.GBG.Grundbuchsfristen
 
 /-!
 # Grundbuch: Eintragungsgrundsatz, Arten der Eintragung und Urkunden (GBG §§ 4, 8, 9, 26, 27, 31, 32, 33)
@@ -151,7 +152,7 @@ Keine dokumentierte Abweichung zwischen Wortlaut und Rechtsprechung in den gerec
 § 137 Abs 4 und 5 GBG (am RIS gelesen): Vor dem 1. Jänner 2009 datierte Urkunden müssen bloß den zu diesem Zeitpunkt
 geltenden Bestimmungen entsprechen (§ 27 Abs 2 und 3 idF BGBl. I Nr. 100/2008: etwa ohne Firmenbuchnummer), vor dem
 1. Mai 2012 datierte bloß den früheren (§ 27 Abs 1 Satz 2, Lesbarkeit; BGBl. I Nr. 30/2012). Die Lesbarkeit nach
-Datum rechnet `maengel` (Tag der ersten Unterfertigung; `uebergang_2009_und_2012`); § 31 Abs 1 (Geburtsdatum im
+Datum rechnet `maengel` (Tag der maßgeblichen Unterfertigung; `uebergang_2009_und_2012`); § 31 Abs 1 (Geburtsdatum im
 Beglaubigungsvermerk) rechnet nach heutigem Recht.
 
 ## Mutationstest
@@ -175,6 +176,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.GBG.Eintragung
 
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.GBG.Grundbuchsfristen (neuesRecht)
 
 /-- Arten der Eintragung (§ 8). -/
 inductive Eintragungsart where
@@ -295,10 +297,10 @@ inductive Mangel where
 def beglaubigungNoetig (u : Urkunde) : Bool :=
   u.art == .privat && !u.behoerdlicheGenehmigung
 
-/-- Die Mängel einer Urkunde nach §§ 26, 27, 31 Abs 1 und 2, 32 Abs 1 und 33 Abs 1 lit a, nach dem Tag der ersten
+/-- Die Mängel einer Urkunde nach §§ 26, 27, 31 Abs 1 und 2, 32 Abs 1 und 33 Abs 1 lit a, nach dem Tag der maßgeblichen
     Unterfertigung (§ 137 Abs 4 und 5: vor dem 1. 1. 2009 datierte Urkunden brauchen keine Firmenbuch- und ZVR-Nummer, vor
-    dem 1. 5. 2012 datierte nicht die Lesbarkeit für die Urkundendatenbank; auch wenn nur eine Erklärung früher
-    unterfertigt wurde).
+    dem 1. 5. 2012 datierte nicht die Lesbarkeit für die Urkundendatenbank). Welche Unterschrift bei zweiseitigen Rechtsgeschäften
+    maßgeblich ist, hängt vom Tag des Gesuches ab (OGH RS0126075): `GBG.Schlussbestimmungen.massgeblicheUnterfertigung137`.
     @key 10001941/p26
     @key 10001941/p27
     @key 10001941/p31/abs1
@@ -306,12 +308,12 @@ def beglaubigungNoetig (u : Urkunde) : Bool :=
     @key 10001941/p32/abs1
     @key 10001941/p33/abs1/lita
     @key 10001941/p33/abs1/satz1 -/
-def maengel (u : Urkunde) (ersteUnterfertigung : Datum) : List Mangel :=
+def maengel (u : Urkunde) (massgeblicheUnterfertigung : Datum) : List Mangel :=
   (if u.formGueltig then [] else [.form]) ++
   (if u.rechtsgrundGueltig then [] else [.rechtsgrund]) ++
   (if u.ohneSichtbareMaengel then [] else [.sichtbareMaengel]) ++
-  (if u.lesbar || Datum.lt ersteUnterfertigung ⟨2012, 5, 1⟩ then [] else [.nichtLesbar]) ++
-  (if u.personenBezeichnet && (u.registernummernAngegeben || Datum.lt ersteUnterfertigung ⟨2009, 1, 1⟩) then []
+  (if u.lesbar || !neuesRecht .mai2012 massgeblicheUnterfertigung then [] else [.nichtLesbar]) ++
+  (if u.personenBezeichnet && (u.registernummernAngegeben || !neuesRecht .jaenner2009 massgeblicheUnterfertigung) then []
     else [.personenNichtBezeichnet]) ++
   (if u.ortUndDatum then [] else [.ortUndDatumFehlt]) ++
   (if beglaubigungNoetig u && u.beglaubigung == .keine
@@ -322,7 +324,7 @@ def maengel (u : Urkunde) (ersteUnterfertigung : Datum) : List Mangel :=
   (if u.aufsandungserklaerung then [] else [.aufsandungserklaerungFehlt])
 
 /-- Die Urkunde genügt für die Einverleibung des Eigentums (keine Mängel). -/
-def einverleibbar (u : Urkunde) (ersteUnterfertigung : Datum) : Bool := (maengel u ersteUnterfertigung).isEmpty
+def einverleibbar (u : Urkunde) (massgeblicheUnterfertigung : Datum) : Bool := (maengel u massgeblicheUnterfertigung).isEmpty
 
 /-- Befund (§ 32 Abs 1 lit b): Ohne Aufsandungserklärung ist die Urkunde nicht einverleibungsfähig,
     gleichgültig, was sonst darin steht. -/

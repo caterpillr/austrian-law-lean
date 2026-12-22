@@ -20,9 +20,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Grundbuchsgericht zu überreichende Schrift auf der Post befindet, nicht abgerechnet werden. Auf diesen Wortlaut gehen die älteren Rechtssätze RS0060987, RS0036576 und
 RS0002624 zurück.
 
-**Übergangsrecht (§ 137 Abs 4, 5 und 8 GBG, am RIS gelesen):** Die Stichtage sind hier einmal für alle Module der §§ 53 bis 104 festgelegt (`neuesRecht`).
+**Übergangsrecht (§ 137 GBG und Art. 32, 41, am RIS gelesen):** Die Stichtage der Novellen (§ 137, Art. 32 und 41 und die Inkrafttretensdaten der gelesenen Fassungen) sind hier festgelegt (`neuesRecht`); welche Bestimmung an welchem hängt, steht in `GBG.Schlussbestimmungen.stichtag137` und `GBG.Uebergangsartikel.aenderungAnzuwenden125`.
 Der Wortlaut des § 137 stellt für die Formerfordernisse auf das Datum der Urkunde ab; welches Ereignis für eine Verfahrensbestimmung (etwa § 82a oder § 83) zählt, sagt
-er nicht. Gelesen wird: der Tag des Einlangens des Gesuches (Lesart; für § 82a ausdrücklich OGH RS0125360). Weitere Stichtage stammen aus den Fassungsdaten der älteren
+er nicht. Die Novelle 2005 (BGBl. I Nr. 112/2003, Art. XXXII § 1: in Kraft am 1. Jänner 2005) und die Änderungen 2009 (BGBl. I Nr. 52/2009, Art. 16 Abs 1: in Kraft am 1. Juli 2009) enthalten für das GBG keine eigene Übergangsregel. Gelesen wird: der Tag des Einlangens des Gesuches (Lesart; für § 82a ausdrücklich OGH RS0125360). Weitere Stichtage stammen aus den Fassungsdaten der älteren
 Dokumente im RIS (§ 83, § 98, § 75, § 56) und, für das Rücken eines freien Endtages, aus dem Inkrafttreten des Europäischen Übereinkommens über die Berechnung von Fristen
 (BGBl. Nr. 254/1983, in Kraft seit 28. April 1983).
 
@@ -68,7 +68,7 @@ Nicht übernommen: RS0134240 (bei § 55/56), RS0118176 (Rekursfrist nach Streita
 ## Mutationstest
 
 Nach den Review-Befunden mit `tools/mutiere.py -j 1`, nur die geänderten Definitionen (`Stichtag.datum`, `fristGB`, `tageSpaeter`): 62 Mutanten, 60 gültig,
-60 getötet, 0 überlebt, 2 ungültig.
+60 getötet, 0 überlebt, 2 ungültig. Mit dem Stichtag 1. April 1976: `Stichtag.datum`, 76 Mutanten, 76 gültig, 76 getötet.
 
 ## Nicht modelliert
 
@@ -94,6 +94,14 @@ def tageSpaeter (d : Datum) (n : Nat) : Datum :=
 
 /-- Die Stichtage, an denen die hier gerechneten Fassungen in Kraft getreten sind. -/
 inductive Stichtag where
+  /-- `NOR12025646` (§ 131 Abs 2 lit c, 1000 S): laut RIS ab 1. April 1976. -/
+  | april1976
+  /-- BGBl. Nr. 343/1989 (Art. 41 Z 1): in Kraft. -/
+  | august1989
+  /-- BGBl. Nr. 343/1989 (Art. 41 Z 5): Entscheidung der zweiten Instanz nach dem 31. Dezember 1989. -/
+  | jaenner1990
+  /-- BGBl. I Nr. 140/1997 (Art. 32 Z 14): Entscheidung der zweiten Instanz nach dem 31. Dezember 1997. -/
+  | jaenner1998
   /-- BGBl. Nr. 550/1980 (§ 98, Geburtsdatum). -/
   | jaenner1981
   /-- Europäisches Fristenübereinkommen (BGBl. Nr. 254/1983): in Kraft. -/
@@ -106,12 +114,22 @@ inductive Stichtag where
   | jaenner2009
   /-- § 83: nur schriftlich (`NOR40105958`). -/
   | juli2009
+  /-- § 137 Abs 4 Satz 3 (AktRÄG 2009, `NOR40108461`). -/
+  | august2009
   /-- § 56 Abs 3: Insolvenzverfahren statt Konkurs (BGBl. I Nr. 58/2010; die Insolvenzordnung schon ab 1. Juli 2010, BGBl. I Nr. 29/2010). -/
   | august2010
   /-- GB-Novelle 2012 (§§ 53 Abs 4, 54, 56 Abs 1, 57 Abs 3, 57a, 82a Abs 3, 6 und 7, 84, 86). -/
   | mai2012
   /-- GB-Novelle 2012, § 83. -/
   | november2012
+  /-- ErbRÄG 2015 (§ 137 Abs 6 Z 1). -/
+  | august2015
+  /-- ErbRÄG 2015 (§§ 23, 24; § 137 Abs 6 Z 2). -/
+  | jaenner2017
+  /-- BGBl. I Nr. 58/2018 (§§ 20, 31; § 137 Abs 7 Satz 1). -/
+  | august2018
+  /-- § 137 Abs 7 Satz 2: nach Ablauf des 30. Juni 2019. -/
+  | juli2019
   /-- GB-Novelle 2020 (§§ 57a Abs 2a, 5 und 6, 76a). -/
   | oktober2020
   deriving DecidableEq, Repr
@@ -119,15 +137,24 @@ inductive Stichtag where
 /-- Der Tag des Inkrafttretens.
     * Keine Stelle des Pakets (§ 137 gehört zu Paket 3). -/
 def Stichtag.datum : Stichtag → Datum
+  | .april1976 => ⟨1976, 4, 1⟩
+  | .august1989 => ⟨1989, 8, 1⟩
+  | .jaenner1990 => ⟨1990, 1, 1⟩
+  | .jaenner1998 => ⟨1998, 1, 1⟩
   | .jaenner1981 => ⟨1981, 1, 1⟩
   | .april1983 => ⟨1983, 4, 28⟩
   | .jaenner2005 => ⟨2005, 1, 1⟩
   | .juli2007 => ⟨2007, 7, 1⟩
   | .jaenner2009 => ⟨2009, 1, 1⟩
   | .juli2009 => ⟨2009, 7, 1⟩
+  | .august2009 => ⟨2009, 8, 1⟩
   | .august2010 => ⟨2010, 8, 1⟩
   | .mai2012 => ⟨2012, 5, 1⟩
   | .november2012 => ⟨2012, 11, 1⟩
+  | .august2015 => ⟨2015, 8, 17⟩
+  | .jaenner2017 => ⟨2017, 1, 1⟩
+  | .august2018 => ⟨2018, 8, 1⟩
+  | .juli2019 => ⟨2019, 7, 1⟩
   | .oktober2020 => ⟨2020, 10, 1⟩
 
 /-- Gilt an diesem Tag schon die Fassung der Novelle? Die einzige Stelle, an der das zeitliche Regime entschieden wird.
@@ -198,6 +225,18 @@ theorem erstreckbar_nur_drei :
 
 /-- § 82. -/
 theorem keine_wiedereinsetzung : wiedereinsetzung82 true = .nein ∧ wiedereinsetzung82 false = .offen := by decide
+
+/-- § 137: beide Grenztage der Stichtage, die erst Paket 3 (§ 137, Art. 32 und 41, § 131) braucht. -/
+theorem stichtage_grenzen_paket3 :
+    neuesRecht .april1976 ⟨1976, 3, 31⟩ = false ∧ neuesRecht .april1976 ⟨1976, 4, 1⟩ = true ∧
+      neuesRecht .august1989 ⟨1989, 7, 31⟩ = false ∧ neuesRecht .august1989 ⟨1989, 8, 1⟩ = true ∧
+      neuesRecht .jaenner1990 ⟨1989, 12, 31⟩ = false ∧ neuesRecht .jaenner1990 ⟨1990, 1, 1⟩ = true ∧
+      neuesRecht .jaenner1998 ⟨1997, 12, 31⟩ = false ∧ neuesRecht .jaenner1998 ⟨1998, 1, 1⟩ = true ∧
+      neuesRecht .august2009 ⟨2009, 7, 31⟩ = false ∧ neuesRecht .august2009 ⟨2009, 8, 1⟩ = true ∧
+      neuesRecht .august2015 ⟨2015, 8, 16⟩ = false ∧ neuesRecht .august2015 ⟨2015, 8, 17⟩ = true ∧
+      neuesRecht .jaenner2017 ⟨2016, 12, 31⟩ = false ∧ neuesRecht .jaenner2017 ⟨2017, 1, 1⟩ = true ∧
+      neuesRecht .august2018 ⟨2018, 7, 31⟩ = false ∧ neuesRecht .august2018 ⟨2018, 8, 1⟩ = true ∧
+      neuesRecht .juli2019 ⟨2019, 6, 30⟩ = false ∧ neuesRecht .juli2019 ⟨2019, 7, 1⟩ = true := by decide
 
 /-- § 137: beide Grenztage jedes Stichtags. -/
 theorem stichtage_grenzen :
