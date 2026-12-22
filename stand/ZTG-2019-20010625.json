@@ -1,0 +1,72 @@
+{
+  "gesetzesnummer": "20010625",
+  "indizes": [
+    "95/06 Ziviltechniker"
+  ],
+  "normen": [
+    {
+      "kurz": "ZTG 2019",
+      "gesetzesnummer": "20010625",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40213930",
+      "hash": "sha256:f2f64e5c5b8e5bb7a90121cd280082bf7700783f99f9e4d681aff3e7ec1c6504",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/ZTG/Befugnis.lean"
+      ]
+    },
+    {
+      "kurz": "ZTG 2019",
+      "gesetzesnummer": "20010625",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40213931",
+      "hash": "sha256:8989e5136a3e95ba5f8f4becc00e5f25d126a64927e676a41fd365821f72f499",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/ZTG/Befugnis.lean"
+      ]
+    },
+    {
+      "kurz": "ZTG 2019",
+      "gesetzesnummer": "20010625",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40232099",
+      "hash": "sha256:7f01deaebddc7aadd751532d366230e3225c288fc1bdb63a6128dfa5e779be0c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/ZTG/Befugnis.lean",
+        "AustrianLawLean/Fragen/FreieBerufeZugang.lean"
+      ]
+    },
+    {
+      "kurz": "ZTG 2019",
+      "gesetzesnummer": "20010625",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40213933",
+      "hash": "sha256:503230eca4ec42562309714b21b7239fce3c35a94e07f86016b24b459edb3b4b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/ZTG/Befugnis.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "ZTG 2019 §6",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ZTG/Befugnis.lean"
+      ],
+      "notiz": "0 Treffer"
+    }
+  ]
+}

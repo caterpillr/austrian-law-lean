@@ -400,5 +400,9 @@
   {"kurz": "Öffnungszeitengesetz 2003", "gesetzesnummer": "20002816", "titel": "Öffnungszeitengesetz 2003"},
   {"kurz": "KGEG", "gesetzesnummer": "20001054", "titel": "Kriegsgefangenenentschädigungsgesetz"},
   {"kurz": "PolBEG", "gesetzesnummer": "10000978", "titel": "Polizeibefugnis-Entschädigungsgesetz"},
-  {"kurz": "VOEG", "gesetzesnummer": "20005369", "titel": "Verkehrsopfer-Entschädigungsgesetz"}
+  {"kurz": "VOEG", "gesetzesnummer": "20005369", "titel": "Verkehrsopfer-Entschädigungsgesetz"},
+  {"kurz": "HG", "gesetzesnummer": "20004626", "titel": "Hochschulgesetz 2005"},
+  {"kurz": "IntG", "gesetzesnummer": "20009891", "titel": "Integrationsgesetz"},
+  {"kurz": "TÄG", "gesetzesnummer": "20011642", "titel": "Tierärztegesetz"},
+  {"kurz": "ZTG 2019", "gesetzesnummer": "20010625", "titel": "Ziviltechnikergesetz 2019"}
 ]}

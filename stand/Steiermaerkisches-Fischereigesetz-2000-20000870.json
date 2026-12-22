@@ -12,7 +12,8 @@
       "nummer": "9",
       "dokumentnummer": "LST40036621",
       "dateien": [
-        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean",
+        "AustrianLawLean/StmkFischG/Fischerkarte.lean"
       ],
       "land": "Steiermark",
       "historisch": [
@@ -33,9 +34,67 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean",
+        "AustrianLawLean/StmkFischG/Fischerkarte.lean"
       ],
       "land": "Steiermark"
+    },
+    {
+      "kurz": "Steiermärkisches Fischereigesetz 2000",
+      "gesetzesnummer": "20000870",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LST40016584",
+      "hash": "sha256:2b5c22589baa28e01846be572b611beb8e676003007c3caa0988e2b8e4b5df4b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/StmkFischG/Fischerkarte.lean"
+      ]
+    },
+    {
+      "kurz": "Steiermärkisches Fischereigesetz 2000",
+      "gesetzesnummer": "20000870",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LST40033148",
+      "hash": "sha256:b3869b6fb492e227971940e6cdd3f7bca1dbb603a6fb548ccc8419a24795b50e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/StmkFischG/Fangregeln.lean"
+      ]
+    },
+    {
+      "kurz": "Steiermärkisches Fischereigesetz 2000",
+      "gesetzesnummer": "20000870",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LST40035346",
+      "hash": "sha256:31b6fe7f68696337a063968b67dbe0188bee61cc066ad255d9f695f0653bab60",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/StmkFischG/Fischerkarte.lean",
+        "AustrianLawLean/StmkFischG/Fangregeln.lean"
+      ]
+    },
+    {
+      "kurz": "Steiermärkisches Fischereigesetz 2000",
+      "gesetzesnummer": "20000870",
+      "art": "§",
+      "nummer": "26a",
+      "dokumentnummer": "LST40016607",
+      "hash": "sha256:a4fa89bcd1e42af358f083ded7d247e4cf4f3c6b91bb46c1ea2d0548a82558fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/StmkFischG/Fangregeln.lean"
+      ]
     }
   ]
 }
