@@ -18,10 +18,10 @@ Eine Funktion, `tools/katalog.py` `kennzahlen`; Bild, Kartendaten (das Skript im
 |---|---:|---:|---:|
 | vorher (ein Anteil) | 13 934 | 269 513 | 5,17 % |
 | alle Bestimmungen | 13 934 | 269 513 | 5,17 % |
-| Regelungsgehalt | 13 882 | 211 274 | 6,57 % |
+| Regelungsgehalt | 13 891 | 211 283 | 6,57 % |
 
-Abgezogen: 57 312 Bestimmungen aus Staatsverträgen und Geltungsbereich, 927 aus Katalogen, 0 aus Vordrucken. 52 Bestimmungen im
-Modell liegen in nicht mitgezählten Verträgen.
+Abgezogen: 57 303 Bestimmungen aus Staatsverträgen und Geltungsbereich, 927 aus Katalogen, 0 aus Vordrucken. 43 Bestimmungen im
+Modell liegen in nicht mitgezählten Verträgen. (Stand vor der Review-Behebung: 13 882 von 211 274, 57 312 abgezogen.)
 
 ## Datei `site/katalog.json`
 * Eingestuft: 31 Lehrplan-Verordnungen (543, Dokumentliste) und 192 Ausbildungsordnungen (384, Schätzung zwei je Verordnung).
@@ -38,16 +38,38 @@ Modell liegen in nicht mitgezählten Verträgen.
 * `verify/test_katalog.py` (neu, in `check_sources.sh`), `test_umfang_karte.py` (angepasst), `test_gruppen_formal.py`,
   `test_gesetzesgruppen.py`: bestanden. Geprüft werden Gesetzesnummern, Titel, Zahl kleiner als Dokumentzahl, Pflichtfelder,
   Doppelte und dass eine eingestufte Bestimmung nicht zugleich im Modell zählen kann.
+* Behebung (siehe unten): `tsc` (strict, gegen `astro/client`) über `umfangkarte.ts` ohne Fehler, `site/build.py` einmal gelaufen.
 * Gesetzesnummern, Titel und Gesamtzahlen gegen `site/umfang.json`. Ein Zwischenspeicher mit Dokumentlisten der Kandidaten liegt
   nicht vor; die Katalogzahlen stammen unverändert aus der Kandidatenliste (keine RIS-Abrufe).
 * Ein Lauf von `site/build.py`; Sätze und Tabellen im erzeugten HTML gesehen.
 
 ## Nicht geprüft und offen
-* Kein Gate, kein Astro-Bau, keine Sicht im Browser (`web/node_modules` ist hier nicht nutzbar); das geänderte
-  `umfangkarte.ts` ist nur auf Syntax geprüft, nicht auf Typen.
+* Kein Gate, kein Astro-Bau, keine Sicht im Browser; kein Renderer für das Bild (Vergleich nur rechnerisch).
 * Katalog-Anteile auf der Karte stehen im Tooltip und in der Detailzeile, ohne Schraffur.
 * Aufteilung je Anlage bei den offenen Einträgen; Prüfungsaufgaben in den Ausbildungsordnungen; Landesrecht.
-* Als Ausnahme bei den Verträgen steht nur die EMRK (Beispiel in AGENTS.md). Im Modell stehen auch Bestimmungen aus Staatsvertrag
-  von Wien und St. Germain, ADR, Fristenübereinkommen und Pariser Verbandsübereinkunft; ob sie zum Ziel zählen, ist zu entscheiden.
-* `site/umfang.svg` ist neu erzeugt und von 478 auf 568 KiB gewachsen; neu daran sind zwei Textzeilen, der Rest kommt vom
-  aktuellen Stand.
+* Staatsvertrag von Wien: Nach dem RIS-Text im lokalen Zwischenspeicher sind außer Art 7 (Z 2 bis 4) auch Art 4, 8, 9 und 10
+  als „Verfassungsbestimmung“ (BVG BGBl. Nr. 59/1964) bezeichnet (Art 10 nicht im Einzelnen gelesen). Im Ziel steht nach der
+  Vorgabe nur Art 7; ob die anderen dazukommen, ist zu entscheiden. Im Modell steht keiner davon.
+* Fristenberechnungs-Übereinkommen, ADR samt Sondervereinbarungen und Pariser Verbandsübereinkunft: eigenes späteres Vorhaben.
+* Stundentafeln in den Lehrplan-Anlagen sind noch nicht formalisiert und nicht je Anlage geprüft (Stichproben).
+* `site/umfang.svg` (README) ist eine eingecheckte Momentaufnahme und wird nicht gegen `stand/` geprüft (sonst schlüge jeder
+  Modell-PR fehl); die Webseite zeichnet das Bild beim Bau neu. Größe 477 245 Byte (466 KiB).
+
+## Review und Behebung
+Review: `reviews/2026-12-22-katalog-kennzahlen-review.md`. Alle Befunde nachgeprüft; sie trafen zu.
+
+| Nr. | Befund | Behebung |
+|---:|---|---|
+| 1 | „Vordrucke“ als abgezogen genannt, obwohl 0 | Texte in Bild, Karte und Seite aus den Zahlen; offene Fälle in einem Satz: zählen voll |
+| 2 | Stundentafeln in Katalog-Anlagen verschwiegen | Feld `rahmen_offen`, Satz auf der Seite und in DEVELOPMENT.md; Zählung je Bestimmung bleibt |
+| 3 | nur ein Eintrag je Gesetz, Anlagen-Prüfung zu grob | mehrere Einträge, Summe höchstens die Dokumentzahl, Bezeichnung nicht doppelt; `anlagen` grenzt ein |
+| 4 | Verfassungsrang in Verträgen fiel aus dem Ziel | St. Germain Art 62–69 und StV Wien Art 7 mit Dokumentnummern und Beleg; § 0 (Wien) zählt nicht |
+| 5 | Tests blieben bei Löschen grün | Mindestmenge, Summen gegen die Datei, Verträge im Ziel; acht Gegenproben |
+| 6 | fehlende Negativfälle, Seite ungetestet | Negativfälle ergänzt; Text der Seite nach `katalog.seite` (testbar) |
+| 7 | eingechecktes Bild veraltet | Webseite zeichnet das Bild beim Bau neu; README-Datei bleibt Momentaufnahme (siehe offen) |
+| 8 | Bild 568 KiB | kleine Kästen je Farbe in einem `<path>`: 581 310 → 477 245 Byte; je Farbe und Lage dieselben 4 351 Kästen (Python-Vergleich) |
+| 9 | Ärzte-AusbildungsO und zwei Lehrpläne fehlten | `bekannte_luecken`, auf der Seite genannt (ohne erfundene Zahl) |
+| 10 | RIS-Link fest Bundesnormen | Link nach Rechtskreis |
+| 11 | Tooltip mehrdeutig | „n Bestimmungen sind Katalog (zählen nicht …)“, Schätzung mit „etwa“ |
+| 12 | „ohne Staatsverträge“ ungenau | „ohne Kataloge und die meisten Staatsverträge samt Geltungsbereich“ |
+| 13 | sechsmal EMRK, „Dokumentliste“ unklar | Verträge gruppiert genannt; „Zahl im RIS gezählt“ |
