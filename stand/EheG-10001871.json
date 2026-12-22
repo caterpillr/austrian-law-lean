@@ -154,6 +154,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/EO/Ehewohnung382j.lean",
         "AustrianLawLean/EheG/Aufteilung.lean"
       ]
     },

@@ -204,12 +204,15 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/EO/Ehewohnung382j.lean",
         "AustrianLawLean/EO/Gewaltschutz.lean",
         "AustrianLawLean/EO/Gewaltschutz382b.lean",
+        "AustrianLawLean/EO/Verfuegungsbewilligung391.lean",
         "AustrianLawLean/Faelle/StreitInDerWohnung.lean",
         "AustrianLawLean/Fragen/Gewaltschutz.lean"
       ],
       "historisch": [
+        "NOR12041163",
         "NOR40105210",
         "NOR40217860"
       ]
@@ -226,7 +229,11 @@
       "dateien": [
         "AustrianLawLean/EO/Gewaltschutz.lean",
         "AustrianLawLean/EO/Gewaltschutzverfahren382f.lean",
+        "AustrianLawLean/EO/Mietzins382k.lean",
         "AustrianLawLean/Faelle/StreitInDerWohnung.lean"
+      ],
+      "historisch": [
+        "NOR40046914"
       ]
     },
     {
@@ -1089,6 +1096,7 @@
       "dateien": [
         "AustrianLawLean/EO/Abbruch277b.lean",
         "AustrianLawLean/EO/Haft360.lean",
+        "AustrianLawLean/EO/Haft386.lean",
         "AustrianLawLean/EO/Handlung353.lean",
         "AustrianLawLean/EO/Herausgabe346.lean",
         "AustrianLawLean/EO/Unterlassung355.lean",
@@ -6035,6 +6043,7 @@
         "AustrianLawLean/EO/Drittschuldnererklaerung300a.lean",
         "AustrianLawLean/EO/Ueberweisung303.lean",
         "AustrianLawLean/EO/Unternehmen341.lean",
+        "AustrianLawLean/EO/Verfuegungsvollzug383.lean",
         "AustrianLawLean/EO/Vermoegensrecht326.lean"
       ]
     },
@@ -6049,7 +6058,8 @@
       "hash_stand": "2026-12-21",
       "dateien": [
         "AustrianLawLean/EO/Drittschuldnererklaerung300a.lean",
-        "AustrianLawLean/EO/Unternehmen341.lean"
+        "AustrianLawLean/EO/Unternehmen341.lean",
+        "AustrianLawLean/EO/Verfuegungsvollzug383.lean"
       ]
     },
     {
@@ -6750,7 +6760,8 @@
       "hash_stand": "2026-12-21",
       "dateien": [
         "AustrianLawLean/EO/Handlung353.lean",
-        "AustrianLawLean/EO/Unterlassung355.lean"
+        "AustrianLawLean/EO/Unterlassung355.lean",
+        "AustrianLawLean/EO/Verfuegungsvollzug383.lean"
       ],
       "historisch": [
         "NOR12021304"
@@ -6769,6 +6780,7 @@
         "AustrianLawLean/EO/Haft360.lean",
         "AustrianLawLean/EO/Handlung353.lean",
         "AustrianLawLean/EO/Unterlassung355.lean",
+        "AustrianLawLean/EO/Verfuegungsvollzug383.lean",
         "AustrianLawLean/EO/Willenserklaerung367.lean"
       ],
       "historisch": [
@@ -6788,6 +6800,7 @@
         "AustrianLawLean/EO/Haft360.lean",
         "AustrianLawLean/EO/Handlung353.lean",
         "AustrianLawLean/EO/Unterlassung355.lean",
+        "AustrianLawLean/EO/Verfuegungsvollzug383.lean",
         "AustrianLawLean/EO/Willenserklaerung367.lean"
       ]
     },
@@ -6802,7 +6815,8 @@
       "hash_stand": "2026-12-21",
       "dateien": [
         "AustrianLawLean/EO/Handlung353.lean",
-        "AustrianLawLean/EO/Unterlassung355.lean"
+        "AustrianLawLean/EO/Unterlassung355.lean",
+        "AustrianLawLean/EO/Verfuegungsvollzug383.lean"
       ]
     },
     {
@@ -6816,7 +6830,8 @@
       "hash_stand": "2026-12-21",
       "dateien": [
         "AustrianLawLean/EO/Handlung353.lean",
-        "AustrianLawLean/EO/Unterlassung355.lean"
+        "AustrianLawLean/EO/Unterlassung355.lean",
+        "AustrianLawLean/EO/Verfuegungsvollzug383.lean"
       ]
     },
     {
@@ -6829,7 +6844,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/EO/Unterlassung355.lean"
+        "AustrianLawLean/EO/Unterlassung355.lean",
+        "AustrianLawLean/EO/Verfuegungsvollzug383.lean"
       ]
     },
     {
@@ -6869,7 +6885,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/EO/Haft360.lean"
+        "AustrianLawLean/EO/Haft360.lean",
+        "AustrianLawLean/EO/Haft386.lean"
       ]
     },
     {
@@ -6923,7 +6940,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/EO/Haft360.lean"
+        "AustrianLawLean/EO/Haft360.lean",
+        "AustrianLawLean/EO/Haft386.lean"
       ]
     },
     {
@@ -6975,7 +6993,12 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/EO/Unterlassung355.lean"
+        "AustrianLawLean/EO/Unterlassung355.lean",
+        "AustrianLawLean/EO/Widerspruch397.lean"
+      ],
+      "historisch": [
+        "NOR12021350",
+        "NOR40163877"
       ]
     },
     {
@@ -6988,7 +7011,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/EO/Unterlassung355.lean"
+        "AustrianLawLean/EO/Unterlassung355.lean",
+        "AustrianLawLean/EO/Widerspruch397.lean"
       ]
     },
     {
@@ -7056,7 +7080,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
-        "AustrianLawLean/EO/Sicherstellung370.lean"
+        "AustrianLawLean/EO/Sicherstellung370.lean",
+        "AustrianLawLean/EO/Verfuegungsantrag389.lean",
+        "AustrianLawLean/EO/Verfuegungskosten393.lean"
       ]
     },
     {
@@ -7114,7 +7140,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
-        "AustrianLawLean/EO/Sicherungsexekution374.lean"
+        "AustrianLawLean/EO/Sicherungsexekution374.lean",
+        "AustrianLawLean/EO/Verfuegungskosten393.lean"
       ]
     },
     {
@@ -7172,6 +7199,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/EO/Ehewohnung382j.lean",
         "AustrianLawLean/EO/Gewaltschutz382b.lean",
         "AustrianLawLean/EO/Verfuegung378.lean"
       ],
@@ -7190,7 +7218,9 @@
       "hash_stand": "2026-12-22",
       "dateien": [
         "AustrianLawLean/EO/Geldsicherung379.lean",
-        "AustrianLawLean/EO/Sicherungsmittel382.lean"
+        "AustrianLawLean/EO/Haft386.lean",
+        "AustrianLawLean/EO/Sicherungsmittel382.lean",
+        "AustrianLawLean/EO/Verfuegungsvollzug383.lean"
       ]
     },
     {
@@ -7216,7 +7246,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/EO/Ehewohnung382j.lean",
         "AustrianLawLean/EO/Sicherungsmittel382.lean",
+        "AustrianLawLean/EO/Verfuegungsvollzug383.lean",
         "AustrianLawLean/EO/VorlaeufigerUnterhalt382a.lean"
       ],
       "historisch": [
@@ -7233,6 +7265,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/EO/Unterhaltsaufhebung399a.lean",
         "AustrianLawLean/EO/VorlaeufigerUnterhalt382a.lean"
       ]
     },
@@ -7246,7 +7279,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
-        "AustrianLawLean/EO/Gewaltschutzverfahren382f.lean"
+        "AustrianLawLean/EO/Gewaltschutzverfahren382f.lean",
+        "AustrianLawLean/EO/Verfuegungsbewilligung391.lean"
+      ],
+      "historisch": [
+        "NOR40217861"
       ]
     },
     {
@@ -7259,7 +7296,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/EO/Ehewohnung382j.lean",
         "AustrianLawLean/EO/Gewaltschutzverfahren382f.lean"
+      ],
+      "historisch": [
+        "NOR40105211"
       ]
     },
     {
@@ -7273,6 +7314,322 @@
       "hash_stand": "2026-12-22",
       "dateien": [
         "AustrianLawLean/EO/Gewaltschutzvollzug382i.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "382j",
+      "dokumentnummer": "NOR40233902",
+      "hash": "sha256:9270899d86e0fda23ba065d9e737013c89d19d08e97bc9b84aced721b8975605",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Ehewohnung382j.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "382k",
+      "dokumentnummer": "NOR40233900",
+      "hash": "sha256:e2967b1e59fbed287666a2b6ae84f170cee472d46935bfe325f0170f04c56269",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Mietzins382k.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "383",
+      "dokumentnummer": "NOR40233903",
+      "hash": "sha256:50690d8711ecf0d5a9d6bf780db522524bde3df2e77fb560f54709773fb181b8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Verfuegungsvollzug383.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "384",
+      "dokumentnummer": "NOR40233904",
+      "hash": "sha256:7da1f3c7402a85cd9eb5803c94fb1804da4b6682708ef10041b7a6cf904eb2a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Verfuegungsvollzug383.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "385",
+      "dokumentnummer": "NOR40237137",
+      "hash": "sha256:6d3067db7d86cf08b2d06b9fca53337b6a9f83b21b27b9e825543aa6781f8c1b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Verfuegungsvollzug383.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "386",
+      "dokumentnummer": "NOR40233906",
+      "hash": "sha256:c9a6f5cd4f402a97e407dbe55add1fff5f9b011706d601a258f56556ce5a0f21",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Haft386.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "387",
+      "dokumentnummer": "NOR40233907",
+      "hash": "sha256:03cd63444d3caf66c544b1589a1db0e11e8093c8f830de63cdcc01dd99c2d5a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Verfuegungsgericht387.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "388",
+      "dokumentnummer": "NOR12021341",
+      "hash": "sha256:faaad1861134926aa791aaf155b979b608c7f4ef1368abb903f2e415144556c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Verfuegungsgericht387.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "389",
+      "dokumentnummer": "NOR40254172",
+      "hash": "sha256:9f6138148e602383256d086790337ae3202cf15063147c644c1ef13eda9638f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Verfuegungsantrag389.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "389a",
+      "dokumentnummer": "NOR40187932",
+      "hash": "sha256:435bc1141f009054706479821537554b6233f4b62feb645531a16cca4d7ea163",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Verfuegungsantrag389.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "390",
+      "dokumentnummer": "NOR40237138",
+      "hash": "sha256:2440cf943d2112b15676ee3197e233344f56f1bd4be136801a34577f0317b17b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Verfuegungsantrag389.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "391",
+      "dokumentnummer": "NOR40233909",
+      "hash": "sha256:32ddf4e98e82d71ffae75e2b66785eed5e9045fab9e124d44a9d7916e96e2db0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Verfuegungsbewilligung391.lean"
+      ],
+      "historisch": [
+        "NOR12021344",
+        "NOR40217862"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "392",
+      "dokumentnummer": "NOR40233910",
+      "hash": "sha256:6d58afbd261969dbda4723520e9aa0e7efafb02f032d4a783959504c4f6c2721",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Verfuegungsbewilligung391.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "395",
+      "dokumentnummer": "NOR40233913",
+      "hash": "sha256:ae8b02980920a5705d01bea799cc3e5900ee004fd5a53208fadf912b29ad8e12",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Verfuegungsbewilligung391.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "396",
+      "dokumentnummer": "NOR40234182",
+      "hash": "sha256:b85efe8ee355804c83010afbcb45aac750c5e910c0c3fa1deb880a3dd71943e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Verfuegungsbewilligung391.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "393",
+      "dokumentnummer": "NOR40233911",
+      "hash": "sha256:b531209e663b38dd426775403419163db06df4eb82137285e200eb2c838a749d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Verfuegungskosten393.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "394",
+      "dokumentnummer": "NOR40237139",
+      "hash": "sha256:2b188559d27202a3cef64dffd58ab36556da7ba910d2958716bbc6bf843ab5ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Verfuegungskosten393.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "400",
+      "dokumentnummer": "NOR40233939",
+      "hash": "sha256:b7008098985158f5590a2f7276d538f7508b1ed2d65ad5e076b057da185ac801",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Verfuegungskosten393.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "399",
+      "dokumentnummer": "NOR40217864",
+      "hash": "sha256:a09efa3951588017b63036159e126091945a36c1cf58691c7b8c6297b536713d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Aufhebung399.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "399c",
+      "dokumentnummer": "NOR40233938",
+      "hash": "sha256:983480de1a989eadccc16308fec6faba0e1b1d56adbf163580dbda1d38801eb5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Aufhebung399.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "401",
+      "dokumentnummer": "NOR40237140",
+      "hash": "sha256:794b5063e04ca694d467c5eba887e75f22e98a50d4f294c74ca2e7922ecae505",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Aufhebung399.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "399a",
+      "dokumentnummer": "NOR40233936",
+      "hash": "sha256:99d98e80c12c93a924405a778e86d2c58544e6240df119c9c74e62ae93cb9aaf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Unterhaltsaufhebung399a.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "399b",
+      "dokumentnummer": "NOR40233937",
+      "hash": "sha256:2522a5bb189c61f96194a7e42a060de1810454a451aff3be4a5a4526cab8cd70",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Unterhaltsaufhebung399a.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "402",
+      "dokumentnummer": "NOR40233941",
+      "hash": "sha256:40745506b42ffeef140068b659f212b903f4291833924b9f42520e3fb6b58856",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Verfuegungsrekurs402.lean"
       ]
     }
   ],
