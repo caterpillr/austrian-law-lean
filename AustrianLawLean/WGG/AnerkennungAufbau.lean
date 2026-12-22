@@ -57,7 +57,7 @@ Nicht übernommen (keine Rechenregel zu §§ 1 bis 6):
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * § 1 Abs 2 Satz 2 nimmt die Gewerbeordnung für Bauvereinigungen ohne Einschränkung aus; RS0083235 bezieht die Ausnahme auf zugelassene Tätigkeiten. Für nicht zugelassene Tätigkeiten gibt das Modell ‚offen‘.
-* § 3 verlangt ein Gesamturteil nach dem Aufbau; Eignung und Zuverlässigkeit von Eigentümern und Organwaltern und die wirtschaftliche Leistungsfähigkeit sind mit ‚insbesondere‘ genannt. Das Modell liest sie als Gegenstände des Gesamturteils, nicht als notwendige Voraussetzungen (Lesart): Es entscheidet allein das Gesamturteil (`eignung3_gesamturteil_entscheidet`).
+* § 3 verlangt ein Gesamturteil nach dem Aufbau; Eignung und Zuverlässigkeit von Eigentümern und Organwaltern und die wirtschaftliche Leistungsfähigkeit sind mit ‚insbesondere‘ genannt. Das Modell liest sie als Gegenstände des Gesamturteils, nicht als notwendige Voraussetzungen (Lesart); das Gesamturteil selbst ist eine Wertung ohne Rechenregel und nicht modelliert.
 * § 5 Abs 1 Satz 2 sagt nur, was unter den Voraussetzungen gilt; sonst ist es offen.
 * § 6 Abs 1 Satz 3 sagt nicht, wie viele Stimmen bei Mehrheit von Gebietskörperschaften zulässig sind.
 
@@ -72,10 +72,11 @@ Nicht übernommen (keine Rechenregel zu §§ 1 bis 6):
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 104 Mutanten, 99 gültig, 94 getötet, 5 überlebt, 5 ungültig. Die 5 Überlebenden vertauschen die Argumente von `Wertung.und` (gleichwertig, das Und ist kommutativ). Ohne brechenden Mutanten: die Sätze über unerhebliche Umstände, die Sätze zu `eignung3` (keine Mutante, jede andere Funktion widerspricht `eignung3_gesamturteil_entscheidet`) und `richtlinien_beispiele`, `anhoerung5_beispiele` (die Definitionen erreicht das Werkzeug nicht; gezielte Mutanten, `any` statt `all` und ein festes Ergebnis, scheitern).
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 104 Mutanten, 99 gültig, 94 getötet, 5 überlebt, 5 ungültig. Die 5 Überlebenden vertauschen die Argumente von `Wertung.und` (gleichwertig, das Und ist kommutativ). Ohne brechenden Mutanten: die Sätze über unerhebliche Umstände, `richtlinien_beispiele`, `anhoerung5_beispiele` (die Definitionen erreicht das Werkzeug nicht; gezielte Mutanten, `any` statt `all` und ein festes Ergebnis, scheitern).
 
 ## Nicht modelliert
 
+* @nicht-modelliert p3/t1: Gesamturteil über die Eignung (‚als geeignet erscheinen‘); die genannten Umstände sind dessen Gegenstände, Schwellen oder eine Verknüpfung nennt der Text nicht.
 * @nicht-modelliert p2/t1/satz1: Einleitungssatz der Begriffsbestimmungen; die Begriffe stehen in den Ziffern.
 * Die Wertungen (Eignung, zeitgemäße Wohnbedürfnisse) und die Erlassung der Verordnung nach § 5 Abs 2.
 
@@ -311,23 +312,7 @@ theorem istHeim_beispiele :
     istHeim ⟨.ja, ⟨.ja, false, false, false, .ja⟩, false, true⟩ = .nein ∧
     istHeim ⟨.offen, ⟨.ja, false, false, false, .ja⟩, true, false⟩ = .offen := by decide
 
-/-! ## §§ 3 und 4: Eignung und Vertrag -/
-
-/-- § 3: Erscheint die Bauvereinigung nach ihrem Aufbau als geeignet? Es entscheidet das Gesamturteil. Die mit „insbesondere“ genannten Umstände
-    (Eignung und Zuverlässigkeit von Eigentümern und Organwaltern; wirtschaftliche Leistungsfähigkeit, insbesondere Eigenkapitalausstattung nach § 6)
-    gehören zu seinen Gegenständen, sind aber keine selbstständigen Voraussetzungen (Lesart): Fehlt einer und steht das Gesamturteil nicht fest, ist es
-    offen.
-
-    @key p3/t1 -/
-def eignung3 (_eigentuemerUndOrganwalter _wirtschaftlicheLeistungsfaehigkeit gesamturteil : Wertung) : Wertung := gesamturteil
-
-/-- Die genannten Umstände ersetzen das Gesamturteil nicht (ausgewiesen: entfaltet `eignung3`). -/
-theorem eignung3_gesamturteil_entscheidet (e w g : Wertung) : eignung3 e w g = g := rfl
-
-/-- Ein fehlender Umstand allein verneint nicht; steht das Gesamturteil fest, gilt es. -/
-theorem eignung3_beispiele :
-    eignung3 .ja .ja .ja = .ja ∧ eignung3 .nein .ja .offen = .offen ∧ eignung3 .ja .nein .offen = .offen ∧ eignung3 .nein .ja .ja = .ja ∧
-    eignung3 .ja .ja .nein = .nein := by decide
+/-! ## § 4: Vertrag -/
 
 /-- § 4: Genossenschaftsvertrag, Gesellschaftsvertrag oder Satzung muss dem Gesetz entsprechen und den örtlichen Geschäftsbereich festlegen.
 

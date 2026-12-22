@@ -78,7 +78,7 @@ Alle 16 Befunde wurden am Normtext geprüft (`tools/saetze.py`) und übernommen.
 1. § 9a Abs 1 mit Abs 4: Lesart als Eingabe (`wirkung9a`, `angehoerigeWieOrganmitglied`, Voreinstellung offen); beide Argumente im Kopf; Angehörige mit eigener Kapitaleinlage sind als Eingabe erfasst (`angehoeriger_lesart_ja`, `wirkung9a_angehoerige`).
 2. § 7 Abs 4: `zustimmungNoetig4` hat den Gegenstand als Eingabe (`Gegenstand4`, `ausnahme4`); `zustimmungNoetig4_folgt_abs4a_4b`.
 3. § 10 Abs 2: Spannung und Doc-Kommentar nennen § 10a Abs 1 lit a, Abs 2 lit a, Abs 3; `none` heißt nur, dass § 10 Abs 2 nichts sagt.
-4. § 3: `eignung3` folgt allein dem Gesamturteil; die genannten Umstände sind keine Voraussetzungen (Parameter ohne Wirkung, ausgewiesen: `eignung3_gesamturteil_entscheidet`).
+4. § 3: `eignung3` gestrichen, die Stelle ist mit Grund nicht modelliert (reines Gesamturteil; eine Funktion mit unwirksamen Parametern wäre keine Regel).
 5. § 7 Abs 6a: Nur ein erhöhter Wert ergibt offen.
 6. § 2 Z 1: `errichtungOrdnungsgemaess1` gestrichen; `errichtungVonBefugtenNoetig` sagt nur, ob die Ziffer eine Befugnis verlangt.
 7. § 9a Abs 3: `wirkung9a` nimmt je Bauvereinigung `Zustimmung9a` (Einzelzustimmung oder `gedecktDurchErmaechtigung`).
