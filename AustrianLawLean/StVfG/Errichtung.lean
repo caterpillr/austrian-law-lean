@@ -73,19 +73,23 @@ auf parlament.gv.at am 22. 12. 2026.
 
 * **Zwei Aufklärungen über die Alternativen (`zwei_alternativen_offen`):** Haben beide ärztlichen Personen an verschiedenen Tagen
   über die Behandlungsalternativen aufgeklärt, sagt der Text nicht, ab welcher die fünf Jahre laufen. Liegt die Errichtung zwischen
-  den beiden Enden und steht kein anderer Mangel fest, bleibt das Ergebnis offen (`fristendeOffen`).
+  den beiden Enden und steht kein anderer Mangel fest, bleibt das Ergebnis offen (`fristendeOffen`). Dasselbe gilt für eine
+  Aufklärung an einem dritten Tag (`ergaenzende_aufklaerung_offen`).
 * **Ein freier Tag am Ende (`fristende_frei`):** Endet ein Jahr oder die Fünfjahresfrist rechnerisch an einem Samstag, Sonntag oder
   Feiertag, ist offen, ob die Frist bis zum nächsten Werktag reicht. Beim Jahr wirkt sich das nur ohne gültige Bestätigung aus,
   und ein feststehender Mangel geht immer vor.
 * **Prüfreihenfolge (ausgewiesen, folgt aus der Reihenfolge in `pruefe`):** Eine feststehend überschrittene Fünfjahresfrist, eine
   nach Ablauf des Jahres fehlende Bestätigung, eine nicht vorangegangene Aufklärung und eine verneinte oder offene Wertung des § 6
   führen nie zu `zulaessigImModell` (`fuenf_jahre_ohne_ausweg`, `ohne_bestaetigung_nach_einem_jahr`,
-  `zulaessig_nur_nach_aufklaerung`, `offen_nie_zulaessig`).
+  `zulaessig_nur_nach_aufklaerung`, `errichtung_offen_nie_zulaessig`).
 * **Fünfjahresgrenze nicht rückwirkend (`vor_novelle_keine_fuenfjahresgrenze`, ausgewiesen):** Für eine Errichtung vor dem
   30. Juli 2026 greift sie nicht (§ 14 Abs 2). Praktisch kann sie frühestens 2027 greifen, fünf Jahre nach dem Inkrafttreten des
   Gesetzes.
 
-**Annahmen (Lesarten):** (1) Das StVfG ordnet keine Fristberechnung an. ‚Frühestens zwölf Wochen nach‘ heißt nach der Lesart
+**Annahmen (Lesarten):** (1) Das StVfG ordnet keine Fristberechnung an. Für die Lesart `nachFristablauf` spricht § 902 Abs 2 ABGB
+(`NOR12018626`): „Das Ende einer nach Wochen, Monaten oder Jahren bestimmten Frist fällt auf denjenigen Tag der letzten Woche oder
+des letzten Monats, welcher nach seiner Benennung oder Zahl dem Tage des Ereignisses entspricht, mit dem der Lauf der Frist
+beginnt“; die zwölf Wochen enden dann erst mit Ablauf dieses Tages. Ob ‚frühestens … nach‘ dasselbe heißt, sagt § 902 nicht. ‚Frühestens zwölf Wochen nach‘ heißt nach der Lesart
 `tagGleicherBenennung` frühestens am Tag, der 84 Tage nach der ersten Aufklärung liegt (derselbe Wochentag zwölf Wochen später),
 nach der Lesart `nachFristablauf` erst am Tag danach; ebenso für zwei Wochen (14 Tage). Rechtsprechung oder Materialien zur
 Zählung: keine gefunden. Diese Wartefrist ist ein bloßer Zeitablauf vor der frühesten Errichtung und wird nicht verschoben (Lesart;
@@ -94,11 +98,15 @@ gültig“ und „innerhalb von fünf Jahren nach“ reichen mindestens bis eins
 später (`Datum.plusJahre`, Vorbild § 902 Abs 2 ABGB, Analogie). Ist dieser Tag ein Samstag, Sonntag oder Feiertag, ist offen, ob
 das Ende auf den nächsten Werktag rückt (§ 903 ABGB, Art 5 EuFrÜb; der Text ordnet es nicht an): `fristRechtzeitig` gibt dort
 `offen`. (3) Die „erste“ Aufklärung ist die frühere der beiden; beide und die Aufklärung über die Behandlungsalternativen gehen der
-Errichtung voran, und keine liegt vor der ersten (§ 7 Abs 1 „voranzugehen“; am Tag der Errichtung selbst genügt im Modell). Klären beide ärztlichen Personen über
-die Behandlungsalternativen auf, ist offen, ab welcher Aufklärung die fünf Jahre laufen; die Materialien sagen dazu nichts. (4) Auch
+Errichtung voran, und keine liegt vor der ersten (§ 7 Abs 1 „voranzugehen“; am Tag der Errichtung selbst genügt im Modell). Über
+die Alternativen klärt eine der zwei ärztlichen Personen auf (§ 7 Abs 3), der Tag ist also der der ersten oder der zweiten
+Aufklärung. Ein anderer Tag gilt als spätere ergänzende Aufklärung: Ob sie die fünf Jahre neu beginnen lässt, sagt der Text nicht;
+das Modell entscheidet nur, wenn alle in Frage kommenden Tage dasselbe ergeben, sonst `offen`. Klären beide ärztlichen Personen
+über die Behandlungsalternativen auf, ist offen, ab welcher Aufklärung die fünf Jahre laufen; die Materialien sagen dazu nichts. (4) Auch
 die zwei Wochen bei terminaler Phase laufen ab der ersten Aufklärung (Lesart; der zweite Satz sagt nur „nach zwei Wochen“, der VfGH
 spricht davon, dass die Wartefrist von zwölf Wochen »auf zwei Wochen verkürzt« ist). (5) Das StVfG gilt seit 1. Jänner 2022
-(§ 14 Abs 1); für frühere Tage gibt die Prüfung `vorInkrafttreten`.
+(§ 14 Abs 1); für frühere Tage gibt die Prüfung `vorInkrafttreten`. Ob eine Aufklärung aus der Zeit davor als Aufklärung nach
+§ 7 zählt, entscheidet das Modell nicht (`aufklaerungVorInkrafttretenOffen`).
 
 ## Nicht modelliert
 
@@ -225,13 +233,15 @@ inductive Ergebnis where
   | fuenfJahreVerstrichen
   /-- § 8 Abs 1 dritter Satz: mehr als ein Jahr nach der zweiten Aufklärung und keine gültige Bestätigung. -/
   | bestaetigungFehlt
-  /-- § 8 Abs 1 dritter oder fünfter Satz: Ob eine Frist noch läuft, ist offen (freier Tag am Ende oder zwei Aufklärungen über die
-      Behandlungsalternativen; Annahmen 2 und 3). -/
+  /-- § 8 Abs 1 dritter oder fünfter Satz: Ob eine Frist noch läuft, ist offen (freier Tag am Ende, zwei Aufklärungen über die
+      Behandlungsalternativen oder eine ergänzende; Annahmen 2 und 3). -/
   | fristendeOffen
   /-- § 6: Eine Wertung ist verneint. -/
   | voraussetzungVerneint
   /-- § 6: Eine Wertung ist nicht entschieden; das Modell entscheidet nicht. -/
   | wertungOffen
+  /-- Die erste Aufklärung liegt vor dem Inkrafttreten des Gesetzes (Annahme 5). -/
+  | aufklaerungVorInkrafttretenOffen
   /-- Die modellierten Voraussetzungen sind erfüllt. -/
   | zulaessigImModell
   deriving DecidableEq, Repr
@@ -244,15 +254,18 @@ def jahresregelEingehalten (f : Errichtungsfall) : Wertung :=
       | some b => bestaetigungGueltig b f.errichtung
       | none => .nein)
 
-/-- § 8 Abs 1 fünfter Satz bei zwei Aufklärungen über die Behandlungsalternativen (Annahme 3): Gehen beide Zählungen gleich aus,
-    steht das Ergebnis fest, sonst ist es offen. -/
+/-- Die Tage, ab denen die fünf Jahre laufen können (Annahme 3): die angegebenen Aufklärungen über die Behandlungsalternativen
+    und, wenn eine davon weder der Tag der ersten noch der der zweiten Aufklärung ist (ergänzende Aufklärung), auch diese beiden. -/
+def alternativenTage (f : Errichtungsfall) : List Datum :=
+  let angegeben := f.behandlungsaufklaerung :: f.weitereBehandlungsaufklaerung.toList
+  if angegeben.all (fun t => t == f.ersteAufklaerung || t == f.zweiteAufklaerung) then angegeben
+  else angegeben ++ [f.ersteAufklaerung, f.zweiteAufklaerung]
+
+/-- § 8 Abs 1 fünfter Satz bei mehreren in Frage kommenden Tagen (Annahme 3): Gehen alle Zählungen gleich aus, steht das Ergebnis
+    fest, sonst ist es offen. -/
 def fuenfJahreEingehalten (f : Errichtungsfall) : Wertung :=
-  match f.weitereBehandlungsaufklaerung with
-  | none => fuenfJahresgrenzeEingehalten f.behandlungsaufklaerung f.errichtung
-  | some w =>
-      if fuenfJahresgrenzeEingehalten f.behandlungsaufklaerung f.errichtung = fuenfJahresgrenzeEingehalten w f.errichtung then
-        fuenfJahresgrenzeEingehalten w f.errichtung
-      else .offen
+  let w := fuenfJahresgrenzeEingehalten f.behandlungsaufklaerung f.errichtung
+  if (alternativenTage f).all (fun t => fuenfJahresgrenzeEingehalten t f.errichtung == w) then w else .offen
 
 /-- Die Wertungen des § 6 nach Kleene verknüpft. -/
 def wertungen (f : Errichtungsfall) : Wertung :=
@@ -282,6 +295,7 @@ def pruefe (l : Lesart) (f : Errichtungsfall) : Ergebnis :=
   else if wertungen f = .nein then .voraussetzungVerneint
   else if Wertung.und (fuenfJahreEingehalten f) (jahresregelEingehalten f) = .offen then .fristendeOffen
   else if wertungen f = .offen then .wertungOffen
+  else if Datum.lt f.ersteAufklaerung inkrafttretenGesetz then .aufklaerungVorInkrafttretenOffen
   else .zulaessigImModell
 
 /-! ## Allgemeine Sätze -/
@@ -334,12 +348,15 @@ theorem zulaessig_nur_nach_aufklaerung (l : Lesart) (f : Errichtungsfall) (h : p
 
 /-- § 6: Ist die Verknüpfung der Wertungen nicht `ja` (eine ist verneint oder offen), ist das Ergebnis nie
     `zulaessigImModell`. Insbesondere entscheidet das Modell keine offene Wertung zugunsten der Errichtung. -/
-theorem offen_nie_zulaessig (l : Lesart) (f : Errichtungsfall) (h : wertungen f ≠ .ja) :
+theorem errichtung_offen_nie_zulaessig (l : Lesart) (f : Errichtungsfall) (h : wertungen f ≠ .ja) :
     pruefe l f ≠ .zulaessigImModell := by
   intro hz
   unfold pruefe at hz
-  repeat (first | (split at hz <;> try cases hz) | cases hz)
-  cases hw : wertungen f <;> simp_all
+  cases hw : wertungen f
+  · exact h hw
+  all_goals
+    simp only [hw, reduceCtorEq, ↓reduceIte] at hz
+    repeat' (split at hz <;> try cases hz)
 
 /-! ## Grenzen und Beispiele -/
 
@@ -379,13 +396,13 @@ theorem wartefrist_grenze_terminal :
   decide +kernel
 
 /-- Annahme 1: Die Lesarten unterscheiden sich am 84. Tag (`lesarten_ein_tag` zeigt, dass es nur dieser eine Tag ist). -/
-theorem lesarten_verschieden :
+theorem wartefrist_lesarten_verschieden :
     pruefe .tagGleicherBenennung (beispiel ⟨2027, 1, 25⟩) ≠ pruefe .nachFristablauf (beispiel ⟨2027, 1, 25⟩) := by
   decide +kernel
 
 /-- § 8 Abs 1 dritter Satz, Grenze: Zweite Aufklärung am 9. 11. 2026; am 9. 11. 2027 geht es ohne Bestätigung, am 10. 11. 2027
     nicht mehr; mit einer Bestätigung vom 1. 11. 2027 wieder. -/
-theorem jahresgrenze :
+theorem errichtung_jahresgrenze :
     pruefe .tagGleicherBenennung (beispiel ⟨2027, 11, 9⟩) = .zulaessigImModell ∧
     pruefe .tagGleicherBenennung (beispiel ⟨2027, 11, 10⟩) = .bestaetigungFehlt ∧
     pruefe .tagGleicherBenennung { beispiel ⟨2027, 11, 10⟩ with bestaetigung := some ⟨2027, 11, 1⟩ } = .zulaessigImModell := by
@@ -393,7 +410,7 @@ theorem jahresgrenze :
 
 /-- § 8 Abs 1 dritter Satz, Grenze der Bestätigung: Ausgestellt am Dienstag, 2. 11. 2027, gilt sie am 2. 11. 2028 noch, am
     3. 11. 2028 nicht mehr. -/
-theorem bestaetigung_grenze :
+theorem errichtung_bestaetigung_grenze :
     bestaetigungGueltig ⟨2027, 11, 2⟩ ⟨2028, 11, 2⟩ = .ja ∧ bestaetigungGueltig ⟨2027, 11, 2⟩ ⟨2028, 11, 3⟩ = .nein := by
   decide +kernel
 
@@ -417,7 +434,7 @@ theorem zwei_alternativen_offen :
 /-- § 8 Abs 1 fünfter Satz, Grenze: Aufklärung über die Behandlungsalternativen am Montag, 2. 11. 2026; die fünf Jahre enden
     rechnerisch am Sonntag, 2. 11. 2031. Mit gültiger Bestätigung ist die Errichtung an diesem Tag zulässig, am Montag, 3. 11. 2031,
     offen (Annahme 2) und am 4. 11. 2031 nicht mehr möglich. -/
-theorem fuenf_jahre_grenze :
+theorem errichtung_fuenf_jahre_grenze :
     pruefe .tagGleicherBenennung { beispiel ⟨2031, 11, 2⟩ with bestaetigung := some ⟨2031, 10, 1⟩ } = .zulaessigImModell ∧
     pruefe .tagGleicherBenennung { beispiel ⟨2031, 11, 3⟩ with bestaetigung := some ⟨2031, 10, 1⟩ } = .fristendeOffen ∧
     pruefe .tagGleicherBenennung { beispiel ⟨2031, 11, 4⟩ with bestaetigung := some ⟨2031, 10, 1⟩ } = .fuenfJahreVerstrichen := by
@@ -447,7 +464,7 @@ theorem reihenfolge_grenze :
   decide +kernel
 
 /-- Nicht-Leerheit der Ausgänge, die die Grenzsätze oben nicht schon erreichen. -/
-theorem alle_ausgaenge :
+theorem errichtung_alle_ausgaenge :
     pruefe .tagGleicherBenennung (beispiel ⟨2021, 3, 1⟩) = .vorInkrafttreten ∧
     pruefe .tagGleicherBenennung { beispiel ⟨2027, 2, 1⟩ with ersteAufklaerung := ⟨2026, 11, 10⟩ } = .aufklaerungNichtVorangegangen ∧
     pruefe .tagGleicherBenennung { beispiel ⟨2027, 2, 1⟩ with behandlungsaufklaerung := ⟨2026, 1, 1⟩ } =
@@ -461,7 +478,57 @@ theorem alle_ausgaenge :
       .voraussetzungVerneint := by
   decide +kernel
 
-/-- Nicht-Leerheit von `fuenf_jahre_ohne_ausweg`, `ohne_bestaetigung_nach_einem_jahr` und `offen_nie_zulaessig`: Fälle, die die
+/-- § 8 Abs 1 fünfter Satz mit § 7 Abs 3 (Annahme 3): Eine Aufklärung über die Behandlungsalternativen an einem dritten Tag
+    (hier 1. 10. 2031) setzt die Frist nicht von selbst neu: Am 4. 11. 2031 bleibt offen, ab wann die fünf Jahre laufen. Am
+    2. 11. 2031 sind sie in jeder Zählung eingehalten. -/
+theorem ergaenzende_aufklaerung_offen :
+    pruefe .tagGleicherBenennung { beispiel ⟨2031, 11, 4⟩ with
+      behandlungsaufklaerung := ⟨2031, 10, 1⟩, bestaetigung := some ⟨2031, 10, 1⟩ } = .fristendeOffen ∧
+    pruefe .tagGleicherBenennung { beispiel ⟨2031, 11, 2⟩ with
+      behandlungsaufklaerung := ⟨2031, 10, 1⟩, bestaetigung := some ⟨2031, 10, 1⟩ } = .zulaessigImModell ∧
+    pruefe .tagGleicherBenennung { beispiel ⟨2031, 11, 4⟩ with
+      weitereBehandlungsaufklaerung := some ⟨2031, 10, 1⟩, bestaetigung := some ⟨2031, 10, 1⟩ } = .fristendeOffen ∧
+    pruefe .tagGleicherBenennung { beispiel ⟨2031, 11, 12⟩ with
+      behandlungsaufklaerung := ⟨2026, 11, 5⟩, bestaetigung := some ⟨2031, 10, 1⟩ } = .fuenfJahreVerstrichen := by
+  decide +kernel
+
+/-- Grenzfälle der Eingaben: nur eine ärztliche Person; § 14 Abs 1 (31. 12. 2021 und 1. 1. 2022); Aufklärungen vor dem
+    1. 1. 2022 bleiben offen; eine weitere Aufklärung über die Alternativen vor der ersten oder nach der Errichtung. -/
+theorem errichtung_eingabe_grenzen :
+    pruefe .tagGleicherBenennung { beispiel ⟨2027, 2, 1⟩ with zweiAerztlichePersonen := false } = .aufklaerungUnvollstaendig ∧
+    pruefe .tagGleicherBenennung (beispiel ⟨2021, 12, 31⟩) = .vorInkrafttreten ∧
+    pruefe .tagGleicherBenennung { beispiel ⟨2022, 1, 1⟩ with
+      ersteAufklaerung := ⟨2022, 1, 1⟩, zweiteAufklaerung := ⟨2022, 1, 1⟩, behandlungsaufklaerung := ⟨2022, 1, 1⟩ } =
+      .wartefristLaeuft ∧
+    pruefe .tagGleicherBenennung { beispiel ⟨2022, 6, 1⟩ with
+      ersteAufklaerung := ⟨2021, 12, 31⟩, zweiteAufklaerung := ⟨2021, 12, 31⟩, behandlungsaufklaerung := ⟨2021, 12, 31⟩ } =
+      .aufklaerungVorInkrafttretenOffen ∧
+    pruefe .tagGleicherBenennung { beispiel ⟨2022, 6, 1⟩ with
+      ersteAufklaerung := ⟨2022, 1, 1⟩, zweiteAufklaerung := ⟨2022, 1, 1⟩, behandlungsaufklaerung := ⟨2022, 1, 1⟩ } =
+      .zulaessigImModell ∧
+    pruefe .tagGleicherBenennung { beispiel ⟨2027, 2, 1⟩ with weitereBehandlungsaufklaerung := some ⟨2026, 11, 1⟩ } =
+      .aufklaerungNichtVorangegangen ∧
+    pruefe .tagGleicherBenennung { beispiel ⟨2027, 2, 1⟩ with weitereBehandlungsaufklaerung := some ⟨2027, 2, 2⟩ } =
+      .aufklaerungNichtVorangegangen := by
+  decide +kernel
+
+/-- § 8 Abs 1 dritter Satz und Annahme 3, weitere Grenzen: Eine Bestätigung trägt am Tag ihrer Ausstellung, nicht davor; eine
+    mehr als ein Jahr alte trägt nicht. Die weitere Aufklärung über die Alternativen darf am Tag der ersten Aufklärung oder der
+    Errichtung liegen. Bei einem dritten Tag zählt auch der Tag der zweiten Aufklärung: Am 7. 11. 2031 ist die Frist ab dem
+    5. 11. 2026 überschritten, ab dem 9. 11. 2026 nicht. -/
+theorem errichtung_datums_grenzen :
+    bestaetigungGueltig ⟨2027, 11, 2⟩ ⟨2027, 11, 2⟩ = .ja ∧
+    bestaetigungGueltig ⟨2027, 11, 2⟩ ⟨2027, 11, 1⟩ = .nein ∧
+    pruefe .tagGleicherBenennung { beispiel ⟨2028, 12, 1⟩ with bestaetigung := some ⟨2027, 11, 1⟩ } = .bestaetigungFehlt ∧
+    pruefe .tagGleicherBenennung { beispiel ⟨2027, 2, 1⟩ with weitereBehandlungsaufklaerung := some ⟨2026, 11, 2⟩ } =
+      .zulaessigImModell ∧
+    pruefe .tagGleicherBenennung { beispiel ⟨2027, 2, 1⟩ with weitereBehandlungsaufklaerung := some ⟨2027, 2, 1⟩ } =
+      .zulaessigImModell ∧
+    pruefe .tagGleicherBenennung { beispiel ⟨2031, 11, 7⟩ with
+      behandlungsaufklaerung := ⟨2026, 11, 5⟩, bestaetigung := some ⟨2031, 10, 1⟩ } = .fristendeOffen := by
+  decide +kernel
+
+/-- Nicht-Leerheit von `fuenf_jahre_ohne_ausweg`, `ohne_bestaetigung_nach_einem_jahr` und `errichtung_offen_nie_zulaessig`: Fälle, die die
     Annahmen erfüllen. -/
 theorem annahmen_erfuellbar :
     fuenfJahreEingehalten (beispiel ⟨2031, 11, 4⟩) = .nein ∧

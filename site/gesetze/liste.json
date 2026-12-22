@@ -407,5 +407,6 @@
   {"kurz": "ZTG 2019", "gesetzesnummer": "20010625", "titel": "Ziviltechnikergesetz 2019"},
   {"kurz": "SeilbG 2003", "gesetzesnummer": "20002994", "titel": "Seilbahngesetz 2003"},
   {"kurz": "GütbefG 1995", "gesetzesnummer": "10007643", "titel": "Güterbeförderungsgesetz 1995"},
-  {"kurz": "SchFG", "gesetzesnummer": "10012703", "titel": "Schifffahrtsgesetz"}
+  {"kurz": "SchFG", "gesetzesnummer": "10012703", "titel": "Schifffahrtsgesetz"},
+  {"kurz": "StVfG", "gesetzesnummer": "20011782", "titel": "Sterbeverfügungsgesetz"}
 ]}

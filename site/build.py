@@ -1533,7 +1533,8 @@ def fragen_abschnitte(hat_docs: bool, datei: Path | None = None, basis: str = ""
     """Zerlegt eine Lean-Datei (Standard: Fragen.lean) in Abschnitte (`/-! ## … -/`), Fragen und
     Hilfsdefinitionen und setzt jeden Abschnitt als HTML: `{"titel", "html", "anzahl"}`. Eine Frage ist
     eine Deklaration mit „**Frage:**“ und „**Antwort:**“ im Docstring. Was vor dem ersten Abschnitt
-    steht, hat den Titel `None`."""
+    steht, hat den Titel `None`. Ein Block `/-! ## Hinweis … -/` (ohne Leerzeile) ist kein Abschnitt: Sein Text nach der ersten
+    Zeile steht als Absatz vor den Fragen der Seite."""
     datei = datei or ROOT / "AustrianLawLean" / "Fragen.lean"
     quelle = datei.read_text(encoding="utf-8")
     ns = re.search(r"^namespace (\S+)", quelle, re.M).group(1)
@@ -1543,6 +1544,7 @@ def fragen_abschnitte(hat_docs: bool, datei: Path | None = None, basis: str = ""
     abschnitte: list[dict] = [{"titel": None, "teile": [], "anzahl": 0}]
     aus: list[str] = abschnitte[0]["teile"]
     hilfen: list[str] = []
+    hinweise: list[str] = []
 
     def hilfen_ausgeben() -> None:
         if hilfen:
@@ -1552,6 +1554,10 @@ def fragen_abschnitte(hat_docs: bool, datei: Path | None = None, basis: str = ""
 
     for t in teile:
         m = re.match(r"/-!\s*##\s*(.*?)\s*-/", t, re.S)
+        if m and m.group(1).partition("\n")[0].strip() == "Hinweis":
+            text = " ".join(m.group(1).partition("\n")[2].split())
+            hinweise.append(f'<p class="a"><b>Hinweis.</b> {kursiv(text)}</p>')
+            continue
         if m:
             hilfen_ausgeben()
             abschnitte.append({"titel": m.group(1), "teile": [], "anzahl": 0})
@@ -1589,6 +1595,7 @@ def fragen_abschnitte(hat_docs: bool, datei: Path | None = None, basis: str = ""
     if len(abschnitte) > 1 and abschnitte[0]["anzahl"] == 0:
         abschnitte[1]["teile"][:0] = abschnitte[0]["teile"]
         abschnitte.pop(0)
+    abschnitte[0]["teile"][:0] = hinweise
     # Marke für `api_links`: von welcher Lean-Datei die folgenden Codeblöcke stammen (unsichtbar im HTML)
     marke = f"<!--api-modul:{modul}-->"
     return [{"titel": a["titel"], "html": marke + "\n".join(a["teile"]), "anzahl": a["anzahl"]}
