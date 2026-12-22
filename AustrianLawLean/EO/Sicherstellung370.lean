@@ -420,8 +420,8 @@ def akt370 : Stand370 → Option Akt1
   | .zahlungsauftrag (.zugestellt f) => some (.zahlungsauftragWechsel f)
   | .zahlungsbefehl (.ohneWiedereinsetzung e) => some (.zahlungsbefehl (Wertung.ofBool (zahlungsbefehlBleibt e = .besteht)))
   | .zahlungsbefehl .wiedereinsetzungBeantragt => some (.zahlungsbefehl .ja)
-  | .strafgericht .nichtRechtskraeftig => some (.strafgerichtserkenntnis .nein)
-  | .strafgericht .rechtskraeftig => some (.strafgerichtserkenntnis .ja)
+  | .strafgericht .nichtRechtskraeftig => some (.strafgerichtserkenntnis .nein .kostenOderPrivatrecht)
+  | .strafgericht .rechtskraeftig => some (.strafgerichtserkenntnis .ja .kostenOderPrivatrecht)
   | .strafgericht (.wiederaufnahmeBewilligt _) => none
   | .anderer _ => none
   | .aufgehobenNachWiderspruch _ _ => none
@@ -1100,7 +1100,7 @@ theorem zulaessig372_beispiele :
 /-- **§ 1 (Akt, Beispiele):** der nicht zugestellte Wechselzahlungsauftrag und die nicht rechtskräftige strafgerichtliche Entscheidung sind Akte des § 1, deren Voraussetzung fehlt. -/
 theorem akt370_beispiele :
     akt370 (.zahlungsauftrag .nichtZugestellt) = some (.zahlungsauftragWechsel .nein) ∧
-    akt370 (.strafgericht .nichtRechtskraeftig) = some (.strafgerichtserkenntnis .nein) ∧
+    akt370 (.strafgericht .nichtRechtskraeftig) = some (.strafgerichtserkenntnis .nein .kostenOderPrivatrecht) ∧
     akt370 (.aufgehobenNachWiderspruch .keine .keine) = none ∧ akt370 .beseitigt = none := by
   decide
 

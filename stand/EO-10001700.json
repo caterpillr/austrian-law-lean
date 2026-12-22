@@ -286,6 +286,7 @@
         "AustrianLawLean/EO/Sicherstellung370.lean"
       ],
       "historisch": [
+        "NOR40148270",
         "NOR40233488"
       ]
     },
@@ -973,6 +974,9 @@
       "hash_stand": "2026-12-20",
       "dateien": [
         "AustrianLawLean/EO/Einstellung39.lean"
+      ],
+      "historisch": [
+        "NOR12020962"
       ]
     },
     {
@@ -1015,6 +1019,9 @@
         "AustrianLawLean/EO/Erloes282b.lean",
         "AustrianLawLean/EO/Zahlung309.lean",
         "AustrianLawLean/EO/Zahlungsvereinbarung45a.lean"
+      ],
+      "historisch": [
+        "NOR40041559"
       ]
     },
     {
@@ -8985,6 +8992,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/EO/Exekutionstitel1.lean",
         "AustrianLawLean/EO/Uebergang497.lean"
       ]
     },
@@ -9011,7 +9019,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
-        "AustrianLawLean/EO/Uebergang497.lean"
+        "AustrianLawLean/EO/Einstellung39.lean",
+        "AustrianLawLean/EO/Uebergang497.lean",
+        "AustrianLawLean/EO/Zahlungsvereinbarung45a.lean"
       ]
     },
     {

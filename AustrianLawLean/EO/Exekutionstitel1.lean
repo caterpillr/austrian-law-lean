@@ -1,3 +1,4 @@
+import AustrianLawLean.EO.Uebergang497
 import AustrianLawLean.ZPO.Revisionszulaessigkeit502
 import AustrianLawLean.ZPO.UebergangRegel
 import AustrianLawLean.ZPO.Mahnverfahren245
@@ -13,6 +14,8 @@ import AustrianLawLean.AbgEO.Vollstreckbarkeit
 Das Modul erfasst die Exekutionstitel der EO: dass die Durchsetzung von Geldforderungen, Handlungen, Duldungen und Unterlassungen durch gerichtliche Exekution einen Exekutionstitel voraussetzt (§ 1 Satz 1), die Liste der im Inland errichteten Akte und Urkunden (§ 1 Z 1 bis 18) je mit den Voraussetzungen, die die Ziffer nennt (Rechtskraft, Vollstreckbarkeit, Ausschluss eines Rechtszugs oder Rechtsmittels, keine rechtzeitigen Einwendungen, kein Einspruch mehr, Überweisung der Exekution an die ordentlichen Gerichte), und die Gleichstellung ausländischer Akte (§ 2). Die Fristen für Einwendungen und Einspruch (Z 2 bis 4) rechnet es über die ZPO-Module (`ZPO.Wechselmandat555`, `ZPO.Unterlassungsauftrag549`, `ZPO.Mahnverfahren245`, `ZPO.Aufkuendigung560`), den Vergleich vor dem Gerichtskommissär gleicht es mit `ZPO.Vergleich204` ab. Die Rechtsprechung (Leistungsbefehl, Notar als Gerichtskommissär, Inhalt des Rückstandsausweises) steht als eigene Sicht neben dem Wortlaut.
 
 Fassung: RIS, geltende Fassung vom 20. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 1 (`NOR40237063`), § 2 (`NOR40233489`).
+
+Frühere Fassung (Geltung bis 30. September 2014 nach RIS, abgefragt mit diesem Stichtag): § 1 Z 8 lautete (`NOR40148270`): „rechtskräftige Erkenntnisse der Strafgerichte, welche über die Kosten des Strafverfahrens oder über die privatrechtlichen Ansprüche ergehen oder eine bestellte Sicherheit für verfallen erklären;“. Zum Übergang § 497 Abs 2 (`NOR40233960`, in `Uebergang497`).
 
 Zitate:
 * **§ 1 EO:**
@@ -108,6 +111,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 1 (171 Treffer; nur die ers
 
 ## Befunde
 
+* **§ 1 Z 8 vor Oktober 2014 (`titel1z8_uebergang`):** Ein Erkenntnis über Verfall, Konfiskation oder Einziehung, das bis zum 30. September 2014 ergangen ist, ist kein Titel nach § 1 Z 8 (‚nicht geregelt‘), auch wenn der Exekutionsantrag erst heute gestellt wird.
 Das Modul `Exekutionstitel1` bildet §§ 1 und 2 EO in Definitionen und Sätzen ab; alle Sätze sind vollständig bewiesen.
 
 * **Voraussetzungen je Ziffer (`titel1_beispiele`):** Die Ziffern verlangen je nach Art Rechtskraft, Vollstreckbarkeit nach anderen Vorschriften, die Überweisung an die ordentlichen Gerichte oder das Ende eines Rechtsbehelfs. Z 11 (Bescheide der Versicherungsträger) und der Vergleich vor dem Schiedsgericht (Z 16) nennen keine Voraussetzung: im Modell stets `besteht` (`ohneVoraussetzung1`).
@@ -119,12 +123,14 @@ Das Modul `Exekutionstitel1` bildet §§ 1 und 2 EO in Definitionen und Sätzen 
 
 **Annahmen:**
 
-* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht. Ausgenommen § 1 Z 8: Dort kommt es auf den Tag der strafgerichtlichen Entscheidung an, nicht auf den Exekutionsantrag (§ 497 Abs 2, `erfasst1z8`).
 * Kodierung: Titel nach § 1 = `besteht`; ausdrücklich keiner (nur Sicht der Rechtsprechung) = `ausgeschlossen`; der Text schweigt (Voraussetzung nicht erfüllt, Akt nicht in der Liste) = ‚nicht geregelt‘, weil andere Gesetze weitere Titel schaffen. § 1 Satz 1 ist eine notwendige Bedingung (`durchsetzung1`).
 * Die Art des Akts (welche Ziffer) ist Eingabe (Konstruktor von `Akt1`); Rechtskraft, Vollstreckbarkeit nach anderen Vorschriften, Überweisung an die ordentlichen Gerichte, Leistungsbefehl und Inhalt sind Wertungen ohne Voreinstellung.
 * Fristen der Z 2 bis 4 kommen aus den ZPO-Modulen (§ 126 Abs 2 ZPO verschiebt dort das Ende über freie Tage); beim Wechselzahlungsauftrag ohne Antrag auf Verfahrenshilfe (`ZPO.Wechselmandat555.zahlungsfristEnde556`). Ein Rechtsbehelf vor der Zustellung ist eine unmögliche Eingabe (`none`); einer am Tag der Zustellung ist rechtzeitig. Teileinspruch und Teileinwendungen rechnet das Modell nicht (ganzer Titel). Tage als `KalenderTag`.
 
 ## Mutationstest
+
+Nachtrag mit EO Paket 26 (`-j 1 --def erfasst1z8 --def voraussetzungNach1`): MUT1
 
 `tools/mutiere.py` mit `-j 1` (voller Lauf): 130 Mutanten, 111 gültig, 73 getötet, 38 überlebt, 19 ungültig. 29 Überlebende verschoben die Nummer einer Ziffer in einer früheren Hilfsfunktion (Nummer je Akt für § 2 Abs 1), die die Sätze nur an den Grenzen prüften; sie ist gestrichen, `vonAbs1Erfasst2` nennt jetzt die nicht erfassten Akte selbst, und `abs1_ziffern2` prüft je einen Akt der Z 9, 13, 16 dazu. Nachlauf mit `-j 1` über `vonAbs1Erfasst2`, `gleichstellung2` und `exekutionstitel2`: 7 Mutanten, 4 gültig, 4 getötet, 0 überlebt, 3 ungültig.
 
@@ -162,6 +168,22 @@ inductive Sicht1 where
   | rechtsprechung
   deriving DecidableEq, Repr
 
+/-- Was das Strafgericht ausspricht (§ 1 Z 8). -/
+inductive Ausspruch1z8 where
+  /-- Über die Kosten des Strafverfahrens oder die privatrechtlichen Ansprüche. -/
+  | kostenOderPrivatrecht
+  /-- Eine bestellte Sicherheit wird für verfallen erklärt. -/
+  | verfalleneSicherheit
+  /-- Eine vermögensrechtliche Anordnung: Verfall, erweiterter Verfall, Konfiskation oder Einziehung, die Einziehung oder Verwertung sichergestellter oder beschlagnahmter Vermögenswerte oder die Vollstreckung einer solchen ausländischen Entscheidung; ergangen am Tag `ergangen`. -/
+  | vermoegensrechtlich (ergangen : KalenderTag)
+  deriving DecidableEq, Repr
+
+/-- **§ 1 Z 8 mit § 497 Abs 2:** Nennt Z 8 den Ausspruch in der Fassung, die für ihn gilt? Kosten, privatrechtliche Ansprüche und verfallene Sicherheit in jeder Fassung. Die vermögensrechtlichen Anordnungen erst, wenn die Entscheidung nach dem 30. September 2014 ergangen ist (`Uebergang497.anwendbar497`); die frühere Fassung nennt sie nicht.
+    * @key p1/z8 -/
+def erfasst1z8 : Ausspruch1z8 → Wertung
+  | .vermoegensrechtlich t => Uebergang497.anwendbar497 .p497abs2 [(.vermoegensrechtlicheAnordnung, t)]
+  | _ => .ja
+
 /-- Der im Inland errichtete Akt oder die Urkunde nach § 1 Z 1 bis 18, je mit den Voraussetzungen, die die Ziffer nennt (Wertungen ohne Voreinstellung). Welche Ziffer vorliegt, ist Eingabe. -/
 inductive Akt1 where
   /-- Z 1: Endurteil oder anderes in Streitsachen ergangenes Urteil oder Beschluss der Zivilgerichte. -/
@@ -185,7 +207,7 @@ inductive Akt1 where
   /-- Z 7 zweiter Fall: amtliche Eintragung in das Anmeldungsverzeichnis. -/
   | anmeldungsverzeichnis (vollstreckbarNach61IO : Wertung)
   /-- Z 8: Erkenntnis eines Strafgerichts mit einem der in Z 8 genannten Aussprüche. -/
-  | strafgerichtserkenntnis (rechtskraeftig : Wertung)
+  | strafgerichtserkenntnis (rechtskraeftig : Wertung) (ausspruch : Ausspruch1z8)
   /-- Z 9: Beschluss oder Entscheidung eines Zivil- oder Strafgerichts, mit dem gegen eine Partei oder ihren Vertreter eine Geldstrafe oder Geldbuße verhängt wird. -/
   | geldstrafeDesGerichts (rechtskraeftig : Wertung)
   /-- Z 10: Entscheidung einer Verwaltungsbehörde über einen privatrechtlichen Anspruch. -/
@@ -220,7 +242,7 @@ inductive LesartZ7_1 where
   | nurEintragungen
   deriving DecidableEq, Repr
 
-/-- **§ 1 Z 1 bis 18 (eine Lesart der Z 7):** Die Voraussetzung, die die Ziffer nennt, als Wertung. Z 1: ‚wenn ein weiterer Rechtszug dagegen ausgeschlossen oder doch ein die Exekution hemmendes Rechtsmittel nicht gewährt ist‘ (Kleene-‚oder‘). Z 2 und 4: Ablauf der Frist ohne rechtzeitige Einwendungen; beim Unterlassungsauftrag alternativ die Zuerkennung der vorläufigen Vollstreckbarkeit. Z 3: kein Einspruch mehr möglich. Z 5: über privatrechtliche Ansprüche; vor dem Notar als Gerichtskommissär lässt der Wortlaut offen, ob ‚vor Zivilgerichten‘ (`offen`). Z 6, 10, 12 bis 14: Vollstreckbarkeit nach den Vorschriften, bei Z 10, 12 und 14 und die Überweisung an die ordentlichen Gerichte. Z 7, 8, 9 und 18: Rechtskraft; Z 7 nach der Lesart mit § 61 IO. Z 15: Wirkung eines gerichtlichen Vergleichs. Z 16: Spruch keiner Anfechtung mehr unterliegend. Z 17: in § 3 NO bezeichnet. Z 11 und der Schiedsvergleich nennen keine Voraussetzung (`ja`). Der Inhalt des Rückstandsausweises gehört nicht zum Wortlaut (er wird hier nicht gelesen).
+/-- **§ 1 Z 1 bis 18 (eine Lesart der Z 7):** Die Voraussetzung, die die Ziffer nennt, als Wertung. Z 1: ‚wenn ein weiterer Rechtszug dagegen ausgeschlossen oder doch ein die Exekution hemmendes Rechtsmittel nicht gewährt ist‘ (Kleene-‚oder‘). Z 2 und 4: Ablauf der Frist ohne rechtzeitige Einwendungen; beim Unterlassungsauftrag alternativ die Zuerkennung der vorläufigen Vollstreckbarkeit. Z 3: kein Einspruch mehr möglich. Z 5: über privatrechtliche Ansprüche; vor dem Notar als Gerichtskommissär lässt der Wortlaut offen, ob ‚vor Zivilgerichten‘ (`offen`). Z 6, 10, 12 bis 14: Vollstreckbarkeit nach den Vorschriften, bei Z 10, 12 und 14 und die Überweisung an die ordentlichen Gerichte. Z 7, 8, 9 und 18: Rechtskraft; Z 7 nach der Lesart mit § 61 IO, Z 8 dazu, ob die maßgebliche Fassung den Ausspruch nennt (`erfasst1z8`). Z 15: Wirkung eines gerichtlichen Vergleichs. Z 16: Spruch keiner Anfechtung mehr unterliegend. Z 17: in § 3 NO bezeichnet. Z 11 und der Schiedsvergleich nennen keine Voraussetzung (`ja`). Der Inhalt des Rückstandsausweises gehört nicht zum Wortlaut (er wird hier nicht gelesen).
     * @key p1/z1
     * @key p1/z2
     * @key p1/z3
@@ -252,7 +274,7 @@ def voraussetzungNach1 (l : LesartZ7_1) : Akt1 → Wertung
     | .beschluesseUndEintragungen => Wertung.und r v
     | .nurEintragungen => r
   | .anmeldungsverzeichnis v => v
-  | .strafgerichtserkenntnis r => r
+  | .strafgerichtserkenntnis r a => Wertung.und r (erfasst1z8 a)
   | .geldstrafeDesGerichts r => r
   | .verwaltungsentscheidungPrivatrecht v u => Wertung.und v u
   | .bescheidDesVersicherungstraegers => .ja
@@ -431,7 +453,7 @@ theorem titel1_beispiele :
     titel1 .wortlaut (.vergleichVorGericht .nein false) .offen = .nichtGeregelt ∧
     titel1 .wortlaut (.ausserstreitbeschluss .ja) .offen = .besteht ∧
     titel1 .wortlaut (.anmeldungsverzeichnis .ja) .offen = .besteht ∧
-    titel1 .wortlaut (.strafgerichtserkenntnis .ja) .offen = .besteht ∧
+    titel1 .wortlaut (.strafgerichtserkenntnis .ja .kostenOderPrivatrecht) .offen = .besteht ∧
     titel1 .wortlaut (.geldstrafeDesGerichts .nein) .offen = .nichtGeregelt ∧
     titel1 .wortlaut (.verwaltungsentscheidungPrivatrecht .ja .ja) .offen = .besteht ∧
     titel1 .wortlaut (.verwaltungsentscheidungPrivatrecht .ja .nein) .offen = .nichtGeregelt ∧
@@ -446,6 +468,15 @@ theorem titel1_beispiele :
     titel1 .wortlaut (.notariatsakt .ja) .offen = .besteht ∧
     titel1 .wortlaut (.restrukturierungsbeschluss .ja) .offen = .besteht ∧
     titel1 .wortlaut (.restrukturierungsbeschluss .offen) .offen = .offen := by decide
+
+/-- **§ 1 Z 8 mit § 497 Abs 2 (Grenztage):** Rechtskräftiger Verfall vom 30. September 2014: kein Titel nach § 1; vom 1. Oktober 2014: Titel. Kosten, privatrechtliche Ansprüche und verfallene Sicherheit: Titel in jeder Fassung. -/
+theorem titel1z8_uebergang :
+    titel1 .wortlaut (.strafgerichtserkenntnis .ja (.vermoegensrechtlich (kt 2014 9 30))) .ja = .nichtGeregelt ∧
+    titel1 .wortlaut (.strafgerichtserkenntnis .ja (.vermoegensrechtlich (kt 2014 10 1))) .ja = .besteht ∧
+    titel1 .wortlaut (.strafgerichtserkenntnis .offen (.vermoegensrechtlich (kt 2014 10 1))) .ja = .offen ∧
+    titel1 .wortlaut (.strafgerichtserkenntnis .ja .kostenOderPrivatrecht) .ja = .besteht ∧
+    titel1 .wortlaut (.strafgerichtserkenntnis .nein .verfalleneSicherheit) .ja = .nichtGeregelt ∧
+    titel1 .wortlaut (.strafgerichtserkenntnis .ja .verfalleneSicherheit) .ja = .besteht := by decide
 
 /-- **§ 1 Z 11 und Z 16 (für alle Sichten):** Der Bescheid des Versicherungsträgers und der Vergleich vor dem Schiedsgericht sind ohne weitere Voraussetzung Titel; nach der Rechtsprechung nur mit Leistungsbefehl (ohne ihn `ausgeschlossen`). -/
 theorem ohneVoraussetzung1 (s : Sicht1) :
