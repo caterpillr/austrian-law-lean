@@ -100,18 +100,18 @@ Rechtsprechung gefunden.
   unzulässig, ab fünf Jahren zulässig, dazwischen ist das Ergebnis `none` (`befristungZulaessig`).
   `MRG.Anwendungsbereich` sagt für gemeinnützige Bauvereinigungen ebenfalls `none` (§ 1 Abs 3 MRG).
   Die Materialien helfen nicht weiter: Der Ausschussbericht 337 BlgNR XXVIII. GP zum 5. MILG
-  (https://www.parlament.gv.at/dokument/XXVIII/I/337/fnameorig_1727714.html) spricht nur vom „Anwendungsbereich des
-  Mietrechtsgesetzes (MRG)“ und nennt weder § 20 WGG noch gemeinnützige Bauvereinigungen; BGBl. I Nr. 114/2025
-  änderte § 20 WGG nicht. § 49k Abs 4 MRG gilt für Mietverträge, die „nach dem 31. Dezember 2025 geschlossen oder
+  (https://www.parlament.gv.at/dokument/XXVIII/I/337/fnameorig_1727714.html) spricht nur vom ‚Anwendungsbereich des
+  Mietrechtsgesetzes (MRG)‘ und nennt weder § 20 WGG noch gemeinnützige Bauvereinigungen; BGBl. I Nr. 114/2025
+  änderte § 20 WGG nicht. § 49k Abs 4 MRG (`NOR40273697`) gilt für Mietverträge, die „nach dem 31. Dezember 2025 geschlossen oder
   vertraglich oder gesetzlich erneuert werden“. Die Abfrage `ris.py judikatur "WGG §20"` (Justiz, 38 Treffer, die
   ersten zehn gesehen) ergab keine Entscheidung zur lit c.
   Auch die Erläuterungen der Regierungsvorlage 269 BlgNR XXVIII. GP (S 8 f, „Zu Z 3 bis 5 (§ 29 MRG)“,
   https://www.parlament.gv.at/dokument/XXVIII/I/269/fname_1718389.pdf) nennen weder § 20 WGG noch gemeinnützige
-  Bauvereinigungen; die Ausnahme bei drei Jahren knüpfe an Vermieter, die „nicht Unternehmer im Sinn des
-  Konsumentenschutzgesetzes sind“, und „Juristische Personen des öffentlichen Rechts gelten immer als
-  Unternehmer.“ Sie erklären den Unternehmerbegriff (Unternehmen ist „jede auf Dauer angelegte Organisation selbständiger
-  wirtschaftlicher Tätigkeit, mag sie auch nicht auf Gewinn gerichtet sein“; Rechtsprechung zum „Vermieter als
-  Unternehmer“, RS0065317, soll herangezogen werden), sagen aber zu den Bauvereinigungen nichts; die Frage bleibt
+  Bauvereinigungen; die Ausnahme bei drei Jahren knüpfe an Vermieter, die ‚nicht Unternehmer im Sinn des
+  Konsumentenschutzgesetzes sind‘, und ‚Juristische Personen des öffentlichen Rechts gelten immer als
+  Unternehmer.‘ Sie erklären den Unternehmerbegriff (Unternehmen ist ‚jede auf Dauer angelegte Organisation selbständiger
+  wirtschaftlicher Tätigkeit, mag sie auch nicht auf Gewinn gerichtet sein‘; Rechtsprechung zum ‚Vermieter als
+  Unternehmer‘, RS0065317, soll herangezogen werden), sagen aber zu den Bauvereinigungen nichts; die Frage bleibt
   offen.
   Abgefragt (Issue #62, Stand 9. 12. 2026): ris.py "WGG" § 20 mit Stichtag 1. 6. 2025 (lit c lautet
   vor und nach dem 1. Jänner 2026 gleich, „drei Jahren“); ris.py "MRG" § 49k (Abs 4: § 29 MRG nF gilt für
@@ -124,9 +124,9 @@ Rechtsprechung gefunden.
   vorbehaltlich wohnbauförderungsrechtlicher Vorschriften der Länder, grundsätzlich unbefristeten Vergabe
   von Wohnungen hat sich die Bauvereinigung von objektiven Gesichtspunkten […] leiten zu lassen“ (Vergabe,
   Gebarungsrecht, keine Mindestdauer). Die parlamentarische Anfrage 6096/J XXVIII. GP fragt nach einer
-  „wohnzivilrechtliche[n] Verankerung des weitestgehenden Befristungsverbots gemäß § 8 WGG“ und nennt
-  dessen Charakter „rein gebarungsrechtlich[]“; die Anfragebeantwortung 5481/AB vom 20. 7. 2026 sagt nur,
-  das Ressort werde „dieses Anliegen im Zuge von zukünftigen Gesetzesvorhaben prüfen“. Zur Frage drei
+  ‚wohnzivilrechtliche[n] Verankerung des weitestgehenden Befristungsverbots gemäß § 8 WGG‘ und nennt
+  dessen Charakter ‚rein gebarungsrechtlich[]‘; die Anfragebeantwortung 5481/AB vom 20. 7. 2026 sagt nur,
+  das Ressort werde ‚dieses Anliegen im Zuge von zukünftigen Gesetzesvorhaben prüfen‘. Zur Frage drei
   oder fünf Jahre sagen beide nichts. Beispiel: ein Vertrag auf
   vier Jahre (48 Monate) ohne Ausnahme ist nach dem Wortlaut des WGG zulässig (ab drei Jahren), nach § 29
   Abs 1 Z 3 lit b MRG für einen Unternehmer als Vermieter nicht (unter fünf Jahren); das Modell sagt
