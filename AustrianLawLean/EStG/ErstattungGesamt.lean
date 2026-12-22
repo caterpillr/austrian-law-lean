@@ -16,9 +16,16 @@ Fassung: § 33 EStG 1988, geltend ab 30. Juli 2026 (`NOR40279893`, Wortlaut aus 
 
 Z 5 spricht von „der Erstattung“ in der Einzahl. Ob damit **jede** Erstattung für sich (Lesart A, `erstattungEinzeln`: AVAB-Erstattung und SV-Rückerstattung je bis zur
 negativen Steuer, wie `EStG.Absetzbetraege` sie rechnet) oder **alle Erstattungen zusammen** (Lesart B, `erstattungGesamt`) gemeint sind, sagt der Wortlaut nicht;
-eine Rechtsprechung dazu ist nicht gelesen (keine Suche im RIS für dieses Modul). Auslegungsargument, kein Beleg: Z 1 begrenzt den AVAB schon durch „insoweit“, Z 5 wäre für ihn überflüssig, wenn es nur die Einzelbegrenzung meinte; für Z 2 und Z 3 steht die Begrenzung nur in Z 5. Das Modell entscheidet nicht, sondern zeigt den Unterschied
+eine Rechtsprechung dazu ist nicht gelesen (keine Suche im RIS für dieses Modul), und die Richtlinie entscheidet es ebenso wenig (siehe unten). Auslegungsargument, kein Beleg: Z 1 begrenzt den AVAB schon durch „insoweit“, Z 5 wäre für ihn überflüssig, wenn es nur die Einzelbegrenzung meinte; für Z 2 und Z 3 steht die Begrenzung nur in Z 5. Das Modell entscheidet nicht, sondern zeigt den Unterschied
 (`einzeln_gegen_gesamt`); für Lesart B beweist es die Schranken, für Lesart A die Obergrenze `erstattungEinzeln_le_doppelt` (die Einzelschranken kommen aus `avab_erstattung_schranken` und `svRueckerstattung_schranken`). Eine dritte Frage: ob der Kindermehrbetrag (Abs 7: „als Kindermehrbetrag zu erstatten“) in „die Erstattung“ der Z 5 einzurechnen ist, sagt der Wortlaut nicht; das Modell rechnet ihn nicht ein (Lesart, offen), alle Sätze gelten ohne Kindermehrbetrag. Bei Lesart B ist die Reihenfolge der Zuteilung (zuerst AVAB, dann SV) ebenfalls Annahme: Der Gesamtbetrag
 hängt davon nicht ab, nur seine Verteilung.
+
+**Verwaltungspraxis (Richtlinie, kein Gesetz):** LStR 2002 Abschnitt 11.12 (BMF-Findok, Fassung 26 ab 18. 12. 2025, GZ 2025-0.951.634; abgerufen am 22. 12. 2026; Register-Ids `bmf-findok/lstr-2002/rz-811a` und `bmf-findok/lstr-2002/rz-811e`; Quelle: Bundesministerium für Finanzen, Findok) wiederholt die Begrenzung an zwei Stellen, ohne das Zusammentreffen von AVAB und SV-Rückerstattung zu behandeln:
+
+* LStR 2002 Rz 811a (nur zur SV-Rückerstattung): „Die Erstattung ist mit dem errechneten Betrag unter null begrenzt.“ Das klingt nach Lesart A.
+* LStR 2002 Rz 811e (nach einem Satz über SV-Rückerstattung und AVAB/AEAB zugleich): „Die Erstattung erfolgt im Wege der Veranlagung und ist mit dem nach § 33 Abs. 1 und 2 EStG 1988 berechneten Betrag unter null begrenzt.“ Das lässt auch Lesart B zu.
+
+Ein Rechenbeispiel mit beiden Erstattungen steht in den Rz 811 bis 811g nicht.
 
 ## Befunde
 
@@ -31,7 +38,7 @@ hängt davon nicht ab, nur seine Verteilung.
 
 ## Nicht modelliert
 
-Verteilung des Gesamtbetrags auf AVAB und SV-Rückerstattung bei Lesart B; Kürzung der Pensionisten-Rückerstattung um steuerfreie Zulagen (Abs 8 Z 3 Satz 2); Einrechnung des Kindermehrbetrags (Abs 7) in den Gesamtdeckel (offene Lesart, siehe oben); Rechtsprechung (die Abfrage im RIS ist nicht gelaufen, das RIS war nicht erreichbar: außerhalb der Zeiten für Abfragen).
+Verteilung des Gesamtbetrags auf AVAB und SV-Rückerstattung bei Lesart B; Kürzung der Pensionisten-Rückerstattung um steuerfreie Zulagen (Abs 8 Z 3 Satz 2); Einrechnung des Kindermehrbetrags (Abs 7) in den Gesamtdeckel (offene Lesart, siehe oben); Rechtsprechung (im RIS nicht abgefragt).
 
 Keine Rechtsauskunft. Siehe README.
 -/

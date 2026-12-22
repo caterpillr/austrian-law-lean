@@ -44,3 +44,5 @@ Keine. Die Grenzen von § 45 (vor dem 1. März 1994, bisher unter dem Betrag), �
 | 9 | „Anhebungsjahr“ erklärt, Einheit im Beispiel ergänzt. |
 | 10 | Satz umformuliert. |
 | 11 | Judikatur-Abfrage bleibt offen und ausgewiesen. Docstrings in `EStG/Absetzbetraege.lean` nicht geändert: dieser Beitrag ändert dort nichts. |
+
+Nachtrag zu Fund 11 (22. 12. 2026): Die LStR 2002 Rz 811 bis 811g sind gelesen; Rz 811a und 811e stehen im Modulkopf und im Richtlinienregister. Sie behandeln das Zusammentreffen beider Erstattungen nicht, die Frage bleibt offen.
