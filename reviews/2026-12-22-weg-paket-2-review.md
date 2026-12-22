@@ -90,3 +90,7 @@ Alle 16 Befunde am Normtext (`tools/saetze.py "WEG 2002"`, offline) und an den z
 16. Behoben: Zahlen im Modulkopf und Paketbericht neu; der Bericht nennt die Änderung an `Eigentuemergemeinschaft`.
 
 Zusatzfrage 6 (`vertritt22`): kein Widerspruch in der Sache; `imKollisionsbereich` in `Eigentuemergemeinschaft.vertreter` bündelt im Verhältnis zum Verwalter das „soweit“ des § 22 Abs 1 Satz 2. Im Docstring von `vertritt22` genannt. `zusatzPfandbetrag` heißt `gesamtPfandbetrag41`.
+
+## Gate
+
+22. 12. 2026, Stand d20677ba nach der Behebung: 17 Prüfungen grün, Negativkontrollen übersprungen (kein Prüfcode geändert).
