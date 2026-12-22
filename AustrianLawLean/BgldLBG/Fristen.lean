@@ -1,3 +1,5 @@
+import AustrianLawLean.StmkLBG.Fristen
+
 /-!
 # Burgenländisches Leichen- und Bestattungswesengesetz 2019 (BgldLBG): Bestattungszeitraum
 
@@ -17,7 +19,11 @@ gewichtigen Gründen bewilligt werden, […]“
   Totenbeschau. Das Modell rechnet deshalb mit der Zahl der Stunden zwischen Totenbeschau (`beschau`) und Bestattung
   (`bestattung`) und nicht mit der Zeit seit dem Tod (`erlaubtAbTotenbeschau`). Liegt die Bestattung vor der Totenbeschau, ist
   sie nicht zulässig (Differenz 0).
-* **Acht Tage (Lesart):** „längstens acht Tage“ ist als 192 Stunden gelesen; die Stunde 192 ist noch zulässig.
+* **Acht Tage (Lesart und offene Enden):** `erlaubt` liest „längstens acht Tage“ als 192 Stunden; die Stunde 192 ist noch
+  zulässig. Die Eingabe sind ganze Stunden; Bruchteile (etwa 192 Stunden 30 Minuten) bildet das Modell nicht ab. Zählt man nach
+  § 902 Abs 1 ABGB in Kalendertagen (der Tag der Totenbeschau zählt nicht), ist auch der ganze achte Tag noch gedeckt; ob dann
+  ein Ende auf einem Sonntag oder Feiertag nach § 903 Satz 3 ABGB rückt, ist ebenfalls offen. `obergrenzeAchtTageW` hält das
+  fest: `ja` bis zum siebenten Tag, `offen` bis zum (verschobenen) achten, `nein` danach.
 * **Ausnahmen (nicht modelliert):** Die Freigabe durch die Staatsanwaltschaft oder die Behörde (Satz 2) und die Bewilligung der
   Bürgermeisterin bzw. des Bürgermeisters (Abs 2) sind Tatsachen beziehungsweise Wertungen; das Modell sagt nur, ob die
   Bestattung **im Regelfall** zulässig ist.
@@ -31,8 +37,9 @@ Keine Entscheidung gefunden: Abfrage am 13. 12. 2026 bei Vwgh, Lvwg, Vfgh und Ju
 * **Die Frist läuft ab der Totenbeschau (`anker_totenbeschau`):** Wird der Tote 20 Stunden nach dem Tod untersucht und 30 Stunden
   nach dem Tod bestattet, ist die Bestattung nach 10 Stunden seit der Totenbeschau nicht zulässig; eine Frist ab dem Tod (30 ≥ 24)
   würde sie zulassen.
-* **Zwei Grenzen, beide scharf (`untergrenze`, `obergrenze`):** Die Stunde 23 nach der Totenbeschau ist zu früh, die Stunde 24 ist
+* **Zwei Grenzen in der Stunden-Lesart (`untergrenze`, `obergrenze`):** Die Stunde 23 nach der Totenbeschau ist zu früh, die Stunde 24 ist
   zulässig; die Stunde 192 ist zulässig, die Stunde 193 nicht mehr.
+* **Am achten Kalendertag ist es offen (`achter_tag_offen`).**
 * **Für jede Totenbeschau gibt es einen zulässigen Zeitpunkt (`zulaessig_nichtleer`):** Die Bestattung 24 Stunden nach der
   Totenbeschau ist immer im Regelfall zulässig.
 
@@ -42,9 +49,13 @@ Keine Entscheidung gefunden: Abfrage am 13. 12. 2026 bei Vwgh, Lvwg, Vfgh und Ju
 * Totgeburten und Leichenteile (Abs 3), Verteilung der Bestattungspflicht (Abs 4), Gemeinde als Auffangstelle (Abs 5).
 -/
 
--- Modultabelle: § 19 Abs 1 BgldLBG (Burgenland) | `untergrenze`, `obergrenze`, `anker_totenbeschau`
+-- Modultabelle: § 19 Abs 1 BgldLBG (Burgenland) | `untergrenze`, `obergrenze`, `anker_totenbeschau`, `achter_tag_offen`
 
 namespace AustrianLawLean.BgldLBG.Fristen
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender Regel argKalender)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- § 19 Abs 1 BgldLBG im Regelfall: 24 bis einschließlich 192 Stunden (acht Tage, Lesart) nach der Totenbeschau. -/
 def erlaubt (stunden : Nat) : Bool :=
@@ -55,6 +66,18 @@ die Frist des § 19 Abs 1 läuft ab der Totenbeschau. Liegt die Bestattung vor d
 (Nat-Differenz 0). -/
 def erlaubtAbTotenbeschau (beschau bestattung : Nat) : Bool :=
   erlaubt (bestattung - beschau)
+
+/-- § 19 Abs 1 BgldLBG in Kalendertagen, nur die Obergrenze des Regelfalls: `ja` bis zum siebenten Tag nach dem Tag der
+Totenbeschau, `offen` bis zum achten Tag, den die Regel `r` verschieben kann, `nein` danach und vor dem Tag der Totenbeschau
+(Lesart, siehe Kopf; die 24 Stunden prüft `erlaubt`). -/
+def obergrenzeAchtTageW (k : Fristkalender) (r : Regel) (beschau bestattung : Datum) : Wertung :=
+  StmkLBG.Fristen.hoechstfristW k r beschau.toTag (beschau.toTag + 7) (beschau.toTag + 8) bestattung.toTag
+
+/-- Totenbeschau am 1. Dezember 2026, ohne Verschiebungsregel: am 8. Dezember `ja`, am 9. (achter Tag) `offen`, am 10. `nein`. -/
+theorem achter_tag_offen :
+    obergrenzeAchtTageW (argKalender .offen) .keine ⟨2026, 12, 1⟩ ⟨2026, 12, 8⟩ = .ja ∧
+    obergrenzeAchtTageW (argKalender .offen) .keine ⟨2026, 12, 1⟩ ⟨2026, 12, 9⟩ = .offen ∧
+    obergrenzeAchtTageW (argKalender .offen) .keine ⟨2026, 12, 1⟩ ⟨2026, 12, 10⟩ = .nein := by decide +kernel
 
 /-- Die Grenzen nach der Totenbeschau: die Stunde 23 ist zu früh, die Stunde 24 zulässig. -/
 theorem untergrenze : erlaubt 23 = false ∧ erlaubt 24 = true := by decide
