@@ -99,4 +99,12 @@ Gefunden mit einer Suche nach `Nat`-Eingaben, deren Name Monate oder Jahre nennt
 
 ## Prüfungen
 
-@@PRUEF@@
+| Prüfung | Ergebnis |
+|---|---|
+| Build der geänderten und aller davon abhängigen Module (226), `--wfail`, nach dem Merge von main (b199777a) | grün |
+| `mutiere.py`, geänderte Definitionen | 163 Mutanten, 149 gültig, 134 getötet, 15 überlebt. 13 davon ändern nur die Daten des Beispielfalls `unfallJuli`. Zwei in `fristbeginnAbs8` sind gleichwertig: Am 1. 3. 1994 liefern beide Zweige denselben Tag. |
+| `stellen.py --streng` | 0 Fehler |
+| `hinweise.py` | 0 Fehler, 2 Hinweise zu Satznamen |
+| `zitate.py`, geänderte Module | 20 Zitate nicht gefunden, alle standen schon vorher auf main |
+| `check_sources.sh --ohne-tests`, `module_erzeugen.py --pruefen` | in Ordnung |
+| Gate, voller Build, Link-Check der Webseite | nicht gelaufen |
