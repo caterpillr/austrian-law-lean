@@ -310,6 +310,16 @@ class Ausgabe(unittest.TestCase):
         self.assertIn("Anteil an allen Bestimmungen: 1 von 17", ohne)
         self.assertNotIn('class="m q"', ohne)
 
+    def test_svg_winzige_gruppen_kaesten(self) -> None:
+        """Kleine Gruppen-Kästen ohne Titel stehen je Farbe in einem `<path>`, nicht je Kasten in einem `<rect>`."""
+        gesetze = [gesetz("0", 100000)] + [gesetz(str(i), 2) for i in range(1, 21)]
+        gruppen = [inst("g", str(i), "NOR1", "NOR2") for i in range(1, 21)]
+        svg = uk.zeichnen({"stand": "2026-12-09", "gesetze": gesetze}, {"normen": []}, gruppen)
+        pfade = re.findall(r'<path class="m q" fill="(#[0-9a-f]{6})" d="([^"]+)"/>', svg)
+        self.assertEqual(len(pfade), 1, "alle gleich gefärbt")
+        self.assertEqual(pfade[0][1].count("M"), 20, "jeder Kasten ein Teilpfad")
+        self.assertNotRegex(svg, r'<rect class="m q"[^>]*/>')
+
     def test_svg_texte_laufen_nicht_ueber_die_breite(self) -> None:
         """Jede Textzeile des Bildes muss in die Breite passen; geschätzt mit einer breiten Schrift (0,58 em je Zeichen; echte Zeichen
         sind schmaler), links und rechts in derselben Zeile ohne Überlagerung. Mit den echten Daten, im Bild darf die Länge nicht wachsen."""

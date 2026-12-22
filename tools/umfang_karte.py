@@ -198,6 +198,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
                 continue
             teile.append(f'<rect class="k" x="{x:.1f}" y="{y:.1f}" width="{max(w,0):.1f}" height="{max(h,0):.1f}" fill="var(--zelle)">'
                          f'<title>{escape((g["titel"] or g["gesetzesnummer"])[:70])} ({g["dokumente"]} {"Bestimmung" if g["dokumente"] == 1 else "Bestimmungen"})</title></rect>')
+        winzig: dict[str, list[str]] = {}   # Füllfarbe → Teilpfade der kleinen Gruppen-Kästen
         for g, (x, y, w, h) in zip(liste, zellen):
             k = (kreis, g["gesetzesnummer"])
             if k not in deckung:
@@ -208,10 +209,13 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
             ng = dk.davon_gruppe(k, g["dokumente"])
             gr = "" if not ng else " (als Gruppe erfasst)" if q else f" (davon {ng} als Gruppe erfasst)"
             if q and w * h < 80.0:  # winzige Kästen der Gruppen ohne Titel (hält das Bild unter 0,5 MB); die Seite der Karte zeigt sie mit Titel
-                teile.append(f'<rect class="m{q}" x="{x:.1f}" y="{y:.1f}" width="{max(w,0):.1f}" height="{max(h,0):.1f}" fill="{farbe(d / g["dokumente"])}"/>')
+                bw, bh = f"{max(w,0):.1f}", f"{max(h,0):.1f}"
+                winzig.setdefault(farbe(d / g["dokumente"]), []).append(f"M{x:.1f} {y:.1f}h{bw}v{bh}h-{bw}z")
                 continue
             teile.append(f'<rect class="m{q}" x="{x:.1f}" y="{y:.1f}" width="{max(w,0):.1f}" height="{max(h,0):.1f}" fill="{farbe(d / g["dokumente"])}">'
                          f'<title>{escape(wer)}{d} von {g["dokumente"]} {"Bestimmung" if g["dokumente"] == 1 else "Bestimmungen"} im Modell ({d / g["dokumente"]:.0%}){gr}; {escape(g["titel"])}</title></rect>')
+        for fill, pfade in winzig.items():   # ein <path> je Farbe statt je Kasten ein <rect> (kleiner, gleiches Aussehen)
+            teile.append(f'<path class="m q" fill="{fill}" d="{"".join(pfade)}"/>')
         for g, (x, y, w, h) in zip(liste, zellen):
             k = (kreis, g["gesetzesnummer"])
             if w > 46 and h > 13 and (k in deckung or w * h > 5200):
