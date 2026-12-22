@@ -35,9 +35,9 @@ open AustrianLawLean.SeilbG.Konzession in
 theorem frage_seilbahn_einstellung_verlaengert : einstellungsFolge 10 15 (.gewaehrt 14) = .offen := by decide
 
 open AustrianLawLean.SeilbG.Konzession in
-/-- **Frage:** Ist nach der Grundregel des § 49a Abs 2 SeilbG die erste Generalrevision 40 Jahre nach der erstmaligen Betriebsbewilligung die Grundfrist?
+/-- **Frage:** Ist nach der Grundregel des § 49a Abs 2 SeilbG die erste Generalrevision 40 Jahre nach der erstmaligen Betriebsbewilligung die Grundfrist, wenn es kein Schlepplift ist?
     **Antwort:** Ja, 480 Monate, wenn die Verordnung nach § 49a Abs 8 in Kraft ist. Ob das für eine bestimmte Seilbahn die Fälligkeit ist, sagt das nicht: § 4 SeilGV setzt für viele Fälle andere Fristen. -/
-theorem frage_seilbahn_generalrevision : generalrevisionGrundfrist true 0 0 = some 480 := by decide
+theorem frage_seilbahn_generalrevision : generalrevisionGrundfrist true false 0 0 = some 480 := by decide
 
 /-! ## Gemeinschaftslizenz und Fahrerbescheinigung -/
 
@@ -47,7 +47,7 @@ open AustrianLawLean.GuetbefG.Gueltigkeitsdauer in
 theorem frage_lizenz_gueltig : lizenzStand (.nachNovelle 0) false 100 = .innerhalbDerBefristung := by decide
 
 open AustrianLawLean.GuetbefG.Gueltigkeitsdauer in
-/-- **Frage:** Meine Gemeinschaftslizenz stammt aus der Zeit vor der Novelle 2025 und läuft laut Urkunde bis Monat 60. Gilt sie jetzt, im Monat 70, zehn Jahre?
+/-- **Frage:** Meine Gemeinschaftslizenz stammt aus der Zeit vor der Novelle 2025 und endet laut Urkunde mit Beginn des Monats 60. Ist sie im Monat 70 noch innerhalb der Befristung, weil Lizenzen zehn Jahre gelten?
     **Antwort:** Nein, sie behält ihr Gültigkeitsdatum (§ 26 Abs 12 GütbefG). -/
 theorem frage_altlizenz : lizenzStand (.vorNovelle 0 (some 60)) false 70 = .ausserhalbDerBefristung := by decide
 
@@ -57,9 +57,9 @@ open AustrianLawLean.GuetbefG.Gueltigkeitsdauer in
 theorem frage_fahrerbescheinigung_abgelaufen : imBefristungszeitraum 0 fahrerbescheinigungDauer 60 = false := by decide
 
 open AustrianLawLean.GuetbefG.Gueltigkeitsdauer in
-/-- **Frage:** Im Verfahren über meine Gemeinschaftslizenz wurden die Voraussetzungen überprüft. Muss ich den fälligen Zehnjahresnachweis trotzdem erbringen?
+/-- **Frage:** Ich brauche keine Abstellplätze nachzuweisen (keine Konzession nach § 1 Abs 1 Z 1). Im Verfahren über meine Gemeinschaftslizenz wurden die Voraussetzungen überprüft. Muss ich den fälligen Zehnjahresnachweis trotzdem erbringen?
     **Antwort:** Offen: Die Überprüfung gilt als Überprüfung der Voraussetzungen (§ 5 Abs 1a Satz 2), ob sie den Nachweis ersetzt, sagt der Text nicht. -/
-theorem frage_konzession_nachweis : nachweisNoetig true = .offen := by decide
+theorem frage_konzession_nachweis : nachweisNoetig true false = .offen := by decide
 
 /-! ## Schifferausweis und Befähigungszeugnis -/
 
