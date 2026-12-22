@@ -3063,6 +3063,10 @@ import AustrianLawLean.WEG.MindestanteilBindung
 import AustrianLawLean.WEG.NutzflaecheNutzwert
 import AustrianLawLean.WEG.Partnerschaft
 import AustrianLawLean.WEG.SchlussUebergang
+import AustrianLawLean.WEG.UebergangArtikel2003und2010
+import AustrianLawLean.WEG.UebergangNovelle2022
+import AustrianLawLean.WEG.UebergangNovellen2006bis2012
+import AustrianLawLean.WEG.UebergangNovellen2015bis2024
 import AustrianLawLean.WEG.UebergehenWohnungseigentum
 import AustrianLawLean.WEG.UnwirksameVereinbarungen
 import AustrianLawLean.WEG.VerfahrenGebuehren
