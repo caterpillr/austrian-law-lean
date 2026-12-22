@@ -1438,6 +1438,7 @@ import AustrianLawLean.Fragen.Heeresgebuehren
 import AustrianLawLean.Fragen.Heimarbeit
 import AustrianLawLean.Fragen.Heime
 import AustrianLawLean.Fragen.Heimopfer
+import AustrianLawLean.Fragen.HeimopferVerfahren
 import AustrianLawLean.Fragen.Heizkosten
 import AustrianLawLean.Fragen.Hinterbliebenenrenten
 import AustrianLawLean.Fragen.Hunde
@@ -1936,6 +1937,7 @@ import AustrianLawLean.HGG.Bezuege
 import AustrianLawLean.HGG.Familienunterhalt
 import AustrianLawLean.HOG.Anspruch
 import AustrianLawLean.HOG.Rente
+import AustrianLawLean.HOG.Verfahren
 import AustrianLawLean.HSG.Beitrag
 import AustrianLawLean.Hundehaltung
 import AustrianLawLean.IESG.Zuschlag
