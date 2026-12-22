@@ -11,7 +11,9 @@ Annahmen (Lesarten):
     deshalb zwei Wege: rückwärts vom Tag der Maßnahme (bei Monaten mit Klemmregel am Monatsende; freie Tage nach
     `Fristfunktion.rueckwaerts`: rechnerischer Tag oder vorangehender Werktag) und vorwärts vom Tag der Anzeige (der Aufrufer
     gibt das Ergebnis als `vorwaerts`). Die Antwort ist `ja`, wenn beide Wege und beide Enden die Anzeige tragen, `nein`, wenn
-    keiner sie trägt, sonst `offen`.
+    keiner sie trägt, sonst `offen`. Der Samstag zählt rückwärts als Werktag (`Grundlagen/Fristende`, Annahme 8): Ein Ende am
+    Samstag bleibt dort, anders als bei den vorwärts laufenden Fristen nach § 33 Abs 2 AVG.
+(2) Verlangt das Gesetz eine schriftliche Anzeige, ist `anzeige` der Tag der schriftlichen; eine mündliche wird nicht eingegeben.
 
 Keine Rechtsauskunft. Siehe README.
 -/

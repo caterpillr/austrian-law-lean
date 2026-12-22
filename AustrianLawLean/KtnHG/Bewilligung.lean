@@ -15,7 +15,7 @@ Zitate (wörtlich nach dem RIS-Text):
 * **§ 16 Abs 6 Satz 4 K-HG:** „In begründeten Fällen darf die Frist auf Antrag des Trägers vor ihrem Ablauf um höchstens zwei Jahre verlängert werden.“
 * **§ 16 Abs 7 K-HG:** „Sind die Voraussetzungen für die Erteilung der Bewilligung nicht gegeben und können sie durch Auflagen nach Abs. 6 auch nicht hergestellt werden, ist die Bewilligung zu versagen.“
 * **§ 16 Abs 7a K-HG (Übernahme):** „… dass zur Erfüllung allfälliger Auflagen nach Abs. 6 dem Antragsteller eine nach Art und Umfang des Programms angemessene Frist – höchstens jedoch eine Frist von fünf Jahren – einzuräumen ist“.
-* **§ 16 Abs 8 lit a K-HG:** „Die Landesregierung hat die Bewilligung mit Bescheid zu entziehen, wenn der Betrieb durch drei Jahre geruht hat;“
+* **§ 16 Abs 8 lit a K-HG:** „Die Landesregierung hat die Bewilligung mit Bescheid zu entziehen, wenn a) der Betrieb durch drei Jahre geruht hat;“
 * **§ 16 Abs 10 K-HG:** „Die Voraussetzungen nach Abs. 2 lit. c oder e oder Abs. 2a letzter Satz sind dann nicht erfüllt, wenn die Bestimmungen dieses Gesetzes oder der hiezu erlassenen Verordnungen oder der Bewilligung mehr als zweimal nicht eingehalten oder mehr als zweimal die Verpflichtungserklärungen nach Abs. 2 lit. f verletzt worden sind oder wenn nach § 13 Abs. 1 bis 6 GewO 1994, ein Ausschluss von der Ausübung eines Gewerbes gegeben wäre.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
@@ -29,10 +29,12 @@ Annahmen (Lesarten):
     ist aus den Tatsachen deshalb nie `ja`; die Gründe nehmen aber dem eingegebenen Merkmal das Ja (`mitAbs10`).
 (4) Die Wertungen der Merkmale (angemessen, erforderlich, geeignet, verlässlich, begründeter Fall) und ob die Einrichtung ein
     Kleinheim nach Abs 2a ist (`KtnHG/Anwendungsbereich`), sind Eingaben. Für ein Kleinheim sagt `erteilung` nichts (`offen`).
+(5) „vor ihrem Ablauf“ (Abs 6 Satz 4) kann zum Antrag oder zur Verlängerung selbst gehören. Wird vor Ablauf beantragt und erst
+    danach verlängert, ist die Antwort deshalb offen.
 
 ## Rechtsprechung
 
-Abgefragt im RIS (Stichwort „Heimgesetz“, Stand 21. Dezember 2026). Einschlägig: LVwG Kärnten, KLVwG-2363/14/2018 vom 4. Februar 2019, ECLI:AT:LVWGKA:2019:KLVwG.2363.14.2018: eine Straf- und Bewilligungsfrage ohne Bewilligung nach § 16 Abs 1 K-HG. Die Entscheidung bestätigt den Wortlaut und ist eine Quelle, kein Rechtssatz; sie zitiert § 16 Abs 2a in einer älteren Fassung (sechs Personen). Zu § 16 Abs 6 bis 10 K-HG gibt es in dieser Abfrage keine Entscheidung.
+Abgefragt im RIS (Stichwort ‚Heimgesetz‘, Stand 21. Dezember 2026). Einschlägig: LVwG Kärnten, KLVwG-2363/14/2018 vom 4. Februar 2019, ECLI:AT:LVWGKA:2019:KLVwG.2363.14.2018: eine Straf- und Bewilligungsfrage ohne Bewilligung nach § 16 Abs 1 K-HG. Die Entscheidung bestätigt den Wortlaut und ist eine Quelle, kein Rechtssatz; sie zitiert § 16 Abs 2a in einer älteren Fassung (sechs Personen). Zu § 16 Abs 6 bis 10 K-HG gibt es in dieser Abfrage keine Entscheidung.
 
 ## Befunde
 
@@ -116,8 +118,9 @@ def keinGrundAbs10 (v : Verstoesse) : Wertung :=
 def mitAbs10 (v : Verstoesse) (m : Merkmale) : Merkmale :=
   { m with personal := und m.personal (keinGrundAbs10 v), traegerVerlaesslich := und m.traegerVerlaesslich (keinGrundAbs10 v) }
 
-/-- § 16 Abs 2 Hauptsatz: Die Bewilligung ist zu erteilen, wenn alle Merkmale erfüllt sind (hinreichende Bedingung: `nein` heißt, dass
-    die Erteilungspflicht nicht besteht, nicht, dass eine Bewilligung ausgeschlossen ist; Abs 7 regelt die Versagung). Kleene-„und“: ein `nein` entscheidet,
+/-- § 16 Abs 2 Hauptsatz: Die Bewilligung ist zu erteilen, wenn alle Merkmale erfüllt sind (`nein` heißt nur, dass aus Abs 2 allein,
+    ohne Auflagen, keine Erteilungspflicht folgt. Ob mit Auflagen nach Abs 6 zu bewilligen ist, prüft das nicht, und eine Bewilligung
+    ist damit nicht ausgeschlossen; Abs 7 regelt die Versagung). Kleene-„und“: ein `nein` entscheidet,
     sonst ist das Ergebnis `offen`, wenn ein Merkmal offen ist. -/
 def merkmaleErfuellt (m : Merkmale) : Wertung :=
   und m.lageRaumAusstattung (und m.beschaeftigung (und m.personal
@@ -142,7 +145,7 @@ theorem erteilung_personal_nein (m : Merkmale) (h : m.personal = .nein) :
     cases m.betriebsrichtlinien <;> cases m.traegerVerlaesslich <;>
     cases m.verpflichtungserklaerung <;> cases m.baurecht <;> rfl
 
-/-- **Mehr als zweimal nicht eingehalten:** Dann besteht keine Erteilungspflicht, gleich was eingegeben ist. -/
+/-- **Mehr als zweimal nicht eingehalten:** Dann folgt aus Abs 2 keine Erteilungspflicht, gleich was eingegeben ist. -/
 theorem erteilung_verstoesse_nein (v : Verstoesse) (m : Merkmale) (h : 2 < v.nichtEingehalten) :
     erteilung .nein (mitAbs10 v m) = .nein := by
   apply erteilung_personal_nein
@@ -220,22 +223,27 @@ theorem auflagenfrist_grenzen :
   decide +kernel
 
 /-- § 16 Abs 6 Satz 4: „In begründeten Fällen darf die Frist auf Antrag des Trägers vor ihrem Ablauf um höchstens zwei Jahre verlängert
-    werden.“ Ob ein Ablauf an einem freien Tag auf den nächsten
-    Werktag rückt, sagt der Text nicht: Ein Antrag danach, aber bis zum Ende nach § 33 Abs 2 AVG, ist offen. `begruendet`: Wertung; `alt`: letzter Tag der bisherigen Frist; `neu`: letzter Tag der verlängerten; `antrag`: Tag des
-    Antrags. `ja` heißt: Die Behörde darf, nicht: sie muss. -/
-def verlaengerungZulaessig (begruendet : Wertung) (antrag alt neu : Datum) : Wertung :=
+    werden.“ `begruendet`: Wertung; `antrag`: Tag des Antrags; `bescheid`: Tag der Verlängerung; `alt`: letzter Tag der bisherigen Frist;
+    `neu`: letzter Tag der verlängerten. Verlängert ist die Frist nur, wenn `neu` nach `alt` liegt. Ob „vor ihrem Ablauf“ den Antrag oder
+    die Verlängerung meint (Annahme 5) und ob ein Ablauf an einem freien Tag auf den nächsten Werktag rückt (§ 33 Abs 2 AVG), sagt der
+    Text nicht: In beiden Fällen ist die Antwort offen, wo es darauf ankommt. `ja` heißt: Die Behörde darf, nicht: sie muss. -/
+def verlaengerungZulaessig (begruendet : Wertung) (antrag bescheid alt neu : Datum) : Wertung :=
   let vorAblauf : Wertung :=
-    if antrag.toTag ≤ alt.toTag then .ja else if antrag.toTag ≤ (fristendeAvg33 alt).toTag then .offen else .nein
-  und vorAblauf (und (ofBool (decide (neu.toTag ≤ (alt.plusJahre 2).toTag))) begruendet)
+    if antrag.toTag ≤ alt.toTag ∧ bescheid.toTag ≤ alt.toTag then .ja
+    else if antrag.toTag ≤ (fristendeAvg33 alt).toTag then .offen else .nein
+  und vorAblauf
+    (und (ofBool (decide (antrag.toTag ≤ bescheid.toTag ∧ alt.toTag < neu.toTag ∧ neu.toTag ≤ (alt.plusJahre 2).toTag))) begruendet)
 
-/-- **Grenze der Verlängerung:** Am letzten Tag beantragt um zwei Jahre: zulässig, wenn der Fall begründet ist; nach dem Ablauf beantragt
-    oder um einen Tag länger nicht. -/
+/-- **Grenze der Verlängerung:** Am letzten Tag beantragt und gewährt um zwei Jahre: zulässig, wenn der Fall begründet ist. Nach dem
+    Ablauf beantragt, um einen Tag länger oder verkürzt: nein. Vor Ablauf beantragt und danach gewährt: offen. -/
 theorem ktn_auflagen_verlaengerung_grenze :
-    verlaengerungZulaessig .ja ⟨2028, 3, 2⟩ ⟨2028, 3, 2⟩ ⟨2030, 3, 2⟩ = .ja ∧
-      verlaengerungZulaessig .ja ⟨2028, 3, 3⟩ ⟨2028, 3, 2⟩ ⟨2030, 3, 2⟩ = .nein ∧
-      verlaengerungZulaessig .ja ⟨2028, 3, 2⟩ ⟨2028, 3, 2⟩ ⟨2030, 3, 3⟩ = .nein ∧
-      verlaengerungZulaessig .offen ⟨2028, 3, 2⟩ ⟨2028, 3, 2⟩ ⟨2030, 3, 2⟩ = .offen ∧
-      verlaengerungZulaessig .ja ⟨2028, 3, 6⟩ ⟨2028, 3, 4⟩ ⟨2030, 3, 4⟩ = .offen := by
+    verlaengerungZulaessig .ja ⟨2028, 3, 2⟩ ⟨2028, 3, 2⟩ ⟨2028, 3, 2⟩ ⟨2030, 3, 2⟩ = .ja ∧
+      verlaengerungZulaessig .ja ⟨2028, 3, 3⟩ ⟨2028, 3, 3⟩ ⟨2028, 3, 2⟩ ⟨2030, 3, 2⟩ = .nein ∧
+      verlaengerungZulaessig .ja ⟨2028, 3, 2⟩ ⟨2028, 3, 2⟩ ⟨2028, 3, 2⟩ ⟨2030, 3, 3⟩ = .nein ∧
+      verlaengerungZulaessig .ja ⟨2028, 3, 2⟩ ⟨2028, 3, 2⟩ ⟨2028, 3, 2⟩ ⟨2027, 3, 2⟩ = .nein ∧
+      verlaengerungZulaessig .offen ⟨2028, 3, 2⟩ ⟨2028, 3, 2⟩ ⟨2028, 3, 2⟩ ⟨2030, 3, 2⟩ = .offen ∧
+      verlaengerungZulaessig .ja ⟨2028, 3, 1⟩ ⟨2028, 6, 1⟩ ⟨2028, 3, 2⟩ ⟨2030, 3, 2⟩ = .offen ∧
+      verlaengerungZulaessig .ja ⟨2028, 3, 6⟩ ⟨2028, 3, 6⟩ ⟨2028, 3, 4⟩ ⟨2030, 3, 4⟩ = .offen := by
   decide +kernel
 
 /-! ## Entziehung (§ 16 Abs 8) -/

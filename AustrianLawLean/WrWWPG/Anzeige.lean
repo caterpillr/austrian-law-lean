@@ -31,7 +31,9 @@ Annahmen (Lesarten):
 (4) Das Ergebnis einer Anzeige ist nach § 22 Abs 7 ausdrücklich eine Erlaubnis („darf der Betrieb … weitergeführt werden“). Vor
     Ablauf der Frist ohne Erklärung sagt der Text nichts; das ist `nichtGeregelt`, nie „verboten“ und nie „erlaubt“. Abs 7 nennt
     die Aufnahme, die Erweiterung, die wesentliche Einschränkung und die sonstige wesentliche Änderung, nicht die Einstellung
-    und nicht den Trägerwechsel.
+    und nicht den Trägerwechsel. Die Anzeigefrist des Abs 1 (spätestens drei Monate vor der Maßnahme, Strafe nach § 31 Abs 2 Z 4)
+    ist davon getrennt (`anzeigeRechtzeitig`). Liegen eine Erklärung vor Ablauf und eine Untersagung vor, sagt der Text nicht, was
+    vorgeht: Abs 7 nennt die Erklärung als eigenen Grund der Erlaubnis; ab ihrem Tag ist die Antwort offen (Lesart).
 
 ## Rechtsprechung
 
@@ -39,7 +41,7 @@ Rechtsprechung zu § 22, § 23 und § 31 WWPG nicht abgefragt.
 
 ## Befunde
 
-* **Die Erlaubnis nach Ablauf der Frist ist ausdrücklich (`betrieb_nach_ablauf_erlaubt`):** § 22 Abs 7 WWPG spricht die Erlaubnis aus. Vor Ablauf ohne Erklärung sagt der Text nichts (`betrieb_vor_ablauf_nicht_geregelt`); eine Erklärung erlaubt ab ihrem Tag (`erklaerung_frueh`). Endet die Frist an Fronleichnam,
+* **Die Erlaubnis nach Ablauf der Frist ist ausdrücklich (`betrieb_nach_ablauf_erlaubt`):** § 22 Abs 7 WWPG spricht die Erlaubnis aus. Vor Ablauf ohne Erklärung sagt § 22 Abs 7 nichts (`betrieb_vor_ablauf_nicht_geregelt`; die Anzeigefrist des Abs 1 bleibt daneben); eine Erklärung erlaubt ab ihrem Tag (`erklaerung_frueh`). Endet die Frist an Fronleichnam,
   ist der Werktag danach offen (`betrieb_fronleichnam_offen`).
 * **Die Frist beginnt mit dem späteren Tag (Annahme 1, `fristbeginn_spaeter`).**
 * **§ 23 Abs 2: zwei Lesarten, die zu verschiedenen Ergebnissen führen (`traegerwechsel_lesarten`).** Der RIS-Text verbindet die beiden Gründe nicht sichtbar. Das ist eine Wortlautfrage ohne eigenen Rechtssatz und steht als offen in den Fragen (`traegerwechselUntersagen`).
@@ -114,19 +116,21 @@ inductive Betrieb where
   | erlaubt
   /-- Die Maßnahme ist untersagt (§ 22 Abs 6, § 23 Abs 2). -/
   | untersagt
-  /-- Vor Ablauf der Frist ohne Erklärung: der Text sagt nichts (Annahme 4). -/
+  /-- Vor Ablauf der Frist ohne Erklärung: § 22 Abs 7 sagt nichts (Annahme 4). -/
   | nichtGeregelt
-  /-- Das Ende der Frist ist offen (Annahme 2) und der Tag liegt dazwischen. -/
+  /-- Das Ende der Frist ist offen (Annahme 2) und der Tag liegt dazwischen, oder Erklärung und Untersagung liegen beide vor
+      (Annahme 4). -/
   | offen
   deriving DecidableEq, Repr
 
 instance : Verfeinerbar Betrieb := Verfeinerbar.flach .offen
 
 /-- § 22 Abs 7: Ist die Maßnahme untersagt (Tatsache innerhalb der Frist), gilt `untersagt`. Ist eine schriftliche Erklärung
-    „schon vor Ablauf der Frist“ ergangen (`erklaertAm`: ihr Tag), darf der Betrieb ab diesem Tag; nach Ablauf der Frist ohne
-    Untersagung darf er ebenso. Vor dem Ablauf ohne Erklärung sagt der Text nichts. -/
+    „schon vor Ablauf der Frist“ ergangen (`erklaertAm`: ihr Tag), darf der Betrieb ab diesem Tag; gibt es daneben eine Untersagung,
+    ist das Ergebnis offen (Annahme 4). Nach Ablauf der Frist ohne Untersagung darf er ebenso. Vor dem Ablauf ohne Erklärung sagt
+    Abs 7 nichts. -/
 def betriebDarf (e : Ende) (untersagt : Bool) (erklaertAm : Option Nat) (tag : Nat) : Betrieb :=
-  if untersagt then .untersagt
+  if untersagt then (if erklaertAm.any (fun d => decide (d ≤ tag)) then .offen else .untersagt)
   else if erklaertAm.any (fun d => decide (d ≤ tag)) then .erlaubt
   else if tag ≤ e.frueh then .nichtGeregelt
   else if e.spaet < tag then .erlaubt
@@ -174,15 +178,19 @@ theorem betrieb_verfeinert (f s d tag : Nat) (u : Bool) (erk : Option Nat) (h1 :
 example : Verfeinerbar.Verfeinert (betriebDarf (.offen 10 12) false none 13) (betriebDarf (.am 11) false none 13) :=
   betrieb_verfeinert 10 12 11 13 false none (by decide) (by decide)
 
-/-- **Vor Ablauf ohne Erklärung:** Der Text sagt nichts, ausdrücklich erlaubt ist der Betrieb dann nicht (anders als nach Ablauf). -/
+/-- **Vor Ablauf ohne Erklärung:** § 22 Abs 7 sagt nichts, ausdrücklich erlaubt ist der Betrieb dann nicht (anders als nach Ablauf). -/
 theorem betrieb_vor_ablauf_nicht_geregelt :
     betriebDarf (untersagungsEndeOffen ⟨2026, 3, 4⟩ ⟨2026, 3, 4⟩) false none (⟨2026, 4, 1⟩ : Datum).toTag = .nichtGeregelt := by
   decide +kernel
 
-/-- Ausgewiesen (entfaltet die Definition): Eine Untersagung innerhalb der Frist bleibt bestehen, auch nach dem Ablauf und nach einer Erklärung. -/
-theorem untersagt_bleibt (e : Ende) (tag : Nat) (erklaertAm : Option Nat) :
-    betriebDarf e true erklaertAm tag = .untersagt := by
+/-- Ausgewiesen (entfaltet die Definition): Ohne Erklärung bleibt eine Untersagung bestehen, auch nach dem Ablauf. -/
+theorem untersagt_bleibt (e : Ende) (tag : Nat) : betriebDarf e true none tag = .untersagt := by
   simp [betriebDarf]
+
+/-- **Erklärung und Untersagung:** Ab dem Tag der Erklärung ist offen, was vorgeht (Annahme 4). -/
+theorem erklaerung_und_untersagung_offen (e : Ende) (d tag : Nat) (h : d ≤ tag) :
+    betriebDarf e true (some d) tag = .offen := by
+  simp [betriebDarf, h]
 
 /-! ## Die beiden Lesarten des § 23 Abs 2 (Annahme 3) -/
 

@@ -12,8 +12,8 @@ Zitate (wörtlich nach dem RIS-Text):
 * **§ 4 THPG:** „Wer beabsichtigt, den Betrieb eines Heimes aufzunehmen, hat dies der Landesregierung schriftlich spätestens sechs Monate vor dem Zeitpunkt der beabsichtigten Betriebsaufnahme anzuzeigen.“
 * **§ 14 Abs 4 THPG:** „Die Landesregierung hat den Betrieb eines Heimes mit Bescheid zur Gänze oder teilweise zu untersagen, soweit eine Gefährdung des Lebens oder der Gesundheit der Heimbewohner oder eine erhebliche Beeinträchtigung der sonstigen durch dieses Gesetz geschützten Interessen der Heimbewohner festgestellt worden ist und Aufträge zur Mängelbehebung nach Abs. 3 nicht zielführend scheinen oder solchen Aufträgen nicht fristgerecht entsprochen worden ist.“
 * **§ 14 Abs 6 THPG:** „Der Heimträger hat der Landesregierung die geplante Einstellung des Betriebes eines Heimes sowie einen beabsichtigten Trägerwechsel mindestens vier Monate vor dem jeweils beabsichtigten Zeitpunkt schriftlich anzuzeigen.“
-* **§ 49 Abs 3 THPG:** „Wer die Verschwiegenheitspflicht nach § 10 verletzt oder dem Verbot der Geschenkannahme nach § 12 zuwiderhandelt, begeht eine Verwaltungsübertretung und ist von der Bezirksverwaltungsbehörde mit Geldstrafe bis zu 2.000,– Euro zu bestrafen.“
-* **§ 49 Abs 1 THPG:** „Wer ein Heim betreibt, ohne dies nach § 4 der Landesregierung schriftlich zu melden, oder ein Heim trotz Untersagung des Betriebes nach § 14 Abs. 4 betreibt, begeht eine Verwaltungsübertretung und ist von der Bezirksverwaltungsbehörde mit Geldstrafe bis zu 10.000,– Euro zu bestrafen.“
+* **§ 49 Abs 3 THPG:** „Wer a) die Verschwiegenheitspflicht nach § 10 verletzt oder b) dem Verbot der Geschenkannahme nach § 12 zuwiderhandelt, begeht eine Verwaltungsübertretung und ist von der Bezirksverwaltungsbehörde mit Geldstrafe bis zu 2.000,– Euro zu bestrafen.“
+* **§ 49 Abs 1 THPG:** „Wer a) ein Heim betreibt, ohne dies nach § 4 der Landesregierung schriftlich zu melden, oder b) ein Heim trotz Untersagung des Betriebes nach § 14 Abs. 4 betreibt, begeht eine Verwaltungsübertretung und ist von der Bezirksverwaltungsbehörde mit Geldstrafe bis zu 10.000,– Euro zu bestrafen.“
 * **§ 49 Abs 2 THPG:** „Wer es entgegen § 14 Abs. 6 unterlässt, die geplante Einstellung des Betriebes eines Heimes oder einen geplanten Trägerwechsel rechtzeitig schriftlich anzuzeigen, begeht eine Verwaltungsübertretung und ist von der Bezirksverwaltungsbehörde mit Geldstrafe bis zu 5.000, - Euro zu bestrafen.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
@@ -28,7 +28,7 @@ Annahmen (Lesarten):
 
 ## Rechtsprechung
 
-Abgefragt im RIS (Stichwort „Heimgesetz“, Stand 21. Dezember 2026). Einschlägig: LVwG Tirol, LVwG-2019/41/1610-20 vom 27. Januar 2020, ECLI:AT:LVWGTI:2020:LVwG.2019.41.1610.20. Die Entscheidung bestätigt eine Untersagung nach § 14 Abs 4 THPG bei einem Heim, dessen Betriebsaufnahme nicht angezeigt war (Stichwort ‚keine Meldung der Betriebsaufnahme‘), und stellt die Gefährdung der Bewohner fest. Die Revision wies der VwGH mit Beschluss vom 2. April 2020, Ra 2020/10/0038-4, zurück. Sie ist eine Quelle, kein Rechtssatz; zu den Fristen des § 4 und des § 14 Abs 6 trifft sie keine Aussage. Weitere Tiroler Erkenntnisse der Trefferliste (LVwG-2020/41/1424-5, LVwG-2020/45/1425-4, LVwG-2020/13/1534-2) sind nicht gelesen.
+Abgefragt im RIS (Stichwort ‚Heimgesetz‘, Stand 21. Dezember 2026). Einschlägig: LVwG Tirol, LVwG-2019/41/1610-20 vom 27. Januar 2020, ECLI:AT:LVWGTI:2020:LVwG.2019.41.1610.20. Die Entscheidung bestätigt eine Untersagung nach § 14 Abs 4 THPG bei einem Heim, dessen Betriebsaufnahme nicht angezeigt war (Stichwort ‚keine Meldung der Betriebsaufnahme‘), und stellt die Gefährdung der Bewohner fest. Die Revision wies der VwGH mit Beschluss vom 2. April 2020, Ra 2020/10/0038-4, zurück. Sie ist eine Quelle, kein Rechtssatz; zu den Fristen des § 4 und des § 14 Abs 6 trifft sie keine Aussage. Weitere Tiroler Erkenntnisse der Trefferliste (LVwG-2020/41/1424-5, LVwG-2020/45/1425-4, LVwG-2020/13/1534-2) sind nicht gelesen.
 
 ## Befunde
 
@@ -158,11 +158,16 @@ theorem thpg_strafrahmen_hoechstens : ∀ u, hoechstbetragEuro u ≤ hoechstbetr
 example : hoechstbetragEuro .ohneMeldung = 10000 ∧ hoechstbetragEuro .einstellungNichtAngezeigt = 5000 ∧
     hoechstbetragEuro .geschenkannahme = 2000 := by decide
 
-/-- § 49 Abs 2: Strafbar ist, wer die Anzeige nach § 14 Abs 6 nicht rechtzeitig erstattet. -/
-def strafbarEinstellung (anzeige zeitpunkt : Datum) : Wertung :=
-  nicht (anzeigeAbs14Abs6Rechtzeitig anzeige zeitpunkt)
+/-- § 49 Abs 2: Strafbar ist, wer es unterlässt, die geplante Einstellung oder den geplanten Trägerwechsel rechtzeitig schriftlich
+    anzuzeigen. `anzeige`: Tag der schriftlichen Anzeige; `none`: keine schriftliche Anzeige, obwohl ihre Frist abgelaufen ist (eine
+    mündliche zählt nicht). -/
+def strafbarEinstellung (anzeige : Option Datum) (zeitpunkt : Datum) : Wertung :=
+  match anzeige with
+  | none => .ja
+  | some a => nicht (anzeigeAbs14Abs6Rechtzeitig a zeitpunkt)
 
-example : strafbarEinstellung ⟨2026, 4, 1⟩ ⟨2026, 7, 31⟩ = .ja ∧ strafbarEinstellung ⟨2026, 4, 1⟩ ⟨2026, 8, 1⟩ = .nein := by
+example : strafbarEinstellung (some ⟨2026, 4, 1⟩) ⟨2026, 7, 31⟩ = .ja ∧ strafbarEinstellung (some ⟨2026, 4, 1⟩) ⟨2026, 8, 1⟩ = .nein ∧
+    strafbarEinstellung none ⟨2026, 8, 1⟩ = .ja := by
   decide +kernel
 
 end AustrianLawLean.TirHPG.Anzeige

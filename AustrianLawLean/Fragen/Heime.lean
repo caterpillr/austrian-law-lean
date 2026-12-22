@@ -8,7 +8,7 @@ import AustrianLawLean.WrWWPG.Anzeige
 # Fragen: Heime in Kärnten, Tirol und Wien (Anzeigen, Fristen, Anwendungsbereich)
 
 Beispielfragen an die Module der Familie Landes-Heimrecht (K-HG, THPG, WWPG). Die Antworten gelten im Modell (siehe Dateikopf der
-Module). Wo der Text offen lässt, ist die Antwort „Offen“ und nicht „Nein“ oder „Ja“. Keine Rechtsauskunft. Siehe README.
+Module). Wo der Text offen lässt, ist die Antwort ‚Offen‘ und nicht ‚Nein‘ oder ‚Ja‘. Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.Heime
@@ -42,8 +42,8 @@ theorem frage_thpg_anzeige :
   decide +kernel
 
 open TirHPG.Anwendungsbereich in
-/-- **Frage:** Wir betreiben in Tirol ein Heim für drei Personen, die entgeltlich betreut werden. Gilt für uns das THPG?
-    **Antwort:** Nein. Das Gesetz gilt für Einrichtungen, die für „mehr als drei“ Personen bestimmt sind (§ 2 Abs 1 THPG). -/
+/-- **Frage:** Wir betreiben in Tirol ein Heim für drei Personen, die entgeltlich betreut werden. Gilt für uns das Heimrecht des THPG (erstes Hauptstück)?
+    **Antwort:** Nein. Dieses Hauptstück gilt für Einrichtungen, die für „mehr als drei“ Personen bestimmt sind (§ 2 Abs 1 THPG). -/
 theorem frage_thpg_drei :
     gilt ⟨3, .ja, .ja, .ja, .nein, .nein, .nein, .nein, .nein⟩ = .nein := by
   decide
@@ -60,7 +60,7 @@ theorem frage_wien_aufnahme :
 
 open WrWWPG.Anzeige in
 /-- **Frage:** Der neue Träger eines Wiener Heims ist nicht verlässlich, hat aber das Eigentum am Heim. Untersagt der Magistrat den Trägerwechsel?
-    **Antwort:** Offen. Der RIS-Text von § 23 Abs 2 WWPG nennt zwei Gründe, aber nicht ausdrücklich, ob sie „oder“ oder „und“ verbunden sind. Nach der Lesart „oder“ wird untersagt, nach der Lesart „und“ nicht. Das Modell zeigt beide, entscheidet aber nicht. -/
+    **Antwort:** Offen. Der RIS-Text von § 23 Abs 2 WWPG nennt zwei Gründe, aber nicht ausdrücklich, ob sie mit ‚oder‘ oder ‚und‘ verbunden sind. Nach der Lesart ‚oder‘ wird untersagt, nach der Lesart ‚und‘ nicht. Das Modell zeigt beide, entscheidet aber nicht. -/
 theorem frage_wien_traegerwechsel :
     traegerwechselUntersagen .nein .ja = .offen := by
   decide

@@ -47,7 +47,8 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder nicht ofBool)
 
 /-- Die Merkmale einer Einrichtung nach § 1 und § 2 WWPG (Eingaben, keine Voreinstellung). -/
 structure Einrichtung where
-  /-- Zahl der dauerhaft oder auf bestimmte Zeit aufgenommenen Personen (§ 1, Annahme 1). -/
+  /-- Zahl der dauerhaft oder auf bestimmte Zeit aufgenommenen Personen (§ 1, Annahme 1). Ob bei einer angeschlossenen Pflegestation
+      (§ 2 Abs 2) die Station allein oder das ganze Heim zu zählen ist, sagt der Text nicht; das Modell zählt nicht selbst. -/
   aufgenommen : Nat
   /-- Die Aufgenommenen werden betreut (§ 1). -/
   betreut : Wertung
@@ -71,7 +72,8 @@ structure Einrichtung where
   behindertengesetz : Wertung
   /-- Einrichtung nach dem Wiener Sozialhilfegesetz (Z 5). -/
   sozialhilfegesetz : Wertung
-  /-- Ersatzbetreuungseinrichtung auf Grund der COVID-19-Krisensituation (Z 6). -/
+  /-- Ersatzbetreuungseinrichtung auf Grund der COVID-19-Krisensituation zur Versorgung der in Z 6 lit a bis c genannten Personen
+      für die Dauer der Pandemie (Z 6); ob Zweck und Zeit passen, ist Teil der Wertung. -/
   covidErsatz : Wertung
 
 /-- § 2 Abs 3: Keine der Ausnahmen Z 1 bis 6 trifft zu. -/

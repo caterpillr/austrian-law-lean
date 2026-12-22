@@ -21,18 +21,20 @@ Annahmen (Lesarten):
 (2) § 1 Abs 2 lit b schließt die Anwendung aus, „wenn“ Hilfsbedürftige durch Angehörige gepflegt werden. Das ist eine
     hinreichende Bedingung für die Ausnahme; ob die Pflege durch Angehörige im Einzelfall vorliegt, ist Eingabe.
 (3) § 16 Abs 2a stellt die Kleinheime nach ihrer Zahl und den beiden Merkmalen ‚nicht überwiegend der Betreuung und Hilfe bedürfend‘
-    und ‚nicht Angehörige des Bewilligungswerbers‘. Ob die Merkmale vorliegen, ist Wertung und Eingabe.
-(4) „Nicht mehr als neun Personen“ ist als Zahl der Personen gelesen, für die die Einrichtung zur Unterbringung bestimmt ist. Ob
-    stattdessen nur die nicht überwiegend betreuungsbedürftigen Personen zu zählen sind, sagt der Satzbau nicht sicher.
+    und ‚nicht Angehörige des Bewilligungswerbers‘. Bei wie vielen der Personen eines davon fehlt, stellt der Anwender fest und gibt es
+    als Zahl ein (`none`: nicht festgestellt).
+(4) Der Nebensatz kann die Personen beschreiben, die gezählt werden (dann zählen Angehörige und überwiegend Betreuungsbedürftige
+    nicht mit), oder eine Eigenschaft aller Untergebrachten verlangen. Der Text entscheidet das nicht: Wo beide Lesarten
+    auseinandergehen, ist die Antwort offen (`kleinheim_zaehlung_offen`).
 (5) Die Gruppen des § 1 Abs 1 lit a und b sind als abschließend gelesen: Fällt eine Einrichtung unter keine, gilt das Gesetz nicht.
 
 ## Rechtsprechung
 
-Abgefragt im RIS (Stichwort „Heimgesetz“, Landesverwaltungsgerichte und VwGH, Stand 21. Dezember 2026). Einschlägig: LVwG Kärnten, KLVwG-2363/14/2018 vom 4. Februar 2019, ECLI:AT:LVWGKA:2019:KLVwG.2363.14.2018. Die Entscheidung zitiert § 16 Abs 2a K-HG in einer älteren Fassung (‚nicht mehr als sechs Personen‘); die geltende Fassung nennt neun Personen. Das Modell folgt der geltenden Fassung. Die Entscheidung ist Quelle, kein Rechtssatz. Der VwGH-Rechtssatz 2003/10/0258 (Fassung 2004) wird nicht herangezogen.
+Abgefragt im RIS (Stichwort ‚Heimgesetz‘, Landesverwaltungsgerichte und VwGH, Stand 21. Dezember 2026). Einschlägig: LVwG Kärnten, KLVwG-2363/14/2018 vom 4. Februar 2019, ECLI:AT:LVWGKA:2019:KLVwG.2363.14.2018. Die Entscheidung zitiert § 16 Abs 2a K-HG in einer älteren Fassung (‚nicht mehr als sechs Personen‘); die geltende Fassung nennt neun Personen. Das Modell folgt der geltenden Fassung. Die Entscheidung ist Quelle, kein Rechtssatz. Der VwGH-Rechtssatz 2003/10/0258 aus 2004 wird nicht herangezogen: Er betrifft die Schließung einer Einrichtung nach dem damaligen § 19 Abs 4, die nicht modelliert ist.
 
 ## Befunde
 
-* **Die Grenze der Kleinheime liegt bei neun Personen (`kleinheim_grenze`):** Zehn Personen fallen nie unter § 16 Abs 2a, gleich welche Merkmale vorliegen (`kleinheim_zehn_nie`). Im Beispiel ergibt ein offenes Merkmal offen (`kleinheim_offen`).
+* **Die Grenze der Kleinheime liegt bei neun zählenden Personen (`kleinheim_grenze`):** Mehr als neun Personen, die weder Angehörige noch überwiegend betreuungsbedürftig sind, fallen nie unter § 16 Abs 2a (`kleinheim_zehn_zaehlende_nie`). Wohnen dort auch Angehörige oder überwiegend Betreuungsbedürftige, hängt die Antwort an der Zählweise und ist offen (`kleinheim_zaehlung_offen`).
 * **Die Ausnahmen entscheiden vor den Tatbestandsmerkmalen (`ktn_ausnahme_nein`, `ktn_angehoerige_nein`):** Ist eine Krankenanstalt oder die
   Pflege durch Angehörige festgestellt, gilt das Gesetz nicht, auch wenn das Pflegeheim-Merkmal ja ist.
 
@@ -43,7 +45,7 @@ Abgefragt im RIS (Stichwort „Heimgesetz“, Landesverwaltungsgerichte und VwGH
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 1 Abs 1 und 2, § 16 Abs 2a K-HG (Landesrecht Kärnten) | `ktn_ausnahme_nein`, `ktn_angehoerige_nein`, `pflegeheim_erfasst`, `ktn_schweigen_beispiele`, `kleinheim_grenze`, `kleinheim_zehn_nie`, `kleinheim_offen`
+-- Modultabelle: § 1 Abs 1 und 2, § 16 Abs 2a K-HG (Landesrecht Kärnten) | `ktn_ausnahme_nein`, `ktn_angehoerige_nein`, `pflegeheim_erfasst`, `ktn_schweigen_beispiele`, `kleinheim_grenze`, `kleinheim_zehn_zaehlende_nie`, `kleinheim_zaehlung_offen`, `kleinheim_offen`
 
 namespace AustrianLawLean.KtnHG.Anwendungsbereich
 
@@ -101,26 +103,44 @@ theorem ktn_schweigen_beispiele :
 
 /-! ## Kleinheime (§ 16 Abs 2a) -/
 
-/-- § 16 Abs 2a: Kleinheim, wenn die Einrichtung „zu Wohnzwecken“ dient, die Zahl der Personen neun nicht übersteigt (Annahme 4), die
-    Personen nicht überwiegend der Betreuung und Hilfe bedürfen und sie nicht Angehörige des Bewilligungswerbers sind. -/
-def kleinheim (personen : Nat) (zuWohnzwecken ueberwiegendBetreuungsbeduerftig angehoerigeDesBewilligungswerbers : Wertung) : Wertung :=
-  und zuWohnzwecken (und (ofBool (decide (personen ≤ 9)))
-    (und (nicht ueberwiegendBetreuungsbeduerftig) (nicht angehoerigeDesBewilligungswerbers)))
+/-- § 16 Abs 2a: Kleinheim, wenn die Einrichtung „zu Wohnzwecken“ dient und die Zahl der Personen neun nicht übersteigt, die nicht
+    überwiegend der Betreuung und Hilfe bedürfen und nicht Angehörige des Bewilligungswerbers sind. `personen`: für wie viele Personen
+    die Einrichtung zur Unterbringung bestimmt ist. `ausgenommene`: bei wie vielen davon eines der beiden Merkmale fehlt (`none`: nicht
+    festgestellt). Zählen die Ausgenommenen nicht mit oder schließen sie das Kleinheim aus? Wo das einen Unterschied macht, ist die
+    Antwort offen (Annahme 4). Mehr Ausgenommene als Personen ist keine mögliche Eingabe und gibt ebenfalls offen. -/
+def kleinheim (personen : Nat) (ausgenommene : Option Nat) (zuWohnzwecken : Wertung) : Wertung :=
+  und zuWohnzwecken
+    (match ausgenommene with
+      | none => .offen
+      | some a =>
+        if personen < a then .offen
+        else if personen - a = 0 ∨ 9 < personen - a then .nein
+        else if a = 0 then .ja
+        else .offen)
 
-/-- **Grenze:** Neun Personen können ein Kleinheim sein, zehn nicht. -/
+/-- **Grenze:** Neun Personen können ein Kleinheim sein, zehn nicht (ohne Ausgenommene). -/
 theorem kleinheim_grenze :
-    kleinheim 9 .ja .nein .nein = .ja ∧ kleinheim 10 .ja .nein .nein = .nein := by
+    kleinheim 9 (some 0) .ja = .ja ∧ kleinheim 10 (some 0) .ja = .nein := by
   decide
 
-/-- **Zehn Personen nie:** Bei zehn Personen ist die Regel nicht anwendbar, was auch immer die übrigen Merkmale sagen. -/
-theorem kleinheim_zehn_nie (w u a : Wertung) : kleinheim 10 w u a = .nein := by
-  cases w <;> cases u <;> cases a <;> rfl
+/-- **Mehr als neun zählende Personen nie:** Dann ist § 16 Abs 2a in beiden Lesarten nicht erfüllt. -/
+theorem kleinheim_zehn_zaehlende_nie (p a : Nat) (w : Wertung) (h : a + 9 < p) : kleinheim p (some a) w = .nein := by
+  have h1 : ¬ p < a := by omega
+  have h2 : p - a = 0 ∨ 9 < p - a := by omega
+  simp only [kleinheim, ite_eq_right h1, ite_eq_left h2]
+  cases w <;> rfl
 
-/-- **Offen bleibt offen:** Ist das Merkmal der Betreuungsbedürftigkeit offen, bleibt das Kleinheim bei neun Personen offen. -/
-theorem kleinheim_offen : kleinheim 9 .ja .offen .nein = .offen := by
+/-- **Die Zählweise entscheidet (Beispiele):** Mit einem Angehörigen oder Betreuungsbedürftigen unter zehn oder unter vier
+    Personen ist die Antwort offen; bedürfen alle überwiegend der Betreuung, ist sie nein. -/
+theorem kleinheim_zaehlung_offen :
+    kleinheim 10 (some 1) .ja = .offen ∧ kleinheim 4 (some 1) .ja = .offen ∧ kleinheim 30 (some 30) .ja = .nein := by
   decide
 
-example : kleinheim 9 .nein .nein .nein = .nein ∧ kleinheim 9 .ja .nein .ja = .nein ∧ kleinheim 9 .ja .ja .nein = .nein := by
+/-- **Offen bleibt offen:** Ist nicht festgestellt, wie viele ausgenommen sind, bleibt das Kleinheim offen. -/
+theorem kleinheim_offen : kleinheim 9 none .ja = .offen := by
+  decide
+
+example : kleinheim 9 (some 0) .nein = .nein ∧ kleinheim 9 (some 10) .ja = .offen := by
   decide
 
 end AustrianLawLean.KtnHG.Anwendungsbereich

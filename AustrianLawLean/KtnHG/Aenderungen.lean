@@ -29,12 +29,12 @@ Annahmen (Lesarten):
 (5) § 18 Abs 2a Satz 2 nennt keinen Beginn der Zweimonatsfrist. Das Modell rechnet ab dem Tag der Anzeige (Lesart);
     das ist eine Wortlautfrage, im Gegensatz zu Abs 3a („ab der Anzeige“).
 (6) Die Rückwärtsfristen (Abs 3a Satz 1: acht Wochen vor der Durchführung; Abs 4: mindestens drei Monate vorher) sind
-    zurückberechnet (`Heimrecht/Rueckfrist`); „acht Wochen vor der Durchführung“ ist als „spätestens acht Wochen vorher“
+    zurückberechnet (`Heimrecht/Rueckfrist`); „acht Wochen vor der Durchführung“ ist als ‚spätestens acht Wochen vorher‘
     gelesen: Wo die Zählweisen oder ein freier Tag auseinandergehen, ist die Antwort offen.
 
 ## Rechtsprechung
 
-Abgefragt im RIS (Stichwort „Heimgesetz“, Stand 21. Dezember 2026, Abfrage dieses Pakets): keine Entscheidung gefunden, die § 18 Abs 2a, 3a oder 4 K-HG auslegt. Die Entscheidungen zum K-HG betreffen die Bewilligung und den Bestand (siehe `KtnHG/Bewilligung`), nicht die Anzeigefristen.
+Abgefragt im RIS (Stichwort ‚Heimgesetz‘, Stand 21. Dezember 2026, Abfrage dieses Pakets): keine Entscheidung gefunden, die § 18 Abs 2a, 3a oder 4 K-HG auslegt. Die Entscheidungen zum K-HG betreffen die Bewilligung und den Bestand (siehe `KtnHG/Bewilligung`), nicht die Anzeigefristen.
 
 ## Befunde
 

@@ -22,7 +22,7 @@ Annahmen (Lesarten):
 
 ## Rechtsprechung
 
-Abgefragt im RIS (Stichwort „Heimgesetz“, Stand 21. Dezember 2026). Einschlägig: LVwG Tirol, LVwG-2019/41/1610-20 vom 27. Januar 2020, ECLI:AT:LVWGTI:2020:LVwG.2019.41.1610.20. Die Entscheidung wendet § 2 Abs 1 des Tiroler Heimgesetzes 2005 an und stellt fest, dass mehr als drei Personen betreut werden. Sie zitiert die Fassung 2018 und das Gesetz unter dem alten Namen. Sie ist eine Quelle, kein Rechtssatz.
+Abgefragt im RIS (Stichwort ‚Heimgesetz‘, Stand 21. Dezember 2026). Einschlägig: LVwG Tirol, LVwG-2019/41/1610-20 vom 27. Januar 2020, ECLI:AT:LVWGTI:2020:LVwG.2019.41.1610.20. Die Entscheidung wendet § 2 Abs 1 des Tiroler Heimgesetzes 2005 an und stellt fest, dass mehr als drei Personen betreut werden. Sie zitiert die Fassung 2018 und das Gesetz unter dem alten Namen. Sie ist eine Quelle, kein Rechtssatz.
 
 ## Befunde
 
