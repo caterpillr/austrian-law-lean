@@ -243,7 +243,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/BPGG/AnspruchsuebergangNachlass.lean"
+        "AustrianLawLean/BPGG/AnspruchsuebergangNachlass.lean",
+        "AustrianLawLean/BPGG/AnspruchsuebergangNachlassAllaussagen.lean",
+        "AustrianLawLean/Fragen/BPGGAnspruchsuebergang.lean"
       ]
     },
     {
@@ -269,7 +271,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/BPGG/AnspruchsuebergangNachlass.lean"
+        "AustrianLawLean/BPGG/AnspruchsuebergangNachlass.lean",
+        "AustrianLawLean/BPGG/AnspruchsuebergangNachlassAllaussagen.lean",
+        "AustrianLawLean/Fragen/BPGGAnspruchsuebergang.lean"
       ]
     },
     {
@@ -282,7 +286,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/BPGG/AnspruchsuebergangNachlass.lean"
+        "AustrianLawLean/BPGG/AnspruchsuebergangNachlass.lean",
+        "AustrianLawLean/BPGG/AnspruchsuebergangNachlassAllaussagen.lean",
+        "AustrianLawLean/Fragen/BPGGAnspruchsuebergang.lean"
       ]
     },
     {
@@ -295,7 +301,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/BPGG/AnspruchsuebergangNachlass.lean"
+        "AustrianLawLean/BPGG/AnspruchsuebergangNachlass.lean",
+        "AustrianLawLean/BPGG/AnspruchsuebergangNachlassAllaussagen.lean",
+        "AustrianLawLean/Fragen/BPGGAnspruchsuebergang.lean"
       ]
     },
     {
@@ -308,7 +316,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/BPGG/AnspruchsuebergangNachlass.lean"
+        "AustrianLawLean/BPGG/AnspruchsuebergangNachlass.lean",
+        "AustrianLawLean/BPGG/AnspruchsuebergangNachlassAllaussagen.lean",
+        "AustrianLawLean/Fragen/BPGGAnspruchsuebergang.lean"
       ]
     },
     {
@@ -569,7 +579,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/BPGG/Uebergang1993BPGG.lean"
+        "AustrianLawLean/BPGG/Uebergang1993BPGG.lean",
+        "AustrianLawLean/BPGG/Uebergang1993BPGGAllaussagen.lean"
       ]
     },
     {
@@ -582,7 +593,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/BPGG/Uebergang1993BPGG.lean"
+        "AustrianLawLean/BPGG/Uebergang1993BPGG.lean",
+        "AustrianLawLean/BPGG/Uebergang1993BPGGAllaussagen.lean"
       ]
     },
     {
@@ -595,7 +607,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/BPGG/Uebergang1993BPGG.lean"
+        "AustrianLawLean/BPGG/Uebergang1993BPGG.lean",
+        "AustrianLawLean/BPGG/Uebergang1993BPGGAllaussagen.lean"
       ]
     },
     {
@@ -608,7 +621,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/BPGG/Uebergang1993BPGG.lean"
+        "AustrianLawLean/BPGG/Uebergang1993BPGG.lean",
+        "AustrianLawLean/BPGG/Uebergang1993BPGGAllaussagen.lean"
       ]
     },
     {
@@ -621,7 +635,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/BPGG/Uebergang1993BPGG.lean"
+        "AustrianLawLean/BPGG/Uebergang1993BPGG.lean",
+        "AustrianLawLean/BPGG/Uebergang1993BPGGAllaussagen.lean"
       ]
     },
     {
@@ -634,7 +649,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/BPGG/Uebergang1993BPGG.lean"
+        "AustrianLawLean/BPGG/Uebergang1993BPGG.lean",
+        "AustrianLawLean/BPGG/Uebergang1993BPGGAllaussagen.lean"
       ]
     },
     {

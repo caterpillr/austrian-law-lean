@@ -92,7 +92,7 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung festgestellt.
 * **§ 16 Abs 4:** Der Wortlaut nennt keinen Beginn der Vierwochenfrist; das Modell lässt sie mit dem Verlangen des Entscheidungsträgers beginnen.
 * **§ 16 Abs 2:** Der Wortlaut nennt keine Obergrenze der Anrechnung; das Modell begrenzt sie mit dem übergegangenen Betrag, damit der übergegangene Ersatzanspruch nicht negativ wird.
 * **§ 18a Abs 3 Satz 1 und 2 (Lesart):** Der Wortlaut sagt, ein rechtskräftig zuerkanntes Pflegegeld und die anrechenbaren Geldleistungen seien bei der Berechnung des Vorschusses zu berücksichtigen, nicht wie. Das Modell rechnet den Vorschuss als Unterschied zwischen dem Mindestbetrag (Stufe 3, bei bereits zuerkanntem Pflegegeld mindestens der Stufe 3 die Stufe 4) und dem Betrag, den die Person schon aus zuerkanntem Pflegegeld und anrechenbaren Leistungen bezieht (nie unter null). Eine andere Lesart ist möglich.
-* **§ 19 Abs 1:** Wer überwiegend gepflegt hat oder für die Pflege überwiegend aufgekommen ist, ist eine Tatsache, die der Aufrufer liefert; liegt kein Überwiegen vor, teilen die an Pflege oder Kosten Beteiligten zu gleichen Teilen. Wie verteilt wird, wenn nur ein Teil der Berechtigten den Antrag stellt, sagt das Gesetz nicht; das Modell nennt die Antragsteller. Stellt dagegen nur eine nachrangige Person (Z 2 oder Beteiligte) den Antrag und die vorrangige nicht, sagt § 19 nichts darüber, ob der Nachrang berechtigt wird; das Ergebnis ist `offen` (`Berechtigte.offen`).
+* **§ 19 Abs 1:** Wer überwiegend gepflegt hat oder für die Pflege überwiegend aufgekommen ist, ist eine Tatsache, die der Aufrufer liefert; liegt kein Überwiegen vor, teilen die an Pflege oder Kosten Beteiligten zu gleichen Teilen. Wie verteilt wird, wenn nur ein Teil der Berechtigten den Antrag stellt, sagt das Gesetz nicht; das Modell nennt die Antragsteller. Ein bloß Beteiligter ist bei vorliegendem Überwiegen nicht bezugsberechtigt (Abs 1 Schlussteil); stellt nur er den Antrag, fällt die Leistung in den Nachlass (Abs 2). Stellt dagegen nur die Person nach Z 2 den Antrag und die nach Z 1 nicht, sagt § 19 nichts darüber, ob der Nachrang berechtigt wird; das Ergebnis ist ‚offen‘ (`Berechtigte.offen`), ebenso wenn das Überwiegen nach den Eingaben nicht geklärt ist und eine als pflegend bezeichnete Person beantragt hat.
 * Beträge und Jahr sind Parameter (`Betraege`); die Beispiele rechnen mit 2026.
 
 ## Nicht modelliert
@@ -107,11 +107,11 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung festgestellt.
 
 ## Mutationstest
 
-Lauf mit `python3 tools/mutiere.py` über dieses Modul (16. Dezember 2026): 61 Mutanten, 52 gültig, 51 getötet, 1 überlebt, 9 ungültig.
+Lauf mit `python3 tools/mutiere.py` über dieses Modul (16. Dezember 2026): 61 Mutanten, 52 gültig, 51 getötet, 1 überlebt, 9 ungültig. Nachlauf am 22. Dezember 2026 nur für die geänderte Definition `berechtigte`: 6 Mutanten, 5 gültig, 5 getötet, 0 überlebt, 1 ungültig.
 
 * **Überlebende:** Ein Überlebender, gleichwertig: das vertauschte Argument von `min` in `restUebergegangenerAnspruch` (die Funktion `min` ist kommutativ).
 * **Sätze ohne brechenden Mutanten:** Keine.
-* **Definitionen ohne gültigen Mutanten:** Keine (`berechtigte` ist durch `berechtigte_beispiele` mit mehr als zehn Fällen gedeckt, die Verknüpfung in der Offen-Bedingung mit je einem Fall für Z 2 und Beteiligte).
+* **Definitionen ohne gültigen Mutanten:** Keine (`berechtigte` ist durch `berechtigte_beispiele` mit mehr als zehn Fällen gedeckt, die Verknüpfung in der Offen-Bedingung mit je einem Fall für Z 2, für eine weitere pflegende natürliche Person und für eine juristische Person).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -284,7 +284,7 @@ bzw. die Verlassenschaft oder die Erben (bei der Fortsetzung des Verfahrens). -/
 inductive Berechtigte where
   /-- Die Personen mit diesen Kennzahlen (bei mehreren zu gleichen Teilen). -/
   | personen (ids : List Nat)
-  /-- Das Gesetz sagt nichts: Niemand der Rangordnung hat den Antrag gestellt, wohl aber eine nachrangige Person (Z 2 oder Beteiligte). -/
+  /-- Offen: Niemand der Rangordnung hat den Antrag gestellt, wohl aber eine Person nach Z 2 (oder eine weitere als Pflegende bezeichnete Person, das Überwiegen ist dann nicht geklärt). -/
   | offen
   /-- Nachlass bzw. Verlassenschaft oder Erben. -/
   | nachlass
@@ -303,14 +303,16 @@ def bezugsberechtigte (ps : List Person) : List Person :=
   | _, _ => ps.filter (fun p => p.beteiligt)
 
 /-- **§ 19 Abs 1 und 2:** Auf Antrag sind die Bezugsberechtigten berechtigt; stellt keiner von ihnen binnen sechs Monaten den Antrag oder gibt es keine, fällt die
-Leistung in den Nachlass; hat aber eine nachrangige Person (Z 2 oder Beteiligte) den Antrag gestellt, während die vorrangige keinen stellte, sagt § 19 nichts (`offen`). Auch bei der Fortsetzung des Verfahrens (Abs 3) berechtigt, wer in der Rangordnung steht, sonst die Verlassenschaft oder die Erben.
+Leistung in den Nachlass (Abs 1 Schlussteil, Abs 2): Ein bloß Beteiligter ist bei vorliegendem Überwiegen nicht bezugsberechtigt, sein Antrag zählt nicht. Hat aber eine
+Person nach Z 2 den Antrag gestellt, während die vorrangige nach Z 1 keinen stellte, entscheidet das Modell die Rangfrage nicht (‚offen‘); ebenso, wenn sich aus den
+Eingaben kein geklärtes Überwiegen ergibt, aber eine als pflegend bezeichnete Person beantragt hat. Auch bei der Fortsetzung des Verfahrens (Abs 3) berechtigt, wer in der Rangordnung steht, sonst die Verlassenschaft oder die Erben.
 @key p19/abs1
 @key p19/abs2
 @key p19/abs3 -/
 def berechtigte (ps : List Person) : Berechtigte :=
   match (bezugsberechtigte ps).filter (fun p => p.antragBinnenSechsMonaten) with
   | [] =>
-    if ps.any (fun p => p.antragBinnenSechsMonaten && (p.kamUeberwiegendAuf || p.beteiligt)) then .offen else .nachlass
+    if ps.any (fun p => p.antragBinnenSechsMonaten && (p.kamUeberwiegendAuf || (p.natuerlich && p.pflegteUeberwiegendOhneEntgelt))) then .offen else .nachlass
   | qs => .personen (qs.map (fun p => p.id))
 
 /-- Das Ende der Frist von sechs Monaten nach dem Tod (§ 19 Abs 2 und 3): gleicher Tag des sechsten Folgemonats, bei freiem Tag der nächste Werktag
@@ -417,7 +419,9 @@ theorem berechtigte_beispiele :
     berechtigte [person 1 true true false true false, person 2 true false true true true] = .offen ∧
     berechtigte [person 1 true true false true false, person 2 true false true true false] = .nachlass ∧
     berechtigte [person 1 true true false true false, person 2 true false true false true] = .offen ∧
-    berechtigte [person 1 true true false true false, person 2 true false false true true] = .offen ∧
+    berechtigte [person 1 true true false true false, person 2 true false false true true] = .nachlass ∧
+    berechtigte [person 1 true true false false true, person 2 true true false false false] = .offen ∧
+    berechtigte [person 1 false true false false true] = .nachlass ∧
     berechtigte [person 1 false true false true true, person 2 false false true true true] = .personen [2] ∧
     berechtigte [person 1 true false true true true] = .personen [1] ∧
     berechtigte [person 1 true true false true true, person 2 true true false true true] = .personen [1, 2] ∧
