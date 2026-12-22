@@ -52,6 +52,9 @@ normiert § 5 BTVG in seinem Abs 1 nur einen Grundtatbestand für das Rücktritt
 des Rücktrittsrechtes vor.« Zu den Fristen selbst fand die Abfrage keinen Rechtssatz; die Suche der RIS-Webseite (Justiz, Norm
 `BTVG §5`, Rechtssätze und Entscheidungstexte, 11. 12. 2026) ergab ebenfalls nur RS0119293.
 
+VwGH und VfGH (22. 12. 2026): keine Rechtssätze zum Suchwort ‚BTVG‘; Entscheidungstexte: VfGH 0, VwGH 9 (eine mit BTVG-Normen,
+Ra 2018/04/0175 zu § 2; die übrigen nicht gelesen).
+
 Zu § 903 Satz 3 ABGB (Fristende an einem freien Tag, siehe Lesarten): **OGH RS0017537** (4 Ob 546/92 u. a.,
 ECLI:AT:OGH0002:1992:RS0017537): »§ 903 Satz 3 ABGB (in Verbindung mit Fristenablauf - HemmungsG BGBl 1961/37) bezieht sich
 gleichermaßen auf Erklärungsfristen und Erklärungstermine (materiellrechtlicher Art).« Beisatz T1 (9 ObA 44/08y): „Nach
@@ -103,6 +106,10 @@ Auch RS0017546 (in `GlBG/Fristen.lean`: § 903 Satz 3 ABGB gelte »nur für rech
   (`foerderung_grenze`, `foerderung_nie_nach_sechs_wochen`). Eine Belehrung vor dieser Information zählt nach dem Wortlaut
   („gleichzeitig oder nachher“) nicht; das Modell zählt den Tag der Belehrung deshalb ab Tag 0 der Information (eine frühere
   Belehrung ist nicht einzugeben).
+
+## Mutationstest
+
+`tools/mutiere.py`, `-j 1`, 22. Dezember 2026, nach der Behebung der Review-Befunde nur die dabei geänderten Definitionen: `alleMitteilungen`: 7 gültige Mutanten, alle getötet.
 
 ## Nicht modelliert
 
@@ -431,7 +438,7 @@ def alleMitteilungen : List Mitteilung :=
 def mitteilungVollstaendig (p : Sicherungsplan) (erfolgt : List Mitteilung) : Bool :=
   alleMitteilungen.all fun m => !mitteilungNoetig p m || erfolgt.contains m
 
-/-- § 5 Abs 1 Z 1 bis 5: die fünf Mitteilungen. -/
+/-- § 5 Abs 1 Z 1 bis 5: Festhalten der Liste (kein Rechtssatz): die fünf Mitteilungen. -/
 theorem alle_fuenf_mitteilungen :
     alleMitteilungen = [.vertragsinhalt, .kreditinstitutVereinbarung, .bescheinigungWortlaut, .sicherheitWortlaut,
       .zusatzsicherheitWortlaut] := by decide

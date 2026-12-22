@@ -1,4 +1,5 @@
 import AustrianLawLean.BTVG.Treuhaender
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Bauträgervertrag: Begriffe, Form, Vertragsinhalt, Preis, Rücktritt des Bauträgers (§§ 1 bis 4, 6 BTVG)
@@ -47,7 +48,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: OGH (`Justiz`) zu `BTVG §1` (0 Treffer; das heißt nur, dass unter dieser Norm nichts verzeichnet ist), `§2` (4), `§3` (0 Treffer),
-`§4` (5) und `§6` (1), 22. 12. 2026. Nicht abgefragt: VwGH und VfGH.
+`§4` (5) und `§6` (1), 22. 12. 2026. VwGH und VfGH (22. 12. 2026): keine Rechtssätze zum Suchwort ‚BTVG‘; Entscheidungstexte: VfGH 0,
+VwGH 9 (eine mit BTVG-Normen, die übrigen nicht gelesen): VwGH 5. 3. 2021, Ra 2018/04/0175 (ECLI:AT:VWGH:2021:RA2018040175.L00), ist eine
+Gewerbe-Strafsache (Anbieten von Wohnungen während des Ruhens der Bauträgerberechtigung, Revision zurückgewiesen); § 2 Abs 1 und 4 BTVG
+werden nur aus dem Erkenntnis des Verwaltungsgerichts wiedergegeben, der VwGH legt sie nicht aus. Für dieses Modell nicht einschlägig.
 
 * **OGH RS0127269** (5 Ob 64/11i, ECLI:AT:OGH0002:2011:RS0127269): »Die Errichtung eines Gebäudes auf eigenem Grund führt dagegen zu keinem
   Bauträgervertrag (so schon 6 Ob 89/04p).« Weiter: »Eine „wirtschaftliche Einheit“ zwischen den Verträgen kann nur dann angenommen werden,
@@ -94,12 +98,21 @@ Abgefragt: OGH (`Justiz`) zu `BTVG §1` (0 Treffer; das heißt nur, dass unter d
   nicht (ganz). Die Gegenlesart, nur das erste Jahr sei entschuldigt, steht nicht im Text.
 * **§ 4 Abs 3 Satz 2 „ist nur wirksam“:** Beides ist notwendig: genau festgelegte Kostenfaktoren und eine Obergrenze oder die Zulässigkeit nach
   dem WGG. Der Preis, der daraus folgt, wird an der Obergrenze gekappt, wenn eine bestimmt ist.
+* **§ 6 Abs 2, Ablauf der Frist:** „nicht rechtzeitig nachkommt“ setzt voraus, dass die Frist abgelaufen ist, also nach ihrem letzten
+  Tag. Das Modell behandelt die gesetzte Frist wie eine Erklärungs- oder Leistungsfrist: Endet sie an einem Samstag, Sonntag oder
+  Feiertag, rückt das Ende auf den nächsten Werktag (`Grundlagen.Fristende.Regel.zivilrecht`; Karfreitag nach der Wertung). Eine
+  Entscheidung zum BTVG dazu ist nicht gefunden (Abfrage siehe oben).
 * **§ 6 Abs 1:** „nur für den Fall vereinbart werden“: Die Fälle sind notwendige Bedingungen des vertraglichen Rücktrittsrechts, nicht
   hinreichende; das Recht muss vereinbart sein.
 
+## Mutationstest
+
+`tools/mutiere.py`, `-j 1`, 22. Dezember 2026, nach der Behebung der Review-Befunde nur die dabei geänderten Definitionen: `vertraglicherRuecktritt`: 20 gültige Mutanten, alle getötet.
+
 ## Nicht modelliert
 
-* § 1 Abs 2 Satz 1 (günstigere Vorschriften): Vergleich zweier Regelungen; das Modell nimmt keinen Günstigkeitsvergleich vor.
+* § 1 Abs 2 Satz 1 (günstigere Vorschriften): Vergleich zweier Regelungen; das Modell nimmt keinen Günstigkeitsvergleich vor. Die
+  Fälligkeitssperre des § 37 Abs 1 WEG 2002, die neben dem BTVG zugunsten des Erwerbers wirkt, rechnet `BTVG.Ratenplan.pruefen`.
 * § 2 Abs 2 und 3: wer Bauträger und Erwerber ist, ist Begriffsbestimmung ohne eigene Rechtsfolge.
 * Ob eine Angabe inhaltlich den Anforderungen genügt (etwa Pläne und Baubeschreibung nach Z 1, Information über Abgaben nach Z 3).
 * Die Kostenfaktoren selbst, das WGG (Fixpreis nach §§ 15a, 15d WGG, siehe die WGG-Module), § 6 Abs 1 Z 5 KSchG.
@@ -108,7 +121,7 @@ Abgefragt: OGH (`Justiz`) zu `BTVG §1` (0 Treffer; das heißt nur, dass unter d
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 2, 3, 4 Abs 1 bis 3, 6 BTVG, OGH RS0127269, RS0119701, RS0130921 | `sonderleistungen_zaehlen`, `pflichtangaben_bedingt`, `basispreis_ohne_obergrenze`, `verzug_hoechstens_ein_jahr`, `bautraeger_nie_formmangel`
+-- Modultabelle: §§ 1, 2, 3, 4 Abs 1 bis 3, 6 BTVG, OGH RS0127269, RS0119701, RS0130921 | `sonderleistungen_zaehlen`, `mitwirkung_fristende_frei`, `pflichtangaben_bedingt`, `basispreis_ohne_obergrenze`, `verzug_hoechstens_ein_jahr`, `bautraeger_nie_formmangel`
 
 namespace AustrianLawLean.BTVG.Vertrag
 
@@ -385,13 +398,14 @@ inductive Ruecktrittsfall where
   /-- Z 2: Der Erwerber unterlässt die geschuldete Handlung in der vereinbarten oder sonst angemessenen Frist; Abs 2: schriftliche
       Aufforderung mit Frist von mindestens einem Monat, nicht rechtzeitig nachgekommen. -/
   | mitwirkungUnterlassen (fristUeberschritten : Wertung) (schriftlichAufgefordert : Bool) (aufforderung fristEnde : Datum)
-      (nachgekommen : Bool)
+      (nachgekommen : Bool) (erklaerung : Datum) (karfreitag : Wertung)
   /-- Jeder andere Grund. -/
   | anderes
   deriving Repr
 
 /-- § 6 Abs 1 und 2: Darf der Bauträger ein vertraglich vereinbartes Rücktrittsrecht ausüben? vereinbart: im Vertrag vorgesehen.
-    Alle anderen Gründe sind ausgeschlossen („nur“).
+    Alle anderen Gründe sind ausgeschlossen („nur“). Bei Z 2: `nachgekommen`: rechtzeitig nachgekommen; `erklaerung`: Tag der
+    Rücktrittserklärung, erst nach Ablauf der Frist; `karfreitag`: Wertung zum Karfreitag (Lesart zum Fristende im Kopf).
     @key p6/abs1/satz1
     @key p6/abs1/z1
     @key p6/abs1/z2
@@ -400,8 +414,9 @@ def vertraglicherRuecktritt (vereinbart : Bool) (f : Ruecktrittsfall) : Wertung 
   if !vereinbart then .nein else
   match f with
   | .mindestabsatzVerfehlt schluss r => if Datum.le r (Datum.plusMonate schluss 6) then .ja else .nein
-  | .mitwirkungUnterlassen u aufgef aufforderung ende nach =>
-    if !aufgef || nach || !Datum.le (Datum.plusMonate aufforderung 1) ende then .nein else u
+  | .mitwirkungUnterlassen u aufgef aufforderung ende nach erklaerung w =>
+    if !aufgef || nach || !Datum.le (Datum.plusMonate aufforderung 1) ende then .nein else
+    u.und ((Grundlagen.Fristende.Regel.zivilrecht.ende (Grundlagen.Fristende.argKalender w) ende.toTag).rechtzeitig erklaerung.toTag).nicht
   | .anderes => .nein
 
 /-- § 6 Abs 1 Z 1: sechs Monate nach dem 10. Jänner 2027 noch am 10. Juli, nicht am 11. Juli. -/
@@ -411,12 +426,26 @@ theorem mindestabsatz_sechs_monate :
     vertraglicherRuecktritt false (.mindestabsatzVerfehlt ⟨2027, 1, 10⟩ ⟨2027, 2, 1⟩) = .nein ∧
     vertraglicherRuecktritt true .anderes = .nein := by decide
 
-/-- § 6 Abs 2: Aufforderung mit genau einem Monat Frist genügt, ein Tag weniger nicht; nachgeholt oder nicht schriftlich nie. -/
+/-- § 6 Abs 2: Aufforderung mit genau einem Monat Frist genügt, ein Tag weniger nicht; nachgeholt oder nicht schriftlich nie. Der
+    Rücktritt ist am letzten Tag der Frist noch nicht möglich, am Tag danach schon. -/
 theorem mitwirkung_nachfrist :
-    vertraglicherRuecktritt true (.mitwirkungUnterlassen .ja true ⟨2027, 3, 5⟩ ⟨2027, 4, 5⟩ false) = .ja ∧
-    vertraglicherRuecktritt true (.mitwirkungUnterlassen .ja true ⟨2027, 3, 5⟩ ⟨2027, 4, 4⟩ false) = .nein ∧
-    vertraglicherRuecktritt true (.mitwirkungUnterlassen .ja true ⟨2027, 3, 5⟩ ⟨2027, 4, 5⟩ true) = .nein ∧
-    vertraglicherRuecktritt true (.mitwirkungUnterlassen .ja false ⟨2027, 3, 5⟩ ⟨2027, 4, 5⟩ false) = .nein ∧
-    vertraglicherRuecktritt true (.mitwirkungUnterlassen .offen true ⟨2027, 3, 5⟩ ⟨2027, 4, 5⟩ false) = .offen := by decide
+    vertraglicherRuecktritt true (.mitwirkungUnterlassen .ja true ⟨2027, 3, 5⟩ ⟨2027, 4, 5⟩ false ⟨2027, 4, 6⟩ .offen) = .ja ∧
+    vertraglicherRuecktritt true (.mitwirkungUnterlassen .ja true ⟨2027, 3, 5⟩ ⟨2027, 4, 5⟩ false ⟨2027, 4, 5⟩ .offen) = .nein ∧
+    vertraglicherRuecktritt true (.mitwirkungUnterlassen .ja true ⟨2027, 3, 5⟩ ⟨2027, 4, 4⟩ false ⟨2027, 4, 6⟩ .offen) = .nein ∧
+    vertraglicherRuecktritt true (.mitwirkungUnterlassen .ja true ⟨2027, 3, 5⟩ ⟨2027, 4, 5⟩ true ⟨2027, 4, 6⟩ .offen) = .nein ∧
+    vertraglicherRuecktritt true (.mitwirkungUnterlassen .ja false ⟨2027, 3, 5⟩ ⟨2027, 4, 5⟩ false ⟨2027, 4, 6⟩ .offen) = .nein ∧
+    vertraglicherRuecktritt true (.mitwirkungUnterlassen .offen true ⟨2027, 3, 5⟩ ⟨2027, 4, 5⟩ false ⟨2027, 4, 6⟩ .offen) = .offen ∧
+    vertraglicherRuecktritt true (.mitwirkungUnterlassen .offen true ⟨2027, 3, 5⟩ ⟨2027, 4, 5⟩ false ⟨2027, 4, 5⟩ .offen) = .nein := by
+  decide
+
+/-- § 6 Abs 2 mit freiem Tag: Frist bis Samstag, 8. Mai 2027, endet am Montag, 10. Mai; bis Karfreitag, 26. März 2027, ist bis zum
+    Dienstag nach Ostern offen, solange die Notifikation offen ist. -/
+theorem mitwirkung_fristende_frei :
+    vertraglicherRuecktritt true (.mitwirkungUnterlassen .ja true ⟨2027, 4, 8⟩ ⟨2027, 5, 8⟩ false ⟨2027, 5, 10⟩ .offen) = .nein ∧
+    vertraglicherRuecktritt true (.mitwirkungUnterlassen .ja true ⟨2027, 4, 8⟩ ⟨2027, 5, 8⟩ false ⟨2027, 5, 11⟩ .offen) = .ja ∧
+    vertraglicherRuecktritt true (.mitwirkungUnterlassen .ja true ⟨2027, 2, 26⟩ ⟨2027, 3, 26⟩ false ⟨2027, 3, 29⟩ .offen) = .offen ∧
+    vertraglicherRuecktritt true (.mitwirkungUnterlassen .ja true ⟨2027, 2, 26⟩ ⟨2027, 3, 26⟩ false ⟨2027, 3, 29⟩ .ja) = .nein ∧
+    vertraglicherRuecktritt true (.mitwirkungUnterlassen .ja true ⟨2027, 2, 26⟩ ⟨2027, 3, 26⟩ false ⟨2027, 3, 27⟩ .nein) = .ja := by
+  decide
 
 end AustrianLawLean.BTVG.Vertrag

@@ -51,7 +51,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. § 9 
 ## Rechtsprechung
 
 Abgefragt: OGH (`Justiz`) zu `BTVG §7` (5 Treffer), `§8` (1), `§9` (8) und `§11` (0 Treffer; das heißt nur, dass unter dieser Norm nichts
-verzeichnet ist), je höchstens zehn gespeichert, 22. 12. 2026. Nicht abgefragt: VwGH und VfGH.
+verzeichnet ist), je höchstens zehn gespeichert, 22. 12. 2026. VwGH und VfGH (22. 12. 2026): keine Rechtssätze zum Suchwort ‚BTVG‘ und
+zur Norm `BTVG §7`; Entscheidungstexte zum Suchwort ‚BTVG‘: VfGH 0, VwGH 9 (eine mit BTVG-Normen, Ra 2018/04/0175 zu § 2; die
+übrigen nicht gelesen).
 
 * **OGH RS0134870** (10 Ob 29/24y, ECLI:AT:OGH0002:2024:RS0134870): »Das Optionsentgelt ist nach § 7 Abs 1 BTVG zu sichern und diese
   Sicherungspflicht endet bis zur Sicherung der Erlangung der vereinbarten Rechtsstellung auch nicht.« Zu § 7 Abs 1 und 5: Ein Optionsentgelt
@@ -70,8 +72,8 @@ verzeichnet ist), je höchstens zehn gespeichert, 22. 12. 2026. Nicht abgefragt:
 * **OGH RS0134749** (4 Ob 158/23y, ECLI:AT:OGH0002:2024:RS0134749): »Eine Freistellungsverpflichtung, die schon ihrem Wortlaut nach die nach
   Ratenplan noch nicht fälligen Beträge von der Freistellung ausnimmt, ist unzureichend.« Satz `ausnahme_von_nicht_faelligem`.
 * **OGH RS0132312** (6 Ob 173/18m, ECLI:AT:OGH0002:2018:RS0132312): »Der Treuhänder darf Zahlungen unter anderem erst dann weiterleiten, wenn eine
-  durchsetzbare Freistellungsverpflichtung des Hypothekargläubigers (der finanzierenden Bank) vorliegt« (Pflicht des Treuhänders, siehe
-  `BTVG.Treuhaender`; die Einzelheiten der Löschungserklärungen sind nicht modelliert).
+  durchsetzbare Freistellungsverpflichtung des Hypothekargläubigers (der finanzierenden Bank) vorliegt« (Pflicht des Treuhänders vor der
+  Weiterleitung; sie und die Einzelheiten der Löschungserklärungen sind nicht modelliert).
 * **OGH RS0127718** (1 Ob 11/12t, ECLI:AT:OGH0002:2012:RS0127718): »Auch die Zusage der Einräumung von Wohnungseigentum zu Gunsten schlichter
   Miteigentümer ist als tauglicher Gegenstand für eine Anmerkung nach § 40 Abs 2 WEG 2002 zu sehen« (siehe `WEG.BewerberGrundbuch`).
 * **OGH RS0119704** (8 Ob 113/04g, ECLI:AT:OGH0002:2005:RS0119704): »Für die Fälligkeit im Sinne des § 10 Abs 3 BTVG ist das Vorliegen einer
@@ -91,23 +93,29 @@ verzeichnet ist), je höchstens zehn gespeichert, 22. 12. 2026. Nicht abgefragt:
 
 ## Lesarten
 
+* **§ 9 Abs 3:** Satz 1 lässt nur die vereinbarten Lasten (§ 4 Abs 1 Z 6) weg, Satz 2 (Freistellungsvereinbarung) verlangt er unabhängig
+  davon. Gibt es keinen Hypothekargläubiger, sagt Satz 2 nichts: Das Ergebnis ist dann `offen`, nie `ja`.
 * **§ 7 Abs 6:** Die Zahlen 1 bis 3 sind alternativ („oder“); erfüllt eine, ist die Sicherungspflicht erfüllt. Ist keine erfüllt, sagt Abs 6
   nichts darüber, ob §§ 8 bis 14 eingehalten sind.
 * **§ 8 Abs 1 Satz 3:** Unwirksam ist die Einschränkung nur „ohne entsprechende sonstige Sicherung“; liegt eine vor, sagt der Satz nichts über
   die Wirksamkeit (`none`).
+
+## Mutationstest
+
+`tools/mutiere.py`, `-j 1`, 22. Dezember 2026, nach der Behebung der Review-Befunde nur die dabei geänderten Definitionen: `faelligNachSicherung`, `prueferHaftetUnmittelbar`, `lastenfreiheitGesichert`, `grundbuchSicherungVerwirklicht`: 20 gültige Mutanten, alle getötet.
 
 ## Nicht modelliert
 
 * Welche Versicherung „geeignet“ ist, ob eine Deckung „ausreichend“ ist und ob eine Kombination den Sicherungszweck beeinträchtigt: Wertungen
   (Eingaben).
 * Die grundbuchsrechtlichen Voraussetzungen der Anmerkung (`WEG.BewerberGrundbuch`), die Höhe der Zinsen in Euro.
-* Die Haftung des Abschlussprüfers nach § 7 Abs 7 (Haftungsrahmen nach § 275 Abs 2 UGB).
+* Der Haftungsrahmen des § 7 Abs 7 (§ 275 Abs 2 UGB: Verschulden, Höchstbeträge).
 * Die Vorfassungen der §§ 7, 8 und 9 für Verträge bis 30. Juni 2008 (`BTVG.Uebergang`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 7, 8, 9 Abs 1 bis 3, 11 BTVG, OGH RS0132311, RS0134749 | `zuSichern_ohne_abgaben`, `teilweise_sicherung`, `ausnahme_z3_alle_litera`, `anmerkung_allein_genuegt_nicht`, `ausnahme_von_nicht_faelligem`
+-- Modultabelle: §§ 7, 8, 9 Abs 1 bis 3, 11 BTVG, OGH RS0132311, RS0134749 | `zuSichern_ohne_abgaben`, `teilweise_sicherung`, `ausnahme_z3_alle_litera`, `ohne_freistellung_nie_ja`, `anmerkung_allein_genuegt_nicht`, `ausnahme_von_nicht_faelligem`
 
 namespace AustrianLawLean.BTVG.Sicherung
 
@@ -156,18 +164,23 @@ theorem wechsel_ausgaenge :
     wechselZulaessig false true .nein = .ja ∧ wechselZulaessig true true .ja = .nein ∧
     wechselZulaessig false true .offen = .offen := by decide
 
-/-- § 7 Abs 4: „wenn und soweit“ die Sicherungen vorliegen: fällig wird höchstens der gesicherte Teil des Anspruchs.
+/-- § 7 Abs 4: „wenn und soweit“ die Sicherungen vorliegen: fällig wird höchstens der gesicherte Teil des Anspruchs; bei einem
+    Wohnungseigentumsobjekt ohne Anmerkung nach § 40 Abs 2 WEG 2002 nichts (`BTVG.Ratenplan.wegSperrt`, § 37 Abs 1 WEG 2002).
+    `wohnungseigentumAnmerkung`: wie in `BTVG.Ratenplan.Stand`.
     @key p7/abs4 -/
-def faelligNachSicherung (anspruchCent gesichertCent : Nat) : Nat := min anspruchCent gesichertCent
+def faelligNachSicherung (anspruchCent gesichertCent : Nat) (wohnungseigentumAnmerkung : Option Bool) : Nat :=
+  if BTVG.Ratenplan.wegSperrt wohnungseigentumAnmerkung then 0 else min anspruchCent gesichertCent
 
-/-- § 7 Abs 4: Bei 60 000 € Anspruch und 40 000 € Sicherung werden 40 000 € fällig, ohne Sicherung nichts, mit voller Sicherung alles. -/
+/-- § 7 Abs 4: Bei 60 000 € Anspruch und 40 000 € Sicherung werden 40 000 € fällig, ohne Sicherung nichts, mit voller Sicherung alles;
+    ohne Anmerkung bei Wohnungseigentum nichts. -/
 theorem teilweise_sicherung :
-    faelligNachSicherung 6000000 4000000 = 4000000 ∧ faelligNachSicherung 6000000 0 = 0 ∧
-    faelligNachSicherung 6000000 9000000 = 6000000 := by decide
+    faelligNachSicherung 6000000 4000000 none = 4000000 ∧ faelligNachSicherung 6000000 0 none = 0 ∧
+    faelligNachSicherung 6000000 9000000 (some true) = 6000000 ∧ faelligNachSicherung 6000000 9000000 (some false) = 0 := by decide
 
 /-- § 7 Abs 4 und `BTVG.Ratenplan.pruefen`: Ohne jede Sicherung ist nichts fällig und jede Zahlung über null überschritten. -/
 theorem ohne_sicherung_passt_zum_ratenplan (s : BTVG.Ratenplan.Stand) (h : s.sicherungLiegtVor = false) (hz : 0 < s.gezahltCent) :
-    BTVG.Ratenplan.pruefen s = .ueberschritten ∧ faelligNachSicherung s.gezahltCent 0 = 0 := by
+    BTVG.Ratenplan.pruefen s = .ueberschritten ∧
+    faelligNachSicherung s.gezahltCent 0 s.wohnungseigentumAnmerkung = 0 := by
   have : s.gezahltCent ≠ 0 := by omega
   simp [BTVG.Ratenplan.pruefen, h, this, faelligNachSicherung]
 
@@ -255,6 +268,25 @@ theorem abs6_ausgaenge :
     erfuelltNachAbs6 false (some ⟨true, false⟩) ohne = false ∧ erfuelltNachAbs6 false (some ⟨false, true⟩) ohne = false ∧
     erfuelltNachAbs6 false none musterFoerderung = true ∧ erfuelltNachAbs6 false none ohne = false := by decide
 
+/-! ## Haftung für die Bescheinigung (§ 7 Abs 7) -/
+
+/-- § 7 Abs 7: Der Abschlussprüfer, Revisionsverband oder Revisor haftet dem Erwerber unmittelbar für die Richtigkeit der Bescheinigung
+    nach Abs 6 Z 3 lit c, „im Rahmen und in Anwendung des § 275 Abs. 2 Unternehmensgesetzbuch“ (Rahmen nicht modelliert). `none`: keine
+    solche Bescheinigung oder sie ist richtig, dazu sagt der Absatz nichts; `some w`: Anspruch dem Grunde nach, soweit die Unrichtigkeit
+    (`unrichtig`, Wertung) feststeht.
+    @key p7/abs7 -/
+def prueferHaftetUnmittelbar (bescheinigungLitC : Bool) (unrichtig : Wertung) : Option Wertung :=
+  if !bescheinigungLitC then none else
+  match unrichtig with
+  | .ja => some .ja
+  | .offen => some .offen
+  | .nein => none
+
+/-- § 7 Abs 7: nur für die Bescheinigung nach lit c und nur bei Unrichtigkeit. -/
+theorem pruefer_haftung_ausgaenge :
+    prueferHaftetUnmittelbar true .ja = some .ja ∧ prueferHaftetUnmittelbar true .offen = some .offen ∧
+    prueferHaftetUnmittelbar true .nein = none ∧ prueferHaftetUnmittelbar false .ja = none := by decide
+
 /-! ## Schuldrechtliche Sicherung (§ 8) -/
 
 /-- § 8 Abs 1 und 2: die Sicherheit. -/
@@ -267,30 +299,7 @@ inductive Sicherheitsart where
   | fertigstellungsgarantie
   deriving DecidableEq, Repr
 
-/-- § 8 Abs 3: zulässige Garanten. -/
-inductive Garant where
-  /-- Kreditinstitut, zur Geschäftsausübung im Inland berechtigt. -/
-  | kreditinstitutInland
-  /-- Versicherungsunternehmen, zur Geschäftsausübung im Inland berechtigt. -/
-  | versicherungInland
-  /-- Inländische Gebietskörperschaft. -/
-  | inlaendischeGebietskoerperschaft
-  /-- Jeder andere. -/
-  | andere
-  deriving DecidableEq, Repr
-
-/-- § 8 Abs 3: Ist der Garant zulässig?
-    @key p8/abs3 -/
-def garantZulaessig : Garant → Bool
-  | .andere => false
-  | _ => true
-
-/-- § 8 Abs 3: nur die drei genannten Garanten. -/
-theorem garant_ausgaenge :
-    garantZulaessig .kreditinstitutInland = true ∧ garantZulaessig .versicherungInland = true ∧
-    garantZulaessig .inlaendischeGebietskoerperschaft = true ∧ garantZulaessig .andere = false := by decide
-
-/-- § 8 Abs 1 und 2 mit Abs 3: Taugt die angebotene Sicherheit? Der Garant muss zulässig sein; eine Versicherung muss „geeignet“ sein
+/-- § 8 Abs 1 und 2 mit Abs 3 (Garanten: `garantZulaessig`, in `BTVG.Ratenplan` definiert): Taugt die angebotene Sicherheit? Der Garant muss zulässig sein; eine Versicherung muss „geeignet“ sein
     (Wertung); eine Fertigstellungsgarantie muss die Rückforderungsansprüche einschließen. -/
 def garantieTauglich (a : Sicherheitsart) (g : Garant) (geeignet : Wertung) (rueckforderungEingeschlossen : Bool) : Wertung :=
   if !garantZulaessig g then .nein else
@@ -397,8 +406,8 @@ theorem grundbuch_nur_dingliche_rechte :
 structure Grundbuchlage where
   /-- Ausreichende bücherliche Sicherstellung (bei Wohnungseigentum: Anmerkung nach § 40 Abs 2 WEG 2002, § 9 Abs 2; sonst Wertung). -/
   buecherlich : Wertung
-  /-- § 9 Abs 3: Lastenfreiheit hergestellt oder künftige gesichert, samt Freistellungsvereinbarung, oder etwas anderes vereinbart. -/
-  lastenfreiheit : Bool
+  /-- § 9 Abs 3: Ergebnis von `lastenfreiheitGesichert`. -/
+  lastenfreiheit : Wertung
   /-- RS0132311: Die Zahlungen halten den Ratenplan ein. -/
   ratenplanEingehalten : Bool
   /-- RS0132311: Die behördlichen Genehmigungen liegen vor. -/
@@ -421,33 +430,60 @@ theorem anmerkung_buecherlich :
 /-- § 9 mit RS0132311: Das Modell der grundbücherlichen Sicherung ist nur verwirklicht, wenn alle Voraussetzungen vorliegen; ein fester
     Mangel schlägt eine offene Wertung. -/
 def grundbuchSicherungVerwirklicht (g : Grundbuchlage) : Wertung :=
-  if g.lastenfreiheit && g.ratenplanEingehalten && g.genehmigungen && g.titelurkunde then g.buecherlich else .nein
+  if g.ratenplanEingehalten && g.genehmigungen && g.titelurkunde then g.lastenfreiheit.und g.buecherlich else .nein
 
 /-- Alle übrigen Voraussetzungen erfüllt, Anmerkung als bücherliche Sicherstellung. -/
 def musterGrundbuch : Grundbuchlage :=
-  { buecherlich := .ja, lastenfreiheit := true, ratenplanEingehalten := true, genehmigungen := true, titelurkunde := true }
+  { buecherlich := .ja, lastenfreiheit := .ja, ratenplanEingehalten := true, genehmigungen := true, titelurkunde := true }
 
 /-- **Rechtsprechungssatz (OGH RS0132311, ECLI:AT:OGH0002:2018:RS0132311):** Die Anmerkung allein genügt nicht: Fehlt Lastenfreiheit,
     Ratenplan, Genehmigung oder Titelurkunde, ist die Sicherung nicht verwirklicht. -/
 theorem anmerkung_allein_genuegt_nicht :
     grundbuchSicherungVerwirklicht musterGrundbuch = .ja ∧
-    grundbuchSicherungVerwirklicht { musterGrundbuch with lastenfreiheit := false } = .nein ∧
+    grundbuchSicherungVerwirklicht { musterGrundbuch with lastenfreiheit := .nein, buecherlich := .offen } = .nein ∧
+    grundbuchSicherungVerwirklicht { musterGrundbuch with lastenfreiheit := .offen } = .offen ∧
     grundbuchSicherungVerwirklicht { musterGrundbuch with ratenplanEingehalten := false } = .nein ∧
     grundbuchSicherungVerwirklicht { musterGrundbuch with genehmigungen := false } = .nein ∧
     grundbuchSicherungVerwirklicht { musterGrundbuch with titelurkunde := false, buecherlich := .offen } = .nein ∧
     grundbuchSicherungVerwirklicht { musterGrundbuch with buecherlich := .offen } = .offen := by decide
 
-/-- § 9 Abs 3 Satz 1 und 2: Lastenfreiheit muss hergestellt oder gesichert sein und eine Freistellungsvereinbarung zugunsten des
-    Erwerbers bestehen, „nicht etwas anderes vereinbart worden ist“ (§ 4 Abs 1 Z 6).
+/-- Eine dingliche oder obligatorische Last auf der Liegenschaft. -/
+structure Last where
+  /-- § 4 Abs 1 Z 6: Der Erwerber hat die Übernahme dieser Last vereinbart. -/
+  uebernahmeVereinbart : Bool
+  /-- § 9 Abs 3 Satz 1: Die Freiheit von dieser Last ist hergestellt oder künftig gesichert. -/
+  freiOderGesichert : Bool
+  deriving DecidableEq, Repr
+
+/-- § 9 Abs 3 Satz 1 und 2: Lastenfreiheit muss für jede nicht übernommene Last („Sofern nicht etwas anderes vereinbart worden ist“)
+    hergestellt oder gesichert sein; unabhängig davon muss zwischen Hypothekargläubiger und Bauträger eine Freistellung zugunsten des
+    Erwerbers vereinbart sein. `freistellung`: `some b`: es gibt einen Hypothekargläubiger, `b` = Freistellung vereinbart; `none`: keiner
+    (dann sagt Satz 2 nichts, Ergebnis `offen`).
     @key p9/abs3/satz1
     @key p9/abs3/satz2 -/
-def lastenfreiheitGesichert (anderesVereinbart herstellungGesichert freistellungVereinbart : Bool) : Bool :=
-  anderesVereinbart || (herstellungGesichert && freistellungVereinbart)
+def lastenfreiheitGesichert (lasten : List Last) (freistellung : Option Bool) : Wertung :=
+  if lasten.any (fun l => !l.uebernahmeVereinbart && !l.freiOderGesichert) then .nein else
+  match freistellung with
+  | some true => .ja
+  | some false => .nein
+  | none => .offen
 
-/-- § 9 Abs 3: eine abweichende Vereinbarung oder beide Voraussetzungen. -/
+/-- § 9 Abs 3: Eine übernommene Last braucht keine Befreiung, ersetzt aber nicht die Freistellung; eine weitere, nicht übernommene Last
+    muss befreit sein. -/
 theorem lastenfreiheit_ausgaenge :
-    lastenfreiheitGesichert true false false = true ∧ lastenfreiheitGesichert false true true = true ∧
-    lastenfreiheitGesichert false true false = false ∧ lastenfreiheitGesichert false false true = false := by decide
+    lastenfreiheitGesichert [] (some true) = .ja ∧ lastenfreiheitGesichert [⟨true, false⟩] (some true) = .ja ∧
+    lastenfreiheitGesichert [⟨true, false⟩] (some false) = .nein ∧ lastenfreiheitGesichert [⟨false, true⟩] (some true) = .ja ∧
+    lastenfreiheitGesichert [⟨true, false⟩, ⟨false, false⟩] (some true) = .nein ∧
+    lastenfreiheitGesichert [] none = .offen ∧ lastenfreiheitGesichert [⟨false, false⟩] none = .nein := by decide
+
+/-- § 9 Abs 3 Satz 2: Ohne Freistellungsvereinbarung nie `ja`, für alle Lasten. -/
+theorem ohne_freistellung_nie_ja (l : List Last) (f : Option Bool) (h : f ≠ some true) : lastenfreiheitGesichert l f ≠ .ja := by
+  unfold lastenfreiheitGesichert
+  split
+  · decide
+  · match f, h with
+    | some false, _ => decide
+    | none, _ => decide
 
 /-- § 9 Abs 3 Satz 3: Von der Freistellung ausgenommen werden darf nur der Teil des Preises, der fällig, aber nicht entrichtet ist.
     @key p9/abs3/satz3 -/
@@ -476,8 +512,7 @@ theorem hoechstbetrag_kappt :
 
 /-- § 11 Abs 1 Satz 1: Rückforderungsansprüche „können auch“ durch ein Pfandrecht gesichert werden, das ausreichende Deckung bietet
     (Wertung).
-    @key p11/abs1/satz1
-    @nicht-modelliert 10003474/p7/abs7: Haftung des Abschlussprüfers oder Revisors für die Bescheinigung (§ 275 Abs 2 UGB). -/
+    @key p11/abs1/satz1 -/
 def pfandTauglich (ausreichendeDeckung : Wertung) (anspruchCent : Nat) (hoechstbetragCent : Option Nat) : Wertung :=
   if pfandDeckung anspruchCent hoechstbetragCent < anspruchCent then .nein else ausreichendeDeckung
 

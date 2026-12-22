@@ -7,7 +7,8 @@ import AustrianLawLean.BTVG.Vertrag
 
 Fassung: RIS, geltende Fassung am 22. Dezember 2026, CC BY 4.0. Bauträgervertragsgesetz (BTVG, Gesetzesnummer `10003474`):
 § 18 (`NOR40154427`), Art 11 § 12 (`NOR40154428`) BGBl. I Nr. 159/2013; Vorfassungen: § 1 (`NOR12039315`) 1997 bis 2001, § 1 (`NOR40021384`) 2002 bis 30. 6. 2008, § 5 (`NOR12039319`), § 10 (`NOR12039324`), § 14 (`NOR12039328`) bis 2001, § 14 (`NOR40021385`) 2002 bis
-30. 6. 2008, § 17 (`NOR12039331`) bis 2001.
+30. 6. 2008, § 17 (`NOR12039331`) bis 2001. Dazu § 1 des 1. Euro-Justiz-Begleitgesetzes (1. Euro-JuBeG, BGBl. I Nr. 125/1998, Gesetzesnummer
+`10003642`) in der Fassung bis 2001 (`NOR12040555`), mit `--datum 2000-01-01` abgerufen.
 
 Zitate (geltende Fassung):
 * **§ 18 Abs 1 Satz 1 BTVG:** „Dieses Bundesgesetz tritt mit 1. Jänner 1997 in Kraft.“
@@ -43,6 +44,7 @@ Zitate (Vorfassungen, im RIS mit `--datum 2000-01-01` bzw. `2005-01-01` abgerufe
   Fertigstellung der Rohinstallationen, 15 vom Hundert nach Fertigstellung der Fenster und deren Verglasung, 17 vom Hundert nach
   Bezugsfertigstellung und 3 vom Hundert nach Fertigstellung der gesamten Anlage oder bei vereinbarter vorzeitiger Übernahme des Gebäudes
   oder der Wohnung.“
+* **§ 1 Abs 1 Satz 1 1. Euro-JuBeG (Verfassungsbestimmung, Fassung 2000):** „Soweit der Zinsfuß für Eskontierungen der Oesterreichischen Nationalbank (im folgenden: Diskontsatz) in dieser oder einer anderen Bezeichnung als Bezugsgröße in Bundesgesetzen oder in Verordnungen von mit Aufgaben der Bundesverwaltung betrauten Organen verwendet wird, tritt mit 1. Jänner 1999 an seine Stelle der Basiszinssatz.“
 * **§ 14 Abs 1 Satz 2 BTVG (bis 2001):** „Der Bauträger hat für Rückforderungsansprüche Zinsen ab dem Zahlungstag in einer den jeweiligen
   Diskontsatz der Oesterreichischen Nationalbank um sechs Prozentpunkte übersteigenden Höhe zu zahlen.“
 * **§ 14 Abs 1 Satz 2 BTVG (2002 bis 30. 6. 2008):** „Der Bauträger hat für Rückforderungsansprüche Zinsen ab dem Zahlungstag in einer den
@@ -55,7 +57,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: OGH (`Justiz`) zu `BTVG §18`, 0 Treffer, 22. 12. 2026 (das heißt nur, dass unter dieser Norm nichts verzeichnet ist). Zu Art 11 § 12
-nicht abgefragt: das RIS führt Rechtsprechung dazu nicht unter dieser Norm. Nicht abgefragt: VwGH und VfGH.
+nicht abgefragt: das RIS führt Rechtsprechung dazu nicht unter dieser Norm. VwGH und VfGH (22. 12. 2026): keine Rechtssätze zum Suchwort
+‚BTVG‘; Entscheidungstexte zum Suchwort ‚BTVG‘: VfGH 0, VwGH 9 (eine mit BTVG-Normen, Ra 2018/04/0175 zu § 2; die übrigen nicht gelesen).
 
 ## Befunde
 
@@ -65,17 +68,38 @@ nicht abgefragt: das RIS führt Rechtsprechung dazu nicht unter dieser Norm. Nic
   und Zahlungen an Dritte ausdrücklich mit.
 * **Für Verträge bis 30. Juni 2008 galt ein anderer Ratenplan:** bei Wohnungseigentum 30 % zu Baubeginn und 70 % in Teilen vom Restbetrag,
   keine Ratenpläne A und B.
-* **Ein alter Vertrag bekommt nie still das heutige Recht** (`ratenplanPruefenAm`, `ruecktrittPruefenAm`: `none`).
+* **Den Vertragstag prüfen nur `ratenplanPruefenAm` und `ruecktrittPruefenAm`** (bis 30. Juni 2008: `none`). Alle anderen Funktionen des
+  Gesetzes haben keinen Vertragstag und rechnen das heutige Recht (Liste unten).
+
+## Funktionen mit nur heutigem Recht
+
+Für Verträge bis 30. Juni 2008 weichen diese Funktionen von der damaligen Fassung ab (Vorfassungen im RIS zum 1. 1. 2005 gelesen):
+
+* `BTVG.Ratenplan.anwendbar`, `BTVG.Vertrag.anwendbarMitSonderleistungen`: alte Schwelle 145 € bzw. 2 000 S (hier `anwendbarNachSchwelle`).
+* `BTVG.Ratenplan.pruefen` samt Varianten, `zinssatzBasispunkte`: anderer Ratenplan (`hoechstAnteilAlt`), sechs statt acht Punkte (`zinsaufschlag`).
+* `BTVG.Ruecktritt.pruefen`, `pruefenKalender`, `pruefenFoerderung`, `mitteilungNoetig`: eine Woche statt 14 Tage, ein Monat statt sechs Wochen,
+  andere Mitteilungen (`ruecktrittRechtzeitigAlt`, `foerderungEndeAlt`).
+* `BTVG.Sicherung.zuSichern`: alt ohne Ausnahme für Abgaben und Vertragskosten.
+* `BTVG.Sicherung.erfuelltNachAbs6`: alt zusätzlich die unmittelbare Haftung der Gebietskörperschaft, andere Förderungsvariante.
+* `BTVG.Sicherung.garantieTauglich`: alt auch Bürgschaft.
+* `BTVG.Sicherung.klauselUnwirksam`: die Regeln zur Leistungsbedingung (heute Abs 5) fehlten.
+* `BTVG.Sicherung.ausnahmeZulaessig`, `lastenfreiheitGesichert`: alt darf alles noch nicht Entrichtete ausgenommen werden.
+* `BTVG.Ratenplan.haftruecklassReicht`, `haftruecklassPflichtErfuellt`, `haftruecklassZeitraum`: alt kein Haftrücklass.
+* `BTVG.Treuhaender.versicherungReicht`: alt keine Mindestsumme; `pflichten`, `kontoGenuegt`: alt ohne die Pflicht zum Konto (§ 12 Abs 3 Z 4).
+* `BTVG.Vertrag.preis`, `pflicht`: alter § 4 mit sechs Punkten, ohne Basispreisregel.
 
 ## Lesarten
 
 * **§ 18 Abs 1 Satz 1:** „nach seinem Inkrafttreten“ wird so gelesen, dass auch ein am 1. Jänner 1997 geschlossener Vertrag erfasst ist
   (Inkrafttreten mit Tagesbeginn).
-* **§ 18 Abs 4 zu § 14 in der Fassung BGBl. I Nr. 98/2001:** ohne eigene Übergangsregel. Das Modell nimmt für Zinstage ab 2002 den Basiszinssatz
-  plus sechs Punkte, auch für ältere Verträge (dort ersetzt nach Ansicht dieses Moduls auch die Umstellung des Diskontsatzes auf den
-  Basiszinssatz den alten Bezugssatz; das Umstellungsgesetz ist hier nicht gelesen).
+* **§ 14 Abs 1 vor 2002:** An die Stelle des Diskontsatzes tritt nach § 1 Abs 1 des 1. Euro-JuBeG „mit 1. Jänner 1999“ der Basiszinssatz. Ab
+  diesem Zinstag rechnet das Modell mit dem Basiszinssatz plus sechs Punkten; die Neufassung 2002 (BGBl. I Nr. 98/2001) nennt ihn dann selbst.
 * **Frühere Fassungen bei Sonderleistungen:** Zählen sie nach der alten Fassung mit, ist nicht geregelt; das Modell entscheidet nur, wenn es
   auf beide Antworten nicht ankommt.
+
+## Mutationstest
+
+`tools/mutiere.py`, `-j 1`, 22. Dezember 2026, nach der Behebung der Review-Befunde nur die dabei geänderten Definitionen: `zinsaufschlag`, `ruecktrittRechtzeitigAlt`, `foerderungEndeAlt`, `hoechstAnteilAlt`, `hoechstAnteilAm`: 54 gültige Mutanten, 53 getötet. Überlebend nur `anteilRest < 100` → `< 99` in `hoechstAnteilAlt` (gleichwertig: der Anteil ist 0, 40, 65, 80, 97 oder 100).
 
 ## Nicht modelliert
 
@@ -257,28 +281,41 @@ def ruecktrittEndeAlt (abgabe : Datum) (erhalten : Option Datum) : Nat :=
   | some e => min (e.toTag + 7) monat
   | none => monat
 
-/-- § 5 Abs 2 alt: Ist der Rücktritt am Tag `erklaert` rechtzeitig? Das Ende rückt wie bei § 5 neu (`BTVG.Ruecktritt.pruefenKalender`). -/
-def ruecktrittRechtzeitigAlt (w : Wertung) (abgabe : Datum) (erhalten : Option Datum) (erklaert : Datum) : Wertung :=
-  (Grundlagen.Fristende.Regel.zivilrecht.ende (Grundlagen.Fristende.argKalender w) (ruecktrittEndeAlt abgabe erhalten)).rechtzeitig
-    erklaert.toTag
+/-- § 5 Abs 1 und 2 alt: Ist der Rücktritt am Tag `erklaert` rechtzeitig? Ein Recht entsteht nur, wenn die Mitteilung nicht „eine Woche vor
+    deren Abgabe“ schriftlich vorlag (`vorlaufTage`, wie bei `BTVG.Ruecktritt.rechtEntsteht`; `none`: gar nicht). Das Ende rückt wie bei
+    § 5 neu (`BTVG.Ruecktritt.pruefenKalender`). -/
+def ruecktrittRechtzeitigAlt (vorlaufTage : Option Nat) (w : Wertung) (abgabe : Datum) (erhalten : Option Datum) (erklaert : Datum) :
+    BTVG.Ruecktritt.Ergebnis :=
+  if !BTVG.Ruecktritt.rechtEntsteht vorlaufTage then .keinRecht else
+  match (Grundlagen.Fristende.Regel.zivilrecht.ende (Grundlagen.Fristende.argKalender w) (ruecktrittEndeAlt abgabe erhalten)).rechtzeitig
+      erklaert.toTag with
+  | .ja => .rechtzeitig
+  | .nein => .verspaetet
+  | .offen => .offen
 
-/-- § 5 alt, Abgabe 1. März 2007, Unterlagen 2. März: letzter Tag 9. März; ohne Unterlagen der 2. April (1. April ist ein Sonntag). -/
+/-- § 5 alt, Abgabe 1. März 2007, Mitteilung gar nicht vorher, Unterlagen 2. März: letzter Tag 9. März; ohne Unterlagen der 2. April
+    (1. April ist ein Sonntag). Lag die Mitteilung eine Woche vorher vor, gibt es kein Recht, sechs Tage vorher schon. -/
 theorem alte_ruecktrittsfrist_grenze :
-    ruecktrittRechtzeitigAlt .offen ⟨2007, 3, 1⟩ (some ⟨2007, 3, 2⟩) ⟨2007, 3, 9⟩ = .ja ∧
-    ruecktrittRechtzeitigAlt .offen ⟨2007, 3, 1⟩ (some ⟨2007, 3, 2⟩) ⟨2007, 3, 10⟩ = .nein ∧
-    ruecktrittRechtzeitigAlt .offen ⟨2007, 3, 1⟩ (some ⟨2007, 3, 29⟩) ⟨2007, 4, 2⟩ = .ja ∧
-    ruecktrittRechtzeitigAlt .offen ⟨2007, 3, 1⟩ none ⟨2007, 4, 2⟩ = .ja ∧
-    ruecktrittRechtzeitigAlt .offen ⟨2007, 3, 1⟩ none ⟨2007, 4, 3⟩ = .nein := by decide
+    ruecktrittRechtzeitigAlt none .offen ⟨2007, 3, 1⟩ (some ⟨2007, 3, 2⟩) ⟨2007, 3, 9⟩ = .rechtzeitig ∧
+    ruecktrittRechtzeitigAlt none .offen ⟨2007, 3, 1⟩ (some ⟨2007, 3, 2⟩) ⟨2007, 3, 10⟩ = .verspaetet ∧
+    ruecktrittRechtzeitigAlt none .offen ⟨2007, 3, 1⟩ (some ⟨2007, 3, 29⟩) ⟨2007, 4, 2⟩ = .rechtzeitig ∧
+    ruecktrittRechtzeitigAlt none .offen ⟨2007, 3, 1⟩ none ⟨2007, 4, 2⟩ = .rechtzeitig ∧
+    ruecktrittRechtzeitigAlt none .offen ⟨2007, 3, 1⟩ none ⟨2007, 4, 3⟩ = .verspaetet ∧
+    ruecktrittRechtzeitigAlt (some 6) .offen ⟨2007, 3, 1⟩ (some ⟨2007, 3, 2⟩) ⟨2007, 3, 9⟩ = .rechtzeitig ∧
+    ruecktrittRechtzeitigAlt (some 7) .offen ⟨2007, 3, 1⟩ (some ⟨2007, 3, 2⟩) ⟨2007, 3, 9⟩ = .keinRecht := by decide
 
 /-- § 5 Abs 3 alt: eine Woche ab Belehrung, spätestens einen Monat nach der Information über das Unterbleiben der Förderung.
-    `belehrung = none`: keine. -/
+    `belehrung = none`: keine. Eine Belehrung vor der Information zählt nicht („gleichzeitig oder nachher“). -/
 def foerderungEndeAlt (information : Datum) (belehrung : Option Datum) : Nat :=
-  ruecktrittEndeAlt information belehrung
+  ruecktrittEndeAlt information (belehrung.filter fun b => Datum.le information b)
 
-/-- § 5 Abs 3 alt: Belehrung am Tag der Information, letzter Tag eine Woche später; ohne Belehrung ein Monat. -/
+/-- § 5 Abs 3 alt: Belehrung am Tag der Information, letzter Tag eine Woche später; ohne Belehrung und bei einer Belehrung am Vortag
+    oder einen Monat vorher bleibt es beim Monatsende. -/
 theorem alte_foerderungsfrist :
     foerderungEndeAlt ⟨2007, 3, 1⟩ (some ⟨2007, 3, 1⟩) = (⟨2007, 3, 8⟩ : Datum).toTag ∧
-    foerderungEndeAlt ⟨2007, 3, 1⟩ none = (⟨2007, 4, 1⟩ : Datum).toTag := by decide
+    foerderungEndeAlt ⟨2007, 3, 1⟩ none = (⟨2007, 4, 1⟩ : Datum).toTag ∧
+    foerderungEndeAlt ⟨2007, 3, 1⟩ (some ⟨2007, 2, 28⟩) = (⟨2007, 4, 1⟩ : Datum).toTag ∧
+    foerderungEndeAlt ⟨2007, 3, 1⟩ (some ⟨2007, 2, 1⟩) = (⟨2007, 4, 1⟩ : Datum).toTag := by decide
 
 /-! ## Vorfassung des § 10 Abs 2 (Verträge bis 30. Juni 2008) -/
 
@@ -289,8 +326,9 @@ inductive RechtAlt where
   deriving DecidableEq, Repr
 
 /-- § 10 Abs 2 alt: höchstens fälliger Anteil in Hundertstel Prozent (10 000 = ganzer Preis): erste Rate 30 % bzw. 20 %, danach Teile vom
-    Restbetrag (40, 25, 15, 17, 3 %). -/
-def hoechstAnteilAlt (r : RechtAlt) (k : Abschnitt) : Nat :=
+    Restbetrag (40, 25, 15, 17, 3 %). `uebernahmeVorzeitig`: Gebäude oder Wohnung wurde wie vereinbart vorzeitig übernommen; dann sind die
+    letzten 3 % schon dann fällig. -/
+def hoechstAnteilAlt (r : RechtAlt) (uebernahmeVorzeitig : Bool) (k : Abschnitt) : Nat :=
   let erste := match r with
     | .eigentumOderWohnungseigentum => 30
     | .baurecht => 20
@@ -301,34 +339,54 @@ def hoechstAnteilAlt (r : RechtAlt) (k : Abschnitt) : Nat :=
     | .fassadeFenster => 80
     | .bezugsfertig => 97
     | .gesamtanlage | .dreiJahreNachUebergabe => 100
-  erste * 100 + (100 - erste) * anteilRest
+  let vorzeitig := if uebernahmeVorzeitig && decide (anteilRest < 100) then 3 else 0
+  erste * 100 + (100 - erste) * (anteilRest + vorzeitig)
 
 /-- § 10 Abs 2 alt, ausgerechnet für beide Rechte: am Ende ist der ganze Preis fällig; ein Rest drei Jahre nach der Übergabe kennt die
-    alte Fassung nicht. -/
+    alte Fassung nicht. Mit vorzeitiger Übernahme kommen die 3 % des Restbetrags dazu, nach Bezugsfertigstellung ist es der ganze Preis. -/
 theorem alter_ratenplan_tabelle :
-    (BTVG.Ratenplan.alleAbschnitte.map (hoechstAnteilAlt .eigentumOderWohnungseigentum)) =
+    (BTVG.Ratenplan.alleAbschnitte.map (hoechstAnteilAlt .eigentumOderWohnungseigentum false)) =
       [3000, 5800, 7550, 8600, 9790, 10000, 10000] ∧
-    (BTVG.Ratenplan.alleAbschnitte.map (hoechstAnteilAlt .baurecht)) = [2000, 5200, 7200, 8400, 9760, 10000, 10000] := by decide
+    (BTVG.Ratenplan.alleAbschnitte.map (hoechstAnteilAlt .baurecht false)) = [2000, 5200, 7200, 8400, 9760, 10000, 10000] ∧
+    (BTVG.Ratenplan.alleAbschnitte.map (hoechstAnteilAlt .eigentumOderWohnungseigentum true)) =
+      [3210, 6010, 7760, 8810, 10000, 10000, 10000] ∧
+    (BTVG.Ratenplan.alleAbschnitte.map (hoechstAnteilAlt .baurecht true)) = [2240, 5440, 7440, 8640, 10000, 10000, 10000] := by decide
 
 /-- § 10 Abs 2: Der höchstens fällige Anteil (in Hundertstel Prozent) nach dem Vertragstag. Für die Fassung 2008 braucht es den
-    vereinbarten Ratenplan (`plan`); ohne ihn `none`. -/
-def hoechstAnteilAm (vertragsschluss : Datum) (r : RechtAlt) (plan : Option Plan) (k : Abschnitt) : Option Nat :=
+    vereinbarten Ratenplan (`plan`); ohne ihn `none`. `uebernahmeVorzeitig` zählt nur vor 2008 (ab 2008 liegt die vorzeitige Übergabe in
+    lit e, Abschnitt `bezugsfertig`). -/
+def hoechstAnteilAm (vertragsschluss : Datum) (r : RechtAlt) (uebernahmeVorzeitig : Bool) (plan : Option Plan) (k : Abschnitt) :
+    Option Nat :=
   match regime vertragsschluss with
   | .keines => none
-  | .fassung1997 | .fassung2002 => some (hoechstAnteilAlt r k)
+  | .fassung1997 | .fassung2002 => some (hoechstAnteilAlt r uebernahmeVorzeitig k)
   | .fassung2008 => plan.map fun p => 100 * BTVG.Ratenplan.kumuliert p k
 
 /-- § 10 Abs 2: Nach Rohbau und Dach bei Wohnungseigentum alt 58 %, neu nach Plan A 50 % und Plan B 40 %; neu ohne Plan unbekannt. -/
 theorem hoechstanteil_je_regime :
-    hoechstAnteilAm ⟨2007, 1, 1⟩ .eigentumOderWohnungseigentum none .rohbauDach = some 5800 ∧
-    hoechstAnteilAm ⟨2010, 1, 1⟩ .eigentumOderWohnungseigentum (some .a) .rohbauDach = some 5000 ∧
-    hoechstAnteilAm ⟨2010, 1, 1⟩ .eigentumOderWohnungseigentum (some .b) .rohbauDach = some 4000 ∧
-    hoechstAnteilAm ⟨2010, 1, 1⟩ .eigentumOderWohnungseigentum none .rohbauDach = none ∧
-    hoechstAnteilAm ⟨1996, 1, 1⟩ .baurecht none .baubeginn = none := by decide
+    hoechstAnteilAm ⟨2007, 1, 1⟩ .eigentumOderWohnungseigentum false none .rohbauDach = some 5800 ∧
+    hoechstAnteilAm ⟨2007, 1, 1⟩ .eigentumOderWohnungseigentum true none .rohbauDach = some 6010 ∧
+    hoechstAnteilAm ⟨2010, 1, 1⟩ .eigentumOderWohnungseigentum false (some .a) .rohbauDach = some 5000 ∧
+    hoechstAnteilAm ⟨2010, 1, 1⟩ .eigentumOderWohnungseigentum true (some .b) .rohbauDach = some 4000 ∧
+    hoechstAnteilAm ⟨2010, 1, 1⟩ .eigentumOderWohnungseigentum false none .rohbauDach = none ∧
+    hoechstAnteilAm ⟨1996, 1, 1⟩ .baurecht false none .baubeginn = none := by decide
 
 /-! ## Zinsen (§ 14 Abs 1) und Strafen (§ 17) nach dem Zeitpunkt -/
 
-/-- Bezugssatz der Rückforderungszinsen. -/
+/-- Bezugssatz der Rückforderungszinsen. Modelliert ist aus § 1 1. Euro-JuBeG nur, ab wann an die Stelle des Diskontsatzes der
+    Basiszinssatz tritt (Fassung bis 2001, `NOR12040555`); die geltende Fassung regelt nur noch die Höhe und die Kundmachung.
+    @nicht-modelliert 10003642/p1/abs1: Höhe und Veränderung des Basiszinssatzes (Eingabe).
+    @nicht-modelliert 10003642/p1/abs1/satz1: Ausgangshöhe des Basiszinssatzes.
+    @nicht-modelliert 10003642/p1/abs1/satz2: Veränderung des Basiszinssatzes.
+    @nicht-modelliert 10003642/p1/abs1/satz3: Verlautbarung durch die Nationalbank.
+    @nicht-modelliert 10003642/p1/abs1a: Untergrenze null für Zinssätze bei negativem Basiszinssatz; der Zinssatz selbst ist Eingabe.
+    @nicht-modelliert 10003642/p1/abs2: Referenzzinssatz, im BTVG nicht verwendet.
+    @nicht-modelliert 10003642/p1/abs2/satz1: Referenzzinssatz, im BTVG nicht verwendet.
+    @nicht-modelliert 10003642/p1/abs2/satz2: Referenzzinssatz, im BTVG nicht verwendet.
+    @nicht-modelliert 10003642/p1/abs3: Verordnung der Bundesregierung, Zuständigkeit.
+    @nicht-modelliert 10003642/p1/abs3/satz1: Verordnung der Bundesregierung, Zuständigkeit.
+    @nicht-modelliert 10003642/p1/abs3/satz2: Anhörung der Nationalbank.
+    @nicht-modelliert 10003642/p1/abs3/satz3: Anmerkung des RIS zu Abs 4. -/
 inductive Bezugssatz where
   /-- Diskontsatz der Oesterreichischen Nationalbank (bis 2001). -/
   | diskontsatz
@@ -337,19 +395,21 @@ inductive Bezugssatz where
   deriving DecidableEq, Repr
 
 /-- § 14 Abs 1 Satz 2 nach Vertragstag und Zinstag: Aufschlag in Basispunkten und Bezugssatz; für nach 2008 geschlossene Verträge
-    Basiszinssatz plus acht Punkte (`BTVG.Ratenplan.zinssatzBasispunkte`), sonst sechs Punkte, bis 2001 auf den Diskontsatz (Lesart zum
-    Übergang 2002 im Kopf). `none`: BTVG gilt nicht. -/
+    Basiszinssatz plus acht Punkte (`BTVG.Ratenplan.zinssatzBasispunkte`), sonst sechs Punkte, bis 31. Dezember 1998 auf den Diskontsatz,
+    ab 1. Jänner 1999 auf den Basiszinssatz (§ 1 Abs 1 des 1. Euro-JuBeG). `none`: BTVG gilt nicht. -/
 def zinsaufschlag (vertragsschluss zinstag : Datum) : Option (Int × Bezugssatz) :=
   match regime vertragsschluss with
   | .keines => none
   | .fassung2008 => some (BTVG.Ratenplan.zinssatzBasispunkte 0, .basiszinssatz)
-  | _ => some (600, if Datum.lt zinstag ⟨2002, 1, 1⟩ then .diskontsatz else .basiszinssatz)
+  | _ => some (600, if Datum.lt zinstag ⟨1999, 1, 1⟩ then .diskontsatz else .basiszinssatz)
 
-/-- § 14 Abs 1: Vertrag von 1999, Zinstag am 31. Dezember 2001 Diskontsatz plus sechs, am 1. Jänner 2002 Basiszinssatz plus sechs;
-    Vertrag von 2009 plus acht. -/
+/-- § 14 Abs 1: Vertrag von 1997, Zinstag am 31. Dezember 1998 Diskontsatz plus sechs, am 1. Jänner 1999, 31. Dezember 2001 und 1. Jänner
+    2002 Basiszinssatz plus sechs; Vertrag von 2009 plus acht. -/
 theorem zinsen_je_regime :
-    zinsaufschlag ⟨1999, 5, 1⟩ ⟨2001, 12, 31⟩ = some (600, .diskontsatz) ∧
-    zinsaufschlag ⟨1999, 5, 1⟩ ⟨2002, 1, 1⟩ = some (600, .basiszinssatz) ∧
+    zinsaufschlag ⟨1997, 5, 1⟩ ⟨1998, 12, 31⟩ = some (600, .diskontsatz) ∧
+    zinsaufschlag ⟨1997, 5, 1⟩ ⟨1999, 1, 1⟩ = some (600, .basiszinssatz) ∧
+    zinsaufschlag ⟨1997, 5, 1⟩ ⟨2001, 12, 31⟩ = some (600, .basiszinssatz) ∧
+    zinsaufschlag ⟨1997, 5, 1⟩ ⟨2002, 1, 1⟩ = some (600, .basiszinssatz) ∧
     zinsaufschlag ⟨2008, 6, 30⟩ ⟨2009, 1, 1⟩ = some (600, .basiszinssatz) ∧
     zinsaufschlag ⟨2008, 7, 1⟩ ⟨2009, 1, 1⟩ = some (800, .basiszinssatz) ∧
     zinsaufschlag ⟨1996, 1, 1⟩ ⟨2009, 1, 1⟩ = none := by decide

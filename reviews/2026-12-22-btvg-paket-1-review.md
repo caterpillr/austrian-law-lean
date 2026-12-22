@@ -150,3 +150,26 @@ Nicht gemacht.
 * Kein Bau, kein Gate, keine Mutation; alle Rechenergebnisse sind am Code von Hand nachvollzogen.
 * Rechtssatz-Volltexte und Zitat-Hashes (Sache des Gates).
 * Die Treffer der VwGH-Entscheidungstexte außer Ra 2018/04/0175, und diese nur an den Stellen mit BTVG.
+
+## Behebung
+
+Alle 16 Befunde trugen am Normtext. Bericht zum Paket: `reviews/2026-12-22-btvg-paket-1.md`.
+
+| Befund | Behebung |
+|---|---|
+| 1 | behoben: § 1 1. Euro-JuBeG (Fassung 2000) gelesen, Diskontsatz nur bis 31. 12. 1998; Stand mit NOR12040555 als `historisch`; Grenztage 31. 12. 98, 1. 1. 99, 31. 12. 01, 1. 1. 02. |
+| 2 | behoben: `lastenfreiheitGesichert` nimmt eine Liste der Lasten, Satz 2 unabhängig, `ohne_freistellung_nie_ja`. |
+| 3 | behoben: Tag der Rücktrittserklärung und Fristende als Eingabe (`mitwirkung_nachfrist`, `mitwirkung_fristende_frei`). |
+| 4 | behoben: Belehrung vor der Information zählt nicht. |
+| 5 | behoben: Vorlauf als Pflichteingabe; ohne Rücktrittsrecht `keinRecht`. |
+| 6 | behoben: `wegSperrt` in `pruefen` und `faelligNachSicherung`, Sätze in Fragen und Fall. |
+| 7 | behoben: `prueferHaftetUnmittelbar`, Haftungsrahmen offen. |
+| 8 | behoben: `zusatzSicherheitGenuegt` mit Deckungsumfang. |
+| 9 | behoben: Untergrenze im Zeitraum, Garant über `garantZulaessig`. |
+| 10 | behoben: vorzeitige Übernahme als Eingabe von `hoechstAnteilAlt`. |
+| 11 | behoben: `stammfassung_und_novellen` gestrichen; die übrigen Listen als ‚Festhalten der Liste‘ ausgewiesen (ohne sie überleben Mutanten). |
+| 12 | behoben: Zusicherung auf die zwei Hüllen beschränkt, Liste der Funktionen mit nur heutigem Recht im Kopf von `Uebergang`. |
+| 13 | behoben: Einschränkung in `frage_ruecktritt_sechs_wochen`. |
+| 14 | behoben: ‚nach dem 30. Juni 2008 geschlossene Verträge‘ in `site/befunde.md`. |
+| 15 | behoben: Abfragestand in den Köpfen, Ra 2018/04/0175 eingeordnet, falscher Verweis zu RS0132312 berichtigt (eigene Abfrage: VwGH-Texte 9 statt 6). |
+| 16 | behoben: `reviews/2026-12-22-btvg-paket-1.md`; `PLAN.md` macht der Hauptchat. |

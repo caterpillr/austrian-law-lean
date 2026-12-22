@@ -1,12 +1,13 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.WEG.BewerberAnsprueche
 
 /-!
 # Bauträgervertrag: Geltungsbereich, Ratenplan A und B, Haftrücklass, Rückforderung (§§ 1, 4, 7, 9, 10, 14 BTVG)
 
-Fassung: RIS, geltende Fassung am 11. Dezember 2026, CC BY 4.0. Bauträgervertragsgesetz (BTVG,
+Fassung: RIS, geltende Fassung am 11. Dezember 2026 (§ 8 BTVG und § 37 WEG 2002 am 22. Dezember 2026), CC BY 4.0. Bauträgervertragsgesetz (BTVG,
 Gesetzesnummer `10003474`): § 1 (`NOR40097176`) ab 1. 7. 2008, § 2 (`NOR12039316`), § 4 (`NOR40097178`) ab 1. 7. 2008, § 7 (`NOR40097184`) ab 1. 7. 2008, § 9 (`NOR40119940`) ab 1. 8. 2010, § 10
-(`NOR40097190`) ab 1. 7. 2008, § 14 (`NOR40097196`) ab 1. 7. 2008.
+(`NOR40097190`) ab 1. 7. 2008, § 14 (`NOR40097196`) ab 1. 7. 2008; dazu § 8 (`NOR40097186`) und § 37 WEG 2002 (`NOR40080396`).
 
 Zeitlicher Geltungsbereich (§ 18 BTVG): Die Fassung der §§ 1, 4 bis 10, 12 bis 14 nach BGBl. I Nr. 56/2008 gilt nach § 18 Abs 6
 für Bauträgerverträge, die nach dem 30. Juni 2008 abgeschlossen werden (`BTVG.Uebergang.regime`). Die Fassung des § 9 Abs 4 nach
@@ -32,6 +33,11 @@ Zitate:
   Rechtsträgers beizubringen.“
 * **§ 7 Abs 4 BTVG:** „Ansprüche des Bauträgers und eines Dritten gemäß § 2 Abs. 4 werden erst fällig, wenn und soweit die in
   diesem Bundesgesetz vorgesehenen Sicherungen des Erwerbers vorliegen.“
+* **§ 8 Abs 3 BTVG:** „Garanten müssen Kreditinstitute oder Versicherungsunternehmen, die zur Geschäftsausübung im Inland
+  berechtigt sind, oder inländische Gebietskörperschaften sein.“
+* **§ 37 Abs 1 Satz 1 WEG 2002:** „Vor Eintragung der Anmerkung der Einräumung von Wohnungseigentum (§ 40 Abs. 2) werden die mit dem
+  Wohnungseigentumsbewerber vereinbarten Zahlungen nicht fällig; der Wohnungseigentumsorganisator darf sie vor Fälligkeit weder
+  fordern noch annehmen.“
 * **§ 9 Abs 4 BTVG:** „Die Parteien können im Bauträgervertrag die Zahlung nach Ratenplan A oder nach Ratenplan B (§ 10 Abs. 2
   Z 1 und 2) vereinbaren. Bei Zahlung nach Ratenplan A hat der Bauträger eine zusätzliche Garantie oder Versicherung eines der
   in § 8 Abs. 3 genannten Rechtsträgers beizubringen, sofern der Erwerb der Deckung des dringenden Wohnbedürfnisses des
@@ -135,8 +141,14 @@ Gegenstand der Sicherungspflicht.«) stützt die Trennung von Fälligkeit und M�
   ECLI:AT:OGH0002:2024:RS0134751): »Der Wortlaut von § 10 Abs 3 BTVG stellt klar, dass die Rate nach dessen Abs 2 Z 1 bzw 3
   lit a zwingend die erste Rate sein muss.« (so im Rechtssatz; § 10 Abs 3 nennt „Abs. 2 Z 1 lit. a und Z 2 lit. a“).
 
+VwGH und VfGH (22. 12. 2026): keine Rechtssätze zum Suchwort ‚BTVG‘ und zur Norm `BTVG §10`; Entscheidungstexte zum Suchwort
+‚BTVG‘: VfGH 0, VwGH 9 (eine mit BTVG-Normen, Ra 2018/04/0175 zu § 2; die übrigen nicht gelesen).
+
 ## Befunde
 
+* **Ohne Anmerkung der Einräumung von Wohnungseigentum ist nichts fällig** (`ohne_anmerkung_nichts_faellig`): Bei einem
+  Wohnungseigentumsobjekt sperrt § 37 Abs 1 WEG 2002 jede Zahlung bis zur Anmerkung nach § 40 Abs 2 WEG 2002, auch wenn die
+  Sicherung nach dem BTVG (etwa eine Garantie nach § 8) vorliegt.
 * **Beide Ratenpläne lassen genau 2 % für die Zeit nach Ablauf von drei Jahren ab der Übergabe übrig** (ohne Garantie oder
   Versicherung, sonst siehe Lesarten) (`rest_zwei_prozent`): 15 + 35 + 20 + 12 +
   12 + 4 = 98 und 10 + 30 + 20 + 12 + 17 + 9 = 98. Der Rest des § 10 Abs 2 lit g ist damit so hoch wie der Mindest-Haftrücklass
@@ -162,6 +174,9 @@ Gegenstand der Sicherungspflicht.«) stützt die Trennung von Fälligkeit und M�
 
 ## Lesarten
 
+* **§ 37 Abs 1 WEG 2002 neben dem BTVG:** § 1 Abs 2 Satz 1 BTVG lässt „Andere Vorschriften, die für den Erwerber günstiger sind“,
+  unberührt. Das Modell rechnet die Fälligkeitssperre zusätzlich zum Ratenplan: Ist sie nicht aufgehoben, ist jede Zahlung über
+  null `ueberschritten`.
 * **Rest bei Garantie (§ 10 Abs 2 lit g):** Hat der Bauträger die Gewährleistung durch Garantie oder Versicherung gesichert,
   bindet lit g den Rest nicht an die drei Jahre; einen anderen Termin nennt § 10 nicht. Vor der Fertigstellung der Gesamtanlage
   hält das Modell an den Höchstsätzen der lit a bis e fest (§ 10 Abs 1: Raten „jeweils erst nach Abschluß der […] Bauabschnitte“).
@@ -228,6 +243,10 @@ die Höhe der zurückbehaltenen Summe sind nicht modelliert. Der Unterschied am 
 `rechtsprechung_faellig_heisst_nicht_zahlen` (Plan B, 400 000 €, Gesamtanlage fertig, 98 % verlangt: nach § 10
 `Ergebnis.eingehalten`, nach `zahlungVerlangbar` bei tragenden Mängeln `Verlangbar.zurueckbehaltung`).
 
+## Mutationstest
+
+`tools/mutiere.py`, `-j 1`, 22. Dezember 2026, nach der Behebung der Review-Befunde nur die dabei geänderten Definitionen: `wegSperrt`, `pruefen`, `gesichert`, `zusatzSicherheitGenuegt`, `haftruecklassPflichtErfuellt`, `haftruecklassZeitraum`, `garantZulaessig`: 53 gültige Mutanten, 52 getötet. Überlebend nur in der Hilfsdefinition `gesichert` die Anmerkung `some true` → `none` (gleichwertig: beide sperren nicht).
+
 ## Nicht modelliert
 
 * Der „jeweilige“ Basiszinssatz des § 14 Abs 1 kann sich während des Zinsenlaufs ändern; das Modell nimmt einen Wert.
@@ -260,12 +279,42 @@ die Höhe der zurückbehaltenen Summe sind nicht modelliert. Der Unterschied am 
   von „jedenfalls ein Verbraucher“): `offen`.
 * Preisgleitung, Form und Rücktritt des Bauträgers (`BTVG.Vertrag`); der Rücktritt des Erwerbers steht in
   `BTVG/Ruecktritt.lean`.
-* Der Inhalt der Zusatzsicherheit (§ 9 Abs 4 Satz 3: welche Nachteile sie decken muss).
+* Ob eine Zusatzsicherheit alle Nachteile des § 9 Abs 4 Satz 3 deckt (Wertung, Eingabe von `zusatzSicherheitGenuegt`).
+* Ob das Objekt ein Wohnungseigentumsobjekt ist und ob die Anmerkung eingetragen ist (Tatsachen, Eingabe).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 4 Abs 4, 7 Abs 4, 9 Abs 4, 10, 14 BTVG, OGH RS0129938, RS0134756, RS0129152, RS0132450 | `rest_zwei_prozent`, `b_nie_mehr_als_a`, `zusatzsicherheit_deckt_vorsprung`, `konform_b_dann_konform_a`, `vor_baubeginn_feststehender_mangel`, `rechtsprechung_faellig_heisst_nicht_zahlen`
+-- Modultabelle: §§ 1, 4 Abs 4, 7 Abs 4, 9 Abs 4, 10, 14 BTVG, OGH RS0129938, RS0134756, RS0129152, RS0132450 | `rest_zwei_prozent`, `ohne_anmerkung_nichts_faellig`, `b_nie_mehr_als_a`, `zusatzsicherheit_deckt_vorsprung`, `konform_b_dann_konform_a`, `vor_baubeginn_feststehender_mangel`, `rechtsprechung_faellig_heisst_nicht_zahlen`
+
+/-! ## Zulässige Garanten (§ 8 Abs 3; auch für § 4 Abs 4 und § 9 Abs 4) -/
+
+namespace AustrianLawLean.BTVG.Sicherung
+
+/-- § 8 Abs 3: zulässige Garanten. -/
+inductive Garant where
+  /-- Kreditinstitut, zur Geschäftsausübung im Inland berechtigt. -/
+  | kreditinstitutInland
+  /-- Versicherungsunternehmen, zur Geschäftsausübung im Inland berechtigt. -/
+  | versicherungInland
+  /-- Inländische Gebietskörperschaft. -/
+  | inlaendischeGebietskoerperschaft
+  /-- Jeder andere. -/
+  | andere
+  deriving DecidableEq, Repr
+
+/-- § 8 Abs 3: Ist der Garant zulässig?
+    @key p8/abs3 -/
+def garantZulaessig : Garant → Bool
+  | .andere => false
+  | _ => true
+
+/-- § 8 Abs 3: nur die drei genannten Garanten. -/
+theorem garant_ausgaenge :
+    garantZulaessig .kreditinstitutInland = true ∧ garantZulaessig .versicherungInland = true ∧
+    garantZulaessig .inlaendischeGebietskoerperschaft = true ∧ garantZulaessig .andere = false := by decide
+
+end AustrianLawLean.BTVG.Sicherung
 
 namespace AustrianLawLean.BTVG.Ratenplan
 
@@ -448,8 +497,7 @@ inductive Zusatz where
 
 /-- § 9 Abs 4 Satz 2: Zusatzsicherheit „[b]ei Zahlung nach Ratenplan A […], sofern der Erwerb der Deckung des dringenden
     Wohnbedürfnisses des Erwerbers oder eines nahen Angehörigen dienen soll“. Das dringende Wohnbedürfnis ist eine Wertung.
-    @key 10003474/p9/abs4/satz2
-    @nicht-modelliert 10003474/p9/abs4/satz3: Inhalt der Deckung der Zusatzsicherheit, keine Rechenregel. -/
+    @key 10003474/p9/abs4/satz2 -/
 def zusatzsicherheit (p : Plan) (dringendesWohnbeduerfnis : Wertung) : Zusatz :=
   match p, dringendesWohnbeduerfnis with
   | .b, _ => .nichtErforderlich
@@ -497,6 +545,9 @@ structure Stand where
   /-- § 7 Abs 4: Liegen die Sicherungen des Erwerbers vor (bei Plan A samt der Zusatzsicherheit des § 9 Abs 4, wo sie
       erforderlich ist)? Tatsache, ohne Voreinstellung. -/
   sicherungLiegtVor : Bool
+  /-- § 37 Abs 1 WEG 2002: `none`: kein Wohnungseigentumsobjekt; `some e`: Wohnungseigentumsobjekt, `e` = die Anmerkung nach
+      § 40 Abs 2 WEG 2002 ist eingetragen. Tatsache, ohne Voreinstellung. -/
+  wohnungseigentumAnmerkung : Option Bool
   /-- § 10 Abs 2 lit g: Gewährleistung durch Garantie oder Versicherung gesichert? Tatsache, ohne Voreinstellung. -/
   garantie : Bool
   /-- § 10 Abs 3: Bietet die grundbücherliche Sicherstellung wegen des hohen Werts der Liegenschaft ausreichende Sicherheit?
@@ -513,14 +564,20 @@ def hoechstProzentVorBaubeginn (p : Plan) : Wertung → Option Nat
   | .nein => some 0
   | .offen => none
 
-/-- § 7 Abs 4, § 10 Abs 1 bis 3: Prüfung eines Zahlungsstands. Ohne Sicherung ist nichts fällig (§ 7 Abs 4). Nach dem
+/-- § 37 Abs 1 Satz 1 WEG 2002 (`WEG.BewerberAnsprueche.faellig37`): Sperrt die fehlende Anmerkung die Fälligkeit? -/
+def wegSperrt : Option Bool → Bool
+  | none => false
+  | some e => decide (WEG.BewerberAnsprueche.faellig37 e .ja = .nein)
+
+/-- § 7 Abs 4, § 10 Abs 1 bis 3: Prüfung eines Zahlungsstands. Ohne Sicherung ist nichts fällig (§ 7 Abs 4), ebenso bei einem
+    Wohnungseigentumsobjekt ohne Anmerkung (§ 37 Abs 1 WEG 2002). Nach dem
     erreichten Abschnitt gilt der kumulierte Höchstsatz; bei Garantie (Lesart, siehe Kopf) ist der Rest zeitlich nicht
     gebunden, das Modell entscheidet nach der Gesamtanlage nur außerhalb des Spielraums von `rest`.
     @key 10003474/p7/abs4
     @key 10003474/p10/abs1
     @key 10003474/p10/abs3 -/
 def pruefen (s : Stand) : Ergebnis :=
-  if !s.sicherungLiegtVor then
+  if !s.sicherungLiegtVor || wegSperrt s.wohnungseigentumAnmerkung then
     (if s.gezahltCent = 0 then .eingehalten else .ueberschritten)
   else
     match s.erreicht with
@@ -537,15 +594,16 @@ def pruefen (s : Stand) : Ergebnis :=
         (if innerhalb s.preisCent s.gezahltCent (q + rest s.plan) then .offen else .ueberschritten)
       else .ueberschritten
 
-/-- Zahlungsstand mit Sicherung und ohne Garantie, nach Abschnitt `k` (Hilfsdefinition, ausgewiesen). -/
+/-- Zahlungsstand mit Sicherung und ohne Garantie, nach Abschnitt `k`, Wohnungseigentumsobjekt mit eingetragener Anmerkung
+    (Hilfsdefinition, ausgewiesen). -/
 def gesichert (p : Plan) (preisCent gezahltCent : Nat) (k : Abschnitt) : Stand :=
   { plan := p, preisCent := preisCent, gezahltCent := gezahltCent, erreicht := some k, sicherungLiegtVor := true,
-    garantie := false }
+    wohnungseigentumAnmerkung := some true, garantie := false }
 
-/-- Musterfall: Preis 400 000 €, Sicherung liegt vor, keine Garantie, Rohbau und Dach fertig. -/
+/-- Musterfall: Preis 400 000 €, Sicherung liegt vor, Wohnungseigentumsobjekt mit Anmerkung, keine Garantie, Rohbau und Dach fertig. -/
 def muster (p : Plan) (gezahltCent : Nat) : Stand :=
   { plan := p, preisCent := 40000000, gezahltCent, erreicht := some .rohbauDach, sicherungLiegtVor := true,
-    garantie := false }
+    wohnungseigentumAnmerkung := some true, garantie := false }
 
 /-- § 10 Abs 2 Z 2 lit a und b: Nach Rohbau und Dach sind in Plan B 40 % fällig, bei 400 000 € also 160 000 €; ein Cent mehr ist
     verfrüht. In Plan A ist die Grenze 50 %, 200 000 €. -/
@@ -557,6 +615,21 @@ theorem ratenplan_grenze :
 theorem ohne_sicherung_nichts_faellig :
     pruefen { muster .b 1 with sicherungLiegtVor := false } = .ueberschritten ∧
     pruefen { muster .b 0 with sicherungLiegtVor := false } = .eingehalten := by decide
+
+/-- § 37 Abs 1 WEG 2002: Ohne Anmerkung ist bei einem Wohnungseigentumsobjekt jeder Betrag über null nicht fällig, für jeden
+    Stand, auch bei vorliegender Sicherung. -/
+theorem ohne_anmerkung_nichts_faellig (s : Stand) (h : s.wohnungseigentumAnmerkung = some false) (hz : 0 < s.gezahltCent) :
+    pruefen s = .ueberschritten := by
+  have : s.gezahltCent ≠ 0 := by omega
+  simp [pruefen, wegSperrt, WEG.BewerberAnsprueche.faellig37, h, this]
+
+/-- Beispiel zu `ohne_anmerkung_nichts_faellig`: ein Cent nach Rohbau und Dach ohne Anmerkung; nichts zu zahlen ist eingehalten,
+    ein Nicht-Wohnungseigentumsobjekt braucht die Anmerkung nicht. -/
+theorem anmerkung_grenzfaelle :
+    pruefen { muster .b 1 with wohnungseigentumAnmerkung := some false } = .ueberschritten ∧
+    pruefen { muster .b 0 with wohnungseigentumAnmerkung := some false } = .eingehalten ∧
+    pruefen { muster .b 16000000 with wohnungseigentumAnmerkung := none } = .eingehalten ∧
+    pruefen { muster .b 16000000 with wohnungseigentumAnmerkung := some true } = .eingehalten := by decide
 
 /-- § 10 Abs 3: Vor Baubeginn ist ohne Wertung nichts entschieden, mit `ja` sind in Plan A 15 % zulässig, mit ‚nein‘ nichts. -/
 theorem vor_baubeginn :
@@ -601,7 +674,8 @@ theorem konform_b_dann_konform_a (preis gezahlt : Nat) (k : Abschnitt)
     (h : pruefen (gesichert .b preis gezahlt k) = .eingehalten) :
     pruefen (gesichert .a preis gezahlt k) = .eingehalten := by
   have hk := b_nie_mehr_als_a k
-  simp only [gesichert, pruefen, innerhalb, Bool.not_true, Bool.false_eq_true, ↓reduceIte, Bool.false_and] at h ⊢
+  simp only [gesichert, pruefen, wegSperrt, WEG.BewerberAnsprueche.faellig37, innerhalb, ↓reduceIte, reduceCtorEq,
+    decide_false, Bool.not_true, Bool.or_false, Bool.false_eq_true, Bool.false_and] at h ⊢
   split at h
   · rename_i hb
     have hb' := of_decide_eq_true hb
@@ -621,27 +695,48 @@ def zusatzHoeheReicht (preisCent summeCent : Nat) : Bool := decide (zusatzMindes
 theorem zusatzhoehe_grenze :
     zusatzHoeheReicht 30000000 3000000 = true ∧ zusatzHoeheReicht 30000000 2999999 = false := by decide
 
-/-- § 4 Abs 4: Bei einem Vertrag über Eigentum, Wohnungseigentum oder Baurecht (dinglich) genügt ein Haftrücklass von zumindest 2 %
-    oder eine Garantie oder Versicherung; für andere Verträge sagt der Absatz nichts (`none`). -/
-def haftruecklassPflichtErfuellt (dinglich : Bool) (preisCent ruecklassCent : Nat) (garantie : Bool) : Option Bool :=
-  if dinglich then some (garantie || haftruecklassReicht preisCent ruecklassCent) else none
+/-- § 9 Abs 4 Satz 2 bis 4: Genügt die Zusatzsicherheit? Der Garant muss einer der in § 8 Abs 3 genannten Rechtsträger sein, die
+    Höhe mindestens 10 % des Preises, und sie muss „alle vermögenswerten Nachteile sichern“, die aus Verzögerung oder Einstellung
+    wegen Insolvenz erwachsen (`alleNachteileGedeckt`, Wertung).
+    @key 10003474/p9/abs4/satz3 -/
+def zusatzSicherheitGenuegt (preisCent summeCent : Nat) (garant : BTVG.Sicherung.Garant) (alleNachteileGedeckt : Wertung) : Wertung :=
+  if BTVG.Sicherung.garantZulaessig garant && zusatzHoeheReicht preisCent summeCent then alleNachteileGedeckt else .nein
 
-/-- § 4 Abs 4: Garantie ersetzt den Rücklass; bei Miete ist nichts geregelt. -/
+/-- § 9 Abs 4: Deckt die Sicherheit nur die Rückzahlung (`nein`), genügt sie trotz ausreichender Höhe nicht; zu niedrig oder von einem
+    anderen Garanten nie, auch bei offener Deckung. -/
+theorem zusatzsicherheit_umfang :
+    zusatzSicherheitGenuegt 30000000 3000000 .kreditinstitutInland .ja = .ja ∧
+    zusatzSicherheitGenuegt 30000000 3000000 .kreditinstitutInland .nein = .nein ∧
+    zusatzSicherheitGenuegt 30000000 3000000 .versicherungInland .offen = .offen ∧
+    zusatzSicherheitGenuegt 30000000 2999999 .kreditinstitutInland .ja = .nein ∧
+    zusatzSicherheitGenuegt 30000000 3000000 .andere .offen = .nein := by decide
+
+/-- § 4 Abs 4: Bei einem Vertrag über Eigentum, Wohnungseigentum oder Baurecht (dinglich) genügt ein Haftrücklass von zumindest 2 %
+    oder eine Garantie oder Versicherung eines der in § 8 Abs 3 genannten Rechtsträger; für andere Verträge sagt der Absatz nichts
+    (`none`). `garant`: Aussteller der Garantie oder Versicherung, `none`: keine. -/
+def haftruecklassPflichtErfuellt (dinglich : Bool) (preisCent ruecklassCent : Nat) (garant : Option BTVG.Sicherung.Garant) :
+    Option Bool :=
+  if dinglich then some (garant.any BTVG.Sicherung.garantZulaessig || haftruecklassReicht preisCent ruecklassCent) else none
+
+/-- § 4 Abs 4: Die Garantie eines zulässigen Rechtsträgers ersetzt den Rücklass, die eines anderen nicht; bei Miete ist nichts
+    geregelt. -/
 theorem haftruecklass_oder_garantie :
-    haftruecklassPflichtErfuellt true 30000000 0 true = some true ∧
-    haftruecklassPflichtErfuellt true 30000000 599999 false = some false ∧
-    haftruecklassPflichtErfuellt false 30000000 0 false = none := by decide
+    haftruecklassPflichtErfuellt true 30000000 0 (some .kreditinstitutInland) = some true ∧
+    haftruecklassPflichtErfuellt true 30000000 0 (some .andere) = some false ∧
+    haftruecklassPflichtErfuellt true 30000000 599999 none = some false ∧
+    haftruecklassPflichtErfuellt false 30000000 0 none = none := by decide
 
 /-- § 4 Abs 4: Ein Rücklass von 2 % des Preises genügt ohne Garantie. -/
-theorem haftruecklass_zwei_prozent_genuegt : haftruecklassPflichtErfuellt true 30000000 600000 false = some true := by decide
+theorem haftruecklass_zwei_prozent_genuegt : haftruecklassPflichtErfuellt true 30000000 600000 none = some true := by decide
 
-/-- § 4 Abs 4: Der Haftrücklass ist „für die Dauer von drei Jahren ab der Übergabe“ einzuräumen; rechnerisch bis einschließlich des
-    Jahrestags (§ 902 Abs 2 ABGB). -/
+/-- § 4 Abs 4: Der Haftrücklass ist „für die Dauer von drei Jahren ab der Übergabe“ einzuräumen; vom Tag der Übergabe rechnerisch bis
+    einschließlich des Jahrestags (§ 902 Abs 2 ABGB). -/
 def haftruecklassZeitraum (uebergabe tag : AustrianLawLean.Grundlagen.Datum) : Bool :=
-  AustrianLawLean.Grundlagen.Datum.le tag (AustrianLawLean.Grundlagen.Datum.plusJahre uebergabe 3)
+  AustrianLawLean.Grundlagen.Datum.le uebergabe tag && AustrianLawLean.Grundlagen.Datum.le tag (AustrianLawLean.Grundlagen.Datum.plusJahre uebergabe 3)
 
-/-- § 4 Abs 4: am dritten Jahrestag noch, am Tag danach nicht mehr. -/
+/-- § 4 Abs 4: ab dem Tag der Übergabe (nicht davor), am dritten Jahrestag noch, am Tag danach nicht mehr. -/
 theorem haftruecklass_drei_jahre :
+    haftruecklassZeitraum ⟨2027, 5, 10⟩ ⟨2027, 5, 9⟩ = false ∧ haftruecklassZeitraum ⟨2027, 5, 10⟩ ⟨2027, 5, 10⟩ = true ∧
     haftruecklassZeitraum ⟨2027, 5, 10⟩ ⟨2030, 5, 10⟩ = true ∧ haftruecklassZeitraum ⟨2027, 5, 10⟩ ⟨2030, 5, 11⟩ = false := by
   decide
 

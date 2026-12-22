@@ -31,7 +31,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: OGH (`Justiz`) zu `BTVG §14` (4 Treffer), `§15` (3), `§16` (3) und `§17` (0 Treffer; das heißt nur, dass unter dieser Norm
-nichts verzeichnet ist), 22. 12. 2026. Nicht abgefragt: VwGH und VfGH (auch zu § 17).
+nichts verzeichnet ist), 22. 12. 2026. VwGH und VfGH (22. 12. 2026): keine Rechtssätze zum Suchwort ‚BTVG‘ und zur
+Norm `BTVG §17`; Entscheidungstexte: VfGH 0, VwGH 9 (eine mit BTVG-Normen, Ra 2018/04/0175 zu § 2; die übrigen nicht gelesen).
 
 * **OGH RS0132451** (8 Ob 121/18d, ECLI:AT:OGH0002:2018:RS0132451): »Der Rückforderungsanspruch verjährt gemäß § 14 Abs 2 BTVG in drei
   Jahren. Maßgeblich für den Beginn der Verjährung ist nicht die Kenntnis des Erwerbers vom Rückforderungsanspruch, sondern die objektive

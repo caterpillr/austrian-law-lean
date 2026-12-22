@@ -22,6 +22,10 @@ Zum Kopfdokument wurde keine Rechtsprechung abgefragt (es enthält keine Rechtsf
 
 * **Die jüngste genannte Novelle ist seit 1. September 2013 in Kraft** (`novellen_inkraft`, vgl. `BTVG.Uebergang.Novelle`).
 
+## Mutationstest
+
+`tools/mutiere.py`, `-j 1`, 22. Dezember 2026, nach der Behebung der Review-Befunde nur die dabei geänderten Definitionen: `stammfassungJahr`, `novellen`: 4 gültige Mutanten, alle getötet.
+
 ## Nicht modelliert
 
 * § 0: Titel und Fundstellen ohne Rechtsfolge; die Fundstellen im Nationalrat und Bundesrat sind nicht als Daten geführt.
@@ -33,22 +37,22 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.BTVG.Gesetzeskopf
 
-/-- Kundmachung der Stammfassung (§ 0, „StF: BGBl. I Nr. 7/1997“): Nummer 7 des Jahres 1997. -/
-def stammfassungBgbl : Nat × Nat := (7, 1997)
+/-- Jahr der Kundmachung der Stammfassung (§ 0, „StF: BGBl. I Nr. 7/1997“). -/
+def stammfassungJahr : Nat := 1997
 
 /-- Die im Kopf genannten Novellen mit eigenem Inkrafttreten in § 18, in der Reihenfolge ihrer Kundmachung. -/
 def novellen : List BTVG.Uebergang.Novelle := [.bgbl98_2001, .bgbl56_2008, .bgbl58_2010, .bgbl159_2013]
 
 /-- § 0 mit § 18: Alle genannten Novellen sind spätestens am 1. September 2013 in Kraft, die letzte (159/2013) aber nicht schon am Tag
-    davor, und keine vor dem Jahr der Stammfassung. -/
+    davor, und keine vor dem Jahr der Stammfassung; die Stammfassung gilt seit dem 1. Jänner dieses Jahres und nicht schon am Vortag. -/
 theorem novellen_inkraft :
     novellen.all (fun n => BTVG.Uebergang.inKraft n ⟨2013, 9, 1⟩) = true ∧
     novellen.all (fun n => BTVG.Uebergang.inKraft n ⟨2013, 8, 31⟩) = false ∧
-    novellen.all (fun n => !BTVG.Uebergang.inKraft n ⟨stammfassungBgbl.2, 12, 31⟩) = true := by decide
+    novellen.all (fun n => !BTVG.Uebergang.inKraft n ⟨stammfassungJahr, 12, 31⟩) = true ∧
+    BTVG.Uebergang.inKraft .stammfassung ⟨stammfassungJahr, 1, 1⟩ = true ∧
+    BTVG.Uebergang.inKraft .stammfassung ⟨stammfassungJahr - 1, 12, 31⟩ = false := by decide
 
-/-- § 0: Stammfassung BGBl. I Nr. 7/1997; die Novellen mit eigenem Inkrafttreten in § 18. -/
-theorem stammfassung_und_novellen :
-    stammfassungBgbl = (7, 1997) ∧
-    novellen = [.bgbl98_2001, .bgbl56_2008, .bgbl58_2010, .bgbl159_2013] := by decide
+/-- § 0: Festhalten der Liste (kein Rechtssatz): die Novellen mit eigenem Inkrafttreten in § 18. -/
+theorem novellen_liste : novellen = [.bgbl98_2001, .bgbl56_2008, .bgbl58_2010, .bgbl159_2013] := by decide
 
 end AustrianLawLean.BTVG.Gesetzeskopf

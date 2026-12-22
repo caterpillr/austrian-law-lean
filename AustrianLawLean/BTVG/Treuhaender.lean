@@ -38,7 +38,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt: OGH (`Justiz`) zu `BTVG §12` (3 Treffer) und `§13` (1 Treffer), 22. 12. 2026. Nicht abgefragt: VwGH und VfGH.
+Abgefragt: OGH (`Justiz`) zu `BTVG §12` (3 Treffer) und `§13` (1 Treffer), 22. 12. 2026. VwGH und VfGH (22. 12. 2026): keine Rechtssätze zum
+Suchwort ‚BTVG‘; Entscheidungstexte: VfGH 0, VwGH 9 (eine mit BTVG-Normen, Ra 2018/04/0175 zu § 2; die übrigen nicht gelesen).
 
 * **OGH RS0134306** (8 Ob 174/22d, ECLI:AT:OGH0002:2023:RS0134306): »liegt nur vor, wenn der Treuhänder etwa wegen einer Erkrankung, eines
   Unglücksfalls oder des Entzugs seiner Berufsberechtigung an der Ausübung seiner Tätigkeit für längere Zeit gehindert ist.« Zu § 12 Abs 6;
@@ -64,6 +65,10 @@ Abgefragt: OGH (`Justiz`) zu `BTVG §12` (3 Treffer) und `§13` (1 Treffer), 22.
   `Grundlagen.Fristende`).
 * **§ 13 Abs 4:** „Ziviltechniker und Sachverständige“ haben eine Haftpflichtversicherung; die Gebietskörperschaft nach Abs 2 ist nicht
   genannt, also nicht geregelt.
+
+## Mutationstest
+
+`tools/mutiere.py`, `-j 1`, 22. Dezember 2026, nach der Behebung der Review-Befunde nur die dabei geänderten Definitionen: `pruefgegenstaende`: 11 gültige Mutanten, alle getötet.
 
 ## Nicht modelliert
 
@@ -187,7 +192,7 @@ inductive Pflicht where
     @key p12/abs3/z2 -/
 def pflichten : List Pflicht := [.belehrung, .ueberwachung, .rechnungslegung, .konten]
 
-/-- § 12 Abs 3: keine Pflicht doppelt, jede Pflicht genannt. -/
+/-- § 12 Abs 3: Festhalten der Liste (kein Rechtssatz): keine Pflicht doppelt, jede Pflicht genannt. -/
 theorem pflichten_vollstaendig : pflichten.length = 4 ∧ pflichten.Nodup ∧ ∀ p : Pflicht, p ∈ pflichten := by
   refine ⟨rfl, by decide, fun p => by cases p <;> decide⟩
 
@@ -249,7 +254,7 @@ theorem pruefung_je_art :
     (.wertmaessige ∈ pruefgegenstaende .pfandrechtlich) ∧ (.wertmaessige ∉ pruefgegenstaende .grundbuecherlich) ∧
     (.baufortschritt ∈ pruefgegenstaende .grundbuecherlich) ∧ pruefgegenstaende .schuldrechtlich = [] := by decide
 
-/-- § 12 Abs 4 und 5: die vollständigen Prüfgegenstände beim Grundbuch und beim Pfandrecht. -/
+/-- § 12 Abs 4 und 5: Festhalten der Liste (kein Rechtssatz): die Prüfgegenstände beim Grundbuch und beim Pfandrecht. -/
 theorem pruefgegenstaende_vollstaendig :
     pruefgegenstaende .grundbuecherlich = [.vertragliche, .grundbuchsrechtliche, .freistellungen, .baufortschritt] ∧
     pruefgegenstaende .pfandrechtlich = [.vertragliche, .grundbuchsrechtliche, .wertmaessige] := by decide

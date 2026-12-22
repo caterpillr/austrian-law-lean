@@ -1,0 +1,25 @@
+{
+  "gesetzesnummer": "10003642",
+  "indizes": [
+    "21/01 Handelsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Euro-JuBeG",
+      "gesetzesnummer": "10003642",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40148626",
+      "hash": "sha256:c545db55ef522e5ff2b6157da0f919fcbd36e6701364fa44939ebee91f27191f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/BTVG/Uebergang.lean"
+      ],
+      "historisch": [
+        "NOR12040555"
+      ],
+      "notiz": "Zitiert ist die Vorfassung NOR12040555 (Fassung zum 1. 1. 2000, ‚mit 1. Jänner 1999 an seine Stelle der Basiszinssatz‘), nur mit --datum abrufbar"
+    }
+  ]
+}
