@@ -302,7 +302,7 @@ def entgeltEinwendungZulaessig (k : Fristkalender) (bekanntgabe : Datum) (befris
     Kalenderjahre ab Legung, `verfristet` mit derselben Prüffähigkeit) zurückgefordert werden. Ohne unwirksame Vereinbarung sagt Abs 5
     nichts (offen). Er gilt auch für Vereinbarungen vor dem 1. Juli 2000 (§ 39 Abs 26).
 
-    @key p18/abs5 -/
+    @key p18/abs5 p39/abs26 -/
 def rueckforderung (k : Fristkalender) (vereinbarungUnwirksam : Wertung) (legung tag : Datum) (pruefFaehig : Wertung)
     (l : Option Jahreslesart) : Wertung :=
   match vereinbarungUnwirksam with

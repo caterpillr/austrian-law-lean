@@ -202,7 +202,9 @@ def beginn (l : Fristbeginn) (e : Ereignisse) : Datum :=
   | .abAuflageUndEinsicht => if Datum.le e.auflage e.einsicht then e.einsicht else e.auflage
   | .abKopie => e.kopieGeliefert.getD e.auflage
 
-/-- § 19 Abs 1 Satz 6 mit § 39 Abs 31 lit b: die Zahl der Monate: sechs, bei der Schlussabrechnung nach Abs 31 lit a zwölf. -/
+/-- § 19 Abs 1 Satz 6 mit § 39 Abs 31 lit b: die Zahl der Monate: sechs, bei der Schlussabrechnung nach Abs 31 lit a zwölf.
+
+    @key p39/abs31/litb -/
 def einwendungsMonate (e : Ereignisse) : Nat := if e.schlussabrechnungNach39Abs31 then 12 else 6
 
 /-- § 19 Abs 1 Satz 6: Ende der Einwendungsfrist (`einwendungsMonate`; Handlung: Einwendung). -/

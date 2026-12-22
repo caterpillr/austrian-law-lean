@@ -97,7 +97,7 @@ def erfasst (l : Lage) : Bool :=
     1. August 2019 (bei nur finanzierten Wohnungen ab 1. Juli 2022); sofort übertragen: erster Kaufvertrag ab 1. Juli 2022. false heißt:
     dieses Modul gibt nichts an.
 
-    @key p15h/t1/satz1 -/
+    @key p15h/t1/satz1 p39/abs36/satz5 -/
 def zeitlichFestgestellt (l : Lage) : Bool :=
   match l.weg with
   | .sofort15oder15a => Datum.le inkrafttreten88von2022 l.ersterKaufvertrag

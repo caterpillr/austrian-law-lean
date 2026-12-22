@@ -86,6 +86,8 @@ Nicht übernommen:
 
 `tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 79 Mutanten, 69 gültig, 69 getötet, 0 überlebt, 10 ungültig.
 
+Nach der Behebung der Review-Befunde (22. Dezember 2026, `tools/mutiere.py -j 1`, nur die geänderten Definitionen): 1 gültig, 1 getötet.
+
 ## Nicht modelliert
 
 * @nicht-modelliert p15/abs2: Vorgabe an den Verordnungsgeber (§ 13 Abs 3), auf die Rücklagenbildung Bedacht zu nehmen; keine Voraussetzung und keine Zahl.
@@ -240,10 +242,10 @@ def offenkundigUnangemessen (fixpreisCent : Nat) (ortsueblichCent : Option Nat) 
 /-- § 15f Abs 1 Satz 1 mit § 39 Abs 37 Satz 2 und 3: der Anspruch nach § 15c mit dem Personenkreis des § 8 Abs 4 und 5 am Stichtag.
     Rechnet in `Eigentum.anspruch` (`Eigentum.imPersonenkreis`).
 
-    @key p15f/abs1/satz1 -/
+    @key p15f/abs1/satz1 p39/abs37/satz2 -/
 def anspruchMitPersonenkreis (vertragsabschluss : Datum) (u : Uebertragung) (o : Objekt) (angebot : Bool) (p : Person)
-    (stichtag : Datum) : Anspruch :=
-  anspruch vertragsabschluss u o angebot (Wertung.ofBool (imPersonenkreis p stichtag))
+    (stichtag : Datum) (gefoerdertAm : Option Datum) (grundkosten : Option (Nat × Nat)) : Anspruch :=
+  anspruch vertragsabschluss u o angebot (Wertung.ofBool (imPersonenkreis p stichtag)) gefoerdertAm grundkosten
 
 /-- § 15f Abs 1 Satz 2: fehlende Hinweise im Vertrag. -/
 inductive Hinweis where
@@ -328,12 +330,12 @@ theorem massstab18_beispiele :
 
 /-- Der Anspruch mit den Merkmalen der Person: im Kreis lit a, ohne Zeugnis oder Aufenthalt nicht. -/
 theorem kreis_beispiele :
-    anspruchMitPersonenkreis ⟨2019, 8, 1⟩ Eigentum.beispielUebertragung Eigentum.beispielObjekt false beispielPerson ⟨2026, 1, 1⟩
+    anspruchMitPersonenkreis ⟨2019, 8, 1⟩ Eigentum.beispielUebertragung Eigentum.beispielObjekt false beispielPerson ⟨2026, 1, 1⟩ (some ⟨2008, 1, 1⟩) (some (1000, 0))
       = ⟨.ja, .nein⟩ ∧
     anspruchMitPersonenkreis ⟨2019, 8, 1⟩ Eigentum.beispielUebertragung Eigentum.beispielObjekt false
-      { beispielPerson with pruefungszeugnis := false } ⟨2026, 1, 1⟩ = ⟨.nein, .nein⟩ ∧
+      { beispielPerson with pruefungszeugnis := false } ⟨2026, 1, 1⟩ (some ⟨2008, 1, 1⟩) (some (1000, 0)) = ⟨.nein, .nein⟩ ∧
     anspruchMitPersonenkreis ⟨2019, 7, 31⟩ Eigentum.beispielUebertragung Eigentum.beispielObjekt false
-      { beispielPerson with pruefungszeugnis := false } ⟨2026, 1, 1⟩ = ⟨.ja, .nein⟩ := by
+      { beispielPerson with pruefungszeugnis := false } ⟨2026, 1, 1⟩ (some ⟨2008, 1, 1⟩) (some (1000, 0)) = ⟨.ja, .nein⟩ := by
   decide +kernel
 
 /-- Hinweise und Angebot. -/
