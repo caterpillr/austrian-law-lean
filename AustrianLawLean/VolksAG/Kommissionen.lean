@@ -103,7 +103,7 @@ und sind hier nicht übernommen; ob der Rechtssatz, die Abberufung setze das Vor
   Mehrheit (`stichentscheid_regel`, `stichentscheid_wirkt_nur_bei_gleichstand`).
 * Der Menschenrechtsbeirat hat 14 bindende Vorschläge der Ministerien und Organisationen für seine 14 weiteren Mitglieder; erklärt ein
   Land die Volksanwaltschaft für zuständig, kommen zwei Mitglieder, ein Vorschlag einer Organisation und einer der Länder, dazu
-  (`vorschlaege_gleich_weitere_mitglieder``, ausgewiesen). Mit dem Vorsitz, dem Stellvertreter und den Ersatzmitgliedern sind es 30 bzw. 34 Personen
+  (`vorschlaege_gleich_weitere_mitglieder`, ausgewiesen). Mit dem Vorsitz, dem Stellvertreter und den Ersatzmitgliedern sind es 30 bzw. 34 Personen
   (`beirat_personen_beispiele`).
 * Beschlussfähig ist der Menschenrechtsbeirat nur mit dem Vorsitz oder dem Stellvertreter und sieben weiteren Mitgliedern oder
   Ersatzmitgliedern, also mit mindestens acht Anwesenden (`beirat_mindestens_acht`; `beirat_beschlussfaehig_grenze`).

@@ -76,12 +76,12 @@ Abgefragt (RIS, 13. 12. 2026): `NSchG ArtVII`, `NSchG ArtX`, `NSchG ArtXI` bei J
   (`nachtMinuten_beginn_periodisch`).
 * **Auf die Minute genau (`nachtarbeit_grenzen`):** Ohne erhebliche Arbeitsbereitschaft ist eine Schicht von 0:00 bis 6:00 Uhr (360 Nachtminuten) Nachtarbeit, eine
   von 0:01 bis 6:01 Uhr (359 Nachtminuten) nicht; 20:00 bis 4:00 Uhr (360) ja, 20:00 bis 3:59 Uhr (359) nein.
-* **Feuerwehr: feststehende Mängel schlagen die offene Haupttätigkeit (`feuerwehr_feststehend_nein``, ausgewiesen):** Für jede Minutenzahl
+* **Feuerwehr: feststehende Mängel schlagen die offene Haupttätigkeit (`feuerwehr_feststehend_nein`, ausgewiesen):** Für jede Minutenzahl
   unter 360 oder ohne Schichtdienst ist das Ergebnis `nein`, auch wenn die Haupttätigkeit offen ist. Minuten der
   Arbeitsbereitschaft zählen wie Einsatzminuten (ausgewiesen: `feuerwehr_bereitschaft_zaehlt_wie_einsatz`).
 * **Entscheiden verfeinert (`nachtschwerarbeit_monoton`, `irgendeine_monoton`):** Wird die Nachtarbeit oder eine der elf
   Belastungen entschieden, kippt ein schon feststehendes Ergebnis nicht.
-* **Kühlraum: zwei Lesarten (`kuehlraum_eng_impliziert_weit`, `kuehlraumZ3_ja_gdw`, `kuehlraumZ3_nein_gdw``, ausgewiesen):** Der Wortlaut von Z 3
+* **Kühlraum: zwei Lesarten (`kuehlraum_eng_impliziert_weit`, `kuehlraumZ3_ja_gdw`, `kuehlraumZ3_nein_gdw`, ausgewiesen):** Der Wortlaut von Z 3
   lässt offen, ob der ‚ständige Wechsel‘ nur Kühlräume unter –21 Grad meint (enge Lesart: Temperatur und (überwiegender
   Aufenthalt oder ständiger Wechsel)) oder irgendwelche begehbaren Kühlräume (weite Lesart: (überwiegender Aufenthalt und
   Temperatur) oder ständiger Wechsel). `kuehlraumZ3` sagt `ja`, wenn schon die enge Lesart gilt, `nein`, wenn auch die weite

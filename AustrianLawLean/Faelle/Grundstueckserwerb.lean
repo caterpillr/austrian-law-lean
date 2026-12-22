@@ -3,7 +3,7 @@ import AustrianLawLean.TGVG.Pflichten
 import AustrianLawLean.TGVG.Fristen
 
 /-!
-# Fall 3.11: Das Baugrundstück in der Vorbehaltsgemeinde
+# Fall: Das Baugrundstück in der Vorbehaltsgemeinde
 
 ## Sachverhalt
 
@@ -43,7 +43,7 @@ RIS, geltende Fassung am 13. Dezember 2026, CC BY 4.0. Tiroler Grundverkehrsgese
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Fall 3.11: Das Baugrundstück in der Vorbehaltsgemeinde | `b_pflichten`, `anzeige_frist`
+-- Modultabelle: Fall: Das Baugrundstück in der Vorbehaltsgemeinde | `b_pflichten`, `anzeige_frist`
 
 namespace AustrianLawLean.Faelle.Grundstueckserwerb
 

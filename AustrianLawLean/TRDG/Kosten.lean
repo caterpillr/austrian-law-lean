@@ -29,7 +29,7 @@ ausgewertet.
 
 ## Befunde
 
-* **Ohne Nächtigungen hängt der Beitrag nicht von der Länge des Jahres ab** (`beitrag_ohne_naechtigung``, ausgewiesen): Jeder Hauptwohnsitz
+* **Ohne Nächtigungen hängt der Beitrag nicht von der Länge des Jahres ab** (`beitrag_ohne_naechtigung`, ausgewiesen): Jeder Hauptwohnsitz
   kostet 4 Euro im Jahr (Ausgangsbetrag von 2009; § 11 Abs 4 sichert ihn mit dem Verbraucherpreisindex wert, das ist nicht gerechnet), gleichgültig ob das Jahr 365 oder 366 Tage hat. Erst die Nächtigungen werden auf die Tageszahl
   umgelegt.
 * **Der Beitrag sinkt nie, wenn Einwohner oder Nächtigungen hinzukommen** (`beitrag_monoton_hauptwohnsitze`,

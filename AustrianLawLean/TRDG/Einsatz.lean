@@ -30,14 +30,14 @@ ausgewertet.
 
 ## Befunde
 
-* **Die Notfallrettung hat Vorrang vor dem Krankentransport** (`notfall_vorrang``, ausgewiesen): Ist jemand Notfallpatient, ist die
+* **Die Notfallrettung hat Vorrang vor dem Krankentransport** (`notfall_vorrang`, ausgewiesen): Ist jemand Notfallpatient, ist die
   Leistung Notfallrettung, gleichgültig, ob ein Arzt den Transport für notwendig hält oder ob er intensivpflichtig ist.
-* **Notfallrettung und qualifizierter Krankentransport schließen einander aus** (`krankentransport_nie_notfall``, ausgewiesen): Ein
+* **Notfallrettung und qualifizierter Krankentransport schließen einander aus** (`krankentransport_nie_notfall`, ausgewiesen): Ein
   Transport nach § 2 Abs 2 setzt voraus, dass die Person kein Notfallpatient ist; das folgt aus dem Wortlaut („die keine
   Notfallpatienten sind“).
-* **Die Intensiv-Ausnahme betrifft nur den Krankentransport** (`intensiv_ausnahme``, ausgewiesen): Ein fachärztlich begleiteter
+* **Die Intensiv-Ausnahme betrifft nur den Krankentransport** (`intensiv_ausnahme`, ausgewiesen): Ein fachärztlich begleiteter
   Intensivpatient ohne Notfall fällt unter keinen Leistungsbegriff dieses Gesetzes; ein Notfallpatient bleibt
-  Notfallrettung (`notfall_vorrang``, ausgewiesen).
+  Notfallrettung (`notfall_vorrang`, ausgewiesen).
 * **Der Krankentransport verlangt die Begleitung mit Rettungsmitteln** (`krankentransport_braucht_begleitung`): Ein ärztlich
   notwendiger Transport mit Taxi oder Fahrtendienst fällt nicht unter § 2 Abs 2 (das Modell prüft nur das Feld).
 

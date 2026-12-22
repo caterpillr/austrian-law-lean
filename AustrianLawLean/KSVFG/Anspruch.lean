@@ -79,7 +79,7 @@ Keine aus Rechtsprechung oder Materialien belegt. Zu einem mutmaßlichen Fehler 
   Kalendermonat kein höheres Entgelt als 425,70 € (Anm. 1) gebührt.“ Das Modell liest den Verweis als den Monatsbetrag
   der Geringfügigkeitsgrenze (Lesart, in der Sache die frühere Ziffer 2, 2026: 551,10 Euro,
   `ASVG.Pflichtversicherung.grenze2026`); den Wortlaut ändert es nicht.
-* **Beide Grenzen hängen an einem Betrag (`untergrenze_obergrenze``, ausgewiesen):** Das Zwölffache der Geringfügigkeitsgrenze ist die
+* **Beide Grenzen hängen an einem Betrag (`untergrenze_obergrenze`, ausgewiesen):** Das Zwölffache der Geringfügigkeitsgrenze ist die
   Untergrenze (2026: 6 613,20 Euro), das 65-fache die Obergrenze der gesamten Einkünfte (2026: 35 821,50 Euro, je Kind
   plus das Sechsfache, 3 306,60 Euro).
 * **Eine Nebentätigkeit allein erreicht die Untergrenze eines vollen Kalenderjahres nie (`nebentaetigkeit_allein_volljahr`):** Sie zählt nur bis zur Hälfte

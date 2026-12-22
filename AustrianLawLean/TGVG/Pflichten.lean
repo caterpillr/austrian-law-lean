@@ -108,13 +108,13 @@ Verfahren und zu Art 6 EMRK), `"GVG Tir 1996 §11" --gericht Vwgh --text` (30 Tr
 
 ## Befunde
 
-* **Zwei Pflichten, die einander nicht ausschließen (`pflichten_unabhaengig``, ausgewiesen):** Ein Drittstaatsangehöriger, der Eigentum an einem unbebauten
+* **Zwei Pflichten, die einander nicht ausschließen (`pflichten_unabhaengig`, ausgewiesen):** Ein Drittstaatsangehöriger, der Eigentum an einem unbebauten
   Baugrundstück erwirbt, ohne Gleichstellung und ohne Ausnahme, braucht Erklärung (§ 9) und Genehmigung (§ 12); ein Österreicher nur
   die Erklärung nach § 9; derselbe Drittstaatsangehörige beim Erwerb einer bestehenden Wohnung die Genehmigung, aber keine Erklärung nach
   § 9. In Vorbehaltsgemeinden kommt die Erklärung nach § 14a dazu.
 * **Wer eine bestehende Wohnung kauft, muss keine Bebauung versprechen**, in einer Vorbehaltsgemeinde braucht er aber die Erklärung gegen den Freizeitwohnsitz (§ 14a Abs 1 Satz 2;
   `bebaut_in_vorbehaltsgemeinde_erklaerung`).
-* **Verschwägerte in der Seitenlinie (`schwager_unterschied_5c_10b``, ausgewiesen):** § 10 lit b nennt Verschwägerte „in gerader Linie und bis zum dritten Grad
+* **Verschwägerte in der Seitenlinie (`schwager_unterschied_5c_10b`, ausgewiesen):** § 10 lit b nennt Verschwägerte „in gerader Linie und bis zum dritten Grad
   der Seitenlinie“, § 5 lit c nur „in gerader Linie“: Zwischen Schwägern (Verschwägerte im zweiten Grad der Seitenlinie) entfällt die
   Erklärung nach § 10, wenn das Grundstück erklärungsfrei erworben wurde oder der Erwerb in der Frist liegt; die Ausnahme des § 5 lit c greift für sie nicht.
 * **Zahlengrenzen (`bestand_grenzen`, `kleinflaeche_grenze`):** Bestandrecht am landwirtschaftlichen Wohngebäude über fünf Jahre (60 Monate und ein Tag ja, 60 Monate nein);

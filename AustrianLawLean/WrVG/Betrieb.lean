@@ -56,7 +56,7 @@ den Strafdrohungen enthält keiner einen Rechtssatz. Zum Verschulden bei der Üb
 * **Sperrzeit ohne Sonderfall:** im Freien (und im Zelt) 22 Uhr, in Räumen 2 Uhr (`sperrzeit_ohne_sonderfall`, `grenze_sperrzeit`).
 * **Spielapparate nach Mitternacht:** Die Sperrstunde 3 oder 4 Uhr liegt am Tag nach dem Beginn, und § 24 Abs 2 Z 3 sagt nicht, welcher
   Wochentag zählt. Stimmen beide Lesarten nicht überein (Nacht auf Samstag, Nacht auf Montag), ist ein Ende zwischen 3 und 4 Uhr offen
-  (`freitagnacht_offen``, ausgewiesen).
+  (`freitagnacht_offen`, ausgewiesen).
 * **Mehrere Ziffern:** Treffen mehrere Ziffern des § 24 Abs 2 oder 3 zu, gibt das Modell `konflikt`, zum Beispiel bei
   Silvester im Volksbelustigungsort (`konflikt_mehrere_ziffern`). Ausnahme: Buschenschank in der Silvesternacht hat keine Sperrzeit
   (`beispiel_sperrzeit_sonderfaelle`).

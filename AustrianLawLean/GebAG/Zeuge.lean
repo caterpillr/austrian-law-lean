@@ -103,13 +103,13 @@ Stellvertreters, der nach § 42 ZPO beurteilt; `"GebAG 1975 §19"` beim VwGH, 41
   die kleinste Zahl `n` mit Dauer ≤ 60 · `n`: Genau 60 Minuten sind eine Stunde, 61 Minuten zwei (`pauschale_grenze`).
 * **Konkreter Schaden unter der Pauschale (`zeit`):** Ob er anstelle der Pauschale verlangt werden kann, lässt das Modell offen (Wortlaut gegen VwGH Ra 2019/16/0081 »(höheren)«).
 * **Nächtigung zwischen Pauschbetrag und Dreifachem (`nachtigung_zwischen`):** Ist die Nächtigung unvermeidlich (wegen der Nachtzeit immer, § 15 Abs 1 Satz 2,
-  `nachtzeit_unvermeidlich``, ausgewiesen) und besteht kein Anspruch auf Schlafwagen oder Kabine, liegt der Ersatz zwischen dem Pauschbetrag und seinem Dreifachen
+  `nachtzeit_unvermeidlich`, ausgewiesen) und besteht kein Anspruch auf Schlafwagen oder Kabine, liegt der Ersatz zwischen dem Pauschbetrag und seinem Dreifachen
   (`nachtigung_grenzen`); sonst ist sie eine **Wertung**, der Betrag dann eine Spanne.
 * **Anspruch dem Grunde nach (`anspruch`):** Wer die Aussage verweigert, verliert den Anspruch nur, wenn die Verweigerung ungerechtfertigt ist (**Wertung**,
   Voreinstellung offen). Wer weder vernommen noch ohne sein Verschulden an der Vernehmung gehindert wurde, für den sagt § 4 Abs 1 nichts: Das Modell gibt
-  `offen`, nicht „nein“ (`anspruch_schweigen_offen``, ausgewiesen). Privat- und Subsidiarankläger haben nie Anspruch (`anspruch_privatankl_nein``, ausgewiesen).
+  `offen`, nicht „nein“ (`anspruch_schweigen_offen`, ausgewiesen). Privat- und Subsidiarankläger haben nie Anspruch (`anspruch_privatankl_nein`, ausgewiesen).
 * **Fahrtkosten anderer Beförderungsmittel als Spanne (`fahrtkosten`):** Die Voraussetzungen der Z 1, 3 und 4 sind **Wertungen**; solange offen, liegt der Ersatz
-  zwischen dem Fahrpreis des Massenmittels und den tatsächlichen Kosten (`fahrtkosten_spanne``, ausgewiesen).
+  zwischen dem Fahrpreis des Massenmittels und den tatsächlichen Kosten (`fahrtkosten_spanne`, ausgewiesen).
 
 **Annahmen:** (1) Geld in Cent, Zeit in ganzen Minuten seit Mitternacht (`Grundlagen.Uhrzeit`; „von 22 Uhr bis 6 Uhr“ schließt nach der Regel dieses
 Moduls beide Grenzen ein, das Gesetz sagt es nicht). (2) „Vor 7 Uhr“, „nach 14 Uhr“, „nach 19 Uhr“ sind strenge Vergleiche mit der vollen Stunde

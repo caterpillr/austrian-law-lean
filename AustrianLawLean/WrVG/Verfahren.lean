@@ -48,12 +48,12 @@ Modul nicht.
   (`vereinfacht_nie_spaeter`, jeder gültige Anmeldetag ab 2000), auch nicht der früheste mögliche letzte Tag
   (`vereinfacht_ende_nie_spaeter`).
 * **„Personenzahl“ hat mehrere Lesarten** (gleichzeitig, insgesamt, mit den sonst anwesenden Personen): Über 5 000 gleichzeitig ist die
-  Veranstaltung nach jeder groß. Liegt nur eine weitere Zahl darüber, bleibt es offen (`gross_offen``, ausgewiesen), und die Entscheidungsfrist reicht vom
+  Veranstaltung nach jeder groß. Liegt nur eine weitere Zahl darüber, bleibt es offen (`gross_offen`, ausgewiesen), und die Entscheidungsfrist reicht vom
   Ende der kurzen bis zum Ende der langen Frist (`beispiel_gross_offen`).
 * **Vorlaufzeiten sind Rückwärtsfristen:** Fällt der rechnerisch letzte Tag auf einen Sonntag oder Feiertag, ist eine Anzeige an
   diesem Tag offen (am Beispiel eines Sonntags geprüft: `grenze_vorlauf_sonntag`); nach ihm ist sie in jedem Fall verspätet (`zu_spaet_nein`).
 * **„Erst nach“ genügt allein nicht:** Ohne Eignungsfeststellung bzw. Kenntnisnahme darf nicht durchgeführt werden; mit ihr folgt aus
-  diesem Satz noch nicht, dass durchgeführt werden darf (`beispiel_durchfuehrung`, `durchfuehrung_nie_ja``, ausgewiesen).
+  diesem Satz noch nicht, dass durchgeführt werden darf (`beispiel_durchfuehrung`, `durchfuehrung_nie_ja`, ausgewiesen).
 
 ## Nicht modelliert
 

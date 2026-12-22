@@ -2,7 +2,7 @@ import AustrianLawLean.GebAG.Zeuge
 import AustrianLawLean.GebAG.Frist
 
 /-!
-# Fall 7.23: Als Zeugin vor Gericht, und was dafür zu bekommen ist (fiktiver Fall)
+# Fall: Als Zeugin vor Gericht, und was dafür zu bekommen ist (fiktiver Fall)
 
 **Dieser Fall ist erfunden.** Personen, Orte und Ereignisse sind nicht echt, und es gibt keine Aktenzahl und keine Entscheidung dazu. Er zeigt nur, wie `GebAG.Zeuge`
 (§§ 2, 3, 14, 17, 18 GebAG) und `GebAG.Frist` (§ 19 Abs 1 GebAG) an einem Sachverhalt zusammenspielen. Alle Wertungen unten sind **Annahmen des Falls**, keine Aussagen

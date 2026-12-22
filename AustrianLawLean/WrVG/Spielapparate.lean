@@ -48,15 +48,15 @@ Abgefragt am 13. 12. 2026: `ris.py judikatur "Wr VeranstaltungsG 2020" --gericht
 
 ## Befunde
 
-* **Wie viele Geräte?** Bis zu drei Geräte überschreiten in keiner Betriebsstätte die Zahlengrenze (`drei_immer_zulaessig``, ausgewiesen). Mehr nur in Betriebsstätten für den Betrieb
+* **Wie viele Geräte?** Bis zu drei Geräte überschreiten in keiner Betriebsstätte die Zahlengrenze (`drei_immer_zulaessig`, ausgewiesen). Mehr nur in Betriebsstätten für den Betrieb
   solcher Apparate, wenn alle Voraussetzungen des Abs 5 vorliegen (`mehr_als_drei_braucht_alle`); unter 400 m² bleibt es bei drei
   (`unter_400_hoechstens_drei`). In Volksbelustigungsorten gelten diese Grenzen nicht (§ 36 Abs 3,
-  `volksbelustigungsort_ohne_grenze``, ausgewiesen). Aus 1 000 m² und
+  `volksbelustigungsort_ohne_grenze`, ausgewiesen). Aus 1 000 m² und
   5 m² je Gerät folgt im Modell eine Schranke von 200 (`hoechstens_zweihundert`).
 * **Einsatz und Gewinn:** 1 Euro bei Gewinn, 2 Euro ohne Gewinn, je beidseitig (`grenze_einsatz`); Warenwert 5 Euro, fünf Freispiele
   (`grenze_gewinn`). Ob Freispiele allein den Einsatz bis 2 Euro erlauben, lässt der Text offen.
 * **Tickets (Ra 2021/02/0172):** Ein Gewinn, der erst über gesammelte Tickets zu einer Ware führt, hält die Grenzen nie ein
-  (`tickets_nie``, ausgewiesen), auch wenn dieselbe Ware unmittelbar ausgegeben die Grenzen einhielte (`tickets_statt_ware`; vorausgesetzt: kein
+  (`tickets_nie`, ausgewiesen), auch wenn dieselbe Ware unmittelbar ausgegeben die Grenzen einhielte (`tickets_statt_ware`; vorausgesetzt: kein
   Glücksspielapparat).
 
 ## Nicht modelliert
