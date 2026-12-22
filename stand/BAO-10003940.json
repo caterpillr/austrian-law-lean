@@ -46,6 +46,7 @@
         "AustrianLawLean/BAO/Fristen.lean",
         "AustrianLawLean/BAO/Zahlungsfolgen.lean",
         "AustrianLawLean/EStG/BetrieblicheMeldung.lean",
+        "AustrianLawLean/EStG/JahresausgleichAllaussagen.lean",
         "AustrianLawLean/EStG/KapitalUndKryptomeldung.lean",
         "AustrianLawLean/ElAbgG/Jahresabrechnung.lean",
         "AustrianLawLean/Faelle/Steuerbescheid.lean",
