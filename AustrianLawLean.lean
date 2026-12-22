@@ -1330,6 +1330,7 @@ import AustrianLawLean.Fragen.Behindertenpass
 import AustrianLawLean.Fragen.Behinderung
 import AustrianLawLean.Fragen.BeitragsgrundlageAllaussagen
 import AustrianLawLean.Fragen.Bemessung
+import AustrianLawLean.Fragen.Bergfuehrer
 import AustrianLawLean.Fragen.Berufsreifepruefung
 import AustrianLawLean.Fragen.BerufsreifepruefungAnerkennung
 import AustrianLawLean.Fragen.Bestattung
@@ -2033,6 +2034,7 @@ import AustrianLawLean.KStG.KoerperschaftenUndGruppen
 import AustrianLawLean.KStG.Koerperschaftsteuer
 import AustrianLawLean.KStG.Vergleich
 import AustrianLawLean.KtnAGO.Gemeinderat
+import AustrianLawLean.KtnBSFG.Bergfuehrer
 import AustrianLawLean.KtnBStG.Angehoerige
 import AustrianLawLean.KtnBStG.Fristen
 import AustrianLawLean.KtnBuG.Ausschank
@@ -2356,6 +2358,7 @@ import AustrianLawLean.RichtWG.Richtwert
 import AustrianLawLean.RUG.Religionsunterricht
 import AustrianLawLean.Rundfunkabgabe
 import AustrianLawLean.SbgBauPolG.Querschnitt
+import AustrianLawLean.SbgBSFG.Bergfuehrer
 import AustrianLawLean.SbgCampG.Begriff
 import AustrianLawLean.SbgCampG.Stellplatz
 import AustrianLawLean.SbgFischG.Fischkarte
@@ -3020,6 +3023,7 @@ import AustrianLawLean.VBefrG.Volksbefragung
 import AustrianLawLean.VBG.Beendigung
 import AustrianLawLean.VBG.Entlohnung
 import AustrianLawLean.VbgBauG.Querschnitt
+import AustrianLawLean.VbgBergfG.Bergfuehrer
 import AustrianLawLean.VbgBestG.Fristen
 import AustrianLawLean.VbgFischG.Fischkarte
 import AustrianLawLean.VbgFwG.Dienstpflicht

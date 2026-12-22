@@ -1547,7 +1547,7 @@ FRAGEN_GRUPPE = {
     "AbfuhrHaftungAllaussagen": 2, "ArbeitgebererklaerungAllaussagen": 2, "JahresausgleichAllaussagen": 2,
     "LohnkontoEinbehaltungAllaussagen": 2, "LohnsteuerBesondereAllaussagen": 2, "KapitalertragsteuerAbfuhr": 5,
     "UStGSonderregelungenAllaussagen": 5, "VeranlagungAllaussagen": 5,
-    "Mediation": 4, "Grundstuecksteilung": 3, "Journalisten": 2, "Katastrophenfonds": 5,
+    "Mediation": 4, "Bergfuehrer": 4, "Grundstuecksteilung": 3, "Journalisten": 2, "Katastrophenfonds": 5,
     # Fragen.lean (Abschnitte)
     "Wahlrecht": 7, "Eigentum": 4, "Verfassungsgesetze": 7, "Jugendschutz": 2, "Einkommensteuer": 5,
     "Altersgrenzen im Bundesrecht": 2, "Vereinsrecht und Statutenprüfung": 5,

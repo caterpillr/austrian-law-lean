@@ -1,0 +1,24 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000436",
+  "indizes": [
+    "53 Sport"
+  ],
+  "normen": [
+    {
+      "kurz": "Vbg. BergfG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000436",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LVB40039721",
+      "hash": "sha256:e652a3b1bcd33a7569ff14711176ba1edd33f6f113add94c308c49b1907e757f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/VbgBergfG/Bergfuehrer.lean",
+        "AustrianLawLean/Fragen/Bergfuehrer.lean"
+      ]
+    }
+  ]
+}
