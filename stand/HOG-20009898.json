@@ -14,7 +14,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
-        "AustrianLawLean/HOG/Anspruch.lean"
+        "AustrianLawLean/HOG/Anspruch.lean",
+        "AustrianLawLean/HOG/Verfahren.lean"
       ]
     },
     {
@@ -57,7 +58,11 @@
         "AustrianLawLean/HOG/Rente.lean",
         "AustrianLawLean/HOG/Verfahren.lean"
       ],
-      "notiz": "Abs 1 (Beginn) und Abs 6 (Ruhen) zitiert"
+      "notiz": "Abs 1 bis 7 zitiert (Abs 1 bis 5 und 7 in HOG/Verfahren.lean, Abs 6 in HOG/Rente.lean)",
+      "historisch": [
+        "NOR40193694",
+        "NOR40206247"
+      ]
     },
     {
       "kurz": "HOG",
@@ -83,6 +88,9 @@
       "hash_stand": "2026-12-22",
       "dateien": [
         "AustrianLawLean/HOG/Verfahren.lean"
+      ],
+      "historisch": [
+        "NOR40193697"
       ]
     },
     {
@@ -211,6 +219,60 @@
       "dateien": [
         "AustrianLawLean/HOG/Anspruch.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HOG §5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HOG/Verfahren.lean"
+      ],
+      "notiz": "22. 12. 2026: keine Rechtssätze; Entscheidungstexte zum Suchwort Heimopferrente (14) durchgesehen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "HOG §7",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HOG/Verfahren.lean"
+      ],
+      "notiz": "22. 12. 2026: keine Rechtssätze; Entscheidungstexte zum Suchwort Heimopferrente (14) durchgesehen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "HOG §8",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HOG/Verfahren.lean"
+      ],
+      "notiz": "22. 12. 2026: keine Rechtssätze; Entscheidungstexte zum Suchwort Heimopferrente (14) durchgesehen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "HOG §9",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HOG/Verfahren.lean"
+      ],
+      "notiz": "22. 12. 2026: keine Rechtssätze; Entscheidungstexte zum Suchwort Heimopferrente (14) durchgesehen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "HOG §19b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HOG/Verfahren.lean"
+      ],
+      "notiz": "22. 12. 2026: keine Rechtssätze; Entscheidungstexte zum Suchwort Heimopferrente (14) durchgesehen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "HOG §1",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/HOG/Anspruch.lean"
+      ],
+      "notiz": "22. 12. 2026: keine Rechtssätze; Entscheidungstexte G96/2019, G189/2018, G191/2017, G209/2021"
     }
   ]
 }

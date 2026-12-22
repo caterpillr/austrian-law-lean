@@ -82,3 +82,9 @@ schreibt.
 | 12 (§§ 19c bis 19f) | modelliert (`betragCent`, `betraege_2018_bis_2022`; Dokumente `NOR40209788`, `NOR40218034`, `NOR40227592`, `NOR40239089`). |
 
 Zum Hinweis außerhalb des Beitrags: Der Satz „Vfgh: keine Treffer“ im Kopf von `HOG/Anspruch.lean` ist nicht Teil dieser Änderung; er bleibt.
+
+## Berichtigung (Maintainer-Review, 22. 12. 2026)
+
+Die Aussagen dieses Berichts zur Rechtsprechung stützen sich auf zehn Entscheidungstexte. Die Suche liefert 14 (zehn war die
+Voreinstellung der Trefferzahl). Darunter ist OGH 10 ObS 148/20t mit einer beiläufigen Aussage zu § 5 Abs 4 und 5. Stand der
+Abfragen und weitere Änderungen (Jahresfrist, § 5 Abs 7, Bezugsmonate): `2026-12-22-hog-verfahren-maintainer.md`.

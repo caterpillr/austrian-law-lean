@@ -74,3 +74,9 @@ Klasse 1: 0, Klasse 2: 1, Klasse 3: 3, Klasse 4: 5.
 | Klasse 4: Zwei Befunde (`beginn_nach_frist`, § 7 Abs 3) gaben nur eine Definition bzw. den Wortlaut wieder. | aus `## Befunde` entfernt; der Satz bleibt als ausgewiesen. |
 
 Damit insgesamt: Klasse 1: 0, Klasse 2: 2, Klasse 3: 3, Klasse 4: 6.
+
+## Berichtigung (Maintainer-Review, 22. 12. 2026)
+
+Die Aussagen dieses Berichts zur Rechtsprechung stützen sich auf zehn Entscheidungstexte. Die Suche liefert 14 (zehn war die
+Voreinstellung der Trefferzahl). Darunter ist OGH 10 ObS 148/20t mit einer beiläufigen Aussage zu § 5 Abs 4 und 5. Stand der
+Abfragen und weitere Änderungen (Jahresfrist, § 5 Abs 7, Bezugsmonate): `2026-12-22-hog-verfahren-maintainer.md`.

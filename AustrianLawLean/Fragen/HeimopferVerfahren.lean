@@ -20,11 +20,12 @@ theorem frage_gemeindeamt :
       = some (.am ⟨2017, 7, 1⟩) := gemeindeamt_wahrt_frist.1
 
 /-- **Frage:** Dieselbe Person hat erst am 2. Juli 2018 beim Entscheidungsträger beantragt. Gebührt die Rente noch ab
-Juli 2017, wenn ihr Anspruch nicht erst auf der neuen Rechtslage (§ 19b Abs 1) beruht?
-**Antwort:** Offen. Der 1. Juli 2018 war ein Sonntag; ob das Jahr am 30. Juni oder erst am verschobenen Jahrestag endet,
-entscheidet das Modell nicht. Sonst gebührt sie ab August 2018. -/
+Juli 2017?
+**Antwort:** Ja, im Modell. Der Jahrestag 1. Juli 2018 war ein Sonntag; § 33 Abs 2 AVG wie Art 5 EuFrÜb verschieben das
+Ende auf Montag, den 2. Juli. Ab dem 3. Juli 2018 gebührt sie nach § 5 Abs 1 erst ab dem Folgemonat (bei Fristbeginn
+1. Juli 2017). -/
 theorem frage_zweiter_juli :
-    beginn inkrafttreten inkrafttreten ⟨2018, 7, 2⟩ = .offen ⟨2017, 7, 1⟩ ⟨2018, 8, 1⟩ := by decide +kernel
+    beginn inkrafttreten inkrafttreten ⟨2018, 7, 2⟩ = .am ⟨2017, 7, 1⟩ := by decide +kernel
 
 /-- **Frage:** Eine Person weigert sich ohne triftigen Grund, unerlässliche Angaben zu machen, wurde aber auf die Folgen
 nicht hingewiesen. Kann die Leistung mit Bescheid abgelehnt werden?

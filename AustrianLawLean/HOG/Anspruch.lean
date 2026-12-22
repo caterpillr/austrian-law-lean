@@ -31,7 +31,9 @@ Zitate (Auszüge, wörtlich):
 
 ## Rechtsprechung
 
-Abfrage `ris.py judikatur "HOG §1" --text` (Justiz; Vwgh und Vfgh: keine Treffer zum HOG). Drei Rechtssätze
+Abfrage `ris.py judikatur "HOG §1" --text` (Justiz; Vwgh: keine Treffer). Der VfGH hat zu § 1 den Parteienantrag G 96/2019
+(11. Juni 2019, ECLI:AT:VFGH:2019:G96.2019) mangels Präjudizialität zurückgewiesen; die Volltextsuche dort ergab außerdem
+G 189/2018 (§ 5 Abs 6) und G 209/2021 (§ 5 Abs 1, siehe `HOG/Verfahren.lean`). Drei Rechtssätze
 des OGH zu § 1 HOG, die über den Wortlaut hinausgehen:
 * **RS0143764** (OGH 19. 5. 2026, 10 ObS 41/26s, ECLI:AT:OGH0002:2026:RS0143764): »Der Anspruch auf eine
   Rentenleistung nach dem Heimopferrentengesetz hängt auch für die in § 1 Abs 4 HOG genannten Personen davon

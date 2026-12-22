@@ -6,7 +6,8 @@ import AustrianLawLean.HOG.Rente
 
 Fassung: RIS, Heimopferrentengesetz (Gesetzesnummer `20009898`), Abfrage vom 22. Dezember 2026.
 § 5 (`NOR40206248`), § 7 (`NOR40193696`), § 8 (`NOR40206249`), § 9 (`NOR40193698`), § 19a (`NOR40198276`), § 19c (`NOR40209788`), § 19d (`NOR40218034`), § 19e (`NOR40227592`), § 19f (`NOR40239089`), § 15 (`NOR40278014`),
-§ 19b (`NOR40250787`), § 20 (`NOR40278015`); BGBl. I Nr. 12/2023 kundgemacht am 24. Februar 2023. Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+§ 19b (`NOR40250787`), § 20 (`NOR40278015`), § 1 (`NOR40250784`); frühere Fassungen § 5 (`NOR40193694`, `NOR40206247`),
+§ 8 (`NOR40193697`); BGBl. I Nr. 12/2023 kundgemacht am 24. Februar 2023. Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Zitate (wörtlich):
 * **§ 5 Abs 1 HOG:** „Die Rentenleistung ist beim Entscheidungsträger zu beantragen. Wird sie innerhalb eines Jahres ab
@@ -14,6 +15,11 @@ Zitate (wörtlich):
   dieses Bundesgesetzes. Bei späterer Antragstellung ist die Rentenleistung mit dem auf die Antragstellung folgenden Monat
   zu erbringen. Diese Regelung gilt sinngemäß auch, wenn die in § 1 normierten Anfallszeitpunkte erst nach dem
   Inkrafttreten eintreten.“ Letzter Satz: „Die Leistung erlischt mit dem Ende des Monates, in dem das Opfer verstirbt.“
+* **§ 5 Abs 1 HOG, Satz 5:** „Die Anspruchsvoraussetzungen sind vom Antragsteller durch Vorlage entsprechender Unterlagen zu
+  belegen.“
+* **§ 1 Abs 1 HOG** (Auszug): „[…] haben ab dem Zeitpunkt und für die Dauer der Zuerkennung einer Eigenpension, spätestens aber
+  mit Beginn des Monats, der auf die Erreichung des Regelpensionsalters (§§ 253 und 617 Abs. 11 ASVG) folgt, Anspruch auf eine
+  monatliche Rentenleistung nach diesem Bundesgesetz.“
 * **§ 5 Abs 2 HOG:** „Wird der Antrag bei einer anderen Behörde, einem anderen Sozialversicherungsträger, einem Gericht
   oder einem Gemeindeamt eingebracht, so ist der Antrag unverzüglich an den zuständigen Entscheidungsträger
   weiterzuleiten und gilt als ursprünglich bei diesem eingebracht.“
@@ -58,15 +64,29 @@ Zitate (wörtlich):
 
 ## Rechtsprechung
 
-Abgefragt am 22. Dezember 2026 (RIS): Justiz mit den Suchworten ‚Heimopferrente‘ (23 Treffer), ‚Heimopferrentengesetz
-Antragstellung‘ (1 Treffer) und ‚Heimopferrente Anzeigepflicht Ersatz‘ (0 Treffer), VwGH mit ‚Heimopferrentengesetz‘
-(0 Treffer). Die Rechtssätze mit Norm HOG (RS0143764, RS0133504, RS0133915, RS0133503) betreffen § 1. In den
-gespeicherten zehn Entscheidungstexten betrifft eine Stelle § 5 Abs 7: OLG Wien 25. 2. 2026, 7 Rs 123/25x
-(ECLI:AT:OLG0009:2026:0070RS00123.25X.0225.000) führt, der Literatur folgend und nicht entscheidungstragend zu Abs 7,
-an, wer in keine der gleichgestellten Gruppen falle, könne vor dem Pensionsalter einen Antrag auf Feststellung stellen,
-wenn er keinen Anspruch auf eine pauschalierte Entschädigung habe. Das Modell folgt dem Wortlaut (‚kein Ansuchen mehr
-stellen können‘, `keinAnsuchenMehr`); ob beides dasselbe meint, ist nicht entschieden. Zu § 5 Abs 1 bis 5, § 7 Abs 3
-und §§ 8, 9, 19a, 19b wurde dort keine Aussage gefunden.
+Abgefragt am 22. Dezember 2026 (RIS). Justiz: die Entscheidungstexte zum Suchwort ‚Heimopferrente‘ (14 Treffer, alle 14
+gelesen bzw. auf die §§ 5, 7, 8, 9, 19a, 19b durchsucht), die Rechtssätze zu ‚Heimopferrente‘ (9 Treffer) und zu den Normen
+HOG §§ 5, 7, 8, 9 und 19b (je 0). VwGH: ‚Heimopferrentengesetz‘ (0 Treffer). VfGH: Entscheidungstexte zu ‚Heimopferrente‘
+(4 Treffer). Die Rechtssätze mit Norm HOG (RS0143764, RS0133504, RS0133915, RS0133503) betreffen § 1.
+* **OGH 19. 1. 2021, 10 ObS 148/20t**, beiläufig (die Stelle begründet, dass Träger und Gericht die Voraussetzungen selbst
+  prüfen), ECLI:AT:OGH0002:2021:E130631: »Verletzt er seine Mitwirkungspflicht ohne triftigen Grund und trotz Mahnung, kann die Leistung gemäß § 5 Abs 4 und 5 HOG abgelehnt werden.«
+  Eine Mahnung verlangt der Wortlaut nicht, Abs 5 verlangt den nachweislichen Hinweis (`ablehnung`). Die Entscheidung erwähnt
+  auch § 19b (rückwirkende Ausweitung des Personenkreises), ebenfalls beiläufig.
+* **OLG Wien 25. 2. 2026, 7 Rs 123/25x** (ECLI:AT:OLG0009:2026:0070RS00123.25X.0225.000) führt, der Literatur folgend und nicht
+  entscheidungstragend zu Abs 7, an, wer in keine der gleichgestellten Gruppen falle, könne vor dem Pensionsalter einen Antrag
+  auf Feststellung stellen, wenn er keinen Anspruch auf eine pauschalierte Entschädigung habe. Das Modell folgt dem Wortlaut
+  (‚kein Ansuchen mehr stellen können‘, `keinAnsuchenMehr`); ob beides dasselbe meint, ist nicht entschieden.
+* **VfGH 22. 9. 2021, G 209/2021** (Ablehnung der Behandlung eines Antrags gegen § 5 Abs 1 Satz 2 und 3), ECLI:AT:VFGH:2021:G209.2021:
+  »Der Gesetzgeber überschreitet seinen Gestaltungsspielraum weder dadurch, dass er die Heimopferrente grundsätzlich erst ab Antragstellung gewährt«.
+  Zum letzten Tag der Jahresfrist sagt der Beschluss nichts. Die übrigen VfGH-Texte betreffen § 1 bzw. § 5 Abs 6.
+* **Fristrahmen der Jahresfrist** (nicht zum HOG): **VwGH 14. 12. 1995, 95/18/0786**: bei einer materiellrechtlichen Frist gilt
+  nicht § 33 Abs 2 AVG, wohl aber Art 5 EuFrÜb (siehe `Grundlagen/Fristende.lean`, `endeAvgOderArt5`). Ob die Jahresfrist des
+  § 5 Abs 1 materiellrechtlich oder verfahrensrechtlich ist, ist nicht entschieden; § 360b Abs 1 ASVG schließt für die
+  Versicherungsträger in Leistungssachen die §§ 32 und 33 AVG nicht aus, das Bundesamt führt nach Art I EGVG das AVG. Beide Rahmen
+  ergeben bei Jahresfristen dasselbe, außer am 24. Dezember und am Karfreitag (dort `offen`).
+
+Zum letzten Tag der Jahresfrist, zu § 5 Abs 2 und 3, § 7 Abs 3 und §§ 8, 9, 19a wurde in den genannten Texten keine Aussage
+gefunden.
 
 **Analogie zu § 7 Abs 3:** § 101 ASVG nennt dieselben zwei Ursachen mit denselben Worten (für Geldleistungen der
 Sozialversicherung). Dazu, nicht zum HOG, abgefragt am 22. Dezember 2026 nach der Norm § 101 ASVG (VwGH 122 Treffer, die
@@ -81,9 +101,9 @@ zehn jüngsten durchgesehen; Justiz 12 Treffer, zehn durchgesehen):
 
 ## Befunde
 
-* **Der letzte Tag der Jahresfrist ist nicht bestimmt (`erstes_jahr_2018`):** Läuft das Jahr ab dem 1. Juli 2017, liegt ein Antrag
-  bis 30. Juni 2018 sicher im Jahr, einer ab 3. Juli 2018 sicher nicht mehr; am 1. und 2. Juli 2018 lässt das Modell
-  den Beginn offen. Für Anträge nach der neuen Rechtslage (§ 19b Abs 1) läuft das Jahr erst ab dem 1. Juli 2018.
+* **Das erste Antragsjahr ab dem Inkrafttreten endet im Modell am Montag, 2. Juli 2018 (`erstes_jahr_2018`):** Der Jahrestag 1. Juli
+  2018 war ein Sonntag; § 33 Abs 2 AVG wie Art 5 EuFrÜb verschieben das Ende auf den 2. Juli. Für Anträge nach der neuen
+  Rechtslage (§ 19b Abs 1) läuft das Jahr erst ab dem 1. Juli 2018 und endet am 1. Juli 2019.
 * **Die Stelle, bei der eingebracht wird, zählt (`gemeindeamt_wahrt_frist`):** Ein beim Gemeindeamt eingebrachter Antrag
   gilt mit diesem Tag; für eine nicht genannte Stelle sagt § 5 Abs 2 nichts.
 * **Ohne nachweislichen Hinweis kein Ablehnungsbescheid (`ohne_hinweis_keine_ablehnung`)**, auch wenn offen ist, ob der
@@ -92,16 +112,23 @@ zehn jüngsten durchgesehen; Justiz 12 Treffer, zehn durchgesehen):
 
 ## Lesarten
 
-* **Jahresfrist (§ 5 Abs 1 Satz 2, § 19b):** „Innerhalb eines Jahres ab“ kann am Vortag des Jahrestages enden oder am
-  Jahrestag; welche Verfahrensvorschrift einen freien Tag verschiebt, hängt am Entscheidungsträger. Sicher rechtzeitig ist
-  ein Antrag bis zum Vortag, sicher verspätet nach dem nach § 33 Abs 2 AVG verschobenen Jahrestag.
+* **Jahresfrist (§ 5 Abs 1 Satz 2, § 19b):** Gezählt wird bis zum Jahrestag (§ 32 Abs 2 AVG, Art 4 Abs 2 EuFrÜb), dann wird nach
+  § 33 Abs 2 AVG bzw. Art 5 EuFrÜb verschoben (`endeAvgOderArt5`). Gegenlesart ohne Verschiebung: Der 1. und 2. Juli 2018 wären
+  verspätet. Endete das Jahr ‚ab‘ am Vortag des Jahrestages, gälte beim Inkrafttreten dasselbe (Samstag, 30. Juni 2018), beim
+  Kundmachungsjahr wäre der 26. Februar 2024 verspätet.
 * **Spätere Anfallszeitpunkte (§ 5 Abs 1 Satz 4):** Ob das Jahr dann ab dem Anfall oder ab einem anderen Tag läuft, sagt
   „sinngemäß“ nicht; der Fristbeginn ist eine Eingabe (`fristbeginn_entscheidet`).
 * **Nicht vor dem Anfall:** Auch bei spätem Antrag beginnt die Rente nicht vor dem Anfallstag („bei Zutreffen der
-  Voraussetzungen“).
+  Voraussetzungen“, `nicht_vor_dem_anfall`).
+* **Rentenkommission (§ 15 Abs 4):** Der Antrag „kann“ auch dort eingebracht werden; eine Regel wie § 5 Abs 2, dass er als beim
+  Träger eingebracht gilt, steht nicht da. Das Modell lässt den Tag bei der Kommission zählen. Gegenlesart: Es zählt der Eingang
+  beim Entscheidungsträger (`kommission_lesart`).
+* **§ 5 Abs 7:** Maßgeblich ist der Tag des Antrags. Vor dem 15. August 2018 gibt es die Regel nicht (`nochKeineRegel`); ob ein
+  früher gestellter, noch offener Antrag danach unter Abs 7 fällt, ist nicht geregelt.
 * **Vier Wochen (§ 8):** 28 Tage ab dem Tag der Änderung, nicht erst ab der Kenntnis (`anzeige_ab_kenntnis`); ob ein
   freies Ende verschoben wird, ist offen.
-* **Antrag beim Träger:** Welcher Tag bei Aufgabe zur Post zählt (§ 33 Abs 3 AVG), prüft das Modell nicht.
+* **Antrag beim Träger:** Welcher Tag bei Aufgabe zur Post zählt (§ 33 Abs 3 AVG, bei materiellrechtlicher Frist nicht
+  anwendbar), prüft das Modell nicht.
 
 ## Nicht modelliert
 
@@ -110,8 +137,10 @@ zehn jüngsten durchgesehen; Justiz 12 Treffer, zehn durchgesehen):
 * § 5 Abs 1 Satz 5 (Belege); welcher Träger den Feststellungsbescheid nach Abs 7 erlässt.
 * § 19b Abs 1 Satz 2 (amtswegige Neuentscheidung abgewiesener Verfahren) und Abs 3 (frühere Urteile; amtswegige
   Zuerkennung ab 1. Jänner 2023): Eingangsbedingungen mit festem Datum, keine eigene Funktion.
-* § 20 Abs 5: § 5 Abs 3 erster Satz und § 8 gelten in der zitierten Fassung (BGBl. I Nr. 59/2018) seit 1. Juli 2018;
-  die frühere Fassung ist nicht gelesen. `antragsberechtigt` und `anzeigeRechtzeitig` gelten für Sachverhalte ab dann.
+* § 20 Abs 5: § 5 Abs 3 erster Satz und § 8 lauteten bis 30. Juni 2018 anders (`NOR40193694`, `NOR40193697`: statt
+  „gesetzlicher Vertreter (§ 1034 ABGB)“ stand dort der gesetzliche Vertreter oder der Sachwalter). Antragsrecht und Frist sind
+  sonst gleich; `gesetzlicherVertreter` erfasst für diese Zeit auch den Sachwalter.
+* Ob die Grundlage nach § 1 Abs 3 und 3a im Monat besteht: Eingabe (`Grundlage`).
 * § 2 Abs 1 dritter Satz (Abzug von Übergenüssen von der Rentenleistung), der neben § 9 steht.
 * Die Anpassung ab 2023 (Faktor des ASVG).
 * § 9 Satz 2 („Bezüglich des Ersatzes und der Hereinbringung gelten die beim jeweiligen Entscheidungsträger anzuwendenden
@@ -135,7 +164,8 @@ open AustrianLawLean.Grundlagen.Fristende
 inductive Antragsteller where
   /-- Der Anspruchswerber selbst. -/
   | selbst
-  /-- Der gesetzliche Vertreter; `betraut`: mit der Besorgung dieser Angelegenheit. -/
+  /-- Der gesetzliche Vertreter; `betraut`: mit der Besorgung dieser Angelegenheit. Ist er zugleich Familienmitglied oder
+  Haushaltsangehöriger, ohne betraut zu sein, bringt er nach Satz 2 als `angehoeriger` ein. -/
   | gesetzlicherVertreter (betraut : Bool)
   /-- Familienmitglied oder Haushaltsangehöriger ohne Nachweis der Vollmacht. -/
   | angehoeriger (zweifelAnVertretung : Wertung)
@@ -183,12 +213,17 @@ def antragstag : Stelle → (eingebracht beimTraeger : Datum) → Option Datum
   | .sonstige, _, _ => none
   | _, e, _ => some e
 
+/-- **Lesart zur Rentenkommission:** Am 29. Juni 2018 bei der Kommission eingebracht, am 9. Juli beim Träger: Im Modell zählt der
+29. Juni, nach der Gegenlesart (Eingang beim Träger) wäre der 9. Juli zu spät. -/
+theorem kommission_lesart :
+    antragstag .rentenkommission ⟨2018, 6, 29⟩ ⟨2018, 7, 9⟩ = some ⟨2018, 6, 29⟩ ∧
+    antragstag .zustaendigerTraeger ⟨2018, 6, 29⟩ ⟨2018, 7, 9⟩ = some ⟨2018, 7, 9⟩ := by decide
+
 /-! ## Die Jahresfrist (§ 5 Abs 1 Satz 2, § 19b) -/
 
-/-- Das Ende eines Jahres „ab“ `fristbeginn`: frühestens der Vortag des Jahrestages, spätestens der nach § 33 Abs 2 AVG
-verschobene Jahrestag (Lesarten, siehe Dateikopf). -/
-def jahresfristEnde (fristbeginn : Datum) : Ende :=
-  Ende.aus (Datum.vortag (Datum.plusJahre fristbeginn 1)).toTag (fristendeAvg33 (Datum.plusJahre fristbeginn 1)).toTag
+/-- Das Ende eines Jahres „ab“ `fristbeginn`: der Jahrestag, verschoben nach § 33 Abs 2 AVG oder Art 5 EuFrÜb (offen, wo die
+beiden auseinandergehen; Lesarten, siehe Dateikopf). -/
+def jahresfristEnde (fristbeginn : Datum) : Ende := endeAvgOderArt5 (Datum.plusJahre fristbeginn 1)
 
 /-- Ist der Antrag am Tag `antrag` innerhalb des Jahres gestellt? -/
 def imErstenJahr (fristbeginn antrag : Datum) : Wertung := (jahresfristEnde fristbeginn).rechtzeitig antrag.toTag
@@ -210,7 +245,9 @@ inductive Beginn where
 def beginnAus (anfall antrag : Datum) : Wertung → Beginn
   | .ja => .am anfall
   | .nein => .am (spaeterer anfall (folgemonat antrag))
-  | .offen => .offen anfall (spaeterer anfall (folgemonat antrag))
+  | .offen =>
+    let spaet := spaeterer anfall (folgemonat antrag)
+    if spaet = anfall then .am anfall else .offen anfall spaet
 
 /-- Inkrafttreten (§ 20 Abs 2). -/
 def inkrafttreten : Datum := ⟨2017, 7, 1⟩
@@ -227,37 +264,35 @@ def inkrafttreten2023 : Datum := ⟨2023, 1, 1⟩
 /-- Tag der Kundmachung des BGBl. I Nr. 12/2023. -/
 def kundmachung2023 : Datum := ⟨2023, 2, 24⟩
 
-/-- **Das erste Jahr, beide Seiten:** Der 30. Juni 2018 ist sicher rechtzeitig, der 1. und 2. Juli sind offen, der 3. Juli ist
-sicher verspätet. Beim Fristlauf nach § 19b Abs 1 liegen die Grenzen bei 30. Juni, 1. Juli und 2. Juli 2019. -/
+/-- **Das erste Jahr, beide Seiten:** Der 2. Juli 2018 ist rechtzeitig, der 3. Juli verspätet. Beim Fristlauf nach § 19b Abs 1
+liegt die Grenze beim 1. Juli 2019. Endet ein Jahr am 24. Dezember 2024, gehen AVG und EuFrÜb auseinander (bis 27. Dezember offen). -/
 theorem antrag_im_ersten_jahr :
-    imErstenJahr inkrafttreten ⟨2018, 6, 30⟩ = .ja ∧ imErstenJahr inkrafttreten ⟨2018, 7, 1⟩ = .offen ∧
-    imErstenJahr inkrafttreten ⟨2018, 7, 2⟩ = .offen ∧ imErstenJahr inkrafttreten ⟨2018, 7, 3⟩ = .nein ∧
-    imErstenJahr fristbeginnNeueRechtslage ⟨2019, 6, 30⟩ = .ja ∧ imErstenJahr fristbeginnNeueRechtslage ⟨2019, 7, 1⟩ = .offen ∧
-    imErstenJahr fristbeginnNeueRechtslage ⟨2019, 7, 2⟩ = .nein := by decide +kernel
+    imErstenJahr inkrafttreten ⟨2018, 7, 2⟩ = .ja ∧ imErstenJahr inkrafttreten ⟨2018, 7, 3⟩ = .nein ∧
+    imErstenJahr fristbeginnNeueRechtslage ⟨2019, 7, 1⟩ = .ja ∧ imErstenJahr fristbeginnNeueRechtslage ⟨2019, 7, 2⟩ = .nein ∧
+    imErstenJahr ⟨2023, 12, 24⟩ ⟨2024, 12, 24⟩ = .ja ∧ imErstenJahr ⟨2023, 12, 24⟩ ⟨2024, 12, 27⟩ = .offen ∧
+    imErstenJahr ⟨2023, 12, 24⟩ ⟨2024, 12, 28⟩ = .nein := by decide +kernel
 
-/-- **Jeder Tag:** Ab dem 1. Juli 2017 ist ein Antrag genau dann sicher im ersten Jahr, wenn er nicht nach dem
-30. Juni 2018 liegt, und genau dann sicher verspätet, wenn er nach dem 2. Juli 2018 liegt. -/
+/-- **Jeder Tag:** Ab dem 1. Juli 2017 ist ein Antrag genau dann im ersten Jahr, wenn er nicht nach dem 2. Juli 2018 liegt, und
+genau dann verspätet, wenn er nach dem 2. Juli 2018 liegt (nie offen). -/
 theorem erstes_jahr_2018 (d : Datum) :
-    (imErstenJahr inkrafttreten d = .ja ↔ d.toTag ≤ Datum.toTag ⟨2018, 6, 30⟩) ∧
+    (imErstenJahr inkrafttreten d = .ja ↔ d.toTag ≤ Datum.toTag ⟨2018, 7, 2⟩) ∧
     (imErstenJahr inkrafttreten d = .nein ↔ Datum.toTag ⟨2018, 7, 2⟩ < d.toTag) := by
-  have h : jahresfristEnde inkrafttreten = .offen (Datum.toTag ⟨2018, 6, 30⟩) (Datum.toTag ⟨2018, 7, 2⟩) := by
-    decide +kernel
-  have hlt : Datum.toTag ⟨2018, 6, 30⟩ < Datum.toTag ⟨2018, 7, 2⟩ := by decide +kernel
+  have h : jahresfristEnde inkrafttreten = .am (Datum.toTag ⟨2018, 7, 2⟩) := by decide +kernel
   unfold imErstenJahr
   rw [h]
-  generalize Datum.toTag ⟨2018, 6, 30⟩ = a at hlt ⊢
-  generalize Datum.toTag ⟨2018, 7, 2⟩ = b at hlt ⊢
+  generalize Datum.toTag ⟨2018, 7, 2⟩ = b
   generalize d.toTag = n
   simp only [Ende.rechtzeitig]
-  by_cases h1 : n ≤ a
+  by_cases h1 : n ≤ b
   · have h2 : ¬ b < n := by omega
-    simp [h1, h2]
-  · by_cases h2 : b < n <;> simp [h1, h2]
+    simp [Wertung.ofBool, h1, h2]
+  · have h2 : b < n := by omega
+    simp [Wertung.ofBool, h1, h2]
 
 /-- Die drei Ausgänge des Beginns für den Anfall beim Inkrafttreten. -/
-example : beginn inkrafttreten inkrafttreten ⟨2018, 6, 30⟩ = .am ⟨2017, 7, 1⟩ ∧
-    beginn inkrafttreten inkrafttreten ⟨2018, 7, 2⟩ = .offen ⟨2017, 7, 1⟩ ⟨2018, 8, 1⟩ ∧
-    beginn inkrafttreten inkrafttreten ⟨2018, 7, 3⟩ = .am ⟨2018, 8, 1⟩ := by decide +kernel
+example : beginn inkrafttreten inkrafttreten ⟨2018, 7, 2⟩ = .am ⟨2017, 7, 1⟩ ∧
+    beginn inkrafttreten inkrafttreten ⟨2018, 7, 3⟩ = .am ⟨2018, 8, 1⟩ ∧
+    beginn inkrafttreten ⟨2023, 12, 24⟩ ⟨2024, 12, 27⟩ = .offen ⟨2017, 7, 1⟩ ⟨2025, 1, 1⟩ := by decide +kernel
 
 example : beginn ⟨2010, 1, 1⟩ inkrafttreten ⟨2018, 1, 15⟩ = .am ⟨2017, 7, 1⟩ := by decide +kernel
 
@@ -287,6 +322,13 @@ theorem gemeindeamt_wahrt_frist :
     antragstag .rentenkommission ⟨2018, 6, 29⟩ ⟨2018, 7, 9⟩ = some ⟨2018, 6, 29⟩ ∧
     antragstag .sonstige ⟨2018, 6, 29⟩ ⟨2018, 7, 9⟩ = none := by decide +kernel
 
+/-- **Nicht vor dem Anfall:** Anfall am 1. Mai 2025, Jahr ab dem 1. Jänner 2023: Ein Antrag am 15. Juni 2024 ist verspätet, die
+Rente beginnt trotzdem erst mit dem Anfall, nicht schon im Juli 2024. Auch bei offener Frist (Jahr ab 24. Dezember 2023, Antrag am
+27. Dezember 2024) steht der Anfallstag fest. -/
+theorem nicht_vor_dem_anfall :
+    beginn ⟨2025, 5, 1⟩ ⟨2023, 1, 1⟩ ⟨2024, 6, 15⟩ = .am ⟨2025, 5, 1⟩ ∧
+    beginn ⟨2025, 5, 1⟩ ⟨2023, 12, 24⟩ ⟨2024, 12, 27⟩ = .am ⟨2025, 5, 1⟩ := by decide +kernel
+
 /-! ## Anträge nach § 1 Abs 3a (§ 19b Abs 2) -/
 
 /-- § 19b Abs 2 HOG: Antrag auf Grund des § 1 Abs 3a. Im Jahr ab der Kundmachung (24. Februar 2023) gebührt die
@@ -294,24 +336,17 @@ Leistung ab dem Zutreffen, frühestens ab 1. Jänner 2023. Danach gilt § 5 Abs 
 (Satz 4: für spätere Anfallszeitpunkte), ebenfalls nicht vor dem 1. Jänner 2023 (Lesart). -/
 def beginnAbs3a (anfall fristbeginn antrag : Datum) : Beginn :=
   let ab := spaeterer inkrafttreten2023 anfall
-  let allgemein := beginn ab fristbeginn antrag
-  match imErstenJahr kundmachung2023 antrag with
-  | .ja => .am ab
-  | .nein => allgemein
-  | .offen =>
-    match allgemein with
-    | .am t => if t = ab then .am ab else .offen ab t
-    | .offen _ spaet => .offen ab spaet
+  if imErstenJahr kundmachung2023 antrag = .ja then .am ab else beginn ab fristbeginn antrag
 
-/-- **Anträge nach § 1 Abs 3a:** Anfall im Mai 2020, Fristbeginn nach § 5 der 1. Jänner 2023. Am 23. Februar 2024 ab
-1. Jänner 2023; am 24. und 26. Februar 2024 offen; am 27. Februar 2024 erst ab dem Folgemonat. Ein Anfall am 1. Mai 2025 mit
-eigenem Fristbeginn (Satz 4) und Antrag am 15. Juni 2025 gibt den Anfallstag. -/
+/-- **Anträge nach § 1 Abs 3a:** Anfall im Mai 2020, Fristbeginn nach § 5 der 1. Jänner 2023. Bis Montag, 26. Februar 2024 (der
+24. war ein Samstag) ab 1. Jänner 2023, am 27. Februar 2024 erst ab dem Folgemonat. Ein späterer Anfall im Kundmachungsjahr
+(1. Juni 2023) oder danach (1. Mai 2025) gibt den Anfallstag. -/
 theorem abs3a_grenzen :
-    beginnAbs3a ⟨2020, 5, 1⟩ inkrafttreten2023 ⟨2024, 2, 23⟩ = .am ⟨2023, 1, 1⟩ ∧
-    beginnAbs3a ⟨2020, 5, 1⟩ inkrafttreten2023 ⟨2024, 2, 24⟩ = .offen ⟨2023, 1, 1⟩ ⟨2024, 3, 1⟩ ∧
-    beginnAbs3a ⟨2020, 5, 1⟩ inkrafttreten2023 ⟨2024, 2, 26⟩ = .offen ⟨2023, 1, 1⟩ ⟨2024, 3, 1⟩ ∧
+    beginnAbs3a ⟨2020, 5, 1⟩ inkrafttreten2023 ⟨2024, 2, 26⟩ = .am ⟨2023, 1, 1⟩ ∧
     beginnAbs3a ⟨2020, 5, 1⟩ inkrafttreten2023 ⟨2024, 2, 27⟩ = .am ⟨2024, 3, 1⟩ ∧
-    beginnAbs3a ⟨2025, 5, 1⟩ ⟨2025, 5, 1⟩ ⟨2025, 6, 15⟩ = .am ⟨2025, 5, 1⟩ := by decide +kernel
+    beginnAbs3a ⟨2023, 6, 1⟩ inkrafttreten2023 ⟨2024, 1, 15⟩ = .am ⟨2023, 6, 1⟩ ∧
+    beginnAbs3a ⟨2025, 5, 1⟩ ⟨2025, 5, 1⟩ ⟨2025, 6, 15⟩ = .am ⟨2025, 5, 1⟩ ∧
+    beginnAbs3a ⟨2025, 5, 1⟩ inkrafttreten2023 ⟨2024, 6, 15⟩ = .am ⟨2025, 5, 1⟩ := by decide +kernel
 
 /-! ## Mitwirkung (§ 5 Abs 4 und 5) -/
 
@@ -349,32 +384,62 @@ theorem ohne_weigerung (u g : Wertung) (h : Bool) : ablehnung false u g h = .nic
 example : ablehnung true .ja .nein true = .kannAbgelehntWerden ∧ ablehnung true .ja .nein false = .hinweisFehlt ∧
     ablehnung true .ja .offen true = .offen ∧ ablehnung true .ja .offen false = .hinweisFehlt ∧ ablehnung true .ja .ja true = .nichtNachAbs4 := by decide
 
-/-! ## Bezugsmonate (§ 5 Abs 1 letzter Satz, Abs 5 letzter Satz) -/
+/-! ## Bezugsmonate (§ 1, § 5 Abs 1 letzter Satz, Abs 5 letzter Satz) -/
 
 /-- Monate werden durchgezählt: `jahr * 12 + monat`. -/
 def monat (d : Datum) : Nat := d.jahr * 12 + d.monat
 
+/-- Wie lange die Grundlage nach § 1 reicht: Eigenpension, Leistungsbezug oder Angehörigeneigenschaft („für die Dauer“), oder das
+erreichte Regelpensionsalter. -/
+inductive Grundlage where
+  /-- Sie besteht ohne Ende: Die Grundleistung läuft weiter oder das Regelpensionsalter ist erreicht. -/
+  | besteht
+  /-- `letzterMonat` (durchgezählt wie `monat`) ist der letzte Monat, für den sie besteht. Ob der Monat des Wegfalls noch zählt,
+  entscheidet, wer die Eingabe macht (ist es unklar: `unbekannt`). -/
+  | endetMit (letzterMonat : Nat)
+  /-- Nicht bekannt, ob sie noch besteht. -/
+  | unbekannt
+  deriving DecidableEq, Repr
+
 /-- Gebührt für den Monat `m` Rente nach dem Zeitrahmen? Ab dem Beginnmonat, bis einschließlich des Sterbemonats, ohne die
-Monate `abgelehnt`, für die nach Abs 4 abgelehnt war (keine Nachzahlung). Das Ruhen (`HOG.Rente.ruht`) kommt hinzu. -/
-def imBezug (beginnMonat : Nat) (tod : Option Datum) (abgelehnt : List Nat) (m : Nat) : Bool :=
-  decide (beginnMonat ≤ m) && tod.all (fun t => decide (m ≤ monat t)) && !abgelehnt.contains m
+Monate `abgelehnt`, für die nach Abs 4 abgelehnt war (keine Nachzahlung), und nur für die Dauer der `grundlage`. Das Ruhen
+(`HOG.Rente.ruht`) kommt hinzu. -/
+def imBezug (beginnMonat : Nat) (tod : Option Datum) (abgelehnt : List Nat) (grundlage : Grundlage) (m : Nat) : Wertung :=
+  if decide (beginnMonat ≤ m) && tod.all (fun t => decide (m ≤ monat t)) && !abgelehnt.contains m then
+    match grundlage with
+    | .besteht => .ja
+    | .endetMit l => Wertung.ofBool (decide (m ≤ l))
+    | .unbekannt => .offen
+  else .nein
 
 /-- Aufeinanderfolgende Monate haben aufeinanderfolgende Zahlen, auch über den Jahreswechsel; der Beginnmonat selbst ist
 schon ein Bezugsmonat, der Monat davor nicht. -/
 example : monat ⟨2026, 1, 1⟩ + 1 = monat ⟨2026, 2, 1⟩ ∧ monat ⟨2025, 12, 31⟩ + 1 = monat ⟨2026, 1, 1⟩ ∧
-    imBezug (monat ⟨2024, 3, 1⟩) none [] (monat ⟨2024, 3, 1⟩) = true ∧
-    imBezug (monat ⟨2024, 3, 1⟩) none [] (monat ⟨2024, 2, 1⟩) = false := by decide
+    imBezug (monat ⟨2024, 3, 1⟩) none [] .besteht (monat ⟨2024, 3, 1⟩) = .ja ∧
+    imBezug (monat ⟨2024, 3, 1⟩) none [] .besteht (monat ⟨2024, 2, 1⟩) = .nein := by decide
 
 /-- **Sterbemonat:** Stirbt das Opfer im Jänner 2026, gebührt die Rente noch für Jänner, nicht für Februar. -/
-theorem sterbemonat_noch : imBezug (monat ⟨2024, 1, 1⟩) (some ⟨2026, 1, 1⟩) [] (monat ⟨2026, 1, 1⟩) = true ∧
-    imBezug (monat ⟨2024, 1, 1⟩) (some ⟨2026, 1, 31⟩) [] (monat ⟨2026, 2, 1⟩) = false := by decide
+theorem sterbemonat_noch : imBezug (monat ⟨2024, 1, 1⟩) (some ⟨2026, 1, 1⟩) [] .besteht (monat ⟨2026, 1, 1⟩) = .ja ∧
+    imBezug (monat ⟨2024, 1, 1⟩) (some ⟨2026, 1, 31⟩) [] .besteht (monat ⟨2026, 2, 1⟩) = .nein := by decide
+
+/-- **Dauer der Grundlage** (§ 1): Endet sie mit März 2025, gebührt für März noch, für April nicht mehr. -/
+theorem grundlage_endet :
+    imBezug (monat ⟨2024, 1, 1⟩) none [] (.endetMit (monat ⟨2025, 3, 1⟩)) (monat ⟨2025, 3, 1⟩) = .ja ∧
+    imBezug (monat ⟨2024, 1, 1⟩) none [] (.endetMit (monat ⟨2025, 3, 1⟩)) (monat ⟨2025, 4, 1⟩) = .nein := by decide
+
+/-- **Unbekannt heißt nicht ‚läuft weiter‘:** Ist die Dauer der Grundlage unbekannt, ist kein Monat sicher ein Bezugsmonat. -/
+theorem unbekannt_nie_ja (b m : Nat) (tod : Option Datum) (l : List Nat) : imBezug b tod l .unbekannt m ≠ .ja := by
+  unfold imBezug; split <;> simp
+
+/-- Vor dem Beginn und bei unbekannter Grundlage: `nein` bleibt `nein`, sonst `offen`. -/
+example : imBezug 10 none [] .unbekannt 9 = .nein ∧ imBezug 10 none [] .unbekannt 10 = .offen := by decide
 
 /-- **Keine Nachzahlung:** Ein abgelehnter Monat ist nie ein Bezugsmonat (ausgewiesen: entfaltet die Definition). -/
-theorem abgelehnt_bleibt (b m : Nat) (tod : Option Datum) (l : List Nat) (h : l.contains m = true) :
-    imBezug b tod l m = false := by
+theorem abgelehnt_bleibt (b m : Nat) (tod : Option Datum) (l : List Nat) (g : Grundlage) (h : l.contains m = true) :
+    imBezug b tod l g m = .nein := by
   unfold imBezug; rw [h]; simp
 
-example : imBezug 0 none [24300] 24300 = false := abgelehnt_bleibt 0 24300 none _ (by decide)
+example : imBezug 0 none [24300] .besteht 24300 = .nein := abgelehnt_bleibt 0 24300 none _ _ (by decide)
 
 /-! ## Feststellungsbescheid (§ 5 Abs 7) -/
 
@@ -385,20 +450,31 @@ inductive Feststellung where
   /-- Negatives Ergebnis, zugleich Ablehnung des Rentenanspruches. -/
   | negativMitAblehnung
   | offen
+  /-- Antrag vor dem 15. August 2018: § 5 Abs 7 gab es noch nicht. -/
+  | nochKeineRegel
   deriving DecidableEq, Repr
 
-/-- § 5 Abs 7 HOG. `keinAnsuchenMehr`: kann kein Ansuchen auf Entschädigung mehr stellen; `mangelsPensionAbzulehnen`: der Antrag
-wäre mangels Eigenpension, Regelpensionsalter, Leistungsbezug oder Angehörigeneigenschaft abzulehnen. `none`: Abs 7 ist
-nicht einschlägig. -/
-def feststellung (beantragt keinAnsuchenMehr mangelsPensionAbzulehnen : Bool) (uebrige : Wertung) : Option Feststellung :=
+/-- § 5 Abs 7 wurde mit BGBl. I Nr. 49/2018 angefügt (Fassung `NOR40206248` ab 15. August 2018). -/
+def abs7Ab : Datum := ⟨2018, 8, 15⟩
+
+/-- § 5 Abs 7 HOG. `antragstag`: Tag des Antrags; `keinAnsuchenMehr`: kann kein Ansuchen auf Entschädigung mehr stellen;
+`mangelsPensionAbzulehnen`: der Antrag wäre mangels Eigenpension, Regelpensionsalter, Leistungsbezug oder Angehörigeneigenschaft
+abzulehnen. `none`: Abs 7 ist nicht einschlägig. -/
+def feststellung (antragstag : Datum) (beantragt keinAnsuchenMehr mangelsPensionAbzulehnen : Bool) (uebrige : Wertung) :
+    Option Feststellung :=
   if beantragt && keinAnsuchenMehr && mangelsPensionAbzulehnen then
-    some (match uebrige with | .ja => .positivBindend | .nein => .negativMitAblehnung | .offen => .offen)
+    some (if Datum.le abs7Ab antragstag then
+      match uebrige with | .ja => .positivBindend | .nein => .negativMitAblehnung | .offen => .offen
+    else .nochKeineRegel)
   else none
 
-example : feststellung true true true .ja = some .positivBindend ∧
-    feststellung true true true .nein = some .negativMitAblehnung ∧ feststellung true true true .offen = some .offen ∧
-    feststellung false true true .ja = none ∧ feststellung true false true .ja = none ∧
-    feststellung true true false .ja = none := by decide
+/-- **Die Grenztage:** Am 14. August 2018 noch keine Regel, am 15. August 2018 gilt Abs 7. -/
+theorem abs7_grenze : feststellung ⟨2018, 8, 14⟩ true true true .ja = some .nochKeineRegel ∧
+    feststellung ⟨2018, 8, 15⟩ true true true .ja = some .positivBindend := by decide
+
+example : feststellung abs7Ab true true true .nein = some .negativMitAblehnung ∧
+    feststellung abs7Ab true true true .offen = some .offen ∧ feststellung abs7Ab false true true .ja = none ∧
+    feststellung abs7Ab true false true .ja = none ∧ feststellung abs7Ab true true false .ja = none := by decide
 
 /-! ## Herstellung des gesetzlichen Zustands (§ 7 Abs 3) -/
 
@@ -432,7 +508,7 @@ def anzeigeRechtzeitig (aenderung anzeige : Datum) : Wertung :=
 
 /-- **Grenzen:** Änderung am 1. Dezember 2026: der 29. Dezember ist rechtzeitig, der 30. nicht. Änderung am 27. November
 2026: Das rechnerische Ende ist der 25. Dezember (Feiertag); bis dahin `ja`, am 28. Dezember `offen`, am 29. `nein`. -/
-theorem anzeige_grenze :
+theorem anzeige_grenze_hog :
     anzeigeRechtzeitig ⟨2026, 12, 1⟩ ⟨2026, 12, 29⟩ = .ja ∧ anzeigeRechtzeitig ⟨2026, 12, 1⟩ ⟨2026, 12, 30⟩ = .nein ∧
     anzeigeRechtzeitig ⟨2026, 11, 27⟩ ⟨2026, 12, 25⟩ = .ja ∧ anzeigeRechtzeitig ⟨2026, 11, 27⟩ ⟨2026, 12, 28⟩ = .offen ∧
     anzeigeRechtzeitig ⟨2026, 11, 27⟩ ⟨2026, 12, 29⟩ = .nein := by decide +kernel
