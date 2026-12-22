@@ -82,3 +82,14 @@ Nicht gemacht.
 * RIS-Trefferzahlen der Rechtsprechung (keine Abfrage).
 * Ob BGBl. I Nr. 81/2020 den Wortlaut von § 12 Abs 3 geändert hat. Falls ja, rechnet `grundbuch58d` für Todesfälle ab 17. 8. 2015 mit der späteren Fassung und ohne das Antragsdatum des § 58f.
 * Module aus Paket 3 (laut Auftrag), Inhalte früherer Fassungen.
+
+## Behebung
+
+1. Behoben: `vertretung10` gibt für die erste Instanz `none` (`vertretung10_erste_instanz`); Beispiele für die zweite Instanz und den Interessenvertreter.
+2. Behoben: Obergrenze je Fall (`hoechstNutzwert58g`, `hoechstRegelnutzwert58g`, `hoechstJahresmietwert58g` in beiden Lesarten); wie der Regelnutzwert auf den Nutzwert wirkt, bleibt offen.
+3. Behoben: statt `hoechstnutzwert_nie_ueber` drei Sätze über `schwelle58g` (`schwelle58g_an_der_grenze_nutzwert`, `schwelle58g_ueber_dem_regelnutzwert`, `schwelle58g_an_den_grenzen_mietwert`).
+4. Behoben: Beispiel mit Erlass vor dem Tod; Docstring unterscheidet `none` mit und ohne Erlass.
+5. Behoben: nur „Nicht abgefragt“.
+6. Behoben: Paragraph als Zeichenkette (`("58g", "5")`).
+
+Zusatz (§ 58f und `grundbuch58d`): aus dem Text nicht zu klären; als Annahme im Modulkopf und im Paketbericht genannt.

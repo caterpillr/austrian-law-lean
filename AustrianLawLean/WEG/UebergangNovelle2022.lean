@@ -42,7 +42,9 @@ abgefragt: VwGH und VfGH.
 ## Befunde
 
 * **Drei Schwellen (`schwelle58g_beispiele`):** Nutzwert gegen dreifache Nutzfläche, Regelnutzwerte, Jahresmietwert je Quadratmeter.
-* **Deckel (`hoechstnutzwert_nie_ueber`):** Der höchste begehrbare Nutzwert liegt nie über dem Dreifachen der Nutzfläche.
+* **Obergrenze je Fall (`schwelle58g_an_der_grenze_nutzwert`, `schwelle58g_ueber_dem_regelnutzwert`, `schwelle58g_an_den_grenzen_mietwert`):**
+  Begrenzt ist je Fall der Nutzwert (Dreifaches der Nutzfläche), der Regelnutzwert (Dreifaches des Wohnungs-Regelnutzwerts) oder der
+  Jahresmietwert je Quadratmeter (Drei- oder Vierfaches des Wohnungsdurchschnitts, je nach Lesart).
 * **Änderung ohne Zustimmung (`berichtigung58g_weicht_ab`):** Nach § 58g Abs 5 Satz 4 genügt ein Antrag, auch bei mehr als 10 vH, wo § 10
   Abs 3 Zustimmungen verlangt; bis 10 vH stimmen beide überein (`berichtigung58g_wie_paragraph10`).
 * **Zwei Zeiträume (`versammlung58g_nie_beide`):** Die Zeiträume der beiden Sätze des Abs 6 überschneiden sich nicht. Das um ein Jahr verlängerte
@@ -57,10 +59,15 @@ Verschiebung). Anteile von Nutzwert oder Jahresmietwert sind Quotienten mit je e
   Fälligkeitstag ist Eingabe.
 * Der Inhalt des Wohnungseigentumsgesetzes 1975 und des Wohnungseigentumsgesetzes 1948: nicht gelesen.
 
+## Mutationstest
+
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 160 Mutanten, 147 gültig, 147 getötet, 0 überlebt, 13 ungültig. Kein Satz ohne brechenden Mutanten; `stellenJaenner2022` hat keinen
+gültigen Werkzeug-Mutanten, zwei von Hand gesetzte (eine Stelle gestrichen, ein Paragraph geändert) fallen.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 58g WEG 2002 | `schwelle58g_beispiele`, `hoechstnutzwert_nie_ueber`, `anteil20_grenzen`, `neufestsetzung58g_beispiele`, `berichtigung58g_wie_paragraph10`, `versammlung58g_beispiele`
+-- Modultabelle: § 58g WEG 2002 | `schwelle58g_beispiele`, `schwelle58g_an_der_grenze_nutzwert`, `anteil20_grenzen`, `neufestsetzung58g_beispiele`, `berichtigung58g_wie_paragraph10`, `versammlung58g_beispiele`
 
 namespace AustrianLawLean.WEG.UebergangNovelle2022
 
@@ -72,36 +79,36 @@ open AustrianLawLean.WEG.NutzflaecheNutzwert (Anteil10 Zustimmungen10 Berichtigu
 
 /-! ## § 58g Abs 1 und 2: Inkrafttreten -/
 
-/-- § 58g Abs 1: die mit 1. Jänner 2022 geänderten Stellen als (Paragraph, Absatz mit Ziffer). -/
-def stellenJaenner2022 : List (Nat × String) :=
-  [(16, "2"), (16, "3"), (16, "4"), (16, "5"), (16, "6"), (16, "7"), (16, "8"), (20, "4"), (20, "7"), (20, "8"), (20, "9"), (20, "10"),
-    (25, "2a"), (34, "1"), (52, "1 Z 2"), (52, "1 Z 6"), (58, "g Abs 5"), (58, "g Abs 6")]
+/-- § 58g Abs 1: die mit 1. Jänner 2022 geänderten Stellen als (Paragraph, Absatz mit Ziffer); der Paragraph ist eine Zeichenkette, damit § 58g
+    nicht als Absatz eines § 58 erscheint. -/
+def stellenJaenner2022 : List (String × String) :=
+  [("16", "2"), ("16", "3"), ("16", "4"), ("16", "5"), ("16", "6"), ("16", "7"), ("16", "8"), ("20", "4"), ("20", "7"), ("20", "8"), ("20", "9"),
+    ("20", "10"), ("25", "2a"), ("34", "1"), ("52", "1 Z 2"), ("52", "1 Z 6"), ("58g", "5"), ("58g", "6")]
 
 /-- § 58g Abs 2: die mit 1. Juli 2022 geänderten Stellen. -/
-def stellenJuli2022 : List (Nat × String) :=
-  [(20, "1"), (22, "2"), (24, "4"), (25, "3"), (28, "1"), (29, "1"), (30, "2"), (31, "1"), (31, "5"), (32, "4")]
+def stellenJuli2022 : List (String × String) :=
+  [("20", "1"), ("22", "2"), ("24", "4"), ("25", "3"), ("28", "1"), ("29", "1"), ("30", "2"), ("31", "1"), ("31", "5"), ("32", "4")]
 
-/-- § 58g Abs 1 und 2: Wann die Stelle in der Fassung der WEG-Novelle 2022 in Kraft tritt; `none`, wenn § 58g sie nicht nennt. (§ 58g selbst ist
-    hier als (58, „g Abs 5“) geschrieben.)
+/-- § 58g Abs 1 und 2: Wann die Stelle in der Fassung der WEG-Novelle 2022 in Kraft tritt; `none`, wenn § 58g sie nicht nennt.
 
     @key p58g/abs1
     @key p58g/abs2 -/
-def inkraft58g (stelle : Nat × String) : Option Datum :=
+def inkraft58g (stelle : String × String) : Option Datum :=
   if stellenJaenner2022.contains stelle then some ⟨2022, 1, 1⟩
   else if stellenJuli2022.contains stelle then some ⟨2022, 7, 1⟩ else none
 
 /-- Jede Liste an ihren Enden, dazu eine nicht genannte Stelle. -/
 theorem inkraft58g_beispiele :
-    inkraft58g (16, "2") = some ⟨2022, 1, 1⟩ ∧ inkraft58g (16, "8") = some ⟨2022, 1, 1⟩ ∧ inkraft58g (20, "4") = some ⟨2022, 1, 1⟩ ∧
-    inkraft58g (20, "10") = some ⟨2022, 1, 1⟩ ∧ inkraft58g (25, "2a") = some ⟨2022, 1, 1⟩ ∧ inkraft58g (34, "1") = some ⟨2022, 1, 1⟩ ∧
-    inkraft58g (52, "1 Z 2") = some ⟨2022, 1, 1⟩ ∧ inkraft58g (52, "1 Z 6") = some ⟨2022, 1, 1⟩ ∧ inkraft58g (58, "g Abs 6") = some ⟨2022, 1, 1⟩ ∧
-    inkraft58g (16, "3") = some ⟨2022, 1, 1⟩ ∧ inkraft58g (16, "4") = some ⟨2022, 1, 1⟩ ∧ inkraft58g (16, "5") = some ⟨2022, 1, 1⟩ ∧
-    inkraft58g (16, "6") = some ⟨2022, 1, 1⟩ ∧ inkraft58g (16, "7") = some ⟨2022, 1, 1⟩ ∧ inkraft58g (20, "7") = some ⟨2022, 1, 1⟩ ∧
-    inkraft58g (20, "8") = some ⟨2022, 1, 1⟩ ∧ inkraft58g (20, "9") = some ⟨2022, 1, 1⟩ ∧ inkraft58g (58, "g Abs 5") = some ⟨2022, 1, 1⟩ ∧
-    inkraft58g (20, "1") = some ⟨2022, 7, 1⟩ ∧ inkraft58g (22, "2") = some ⟨2022, 7, 1⟩ ∧ inkraft58g (24, "4") = some ⟨2022, 7, 1⟩ ∧
-    inkraft58g (25, "3") = some ⟨2022, 7, 1⟩ ∧ inkraft58g (28, "1") = some ⟨2022, 7, 1⟩ ∧ inkraft58g (29, "1") = some ⟨2022, 7, 1⟩ ∧
-    inkraft58g (30, "2") = some ⟨2022, 7, 1⟩ ∧ inkraft58g (31, "1") = some ⟨2022, 7, 1⟩ ∧ inkraft58g (31, "5") = some ⟨2022, 7, 1⟩ ∧
-    inkraft58g (32, "4") = some ⟨2022, 7, 1⟩ ∧ inkraft58g (16, "1") = none := by decide
+    inkraft58g ("16", "2") = some ⟨2022, 1, 1⟩ ∧ inkraft58g ("16", "8") = some ⟨2022, 1, 1⟩ ∧ inkraft58g ("20", "4") = some ⟨2022, 1, 1⟩ ∧
+    inkraft58g ("20", "10") = some ⟨2022, 1, 1⟩ ∧ inkraft58g ("25", "2a") = some ⟨2022, 1, 1⟩ ∧ inkraft58g ("34", "1") = some ⟨2022, 1, 1⟩ ∧
+    inkraft58g ("52", "1 Z 2") = some ⟨2022, 1, 1⟩ ∧ inkraft58g ("52", "1 Z 6") = some ⟨2022, 1, 1⟩ ∧ inkraft58g ("58g", "6") = some ⟨2022, 1, 1⟩ ∧
+    inkraft58g ("16", "3") = some ⟨2022, 1, 1⟩ ∧ inkraft58g ("16", "4") = some ⟨2022, 1, 1⟩ ∧ inkraft58g ("16", "5") = some ⟨2022, 1, 1⟩ ∧
+    inkraft58g ("16", "6") = some ⟨2022, 1, 1⟩ ∧ inkraft58g ("16", "7") = some ⟨2022, 1, 1⟩ ∧ inkraft58g ("20", "7") = some ⟨2022, 1, 1⟩ ∧
+    inkraft58g ("20", "8") = some ⟨2022, 1, 1⟩ ∧ inkraft58g ("20", "9") = some ⟨2022, 1, 1⟩ ∧ inkraft58g ("58g", "5") = some ⟨2022, 1, 1⟩ ∧
+    inkraft58g ("20", "1") = some ⟨2022, 7, 1⟩ ∧ inkraft58g ("22", "2") = some ⟨2022, 7, 1⟩ ∧ inkraft58g ("24", "4") = some ⟨2022, 7, 1⟩ ∧
+    inkraft58g ("25", "3") = some ⟨2022, 7, 1⟩ ∧ inkraft58g ("28", "1") = some ⟨2022, 7, 1⟩ ∧ inkraft58g ("29", "1") = some ⟨2022, 7, 1⟩ ∧
+    inkraft58g ("30", "2") = some ⟨2022, 7, 1⟩ ∧ inkraft58g ("31", "1") = some ⟨2022, 7, 1⟩ ∧ inkraft58g ("31", "5") = some ⟨2022, 7, 1⟩ ∧
+    inkraft58g ("32", "4") = some ⟨2022, 7, 1⟩ ∧ inkraft58g ("16", "1") = none := by decide
 
 /-! ## § 58g Abs 3 und 4: Ladestationen und Willensbildung -/
 
@@ -161,13 +168,56 @@ theorem schwelle58g_beispiele :
     schwelle58g (.weg1948 300 100) = .nein ∧ schwelle58g (.weg1948 301 100) = .offen ∧ schwelle58g (.weg1948 400 100) = .offen ∧
     schwelle58g (.weg1948 401 100) = .ja := by decide
 
-/-- Der höchste Nutzwert, den der Antrag nach Satz 1 begehren kann: das Dreifache der Nutzfläche, abgerundet auf ganze Nutzwerte. -/
+/-! ### Die Obergrenze je Fall
+
+Satz 1 lässt beantragen, „dass der dafür jeweils maßgebliche Schwellenwert nicht mehr überschritten wird“. Die Grenze liegt deshalb je Fall bei
+einer anderen Größe. Der Deckel des Satzes 2 für Wohnungen (`anteilInnerhalb20`) ist davon getrennt. -/
+
+/-- Fall Nutzwert gegen Nutzfläche (WEG 1975): der höchste Nutzwert, mit dem die Schwelle nicht mehr überschritten ist, das Dreifache der
+    Nutzfläche (Hundertstel m²), abgerundet auf ganze Nutzwerte.
+
+    @key p58g/abs5/satz1 -/
 def hoechstNutzwert58g (flaeche : Nat) : Nat := 3 * flaeche / 100
 
-/-- Der höchste Nutzwert liegt nie über dem Dreifachen der Nutzfläche, der nächste schon. -/
-theorem hoechstnutzwert_nie_ueber (flaeche : Nat) :
-    100 * hoechstNutzwert58g flaeche ≤ 3 * flaeche ∧ 3 * flaeche < 100 * (hoechstNutzwert58g flaeche + 1) := by
-  unfold hoechstNutzwert58g; omega
+/-- Fall Regelnutzwerte (WEG 1975): der höchste Regelnutzwert für Geschäftsräume, mit dem die Schwelle nicht mehr überschritten ist, das Dreifache
+    des Regelnutzwerts für Wohnungen. Wie sich dieser Wert auf den Nutzwert des Objekts auswirkt, sagt der Satz nicht.
+
+    @key p58g/abs5/satz1 -/
+def hoechstRegelnutzwert58g (wohnungen : Nat) : Nat := 3 * wohnungen
+
+/-- Fall Jahresmietwert (WEG 1948), je Quadratmeter Gesamtfläche: erst der höchste Wert, mit dem die Schwelle in beiden Lesarten nicht überschritten
+    ist (das Dreifache des Wohnungsdurchschnitts), dann der höchste, mit dem sie in der weiteren Lesart nicht überschritten ist (das Vierfache).
+
+    @key p58g/abs5/satz1 -/
+def hoechstJahresmietwert58g (durchschnitt : Nat) : Nat × Nat := (3 * durchschnitt, 4 * durchschnitt)
+
+/-- Mit dem höchsten Nutzwert ist die Schwelle nicht mehr überschritten, wenn kein Regelnutzwert zugrunde gelegt ist oder er höchstens beim
+    höchsten Regelnutzwert liegt; mit dem nächsten Nutzwert ist sie überschritten, bei beliebigen Regelnutzwerten. -/
+theorem schwelle58g_an_der_grenze_nutzwert (flaeche wohnungen : Nat) (r : Option (Nat × Nat)) :
+    schwelle58g (.weg1975 (hoechstNutzwert58g flaeche) flaeche none) = .nein ∧
+    schwelle58g (.weg1975 (hoechstNutzwert58g flaeche) flaeche (some (hoechstRegelnutzwert58g wohnungen, wohnungen))) = .nein ∧
+    schwelle58g (.weg1975 (hoechstNutzwert58g flaeche + 1) flaeche r) = .ja := by
+  have h1 : ¬ 3 * flaeche < 100 * hoechstNutzwert58g flaeche := by unfold hoechstNutzwert58g; omega
+  have h2 : 3 * flaeche < 100 * (hoechstNutzwert58g flaeche + 1) := by unfold hoechstNutzwert58g; omega
+  simp [schwelle58g, hoechstRegelnutzwert58g, Wertung.ofBool, h1, h2]
+
+/-- Mit dem nächsten Regelnutzwert ist die Schwelle überschritten, bei beliebigem Nutzwert und beliebiger Nutzfläche. -/
+theorem schwelle58g_ueber_dem_regelnutzwert (nutzwert flaeche wohnungen : Nat) :
+    schwelle58g (.weg1975 nutzwert flaeche (some (hoechstRegelnutzwert58g wohnungen + 1, wohnungen))) = .ja := by
+  simp [schwelle58g, hoechstRegelnutzwert58g, Wertung.ofBool]
+
+/-- Jahresmietwert bei einem Wohnungsdurchschnitt über null: beim Dreifachen nein, eine Einheit darüber offen, beim Vierfachen noch offen, eine
+    Einheit darüber ja. -/
+theorem schwelle58g_an_den_grenzen_mietwert (d : Nat) (h : 0 < d) :
+    schwelle58g (.weg1948 (hoechstJahresmietwert58g d).1 d) = .nein ∧
+    schwelle58g (.weg1948 ((hoechstJahresmietwert58g d).1 + 1) d) = .offen ∧
+    schwelle58g (.weg1948 (hoechstJahresmietwert58g d).2 d) = .offen ∧
+    schwelle58g (.weg1948 ((hoechstJahresmietwert58g d).2 + 1) d) = .ja := by
+  have h1 : ¬ 4 * d < 3 * d := by omega
+  have h2 : ¬ 4 * d < 3 * d + 1 := by omega
+  have h3 : ¬ 3 * d + 1 ≤ 3 * d := by omega
+  have h4 : ¬ 4 * d ≤ 3 * d := by omega
+  simp [schwelle58g, hoechstJahresmietwert58g, h1, h2, h3, h4]
 
 /-! ## § 58g Abs 5 Satz 2: Der Deckel für Wohnungen -/
 

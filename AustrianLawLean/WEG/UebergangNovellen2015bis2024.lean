@@ -48,12 +48,18 @@ nichts verzeichnet ist. Nicht abgefragt: VwGH und VfGH.
 * **Sterbetag (`tod58d_grenzen`):** ‚An oder nach diesem Tag‘: ein Tod am 17. August 2015 fällt darunter.
 * **Anhängigkeit (`verfahren58e_grenzen`):** Ein am 31. Juli 2018 beendetes Verfahren fällt nicht unter § 58e.
 
-**Annahmen:** ‚Nach dem X‘ heißt ab dem Folgetag. ‚Beendet‘ ist der letzte Tag, an dem das Verfahren anhängig ist.
+**Annahmen:** ‚Nach dem X‘ heißt ab dem Folgetag. ‚Beendet‘ ist der letzte Tag, an dem das Verfahren anhängig ist. `grundbuch58d` rechnet mit dem
+geltenden Wortlaut von § 12 Abs 3. § 58f knüpft die Fassung des § 12 nach BGBl. I Nr. 81/2020 an einen Einverleibungsantrag nach dem
+30. September 2020; ob dieses Gesetz Abs 3 geändert hat (dann gälte für frühere Anträge eine andere Fassung), ist nicht geprüft.
 
 ## Nicht modelliert
 
 * @nicht-modelliert p59/t1: Vollziehungsklausel ohne Voraussetzung, Zahl, Frist oder Ausnahme.
 * Der Inhalt der geänderten Bestimmungen (etwa § 16 Abs 2 und 5 nach § 58h) steht in den Modulen zu diesen Paragraphen, nicht hier.
+
+## Mutationstest
+
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 51 Mutanten, 46 gültig, 46 getötet, 0 überlebt, 5 ungültig; kein Satz ohne brechenden Mutanten.
 
 Keine Rechtsauskunft. Siehe README.
 -/

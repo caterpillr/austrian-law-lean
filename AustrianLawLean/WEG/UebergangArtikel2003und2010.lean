@@ -19,8 +19,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Nicht abgefragt: Das RIS führt Rechtsprechung zu diesen Übergangsbestimmungen nicht unter der Norm „WEG 2002“ Art. 10 bzw. Art. 39; unter dem jeweiligen
-Änderungsgesetz wurde nicht gesucht. VwGH und VfGH nicht abgefragt.
+Nicht abgefragt (Justiz, VwGH und VfGH).
 
 ## Spannungen
 
@@ -42,6 +41,10 @@ Nicht abgefragt: Das RIS führt Rechtsprechung zu diesen Übergangsbestimmungen 
 * @nicht-modelliert art10p2/abs2/satz3: Anmerkung des RIS zum Umfang der abgedruckten Teile, keine Norm.
 * @nicht-modelliert art39/abs1/satz2: Anmerkung des RIS zum Umfang der abgedruckten Teile, keine Norm.
 * @nicht-modelliert art39/abs5/satz2: Anmerkung des RIS zum Umfang der abgedruckten Teile, keine Norm.
+
+## Mutationstest
+
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 31 Mutanten, 29 gültig, 29 getötet, 0 überlebt, 2 ungültig; kein Satz ohne brechenden Mutanten.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -88,16 +91,24 @@ def rechtsmittel10 (entscheidung : Datum) : Vorschriften10 :=
 theorem rechtsmittel10_grenzen :
     rechtsmittel10 ⟨2004, 12, 31⟩ = .bisherige ∧ rechtsmittel10 ⟨2005, 1, 1⟩ = .neue ∧ rechtsmittel10 ⟨2003, 1, 1⟩ = .bisherige := by decide
 
-/-- Art 10 § 2 Abs 2 mit § 52 Abs 2 Z 6 WEG 2002: Darf sich die Partei so vertreten lassen (`VerfahrenGebuehren.vertretung52`)? `none`, wenn die
-    bisherigen Vorschriften gelten (deren Inhalt ist hier nicht gelesen). -/
+/-- Art 10 § 2 Abs 2 mit § 52 Abs 2 Z 6 WEG 2002: Darf sich die Partei in zweiter oder dritter Instanz so vertreten lassen
+    (`VerfahrenGebuehren.vertretung52`)? `none` in erster Instanz (Abs 2 nennt nur die zweite und dritte; zu anhängigen Verfahren siehe
+    `anhaengigeVerfahren10`), wenn die bisherigen Vorschriften gelten (deren Inhalt ist hier nicht gelesen) oder wenn `vertretung52` nichts sagt. -/
 def vertretung10 (entscheidung : Datum) (instanz : Instanz) (v : Vertreter) (volljaehrigGeschaeftsfaehigOhneVertretung : Bool) : Option Bool :=
-  if rechtsmittel10 entscheidung = .neue then vertretung52 instanz v volljaehrigGeschaeftsfaehigOhneVertretung else none
+  match instanz with
+  | .erste => none
+  | .zweite | .dritte =>
+    if rechtsmittel10 entscheidung = .neue then vertretung52 instanz v volljaehrigGeschaeftsfaehigOhneVertretung else none
 
-/-- Ab 2005 die neue Regel: in dritter Instanz keine beliebige Person. -/
+/-- Ab 2005 die neue Regel in zweiter und dritter Instanz. -/
 theorem vertretung10_beispiele :
     vertretung10 ⟨2005, 1, 1⟩ .dritte .andere true = some false ∧ vertretung10 ⟨2004, 12, 31⟩ .dritte .andere true = none ∧
-    vertretung10 ⟨2005, 1, 1⟩ .dritte .notar false = some true ∧ vertretung10 ⟨2005, 1, 1⟩ .erste .andere true = some true ∧
-    vertretung10 ⟨2005, 1, 1⟩ .erste .andere false = none := by decide
+    vertretung10 ⟨2005, 1, 1⟩ .dritte .notar false = some true ∧ vertretung10 ⟨2005, 1, 1⟩ .zweite .andere true = some true ∧
+    vertretung10 ⟨2005, 1, 1⟩ .zweite .andere false = none ∧ vertretung10 ⟨2005, 1, 1⟩ .zweite .interessenvertreter false = some true ∧
+    vertretung10 ⟨2004, 12, 31⟩ .zweite .andere true = none := by decide
+
+/-- Zur ersten Instanz gibt Abs 2 keine Antwort, bei jedem Datum und jeder Person. -/
+theorem vertretung10_erste_instanz (entscheidung : Datum) (v : Vertreter) (b : Bool) : vertretung10 entscheidung .erste v b = none := rfl
 
 /-! ## Art 39 -/
 

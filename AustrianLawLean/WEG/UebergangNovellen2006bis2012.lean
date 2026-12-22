@@ -59,6 +59,11 @@ Anwendungsbereich. Verschiebungen von Fristenden spielen hier keine Rolle: Die S
 
 * Der Inhalt der früheren Fassungen (etwa § 8 Abs 2 oder § 43 Abs 4 vor der Wohnrechtsnovelle 2006): nicht gelesen.
 
+## Mutationstest
+
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 136 Mutanten, 128 gültig, 128 getötet, 0 überlebt, 8 ungültig. Kein Satz ohne brechenden Mutanten; `nutzwertFassung` hat keinen gültigen
+Werkzeug-Mutanten, ein von Hand gesetzter (Verfahrensende und Gutachten vertauscht) fällt.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -255,7 +260,9 @@ theorem ausschluss58_beispiele :
 
 /-- § 58 Abs 6 Satz 1 und 2 mit § 14 Abs 2 bis 4: Der Übernahmspreis nach neuer Fassung (`Partnerschaft.uebernahmspreis`). Die Abs 1 bis 3 gelten,
     wenn der Partner nach dem 30. September 2006 stirbt; der Erlass nach Abs 4, wenn die Erlassung nach diesem Tag verfügt oder vereinbart wird
-    (`erlassTag`). `none`: Die Übergangsregel ordnet die neue Fassung nicht an.
+    (`erlassTag`). `none` ohne Erlass: Der Partner ist nicht nach dem 30. September 2006 gestorben. `none` mit Erlass: Nur die Anordnung zu Abs 4
+    fehlt, weil die Erlassung nicht nach diesem Tag liegt; die Abs 1 bis 3 gelten bei einem Tod danach trotzdem (Satz 1), ein Preis mit dem
+    Erlass ist aber nicht zu rechnen.
 
     @key p58/abs6/satz1
     @key p58/abs6/satz2 -/
@@ -268,7 +275,7 @@ def uebernahmspreis58 (vw : Nat) (v : Verhaeltnisse) (tod erlassTag : Datum) : O
 theorem uebernahmspreis58_beispiele :
     uebernahmspreis58 30000000 ⟨false, false, false, 0, false⟩ ⟨2006, 10, 1⟩ ⟨2000, 1, 1⟩ = some 15000000 ∧
     uebernahmspreis58 30000000 ⟨false, false, false, 0, false⟩ ⟨2006, 9, 30⟩ ⟨2007, 1, 1⟩ = none ∧
-    uebernahmspreis58 30000000 ⟨false, false, false, 0, true⟩ ⟨2000, 1, 1⟩ ⟨2006, 10, 1⟩ = some 0 ∧
+    uebernahmspreis58 30000000 ⟨false, false, false, 0, true⟩ ⟨2007, 1, 1⟩ ⟨2006, 10, 1⟩ = some 0 ∧
     uebernahmspreis58 30000000 ⟨false, false, false, 0, true⟩ ⟨2007, 1, 1⟩ ⟨2006, 9, 30⟩ = none := by decide
 
 /-- Die Teile von § 14 Abs 5. -/
