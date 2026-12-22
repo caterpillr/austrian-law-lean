@@ -125,9 +125,9 @@ def allgemeinerMangel : Mangel → Bool
     Einverleibung, ja; ist die Urkunde auch einverleibungsfähig, sagt § 35 nichts. `genehmigungenNachgewiesen`: alle
     nötigen Genehmigungen liegen vor oder es ist zweifelsfrei keine nötig.
     @key 10001941/p35/t1 -/
-def vormerkbar35 (u : Urkunde) (ersteUnterfertigung : Datum) (genehmigungenNachgewiesen : Bool) : Wertung :=
-  if (maengel u ersteUnterfertigung).any allgemeinerMangel || !genehmigungenNachgewiesen then .nein
-  else if einverleibbar u ersteUnterfertigung then .offen else .ja
+def vormerkbar35 (u : Urkunde) (massgeblicheUnterfertigung : Datum) (genehmigungenNachgewiesen : Bool) : Wertung :=
+  if (maengel u massgeblicheUnterfertigung).any allgemeinerMangel || !genehmigungenNachgewiesen then .nein
+  else if einverleibbar u massgeblicheUnterfertigung then .offen else .ja
 
 /-- § 36: Findet die Vormerkung des Pfandrechtes statt? Nur, wenn Forderung und Rechtsgrund hinlänglich bescheinigt sind (Wertungen).
     @key 10001941/p36/t1 -/

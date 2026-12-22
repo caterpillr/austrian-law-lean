@@ -44,7 +44,7 @@ Arbeitsverhältnis (Dienstverhältnis) aufgrund eines Arbeitsvertrages«; das gi
 * **Der erste Urlaubsanspruch entsteht nach sechs Monaten mit 15 Werktagen (`urlaub_grenzen`):** Fünf volle Beschäftigungsmonate geben keinen Anspruch (die Monate zählen auf den
   nächsten), sechs 15 Werktage, zwölf 30 Werktage.
 * **Nach mehr als 25 Jahren drei Werktage je Monat (`urlaub_ab_25_jahren`):** Der Sprung liegt wörtlich bei „mehr als 25 Jahre (300 Monate)“, also erst ab dem 301. Monat; das Landarbeitsgesetz
-  sagt „nach Vollendung des 25. Jahres“ und springt bei 300 Monaten (`LAG.Urlaub.ausmass`). Das Modell folgt dem Wortlaut des HeimarbG (Lesart, Annahme 2).
+  stellt auf die Vollendung des 25. Jahres ab und springt bei 300 Monaten (`LAG.Urlaub.ausmass`). Das Modell folgt dem Wortlaut des HeimarbG (Lesart, Annahme 2).
 * **Zwei Halbjahre sind ein Jahr (`zwei_halbjahre_ein_jahr`)** und **das Ausmaß wird nie kleiner, wenn das Verhältnis länger dauert (`ausmass_je_monat_monoton`);** die Sätze des § 22 Abs 2 passen genau zu den beiden Ausmaßen (`satz_passt_zum_ausmass`).
 * **Mehrere Teile erlaubt (`teilung_mehr_als_zwei_teile`):** Anders als im LAG (höchstens zwei Teile) verlangt § 21 Abs 3 HeimarbG nur, dass kein Teil unter sechs Werktagen liegt.
 * **Verjährung nach zwei Jahren (`verjaehrung_grenzen`, `verjaehrung_wie_lag`):** Gleiche Rechnung wie bei § 100 Abs 7 LAG ohne Karenz; die allgemeinen Sätze über 730 bis 732 Tage

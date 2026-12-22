@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.MaterielleFrist
 
 /-!
 # Leibrente und Versorgungsanstalten (§§ 1284 bis 1287 ABGB)
@@ -18,7 +19,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text --anzahl 10`: § 1284 (187 Treffer): nur die ersten zehn gelesen; § 1285 (2 Treffer) und § 1286 (2 Treffer): alle gelesen; § 1287 (0 Treffer). Nicht abgefragt: die übrigen 177 Treffer zu § 1284, VwGH und VfGH. Viele der gelesenen Rechtssätze betreffen das Ausgedinge und Übergabsverträge, nicht die Begriffsbestimmung.
 * **§ 1284, OGH RS0012965** (`ECLI:AT:OGH0002:1954:RS0012965`, 20 Entscheidungen, zuletzt 2Ob204/25a, 18. 12. 2025): »Leibrentenvertrag: gemischte Schenkung (grundsätzlich).« **RS0012978** (`ECLI:AT:OGH0002:1984:RS0012978`, 36 Entscheidungen, zuletzt 2Ob58/26g, 23. 6. 2026): Wie weit eine Liegenschaftsübergabe als entgeltlich oder unentgeltlich zu werten ist, »muss nach den Umständen, insbesondere nach den Wertverhältnissen im Zeitpunkt des Vertragsabschlusses beurteilt werden«; als Gegenleistung sei nur eine aus dem Vermögen des Übernehmers erbrachte Leistung zu veranschlagen. **RS0019370** (13 Entscheidungen, zuletzt 2025): Den Bestand der Schenkungsabsicht habe zu beweisen, wer darauf seinen Anspruch gründet. Nicht modelliert.
-* **§ 1284, OGH RS0122297** (`ECLI:AT:OGH0002:2007:RS0122297`, 2 Entscheidungen, zuletzt 5Ob28/25s, 30. 10. 2025): »Das Erlöschen des Bezugsrechts aus einem Leibrentenvertrag erfolgt mit dem Tod des Berechtigten und zu dessen Lebzeiten angefallene Beträge verjähren in drei Jahren«; Leibrenten könnten in ziffernmäßig bestimmter Höhe ohne Wertsicherung als Hypothek oder Reallast verbüchert werden. Das Modell führt nur die Verjährung (`angefalleneBetraegeVerjaehrt`).
+* **§ 1284, OGH RS0122297** (`ECLI:AT:OGH0002:2007:RS0122297`, 2 Entscheidungen, zuletzt 5Ob28/25s, 30. 10. 2025): »Das Erlöschen des Bezugsrechts aus einem Leibrentenvertrag erfolgt mit dem Tod des Berechtigten und zu dessen Lebzeiten angefallene Beträge verjähren in drei Jahren«; Leibrenten könnten in ziffernmäßig bestimmter Höhe ohne Wertsicherung als Hypothek oder Reallast verbüchert werden. Das Modell führt nur die Verjährung (`angefalleneBetraegeVerjaehrt`, `verjaehrung_grenze`); im Gesetz steht die Frist in § 1480 ABGB (`NOR12019226`): Forderungen von rückständigen jährlichen Leistungen, insbesondere Renten, „erlöschen in drei Jahren“.
 * **§ 1284, OGH RS0022423** (`ECLI:AT:OGH0002:1975:RS0022423`, 18 Entscheidungen, zuletzt 5Ob28/25s, 30. 10. 2025): Das Ausgedinge sei die auf einer Liegenschaft ruhende dingliche Verpflichtung zu Naturalleistungen, Geldleistungen und Arbeitsleistungen zum Zweck des Unterhalts des früheren Eigentümers. **RS0022521** (36 Entscheidungen, zuletzt 2025), **RS0022564**, **RS0022466** (Ablösung des Naturalausgedinges in Geld im „Unvergleichsfall“): gelesen, nicht modelliert. **RS0017994** (Hofübergabe, Pflichtteilserhöhung, AnerbenG) und **RS0010809** (Anfechtungstatbestand): gelesen, nicht modelliert.
 * **§ 1285, OGH RS0015274** (`ECLI:AT:OGH0002:1957:RS0015274`, 1957): Das Fruchtgenussrecht akkresziere beim Tod eines Fruchtnießers dem anderen Mitberechtigten. **RS0025747** (1923): Gehen zwei selbständige Ausgedingsberechtigungen in ein gemeinsames Nutzungsrecht über, gehe das Nutzungsrecht des einen nach dessen Ableben nicht auf den anderen über. Beide betreffen nicht die Leibrente im Sinn des § 1285; nicht modelliert.
 * **§ 1286, OGH RS0022410** (`ECLI:AT:OGH0002:1977:RS0022410`, 3 Entscheidungen, zuletzt 2Ob219/99s, 21. 10. 1999): Der aus dem Leibrentenvertrag Berechtigte habe grundsätzlich ein Rücktrittsrecht mit Wirkung ex nunc, wenn der andere Teil mangelhaft erfüllt. **RS0022404** (7 Entscheidungen, zuletzt 5Ob28/25s, 30. 10. 2025): Der Ausgedingsnehmer könne die Geldablöse des Naturalausgedinges auch für die Vergangenheit begehren. Nicht modelliert.
@@ -44,7 +45,7 @@ Zu §§ 1284 bis 1287 stehen Wortlaut und die gelesene Rechtsprechung in keinem 
 * **§ 1286: Weder Gläubiger noch Kinder dürfen den Vertrag umstoßen (`keiner_darf_umstossen`); Gläubiger dürfen Befriedigung aus der Rente suchen, Kinder die Hinterlegung eines entbehrlichen Teils fordern (`rechte_beispiele`); die Hinterlegung übersteigt weder den entbehrlichen Teil noch den Unterhalt (`hinterlegung_hoechstens`), und ist null, wenn nichts entbehrlich ist (`hinterlegung_null`).**
 * **§ 1287: Nur zitiert.**
 
-**Annahmen:** (1) Die Tatsachen (Merkmale, Beträge in ganzen Cent, Vierteljahre) sind Eingaben ohne Voreinstellung. (2) Die Rate je Vierteljahr ist Eingabe; dass vier Raten die Jahresrente ergeben, ist Voraussetzung der Rechnung, nicht Rechtsfolge (`vier_raten_im_jahr`). (3) Das Vierteljahr zählt ab null: Rate 0 wird beim Beginn des Vierteljahrs 0 fällig; stirbt die Bezugsperson im Vierteljahr `q`, sind die Raten 0 bis `q` fällig geworden. Stirbt sie genau am Fälligkeitstag, ist offen, ob die Rate noch fällig wurde; das Modell nimmt sie als fällig. (4) Der entbehrliche Teil der Rente ist Rente minus eigener Bedarf, nie negativ (natürliche Subtraktion); die Hinterlegung ist höchstens der gebührende Unterhalt. (5) „Verjähren in drei Jahren“ (RS0122297) wird als: nach Ablauf von drei vollendeten Jahren seit Fälligkeit verjährt, gelesen.
+**Annahmen:** (1) Die Tatsachen (Merkmale, Beträge in ganzen Cent, Vierteljahre) sind Eingaben ohne Voreinstellung. (2) Die Rate je Vierteljahr ist Eingabe; dass vier Raten die Jahresrente ergeben, ist Voraussetzung der Rechnung, nicht Rechtsfolge (`vier_raten_im_jahr`). (3) Das Vierteljahr zählt ab null: Rate 0 wird beim Beginn des Vierteljahrs 0 fällig; stirbt die Bezugsperson im Vierteljahr `q`, sind die Raten 0 bis `q` fällig geworden. Stirbt sie genau am Fälligkeitstag, ist offen, ob die Rate noch fällig wurde; das Modell nimmt sie als fällig. (4) Der entbehrliche Teil der Rente ist Rente minus eigener Bedarf, nie negativ (natürliche Subtraktion); die Hinterlegung ist höchstens der gebührende Unterhalt. (5) „Verjähren in drei Jahren“ (RS0122297) rechnet das Modell in Kalendertagen ab der Fälligkeit jeder Rate. Eine Klage am letzten Tag ist rechtzeitig, erst am Tag danach ist verjährt. Fällt der letzte Tag auf einen Samstag, Sonntag oder Feiertag, ist die Klage am nächsten Werktag rechtzeitig (Sonntag und Feiertag: § 903 Satz 3 ABGB, `NOR12018627`, für Verjährungsfristen OGH RS0017550; auch Samstag: Art 5 EuFrÜb, `NOR12010626`; Rechnung in `Grundlagen.MaterielleFrist`); der Karfreitag bleibt `offen`. Ist eine Hemmung oder Unterbrechung behauptet, ist das Ergebnis nach dem Ende `offen`. Eine Klage wahrt die Frist nur, wenn sie gehörig fortgesetzt wird und Erfolg hat (§ 1497 ABGB, `NOR12019245`); das Modell setzt das voraus.
 
 ## Nicht modelliert
 
@@ -60,6 +61,8 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.ABGB.Leibrente
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
+open AustrianLawLean.Grundlagen.MaterielleFrist (inFristMitHemmung bis_zum_ende_mit_hemmung mit_hemmung_nie_abgelaufen)
 
 /-! ## Begriff (§ 1284 ABGB) -/
 
@@ -146,14 +149,38 @@ theorem gezahlt_monoton (r q q' : Nat) (h : q ≤ q') : gezahlt r q ≤ gezahlt 
   simp only [gezahlt]
   exact Nat.mul_le_mul_left r (Nat.succ_le_succ h)
 
-/-- RS0122297: Zu Lebzeiten des Berechtigten angefallene Beträge verjähren in drei Jahren (gelesen als: nach drei vollendeten Jahren seit Fälligkeit). -/
-def angefalleneBetraegeVerjaehrt (vollendeteJahreSeitFaelligkeit : Nat) : Bool :=
-  decide (3 ≤ vollendeteJahreSeitFaelligkeit)
+/-- RS0122297, § 1480 ABGB: Ist ein zu Lebzeiten des Berechtigten angefallener Betrag verjährt, wenn er am Tag `klage` eingeklagt wird?
+    Die drei Jahre laufen für jede Rate ab ihrer Fälligkeit (`faelligkeit`). Am letzten Tag `nein`, danach `ja`. -/
+def angefalleneBetraegeVerjaehrt (k : Fristkalender) (faelligkeit klage : Grundlagen.Datum) (hemmungBehauptet : Bool) : Wertung :=
+  (inFristMitHemmung k (faelligkeit.plusJahre 3) klage hemmungBehauptet).nicht
 
-/-- **Beispiel (RS0122297, Grenze beidseitig):** Nach zwei vollendeten Jahren nicht, nach drei und vier Jahren verjährt. -/
-theorem verjaehrung_grenze :
-    angefalleneBetraegeVerjaehrt 2 = false ∧ angefalleneBetraegeVerjaehrt 3 = true ∧ angefalleneBetraegeVerjaehrt 4 = true := by
-  decide
+/-- **Befund (RS0122297):** Bis zum letzten Tag der drei Jahre, diesen eingeschlossen, ist der Betrag nicht verjährt. -/
+theorem verjaehrung_grenze (k : Fristkalender) (faelligkeit klage : Grundlagen.Datum) (h : Bool)
+    (hk : Grundlagen.Datum.le klage (faelligkeit.plusJahre 3) = true) :
+    angefalleneBetraegeVerjaehrt k faelligkeit klage h = .nein := by
+  rw [angefalleneBetraegeVerjaehrt, bis_zum_ende_mit_hemmung k _ klage h hk]; rfl
+
+/-- **Befund (RS0122297):** Ist eine Hemmung oder Unterbrechung behauptet, meldet das Modell nie sicher „verjährt“. -/
+theorem raten_mit_hemmung_nie_verjaehrt (k : Fristkalender) (faelligkeit klage : Grundlagen.Datum) :
+    angefalleneBetraegeVerjaehrt k faelligkeit klage true ≠ .ja := by
+  have h := mit_hemmung_nie_abgelaufen k (faelligkeit.plusJahre 3) klage
+  unfold angefalleneBetraegeVerjaehrt
+  cases hc : inFristMitHemmung k (faelligkeit.plusJahre 3) klage true <;> simp_all [Wertung.nicht]
+
+/-- **Beispiele (RS0122297, Grenze beidseitig):** Rate fällig am 10. 6. 2024: Klage am Donnerstag, 10. 6. 2027, nicht verjährt, am 11. 6.
+    verjährt, bei behaupteter Hemmung `offen`. Rate fällig am 14. 7. 2026, Ende am Samstag, 14. 7. 2029: am Montag, 16. 7., nicht verjährt, am
+    17. 7. verjährt. Rate fällig am 26. 3. 2024, Ende am Karfreitag, 26. 3. 2027: am Dienstag nach Ostern `offen`.
+    Rate fällig am 29. 2. 2024, Ende am Sonntag, 28. 2. 2027: am Montag, 1. 3., nicht verjährt, am 2. 3. verjährt. -/
+theorem raten_verjaehrung_beispiele :
+    angefalleneBetraegeVerjaehrt (argKalender .offen) ⟨2024, 6, 10⟩ ⟨2027, 6, 10⟩ false = .nein ∧
+    angefalleneBetraegeVerjaehrt (argKalender .offen) ⟨2024, 6, 10⟩ ⟨2027, 6, 11⟩ false = .ja ∧
+    angefalleneBetraegeVerjaehrt (argKalender .offen) ⟨2024, 6, 10⟩ ⟨2027, 6, 11⟩ true = .offen ∧
+    angefalleneBetraegeVerjaehrt (argKalender .offen) ⟨2026, 7, 14⟩ ⟨2029, 7, 16⟩ false = .nein ∧
+    angefalleneBetraegeVerjaehrt (argKalender .offen) ⟨2026, 7, 14⟩ ⟨2029, 7, 17⟩ false = .ja ∧
+    angefalleneBetraegeVerjaehrt (argKalender .offen) ⟨2024, 3, 26⟩ ⟨2027, 3, 30⟩ false = .offen ∧
+    angefalleneBetraegeVerjaehrt (argKalender .offen) ⟨2024, 2, 29⟩ ⟨2027, 3, 1⟩ false = .nein ∧
+    angefalleneBetraegeVerjaehrt (argKalender .offen) ⟨2024, 2, 29⟩ ⟨2027, 3, 2⟩ false = .ja := by
+  decide +kernel
 
 /-! ## Gläubiger und Kinder (§ 1286 ABGB) -/
 

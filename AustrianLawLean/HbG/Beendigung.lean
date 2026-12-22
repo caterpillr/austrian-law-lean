@@ -114,7 +114,7 @@ zehn gezeigt), „HbG §13“ (acht Treffer), „HbG §19“ und „HbG §23“ 
 von Sonn- und Feiertagen, § 903 ABGB, sind dort bzw. nicht modelliert). (2) „Dienstjahre“ sind vollendete Jahre ununterbrochener
 Dauer. (3) Der Termin der Kündigung nach § 18 Abs 3 ist der erste Monatsletzte, der nicht vor dem Ablauf der Frist liegt (**Lesart**:
 Das Gesetz sagt nur „zum Ende eines Kalendermonats“ und nennt die Frist; dass der erste so erreichbare Monatsletzte der früheste
-mögliche Termin ist, ist die Zusammenschau beider Regeln). (4) „spätestens 14 Tage vor Ablauf der Räumungsfrist“ in § 23 Abs 2
+mögliche Termin ist, ist die Zusammenschau beider Regeln). (4) „spätestens 14 Tage“ vor Ablauf der Räumungsfrist in § 23 Abs 2
 ist so gelesen, dass die Tageszahl des Antrags plus 14 die Tageszahl des Ablaufs nicht übersteigt (**Lesart** der Zählung). (5) Die
 Gründe nach lit a bis d gehen als festgestellte Gründe ein (Parameter; „grobes Verschulden“, „ungebührlich“, „Untreue“ und
 „Auflassung“ sind Wertungen, die das Gericht trifft); „insbesondere“ lässt weitere erhebliche Gründe zu, die nicht modelliert sind.
@@ -282,8 +282,8 @@ inductive Grund where
 
 /-- Die Lage einer Kündigung durch den Hauseigentümer. Tatsachen sind Pflichtfelder; die Wertung hat die Voreinstellung `offen`. -/
 structure Kuendigungslage where
-  /-- § 13 Abs 5: Der Hausbesorger hat wirksam schriftlich auf die Dienstwohnung verzichtet (die Bedingung „entsprechende
-      Wohnung bei Begründung“ ist in der Tatsache enthalten). -/
+  /-- § 13 Abs 5: Der Hausbesorger hat wirksam schriftlich auf die Dienstwohnung verzichtet (dass ihm bei der Begründung
+      des Dienstverhältnisses eine „entsprechende Wohnung zur Verfügung“ stand, ist in der Tatsache enthalten). -/
   wirksamVerzichtetAufDienstwohnung : Bool
   /-- Sind die Wohnbedürfnisse des Hausbesorgers anderweitig gedeckt? Nach RS0061453 und RS0063068 ohne Bedeutung für den Schutz;
       das Feld wird nicht gelesen. -/
@@ -322,7 +322,7 @@ def pruefen (k : Kuendigungslage) : Kuendigung :=
       | .offen => .ersatzwohnungOffen
       | .nein => .keinBenannterGrund
 
-/-- Sicht als Wertung: „Ist die Kündigung nach dem HbG zulässig?“ `ja` bei feststehendem Ergebnis nach Abs 3, 6 oder 7; sonst `offen`
+/-- Sicht als Wertung: ‚Ist die Kündigung nach dem HbG zulässig?‘ `ja` bei feststehendem Ergebnis nach Abs 3, 6 oder 7; sonst `offen`
     (auch bei `keinBenannterGrund`, weil sonstige erhebliche Gründe nicht modelliert sind: nie `nein`). -/
 def zulaessigW (k : Kuendigungslage) : Wertung :=
   match pruefen k with
