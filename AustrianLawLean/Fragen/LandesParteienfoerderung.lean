@@ -18,9 +18,9 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.VbgPFG.Foerderung in
 /-- **Frage:** Eine Partei hat bei der letzten Landtagswahl in Vorarlberg kandidiert und hat zwei Abgeordnete im Landtag.
 Bekommt sie den Sockelbetrag (er beträgt 130 000 Euro und ändert sich mit dem Gesamtbetrag der Förderung)?
-**Antwort:** Nein, der Sockelbetrag verlangt mindestens drei Abgeordnete (§ 3 Abs 2 PFG); das hängt nicht von seiner Höhe ab. -/
-theorem vbg_zwei_abgeordnete_kein_sockel (s : Nat) :
-    sockel s { wahlvorschlag := true, abgeordnete := 2, stimmen := 0 } = 0 := by
+**Antwort:** Nein, der Sockelbetrag verlangt mindestens drei Abgeordnete (§ 3 Abs 2 PFG); das hängt weder von seiner Höhe noch von den Stimmen ab. -/
+theorem vbg_zwei_abgeordnete_kein_sockel (s n : Nat) :
+    sockel s { wahlvorschlag := true, abgeordnete := 2, stimmen := n } = 0 := by
   simp [sockel, sockelberechtigt, anspruch]
 
 open AustrianLawLean.VbgPFG.Foerderung in

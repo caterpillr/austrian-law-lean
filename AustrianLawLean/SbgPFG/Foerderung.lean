@@ -30,8 +30,9 @@ als Eingabe, und die Antragsfrist 1. September des Vorjahres (§ 3 Abs 2 Satz 1)
 **Lesarten und Annahmen:**
 * Antrags- und Übermittlungstage sind als gültige Kalendertage vorausgesetzt.
 * § 4 Abs 2 nennt 112 950 Euro, § 4 Abs 4 sichert den Betrag wert. Abs 4 war nach § 16 Abs 7 ab 2019 bis zum Ende der
-  16. Gesetzgebungsperiode und ist nach § 16 Abs 10 für 2026 nicht anzuwenden; davor und dazwischen erfolgte Anpassungen wirken fort,
-  und das Modell rechnet sie nicht nach. Der für das Förderjahr maßgebliche Sockelbetrag ist deshalb eine Eingabe; `grundsockelCent` ist
+  16. Gesetzgebungsperiode und ist nach § 16 Abs 10 für 2026 nicht anzuwenden. Ob Anpassungen aus
+  den übrigen Jahren in einem solchen Jahr fortwirken, sagt der Text nicht ausdrücklich; das Modell lässt es offen und rechnet keine
+  Anpassung nach. Der für das Förderjahr maßgebliche Sockelbetrag ist deshalb eine Eingabe; `grundsockelCent` ist
   nur der Betrag des Gesetzestexts.
 * Der Jahresbetrag wird in Hundertstel Cent geführt, damit auch bei einem wertgesicherten Sockel nichts gerundet wird.
 * Die Zahl der der Partei zugehörigen Mitglieder des Landtags, die in einem ihrer Wahlvorschläge enthalten waren, ist eine Eingabe (§ 4 Abs 3), ebenso die Vertretung im Landtag.
@@ -48,7 +49,7 @@ Aussage dieses Moduls stützt sich auf eine Entscheidung.
 ## Befunde
 
 * **Der Sockelbetrag ist wertgesichert:** § 4 Abs 2 nennt 112 950 Euro, Abs 4 passt den Betrag an den Verbraucherpreisindex an (§ 16 Abs 7
-  und 10 setzen das für einzelne Jahre aus). Der Betrag eines Jahres steht deshalb nicht im Gesetzestext.
+  und 10 setzen das für einzelne Jahre aus). Der Betrag eines Jahres lässt sich deshalb nicht einfach aus Abs 2 ablesen.
 * **Jedes weitere Mitglied bringt das 1,11-Fache des Sockels (`jahresbetrag_je_mitglied`):** Mit dem Betrag des Gesetzestexts sind das
   125 374,50 Euro, für zwei Mitglieder zusammen mit dem Sockel 363 699 Euro (Rechenbeispiel).
 * **Die Antragsfrist liegt vor dem Jahr, für das gefördert wird (`sbgAntragsfrist_grenze`):** Für das Förderjahr 2027 ist der Antrag am

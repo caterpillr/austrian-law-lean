@@ -135,8 +135,8 @@ def rechtzeitig (foerderJahr : Nat) (antrag : Datum) (erstmalsNeu : Bool) : Wert
 def wahlwerbungHoechstCent (wahlberechtigte : Nat) : Nat :=
   285 * wahlberechtigte
 
-/-- § 1a Abs 1: der Aufwand (in Cent) bleibt innerhalb des Höchstbetrages. -/
-def wahlwerbungZulaessig (aufwand wahlberechtigte : Nat) : Bool :=
+/-- § 1a Abs 1: der Aufwand (in Cent) bleibt innerhalb des Höchstbetrages. Die übrigen Schranken (§§ 1b, 1c) prüft das Modell nicht. -/
+def wahlwerbungInnerhalbGrenze (aufwand wahlberechtigte : Nat) : Bool :=
   decide (aufwand ≤ wahlwerbungHoechstCent wahlberechtigte)
 
 /-- § 12 Abs 1 lit a: die Rückzahlung ist das Dreifache des Überschreitungsbetrages (Aufwand minus Höchstsumme, sonst null). -/
@@ -212,8 +212,8 @@ theorem vbgAntragsfrist_erstantrag : rechtzeitig 2026 ⟨2026, 10, 1⟩ true = .
 
 /-- § 12 Abs 1 lit a: zurückzuzahlen ist genau dann nichts, wenn die Höchstsumme eingehalten ist. -/
 theorem rueckzahlung_null_gdw (a w : Nat) :
-    rueckzahlungWahlwerbung a w = 0 ↔ wahlwerbungZulaessig a w = true := by
-  unfold rueckzahlungWahlwerbung wahlwerbungZulaessig
+    rueckzahlungWahlwerbung a w = 0 ↔ wahlwerbungInnerhalbGrenze a w = true := by
+  unfold rueckzahlungWahlwerbung wahlwerbungInnerhalbGrenze
   rw [decide_eq_true_eq]
   omega
 
@@ -224,17 +224,17 @@ example : rueckzahlungWahlwerbung 78500 100 = 150000 := by decide
 theorem vbgLitB_grenze : litBInnerhalbDeckel 1000 100 = true ∧ litBInnerhalbDeckel 1000 101 = false := by
   decide
 
-/-- § 1a Abs 1: die Höchstsumme für Wahlwerbung, an der Grenze erlaubt, einen Cent darüber nicht (100 Wahlberechtigte). -/
-theorem vbgWahlwerbung_grenze : wahlwerbungZulaessig 28500 100 = true ∧ wahlwerbungZulaessig 28501 100 = false := by
+/-- § 1a Abs 1: die Höchstsumme für Wahlwerbung, an der Grenze eingehalten, einen Cent darüber nicht (100 Wahlberechtigte). -/
+theorem vbgWahlwerbung_grenze : wahlwerbungInnerhalbGrenze 28500 100 = true ∧ wahlwerbungInnerhalbGrenze 28501 100 = false := by
   decide
 
 /-- § 1a Abs 1: wer bei einer Summe innerhalb der Höchstsumme liegt, liegt bei jeder kleineren Summe ebenfalls darin. -/
-theorem wahlwerbung_monoton (w a b : Nat) (h : a ≤ b) (hz : wahlwerbungZulaessig b w = true) :
-    wahlwerbungZulaessig a w = true := by
-  unfold wahlwerbungZulaessig wahlwerbungHoechstCent at *
+theorem wahlwerbung_monoton (w a b : Nat) (h : a ≤ b) (hz : wahlwerbungInnerhalbGrenze b w = true) :
+    wahlwerbungInnerhalbGrenze a w = true := by
+  unfold wahlwerbungInnerhalbGrenze wahlwerbungHoechstCent at *
   simp only [decide_eq_true_eq] at *
   omega
 
-example : wahlwerbungZulaessig 100 100 = true := wahlwerbung_monoton 100 100 28500 (by decide) (by decide)
+example : wahlwerbungInnerhalbGrenze 100 100 = true := wahlwerbung_monoton 100 100 28500 (by decide) (by decide)
 
 end AustrianLawLean.VbgPFG.Foerderung

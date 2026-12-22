@@ -56,3 +56,8 @@ Alle Funde bearbeitet:
 - Klasse 1: Rückzahlungs-Befund auf lit a eingeschränkt.
 - Klasse 2: Fristbefunde nennen den offenen Ausgang an freien Tagen; `vbgSockel_grenze` gilt für jede Stimmenzahl; statt des Zahlenbeispiels steht der Allsatz `jahresbetrag_je_mitglied` im Befund und in der Modultabelle; die Modultabelle für Vorarlberg nennt `vbgSofort_plus_rest`; `litBInnerhalbDeckel` sagt nur den Deckel; die Kärntner Frage nennt § 2 Abs 4 und § 4 Abs 5 als nicht modelliert.
 - Klasse 3 und 4: entfaltende Sätze als ausgewiesen gekennzeichnet; `sbgAntragsfrist_neu_vertreten` für alle Jahre und Tage; `vbg_zwei_abgeordnete_kein_sockel` für jeden Sockelbetrag; Vorbehalte in den Befunden; Satznamen eindeutig.
+
+Nachtrag (Schlussprüfung, 22. Dezember 2026):
+- `wahlwerbungZulaessig` heißt jetzt `wahlwerbungInnerhalbGrenze`: Geprüft wird nur die Höchstsumme des § 1a Abs 1, nicht die §§ 1b und 1c.
+- `vbg_zwei_abgeordnete_kein_sockel` gilt für jede Stimmenzahl.
+- Salzburg: Ob frühere Anpassungen in Jahren ohne Wertsicherung fortwirken (§ 16 Abs 7 und 10), steht nicht mehr als Tatsache im Kopf, sondern als offen. F1 des Rechtsreviews ging hier weiter, als der Text trägt.
