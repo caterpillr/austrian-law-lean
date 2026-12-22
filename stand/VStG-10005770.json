@@ -191,6 +191,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/DMSG/Strafen.lean",
         "AustrianLawLean/EAVG/Strafe.lean",
         "AustrianLawLean/EMRK/Doppelbestrafung.lean"
       ],
