@@ -96,3 +96,7 @@ Mutation der geänderten Definitionen (`~/scratch/mut/heizkg1/behebung/`, `-j 1`
 ## Nicht geprüft
 
 Gate, Negativkontrollen, Vollbau und Seitenbau (Auftrag). `PLAN.md`, `CORRECTIONS.md` unverändert.
+
+## Gate
+
+Volles Gate am 22. 12. 2026 auf e99b09b3 (main bis af185148; HeizKG Paket 1, PR #1248 und PR #1249 zusammen): alle 18 Prüfungen grün, darunter 31 Negativkontrollen; 216 s. Im ersten Lauf auf 84c70666 (1404 s) war `stellen` rot, weil Texte der Übergangsartikel im Zwischenspeicher fehlten; sie sind geholt.
