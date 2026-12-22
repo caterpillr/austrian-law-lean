@@ -73,3 +73,10 @@ Review: `reviews/2026-12-22-katalog-kennzahlen-review.md`. Alle Befunde nachgepr
 | 11 | Tooltip mehrdeutig | „n Bestimmungen sind Katalog (zählen nicht …)“, Schätzung mit „etwa“ |
 | 12 | „ohne Staatsverträge“ ungenau | „ohne Kataloge und die meisten Staatsverträge samt Geltungsbereich“ |
 | 13 | sechsmal EMRK, „Dokumentliste“ unklar | Verträge gruppiert genannt; „Zahl im RIS gezählt“ |
+
+## Gate
+
+22. 12. 2026, Stand 8cf9819c: alle 18 Prüfungen grün, 289 s gesamt; Negativkontrollen 31 von 31 abgelehnt in 257 s. Zuvor brauchten sie rund
+32 bis 36 Minuten, weil jede Kontrolle auch die Selbsttests der Werkzeuge laufen ließ und alle nacheinander liefen
+(`verify/check_sources.sh --ohne-tests`, vier Kopien in `verify/check_negative.sh`). Gegenprobe: zwei absichtlich abgeschwächte Prüfungen
+(`native_decide`, stille Wertung) wurden gemeldet.
