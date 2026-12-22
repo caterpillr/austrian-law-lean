@@ -87,7 +87,7 @@ Abgefragt am 22. Dezember 2026, Justiz: §§ 497 bis 501, 503 und 504 (je 0 Tref
 ## Befunde
 
 * **Ereignisse vor dem Exekutionsantrag (`alterTitel497`):** Auch in einem heutigen Exekutionsverfahren kann eine dieser Regeln noch zur alten Fassung führen, wenn ihr Ereignis früher liegt: bei der Entscheidung über eine vermögensrechtliche Anordnung (§ 1 Z 8, Stichtag 30. September 2014), der Vollstreckbarerklärung eines ausländischen Titels (§ 411, 1. Jänner 2017) und der behördlichen Stundungsentscheidung (§§ 40, 45a, 31. Juli 2017). Knüpft die Regel an den Exekutionsantrag an, ist sie bei Verfahren nach der Gesamtreform 2021 immer erfüllt (`exekutionsantrag497_nach_502`).
-* **Beratung auch in alten Verfahren (`beratung503_jedes_verfahren`):** Auf den Tag, an dem das Verfahren über die einstweilige Verfügung eingeleitet wurde, kommt es nicht an, nur darauf, dass der Auftrag ab dem 1. Juli 2022 erteilt wird. Das geht der allgemeinen Grenze des § 502 Abs 7 (Antrag nach dem 30. Juni 2021) vor.
+* **Beratung auch in alten Verfahren (`beratung503_jedes_verfahren`):** Auf den Tag, an dem das Verfahren über die einstweilige Verfügung eingeleitet wurde, kommt es nicht an, nur darauf, dass der Auftrag ab dem 1. Juli 2022 erteilt wird.
 * **Lücke im Text:** § 498 Abs 1 nennt die Nummer des Bundesgesetzblatts nicht (‚BGBl. I Nr /2016‘); in den übrigen Absätzen steht BGBl. I Nr. 100/2016.
 
 ## Modellumfang
@@ -97,6 +97,7 @@ Abgefragt am 22. Dezember 2026, Justiz: §§ 497 bis 501, 503 und 504 (je 0 Tref
 * Eingabe sind die Tatsachen des einzelnen Anwendungsfalls mit ihrem Tag. Fehlt das Ereignis, an das die Regel anknüpft, ist das Ergebnis `offen`. Bei ‚oder‘ genügt ein Ereignis nach dem Stichtag.
 * § 503 betrifft nur die zeitliche Grenze; ob ein Auftrag zu erteilen ist, rechnet `Gewaltschutzverfahren382f`.
 * § 107a Abs 2 (§ 500 Satz 2) gilt seit 23. Mai 2019, weil das Bundesgesetz am 22. Mai 2019 kundgemacht wurde.
+* Das Ergebnis `ja` heißt nur, dass diese Übergangsregel die genannte Fassung zur Anwendung bringt. Ob eine spätere Fassung sie abgelöst hat, ist nicht gerechnet (Beispiel in `Uebergang484`).
 * Das Ergebnis `nein` heißt nur, dass die geänderte Fassung nicht anzuwenden ist. Was früher galt, ist nicht gerechnet.
 
 ## Mutationstest
@@ -250,7 +251,7 @@ def stichtag497 : Regel497 → Stichtag484
   | .p501 => ⟨[.verfuegungsantrag], ⟨2020, 1, 1⟩⟩
   | .p501anpassung => ⟨[.verfuegungsanpassung], ⟨2020, 1, 1⟩⟩
 
-/-- **§§ 497 bis 501:** Ist die geänderte Fassung nach dieser Regel auf den Fall anzuwenden (`Uebergang484.gilt484`)?
+/-- **§§ 497 bis 501:** Ist die geänderte Fassung nach dieser Regel auf den Fall anzuwenden (`Uebergang484.gilt484`)? `ja` heißt nur, dass diese Regel die genannte Fassung zur Anwendung bringt; die Ablösung durch spätere Fassungen ist nicht gerechnet.
     * Keine eigene Stelle; die Stellen stehen bei den Regeln. -/
 def anwendbar497 (r : Regel497) (tatsachen : List (Ereignis484 × KalenderTag)) : Wertung := gilt484 (stichtag497 r) tatsachen
 
