@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
@@ -28,6 +29,9 @@ Zitate (wörtlich, Auszug):
   wöchentliche Normalarbeitszeit bis maximal zur Hälfte unterschreiten, werden verhältnismäßig angerechnet. Die Praxis muss
   absolviert worden sein: 1. in einem Dienstverhältnis einschließlich freier Dienstverträge oder 2. als persönlich ausübender
   Gewerbetreibender eines reglementierten Gewerbes oder 3. im öffentlichen Dienst.“
+* **§ 6 Abs 2 ZTG** (Auszug): „Von der praktischen Betätigung muss mindestens ein Jahr entfallen: 1. bei Absolventen des
+  Studiums der Architektur und bei Absolventen eines auf einem bautechnischen Fachgebiet gelegenen Studiums bzw.
+  Fachhochschul-Studienganges auf eine praktische Betätigung auf Baustellen […].“
 * **§ 6 Abs 4 ZTG:** „Auf die Dauer der praktischen Betätigung gemäß Abs. 1 sind Praxiszeiten, die während des Masterstudiums oder
   des letzten Abschnittes des Diplomstudiums […] absolviert wurden, bis zu einem Ausmaß von 12 Monaten anzurechnen.“
 * **§ 6 Abs 5 ZTG:** „Praktische Betätigung gemäß Abs. 1, die in Kurzarbeit erbracht wurde, wird verhältnismäßig zur tatsächlich
@@ -42,39 +46,37 @@ Abgefragt: `ris.py judikatur "Ziviltechnikergesetz" --gericht Vwgh --text` (0 Tr
 ## Befunde
 
 * **Drei Jahre Praxis (`praxis_drei_jahre_vollzeit`, `praxis_drei_jahre_halbe_zeit`):** Mit 36 Monaten Vollzeit erfüllt die
-  Praxis das Erfordernis, mit 35 Monaten nicht. Bei halber Arbeitszeit braucht es 72 Monate, weil die Anrechnung verhältnismäßig
-  ist und die Grenze bei 36 angerechneten Monaten bleibt.
-* **Unter der Hälfte keine Anrechnung (`praxis_unter_halb_nie`):** Eine Praxis mit 49 Prozent der Normalarbeitszeit zählt nie,
-  auch nicht über lange Zeit. Der Wortlaut sagt nur „bis maximal zur Hälfte“; dass darunter nichts zählt, ist eine **Lesart**.
-* **Deckel für die Praxis im Masterstudium (`studium_deckel`, `studiumAnrechnung_le`; Lesart, Annahmen 3 und 6):** Mehr als 12 Monate während des Studiums
-  zählen nie; 24 Monate im Studium und 23 danach reichen nicht (3 500 von 3 600 Hundertstel-Monaten), 24 danach reichen.
-* **Ohne Praxis keine Befugnis, auch mit allen anderen Voraussetzungen (`ohne_praxis_nicht_verleihbar`).**
-* **Ausschließungsgründe schließen aus, ohne Wertung (`ausschluss_schliesst_aus`):** Steht einer der Gründe des § 4 Abs 3 Z 1 bis 6
-  fest, ist das Ergebnis `nichtVerleihbar` bei jeder Entscheidung der Zuverlässigkeit (Z 7).
-* **Zuverlässigkeit ist eine Wertung (`offen_nur_bei_offener_wertung`):** Nur wenn alle Tatsachen feststehen und die
-  Zuverlässigkeit offen ist, ist das Ergebnis offen. Das Ergebnis ist monoton (`verleihung_monoton`).
+  Praxis das Erfordernis, mit 35 Monaten nicht. Bei halber Arbeitszeit braucht es 72 Monate.
+* **Unter der Hälfte nie ein Ja (`praxis_unter_halb_nie_ja`):** Praxis unter 50 Prozent der Normalarbeitszeit allein erfüllt
+  das Erfordernis im Modell nie sicher. Der Wortlaut nennt nur die Anrechnung „bis maximal zur Hälfte“ Unterschreitung; zu
+  weniger schweigt er, daher `offen`, wenn es mit dieser Zeit reichte.
+* **Deckel für die Praxis im Masterstudium (`studium_deckel`, `studiumAnrechnung_le`):** Mehr als 12 Monate während des Studiums
+  zählen nicht; 24 Monate im Studium und 23 danach reichen nicht, 24 danach reichen.
+* **Baustellen- bzw. Grenzvermessungsjahr (`beispiel_fachpraxis`):** Wo § 6 Abs 2 es verlangt und die Angabe fehlt, ist das
+  Ergebnis offen.
+* **Ausschließungsgründe (`ausschluss_schliesst_aus`, `insolvenz_schliesst_aus`):** Steht einer fest, ist das Ergebnis
+  `nichtVerleihbar` bei jeder Zuverlässigkeit.
+* **Offen ist monoton (`verleihung_monoton`).**
 
-**Annahmen (Lesarten):** (1) Die Praxis wird in Hundertstel-Monaten gerechnet: Monate mal Prozent der Normalarbeitszeit; die
-Anrechnung ist damit exakt, ohne Rundung (`praxisGewicht` in Hundertstel-Monaten, drei Jahre sind 3 600). (2) Eine Praxis unter
-50 Prozent zählt nicht (Lesart, siehe oben). (3) Der Deckel des Abs 4 gilt für das gewichtete Ergebnis der Studienzeit, nicht für
-die Kalendermonate. (4) Die Ausnahmen des § 4 Abs 3 Z 2 und 3 (Sanierungsplan, Zahlungsplan, Abweisung mangels Vermögens) sind bei
-der Eingabe `konkursOderInsolvenz` schon berücksichtigt: Das Modell prüft sie nicht. (5) Die Prüfung nach § 5 Abs 1 Z 3 ist eine
-Tatsache (bestanden oder nicht). (6) Lesart: Praxis außerhalb des Masterstudiums oder des letzten Abschnitts des
-Diplomstudiums zählt nicht (Umkehrschluss aus § 6 Abs 4); die Eingabe `imStudium` ist entsprechend zu setzen.
+**Annahmen (Lesarten):** (1) Die Praxis wird in Hundertstel-Monaten gerechnet (Monate mal Prozent); drei Jahre sind 3 600.
+(2) Mehr als 100 Prozent zählt nicht mehr als volle Zeit. (3) Der Deckel des Abs 4 gilt für das gewichtete Ergebnis der
+Studienzeit. (4) Die Jahresfrist des § 4 Abs 3 Z 2 und 3 wird ab dem Tag der Entscheidung gerechnet; der Jahrestag selbst ist
+offen. (5) Die Prüfung nach § 5 Abs 1 Z 3 ist eine Tatsache. (6) Praxis außerhalb des Masterstudiums oder des letzten Abschnitts
+des Diplomstudiums zählt nicht (Umkehrschluss aus § 6 Abs 4); die Eingabe `imStudium` ist entsprechend zu setzen.
+(7) § 4 Abs 1 sagt, wem zu verleihen ist; für andere Personen gibt das Modell `offen`.
 
 ## Nicht modelliert
 
-* Die Staatsangehörigkeit im Einzelnen (§ 4 Abs 1 Z 2: Familienangehörige, Abs 2) und die Gleichstellung nach Z 4: nur als Wahrheitswert.
+* Die Staatsangehörigkeit im Einzelnen (§ 4 Abs 1 Z 2 bis 4, Abs 2).
 * Die Fachgebiete des Studiums (§ 5 Abs 2), die Nostrifizierung (§ 5 Abs 3) und die Berufsqualifikationen (§ 5 Abs 4).
-* Die Bauplatz- und Vermessungspraxis nach § 6 Abs 2 (mindestens ein Jahr auf Baustellen oder in der Grenzvermessung) und die
-  Gleichstellung nach § 6 Abs 3 (Beschäftigungsverbot nach dem Mutterschutzgesetz, Leistungen aus dem Versicherungsfall Mutterschaft).
-* Die Ziviltechnikerprüfung im Einzelnen (§ 7: Zulassung, Gegenstände, Kommission) und das Verfahren der Verleihung.
-* Die Ausschließungsgründe des § 4 Abs 3 Z 1 bis 6 als Rechtsfolgen (Aberkennung, Verurteilung nach § 16 Abs 1 Z 2): nur Wahrheitswerte.
+* Die Gleichstellung nach § 6 Abs 3 (Beschäftigungsverbot nach dem Mutterschutzgesetz, Leistungen aus dem Versicherungsfall
+  Mutterschaft).
+* Die Ziviltechnikerprüfung im Einzelnen (§ 7) und das Verfahren der Verleihung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 4, 5, 6 ZTG 2019 (Verleihung, drei Jahre Praxis, Studiendeckel) | `praxis_drei_jahre_halbe_zeit`, `studium_deckel`, `verleihung_monoton`, `ausschluss_schliesst_aus`
+-- Modultabelle: §§ 4, 5, 6 ZTG 2019 (Verleihung, drei Jahre Praxis, Studiendeckel) | `praxis_drei_jahre_halbe_zeit`, `praxis_unter_halb_nie_ja`, `studium_deckel`, `verleihung_monoton`, `ausschluss_schliesst_aus`
 
 namespace AustrianLawLean.ZTG.Befugnis
 
@@ -82,70 +84,108 @@ open Grundlagen
 open Grundlagen.WertungSchnittstelle
 
 /-- Ein Block praktischer Betätigung. `monate` sind Kalendermonate, `anteil` die Prozent der Normalarbeitszeit (Kurzarbeit:
-    der tatsächlich geleisteten Arbeitszeit, § 6 Abs 5). `imStudium` nur für Praxis im Masterstudium oder im letzten Abschnitt des Diplomstudiums (§ 6 Abs 4); `art` nach § 6 Abs 1 Z 1 bis 3. -/
+    der tatsächlich geleisteten Arbeitszeit, § 6 Abs 5). `imStudium` nur für Praxis im Masterstudium oder im letzten
+    Abschnitt des Diplomstudiums (§ 6 Abs 4); `zaehlendeArt`: eine der Arten des § 6 Abs 1 Z 1 bis 3. -/
 structure Praxisblock where
   monate : Nat
   anteil : Nat
   imStudium : Bool
-  art : Bool
+  zaehlendeArt : Bool
   deriving Repr
 
-/-- § 6 Abs 1 und 5, in Hundertstel-Monaten (Monate mal Prozent): Zeit mit mindestens der halben Normalarbeitszeit
-    wird verhältnismäßig angerechnet, darunter nicht (Lesart). Nur die Arten des § 6 Abs 1 Z 1 bis 3 zählen. -/
-def Praxisblock.gewicht (p : Praxisblock) : Nat :=
-  if p.art = true ∧ 50 ≤ p.anteil then p.monate * p.anteil else 0
+/-- § 6 Abs 1 und 5, in Hundertstel-Monaten. `auchUnterHalb = false`: nur Zeit mit mindestens der halben
+    Normalarbeitszeit; `true`: auch die Zeit darunter, verhältnismäßig (dazu schweigt der Text). -/
+def Praxisblock.gewicht (auchUnterHalb : Bool) (p : Praxisblock) : Nat :=
+  if p.zaehlendeArt = true ∧ (auchUnterHalb = true ∨ 50 ≤ p.anteil) then p.monate * min p.anteil 100 else 0
 
 /-- § 6 Abs 4 Satz 1: Praxiszeiten im Masterstudium oder im letzten Abschnitt des Diplomstudiums zählen höchstens 12 Monate
     (1 200 Hundertstel-Monate). -/
-def studiumAnrechnung (ps : List Praxisblock) : Nat :=
-  min 1200 ((ps.filter (fun p => p.imStudium)).map Praxisblock.gewicht).sum
+def studiumAnrechnung (u : Bool) (ps : List Praxisblock) : Nat :=
+  min 1200 ((ps.filter (fun p => p.imStudium)).map (Praxisblock.gewicht u)).sum
 
 /-- § 6 Abs 1 Satz 1, nach Abschluss des Studiums zurückgelegt: alle übrigen Praxiszeiten. -/
-def nachStudium (ps : List Praxisblock) : Nat :=
-  ((ps.filter (fun p => !p.imStudium)).map Praxisblock.gewicht).sum
+def nachStudium (u : Bool) (ps : List Praxisblock) : Nat :=
+  ((ps.filter (fun p => !p.imStudium)).map (Praxisblock.gewicht u)).sum
 
 /-- Die angerechnete Praxis in Hundertstel-Monaten (§ 6 Abs 1, 4, 5). -/
-def praxisGewicht (ps : List Praxisblock) : Nat :=
-  studiumAnrechnung ps + nachStudium ps
+def praxisGewicht (u : Bool) (ps : List Praxisblock) : Nat :=
+  studiumAnrechnung u ps + nachStudium u ps
 
-/-- § 6 Abs 1 Satz 1: „mindestens drei Jahre“, also 36 Monate, das sind 3 600 Hundertstel-Monate. -/
-def praxisErfuellt (ps : List Praxisblock) : Bool :=
-  decide (3600 ≤ praxisGewicht ps)
+/-- § 6 Abs 1 Satz 1: „mindestens drei Jahre“, also 3 600 Hundertstel-Monate. `ja`, wenn es mit der Zeit ab halber
+    Normalarbeitszeit reicht; `offen`, wenn erst mit der Zeit darunter; sonst `nein`. -/
+def praxisErfuellt (ps : List Praxisblock) : Grundlagen.Wertung.Wertung :=
+  if 3600 ≤ praxisGewicht false ps then .ja else if 3600 ≤ praxisGewicht true ps then .offen else .nein
 
-/-- Befund (§ 6 Abs 4): Die Anrechnung während des Studiums ist durch 1 200 Hundertstel-Monate (12 Monate) gedeckelt. -/
-theorem studiumAnrechnung_le (ps : List Praxisblock) : studiumAnrechnung ps ≤ 1200 :=
+/-- Befund (ausgewiesen; § 6 Abs 4): Die Anrechnung während des Studiums ist durch 1 200 Hundertstel-Monate gedeckelt. -/
+theorem studiumAnrechnung_le (u : Bool) (ps : List Praxisblock) : studiumAnrechnung u ps ≤ 1200 :=
   Nat.min_le_left _ _
 
 /-- Beispiele zu § 6 Abs 1, Vollzeit: 36 Monate genügen, 35 nicht. -/
 theorem praxis_drei_jahre_vollzeit :
-    praxisErfuellt [⟨36, 100, false, true⟩] = true ∧ praxisErfuellt [⟨35, 100, false, true⟩] = false := by
+    praxisErfuellt [⟨36, 100, false, true⟩] = .ja ∧ praxisErfuellt [⟨35, 100, false, true⟩] = .nein := by
   decide
 
-/-- Befund (§ 6 Abs 1, verhältnismäßige Anrechnung): Die Grenze liegt bei halber Arbeitszeit bei 72 Monaten, bei 71 fehlt
-    ein Monat. Die Anrechnung ist exakt, ohne Rundung. -/
+/-- Befund (§ 6 Abs 1, verhältnismäßige Anrechnung): Bei halber Arbeitszeit liegt die Grenze bei 72 Monaten; bei 71 fehlt
+    ein halber Vollzeitmonat. -/
 theorem praxis_drei_jahre_halbe_zeit :
-    praxisErfuellt [⟨72, 50, false, true⟩] = true ∧ praxisErfuellt [⟨71, 50, false, true⟩] = false := by
+    praxisErfuellt [⟨72, 50, false, true⟩] = .ja ∧ praxisErfuellt [⟨71, 50, false, true⟩] = .nein := by
   decide
 
-/-- Befund (§ 6 Abs 1, Lesart): Eine Praxis unter der halben Normalarbeitszeit wird nicht angerechnet, auch nicht über
-    viele Jahre. -/
-theorem praxis_unter_halb_nie :
-    praxisErfuellt [⟨120, 49, false, true⟩] = false := by
+/-- Befund (§ 6 Abs 1, Allaussage): Ein Block unter der halben Normalarbeitszeit ergibt nie ein `ja`, wie lange er auch
+    dauert. -/
+theorem praxis_unter_halb_nie_ja (m a : Nat) (h : a < 50) (s : Bool) :
+    praxisErfuellt [⟨m, a, s, true⟩] ≠ .ja := by
+  have hw : praxisGewicht false [⟨m, a, s, true⟩] = 0 := by
+    have : ¬ 50 ≤ a := by omega
+    cases s <;> simp [praxisGewicht, studiumAnrechnung, nachStudium, Praxisblock.gewicht, this]
+  unfold praxisErfuellt
+  rw [hw]
+  split
+  · omega
+  · split <;> simp
+
+/-- Beispiel: 120 Monate zu 49 Prozent wären verhältnismäßig mehr als drei Jahre (offen), 60 Monate nicht. -/
+theorem praxis_unter_halb_beispiel :
+    praxisErfuellt [⟨120, 49, false, true⟩] = .offen ∧ praxisErfuellt [⟨60, 49, false, true⟩] = .nein := by
   decide
 
 /-- Befund (§ 6 Abs 4): 24 Monate im Studium zählen nur 12. Mit 23 weiteren Monaten nach dem Studium fehlt die
-    Befugnis, mit 24 weiteren genügt es. -/
+    Praxis, mit 24 weiteren genügt es. -/
 theorem studium_deckel :
-    praxisErfuellt [⟨24, 100, true, true⟩, ⟨23, 100, false, true⟩] = false ∧
-    praxisErfuellt [⟨24, 100, true, true⟩, ⟨24, 100, false, true⟩] = true := by
+    praxisErfuellt [⟨24, 100, true, true⟩, ⟨23, 100, false, true⟩] = .nein ∧
+    praxisErfuellt [⟨24, 100, true, true⟩, ⟨24, 100, false, true⟩] = .ja := by
   decide
 
-/-- Befund (§ 6 Abs 1 Z 1 bis 3): Praxis, die nicht in einem der drei Arten geleistet wurde, zählt nicht. -/
+/-- Befund (§ 6 Abs 1 Z 1 bis 3): Praxis, die nicht in einer der drei Arten geleistet wurde, zählt nicht. -/
 theorem praxis_art_zaehlt :
-    praxisErfuellt [⟨36, 100, false, false⟩] = false := by
+    praxisErfuellt [⟨36, 100, false, false⟩] = .nein := by
   decide
 
 /-! ## Verleihung (§ 4 Abs 1 und 3, § 5 Abs 1) -/
+
+/-- Konkurs oder mangels Vermögens nicht eröffnetes Verfahren (§ 4 Abs 3 Z 2 und 3). -/
+inductive Insolvenz where
+  | keine
+  /-- Z 2 erster Fall: Der Konkurs ist anhängig. -/
+  | anhaengig
+  /-- Z 2: eröffnet am Tag `am`; `durchPlanAufgehoben`: durch vollständige Erfüllung eines Sanierungsplanes oder nach
+      Bestätigung eines Zahlungsplanes aufgehoben. -/
+  | eroeffnet (am : Datum) (durchPlanAufgehoben : Bool)
+  /-- Z 3: am Tag `am` mangels kostendeckenden Vermögens nicht eröffnet oder aufgehoben. -/
+  | mangelsVermoegen (am : Datum)
+  deriving Repr
+
+/-- „Innerhalb der letzten drei Jahre“: vor dem dritten Jahrestag `ja`, am Jahrestag `offen`, danach `nein`. -/
+def innerhalbDreiJahre (am heute : Datum) : Grundlagen.Wertung.Wertung :=
+  if Datum.lt heute (Datum.plusJahre am 3) then .ja
+  else if Datum.le heute (Datum.plusJahre am 3) then .offen else .nein
+
+/-- § 4 Abs 3 Z 2 und 3: Ist die Person wegen Insolvenz am Tag `heute` ausgeschlossen? -/
+def insolvenzAusschluss : Insolvenz → Datum → Grundlagen.Wertung.Wertung
+  | .keine, _ => .nein
+  | .anhaengig, _ => .ja
+  | .eroeffnet am plan, heute => if plan then .nein else innerhalbDreiJahre am heute
+  | .mangelsVermoegen am, heute => innerhalbDreiJahre am heute
 
 /-- Die Bewerberin oder der Bewerber. Tatsachen sind Pflichtfelder ohne Voreinstellung. Die Zuverlässigkeit (§ 4
     Abs 3 Z 7) ist kein Feld, sondern das Argument `w` von `verleihung`. -/
@@ -154,14 +194,20 @@ structure Bewerber where
   staatsangehoerigkeit : Bool
   /-- § 5 Abs 1 Z 1 und Abs 2: Studium des angestrebten Fachgebiets. -/
   studium : Bool
-  /-- § 5 Abs 1 Z 2, § 6: praktische Betätigung. -/
+  /-- § 5 Abs 1 Z 2, § 6 Abs 1: praktische Betätigung. -/
   praxis : List Praxisblock
+  /-- § 6 Abs 2: Das Studium ist eines, für das ein Jahr Baustellen- oder Grenzvermessungspraxis verlangt ist. -/
+  fachpraxisVorgeschrieben : Bool
+  /-- § 6 Abs 2: Monate solcher Praxis; `none`: nicht angegeben. -/
+  fachpraxisMonate : Option Nat
   /-- § 5 Abs 1 Z 3, § 7: Ziviltechnikerprüfung erfolgreich abgelegt. -/
   pruefungBestanden : Bool
   /-- § 4 Abs 3 Z 1: nicht die volle Handlungsfähigkeit. -/
   handlungsunfaehig : Bool
-  /-- § 4 Abs 3 Z 2 und 3: Konkurs oder Insolvenz, soweit die Ausnahmen nicht greifen (Eingabe: bereits bereinigt). -/
-  konkursOderInsolvenz : Bool
+  /-- § 4 Abs 3 Z 2 und 3. -/
+  insolvenz : Insolvenz
+  /-- Tag, an dem die Voraussetzungen beurteilt werden. -/
+  stichtag : Datum
   /-- § 4 Abs 3 Z 4: Befugnis nach § 16 Abs 2 Z 2 aberkannt. -/
   befugnisAberkannt : Bool
   /-- § 4 Abs 3 Z 5: öffentliches Dienstverhältnis des Dienststandes (Lehrer ausgenommen). -/
@@ -171,37 +217,44 @@ structure Bewerber where
   /-- § 4 Abs 3 Z 5 zweiter Teil: aus dem öffentlichen Dienst aufgrund eines Disziplinarerkenntnisses entlassen. -/
   disziplinarEntlassen : Bool
 
-/-- Das Ergebnis: Die Befugnis ist zu verleihen, nicht zu verleihen oder offen (nur bei offener Zuverlässigkeit). -/
+/-- Das Ergebnis: Die Befugnis ist zu verleihen, nicht zu verleihen oder offen. -/
 inductive Verleihung where
-  /-- Zu verleihen: alle Voraussetzungen stehen fest, die Zuverlässigkeit ist bejaht. -/
   | verleihbar
-  /-- Nicht zu verleihen: eine Voraussetzung fehlt oder ein Ausschließungsgrund liegt vor, oder die Zuverlässigkeit ist verneint. -/
   | nichtVerleihbar
-  /-- Offen: nur die Zuverlässigkeit (§ 4 Abs 3 Z 7) ist als Wertung offen. -/
   | offen
   deriving DecidableEq, Repr
 
 /-- Der Ausgang ist offen oder entschieden; nur `offen` ist offen. -/
 instance : Verfeinerbar Verleihung := Verfeinerbar.flach .offen
 
-/-- § 4 Abs 3 Z 1 bis 6: Kein Ausschließungsgrund liegt fest vor. -/
+/-- § 4 Abs 3 Z 1, 4, 5 und 6: Keiner dieser Ausschließungsgründe liegt vor (Z 2 und 3: `insolvenzAusschluss`). -/
 def ausschlussFrei (b : Bewerber) : Bool :=
-  !b.handlungsunfaehig && !b.konkursOderInsolvenz && !b.befugnisAberkannt && !b.oeffentlichDienstverhaeltnis &&
+  !b.handlungsunfaehig && !b.befugnisAberkannt && !b.oeffentlichDienstverhaeltnis &&
     !b.verurteilung && !b.disziplinarEntlassen
 
-/-- Alle Tatsachen der § 4 Abs 1, § 5 Abs 1 und § 6 stehen fest und kein Ausschließungsgrund liegt vor. -/
-def tatsachenErfuellt (b : Bewerber) : Bool :=
-  b.staatsangehoerigkeit && b.studium && praxisErfuellt b.praxis && b.pruefungBestanden && ausschlussFrei b
+/-- § 6 Abs 2: das Jahr Fachpraxis. -/
+def fachpraxisErfuellt (b : Bewerber) : Grundlagen.Wertung.Wertung :=
+  if b.fachpraxisVorgeschrieben then
+    match b.fachpraxisMonate with
+    | some n => if 12 ≤ n then .ja else .nein
+    | none => .offen
+  else .ja
 
-/-- § 4 Abs 1 und 3, § 5 Abs 1: Verleihung als Funktion der Zuverlässigkeit `w`. Fehlt eine Tatsache, ist das Ergebnis
-    `nichtVerleihbar` ohne Rücksicht auf `w`. -/
+/-- Alle Voraussetzungen außer der Zuverlässigkeit: feststehende Mängel gehen vor. -/
+def voraussetzungen (b : Bewerber) : Grundlagen.Wertung.Wertung :=
+  Grundlagen.Wertung.Wertung.und
+    (Grundlagen.Wertung.Wertung.ofBool (b.studium && b.pruefungBestanden && ausschlussFrei b))
+    (Grundlagen.Wertung.Wertung.und (if b.staatsangehoerigkeit then .ja else .offen)
+      (Grundlagen.Wertung.Wertung.und (praxisErfuellt b.praxis)
+        (Grundlagen.Wertung.Wertung.und (fachpraxisErfuellt b)
+          (Grundlagen.Wertung.Wertung.nicht (insolvenzAusschluss b.insolvenz b.stichtag)))))
+
+/-- § 4 Abs 1 und 3, § 5 Abs 1: Verleihung als Funktion der Zuverlässigkeit `w`. -/
 def verleihung (b : Bewerber) (w : Grundlagen.Wertung.Wertung) : Verleihung :=
-  if tatsachenErfuellt b then
-    match w with
-    | .ja => .verleihbar
-    | .nein => .nichtVerleihbar
-    | .offen => .offen
-  else .nichtVerleihbar
+  match Grundlagen.Wertung.Wertung.und (voraussetzungen b) w with
+  | .ja => .verleihbar
+  | .nein => .nichtVerleihbar
+  | .offen => .offen
 
 /-- Die Antwort als Wertung (W-Sicht). -/
 def verliehenW : Verleihung → Grundlagen.Wertung.Wertung
@@ -209,67 +262,93 @@ def verliehenW : Verleihung → Grundlagen.Wertung.Wertung
   | .nichtVerleihbar => .nein
   | .offen => .offen
 
-/-- Befund (§ 4 Abs 3): Ein feststehender Ausschließungsgrund schließt aus, egal wie die Zuverlässigkeit zu werten ist. -/
+/-- Befund (§ 4 Abs 3 Z 1, 4 bis 6): Ein feststehender Ausschließungsgrund schließt aus. -/
 theorem ausschluss_schliesst_aus (b : Bewerber) (h : ausschlussFrei b = false) (w : Grundlagen.Wertung.Wertung) :
     verleihung b w = .nichtVerleihbar := by
-  simp [verleihung, tatsachenErfuellt, h]
+  have hv : voraussetzungen b = .nein := by
+    simp [voraussetzungen, h, Grundlagen.Wertung.Wertung.ofBool, Grundlagen.Wertung.Wertung.und]
+  simp [verleihung, hv, Grundlagen.Wertung.Wertung.und]
 
-/-- Befund (§ 6 Abs 1): Ohne ausreichende Praxis ist die Befugnis nicht zu verleihen, mit allen anderen Voraussetzungen. -/
-theorem ohne_praxis_nicht_verleihbar (b : Bewerber) (h : praxisErfuellt b.praxis = false)
+/-- Befund (§ 4 Abs 3 Z 2 und 3): Ein feststehender Insolvenzausschluss schließt aus. -/
+theorem insolvenz_schliesst_aus (b : Bewerber) (h : insolvenzAusschluss b.insolvenz b.stichtag = .ja)
     (w : Grundlagen.Wertung.Wertung) : verleihung b w = .nichtVerleihbar := by
-  simp [verleihung, tatsachenErfuellt, h]
+  have hv : voraussetzungen b = .nein := by
+    unfold voraussetzungen
+    rw [h]
+    cases (b.studium && b.pruefungBestanden && ausschlussFrei b) <;> cases b.staatsangehoerigkeit <;>
+      cases praxisErfuellt b.praxis <;> cases fachpraxisErfuellt b <;> rfl
+  simp [verleihung, hv, Grundlagen.Wertung.Wertung.und]
 
-/-- Befund (§ 4 Abs 3 Z 7): `offen` entsteht nur bei offener Zuverlässigkeit. -/
-theorem offen_nur_bei_offener_wertung (b : Bewerber) (w : Grundlagen.Wertung.Wertung)
-    (h : verleihung b w = .offen) : tatsachenErfuellt b = true ∧ w = .offen := by
-  by_cases hc : tatsachenErfuellt b = true
-  · refine ⟨hc, ?_⟩
-    cases w <;> simp [verleihung, hc] at h ⊢
-  · simp [verleihung, hc] at h
+/-- Befund (§ 6 Abs 1): Steht fest, dass die Praxis nicht reicht, ist die Befugnis nicht zu verleihen. -/
+theorem ohne_praxis_nicht_verleihbar (b : Bewerber) (h : praxisErfuellt b.praxis = .nein)
+    (w : Grundlagen.Wertung.Wertung) : verleihung b w = .nichtVerleihbar := by
+  have hv : voraussetzungen b = .nein := by
+    unfold voraussetzungen
+    rw [h]
+    cases (b.studium && b.pruefungBestanden && ausschlussFrei b) <;> cases b.staatsangehoerigkeit <;> rfl
+  simp [verleihung, hv, Grundlagen.Wertung.Wertung.und]
 
 /-- Befund (Monotonie): Verfeinert sich die Zuverlässigkeit, verfeinert sich das Ergebnis. -/
 theorem verleihung_monoton (b : Bewerber) : Monoton (fun w => verleihung b w) := by
   intro v v' h
   obtain hv | hv : v = .offen ∨ v = v' := h
   · subst hv
-    by_cases hc : tatsachenErfuellt b = true
-    · left
-      simp [verleihung, hc]
-    · right
-      cases v' <;> simp [verleihung, hc]
+    cases hc : voraussetzungen b
+    · exact Or.inl (show verleihung b .offen = .offen by simp [verleihung, hc, Grundlagen.Wertung.Wertung.und])
+    · exact Or.inr (by cases v' <;> simp [verleihung, hc, Grundlagen.Wertung.Wertung.und])
+    · exact Or.inl (show verleihung b .offen = .offen by simp [verleihung, hc, Grundlagen.Wertung.Wertung.und])
   · subst hv
     exact Or.inr rfl
 
+/-- Satz: Stehen alle übrigen Voraussetzungen fest, führen `ja` und `nein` zu verschiedenen Ausgängen. -/
+theorem verleihung_verschieden_ja_nein (b : Bewerber) (h : voraussetzungen b = .ja) :
+    verleihung b .ja ≠ verleihung b .nein := by
+  simp [verleihung, h, Grundlagen.Wertung.Wertung.und]
+
 /-! ## Beispiele -/
 
-/-- Eine Architektin mit Studium, drei Jahren Vollzeitpraxis nach dem Studium und bestandener Prüfung. -/
+/-- Eine Architektin mit Studium, drei Jahren Vollzeitpraxis (davon zwölf Monate auf Baustellen) und bestandener Prüfung. -/
 def architektin : Bewerber :=
   { staatsangehoerigkeit := true, studium := true, praxis := [⟨36, 100, false, true⟩],
-    pruefungBestanden := true, handlungsunfaehig := false, konkursOderInsolvenz := false,
+    fachpraxisVorgeschrieben := true, fachpraxisMonate := some 12,
+    pruefungBestanden := true, handlungsunfaehig := false, insolvenz := .keine, stichtag := ⟨2026, 12, 16⟩,
     befugnisAberkannt := false, oeffentlichDienstverhaeltnis := false, verurteilung := false,
     disziplinarEntlassen := false }
 
-/-- Beispiele für jeden Ausgang von `verleihung` (und zugleich die Probe der Zuverlässigkeit). -/
+/-- Beispiele für jeden Ausgang von `verleihung`. -/
 example :
     verleihung architektin .ja = .verleihbar ∧
     verleihung architektin .offen = .offen ∧
     verleihung architektin .nein = .nichtVerleihbar := by
-  decide
+  decide +kernel
 
-/-- Beispiel: Mit 35 Monaten Praxis ist die Befugnis trotz bejahter Zuverlässigkeit nicht zu verleihen. -/
-example : verleihung { architektin with praxis := [⟨35, 100, false, true⟩] } .ja = .nichtVerleihbar := by
-  decide
+/-- § 6 Abs 2: Mit elf Monaten auf Baustellen nicht, ohne Angabe offen; wo das Jahr nicht vorgeschrieben ist, genügt es. -/
+theorem beispiel_fachpraxis :
+    verleihung { architektin with fachpraxisMonate := some 11 } .ja = .nichtVerleihbar ∧
+    verleihung { architektin with fachpraxisMonate := none } .ja = .offen ∧
+    verleihung { architektin with fachpraxisVorgeschrieben := false, fachpraxisMonate := none } .ja = .verleihbar := by
+  decide +kernel
 
-/-- Beispiel: Eine Verurteilung nach § 16 Abs 1 Z 2 schließt aus, auch bei offener Zuverlässigkeit (§ 4 Abs 3 Z 6). -/
-example : verleihung { architektin with verurteilung := true } .offen = .nichtVerleihbar := by
-  decide
+/-- § 4 Abs 3 Z 2 und 3: Konkurseröffnung am 16. Dezember 2023 (Jahrestag: offen), einen Tag später eröffnet (noch innerhalb),
+    einen Tag früher (vorbei); mit erfülltem Sanierungsplan kein Ausschluss. -/
+example :
+    verleihung { architektin with insolvenz := .eroeffnet ⟨2023, 12, 16⟩ false } .ja = .offen ∧
+    verleihung { architektin with insolvenz := .eroeffnet ⟨2023, 12, 17⟩ false } .ja = .nichtVerleihbar ∧
+    verleihung { architektin with insolvenz := .eroeffnet ⟨2023, 12, 15⟩ false } .ja = .verleihbar ∧
+    verleihung { architektin with insolvenz := .eroeffnet ⟨2025, 1, 1⟩ true } .ja = .verleihbar ∧
+    verleihung { architektin with insolvenz := .anhaengig } .ja = .nichtVerleihbar ∧
+    verleihung { architektin with insolvenz := .mangelsVermoegen ⟨2025, 1, 1⟩ } .ja = .nichtVerleihbar := by
+  decide +kernel
 
-/-- Beispiel: Wer nach einem Disziplinarerkenntnis aus dem öffentlichen Dienst entlassen wurde, ist ausgeschlossen (§ 4 Abs 3 Z 5
-    zweiter Teil), auch wenn alle übrigen Tatsachen stimmen. -/
-example : verleihung { architektin with disziplinarEntlassen := true } .ja = .nichtVerleihbar := by
-  decide
+/-- Mit 35 Monaten Praxis nicht; Verurteilung und Disziplinarentlassung schließen aus; ohne einen Fall des § 4 Abs 1 offen. -/
+example :
+    verleihung { architektin with praxis := [⟨35, 100, false, true⟩] } .ja = .nichtVerleihbar ∧
+    verleihung { architektin with verurteilung := true } .offen = .nichtVerleihbar ∧
+    verleihung { architektin with disziplinarEntlassen := true } .ja = .nichtVerleihbar ∧
+    verleihung { architektin with staatsangehoerigkeit := false } .ja = .offen := by
+  decide +kernel
 
-/-- Beispiel (W-Sicht): verleihbar ist `ja`, nicht zu verleihen ist `nein`, offen bleibt offen. -/
+/-- W-Sicht. -/
 example : verliehenW .verleihbar = .ja ∧ verliehenW .nichtVerleihbar = .nein ∧ verliehenW .offen = .offen := by
   decide
 

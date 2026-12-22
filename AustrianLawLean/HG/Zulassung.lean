@@ -73,8 +73,8 @@ Abfragen siehe `HG/Fristen.lean`). Das Modell setzt nur den Wortlaut um.
 * Der Ablauf von „zwei Studienjahren“ (Abs 6 letzter Satz) als Datum: Der Begriff „Studienjahr“ ist hier nicht
   gerechnet, das Modell nennt nur die Sperre (`gesperrtZweiStudienjahre`).
 * Bei Z 3 (letzte Wiederholung) gilt die Sperre nach dem Wortlaut „an der Pädagogischen Hochschule“ bzw. den beteiligten
-  Bildungseinrichtungen; das Modell fragt dort nicht nach der Hochschule und gilt daher nur für die neuerliche Zulassung
-  an derselben Hochschule (Annahme der Eingabe).
+  Bildungseinrichtungen. Zur neuerlichen Zulassung an einer anderen Pädagogischen Hochschule sagt Satz 1 nichts; das
+  Modell gibt dort `offen`.
 * Gemeinsam eingerichtete Studien (Abs 6): hier wird „Pädagogische Hochschule“ so gelesen, dass sie die beteiligten
   Bildungseinrichtungen einschließt.
 
@@ -194,7 +194,7 @@ inductive Sperre where
   | gesperrt
   /-- Die neuerliche Zulassung ist erst nach Ablauf von zwei Studienjahren zulässig (Z 2a). -/
   | gesperrtZweiStudienjahre
-  /-- Es hängt davon ab, ob die Gefährdung (Z 8) noch festgestellt werden kann, und das ist offen. -/
+  /-- Offen: die Gefährdung (Z 8) ist offen, oder der Text schweigt (Z 3 an einer anderen Hochschule). -/
   | offen
   deriving DecidableEq, Repr
 
@@ -210,13 +210,17 @@ structure Neuzulassung where
   /-- Satz 5: Es ist dasselbe Studium an derselben Pädagogischen Hochschule (bzw. denselben beteiligten
       Bildungseinrichtungen). -/
   dasselbeStudiumDieselbeHochschule : Bool
+  /-- Satz 1: Die neuerliche Zulassung wird an derselben Pädagogischen Hochschule (bzw. an den beteiligten
+      Bildungseinrichtungen) begehrt. -/
+  dieselbeHochschule : Bool
   deriving DecidableEq, Repr
 
 /-- § 52 Abs 6 HG: Folge des Erlöschens aus `g` für die neuerliche Zulassung. Nur Z 2a, 3, 7 und 8 haben nach
     dem Gesetz eine Folge; für die anderen Gründe sagt Abs 6 nichts (`keineSperre`). -/
 def neuzulassung (g : Grund) (n : Neuzulassung) : Sperre :=
   match g with
-  | .letzteWiederholung => if n.dieselbePruefungVerpflichtend then .gesperrt else .keineSperre
+  | .letzteWiederholung =>
+      if n.dieselbePruefungVerpflichtend then (if n.dieselbeHochschule then .gesperrt else .offen) else .keineSperre
   | .praktikumNegativ => if n.lehramtsstudium then .gesperrt else .keineSperre
   | .ausschluss =>
       match n.gefaehrdungFeststellbar with
@@ -249,13 +253,14 @@ theorem ausschluss_offen_gdw (n : Neuzulassung) :
 
 /-- Beispiele: jeder Ausgang von `Sperre` kommt vor. -/
 theorem beispiel_neuzulassung :
-    neuzulassung .letzteWiederholung ⟨false, true, .nein, false⟩ = .gesperrt ∧
-    neuzulassung .letzteWiederholung ⟨false, false, .nein, false⟩ = .keineSperre ∧
-    neuzulassung .mindeststudienleistung ⟨false, false, .nein, true⟩ = .gesperrtZweiStudienjahre ∧
-    neuzulassung .mindeststudienleistung ⟨false, false, .nein, false⟩ = .keineSperre ∧
-    neuzulassung .ausschluss ⟨false, false, .offen, false⟩ = .offen ∧
-    neuzulassung .ausschluss ⟨false, false, .ja, false⟩ = .gesperrt ∧
-    neuzulassung .praktikumNegativ ⟨true, false, .nein, false⟩ = .gesperrt := by
+    neuzulassung .letzteWiederholung ⟨false, true, .nein, false, true⟩ = .gesperrt ∧
+    neuzulassung .letzteWiederholung ⟨false, true, .nein, false, false⟩ = .offen ∧
+    neuzulassung .letzteWiederholung ⟨false, false, .nein, false, true⟩ = .keineSperre ∧
+    neuzulassung .mindeststudienleistung ⟨false, false, .nein, true, true⟩ = .gesperrtZweiStudienjahre ∧
+    neuzulassung .mindeststudienleistung ⟨false, false, .nein, false, false⟩ = .keineSperre ∧
+    neuzulassung .ausschluss ⟨false, false, .offen, false, true⟩ = .offen ∧
+    neuzulassung .ausschluss ⟨false, false, .ja, false, true⟩ = .gesperrt ∧
+    neuzulassung .praktikumNegativ ⟨true, false, .nein, false, true⟩ = .gesperrt := by
   decide
 
 /-! ## Gleichzeitige Zulassung für dasselbe Studium (Abs 7) -/

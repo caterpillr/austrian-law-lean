@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Hochschulgesetz 2005: Zulassungsfristen und Stichtage an der Pädagogischen Hochschule (§§ 51, 55, 63a HG)
@@ -60,6 +61,10 @@ jeweils 0 Treffer. Das Modell setzt nur den Wortlaut um.
   einschließlich beider Endtage). Wer den Beginn nicht mitzählt, braucht einen Tag mehr.
 * **Das Jahr der Stichtage:** Das Modell nimmt das Kalenderjahr als Parameter, in dem der Stichtag liegt (der
   5. September 2026 für das Wintersemester 2026/27, der 5. Februar 2027 für das Sommersemester 2027).
+
+* **Stichtag an einem freien Tag:** Ob ein Stichtag, der auf Samstag, Sonntag oder Feiertag fällt, nach § 33 Abs 2 AVG
+  (§ 25 Abs 1 HG ordnet für Verfahren der Organe das AVG an) auf den nächsten Werktag rückt, sagt das Gesetz nicht. Das Modell
+  entscheidet es nicht (`bisStichtag`): bis zum Stichtag selbst `ja`, nach dem verschobenen Ende `nein`, dazwischen `offen`.
 
 ## Nicht modelliert
 
@@ -124,6 +129,24 @@ def mindestlaengeTage : Semesterart → Nat
 def fristLangGenug (s : Semesterart) (beginn ende : Datum) : Bool :=
   decide (Datum.toTag beginn + mindestlaengeTage s ≤ Datum.toTag ende + 1)
 
+/-- Liegt der Tag `tag` innerhalb der Frist bis zum Stichtag `stichtag`? `ja` bis zum Stichtag; `offen` zwischen Stichtag und
+    nächstem Werktag (Verschiebung nach § 33 Abs 2 AVG eine offene Lesart); `nein` danach. -/
+def bisStichtag (stichtag tag : Datum) : Wertung :=
+  if Datum.le tag stichtag then .ja
+  else if Fristende.rechtzeitigMitOderOhneVerschiebung stichtag tag = .nein then .nein else .offen
+
+/-- **Satz (ausgewiesen):** `ja` steht genau bis zum Stichtag selbst fest. -/
+theorem bisStichtag_ja_gdw (s t : Datum) : bisStichtag s t = .ja ↔ Datum.le t s = true := by
+  unfold bisStichtag
+  cases Datum.le t s
+  · simp only [Bool.false_eq_true, ↓reduceIte, iff_false]
+    split <;> simp
+  · simp
+
+/-- Lesart ohne den Tag des Fristbeginns: Die Länge wird erst ab dem Tag nach `beginn` gezählt. -/
+def fristLangGenugOhneBeginntag (s : Semesterart) (beginn ende : Datum) : Bool :=
+  decide (Datum.toTag beginn + mindestlaengeTage s ≤ Datum.toTag ende)
+
 /-! ## Sätze über die Stichtage -/
 
 /-- **Satz:** Die allgemeine Zulassungsfrist für Bachelorstudien endet in jedem Jahr vor dem Ende der
@@ -161,12 +184,14 @@ theorem fristLangGenug_frueher (s : Semesterart) (b b' e : Datum)
   simp only [fristLangGenug, decide_eq_true_eq] at *
   omega
 
-/-- Beispiel: Die Meldefrist für das Wintersemester 2026/27 endet am 31. Oktober 2026 (ein Samstag). Sie darf
-    spätestens am 6. September 2026 beginnen (55 Tage davor, beide Endtage mitgezählt = 56 Tage); ein Beginn am
-    7. September ist zu kurz. -/
+/-- Beispiel: Die Meldefrist für das Wintersemester 2026/27 endet am 31. Oktober 2026 (ein Samstag). Mit beiden Endtagen
+    gezählt darf sie spätestens am 6. September 2026 beginnen; ein Beginn am 7. September ist zu kurz. Nach der anderen
+    Zählweise (ohne den Tag des Beginns) wäre schon der 6. September zu spät. -/
 theorem beispiel_letzter_beginn_winter :
     fristLangGenug .winter ⟨2026, 9, 6⟩ (nachfristEnde .winter 2026) = true ∧
-    fristLangGenug .winter ⟨2026, 9, 7⟩ (nachfristEnde .winter 2026) = false := by
+    fristLangGenug .winter ⟨2026, 9, 7⟩ (nachfristEnde .winter 2026) = false ∧
+    fristLangGenugOhneBeginntag .winter ⟨2026, 9, 6⟩ (nachfristEnde .winter 2026) = false ∧
+    fristLangGenugOhneBeginntag .winter ⟨2026, 9, 5⟩ (nachfristEnde .winter 2026) = true := by
   decide
 
 /-- Beispiel: Die allgemeine Zulassungsfrist für das Wintersemester 2026/27 (Ende 5. September) darf spätestens
@@ -206,52 +231,52 @@ def Ausnahmegrund.liegtVor (s : Semesterart) (j : Nat) : Ausnahmegrund → Wertu
   | .aufenthaltsberechtigung v => if v = .nein then .ja else .offen
   | .keiner => .offen
 
-/-- § 51 Abs 1 Satz 4 und Abs 3 HG: Kann der Antrag auf Zulassung zu einem Bachelorstudium am Tag `antrag`
-    noch gestellt werden? Bis zum Ende der allgemeinen Zulassungsfrist `ja`; danach bis zum Ende der Nachfrist
-    nur im benannten Ausnahmefall `ja`, sonst `offen` (das Rektorat kann weitere Ausnahmefälle festlegen); nach
-    dem Ende der Nachfrist `nein`. -/
-def zulassungMoeglich (s : Semesterart) (j : Nat) (antrag : Datum) (g : Ausnahmegrund) : Wertung :=
-  if Datum.le antrag (zulassungsfristEnde s j) then .ja
-  else if Datum.le antrag (nachfristEnde s j) then g.liegtVor s j
-  else .nein
+/-- § 51 Abs 1 Satz 4 und Abs 3 HG: Darf die Zulassung zu einem Bachelorstudium am Tag `tag` erfolgen? Bis zum Ende der
+    allgemeinen Zulassungsfrist `ja`; danach bis zum Ende der Nachfrist nur im benannten Ausnahmefall `ja`, sonst
+    `offen` (das Rektorat kann weitere Ausnahmefälle festlegen); nach dem Ende der Nachfrist `nein`. Fällt ein Stichtag auf
+    einen freien Tag, bleibt die Zeit bis zum nächsten Werktag `offen` (`bisStichtag`). Gemeint ist der Tag der Zulassung,
+    nicht der Antragstellung; eine eigene Antragsfrist nennt Abs 3 nicht. -/
+def zulassungMoeglich (s : Semesterart) (j : Nat) (tag : Datum) (g : Ausnahmegrund) : Wertung :=
+  Wertung.oder (bisStichtag (zulassungsfristEnde s j) tag)
+    (Wertung.und (bisStichtag (nachfristEnde s j) tag) (g.liegtVor s j))
 
-/-- Hilfssatz: `a ≤ b` und `b < c` ergibt `a ≤ c` (kalendarische Ordnung). -/
-theorem le_of_le_of_lt {a b c : Datum} (h1 : Datum.le a b = true) (h2 : Datum.lt b c = true) :
-    Datum.le a c = true := by
-  simp only [Datum.le, Datum.lt, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at *
-  omega
-
-/-- **Satz:** Nach dem Ende der Nachfrist ist die späte Zulassung in keinem Ausnahmefall mehr möglich. -/
-theorem nach_nachfrist_nein (s : Semesterart) (j : Nat) (antrag : Datum) (g : Ausnahmegrund)
-    (h : Datum.lt (nachfristEnde s j) antrag = true) : zulassungMoeglich s j antrag g = .nein := by
-  have h1 : Datum.le antrag (nachfristEnde s j) = false := Datum.le_eq_false_of_lt _ _ h
-  have h2 : Datum.le antrag (zulassungsfristEnde s j) = false := by
-    cases hh : Datum.le antrag (zulassungsfristEnde s j)
-    · rfl
-    · have := le_of_le_of_lt hh (zulassungsfrist_vor_nachfrist s j)
-      simp [h1] at this
-  simp [zulassungMoeglich, h1, h2]
+/-- **Satz (ausgewiesen):** Ist der Tag nach beiden Stichtagen auch nach der großzügigeren Lesart vorbei, ist die
+    Zulassung in keinem Ausnahmefall mehr möglich. -/
+theorem nach_nachfrist_nein (s : Semesterart) (j : Nat) (tag : Datum) (g : Ausnahmegrund)
+    (h1 : bisStichtag (zulassungsfristEnde s j) tag = .nein)
+    (h2 : bisStichtag (nachfristEnde s j) tag = .nein) : zulassungMoeglich s j tag g = .nein := by
+  simp [zulassungMoeglich, h1, h2, Wertung.und, Wertung.oder]
 
 /-- **Satz:** Ohne benannten Ausnahmefall ist die Antwort zwischen allgemeiner Zulassungsfrist und Ende der
     Nachfrist „offen“, nie „nein“. -/
-theorem zulassungMoeglich_ohne_ausnahme_offen (s : Semesterart) (j : Nat) (antrag : Datum)
-    (h1 : Datum.lt (zulassungsfristEnde s j) antrag = true)
-    (h2 : Datum.le antrag (nachfristEnde s j) = true) :
-    zulassungMoeglich s j antrag .keiner = .offen := by
-  have h3 : Datum.le antrag (zulassungsfristEnde s j) = false := Datum.le_eq_false_of_lt _ _ h1
-  simp [zulassungMoeglich, h3, h2, Ausnahmegrund.liegtVor]
+theorem zulassungMoeglich_ohne_ausnahme_offen (s : Semesterart) (j : Nat) (tag : Datum)
+    (h1 : Datum.lt (zulassungsfristEnde s j) tag = true)
+    (h2 : Datum.le tag (nachfristEnde s j) = true) :
+    zulassungMoeglich s j tag .keiner = .offen := by
+  have h3 : Datum.le tag (zulassungsfristEnde s j) = false := Datum.le_eq_false_of_lt _ _ h1
+  have h4 : bisStichtag (nachfristEnde s j) tag = .ja := (bisStichtag_ja_gdw _ _).mpr h2
+  have h5 : bisStichtag (zulassungsfristEnde s j) tag ≠ .ja := by
+    rw [Ne, bisStichtag_ja_gdw, h3]; simp
+  unfold zulassungMoeglich
+  rw [h4]
+  cases h : bisStichtag (zulassungsfristEnde s j) tag
+  · exact absurd h h5
+  · rfl
+  · rfl
 
-/-- Beispiele für jeden Ausgang (Wintersemester 2026/27): am 5. September 2026 noch `ja`; am 15. Oktober 2026
+/-- Beispiele für jeden Ausgang (Wintersemester 2026/27): am 4. September 2026 `ja`; am 15. Oktober 2026
     mit einem Ergebnis, das erst am 4. September vorlag, `ja` (Z 1); mit einem Ergebnis vom 25. August (vor dem
-    Stichtag) `offen`; ohne Ausnahmefall `offen`; am 1. November 2026 `nein`. -/
+    Stichtag) `offen`; ohne Ausnahmefall `offen`; am Sonntag 1. November 2026 (31. Oktober ist ein Samstag) im
+    Ausnahmefall `offen`; am 3. November `nein`. -/
 theorem beispiel_zulassungMoeglich :
-    zulassungMoeglich .winter 2026 ⟨2026, 9, 5⟩ .keiner = .ja ∧
+    zulassungMoeglich .winter 2026 ⟨2026, 9, 4⟩ .keiner = .ja ∧
     zulassungMoeglich .winter 2026 ⟨2026, 10, 15⟩ (.nichtbestanden ⟨2026, 9, 4⟩) = .ja ∧
     zulassungMoeglich .winter 2026 ⟨2026, 10, 15⟩ (.nichtbestanden ⟨2026, 8, 25⟩) = .offen ∧
     zulassungMoeglich .winter 2026 ⟨2026, 10, 15⟩ (.aufenthaltsberechtigung .nein) = .ja ∧
     zulassungMoeglich .winter 2026 ⟨2026, 10, 15⟩ (.aufenthaltsberechtigung .ja) = .offen ∧
     zulassungMoeglich .winter 2026 ⟨2026, 10, 31⟩ .keiner = .offen ∧
-    zulassungMoeglich .winter 2026 ⟨2026, 11, 1⟩ (.reifeErlangt ⟨2026, 9, 30⟩) = .nein := by
-  decide
+    zulassungMoeglich .winter 2026 ⟨2026, 11, 1⟩ (.reifeErlangt ⟨2026, 9, 30⟩) = .offen ∧
+    zulassungMoeglich .winter 2026 ⟨2026, 11, 3⟩ (.reifeErlangt ⟨2026, 9, 30⟩) = .nein := by
+  decide +kernel
 
 end AustrianLawLean.HG.Fristen

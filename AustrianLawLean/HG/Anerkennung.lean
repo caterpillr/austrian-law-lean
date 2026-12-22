@@ -54,7 +54,7 @@ Abgefragt (`ris.py judikatur`, 13. 12. 2026): „HG 2005 §56“ und „HG 2005 
   bekommen (Lesart wegen „Zusätzlich zu den Anerkennungen gemäß Abs. 1 bis 3“, siehe unten).
 * **Grenze der Berufspraxis (`pauschalHoechstmass`):** 36 Monate Berufspraxis bringen bis zu 90, 35 Monate bis zu 60
   ECTS im Bachelorstudium.
-* **Anerkennung nach unzulässiger Prüfung (`anerkennungAusgeschlossen`):** Wer eine Prüfung an einer anderen
+* **Anerkennung nach unzulässiger Prüfung (`ausgeschlossenNachAbs8`):** Wer eine Prüfung an einer anderen
   Hochschule ablegt, ohne dass das Curriculum es vorsieht und ohne vorherige Genehmigung, kann sie sich nicht
   anerkennen lassen.
 * **Die Entscheidungsfrist endet nie vor dem rechnerischen Ende der zwei Monate (`entscheidungsfrist_nicht_frueher`):**
@@ -65,9 +65,11 @@ Abgefragt (`ris.py judikatur`, 13. 12. 2026): „HG 2005 §56“ und „HG 2005 
 
 * **Pauschale Anerkennung (Abs 3a) neben Abs 4 Z 6:** Das Gesetz sagt „zusätzlich zu den Anerkennungen gemäß Abs. 1
   bis 3“; dass die Höchstausmaße des Abs 4 Z 6 (nur Abs 1 Z 2 lit b und c sowie Abs 3) davon unberührt bleiben, ist
-  eine Lesart des Wortlauts.
+  eine Lesart des Wortlauts. Die Gegenlesart (ein gemeinsamer Deckel von 90 ECTS, `gegenlesartEingehalten`) geht bei
+  90 pauschalen und 90 weiteren ECTS anders aus (`beispiel_pauschal_zusaetzlich`).
 * **Frist von zwei Monaten (Abs 4 Z 4):** Die Frist wird nach der Regel des § 32 Abs 2 AVG gerechnet (Anwendung) und
-  nach § 33 Abs 2 AVG verschoben, wenn der Endtag frei ist.
+  nach § 33 Abs 2 AVG verschoben, wenn der Endtag frei ist (§ 25 Abs 1 HG, `NOR40237271`, ordnet für Verfahren der
+  Organe das AVG an).
 * **Kompetenzen:** Die Anerkennung nach Abs 2 (wissenschaftliche, künstlerische und berufliche Tätigkeiten) wird vom
   Höchstausmaß des Abs 4 Z 6 nicht erfasst, weil Z 6 nur „berufliche oder außerberufliche Kompetenzen“ (Abs 3) und
   Prüfungen nach Abs 1 Z 2 lit b und c nennt.
@@ -107,7 +109,7 @@ structure Antrag where
 def hoechstausmassEingehalten (a : Antrag) : Bool :=
   decide (a.pruefungenBhsAhs ≤ 60 ∧ a.kompetenzen ≤ 60 ∧ a.pruefungenBhsAhs + a.kompetenzen ≤ 90)
 
-/-- **Satz (Allaussage):** Das Gesamtausmaß ist nie mehr als 90 ECTS, und keine der beiden Arten allein ist mehr
+/-- **Satz (ausgewiesen; Allaussage):** Das Gesamtausmaß ist nie mehr als 90 ECTS, und keine der beiden Arten allein ist mehr
     als 60. -/
 theorem hoechstausmass_zusammen (a : Antrag) (h : hoechstausmassEingehalten a = true) :
     a.pruefungenBhsAhs + a.kompetenzen ≤ 90 ∧ a.pruefungenBhsAhs ≤ 60 ∧ a.kompetenzen ≤ 60 := by
@@ -170,41 +172,45 @@ theorem beispiel_pauschal :
     pauschalHoechstmass .lehrgangReligion 120 = 60 := by
   decide
 
-/-- **Beispiel (Lesart: „zusätzlich“):** Im Bachelorstudium mit dreijähriger Praxis ist das Höchstausmaß der
-    pauschalen Anerkennung (90) erreichbar und daneben eine Anerkennung nach Abs 4 Z 6 von 60 + 30 ECTS zulässig; das
-    Modell prüft beide Grenzen unabhängig voneinander (ein gemeinsames Prädikat gibt es nicht). -/
+/-- Gegenlesart zu „zusätzlich“: Die pauschale Anerkennung zählte in denselben Deckel von 90 ECTS wie Abs 4 Z 6. -/
+def gegenlesartEingehalten (pauschal : Nat) (a : Antrag) : Bool :=
+  hoechstausmassEingehalten a && decide (pauschal + a.pruefungenBhsAhs + a.kompetenzen ≤ 90)
+
+/-- **Beispiel (Lesart: „zusätzlich“):** 90 ECTS pauschal und daneben 60 + 30 ECTS nach Abs 4 Z 6 sind nach der Lesart des
+    Modells je für sich zulässig; nach der Gegenlesart eines gemeinsamen Deckels nicht. -/
 theorem beispiel_pauschal_zusaetzlich :
-    pauschalHoechstmass .bachelorBerufsbildung 36 = 90 ∧ hoechstausmassEingehalten ⟨60, 30⟩ = true := by
+    pauschalHoechstmass .bachelorBerufsbildung 36 = 90 ∧ hoechstausmassEingehalten ⟨60, 30⟩ = true ∧
+    gegenlesartEingehalten 90 ⟨60, 30⟩ = false := by
   decide
 
 /-! ## Prüfungen an einer anderen Hochschule (§ 52 Abs 8, § 56 Abs 4 Z 5) -/
 
-/-- § 52 Abs 8 HG: Ist die Ablegung der Prüfung an einer anderen österreichischen Pädagogischen Hochschule oder
-    Universität zulässig? Wenn das Curriculum es vorsieht oder das zuständige Organ sie im Voraus genehmigt hat. -/
-def pruefungAnAndererZulaessig (curriculumSiehtVor genehmigtImVoraus : Bool) : Bool :=
-  curriculumSiehtVor || genehmigtImVoraus
+/-- § 52 Abs 8 HG: Ist eine der beiden notwendigen Bedingungen erfüllt („nur zulässig, wenn“)? Das Curriculum sieht die
+    Ablegung an der anderen Hochschule vor (Z 1), oder das zuständige Organ hat sie im Voraus genehmigt, weil die Ablegung an
+    der Hochschule der Zulassung nicht möglich ist (Z 2). `true` heißt nicht schon, dass die Ablegung zulässig ist. -/
+def abs8BedingungErfuellt (curriculumSiehtVor genehmigtWeilNichtMoeglich : Bool) : Bool :=
+  curriculumSiehtVor || genehmigtWeilNichtMoeglich
 
-/-- § 56 Abs 4 Z 5 HG: Die Anerkennung einer Prüfung, die entgegen § 52 Abs 7 und 8 an einer anderen Hochschule
-    abgelegt wurde, ist ausgeschlossen. `anAndererAbgelegt`: Die Prüfung wurde an einer anderen Pädagogischen
-    Hochschule oder Universität als jener der Zulassung abgelegt. (Abs 7 ist hier nicht gerechnet, siehe
-    `HG/Zulassung.lean`.) -/
-def anerkennungAusgeschlossen (anAndererAbgelegt curriculumSiehtVor genehmigtImVoraus : Bool) : Bool :=
-  anAndererAbgelegt && !pruefungAnAndererZulaessig curriculumSiehtVor genehmigtImVoraus
+/-- § 56 Abs 4 Z 5 HG, soweit er auf § 52 Abs 8 verweist: Ist die Anerkennung wegen Abs 8 ausgeschlossen?
+    `anAndererAbgelegt`: Die Prüfung wurde an einer anderen Pädagogischen Hochschule oder Universität als jener der
+    Zulassung abgelegt. `false` heißt nur: nicht wegen Abs 8; der Ausschluss wegen Abs 7 ist nicht gerechnet. -/
+def ausgeschlossenNachAbs8 (anAndererAbgelegt curriculumSiehtVor genehmigtWeilNichtMoeglich : Bool) : Bool :=
+  anAndererAbgelegt && !abs8BedingungErfuellt curriculumSiehtVor genehmigtWeilNichtMoeglich
 
-/-- **Satz (ausgewiesen):** Eine Prüfung an der eigenen Hochschule ist nie aus diesem Grund von der Anerkennung ausgeschlossen. -/
-theorem eigene_hochschule_nie_ausgeschlossen (c g : Bool) : anerkennungAusgeschlossen false c g = false := by
-  simp [anerkennungAusgeschlossen]
+/-- **Satz (ausgewiesen):** Eine Prüfung an der eigenen Hochschule ist nie wegen Abs 8 ausgeschlossen. -/
+theorem eigene_hochschule_nie_nach_abs8 (c g : Bool) : ausgeschlossenNachAbs8 false c g = false := by
+  simp [ausgeschlossenNachAbs8]
 
-/-- **Satz:** An einer anderen Hochschule ist die Anerkennung genau dann ausgeschlossen, wenn weder das Curriculum
-    es vorsieht noch eine Genehmigung vorliegt. -/
-theorem andere_hochschule_ausgeschlossen_gdw (c g : Bool) :
-    anerkennungAusgeschlossen true c g = true ↔ (c = false ∧ g = false) := by
-  cases c <;> cases g <;> simp [anerkennungAusgeschlossen, pruefungAnAndererZulaessig]
+/-- **Satz (ausgewiesen):** An einer anderen Hochschule ist die Anerkennung genau dann wegen Abs 8 ausgeschlossen, wenn keine
+    der beiden Bedingungen erfüllt ist. -/
+theorem andere_hochschule_nach_abs8_gdw (c g : Bool) :
+    ausgeschlossenNachAbs8 true c g = true ↔ (c = false ∧ g = false) := by
+  cases c <;> cases g <;> simp [ausgeschlossenNachAbs8, abs8BedingungErfuellt]
 
 /-- Beispiele: jeder Ausgang. -/
 theorem beispiel_ausgeschlossen :
-    anerkennungAusgeschlossen true false false = true ∧ anerkennungAusgeschlossen true true false = false ∧
-    anerkennungAusgeschlossen true false true = false ∧ anerkennungAusgeschlossen false false false = false := by
+    ausgeschlossenNachAbs8 true false false = true ∧ ausgeschlossenNachAbs8 true true false = false ∧
+    ausgeschlossenNachAbs8 true false true = false ∧ ausgeschlossenNachAbs8 false false false = false := by
   decide
 
 /-! ## Entscheidungsfrist (§ 56 Abs 4 Z 4) -/
@@ -224,13 +230,15 @@ theorem entscheidungsfrist_nicht_frueher (k : Kalender) (d : Datum) :
 /-- Beispiele für die Länge von zwei Monaten (ohne Verschiebung): vom 1. Jänner 2027 bis 1. März 2027 sind es 59
     Tage, vom 1. Jänner 2028 (Schaltjahr) 60 Tage, vom 1. Juli 2026 bis 1. September 2026 62 Tage; vom 31. Dezember
     2026 bis 28. Februar 2027 (Klemmregel) 59 Tage. Mit der Verschiebung: Geht der Antrag am 1. Oktober 2026 ein
-    (Donnerstag), endet die Frist am 1. Dezember 2026 (Dienstag). -/
+    (Donnerstag), endet die Frist am 1. Dezember 2026 (Dienstag); geht er am 25. Oktober 2026 ein, fällt das rechnerische Ende
+    auf den 25. Dezember (Feiertag), und die Frist endet erst am Montag, 28. Dezember. -/
 theorem beispiel_zwei_monate :
     Datum.toTag (Datum.plusMonate ⟨2027, 1, 1⟩ 2) = Datum.toTag ⟨2027, 1, 1⟩ + 59 ∧
     Datum.toTag (Datum.plusMonate ⟨2028, 1, 1⟩ 2) = Datum.toTag ⟨2028, 1, 1⟩ + 60 ∧
     Datum.toTag (Datum.plusMonate ⟨2026, 7, 1⟩ 2) = Datum.toTag ⟨2026, 7, 1⟩ + 62 ∧
     Datum.toTag (Datum.plusMonate ⟨2026, 12, 31⟩ 2) = Datum.toTag ⟨2026, 12, 31⟩ + 59 ∧
-    entscheidungsfristEnde kalender2026 ⟨2026, 10, 1⟩ = Datum.toTag ⟨2026, 12, 1⟩ := by
+    entscheidungsfristEnde kalender2026 ⟨2026, 10, 1⟩ = Datum.toTag ⟨2026, 12, 1⟩ ∧
+    entscheidungsfristEnde kalender2026 ⟨2026, 10, 25⟩ = Datum.toTag ⟨2026, 12, 28⟩ := by
   decide
 
 end AustrianLawLean.HG.Anerkennung

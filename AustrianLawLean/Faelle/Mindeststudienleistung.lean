@@ -22,10 +22,12 @@ von 60 ECTS aus der Handelsakademie und 40 ECTS aus Berufserfahrung geholfen? (F
 
 * **Anerkennung außerhalb der Semester zählt nicht.** Die 8 ECTS aus der Handelsakademie stammen aus der Zeit vor dem
   Studium und zählen für die Mindeststudienleistung nicht (§ 63a Abs 1 Satz 2 HG); die Prüfung vom 4. November 2026
-  kommt nach dem 31. Oktober (einem Samstag; eine Verschiebung des Fristendes nach § 33 Abs 2 AVG ist für die Stichtage dieses Gesetzes nicht modelliert) (§ 63a Abs 2 HG): Es bleiben 10 ECTS (`berger_ects`).
+  kommt nach dem 31. Oktober (einem Samstag) und auch nach dem nächsten Werktag (2. November), auf den die Frist nach
+  einer offenen Lesart rücken könnte (§ 63a Abs 2 HG): Es bleiben 10 ECTS (`berger_ects`).
 * **Die Zulassung erlischt.** Mit 10 statt 16 ECTS nach vier Semestern erlischt die Zulassung (§ 59 Abs 1 Z 2a, § 63a
-  Abs 4 HG) mit 1. November 2026 (`berger_erlischt`). Das ist keiner der Fälle des § 59 Abs 3, in denen das Gesetz die schriftliche
-  Mitteilung anordnet; Frau Berger kann einen Feststellungsbescheid beantragen (`berger_mitteilung`).
+  Abs 4 HG) mit 1. November 2026 (`berger_erlischt`). Für diesen Fall ordnet § 59 Abs 3 keine schriftliche Mitteilung
+  an; der Text schweigt (`berger_mitteilung`). Einen Feststellungsbescheid kann Frau Berger beantragen (Abs 3 Satz 2,
+  nicht modelliert).
 * **Wiederzulassung.** Für dasselbe Studium an derselben Pädagogischen Hochschule erst nach Ablauf von zwei
   Studienjahren; ein anderes Studium sperrt § 52 Abs 6 nicht (`berger_neuzulassung`).
 * **Die Meldung der Fortsetzung war rechtzeitig**, aber ohne Folge für die Mindeststudienleistung (`berger_meldung`).
@@ -60,17 +62,17 @@ theorem berger_erlischt :
       .nein = .ja ∧
     HG.Fristen.erloeschenAm .winter 2026 = ⟨2026, 11, 1⟩ := by decide
 
-/-- Das Erlöschen nach Z 2a ist nicht mitteilungspflichtig (§ 59 Abs 3). -/
-theorem berger_mitteilung : mitteilungspflichtig .mindeststudienleistung = false := by decide
+/-- Zum Erlöschen nach Z 2a ordnet § 59 Abs 3 Satz 1 keine Mitteilung an (nicht geregelt). -/
+theorem berger_mitteilung : mitteilungspflichtig .mindeststudienleistung = none := by decide
 
 /-- Dasselbe Studium an derselben Hochschule: gesperrt für zwei Studienjahre; anderes Studium: keine Sperre. -/
 theorem berger_neuzulassung :
-    HG.Zulassung.neuzulassung .mindeststudienleistung ⟨true, false, .nein, true⟩ = .gesperrtZweiStudienjahre ∧
-    HG.Zulassung.neuzulassung .mindeststudienleistung ⟨true, false, .nein, false⟩ = .keineSperre := by decide
+    HG.Zulassung.neuzulassung .mindeststudienleistung ⟨true, false, .nein, true, true⟩ = .gesperrtZweiStudienjahre ∧
+    HG.Zulassung.neuzulassung .mindeststudienleistung ⟨true, false, .nein, false, true⟩ = .keineSperre := by decide
 
 /-- Die Meldung der Fortsetzung am 20. Oktober 2026 mit Beiträgen bis 31. Oktober 2026 ist rechtzeitig. -/
 theorem berger_meldung :
-    fortsetzungRechtzeitig .winter 2026 ⟨2026, 10, 20⟩ ⟨2026, 10, 31⟩ = true := by decide
+    fortsetzungRechtzeitig .winter 2026 ⟨2026, 10, 20⟩ ⟨2026, 10, 31⟩ = .ja := by decide +kernel
 
 /-- 60 ECTS aus der Handelsakademie und 40 ECTS aus Berufserfahrung überschreiten das Höchstausmaß von 90. -/
 theorem berger_hoechstausmass : HG.Anerkennung.hoechstausmassEingehalten ⟨60, 40⟩ = false := by decide

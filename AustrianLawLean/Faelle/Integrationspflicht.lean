@@ -19,15 +19,17 @@ Person C (geboren am 1. 6. 1996) ist als Vertriebene in Österreich aufenthaltsb
 
 ## Was der Fall zeigt
 
-* **Person A (Integrationsvereinbarung):** Die Frist von zwei Jahren endete am 1. 3. 2026; am 2. 3. 2026 war A säumig, am 1. 3. 2026 noch nicht (`person_a_verzug`). Wegen
-  der Dauerdelikt-Rechtsprechung (VwGH Ro 2019/22/0002) beginnt eine Verjährung nicht mit dem Fristende (`person_a_dauerdelikt`). Ob A auch strafbar ist, hängt an den
-  ausschließlich ihr zuzurechnenden Gründen: bejaht ja, verneint nein, offen offen (`person_a_strafbar`). Hätte A ein amtsärztliches Gutachten, nach dem ihr die Erfüllung
-  nicht zugemutet werden kann, wäre sie ausgenommen (§ 9 Abs 5 Z 2); ohne Gutachten hilft die Behauptung nicht (`person_a_gutachten`). Ein Nachweis der Prüfung beendet den
-  Verzug (`person_a_nachweis`).
-* **Person B (Altfall, § 28 Abs 1):** Weil sein Status vor dem 1. 1. 2015 zuerkannt wurde, hat er keinen Deutschkurs und keine Mitwirkungspflicht nach den §§ 4 bis 6, auch keine
-  Werte- und Orientierungskurs-Pflicht; er bekäme den Werte- und Orientierungskurs nur, wenn er Sozialhilfe mit Arbeitsbereitschaft bezöge (`person_b_altfall`).
-* **Person C (Vertriebene):** Sie hat Anspruch auf Deutschkurse (§ 4), nicht aber auf einen Werte- und Orientierungskurs nach § 5 und hat keine Mitwirkungspflicht
-  nach § 6 (`person_c_deutschkurs_ohne_pflicht`).
+* **Person A (Integrationsvereinbarung):** Die Frist von zwei Jahren endet rechnerisch am Sonntag, 1. 3. 2026. Ob sie auf Montag, 2. 3., rückt, ist
+  offen: am 1. 3. ist A nicht säumig, am 2. 3. offen, ab 3. 3. säumig (`person_a_verzug`). Wegen der Dauerdelikt-Rechtsprechung (VwGH Ro 2019/22/0002)
+  beginnt eine Verjährung nicht mit dem Fristende (`person_a_dauerdelikt`). Ob der Tatbestand des § 23 Abs 1 erfüllt ist, hängt an den
+  ausschließlich ihr zuzurechnenden Gründen: bejaht ja, verneint nein, offen offen (`person_a_tatbestand`). Hätte A ein amtsärztliches Gutachten,
+  nach dem ihr die Erfüllung nicht zugemutet werden kann, wäre sie ausgenommen (§ 9 Abs 5 Z 2); ohne Gutachten hilft die Behauptung nicht
+  (`person_a_gutachten`). Ein Nachweis der Prüfung beendet den Verzug (`person_a_nachweis`).
+* **Person B (Altfall, § 28 Abs 1):** Weil sein Status vor dem 1. 1. 2015 zuerkannt wurde, sind die §§ 4 bis 6 nicht anzuwenden: kein Deutschkurs
+  nach § 4, keine Pflicht nach § 6. Einen Werte- und Orientierungskurs wäre ihm nur beim Bezug von Sozialhilfe mit Arbeitsbereitschaft zur
+  Verfügung zu stellen (§ 5 Abs 1a, `person_b_altfall`).
+* **Person C (Vertriebene):** § 4 nennt sie für Deutschkurse, § 5 nicht für Werte- und Orientierungskurse, § 6 nicht für die Pflicht
+  (`person_c_deutschkurs_ohne_pflicht`).
 
 ## Verwendete Normen
 
@@ -42,13 +44,13 @@ RIS, Fassung vom 13. Dezember 2026, CC BY 4.0: Integrationsgesetz §§ 3 bis 6 (
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Fall 7.23: Drei Personen, drei verschiedene Pflichten nach dem Integrationsgesetz | `person_a_verzug`, `person_a_dauerdelikt`, `person_a_strafbar`, `person_a_gutachten`, `person_b_altfall`, `person_c_deutschkurs_ohne_pflicht`
+-- Modultabelle: Fall 7.23: Drei Personen, drei verschiedene Pflichten nach dem Integrationsgesetz | `person_a_verzug`, `person_a_dauerdelikt`, `person_a_tatbestand`, `person_a_gutachten`, `person_b_altfall`, `person_c_deutschkurs_ohne_pflicht`
 
 namespace AustrianLawLean.Faelle.Integrationspflicht
 
 open AustrianLawLean.Grundlagen
 open IntG.Vereinbarung IntG.Strafen
-open IntG.Zielgruppen (Person Gruppe deutschkurs wertekurs mitwirkungspflicht erklaerungspflicht)
+open IntG.Zielgruppen (Person Gruppe deutschkursParagraph4 wertekursParagraph5und16a mitwirkungspflichtParagraph6 erklaerungspflichtParagraph6)
 
 /-- Person A: Niederlassungsbewilligung seit 1. 3. 2024, ohne Nachweis, ohne Gutachten. -/
 def personA : Modul1Fall := fallMuster
@@ -61,27 +63,27 @@ def personB : Person :=
 def personC : Person :=
   { gruppe := .vertriebener, geburt := ⟨1996, 6, 1⟩, statusZuerkannt := none, sozialhilfeMitArbeitsbereitschaft := false }
 
-/-- Teil 1: Das Fristende war der 1. 3. 2026: A war am 1. 3. 2026 noch nicht, am 2. 3. 2026 säumig. -/
+/-- Teil 1: Das rechnerische Fristende ist Sonntag, 1. 3. 2026: am 1. 3. nicht säumig, am 2. 3. offen, am 3. 3. säumig. -/
 theorem person_a_verzug :
-    personA.ende = ⟨2026, 3, 1⟩ ∧ personA.verzug ⟨2026, 3, 1⟩ = .nein ∧ personA.verzug ⟨2026, 3, 2⟩ = .ja ∧
-    personA.verzug ⟨2026, 12, 13⟩ = .ja := by
-  decide
+    personA.ende = ⟨2026, 3, 1⟩ ∧ personA.verzug ⟨2026, 3, 1⟩ = .nein ∧ personA.verzug ⟨2026, 3, 2⟩ = .offen ∧
+    personA.verzug ⟨2026, 3, 3⟩ = .ja ∧ personA.verzug ⟨2026, 12, 13⟩ = .ja := by
+  decide +kernel
 
 /-- Teil 2 (Dauerdelikt, VwGH Ro 2019/22/0002): Würde A den Nachweis erst am 1. 6. 2027 erbringen, beginnt die Verfolgungsverjährung am 1. 6. 2027; eine Strafverfügung
     am 1. 7. 2027 ist nicht verfolgungsverjährt, obwohl das Fristende (1. 3. 2026) über ein Jahr zurückliegt. Vom Fristende gerechnet wäre sie verfolgungsverjährt (nicht die
     Rechtsprechung). -/
 theorem person_a_dauerdelikt :
-    (match tatAbs1 (some ⟨2027, 6, 1⟩) with
-     | some t => VStG.Verjaehrung.pruefe none t 0 [AVG.Fristen.tagNr 2027 7 1] (AVG.Fristen.tagNr 2027 9 1)
-     | none => .nichtVerjaehrt) = .nichtVerjaehrt ∧
+    (tatAbs1 (some ⟨2027, 6, 1⟩)).map
+      (fun t => VStG.Verjaehrung.pruefe none t 0 [AVG.Fristen.tagNr 2027 7 1] (AVG.Fristen.tagNr 2027 9 1)) = some .nichtVerjaehrt ∧
     VStG.Verjaehrung.pruefe none { abgeschlossen := ⟨2026, 3, 1⟩ } 0 [AVG.Fristen.tagNr 2027 7 1] (AVG.Fristen.tagNr 2027 9 1) = .verfolgungsverjaehrt := by
   decide
 
-/-- Teil 3: Strafbar ist A nach § 23 Abs 1 nur, wenn die Gründe ausschließlich ihr zuzurechnen sind; der Strafrahmen reicht bis 500 Euro. -/
-theorem person_a_strafbar :
-    strafbarAbs1 personA ⟨2026, 12, 13⟩ .ja = .ja ∧ strafbarAbs1 personA ⟨2026, 12, 13⟩ .nein = .nein ∧
-    strafbarAbs1 personA ⟨2026, 12, 13⟩ .offen = .offen ∧ abs1.geldstrafeZulaessig 50000 = true ∧ abs1.geldstrafeZulaessig 50001 = false := by
-  decide
+/-- Teil 3: Der Tatbestand des § 23 Abs 1 ist nur erfüllt, wenn die Gründe ausschließlich A zuzurechnen sind; der Strafrahmen reicht bis 500 Euro. -/
+theorem person_a_tatbestand :
+    tatbestandsmaessigAbs1 personA ⟨2026, 12, 13⟩ .ja = .ja ∧ tatbestandsmaessigAbs1 personA ⟨2026, 12, 13⟩ .nein = .nein ∧
+    tatbestandsmaessigAbs1 personA ⟨2026, 12, 13⟩ .offen = .offen ∧ abs1.geldstrafeZulaessig 50000 = true ∧
+    abs1.geldstrafeZulaessig 50001 = false := by
+  decide +kernel
 
 /-- Teil 4: Mit einem Gutachten (Unzumutbarkeit `ja`) wäre A ausgenommen; mit Gutachten und offener Unzumutbarkeit ist der Verzug offen; ohne Gutachten, aber mit
     der bloßen Behauptung („ja“), gilt sie nicht als ausgenommen. -/
@@ -89,26 +91,26 @@ theorem person_a_gutachten :
     { personA with gesundheit := { gutachten := true, unzumutbar := .ja, dauerhaft := .nein } }.verzug ⟨2026, 12, 13⟩ = .nein ∧
     { personA with gesundheit := { gutachten := true, unzumutbar := .offen, dauerhaft := .nein } }.verzug ⟨2026, 12, 13⟩ = .offen ∧
     { personA with gesundheit := { gutachten := false, unzumutbar := .ja, dauerhaft := .ja } }.verzug ⟨2026, 12, 13⟩ = .ja := by
-  decide
+  decide +kernel
 
 /-- Teil 5: Legt A den ÖIF-Nachweis (bestandene Integrationsprüfung mit Sprache und Werten) vor, ist sie nicht mehr säumig; ein Sprachzertifikat allein genügt nicht. -/
 theorem person_a_nachweis :
     ({ sprache := true, werte := true } : Pruefung).bestanden = true ∧ ({ sprache := true, werte := false } : Pruefung).bestanden = false ∧
     { personA with nachweis := { nachweisKein with oeifNachweis := true } }.verzug ⟨2026, 12, 13⟩ = .nein := by
-  decide
+  decide +kernel
 
 /-- Teil 6: Person B (Altfall) hat keinen Deutschkurs, keine Pflichten nach den §§ 4 bis 6; mit Sozialhilfe und Arbeitsbereitschaft bekäme er den Werte- und
     Orientierungskurs. -/
 theorem person_b_altfall :
-    deutschkurs personB ⟨2026, 12, 13⟩ = .nein ∧ mitwirkungspflicht personB .ja = .nein ∧ erklaerungspflicht personB = .nein ∧
-    wertekurs personB ⟨2026, 12, 13⟩ = .nein ∧
-    wertekurs { personB with sozialhilfeMitArbeitsbereitschaft := true } ⟨2026, 12, 13⟩ = .ja := by
+    deutschkursParagraph4 personB ⟨2026, 12, 13⟩ = .nein ∧ mitwirkungspflichtParagraph6 personB .ja = .nein ∧ erklaerungspflichtParagraph6 personB = .nein ∧
+    wertekursParagraph5und16a personB ⟨2026, 12, 13⟩ = .nein ∧
+    wertekursParagraph5und16a { personB with sozialhilfeMitArbeitsbereitschaft := true } ⟨2026, 12, 13⟩ = .ja := by
   decide
 
 /-- Teil 7: Person C hat Deutschkurse, aber keinen Wertekurs nach § 5 und keine Pflicht. -/
 theorem person_c_deutschkurs_ohne_pflicht :
-    deutschkurs personC ⟨2026, 12, 13⟩ = .ja ∧ wertekurs personC ⟨2026, 12, 13⟩ = .nein ∧
-    mitwirkungspflicht personC .ja = .nein ∧ erklaerungspflicht personC = .nein := by
+    deutschkursParagraph4 personC ⟨2026, 12, 13⟩ = .ja ∧ wertekursParagraph5und16a personC ⟨2026, 12, 13⟩ = .nein ∧
+    mitwirkungspflichtParagraph6 personC .ja = .nein ∧ erklaerungspflichtParagraph6 personC = .nein := by
   decide
 
 end AustrianLawLean.Faelle.Integrationspflicht

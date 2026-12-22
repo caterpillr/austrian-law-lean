@@ -16,14 +16,14 @@ open AustrianLawLean.Grundlagen
 /-! ## Deutschkurse und Wertekurse -/
 
 open IntG.Zielgruppen in
-/-- **Frage:** Mein Sohn (geboren am 1. 6. 2012) hat seit 2020 Asyl. Hat er am 13. 12. 2026 Anspruch auf einen Deutschkurs des Integrationsfonds?
-    **Antwort:** Nein, noch nicht: § 4 Abs 1 IntG gibt Deutschkurse erst „ab dem vollendeten 15. Lebensjahr“. Am 1. 6. 2027 hat er den Anspruch (Annahme: Der
+/-- **Frage:** Mein Sohn (geboren am 1. 6. 2012) hat seit 2020 Asyl. Muss ihm am 13. 12. 2026 ein Deutschkurs nach § 4 IntG zur Verfügung gestellt werden?
+    **Antwort:** Nein, noch nicht: § 4 Abs 1 IntG gibt Deutschkurse erst „ab dem vollendeten 15. Lebensjahr“. Ab 1. 6. 2027 schon (Annahme: Der
     Status wurde nach dem 1. 1. 2015 zuerkannt). -/
 theorem frage_asyl_sohn_14 :
-    deutschkurs { gruppe := .asylberechtigt, geburt := ⟨2012, 6, 1⟩, statusZuerkannt := some ⟨2020, 5, 1⟩,
-                  sozialhilfeMitArbeitsbereitschaft := false } ⟨2026, 12, 13⟩ = .nein ∧
-    deutschkurs { gruppe := .asylberechtigt, geburt := ⟨2012, 6, 1⟩, statusZuerkannt := some ⟨2020, 5, 1⟩,
-                  sozialhilfeMitArbeitsbereitschaft := false } ⟨2027, 6, 1⟩ = .ja := by
+    deutschkursParagraph4 { gruppe := .asylberechtigt, geburt := ⟨2012, 6, 1⟩, statusZuerkannt := some ⟨2020, 5, 1⟩,
+                             sozialhilfeMitArbeitsbereitschaft := false } ⟨2026, 12, 13⟩ = .nein ∧
+    deutschkursParagraph4 { gruppe := .asylberechtigt, geburt := ⟨2012, 6, 1⟩, statusZuerkannt := some ⟨2020, 5, 1⟩,
+                             sozialhilfeMitArbeitsbereitschaft := false } ⟨2027, 6, 1⟩ = .ja := by
   decide
 
 /-! ## Integrationsvereinbarung -/
@@ -38,9 +38,9 @@ theorem frage_modul1_frist :
   decide
 
 open IntG.Vereinbarung in
-/-- **Frage:** Ich habe ein Gutachten des Amtsarztes, dass mir wegen einer Erkrankung ein Deutschkurs nicht zugemutet werden kann, die Erkrankung ist aber nicht
-    auf Dauer. Muss ich das Modul 1 erfüllen? Und das Modul 2 für den Daueraufenthalt?
-    **Antwort:** Nein beim Modul 1 (§ 9 Abs 5 Z 2 verlangt keinen dauerhaft schlechten Gesundheitszustand, VwGH Ra 2020/22/0027), ja beim Modul 2: § 10 Abs 3 Z 2 befreit
+/-- **Frage:** Ich habe ein Gutachten des Amtsarztes; die Behörde hält mir die Erfüllung für nicht zumutbar, die Erkrankung ist aber nicht
+    auf Dauer. Befreit mich das vom Modul 1? Und vom Modul 2 für den Daueraufenthalt?
+    **Antwort:** Ja beim Modul 1 (Annahme: Die Unzumutbarkeit ist bejaht); § 9 Abs 5 Z 2 verlangt keinen dauerhaft schlechten Gesundheitszustand (VwGH Ra 2020/22/0027). Nein beim Modul 2: § 10 Abs 3 Z 2 befreit
     nur bei dauerhaft schlechtem Gesundheitszustand. -/
 theorem frage_gesundheit_modul1_modul2 :
     ({ gutachten := true, unzumutbar := .ja, dauerhaft := .nein } : Gesundheit).modul1 = .ja ∧
@@ -62,8 +62,8 @@ open IntG.Vereinbarung in
     **Antwort:** 600 Euro (50 v.H., § 14 Abs 1), denn sie war bei mindestens 75 v.H. der Einheiten und hat die Prüfung binnen 18 Monaten geschafft (Annahme: Sie gehört zu den
     Familienangehörigen nach § 47 Abs 2 NAG). -/
 theorem frage_kostenbeteiligung :
-    kostenbeteiligung true 80 100 (some ⟨2026, 3, 1⟩) ⟨2025, 3, 1⟩ 0 = true ∧ bundeserstattung 120000 none = 60000 := by
-  decide
+    kostenbeteiligung true 80 100 (some ⟨2026, 3, 1⟩) ⟨2025, 3, 1⟩ 0 = .ja ∧ bundeserstattung 120000 none = 60000 := by
+  decide +kernel
 
 /-! ## Strafe -/
 
@@ -73,7 +73,8 @@ open IntG.Strafen in
     (Ro 2019/22/0002) ist es ein Dauerdelikt, die Verfolgungsverjährung beginnt erst mit der Nachholung des Nachweises (Annahme: Die Gründe sind ausschließlich Ihnen zuzurechnen). -/
 theorem frage_strafe_modul1 :
     abs1.bisCent = 50000 ∧ abs1.ersatzWochen = 2 ∧ tatAbs1 none = none ∧
-    (tatAbs1 (some ⟨2025, 6, 1⟩)).map (fun t => t.beginn) = some ⟨2025, 6, 1⟩ := by
+    (tatAbs1 (some ⟨2025, 6, 1⟩)).map
+      (fun t => VStG.Verjaehrung.pruefe none t 0 [AVG.Fristen.tagNr 2025 7 1] (AVG.Fristen.tagNr 2025 9 1)) = some .nichtVerjaehrt := by
   decide
 
 end AustrianLawLean.Fragen.Integration
