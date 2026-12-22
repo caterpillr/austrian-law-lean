@@ -95,3 +95,7 @@ Stand 22. 12. 2026. Jeder Befund wurde nachgeprüft; alle tragen.
 **Geprüft:** test_gesetze (58), test_gesetzesgruppen, test_umfang_karte, test_katalog, test_rechtsprechung, test_zwischenspeicher, test_ris, `pruefen` (758 Gesetze, OK), `site/build.py --check-only`, Astro-Bau (6623 Seiten). `check_links.sh web/dist` meldet Ziele in die API (der lokale `.lake`-Stand kennt neue Module nicht); angezeigt werden nur die ersten 200, diese betreffen alle die API, der Rest wurde nicht angesehen. Kein Gate, kein Vollbau.
 
 **Verbliebene Warnungen:** 40 Zeilen in `pruefen`, davon 8 Landesgesetze, die so gegliedert bleiben (Übergangsrecht in Anlagen: K-BStG, K-PStG, K-PFG; NÖ CPG, NÖ GAG, NÖ KAG, WLSG, Wr. GebrauchsabgabeG); der Rest ist Bundesrecht.
+
+## Gate
+
+22. 12. 2026, Stand 43857223 nach der Behebung: alle 18 Prüfungen grün, Negativkontrollen 31 von 31 abgelehnt.
