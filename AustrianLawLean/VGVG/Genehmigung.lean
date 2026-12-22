@@ -2,15 +2,23 @@ import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Lesarten
 
 /-!
-# Vorarlberger Grundverkehrsgesetz (VGVG): Genehmigungspflicht und Voraussetzungen (§§ 4, 6, 7, 8)
+# Vorarlberger Grundverkehrsgesetz (VGVG): Genehmigungspflicht und Voraussetzungen (§§ 3, 4, 6 bis 9)
 
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Grundverkehrsgesetz (Vorarlberg), Gesetzesnummer 20000597, Fassung vom 20. Dezember 2026 (CC BY 4.0).
-Dokumentnummern: § 1 (`LVB40037545`), § 2 (`LVB40037546`), § 4 (`LVB40037547`), § 5 (`LVB40042427`), § 6 (`LVB40037549`),
-§ 7 (`LVB40037550`), § 8 (`LVB40037551`). Fassungsanmerkungen: LGBl. Nr. 39/2011, 5/2019, 4/2022.
+Dokumentnummern: § 1 (`LVB40037545`), § 2 (`LVB40037546`), § 3 (`LVB40042426`), § 4 (`LVB40037547`), § 5 (`LVB40042427`), § 6 (`LVB40037549`),
+§ 7 (`LVB40037550`), § 8 (`LVB40037551`), § 9 (`LVB40037552`). Fassungsanmerkungen: LGBl. Nr. 39/2011, 5/2019, 4/2022.
 
 Zitate (wörtlich, RIS):
+* **§ 3 Abs 1 (Einleitung):** „Soweit sich dies aus dem Recht der Europäischen Union ergibt, gelten die Regelungen über den
+  Grunderwerb durch Ausländer nicht für“
+* **§ 3 Abs 2:** „Soweit sich aus staatsvertraglichen Verpflichtungen ergibt, dass Personen gleich wie Inländer zu behandeln
+  sind, gelten die Regelungen über den Grunderwerb durch Ausländer nicht.“
+* **§ 9 Abs 1 (Einleitung):** „Der grundverkehrsbehördlichen Genehmigung oder einer Erklärung bedürfen nicht Rechtserwerbe“
+* **§ 9 Abs 1 lit l:** „des Eigentums an unbebauten land- oder forstwirtschaftlichen Grundstücken bis zu einem Ausmaß von
+  höchstens 300 m2, sofern die für die Teilung des Grundstückes nach dem Raumplanungsgesetz erforderliche Bewilligung
+  erteilt worden ist.“
 * **§ 4 Abs 1 (Einleitung):** „Der Verkehr mit land- oder forstwirtschaftlichen Grundstücken bedarf der grundverkehrsbehördlichen
   Genehmigung, wenn er eines der nachstehenden Rechte zum Gegenstand hat:“
 * **§ 4 Abs 1 lit d:** „das Pachtrecht an landwirtschaftlichen Betrieben“
@@ -41,7 +49,7 @@ Zitate (wörtlich, RIS):
 ## Rechtsprechung
 
 Abgefragt im RIS: Judikatur ‚Grundverkehr‘ bei Vwgh (0 Treffer, Stand 20. 12. 2026); Lvwg, Vfgh und OGH nicht abgefragt.
-Keine Entscheidung zu §§ 4 bis 8 VGVG gefunden.
+Keine Entscheidung zu §§ 3 bis 9 VGVG gefunden.
 
 ## Befunde
 
@@ -87,7 +95,7 @@ Keine Entscheidung zu §§ 4 bis 8 VGVG gefunden.
 * §§ 15a und 32 sowie Übergangs- und Inkrafttretensbestimmungen: nicht gelesen; das Modell gilt für die genannte Fassung
   und sagt nichts über ältere Rechtsgeschäfte.
 -/
--- Modultabelle: §§ 4, 6, 7, 8 VGVG (Genehmigungspflicht, Voraussetzungen, Ausländer) | `ausschluss_macht_nein`, `pfand_offen_gdw`, `auslaender8_ja_gdw`
+-- Modultabelle: §§ 3, 4, 6 bis 9 VGVG (Genehmigungspflicht, Voraussetzungen, Ausländer) | `ausschluss_macht_nein`, `pfand_offen_gdw`, `auslaender8_ja_gdw`
 
 namespace AustrianLawLean.VGVG.Genehmigung
 

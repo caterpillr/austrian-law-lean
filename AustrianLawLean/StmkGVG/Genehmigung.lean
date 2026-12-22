@@ -3,17 +3,18 @@ import AustrianLawLean.Grundlagen.Lesarten
 import AustrianLawLean.Grundlagen.Fristende
 
 /-!
-# Steiermärkisches Grundverkehrsgesetz (StGVG): Genehmigungspflicht, Ausnahmen und Voraussetzungen (§§ 5 bis 8)
+# Steiermärkisches Grundverkehrsgesetz (StGVG): Genehmigungspflicht, Ausnahmen und Voraussetzungen (§§ 4 bis 8)
 
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Steiermärkisches Grundverkehrsgesetz, Gesetzesnummer 20000924, Fassung vom 20. Dezember 2026 (CC BY 4.0).
-Dokumentnummern: § 2 (`LST40031119`), § 3 (`LST40018864`), § 5 (`LST40031121`), § 6 (`LST40031122`), § 7 (`LST40031123`),
+Dokumentnummern: § 2 (`LST40031119`), § 3 (`LST40018864`), § 4 (`LST40031120`), § 5 (`LST40031121`), § 6 (`LST40031122`), § 7 (`LST40031123`),
 § 8 (`LST40031124`). Die Fassungen tragen die Änderungen LGBl. Nr. 47/2015 und LGBl. Nr. 79/2023.
 Dieses Modul behandelt den ersten Abschnitt (land- und forstwirtschaftliche Grundstücke). § 8a (Kundmachungsverfahren) ist
 nicht gelesen.
 
 Zitate (wörtlich, RIS):
+* **§ 4 Abs 1:** „Die Bestimmungen dieses Abschnittes gelten für Inländer.“
 * **§ 5 Abs 1 (Einleitung):** „Folgende Rechtsgeschäfte sind genehmigungspflichtig:“
 * **§ 5 Abs 1 Z 4:** „die Verpachtung, wenn das land- und forstwirtschaftliche Grundstück das Ausmaß von zwei Hektar übersteigt
   und die Pachtdauer mehr als 20 Jahre beträgt“
@@ -83,7 +84,7 @@ Keine Entscheidung zu den modellierten Bestimmungen gefunden. OGH und VfGH nicht
 * Übergangs- und Inkrafttretensbestimmungen: nicht geprüft; das Modell gilt für die genannte Fassung und sagt nichts über
   ältere Rechtsgeschäfte.
 -/
--- Modultabelle: §§ 5 bis 8 StGVG (Genehmigungspflicht, Ausnahmen, Voraussetzungen) | `verpachtung_pflicht_gdw`, `pachtfall_traegt`, `genehmigung_nicht_geregelt`
+-- Modultabelle: §§ 4 bis 8 StGVG (Genehmigungspflicht, Ausnahmen, Voraussetzungen) | `verpachtung_pflicht_gdw`, `pachtfall_traegt`, `genehmigung_nicht_geregelt`
 
 namespace AustrianLawLean.StmkGVG.Genehmigung
 
