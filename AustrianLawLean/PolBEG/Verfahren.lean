@@ -58,7 +58,7 @@ Annahmen (Lesarten):
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 8 Abs 2, 9 Abs 1 PolBEG | `gutachten_grenze`, `gutachten_hundertstel_grenze`, `gutachten_einheiten`, `klage_nach_ablauf`, `klage_lesarten`
+-- Modultabelle: §§ 8 Abs 2, 9 Abs 1 PolBEG | `gutachten_grenze`, `gutachten_hundertstel_grenze`, `gutachten_einheiten`, `klage_lesarten`
 
 namespace AustrianLawLean.PolBEG.Verfahren
 
@@ -101,7 +101,7 @@ def klageOhneVerzichtW (bescheidErlassen : Bool) (einlangen klagetag : Datum) (a
     | .ja => .nein
     | _ => .offen
 
-/-- **Satz (Klage ohne Bescheid):** Ohne Bescheid steht der Weg über den Zeitablauf genau dann fest, wenn der Klagetag nach dem
+/-- **Satz (Klage ohne Bescheid, ausgewiesen: entfaltet `klageOhneVerzichtW`):** Ohne Bescheid steht der Weg über den Zeitablauf genau dann fest, wenn der Klagetag nach dem
 Fristende liegt. -/
 theorem klage_nach_ablauf (e k : Datum) (a : Wertung) :
     klageOhneVerzichtW false e k a = .ja ↔ Datum.lt (Datum.plusMonate e 3) k = true := by

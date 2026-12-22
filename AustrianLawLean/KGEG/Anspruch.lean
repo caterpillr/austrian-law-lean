@@ -41,7 +41,7 @@ Annahmen (Lesarten):
 ## Nicht modelliert
 
 * Der Antrag (§ 15 Abs 1 Satz 1: Leistungen sind durch Antrag geltend zu machen) und der Nachweis der Voraussetzungen durch Unterlagen
-  (§ 15 Abs 1 Satz 2), die Mitwirkungspflicht (§ 15 Abs 3, 4).
+  (§ 15 Abs 1 Satz 3), die Mitwirkungspflicht (§ 15 Abs 3, 4).
 * Die Beurteilung nach dem Opferfürsorgegesetz (Z 3): Ob die politische Verfolgung im Sinne des OFG vorlag, ist eine Eingabe.
 * § 21 und § 21a (Antragsfristen mit früherem Leistungsbeginn): Übergangsrecht, die Fristen sind abgelaufen; der Beginn mit dem
   Antragsmonat (§ 5, siehe `Hoehe`) gilt hier für Anträge danach.
@@ -96,18 +96,19 @@ inductive Ergebnis where
   | ausgeschlossen
   /-- Der Personenkreis oder der Ausschluss nach § 2 ist offen. -/
   | offen
-  /-- Die Gefangenschaft dauerte weniger als drei Monate; der Text nennt dafür keinen Betrag. -/
-  | nichtGeregelt
+  /-- Die Gefangenschaft dauerte weniger als drei Monate: § 4 Abs 1 gewährt dafür keine Leistung (‚sofern‘ mindestens drei
+  Monate). -/
+  | keineLeistung
   deriving DecidableEq, Repr
 
-/-- Die Leistungsprüfung: Erst ob der Anspruch fehlt, dann ob er offen ist, dann die Höhe. -/
+/-- Die Leistungsprüfung: Was feststeht (kein Anspruch; weniger als drei Monate, § 4 Abs 1) geht der offenen Wertung vor,
+dann die Höhe. -/
 def leistungsErgebnis (l : Lebenslauf) (ausschluss : Wertung) (monate : Nat) : Ergebnis :=
-  match anspruchW l ausschluss with
-  | nein => .ausgeschlossen
-  | offen => .offen
-  | ja => match Hoehe.monatsbetragCent monate with
-    | some c => .betrag c
-    | none => .nichtGeregelt
+  match anspruchW l ausschluss, Hoehe.monatsbetragCent monate with
+  | nein, _ => .ausgeschlossen
+  | _, none => .keineLeistung
+  | offen, some _ => .offen
+  | ja, some c => .betrag c
 
 /-- Beispiel: Ein Kriegsgefangener mit österreichischer Staatsbürgerschaft, ohne Ausschluss. -/
 def beispielKriegsgefangener : Lebenslauf :=
@@ -124,13 +125,18 @@ theorem ausland_feststehend (l : Lebenslauf) (h : l.oesterreicherin = false) (m 
 theorem ausschluss_ja_ausgeschlossen (l : Lebenslauf) (m : Nat) :
     leistungsErgebnis l ja m = .ausgeschlossen := by
   unfold leistungsErgebnis anspruchW
-  cases personenkreisW l <;> rfl
+  cases personenkreisW l <;> cases Hoehe.monatsbetragCent m <;> rfl
 
-/-- **Satz (Ausschluss ‚offen‘ bleibt offen):** Ist der Personenkreis erfüllt und der Ausschluss offen, bleibt das Ergebnis offen,
-nie ‚Betrag‘. -/
-theorem ausschluss_offen_offen (l : Lebenslauf) (h : personenkreisW l = ja) (m : Nat) :
+/-- **Satz (Ausschluss ‚offen‘ bleibt offen):** Ist der Personenkreis erfüllt, der Ausschluss offen und die Gefangenschaft
+mindestens drei Monate lang, bleibt das Ergebnis offen, nie ‚Betrag‘. -/
+theorem ausschluss_offen_offen (l : Lebenslauf) (h : personenkreisW l = ja) (m : Nat) (hm : 3 ≤ m) :
     leistungsErgebnis l offen m = .offen := by
-  simp [leistungsErgebnis, anspruchW, h, und, nicht]
+  have hb : ∃ c, Hoehe.monatsbetragCent m = some c := by
+    unfold Hoehe.monatsbetragCent
+    repeat' split
+    all_goals exact ⟨_, rfl⟩
+  obtain ⟨c, hc⟩ := hb
+  simp [leistungsErgebnis, anspruchW, h, und, nicht, hc]
 
 /-- **Satz (ein Weg genügt, ausgewiesen):** Staatsbürgerschaft und Z 2 allein genügen, gleich was zu Z 1 und Z 3 eingegeben ist. -/
 theorem ein_grund_genuegt (l : Lebenslauf) (h1 : l.oesterreicherin = true) (h2 : l.festgenommenZ2 = true)
@@ -156,8 +162,9 @@ example : leistungsErgebnis beispielKriegsgefangener nein 24 = .betrag 2600 := b
 example : leistungsErgebnis beispielKriegsgefangener offen 24 = .offen := by
   decide
 
-/-- **Beispiel (kurze Gefangenschaft):** Zwei Monate: der Text nennt keinen Betrag. -/
-example : leistungsErgebnis beispielKriegsgefangener nein 2 = .nichtGeregelt := by
+/-- **Beispiel (kurze Gefangenschaft):** Zwei Monate: keine Leistung, auch wenn der Ausschluss offen ist. -/
+example : leistungsErgebnis beispielKriegsgefangener nein 2 = .keineLeistung ∧
+    leistungsErgebnis beispielKriegsgefangener offen 2 = .keineLeistung := by
   decide
 
 /-- **Beispiel (ausgeschlossen durch § 2):** Ausschluss ‚ja‘. -/
@@ -169,7 +176,7 @@ example : leistungsErgebnis beispielKriegsgefangener ja 24 = .ausgeschlossen := 
 example : leistungsErgebnis { beispielKriegsgefangener with oesterreicherin := false } offen 24 = .ausgeschlossen :=
   ausland_feststehend _ rfl _
 example : leistungsErgebnis beispielKriegsgefangener ja 72 = .ausgeschlossen := ausschluss_ja_ausgeschlossen _ _
-example : leistungsErgebnis beispielKriegsgefangener offen 72 = .offen := ausschluss_offen_offen _ (by decide) _
+example : leistungsErgebnis beispielKriegsgefangener offen 72 = .offen := ausschluss_offen_offen _ (by decide) _ (by decide)
 example : personenkreisW { beispielKriegsgefangener with festgenommenZ2 := true, gruende := ja } = ja :=
   ein_grund_genuegt _ rfl rfl rfl
 

@@ -102,18 +102,18 @@ Rechtsprechung gefunden.
 * **Fünf Tage und der Feiertag:** Die Frist endet nie vor dem fünften Tag nach der Ausstellung (`fristende_ge_roh`) und
   fällt sie auf einen Werktag, bleibt es dabei (`fristende_werktag`). Beispiel: Ausgestellt am Montag, 14. Dezember
   2026, endet die Frist am Montag, 21. Dezember 2026 (`fristende_beispiel_wochenende`).
-* **Bei der Bestattung nach § 19 Abs 6 zahlt die Stadt nur den Rest** (`stadt_kosten_null_gdw`): Reichen Nachlass und
+* **Bei der Bestattung nach § 19 Abs 6 zahlt die Stadt nur den Rest** (`stadt_kosten_null_gdw`, ausgewiesen): Reichen Nachlass und
   Dritte aus, zahlt Wien nichts. Anders bei Seuchenleichen: Dort trägt Wien die Kosten für Einäscherung und Bestattung der Asche ohne Abzug (`seuche_ohne_abzug`).
 * **Letzter Wille vor Auftraggeber, Seuche vor beiden** (`seuche_feuerpflicht`, `verfuegung_geht_vor`,
   `auftraggeber_ohne_verfuegung`).
-* **Aufgelassene Anlagen:** Liegt der Tod mehr als ein halbes Jahr zurück, ist dort die Anzeige zu erstatten (`enterdigungsweg_aufgelassen`).
+* **Aufgelassene Anlagen:** Liegt der Tod mehr als ein halbes Jahr zurück, ist dort die Anzeige zu erstatten (Beispiele in `enterdigungsweg_aufgelassen`).
 
 ## Nicht modelliert
 
 * § 18 Abs 4 (Auflagen und Aufträge des Magistrats, Gesundheitsgefahr), die Versagung nach Abs 1 Satz 3 und das
   Untersagen nach Abs 2 Satz 4 (die Ausübung des Untersagungsrechts: Parameter `untersagtAm`).
 * § 19 Abs 1 und 2 (Bestattungspflicht für Gebeine, Körperteile; Ausnahmen) und Abs 3 (Bestattung nur in Anlagen; für die
-  Asche in `WrLBG/Urne.lean`, `WrLBG.Urne.verwendungZulaessig`), § 20 bis 24
+  Asche in `WrLBG/Urne.lean`, `WrLBG.Urne.verwendungStehtNichtEntgegen`), § 20 bis 24
   (Bestattungsanlagen), § 27 Abs 1, 2 und 4 (Rechtsnatur, Übergang von Todes wegen, Ende des Rechts), §§ 29 und 30 Abs 1, 4
   bis 7 (Durchführung; Abs 5 bis 7 siehe `WrLBG/Urne.lean`), §§ 31 bis 35 (Pflichten der Rechtsträger), Strafhöhe im
   Einzelfall.
@@ -122,7 +122,7 @@ Rechtsprechung gefunden.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 18, 19, 27, 28, 30 Abs 2 und 3 Wiener Leichen- und Bestattungsgesetz (fünf Tage mit Wochenend- und Feiertagsregel, Kosten der Stadt, Bestattungsart, Enterdigung, nahe Angehörige) | `fristende_ge_roh`, `seuche_magistrat_sofort`, `fristende_lesarten_weichen_ab`, `lesarten_nur_am_samstag`, `stadt_kosten_null_gdw`, `seuche_ohne_abzug`, `grossmutter_unterschied`
+-- Modultabelle: §§ 18, 19, 27, 28, 30 Abs 2 und 3 Wiener Leichen- und Bestattungsgesetz (fünf Tage mit Wochenend- und Feiertagsregel, Kosten der Stadt, Bestattungsart, Enterdigung, nahe Angehörige) | `fristende_ge_roh`, `fristende_lesarten_weichen_ab`, `lesarten_nur_am_samstag`, `seuche_ohne_abzug`
 
 namespace AustrianLawLean.WrLBG.Bestattung
 
@@ -183,7 +183,7 @@ theorem enkelkind_in_beiden :
     naherAngehoeriger .enkelkind = true ∧ uebertragungsempfaenger .enkelkind = true ∧
     naherAngehoeriger .geschwister = true ∧ uebertragungsempfaenger .geschwister = true := by decide
 
-/-- Der andere Verwandte in gerader Linie (etwa eine Großmutter) ist naher Angehöriger, aber kein Empfänger nach § 27
+/-- (ausgewiesen: entfaltet die beiden Aufzählungen) Der andere Verwandte in gerader Linie (etwa eine Großmutter) ist naher Angehöriger, aber kein Empfänger nach § 27
     Abs 3 (der Wortlaut nennt nur Elternteil, Kind und Enkelkind). -/
 theorem grossmutter_unterschied :
     naherAngehoeriger .andererVerwandterGeraderLinie = true ∧
@@ -228,7 +228,7 @@ def fristEnde (samstagWerktag : Bool) (ausstellung : Datum) : Tag :=
 def magistratMussVeranlassen (samstagWerktag seuche : Bool) (ausstellung heute : Datum) (jemandHatVeranlasst : Bool) : Bool :=
   seuche || (!jemandHatVeranlasst && decide (fristEnde samstagWerktag ausstellung < heute.toTag))
 
-/-- § 30 Abs 3 Satz 1: Bei einer Seuchenleiche hängt die Pflicht des Magistrats weder an der Frist noch daran, ob jemand schon
+/-- (ausgewiesen: entfaltet `magistratMussVeranlassen`) § 30 Abs 3 Satz 1: Bei einer Seuchenleiche hängt die Pflicht des Magistrats weder an der Frist noch daran, ob jemand schon
     etwas veranlasst hat. -/
 theorem seuche_magistrat_sofort (b v : Bool) (a h : Datum) : magistratMussVeranlassen b true a h v = true := by
   simp [magistratMussVeranlassen]
@@ -322,7 +322,7 @@ def stadtKosten (gesamt dritte verlassenschaft : Nat) : Nat := gesamt - (dritte 
 theorem stadt_kosten_hoechstens_gesamt (g d v : Nat) : stadtKosten g d v ≤ g := by
   unfold stadtKosten; omega
 
-/-- Die Stadt trägt vom Rest nichts genau dann, wenn Dritte und Verlassenschaft zusammen die Kosten decken. -/
+/-- (ausgewiesen: Arithmetik zu `stadtKosten`) Die Stadt trägt vom Rest nichts genau dann, wenn Dritte und Verlassenschaft zusammen die Kosten decken. -/
 theorem stadt_kosten_null_gdw (g d v : Nat) : stadtKosten g d v = 0 ↔ g ≤ d + v := by
   unfold stadtKosten; omega
 

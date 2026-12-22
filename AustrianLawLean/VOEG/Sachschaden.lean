@@ -105,7 +105,7 @@ theorem z2_ohne_tod_nie (b : Nat) : sachersatzCent .z2 false nein b = .nichtZuEr
   rfl
 
 /-- **Satz (Z 2, Verletzung offen, ausgewiesen):** Niemand getötet, schwere Körperverletzung offen, Schaden über 220 Euro: offen.
-Bis 220 Euro steht in jedem Fall nichts zu. -/
+Bis 220 Euro steht bei Z 2 nichts zu. -/
 theorem z2_verletzung_offen (b : Nat) (h : selbstbehaltCent < b) : sachersatzCent .z2 false offen b = .offen := by
   have h' : ¬ b ≤ selbstbehaltCent := by omega
   simp [sachersatzCent, oder, ofBool, h']

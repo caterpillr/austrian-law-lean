@@ -19,7 +19,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Annahmen (Lesarten):
 * **Dauer in vollen Monaten.** Der Text unterscheidet Monate, Jahre und Stufen von Monaten; die Eingabe ist daher die Zahl der
   vollen Monate der Gefangenschaft. Ob ein angebrochener Monat zählt, sagt der Text nicht und ist nicht modelliert.
-* **Unter drei Monaten** nennt § 4 Abs 1 keinen Betrag. Das Modell gibt `none` (‚nicht geregelt‘), nie `0`.
+* **Unter drei Monaten** gewährt § 4 Abs 1 keine Leistung: Die unterste Stufe gilt nur, ‚sofern‘ die Gefangenschaft mindestens drei
+  Monate dauerte (Lesart: eine andere Grundlage nennt das Gesetz nicht). Das Modell gibt `none` (kein Betrag), nie `0`.
 * **Zeitraum des § 5:** Monatsnummern laufen fortlaufend (Jahr · 12 + Monat). Der Monat der Antragstellung und der Monat des Todes
   zählen mit.
 
@@ -28,7 +29,7 @@ Annahmen (Lesarten):
 * **Die Stufen sind genau an den Grenzen geschlossen (`stufen_grenzen`):** Mit 2 Monaten gibt es keinen Betrag, mit 3, 23, 24, 47,
   48, 71, 72 Monaten die Beträge der jeweiligen Stufe; der letzte Monat vor einer Stufe hat noch die untere Stufe.
 * **Mit längerer Dauer sinkt der Monatsbetrag nie (`monatsbetrag_monoton`):** Ist die Gefangenschaft nicht kürzer, ist der
-  Monatsbetrag nicht niedriger. Das gilt zwischen den Stufen, nicht über die Grenze von drei Monaten hinweg, weil dort der Text schweigt.
+  Monatsbetrag nicht niedriger. Das gilt zwischen den Stufen, nicht über die Grenze von drei Monaten hinweg, weil es darunter keinen Betrag gibt.
 * **Bezug genau von Antragsmonat bis zum Sterbemonat (`bezug_genau`):** Für jeden Monat gilt: Die Leistung gebührt genau dann, wenn er
   nicht vor dem Antragsmonat und nicht nach dem Sterbemonat liegt; ohne Sterbemonat ab dem Antragsmonat (`bezug_lebend`,
   ausgewiesen). Zahlenbeispiele zeigen die Randfälle (`bezug_grenzen`).
@@ -46,13 +47,13 @@ Annahmen (Lesarten):
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 4 Abs 1, § 5 KGEG | `stufen_grenzen`, `monatsbetrag_monoton`, `bezug_genau`
+-- Modultabelle: § 4 Abs 1, § 5 KGEG | `stufen_grenzen`, `monatsbetrag_monoton`
 
 namespace AustrianLawLean.KGEG.Hoehe
 
 /-- § 4 Abs 1 KGEG: monatlicher Betrag in Cent nach der Dauer der Gefangenschaft in vollen Monaten. Die Stufen liegen bei
-drei, zwei Jahren (24 Monate), vier Jahren (48 Monate) und sechs Jahren (72 Monate). `none`: unter drei Monaten nennt der
-Text keinen Betrag (‚nicht geregelt‘). -/
+drei, zwei Jahren (24 Monate), vier Jahren (48 Monate) und sechs Jahren (72 Monate). `none`: unter drei Monaten gebührt
+nach dem Text kein Betrag (keine Leistung). -/
 def monatsbetragCent (monate : Nat) : Option Nat :=
   if 72 ≤ monate then some 4300
   else if 48 ≤ monate then some 3400
@@ -94,7 +95,7 @@ def gebuehrtIm (antragsMonat : Nat) (todesMonat : Option Nat) (monat : Nat) : Bo
     | none => true
     | some t => decide (monat ≤ t))
 
-/-- **Satz (Bezug genau im Zeitraum, § 5):** Die Leistung gebührt in einem Monat genau dann, wenn er nicht vor dem Antragsmonat
+/-- **Satz (Bezug genau im Zeitraum, § 5, ausgewiesen: entfaltet `gebuehrtIm`):** Die Leistung gebührt in einem Monat genau dann, wenn er nicht vor dem Antragsmonat
 und nicht nach dem Sterbemonat liegt. -/
 theorem bezug_genau (a m : Nat) (t : Nat) :
     gebuehrtIm a (some t) m = true ↔ a ≤ m ∧ m ≤ t := by

@@ -102,13 +102,17 @@ structure Unfall where
   /-- § 4 Abs 1 Z 5: Versicherungsvertrag ruhend gestellt nach Hinterlegung nach § 52 KFG 1967. -/
   ruhend : Bool
 
+/-- ‚versicherungspflichtiges Fahrzeug‘ (Eingangssatz des Abs 1) als Wertung: Ist die Pflicht nicht ermittelbar, bleibt sie offen. -/
+def pflichtW (u : Unfall) : Wertung :=
+  match u.pflicht with
+  | .ja => .ja
+  | .nein => .nein
+  | .unbekannt => .offen
+
 /-- § 4 Abs 1 Z 1 als Wertung: ‚trotz bestehender Versicherungspflicht‘ kein Vertrag. Ist die Pflicht nicht ermittelbar, bleibt
 die Ziffer offen; ohne Pflicht trifft sie nicht zu. -/
 def z1W (u : Unfall) : Wertung :=
-  und (ofBool u.keinVertrag) (match u.pflicht with
-    | .ja => .ja
-    | .nein => .nein
-    | .unbekannt => .offen)
+  und (ofBool u.keinVertrag) (pflichtW u)
 
 /-- § 4 Abs 1 Z 3 als Wertung. -/
 def z3W (u : Unfall) : Wertung :=
@@ -121,7 +125,7 @@ def z4W (u : Unfall) : Wertung :=
 /-- § 4 Abs 1, 3 und 4 VOEG: Trifft einer dieser Wege zu? Der Regelfall (Inland, Fahrzeug, Versicherungspflicht und eine der
 Z 1, 3, 4, 5), Z 2 (auch bei unbekannter Versicherungspflicht, Abs 4) und das Risiko-Inland für Z 1 im Ausland (Abs 3). -/
 def fallNachAbs1W (u : Unfall) : Wertung :=
-  oder (und (ofBool (u.imInland && u.durchFahrzeug && (u.pflicht == .ja)))
+  oder (und (und (ofBool (u.imInland && u.durchFahrzeug)) (pflichtW u))
       (oder (ofBool (u.keinVertrag || u.ruhend)) (oder (z3W u) (z4W u))))
     (oder (ofBool (u.imInland && u.durchFahrzeug && u.nichtErmittelt && (u.pflicht != .nein)))
       (und (ofBool (!u.imInland && u.durchFahrzeug && u.risikoImInland)) (z1W u)))
@@ -134,7 +138,7 @@ def mitfahrerAusschlussW (u : Unfall) (mitWillen : Bool) (wusste : Wertung) : We
 /-- **Satz (Abs 3, Risiko-Inland):** Z 1 mit Risiko-Inland trifft zu, auch wenn der Schaden im Ausland entstand. -/
 theorem abs3_risiko_inland (u : Unfall) (h0 : u.imInland = false) (hf : u.durchFahrzeug = true)
     (h1 : u.risikoImInland = true) (h2 : u.keinVertrag = true) (hp : u.pflicht = .ja) : fallNachAbs1W u = ja := by
-  unfold fallNachAbs1W z1W z3W z4W
+  unfold fallNachAbs1W z1W z3W z4W pflichtW
   rw [h0, hf, h1, h2, hp]
   cases u.ohneWillenBenuetzt <;> cases u.halterBefreit <;> cases u.keineDeckungspflicht <;> cases u.vorsaetzlich <;>
     cases u.rechtswidrig <;> cases u.ruhend <;> cases u.nichtErmittelt <;> rfl
@@ -143,7 +147,7 @@ theorem abs3_risiko_inland (u : Unfall) (h0 : u.imInland = false) (hf : u.durchF
 Fahrzeug versicherungspflichtig war. -/
 theorem abs4_unbekannt (u : Unfall) (h1 : u.imInland = true) (hf : u.durchFahrzeug = true)
     (h2 : u.nichtErmittelt = true) (h3 : u.pflicht = .unbekannt) : fallNachAbs1W u = ja := by
-  unfold fallNachAbs1W z1W z3W z4W
+  unfold fallNachAbs1W z1W z3W z4W pflichtW
   rw [h1, hf, h2, h3]
   cases u.keinVertrag <;> cases u.ruhend <;> cases u.ohneWillenBenuetzt <;> cases u.halterBefreit <;> cases u.keineDeckungspflicht <;> cases u.vorsaetzlich <;>
     cases u.rechtswidrig <;> rfl
@@ -153,7 +157,7 @@ theorem abs4_unbekannt (u : Unfall) (h1 : u.imInland = true) (hf : u.durchFahrze
 theorem kein_fall_nach_abs1_ohne_ziffer (u : Unfall) (h1 : u.keinVertrag = false) (h2 : u.nichtErmittelt = false)
     (h3 : u.ohneWillenBenuetzt = false) (h4 : u.keineDeckungspflicht = false) (h5 : u.ruhend = false) :
     fallNachAbs1W u = nein := by
-  unfold fallNachAbs1W z1W z3W z4W
+  unfold fallNachAbs1W z1W z3W z4W pflichtW
   rw [h1, h2, h3, h4, h5]
   cases u.halterBefreit <;> cases u.vorsaetzlich <;> cases u.rechtswidrig <;> cases u.imInland <;>
     cases u.durchFahrzeug <;> cases u.risikoImInland <;> cases u.pflicht <;> rfl
@@ -210,6 +214,12 @@ unbekannt, bleibt es offen. -/
 example : fallNachAbs1W { beispielOhneVertrag with imInland := false, risikoImInland := true, pflicht := .nein } = nein ∧
     mitfahrerAusschlussW { beispielOhneVertrag with pflicht := .nein } true ja = nein ∧
     mitfahrerAusschlussW { beispielOhneVertrag with pflicht := .unbekannt } true ja = offen := by
+  decide
+
+/-- **Beispiel (Versicherungspflicht unbekannt, Z 1 und Z 4 im Inland):** Ohne Feststellung der Pflicht ist der Regelfall offen,
+nicht ausgeschlossen. -/
+example : fallNachAbs1W { beispielOhneVertrag with pflicht := .unbekannt } = offen ∧
+    fallNachAbs1W { beispielOhneVertrag with pflicht := .unbekannt, keinVertrag := false, keineDeckungspflicht := true, vorsaetzlich := ja, rechtswidrig := ja } = offen := by
   decide
 
 /-- **Beispiel (keine Versicherungspflicht):** Dann gilt der Regelfall nicht. -/

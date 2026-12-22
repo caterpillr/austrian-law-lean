@@ -83,7 +83,7 @@ wurde zu §§ 1, 2 und 10 keine Rechtsprechung gefunden.
 
 * Ohne jedes Lebenszeichen trennen 500 Gramm die Totgeburt von der Fehlgeburt (`einordnung_gewichtsgrenze`); 120 mm
   Scheitelsteißlänge trennen nur die Fehlgeburt mit Totenbeschau von der ohne (`einordnung_laengengrenze`). Atmung und ein
-  anderes Lebenszeichen zusammen ergeben bei jedem Gewicht ein lebendgeborenes Kind (`lebenszeichen_ist_lebendgeboren`);
+  anderes Lebenszeichen zusammen ergeben bei jedem Gewicht ein lebendgeborenes Kind (`lebenszeichen_keine_totgeburt`);
   liegt nur eines von beiden vor, ist der Wortlaut ab 500 Gramm offen (`einordnung_offen_gdw`).
 * Die Anzeigepflicht nach § 2 Abs 2 und 3 trifft in der Funktion `anzeigegruppe` höchstens eine Gruppe (Definition); bewiesen ist, dass
   die Familie allen späteren Gruppen vorgeht (`anzeigegruppe_erste`), die Mitbewohner nur ohne Familie zum Zug kommen
@@ -104,7 +104,7 @@ wurde zu §§ 1, 2 und 10 keine Rechtsprechung gefunden.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 2, 10, 36 Wiener Leichen- und Bestattungsgesetz (Tot- und Fehlgeburt, Anzeigepflicht in der Reihenfolge, vier Wochen Unterbringung) | `einordnung_gewichtsgrenze`, `einordnung_laengengrenze`, `zusage_ersetzt_familie`, `unterbringung_grenze`, `einordnung_offen_gdw`
+-- Modultabelle: §§ 1, 2, 10, 36 Wiener Leichen- und Bestattungsgesetz (Tot- und Fehlgeburt, Anzeigepflicht in der Reihenfolge, vier Wochen Unterbringung) | `einordnung_gewichtsgrenze`, `einordnung_laengengrenze`, `unterbringung_grenze`, `einordnung_offen_gdw`
 
 namespace AustrianLawLean.WrLBG.Totenbeschau
 
@@ -115,9 +115,9 @@ open AustrianLawLean.Grundlagen.Wertung Wertung
 /-- Die Einordnung einer Leibesfrucht nach § 1 Abs 3 bis 5 Wr. LBG. -/
 inductive Einordnung where
   /-- Weder Tot- noch Fehlgeburt wegen Atmung oder eines anderen Lebenszeichens nach dem vollständigen Austritt (§ 1 Abs 3
-      und 4); mehr sagt der Konstruktor nicht, auch wenn er so heißt. Stirbt das
+      und 4); mehr sagt der Konstruktor nicht (er umfasst auch die Leibesfrucht mit nur einem Zeichen unter 500 Gramm). Stirbt das
       Kind danach, ist es eine Leiche nach § 1 Abs 1; das regelt diese Einordnung nicht. -/
-  | lebendgeboren
+  | keineTotOderFehlgeburt
   /-- § 1 Abs 3: kein Lebenszeichen und mindestens 500 Gramm. -/
   | totgeburt
   /-- § 1 Abs 4: kein Lebenszeichen, weniger als 500 Gramm, Scheitelsteißlänge mindestens 120 mm: Totenbeschau. -/
@@ -147,9 +147,9 @@ structure Leibesfrucht where
     trennt das Geburtsgewicht von 500 Gramm (Abs 3 Satz 2: „mindestens“, Abs 4: „weniger als“) Tot- und Fehlgeburt; bei
     der Fehlgeburt nimmt Abs 5 Z 2 jene „unter einer Scheitelsteißlänge von 120 mm“ von der Totenbeschau aus. -/
 def einordnung (l : Leibesfrucht) : Einordnung :=
-  if l.atmung && l.anderesLebenszeichen then .lebendgeboren
+  if l.atmung && l.anderesLebenszeichen then .keineTotOderFehlgeburt
   else if l.atmung || l.anderesLebenszeichen then
-    if 500 ≤ l.gewichtGramm then .lesartOffen else .lebendgeboren
+    if 500 ≤ l.gewichtGramm then .lesartOffen else .keineTotOderFehlgeburt
   else if 500 ≤ l.gewichtGramm then .totgeburt
   else if l.scheitelSteisslaengeMm < 120 then .fehlgeburtOhneBeschau
   else .fehlgeburtMitBeschau
@@ -189,8 +189,8 @@ def vonTotenbeschauAusgenommen : Einordnung → Bool
 
 /-- § 1 Abs 3 und 4: Atmung und ein anderes Lebenszeichen machen jede Leibesfrucht zu einem lebendgeborenen Kind, gleich
     wie leicht (nach beiden Lesarten). -/
-theorem lebenszeichen_ist_lebendgeboren (l : Leibesfrucht) (ha : l.atmung = true) (hb : l.anderesLebenszeichen = true) :
-    einordnung l = .lebendgeboren := by
+theorem lebenszeichen_keine_totgeburt (l : Leibesfrucht) (ha : l.atmung = true) (hb : l.anderesLebenszeichen = true) :
+    einordnung l = .keineTotOderFehlgeburt := by
   simp [einordnung, ha, hb]
 
 /-- § 1 Abs 3 Satz 2 und Abs 4: Gewichtsgrenze genau bei 500 Gramm (ohne Lebenszeichen): 500 Gramm ist Totgeburt,
@@ -208,7 +208,7 @@ theorem einordnung_laengengrenze :
 
 /-- Nicht-Leerheit: Jeder Ausgang von `einordnung` kommt vor. -/
 theorem einordnung_ausgaenge :
-    einordnung ⟨true, true, 700, 300⟩ = .lebendgeboren ∧ einordnung ⟨true, false, 499, 300⟩ = .lebendgeboren ∧
+    einordnung ⟨true, true, 700, 300⟩ = .keineTotOderFehlgeburt ∧ einordnung ⟨true, false, 499, 300⟩ = .keineTotOderFehlgeburt ∧
     einordnung ⟨true, false, 500, 300⟩ = .lesartOffen ∧ einordnung ⟨false, false, 3200, 500⟩ = .totgeburt ∧
     einordnung ⟨false, false, 400, 200⟩ = .fehlgeburtMitBeschau ∧
     einordnung ⟨false, false, 20, 80⟩ = .fehlgeburtOhneBeschau := by
@@ -343,7 +343,7 @@ theorem ohne_beiziehung_keine_pflicht (t : Todesfall) (hb : t.arztOderHebammeBei
 
 /-- Beispiel zu § 2 Abs 5: Hat das Bestattungsunternehmen der verpflichteten Familie die Anzeige zugesagt, ist das Unternehmen
     verpflichtet und die Familie ist es nicht mehr (kein Anstaltstod, keine Totgeburt). -/
-theorem zusage_ersetzt_familie :
+theorem beispiel_zusage_ersetzt_familie :
     pflichtige ⟨false, ⟨true, true, false, false, true⟩, false, false, some (.gruppe .familie)⟩ = [.bestattungsunternehmen] := by
   decide
 

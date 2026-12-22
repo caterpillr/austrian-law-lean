@@ -18,7 +18,7 @@ open WrLBG.Bestattung in
     Bestattung bis einschließlich Montag, 21. Dezember 2026, Zeit lassen, ohne dass die Stadt Wien sie von sich aus veranlasst?
     **Antwort:** Ja. Nach § 19 Abs 6 Wr. LBG endet die Frist von fünf Tagen rechnerisch am Samstag, 19. Dezember, und
     verschiebt sich auf den nächsten Werktag, den Montag, 21. Dezember 2026. Erst am 22. Dezember muss der Magistrat die
-    Bestattung veranlassen, wenn niemand es getan hat (Lesart: der Tag der Ausstellung zählt nicht mit). -/
+    Bestattung veranlassen, wenn niemand es getan hat (Lesart: der Tag der Ausstellung zählt nicht mit; kein Seuchenfall nach § 30 Abs 2). -/
 theorem frage_bestattung_frist :
     fristEnde false ⟨2026, 12, 14⟩ = AVG.Fristen.Datum.toTag ⟨2026, 12, 21⟩ ∧
     magistratMussVeranlassen false false ⟨2026, 12, 14⟩ ⟨2026, 12, 21⟩ false = false ∧
@@ -43,8 +43,8 @@ open WrLBG.Urne in
     auch das Beisetzen ausgeschlossen, solange dort keine Privatbegräbnisstätte bewilligt ist (§ 25 Abs 1); auch in einer bewilligten braucht jede Bestattung eine
     eigene Bewilligung des Magistrats (§ 25 Abs 4). -/
 theorem frage_asche_verstreuen :
-    verwendungZulaessig .verstreuen .sonstigerOrt = false ∧ verwendungZulaessig .beisetzung .sonstigerOrt = false ∧
-    verwendungZulaessig .verstreuen .vorgesehenerBereichBestattungsanlage = true := by decide
+    verwendungStehtNichtEntgegen .verstreuen .sonstigerOrt = false ∧ verwendungStehtNichtEntgegen .beisetzung .sonstigerOrt = false ∧
+    verwendungStehtNichtEntgegen .verstreuen .vorgesehenerBereichBestattungsanlage = true := by decide
 
 open WrLBG.Bestattung in
 /-- **Frage:** Muss meine Lebensgefährtin als „nahe Angehörige“ die Bestattung veranlassen?

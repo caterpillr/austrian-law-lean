@@ -99,7 +99,7 @@ Bewilligung“); das Modell übernimmt sie nicht. Abgefragt (ris.py, mit RIS-Gat
 * **Mietwohnung:** Wer die Urne in der Wohnung behalten will, braucht die schriftliche Zustimmung der Liegenschafts- bzw.
   Wohnungseigentümer (Z 1); als Mieterin ohne diese Zustimmung ist der Antrag nicht bewilligungsfähig
   (`urne_ohne_eigentuemerzustimmung`).
-* **Ein Hindernis schlägt jede offene Wertung** (`urne_nicht_plombiert`, Beispiel `urne_hindernis_schlaegt_offen`): ist die Urne nicht plombiert, ist das
+* **Fehlende Plombe schlägt jede offene Wertung** (`urne_nicht_plombiert`, Beispiel `urne_hindernis_schlaegt_offen`): ist die Urne nicht plombiert, ist das
   Ergebnis „nein“, auch wenn Anstand und Urnenhain noch offen sind.
 * **Asche verstreuen:** Außerhalb vorgesehener Bereiche von Bestattungsanlagen ist Verstreuen, Vergraben im Garten oder
   Verbringen ins Wasser in Wien nicht zulässig (`verstreuen_nur_im_streubereich`); beigesetzt werden darf die Asche nur in einer
@@ -123,7 +123,7 @@ Bewilligung“); das Modell übernimmt sie nicht. Abgefragt (ris.py, mit RIS-Gat
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 25, 25a, 30 Abs 5 bis 7 Wiener Leichen- und Bestattungsgesetz, VwGH Ra 2021/11/0167 (Urne in der Wohnung, Privatbegräbnisstätte für Asche, Verstreuen) | `urne_ohne_eigentuemerzustimmung`, `urne_hindernis_schlaegt_offen`, `areal_anlage_nie_bewilligungsfaehig`, `verstreuen_nur_im_streubereich`, `beendigungsanzeige_grenze`
+-- Modultabelle: §§ 25, 25a, 30 Abs 5 bis 7 Wiener Leichen- und Bestattungsgesetz, VwGH Ra 2021/11/0167 (Urne in der Wohnung, Privatbegräbnisstätte für Asche, Verstreuen) | `urne_ohne_eigentuemerzustimmung`, `urne_hindernis_schlaegt_offen`, `areal_anlage_nie_bewilligungsfaehig`, `beendigungsanzeige_grenze`
 
 namespace AustrianLawLean.WrLBG.Urne
 
@@ -304,7 +304,8 @@ inductive Kostentraeger where
   deriving DecidableEq, Repr
 
 /-- § 25a Abs 7 Satz 2: Die Kosten trägt die Verlassenschaft; „sofern sie nicht von der Verlassenschaft getragen werden“,
-    die Liegenschafts- bzw. Wohnungseigentümer. -/
+    die Liegenschafts- bzw. Wohnungseigentümer. Anzuwenden nur nach dem Tod der verpflichteten Person (Abs 7 Satz 1, erst dann gibt
+    es eine Verlassenschaft); wer die Kosten bei Beendigung zu Lebzeiten trägt, ist nicht modelliert. -/
 def kostentraeger (verlassenschaftTraegt : Bool) : Kostentraeger :=
   if verlassenschaftTraegt then .verlassenschaft else .eigentuemer
 
@@ -420,7 +421,7 @@ inductive Verwendung where
     Bestattungsanlage (etwa in einer Urnennische) schließt er nicht aus; sie sind nicht modelliert. Die Beisetzung im
     vorgesehenen Bereich ist ein Verbringen in die Erde nach Satz 2. In einer Privatbegräbnisstätte braucht nach § 25 Abs 4
     außerdem jede einzelne Bestattung eine Bewilligung des Magistrats; diese prüft die Funktion nicht. -/
-def verwendungZulaessig : Verwendung → Ort → Bool
+def verwendungStehtNichtEntgegen : Verwendung → Ort → Bool
   | .beisetzung, .grabstelleBestattungsanlage => true
   | .beisetzung, .vorgesehenerBereichBestattungsanlage => true
   | .beisetzung, .privatbegraebnisstaette => true
@@ -428,23 +429,23 @@ def verwendungZulaessig : Verwendung → Ort → Bool
   | .verstreuen, .vorgesehenerBereichBestattungsanlage => true
   | .verstreuen, _ => false
 
-/-- § 30 Abs 5 Satz 2: Verstreuen ist nur im vorgesehenen Bereich einer Bestattungsanlage zulässig, an jedem anderen Ort
+/-- (ausgewiesen: entfaltet `verwendungStehtNichtEntgegen`) § 30 Abs 5 Satz 2: Verstreuen ist nur im vorgesehenen Bereich einer Bestattungsanlage zulässig, an jedem anderen Ort
     nicht (Garten, Wald, Gewässer, Berg, Luft; auch nicht auf einer Grabstelle oder Privatbegräbnisstätte: Das Einbringen dort
     ist eine Beisetzung nach Satz 1, kein Verstreuen). -/
 theorem verstreuen_nur_im_streubereich (o : Ort) :
-    verwendungZulaessig .verstreuen o = true ↔ o = .vorgesehenerBereichBestattungsanlage := by
-  cases o <;> simp [verwendungZulaessig]
+    verwendungStehtNichtEntgegen .verstreuen o = true ↔ o = .vorgesehenerBereichBestattungsanlage := by
+  cases o <;> simp [verwendungStehtNichtEntgegen]
 
 /-- § 19 Abs 3 und § 30 Abs 5: Beisetzen ist nur in einer Bestattungsanlage oder einer Privatbegräbnisstätte erlaubt; an jedem
     Ort außerhalb ist es ausgeschlossen. -/
 theorem beisetzung_nur_in_anlage_oder_privat (o : Ort) :
-    verwendungZulaessig .beisetzung o = false ↔ o = .sonstigerOrt := by
-  cases o <;> simp [verwendungZulaessig]
+    verwendungStehtNichtEntgegen .beisetzung o = false ↔ o = .sonstigerOrt := by
+  cases o <;> simp [verwendungStehtNichtEntgegen]
 
 /-- Beispiele für beide Ausgänge: im Garten beisetzen oder verstreuen ist nicht zulässig. -/
 theorem verwendung_beispiele :
-    verwendungZulaessig .beisetzung .sonstigerOrt = false ∧ verwendungZulaessig .verstreuen .sonstigerOrt = false ∧
-    verwendungZulaessig .beisetzung .grabstelleBestattungsanlage = true := by decide
+    verwendungStehtNichtEntgegen .beisetzung .sonstigerOrt = false ∧ verwendungStehtNichtEntgegen .verstreuen .sonstigerOrt = false ∧
+    verwendungStehtNichtEntgegen .beisetzung .grabstelleBestattungsanlage = true := by decide
 
 /-- Wer die Urne erhalten soll (§ 30 Abs 7). -/
 inductive Empfaenger where
@@ -475,7 +476,7 @@ inductive Handlung where
     die Urne nur an ein anderes Bestattungsunternehmen oder den Betreiber einer Bestattungsanlage ausfolgen oder versenden
     bzw. einer Person mit Bewilligung ausfolgen (nicht versenden). Beide Sätze nennen nur, an wen die Urne gehen darf („nur“):
     `false` heißt, § 30 Abs 7 schließt die Abgabe aus; `true` heißt nur, § 30 Abs 7 steht ihr nicht entgegen. -/
-def urneAbgabeErlaubt : Absender → Handlung → Empfaenger → Bool
+def urneAbgabeStehtNichtEntgegen : Absender → Handlung → Empfaenger → Bool
   | _, _, .privatpersonOhneBewilligung => false
   | .allgemein, _, _ => true
   | .bestattungsunternehmen, _, .betreiberBestattungsanlage => true
@@ -485,20 +486,20 @@ def urneAbgabeErlaubt : Absender → Handlung → Empfaenger → Bool
 
 /-- § 30 Abs 7: Auch eine nahe Angehörige darf die Urne ohne Bewilligung nicht ausgefolgt bekommen, von niemandem. -/
 theorem urne_privatperson_ohne_bewilligung (a : Absender) (h : Handlung) :
-    urneAbgabeErlaubt a h .privatpersonOhneBewilligung = false := by
+    urneAbgabeStehtNichtEntgegen a h .privatpersonOhneBewilligung = false := by
   cases a <;> cases h <;> rfl
 
 /-- § 30 Abs 7 Satz 2: Einem Bestattungsunternehmen steht Satz 2 bei der Ausfolgung an eine Person mit Bewilligung nicht
     entgegen, bei der Versendung schon; bei anderen Absendern steht Satz 1 auch der Versendung an sie nicht entgegen. -/
 theorem urne_bestatter_versendung :
-    urneAbgabeErlaubt .bestattungsunternehmen .ausfolgen .personMitBewilligung = true ∧
-    urneAbgabeErlaubt .bestattungsunternehmen .versenden .personMitBewilligung = false ∧
-    urneAbgabeErlaubt .allgemein .versenden .personMitBewilligung = true := by decide
+    urneAbgabeStehtNichtEntgegen .bestattungsunternehmen .ausfolgen .personMitBewilligung = true ∧
+    urneAbgabeStehtNichtEntgegen .bestattungsunternehmen .versenden .personMitBewilligung = false ∧
+    urneAbgabeStehtNichtEntgegen .allgemein .versenden .personMitBewilligung = true := by decide
 
 /-- Beispiele für die übrigen Empfänger: Der Abgabe durch ein Bestattungsunternehmen an ein anderes Bestattungsunternehmen
     oder an den Betreiber einer Anlage steht § 30 Abs 7 nicht entgegen, gleich ob ausgefolgt oder versendet wird. -/
 theorem urne_bestatter_andere :
-    urneAbgabeErlaubt .bestattungsunternehmen .versenden .bestattungsunternehmen = true ∧
-    urneAbgabeErlaubt .bestattungsunternehmen .ausfolgen .betreiberBestattungsanlage = true := by decide
+    urneAbgabeStehtNichtEntgegen .bestattungsunternehmen .versenden .bestattungsunternehmen = true ∧
+    urneAbgabeStehtNichtEntgegen .bestattungsunternehmen .ausfolgen .betreiberBestattungsanlage = true := by decide
 
 end AustrianLawLean.WrLBG.Urne

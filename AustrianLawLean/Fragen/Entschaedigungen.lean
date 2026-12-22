@@ -24,9 +24,8 @@ theorem frage_kgeg_zwei_jahre : leistungsErgebnis beispielKriegsgefangener .nein
 
 open AustrianLawLean.KGEG.Anspruch in
 /-- **Frage:** War meine Gefangenschaft nur zwei Monate, bekomme ich dann irgendeinen Betrag?
-    **Antwort:** Offen, der Text nennt für weniger als drei Monate keinen Betrag. Das Modell gibt daher ‚nicht geregelt‘ aus, nicht null
-    Euro. -/
-theorem frage_kgeg_zwei_monate : leistungsErgebnis beispielKriegsgefangener .nein 2 = .nichtGeregelt := by
+    **Antwort:** Nein. § 4 Abs 1 KGEG gewährt eine Leistung nur, ‚sofern‘ die Gefangenschaft mindestens drei Monate dauerte. -/
+theorem frage_kgeg_zwei_monate : leistungsErgebnis beispielKriegsgefangener .nein 2 = .keineLeistung := by
   decide
 
 open AustrianLawLean.PolBEG.Verfahren in

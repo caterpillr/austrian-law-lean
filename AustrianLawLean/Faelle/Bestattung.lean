@@ -12,7 +12,7 @@ Todesbescheinigung aus. In einer schriftlichen letztwilligen Verfügung hat die 
 gewünscht und festgelegt, dass die Urne bei ihrem Lebensgefährten in der Wohnung bleiben darf. Der Sohn möchte eine
 Erdbestattung. Ein Bestattungsunternehmen hat den Kindern (als der Familie) die Anzeige des Todesfalls zugesagt. Der Lebensgefährte fragt,
 wer anzeigen und die Bestattung veranlassen muss, bis wann das geschehen muss, wer die Bestattungsart bestimmt und ob
-er die Urne in der Mietwohnung behalten darf. Die Hausverwaltung hat dem schriftlich noch nicht zugestimmt. Der Sohn ist mit der Urne in der Wohnung nicht einverstanden.
+er die Urne in der Mietwohnung behalten darf. Die Eigentümer haben dem noch nicht schriftlich zugestimmt. Der Sohn ist mit der Urne in der Wohnung nicht einverstanden.
 
 ## Was der Fall zeigt
 
@@ -25,7 +25,7 @@ er die Urne in der Mietwohnung behalten darf. Die Hausverwaltung hat dem schrift
   24. Dezember ist kein gesetzlicher Feiertag).
 * **Nahe Angehörige:** Kinder sind es, der Lebensgefährte nicht (`angehoerige`, § 19 Abs 5).
 * **Bestattungsart:** Der Wunsch der Verstorbenen geht dem des Sohnes vor (`art`, § 28 Abs 2).
-* **Urne in der Wohnung:** Ohne die schriftliche Zustimmung der Eigentümer (Hausverwaltung für die Liegenschaft) ist
+* **Urne in der Wohnung:** Ohne die schriftliche Zustimmung der Eigentümer ist
   der Antrag nicht bewilligungsfähig; mit ihr, unter den angenommenen Wertungen (kein Verstoß gegen Anstand, kein Urnenhain)
   schon (`urne`, § 25a Abs 1). Ohne Bewilligung darf die Urne dem Lebensgefährten als Privatperson nicht ausgefolgt werden; mit Bewilligung steht
   § 30 Abs 7 der Ausfolgung nicht entgegen (`ausfolgung`).
@@ -91,8 +91,8 @@ theorem urne :
 /-- § 30 Abs 7: Der Lebensgefährte als Privatperson ohne Bewilligung bekommt die Urne nicht ausgefolgt; mit Bewilligung nach
     § 25a steht § 30 Abs 7 der Ausfolgung durch das Bestattungsunternehmen nicht entgegen. -/
 theorem ausfolgung :
-    Urne.urneAbgabeErlaubt .allgemein .ausfolgen .privatpersonOhneBewilligung = false ∧
-    Urne.urneAbgabeErlaubt .bestattungsunternehmen .ausfolgen .personMitBewilligung = true := by
+    Urne.urneAbgabeStehtNichtEntgegen .allgemein .ausfolgen .privatpersonOhneBewilligung = false ∧
+    Urne.urneAbgabeStehtNichtEntgegen .bestattungsunternehmen .ausfolgen .personMitBewilligung = true := by
   decide
 
 end AustrianLawLean.Faelle.Bestattung

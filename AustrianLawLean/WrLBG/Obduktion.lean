@@ -58,7 +58,7 @@ Abgefragt (ris.py, mit RIS-Gate): `judikatur "LeichenbestattungsG Wr. 2004"` bei
   noch offen sind (`privatobduktion_hindernis_schlaegt_offen`); für die übrigen Hindernisse zeigen Beispiele auf dem
   `muster` den Ausgang „nein“ (`kind_verweigert`, `nach_behoerdlicher_obduktion_unzulaessig`, `kein_arzt_unzulaessig`,
   `raeume_nein_und_offen`).
-* Eine einzige verweigernde Angehörigengruppe sperrt die Zustimmung der Angehörigen (`angehoerige_eine_verweigert`).
+* Eine einzige verweigernde Angehörigengruppe sperrt die Zustimmung der Angehörigen (`angehoerige_eine_verweigert`, ausgewiesen).
 * Die Zustimmung zu Lebzeiten ersetzt die der Angehörigen (`lebzeiten_genuegt`).
 
 ## Nicht modelliert
@@ -77,7 +77,7 @@ Abgefragt (ris.py, mit RIS-Gate): `judikatur "LeichenbestattungsG Wr. 2004"` bei
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 13 Wiener Leichen- und Bestattungsgesetz (Privatobduktion: Zustimmung, Todesbescheinigung, Arzt, Räume) | `angehoerige_eine_verweigert`, `privatobduktion_hindernis_schlaegt_offen`, `keine_angehoerigen_offen`
+-- Modultabelle: § 13 Wiener Leichen- und Bestattungsgesetz (Privatobduktion: Zustimmung, Todesbescheinigung, Arzt, Räume) | `privatobduktion_hindernis_schlaegt_offen`, `keine_angehoerigen_offen`
 
 namespace AustrianLawLean.WrLBG.Obduktion
 
@@ -108,7 +108,7 @@ def angehoerigeEinvernehmlich (a : Angehoerige) : Wertung :=
   else if a.ehegatteOderPartner = .nichtVorhanden ∧ a.kinder = .nichtVorhanden ∧ a.eltern = .nichtVorhanden then .offen
   else .ja
 
-/-- § 13 Abs 1: Eine einzige vorhandene Gruppe, die nicht zustimmt, sperrt das Einvernehmen. -/
+/-- (ausgewiesen: entfaltet die Zustimmung der Angehörigen) § 13 Abs 1: Eine einzige vorhandene Gruppe, die nicht zustimmt, sperrt das Einvernehmen. -/
 theorem angehoerige_eine_verweigert (a : Angehoerige)
     (h : a.ehegatteOderPartner = .nichtZugestimmt ∨ a.kinder = .nichtZugestimmt ∨ a.eltern = .nichtZugestimmt) :
     angehoerigeEinvernehmlich a = .nein := by
