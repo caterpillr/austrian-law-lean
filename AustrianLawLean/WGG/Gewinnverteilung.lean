@@ -41,7 +41,7 @@ Nicht übernommen:
 
 **Rechtsprechung:** OGH 15Os131/87, RS0083255: »Auf die Veräußerung von Aktien oder von Geschäftsanteilen einer GmbH oder Genossenschaft an Dritte hingegen ist dieses Verbot nicht anwendbar.«
 
-**Modell:** folgt dem Rechtssatz (`ausscheiden10_beispiele`): bei Veräußerung an Dritte sagt § 10 Abs 2 nichts (`none`). Der Rechtssatz (1987) sagt nur, dass § 10 Abs 2 nicht gilt; ein Höchstbetrag folgt daraus nicht und wird damit auch nicht ausgeschlossen. Nach der geltenden Fassung bedarf der Erwerb von Anteilen an einer Bauvereinigung in der Rechtsform einer GmbH oder AG der Zustimmung der Landesregierung (§ 10a Abs 1 lit a), die nach § 10a Abs 2 lit a zu untersagen ist, wenn der Kaufpreis die eingezahlten Einlagen übersteigt; keiner Zustimmung bedarf der Erwerb zum Nennwert, der Voraussetzung für die Nutzung einer Wohnung oder eines Geschäftsraumes ist (§ 10a Abs 3). § 10a ist hier nicht modelliert.
+**Modell:** folgt dem Rechtssatz (`ausscheiden10_beispiele`): bei Veräußerung an Dritte sagt § 10 Abs 2 nichts (`none`). Der Rechtssatz (1987) sagt nur, dass § 10 Abs 2 nicht gilt; ein Höchstbetrag folgt daraus nicht und wird damit auch nicht ausgeschlossen. Nach der geltenden Fassung bedarf der Erwerb von Anteilen an einer Bauvereinigung in der Rechtsform einer GmbH oder AG der Zustimmung der Landesregierung (§ 10a Abs 1 lit a), die nach § 10a Abs 2 lit a zu untersagen ist, wenn der Kaufpreis die eingezahlten Einlagen übersteigt; keiner Zustimmung bedarf der Erwerb zum Nennwert, der Voraussetzung für die Nutzung einer Wohnung oder eines Geschäftsraumes ist (§ 10a Abs 3). § 10a modelliert `ZustimmungSitzverlegung`.
 
 ## Befunde
 
@@ -179,7 +179,8 @@ inductive Zahlungsweg where
 /-- § 10 Abs 2 mit RS0083255: Höchstbetrag beim Ausscheiden: eingezahlte Einlagen (Abs 4) und Anteil am verteilbaren Gewinn. Der Rechtssatz beschränkt
     das auf Zahlungen aus dem Vermögen; bei Veräußerung an Dritte sagt § 10 Abs 2 nichts (`none`). Für solche Veräußerungen kann § 10a Abs 1 lit a mit
     Abs 2 lit a gelten (Zustimmung der Landesregierung bei GmbH- und AG-Anteilen, Untersagung bei Kaufpreis über den eingezahlten Einlagen; Ausnahme
-    Abs 3); § 10a ist nicht modelliert.
+    Abs 3); § 10a modelliert
+    `ZustimmungSitzverlegung`.
 
     @key p10/abs2 -/
 def hoechstbetragAusscheiden (w : Zahlungsweg) (einlagenCent ausKapitalberichtigungCent gewinnanteilCent : Nat) : Option Nat :=
