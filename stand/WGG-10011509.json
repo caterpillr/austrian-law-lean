@@ -479,6 +479,162 @@
       "dateien": [
         "AustrianLawLean/WGG/ZustimmungSitzverlegung.lean"
       ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "15g",
+      "dokumentnummer": "NOR40216881",
+      "hash": "sha256:5c6aa1b1d586719a9c2ad0b5997ff02546db18b1f7ff979fb209c115cd3d2245",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/VorkaufsrechtDifferenzbetrag.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "15i",
+      "dokumentnummer": "NOR40244836",
+      "hash": "sha256:9160b5cc535e0024f56ca4f4321f33c7a38ac464cd001f420158f0003ddf1a80",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/VorkaufsrechtDifferenzbetrag.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "15h",
+      "dokumentnummer": "NOR40244830",
+      "hash": "sha256:76c99f25ec2793339e717ccade91e582c89c791134e157ac7e82655b7a19ad5f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/MietzinsNachEigentumsuebertragung.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40030013",
+      "hash": "sha256:4c9bff5396c2423452e603d954979593de57c0ce7f30d41e30e1c69d17807206",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/Nutzflaechenschluessel.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "17b",
+      "dokumentnummer": "NOR40216883",
+      "hash": "sha256:d39c07621523627f05b981f8397f0595dfa8e6c71ac8c332a5ffe9de31d78300",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/Umfinanzierung.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "17c",
+      "dokumentnummer": "NOR40216884",
+      "hash": "sha256:6e228d1012c5551ce9f067de2ab596c8fba145c524664afe277b28c313979555",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/Umfinanzierung.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40216885",
+      "hash": "sha256:2751e40eeea7517a1f37d311c2e708dae4012c2a5a2cbde06cd22ee430fae125",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/Jahresabrechnung.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40177543",
+      "hash": "sha256:e77b817b21b8b11cfbcbecf44f6015a6f579edef64bdcb8bb23239ddc2757656",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/EndabrechnungEinwendungen.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "19a",
+      "dokumentnummer": "NOR40216886",
+      "hash": "sha256:8b7efe3be423762a2577401bdb037a0a064655dec587af1ef220b1d196c870ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/AbrechnungWohnungseigentum.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "19b",
+      "dokumentnummer": "NOR40080675",
+      "hash": "sha256:b0c81182431783e7a8444d472ba01c5470b179784d4eea19033a9d41d6e512ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/AbrechnungWohnungseigentum.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "19c",
+      "dokumentnummer": "NOR40080676",
+      "hash": "sha256:6f702714b377827ddc0c2deca0d7dbc2deb61de7c659f64cbf27f0da393f7100",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/AbrechnungWohnungseigentum.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "19d",
+      "dokumentnummer": "NOR40177545",
+      "hash": "sha256:62362bd4155cc0f061e209a9b750a18aa5c81e76af355d902ae4bb5b9176d9cc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WGG/AbrechnungWohnungseigentum.lean"
+      ]
     }
   ],
   "judikatur": [
