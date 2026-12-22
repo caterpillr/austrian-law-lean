@@ -131,8 +131,10 @@ Zitate:
   Mehrere Unternehmen werden **exakt summiert und erst die Summe aufgerundet** (**Lesart**, `bemessungsgrundlage_vergleich`: gegen jede
   Stufengrenze in ganzen Cent entscheidet die Summe wie der exakte Wert): 35,01 Euro Aktiven und zwei Unternehmen mit je 69,97 Euro Wert
   und gleich hohen Schulden ergeben genau 69,995 Euro, also Z 1, nicht Z 2 (`bemessung_summe_beispiel`); aufgerundet je Unternehmen
-  läge die Grundlage bei 70,01 Euro (`bemessungsgrundlage_hoechstens_einzeln`: nie niedriger als die jetzige, und `bemessungsgrundlage_einzeln_abstand`: höchstens drei Viertel Cent je Unternehmen mehr; bei höchstens einem Unternehmen gibt es keinen Unterschied, `bemessungsgrundlage_hoechstens_ein_unternehmen`). Außer diesem Unternehmensabzug bringt nur § 6
-  Entlastung (besondere Härte, höchstens auf die Hälfte; Wertung, im Modell offen). Dass Schulden nicht mindern, ist der Wortlaut
+  läge die Grundlage bei 70,01 Euro (`bemessungsgrundlage_hoechstens_einzeln`: nie niedriger als die jetzige, und `bemessungsgrundlage_einzeln_abstand`: höchstens drei Viertel Cent je Unternehmen mehr; bei höchstens einem Unternehmen gibt es keinen Unterschied, `bemessungsgrundlage_hoechstens_ein_unternehmen`). Die Bemessungsgrundlage
+  des ganzen Verfahrens nach § 13 mindert nur dieser Unternehmensabzug; beim Betrag entlastet § 6 (besondere Härte, höchstens
+  auf die Hälfte; Wertung, im Modell offen), und wird die Verlassenschaft an nur einen Gläubiger an Zahlungs statt überlassen,
+  gilt nach § 18 ein Satz von 30 vH (`ein_glaeubiger_beispiel`). Dass Schulden nicht mindern, ist der Wortlaut
   von § 3 Abs 1 Satz 2, abgebildet in der Definition; `schulden_mindern_nicht` ist kein Rechenergebnis.
 * **Ein Teilakt nach §§ 17, 18 oder 22 allein kostet nie mehr als das ganze Verfahren** (`teilakt_nie_teurer_als_verfahren`):
   Jeder dieser Hundertsätze bleibt trotz der Aufrundung auf 10 Cent (§ 11) höchstens bei der Gebühr nach § 13, weil diese
@@ -168,6 +170,8 @@ Zitate:
   Gebühr nach § 13 Abs 2 und die der §§ 15, 16 und 21 mit der nach § 14 Abs 2 (**Lesart**: „der sich nach § 13 ergebenden
   Gebühr“ und „der sich nach dem § 14 ergebenden Gebühr“ nennen keinen Absatz; Abs 2 ist eine Ausnahme in derselben
   Bestimmung).
+* § 4 zweiter Halbsatz: modelliert ist nur, dass die vertretenen Personen haften (`zahlungspflichtigAntrag182`); die Gebühr
+  eines Antrags nach § 182 Abs 2 AußStrG selbst nicht.
 * § 3 Abs 2 (Teil des Vermögens, Einkünfte): Eingabe. § 12 Abs 1 für die Abhandlung nach § 183 Abs 3 AußStrG (ergänzte
   Gesamtwerte): nicht modelliert. § 19 Satz 2 (mehrere Gerichtskommissäre). § 22 Abs 1 Z 1 außerhalb der Verlassenschaft
   (Rechnung, Ausweis, Vermögensteilung, 40 vH): nur als Inventar nach § 17 modelliert.
@@ -375,17 +379,28 @@ inductive Rolle where
   /-- Jemand anderer, dessen Stellung als unmittelbar Beteiligter das Modell nicht entscheidet (etwa ein Vermächtnisnehmer
       oder ein Pflichtteilsberechtigter, der nicht Erbe ist). Zu Pflichtteilsberechtigten sagt 2 Ob 67/25d allgemein »jedenfalls …
       auch die Pflichtteilsberechtigten«; das Modell lässt den Fall, dass sie nicht Erben sind, trotzdem offen (Vorsicht, **Lesart**:
-      der Rechtssatz RS0110031 nennt nur „Pflichtteilsberechtigte Erben“). -/
+      der Rechtssatz RS0110031 nennt nur »Pflichtteilsberechtigte Erben«). -/
   | sonstige
   deriving DecidableEq, Repr
 
-/-- § 4 GKTG: Ist die Person als Partei unmittelbar am Verfahren beteiligt und damit zur ungeteilten Hand zahlungspflichtig?
+/-- § 4 GKTG, erster Halbsatz: Ist die Person als Partei unmittelbar am Verfahren beteiligt und damit zur ungeteilten Hand
+    zahlungspflichtig (für Anträge nach § 182 Abs 2 AußStrG siehe `zahlungspflichtigAntrag182`)?
     Erben: ja (**Lesart**: Erben, die eine Erbantrittserklärung abgegeben haben, sind Parteien); pflichtteilsberechtigte Erben:
     ja (OGH RS0110031); sonst offen. -/
 def zahlungspflichtig : Rolle → Wertung
   | .erbe => .ja
   | .pflichtteilsberechtigterErbe => .ja
   | .sonstige => .offen
+
+/-- § 4 GKTG, zweiter Halbsatz: Für Anträge nach § 182 Abs 2 AußStrG sind „diejenigen Personen“ verpflichtet, „an deren
+    Stelle der Gerichtskommissär die Anträge einbringt“ (*anSeinerStelle*). Ob daneben andere Parteien für die Gebühr dieses
+    Antrags haften, lässt das Modell offen (**Lesart**: der Halbsatz kann die Grundregel auch verdrängen). `zahlungspflichtig`
+    betrifft die übrigen Gebühren. -/
+def zahlungspflichtigAntrag182 (anSeinerStelle : Bool) : Wertung := if anSeinerStelle then .ja else .offen
+
+/-- Beide Fälle von § 4 zweiter Halbsatz, ausgewiesen. -/
+theorem antrag182_beispiel : zahlungspflichtigAntrag182 true = .ja ∧ zahlungspflichtigAntrag182 false = .offen := by
+  decide
 
 /-- **RS0110031, ausgewiesen:** Ein pflichtteilsberechtigter Erbe ist unmittelbar Beteiligter (so der Rechtssatz); die Haftung
     zur ungeteilten Hand folgt dann aus dem Wortlaut des § 4. Der Satz hält nur fest, dass das Modell dem folgt; die
@@ -448,10 +463,12 @@ def erhoehung5 (tarif : Nat) (antrag : Bool) (aussergewoehnlich : Wertung) : Fes
     | .nein => .spielraum ⟨tarif, tarif⟩
     | .offen => .offen
 
-/-- § 6 Abs 1 GKTG: Bei einem mit Schulden schwer belasteten Vermögen und besonderer Härte (Wertung) darf die Gebühr bis auf
-    die Hälfte herabgesetzt werden, die Hälfte nach § 11 auf volle 10 Cent aufgerundet (**Lesart**). *tarif* ist die
+/-- § 6 Abs 1 GKTG: Bei einem mit Schulden schwer belasteten Vermögen und besonderer Härte (Wertung) „ist“ die Gebühr auf
+    Antrag des Zahlungspflichtigen oder von amtswegen in einem niedrigeren Ausmaß festzusetzen, jedoch nicht unter der Hälfte:
+    Die Herabsetzung ist dann Pflicht, offen ist nur die Höhe. Die Hälfte nach § 11 auf volle 10 Cent aufgerundet (**Lesart**). *tarif* ist die
     tarifmäßige Gebühr des Zahlungspflichtigen (§ 6 Abs 1: „der auf ihn entfallenden“; die Aufteilung nach Abs 2 ist nicht
-    modelliert); wie § 6 mit einer Erhöhung nach § 5 zusammenwirkt, ist offen. Der Tatbestand hat zwei
+    modelliert); nach dem Wortlaut ist die Hälfte vom „sonst zu bestimmenden Ausmaß“ zu nehmen, das auch eine Erhöhung nach § 5
+    enthalten kann: Die Funktion rechnet nur mit dem nicht erhöhten Tarif (Grenze des Modells). Der Tatbestand hat zwei
     Teile: die schwere Belastung (*schwerBelastet*) und die besondere Härte (*haerte*); steht einer fest nicht vor, gilt der
     Tarif. -/
 def ermaessigung6 (tarif : Nat) (schwerBelastet haerte : Wertung) : Festsetzung :=
@@ -611,8 +628,12 @@ inductive Einzelakt where
   | sperre
   /-- § 16: Übernahmeprotokoll, Amtsbestätigung (§ 172 AußStrG) oder Europäisches Nachlasszeugnis. -/
   | bestaetigung
-  /-- § 17: Schätzung, Erbantrittserklärung, Vermögenserklärung oder ein Nachweis. -/
+  /-- § 17: Schätzung (die nicht mit der Errichtung eines Inventars verbunden ist), Erbantrittserklärung, Vermögenserklärung
+      oder ein Nachweis. -/
   | sonstige
+  /-- § 17 letzter Halbsatz: eine mit der Errichtung eines Inventars verbundene Schätzung. Wann eine Schätzung damit
+      verbunden ist, ist Eingabe (Wahl dieses Konstruktors). -/
+  | schaetzungZumInventar
   /-- § 17: Errichtung eines Inventars. -/
   | inventar
   /-- § 18: Vorbereitung eines Beschlusses nach § 153 AußStrG (Unterbleiben der Abhandlung). -/
@@ -626,13 +647,16 @@ inductive Einzelakt where
   deriving DecidableEq, Repr
 
 /-- Die Gebühr eines Einzelakts bei der Bemessungsgrundlage *b* (§§ 14 bis 18, 22), je auf volle 10 Cent aufgerundet
-    (§ 11). -/
+    (§ 11). Bei einem Hof wird zweimal gerundet: erst die 75 vH nach § 14 Abs 2, dann der Hundertsatz oder das Doppelte davon
+    (**Lesart**: auch die Gebühr „nach dem § 14“ ist ein nach § 11 gerundeter Gebührenbetrag); einmal gerundet käme weniger
+    heraus (`hof_rundung_lesarten`). -/
 def einzelgebuehr (st : Stand) (hof : Bool) (b : Nat) : Einzelakt → Nat
   | .todesfallaufnahme => tarif14 st hof b
   | .sperre => 2 * tarif14 st hof b
   | .bestaetigung => vH 30 (tarif14 st hof b)
   | .sonstige => vH 30 (tarif13 st hof b)
   | .inventar => vH 40 (tarif13 st hof b)
+  | .schaetzungZumInventar => 0
   | .unterbleiben => vH 30 (tarif13 st hof b)
   | .ueberlassungEinGlaeubiger => vH 30 (tarif13 st hof b)
   | .pruefungRechnung => vH 15 (tarif13 st hof b)
@@ -646,7 +670,7 @@ def nach13 : Einzelakt → Bool
 /-- Der Einzelakt ist eine Amtshandlung der §§ 14 bis 17, also eine, die im Zuge des Verfahrens nach § 13 Abs 1 anfällt
     (§ 19) und für die § 21 den Zuschlag bemisst. -/
 def nach14bis17 : Einzelakt → Bool
-  | .todesfallaufnahme | .sperre | .bestaetigung | .sonstige | .inventar => true
+  | .todesfallaufnahme | .sperre | .bestaetigung | .sonstige | .inventar | .schaetzungZumInventar => true
   | _ => false
 
 theorem zehn_teilt_summe (rs : List Rahmen) (h : ∀ r ∈ rs, 10 ∣ r.betrag) (b : Nat) : 10 ∣ summe rs b := by
@@ -725,7 +749,8 @@ theorem spielraum_grenzen (t : Nat) (ht : 10 ∣ t) (a : Bool) (w w' : Wertung) 
 theorem teilakt_nie_teurer_als_verfahren (st : Stand) (hof : Bool) (b : Nat) (a : Einzelakt) (h : nach13 a = true) :
     einzelgebuehr st hof b a ≤ tarif13 st hof b := by
   have hz := tarif13_zehn_cent st hof b
-  cases a <;> simp [nach13] at h <;> simp only [einzelgebuehr] <;> exact vH_le_bei_zehn (by decide) hz
+  cases a <;> simp [nach13] at h <;> simp only [einzelgebuehr] <;>
+    first | exact Nat.zero_le _ | exact vH_le_bei_zehn (by decide) hz
 
 /-- **Jeder Einzelakt an einem Beispiel (2023, 250 000 Euro, kein Hof):** Die Gebühr nach § 13 ist 3 974,20 Euro, nach § 14
     975,10 Euro. Daraus: Sperre oder Versiegelung (§ 15, das Doppelte) 1 950,20 Euro; Übernahmeprotokoll oder Amtsbestätigung
@@ -767,15 +792,20 @@ theorem paragraph19_beispiel :
     gesamt .vo2023 false 25000000 [.todesfallaufnahme, .unterbleiben] = none := by decide
 
 /-- § 14 Abs 3 GKTG: Hat ein anderer Notar die Todesfallaufnahme errichtet, wird die Gebühr nach § 13 um die Gebühr der
-    Todesfallaufnahme „im Regelfall“ gekürzt (Lesart: die tarifmäßige nach § 14, ohne Erhöhung nach § 5). -/
+    Todesfallaufnahme „im Regelfall“ gekürzt (**Lesart**: die tarifmäßige nach § 14, ohne Erhöhung nach § 5, bei einem Hof die
+    nach § 14 Abs 2). Bei einem Hof kann „im Regelfall“ auch die Gebühr nach § 14 Abs 1 meinen, die Regel im Gegensatz zur
+    Ausnahme des Abs 2; der Unterschied steht in `kuerzung_hof_lesarten`. -/
 def gekuerzt14Abs3 (st : Stand) (hof : Bool) (b : Nat) : Nat := tarif13 st hof b - tarif14 st hof b
 
 /-- § 21 GKTG: Zuschlag für eine Amtshandlung der §§ 14 bis 17 zu einer Zeit nach § 5 Abs 2 im Zug des Verfahrens (der Betrag,
     *wenn* der Zuschlag greift; die Zeit prüft `erhoehungUmHaelfte`, sie ist nicht Eingabe dieser Funktion): die Hälfte
     der Gebühr, als wäre sie allein vorgenommen worden (auf 10 Cent aufgerundet, § 11). Für die Akte der §§ 18 und 22 gilt
-    § 21 nicht: `none`. Ob die Zeit und die Voraussetzungen des § 5 Abs 2 vorliegen, sagt `erhoehungUmHaelfte`. -/
+    § 21 nicht: `none`. Für eine mit einem Inventar verbundene Schätzung (§ 17 letzter Halbsatz) sagt das Modell ebenfalls
+    nichts (`none`): § 21 bemisst nach der Gebühr, „wäre sie allein vorgenommen worden“, § 17 entlohnt die verbundene Schätzung
+    nicht gesondert; wie beides zusammenwirkt, ist offen. Ob die Zeit und die Voraussetzungen des § 5 Abs 2 vorliegen, sagt
+    `erhoehungUmHaelfte`. -/
 def zuschlag21 (st : Stand) (hof : Bool) (b : Nat) (a : Einzelakt) : Option Nat :=
-  if nach14bis17 a then some (vH 50 (einzelgebuehr st hof b a)) else none
+  if nach14bis17 a && a != .schaetzungZumInventar then some (vH 50 (einzelgebuehr st hof b a)) else none
 
 /-- § 14 Abs 3 und § 21 an einem Beispiel (2023, 250 000 Euro, kein Hof): Gekürzt um die Todesfallaufnahme bleiben
     2 999,10 Euro; greift § 21 (etwa Todesfallaufnahme am Samstag auf Verlangen, `erhoehungUmHaelfte`), kommen 487,60 Euro zur Gebühr nach § 13 dazu (die
@@ -790,6 +820,34 @@ theorem hof_beispiel :
     tarif13 .vo2023 true 25000000 = 381450 ∧ tarif14 .vo2023 true 25000000 = 73140 ∧
     einzelgebuehr .vo2023 true 25000000 .inventar = 152580 ∧ einzelgebuehr .vo2023 false 25000000 .inventar = 158970 := by
   decide
+
+/-- **§ 17 letzter Halbsatz:** Eine mit dem Inventar verbundene Schätzung erhöht die Summe der Gebühren nicht, für jede
+    Liste von Akten, jeden Stand, mit und ohne Hof. Dass sie verbunden ist, sagt die Wahl des Akts. -/
+theorem verbundene_schaetzung_ohne_gebuehr (st : Stand) (hof : Bool) (b : Nat) (akte : List Einzelakt) :
+    gesamt st hof b (.schaetzungZumInventar :: akte) = gesamt st hof b akte := by
+  simp [gesamt, nach14bis17, einzelgebuehr]
+
+/-- Inventar mit verbundener Schätzung (2023, 250 000 Euro, kein Hof) kostet 1 589,70 Euro wie das Inventar allein; eine
+    nicht verbundene Schätzung kommt mit 1 192,30 Euro dazu. -/
+theorem verbundene_schaetzung_beispiel :
+    gesamt .vo2023 false 25000000 [.schaetzungZumInventar, .inventar] = some 158970 ∧
+    gesamt .vo2023 false 25000000 [.inventar] = some 158970 ∧
+    gesamt .vo2023 false 25000000 [.sonstige, .inventar] = some 278200 ∧
+    zuschlag21 .vo2023 false 25000000 .schaetzungZumInventar = none := by decide
+
+example : gesamt .vo2023 false 25000000 [.schaetzungZumInventar, .inventar] = gesamt .vo2023 false 25000000 [.inventar] :=
+  verbundene_schaetzung_ohne_gebuehr _ _ _ _
+
+/-- **Zwei Lesarten zu „im Regelfall“ beim Hof (2023, 250 000 Euro):** Kürzung um § 14 Abs 2 (Modell): 3 083,10 Euro;
+    um § 14 Abs 1: 2 839,40 Euro. -/
+theorem kuerzung_hof_lesarten :
+    gekuerzt14Abs3 .vo2023 true 25000000 = 308310 ∧
+    tarif13 .vo2023 true 25000000 - tarif14 .vo2023 false 25000000 = 283940 := by decide
+
+/-- **Zwei Rundungen beim Hof (2023, 1 000 Euro, Sperre):** 13,00 Euro im Modell; 150 vH der Gebühr nach § 14 Abs 1, nur
+    einmal gerundet, wären 12,90 Euro. -/
+theorem hof_rundung_lesarten :
+    einzelgebuehr .vo2023 true 100000 .sperre = 1300 ∧ vH 150 (gebuehr14 .vo2023 100000) = 1290 := by decide
 
 /-! ## § 18: Ein Gläubiger und die kleine Verlassenschaft -/
 
