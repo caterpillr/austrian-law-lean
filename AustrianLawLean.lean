@@ -2361,6 +2361,7 @@ import AustrianLawLean.SchPflG.Schulpflicht
 import AustrianLawLean.SchUG.Aufsteigen
 import AustrianLawLean.SchUG.Fernbleiben
 import AustrianLawLean.SchUG.Kopftuchverbot
+import AustrianLawLean.SchUG.Verstaendigung
 import AustrianLawLean.SchUG.Widerspruch
 import AustrianLawLean.SchZG.Schuljahr
 import AustrianLawLean.SHGG.Anrechnung

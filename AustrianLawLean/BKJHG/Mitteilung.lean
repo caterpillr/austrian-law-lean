@@ -39,9 +39,26 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt (13. 12. 2026): `ris.py judikatur "B-KJHG 2013 §37"` bei `Justiz` und bei `Vwgh` (je 0 Treffer) und eine Volltextsuche
-bei `Justiz` nach ‚Mitteilungspflicht Kinder- und Jugendhilfeträger Kindeswohlgefährdung‘ (0 Treffer). Gefunden wurde keine
-Rechtsprechung (Vfgh und Landesverwaltungsgerichte wurden nicht abgefragt); daher gibt es keinen Rechtsprechungssatz.
+Abgefragt (13. 12. 2026): Rechtssätze nach der Norm (`ris.py judikatur "B-KJHG 2013 §37"`) bei `Justiz` und `Vwgh` (je 0 Treffer).
+Nachgeprüft (22. 12. 2026) mit einer Wortsuche in den Entscheidungstexten nach ‚B-KJHG 2013 § 37‘: `Justiz` 15 Treffer, `Vwgh` 2
+Treffer (nicht gelesen). Im Volltext gelesen wurden 8 Ob 46/26m und 6 Ob 24/17y, an den Fundstellen zu § 37 1 Ob 39/24b und
+1 R 6/26f; die übrigen Treffer sind nicht gelesen. Vfgh und Landesverwaltungsgerichte wurden nicht abgefragt.
+
+* **OGH 8 Ob 46/26m** (24. 6. 2026, außerordentlicher Revisionsrekurs zurückgewiesen; `ECLI:AT:OGH0002:2026:0080OB00046.26M.0624.000`): »Nach ihrem klaren Wortlaut befasst sich diese Bestimmung nicht damit, welche Maßnahmen der KJHT im Rahmen der Gefährdungsabklärung durchzuführen hat.«
+  Zur Abklärung durch den Träger nach einer Mitteilung, nicht zur Pflicht selbst.
+* **OGH 6 Ob 24/17y** (27. 2. 2017, **obiter**; `ECLI:AT:OGH0002:2017:0060OB00024.17Y.0227.000`): »berufsrechtliche Verschwiegenheitspflichten stehen der Anzeigepflicht ausdrücklich nicht entgegen (§ 37 Abs 5 leg cit).«
+  Die ‚Anzeigepflicht‘ meint dort § 37 Abs 1. Entschieden wurde über eine Stellungnahme an die Familiengerichtshilfe und § 1330 ABGB
+  (nicht wissentlich falsch, daher gerechtfertigt); auf die Pflicht zur Mitteilung kam es nicht an.
+* **OLG Innsbruck 1 R 6/26f** (12. 8. 2026, zweite Instanz; `ECLI:AT:OLG0819:2026:00100R00006.26F.0812.000`): »Die Beklagte war nach diesen Bestimmungen daher prinzipiell dazu verpflichtet«
+  (§ 37 Abs 3 Z 3 und Abs 5 mit § 37 Abs 3 PsychologenG, eine Sachverständige). Eine Haftung aus der Mitteilung komme nur bei
+  wissentlich falschen Angaben in Betracht (zu § 1330 ABGB, nicht zu § 37). Rechtskraft nicht geprüft.
+* **OGH 1 Ob 39/24b** (27. 5. 2024; `ECLI:AT:OGH0002:2024:0010OB00039.24B.0527.000`): Zu § 37 sagt der OGH selbst nur: »Inhaltlich kommt sie auf den Vorwurf nicht mehr zurück, die Organe der Beklagten hätten keine Mitteilung an den KJHT nach § 37 B-KJHG erstattet.«
+  Die Verneinung einer Pflichtverletzung stammt vom Berufungsgericht.
+
+**Warum es keinen Rechtsprechungssatz gibt:** Keine dieser Entscheidungen trägt ein Ergebnis des Modells. 8 Ob 46/26m betrifft die
+Abklärung durch den Träger (nicht modelliert); 6 Ob 24/17y (obiter) und 1 R 6/26f wenden Abs 3 und Abs 5 so an, wie sie lauten
+(`verschwiegenheit`, `Rolle.abs3`), ohne eine Auslegung, die über den Wortlaut hinausgeht; die Haftung für falsche Mitteilungen ist
+nicht modelliert. Sie stehen als Quellen hier.
 
 ## Modell
 
@@ -86,12 +103,15 @@ Rechtsprechung (Vfgh und Landesverwaltungsgerichte wurden nicht abgefragt); dahe
   werden kann) und die Zumutbarkeit der Mitteilung; „unverzüglich“ ist ein Parameter ohne Fristzahl.
 * Strafbestimmungen und Folgen einer Unterlassung, Haftung, Datenschutz der Mitteilung (§ 40), die Mitteilung selbst an den
   „örtlich zuständigen“ Träger, die Verfahren der Länder.
-* Die Anzeigepflicht nach § 54 Abs 4 ÄrzteG (siehe `AerzteG/Verschwiegenheit`).
+* Die Anzeigepflicht nach § 54 Abs 4 ÄrzteG (siehe `AerzteG/Verschwiegenheit`) und die Anzeigepflicht von Behörden und öffentlichen
+  Dienststellen nach § 78 StPO; beide können neben § 37 bestehen.
+* Die Verständigungspflicht der Schulleitung nach § 48 Abs 2 SchUG (siehe `SchUG/Verstaendigung`).
+* Was jemand ohne Pflicht tun darf oder soll: Die Funktionen sagen nur, ob eine Pflicht besteht.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 37 B-KJHG 2013 (Justiz und VwGH ohne Treffer) | `pflicht_monoton`, `pflicht_bestimmt_bleibt`, `entspricht_nein_bei_mangel`
+-- Modultabelle: § 37 B-KJHG 2013, OGH 8 Ob 46/26m, 6 Ob 24/17y (obiter), OLG Innsbruck 1 R 6/26f (ohne Rechtsprechungssatz) | `pflicht_monoton`, `pflicht_bestimmt_bleibt`, `entspricht_nein_bei_mangel`
 
 namespace AustrianLawLean.BKJHG.Mitteilung
 

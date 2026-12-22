@@ -128,7 +128,8 @@ def dreiJahreZurueck (g : Datum) : Datum :=
   ⟨g.jahr - 3, g.monat, min g.tag (Datum.tageImMonat (g.jahr - 3) g.monat)⟩
 
 /-- § 36 Abs 1 Satz 2, nur das Zeitfenster: Reicht die Rückwirkung am Tag `geltendmachung` noch bis zur Leistung vom Tag `leistung`?
-Vorausgesetzt ist, dass nicht vor der Leistung geltend gemacht wird; die übrigen Voraussetzungen des Kostenersatzes sind nicht geprüft.
+Liegt die Geltendmachung vor der Leistung, ist die Eingabe für diese Frage nicht sinnvoll, und das Ergebnis ist `offen`
+(`rueckwirkend_vor_leistung`); die übrigen Voraussetzungen des Kostenersatzes sind nicht geprüft.
 Gerechnet werden drei Lesarten (vorwärts vom Leistungstag, rückwärts vom Tag der Geltendmachung, vorwärts mit Verschiebung nach der Regel
 `r` im Kalender `k`). `ja`: nach beiden unverschobenen Rechnungen; `nein`: nach keiner der drei; sonst `offen`. Das `nein` beruht auf der **Lesart**, dass „für drei
 Jahre rückwirkend“ höchstens drei Jahre heißt (`rueckwirkend_grenze`). -/
@@ -136,7 +137,8 @@ def rueckwirkendMoeglich (k : Fristende.Fristkalender) (r : Fristende.Regel) (le
   let vor := Datum.le geltendmachung (Datum.plusJahre leistung 3)
   let zurueck := Datum.le (dreiJahreZurueck geltendmachung) leistung
   let verschoben := decide (Datum.toTag geltendmachung ≤ (r.ende k (Datum.toTag (Datum.plusJahre leistung 3))).spaet)
-  if vor && zurueck then .ja else if vor || zurueck || verschoben then .offen else .nein
+  if Datum.lt geltendmachung leistung then .offen
+  else if vor && zurueck then .ja else if vor || zurueck || verschoben then .offen else .nein
 
 /-- Ausgewiesen (feststehend schlägt offen): Ab Vollendung des 21. Lebensjahres ist die Hilfe „nein“, egal wie die Wertungen ausfallen
 (§ 33 Abs 2 Satz 2: „enden jedenfalls mit der Vollendung des 21. Lebensjahres“). -/
@@ -268,6 +270,13 @@ theorem rueckwirkend_grenze :
     rueckwirkendMoeglich Fristende.argKalender .zivilrecht ⟨2023, 3, 3⟩ ⟨2026, 3, 4⟩ = .nein ∧
     rueckwirkendMoeglich Fristende.argKalender .zivilrecht ⟨2023, 3, 1⟩ ⟨2026, 3, 2⟩ = .offen ∧
     rueckwirkendMoeglich Fristende.argKalender .zivilrecht ⟨2023, 3, 1⟩ ⟨2026, 3, 3⟩ = .nein := by
+  decide +kernel
+
+/-- Eine Geltendmachung vor der Leistung beantwortet die Funktion nicht: Am Vortag der Leistung ist das Ergebnis offen, am Tag der
+Leistung `ja`. -/
+theorem rueckwirkend_vor_leistung :
+    rueckwirkendMoeglich Fristende.argKalender .keine ⟨2026, 3, 3⟩ ⟨2026, 3, 2⟩ = .offen ∧
+    rueckwirkendMoeglich Fristende.argKalender .keine ⟨2026, 3, 3⟩ ⟨2026, 3, 3⟩ = .ja := by
   decide +kernel
 
 /-- Am Schalttag gehen die Zählrichtungen auseinander: Für eine Leistung vom 28. Februar 2025 endet die Frist vorwärts gezählt am 28. Februar

@@ -29,9 +29,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt (13. 12. 2026): `ris.py judikatur "B-KJHG 2013 §39"` bei `Justiz` (0 Treffer). Zu den §§ 41 und 44 wurde nicht
-abgefragt; für diese Datei gibt es daher keinen Rechtsprechungssatz, und „keine Rechtsprechung“ wird für sie nicht behauptet. Die
-Sätze dieser Datei sind Gesetzessätze und Lesarten.
+Abgefragt: `ris.py judikatur "B-KJHG 2013 §39"` bei `Justiz` (13. 12. 2026, 0 Treffer) sowie `§41` und `§44` bei `Justiz` und
+`Vwgh` (22. 12. 2026, Rechtssätze je 0 Treffer). Eine Wortsuche in den Entscheidungstexten liefert zu §§ 41 und 44 Treffer, die nicht
+gelesen sind (sie trifft auch Paragraphen anderer Gesetze); daher gibt es keinen Rechtsprechungssatz, und ‚keine Rechtsprechung‘ wird
+nicht behauptet. Die Sätze dieser Datei sind Gesetzessätze und Lesarten.
 
 ## Modell
 
