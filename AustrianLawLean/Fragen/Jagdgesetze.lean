@@ -19,11 +19,10 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.SbgJagdG.Jagdkarte in
 /-- **Frage:** Ich bin 16 Jahre alt, habe die Jagdprüfung bestanden, den Beitrag an die Salzburger Jägerschaft bezahlt und
     keine Verurteilung. Bekomme ich in Salzburg eine Jahresjagdkarte?
-    **Antwort:** Ja. Annahmen: Keine Verweigerungsgründe nach § 44 Abs 1 Z 2 und Z 4 liegen vor (Gefahr und Gewähr sind
-    entschieden, nicht offen), keine Sperre nach Z 3 oder 3a und kein Ausschluss durch das Ehrengericht (Z 5), und für
-    den Besitz von Jagdwaffen ist keine Ausnahmebewilligung nötig. Die Altersgrenze ist 16 Jahre (§ 42 Abs 2 Z 1). -/
+    **Antwort:** Offen, ob Sie die Karte bekommen: § 42 Abs 2 sagt, unter welchen Voraussetzungen nicht ausgestellt werden darf („nur ausstellen, wenn“), und diese sind bei Ihnen erfüllt. Annahmen: Keine Verweigerungsgründe nach § 44 Abs 1 Z 2 und Z 4 (Gefahr und Gewähr sind
+    entschieden), keine Sperre nach Z 3 oder 3a, kein Ausschluss durch das Ehrengericht (Z 5), und für den Besitz von Jagdwaffen ist keine Ausnahmebewilligung nötig. Die Altersgrenze ist 16 Jahre (§ 42 Abs 2 Z 1). -/
 theorem frage_sbg_16_jahresjagdkarte :
-    jahresjagdkarte (beispielBewerber 16 nein nein) = AustrianLawLean.Grundlagen.Wertung.Wertung.ja := by decide
+    voraussetzungen42 (beispielBewerber 16 nein nein) = AustrianLawLean.Grundlagen.Wertung.Wertung.ja := by decide
 
 open AustrianLawLean.SbgJagdG.Jagdkarte in
 /-- **Frage:** Ich bin 17 Jahre alt und kein Lehrling. Darf mir der Jagdinhaber in Salzburg eine Jagdgastkarte ausstellen?
@@ -54,7 +53,7 @@ theorem frage_ktn_15_nein :
 open AustrianLawLean.WrJagdG.Jagdkarte in
 /-- **Frage:** Ich bin 17 Jahre alt, habe die Zustimmung meines gesetzlichen Vertreters, aber keine waffenrechtliche
     Ausnahmebewilligung für Jagdwaffen. Bekomme ich in Wien eine Landesjagdkarte?
-    **Antwort:** Nein. Nach § 53 Abs 1 lit b ist die Ausstellung zu verweigern, wenn eines von beidem fehlt. -/
+    **Antwort:** Nein, sofern die waffenrechtlichen Vorschriften in Ihrem Fall eine Ausnahmebewilligung verlangen (Annahme): Dann ist die Ausstellung nach § 53 Abs 1 lit b zu verweigern. -/
 theorem frage_wien_17_ohne_ausnahme :
     landesjagdkarte (beispielBewerber 17 true false AustrianLawLean.Grundlagen.Wertung.Wertung.nein) =
       AustrianLawLean.Grundlagen.Wertung.Wertung.nein := by decide
@@ -65,7 +64,7 @@ open AustrianLawLean.WrJagdG.Jagdkarte in
     **Antwort:** Ja. Nach § 51 Abs 1 lit a darf er eine Gastkarte an Personen ausfolgen, die eine in einem anderen
     Bundesland gültige Landesjagdkarte besitzen. Die Gastkarte gilt zwei Wochen ab Ausfolgung (§ 51 Abs 2). -/
 theorem frage_wien_gastkarte_niederoesterreich :
-    gastberechtigt { anderesBundeslandLandesjagdkarte := true, auslandKarteUndHaftpflicht := false } = true := by
+    gastberechtigt { anderesBundeslandLandesjagdkarte := true, auslandKarteUndHaftpflicht := false } = some true := by
   decide
 
 end AustrianLawLean.Fragen.Jagdgesetze

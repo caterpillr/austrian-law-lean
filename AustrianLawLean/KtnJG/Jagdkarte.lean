@@ -55,10 +55,9 @@ Keine abgefragt. Landesrecht zur Jagdkarte hat im VfGH-Bestand keinen Treffer (`
 * **Weidgerechtigkeit ohne Prognose genügt (`weidgerechtigkeit_allein_nein`):** Nach dem Wortlaut des § 37 Abs 4
   lit b reicht eine Übertretung, die gegen die Weidgerechtigkeit verstößt oder verabscheuungswürdig begangen wurde,
   ohne die Prognose; die Befürchtung ist nur am Wiederholungsfall genannt. Das ist eine **Lesart** (siehe Annahmen).
-* **Gastkarte: zwei Berechtigungswege (`gast_ohne_berechtigung`):** Ohne Jagdkarte aus einem anderen Bundesland
-  (ein Jahr gültig) und ohne ausländischen Hauptwohnsitz samt Karte und Haftpflicht darf der Jagdausübungsberechtigte
-  keine Gastkarte ausfolgen. An Personen nach § 38 (Ausschlussgründe) darf er nie ausfolgen (§ 40 Abs 5,
-  `ausschluss_schlaegt_gastkarte`).
+* **Gastkarte: zwei Berechtigungswege (`gast_ohne_berechtigung`):** § 40 Abs 1 erlaubt das Ausfolgen an Inhaber einer mindestens ein Jahr gültigen Jagdkarte eines anderen Bundeslandes oder an Personen mit ausländischem Hauptwohnsitz samt Karte und Haftpflicht. Für andere Personen sagt
+  der Wortlaut nichts ausdrücklich, das Modell antwortet dort nicht. An Personen nach § 38 (Ausschlussgründe) darf nie ausgefolgt werden (§ 40 Abs 5, `ausschluss_schlaegt_gastkarte`).
+* **Zwei offene Lesarten (`weidgerechtigkeit_lesarten`, `haftpflicht_lesarten`):** Ob die Prognose des § 37 Abs 4 lit b auch beim Verstoß gegen die Weidgerechtigkeit nötig ist, und ob die Haftpflicht des § 40 Abs 1 nur bei lit b oder auch bei lit a verlangt ist.
 * **Gastkarte: drei Tage oder zwei Wochen (`geltung_tage_ktn`):** Kürzeste Geltung ist drei Tage, nicht ein Kalendertag
   wie in Salzburg.
 
@@ -68,7 +67,7 @@ Wiederholung sind `Wertung`-Parameter. Die Befürchtung (`befuerchtet`) gilt fü
 (lit a, lit b Wiederholungsfall, lit b Waffengesetz); diese Bündelung ist eine Annahme.
 Die Lesart zu § 37 Abs 4 lit b ist ausdrücklich gewählt: Der Satz „wenn nach der Eigenart … zu befürchten ist“ gilt nur für
 den Wiederholungsfall, die Übertretung der Waffengesetze steht mit dem Wiederholungsfall in einer Gruppe (Prognose nötig).
-Ein anderer Lesart-Vorschlag würde das Ergebnis bei `weidgerechtigkeit_allein_nein` ändern.
+Die andere Lesart steht in `keinesfallsNichtVerlaesslichEng`; sie ändert das Ergebnis bei `weidgerechtigkeit_allein_nein`.
 
 ## Nicht modelliert
 
@@ -80,11 +79,13 @@ Ein anderer Lesart-Vorschlag würde das Ergebnis bei `weidgerechtigkeit_allein_n
 * Die Beschränkung des § 37 Abs 4 lit a auf Verbrechen gegen Leib, Leben oder fremdes Vermögen sowie Suchtmittel- und
   Wilderer-Delikte ist im Feld `litA` als Tatsache eingegeben, nicht geprüft. Der Verweis auf § 37 Abs 4 lit b gilt für
   Verwaltungsübertretungen, nicht nur für gerichtliche Verurteilungen (das Feld `litBSchwer` ist eine Bestrafung).
+* Übergangsrecht (Anlage 1): Vor dem Inkrafttreten ausgestellte Jagdkarten gelten weiter; das Modell beurteilt nur neue Anträge.
 * § 40 Abs 4 und 6 bis 8 (Verzeichnis, Verbot durch den Bezirksjägermeister), § 40a (Beitrag). Die Ausschlussregel des
   § 40 Abs 5 ist modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
+-- Modultabelle: §§ 37, 38, 40 K-JG 2000 | `unter_sechzehn_nein`, `verurteilung_allein_offen`, `weidgerechtigkeit_lesarten`, `haftpflicht_lesarten`, `ausschluss_schlaegt_gastkarte`
 
 namespace AustrianLawLean.KtnJG.Jagdkarte
 
@@ -203,9 +204,11 @@ structure Gast where
   auslandKarteUndHaftpflicht : Bool
   deriving Repr
 
-/-- § 40 Abs 1: Der Jagdausübungsberechtigte darf eine Gastkarte ausfolgen, wenn einer der beiden Wege gilt. -/
-def gastberechtigt (g : Gast) : Bool :=
-  !g.ausgeschlossenNach38 && (g.anderesBundeslandJahreskarte || g.auslandKarteUndHaftpflicht)
+/-- § 40 Abs 1 und 5: Darf der Jagdausübungsberechtigte eine Gastkarte ausfolgen? `some false` für Personen nach § 38 (Abs 5: „dürfen … nicht“); `some true`, wenn einer der beiden Wege des Abs 1 gilt („darf … ausfolgen“); `none` sonst, weil Abs 1 eine Befugnis gibt und
+    den Fall ohne beide Wege nicht ausdrücklich verbietet. -/
+def gastberechtigt (g : Gast) : Option Bool :=
+  if g.ausgeschlossenNach38 then some false
+  else if g.anderesBundeslandJahreskarte || g.auslandKarteUndHaftpflicht then some true else none
 
 /-- § 40 Abs 2: Geltung für drei Tage oder für zwei Wochen, im ganzen Landesgebiet. -/
 inductive Geltung where
@@ -220,24 +223,43 @@ def Geltung.tage : Geltung → Nat
   | .dreiTage => 3
   | .zweiWochen => 14
 
-/-- § 40 Abs 1 und Abs 2: Ohne einen der beiden Wege keine Gastkarte, egal welche Geltung. -/
-theorem gast_ohne_berechtigung (g : Gast) (h1 : g.anderesBundeslandJahreskarte = false)
-    (h2 : g.auslandKarteUndHaftpflicht = false) : gastberechtigt g = false := by
-  unfold gastberechtigt
-  simp [h1, h2]
+/-- § 40 Abs 1: Ohne beide Wege und ohne Ausschluss sagt das Modell nichts. -/
+theorem gast_ohne_berechtigung (g : Gast) (h0 : g.ausgeschlossenNach38 = false) (h1 : g.anderesBundeslandJahreskarte = false)
+    (h2 : g.auslandKarteUndHaftpflicht = false) : gastberechtigt g = none := by
+  simp [gastberechtigt, h0, h1, h2]
 
 /-- § 40 Abs 5: Wer nach § 38 ausgeschlossen ist, bekommt keine Gastkarte, auch mit einem der beiden Wege nach Abs 1. -/
 theorem ausschluss_schlaegt_gastkarte (g : Gast) (h : g.ausgeschlossenNach38 = true) :
-    gastberechtigt g = false := by
-  unfold gastberechtigt
-  simp [h]
+    gastberechtigt g = some false := by
+  simp [gastberechtigt, h]
 
-/-- § 40 Abs 2: Die beiden Geltungen zählen drei und vierzehn Tage. -/
+/-- § 40 Abs 2 (ausgewiesen, entfaltet die Definition): Die beiden Geltungen zählen drei und vierzehn Tage. -/
 theorem geltung_tage_ktn : Geltung.dreiTage.tage = 3 ∧ Geltung.zweiWochen.tage = 14 := by decide
 
 /-- Beispiele für beide Wege: der Landesweg und der Auslandsweg. -/
 theorem gast_beispiele :
-    gastberechtigt ⟨false, true, false⟩ = true ∧ gastberechtigt ⟨false, false, true⟩ = true := by
+    gastberechtigt ⟨false, true, false⟩ = some true ∧ gastberechtigt ⟨false, false, true⟩ = some true ∧
+    gastberechtigt ⟨false, false, false⟩ = none ∧ gastberechtigt ⟨true, true, true⟩ = some false := by
+  decide
+
+/-! ## Andere Lesarten -/
+
+/-- Andere Lesart des § 37 Abs 4 lit b: Die Prognose („wenn … zu befürchten ist“) gilt auch für den Verstoß gegen die Weidgerechtigkeit. -/
+def keinesfallsNichtVerlaesslichEng (b : Bewerber) : Wertung :=
+  oder (und (ofBool b.litA) b.befuerchtet) (und (ofBool (b.litBSchwer || b.litBWiederholt || b.litBWaffen)) b.befuerchtet)
+
+/-- Die zwei Lesarten trennen sich bei einem Verstoß gegen die Weidgerechtigkeit ohne Befürchtung. -/
+theorem weidgerechtigkeit_lesarten :
+    keinesfallsNichtVerlaesslich { beispielBewerber 30 false ja with litBSchwer := true } = ja ∧
+    keinesfallsNichtVerlaesslichEng { beispielBewerber 30 false ja with litBSchwer := true } = nein := by
+  decide
+
+/-- Andere Lesart des § 40 Abs 1: Der Nebensatz „wenn sie … Jagdhaftpflichtversicherung … nachweisen“ gilt auch für lit a (im Text steht er nach lit b). -/
+def gastberechtigtHaftpflichtFuerBeide (bundesland ausland haftpflicht : Bool) : Bool := (bundesland || ausland) && haftpflicht
+
+/-- Ohne Haftpflichtversicherung trennen sich die Lesarten beim Gast aus einem anderen Bundesland: Das Modell (Lesart nur lit b) erlaubt, die andere nicht. -/
+theorem haftpflicht_lesarten :
+    gastberechtigt ⟨false, true, false⟩ = some true ∧ gastberechtigtHaftpflichtFuerBeide true false false = false := by
   decide
 
 end AustrianLawLean.KtnJG.Jagdkarte

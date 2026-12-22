@@ -19,8 +19,8 @@ Zitate (wörtlich, gekürzt mit „[…]“):
 * **§ 43 Abs 1:** „Bei der erstmaligen Bewerbung um eine Jahresjagdkarte hat der Bewerber den Nachweis der jagdlichen
   Eignung durch das Zeugnis über die erfolgreiche Ablegung der Jagdprüfung (§§ 49 ff.) zu erbringen.“ (Abs 2 bis 4 mit
   Ersatzprüfungen sind nicht modelliert.)
-* **§ 44 Abs 1 Z 1:** Verweigerung bei „gerichtlich verurteilt“ wegen einer vorsätzlichen, mit mindestens einjähriger
-  Freiheitsstrafe bedrohten Handlung oder wegen § 137 StGB, „wenn die Strafe nicht getilgt ist“.
+* **§ 44 Abs 1 Z 1:** Verweigerung bei Personen, „die wegen einer vorsätzlichen, mit mindestens einjähriger Freiheitsstrafe bedrohten Handlung oder wegen Vergehens nach § 137 des Strafgesetzbuches (Eingriff in ein fremdes Jagd- oder Fischereirecht)
+  gerichtlich verurteilt worden sind, wenn die Strafe nicht getilgt ist oder die Verurteilung nicht der beschränkten Auskunft aus dem Strafregister unterliegt“.
 * **§ 44 Abs 1 Z 2:** „bei welchen Tatsachen vorliegen, die die Annahme rechtfertigen, daß sie durch Verwendung von
   Jagdwaffen oder auf andere Weise die öffentliche Sicherheit gefährden werden“.
 * **§ 44 Abs 1 Z 5:** verweigert „die auf Grund eines Erkenntnisses des Ehrengerichtes der Salzburger Jägerschaft aus dieser
@@ -50,7 +50,7 @@ Keine. Abgefragt wurde nichts; Landesrecht zu Jagdkarten ist im VfGH-Bestand üb
 * **Unter 16 keine Jahresjagdkarte (`unter_sechzehn_nein`):** Auch mit Prüfung, Beitrag und ohne jeden
   Verweigerungsgrund scheidet eine Karte vor Vollendung des 16. Lebensjahres aus; mit 16 ist die Altersgrenze erfüllt
   (`grenze_sechzehn`).
-* **Feststehender Verweigerungsgrund schlägt offene Wertung (`feststehend_verurteilt_nein`):** Liegt eine Verurteilung
+* **Feststehender Verweigerungsgrund schlägt offene Wertung (`feststehend_verurteilt_nein`):** Liegt eine nicht getilgte, nicht beschränkt beauskunftete Verurteilung
   nach Z 1 fest, ist die Karte `nein`, für jede Wertung der Z 2 und Z 4 (`feststehend_schlaegt_offen` als Beispiel).
   Die Wertung der Z 2 und Z 4 bleibt dann ohne Einfluss.
 * **Ehrengericht schließt aus (`ehrengericht_nein`):** Ein Ausschluss aus der Jägerschaft nach Z 5 verweigert die Karte
@@ -62,6 +62,9 @@ Keine. Abgefragt wurde nichts; Landesrecht zu Jagdkarten ist im VfGH-Bestand üb
   Ausnahme betrifft nur das Alter, nicht die Voraussetzung der österreichischen Jahresjagdkarte.
 * **Zwei Geltungsarten (`geltung_tage`):** Eine Jagdgastkarte gilt einen Kalendertag oder zwei Wochen, also höchstens
   14 Tage; das Modell kennt keine dritte Dauer.
+
+* **Offen: Tilgung und beschränkte Auskunft (`verurteilung_oder_und`):** Der Wortlaut des § 44 Abs 1 Z 1 verweigert, „wenn die Strafe nicht getilgt ist oder die Verurteilung nicht der beschränkten Auskunft aus dem Strafregister unterliegt“. Wörtlich („oder“) genügte schon eines der beiden; nach dem Zweck
+  läge „und“ näher (verweigert nur, wenn weder getilgt noch beschränkt beauskunftet). Fällt beides zusammen, sind die Lesarten einig, sonst bleibt das Ergebnis `offen`.
 
 **Annahmen:** Die Tatsachen (Alter, Eignung, Beitrag, Strafregister, Gastkarte) sind Eingaben, also Pflichtfelder ohne
 Voreinstellung. Die Wertungen nach § 44 Abs 1 Z 2 und Z 4 sind als `Wertung` vorgegeben (`ja`, `nein` oder `offen`).
@@ -75,15 +78,13 @@ prüft; das Modell rechnet den Zeitraum nicht selbst nach.
 * § 48 Abs 1 ab Satz 2 (Geltung im Jagdjahr, Weiterverwendung von Gastkarten), § 48 Abs 2 (Unkostenbeitrag, Haftpflicht),
   Abs 4 bis 6. Die Vorlaufzeit „längstens zwei Wochen vor dem Beginn ihrer Geltung“ nach § 48 Abs 3 Satz 1 ist nicht
   modelliert; das Modell kennt keinen Ausstellungszeitpunkt.
-* § 44 Abs 1 Z 1: die Ausnahme, wenn die Verurteilung der beschränkten Auskunft aus dem Strafregister unterliegt. Der
-  Aufrufer gibt `vorsaetzlichVerurteilt` nur ein, wenn die Verurteilung zählt.
-* **Ungeklärt:** § 48 Abs 3 Satz 2 nennt „ausländische Jagdgäste“, die ihre Eignung auch durch andere Jagdkarten
-  nachweisen können. Der Satz 1 verlangt aber dieselbe Gastkarte nur bei einer österreichischen Jahresjagdkarte. Das
-  Modell nimmt Satz 1 wörtlich und kennt keinen Sonderweg für Ausländer; die Lesart ist offen.
+* **Ungeklärt:** § 48 Abs 3 Satz 2 spricht vom Nachweis der jagdlichen Eignung „bei ausländischen Jagdgästen“ durch sonstige Jagdkarten oder Zeugnisse. Ob er die österreichische Jahresjagdkarte nach Satz 1 ersetzt, lässt das Modell offen (`gast_auslaender_offen`).
+* Übergangsrecht: Beim Inkrafttreten des Jagdgesetzes 1993 bereits ausgestellte Jagdkarten und abgelegte Jagdprüfungen gelten weiter (§ 161 ff. Abs 7). § 44 Abs 1 gilt in der Fassung LGBl Nr 129/2025; eine Übergangsregel für ältere Verurteilungen enthält § 161 ff. dazu nicht.
 * Waffenrecht (§ 11 Waffengesetz 1996) als eigene Norm: nur die Tatsache der Ausnahmebewilligung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
+-- Modultabelle: §§ 41, 42, 43, 44, 48 Salzburger Jagdgesetz 1993 | `verurteilung_oder_und`, `feststehend_verurteilt_nein`, `unter_sechzehn_nein`, `gast_auslaender_offen`
 
 namespace AustrianLawLean.SbgJagdG.Jagdkarte
 
@@ -102,9 +103,12 @@ structure Bewerber where
   waffenAusnahmeVorhanden : Bool
   /-- Der Jahresbeitrag an die Salzburger Jägerschaft ist nachgewiesen (§ 42 Abs 2 Z 4). -/
   beitragNachgewiesen : Bool
-  /-- Vorsätzlich verurteilt, Strafe nicht getilgt (§ 44 Abs 1 Z 1); nur einzutragen, wenn die Verurteilung nicht der
-      beschränkten Auskunft aus dem Strafregister unterliegt. -/
-  vorsaetzlichVerurteilt : Bool
+  /-- Gerichtlich verurteilt wegen einer in § 44 Abs 1 Z 1 genannten Handlung. -/
+  verurteiltZ1 : Bool
+  /-- Die Strafe ist nicht getilgt (nur bei einer Verurteilung von Belang). -/
+  nichtGetilgt : Bool
+  /-- Die Verurteilung unterliegt der beschränkten Auskunft aus dem Strafregister (nur bei einer Verurteilung von Belang). -/
+  beschraenkteAuskunft : Bool
   /-- Ausgeschlossen durch Erkenntnis des Ehrengerichtes der Salzburger Jägerschaft oder gleichartige Maßnahme in einem
       anderen Bundesland, für die Dauer des Ausschlusses (§ 44 Abs 1 Z 5). -/
   ehrengerichtAusschluss : Bool
@@ -116,19 +120,31 @@ structure Bewerber where
   keineGewaehr : Wertung
   deriving Repr
 
+/-- § 44 Abs 1 Z 1: Liegt der Verweigerungsgrund vor? Die Lesart „oder“ (Wortlaut) und die Lesart „und“ werden beide gerechnet; einig: `ja` oder `nein`, sonst `offen`. -/
+def verurteilungsGrund (verurteilt nichtGetilgt beschraenkt : Bool) : Wertung :=
+  let wortlaut := verurteilt && (nichtGetilgt || !beschraenkt)
+  let und_ := verurteilt && (nichtGetilgt && !beschraenkt)
+  if wortlaut == und_ then ofBool wortlaut else offen
+
+/-- Die zwei Lesarten trennen sich genau dann, wenn eines gilt und das andere nicht: nicht getilgt, aber beschränkt beauskunftet, oder getilgt und nicht beschränkt. -/
+theorem verurteilung_oder_und :
+    verurteilungsGrund true true true = offen ∧ verurteilungsGrund true false false = offen ∧
+    verurteilungsGrund true true false = ja ∧ verurteilungsGrund true false true = nein ∧ verurteilungsGrund false true false = nein := by
+  decide
+
 /-- § 44 Abs 1: Verweigerungsgrund. Die feststehenden Tatsachen (Z 1, Z 3) gehen vor, die Wertungen (Z 2, Z 4) bleiben offen,
     wenn sie niemand entscheidet. -/
 def verweigerung (b : Bewerber) : Wertung :=
-  oder (ofBool (b.vorsaetzlichVerurteilt || b.jagdUebertretungSperre || b.ehrengerichtAusschluss))
-    (oder b.gefahr b.keineGewaehr)
+  oder (ofBool (b.jagdUebertretungSperre || b.ehrengerichtAusschluss))
+    (oder (verurteilungsGrund b.verurteiltZ1 b.nichtGetilgt b.beschraenkteAuskunft) (oder b.gefahr b.keineGewaehr))
 
 /-- § 42 Abs 2 Z 1, 3 und 4 (Altersgrenze 16 nach Z 1): die Tatsachen der Ausstellung. -/
 def tatsachenErfuellt (b : Bewerber) : Bool :=
   16 ≤ b.lebensjahre && b.eignung && (!b.waffenAusnahmeNoetig || b.waffenAusnahmeVorhanden) && b.beitragNachgewiesen
 
-/-- § 42 Abs 2: Die Jahresjagdkarte darf ausgestellt werden (`ja`), darf nicht (`nein`) oder ist offen. Feststehende
-    Voraussetzungen schlagen die offene Wertung: fehlt eine Tatsache, ist das Ergebnis `nein`. -/
-def jahresjagdkarte (b : Bewerber) : Wertung :=
+/-- § 42 Abs 2 („darf die Jahresjagdkarte nur ausstellen, wenn“): Sind die Voraussetzungen erfüllt? `ja` heißt nur, dass keine der genannten Voraussetzungen fehlt, nicht, dass ein Anspruch auf die Karte besteht; `nein`, dass nicht ausgestellt werden darf.
+    Feststehende Mängel schlagen die offene Wertung: fehlt eine Tatsache, ist das Ergebnis `nein`. -/
+def voraussetzungen42 (b : Bewerber) : Wertung :=
   und (ofBool (tatsachenErfuellt b)) (nicht (verweigerung b))
 
 /-- Die Musterperson für die Beispiele: alle Tatsachen erfüllt, keine Verurteilung, Wertungen entschieden auf `nein`
@@ -139,55 +155,58 @@ def beispielBewerber (lebensjahre : Nat) (gefahr keineGewaehr : Wertung) : Bewer
   waffenAusnahmeNoetig := false
   waffenAusnahmeVorhanden := false
   beitragNachgewiesen := true
-  vorsaetzlichVerurteilt := false
+  verurteiltZ1 := false
+  nichtGetilgt := false
+  beschraenkteAuskunft := false
   jagdUebertretungSperre := false
   ehrengerichtAusschluss := false
   gefahr := gefahr
   keineGewaehr := keineGewaehr
 
 /-- § 42 Abs 2 Z 1: Unter 16 Jahren scheidet die Karte aus, auch ohne jeden Verweigerungsgrund. -/
-theorem unter_sechzehn_nein (b : Bewerber) (h : b.lebensjahre < 16) : jahresjagdkarte b = nein := by
-  unfold jahresjagdkarte tatsachenErfuellt
+theorem unter_sechzehn_nein (b : Bewerber) (h : b.lebensjahre < 16) : voraussetzungen42 b = nein := by
+  unfold voraussetzungen42 tatsachenErfuellt
   have h16 : ¬ (16 ≤ b.lebensjahre) := by omega
   simp [h16, ofBool, und]
 
 /-- § 42 Abs 2 Z 1 an der Grenze: Mit 15 Jahren nein, mit 16 Jahren ja (alles andere erfüllt, keine Gefahr). -/
 theorem grenze_sechzehn :
-    jahresjagdkarte (beispielBewerber 15 nein nein) = nein ∧ jahresjagdkarte (beispielBewerber 16 nein nein) = ja := by
+    voraussetzungen42 (beispielBewerber 15 nein nein) = nein ∧ voraussetzungen42 (beispielBewerber 16 nein nein) = ja := by
   decide
 
 /-- § 44 Abs 1 Z 1: Eine feststehende Verurteilung verweigert die Karte, auch wenn Z 2 offen ist. -/
 theorem feststehend_schlaegt_offen :
-    jahresjagdkarte { beispielBewerber 30 offen nein with vorsaetzlichVerurteilt := true } = nein := by
+    voraussetzungen42 { beispielBewerber 30 offen nein with verurteiltZ1 := true, nichtGetilgt := true } = nein := by
   decide
 
-/-- § 44 Abs 1 Z 1: Für jede Wertung der Z 2 und Z 4 ist die Karte bei feststehender Verurteilung `nein`. -/
-theorem feststehend_verurteilt_nein (b : Bewerber) (h : b.vorsaetzlichVerurteilt = true) :
-    jahresjagdkarte b = nein := by
+/-- § 44 Abs 1 Z 1: Für jede Wertung der Z 2 und Z 4 sind die Voraussetzungen bei einer nicht getilgten, nicht beschränkt beauskunfteten Verurteilung `nein` (beide Lesarten einig). -/
+theorem feststehend_verurteilt_nein (b : Bewerber) (h : b.verurteiltZ1 = true) (ht : b.nichtGetilgt = true) (hb : b.beschraenkteAuskunft = false) :
+    voraussetzungen42 b = nein := by
   have hv : verweigerung b = ja := by
     unfold verweigerung
-    simp [h, ofBool, oder]
-  unfold jahresjagdkarte
+    simp only [h, ht, hb, verurteilungsGrund]
+    cases b.jagdUebertretungSperre <;> cases b.ehrengerichtAusschluss <;> cases b.gefahr <;> cases b.keineGewaehr <;> decide
+  unfold voraussetzungen42
   rw [hv]
   cases tatsachenErfuellt b <;> rfl
 
 /-- § 44 Abs 1 Z 5: Ein Ausschluss durch das Ehrengericht verweigert die Karte, unabhängig von den Wertungen. -/
 theorem ehrengericht_nein (b : Bewerber) (h : b.ehrengerichtAusschluss = true) :
-    jahresjagdkarte b = nein := by
+    voraussetzungen42 b = nein := by
   have hv : verweigerung b = ja := by
     unfold verweigerung
     simp [h, ofBool, oder]
-  unfold jahresjagdkarte
+  unfold voraussetzungen42
   rw [hv]
   cases tatsachenErfuellt b <;> rfl
 
 /-- Eine offene Gefahrenprognose (§ 44 Abs 1 Z 2) lässt die Karte offen. -/
-theorem offen_bei_offener_gefahr : jahresjagdkarte (beispielBewerber 30 offen nein) = offen := by
+theorem offen_bei_offener_gefahr : voraussetzungen42 (beispielBewerber 30 offen nein) = offen := by
   decide
 
 /-- Eine feststehende Tatsache schlägt eine offene Wertung auch beim Beitrag: ohne Nachweis `nein`. -/
 theorem beitrag_fehlt_nein :
-    jahresjagdkarte { beispielBewerber 30 offen offen with beitragNachgewiesen := false } = nein := by
+    voraussetzungen42 { beispielBewerber 30 offen offen with beitragNachgewiesen := false } = nein := by
   decide
 
 /-- § 42 Abs 4: Unter 18 Jahren gilt die Begleitpflicht; ab 18 nicht mehr. -/
@@ -220,12 +239,15 @@ structure Gast where
   lehrlingOderFoerstersch : Bool
   /-- Gültige Jahresjagdkarte eines österreichischen Bundeslandes (§ 48 Abs 3 Satz 1). -/
   jahreskarteOesterreich : Bool
+  /-- Ausländischer Jagdgast, der die jagdliche Eignung durch sonstige Jagdkarten oder Zeugnisse nachweist (§ 48 Abs 3 Satz 2). -/
+  auslaenderMitNachweis : Bool
   deriving Repr
 
-/-- § 48 Abs 1 und 3: Die Gastkarte darf ausgestellt werden (`ja`), nicht (`nein`) oder ist offen (nur bei
-    offener Verweigerung nach § 44). -/
+/-- § 48 Abs 1 und 3 („können nur an Personen ausgestellt werden“): Sind Alter, Jagdkarte und Verweigerungsgründe erfüllt (`ja`), oder darf nicht ausgestellt werden (`nein`)? Ob ein ausländischer Gast mit sonstigem Eignungsnachweis (Abs 3 Satz 2) auch ohne österreichische
+    Jahresjagdkarte genügt, ist `offen`: Der Satz regelt den Nachweis der Eignung, nicht ob er die Jahresjagdkarte ersetzt. -/
 def gastkarte (g : Gast) (verweigert : Wertung) : Wertung :=
-  und (ofBool ((18 ≤ g.lebensjahre || g.lehrlingOderFoerstersch) && g.jahreskarteOesterreich)) (nicht verweigert)
+  und (ofBool (18 ≤ g.lebensjahre || g.lehrlingOderFoerstersch))
+    (und (if g.jahreskarteOesterreich then ja else if g.auslaenderMitNachweis then offen else nein) (nicht verweigert))
 
 /-- § 48 Abs 1: Unter 18 nur für Lehrlinge und Försterschüler; sonst scheidet die Gastkarte aus, für jede Verweigerung. -/
 theorem gast_unter_18_ohne_ausnahme (g : Gast) (v : Wertung) (h : g.lebensjahre < 18)
@@ -239,6 +261,7 @@ def gastBeispiel (lebensjahre : Nat) (lehrling : Bool) : Gast where
   lebensjahre := lebensjahre
   lehrlingOderFoerstersch := lehrling
   jahreskarteOesterreich := true
+  auslaenderMitNachweis := false
 
 theorem gast_17_nein : gastkarte (gastBeispiel 17 false) nein = nein := by decide
 
@@ -246,11 +269,15 @@ theorem gast_17_nein : gastkarte (gastBeispiel 17 false) nein = nein := by decid
 theorem gast_lehrling_ohne_karte_nein :
     gastkarte { gastBeispiel 17 true with jahreskarteOesterreich := false } nein = nein := by decide
 
+/-- § 48 Abs 3 Satz 2: Ein ausländischer Gast mit sonstigem Nachweis, ohne österreichische Jahresjagdkarte, ist `offen`. -/
+theorem gast_auslaender_offen :
+    gastkarte { gastBeispiel 30 false with jahreskarteOesterreich := false, auslaenderMitNachweis := true } nein = offen := by decide
+
 theorem gast_18_ja : gastkarte (gastBeispiel 18 false) nein = ja := by decide
 
 theorem gast_lehrling_17_ja : gastkarte (gastBeispiel 17 true) nein = ja := by decide
 
-/-- § 41 Abs 2 lit b: Die längste Geltung ist zwei Wochen (14 Tage), die kürzeste ein Kalendertag. -/
+/-- § 41 Abs 2 lit b (ausgewiesen, entfaltet die Definition): Die längste Geltung ist zwei Wochen (14 Tage), die kürzeste ein Kalendertag. -/
 theorem geltung_tage : Geltung.kalendertag.tage = 1 ∧ Geltung.zweiWochen.tage = 14 := by decide
 
 end AustrianLawLean.SbgJagdG.Jagdkarte

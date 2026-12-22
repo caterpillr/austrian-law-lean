@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Lebensalter
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Burgenländisches Feuerwehrgesetz 2019: Mitgliedschaft, Alter, Wahltermine und passives Wahlrecht
@@ -21,6 +22,9 @@ Zitate (wörtlich, teils mit […] gekürzt):
 * **§ 41 Abs 8** (`LBG40021940`): „Der Austritt eines Feuerwehrmitglieds ist mit Ende jedes Monats möglich.“
 * **§ 41 Abs 10** (`LBG40021940`): „Zum Zwecke der Überprüfung der Voraussetzungen gemäß Abs. 3 Z 5 ist der Feuerwehrkommandant ermächtigt, vom Beitrittswerber oder vom Feuerwehrmitglied eine nicht älter als drei Monate
   zurückliegende Strafregisterbescheinigung gemäß § 10 Abs. 1 Strafregistergesetz 1968, BGBl. Nr. 277/1968, in der Fassung des Bundesgesetzes BGBl. I Nr. 32/2018, zu verlangen.“
+  Satz 3: „Die Nichtvorlage der Strafregisterbescheinigung ist einer Verurteilung im Sinne des Abs. 3 Z 5 gleichzuhalten.“
+* **§ 89 Abs 4** (`LBG40021988`): „Die Durchführung der in § 68 Abs. 2 Z 1 genannten Wahlen haben erstmals im Jahr 2021 stattzufinden. Die Durchführung der in § 68 Abs. 2 Z 2 und 3 genannten Wahlen haben erstmals im Jahr 2022 stattzufinden; die Funktionsperiode nach den erstmaligen
+  in § 68 Abs. 2 Z 2 und 3 genannten Wahlen dauert fünf Jahre.“
 * **§ 68** (`LBG40021967`): „(1) Die Funktionsperiode der zu wählenden Kommandanten und Kommandanten-Stellvertreter beträgt sechs Jahre. Die Funktionsperiode beginnt jeweils mit dem, dem letztmöglichen Wahltermin gemäß Abs. 2
   folgenden Kalendertag. (2) Die Wahl 1. der Feuerwehrkommandanten und der Feuerwehrkommandanten-Stellvertreter ist zwischen 1. Jänner und 28. Februar, 2. der Bezirksfeuerwehrkommandanten, der Bezirksfeuerwehrkommandanten-Stellvertreter
   und der Abschnittsfeuerwehrkommandanten ist zwischen 1. März und 30. April und 3. des Landesfeuerwehrkommandanten und der Landesfeuerwehrkommandanten-Stellvertreter ist zwischen 1. Mai und 30. Juni des jeweiligen Wahljahres abzuhalten.“
@@ -36,21 +40,25 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "Bgld. FwG 2019 §64" --gerich
 
 ## Befunde
 
-* **Wahltermin am 28. Februar, auch im Schaltjahr (`wahltermin_schaltjahr`):** Das Wahlfenster der Feuerwehrkommandanten endet nach dem Wortlaut am 28. Februar; der 29. Februar eines Schaltjahres liegt außerhalb. Die Funktionsperiode beginnt mit dem Kalendertag nach dem letztmöglichen Wahltermin
-  (1. März, im Schaltjahr der 29. Februar, `periodenbeginn_beispiele`) und dauert sechs Jahre; zwei Lesarten des Endes trennen sich im Schaltjahr um einen Tag (`periodenende_lesarten`).
+* **Die ersten Perioden auf Bezirks- und Landesebene dauern nur fünf Jahre (`erste_periode_fuenf_jahre`):** Nach § 89 Abs 4 wurde auf Ortsebene erstmals 2021, auf Bezirks- und Landesebene erstmals 2022 gewählt, die Perioden nach den Wahlen 2022 dauern fünf statt sechs Jahre.
+  Alle drei Ebenen wählen damit 2027 wieder (**Anwendung:** Wahljahre im Abstand der Periodendauer).
+* **Die regelmäßigen Wahljahre sind keine Schaltjahre (`kein_regelwahljahr_schaltjahr`):** 2021, 2027, 2033 usw. sind ungerade. Das Wahlfenster der Ortsebene endet nach dem Wortlaut am 28. Februar (`wahltermin_fenster`); die zwei Lesarten des Periodenendes,
+  die sich bei einer Wahl im Schaltjahr um einen Tag trennen (`periodenende_lesarten`), stimmen für die Wahlen 2027 und 2033 überein (`periodenende_regelzyklus`). Anders wäre das nur bei einer Wahl außerhalb des Zyklus.
 * **Reservestand (`reserve_uebertritt_beispiele`):** Das aktive Mitglied tritt mit dem Ende des Monats nach dem Monat des 70. Geburtstags in den Reservestand über (**Lesart** von dem der Vollendung des 70. Lebensjahres folgenden Monat).
 * **Jugend und Aktivstand (`aktivalter_grenzen`, `jugend_uebertritt_beispiele`):** Das aktive Alter beginnt mit dem 16. Geburtstag; der Übertritt aus der Feuerwehrjugend erfolgt spätestens am 1. Jänner des folgenden Jahres, also bis zu einem Jahr nach dem 16. Geburtstag.
 * **Feststehend schlägt offen (`aufnahme_verurteilung_schlaegt_offen`):** Eine Verurteilung nach Abs 3 Z 5 macht die Aufnahme zu „nein“, auch bei offener Tauglichkeit.
 
-**Annahmen:** Alter nach § 903 Satz 1 ABGB (mit Beginn des Geburtstags). Strafdauern in vollen Monaten und Resttagen; „Wohnsitz“ und die Verurteilung sind Tatsachen, die der Aufrufer feststellt.
+**Annahmen:** Fristenden, die auf einen freien Tag fallen, bleiben hier unverschoben, wo keine Handlung fristgebunden ist (Austritt, Bescheinigung). Alter nach § 903 Satz 1 ABGB (mit Beginn des Geburtstags). Strafdauern in vollen Monaten und Resttagen; „Wohnsitz“ und die Verurteilung sind Tatsachen, die der Aufrufer feststellt.
 
 ## Nicht modelliert
 
 * § 24 Abs 2 bis 7 (Auflösung, Zusammenschluss, Feuerwehrregister), §§ 22 bis 23, 25 bis 40, § 41 Abs 1, 2, 6, 7 und 9, §§ 42 bis 67, §§ 69 Abs 2 bis 72, §§ 73 bis 75 (Ehrenmedaille), §§ 76 bis 84 (Datenschutz, Strafbestimmungen: siehe `BgldFwG.Kosten`).
+* § 89 außer Abs 4 (Weitergelten alter Verordnungen und Funktionen, Vereinbarungen, Versicherungen).
 * Der Beginn der Mitgliedschaft „rückwirkend mit dem Monatsersten“ (§ 41 Abs 2), die Zustimmung des gesetzlichen Vertreters bei Minderjährigen; was „tauglich“ ist (Wertung, hier Parameter); die Wahlausschließungsgründe der LTWO 1995.
 
 Keine Rechtsauskunft. Siehe README.
 -/
+-- Modultabelle: §§ 24, 41, 68, 69, 89 Bgld. FwG 2019 | `aufnahme_verurteilung_schlaegt_offen`, `kein_regelwahljahr_schaltjahr`, `periodenende_lesarten`
 
 namespace AustrianLawLean.BgldFwG.Mitglieder
 
@@ -96,6 +104,8 @@ structure Werber where
   wohnsitzStandortOderAngrenzend : Bool
   /-- Rechtskräftige Verurteilungen (Z 5). -/
   verurteilungen : List Verurteilung
+  /-- Eine verlangte Strafregisterbescheinigung wurde nicht vorgelegt (§ 41 Abs 10 Satz 3). -/
+  bescheinigungNichtVorgelegt : Bool
   /-- „für ihren Dienst in der Feuerwehr tauglich“ (Z 2, Wertung). -/
   tauglich : Wertung := .offen
   deriving DecidableEq, Repr
@@ -103,13 +113,13 @@ structure Werber where
 /-- § 41 Abs 3 Z 3: Mindestalter 16 (vollendet). -/
 def aktivalterErfuellt (geburt stichtag : Datum) : Bool := Datum.vollendetAmAnfang geburt stichtag 16
 
-/-- § 41 Abs 3: Darf die Person am `stichtag` in den Aktivstand aufgenommen werden? Z 1 bis 5 mit der Kleene-Verknüpfung verbunden. -/
+/-- § 41 Abs 3: Darf die Person am `stichtag` in den Aktivstand aufgenommen werden? Z 1 bis 5 mit der Kleene-Verknüpfung verbunden; die Nichtvorlage der verlangten Bescheinigung steht einer Verurteilung gleich (Abs 10 Satz 3). -/
 def aufnahme (w : Werber) (stichtag : Datum) : Wertung :=
   Wertung.und (Wertung.ofBool !w.schonMitgliedAnderswo)
     (Wertung.und w.tauglich
       (Wertung.und (Wertung.ofBool (aktivalterErfuellt w.geburt stichtag))
         (Wertung.und (Wertung.ofBool w.wohnsitzStandortOderAngrenzend)
-          (Wertung.ofBool !(w.verurteilungen.any Verurteilung.schliesstAus)))))
+          (Wertung.ofBool !(w.bescheinigungNichtVorgelegt || w.verurteilungen.any Verurteilung.schliesstAus)))))
 
 /-- Hilfssatz: Ein feststehendes „nein“ links entscheidet die Kleene-Verknüpfung. -/
 theorem und_nein_links (x : Wertung) : Wertung.und Wertung.nein x = Wertung.nein := by
@@ -125,13 +135,14 @@ theorem aufnahme_verurteilung_schlaegt_offen (w : Werber) (stichtag : Datum) (v 
   have h : w.verurteilungen.any Verurteilung.schliesstAus = true := List.any_eq_true.mpr ⟨v, hv, hs⟩
   unfold aufnahme
   rw [h]
-  simp only [Bool.not_true, Wertung.ofBool, und_nein_rechts]
+  simp only [Bool.or_true, Bool.not_true, Wertung.ofBool, und_nein_rechts]
 
-/-- Beispiel (alle Ausgänge): Eine Person, geboren 2000, ohne Vorstrafen, tauglich, mit Wohnsitz in der Standortgemeinde: `ja`; bei offener Tauglichkeit `offen`; wenn sie schon Mitglied einer anderen Feuerwehr ist: `nein`. -/
+/-- Beispiel (alle Ausgänge): Eine Person, geboren 2000, ohne Vorstrafen, tauglich, mit Wohnsitz in der Standortgemeinde: `ja`; bei offener Tauglichkeit `offen`; wenn sie schon Mitglied einer anderen Feuerwehr ist: `nein`; ohne die verlangte Bescheinigung ebenfalls `nein`. -/
 theorem aufnahme_beispiele :
-    aufnahme ⟨⟨2000, 1, 1⟩, false, true, [], .ja⟩ ⟨2026, 12, 13⟩ = Wertung.ja ∧
-    aufnahme ⟨⟨2000, 1, 1⟩, false, true, [], .offen⟩ ⟨2026, 12, 13⟩ = Wertung.offen ∧
-    aufnahme ⟨⟨2000, 1, 1⟩, true, true, [], .offen⟩ ⟨2026, 12, 13⟩ = Wertung.nein := by
+    aufnahme ⟨⟨2000, 1, 1⟩, false, true, [], false, .ja⟩ ⟨2026, 12, 13⟩ = Wertung.ja ∧
+    aufnahme ⟨⟨2000, 1, 1⟩, false, true, [], false, .offen⟩ ⟨2026, 12, 13⟩ = Wertung.offen ∧
+    aufnahme ⟨⟨2000, 1, 1⟩, true, true, [], false, .offen⟩ ⟨2026, 12, 13⟩ = Wertung.nein ∧
+    aufnahme ⟨⟨2000, 1, 1⟩, false, true, [], true, .ja⟩ ⟨2026, 12, 13⟩ = Wertung.nein := by
   decide
 
 /-- Beispiel (beide Seiten der Strafgrenzen, lit a): Vorsätzlich zu zwölf Monaten (genau ein Jahr) bedingt: nicht ausgeschlossen; zu zwölf Monaten und einem Tag: ausgeschlossen; sechs Monate unbedingt nicht, sechs Monate und ein Tag unbedingt ja;
@@ -219,39 +230,59 @@ def Ebene.imFenster (e : Ebene) (d : Datum) : Bool :=
 def Ebene.periodenbeginn (e : Ebene) (jahr : Nat) : Datum :=
   Datum.folgetag ⟨jahr, e.fenster.2.1, e.fenster.2.2⟩
 
-/-- § 68 Abs 1 Satz 1, **Lesart A**: Die Funktionsperiode „beträgt sechs Jahre“; letzter Tag ist der Tag vor dem sechsten Jahrestag des Beginns (Klemmregel für den 29. Februar). -/
+/-- § 68 Abs 1 Satz 1 und § 89 Abs 4: Dauer der Periode in Jahren nach einer Wahl im `jahr`: sechs, nach den erstmaligen Wahlen 2022 (Bezirks- und Landesebene) fünf. -/
+def Ebene.periodendauer (e : Ebene) (jahr : Nat) : Nat := if jahr = 2022 ∧ e ≠ .feuerwehr then 5 else 6
+
+/-- § 68 Abs 1 Satz 1, **Lesart A**: letzter Tag ist der Tag vor dem Jahrestag des Beginns nach der Periodendauer (Klemmregel für den 29. Februar). -/
 def Ebene.periodenende (e : Ebene) (jahr : Nat) : Datum :=
-  Datum.vortag (Datum.plusJahre (e.periodenbeginn jahr) 6)
+  Datum.vortag (Datum.plusJahre (e.periodenbeginn jahr) (e.periodendauer jahr))
 
-/-- § 68 Abs 1, **Lesart B**: Die Periode reicht bis zum Tag vor dem Beginn der nächsten Periode, die sechs Wahljahre später nach Satz 2 beginnt. -/
+/-- § 68 Abs 1, **Lesart B**: Die Periode reicht bis zum Tag vor dem Beginn der nächsten Periode, die nach der Wahl eine Periodendauer später nach Satz 2 beginnt. -/
 def Ebene.periodenendeBisNaechsterBeginn (e : Ebene) (jahr : Nat) : Datum :=
-  Datum.vortag (e.periodenbeginn (jahr + 6))
+  Datum.vortag (e.periodenbeginn (jahr + e.periodendauer jahr))
 
-/-- Beispiel (beide Seiten der Fenstergrenzen): Für die Ortsebene ist der 28. Februar 2026 noch, der 1. März 2026 nicht mehr im Fenster; der 31. Dezember davor nicht, der 1. Jänner drin; im Schaltjahr 2028 liegt der 29. Februar außerhalb. -/
-theorem wahltermin_schaltjahr :
-    Ebene.imFenster .feuerwehr ⟨2026, 2, 28⟩ = true ∧ Ebene.imFenster .feuerwehr ⟨2026, 3, 1⟩ = false ∧
-    Ebene.imFenster .feuerwehr ⟨2025, 12, 31⟩ = false ∧ Ebene.imFenster .feuerwehr ⟨2026, 1, 1⟩ = true ∧
-    Ebene.imFenster .feuerwehr ⟨2028, 2, 29⟩ = false ∧ Ebene.imFenster .bezirkAbschnitt ⟨2026, 4, 30⟩ = true ∧
-    Ebene.imFenster .bezirkAbschnitt ⟨2026, 5, 1⟩ = false ∧ Ebene.imFenster .land ⟨2026, 5, 1⟩ = true ∧ Ebene.imFenster .land ⟨2026, 6, 30⟩ = true ∧
-    Ebene.imFenster .land ⟨2026, 7, 1⟩ = false := by
+/-- Beispiel (beide Seiten der Fenstergrenzen): Für die Ortsebene ist der 28. Februar 2027 noch, der 1. März 2027 nicht mehr im Fenster; der 31. Dezember davor nicht, der 1. Jänner drin; in einem Schaltjahr (außerhalb des Zyklus) läge der 29. Februar außerhalb. -/
+theorem wahltermin_fenster :
+    Ebene.imFenster .feuerwehr ⟨2027, 2, 28⟩ = true ∧ Ebene.imFenster .feuerwehr ⟨2027, 3, 1⟩ = false ∧
+    Ebene.imFenster .feuerwehr ⟨2026, 12, 31⟩ = false ∧ Ebene.imFenster .feuerwehr ⟨2027, 1, 1⟩ = true ∧
+    Ebene.imFenster .feuerwehr ⟨2028, 2, 29⟩ = false ∧ Ebene.imFenster .bezirkAbschnitt ⟨2027, 4, 30⟩ = true ∧
+    Ebene.imFenster .bezirkAbschnitt ⟨2027, 5, 1⟩ = false ∧ Ebene.imFenster .land ⟨2027, 5, 1⟩ = true ∧ Ebene.imFenster .land ⟨2027, 6, 30⟩ = true ∧
+    Ebene.imFenster .land ⟨2027, 7, 1⟩ = false := by
   decide
 
-/-- Beispiele (Funktionsperiode): Nach der Wahl 2026 beginnt die Periode der Ortsebene am 1. März 2026; nach der Wahl 2028 (Schaltjahr) am 29. Februar 2028, weil der 29. Februar der „dem letztmöglichen Wahltermin“ (28. Februar) „folgende Kalendertag“ ist. -/
+/-- Kein Jahr des regelmäßigen Zyklus der Ortsebene (2021 und dann alle sechs Jahre) ist ein Schaltjahr. -/
+theorem kein_regelwahljahr_schaltjahr (k : Nat) : Datum.schaltjahr (2021 + 6 * k) = false := by
+  have h4 : (2021 + 6 * k) % 4 ≠ 0 := by omega
+  have h400 : (2021 + 6 * k) % 400 ≠ 0 := by omega
+  simp [Datum.schaltjahr, h4, h400]
+
+/-- § 89 Abs 4: Nach den erstmaligen Wahlen 2022 dauert die Periode der Bezirks- und Landesebene fünf Jahre und endet so, dass 2027 wieder gewählt wird; auf Ortsebene (Wahl 2021) dauert sie sechs. -/
+theorem erste_periode_fuenf_jahre :
+    Ebene.periodendauer .bezirkAbschnitt 2022 = 5 ∧ Ebene.periodendauer .land 2022 = 5 ∧ Ebene.periodendauer .feuerwehr 2021 = 6 ∧
+    Ebene.periodenende .land 2022 = ⟨2027, 6, 30⟩ ∧ Ebene.periodenende .bezirkAbschnitt 2022 = ⟨2027, 4, 30⟩ ∧ Ebene.periodenende .feuerwehr 2021 = ⟨2027, 2, 28⟩ := by
+  unfold Ebene.periodenende Ebene.periodenbeginn Ebene.fenster Ebene.periodendauer
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+
+/-- Beispiele (Funktionsperiode): Nach der Wahl 2027 beginnt die Periode der Ortsebene am 1. März 2027, der Landesebene am 1. Juli 2027; nach einer Wahl im Schaltjahr 2028 (außerhalb des Zyklus) begänne sie am 29. Februar 2028. -/
 theorem periodenbeginn_beispiele :
-    Ebene.periodenbeginn .feuerwehr 2026 = ⟨2026, 3, 1⟩ ∧ Ebene.periodenbeginn .feuerwehr 2028 = ⟨2028, 2, 29⟩ ∧
-    Ebene.periodenbeginn .land 2026 = ⟨2026, 7, 1⟩ := by
+    Ebene.periodenbeginn .feuerwehr 2027 = ⟨2027, 3, 1⟩ ∧ Ebene.periodenbeginn .feuerwehr 2028 = ⟨2028, 2, 29⟩ ∧
+    Ebene.periodenbeginn .land 2027 = ⟨2027, 7, 1⟩ := by
   unfold Ebene.periodenbeginn Ebene.fenster
   refine ⟨?_, ?_, ?_⟩ <;> decide +kernel
 
-/-- Befund (zwei Lesarten trennen sich im Schaltjahr): Für die Ortsebene und die Wahl 2026 endet die Periode nach Lesart A am 29. Februar 2032, nach Lesart B am 28. Februar 2032, denn 2032 ist ein Schaltjahr und die nächste
-    Periode beginnt am 29. Februar 2032 (A lässt den 29. Februar 2032 in beiden Perioden liegen). Für die Wahl 2028 endet sie nach A am 27. Februar 2034, nach B am 28. Februar 2034 (A lässt den 28. Februar 2034 in keiner Periode liegen,
-    die nächste beginnt am 1. März 2034). Für die Landesebene (Wahl 2026) stimmen beide Lesarten überein: 30. Juni 2032. Der Wortlaut sagt zur Auflösung nichts; die Abfrage fand keine Rechtsprechung. -/
+/-- Die zwei Lesarten trennen sich nur außerhalb des Zyklus: Nach einer Wahl der Ortsebene 2026 endet die Periode nach Lesart A am 29. Februar 2032, nach Lesart B am 28. Februar 2032; nach einer Wahl 2028 nach A am 27. Februar 2034, nach B am 28. Februar 2034. -/
 theorem periodenende_lesarten :
     Ebene.periodenende .feuerwehr 2026 = ⟨2032, 2, 29⟩ ∧ Ebene.periodenendeBisNaechsterBeginn .feuerwehr 2026 = ⟨2032, 2, 28⟩ ∧
-    Ebene.periodenende .feuerwehr 2028 = ⟨2034, 2, 27⟩ ∧ Ebene.periodenendeBisNaechsterBeginn .feuerwehr 2028 = ⟨2034, 2, 28⟩ ∧
-    Ebene.periodenende .land 2026 = ⟨2032, 6, 30⟩ ∧ Ebene.periodenendeBisNaechsterBeginn .land 2026 = ⟨2032, 6, 30⟩ := by
-  unfold Ebene.periodenende Ebene.periodenendeBisNaechsterBeginn Ebene.periodenbeginn Ebene.fenster
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+    Ebene.periodenende .feuerwehr 2028 = ⟨2034, 2, 27⟩ ∧ Ebene.periodenendeBisNaechsterBeginn .feuerwehr 2028 = ⟨2034, 2, 28⟩ := by
+  unfold Ebene.periodenende Ebene.periodenendeBisNaechsterBeginn Ebene.periodenbeginn Ebene.fenster Ebene.periodendauer
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> decide +kernel
+
+/-- Für die Wahlen 2027 und 2033 (regelmäßiger Zyklus) stimmen die zwei Lesarten auf allen Ebenen überein (nur diese zwei Jahre geprüft). -/
+theorem periodenende_regelzyklus :
+    ∀ e : Ebene, e.periodenende 2027 = e.periodenendeBisNaechsterBeginn 2027 ∧ e.periodenende 2033 = e.periodenendeBisNaechsterBeginn 2033 := by
+  intro e
+  cases e <;> unfold Ebene.periodenende Ebene.periodenendeBisNaechsterBeginn Ebene.periodenbeginn Ebene.fenster Ebene.periodendauer <;>
+    refine ⟨?_, ?_⟩ <;> decide +kernel
 
 /-- Kandidatin oder Kandidat für die Funktion einer Feuerwehrkommandantin oder eines Feuerwehrkommandanten (§ 69 Abs 1). -/
 structure Kandidat where

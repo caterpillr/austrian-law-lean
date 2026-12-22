@@ -28,22 +28,23 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "FwG 2018 §37" --gericht Vwgh
 
 ## Befunde
 
-* **Dreißig Kilometer unentgeltlich (`pflicht_30_km_grenzen`):** Im Land Salzburg ist die Hilfe über Anforderung bis 30 Kilometer von der Gemeindegrenze unentgeltlich; darüber nur auf Ersuchen bei größerer Ausdehnung oder
-  Gefährlichkeit, gegen Ersatz der Kosten durch die anfordernde Gemeinde (`kostentraeger_grenze`). Im Vergleich: Tirol zieht die Grundgrenze bei 20 Kilometern und lässt die Landesregierung bis 30 vergrößern
-  (`TirLFG.Kosten.reichweiteKm`); Burgenland, Wien: siehe die Fälle der Familie.
-* **Der Tarif ist die Untergrenze des Ersatzes (`ersatz_zulaessig_grenzen`, `unter_tarif_nie`):** Von dem, der den Einsatz verschuldet hat, kann der Ersatz der Kosten zumindest nach dem Tarif verlangt werden (die Gemeinde oder Feuerwehr fordert); ein höherer Satz setzt einen
-  Beschluss der Gemeindevertretung voraus. Das ist eine **Lesart** von „zumindest“ als Untergrenze des zulässigen Ersatzes.
-* **Verdienstentgang (`verdienstentgang_beispiele`):** Anspruch auf Antrag für Freiwillige und Pflichtfeuerwehr im Fall des Einsatzes, für die Betriebsfeuerwehr nur außerhalb des Betriebes. Anders als in Tirol (Brand und
-  Katastrophe) nennt Salzburg nur „den Fall des Einsatzes“.
+* **Dreißig Kilometer unentgeltlich (`pflicht_30_km_grenzen`):** Im Land Salzburg ist die Hilfe über Anforderung bis 30 Kilometer von der Gemeindegrenze unentgeltlich, wenn der Schutz der eigenen Gemeinde nicht gefährdet wird; darüber besteht die Pflicht auf Ersuchen
+  bei größerer Ausdehnung oder Gefährlichkeit, gegen Ersatz der Kosten durch die anfordernde Gemeinde (`kostentraeger_beispiele`). Wer die Kosten trägt, wenn ohne Ersuchen oder trotz Gefährdung geholfen wird, sagt § 34 nicht. Im Vergleich: Tirol zieht die Grundgrenze bei 20 Kilometern
+  und lässt die Landesregierung bis 30 vergrößern (`TirLFG.Kosten.reichweiteKm`).
+* **Mindestens der Tarif (`tarifErsatz_beispiele`):** Von dem, der den Einsatz verschuldet hat, kann der Ersatz der Kosten verlangt werden; „zumindest der Tarif“ ist heranzuziehen, ein höherer Tarif braucht einen Beschluss der Gemeindevertretung. Ob weniger als der Tarif verlangt werden darf, lässt das Modell offen.
+  Eine Forderung über dem Tarifbetrag ohne Beschluss ist als höherer Tarif gelesen (**Lesart**).
+* **Verdienstentgang (`verdienstentgang_beispiele`):** Anspruch auf Antrag für Freiwillige und Pflichtfeuerwehr im Fall des Einsatzes, für die Betriebsfeuerwehr „nur“ außerhalb des Betriebes; zur Berufsfeuerwehr schweigt § 39.
 
 ## Nicht modelliert
 
+* § 44 (Inkrafttreten am 1. März 2018, Übergang) und § 45 (Novellen): keine Übergangsregel zu §§ 34, 37 Abs 5 und 39. Die Pflicht des § 34 Abs 2 trifft Freiwillige, Berufs- und Pflichtfeuerwehren, nicht Betriebsfeuerwehren.
 * § 34 Abs 1, Abs 2 Satz 2 und Abs 4 (Einsatzgebiet, Auslandseinsätze, Hilfe außerhalb des Landes), § 35 (Einsatzleitung), § 36 (Kosten des Feuerwehrwesens), § 37 Abs 1 bis 4, 6 und 7 (Beiträge, freie Vereinbarung, Tarifordnung),
   § 38, § 39 Abs 2, § 43 Abs 2 (Verfall).
 * Die Höhe des Tarifs und des Verdienstentgangs; was „verschuldet“, „größere Ausdehnung“ und Gefährdung des Schutzes der eigenen Gemeinde bedeuten (Wertungen); welche Verletzungen im Einzelnen strafbar sind.
 
 Keine Rechtsauskunft. Siehe README.
 -/
+-- Modultabelle: §§ 34, 37, 39, 43 Salzburger Feuerwehrgesetz 2018 | `kostentraeger_beispiele`, `tarifErsatz_beispiele`
 
 namespace AustrianLawLean.SbgFwG.Kosten
 
@@ -68,8 +69,12 @@ inductive Kostentraeger where
   | anfordernde
   deriving DecidableEq, Repr
 
-/-- § 34 Abs 2 und 3: Kostenträger nach der Entfernung. -/
-def kostentraeger (entfernungKm : Nat) : Kostentraeger := if entfernungKm ≤ 30 then .unentgeltlich else .anfordernde
+/-- § 34 Abs 2 und 3: Wer trägt die Kosten? Bis 30 Kilometer bei ungefährdetem Schutz die Hilfe unentgeltlich (Abs 2); darüber die anfordernde Gemeinde, wenn die Pflicht des Abs 3 besteht. `none`: Das Gesetz sagt es nicht (Hilfe ohne Ersuchen oder trotz möglicher Gefährdung). -/
+def kostentraeger (entfernungKm : Nat) (ersucht : Bool) (groessereAusdehnung schutzGefaehrdet : Wertung) : Option Kostentraeger :=
+  if entfernungKm ≤ 30 then
+    (if pflichtUnentgeltlich entfernungKm schutzGefaehrdet = .ja then some .unentgeltlich else none)
+  else
+    (if pflichtAufErsuchen ersucht groessereAusdehnung schutzGefaehrdet = .ja then some .anfordernde else none)
 
 /-- Beispiel (beide Seiten der Grenze): 30 Kilometer sind Pflicht (bei ungefährdetem Schutz), 31 nicht über Abs 2; die Gefährdung schaltet die Pflicht aus, offene Gefährdung lässt sie offen. -/
 theorem pflicht_30_km_grenzen :
@@ -77,13 +82,11 @@ theorem pflicht_30_km_grenzen :
     pflichtUnentgeltlich 30 .ja = .nein ∧ pflichtUnentgeltlich 30 .offen = .offen := by
   decide
 
-/-- Beispiel (Kostenträger beidseitig): Bis 30 Kilometer unentgeltlich, ab 31 trägt die anfordernde Gemeinde. -/
-theorem kostentraeger_grenze : kostentraeger 30 = .unentgeltlich ∧ kostentraeger 31 = .anfordernde := by decide
-
-/-- Befund: Für jede Entfernung über 30 Kilometer ist die Hilfe nicht unentgeltlich im Sinn des Abs 2, sondern gegen Kostenersatz. -/
-theorem ueber_30_gegen_ersatz (km : Nat) (h : 30 < km) : kostentraeger km = .anfordernde := by
-  unfold kostentraeger
-  simp [Nat.not_le.mpr h]
+/-- Beispiel (Kostenträger beidseitig, alle Ausgänge): Bis 30 Kilometer unentgeltlich, darüber auf Ersuchen bei größerer Ausdehnung die anfordernde Gemeinde; ohne Ersuchen oder bei offener Gefährdung sagt das Modell nichts. -/
+theorem kostentraeger_beispiele :
+    kostentraeger 30 false .nein .nein = some .unentgeltlich ∧ kostentraeger 31 true .ja .nein = some .anfordernde ∧
+    kostentraeger 31 false .ja .nein = none ∧ kostentraeger 30 false .nein .offen = none := by
+  decide
 
 /-- Beispiel: Ein Ersuchen bei größerer Ausdehnung und ungefährdetem Schutz verpflichtet (`ja`); ohne Ersuchen nicht (`nein`); bei offener Ausdehnung `offen`. -/
 theorem ersuchen_beispiele :
@@ -92,20 +95,20 @@ theorem ersuchen_beispiele :
 
 /-! ## § 37 Abs 5: Ersatz vom Verschuldenden -/
 
-/-- § 37 Abs 5 Satz 3 und 4: Ist die Forderung des Kostenersatzes zulässig? „zumindest der Tarif“ (Untergrenze) und für einen höheren Tarif „bedarf es eines Beschlusses“ der Gemeindevertretung. **Lesart:**
-    Eine Forderung unter dem Tarif ist nicht vorgesehen; eine Forderung über dem Tarif braucht den Beschluss. Beträge in Cent. -/
-def ersatzZulaessig (verlangtCent tarifCent : Nat) (beschlussHoehererTarif : Bool) : Bool :=
-  decide (tarifCent ≤ verlangtCent) && (decide (verlangtCent = tarifCent) || beschlussHoehererTarif)
+/-- § 37 Abs 5 Satz 3 und 4: Entspricht die Forderung dem Tarif? „zumindest der Tarif […] heranzuziehen“, für einen höheren Tarif „bedarf es eines Beschlusses“ der Gemeindevertretung. Genau der Tarif: `ja`. Mehr: nur mit Beschluss (**Lesart:** ein höherer Betrag ist ein höherer Tarif).
+    Weniger: `offen` (ob die Gemeinde weniger verlangen darf, sagt der Satz nicht ausdrücklich). Beträge in Cent. -/
+def tarifErsatz (verlangtCent tarifCent : Nat) (beschlussHoehererTarif : Bool) : Wertung :=
+  if verlangtCent < tarifCent then .offen
+  else .ofBool (decide (verlangtCent = tarifCent) || beschlussHoehererTarif)
 
-/-- Befund: Unter dem Tarif ist die Forderung nie zulässig (für jeden Beschluss). -/
-theorem unter_tarif_nie (v t : Nat) (b : Bool) (h : v < t) : ersatzZulaessig v t b = false := by
-  unfold ersatzZulaessig
-  simp [Nat.not_le.mpr h]
+/-- Ausgewiesen (entfaltet die Definition): Unter dem Tarif antwortet das Modell immer `offen`. -/
+theorem unter_tarif_offen (v t : Nat) (b : Bool) (h : v < t) : tarifErsatz v t b = .offen := by
+  simp [tarifErsatz, h]
 
-/-- Beispiel (beide Seiten, Tarif 100 Euro): 99,99 Euro nie; genau 100 Euro immer; 100,01 Euro nur mit Beschluss. -/
-theorem ersatz_zulaessig_grenzen :
-    ersatzZulaessig 9999 10000 true = false ∧ ersatzZulaessig 10000 10000 false = true ∧
-    ersatzZulaessig 10001 10000 false = false ∧ ersatzZulaessig 10001 10000 true = true := by
+/-- Beispiel (beide Seiten, Tarif 100 Euro): 99,99 Euro offen; genau 100 Euro ja; 100,01 Euro nur mit Beschluss. -/
+theorem tarifErsatz_beispiele :
+    tarifErsatz 9999 10000 true = .offen ∧ tarifErsatz 10000 10000 false = .ja ∧
+    tarifErsatz 10001 10000 false = .nein ∧ tarifErsatz 10001 10000 true = .ja := by
   decide
 
 /-! ## § 39: Verdienstentgang -/
@@ -122,20 +125,20 @@ inductive Feuerwehrart where
   | beruf
   deriving DecidableEq, Repr
 
-/-- § 39 Abs 1: Gewährt die Bestimmung dem Mitglied den Anspruch auf Ersatz des Verdienstentgangs? „Im Fall des Einsatzes“, „auf ihren Antrag“; Betriebsfeuerwehr nur außerhalb des Betriebes; die Berufsfeuerwehr nennt § 39 nicht. -/
-def verdienstentgangAnspruch (art : Feuerwehrart) (einsatz ausserhalbBetrieb antrag : Bool) : Bool :=
-  einsatz && antrag &&
-    (match art with
-     | .freiwillig => true
-     | .pflicht => true
-     | .betrieb => ausserhalbBetrieb
-     | .beruf => false)
+/-- § 39 Abs 1: Ersatz des Verdienstentgangs nach dieser Bestimmung. `some true`: „im Fall des Einsatzes“, „auf ihren Antrag“, Freiwillige und Pflichtfeuerwehr, Betriebsfeuerwehr außerhalb des Betriebes. `some false`: ohne Antrag oder Betriebsfeuerwehr im Betrieb („nur“). `none`: § 39 schweigt
+    (Berufsfeuerwehr, kein Einsatz); daraus folgt nicht, dass es keinen Anspruch gibt. -/
+def verdienstentgangAnspruch (art : Feuerwehrart) (einsatz ausserhalbBetrieb antrag : Bool) : Option Bool :=
+  match art, einsatz, ausserhalbBetrieb with
+  | .beruf, _, _ => none
+  | _, false, _ => none
+  | .betrieb, true, false => some false
+  | _, true, _ => some antrag
 
-/-- Beispiel (alle Ausgänge): Freiwillige mit Antrag im Einsatz haben den Anspruch, ohne Antrag nicht; Betriebsfeuerwehr nur außerhalb; Berufsfeuerwehr nie. -/
+/-- Beispiel (alle Ausgänge): Freiwillige mit Antrag im Einsatz haben den Anspruch, ohne Antrag nicht; Betriebsfeuerwehr nur außerhalb; zur Berufsfeuerwehr sagt das Modell nichts. -/
 theorem verdienstentgang_beispiele :
-    verdienstentgangAnspruch .freiwillig true false true = true ∧ verdienstentgangAnspruch .freiwillig true false false = false ∧
-    verdienstentgangAnspruch .betrieb true false true = false ∧ verdienstentgangAnspruch .betrieb true true true = true ∧
-    verdienstentgangAnspruch .beruf true true true = false := by
+    verdienstentgangAnspruch .freiwillig true false true = some true ∧ verdienstentgangAnspruch .freiwillig true false false = some false ∧
+    verdienstentgangAnspruch .betrieb true false true = some false ∧ verdienstentgangAnspruch .betrieb true true true = some true ∧
+    verdienstentgangAnspruch .beruf true true true = none ∧ verdienstentgangAnspruch .freiwillig false false true = none := by
   decide
 
 /-! ## § 43: Strafrahmen -/
@@ -143,7 +146,7 @@ theorem verdienstentgang_beispiele :
 /-- § 43 Abs 1: Höchststrafe in Cent: 3 700 Euro. -/
 def hoechststrafeCent : Nat := 370000
 
-/-- Beispiel: Der Rahmen ist 3 700 Euro; 3 700 Euro sind noch im Rahmen, 3 700,01 Euro nicht. -/
+/-- Ausgewiesen (nur die Konstante): Der Rahmen ist 3 700 Euro; 3 700 Euro sind noch im Rahmen, 3 700,01 Euro nicht. -/
 theorem strafrahmen_grenze : (3700 * 100 ≤ hoechststrafeCent) = True ∧ (3700 * 100 + 1 ≤ hoechststrafeCent) = False := by
   simp [hoechststrafeCent]
 
