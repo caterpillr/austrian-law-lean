@@ -108,7 +108,7 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 43 (34 Tr
   Voraussetzung, dass der bisherige Zins unter dem Betrag liegt. Gegenlesart: „nur“ begrenzt nur das Ziel der Anhebung, die Voraussetzung des Abs 1 bleibt. Die Lesarten gehen auseinander, wenn der bisherige Zins unter zwei
   Dritteln des zulässigen Betrags, aber nicht unter dem Betrag der Kategorie A liegt; dort gibt `anhebung45Geschaeft` `.offenAbs1Voraussetzung` (`abs2_voraussetzung_abs1_offen` im Modul der Allaussagen). Kein Rechtssatz dazu gelesen.
 * § 46b Satz 3 rundet Beträge, die einen halben Cent nicht übersteigen, ab (`runde_abweichung`). Das gilt nur für die Berechnung nach den §§ 46 und 46a. Die Abrundung in `Mietzins.monatsbetrag` ist dagegen eine Modellkonvention ohne eigene Rechtsgrundlage im Text und betrifft Beträge nach § 16; beide Rechnungen werden hier nicht zusammengeführt (`runde` und `angehobenerMonatszins` sind mit keinem Anhebungsergebnis verbunden).
-* § 45 Abs 3 Satz 2 spricht von »diesem Zeitpunkt«; das Modell liest den Zinstermin, zu dem die Anhebung begehrt wird (`hauptstueck_ab_begehren_grenzen`). Die Fristen nach § 45 Abs 1 Satz 4, § 46 Abs 2 Satz 6 und § 46a Abs 6 Satz 2 rechnet das Modell in vollen Monaten ab dem Begehren (`ueberpruefung_nach_anhebung_grenzen`); wie die Monate zu zählen sind, sagt der Text nicht.
+* § 45 Abs 3 Satz 2 spricht von »diesem Zeitpunkt«; das Modell liest den Zinstermin, zu dem die Anhebung begehrt wird (`hauptstueck_ab_begehren_grenzen`). Die Fristen nach § 45 Abs 1 Satz 4, § 46 Abs 2 Satz 6 und § 46a Abs 6 Satz 2 rechnet das Modell in Kalendertagen ab dem Begehren, mit derselben Funktion wie § 16 Abs 8 (`Mietzins.geltendmachungRechtzeitig`, `ueberpruefung_nach_anhebung_grenzen`); dort stehen auch die Annahmen zu freien Endtagen, Befristung und Hemmung.
 * § 46b Satz 1 spricht vom Anhebungsbegehren; ein nicht schriftliches Begehren ist kein Begehren im Sinn des Satzes, das Modell gibt dann `.ungeregelt`. Die schrittweise Anhebung nach § 46a Abs 5 ist von der Ausnahme »Abs 2 bis 4« nicht erfasst.
 
 ## Verhältnis zu den Übergangsbestimmungen von 1993
@@ -142,7 +142,8 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.ABGB.UebergangAnknuepfung (Anwendung vor nach)
 open AustrianLawLean.MRG.Ausserkrafttreten (inkraft auchVorherBegruendet neuWennNach)
-open AustrianLawLean.MRG.Mietzins (Kategorie ueberpruefungRechtzeitig)
+open AustrianLawLean.MRG.Mietzins (Kategorie Mietende geltendmachungRechtzeitig)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
 
 /-- Der 1. März 1994: Stichtag des 3. Wohnrechtsänderungsgesetzes in den §§ 45 bis 46c (»vor dem 1. März 1994« heißt streng davor). -/
 def maerz1994 : Datum := ⟨1994, 3, 1⟩
@@ -277,10 +278,6 @@ def anhebung45Geschaeft (s : Satz45) (abschluss : Datum) (zulaessig bisher : Nat
 def begehrenRechtzeitig (schriftlich : Bool) (zugang zinstermin : Datum) : Bool :=
   schriftlich && Datum.le (Datum.plusMonate zugang 1) zinstermin
 
-/-- Ganze Monate von `von` bis `bis` (0, wenn `bis` vor `von` liegt, wegen der abgeschnittenen Nat-Subtraktion; ist der Tag im Monat von `bis` kleiner als der von `von`, fehlt der letzte Monat noch). -/
-def monateZwischen (von bis : Datum) : Nat :=
-  (bis.jahr * 12 + bis.monat - (von.jahr * 12 + von.monat)) - (if bis.tag < von.tag then 1 else 0)
-
 /-- Der Beginn der Fristen nach § 45 Abs 1 Satz 4, § 46 Abs 2 Satz 6 und § 46a Abs 6 Satz 2: Die Fristen laufen »ab dem Anhebungsbegehren« (bei § 46a Abs 6 ab dem jeweiligen Begehren). Auch § 49e Abs 5 baut darauf auf. -/
 def fristbeginnAnhebung (begehren : Datum) : Datum := begehren
 
@@ -288,9 +285,10 @@ def fristbeginnAnhebung (begehren : Datum) : Datum := begehren
     @key p45/abs1/satz4
     @key p46/abs2/satz6
     @key p46a/abs6/satz2
-    Eine sich aus der Anhebung ergebende Unwirksamkeit des Hauptmietzinses ist innerhalb der in § 16 Abs 8 genannten Fristen ab dem Anhebungsbegehren (bei § 46a Abs 6: dem jeweiligen Begehren) gerichtlich geltend zu machen. Das Modell wendet `Mietzins.ueberpruefungRechtzeitig` an, mit den Monaten seit dem Begehren (`monateZwischen`) als Fristlauf; `monateSeitEnde` ist wie dort die Zeit seit Auflösung oder Umwandlung bei Befristung. -/
-def ueberpruefungNachAnhebung (befristet : Bool) (begehren heute : Datum) (monateSeitEnde : Option Nat) : Bool :=
-  ueberpruefungRechtzeitig befristet (monateZwischen (fristbeginnAnhebung begehren) heute) monateSeitEnde
+    Eine sich aus der Anhebung ergebende Unwirksamkeit des Hauptmietzinses ist innerhalb der in § 16 Abs 8 genannten Fristen ab dem Anhebungsbegehren (bei § 46a Abs 6: dem jeweiligen Begehren) gerichtlich geltend zu machen. Das Modell wendet `Mietzins.geltendmachungRechtzeitig` mit dem Begehren als Fristbeginn an; `befristet`, `ende` und `hemmungBehauptet` wie dort. -/
+def ueberpruefungNachAnhebung (k : Fristkalender) (befristet : Option Bool) (begehren : Datum) (ende : Mietende) (antrag : Datum)
+    (hemmungBehauptet : Bool) : Wertung :=
+  geltendmachungRechtzeitig k befristet (fristbeginnAnhebung begehren) ende antrag hemmungBehauptet
 
 /-- Die Bereiche des Mietgegenstands für § 45 Abs 3 Satz 2. -/
 inductive Bereich where
@@ -308,13 +306,17 @@ def hauptstueckIAbBegehren (imBereichP1Abs4Z1 : Bool) (zinstermin tag : Datum) (
     (match b with | .uebrigesHauptstueckI => ja | .mietzinsbildungUndRichtwerte => nein)
   else offen
 
-/-- **Befund (§ 45 Abs 1 Satz 4 und Parallelstellen):** 36 volle Monate nach dem Begehren sind noch rechtzeitig, 37 nicht (unbefristet); bei Befristung gilt die längere Frist. Das Vollmonatsende: Begehren am 15. Jänner 2020, 15. Jänner 2023 ist 36 Monate, 14. Jänner 2023 erst 35. -/
+/-- **Befund (§ 45 Abs 1 Satz 4 und Parallelstellen):** Begehren am 15. Jänner 2020, die drei Jahre enden am Sonntag, 15. Jänner 2023: Der Antrag am Montag, 16. Jänner, ist rechtzeitig, am 17. nicht (unbefristet), mit behaupteter Hemmung `offen`. Bei laufendem befristetem Mietverhältnis ist er weiter rechtzeitig, nach dessen Ende am 30. Juni 2022 nur bis zum Ablauf der drei Jahre. Begehren am 10. Juni 2024: am 10. Juni 2027 rechtzeitig, am 11. nicht. -/
 theorem ueberpruefung_nach_anhebung_grenzen :
-    monateZwischen ⟨2020, 1, 15⟩ ⟨2023, 1, 15⟩ = 36 ∧ monateZwischen ⟨2020, 1, 15⟩ ⟨2023, 1, 14⟩ = 35 ∧ monateZwischen ⟨2020, 1, 15⟩ ⟨2019, 1, 1⟩ = 0 ∧
-    ueberpruefungNachAnhebung false ⟨2020, 1, 15⟩ ⟨2023, 1, 15⟩ none = true ∧ ueberpruefungNachAnhebung false ⟨2020, 1, 15⟩ ⟨2023, 2, 15⟩ none = false ∧
-    ueberpruefungNachAnhebung true ⟨2020, 1, 15⟩ ⟨2023, 2, 15⟩ none = true ∧ ueberpruefungNachAnhebung true ⟨2020, 1, 15⟩ ⟨2023, 2, 15⟩ (some 7) = false ∧
+    ueberpruefungNachAnhebung (argKalender .offen) (some false) ⟨2020, 1, 15⟩ .laeuft ⟨2023, 1, 16⟩ false = ja ∧
+    ueberpruefungNachAnhebung (argKalender .offen) (some false) ⟨2020, 1, 15⟩ .laeuft ⟨2023, 1, 17⟩ false = nein ∧
+    ueberpruefungNachAnhebung (argKalender .offen) (some false) ⟨2020, 1, 15⟩ .laeuft ⟨2023, 1, 17⟩ true = offen ∧
+    ueberpruefungNachAnhebung (argKalender .offen) (some true) ⟨2020, 1, 15⟩ .laeuft ⟨2023, 1, 17⟩ false = ja ∧
+    ueberpruefungNachAnhebung (argKalender .offen) (some true) ⟨2020, 1, 15⟩ (.am ⟨2022, 6, 30⟩) ⟨2023, 1, 17⟩ false = nein ∧
+    ueberpruefungNachAnhebung (argKalender .offen) (some false) ⟨2024, 6, 10⟩ .laeuft ⟨2027, 6, 10⟩ false = ja ∧
+    ueberpruefungNachAnhebung (argKalender .offen) (some false) ⟨2024, 6, 10⟩ .laeuft ⟨2027, 6, 11⟩ false = nein ∧
     fristbeginnAnhebung ⟨2020, 1, 15⟩ = ⟨2020, 1, 15⟩ := by
-  decide
+  decide +kernel
 
 /-- **Befund (§ 45 Abs 3 Satz 2):** Ab dem Zinstermin gilt für die übrigen Bestimmungen des I. Hauptstücks `ja`, für Mietzinsbildung und Richtwerte `nein`; vorher oder ohne Begehren für einen Gegenstand nach § 1 Abs 4 Z 1 `offen`. -/
 theorem hauptstueck_ab_begehren_grenzen :

@@ -44,10 +44,12 @@ theorem frage_haftungsausschluss_in_agb :
   decide
 
 open PHG.Haftung in
-/-- **Frage:** Ein Gerät wurde im Monat 0 in den Verkehr gebracht und verursacht erst nach gut elf Jahren (Monat 135) einen Schaden. Kann ich noch nach dem Produkthaftungsgesetz klagen? **Antwort:** Nein, der Anspruch erlischt zehn Jahre nach dem Inverkehrbringen (§ 13 PHG), obwohl die dreijährige Verjährung des § 1489 ABGB noch nicht abgelaufen wäre. -/
+/-- **Frage:** Ein Gerät wurde am 3. März 2015 in den Verkehr gebracht und verursacht erst am 20. Juni 2026 einen Schaden. Kann ich am 1. September 2026 noch nach dem Produkthaftungsgesetz klagen? **Antwort:** Nein, der Anspruch erlischt zehn Jahre nach dem Inverkehrbringen (§ 13 PHG), hier am 3. März 2025, weil bis dahin nicht geklagt wurde. Die dreijährige Verjährung des § 1489 ABGB wäre noch nicht abgelaufen; ein Anspruch wegen Verschuldens nach dem ABGB kann daneben noch bestehen (§ 15 Abs 1 PHG). -/
 theorem frage_zehn_jahre :
-    klagbar 0 ⟨135, some 135, false⟩ 138 = false ∧ erloschen 0 138 = true ∧
-    ABGB.Schadenersatz.verjaehrt ⟨135, some 135, false⟩ 138 = false := by
-  decide
+    let k := Grundlagen.Fristende.argKalender .offen
+    let f := schadenAm ⟨2015, 3, 3⟩ ⟨2026, 6, 20⟩
+    klagbar k ⟨2015, 3, 3⟩ f ⟨2026, 9, 1⟩ false = .nein ∧ erloschen k ⟨2015, 3, 3⟩ ⟨2026, 9, 1⟩ = .ja ∧
+    ABGB.VerjaehrungSchadenersatz.klageRechtzeitig k f ⟨2026, 9, 1⟩ false = .ja := by
+  decide +kernel
 
 end AustrianLawLean.Fragen.Produkthaftung

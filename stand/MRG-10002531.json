@@ -174,7 +174,12 @@
         "AustrianLawLean/Pruefungen/Mietvertragscheck.lean",
         "AustrianLawLean/Pruefungen/Mietzins.lean"
       ],
-      "notiz": "geltend seit 1.1.2026 (5. MILG)"
+      "notiz": "geltend seit 1.1.2026 (5. MILG). Altfassungen NOR12037213 (ab 1. 3. 1994), NOR12039909 (ab 1. 3. 1997) und NOR40008316 (ab 1. 7. 2000) für das Übergangsrecht zu Abs 8 in MRG/Mietzins.lean zitiert.",
+      "historisch": [
+        "NOR12037213",
+        "NOR12039909",
+        "NOR40008316"
+      ]
     },
     {
       "kurz": "MRG",
@@ -1056,7 +1061,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/MRG/BetriebskostenUmstellungVerteilungsschluessel.lean"
+        "AustrianLawLean/MRG/BetriebskostenUmstellungVerteilungsschluessel.lean",
+        "AustrianLawLean/MRG/Mietzins.lean"
       ]
     },
     {
@@ -1069,7 +1075,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/MRG/BetriebskostenUmstellungVerteilungsschluessel.lean"
+        "AustrianLawLean/MRG/BetriebskostenUmstellungVerteilungsschluessel.lean",
+        "AustrianLawLean/MRG/Mietzins.lean"
       ]
     },
     {

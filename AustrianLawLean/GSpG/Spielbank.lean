@@ -1,3 +1,5 @@
+import AustrianLawLean.Grundlagen.MaterielleFrist
+
 /-!
 # Spielerschutz in der Spielbank (§ 25 GSpG)
 
@@ -68,11 +70,24 @@ Auslassungen zitiert. Das Modell setzt nur den verbliebenen Text um.
   Ohne Staatsbürgerschaft eines EU- oder EWR-Staates gilt Abs 3 nicht (`drittstaat_keine_haftung`):
   nach dem Wortlaut trifft die Pflicht nur die genannten Staatsbürger. Ob das mit dem Unionsrecht
   vereinbar ist, ist nicht untersucht.
-* **Klagefrist (`klagefrist_36_monate`):** Die Haftung ist innerhalb von drei Jahren nach dem
-  jeweiligen Verlust geltend zu machen; im Modell ganze Monate (36).
+* **Klagefrist (`klagefrist_drei_jahre`):** Die Haftung ist innerhalb von drei Jahren nach dem jeweiligen Verlust gerichtlich
+  geltend zu machen, gerechnet in Kalendertagen; jeder Verlust hat seine eigene Frist. Nach einer behaupteten Hemmung oder
+  Unterbrechung ist sie nicht abgelaufen, sondern `offen`.
+* **Verluste vor dem 20. Juli 2010 (`klagefrist_uebergang_2010`):** Die drei Jahre brachte erst BGBl. I Nr. 54/2010 (`NOR40119838`, in
+  Kraft am Tag nach der Kundmachung, § 60 Abs 22 GSpG, `NOR40279918`; so auch VfGH G 113/2023 vom 27. 2. 2023). Vom 1. Jänner 2009 bis zum
+  19. Juli 2010 stand dort: „Die Haftung ist innerhalb von sechs Monaten nach dem jeweiligen Verlust gerichtlich geltend zu machen.“
+  (BGBl. I Nr. 126/2008, § 60 Abs 20; `NOR40101228`, `NOR40118587`). Eine Übergangsregel zur Frist enthält § 60 nicht. **Folgerung:**
+  Waren die sechs Monate vor dem 20. Juli 2010 abgelaufen, bleibt es dabei: `nein`. Liefen sie noch, ist nach den sechs Monaten und vor
+  dem Ende der drei Jahre `offen`, ob die längere Frist gilt.
+* **Verluste vor dem 1. Jänner 2009:** immer `offen`. Der VfGH hat die Frist von sechs Monaten in der Fassung BGBl. I Nr. 105/2005
+  (`NOR40068713`) aufgehoben und ausgesprochen, dass sie auf die am 25. September 2008 anhängigen Verfahren nicht mehr anzuwenden ist
+  (G 162/07 vom 25. 9. 2008, `JFT_09919075_07G00162_00`; BGBl. I Nr. 141/2008). Ohne den Satz gilt nach diesem Erkenntnis § 1489 ABGB.
+  In der Fassung 2009 kam die Frist von sechs Monaten wieder ins Gesetz; eine Aufhebung dieser Fassung vermerkt das RIS nicht.
 
 **Annahmen:** Die Wertungen (begründete Annahme der Gefährdung, offensichtlich unrichtige Angaben,
-begründete Anhaltspunkte) sind Parameter. Die Frist ist auf ganze Monate vereinfacht.
+begründete Anhaltspunkte) sind Parameter. Fällt das Ende der Klagefrist auf einen Samstag, Sonntag oder Feiertag, genügt der nächste
+Werktag, am Karfreitag ist das `offen`: Folgerung aus der Regel für materielle Fristen (`Grundlagen.MaterielleFrist`; § 903 Satz 3 ABGB, Art 5
+EuFrÜb), eine Entscheidung zu dieser Frist fand sich nicht. Nicht modelliert ist, ob die Klage gehörig fortgesetzt wurde (§ 1497 ABGB).
 Lesart zum letzten Satz des Abs 3 („Die Spielbankleitung haftet nicht, sofern der Spielteilnehmer bei seiner
 Befragung nicht offensichtlich unrichtige oder unvollständige Angaben macht“): Das Modell liest ihn so, dass
 offensichtlich unrichtige oder unvollständige Angaben die Haftung ausschließen (`haftet … true = false`).
@@ -115,9 +130,14 @@ Eine Entscheidung, die den heutigen Satz auslegt, wurde nicht gefunden.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 25 GSpG (Abs 1 bis 5) | `unter18_nie_zutritt`, `falsche_angaben_keine_haftung`, `drittstaat_keine_haftung`
+-- Modultabelle: § 25 GSpG (Abs 1 bis 5) | `unter18_nie_zutritt`, `falsche_angaben_keine_haftung`, `drittstaat_keine_haftung`, `klagefrist_drei_jahre`
 
 namespace AustrianLawLean.GSpG.Spielbank
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
+open AustrianLawLean.Grundlagen.MaterielleFrist (inFrist inFristMitHemmung)
 
 /-- Der Besucher einer Spielbank. -/
 structure Besucher where
@@ -178,9 +198,25 @@ def haftet (g : Gefaehrdung) (pflichtVerletzt beeintraechtigt offensichtlichUnri
   g.euEwrStaatsbuerger && g.begruendeteAnnahme && pflichtVerletzt && beeintraechtigt
     && !offensichtlichUnrichtig
 
+/-- War die frühere Frist von sechs Monaten (Verluste vom 1. Jänner 2009 bis zum 19. Juli 2010) schon abgelaufen, als am 20. Juli 2010 die
+    drei Jahre in Kraft traten? Das ist so, wenn eine Klage an diesem Tag verspätet gewesen wäre. -/
+def sechsMonateFeststehendAbgelaufen (k : Fristkalender) (verlust : Datum) : Bool :=
+  inFrist k (Datum.plusMonate verlust 6) ⟨2010, 7, 20⟩ = .nein
+
 /-- § 25 Abs 3: Die Haftung ist innerhalb von drei Jahren nach dem jeweiligen Verlust gerichtlich
-    geltend zu machen (ganze Monate). -/
-def klagefristGewahrt (monateSeitVerlust : Nat) : Bool := monateSeitVerlust ≤ 36
+    geltend zu machen. Ist die Klage am Tag `klage` für den Verlust vom Tag `verlust` rechtzeitig? Die drei Jahre gelten für Verluste ab dem
+    20. Juli 2010. Für Verluste vom 1. Jänner 2009 an galten sechs Monate: Waren sie am 20. Juli 2010 abgelaufen, bleibt es dabei
+    (Folgerung), sonst ist das Ergebnis `offen`, wo die beiden Fristen verschieden ausgehen. Für Verluste davor ist es `offen` (siehe Kopf).
+    `hemmungBehauptet`: Eine Hemmung oder Unterbrechung ist behauptet; dann ist eine abgelaufene Frist `offen`. -/
+def klagefristGewahrt (k : Fristkalender) (verlust klage : Datum) (hemmungBehauptet : Bool) : Wertung :=
+  let sechsMonate := inFristMitHemmung k (Datum.plusMonate verlust 6) klage hemmungBehauptet
+  let dreiJahre := inFristMitHemmung k (Datum.plusJahre verlust 3) klage hemmungBehauptet
+  if Datum.lt verlust ⟨2009, 1, 1⟩ then .offen
+  else if Datum.lt verlust ⟨2010, 7, 20⟩ then
+    if sechsMonateFeststehendAbgelaufen k verlust then sechsMonate
+    else if sechsMonate = dreiJahre then dreiJahre
+    else .offen
+  else dreiJahre
 
 /-- Beispiele für jeden Ausgang von `zutritt`. -/
 theorem zutritt_beispiele :
@@ -238,9 +274,37 @@ theorem haftung_angaben_grenze :
       true true true = false := by
   decide
 
-/-- Befund: Nach 36 Monaten ist die Klagefrist noch gewahrt, nach 37 Monaten nicht mehr. -/
-theorem klagefrist_36_monate :
-    klagefristGewahrt 36 = true ∧ klagefristGewahrt 37 = false := by
-  decide
+/-- Befund (§ 25 Abs 3): Verlust am 10. Juni 2024: Die Klage am Donnerstag, 10. Juni 2027, wahrt die Frist, am 11. nicht, mit behaupteter
+    Hemmung `offen`. Verlust am 14. Juli 2026, Ende am Samstag, 14. Juli 2029: am Montag, 16. Juli, gewahrt, am 17. nicht. -/
+theorem klagefrist_drei_jahre :
+    klagefristGewahrt (argKalender .offen) ⟨2024, 6, 10⟩ ⟨2027, 6, 10⟩ false = .ja ∧
+    klagefristGewahrt (argKalender .offen) ⟨2024, 6, 10⟩ ⟨2027, 6, 11⟩ false = .nein ∧
+    klagefristGewahrt (argKalender .offen) ⟨2024, 6, 10⟩ ⟨2027, 6, 11⟩ true = .offen ∧
+    klagefristGewahrt (argKalender .offen) ⟨2026, 7, 14⟩ ⟨2029, 7, 16⟩ false = .ja ∧
+    klagefristGewahrt (argKalender .offen) ⟨2026, 7, 14⟩ ⟨2029, 7, 17⟩ false = .nein := by
+  decide +kernel
+
+/-- Befund (Übergang, Folgerung): Verlust am 31. Dezember 2008: `offen`. Verlust am 1. Jänner 2009: Die sechs Monate enden am 1. Juli 2009, die
+    Klage an diesem Tag wahrt die Frist, am 2. nicht mehr, mit behaupteter Hemmung `offen`. Verlust am 19. Jänner 2010, Ende am Montag,
+    19. Juli 2010: Die Klage am 20. Juli ist verspätet. Verlust am 20. Jänner 2010: Am 20. Juli 2010 lief die Frist noch; die Klage am 21. ist
+    `offen`, nach den drei Jahren (Montag, 21. Jänner 2013) verspätet. Verlust am 19. Juli 2010: die Klage am 20. Jänner 2011 ist `offen`,
+    nach einem Verlust am 20. Juli 2010 ist sie auch am 21. Jänner 2011 rechtzeitig; Ende am Samstag, 20. Juli 2013, also am Montag, 22. -/
+theorem klagefrist_uebergang_2010 :
+    klagefristGewahrt (argKalender .offen) ⟨2008, 12, 31⟩ ⟨2009, 2, 2⟩ false = .offen ∧
+    klagefristGewahrt (argKalender .offen) ⟨2009, 1, 1⟩ ⟨2009, 7, 1⟩ false = .ja ∧
+    klagefristGewahrt (argKalender .offen) ⟨2009, 1, 1⟩ ⟨2009, 7, 2⟩ false = .nein ∧
+    klagefristGewahrt (argKalender .offen) ⟨2009, 1, 1⟩ ⟨2009, 7, 2⟩ true = .offen ∧
+    klagefristGewahrt (argKalender .offen) ⟨2009, 1, 1⟩ ⟨2012, 1, 2⟩ false = .nein ∧
+    klagefristGewahrt (argKalender .offen) ⟨2010, 1, 19⟩ ⟨2010, 7, 19⟩ false = .ja ∧
+    klagefristGewahrt (argKalender .offen) ⟨2010, 1, 19⟩ ⟨2010, 7, 20⟩ false = .nein ∧
+    klagefristGewahrt (argKalender .offen) ⟨2010, 1, 20⟩ ⟨2010, 7, 20⟩ false = .ja ∧
+    klagefristGewahrt (argKalender .offen) ⟨2010, 1, 20⟩ ⟨2010, 7, 21⟩ false = .offen ∧
+    klagefristGewahrt (argKalender .offen) ⟨2010, 1, 20⟩ ⟨2013, 1, 21⟩ false = .offen ∧
+    klagefristGewahrt (argKalender .offen) ⟨2010, 1, 20⟩ ⟨2013, 1, 22⟩ false = .nein ∧
+    klagefristGewahrt (argKalender .offen) ⟨2010, 7, 19⟩ ⟨2011, 1, 20⟩ false = .offen ∧
+    klagefristGewahrt (argKalender .offen) ⟨2010, 7, 20⟩ ⟨2011, 1, 21⟩ false = .ja ∧
+    klagefristGewahrt (argKalender .offen) ⟨2010, 7, 20⟩ ⟨2013, 7, 22⟩ false = .ja ∧
+    klagefristGewahrt (argKalender .offen) ⟨2010, 7, 20⟩ ⟨2013, 7, 23⟩ false = .nein := by
+  decide +kernel
 
 end AustrianLawLean.GSpG.Spielbank

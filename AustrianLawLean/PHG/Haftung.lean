@@ -1,4 +1,5 @@
 import AustrianLawLean.ABGB.Schadenersatz
+import AustrianLawLean.ABGB.VerjaehrungSchadenersatz
 import AustrianLawLean.FAGG.Verbraucherkauf
 
 /-!
@@ -62,6 +63,13 @@ Zitate:
   erlöschen sie zehn Jahre nach dem Zeitpunkt, zu dem der Ersatzpflichtige das Produkt in den Verkehr
   gebracht hat, es sei denn, der Geschädigte hat seinen Anspruch inzwischen gerichtlich geltend
   gemacht.“
+* **§ 13 PHG in der Fassung vor BGBl. Nr. 95/1993 (`NOR12034530`):** „Sofern nach diesem Bundesgesetz bestehende Ersatzansprüche nicht früher
+  verjähren, verjähren sie 10 Jahre nach dem Zeitpunkt, zu dem der Ersatzpflichtige das Produkt in den Verkehr gebracht hat.“
+* **§ 18 PHG (`NOR12034535`):** „Dieses Bundesgesetz tritt mit 1. Juli 1988 in Kraft.“
+* **§ 19 PHG (`NOR12034536`):** „Dieses Bundesgesetz ist auf Schäden durch Produkte, die vor seinem Inkrafttreten in den Verkehr gebracht worden
+  sind, nicht anzuwenden.“
+* **§ 19a Abs 2 PHG (`NOR40022052`):** „Die Neufassung dieser Bestimmungen ist auf Schäden durch Produkte, die vor dem im Abs. 1 genannten
+  Zeitpunkt in Verkehr gebracht worden sind, nicht anzuwenden.“
 * **§ 14 PHG:** „Soweit in diesem Bundesgesetz nicht anderes bestimmt ist, ist auf die darin
   vorgesehenen Ersatzansprüche das Allgemeine bürgerliche Gesetzbuch anzuwenden.“
 * **§ 15 Abs 1 PHG:** „Bestimmungen des Allgemeinen bürgerlichen Gesetzesbuchs und anderer
@@ -75,8 +83,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt mit `ris.py` und `--datum 2027-01-01` und `--datum 2030-01-01`: Das RIS liefert für § 1 und
 alle anderen Paragraphen dieselben Dokumentnummern wie am 5. Dezember 2026, das Gesetz hat 23
 Bestimmungen, die letzte Änderung ist BGBl. Nr. 95/1993. Eine Umsetzung der neuen Produkthaftungs-
-richtlinie (Software als Produkt) ist im RIS **nicht kundgemacht**; das Modell bildet daher nur die
-bestehende Fassung ab.
+richtlinie (Software als Produkt) ist im RIS **nicht kundgemacht** (Stand 22. 12. 2026), obwohl die Umsetzungsfrist am 9. Dezember 2026
+abgelaufen ist (Art 22 Abs 1). Das Modell bildet nur die bestehende Fassung ab. Die neue Richtlinie gilt für Produkte, die ‚nach dem 9.
+Dezember 2026 in Verkehr gebracht oder in Betrieb genommen werden‘ (Art 2 Abs 1). Ihre Ausschlussfrist beträgt zehn Jahre, aber 25 Jahre,
+wenn die geschädigte Person ‚aufgrund der Latenzzeit einer Körperverletzung‘ nicht innerhalb von zehn Jahren ein Verfahren einleiten konnte
+(Art 17). Welche Regel das österreichische Recht für solche Produkte treffen wird, steht nicht fest: Nach den zehn Jahren sagt `erloschen`
+für sie `offen` (`richtlinie_2024_offen`).
 
 ## Rechtsprechung
 
@@ -107,8 +119,12 @@ Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu PHG § 1, § 2, § 5 und § 8
   ursächlich sind, das Produkt also „so und nicht anders“ hergestellt werden musste.«
 * **OGH RS0126150** (PHG § 8 Z 2): »[…] ist auf den höchsten Stand der Wissenschaft und Technik
   abzustellen, wie er im Zeitpunkt des Inverkehrbringens des betreffenden Produkts existierte.«
-* **Anwendung (keine Rechtsprechung):** Die Reihenfolge der Prüfung, die Verrechnung des Selbstbehalts
-  vor dem Mitverschulden und die Zeiteinheit „Monat“ sind Modellannahmen.
+* **OGH 4 Ob 199/22a** (31. 1. 2023, `JJT_20230131_OGH0002_0040OB00199_22A0000_000`): **Entschieden** ist, dass die Hemmung nach § 2 des
+  1. COVID-19-JuBG auf die zehn Jahre des § 13 nicht anzuwenden ist (Randzahlen 22 bis 24). Zur Begründung sagt der OGH allgemein, die Frist sei
+  absolut, »eine Hemmung oder Unterbrechung kommt mit Ausnahme der gerichtlichen Geltendmachung nicht in Betracht« (Randzahl 21). Darum fragt
+  `erloschen` nicht nach einer Hemmung. Zu einem Ende an einem Samstag, Sonntag oder Feiertag sagt die Entscheidung nichts.
+* **Anwendung (keine Rechtsprechung):** Die Reihenfolge der Prüfung und die Verrechnung des Selbstbehalts
+  vor dem Mitverschulden sind Modellannahmen.
 
 ## Befunde
 
@@ -126,23 +142,34 @@ Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu PHG § 1, § 2, § 5 und § 8
   Selbstbehalt zu ersetzen.
 * **Schaden am Produkt selbst und reiner Vermögensschaden: nicht vom PHG erfasst
   (`abgb_fuellt_luecke`):** Dafür bleiben ABGB und Gewährleistung, § 15 Abs 1 PHG.
-* **Zehn Jahre sind eine Höchstfrist (`klagbar_hoechstens_zehn_jahre`):** Auch wenn die dreijährige
+* **Zehn Jahre sind eine Höchstfrist (`klagbar_hoechstens_zehn_jahre`):** Für Produkte, die seit 1. Jänner 1994 in Verkehr gebracht wurden: Auch wenn die dreijährige
   Frist des § 1489 ABGB (über § 14 PHG) noch nicht abgelaufen wäre, erlischt der Anspruch zehn Jahre
   nach dem Inverkehrbringen, außer er wurde bis dahin gerichtlich geltend gemacht
   (`erloeschen_trotz_laufender_verjaehrung`). Die Verschuldenshaftung nach ABGB kann dann noch
-  bestehen (`phg_erloschen_abgb_nicht_verjaehrt`).
+  bestehen (`phg_erloschen_abgb_nicht_verjaehrt`). Eine behauptete Hemmung hilft nur gegen die Verjährung, nicht gegen das
+  Erlöschen (`erloschen_auch_bei_hemmung`).
+* **Ältere Produkte (`fruehere_fassung_beispiele`, `vor_1988_nie_klagbar`):** Bei Inverkehrbringen vom 1. Juli 1988 bis zum 31. Dezember 1993
+  *verjährt* der Anspruch nach zehn Jahren (§ 13 in der früheren Fassung, § 19a Abs 2), er erlischt nicht: Ein freier Endtag rückt
+  (RS0017550), und nach einer behaupteten Hemmung ist die Klage `offen`. Auf Produkte, die vor dem 1. Juli 1988 in Verkehr gebracht wurden, ist
+  das PHG nicht anzuwenden (§§ 18, 19): kein Anspruch nach dem PHG; die Haftung nach dem ABGB bleibt.
 * **Keine Vorabklausel (`klausel_aendert_nichts`):** Ein im Voraus vereinbarter Ausschluss oder
   Höchstbetrag ändert am Ersatz nichts (§ 9).
 * **Äußerste Grenzen im Vergleich (`phg_laenger_als_gewaehrleistung`):** Im Verbraucherkauf beweglicher
   Neuware dauert die Gewährleistungsfrist 24 Monate (ab Übergabe), die äußerste Grenze des PHG liegt bei
-  120 Monaten (Erlöschen zehn Jahre nach dem Inverkehrbringen durch den Ersatzpflichtigen). Das sind
-  verschiedene Dinge: Die 120 Monate sind keine Frist, in der man sicher klagen kann, denn die Verjährung
+  zehn Jahren (Erlöschen zehn Jahre nach dem Inverkehrbringen durch den Ersatzpflichtigen). Das sind
+  verschiedene Dinge: Die zehn Jahre sind keine Frist, in der man sicher klagen kann, denn die Verjährung
   nach § 1489 ABGB (über § 14 PHG) beträgt nur drei Jahre ab Kenntnis (`klagbar`); und das PHG deckt nur
   Folgeschäden an anderen Sachen und Personen, nicht den Mangel am Produkt selbst.
 
-**Annahmen:** (1) Beträge in ganzen Cent. (2) Zeitpunkte sind ganze Monate; „zehn Jahre“ sind 120
-Monate, die Klage ist rechtzeitig, wenn sie spätestens im letzten Monat der Frist erhoben wird (wie in
-`ABGB.Schadenersatz.verjaehrt`). (3) Fehler, Kausalität, Inverkehrbringen und die Tatsachen des § 8
+**Annahmen:** (1) Beträge in ganzen Cent. (2) Die zehn Jahre des § 13 werden in Kalendertagen gerechnet
+(§ 902 Abs 2 ABGB). Ob ein Ende an einem Samstag, Sonntag oder Feiertag auf den nächsten Werktag rückt, ist nicht entschieden: bis dahin
+`offen`. **Dafür** spricht § 14 PHG, der das ABGB und damit § 903 Satz 3 anwendbar macht, und Art 5 EuFrÜb; auch das Unionsrecht
+lässt Fristen seiner Rechtsakte am folgenden Arbeitstag enden (Art 3 Abs 4 der Verordnung (EWG, Euratom) Nr. 1182/71). **Dagegen** spricht, dass Art 11
+der Richtlinie 85/374/EWG keine Verlängerung nennt, die Richtlinie den Bereich vollständig vereinheitlicht und der OGH die Frist als absolut
+bezeichnet (4 Ob 199/22a). Darin liegt der Unterschied zu § 16 Abs 8 MRG und § 25 Abs 3 GSpG, bei denen das Modell den freien Endtag
+als Folgerung rücken lässt: Dort geht es nur um österreichisches Recht, hier um die Auslegung einer Richtlinie; nach
+einer Entscheidung des EuGH dazu ist nicht gesucht. Für die Verjährung nach § 1489 ABGB gilt die Verschiebung (`ABGB.VerjaehrungSchadenersatz.klageRechtzeitig`), ebenso
+für die Verjährung nach § 13 in der früheren Fassung. (3) Fehler, Kausalität, Inverkehrbringen und die Tatsachen des § 8
 sind Parameter des Aufrufers; die Parameter `rechtsvorschrift`, `standDerWissenschaft` und
 `teilprodukt` gelten nur, wenn der in Anspruch Genommene den Nachweis erbracht hat (§ 8). (4) Der
 Selbstbehalt (500 Euro) wird vor dem Mitverschulden (§ 11 mit § 1304 ABGB) abgezogen; die Reihenfolge
@@ -151,20 +178,25 @@ ist im Gesetz nicht geregelt.
 ## Nicht modelliert
 
 * Die Solidarhaftung (§ 10), der Rückgriff im Einzelnen (§ 12 Abs 2 und 3; modelliert ist nur Abs 1
-  Satz 1), die Deckungsvorsorge (§ 16), das Übergangsrecht (§ 19), der Importeur nach § 17 und der
+  Satz 1), die Deckungsvorsorge (§ 16), das Übergangsrecht im Übrigen (§ 19a Abs 3), der Importeur nach § 17 und der
   Ausschluss für nukleare Ereignisse (§ 15 Abs 2).
 * Was ein Fehler ist: die Wertung der Sicherheitserwartung (§ 5 Abs 1 Z 1 bis 3) ist ein Parameter;
   die Rechtsprechung dazu ist umfangreich (etwa RS0107610, RS0071549), hier nicht ausgewertet.
 * Die Höhe des Schadens (Schmerzengeld, Heilungskosten, `ABGB/Schadenersatz`), Unterbrechung und
-  Hemmung der Verjährung, Ansprüche aus Gewährleistung im Einzelnen und die Haftung des Verkäufers
+  Hemmung der Verjährung (eine Behauptung macht das Ergebnis nach Ablauf `offen`), ob die Klage gehörig fortgesetzt wurde, Ansprüche aus Gewährleistung im Einzelnen und die Haftung des Verkäufers
   aus Vertrag (§ 1298 ABGB, nur im Fall 4.12 angesprochen).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1 bis 9, 11 bis 15 PHG, OGH RS0111170, RS0114120, RS0107605, RS0126150, RS0135248 | `phg_ohne_verschulden`, `haendler_haftet_gdw`, `abgb_fuellt_luecke`, `klagbar_hoechstens_zehn_jahre`
+-- Modultabelle: §§ 1 bis 9, 11 bis 15 PHG, OGH 4 Ob 199/22a, RS0111170, RS0114120, RS0107605, RS0126150, RS0135248 | `phg_ohne_verschulden`, `haendler_haftet_gdw`, `abgb_fuellt_luecke`, `klagbar_hoechstens_zehn_jahre`
 
 namespace AustrianLawLean.PHG.Haftung
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
+open AustrianLawLean.Grundlagen.MaterielleFrist (inFristMitHemmung inFristVerschiebungOffen neinWirdOffen)
 
 /-! ## Haftende (§§ 1, 3, 6, 7 Abs 1) -/
 
@@ -361,7 +393,7 @@ structure Sachverhalt where
   nachweisTeilprodukt : Bool := false
   deriving DecidableEq, Repr
 
-/-- Ergebnis der Prüfung. „Keine Haftung nach dem PHG“ heißt nicht „kein Ersatz“: andere
+/-- Ergebnis der Prüfung. ‚Keine Haftung nach dem PHG‘ heißt nicht ‚kein Ersatz‘: andere
     Anspruchsgrundlagen bleiben nach § 15 Abs 1 unberührt. -/
 inductive Ergebnis where
   /-- Keine bewegliche körperliche Sache (§ 4). -/
@@ -548,60 +580,150 @@ example :
 
 /-! ## Erlöschen und Verjährung (§ 13, § 14 mit § 1489 ABGB) -/
 
-/-- Zehn Jahre in Monaten (§ 13). -/
-def erloeschensfristMonate : Nat := 120
+/-- Die Frist des § 13 in Jahren. -/
+def erloeschensfristJahre : Nat := 10
 
-/-- § 13: Der Anspruch erlischt zehn Jahre nach dem Inverkehrbringen, außer der Geschädigte hat ihn
-    inzwischen gerichtlich geltend gemacht. Im Modell: `verkehr` Monat des Inverkehrbringens, `klage`
-    Monat der Klage; erloschen, wenn die Klage nach dem letzten Monat der Frist erhoben wird. -/
-def erloschen (verkehr klage : Nat) : Bool := decide (verkehr + erloeschensfristMonate < klage)
+/-- § 13: Ist der Anspruch erloschen, wenn der Ersatzpflichtige das Produkt am Tag `verkehr` in den Verkehr gebracht hat und am Tag `klage`
+    geklagt wird? Bis zum Ablauf der zehn Jahre `nein`. An den Tagen, bis zu denen ein freier Endtag rücken würde, `offen` (nicht
+    entschieden, siehe Kopf), danach `ja`. Für Produkte, die vor dem 1. Jänner 1994 in Verkehr gebracht wurden, `nein`: Dort verjährt der
+    Anspruch (`zehnJahreVerjaehrungGewahrt`). Für Produkte nach dem 9. Dezember 2026 nach dem Ende `offen` (Richtlinie (EU) 2024/2853, siehe
+    Kopf). -/
+def erloschen (k : Fristkalender) (verkehr klage : Datum) : Wertung :=
+  if Datum.lt verkehr ⟨1994, 1, 1⟩ then .nein
+  else Wertung.nicht (neinWirdOffen
+    (inFristVerschiebungOffen k (Datum.plusJahre verkehr erloeschensfristJahre) klage)
+    (Datum.lt ⟨2026, 12, 9⟩ verkehr))
 
-/-- Der Anspruch ist (auch im Monat `klage`) noch klagbar, wenn er weder erloschen (§ 13) noch nach
-    der Frist des § 1489 ABGB verjährt ist (§ 14: das PHG regelt die Verjährung selbst nicht, daher
-    gilt das ABGB). -/
-def klagbar (verkehr : Nat) (f : ABGB.Schadenersatz.Verjaehrungsfall) (klage : Nat) : Bool :=
-  !erloschen verkehr klage && !ABGB.Schadenersatz.verjaehrt f klage
+/-- § 13 in der früheren Fassung (`NOR12034530`): Ist die Klage vor dem Ende der Verjährungsfrist von zehn Jahren ab dem Inverkehrbringen
+    erhoben? Nur für Produkte, die vor dem 1. Jänner 1994 in Verkehr gebracht wurden (§ 19a Abs 2); für spätere `ja`, weil es diese Verjährung dort
+    nicht gibt. Ein freier Endtag rückt (RS0017550), nach einer behaupteten Hemmung oder Unterbrechung ist das Ergebnis `offen` statt `nein`. -/
+def zehnJahreVerjaehrungGewahrt (k : Fristkalender) (verkehr klage : Datum) (hemmungBehauptet : Bool) : Wertung :=
+  if Datum.lt verkehr ⟨1994, 1, 1⟩ then
+    inFristMitHemmung k (Datum.plusJahre verkehr erloeschensfristJahre) klage hemmungBehauptet
+  else .ja
 
-/-- Befund (§ 13): Zehn Jahre sind eine Höchstfrist: Klagbar ist ein Anspruch nur, wenn die Klage
-    spätestens im Monat `verkehr + 120` erhoben wird, und er ist nicht verjährt. -/
-theorem klagbar_hoechstens_zehn_jahre (verkehr klage : Nat) (f : ABGB.Schadenersatz.Verjaehrungsfall)
-    (h : klagbar verkehr f klage = true) :
-    klage ≤ verkehr + 120 ∧ ABGB.Schadenersatz.verjaehrt f klage = false := by
-  simp only [klagbar, erloschen, erloeschensfristMonate, Bool.and_eq_true, Bool.not_eq_true'] at h
-  have h1 := of_decide_eq_false h.1
-  exact ⟨by omega, h.2⟩
+/-- Der Anspruch ist am Tag `klage` klagbar, wenn er weder erloschen (§ 13) noch verjährt ist (§ 13 in der früheren Fassung; § 14 mit § 1489
+    ABGB: Das PHG regelt die kurze Verjährung nicht, daher gilt das ABGB). Auf Produkte, die vor dem 1. Juli 1988 in Verkehr gebracht wurden, ist
+    das PHG nicht anzuwenden (§ 19): `nein`. `hemmungBehauptet` betrifft nur die Verjährung, nicht das Erlöschen. Kenntnis und Klage liegen
+    ab dem Jahr 2000 (Annahme von `ABGB.VerjaehrungSchadenersatz`). -/
+def klagbar (k : Fristkalender) (verkehr : Datum) (f : ABGB.VerjaehrungSchadenersatz.Fall) (klage : Datum) (hemmungBehauptet : Bool) :
+    Wertung :=
+  if Datum.lt verkehr ⟨1988, 7, 1⟩ then .nein
+  else Wertung.und (Wertung.nicht (erloschen k verkehr klage))
+    (Wertung.und (zehnJahreVerjaehrungGewahrt k verkehr klage hemmungBehauptet)
+      (ABGB.VerjaehrungSchadenersatz.klageRechtzeitig k f klage hemmungBehauptet))
 
-/-- Befund (§ 13, § 1489 ABGB): Auch wenn die dreijährige Verjährung noch läuft (Schaden und Kenntnis
-    im Monat 130, Klage im Monat 135, Inverkehrbringen im Monat 0), ist der Anspruch erloschen. -/
+/-- Befund (§ 13): Zehn Jahre sind eine Höchstfrist: Feststehend klagbar ist ein Anspruch wegen eines Produkts, das seit 1. Jänner 1994 in
+    Verkehr gebracht wurde, nur, wenn die Klage spätestens zehn Jahre nach dem Inverkehrbringen erhoben wird und er nicht verjährt ist, für
+    jeden Kalender. -/
+theorem klagbar_hoechstens_zehn_jahre (k : Fristkalender) (verkehr klage : Datum) (f : ABGB.VerjaehrungSchadenersatz.Fall) (m : Bool)
+    (hv : Datum.lt verkehr ⟨1994, 1, 1⟩ = false) (h : klagbar k verkehr f klage m = .ja) :
+    Datum.le klage (Datum.plusJahre verkehr 10) = true ∧
+    ABGB.VerjaehrungSchadenersatz.klageRechtzeitig k f klage m = .ja := by
+  unfold klagbar erloschen zehnJahreVerjaehrungGewahrt at h
+  rw [hv] at h
+  cases h88 : Datum.lt verkehr ⟨1988, 7, 1⟩ <;>
+    cases hw : ABGB.VerjaehrungSchadenersatz.klageRechtzeitig k f klage m <;>
+    cases hl : Datum.le klage (Datum.plusJahre verkehr 10) <;>
+    cases hi : Grundlagen.MaterielleFrist.inFrist k (Datum.plusJahre verkehr 10) klage <;>
+    cases ha : Datum.lt ⟨2026, 12, 9⟩ verkehr <;>
+    simp [h88, hw, hl, hi, ha, neinWirdOffen, inFristVerschiebungOffen, erloeschensfristJahre, Wertung.und, Wertung.nicht] at h ⊢
+
+/-- Befund (§ 19): Auf ein Produkt, das vor dem 1. Juli 1988 in Verkehr gebracht wurde, ist das PHG nicht anzuwenden: kein klagbarer Anspruch nach dem
+    PHG, auch bei behaupteter Hemmung. Eine Haftung nach dem ABGB schließt das nicht aus. -/
+theorem vor_1988_nie_klagbar (k : Fristkalender) (verkehr klage : Datum) (f : ABGB.VerjaehrungSchadenersatz.Fall) (m : Bool)
+    (h : Datum.lt verkehr ⟨1988, 7, 1⟩ = true) : klagbar k verkehr f klage m = .nein := by
+  simp [klagbar, h]
+
+/-- Befund (§ 13; Folgerung aus der Begründung von 4 Ob 199/22a): Ist der Anspruch erloschen, ist er nicht klagbar, auch wenn eine Hemmung behauptet ist. -/
+theorem erloschen_auch_bei_hemmung (k : Fristkalender) (verkehr klage : Datum) (f : ABGB.VerjaehrungSchadenersatz.Fall) (m : Bool)
+    (h : erloschen k verkehr klage = .ja) : klagbar k verkehr f klage m = .nein := by
+  unfold klagbar
+  rw [h]
+  cases Datum.lt verkehr ⟨1988, 7, 1⟩ <;>
+    cases Wertung.und (zehnJahreVerjaehrungGewahrt k verkehr klage m) (ABGB.VerjaehrungSchadenersatz.klageRechtzeitig k f klage m) <;> rfl
+
+/-- Ein Schaden, der am Tag `tag` eintritt und dessen Ursache und Schädiger der volljährige Geschädigte sofort kennt; die Handlung ist das
+    Inverkehrbringen am Tag `verkehr`. -/
+def schadenAm (verkehr tag : Datum) : ABGB.VerjaehrungSchadenersatz.Fall :=
+  { handlung := verkehr, schadenseintritt := tag, schaden := { tatsaechlich := some tag },
+    schaediger := { tatsaechlich := some tag }, ursache := { tatsaechlich := some tag },
+    geburt := .volljaehrig, hindernis := .keines }
+
+/-- Befund (§ 13, § 1489 ABGB): Auch wenn die dreijährige Verjährung noch läuft (Inverkehrbringen am 3. März 2015, Schaden und Kenntnis am
+    20. Juni 2026, Klage am 1. September 2026), ist der Anspruch erloschen, auch bei behaupteter Hemmung. -/
 theorem erloeschen_trotz_laufender_verjaehrung :
-    ABGB.Schadenersatz.verjaehrt ⟨130, some 130, false⟩ 135 = false ∧
-    erloschen 0 135 = true ∧ klagbar 0 ⟨130, some 130, false⟩ 135 = false := by
-  decide
+    let k := argKalender .offen
+    let f := schadenAm ⟨2015, 3, 3⟩ ⟨2026, 6, 20⟩
+    ABGB.VerjaehrungSchadenersatz.klageRechtzeitig k f ⟨2026, 9, 1⟩ false = .ja ∧
+    erloschen k ⟨2015, 3, 3⟩ ⟨2026, 9, 1⟩ = .ja ∧ klagbar k ⟨2015, 3, 3⟩ f ⟨2026, 9, 1⟩ false = .nein ∧
+    klagbar k ⟨2015, 3, 3⟩ f ⟨2026, 9, 1⟩ true = .nein := by
+  decide +kernel
 
-/-- Befund (§ 15 Abs 1): Der Produkthaftungsanspruch ist im selben Fall erloschen, die Klage aus
-    Verschulden nach ABGB aber nicht verjährt (hier bei Kenntnis im Monat 130 und Klage im Monat 135).
-    Ob ein Verschulden vorliegt, ist damit nicht gesagt. -/
+/-- Befund (§ 15 Abs 1): Der Produkthaftungsanspruch ist im selben Fall erloschen, die Klage aus Verschulden nach ABGB aber nicht
+    verjährt. Ob ein Verschulden vorliegt, ist damit nicht gesagt. -/
 theorem phg_erloschen_abgb_nicht_verjaehrt :
-    erloschen 0 135 = true ∧ ABGB.Schadenersatz.verjaehrt ⟨130, some 130, false⟩ 135 = false := by
-  decide
+    let k := argKalender .offen
+    erloschen k ⟨2015, 3, 3⟩ ⟨2026, 9, 1⟩ = .ja ∧
+    ABGB.VerjaehrungSchadenersatz.klageRechtzeitig k (schadenAm ⟨2015, 3, 3⟩ ⟨2026, 6, 20⟩) ⟨2026, 9, 1⟩ false = .ja := by
+  decide +kernel
 
-/-- Beispiele: Klage genau im Monat 120 rechtzeitig, im Monat 121 erloschen; ohne Klage bleibt der
-    Anspruch bei Kenntnis im Monat 10 und Klage im Monat 30 klagbar, im Monat 47 ist er verjährt. -/
-example :
-    erloschen 0 120 = false ∧ erloschen 0 121 = true ∧
-    klagbar 0 ⟨5, some 10, false⟩ 30 = true ∧ klagbar 0 ⟨5, some 10, false⟩ 47 = false := by
-  decide
+/-- Beispiele zum Erlöschen: Inverkehrbringen am 10. Juni 2016, Ende am Mittwoch, 10. Juni 2026: Die Klage an diesem Tag ist rechtzeitig, am
+    11. ist der Anspruch erloschen. Inverkehrbringen am 4. Mai 2026, Ende am Sonntag, 4. Mai 2036: am Sonntag nicht erloschen, am
+    Montag, 5. Mai, `offen`, am 6. erloschen. Inverkehrbringen am 31. Dezember 1993: am 5. Jänner 2004 nicht
+    erloschen (frühere Fassung: Verjährung), Inverkehrbringen am 1. Jänner 1994: am selben Tag erloschen. -/
+theorem erloschen_beispiele :
+    let k := argKalender .offen
+    erloschen k ⟨2016, 6, 10⟩ ⟨2026, 6, 10⟩ = .nein ∧ erloschen k ⟨2016, 6, 10⟩ ⟨2026, 6, 11⟩ = .ja ∧
+    erloschen k ⟨2026, 5, 4⟩ ⟨2036, 5, 4⟩ = .nein ∧ erloschen k ⟨2026, 5, 4⟩ ⟨2036, 5, 5⟩ = .offen ∧
+    erloschen k ⟨2026, 5, 4⟩ ⟨2036, 5, 6⟩ = .ja ∧
+    erloschen k ⟨1993, 12, 31⟩ ⟨2004, 1, 5⟩ = .nein ∧ erloschen k ⟨1994, 1, 1⟩ ⟨2004, 1, 5⟩ = .ja := by
+  decide +kernel
+
+/-- Grenztage zur Richtlinie (EU) 2024/2853: Inverkehrbringen am 9. Dezember 2026: am 9. Dezember 2036 nicht erloschen, am 10. erloschen.
+    Inverkehrbringen am 10. Dezember 2026: am 10. Dezember 2036 nicht erloschen, am 11. `offen`. -/
+theorem richtlinie_2024_offen :
+    let k := argKalender .offen
+    erloschen k ⟨2026, 12, 9⟩ ⟨2036, 12, 9⟩ = .nein ∧ erloschen k ⟨2026, 12, 9⟩ ⟨2036, 12, 10⟩ = .ja ∧
+    erloschen k ⟨2026, 12, 10⟩ ⟨2036, 12, 10⟩ = .nein ∧ erloschen k ⟨2026, 12, 10⟩ ⟨2036, 12, 11⟩ = .offen := by
+  decide +kernel
+
+/-- Beispiele zu den früheren Fassungen, Schaden und Kenntnis jeweils am 10. Juni 2003 (§ 1489 ABGB: bis 10. Juni 2006). Inverkehrbringen am
+    31. Dezember 1993: Die zehn Jahre enden am Mittwoch, 31. Dezember 2003; die Klage an diesem Tag ist rechtzeitig, am 2. Jänner 2004 ist der
+    Anspruch verjährt, bei behaupteter Hemmung `offen`. Inverkehrbringen am 1. Jänner 1994: Das Ende fällt auf den Neujahrstag 2004; am 2. Jänner
+    `offen`, am 5. erloschen, auch bei behaupteter Hemmung. Grenze des § 19, Schaden am 3. Jänner 2000, Klage am 10., Hemmung behauptet:
+    Inverkehrbringen am 30. Juni 1988: kein Anspruch nach dem PHG (`nein`), am 1. Juli 1988: `offen`, ohne Hemmung verjährt. -/
+theorem fruehere_fassung_beispiele :
+    let k := argKalender .offen
+    let alt := schadenAm ⟨1993, 12, 31⟩ ⟨2003, 6, 10⟩
+    let neu := schadenAm ⟨1994, 1, 1⟩ ⟨2003, 6, 10⟩
+    klagbar k ⟨1993, 12, 31⟩ alt ⟨2003, 12, 31⟩ false = .ja ∧ klagbar k ⟨1993, 12, 31⟩ alt ⟨2004, 1, 2⟩ false = .nein ∧
+    klagbar k ⟨1993, 12, 31⟩ alt ⟨2004, 1, 2⟩ true = .offen ∧
+    klagbar k ⟨1994, 1, 1⟩ neu ⟨2004, 1, 2⟩ false = .offen ∧ klagbar k ⟨1994, 1, 1⟩ neu ⟨2004, 1, 5⟩ true = .nein ∧
+    klagbar k ⟨1988, 6, 30⟩ (schadenAm ⟨1988, 6, 30⟩ ⟨2000, 1, 3⟩) ⟨2000, 1, 10⟩ true = .nein ∧
+    klagbar k ⟨1988, 7, 1⟩ (schadenAm ⟨1988, 7, 1⟩ ⟨2000, 1, 3⟩) ⟨2000, 1, 10⟩ true = .offen ∧
+    klagbar k ⟨1988, 7, 1⟩ (schadenAm ⟨1988, 7, 1⟩ ⟨2000, 1, 3⟩) ⟨2000, 1, 10⟩ false = .nein := by
+  decide +kernel
+
+/-- Beispiele zu `klagbar`: Inverkehrbringen am 4. Mai 2026, Schaden und Kenntnis am 15. Jänner 2027: Die drei Jahre enden am
+    Dienstag, 15. Jänner 2030; die Klage an diesem Tag ist möglich, am 16. ist der Anspruch verjährt, bei behaupteter Hemmung `offen`. -/
+theorem klagbar_beispiele :
+    let k := argKalender .offen
+    let f := schadenAm ⟨2026, 5, 4⟩ ⟨2027, 1, 15⟩
+    klagbar k ⟨2026, 5, 4⟩ f ⟨2030, 1, 15⟩ false = .ja ∧ klagbar k ⟨2026, 5, 4⟩ f ⟨2030, 1, 16⟩ false = .nein ∧
+    klagbar k ⟨2026, 5, 4⟩ f ⟨2030, 1, 16⟩ true = .offen := by
+  decide +kernel
 
 /-! ## Vergleich mit der Gewährleistung -/
 
 /-- Befund: Im Verbraucherkauf beweglicher Neuware läuft die Gewährleistungsfrist 24 Monate
-    (`FAGG.Verbraucherkauf`), die äußerste Grenze des PHG (Erlöschen) liegt erst bei 120 Monaten. Die
+    (`FAGG.Verbraucherkauf`), die äußerste Grenze des PHG (Erlöschen) liegt erst bei zehn Jahren. Die
     beiden Zahlen sind nicht gleichartig: Das Erlöschen ist nur eine Obergrenze neben der dreijährigen
     Verjährung ab Kenntnis (`klagbar`), und die Gewährleistung betrifft den Mangel der Sache selbst, das
     PHG nur Folgeschäden an anderen Sachen und Personen (`abgb_fuellt_luecke`). -/
 theorem phg_laenger_als_gewaehrleistung :
     FAGG.Verbraucherkauf.gewaehrleistungsfristMonate true .beweglicheNeuware false = 24 ∧
-    24 < erloeschensfristMonate := by
+    24 < 12 * erloeschensfristJahre := by
   decide
 
 end AustrianLawLean.PHG.Haftung
