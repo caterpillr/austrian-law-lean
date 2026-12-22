@@ -50,6 +50,12 @@ Reichweite von § 43 Abs 1 Z 27 EPG. Materialien zu Z 27: siehe Befunde (Issue #
 umfangreiche Rechtsprechung zu §§ 81 ff EheG wurde nicht abgefragt und nicht auf das EPG übertragen (Analogie nur
 nach Rechtsprechung zu klären).
 
+Zu § 38 am 22. Dezember 2026 in der Justiz nichts gefunden: gesucht nach der Norm (Rechtssätze und Entscheidungstexte), nach
+‚§ 38 EPG‘ (beides) und in den Entscheidungstexten nach der eingetragenen Partnerschaft zusammen mit § 95 EheG oder mit
+Aufteilungsantrag, je 0 Treffer. Kommentare sind nicht eingesehen. Das Modell rechnet die Jahresfrist deshalb wie die des
+§ 95 EheG, den der OGH kennt (`EheG.Aufteilung.inJahresfrist95`, OGH 2 Ob 636/90 und 4 Ob 285/04x): **Das ist eine
+Folgerung aus dem gleichen Wortlaut**, keine Entscheidung zum EPG.
+
 ## Befunde
 
 * **Keine Ausnahme für das Kind bei der Wohnung (`ohne_kindesbedarf`, `epg_nicht_weiter_als_eheg`,
@@ -72,7 +78,8 @@ nach Rechtsprechung zu klären).
   Todeserklärung aus; bei Auflösung durch Urteil oder gemeinsamen Antrag und bei Nichtigerklärung besteht der
   Anspruch.
 * **Das Jahr (`nach_einem_jahr_erloschen`):** Wird der Aufteilungsanspruch nicht binnen einem Jahr nach Rechtskraft
-  anerkannt oder geltend gemacht, erlischt er, gleich welcher Wert (Lesart für das Fristende, siehe Annahmen).
+  anerkannt oder geltend gemacht, erlischt er, gleich welcher Wert. Endet das Jahr an einem Samstag, Sonntag oder
+  Feiertag, genügt noch der nächste Werktag (`anspruch_freie_tage`; Folgerung aus dem Wortlaut des § 95 EheG).
 * **Zwei Jahre zurück (`verringerung_nach_zwei_jahren_nicht`):** Eine Verringerung des Vermögens wird nur
   einbezogen, wenn sie höchstens zwei Jahre vor der Klage (oder der Aufhebung der Lebensgemeinschaft) liegt, ohne
   Zustimmung geschah und der bisherigen Gestaltung widerspricht. Das Modell rechnet hier mit Kalenderdaten; das
@@ -83,9 +90,11 @@ nach Rechtsprechung zu klären).
   gleichen Zuteilungen und halber Quote ist nichts zu zahlen. Das Modell übernimmt `EheG.Aufteilung.ausgleichszahlungAnB`.
 
 **Annahmen:** (1) Geld in Cent. (2) Die Quote in Prozent ist ein Parameter (Billigkeit, § 26 Abs 1 EPG, nicht
-modelliert). (3) Die Fristen der §§ 34 und 38 enden nach **Lesart** mit dem Tag gleicher Benennung ein Jahr
-(zwei Jahre) später (wie § 902 Abs 2 ABGB, `Grundlagen.Datum.plusJahre`, Klemmung am 29. Februar); das EPG
-ordnet das nicht an, Rechtsprechung dazu wurde nicht gefunden. (4) Der Tag der Anerkennung oder gerichtlichen
+modelliert). (3) Die Fristen der §§ 34 und 38 enden nach **Lesart** mit dem Tag gleicher Benennung zwei Jahre
+(ein Jahr) später (wie § 902 Abs 2 ABGB, `Grundlagen.Datum.plusJahre`, Klemmung am 29. Februar); das EPG
+ordnet das nicht an, Rechtsprechung dazu wurde nicht gefunden. Die Jahresfrist des § 38 rückt an einem freien Tag wie die
+des § 95 EheG; gewahrt ist sie, wenn der Antrag bei Gericht einlangt. Die zwei Jahre des § 34 rücken nicht: Sie grenzen
+einen vergangenen Zeitraum ab. (4) Der Tag der Anerkennung oder gerichtlichen
 Geltendmachung in § 38 kann auch vor der Rechtskraft liegen (der Wortlaut nennt nur eine Obergrenze).
 
 ## Nicht modelliert
@@ -99,11 +108,13 @@ Geltendmachung in § 38 kann auch vor der Rechtskraft liegen (der Wortlaut nennt
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 24, 25, 34, 37, 38 EPG (Aufteilung wie nach EheG, aber ohne Kindesbedarf bei der Wohnung; Verringerung mit Kalenderdaten; Ausgleichszahlung; Jahresfrist) | `tod_keine_aufteilung`, `epg_nicht_weiter_als_eheg`, `kindesbedarf_nur_im_eheg`, `verringerung_nach_zwei_jahren_nicht`, `monatsmodell_wie_kalenderdaten`, `nach_einem_jahr_erloschen`
+-- Modultabelle: §§ 24, 25, 34, 37, 38 EPG (Aufteilung wie nach EheG, aber ohne Kindesbedarf bei der Wohnung; Verringerung mit Kalenderdaten; Ausgleichszahlung; Jahresfrist) | `tod_keine_aufteilung`, `epg_nicht_weiter_als_eheg`, `kindesbedarf_nur_im_eheg`, `verringerung_nach_zwei_jahren_nicht`, `monatsmodell_wie_kalenderdaten`, `nach_einem_jahr_erloschen`, `anspruch_freie_tage`
 
 namespace AustrianLawLean.EPG.Aufteilung
 
 open Grundlagen
+open Grundlagen.Wertung (Wertung)
+open Grundlagen.Fristende (Fristkalender Regel argKalender)
 
 /-! ## Gegenstand der Aufteilung (§§ 24, 25) -/
 
@@ -232,28 +243,37 @@ example :
     ausgleichszahlungAnB 20000000 20000000 50 = 0 := by
   decide
 
-/-- § 38 EPG (Lesart für das Fristende, siehe Annahmen): Letzter Tag der Jahresfrist nach Eintritt der
-    Rechtskraft der Auflösung. -/
-def fristEnde (rechtskraft : Datum) : Datum := rechtskraft.plusJahre 1
-
 /-- § 38 EPG: Bleibt der Aufteilungsanspruch bestehen? `anerkanntOderGeltendGemacht`: der Anspruch ist durch
-    Vertrag oder Vergleich anerkannt oder gerichtlich geltend gemacht worden; `tag`: Tag dieser Anerkennung oder
-    Geltendmachung. -/
-def anspruchBleibt (rechtskraft tag : Datum) (anerkanntOderGeltendGemacht : Bool) : Bool :=
-  anerkanntOderGeltendGemacht && Datum.le tag (fristEnde rechtskraft)
+    Vertrag oder Vergleich anerkannt oder gerichtlich geltend gemacht worden; `tag`: Tag der Anerkennung oder Tag, an dem
+    der Antrag bei Gericht einlangt (die Postaufgabe reicht nicht). Das Jahr ab Eintritt der Rechtskraft der Auflösung rechnet
+    wie bei § 95 EheG (`EheG.Aufteilung.anspruchBleibt`): Ein Ende an einem Samstag, Sonntag oder Feiertag rückt auf den nächsten
+    Werktag, am Karfreitag bleibt das `offen`. Das ist eine Folgerung aus dem gleichen Wortlaut; eine Entscheidung zu
+    § 38 EPG ist nicht gefunden. -/
+def anspruchBleibt (k : Fristkalender) (rechtskraft tag : Datum) (anerkanntOderGeltendGemacht : Bool) : Wertung :=
+  EheG.Aufteilung.anspruchBleibt k rechtskraft tag anerkanntOderGeltendGemacht
 
-/-- Befund: Nach Ablauf der Jahresfrist bleibt der Anspruch nie bestehen, wie auch immer er später anerkannt
-    oder geltend gemacht wird. -/
-theorem nach_einem_jahr_erloschen (r t : Datum) (b : Bool) (h : Datum.lt (fristEnde r) t = true) :
-    anspruchBleibt r t b = false := by
-  simp [anspruchBleibt, Datum.le_eq_false_of_lt _ _ h]
+/-- Befund: Nach Ablauf der Jahresfrist (rechnerisches Ende und spätestes Ende der Verschiebung) bleibt der Anspruch nie
+    bestehen, wie auch immer er später anerkannt oder geltend gemacht wird; das Jahr endet 2000 oder später. -/
+theorem nach_einem_jahr_erloschen (k : Fristkalender) (r t : Datum) (b : Bool)
+    (h2000 : 2000 ≤ (EheG.Aufteilung.jahresEnde95 r).jahr) (hr : Datum.lt (EheG.Aufteilung.jahresEnde95 r) t = true)
+    (hs : (Regel.zivilrecht.ende k (EheG.Aufteilung.jahresEnde95 r).toTag).spaet < t.toTag) :
+    anspruchBleibt k r t b = .nein :=
+  EheG.Aufteilung.aufteilung_nach_einem_jahr_erloschen k r t b h2000 hr hs
 
 /-- Beispiele: Rechtskraft am 15. März 2027; geltend gemacht am 15. März 2028 noch rechtzeitig, am
     16. März 2028 erloschen; ohne Anerkennung oder Geltendmachung bleibt nichts. -/
 theorem anspruch_beispiele :
-    anspruchBleibt ⟨2027, 3, 15⟩ ⟨2028, 3, 15⟩ true = true ∧
-    anspruchBleibt ⟨2027, 3, 15⟩ ⟨2028, 3, 16⟩ true = false ∧
-    anspruchBleibt ⟨2027, 3, 15⟩ ⟨2027, 6, 1⟩ false = false := by
-  decide
+    anspruchBleibt argKalender ⟨2027, 3, 15⟩ ⟨2028, 3, 15⟩ true = .ja ∧
+    anspruchBleibt argKalender ⟨2027, 3, 15⟩ ⟨2028, 3, 16⟩ true = .nein ∧
+    anspruchBleibt argKalender ⟨2027, 3, 15⟩ ⟨2027, 6, 1⟩ false = .nein := by
+  decide +kernel
+
+/-- **Ende an einem freien Tag (Folgerung aus § 95 EheG):** Rechtskraft am 8. Dezember 2025: Das Jahr endet am Feiertag, 8. Dezember
+    2026; am 9. `ja`, am 10. `nein`. Ende am Karfreitag, 3. April 2026: am 7. April `offen`. -/
+theorem anspruch_freie_tage :
+    anspruchBleibt argKalender ⟨2025, 12, 8⟩ ⟨2026, 12, 9⟩ true = .ja ∧
+    anspruchBleibt argKalender ⟨2025, 12, 8⟩ ⟨2026, 12, 10⟩ true = .nein ∧
+    anspruchBleibt argKalender ⟨2025, 4, 3⟩ ⟨2026, 4, 7⟩ true = .offen := by
+  decide +kernel
 
 end AustrianLawLean.EPG.Aufteilung
