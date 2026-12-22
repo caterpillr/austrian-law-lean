@@ -62,6 +62,11 @@ RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Der volle Wortlaut steht i
 OGH RS0010950 (die Aufsandungserklärung ist Teil des Konsensualvertrags), RS0060642 (bei
 verbleibenden Zweifeln, ob eine ausdrückliche Aufsandungserklärung vorhanden ist, ist abzuweisen).
 
+## Mutationstest
+
+Nach den Review-Befunden mit `tools/mutiere.py -j 1`, nur die geänderten Definitionen (`Entwurf.urkunde`, `Entwurf.zeugenGenuegenFestgestellt`): 16 Mutanten, 15 gültig, alle getötet,
+1 ungültig.
+
 ## Nicht modelliert
 
 * **Lastenfreistellung** (Löschung bestehender Hypotheken und Pfandrechte der Verkäuferin vor oder bei

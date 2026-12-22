@@ -56,6 +56,10 @@ Keine dokumentierte Abweichung zwischen Wortlaut und Rechtsprechung in den gerec
   verschobenen Kalender gerechnet (gleiche Wochentage).
 * Die verlängerte Frist ist als Kalendertag Eingabe; ob erhebliche Gründe vorlagen, hat das Gericht entschieden.
 
+## Mutationstest
+
+Nach den Review-Befunden mit `tools/mutiere.py -j 1`, nur die geänderten Definitionen (`loeschungBewilligen`): 11 Mutanten, 8 gültig, alle getötet, 3 ungültig.
+
 ## Nicht modelliert
 
 Die Frist im Vormerkungsbeschluss und das Fristgesuch nach der ZPO (§ 43 Abs 1 Satz 1, Abs 2), die Tagsatzung nach

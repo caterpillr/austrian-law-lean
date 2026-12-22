@@ -184,3 +184,25 @@ Klasse 1: 7. Klasse 2: 7. Klasse 3: 0. Klasse 4: 3.
 15. K4: Doppelverkauf ohne Arglist-Ausnahme.
 16. K4: RS0060261 als Lesart, nicht gerechnet.
 17. K4: Sätze zum Gesetzeskopf ohne Rechtsgehalt.
+
+## Behebung
+
+Jeder Befund wurde am Normtext und, wo genannt, am Rechtssatz geprüft; alle tragen.
+
+1. Behoben: `Pruefungen.Wohnungskaufvertrag` rechnet `.zeugen34` mit `zeugenErsetzenBeglaubigung` und dem Kaufpreis (`zeugen_nur_bis_600_euro`: 600 Euro ja, 600,01 Euro und 300 000 Euro Mangel).
+2. Behoben: Urkundendatum an `maengel`, `einverleibbar`, `vormerkbar35`; neues Feld `registernummernAngegeben`; `maengelNachDatum` in `maengel` aufgegangen (`uebergang_2009_und_2012`).
+3. Behoben: `ABGB.Vormerkung.rechtslage` rechnet aus `GBG.Rechtfertigung.loeschungBewilligen`. Freier 14. Tag bleibt offen: § 89 GOG regelt nur den Postenlauf, § 126 ZPO betrifft die Fristen der ZPO, das Fristenablauf-Hemmungsgesetz ist aufgehoben; keiner der drei entscheidet für die Klagefrist.
+4. Behoben: `loeschungBewilligen` hat `klageNoetig` und `gerechtfertigt`.
+5. Behoben: § 41 lit b nach Titel des § 38, Sicherstellungsexekution `nein`; Spannung im Kopf (RS0004687, RS0123114).
+6. Behoben: `zinsPfandrechtBegruendet` (RS0060602, Höchstbetrag RS0003420) in `GBG.Nebenrang`, von `EO.Rang215.prioritaetNach216` verwendet; `pfandbetragGenuegt` verlangt beim Höchstbetrag keinen Zinsfuß.
+7. Behoben: Frage nennt die Erklärung der Verkäuferin, § 43 und § 45 Abs 3.
+8. Behoben: `genehmigungenNachgewiesen`; die Frage nennt das Grundverkehrsrecht.
+9. Behoben: Eingabe zum Anlass der Kosten.
+10. Behoben: drei Stände (`Vormerkungsstand`).
+11. Behoben: Eingabe Zustimmung oder Hinterlegung.
+12. Behoben: `@key` für § 49 Abs 4 an `loeschung49`.
+13. Behoben: Urkunde und Recht getrennt.
+14. Behoben: `eintragungGegenVormann` ist eine `Wertung` mit Eingabe gesetzliche Ausnahme.
+15. Behoben: Ausnahme nach RS0083005 und die Annahmen in der Antwort.
+16. Behoben: RS0060261 als ‚nicht modelliert‘ geführt.
+17. Behoben: `GBG.Gesetzeskopf` ist reiner Text.

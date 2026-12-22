@@ -160,6 +160,8 @@ Werkzeug `tools/mutiere.py` mit `-j 1`, Verzeichnis `~/scratch/mut/eo/Rang215`. 
 
 Nachlauf nach dem Review (Obergrenze über `moeglich215`), nur `--def moeglich215 --def masse215`: 5 Mutanten, 3 gültig, 1 getötet, 2 überlebt, 2 ungültig. Die zwei Überlebenden (`&&` statt `||` in `moeglich215`) sind gleichwertig: die Sichten weichen nur bei den Zinsen ab, wo die Rechtsprechung nie `besteht` oder `offen` gibt. Für `masse215` ohne gültigen Werkzeug-Mutanten drei Handmutanten (alte Obergrenze über `bestandteil215`, Untergrenze über `moeglich215`, Obergrenze nur nach dem Wortlaut): alle getötet.
 
+Nachlauf mit den Zinsen ohne Pfandrecht (`GBG.Nebenrang`), nur `--def prioritaetNach216`: 11 Mutanten, alle gültig und getötet.
+
 Nachlauf mit EO Paket 11 (Anbindung an § 197), nur `--def bestandteilNach215`: 1 Mutant, 1 gültig, 1 getötet; drei Handmutanten des neuen Zweigs (Erhöhung immer Teil der Masse, `offen` als `besteht`, ‚nicht geregelt‘ als `ausgeschlossen`) getötet.
 
 Ohne gültigen Werkzeug-Mutanten war `verteilung216`; Handmutanten (je eigene Datei unter `~/scratch/eo/tmp-B/`): Masse minus ein Cent, Rest null, Rest aus Masse plus ein Cent, Kapital statt Gesamtbetrag: alle vier getötet. Die Hilfssätze `Verteilung122.null124_je`, `Verteilung122.stufen124_je` und die Sätze `verteilung216_hoechstens`, `verteilung216_genau` gelten für alle Eingaben und brechen bei keinem Mutanten der Definitionen dieses Moduls.

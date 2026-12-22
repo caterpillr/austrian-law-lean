@@ -49,6 +49,10 @@ Wertung. Dass die Zustellung an beide Parteien erfolgt ist (§ 439 Satz 1), wird
 setzt. Die Rechtfertigung geschieht durch Klage (§ 439), § 45 GBG gilt darum; eine Verlängerung der Frist (§ 43 GBG) ist
 Eingabe.
 
+## Mutationstest
+
+Nach den Review-Befunden mit `tools/mutiere.py -j 1`, nur die geänderten Definitionen (`rechtslage`): 8 Mutanten, 6 gültig, alle getötet, 2 ungültig.
+
 ## Nicht modelliert
 
 Das Grundbuchsverfahren der Vormerkung (§§ 35 ff GBG), die Rangwirkung im Einzelnen (`GBG.Rangordnung`), die Rechtfertigung durch Klage im Prozess, die einstweilige Verfügung als Sicherung (RS0005198, RS0005080), die Rechtsstellung des Vormerkungsberechtigten im Exekutionsverfahren (RS0111341), die Vormerkung der öffentlichen Behörde (RS0050103), die Übertragung der Hypothekarforderung (RS0015164) und die Verpfändung verkörperter Forderungen (RS0011409).

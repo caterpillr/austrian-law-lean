@@ -67,6 +67,10 @@ bei früherer Einverleibung hätte gegen sich gelten lassen müssen (`loeschung4
 * ‚Dieselbe Urkunde‘ und ‚dasselbe Recht‘ sind Tatsachen.
 * Zustimmung mit Vorbehalt der Rechte zählt als Zustimmung (RS0011467).
 
+## Mutationstest
+
+Nach den Review-Befunden mit `tools/mutiere.py -j 1`, nur die geänderten Definitionen (`erneuteVormerkungAbweisen`, `loeschung49`, `loeschungNurMitBeisatz`): 21 Mutanten, alle gültig und getötet.
+
 ## Nicht modelliert
 
 Die Anmerkung des Feststellungsurteils

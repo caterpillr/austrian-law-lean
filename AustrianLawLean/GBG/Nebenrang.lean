@@ -57,6 +57,12 @@ Keine dokumentierte Abweichung zwischen Wortlaut und Rechtsprechung in den gerec
 
 * Drei Jahre als 36 Monate zurück (`DatumZurueck.monateZurueck`); am Monatsende der letzte Tag des Zielmonats.
 
+## Mutationstest
+
+Nach den Review-Befunden mit `tools/mutiere.py -j 1`, nur die geänderten Definitionen (`kommtPfandrechtZu`, `zinsPfandrechtBegruendet`, `zinsenImKapitalrang`): 21 Mutanten, 20 gültig, 19 getötet,
+1 überlebt, 1 ungültig. Der Überlebende vertauscht Zinsfuß und Höchstbetrag beim Aufruf von `zinsPfandrechtBegruendet`; gleichwertig,
+weil beide dort mit `||` verbunden sind.
+
 ## Nicht modelliert
 
 Die ‚besonderen Bestimmungen‘ des § 16, die Berechnung der Zinsbeträge, die Verteilung des Meistbots (§§ 216, 217

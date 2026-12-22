@@ -83,6 +83,10 @@ Keine dokumentierte Abweichung zwischen Wortlaut und Rechtsprechung in den gerec
 * ‚Zwei oder mehrere‘ (§ 15 Abs 1): gezählt werden Grundbuchskörper oder Hypothekarforderungen, nicht Miteigentumsanteile
   derselben Liegenschaft (VwGH, siehe oben); mit nur einer Pfandsache keine Simultanhypothek.
 
+## Mutationstest
+
+Nach den Review-Befunden mit `tools/mutiere.py -j 1`, nur die geänderten Definitionen (`pfandbetragGenuegt`): 7 Mutanten, alle gültig und getötet.
+
 ## Nicht modelliert
 
 Die Festsetzung des Betrags durch das Gericht nach billigem Ermessen (§ 14 Abs 4 Satz 2), der veränderliche Zinsfuß

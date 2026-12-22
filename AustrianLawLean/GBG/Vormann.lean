@@ -69,6 +69,10 @@ Keine dokumentierte Abweichung zwischen Wortlaut und Rechtsprechung.
 * Personen sind durch Nummern bezeichnet. Die Verbücherungsfähigkeit jeder Übertragung (RS0060662) steckt in der
   Wertung `nachgewiesen`.
 
+## Mutationstest
+
+Nach den Review-Befunden mit `tools/mutiere.py -j 1`, nur die geänderten Definitionen (`eintragungGegenVormann`): 4 Mutanten, alle gültig und getötet.
+
 ## Nicht modelliert
 
 Welche Gesetze § 21 durchbrechen (Eingabe), die Einantwortung, die Abschreibung.

@@ -154,6 +154,11 @@ geltenden Bestimmungen entsprechen (§ 27 Abs 2 und 3 idF BGBl. I Nr. 100/2008: 
 Datum rechnet `maengel` (Tag der ersten Unterfertigung; `uebergang_2009_und_2012`); § 31 Abs 1 (Geburtsdatum im
 Beglaubigungsvermerk) rechnet nach heutigem Recht.
 
+## Mutationstest
+
+Nach den Review-Befunden mit `tools/mutiere.py -j 1`, nur die geänderten Definitionen (`maengel`, `einverleibbar`): 37 Mutanten, 36 gültig, alle getötet, 1 ungültig. `einverleibbar` hat keinen gültigen
+Werkzeug-Mutanten; der Handmutant (`length ≤ 1` statt `isEmpty`) wird getötet.
+
 ## Nicht modelliert
 
 Die Prüfung durch das Grundbuchsgericht im Verfahren (§§ 94 ff), Vormerkung im Einzelnen (siehe `GBG.Vormerkung`),

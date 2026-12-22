@@ -94,6 +94,10 @@ Rechtfertigung).
 * `genehmigungenNachgewiesen` ist Eingabe: welche Genehmigungen ein Rechtsgeschäft braucht, rechnet das Modul nicht.
 * Ob ein Titel bescheinigt ist, ist eine `Wertung`.
 
+## Mutationstest
+
+Nach den Review-Befunden mit `tools/mutiere.py -j 1`, nur die geänderten Definitionen (`vormerkbar35`, `rechtfertigt41`): 20 Mutanten, 18 gültig, alle getötet, 2 ungültig.
+
 ## Nicht modelliert
 
 Die Vormerkung des Wohnungseigentumsbewerbers und andere Sonderfälle, die Zwangsvormerkung nach der EO im Einzelnen.
