@@ -17,6 +17,9 @@
       "hash_stand": "2026-12-22",
       "dateien": [
         "AustrianLawLean/OoeKBBG/Betrieb.lean"
+      ],
+      "historisch": [
+        "LOO40024234"
       ]
     },
     {
@@ -31,6 +34,9 @@
       "hash_stand": "2026-12-22",
       "dateien": [
         "AustrianLawLean/OoeKBBG/Kindergartenpflicht.lean"
+      ],
+      "historisch": [
+        "LOO40018166"
       ]
     },
     {
@@ -92,6 +98,9 @@
       "dateien": [
         "AustrianLawLean/OoeKBBG/Betrieb.lean",
         "AustrianLawLean/OoeKBBG/Kindergartenpflicht.lean"
+      ],
+      "historisch": [
+        "LOO40019761"
       ]
     },
     {
@@ -166,7 +175,22 @@
         "AustrianLawLean/OoeKBBG/Betrieb.lean",
         "AustrianLawLean/OoeKBBG/Gruppen.lean"
       ],
-      "notiz": "Artikel III zur Novelle LGBl 56/2023, Abs 5 (Übergang Höchstzahl)"
+      "notiz": "Artikel III zur Novelle LGBl 56/2023, Abs 5 (Übergang Höchstzahl); gelesen auch der gleich bezeichnete Artikel III zur Novelle LGBl 59/2010, LOO40018173 (Abs 7 und 8: Bewilligungen gelten weiter; kein eigener Eintrag, weil gleiche Artikelnummer im Landesrecht nicht doppelt geführt wird)"
+    },
+    {
+      "kurz": "Oö. KBBG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000460",
+      "art": "Art.",
+      "nummer": "12",
+      "dokumentnummer": "LOO40019914",
+      "hash": "sha256:5e4a4b062413f986bce14475fa540709768c4ea08affe7416aea7280b6fd11a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/OoeKBBG/Betrieb.lean"
+      ],
+      "notiz": "Artikel XII zur Novelle LGBl 47/2019 (Inkrafttreten 1. 9. 2019, Bildungsdirektion)"
     }
   ],
   "judikatur": [

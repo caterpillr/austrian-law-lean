@@ -6,7 +6,9 @@ import AustrianLawLean.OoeKBBG.Betrieb
 # Fragen: Kindergarten und Kinderbetreuung in Oberösterreich
 
 Beispielfragen an die Module `OoeKBBG/Kindergartenpflicht.lean`, `OoeKBBG/Gruppen.lean` und `OoeKBBG/Betrieb.lean` (Oö. Kinderbildungs- und
--betreuungsgesetz). Die Antworten gelten im Modell (siehe Dateikopf der Module). Keine Rechtsauskunft. Siehe README.
+-betreuungsgesetz). Die Antworten gelten im Modell (siehe Dateikopf der Module). Stand: geltende Fassung am 22. Dezember 2026; ‚Ja‘ und
+‚Nein‘ gelten für die genannten Zeitpunkte und bis zu einer Änderung des Gesetzes. Aufnahme, Bewilligung, Aufsicht, Finanzierung und
+Strafen sind nicht modelliert. Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.OoeKinderbetreuung
@@ -22,14 +24,14 @@ theorem frage_kindergartenpflicht_2026 :
 
 open AustrianLawLean.OoeKBBG.Kindergartenpflicht in
 /-- **Frage:** Mein Kind ist am 1. September 2021 geboren, wir sind in Oberösterreich hauptwohnsitzgemeldet: Ist es schon im Arbeitsjahr ab 1. September 2026 kindergartenpflichtig?
-    **Antwort:** Offen. Das Gesetz sagt nicht, ob an diesem Geburtstag das 5. Lebensjahr noch „bis zum 31. August“ vollendet ist. Nach der Ablaufregel (Vollendung mit Ablauf des Vortags, so VwGH 95/08/0240 zu einem anderen Gesetz) ja; zählt man erst mit dem Geburtstag (so VwGH 84/03/0354 zur Strafmündigkeit), beginnt die Pflicht ein Jahr später. Bei einer Geburt am 2. September 2021: Nein, in diesem Arbeitsjahr noch nicht. -/
+    **Antwort:** Offen. Das Gesetz sagt nicht, ob an diesem Geburtstag das 5. Lebensjahr noch „bis zum 31. August“ vollendet ist. Die neuere Rechtsprechung zum Alter spricht für ja (Vollendung mit Ablauf des Vortags, VwGH 95/08/0240 aus 1996, zu einem anderen Gesetz); ein älteres Erkenntnis (VwGH 2601/77, 1978, zum Verlust der Familienbeihilfe) rechnet den Geburtstag noch mit, dann beginnt die Pflicht ein Jahr später. Zu § 3a ist keine Entscheidung ergangen. Bei einer Geburt am 2. September 2021: Nein, in diesem Arbeitsjahr noch nicht. -/
 theorem frage_kindergartenpflicht_stichtag :
     lage ⟨⟨2021, 9, 1⟩, true, false⟩ 2026 = .stichtagOffen ∧
     ersterPflichtjahr ⟨2021, 9, 1⟩ = 2026 ∧ ersterPflichtjahrGeburtstag ⟨2021, 9, 1⟩ = 2027 ∧
     lage ⟨⟨2021, 9, 2⟩, true, false⟩ 2026 = .nochNichtImPflichtalter := by decide
 
 open AustrianLawLean.OoeKBBG.Kindergartenpflicht in
-/-- **Frage:** Deckt das Beispiel „Urlaub“ in § 3a Abs 4 Z 3 eine urlaubsbedingte Abwesenheit meines kindergartenpflichtigen Kindes von sechs Wochen, an denen Kindergartenpflicht besteht?
+/-- **Frage:** Mein kindergartenpflichtiges Kind soll für einen Urlaub sechs Wochen fehlen, in denen Kindergartenpflicht besteht. Ist das schon durch das Urlaubsbeispiel in § 3a Abs 4 Z 3 gedeckt?
     **Antwort:** Nein. Die Z 3 nennt „höchstens fünf Wochen“; fünf Wochen sind gedeckt. Weil die Aufzählung „insbesondere“ gilt, sagt das noch nicht, dass eine sechste Woche in keinem Fall gerechtfertigt sein kann. -/
 theorem frage_urlaub_sechs_wochen :
     urlaubNachZ3Gedeckt 6 = false ∧ urlaubNachZ3Gedeckt 5 = true := by decide
@@ -65,16 +67,16 @@ theorem frage_kindergartengruppe_22 :
 /-! ## Beitrag und Öffnungszeiten -/
 
 open AustrianLawLean.OoeKBBG.Betrieb in
-/-- **Frage:** Kostet der Besuch eines weder freien noch betrieblichen Kindergartens vor dem Schuleintritt nach 13:00 Uhr etwas, wenn der Besuch nicht der Kindergartenpflicht dient?
+/-- **Frage:** Kostet der Besuch eines weder freien noch betrieblichen Kindergartens (also weder eines Kindergartens ohne die allgemeinen Förderungsvoraussetzungen des § 29, § 2 Abs 1 Z 1b, noch eines Betriebskindergartens für Kinder von Beschäftigten, Z 1a) vor dem Schuleintritt nach 13:00 Uhr etwas, wenn der Besuch nicht der Kindergartenpflicht dient? Gefragt für die Zeit seit 1. September 2024.
     **Antwort:** Ja, es ist ein Nachmittagstarif zu leisten (§ 3 Abs 3a Oö. KBBG); davor ist der Besuch beitragsfrei. Bei unregelmäßigem Besuch ohne Rechtfertigung kann trotzdem ein Beitrag eingehoben werden, außer im verpflichtenden Kindergartenbesuch (§ 27 Abs 1a). Material- und Veranstaltungsbeiträge sind davon nicht erfasst (Abs 1b). -/
 theorem frage_beitrag_13_uhr :
-    beitragsart .sonstig .kindergarten true 779 false = .beitragsfrei ∧
-    beitragsart .sonstig .kindergarten true 780 false = .nachmittagstarif := by decide
+    beitragsart ⟨2026, 12, 22⟩ .sonstig .kindergarten true 779 false = .beitragsfrei ∧
+    beitragsart ⟨2026, 12, 22⟩ .sonstig .kindergarten true 780 false = .nachmittagstarif := by decide
 
 open AustrianLawLean.OoeKBBG.Betrieb in
-/-- **Frage:** Der Kindergarten hat im Arbeitsjahr nur 46 Wochen geöffnet, und in den Schulferien gibt es auch kein übergreifendes Angebot. Genügt das?
+/-- **Frage:** Der Kindergarten hat im Arbeitsjahr 2026/27 nur 46 Wochen geöffnet, und in den Schulferien gibt es auch kein übergreifendes Angebot. Genügt das?
     **Antwort:** Nein. Die Zahl der mindestens geöffneten Wochen pro Arbeitsjahr darf 47 nicht unterschreiten (§ 8 Abs 2 Oö. KBBG). Mit einer Woche eines einrichtungs- oder gemeindeübergreifenden Angebots in den Schulferien wäre die Zahl erreicht. -/
 theorem frage_46_wochen :
-    wochenGeoeffnetGenuegt 46 0 = false ∧ wochenGeoeffnetGenuegt 46 1 = true := by decide
+    wochenGeoeffnetGenuegt ⟨2026, 9, 1⟩ 46 0 = .nein ∧ wochenGeoeffnetGenuegt ⟨2026, 9, 1⟩ 46 1 = .ja := by decide
 
 end AustrianLawLean.Fragen.OoeKinderbetreuung

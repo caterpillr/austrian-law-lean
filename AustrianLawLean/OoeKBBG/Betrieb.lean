@@ -47,7 +47,7 @@ Zitate:
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Übergangsbestimmungen, in der Gesamtfassung vom 13. Dezember 2026 gelesen: Artikel III zur Novelle LGBl Nr 59/2010,
-Artikel XII zur Novelle LGBl Nr 47/2019, Artikel III zur Novelle LGBl Nr 56/2023 (`LOO40024232`) und Artikel II zur
+Artikel XII zur Novelle LGBl Nr 47/2019 (`LOO40019914`), Artikel III zur Novelle LGBl Nr 56/2023 (`LOO40024232`) und Artikel II zur
 Novelle LGBl Nr 45/2024 (`LOO40024978`). Außer den Höchstzahlen 23 und 22 (`OoeKBBG/Gruppen.lean`) ändern sie an den Regeln dieses
 Pakets nichts.
 
@@ -74,6 +74,12 @@ gefunden; alles hier ist Wortlaut oder Lesart.
   betriebliche Einrichtungen nicht gilt, stützt sich die Freiheit des Pflichtbesuchs dort auf § 3 Abs 3a; Pflichtzeit ab 13:00 Uhr ergibt
   dort nach diesem Wortlaut den Nachmittagstarif (§ 3a Abs 3: die Pflicht ist ‚grundsätzlich an Vormittagen‘ zu erfüllen).
 
+**Ältere Fassungen.** Bis 31. August 2024 war nach § 3 Abs 3a (`LOO40024234`) der Besuch beitragsfrei nur für Kinder mit
+Hauptwohnsitz in Oberösterreich „ab dem vollendeten 30. Lebensmonat bis zum Schuleintritt für die Eltern bis 13.00 Uhr“. Bis
+31. August 2023 gab es nach § 8 Abs 2 (`LOO40019761`) keine Mindestzahl an Wochen: „Die Hauptferien dauern ununterbrochen vier
+Wochen. Der Rechtsträger darf aber entsprechend dem Bedarf der Eltern längere oder kürzere Hauptferien festsetzen oder von der
+Festsetzung von Hauptferien absehen.“ Beides ist nicht modelliert (`aeltereFassung` bzw. `offen`).
+
 **Annahmen:** (1) Zeiten sind Minuten ab Mitternacht; „bis 13:00 Uhr“ schließt 13:00 Uhr nicht ein (ab 13:00 Uhr gilt der Nachmittagstarif,
 Satz 2). (2) Ein Arbeitsjahr hat 52 Wochen (Hilfsannahme für den Rechenbefund zu § 8 Abs 2; das Gesetz sagt nur „47 Wochen“). (3) Die
 Tagesöffnungszeit des Abs 1 wird nach ihrer Länge beurteilt (Mindestlänge 6 Stunden, bei Horten 5 Stunden): Ein Fenster, das die
@@ -81,6 +87,8 @@ Mindestzeit enthält, ist nach dem Wortlaut zulässig, ebenso „eine andere, mi
 
 ## Nicht modelliert
 
+* Die Fassungen vor dem 1. September 2024 (Beitrag) und vor dem 1. September 2023 (Ferien).
+* Aufnahme der Kinder, Bewilligung, Aufsicht (§ 25) und die übrige Finanzierung (6. Abschnitt) der Einrichtungen sowie Strafen.
 * Der Nachweis des geringeren Bedarfs und die Einbindung der Eltern (§ 9 Abs 2 Satz 2); nur die Untergrenze von 20 Stunden steht als Zahl.
 * Die Einleitung und die Z 1 des § 9 Abs 4 (nur bei längerer Öffnung als der Mindestzeit; Mindestöffnungszeit als Kernzeit).
 * Die Höhe von Nachmittagstarif, Elternbeitrag und Höchstbeitrag (Elternbeitragsverordnung, § 27 Abs 2), Materialbeiträge (Abs 1b) und
@@ -95,26 +103,32 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.OoeKBBG.Betrieb
 
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.OoeKBBG.Gruppen
 
 /-! ## Arbeitsjahr und Wochenöffnungszeit (§§ 8, 9) -/
 
-/-- § 8 Abs 2: Sind die mindestens 47 Wochen pro Arbeitsjahr erreicht? `eigene`: Wochen, in denen die Einrichtung selbst geöffnet hat;
+/-- § 8 Abs 2 (seit 1. September 2023): Sind die mindestens 47 Wochen pro Arbeitsjahr erreicht? `eigene`: Wochen, in denen die Einrichtung selbst geöffnet hat;
     `uebergreifend`: weitere Wochen während der Schulferien, die durch einrichtungs- oder gemeindeübergreifende Angebote abgedeckt sind
-    (Satz 2: zulässig zur Erreichung dieser Wochenzahl). Ob die Summe in ein Arbeitsjahr passt, prüft die Funktion nicht. -/
-def wochenGeoeffnetGenuegt (eigene uebergreifend : Nat) : Bool := decide (47 ≤ eigene + uebergreifend)
+    (Satz 2: zulässig zur Erreichung dieser Wochenzahl). `stichtag` ist ein Tag des Arbeitsjahres; vor dem 1. September 2023 galt eine
+    andere Fassung ohne Mindestwochenzahl, dann `offen`. Ob die Summe in ein Arbeitsjahr passt, prüft die Funktion nicht. -/
+def wochenGeoeffnetGenuegt (stichtag : Datum) (eigene uebergreifend : Nat) : Wertung :=
+  if Datum.lt stichtag ⟨2023, 9, 1⟩ then .offen else if 47 ≤ eigene + uebergreifend then .ja else .nein
 
-/-- § 8 Abs 2 beidseitig: 47 Wochen genügen, 46 nicht; 46 eigene Wochen und eine Woche übergreifendes Angebot genügen. -/
-theorem wochen_grenze : wochenGeoeffnetGenuegt 47 0 = true ∧ wochenGeoeffnetGenuegt 46 0 = false ∧
-    wochenGeoeffnetGenuegt 46 1 = true := by decide
+/-- § 8 Abs 2 beidseitig: 47 Wochen genügen, 46 nicht; 46 eigene Wochen und eine Woche übergreifendes Angebot genügen. Am 31. August
+    2023 ist es offen, ab 1. September 2023 gilt die Zahl. -/
+theorem wochen_grenze : wochenGeoeffnetGenuegt ⟨2026, 12, 13⟩ 47 0 = .ja ∧ wochenGeoeffnetGenuegt ⟨2026, 12, 13⟩ 46 0 = .nein ∧
+    wochenGeoeffnetGenuegt ⟨2026, 12, 13⟩ 46 1 = .ja ∧ wochenGeoeffnetGenuegt ⟨2023, 8, 31⟩ 46 0 = .offen ∧
+    wochenGeoeffnetGenuegt ⟨2023, 9, 1⟩ 46 0 = .nein := by decide
 
 /-- Ausgewiesen (Rechnung aus 47 und 52; Lesart, Annahme 2): Bei 52 Wochen im Arbeitsjahr dürfen höchstens fünf Wochen ohne eigenen Betrieb und ohne übergreifendes
     Angebot bleiben. -/
-theorem ferien_hoechstens_fuenf (ohne : Nat) (h : 5 < ohne) (eigene uebergreifend : Nat) (hg : eigene + uebergreifend + ohne = 52) :
-    wochenGeoeffnetGenuegt eigene uebergreifend = false := by
-  unfold wochenGeoeffnetGenuegt
-  simp only [decide_eq_false_iff_not]
-  omega
+theorem ferien_hoechstens_fuenf (stichtag : Datum) (hs : Datum.lt stichtag ⟨2023, 9, 1⟩ = false) (ohne : Nat) (h : 5 < ohne)
+    (eigene uebergreifend : Nat) (hg : eigene + uebergreifend + ohne = 52) :
+    wochenGeoeffnetGenuegt stichtag eigene uebergreifend = .nein := by
+  have : ¬ 47 ≤ eigene + uebergreifend := by omega
+  simp [wochenGeoeffnetGenuegt, hs, this]
 
 /-- Die Art der Gruppe für die Öffnungszeiten (§ 9 Abs 1): Krabbelstuben- und Kindergartengruppen einerseits, Hortgruppen andererseits. -/
 inductive Art where
@@ -248,6 +262,12 @@ inductive Beitragsart where
   /-- § 3 Abs 8: Für betriebliche Einrichtungen gelten Abs 3b und § 27 nicht; bei Hort oder nach dem Schuleintritt regelt das Gesetz den
       Beitrag deshalb nicht. -/
   | betrieblicheEinrichtungNichtGeregelt
+  /-- Die Angaben widersprechen sich: Ein Besuch zur Erfüllung der Kindergartenpflicht (§ 3a Abs 1) setzt ein Kind vor dem
+      Schuleintritt in einem Kindergarten voraus (vorzeitiger Schulbesuch nimmt aus). -/
+  | widerspruechlicheEingaben
+  /-- Stichtag vor dem 1. September 2024: Damals galt eine andere Beitragsfreiheit (ab dem 30. Lebensmonat, nur mit Hauptwohnsitz in
+      Oberösterreich), die nicht modelliert ist. -/
+  | aeltereFassung
   deriving DecidableEq, Repr
 
 /-- Der Rechtsträger im Sinn des § 3 Abs 7 und 8. -/
@@ -258,14 +278,19 @@ inductive Traeger where
   | betrieblich
   deriving DecidableEq, Repr
 
-/-- § 3 Abs 3a, 3b, 7 und 8, § 27 Abs 1a Satz 2: Was für einen Zeitpunkt des Besuchs verlangt werden darf. `vorSchuleintritt`: das Kind
-    besucht noch keine Schule; `minute`: Minute ab Mitternacht (13:00 Uhr = 780; ein Besuch über 13:00 Uhr hinaus ist davor und
-    danach verschieden zu beurteilen); `verpflichtend`: der Besuch dient der Kindergartenpflicht (§ 3a). § 27 Abs 1a gilt nur für
-    Einrichtungen, die weder frei noch betrieblich sind (§ 3 Abs 7 und 8); bei den anderen folgt das Ergebnis auch für den Pflichtbesuch
-    aus Abs 3a. Der Kostenbeitrag bei unregelmäßigem Besuch ohne Rechtfertigung (§ 27 Abs 1a Satz 1) ist nicht abgebildet. Die Funktion prüft nicht, ob die Eingaben zusammenpassen
-    (ein verpflichtender Besuch findet nicht in einem Hort statt). -/
-def beitragsart (t : Traeger) (e : Einrichtung) (vorSchuleintritt : Bool) (minute : Nat) (verpflichtend : Bool) : Beitragsart :=
-  if t = .sonstig ∧ verpflichtend = true then .keinElternbeitragWegenPflicht
+/-- § 3 Abs 3a, 3b, 7 und 8, § 27 Abs 1a Satz 2: Was für einen Zeitpunkt des Besuchs verlangt werden darf. `stichtag`: der Tag des
+    Besuchs (vor dem 1. September 2024 `aeltereFassung`); `vorSchuleintritt`: das Kind besucht noch keine Schule; `minute`: Minute ab
+    Mitternacht (13:00 Uhr = 780; ein Besuch über 13:00 Uhr hinaus ist davor und danach verschieden zu beurteilen); `verpflichtend`: der
+    Besuch dient der Kindergartenpflicht (§ 3a). § 27 Abs 1a gilt nur für Einrichtungen, die weder frei noch betrieblich sind (§ 3 Abs 7
+    und 8); bei den anderen folgt das Ergebnis auch für den Pflichtbesuch aus Abs 3a. Widersprechen sich die Angaben (verpflichtend,
+    aber kein Kindergarten oder schon in der Schule), ist das Ergebnis `widerspruechlicheEingaben`; Sonderformen nach § 23 sind als
+    Einrichtung nicht abgebildet. Der Kostenbeitrag bei unregelmäßigem Besuch ohne Rechtfertigung (§ 27 Abs 1a Satz 1) ist nicht
+    abgebildet. -/
+def beitragsart (stichtag : Datum) (t : Traeger) (e : Einrichtung) (vorSchuleintritt : Bool) (minute : Nat) (verpflichtend : Bool) :
+    Beitragsart :=
+  if verpflichtend = true ∧ (e ≠ .kindergarten ∨ vorSchuleintritt = false) then .widerspruechlicheEingaben
+  else if Datum.lt stichtag ⟨2024, 9, 1⟩ then .aeltereFassung
+  else if t = .sonstig ∧ verpflichtend = true then .keinElternbeitragWegenPflicht
   else if t = .frei ∧ verpflichtend = false then .freieEinrichtungNichtGeregelt
   else if (e = .krabbelstube ∨ e = .kindergarten) ∧ vorSchuleintritt = true then
     (if minute < 780 then .beitragsfrei else .nachmittagstarif)
@@ -274,36 +299,48 @@ def beitragsart (t : Traeger) (e : Einrichtung) (vorSchuleintritt : Bool) (minut
     | .frei => .freieEinrichtungNichtGeregelt
     | .betrieblich => .betrieblicheEinrichtungNichtGeregelt
 
-/-- Beispiele (alle Ausgänge, die 13-Uhr-Grenze beidseitig). -/
+/-- Beispiele (alle Ausgänge, die 13-Uhr-Grenze und der 1. September 2024 beidseitig). -/
 theorem beitragsart_beispiele :
-    beitragsart .sonstig .kindergarten true 779 false = .beitragsfrei ∧
-    beitragsart .sonstig .kindergarten true 780 false = .nachmittagstarif ∧
-    beitragsart .sonstig .kindergarten true 780 true = .keinElternbeitragWegenPflicht ∧
-    beitragsart .sonstig .hort true 600 false = .kostenbeitrag ∧
-    beitragsart .sonstig .kindergarten false 600 false = .kostenbeitrag ∧
-    beitragsart .frei .kindergarten true 600 false = .freieEinrichtungNichtGeregelt ∧
-    beitragsart .frei .kindergarten true 600 true = .beitragsfrei ∧
-    beitragsart .betrieblich .krabbelstube true 600 false = .beitragsfrei ∧
-    beitragsart .betrieblich .kindergarten true 600 true = .beitragsfrei ∧
-    beitragsart .betrieblich .hort true 600 false = .betrieblicheEinrichtungNichtGeregelt := by decide
+    beitragsart ⟨2026, 12, 13⟩ .sonstig .kindergarten true 779 false = .beitragsfrei ∧
+    beitragsart ⟨2026, 12, 13⟩ .sonstig .kindergarten true 780 false = .nachmittagstarif ∧
+    beitragsart ⟨2026, 12, 13⟩ .sonstig .kindergarten true 780 true = .keinElternbeitragWegenPflicht ∧
+    beitragsart ⟨2026, 12, 13⟩ .sonstig .hort true 600 false = .kostenbeitrag ∧
+    beitragsart ⟨2026, 12, 13⟩ .sonstig .kindergarten false 600 false = .kostenbeitrag ∧
+    beitragsart ⟨2026, 12, 13⟩ .frei .kindergarten true 600 false = .freieEinrichtungNichtGeregelt ∧
+    beitragsart ⟨2026, 12, 13⟩ .frei .kindergarten true 600 true = .beitragsfrei ∧
+    beitragsart ⟨2026, 12, 13⟩ .betrieblich .krabbelstube true 600 false = .beitragsfrei ∧
+    beitragsart ⟨2026, 12, 13⟩ .betrieblich .kindergarten true 600 true = .beitragsfrei ∧
+    beitragsart ⟨2026, 12, 13⟩ .betrieblich .hort true 600 false = .betrieblicheEinrichtungNichtGeregelt ∧
+    beitragsart ⟨2024, 8, 31⟩ .sonstig .krabbelstube true 600 false = .aeltereFassung ∧
+    beitragsart ⟨2024, 9, 1⟩ .sonstig .krabbelstube true 600 false = .beitragsfrei := by decide
 
-/-- Ausgewiesen (entfaltet die Definition): In einer weder freien noch betrieblichen Einrichtung wird für den verpflichtenden
-    Kindergartenbesuch kein Elternbeitrag verlangt (§ 27 Abs 1a Satz 2). -/
-theorem pflicht_sonstig_ohne_elternbeitrag (e : Einrichtung) (v : Bool) (m : Nat) :
-    beitragsart .sonstig e v m true = .keinElternbeitragWegenPflicht := by
-  simp [beitragsart]
+/-- § 3a Abs 1 mit § 27 Abs 1a: Ein ‚verpflichtender‘ Besuch eines Schulkinds, im Hort oder in der Krabbelstube widerspricht sich; das
+    Modell nennt dann keinen Beitrag. -/
+theorem beitragsart_widerspruch :
+    beitragsart ⟨2026, 12, 13⟩ .sonstig .kindergarten false 840 true = .widerspruechlicheEingaben ∧
+    beitragsart ⟨2026, 12, 13⟩ .sonstig .hort false 840 true = .widerspruechlicheEingaben ∧
+    beitragsart ⟨2026, 12, 13⟩ .sonstig .hort true 600 true = .widerspruechlicheEingaben ∧
+    beitragsart ⟨2026, 12, 13⟩ .frei .krabbelstube true 600 true = .widerspruechlicheEingaben := by decide
+
+/-- Ausgewiesen (entfaltet die Definition): In einer weder freien noch betrieblichen Einrichtung wird ab dem 1. September 2024 für den
+    verpflichtenden Kindergartenbesuch kein Elternbeitrag verlangt (§ 27 Abs 1a Satz 2). -/
+theorem pflicht_sonstig_ohne_elternbeitrag (d : Datum) (hd : Datum.lt d ⟨2024, 9, 1⟩ = false) (m : Nat) :
+    beitragsart d .sonstig .kindergarten true m true = .keinElternbeitragWegenPflicht := by
+  simp [beitragsart, hd]
 
 /-- Gegenfall: Bei freien und betrieblichen Einrichtungen ergibt auch Pflichtzeit ab 13:00 Uhr den Nachmittagstarif. -/
-example : beitragsart .frei .kindergarten true 840 true = .nachmittagstarif ∧
-    beitragsart .betrieblich .kindergarten true 840 true = .nachmittagstarif := by decide
+example : beitragsart ⟨2026, 12, 13⟩ .frei .kindergarten true 840 true = .nachmittagstarif ∧
+    beitragsart ⟨2026, 12, 13⟩ .betrieblich .kindergarten true 840 true = .nachmittagstarif := by decide
 
-/-- Ausgewiesen (entfaltet die Definition): Vor dem Schuleintritt ist der Besuch von Krabbelstube oder Kindergarten einer nicht freien Einrichtung außerhalb der Pflicht bis
-    12:59 Uhr beitragsfrei. -/
-theorem vor_dreizehn_beitragsfrei (t : Traeger) (ht : t ≠ .frei) (e : Einrichtung) (h : e ≠ .hort) (m : Nat) (hm : m < 780) :
-    beitragsart t e true m false = .beitragsfrei := by
-  cases e <;> simp [beitragsart, hm, ht] at h ⊢
+/-- Ausgewiesen (entfaltet die Definition): Ab dem 1. September 2024 ist der Besuch von Krabbelstube oder Kindergarten einer nicht freien
+    Einrichtung vor dem Schuleintritt außerhalb der Pflicht bis 12:59 Uhr beitragsfrei. -/
+theorem vor_dreizehn_beitragsfrei (d : Datum) (hd : Datum.lt d ⟨2024, 9, 1⟩ = false) (t : Traeger) (ht : t ≠ .frei) (e : Einrichtung)
+    (h : e ≠ .hort) (m : Nat) (hm : m < 780) :
+    beitragsart d t e true m false = .beitragsfrei := by
+  cases e <;> simp [beitragsart, hd, hm, ht] at h ⊢
 
 /-- Beispiel: `ferien_hoechstens_fuenf` mit sechs Wochen ohne Betrieb und Angebot. -/
-example : wochenGeoeffnetGenuegt 46 0 = false := ferien_hoechstens_fuenf 6 (by decide) 46 0 rfl
+example : wochenGeoeffnetGenuegt ⟨2026, 12, 13⟩ 46 0 = .nein :=
+  ferien_hoechstens_fuenf ⟨2026, 12, 13⟩ (by decide) 6 (by decide) 46 0 rfl
 
 end AustrianLawLean.OoeKBBG.Betrieb

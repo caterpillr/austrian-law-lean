@@ -1,12 +1,13 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Pflichtschablone
 
 /-!
 # Gruppengrößen in Oberösterreichs Kinderbildungs- und -betreuungseinrichtungen (§ 7 Oö. KBBG)
 
 Fassung: RIS, Landesrecht Oberösterreich, geltende Fassung am 13. Dezember 2026, am 22. Dezember 2026 erneut mit
 der Gesamtfassung verglichen (CC BY 4.0). Oö. Kinderbildungs- und
--betreuungsgesetz (Oö. KBBG, Gesetzesnummer 20000460): § 7 (`LOO40024980`, seit 24. Mai 2024, mit dem Vermerk „bis 2028-08-31“ im
+-betreuungsgesetz (Oö. KBBG, Gesetzesnummer 20000460): § 7 (`LOO40024980`, seit 24. Mai 2024, mit dem Vermerk ‚bis 2028-08-31‘ im
 RIS; die Fassung ab 1. September 2028 ist als `LOO40026859` kundgemacht und gilt am Stichtag 13. Dezember 2026 nicht), Artikel III
 Abs 5 LGBl Nr 56/2023 (`LOO40024232`) und Artikel II Abs 4 LGBl Nr 45/2024 (`LOO40024978`).
 
@@ -59,7 +60,7 @@ oder Lesart.
   gleichzeitig da sind. Elf gleichzeitig Betreute deckt Abs 5 nicht.
 * **Aufteilen führt zu kleinen Gruppen (`aufteilung_unter_mindest_formen`, `elf_krabbelkinder`):** § 7 Abs 4 verlangt bei Überschreiten der
   Höchstzahl möglichst gleich große Gruppen, soweit nicht Abs 5 bis 7 anzuwenden sind. **Unter der Annahme** der gleichmäßigen Aufteilung
-  auf zwei Gruppen (und ohne Abs 5 bis 7) unterschreitet bei 7 der 12 Organisationsformen die kleinere Gruppe die Mindestzahl, sobald
+  auf zwei Gruppen derselben Organisationsform (§ 7 Abs 4 schreibt die Form nicht vor; ohne Abs 5 bis 7) unterschreitet bei 7 der 12 Organisationsformen die kleinere Gruppe die Mindestzahl, sobald
   genau ein Kind über der Höchstzahl liegt (Stichtag 13. Dezember 2026; etwa elf Krabbelstubenkinder ohne geteilte Plätze: Gruppen zu
   6 und 5). Dann bleibt die Überschreitung nach Abs 6 oder die Zustimmung nach Abs 8.
 * **Aufteilung hält die Höchstzahl (`aufteilung_haelt_hoechstzahl`):** Die gleichmäßige Aufteilung auf `gruppenzahl` Gruppen
@@ -80,6 +81,7 @@ drei Jahren tatsächlich in der Gruppe sind.
 
 ## Nicht modelliert
 
+* Aufnahme der Kinder, Bewilligung, Aufsicht (§ 25) und Finanzierung (6. Abschnitt) der Einrichtungen sowie Strafen.
 * Die Zustimmung der Bildungsdirektion selbst und ihre Voraussetzungen (Abs 6 Satz 1: Notwendigkeit, personelle und räumliche
   Voraussetzungen; Abs 7 Satz 2; Abs 8 Satz 2): nur als Ausgang `unterMindestzahl` bzw. `ueberHoechstzahl` benannt.
 * Dass bei Überschreitung nach Abs 6 Satz 2 die maximale Zahl der Kinder mit Beeinträchtigung und der unter dreijährigen Kinder nicht
@@ -173,20 +175,15 @@ def Form.hoechst (f : Form) (stichtag : Datum) : Nat :=
     if Datum.le stichtag ⟨2025, 8, 31⟩ then 23 else if Datum.le stichtag ⟨2028, 8, 31⟩ then 22 else 21
   | _ => f.hoechstTabelle
 
-/-- Hilfssatz: Transitivität der kalendarischen Ordnung. -/
-theorem le_trans' {a b c : Datum} (h1 : Datum.le a b = true) (h2 : Datum.le b c = true) : Datum.le a c = true := by
-  simp only [Datum.le, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at *
-  omega
-
 /-- Befund: Die Höchstzahl wird mit späterem Stichtag nie größer (für jede Form und jedes Paar von Stichtagen). -/
 theorem hoechst_fallend (f : Form) (d1 d2 : Datum) (h : Datum.le d1 d2 = true) :
     f.hoechst d2 ≤ f.hoechst d1 := by
   cases f <;> simp only [Form.hoechst, Form.hoechstTabelle, Nat.le_refl]
   all_goals
     by_cases a2 : Datum.le d2 ⟨2025, 8, 31⟩ = true
-    · simp [a2, le_trans' h a2]
+    · simp [a2, Pflichtschablone.le_trans h a2]
     · by_cases b2 : Datum.le d2 ⟨2028, 8, 31⟩ = true
-      · by_cases a1 : Datum.le d1 ⟨2025, 8, 31⟩ = true <;> simp [a2, b2, a1, le_trans' h b2]
+      · by_cases a1 : Datum.le d1 ⟨2025, 8, 31⟩ = true <;> simp [a2, b2, a1, Pflichtschablone.le_trans h b2]
       · by_cases a1 : Datum.le d1 ⟨2025, 8, 31⟩ = true <;> by_cases b1 : Datum.le d1 ⟨2028, 8, 31⟩ = true <;>
           simp [a2, b2, a1, b1]
 
@@ -206,6 +203,10 @@ theorem andere_formen_stufen :
 theorem mindest_le_hoechst (f : Form) (d : Datum) : f.mindest ≤ f.hoechst d := by
   cases f <;> simp only [Form.mindest, Form.hoechst, Form.hoechstTabelle] <;> (try split) <;> (try split) <;> omega
 
+/-- § 7 Abs 1: Die zwölf Paare aus Mindest- und Höchstzahl der Tabelle (ohne Übergangsregel), Z 1 bis 12. -/
+theorem tabelle_mindest_hoechst : Form.alle.map (fun f => (f.mindest, f.hoechstTabelle)) =
+    [(6, 10), (10, 21), (10, 23), (11, 18), (11, 21), (12, 20), (6, 8), (10, 20), (10, 15), (5, 12), (5, 8), (6, 8)] := by decide
+
 /-! ## Überschreitung und Unterschreitung (Abs 6 bis 8) -/
 
 /-- § 7 Abs 6 Satz 1 und 2: Um wie viele Kinder die Höchstzahl mit Zustimmung der Bildungsdirektion überschritten werden darf: um
@@ -223,7 +224,11 @@ theorem integration_ueberschreitung_unabhaengig (u : Bool) :
     Form.ueberschreitung .integrationKrabbelstube u = 1 ∧ Form.ueberschreitung .integrationEinKind u = 1 ∧
     Form.ueberschreitung .integrationZweiBisVier u = 1 := ⟨rfl, rfl, rfl⟩
 
-/-- Die Lage einer Gruppe mit `n` Kindern nach § 7. Es gibt keinen Ausgang „unzulässig“: Jede Abweichung ist nur mit Zustimmung der
+/-- § 7 Abs 6: Das Ausmaß der Überschreitung je Form, ohne und mit Kindern unter drei Jahren. -/
+theorem tabelle_ueberschreitung : Form.alle.map (fun f => (f.ueberschreitung false, f.ueberschreitung true)) =
+    [(2, 2), (2, 2), (2, 2), (2, 1), (2, 1), (2, 1), (1, 1), (1, 1), (1, 1), (2, 2), (2, 2), (2, 1)] := by decide
+
+/-- Die Lage einer Gruppe mit `n` Kindern nach § 7. Es gibt keinen Ausgang ‚unzulässig‘: Jede Abweichung ist nur mit Zustimmung der
     Bildungsdirektion möglich (Abs 6 bis 8; deren Voraussetzungen und ihr Vorliegen sind hier nicht modelliert). -/
 inductive Belegung where
   /-- Mindestzahl bis Höchstzahl: nach der Gesamtzahl ohne Zustimmung; die Zusammensetzung der Gruppe ist nicht geprüft. -/
@@ -359,6 +364,7 @@ theorem vs_teilung_grenzen :
 example : teilungErlaubt .alterserweitertU3 ⟨2026, 12, 13⟩ 2 18 .ja = .ja ∧
     teilungErlaubt .alterserweitertU3 ⟨2026, 12, 13⟩ 2 19 .ja = .nein ∧
     teilungErlaubt .hort ⟨2026, 12, 13⟩ 5 23 .offen = .ja ∧ teilungErlaubt .hort ⟨2026, 12, 13⟩ 6 23 .offen = .nein ∧
+    teilungErlaubt .hort ⟨2026, 12, 13⟩ 5 24 .offen = .nein ∧
     teilungErlaubt .heilpaedagogischerHort ⟨2026, 12, 13⟩ 2 12 .offen = .ja ∧
     teilungErlaubt .heilpaedagogischerHort ⟨2026, 12, 13⟩ 2 13 .offen = .nein := by decide
 
@@ -376,8 +382,9 @@ theorem gruppenzahl_minimal (n h k : Nat) (hh : 0 < h) (hk : n ≤ k * h) : grup
     omega
   omega
 
-/-- § 7 Abs 4 Satz 2 („möglichst gleich große Gruppen“): Die größte Gruppe bei gleichmäßiger Aufteilung von `n` Kindern auf `k` Gruppen. -/
-def groessteGruppe (n k : Nat) : Nat := (n + k - 1) / k
+/-- § 7 Abs 4 Satz 2 („möglichst gleich große Gruppen“): Die größte Gruppe bei gleichmäßiger Aufteilung von `n` Kindern auf `k` Gruppen;
+    dieselbe aufrundende Teilung wie `gruppenzahl`. -/
+def groessteGruppe (n k : Nat) : Nat := gruppenzahl n k
 
 /-- Die kleinste Gruppe bei gleichmäßiger Aufteilung von `n` Kindern auf `k` Gruppen. -/
 def kleinsteGruppe (n k : Nat) : Nat := n / k
@@ -404,19 +411,20 @@ theorem aufteilung_haelt_hoechstzahl (n h : Nat) (hh : 0 < h) :
     have hr := gruppenzahl_reicht n h hh
     have hr' : n ≤ h * gruppenzahl n h := by rw [Nat.mul_comm]; exact hr
     unfold groessteGruppe
+    change (n + gruppenzahl n h - 1) / gruppenzahl n h ≤ h
     have : (n + gruppenzahl n h - 1) / gruppenzahl n h < h + 1 := by
       rw [Nat.div_lt_iff_lt_mul hk]
       rw [Nat.add_mul, Nat.one_mul]
       omega
     omega
 
-/-- Gleichmäßige Aufteilung der Kinder einer Form auf zwei Gruppen, wenn die Höchstzahl um genau ein Kind überschritten ist: Liegt die
+/-- Gleichmäßige Aufteilung der Kinder einer Form auf zwei Gruppen derselben Organisationsform, wenn die Höchstzahl um genau ein Kind überschritten ist: Liegt die
     kleinere Gruppe unter der Mindestzahl? -/
 def halbierungUnterMindest (f : Form) (d : Datum) : Bool :=
   decide (kleinsteGruppe (f.hoechst d + 1) 2 < f.mindest)
 
-/-- Befund (Stichtag 13. Dezember 2026): Bei 7 der 12 Formen führt die gleichmäßige Aufteilung von „Höchstzahl plus eins“ Kindern auf
-    zwei Gruppen zu einer Gruppe unter der Mindestzahl, und zwar bei Krabbelstube, alterserweiterter Gruppe mit Kindern unter drei
+/-- Befund (Stichtag 13. Dezember 2026): Bei 7 der 12 Formen führt die gleichmäßige Aufteilung von ‚Höchstzahl plus eins‘ Kindern auf
+    zwei Gruppen derselben Organisationsform zu einer Gruppe unter der Mindestzahl, und zwar bei Krabbelstube, alterserweiterter Gruppe mit Kindern unter drei
     Jahren (Z 4 und Z 6), Integrationsgruppen in Krabbelstube und mit zwei bis vier Kindern mit Beeinträchtigung sowie bei den
     heilpädagogischen Formen mit schwerster Beeinträchtigung und der alterserweiterten heilpädagogischen Gruppe. Unter der Annahme
     des Dateikopfs (gleichmäßige Aufteilung, ohne Abs 5 bis 7). -/
@@ -425,7 +433,7 @@ theorem aufteilung_unter_mindest_formen :
       [.krabbelstube, .alterserweitertU3, .alterserweitertVsU3, .integrationKrabbelstube, .integrationZweiBisVier,
        .heilpaedagogischSchwerste, .alterserweitertHeilpaedagogisch] := by decide
 
-/-- Beispiel: 11 Kinder in einer Krabbelstube. Die Höchstzahl 10 ist überschritten; zwei Gruppen ergeben 6 und 5 Kinder, die kleinere
+/-- Beispiel: 11 Kinder in einer Krabbelstube. Die Höchstzahl 10 ist überschritten; zwei Krabbelstubengruppen ergeben 6 und 5 Kinder, die kleinere
     liegt unter der Mindestzahl 6 (Abs 8: nur mit Zustimmung); eine einzige Gruppe mit 11 gleichzeitig Betreuten ist eine Überschreitung nach Abs 6 (Abs 5 Z 1 hilft
     dabei nicht, `krabbelstube_teilung_grenzen`). -/
 theorem elf_krabbelkinder :
@@ -433,7 +441,7 @@ theorem elf_krabbelkinder :
     belegung .krabbelstube ⟨2026, 12, 13⟩ true (kleinsteGruppe 11 2) = .unterMindestzahl ∧
     belegung .krabbelstube ⟨2026, 12, 13⟩ true 11 = .ueberHoechstzahl := by decide
 
-/-- Gegenbeispiel zur Annahme: Bei einer Kindergartengruppe (Höchstzahl 22 am 13. Dezember 2026) ergibt „Höchstzahl plus eins“ zwei
+/-- Gegenbeispiel zur Annahme: Bei einer Kindergartengruppe (Höchstzahl 22 am 13. Dezember 2026) ergibt ‚Höchstzahl plus eins‘ zwei
     Gruppen mit 11 und 12 Kindern, beide mindestens bei der Mindestzahl 10: Dort ist die Aufteilung unproblematisch. -/
 theorem dreiundzwanzig_kindergartenkinder :
     gruppenzahl 23 22 = 2 ∧ kleinsteGruppe 23 2 = 11 ∧

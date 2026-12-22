@@ -18,8 +18,8 @@ Kindergarten am Nachmittag? Darf die Krabbelstube elf Kinder in einer Gruppe fü
 
 ## Was der Fall zeigt
 
-* **Der 1. September ist offen (`lena_pflicht`):** Nach der Ablaufregel für „bis zum 31. August“ wäre Lena 2026 pflichtig, zählt man
-  erst mit dem Geburtstag, 2027. Eine am 2. September 2021 geborene Schwester wäre nach beiden Lesarten erst 2027 pflichtig
+* **Der 1. September ist offen (`lena_pflicht`):** Nach der Ablaufregel für „bis zum 31. August“ (dafür spricht die neuere
+  Rechtsprechung zum Alter, VwGH 95/08/0240, zu einem anderen Gesetz) wäre Lena 2026 pflichtig, zählt man erst mit dem Geburtstag, 2027. Eine am 2. September 2021 geborene Schwester wäre nach beiden Lesarten erst 2027 pflichtig
   (`lena_und_schwester`).
 * **Die Frist läuft (`abmeldung_frist`):** Tritt die Pflicht 2026 ein, wäre die Abmeldung am 15. Juli 2026 noch fristgerecht, am
   16. Juli nach der Grundregel nicht mehr (§ 3b Abs 1: ‚grundsätzlich‘ bis 15. Juli; ob eine spätere Abmeldung zulässig ist, sagt das
@@ -30,8 +30,8 @@ Kindergarten am Nachmittag? Darf die Krabbelstube elf Kinder in einer Gruppe fü
   nachmittags freiwillig bleibt, zahlt ab 13:00 Uhr den Nachmittagstarif. Ob Lenas Besuch 2026 verpflichtend ist, ist offen
   (`lena_pflicht`); bis 13:00 Uhr zahlen die Eltern in beiden Lesarten nichts (§ 3 Abs 3a).
 * **Elf angemeldete Krabbelstubenkinder (`jonas_krabbelstube`):** Ein geteilter Platz genügt (§ 7 Abs 5 Z 1). Wären alle elf
-  gleichzeitig da, wäre die Höchstzahl überschritten (Zustimmung nach Abs 6); eine Teilung in zwei Gruppen ergäbe 6 und 5 Kinder, die
-  kleinere unter der Mindestzahl (Zustimmung nach Abs 8).
+  gleichzeitig da, wäre die Höchstzahl überschritten (Zustimmung nach Abs 6); eine Teilung in zwei Krabbelstubengruppen ergäbe 6 und 5
+  Kinder, die kleinere unter der Mindestzahl (Zustimmung nach Abs 8).
 
 ## Verwendete Normen
 
@@ -42,7 +42,7 @@ RIS, geltende Fassung am 13. Dezember 2026 (am 22. Dezember 2026 erneut verglich
 ## Nicht modelliert
 
 * Die Entscheidung der Bildungsdirektion über die Abmeldung (§ 3b Abs 2), die Höhe des Nachmittagstarifs (Elternbeitragsverordnung),
-  die Zustimmung der Bildungsdirektion zur Überschreitung, der Kindergarten der Hauptwohnsitzgemeinde, die Zusammensetzung der
+  die Zustimmung der Bildungsdirektion zur Überschreitung, Aufnahme, Bewilligung, Aufsicht, Finanzierung und Strafen, der Kindergarten der Hauptwohnsitzgemeinde, die Zusammensetzung der
   Gruppe (§ 7).
 * Jonas ist 2026 noch nicht kindergartenpflichtig (`jonas_nicht_pflichtig`); die Krabbelstube ist für ihn freiwillig (§ 3 Abs 3).
 
@@ -77,7 +77,7 @@ theorem abmeldung_frist :
     Kindergartenpflicht.abmeldungFristgerecht ⟨2026, 7, 16⟩ 2027 = .ja := by decide +kernel
 
 /-- Die Voraussetzungen der Abmeldung sind offen, solange niemand die Wertungen entschieden hat; steht fest, dass kein Grund nach Z 1
-    vorliegt und die Standards fehlen, ist es „nein“. -/
+    vorliegt und die Standards fehlen, ist es ‚nein‘. -/
 theorem abmeldung_offen :
     ({} : Kindergartenpflicht.Abmeldung).voraussetzungen = .offen ∧
     ({ Kindergartenpflicht.beispielOhneZ1 with standardsSichergestellt := .nein } : Kindergartenpflicht.Abmeldung).voraussetzungen
@@ -87,8 +87,8 @@ theorem abmeldung_offen :
 /-- Was für Lena verlangt werden darf: im verpflichtenden Besuch am Vormittag nichts, bei freiwilligem Verbleib um 14:00 Uhr (Minute
     840) der Nachmittagstarif. -/
 theorem beitrag_lena :
-    Betrieb.beitragsart .sonstig .kindergarten true 600 true = .keinElternbeitragWegenPflicht ∧
-    Betrieb.beitragsart .sonstig .kindergarten true 840 false = .nachmittagstarif := by decide
+    Betrieb.beitragsart ⟨2026, 12, 13⟩ .sonstig .kindergarten true 600 true = .keinElternbeitragWegenPflicht ∧
+    Betrieb.beitragsart ⟨2026, 12, 13⟩ .sonstig .kindergarten true 840 false = .nachmittagstarif := by decide
 
 /-- Jonas’ Krabbelstube mit elf angemeldeten Kindern: elf Kinder auf zehn Plätzen brauchen einen geteilten Platz, mit zehn gleichzeitig
     Betreuten erlaubt; wären alle elf

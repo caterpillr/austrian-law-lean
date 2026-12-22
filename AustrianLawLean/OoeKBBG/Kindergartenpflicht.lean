@@ -1,4 +1,5 @@
 import AustrianLawLean.SchPflG.Schulpflicht
+import AustrianLawLean.NOeKGG.Anschluss
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
 import AustrianLawLean.Grundlagen.Fristende
 
@@ -41,6 +42,10 @@ Zitate:
   Kinderbildungs- und -betreuungseinrichtung besuchen, sowie die Namen und den jeweiligen Hauptwohnsitz ihrer Eltern bis zum
   15. Oktober eines jeden Jahres mitzuteilen.“
 
+**Ältere Fassung** (bis 14. März 2019, § 3a, `LOO40018166`): Pflichtig war, wer „vor dem 1. September des jeweiligen Jahres das 5.
+Lebensjahr vollendet“ hatte und im Folgejahr schulpflichtig wurde. Diese Fassung ist nicht modelliert; für Arbeitsjahre vor 2019
+antwortet `lage` mit `vorGeltendemRecht`.
+
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Der Beginn der Schulpflicht kommt aus
 `SchPflG/Schulpflicht.lean` (§ 2 Abs 1 SchPflG), das Lebensjahr nach `Grundlagen/Lebensalter.lean`.
 
@@ -57,13 +62,15 @@ Elternbeitragsverordnung), beide zum Gastbeitrag und nicht zu den hier modellier
 
 * **Für den 1. September entscheidet das Gesetz den Beginn nicht (`beginn_lesarten_verschieden_gdw`, `lage`):** Ob ein am 1. September geborenes
   Kind „bis zum 31. August“ das 5. Lebensjahr vollendet hat, hängt an der Zählweise. Genau für diesen Geburtstag gehen die beiden
-  Lesarten auseinander; das Modell antwortet dort `stichtagOffen`. Nach der Ablaufregel (Annahme 2) beginnt die Pflicht ein Jahr früher
-  und endet mit dem Schulbeginn; nach der Gegenlesart läge das einzige Pflichtjahr in dem Arbeitsjahr, in dem nach `SchPflG/` schon die
-  Schulpflicht beginnt.
+  Lesarten auseinander; das Modell antwortet dort `stichtagOffen`. Die neuere Rechtsprechung zum Alter (VwGH 95/08/0240, 1996, zu einem
+  anderen Gesetz) spricht für die Ablaufregel, also für den früheren Beginn; sie nennt selbst VwGH 2601/1977 (1978, Rechtsverlust beim
+  Familienbeihilfenanspruch) als abweichend.
+* **Abweichung von anderen Modulen:** `Grundlagen/Lebensalter.lean`, `SchPflG/Schulpflicht.lean` und `NOeKGG/Anschluss.lean` (für den
+  wortgleichen Art 5 Abs 1 der Vereinbarung nach Art. 15a B-VG, dort als Annahme) entscheiden den 1. September nach der Ablaufregel.
+  Hier bleibt er offen, weil zu § 3a keine Entscheidung ergangen ist und die Rechtsprechung zum Alter nicht einheitlich ist. Auch der
+  Schulbeginn (`schulbeginnJahr`) wird hier nach der Ablaufregel gerechnet; für die Gegenlesart ist er nicht nachgerechnet.
 * **Keine Überschneidung bei sicherer Pflicht (`kein_zugleich_pflichtig`):** Wer nach beiden Lesarten kindergartenpflichtig ist, ist in diesem
   Jahr noch nicht schulpflichtig (ohne den Wunsch nach dem Mutter-Kind-Pass-Termin, § 2 Abs 2 SchPflG, und ohne vorzeitigen Schulbesuch).
-  Für die am 1. September Geborenen gilt das nur unter der Ablaufregel: Nach der Gegenlesart fiele ihr Pflichtjahr in das Jahr des
-  Schulbeginns.
 * **Fünf Wochen Urlaub (`urlaub_grenze`):** Die Z 3 deckt höchstens fünf Wochen. Weil die Aufzählung „insbesondere“ gilt, folgt aus
   einer längeren Abwesenheit allein noch nicht, dass sie ungerechtfertigt ist.
 * **Abmeldung (ausgewiesen: `abmeldung_ohne_grund_nein`, `abmeldung_offen_beispiel`):** Die Voraussetzungen des § 3b Abs 1 sind unbestimmte
@@ -73,16 +80,21 @@ Elternbeitragsverordnung), beide zum Gastbeitrag und nicht zu den hier modellier
 
 **Annahmen:** (1) Arbeitsjahr nach § 8 Abs 1 Oö. KBBG (`LOO40024240`: „Das Arbeitsjahr von Kinderbildungs- und -betreuungseinrichtungen beginnt
 jeweils am 1. September und dauert bis zum 31. August des Folgejahres.“); es wird mit dem Kalenderjahr bezeichnet, in dem es beginnt.
-(2) Vollendung des Lebensjahres: Die erste Lesart ist die Ablaufregel für „bis zum“-Stichtage (`Datum.vollendetBisAblauf`,
-VwGH 95/08/0240, dort zu einem anderen Gesetz, hier **Analogie**; ebenso `SchPflG/Schulpflicht.lean`), die Gegenlesart zählt das Lebensjahr
-erst mit dem Geburtstag als vollendet. Auch dafür gibt es einen Rechtssatz, zur Strafmündigkeit, hier ebenso nur **Analogie**:
-VwGH 84/03/0354 (`ECLI:AT:VWGH:1985:1984030354.X02`): »Ein Lebensjahr wird am Geburtstag vollendet«. Beide stehen in
-`Grundlagen/Lebensalter.lean`; zu § 3a Oö. KBBG ist keiner ergangen, deshalb bleibt der 1. September offen. „Bis zum 31. August nach Vollendung des sechsten Lebensjahres“ wird in beiden als der erste
-31. August nach der jeweiligen Vollendung gelesen (**Lesart** für den Fall, dass die Vollendung auf den 31. August selbst fällt).
+(2) Vollendung des Lebensjahres: Die erste Lesart ist die Ablaufregel für ‚bis zum‘-Stichtage (`Datum.vollendetBisAblauf`,
+VwGH 95/08/0240, `ECLI:AT:VWGH:1996:1995080240.X02`, dort zu einem anderen Gesetz, hier **Analogie**; ebenso `SchPflG/Schulpflicht.lean`);
+die Gegenlesart zählt das Lebensjahr erst mit dem Geburtstag als vollendet. Dafür gibt es den Rechtssatz aus VwGH 2601/77
+(`ECLI:AT:VWGH:1978:1977002601.X01`, 29. 9. 1978, zu § 5 FamLAG, Rechtsverlust; als Stammrechtssatz auch VwGH 84/03/0354,
+`ECLI:AT:VWGH:1985:1984030354.X02`): »Ein Lebensjahr wird am Geburtstag vollendet, sodaß der an die Vollendung des Geburtsjahres
+anknüpfende Rechtsverlust erst mit Ende dieses Tages (24 Uhr) eintritt«. VwGH 84/03/0354 selbst verlegt die Strafmündigkeit auf den Tag
+nach dem 14. Geburtstag (`ECLI:AT:VWGH:1985:1984030354.X01`). Zu § 3a Oö. KBBG ist keine Entscheidung ergangen, deshalb bleibt der 1.
+September offen. „Bis zum 31. August nach Vollendung des sechsten Lebensjahres“ wird in beiden als der erste 31. August am oder nach dem
+Tag der jeweiligen Vollendung gelesen (**Lesart** für den Fall, dass die Vollendung auf den 31. August selbst fällt).
 (3) Die Meldung nach § 3c an die Bezirksverwaltungsbehörde ist nur als Fristlage modelliert.
 
 ## Nicht modelliert
 
+* Die Fassung vor dem 15. März 2019 (Arbeitsjahre vor 2019).
+* Aufnahme, Bewilligung, Aufsicht und Finanzierung der Einrichtungen.
 * Hauptwohnsitz in Oberösterreich ist ein Parameter (kein Melderecht).
 * Die schulfreien Tage, an denen die Pflicht nicht gilt (§ 3a Abs 2), die rechtzeitige Anmeldung (Abs 3 Satz 2), die
   Verständigung der Kindergartenleitung (Abs 4 Satz 2) und die Änderungsmeldungen nach § 3c Abs 1 Satz 2.
@@ -107,15 +119,14 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- § 3a Abs 1 Satz 1: Hat das Kind mit Ablauf des 31. August des Jahres `y` das 5. Lebensjahr vollendet? (Ablaufregel für
-    „bis zum“-Stichtage, `Datum.vollendetBisAblauf`; Annahme 2.) -/
-def fuenftesVollendet (geb : Datum) (y : Nat) : Bool :=
-  Datum.vollendetBisAblauf geb ⟨y, 8, 31⟩ 5
+    ‚bis zum‘-Stichtage, `Datum.vollendetBisAblauf`; Annahme 2.) -/
+def fuenftesVollendet (geb : Datum) (y : Nat) : Bool := NOeKGG.Anschluss.vereinbarungPflicht geb y
 
 /-- § 3a Abs 1 Satz 1: Das erste Arbeitsjahr (mit dem Jahr bezeichnet, in dem es am 1. September beginnt), in dem das Kind bis zum
     31. August das 5. Lebensjahr vollendet hat: Geburt bis einschließlich 1. September heißt Jahr des fünften Geburtstags, sonst
-    das Folgejahr. -/
-def ersterPflichtjahr (geb : Datum) : Nat :=
-  if geb.monat ≤ 8 ∨ (geb.monat = 9 ∧ geb.tag = 1) then geb.jahr + 5 else geb.jahr + 6
+    das Folgejahr. Dieselbe Rechnung wie für den wortgleichen Art 5 Abs 1 der Vereinbarung nach Art. 15a B-VG
+    (`NOeKGG.Anschluss.vereinbarungErsterJahr`). -/
+def ersterPflichtjahr (geb : Datum) : Nat := NOeKGG.Anschluss.vereinbarungErsterJahr geb
 
 /-- Hilfssatz: Das `n`-te Lebensjahr ist bis zum 31. August des Jahres `y` vollendet (Ablaufregel, `Datum.vollendetBisAblauf`) genau dann,
     wenn der `n`-te Geburtstag am oder vor dem 1. September `y` liegt: bei Geburt bis zum 1. September im Jahr `geb.jahr + n`, sonst
@@ -123,10 +134,9 @@ def ersterPflichtjahr (geb : Datum) : Nat :=
 theorem vollendetBisAblauf_31_8 (geb : Datum) (y n : Nat) :
     Datum.vollendetBisAblauf geb ⟨y, 8, 31⟩ n = true ↔
       (if geb.monat ≤ 8 ∨ (geb.monat = 9 ∧ geb.tag ≤ 1) then geb.jahr + n ≤ y else geb.jahr + n + 1 ≤ y) := by
-  have hf : Datum.folgetag ⟨y, 8, 31⟩ = ⟨y, 9, 1⟩ := by simp [Datum.folgetag, Datum.tageImMonat]
   have h9 : Datum.tageImMonat (geb.jahr + n) 9 = 30 := by simp [Datum.tageImMonat]
-  unfold Datum.vollendetBisAblauf Datum.le Datum.geburtstag
-  rw [hf]
+  rw [Datum.bis_31_august]
+  unfold Datum.vollendetAmAnfang Datum.le Datum.geburtstag
   by_cases hc : geb.monat ≤ 8 ∨ (geb.monat = 9 ∧ geb.tag ≤ 1)
   · simp only [hc, ↓reduceIte, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq]
     omega
@@ -139,7 +149,7 @@ theorem vollendetBisAblauf_31_8 (geb : Datum) (y n : Nat) :
     dass `y` nicht vor dem ersten Pflichtjahr liegt. -/
 theorem fuenftesVollendet_iff (geb : Datum) (y : Nat) (ht : 1 ≤ geb.tag) :
     fuenftesVollendet geb y = true ↔ ersterPflichtjahr geb ≤ y := by
-  unfold fuenftesVollendet ersterPflichtjahr
+  unfold fuenftesVollendet NOeKGG.Anschluss.vereinbarungPflicht ersterPflichtjahr NOeKGG.Anschluss.vereinbarungErsterJahr
   rw [vollendetBisAblauf_31_8]
   by_cases hc : geb.monat ≤ 8 ∨ (geb.monat = 9 ∧ geb.tag = 1)
   · have : geb.monat ≤ 8 ∨ (geb.monat = 9 ∧ geb.tag ≤ 1) := by omega
@@ -170,7 +180,7 @@ def schulbeginnJahr (geb : Datum) : Nat := (SchPflG.Schulpflicht.beginn geb).jah
 /-- Ausgewiesen (entfaltet die beiden Definitionen): Unter der Ablaufregel liegt ein Arbeitsjahr zwischen erstem Pflichtjahr und
     Pflichtende, für jedes Geburtsdatum. -/
 theorem ooe_genau_ein_arbeitsjahr (geb : Datum) : pflichtEndeJahr geb = ersterPflichtjahr geb + 1 := by
-  unfold pflichtEndeJahr ersterPflichtjahr
+  unfold pflichtEndeJahr ersterPflichtjahr NOeKGG.Anschluss.vereinbarungErsterJahr
   split <;> omega
 
 /-- Ausgewiesen (Vergleich zweier Fallunterscheidungen): Das Jahr des Pflichtendes unter der Ablaufregel ist das Jahr, in dem die
@@ -190,7 +200,7 @@ def pflichtEndeJahrGeburtstag (geb : Datum) : Nat := ersterPflichtjahrGeburtstag
 /-- Die beiden Lesarten des Beginns gehen genau bei einer Geburt am 1. September auseinander. -/
 theorem beginn_lesarten_verschieden_gdw (geb : Datum) :
     ersterPflichtjahr geb ≠ ersterPflichtjahrGeburtstag geb ↔ geb.monat = 9 ∧ geb.tag = 1 := by
-  unfold ersterPflichtjahr ersterPflichtjahrGeburtstag
+  unfold ersterPflichtjahr NOeKGG.Anschluss.vereinbarungErsterJahr ersterPflichtjahrGeburtstag
   split <;> split <;> omega
 
 /-- Beispiel: Für die am 1. September 2021 geborene Person beginnt die Pflicht nach der Ablaufregel 2026, nach der Gegenlesart 2027. -/
@@ -211,6 +221,8 @@ inductive Lage where
   /-- Am 1. September geboren: Die beiden Lesarten zur Vollendung des Lebensjahres geben in diesem Arbeitsjahr Verschiedenes; das Gesetz
       entscheidet es nicht. -/
   | stichtagOffen
+  /-- Arbeitsjahr vor 2019: Damals galt ein anderer § 3a, der nicht modelliert ist. -/
+  | vorGeltendemRecht
   deriving DecidableEq, Repr
 
 /-- Ein Kind mit den Tatsachen für § 3a Abs 1. -/
@@ -232,14 +244,18 @@ def lageNach (k : Kind) (erstes ende y : Nat) : Lage :=
   else .pflichtig
 
 /-- § 3a Abs 1: Die Lage des Kindes im Arbeitsjahr `y` (1. September `y` bis 31. August `y + 1`): das Ergebnis beider Lesarten zur
-    Vollendung des Lebensjahres (Annahme 2), wo sie übereinstimmen, sonst `stichtagOffen`. -/
+    Vollendung des Lebensjahres (Annahme 2), wo sie übereinstimmen, sonst `stichtagOffen`. Arbeitsjahre vor 2019 (§ 3a in der älteren
+    Fassung) sind `vorGeltendemRecht`. -/
 def lage (k : Kind) (y : Nat) : Lage :=
+  if y < 2019 then .vorGeltendemRecht else
   let ablauf := lageNach k (ersterPflichtjahr k.geb) (pflichtEndeJahr k.geb) y
   if ablauf = lageNach k (ersterPflichtjahrGeburtstag k.geb) (pflichtEndeJahrGeburtstag k.geb) y then ablauf else .stichtagOffen
 
 /-- § 3a Abs 1: Ist das Kind im Arbeitsjahr `y` kindergartenpflichtig? Die Antwortsicht zu `lage`: ‚ja‘ bzw. ‚nein‘, wenn beide Lesarten
-    zur Vollendung des Lebensjahres darin übereinstimmen (auch wenn sie verschiedene Gründe nennen), sonst ‚offen‘. -/
+    zur Vollendung des Lebensjahres darin übereinstimmen (auch wenn sie verschiedene Gründe nennen), sonst ‚offen‘. Vor 2019 (ältere
+    Fassung, nicht modelliert) ebenso ‚offen‘. -/
 def pflichtigW (k : Kind) (y : Nat) : Wertung :=
+  if y < 2019 then .offen else
   match decide (lageNach k (ersterPflichtjahr k.geb) (pflichtEndeJahr k.geb) y = .pflichtig),
         decide (lageNach k (ersterPflichtjahrGeburtstag k.geb) (pflichtEndeJahrGeburtstag k.geb) y = .pflichtig) with
   | true, true => .ja
@@ -252,34 +268,41 @@ example : lage ⟨⟨2021, 9, 1⟩, true, true⟩ 2026 = .stichtagOffen ∧ pfli
     pflichtigW ⟨⟨2021, 9, 1⟩, true, true⟩ 2027 = .nein ∧ pflichtigW ⟨⟨2021, 9, 1⟩, true, false⟩ 2026 = .offen ∧
     pflichtigW ⟨⟨2021, 3, 15⟩, true, false⟩ 2026 = .ja := by decide
 
-/-- Wer nicht am 1. September geboren ist, für den geben beide Lesarten dasselbe: die Lage ist die der Ablaufregel. -/
-theorem lage_eindeutig (k : Kind) (y : Nat) (h : ¬(k.geb.monat = 9 ∧ k.geb.tag = 1)) :
+/-- Ab dem Arbeitsjahr 2019: Wer nicht am 1. September geboren ist, für den geben beide Lesarten dasselbe: die Lage ist die der Ablaufregel. -/
+theorem lage_eindeutig (k : Kind) (y : Nat) (h19 : 2019 ≤ y) (h : ¬(k.geb.monat = 9 ∧ k.geb.tag = 1)) :
     lage k y = lageNach k (ersterPflichtjahr k.geb) (pflichtEndeJahr k.geb) y := by
   have h1 : ersterPflichtjahrGeburtstag k.geb = ersterPflichtjahr k.geb :=
     (Decidable.of_not_not (mt (beginn_lesarten_verschieden_gdw k.geb).1 h)).symm
   have h2 : pflichtEndeJahrGeburtstag k.geb = pflichtEndeJahr k.geb := by
     rw [pflichtEndeJahrGeburtstag, h1, ooe_genau_ein_arbeitsjahr]
-  simp only [lage, h1, h2, ↓reduceIte]
+  simp only [lage, Nat.not_lt.mpr h19, h1, h2, ↓reduceIte]
 
-/-- Befund: Kindergartenpflichtig (nach beiden Lesarten) ist man im Arbeitsjahr `y` genau dann, wenn Hauptwohnsitz und kein vorzeitiger
-    Schulbesuch gegeben sind, `y` das erste Pflichtjahr ist und das Kind nicht am 1. September geboren ist. -/
+/-- Befund: Kindergartenpflichtig (nach beiden Lesarten) ist man im Arbeitsjahr `y` genau dann, wenn `y` nicht vor 2019 liegt,
+    Hauptwohnsitz und kein vorzeitiger Schulbesuch gegeben sind, `y` das erste Pflichtjahr ist und das Kind nicht am 1. September
+    geboren ist. -/
 theorem kindergartenpflichtig_gdw (k : Kind) (y : Nat) :
     lage k y = .pflichtig ↔
-      k.hauptwohnsitzOoe = true ∧ k.vorzeitigSchule = false ∧ y = ersterPflichtjahr k.geb ∧
+      2019 ≤ y ∧ k.hauptwohnsitzOoe = true ∧ k.vorzeitigSchule = false ∧ y = ersterPflichtjahr k.geb ∧
         ¬(k.geb.monat = 9 ∧ k.geb.tag = 1) := by
   have h := ooe_genau_ein_arbeitsjahr k.geb
+  by_cases h19 : y < 2019
+  · have hv : lage k y = .vorGeltendemRecht := by simp [lage, h19]
+    rw [hv]
+    exact ⟨fun hc => (by cases hc), fun hc => (by omega)⟩
+  have h19' : 2019 ≤ y := by omega
+  simp only [h19', true_and]
   by_cases h9 : k.geb.monat = 9 ∧ k.geb.tag = 1
   · have e1 : ersterPflichtjahr k.geb = k.geb.jahr + 5 := by
-      unfold ersterPflichtjahr; simp [h9.1, h9.2]
+      unfold ersterPflichtjahr NOeKGG.Anschluss.vereinbarungErsterJahr; simp [h9.1, h9.2]
     have e2 : ersterPflichtjahrGeburtstag k.geb = k.geb.jahr + 6 := by
       unfold ersterPflichtjahrGeburtstag; simp [h9.1]
     simp only [h9, and_self, not_true_eq_false, and_false, iff_false]
     unfold lage lageNach pflichtEndeJahrGeburtstag
-    rw [h, e1, e2]
+    rw [ite_eq_right h19, h, e1, e2]
     cases k.hauptwohnsitzOoe <;> cases k.vorzeitigSchule <;> simp <;>
       by_cases a : y < k.geb.jahr + 5 <;> by_cases b : k.geb.jahr + 5 + 1 ≤ y <;>
       by_cases c : y < k.geb.jahr + 6 <;> by_cases d : k.geb.jahr + 6 + 1 ≤ y <;> simp [a, b, c, d] <;> omega
-  · rw [lage_eindeutig k y h9]
+  · rw [lage_eindeutig k y h19' h9]
     simp only [h9, not_false_eq_true, and_true]
     unfold lageNach
     cases k.hauptwohnsitzOoe <;> cases k.vorzeitigSchule <;> simp <;>
@@ -309,12 +332,13 @@ example : lage ⟨⟨2021, 8, 31⟩, true, false⟩ 2026 = .pflichtig ∧
     lage ⟨⟨2021, 9, 1⟩, true, false⟩ 2027 = .stichtagOffen ∧
     lage ⟨⟨2021, 9, 1⟩, true, false⟩ 2028 = .pflichtBeendet := by decide
 
+/-- Beispiel (Grenze der Fassung): Das Arbeitsjahr 2018 liegt vor dem geltenden § 3a, 2019 nicht; `pflichtigW` bleibt davor offen. -/
+example : lage ⟨⟨2013, 3, 15⟩, true, false⟩ 2018 = .vorGeltendemRecht ∧ lage ⟨⟨2014, 3, 15⟩, true, false⟩ 2019 = .pflichtig ∧
+    pflichtigW ⟨⟨2013, 3, 15⟩, true, false⟩ 2018 = .offen ∧ pflichtigW ⟨⟨2014, 3, 15⟩, true, false⟩ 2019 = .ja := by decide
+
 /-- Beispiel: Die übrigen Ausgänge: ohne Hauptwohnsitz in Oberösterreich, bei vorzeitigem Schulbesuch. -/
 example : lage ⟨⟨2021, 3, 15⟩, false, false⟩ 2026 = .keinHauptwohnsitzOoe ∧
     lage ⟨⟨2021, 3, 15⟩, true, true⟩ 2026 = .vorzeitigSchule := by decide
-
-/-- Beispiel zur Gegenlesart: Für die am 1. September 2021 geborene Person fiele das Pflichtjahr in das Jahr des Schulbeginns. -/
-example : ersterPflichtjahrGeburtstag ⟨2021, 9, 1⟩ = schulbeginnJahr ⟨2021, 9, 1⟩ := by decide
 
 /-- Beispiel: `kein_zugleich_pflichtig` an einem Kind vom 15. März 2021. -/
 example : 2026 < schulbeginnJahr ⟨2021, 3, 15⟩ := kein_zugleich_pflichtig ⟨⟨2021, 3, 15⟩, true, false⟩ 2026 (by decide)
@@ -361,7 +385,7 @@ ist das Ergebnis deshalb `offen` (`Grundlagen.Fristende.rechtzeitigMitOderOhneVe
 open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 
 /-- § 3b Abs 1 Satz 1: Ist die Abmeldung am Tag `eingang` bis zum 15. Juli des Kalenderjahres eingegangen, in dem die
-    Kindergartenpflicht eintritt (`jahr`)? Nur die Frist; „grundsätzlich“ (Dateikopf, „Nicht modelliert“). -/
+    Kindergartenpflicht eintritt (`jahr`)? Nur die Frist; „grundsätzlich“ (Dateikopf, ‚Nicht modelliert‘). -/
 def abmeldungFristgerecht (eingang : Datum) (jahr : Nat) : Wertung := rechtzeitigMitOderOhneVerschiebung ⟨jahr, 7, 15⟩ eingang
 
 /-- § 3b Abs 1 beidseitig: Am 15. Juli 2026 (Mittwoch) fristgerecht, am 16. Juli nicht. Der 15. Juli 2028 ist ein Samstag: am Montag,
@@ -417,19 +441,19 @@ def Abmeldung.voraussetzungen (a : Abmeldung) : Wertung :=
   Wertung.oder a.besuchUnzumutbar (Wertung.und a.standardsSichergestellt (Wertung.nicht a.deutschfoerderbedarf))
 
 /-- Befund: Steht fest, dass Z 1 nicht vorliegt und dass entweder die Standards fehlen oder ein Förderbedarf besteht, ist die Antwort
-    „nein“, nie „offen“ (Feststehendes schlägt Offenes). -/
+    ‚nein‘, nie ‚offen‘ (Feststehendes schlägt Offenes). -/
 theorem abmeldung_ohne_grund_nein (a : Abmeldung) (h1 : a.besuchUnzumutbar = .nein)
     (h2 : a.standardsSichergestellt = .nein ∨ a.deutschfoerderbedarf = .ja) :
     a.voraussetzungen = .nein := by
   unfold Abmeldung.voraussetzungen
   rcases h2 with h | h <;> simp [h1, h, Wertung.oder, Wertung.und, Wertung.nicht] <;> cases a.standardsSichergestellt <;> rfl
 
-/-- Die Tatsachenlage „kein Grund nach Z 1“. -/
+/-- Die Tatsachenlage ‚kein Grund nach Z 1‘. -/
 def beispielOhneZ1 : Abmeldung :=
   { unzumutbarBeeintraechtigung := .nein, unzumutbarMedizinisch := .nein, unzumutbarWeg := .nein }
 
 /-- Beispiel: Die Voraussetzungen sind offen, solange nichts entschieden ist (Voreinstellung); ein sicherer Grund nach Z 1 genügt für
-    „ja“; ohne Z 1 entscheidet Z 2. -/
+    ‚ja‘; ohne Z 1 entscheidet Z 2. -/
 theorem abmeldung_offen_beispiel :
     ({} : Abmeldung).voraussetzungen = .offen ∧
     ({ unzumutbarWeg := .ja } : Abmeldung).voraussetzungen = .ja ∧
