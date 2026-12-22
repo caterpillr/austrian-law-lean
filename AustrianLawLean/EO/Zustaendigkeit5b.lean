@@ -86,6 +86,7 @@ Das Modul `Zustaendigkeit5b` bildet §§ 5b, 5c, 6 und 6a in Definitionen und S�
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Zuständigkeit oder Pflicht = `besteht`, ‚nur jener Ort‘ (RS0142808) und ‚nicht anzuwenden‘ (RS0126599) außerhalb = `ausgeschlossen`, ‚Norm schweigt‘ = ‚nicht geregelt‘. Gerichte sind wie in `JN.Zustaendigkeit` durch die Nummer ihres Sprengels bezeichnet; das Bezirksgericht der Lage ist dasjenige des Sprengels.
 * Den Wohnsitz oder gewöhnlichen Aufenthalt des Urhebers, den RS0142808 neben dem Mittelpunkt der Interessen nennt, gibt der Nutzer als Handlungsort ein.
 * Unmögliche Eingaben (Fall der Z 1 oder 2 mit weniger als zwei Exekutionsmitteln oder Verpflichteten, ein einzelner Antrag mit nicht genau einem, kein Exekutionsmittel in § 6a) geben `none`.

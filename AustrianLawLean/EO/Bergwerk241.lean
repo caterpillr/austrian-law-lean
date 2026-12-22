@@ -75,6 +75,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt (zur geltenden 
 * **§ 247 (`zustellung247_bewilligung`):** Für alle Lesarten und Arten geht der Bewilligungsbeschluss nie an den Bevollmächtigten.
 
 **Annahmen:**
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`); nach einem Beitritt kommt es auf den Antrag des führenden betreibenden Gläubigers an (§ 502 Abs 5). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Ein Jahr ‚vor Bewilligung‘ (§ 241) und ‚vor dem Tag der Erteilung des Zuschlags‘ (§ 246) wird wie in `Ertraege113.zeitraum120` und `Rang215.rueckstand216` gezählt; der Jahrestag ist `offen`.
 * § 242 schreibt für fehlende Beilagen oder Angaben keine Folge vor; `fehlend242` und `fehlendeAngaben242` zählen nur auf.
 * Geldbeträge in Cent; das Drittel des § 244 wird ohne Rundung verglichen, ein Betrag nach `Rundung244`.

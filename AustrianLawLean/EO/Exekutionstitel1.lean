@@ -119,6 +119,7 @@ Das Modul `Exekutionstitel1` bildet §§ 1 und 2 EO in Definitionen und Sätzen 
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Titel nach § 1 = `besteht`; ausdrücklich keiner (nur Sicht der Rechtsprechung) = `ausgeschlossen`; der Text schweigt (Voraussetzung nicht erfüllt, Akt nicht in der Liste) = ‚nicht geregelt‘, weil andere Gesetze weitere Titel schaffen. § 1 Satz 1 ist eine notwendige Bedingung (`durchsetzung1`).
 * Die Art des Akts (welche Ziffer) ist Eingabe (Konstruktor von `Akt1`); Rechtskraft, Vollstreckbarkeit nach anderen Vorschriften, Überweisung an die ordentlichen Gerichte, Leistungsbefehl und Inhalt sind Wertungen ohne Voreinstellung.
 * Fristen der Z 2 bis 4 kommen aus den ZPO-Modulen (§ 126 Abs 2 ZPO verschiebt dort das Ende über freie Tage); beim Wechselzahlungsauftrag ohne Antrag auf Verfahrenshilfe (`ZPO.Wechselmandat555.zahlungsfristEnde556`). Ein Rechtsbehelf vor der Zustellung ist eine unmögliche Eingabe (`none`); einer am Tag der Zustellung ist rechtzeitig. Teileinspruch und Teileinwendungen rechnet das Modell nicht (ganzer Titel). Tage als `KalenderTag`.

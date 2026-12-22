@@ -216,6 +216,7 @@ Das Modul `Forderungen289` bildet §§ 289 bis 291 EO in Definitionen und Sätze
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht, Befugnis oder Rechtsfolge = `besteht`; ‚nur‘ (§ 290a Abs 1 Satz 1) = notwendige Bedingung; ‚ist abzusehen‘, ‚gilt nicht‘, ‚außer‘ = `ausgeschlossen`; Schweigen des Textes und ‚soweit nicht‘ außerhalb = ‚nicht geregelt‘. Bei § 290 bedeutet `besteht` unpfändbar, `ausgeschlossen` die Ausnahme der Abs 2 und 3; bei § 289 Abs 1 Satz 2 heißt `ausgeschlossen` nicht erfasst.
 * Beträge in Cent. Richtsatz, Zeitraum, Zahl der Unterhaltsberechtigten und Sonderzahlungen wie in `Existenzminimum`. Die Art der Leistung, Widmung, Bezugszeitraum, Unterhaltsforderung, gesetzlicher Vorschuss, Darlehensgeber und die Merkmale der Abzüge sind Tatsachen; Mehraufwand, Entgeltersatzfunktion, Versorgungszweck, Angewiesensein, regelmäßige Wiederkehr, Gleichwertigkeit einer Versicherung und rechtzeitige Möglichkeit der Zuziehung sind Wertungen.
 * Übersteigen die Abzüge den Gesamtbezug, ist die Berechnungsgrundlage null (wie `Existenzminimum.berechnungsgrundlage`; möglich etwa bei hohen Versicherungsbeiträgen nach Z 4).

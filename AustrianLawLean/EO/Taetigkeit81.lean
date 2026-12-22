@@ -111,6 +111,7 @@ Das Modul `Taetigkeit81` bildet §§ 81 bis 82c EO in Definitionen und Sätzen a
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht, Befugnis oder Anspruch = `besteht`; ‚nur‘ = notwendige Bedingung (fehlt sie, `ausgeschlossen`; ist sie erfüllt, ‚nicht geregelt‘); ‚in der Regel‘ ist kein ‚nur‘; ‚mit Ausnahme‘, ‚keiner gesonderten Ermächtigung‘, ‚findet nicht statt‘ = `ausgeschlossen`; ‚kann … wenn‘, ‚soweit‘ ohne ‚nur‘ und das Schweigen des Textes = ‚nicht geregelt‘.
 * Tage als `KalenderTag`, Beträge in Cent, die Staffel in Hundertstel Cent; zugesprochene Beträge in ganzen Cent (Rundung als Lesart). Zustellung, Ende des Verfahrens, Durchführung der Verwertung, Bekanntgabe, Auftrag, Antrag, Erlag, Ablehnung, Zustimmung, Erlöse und der Zeitpunkt der Geltendmachung sind Tatsachen; Erforderlichkeit, Sorgfalt, Pflichtwidrigkeit, Nachteil, Verursachung, Schutz der Interessen, die Gebotenheit einer Erhöhung oder Verminderung unter Berücksichtigung außergewöhnlicher Umstände, Angemessenheit und abweichende Anordnungen sind Wertungen.
 * Unmögliche Eingaben ergeben `none`: eine unmögliche Lage nach § 26a (`befugnis81`), ein Tag vor dem Erhalt des Auftrags (`vollzugsfristNach81`), Zustellung vor der Bestellung (`befugt81a`), mehr an Dritte geleistet als erlöst (`bemessung82`).

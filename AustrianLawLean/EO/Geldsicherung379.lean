@@ -3,6 +3,7 @@ import AustrianLawLean.EO.Verwahrung258
 import AustrianLawLean.EO.Sicherstellung370
 import AustrianLawLean.ABGB.PfandErwerbArten
 import AustrianLawLean.ABGB.BestandZins
+import AustrianLawLean.EO.Uebergang502
 
 /-!
 # Sicherung von Geldforderungen und pfandweise Beschreibung (§§ 379 und 379a EO)
@@ -106,6 +107,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text: § 379 (132 Treffer), § 379a 
 
 **Annahmen:**
 
+* **Übergangsrecht:** §§ 378 bis 402 gelten in der geltenden Fassung nur, wenn der Antrag auf die einstweilige Verfügung nach dem 30. Juni 2021 bei Gericht eingelangt ist (§ 502 Abs 7 EO, `Uebergang502`). `geld379Nach` und `beschreibung379a` prüfen das, die übrigen Funktionen setzen es voraus. Für ältere Anträge gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: ‚kann‘ und ‚können‘ = Befugnis; ‚unstatthaft‘ und ‚darf nicht angeordnet werden‘ = ausgeschlossen; ‚wenn … können‘ = hinreichend, sonst nicht geregelt; ‚muss … nicht bescheinigen‘ und ‚auch dann anzuordnen, wenn … nicht vorliegen‘ = Erfordernis ausgeschlossen.
 * Die Erwirkbarkeit der Exekution zur Sicherstellung (§§ 370 ff.) rechnet `exekution379` über `Sicherstellung370.erwirkbar370` für den Titel der Partei; hat sie keinen, kann sie keine erwirken (OGH RS0106425: ohne Titel keine Exekution zur Sicherstellung), ebenso mit einem Titel, den §§ 370 ff. nicht erfassen und der nicht vollstreckbar ist. Ob die Exekution zur Befriedigung auf Grund eines schon vollstreckbaren Titels ‚zu gleichem Zweck‘ geschieht, sagt Abs 1 nicht: offen, auch wenn §§ 370 ff. die Exekution zur Sicherstellung ausschließen. Nur wenn §§ 370 ff. sie tragen, schließt Abs 1 die Verfügung auch bei vollstreckbarem Titel aus. Der Antrag gilt dabei als gestellt, weil Abs 1 fragt, was die Partei erwirken ‚kann‘. Für das Ergebnis gilt: ‚besteht‘ schließt die Verfügung aus, ‚ausgeschlossen‘ lässt sie zu, ‚nicht geregelt‘ und ‚offen‘ geben ‚offen‘. ‚soweit‘ rechnet `rest379` in Beträgen (nur, was die Exekution sichert, nimmt der Verfügung den Gegenstand).
 * ‚zu Gunsten der Gläubiger des Erben‘ (Abs 5): Der Antragsteller ist Gläubiger des Erben (Voraussetzung der Frage).
@@ -116,6 +118,8 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text: § 379 (132 Treffer), § 379a 
 `tools/mutiere.py` (22. Dezember 2026): 79 Mutanten, 65 gültig, 57 getötet, 8 überlebt, 14 ungültig. Die Überlebenden sind gleichwertig: fünf vertauschen Argumente symmetrischer Verknüpfungen (`Wertung.und` dreimal, `Wertung.oder`, `beide5b`), einer vertauscht die Argumente von `zusammen378`, einer ändert im Aufruf von `Verwahrung258.verwahrung259` die Wertung der Eignung, die bei Antrag nicht gelesen wird, einer ersetzt in `verwahrung379` das Mittel der Verwahrung durch das Verbot nach Z 2, das dieselben Gegenstände trifft.
 
 Fünfundzwanzig Handmutanten auf einer Kopie, alle getötet: der tragende, der ausgeschlossene und der in der Vollstreckbarkeit offene Fall in `exekution379` (`statthaft379_titel_beispiele`, `statthaft379_vollstreckbar`), kein Titel und die beiden Fälle des nicht erfassten Titels in `exekution379` (`statthaft379_ohne_titel`, `statthaft379_titel_beispiele`), das Bargeld beim Verbot in `mittel379` (`mittel379_ziffern`), je Zweig von `statthaft379` (`statthaft379_beispiele`), die Pfändung und die Ziffern in `mittel379` (`mittel379_pfaendung`, `mittel379_ziffern`), die Befehle in `befehl379` (`befehl379_beispiele`), die Wertung in `erbmittel379` (`erbgut379_beispiele`), `gefahr379` nur mit der Wortlautsicht (`gefahr379_passiv_sichten`), passives Verhalten, Bestreitung und die übrigen Handlungen in `gefahr379Nach`, die Anmeldung in `anhaengig379a` (`bescheinigung379a_klage`).
+
+Übergangsrecht ergänzt (22. Dezember 2026), nur `geld379Nach`, `beschreibung379a`: 15 Mutanten, 13 gültig, 12 getötet, 1 überlebt, 2 ungültig. Überlebende gleichwertig (vertauschte Argumente von `Wertung.und`). Ein Handmutant am Stichtag: getötet.
 
 ## Nicht modelliert
 
@@ -130,6 +134,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.EO.Geldsicherung379
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
 open AustrianLawLean.EO.Zustaendigkeit5b (Sicht5b beide5b)
@@ -138,6 +143,7 @@ open AustrianLawLean.EO.Verfuegung378 (Zeitpunkt378 Verfahren378a Zweck378 Volls
 open AustrianLawLean.ABGB.Eigentum (Umstand)
 open AustrianLawLean.ABGB.PfandErwerbArten (klageAbzuweisen folge456 Folge456)
 open AustrianLawLean.ABGB.BestandZins (pfandrecht1101 Eigentuemer)
+open AustrianLawLean.EO.Uebergang502 (verfuegung502 alterAntrag502)
 
 /-! ## Vorrang der Exekution zur Sicherstellung (§ 379 Abs 1) -/
 
@@ -213,10 +219,10 @@ def gefahr379Nach (s : Sicht5b) (v : Verhalten379) (vereitelung : Wertung) (staa
 def gefahr379 (v : Verhalten379) (vereitelung : Wertung) (staat : Vollstreckungsstaat378) (vorgriff : Wertung) : Ausgang :=
   beide5b (gefahr379Nach .wortlaut v vereitelung staat vorgriff) (gefahr379Nach .rechtsprechung v vereitelung staat vorgriff)
 
-/-- **§§ 378 und 379 (je Sicht):** Kann das Gericht die Verfügung zur Sicherung einer Geldforderung treffen? Zeitpunkt, Antrag und Zweck nach § 378 (`Verfuegung378.verfuegung378Nach`), Statthaftigkeit neben der Exekution zur Sicherstellung (Abs 1) und Gefährdung (Abs 2) müssen zusammentreffen.
+/-- **§§ 378 und 379 (je Sicht):** Kann das Gericht die Verfügung zur Sicherung einer Geldforderung treffen? Zeitpunkt, Antrag und Zweck nach § 378 (`Verfuegung378.verfuegung378Nach`), Statthaftigkeit neben der Exekution zur Sicherstellung (Abs 1) und Gefährdung (Abs 2) müssen zusammentreffen. `antrag` ist der Tag, an dem der Antrag eingelangt ist (`none`: kein Antrag); bis 30. Juni 2021 gilt altes Recht, ‚nicht geregelt‘ (§ 502 Abs 7).
     * @key p379/abs1
     * @key p379/abs2/satz1 -/
-def geld379Nach (s : Sicht5b) (z : Zeitpunkt378) (v : Verfahren378a) (antrag : Bool) (zweck : Zweck378) (erwirkbar gefahr : Ausgang) : Ausgang :=
+def geld379Nach (s : Sicht5b) (z : Zeitpunkt378) (v : Verfahren378a) (antrag : Option KalenderTag) (zweck : Zweck378) (erwirkbar gefahr : Ausgang) : Ausgang :=
   verfuegung378Nach s z v antrag zweck (zusammen378 (statthaft379 erwirkbar) gefahr)
 
 /-! ## Sicherungsmittel (§ 379 Abs 3 und 4) -/
@@ -395,16 +401,17 @@ def bescheinigung379a (g : Geltendmachung379a) (abgeschlossen : Bool) : Ausgang 
 def gefahrErforderlich379a (l : Lesart379a) (g : Geltendmachung379a) (abgeschlossen : Bool) : Ausgang :=
   if l = .stets || anhaengig379a g abgeschlossen then .ausgeschlossen else .nichtGeregelt
 
-/-- **§ 379a mit §§ 378 und 1101 ABGB (je Lesart, Pflicht):** Ist die pfandweise Beschreibung anzuordnen? Ohne Antrag nicht (§ 378 Abs 1). Nur Sachen, an denen das Pfandrecht nach § 1101 Abs 1 ABGB besteht (`ABGB.BestandZins.pfandrecht1101`), sonst sagt § 379a nichts. Der Anspruch gilt als gedeckt, wenn die Bescheinigung nicht nötig ist oder gelungen ist (Wertung), die Gefahr, wenn sie nicht nötig ist oder vorliegt (Wertung).
+/-- **§ 379a mit §§ 378 und 1101 ABGB (je Lesart, Pflicht):** Ist die pfandweise Beschreibung anzuordnen? Ohne Antrag nicht (§ 378 Abs 1). Nur Sachen, an denen das Pfandrecht nach § 1101 Abs 1 ABGB besteht (`ABGB.BestandZins.pfandrecht1101`), sonst sagt § 379a nichts. Der Anspruch gilt als gedeckt, wenn die Bescheinigung nicht nötig ist oder gelungen ist (Wertung), die Gefahr, wenn sie nicht nötig ist oder vorliegt (Wertung). `antrag` ist der Tag, an dem der Antrag eingelangt ist (`none`: kein Antrag); bis 30. Juni 2021 gilt altes Recht, ‚nicht geregelt‘ (§ 502 Abs 7).
     * @key p379a/abs1
     * @key p379a/abs2 -/
-def beschreibung379a (l : Lesart379a) (g : Geltendmachung379a) (abgeschlossen antrag unbeweglich eingebracht pfaendbar : Bool) (e : Eigentuemer) (anspruch gefahr : Wertung) : Ausgang :=
-  if !antrag then .ausgeschlossen
-  else if !pfandrecht1101 unbeweglich eingebracht pfaendbar e then .nichtGeregelt
-  else
-    let a := if bescheinigung379a g abgeschlossen = .ausgeschlossen then Wertung.ja else anspruch
-    let gf := if gefahrErforderlich379a l g abgeschlossen = .ausgeschlossen then Wertung.ja else gefahr
-    folgeWenn (Wertung.und a gf)
+def beschreibung379a (l : Lesart379a) (g : Geltendmachung379a) (abgeschlossen : Bool) (antrag : Option KalenderTag) (unbeweglich eingebracht pfaendbar : Bool) (e : Eigentuemer) (anspruch gefahr : Wertung) : Ausgang :=
+  verfuegung502 antrag <|
+    if antrag.isNone then .ausgeschlossen
+    else if !pfandrecht1101 unbeweglich eingebracht pfaendbar e then .nichtGeregelt
+    else
+      let a := if bescheinigung379a g abgeschlossen = .ausgeschlossen then Wertung.ja else anspruch
+      let gf := if gefahrErforderlich379a l g abgeschlossen = .ausgeschlossen then Wertung.ja else gefahr
+      folgeWenn (Wertung.und a gf)
 
 /-! ## Sätze -/
 
@@ -450,22 +457,30 @@ theorem rest379_summe (f s r : Nat) (h : rest379 f s = some r) : r + s = f := by
 theorem rest379_grenzen :
     rest379 100 100 = some 0 ∧ rest379 100 99 = some 1 ∧ rest379 100 101 = none ∧ rest379 0 0 = none ∧ rest379 100 0 = some 100 := by decide
 
-/-- **§ 379 Abs 1 (für alle Sichten und Gefährdungen):** Ist die Exekution zur Sicherstellung erwirkbar, gibt es keine einstweilige Verfügung zur Sicherung der Geldforderung. -/
-theorem geld379_exekution_moeglich (s : Sicht5b) (z : Zeitpunkt378) (v : Verfahren378a) (antrag : Bool) (w : Zweck378) (g : Ausgang) :
+/-- **Grenze des § 502 Abs 7:** Antrag vom 30. Juni 2021 ‚nicht geregelt‘, vom 1. Juli 2021 das Ergebnis nach §§ 379 und 379a. -/
+theorem geld379_stichtag :
+    geld379Nach .wortlaut .imRechtsstreit .streitig (some (kt 2021 6 30)) .sicherung .besteht .besteht = .nichtGeregelt ∧
+    geld379Nach .wortlaut .imRechtsstreit .streitig (some (kt 2021 7 1)) .sicherung .besteht .besteht = .ausgeschlossen ∧
+    beschreibung379a .nurBeiKlage .klage false (some (kt 2021 6 30)) true true true .mieter .nein .nein = .nichtGeregelt ∧
+    beschreibung379a .nurBeiKlage .klage false (some (kt 2021 7 1)) true true true .mieter .nein .nein = .besteht := by decide
+
+/-- **§ 379 Abs 1 (für alle Sichten und Gefährdungen):** Ist die Exekution zur Sicherstellung erwirkbar, gibt es keine einstweilige Verfügung zur Sicherung der Geldforderung (Antrag nach dem 30. Juni 2021 oder von Amts wegen). -/
+theorem geld379_exekution_moeglich (s : Sicht5b) (z : Zeitpunkt378) (v : Verfahren378a) (antrag : Option KalenderTag) (w : Zweck378) (g : Ausgang)
+    (ha : alterAntrag502 antrag = false) :
     geld379Nach s z v antrag w .besteht g = .ausgeschlossen := by
   have h : zusammen378 (statthaft379 .besteht) g = .ausgeschlossen := by
     cases g <;> decide
   unfold geld379Nach verfuegung378Nach
   rw [h]
-  simp [zusammen378]
+  simp [zusammen378, verfuegung502, ha]
 
 /-- **§§ 378 und 379 (Beispiele):** Ohne erwirkbare Exekution und mit Gefährdung im Rechtsstreit auf Antrag: besteht; mit ungeklärter Erwirkbarkeit offen; ohne Antrag ausgeschlossen. -/
 theorem geld379_beispiele :
-    geld379Nach .wortlaut .imRechtsstreit .streitig true .sicherung .ausgeschlossen .besteht = .besteht ∧
-    geld379Nach .wortlaut .imRechtsstreit .streitig true .sicherung .offen .besteht = .offen ∧
-    geld379Nach .wortlaut .imRechtsstreit .streitig false .sicherung .ausgeschlossen .besteht = .ausgeschlossen ∧
-    geld379Nach .rechtsprechung .imRechtsstreit .streitig true .zwecklos .ausgeschlossen .besteht = .ausgeschlossen ∧
-    geld379Nach .wortlaut .imRechtsstreit .streitig true .sicherung .ausgeschlossen .nichtGeregelt = .nichtGeregelt := by decide
+    geld379Nach .wortlaut .imRechtsstreit .streitig (some (kt 2026 3 2)) .sicherung .ausgeschlossen .besteht = .besteht ∧
+    geld379Nach .wortlaut .imRechtsstreit .streitig (some (kt 2026 3 2)) .sicherung .offen .besteht = .offen ∧
+    geld379Nach .wortlaut .imRechtsstreit .streitig none .sicherung .ausgeschlossen .besteht = .ausgeschlossen ∧
+    geld379Nach .rechtsprechung .imRechtsstreit .streitig (some (kt 2026 3 2)) .zwecklos .ausgeschlossen .besteht = .ausgeschlossen ∧
+    geld379Nach .wortlaut .imRechtsstreit .streitig (some (kt 2026 3 2)) .sicherung .ausgeschlossen .nichtGeregelt = .nichtGeregelt := by decide
 
 /-- **§ 379 Abs 2 Z 1 (jede genannte Handlung):** Ist wahrscheinlich, dass sie die Hereinbringung vereitelt, trägt sie die Verfügung (in beiden Sichten); bei der Veräußerung in der Rechtsprechung mit dem Zweck. -/
 theorem gefahr379_mittel (s : Sicht5b) :
@@ -581,14 +596,14 @@ theorem gefahrErforderlich379a_lesarten :
 
 /-- **§ 379a (Anordnung, Beispiele):** Bei Klage genügen Antrag und Pfandsache ohne Bescheinigung und ohne Gefahr; ohne Antrag ausgeschlossen; ohne Pfandrecht oder ohne Klage und Bescheinigung ungeregelt; ohne Klage entscheidet die enge Lesart mit der Gefahr. -/
 theorem beschreibung379a_beispiele :
-    beschreibung379a .nurBeiKlage .klage false true true true true .mieter .nein .nein = .besteht ∧
-    beschreibung379a .nurBeiKlage .klage false false true true true .mieter .ja .ja = .ausgeschlossen ∧
-    beschreibung379a .stets .klage false true true true false .mieter .ja .ja = .nichtGeregelt ∧
-    beschreibung379a .stets .klage false true true true true .sonstiger .ja .ja = .nichtGeregelt ∧
-    beschreibung379a .nurBeiKlage .keine false true true true true .mieter .nein .ja = .nichtGeregelt ∧
-    beschreibung379a .nurBeiKlage .keine false true true true true .mieter .ja .nein = .nichtGeregelt ∧
-    beschreibung379a .nurBeiKlage .keine false true true true true .mieter .ja .ja = .besteht ∧
-    beschreibung379a .stets .keine false true true true true .mieter .ja .nein = .besteht ∧
-    beschreibung379a .stets .keine false true true true true .familienmitgliedImHaushalt .offen .nein = .offen := by decide
+    beschreibung379a .nurBeiKlage .klage false (some (kt 2026 3 2)) true true true .mieter .nein .nein = .besteht ∧
+    beschreibung379a .nurBeiKlage .klage false none true true true .mieter .ja .ja = .ausgeschlossen ∧
+    beschreibung379a .stets .klage false (some (kt 2026 3 2)) true true false .mieter .ja .ja = .nichtGeregelt ∧
+    beschreibung379a .stets .klage false (some (kt 2026 3 2)) true true true .sonstiger .ja .ja = .nichtGeregelt ∧
+    beschreibung379a .nurBeiKlage .keine false (some (kt 2026 3 2)) true true true .mieter .nein .ja = .nichtGeregelt ∧
+    beschreibung379a .nurBeiKlage .keine false (some (kt 2026 3 2)) true true true .mieter .ja .nein = .nichtGeregelt ∧
+    beschreibung379a .nurBeiKlage .keine false (some (kt 2026 3 2)) true true true .mieter .ja .ja = .besteht ∧
+    beschreibung379a .stets .keine false (some (kt 2026 3 2)) true true true .mieter .ja .nein = .besteht ∧
+    beschreibung379a .stets .keine false (some (kt 2026 3 2)) true true true .familienmitgliedImHaushalt .offen .nein = .offen := by decide
 
 end AustrianLawLean.EO.Geldsicherung379

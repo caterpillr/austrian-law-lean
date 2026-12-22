@@ -18,6 +18,7 @@ import AustrianLawLean.EO.Saeumnis55a
 import AustrianLawLean.EO.Zahlungsunfaehigkeit49a
 import AustrianLawLean.EO.Bewilligung63
 import AustrianLawLean.EO.Rekurs65
+import AustrianLawLean.EO.Uebergang502
 
 /-!
 # Kosten des Exekutionsverfahrens und sinngemäße Anwendung der ZPO (§§ 74, 74a, 74b, 75, 76, 77, 78 EO)
@@ -166,6 +167,7 @@ Das Modul `Kosten74` bildet §§ 74 bis 78 in Definitionen und Sätzen ab; alle 
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht. § 74b gilt erst für Exekutionsanträge nach dem 30. September 2026 (§ 506 Z 1): `pauschal74b` prüft das, die Beträge (`pauschale74b`, `gesamt74b`, `betrag74b`, `pauschaleMehrere74b`) setzen es voraus.
 * Kodierung: Pflicht oder Rechtsfolge = `besteht`; ‚erst‘, ‚nur‘ = notwendige Bedingung (`ausgeschlossen`, wo sie fehlt); ‚keinen Anspruch‘, ‚findet nicht statt‘, ‚nicht anzuwenden‘ = `ausgeschlossen`; der Text schweigt = ‚nicht geregelt‘.
 * Tage als `KalenderTag`, Beträge in Cent. Verlangen, Antrag, Beendigung, Einstellung, Bericht, Erlassung, Einbringung im elektronischen Rechtsverkehr, Zahl der Verpflichteten, Fall des § 74b, Einstellungsgrund und Erlag sind Tatsachen; Verursachung, Notwendigkeit, Kenntnis, Bedenken, ob sich die Anlage empfiehlt und ob die EO etwas anderes anordnet, sind Wertungen.
 * ‚nicht anzuwenden‘ (§ 74 Abs 1 Satz 2, § 78 Abs 2): Eine Rechtsfolge, die die ZPO-Bestimmung bejahte oder offen ließe, tritt nicht ein (`ausgeschlossen`); ein Ausschluss der ZPO-Bestimmung entfällt (‚nicht geregelt‘), `nichtAnzuwenden74`.
@@ -182,6 +184,8 @@ Gleichwertig und deshalb überlebend (6): in `erloschen74` `<` statt `≤` beim 
 
 Handmutanten (Kopien unter `~/scratch/eo/tmp-Kosten74/hm/`) für die Definitionen ohne gültigen Werkzeug-Mutanten (`nichtAnzuwenden74`, `zinsen74`, `anwendung78`), die Definition ohne Killer (`rueckersatz75`), `rekursschrift78` und die Sätze ohne brechenden Werkzeug-Mutanten: 15 Mutanten, alle getötet (einer, `zinsen74` ohne Zahlungstag, erst mit dem neuen `zinsen74_beispiele`). Gebrochen werden `zinsen74_gegen_54a`, `zinsen74_beispiele`, `einspruch74a_gegen_54c` (`einspruch74a` ohne Ausschluss beim Grund des § 54c), `ruhen78_gegen_168` und `sicherheit78_gegen_57` (`anwendung78` mit `nichtGeregelt` außerhalb der sonstigen Bereiche); `anwendung78` ohne Verneinung brach die damaligen Sätze über § 41 und § 528 ZPO, heute `sinngemaess78_umfang`.
 
+Übergangsrecht ergänzt (22. Dezember 2026), nur `pauschal74b`: 4 Mutanten, 2 gültig, 2 getötet, 0 überlebt, 2 ungültig. Zwei Handmutanten am Stichtag: getötet.
+
 ## Nicht modelliert
 
 * @nicht-modelliert p77/t1/satz2: Verordnungsermächtigung für die Art der Anlage und das Verfahren; sie enthält keine Rechtsfolge für den Einzelfall.
@@ -191,7 +195,7 @@ Nicht abgebildet sind die Höhe der Kosten nach RATG und GGG (RGZ0000101), die K
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 74, 74a, 74b, 75, 76, 77, 78 EO, OGH RS0001356, RS0002321, LG für ZRS Graz RGZ0000007 | `aberkennung75_mit_54e`, `erloschen74_feiertag`, `erloschen74_ohne_222`, `belegpflicht74a_sichten`, `pauschale74b_grenzen`, `aberkennung75_sichten`, `aberkennung75_titel_und_63a`, `sinngemaess78_umfang`
+-- Modultabelle: §§ 74, 74a, 74b, 75, 76, 77, 78 EO, OGH RS0001356, RS0002321, LG für ZRS Graz RGZ0000007 | `pauschal74b_stichtag`, `aberkennung75_mit_54e`, `erloschen74_feiertag`, `erloschen74_ohne_222`, `belegpflicht74a_sichten`, `pauschale74b_grenzen`, `aberkennung75_sichten`, `aberkennung75_titel_und_63a`, `sinngemaess78_umfang`
 
 namespace AustrianLawLean.EO.Kosten74
 
@@ -358,20 +362,20 @@ inductive Fall74b where
   | sonst
   deriving DecidableEq, Repr
 
-/-- **§ 74b Abs 1 und 4:** Sind die Barauslagen (Abs 1) oder die Kosten des Trägers (Abs 4) mit dem Pauschalbetrag zu bestimmen? Nur soweit ein Ersatzanspruch besteht (`anspruch`, etwa `ersatz74`; Abs 4: ‚sofern ihm ein Kostenersatzanspruch zusteht‘; offen bleibt offen). Abs 1: ‚mangels Nachweises höherer Kosten‘: ohne Nachweis `besteht`, mit Nachweis (`hoehereNachgewiesen`) nicht (`ausgeschlossen`, die nachgewiesenen gelten, `betrag74b`). Abs 4 nennt den Nachweis nicht: ohne Nachweis `besteht`, mit `offen`. Andere Fälle: ‚nicht geregelt‘.
+/-- **§ 74b Abs 1 und 4:** Sind die Barauslagen (Abs 1) oder die Kosten des Trägers (Abs 4) mit dem Pauschalbetrag zu bestimmen? Nur soweit ein Ersatzanspruch besteht (`anspruch`, etwa `ersatz74`; Abs 4: ‚sofern ihm ein Kostenersatzanspruch zusteht‘; offen bleibt offen). Abs 1: ‚mangels Nachweises höherer Kosten‘: ohne Nachweis `besteht`, mit Nachweis (`hoehereNachgewiesen`) nicht (`ausgeschlossen`, die nachgewiesenen gelten, `betrag74b`). Abs 4 nennt den Nachweis nicht: ohne Nachweis `besteht`, mit `offen`. Andere Fälle: ‚nicht geregelt‘. § 74b gilt nur, wenn der Exekutionsantrag nach dem 30. September 2026 ‚gestellt‘ ist (§ 506 Z 1, `Uebergang502.nach506`): vorher ‚nicht geregelt‘; an diesem Tag oder früher abgesendet (`abgesendet`) und erst danach eingelangt (`eingelangt`) `offen`; Einlangen vor der Absendung unmöglich (`none`).
     * @key p74b/abs1
     * @key p74b/abs4 -/
-def pauschal74b (f : Fall74b) (anspruch : Ausgang) (hoehereNachgewiesen : Bool) : Ausgang :=
+def pauschal74b (abgesendet eingelangt : KalenderTag) (f : Fall74b) (anspruch : Ausgang) (hoehereNachgewiesen : Bool) : Option Ausgang :=
   let grund : Ausgang := match f, hoehereNachgewiesen with
     | .minderjaehriger, false => .besteht
     | .minderjaehriger, true => .ausgeschlossen
     | .traeger, false => .besteht
     | .traeger, true => .offen
     | .sonst, _ => .nichtGeregelt
-  match anspruch with
-  | .besteht => grund
-  | .offen => if grund = .nichtGeregelt then .nichtGeregelt else .offen
-  | _ => .nichtGeregelt
+  Uebergang502.nach506 abgesendet eingelangt (match anspruch with
+    | .besteht => grund
+    | .offen => if grund = .nichtGeregelt then .nichtGeregelt else .offen
+    | _ => .nichtGeregelt)
 
 /-- **§ 74b Abs 1:** Der zu bestimmende Betrag in Cent ‚mangels Nachweises höherer Kosten‘: der Pauschalbetrag (`pauschale`), sind höhere Kosten nachgewiesen (`nachgewiesen`), diese.
     * @key p74b/abs1 -/
@@ -694,11 +698,20 @@ theorem pauschaleMehrere74b_lesarten :
   decide
 
 theorem pauschal74b_beispiele :
-    pauschal74b .minderjaehriger .besteht false = .besteht ∧ pauschal74b .minderjaehriger .besteht true = .ausgeschlossen ∧
-    pauschal74b .traeger .besteht false = .besteht ∧ pauschal74b .traeger .besteht true = .offen ∧
-    pauschal74b .traeger .nichtGeregelt false = .nichtGeregelt ∧ pauschal74b .traeger .offen false = .offen ∧
-    pauschal74b .minderjaehriger .ausgeschlossen false = .nichtGeregelt ∧ pauschal74b .sonst .besteht false = .nichtGeregelt ∧
-    pauschal74b .sonst .offen false = .nichtGeregelt := by
+    pauschal74b (kt 2026 10 1) (kt 2026 10 1) .minderjaehriger .besteht false = some .besteht ∧ pauschal74b (kt 2026 10 1) (kt 2026 10 1) .minderjaehriger .besteht true = some .ausgeschlossen ∧
+    pauschal74b (kt 2026 10 1) (kt 2026 10 1) .traeger .besteht false = some .besteht ∧ pauschal74b (kt 2026 10 1) (kt 2026 10 1) .traeger .besteht true = some .offen ∧
+    pauschal74b (kt 2026 10 1) (kt 2026 10 1) .traeger .nichtGeregelt false = some .nichtGeregelt ∧ pauschal74b (kt 2026 10 1) (kt 2026 10 1) .traeger .offen false = some .offen ∧
+    pauschal74b (kt 2026 10 1) (kt 2026 10 1) .minderjaehriger .ausgeschlossen false = some .nichtGeregelt ∧ pauschal74b (kt 2026 10 1) (kt 2026 10 1) .sonst .besteht false = some .nichtGeregelt ∧
+    pauschal74b (kt 2026 10 1) (kt 2026 10 1) .sonst .offen false = some .nichtGeregelt := by
+  decide
+
+/-- **Grenze des § 506 Z 1:** Exekutionsantrag vom 30. September 2026: § 74b gilt noch nicht (‚nicht geregelt‘), vom 1. Oktober 2026: der Pauschalbetrag. Am 30. September abgesendet, am 1. Oktober eingelangt: `offen`. Einlangen vor der Absendung: `none`. -/
+theorem pauschal74b_stichtag :
+    pauschal74b (kt 2026 9 30) (kt 2026 9 30) .minderjaehriger .besteht false = some .nichtGeregelt ∧
+    pauschal74b (kt 2026 10 1) (kt 2026 10 1) .minderjaehriger .besteht false = some .besteht ∧
+    pauschal74b (kt 2026 9 30) (kt 2026 10 1) .minderjaehriger .besteht false = some .offen ∧
+    pauschal74b (kt 2026 9 30) (kt 2026 10 1) .sonst .besteht false = some .nichtGeregelt ∧
+    pauschal74b (kt 2026 10 1) (kt 2026 9 30) .traeger .besteht false = none := by
   decide
 
 /-- ‚mangels Nachweises höherer Kosten‘ rechnet für alle Nachweise wie § 63a Abs 2 Satz 2 (20 Euro) und Abs 3 Satz 2 (50 Euro); mit 100 Euro: 99 Euro nachgewiesen gibt 100, 101 Euro gibt 101. -/

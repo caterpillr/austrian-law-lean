@@ -102,6 +102,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 97 (31 Treffer; nur die ers
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht, Befugnis oder Rechtsfolge = `besteht`; ausdrücklich verneint (‚bedarf es … nicht‘, ‚steht nicht entgegen‘) oder notwendige Bedingung verfehlt (‚setzt … voraus‘) = `ausgeschlossen`; Norm schweigt = ‚nicht geregelt‘.
 * Tage als `KalenderTag`; der Rang im Grundbuch als Zeitpunkt des Einlangens (Zahl, wie `GBG.Rangordnung`). Das ‚letzte Jahr‘ rechnet mit `Datum.plusJahre` (Klemmregel am Monatsende).
 

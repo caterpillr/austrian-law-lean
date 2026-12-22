@@ -112,6 +112,7 @@ Das Modul `Mitwirkung27a` bildet §§ 27a bis 32 in Definitionen und Sätzen ab;
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht, Befugnis oder Rechtsfolge = `besteht`; ausdrücklich ausgeschlossen (‚nur‘, ‚erst … nachdem‘, ‚nur mehr auf neuerlichen Antrag‘, ‚fehlt eine gesetzliche Grundlage‘) = `ausgeschlossen`; ‚Norm schweigt‘ = ‚nicht geregelt‘. ‚kann … wenn‘ (§ 27a Abs 2 Satz 2) ist eine Befugnis, keine notwendige Bedingung. In der Sperrzeit gibt § 30 Abs 1 Satz 1 die Befugnis zur Wahl der Zeit ausdrücklich; ist ein Grund nach Abs 2 erfüllt, ist das Ergebnis deshalb `besteht`.
 * Tage als `KalenderTag`; ein ‚früherer‘ Versuch, der nicht vor dem Vollzug liegt, ein Stichtag vor der Aufforderung und ‚nachgeholt‘ vor der Aufforderung sind unmögliche Eingaben (`none`). Die 14 Tage beginnen am Tag der Aufforderung (er zählt nicht mit).
 * Gesetzliche Feiertage nach dem Kalender (`Grundlagen.Fristende.anerkannterFeiertag`): Karfreitag und 24. Dezember sind keine.

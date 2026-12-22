@@ -111,6 +111,8 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, erste 10 Treffer: heutige Zäh
 * § 413 Satz 2 (‚nie mehr Wirkung als im Ursprungsstaat‘) gilt auch, solange die Vollstreckbarerklärung nicht rechtskräftig ist; so RS0117940 für die Exekutionsbewilligung (`wirkung413_nie_mehr`).
 * Der Verweis auf die §§ 18 und 19 in § 409 Z 2 geht nach heutigem Wortlaut ins Leere; im wörtlichen Fall ist außerhalb Wiens für ein Gericht, bei dem der Verpflichtete weder Wohnsitz noch Sitz hat, nichts geregelt (`zustaendig409_verweis_leer`).
 
+**Annahme (Übergangsrecht):** Die Gesamtreform 2021 hat diese Bestimmungen im Wortlaut nicht geändert, der Stichtag des § 502 Abs 1 EO (`Uebergang502`) ändert das Ergebnis also nicht. Sie gelten seit 2. Jänner 2017 (§ 498 Abs 2 EO); gefragt ist nach einem Tag danach.
+
 **Annahmen:** Die Lage (Wohnsitz oder Sitz, Wien, Vermögen), die Rechtskraft, die Vorgänge im Ursprungsstaat und die Vorfrage, ob der Akt vermögensrechtlich und vollstreckbar ist, sind Eingaben. Am Tag der Rechtskraft selbst ist ‚nach Rechtskraft‘ offen.
 
 ## Mutationstest

@@ -103,6 +103,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 332 (12 T
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Befugnis, Pflicht oder Zuständigkeit = ‚besteht‘; ‚nur dann‘ (§ 334) als notwendige Bedingung; ‚insbesondere‘ (§ 332 Abs 1) = Beispiele einer offenen Liste; Schweigen = ‚nicht geregelt‘.
 * Tage als `KalenderTag`, Beträge in Cent. Art der Verwertung, Bestellung, Mahnung, Zahlung, Übersendungen, Abschluss, Befristung und Zins sind Tatsachen; verwertbare Benützung, Passen der Liegenschaftsbestimmungen, ordentliche Verwaltung, rechtzeitige Möglichkeit der Einvernehmung und höherer Erlös sind Wertungen ohne Voreinstellung.
 * `unmittelbar332` nimmt die Einleitung als `Zwangsverwaltung97.Einleitung97`; ihr Gegenstand ist für § 120 ohne Bedeutung. Ende vor der Bewilligung: none.

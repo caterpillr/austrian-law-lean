@@ -141,6 +141,7 @@ Das Modul `Einstellung39` bildet §§ 39, 40, 41 und 41a in Definitionen und Sä
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht zur Einstellung oder Befugnis = `besteht`, ‚nur auf Antrag‘, ‚unzulässig‘ und die Verweisung auf den Rechtsweg = `ausgeschlossen`, ‚Norm schweigt‘ = ‚nicht geregelt‘. Ob ein Titel für ungültig erklärt, eine Sache der Exekution entzogen oder die Exekution gedeckt ist, sind Wertungen der Eingabe.
 * Der Bezugstag des Verzichts für eine Frist nach § 39 Abs 1 Z 6 und § 40 Abs 1 ist Lesart: Tag der Bewilligung oder Tag der Entscheidung über die Einstellung, beide gerechnet; dass die Entscheidung nicht vor der Bewilligung liegt, wird nicht geprüft.
 * Beträge in Cent; die Deckung nach § 41 Abs 2 ist je vollzogener Exekution Eingabe (ohne erlegte Sicherheiten, RS0116018). Die Forderung nach § 41a samt Nebengebühren ist Eingabe.

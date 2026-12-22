@@ -128,6 +128,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text: § 250 (5 Treffer), § 251 (96
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: unpfändbar, Pflicht oder Befugnis = `besteht`; ‚darf nur … wenn‘ und ‚darf nicht‘ = `ausgeschlossen`, wo die Bedingung fehlt; das Schweigen des Textes = ‚nicht geregelt‘; ‚erlischt‘ = `besteht`.
 * Tage als `KalenderTag`, Beträge in Cent. Wahl, Zustellung, Erhebung und Rechtskraft der Beschwerde, Termin, Überlassung, Anwesenheit, Anerkennung der Kirche, Entfernung und Miteigentum sind Tatsachen; Bescheidenheit, Erforderlichkeit, Bindung, Angemessenheit, Zubehör, Umwidmung und geringer Wert sind Wertungen.
 * Unmögliche Eingaben ergeben `none`: Zahlungstermine in falscher Reihenfolge (`bargeld250`; dort auch, wenn Z 5 mangels beschränkt pfändbaren Bezugs keinen Betrag festlegt, nicht die Ersatzzahl 0), Beschwerde vor der Zustellung oder Rechtskraft vor der Beschwerde (`erklaerungsfrist251a`, `erloschenNach251a`).

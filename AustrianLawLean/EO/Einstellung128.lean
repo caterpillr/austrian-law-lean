@@ -135,6 +135,7 @@ Das Modul `Einstellung128` bildet §§ 128 bis 132 EO in Definitionen und Sätze
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Rechtsfolge = `besteht`; ‚nur‘, ‚nur dann … wenn‘ = notwendige Bedingung (fehlt sie, `ausgeschlossen`, sonst ‚nicht geregelt‘); ‚nicht einzubeziehen‘, ‚findet ein Rekurs nicht statt‘, ‚bloß die Wirkung‘ (für die Einstellung) = `ausgeschlossen`; Schweigen des Textes = ‚nicht geregelt‘.
 * Beträge in Cent. Ertragsüberschüsse, vorausgehende Ansprüche, Forderungen und Tilgungen, Kosten, Einkünfte, Vorschuss, Restbetrag sind Eingaben; die Erträgnisse im nächsten Jahr sind eine Prognose (Eingabe, nach den Zuweisungen an Vorrangige, RS0124638). Ob Kosten ‚besondere‘ sind und ob ein Anspruch nach Ansicht des Leiters zum Zug gelangt, sind Wertungen.
 * Tage als `KalenderTag`. Rechtskraft (Tatsache oder aus `rechtskraft130`), Zustellung, Ausweis, Antrag, Zustimmung, Ladung, Erscheinen, Exekutionstitel, Übergabe, Unternehmen und Einigkeit sind Tatsachen. Zählweise der Monatsfrist: Monat nach `Grundlagen.Datum.plusMonate` (gleicher Monatstag, sonst Monatsende); Verschiebung offen zwischen keiner und § 126 Abs 2 ZPO.

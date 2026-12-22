@@ -80,6 +80,7 @@ Keine mit Rechtssatz: kein gelesener Rechtssatz betrifft die §§ 382f bis 382h 
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Antrag auf die einstweilige Verfügung ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 7 EO, `Uebergang502`). Für ältere Anträge gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht. Den Beratungsauftrag kann das Gericht auch in Verfahren erteilen, die vor dem 1. Juli 2022 eingeleitet wurden (§ 503 EO).
 * Kodierung: ‚können‘ und ‚kann‘ = Befugnis; ‚ist … abzusehen‘ und ‚hat … zu‘ = Pflicht; ‚insbesondere‘ = nicht abschließend (ohne die genannte Bedingung ‚nicht geregelt‘); ‚unverzüglich‘ = Wertung; kein Umkehrschluss, außer ein Text nennt das Ende (‚so lange … bis‘).
 * Tage sind Kalendertage. Die Fünf- und die Vierzehntagefrist des § 382f Abs 4 rechnet das Modul mit § 126 Abs 2 ZPO über § 78 Abs 1 EO (Samstag, Sonntag, Feiertag, Karfreitag). Das ist eine Lesart, dieselbe wie in `EO.Gewaltschutz`: Anwendung des Wortlauts, keine Entscheidung dazu gefunden, ob § 126 ZPO auch für diese vom Gericht aufgetragene Handlung gilt, die keine Prozesshandlung im engen Sinn ist.
 * Geeignetheit der Einrichtung, drohende Gefährdung, Minderjährigkeit, Unverzüglichkeit sind Wertungen oder Tatsachen.

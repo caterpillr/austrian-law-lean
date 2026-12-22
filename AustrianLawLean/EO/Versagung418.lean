@@ -50,6 +50,7 @@ Keine.
 * Gegen die vollständig bestätigende Rekursentscheidung über Versagung oder Abweisung ist der Revisionsrekurs nicht schon deshalb ausgeschlossen (`revisionsrekurs418_bestaetigt`).
 
 **Annahmen:**
+* **Übergangsrecht:** Die Gesamtreform 2021 hat diese Bestimmungen im Wortlaut nicht geändert, der Stichtag des § 502 Abs 1 EO (`Uebergang502`) ändert das Ergebnis also nicht. Angenommen ist, dass die Exekution nach dem 1. Jänner 2017 bewilligt wird (§ 498 Abs 3 EO).
 * Die Frist läuft über § 125 Abs 1 und 2 ZPO (der Tag, mit dem sie beginnt, zählt nicht mit; acht Wochen sind 56 Tage) und ist eine Frist für eine Handlung im Verfahren: § 126 Abs 2 ZPO über § 78 EO verschiebt ihr Ende (`fristEnde418`). Die Fristen des Exekutionsverfahrens sind unerstreckbar, und eine Wiedereinsetzung findet nicht statt (`Saeumnis55a.wiedereinsetzung58`); Abs 3 ist der eigene Weg.
 * Ob ein Titel eine Vollstreckbarerklärung voraussetzt, rechnet `Vollstreckbarerklaerung403.bedarf403` (§§ 2, 403 und 417 EO). Akte supranationaler Organisationen, denen Österreich angehört, zählen daher auch dann als ausländische, wenn sie im Inland errichtet sind.
 * Ob ein Versagungsgrund vorliegt, ist Wertung; ein Ereignis des Abs 3 ebenso.

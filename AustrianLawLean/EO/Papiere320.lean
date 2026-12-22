@@ -101,6 +101,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 320 (4 Tr
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht, Befugnis oder Rechtsfolge = ‚besteht‘; ‚erforderlich‘, ‚nur‘, ‚bedürfen‘, ‚auf Antrag‘, ‚soweit‘ = notwendige Bedingung; ‚nicht berechtigt‘, ‚nicht anzuwenden‘ = ausgeschlossen bzw. kein Verweis; ‚Ist … so‘ und ‚wenn‘ ohne ‚nur‘ außerhalb = ‚nicht geregelt‘. Bei `massnahme320` (Antrag des Verwalters), `befugnis320`, `einziehung322`, `verwendung325` heißt ‚besteht‘ Befugnis, sonst Pflicht oder Wirkung.
 * Bewilligung, Bestellung des Verwalters, Art der Überweisung, Verzicht, Zeitpunkte des Einlangens, Art des Papiers, Protokoll, Erliegen bei Gericht, Fälligkeit, Eingang, Übergabe, Erklärung, Beträge in Cent, Befreiung, Inanspruchnahme, Antrag und Beteiligung sind Tatsachen; Genehmigung, Gefahr im Verzug, Nötigkeit der Einklagung, Erforderlichkeit der Übertragungserklärung und die Sicherheit sind Wertungen.
 * Unmögliche Eingaben ergeben none: ein Betrag von null Cent und ein überwiesener Betrag über dem gepfändeten (§ 323 Abs 2, § 324).

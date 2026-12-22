@@ -97,6 +97,7 @@ Das Modul `Verkauf264` bildet §§ 264 bis 268 EO in Definitionen und Sätzen ab
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Rechtsfolge = `besteht`; ‚kann‘ = Befugnis (`besteht`); ‚nur‘, ‚erst … wenn‘ = notwendige Bedingung (fehlt sie, `ausgeschlossen`); ‚darf … nicht‘, ‚nicht mehr‘, ‚Das gilt nicht‘ = `ausgeschlossen` (bei § 264 Satz 2: keine Pflicht, kein Verbot); Schweigen des Textes = ‚nicht geregelt‘.
 * Beträge in Cent, Kurse in Cent je Einheit. Die Exekution auf wiederkehrende Geldforderungen, die Forderung nach § 321, Kaution, Ende des Verpflichtungsverhältnisses, Feststellung, Pfandrecht, Rechtskraft, Anhängigkeit, Pfändung zugunsten des Beitretenden, Innehalten und die Art der Sache sind Tatsachen; der voraussichtliche Jahreserlös ist eine Eingabe (etwa `Fahrnis249.jahreserloes249a`); erfolgversprechende Vollzüge, Verderben, Wertverlust, Form der Sicherheit, Berücksichtigung des Schätzwerts und Tunlichkeit sind Wertungen.
 * Tage als `KalenderTag`; die vier Monate über `Datum.plusMonate` mit offenem Rahmen nach `Bewilligung7.rahmen7`.
@@ -547,19 +548,20 @@ theorem beitritt267_beispiele :
     rechte267 true true (kt 2026 3 2) (kt 2026 3 2) = .besteht ∧
     rechte267 true true (kt 2026 3 2) (kt 2026 3 1) = .nichtGeregelt := by decide
 
-/-- **§ 267 mit § 139 Abs 1 bis 3 (für alle Folgen und Einleitungen):** Bei einer Liegenschaft, deren Anmerkung vor der weiteren Bewilligung liegt, rechnet der Wortlaut des § 139 (`Versteigerung133.beitrittNach139`) genau wie § 267 bei anhängigem Verkaufsverfahren und Pfändung zugunsten des Beitretenden. -/
-theorem beitritt267_wie_139 (e : Versteigerung133.Einleitung133) (a b : Nat) (f : Folge139)
-    (hg : e.gegenstand = .liegenschaft) (ha : e.anmerkung = some a) (hab : a < b) :
-    beitritt267 true true f = Versteigerung133.beitrittNach139 .wortlaut e true b f := by
+/-- **§ 267 mit § 139 Abs 1 bis 3 (für alle Folgen und Einleitungen):** Bei einer Liegenschaft, deren Anmerkung vor der weiteren Bewilligung liegt, rechnet der Wortlaut des § 139 (`Versteigerung133.beitrittNach139`) genau wie § 267 bei anhängigem Verkaufsverfahren und Pfändung zugunsten des Beitretenden, wenn der Exekutionsantrag des führenden Gläubigers nach dem 30. Juni 2021 eingelangt ist (§ 502 Abs 5). -/
+theorem beitritt267_wie_139 (t : KalenderTag) (e : Versteigerung133.Einleitung133) (a b : Nat) (f : Folge139)
+    (hg : e.gegenstand = .liegenschaft) (ha : e.anmerkung = some a) (hab : a < b)
+    (ht : Uebergang502.nachStichtag502 t = true) :
+    beitritt267 true true f = Versteigerung133.beitrittNach139 .wortlaut t e true b f := by
   have hv : GBG.Rangordnung.geht_vor a b = true := by simp [GBG.Rangordnung.geht_vor, hab]
   cases f <;>
-    simp [beitritt267, Versteigerung133.beitrittNach139, hg, ha, hv, Versteigerung133.liegenschaft238,
+    simp [beitritt267, Versteigerung133.beitrittNach139, Uebergang502.nach502, Uebergang502.anwendbar502, ht, hg, ha, hv, Versteigerung133.liegenschaft238,
       Zwangsverwaltung97.liegenschaft131]
 
 /-- **§ 267 gegen § 139 (Beispiel):** Ohne Anmerkung sagt § 139 Abs 1 zum besonderen Verfahren nichts; § 267 schließt es schon nach der Bewilligung des Verkaufs aus. -/
 theorem beitritt267_gegen_139 :
     beitritt267 true true .besonderesVerfahren = .ausgeschlossen ∧
-    Versteigerung133.beitrittNach139 .wortlaut ⟨.liegenschaft, kt 2026 3 2, none, none⟩ true 1 .besonderesVerfahren = .nichtGeregelt := by
+    Versteigerung133.beitrittNach139 .wortlaut (kt 2026 2 2) ⟨.liegenschaft, kt 2026 3 2, none, none⟩ true 1 .besonderesVerfahren = .nichtGeregelt := by
   decide
 
 /-- **§ 268 Abs 1 (Beispiele):** Gegenstände mit Börsenpreis und Wertpapiere aus freier Hand, andere nicht nach § 268. Börsenware durch Makler, Kommissionär oder Vollstreckungsorgan; Wertpapiere auch durch ein Kreditinstitut, Börsenware ohne Wertpapier nicht; ein anderer Weg ist nicht geregelt. Nachweis nur bei Börsenpreis. Namenspapier: Umschreibung durch das Vollstreckungsorgan. -/
