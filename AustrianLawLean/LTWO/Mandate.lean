@@ -27,7 +27,7 @@ Entscheidung zu einer Wahlzahl-Lesart dieser Länder. Die Modelle dieser Datei s
   die Tiroler Formel `wahlzahlTirol` 286, die Salzburger und Kärntner Formel `wahlzahlInJedemFall` 334. Eine Partei mit 290
   Stimmen erhält im ersten Ermittlungsverfahren in Tirol ein Mandat, mit der anderen Wahlzahl keines. Über das zweite
   Ermittlungsverfahren (Restmandate) sagt das nichts.
-* **„In jedem Fall“ gegen „bei Bruchzahlen“ (`glatte_teilung`):** Salzburg und Kärnten erhöhen den Quotienten auch dann, wenn
+* **‚In jedem Fall‘ gegen „bei Bruchzahlen“ (`glatte_teilung`):** Salzburg und Kärnten erhöhen den Quotienten auch dann, wenn
   die Division aufgeht (300 : 3 ergibt 101). Tirol erhöht nur Bruchzahlen: Bei 350 Stimmen und 3 Mandaten ist
   350 : 3,5 = 100, und die Wahlzahl bleibt 100.
 * **Die Tiroler Wahlzahl ist die kleinste ganze Zahl ab dem Quotienten (`wahlzahlTirol_kleinste`).**
@@ -37,7 +37,7 @@ Entscheidung zu einer Wahlzahl-Lesart dieser Länder. Die Modelle dieser Datei s
 
 ## Annahmen (Lesarten)
 
-(1) Salzburg und Kärnten: „in jedem Fall erhöhen“ als `S / M + 1`, also auch bei aufgehender Division.
+(1) Salzburg und Kärnten: ‚in jedem Fall erhöhen‘ als `S / M + 1`, also auch bei aufgehender Division.
 (2) Tirol: „um 0,5 vermehrte Zahl der Mandate“ als `2 S / (2 M + 1)`, aufgerundet. (3) Sperrklausel als `5 G ≤ 100 p`
 (mindestens 5 Prozent). (4) Die Mandatszahl eines Wahlkreises ist eine Eingabe, nicht aus der Volkszählung berechnet. Ohne
 Mandate geben die Wahlzahlen `none`, bei Wahlzahl null gibt `sitze` `none`, ohne gültige Stimmen oder mit mehr Parteistimmen
@@ -57,7 +57,7 @@ Landeswahlvorschlag (Salzburg § 92 Abs 1 Eingang).
 
 namespace AustrianLawLean.LTWO
 
-/-- Wahlzahl, Salzburg § 87 Abs 2 und Kärnten § 81 Abs 2 („in jedem Fall“ erhöhen): `S / M + 1`; `none` ohne Mandate. -/
+/-- Wahlzahl, Salzburg § 87 Abs 2 und Kärnten § 81 Abs 2 (‚in jedem Fall‘ erhöhen): `S / M + 1`; `none` ohne Mandate. -/
 def wahlzahlInJedemFall (stimmen mandate : Nat) : Option Nat :=
   if mandate = 0 then none else some (stimmen / mandate + 1)
 

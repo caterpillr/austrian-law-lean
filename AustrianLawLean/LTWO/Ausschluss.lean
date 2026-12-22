@@ -22,7 +22,7 @@ die den Ausschluss dieser drei Länder auslegt. Die Modelle dieser Datei sind de
 
 ## Befunde
 
-* **„Übersteigend“ ist strikt (`unbedingt_grenze`, `bedingt_grenze`, `paragraph304_grenze`):** Eine unbedingte Strafe von genau
+* **‚Übersteigend‘ ist strikt (`unbedingt_grenze`, `bedingt_grenze`, `paragraph304_grenze`):** Eine unbedingte Strafe von genau
   sechs Monaten schließt nicht aus, eine von sechs Monaten und einem Tag schon; bei der bedingt nachgesehenen Strafe ist die
   Grenze ein Jahr, bei Verurteilungen wegen §§ 304 bis 307b StGB sechs Monate ohne Rücksicht auf die Nachsicht.
 * **Teilbedingte Strafen entscheidet der Wortlaut nicht (`teilbedingt_offen`, `teilbedingt_kurz`):** Die Sätze nennen nur
@@ -68,7 +68,7 @@ structure Dauer where
   /-- Tage über die vollen Monate hinaus. -/
   tage : Fin 31
 
-/-- Ist die Dauer länger als `n` Monate („übersteigend“)? -/
+/-- Ist die Dauer länger als `n` Monate (‚übersteigend‘)? -/
 def Dauer.uebersteigt (d : Dauer) (n : Nat) : Bool :=
   decide (n < d.monate) || (decide (d.monate = n) && decide (0 < d.tage.val))
 
