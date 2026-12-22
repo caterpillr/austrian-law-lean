@@ -20,7 +20,7 @@ in Kraft; geändert wurde nur der Wortlaut (vorher ‚Erblasser‘, jetzt ‚Ver
 
 Abgefragt am 22. Dezember 2026 (RIS Justiz, Abfrage „GBG § n“, höchstens zehn Treffer je Paragraph; mehr Treffer wurden nicht gelesen). Die Rechtssätze sind zum Teil zu früheren Fassungen ergangen.
 
-* **RS0115386** (`ECLI:AT:OGH0002:2001:RS0115386`): nicht modelliert: Ausnahme von § 21 in besonderen Fällen.
+* **RS0115386** (`ECLI:AT:OGH0002:2001:RS0115386`): Lesart zu § 21 (`eintragungGegenVormann`): Ausnahme in besonderen Fällen (Eingabe `gesetzlicheAusnahme`).
 * **RS0011313** (`ECLI:AT:OGH0002:1976:RS0011313`): Lesart zu § 21 (`eintragungGegenVormann`): Maßgeblich ist der Grundbuchsstand. »Die Bestimmungen der §§ 21 und 94 GrundbuchsGesetz verhindern im Grundbuchsverkehr jede Bedachtnahme auf die tatsächlichen Eigentumsverhältnisse, solange sie nicht im Grundbuch ihren Niederschlag gefunden haben. Eine bücherliche Eintragung gegen die Erben ist daher unzulässig, auch wenn sie bereits nach materiellem Recht Liegenschaftseigentümer sind (ebenso ZBl 1935/274).«
 * **RS0060662** (`ECLI:AT:OGH0002:1994:RS0060662`): Zu § 22 Satz 1 (`nachweisKette`), Lesart: nachgewiesen ist eine Übertragung nur in verbücherungsfähiger Art (in der Wertung `nachgewiesen`). »Jeder Zwischenerwerber muss das einzutragende Recht in verbücherungsfähiger Art und Weise erworben haben. Für die außerbücherliche Übertragung eines bücherlichen Rechtes im Sinne der § 22 GBG reicht nämlich die Verschaffung einer bloß obligatorischen Rechtsposition nicht aus. Den Tabularbesitz des bücherlichen Vormannes vermag nur der zu übertragen, der selbst über eine entsprechende Anwartschaft verfügt, also ohne weiteres Zutun seines Vormannes die Eintragung des erworbenen Rechtes ins Grundbuch erwirken könnte. Geschlossen im Sinne des § 22 GBG ist daher die Kette von Übertragungsakten zwischen bücherlichem Vormann und Eintragungswerber nur dann, wenn jeder der "Vormänner" des Einzutragenden über alle Eintragungsunterlagen verfügt, die das Gesetz für die Einverleibung fordert.«
 * **RS0044159** (`ECLI:AT:OGH0002:1995:RS0044159`): nicht modelliert: Verbücherungsklausel in der Einantwortungsurkunde.
@@ -71,7 +71,7 @@ Keine dokumentierte Abweichung zwischen Wortlaut und Rechtsprechung.
 
 ## Nicht modelliert
 
-Die Ausnahmen von § 21 aus anderen Gesetzen, die Einantwortung, die Abschreibung.
+Welche Gesetze § 21 durchbrechen (Eingabe), die Einantwortung, die Abschreibung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -82,10 +82,12 @@ namespace AustrianLawLean.GBG.Vormann
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
-/-- § 21: Ist eine Eintragung gegen diese Person zulässig? Nur, wenn sie zur Zeit des Ansuchens als Eigentümer (der Liegenschaft oder des Rechtes) im Grundbuch erscheint oder gleichzeitig einverleibt oder vorgemerkt wird (OGH RS0011313).
+/-- § 21: Ist eine Eintragung gegen diese Person zulässig? Ja, wenn sie zur Zeit des Ansuchens als Eigentümer (der
+    Liegenschaft oder des Rechtes) im Grundbuch erscheint oder gleichzeitig einverleibt oder vorgemerkt wird (OGH RS0011313);
+    sonst nur, wenn eine gesetzliche Durchbrechung greift (Wertung, etwa § 13c Abs 3 WEG nach OGH RS0115386).
     @key 10001941/p21/t1 -/
-def eintragungGegenVormann (imGrundbuchAlsEigentuemer gleichzeitigEingetragen : Bool) : Bool :=
-  imGrundbuchAlsEigentuemer || gleichzeitigEingetragen
+def eintragungGegenVormann (imGrundbuchAlsEigentuemer gleichzeitigEingetragen : Bool) (gesetzlicheAusnahme : Wertung) : Wertung :=
+  Wertung.oder (Wertung.ofBool (imGrundbuchAlsEigentuemer || gleichzeitigEingetragen)) gesetzlicheAusnahme
 
 /-- Eine außerbücherliche Übertragung. -/
 structure Uebertragung where
@@ -113,10 +115,11 @@ def loeschungOhneUebertragung (ausserbuecherlichUebergegangen getilgt : Bool) : 
 def eintragungNachVerstorbenem (gehoertZurVerlassenschaft wirdVeraeussert : Bool) : Wertung :=
   if gehoertZurVerlassenschaft && wirdVeraeussert then .ja else .offen
 
-/-- § 21 an allen vier Fällen. -/
+/-- § 21: Ohne Buchstand nur mit gesetzlicher Ausnahme. -/
 theorem eintragung_nur_gegen_vormann :
-    eintragungGegenVormann false false = false ∧ eintragungGegenVormann true false = true ∧
-      eintragungGegenVormann false true = true := by decide
+    eintragungGegenVormann false false .nein = .nein ∧ eintragungGegenVormann true false .nein = .ja ∧
+      eintragungGegenVormann false true .nein = .ja ∧ eintragungGegenVormann false false .ja = .ja ∧
+      eintragungGegenVormann false false .offen = .offen := by decide
 
 /-- § 22 Satz 1: Eine geschlossene Kette genügt, eine Lücke oder ein fehlender Nachweis nicht. -/
 theorem kette_mit_luecke :

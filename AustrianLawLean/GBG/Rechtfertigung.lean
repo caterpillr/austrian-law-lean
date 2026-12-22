@@ -47,7 +47,8 @@ Keine dokumentierte Abweichung zwischen Wortlaut und Rechtsprechung in den gerec
 * **Vierzehn Tage (`klage_14_tage`):** Der 14. Tag nach der Zustellung ist rechtzeitig.
 * **Verlängerung verkürzt nie (`verlaengerung_verkuerzt_nicht`).**
 * **Klage vor dem Löschungsgesuch genügt (`klage_vor_gesuch_genuegt`):** Auch wenn die Frist schon abgelaufen war
-  (§ 45 Abs 3).
+  (§ 45 Abs 3). Die §§ 42 und 45 gelten nur, wenn die Rechtfertigung im Prozessweg nötig ist; eine schon erfolgte
+  Rechtfertigung schließt die Löschung aus.
 
 ## Annahmen
 
@@ -97,13 +98,19 @@ def fristWahrt (zustellung : Datum) (verlaengertBis : Option Datum) (tag : Datum
 def keineBesondereKlage (prozessAnhaengig ausdehnungNochZulaessig : Bool) : Wertung :=
   if prozessAnhaengig && ausdehnungNochZulaessig then .ja else .offen
 
-/-- § 45 Abs 1 bis 3: Ist die Löschung der Vormerkung wegen unterbliebener Rechtfertigung zu bewilligen? Nicht, wenn die Klage spätestens am Tag des Löschungsgesuches erhoben ist (Abs 3) oder die Frist an diesem Tag noch offen ist (Abs 2 Satz 1); sonst nach dem Ablauf.
+/-- § 45 Abs 1 bis 3: Ist die Löschung der Vormerkung wegen unterbliebener Rechtfertigung zu bewilligen? §§ 42 und 45 gelten
+    nur, ‚wenn die Rechtfertigung im Prozeßwege geschehen‘ muss: ist eine Klage nicht nötig (§ 41 lit a und b, § 44), ist
+    offen; ist schon gerechtfertigt, nein. Sonst nicht, wenn die Klage spätestens am Tag des Löschungsgesuches erhoben ist
+    (Abs 3) oder die Frist an diesem Tag noch offen ist (Abs 2 Satz 1); sonst nach dem Ablauf.
     @key 10001941/p45/abs1
     @key 10001941/p45/abs2/satz1
     @key 10001941/p45/abs3 -/
-def loeschungBewilligen (zustellung : Datum) (verlaengertBis klage : Option Datum) (gesuch : Datum) : Wertung :=
+def loeschungBewilligen (klageNoetig gerechtfertigt : Bool) (zustellung : Datum) (verlaengertBis klage : Option Datum)
+    (gesuch : Datum) : Wertung :=
   let klageVorGesuch := match klage with | some k => Datum.le k gesuch | none => false
-  if klageVorGesuch then .nein else Wertung.nicht (fristWahrt zustellung verlaengertBis gesuch)
+  if gerechtfertigt then .nein
+  else if !klageNoetig then .offen
+  else if klageVorGesuch then .nein else Wertung.nicht (fristWahrt zustellung verlaengertBis gesuch)
 
 /-- § 42: Zustellung am 1. 12. 2026. Der 15. 12. ist der 14. Tag (ja), der 16. 12. zu spät; fällt der 14. Tag auf den Sonntag (20. 12.), ist der Montag offen und der Dienstag zu spät. -/
 theorem klage_14_tage :
@@ -122,11 +129,14 @@ theorem verlaengerung_verkuerzt_nicht :
 theorem keine_klage_beispiele :
     keineBesondereKlage true true = .ja ∧ keineBesondereKlage true false = .offen ∧ keineBesondereKlage false true = .offen := by decide
 
-/-- § 45: Klage am Tag des Gesuchs nach Fristablauf genügt, am Tag danach nicht; ohne Klage nach Ablauf wird gelöscht, am letzten Tag nicht. -/
+/-- § 45: Klage am Tag des Gesuchs nach Fristablauf genügt, am Tag danach nicht; ohne Klage nach Ablauf wird gelöscht, am
+    letzten Tag nicht; ist schon gerechtfertigt, nie; ist keine Klage nötig, offen. -/
 theorem klage_vor_gesuch_genuegt :
-    loeschungBewilligen ⟨2026, 12, 1⟩ none (some ⟨2027, 1, 11⟩) ⟨2027, 1, 11⟩ = .nein ∧
-      loeschungBewilligen ⟨2026, 12, 1⟩ none (some ⟨2027, 1, 12⟩) ⟨2027, 1, 11⟩ = .ja ∧
-      loeschungBewilligen ⟨2026, 12, 1⟩ none none ⟨2027, 1, 11⟩ = .ja ∧
-      loeschungBewilligen ⟨2026, 12, 1⟩ none none ⟨2026, 12, 15⟩ = .nein := by decide
+    loeschungBewilligen true false ⟨2026, 12, 1⟩ none (some ⟨2027, 1, 11⟩) ⟨2027, 1, 11⟩ = .nein ∧
+      loeschungBewilligen true false ⟨2026, 12, 1⟩ none (some ⟨2027, 1, 12⟩) ⟨2027, 1, 11⟩ = .ja ∧
+      loeschungBewilligen true false ⟨2026, 12, 1⟩ none none ⟨2027, 1, 11⟩ = .ja ∧
+      loeschungBewilligen true false ⟨2026, 12, 1⟩ none none ⟨2026, 12, 15⟩ = .nein ∧
+      loeschungBewilligen true true ⟨2026, 12, 1⟩ none none ⟨2027, 1, 11⟩ = .nein ∧
+      loeschungBewilligen false false ⟨2026, 12, 1⟩ none none ⟨2027, 1, 11⟩ = .offen := by decide
 
 end AustrianLawLean.GBG.Rechtfertigung

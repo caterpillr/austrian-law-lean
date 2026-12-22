@@ -37,7 +37,7 @@ Abgefragt am 22. Dezember 2026 (RIS Justiz, Abfrage „GBG § n“, höchstens z
 * **RS0119209** (`ECLI:AT:OGH0002:2004:RS0119209`): nicht modelliert: gleiche Aussage wie RS0112058 (§ 49 Abs 2).
 * **RS0114465** (`ECLI:AT:OGH0002:2000:RS0114465`): nicht modelliert: Klagsanmerkung nach WEG.
 * **RS0112060** (`ECLI:AT:OGH0002:1999:RS0112060`): nicht modelliert: Pfandrecht mit Vollstreckbarkeit bei § 49 Abs 2.
-* **RS0011467** (`ECLI:AT:OGH0002:1988:RS0011467`): nicht modelliert: Hypothek mit Afterpfand (§ 51).
+* **RS0011467** (`ECLI:AT:OGH0002:1988:RS0011467`): Lesart zu § 51 Abs 1 (`loeschungNurMitBeisatz`): »Eine Hypothek kann, solange das Afterpfandrecht bücherlich aushaftet, nur mit Zustimmung des Afterhypothekars oder mit Vorbehalt seiner Rechte oder auf Grund gerichtlicher Hinterlegung der Schuldsumme gelöscht werden; auf die Tilgung der Schuld allein kommt es nicht an.«
 * **RS0109610** (`ECLI:AT:OGH0002:1998:RS0109610`): Zu § 51, nur zitiert: nicht nur Hypotheken. »§ 51 GBG ist nicht nur auf Hypotheken, sondern auch auf andere belastete bücherliche Rechte anwendbar, so auch auf ein verpfändetes Fruchtgenussrecht, weil § 51 GBG dem Grundsatz Rechnung trägt, dass Rechte Dritter durch einen Verzicht nicht beeinträchtigt werden dürfen. Bei der Löschung eines verpfändeten bücherlichen Rechts aufgrund einer Verzichtserklärung des Pfandbestellers ist gemäß § 51 GBG in einem Beisatz zur Löschungseintragung auf deren Unwirksamkeit in Ansehung des (Afterpfandrechtes)Pfandrechtes hinzuweisen.«
 * **RS0011838** (`ECLI:AT:OGH0002:1991:RS0011838`): nicht modelliert: Verzicht auf den Fruchtgenuss (§ 51).
 * **RS0008480** (`ECLI:AT:OGH0002:1989:RS0008480`): nicht modelliert: Aufteilungsverfahren (§ 51).
@@ -50,7 +50,9 @@ Abgefragt am 22. Dezember 2026 (RIS Justiz, Abfrage „GBG § n“, höchstens z
 ## Spannungen
 
 ### § 49 Abs 2: Löschung aller Zwischeneintragungen
-Art: Wortlaut gegen Rechtsprechung. § 49 Abs 2 löscht ‚alle Eintragungen‘, die gegen den einverleibten Eigentümer
+**Art:** Einschränkung
+
+§ 49 Abs 2 löscht ‚alle Eintragungen‘, die gegen den einverleibten Eigentümer
 nach dem Einlangen des Vormerkungsansuchens erwirkt wurden; nach OGH RS0112058 bleiben jene, die der Eigentümer auch
 bei früherer Einverleibung hätte gegen sich gelten lassen müssen (`loeschung49`, Wertung).
 
@@ -63,18 +65,17 @@ bei früherer Einverleibung hätte gegen sich gelten lassen müssen (`loeschung4
 ## Annahmen
 
 * ‚Dieselbe Urkunde‘ und ‚dasselbe Recht‘ sind Tatsachen.
+* Zustimmung mit Vorbehalt der Rechte zählt als Zustimmung (RS0011467).
 
 ## Nicht modelliert
 
-Die Besitzerfälle nach § 49 Abs 4 im Einzelnen (die Regeln sind dieselben), die Anmerkung des Feststellungsurteils
+Die Anmerkung des Feststellungsurteils
 selbst (§ 48 Abs 2 ist Eingabe).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
 -- Modultabelle: §§ 46, 47, 48, 49, 50, 51 GBG, OGH RS0112058, RS0025107 | `aberkannt_sperrt_dieselbe_urkunde`, `versaeumung_neuer_rang`, `loeschung49_nur_nach_dem_gesuch`
-
-/-! @nicht-modelliert 10001941/p49/abs4: Sinngemäße Anwendung auf die Vormerkung der Forderungsübertragung, dieselben Regeln. -/
 
 namespace AustrianLawLean.GBG.Vormerkungsfolgen
 
@@ -106,13 +107,15 @@ inductive Loeschungsgrund where
   | andererGrund
   deriving DecidableEq, Repr
 
-/-- § 47 und § 48: Ist eine erneute Vormerkung desselben Rechtes auf Grund derselben Urkunde abzuweisen? Nach Aberkennung, Nichtrechtfertigung oder unbedingtem Verzicht ja; nach Fristversäumnis nein, außer das Nichtbestehen ist festgestellt und angemerkt (§ 48 Abs 2); sonst sagt das Gesetz nichts.
+/-- § 47 und § 48: Ist eine erneute Vormerkung abzuweisen? Ist das Nichtbestehen desselben Rechtes festgestellt und angemerkt
+    (§ 48 Abs 2), ja, auch auf Grund einer anderen Urkunde. Sonst, auf Grund derselben Urkunde und desselben Rechtes: nach
+    Aberkennung, Nichtrechtfertigung oder unbedingtem Verzicht ja, nach Fristversäumnis nein; sonst sagt das Gesetz nichts.
     @key 10001941/p47/t1
     @key 10001941/p48/abs1
     @key 10001941/p48/abs2 -/
-def erneuteVormerkungAbweisen (grund : Loeschungsgrund) (dieselbeUrkundeUndRecht nichtbestehenAngemerkt : Bool) : Wertung :=
-  if nichtbestehenAngemerkt then .ja
-  else if !dieselbeUrkundeUndRecht then .offen
+def erneuteVormerkungAbweisen (grund : Loeschungsgrund) (dieselbeUrkunde dasselbeRecht nichtbestehenAngemerkt : Bool) : Wertung :=
+  if nichtbestehenAngemerkt && dasselbeRecht then .ja
+  else if !(dieselbeUrkunde && dasselbeRecht) then .offen
   else match grund with
     | .rechtAberkannt | .nichtGerechtfertigtErklaert | .unbedingterVerzicht => .ja
     | .fristVersaeumt => .nein
@@ -123,25 +126,43 @@ def erneuteVormerkungAbweisen (grund : Loeschungsgrund) (dieselbeUrkundeUndRecht
 def wirkungsbeginnNeueVormerkung (grund : Loeschungsgrund) (neuesGesuch : Datum) : Option Datum :=
   if grund = .fristVersaeumt then some neuesGesuch else none
 
-/-- § 49 Abs 2 und 3: Ist eine spätere Eintragung bei Vormerkung des Eigentumsrechtes von Amts wegen zu löschen? Bei Rechtfertigung die gegen den einverleibten Eigentümer nach dem Einlangen des Vormerkungsansuchens, ausgenommen was er auch bei früherer Einverleibung gelten lassen müsste (Wertung, OGH RS0112058); bei Löschung der Vormerkung die auf sie bezogenen.
+/-- Stand der Vormerkung des Eigentumsrechtes (§ 49). -/
+inductive Vormerkungsstand where
+  /-- Noch weder gerechtfertigt noch gelöscht. -/
+  | schwebend
+  | gerechtfertigt
+  | geloescht
+  deriving DecidableEq, Repr
+
+/-- § 49 Abs 1 bis 4: Ist eine spätere Eintragung bei Vormerkung des Eigentumsrechtes (nach Abs 4 ebenso der Übertragung
+    einer pfandrechtlich sichergestellten Forderung, dann statt Eigentümer der Besitzer der Forderung) von Amts wegen zu
+    löschen? Bei Rechtfertigung die gegen den einverleibten Eigentümer nach dem Einlangen des Vormerkungsansuchens,
+    ausgenommen was er auch bei früherer Einverleibung gelten lassen müsste (Wertung, OGH RS0112058); bei Löschung der
+    Vormerkung die auf sie bezogenen (gegen den vorgemerkten Eigentümer); solange sie schwebt, keine.
     @key 10001941/p49/abs1
     @key 10001941/p49/abs2
-    @key 10001941/p49/abs3 -/
-def loeschung49 (gerechtfertigt gegenVorgemerktenEigentuemer nachEinlangenDesVormerkungsansuchens : Bool)
+    @key 10001941/p49/abs3
+    @key 10001941/p49/abs4 -/
+def loeschung49 (stand : Vormerkungsstand) (gegenVorgemerktenEigentuemer nachEinlangenDesVormerkungsansuchens : Bool)
     (auchBeiEinverleibungGeltend : Wertung) : Wertung :=
-  if gerechtfertigt then
+  match stand with
+  | .schwebend => .nein
+  | .gerechtfertigt =>
     Wertung.und (Wertung.ofBool (!gegenVorgemerktenEigentuemer && nachEinlangenDesVormerkungsansuchens))
       (Wertung.nicht auchBeiEinverleibungGeltend)
-  else Wertung.ofBool gegenVorgemerktenEigentuemer
+  | .geloescht => Wertung.ofBool gegenVorgemerktenEigentuemer
 
 /-- § 50: Sind bei Rechtfertigung der vorgemerkten Löschung die inzwischen bewilligten Eintragungen zu löschen? Ja.
     @key 10001941/p50/abs1
     @key 10001941/p50/abs2 -/
 def loeschung50 (gerechtfertigt inzwischenBewilligt : Bool) : Bool := gerechtfertigt && inzwischenBewilligt
 
-/-- § 51 Abs 1: Darf die Löschung der Hypothekarforderung nur mit dem Beisatz bewilligt werden, dass sie gegenüber den Afterpfandrechten erst mit deren Löschung wirkt?
+/-- § 51 Abs 1: Darf die Löschung der Hypothekarforderung nur mit dem Beisatz bewilligt werden, dass sie gegenüber den
+    Afterpfandrechten erst mit deren Löschung wirkt? Ja, wenn solche haften; nicht, wenn der Afterpfandgläubiger zustimmt
+    oder die Schuldsumme gerichtlich hinterlegt ist (OGH RS0011467).
     @key 10001941/p51/abs1 -/
-def loeschungNurMitBeisatz (afterpfandrechteHaften : Bool) : Bool := afterpfandrechteHaften
+def loeschungNurMitBeisatz (afterpfandrechteHaften zustimmungOderHinterlegung : Bool) : Bool :=
+  afterpfandrechteHaften && !zustimmungOderHinterlegung
 
 /-- § 51 Abs 2: Darf auf die Forderung noch eingetragen werden, nachdem ihre Löschung einverleibt oder vorgemerkt ist? Einverleibt: nein; vorgemerkt: ja, mit der Wirkung des § 50; eine bloße Anmerkung: offen.
     @key 10001941/p51/abs2 -/
@@ -155,23 +176,31 @@ theorem rechtfertigung_oder_loeschung :
     folgeNachErkenntnis true true true = some .rechtfertigungEintragen ∧ folgeNachErkenntnis true true false = some .vormerkungLoeschen ∧
       folgeNachErkenntnis false true true = none ∧ folgeNachErkenntnis true false true = none := by decide
 
-/-- § 47: Nach Aberkennung sperrt dieselbe Urkunde. -/
+/-- § 47: Nach Aberkennung sperrt dieselbe Urkunde dasselbe Recht; die Feststellungsanmerkung nach § 48 Abs 2 sperrt dasselbe
+    Recht auch mit anderer Urkunde, nicht ein anderes Recht. -/
 theorem aberkannt_sperrt_dieselbe_urkunde :
-    erneuteVormerkungAbweisen .rechtAberkannt true false = .ja ∧ erneuteVormerkungAbweisen .nichtGerechtfertigtErklaert true false = .ja ∧
-      erneuteVormerkungAbweisen .unbedingterVerzicht true false = .ja ∧ erneuteVormerkungAbweisen .rechtAberkannt false false = .offen ∧
-      erneuteVormerkungAbweisen .andererGrund true false = .offen ∧ erneuteVormerkungAbweisen .fristVersaeumt true true = .ja := by decide
+    erneuteVormerkungAbweisen .rechtAberkannt true true false = .ja ∧
+      erneuteVormerkungAbweisen .nichtGerechtfertigtErklaert true true false = .ja ∧
+      erneuteVormerkungAbweisen .unbedingterVerzicht true true false = .ja ∧
+      erneuteVormerkungAbweisen .rechtAberkannt false true false = .offen ∧
+      erneuteVormerkungAbweisen .rechtAberkannt true false false = .offen ∧
+      erneuteVormerkungAbweisen .andererGrund true true false = .offen ∧
+      erneuteVormerkungAbweisen .fristVersaeumt false true true = .ja ∧
+      erneuteVormerkungAbweisen .fristVersaeumt true false true = .offen := by decide
 
 /-- § 48 Abs 1: Neue Vormerkung erlaubt, Rang ab dem neuen Gesuch. -/
 theorem versaeumung_neuer_rang :
-    erneuteVormerkungAbweisen .fristVersaeumt true false = .nein ∧
+    erneuteVormerkungAbweisen .fristVersaeumt true true false = .nein ∧
       wirkungsbeginnNeueVormerkung .fristVersaeumt ⟨2027, 3, 1⟩ = some ⟨2027, 3, 1⟩ ∧
       wirkungsbeginnNeueVormerkung .rechtAberkannt ⟨2027, 3, 1⟩ = none := by decide
 
-/-- § 49 Abs 2 und 3. -/
+/-- § 49: Alle drei Stände der Vormerkung. -/
 theorem loeschung49_nur_nach_dem_gesuch :
-    loeschung49 true false true .nein = .ja ∧ loeschung49 true false false .nein = .nein ∧ loeschung49 true true true .nein = .nein ∧
-      loeschung49 true false true .ja = .nein ∧ loeschung49 true false true .offen = .offen ∧
-      loeschung49 false true true .offen = .ja ∧ loeschung49 false false true .nein = .nein := by decide
+    loeschung49 .gerechtfertigt false true .nein = .ja ∧ loeschung49 .gerechtfertigt false false .nein = .nein ∧
+      loeschung49 .gerechtfertigt true true .nein = .nein ∧ loeschung49 .gerechtfertigt false true .ja = .nein ∧
+      loeschung49 .gerechtfertigt false true .offen = .offen ∧ loeschung49 .geloescht true true .offen = .ja ∧
+      loeschung49 .geloescht false true .nein = .nein ∧ loeschung49 .schwebend true true .nein = .nein ∧
+      loeschung49 .schwebend false true .nein = .nein := by decide
 
 /-- § 50: Nur bei Rechtfertigung. -/
 theorem loeschung50_beispiele :
@@ -179,7 +208,8 @@ theorem loeschung50_beispiele :
 
 /-- § 51: Mit Afterpfand Beisatz; nach einverleibter Löschung nichts mehr. -/
 theorem loeschung_mit_afterpfand :
-    loeschungNurMitBeisatz true = true ∧ loeschungNurMitBeisatz false = false ∧
+    loeschungNurMitBeisatz true false = true ∧ loeschungNurMitBeisatz false false = false ∧
+      loeschungNurMitBeisatz true true = false ∧
       weitereEintragungNachLoeschung .einverleibung = .nein ∧ weitereEintragungNachLoeschung .vormerkung = .ja ∧
       weitereEintragungNachLoeschung .anmerkung = .offen := by decide
 

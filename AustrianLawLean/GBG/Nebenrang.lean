@@ -24,6 +24,10 @@ Abgefragt am 22. Dezember 2026 (RIS Justiz, Abfrage „GBG § n“, höchstens z
 * **RS0107209** (`ECLI:AT:OGH0002:1997:RS0107209`): nicht einschlägig: Ausschlussanspruch nach § 22 WEG.
 * **RS0109012** (`ECLI:AT:OGH0002:1997:RS0109012`): nicht modelliert: Nebengebührensicherstellung im Rang einer Anmerkung.
 * **RS0060602** (`ECLI:AT:OGH0002:1927:RS0060602`): Lesart zu § 17 (`zinsenImKapitalrang`): »Dreijährige, aus dem Gesetze gebührende Zinsen genießen nach § 17 GBG den Rang des Kapitals, nicht aber rechtsgeschäftliche Zinsen, für die ein Pfandrecht nicht gemäß § 14 GBG begründet wurde.«
+* **RS0003420** (`ECLI:AT:OGH0002:1937:RS0003420`): Lesart zu § 17 und § 14 Abs 1 (`zinsPfandrechtBegruendet`,
+  `GBG.Hypothek.pfandbetragGenuegt`): »Bei einer Kredit - oder Kautionshypothek darf der Höchstbetrag durch Nebengebühren
+  nicht überschritten werden; die besondere Eintragung eines Pfandrechtes für Zinsen einer solchen Hypothek ist
+  unzulässig. Falls sie dennoch erfolgt ist, kommt ihr für die Meistbotsverteilung keine rechtliche Wirkung zu.«
 * **RS0011351** (`ECLI:AT:OGH0002:1990:RS0011351`): Zu § 17, nur zitiert: »In den Gesamtrahmen, mit dessen voller Ausnützung die Nachhypothekare rechnen müssen, fallen auch die drei Jahre rückständigen verbücherten vertraglichen Zinsen (§14 Abs 1, 17 GBG) und die Nebengebührensicherstellung.«
 * **RS0011464** (`ECLI:AT:OGH0002:1990:RS0011464`): nicht modelliert: Ausnützung des Ranges einer Höchstbetragshypothek.
 * **RS0060606** (`ECLI:AT:OGH0002:1965:RS0060606`): Zu § 17, nur zitiert: keine Aufstockung der Hypothek um rückständige Zinsen. »§ 17 GBG gibt dem Pfandgläubiger kein Recht, seine Hypothek mit dem ursprünglichen Rang in der Höhe der jeweils rückständigen Zinsen aufzustocken.«
@@ -44,9 +48,10 @@ Keine dokumentierte Abweichung zwischen Wortlaut und Rechtsprechung in den gerec
 ## Befunde
 
 * **Nur eingetragene vertragliche Zinsen (`vertragszinsen_ohne_eintragung`):** Gesetzliche Zinsen brauchen keine
-  Eintragung, vertragliche schon.
+  Eintragung, vertragliche schon, außer bei der Höchstbetragshypothek. `EO.Rang215` rechnet mit derselben Regel.
 * **Ältere Rückstände bleiben offen (`dreijahres_grenze`):** § 17 gibt ihnen den Kapitalrang nicht, sagt aber nicht,
-  dass sie nie einen haben (bei der Höchstbetragshypothek haben sie ihn nach RS0003456, siehe `EO.Rang215`).
+  dass sie nie einen haben (bei der Höchstbetragshypothek haben sie ihn nach RS0003456; die Spannung steht in
+  `EO.Rang215`, hier offen).
 
 ## Annahmen
 
@@ -60,7 +65,7 @@ EO, `EO.Rang215`), die Nebengebührensicherstellung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 16, 17, 18 GBG, OGH RS0060466, RS0060602 | `vertragszinsen_ohne_eintragung`, `dreijahres_grenze`, `kosten_im_pfandrecht`
+-- Modultabelle: §§ 16, 17, 18 GBG, OGH RS0060466, RS0060602, RS0003420 | `vertragszinsen_ohne_eintragung`, `dreijahres_grenze`, `kosten_im_pfandrecht`
 
 namespace AustrianLawLean.GBG.Nebenrang
 
@@ -75,10 +80,13 @@ inductive Nebenforderung where
   | sonstigeKosten
   deriving DecidableEq, Repr
 
-/-- § 16: Kommt das Pfandrecht auch dieser Nebenforderung zu? Prozess- und Exekutionskosten: ja. Über andere sagt § 16 nichts (OGH RS0060466: dafür die Nebengebührenkaution).
+/-- § 16: Kommt das Pfandrecht auch dieser Nebenforderung zu? Prozess- und Exekutionskosten, die aus Anlass der
+    Sicherstellung und Einbringung der Hypothekarforderung aufgelaufen sind (OGH RS0060466): ja; sonst und für andere
+    Kosten sagt § 16 nichts (dafür die Nebengebührenkaution).
     @key 10001941/p16/t1 -/
-def kommtPfandrechtZu : Nebenforderung → Wertung
-  | .prozesskosten | .exekutionskosten => .ja
+def kommtPfandrechtZu (art : Nebenforderung) (ausAnlassSicherstellungOderEinbringung : Bool) : Wertung :=
+  match art with
+  | .prozesskosten | .exekutionskosten => if ausAnlassSicherstellungOderEinbringung then .ja else .offen
   | .sonstigeKosten => .offen
 
 /-- Ist eine Leistung (fällig am Tag) ein Rückstand aus den drei Jahren vor dem Stichtag? Fällig nicht vor dem Stichtag: kein Rückstand (nein); nach dem dritten Jahrestag zurück: ja; davor: nein; genau am Jahrestag offen.
@@ -96,10 +104,19 @@ inductive Zinsgrund where
   | vertrag
   deriving DecidableEq, Repr
 
-/-- § 17: Genießen die Zinsen (fällig am Tag) den Rang des Kapitals? Gesetzliche Zinsen aus den drei Jahren ja; vertragliche nur, wenn sie eingetragen sind (OGH RS0060602). Ältere und noch nicht fällige: § 17 sagt nichts.
+/-- Ist für Zinsen dieses Grundes ein Pfandrecht begründet? Gesetzliche Zinsen ja; vertragliche nur, wenn der Zinsfuß
+    eingetragen ist (§ 14 Abs 1) oder die Forderung durch eine Höchstbetragshypothek gesichert ist, bei der ein eigenes
+    Zinsenpfandrecht gar nicht eingetragen wird (OGH RS0003420).
+    * Keine eigene Stelle; Baustein für `zinsenImKapitalrang` und `EO.Rang215.prioritaetNach216`. -/
+def zinsPfandrechtBegruendet (grund : Zinsgrund) (zinsfussEingetragen hoechstbetrag : Bool) : Bool :=
+  grund = .gesetz || zinsfussEingetragen || hoechstbetrag
+
+/-- § 17: Genießen die Zinsen (fällig am Tag) den Rang des Kapitals? Ohne Pfandrecht nein (OGH RS0060602). Sonst aus den
+    drei Jahren ja; ältere und noch nicht fällige: § 17 sagt nichts (bei der Höchstbetragshypothek haben ältere nach OGH
+    RS0003456 gleichen Rang, über den Wortlaut hinaus; offen).
     @key 10001941/p17/t1 -/
-def zinsenImKapitalrang (grund : Zinsgrund) (zinsfussEingetragen : Bool) (faellig stichtag : Datum) : Wertung :=
-  if grund = .vertrag && !zinsfussEingetragen then .nein
+def zinsenImKapitalrang (grund : Zinsgrund) (zinsfussEingetragen hoechstbetrag : Bool) (faellig stichtag : Datum) : Wertung :=
+  if !zinsPfandrechtBegruendet grund zinsfussEingetragen hoechstbetrag then .nein
   else if dreiJahresRueckstand faellig stichtag = .ja then .ja else .offen
 
 /-- § 18: Gebührt der Leistung (Rente, Unterhaltsgeld, andere wiederkehrende Zahlung) der Rang des Bezugsrechts? Aus den drei Jahren ja; sonst sagt § 18 nichts.
@@ -107,10 +124,11 @@ def zinsenImKapitalrang (grund : Zinsgrund) (zinsfussEingetragen : Bool) (faelli
 def leistungImRangDesBezugsrechts (faellig stichtag : Datum) : Wertung :=
   if dreiJahresRueckstand faellig stichtag = .ja then .ja else .offen
 
-/-- § 16 an den drei Arten. -/
+/-- § 16 an den drei Arten, mit und ohne Anlass. -/
 theorem kosten_im_pfandrecht :
-    kommtPfandrechtZu .prozesskosten = .ja ∧ kommtPfandrechtZu .exekutionskosten = .ja ∧
-      kommtPfandrechtZu .sonstigeKosten = .offen := by decide
+    kommtPfandrechtZu .prozesskosten true = .ja ∧ kommtPfandrechtZu .exekutionskosten true = .ja ∧
+      kommtPfandrechtZu .prozesskosten false = .offen ∧ kommtPfandrechtZu .exekutionskosten false = .offen ∧
+      kommtPfandrechtZu .sonstigeKosten true = .offen := by decide
 
 /-- Stichtag 8. 12. 2026: am Tag des Stichtags kein Rückstand, 9. 12. 2023 in den drei Jahren, 8. 12. 2023 genau am Jahrestag, 7. 12. 2023 älter. -/
 theorem dreijahres_grenze :
@@ -119,12 +137,15 @@ theorem dreijahres_grenze :
       dreiJahresRueckstand ⟨2023, 12, 7⟩ ⟨2026, 12, 8⟩ = .nein ∧ dreiJahresRueckstand ⟨2025, 2, 28⟩ ⟨2028, 2, 29⟩ = .offen ∧
       dreiJahresRueckstand ⟨2025, 3, 1⟩ ⟨2028, 2, 29⟩ = .ja := by decide
 
-/-- § 17: Ohne Eintragung des Zinsfußes haben vertragliche Zinsen den Rang nicht, gesetzliche schon. -/
+/-- § 17: Ohne Eintragung des Zinsfußes haben vertragliche Zinsen den Rang nicht, gesetzliche schon; bei der
+    Höchstbetragshypothek braucht es keinen eingetragenen Zinsfuß. -/
 theorem vertragszinsen_ohne_eintragung :
-    zinsenImKapitalrang .vertrag false ⟨2025, 1, 1⟩ ⟨2026, 12, 8⟩ = .nein ∧
-      zinsenImKapitalrang .vertrag true ⟨2025, 1, 1⟩ ⟨2026, 12, 8⟩ = .ja ∧
-      zinsenImKapitalrang .gesetz false ⟨2025, 1, 1⟩ ⟨2026, 12, 8⟩ = .ja ∧
-      zinsenImKapitalrang .gesetz false ⟨2020, 1, 1⟩ ⟨2026, 12, 8⟩ = .offen := by decide
+    zinsenImKapitalrang .vertrag false false ⟨2025, 1, 1⟩ ⟨2026, 12, 8⟩ = .nein ∧
+      zinsenImKapitalrang .vertrag true false ⟨2025, 1, 1⟩ ⟨2026, 12, 8⟩ = .ja ∧
+      zinsenImKapitalrang .vertrag false true ⟨2025, 1, 1⟩ ⟨2026, 12, 8⟩ = .ja ∧
+      zinsenImKapitalrang .vertrag false true ⟨2020, 1, 1⟩ ⟨2026, 12, 8⟩ = .offen ∧
+      zinsenImKapitalrang .gesetz false false ⟨2025, 1, 1⟩ ⟨2026, 12, 8⟩ = .ja ∧
+      zinsenImKapitalrang .gesetz false false ⟨2020, 1, 1⟩ ⟨2026, 12, 8⟩ = .offen := by decide
 
 /-- § 18 in und außerhalb der drei Jahre. -/
 theorem renten_im_bezugsrang :

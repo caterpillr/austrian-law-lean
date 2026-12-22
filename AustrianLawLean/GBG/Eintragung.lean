@@ -1,4 +1,5 @@
 import AustrianLawLean.ABGB.Kauf
+import AustrianLawLean.Grundlagen.Datum
 
 /-!
 # Grundbuch: Eintragungsgrundsatz, Arten der Eintragung und Urkunden (GBG §§ 4, 8, 9, 26, 27, 31, 32, 33)
@@ -81,10 +82,10 @@ Abgefragt am 22. Dezember 2026 (RIS Justiz, Abfrage „GBG § n“, höchstens z
 * **RS0060269** (`ECLI:AT:OGH0002:1961:RS0060269`): nicht modelliert: Anwartschaften sind nicht verdinglichbar.
 * **RS0060277** (`ECLI:AT:OGH0002:1975:RS0060277`): nicht modelliert: Anwartschaften (§ 8).
 * **RS0060300** (`ECLI:AT:OGH0002:1972:RS0060300`): nicht modelliert: Nichtigkeit grundbuchswidriger Eintragungen.
-* **RS0060311** (`ECLI:AT:OGH0002:1957:RS0060311`): nicht modelliert: Grundverkehrsgenehmigung bei der Vormerkung.
+* **RS0060311** (`ECLI:AT:OGH0002:1957:RS0060311`): Grundverkehrsgenehmigung bei der Vormerkung: gerechnet in `GBG.Vormerkung.vormerkbar35`.
 * **RS0060364** (`ECLI:AT:OGH0002:1960:RS0060364`): nicht modelliert: Nachweis einer Bedingung.
 * **RS0060413** (`ECLI:AT:OGH0002:1981:RS0060413`): nicht modelliert: Rechtsgrund bei Urkunden nach § 33 Abs 1 lit d.
-* **RS0060427** (`ECLI:AT:OGH0002:1993:RS0060427`): nicht modelliert: zweifelhafte Genehmigungsbedürftigkeit.
+* **RS0060427** (`ECLI:AT:OGH0002:1993:RS0060427`): zweifelhafte Genehmigungsbedürftigkeit: gerechnet in `GBG.Vormerkung.vormerkbar35`.
 * **RS0060430** (`ECLI:AT:OGH0002:1985:RS0060430`): nicht modelliert: Rechtsgrund des Pfandrechts (§ 26 Abs 2).
 * **RS0060458** (`ECLI:AT:OGH0002:1974:RS0060458`): Zu § 27 Abs 1, nur zitiert: »Das im § 27 Abs 1 GBG aufgestellte Erfordernis des Fehlens sichtbarer Mängel auf Urkunden, auf Grund deren die beantragte bücherliche Eintragung geschehen soll, bezweckt, daß nicht durch Einfügungen Unklarheiten über die im Vertrage festgehaltenen Rechte und Verbindlichkeiten der Vertragsparteien geschaffen werden und auch nicht der Verdacht erweckt wird, daß nachträglich der Vertragsinhalt einseitig abgeändert wurde.«
 * **RS0060474** (`ECLI:AT:OGH0002:1971:RS0060474`): Zu §§ 27 und 35 (`GBG.Vormerkung.vormerkbar35`): »Auf Grund einer mit einem Mangel nach § 27 GBG behafteten Urkunde ist auch die Vormerkung der darin begründeten dinglichen Rechte unzulässig.«
@@ -133,6 +134,8 @@ Keine dokumentierte Abweichung zwischen Wortlaut und Rechtsprechung in den gerec
   bücherliche Recht nicht, mit Einverleibung unbedingt, mit Vormerkung nur bedingt (§§ 4, 8).
 * **Jeder einzelne Mangel genügt (`jeder_mangel_verhindert`):** Die Mängelliste enthält genau die
   Erfordernisse der §§ 26, 27, 31, 32; fehlt eines, ist die Urkunde nicht einverleibungsfähig.
+* **Alte Urkunden (`uebergang_2009_und_2012`):** Vor 2009 datierte Urkunden brauchen keine Firmenbuch- oder ZVR-Nummer,
+  vor dem 1. Mai 2012 datierte nicht die Lesbarkeit für die Urkundendatenbank.
 
 ## Annahmen
 
@@ -140,14 +143,16 @@ Keine dokumentierte Abweichung zwischen Wortlaut und Rechtsprechung in den gerec
   Abs 1) sind Eingaben (Bool). Dass Anmerkungen keine Rechtsänderung bewirken, ist eine Lesart: § 8 Z 1 und 2
   beschreiben die Wirkung für Einverleibung und Vormerkung, Z 3 nennt ‚bloße Anmerkungen‘.
 * Zwei Zeugen nach § 34 (`Beglaubigung.zeugen34`) setzen voraus, dass die Voraussetzungen dort erfüllt sind
-  (`GBG.Urkundennachweis.zeugenErsetzenBeglaubigung`).
+  (`GBG.Urkundennachweis.zeugenErsetzenBeglaubigung`; die `Pruefungen.Wohnungskaufvertrag` rechnet sie mit dem
+  Kaufpreis).
 
 ## Übergangsrecht
 
 § 137 Abs 4 und 5 GBG (am RIS gelesen): Vor dem 1. Jänner 2009 datierte Urkunden müssen bloß den zu diesem Zeitpunkt
 geltenden Bestimmungen entsprechen (§ 27 Abs 2 und 3 idF BGBl. I Nr. 100/2008: etwa ohne Firmenbuchnummer), vor dem
 1. Mai 2012 datierte bloß den früheren (§ 27 Abs 1 Satz 2, Lesbarkeit; BGBl. I Nr. 30/2012). Die Lesbarkeit nach
-Datum rechnet `GBG.Urkundennachweis.maengelNachDatum`; die übrige Liste rechnet das heutige Recht.
+Datum rechnet `maengel` (Tag der ersten Unterfertigung; `uebergang_2009_und_2012`); § 31 Abs 1 (Geburtsdatum im
+Beglaubigungsvermerk) rechnet nach heutigem Recht.
 
 ## Nicht modelliert
 
@@ -163,6 +168,8 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: §§ 4, 8, 9, 26, 27, 31, 32, 33 GBG, OGH RS0010950, RS0060642 | `ohne_aufsandung_nicht_einverleibbar`, `privaturkunde_braucht_beglaubigung`, `jeder_mangel_verhindert`
 
 namespace AustrianLawLean.GBG.Eintragung
+
+open AustrianLawLean.Grundlagen (Datum)
 
 /-- Arten der Eintragung (§ 8). -/
 inductive Eintragungsart where
@@ -244,9 +251,11 @@ structure Urkunde where
   ohneSichtbareMaengel : Bool
   /-- § 27 Abs 1 Satz 2: einwandfrei lesbar und für die Urkundendatenbank geeignet. -/
   lesbar : Bool
-  /-- § 27 Abs 2: Personen unverwechselbar bezeichnet; bei natürlichen Personen mit Geburtsdatum,
-      bei Firmen mit Firmenbuchnummer, bei Vereinen mit ZVR-Zahl. -/
+  /-- § 27 Abs 2: Personen unverwechselbar bezeichnet; bei natürlichen Personen mit Geburtsdatum. -/
   personenBezeichnet : Bool
+  /-- § 27 Abs 2 (Urkunden ab 1. 1. 2009): Firmenbuchnummer bzw. ZVR-Zahl angegeben, soweit ein solcher Rechtsträger
+      beteiligt ist (sonst wahr). -/
+  registernummernAngegeben : Bool
   /-- § 27 Abs 3: Ort, Tag, Monat und Jahr der Ausfertigung. -/
   ortUndDatum : Bool
   /-- § 31 Abs 1: Beglaubigung der Unterschriften der Parteien. -/
@@ -281,7 +290,10 @@ inductive Mangel where
 def beglaubigungNoetig (u : Urkunde) : Bool :=
   u.art == .privat && !u.behoerdlicheGenehmigung
 
-/-- Die Mängel einer Urkunde nach §§ 26, 27, 31 Abs 1 und 2, 32 Abs 1 und 33 Abs 1 lit a.
+/-- Die Mängel einer Urkunde nach §§ 26, 27, 31 Abs 1 und 2, 32 Abs 1 und 33 Abs 1 lit a, nach dem Tag der ersten
+    Unterfertigung (§ 137 Abs 4 und 5: vor dem 1. 1. 2009 datierte Urkunden brauchen keine Firmenbuch- und ZVR-Nummer, vor
+    dem 1. 5. 2012 datierte nicht die Lesbarkeit für die Urkundendatenbank; auch wenn nur eine Erklärung früher
+    unterfertigt wurde).
     @key 10001941/p26
     @key 10001941/p27
     @key 10001941/p31/abs1
@@ -289,12 +301,13 @@ def beglaubigungNoetig (u : Urkunde) : Bool :=
     @key 10001941/p32/abs1
     @key 10001941/p33/abs1/lita
     @key 10001941/p33/abs1/satz1 -/
-def maengel (u : Urkunde) : List Mangel :=
+def maengel (u : Urkunde) (ersteUnterfertigung : Datum) : List Mangel :=
   (if u.formGueltig then [] else [.form]) ++
   (if u.rechtsgrundGueltig then [] else [.rechtsgrund]) ++
   (if u.ohneSichtbareMaengel then [] else [.sichtbareMaengel]) ++
-  (if u.lesbar then [] else [.nichtLesbar]) ++
-  (if u.personenBezeichnet then [] else [.personenNichtBezeichnet]) ++
+  (if u.lesbar || Datum.lt ersteUnterfertigung ⟨2012, 5, 1⟩ then [] else [.nichtLesbar]) ++
+  (if u.personenBezeichnet && (u.registernummernAngegeben || Datum.lt ersteUnterfertigung ⟨2009, 1, 1⟩) then []
+    else [.personenNichtBezeichnet]) ++
   (if u.ortUndDatum then [] else [.ortUndDatumFehlt]) ++
   (if beglaubigungNoetig u && u.beglaubigung == .keine
     then [.unterschriftenNichtBeglaubigt] else []) ++
@@ -304,26 +317,26 @@ def maengel (u : Urkunde) : List Mangel :=
   (if u.aufsandungserklaerung then [] else [.aufsandungserklaerungFehlt])
 
 /-- Die Urkunde genügt für die Einverleibung des Eigentums (keine Mängel). -/
-def einverleibbar (u : Urkunde) : Bool := (maengel u).isEmpty
+def einverleibbar (u : Urkunde) (ersteUnterfertigung : Datum) : Bool := (maengel u ersteUnterfertigung).isEmpty
 
 /-- Befund (§ 32 Abs 1 lit b): Ohne Aufsandungserklärung ist die Urkunde nicht einverleibungsfähig,
     gleichgültig, was sonst darin steht. -/
-theorem ohne_aufsandung_nicht_einverleibbar (u : Urkunde) (h : u.aufsandungserklaerung = false) :
-    einverleibbar u = false ∧ Mangel.aufsandungserklaerungFehlt ∈ maengel u := by
+theorem ohne_aufsandung_nicht_einverleibbar (u : Urkunde) (d : Datum) (h : u.aufsandungserklaerung = false) :
+    einverleibbar u d = false ∧ Mangel.aufsandungserklaerungFehlt ∈ maengel u d := by
   simp [einverleibbar, maengel, h]
 
 /-- Befund (§ 31 Abs 1): Eine Privaturkunde ohne Beglaubigung (und ohne behördliche Genehmigung)
     ist nicht einverleibungsfähig. -/
-theorem privaturkunde_braucht_beglaubigung (u : Urkunde) (hp : u.art = .privat)
+theorem privaturkunde_braucht_beglaubigung (u : Urkunde) (d : Datum) (hp : u.art = .privat)
     (hb : u.beglaubigung = .keine) (hg : u.behoerdlicheGenehmigung = false) :
-    einverleibbar u = false := by
+    einverleibbar u d = false := by
   simp [einverleibbar, maengel, beglaubigungNoetig, hp, hb, hg]
 
 /-- Befund (§ 31 Abs 1, § 33 Abs 1 lit a): Bei einer öffentlichen Urkunde ist nie die Beglaubigung
     der Unterschriften der Grund für die Abweisung. -/
-theorem oeffentliche_urkunde_ohne_beglaubigung (u : Urkunde) (ho : u.art = .oeffentlich) :
-    Mangel.unterschriftenNichtBeglaubigt ∉ maengel u ∧
-    Mangel.beglaubigungsvermerkOhneGeburtsdatum ∉ maengel u := by
+theorem oeffentliche_urkunde_ohne_beglaubigung (u : Urkunde) (d : Datum) (ho : u.art = .oeffentlich) :
+    Mangel.unterschriftenNichtBeglaubigt ∉ maengel u d ∧
+    Mangel.beglaubigungsvermerkOhneGeburtsdatum ∉ maengel u d := by
   simp [maengel, beglaubigungNoetig, ho]
 
 /-- Eine vollständige Urkunde: Privaturkunde, notariell beglaubigt (mit Geburtsdatum), mit
@@ -335,6 +348,7 @@ def musterUrkunde : Urkunde where
   ohneSichtbareMaengel := true
   lesbar := true
   personenBezeichnet := true
+  registernummernAngegeben := true
   ortUndDatum := true
   beglaubigung := .notariell
   vermerkMitGeburtsdatum := true
@@ -342,40 +356,53 @@ def musterUrkunde : Urkunde where
   liegenschaftBezeichnet := true
   aufsandungserklaerung := true
 
+/-- Ein Datum nach allen Übergangsregeln, für die Beispiele. -/
+def musterDatum : Datum := ⟨2026, 12, 1⟩
+
 /-- Nicht-Leerheit: Die Musterurkunde ist einverleibungsfähig, und ein Notariatsakt ohne
     Beglaubigung ebenfalls. -/
 theorem muster_einverleibbar :
-    einverleibbar musterUrkunde = true ∧
+    einverleibbar musterUrkunde musterDatum = true ∧
     einverleibbar { musterUrkunde with art := .oeffentlich, beglaubigung := .keine,
-                                       vermerkMitGeburtsdatum := false } = true ∧
+                                       vermerkMitGeburtsdatum := false } musterDatum = true ∧
     einverleibbar { musterUrkunde with art := .privat, beglaubigung := .keine,
-                                       behoerdlicheGenehmigung := true } = true := by
+                                       behoerdlicheGenehmigung := true } musterDatum = true := by
   decide
 
 /-- Befund: Jedes einzelne Erfordernis ist notwendig; fehlt eines der zehn, scheitert die
     Einverleibung, und die Mängelliste nennt genau diesen Mangel. -/
 theorem jeder_mangel_verhindert :
-    maengel { musterUrkunde with formGueltig := false } = [.form] ∧
-    maengel { musterUrkunde with rechtsgrundGueltig := false } = [.rechtsgrund] ∧
-    maengel { musterUrkunde with ohneSichtbareMaengel := false } = [.sichtbareMaengel] ∧
-    maengel { musterUrkunde with lesbar := false } = [.nichtLesbar] ∧
-    maengel { musterUrkunde with personenBezeichnet := false } = [.personenNichtBezeichnet] ∧
-    maengel { musterUrkunde with ortUndDatum := false } = [.ortUndDatumFehlt] ∧
-    maengel { musterUrkunde with beglaubigung := .keine } = [.unterschriftenNichtBeglaubigt] ∧
-    maengel { musterUrkunde with vermerkMitGeburtsdatum := false }
+    maengel { musterUrkunde with formGueltig := false } musterDatum = [.form] ∧
+    maengel { musterUrkunde with rechtsgrundGueltig := false } musterDatum = [.rechtsgrund] ∧
+    maengel { musterUrkunde with ohneSichtbareMaengel := false } musterDatum = [.sichtbareMaengel] ∧
+    maengel { musterUrkunde with lesbar := false } musterDatum = [.nichtLesbar] ∧
+    maengel { musterUrkunde with personenBezeichnet := false } musterDatum = [.personenNichtBezeichnet] ∧
+    maengel { musterUrkunde with ortUndDatum := false } musterDatum = [.ortUndDatumFehlt] ∧
+    maengel { musterUrkunde with beglaubigung := .keine } musterDatum = [.unterschriftenNichtBeglaubigt] ∧
+    maengel { musterUrkunde with vermerkMitGeburtsdatum := false } musterDatum
       = [.beglaubigungsvermerkOhneGeburtsdatum] ∧
-    maengel { musterUrkunde with liegenschaftBezeichnet := false }
+    maengel { musterUrkunde with liegenschaftBezeichnet := false } musterDatum
       = [.liegenschaftNichtBezeichnet] ∧
-    maengel { musterUrkunde with aufsandungserklaerung := false }
+    maengel { musterUrkunde with aufsandungserklaerung := false } musterDatum
       = [.aufsandungserklaerungFehlt] := by
   decide
 
 /-- § 31 Abs 1 und § 34: Das Geburtsdatum muss auch im gerichtlichen Vermerk stehen; bei Zeugen nach § 34 gibt es keinen
     Beglaubigungsvermerk. -/
 theorem vermerk_nur_bei_beglaubigung :
-    maengel { musterUrkunde with beglaubigung := .gerichtlich, vermerkMitGeburtsdatum := false }
+    maengel { musterUrkunde with beglaubigung := .gerichtlich, vermerkMitGeburtsdatum := false } musterDatum
       = [.beglaubigungsvermerkOhneGeburtsdatum] ∧
-    maengel { musterUrkunde with beglaubigung := .zeugen34, vermerkMitGeburtsdatum := false } = [] := by
+    maengel { musterUrkunde with beglaubigung := .zeugen34, vermerkMitGeburtsdatum := false } musterDatum = [] := by
+  decide
+
+/-- § 27 Abs 1 Satz 2 und Abs 2 mit § 137 Abs 4 und 5: die Grenztage. Die Lesbarkeit zählt ab Urkunden vom 1. 5. 2012,
+    die Firmenbuch- und ZVR-Nummer ab Urkunden vom 1. 1. 2009; das Geburtsdatum war schon vorher verlangt. -/
+theorem uebergang_2009_und_2012 :
+    maengel { musterUrkunde with lesbar := false } ⟨2012, 4, 30⟩ = [] ∧
+      maengel { musterUrkunde with lesbar := false } ⟨2012, 5, 1⟩ = [.nichtLesbar] ∧
+      maengel { musterUrkunde with registernummernAngegeben := false } ⟨2008, 12, 31⟩ = [] ∧
+      maengel { musterUrkunde with registernummernAngegeben := false } ⟨2009, 1, 1⟩ = [.personenNichtBezeichnet] ∧
+      maengel { musterUrkunde with personenBezeichnet := false } ⟨2008, 12, 31⟩ = [.personenNichtBezeichnet] := by
   decide
 
 /-- Beispiele zu §§ 4, 8, 9: alle Ausgänge von `wirkung` und `eintragbar`. -/

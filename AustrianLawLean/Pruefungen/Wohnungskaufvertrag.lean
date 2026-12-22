@@ -1,5 +1,6 @@
 import AustrianLawLean.ABGB.Kauf
 import AustrianLawLean.GBG.Eintragung
+import AustrianLawLean.GBG.Urkundennachweis
 
 /-!
 # Prüfung 5: Kaufvertrag über eine Eigentumswohnung (ABGB §§ 1053 ff, GBG §§ 26 ff)
@@ -35,6 +36,9 @@ Die Pflichtinhalte, die die Urkunde für die Einverleibung braucht, sind in `Ein
 zehn Mängeln ausformuliert; hier kommen die Vertragsparteien, der Kaufgegenstand, der Kaufpreis, die
 Aufsandungserklärung und die Beglaubigung als Felder des Entwurfs vor. `pruefe` bildet sie auf
 `Eintragung.Urkunde` und `Kauf.Kaufvertrag` ab.
+
+Zwei Zeugen nach § 34 GBG (`.zeugen34`) zählen nur bis 600 Euro Kaufpreis (`zeugen_nur_bis_600_euro`). Die Mängel werden nach
+dem heutigen Recht geprüft (`pruefDatum`).
 
 **Neun der zehn Grundbuch-Mängel kann der Prüfer melden, `.rechtsgrund` (§ 26 Abs 2 GBG) nicht:** Der
 Rechtsgrund der Urkunde ist hier der Kaufvertrag selbst; ist er ungültig, bricht der Prüfer schon in
@@ -119,9 +123,19 @@ structure Entwurf where
 def Entwurf.kaufvertrag (e : Entwurf) : Kauf.Kaufvertrag :=
   { sachart := .unbeweglich, preis := e.kaufpreis, allgemeineGueltigkeit := e.allgemeineGueltigkeit }
 
+/-- Annahme: Der Entwurf ist noch nicht unterfertigt und wird nach dem heutigen Recht geprüft (Tag der Ausfertigung des
+    Musterdokuments, nach allen Übergangsregeln des § 137 GBG). -/
+def pruefDatum : Grundlagen.Datum := ⟨2026, 12, 4⟩
+
+/-- § 34 GBG für den Entwurf: Ersetzen zwei Zeugen die Beglaubigung? Die angegebene Summe ist der Kaufpreis; die übrigen
+    Voraussetzungen (zwei Zeugen mit Angaben, Einverleibung im Sprengel, keine landtäfliche Urkunde, keine Vollmacht)
+    setzt `.zeugen34` voraus. -/
+def Entwurf.zeugenGenuegenFestgestellt (e : Entwurf) : Bool :=
+  GBG.Urkundennachweis.zeugenErsetzenBeglaubigung ⟨true, true, false, false, some e.kaufpreis.cent⟩ pruefDatum = .ja
+
 /-- Die Urkunde im Sinne von `Eintragung.Urkunde`: Die Personen sind bezeichnet, wenn beide
-    Parteien mit Namen und Geburtsdatum genannt sind; der Rechtsgrund ist gültig, wenn der Kaufvertrag
-    als Titel gültig ist. -/
+    Parteien mit Namen und Geburtsdatum genannt sind (natürliche Personen, keine Registernummern); der Rechtsgrund ist gültig,
+    wenn der Kaufvertrag als Titel gültig ist; zwei Zeugen zählen nur, wenn sie nach § 34 genügen. -/
 def Entwurf.urkunde (e : Entwurf) : Eintragung.Urkunde where
   art := e.art
   formGueltig := e.formGueltig
@@ -130,8 +144,9 @@ def Entwurf.urkunde (e : Entwurf) : Eintragung.Urkunde where
   lesbar := e.ordentlich
   personenBezeichnet := e.verkaeuferin.bezeichnet && e.verkaeuferin.geburtsdatum &&
     e.kaeufer.bezeichnet && e.kaeufer.geburtsdatum
+  registernummernAngegeben := true
   ortUndDatum := e.ortUndDatum
-  beglaubigung := e.beglaubigung
+  beglaubigung := if e.beglaubigung == .zeugen34 && !e.zeugenGenuegenFestgestellt then .keine else e.beglaubigung
   vermerkMitGeburtsdatum := e.vermerkMitGeburtsdatum
   behoerdlicheGenehmigung := false
   liegenschaftBezeichnet := e.liegenschaftBezeichnet
@@ -175,7 +190,7 @@ def pruefe (e : Entwurf) : Befund :=
   match pruefeTitel e with
   | some g => .kaufvertragUngueltig g
   | none =>
-    let m := Eintragung.maengel e.urkunde
+    let m := Eintragung.maengel e.urkunde pruefDatum
     if m.isEmpty then .verbuecherungsfaehig else .titelGueltigNichtVerbuecherbar m
 
 /-- Befund: `pruefeTitel` und `Kaufvertrag.titelGueltig` stimmen überein. -/
@@ -188,10 +203,10 @@ theorem pruefeTitel_gdw (e : Entwurf) : pruefeTitel e = none ↔ e.kaufvertrag.t
     einverleibungsfähig ist. -/
 theorem verbuecherungsfaehig_gdw (e : Entwurf) :
     pruefe e = .verbuecherungsfaehig ↔
-      e.kaufvertrag.titelGueltig = true ∧ Eintragung.einverleibbar e.urkunde = true := by
+      e.kaufvertrag.titelGueltig = true ∧ Eintragung.einverleibbar e.urkunde pruefDatum = true := by
   rw [← pruefeTitel_gdw]
   unfold pruefe Eintragung.einverleibbar
-  cases h : pruefeTitel e <;> cases hm : (Eintragung.maengel e.urkunde).isEmpty <;> simp [hm]
+  cases h : pruefeTitel e <;> cases hm : (Eintragung.maengel e.urkunde pruefDatum).isEmpty <;> simp [hm]
 
 /-- Befund (GBG § 32 Abs 1 lit b, RS0010950, RS0060642): Ohne Aufsandungserklärung ist der Entwurf
     nie verbücherungsfähig, selbst bei sonst vollständigem Vertrag. -/
@@ -199,7 +214,7 @@ theorem ohne_aufsandung_nie_verbuecherungsfaehig (e : Entwurf) (h : e.aufsandung
     pruefe e ≠ .verbuecherungsfaehig := by
   intro hp
   have := ((verbuecherungsfaehig_gdw e).1 hp).2
-  have h2 := (Eintragung.ohne_aufsandung_nicht_einverleibbar e.urkunde (by simpa [Entwurf.urkunde] using h)).1
+  have h2 := (Eintragung.ohne_aufsandung_nicht_einverleibbar e.urkunde pruefDatum (by simpa [Entwurf.urkunde] using h)).1
   simp_all
 
 /-- Befund (GBG § 26 Abs 2): Der Prüfer meldet `.rechtsgrund` nie. Der Rechtsgrund der Urkunde ist der
@@ -318,6 +333,18 @@ theorem gegenbeispiel_mehrere_maengel :
                                     aufsandungserklaerung := false }
       = .titelGueltigNichtVerbuecherbar
           [.ortUndDatumFehlt, .unterschriftenNichtBeglaubigt, .aufsandungserklaerungFehlt] := by
+  decide
+
+/-- **Frage:** Gegenbeispiel 7 (zwei Zeugen statt Beglaubigung): Genügen zwei Zeugen nach § 34 GBG?
+    **Antwort:** Nur bei einem Kaufpreis bis 600 Euro. Darüber fehlt die Beglaubigung, beim Muster mit 300 000 Euro also
+    (`.unterschriftenNichtBeglaubigt`). -/
+theorem zeugen_nur_bis_600_euro :
+    pruefe { musterKaufvertrag with beglaubigung := .zeugen34, kaufpreis := ⟨60000, true, true, true⟩ }
+      = .verbuecherungsfaehig ∧
+    pruefe { musterKaufvertrag with beglaubigung := .zeugen34, kaufpreis := ⟨60001, true, true, true⟩ }
+      = .titelGueltigNichtVerbuecherbar [.unterschriftenNichtBeglaubigt] ∧
+    pruefe { musterKaufvertrag with beglaubigung := .zeugen34 }
+      = .titelGueltigNichtVerbuecherbar [.unterschriftenNichtBeglaubigt] := by
   decide
 
 /-! ## Prüfbericht als Text (Seite „Ausprobieren“) -/
@@ -496,7 +523,7 @@ theorem entwurf_weitere_sechs_gbg_maengel :
     nur `.rechtsgrund` fehlt, und der ist im Prüfer nicht erreichbar
     (`rechtsgrund_im_pruefer_nie_gemeldet`). -/
 theorem entwuerfe_neun_gbg_maengelarten (m : Eintragung.Mangel) (h : m ≠ .rechtsgrund) :
-    m ∈ Eintragung.maengel beispielEntwurf.urkunde ++ Eintragung.maengel entwurfWeitereMaengel.urkunde := by
+    m ∈ Eintragung.maengel beispielEntwurf.urkunde pruefDatum ++ Eintragung.maengel entwurfWeitereMaengel.urkunde pruefDatum := by
   cases m <;> first | exact absurd rfl h | decide
 
 #eval IO.println (formularText "Eigentumswohnung Top 12, EZ 1234 KG Landstraße (Entwurf mit Mängeln)" beispielEntwurf)

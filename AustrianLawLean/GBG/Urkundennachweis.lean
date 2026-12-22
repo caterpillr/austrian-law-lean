@@ -82,7 +82,6 @@ Keine dokumentierte Abweichung zwischen Wortlaut und Rechtsprechung in den gerec
   ist noch nicht ‚früher als drei Jahre‘.
 * **Zeugen nur in geringfügigen Sachen (`zeugen_nur_geringfuegig`):** Nie bei Vollmachten und landtäflichen Urkunden,
   nie ohne bestimmte Summe.
-* **Lesbarkeit erst ab 2012 (`lesbarkeit_erst_ab_2012`).**
 
 ## Annahmen
 
@@ -99,7 +98,7 @@ nach §§ 63 ff (§ 28, Paket 2), der Betrag in Schilling vor 2002.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 28, 31, 32, 33, 34 GBG, OGH RS0060687, RS0125508 | `vollmacht_drei_jahre_grenze`, `zeugen_nur_geringfuegig`, `lesbarkeit_erst_ab_2012`
+-- Modultabelle: §§ 28, 31, 32, 33, 34 GBG, OGH RS0060687, RS0125508 | `vollmacht_drei_jahre_grenze`, `zeugen_nur_geringfuegig`
 
 /-! @nicht-modelliert 10001941/p28/t1: Verweis auf die Anfechtung nach den §§ 63 ff (Paket 2).
     @nicht-modelliert 10001941/p31/abs3/satz1: Verweis auf Staatsverträge.
@@ -107,15 +106,9 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.GBG.Urkundennachweis
 
-open AustrianLawLean.GBG.Eintragung (Urkunde Mangel maengel)
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.DatumZurueck (monateZurueck)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-
-/-- § 27 Abs 1 Satz 2 mit § 137 Abs 5: Die Mängel nach dem Datum der ersten Unterfertigung: vor dem 1. Mai 2012 ist die Lesbarkeit für die Urkundendatenbank nicht verlangt. Die übrigen Mängel wie `maengel`.
-    @key 10001941/p27/abs1/satz2 -/
-def maengelNachDatum (u : Urkunde) (ersteUnterfertigung : Datum) : List Mangel :=
-  if Datum.lt ersteUnterfertigung ⟨2012, 5, 1⟩ then (maengel u).filter (· != .nichtLesbar) else maengel u
 
 /-- Wer eine ausländische Urkunde beglaubigt hat (§ 31 Abs 3 Satz 2). -/
 inductive Auslandsbeglaubigung where
@@ -272,13 +265,6 @@ theorem vollmacht_raender :
       vollmachtGenuegt true .allgemein ⟨2026, 6, 1⟩ ⟨2026, 6, 29⟩ = .ja ∧
       vollmachtGenuegt true .vorsorgevollmacht ⟨2000, 1, 1⟩ ⟨2009, 1, 1⟩ = .offen ∧
       vollmachtGenuegt true .vorsorgevollmacht ⟨2008, 1, 1⟩ ⟨2009, 6, 1⟩ = .ja := by
-  decide
-
-/-- § 27 Abs 1 Satz 2: Die Lesbarkeit zählt erst ab Urkunden vom 1. Mai 2012. -/
-theorem lesbarkeit_erst_ab_2012 :
-    maengelNachDatum { AustrianLawLean.GBG.Eintragung.musterUrkunde with lesbar := false } ⟨2012, 4, 30⟩ = [] ∧
-      maengelNachDatum { AustrianLawLean.GBG.Eintragung.musterUrkunde with lesbar := false } ⟨2012, 5, 1⟩ = [.nichtLesbar] ∧
-      maengelNachDatum { AustrianLawLean.GBG.Eintragung.musterUrkunde with formGueltig := false } ⟨2012, 4, 30⟩ = [.form] := by
   decide
 
 /-- § 31 Abs 3 bis 5. -/

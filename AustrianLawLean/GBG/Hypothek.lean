@@ -36,6 +36,8 @@ Abgefragt am 22. Dezember 2026 (RIS Justiz, Abfrage „GBG § n“, höchstens z
 * **RS0003367** (`ECLI:AT:OGH0002:1991:RS0003367`): nicht modelliert: Übertragung einer getilgten Pfandstelle (ABGB § 469).
 * **RS0033415** (`ECLI:AT:OGH0002:1985:RS0033415`): nicht modelliert: Haftung am Kreditrahmen (§ 14 Abs 2).
 * **RS0012178** (`ECLI:AT:OGH0002:1970:RS0012178`): nicht modelliert: Wesen der Reallast.
+* **RS0003420** (`ECLI:AT:OGH0002:1937:RS0003420`): Lesart zu § 14 Abs 1 (`pfandbetragGenuegt`): Bei der Kredit- oder
+  Kautionshypothek ist ein besonderes Zinsenpfandrecht unzulässig (Wortlaut in `GBG.Nebenrang`).
 * **RS0060520** (`ECLI:AT:OGH0002:1971:RS0060520`): Lesart zu § 14 Abs 2 (`hoechstbetragZulaessig`): Die Aufzählung ist erschöpfend. »Eine Höchstbetragshypothek kann nur zur Sicherung einer Geldforderung bestellt werden. Die Aufzählung der zur Sicherstellung nach § 14 Abs 2 GBG geeigneten Rechtsgründe ist nach der herrschenden Lehre und Rechtsprechung erschöpfend. Voraussetzung der Einverleibung einer Höchstbetragshypothek ist, daß die zu sichernde Forderung aus dem angegebenen Grundverhältnis überhaupt entstehen kann. Der Gläubiger kann sich zur Dartuung seiner Forderung nicht auf die Eintragung als solche berufen, sondern muß - zufolge der streng akzessorischen Natur der Höchstbetragshypothek - ihr Entstehen nachweisen; Erlöschungsgrund ist nur die Abwicklung des Grundverhältnisses.«
 * **RS0107689** (`ECLI:AT:OGH0002:1997:RS0107689`): nicht modelliert: Kredithypothek bei Konkurseröffnung.
 * **RS0060495** (`ECLI:AT:OGH0002:1984:RS0060495`): nicht modelliert: Höchstbetragshypothek für bestehende Forderungen aus Kredit.
@@ -129,11 +131,13 @@ def teilUebertragbar : Teilbestimmung → Wertung
   | .ganzeForderung | .verhaeltnismaessig | .ziffermaessig => .ja
   | .unbestimmt => .offen
 
-/-- § 14 Abs 1: Genügen die Angaben zum Pfandbetrag? Eine ziffermäßig bestimmte Summe, bei verzinslicher Forderung auch die Höhe der Zinsen.
+/-- § 14 Abs 1: Genügen die Angaben zum Pfandbetrag? Eine ziffermäßig bestimmte Summe, bei verzinslicher Forderung auch die
+    Höhe der Zinsen; bei der Höchstbetragshypothek (§ 14 Abs 2) ohne eigenes Zinsenpfandrecht, die Zinsen liegen im
+    Höchstbetrag (OGH RS0003420).
     @key 10001941/p14/abs1/satz1
     @key 10001941/p14/abs1/satz2 -/
-def pfandbetragGenuegt (summeZiffermaessig verzinslich zinsenEingetragen : Bool) : Bool :=
-  summeZiffermaessig && (!verzinslich || zinsenEingetragen)
+def pfandbetragGenuegt (summeZiffermaessig verzinslich zinsenEingetragen hoechstbetrag : Bool) : Bool :=
+  summeZiffermaessig && (!verzinslich || zinsenEingetragen || hoechstbetrag)
 
 /-- Woraus die zu sichernde Forderung entstehen kann (§ 14 Abs 2). -/
 inductive Grundverhaeltnis where
@@ -182,10 +186,11 @@ theorem teil_uebertragung_beispiele :
     teilUebertragbar .ganzeForderung = .ja ∧ teilUebertragbar .verhaeltnismaessig = .ja ∧
       teilUebertragbar .ziffermaessig = .ja ∧ teilUebertragbar .unbestimmt = .offen := by decide
 
-/-- § 14 Abs 1: Ohne Summe nie; bei Zinsen nur mit eingetragener Höhe. -/
+/-- § 14 Abs 1: Ohne Summe nie; bei Zinsen nur mit eingetragener Höhe, außer beim Höchstbetrag. -/
 theorem pfandbetrag_beispiele :
-    pfandbetragGenuegt false false false = false ∧ pfandbetragGenuegt true false false = true ∧
-      pfandbetragGenuegt true true false = false ∧ pfandbetragGenuegt true true true = true := by decide
+    pfandbetragGenuegt false false false false = false ∧ pfandbetragGenuegt true false false false = true ∧
+      pfandbetragGenuegt true true false false = false ∧ pfandbetragGenuegt true true true false = true ∧
+      pfandbetragGenuegt true true false true = true ∧ pfandbetragGenuegt false true false true = false := by decide
 
 /-- § 14 Abs 2: Die vier Fälle und sonst keiner. -/
 theorem hoechstbetrag_nur_fuer_vier_faelle :

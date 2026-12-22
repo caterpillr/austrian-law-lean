@@ -122,6 +122,7 @@ open AustrianLawLean.EO.Zustaendigkeit5b (Sicht5b beide5b Unbeweglich5b gerichte
 open AustrianLawLean.EO.Einstellung39 (sicht7)
 open AustrianLawLean.EO.Herausgabe346 (ueberVerweis346)
 open AustrianLawLean.GBG.Eintragung (Urkunde Mangel maengel)
+open AustrianLawLean.Grundlagen (Datum)
 
 /-! ## Vollstreckung durch bücherliche Eintragung (§ 350 Abs 1, 4 und 5) -/
 
@@ -315,10 +316,10 @@ theorem veranlassung350_lage (buch lage : Nat) :
   by_cases h : lage = buch <;> simp [h]
 
 /-- **§ 350 Abs 5 mit §§ 26 ff GBG (für alle Urkunden):** Nach der Bewilligung fehlt nie die Aufsandungserklärung; jeder andere Mangel bleibt genau, wie er war. -/
-theorem urkunde350_nur_aufsandung (u : Urkunde) (m : Mangel) :
-    m ∈ maengel (urkunde350 true u) ↔ m ∈ maengel u ∧ m ≠ .aufsandungserklaerungFehlt := by
-  obtain ⟨a, b, c, d, e, f, g, h, i, j, k, l⟩ := u
-  cases m <;> cases l <;> simp [urkunde350, ersetzt350, maengel, GBG.Eintragung.beglaubigungNoetig]
+theorem urkunde350_nur_aufsandung (u : Urkunde) (tag : Datum) (m : Mangel) :
+    m ∈ maengel (urkunde350 true u) tag ↔ m ∈ maengel u tag ∧ m ≠ .aufsandungserklaerungFehlt := by
+  obtain ⟨a, b, c, d, e, f, g, h, i, j, k, l, n⟩ := u
+  cases m <;> cases n <;> simp [urkunde350, ersetzt350, maengel, GBG.Eintragung.beglaubigungNoetig]
 
 /-- **§ 350 Abs 5 (für alle Urkunden):** Ohne Bewilligung bleibt die Urkunde, wie sie ist. -/
 theorem urkunde350_ohne_bewilligung (u : Urkunde) : urkunde350 false u = u := by

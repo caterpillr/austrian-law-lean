@@ -28,8 +28,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt am 22. Dezember 2026 (RIS Justiz, Abfrage „GBG § n“, höchstens zehn Treffer je Paragraph; mehr Treffer wurden nicht gelesen). Die Rechtssätze sind zum Teil zu früheren Fassungen ergangen.
 
 * **RS0122969** (`ECLI:AT:OGH0002:2007:RS0122969`): nicht modelliert: Antragsberechtigung bei nachteiliger Dienstbarkeit (§ 77, Paket 2).
-* **RS0060261** (`ECLI:AT:OGH0002:1961:RS0060261`): Lesart zu § 35 (`vormerkbar35`): nur, wenn auch eine Einverleibung stattfinden könnte. »Die Vormerkung eines den Gegenstand der grundbücherlichen Eintragung bildenden Rechtes (§ 9 GBG) ist nur dann zulässig, wenn auch die Einverleibung dieses Rechtes stattfinden könnte. Die Vormerkung eines erst künftig entstehenden Rechtes zu Sicherungszwecken ist im GBG nicht vorgesehen und daher abzulehnen. Unzulässige Eintragungen können auch durch Parteienvereinbarung nicht verbücherungsfähig gemacht werden.«
-* **RS0126077** (`ECLI:AT:OGH0002:2010:RS0126077`): nicht modelliert: pflegschaftsgerichtliche Genehmigung.
+* **RS0060261** (`ECLI:AT:OGH0002:1961:RS0060261`): nicht modelliert: nur, wenn auch eine Einverleibung stattfinden könnte. »Die Vormerkung eines den Gegenstand der grundbücherlichen Eintragung bildenden Rechtes (§ 9 GBG) ist nur dann zulässig, wenn auch die Einverleibung dieses Rechtes stattfinden könnte. Die Vormerkung eines erst künftig entstehenden Rechtes zu Sicherungszwecken ist im GBG nicht vorgesehen und daher abzulehnen. Unzulässige Eintragungen können auch durch Parteienvereinbarung nicht verbücherungsfähig gemacht werden.«
+* **RS0126077** (`ECLI:AT:OGH0002:2010:RS0126077`): Lesart zu § 35 (`vormerkbar35`): pflegschaftsgerichtliche Genehmigung.
 * **RS0123161** (`ECLI:AT:OGH0002:2008:RS0123161`): nicht modelliert: Oberösterreichisches Grundverkehrsrecht.
 * **RS0118527** (`ECLI:AT:OGH0002:2003:RS0118527`): Lesart zu § 36 (`pfandVormerkbar`): Bescheinigung der Forderung. »§ 26 Abs 2 GBG verlangt nur den urkundlichen Nachweis eines gültigen Rechtsgrundes für das einzuverleibende (vorzumerkende) Recht, wogegen aus § 36 GBG abzuleiten ist, dass die zu sichernde Forderung - ihr Bestand oder wenigstens die Möglichkeit ihres Entstehens - lediglich präzisiert und glaubhaft gemacht werden muss.«
 * **RS0060402** (`ECLI:AT:OGH0002:1975:RS0060402`): nicht modelliert: Darlegung des Rechtsgrundes in der Urkunde.
@@ -44,7 +44,7 @@ Abgefragt am 22. Dezember 2026 (RIS Justiz, Abfrage „GBG § n“, höchstens z
 * **RS0128124** (`ECLI:AT:OGH0002:2012:RS0128124`): nicht modelliert: Abweisung bei § 38 lit c, Einzelfall.
 * **RS0060728** (`ECLI:AT:OGH0002:1976:RS0060728`): Zu § 38 lit c, nur zitiert: »Der Bescheinigung durch Beibringung von Urkunden bedarf es im Sicherstellungsverfahren nach § 38 lit c GBG nicht, es genügen entsprechende Behauptungen der einschreitenden Behörde.«
 * **RS0107270** (`ECLI:AT:OGH0002:1997:RS0107270`): nicht modelliert: Einordnung von § 38 lit a.
-* **RS0123114** (`ECLI:AT:OGH0002:2008:RS0123114`): nicht modelliert: Sicherstellungsexekution, Rechtfertigung außerhalb des Grundbuchs.
+* **RS0123114** (`ECLI:AT:OGH0002:2008:RS0123114`): Lesart zu § 41 lit b (`rechtfertigt41`): Sicherstellungsexekution, Rechtfertigung außerhalb des Grundbuchs.
 * **RS0050105** (`ECLI:AT:OGH0002:1995:RS0050105`): nicht modelliert: Vorlage des Erkenntnisses der Abgabenbehörde (§ 41 lit b).
 * **RS0119796** (`ECLI:AT:OGH0002:2005:RS0119796`): nicht modelliert: Verteilung bei Pfandrecht nach § 38 lit c.
 * **RS0103141** (`ECLI:AT:OGH0002:1996:RS0103141`): Zu § 39 (`erlagVormerkbar`), nur zitiert: »Die Vormerkung nach § 39 GBG bewirkt die Aufhebung oder Übertragung der Rechte des Gläubigers unter der Bedingung des Nachweises, daß der gerichtliche Erlag die Wirkung der Zahlung der Schuld hatte. Der Nachweis ist erbracht, wenn der Betrag nach dem Akteninhalt dem Gläubiger ausgefolgt und von ihm behalten wurde; der Beibringung einer gerichtlichen Entscheidung bedarf es in diesem Falle nicht.«
@@ -58,7 +58,7 @@ Abgefragt am 22. Dezember 2026 (RIS Justiz, Abfrage „GBG § n“, höchstens z
 * **RS0060733** (`ECLI:AT:OGH0002:1992:RS0060733`): nicht modelliert: Welche Urkunden die Vormerkung erfordert, Einzelfall.
 * **RS0011457** (`ECLI:AT:OGH0002:1984:RS0011457`): nicht modelliert: Rechtfertigung eines Pfandrechts auf einer Liegenschaftshälfte.
 * **RS0118802** (`ECLI:AT:OGH0002:2004:RS0118802`): nicht modelliert: Prüfungsumfang bei der Rechtfertigung (§ 41).
-* **RS0004687** (`ECLI:AT:OGH0002:1983:RS0004687`): Zu § 41 lit b (`rechtfertigt41`), nur zitiert: »Die Bestimmung des § 41 lit b GBG betrifft demgegenüber in ihrem ersten Halbsatz ("vorgemerktes gerichtliches Erkenntnis") nur den Fall einer Vormerkung nach § 38 lit a GBG und in ihrem zweiten Halbsatz ("zuständige Behörde") nur den Fall einer Vormerkung nach § 38 lit c GBG. Die Rechtfertigung einer Vormerkung nach § 38 lit b GBG (der vorliegende Fall einer Exekution zur Sicherstellung) wird hingegen in § 41 lit b GBG (auch wenn dort von "den Fällen des § 38" schlechthin die Rede ist) nicht behandelt. § 38 lit b GBG stellt nur eine Verweisungsnorm dar, die besagt, daß auch durch das Exekutionsgericht die Vormerkung eines Pfandrechtes im Wege einer Exekution zur Sicherstellung "verfügt" werden kann.«
+* **RS0004687** (`ECLI:AT:OGH0002:1983:RS0004687`): Lesart zu § 41 lit b (`rechtfertigt41`): »Die Bestimmung des § 41 lit b GBG betrifft demgegenüber in ihrem ersten Halbsatz ("vorgemerktes gerichtliches Erkenntnis") nur den Fall einer Vormerkung nach § 38 lit a GBG und in ihrem zweiten Halbsatz ("zuständige Behörde") nur den Fall einer Vormerkung nach § 38 lit c GBG. Die Rechtfertigung einer Vormerkung nach § 38 lit b GBG (der vorliegende Fall einer Exekution zur Sicherstellung) wird hingegen in § 41 lit b GBG (auch wenn dort von "den Fällen des § 38" schlechthin die Rede ist) nicht behandelt. § 38 lit b GBG stellt nur eine Verweisungsnorm dar, die besagt, daß auch durch das Exekutionsgericht die Vormerkung eines Pfandrechtes im Wege einer Exekution zur Sicherstellung "verfügt" werden kann.«
 * **RS0000060** (`ECLI:AT:OGH0002:1975:RS0000060`): nicht modelliert: Pfandrecht nach Anmerkung der Rechtfertigung.
 
 **VwGH und VfGH** (Rechtssätze, „GBG § n“, abgefragt am 22. Dezember 2026):
@@ -70,18 +70,28 @@ Für § 37 ergab die Abfrage am 22. Dezember 2026 keine Treffer.
 
 ## Spannungen
 
-Keine dokumentierte Abweichung zwischen Wortlaut und Rechtsprechung in den gerechneten Fragen.
+### § 41 lit b: Vormerkung in der Sicherstellungsexekution
+**Art:** Einschränkung
+
+**Wortlaut:** § 41 lit b GBG nennt „in den Fällen des § 38“, also auch die Exekution zur Sicherstellung (§ 38 lit b).
+
+**Rechtsprechung:** OGH RS0004687 (lit b betrifft nur die Fälle des § 38 lit a und c) und RS0123114 (nach § 41 lit b ist
+beim Grundbuchsgericht nichts zu rechtfertigen; der Gläubiger beantragt beim Exekutionsgericht die Anmerkung der
+Rechtfertigung).
+
+**Modell:** `rechtfertigt41` gibt für diesen Fall `nein`.
 
 ## Befunde
 
 * **Allgemeine Erfordernisse auch für die Vormerkung (`mangel_nach_26_27_verhindert_vormerkung`):** Fehlt nur eines der
-  besonderen Erfordernisse (§§ 31 bis 34), kommt die Vormerkung in Betracht.
+  besonderen Erfordernisse (§§ 31 bis 34), kommt die Vormerkung in Betracht; ohne eine nötige Genehmigung nicht.
 * **Nur im Umfang der Rechtfertigung (`umfang_nach_rechtfertigung`).**
 
 ## Annahmen
 
 * Die allgemeinen Erfordernisse sind die Mängel nach §§ 26 und 27 aus `GBG.Eintragung.maengel`; die übrigen sind die
   besonderen (§§ 31, 32). Die Frage, ob auch die Einverleibung in Frage käme (RS0060261), prüft die Funktion nicht.
+* `genehmigungenNachgewiesen` ist Eingabe: welche Genehmigungen ein Rechtsgeschäft braucht, rechnet das Modul nicht.
 * Ob ein Titel bescheinigt ist, ist eine `Wertung`.
 
 ## Nicht modelliert
@@ -96,6 +106,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.GBG.Vormerkung
 
 open AustrianLawLean.GBG.Eintragung (Urkunde Mangel maengel einverleibbar)
+open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Ist der Mangel ein allgemeines Erfordernis (§§ 26, 27), an dem auch die Vormerkung scheitert?
@@ -104,11 +115,15 @@ def allgemeinerMangel : Mangel → Bool
   | .form | .rechtsgrund | .sichtbareMaengel | .nichtLesbar | .personenNichtBezeichnet | .ortUndDatumFehlt => true
   | .unterschriftenNichtBeglaubigt | .beglaubigungsvermerkOhneGeburtsdatum | .liegenschaftNichtBezeichnet | .aufsandungserklaerungFehlt => false
 
-/-- § 35: Kann auf Grund dieser Urkunde die Vormerkung bewilligt werden? Fehlt ein allgemeines Erfordernis, nein (OGH RS0060474); fehlen nur besondere Erfordernisse der Einverleibung, ja; ist die Urkunde auch einverleibungsfähig, sagt § 35 nichts.
+/-- § 35: Kann auf Grund dieser Urkunde (erstmals unterfertigt am Tag) die Vormerkung bewilligt werden? Fehlt ein allgemeines
+    Erfordernis (OGH RS0060474) oder eine erforderliche Genehmigung (Grundverkehr, Pflegschaftsgericht; OGH RS0060311,
+    RS0060427, RS0126077: auch wenn zweifelhaft ist, ob sie nötig ist), nein; fehlen nur besondere Erfordernisse der
+    Einverleibung, ja; ist die Urkunde auch einverleibungsfähig, sagt § 35 nichts. `genehmigungenNachgewiesen`: alle
+    nötigen Genehmigungen liegen vor oder es ist zweifelsfrei keine nötig.
     @key 10001941/p35/t1 -/
-def vormerkbar35 (u : Urkunde) : Wertung :=
-  if (maengel u).any allgemeinerMangel then .nein
-  else if einverleibbar u then .offen else .ja
+def vormerkbar35 (u : Urkunde) (ersteUnterfertigung : Datum) (genehmigungenNachgewiesen : Bool) : Wertung :=
+  if (maengel u ersteUnterfertigung).any allgemeinerMangel || !genehmigungenNachgewiesen then .nein
+  else if einverleibbar u ersteUnterfertigung then .offen else .ja
 
 /-- § 36: Findet die Vormerkung des Pfandrechtes statt? Nur, wenn Forderung und Rechtsgrund hinlänglich bescheinigt sind (Wertungen).
     @key 10001941/p36/t1 -/
@@ -159,29 +174,38 @@ def umfangNachRechtfertigung (gerechtfertigt : Wertung) (vorgemerkt imUmfang : N
 inductive Rechtfertigungsweg where
   /-- lit a: zur Einverleibung geeignete Erklärung dessen, gegen den die Vormerkung bewirkt wurde. -/
   | erklaerungDesBelasteten (zurEinverleibungGeeignet : Bool)
-  /-- lit b: Ausweis der Exekutionsfähigkeit oder rechtskräftiges Erkenntnis der zuständigen Behörde. -/
-  | ausweisOderBehoerdenerkenntnis (fallDes38 : Bool)
+  /-- lit b: Ausweis der Exekutionsfähigkeit oder rechtskräftiges Erkenntnis der zuständigen Behörde, für eine nach
+      diesem Titel des § 38 erwirkte Vormerkung. -/
+  | ausweisOderBehoerdenerkenntnis (vormerkungAuf : Titel38)
   /-- lit c: Prozessurteil gegen die Person, wider die die Vormerkung erwirkt ist. -/
   | prozessurteil (gegenDenBelasteten : Bool)
   deriving DecidableEq, Repr
 
-/-- § 41: Rechtfertigt dieser Weg die Vormerkung? Sonst sagt § 41 nichts.
+/-- § 41: Rechtfertigt dieser Weg die Vormerkung? lit b: nur die Vormerkung auf ein Erkenntnis (§ 38 lit a) oder auf das
+    Einschreiten einer berufenen Behörde (lit c). Die Vormerkung in der Sicherstellungsexekution (§ 38 lit b) rechtfertigt
+    lit b trotz des Wortlauts (‚in den Fällen des § 38‘) nicht (OGH RS0004687, RS0123114: Anmerkung der Rechtfertigung beim
+    Exekutionsgericht). Sonst sagt § 41 nichts.
     @key 10001941/p41/t1/satz1
     @key 10001941/p41/lita
     @key 10001941/p41/litb
     @key 10001941/p41/litc -/
 def rechtfertigt41 : Rechtfertigungsweg → Wertung
   | .erklaerungDesBelasteten g => if g then .ja else .offen
-  | .ausweisOderBehoerdenerkenntnis f => if f then .ja else .offen
+  | .ausweisOderBehoerdenerkenntnis (.urteil _) => .ja
+  | .ausweisOderBehoerdenerkenntnis .sicherstellungsexekution => .nein
+  | .ausweisOderBehoerdenerkenntnis (.behoerdeVonAmtsWegen berufen) => if berufen then .ja else .offen
+  | .ausweisOderBehoerdenerkenntnis .sonstiges => .offen
   | .prozessurteil g => if g then .ja else .offen
 
-/-- § 35 mit §§ 26, 27: Ein allgemeiner Mangel verhindert auch die Vormerkung; nur ein besonderer nicht. -/
+/-- § 35 mit §§ 26, 27: Ein allgemeiner Mangel oder eine fehlende Genehmigung verhindert auch die Vormerkung; ein besonderer
+    Mangel nicht. -/
 theorem mangel_nach_26_27_verhindert_vormerkung :
-    vormerkbar35 { AustrianLawLean.GBG.Eintragung.musterUrkunde with ortUndDatum := false } = .nein ∧
-      vormerkbar35 { AustrianLawLean.GBG.Eintragung.musterUrkunde with lesbar := false } = .nein ∧
-      vormerkbar35 { AustrianLawLean.GBG.Eintragung.musterUrkunde with aufsandungserklaerung := false } = .ja ∧
-      vormerkbar35 { AustrianLawLean.GBG.Eintragung.musterUrkunde with beglaubigung := .keine } = .ja ∧
-      vormerkbar35 AustrianLawLean.GBG.Eintragung.musterUrkunde = .offen := by decide
+    vormerkbar35 { AustrianLawLean.GBG.Eintragung.musterUrkunde with ortUndDatum := false } ⟨2026, 12, 1⟩ true = .nein ∧
+      vormerkbar35 { AustrianLawLean.GBG.Eintragung.musterUrkunde with lesbar := false } ⟨2026, 12, 1⟩ true = .nein ∧
+      vormerkbar35 { AustrianLawLean.GBG.Eintragung.musterUrkunde with aufsandungserklaerung := false } ⟨2026, 12, 1⟩ true = .ja ∧
+      vormerkbar35 { AustrianLawLean.GBG.Eintragung.musterUrkunde with beglaubigung := .keine } ⟨2026, 12, 1⟩ true = .ja ∧
+      vormerkbar35 AustrianLawLean.GBG.Eintragung.musterUrkunde ⟨2026, 12, 1⟩ true = .offen ∧
+      vormerkbar35 { AustrianLawLean.GBG.Eintragung.musterUrkunde with aufsandungserklaerung := false } ⟨2026, 12, 1⟩ false = .nein := by decide
 
 /-- §§ 36, 37: Beide Bescheinigungen. -/
 theorem vormerkung_braucht_beide_bescheinigungen :
@@ -203,10 +227,14 @@ theorem umfang_nach_rechtfertigung :
     umfangNachRechtfertigung .ja 1000 700 = some 700 ∧ umfangNachRechtfertigung .ja 500 700 = some 500 ∧
       umfangNachRechtfertigung .nein 500 700 = some 0 ∧ umfangNachRechtfertigung .offen 500 700 = none := by decide
 
-/-- § 41: Alle drei Wege. -/
+/-- § 41: Alle drei Wege und bei lit b alle Titel des § 38. -/
 theorem rechtfertigungswege :
     rechtfertigt41 (.erklaerungDesBelasteten true) = .ja ∧ rechtfertigt41 (.erklaerungDesBelasteten false) = .offen ∧
-      rechtfertigt41 (.ausweisOderBehoerdenerkenntnis true) = .ja ∧ rechtfertigt41 (.ausweisOderBehoerdenerkenntnis false) = .offen ∧
+      rechtfertigt41 (.ausweisOderBehoerdenerkenntnis (.urteil false)) = .ja ∧
+      rechtfertigt41 (.ausweisOderBehoerdenerkenntnis .sicherstellungsexekution) = .nein ∧
+      rechtfertigt41 (.ausweisOderBehoerdenerkenntnis (.behoerdeVonAmtsWegen true)) = .ja ∧
+      rechtfertigt41 (.ausweisOderBehoerdenerkenntnis (.behoerdeVonAmtsWegen false)) = .offen ∧
+      rechtfertigt41 (.ausweisOderBehoerdenerkenntnis .sonstiges) = .offen ∧
       rechtfertigt41 (.prozessurteil true) = .ja ∧ rechtfertigt41 (.prozessurteil false) = .offen := by decide
 
 end AustrianLawLean.GBG.Vormerkung

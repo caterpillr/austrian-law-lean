@@ -55,9 +55,11 @@ theorem nebenkosten_wohnung_300000 :
 open ABGB.Pfandrecht in
 /-- **Frage:** Die Verkäuferin hat meine Wohnung auch an jemand anderen verkauft. Ich habe am 3. Tag unterschrieben, die andere
     Person erst am 8. Tag, aber sie hat das Grundbuchsgesuch am 10. Tag eingebracht und ich erst am 30. Wer bekommt die Wohnung?
-    **Antwort:** Die andere Person: Es zählt nicht der frühere Vertrag, sondern wer früher die Einverleibung angesucht hat
-    (§ 440 ABGB); auch der Rang im Grundbuch richtet sich nach dem Einlangen (§ 29 GBG). Eine vorher angemerkte Rangordnung
-    könnte das ändern. -/
+    **Antwort:** In der Regel die andere Person, wenn beide Urkunden für die Einverleibung taugen und niemand vorher eine
+    Vormerkung oder eine Rangordnung eingetragen hat: Es zählt nicht der frühere Vertrag, sondern wer früher die
+    Einverleibung angesucht hat (§ 440 ABGB, § 29 GBG). Ausnahme nach der Rechtsprechung: Hat die andere Person die
+    Verkäuferin zum Vertragsbruch verleitet oder bewusst mit ihr zu Ihrem Nachteil zusammengespielt, können Sie die
+    Herausgabe der Wohnung verlangen (OGH RS0083005). -/
 theorem zweimal_verkauft_erstes_gesuch :
     frueher 10 30 = some true ∧ frueher 30 10 = some false := by
   decide
@@ -65,14 +67,17 @@ theorem zweimal_verkauft_erstes_gesuch :
 open GBG.Eintragung GBG.Vormerkung GBG.Rechtfertigung in
 /-- **Frage:** Im Kaufvertrag fehlt die Aufsandungserklärung der Verkäuferin. Was kann ich dann mit dem Grundbuch noch tun, und
     was bringt eine Vormerkung?
-    **Antwort:** Die Einverleibung scheitert, eine Vormerkung ist aber möglich, wenn die allgemeinen Erfordernisse erfüllt sind
-    (§§ 35, 26, 27 GBG). Sie wirkt nur, wenn sie gerechtfertigt wird (§ 40), etwa durch eine Klage binnen 14 Tagen nach
-    Zustellung des Vormerkungsbeschlusses (§ 42): Bei Zustellung am 1. Dezember 2026 ist der 15. Dezember noch rechtzeitig,
-    der 16. nicht mehr. -/
+    **Antwort:** Die Einverleibung scheitert, eine Vormerkung ist aber möglich, wenn die allgemeinen Erfordernisse erfüllt
+    sind und nötige Genehmigungen vorliegen, etwa nach dem Grundverkehrsrecht (§§ 35, 26, 27 GBG). Sie wirkt nur, wenn sie
+    gerechtfertigt wird (§ 40): etwa durch eine nachgereichte Erklärung der Verkäuferin (§ 41 lit a) oder durch eine Klage
+    binnen 14 Tagen nach Zustellung des Vormerkungsbeschlusses (§ 42). Bei Zustellung am 1. Dezember 2026 und ohne
+    Verlängerung der Frist (§ 43) ist der 15. Dezember noch rechtzeitig, der 16. nicht mehr; eine spätere Klage zählt nur,
+    solange die Verkäuferin noch keine Löschung beantragt hat (§ 45 Abs 3). -/
 theorem vormerkung_statt_einverleibung :
     let u := { musterUrkunde with aufsandungserklaerung := false }
-    einverleibbar u = false ∧ vormerkbar35 u = .ja ∧
-      fristWahrt ⟨2026, 12, 1⟩ none ⟨2026, 12, 15⟩ = .ja ∧ fristWahrt ⟨2026, 12, 1⟩ none ⟨2026, 12, 16⟩ = .nein := by
+    einverleibbar u musterDatum = false ∧ vormerkbar35 u musterDatum true = .ja ∧ vormerkbar35 u musterDatum false = .nein ∧
+      fristWahrt ⟨2026, 12, 1⟩ none ⟨2026, 12, 15⟩ = .ja ∧ fristWahrt ⟨2026, 12, 1⟩ none ⟨2026, 12, 16⟩ = .nein ∧
+      loeschungBewilligen true false ⟨2026, 12, 1⟩ none (some ⟨2027, 1, 11⟩) ⟨2027, 1, 11⟩ = .nein := by
   decide
 
 open GBG.Urkundennachweis in
