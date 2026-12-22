@@ -168,3 +168,7 @@ Neun Befunde (K2 2, K3 1, K4 6), kein falsches Rechtsergebnis. Kein bisheriges E
 Dazu berichtigt: `Gewaltschutz` sagte noch, § 903 ABGB sei nicht geprüft; das war seit der Umstellung überholt.
 
 Prüfungen: Die sechs geänderten Module und ihre direkten Aufrufer (44 Module) bauen mit `--wfail`. `mutiere.py -j 1` für `rueckgerechnet444`: 11 Mutanten, alle gültig und getötet. `stellen.py --streng`, `hinweise.py`, `zitate.py --offline` (für die geänderten Module), `check_sources.sh --ohne-tests` und `module_erzeugen.py --pruefen`: OK. Kein Gate, kein Vollbau, keine Link-Prüfung.
+
+## Gate
+
+Volles Gate am 22. 12. 2026 auf 2d075973 (main bis ddee7386, zusammen mit PR #1252 und der Prüfung Wohnungseigentumsvertrag): alle 18 Prüfungen grün, samt Negativkontrollen.
