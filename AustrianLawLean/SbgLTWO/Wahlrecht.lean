@@ -8,7 +8,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht in der geltenden Fassung am 21. Dezember 2026 (Gesamtfassung, `GeltendeFassung`), CC BY 4.0.
 Salzburger Landtagswahlordnung 1998 – LTWO 1998, LGBl Nr 116/1998 (Gesetzesnummer `10001107`). Dokumentnummern (NOR):
-§ 20 `LSB40026587`, § 37 `LSB40027533`. § 4 ist der Stichtag (§ 20 Abs 2). Der Ausschluss vom Wahlrecht steht in § 22 Abs 1 (`LSB40014234`, nach § 446a StPO).
+§ 20 `LSB40026587`, § 37 `LSB40027533`. § 4 ist der Stichtag (§ 20 Abs 2). Der Ausschluss vom Wahlrecht steht in § 22 Abs 1 (nach § 446a StPO).
 
 Zitate (wörtlich):
 * **§ 20 Abs 1 (Einleitung und Z 1, 2):** „Wahlberechtigt sind alle österreichischen Staatsbürger, die spätestens am Tag der Wahl das 16. Lebensjahr vollendet haben, vom Wahlrecht nicht ausgeschlossen sind und 1. in einer Gemeinde des Landes Salzburg ihren Hauptwohnsitz haben oder 2. vor der Verlegung ihres Hauptwohnsitzes in das Ausland in einer Gemeinde des Landes Salzburg ihren Hauptwohnsitz hatten.“ Und: „Im Fall der Z 2 besteht die Wahlberechtigung für die Dauer des Aufenthaltes im Ausland, längstens aber für zehn Jahre.“
