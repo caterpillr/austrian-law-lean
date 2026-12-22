@@ -10,6 +10,20 @@
       "gesetzesnummer": "20000218",
       "land": "Steiermark",
       "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LST40003423",
+      "hash": "sha256:0493e9f41b413bca8b30ec7718d32634fe9fdda166902302e4032d4701fe3c09",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/StmkGWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "StGO 1967",
+      "gesetzesnummer": "20000218",
+      "land": "Steiermark",
+      "art": "§",
       "nummer": "51",
       "dokumentnummer": "LST40032531",
       "hash": "sha256:28bac7766bc793b699c6064daf323566fa7447aafeb7c2d0ee5c44a4230d7e17",

@@ -554,6 +554,8 @@ import AustrianLawLean.BFAVG.Schubhaftkontrolle
 import AustrianLawLean.BgldBauG.Querschnitt
 import AustrianLawLean.BgldBuG.Ausschank
 import AustrianLawLean.BgldGO.Gemeinderat
+import AustrianLawLean.BgldGWO.Wahlrecht
+import AustrianLawLean.BgldGWO.Wahlvorschlag
 import AustrianLawLean.BgldJagdG.Jagdkarte
 import AustrianLawLean.BgldJSchG.Querschnitt
 import AustrianLawLean.BgldKFBG.Kulturfoerderungsbeitrag
@@ -1410,6 +1412,7 @@ import AustrianLawLean.Fragen.Gemeindeabgaben2
 import AustrianLawLean.Fragen.Gemeindegrundabgabe
 import AustrianLawLean.Fragen.Gemeinderat
 import AustrianLawLean.Fragen.GemeindeVertragsbedienstete
+import AustrianLawLean.Fragen.Gemeindewahl
 import AustrianLawLean.Fragen.GemischterZweck
 import AustrianLawLean.Fragen.Genossenschaftswohnung
 import AustrianLawLean.Fragen.Genussmittelsteuern
@@ -1438,6 +1441,7 @@ import AustrianLawLean.Fragen.Heeresgebuehren
 import AustrianLawLean.Fragen.Heimarbeit
 import AustrianLawLean.Fragen.Heime
 import AustrianLawLean.Fragen.Heimopfer
+import AustrianLawLean.Fragen.HeimopferVerfahren
 import AustrianLawLean.Fragen.Heizkosten
 import AustrianLawLean.Fragen.Hinterbliebenenrenten
 import AustrianLawLean.Fragen.Hunde
@@ -1744,6 +1748,7 @@ import AustrianLawLean.GemeindeAbg.Verkehrsflaechenbeitrag
 import AustrianLawLean.GemeindeAbg.Wasser
 import AustrianLawLean.GemeindeOrdnung.Beschluss
 import AustrianLawLean.GemeindeOrdnung.Vergleich
+import AustrianLawLean.GemeindeWahl.Gemeinsam
 import AustrianLawLean.GemVBG.Frist
 import AustrianLawLean.GemVBG.Vergleich
 import AustrianLawLean.GenG.Genossenschaft
@@ -1938,6 +1943,7 @@ import AustrianLawLean.HGG.Bezuege
 import AustrianLawLean.HGG.Familienunterhalt
 import AustrianLawLean.HOG.Anspruch
 import AustrianLawLean.HOG.Rente
+import AustrianLawLean.HOG.Verfahren
 import AustrianLawLean.HSG.Beitrag
 import AustrianLawLean.Hundehaltung
 import AustrianLawLean.IESG.Zuschlag
@@ -2426,6 +2432,8 @@ import AustrianLawLean.SbgFischG.Fischkarte
 import AustrianLawLean.SbgGO.Gemeinderat
 import AustrianLawLean.SbgGVBG.Dienstverhaeltnis
 import AustrianLawLean.SbgGVG.Genehmigung
+import AustrianLawLean.SbgGWO.Wahlrecht
+import AustrianLawLean.SbgGWO.Wahlvorschlag
 import AustrianLawLean.SbgLBG.Fristen
 import AustrianLawLean.SbgLTWO.Wahlrecht
 import AustrianLawLean.SbgPFG.Foerderung
@@ -2623,6 +2631,8 @@ import AustrianLawLean.StmkFwG.Dienstpflicht
 import AustrianLawLean.StmkGO.Gemeinderat
 import AustrianLawLean.StmkGVBG.Dienstverhaeltnis
 import AustrianLawLean.StmkGVG.Genehmigung
+import AustrianLawLean.StmkGWO.Wahlrecht
+import AustrianLawLean.StmkGWO.Wahlvorschlag
 import AustrianLawLean.StmkJagdG.Jagdkarte
 import AustrianLawLean.StmkLBG.Angehoerige
 import AustrianLawLean.StmkLBG.Fristen

@@ -14,7 +14,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
-        "AustrianLawLean/HOG/Anspruch.lean"
+        "AustrianLawLean/HOG/Anspruch.lean",
+        "AustrianLawLean/HOG/Verfahren.lean"
       ]
     },
     {
@@ -54,9 +55,160 @@
       "hash_stand": "2026-12-14",
       "dateien": [
         "AustrianLawLean/HOG/Anspruch.lean",
-        "AustrianLawLean/HOG/Rente.lean"
+        "AustrianLawLean/HOG/Rente.lean",
+        "AustrianLawLean/HOG/Verfahren.lean"
       ],
-      "notiz": "Abs 1 (Beginn) und Abs 6 (Ruhen) zitiert"
+      "notiz": "Abs 1 bis 7 zitiert (Abs 1 bis 5 und 7 in HOG/Verfahren.lean, Abs 6 in HOG/Rente.lean)",
+      "historisch": [
+        "NOR40193694",
+        "NOR40206247"
+      ]
+    },
+    {
+      "kurz": "HOG",
+      "gesetzesnummer": "20009898",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40193696",
+      "hash": "sha256:9de2a2ab772cfe1a40e16912d8e642e029ba0cf35cc8d49ea7e553e1100fb9da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/HOG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "HOG",
+      "gesetzesnummer": "20009898",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40206249",
+      "hash": "sha256:4cdbe45f571858bef2983c65e610c49d577346f4ed944f1e8098b60a9c8b3dfc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/HOG/Verfahren.lean"
+      ],
+      "historisch": [
+        "NOR40193697"
+      ]
+    },
+    {
+      "kurz": "HOG",
+      "gesetzesnummer": "20009898",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40193698",
+      "hash": "sha256:650724099d80d225f66ec229c61dd6dda8cf6e32a4d023fa16e425c4fda270e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/HOG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "HOG",
+      "gesetzesnummer": "20009898",
+      "art": "§",
+      "nummer": "19a",
+      "dokumentnummer": "NOR40198276",
+      "hash": "sha256:04f6179590d1e945e0e3e86deac19446adcae0c3a7f469fb2c11319bf01a7038",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/HOG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "HOG",
+      "gesetzesnummer": "20009898",
+      "art": "§",
+      "nummer": "19c",
+      "dokumentnummer": "NOR40209788",
+      "hash": "sha256:69b6dadedf7509e9e51bc13385e3e88e42fc9398113bf5992c556a6ab54ceab2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/HOG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "HOG",
+      "gesetzesnummer": "20009898",
+      "art": "§",
+      "nummer": "19d",
+      "dokumentnummer": "NOR40218034",
+      "hash": "sha256:89c5576d2324ceb7b15d9e0a6c898dcbcf012f434976905c6c80830e2fb4dadb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/HOG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "HOG",
+      "gesetzesnummer": "20009898",
+      "art": "§",
+      "nummer": "19e",
+      "dokumentnummer": "NOR40227592",
+      "hash": "sha256:8987530c7e58fdd21fc3f0c7ef79568d827c024cbc4c7800d3e258d8554faa0c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/HOG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "HOG",
+      "gesetzesnummer": "20009898",
+      "art": "§",
+      "nummer": "19f",
+      "dokumentnummer": "NOR40239089",
+      "hash": "sha256:193e454b0ba5e545a3cde2e836d8ccb1f941fc4ac0847c5de9f0353bd435a548",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/HOG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "HOG",
+      "gesetzesnummer": "20009898",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40278014",
+      "hash": "sha256:f4aed7c144704c410eafd009756fd60510b25908cbf977433b57220ab46d0d10",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/HOG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "HOG",
+      "gesetzesnummer": "20009898",
+      "art": "§",
+      "nummer": "19b",
+      "dokumentnummer": "NOR40250787",
+      "hash": "sha256:106b6f46899f8fd60e424b4a07ae53e5e0658ad39469b43e928f023214fb4337",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/HOG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "HOG",
+      "gesetzesnummer": "20009898",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40278015",
+      "hash": "sha256:36c2f924bd76e980bd6a08f6874c126aa728f2352de563e78481eb16bab64372",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/HOG/Verfahren.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -67,6 +219,60 @@
       "dateien": [
         "AustrianLawLean/HOG/Anspruch.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HOG §5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HOG/Verfahren.lean"
+      ],
+      "notiz": "22. 12. 2026: keine Rechtssätze; Entscheidungstexte zum Suchwort Heimopferrente (14) durchgesehen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "HOG §7",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HOG/Verfahren.lean"
+      ],
+      "notiz": "22. 12. 2026: keine Rechtssätze; Entscheidungstexte zum Suchwort Heimopferrente (14) durchgesehen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "HOG §8",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HOG/Verfahren.lean"
+      ],
+      "notiz": "22. 12. 2026: keine Rechtssätze; Entscheidungstexte zum Suchwort Heimopferrente (14) durchgesehen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "HOG §9",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HOG/Verfahren.lean"
+      ],
+      "notiz": "22. 12. 2026: keine Rechtssätze; Entscheidungstexte zum Suchwort Heimopferrente (14) durchgesehen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "HOG §19b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HOG/Verfahren.lean"
+      ],
+      "notiz": "22. 12. 2026: keine Rechtssätze; Entscheidungstexte zum Suchwort Heimopferrente (14) durchgesehen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "HOG §1",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/HOG/Anspruch.lean"
+      ],
+      "notiz": "22. 12. 2026: keine Rechtssätze; Entscheidungstexte G96/2019, G189/2018, G191/2017, G209/2021"
     }
   ]
 }
