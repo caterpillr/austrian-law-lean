@@ -44,12 +44,12 @@ Kalenderjahrs bei dem nach Abs. 5 zuständigen Finanzamt zu stellen.“
   (`verheizen_erdgas_nie`, `verheizen_wasserstoff_gdw_kundmachung`). Die Kundmachung ändert nie einen bestehenden Grund
   (`kundmachung_aendert_nichts_bestehendes`); ohne sie gibt es Gründe nur für Erdgas (`ohne_kundmachung_nur_erdgas`).
 * **Antrag und Fälligkeit** (`antrag_gdw`, `antrag_scharf`, `faelligkeit_index`; ausgewiesen: sie entfalten `antragRechtzeitig` und `faelligkeit`;
-  Fristende mit Kalender: `antragEnde`, `antrag_ende_nie_vor_31_12`, `antrag_ende_sonntag_2028`): Mit **Jahresgranularität**, also ohne Fristverschiebung, ist der Antrag
+  Fristende mit Kalender: `Gemeinsam.antragEnde`, `antrag_ende_nie_vor_31_12`, `antrag_ende_sonntag_2028`): Mit **Jahresgranularität**, also ohne Fristverschiebung, ist der Antrag
   genau dann rechtzeitig, wenn das Antragsjahr höchstens das Jahr nach der Verwendung ist; die Sätze rechnen die ersten Tage des übernächsten Jahres mit (Grenze des Modells). Das rechnerische Fristende ist der 31. Dezember des Jahres nach der Verwendung. Fällt er auf einen Samstag, Sonntag oder Feiertag
   (31. 12. 2022 Samstag, 31. 12. 2023 Sonntag, 31. 12. 2028 Sonntag, danach Neujahr), rückt er nach Art 5 EuFrÜb
   oder § 108 Abs 3 BAO (Samstag, Sonntag, Feiertag, Karfreitag, 24. Dezember) auf den nächsten Werktag, hier den 2. Jänner. **Ob eine dieser Regeln auf
   die Frist des § 6 Abs 6 wirkt (Handlungsfrist „bei sonstigem Verlust des Anspruchs“), ist offene Lesart:**
-  `antragEnde` nimmt die Fristfunktion als Eingabe (`Fristfunktion.handlung Regel.keine` rechnet ohne Verschiebung, `.handlung Regel.avg33` wie § 108
+  `Gemeinsam.antragEnde` nimmt die Fristfunktion als Eingabe (`Fristfunktion.handlung Regel.keine` rechnet ohne Verschiebung, `.handlung Regel.avg33` wie § 108
   Abs 3 BAO, `.handlung Regel.art5` nach Art 5 EuFrÜb); am 2. 1. 2029 geben sie verschiedene Ergebnisse (`antrag_ende_sonntag_2028`).
   Die Fälligkeit liegt für jeden Monat genau zwei Monate später (ohne den 15. als Tag). Das Modell prüft nicht, dass der Antrag nach der Verwendung liegt:
   Ein Antrag in einem Jahr vor der Verwendung gilt als rechtzeitig (`antrag_vor_verwendung`; Grenze des Modells, nicht des Gesetzes).
@@ -65,14 +65,14 @@ Kalenderjahrs bei dem nach Abs. 5 zuständigen Finanzamt zu stellen.“
 * Die Fälligkeit rechnet nur den Monat, nicht den 15. als Tag (und verschiebt keinen 15. auf einen freien Tag).
 * **Antragsfrist (§ 6 Abs 6):** Rechtlich eine Frist, vor deren Ablauf eine Handlung (der Antrag) vorzunehmen ist; ihr rechnerisches Ende ist der 31. Dezember des
   Jahres nach der Verwendung. `antragRechtzeitig` (Bestand in `Energieabgaben.Gemeinsam`) vergleicht nur Jahreszahlen und rechnet damit ohne Fristverschiebung.
-  `antragEnde` rechnet mit `Grundlagen.Fristende`, die Fristfunktion ist Eingabe, weil offen ist, ob § 108 Abs 3 BAO oder Art 5 EuFrÜb die Frist erfasst
-  (Stand der Suche im Kopf von `Energieabgaben.Gemeinsam`); `antragEnde` hat keine Voreinstellung, `antragRechtzeitigLesarten` rechnet beide Lesarten.
+  `Gemeinsam.antragEnde` rechnet mit `Grundlagen.Fristende`, die Fristfunktion ist Eingabe, weil offen ist, ob § 108 Abs 3 BAO oder Art 5 EuFrÜb die Frist erfasst
+  (Stand der Suche im Kopf von `Energieabgaben.Gemeinsam`); `Gemeinsam.antragEnde` hat keine Voreinstellung, `antragRechtzeitigLesarten` rechnet beide Lesarten.
 * **Mengen** sind ganze m³ (`Nat`); Bruchteile sind nicht darstellbar.
 
 ## Nicht modelliert
 
 Wie in `Abgabe` (Kombinierte Nomenklatur, Erhebung, Zwölftel-Vorauszahlung, Jahresabgabenerklärung, Aufzeichnungspflichten,
-Weiterlieferung nur ganz oder gar nicht, Vorgänge vor dem 1. Mai 2022, Anträge nur für volle Kalendermonate nach § 6 Abs 6, Fristverschiebung in `antragRechtzeitig` (dafür `antragEnde`; welche Regel gilt, ist offen), gemischte
+Weiterlieferung nur ganz oder gar nicht, Vorgänge vor dem 1. Mai 2022, Anträge nur für volle Kalendermonate nach § 6 Abs 6, Fristverschiebung in `antragRechtzeitig` (dafür `Gemeinsam.antragEnde`; welche Regel gilt, ist offen), gemischte
 Verwendung mit mehreren Zwecken). Die Rundung je Lieferung ist nicht modelliert (siehe Befunde).
 
 Keine Rechtsauskunft. Siehe README.
@@ -316,7 +316,7 @@ example :
 
 /-- § 6 Abs 6, **Jahresgranularität ohne Fristverschiebung** (ausgewiesen: entfaltet `antragRechtzeitig`, das nur Jahreszahlen vergleicht): Der Antrag ist genau
     dann rechtzeitig, wenn das Antragsjahr höchstens das Jahr nach der Verwendung ist. Eine Verschiebung des Fristendes (31. Dezember) auf einen freien Tag ist darin
-    nicht modelliert; dafür `antragEnde`. -/
+    nicht modelliert; dafür `Gemeinsam.antragEnde`. -/
 theorem antrag_gdw (verwendungsjahr antragsjahr : Nat) :
     antragRechtzeitig verwendungsjahr antragsjahr = true ↔ antragsjahr ≤ verwendungsjahr + 1 := by
   unfold antragRechtzeitig

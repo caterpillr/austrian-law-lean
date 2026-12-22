@@ -42,7 +42,7 @@ theorem frage_rundung_kleine_menge :
     nachweislich versteuert (§ 3 Abs 2 Z 3 schließt nur den Treibstoff aus; `verheizen_wasserstoff_gdw_kundmachung`). Erdgas zum
     Heizen wird dagegen nie vergütet (im Modell mit einem Zweck je Verwendung) (`verheizen_erdgas_nie`). Der Antrag ist bei sonstigem Verlust bis zum Ablauf des auf die Verwendung folgenden Kalenderjahrs
     zu stellen; das Beispiel prüft das nur auf Jahresebene (`antrag_scharf`), **ohne Fristverschiebung**: Fällt der 31. Dezember auf einen Samstag, Sonntag oder Feiertag, könnte der
-    Antrag nach Art 5 EuFrÜb oder § 108 Abs 3 BAO noch am nächsten Werktag rechtzeitig sein; ob das gilt, ist offene Lesart (`antragEnde`, `antrag_ende_sonntag_2028`). -/
+    Antrag nach Art 5 EuFrÜb oder § 108 Abs 3 BAO noch am nächsten Werktag rechtzeitig sein; ob das gilt, ist offene Lesart (`Gemeinsam.antragEnde`, `antrag_ende_sonntag_2028`). -/
 theorem frage_wasserstoff_heizen :
     verguetungsgruende false .wasserstoff { Verwendung.keine with nachweislichVersteuert := true } = [] ∧
     verguetungsgruende true .wasserstoff { Verwendung.keine with nachweislichVersteuert := true } ≠ [] ∧
