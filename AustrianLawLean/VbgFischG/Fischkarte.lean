@@ -1,3 +1,4 @@
+import AustrianLawLean.Fischerei.Altersgrenze
 import AustrianLawLean.Grundlagen.Lebensalter
 
 /-!
@@ -55,6 +56,8 @@ Kein Rechtssatz des VwGH oder eines Landesverwaltungsgerichts zum Vorarlberger F
   mit dem Zusatz gelesen, der bei der Ausstellung unter 16 war (`ausweisFuerUnter16`, Tatsache); der Wortlaut nennt den Zeitpunkt nicht. Das
   Kalenderjahr der Vollendung ist das des Geburtstags selbst; die Spannung der Rechtsprechung zum Tag der Vollendung
   (`Grundlagen/Lebensalter.lean`, `vwgh_84_03_0354_ne_95_08_0240`) betrifft den Tag, nicht das Jahr, solange das Lebensjahr am Geburtstag vollendet wird.
+  Dass Satz 3 nicht auf den Zeitpunkt der Prüfung abstellen kann, zeigt `pruefungszeitpunkt_liefe_nie_ab`; `satz3LaesstGueltig`
+  rechnet aus dem Ausstellungstag und gibt für den am 16. Geburtstag ausgestellten Ausweis `offen`.
 
 ## Nicht modelliert
 
@@ -159,5 +162,49 @@ theorem ausweis_unter_sechzehn_laeuft_zum_jahresende :
     erlaubnisAbs2Erfuellt 16 21 (ausweisNichtAbgelaufen ⟨2012, 5, 15⟩ ⟨2028, 12, 31⟩ true) false = true ∧
     erlaubnisAbs2Erfuellt 16 21 (ausweisNichtAbgelaufen ⟨2012, 5, 15⟩ ⟨2029, 1, 1⟩ true) false = false := by
   decide
+
+/-! ## § 14 Abs 1 Satz 3: auf welchen Zeitpunkt „unter 16“ abstellt -/
+
+open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.Fischerei
+
+/-- Gegenlesart: Stellte Satz 3 darauf ab, ob die Person **zur Zeit der Prüfung** das 16. Lebensjahr noch nicht vollendet
+hat, liefe nie ein Ausweis ab: Solange sie es nicht vollendet hat, ist das Kalenderjahr des 16. Geburtstags nicht vorbei. Die
+Lesart ließe Satz 3 ohne Anwendungsfall; das Modell stellt daher auf die Ausstellung ab (systematische Lesart). -/
+theorem pruefungszeitpunkt_liefe_nie_ab (geb stichtag : Datum) :
+    ausweisNichtAbgelaufen geb stichtag (!Datum.vollendetAmAnfang geb stichtag 16) = true := by
+  cases h : Datum.vollendetAmAnfang geb stichtag 16
+  · have hj : stichtag.jahr ≤ (Datum.geburtstag geb 16).jahr := by
+      simp only [Datum.vollendetAmAnfang, Datum.le, Bool.or_eq_false_iff, decide_eq_false_iff_not] at h
+      omega
+    simp [ausweisNichtAbgelaufen, hj]
+  · simp [ausweisNichtAbgelaufen]
+
+/-- § 14 Abs 1 Satz 3 aus Geburtsdatum, Ausstellungstag und Stichtag: Lässt Satz 3 den Ausweis noch nicht ablaufen? Wurde er
+genau am 16. Geburtstag ausgestellt, hängt die Antwort nach dem Jahresende von der Vollendungsregel ab (`offen`). `ja` heißt
+nicht, dass der Ausweis gültig ist. -/
+def satz3LaesstGueltig (geb ausstellung stichtag : Datum) : Wertung :=
+  oder (ofBool (decide (stichtag.jahr ≤ (Datum.geburtstag geb 16).jahr)))
+    (nicht (unterBisVollendet geb ausstellung 16))
+
+/-- Offen ist nur ein am 16. Geburtstag ausgestellter Ausweis nach dem Ende dieses Kalenderjahres. -/
+theorem satz3LaesstGueltig_offen_gdw (geb ausstellung stichtag : Datum) :
+    satz3LaesstGueltig geb ausstellung stichtag = offen ↔
+      geb.jahr + 16 < stichtag.jahr ∧ ausstellung = Datum.geburtstag geb 16 := by
+  rw [← unterBisVollendet_offen_gdw]
+  have hj : (Datum.geburtstag geb 16).jahr = geb.jahr + 16 := rfl
+  unfold satz3LaesstGueltig
+  rw [hj]
+  by_cases h : stichtag.jahr ≤ geb.jahr + 16
+  · have h2 : ¬ geb.jahr + 16 < stichtag.jahr := by omega
+    cases unterBisVollendet geb ausstellung 16 <;> simp [h, h2, oder, nicht, ofBool]
+  · have h2 : geb.jahr + 16 < stichtag.jahr := by omega
+    cases unterBisVollendet geb ausstellung 16 <;> simp [h, h2, oder, nicht, ofBool]
+
+example : satz3LaesstGueltig ⟨2012, 5, 15⟩ ⟨2027, 6, 1⟩ ⟨2028, 12, 31⟩ = ja := by decide
+example : satz3LaesstGueltig ⟨2012, 5, 15⟩ ⟨2027, 6, 1⟩ ⟨2029, 1, 1⟩ = nein := by decide
+example : satz3LaesstGueltig ⟨2012, 5, 15⟩ ⟨2028, 5, 14⟩ ⟨2029, 1, 1⟩ = nein := by decide
+example : satz3LaesstGueltig ⟨2012, 5, 15⟩ ⟨2028, 5, 15⟩ ⟨2029, 1, 1⟩ = offen := by decide
+example : satz3LaesstGueltig ⟨2012, 5, 15⟩ ⟨2028, 5, 16⟩ ⟨2029, 1, 1⟩ = ja := by decide
 
 end AustrianLawLean.VbgFischG

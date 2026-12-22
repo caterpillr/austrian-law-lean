@@ -1,3 +1,4 @@
+import AustrianLawLean.Fischerei.Altersgrenze
 import AustrianLawLean.Grundlagen.Lebensalter
 
 /-!
@@ -58,7 +59,11 @@ eintreten (Spannung `vwgh_84_03_0354_ne_95_08_0240`; zum K-FG gibt es keine Ents
 `alter` gleich `Datum.lebensalter geb stichtag` (`kartePruefungLitABAm`) verweigert lit b ab dem 14. Geburtstag nicht mehr
 (`kartePruefungLitAB_ab_vierzehn`; 13 ohne Zustimmung verweigert, 14 ohne Zustimmung nicht). Nach der Ablaufregel (`Datum.vollendetNachAblauf`)
 wäre das 14. Lebensjahr am 14. Geburtstag noch nicht vollendet und ein Antrag an diesem Tag ohne Zustimmung zu verweigern;
-`kartePruefungLitABAm_geburtstag` zeigt den Unterschied am Beispiel. Die andere Lesart ist im Modell nicht ausdrückbar.
+`kartePruefungLitABAm_geburtstag` zeigt den Unterschied am Beispiel. `litABVerweigernW` legt keine der beiden Regeln fest und
+gibt genau am maßgeblichen Geburtstag `offen` (`litABVerweigernW_offen_gdw`).
+
+**Karte der Aufsichtsperson (§ 25 Abs 2a):** `aufsichtAbs2aErfuellt` führt die Frage als Eingabe mit der Voreinstellung
+`.offen`; `aufsichtAbs2Abs2aErfuellt` rechnet weiter nach dem Wortlaut.
 
 ## Nicht modelliert
 
@@ -217,5 +222,77 @@ example : aufsichtAbs2Abs2aErfuellt 12 true true true true = some true := by dec
 example : aufsichtAbs2Abs2aErfuellt 5 true true true true = none := by decide
 example : aufsichtAbs2Abs2aErfuellt 14 true true true true = none := by decide
 example : aufsichtAbs2Abs2aErfuellt 13 true true true true = some true := by decide
+
+/-! ## Dieselben Grenzen mit offenem Geburtstag und die Karte der Aufsichtsperson als Eingabe -/
+
+open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.Fischerei
+
+/-- § 27 lit a und b mit Geburtsdatum und Stichtag, ohne die Vollendungsregel festzulegen: Verweigern die beiden litterae?
+Lit a: das 10. Lebensjahr noch nicht vollendet; lit b: vom vollendeten 10. bis zum vollendeten 14. Lebensjahr ohne Zustimmung
+(beides zusammen: unter 10, oder unter 14 ohne Zustimmung). `nein` heißt nicht, dass die Karte ausgestellt wird. -/
+def litABVerweigernW (geb stichtag : Datum) (zustimmung : Bool) : Wertung :=
+  oder (unterBisVollendet geb stichtag 10) (und (unterBisVollendet geb stichtag 14) (ofBool (!zustimmung)))
+
+/-- Offen ist mit Zustimmung nur der 10. Geburtstag, ohne Zustimmung nur der 14. Geburtstag. -/
+theorem litABVerweigernW_offen_gdw (geb stichtag : Datum) (zustimmung : Bool) :
+    litABVerweigernW geb stichtag zustimmung = offen ↔
+      stichtag = Datum.geburtstag geb (if zustimmung then 10 else 14) := by
+  cases zustimmung
+  · have h14 := unterBisVollendet_offen_gdw geb stichtag 14
+    have key : litABVerweigernW geb stichtag false = offen ↔ unterBisVollendet geb stichtag 14 = offen := by
+      unfold litABVerweigernW
+      constructor
+      · intro h
+        cases h2 : unterBisVollendet geb stichtag 14 <;> cases h1 : unterBisVollendet geb stichtag 10 <;>
+          simp [h1, h2, oder, und, ofBool] at h ⊢
+        have e := (unterBisVollendet_offen_gdw geb stichtag 10).mp h1
+        rw [e, unterBisVollendet_hoeher geb 10 14 (by decide)] at h2
+        exact absurd h2 (by simp)
+      · intro h
+        have e := h14.mp h
+        have h1 : unterBisVollendet geb stichtag 10 = nein := e ▸ unterBisVollendet_niedriger geb 10 14 (by decide)
+        simp [h, h1, oder, und, ofBool]
+    simpa using key.trans h14
+  · have key : litABVerweigernW geb stichtag true = unterBisVollendet geb stichtag 10 := by
+      unfold litABVerweigernW
+      cases unterBisVollendet geb stichtag 10 <;> cases unterBisVollendet geb stichtag 14 <;> rfl
+    rw [key]
+    simpa using unterBisVollendet_offen_gdw geb stichtag 10
+
+example : litABVerweigernW ⟨2012, 5, 15⟩ ⟨2026, 5, 14⟩ false = ja := by decide
+example : litABVerweigernW ⟨2012, 5, 15⟩ ⟨2026, 5, 15⟩ false = offen := by decide
+example : litABVerweigernW ⟨2012, 5, 15⟩ ⟨2026, 5, 16⟩ false = nein := by decide
+example : litABVerweigernW ⟨2016, 5, 15⟩ ⟨2026, 5, 15⟩ true = offen := by decide
+example : litABVerweigernW ⟨2016, 5, 15⟩ ⟨2026, 5, 15⟩ false = ja := by decide
+example : litABVerweigernW ⟨2016, 5, 15⟩ ⟨2026, 5, 16⟩ true = nein := by decide
+
+/-- § 25 Abs 2a (10 bis unter 14) mit der Frage als Eingabe, ob auch die Aufsichtsperson eine Karte braucht: Abs 2 verlangt
+sie ausdrücklich, Abs 2a sagt dazu nichts. `eigeneKarte`, `erlaubnisschein`, `aufsichtHandlungsfaehig` und `aufsichtKarte`
+sind Tatsachen; das Alter ist hier nicht geprüft. -/
+def aufsichtAbs2aErfuellt (eigeneKarte erlaubnisschein aufsichtHandlungsfaehig aufsichtKarte : Bool)
+    (aufsichtKarteNoetig : Wertung := .offen) : Wertung :=
+  und (ofBool (eigeneKarte && erlaubnisschein && aufsichtHandlungsfaehig))
+    (oder (ofBool aufsichtKarte) (nicht aufsichtKarteNoetig))
+
+/-- Offen ist nur der Fall, dass alles andere stimmt, die Aufsichtsperson keine Karte hat und die Frage nicht entschieden
+ist. -/
+theorem aufsichtAbs2aErfuellt_offen_gdw (k e h a : Bool) (n : Wertung) :
+    aufsichtAbs2aErfuellt k e h a n = offen ↔ (k && e && h) = true ∧ a = false ∧ n = offen := by
+  cases k <;> cases e <;> cases h <;> cases a <;> cases n <;> decide
+
+/-- Verneint man die Kartenpflicht der Aufsichtsperson, ergibt sich die bisherige Rechnung nach dem Wortlaut
+(`aufsichtAbs2Abs2aErfuellt`) für das Alter von 10 bis unter 14 (ausgewiesen: entfaltet die Definitionen). -/
+theorem aufsichtAbs2aErfuellt_wortlaut (alter : Nat) (e a h k ak : Bool) (h1 : 10 ≤ alter) (h2 : alter < 14) :
+    aufsichtAbs2Abs2aErfuellt alter e a h k = some (decide (aufsichtAbs2aErfuellt k e h ak .nein = ja)) := by
+  rw [aufsichtAbs2Abs2aErfuellt_zehn_bis_13 alter e a h k h1 h2]
+  cases k <;> cases e <;> cases h <;> cases ak <;> decide
+
+example : aufsichtAbs2aErfuellt true true true false = offen := by decide
+example : aufsichtAbs2aErfuellt true true true true = ja := by decide
+example : aufsichtAbs2aErfuellt true true true false .ja = nein := by decide
+example : aufsichtAbs2aErfuellt false true true true = nein := by decide
+example : aufsichtAbs2Abs2aErfuellt 12 true false true true = some true :=
+  aufsichtAbs2aErfuellt_wortlaut 12 true false true true false (by decide) (by decide)
 
 end AustrianLawLean.KtnFischG

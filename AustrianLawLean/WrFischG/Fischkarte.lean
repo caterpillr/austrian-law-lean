@@ -1,3 +1,4 @@
+import AustrianLawLean.Fischerei.Altersgrenze
 import AustrianLawLean.Grundlagen.Lebensalter
 
 /-!
@@ -136,5 +137,23 @@ theorem karteVerweigertLitAAm_geburtstag :
     Datum.vollendetAmAnfang ⟨2012, 5, 15⟩ ⟨2026, 5, 15⟩ 14 = true ∧
     Datum.vollendetNachAblauf ⟨2012, 5, 15⟩ ⟨2026, 5, 15⟩ 14 = false := by
   decide
+
+/-! ## Dieselbe Obergrenze mit offenem Geburtstag -/
+
+open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.Fischerei
+
+/-- § 30 lit a mit Geburtsdatum und Stichtag, ohne die Vollendungsregel festzulegen: Verweigert lit a („bis zum vollendeten
+14. Lebensjahr“)? -/
+def litAVerweigertW (geb stichtag : Datum) : Wertung := unterBisVollendet geb stichtag 14
+
+/-- Offen ist lit a genau am 14. Geburtstag (ausgewiesen: folgt aus `unterBisVollendet_offen_gdw`). -/
+theorem litAVerweigertW_offen_gdw (geb stichtag : Datum) :
+    litAVerweigertW geb stichtag = offen ↔ stichtag = Datum.geburtstag geb 14 :=
+  unterBisVollendet_offen_gdw geb stichtag 14
+
+example : litAVerweigertW ⟨2012, 5, 15⟩ ⟨2026, 5, 14⟩ = ja := by decide
+example : litAVerweigertW ⟨2012, 5, 15⟩ ⟨2026, 5, 15⟩ = offen := by decide
+example : litAVerweigertW ⟨2012, 5, 15⟩ ⟨2026, 5, 16⟩ = nein := by decide
 
 end AustrianLawLean.WrFischG
