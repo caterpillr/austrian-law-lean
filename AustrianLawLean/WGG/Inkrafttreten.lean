@@ -53,8 +53,10 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
-Die Zeitpunkte sind Daten: je Zeile ein Beginn, gelesen von der einen Funktion `inKraftAm`. Anwendungsregeln (welche Fälle die neue Fassung
-erfasst) stehen in `WGG.AnwendungSchlussbestimmung`; die Übergangsbestimmungen der Änderungsgesetze in `WGG.UebergangNovellen`.
+Die Zeitpunkte sind Daten: je Zeile ein Beginn, gelesen von der einen Funktion `beginnEingetreten`. Sie sagt nur, ob der genannte Beginn
+eingetreten ist, nicht, ob die Fassung am Tag noch gilt. Die Ablösung durch eine spätere Fassung ist nur dort gerechnet, wo die Tabelle sie selbst
+zeigt (`abgeloest`: Z 8 durch Z 9). Anwendungsregeln (welche Fälle die neue Fassung erfasst, auch Abs 1s und 1v gemäß § 8 ABGB) stehen in
+`WGG.AnwendungSchlussbestimmung`; die Übergangsbestimmungen der Änderungsgesetze in `WGG.UebergangNovellen`.
 
 ## Rechtsprechung
 
@@ -74,6 +76,8 @@ Abgefragt am 22. Dezember 2026 (RIS Justiz): ‚WGG Art4‘ (0 Treffer) und die 
 ## Befunde
 
 * **Inkrafttretensstichtage (`inkrafttreten4_grenztage`):** Jede datierte Zeile gilt am Tag davor noch nicht und an ihrem Tag.
+* **Ablösung (`inkrafttreten4_z8_abgeloest`):** § 14 Abs 1 idF BGBl. Nr. 606/1991 ist ab dem Tag, an dem sein Beginn eintritt, durch die Fassung
+  BGBl. Nr. 827/1992 abgelöst (beide mit 1. Oktober 1992).
 * **Verknüpfung (`inkrafttreten4_abs1q_wie_vorkaufsrecht`, `inkrafttreten4_abs1t_wie_eigentum`):** Die Tage der Novellen 2015 und 2019 stimmen mit den
   Stichtagen der Module zu § 39 überein (2019 unter der Annahme der Kundmachung am 31. Juli 2019).
 
@@ -82,10 +86,16 @@ je Absatz bzw. Ziffer nur den Zeitpunkt; welche Bestimmungen die Zeile nennt, st
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 570 Mutanten, 563 gültig, 561 getötet, 2 überlebt, 7 ungültig. Überlebt: in `verordnung13Abs3Beginn` 2. statt 1. Jänner 1980 und ‚bis‘ statt ‚vor‘ (gleichwertig: am 1. Jänner 1980 ergeben beide Zweige diesen Tag).
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026, erster Stand: 570 Mutanten, 563 gültig, 561 getötet, 2 überlebt, 7 ungültig; überlebt in
+`verordnung13Abs3Beginn` 2. statt 1. Jänner 1980 und ‚bis‘ statt ‚vor‘ (gleichwertig: am 1. Jänner 1980 ergeben beide Zweige diesen Tag). Nachlauf
+der nach dem Review geänderten Definitionen (`-j 1`): `beginnEingetreten`, `abloesendeZeile`, `abgeloest`, `wertsicherung2016BeginnEingetreten`,
+`start`, `betragNachInflationslinderung` ohne Überlebende; `verordnungsressort` nach Ergänzung des Satzes 58 gültige, alle getötet.
 
 ## Nicht modelliert
 
+* Die Ablösung einer Fassung durch spätere Fassungen (außer Z 8 durch Z 9): `beginnEingetreten` bleibt für abgelöste Fassungen `.ja`,
+  `abgeloest` ist offen. Außerkrafttreten ist nur bei den Aufhebungen der Abs 1d und 1e erfasst.
+* Der zeitliche Anwendungsbereich der Abs 1s und 1v gemäß § 8 ABGB steht in `WGG.AnwendungSchlussbestimmung`.
 * Die Wahrnehmung der Rechte des Bundes gemäß Art. 15 Abs. 8 B-VG (Abs 3): ein fester Zuständigkeitssatz ohne Voraussetzung.
 * Die heutige Bezeichnung der Bundesministerien.
 * @nicht-modelliert art4@NOR40268887/abs1f/satz2: RIS-Anmerkung, dass Abs 1g vom VfGH aufgehoben wurde.
@@ -138,10 +148,11 @@ inductive Start where
   deriving DecidableEq, Repr
 
 /-- Die Zeilen des Abs 1 (Ziffern 3 bis 11) und der Absätze 1a bis 1x mit Zeitpunkt. Abs 1 Z 9 nennt zwei (9a: § 14 Abs 1, 9b: § 30 Abs 3);
-    Abs 1d und 1e sind Aufhebungen. -/
+    Abs 1d und 1e sind Aufhebungen. Abs 1q nennt zwei Tage (qa: 1. Jänner 2016; qb: § 13 Abs 6, § 14 Abs 7a, § 14d Abs 2 und § 39 Abs 18,
+    1. Juli 2016, ‚ungeachtet bisheriger vertraglicher Vereinbarungen‘). -/
 inductive Zeile where
   | z3 | z4 | z5 | z6 | z7 | z8 | z9a | z9b | z10 | z11
-  | abs1a | abs1d | abs1e | abs1f | abs1h | abs1i | abs1j | abs1k | abs1l | abs1m | abs1n | abs1o | abs1p | abs1q
+  | abs1a | abs1d | abs1e | abs1f | abs1h | abs1i | abs1j | abs1k | abs1l | abs1m | abs1n | abs1o | abs1p | abs1qa | abs1qb
   | abs1s | abs1t | abs1u | abs1v | abs1w | abs1x
   deriving DecidableEq, Repr
 
@@ -177,7 +188,8 @@ def start : Zeile → Start
   | .abs1n => .ab ⟨2009, 1, 1⟩
   | .abs1o => .ab ⟨2010, 1, 1⟩
   | .abs1p => .ab ⟨2015, 1, 1⟩
-  | .abs1q => .ab ⟨2016, 1, 1⟩
+  | .abs1qa => .ab ⟨2016, 1, 1⟩
+  | .abs1qb => .ab ⟨2016, 7, 1⟩
   | .abs1s => .ohneTag
   | .abs1t => .tagNachKundmachung
   | .abs1u => .tagNachKundmachung
@@ -185,9 +197,9 @@ def start : Zeile → Start
   | .abs1w => .tagNachKundmachung
   | .abs1x => .tagNachKundmachung
 
-/-- **Die eine Funktion:** Ist die Fassung am Tag in Kraft (bei Aufhebungszeilen: ist die Aufhebung wirksam)? Ohne Kundmachungstag, beim
-    Abkommen über den EWR und ohne Tag ist das Ergebnis offen. -/
-def inKraftAm (z : Zeile) (kundmachung : Option Datum) (tag : Datum) : Wertung :=
+/-- **Die eine Funktion:** Ist der genannte Beginn am Tag eingetreten (bei Aufhebungszeilen: ist die Aufhebung wirksam)? Ob die Fassung am Tag
+    noch gilt, sagt sie nicht (siehe `abgeloest`). Ohne Kundmachungstag, beim Abkommen über den EWR und ohne Tag ist das Ergebnis offen. -/
+def beginnEingetreten (z : Zeile) (kundmachung : Option Datum) (tag : Datum) : Wertung :=
   match start z with
   | .ab d => Wertung.ofBool (Datum.le d tag)
   | .mitAblauf d => Wertung.ofBool (Datum.lt d tag)
@@ -198,19 +210,33 @@ def inKraftAm (z : Zeile) (kundmachung : Option Datum) (tag : Datum) : Wertung :
   | .mitEwr => .offen
   | .ohneTag => .offen
 
-/-- Abs 1q letzter Halbsatz: § 13 Abs 6, § 14 Abs 7a, § 14d Abs 2 und § 39 Abs 18 in der Fassung BGBl. I Nr. 157/2015 treten erst mit 1. Juli 2016
-    in Kraft, ungeachtet bisheriger vertraglicher Vereinbarungen.
+/-- Die Zeile, die die Fassung einer Zeile ablöst, soweit die Tabelle das selbst zeigt: Z 8 und Z 9 betreffen beide § 14 Abs 1. Für die anderen
+    Zeilen ist die Ablösung nicht gerechnet (`none`). -/
+def abloesendeZeile : Zeile → Option Zeile
+  | .z8 => some .z9a
+  | _ => none
+
+/-- Ist die Fassung der Zeile am Tag durch die spätere Fassung abgelöst? Wo die Tabelle keine spätere zeigt, ist das offen.
+
+    @key art4@NOR40268887/z8 art4@NOR40268887/z9 -/
+def abgeloest (z : Zeile) (kundmachung : Option Datum) (tag : Datum) : Wertung :=
+  match abloesendeZeile z with
+  | some spaeter => beginnEingetreten spaeter kundmachung tag
+  | none => .offen
+
+/-- Abs 1q letzter Halbsatz: Ist der Beginn der Wertsicherungsbestimmungen (§ 13 Abs 6, § 14 Abs 7a, § 14d Abs 2, § 39 Abs 18 idF
+    BGBl. I Nr. 157/2015) eingetreten? Aus der Zeile `abs1qb` der Tabelle.
 
     @key art4@NOR40268887/abs1q -/
-def wertsicherung2016InKraft (tag : Datum) : Bool :=
-  Datum.le ⟨2016, 7, 1⟩ tag
+def wertsicherung2016BeginnEingetreten (tag : Datum) : Wertung :=
+  beginnEingetreten .abs1qb none tag
 
-/-- Abs 1x Satz 2: Die für den 1. April 2025 vom 3. MILG vorgesehene Veränderung der Beträge entfällt; der alte Betrag bleibt. Zu anderen
-    Terminen sagt der Satz nichts (der veränderte Betrag ist Eingabe).
+/-- Abs 1x Satz 2: Die für den 1. April 2025 vom 3. MILG vorgesehene Veränderung der Beträge entfällt; der bisherige Betrag bleibt. Zu anderen
+    Terminen ist nichts geregelt (`none`).
 
     @key art4@NOR40268887/abs1x/satz2 -/
-def betragNachInflationslinderung (termin : Datum) (bisher veraendert : Nat) : Nat :=
-  if termin = ⟨2025, 4, 1⟩ then bisher else veraendert
+def betragNachInflationslinderung (termin : Datum) (bisher : Nat) : Option Nat :=
+  if termin = ⟨2025, 4, 1⟩ then some bisher else none
 
 /-! ## Abs 2: Vollziehung -/
 
@@ -239,7 +265,8 @@ inductive Ressort where
   | offen
   deriving DecidableEq, Repr
 
-/-- Zuordnung nach dem Absatz: `justizAbsaetze` sagt, ob der Absatz genannt ist; ohne Absatz offen, sonst die Auffangregel. -/
+/-- Zuordnung nach dem Absatz: `justizAbsaetze` sagt, ob der Absatz genannt ist; ohne Absatz offen, sonst die Auffangregel. § 13 Abs 4a geht
+    wörtlich an die Länder, weil ‚§ 13 Abs. 4, 5 und 6‘ eine Aufzählung ist; anders § 14 Abs 3a, der in den Bereich ‚1 bis 6‘ fällt. -/
 def nachAbsatz (b : Bestimmung4) (justizAbsatz : Absatz → Bool) : Ressort :=
   match b.absatz with
   | none => .offen
@@ -294,11 +321,13 @@ inductive Verordnungsressort where
   deriving DecidableEq, Repr
 
 /-- Abs 3: Erlassung von Durchführungsverordnungen durch den Bundesminister für wirtschaftliche Angelegenheiten, die der § 19 Abs 3 und
-    § 23 Abs 4 im Einvernehmen mit dem Bundesminister für Justiz. Bei § 39 Abs 18 ohne Ziffer offen.
+    § 23 Abs 4 im Einvernehmen mit dem Bundesminister für Justiz. Ohne Absatz offen bei §§ 7, 19, 23 und 39, weil dort der Absatz das Ergebnis
+    ändert; ebenso bei § 39 Abs 18 ohne Ziffer.
 
     @key art4@NOR40268887/abs3 -/
 def verordnungsressort (b : Bestimmung4) : Verordnungsressort :=
-  if b.paragraf == 7 && b.zusatz == "" && b.absatz == some ⟨6, "a"⟩ then .ausgenommen
+  if b.zusatz == "" && b.absatz == none && decide (b.paragraf ∈ [7, 19, 23, 39]) then .offen
+  else if b.paragraf == 7 && b.zusatz == "" && b.absatz == some ⟨6, "a"⟩ then .ausgenommen
   else if b.paragraf == 39 && b.zusatz == "" && b.absatz == some ⟨18, ""⟩ then
     match b.ziffer with
     | none => .offen
@@ -327,36 +356,43 @@ def grenzfaelle : List (Zeile × Datum × Datum) :=
     (.abs1f, ⟨2000, 12, 31⟩, ⟨2001, 1, 1⟩), (.abs1h, ⟨2001, 12, 31⟩, ⟨2002, 1, 1⟩), (.abs1i, ⟨2001, 12, 31⟩, ⟨2002, 1, 1⟩),
     (.abs1j, ⟨2000, 6, 30⟩, ⟨2000, 7, 1⟩), (.abs1k, ⟨2001, 12, 31⟩, ⟨2002, 1, 1⟩), (.abs1l, ⟨2002, 6, 30⟩, ⟨2002, 7, 1⟩),
     (.abs1m, ⟨2006, 9, 30⟩, ⟨2006, 10, 1⟩), (.abs1n, ⟨2008, 12, 31⟩, ⟨2009, 1, 1⟩), (.abs1o, ⟨2009, 12, 31⟩, ⟨2010, 1, 1⟩),
-    (.abs1p, ⟨2014, 12, 31⟩, ⟨2015, 1, 1⟩), (.abs1q, ⟨2015, 12, 31⟩, ⟨2016, 1, 1⟩)]
+    (.abs1p, ⟨2014, 12, 31⟩, ⟨2015, 1, 1⟩), (.abs1qa, ⟨2015, 12, 31⟩, ⟨2016, 1, 1⟩), (.abs1qb, ⟨2016, 6, 30⟩, ⟨2016, 7, 1⟩)]
 
-/-- Jede datierte Zeile gilt am Tag davor noch nicht und am genannten Tag; ohne Tag und beim EWR ist sie offen; die Kundmachungszeilen
-    sind ohne Kundmachungstag offen und ab dem Folgetag in Kraft. Der zweite Tag jedes Grenzfalls ist der Folgetag des ersten. -/
+/-- Bei jeder datierten Zeile ist der Beginn am Tag davor noch nicht, am genannten Tag aber eingetreten; ohne Tag und beim EWR ist er offen; bei den
+    Kundmachungszeilen ohne Kundmachungstag offen und ab dem Folgetag eingetreten. Der zweite Tag jedes Grenzfalls ist der Folgetag des ersten. -/
 theorem inkrafttreten4_grenztage :
-    (∀ f ∈ grenzfaelle, f.2.1.folgetag = f.2.2 ∧ inKraftAm f.1 none f.2.1 = .nein ∧ inKraftAm f.1 none f.2.2 = .ja) ∧
+    (∀ f ∈ grenzfaelle, f.2.1.folgetag = f.2.2 ∧ beginnEingetreten f.1 none f.2.1 = .nein ∧ beginnEingetreten f.1 none f.2.2 = .ja) ∧
     start .z9b = .mitEwr ∧ start .abs1s = .ohneTag ∧
-    (∀ z ∈ [Zeile.z9b, .abs1s], inKraftAm z none ⟨2026, 12, 22⟩ = .offen) ∧
+    (∀ z ∈ [Zeile.z9b, .abs1s], beginnEingetreten z none ⟨2026, 12, 22⟩ = .offen) ∧
     (∀ z ∈ [Zeile.abs1t, .abs1u, .abs1v, .abs1w, .abs1x],
-      inKraftAm z none ⟨2026, 1, 1⟩ = .offen ∧ inKraftAm z (some ⟨2019, 7, 31⟩) ⟨2019, 7, 31⟩ = .nein ∧
-      inKraftAm z (some ⟨2019, 7, 31⟩) ⟨2019, 8, 1⟩ = .ja) := by decide
+      beginnEingetreten z none ⟨2026, 1, 1⟩ = .offen ∧ beginnEingetreten z (some ⟨2019, 7, 31⟩) ⟨2019, 7, 31⟩ = .nein ∧
+      beginnEingetreten z (some ⟨2019, 7, 31⟩) ⟨2019, 8, 1⟩ = .ja) := by decide
 
-/-- Die Wertsicherungsbestimmungen wirken erst ab 1. Juli 2016. -/
+/-- Die Wertsicherungsbestimmungen beginnen erst am 1. Juli 2016. -/
 theorem inkrafttreten4_wertsicherung :
-    wertsicherung2016InKraft ⟨2016, 6, 30⟩ = false ∧ wertsicherung2016InKraft ⟨2016, 7, 1⟩ = true := by decide
+    wertsicherung2016BeginnEingetreten ⟨2016, 6, 30⟩ = .nein ∧ wertsicherung2016BeginnEingetreten ⟨2016, 7, 1⟩ = .ja := by decide
 
-/-- Die entfallene Veränderung: nur am 1. April 2025 bleibt der bisherige Betrag. -/
+/-- Z 8 ist am Tag vor dem 1. Oktober 1992 nicht und ab diesem Tag abgelöst, sobald ihr Beginn eintritt; bei anderen Zeilen ist die Ablösung
+    offen. -/
+theorem inkrafttreten4_z8_abgeloest :
+    abgeloest .z8 none ⟨1992, 9, 30⟩ = .nein ∧ abgeloest .z8 none ⟨1992, 10, 1⟩ = .ja ∧ beginnEingetreten .z8 none ⟨1992, 10, 1⟩ = .ja ∧
+    abgeloest .z8 none ⟨2026, 12, 22⟩ = .ja ∧ abgeloest .z9a none ⟨2026, 12, 22⟩ = .offen ∧
+    abgeloest .z3 none ⟨2026, 12, 22⟩ = .offen := by decide
+
+/-- Die entfallene Veränderung: nur für den 1. April 2025 ist der bisherige Betrag geregelt. -/
 theorem inkrafttreten4_abs1x :
-    betragNachInflationslinderung ⟨2025, 4, 1⟩ 100 105 = 100 ∧ betragNachInflationslinderung ⟨2025, 3, 31⟩ 100 105 = 105 ∧
-    betragNachInflationslinderung ⟨2025, 4, 2⟩ 100 105 = 105 ∧ betragNachInflationslinderung ⟨2026, 4, 1⟩ 100 105 = 105 := by decide
+    betragNachInflationslinderung ⟨2025, 4, 1⟩ 100 = some 100 ∧ betragNachInflationslinderung ⟨2025, 3, 31⟩ 100 = none ∧
+    betragNachInflationslinderung ⟨2025, 4, 2⟩ 100 = none ∧ betragNachInflationslinderung ⟨2026, 4, 1⟩ 100 = none := by decide
 
-/-- Die Novelle 2015 gilt an genau den Tagen, die `WGG.VorkaufsrechtDifferenzbetrag` als Inkrafttreten führt. -/
+/-- Der Beginn der Novelle 2015 ist an genau den Tagen eingetreten, die `WGG.VorkaufsrechtDifferenzbetrag` als Inkrafttreten führt. -/
 theorem inkrafttreten4_abs1q_wie_vorkaufsrecht (k : Option Datum) (d : Datum) :
-    inKraftAm .abs1q k d =
+    beginnEingetreten .abs1qa k d =
       Wertung.ofBool (Datum.le AustrianLawLean.WGG.VorkaufsrechtDifferenzbetrag.inkrafttreten157von2015 d) := rfl
 
-/-- Bei Kundmachung am 31. Juli 2019 (Annahme; der Text nennt den Tag nicht) gilt die Novelle 2019 für jeden gültigen Tag genau wie
-    `WGG.Eigentum.nachInkrafttreten2019`. -/
+/-- Bei Kundmachung am 31. Juli 2019 (Annahme; der Text nennt den Tag nicht) ist der Beginn der Novelle 2019 für jeden gültigen Tag genau wie nach
+    `WGG.Eigentum.nachInkrafttreten2019` eingetreten. -/
 theorem inkrafttreten4_abs1t_wie_eigentum (d : Datum) (h : d.gueltig = true) :
-    inKraftAm .abs1t (some ⟨2019, 7, 31⟩) d = Wertung.ofBool (AustrianLawLean.WGG.Eigentum.nachInkrafttreten2019 d) := by
+    beginnEingetreten .abs1t (some ⟨2019, 7, 31⟩) d = Wertung.ofBool (AustrianLawLean.WGG.Eigentum.nachInkrafttreten2019 d) := by
   have e : Datum.lt ⟨2019, 7, 31⟩ d = Datum.le ⟨2019, 8, 1⟩ d := by
     obtain ⟨j, m, t⟩ := d
     simp only [Datum.gueltig, Datum.tageImMonat, Bool.and_eq_true, decide_eq_true_eq] at h
@@ -368,7 +404,7 @@ theorem inkrafttreten4_abs1t_wie_eigentum (d : Datum) (h : d.gueltig = true) :
       simp at h
       omega
     omega
-  simp [inKraftAm, start, AustrianLawLean.WGG.Eigentum.nachInkrafttreten2019, e]
+  simp [beginnEingetreten, start, AustrianLawLean.WGG.Eigentum.nachInkrafttreten2019, e]
 
 /-- Justiz: die genannten Bestimmungen, ‚soweit‘ beim § 10a, Ziffern beim § 39 Abs 18; ohne Absatz offen. -/
 theorem vollziehung4_justiz :
@@ -435,7 +471,9 @@ theorem verordnung4_ausnahmen :
     verordnungsressort ⟨19, "", some ⟨2, ""⟩, none⟩ = .wirtschaft ∧
     verordnungsressort ⟨19, "", some ⟨4, ""⟩, none⟩ = .wirtschaft ∧ verordnungsressort ⟨23, "", some ⟨3, ""⟩, none⟩ = .wirtschaft ∧
     verordnungsressort ⟨4, "", some ⟨4, ""⟩, none⟩ = .wirtschaft ∧ verordnungsressort ⟨5, "", some ⟨18, ""⟩, some 6⟩ = .wirtschaft ∧
-    verordnungsressort ⟨39, "a", some ⟨18, ""⟩, some 6⟩ = .wirtschaft ∧ verordnungsressort ⟨39, "", some ⟨5, ""⟩, some 6⟩ = .wirtschaft ∧ verordnungsressort ⟨13, "", some ⟨3, ""⟩, none⟩ = .wirtschaft := by
+    verordnungsressort ⟨39, "a", some ⟨18, ""⟩, some 6⟩ = .wirtschaft ∧ verordnungsressort ⟨39, "", some ⟨5, ""⟩, some 6⟩ = .wirtschaft ∧ verordnungsressort ⟨13, "", some ⟨3, ""⟩, none⟩ = .wirtschaft ∧
+    (∀ p ∈ [7, 19, 23, 39], verordnungsressort ⟨p, "", none, none⟩ = .offen ∧ verordnungsressort ⟨p, "a", none, none⟩ = .wirtschaft) ∧
+    (∀ p ∈ [6, 8, 18, 20, 22, 24, 38, 40], verordnungsressort ⟨p, "", none, none⟩ = .wirtschaft) := by
   decide
 
 end AustrianLawLean.WGG.Inkrafttreten

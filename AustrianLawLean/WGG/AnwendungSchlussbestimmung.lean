@@ -1,11 +1,12 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.ABGB.EinleitungGeltung
 import AustrianLawLean.WGG.Durchsetzung14c
 import AustrianLawLean.WGG.Entgelt
 import AustrianLawLean.WGG.Inkrafttreten
 
 /-!
-# Anwendungsregeln der Schlussbestimmung des WGG (Art. IV Abs 1b bis 1r)
+# Anwendungsregeln der Schlussbestimmung des WGG (Art. IV Abs 1b bis 1v)
 
 Fassung: RIS, geltende Fassung vom 22. Dezember 2026, CC BY 4.0, WGG (Gesetzesnummer `10011509`): Art. 4 (`NOR40268887`).
 
@@ -20,12 +21,15 @@ Zitate:
   * Art 4 Abs 1q: „§ 1 Abs. 3, § 3, § 6 Abs. 2, § 7 Abs. 1, Abs. 3 Z 6 und Z 10, Abs. 3a, 4 bis 4d, Abs. 5 und 6, § 9 Abs. 1 und 3, § 9a Abs. 2 bis 3 sowie Abs. 5 und 6, § 9b, § 10 Abs. 1, 5 und 6, § 10a Abs. 1 und 2, § 10b, § 13 Abs. 4a und 4b, § 14 Abs. 1, 2 bis 3a, 5 und 8, § 14a, § 14b, § 14c Abs. 1 und 1a, § 14d Abs. 1a, 3 bis 5, § 15g, § 17 Abs. 1 und 3, § 17b, 17c, § 18 Abs. 3, § 19 Abs. 1, § 19d Abs. 1 Z 2, § 20 Abs. 1 Z 1 und Abs. 4, § 22 Abs. 1 Z 12, 12a, 13a und 14, § 23 Abs. 2, 4, 4c und 4e, § 24, § 28 Abs. 3, § 33 Abs. 2, § 36 Abs. 1 bis 3, § 39 Abs. 20 und Abs. 32 bis 35 in der Fassung des Bundesgesetzes BGBl. I Nr. 157/2015 treten mit 1. Jänner 2016 in Kraft, § 14c Abs. 1a jedoch mit der Maßgabe, dass die Neuregelung im Hinblick auf Maßnahmen iSd § 14a Abs. 2 Z 2b nur auf Mietverträge anzuwenden ist, die nach dem 31. Dezember 2015 geschlossen worden sind, § 13 Abs. 4a und 4b jedoch mit der Maßgabe, dass die Neuregelungen nur auf Mietverträge anzuwenden sind, die nach dem 31. Dezember 2015 geschlossen worden sind; § 13 Abs. 6, § 14 Abs. 7a, § 14d Abs. 2 und § 39 Abs. 18 in der Fassung des Bundesgesetzes BGBl. I Nr. 157/2015 treten mit 1. Juli 2016 – ungeachtet bisheriger vertraglicher Vereinbarungen – in Kraft.“
   * Art 4 Abs 1r Satz 1: „Auf Verfahren gemäß § 22 Abs. 1 Z 1,3,4,6,6c,7,8,10 und 11a, die am 31. Dezember 2015 anhängig sind, sind die bis dahin geltenden Vorschriften weiter anzuwenden.“
   * Art 4 Abs 1r Satz 2: „Auf Verfahren gemäß § 22 Abs. 1 Z 11, die am 30. Juni 2016 anhängig sind, sind nach Maßgabe des § 39 Abs. 32 bis 34 die bis dahin geltenden Vorschriften weiter anzuwenden.“
+  * Art 4 Abs 1s: „§ 10a tritt mit xx. xx. xxxx in Kraft, wobei sich der zeitliche Anwendungsbereich gemäß § 8 ABGB bestimmt.“
+  * Art 4 Abs 1v: „Die §§ 5 Abs. 1 und 20 Abs. 1 Z 2a in der Fassung des Bundesgesetzes BGBl. I Nr. 88/2022 treten mit dem der Kundmachung folgenden Tag in Kraft, wobei sich der zeitliche Anwendungsbereich gemäß § 8 ABGB bestimmt.“
 
-Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Den Wortlaut des § 8 ABGB, auf den Abs 1s und 1v verweisen, zitiert
+`ABGB.EinleitungGeltung`.
 
 Die Zeitpunkte des Inkrafttretens stehen in `WGG.Inkrafttreten`. Hier steht, welche Fälle die neue Fassung erfasst. Die ‚bisherigen Vorschriften‘
-sind meist nicht Teil des Projekts: Das Ergebnis nennt die maßgebliche Fassung, nicht ihren Inhalt. Verbunden sind `WGG.Durchsetzung14c.gefahrenauftrag`
-und `WGG.Entgelt.hoechstNachBefristung`.
+sind meist nicht Teil des Projekts: Das Ergebnis nennt die maßgebliche Fassung, nicht ihren Inhalt. Verbunden sind `WGG.Durchsetzung14c.gefahrenauftrag`,
+`WGG.Entgelt.hoechstNachBefristung` und `ABGB.EinleitungGeltung.authentischAnzuwenden`.
 
 ## Rechtsprechung
 
@@ -40,8 +44,14 @@ Abgefragt am 22. Dezember 2026 (RIS Justiz): ‚WGG Art4‘ (0 Treffer), Volltex
 * Abs 1q: Zu Verträgen vor dem 1. Jänner 2016 sagt der Satz für die Neuregelungen des § 13 Abs 4a, 4b und des § 14c Abs 1a (Z 2b) nichts Weiteres;
   welche Regel dort gilt, ist nicht gerechnet.
 
+* Abs 1s und 1v verweisen für den zeitlichen Anwendungsbereich auf § 8 ABGB. Gelesen wird das als Anwendung auf alle noch zu entscheidenden
+  Rechtsfälle (§ 8 Satz 2) ohne den dort genannten Vorbehalt, weil die Absätze keinen hinzufügen. Vor der Kundmachung gibt es die Erklärung nicht;
+  Abs 1s nennt zudem keinen Tag des Inkrafttretens.
+
 ## Befunde
 
+* **Authentische Erklärung (`anwendung4_abs1s_abs1v`):** Nach dem Kundmachungstag noch zu entscheidende Fälle erfasst die neue Fassung, auch wenn
+  sie frühere Sachverhalte betreffen; am Kundmachungstag selbst und ohne Kundmachungstag ist das offen.
 * **Anhängigkeit (`anwendung4_anhaengig`):** Ein am Stichtag erledigtes Verfahren ist nicht anhängig, ein am Stichtag eingebrachtes schon; die Erledigung
   am Stichtag selbst ist offen (Reihenfolge).
 * **Verknüpfung (`anwendung4_gefahrenauftrag_alt`, `anwendung4_entgelt_alt`):** Für Verträge bis 31. Dezember 2015 rechnet das Modell die Z-2b-Ausnahme
@@ -51,7 +61,9 @@ Abgefragt am 22. Dezember 2026 (RIS Justiz): ‚WGG Art4‘ (0 Treffer), Volltex
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 114 Mutanten, 105 gültig, 105 getötet, 0 überlebt, 9 ungültig. Alle 9 Sätze haben einen brechenden Mutanten.
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026, erster Stand: 114 Mutanten, 105 gültig, 105 getötet, 0 überlebt, 9 ungültig. Nachlauf für
+`anwendung1s1v` (`-j 1`): 8 Mutanten, 6 gültig, 3 getötet, 3 überlebt, 2 ungültig. Die drei sind gleichwertig: Ausschluss und frühere Handlung
+wirken in `authentischAnzuwenden` nur zusammen, und `≤` statt `<` ändert nichts, weil der Kundmachungstag vorher abgefangen ist.
 
 ## Nicht modelliert
 
@@ -60,7 +72,7 @@ Abgefragt am 22. Dezember 2026 (RIS Justiz): ‚WGG Art4‘ (0 Treffer), Volltex
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Art. 4 Abs 1b bis 1r WGG (Anwendungsregeln) | `anwendung4_anhaengig`, `anwendung4_abs1c`, `anwendung4_abs1r`, `anwendung4_gefahrenauftrag_alt`, `anwendung4_entgelt_alt`
+-- Modultabelle: Art. 4 Abs 1b bis 1v WGG (Anwendungsregeln) | `anwendung4_abs1s_abs1v`, `anwendung4_anhaengig`, `anwendung4_abs1c`, `anwendung4_abs1r`, `anwendung4_gefahrenauftrag_alt`, `anwendung4_entgelt_alt`
 
 namespace AustrianLawLean.WGG.AnwendungSchlussbestimmung
 
@@ -188,7 +200,30 @@ def verfahren1r (z : Ziffer1r) (eingebracht : Datum) (erledigt : Option Datum) :
   | .z1 | .z3 | .z4 | .z6 | .z6c | .z7 | .z8 | .z10 | .z11a =>
     wennAnhaengig (anhaengigAm eingebracht erledigt ⟨2015, 12, 31⟩) .bisherig
 
+/-! ## Abs 1s, 1v: zeitlicher Anwendungsbereich nach § 8 ABGB -/
+
+/-- Abs 1s (§ 10a) und Abs 1v (§ 5 Abs 1, § 20 Abs 1 Z 2a idF BGBl. I Nr. 88/2022): Nach § 8 ABGB ist die neue Fassung auf alle noch zu
+    entscheidenden Rechtsfälle anzuwenden (`authentischAnzuwenden` ohne Vorbehalt, den die Absätze nicht hinzufügen). `entscheidung`: der Tag, an dem
+    über den Rechtsfall entschieden wird. Noch zu entscheiden ist er, wenn das nach dem Kundmachungstag geschieht; für frühere Entscheidungen sagt die
+    Regel nichts, am Kundmachungstag selbst und ohne Kundmachungstag ist das offen. Der in Abs 1s offene Tag des Inkrafttretens (‚xx. xx. xxxx‘) ist
+    davon nicht berührt; hier zählt die Kundmachung.
+
+    @key art4@NOR40268887/abs1s art4@NOR40268887/abs1v -/
+def anwendung1s1v (kundmachung : Option Datum) (entscheidung : Datum) : Massgabe :=
+  match kundmachung with
+  | none => .offen
+  | some k =>
+    if k = entscheidung then .offen
+    else if AustrianLawLean.ABGB.EinleitungGeltung.authentischAnzuwenden true false false (Datum.lt k entscheidung) then .neu
+    else .nichtGeregelt
+
 /-! ## Sätze -/
+
+/-- Abs 1s und 1v: vor, am und nach dem Kundmachungstag und ohne Kundmachungstag. -/
+theorem anwendung4_abs1s_abs1v :
+    anwendung1s1v (some ⟨2022, 5, 30⟩) ⟨2022, 5, 29⟩ = .nichtGeregelt ∧ anwendung1s1v (some ⟨2022, 5, 30⟩) ⟨2022, 5, 30⟩ = .offen ∧
+    anwendung1s1v (some ⟨2022, 5, 30⟩) ⟨2022, 5, 31⟩ = .neu ∧ anwendung1s1v (some ⟨2022, 5, 30⟩) ⟨2026, 12, 22⟩ = .neu ∧
+    anwendung1s1v none ⟨2026, 12, 22⟩ = .offen := by decide
 
 /-- Anhängigkeit am Stichtag: davor, am Stichtag, und Erledigung davor, am Tag und danach. -/
 theorem anwendung4_anhaengig :

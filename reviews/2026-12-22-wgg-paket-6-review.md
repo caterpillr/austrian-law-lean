@@ -67,3 +67,18 @@ nicht gemacht.
 ## Nicht geprüft
 
 Gate, Vollbau, Linkprüfung, Stand-Hashes, Zitate (Automatik); Mutationslauf nicht wiederholt; Rechtsprechungsabfragen nicht nachgeprüft; die übrigen Module nur gezielt für die Liste (Signaturen und Suche), nicht vollständig gelesen; die §§-16/29-Datei nicht übersetzt.
+
+## Behebung
+
+Jeden Befund am Wortlaut in `stellen.md` bzw. § 8 ABGB nachgelesen; alle zehn tragen.
+
+1. Behoben: `inKraftAm` heißt `beginnEingetreten`; `abgeloest` rechnet nur Z 8 durch Z 9 (sonst `.offen`), Grenze unter „Nicht modelliert“.
+2. Behoben: Zeilen `abs1qa` (1. 1. 2016) und `abs1qb` (1. 7. 2016); `wertsicherung2016BeginnEingetreten` (umbenannt) liest die Tabelle.
+3. Behoben: `AnwendungSchlussbestimmung.anwendung1s1v` mit Brücke zu `authentischAnzuwenden`; Spannungen und Befunde ergänzt. Der Tag in Abs 1s bleibt offen.
+4. Behoben: `betragNachInflationslinderung` liefert `Option Nat`, außerhalb des 1. 4. 2025 `none`.
+5. Behoben: ohne Absatz `.offen` bei §§ 7, 19, 23, 39; Hinweis zu § 13 Abs 4a im Docstring.
+6. Behoben: `geschaeftsjahr1991` verlangt die Ziffer (`Ziffer1991`).
+7. Behoben: `ersatzregel1991` verlangt bestehendes Vertragsverhältnis oder anhängiges Verfahren, `verfahren1991` die Sonderregel.
+8. Behoben: `verfahren2003` verlangt den Erledigungstag (`anhaengigAm` am Inkrafttreten).
+9. Behoben: Liste im Paketbericht ergänzt (§ 13 Abs 4b, Art 9 Z 6, § 5 Abs 1, § 10a, § 20 Abs 1 Z 2a).
+10. Behoben: `uebergang1991_zwanzigstel_nie_weniger` gestrichen, Annahme im Docstring von `ersatzBetrag1991`.

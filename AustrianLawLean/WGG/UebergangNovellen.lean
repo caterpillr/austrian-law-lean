@@ -80,8 +80,6 @@ Abgefragt am 22. Dezember 2026 (RIS Justiz), Volltextsuchen, je 0 Treffer: ‚Ab
 
 ## Befunde
 
-* **Abschreibung (`uebergang1991_zwanzigstel_nie_weniger`):** Das Zwanzigstel der lit c ergibt nie weniger Ersatz als das Zehntel des § 20 Abs 5 Z 1 lit a
-  (`WGG.Mietrecht.ersatz`).
 * **Höchstbetrag 1999 (`uebergang1999_insoweit`):** Die alte Vereinbarung bleibt bis zum neuen Höchstbetrag wirksam.
 * **Urteil (`uebergang2009_urteil`):** Die Aufhebungsgründe des Art 79 sind genau die fünf, die `StGB.UebergangUrteilsregel` führt.
 
@@ -89,7 +87,10 @@ Abgefragt am 22. Dezember 2026 (RIS Justiz), Volltextsuchen, je 0 Treffer: ‚Ab
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 263 Mutanten, 232 gültig, 232 getötet, 0 überlebt, 31 ungültig. Ohne brechenden Mutanten: `uebergang2009_urteil` (er spricht über die eingebundene Funktion aus `StGB.UebergangUrteilsregel`).
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026, erster Stand: 263 Mutanten, 232 gültig, 232 getötet, 0 überlebt, 31 ungültig. Nachlauf der
+nach dem Review geänderten Definitionen (`-j 1`): `ersatzregel1991`, `ersatzBetrag1991`, `verfahren1991`, `geschaeftsjahr1991`, `verfahren2003`:
+66 Mutanten, 59 gültig, 59 getötet, 0 überlebt, 7 ungültig. Ohne brechenden Mutanten: `uebergang2009_urteil` (er spricht über die eingebundene
+Funktion aus `StGB.UebergangUrteilsregel`).
 
 ## Nicht modelliert
 
@@ -108,7 +109,7 @@ Abgefragt am 22. Dezember 2026 (RIS Justiz), Volltextsuchen, je 0 Treffer: ‚Ab
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Übergangsbestimmungen der Novellen zum WGG (BGBl. Nr. 559/1985 bis BGBl. I Nr. 135/2009) | `uebergang1991_zwanzigstel_nie_weniger`, `uebergang1999_insoweit`, `uebergang1999_verfahren`, `uebergang2009_urteil`
+-- Modultabelle: Übergangsbestimmungen der Novellen zum WGG (BGBl. Nr. 559/1985 bis BGBl. I Nr. 135/2009) | `uebergang1991_ersatzregel`, `uebergang1999_insoweit`, `uebergang1999_verfahren`, `uebergang2009_urteil`
 
 namespace AustrianLawLean.WGG.UebergangNovellen
 
@@ -152,16 +153,18 @@ inductive Ersatzregel where
   | anwendbarMitZwanzigstel
   /-- Die neue Fassung ist unanwendbar (Z 2). -/
   | unanwendbar
-  /-- Art I Z 1 oder Z 8 regeln den Fall gesondert: hier nicht geregelt. -/
+  /-- Art I Z 1 oder Z 8 regeln den Fall gesondert, oder es ist weder ein bestehendes Vertragsverhältnis noch ein anhängiges Verfahren: hier nicht
+      geregelt. -/
   | nichtGeregelt
   deriving DecidableEq, Repr
 
-/-- Art 5 Abs 3 Z 1 und 2: je nach Fälligkeit (nach dem 1. März 1991), Zeit der Aufwendung und Förderung. Die Grenze ‚vor
+/-- Art 5 Abs 3 Z 1 und 2, für bestehende Vertragsverhältnisse und anhängige Verfahren (`bestehendOderAnhaengig`), soweit Art I Z 1 und Z 8 nichts
+    Gesondertes vorsehen (`sonderregel`): je nach Fälligkeit (nach dem 1. März 1991), Zeit der Aufwendung und Förderung. Die Grenze ‚vor
     dem 1. März 1991‘ der lit c braucht keine eigene Bedingung: Spätere Aufwendungen fängt schon der vorige Zweig.
 
     @key art5/abs3/satz1 art5/abs3/z1/satz1 art5/abs3/z1/lita art5/abs3/z1/litb art5/abs3/z1/litc art5/abs3/z2 -/
-def ersatzregel1991 (sonderregel : Bool) (faellig vorgenommen : Datum) (gefoerdert : Bool) : Ersatzregel :=
-  if sonderregel then .nichtGeregelt
+def ersatzregel1991 (bestehendOderAnhaengig sonderregel : Bool) (faellig vorgenommen : Datum) (gefoerdert : Bool) : Ersatzregel :=
+  if !bestehendOderAnhaengig || sonderregel then .nichtGeregelt
   else if !Datum.lt ⟨1991, 3, 1⟩ faellig then .unanwendbar
   else if gefoerdert || Datum.lt vorgenommen ⟨1982, 1, 1⟩ || Datum.lt ⟨1991, 2, 28⟩ vorgenommen then .anwendbar
   else if Datum.lt ⟨1982, 1, 1⟩ vorgenommen then .anwendbarMitZwanzigstel
@@ -173,22 +176,32 @@ def ersatzregel1991 (sonderregel : Bool) (faellig vorgenommen : Datum) (gefoerde
 def rechnungenNoetig1991 (r : Ersatzregel) : Wertung := if r = .anwendbarMitZwanzigstel then .nein else .offen
 
 /-- Der Ersatzbetrag (Cent) nach lit c: `Mietrecht.ersatz` mit der Abschreibungsquote ein Zwanzigstel; in den anderen Fällen richtet sich die
-    Quote nach der Aufwandsart (`none`).
+    Quote nach der Aufwandsart (`none`). Annahme: § 20 Abs 5 idF BGBl. Nr. 68/1991 rechnet wie die heutige Fassung (vollendete Jahre, kein Ersatz
+    nach 20 Jahren); `Mietrecht.ersatz` rechnet die heutige.
 
     @key art5/abs3/z1/litc -/
 def ersatzBetrag1991 (r : Ersatzregel) (aufwandCent jahre : Nat) : Option Nat :=
   if r = .anwendbarMitZwanzigstel then some (AustrianLawLean.WGG.Mietrecht.ersatz aufwandCent .zwanzigstel jahre) else none
 
-/-- Art 5 Abs 3 Z 3: Am 1. März 1991 anhängige Verfahren (Gericht oder Gemeinde) werden nach den bisherigen Vorschriften durchgeführt.
+/-- Art 5 Abs 3 Z 3: Am 1. März 1991 anhängige Verfahren (Gericht oder Gemeinde) werden nach den bisherigen Vorschriften durchgeführt, soweit
+    Art I Z 1 und Z 8 nichts Gesondertes vorsehen (`sonderregel`, dann nicht geregelt).
 
     @key art5/abs3/z3 -/
-def verfahren1991 (eingebracht : Datum) (erledigt : Option Datum) : Massgabe :=
-  wennAnhaengig (anhaengigAm eingebracht erledigt ⟨1991, 3, 1⟩) .bisherig
+def verfahren1991 (sonderregel : Bool) (eingebracht : Datum) (erledigt : Option Datum) : Massgabe :=
+  if sonderregel then .nichtGeregelt else wennAnhaengig (anhaengigAm eingebracht erledigt ⟨1991, 3, 1⟩) .bisherig
 
-/-- Art 5 Abs 4 Satz 1: Art I Z 5 bis 7 und Art III Z 1 erstmals für Geschäftsjahre, die nach dem 31. Dezember 1991 beginnen.
+/-- Die in Art 5 Abs 4 Satz 1 genannten Ziffern der Änderungen. -/
+inductive Ziffer1991 where
+  | artIz5 | artIz6 | artIz7 | artIIIz1
+  | andere
+  deriving DecidableEq, Repr
+
+/-- Art 5 Abs 4 Satz 1: Art I Z 5 bis 7 und Art III Z 1 erstmals für Geschäftsjahre, die nach dem 31. Dezember 1991 beginnen; zu anderen
+    Bestimmungen sagt der Satz nichts.
 
     @key art5/abs4/satz1 -/
-def geschaeftsjahr1991 (beginn : Datum) : Massgabe := if Datum.lt ⟨1991, 12, 31⟩ beginn then .neu else .nichtGeregelt
+def geschaeftsjahr1991 (z : Ziffer1991) (beginn : Datum) : Massgabe :=
+  if z != .andere && Datum.lt ⟨1991, 12, 31⟩ beginn then .neu else .nichtGeregelt
 
 /-- Art 5 Abs 4 Satz 2: Die Verordnung gemäß § 23 Abs 4 kann bereits ab dem 1. März 1991 erlassen werden; zu früher sagt der Satz nichts.
 
@@ -320,12 +333,13 @@ def altvertrag1999 (sonderregel : Bool) (inKraft zeitpunkt : Datum) : Massgabe :
 
 /-! ## BGBl. I Nr. 113/2003 (Art. 10 § 2) -/
 
-/-- Art 10 § 2 Abs 1: Das Gesetz gilt auch für vor seinem Inkrafttreten anhängig gewordene Verfahren, soweit nichts anderes bestimmt ist. Der Tag des
-    Inkrafttretens ist Eingabe.
+/-- Art 10 § 2 Abs 1: Das Gesetz gilt auch für vor seinem Inkrafttreten anhängig gewordene Verfahren, soweit nichts anderes bestimmt ist. Ein vor
+    dem Inkrafttreten erledigtes Verfahren (`erledigt`) ist nicht erfasst, die Erledigung am Tag selbst offen. Der Tag des Inkrafttretens ist Eingabe.
 
     @key art10p2/abs1/satz1 -/
-def verfahren2003 (andereBestimmung : Bool) (anhaengigGeworden inKraft : Datum) : Massgabe :=
-  if !andereBestimmung && Datum.lt anhaengigGeworden inKraft then .neu else .nichtGeregelt
+def verfahren2003 (andereBestimmung : Bool) (anhaengigGeworden : Datum) (erledigt : Option Datum) (inKraft : Datum) : Massgabe :=
+  if !andereBestimmung && Datum.lt anhaengigGeworden inKraft then wennAnhaengig (anhaengigAm anhaengigGeworden erledigt inKraft) .neu
+  else .nichtGeregelt
 
 /-! ## BGBl. I Nr. 135/2009 (Art. 79) -/
 
@@ -344,8 +358,8 @@ def paragraf36Abs1InKraft (tag : Datum) : Bool := Datum.le ⟨2020, 7, 1⟩ tag
 
 /-- Die Tage 1985 und 1991 stimmen mit den Zeilen Z 5 und Z 7 der Tabelle in `WGG.Inkrafttreten` überein. -/
 theorem uebergang1985_und_1991_wie_tabelle (t : Datum) (k : Option Datum) :
-    AustrianLawLean.WGG.Inkrafttreten.inKraftAm .z5 k t = Wertung.ofBool (inKraft1985 t) ∧
-    AustrianLawLean.WGG.Inkrafttreten.inKraftAm .z7 k t = Wertung.ofBool (inKraft1991 t) := ⟨rfl, rfl⟩
+    AustrianLawLean.WGG.Inkrafttreten.beginnEingetreten .z5 k t = Wertung.ofBool (inKraft1985 t) ∧
+    AustrianLawLean.WGG.Inkrafttreten.beginnEingetreten .z7 k t = Wertung.ofBool (inKraft1991 t) := ⟨rfl, rfl⟩
 
 /-- § 14d: nur die Beiträge aus der Fassung 1985, nie Abs 5. -/
 theorem uebergang1985_beitraege :
@@ -354,41 +368,28 @@ theorem uebergang1985_beitraege :
 
 /-- Ersatz 1991: Fälligkeit, Zeitgrenzen und Förderung, beidseitig. -/
 theorem uebergang1991_ersatzregel :
-    ersatzregel1991 false ⟨1991, 3, 1⟩ ⟨1985, 1, 1⟩ false = .unanwendbar ∧
-    ersatzregel1991 false ⟨1991, 3, 2⟩ ⟨1985, 1, 1⟩ false = .anwendbarMitZwanzigstel ∧
-    ersatzregel1991 false ⟨1991, 3, 2⟩ ⟨1981, 12, 31⟩ false = .anwendbar ∧
-    ersatzregel1991 false ⟨1991, 3, 2⟩ ⟨1982, 1, 1⟩ false = .unanwendbar ∧
-    ersatzregel1991 false ⟨1991, 3, 2⟩ ⟨1982, 1, 2⟩ false = .anwendbarMitZwanzigstel ∧
-    ersatzregel1991 false ⟨1992, 1, 1⟩ ⟨1991, 2, 28⟩ false = .anwendbarMitZwanzigstel ∧
-    ersatzregel1991 false ⟨1992, 1, 1⟩ ⟨1991, 3, 1⟩ false = .anwendbar ∧
-    ersatzregel1991 false ⟨1992, 1, 1⟩ ⟨1985, 1, 1⟩ true = .anwendbar ∧
-    ersatzregel1991 true ⟨1992, 1, 1⟩ ⟨1985, 1, 1⟩ true = .nichtGeregelt ∧
+    ersatzregel1991 true false ⟨1991, 3, 1⟩ ⟨1985, 1, 1⟩ false = .unanwendbar ∧
+    ersatzregel1991 true false ⟨1991, 3, 2⟩ ⟨1985, 1, 1⟩ false = .anwendbarMitZwanzigstel ∧
+    ersatzregel1991 true false ⟨1991, 3, 2⟩ ⟨1981, 12, 31⟩ false = .anwendbar ∧
+    ersatzregel1991 true false ⟨1991, 3, 2⟩ ⟨1982, 1, 1⟩ false = .unanwendbar ∧
+    ersatzregel1991 true false ⟨1991, 3, 2⟩ ⟨1982, 1, 2⟩ false = .anwendbarMitZwanzigstel ∧
+    ersatzregel1991 true false ⟨1992, 1, 1⟩ ⟨1991, 2, 28⟩ false = .anwendbarMitZwanzigstel ∧
+    ersatzregel1991 true false ⟨1992, 1, 1⟩ ⟨1991, 3, 1⟩ false = .anwendbar ∧
+    ersatzregel1991 true false ⟨1992, 1, 1⟩ ⟨1985, 1, 1⟩ true = .anwendbar ∧
+    ersatzregel1991 true true ⟨1992, 1, 1⟩ ⟨1985, 1, 1⟩ true = .nichtGeregelt ∧
+    ersatzregel1991 false false ⟨1992, 1, 1⟩ ⟨1985, 1, 1⟩ true = .nichtGeregelt ∧
     rechnungenNoetig1991 .anwendbarMitZwanzigstel = .nein ∧ rechnungenNoetig1991 .anwendbar = .offen ∧
     ersatzBetrag1991 .anwendbarMitZwanzigstel 20000 5 = some 15000 ∧ ersatzBetrag1991 .anwendbar 20000 5 = none := by decide
-
-/-- Das Zwanzigstel der lit c ergibt nie weniger als das Zehntel der lit a des § 20 Abs 5 Z 1, für jeden Aufwand und jede Zeit. -/
-theorem uebergang1991_zwanzigstel_nie_weniger (a j : Nat) :
-    ∀ e, ersatzBetrag1991 .anwendbarMitZwanzigstel a j = some e → AustrianLawLean.WGG.Mietrecht.ersatz a .zehntel j ≤ e := by
-  intro e h
-  simp only [ersatzBetrag1991, ite_true, Option.some.injEq] at h
-  subst h
-  unfold AustrianLawLean.WGG.Mietrecht.ersatz
-  split
-  · exact Nat.le_refl 0
-  · simp only [AustrianLawLean.WGG.Mietrecht.Aufwand.jahre]
-    have e1 : a * (10 - min j 10) / 10 = a * (20 - 2 * min j 10) / 20 := by
-      have h2 : 20 - 2 * min j 10 = 2 * (10 - min j 10) := by omega
-      rw [h2, Nat.mul_left_comm]
-      exact (Nat.mul_div_mul_left (a * (10 - min j 10)) 10 (by decide : 0 < 2)).symm
-    rw [e1]
-    exact Nat.div_le_div_right (Nat.mul_le_mul_left a (by omega))
 
 /-- Verträge, Verfahren, Geschäftsjahre und Verordnung 1991. -/
 theorem uebergang1991_verfahren :
     altvertrag1991 ⟨1991, 2, 28⟩ true = .nichtGeregelt ∧ altvertrag1991 ⟨1991, 2, 28⟩ false = .neu ∧
-    altvertrag1991 ⟨1991, 3, 1⟩ true = .neu ∧ verfahren1991 ⟨1991, 3, 1⟩ none = .bisherig ∧
-    verfahren1991 ⟨1991, 3, 2⟩ none = .nichtGeregelt ∧ verfahren1991 ⟨1990, 1, 1⟩ (some ⟨1991, 3, 1⟩) = .offen ∧
-    geschaeftsjahr1991 ⟨1991, 12, 31⟩ = .nichtGeregelt ∧ geschaeftsjahr1991 ⟨1992, 1, 1⟩ = .neu ∧
+    altvertrag1991 ⟨1991, 3, 1⟩ true = .neu ∧ verfahren1991 false ⟨1991, 3, 1⟩ none = .bisherig ∧
+    verfahren1991 false ⟨1991, 3, 2⟩ none = .nichtGeregelt ∧ verfahren1991 false ⟨1990, 1, 1⟩ (some ⟨1991, 3, 1⟩) = .offen ∧
+    verfahren1991 true ⟨1991, 3, 1⟩ none = .nichtGeregelt ∧
+    geschaeftsjahr1991 .artIz5 ⟨1991, 12, 31⟩ = .nichtGeregelt ∧ geschaeftsjahr1991 .artIz5 ⟨1992, 1, 1⟩ = .neu ∧
+    geschaeftsjahr1991 .artIz6 ⟨1992, 1, 1⟩ = .neu ∧ geschaeftsjahr1991 .artIz7 ⟨1992, 1, 1⟩ = .neu ∧
+    geschaeftsjahr1991 .artIIIz1 ⟨1992, 1, 1⟩ = .neu ∧ geschaeftsjahr1991 .andere ⟨1992, 1, 1⟩ = .nichtGeregelt ∧
     verordnung23Abs4Erlassbar ⟨1991, 2, 28⟩ = .offen ∧ verordnung23Abs4Erlassbar ⟨1991, 3, 1⟩ = .ja := by decide
 
 /-- Novelle 1993: Eigenkapitalfiktion und Geschäftsjahre. -/
@@ -433,10 +434,13 @@ theorem uebergang1999_verfahren :
     kostenersatz1999 .neu true 500 200 = some 300 ∧ kostenersatz1999 .neu false 500 200 = none ∧
     kostenersatz1999 .nichtGeregelt true 500 200 = none := by decide
 
-/-- Verfahren 2003: nur vor dem Inkrafttreten anhängig Gewordene und ohne andere Bestimmung. -/
+/-- Verfahren 2003: vor dem Inkrafttreten anhängig geworden, noch offen oder danach erledigt, und ohne andere Bestimmung. -/
 theorem uebergang2003_verfahren :
-    verfahren2003 false ⟨2003, 12, 31⟩ ⟨2004, 1, 1⟩ = .neu ∧ verfahren2003 false ⟨2004, 1, 1⟩ ⟨2004, 1, 1⟩ = .nichtGeregelt ∧
-    verfahren2003 true ⟨2003, 12, 31⟩ ⟨2004, 1, 1⟩ = .nichtGeregelt := by decide
+    verfahren2003 false ⟨2003, 12, 31⟩ none ⟨2004, 1, 1⟩ = .neu ∧ verfahren2003 false ⟨2004, 1, 1⟩ none ⟨2004, 1, 1⟩ = .nichtGeregelt ∧
+    verfahren2003 true ⟨2003, 12, 31⟩ none ⟨2004, 1, 1⟩ = .nichtGeregelt ∧
+    verfahren2003 false ⟨1980, 1, 1⟩ (some ⟨1981, 1, 1⟩) ⟨2004, 1, 1⟩ = .nichtGeregelt ∧
+    verfahren2003 false ⟨2003, 1, 1⟩ (some ⟨2004, 1, 1⟩) ⟨2004, 1, 1⟩ = .offen ∧
+    verfahren2003 false ⟨2003, 1, 1⟩ (some ⟨2004, 1, 2⟩) ⟨2004, 1, 1⟩ = .neu := by decide
 
 /-- Die Artikelliste, § 36 Abs 1 und die Grenztage. -/
 theorem uebergang2009_tage :
