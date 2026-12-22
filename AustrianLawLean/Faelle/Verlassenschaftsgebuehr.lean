@@ -27,7 +27,8 @@ Sachverständige kommt auf 300 000 Euro.
   und Barauslagen (§ 10, nicht gerechnet) (`gebuehr_fall`).
 * **Variante:** Mit dem Schätzwert ist die Bemessungsgrundlage 345 000 Euro, die Gebühr 4 694,40 Euro und mit dem
   Samstagszuschlag 5 363,30 Euro (`variante_schaetzwert`). Der VfGH hielt es für gleichheitskonform, dass die Gebühr in der
-  Regel am dreifachen Einheitswert hängt (G 27/2014); wer die Schätzung beantragt, zahlt hier 1 733,70 Euro mehr Gebühr.
+  Regel am dreifachen Einheitswert hängt (G 27/2014); beantragt ein Kind die Schätzung, steigt hier die Gebühr für
+  alle zusammen um 1 733,70 Euro; nach § 4 haften alle drei dafür, nicht nur das antragstellende Kind.
 * **Wer zahlt (§ 4 GKTG, § 24 Abs 2 GGG analog nach OGH 2 Ob 67/25d):** Die drei Kinder haften zur ungeteilten Hand; der
   Notar kann die ganze Gebühr von Kind B verlangen. Kind B kann von A und C je den Teil fordern, der auf ihr Erbteil entfällt,
   nach der Lesart des Modells (Verhältnis der Werte) je ein Drittel, 1 209,86 Euro (`ersatz_fall`). Nach dem OGH (der § 24 Abs 2 GGG **analog** anwendet,

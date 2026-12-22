@@ -642,7 +642,8 @@ theorem landwirtschaft_grenzen_z5_z6 :
 theorem grenzen_aeltere_staende :
     gebuehr13 .euro2002 7000 = 1090 ∧ gebuehr13 .euro2002 7001 = 1640 ∧
     gebuehr13 .vo2010 7000 = 1310 ∧ gebuehr13 .vo2010 7001 = 1970 ∧
-    gebuehr13 .euro2002 509000 = 37340 ∧ gebuehr13 .vo2010 509000 = 44950 := by decide
+    gebuehr13 .euro2002 509000 = 37340 ∧ gebuehr13 .vo2010 509000 = 44950 ∧
+    gebuehr13 .euro2002 509001 = 50280 ∧ gebuehr13 .vo2010 509001 = 60490 := by decide
 
 /-- **Die 50-vH-Schwelle des § 12a beidseitig** (Rahmen mit Schritt 70 Euro): Ein Rest von 35 Euro (genau 50 vH) zählt als
     weitere Stufe, ein Rest von 34,99 Euro nicht; ebenso bei 105 Euro (eine volle Stufe und 35 Euro) und 104,99 Euro. -/
