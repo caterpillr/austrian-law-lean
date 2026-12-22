@@ -48,6 +48,11 @@ Nicht übernommen: RS0105836 (Gutachten zur III. Teilnovelle).
 * ‚Binnen drei Jahren‘ und ‚binnen einem Jahr‘ laufen ab der Bewilligung; ein freier Endtag rückt (`GBG.Grundbuchsfristen.fristGB`, OGH RS0060996).
 * Die Gläubigerzustimmungen (§ 59 Abs 5) sind Tatsachen.
 
+## Mutationstest
+
+Nach den Review-Befunden mit `tools/mutiere.py -j 1`, nur die geänderten Definitionen (`stand59`): 19 Mutanten, 16 gültig,
+16 getötet, 0 überlebt, 3 ungültig.
+
 ## Nicht modelliert
 
 Die Form der Anmerkung des Bedingungseintritts (§ 59 Abs 2), §§ 469, 469a ABGB (Verfügung über die freie Pfandstelle).
@@ -58,6 +63,9 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: §§ 58, 59 GBG, OGH RS0107989 | `vorbehalt_58_grenzen`, `neues_pfandrecht_59`, `pfandstellen_zusammen`
 
 /-! @nicht-modelliert 10001941/p59/abs2: Anmerkung des Bedingungseintritts zugleich mit der Löschung, Vollzugsregel. -/
+
+/-! @nicht-modelliert 10001941/p58/abs1/satz2: Zu wessen Gunsten der Vorbehalt nach einem Eigentumswechsel wirkt (des neuen Eigentümers): eine Zuordnung
+    ohne eigene Entscheidung. -/
 
 namespace AustrianLawLean.GBG.Pfandstelle
 
@@ -85,10 +93,6 @@ def betragImRang58 (hoehe : Option Nat) (neuerBetrag : Nat) : Option Nat := hoeh
     * Stelle § 58 Abs 1 Satz 1. -/
 def vorbehaltInFrist58 (bewilligungDerAnmerkung gesuch : Datum) : Wertung :=
   fristGB (Datum.plusJahre bewilligungDerAnmerkung 3) gesuch
-
-/-- § 58 Abs 1 Satz 2: Zu wessen Gunsten wirkt der Vorbehalt nach einem Eigentumswechsel? Des neuen Eigentümers.
-    @key 10001941/p58/abs1/satz2 -/
-def vorbehaltZugunsten58 (eigentumswechsel : Bool) (alt neu : String) : String := if eigentumswechsel then neu else alt
 
 /-- § 59 Abs 4: Wer kann um die Löschung des älteren Pfandrechtes ansuchen? Der Hypothekarschuldner und der Gläubiger des neuen Pfandrechtes (nach RS0107989
     sonst niemand).
@@ -122,8 +126,8 @@ inductive Stand59 where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 59 Abs 1, 3, 5 und 6: Stand des neuen Pfandrechtes an diesem Tag. Ohne Gesuch oder mit Gesuch nach der Jahresfrist erlischt es nach Ablauf, ebenso bei
-    abgewiesener Löschung; innerhalb der Frist schwebt es. Ist die Löschung bewilligt, wirkt es, wenn auch die weiteren Bedingungen erfüllt sind.
+/-- § 59 Abs 1, 3, 5 und 6: Stand des neuen Pfandrechtes an diesem Tag. Ohne Gesuch, mit Gesuch nach der Jahresfrist oder bei abgewiesener Löschung erlischt es
+    ‚mit dem Ablauf der Frist‘; bis dahin schwebt es (ein neues Gesuch ist noch möglich). Ist die Löschung bewilligt, wirkt es, wenn auch die weiteren Bedingungen erfüllt sind.
     @key 10001941/p59/abs1
     @key 10001941/p59/abs3
     @key 10001941/p59/abs5
@@ -144,7 +148,7 @@ def stand59 (l : Lage59) (heute : Datum) : Stand59 :=
     | .ja =>
       match l.loeschungBewilligt with
       | none => .schwebend
-      | some false => .erloschen
+      | some false => ohneRechtzeitigesGesuch
       | some true => if zusatz then .rechtswirksam else .nichtRechtswirksam
 
 /-- § 58: Höhe, Teilbetrag und Frist: ein Pfandrecht über 100 000 Euro in eine Pfandstelle über 80 000 Euro bekommt 80 000 im Rang; Vorbehalt bewilligt am
@@ -152,8 +156,7 @@ def stand59 (l : Lage59) (heute : Datum) : Stand59 :=
 theorem vorbehalt_58_grenzen :
     betragImRang58 (some 8000000) 10000000 = some 8000000 ∧ betragImRang58 (some 8000000) 100 = some 100 ∧ betragImRang58 none 100 = none ∧
       vorbehaltInFrist58 ⟨2023, 3, 10⟩ ⟨2026, 3, 10⟩ = .ja ∧ vorbehaltInFrist58 ⟨2023, 3, 10⟩ ⟨2026, 3, 11⟩ = .nein ∧
-      vorbehaltAnmerkbar58 true = .ja ∧ vorbehaltAnmerkbar58 false = .offen ∧
-      vorbehaltZugunsten58 true "alt" "neu" = "neu" ∧ vorbehaltZugunsten58 false "alt" "neu" = "alt" := by decide
+      vorbehaltAnmerkbar58 true = .ja ∧ vorbehaltAnmerkbar58 false = .offen := by decide
 
 /-- § 58 Abs 2, § 59 Abs 7: Unmittelbar aufeinanderfolgende zusammen, sonst nicht geregelt. -/
 theorem pfandstellen_zusammen :
@@ -168,6 +171,8 @@ def muster59 : Lage59 := ⟨⟨2025, 3, 10⟩, some ⟨2026, 3, 10⟩, some true
 theorem neues_pfandrecht_59 :
     stand59 muster59 ⟨2026, 4, 1⟩ = .rechtswirksam ∧ stand59 { muster59 with gesuch := some ⟨2026, 3, 11⟩ } ⟨2026, 4, 1⟩ = .erloschen ∧
       stand59 { muster59 with loeschungBewilligt := some false } ⟨2026, 4, 1⟩ = .erloschen ∧
+      stand59 { muster59 with loeschungBewilligt := some false, gesuch := some ⟨2025, 6, 1⟩ } ⟨2026, 3, 10⟩ = .schwebend ∧
+      stand59 { muster59 with loeschungBewilligt := some false, gesuch := some ⟨2025, 6, 1⟩ } ⟨2026, 3, 11⟩ = .erloschen ∧
       stand59 { muster59 with loeschungBewilligt := none } ⟨2026, 4, 1⟩ = .schwebend ∧
       stand59 { muster59 with gesuch := none } ⟨2026, 3, 10⟩ = .schwebend ∧ stand59 { muster59 with gesuch := none } ⟨2026, 3, 11⟩ = .erloschen ∧
       stand59 { muster59 with belastet := true } ⟨2026, 4, 1⟩ = .nichtRechtswirksam ∧

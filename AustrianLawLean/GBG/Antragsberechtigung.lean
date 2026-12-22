@@ -29,7 +29,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 22. Dezember 2026 (RIS Justiz): § 76a ein Treffer, § 77 33 (zehn gelesen), § 80 zwei.
 
-* § 76a, OGH **RS0006730** (`ECLI:AT:OGH0002:1973:RS0006730`): Schon vor § 76a: berechtigte und belastete Partei antragsbefugt; daraus `antragsbefugt76a` auch für die Zeit vor § 76a für Abs 1. »Mangels einer allgemeinen Regelung der Antragslegitimation im Grundbuchsgesetz haben die allgemeinen Anordnungen des AußStrG zu gelten, aus welchen sich aber die Antragslegitimation beider Teile, also sowohl des durch die beantragte Grundbuchshandlung Berechtigten als auch der durch diese belasteten Partei ergibt.«
+* § 76a, OGH **RS0006730** (`ECLI:AT:OGH0002:1973:RS0006730`): Schon vor § 76a: berechtigte und belastete Partei antragsbefugt; daraus `antragsbefugt76a` und, vor dem 1. 10. 2020, der Antrag des Gläubigers in `loeschungsantrag76a`. »Mangels einer allgemeinen Regelung der Antragslegitimation im Grundbuchsgesetz haben die allgemeinen Anordnungen des AußStrG zu gelten, aus welchen sich aber die Antragslegitimation beider Teile, also sowohl des durch die beantragte Grundbuchshandlung Berechtigten als auch der durch diese belasteten Partei ergibt.«
 * § 76a, OGH **RS0060971** (`ECLI:AT:OGH0002:1981:RS0060971`): Der Veräußerer kann die Verbücherung des Erwerbers verlangen. »Zum Ansuchen um Verbücherung des Eigentumsrechts des Erwerbers ist auch der Veräußerer legitimiert.«
 * § 77, OGH **RS0122969** (`ECLI:AT:OGH0002:2007:RS0122969`): Lesart zu `vollmacht77`: Eintragung zum Nachteil braucht besondere Befugnis. »Wird die Einverleibung einer Dienstbarkeit zum Nachteil des Antragstellers begehrt, dann muss der Einschreiter gemäß § 77 Abs 1 GBG dartun, dass er zur Anbringung von Grundbuchsgesuchen befugt sei. Die Berufung auf „die erteilte Vollmacht" lässt die Unterscheidung zwischen § 77 Abs 1 und 2 GBG offen. Ohne die Berufung auf eine besondere Vollmacht im Sinn des § 77 Abs 1 GBG ist aber die Befugnis für das Einschreiten zum Nachteil des Antragstellers nicht ausreichend dargetan. Dies stellt einen auch die Bewilligung einer bloßen Vormerkung ausschließenden Abweisungsgrund dar.«
 * § 77, OGH **RS0035804** (`ECLI:AT:OGH0002:1983:RS0035804`): Zur Einschreitervollmacht, nur zitiert. »Hinsichtlich der Einschreitervollmacht ist auch in Grundbuchssachen § 30 Abs 2 ZPO idF ZVN 1983 anzuwenden.«
@@ -47,13 +47,19 @@ Keine.
 
 ## Befunde
 
-* **Hypothekargläubiger braucht Zustimmung (`glaeubiger_nur_mit_zustimmung`):** Ab 1. 10. 2020 (§ 137 Abs 8) kann der Gläubiger die Löschung seines Pfandrechts
-  nur mit schriftlicher Zustimmung des Eigentümers beantragen; vorher ist es offen.
+* **Hypothekargläubiger braucht Zustimmung (`glaeubiger_nur_mit_zustimmung`):** Ab 1. 10. 2020 (§ 137 Abs 8) kann der Gläubiger (die belastete Partei) die
+  Löschung seines Pfandrechts nur mit schriftlicher Zustimmung des Eigentümers beantragen; davor ohne (RS0006730, Lesart).
 * **Allgemeine Vollmacht nur für Vorteile (`vorteil_allgemeine_vollmacht`).**
 
 ## Annahmen
 
 * Ob die Eintragung zum Vorteil gereicht, ist eine Eingabe.
+* Bei der Löschung eines Pfandrechts ist der Eigentümer die berechtigte, der Hypothekargläubiger die belastete Partei (`Loeschungsantragsteller`).
+
+## Mutationstest
+
+Nach den Review-Befunden mit `tools/mutiere.py -j 1`, nur die geänderten Definitionen (`loeschungsantrag76a`, `eigentuemerKannVerfuegen76a`, `buergeBegehrt79`, `teilhaber80`): 27 Mutanten, 27 gültig,
+27 getötet, 0 überlebt, 0 ungültig.
 
 ## Nicht modelliert
 
@@ -70,6 +76,14 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.GBG.Grundbuchsfristen
 
+/-- Wer die Löschung eines Pfandrechts beantragt (§ 76a Abs 2). Bei dieser Löschung ist der Eigentümer die berechtigte und der Hypothekargläubiger die
+    belastete Partei. -/
+inductive Loeschungsantragsteller where
+  | eigentuemer
+  | hypothekarglaeubiger
+  | dritter
+  deriving DecidableEq, Repr
+
 /-- Stellung zur begehrten Grundbuchshandlung. -/
 inductive Partei where
   | berechtigt
@@ -83,23 +97,23 @@ def antragsbefugt76a : Partei → Wertung
   | .dritter => .offen
   | _ => .ja
 
-/-- § 76a Abs 2 Satz 1 bis 3: Kann die Partei die Einverleibung der Löschung eines Pfandrechts beantragen? Der Eigentümer (belastet) ja; der
-    Hypothekargläubiger (berechtigt) nur mit nachgewiesener schriftlicher Zustimmung des Eigentümers, weder beglaubigt noch im Original nötig; vor dem
-    1. 10. 2020 (§ 137 Abs 8) offen.
+/-- § 76a Abs 2 Satz 1 bis 3: Kann die Partei die Einverleibung der Löschung eines Pfandrechts beantragen? Der Eigentümer (die berechtigte Partei) ja; der
+    Hypothekargläubiger (die belastete Partei) ab dem 1. 10. 2020 (§ 137 Abs 8) nur mit nachgewiesener schriftlicher Zustimmung des Eigentümers, weder
+    beglaubigt noch im Original nötig; davor ja, wie jede belastete Partei (Lesart nach RS0006730). Dritte sind nicht geregelt.
     @key 10001941/p76a/abs2/satz1
     @key 10001941/p76a/abs2/satz2
     @key 10001941/p76a/abs2/satz3 -/
-def loeschungsantrag76a (tagDesEinlangens : Datum) (partei : Partei) (schriftlicheZustimmungNachgewiesen : Bool) : Wertung :=
-  match partei with
-  | .belastet => .ja
-  | .berechtigt => if neuesRecht .oktober2020 tagDesEinlangens then .ofBool schriftlicheZustimmungNachgewiesen else .offen
+def loeschungsantrag76a (tagDesEinlangens : Datum) (wer : Loeschungsantragsteller) (schriftlicheZustimmungNachgewiesen : Bool) : Wertung :=
+  match wer with
+  | .eigentuemer => .ja
+  | .hypothekarglaeubiger => if neuesRecht .oktober2020 tagDesEinlangens then .ofBool schriftlicheZustimmungNachgewiesen else .ja
   | .dritter => .offen
 
 /-- § 76a Abs 2 Satz 4: Darf der Eigentümer sein Verfügungsrecht nach §§ 469, 469a ABGB und §§ 58, 59 GBG ausüben? Solange der Hypothekargläubiger keinen
-    Löschungsantrag eingebracht hat.
+    Löschungsantrag eingebracht hat; vor dem 1. 10. 2020 gab es den Satz nicht (offen).
     @key 10001941/p76a/abs2/satz4 -/
-def eigentuemerKannVerfuegen76a (glaeubigerHatAntragEingebracht : Bool) : Wertung :=
-  if glaeubigerHatAntragEingebracht then .offen else .ja
+def eigentuemerKannVerfuegen76a (tag : Datum) (glaeubigerHatAntragEingebracht : Bool) : Wertung :=
+  if !neuesRecht .oktober2020 tag || glaeubigerHatAntragEingebracht then .offen else .ja
 
 /-- Wer einschreitet (§ 77). -/
 inductive Einschreiter where
@@ -128,20 +142,26 @@ def vollmacht77 (wer : Einschreiter) (zumVorteil rechtDerVertretenenOderLoeschun
 def vormannEintragung78 (vormannAusserbuecherlichErworben rechtDemAntragstellerEingeraeumt : Bool) : Wertung :=
   if vormannAusserbuecherlichErworben && rechtDemAntragstellerEingeraeumt then .ja else .offen
 
-/-- § 79: Kann der Bürge im Namen des Gläubigers die Eintragung begehren? Wenn der Gläubiger sein Recht zur Erlangung des Pfandrechtes nicht ausübt.
+/-- § 79: Kann der Bürge im Namen des Gläubigers die Eintragung begehren? Wenn dem Gläubiger ein Recht zur Erlangung des Pfandrechtes an der Liegenschaft
+    oder dem bücherlichen Recht des Schuldners eingeräumt ist und er es nicht ausübt.
     @key 10001941/p79/t1 -/
-def buergeBegehrt79 (istBuerge glaeubigerUebtNichtAus : Bool) : Wertung := if istBuerge && glaeubigerUebtNichtAus then .ja else .offen
+def buergeBegehrt79 (istBuerge glaeubigerRechtEingeraeumt glaeubigerUebtNichtAus : Bool) : Wertung :=
+  if istBuerge && glaeubigerRechtEingeraeumt && glaeubigerUebtNichtAus then .ja else .offen
 
-/-- § 80: Kann ein Teilhaber für sich und im Namen der übrigen ansuchen? Bei gemeinschaftlichen Rechten, die keine Teilung im Verhältnis zum Ganzen zulassen.
+/-- § 80: Kann ein Teilhaber für sich und im Namen der übrigen ansuchen? Um die Eintragung gemeinschaftlicher Rechte, die eine Teilung im Verhältnis zum
+    Ganzen nicht zulassen; für teilbare oder nicht gemeinschaftliche Rechte sagt § 80 nichts.
     @key 10001941/p80/t1 -/
-def teilhaber80 (teilhaber unteilbarGemeinschaftlich : Bool) : Wertung := if teilhaber && unteilbarGemeinschaftlich then .ja else .offen
+def teilhaber80 (teilhaber gemeinschaftlichesRecht teilbarImVerhaeltnisZumGanzen : Bool) : Wertung :=
+  if teilhaber && gemeinschaftlichesRecht && !teilbarImVerhaeltnisZumGanzen then .ja else .offen
 
-/-- § 76a Abs 2. -/
+/-- § 76a: Der Eigentümer immer; der Gläubiger ab dem 1. 10. 2020 nur mit Zustimmung, davor auch ohne. -/
 theorem glaeubiger_nur_mit_zustimmung :
-    loeschungsantrag76a ⟨2020, 10, 1⟩ .berechtigt true = .ja ∧ loeschungsantrag76a ⟨2020, 10, 1⟩ .berechtigt false = .nein ∧
-      loeschungsantrag76a ⟨2020, 9, 30⟩ .berechtigt true = .offen ∧ loeschungsantrag76a ⟨2020, 9, 30⟩ .belastet false = .ja ∧
-      loeschungsantrag76a ⟨2026, 1, 1⟩ .dritter true = .offen ∧ antragsbefugt76a .berechtigt = .ja ∧ antragsbefugt76a .belastet = .ja ∧
-      antragsbefugt76a .dritter = .offen ∧ eigentuemerKannVerfuegen76a false = .ja ∧ eigentuemerKannVerfuegen76a true = .offen := by decide
+    loeschungsantrag76a ⟨2020, 10, 1⟩ .hypothekarglaeubiger true = .ja ∧ loeschungsantrag76a ⟨2020, 10, 1⟩ .hypothekarglaeubiger false = .nein ∧
+      loeschungsantrag76a ⟨2020, 9, 30⟩ .hypothekarglaeubiger false = .ja ∧ loeschungsantrag76a ⟨2020, 10, 1⟩ .eigentuemer false = .ja ∧
+      loeschungsantrag76a ⟨2020, 9, 30⟩ .eigentuemer false = .ja ∧ loeschungsantrag76a ⟨2026, 1, 1⟩ .dritter true = .offen ∧
+      antragsbefugt76a .berechtigt = .ja ∧ antragsbefugt76a .belastet = .ja ∧ antragsbefugt76a .dritter = .offen ∧
+      eigentuemerKannVerfuegen76a ⟨2020, 10, 1⟩ false = .ja ∧ eigentuemerKannVerfuegen76a ⟨2026, 1, 1⟩ true = .offen ∧
+      eigentuemerKannVerfuegen76a ⟨2020, 9, 30⟩ false = .offen := by decide
 
 /-- § 77. -/
 theorem vorteil_allgemeine_vollmacht :
@@ -152,7 +172,8 @@ theorem vorteil_allgemeine_vollmacht :
 /-- §§ 78 bis 80. -/
 theorem vormann_buerge_teilhaber :
     vormannEintragung78 true true = .ja ∧ vormannEintragung78 true false = .offen ∧ vormannEintragung78 false true = .offen ∧
-      buergeBegehrt79 true true = .ja ∧ buergeBegehrt79 true false = .offen ∧ buergeBegehrt79 false true = .offen ∧
-      teilhaber80 true true = .ja ∧ teilhaber80 true false = .offen ∧ teilhaber80 false true = .offen := by decide
+      buergeBegehrt79 true true true = .ja ∧ buergeBegehrt79 true true false = .offen ∧ buergeBegehrt79 true false true = .offen ∧
+      buergeBegehrt79 false true true = .offen ∧ teilhaber80 true true false = .ja ∧ teilhaber80 true true true = .offen ∧
+      teilhaber80 true false false = .offen ∧ teilhaber80 false true false = .offen := by decide
 
 end AustrianLawLean.GBG.Antragsberechtigung

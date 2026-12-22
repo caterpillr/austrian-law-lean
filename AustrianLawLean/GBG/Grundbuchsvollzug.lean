@@ -46,16 +46,23 @@ Nicht übernommen: RS0060647, RS0002519, RS0001316, RS0011387, RS0123184, RS0060
 ### § 103 Abs 1: Art der Eintragung
 **Art:** Novelle
 
-§ 103 Abs 1 verlangt die Bezeichnung der Art; § 12 Abs 1 GUG hat das nach RS0060694 derogiert. `angaben103` listet die Art nicht.
+§ 103 Abs 1 verlangt die Bezeichnung der Art; § 12 Abs 1 GUG hat das nach RS0060694 für Einverleibung, Anmerkung und Ersichtlichmachung derogiert, nicht für die
+Vormerkung. `angaben103` listet die Art nur dort.
 
 ## Befunde
 
 * **Kein Radieren (§ 104 Abs 1) ist eine Ordnungsregel ohne Ergebnis.**
 * **Nachträgliche Berichtigung nur mit Auftrag (`berichtigung_nur_mit_auftrag`).**
+* **Kein Gleichzeitigkeitsvermerk bei klargestellter Rangordnung (`gleichzeitige_beisatz`).**
 
 ## Annahmen
 
 * Ob ein Fehler Rechtsfolgen haben könnte, ist eine `Wertung`.
+
+## Mutationstest
+
+Nach den Review-Befunden mit `tools/mutiere.py -j 1`, nur die geänderten Definitionen (`angaben103`): 8 Mutanten, 8 gültig,
+8 getötet, 0 überlebt, 0 ungültig.
 
 ## Nicht modelliert
 
@@ -88,19 +95,31 @@ inductive Korrektur102 where
 def korrekturZulaessig102 (unausfuehrbar : Bool) (art : Korrektur102) : Wertung :=
   if unausfuehrbar then .ofBool (art = .neuerAuftrag) else .offen
 
+/-- Art der Eintragung (§ 8). -/
+inductive Art103 where
+  | einverleibung
+  | vormerkung
+  | anmerkung
+  | ersichtlichmachung
+  deriving DecidableEq, Repr
+
 /-- Angaben jeder Eintragung. -/
 inductive Eintragungsangabe where
+  /-- Bezeichnung der Art (nur bei der Vormerkung). -/
+  | art
   | tagDesEinlangens
   | einreichungszahl
   | gleichzeitigkeitsBeisatz (zahlen : List Nat)
   deriving DecidableEq, Repr
 
-/-- § 103 Abs 1 und 2: Die Angaben der Eintragung: Tag, Monat, Jahr und Einreichungszahl; bei gleichzeitig eingelangten Gesuchen zum selben Körper auch deren
-    Zahlen mit Beisatz. Die Art ist nach § 12 Abs 1 GUG nicht anzugeben (RS0060694).
+/-- § 103 Abs 1 und 2: Die Angaben der Eintragung: Tag, Monat, Jahr und Einreichungszahl, bei der Vormerkung auch die Art (bei Einverleibung, Anmerkung und
+    Ersichtlichmachung ist sie nach § 12 Abs 1 GUG nicht anzugeben, RS0060694); bei gleichzeitig eingelangten Gesuchen zum selben Körper auch deren Zahlen mit
+    Beisatz, außer die Gesuche stellen die gewünschte Rangordnung klar (RS0109489).
     @key 10001941/p103/abs1
     @key 10001941/p103/abs2 -/
-def angaben103 (gleichzeitigeZahlen : List Nat) : List Eintragungsangabe :=
-  [.tagDesEinlangens, .einreichungszahl] ++ (if gleichzeitigeZahlen.isEmpty then [] else [.gleichzeitigkeitsBeisatz gleichzeitigeZahlen])
+def angaben103 (art : Art103) (gleichzeitigeZahlen : List Nat) (rangordnungKlargestellt : Bool) : List Eintragungsangabe :=
+  (if art = .vormerkung then [.art] else []) ++ [.tagDesEinlangens, .einreichungszahl] ++
+    (if gleichzeitigeZahlen.isEmpty || rangordnungKlargestellt then [] else [.gleichzeitigkeitsBeisatz gleichzeitigeZahlen])
 
 /-- Weg der Berichtigung. -/
 inductive Berichtigung where
@@ -137,10 +156,14 @@ theorem vollzug_nur_nach_auftrag :
       korrekturZulaessig102 true .neuerAuftrag = .ja ∧ korrekturZulaessig102 true .sonst = .nein ∧
       korrekturZulaessig102 false .sonst = .offen := by decide
 
-/-- § 103. -/
+/-- § 103: Art nur bei der Vormerkung; Beisatz bei Gleichzeitigkeit, außer die Rangordnung ist klargestellt. -/
 theorem gleichzeitige_beisatz :
-    angaben103 [] = [.tagDesEinlangens, .einreichungszahl] ∧
-      angaben103 [7, 8] = [.tagDesEinlangens, .einreichungszahl, .gleichzeitigkeitsBeisatz [7, 8]] := by decide
+    angaben103 .einverleibung [] false = [.tagDesEinlangens, .einreichungszahl] ∧
+      angaben103 .vormerkung [] false = [.art, .tagDesEinlangens, .einreichungszahl] ∧
+      angaben103 .anmerkung [] false = [.tagDesEinlangens, .einreichungszahl] ∧
+      angaben103 .ersichtlichmachung [] false = [.tagDesEinlangens, .einreichungszahl] ∧
+      angaben103 .einverleibung [7, 8] false = [.tagDesEinlangens, .einreichungszahl, .gleichzeitigkeitsBeisatz [7, 8]] ∧
+      angaben103 .einverleibung [7, 8] true = [.tagDesEinlangens, .einreichungszahl] := by decide
 
 /-- § 104. -/
 theorem berichtigung_nur_mit_auftrag :

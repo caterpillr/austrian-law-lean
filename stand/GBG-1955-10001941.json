@@ -198,6 +198,8 @@
       ],
       "notiz": "nur Abs 1 und 2 zitiert",
       "historisch": [
+        "NOR12025571",
+        "NOR40118685",
         "NOR40119882"
       ]
     },
@@ -231,6 +233,9 @@
       "dateien": [
         "AustrianLawLean/EO/Pfandrecht88.lean",
         "AustrianLawLean/GBG/AbschreibungZustaendigkeit.lean"
+      ],
+      "historisch": [
+        "NOR12025590"
       ]
     },
     {
@@ -258,6 +263,9 @@
       "dateien": [
         "AustrianLawLean/EO/Pfandrecht88.lean",
         "AustrianLawLean/GBG/Grundbuchsfristen.lean"
+      ],
+      "historisch": [
+        "NOR12025596"
       ]
     },
     {
@@ -958,6 +966,10 @@
       "hash_stand": "2026-12-22",
       "dateien": [
         "AustrianLawLean/GBG/Gesuchsinhalt.lean"
+      ],
+      "historisch": [
+        "NOR12025598",
+        "NOR40105958"
       ]
     },
     {
@@ -971,6 +983,9 @@
       "hash_stand": "2026-12-22",
       "dateien": [
         "AustrianLawLean/GBG/Gesuchsinhalt.lean"
+      ],
+      "historisch": [
+        "NOR12025599"
       ]
     },
     {
@@ -1075,6 +1090,9 @@
       "hash_stand": "2026-12-22",
       "dateien": [
         "AustrianLawLean/GBG/Gesuchsverbesserung.lean"
+      ],
+      "historisch": [
+        "NOR40099856"
       ]
     },
     {
@@ -1088,6 +1106,9 @@
       "hash_stand": "2026-12-22",
       "dateien": [
         "AustrianLawLean/GBG/Grundbuchsbeschluss.lean"
+      ],
+      "historisch": [
+        "NOR12025613"
       ]
     },
     {

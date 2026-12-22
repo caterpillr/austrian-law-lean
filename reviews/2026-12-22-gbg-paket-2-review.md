@@ -106,3 +106,39 @@ Kein Build, Gate oder Mutationslauf. Die zitierten Rechtssatztexte nicht einzeln
 ## Zahl je Klasse
 
 Klasse 1: 7, Klasse 2: 13, Klasse 3: 1, Klasse 4: 4 (zusammen 25).
+
+## Behebung (22. Dezember 2026)
+
+Jeder Befund ist am Normtext (ältere Fassungen am RIS, mit Datum abgefragt) nachgeprüft; keiner wurde verworfen.
+
+1. § 76a: eigene Eingabe `Loeschungsantragsteller` (Eigentümer / Hypothekargläubiger); vor dem 1. 10. 2020 Gläubiger `ja` (RS0006730).
+2. § 83: Protokollgesuch bis 30. 6. 2007 `ja`, 1. 7. 2007 bis 30. 6. 2009 `offen` (keine Fassung), dann `nein` bis 31. 10. 2012.
+3. §§ 88, 89: `nachFrist88`/`nachFrist89` mit `fristGB` (freier Endtag rückt, Karfreitag offen).
+4. § 59 Abs 3: bei abgewiesener Löschung bis zum Ablauf der Jahresfrist `schwebend`, danach `erloschen`.
+5. § 103 Abs 1: Art der Eintragung bei der Vormerkung angegeben (RS0060694).
+6. § 97: aus dem Verbot folgt keine Bewilligung: `offen` statt `ja`.
+7. § 71 Abs 1: gleicher Zeitpunkt `offen`.
+8. Freie Endtage: §§ 55, 63, 64, 67 rechnen mit `fristGB`, `fristOffen` gestrichen. 5 Ob 56/22d im Volltext gelesen: entschieden ist nur das Einlangen vor Fristende,
+   das Rücken des § 55 ist mitgesagt (Fristende war ein Freitag); RS0060996 ist zu Grundbuchsfristen entschieden, für §§ 63, 64, 67 eine Folgerung. Gekennzeichnet.
+   `GBG.Rechtfertigung` (§ 42) ebenso nachgezogen (Folgerung aus Art 5 des Fristenübereinkommens).
+9. § 82a Abs 7: verspätete Verbesserung oder Erklärung ab 1. 5. 2012 `zurueckgenommen`.
+10. § 88 Abs 5: verspätetes Original: Abweisung und Löschung.
+11. § 82a vor 2009: `nein` (RS0125360).
+12. `auftragForm` 2009 bis April 2012 `ja`; `identifikatoren98` ab 1981 Geburtsdatum (NOR12025613).
+13. § 75 Abs 2: `ausserStreit75` mit Datum, vor 2005 `offen` (NOR12025590).
+14. § 61: Eingabe ‚Recht des Beklagten eingetragen‘.
+15. § 72: Eingabe ‚gegen den bisherigen Eigentümer‘.
+16. §§ 69, 70: Tatbestand als Eingabe des Klagsgrunds.
+17. § 57 Abs 2: nach Ablauf bei rechtzeitigem Gesuch und erschöpftem Betrag `offen`.
+18. § 57 Abs 3: Eingabe Namensrangordnung (dann `offen`, Verweis auf § 57a Abs 2a).
+19. § 103 Abs 2: kein Vermerk bei klargestellter Rangordnung (RS0109489).
+20. § 72 Abs 1 (`anmerkungVonAmtsWegen72`), § 92 Abs 2 Satz 1 (`fehlendeHalbschriften92`), § 57a Abs 6 (`beglaubigungHindert57a`), § 82a Abs 1 Satz 2
+    (`zurueckstellung82a`) modelliert.
+21. `vorbehaltZugunsten58`, `gesuchstellerGegenseitig97` gestrichen (Stellen als nicht modelliert geführt); `verfahrensart75` ersetzt; `buergeBegehrt79`,
+    `teilhaber80` um den Tatbestand ergänzt; `rekursMussVerbessern` durch `rekursGenuegt82a` ersetzt.
+22. Fragen: Einlangen bei Gericht, Namensrangordnung, § 62 und Verjährung, drei Jahre, Stand; je ein Teil im Satz.
+23. § 93: als Wortlautfrage geführt.
+24. § 81: Normgeschichte (NOR12025596) im Modul; `fristGB` vor dem 28. 4. 1983 bei freiem Endtag `offen`.
+25. Paketbericht berichtigt.
+
+Mutation (geänderte Definitionen): 297 Mutanten, 278 gültig, 277 getötet, 1 überlebt (gleichwertig), 19 ungültig.

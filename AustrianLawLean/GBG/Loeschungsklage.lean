@@ -61,8 +61,14 @@ erst die Rechtsprechung (RS0011344). Das Ergebnis ‚nicht verfristet gegen Schl
 
 ## Annahmen
 
-* Das Ende der Rekursfrist (§ 123, Paket 3) ist eine Eingabe. Die Rekursfrist zählt als Grundbuchsfrist (freier Endtag rückt); für die Klage fehlt ein Beleg.
+* Das Ende der Rekursfrist (§ 123, Paket 3) ist eine Eingabe. Freie Endtage rücken bei der Rekursfrist nach RS0060996; dass auch die 60 Tage (§§ 63, 67) und die drei Jahre
+  (§ 64) rücken, ist eine Folgerung daraus (Art 5 des Fristenübereinkommens), keine Entscheidung zu diesen Klagefristen.
 * Der gute Glaube ist eine `Wertung`.
+
+## Mutationstest
+
+Nach den Review-Befunden mit `tools/mutiere.py -j 1`, nur die geänderten Definitionen (`fristen63`, `klagerecht63`): 18 Mutanten, 17 gültig,
+17 getötet, 0 überlebt, 1 ungültig.
 
 ## Nicht modelliert
 
@@ -78,7 +84,6 @@ namespace AustrianLawLean.GBG.Loeschungsklage
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.GBG.Grundbuchsfristen
-open AustrianLawLean.GBG.Rechtfertigung (tageSpaeter)
 
 /-- § 62: Richtet sich die Dauer des Klagerechtes nach den zivilrechtlichen Verjährungsbestimmungen? Bei der Klage gegen die, die unmittelbar durch die
     Einverleibung erworben haben oder befreit wurden, oder bei unmittelbaren Verhältnissen zwischen den Parteien; sonst sagt § 62 nichts.
@@ -90,7 +95,7 @@ def dauerNachVerjaehrung62 (gegenUnmittelbarBeguenstigte unmittelbaresVerhaeltni
     gleichzeitig oder früher).
     @key 10001941/p63/abs1 -/
 def fristen63 (rekursfristEnde anmerkungsgesuch klage : Datum) : Wertung :=
-  Wertung.und (fristGB rekursfristEnde anmerkungsgesuch) (fristOffen (tageSpaeter rekursfristEnde 60) klage)
+  Wertung.und (fristGB rekursfristEnde anmerkungsgesuch) (fristGB (tageSpaeter rekursfristEnde 60) klage)
 
 /-- Was für das Klagerecht gegen den Dritten gilt. -/
 inductive Klagerecht where
@@ -126,7 +131,7 @@ def klagerecht63 (erworbenVorStreitanmerkung verstaendigt : Bool) (rekursfristEn
         match anmerkungsgesuch with
         | some a => fristen63 rekursfristEnde a klage
         | none => .nein
-      else fristOffen (Datum.plusJahre ansuchenDerEinverleibung 3) klage
+      else fristGB (Datum.plusJahre ansuchenDerEinverleibung 3) klage
     match gewahrt with
     | .ja => .nichtVerfristet
     | .nein => nachFristablauf guterGlaube
@@ -149,10 +154,10 @@ def wirkungGegenFruehere66 (rekursfristEnde gesuch : Datum) : Wertung := fristGB
 theorem dauer_nach_verjaehrung :
     dauerNachVerjaehrung62 true false = .ja ∧ dauerNachVerjaehrung62 false true = .ja ∧ dauerNachVerjaehrung62 false false = .offen := by decide
 
-/-- § 63: Rekursfrist bis 31. 3. 2026, Anmerkung am 31. 3., Klage am 30. 5. (Samstag, 60. Tag) gewahrt, am 1. 6. offen, am 2. 6. nicht; Anmerkung am 1. 4.
+/-- § 63: Rekursfrist bis 31. 3. 2026, Anmerkung am 31. 3., Klage am 30. 5. (Samstag, 60. Tag) und am Montag, den 1. 6., gewahrt, am 2. 6. nicht; Anmerkung am 1. 4.
     zu spät. -/
 theorem rekursfrist_und_60_tage :
-    fristen63 ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ ⟨2026, 5, 30⟩ = .ja ∧ fristen63 ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ ⟨2026, 6, 1⟩ = .offen ∧
+    fristen63 ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ ⟨2026, 5, 30⟩ = .ja ∧ fristen63 ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ ⟨2026, 6, 1⟩ = .ja ∧
       fristen63 ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ ⟨2026, 6, 2⟩ = .nein ∧ fristen63 ⟨2026, 3, 31⟩ ⟨2026, 4, 1⟩ ⟨2026, 4, 1⟩ = .nein ∧
       fristen63 ⟨2026, 3, 5⟩ ⟨2026, 3, 5⟩ ⟨2026, 5, 4⟩ = .ja ∧ fristen63 ⟨2026, 3, 5⟩ ⟨2026, 3, 5⟩ ⟨2026, 5, 5⟩ = .nein := by decide
 
@@ -167,8 +172,10 @@ theorem drei_jahre_ohne_verstaendigung :
       klagerecht63 true false ⟨2026, 3, 31⟩ none ⟨2023, 3, 1⟩ ⟨2026, 3, 1⟩ .ja = .nichtVerfristet ∧
       klagerecht63 true false ⟨2026, 3, 31⟩ none ⟨2023, 3, 1⟩ ⟨2026, 3, 3⟩ .ja = .erloschen ∧
       klagerecht63 true false ⟨2026, 3, 31⟩ none ⟨2023, 3, 1⟩ ⟨2026, 3, 3⟩ .nein = .nichtVerfristetGegenSchlechtglaeubige ∧
-      klagerecht63 true false ⟨2026, 3, 31⟩ none ⟨2023, 3, 7⟩ ⟨2026, 3, 9⟩ .nein = .nichtVerfristetGegenSchlechtglaeubige ∧
-      klagerecht63 true false ⟨2026, 3, 31⟩ none ⟨2023, 3, 7⟩ ⟨2026, 3, 9⟩ .ja = .offen := by decide
+      klagerecht63 true false ⟨2026, 3, 31⟩ none ⟨2023, 3, 7⟩ ⟨2026, 3, 9⟩ .ja = .nichtVerfristet ∧
+      klagerecht63 true false ⟨2026, 3, 31⟩ none ⟨2023, 3, 7⟩ ⟨2026, 3, 10⟩ .ja = .erloschen ∧
+      klagerecht63 true false ⟨2026, 3, 31⟩ none ⟨2023, 4, 3⟩ ⟨2026, 4, 7⟩ .ja = .offen ∧
+      klagerecht63 true false ⟨2026, 3, 31⟩ none ⟨2023, 4, 3⟩ ⟨2026, 4, 7⟩ .nein = .nichtVerfristetGegenSchlechtglaeubige := by decide
 
 /-- § 66. -/
 theorem strafanzeige_66 :

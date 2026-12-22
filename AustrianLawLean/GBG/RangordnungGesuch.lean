@@ -82,10 +82,14 @@ Nicht übernommen: RS0060756, RS0082946, RS0060803 (bei §§ 56, 57), RS0004937,
 * Ob die Einverleibung oder Löschung nach dem Grundbuchsstand zulässig wäre (§ 53 Abs 3), ist eine `Wertung`.
 * ‚Besondere Urkunde‘ (§ 53 Abs 4) wird nicht geprüft.
 
+## Mutationstest
+
+Nach den Review-Befunden mit `tools/mutiere.py -j 1`, nur die geänderten Definitionen (`beglaubigungHindert57a`): 5 Mutanten, 5 gültig,
+5 getötet, 0 überlebt, 0 ungültig.
+
 ## Nicht modelliert
 
-Die Form der Bedingung und die Verweisung auf § 31 Abs 3 bis 5 (Beglaubigung), die Verwahrung der Erklärung (§ 53 Abs 4 Satz 4), die Beglaubigung durch den
-Treuhänder-Notar (§ 57a Abs 6).
+Die Form der Bedingung und die Verweisung auf § 31 Abs 3 bis 5 (Beglaubigung), die Verwahrung der Erklärung (§ 53 Abs 4 Satz 4).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -93,8 +97,7 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: §§ 53, 54, 57a GBG, OGH RS0060724, RS0134099, RS0060874, RS0130594 | `eigentuemer_auch_vorgemerkt_und_erbe`, `eine_ausfertigung`, `namensrangordnung_ohne_vorlage`
 
 /-! @nicht-modelliert 10001941/p53/abs3/satz2: Verweis auf § 31 Abs 3 bis 5 (Anforderungen an die Beglaubigung); ohne eigene Rechtsfolge hier.
-    @nicht-modelliert 10001941/p53/abs4/satz4: Verwahrung der Erklärung außerhalb der Urkundensammlung, Geschäftsgang.
-    @nicht-modelliert 10001941/p57a/abs6: Erlaubnis an den beglaubigenden Notar, Treuhänder zu sein; keine Voraussetzung. -/
+    @nicht-modelliert 10001941/p53/abs4/satz4: Verwahrung der Erklärung außerhalb der Urkundensammlung, Geschäftsgang. -/
 
 namespace AustrianLawLean.GBG.RangordnungGesuch
 
@@ -248,6 +251,18 @@ def vertretungNutzt57a (einlangen : Datum) (beruf : Treuhaenderberuf) (ausfall :
     | .rechtsanwalt, .kammerkommissaer b => if ausfall.isSome then .ofBool b else .offen
     | .notar, .amtsnachfolger e => .ofBool e
     | _, _ => .offen
+
+/-- § 57a Abs 6: Hindert die Beglaubigung der Unterschrift (auf Rangordnungsgesuch, Rangordnungserklärung oder Zustimmungserklärung) durch einen Notar dessen
+    Bestellung als Treuhänder, die Übernahme oder den Antrag auf Ausnutzung? Nein (ab dem 1. 10. 2020); ohne Beglaubigung durch diesen Notar und davor sagt
+    Abs 6 nichts.
+    @key 10001941/p57a/abs6 -/
+def beglaubigungHindert57a (einlangen : Datum) (notarHatBeglaubigt : Bool) : Wertung :=
+  if neuesRecht .oktober2020 einlangen && notarHatBeglaubigt then .nein else .offen
+
+/-- § 57a Abs 6. -/
+theorem beglaubigung_hindert_nicht :
+    beglaubigungHindert57a ⟨2020, 10, 1⟩ true = .nein ∧ beglaubigungHindert57a ⟨2020, 9, 30⟩ true = .offen ∧
+      beglaubigungHindert57a ⟨2026, 1, 1⟩ false = .offen := by decide
 
 /-- § 53: Eigentümerstellung nach Wortlaut und Rechtsprechung; der Hypothekargläubiger verlangt für seine Forderung. -/
 theorem eigentuemer_auch_vorgemerkt_und_erbe :

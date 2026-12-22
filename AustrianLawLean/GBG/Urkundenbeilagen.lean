@@ -1,5 +1,4 @@
-import AustrianLawLean.Grundlagen.Wertung
-import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.GBG.Grundbuchsfristen
 
 /-!
 # Urkundenbeilagen: Original, Abschrift, Übersetzung, Halbschriften (GBG §§ 87 bis 92)
@@ -65,11 +64,18 @@ Keine.
 
 * **Fehlendes Original wahrt den Rang (`original_nachreichen`):** Liegt das Original bei einer Behörde und wäre sonst zu bewilligen, wird angemerkt und eine
   Frist gesetzt; kommt es nicht, Abweisung und Löschung der Anmerkung.
-* **Fehlende Halbschriften schaden nicht (`halbschriften_kein_abweisungsgrund`).**
+* **Fehlende Halbschriften schaden nicht (`halbschriften_kein_abweisungsgrund`):** ihre Zahl ist die der Verständigungen.
+* **Verspätet ist nicht in der Frist (`original_nachreichen`, `uebersetzung_nachreichen`):** Abweisung und Löschung.
 
 ## Annahmen
 
 * Ob das Gesuch sonst zu bewilligen wäre, ist eine Eingabe (`Wertung`); die gesetzte oder verlängerte Frist als Datum.
+* Ein freies Fristende (§§ 88, 89) rückt (`GBG.Grundbuchsfristen.fristGB`, OGH RS0060996).
+
+## Mutationstest
+
+Nach den Review-Befunden mit `tools/mutiere.py -j 1`, nur die geänderten Definitionen (`nachFrist88`, `nachFrist89`, `fehlendeHalbschriften92`, `abweisungsgrundHalbschriften92`): 17 Mutanten, 15 gültig,
+15 getötet, 0 überlebt, 2 ungültig.
 
 ## Nicht modelliert
 
@@ -84,7 +90,6 @@ Keine Rechtsauskunft. Siehe README.
     @nicht-modelliert 10001941/p90/t1/satz2: Aufbewahrung der Originale und Ausfertigung von Abschriften, interne Abläufe mit Gebühren.
     @nicht-modelliert 10001941/p90/t1/satz3: Abschriften bei mehreren Gerichten, Gebühren.
     @nicht-modelliert 10001941/p91/t1: Bestätigung durch den Grundbuchsführer, interner Ablauf.
-    @nicht-modelliert 10001941/p92/abs2/satz1: Zahl der Halbschriften, Ordnungsvorschrift ohne Folge (Satz 2 modelliert).
     @nicht-modelliert 10001941/p92/abs3: Inhalt der Halbschriften.
     @nicht-modelliert 10001941/p92/abs4/satz2: Angabe des Zustellempfängers.
     @nicht-modelliert 10001941/p92/abs4/satz3: Anmerkung über die Aufhebung eines Absatzes, kein Regelungsinhalt. -/
@@ -93,6 +98,7 @@ namespace AustrianLawLean.GBG.Urkundenbeilagen
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.GBG.Grundbuchsfristen (fristGB)
 
 /-- § 87 Abs 1 und 2: Genügt die vorgelegte Urkunde? Original; liegt es beim Grundbuchsgericht (Amtsakten, Aufbewahrung, schwebendes Gesuch), eine Abschrift
     mit Angabe des Ortes. Eine Abschrift in der Urkundensammlung allein genügt nicht (RS0104316, RS0107163).
@@ -125,11 +131,16 @@ def originalFehlt88 (angabeUndBeglaubigteAbschrift rangordnungsbeschluss : Bool)
     | .offen => .offen
 
 /-- § 88 Abs 4 und 5: Nach der Frist: eingelangt (oder vom Gericht übersandt) innerhalb, in der Sache erledigen; sonst abweisen und Anmerkung löschen.
-    Die Frist ist die gesetzte oder verlängerte.
+    Die Frist ist die gesetzte oder verlängerte; ein freier Endtag rückt (`fristGB`), beim Karfreitag offen. ‚Nicht in der Frist überreicht‘ ist auch das
+    verspätete Original.
     @key 10001941/p88/abs5 -/
 def nachFrist88 (fristende : Datum) (eingelangt : Option Datum) : Erledigung :=
   match eingelangt with
-  | some t => if Datum.le t fristende then .inDerSacheErledigen else .offen
+  | some t =>
+    match fristGB fristende t with
+    | .ja => .inDerSacheErledigen
+    | .nein => .abweisenUndAnmerkungLoeschen
+    | .offen => .offen
   | none => .abweisenUndAnmerkungLoeschen
 
 /-- § 89 Abs 1 und 2 Satz 1, 2: Fehlt die Übersetzung: ist das Gesuch jedenfalls abzuweisen, so abweisen (RS0061104), sonst mit dem Beisatz ‚Bis zum Einlangen
@@ -140,20 +151,29 @@ def nachFrist88 (fristende : Datum) (eingelangt : Option Datum) : Erledigung :=
 def uebersetzungFehlt89 (jedenfallsAbzuweisen : Bool) : Erledigung :=
   if jedenfallsAbzuweisen then .sofortAbweisen else .anmerkenUndFristSetzen
 
-/-- § 89 Abs 2 Satz 3: Übersetzung in der Frist, in der Sache erledigen; sonst abweisen und Anmerkung löschen.
+/-- § 89 Abs 2 Satz 3: Übersetzung in der Frist, in der Sache erledigen; sonst abweisen und Anmerkung löschen. Ein freier Endtag rückt (`fristGB`).
     @key 10001941/p89/abs2/satz3 -/
 def nachFrist89 (fristende : Datum) (eingelangt : Option Datum) : Erledigung :=
   match eingelangt with
-  | some t => if Datum.le t fristende then .inDerSacheErledigen else .abweisenUndAnmerkungLoeschen
+  | some t =>
+    match fristGB fristende t with
+    | .ja => .inDerSacheErledigen
+    | .nein => .abweisenUndAnmerkungLoeschen
+    | .offen => .offen
   | none => .abweisenUndAnmerkungLoeschen
 
 /-- § 92 Abs 1: Wie viele Ausfertigungen des Gesuchs? Eine, sofern keine Ausnahme gesetzlich festgesetzt ist.
     @key 10001941/p92/abs1 -/
 def ausfertigungen92 (gesetzlicheAusnahme : Bool) : Option Nat := if gesetzlicheAusnahme then none else some 1
 
-/-- § 92 Abs 2 Satz 2: Ist das Fehlen der Halbschriften ein Grund, das Gesuch abzuweisen? Nein; sonst sagt der Satz nichts.
+/-- § 92 Abs 2 Satz 1: Wie viele Halbschriften fehlen? Es sind so viele beizulegen, als Verständigungen von der Gesuchserledigung stattzufinden haben.
+    @key 10001941/p92/abs2/satz1 -/
+def fehlendeHalbschriften92 (verstaendigungen beigelegt : Nat) : Nat := verstaendigungen - beigelegt
+
+/-- § 92 Abs 2 Satz 2: Ist der Mangel der Halbschriften ein Grund, das Gesuch abzuweisen? Nein; fehlt keine, sagt der Satz nichts.
     @key 10001941/p92/abs2/satz2 -/
-def abweisungsgrundHalbschriften92 (fehlen : Bool) : Wertung := if fehlen then .nein else .offen
+def abweisungsgrundHalbschriften92 (verstaendigungen beigelegt : Nat) : Wertung :=
+  if 0 < fehlendeHalbschriften92 verstaendigungen beigelegt then .nein else .offen
 
 /-- § 92 Abs 4 Satz 1: Ersetzen vollständige Abschriften des Gesuches die Halbschriften? Ja.
     @key 10001941/p92/abs4/satz1 -/
@@ -165,19 +185,23 @@ theorem original_nachreichen :
       original87 false false true = false ∧ originalFehlt88 true false .ja = .anmerkenUndFristSetzen ∧
       originalFehlt88 true false .nein = .sofortAbweisen ∧ originalFehlt88 true false .offen = .offen ∧
       originalFehlt88 false false .ja = .offen ∧ originalFehlt88 true true .ja = .offen ∧
-      nachFrist88 ⟨2026, 3, 31⟩ (some ⟨2026, 3, 31⟩) = .inDerSacheErledigen ∧ nachFrist88 ⟨2026, 3, 31⟩ (some ⟨2026, 4, 1⟩) = .offen ∧
-      nachFrist88 ⟨2026, 3, 31⟩ none = .abweisenUndAnmerkungLoeschen := by decide
+      nachFrist88 ⟨2026, 3, 31⟩ (some ⟨2026, 3, 31⟩) = .inDerSacheErledigen ∧
+      nachFrist88 ⟨2026, 3, 31⟩ (some ⟨2026, 4, 1⟩) = .abweisenUndAnmerkungLoeschen ∧
+      nachFrist88 ⟨2026, 3, 31⟩ none = .abweisenUndAnmerkungLoeschen ∧ nachFrist88 ⟨2026, 3, 7⟩ (some ⟨2026, 3, 9⟩) = .inDerSacheErledigen ∧
+      nachFrist88 ⟨2026, 3, 7⟩ (some ⟨2026, 3, 10⟩) = .abweisenUndAnmerkungLoeschen ∧ nachFrist88 ⟨2026, 4, 3⟩ (some ⟨2026, 4, 7⟩) = .offen := by decide
 
 /-- § 89. -/
 theorem uebersetzung_nachreichen :
     uebersetzungFehlt89 true = .sofortAbweisen ∧ uebersetzungFehlt89 false = .anmerkenUndFristSetzen ∧
       nachFrist89 ⟨2026, 3, 31⟩ (some ⟨2026, 3, 31⟩) = .inDerSacheErledigen ∧
       nachFrist89 ⟨2026, 3, 31⟩ (some ⟨2026, 4, 1⟩) = .abweisenUndAnmerkungLoeschen ∧
-      nachFrist89 ⟨2026, 3, 31⟩ none = .abweisenUndAnmerkungLoeschen := by decide
+      nachFrist89 ⟨2026, 3, 31⟩ none = .abweisenUndAnmerkungLoeschen ∧ nachFrist89 ⟨2026, 3, 7⟩ (some ⟨2026, 3, 9⟩) = .inDerSacheErledigen ∧
+      nachFrist89 ⟨2026, 3, 7⟩ (some ⟨2026, 3, 10⟩) = .abweisenUndAnmerkungLoeschen ∧ nachFrist89 ⟨2026, 4, 3⟩ (some ⟨2026, 4, 7⟩) = .offen := by decide
 
 /-- § 92. -/
 theorem halbschriften_kein_abweisungsgrund :
-    abweisungsgrundHalbschriften92 true = .nein ∧ abweisungsgrundHalbschriften92 false = .offen ∧ ausfertigungen92 false = some 1 ∧
+    fehlendeHalbschriften92 3 1 = 2 ∧ fehlendeHalbschriften92 3 3 = 0 ∧ abweisungsgrundHalbschriften92 3 2 = .nein ∧
+      abweisungsgrundHalbschriften92 3 3 = .offen ∧ abweisungsgrundHalbschriften92 0 0 = .offen ∧ ausfertigungen92 false = some 1 ∧
       ausfertigungen92 true = none ∧ stattHalbschriften92 true = .ja ∧ stattHalbschriften92 false = .offen := by decide
 
 end AustrianLawLean.GBG.Urkundenbeilagen

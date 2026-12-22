@@ -60,12 +60,12 @@ RS0000278, RS0060684.
 
 ## Spannungen
 
-### § 93: Bedenken im Zeitpunkt der Entscheidung
-**Art:** Einschränkung
+Keine dokumentierte Abweichung zwischen Wortlaut und Rechtsprechung in den gerechneten Fragen.
 
-§ 93 macht den Zeitpunkt des Einlangens für die Beurteilung des Ansuchens entscheidend; die Rechtsprechung sagt, die Bedenken des § 94 Abs 1 Z 2 könnten als
-innerer Vorgang nur im Zeitpunkt der Entscheidung bestehen (RS0007208, RS0060644). `zuBeruecksichtigen93` folgt für Tatsachen dem Wortlaut; die Bedenken sind
-eine Eingabe in `pruefung94`.
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* § 93 macht den Zeitpunkt des Einlangens für die Beurteilung des Ansuchens entscheidend; RS0007208 und RS0060644 sagen, die Bedenken des § 94 Abs 1 Z 2 könnten als
+  innerer Vorgang nur im Zeitpunkt der Entscheidung bestehen (Ermessen, Revisibilität). Die Tatsachen, aus denen sie folgen, bleiben die beim Einlangen
+  (RS0060885, RS0060632). `zuBeruecksichtigen93` folgt für Tatsachen dem Wortlaut; die Bedenken sind eine Eingabe in `pruefung94`.
 
 ## Befunde
 
@@ -75,6 +75,11 @@ eine Eingabe in `pruefung94`.
 ## Annahmen
 
 * Am Tag des Einlangens selbst ist die Reihenfolge offen.
+
+## Mutationstest
+
+Nach den Review-Befunden mit `tools/mutiere.py -j 1`, nur die geänderten Definitionen (`eintragung97`): 6 Mutanten, 6 gültig,
+6 getötet, 0 überlebt, 0 ungültig.
 
 ## Nicht modelliert
 
@@ -86,6 +91,8 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: §§ 93 bis 97 GBG, OGH RS0007208, RS0114310, RS0060665 | `pruefung_alle_vier`, `nie_mehr_als_angesucht`, `gegenverpflichtung_gleichzeitig`, `einlangen_entscheidet`
 
 /-! @nicht-modelliert 10001941/p95/abs3: Begründungspflicht des Gerichts (alle Gründe angeben), ohne Rechtsfolge für das Gesuch. -/
+
+/-! @nicht-modelliert 10001941/p97/abs2: Antragsrecht beider Teile für die gegenseitigen Rechte, eine Zuordnung ohne eigene Entscheidung. -/
 
 namespace AustrianLawLean.GBG.Gesuchspruefung
 
@@ -149,14 +156,11 @@ def bewilligt96 (andererGegenstand : Bool) (begehrtBetrag urkundenBetrag : Nat) 
   if andererGegenstand then none else some (min begehrtBetrag urkundenBetrag)
 
 /-- § 97 Abs 1: Darf das Recht eingetragen werden, wenn gleichzeitig Beschränkungen oder Gegenverpflichtungen mit Einverleibung bedungen sind? Nur wenn auch
-    für diese die Einverleibung oder wenigstens die Vormerkung angesucht wird; bedungen nur ausdrücklich oder ganz unzweideutig (RS0060670).
+    für diese die Einverleibung oder wenigstens die Vormerkung angesucht wird; bedungen nur ausdrücklich oder ganz unzweideutig (RS0060670). § 97 verbietet nur: eine Bewilligung folgt aus ihm nicht (dann offen, die
+    Erfordernisse nach § 94 bleiben).
     @key 10001941/p97/abs1 -/
 def eintragung97 (gegenverpflichtungMitEinverleibungBedungen : Wertung) (gegenrechtMitangesucht : Bool) : Wertung :=
-  if gegenrechtMitangesucht then .offen else Wertung.nicht gegenverpflichtungMitEinverleibungBedungen
-
-/-- § 97 Abs 2: Wer kann das Gesuch um die gleichzeitige Eintragung der gegenseitigen Rechte anbringen? Beide Teile.
-    @key 10001941/p97/abs2 -/
-def gesuchstellerGegenseitig97 (teil : Bool) : Wertung := if teil then .ja else .offen
+  if gegenverpflichtungMitEinverleibungBedungen = .ja && !gegenrechtMitangesucht then .nein else .offen
 
 /-- § 93. -/
 theorem einlangen_entscheidet :
@@ -180,7 +184,6 @@ theorem nie_mehr_als_angesucht :
 
 /-- § 97. -/
 theorem gegenverpflichtung_gleichzeitig :
-    eintragung97 .ja false = .nein ∧ eintragung97 .nein false = .ja ∧ eintragung97 .ja true = .offen ∧ eintragung97 .offen false = .offen ∧
-      gesuchstellerGegenseitig97 true = .ja ∧ gesuchstellerGegenseitig97 false = .offen := by decide
+    eintragung97 .ja false = .nein ∧ eintragung97 .nein false = .offen ∧ eintragung97 .ja true = .offen ∧ eintragung97 .offen false = .offen := by decide
 
 end AustrianLawLean.GBG.Gesuchspruefung

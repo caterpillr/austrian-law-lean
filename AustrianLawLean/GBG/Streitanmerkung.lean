@@ -43,7 +43,7 @@ Abgefragt am 22. Dezember 2026 (RIS Justiz, höchstens zehn Treffer je Paragraph
 
 * § 60, OGH **RS0011455** (`ECLI:AT:OGH0002:1992:RS0011455`): Lesart zu `anmerkung60`: es muss eine echte Hypothekarklage sein. »Vor der Bewilligung ist aber zu prüfen, ob überhaupt eine Hypothekarklage vorliegt, also ob es sich um eine Klage handelt, mit der der Gläubiger aus der verpfändeten Sache seine Befriedigung sucht.«
 * § 60, OGH **RS0011087** (`ECLI:AT:OGH0002:1993:RS0011087`): Ebenso: gültiges, einverleibtes Pfandrecht. »Die grundbücherliche Anmerkung der Hypothekarklage setzt die gerichtliche Geltendmachung der Sachhaftung gegen den Eigentümer der "verpfändeten Liegenschaft" voraus. Sie erfordert daher das Bestehen eines gültigen, gemäß § 415 Abs 1 ABGB nur durch die grundbücherliche Einverleibung zu erwerbenden Pfandrechtes.«
-* § 60, OGH **RS0061032** (`ECLI:AT:OGH0002:1962:RS0061032`): Zu §§ 60, 61: das Recht des Beklagten muss eingetragen sein. »Voraussetzung der Anmerkungen nach §§ 60 und 61 GBG 1955 ist, daß das Recht desjenigen, gegen den sich die Klage richtet, bereits im Grundbuch eingetragen ist.«
+* § 60, OGH **RS0061032** (`ECLI:AT:OGH0002:1962:RS0061032`): Zu §§ 60, 61 (`anmerkung60`, `streitanmerkung61`): das Recht des Beklagten muss eingetragen sein. »Voraussetzung der Anmerkungen nach §§ 60 und 61 GBG 1955 ist, daß das Recht desjenigen, gegen den sich die Klage richtet, bereits im Grundbuch eingetragen ist.«
 * § 60, OGH **RS0061026** (`ECLI:AT:OGH0002:1970:RS0061026`): Ebenso, nur zitiert. »Eine Klage auf Rückzahlung eines hypothekarisch nicht sichergestellten Darlehens kann auch dann grundbücherlich nicht angemerkt werden, wenn der Kläger einen Rangordnungsbescheid in Händen hat.«
 * § 60, OGH **RS0113961** (`ECLI:AT:OGH0002:2000:RS0113961`): Zu § 60 Abs 2 und § 65, nur zitiert. »Die Löschung der Anmerkung der Hypothekarklage kann auch vom Prozessgericht bewilligt werden.«
 * § 61, OGH **RS0060516** (`ECLI:AT:OGH0002:1989:RS0060516`): Zu § 61 Abs 1: die Anmerkung ist eine Grundbuchssache, nur zitiert. »Über den Antrag auf Bewilligung einer Streitanmerkung ist auch dann, wenn er im Zuge eines Rechtsstreites beim Prozessgericht gestellt wird, im Grundbuchsverfahren nach den Vorschriften des GBG zu entscheiden, weshalb kein Anspruch auf Kostenersatz besteht, sich die Fristen zum Rekurs und die Zulässigkeit des Revisionsrekurses nach dem GBG richten und die Erstattung einer (Revisionsbeantwortung) Rekursbeantwortung unzulässig ist.«
@@ -80,6 +80,12 @@ Nicht übernommen: RS0060596 (Ausgedinge), RS0016506, RW0000179, RS0103692, RS00
 
 * Zeitpunkte des Einlangens sind ganze Zahlen (wie `GBG.Rangordnung`), ein kleinerer Wert ist früher.
 * ‚Echte Hypothekarklage‘ und das Vertrauen auf das Grundbuch sind `Wertung`en.
+* Ein freies Fristende der 60 Tage (§ 67) rückt wie jedes Ende einer Frist, vor deren Ablauf eine Handlung vorzunehmen ist (`fristGB`, Folgerung aus RS0060996).
+
+## Mutationstest
+
+Nach den Review-Befunden mit `tools/mutiere.py -j 1`, nur die geänderten Definitionen (`klage67InFrist`, `streitanmerkung61`, `anmerkung6970`, `wirktGegen71`): 24 Mutanten, 24 gültig,
+24 getötet, 0 überlebt, 0 ungültig.
 
 ## Nicht modelliert
 
@@ -130,11 +136,12 @@ def wirktGegenEigentuemer60 (angemerkt : Bool) (anmerkung erwerb : Nat) : Wertun
 
 /-- § 61 Abs 1: Ist die Streitanmerkung zu bewilligen? Wer durch eine Einverleibung in seinem bücherlichen Recht verletzt erscheint, sie wegen Ungültigkeit im
     Prozess bestreitet und die Wiederherstellung begehrt, kann sie gleichzeitig mit der Klage oder später verlangen; bei Gericht oder Grundbuchsgericht. Ohne
-    Klage nicht.
+    Klage nicht, und nicht, wenn das Recht dessen, gegen den sich die Klage richtet, nicht eingetragen ist (RS0061032, »§§ 60 und 61«).
     @key 10001941/p61/abs1/satz1
     @key 10001941/p61/abs1/satz2 -/
-def streitanmerkung61 (verletztImBuecherlichenRecht klageWegenUngueltigkeit wiederherstellungBegehrt klageSpaetestensMitAnsuchen : Bool) : Wertung :=
-  .ofBool (verletztImBuecherlichenRecht && klageWegenUngueltigkeit && wiederherstellungBegehrt && klageSpaetestensMitAnsuchen)
+def streitanmerkung61 (verletztImBuecherlichenRecht klageWegenUngueltigkeit wiederherstellungBegehrt klageSpaetestensMitAnsuchen
+    rechtDesBeklagtenEingetragen : Bool) : Wertung :=
+  .ofBool (verletztImBuecherlichenRecht && klageWegenUngueltigkeit && wiederherstellungBegehrt && klageSpaetestensMitAnsuchen && rechtDesBeklagtenEingetragen)
 
 /-- § 61 Abs 2: Wirkt das Urteil gegen den, der erst nach dem Einlangen des Gesuches um Streitanmerkung beim Grundbuchsgericht bücherliche Rechte erlangt
     hat? Ja (auch wenn er im Rang einer früheren Anmerkung eingetragen wird, RS0060718); für frühere Erwerber sagt Abs 2 nichts.
@@ -189,10 +196,10 @@ def strafurteil67 (loeschungErkannt schuldspruch aufZivilrechtswegVerwiesen : Bo
   else if aufZivilrechtswegVerwiesen then .klageBinnen60Tagen
   else .offen
 
-/-- § 67 Satz 2: Ist die Klage rechtzeitig? Binnen 60 Tagen nach Rechtskraft der Entscheidung; für das Rücken eines freien Endtages fehlt ein Beleg.
+/-- § 67 Satz 2: Ist die Klage rechtzeitig? Binnen 60 Tagen nach Rechtskraft der Entscheidung; ein freier Endtag rückt (`fristGB`, eine Folgerung aus RS0060996).
     * Stelle § 67 Satz 2. -/
 def klage67InFrist (rechtskraft klage : Datum) : Wertung :=
-  fristOffen (AustrianLawLean.GBG.Rechtfertigung.tageSpaeter rechtskraft 60) klage
+  fristGB (tageSpaeter rechtskraft 60) klage
 
 /-- § 68: Muss die Streitanmerkung gelöscht werden, weil die Klage nicht innerhalb der Frist der §§ 63, 67 erhoben sein soll? Ist dem Grundbuchsgericht das
     Gegenteil bekannt, keine Tagsatzung; sonst kommt es in der Tagsatzung auf den Beweis des Anmerkungswerbers an (`beweisRechtzeitig`).
@@ -200,27 +207,33 @@ def klage67InFrist (rechtskraft klage : Datum) : Wertung :=
 def streitanmerkungLoeschen68 (gerichtKenntGegenteil : Bool) (beweisRechtzeitig : Wertung) : Wertung :=
   if gerichtKenntGegenteil then .nein else Wertung.nicht beweisRechtzeitig
 
-/-- Klagen, deren Anmerkung §§ 69 und 70 vorsehen. -/
+/-- Klagen, deren Anmerkung §§ 69 und 70 vorsehen, mit ihrem Tatbestand. -/
 inductive Klagsgrund where
-  | verjaehrung
-  | ersitzung
+  /-- § 69: Löschung wegen Verjährung; `klaegerIstBelasteterEigentuemerOderGlaeubiger`: bücherlicher Eigentümer oder Gläubiger, auf dessen Gut oder
+      Forderung das Recht einverleibt ist. -/
+  | verjaehrung (klaegerIstBelasteterEigentuemerOderGlaeubiger : Bool)
+  /-- § 70: Ersitzung; `zuerkennungDinglichenRechtsBegehrt`: die Klage begehrt die Zuerkennung eines dinglichen Rechtes. -/
+  | ersitzung (zuerkennungDinglichenRechtsBegehrt : Bool)
   | andere
   deriving DecidableEq, Repr
 
-/-- §§ 69, 70: Kann die Streitanmerkung bewilligt werden? Für die Löschungsklage wegen Verjährung (eines Eigentümers oder Gläubigers, auf dessen Gut oder
-    Forderung das Recht einverleibt ist) und für die Klage auf Zuerkennung eines dinglichen Rechtes aus Ersitzung; sonst sagen §§ 69, 70 nichts.
+/-- §§ 69, 70: Kann die Streitanmerkung bewilligt werden? Für die Löschungsklage wegen Verjährung eines Eigentümers oder Gläubigers, auf dessen Gut oder
+    Forderung das Recht einverleibt ist, und für die Klage auf Zuerkennung eines dinglichen Rechtes aus Ersitzung; sonst sagen §§ 69, 70 nichts.
     @key 10001941/p69/t1
     @key 10001941/p70/t1 -/
 def anmerkung6970 : Klagsgrund → Wertung
+  | .verjaehrung b => if b then .ja else .offen
+  | .ersitzung b => if b then .ja else .offen
   | .andere => .offen
-  | _ => .ja
 
 /-- § 71 Abs 1 Satz 1: Wirkt die Streitanmerkung nach §§ 69, 70 gegen diesen Dritten? Nicht gegen den, der im Vertrauen auf das Grundbuch vor dem Einlangen
-    des Gesuches erwirkt hat (nur entgeltlich, RS0117411); erworben nach dem Gesuch wirkt sie; sonst offen.
+    des Gesuches erwirkt hat (nur entgeltlich, RS0117411); erworben nach dem Gesuch wirkt sie; bei gleichem Zeitpunkt und sonst offen (§ 71 schützt nur, wer
+    ‚vor‘ dem Einlangen erworben hat).
     @key 10001941/p71/abs1/satz1
     @key 10001941/p71/abs2 -/
 def wirktGegen71 (gesuch erwirktAm : Nat) (imVertrauenAufDasGrundbuch : Wertung) (entgeltlich : Bool) : Wertung :=
   if geht_vor gesuch erwirktAm then .ja
+  else if erwirktAm = gesuch then .offen
   else if entgeltlich then Wertung.nicht imVertrauenAufDasGrundbuch
   else .offen
 
@@ -240,9 +253,10 @@ theorem hypothekarklage_wirkt_gegen_spaetere :
 
 /-- § 61: Streitanmerkung nur mit Klage, Urteil wirkt gegen Spätere. -/
 theorem urteil_wirkt_gegen_spaetere :
-    streitanmerkung61 true true true true = .ja ∧ streitanmerkung61 true true true false = .nein ∧
-      streitanmerkung61 false true true true = .nein ∧ streitanmerkung61 true false true true = .nein ∧
-      streitanmerkung61 true true false true = .nein ∧ urteilWirktGegen61 20 21 = .ja ∧ urteilWirktGegen61 20 20 = .offen ∧
+    streitanmerkung61 true true true true true = .ja ∧ streitanmerkung61 true true true false true = .nein ∧
+      streitanmerkung61 false true true true true = .nein ∧ streitanmerkung61 true false true true true = .nein ∧
+      streitanmerkung61 true true false true true = .nein ∧ streitanmerkung61 true true true true false = .nein ∧
+      urteilWirktGegen61 20 21 = .ja ∧ urteilWirktGegen61 20 20 = .offen ∧
       urteilWirktGegen61 20 19 = .offen := by decide
 
 /-- § 65: Löschung der Anmerkung und der Folgeeintragungen. -/
@@ -254,23 +268,27 @@ theorem loeschung_nach_65 :
       zuLoeschen65 true false true 20 21 = false ∧ zuLoeschen65 true true false 20 21 = false ∧
       geloeschterBetrag65 100 40 = 40 ∧ geloeschterBetrag65 100 140 = 100 := by decide
 
-/-- § 67: Die Ausgänge; die Klage am 60. Tag ist rechtzeitig. -/
+/-- § 67: Die Ausgänge; die Klage am 60. Tag ist rechtzeitig, ein freier 60. Tag rückt. -/
 theorem strafurteil_67_ausgaenge :
     strafurteil67 true true false = .loeschungNach65 ∧ strafurteil67 false false false = .streitanmerkungLoeschen ∧
       strafurteil67 false false true = .streitanmerkungLoeschen ∧ strafurteil67 false true true = .klageBinnen60Tagen ∧
       strafurteil67 false true false = .offen ∧ klage67InFrist ⟨2026, 3, 1⟩ ⟨2026, 4, 30⟩ = .ja ∧
-      klage67InFrist ⟨2026, 3, 1⟩ ⟨2026, 5, 4⟩ = .nein := by decide
+      klage67InFrist ⟨2026, 3, 1⟩ ⟨2026, 5, 4⟩ = .nein ∧ klage67InFrist ⟨2026, 3, 3⟩ ⟨2026, 5, 4⟩ = .ja ∧
+      klage67InFrist ⟨2026, 3, 3⟩ ⟨2026, 5, 5⟩ = .nein := by decide
 
 /-- §§ 68 bis 70. -/
 theorem tagsatzung_und_weitere_anmerkungen :
     streitanmerkungLoeschen68 true .nein = .nein ∧ streitanmerkungLoeschen68 false .nein = .ja ∧
       streitanmerkungLoeschen68 false .ja = .nein ∧ streitanmerkungLoeschen68 false .offen = .offen ∧
-      anmerkung6970 .verjaehrung = .ja ∧ anmerkung6970 .ersitzung = .ja ∧ anmerkung6970 .andere = .offen := by decide
+      anmerkung6970 (.verjaehrung true) = .ja ∧ anmerkung6970 (.verjaehrung false) = .offen ∧ anmerkung6970 (.ersitzung true) = .ja ∧
+      anmerkung6970 (.ersitzung false) = .offen ∧ anmerkung6970 .andere = .offen := by decide
 
-/-- § 71: Vertrauenserwerb vor dem Gesuch bleibt, außer bei Schenkung offen; spätere Eintragungen weichen. -/
+/-- § 71: Vertrauenserwerb vor dem Gesuch bleibt, außer bei Schenkung offen; bei gleichem Zeitpunkt offen, auch wenn das Vertrauen feststeht; spätere
+    Eintragungen weichen. -/
 theorem ersitzung_und_vertrauen :
     wirktGegen71 20 10 .ja true = .nein ∧ wirktGegen71 20 10 .nein true = .ja ∧ wirktGegen71 20 10 .ja false = .offen ∧
-      wirktGegen71 20 30 .ja true = .ja ∧ wirktGegen71 20 20 .offen true = .offen ∧ zuLoeschen71 20 21 true = true ∧
+      wirktGegen71 20 30 .ja true = .ja ∧ wirktGegen71 20 20 .offen true = .offen ∧
+      wirktGegen71 20 20 .ja true = .offen ∧ wirktGegen71 20 19 .ja true = .nein ∧ wirktGegen71 20 21 .ja true = .ja ∧ zuLoeschen71 20 21 true = true ∧
       zuLoeschen71 20 20 true = false ∧ zuLoeschen71 20 21 false = false := by decide
 
 end AustrianLawLean.GBG.Streitanmerkung

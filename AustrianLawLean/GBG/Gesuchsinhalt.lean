@@ -20,6 +20,8 @@ Zitate:
 * **§ 86 GBG:**
   * § 86: „Mehrere Eintragungen, die durch dieselbe Urkunde begründet werden, die Eintragung eines Rechtes in mehreren Grundbuchseinlagen und die Eintragung mehrerer Rechte in einer Grundbuchseinlage oder an einem Mindestanteil, mit dem Wohnungseigentum verbunden ist, können mit einem einzigen Gesuch begehrt werden.“
 
+**Normgeschichte des § 83** (`NOR12025598`, bis 30. Juni 2007): Grundbuchsgesuche können sowohl schriftlich als auch mündlich angebracht werden. Wird das Gesuch mündlich angebracht, so ist darüber unter Beachtung der für den Inhalt der schriftlichen Gesuche gegebenen Vorschriften ein Protokoll aufzunehmen und der Antragsteller zu einem bestimmten Begehren anzuleiten. Ab 1. Juli 2009 (`NOR40105958`): Grundbuchsgesuche können nur schriftlich angebracht werden.
+
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
@@ -58,9 +60,14 @@ verlangt aber zugleich, dass allein mehrere Urkunden oder Einlagen keinen Versto
 
 * Ob ein Fall ‚einfach‘ ist, ist eine `Wertung`.
 
+## Mutationstest
+
+Nach den Review-Befunden mit `tools/mutiere.py -j 1`, nur die geänderten Definitionen (`form83`): 4 Mutanten, 4 gültig,
+4 getötet, 0 überlebt, 0 ungültig.
+
 ## Nicht modelliert
 
-§ 5, § 6 (Urkundensammlung), Simultanpfandrechte (§ 108), § 23 LiegTeilG.
+§ 5, § 6 (Urkundensammlung), Simultanpfandrechte (§ 108), § 23 LiegTeilG, die Fassung des § 84 vor dem 1. 5. 2012 (`NOR12025599`: Name, Stand und Wohnort).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -79,13 +86,18 @@ inductive Gesuchsform where
   | zuProtokoll
   deriving DecidableEq, Repr
 
-/-- § 83: Ist die Form zulässig? Schriftlich immer; zu Protokoll nur in einfachen Fällen (`einfacherFall`), vor dem 1. 11. 2012 nur schriftlich.
+/-- § 83: Ist die Form zulässig? Schriftlich immer. Zu Protokoll: bis 30. 6. 2007 ja (§ 83 alt, `NOR12025598`, ‚schriftlich als auch mündlich‘); vom 1. 7. 2007 bis
+    30. 6. 2009 ist keine Fassung belegt (offen); vom 1. 7. 2009 bis 31. 10. 2012 nur schriftlich (`NOR40105958`); seither nur in einfachen Fällen (`einfacherFall`).
     @key 10001941/p83/t1/satz1
     @key 10001941/p83/t1/satz2 -/
 def form83 (tag : Datum) (form : Gesuchsform) (einfacherFall : Wertung) : Wertung :=
   match form with
   | .schriftlich => .ja
-  | .zuProtokoll => if neuesRecht .november2012 tag then einfacherFall else .nein
+  | .zuProtokoll =>
+    if neuesRecht .november2012 tag then einfacherFall
+    else if neuesRecht .juli2009 tag then .nein
+    else if neuesRecht .juli2007 tag then .offen
+    else .ja
 
 /-- Personenart nach § 84 und § 98. -/
 inductive Personenart where
@@ -144,7 +156,8 @@ def ein86 (tag : Datum) (dieselbeUrkunde einRechtMehrereEinlagen mehrereRechteEi
 theorem form_83 :
     form83 ⟨2026, 1, 1⟩ .schriftlich .nein = .ja ∧ form83 ⟨2026, 1, 1⟩ .zuProtokoll .ja = .ja ∧ form83 ⟨2026, 1, 1⟩ .zuProtokoll .nein = .nein ∧
       form83 ⟨2026, 1, 1⟩ .zuProtokoll .offen = .offen ∧ form83 ⟨2012, 10, 31⟩ .zuProtokoll .ja = .nein ∧
-      form83 ⟨2012, 11, 1⟩ .zuProtokoll .ja = .ja := by decide
+      form83 ⟨2012, 11, 1⟩ .zuProtokoll .ja = .ja ∧ form83 ⟨2009, 7, 1⟩ .zuProtokoll .ja = .nein ∧ form83 ⟨2009, 6, 30⟩ .zuProtokoll .ja = .offen ∧
+      form83 ⟨2007, 7, 1⟩ .zuProtokoll .ja = .offen ∧ form83 ⟨2007, 6, 30⟩ .zuProtokoll .nein = .ja := by decide
 
 /-- § 84. -/
 theorem fehlende_angaben :

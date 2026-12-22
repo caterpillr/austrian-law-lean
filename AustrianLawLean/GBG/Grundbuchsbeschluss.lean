@@ -20,6 +20,8 @@ Zitate:
 * **§ 101 GBG:**
   * § 101: „Sobald das Grundbuchsgericht Kenntnis erlangt, daß ein Beschluß, wodurch eines der im § 99 angeführten Gesuche abgewiesen worden ist, durch Unterlassung des Rekurses rechtskräftig geworden ist, hat es die Anmerkung des abgewiesenen Gesuches von Amts wegen zu löschen und die Beteiligten hievon zu verständigen.“
 
+**Normgeschichte des § 98 Satz 2** (`NOR12025613`, 1. Jänner 1981 bis 31. Dezember 2008): Bei natürlichen Personen ist auch das Geburtsdatum anzuführen.
+
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
@@ -50,6 +52,11 @@ Keine.
 
 * Die Art des Gesuchs ist eine Eingabe.
 
+## Mutationstest
+
+Nach den Review-Befunden mit `tools/mutiere.py -j 1`, nur die geänderten Definitionen (`identifikatoren98`): 4 Mutanten, 2 gültig,
+2 getötet, 0 überlebt, 2 ungültig.
+
 ## Nicht modelliert
 
 Die Wortfassung der Eintragung (§ 5).
@@ -68,13 +75,16 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.GBG.Gesuchsinhalt (Personenart Angabe angabenNoetig84)
 
 /-- § 98 Satz 2: Welche Identifikatoren zusätzlich im Beschluss stehen müssen: bei natürlichen Personen das Geburtsdatum, bei im Firmenbuch eingetragenen
-    Rechtsträgern die Firmenbuchnummer, bei inländischen Vereinen die ZVR-Zahl; vor dem 1. 1. 2009 (§ 137 Abs 4) offen.
+    Rechtsträgern die Firmenbuchnummer, bei inländischen Vereinen die ZVR-Zahl. Vom 1. 1. 1981 bis 31. 12. 2008 (§ 98 alt, `NOR12025613`) nur das Geburtsdatum der
+    natürlichen Personen; davor `none`.
     @key 10001941/p98/t1/satz2 -/
 def identifikatoren98 (tag : Datum) (art : Personenart) : Option (List Angabe) :=
-  if !GBG.Grundbuchsfristen.neuesRecht .jaenner2009 tag then none
+  if !GBG.Grundbuchsfristen.neuesRecht .jaenner1981 tag then none
   else some (match art with
     | .natuerlich => [.geburtsdatum]
-    | .juristisch fb verein => (if fb then [.firmenbuchnummer] else []) ++ (if verein then [.zvrZahl] else []))
+    | .juristisch fb verein =>
+      if !GBG.Grundbuchsfristen.neuesRecht .jaenner2009 tag then []
+      else (if fb then [.firmenbuchnummer] else []) ++ (if verein then [.zvrZahl] else []))
 
 /-- Gesuche, deren Abweisung angemerkt wird. -/
 inductive Gesuchsart where
@@ -118,7 +128,9 @@ theorem beschluss_nennt_identifikatoren :
     identifikatoren98 ⟨2026, 1, 1⟩ .natuerlich = some [.geburtsdatum] ∧
       identifikatoren98 ⟨2026, 1, 1⟩ (.juristisch true false) = some [.firmenbuchnummer] ∧
       identifikatoren98 ⟨2026, 1, 1⟩ (.juristisch false true) = some [.zvrZahl] ∧ identifikatoren98 ⟨2026, 1, 1⟩ (.juristisch false false) = some [] ∧
-      identifikatoren98 ⟨2009, 1, 1⟩ .natuerlich = some [.geburtsdatum] ∧ identifikatoren98 ⟨2008, 12, 31⟩ .natuerlich = none := by decide
+      identifikatoren98 ⟨2009, 1, 1⟩ .natuerlich = some [.geburtsdatum] ∧ identifikatoren98 ⟨2008, 12, 31⟩ .natuerlich = some [.geburtsdatum] ∧
+      identifikatoren98 ⟨2008, 12, 31⟩ (.juristisch true true) = some [] ∧ identifikatoren98 ⟨1981, 1, 1⟩ .natuerlich = some [.geburtsdatum] ∧
+      identifikatoren98 ⟨1980, 12, 31⟩ .natuerlich = none := by decide
 
 /-- §§ 99, 100. -/
 theorem abweisung_wird_angemerkt :

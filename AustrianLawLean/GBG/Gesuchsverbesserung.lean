@@ -23,6 +23,8 @@ Zitate:
   * § 82a Abs 7 Satz 1: „Erfolgt innerhalb der gesetzten Frist weder eine Verbesserung noch eine Erklärung im Sinn des Abs. 6, so gilt der Antrag als zurückgenommen.“
   * § 82a Abs 7 Satz 2: „Auf diese Rechtsfolge ist im Auftrag zur Beseitigung des Formgebrechens hinzuweisen.“
 
+**Normgeschichte** (`NOR40099856`, 1. Jänner 2009 bis 30. April 2012), § 82a Abs 3: Der Auftrag zur Beseitigung des Formgebrechens kann mündlich oder schriftlich erteilt werden.
+
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
@@ -50,24 +52,28 @@ Keine.
 
 * **Keine Verbesserung der Rangordnungsgesuche (`rangordnung_nicht_verbesserbar`).**
 * **Erfüllter Auftrag rettet den Rang (`erfuellt_gilt_als_erstes_einlangen`).**
-* **Schweigen nimmt den Antrag zurück (`schweigen_nimmt_zurueck`).**
+* **Schweigen nimmt den Antrag zurück (`schweigen_nimmt_zurueck`):** ab 1. 5. 2012 auch bei nur verspäteter Verbesserung.
 
 ## Annahmen
 
 * Die Zeit der Frist ist die vom Gericht gesetzte (höchstens eine Woche); als Zustellung zählt der Tag, an dem sie beginnt. Ein freier Endtag rückt
   (`fristGB`, Abs 1 Satz 3 mit § 81, RS0060996).
 
+## Mutationstest
+
+Nach den Review-Befunden mit `tools/mutiere.py -j 1`, nur die geänderten Definitionen (`verbesserungsauftrag`, `zurueckstellung82a`, `auftragForm`, `folge82a`, `rekursGenuegt82a`): 39 Mutanten, 31 gültig,
+31 getötet, 0 überlebt, 8 ungültig.
+
 ## Nicht modelliert
 
-Der Inhalt des Auftrags, die Kopie beim Gericht (Abs 3 Satz 2), das Rekursverfahren.
+Der Inhalt des Auftrags, die Kopie beim Gericht (Abs 3 Satz 2), das Rekursverfahren im Übrigen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
 -- Modultabelle: § 82a GBG, OGH RS0125360, RS0125469, RS0126078 | `rangordnung_nicht_verbesserbar`, `erfuellt_gilt_als_erstes_einlangen`, `schweigen_nimmt_zurueck`
 
-/-! @nicht-modelliert 10001941/p82a/abs1/satz2: Zurückstellung des Antrags als Ermessen des Gerichts.
-    @nicht-modelliert 10001941/p82a/abs3/satz2: Aktenvermerk (Kopie bei Gericht) ohne Rechtsfolge für die Parteien. -/
+/-! @nicht-modelliert 10001941/p82a/abs3/satz2: Aktenvermerk (Kopie bei Gericht) ohne Rechtsfolge für die Parteien. -/
 
 namespace AustrianLawLean.GBG.Gesuchsverbesserung
 
@@ -95,21 +101,30 @@ def verbesserbar : Mangel → Bool
   | .inhaltsmangel => false
 
 /-- § 82a Abs 1 Satz 1 und 5 und Abs 4 Satz 2 samt § 137 Abs 4: Hat das Gericht den Verbesserungsauftrag zu erteilen? Nicht bei Anträgen auf Anmerkung der
-    Rangordnung, nicht wenn der Antrag auch dann abzuweisen wäre, nicht bei einem unverbesserbaren Mangel; vor dem 1. 1. 2009 offen (RS0125360).
+    Rangordnung, nicht wenn der Antrag auch dann abzuweisen wäre, nicht bei einem unverbesserbaren Mangel; vor dem 1. 1. 2009 nein (RS0125360: eine Verbesserung
+    »kommt (noch) nicht in Frage«).
     @key 10001941/p82a/abs1/satz1
     @key 10001941/p82a/abs1/satz5
     @key 10001941/p82a/abs4/satz2 -/
 def verbesserungsauftrag (tagDesEinlangens : Datum) (antragAufRangordnung auchSonstAbzuweisen : Bool) (mangel : Mangel) : Wertung :=
-  if !neuesRecht .jaenner2009 tagDesEinlangens then .offen
+  if !neuesRecht .jaenner2009 tagDesEinlangens then .nein
   else .ofBool (!antragAufRangordnung && !auchSonstAbzuweisen && verbesserbar mangel)
 
 /-- § 82a Abs 1 Satz 1: Zulässige Frist des Auftrags: höchstens eine Woche.
     * Stelle § 82a Abs 1 Satz 1. -/
 def fristZulaessig (tage : Nat) : Bool := tage ≤ 7
 
-/-- § 82a Abs 3 Satz 1: Der Auftrag ist ab dem 1. 5. 2012 schriftlich zu erteilen; vorher genügte auch die mündliche Form (§ 82a Abs 3 alt).
+/-- § 82a Abs 1 Satz 2: Ist dem Antragsteller gleichzeitig mit dem Auftrag der Antrag zurückzustellen? Wenn das zur Beseitigung des Formgebrechens erforderlich ist
+    (ab 1. 1. 2009, `NOR40099856`); sonst sagt der Satz nichts.
+    @key 10001941/p82a/abs1/satz2 -/
+def zurueckstellung82a (tag : Datum) (erforderlich : Wertung) : Wertung :=
+  if neuesRecht .jaenner2009 tag && erforderlich = .ja then .ja else .offen
+
+/-- § 82a Abs 3 Satz 1: Ist der Auftrag in dieser Form zulässig? Ab dem 1. 5. 2012 nur schriftlich; vom 1. 1. 2009 bis 30. 4. 2012 mündlich oder schriftlich
+    (§ 82a Abs 3 alt, `NOR40099856`); davor gab es § 82a nicht (offen).
     @key 10001941/p82a/abs3/satz1 -/
-def auftragForm (tag : Datum) (schriftlich : Bool) : Wertung := if neuesRecht .mai2012 tag then .ofBool schriftlich else .offen
+def auftragForm (tag : Datum) (schriftlich : Bool) : Wertung :=
+  if neuesRecht .mai2012 tag then .ofBool schriftlich else if neuesRecht .jaenner2009 tag then .ja else .offen
 
 /-- § 82a Abs 4 Satz 1: Kann der Verbesserungsauftrag angefochten werden? Nicht.
     @key 10001941/p82a/abs4/satz1 -/
@@ -135,16 +150,21 @@ inductive Antragsfolge where
   deriving DecidableEq, Repr
 
 /-- § 82a Abs 1 Satz 3, 4, Abs 6, 7: Verbessert fristgerecht (§ 81) gilt der Antrag als beim ersten Einlangen angebracht; die Erklärung nach Abs 6 führt
-    (ab 1. 5. 2012) zur Sachentscheidung; geschieht fristgerecht nichts, gilt der Antrag als zurückgenommen (ebenfalls ab 1. 5. 2012).
+    (ab 1. 5. 2012) zur Sachentscheidung; geschieht fristgerecht weder das eine noch das andere (auch: nur verspätet), gilt der Antrag ab dem 1. 5. 2012 als
+    zurückgenommen.
     @key 10001941/p82a/abs1/satz3
     @key 10001941/p82a/abs1/satz4
     @key 10001941/p82a/abs6
     @key 10001941/p82a/abs7/satz1 -/
 def folge82a (fristende ersterEinlangenstag : Datum) : Reaktion → Antragsfolge
-  | .verbessert t => match fristGB fristende t with | .ja => .giltAlsAmErstenEinlangen | _ => .offen
+  | .verbessert t =>
+    match fristGB fristende t with
+    | .ja => .giltAlsAmErstenEinlangen
+    | .nein => if neuesRecht .mai2012 ersterEinlangenstag then .zurueckgenommen else .offen
+    | .offen => .offen
   | .entscheidungBegehrt t =>
     if !neuesRecht .mai2012 ersterEinlangenstag then .offen
-    else match fristGB fristende t with | .ja => .sachentscheidung | _ => .offen
+    else match fristGB fristende t with | .ja => .sachentscheidung | .nein => .zurueckgenommen | .offen => .offen
   | .nichts => if neuesRecht .mai2012 ersterEinlangenstag then .zurueckgenommen else .offen
 
 /-- § 82a Abs 7 Satz 2: Muss der Auftrag auf die Rücknahmefiktion hinweisen? Ja (ab 1. 5. 2012). Fehlt der Hinweis, ist die Folge nicht geregelt.
@@ -154,25 +174,34 @@ def folgeMitHinweis (fristende ersterEinlangenstag : Datum) (hingewiesen : Bool)
   | .zurueckgenommen => if hingewiesen then .zurueckgenommen else .offen
   | f => f
 
-/-- § 82a Abs 5: Muss mit dem Rekurs gegen die Abweisung das Gebrechen beseitigt werden? Wenn geltend gemacht wird, ein Auftrag wäre zu erteilen gewesen.
+/-- § 82a Abs 5: Ist die Verbesserungspflicht mit dem Rekurs erfüllt? Wird in einem Rekurs gegen die Abweisung eines Antrags geltend gemacht, dass ein
+    Auftrag zu erteilen gewesen wäre, so ist mit dem Rekurs auch das Formgebrechen zu beseitigen (ab 1. 1. 2009); sonst verlangt Abs 5 nichts (offen).
     @key 10001941/p82a/abs5 -/
-def rekursMussVerbessern (rueegtFehlendenAuftrag : Bool) : Wertung := if rueegtFehlendenAuftrag then .ja else .offen
+def rekursGenuegt82a (tag : Datum) (rekursGegenAbweisung rueegtFehlendenAuftrag gebrechenBeseitigt : Bool) : Wertung :=
+  if neuesRecht .jaenner2009 tag && rekursGegenAbweisung && rueegtFehlendenAuftrag then .ofBool gebrechenBeseitigt else .offen
 
 /-- § 82a Abs 1 Satz 5 und Abs 4 Satz 2: Rangordnungsgesuche werden nie verbessert. -/
 theorem rangordnung_nicht_verbesserbar :
     verbesserungsauftrag ⟨2026, 1, 1⟩ true false .formgebrechen = .nein ∧ verbesserungsauftrag ⟨2026, 1, 1⟩ false true .formgebrechen = .nein ∧
       verbesserungsauftrag ⟨2026, 1, 1⟩ false false .inhaltsmangel = .nein ∧ verbesserungsauftrag ⟨2026, 1, 1⟩ false false (.urkundeFehlt false) = .nein ∧
       verbesserungsauftrag ⟨2026, 1, 1⟩ false false (.urkundeFehlt true) = .ja ∧ verbesserungsauftrag ⟨2009, 1, 1⟩ false false .formgebrechen = .ja ∧
-      verbesserungsauftrag ⟨2008, 12, 31⟩ false false .formgebrechen = .offen ∧ fristZulaessig 7 = true ∧ fristZulaessig 8 = false ∧
-      auftragForm ⟨2012, 5, 1⟩ true = .ja ∧ auftragForm ⟨2012, 5, 1⟩ false = .nein ∧ auftragForm ⟨2012, 4, 30⟩ false = .offen ∧
-      auftragAnfechtbar ⟨2026, 1, 1⟩ = .nein ∧ auftragAnfechtbar ⟨2008, 12, 31⟩ = .offen ∧ rekursMussVerbessern true = .ja ∧
-      rekursMussVerbessern false = .offen := by decide
+      verbesserungsauftrag ⟨2008, 12, 31⟩ false false .formgebrechen = .nein ∧ fristZulaessig 7 = true ∧ fristZulaessig 8 = false ∧
+      auftragForm ⟨2012, 5, 1⟩ true = .ja ∧ auftragForm ⟨2012, 5, 1⟩ false = .nein ∧ auftragForm ⟨2012, 4, 30⟩ false = .ja ∧
+      auftragForm ⟨2009, 1, 1⟩ false = .ja ∧ auftragForm ⟨2008, 12, 31⟩ false = .offen ∧
+      auftragAnfechtbar ⟨2026, 1, 1⟩ = .nein ∧ auftragAnfechtbar ⟨2008, 12, 31⟩ = .offen ∧
+      zurueckstellung82a ⟨2009, 1, 1⟩ .ja = .ja ∧ zurueckstellung82a ⟨2008, 12, 31⟩ .ja = .offen ∧ zurueckstellung82a ⟨2026, 1, 1⟩ .nein = .offen ∧
+      zurueckstellung82a ⟨2026, 1, 1⟩ .offen = .offen ∧ rekursGenuegt82a ⟨2026, 1, 1⟩ true true true = .ja ∧
+      rekursGenuegt82a ⟨2026, 1, 1⟩ true true false = .nein ∧ rekursGenuegt82a ⟨2026, 1, 1⟩ false true false = .offen ∧
+      rekursGenuegt82a ⟨2026, 1, 1⟩ true false false = .offen ∧ rekursGenuegt82a ⟨2008, 12, 31⟩ true true false = .offen := by decide
 
 /-- § 82a Abs 1 und 6: Verbesserung am letzten Tag (Freitag) zählt, am Samstagsende rückt der Tag. -/
 theorem erfuellt_gilt_als_erstes_einlangen :
     folge82a ⟨2026, 3, 6⟩ ⟨2026, 2, 27⟩ (.verbessert ⟨2026, 3, 6⟩) = .giltAlsAmErstenEinlangen ∧
       folge82a ⟨2026, 3, 7⟩ ⟨2026, 2, 28⟩ (.verbessert ⟨2026, 3, 9⟩) = .giltAlsAmErstenEinlangen ∧
-      folge82a ⟨2026, 3, 6⟩ ⟨2026, 2, 27⟩ (.verbessert ⟨2026, 3, 9⟩) = .offen ∧
+      folge82a ⟨2026, 3, 6⟩ ⟨2026, 2, 27⟩ (.verbessert ⟨2026, 3, 9⟩) = .zurueckgenommen ∧
+      folge82a ⟨2012, 3, 6⟩ ⟨2012, 2, 27⟩ (.verbessert ⟨2012, 3, 8⟩) = .offen ∧
+      folge82a ⟨2026, 4, 3⟩ ⟨2026, 3, 27⟩ (.verbessert ⟨2026, 4, 7⟩) = .offen ∧
+      folge82a ⟨2026, 3, 6⟩ ⟨2026, 2, 27⟩ (.entscheidungBegehrt ⟨2026, 3, 9⟩) = .zurueckgenommen ∧
       folge82a ⟨2026, 3, 6⟩ ⟨2026, 2, 27⟩ (.entscheidungBegehrt ⟨2026, 3, 5⟩) = .sachentscheidung ∧
       folge82a ⟨2012, 3, 6⟩ ⟨2012, 2, 27⟩ (.entscheidungBegehrt ⟨2012, 3, 5⟩) = .offen := by decide
 

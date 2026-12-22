@@ -4,7 +4,7 @@ import AustrianLawLean.GBG.Rangordnung
 /-!
 # Wirkung der Rangordnung: Jahresfrist, Eintragung im Rang, Insolvenz, Zwischeneintragungen (GBG §§ 55, 56, 57)
 
-Fassung: RIS, geltende Fassung am 22. Dezember 2026, CC BY 4.0, Allgemeines Grundbuchsgesetz 1955 (GBG 1955, BGBl. Nr. 39/1955, Gesetzesnummer `10001941`): § 55 (`NOR12025570`), § 56 (`NOR40138276`), § 57 (`NOR40138277`). Frühere Fassungen als Normgeschichte: § 56 (`NOR40119882`), § 57 (`NOR12025572`).
+Fassung: RIS, geltende Fassung am 22. Dezember 2026, CC BY 4.0, Allgemeines Grundbuchsgesetz 1955 (GBG 1955, BGBl. Nr. 39/1955, Gesetzesnummer `10001941`): § 55 (`NOR12025570`), § 56 (`NOR40138276`), § 57 (`NOR40138277`). Frühere Fassungen als Normgeschichte: § 56 (`NOR12025571` bis 30. Juni 2010, `NOR40118685` bis 31. Juli 2010, `NOR40119882`), § 57 (`NOR12025572`).
 
 Zitate:
 * **§ 55 GBG:**
@@ -26,6 +26,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Die Zeitpunktrechnung des Ranges (§ 29, § 56 Abs 1 Satz 2) steht in `GBG.Rangordnung.rang`; dieses Modul entscheidet, ob die Eintragung den angemerkten Rang
 bekommt, wann die Frist endet und was zu löschen ist.
+
+**Normgeschichte des § 56 Abs 3** (`NOR12025571`, `NOR40118685`): Verfällt der Eigentümer der Liegenschaft oder der Hypothekargläubiger vor der Überreichung des Eintragungsgesuches in Konkurs, so kann die Eintragung nur dann bewilligt werden, wenn die Urkunde über das Geschäft schon vor dem Tage der Konkurseröffnung ausgefertigt war. Ein anderes Insolvenzverfahren beschränkte danach nichts (`insolvenz56`).
 
 **Übergangsrecht (§ 137 Abs 5 GBG):** § 56 Abs 1 und § 57 Abs 3 gelten in der Fassung BGBl. I Nr. 30/2012 ab 1. Mai 2012; in der früheren Fassung
 (`NOR40119882`, `NOR12025572`) war die Eintragung bzw. Löschung außerdem auf der Ausfertigung anzumerken. Die Wirkungen auf den Rang sind gleich geblieben.
@@ -65,22 +67,28 @@ Nicht übernommen: RS0010949, RS0062313, RS0060803, RS0049636, RS0130624 (WEG §
 löschen, die den Erwerber beeinträchtigen (`zuLoeschen57`, zwei Wertungen).
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
-* Ob das Ende der Jahresfrist des § 55 an einem freien Tag rückt, sagt der Text nicht; der im Beschluss genannte Kalendertag ist maßgeblich. Ohne Beleg bleibt der
-  Zeitraum bis zum nächsten Werktag offen (`fristOffen`).
+* Ob das Ende der Jahresfrist des § 55 an einem freien Tag rückt, sagt der Text nicht. Gerechnet wird das Rücken (OGH 5 Ob 56/22d teilt die
+  Beurteilung des Rekursgerichts, die das ausspricht, die Frist endete dort aber an einem Freitag: mitgesagt; dazu der Rechtssatz RS0060996), beim Karfreitag offen (`fristGB`).
 * § 57 Abs 1 nennt die Einverleibung der Veräußerung, Zession oder Löschung, nicht der Verpfändung; dort ist offen.
 
 ## Befunde
 
 * **Ein Jahr, auch am 29. Februar (`jahresfrist_55`).**
 * **Ohne Vorlage kein Rang (`ohne_vorlage_kein_rang`):** Ausgenommen die Namensrangordnung (§ 57a).
-* **Konkurs am selben Tag (`insolvenz_gleicher_tag`):** Nur eine vor dem Eröffnungstag errichtete Urkunde.
+* **Insolvenz am selben Tag (`insolvenz_gleicher_tag`):** Nur eine vor dem Eröffnungstag errichtete Urkunde. Vor dem 1. August 2010 beschränkt nur der Konkurs.
 * **Löschung binnen 14 Tagen (`loeschungsgesuch_14_tage`).**
+* **Freie Endtage (`jahresfrist_freier_tag`):** Das Ende rückt auf den nächsten Werktag; für § 55 nur mitgesagt (5 Ob 56/22d).
 
 ## Annahmen
 
 * Der Tag, an dem die Frist endet, ist der im Beschluss genannte; fehlt er in der Eingabe, ein Jahr nach der Bewilligung (§ 902 Abs 2 ABGB: gleicher Tag, fehlt er,
   Monatsletzter).
 * ‚Beeinträchtigt‘ und ‚ohne Zustimmung erwirkbar‘ sind `Wertung`en.
+
+## Mutationstest
+
+Nach den Review-Befunden mit `tools/mutiere.py -j 1`, nur die geänderten Definitionen (`gesuchInFrist55`, `insolvenz56`, `anmerkungUnwirksam57`, `loeschungVorFristablauf57`): 33 Mutanten, 33 gültig,
+33 getötet, 0 überlebt, 0 ungültig.
 
 ## Nicht modelliert
 
@@ -106,11 +114,11 @@ def fristEnde55 (bewilligung : Datum) (imBeschlussGenannt : Option Datum) : Datu
   | some t => t
   | none => Datum.plusJahre bewilligung 1
 
-/-- §§ 55 Satz 1 und 56 Abs 1 Satz 1: Ist ein Gesuch an diesem Tag noch innerhalb der Frist? Bis zum genannten Tag ja, auf einem freien Tag danach bis zum
-    nächsten Werktag offen, danach nein.
+/-- §§ 55 Satz 1 und 56 Abs 1 Satz 1: Ist ein Gesuch an diesem Tag (Einlangen beim Gericht) noch innerhalb der Frist? Bis zum genannten Tag ja; ein freier
+    letzter Tag rückt auf den nächsten Werktag (bei § 55 mitgesagt von OGH 5 Ob 56/22d; `fristGB` mit dem Rechtssatz RS0060996); danach nein.
     * Stelle § 55 Satz 1, § 56 Abs 1 Satz 1. -/
 def gesuchInFrist55 (bewilligung : Datum) (imBeschlussGenannt : Option Datum) (gesuch : Datum) : Wertung :=
-  fristOffen (fristEnde55 bewilligung imBeschlussGenannt) gesuch
+  fristGB (fristEnde55 bewilligung imBeschlussGenannt) gesuch
 
 /-- § 56 Abs 1 (mit § 57a Abs 1 Satz 2): Kommt der Eintragung die angemerkte Rangordnung zu? Sie muss bewilligt sein, das Gesuch in der Frist
     (`gesuchInFrist55`), und die Ausfertigung des Beschlusses vorgelegt, ausgenommen die Namensrangordnung (`GBG.RangordnungGesuch.vorlageErforderlich57a`).
@@ -128,24 +136,27 @@ def hindertSpaetereVerfuegung56 (nachDemAnsuchenUmAnmerkung : Bool) : Wertung :=
 
 /-- Wie über das Gesuch bei eröffnetem Insolvenzverfahren zu entscheiden ist (§ 56 Abs 3). -/
 inductive Insolvenzfolge where
-  /-- Kein Insolvenzverfahren vor der Überreichung: § 56 Abs 3 beschränkt nichts. -/
+  /-- Kein Insolvenzverfahren (vor dem 1. August 2010: kein Konkurs) vor der Überreichung: § 56 Abs 3 beschränkt nichts. -/
   | keineBeschraenkung
   /-- Die Eintragung kann bewilligt werden. -/
   | bewilligbar
-  /-- Nach der Insolvenzordnung zu beurteilen (Satz 2). -/
+  /-- Nach der Insolvenzordnung (vor dem 1. Juli 2010: Konkursordnung) zu beurteilen (Satz 2). -/
   | nachInsolvenzordnung
   deriving DecidableEq, Repr
 
 /-- § 56 Abs 3: Wird vor der Überreichung des Eintragungsgesuches ein Insolvenzverfahren eröffnet, ist nur zu bewilligen, wenn die Urkunde schon vor dem Tag
     der Eröffnung ausgefertigt war und der Tag durch gerichtliche oder notarielle Beglaubigung dargetan ist (nach RS0060935 genügt ein Beglaubigungsvermerk vor
-    dem Eröffnungstag); sonst gilt die Insolvenzordnung. Eröffnung nach oder am Tag der Überreichung: nicht Abs 3.
+    dem Eröffnungstag); sonst gilt die Insolvenzordnung. Eröffnung nach oder am Tag der Überreichung: nicht Abs 3. `konkurs`: das eröffnete Verfahren ist ein
+    Konkurs; für Überreichungen vor dem 1. August 2010 (§ 56 alt, `NOR12025571`, `NOR40118685`: ‚verfällt … in Konkurs‘) beschränkt nur er.
     @key 10001941/p56/abs3/satz1
     @key 10001941/p56/abs3/satz2 -/
-def insolvenz56 (eroeffnung : Option Datum) (ueberreichung urkundeAusgefertigt : Datum) (tagBeglaubigtDargetan : Bool) : Insolvenzfolge :=
+def insolvenz56 (eroeffnung : Option Datum) (konkurs : Bool) (ueberreichung urkundeAusgefertigt : Datum) (tagBeglaubigtDargetan : Bool) :
+    Insolvenzfolge :=
   match eroeffnung with
   | none => .keineBeschraenkung
   | some e =>
-    if !Datum.lt e ueberreichung then .keineBeschraenkung
+    if !neuesRecht .august2010 ueberreichung && !konkurs then .keineBeschraenkung
+    else if !Datum.lt e ueberreichung then .keineBeschraenkung
     else if Datum.lt urkundeAusgefertigt e && tagBeglaubigtDargetan then .bewilligbar
     else .nachInsolvenzordnung
 
@@ -162,27 +173,31 @@ def zuLoeschen57 (vorgangNachSatz1 partei nachAnmerkungsgesuch : Bool) (ohneZust
     RS0060952 der Vormerkungsbewilligung); ein freier Endtag rückt (`fristGB`).
     @key 10001941/p57/abs1/satz2 -/
 def loeschungsgesuch57InFrist (rechtskraft gesuch : Datum) : Wertung :=
-  fristGB (AustrianLawLean.GBG.Rechtfertigung.tageSpaeter rechtskraft 14) gesuch
+  fristGB (tageSpaeter rechtskraft 14) gesuch
 
 /-- § 57 Abs 2: Was vom angemerkten Betrag bleibt am Ende der Frist unerschöpft (‚soweit‘)?
     * Stelle § 57 Abs 2. -/
 def unerschoepft57 (angemerkterBetrag genutzt : Nat) : Nat := angemerkterBetrag - genutzt
 
-/-- § 57 Abs 2: Wird die Anmerkung unwirksam und ist sie von Amts wegen zu löschen? Erst nach Ablauf der Frist: wenn das Gesuch nicht vor ihrem Ende
-    angebracht wurde oder der angemerkte Betrag (`betrag`; ohne Betrag `none`) nicht erschöpft ist. Die Rechtzeitigkeit kommt aus `gesuchInFrist55`.
+/-- § 57 Abs 2: Wird die Anmerkung unwirksam und ist sie von Amts wegen zu löschen? Vor Ablauf der Frist nicht. Nach dem Ablauf ja, wenn das Gesuch nicht vor
+    ihrem Ende angebracht wurde oder der angemerkte Betrag (`betrag`; ohne Betrag `none`) nicht erschöpft ist; sonst offen (Abs 2 nennt nur diese beiden Fälle,
+    nach Fristablauf ist die Anmerkung nach § 55 ohnehin unwirksam). Die Rechtzeitigkeit kommt aus `gesuchInFrist55`.
     @key 10001941/p57/abs2 -/
 def anmerkungUnwirksam57 (fristAbgelaufen : Bool) (gesuchRechtzeitig : Wertung) (betrag : Option Nat) (genutzt : Nat) : Wertung :=
   if !fristAbgelaufen then .nein
-  else Wertung.oder (Wertung.nicht gesuchRechtzeitig)
-    (Wertung.ofBool (match betrag with
-      | none => false
-      | some b => 0 < unerschoepft57 b genutzt))
+  else if Wertung.oder (Wertung.nicht gesuchRechtzeitig)
+      (Wertung.ofBool (match betrag with
+        | none => false
+        | some b => 0 < unerschoepft57 b genutzt)) = .ja then .ja
+  else .offen
 
 /-- § 57 Abs 3: Kann die Löschung vor Ablauf der Frist bewilligt werden? Nur mit Vorlage der Ausfertigung; liegt sie vor, ist der über den Rang Verfügende
-    (RS0060880) berechtigt, andere offen.
+    (RS0060880) berechtigt, andere offen. Bei der Rangordnung zugunsten einer bestimmten Person (`namensrangordnung`) entscheidet § 57 Abs 3 nicht allein: offen;
+    ab 1. Oktober 2020 verlangt § 57a Abs 2a die beglaubigten Zustimmungen beider (`GBG.RangordnungGesuch.loeschungsantrag57a`).
     @key 10001941/p57/abs3 -/
-def loeschungVorFristablauf57 (ausfertigungVorgelegt vonVerfuegungsberechtigtem : Bool) : Wertung :=
-  if !ausfertigungVorgelegt then .nein else if vonVerfuegungsberechtigtem then .ja else .offen
+def loeschungVorFristablauf57 (namensrangordnung ausfertigungVorgelegt vonVerfuegungsberechtigtem : Bool) : Wertung :=
+  if namensrangordnung then .offen
+  else if !ausfertigungVorgelegt then .nein else if vonVerfuegungsberechtigtem then .ja else .offen
 
 /-- § 55: Bewilligt am 10. 3. 2025, Ende am 10. 3. 2026 (ein Dienstag): an diesem Tag ja, am Tag danach nein; bewilligt am 29. 2. 2028, Ende am
     28. 2. 2029; der im Beschluss genannte Tag geht vor. -/
@@ -193,9 +208,9 @@ theorem jahresfrist_55 :
       fristEnde55 ⟨2025, 3, 10⟩ (some ⟨2026, 3, 9⟩) = ⟨2026, 3, 9⟩ ∧
       gesuchInFrist55 ⟨2025, 3, 10⟩ (some ⟨2026, 3, 9⟩) ⟨2026, 3, 10⟩ = .nein := by decide
 
-/-- § 55: Endet die Frist an einem Samstag (7. 3. 2026), ist der Montag offen und der Dienstag zu spät. -/
+/-- § 55: Endet die Frist an einem Samstag (7. 3. 2026), ist der Montag rechtzeitig und der Dienstag zu spät. -/
 theorem jahresfrist_freier_tag :
-    gesuchInFrist55 ⟨2025, 3, 7⟩ none ⟨2026, 3, 9⟩ = .offen ∧ gesuchInFrist55 ⟨2025, 3, 7⟩ none ⟨2026, 3, 10⟩ = .nein := by decide
+    gesuchInFrist55 ⟨2025, 3, 7⟩ none ⟨2026, 3, 9⟩ = .ja ∧ gesuchInFrist55 ⟨2025, 3, 7⟩ none ⟨2026, 3, 10⟩ = .nein := by decide
 
 /-- § 56 Abs 1: Ohne Vorlage kein Rang, außer bei der Namensrangordnung; ohne Bewilligung nie. -/
 theorem ohne_vorlage_kein_rang :
@@ -207,13 +222,17 @@ theorem ohne_vorlage_kein_rang :
 theorem spaetere_verfuegung_hindert_nicht :
     hindertSpaetereVerfuegung56 true = .nein ∧ hindertSpaetereVerfuegung56 false = .offen := by decide
 
-/-- § 56 Abs 3: Eröffnung am 10. 5., Überreichung am 20. 5.: Urkunde vom 9. 5. beglaubigt bewilligbar, vom 10. 5. nicht; ohne Beglaubigung nicht. -/
+/-- § 56 Abs 3: Eröffnung am 10. 5., Überreichung am 20. 5.: Urkunde vom 9. 5. beglaubigt bewilligbar, vom 10. 5. nicht; ohne Beglaubigung nicht. Vor dem
+    1. 8. 2010 beschränkt nur der Konkurs: am 31. 7. 2010 nicht ein anderes Verfahren, am 1. 8. 2010 schon. -/
 theorem insolvenz_gleicher_tag :
-    insolvenz56 (some ⟨2026, 5, 10⟩) ⟨2026, 5, 20⟩ ⟨2026, 5, 9⟩ true = .bewilligbar ∧
-      insolvenz56 (some ⟨2026, 5, 10⟩) ⟨2026, 5, 20⟩ ⟨2026, 5, 10⟩ true = .nachInsolvenzordnung ∧
-      insolvenz56 (some ⟨2026, 5, 10⟩) ⟨2026, 5, 20⟩ ⟨2026, 5, 9⟩ false = .nachInsolvenzordnung ∧
-      insolvenz56 (some ⟨2026, 5, 20⟩) ⟨2026, 5, 20⟩ ⟨2026, 5, 25⟩ false = .keineBeschraenkung ∧
-      insolvenz56 none ⟨2026, 5, 20⟩ ⟨2026, 5, 25⟩ false = .keineBeschraenkung := by decide
+    insolvenz56 (some ⟨2026, 5, 10⟩) true ⟨2026, 5, 20⟩ ⟨2026, 5, 9⟩ true = .bewilligbar ∧
+      insolvenz56 (some ⟨2026, 5, 10⟩) true ⟨2026, 5, 20⟩ ⟨2026, 5, 10⟩ true = .nachInsolvenzordnung ∧
+      insolvenz56 (some ⟨2026, 5, 10⟩) false ⟨2026, 5, 20⟩ ⟨2026, 5, 9⟩ false = .nachInsolvenzordnung ∧
+      insolvenz56 (some ⟨2026, 5, 20⟩) true ⟨2026, 5, 20⟩ ⟨2026, 5, 25⟩ false = .keineBeschraenkung ∧
+      insolvenz56 none true ⟨2026, 5, 20⟩ ⟨2026, 5, 25⟩ false = .keineBeschraenkung ∧
+      insolvenz56 (some ⟨2010, 7, 1⟩) false ⟨2010, 7, 31⟩ ⟨2010, 6, 1⟩ false = .keineBeschraenkung ∧
+      insolvenz56 (some ⟨2010, 7, 1⟩) true ⟨2010, 7, 31⟩ ⟨2010, 6, 1⟩ false = .nachInsolvenzordnung ∧
+      insolvenz56 (some ⟨2010, 7, 1⟩) false ⟨2010, 8, 1⟩ ⟨2010, 6, 1⟩ false = .nachInsolvenzordnung := by decide
 
 /-- § 57 Abs 1 Satz 1. -/
 theorem zwischeneintragungen_57 :
@@ -226,14 +245,16 @@ theorem loeschungsgesuch_14_tage :
     loeschungsgesuch57InFrist ⟨2026, 12, 1⟩ ⟨2026, 12, 15⟩ = .ja ∧ loeschungsgesuch57InFrist ⟨2026, 12, 1⟩ ⟨2026, 12, 16⟩ = .nein ∧
       loeschungsgesuch57InFrist ⟨2026, 12, 6⟩ ⟨2026, 12, 21⟩ = .ja := by decide
 
-/-- § 57 Abs 2: Teilweise ausgenützter Betrag ist unerschöpft; vor Fristende nie unwirksam. -/
+/-- § 57 Abs 2: Teilweise ausgenützter Betrag ist unerschöpft; vor Fristende nie unwirksam; nach Ablauf bei rechtzeitigem Gesuch und erschöpftem Betrag offen. -/
 theorem anmerkung_unwirksam_57 :
     anmerkungUnwirksam57 false .nein (some 100) 0 = .nein ∧ anmerkungUnwirksam57 true .nein none 0 = .ja ∧
-      anmerkungUnwirksam57 true .ja (some 100) 100 = .nein ∧ anmerkungUnwirksam57 true .ja (some 100) 99 = .ja ∧
-      anmerkungUnwirksam57 true .ja none 0 = .nein ∧ anmerkungUnwirksam57 true .offen (some 100) 100 = .offen := by decide
+      anmerkungUnwirksam57 true .ja (some 100) 100 = .offen ∧ anmerkungUnwirksam57 true .ja (some 100) 99 = .ja ∧
+      anmerkungUnwirksam57 true .ja none 0 = .offen ∧ anmerkungUnwirksam57 true .offen (some 100) 100 = .offen := by decide
 
 /-- § 57 Abs 3. -/
 theorem loeschung_nur_mit_ausfertigung :
-    loeschungVorFristablauf57 false true = .nein ∧ loeschungVorFristablauf57 true true = .ja ∧ loeschungVorFristablauf57 true false = .offen := by decide
+    loeschungVorFristablauf57 false false true = .nein ∧ loeschungVorFristablauf57 false true true = .ja ∧
+      loeschungVorFristablauf57 false true false = .offen ∧ loeschungVorFristablauf57 true true true = .offen ∧
+      loeschungVorFristablauf57 true false true = .offen := by decide
 
 end AustrianLawLean.GBG.RangordnungWirkung

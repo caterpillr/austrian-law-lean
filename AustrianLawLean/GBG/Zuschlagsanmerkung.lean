@@ -38,7 +38,12 @@ Keine.
 
 ## Annahmen
 
-* Der Ausgang der Anfechtung ist eine Eingabe.
+* Der Ausgang der Anfechtung ist eine Eingabe; ebenso, ob eine Eintragung gegen den bisherigen Eigentümer geht.
+
+## Mutationstest
+
+Nach den Review-Befunden mit `tools/mutiere.py -j 1`, nur die geänderten Definitionen (`anmerkungVonAmtsWegen72`, `eintragungNachAnmerkung72`, `loeschung72`): 19 Mutanten, 19 gültig,
+19 getötet, 0 überlebt, 0 ungültig.
 
 ## Nicht modelliert
 
@@ -49,18 +54,23 @@ Keine Rechtsauskunft. Siehe README.
 
 -- Modultabelle: § 72 GBG (§ 73 nur zitiert), OGH RS0117693 | `nach_zuschlag_nur_bedingt`, `loeschung_nach_versteigerung`
 
-/-! @nicht-modelliert 10001941/p72/abs1: Amtswegige Verfügung der Anmerkung durch das Versteigerungsgericht, Zuständigkeit (EO-Module).
-    @nicht-modelliert 10001941/p73/t1: Verweis auf andere Gesetze ohne eigene Rechtsfolge. -/
+/-! @nicht-modelliert 10001941/p73/t1: Verweis auf andere Gesetze ohne eigene Rechtsfolge. -/
 
 namespace AustrianLawLean.GBG.Zuschlagsanmerkung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
+/-- § 72 Abs 1: Ist die Anmerkung des Vollzugs der Zwangsversteigerung von Amts wegen zu verfügen? Vom Gericht, bei dem die Versteigerung vollzogen worden
+    ist; für andere Gerichte und vor dem Vollzug sagt Abs 1 nichts.
+    @key 10001941/p72/abs1 -/
+def anmerkungVonAmtsWegen72 (versteigerungVollzogen beiDiesemGericht : Bool) : Wertung := if versteigerungVollzogen && beiDiesemGericht then .ja else .offen
+
 /-- § 72 Abs 2: Bewirkt eine weitere Eintragung gegen den bisherigen Eigentümer nach der Anmerkung ein Recht? Nur wenn die Versteigerung für unwirksam erklärt
-    wird (`none`: noch nicht entschieden); zu früheren sagt Abs 2 nichts.
+    wird (`none`: noch nicht entschieden); zu früheren und zu Eintragungen, die nicht gegen den bisherigen Eigentümer gehen (etwa gegen den Ersteher), sagt Abs 2
+    nichts.
     @key 10001941/p72/abs2 -/
-def eintragungNachAnmerkung72 (nachDerAnmerkung : Bool) (versteigerungUnwirksam : Option Bool) : Wertung :=
-  if !nachDerAnmerkung then .offen
+def eintragungNachAnmerkung72 (gegenBisherigenEigentuemer nachDerAnmerkung : Bool) (versteigerungUnwirksam : Option Bool) : Wertung :=
+  if !gegenBisherigenEigentuemer || !nachDerAnmerkung then .offen
   else match versteigerungUnwirksam with
     | some b => .ofBool b
     | none => .offen
@@ -75,18 +85,20 @@ inductive Anfechtung72 where
 /-- § 72 Abs 3: Werden auf Ansuchen der Beteiligten die nach der Anmerkung gegen den bisherigen Eigentümer erwirkten Eintragungen (und die auf sie bezogenen)
     gelöscht? Wenn die Anfechtung nicht erfolgt oder endgültig abgewiesen ist.
     @key 10001941/p72/abs3 -/
-def loeschung72 (anfechtung : Anfechtung72) (ansuchen nachDerAnmerkung : Bool) : Bool :=
-  ansuchen && nachDerAnmerkung && anfechtung != .haengtOderErfolgreich
+def loeschung72 (anfechtung : Anfechtung72) (ansuchen gegenBisherigenEigentuemer nachDerAnmerkung : Bool) : Bool :=
+  ansuchen && gegenBisherigenEigentuemer && nachDerAnmerkung && anfechtung != .haengtOderErfolgreich
 
 /-- § 72 Abs 2. -/
 theorem nach_zuschlag_nur_bedingt :
-    eintragungNachAnmerkung72 true (some true) = .ja ∧ eintragungNachAnmerkung72 true (some false) = .nein ∧
-      eintragungNachAnmerkung72 true none = .offen ∧ eintragungNachAnmerkung72 false (some false) = .offen := by decide
+    eintragungNachAnmerkung72 true true (some true) = .ja ∧ eintragungNachAnmerkung72 true true (some false) = .nein ∧
+      eintragungNachAnmerkung72 true true none = .offen ∧ eintragungNachAnmerkung72 true false (some false) = .offen ∧
+      eintragungNachAnmerkung72 false true (some false) = .offen ∧ anmerkungVonAmtsWegen72 true true = .ja ∧
+      anmerkungVonAmtsWegen72 true false = .offen ∧ anmerkungVonAmtsWegen72 false true = .offen := by decide
 
 /-- § 72 Abs 3. -/
 theorem loeschung_nach_versteigerung :
-    loeschung72 .nichtErfolgt true true = true ∧ loeschung72 .endgueltigAbgewiesen true true = true ∧
-      loeschung72 .haengtOderErfolgreich true true = false ∧ loeschung72 .nichtErfolgt false true = false ∧
-      loeschung72 .nichtErfolgt true false = false := by decide
+    loeschung72 .nichtErfolgt true true true = true ∧ loeschung72 .endgueltigAbgewiesen true true true = true ∧
+      loeschung72 .haengtOderErfolgreich true true true = false ∧ loeschung72 .nichtErfolgt false true true = false ∧
+      loeschung72 .nichtErfolgt true true false = false ∧ loeschung72 .nichtErfolgt true false true = false := by decide
 
 end AustrianLawLean.GBG.Zuschlagsanmerkung

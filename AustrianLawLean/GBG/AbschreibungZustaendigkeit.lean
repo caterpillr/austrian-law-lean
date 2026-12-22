@@ -1,4 +1,4 @@
-import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.GBG.Grundbuchsfristen
 
 /-!
 # Abschreibung, Zuständigkeit und Eintragung nur auf Ansuchen (GBG §§ 74, 75, 76)
@@ -15,6 +15,8 @@ Zitate:
   * § 75 Abs 2 Satz 2: „Die Vorschriften über das Verfahren außer Streitsachen sind, soweit in diesem Gesetz nichts anderes bestimmt wird, ergänzend heranzuziehen.“
 * **§ 76 GBG:**
   * § 76: „Das Grundbuchsgericht ordnet, außer den in diesem oder in einem anderen Gesetz bestimmten Fällen, Eintragungen nicht von Amts wegen, sondern nur auf Ansuchen von Parteien oder Behörden an.“
+
+**Normgeschichte des § 75** (`NOR12025590`, bis 31. Dezember 2004): die Bestimmung hatte keinen Absatz 2 (Verfahrensart).
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -47,6 +49,11 @@ Keine.
 
 * Ob ein gesetzlicher Ausnahmefall vorliegt, ist eine Eingabe.
 
+## Mutationstest
+
+Nach den Review-Befunden mit `tools/mutiere.py -j 1`, nur die geänderten Definitionen (`ausserStreit75`): 5 Mutanten, 5 gültig,
+5 getötet, 0 überlebt, 0 ungültig.
+
 ## Nicht modelliert
 
 Das Liegenschaftsteilungsgesetz, die Zuständigkeitsausnahmen im Einzelnen (etwa § 16 LiegTeilG).
@@ -61,7 +68,9 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.GBG.AbschreibungZustaendigkeit
 
+open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.GBG.Grundbuchsfristen (neuesRecht)
 
 /-- § 74 Abs 1: Ist die Abschreibung eines Bestandteiles (und seine Zuschreibung oder neue Einlage) zulässig? Notwendig: genaue Bezeichnung (nötigenfalls mit
     Plan) und Urkunden nach den Erfordernissen der Eigentumseinverleibung; sind beide erfüllt, entscheidet § 74 nicht allein.
@@ -74,14 +83,11 @@ def abschreibung74 (genauBezeichnet urkundenWieFuerEigentum : Bool) : Wertung :=
 def gerichtRichtig75 (beimGerichtDerEinlage gesetzlicheAusnahme : Bool) : Wertung :=
   if gesetzlicheAusnahme then .offen else .ofBool beimGerichtDerEinlage
 
-/-- § 75 Abs 2 Satz 1: Verfahrensart. -/
-inductive Verfahrensart where
-  | ausserStreit
-  deriving DecidableEq, Repr
-
-/-- § 75 Abs 2 Satz 1: In Angelegenheiten dieses Gesetzes entscheidet das Grundbuchsgericht außer Streitsachen.
+/-- § 75 Abs 2 Satz 1: Entscheidet das Grundbuchsgericht in dieser Angelegenheit im Verfahren außer Streitsachen? In Angelegenheiten dieses Gesetzes ab dem
+    1. 1. 2005 (BGBl. I Nr. 112/2003) ja; die frühere Fassung (`NOR12025590`) hat Abs 2 nicht, und für andere Angelegenheiten sagt er nichts.
     @key 10001941/p75/abs2/satz1 -/
-def verfahrensart75 (angelegenheitNachDiesemGesetz : Bool) : Option Verfahrensart := if angelegenheitNachDiesemGesetz then some .ausserStreit else none
+def ausserStreit75 (tag : Datum) (angelegenheitNachDiesemGesetz : Bool) : Wertung :=
+  if angelegenheitNachDiesemGesetz && neuesRecht .jaenner2005 tag then .ja else .offen
 
 /-- § 76: Darf das Gericht die Eintragung anordnen? Ohne Ansuchen einer Partei oder Behörde nicht, außer im gesetzlich bestimmten Fall; die übrigen
     Voraussetzungen bleiben offen.
@@ -96,7 +102,7 @@ theorem abschreibung_nur_bei_bezeichnung_und_urkunden :
 /-- § 75. -/
 theorem zustaendiges_gericht :
     gerichtRichtig75 true false = .ja ∧ gerichtRichtig75 false false = .nein ∧ gerichtRichtig75 false true = .offen ∧
-      verfahrensart75 true = some .ausserStreit ∧ verfahrensart75 false = none := by decide
+      ausserStreit75 ⟨2005, 1, 1⟩ true = .ja ∧ ausserStreit75 ⟨2004, 12, 31⟩ true = .offen ∧ ausserStreit75 ⟨2026, 1, 1⟩ false = .offen := by decide
 
 /-- § 76. -/
 theorem ohne_ansuchen_keine_eintragung :
