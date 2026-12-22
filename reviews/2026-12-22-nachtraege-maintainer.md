@@ -65,3 +65,7 @@ Geänderte Module samt Aufrufern mit `--wfail` gebaut; Quellen-, Zitate-, Hinwei
 | `richtwertAb2026` | 18 / 18 / 18 / 0 |
 
 Die zwei Überlebenden im GKTG (`einzelgebuehr`, `zuschlag21`) vertauschen die Argumente von `vH`; `vH p betrag` rechnet mit dem Produkt, die Mutanten sind gleichwertig.
+
+## Gate
+
+Volles Gate auf `b1b26628` (22. 12. 2026): alle 18 Prüfungen grün, einschließlich der Negativkontrollen.
