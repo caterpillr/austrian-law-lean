@@ -8,14 +8,18 @@ import AustrianLawLean.EO.Zustaendigkeit5b
 
 Die gemeinsamen Bausteine der §§ 438 bis 453: was eine anfechtbare Rechtshandlung ist (auch eine Unterlassung), wann die Anfechtung befriedigungstauglich ist, die relative Wirkung, die nach § 438 Satz 2 anzuwendenden §§ 36, 38 und 42 IO (hier nur gerechnet, soweit die EO sie anwendbar macht) und die nahen Angehörigen des § 32 IO als rechnende Funktion (mit § 43 EPG für eingetragene Partner). Außerdem der Typ der Kenntnis (`Kenntnis439`), den die §§ 439 und 447 brauchen. Seit BGBl. I Nr. 86/2021 (in Kraft seit 1. 7. 2021) steht die Anfechtung in der EO; davor die AnfO.
 
+**Übergangsrecht (§ 502 Abs 8 EO, `NOR40237142`):** Die §§ 438 ff gelten nur für Rechtshandlungen nach dem 30. Juni 2021. Für frühere Handlungen gilt weiter das alte Recht (AnfO, Folgerung aus dem Umkehrschluss; nicht modelliert), auch wenn erst heute angefochten wird. `voraussetzungen438` prüft das mit `nachStichtag502` und ergibt sonst ‚nicht geregelt‘. **Annahme für alle übrigen Funktionen dieses Moduls** (Rechtshandlung, Tauglichkeit, Wirkung, Rechtsnachfolger, Aufrechnung, nahe Angehörige): Die Rechtshandlung liegt nach dem 30. Juni 2021.
+
 Fassung: RIS, geltende Fassung vom 22. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 438 (`NOR40233968`).
 
-Verweisziele außerhalb der Fassung: IO (Gesetzesnummer `10001736`) § 32 (`NOR40236904`), § 36 (`NOR40236908`), § 38 (`NOR40236910`), § 42 (`NOR40236914`); EPG (Gesetzesnummer `20006586`) § 43 (`NOR40233249`). Frühere Anfechtungsordnung (außer Kraft seit 30. 6. 2021): §§ 1, 4, 7, 11, 16 (`NOR12023207`, `NOR40073685`, `NOR12023213`, `NOR12023217`, `NOR12023222`).
+Verweisziele außerhalb der Fassung: IO (Gesetzesnummer `10001736`) § 32 (`NOR40236904`), § 36 (`NOR40236908`), § 38 (`NOR40236910`), § 42 (`NOR40236914`); EPG (Gesetzesnummer `20006586`) § 43 (`NOR40233249`). Übergangsrecht: § 502 Abs 8 EO (`NOR40237142`; nur dieser Absatz). Frühere Anfechtungsordnung (außer Kraft seit 30. 6. 2021): §§ 1, 4, 7, 11, 16 (`NOR12023207`, `NOR40073685`, `NOR12023213`, `NOR12023217`, `NOR12023222`).
 
 Zitate:
 * **§ 438 EO:**
   * § 438 Satz 1: „Rechtshandlungen, die das Vermögen eines Schuldners betreffen, können außerhalb des Insolvenzverfahrens nach den folgenden Bestimmungen zum Zweck der Befriedigung eines Gläubigers angefochten und diesem gegenüber als unwirksam erklärt werden.“
   * § 438 Satz 2: „§§ 36, 38 und 42 IO sind anzuwenden.“
+* **Übergangsrecht:**
+  * § 502 Abs 8 EO: „Die Bestimmungen des Fünften Teils (Anfechtung) sind auf Rechtshandlungen nach dem 30. Juni 2021 anzuwenden.“
 * **IO (Verweisziele):**
   * § 32 Abs 1 Satz 1: „Als nahe Angehörige sind der Ehegatte und Personen anzusehen, die mit dem Schuldner oder dessen Ehegatten in gerader Linie oder bis zum vierten Grad der Seitenlinie verwandt oder verschwägert sind, ferner Wahl- und Pflegekinder sowie Personen, die mit dem Schuldner in außerehelicher Gemeinschaft leben.“
   * § 32 Abs 1 Satz 2: „Außereheliche Verwandtschaft ist der ehelichen gleichzustellen.“
@@ -33,7 +37,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abfrage „EO §438“ (Justiz, 22. Dezember 2026): 11 Treffer, die ersten zehn gelesen. Abfragen zu den früheren Bestimmungen der AnfO (heutige Fundstellen: § 1 → § 438, §§ 4, 7, 11, 16 → § 32, § 36, § 38, § 42 IO), jeweils Justiz: § 1 (49 Treffer, die ersten zehn gelesen), § 4 (1 Treffer), § 7 (6 Treffer), § 11 (4 Treffer), § 16 (1 Treffer). Zur Beweislast außerdem zwei Sätze aus der Abfrage zu § 2 AnfO (84 Treffer, erste zehn gelesen, sonst in `Anfechtungsgruende439`). VwGH und VfGH: nicht abgefragt.
 
-Wortlautvergleich zur Fortgeltung: § 1 AnfO stimmt mit § 438 Satz 1 überein bis auf ‚außerhalb des Konkurses‘ (heute ‚außerhalb des Insolvenzverfahrens‘); § 7 AnfO mit § 36 IO; § 11 Abs 1 und 2 AnfO mit § 38 IO (Abs 3 steht heute in § 444 Abs 3 EO); § 16 AnfO nannte eine ‚Gegenforderung‘ statt einer ‚Forderung‘; § 4 AnfO stimmt in Abs 1 mit § 32 Abs 1 IO überein, Abs 2 stellte auf das letzte Jahr vor der anfechtbaren Rechtshandlung ab (Befund). Fassungsgeschichte vor dem letzten Wortlaut der AnfO nicht gelesen.
+Wortlautvergleich zur Fortgeltung: § 1 AnfO stimmt mit § 438 Satz 1 überein bis auf ‚außerhalb des Konkurses‘ (heute ‚außerhalb des Insolvenzverfahrens‘); § 7 AnfO mit § 36 IO; § 11 Abs 1 und 2 AnfO mit § 38 IO (Abs 3 steht heute in § 444 Abs 3 EO); § 16 AnfO nannte eine ‚Gegenforderung‘ statt einer ‚Forderung‘; § 4 AnfO stimmt in Abs 1 mit § 32 Abs 1 IO überein, Abs 2 stellte auf das letzte Jahr vor der anfechtbaren Rechtshandlung ab (Befund). Fassungsgeschichte vor dem letzten Wortlaut der AnfO nicht gelesen. Für Rechtshandlungen bis 30. Juni 2021 sind die Rechtssätze zur AnfO unmittelbar einschlägig, für spätere nur über diesen Vergleich.
 
 * § 438, OGH **RS0050318** (`ECLI:AT:OGH0002:1973:RS0050318`, 1Ob144/73; 3Ob558/76; 3Ob584/84; 8Ob636/85; 8Ob523/87; 2Ob507/92; 1Ob617/93; 7Ob66/97z; 5Ob65/00w; 5Ob196/00k; 1Ob295/01s; 7Ob153/04g; 1Ob186/04s; 3Ob233/15h; 3Ob204/16w; 3Ob174/17k; 17Ob7/22m; 17Ob5/23v; 17Ob19/25f; 2026-02-25): »Ein Begehren, zwischen dem Anfechtungsgegner und dem Schuldner gesetzte Rechtshandlungen dem Kläger gegenüber als unwirksam zu erklären, ist verfehlt (JBl 1954,464). § 12 AnfO lässt keinen Raum für eine bloße Feststellungsklage; eine Klage; die nur den Ausspruch der Unwirksamkeit einer Rechtshandlung des Anfechtungsgegners begehrt, ist unzulässig und nicht geeignet, die im Gesetz vorgesehene Anfechtungsfrist zu wahren. Für die Geltendmachung der Anfechtung durch Klage, deren Inhaltserfordernisse § 12 AnfO umschreibt, ist bloß die Leistungsklage zulässig (vgl Bartsch - Pollak II, 569 Anmerkung 3 und 4 sowie 570 Anmerkung 7 zu § 12 AnfO, SZ 3/114, SZ 11/262, SZ 12/69).« Einordnung: Anfechtungsklage (§ 446), nicht dieses Modul; zur Klage nach der früheren Anfechtungsordnung (AnfO), §§ 1 und 12.
 * § 438, OGH **RS0109822** (`ECLI:AT:OGH0002:1998:RS0109822`, 2Ob2145/96x; 7Ob153/04g; 17Ob19/25f; 2026-02-25): »Die Behauptung der Befriedigungsuntauglichkeit ist ein Teil der Behauptung des Fehlens einer Benachteiligung; da es sich hiebei um eine rechtsvernichtende Einrede handelt, treffen Behauptungslast und Beweislast in diesem Punkt den Anfechtungsgegner.« Einordnung: Beweislast zur Befriedigungstauglichkeit (`beweislast438`, Linie zu Lasten des Gegners); zu § 2 Z 3 AnfO.
@@ -94,10 +98,12 @@ Wortlautvergleich zur Fortgeltung: § 1 AnfO stimmt mit § 438 Satz 1 überein b
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * § 32 Abs 2 IO stellt für frühere Stellungen auf das letzte Jahr vor der Eröffnung des Insolvenzverfahrens ab; außerhalb eines Insolvenzverfahrens (§ 438) gibt es diesen Tag nicht. Lesart ohne Bezugstag (frühere Stellungen nicht erfasst) oder, wie früher § 4 Abs 2 AnfO, das letzte Jahr vor der Rechtshandlung (`Lesart32`, `lesart32_nur_beendet`). Eine Lesart mit dem Tag der Anfechtung führt das Modell nicht, weil keine Textstelle sie trägt.
+* Für Rechtshandlungen bis 30. Juni 2021 gilt § 4 Abs 2 AnfO selbst; die Lesarten betreffen nur spätere.
 * § 32 IO nennt den eingetragenen Partner nicht; § 43 Abs 1 Z 8 EPG (NOR40233249) wendet § 32 IO sinngemäß auf eingetragene Partner an, § 439 Z 3 nennt sie selbst. Ob die Verwandten des eingetragenen Partners über § 43 EPG wie die des Ehegatten zählen, ist Folgerung aus ‚sinngemäß‘.
 
 ## Befunde
 
+* Rechtshandlungen bis 30. Juni 2021 erfassen die §§ 438 ff nie, gleich wann angefochten wird (`altfall438_nicht_geregelt`, `stichtag502_beispiele`).
 * Außerhalb eines Insolvenzverfahrens kann die Anfechtung nur bei Befriedigungstauglichkeit und bei einer Rechtshandlung im Sinn des § 36 IO durchdringen (`voraussetzungen438_gdw`, `untauglich438_ausgeschlossen`).
 * Gegenüber anderen als dem anfechtenden Gläubiger bleibt die Handlung wirksam (`relativ438`).
 * Gegen den Erben genügt, dass die Anfechtung gegen den Erblasser begründet ist (`erbe38_gdw`); gegen andere Nachfolger ist sie genau dann zulässig, wenn sie gegen den Vorgänger begründet ist und einer der drei Fälle vorliegt, sonst ausgeschlossen (`nachfolger38_nur`); beim nahen Angehörigen wirkt der dritte Fall, solange die Unkenntnis nicht bewiesen ist (`angehoeriger38_vermutung`).
@@ -108,11 +114,12 @@ Wortlautvergleich zur Fortgeltung: § 1 AnfO stimmt mit § 438 Satz 1 überein b
 * Bei Verwandten und Verschwägerten ist gleichgültig, ob die Verbindung mit dem Schuldner oder dessen Ehegatten besteht (§ 32 Abs 1 Satz 1 IO); außereheliche Verwandtschaft zählt wie eheliche (Satz 2): beides ist kein Parameter.
 * Das Ende einer Stellung am Tag der Rechtshandlung lässt die Reihenfolge offen.
 * Der Tag der nachholbaren Unterlassung: Läuft sie noch, liegt ihr Ende nicht vor der Anfechtung.
+* Eine Unterlassung liegt nach dem 30. Juni 2021 (§ 502 Abs 8), wenn die Handlung danach noch möglich war, auch wenn sie früher begann (Folgerung aus RS0050284: Sie wird so lange begangen, wie die Handlung möglich ist); ist sie bei der Anfechtung noch möglich, zählt deren Tag.
 * Ist die Befriedigungstauglichkeit ungeklärt und die Zugriffsmöglichkeit erweitert, gilt sie vorerst als tauglich (RS0050483), auch gegen die Beweislast des Klägers: das ist die Lesart des Wortes ‚vorerst‘.
 
 ## Mutationstest
 
-`tools/mutiere.py` (22. 12. 2026): 94 Mutanten, 77 gültig, 74 getötet, 3 überlebt, 17 ungültig. Die drei Überlebenden vertauschen die Operanden von `Wertung.oder` bzw. `Wertung.und` (in `rechtshandlung438`, `tauglich438`, `gegenNachfolger38`) und sind gleichwertig. `aufrechnung42` hat keinen gültigen Werkzeug-Mutanten; Handmutanten (alle gebrochen) decken `aufrechnung42_beispiele`, ebenso `lesart32_nur_beendet`, `sichten438_nur_antrag` und `erbe38_gdw`.
+`tools/mutiere.py` (22. 12. 2026): 101 Mutanten, 83 gültig, 80 getötet, 3 überlebt, 18 ungültig. Die drei Überlebenden vertauschen die Operanden von `Wertung.oder` bzw. `Wertung.und` (in `rechtshandlung438`, `tauglich438`, `gegenNachfolger38`) und sind gleichwertig. `aufrechnung42` hat keinen gültigen Werkzeug-Mutanten; Handmutanten (alle gebrochen) decken `aufrechnung42_beispiele`, ebenso `lesart32_nur_beendet`, `sichten438_nur_antrag` und `erbe38_gdw`. Nach dem Review (22. 12. 2026) neu gerechnet; dazu 5 Handmutanten an den geänderten Stellen (`stichtag502`, `nachStichtag502`, `voraussetzungen438`), alle getötet.
 
 ## Nicht modelliert
 
@@ -121,7 +128,7 @@ Wortlautvergleich zur Fortgeltung: § 1 AnfO stimmt mit § 438 Satz 1 überein b
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 438 EO (mit §§ 32, 36, 38, 42 IO), OGH RS0050591, RS0083044, RS0050282 | `voraussetzungen438_gdw`, `nachfolger38_nur`, `tauglich438_regeln`
+-- Modultabelle: § 438 EO (mit §§ 32, 36, 38, 42 IO), OGH RS0050591, RS0083044, RS0050282 | `altfall438_nicht_geregelt`, `voraussetzungen438_gdw`, `nachfolger38_nur`, `tauglich438_regeln`
 
 namespace AustrianLawLean.EO.Rechtshandlung438
 
@@ -370,6 +377,27 @@ theorem massgeblicherTag438_beispiele :
     massgeblicherTag438 .nochNachholbar = none := by
   decide
 
+/-! ## Übergangsrecht (§ 502 Abs 8) -/
+
+/-- Der letzte Tag, für dessen Rechtshandlungen noch das alte Recht gilt: der 30. Juni 2021. -/
+def stichtag502 : Datum := ⟨2021, 6, 30⟩
+
+/-- **§ 502 Abs 8:** Sind die §§ 438 ff auf die Rechtshandlung anzuwenden? Nur, wenn sie nach dem 30. Juni 2021 liegt; der Tag der Anfechtung ist unerheblich. Bei einer Unterlassung zählt der letzte Tag, an dem die Handlung noch möglich war (RS0050284); ist sie noch möglich, wird sie auch am Tag der Anfechtung noch begangen, dann zählt dieser.
+    * @key 10001700/p502/abs8
+    * @nicht-modelliert 10001700/p502/abs1-7: betrifft nicht die Anfechtung (Exekutionsverfahren, Verwalterliste, einstweilige Verfügungen); Übergangsbestimmungen folgen in Paket 25 der EO
+    * @nicht-modelliert 10001700/p502/abs9: betrifft den Sechsten Teil (Vollzugsgebühr, Vergütungen), nicht die Anfechtung -/
+def nachStichtag502 (anfechtung : KalenderTag) (z : Zeitpunkt438) : Bool :=
+  Datum.lt stichtag502 ((massgeblicherTag438 z).getD anfechtung).val
+
+/-- **Grenze § 502 Abs 8:** Handlung am 30. Juni 2021 nein, am 1. Juli 2021 ja, bei Anfechtung lange danach; ebenso das Ende einer Unterlassung; bei der noch nachholbaren Unterlassung entscheidet der Tag der Anfechtung. -/
+theorem stichtag502_beispiele :
+    nachStichtag502 (kt 2026 3 2) (.vorgenommen (kt 2021 6 30)) = false ∧
+    nachStichtag502 (kt 2026 3 2) (.vorgenommen (kt 2021 7 1)) = true ∧
+    nachStichtag502 (kt 2026 3 2) (.unterlassenBis (kt 2021 6 30)) = false ∧
+    nachStichtag502 (kt 2026 3 2) (.unterlassenBis (kt 2021 7 1)) = true ∧
+    nachStichtag502 (kt 2021 6 30) .nochNachholbar = false ∧ nachStichtag502 (kt 2021 7 1) .nochNachholbar = true := by
+  decide
+
 /-! ## Befriedigungstauglichkeit und Benachteiligung -/
 
 /-- Ob die Anfechtung die Befriedigung wenigstens teilweise herbeiführen, erleichtern oder beschleunigen kann (RS0050591), so wie es im Verfahren feststeht. -/
@@ -438,34 +466,44 @@ inductive Verfahrensstand438 where
   | insolvenzEroeffnet
   deriving DecidableEq, Repr
 
-/-- **§ 438 Satz 1:** Liegen die Voraussetzungen vor, unter denen nach den folgenden Bestimmungen angefochten werden kann? Außerhalb eines Insolvenzverfahrens, eine Rechtshandlung, die das Vermögen betrifft, befriedigungstauglich. Untauglichkeit schließt aus (RS0050591); im Insolvenzverfahren regeln die §§ 438 ff nichts. Die Gründe stehen in den §§ 439 und 440.
+/-- **§ 438 Satz 1:** Liegen die Voraussetzungen vor, unter denen nach den folgenden Bestimmungen angefochten werden kann? Außerhalb eines Insolvenzverfahrens, eine Rechtshandlung, die das Vermögen betrifft, befriedigungstauglich. Untauglichkeit schließt aus (RS0050591); im Insolvenzverfahren und für Rechtshandlungen bis 30. Juni 2021 (§ 502 Abs 8, `nachStichtag502`) regeln die §§ 438 ff nichts. Die Gründe stehen in den §§ 439 und 440.
     * @key 10001700/p438/t1/satz1 -/
-def voraussetzungen438 (stand : Verfahrensstand438) (s : Sicht5b) (h : Rechtshandlung438) (tauglich : Wertung) : Ausgang :=
-  if stand = .insolvenzEroeffnet then .nichtGeregelt
+def voraussetzungen438 (anfechtung : KalenderTag) (zeit : Zeitpunkt438) (stand : Verfahrensstand438) (s : Sicht5b) (h : Rechtshandlung438)
+    (tauglich : Wertung) : Ausgang :=
+  if stand = .insolvenzEroeffnet ∨ nachStichtag502 anfechtung zeit = false then .nichtGeregelt
   else if tauglich = .nein ∨ rechtshandlung438 s h = .ausgeschlossen then .ausgeschlossen
   else if rechtshandlung438 s h = .nichtGeregelt then .nichtGeregelt
   else if tauglich = .offen ∨ rechtshandlung438 s h = .offen then .offen
   else .besteht
 
-/-- **Befund (§ 438 Satz 1):** Die Voraussetzungen bestehen genau außerhalb der Insolvenz, mit Befriedigungstauglichkeit und Rechtshandlung. -/
-theorem voraussetzungen438_gdw (stand : Verfahrensstand438) (s : Sicht5b) (h : Rechtshandlung438) (t : Wertung) :
-    voraussetzungen438 stand s h t = .besteht ↔
-      stand = .ausserhalbInsolvenz ∧ t = .ja ∧ rechtshandlung438 s h = .besteht := by
-  cases stand <;> cases t <;> cases hr : rechtshandlung438 s h <;> simp [voraussetzungen438, hr]
+/-- **Befund (§ 438 Satz 1):** Die Voraussetzungen bestehen genau außerhalb der Insolvenz, für Handlungen nach dem 30. Juni 2021, mit Befriedigungstauglichkeit und Rechtshandlung. -/
+theorem voraussetzungen438_gdw (a : KalenderTag) (z : Zeitpunkt438) (stand : Verfahrensstand438) (s : Sicht5b) (h : Rechtshandlung438) (t : Wertung) :
+    voraussetzungen438 a z stand s h t = .besteht ↔
+      stand = .ausserhalbInsolvenz ∧ nachStichtag502 a z = true ∧ t = .ja ∧ rechtshandlung438 s h = .besteht := by
+  cases hz : nachStichtag502 a z <;> cases stand <;> cases t <;> cases hr : rechtshandlung438 s h <;>
+    simp [voraussetzungen438, hr, hz]
 
-/-- **Befund (RS0050591):** Eine befriedigungsuntaugliche Anfechtung ist außerhalb der Insolvenz in jedem Fall ausgeschlossen. -/
-theorem untauglich438_ausgeschlossen (s : Sicht5b) (h : Rechtshandlung438) :
-    voraussetzungen438 .ausserhalbInsolvenz s h .nein = .ausgeschlossen := by
-  simp [voraussetzungen438]
+/-- **Befund (§ 502 Abs 8):** Liegt der maßgebliche Tag der Rechtshandlung nicht nach dem 30. Juni 2021, regeln die §§ 438 ff nichts, an welchem Tag auch angefochten wird und was sonst feststeht. -/
+theorem altfall438_nicht_geregelt (a t : KalenderTag) (z : Zeitpunkt438) (stand : Verfahrensstand438) (s : Sicht5b) (h : Rechtshandlung438)
+    (w : Wertung) (ht : massgeblicherTag438 z = some t) (hs : Datum.lt stichtag502 t.val = false) :
+    voraussetzungen438 a z stand s h w = .nichtGeregelt := by
+  simp [voraussetzungen438, nachStichtag502, ht, hs]
+
+/-- **Befund (RS0050591):** Eine befriedigungsuntaugliche Anfechtung ist außerhalb der Insolvenz bei jeder Handlung nach dem 30. Juni 2021 ausgeschlossen. -/
+theorem untauglich438_ausgeschlossen (a : KalenderTag) (z : Zeitpunkt438) (s : Sicht5b) (h : Rechtshandlung438)
+    (hz : nachStichtag502 a z = true) : voraussetzungen438 a z .ausserhalbInsolvenz s h .nein = .ausgeschlossen := by
+  simp [voraussetzungen438, hz]
 
 /-- Beispiele (alle Ausgänge). -/
 theorem voraussetzungen438_beispiele :
-    voraussetzungen438 .ausserhalbInsolvenz .wortlaut (.tun .ja) .ja = .besteht ∧
-    voraussetzungen438 .insolvenzEroeffnet .wortlaut (.tun .ja) .ja = .nichtGeregelt ∧
-    voraussetzungen438 .ausserhalbInsolvenz .wortlaut (.tun .nein) .offen = .nichtGeregelt ∧
-    voraussetzungen438 .ausserhalbInsolvenz .wortlaut (.tun .ja) .offen = .offen ∧
-    voraussetzungen438 .ausserhalbInsolvenz .wortlaut (.tun .offen) .ja = .offen ∧
-    voraussetzungen438 .ausserhalbInsolvenz .rechtsprechung (.antragAufInsolvenzUnterlassen .ja) .ja = .ausgeschlossen := by
+    voraussetzungen438 (kt 2026 3 2) (.vorgenommen (kt 2026 3 1)) .ausserhalbInsolvenz .wortlaut (.tun .ja) .ja = .besteht ∧
+    voraussetzungen438 (kt 2026 3 2) (.vorgenommen (kt 2026 3 1)) .insolvenzEroeffnet .wortlaut (.tun .ja) .ja = .nichtGeregelt ∧
+    voraussetzungen438 (kt 2026 3 2) (.vorgenommen (kt 2026 3 1)) .ausserhalbInsolvenz .wortlaut (.tun .nein) .offen = .nichtGeregelt ∧
+    voraussetzungen438 (kt 2026 3 2) (.vorgenommen (kt 2026 3 1)) .ausserhalbInsolvenz .wortlaut (.tun .ja) .offen = .offen ∧
+    voraussetzungen438 (kt 2026 3 2) (.vorgenommen (kt 2026 3 1)) .ausserhalbInsolvenz .wortlaut (.tun .offen) .ja = .offen ∧
+    voraussetzungen438 (kt 2026 3 2) (.vorgenommen (kt 2026 3 1)) .ausserhalbInsolvenz .rechtsprechung (.antragAufInsolvenzUnterlassen .ja) .ja = .ausgeschlossen ∧
+    voraussetzungen438 (kt 2026 3 2) (.vorgenommen (kt 2021 6 30)) .ausserhalbInsolvenz .wortlaut (.tun .ja) .ja = .nichtGeregelt ∧
+    voraussetzungen438 (kt 2026 3 2) (.vorgenommen (kt 2021 7 1)) .ausserhalbInsolvenz .wortlaut (.tun .ja) .ja = .besteht := by
   decide
 
 /-- Gegenüber wem die Unwirksamerklärung gefragt ist. -/

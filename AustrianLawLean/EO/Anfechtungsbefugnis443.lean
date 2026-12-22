@@ -11,11 +11,16 @@ Das Modul rechnet, wer in welcher Form anfechten kann (§ 443, § 445 für Einre
 enthalten muss und wann sie die Frist des § 444-Bausteins wahrt (§ 446), und die Anmerkung der Klage im Grundbuch samt ihrer Wirkung
 (§ 453).
 
+**Annahme (Übergangsrecht, § 502 Abs 8 EO, `NOR40237142`):** Die angefochtene Rechtshandlung liegt nach dem 30. Juni 2021; nur dann gelten die
+§§ 443, 445, 446 und 453. Keine Funktion dieses Moduls prüft das, auch `klageWahrt446` nicht (den Tag der Handlung prüft
+`Anfechtungsgruende439.anfechtbar439`). Für frühere Handlungen gilt weiter die AnfO (nicht modelliert).
+
 Fassung: RIS, geltende Fassung vom 22. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 443 (`NOR40233973`), § 445
 (`NOR40233975`), § 446 (`NOR40233976`), § 453 (`NOR40233983`).
 
 Verweisziel § 61 GBG (RIS `10001941`, `NOR12025576`; Abs 1: die Streitanmerkung kann beim Prozessgericht und beim
-Grundbuchsgericht begehrt werden; nicht modelliert).
+Grundbuchsgericht begehrt werden; nicht modelliert). Zur Verbesserung fristgebundener Schriftsätze § 84 Abs 3 und § 85 Abs 2 ZPO (RIS
+`10001699`, `NOR40243645`, `NOR40243646`, in `ZPO.SchriftsatzVerbesserung`).
 
 Zitate:
 * **§ 443 EO:**
@@ -86,7 +91,7 @@ Anfechtungsanspruches Eintragungen erfordert‘, heute nur ‚im jeweiligen Grun
 
 **Rechtsprechung:** OGH RS0050715 und RS0050318 (zur AnfO): nur die Anfechtungsklage mit dem richtigen Leistungsbegehren wahrt die Frist.
 
-**Modell:** `klageWahrt446` rechnet die Frist nur bei gesetzmäßigem Begehren (`begehren_falsch_wahrt_nicht_446`).
+**Modell:** Das bloße Unwirksamkeitsbegehren wahrt die Frist nie (`begehren_falsch_wahrt_nicht_446`), das vollständige Leistungs- oder Duldungsbegehren schon. Fehlt nur eine Angabe, ist es offen (`begehrenWahrt446_nein_gdw`): Die Rechtssätze sagen dazu nichts, und fehlendes Vorbringen in einem fristgebundenen Schriftsatz ist nach § 84 Abs 3 und § 85 Abs 2 ZPO verbesserbar.
 
 ### Darf der Anfechtungsgegner den Bestand der Forderung bestreiten?
 **Art:** Höchstgericht
@@ -119,7 +124,7 @@ Anfechtungsanspruches Eintragungen erfordert‘, heute nur ‚im jeweiligen Grun
 
 ## Mutationstest
 
-`tools/mutiere.py` (22. Dezember 2026): 56 Mutanten, 50 gültig, 47 getötet, 3 überlebt, 6 ungültig. Alle drei Überlebenden sind gleichwertig: die vertauschten Argumente einer kommutativen Verknüpfung (`klageWahrt446`) und des symmetrischen Ranggleichstands (`urteilWirktGegen453`), und in `anmerkungBeide453` die Verneinung eines Arguments, das die Lesart `jeweiligesGrundbuch` nicht liest. Von Hand (10 Mutanten, alle getötet): `einwandBestand443`, `tagDerGeltendmachung443`, `beklagter446` (keine gültigen Werkzeugmutanten) und die Verneinung der Befugnis für andere Forderungen; dazu fünf zu den Zweigen von `anmerkung453`. Kein brechender Mutant für `anfechtungswiderspruch_nicht_213`: der Satz spricht über `Verteilung209`, das dieses Modul nicht ändert.
+`tools/mutiere.py` (22. Dezember 2026): 57 Mutanten, 51 gültig, 48 getötet, 3 überlebt, 6 ungültig. Alle drei Überlebenden sind gleichwertig: die vertauschten Argumente einer kommutativen Verknüpfung (`klageWahrt446`) und des symmetrischen Ranggleichstands (`urteilWirktGegen453`), und in `anmerkungBeide453` die Verneinung eines Arguments, das die Lesart `jeweiligesGrundbuch` nicht liest. Von Hand (10 Mutanten, alle getötet): `einwandBestand443`, `tagDerGeltendmachung443`, `beklagter446` (keine gültigen Werkzeugmutanten) und die Verneinung der Befugnis für andere Forderungen; dazu fünf zu den Zweigen von `anmerkung453`. Kein brechender Mutant für `anfechtungswiderspruch_nicht_213`: der Satz spricht über `Verteilung209`, das dieses Modul nicht ändert. Nach dem Review (22. 12. 2026) neu gerechnet; dazu 2 Handmutanten an den geänderten Stellen (`begehrenWahrt446`), alle getötet.
 
 ## Nicht modelliert
 
@@ -128,7 +133,7 @@ Anfechtungsanspruches Eintragungen erfordert‘, heute nur ‚im jeweiligen Grun
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 443, 445, 446, 453 EO, OGH RS0050715, RS0050318, RS0050288, RS0050572 | `klage_braucht_vollstreckbarkeit_443`, `einrede_ohne_vollstreckbarkeit_443`, `begehren_falsch_wahrt_nicht_446`, `anmerkung_wirkt_nur_gegen_spaetere_453`
+-- Modultabelle: §§ 443, 445, 446, 453 EO, OGH RS0050715, RS0050318, RS0050288, RS0050572 | `begehrenWahrt446_nein_gdw`, `klage_braucht_vollstreckbarkeit_443`, `einrede_ohne_vollstreckbarkeit_443`, `begehren_falsch_wahrt_nicht_446`, `anmerkung_wirkt_nur_gegen_spaetere_453`
 
 namespace AustrianLawLean.EO.Anfechtungsbefugnis443
 
@@ -268,17 +273,17 @@ def inhalt446 (b : Klage446) : Ausgang :=
   if b.umfang && b.weise && b.individualisiert && b.begehren == .leistungOderDuldung then .besteht else .ausgeschlossen
 
 /-- **Wahrt das Begehren die Frist** (RS0050715, RS0050318)? Mit den Angaben und Leistung oder Duldung `ja`; verbunden mit Feststellung
-    offen (RS0050321 spricht nur von Unzulässigkeit); fehlende Angaben oder bloße Feststellung `nein`. -/
+    offen (RS0050321 spricht nur von Unzulässigkeit); fehlt eine Angabe, offen (verbesserbar nach §§ 84 und 85 ZPO, die Folge für die Frist
+    nennt weder § 446 noch ein Rechtssatz); bloße Feststellung der Unwirksamkeit `nein`. -/
 def begehrenWahrt446 (b : Klage446) : Wertung :=
-  if b.umfang && b.weise && b.individualisiert then
-    match b.begehren with
-    | .leistungOderDuldung => .ja
-    | .feststellungUndLeistung => .offen
-    | .nurUnwirksamkeit => .nein
-  else .nein
+  match b.begehren with
+  | .leistungOderDuldung => if b.umfang && b.weise && b.individualisiert then .ja else .offen
+  | .feststellungUndLeistung => .offen
+  | .nurUnwirksamkeit => .nein
 
 /-- **Die Klage wahrt die Frist:** nur wenn die Handlung zum Klagetag innerhalb des Zeitraums (mit Hemmung, `innerhalbBeide444`) ist, das
-    Begehren dem Gesetz entspricht und die Klage gehörig fortgesetzt wird (§ 1497 ABGB analog, RS0034507). Unmögliche Lage: `none`.
+    Begehren dem Gesetz entspricht und die Klage gehörig fortgesetzt wird (§ 1497 ABGB analog, RS0034507). Unmögliche Lage: `none`. Setzt eine Handlung
+    nach dem 30. Juni 2021 voraus (§ 502 Abs 8).
     * @key p446/t1 -/
 def klageWahrt446 (k : Fristkalender) (z : Zeitraum439) (handlung klageTag : KalenderTag) (hemmung : Option Lage444) (b : Klage446)
     (p : Prozess) : Option Wertung :=
@@ -426,13 +431,14 @@ def beispielKlage446 (begehren : Begehren446) : Klage446 := ⟨true, true, true,
 /-- Die fortgesetzte Klage der Beispiele. -/
 def beispielProzess446 : Prozess := ⟨.nein, true, .ja⟩
 
-/-- Die gesetzmäßige Klage am letzten Tag wahrt, am Tag danach nicht; bloße Feststellung nie, die Verbindung offen; ohne gehörige
+/-- Die gesetzmäßige Klage am letzten Tag wahrt, am Tag danach nicht; bloße Feststellung nie, die Verbindung und eine fehlende Angabe offen; ohne gehörige
     Fortsetzung nicht; unmögliche Lage `none`. -/
 theorem klageWahrt_beispiele_446 :
     klageWahrt446 kalender2026 .zweiJahre (kt 2024 3 10) (kt 2026 3 10) none (beispielKlage446 .leistungOderDuldung) beispielProzess446 = some .ja ∧
     klageWahrt446 kalender2026 .zweiJahre (kt 2024 3 10) (kt 2026 3 11) none (beispielKlage446 .leistungOderDuldung) beispielProzess446 = some .nein ∧
     klageWahrt446 kalender2026 .zweiJahre (kt 2024 3 10) (kt 2026 3 10) none (beispielKlage446 .nurUnwirksamkeit) beispielProzess446 = some .nein ∧
     klageWahrt446 kalender2026 .zweiJahre (kt 2024 3 10) (kt 2026 3 10) none (beispielKlage446 .feststellungUndLeistung) beispielProzess446 = some .offen ∧
+    klageWahrt446 kalender2026 .zweiJahre (kt 2024 3 10) (kt 2026 3 10) none ⟨false, true, true, .leistungOderDuldung⟩ beispielProzess446 = some .offen ∧
     klageWahrt446 kalender2026 .zweiJahre (kt 2024 3 10) (kt 2026 3 10) none (beispielKlage446 .leistungOderDuldung) ⟨.ja, false, .nein⟩ = some .nein ∧
     klageWahrt446 kalender2026 .zweiJahre (kt 2024 3 10) (kt 2026 3 10)
       (some ⟨kt 2025 1 1, none, kt 2023 1 1, .keine, none⟩) (beispielKlage446 .leistungOderDuldung) beispielProzess446 = none := by
@@ -450,13 +456,18 @@ theorem begehren_falsch_wahrt_nicht_446 (k : Fristkalender) (z : Zeitraum439) (h
   rw [← hf]
   cases f <;> cases p.gehoerigW <;> rfl
 
-/-- Jede fehlende Angabe schließt aus; die Angaben allein genügen mit Leistung oder Duldung. -/
+/-- **Nur das bloße Unwirksamkeitsbegehren wahrt sicher nicht** (RS0050318); fehlende Angaben allein ergeben nie `nein`. -/
+theorem begehrenWahrt446_nein_gdw (b : Klage446) : begehrenWahrt446 b = .nein ↔ b.begehren = .nurUnwirksamkeit := by
+  obtain ⟨u, w, i, beg⟩ := b
+  cases u <;> cases w <;> cases i <;> cases beg <;> decide
+
+/-- Jede fehlende Angabe macht den Inhalt ungenügend, lässt die Fristwahrung aber offen; die Angaben allein genügen mit Leistung oder Duldung. -/
 theorem inhalt_beispiele_446 :
     inhalt446 ⟨true, true, true, .leistungOderDuldung⟩ = .besteht ∧ inhalt446 ⟨false, true, true, .leistungOderDuldung⟩ = .ausgeschlossen ∧
     inhalt446 ⟨true, false, true, .leistungOderDuldung⟩ = .ausgeschlossen ∧ inhalt446 ⟨true, true, false, .leistungOderDuldung⟩ = .ausgeschlossen ∧
     inhalt446 ⟨true, true, true, .nurUnwirksamkeit⟩ = .ausgeschlossen ∧ inhalt446 ⟨true, true, true, .feststellungUndLeistung⟩ = .ausgeschlossen ∧
-    begehrenWahrt446 ⟨false, true, true, .leistungOderDuldung⟩ = .nein ∧ begehrenWahrt446 ⟨true, false, true, .leistungOderDuldung⟩ = .nein ∧
-    begehrenWahrt446 ⟨true, true, false, .leistungOderDuldung⟩ = .nein := by decide
+    begehrenWahrt446 ⟨false, true, true, .leistungOderDuldung⟩ = .offen ∧ begehrenWahrt446 ⟨true, false, true, .leistungOderDuldung⟩ = .offen ∧
+    begehrenWahrt446 ⟨true, true, false, .leistungOderDuldung⟩ = .offen := by decide
 
 /-- Gegner und Streitwert. -/
 theorem beklagter_streitwert_446 :

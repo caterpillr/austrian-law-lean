@@ -8,6 +8,11 @@ Das Modul rechnet, was der Anfechtungsgläubiger vom Anfechtungsgegner verlangen
 Gegenleistungen halten kann (§ 449), wie er sich befreit (§ 450), dass mehrere Anfechtungen das Maß nicht sprengen (§ 451) und was
 bei Eröffnung eines Insolvenzverfahrens geschieht (§ 452 mit § 37 IO). Beträge sind Cent.
 
+**Annahme (Übergangsrecht, § 502 Abs 8 EO, `NOR40237142`):** Die angefochtene Rechtshandlung liegt nach dem 30. Juni 2021; nur dann gelten die
+§§ 447 bis 452. Keine Funktion dieses Moduls prüft das (den Tag der Handlung prüft `Anfechtungsgruende439.anfechtbar439`), auch
+`alsEntgeltlich447` und `begrenzungAus439` nicht. Für frühere Handlungen gilt weiter die AnfO (nicht modelliert). Nur § 37 IO ist hier auch
+für solche Altfälle gerechnet (`Anspruch452.absonderungNachAnfO`).
+
 Fassung: RIS, geltende Fassung vom 22. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 447 (`NOR40233977`), § 448
 (`NOR40233978`), § 449 (`NOR40233979`), § 450 (`NOR40233980`), § 451 (`NOR40233981`), § 452 (`NOR40233982`).
 
@@ -107,14 +112,14 @@ AnfO (`NOR12023219`; in Abs 2 stand ‚Erblasser‘ statt ‚Verstorbenen‘), �
 
 **Modell:** `legalzession450` und `befreit450`; die Zustimmung des Schuldners ist keine Eingabe.
 
-### § 37 Abs 5 IO verweist auf die Anfechtungsordnung, die nicht mehr gilt
+### § 37 Abs 5 IO verweist auf die Anfechtungsordnung, die nur noch für Altfälle gilt
 **Art:** Novelle
 
 **Wortlaut:** § 37 Abs 5 IO „Die Bestimmungen der Absätze 1 bis 4 gelten nicht für Anfechtungsansprüche, die Absonderungsgläubigern nach der Anfechtungsordnung zur Wahrung ihres Rechtes auf abgesonderte Befriedigung und zur Bestreitung des Anspruches eines anderen Absonderungsgläubigers auf dieselbe Sache zustehen.“ (`NOR40236909`)
 
 **Rechtsprechung:** Keine gefunden (nicht abgefragt: eine Abfrage zu § 37 IO).
 
-**Modell:** `Lesart452`: nach dem Wortlaut gibt es keine Ansprüche ‚nach der Anfechtungsordnung‘ mehr, die Ausnahme greift nie; als Verweis auf den Nachfolger (§§ 438 ff EO) greift sie. Das Modell wählt nicht (`lesarten_452_weichen_ab`).
+**Modell:** Für Rechtshandlungen bis 30. Juni 2021 gibt es weiter Ansprüche ‚nach der Anfechtungsordnung‘ (§ 502 Abs 8 EO); für sie greift die Ausnahme nach jeder Lesart (`altfall_ausgenommen_452`). Fraglich ist nur der Absonderungsanspruch nach den §§ 438 ff EO (`Lesart452`): nach dem Wortlaut ist er nicht ausgenommen, als Verweis auch auf den Nachfolger schon. Das Modell wählt nicht (`lesarten_452_weichen_ab`).
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
@@ -139,9 +144,9 @@ AnfO (`NOR12023219`; in Abs 2 stand ‚Erblasser‘ statt ‚Verstorbenen‘), �
 
 ## Mutationstest
 
-`tools/mutiere.py` (22. Dezember 2026): 109 Mutanten, 90 gültig, 88 getötet, 2 überlebt, 19 ungültig. Beide Überlebenden sind gleichwertig: die umgestellten Argumente kommutativer und assoziativer Verknüpfungen in `begrenzung447` und `ersatz448`.
+`tools/mutiere.py` (22. Dezember 2026): 110 Mutanten, 91 gültig, 89 getötet, 2 überlebt, 19 ungültig. Beide Überlebenden sind gleichwertig: die umgestellten Argumente kommutativer und assoziativer Verknüpfungen in `begrenzung447` und `ersatz448`.
 
-Von Hand (12 Mutanten, alle getötet): `unredlich447`, `abs2Anspruch447`, `begrenzung447`, `gegenrecht449` und `folge451`; die Werkzeugmutanten von `gegenrecht449` und `folge451` sind alle ungültig.
+Von Hand (12 Mutanten, alle getötet): `unredlich447`, `abs2Anspruch447`, `begrenzung447`, `gegenrecht449` und `folge451`; die Werkzeugmutanten von `gegenrecht449` und `folge451` sind alle ungültig. Nach dem Review (22. 12. 2026) neu gerechnet; dazu 3 Handmutanten an den geänderten Stellen (`ausgenommen452`), alle getötet.
 
 ## Nicht modelliert
 
@@ -152,7 +157,7 @@ Von Hand (12 Mutanten, alle getötet): `unredlich447`, `abs2Anspruch447`, `begre
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 447–452 EO, § 37 IO, OGH RS0050305, RS0050250, RS0050388, RS0032211 | `anfechtungsanspruch447`, `folge451`
+-- Modultabelle: §§ 447–452 EO, § 37 IO, OGH RS0050305, RS0050250, RS0050388, RS0032211 | `anfechtungsanspruch447`, `folge451`, `altfall_ausgenommen_452`
 
 namespace AustrianLawLean.EO.Anfechtungsfolgen447
 
@@ -160,7 +165,7 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
-open AustrianLawLean.EO.Zustaendigkeit5b (Sicht5b)
+open AustrianLawLean.EO.Anfechtungsfrist444 (Lesart444)
 open AustrianLawLean.EO.Rechtshandlung438
 open AustrianLawLean.EO.Anfechtungsgruende439
 open AustrianLawLean.ABGB.BesitzerRechte (Lesart335 Herausgabe zurueckzustellen335)
@@ -272,17 +277,17 @@ def abs2Anspruch447 (l : Lesart335) (v : Verpflichteter447) (forderung sachwert 
 def begrenzung447 (unentgeltlich : Wertung) (gutglaubeBewiesen : Bool) (alsEntgeltlich : Wertung) : Wertung :=
   Wertung.und unentgeltlich (Wertung.und (Wertung.ofBool gutglaubeBewiesen) (Wertung.nicht alsEntgeltlich))
 
-/-- **§ 447 Abs 3 (‚als entgeltlicher anfechtbar‘):** Greift ein Grund, der auch einen entgeltlichen Erwerb trifft, also § 439 Z 1 bis 3 oder (nicht bei Einzelverkäufen, § 441) Z 4? Die Gründe wegen Unentgeltlichkeit (§ 440) zählen nicht.
+/-- **§ 447 Abs 3 (‚als entgeltlicher anfechtbar‘):** Greift ein Grund, der auch einen entgeltlichen Erwerb trifft, also § 439 Z 1 bis 3 oder (nicht bei Einzelverkäufen, § 441) Z 4? Die Gründe wegen Unentgeltlichkeit (§ 440) zählen nicht. Setzt eine Handlung nach dem 30. Juni 2021 voraus (§ 502 Abs 8).
     * @key p447/abs3 -/
-def alsEntgeltlich447 (s : Sicht5b) (g : Geschaeft439) (a : Anfechtung439) : Option Wertung := do
-  let abs ← benachteiligungsabsicht439 s g a
-  let z4 ← verschleuderung439z4 s g a
+def alsEntgeltlich447 (l : Lesart444) (g : Geschaeft439) (a : Anfechtung439) : Option Wertung := do
+  let abs ← benachteiligungsabsicht439 l g a
+  let z4 ← verschleuderung439z4 l g a
   pure (Wertung.oder abs (Wertung.und (Wertung.nicht (einzelverkauf441 g.verkauf g.gewerbemaessig)) z4))
 
-/-- **§ 447 Abs 3 aus den Anfechtungsgründen:** Die Beschränkung mit der Unentgeltlichkeit aus § 440 Z 1 und dem Grund aus §§ 439 und 441.
+/-- **§ 447 Abs 3 aus den Anfechtungsgründen:** Die Beschränkung mit der Unentgeltlichkeit aus § 440 Z 1 und dem Grund aus §§ 439 und 441. Setzt eine Handlung nach dem 30. Juni 2021 voraus (§ 502 Abs 8).
     * @key p447/abs3 -/
-def begrenzungAus439 (s : Sicht5b) (g : Geschaeft439) (a : Anfechtung439) (gutglaubeBewiesen : Bool) : Option Wertung := do
-  let e ← alsEntgeltlich447 s g a
+def begrenzungAus439 (l : Lesart444) (g : Geschaeft439) (a : Anfechtung439) (gutglaubeBewiesen : Bool) : Option Wertung := do
+  let e ← alsEntgeltlich447 l g a
   pure (begrenzung447 (unentgeltlich440 g.entgelt) gutglaubeBewiesen e)
 
 /-- **§ 447 Abs 1 bis 3:** Der ganze Anspruch. Greift Abs 3, nur die Bereicherung (höchstens der Wert der Leistung), sonst der Anspruch nach Abs 2; steht die Beschränkung nicht fest, nur, wenn beide Wege denselben Betrag geben. Trägt nur § 440 Z 1 die Anfechtung, ist `sachwert` der anfechtbare Teil (`anfechtbarerBetrag440`), nicht der ganze Wert.
@@ -535,9 +540,9 @@ theorem folge451_beispiele :
 
 /-- Lesart des Verweises des § 37 Abs 5 IO auf die Anfechtungsordnung. -/
 inductive Lesart452 where
-  /-- Wortlaut: nur Ansprüche nach der Anfechtungsordnung; die gibt es nicht mehr. -/
+  /-- Wortlaut: nur Ansprüche nach der Anfechtungsordnung; die gibt es noch für Rechtshandlungen bis 30. Juni 2021 (§ 502 Abs 8 EO). -/
   | anfechtungsordnung
-  /-- Verweis auf die Nachfolgebestimmungen (§§ 438 ff EO). -/
+  /-- Verweis auch auf die Nachfolgebestimmungen (§§ 438 ff EO). -/
   | nachfolger
   deriving DecidableEq, Repr
 
@@ -545,8 +550,10 @@ inductive Lesart452 where
 inductive Anspruch452 where
   /-- Die Anfechtung eines Insolvenzgläubigers. -/
   | glaeubigeranfechtung
-  /-- Die Anfechtung eines Absonderungsgläubigers zur Wahrung der abgesonderten Befriedigung (§ 37 Abs 5 IO). -/
+  /-- Die Anfechtung eines Absonderungsgläubigers nach den §§ 438 ff EO zur Wahrung der abgesonderten Befriedigung (§ 37 Abs 5 IO). -/
   | absonderung
+  /-- Dieselbe Anfechtung nach der Anfechtungsordnung, weil die Rechtshandlung nicht nach dem 30. Juni 2021 liegt (§ 502 Abs 8 EO). -/
+  | absonderungNachAnfO
   deriving DecidableEq, Repr
 
 /-- Wer den Anspruch verfolgt. -/
@@ -557,8 +564,11 @@ inductive Verfolger452 where
   | glaeubiger
   deriving DecidableEq, Repr
 
-/-- Gilt § 37 Abs 1 bis 4 IO für den Anspruch nicht (Abs 5)? -/
-def ausgenommen452 (l : Lesart452) (a : Anspruch452) : Bool := decide (l = .nachfolger ∧ a = .absonderung)
+/-- Gilt § 37 Abs 1 bis 4 IO für den Anspruch nicht (Abs 5)? Der Absonderungsanspruch nach der Anfechtungsordnung ist jedenfalls ausgenommen, der nach der EO nur nach der zweiten Lesart. -/
+def ausgenommen452 (l : Lesart452) : Anspruch452 → Bool
+  | .glaeubigeranfechtung => false
+  | .absonderung => decide (l = .nachfolger)
+  | .absonderungNachAnfO => true
 
 /-- **§ 452 Abs 1 (§ 37 Abs 1, 2 und 5 IO):** Darf nach Eröffnung eines Insolvenzverfahrens dieser den Anspruch verfolgen? Nur der Verwalter, außer der Anspruch ist ausgenommen. Ohne Eröffnung regelt § 37 IO nichts.
     * @key p452/abs1 -/
@@ -626,7 +636,12 @@ def vorweg452 (eingang kosten : Nat) : Nat × Nat := (min kosten eingang, eingan
 theorem vorweg452_teilt (e k : Nat) : (vorweg452 e k).1 + (vorweg452 e k).2 = e ∧ (vorweg452 e k).1 ≤ k := by
   unfold vorweg452; omega
 
-/-- **Befund (Spannung zu § 37 Abs 5 IO):** Die Lesarten gehen genau beim Absonderungsanspruch im eröffneten Verfahren auseinander. -/
+/-- **Befund (§ 37 Abs 5 IO, Altfälle):** Für den Absonderungsanspruch nach der Anfechtungsordnung greift die Ausnahme nach jeder Lesart: Weder der Vorrang des Verwalters noch die Unterbrechung gilt. -/
+theorem altfall_ausgenommen_452 (l : Lesart452) (e an : Bool) (w : Verfolger452) :
+    verfolgt452 l e .absonderungNachAnfO w = .nichtGeregelt ∧ unterbricht452 l .absonderungNachAnfO an e = .nichtGeregelt := by
+  cases l <;> cases e <;> cases an <;> cases w <;> decide
+
+/-- **Befund (Spannung zu § 37 Abs 5 IO):** Die Lesarten gehen genau beim Absonderungsanspruch nach der EO im eröffneten Verfahren auseinander. -/
 theorem lesarten_452_weichen_ab (e : Bool) (a : Anspruch452) (w : Verfolger452) :
     verfolgt452 .anfechtungsordnung e a w ≠ verfolgt452 .nachfolger e a w ↔ e = true ∧ a = .absonderung := by
   cases e <;> cases a <;> cases w <;> decide
