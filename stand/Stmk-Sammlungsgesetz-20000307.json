@@ -1,0 +1,121 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000307",
+  "indizes": [
+    "4650 Sammlungen"
+  ],
+  "normen": [
+    {
+      "kurz": "Stmk. Sammlungsgesetz",
+      "gesetzesnummer": "20000307",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40004918",
+      "hash": "sha256:f7fd949ba38c9ffc4bec3b1c0c10d4147381ce022e78d7757638ff0999d6319d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/StmkSG/Sammlung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. Sammlungsgesetz",
+      "gesetzesnummer": "20000307",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LST40004919",
+      "hash": "sha256:bc748b8dff2644f6c0295eb34cd705b3defea79270b26d3fac402bd695572989",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/StmkSG/Sammlung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. Sammlungsgesetz",
+      "gesetzesnummer": "20000307",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40004920",
+      "hash": "sha256:fa5dd5b7735f379e507cff5c7b2bc82c196db20f7805b9f6cb823cab8b839a0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/StmkSG/Sammlung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. Sammlungsgesetz",
+      "gesetzesnummer": "20000307",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40004921",
+      "hash": "sha256:588993559a580bb24b66eea53f560aaac786c1846e48483464f892860839efa8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/StmkSG/Sammlung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. Sammlungsgesetz",
+      "gesetzesnummer": "20000307",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LST40004922",
+      "hash": "sha256:3dce9b1884111d74e56b9abb9081656ee6522be7d34cc574e6c7c96dadeca523",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/StmkSG/Sammlung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. Sammlungsgesetz",
+      "gesetzesnummer": "20000307",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LST40004923",
+      "hash": "sha256:5ccf61018c407dd7d9c674078247f5de487a9c025860b23decfdfc62bee042d1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/StmkSG/Sammlung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. Sammlungsgesetz",
+      "gesetzesnummer": "20000307",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LST40004924",
+      "hash": "sha256:e117aa5b324929858b8ac158e5075af01bd87ce29ba20e4d68d0ccf6d437f5af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/StmkSG/Sammlung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. Sammlungsgesetz",
+      "gesetzesnummer": "20000307",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LST40004928",
+      "hash": "sha256:57e0d958f516eb228daf7e16b5e83fea7e60666a3d67d82afd358e42a1b0e343",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/StmkSG/Sammlung.lean"
+      ]
+    }
+  ]
+}

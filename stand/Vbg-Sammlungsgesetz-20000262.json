@@ -1,0 +1,93 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000262",
+  "indizes": [
+    "22 Sammlungswesen"
+  ],
+  "normen": [
+    {
+      "kurz": "Vbg. Sammlungsgesetz",
+      "gesetzesnummer": "20000262",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LVB40003570",
+      "hash": "sha256:5e61a8241365374c2a0e42b39e14e30f3c1f6fd8dc7ef5141c7f4f2bf598fd1b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/VbgSG/Sammlung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. Sammlungsgesetz",
+      "gesetzesnummer": "20000262",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LVB40003575",
+      "hash": "sha256:30b5049c2c65447e40f79d9fdb6b045bf83baa8351a821008b39f9d3330ce4bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/VbgSG/Sammlung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. Sammlungsgesetz",
+      "gesetzesnummer": "20000262",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LVB40003576",
+      "hash": "sha256:74eff3a99e49ce0380241270f2d3cc151b0cb023a1b8737917b0c059cd0815ce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/VbgSG/Sammlung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. Sammlungsgesetz",
+      "gesetzesnummer": "20000262",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LVB40003577",
+      "hash": "sha256:609e633f26836f08eec08a4f33604151126138a9c51691b416f100f7a7049c9a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/VbgSG/Sammlung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. Sammlungsgesetz",
+      "gesetzesnummer": "20000262",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LVB40003578",
+      "hash": "sha256:0add3b7c9442ae3da618f3bc536328c0379b2610936c041156b7711c1bb40b7f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/VbgSG/Sammlung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. Sammlungsgesetz",
+      "gesetzesnummer": "20000262",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LVB40003579",
+      "hash": "sha256:b3a63d68879d77736de7fa564aab344606f2c84cc6e0e78efb68192e61bdf4e1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/VbgSG/Sammlung.lean"
+      ]
+    }
+  ]
+}
