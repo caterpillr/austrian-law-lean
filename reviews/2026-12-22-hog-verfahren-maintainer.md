@@ -58,3 +58,7 @@ Geänderte Module und ihre Aufrufer mit `--wfail` gebaut; kein Gate, kein Vollba
 
 `angehoeriger_ja_gdw` und `herstellung_ohne_ursache` werden von keinem Mutanten gebrochen; beide entfalten die Definition
 bzw. halten nur den offenen Ausgang fest.
+
+## Gate
+
+Volles Gate am 22. 12. 2026 auf 98c3c082 (gemeinsam mit den PRs #1265, #1266 und #1267): alle Prüfungen grün, auch die Negativkontrollen.

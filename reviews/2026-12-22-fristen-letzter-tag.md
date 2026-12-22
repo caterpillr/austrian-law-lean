@@ -82,3 +82,7 @@ Stand nach der Behebung der Reviewbefunde, main 3073ea52 enthalten.
 * `zitate.py`: keine Meldung zu den sieben Modulen. Die vier Zitate aus den Parlamentsmaterialien in `EKEG/Eigenkapitalersatz` stehen jetzt in ‚…‘, weil sie nicht aus dem RIS stammen.
 * `zitate_gate.py`: endet örtlich mit Fehlern in drei Modulen, die dieser PR nicht ändert (`BVG/Gleichheit`, `WEG/ErtraegnisseAbrechnung`, `WGG/Wiedervermietung`).
 * Nicht gelaufen: Gate, voller Build, Link-Check der Webseite.
+
+## Gate
+
+Volles Gate am 22. 12. 2026 auf 98c3c082 (gemeinsam mit den PRs #1265, #1266 und #1267): alle Prüfungen grün, auch die Negativkontrollen.

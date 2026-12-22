@@ -38,3 +38,7 @@ Mutation der neuen und geänderten Definitionen (`-j 1`): Fünf Überlebende mit
 Burgenländer und steirischen Wahlberechtigung, Alter 18 in der steirischen Wählbarkeit, Stichtag am Tag der Ausschreibung). Ein
 Überlebender bleibt und ist gleichwertig: Der Karfreitag-Schalter in `fristEnde` wirkt bei § 126 Abs 2 ZPO nicht, weil dort der
 Karfreitag ohnehin frei ist.
+
+## Gate
+
+Volles Gate am 22. 12. 2026 auf 98c3c082 (gemeinsam mit den PRs #1265, #1266 und #1267): alle Prüfungen grün, auch die Negativkontrollen.
