@@ -2060,6 +2060,7 @@ PRUEFUNGEN_ORDNER = ROOT / "site" / "pruefungen"
 PRUEFUNG_FELDER = ("name", "titel", "nummer", "datei", "beginn", "defs", "berichte", "kurz")
 ABSCHNITT = re.compile(r"(?m)^<!-- ABSCHNITT ([a-z_0-9]+) -->\n")
 BERICHT_KOPF = re.compile(r"(?m)^(?=PRÜFBERICHT:)")
+KLAUSEL_KOPF = re.compile(r"(?m)^(?=KLAUSELTEXT)")
 # Ausgabe, die nur der Schnappschuss prüft (verify/check_snapshots.sh): ab der ersten Zeile `ZUSATZ-SCHNAPPSCHUSS` steht sie
 # nicht auf der Webseite, die zugehörigen `#eval`-Zeilen beginnen hinter einer Zeile `-- NUR SCHNAPPSCHUSS` in der Lean-Datei
 # (Issue #903: Zweige von `formularText`).
@@ -2163,7 +2164,7 @@ def pruefung_abschnitte(s: dict) -> dict[str, str]:
     abschnitte = {teile[i]: teile[i + 1].strip() for i in range(1, len(teile), 2)}
     n = len(s["berichte"])
     erwartet = ["einleitung", "gesetze", "formular_text", "lean_text", "nachwort"]
-    erlaubt = set(erwartet) | {f"bericht_{i}" for i in range(1, n + 1)}
+    erlaubt = set(erwartet) | {"klauseln"} | {f"bericht_{i}" for i in range(1, n + 1)}
     fehlt = [e for e in erwartet[:4] if e not in abschnitte]
     if fehlt or set(abschnitte) - erlaubt:
         raise SystemExit(f"{pfad.relative_to(ROOT)}: Abschnitte fehlen ({', '.join(fehlt) or '-'}) oder sind unbekannt "
@@ -2184,6 +2185,8 @@ def pruefung_seite(s: dict, vorlage: str, ausgaben: Path | None) -> dict:
             "formular_ueberschrift": s.get("formular_ueberschrift", "Das Dokument, wie die Parteien es lesen"),
             "formular_text": abschnitte["formular_text"], "lean_text": abschnitte["lean_text"],
             "nachwort": abschnitte.get("nachwort", ""),
+            "klauseln_abschnitt": ("### So könnten die Klauseln lauten\n\n" + abschnitte["klauseln"] + "\n\n{{klauseln}}"
+                                   if "klauseln" in abschnitte else ""),
             "berichte": "\n\n".join(f"### {titel}\n\n" + (abschnitte.get(f"bericht_{i}", "") + "\n\n").lstrip()
                                      + f"{{{{bericht_{i}}}}}" for i, titel in enumerate(s["berichte"], 1))}
     code = {"lean": code_block(lean_defs(datei, s["defs"]), "lean"), "evals": code_block(lean_evals(datei), "lean")}
@@ -2193,12 +2196,18 @@ def pruefung_seite(s: dict, vorlage: str, ausgaben: Path | None) -> dict:
     fehlend = ("*Die Ausgabe erzeugt Lean beim Bau der Webseite (`site/build.py --ausprobieren`); "
                "in diesem Bau fehlt sie.*")
     if ausgaben is None:
-        for k in ["formular", "beispiel_ausgabe"] + [f"bericht_{i}" for i in range(1, anzahl + 1)]:
+        for k in ["formular", "klauseln", "beispiel_ausgabe"] + [f"bericht_{i}" for i in range(1, anzahl + 1)]:
             code[k] = fehlend
     else:
         roh = ausgabe_lesen(ausgaben, f"{s['name']}.txt", s, s["beginn"])
         teile = BERICHT_KOPF.split(ZUSATZ_KOPF.split(roh, maxsplit=1)[0])
         formular, berichte = teile[0], teile[1:]
+        # Optionaler Wortlaut vor dem ersten Prüfbericht, ab der Zeile „KLAUSELTEXT“: eigener Abschnitt der Seite.
+        formular, *klauseln = KLAUSEL_KOPF.split(formular, maxsplit=1)
+        if bool(klauseln) != ("klauseln" in abschnitte):
+            raise SystemExit(f"Ausprobieren, Seite {s['name']}: Ausgabe „KLAUSELTEXT“ und Abschnitt `klauseln` gehören zusammen")
+        if klauseln:
+            code["klauseln"] = code_block(klauseln[0], "text")
         if len(berichte) != anzahl:
             raise SystemExit(f"Ausprobieren, Seite {s['name']}: {s['name']}.txt hat {len(berichte)} Prüfberichte "
                              f"(Zeilen mit „PRÜFBERICHT:“), site/pruefungen.json erwartet {anzahl} "

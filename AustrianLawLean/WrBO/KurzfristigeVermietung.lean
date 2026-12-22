@@ -51,8 +51,9 @@ lit b die Bedingung ergänzt, dass nicht schon eine andere Wohnung in Wien so ve
 Nutzungen davor antwortet das Modul `nichtEntschieden`. Die Bauordnungsnovelle 2023 (LGBl. für Wien
 Nr. 37/2023, in Kraft 14. Dezember 2023) hat die Regeln ‚nach dem 1.7.2024‘ eingeführt; sie lässt
 anhängige Verfahren nach altem Recht weiterlaufen und enthält, soweit gelesen, keinen Bestandsschutz
-für bestehende Kurzzeitvermietungen. Auch die Novelle 2026 lässt am 10. Oktober 2026 anhängige
-Verfahren nach altem Recht.
+für bestehende Kurzzeitvermietungen. Auch die Novelle 2026 lässt nur am 10. Oktober 2026 anhängige
+Verfahren nach altem Recht (Art IV LGBl. für Wien Nr. 40/2026): Bestehende Vermietungen haben keinen
+Bestandsschutz.
 
 ## Rechtsprechung
 

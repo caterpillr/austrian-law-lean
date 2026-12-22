@@ -41,6 +41,8 @@ Lean prüft dabei die ganze Datei, also auch alle Sätze über den Prüfer, und 
 
 ## 3. Die Ausgabe
 
+{{klauseln_abschnitt}}
+
 {{berichte}}
 
 {{nachwort}}
