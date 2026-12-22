@@ -39,7 +39,7 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "FwG 2018 §37" --gericht Vwgh
 
 * § 44 (Inkrafttreten am 1. März 2018, Übergang) und § 45 (Novellen): keine Übergangsregel zu §§ 34, 37 Abs 5 und 39. Die Pflicht des § 34 Abs 2 trifft Freiwillige, Berufs- und Pflichtfeuerwehren, nicht Betriebsfeuerwehren.
 * § 39 Abs 2; § 34 Abs 1, Abs 2 Satz 2 und Abs 4 (Einsatzgebiet, Auslandseinsätze, Hilfe außerhalb des Landes), § 35 (Einsatzleitung), § 36 (Kosten des Feuerwehrwesens), § 37 Abs 1 bis 4, 6 und 7 (Beiträge, freie Vereinbarung, Tarifordnung),
-  § 38, § 39 Abs 2, § 43 Abs 2 (Verfall).
+  § 38, § 43 Abs 2 (Verfall).
 * Die Höhe des Tarifs und des Verdienstentgangs; was „verschuldet“, „größere Ausdehnung“ und Gefährdung des Schutzes der eigenen Gemeinde bedeuten (Wertungen); welche Verletzungen im Einzelnen strafbar sind.
 
 Keine Rechtsauskunft. Siehe README.

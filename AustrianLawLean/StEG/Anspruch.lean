@@ -8,7 +8,7 @@ Fassung: RIS, geltende Fassung am 13. Dezember 2026, CC BY 4.0. Strafrechtliches
 (BGBl. I Nr. 125/2004, Gesetzesnummer 20003749): § 1 (`NOR40057724`), § 2 (`NOR40124551`), § 3 (`NOR40124552`),
 § 4 (`NOR40057727`), § 10 (`NOR40057733`), § 13 (`NOR40124554`), § 14 (`NOR40124555`). Keine kundgemachte künftige Fassung gefunden (Abfrage der Paragraphenliste mit
 Fassungsdatum 13. Dezember 2026). § 2 Abs 1 Z 2, § 3 Abs 1 Z 3 bis 5 und Abs 2 gelten in der Fassung des Budgetbegleitgesetzes 2011 für
-Freiheitsentzug, der nach dem 31. Dezember 2010 begonnen hat (§ 13 Abs 3, § 14 Abs 3). `pruefeArt` und `pruefe` gelten für solche Sachverhalte; `pruefeAb` gibt für einen früheren Beginn `none` (ältere Rechtslage nicht modelliert; für die gesetzwidrige Haft, die die Änderung 2011 nicht betrifft, liegt die Grenze beim 1. Jänner 2005).
+Freiheitsentzug, der nach dem 31. Dezember 2010 begonnen hat (§ 13 Abs 3, § 14 Abs 3). `pruefeArt` und `pruefe` gelten für solche Sachverhalte; `pruefeAb` gibt für einen früheren Beginn `none` (ältere Rechtslage nicht modelliert; für die gesetzwidrige Haft, die die Änderung 2011 nicht betrifft, gilt das StEG 2005 bei Beginn ab dem 1. Jänner 2005. Bei früherem Beginn entscheidet § 14 Abs 1 Z 1 nach dem Ende der Anhaltung (nach dem 31. Dezember 2004), das `pruefeAb` nicht kennt; es gibt dann `none`).
 
 Zitate:
 * **§ 1 Abs 1:** „Der Bund haftet nach den Bestimmungen dieses Bundesgesetzes für den Schaden, den eine Person durch den Entzug der persönlichen Freiheit zum Zweck der Strafrechtspflege oder durch eine strafgerichtliche Verurteilung erlitten hat.“
@@ -68,12 +68,14 @@ Abfrage `ris.py judikatur "StEG 2005 §2"`, `§3`, `§4` (Justiz): zu § 4 kein 
 * Die Höhe der Minderung nach § 3 Abs 2 und § 4 Abs 1 (Ermessen des Gerichts), der Einzelfall des Mitverschuldens (Z 1 bis 3).
 * Mehrere Taten mit Teilfreispruch (1 Ob 116/17s: Der Anspruch kann entfallen, wenn die Haft allein wegen der Taten verhängt worden wäre, wegen derer verurteilt wurde); `Ausgang` kennt nur eine Handlung.
 * Der Anspruch nach Art 7 PersFrBVG (`PersFrBVG.Genugtuung`) und das Amtshaftungsgesetz (§ 1 Abs 2 StEG: „bleiben unberührt“); die Ersatzpflicht für Kosten des Strafverfahrens, die Ersatzfähigkeit des Vermögensschadens im Einzelnen (§ 5 Abs 1).
-* Die Rechtslage für einen Freiheitsentzug, der vor dem 1. Jänner 2011 begonnen hat (§ 14 Abs 1 bis 3; `pruefeAb` gibt `none`; für die gesetzwidrige Haft ab 2005 nicht).
+* Die Rechtslage für einen Freiheitsentzug, der vor dem 1. Jänner 2011 begonnen hat (§ 14 Abs 1 bis 3; `pruefeAb` gibt `none`; für die gesetzwidrige Haft mit Beginn ab 2005 nicht).
+* § 14 Abs 1 Z 1 (Anhaltung, die vor 2005 begonnen und nach dem 31. Dezember 2004 geendet hat) und Z 2 (Wiederaufnahme: Rechtskraft der aufhebenden Entscheidung nach dem 31. Dezember 2004); § 13 Abs 1 und 2 (Inkrafttreten, Außerkrafttreten des StEG 1969); §§ 15 und 16 (Verweisungen, Vollziehung).
+* Widersprüchliche Eingaben (etwa eine Verletzung des Art 5 EMRK bei gesetzmäßiger Haft) weist das Modell nicht ab.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1 bis 4, 10, 14 Abs 3 StEG; OGH RS0122965, RS0131057, RS0131058, RS0123973 | `anspruch_ohne_ausschluss`, `unterbringung_abgewiesen_ungerechtfertigt`, `pruefeArt_offen_gdw`
+-- Modultabelle: §§ 1 bis 4, 10, 14 Abs 3 StEG; OGH RS0122965, RS0131057, RS0131058, RS0123973 | `anspruch_ohne_ausschluss`, `pruefeArt_offen_gdw`
 
 namespace AustrianLawLean.StEG.Anspruch
 
@@ -453,7 +455,7 @@ theorem beispiel_mehrere_faelle :
     anspruchFestgestellt l = true ∧ anspruchFestgestellt muster = false := by decide
 
 /-- **Satz (Rechtsprechung, OGH RS0131057, ECLI:AT:OGH0002:2016:RS0131057):** Die Abweisung des Antrags auf Unterbringung nach § 21 Abs 1 StGB ergibt nach Untersuchungshaft wegen Verdachts
-    eine ungerechtfertigte Haft (die Ausschlüsse des § 3 bleiben zu prüfen), obwohl § 2 Abs 1 Z 2 nur Freispruch und Außerverfolgungsetzung nennt. -/
+    eine ungerechtfertigte Haft (die Ausschlüsse des § 3 bleiben zu prüfen), obwohl § 2 Abs 1 Z 2 nur Freispruch und Außerverfolgungsetzung nennt. (Ausgewiesen: folgt aus der Definition.) -/
 theorem unterbringung_abgewiesen_ungerechtfertigt (l : Lage) (h : l.ausgang = .unterbringungAbgewiesen) (hf : l.freiheitsentzug = true) (hv : l.verdacht = true)
     (hg : l.inlaendischesGericht = true) : ungerechtfertigt l = true := by
   simp [ungerechtfertigt, h, hf, hv, hg]

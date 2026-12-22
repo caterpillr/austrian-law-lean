@@ -40,7 +40,7 @@ RIS, geltende Fassung am 13. Dezember 2026. Der Wortlaut steht in den importiert
 ## Nicht modelliert
 
 * Alle übrigen Voraussetzungen der Aufnahme (Eignung, Leumund, Verfahren), die Frage, ob die Feuerwehr das Auspumpen als Hilfeleistung nach dem jeweiligen Gesetz überhaupt vornimmt, Tarif und Betrag der Kosten, Ermessen der Behörden.
-* Kein Praxisfall: Sachverhalt und Zahlen sind erfunden. Gerichtsentscheidungen zu den Bestimmungen fanden sich nicht (siehe die Köpfe der Module).
+* Kein Praxisfall: Sachverhalt und Zahlen sind erfunden. Die Köpfe der Module nennen die Rechtsprechung, soweit welche gefunden wurde.
 
 Keine Rechtsauskunft. Siehe README.
 -/

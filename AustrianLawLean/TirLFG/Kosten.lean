@@ -31,7 +31,7 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "LFG 2001 §26" --gericht Vwgh
 
 ## Befunde
 
-* **Die Reichweite der unentgeltlichen Hilfe liegt zwischen 20 und 30 Kilometern :** Die Landesregierung kann die Entfernung für einzelne Feuerwehren bis
+* **Die Reichweite der unentgeltlichen Hilfe liegt zwischen 20 und 30 Kilometern:** Die Landesregierung kann die Entfernung für einzelne Feuerwehren bis
   30 Straßenkilometer vergrößern; die Grundentfernung 20 sinkt nie.
 * **Kosten trägt, wer die Feuerwehr in seinem Interesse in Anspruch nimmt:** Bei Bränden, Brandgefahr, Elementarereignissen und Rettung von Menschen
   und Tieren nicht; in jedem anderen Fall (hier `sonstigesInteresse`) schon. Das ist eine **Lesart** der Ausnahmeliste als abschließend.

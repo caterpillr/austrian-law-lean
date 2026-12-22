@@ -48,7 +48,7 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "FwG 2018 §37" --gericht Vwgh
 
 * **Die höchste zulässige Einstufung ist der Median der drei Klassen (`hoechste_einstufung_median`):** Passen Einwohner, Bauten und Gästebetten nicht in dieselbe Ortsklasse, darf der Landesfeuerwehrrat nach Abs 2 höher einstufen,
   wenn zumindest zwei der drei Parameter die höhere Klasse erreichen; die höchste solche Klasse ist die mittlere der drei Klassen. Das ist eine **Lesart** von „erfüllt“ (der Parameter erreicht die Klasse oder liegt darüber).
-* **Ein Zug hat 22 Personen :** zwei Gruppen zu je neun und ein Zugtrupp zu vier.
+* **Ein Zug hat 22 Personen:** zwei Gruppen zu je neun und ein Zugtrupp zu vier.
 * **Wahl nur bei Anwesenheit oder nach Wartezeit (`wahl_quorum_grenzen`):** Zwei Drittel der Wahlberechtigten genügen; eine Person weniger nicht, es sei denn, die halbe Stunde ist abgewartet. Gewählt ist, wer mehr als die Hälfte der gültigen
   Stimmen hat (`mehrheit_grenzen`).
 * **Das aktive Alter ist ein halboffenes Fenster (`aktivalter_grenzen`):** Aktiv geeignet ist, wer das 15. Lebensjahr vollendet und das 70. noch nicht vollendet hat; am 70. Geburtstag ist die Altersvoraussetzung nach § 903 Satz 1

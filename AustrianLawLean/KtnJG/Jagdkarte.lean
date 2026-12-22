@@ -43,13 +43,14 @@ Abgefragt am 22. Dezember 2026 beim VwGH (Normen `JagdG Krnt 2000 §37` und `§3
 
 * VwGH 26. 4. 2011, 2011/03/0067 (RIS `JWR_2011030067_20110426X01`; die Seite nennt keine ECLI): Ist eine waffenrechtliche Urkunde
   nach § 25 Abs 3 WaffG 1996 rechtskräftig entzogen, ist der Ausschließungsgrund des § 38 Abs 1 lit j verwirklicht, ohne eigene
-  Prüfung der Verläßlichkeit. Im Modell ist lit j Teil der Tatsache `ausgeschlossenNach38`.
+  Prüfung der Verläßlichkeit. Im Modell ist lit j Teil der Tatsache `ausschliessungFakten`.
 * VwGH 20. 9. 2022, Ra 2021/03/0157 (ECLI:AT:VWGH:2022:RA2021030157.L01 und L02), zu § 37 Abs 7: Für die Gleichwertigkeit einer
   Ausbildung oder ausländischen Prüfung zählt der heutige Stand. Das Modell nimmt das Ergebnis als Tatsache `eignungUndKenntnisse`.
-* VwGH 12. 9. 2006, 2003/03/0035, zu § 37 Abs 7 lit c: Ein Kursbesuch ohne Nachweis der Jagdprüfung und eine Tiroler Jagdkarte genügen
-  angesichts der anderen Voraussetzungen in Kärnten nicht; auch das ist die Tatsache `eignungUndKenntnisse`.
-* VwGH 26. 4. 2011, 2011/03/0067 (Rechtssätze X02, X03): § 39 sieht für die Entziehung keine Befristung vor, und den Fällen des § 38 Abs 1
-  lit i und j fehlt eine zeitliche Befristung (Teil der Tatsache `ausgeschlossenNach38`; die Entziehung ist nicht modelliert).
+* VwGH 12. 9. 2006, 2003/03/0035, zu § 37 Abs 7 lit c: Nach Rechtssatz X02 wäre es am Beschwerdeführer gelegen, das verlangte Prüfungszeugnis vorzulegen (ein
+  bestätigter Kursbesuch genügt nicht); nach X03 hilft auch eine Tiroler Jagdkarte angesichts der unterschiedlichen Voraussetzungen nicht. Beides ist die Tatsache `eignungUndKenntnisse`.
+* VwGH 26. 4. 2011, 2011/03/0067 (Rechtssätze X02, X03): § 39 sieht für die Entziehung keine Befristung vor. Den Bescheiden in den Fällen des § 38 Abs 1 lit i und j
+  fehlt eine unmittelbare zeitliche Befristung; zeitliche Grenzen gibt es dennoch (ein neuer Antrag ist nach längerem Wohlverhalten möglich; mehr als fünf Jahre gelten
+  in der Regel als wesentliche Änderung). Im Modell ist das Teil der Tatsache `ausschliessungFakten`; die Entziehung ist nicht modelliert.
 * VwGH 5. 7. 2000, 2000/03/0154, und VwGH 10. 3. 1982, 81/03/0201 (ECLI:AT:VWGH:1982:1981030201.X05), beide zum Kärntner Jagdgesetz 1978: zur Prüfung eines körperlichen
   oder geistigen Mangels und der Verläßlichkeit; Gesetz der früheren Fassung, das Modell stützt sich nicht darauf.
 
@@ -225,8 +226,8 @@ theorem offene_verlaesslichkeit_offen :
 /-- Übergangsrecht Art. I zu § 101 Abs 3: Ist von der Jagdprüfung abzusehen, scheitert die Karte nicht an ihr; ohne diesen
     Fall und ohne Nachweis der Eignung (Prüfung oder § 37 Abs 7) ist sie zu verweigern. -/
 theorem pruefung_abzusehen :
-    jagdkarte { beispielBewerber 50 false ja with eignungUndKenntnisse := false, pruefungAbzusehen := true } = ja ∧
-    jagdkarte { beispielBewerber 50 false ja with eignungUndKenntnisse := false } = nein := by
+    jagdkarte { beispielBewerber 75 false ja with eignungUndKenntnisse := false, pruefungAbzusehen := true } = ja ∧
+    jagdkarte { beispielBewerber 75 false ja with eignungUndKenntnisse := false } = nein := by
   decide
 
 /-! ## Jagdgastkarte (§ 40) -/

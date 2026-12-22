@@ -31,7 +31,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 13. Dezember 2026: `ris.py judikatur "Bgld. FwG 2019 §64" --gericht Vwgh` und `ris.py judikatur "Feuerwehrgesetz §64" --gericht Justiz` (je 0 Treffer) und `ris.py judikatur --suchworte "Feuerwehr Kostenersatz Einsatz" --gericht Justiz` (0 Treffer). Zu §§ 64, 65 oder 82 wurde kein Rechtssatz gefunden. Dieses Modul trifft keine Rechtsprechungsaussage. Am 22. Dezember 2026 zusätzlich beim OGH (Rechtssätze) mit den Suchworten ‚Feuerwehr Kostenersatz‘ und ‚Feuerwehreinsatz Kosten‘ gesucht: keine Treffer.
+Abgefragt am 13. Dezember 2026: `ris.py judikatur "Bgld. FwG 2019 §64" --gericht Vwgh` und `ris.py judikatur "Feuerwehrgesetz §64" --gericht Justiz` (je 0 Treffer) und `ris.py judikatur --suchworte "Feuerwehr Kostenersatz Einsatz" --gericht Justiz` (0 Treffer). Zu §§ 64, 65 oder 82 wurde kein Rechtssatz gefunden. Dieses Modul trifft keine Rechtsprechungsaussage. Am 22. Dezember 2026 zusätzlich beim OGH (Rechtssätze) mit den Suchworten ‚Feuerwehr Kostenersatz‘ und ‚Feuerwehreinsatz Kosten‘ gesucht: keine Treffer. Zum Vorgängergesetz (Bgld. FeuerwehrG 1994) hat der VwGH am 12. 12. 2013, 2012/06/0172, ausgesprochen, dass es keine Bestimmung über die Geltendmachung der Kostenersatzansprüche im Verwaltungsweg enthält; das Modell stützt sich nicht darauf.
 
 ## Befunde
 

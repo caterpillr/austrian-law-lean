@@ -58,6 +58,8 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "W-FWG §5" --gericht Vwgh` (0
 
 **Rechtsprechung:** VwGH 27. 3. 1984, 83/05/0009 (damalige Fassung): »Nur in diesen Fällen, in denen nach § 15 Abs 2 grundsätzlich Kostenlosigkeit vorgesehen ist, kann nach § 15 Abs 4 bei vorsätzlicher oder grob fahrlässiger Herbeiführung ein Kostenersatz vorgeschrieben werden.«
 
+Ob § 15 Abs 2 und 4 damals ebenso lauteten wie heute, ist nicht geprüft.
+
 **Modell:** folgt der Entscheidung: Bei `Hilfeleistung.sonstige` trägt Verschulden keinen Ersatz (`ersatz_verschulden_sonstige_nein`). Zum missbräuchlichen Herbeirufen (§ 15 Abs 4 Satz 2) sagt der Rechtssatz nichts.
 
 ## Befunde
@@ -185,7 +187,7 @@ inductive Ersatzumfang where
   | ausrueckung
   deriving DecidableEq, Repr
 
-/-- § 15 Abs 4: Kann die Verursacherin oder der Verursacher zum Ersatz in diesem Umfang herangezogen werden? Der Ersatz wegen Verschuldens nur bei den in Abs 2 kostenlosen Hilfeleistungen (VwGH 83/05/0009, siehe Dateikopf). Ein `ja` heißt: Die Behörde kann Ersatz vorschreiben (Ermessen nicht modelliert). Der Umfang folgt dem Grund: alle Kosten bei Verschulden, nur die Ausrückung bei Missbrauch.
+/-- § 15 Abs 4 (die Eingabe `vorsatzOderGrobeFahrlaessigkeit` meint auch, dass die Verursachung feststeht, VwGH 0925/66): Kann die Verursacherin oder der Verursacher zum Ersatz in diesem Umfang herangezogen werden? Der Ersatz wegen Verschuldens nur bei den in Abs 2 kostenlosen Hilfeleistungen (VwGH 83/05/0009, siehe Dateikopf). Ein `ja` heißt: Die Behörde kann Ersatz vorschreiben (Ermessen nicht modelliert). Der Umfang folgt dem Grund: alle Kosten bei Verschulden, nur die Ausrückung bei Missbrauch.
     Ein `nein` beim Umfang „alle Kosten“ sagt nichts über die Kosten der Ausrückung. -/
 def ersatzMoeglich (h : Hilfeleistung) (umfang : Ersatzumfang) (vorsatzOderGrobeFahrlaessigkeit missbraeuchlichesHerbeirufen : Wertung) : Wertung :=
   let verschulden := match h with
@@ -207,6 +209,18 @@ theorem ersatz_verschulden_sonstige_nein (v m : Wertung) : ersatzMoeglich .sonst
   cases v <;> cases m <;> decide
 
 example := ersatz_verschulden_sonstige_nein .ja .nein
+
+/-- Lesart des bloßen Wortlauts („Wurde eine Feuerwehraktion durch … verursacht“): ohne die Beschränkung auf § 15 Abs 2. -/
+def ersatzNachWortlaut (verschulden : Wertung) : Wertung := verschulden
+
+/-- Spannung am Beispiel: Bei einer sonstigen Hilfeleistung trägt feststehendes Verschulden nach dem bloßen Wortlaut Ersatz, nach VwGH 83/05/0009 (im Modell) nicht. -/
+theorem wortlaut_ne_modell : ersatzNachWortlaut .ja ≠ ersatzMoeglich .sonstige .alleKosten .ja .nein := by decide
+
+/-- Befund: Bei jeder in § 15 Abs 2 genannten Hilfeleistung trägt feststehendes Verschulden den Ersatz aller Kosten. -/
+theorem ersatz_verschulden_abs2_ja (h : Hilfeleistung) (m : Wertung) (hh : h ≠ .sonstige) : ersatzMoeglich h .alleKosten .ja m = .ja := by
+  cases h <;> first | exact absurd rfl hh | (cases m <;> decide)
+
+example := ersatz_verschulden_abs2_ja .leichenbergung .nein (by decide)
 
 /-- Beispiel (alle Ausgänge): Bloßer Missbrauch reicht für die Ausrückung (`ja`), nicht für alle Kosten (`nein`); Verschulden beim Brand trägt alle Kosten (`ja`), offenes Verschulden bleibt `offen`. -/
 theorem ersatz_beispiele :

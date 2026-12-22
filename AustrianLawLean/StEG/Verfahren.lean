@@ -35,7 +35,7 @@ Abfrage `ris.py judikatur "StEG 2005 §8"` (Justiz, 2 Rechtssätze, im RIS geles
 * **Hemmung nur vor Fristende (Anwendung):** Die Aufforderung wirkt nur, wenn sie spätestens am letzten Tag der (verschobenen) Frist ergeht, einschließlich der Verlängerung durch eine Wiederaufnahme zum Nachteil; eine abgelaufene Frist wird nicht wiederbelebt (wie in `AHG.Haftung`; der Wortlaut „gehemmt“ sagt es nicht).
 * **Hemmung nur, soweit die Frist läuft (Lesart):** Tage der drei Monate, die vor der Kenntnis liegen, verlängern die Frist nicht (`aufforderung_vor_kenntnis`); wer die ganze Dauer anhängt, kommt auf ein späteres Ende.
 * **Dauer der Hemmung (Anwendung):** „für die dort bestimmte Frist“ (drei Monate nach § 9 Abs 1) rechnet das Modell mit `AHG.Haftung.aufforderungsfristEnde` (Monatsfrist ab dem Tag der Aufforderung); bei einer eindeutigen Antwort innerhalb dieser Frist endet die Hemmung mit deren Zustellung.
-* **Hemmung bei Wiederaufnahme (Anwendung):** Das Modell nimmt die Dauer als gegebene Zahl der Tage (`wiederaufnahmeTage`); der Aufrufer zählt nur Tage, die in die laufende Frist fallen. Wann die Hemmung beginnt, sagt § 8 Abs 2 Satz 2 nicht ausdrücklich.
+* **Hemmung bei Wiederaufnahme (Anwendung):** Das Modell nimmt die Dauer als gegebene Zahl der Tage (`wiederaufnahmeTage`); der Aufrufer zählt nur Tage, die in die laufende Frist fallen (vor dem Ende der Dreijahresfrist; Tage, die erst in das Mindestjahr nach Rechtskraft fallen, bildet das Modell nicht ab). Wann die Hemmung beginnt, sagt § 8 Abs 2 Satz 2 nicht ausdrücklich.
 * **Zusammentreffen beider Hemmungen (Anwendung):** Ein Tag ist nur einmal gehemmt: Der Aufrufer zählt in `wiederaufnahmeTage` nur Tage, die nicht schon in die Hemmung durch die Aufforderung fallen. Das Modell addiert beide.
 * **Hemmung und Mindestjahr nach Rechtskraft (offene Lesart):** § 8 sagt nicht, ob die Hemmungstage auch das „keinesfalls aber vor einem Jahr nach Rechtskraft“ hinausschieben oder nur die Dreijahresfrist. Das Modell rechnet beides (`klagefrist`); dazwischen ist die Verjährung `offen` (`beispiel_mindestjahr_offen`).
 
@@ -47,7 +47,7 @@ Abfrage `ris.py judikatur "StEG 2005 §8"` (Justiz, 2 Rechtssätze, im RIS geles
 
 ## Befunde
 
-* **Fällt das Fristende auf einen Samstag, Sonntag oder Feiertag, rückt es (`grenze_samstag`, `grenze_feiertag`):** Das Modell rechnet die Klagefrist über `Grundlagen.Fristende` (Voreinstellung der Beispiele: `Regel.zivilrecht`); eine Klage am nächsten Werktag ist rechtzeitig. Die Verschiebung macht das Ende nie früher (`klagefrist_nie_frueher`).
+* **Fristende am freien Tag, in den Beispielen (`grenze_samstag`, `grenze_feiertag`):** Das Modell rechnet die Klagefrist über `Grundlagen.Fristende` (Voreinstellung der Beispiele: `Regel.zivilrecht`); eine Klage am nächsten Werktag ist rechtzeitig. Die Verschiebung macht das Ende nie früher (`klagefrist_nie_frueher`).
 * **Die Aufforderung verkürzt die Klagefrist nie (`aufforderung_verlaengert`)**, und bis ein Jahr nach Rechtskraft gilt der Anspruch nicht als verjährt, mit oder ohne Hemmung und Zehnjahresfrist (`rechtskraft_haelt_offen`).
 * **Ob eine Antwort die Hemmung beendet, hängt an ihrer Eindeutigkeit (`antwort_offen_beispiel`, RS0126070):** Ist sie offen, ist zwischen den beiden Fristenden auch die Verjährung offen.
 * **Ob die Hemmung auch das Mindestjahr nach Rechtskraft verlängert, bleibt offen (`beispiel_mindestjahr_offen`).**
@@ -130,10 +130,12 @@ def aufforderungHemmung (v : Verjaehrung) (letzter : Nat) (eindeutig : Bool) : N
   | none => 0
 
 /-- § 8 Abs 1 und 2: Letzter Tag der Klage nach der Regel `r` im Kalender `k`, unter den Annahmen `kf` (der Karfreitag zählt als freier Tag), `eindeutig` (die Antwort ist eindeutig)
-    und `mitgehemmt` (die Hemmungstage verlängern auch das Mindestjahr nach Rechtskraft). Zuerst werden die Hemmungen hinzugezählt, dann wird das Ende verschoben. -/
+    und `mitgehemmt` (die Hemmungstage verlängern auch das Mindestjahr nach Rechtskraft). Zuerst werden die Hemmungen hinzugezählt, dann wird das Ende verschoben.
+    Ohne Hemmung des Mindestjahrs wirkt eine Aufforderung nur, wenn sie bis zum (verschobenen) Ende der Dreijahresfrist ergeht: Eine abgelaufene Frist wird nicht wiederbelebt. -/
 def endeUnter (v : Verjaehrung) (r : Regel) (k : Fristkalender) (kf eindeutig mitgehemmt : Bool) : Nat :=
   let grenze := r.verschiebe k kf (max (fristGrund v + v.wiederaufnahmeTage) (fristBoden v))
-  let hemmung := v.wiederaufnahmeTage + aufforderungHemmung v grenze eindeutig
+  let letzter := if mitgehemmt then grenze else r.verschiebe k kf (fristGrund v + v.wiederaufnahmeTage)
+  let hemmung := v.wiederaufnahmeTage + aufforderungHemmung v letzter eindeutig
   r.verschiebe k kf (if mitgehemmt then fristEndeOhneHemmung v + hemmung else max (fristGrund v + hemmung) (fristBoden v))
 
 /-- Die Wertung, ob die Antwort eindeutig ist; ohne Antwort `nein`. -/
@@ -196,18 +198,37 @@ theorem wiederaufnahme_hemmt (v : Verjaehrung) (n : Nat) (r : Regel) (k : Fristk
         rw [ite_eq_left (Nat.le_trans h1 h)]
         exact Nat.le_refl _
       · exact Nat.zero_le _
-  have h := hh _ _ hgr
+  have hgr3 := verschiebe_mono r k kf (fristGrund v + v.wiederaufnahmeTage) (fristGrund v + (v.wiederaufnahmeTage + n)) (by omega)
   unfold endeUnter fristEndeOhneHemmung
   apply verschiebe_mono
-  simp only [hg, hb]
-  split <;> omega
+  cases m
+  · have h := hh _ _ hgr3
+    simp only [hg, hb, Bool.false_eq_true, ite_false]
+    omega
+  · have h := hh _ _ hgr
+    simp only [hg, hb, ite_true]
+    omega
 
 /-- **Satz (Mitgehemmtes Mindestjahr verlängert):** Die Lesart, die auch das Mindestjahr hemmt, kommt nie auf ein früheres Ende. -/
 theorem mitgehemmt_nie_frueher (v : Verjaehrung) (r : Regel) (k : Fristkalender) (kf e : Bool) :
     endeUnter v r k kf e false ≤ endeUnter v r k kf e true := by
+  have hle := verschiebe_mono r k kf (fristGrund v + v.wiederaufnahmeTage) (max (fristGrund v + v.wiederaufnahmeTage) (fristBoden v)) (Nat.le_max_left _ _)
+  have hm : ∀ l l', l ≤ l' → aufforderungHemmung v l e ≤ aufforderungHemmung v l' e := by
+    intro l l' h
+    unfold aufforderungHemmung
+    cases v.aufforderung with
+    | none => exact Nat.le_refl _
+    | some a =>
+      dsimp only
+      split
+      · rename_i h1
+        rw [ite_eq_left (Nat.le_trans h1 h)]
+        exact Nat.le_refl _
+      · exact Nat.zero_le _
+  have h := hm _ _ hle
   unfold endeUnter fristEndeOhneHemmung
   apply verschiebe_mono
-  simp
+  simp only [Bool.false_eq_true, ite_false, ite_true]
   omega
 
 /-- **Satz (Ablaufhemmung durch Rechtskraft):** Bis ein Jahr nach der Rechtskraft ist der Anspruch nie verjährt (Abs 1 Satz 1 „keinesfalls aber vor“), gleich ob die Zehnjahresfrist gilt
@@ -330,6 +351,12 @@ theorem beispiel_mindestjahr_offen :
     beispielVerjaehrt v (tagNr 2029 12 3) = .nein ∧ beispielVerjaehrt v (tagNr 2029 12 4) = .offen ∧
     beispielVerjaehrt v (tagNr 2030 2 28) = .offen ∧ beispielVerjaehrt v (tagNr 2030 3 1) = .ja := by decide +kernel
 
+/-- **Beispiel (Aufforderung erst im Mindestjahr):** Kenntnis 10. Jänner 2026, Rechtskraft 1. Februar 2028, Aufforderung 31. Jänner 2029, also nach Ablauf der drei Jahre. Das Mindestjahr endet am 1. Februar 2029.
+    Nur in der Lesart mit gehemmtem Mindestjahr wirkt die Aufforderung: Am 2. Februar 2029 ist die Verjährung `offen`. -/
+theorem beispiel_aufforderung_im_mindestjahr :
+    let v := { beispielVerjaehrung with rechtskraft := some ⟨2028, 2, 1⟩, aufforderung := some ⟨2029, 1, 31⟩ }
+    beispielVerjaehrt v (tagNr 2029 2 1) = .nein ∧ beispielVerjaehrt v (tagNr 2029 2 2) = .offen := by decide +kernel
+
 /-- **Beispiel (Aufforderung am letzten Tag und danach):** Eine Aufforderung am 10. Jänner 2029 hemmt noch (Ende am 10. April 2029), eine am 11. Jänner nicht. -/
 theorem beispiel_aufforderung_letzter_tag :
     beispielVerjaehrt { beispielVerjaehrung with aufforderung := some ⟨2029, 1, 10⟩ } (tagNr 2029 4 10) = .nein ∧
@@ -381,12 +408,12 @@ def kostenersatz (a : Aufforderung) : KostenErgebnis :=
     | .nein => .kostenersatz
     | .offen => .offen
 
-/-- **Satz (feststehend schlägt offen):** Hat die geschädigte Person vor Ablauf der drei Monate geklagt und erkennt der Bund an, steht der Kostenersatz fest, gleich was die Wertung ist. -/
+/-- **Satz (feststehend schlägt offen):** Hat die geschädigte Person vor Ablauf der drei Monate geklagt und erkennt der Bund an, steht der Kostenersatz fest, gleich was die Wertung ist. (Ausgewiesen: folgt aus der Definition.) -/
 theorem klage_vor_frist_entscheidet (a : Aufforderung) (h1 : a.klageVorFrist = true) (h2 : a.anerkanntOderErfuellt = true) :
     kostenersatz a = .kostenersatz := by
   simp [kostenersatz, h1, h2]
 
-/-- **Satz (kein Kostenersatz ohne Anerkenntnis):** Erkennt der Bund nicht an und erfüllt er nicht, gibt es keinen Kostenersatz, gleich was sonst feststeht. -/
+/-- **Satz (kein Kostenersatz ohne Anerkenntnis):** Erkennt der Bund nicht an und erfüllt er nicht, gibt es keinen Kostenersatz, gleich was sonst feststeht. (Ausgewiesen: folgt aus der Definition.) -/
 theorem kein_kostenersatz_ohne_anerkenntnis (a : Aufforderung) (h : a.anerkanntOderErfuellt = false) :
     kostenersatz a = .keinKostenersatz := by
   simp [kostenersatz, h]
@@ -495,7 +522,7 @@ def rueckersatz (l : RueckersatzLage) : RueckersatzErgebnis :=
   | true, .grob => .befugt
   | _, _ => .nichtGeregelt
 
-/-- **Satz (Befugnis nach § 7 Satz 1 genau bei Ersatz, Organhandeln und grobem Verschulden):** -/
+/-- **Satz (Befugnis nach § 7 Satz 1 genau bei Ersatz, Organhandeln und grobem Verschulden):** (Ausgewiesen: folgt aus der Definition.) -/
 theorem rueckersatz_befugt_gdw (l : RueckersatzLage) :
     rueckersatz l = .befugt ↔ (l.ersetzt = true ∧ l.alsOrganGehandelt = true ∧ (l.verschulden = .vorsatz ∨ l.verschulden = .grob)) := by
   obtain ⟨a, b, g⟩ := l

@@ -55,9 +55,9 @@ Verwaltungsgericht Wien ist nicht erfolgt.
   Verweigerungsgrund lit d gilt nicht bei den Fällen des Abs 2. Das Modell verlangt, dass der Aufrufer diese Fälle ausfiltert (Tatsache
   `litD`); es prüft sie nicht selbst.
 * **Keine Gewähr ist eine Wertung (`keine_gewaehr_offen`):** Bleibt die Gewähr offen und fehlt sonst nichts, bleibt die Karte offen (am Beispiel); eine fehlende Tatsache gibt `nein`.
-* **Gastkarte nur zwei Wochen :** Anders als in Kärnten (drei Tage oder zwei Wochen) und in Salzburg
+* **Gastkarte nur zwei Wochen:** Anders als in Kärnten (drei Tage oder zwei Wochen) und in Salzburg
   (ein Kalendertag oder zwei Wochen) gibt es in Wien nur die zweiwöchige Geltung.
-* **Gastkarte: nur die beiden Wege (`gast_ohne_berechtigung`):** § 51 Abs 1 nennt die beiden Wege, auf denen ausgefolgt werden darf; zu anderen Personen sagt er nichts ausdrücklich, und das Modell antwortet dort nicht. Eine Altersgrenze nennt § 51 nicht (das zeigt der Satz nicht, er betrifft nur die beiden Wege);
+* **Gastkarte: zwei Berechtigungswege (`gast_ohne_berechtigung`):** § 51 Abs 1 nennt die beiden Wege, auf denen ausgefolgt werden darf; zu anderen Personen sagt er nichts ausdrücklich, und das Modell antwortet dort nicht. Eine Altersgrenze nennt § 51 nicht (das zeigt der Satz nicht, er betrifft nur die beiden Wege);
   die des § 53 gilt für die Landesjagdkarte.
 
 **Annahmen:** Alle Tatsachen sind Pflichtfelder ohne Voreinstellung. Die Verurteilungen und Bestrafungen nach lit d und

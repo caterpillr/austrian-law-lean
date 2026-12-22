@@ -3,7 +3,7 @@
 
 Fassung: RIS, geltende Fassung am 13. Dezember 2026, CC BY 4.0. Strafrechtliches Entschädigungsgesetz 2005 (Gesetzesnummer 20003749):
 § 3 (`NOR40124552`), § 5 (`NOR40124553`), § 6 (`NOR40057729`), § 13 (`NOR40124554`), § 14 (`NOR40124555`). Keine kundgemachte künftige Fassung gefunden. Die Beträge des § 5 Abs 2 gelten
-für Freiheitsentzug, der nach dem 31. Dezember 2010 begonnen hat (frühere Beträge nicht modelliert, `StEG.Anspruch.pruefeAb`), (§ 13 Abs 3, § 14 Abs 3, Budgetbegleitgesetz 2011, BGBl. I Nr. 111/2010).
+für Freiheitsentzug, der nach dem 31. Dezember 2010 begonnen hat (frühere Beträge nicht modelliert, `StEG.Anspruch.pruefeAb`; § 13 Abs 3, § 14 Abs 3, Budgetbegleitgesetz 2011, BGBl. I Nr. 111/2010).
 
 Zitate:
 * **§ 5 Abs 1:** „Der Gegenstand und der Umfang des Ersatzes richten sich nach den Bestimmungen des ABGB. Der Schaden ist nur in Geld zu ersetzen.“
@@ -29,7 +29,7 @@ Abfrage `ris.py judikatur "StEG 2005 §5"` und `"StEG 2005 §3"` (Justiz); zu §
 ## Befunde
 
 * **Der Rahmen wächst linear mit den Tagen (`rahmen_additiv`, ohne Anrechnung):** Der Mindestbetrag für zwei Zeiträume ist die Summe der Mindestbeträge; ebenso der Höchstbetrag. Die Höhe hängt nicht an einem Gesamtbetrag, sondern an der Zahl der Tage.
-* **Jeder angerechnete Tag nimmt Mindest- und Höchstbetrag (`rahmen_je_angerechnetem_tag`):** Wird die gesamte Zeit angerechnet, bleibt kein Betrag (`ganz_angerechnet_nichts`).
+* **Jeder angerechnete Tag nimmt Mindest- und Höchstbetrag (`rahmen_je_angerechnetem_tag`):** Wird die gesamte Zeit angerechnet, bleibt kein Betrag.
 * **Grenzen (`grenze_ein_tag`):** Für einen Tag sind 20,00 Euro der kleinste und 50,00 Euro der größte Betrag; 19,99 und 50,01 Euro liegen außerhalb.
 * **Grenzen des Befunds:** Der Rahmen betrifft nur die Entschädigung für die Beeinträchtigung durch den Freiheitsentzug (§ 5 Abs 2); der Ersatz des Vermögensschadens (§ 5 Abs 1) und die Minderung nach § 3 Abs 2 und § 4 sind nicht berechnet. Alle Sätze gelten für Freiheitsentzug ab 2011.
 
@@ -43,7 +43,7 @@ Abfrage `ris.py judikatur "StEG 2005 §5"` und `"StEG 2005 §3"` (Justiz); zu §
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 5 Abs 2, § 6, § 3 Abs 1 Z 1 StEG; OGH RS0124097, RS0134100 | `rahmen_je_angerechnetem_tag`, `ganz_angerechnet_nichts`, `grenze_ein_tag`
+-- Modultabelle: § 5 Abs 2, § 6, § 3 Abs 1 Z 1 StEG; OGH RS0124097, RS0134100 | `rahmen_je_angerechnetem_tag`, `grenze_ein_tag`
 
 namespace AustrianLawLean.StEG.Hoehe
 

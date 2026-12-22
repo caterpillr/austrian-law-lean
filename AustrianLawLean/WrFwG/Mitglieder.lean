@@ -42,7 +42,7 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "W-FWG §5" --gericht Vwgh` (0
 * **Feststehend schlägt offen (`verurteilung_schlaegt_offen`, `aufnahme_monoton`):** Steht eine Verurteilung nach § 5 Abs 4 Satz 2 fest,
   ist die Aufnahme „nein“, auch wenn Eignung und Leumund noch offen sind; sonst, wenn keine andere Voraussetzung fehlt und keine
   Wertung verneint ist, bleibt das Ergebnis offen, solange eine der beiden Wertungen offen ist; es folgt ihnen monoton.
-* **Austritt :** Der Austritt wirkt 28 Tage nach Einlangen der Erklärung, also am selben Wochentag vier Wochen später.
+* **Austritt:** Der Austritt wirkt 28 Tage nach Einlangen der Erklärung, also am selben Wochentag vier Wochen später.
 
 **Annahmen:** Das Alter wird nach § 903 Satz 1 ABGB mit dem Beginn des Geburtstags vollendet (`Datum.vollendetAmAnfang`); die
 „Verurteilung“ und ihre Tilgung sind Tatsachen, die der Aufrufer feststellt.

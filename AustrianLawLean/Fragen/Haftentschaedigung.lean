@@ -20,18 +20,18 @@ open AustrianLawLean.AVG.Fristen (tagNr)
 theorem frage_rahmen_100_tage : Hoehe.rahmen 100 0 = (200000, 500000) := by decide
 
 /-- **Frage:** Von meinen 100 Tagen in Untersuchungshaft wurden 40 auf eine Strafe in einem anderen Verfahren angerechnet. Bekomme ich die Entschädigung trotzdem für alle 100 Tage?
-    **Antwort:** Nein, nach dem Modell nur für 60 Tage: zwischen 1 200,00 und 3 000,00 Euro (ohne Minderung). Das Gesetz schließt die Haftung aus, „soweit“ die Zeit angerechnet wurde (§ 3 Abs 1 Z 1 StEG); die tageweise Rechnung ist eine Lesart. -/
+    **Antwort:** Nein, bei Haftbeginn nach 2010 nach dem Modell nur für 60 Tage: zwischen 1 200,00 und 3 000,00 Euro (ohne Minderung). Das Gesetz schließt die Haftung aus, „soweit“ die Zeit angerechnet wurde (§ 3 Abs 1 Z 1 StEG); die tageweise Rechnung ist eine Lesart. -/
 theorem frage_anrechnung : Hoehe.rahmen 100 40 = (120000, 300000) := by decide
 
 /-- **Frage:** Ich wurde nach Untersuchungshaft freigesprochen, weil ich die Tat nicht begangen habe (§ 259 Z 3 StPO). Darf das Gericht den Betrag mindern, weil ich zunächst dringend tatverdächtig war?
-    **Antwort:** Nein, die Verdachtslage darf nach einem Freispruch gemäß § 259 Z 3 StPO nicht berücksichtigt werden (§ 3 Abs 2 Satz 2 StEG); ein Mitverschulden (etwa falsche Angaben, § 4 Abs 1) bleibt als Grund für eine Minderung prüfbar. Das Modell sagt nur, was das Gericht berücksichtigen darf, nicht wie viel es mindert. -/
+    **Antwort:** Nein, bei Haftbeginn nach 2010 nach einem Freispruch gemäß § 259 Z 3 StPO nicht berücksichtigt werden (§ 3 Abs 2 Satz 2 StEG); ein Mitverschulden (etwa falsche Angaben, § 4 Abs 1) bleibt als Grund für eine Minderung prüfbar. Das Modell sagt nur, was das Gericht berücksichtigen darf, nicht wie viel es mindert. -/
 theorem frage_verdachtslage :
     let l : Anspruch.Lage := { Anspruch.muster with ausgang := .freispruch, freispruchOhneVerdachtslage := true }
     (Anspruch.minderung l .ungerechtfertigt).verdachtslageBeachtlich = false ∧
     (Anspruch.minderung l .ungerechtfertigt).mitverschuldenBeachtlich = true := by decide
 
 /-- **Frage:** Das Verfahren gegen mich wurde nach einem Diversionsangebot (Rücktritt der Staatsanwaltschaft nach dem 11. Hauptstück der StPO) eingestellt, ich war vorher einige Tage in Untersuchungshaft. Habe ich wegen der ungerechtfertigten Haft einen Anspruch nach dem StEG?
-    **Antwort:** Nein, die Haftung des Bundes ist bei ungerechtfertigter Haft nach einem Rücktritt von der Verfolgung ausgeschlossen (§ 3 Abs 1 Z 5 StEG). Ein Anspruch wegen gesetzwidriger Haft (§ 2 Abs 1 Z 1) bliebe davon unberührt, hängt aber an der Rechtswidrigkeit der Haft und ist, solange sie nicht feststeht, offen. -/
+    **Antwort:** Nein, bei Haftbeginn nach 2010 ist die Haftung des Bundes bei ungerechtfertigter Haft nach einem Rücktritt von der Verfolgung ausgeschlossen (§ 3 Abs 1 Z 5 StEG). Ein Anspruch wegen gesetzwidriger Haft (§ 2 Abs 1 Z 1) bliebe davon unberührt, hängt aber an der Rechtswidrigkeit der Haft und ist, solange sie nicht feststeht, offen. -/
 theorem frage_diversion :
     Anspruch.pruefeArt { Anspruch.muster with ausgang := .ausserVerfolgung, diversion := true } .ungerechtfertigt = .ausgeschlossen .diversion ∧
     Anspruch.pruefeArt { Anspruch.muster with ausgang := .ausserVerfolgung, diversion := true } .gesetzwidrig = .offen := by decide
@@ -44,10 +44,10 @@ theorem frage_frist_drei_jahre :
     let v := { Verfahren.beispielVerjaehrung with kenntnis := ⟨2026, 9, 15⟩, rechtskraft := some ⟨2026, 9, 15⟩ }
     Verfahren.beispielVerjaehrt v (tagNr 2029 9 17) = .nein ∧ Verfahren.beispielVerjaehrt v (tagNr 2029 9 18) = .ja := by decide +kernel
 
-/-- **Frage:** Ich habe am 10. Jänner 2026 von meinem Freispruch erfahren. Am 1. Dezember 2028 habe ich den Bund schriftlich aufgefordert, meinen Anspruch zu prüfen; die Finanzprokuratur hat nie geantwortet. Wird meine Frist länger?
+/-- **Frage:** Mein Freispruch ist am 10. Jänner 2026 rechtskräftig geworden, und ich habe an diesem Tag davon erfahren. Am 1. Dezember 2028 habe ich den Bund schriftlich aufgefordert, meinen Anspruch zu prüfen; die Finanzprokuratur hat nie geantwortet. Wird meine Frist länger?
     **Antwort:** Ja: Die Verjährung ist durch die Aufforderung für die dort bestimmte Frist von drei Monaten gehemmt (§ 8 Abs 2, § 9 Abs 1 StEG); nach dem Modell endet die Klagefrist 90 Tage später, am 10. April 2029 (statt am 10. Jänner 2029). -/
 theorem frage_aufforderung :
-    let v := { Verfahren.beispielVerjaehrung with aufforderung := some ⟨2028, 12, 1⟩ }
+    let v := { Verfahren.beispielVerjaehrung with rechtskraft := some ⟨2026, 1, 10⟩, aufforderung := some ⟨2028, 12, 1⟩ }
     Verfahren.beispielVerjaehrt v (tagNr 2029 4 10) = .nein ∧ Verfahren.beispielVerjaehrt v (tagNr 2029 4 11) = .ja := by decide +kernel
 
 end AustrianLawLean.Fragen.Haftentschaedigung
