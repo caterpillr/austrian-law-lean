@@ -1534,6 +1534,10 @@ def sortier_schluessel(titel: str) -> tuple:
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
     "OGAnmeldungBeteiligung": 5, "OGGesellschafterpflichtenAllaussagen": 5, "OGGeschaeftsfuehrungAllaussagen": 5, "OGGewinn": 5, "UmlaufvermoegenAllaussagen": 5, "AnhangAngabenAllaussagen": 5, "Konzernabschluss": 5, "AssoziierteAllaussagen": 5,
+    # Lohnsteuer (§§ 69 bis 82a, 96, 128, 129 EStG) und Umsatzsteuer: Allaussagen
+    "AbfuhrHaftungAllaussagen": 2, "ArbeitgebererklaerungAllaussagen": 2, "JahresausgleichAllaussagen": 2,
+    "LohnkontoEinbehaltungAllaussagen": 2, "LohnsteuerBesondereAllaussagen": 2, "KapitalertragsteuerAbfuhr": 5,
+    "UStGSonderregelungenAllaussagen": 5, "VeranlagungAllaussagen": 5,
     "Mediation": 4, "Grundstuecksteilung": 3, "Journalisten": 2, "Katastrophenfonds": 5,
     # Fragen.lean (Abschnitte)
     "Wahlrecht": 7, "Eigentum": 4, "Verfassungsgesetze": 7, "Jugendschutz": 2, "Einkommensteuer": 5,

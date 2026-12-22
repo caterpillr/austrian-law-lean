@@ -914,6 +914,7 @@ import AustrianLawLean.ESAEG.Anlegerentschaedigung
 import AustrianLawLean.ESAEG.Deckung
 import AustrianLawLean.ESAEG.Erstattung
 import AustrianLawLean.EStG.AbfuhrHaftung
+import AustrianLawLean.EStG.AbfuhrHaftungAllaussagen
 import AustrianLawLean.EStG.Absetzbetraege
 import AustrianLawLean.EStG.AbsetzbetraegeAllaussagen
 import AustrianLawLean.EStG.AbsetzungAbnutzung
@@ -924,6 +925,7 @@ import AustrianLawLean.EStG.Anlage2MutterTochter
 import AustrianLawLean.EStG.AnlagenUndFahrzeuge
 import AustrianLawLean.EStG.Anwendungsbeginn
 import AustrianLawLean.EStG.Arbeitgebererklaerung
+import AustrianLawLean.EStG.ArbeitgebererklaerungAllaussagen
 import AustrianLawLean.EStG.Arbeitgeberleistungen
 import AustrianLawLean.EStG.Bausparpraemie
 import AustrianLawLean.EStG.Belastung
@@ -942,8 +944,10 @@ import AustrianLawLean.EStG.GewinnRueckstellungen
 import AustrianLawLean.EStG.Immobilienertragsteuer
 import AustrianLawLean.EStG.ImmoEStParteienvertreter
 import AustrianLawLean.EStG.Jahresausgleich
+import AustrianLawLean.EStG.JahresausgleichAllaussagen
 import AustrianLawLean.EStG.Kapitalertraege
 import AustrianLawLean.EStG.KapitalertragsteuerAbfuhr
+import AustrianLawLean.EStG.KapitalertragsteuerAbfuhrAllaussagen
 import AustrianLawLean.EStG.KapitalUndKryptomeldung
 import AustrianLawLean.EStG.Kinderzuschlag
 import AustrianLawLean.EStG.KinderzuschlagAllaussagen
@@ -951,9 +955,11 @@ import AustrianLawLean.EStG.Krypto
 import AustrianLawLean.EStG.KryptoAbzug
 import AustrianLawLean.EStG.Leitungsrechte
 import AustrianLawLean.EStG.LohnkontoEinbehaltung
+import AustrianLawLean.EStG.LohnkontoEinbehaltungAllaussagen
 import AustrianLawLean.EStG.Lohnsteuer
 import AustrianLawLean.EStG.LohnsteuerAbzugsposten
 import AustrianLawLean.EStG.LohnsteuerBesondere
+import AustrianLawLean.EStG.LohnsteuerBesondereAllaussagen
 import AustrianLawLean.EStG.LohnsteuerkarteAbsetzbetraege
 import AustrianLawLean.EStG.LohnsteuerkarteGemeinde
 import AustrianLawLean.EStG.LohnsteuerPruefung
@@ -1261,6 +1267,7 @@ import AustrianLawLean.FPG.SchubhaftDauer
 import AustrianLawLean.FPG.Strafen
 import AustrianLawLean.Fragen
 import AustrianLawLean.Fragen.Abfall
+import AustrianLawLean.Fragen.AbfuhrHaftungAllaussagen
 import AustrianLawLean.Fragen.Abgabenarten
 import AustrianLawLean.Fragen.Abgabenexekution
 import AustrianLawLean.Fragen.Abgabenverfahren
@@ -1272,6 +1279,7 @@ import AustrianLawLean.Fragen.Altersteilzeitgeld
 import AustrianLawLean.Fragen.AltersteilzeitUebergang
 import AustrianLawLean.Fragen.Amtshaftung
 import AustrianLawLean.Fragen.AnhangAngabenAllaussagen
+import AustrianLawLean.Fragen.ArbeitgebererklaerungAllaussagen
 import AustrianLawLean.Fragen.Arbeitnehmerschutz
 import AustrianLawLean.Fragen.Arbeitslosenversicherung
 import AustrianLawLean.Fragen.Arbeitsvertragscheck
@@ -1398,11 +1406,13 @@ import AustrianLawLean.Fragen.Insolvenz
 import AustrianLawLean.Fragen.Jagd
 import AustrianLawLean.Fragen.Jagdabgaben
 import AustrianLawLean.Fragen.JagdLaender
+import AustrianLawLean.Fragen.JahresausgleichAllaussagen
 import AustrianLawLean.Fragen.Journalisten
 import AustrianLawLean.Fragen.JugendschutzAusgehzeiten
 import AustrianLawLean.Fragen.JugendschutzLaender
 import AustrianLawLean.Fragen.KaerntnerJugendschutz
 import AustrianLawLean.Fragen.Kammerumlagen
+import AustrianLawLean.Fragen.KapitalertragsteuerAbfuhr
 import AustrianLawLean.Fragen.Kapitalmarkt
 import AustrianLawLean.Fragen.Kartellrecht
 import AustrianLawLean.Fragen.Katastrophenfonds
@@ -1448,7 +1458,9 @@ import AustrianLawLean.Fragen.Lehrerdienstrecht
 import AustrianLawLean.Fragen.Leiharbeit
 import AustrianLawLean.Fragen.LeistungshoeheAllaussagen
 import AustrianLawLean.Fragen.Lenkberechtigung
+import AustrianLawLean.Fragen.LohnkontoEinbehaltungAllaussagen
 import AustrianLawLean.Fragen.Lohnsteuer
+import AustrianLawLean.Fragen.LohnsteuerBesondereAllaussagen
 import AustrianLawLean.Fragen.Maut
 import AustrianLawLean.Fragen.Mediation
 import AustrianLawLean.Fragen.Meinung
@@ -1544,6 +1556,8 @@ import AustrianLawLean.Fragen.Unternehmenssteuern
 import AustrianLawLean.Fragen.Urheberrecht
 import AustrianLawLean.Fragen.Urlaub
 import AustrianLawLean.Fragen.Urlaubskarenz
+import AustrianLawLean.Fragen.UStGSonderregelungenAllaussagen
+import AustrianLawLean.Fragen.VeranlagungAllaussagen
 import AustrianLawLean.Fragen.Verband
 import AustrianLawLean.Fragen.Verbrechensopfer
 import AustrianLawLean.Fragen.Vergnuegungssteuer
@@ -2889,12 +2903,14 @@ import AustrianLawLean.UStG.RechnungUndTarif
 import AustrianLawLean.UStG.Reisebuero
 import AustrianLawLean.UStG.Schlussbestimmungen
 import AustrianLawLean.UStG.Sonderregelungen
+import AustrianLawLean.UStG.SonderregelungenAllaussagen
 import AustrianLawLean.UStG.Steuerlager
 import AustrianLawLean.UStG.Steuersatz
 import AustrianLawLean.UStG.Uebergang2001
 import AustrianLawLean.UStG.Uebergang2009
 import AustrianLawLean.UStG.Unternehmer
 import AustrianLawLean.UStG.Veranlagung
+import AustrianLawLean.UStG.VeranlagungAllaussagen
 import AustrianLawLean.UStG.Vermietung
 import AustrianLawLean.UStG.Vorsteuer
 import AustrianLawLean.UStG.VorsteuerPauschalen
